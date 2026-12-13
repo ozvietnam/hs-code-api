@@ -751,17 +751,233 @@ async function xuLyGoiNhom(db, body) {
   };
 }
 
-async function xuLyThue(db, body) {
+const MOC_CHUYEN_GIAO_2027_MS = Date.parse('2026-12-31T17:00:00.000Z');
+const ACFTA_PARTY_CODES = ['BN', 'KH', 'ID', 'LA', 'MY', 'MM', 'PH', 'SG', 'TH', 'VN', 'CN'];
+const KY_TU_PHAN_TRAM_DAO = String.fromCharCode(37);
+
+function phanTichPhanDoanAcfta(text) {
+  const m = String(text).trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:\(\s*-\s*([A-Z,\s]+)\))?$/);
+  if (!m) return null;
+  const rate = Number(m[1].replace(',', '.'));
+  if (!Number.isFinite(rate)) return null;
+  const excludedCountries = m[2]
+    ? m[2].split(',').map((c) => c.trim()).filter(Boolean)
+    : [];
+  return { rate, excludedCountries };
+}
+
+function phanTichAcftaDao5(raw) {
+  const text = String(raw ?? '').trim();
+  if (!text) return null;
+  if (text === '*') {
+    return { raw: text, available: false, rate: null, excludedCountries: [], segments: [], needsReview: false };
+  }
+  const parts = text.split('/');
+  const segments = parts.map(phanTichPhanDoanAcfta);
+  if (segments.some((s) => s === null)) {
+    return { raw: text, available: null, rate: null, excludedCountries: [], segments: [], needsReview: true };
+  }
+  const excludedCountries = [...new Set(segments.flatMap((s) => s.excludedCountries))];
+  const sameRate = segments.every((s) => s.rate === segments[0].rate);
+  const sameExcl = segments.every(
+    (s) => s.excludedCountries.join(',') === segments[0].excludedCountries.join(','),
+  );
+  const single = segments.length === 1 || (sameRate && sameExcl);
+  return {
+    raw: text,
+    available: true,
+    rate: single ? segments[0].rate : null,
+    excludedCountries,
+    segments,
+    needsReview: !single,
+  };
+}
+
+function ganCanhBaoCaoHonMfn(result, mfn) {
+  const raw = String(mfn ?? '').trim();
+  if (mfn === null || raw === '' || !/^\d+(?:[.,]\d+)?$/.test(raw)) return result;
+  const m = Number(raw.replace(',', '.'));
+  if (!Number.isFinite(m)) return result;
+  if (result.rate !== null && result.rate > m) {
+    return {
+      ...result,
+      higherThanMfn: true,
+      noteVi: `ACFTA ${result.rate}${KY_TU_PHAN_TRAM_DAO} CAO HƠN MFN ${m}${KY_TU_PHAN_TRAM_DAO} — nên khai MFN, không dùng C/O mẫu E.`,
+    };
+  }
+  return result;
+}
+
+function tinhAcftaChoXuatXuDao5(raw, origin = 'CN', mfn = null) {
+  const code = String(origin || '').trim().toUpperCase();
+  const parsed = phanTichAcftaDao5(raw);
+  if (!parsed) return null;
+
+  if (!ACFTA_PARTY_CODES.includes(code)) {
+    return { origin: code, eligible: false, rate: null, noteVi: `${code} không phải thành viên ACFTA — áp MFN hoặc FTA khác.` };
+  }
+  if (parsed.available === false) {
+    return { origin: code, eligible: false, rate: null, noteVi: 'Dòng hàng không có ưu đãi ACFTA ("*") — áp MFN.' };
+  }
+  if (parsed.needsReview) {
+    const allExcluded = parsed.segments.length > 0
+      && parsed.segments.every((s) => s.excludedCountries.includes(code));
+    const noneExcluded = parsed.segments.every((s) => !s.excludedCountries.includes(code));
+    const rates = new Set(parsed.segments.map((s) => s.rate));
+    if (noneExcluded && rates.size === 1) {
+      return ganCanhBaoCaoHonMfn({
+        origin: code,
+        eligible: true,
+        rate: parsed.segments[0].rate,
+        noteVi: `ACFTA ${parsed.segments[0].rate}${KY_TU_PHAN_TRAM_DAO} khi có C/O mẫu E hợp lệ.`,
+      }, mfn);
+    }
+    if (allExcluded) {
+      return { origin: code, eligible: false, rate: null, noteVi: `${code} bị loại trừ khỏi ưu đãi ACFTA ở mọi dòng con — áp MFN.` };
+    }
+    return {
+      origin: code,
+      eligible: null,
+      rate: null,
+      noteVi: `Biểu gốc có nhiều mức ACFTA cho mã này ("${parsed.raw}") — tra dòng 10 số trong Nghị định biểu thuế ACFTA trước khi khai.`,
+    };
+  }
+  if (parsed.excludedCountries.includes(code)) {
+    return {
+      origin: code,
+      eligible: false,
+      rate: null,
+      noteVi: `Hàng xuất xứ ${code} KHÔNG được hưởng mức ACFTA ${parsed.rate}${KY_TU_PHAN_TRAM_DAO} ("${parsed.raw}") — áp MFN.`,
+    };
+  }
+  return ganCanhBaoCaoHonMfn({
+    origin: code,
+    eligible: true,
+    rate: parsed.rate,
+    noteVi: `ACFTA ${parsed.rate}${KY_TU_PHAN_TRAM_DAO} khi có C/O mẫu E hợp lệ.`,
+  }, mfn);
+}
+
+export function chieuThueDao5TheoThoiDiem(banGhi, { nowMs = Date.now(), origin = null } = {}) {
+  if (!banGhi || typeof banGhi !== 'object') return banGhi;
+  const kq = { ...banGhi };
+  const ms = Number.isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+  const effOrigin = origin ? String(origin).trim().toUpperCase() : null;
+
+  if (ms >= MOC_CHUYEN_GIAO_2027_MS) {
+    if (kq.vatReduction && kq.vatReduction.validUntil === '2026-12-31' && kq.vatReduction.reduced === true) {
+      kq.vatRate = '10';
+      kq.vatReduced = false;
+      kq.vatReduction = {
+        ...kq.vatReduction,
+        rate: '10',
+        alternateRate: kq.vatReduction.rate ?? kq.vatReduction.alternateRate ?? '8',
+        reduced: false,
+        eligible: false,
+        severity: 'warning',
+        noteVi: `Chính sách giảm GTGT theo 174/2025/NĐ-CP đã hết hạn ngày 2026-12-31; áp 10${KY_TU_PHAN_TRAM_DAO}.`,
+      };
+    }
+    if (kq.mfnTemporary && kq.mfnTemporary.validUntil === '2026-12-31') {
+      delete kq.mfnTemporary;
+      kq.mfnTemporaryNote = {
+        status: 'HET_HAN',
+        validUntil: '2026-12-31',
+        baseRate: banGhi.taxNkPreferential ?? null,
+        rate: null,
+        lastPeriodTo: '2026-12-31',
+      };
+    }
+  }
+
+  if (effOrigin && effOrigin !== 'CN') {
+    const rawAcfta = kq.taxAcfta ?? kq.acfta?.raw;
+    if (rawAcfta !== undefined && rawAcfta !== null && String(rawAcfta).trim() !== '') {
+      const parsed = phanTichAcftaDao5(rawAcfta);
+      const forOrigin = tinhAcftaChoXuatXuDao5(rawAcfta, effOrigin, kq.taxNkPreferential ?? null);
+      if (parsed && forOrigin) {
+        kq.acfta = {
+          ...(kq.acfta || parsed),
+          forOrigin,
+          ...(forOrigin.eligible ? { mauCO: 'E' } : {}),
+        };
+        if (!forOrigin.eligible && kq.acfta.mauCO && parsed.available === false) {
+          delete kq.acfta.mauCO;
+        }
+      }
+    }
+  }
+
+  return kq;
+}
+
+async function xuLyThue(db, body, env) {
   const maHs = String(body?.maHs ?? '').replace(/\D/g, '');
   if (!maHs) {
     return { status: 400, duLieu: { ok: false, loi: 'Thieu maHs' } };
   }
-  const row = await db.prepare('SELECT hs_code, du_lieu_json FROM d5_thue WHERE hs_code = ?').bind(maHs).first();
+  const rawNow = body?.nowMs ?? env?.__NOW_MS;
+  const nowMs = (rawNow !== null && rawNow !== undefined && Number.isFinite(Number(rawNow)))
+    ? Number(rawNow)
+    : Date.now();
+  const effOrigin = String(body?.origin || body?.xuatXu || 'CN').trim().toUpperCase() || 'CN';
+
+  let row = await db.prepare('SELECT hs_code, du_lieu_json FROM d5_thue WHERE hs_code = ?').bind(maHs).first();
+  if (!row && maHs.length === 6) {
+    row = await db.prepare('SELECT hs_code, du_lieu_json FROM d5_thue WHERE hs_code = ?').bind(`${maHs}00`).first();
+  }
+  if (row) {
+    const parsed = docJsonAnToan(row.du_lieu_json, null);
+    return {
+      status: 200,
+      duLieu: {
+        ok: true,
+        thue: parsed ? chieuThueDao5TheoThoiDiem(parsed, { nowMs, origin: effOrigin }) : null,
+      },
+    };
+  }
+
+  if (maHs.length === 6) {
+    const stmt = db
+      .prepare('SELECT hs_code, du_lieu_json FROM d5_thue WHERE hs_code >= ? AND hs_code <= ? ORDER BY hs_code ASC')
+      .bind(`${maHs}00`, `${maHs}99`);
+    let rows = [];
+    if (stmt && typeof stmt.all === 'function') {
+      const res = await stmt.all();
+      rows = Array.isArray(res?.results) ? res.results : [];
+    } else if (stmt && typeof stmt.first === 'function') {
+      const firstRow = await stmt.first();
+      if (firstRow) rows = [firstRow];
+    }
+    if (rows.length > 0) {
+      const relatedHsCodes = rows
+        .map((r) => docJsonAnToan(r.du_lieu_json, null))
+        .filter(Boolean)
+        .map((r) => chieuThueDao5TheoThoiDiem(r, { nowMs, origin: effOrigin }));
+      if (relatedHsCodes.length > 0) {
+        return {
+          status: 200,
+          duLieu: {
+            ok: true,
+            thue: {
+              found: false,
+              isSubheading: true,
+              subheading: maHs,
+              origin: effOrigin,
+              totalSubcodes: relatedHsCodes.length,
+              relatedHsCodes,
+            },
+          },
+        };
+      }
+    }
+  }
+
   return {
     status: 200,
     duLieu: {
       ok: true,
-      thue: row ? docJsonAnToan(row.du_lieu_json, null) : null,
+      thue: null,
     },
   };
 }
@@ -810,7 +1026,7 @@ export default {
     else if (pathname === '/do-thi') ketQua = await xuLyDoThi(db, body);
     else if (pathname === '/goi') ketQua = await xuLyGoi(db, body);
     else if (pathname === '/goi-nhom') ketQua = await xuLyGoiNhom(db, body);
-    else if (pathname === '/thue') ketQua = await xuLyThue(db, body);
+    else if (pathname === '/thue') ketQua = await xuLyThue(db, body, env);
     else ketQua = { status: 404, duLieu: { ok: false, loi: `Duong dan khong ton tai: ${pathname}` } };
 
     return phanHoiJson(ketQua.duLieu, { status: ketQua.status });

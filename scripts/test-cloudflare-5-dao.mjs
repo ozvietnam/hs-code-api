@@ -21,6 +21,7 @@ const GOC = path.resolve(__dirname, '..');
 const {
   KHUON_CF_5_DAO,
   TRAN_GOI_BYTE,
+  SCHEMA_D1_SO_BONG_SQL,
   SO_DO_5_DAO_CF,
   BANG_DINH_TUYEN_16_API_CF,
   CHE_DO_CHUYEN_TAI_HOP_LE,
@@ -30,6 +31,8 @@ const {
   kiemPhu16ApiCf,
   truyVanDao3TuChiMuc,
   dongGoi5DaoCloudflare,
+  chieuThueDao5TheoThoiDiem,
+  phanLoaiVaNapSoBong5Dao,
   xuatSqlD1Cho5Dao,
   dieuPhoiCua5Dao,
   taoBoThucThi5DaoCucBo,
@@ -37,6 +40,10 @@ const {
   doiChungSongSongBoChuan5Dao,
 } = require('../lib/cloudflare/nam-dao-cf.js');
 const { chu: docCauLuatNha } = require('../lib/tri-thuc/ghim-toa-do');
+const { buildTaxLookup } = require('../lib/tax-lookup');
+const { dataPath } = require('../lib/data-paths');
+const { thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
+const { taxData } = require('../lib/data');
 
 const cuaModule = await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/cua-worker.mjs')).href);
 const cuaWorker = cuaModule.default;
@@ -301,13 +308,13 @@ try {
   const keHoachCf2 = xuatSqlD1Cho5Dao({
     thuMucGoi: goiDayDuCf2,
     thuMucSqlRa: sqlDirCf2,
-    tranByteMoiTep: 16000,
+    tranByteMoiTep: 32000,
     tranDongMoiDot: 500,
   });
   const tatCaTepSql = Object.entries(keHoachCf2.dao).flatMap(([daoId, info]) => info.dsTep.map((rel) => path.join(sqlDirCf2, daoId, rel)));
   const maxByteThuc = Math.max(...tatCaTepSql.map((f) => fs.statSync(f).size));
   const soDotDao2 = keHoachCf2.dao.dao_2_chi_muc.soDot;
-  ca('xuatSqlD1Cho5Dao tach nhieu dot (<= 500 dong/dot) va moi tep SQL <= 16000 byte UTF-8', soDotDao2 > 2 && maxByteThuc > 0 && maxByteThuc <= 16000, `soDotDao2=${soDotDao2}, maxByte=${maxByteThuc}`);
+  ca('xuatSqlD1Cho5Dao tach nhieu dot (<= 500 dong/dot) va moi tep SQL <= 32000 byte UTF-8', soDotDao2 > 2 && maxByteThuc > 0 && maxByteThuc <= 32000, `soDotDao2=${soDotDao2}, maxByte=${maxByteThuc}`);
 
   const schemaSql = fs.readFileSync(path.join(sqlDirCf2, 'schema-d1.sql'), 'utf8');
   const dbTheoDao = {};
@@ -850,6 +857,344 @@ try {
     && rOptPub.headers.get('access-control-allow-origin') === '*'
     && rRoot.status === 200
     && rRobots.status === 200);
+
+  // 14. Item 5 (#2962): Full GET /api/tax parity trong Dao 5 + vach da 31/12/2026 -> 01/01/2027 + origin ACFTA + 6-so subheading
+  const row5810Sample = Object.values(taxData).find((r) => r.vat === '5/8/10' && !String(r.giam_vat || '').trim());
+  const row0CnSample = Object.values(taxData).find((r) => r.acfta === '0 (-CN)' && r.mfn && Number(r.mfn) > 0);
+  const dsChuongItem5 = [...new Set([
+    '27',
+    '39',
+    '84',
+    row5810Sample ? row5810Sample.hs.slice(0, 2) : '12',
+    row0CnSample ? row0CnSample.hs.slice(0, 2) : '11',
+  ])];
+  const goiItem5 = path.join(tmpDir, 'goi-item5');
+  const outItem5 = dongGoi5DaoCloudflare({
+    thuMucGoc: GOC,
+    thuMucRa: goiItem5,
+    dsChuong: dsChuongItem5,
+    ngayThamChieu: '2026-12-09',
+  });
+  const sqlItem5 = path.join(tmpDir, 'sql-item5');
+  xuatSqlD1Cho5Dao({ thuMucGoi: goiItem5, thuMucSqlRa: sqlItem5 });
+  const schemaItem5 = fs.readFileSync(path.join(sqlItem5, 'schema-d1.sql'), 'utf8');
+  const sqliteD5 = new DatabaseSync(':memory:');
+  napSqlDaoVaoSqlite({ sqliteDb: sqliteD5, schemaSql: schemaItem5, thuMucDao: path.join(sqlItem5, 'dao_5_thue_chinh_sach') });
+  const dbD5 = taoD1GiaLap(sqliteD5);
+
+  const pack3926 = outItem5.boNho.dao5Map.get('39269099');
+  const api3926 = buildTaxLookup('39269099', { origin: 'CN' });
+  const truongParity = [
+    'found', 'hsCode', 'nameVi', 'nameEn', 'moTaEn', 'unitVi', 'dvtEn', 'phienBan',
+    'taxNkTt', 'taxNkPreferential', 'taxAcfta', 'taxVat', 'vatReduction', 'acfta',
+    'fta', 'canCu', 'canCuChiTiet', 'policyByHs', 'policyLevel', 'policyStatus',
+    'hasPolicyWarning', 'hasActionablePolicy', 'policyLines', 'vanBanQuanLy',
+    'warnings', 'tariff', 'breadcrumb',
+  ];
+  const duTruongParity = truongParity.every((f) => (api3926[f] === undefined ? true : pack3926?.[f] !== undefined));
+  const giu5TruongCu = Boolean(
+    pack3926?.hsCode === '39269099'
+    && pack3926?.taxNkPreferential === api3926.taxNkPreferential
+    && pack3926?.vatRate === '8'
+    && pack3926?.vatReduced === true
+    && typeof pack3926?.policyCount === 'number',
+  );
+  ca('Item 5: dao5Rows mang du truong GET /api/tax va giu nguyen 5 truong tom tat cu', duTruongParity && giu5TruongCu,
+    JSON.stringify({ duTruongParity, vatRate: pack3926?.vatRate, vatReduced: pack3926?.vatReduced, policyCount: pack3926?.policyCount }));
+
+  const envCuaItem5 = {
+    BAN_DU_LIEU: outItem5.manifest.bundleSha,
+    CUA_BEARER_TOKEN: 'cua-item5-token',
+    DAO_BEARER_TOKEN: tokenDaoTest,
+    tk9: {
+      fetch: (req) => daoWorker.fetch(req, {
+        DB: dbD5,
+        DAO_ID: 'dao_5_thue_chinh_sach',
+        TAI_KHOAN: 'tk9',
+        DAO_BEARER_TOKEN: tokenDaoTest,
+      }),
+    },
+    tk10: {
+      fetch: (req) => daoWorker.fetch(req, {
+        DB: dbD5,
+        DAO_ID: 'dao_5_thue_chinh_sach',
+        TAI_KHOAN: 'tk10',
+        DAO_BEARER_TOKEN: tokenDaoTest,
+      }),
+    },
+  };
+  const goiCuaThue = async (payload) => {
+    const r = await cuaWorker.fetch(new Request('https://cua.example/thue', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer cua-item5-token' },
+      body: JSON.stringify(payload),
+    }), envCuaItem5);
+    return { status: r.status, body: await r.json() };
+  };
+  const boGoiItem5 = taoBoThucThi5DaoCucBo({ boNho: outItem5.boNho, thuMucGoc: GOC });
+
+  const tsTruoc = Date.parse('2026-12-31T16:59:59.000Z');
+  const tsSau = Date.parse('2026-12-31T17:00:00.000Z');
+
+  // 14a. Vat 8/10, 5/8/10 va mfnTemporary 27101224 qua vach da 31/12/2026 -> 01/01/2027 (+07:00) tren ca Worker lan Cuc bo
+  const w810Truoc = await goiCuaThue({ maHs: '39269099', nowMs: tsTruoc });
+  const w810Sau = await goiCuaThue({ maHs: '39269099', nowMs: tsSau });
+  const l810Sau = await boGoiItem5('dao_5_thue_chinh_sach', 'tk9', { maHs: '39269099', nowMs: tsSau });
+  ca('Item 5: VAT 8/10 lat 8 -> 10 dung 00:00:00+07:00 01/01/2027 tren ca dao-worker/cua-worker lan cuc bo',
+    w810Truoc.body.thue?.vatRate === '8'
+    && w810Truoc.body.thue?.vatReduced === true
+    && w810Sau.body.thue?.vatRate === '10'
+    && w810Sau.body.thue?.vatReduced === false
+    && w810Sau.body.thue?.vatReduction?.rate === '10'
+    && w810Sau.body.thue?.vatReduction?.reduced === false
+    && w810Sau.body.thue?.vatReduction?.eligible === false
+    && l810Sau.thue?.vatRate === '10'
+    && l810Sau.thue?.vatReduction?.eligible === false);
+
+  if (row5810Sample) {
+    const w5810Truoc = await goiCuaThue({ maHs: row5810Sample.hs, nowMs: tsTruoc });
+    const w5810Sau = await goiCuaThue({ maHs: row5810Sample.hs, nowMs: tsSau });
+    const l5810Sau = await boGoiItem5('dao_5_thue_chinh_sach', 'tk9', { maHs: row5810Sample.hs, nowMs: tsSau });
+    ca(`Item 5: VAT 5/8/10 (${row5810Sample.hs}) lat 5 -> 10 sau giao thua VN`,
+      w5810Truoc.body.thue?.vatRate === '5'
+      && w5810Truoc.body.thue?.vatReduced === true
+      && w5810Sau.body.thue?.vatRate === '10'
+      && w5810Sau.body.thue?.vatReduced === false
+      && w5810Sau.body.thue?.vatReduction?.eligible === false
+      && l5810Sau.thue?.vatRate === '10');
+  }
+
+  const w2710Truoc = await goiCuaThue({ maHs: '27101224', nowMs: tsTruoc });
+  const w2710Sau = await goiCuaThue({ maHs: '27101224', nowMs: tsSau });
+  const l2710Sau = await boGoiItem5('dao_5_thue_chinh_sach', 'tk9', { maHs: '27101224', nowMs: tsSau });
+  ca('Item 5: 27101224 mfnTemporary het han 31/12/2026 -> bo mfnTemporary va tra mfnTemporaryNote HET_HAN',
+    w2710Truoc.body.thue?.mfnTemporary?.rate === '0'
+    && w2710Truoc.body.thue?.mfnTemporary?.validUntil === '2026-12-31'
+    && w2710Sau.body.thue?.mfnTemporary === undefined
+    && w2710Sau.body.thue?.mfnTemporaryNote?.status === 'HET_HAN'
+    && w2710Sau.body.thue?.mfnTemporaryNote?.validUntil === '2026-12-31'
+    && w2710Sau.body.thue?.mfnTemporaryNote?.baseRate === w2710Truoc.body.thue?.taxNkPreferential
+    && l2710Sau.thue?.mfnTemporary === undefined
+    && l2710Sau.thue?.mfnTemporaryNote?.status === 'HET_HAN');
+
+  // 14b. origin TH / CN / KR cho ma ACFTA 0 (-CN) + truyen origin/nowMs qua /tra
+  if (row0CnSample) {
+    const wCn = await goiCuaThue({ maHs: row0CnSample.hs, origin: 'CN', nowMs: tsTruoc });
+    const wTh = await goiCuaThue({ maHs: row0CnSample.hs, origin: 'TH', nowMs: tsTruoc });
+    const wKr = await goiCuaThue({ maHs: row0CnSample.hs, origin: 'KR', nowMs: tsTruoc });
+    const lTh = await boGoiItem5('dao_5_thue_chinh_sach', 'tk9', { maHs: row0CnSample.hs, origin: 'TH', nowMs: tsTruoc });
+    const traThSau = await dieuPhoiCua5Dao({
+      ten: 'máy bơm nước ly tâm',
+      maHs: row0CnSample.hs,
+      origin: 'TH',
+      nowMs: tsSau,
+      bundleSha: outItem5.manifest.bundleSha,
+      goiDao: async (daoId, tk, payload) => {
+        if (daoId === 'dao_5_thue_chinh_sach') return boGoiItem5(daoId, tk, payload);
+        if (daoId === 'dao_1_buoc0') return { cuaTatTrung: false, ungVien: [{ ma4: '8413', kenh: 'K_THUONG_MAI', diem: 5 }] };
+        if (daoId === 'dao_4_goi_bac') return { goiLuat: [] };
+        return { ungVien: [] };
+      },
+    });
+    ca(`Item 5: ${row0CnSample.hs} (0 (-CN)) -> CN loai tru, TH huong 0, KR khong phai thanh vien; dieuPhoiCua5Dao truyen origin+nowMs`,
+      wCn.body.thue?.acfta?.forOrigin?.eligible === false
+      && wTh.body.thue?.acfta?.forOrigin?.eligible === true
+      && wTh.body.thue?.acfta?.forOrigin?.rate === 0
+      && wKr.body.thue?.acfta?.forOrigin?.eligible === false
+      && lTh.thue?.acfta?.forOrigin?.eligible === true
+      && traThSau.thue?.acfta?.forOrigin?.eligible === true);
+  }
+
+  // 14c. Tra phan nhom 6 so (841370) tren Worker (du all va mock chi co first) va Cuc bo + 392610 -> 39261000
+  const wSub6 = await goiCuaThue({ maHs: '841370', origin: 'TH', nowMs: tsSau });
+  const lSub6 = await boGoiItem5('dao_5_thue_chinh_sach', 'tk9', { maHs: '841370', origin: 'TH', nowMs: tsSau });
+  const wLeaf6 = await goiCuaThue({ maHs: '392610', nowMs: tsTruoc });
+  const mockDbOnlyFirst = {
+    prepare(sql) {
+      let args = [];
+      return {
+        bind(...a) { args = a; return this; },
+        async first() {
+          if (sql.includes('hs_code >=')) {
+            return { hs_code: '84137091', du_lieu_json: JSON.stringify(outItem5.boNho.dao5Map.get('84137091')) };
+          }
+          if (sql.includes('hs_code = ?') && args[0] === '84137091') {
+            return { hs_code: '84137091', du_lieu_json: JSON.stringify(outItem5.boNho.dao5Map.get('84137091')) };
+          }
+          return null;
+        },
+      };
+    },
+  };
+  const rMockFirst = await daoWorker.fetch(new Request('https://dao.internal/thue', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+    body: JSON.stringify({ maHs: '841370', origin: 'TH', nowMs: tsSau }),
+  }), { DB: mockDbOnlyFirst, DAO_BEARER_TOKEN: tokenDaoTest });
+  const bodyMockFirst = await rMockFirst.json();
+  ca('Item 5: tra phan nhom 6 so 841370 tra isSubheading + relatedHsCodes da chieu thoi diem/origin + an toan voi DB chi co .first()',
+    wSub6.body.thue?.found === false
+    && wSub6.body.thue?.isSubheading === true
+    && wSub6.body.thue?.subheading === '841370'
+    && wSub6.body.thue?.origin === 'TH'
+    && wSub6.body.thue?.totalSubcodes > 5
+    && wSub6.body.thue?.relatedHsCodes.every((c) => c.vatRate === '10' && c.acfta?.forOrigin?.origin === 'TH' && c.acfta?.forOrigin?.eligible === false)
+    && lSub6.thue?.totalSubcodes === wSub6.body.thue?.totalSubcodes
+    && wLeaf6.body.thue?.hsCode === '39261000'
+    && rMockFirst.status === 200
+    && bodyMockFirst.thue?.isSubheading === true
+    && bodyMockFirst.thue?.totalSubcodes === 1);
+
+  // 15. Item 4 (#2962): Bridge __SO_BONG_5_DAO -> ketQuaDoiChung + PII scrub + SO_BONG_DB / URL + phanLoaiVaNapSoBong5Dao
+  const sqliteSoBong = new DatabaseSync(':memory:');
+  sqliteSoBong.exec(SCHEMA_D1_SO_BONG_SQL);
+  const soBongDb = taoD1GiaLap(sqliteSoBong);
+  const bongLog4 = [];
+  const waitBong4 = [];
+  const ctxBong4 = { waitUntil: (p) => waitBong4.push(p) };
+  const mockOriginItem4 = async (urlStr) => {
+    const u = new URL(urlStr);
+    if (u.pathname === '/api/suggest' && u.searchParams.get('case') === 'khop') {
+      return new Response(JSON.stringify({ suggestions: [{ hsCode: '84137090' }] }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }
+    if (u.pathname === '/api/search') {
+      return new Response(JSON.stringify({ results: [{ hs: '73181500' }] }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+  const envBong4Db = {
+    ...envCuaD1,
+    CHE_DO_CHUYEN_TAI: 'BONG_5_DAO',
+    ORIGIN_120_URL: 'https://origin-120.internal',
+    __FETCH_ORIGIN: mockOriginItem4,
+    __SO_BONG_5_DAO: { ghi: async (r) => { bongLog4.push(r); } },
+    SO_BONG_DB: soBongDb,
+  };
+
+  await cuaWorker.fetch(new Request('https://hs-kb.example/api/suggest?case=khop', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ description: 'máy bơm nước ly tâm LH 0901234567 khach@example.com TK 105123456789 MST: 0301234567' }),
+  }), envBong4Db, ctxBong4);
+  await cuaWorker.fetch(new Request(`https://hs-kb.example/api/search?q=${encodeURIComponent('máy bơm nước ly tâm')}`), envBong4Db, ctxBong4);
+  await cuaWorker.fetch(new Request('https://hs-kb.example/api/suggest?case=rong', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ description: 'máy bơm nước ly tâm' }),
+  }), envBong4Db, ctxBong4);
+
+  const urlPostLog = [];
+  await cuaWorker.fetch(new Request('https://hs-kb.example/api/search?q=' + encodeURIComponent('máy bơm nước ly tâm')), {
+    ...envCuaD1,
+    CHE_DO_CHUYEN_TAI: 'BONG_5_DAO',
+    ORIGIN_120_URL: 'https://origin-120.internal',
+    SO_BONG_THU_NHAN_URL: 'https://thu-nhan.internal/so-bong',
+    __FETCH_ORIGIN: mockOriginItem4,
+    __FETCH: async (u, init) => {
+      urlPostLog.push({ url: u, headers: init.headers, body: JSON.parse(init.body) });
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    },
+  }, ctxBong4);
+  await Promise.all(waitBong4);
+
+  const dbRowsBong = sqliteSoBong.prepare('SELECT * FROM so_bong_5_dao ORDER BY id ASC').all();
+  const rKhop = bongLog4.find((x) => x.maHsOrigin === '84137090');
+  const rLech = bongLog4.find((x) => x.maHsOrigin === '73181500');
+  const rChua = bongLog4.find((x) => x.maHsOrigin === null);
+  const khongLoPii = Boolean(
+    rKhop
+    && !/0901234567|khach@example\.com|105123456789|0301234567/.test(rKhop.tenHang || '')
+    && dbRowsBong.length === 3
+    && !/0901234567|khach@example\.com|105123456789|0301234567/.test(dbRowsBong[0].ban_ghi_json || ''),
+  );
+  ca('Item 4: cua-worker bong ghi dung KHOP_NHOM_4 / SAI_LECH_RO / CHUA_CO_DAP_AN_ORIGIN, che PII, luu SO_BONG_DB & SO_BONG_THU_NHAN_URL',
+    rKhop?.ketQuaDoiChung === 'KHOP_NHOM_4'
+    && rLech?.ketQuaDoiChung === 'SAI_LECH_RO'
+    && rChua?.ketQuaDoiChung === 'CHUA_CO_DAP_AN_ORIGIN'
+    && khongLoPii
+    && urlPostLog.length === 1
+    && urlPostLog[0].headers.authorization === 'Bearer cua-bi-mat-test-cf2'
+    && urlPostLog[0].body.ketQuaDoiChung === 'SAI_LECH_RO',
+    JSON.stringify({ bongLog4, dbCount: dbRowsBong.length, urlPostLog }));
+
+  // 15b. phanLoaiVaNapSoBong5Dao: CHO_VAO_NGU_DEM (BO_TRO, 0 ghi de M-82) vs SAI_LECH_RO (che PII + hang-cho-bong-5-dao.jsonl)
+  const trichAnhEmTest = (id) => (thongTinNutBieu(id)?.phamViTru || []).map((sId) => ({ id: sId, cau: docCauLuatNha(sId) }));
+  const vetMongTayTest = {
+    vet: [
+      {
+        bac: '4 số',
+        chon: 'bieu:3926',
+        trich: [
+          { id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic' },
+          { id: 'nhom:3926:ct:16#1', cau: 'Móng tay nhân tạo' },
+          { id: 'nhom:3304:ct:12#1', cau: '(c) Móng tay nhân tạo (bằng plastic, nhóm 39.26' },
+        ],
+      },
+      { bac: '6 số', chon: 'bieu:392690', trich: [{ id: 'bieu:392690', cau: '- Loại khác:' }, ...trichAnhEmTest('bieu:392690')] },
+      { bac: '7 số', chon: 'bieu:3926909', trich: [...trichAnhEmTest('bieu:3926909')] },
+      {
+        bac: '8 số',
+        chon: 'bieu:39269099',
+        trich: [
+          { id: 'bieu:39269099', cau: 'Loại khác' },
+          { id: 'en:39269099', cau: 'Plastics; other articles n.e.c. in chapter 39' },
+          ...trichAnhEmTest('bieu:39269099'),
+        ],
+      },
+    ],
+  };
+  const kqPhanLoaiBong = await phanLoaiVaNapSoBong5Dao([
+    {
+      id: 'sb-dat-1',
+      tenHang: 'móng tay giả',
+      ketQuaDoiChung: 'KHOP_NHOM_4',
+      maHsChot: '39269099',
+      canCuCau: [{ idCau: 'nhom:3926:ct:16#1', trich: 'Móng tay nhân tạo' }],
+      vetKiemTra: vetMongTayTest,
+    },
+    {
+      id: 'sb-lech-1',
+      tenTruyVan: 'bơm nước lạ LH 0908887776 user@test.vn 105999888777 MST: 0309998887',
+      pathname: '/api/suggest',
+      banDuLieu: outItem5.manifest.bundleSha,
+      ketQuaDoiChung: 'SAI_LECH_RO',
+      maHsOrigin: '73181500',
+      ma4Origin: '7318',
+      top5: ['8413'],
+    },
+    {
+      id: 'sb-thieu-vet',
+      tenHang: 'van điện từ không vết',
+      ketQuaDoiChung: 'KHOP_NHOM_4',
+      maHsOrigin: '84818099',
+    },
+  ], { ngay: '2026-12-10', cheDoGhi: 'overwrite' });
+
+  const tepHangChoMongDoi = dataPath('tri-thuc', 'hang-cho-bong-5-dao.jsonl');
+  const noiDungHangCho = fs.existsSync(tepHangChoMongDoi) ? fs.readFileSync(tepHangChoMongDoi, 'utf8') : '';
+  ca('Item 4: phanLoaiVaNapSoBong5Dao nap ca du chung cu qua CHO_VAO_NGU_DEM (BO_TRO, 0 ghi de M-82) va dua ca lech/thieu vet vao hang-cho-bong-5-dao.jsonl da che PII',
+    kqPhanLoaiBong.tomTat.soChoVaoNguDem === 1
+    && kqPhanLoaiBong.tomTat.soHangChoBong === 2
+    && kqPhanLoaiBong.tomTat.soGhiDeKetLuan === 0
+    && kqPhanLoaiBong.choVaoNguDem[0]?.trangThai === 'CHO_VAO_NGU_DEM'
+    && kqPhanLoaiBong.choVaoNguDem[0]?.banBoSungDuKien?.tenKhacBoSung?.lop === 'BO_TRO'
+    && String(kqPhanLoaiBong.choVaoNguDem[0]?.banBoSungDuKien?.tenKhacBoSung?.nguon || '').startsWith('ngu-dem:')
+    && kqPhanLoaiBong.batBien.hopLe === true
+    && kqPhanLoaiBong.batBien.soGhiDeKetLuan === 0
+    && fs.existsSync(tepHangChoMongDoi)
+    && !/0908887776|user@test\.vn|105999888777|0309998887/.test(noiDungHangCho)
+    && noiDungHangCho.includes('SAI_LECH_RO')
+    && kqPhanLoaiBong.hangChoSoat.length >= 1,
+    JSON.stringify(kqPhanLoaiBong.tomTat));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
