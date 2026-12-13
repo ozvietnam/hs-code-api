@@ -144,21 +144,23 @@ await test('13. Lưới giữ: nhóm đã thấy, nhóm còn lại của chươn
     const t1 = r.truongHop.map((x) => x.ma4);
     assert.ok(Array.isArray(r.nhomDaThay) && Array.isArray(r.nhomConLai) && Array.isArray(r.chuongGiu), 'đủ ba khoá lưới');
     assert.ok(Array.isArray(r.nhomTheoHoSo), 'có khoá nhomTheoHoSo');
-    const tat = [...t1, ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    const tat = [...t1, ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe];
     assert.equal(new Set(tat).size, tat.length, `${q}: một nhóm nằm ở hai tầng`);
     assert.ok(tat.every((m) => /^\d{4}$/.test(m)));
     const bac = new Set(r.biBac.map((x) => x.ma4));
     assert.ok(tat.every((m) => !bac.has(m)), 'nhóm đã bị bác không nằm trong lưới');
     // mọi nhóm phễu đã thấy đều còn ở tầng 1, ở nhomDaThay, hoặc ở biBac: không nhóm nào biến mất
     assert.equal(t1.length + r.nhomDaThay.length + r.biBac.filter((x) => !x.tu).length, r.thongKe.soNhomDaThay, `${q}: có nhóm đã thấy bị rơi`);
+    assert.ok(Array.isArray(r.nhomTheoVe) && r.thongKe.soNhomTheoVe === r.nhomTheoVe.length, 'có khoá nhomTheoVe');
     // nhóm còn lại đúng là của các chương có mặt ở tầng 1
     const chuongT1 = new Set(t1.map((m) => m.slice(0, 2)));
     assert.ok(r.nhomConLai.every((m) => chuongT1.has(m.slice(0, 2)) && nhomConLaiCuaChuong(m.slice(0, 2)).includes(m)));
     for (const c of chuongT1) for (const m of nhomConLaiCuaChuong(c)) assert.ok(tat.includes(m) || bac.has(m), `${q}: nhóm còn lại ${m} của chương ${c} không được giữ`);
     // chương: phần đầu theo hồ sơ chữ (giảm dần theo diemHoSo), phần sau là chương chỉ phễu thấy (giảm dần theo diem); phủ mọi chương của nhóm đã thấy
     const dauHs = r.chuongGiu.filter((c) => typeof c.diemHoSo === 'number');
-    const sauPheu = r.chuongGiu.filter((c) => typeof c.diemHoSo !== 'number');
-    assert.deepEqual(r.chuongGiu, [...dauHs, ...sauPheu], 'chương theo hồ sơ đứng trước');
+    const sauPheu = r.chuongGiu.filter((c) => typeof c.diemHoSo !== 'number' && c.tu !== 'VE');
+    const cuoiVe = r.chuongGiu.filter((c) => c.tu === 'VE');
+    assert.deepEqual(r.chuongGiu, [...dauHs, ...sauPheu, ...cuoiVe], 'chương theo hồ sơ đứng trước, chương chỉ từng vế thấy đứng cuối');
     assert.ok(dauHs.every((c, i) => i === 0 || dauHs[i - 1].diemHoSo >= c.diemHoSo) && sauPheu.every((c, i) => i === 0 || sauPheu[i - 1].diem >= c.diem));
     const chuongGiu = new Set(r.chuongGiu.map((c) => c.ma2));
     assert.ok([...t1, ...r.nhomDaThay].every((m) => chuongGiu.has(m.slice(0, 2))));
@@ -182,7 +184,7 @@ await test('15. Gói không vượt trần 8 KB kể cả khi rất nhiều nhó
   const r = await lapCacTruongHop(moTa, { timRo: async () => nhieu, timThucThe: khongThucThe });
   assert.ok(r.kichThuoc <= TRAN_KICH_THUOC, `gói ${r.kichThuoc} byte`);
   assert.equal(r.kichThuoc, Buffer.byteLength(JSON.stringify(r)) - Buffer.byteLength(`,"kichThuoc":${r.kichThuoc}`), 'kichThuoc là cỡ gói trước khi gắn chính nó');
-  const giu = new Set([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.biBac.map((x) => x.ma4)]);
+  const giu = new Set([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe, ...r.biBac.map((x) => x.ma4)]);
   for (const m of nhieu) assert.ok(giu.has(m), `nhóm ${m} biến mất khỏi cả lưới lẫn phần bị bác`);
   assert.ok(r.biBac.length >= 10, 'tiền đề: nhiều nhóm bị bác');
   assert.ok(r.biBac.every((x) => x.ma4 && x.lyDo));
@@ -192,7 +194,7 @@ await test('15. Gói không vượt trần 8 KB kể cả khi rất nhiều nhó
 await test('16. Thứ tự đọc (chương trước, nhóm sau): thuTuDoc không trùng, nằm trọn trong lưới, không chứa nhóm bị bác; nhóm đầu bảng luôn trong 3 nhóm đọc đầu', async () => {
   for (const q of ['Bẫy chuột / Nhựa / Bẫy chuột', 'Thức ăn bổ sung cho lợn - premix vitamin', 'Vải dệt kim từ polyester, định lượng 180 g/m2']) {
     const r = await lapCacTruongHop(q);
-    const luoi = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    const luoi = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe];
     assert.ok(Array.isArray(r.thuTuDoc) && r.thuTuDoc.length > 0 && r.thuTuDoc.length <= 40, `${q}: thuTuDoc dài ${r.thuTuDoc && r.thuTuDoc.length}`);
     assert.equal(r.thuTuDoc.length, Math.min(40, luoi.length), `${q}: thuTuDoc phải lấy đủ 40 nhóm khi lưới còn nhóm`);
     assert.equal(new Set(r.thuTuDoc).size, r.thuTuDoc.length, `${q}: thuTuDoc trùng nhóm`);
@@ -211,7 +213,7 @@ await test('17. Thứ tự đọc xen đúng mẫu hai nhóm hồ sơ chữ, m�
   const q = 'Bẫy chuột bằng nhựa';
   const pheu = ['8543', '4202', '3926', '9603', '7326'];
   const r = await lapCacTruongHop(q, { timRo: async () => pheu, timThucThe: khongThucThe });
-  const luoi = new Set([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo]);
+  const luoi = new Set([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe]);
   const hoSo = hoSoChu().chamNhomTheoChuong(q, 5000).map((x) => x.ma4).filter((m) => luoi.has(m));
   const bang = r.truongHop.map((x) => x.ma4);
   // dựng lại thứ tự theo định nghĩa: HO_SO, HO_SO, PHEU, lặp lại, bỏ nhóm đã xếp
@@ -239,7 +241,7 @@ await test('18. Lọc chương: chương bị bác không còn trong chuongGiu, 
     const r = await lapCacTruongHop(q.moTa);
     assert.ok(r.chuongBiBac.some((c) => c.ma2 === q.chuong), `${q.moTa}: mong chương ${q.chuong} bị bác, có ${JSON.stringify(r.chuongBiBac)}`);
     const giu = new Set(r.chuongGiu.map((c) => c.ma2));
-    const luoi = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    const luoi = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe];
     for (const c of r.chuongBiBac) {
       assert.ok(!giu.has(c.ma2), `chương ${c.ma2} vừa bị bác vừa được giữ`);
       assert.ok(luoi.every((m) => m.slice(0, 2) !== c.ma2), `chương ${c.ma2} bị bác mà còn nhóm trong lưới`);
@@ -249,6 +251,37 @@ await test('18. Lọc chương: chương bị bác không còn trong chuongGiu, 
   }
   const r0 = await lapCacTruongHop('Chất phụ gia dùng trong sản xuất');
   assert.deepEqual(r0.chuongBiBac, [], 'mô tả không nêu vật liệu, không nêu trục thì không chương nào bị bác');
+});
+
+await test('19. Đọc từng vế: cắt mô tả theo dấu câu; vế một từ hoặc quá ngắn bị bỏ; không trùng; tối đa 40 vế; 40.000 từ lặp dưới 2 giây', () => {
+  const { tachVe } = require('../lib/tri-thuc/cac-truong-hop');
+  assert.deepEqual(tachVe('Sản phẩm có cấu tạo gồm: lớp bề mặt từ sợi PVC; lớp đế PVC (dùng làm thảm chùi chân). Mới'), ['sản phẩm có cấu tạo gồm', 'lớp bề mặt từ sợi pvc', 'lớp đế pvc', 'dùng làm thảm chùi chân']);
+  assert.deepEqual(tachVe('Bẫy chuột - bằng nhựa, bằng nhựa'), ['bẫy chuột', 'bằng nhựa']);
+  assert.deepEqual(tachVe(''), []);
+  assert.deepEqual(tachVe(null), []);
+  assert.equal(tachVe(Array.from({ length: 100 }, (_, i) => `vế số ${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))} thử`).join(', ')).length, 40);
+  for (const tu of ['thép ', 'a, b c; ', '( - ) ', 'vế một. ']) {
+    const t0 = Date.now();
+    tachVe(tu.repeat(40000));
+    assert.ok(Date.now() - t0 < 2000, `tachVe chậm với "${tu}"`);
+  }
+});
+
+await test('20. Đọc từng vế nối vào lưới: tên hàng chỉ chiếm một vế trong đoạn mô tả dài bị chữ thành phần lấn át; chấm cả đoạn thì trượt, chấm từng vế thì nhóm và chương của nó vào lưới', async () => {
+  const nhieu = 'Hồ sơ gồm kết quả phân tích thành phần hóa học, hàm lượng axit béo tự do, chỉ số iốt, chỉ số xà phòng hóa, độ ẩm và tạp chất, điểm nóng chảy, tỷ trọng ở hai mươi độ, hàm lượng este metyl, hàm lượng glycerol tự do, kim loại nặng chì và cadimi, dư lượng dung môi, vi sinh vật hiếu khí, nấm men và nấm mốc, quy trình sản xuất gồm ép, lọc, tẩy màu, khử mùi, tinh luyện, đóng phuy thép hai trăm lít, bảo quản nơi khô mát';
+  const r = await lapCacTruongHop(`${nhieu}, dùng làm ô che mưa cầm tay`, { timRo: async () => ['1516'], timThucThe: khongThucThe });
+  const truoc = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+  assert.ok(!truoc.includes('6601'), 'tiền đề: chấm cả đoạn thì 66.01 (ô và dù) không vào bốn tầng trước');
+  assert.ok(r.nhomTheoVe.includes('6601'), `66.01 phải vào lưới nhờ vế "dùng làm ô che mưa cầm tay"; nhomTheoVe = ${r.nhomTheoVe.join(',')}`);
+  assert.deepEqual(r.chuongGiu.find((c) => c.ma2 === '66'), { ma2: '66', tu: 'VE' }, 'chương 66 được giữ, ghi rõ là do đọc từng vế');
+  const luoi = [...truoc, ...r.nhomTheoVe];
+  assert.equal(new Set(luoi).size, luoi.length, 'nhóm theo vế trùng với tầng khác');
+  const bac = new Set(r.biBac.map((x) => x.ma4));
+  assert.ok(r.nhomTheoVe.every((m) => /^\d{4}$/.test(m) && !bac.has(m)));
+  assert.equal(r.thongKe.soNhomGiu, luoi.length);
+  assert.equal(r.thongKe.soNhomTheoVe, r.nhomTheoVe.length);
+  assert.ok(r.huongDan.includes('nhomTheoVe'));
+  assert.ok(r.kichThuoc <= TRAN_KICH_THUOC);
 });
 
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);

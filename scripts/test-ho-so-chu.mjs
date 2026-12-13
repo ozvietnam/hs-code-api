@@ -91,7 +91,7 @@ await test('6. Hồ sơ nhóm: nhóm đúng nằm trong 40 nhóm đầu với m�
 await test('7. Nối vào bảng các trường hợp: nhomTheoHoSo không trùng tầng khác, chương theo hồ sơ đứng trước, gói dưới trần', async () => {
   for (const q of ['Thực phẩm bảo vệ sức khỏe Collagen dạng lỏng uống liền, chai 50ml', 'Moxifloxacin hydrochloride nguyên liệu sản xuất thuốc', 'Bẫy chuột / Nhựa / Bẫy chuột']) {
     const r = await lapCacTruongHop(q);
-    const tat = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    const tat = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe];
     assert.ok(r.nhomTheoHoSo.length >= 1, `${q}: không có nhóm theo hồ sơ`);
     assert.equal(new Set(tat).size, tat.length, `${q}: một nhóm nằm ở hai tầng`);
     const bac = new Set(r.biBac.map((x) => x.ma4));
@@ -108,7 +108,7 @@ await test('7. Nối vào bảng các trường hợp: nhomTheoHoSo không trùn
 await test('8. Đồ uống khai theo công dụng: Chương 22 nằm trong 3 chương đầu của lưới và 22.02 được giữ', async () => {
   const r = await lapCacTruongHop('Thực phẩm bảo vệ sức khỏe Collagen dạng lỏng uống liền, chai 50ml');
   assert.ok(r.chuongGiu.slice(0, 3).some((c) => c.ma2 === '22'), r.chuongGiu.slice(0, 5).map((c) => c.ma2).join());
-  assert.ok([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo].includes('2202'));
+  assert.ok([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo, ...r.nhomTheoVe].includes('2202'));
 });
 
 await test('9. Chịu tải: mô tả 40.000 từ lặp chấm dưới 2 giây (quy tắc 6b)', () => {
