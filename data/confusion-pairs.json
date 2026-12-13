@@ -18746,6 +18746,88 @@
       "verified": false,
       "needsReview": true,
       "reviewNoteVi": "CEO 10/10/2026 chỉ đạo nghiên cứu 8708.99.62 cho ốp gầm Leapmotor A10/A05 (động cơ đang chốt 8708.29.95). Chưa có TB ấn định trực tiếp cho skid plate — chỉ có 8017/TB-TCHQ (tấm đệm khung xe). Chờ CEO duyệt cùng bảng data/decision-tables/8708.json."
+    },
+    {
+      "id": "NV-7307-CHAC-CHIA-PHU-KIEN-ONG",
+      "origin": "agent-evidence",
+      "group": "kim-khi",
+      "nameVi": "Chạc chia 3 / tê / khớp nối ống bằng sắt thép hoặc gang dẻo (khí nén, đường ống)",
+      "nameEn": "Iron or steel pipe tee / branch fitting (non-cast or malleable cast iron)",
+      "aliases": [
+        "chạc chia 3",
+        "chac chia 3",
+        "chạc chia",
+        "chạc ba",
+        "chạc ba ren",
+        "chạc 3 khí nén",
+        "tê khí nén",
+        "tê chia khí",
+        "nối chữ t",
+        "đầu chia khí",
+        "đầu chia hơi",
+        "pipe tee",
+        "pneumatic tee",
+        "tee fitting",
+        "phụ kiện nối ống thép",
+        "khớp nối ống thép"
+      ],
+      "chapters": [
+        "73",
+        "84"
+      ],
+      "correctHs": [
+        "7307.99.10",
+        "7307.99.90",
+        "7307.19.00"
+      ],
+      "declaredHs": [
+        "7307.21",
+        "7307.92",
+        "8481",
+        "7307"
+      ],
+      "essenceTestVi": "Phụ kiện nối ống bằng sắt/thép rèn, hàn, gia công cơ khí KHÔNG đúc dạng chạc chữ T/chữ Y/loại khác (7307.99.10 nếu đường kính trong dưới 15 cm, 7307.99.90 nếu từ 15 cm trở lên) hay phụ kiện ĐÚC bằng gang dẻo/thép đúc (7307.19.00) — phân biệt với mặt bích thép không gỉ (7307.21), khuỷu/ống cong/măng sông có ren bằng sắt thép khác (7307.92), hoặc van/vòi có cơ cấu đóng mở dòng chảy (84.81)?",
+      "rules": [
+        {
+          "ifVi": "chạc chia / nối chữ T / phụ kiện nối ống bằng sắt hoặc thép (không phải thép không gỉ), gia công không đúc, đường kính trong dưới 15 cm",
+          "hs": "7307.99.10"
+        },
+        {
+          "ifVi": "cùng loại không đúc bằng sắt hoặc thép (không phải thép không gỉ), đường kính trong từ 15 cm trở lên hoặc loại khác",
+          "hs": "7307.99.90"
+        },
+        {
+          "ifVi": "phụ kiện ghép nối ống ĐÚC bằng gang dẻo hoặc thép đúc (trừ gang không rèn được 7307.11)",
+          "hs": "7307.19.00"
+        },
+        {
+          "ifVi": "mặt bích bằng thép không gỉ (flanges, of stainless steel)",
+          "hs": "7307.21"
+        },
+        {
+          "ifVi": "khuỷu, ống cong và măng sông CÓ REN bằng sắt hoặc thép (không phải thép không gỉ)",
+          "hs": "7307.92"
+        },
+        {
+          "ifVi": "có cơ cấu van/lõi đóng mở, điều chỉnh lưu lượng hoặc áp suất (Chú giải 73.07 loại trừ mục (e))",
+          "hs": "8481"
+        }
+      ],
+      "whyMisdeclaredVi": "Chạc chia 3/tê khí nén bằng thép thường bị AI hoặc người khai nhầm sang nhóm van 84.81 (do có chữ 'khí nén') hoặc nhầm phân nhóm mặt bích thép không gỉ 7307.21 / khuỷu-măng sông có ren 7307.92, hoặc bỏ qua tách biệt gang dẻo đúc 7307.19 và ngưỡng đường kính trong dưới 15 cm (7307.99.10 vs 7307.99.90).",
+      "deliberateVi": null,
+      "girRule": "GIR 1 + GIR 6 + Chú giải 73.07 mục (e)",
+      "legalBasisVi": "CGCT HS 2022 nhóm 73.07 (bao gồm ống chữ T / ống ba nhánh, khớp nối chữ thập, và loại trừ mục (e): phụ tùng trang bị vòi, van thuộc 84.81); Biểu thuế XNK 2026 phân nhóm 7307.19.00 (phụ kiện đúc bằng gang dẻo/thép đúc), 7307.21 (mặt bích thép không gỉ), 7307.92 (khuỷu, ống cong, măng sông có ren) và 7307.99.10 (đường kính trong dưới 15 cm) / 7307.99.90 (loại khác).",
+      "sourceRefs": [],
+      "warningVi": "Phân biệt rõ: chạc chia/tê nối ống không có cơ cấu đóng mở van thuộc nhóm 73.07 (hoặc 74.12 nếu đồng, 39.17 nếu nhựa), không phải van 84.81; trong 73.07 cần tách giữa không đúc đường kính trong dưới 15 cm (7307.99.10), loại khác (7307.99.90), gang dẻo đúc (7307.19.00), mặt bích inox (7307.21) và khuỷu/măng sông có ren (7307.92). Lưu ý 7307.19/7307.99 không được giảm VAT theo NĐ 174/2025/NĐ-CP.",
+      "relatedIds": [
+        "BV-11"
+      ],
+      "examples": [
+        "chạc chia 3 hơi khí nén ren 1/4",
+        "nối chữ T sắt ren ngoài",
+        "pneumatic pipe tee fitting"
+      ],
+      "verified": false
     }
   ]
 }
