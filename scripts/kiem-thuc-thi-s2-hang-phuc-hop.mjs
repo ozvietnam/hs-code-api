@@ -50,10 +50,12 @@ for (const tep of [TEP_HPH, TEP_MC]) {
 
 const duongKhach = [...tepMa('api'), 'lib/classify.js', 'lib/engine-loop.js', 'lib/llm-tier.js', 'lib/llm.mjs'];
 const duongKhachNapS2 = duongKhach.filter((t) => {
-  const bd = baoDongBo(t, (tu, den) => (tu === 'api/classify.js' || tu === 'api/suggest.js') && den === 'lib/tri-thuc/bong-pheu-h4.js');
+  const bd = baoDongBo(t, (tu, den) => ((tu === 'api/classify.js' || tu === 'api/suggest.js') && den === 'lib/tri-thuc/bong-pheu-h4.js') || (tu === 'api/classify.js' && den === 'lib/tri-thuc/noi-ghep-chuoi.js'));
   return bd.has(TEP_HPH) || bd.has(TEP_MC);
 });
 kiem('an toàn L1: không đường khách nào nạp hai mô-đun S2', duongKhachNapS2.length === 0, duongKhachNapS2.join(', '));
+// ADR-0021: cạnh api/classify.js → lib/tri-thuc/noi-ghep-chuoi.js được miễn ở trên vì đầu nối đứng sau cờ HS_GHEP_CHUOI mặc định TẮT.
+kiem('an toàn L1: đầu nối ghép chuỗi (cạnh được miễn) mặc định tắt trong bảng cờ', docJson('data/luat/bang-co.json').co.some((c) => c.ten === 'HS_GHEP_CHUOI' && c.macDinhBat === false && c.doiQuyetDinhLLM === true));
 
 const loiDongCoNapS2 = ['lib/classify.js', 'lib/engine-loop.js', 'lib/llm-tier.js', 'lib/llm.mjs'].filter((t) => {
   const bd = baoDong(t);
