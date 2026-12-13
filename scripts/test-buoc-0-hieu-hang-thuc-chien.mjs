@@ -19,12 +19,20 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const GOC = path.resolve(__dirname, '..');
 
-const { chuanHoaB0 } = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
+const {
+  chuanHoaB0,
+  TRANG_THAI_B0,
+  trichChuoiEvidenceB0,
+  chuoiEvidenceB0,
+} = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
 const {
   hieuHangBuoc0,
   datLaiBoNhoDemBuoc0,
   TRANG_THAI_BAN_CHAT_B0,
 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
+const { danhGiaDuBanChatB0 } = require(path.join(GOC, 'lib/tri-thuc/cong-ban-chat-b0.js'));
+const { chayDuongOngB0Pheu } = require(path.join(GOC, 'lib/tri-thuc/duong-ong-b0-pheu.js'));
+const { diBacPhanLoai } = require(path.join(GOC, 'lib/tri-thuc/bo-di-bac.js'));
 const { timTriThuc } = require(path.join(GOC, 'lib/tri-thuc/cua-vao-cong.js'));
 const { searchCandidates } = require(path.join(GOC, 'lib/search-utils.js'));
 const { timCau } = require(path.join(GOC, 'lib/tri-thuc/chi-muc.js'));
@@ -221,6 +229,392 @@ async function main() {
   }
   const tongMs20Luot = performance.now() - tNhanh0;
   assert.ok(tongMs20Luot < 250, `20 lượt nóng hieuHangBuoc0 quá chậm (${tongMs20Luot.toFixed(1)} ms, ngưỡng < 250 ms)`);
+  passed += 1;
+
+  // ── Ca kiểm thử #2962 M4 / #2700 H-3: Đọc attributes.evidence & evidence ở Bước 0 -> Phễu -> Đi bậc ──
+  const KY_TU_PHAN_TRAM = String.fromCharCode(37);
+
+  // 1) Ca chuẩn OZ-2026-0560: Trước (không có evidence -> trần <= 4) vs Sau (có attributes.evidence -> trần 8)
+  const oz0560Truoc = hieuHangBuoc0('Dây thun T4024');
+  assert.ok(oz0560Truoc.tranBacChoPhep <= 4, `OZ-2026-0560 không evidence phải có trần <= 4, nhận ${oz0560Truoc.tranBacChoPhep}`);
+  assert.equal(oz0560Truoc.bonNetHinhDung.chatLieu, false, 'OZ-2026-0560 không evidence phải thiếu chất liệu');
+
+  const dauVaoOz0560 = {
+    moTaKhach: 'Dây thun T4024',
+    attributes: {
+      evidence: ['12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử'],
+    },
+  };
+  const chupOz0560Truoc = JSON.stringify(dauVaoOz0560);
+  const oz0560Sau = hieuHangBuoc0(dauVaoOz0560);
+  assert.equal(JSON.stringify(dauVaoOz0560), chupOz0560Truoc, 'hieuHangBuoc0 không được đột biến đầu vào có attributes.evidence');
+  assert.equal(oz0560Sau.bonNetHinhDung.chatLieu, true, 'OZ-2026-0560 có evidence phải đạt bonNetHinhDung.chatLieu=true');
+  assert.equal(oz0560Sau.bonNetHinhDung.dangTonTaiKichThuoc, true, 'OZ-2026-0560 có evidence phải đạt dangTonTaiKichThuoc=true');
+  assert.equal(oz0560Sau.bonNetHinhDung.congDung, true, 'OZ-2026-0560 có evidence phải đạt congDung=true');
+  assert.equal(oz0560Sau.tranBacChoPhep, 8, `OZ-2026-0560 có evidence phải mở trần 8, nhận ${oz0560Sau.tranBacChoPhep}`);
+  assert.equal(oz0560Sau.cauHoiMoCua4So.length, 0, 'OZ-2026-0560 đủ 4 nét trần 8 không được hỏi thêm câu mở cửa 4 số');
+  assert.ok(
+    String(oz0560Sau.thuocTinhDaXacMinh?.material || '').includes('TPU'),
+    `thuocTinhDaXacMinh.material phải chứa TPU, nhận: ${oz0560Sau.thuocTinhDaXacMinh?.material}`
+  );
+  assert.equal(oz0560Sau.cauTruyVanCuaA, 'dây thun', 'Phải giữ cauTruyVanCuaA ngắn gọn khi moTaKhach đã có tên hàng sạch');
+  assert.equal(oz0560Sau.laBoPhanRoi, false, 'Dây thun không được đánh nhầm laBoPhanRoi');
+
+  // Kiểm chứng evidence nhắc "linh kiện" trong công dụng không kích hoạt nhầm laBoPhanRoi hay chặn bộ phận S1b
+  const oz0560CotLinhKien = hieuHangBuoc0({
+    moTaKhach: 'Dây thun T4024',
+    attributes: {
+      evidence: ['12000 sợi/kg, nhựa TPU, dùng để cột linh kiện phụ tùng trong sản xuất điện tử'],
+    },
+  });
+  assert.equal(oz0560CotLinhKien.laBoPhanRoi, false, 'Evidence nhắc cột linh kiện không được kích hoạt nhầm laBoPhanRoi');
+  assert.equal(oz0560CotLinhKien.tranBacChoPhep, 8, 'Evidence nhắc cột linh kiện vẫn phải mở trần 8');
+  passed += 1;
+
+  // 2) Ca chayDuongOngB0Pheu với attributes.evidence dạng object bản đồ & mảng { key, valueVi } kèm chữ Hán 材质: 热塑性聚氨酯TPU
+  const kqPheuMap = await chayDuongOngB0Pheu({
+    moTa: 'Dây thun T4024',
+    attributes: {
+      evidence: {
+        chatLieu: '材质: 热塑性聚氨酯TPU',
+        congDung: 'dùng để cột sản phẩm trong sản xuất điện tử',
+        kichThuoc: '12000 sợi/kg',
+      },
+    },
+  });
+  assert.equal(kqPheuMap.dungTaiBuoc0, false, 'chayDuongOngB0Pheu (map) không được dừng tại Bước 0');
+  assert.equal(kqPheuMap.tranBacChoPhep, 8, `chayDuongOngB0Pheu (map) phải đạt trần 8, nhận ${kqPheuMap.tranBacChoPhep}`);
+  assert.ok(
+    (kqPheuMap.pheu?.ungVien4So || []).some((u) => u.ma4 === '3926'),
+    'chayDuongOngB0Pheu (map) phải có ứng viên 3926 trong phễu'
+  );
+
+  const kqPheuMang = await chayDuongOngB0Pheu({
+    moTa: 'Dây thun T4024',
+    attributes: {
+      evidence: [
+        { key: 'material', valueVi: '材质: 热塑性聚氨酯TPU' },
+        { key: 'congDung', valueVi: 'dùng để cột sản phẩm trong sản xuất điện tử' },
+        { key: 'kichThuoc', valueVi: '12000 sợi/kg' },
+      ],
+    },
+  });
+  assert.equal(kqPheuMang.dungTaiBuoc0, false, 'chayDuongOngB0Pheu (mảng {key, valueVi}) không được dừng tại Bước 0');
+  assert.equal(kqPheuMang.tranBacChoPhep, 8, `chayDuongOngB0Pheu (mảng) phải đạt trần 8, nhận ${kqPheuMang.tranBacChoPhep}`);
+  assert.ok(
+    (kqPheuMang.pheu?.ungVien4So || []).some((u) => u.ma4 === '3926'),
+    'chayDuongOngB0Pheu (mảng) phải có ứng viên 3926 trong phễu'
+  );
+  assert.ok(
+    String(kqPheuMang.buoc0?.thuocTinhDaXacMinh?.material || '').includes('TPU'),
+    'chayDuongOngB0Pheu (mảng) phải rút được chất liệu chứa TPU từ chữ Hán'
+  );
+
+  // Kiểm trực tiếp danhGiaDuBanChatB0 với chữ Hán trong attributes.evidence
+  const kqS1bZh = danhGiaDuBanChatB0({
+    moTaKhach: 'Dây thun T4024',
+    attributes: { evidence: ['材质: 热塑性聚氨酯TPU', 'dùng để cột sản phẩm trong sản xuất điện tử'] },
+  });
+  assert.equal(kqS1bZh.bonNetHinhDung.chatLieu, true, 'S1b trực tiếp phải nhận chatLieu=true từ evidence chữ Hán');
+  assert.equal(kqS1bZh.tranBacChoPhep, 8, 'S1b trực tiếp với evidence chữ Hán phải đạt trần 8');
+  passed += 1;
+
+  // 3) Ca động cơ điện: không evidence -> THIEU_DU_KIEN_B0 vs có attributes.evidence { congSuat, dienAp } -> DU_DINH_DANH
+  const dongCoTruoc = chuanHoaB0('Động cơ điện không đồng bộ 3 pha Y2-90S-4');
+  assert.equal(dongCoTruoc.trangThaiB0, TRANG_THAI_B0.THIEU_DU_KIEN_B0, 'Động cơ thiếu công suất không evidence phải ở THIEU_DU_KIEN_B0');
+  const dongCoSau = chuanHoaB0({
+    moTaKhach: 'Động cơ điện không đồng bộ 3 pha Y2-90S-4',
+    attributes: {
+      evidence: { congSuat: '1.1 kW', dienAp: '380V' },
+    },
+  });
+  assert.equal(dongCoSau.trangThaiB0, TRANG_THAI_B0.DU_DINH_DANH, 'Động cơ có attributes.evidence công suất phải đạt DU_DINH_DANH');
+  assert.ok(
+    String(dongCoSau.thuocTinhDaXacMinh?.power || '').includes('1.1 kW'),
+    `thuocTinhDaXacMinh.power phải chứa 1.1 kW, nhận: ${dongCoSau.thuocTinhDaXacMinh?.power}`
+  );
+  assert.equal(dongCoSau.thuocTinhDaXacMinh?.voltage, '380V', 'thuocTinhDaXacMinh.voltage phải là 380V');
+  passed += 1;
+
+  // 4) Ca diBacPhanLoai với chuanHoaB0 adapter nhận đúng attributes.evidence qua pha-cua-vao.js
+  const kqDiBacTruoc = await diBacPhanLoai(
+    {
+      tenHang: 'Động cơ điện không đồng bộ 3 pha Y2-90S-4',
+      nhom4DauVao: '8501',
+    },
+    { kemRuiRo: false, chuanHoaB0 }
+  );
+  assert.equal(kqDiBacTruoc.lyDoDung, 'THIEU_DU_KIEN_B0', 'diBacPhanLoai không evidence phải dừng tại THIEU_DU_KIEN_B0');
+
+  let b0NhanQuaPhaCuaVao = null;
+  const kqDiBacSau = await diBacPhanLoai(
+    {
+      tenHang: 'Động cơ điện không đồng bộ 3 pha Y2-90S-4',
+      nhom4DauVao: '8501',
+      evidence: ['động cơ 3 pha'],
+      attributes: {
+        evidence: { congSuat: '1.1 kW', dienAp: '380V' },
+      },
+    },
+    {
+      kemRuiRo: false,
+      chuanHoaB0: (arg) => {
+        b0NhanQuaPhaCuaVao = arg;
+        return chuanHoaB0(arg);
+      },
+    }
+  );
+  assert.ok(Array.isArray(b0NhanQuaPhaCuaVao?.evidence), 'pha-cua-vao.js phải truyền evidence sang chuanHoaB0');
+  assert.deepEqual(
+    b0NhanQuaPhaCuaVao?.attributes?.evidence,
+    { congSuat: '1.1 kW', dienAp: '380V' },
+    'pha-cua-vao.js phải truyền attributes.evidence sang chuanHoaB0'
+  );
+  assert.notEqual(kqDiBacSau.lyDoDung, 'THIEU_DU_KIEN_B0', 'diBacPhanLoai có attributes.evidence không được kẹt ở THIEU_DU_KIEN_B0');
+  passed += 1;
+
+  // 5) Ca phản chứng âm (chống nhiễu siêu dữ liệu, chống nhận nhầm mã đơn thành modelNumber, URL chỉ vào nguonChungCo)
+  const kqPhanChung = chuanHoaB0({
+    moTaKhach: 'Dây thun',
+    attributes: {
+      evidence: [
+        {
+          url: 'https://example.com/spec',
+          verified: true,
+          confidence: 92,
+          type: 'web',
+          text: 'Đơn OZ-2026-0560 dây thun nhựa TPU 12000 sợi/kg dùng để cột sản phẩm',
+        },
+        true,
+        92,
+      ],
+    },
+  });
+  assert.notEqual(kqPhanChung.trangThaiB0, TRANG_THAI_B0.MAU_THUAN_TEN_VA_MODEL, 'Phản chứng âm không được bật cảnh báo giả MAU_THUAN_TEN_VA_MODEL');
+  assert.equal(kqPhanChung.thuocTinhDaXacMinh.modelNumber, undefined, 'Tuyệt đối không được gán OZ-2026-0560 / true / 92 vào modelNumber');
+  const nguonEv = kqPhanChung.nguonChungCo.find((n) => n.nguon === 'attributes.evidence');
+  assert.ok(nguonEv && nguonEv.url === 'https://example.com/spec', 'URL hợp lệ phải đi vào nguonChungCo');
+  const dsEvPhanChung = trichChuoiEvidenceB0({
+    attributes: {
+      evidence: [
+        {
+          url: 'https://example.com/spec',
+          sourceUrl: 'http://127.0.0.1/noi-bo',
+          verified: true,
+          confidence: 92,
+          score: 0.98,
+          id: 'ev-01',
+          type: 'ocr',
+          text: 'nhựa TPU',
+        },
+        [['mức sâu 3 hợp lệ']],
+        [[['mức sâu 4 phải bỏ']]],
+      ],
+    },
+  });
+  assert.deepEqual(dsEvPhanChung, ['nhựa TPU', 'mức sâu 3 hợp lệ'], 'trichChuoiEvidenceB0 phải lọc sạch siêu dữ liệu và chặn mảng sâu > 3');
+  const ds50 = Array.from({ length: 50 }, (_, i) => `thông số ${i} nhựa TPU dài 100mm công nghiệp`);
+  assert.equal(trichChuoiEvidenceB0({ evidence: ds50 }).length, 40, 'trichChuoiEvidenceB0 giới hạn tối đa 40 chuỗi');
+  assert.ok(chuoiEvidenceB0({ evidence: ds50 }).length <= 2000, 'chuoiEvidenceB0 giới hạn tối đa 2000 ký tự');
+
+  // Cứu moTaKhach rỗng nghĩa nhờ evidence có bản chất thật
+  const kqCuuRong = hieuHangBuoc0({
+    moTaKhach: 'hàng mẫu',
+    attributes: { evidence: ['dây thun nhựa TPU 12000 sợi/kg dùng để cột sản phẩm'] },
+  });
+  assert.equal(kqCuuRong.tranBacChoPhep, 8, 'moTaKhach rỗng nghĩa nhưng evidence có bản chất phải mở trần 8');
+  assert.ok(kqCuuRong.cauTruyVanCuaA && !/^hàng\s*mẫu$/i.test(kqCuuRong.cauTruyVanCuaA), 'Phải cứu cauTruyVanCuaA từ evidence');
+  passed += 1;
+
+  // 6) Bất biến SHA-256 trên 15 ca đa dạng khi KHÔNG truyền evidence / attributes.evidence + 0 ký tự phần trăm ASCII
+  const muoiNamCaBatBien = [
+    'Dây thun T4024',
+    'Động cơ điện không đồng bộ 3 pha Y2-90S-4',
+    'Máy nén khí Atlas Copco GA22VSD',
+    'bơm nước ly tâm trục ngang công suất 1.5kW vỏ nhôm',
+    'tấm nhựa chống tĩnh điện màu đen kích thước 500x500mm',
+    'bộ chuyển đổi nguồn điện xoay chiều sang một chiều 24V 5A',
+    'vòng đệm làm kín chịu dầu đường kính trong 30mm dùng cho máy',
+    'Phụ kiện hàng mẫu linh kiện',
+    '【厂家直销】304不锈钢厨房冷水水龙头 DN15 现货包邮',
+    '【厂家直销】直流电机 24V 铝合金外壳 现货包邮',
+    'bộ lọc khí AR2000',
+    'móng tay giả',
+    'Tấm lót chống trượt sàn xưởng kích thước 500x300x5mm',
+    'Bo mạch điện tử điều khiển thay thế kích thước 120x80mm',
+    {
+      moTaKhach: 'Dung môi etyl axetat đóng phuy 180 kg',
+      duLieuHoaChat: { cas: '141-78-6', tenHoaHoc: 'Ethyl acetate', doTinhKhiet: '99,5 phần trăm', trangThaiVatLy: 'chất lỏng' },
+    },
+  ];
+  for (const mau of muoiNamCaBatBien) {
+    const banChup = JSON.stringify(mau);
+    const s1Lan1 = chuanHoaB0(mau);
+    const s1Lan2 = chuanHoaB0(typeof mau === 'string' ? mau : { ...mau });
+    const b0Lan1 = hieuHangBuoc0(mau);
+    const b0Lan2 = hieuHangBuoc0(typeof mau === 'string' ? mau : { ...mau });
+    assert.equal(JSON.stringify(mau), banChup, 'Đầu vào gốc tuyệt đối không bị đột biến');
+    const shaS1A = crypto.createHash('sha256').update(JSON.stringify(s1Lan1)).digest('hex');
+    const shaS1B = crypto.createHash('sha256').update(JSON.stringify(s1Lan2)).digest('hex');
+    const shaB0A = crypto.createHash('sha256').update(JSON.stringify(b0Lan1)).digest('hex');
+    const shaB0B = crypto.createHash('sha256').update(JSON.stringify(b0Lan2)).digest('hex');
+    assert.equal(shaS1A, shaS1B, `SHA-256 chuanHoaB0 bất biến trên ca: ${banChup}`);
+    assert.equal(shaB0A, shaB0B, `SHA-256 hieuHangBuoc0 bất biến trên ca: ${banChup}`);
+    assert.equal(JSON.stringify(s1Lan1).includes(KY_TU_PHAN_TRAM), false, 'chuanHoaB0 0 ký tự phần trăm');
+    assert.equal(JSON.stringify(b0Lan1).includes(KY_TU_PHAN_TRAM), false, 'hieuHangBuoc0 0 ký tự phần trăm');
+  }
+
+  // Kiểm 0 ký tự phần trăm trong toàn bộ JSON đầu ra kể cả khi evidence chứa ký tự phần trăm
+  const dauVaoCoPhanTram = {
+    moTaKhach: 'Dây thun T4024',
+    attributes: {
+      evidence: [
+        `nhựa TPU 100${KY_TU_PHAN_TRAM}, độ tinh khiết 99.5${KY_TU_PHAN_TRAM}, 12000 sợi/kg, dùng để cột sản phẩm`,
+      ],
+    },
+  };
+  const s1PhanTram = chuanHoaB0(dauVaoCoPhanTram);
+  const b0PhanTram = hieuHangBuoc0(dauVaoCoPhanTram);
+  const s1bPhanTram = danhGiaDuBanChatB0(dauVaoCoPhanTram);
+  assert.equal(JSON.stringify(s1PhanTram).includes(KY_TU_PHAN_TRAM), false, 'chuanHoaB0 phải khử sạch 100 phần trăm ký tự phần trăm từ evidence');
+  assert.equal(JSON.stringify(b0PhanTram).includes(KY_TU_PHAN_TRAM), false, 'hieuHangBuoc0 phải khử sạch 100 phần trăm ký tự phần trăm từ evidence');
+  assert.equal(JSON.stringify(s1bPhanTram).includes(KY_TU_PHAN_TRAM), false, 'danhGiaDuBanChatB0 phải khử sạch 100 phần trăm ký tự phần trăm từ evidence');
+  assert.equal(s1PhanTram.thuocTinhDaXacMinh.doTinhKhiet, '99.5 phần trăm', 'Độ tinh khiết rút từ evidence phải đổi ký tự phần trăm thành chữ');
+  passed += 1;
+
+  // 7) Các ca phản chứng sâu theo audit vòng 1 (BLOCKING-1/2/3, MEDIUM-4/5, LOW)
+  // 7a. BLOCKING-1: evidence công dụng chứa "linh kiện phụ tùng" (object bản đồ & mảng {key, valueVi}) không bật boPhanThieuMayChu
+  for (const evCongDung of [
+    {
+      chatLieu: 'nhựa TPU',
+      kichThuoc: '12000 sợi/kg',
+      congDung: 'dùng để cột linh kiện phụ tùng trong sản xuất điện tử',
+    },
+    [
+      { key: 'congDung', valueVi: 'dùng để cột linh kiện phụ tùng trong sản xuất điện tử' },
+      { key: 'chatLieu', valueVi: 'nhựa TPU' },
+      { key: 'kichThuoc', valueVi: '12000 sợi/kg' },
+    ],
+  ]) {
+    const dauVaoB1 = { moTaKhach: 'Dây thun T4024', attributes: { evidence: evCongDung } };
+    const kqS1bB1 = danhGiaDuBanChatB0(dauVaoB1);
+    const kqB0B1 = hieuHangBuoc0(dauVaoB1);
+    const kqPipeB1 = await chayDuongOngB0Pheu({ moTa: 'Dây thun T4024', attributes: { evidence: evCongDung } });
+    assert.equal(kqS1bB1.tranBacChoPhep, 8, 'BLOCKING-1: danhGiaDuBanChatB0 phải đạt trần 8');
+    assert.equal(kqS1bB1.cauHoiMoCua4So.length, 0, 'BLOCKING-1: danhGiaDuBanChatB0 không bật câu hỏi CHUYEN_VIEN_XNK');
+    assert.equal(kqB0B1.tranBacChoPhep, 8, 'BLOCKING-1: hieuHangBuoc0 phải đạt trần 8');
+    assert.equal(kqB0B1.laBoPhanRoi, false, 'BLOCKING-1: hieuHangBuoc0 không bật laBoPhanRoi');
+    assert.equal(kqPipeB1.tranBacChoPhep, 8, 'BLOCKING-1: chayDuongOngB0Pheu phải đạt trần 8');
+  }
+  passed += 1;
+
+  // 7b. BLOCKING-2: thứ tự ưu tiên modelNumber từ moTaKhach + ranh giới từ + chặn TPU/web/plastic/OZ-xxxx + ngữ cảnh máy chủ
+  for (const evMau of [
+    'polymerType: TPU, dùng để cột sản phẩm',
+    'subtype: PA66, nhựa TPU',
+    'type: web, nhựa TPU',
+    'type: plastic, dùng để cột sản phẩm',
+    'Đơn hàng mã hàng: OZ-2026-0560 dây thun nhựa TPU',
+  ]) {
+    const rCoT4024 = chuanHoaB0({ moTaKhach: 'Dây thun T4024', attributes: { evidence: [evMau] } });
+    assert.equal(rCoT4024.thuocTinhDaXacMinh.modelNumber, 'T4024', `BLOCKING-2: phải giữ modelNumber T4024 với "${evMau}"`);
+    assert.equal(rCoT4024.cauTruyVanCuaA, 'dây thun', `BLOCKING-2: phải giữ cauTruyVanCuaA gọn với "${evMau}"`);
+    const rKhongT4024 = chuanHoaB0({ moTaKhach: 'Dây thun', attributes: { evidence: [evMau] } });
+    assert.equal(rKhongT4024.thuocTinhDaXacMinh.modelNumber, undefined, `BLOCKING-2: không gán model rác từ "${evMau}"`);
+  }
+  const rMayChu = chuanHoaB0({
+    moTaKhach: 'Bộ lọc khí',
+    attributes: { evidence: ['dùng cho van điều áp model: AR2000, vỏ nhựa'] },
+  });
+  assert.equal(rMayChu.thuocTinhDaXacMinh.modelNumber, undefined, 'BLOCKING-2: không nhận model máy chủ làm modelNumber của mặt hàng');
+  assert.notEqual(rMayChu.trangThaiB0, TRANG_THAI_B0.MAU_THUAN_TEN_VA_MODEL, 'BLOCKING-2: không báo mâu thuẫn giả với model máy chủ');
+  assert.equal(rMayChu.mauThuan.length, 0, 'BLOCKING-2: mauThuan phải rỗng với ngữ cảnh dùng cho máy chủ');
+  passed += 1;
+
+  // 7c. BLOCKING-3: attributes.evidence không được tính làm bằng chứng xác minh model ngoài (coModel / coModelThucChung)
+  const kqB3a = hieuHangBuoc0({
+    moTaKhach: 'Phụ kiện linh kiện mã sp: AB1234',
+    attributes: { evidence: ['mã sp: AB1234'] },
+  });
+  assert.equal(kqB3a.tranBacChoPhep, 0, 'BLOCKING-3a: hàng rỗng lặp mã trong evidence vẫn phải dừng trần 0');
+  assert.equal(kqB3a.cauTruyVanCuaA, null, 'BLOCKING-3a: hàng rỗng lặp mã trong evidence phải giữ cauTruyVanCuaA=null');
+
+  const kqB3b = danhGiaDuBanChatB0({
+    moTaKhach: 'Hàng mẫu OZ-2026-0560',
+    attributes: { evidence: ['Đơn OZ-2026-0560'] },
+  });
+  assert.equal(kqB3b.tranBacChoPhep, 0, 'BLOCKING-3b: danhGiaDuBanChatB0 không tự xác thực mã đơn qua evidence');
+  assert.equal(kqB3b.cauTruyVanCuaA, null, 'BLOCKING-3b: cauTruyVanCuaA phải là null');
+  assert.equal(kqB3b.trangThaiBanChat, TRANG_THAI_BAN_CHAT_B0.RONG_CA_HAI_BAN_CHAT, 'BLOCKING-3b: phải giữ RONG_CA_HAI_BAN_CHAT');
+  passed += 1;
+
+  // 7d. MEDIUM-4: không bỏ sót trường không rỗng trong object entry (valueVi rỗng, quote đi kèm value/fact)
+  assert.deepEqual(
+    trichChuoiEvidenceB0({ attributes: { evidence: [{ valueVi: '', text: 'nhựa TPU' }] } }),
+    ['nhựa TPU'],
+    'MEDIUM-4a: valueVi rỗng phải rơi xuống text không rỗng'
+  );
+  const kqM4b = trichChuoiEvidenceB0({
+    attributes: { evidence: [{ key: 'material', value: 'nhựa TPU', quote: '12000 sợi/kg dùng để cột sản phẩm' }] },
+  });
+  assert.ok(
+    kqM4b.includes('nhựa TPU') && kqM4b.includes('12000 sợi/kg dùng để cột sản phẩm'),
+    `MEDIUM-4b: phải giữ đủ cả value lẫn quote, nhận: ${JSON.stringify(kqM4b)}`
+  );
+  const kqM4c = trichChuoiEvidenceB0({
+    attributes: { evidence: [{ fact: '12000 sợi/kg', quote: 'nhựa TPU' }] },
+  });
+  assert.ok(
+    kqM4c.includes('12000 sợi/kg') && kqM4c.includes('nhựa TPU'),
+    `MEDIUM-4c: phải giữ đủ cả fact lẫn quote, nhận: ${JSON.stringify(kqM4c)}`
+  );
+  passed += 1;
+
+  // 7e. MEDIUM-5: dừng sớm thật bằng || trên mảng 500 phần tử getter ngắn (không đọc hết 500)
+  let soLanDocGetter = 0;
+  const mang500Getter = [];
+  for (let i = 0; i < 500; i += 1) {
+    Object.defineProperty(mang500Getter, i, {
+      enumerable: true,
+      get() {
+        soLanDocGetter += 1;
+        return `mục ${i} nhựa TPU`;
+      },
+    });
+  }
+  const kqM5 = trichChuoiEvidenceB0({ attributes: { evidence: mang500Getter } });
+  assert.equal(kqM5.length, 40, 'MEDIUM-5: mảng 500 phần tử dừng đúng trần 40 chuỗi');
+  assert.ok(soLanDocGetter <= 41, `MEDIUM-5: phải dừng sớm (chỉ đọc <= 41 getter, thực tế đọc ${soLanDocGetter}/500)`);
+  passed += 1;
+
+  // 7f. LOW: không bắt ngày 15/06/2026 làm pipeDiameter, cắt gọn cứu câu dài theo dấu phẩy, URL fallback 0 ký tự phần trăm
+  const kqNgay = chuanHoaB0({
+    moTaKhach: 'Dây thun',
+    attributes: { evidence: ['Ngày nhập 15/06/2026 nhựa TPU dùng để cột sản phẩm'] },
+  });
+  assert.equal(kqNgay.thuocTinhDaXacMinh.pipeDiameter, undefined, 'LOW-1: không được bắt ngày 15/06/2026 làm pipeDiameter');
+  const kqRen = chuanHoaB0({
+    moTaKhach: 'Van bi',
+    attributes: { evidence: ['đầu nối ren G1/2 bằng đồng thau'] },
+  });
+  assert.equal(kqRen.thuocTinhDaXacMinh.pipeDiameter, 'G1/2', 'LOW-1: vẫn bắt đúng pipeDiameter khi có tiền tố ren/G');
+
+  const kqCuuDai = chuanHoaB0({
+    moTaKhach: '',
+    attributes: {
+      evidence: ['Dây thun cột sản phẩm bằng nhựa TPU, quy cách đóng gói 12000 sợi/kg dùng trong sản xuất công nghiệp điện tử'],
+    },
+  });
+  assert.ok(
+    kqCuuDai.cauTruyVanCuaA && kqCuuDai.cauTruyVanCuaA.length <= 60,
+    `LOW-2: cứu câu dài từ evidence phải cắt gọn <= 60 ký tự, nhận (${kqCuuDai.cauTruyVanCuaA?.length}): ${kqCuuDai.cauTruyVanCuaA}`
+  );
+
+  const kqUrlMaHoa = chuanHoaB0({
+    moTaKhach: 'Dây thun',
+    attributes: { evidence: [{ url: `https://example.com/spec${KY_TU_PHAN_TRAM}20sheet${KY_TU_PHAN_TRAM}25.pdf` }] },
+  });
+  assert.equal(JSON.stringify(kqUrlMaHoa).includes(KY_TU_PHAN_TRAM), false, 'LOW-3: URL fallback trong nguonChungCo không lọt ký tự phần trăm');
   passed += 1;
 
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;
