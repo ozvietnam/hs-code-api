@@ -7,7 +7,7 @@
 // Đếm: nhóm đúng có mặt trong danh sách trả về, đứng đầu, trong 3 đầu.
 // Thước đo "KHÔNG LỌT" (CEO 13/12): nhóm đúng còn trong tập giữ lại hay không, và tập đó to bao nhiêu:
 //   tầng 1 = bảng xếp hạng; + nhomDaThay (nhóm phễu đã thấy); + nhomConLai (nhóm "chưa chi tiết ở nơi khác" của các chương có mặt);
-//   chương đúng có trong chuongGiu (3, 5, 8 chương đầu, mọi chương).
+//   + nhomTheoHoSo (nhóm theo hồ sơ chữ, lib/tri-thuc/ho-so-chu.js); chương đúng có trong chuongGiu (3, 5, 8 chương đầu, mọi chương).
 // Hai loại ca phải soi từng ca:
 //   BI_BAC_NHAM : nhóm đúng bị gạch vì vật liệu (mục tiêu 0 ca, còn một ca thì kịch bản thoát mã 1);
 //   TUT         : cách (a) có nhóm đúng trong 10 đầu mà cách (b) không còn (mục tiêu 0 ca, còn một ca thì thoát mã 1).
@@ -63,7 +63,7 @@ function napBo(ten) {
 async function doBo(ten) {
   const ds = napBo(ten);
   const boKenh = ten === '4so200' ? [] : ['K_TIEN_LE'];
-  const kq = { bo: ten, soCa: ds.length, a: { co: 0, t1: 0, t3: 0 }, b: { co: 0, t1: 0, t3: 0 }, soCachDoc: 0, ms: 0, biBacNham: [], tut: [], giu: { t12: 0, t123: 0, ch3: 0, ch5: 0, ch8: 0, chMoi: 0, soNhom: 0, soChuong: 0, lonNhat: 0 } };
+  const kq = { bo: ten, soCa: ds.length, a: { co: 0, t1: 0, t3: 0 }, b: { co: 0, t1: 0, t3: 0 }, soCachDoc: 0, ms: 0, biBacNham: [], tut: [], giu: { t12: 0, t123: 0, t1234: 0, ch3: 0, ch5: 0, ch8: 0, chMoi: 0, soNhom: 0, soChuong: 0, lonNhat: 0 } };
   for (const c of ds) {
     const t0 = Date.now();
     const r = await lapCacTruongHop(c.ten, { boKenh });
@@ -79,9 +79,11 @@ async function doBo(ten) {
     const t123 = [...t12, ...(r.nhomConLai || [])];
     if (t12.some((m) => c.nhomDung.includes(m))) kq.giu.t12 += 1;
     if (t123.some((m) => c.nhomDung.includes(m))) kq.giu.t123 += 1;
+    const t1234 = [...t123, ...(r.nhomTheoHoSo || [])];
+    if (t1234.some((m) => c.nhomDung.includes(m))) kq.giu.t1234 += 1;
     const hc = (r.chuongGiu || []).findIndex((x) => c.nhomDung.some((m) => m.slice(0, 2) === x.ma2));
     if (hc >= 0) { kq.giu.chMoi += 1; if (hc < 3) kq.giu.ch3 += 1; if (hc < 5) kq.giu.ch5 += 1; if (hc < 8) kq.giu.ch8 += 1; }
-    kq.giu.soNhom += t123.length; kq.giu.soChuong += (r.chuongGiu || []).length; kq.giu.lonNhat = Math.max(kq.giu.lonNhat, r.kichThuoc || 0);
+    kq.giu.soNhom += t1234.length; kq.giu.soChuong += (r.chuongGiu || []).length; kq.giu.lonNhat = Math.max(kq.giu.lonNhat, r.kichThuoc || 0);
     const bac = r.biBac.filter((x) => c.nhomDung.includes(x.ma4)).map((x) => x.ma4);
     if (bac.length) kq.biBacNham.push({ id: c.id, ten: c.ten.slice(0, 90), nhomDung: c.nhomDung, biBac: bac, vatLieu: r.banChat.vatLieuNoiRo });
     else if (va >= 0 && va < 10 && vb < 0) kq.tut.push({ id: c.id, ten: c.ten.slice(0, 70), nhomDung: c.nhomDung, hangCu: va + 1 });
@@ -103,7 +105,7 @@ for (const ten of cacBo) {
   console.log(`[${k.bo}] ${k.soCa} ca | trung bình ${(k.soCachDoc / (k.soCa || 1)).toFixed(1)} cách đọc/ca | ${(k.ms / (k.soCa || 1)).toFixed(0)} ms/ca`);
   console.log(`    (a) một cách đọc:   nhóm đúng có mặt ${k.a.co}/${k.soCa} | đứng đầu ${k.a.t1} | trong 3 đầu ${k.a.t3}`);
   console.log(`    (b) nhiều cách đọc: nhóm đúng có mặt ${k.b.co}/${k.soCa} | đứng đầu ${k.b.t1} | trong 3 đầu ${k.b.t3}`);
-  console.log(`    KHÔNG LỌT: tầng 1 ${k.b.co} | + nhóm đã thấy ${k.giu.t12} | + nhóm còn lại ${k.giu.t123} (trung bình giữ ${(k.giu.soNhom / (k.soCa || 1)).toFixed(1)} nhóm/ca) | chương đúng trong 3 chương đầu ${k.giu.ch3}, 5 chương ${k.giu.ch5}, 8 chương ${k.giu.ch8}, mọi chương đã thấy ${k.giu.chMoi} (trung bình ${(k.giu.soChuong / (k.soCa || 1)).toFixed(1)} chương/ca) | gói lớn nhất ${k.giu.lonNhat} byte`);
+  console.log(`    KHÔNG LỌT: tầng 1 ${k.b.co} | + nhóm đã thấy ${k.giu.t12} | + nhóm còn lại ${k.giu.t123} | + nhóm theo hồ sơ chữ ${k.giu.t1234} (trung bình giữ ${(k.giu.soNhom / (k.soCa || 1)).toFixed(1)} nhóm/ca) | chương đúng trong 3 chương đầu ${k.giu.ch3}, 5 chương ${k.giu.ch5}, 8 chương ${k.giu.ch8}, mọi chương giữ ${k.giu.chMoi} (trung bình ${(k.giu.soChuong / (k.soCa || 1)).toFixed(1)} chương/ca) | gói lớn nhất ${k.giu.lonNhat} byte`);
   console.log(`    BI_BAC_NHAM: ${k.biBacNham.length} ca | TUT (cách cũ có, cách mới mất): ${k.tut.length} ca`);
   for (const s of k.biBacNham) console.log(`      BI_BAC_NHAM ${JSON.stringify(s)}`);
   for (const s of k.tut.slice(0, 20)) console.log(`      TUT ${JSON.stringify(s)}`);

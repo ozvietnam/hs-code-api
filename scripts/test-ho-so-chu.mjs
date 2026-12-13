@@ -1,0 +1,126 @@
+import './test-isolate-data.mjs';
+// scripts/test-ho-so-chu.mjs — Cổng của "hồ sơ chữ" (lib/tri-thuc/ho-so-chu.js): lớp hiểu mô tả theo chương và nhóm.
+//   1. Chỉ mục chấm đúng trên ví dụ nhỏ, tất định.
+//   2. CHỐNG RÒ: thông báo nửa THU và bản ghi hỏng không bao giờ được nạp vào hồ sơ.
+//   3. Hồ sơ thật: chữ luật kéo mô tả về đúng chương dù không có cụm nào trùng trọn tên nhóm.
+//   4. Nối vào bảng các trường hợp: thêm nhomTheoHoSo và chuongGiu, không trùng tầng, dưới trần, hồ sơ hỏng không làm hỏng bảng.
+// Chỉ đọc, 0 lượt LLM, không mạng.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const H = require('../lib/tri-thuc/ho-so-chu');
+const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+const { lapCacTruongHop, TRAN_KICH_THUOC } = require('../lib/tri-thuc/cac-truong-hop');
+
+let passed = 0;
+let failed = 0;
+async function test(ten, fn) {
+  try { await fn(); passed += 1; console.log(`PASS ${ten}`); } catch (e) { failed += 1; console.log(`FAIL ${ten} — ${String(e && e.message || e).slice(0, 400)}`); }
+}
+
+await test('1. Chỉ mục: tài liệu chứa cụm hiếm của câu hỏi đứng đầu; cụm ai cũng có thì không quyết; không khớp gì thì rỗng', () => {
+  const cm = H.taoChiMuc();
+  cm.them('A', 'thép cán phẳng không hợp kim dạng cuộn');
+  cm.them('B', 'vải dệt thoi từ bông dạng cuộn');
+  cm.them('C', 'pho mát và curd dạng cuộn');
+  assert.equal(cm.cham('vải bông dệt thoi', 3)[0].ma, 'B');
+  assert.equal(cm.cham('thép không hợp kim', 3)[0].ma, 'A');
+  assert.deepEqual(cm.cham('xyz không có chữ nào', 3).filter((x) => x.ma === 'C'), []);
+  assert.deepEqual(cm.cham('qwerty', 3), []);
+  assert.deepEqual(cm.cham('vải bông dệt thoi', 3), cm.cham('vải bông dệt thoi', 3), 'tất định');
+});
+
+await test('2. Cụm dài nhất hai âm tiết; chữ số và dấu câu không thành cụm', () => {
+  assert.deepEqual(H.cacCum('Thép cán nóng 600mm'), ['thép', 'thép cán', 'cán', 'cán nóng', 'nóng', 'nóng mm', 'mm']);
+  assert.deepEqual(H.cacCum('12 34, 56'), []);
+});
+
+await test('3. CHỐNG RÒ: thông báo nửa THU, bản ghi không số và bản ghi hỏng không được nạp; chỉ nửa DUC được nạp', () => {
+  const soDuc = '7297/TB-TCHQ';
+  const soThu = '651/TB-TCHQ';
+  assert.equal(nuaCuaSo(soDuc), 'DUC');
+  assert.equal(nuaCuaSo(soThu), 'THU');
+  const kho = {
+    84131100: [
+      { tbTchqNumber: soDuc, sourceType: 'TB-TCHQ', productName: 'Zzqxduc bơm thử nghiệm nửa đúc' },
+      { tbTchqNumber: soThu, sourceType: 'TB-TCHQ', productName: 'Wwkvthu bơm thử nghiệm nửa thử' },
+      { tbTchqNumber: '', sourceType: 'TB-TCHQ', productName: 'Ppmjkhongso bơm không có số thông báo' },
+      { tbTchqNumber: soDuc, sourceType: 'TB-TCHQ', productName: '[SKIP: theo phụ lục đính kèm - không có data mô tả] Hhgthong' },
+    ],
+  };
+  const hs = H.dungHoSoChu({ nguon: ['TB_NUA_DUC'], khoThongBao: kho });
+  assert.equal(hs.thongKe.TB_NUA_DUC, 1);
+  assert.equal(hs.chamNhom('zzqxduc', 5)[0].ma4, '8413', 'chữ của nửa DUC phải tìm được');
+  assert.deepEqual(hs.chamNhom('wwkvthu', 5), [], 'chữ chỉ có ở nửa THU không được có trong hồ sơ');
+  assert.deepEqual(hs.chamNhom('ppmjkhongso', 5), []);
+  assert.deepEqual(hs.chamNhom('hhgthong', 5), []);
+});
+
+const hs = H.hoSoChu();
+await test('4. Hồ sơ thật: đủ chương và nhóm, ba nguồn đều có chữ, không Chương 98', () => {
+  const tk = hs.thongKe;
+  assert.ok(tk.soChuong >= 95 && tk.soChuong <= 97, `số chương ${tk.soChuong}`);
+  assert.ok(tk.soNhom >= 1200, `số nhóm ${tk.soNhom}`);
+  assert.ok(tk.LUAT > 40000 && tk.THUC_THE > 20000 && tk.TB_NUA_DUC > 2000 && tk.tbBoViNuaThu > 2000, JSON.stringify(tk));
+  assert.ok(!hs.chamChuong('hàng hoá thuộc chương 98 ưu đãi riêng', 97).some((c) => c.ma2 === '98'));
+  assert.equal(H.hoSoChu(), hs, 'dựng một lần, dùng lại');
+});
+
+await test('5. Hồ sơ thật kéo mô tả về đúng chương: thép, vải dệt kim, đồ uống, dược chất, bơm', () => {
+  for (const [moTa, chuong, trongDau] of [
+    ['Thép cuộn không hợp kim cán nóng chưa phủ mạ', '72', 1],
+    ['Vải dệt kim đan dọc từ sợi filament polyester', '60', 3],
+    ['Nước giải khát có ga không cồn đóng lon 330ml', '22', 3],
+    ['Máy bơm nước ly tâm dùng điện 1,5 kW', '84', 3],
+    ['Thuốc viên nén chứa hoạt chất kháng sinh, đóng vỉ để bán lẻ', '30', 3],
+  ]) {
+    const xep = hs.chamChuong(moTa, 12).map((c) => c.ma2);
+    const h = xep.indexOf(chuong);
+    assert.ok(h >= 0 && h < trongDau, `"${moTa}": chương ${chuong} đứng hạng ${h + 1}, cần trong ${trongDau} đầu (${xep.slice(0, 5)})`);
+  }
+});
+
+await test('6. Hồ sơ nhóm: nhóm đúng nằm trong 40 nhóm đầu với mô tả không trùng trọn tên nhóm', () => {
+  for (const [moTa, nhom] of [['Thép cuộn không hợp kim cán nóng chưa phủ mạ rộng 1200 mm', '7208'], ['Nước giải khát có ga không cồn đóng lon', '2202'], ['Máy bơm nước ly tâm dùng điện', '8413']]) {
+    assert.ok(hs.chamNhom(moTa, 40).some((x) => x.ma4 === nhom), `"${moTa}" không ra ${nhom}`);
+  }
+  assert.ok(hs.chamNhom('thép', 1000).every((x, i, a) => i === 0 || a[i - 1].diem >= x.diem), 'xếp giảm dần');
+});
+
+await test('7. Nối vào bảng các trường hợp: nhomTheoHoSo không trùng tầng khác, chương theo hồ sơ đứng trước, gói dưới trần', async () => {
+  for (const q of ['Thực phẩm bảo vệ sức khỏe Collagen dạng lỏng uống liền, chai 50ml', 'Moxifloxacin hydrochloride nguyên liệu sản xuất thuốc', 'Bẫy chuột / Nhựa / Bẫy chuột']) {
+    const r = await lapCacTruongHop(q);
+    const tat = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    assert.ok(r.nhomTheoHoSo.length >= 1, `${q}: không có nhóm theo hồ sơ`);
+    assert.equal(new Set(tat).size, tat.length, `${q}: một nhóm nằm ở hai tầng`);
+    const bac = new Set(r.biBac.map((x) => x.ma4));
+    assert.ok(tat.every((m) => /^\d{4}$/.test(m) && !bac.has(m)));
+    assert.equal(r.thongKe.soNhomGiu, tat.length);
+    assert.equal(r.thongKe.soNhomTheoHoSo, r.nhomTheoHoSo.length);
+    assert.ok(r.chuongGiu.length >= 12 && r.chuongGiu.slice(0, 12).every((c) => typeof c.diemHoSo === 'number'), 'chương theo hồ sơ đứng trước');
+    assert.equal(new Set(r.chuongGiu.map((c) => c.ma2)).size, r.chuongGiu.length, 'chương không lặp');
+    assert.ok(r.kichThuoc <= TRAN_KICH_THUOC, `${q}: gói ${r.kichThuoc} byte`);
+    assert.ok(r.huongDan.includes('nhomTheoHoSo'));
+  }
+});
+
+await test('8. Đồ uống khai theo công dụng: Chương 22 nằm trong 3 chương đầu của lưới và 22.02 được giữ', async () => {
+  const r = await lapCacTruongHop('Thực phẩm bảo vệ sức khỏe Collagen dạng lỏng uống liền, chai 50ml');
+  assert.ok(r.chuongGiu.slice(0, 3).some((c) => c.ma2 === '22'), r.chuongGiu.slice(0, 5).map((c) => c.ma2).join());
+  assert.ok([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo].includes('2202'));
+});
+
+await test('9. Chịu tải: mô tả 40.000 từ lặp chấm dưới 2 giây (quy tắc 6b)', () => {
+  for (const tu of ['thép ', 'vải dệt ', 'a b ', '12 ']) {
+    const t0 = Date.now();
+    hs.chamChuong(tu.repeat(40000), 12);
+    hs.chamNhom(tu.repeat(40000), 40);
+    H.cacCum(tu.repeat(40000));
+    const ms = Date.now() - t0;
+    assert.ok(ms < 2000, `"${tu.trim()}" mất ${ms} ms`);
+  }
+});
+
+console.log(`test-ho-so-chu: ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

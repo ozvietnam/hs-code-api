@@ -66,11 +66,14 @@ await test('5. Không làm mất cái đã có: 10 nhóm đầu của cách đ�
 await test('6. Nhóm trái vật liệu khách nói rõ được tách ra biBac kèm câu luật; hàng nhiều vật liệu thì không bác', async () => {
   const tim = async () => ['7326', '3926', '4421'];
   const nhua = await lapCacTruongHop('Bẫy chuột / Nhựa / Bẫy chuột', { timRo: tim, timThucThe: khongThucThe });
-  assert.deepEqual(nhua.biBac.map((x) => x.ma4).sort(), ['4421', '7326']);
+  // Nhóm phễu đã thấy mà trái vật liệu (không có khoá `tu`); nhóm còn lại và nhóm theo hồ sơ bị bác mang khoá `tu`.
+  assert.deepEqual(nhua.biBac.filter((x) => !x.tu).map((x) => x.ma4).sort(), ['4421', '7326']);
+  assert.ok(nhua.biBac.filter((x) => x.tu).every((x) => ['NHOM_CON_LAI', 'HO_SO'].includes(x.tu) && x.lyDo));
   assert.ok(nhua.biBac.every((x) => /^bieu:\d{4}$/.test(x.cau)));
   assert.deepEqual(nhua.truongHop.map((x) => x.ma4), ['3926']);
   const haiVatLieu = await lapCacTruongHop('Bộ nồi / thép không gỉ, tay cầm nhựa / đồ dùng nhà bếp', { timRo: async () => ['7323', '3924'], timThucThe: khongThucThe });
-  assert.deepEqual(haiVatLieu.biBac, []);
+  assert.deepEqual(haiVatLieu.biBac.filter((x) => !x.tu), []);
+  assert.ok(!haiVatLieu.biBac.some((x) => ['7323', '3924'].includes(x.ma4)), 'hàng hai vật liệu: nhóm của cả hai vật liệu đều không bị bác');
 });
 
 await test('7. Hàng nói rõ là bộ phận: nơi nhận bộ phận theo lời văn Biểu thuế thành một vòng BO_PHAN, có trích', async () => {
@@ -135,24 +138,28 @@ await test('12. Nhóm "còn lại" của chương rút từ chữ tên nhóm: 21
   assert.ok(nhomConLaiCuaChuong('73').every((m) => /^73\d{2}$/.test(m)));
 });
 
-await test('13. Lưới giữ ba tầng: nhóm đã thấy, nhóm còn lại của chương có mặt, chương đã thấy; không trùng, không mất, dưới trần', async () => {
+await test('13. Lưới giữ: nhóm đã thấy, nhóm còn lại của chương có mặt, nhóm theo hồ sơ chữ, chương cần giữ; không trùng, không mất, dưới trần', async () => {
   for (const q of ['Chất phụ gia ADDICTIVE TI dùng trong sản xuất nhựa', 'Bẫy chuột / Nhựa / Bẫy chuột', 'Thực phẩm bảo vệ sức khỏe dạng viên nang']) {
     const r = await lapCacTruongHop(q);
     const t1 = r.truongHop.map((x) => x.ma4);
     assert.ok(Array.isArray(r.nhomDaThay) && Array.isArray(r.nhomConLai) && Array.isArray(r.chuongGiu), 'đủ ba khoá lưới');
-    const tat = [...t1, ...r.nhomDaThay, ...r.nhomConLai];
+    assert.ok(Array.isArray(r.nhomTheoHoSo), 'có khoá nhomTheoHoSo');
+    const tat = [...t1, ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
     assert.equal(new Set(tat).size, tat.length, `${q}: một nhóm nằm ở hai tầng`);
     assert.ok(tat.every((m) => /^\d{4}$/.test(m)));
     const bac = new Set(r.biBac.map((x) => x.ma4));
     assert.ok(tat.every((m) => !bac.has(m)), 'nhóm đã bị bác không nằm trong lưới');
     // mọi nhóm phễu đã thấy đều còn ở tầng 1, ở nhomDaThay, hoặc ở biBac: không nhóm nào biến mất
-    assert.equal(t1.length + r.nhomDaThay.length + r.biBac.filter((x) => x.tu !== 'NHOM_CON_LAI').length, r.thongKe.soNhomDaThay, `${q}: có nhóm đã thấy bị rơi`);
+    assert.equal(t1.length + r.nhomDaThay.length + r.biBac.filter((x) => !x.tu).length, r.thongKe.soNhomDaThay, `${q}: có nhóm đã thấy bị rơi`);
     // nhóm còn lại đúng là của các chương có mặt ở tầng 1
     const chuongT1 = new Set(t1.map((m) => m.slice(0, 2)));
     assert.ok(r.nhomConLai.every((m) => chuongT1.has(m.slice(0, 2)) && nhomConLaiCuaChuong(m.slice(0, 2)).includes(m)));
     for (const c of chuongT1) for (const m of nhomConLaiCuaChuong(c)) assert.ok(tat.includes(m) || bac.has(m), `${q}: nhóm còn lại ${m} của chương ${c} không được giữ`);
-    // chương xếp giảm dần theo điểm, phủ mọi chương của các nhóm đã thấy
-    assert.ok(r.chuongGiu.every((c, i) => i === 0 || r.chuongGiu[i - 1].diem >= c.diem));
+    // chương: phần đầu theo hồ sơ chữ (giảm dần theo diemHoSo), phần sau là chương chỉ phễu thấy (giảm dần theo diem); phủ mọi chương của nhóm đã thấy
+    const dauHs = r.chuongGiu.filter((c) => typeof c.diemHoSo === 'number');
+    const sauPheu = r.chuongGiu.filter((c) => typeof c.diemHoSo !== 'number');
+    assert.deepEqual(r.chuongGiu, [...dauHs, ...sauPheu], 'chương theo hồ sơ đứng trước');
+    assert.ok(dauHs.every((c, i) => i === 0 || dauHs[i - 1].diemHoSo >= c.diemHoSo) && sauPheu.every((c, i) => i === 0 || sauPheu[i - 1].diem >= c.diem));
     const chuongGiu = new Set(r.chuongGiu.map((c) => c.ma2));
     assert.ok([...t1, ...r.nhomDaThay].every((m) => chuongGiu.has(m.slice(0, 2))));
     assert.equal(r.thongKe.soNhomGiu, tat.length);
