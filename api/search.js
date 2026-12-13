@@ -5,8 +5,8 @@ const { requireAuthUnlessPublic } = require('../lib/public-access');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData } = require('../lib/data');
 const { mapSearchResult } = require('../lib/tax-mapper');
-const { searchCandidates } = require('../lib/search-utils');
-const { filterLowConfidence } = require('../lib/search-low-confidence');
+const { searchCandidates, detectQueryMaterials } = require('../lib/search-utils');
+const { filterLowConfidence, filterTradeAnchoredTail } = require('../lib/search-low-confidence');
 const { lookupAliases } = require('../lib/hs-aliases');
 const { lookupTradeTerms } = require('../lib/trade-synonyms');
 const { breadcrumbOf, nguCanhCoNhan } = require('../lib/hs-breadcrumb');
@@ -16,6 +16,50 @@ const { appendAccess } = require('../lib/access-log');
 const { filterChapter98 } = require('../lib/chapter98');
 const { confusionAlertsFor } = require('../lib/confusion-pairs');
 const { timLuat } = require('../lib/tim-luat');
+
+const RE_ASK_MAT_GENERIC = /^Vật liệu chế tạo [^:\n]{1,160} là gì:/i;
+const RE_Q_CAST_OR_PROC = /(?<![\p{L}\d])(?:đúc|gang|rèn|tiện|hàn|không đúc)(?![\p{L}\d])/u;
+const ASK_7307_DUC_VS_KHONG_DUC =
+  'Phụ kiện bằng sắt/thép thuộc loại đúc gang dẻo/thép đúc (7307.19) hay gia công không đúc như rèn, tiện, hàn (7307.99)?';
+
+function buildSiblingCodes(crumb, taxMap = taxData) {
+  if (!crumb || !Array.isArray(crumb.anhEmCoTen) || crumb.anhEmCoTen.length === 0) return [];
+  const out = [];
+  for (const raw of crumb.anhEmCoTen) {
+    const sib = String(raw || '');
+    if (!/^\d{8}$/.test(sib)) continue;
+    const row = taxMap && taxMap[sib];
+    if (!row) continue;
+    const nameVi = String(row.vn || '').replace(/^[-\s]+/, '').trim();
+    if (!nameVi) continue;
+    out.push({ hsCode: sib, nameVi });
+  }
+  return out;
+}
+
+function filterTradeAskVi(query, tradeMatches) {
+  if (!Array.isArray(tradeMatches) || !tradeMatches.length) return [];
+  const qNorm = String(query || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ');
+  const mat = detectQueryMaterials(qNorm);
+  const hasCastOrProc = RE_Q_CAST_OR_PROC.test(qNorm);
+
+  const out = [];
+  for (const m of tradeMatches) {
+    const cands = m?.candidates || [];
+    const has730719 = cands.some((c) => String(c?.hsCode || c?.hs || '').startsWith('730719'));
+    const has730799 = cands.some((c) => String(c?.hsCode || c?.hs || '').startsWith('730799'));
+    for (const ask of m?.askVi || []) {
+      if (mat.hasAny && RE_ASK_MAT_GENERIC.test(String(ask || ''))) {
+        if (mat.satThep && !mat.inox && !hasCastOrProc && has730719 && has730799) {
+          out.push(ASK_7307_DUC_VS_KHONG_DUC);
+        }
+        continue;
+      }
+      out.push(ask);
+    }
+  }
+  return out;
+}
 
 function parseBody(req) {
   let body = req.body;
@@ -176,7 +220,11 @@ module.exports = async function handler(req, res) {
       suggestionVi: lowConf.suggestionVi,
     });
   }
-  const ch98 = filterChapter98(lowConf.results, {
+  const tatLocDuoiNhieu = req.query.tatLocDuoiNhieu === '1' || req.query.tatLocDuoiNhieu === 'true';
+  const tailFiltered = tatLocDuoiNhieu
+    ? { results: lowConf.results, removed: 0 }
+    : filterTradeAnchoredTail(lowConf.results, { tradeMatches: rawCandidates.tradeTermMatches || [] });
+  const ch98 = filterChapter98(tailFiltered.results, {
     query: q,
     include: req.query.includeChapter98 === '1' || req.query.includeChapter98 === 'true',
   });
@@ -232,10 +280,12 @@ module.exports = async function handler(req, res) {
     // nó vô nghĩa. Breadcrumb cho người tra thấy mã nằm ở đâu trong biểu thuế.
     const crumb = breadcrumbOf(item.hsCode);
     if (crumb) {
+      const siblingCodes = buildSiblingCodes(crumb, taxData);
       mapped.breadcrumb = {
         trail: crumb.trail,
         levels: crumb.levels,
         isResidual: crumb.isResidual,
+        ...(siblingCodes.length > 0 ? { siblingCodes } : {}),
         // scopeVi/excludesVi là chữ AI (hs-context, AI_CHUA_KIEM) → luôn kèm nguonLoaiTruong + ghiChuNguonLoai (#560).
         ...nguCanhCoNhan(crumb),
       };
@@ -297,7 +347,7 @@ module.exports = async function handler(req, res) {
   const askVi = [
     ...new Set([
       ...decisions.flatMap((d) => (d.missingFacts || []).map((m) => m.questionVi)),
-      ...tradeMatches.flatMap((m) => m.askVi || []),
+      ...filterTradeAskVi(q, tradeMatches),
     ]),
   ];
 
@@ -356,6 +406,14 @@ module.exports = async function handler(req, res) {
           })),
         }
       : {}),
+    ...(tailFiltered.removed
+      ? {
+          lowScoreTailFiltered: {
+            removed: tailFiltered.removed,
+            hint: 'Thêm &tatLocDuoiNhieu=1 để xem cả kết quả đuôi điểm thấp ngoài chương từ điển.',
+          },
+        }
+      : {}),
     ...(ch98.removed
       ? {
           chapter98Filtered: {
@@ -367,3 +425,5 @@ module.exports = async function handler(req, res) {
       : {}),
   });
 };
+
+module.exports.buildSiblingCodes = buildSiblingCodes;
