@@ -12,6 +12,7 @@ const S = require('../lib/tri-thuc/soi-truc');
 const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 const { danhSachNutBieu } = require('../lib/tri-thuc/bac-bieu');
 const { lapCacTruongHop } = require('../lib/tri-thuc/cac-truong-hop');
+const hsTree = require('../lib/hs-tree');
 
 let dat = 0;
 let hong = 0;
@@ -259,6 +260,135 @@ kiem('DUNG_TICH_CHUA: chặn model trần, lưu lượng l/phút & m3/h, dải 2
     'Bồn thép dung tích 200 lít và dung tích 500 lít',
   ].every((m) => !('DUNG_TICH_CHUA' in dk(m).thongSo) && bac(['7309', '7310'], m) === ''));
 
+// ── 5f. Trục CHAI_XO, mở khóa 76.07 trên CHIEU_DAY, trục KICH_THUOC_MAT_CAT (#2989) ───────────────────────────
+const dsMa4Khong98 = dsMa4.filter((m) => !m.startsWith('98'));
+const tenHsTree = (m) => String((hsTree.nodeOf(m) || {}).tenVi || '');
+const rbHsTree = (m) => S.rangBuocCuaNhom(tenHsTree(m));
+const ttHsTree = (m, truc) => [...((rbHsTree(m).trangThai[truc] || {}).chapNhan || [])].join(',');
+
+const KY_VONG_CHUA_CHAI = ['5101', '5102', '5201', '5503', '5504'];
+const KY_VONG_DA_CHAI = ['5105', '5203', '5506', '5507'];
+const KY_VONG_CHAI_XO = [...KY_VONG_CHUA_CHAI, ...KY_VONG_DA_CHAI].sort();
+const nhomPhuChaiBieu = dsMa4.filter((m) => 'CHAI_XO' in rb(m).trangThai);
+const nhomPhuChaiHsTree = dsMa4Khong98.filter((m) => 'CHAI_XO' in rbHsTree(m).trangThai);
+kiem('CHAI_XO phủ chính xác 9 nhóm xơ Chương 51, 52, 55 trên cả bieu lẫn hsTree (1.228 nhóm 4 số), không dính sợi/vải',
+  nhomPhuChaiBieu.join(',') === KY_VONG_CHAI_XO.join(',')
+  && nhomPhuChaiHsTree.join(',') === KY_VONG_CHAI_XO.join(',')
+  && KY_VONG_CHUA_CHAI.every((m) => tt(m, 'CHAI_XO') === 'CHUA_CHAI' && ttHsTree(m, 'CHAI_XO') === 'CHUA_CHAI')
+  && KY_VONG_DA_CHAI.every((m) => tt(m, 'CHAI_XO') === 'DA_CHAI' && ttHsTree(m, 'CHAI_XO') === 'DA_CHAI')
+  && ['5106', '5107', '5108', '5111', '5112', '0502', '4417', '6703', '8448', '9603'].every((m) => tt(m, 'CHAI_XO') === '' && ttHsTree(m, 'CHAI_XO') === ''),
+  `bieu=${nhomPhuChaiBieu.join(',')} | hsTree=${nhomPhuChaiHsTree.join(',')}`);
+kiem('CHAI_XO tôn trọng KHONG_RANG: "đã hoặc chưa chải thô", "chải thô hoặc chưa chải thô" và 11.07 không bị ràng',
+  !('CHAI_XO' in S.rangBuocCuaNhom('Xơ bông, đã hoặc chưa chải thô hoặc chải kỹ').trangThai)
+  && !('CHAI_XO' in S.rangBuocCuaNhom('Xơ bông, chải thô hoặc chưa chải thô').trangThai)
+  && Object.keys(rb('1107').trangThai).length === 0);
+kiem('CHAI_XO đọc đúng dữ kiện dương tính tiếng Việt/Anh và bác đúng 9 nhóm xơ, thiếu dữ kiện thì sinh câu hỏi',
+  [
+    'Xơ bông chưa chải thô',
+    'Xơ bông chưa chải kỹ',
+    'Xơ bông chưa chải kĩ',
+    'Xơ bông không chải thô',
+    'Xơ bông không chải kỹ',
+    'Xơ bông chưa qua chải thô',
+    'Xơ bông chưa qua chải kỹ',
+    'Lông cừu, chưa chải thô hoặc chải kỹ',
+    'Xơ bông, chưa chải thô hoặc chưa chải kỹ',
+    'Xơ bông, chưa chải thô, chải kỹ',
+    'Cotton, not carded',
+    'Wool, not combed',
+    'Cotton, not carded or combed',
+    'Cotton, neither carded nor combed',
+    'Uncarded wool',
+    'Uncombed cotton',
+  ].every((m) => dk(m).trangThai.CHAI_XO === 'CHUA_CHAI')
+  && [
+    'Xơ bông đã chải thô',
+    'Xơ bông đã chải kỹ',
+    'Xơ bông chải thô',
+    'Xơ bông chải kỹ',
+    'Xơ bông, chải thô hoặc chải kỹ',
+    'Xơ bông đã qua chải kỹ',
+    'Cotton, carded',
+    'Combed wool',
+    'Carded or combed cotton',
+  ].every((m) => dk(m).trangThai.CHAI_XO === 'DA_CHAI')
+  && bac(['5101', '5102', '5105'], 'Lông cừu chưa chải thô') === '5105:CHAI_XO'
+  && bac(['5101', '5102', '5105'], 'Lông cừu đã chải kỹ') === '5101:CHAI_XO,5102:CHAI_XO'
+  && bac(['5201', '5203'], 'Cotton, not carded or combed') === '5203:CHAI_XO'
+  && bac(['5201', '5203'], 'Cotton, carded') === '5201:CHAI_XO'
+  && bac(['5503', '5504', '5506', '5507'], 'Xơ staple tổng hợp chưa qua chải thô') === '5506:CHAI_XO,5507:CHAI_XO'
+  && bac(['5503', '5506'], 'Xơ staple tổng hợp đã chải thô') === '5503:CHAI_XO'
+  && S.soiTruc(uv('5201', '5203'), 'Xơ bông').cauHoi.some((c) => c.truc === 'CHAI_XO'));
+kiem('CHAI_XO chặn sạch phủ định nhiều từ, câu song song, hai chiều Việt/Anh và từ không liên quan',
+  [
+    'Xơ bông không phải loại đã chải thô',
+    'Xơ bông không phải đã chải kỹ',
+    'Xơ bông trừ loại đã chải thô',
+    'Xơ bông trừ loại chải kỹ',
+    'Xơ bông đã hoặc chưa chải thô',
+    'Xơ bông đã/chưa chải kỹ',
+    'Xơ bông chưa hoặc đã chải thô',
+    'Xơ bông chải thô hoặc chưa chải',
+    'Xơ bông đã chải thô hoặc chưa chải thô',
+    'Xơ bông chưa chải thô hoặc đã chải',
+    'Xơ bông đã chải thô, chưa chải kỹ',
+    'Cotton carded or uncarded',
+    'Wool combed or uncombed',
+    'Cotton carded/uncarded',
+    'Wool uncarded or carded',
+    'Cotton not carded or carded',
+    'Cotton whether or not carded',
+    'Cotton other than combed',
+    'Bàn chải đánh răng',
+    'Vải cào chải tạo lông',
+    'Honeycombed aluminum panel',
+    'Discarded plastic scrap',
+  ].every((m) => !('CHAI_XO' in dk(m).trangThai) && bac(['5101', '5105', '5201', '5203'], m) === ''));
+
+const nhomPhuChieuDayBieu = dsMa4.filter((m) => 'CHIEU_DAY' in rb(m).thongSo);
+const nhomPhuChieuDayHsTree = dsMa4Khong98.filter((m) => 'CHIEU_DAY' in rbHsTree(m).thongSo);
+kiem('CHIEU_DAY mở khóa đúng 76.07 trên cả biểu thuế gốc hsTree thiếu dấu đóng ngoặc lẫn bieu (đúng 6 nhóm 44.07–44.08, 74.09–74.10, 76.06–76.07)',
+  nhomPhuChieuDayBieu.join(',') === '4407,4408,7409,7410,7606,7607'
+  && nhomPhuChieuDayHsTree.join(',') === '4407,4408,7409,7410,7606,7607'
+  && rbHsTree('7607').thongSo.CHIEU_DAY.khoang[0].max === 0.2
+  && rbHsTree('7607').thongSo.CHIEU_DAY.khoang[0].maxDong === true
+  && S.soiTruc([{ ma4: '7606', ten: tenHsTree('7606') }, { ma4: '7607', ten: tenHsTree('7607') }], 'Nhôm lá mỏng có chiều dày 0,2 mm').biBac.map((x) => x.ma4).join(',') === '7606'
+  && S.soiTruc([{ ma4: '7606', ten: tenHsTree('7606') }, { ma4: '7607', ten: tenHsTree('7607') }], 'Nhôm lá mỏng có chiều dày 0,21 mm').biBac.map((x) => x.ma4).join(',') === '7607',
+  `bieu=${nhomPhuChieuDayBieu.join(',')} | hsTree=${nhomPhuChieuDayHsTree.join(',')}`);
+
+const nhomPhuMatCatBieu = dsMa4.filter((m) => 'KICH_THUOC_MAT_CAT' in rb(m).thongSo);
+const nhomPhuMatCatHsTree = dsMa4Khong98.filter((m) => 'KICH_THUOC_MAT_CAT' in rbHsTree(m).thongSo);
+kiem('KICH_THUOC_MAT_CAT phủ đúng 39.16 (> 1 mm) trên cả 1.228 nhóm hsTree lẫn bieu; giữ nguyên tắc mọi vế đều ràng với 54.04/54.05',
+  nhomPhuMatCatBieu.join(',') === '3916'
+  && nhomPhuMatCatHsTree.join(',') === '3916'
+  && rb('3916').thongSo.KICH_THUOC_MAT_CAT.khoang[0].min === 1
+  && rb('3916').thongSo.KICH_THUOC_MAT_CAT.khoang[0].minDong === false
+  && !rb('5404').thongSo.KICH_THUOC_MAT_CAT && !rb('5405').thongSo.KICH_THUOC_MAT_CAT
+  && !rb('7305').thongSo.KICH_THUOC_MAT_CAT && !rb('9830').thongSo.KICH_THUOC_MAT_CAT,
+  `bieu=${nhomPhuMatCatBieu.join(',')} | hsTree=${nhomPhuMatCatHsTree.join(',')}`);
+kiem('KICH_THUOC_MAT_CAT đọc rõ biên 1 mm, đổi cm ra mm, hỗ trợ không quá / < và bác đúng 39.16',
+  bac(['3916', '5404'], 'Sợi monofilament có kích thước mặt cắt ngang 0,8 mm') === '3916:KICH_THUOC_MAT_CAT'
+  && bac(['3916', '5404'], 'Sợi monofilament có kích thước mặt cắt ngang 1 mm') === '3916:KICH_THUOC_MAT_CAT'
+  && bac(['3916', '5404'], 'Sợi monofilament có kích thước mặt cắt ngang không quá 1mm') === '3916:KICH_THUOC_MAT_CAT'
+  && bac(['3916', '5407'], 'Vải dệt từ sợi monofilament kích thước mặt cắt ngang < 1mm') === '3916:KICH_THUOC_MAT_CAT'
+  && bac(['3916', '5404'], 'Sợi monofilament mặt cắt ngang 0,08 cm') === '3916:KICH_THUOC_MAT_CAT'
+  && bac(['3916', '5404'], 'Plastic dạng sợi monofilament kích thước mặt cắt ngang 1,2 mm') === ''
+  && bac(['3916', '5404'], 'Plastic dạng sợi monofilament mặt cắt ngang 0,2 cm') === ''
+  && bac(['3916', '5404'], 'Plastic dạng sợi monofilament kích thước mặt cắt ngang trên 1 mm') === ''
+  && S.soiTruc(uv('3916', '5404'), 'Sợi monofilament có kích thước mặt cắt ngang 0,8 mm').biBac[0].lyDo.includes('kích thước mặt cắt ngang'));
+kiem('KICH_THUOC_MAT_CAT chặn kích thước trần không nêu mặt cắt ngang, bộ a x b mm, dải a - b mm và không đảo chiều "không hơn"',
+  [
+    'Sợi nhựa kích thước 0,8 mm',
+    'Sợi monofilament kích thước mặt cắt ngang 0,5 - 2 mm',
+    'Sợi monofilament kích thước mặt cắt ngang 0,5 mm - 2 mm',
+    'Sợi monofilament kích thước mặt cắt ngang từ 0,5 mm đến 2 mm',
+    'Sợi monofilament kích thước mặt cắt ngang 0,5 x 2 mm',
+    'Sợi monofilament kích thước mặt cắt ngang 0,8 mm, cỡ 2×3 mm',
+    'Sợi monofilament kích thước mặt cắt ngang không hơn 1 mm',
+    'Sợi monofilament mặt cắt ngang 0,8 mm/s',
+    'Sợi monofilament mặt cắt ngang 0,5 mm và mặt cắt ngang 1,5 mm',
+  ].every((m) => !('KICH_THUOC_MAT_CAT' in dk(m).thongSo) && bac(['3916', '5404'], m) === ''));
+
 const rLacDe1 = await lapCacTruongHop('Hạt thủy tinh, kích thước từ 0.045mm đến 0.3 mm.', { boKenh: ['K_TIEN_LE'] });
 const top5LacDe1 = rLacDe1.thuTuDoc.slice(0, 5);
 kiem('lapCacTruongHop chặn câu hỏi trục lạc đề khi cặp nhóm chỉ đứng hạng 4–5 ngoài top-2',
@@ -277,12 +407,12 @@ kiem('lapCacTruongHop giữ câu KIEU_DET khi 52.08 và 60.05 cùng họ vải d
   `hoDet=${JSON.stringify(rHoDet.cauHoiTruc)} | ngoaiHo=${JSON.stringify(rNgoaiHo.cauHoiTruc)}`);
 
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
