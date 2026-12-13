@@ -2,7 +2,8 @@
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { factKeyCua, ganHopDongCauHoi, cauPhanBietUngVien, chuanUngVien, tacDongThueGiua } = require('../lib/hop-dong-cau-hoi.js');
+const { factKeyCua, factKeyTheoChu, ganHopDongCauHoi, cauPhanBietUngVien, chuanUngVien, tacDongThueGiua } = require('../lib/hop-dong-cau-hoi.js');
+const { thongSoKhach, nhanCua } = require('../lib/thong-so-khach.js');
 const { cauHoiSoTay } = require('../lib/so-tay-cau-hoi.js');
 const { verifySoTay } = require('../lib/so-tay.js');
 const soTayQ = require('../api/so-tay-questions.js');
@@ -105,6 +106,407 @@ check('classify: batBuoc ≤ 3 và không rơi vào TRUONG_KHAI / câu LLM', gq.
 check('classify: không có câu hỏi ⇒ trả nguyên đối tượng', ganHopDongCauHoi({ status: 'OK', results: [] }).status === 'OK');
 check('classify: đầu vào lạ không ném lỗi', ganHopDongCauHoi(null) === null && ganHopDongCauHoi({ nextAction: { questions: 'x' } }).nextAction.questions === 'x');
 check('tacDongThueGiua: 1 mã ⇒ null; 2 mã ⇒ chenh', tacDongThueGiua(['8501']) === null && typeof tacDongThueGiua(['850110', '850131'])?.chenh === 'number');
+
+// ── #2957 Mục 1 + #2956 Mục 1 & 2: factKeyTheoChu mở rộng ─────────────────────────────────────────────────────
+check('factKeyTheoChu: đường kính trong ⇒ duongKinhTrong', factKeyTheoChu('Đường kính trong của đầu nối là bao nhiêu mm?') === 'duongKinhTrong');
+check('factKeyTheoChu: đường kính ngoài ⇒ duongKinhNgoai', factKeyTheoChu('Đường kính ngoài của ống là bao nhiêu?') === 'duongKinhNgoai');
+check('factKeyTheoChu: kích thước / hình dạng / quy cách kích thước ⇒ kichThuoc',
+  factKeyTheoChu('Kích thước và hình dạng cụ thể của miếng mút?') === 'kichThuoc'
+  && factKeyTheoChu('Quy cách kích thước sản phẩm là bao nhiêu?') === 'kichThuoc');
+check('factKeyTheoChu: công dụng cụ thể / mục đích sử dụng ⇒ dungCho',
+  factKeyTheoChu('Công dụng cụ thể của sản phẩm là gì?') === 'dungCho'
+  && factKeyTheoChu('Mục đích sử dụng của hàng?') === 'dungCho');
+check('factKeyTheoChu: nhà sản xuất ⇒ nhaSanXuat; nhãn hiệu / thương hiệu ⇒ nhanHieu',
+  factKeyTheoChu('Tên nhà sản xuất sản phẩm là gì?') === 'nhaSanXuat'
+  && factKeyTheoChu('Nhãn hiệu / thương hiệu của sản phẩm?') === 'nhanHieu');
+check('factKeyTheoChu: kiểu ren / tiêu chuẩn ren / bước ren ⇒ kieuRen',
+  factKeyTheoChu('Tiêu chuẩn ren của đầu nối?') === 'kieuRen'
+  && factKeyTheoChu('Kiểu ren và bước ren?') === 'kieuRen');
+check('factKeyTheoChu: câu gộp hai dữ kiện (đường kính + ren, NSX + nhãn hiệu) ⇒ null (không gán nhầm khoá đơn)',
+  factKeyTheoChu('Đường kính và tiêu chuẩn ren của đầu nối là gì?') === null
+  && factKeyTheoChu('Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?') === null);
+
+// ── Ca #2957 Mục 1: lọc 3 câu lặp (duongKinhTrong, dungCho, câu gộp đường kính + ren), giữ câu đúc/không đúc ──
+const out2957 = {
+  results: [{ hs: '730719', duKien: true }],
+  status: 'NEED_FACTS',
+  missing: [
+    'Đường kính trong của đầu nối là bao nhiêu mm?',
+    'Công dụng cụ thể của sản phẩm là gì?',
+    'Đường kính và tiêu chuẩn ren của đầu nối là gì?',
+    'Phụ kiện nối ống được đúc hay gia công không đúc?',
+  ],
+  missingFacts: [
+    { key: 'pipeDiameter', questionVi: 'Đường kính trong của đầu nối là bao nhiêu mm?' },
+    { key: 'application', questionVi: 'Công dụng cụ thể của sản phẩm là gì?' },
+    { fact: 'đường kính và tiêu chuẩn ren', questionVi: 'Đường kính và tiêu chuẩn ren của đầu nối là gì?' },
+    { key: 'phuongPhapCheTao', questionVi: 'Phụ kiện nối ống được đúc hay gia công không đúc?' },
+  ],
+  dossier: {
+    product: { nameVi: 'Đầu nối chia khí nén', dimensions: '', brand: '', manufacturer: '', model: '', nameZh: '' },
+  },
+  nextAction: {
+    type: 'ASK_USER',
+    questions: [
+      { attribute: 'pipeDiameter', loai: 'TRUONG_KHAI', khoa: 'pipeDiameter', questionVi: 'Đường kính trong của đầu nối là bao nhiêu mm?', canCu: 'truong-khai-nhom', nguon: 'x', trich: 'y' },
+      { attribute: 'application', loai: 'TRUONG_KHAI', khoa: 'application', questionVi: 'Công dụng cụ thể của sản phẩm là gì?', canCu: 'truong-khai-nhom', nguon: 'x', trich: 'y' },
+      { attribute: null, fact: 'đường kính và tiêu chuẩn ren', questionVi: 'Đường kính và tiêu chuẩn ren của đầu nối là gì?' },
+      { attribute: null, loai: 'DONG_8', khoa: 'phuongPhapCheTao', phanNhom: ['730719'], questionVi: 'Phụ kiện nối ống được đúc hay gia công không đúc?', canCu: 'so-tay', nguon: 'nhom7307.nhom', trich: 'Phụ kiện ống đúc' },
+    ],
+  },
+};
+const snap2957 = JSON.stringify(out2957);
+const attrs2957 = { tenHang: 'Đầu nối chia khí nén', duongKinhTrong: '13mm', congDung: 'phân chia nguồn khí nén', ren: '1/4 inch' };
+const truoc2957 = ganHopDongCauHoi(out2957);
+const sau2957 = ganHopDongCauHoi(out2957, { attrs: attrs2957 });
+check('#2957 đối chứng trước: chưa truyền attrs còn đủ 4 câu (3 câu lặp) và dossier.product.dimensions rỗng',
+  truoc2957.nextAction.questions.length === 4 && truoc2957.dossier.product.dimensions === '');
+check('#2957 mục 1 sau lọc: bỏ sạch 3 câu lặp, chỉ giữ 1 câu phân nhánh đúc/không đúc với uuTien=1, batBuoc=true',
+  sau2957.nextAction.questions.length === 1
+  && sau2957.nextAction.questions[0].khoa === 'phuongPhapCheTao'
+  && sau2957.nextAction.questions[0].uuTien === 1
+  && sau2957.nextAction.questions[0].batBuoc === true,
+  sau2957.nextAction.questions);
+check('#2957 mục 1: missing và missingFacts xoá sạch 3 câu bị lọc, điền dossier.product.dimensions=13mm',
+  sau2957.missing.length === 1
+  && sau2957.missing[0] === 'Phụ kiện nối ống được đúc hay gia công không đúc?'
+  && sau2957.missingFacts.length === 1
+  && sau2957.missingFacts[0].key === 'phuongPhapCheTao'
+  && sau2957.dossier.product.dimensions === '13mm',
+  { missing: sau2957.missing, missingFacts: sau2957.missingFacts, product: sau2957.dossier.product });
+check('#2957 không đột biến đối tượng out / cache đầu vào', JSON.stringify(out2957) === snap2957);
+
+// ── Ca ngược #2957: thiếu ren (chỉ có duongKinhTrong) ⇒ KHÔNG lọc câu gộp đường kính + tiêu chuẩn ren ─────────
+const sauThieuRen = ganHopDongCauHoi(out2957, { attrs: { tenHang: 'Đầu nối chia khí nén', duongKinhTrong: '13mm', congDung: 'phân chia nguồn khí nén' } });
+check('#2957 ca ngược (thiếu ren): giữ lại câu gộp đường kính và tiêu chuẩn ren (còn 2 câu)',
+  sauThieuRen.nextAction.questions.length === 2
+  && sauThieuRen.nextAction.questions.some((q) => /đường kính và tiêu chuẩn ren/i.test(q.questionVi))
+  && sauThieuRen.nextAction.questions.some((q) => q.khoa === 'phuongPhapCheTao'),
+  sauThieuRen.nextAction.questions.map((q) => q.questionVi));
+
+const sauThieuDk = ganHopDongCauHoi(out2957, { attrs: { tenHang: 'Đầu nối chia khí nén', ren: '1/4 inch', congDung: 'phân chia nguồn khí nén' } });
+check('#2957 ca ngược (thiếu đường kính): giữ lại câu gộp đường kính và tiêu chuẩn ren + câu đường kính trong (còn 3 câu)',
+  sauThieuDk.nextAction.questions.length === 3
+  && sauThieuDk.nextAction.questions.some((q) => /đường kính và tiêu chuẩn ren/i.test(q.questionVi))
+  && sauThieuDk.nextAction.questions.some((q) => q.khoa === 'pipeDiameter'),
+  sauThieuDk.nextAction.questions.map((q) => q.questionVi));
+
+// ── Bảo vệ câu phân loại cấu trúc: KHÔNG BAO GIỜ bị lọc dù attrs có đủ thuộc tính ────────────────────────────
+const outCauTruc = {
+  results: [{ hs: '850131', duKien: true }],
+  status: 'NEED_FACTS',
+  nextAction: {
+    type: 'ASK_USER',
+    questions: [
+      { loai: 'PHAN_BIET_NHOM', khoa: 'loai_tru_8501_8414_0', doiNhom: ['8414'], nguon: 'nhom8501.nhom', trich: 'abc', questionVi: 'Hàng có phải quạt nhóm 84.14?' },
+      { loai: 'PHAN_NHOM_6', khoa: 'phan_nhom_8501', options: ['8501.10 – Động cơ nhỏ', '8501.31 – Công suất <= 750W'], nguon: 'x', trich: 'y', questionVi: 'Thuộc phân nhóm nào?' },
+      { loai: 'CHON_DONG_8', khoa: 'chon_dong_850131', options: ['8501.31.10 – A', '8501.31.20 – B'], phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Chọn dòng 8 số?' },
+      { loai: 'CONG_SO_TAY', khoa: 'cong_850131', phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Xác nhận cổng sổ tay?' },
+      { loai: 'DONG_8', khoa: 'la_85013170', phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Có thuộc dòng 8501.31.70?' },
+    ],
+  },
+};
+const sauCauTruc = ganHopDongCauHoi(outCauTruc, { attrs: { congSuat: '200W', dienAp: '24V', chatLieu: 'thép', congDung: 'truyền động' } });
+check('không bao giờ lọc câu phân loại cấu trúc (PHAN_BIET_NHOM/PHAN_NHOM_6/CHON_DONG_8/CONG_SO_TAY/laDong)',
+  sauCauTruc.nextAction.questions.length === 5,
+  sauCauTruc.nextAction.questions.map((q) => q.factKey));
+
+// ── Ca #2956 Mục 1 + 2: lọc kích thước & NSX/nhãn hiệu, điền bù dossier.product và nameZh ─────────────────────
+const out2956 = {
+  results: [{ hs: '96162000', duKien: true }],
+  status: 'NEED_FACTS',
+  missing: [
+    'Kích thước và hình dạng cụ thể của miếng mút trang điểm là gì?',
+    'Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?',
+    'Chất liệu của miếng mút (nhựa xốp PU hay cao su tự nhiên)?',
+  ],
+  dossier: {
+    product: { nameVi: 'Mút trang điểm', nameZh: 'Mút trang điểm', dimensions: '', brand: '', manufacturer: '', model: '' },
+  },
+  nextAction: {
+    type: 'ASK_USER',
+    questions: [
+      { attribute: null, fact: 'kích thước và hình dạng', questionVi: 'Kích thước và hình dạng cụ thể của miếng mút trang điểm là gì?' },
+      { attribute: null, fact: 'nhà sản xuất hoặc nhãn hiệu', questionVi: 'Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?' },
+      { attribute: null, loai: 'DONG_8', khoa: 'loaiVatLieuMut', phanNhom: ['961620'], questionVi: 'Chất liệu của miếng mút (nhựa xốp PU hay cao su tự nhiên)?', canCu: 'so-tay', nguon: 'nhom9616.nhom', trich: 'Bông phấn' },
+    ],
+  },
+};
+const snap2956 = JSON.stringify(out2956);
+const attrs2956 = { tenHang: 'Mút trang điểm', kichThuoc: '80x50x50mm', nhanHieu: 'AISAJAN', nhaSanXuat: 'Guangzhou Airu Yongju', model: 'MZ-01' };
+const body2956 = { tenHang: 'Mút trang điểm', tenHangZh: '美妆蛋', attributes: { kichThuoc: '80x50x50mm', nhanHieu: 'AISAJAN', nhaSanXuat: 'Guangzhou Airu Yongju', model: 'MZ-01' } };
+const truoc2956 = ganHopDongCauHoi(out2956);
+const sau2956 = ganHopDongCauHoi(out2956, { attrs: attrs2956, body: body2956 });
+check('#2956 đối chứng trước: còn đủ 3 câu hỏi, dossier.product thiếu thông tin và nameZh trùng tiếng Việt',
+  truoc2956.nextAction.questions.length === 3
+  && truoc2956.dossier.product.dimensions === ''
+  && truoc2956.dossier.product.nameZh === 'Mút trang điểm');
+check('#2956 mục 1 + 2 sau lọc: bỏ sạch câu kích thước và NSX/nhãn hiệu, còn 1 câu cần hỏi',
+  sau2956.nextAction.questions.length === 1
+  && sau2956.nextAction.questions[0].khoa === 'loaiVatLieuMut'
+  && sau2956.nextAction.questions[0].uuTien === 1
+  && sau2956.nextAction.questions[0].batBuoc === true
+  && sau2956.missing.length === 1,
+  sau2956.nextAction.questions);
+check('#2956 mục 2: điền bù dossier.product (dimensions, brand, manufacturer, model, nameZh chữ Hán)',
+  sau2956.dossier.product.dimensions === '80x50x50mm'
+  && sau2956.dossier.product.brand === 'AISAJAN'
+  && sau2956.dossier.product.manufacturer === 'Guangzhou Airu Yongju'
+  && sau2956.dossier.product.model === 'MZ-01'
+  && sau2956.dossier.product.nameZh === '美妆蛋',
+  sau2956.dossier.product);
+check('#2956 không đột biến đối tượng out / cache đầu vào', JSON.stringify(out2956) === snap2956);
+
+// ── Ca biên: tách biệt đường kính trong vs đường kính ngoài, facts[], không có questions vẫn điền dossier.product ──
+{
+  const outDkNgoai = {
+    results: [{ hs: '730719', duKien: true }],
+    status: 'NEED_FACTS',
+    nextAction: {
+      type: 'ASK_USER',
+      questions: [
+        { attribute: null, fact: 'đường kính ngoài', questionVi: 'Đường kính ngoài của ống là bao nhiêu mm?' },
+        { attribute: null, fact: 'nhà sản xuất hoặc nhãn hiệu', questionVi: 'Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?' },
+      ],
+    },
+  };
+  const kqChiDkTrong = ganHopDongCauHoi(outDkNgoai, { attrs: { tenHang: 'Ống thép', duongKinhTrong: '13mm' } });
+  check('ca biên: chỉ có duongKinhTrong ⇒ KHÔNG lọc câu hỏi duongKinhNgoai và KHÔNG lọc câu NSX/nhãn hiệu',
+    kqChiDkTrong.nextAction.questions.length === 2
+    && kqChiDkTrong.nextAction.questions[0].factKey === 'duongKinhNgoai',
+    kqChiDkTrong.nextAction.questions);
+  const kqChiNhanHieu = ganHopDongCauHoi(outDkNgoai, { attrs: { tenHang: 'Ống thép', nhanHieu: 'AISAJAN' } });
+  check('ca biên: chỉ có nhanHieu ⇒ lọc câu gộp NSX/nhãn hiệu, giữ câu duongKinhNgoai',
+    kqChiNhanHieu.nextAction.questions.length === 1 && kqChiNhanHieu.nextAction.questions[0].factKey === 'duongKinhNgoai',
+    kqChiNhanHieu.nextAction.questions);
+  const outReviewKhongCau = {
+    results: [{ hs: '96162000', duKien: false }],
+    status: 'REVIEW',
+    dossier: { product: { nameVi: 'Mút trang điểm', nameZh: '', dimensions: '', brand: '', manufacturer: '', model: '' } },
+    nextAction: { type: 'USER_CONFIRM' },
+  };
+  const snapReview = JSON.stringify(outReviewKhongCau);
+  const kqReview = ganHopDongCauHoi(outReviewKhongCau, {
+    attrs: { tenHang: 'Mút trang điểm', facts: [{ key: 'kichThuoc', valueVi: '80x50x50mm' }, { key: 'brand', valueVi: 'AISAJAN' }] },
+    body: { tenHangZh: '美妆蛋' },
+  });
+  check('ca biên: REVIEW không có questions vẫn điền bù dossier.product từ facts[] và tenHangZh mà không đột biến đầu vào',
+    kqReview.dossier.product.dimensions === '80x50x50mm'
+    && kqReview.dossier.product.brand === 'AISAJAN'
+    && kqReview.dossier.product.nameZh === '美妆蛋'
+    && JSON.stringify(outReviewKhongCau) === snapReview,
+    kqReview.dossier.product);
+}
+
+// ── Ca bất biến NEED_FACTS: mọi câu đều trùng attrs ⇒ KHÔNG trả questions:[], giữ câu kèm daTraLoi=true, batBuoc=false ──
+const outHetCau = {
+  results: [{ hs: '96162000', duKien: true }],
+  status: 'NEED_FACTS',
+  missing: [
+    'Kích thước và hình dạng cụ thể của miếng mút trang điểm là gì?',
+    'Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?',
+  ],
+  nextAction: {
+    type: 'ASK_USER',
+    questions: [
+      { attribute: null, fact: 'kích thước và hình dạng', questionVi: 'Kích thước và hình dạng cụ thể của miếng mút trang điểm là gì?' },
+      { attribute: null, fact: 'nhà sản xuất hoặc nhãn hiệu', questionVi: 'Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?' },
+    ],
+  },
+};
+const sauHetCau = ganHopDongCauHoi(outHetCau, { attrs: attrs2956, body: body2956 });
+check('bất biến NEED_FACTS: mọi câu đều trùng attrs ⇒ giữ nguyên 2 câu với daTraLoi=true, batBuoc=false (không trả questions:[])',
+  sauHetCau.status === 'NEED_FACTS'
+  && sauHetCau.nextAction.questions.length === 2
+  && sauHetCau.nextAction.questions.every((q) => q.daTraLoi === true && q.batBuoc === false && typeof q.uuTien === 'number')
+  && sauHetCau.missing.length === 0,
+  sauHetCau);
+
+// ── Ca lib/thong-so-khach.js: tenHangZh trong TRUONG_CHUAN + nhãn tiếng Việt chuẩn ───────────────────────────
+const tsChuoi = thongSoKhach({
+  thongSo: {
+    tenHangZh: '美妆蛋',
+    duongKinhTrong: '13mm',
+    duongKinhNgoai: '20mm',
+    nhanHieu: 'AISAJAN',
+    nhaSanXuat: 'Guangzhou Airu Yongju',
+    ren: '1/4 inch',
+    kieuRen: 'G1/4',
+    tieuChuanRen: 'ISO 228',
+  },
+});
+check('thongSoKhach: bỏ tenHangZh khỏi chuỗi thông số và hiển thị đủ 7 nhãn tiếng Việt chuẩn',
+  tsChuoi
+  && !tsChuoi.includes('美妆蛋')
+  && !tsChuoi.includes('tenHangZh')
+  && tsChuoi.includes('Đường kính trong: 13mm')
+  && tsChuoi.includes('Đường kính ngoài: 20mm')
+  && tsChuoi.includes('Nhãn hiệu: AISAJAN')
+  && tsChuoi.includes('Nhà sản xuất: Guangzhou Airu Yongju')
+  && tsChuoi.includes('Ren: 1/4 inch')
+  && tsChuoi.includes('Kiểu ren: G1/4')
+  && tsChuoi.includes('Tiêu chuẩn ren: ISO 228')
+  && nhanCua('duongKinhTrong') === 'Đường kính trong',
+  tsChuoi);
+
+// ── Ca L1 trên api/classify.js: HS_THONG_SO_VAO_HO_SO OFF (y hệt origin/main) vs ON (#2956 mục 2) ────────────
+{
+  const envGoc = {
+    HS_API_TOKEN: process.env.HS_API_TOKEN,
+    HS_SERVICE_TOKENS: process.env.HS_SERVICE_TOKENS,
+    HS_CLASSIFY_CROSSCHECK: process.env.HS_CLASSIFY_CROSSCHECK,
+    HS_ACCESS_LOG: process.env.HS_ACCESS_LOG,
+    HS_CLASSIFY_ENGINE: process.env.HS_CLASSIFY_ENGINE,
+    HS_THONG_SO_VAO_HO_SO: process.env.HS_THONG_SO_VAO_HO_SO,
+    HS_HO_SO: process.env.HS_HO_SO,
+    HS_DATABASE_URL: process.env.HS_DATABASE_URL,
+  };
+  const llmTier = require('../lib/llm-tier');
+  const cc = require('../lib/classify-cache.js');
+  const callGoc = llmTier.callLLMJson;
+  const errGoc = console.error;
+  const warnGoc = console.warn;
+  try {
+    process.env.HS_API_TOKEN = 'test-2956-2957-token';
+    process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong-2956';
+    process.env.HS_CLASSIFY_CROSSCHECK = '0';
+    process.env.HS_ACCESS_LOG = '0';
+    delete process.env.HS_CLASSIFY_ENGINE;
+    delete process.env.HS_HO_SO;
+    delete process.env.HS_DATABASE_URL;
+    console.error = () => {};
+    console.warn = () => {};
+
+    const promptsDaGoi = [];
+    llmTier.callLLMJson = async (system, user) => {
+      promptsDaGoi.push(String(user || ''));
+      if (String(system).includes('DỮ KIỆN HÀNG HÓA')) {
+        return { json: { tenHangVi: 'Mút trang điểm', banChat: 'bông phấn trang điểm' }, provider: 'stub', model: 'stub' };
+      }
+      if (String(system).includes('mã HS 4 số')) {
+        return { json: { headings: ['9616'] }, provider: 'stub', model: 'stub' };
+      }
+      return {
+        json: {
+          results: [{ hs: '96162000', confidence: 82, reason: 'Bông phấn trang điểm bằng mút xốp.', gir: null }],
+          missing: ['Kích thước và hình dạng cụ thể của miếng mút trang điểm là gì?', 'Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?'],
+        },
+        provider: 'stub',
+        model: 'stub',
+      };
+    };
+
+    const classifyHandler = require('../api/classify.js');
+    const goiClassify = async (body, token = 'test-2956-2957-token') => {
+      const res = {
+        _s: 0, _j: null, h: {},
+        setHeader(k, v) { this.h[k] = v; },
+        getHeader(k) { return this.h[k]; },
+        status(c) { this._s = c; return this; },
+        json(p) { this._j = p; return this; },
+        end() { return this; },
+      };
+      await classifyHandler({ method: 'POST', url: '/api/classify', query: {}, headers: { authorization: `Bearer ${token}` }, body }, res);
+      return res;
+    };
+
+    const payload2956 = {
+      tenHang: 'Mút trang điểm hình giọt nước',
+      tenHangZh: '美妆蛋',
+      attributes: {
+        kichThuoc: '80x50x50mm',
+        nhanHieu: 'AISAJAN',
+        nhaSanXuat: 'Guangzhou Airu Yongju',
+      },
+      thongSo: {
+        chatLieu: 'nhựa xốp PU không chứa latex',
+        mauSac: 'hồng',
+      },
+    };
+
+    // Kiểm tra khoá cache khi cờ TẮT phải khớp từng bit với origin/main (attrsHoSo không tự fallback sang khoá cache)
+    const khoaGhiNhan = [];
+    cc.ganDbChoTest({
+      async query(sql, params) {
+        if (/SELECT phan_hoi FROM classify_cache/.test(String(sql)) && params?.[0]) khoaGhiNhan.push(params[0]);
+        return { rows: [] };
+      },
+    });
+    delete process.env.HS_THONG_SO_VAO_HO_SO;
+    promptsDaGoi.length = 0;
+    const rOff = await goiClassify(payload2956, 'khoa-cong-2956');
+    cc.ganDbChoTest(null);
+    const promptsOff = [...promptsDaGoi];
+    const attrsMainKyVong = {
+      kichThuoc: '80x50x50mm',
+      nhanHieu: 'AISAJAN',
+      nhaSanXuat: 'Guangzhou Airu Yongju',
+      tenHang: 'Mút trang điểm hình giọt nước',
+      chatLieu: null,
+      congDung: null,
+      chucNang: null,
+      nameZh: null,
+      specs: null,
+      facts: [],
+      supplierHs: null,
+    };
+    const khoaMainKyVong = cc.khoaCache(attrsMainKyVong, attrsMainKyVong, { tier: 'standard', kenhGoi: 'cong-oz', noiBo: false });
+    check('L1 api/classify OFF: khoaCache khớp sha256 100 phần trăm với origin/main khi có attributes tiếng Việt và tenHangZh',
+      khoaGhiNhan.length === 1 && khoaGhiNhan[0] === khoaMainKyVong,
+      { thucTe: khoaGhiNhan[0], kyVong: khoaMainKyVong });
+    check('L1 api/classify OFF: prompt LLM KHÔNG đổi (không nhận 美妆蛋 hay thông số từ body.thongSo), phản hồi attrs.nameZh đã có 美妆蛋 và không có thongSoKhach',
+      rOff._s === 200
+      && promptsOff.length > 0
+      && !promptsOff.some((p) => p.includes('美妆蛋') || p.includes('nhựa xốp PU'))
+      && rOff._j?.attrs?.nameZh === '美妆蛋'
+      && !('thongSoKhach' in (rOff._j?.attrs || {}))
+      && !('mauSac' in (rOff._j?.attrs || {}))
+      && rOff._j?.attrs?.chatLieu === null,
+      { status: rOff._s, attrs: rOff._j?.attrs, prompt0: promptsOff[0]?.slice(0, 160) });
+
+    process.env.HS_THONG_SO_VAO_HO_SO = 'on';
+    promptsDaGoi.length = 0;
+    const rOn = await goiClassify(payload2956);
+    const promptsOn = [...promptsDaGoi];
+    check('L1 api/classify ON: gộp body.thongSo vào attrs, fallback nameZh=美妆蛋 và chatLieu, dựng thongSoKhach có nhãn tiếng Việt chuẩn',
+      rOn._s === 200
+      && rOn._j?.attrs?.nameZh === '美妆蛋'
+      && rOn._j?.attrs?.kichThuoc === '80x50x50mm'
+      && rOn._j?.attrs?.mauSac === 'hồng'
+      && rOn._j?.attrs?.chatLieu === 'nhựa xốp PU không chứa latex'
+      && /Kích thước: 80x50x50mm/.test(rOn._j?.attrs?.thongSoKhach || '')
+      && /Nhãn hiệu: AISAJAN/.test(rOn._j?.attrs?.thongSoKhach || '')
+      && /Nhà sản xuất: Guangzhou Airu Yongju/.test(rOn._j?.attrs?.thongSoKhach || '')
+      && /Màu sắc: hồng/.test(rOn._j?.attrs?.thongSoKhach || '')
+      && promptsOn.some((p) => p.includes('美妆蛋') || p.includes('Kích thước: 80x50x50mm')),
+      { status: rOn._s, attrs: rOn._j?.attrs });
+  } finally {
+    cc.ganDbChoTest(null);
+    llmTier.callLLMJson = callGoc;
+    console.error = errGoc;
+    console.warn = warnGoc;
+    for (const [k, v] of Object.entries(envGoc)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+}
+
+// ── Chịu tải ReDoS: 40.000 từ lặp chạy dưới 2 giây ────────────────────────────────────────────────────────────
+{
+  const chuDai1 = 'nhóm 3 '.repeat(40000);
+  const chuDai2 = 'đường kính '.repeat(40000);
+  const t0 = Date.now();
+  const k1 = factKeyTheoChu(chuDai1);
+  const k2 = factKeyTheoChu(chuDai2);
+  ganHopDongCauHoi({
+    status: 'NEED_FACTS',
+    results: [{ hs: '730719', duKien: true }],
+    nextAction: { type: 'ASK_USER', questions: [{ attribute: null, fact: chuDai1, questionVi: chuDai2 }] },
+  }, { attrs: attrs2957, body: body2956 });
+  const ms = Date.now() - t0;
+  check('chịu tải ReDoS: 40.000 từ lặp chạy dưới 2 giây', ms < 2000 && k1 === null && k2 === null, `${ms} ms, k1=${k1}, k2=${k2}`);
+}
 
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
