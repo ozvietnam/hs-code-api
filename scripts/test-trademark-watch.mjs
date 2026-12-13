@@ -119,26 +119,66 @@ check('Kamoer quần áo ch.61 classMatch=false', kamoerCloth.matches[0].classMa
 check('extractCjkNormalized trích cụm Hán', extractCjkNormalized('MAXXIS玛吉斯 / 品牌：华为') === '玛吉斯 品牌 华为');
 
 const genericBrands = [
-  '中性', '中性包装', '中性品牌', '无品牌', '无牌', '无商标', '无标',
-  '白牌', '自主品牌', '自有品牌', '其他', '其它', '无',
-  'OEM/中性', 'OEM / 无牌', '中性/No Brand', '品牌：无品牌', '---', '/', '   ', '',
+  '中性', '中性包装', '中性包裝', '中性品牌', '无品牌', '無品牌', '无牌', '無牌',
+  '无商标', '無商標', '无标', '無標', '白牌', '自主品牌', '自有品牌', '其他', '其它', '无', '無',
+  'OEM/中性', 'OEM / 无牌', '中性/No Brand', '品牌：无品牌', '商標：無品牌', '---', '/', '   ', '',
 ];
 for (const b of genericBrands) {
   check(`isGenericBrand("${b}") === true`, isGenericBrand(b) === true);
 }
 
 const realBrands = [
-  '华为', '小米', '海康威视', '大疆', '侨柠', '卡班娜', '柚莎', '无印良品',
-  'MAXXIS玛吉斯', 'Schneider Electric', 'OEM/华为',
+  '华为', '小米', '海康威视', '大疆', '侨柠', '卡班娜', '柚莎', '无印良品', '無印良品',
+  'MAXXIS玛吉斯', 'Schneider Electric', 'OEM/华为', 'ソニー', '삼성',
 ];
 for (const b of realBrands) {
   check(`isGenericBrand("${b}") === false`, isGenericBrand(b) === false);
 }
 
-// findMarks / checkTrademarkRisk với chữ Hán & aliases
+// findMarks / checkTrademarkRisk với chữ Hán (brand vs text) & aliases
 const hw = checkTrademarkRisk({ brand: '华为', hsCode: '85171300' });
 check('华为 ch.85 -> Huawei exact, classMatch=true',
   hw.matched === true && hw.matches[0].mark === 'Huawei' && hw.matches[0].matchType === 'exact' && hw.matches[0].classMatch === true);
+
+const hwRouter = checkTrademarkRisk({ text: '华为 Router 5G', hsCode: '85176299' });
+check('华为 Router 5G còn phần Latin -> matchType token (không gắn exact)',
+  hwRouter.matched === true && hwRouter.matches[0].mark === 'Huawei' && hwRouter.matches[0].matchType === 'token');
+
+check('văn bản "华为路由器" -> Huawei matched',
+  checkTrademarkRisk({ text: '华为路由器', hsCode: '85176299' }).matches?.[0]?.mark === 'Huawei');
+check('văn bản "路由器 华为" -> Huawei matched',
+  checkTrademarkRisk({ text: '路由器 华为', hsCode: '85176299' }).matches?.[0]?.mark === 'Huawei');
+check('văn bản "中华为人民服务" (bên trái là chữ Hán) -> matched false',
+  checkTrademarkRisk({ text: '中华为人民服务', hsCode: '71171990' }).matched === false);
+
+// zhBrandOnly: khớp ở ô brand và sau nhãn trường tường minh ("品牌：", "商标:"), KHÔNG khớp bừa trong text tự do
+for (const [b, exp] of [['美的', 'Midea'], ['小米', 'Xiaomi'], ['苹果', 'Apple']]) {
+  const rb = checkTrademarkRisk({ brand: b, hsCode: '85171300' });
+  check(`brand "${b}" (zhBrandOnly) -> ${exp} exact`,
+    rb.matched === true && rb.matches[0].mark === exp && rb.matches[0].matchType === 'exact');
+}
+check('text có nhãn trường "品牌：美的电风扇" -> Midea matched',
+  checkTrademarkRisk({ text: '品牌：美的电风扇', hsCode: '84145110' }).matches?.[0]?.mark === 'Midea');
+check('text có nhãn trường "品牌：美的 电风扇" -> Midea matched',
+  checkTrademarkRisk({ text: '品牌：美的 电风扇', hsCode: '84145110' }).matches?.[0]?.mark === 'Midea');
+check('text có nhãn trường "商标:小米" -> Xiaomi matched',
+  checkTrademarkRisk({ text: '商标:小米', hsCode: '85171300' }).matches?.[0]?.mark === 'Xiaomi');
+
+// Ca âm tính đời thực trên văn bản tự do (chống dương tính giả zhBrandOnly)
+const freeTextFalsePositives = [
+  '精美的LED台灯', '完美的复古吊灯', '欧美的开关面板', '优美的电风扇',
+  '全自动小米碾米机', '有机黄小米500g', '新鲜小米辣',
+  '新鲜红富士苹果', '浓缩苹果汁', '苹果绿LED小夜灯',
+  '大金属机身交流电机', '大金色LED吊灯',
+  '夏日立式电风扇', '冬日立式取暖器', 'LED台灯 当日立发',
+  '5000毫安克重200g移动电源', '盛大华美刺绣桌布',
+  '三星级酒店专用灯具', '红双喜三星乒乓球',
+  '日本田园风格陶瓷花瓶', '儿童联想益智拼图', '飞黄腾达陶瓷摆件',
+];
+for (const txt of freeTextFalsePositives) {
+  check(`âm tính văn bản tự do "${txt}" -> matched false`,
+    checkTrademarkRisk({ text: txt, hsCode: '85365090' }).matched === false);
+}
 
 const hik = checkTrademarkRisk({ text: '海康威视摄像头', hsCode: '85258900' });
 check('海康威视摄像头 -> Hikvision token',
@@ -160,24 +200,31 @@ for (const b of ['Schneider Electric', '施耐德', '施耐德电气', 'Schneide
 check('alias Latin không khớp chuỗi con nhiễu (schneiderism)',
   !findMarks('schneiderism breaker').some((m) => m.key === 'Schneider Electric'));
 
-// Chặn phủ định tiếng Trung + xử lý nhiều lần xuất hiện
-check('phủ định "非华为配件" -> matched false', checkTrademarkRisk({ text: '非华为配件', hsCode: '85177900' }).matched === false);
-check('phủ định "不是小米充电器" -> matched false', checkTrademarkRisk({ text: '不是小米充电器', hsCode: '85044019' }).matched === false);
-check('phủ định "不含西门子模块" -> matched false', checkTrademarkRisk({ text: '不含西门子模块', hsCode: '85371099' }).matched === false);
-check('phủ định "不带博世电机" -> matched false', checkTrademarkRisk({ text: '不带博世电机', hsCode: '85011099' }).matched === false);
-check('phủ định "无索尼标志" -> matched false', checkTrademarkRisk({ text: '无索尼标志', hsCode: '85183090' }).matched === false);
+// Chặn phủ định tiếng Trung (cả trên text zhAliases lẫn trên brand zhBrandOnly) + nhiều lần xuất hiện
+check('phủ định text "非华为配件" -> matched false', checkTrademarkRisk({ text: '非华为配件', hsCode: '85177900' }).matched === false);
+check('phủ định text "不含西门子模块" -> matched false', checkTrademarkRisk({ text: '不含西门子模块', hsCode: '85371099' }).matched === false);
+check('phủ định text "不带海康威视镜头" -> matched false', checkTrademarkRisk({ text: '不带海康威视镜头', hsCode: '85258900' }).matched === false);
+check('phủ định text "无玛吉斯标志" -> matched false', checkTrademarkRisk({ text: '无玛吉斯标志', hsCode: '40111000' }).matched === false);
+check('phủ định brand "不是小米充电器" -> matched false', checkTrademarkRisk({ brand: '不是小米充电器', hsCode: '85044019' }).matched === false);
+check('phủ định brand "不带博世电机" -> matched false', checkTrademarkRisk({ brand: '不带博世电机', hsCode: '85011099' }).matched === false);
+check('phủ định brand "无索尼标志" -> matched false', checkTrademarkRisk({ brand: '无索尼标志', hsCode: '85183090' }).matched === false);
 check('nhiều lần đều phủ định "非华为，不是华为" -> matched false',
   checkTrademarkRisk({ text: '非华为，不是华为', hsCode: '85177900' }).matched === false);
 check('1 lần phủ định + 1 lần khẳng định "非华为原装，华为兼容线" -> Huawei matched',
   checkTrademarkRisk({ text: '非华为原装，华为兼容线', hsCode: '85444299' }).matches?.some((m) => m.mark === 'Huawei') === true);
 
-// searchWatchlist hỗ trợ chữ Hán (chính xác + tiền tố) & alias Latin
+// searchWatchlist hỗ trợ chữ Hán (zhAliases + zhBrandOnly + tiền tố), alias Latin và chặn phủ định
 check('searchWatchlist("华为") -> Huawei', searchWatchlist('华为').some((x) => x.mark === 'Huawei'));
+check('searchWatchlist("美的") -> Midea', searchWatchlist('美的').some((x) => x.mark === 'Midea'));
+check('searchWatchlist("小米") -> Xiaomi', searchWatchlist('小米').some((x) => x.mark === 'Xiaomi'));
 check('searchWatchlist("施耐德") -> Schneider Electric', searchWatchlist('施耐德').some((x) => x.mark === 'Schneider Electric'));
 check('searchWatchlist("玛吉斯") -> Maxxis', searchWatchlist('玛吉斯').some((x) => x.mark === 'Maxxis'));
 check('searchWatchlist("Schneider") -> Schneider Electric', searchWatchlist('Schneider').some((x) => x.mark === 'Schneider Electric'));
 check('searchWatchlist("海康") partial CJK -> Hikvision', searchWatchlist('海康').some((x) => x.mark === 'Hikvision'));
 check('searchWatchlist("中性") nhãn chung -> rỗng', searchWatchlist('中性').length === 0);
+for (const negQ of ['无 华为', '无"华为"', '无【华为】', '非华为', '非 华为', '不是小米', '無 华为']) {
+  check(`searchWatchlist phủ định (${negQ}) -> rỗng`, searchWatchlist(negQ).length === 0);
+}
 
 // checkTrademarkRiskEnriched: gọi client cho nhãn Hán thật, KHÔNG gọi cho nhãn Hán chung
 {
