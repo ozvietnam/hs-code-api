@@ -44,7 +44,7 @@ const {
   doiChungSongSongBoChuan5Dao,
 } = require('../lib/cloudflare/nam-dao-cf.js');
 const { chu: docCauLuatNha } = require('../lib/tri-thuc/ghim-toa-do');
-const { ducMucTuDienChuan } = require('../lib/tri-thuc/tu-dien-chuan-dau-ra');
+const { ducMucTuDienChuan, traCuaTatTuDienChuan } = require('../lib/tri-thuc/tu-dien-chuan-dau-ra');
 const { buildTaxLookup } = require('../lib/tax-lookup');
 const { dataPath } = require('../lib/data-paths');
 const { thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
@@ -1343,7 +1343,22 @@ try {
     conTranhChapChuaGiai: false,
     cauHoiConThieu: [],
   });
-  const dsTdcEv = [kqDucDc24v.mucChuan, kqDucPipe.mucChuan].filter(Boolean);
+  const kqDucProto = ducMucTuDienChuan({
+    id: 'tdc-proto-toString',
+    tenHang: 'bộ lọc khí nén đặc thù kiểm prototype',
+    tenBanChatVi: 'bộ lọc khí nén bằng nhựa',
+    cumDinhDanh: ['bộ lọc khí nén đặc thù kiểm prototype'],
+    laBoPhan: true,
+    dieuKienBatBuoc: [{ khoa: 'toString', toanTu: 'present' }],
+    soNhomUngVien: 2,
+    maHsChot: '39269099',
+    canCuCau: [{ idCau: 'nhom:3926:ct:16#1', trich: 'Móng tay nhân tạo' }],
+    vetKiemTra: vetMongTayTest,
+    daDoiChieuDoiThu: true,
+    conTranhChapChuaGiai: false,
+    cauHoiConThieu: [],
+  });
+  const dsTdcEv = [kqDucDc24v.mucChuan, kqDucPipe.mucChuan, kqDucProto.mucChuan].filter(Boolean);
   const goiEvDir = path.join(tmpDir, 'goi-ev');
   const outEv = dongGoi5DaoCloudflare({
     thuMucGoc: GOC,
@@ -1847,6 +1862,48 @@ try {
     && Array.isArray(payloadD1LocalExplicitEv?.evidence)
     && !Object.prototype.hasOwnProperty.call(payloadD1LocalExplicitEv, 'attributes'),
     JSON.stringify({ payloadD1CuaAttrOnly, payloadD1CuaExplicitEv, payloadD1LocalAttrOnly, payloadD1LocalExplicitEv }));
+
+  // 16n. Hoi quy #3033/#3036: boc nhan OCR, URL noi dong, thong so tran, Object.prototype va khoaDem do sau 2
+  const n1W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V 50Hz; Tên gốc: Bơm nước' } });
+  const n1L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V 50Hz; Tên gốc: Bơm nước' } });
+  const n2W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Khay nhựa đựng linh kiện, kích thước 300x200mm' } });
+  const n2L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Khay nhựa đựng linh kiện, kích thước 300x200mm' } });
+  const n4W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' } });
+  const n4L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' } });
+  const nTranW = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 10kV; 100psi; 12000 sợi/kg' } });
+  const nTranL = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 10kV; 100psi; 12000 sợi/kg' } });
+  const nPipeTyLe = await goiTraEv({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: ['Lô hàng tỷ lệ 01/12'] }, khongDem: true });
+  const kDepthA = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa TPU đỏ' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  const kDepthB = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa PVC xanh' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  const nSpaceW = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V Chất liệu: đồng thau Tên gốc: Van bi đồng' } });
+  const nSpaceL = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V Chất liệu: đồng thau Tên gốc: Van bi đồng' } });
+  const protoResW = await goiBuoc0Ev({ ten: 'bộ lọc khí nén đặc thù kiểm prototype', attributes: {} });
+  const protoCucBoRes = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'bộ lọc khí nén đặc thù kiểm prototype', attributes: {} });
+  const protoTatLocal = traCuaTatTuDienChuan({ moTaKhach: 'bộ lọc khí nén đặc thù kiểm prototype', thuocTinh: {} }, dsTdcEv);
+  ca('#3033/#3036: boc nhan OCR (ke ca tach dau cach), chan URL/thong so tran DN15/24V/10kV/100psi, chan ty le 01/12, khoa Object.prototype that va tach khoaDem do sau 2',
+    kqDucProto.trangThai === 'DA_DUC_CHUAN'
+    && n1W.cauTruyVanCuaA === 'bơm nước'
+    && n1L.cauTruyVanCuaA === 'bơm nước'
+    && !n2W.cauTruyVanCuaA?.includes('tên gốc')
+    && !n2L.cauTruyVanCuaA?.includes('tên gốc')
+    && n4W.cauTruyVanCuaA === 'van bi đồng'
+    && n4L.cauTruyVanCuaA === 'van bi đồng'
+    && !String(n4W.cauTruyVanPhu || '').includes('example.org')
+    && !String(n4L.cauTruyVanPhu || '').includes('example.org')
+    && nSpaceW.cauTruyVanCuaA === 'đồng thau'
+    && nSpaceL.cauTruyVanCuaA === 'đồng thau'
+    && !String(nSpaceW.cauTruyVanPhu || '').includes('chất liệu:')
+    && !String(nSpaceL.cauTruyVanPhu || '').includes('chất liệu:')
+    && nTranW.cauTruyVanCuaA === null
+    && nTranL.cauTruyVanCuaA === null
+    && nPipeTyLe.body.trangThai !== 'TRUNG_CUA_TAT'
+    && protoResW.cuaTatTrung === false
+    && protoCucBoRes.cuaTatTrung === false
+    && protoTatLocal.trangThai === 'CAN_HOI_NGAY_TU_TU_DIEN_CHUAN'
+    && Array.isArray(protoTatLocal.thuocTinhThieu)
+    && protoTatLocal.thuocTinhThieu.includes('toString')
+    && kDepthA.khoaDem !== kDepthB.khoaDem,
+    JSON.stringify({ kqDucProtoSt: kqDucProto.trangThai, n1W, n1L, n2W, n2L, n4W, n4L, nSpaceW, nSpaceL, nTranW, nTranL, pipeSt: nPipeTyLe.body.trangThai, protoResW, protoTatLocal, protoCucBoRes, kA: kDepthA.khoaDem, kB: kDepthB.khoaDem }));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
