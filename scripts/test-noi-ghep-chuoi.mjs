@@ -20,10 +20,22 @@ kiem('chỉ "on" mới bật; rỗng, off, shadow, 1, true đều là tắt', N.
 kiem('cờ tắt: trả null (đường cũ không đổi)', (await goi('Thép không hợp kim cán phẳng', THEP, { env: {} })) === null);
 kiem('CA NGƯỢC: lượt công khai hoặc khoá dịch vụ khác không bị đụng', (await goi('Thép cán phẳng', THEP, { kenhGoi: null })) === null && (await goi('Thép cán phẳng', THEP, { kenhGoi: 'erp' })) === null);
 kiem('CA NGƯỢC: lượt debug và lượt bench không bị đụng', (await goi('Thép cán phẳng', THEP, { debug: true })) === null && (await goi('Thép cán phẳng', THEP, { holdout: true })) === null);
-kiem('CA NGƯỢC: lượt ERP qua Cổng (có facts, mã nhà cung cấp, tên ngoại ngữ, thông số, bậc động cơ, định danh) không bị đụng',
-  [{ facts: [{ key: 'a', valueVi: 'b' }] }, { supplierHs: '7210' }, { nameZh: '钢' }, { tenHangEn: 'steel' }, { tenHangZh: '钢' }, { specs: 'x' }, { tier: 'premium' }, { auto: true }, { boQuaCache: true }, { duKien: [{}] }, { dinhDanh: {} }]
-    .every((b) => !N.thuocKenhChuTuDo({ kenhGoi: 'cong-oz', body: { tenHang: 'Thép', ...b } })));
-kiem('lượt chatbot (tên hàng, chất liệu, công dụng, thông số dạng attributes) thuộc kênh', N.thuocKenhChuTuDo({ kenhGoi: 'cong-oz', body: { tenHang: 'Thép', chatLieu: 'thép', congDung: 'xây dựng', attributes: { Model: 'A1' } } }));
+const kenh = (body) => N.thuocKenhChuTuDo({ kenhGoi: 'cong-oz', body });
+kiem('CA NGƯỢC: lượt ERP qua Cổng theo đường MẶC ĐỊNH (attributes có evidence và auto) không bị đụng [soát PR #3019]',
+  !kenh({ tenHang: 'Thép cán phẳng không hợp kim', attributes: { evidence: 'Tên gốc: 热轧钢板; Thông số: rộng 500mm', auto: '0' } }) && !kenh({ tenHang: 'Thép cán phẳng không hợp kim', thongSo: { evidence: 'rộng 500mm' } }));
+kiem('CA NGƯỢC: facts hoặc duKien dạng đối tượng (không phải mảng) cũng không bị đụng', !kenh({ tenHang: 'Thang máy lắp trong tòa nhà', facts: { liftKind: 'passenger' } }) && !kenh({ tenHang: 'Thang máy', duKien: { a: 1 } }));
+kiem('CA NGƯỢC: mọi trường dữ kiện có cấu trúc và trường hồ sơ khai báo đều đưa lượt gọi ra ngoài kênh',
+  [{ facts: [{ key: 'a', valueVi: 'b' }] }, { duKien: [{}] }, { supplierHs: '7210' }, { nameZh: '钢' }, { tenHangEn: 'steel' }, { tenHangZh: '钢' }, { specs: 'x' }, { technicalSpec: 'x' }, { tier: 'premium' }, { bacEngine: 'premium' }, { auto: true }, { boQuaCache: true }, { dinhDanh: { frame: 1 } },
+    { imageTexts: [{ url: 'u', text: 't' }] }, { loaiToKhai: 'A11' }, { manufacturer: 'x' }, { dimensions: '1x2' }, { condition: 'mới' }, { packaging: 'thùng' }, { brand: 'x' }, { model: 'x' }, { thuongHieu: 'x' }, { xuatXu: 'CN' }, { origin: 'CN' }]
+    .every((b) => !kenh({ tenHang: 'Thép', ...b })));
+kiem('CA NGƯỢC: trường lạ chưa từng khai, miễn có giá trị, cũng đưa lượt gọi ra ngoài kênh (danh sách trắng)', !kenh({ tenHang: 'Thép', truongMoiNamSau: 'x' }) && !kenh({ tenHang: 'Thép', voltage: '220V' }));
+kiem('lượt chatbot chỉ có tên hàng, chất liệu, công dụng thuộc kênh; trường khác có mặt nhưng rỗng không làm lệch', kenh({ tenHang: 'Thép' }) && kenh({ tenHang: 'Thép', chatLieu: 'thép', congDung: 'xây dựng' }) && kenh({ tenHang: 'Thép', attributes: {}, facts: [], thongSo: null, specs: '', auto: false }));
+kiem('lượt chatbot có kèm thương hiệu hoặc model trong attributes: đứng ngoài kênh (chấp nhận, để không bao giờ gãy ERP)', !kenh({ tenHang: 'Máy khoan', attributes: { Model: 'A1' } }));
+kiem('thân yêu cầu rỗng, null hoặc là mảng: ngoài kênh', !kenh(null) && !kenh([]) && !kenh('x'));
+{
+  const r = await N.hoiTruocBangGhepChuoi({ attrs: { tenHang: 'Thép cán phẳng không hợp kim' }, kenhGoi: 'cong-oz', body: { tenHang: 'Thép cán phẳng không hợp kim', attributes: { evidence: 'rộng 500mm', auto: '0' } }, env: BAT, tuyChon: { lapCacTruongHop: async () => ({ thuTuDoc: THEP }) } });
+  kiem('CA NGƯỢC đầu cuối: lượt ERP mặc định với cờ bật trả null, không có NEED_FACTS của ghép chuỗi', r === null);
+}
 
 // ── Tách phần bổ sung ──
 kiem('tách mô tả gốc và các lần bổ sung theo đúng dạng Cổng nối', JSON.stringify(N.tachBoSung('Thép cuộn | Bổ sung: 500 mm | Bổ sung: có')) === JSON.stringify({ goc: 'Thép cuộn', boSung: ['500 mm', 'có'] }));

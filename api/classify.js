@@ -24,8 +24,8 @@ const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
 // #2700 H-5/H-8, ozplugin#692 G-10: hợp đồng câu hỏi (factKey ổn định, ungVienPhanBiet, tacDongThue, uuTien/batBuoc) —
 // chỉ THÊM trường vào nextAction.questions[], không đổi mã/trạng thái/thứ tự câu, không gọi LLM.
 const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
-const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap');
-const { hoiTruocBangGhepChuoi } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
+const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
+const { hoiTruocBangGhepChuoi } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
 const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)

@@ -73,7 +73,7 @@ Sáu tên hàng kiểu khách gõ ("thép cuộn cán phẳng", "bóng đèn led
 
 - **Đọc câu trả lời từ chữ tự do là luật thô.** Khách trả lời dài, trả lời hai ý, hoặc trả lời câu khác thì dữ kiện thành "không rõ"; chữ khách vẫn vào mô tả cho phễu và động cơ đọc.
 - **Câu của sổ tay chưa được người rà theo góc nhìn khách.** Ngoài câu hai vế có thể còn dạng câu khó trả lời khác; cần theo dõi câu thật trên chatbot sau khi bật.
-- **Phạm vi kênh nhận theo dấu hiệu của thân yêu cầu** (không có dữ kiện có cấu trúc của ERP), vì Cổng chưa gửi danh tính ứng dụng xuống. Ứng dụng khác gọi Cổng chỉ với tên hàng cũng sẽ được hỏi trước.
+- **Phạm vi kênh nhận theo danh sách trắng của thân yêu cầu** (chỉ tên hàng, chất liệu, công dụng), vì Cổng chưa gửi danh tính ứng dụng xuống. Bản đầu dùng danh sách chặn và bị người soát bắt: đường mặc định của ERP gửi `attributes` có `evidence` và `auto`, lọt qua danh sách chặn. Hệ quả của danh sách trắng: lượt chatbot có kèm thương hiệu hoặc model không được hỏi trước; ứng dụng khác gọi Cổng chỉ với tên hàng thì có.
 - Không có đường lùi từ chặng 6, 8 số; chưa có thao tác đính chính; hàng bộ và hàng kèm phụ kiện chưa xử lý; câu hỏi mở cho nét còn thiếu của Bước 0 chưa đi qua được luật câu hỏi S7. Chi tiết ở khế ước mục 9.
 - Lượt đầu sau khi máy khởi động chậm vì nạp dữ liệu; chưa làm nóng sẵn.
 - Bộ đo là thông báo phân loại, chưa phải phân bố hàng của khách thật.
