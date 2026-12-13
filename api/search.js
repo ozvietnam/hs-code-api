@@ -128,6 +128,8 @@ module.exports = async function handler(req, res) {
     try { kq = await require('../lib/tri-thuc/cac-truong-hop').lapCacTruongHop(String(q).slice(0, 2000), { soTraVe: Math.min(limitNum, 20) }); }
     catch (e) { return res.status(503).json({ error: 'TRUONG_HOP_LOI', message: String(e && e.message || e).slice(0, 200) }); }
     appendAccess({ route: '/api/search', ms: Date.now() - startedTh, querySnippet: String(q).slice(0, 80), hsCode: null, cheDo: 'truong_hop' });
+    // Vòng học (#2988): ghi một dòng sổ vòng khi bật HS_SO_VONG (mặc định tắt). Việc phụ, không đổi câu trả lời, lỗi ghi bị nuốt.
+    require('../lib/tri-thuc/so-vong').ghiSoVong({ duong: '/api/search?che_do=truong_hop', moTa: q, ketQua: kq, ms: Date.now() - startedTh });
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json(kq);
   }
