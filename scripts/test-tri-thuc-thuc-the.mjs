@@ -206,10 +206,26 @@ ca('nut-4: dòng "Loại khác" không đứng trơ trọi: tên có đường c
   loaiKhac.length > 0 && loaiKhac.every((x) => x.duongCha[0] === `bieu:${x.nguon.slice(5, 9)}` && x.ten.split(' > ').length >= 2 && t.chuanKhop(x.ten) !== 'loại khác'),
   `${loaiKhac.length} dòng Loại khác; ví dụ: ${loaiKhac[0]?.ten}`);
 const tk = new Map(docJ('data/ho-so-ma/doc-mot-lan/39/ten-khac.jsonl').filter((o) => o.kiemDuyet === 'DA_DUYET').map((o) => [o.ma, o]));
+const tbTen39 = new Map();
+for (const o of docJ('data/thuc-the/nguon/ten-tb-tchq-39.jsonl')) {
+  if (!o || !o.ma) continue;
+  if (!tbTen39.has(o.ma)) tbTen39.set(o.ma, []);
+  tbTen39.get(o.ma).push(o);
+}
 const tenNut = nut.flatMap((x) => x.tenKhac.map((y) => ({ id: x.nguon, ...y })));
-ca('nut-5: tên khác của thực thể nút đều từ ten-khac.jsonl đã duyệt của đúng dòng; BO_TRO giữ canCu, lớp luật thì nguyên văn tại câu canCu',
-  tenNut.length > 0 && tenNut.every((y) => tk.get(y.id)?.tenKhac.some((z) => z.ten.normalize('NFC').trim() === y.ten
-    && (y.lop === 'BO_TRO' ? y.nguon === `ten-khac:${y.id}` && (z.canCu ?? null) === y.canCu : y.nguon === z.canCu && g.ghim(y.nguon, y.ten).ok))),
+ca('nut-5: tên khác của thực thể nút đều từ ten-khac.jsonl đã duyệt hoặc ten-tb-tchq-39.jsonl của đúng dòng; BO_TRO giữ canCu, lớp luật thì nguyên văn tại câu canCu',
+  tenNut.length > 0
+  && tenNut.some((y) => typeof y.nguon === 'string' && y.nguon.startsWith('tb-tchq:'))
+  && tenNut.some((y) => !String(y.nguon || '').startsWith('tb-tchq:'))
+  && tenNut.every((y) => {
+    if (y.lop === 'BO_TRO' && typeof y.nguon === 'string' && y.nguon.startsWith('tb-tchq:')) {
+      return (tbTen39.get(y.id) || []).some((z) => z.ten.normalize('NFC').trim() === y.ten
+        && y.nguon === `tb-tchq:${String(z.so?.[0] ?? '')}`
+        && (z.canCu?.[0] ?? null) === y.canCu);
+    }
+    return tk.get(y.id)?.tenKhac.some((z) => z.ten.normalize('NFC').trim() === y.ten
+      && (y.lop === 'BO_TRO' ? y.nguon === `ten-khac:${y.id}` && (z.canCu ?? null) === y.canCu : y.nguon === z.canCu && g.ghim(y.nguon, y.ten).ok));
+  }),
   `${tenNut.length} tên khác trên ${nut.filter((x) => x.tenKhac.length).length} thực thể nút`);
 ca('nut-6: mọi thực thể nút ghi kết quả đọc một lần (ĐÚNG / CHƯA ĐỦ DỮ KIỆN)',
   nut.every((x) => ['ĐÚNG', 'CHƯA ĐỦ DỮ KIỆN'].includes(x.docMotLan?.ketQua)));
