@@ -1,7 +1,7 @@
 # Soát độ mới dữ liệu — 13/12/2026
 
 Ngày soát: **13/12/2026** (trạm `mac-agy`, xử lý cảnh báo `FRESH_EXIT=1` ngày `13/12/2026`).
-Nguồn đối chiếu chính: `data/plhq-registry.json` (`3.433` văn bản bản chụp `2026-12-09`, nhãn `NGUON_A`) kết hợp tra cứu cổng thông tin Chính phủ (`chinhphu.vn`, `congbao.chinhphu.vn`).
+Nguồn đối chiếu chính: `data/plhq-registry.json` (`3.527` văn bản bản chụp `2026-12-11`, nhãn `NGUON_A`) kết hợp tra cứu cổng thông tin Chính phủ (`chinhphu.vn`, `congbao.chinhphu.vn`).
 
 ## Tổng hợp 4 nguồn chạm mốc 30 ngày (`DUE`)
 
@@ -25,7 +25,7 @@ Nguồn đối chiếu chính: `data/plhq-registry.json` (`3.433` văn bản b�
 
 ## 3. Biểu thuế XNK (`tariff`) — giữ nguyên `2026-11-12`
 
-- Trong `34` văn bản ban hành từ `2026-11-11` đến `2026-12-09` ở `data/plhq-registry.json` và cổng Chính phủ chưa ghi nhận Nghị định sửa đổi thuế suất MFN nhập khẩu theo `26/2023/NĐ-CP`.
+- Trong `36` văn bản ban hành từ `2026-11-11` đến `2026-12-11` ở `data/plhq-registry.json` và cổng Chính phủ chưa ghi nhận Nghị định sửa đổi thuế suất MFN nhập khẩu theo `26/2023/NĐ-CP`.
 - Tuy nhiên, `data/data-freshness.json` và `scripts/test-pvtm-2026-12-05.mjs` đang giữ khoản nợ đối chiếu phụ lục cột `cs` của **`31/2026/QĐ-TTg`** (`749` dòng) và **`49/2026/TT-BXD`** (`1.315` dòng), nên **không nâng** `lastCheckedAt`.
 
 ## 4. Danh mục kiểm tra chuyên ngành (`ktcnLists`) — giữ nguyên `2026-11-11`
