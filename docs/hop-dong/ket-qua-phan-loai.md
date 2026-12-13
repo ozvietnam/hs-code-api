@@ -102,6 +102,7 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 | `ghepChuoi.chang`, `loiRa`, `lyDo` | bộ ghép chuỗi dừng ở chặng nào, lối ra của luật dừng S7 |
 | `ghepChuoi.nhomDaXet[]`, `nhomConLai[]` | các nhóm 4 số đã vào cửa sổ và các nhóm còn sống |
 | `ghepChuoi.nhomDaLoai[]` | `{ ma, duKien[], trich }`: nhóm bị loại, khoá dữ kiện đã loại nó và lời trích căn cứ |
+| `ghepChuoi.cauBoQua[]` | `{ khoa, lyDo }`: câu tách được nhưng không hỏi (cùng chữ với câu đã hỏi, đã nhận diện nhóm, hoặc quá dài so với chỗ kênh hiển thị); tối đa 10 mục |
 | `ghepChuoi.dapAnDieuKien[]`, `goiYTiepTheo` | bảng rẽ nhánh và gợi ý hỏi chuyên gia OZ khi lối ra là trả lời có điều kiện |
 | `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
 

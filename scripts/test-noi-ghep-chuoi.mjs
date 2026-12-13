@@ -111,7 +111,8 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   let ten = 'Máy khoan cầm tay'; const daHoi = [cauK1]; let r = k1;
   for (let i = 0; i < 6 && r.hoiNgay; i += 1) { ten = `${ten} | Bổ sung: có`; r = await goi(ten, KHOAN); if (r.hoiNgay) daHoi.push(r.than.nextAction.questions[0].questionVi); }
   kiem('máy khoan cầm tay, khách luôn trả lời "có": không có hai câu nào gần như trùng chữ nhau trong cả cuộc hỏi', daHoi.every((a, i) => daHoi.slice(0, i).every((b) => giong(a, b) < 0.8)), JSON.stringify(daHoi).slice(0, 400));
-  kiem('máy khoan cầm tay: nhiều nhất hai câu ở chặng nhóm rồi tới lượt động cơ, 84.67 còn sống', daHoi.length <= 2 && r.hoiNgay === false && r.khoi.nhomConLai.includes('8467'), `${daHoi.length} câu`);
+  kiem('máy khoan cầm tay: MỘT câu ở chặng nhóm là đủ loại ba nhóm có cùng mô tả trong chú giải, rồi tới lượt động cơ; 84.67 còn sống',
+    daHoi.length === 1 && r.hoiNgay === false && r.khoi.nhomConLai.join() === '8467,8205' && ['8465', '8459', '8464'].every((m) => r.khoi.nhomDaLoai.some((x) => x.ma === m)), `${daHoi.length} câu, còn ${r.khoi.nhomConLai.join()}`);
 
   // (2) Câu dài hơn chỗ kênh hiển thị được: không hỏi, có ghi lý do.
   const DEN = ['8539', '9405', '8541', '8509', '8513'];

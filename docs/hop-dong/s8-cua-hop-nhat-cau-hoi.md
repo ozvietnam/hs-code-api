@@ -78,7 +78,7 @@ Câu bị lọc luôn nằm trong `biLoc[]` với một lý do. Số câu vào b
 | Lý do | Khi nào | Ai ghi |
 |---|---|---|
 | `CAU_THAM_CHIEU` | chữ câu gọi tới nhóm, phân nhóm, chương, phần, mã hay chú giải | khâu gộp |
-| `CAU_HAI_VE` | câu chọn giữa hai vế ("là A, hay là B?") mà lựa chọn lại là Có / Không | khâu gộp |
+| `CAU_HAI_VE` | câu chọn giữa hai vế mà lựa chọn lại là Có / Không: dạng có dấu phẩy ("là A, hay là B?"), và dạng không dấu phẩy ("Là A hay B?") khi câu có chữ "hay" mà không kết bằng "không?" hoặc "chưa?" và không mở bằng "có phải" | khâu gộp |
 | `NGUON_CHUA_DUYET` | `doTin` không thuộc `DO_TIN_DUOC_HOI` | khâu gộp |
 | `THIEU_CAN_CU` | không có `canCuCau`, hoặc có mục thiếu `trich` | khâu gộp |
 | `THIEU_VAI_TRO` | thiếu hoặc sai `vaiTroNguoiTraLoi`, `hinhThucThuThap` | khâu gộp |

@@ -161,6 +161,17 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   const c3 = (khoa) => ({ khoa, noiDung: 'Hàng có phải là "dụng cụ cầm tay gắn động cơ điện" không?', luaChon: [{ value: 'CO', giu: ['8467'] }, { value: 'KHONG', giu: ['8459'] }] });
   const s = G.suyTuCauDaHoi([c3('a'), c3('b'), c3('c')], new Map([['a', 'CO'], ['b', 'KHONG']]), new Set(['a', 'b']));
   kiem('hai câu cùng chữ đã hỏi có câu trả lời trái nhau: câu thứ ba nhận "không rõ" (không áp, không hỏi)', s.get('c').giaTri === 'KHONG_RO' && !s.has('a') && !s.has('b'));
+  // Điều kiện an toàn "cùng chiều trên một nhóm chung".
+  const q = (khoa, noiDung, co, khong) => ({ khoa, noiDung, luaChon: [{ value: 'CO', giu: [co] }, { value: 'KHONG', giu: [khong] }] });
+  kiem('cùng chữ nhưng TRÁI CHIỀU trên nhóm chung (câu này Có giữ 1602, câu kia Không giữ 1602): không phải cùng một câu',
+    G.cungMotCau(q('a', 'Hàng đã được nấu chín chưa?', '1602', '0210'), q('b', 'Hàng chưa được nấu chín?', '0207', '1602')) === 0 && G.suyTuCauDaHoi([q('a', 'Hàng đã được nấu chín chưa?', '1602', '0210'), q('b', 'Hàng chưa được nấu chín?', '0207', '1602')], new Map([['a', 'CO']]), new Set(['a'])).size === 0);
+  kiem('cùng chữ nhưng KHÔNG có nhóm chung nào được giữ bởi cùng một lựa chọn: không phải cùng một câu', G.cungMotCau(q('a', 'Hàng đã lên men chưa?', '0403', '0402'), q('b', 'Hàng đã lên men chưa?', '2206', '2202')) === 0);
+  kiem('cùng chiều trên nhóm chung và chữ gần như trùng: là cùng một câu, kể cả khi nhóm còn lại khác nhau',
+    G.cungMotCau(q('a', 'Sữa hoặc kem đã được làm đông, lên men hoặc axit hoá?', '0403', '0402'), q('b', 'Sữa và kem này đã được làm đông, được lên men hoặc được axit hoá?', '0403', '0401')) >= G.NGUONG_CUNG_CAU);
+  kiem('áp câu trả lời cho câu cùng chữ không bao giờ loại nhóm mà chính câu trả lời đó vừa giữ', (() => {
+    const a = q('a', 'Sữa đã lên men chưa?', '0403', '0402'); const b = q('b', 'Sữa đã lên men chưa?', '0403', '0401');
+    return ['CO', 'KHONG'].every((v) => { const s2 = G.suyTuCauDaHoi([a, b], new Map([['a', v]]), new Set(['a'])).get('b'); const giuA = a.luaChon.find((o) => o.value === v).giu[0]; const giuB = b.luaChon.find((o) => o.value === s2.giaTri).giu; return s2.giaTri === v && (giuA !== '0403' || giuB.includes('0403')); });
+  })());
   kiem('câu không phải Có / Không không tham gia suy', G.suyTuCauDaHoi([{ khoa: 'x', noiDung: 'Chiều rộng?', luaChon: [{ value: 'DUOI_600' }, { value: 'TU_600' }] }, { khoa: 'y', noiDung: 'Chiều rộng?', luaChon: [{ value: 'DUOI_600' }, { value: 'TU_600' }] }], new Map([['x', 'DUOI_600']]), new Set(['x'])).size === 0);
   kiem('nhomNhanDien: chỉ nhận câu Có / Không dạng "Hàng có phải là "…" không?" có nhánh Có giữ đúng một nhóm', G.nhomNhanDien(c3('a')) === '8467' && G.nhomNhanDien({ ...c3('a'), noiDung: 'Máy có đặt trên sàn không?' }) === null && G.nhomNhanDien(null) === null);
   // Kênh gọi từ chối câu: câu không vào danh sách hỏi và được ghi lý do.

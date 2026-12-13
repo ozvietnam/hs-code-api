@@ -54,6 +54,13 @@ function giongChu(a, b) {
   return chung / (A.length + B.length - chung);
 }
 const coKhong = (c) => mang(c && c.luaChon).map((o) => String(o.value)).sort().join('|') === 'CO|KHONG';
+/** Cùng một câu theo quy tắc G8: hai câu Có / Không, cùng chiều trên một nhóm chung, và chữ gần như trùng. Tính độc lập với mô-đun. */
+function cungCau(a, b) {
+  if (!coKhong(a) || !coKhong(b)) return false;
+  const giu = (c, v) => mang((mang(c.luaChon).find((o) => String(o.value) === v) || {}).giu).map(String);
+  const cungChieu = ['CO', 'KHONG'].some((v) => giu(a, v).filter((m) => giu(b, v).includes(m)).length > 0);
+  return cungChieu && giongChu(a.noiDung, b.noiDung) >= NGUONG_CUNG_CAU;
+}
 
 /**
  * BỘ KIỂM BẤT BIẾN cho một lượt của bộ ghép chuỗi. `truoc` là kết quả lượt liền trước (hoặc null); `cacLuotTruoc` là mọi lượt
@@ -87,14 +94,14 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
     const giuSai = mang(c.luaChon).some((o) => !mang(o.giu).length || mang(o.giu).some((m) => !conSong.some((s) => cungNhanh(String(m).replace(/^bieu:/, ''), s.replace(/^bieu:/, '')))));
     if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || mang(c.luaChon).length < 2 || giuSai) them('CAU_KHONG_HOP_LE');
   }
-  // G8: không hỏi lại cùng một câu. Câu Có / Không gửi khách không được gần như trùng chữ với một câu Có / Không đã hỏi ở lượt
-  // trước, và hai câu trong cùng một lượt không được gần như trùng chữ nhau.
+  // G8: không hỏi lại cùng một câu. Câu Có / Không gửi khách không được là cùng một câu (chữ gần như trùng, cùng chiều trên một
+  // nhóm chung) với một câu Có / Không đã hỏi ở lượt trước, và hai câu trong cùng một lượt không được là cùng một câu.
   {
     const daHoi = new Set(mang(soCa.luotHoi && soCa.luotHoi.cauDaHoi).map(String));
     const chuDaHoi = mang(cacLuotTruoc).flatMap((l) => (l && l.loiRa && l.loiRa.loai === 'DUNG_HOI' ? mang(l.loiRa.cauHoi) : [])).filter((c) => daHoi.has(String(c.khoa)) && coKhong(c));
     const guiDi = (kq.loiRa && kq.loiRa.loai === 'DUNG_HOI' ? mang(kq.loiRa.cauHoi) : []).filter((c) => coKhong(c) && !daHoi.has(String(c.khoa)));
-    if (guiDi.some((c) => chuDaHoi.some((d) => giongChu(d.noiDung, c.noiDung) >= NGUONG_CUNG_CAU))) them('HOI_LAP_CUNG_CAU');
-    if (guiDi.some((c, i) => guiDi.slice(0, i).some((d) => giongChu(d.noiDung, c.noiDung) >= NGUONG_CUNG_CAU))) them('HOI_LAP_CUNG_CAU');
+    if (guiDi.some((c) => chuDaHoi.some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
+    if (guiDi.some((c, i) => guiDi.slice(0, i).some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
   }
   if (kq.loiRa && kq.loiRa.loai === 'CHOT' && !(['BAC_6_8', 'BO_DI_BAC_CHOT'].includes(g.chang) && Number(uv.bac) === 8 && Number(soCa.bacDaChungMinh) === 8 && mang(soCa.vet).length > 0)) them('TU_CHOT');
   // Câu trả lời câu đóng chỉ được làm cửa sổ TRƯỢT THÊM: các nhóm đã từng vào cửa sổ phải giữ nguyên, đúng thứ tự, ở đầu danh sách.
