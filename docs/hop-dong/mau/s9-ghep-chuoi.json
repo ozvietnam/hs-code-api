@@ -23,6 +23,13 @@
       },
       "kyVong": {
         "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
         "conSong": [
           "7210",
           "7212",
@@ -59,6 +66,13 @@
       },
       "kyVong": {
         "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
         "conSong": [
           "7210",
           "7212"
@@ -125,6 +139,13 @@
       },
       "kyVong": {
         "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
         "conSong": [
           "7210",
           "7212",
@@ -165,6 +186,13 @@
       },
       "kyVong": {
         "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
         "conSong": [
           "7210",
           "7212",
@@ -193,6 +221,11 @@
       },
       "kyVong": {
         "chang": "BAC_4",
+        "docDau": [
+          "8501",
+          "4901"
+        ],
+        "soLanTruot": 0,
         "conSong": [
           "8501",
           "4901"
@@ -239,6 +272,13 @@
       },
       "kyVong": {
         "chang": "BAC_4",
+        "docDau": [
+          "0403",
+          "0402",
+          "1901",
+          "0401"
+        ],
+        "soLanTruot": 0,
         "conSong": [
           "0403",
           "1901",
@@ -252,6 +292,93 @@
           "phanBietNhom:0403|1901:9f32b5e3",
           "phanBietNhom:0401|0403:aa492ef5"
         ]
+      }
+    },
+    {
+      "id": "gc-09",
+      "ten": "Hai dữ kiện bác cả cửa sổ hai nhóm: loại cả hai kèm căn cứ rồi trượt sang hai nhóm kế tiếp của thứ tự đọc",
+      "dauVao": {
+        "loiMoDau": "Thép cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7208",
+          "8544",
+          "4901"
+        ],
+        "soNhom": 2,
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "CHUA_PHU_MA",
+            "loiKhach": "Chưa phủ, mạ hoặc tráng"
+          },
+          {
+            "khoa": "phanBietNhom:7208|7210:c3ca353c",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7208",
+          "8544",
+          "4901"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8544",
+          "4901"
+        ],
+        "biLoai": [
+          "7208",
+          "7210"
+        ],
+        "loiRa": "CO_DIEU_KIEN",
+        "maTrongBang": [
+          "4901",
+          "8544"
+        ]
+      }
+    },
+    {
+      "id": "gc-10",
+      "ten": "Dữ kiện bác cả cửa sổ và thứ tự đọc đã hết: báo hết ứng viên, chuyển chuyên gia, không giả vờ còn nhóm",
+      "dauVao": {
+        "loiMoDau": "Thép cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7208"
+        ],
+        "soNhom": 2,
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "CHUA_PHU_MA",
+            "loiKhach": "Chưa phủ, mạ hoặc tráng"
+          },
+          {
+            "khoa": "phanBietNhom:7208|7210:c3ca353c",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "HET_UNG_VIEN",
+        "docDau": [
+          "7210",
+          "7208"
+        ],
+        "soLanTruot": 0,
+        "conSong": [],
+        "biLoai": [
+          "7208",
+          "7210"
+        ],
+        "loiRa": "CHUYEN_GIA"
       }
     }
   ],
@@ -309,6 +436,12 @@
       "tuCa": "gc-04",
       "sua": "loại một nhóm dù khách trả lời không rõ",
       "viPham": "LOAI_BANG_DU_KIEN_KHONG_DUNG"
+    },
+    {
+      "id": "pc-10",
+      "tuCa": "gc-09",
+      "sua": "sau khi trượt, xoá khỏi phần bị loại một nhóm của cửa sổ trước",
+      "viPham": "MAT_UNG_VIEN"
     }
   ]
 }

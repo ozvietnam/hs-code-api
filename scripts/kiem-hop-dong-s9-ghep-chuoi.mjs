@@ -1,0 +1,171 @@
+import './test-isolate-data.mjs';
+// Cổng máy khế ước S9 — bộ ghép chuỗi (docs/hop-dong/s9-ghep-chuoi.md, ADR-0021).
+//  - Chặng 1: luật sắt nội dung của các tệp S9; tệp mẫu đủ ca.
+//  - Chặng 2: chạy mô-đun thật (lib/tri-thuc/ghep-chuoi.js) theo từng kịch bản mẫu (thứ tự đọc tiêm cố định, câu hỏi từ cửa S8 thật),
+//    so với bản chụp kỳ vọng, và cho MỌI lượt của mọi kịch bản qua bộ kiểm bất biến `kiemLuot`.
+//  - Chặng 3: phản chứng — cố ý làm sai đầu ra, bộ kiểm phải bắt đúng mã vi phạm.
+// Chỉ đọc, 0 lượt LLM, không mạng.
+import { createRequire } from 'node:module';
+import { boKiem, co, doc, docJson } from './lib-luat.mjs';
+
+const require = createRequire(import.meta.url);
+const { kiem, xong } = boKiem('kiem-hop-dong-s9-ghep-chuoi');
+const G = require('../lib/tri-thuc/ghep-chuoi.js');
+const { moSoCa, nhanTraLoi, kiemBangChung } = require('../lib/tri-thuc/hoi-thoai.js');
+const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi.js');
+
+const KY_TU_PHAN_TRAM = String.fromCharCode(37);
+const TEP_KHE_UOC = 'docs/hop-dong/s9-ghep-chuoi.md';
+const TEP_MAU = 'docs/hop-dong/mau/s9-ghep-chuoi.json';
+const TEP_PHIEU = 'docs/giao-viec/mui-s9-ghep-chuoi.md';
+const TEP_ADR = 'docs/decisions/0021-ghep-chuoi-hoi-thoai.md';
+const TEP_S9 = [TEP_KHE_UOC, TEP_MAU, TEP_PHIEU, TEP_ADR, 'scripts/kiem-hop-dong-s9-ghep-chuoi.mjs', 'scripts/test-ghep-chuoi.mjs', 'lib/tri-thuc/ghep-chuoi.js'];
+const CHANG = ['BAC_4', 'BAC_6_8', 'BO_DI_BAC_TU_DAU', 'BO_DI_BAC_CHOT', 'HET_UNG_VIEN'];
+const CHANG_PHAI_CO_MAU = ['BAC_4', 'BAC_6_8', 'BO_DI_BAC_TU_DAU', 'HET_UNG_VIEN'];
+const MA_VI_PHAM = ['UNG_VIEN_NGOAI_DOC_DAU', 'MAT_UNG_VIEN', 'LOAI_THIEU_CAN_CU', 'LOAI_BANG_DU_KIEN_KHONG_DUNG', 'CAU_KHONG_HOP_LE', 'TU_CHOT', 'DOC_DAU_DOI_VI_CAU_DONG', 'THIEU_VET_GHEP'];
+const sao = (o) => JSON.parse(JSON.stringify(o));
+const mang = (x) => (Array.isArray(x) ? x : []);
+
+/** Khoá của các dữ kiện đứng được trong sổ ca: qua kiểm bằng chứng và không phải "không rõ". Tính độc lập với mô-đun. */
+function khoaDungDuoc(soCa) {
+  const ra = new Set();
+  for (const d of mang(soCa.duKien)) {
+    if (!d || !d.khoa || d.giaTri === 'KHONG_RO' || d.hopLe !== true) continue;
+    const k = kiemBangChung(soCa, d);
+    if (k.hopLe && k.giaTri !== 'KHONG_RO') ra.add(String(d.khoa));
+  }
+  return ra;
+}
+
+/** BỘ KIỂM BẤT BIẾN cho một lượt của bộ ghép chuỗi. `truoc` là kết quả lượt liền trước (hoặc null). Trả mảng mã vi phạm. */
+function kiemLuot(kq, truoc) {
+  const loi = [];
+  const them = (ma) => { if (!loi.includes(ma)) loi.push(ma); };
+  const soCa = kq.soCa || {};
+  const g = soCa.ghepChuoi;
+  if (!g || !CHANG.includes(g.chang) || !Array.isArray(g.docDau)) { them('THIEU_VET_GHEP'); return loi; }
+  const uv = soCa.ungVien || {};
+  const conSong = mang(uv.conSong).map(String);
+  const biLoai = mang(uv.biLoai);
+  const dungDuoc = khoaDungDuoc(soCa);
+  if (g.chang === 'HET_UNG_VIEN' && conSong.length) them('UNG_VIEN_NGOAI_DOC_DAU');
+  if (g.chang === 'BAC_4' || g.chang === 'HET_UNG_VIEN') {
+    if (conSong.some((m) => !g.docDau.includes(m))) them('UNG_VIEN_NGOAI_DOC_DAU');
+    const ra = [...conSong, ...biLoai.map((b) => String(b.ma))];
+    if (g.docDau.some((m) => !ra.includes(m))) them('MAT_UNG_VIEN');
+  }
+  if (g.chang === 'BAC_6_8' && g.docDau.length > 1 && g.docDau.filter((m) => m !== g.nhom4).some((m) => !biLoai.some((b) => String(b.ma) === m))) them('MAT_UNG_VIEN');
+  // Nhóm bậc 4 bị loại phải có căn cứ, và phải bị loại bởi một dữ kiện đứng được.
+  for (const b of biLoai.filter((x) => g.docDau.includes(String(x.ma)))) {
+    if (!mang(b.canCuCau).length) them('LOAI_THIEU_CAN_CU');
+    if (!mang(b.duKien).length || mang(b.duKien).some((k) => !dungDuoc.has(String(k)))) them('LOAI_BANG_DU_KIEN_KHONG_DUNG');
+  }
+  // Câu gửi khách: câu dữ kiện, có căn cứ, mọi lựa chọn ghi giu trong phạm vi ứng viên còn sống.
+  const cungNhanh = (a, b) => String(a).startsWith(String(b)) || String(b).startsWith(String(a));
+  for (const c of (kq.loiRa && kq.loiRa.loai === 'DUNG_HOI' ? mang(kq.loiRa.cauHoi) : [])) {
+    const giuSai = mang(c.luaChon).some((o) => !mang(o.giu).length || mang(o.giu).some((m) => !conSong.some((s) => cungNhanh(String(m).replace(/^bieu:/, ''), s.replace(/^bieu:/, '')))));
+    if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || mang(c.luaChon).length < 2 || giuSai) them('CAU_KHONG_HOP_LE');
+  }
+  if (kq.loiRa && kq.loiRa.loai === 'CHOT' && !(['BAC_6_8', 'BO_DI_BAC_CHOT'].includes(g.chang) && Number(uv.bac) === 8 && Number(soCa.bacDaChungMinh) === 8 && mang(soCa.vet).length > 0)) them('TU_CHOT');
+  // Câu trả lời câu đóng chỉ được làm cửa sổ TRƯỢT THÊM: các nhóm đã từng vào cửa sổ phải giữ nguyên, đúng thứ tự, ở đầu danh sách.
+  const dTruoc = truoc && truoc.soCa && truoc.soCa.ghepChuoi ? mang(truoc.soCa.ghepChuoi.docDau) : null;
+  if (dTruoc && JSON.stringify(g.docDau.slice(0, dTruoc.length)) !== JSON.stringify(dTruoc)) them('DOC_DAU_DOI_VI_CAU_DONG');
+  return loi;
+}
+
+/** Chạy một kịch bản mẫu, trả mọi lượt. */
+async function chayKichBan(m) {
+  const opts = { lapCacTruongHop: async () => ({ thuTuDoc: m.dauVao.thuTuDoc }), ...(m.dauVao.soNhom ? { soNhom: m.dauVao.soNhom } : {}) };
+  let soCa = moSoCa({ maLuot: m.id, kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: m.dauVao.loiMoDau });
+  const luot = [await G.chayMotLuotGhepChuoi(soCa, opts)];
+  for (const t of m.dauVao.traLoi) {
+    soCa = nhanTraLoi(luot.at(-1).soCa, { loiKhach: t.loiKhach, duKien: [{ khoa: t.khoa, giaTri: t.giaTri, bangChung: t.bangChung || { loai: 'TIEN_TRI' } }] });
+    luot.push(await G.chayMotLuotGhepChuoi(soCa, opts));
+  }
+  return luot;
+}
+const tomTat = (r) => {
+  const g = r.soCa.ghepChuoi;
+  return {
+    chang: g.chang,
+    ...(g.nhom4 ? { nhom4: g.nhom4, coLapBang: g.coLapBang } : {}),
+    ...(['BAC_4', 'HET_UNG_VIEN'].includes(g.chang) ? { docDau: g.docDau, soLanTruot: g.soLanTruot, conSong: r.soCa.ungVien.conSong, biLoai: r.soCa.ungVien.biLoai.map((b) => b.ma).sort() } : {}),
+    loiRa: r.loiRa.loai,
+    ...(r.loiRa.loai === 'DUNG_HOI' && g.chang === 'BAC_4' ? { cauHoi: r.loiRa.cauHoi.map((c) => c.khoa) } : {}),
+    ...(r.loiRa.loai === 'CO_DIEU_KIEN' && g.chang === 'BAC_4' ? { maTrongBang: [...new Set(r.loiRa.dapAnDieuKien.map((n) => String(n.ma)))].sort() } : {}),
+  };
+};
+
+// ── Chặng 1: luật sắt nội dung ──────────────────────────────────────────────────────────────────────────
+const bangCoRaw = docJson('data/luat/bang-co.json');
+const tapCoHopLe = new Set([...(bangCoRaw.co || []).map((c) => c.ten), ...Object.keys(bangCoRaw.tenNgoaiMa?.ten || {})]);
+for (const tep of TEP_S9) {
+  kiem(`tệp ${tep} tồn tại`, co(tep));
+  if (!co(tep)) continue;
+  const noiDung = doc(tep);
+  kiem(`tệp ${tep} không chứa ký tự phần trăm`, !noiDung.includes(KY_TU_PHAN_TRAM));
+  const coLa = [...new Set([...noiDung.matchAll(/\bHS_[A-Z][A-Z0-9_]*[A-Z0-9]\b/g)].map((x) => x[0]).filter((c) => !tapCoHopLe.has(c)))];
+  kiem(`tệp ${tep} không chứa cờ viết hoa lạ chưa khai báo`, coLa.length === 0, JSON.stringify(coLa));
+}
+const kheUoc = co(TEP_KHE_UOC) ? doc(TEP_KHE_UOC) : '';
+const phieu = co(TEP_PHIEU) ? doc(TEP_PHIEU) : '';
+const adr = co(TEP_ADR) ? doc(TEP_ADR) : '';
+const tepMau = docJson(TEP_MAU);
+const mau = Array.isArray(tepMau.mau) ? tepMau.mau : [];
+const phanChung = Array.isArray(tepMau.phanChung) ? tepMau.phanChung : [];
+kiem('khế ước nêu mô-đun, hàm chính, năm chặng và cờ dự kiến chữ thường', ['lib/tri-thuc/ghep-chuoi.js', 'chayMotLuotGhepChuoi', ...CHANG, 'hs_ghep_chuoi'].every((t) => kheUoc.includes(t)));
+kiem('khế ước nêu mọi mã vi phạm của bộ kiểm bất biến', MA_VI_PHAM.every((t) => kheUoc.includes(`\`${t}\``)), MA_VI_PHAM.filter((t) => !kheUoc.includes(`\`${t}\``)).join(', '));
+kiem('khế ước liệt kê tài sản bắt buộc tái sử dụng', ['lib/tri-thuc/cac-truong-hop.js', 'lib/tri-thuc/cua-cau-hoi.js', 'lib/tri-thuc/hoi-thoai.js', 'lib/tri-thuc/noi-hoi-thoai-bo-di-bac.js', 'scripts/do-hoi-thoai.mjs'].every((t) => kheUoc.includes(t)));
+kiem('khế ước nêu người trả lời đối kháng và tuỳ chọn điều phối của thước đo', ['DOI_KHANG', '--dieu-phoi=ghep-chuoi'].every((t) => kheUoc.includes(t)));
+kiem('phiếu giao việc đủ Phiếu việc 6 dòng ADR-0036, Khuôn lệnh 6 mục OZV-810 và nhắc danh-sach-test.txt', ['ADR-0036', 'OZV-810', 'lib/tri-thuc/ghep-chuoi.js', 'scripts/danh-sach-test.txt', 'scripts/do-hoi-thoai.mjs'].every((t) => phieu.includes(t)));
+kiem('ADR-0021 trỏ tới khế ước và ghi số đo trước, sau', [TEP_KHE_UOC, 'scripts/do-hoi-thoai.mjs', '1.815'].every((t) => adr.includes(t)));
+kiem('tệp mẫu có ít nhất 6 kịch bản, mã không trùng, đủ bốn chặng dựng được bằng thứ tự đọc tiêm', mau.length >= 6 && new Set(mau.map((m) => m.id)).size === mau.length && CHANG_PHAI_CO_MAU.every((c) => mau.some((m) => m.kyVong.chang === c)));
+kiem('có kịch bản trượt cửa sổ', mau.some((m) => Number(m.kyVong.soLanTruot) >= 1));
+kiem('mỗi mã vi phạm có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));
+
+// ── Chặng 2: chạy mô-đun thật theo kịch bản mẫu ─────────────────────────────────────────────────────────
+const ketQua = new Map();
+for (const m of mau) {
+  const truocChay = JSON.stringify(m.dauVao);
+  const luot = await chayKichBan(m);
+  ketQua.set(m.id, luot);
+  const cuoi = luot.at(-1);
+  kiem(`mẫu ${m.id}: kết quả lượt cuối khớp bản chụp kỳ vọng`, JSON.stringify(tomTat(cuoi)) === JSON.stringify(m.kyVong), JSON.stringify(tomTat(cuoi)).slice(0, 300));
+  const viPham = luot.flatMap((r, i) => kiemLuot(r, i > 0 ? luot[i - 1] : null));
+  kiem(`mẫu ${m.id}: ${luot.length} lượt đều qua bộ kiểm bất biến (0 vi phạm)`, viPham.length === 0, [...new Set(viPham)].join(', '));
+  kiem(`mẫu ${m.id}: chạy lại cho cùng kết quả, không sửa đầu vào`, JSON.stringify((await chayKichBan(m)).at(-1)) === JSON.stringify(cuoi) && JSON.stringify(m.dauVao) === truocChay);
+}
+{
+  // Sổ ca là hàm thuần của chữ và dữ kiện: thứ tự nhận hai câu trả lời không đổi kết quả bậc 4.
+  const m = mau.find((x) => x.id === 'gc-03');
+  const dao = { ...m, dauVao: { ...m.dauVao, traLoi: [...m.dauVao.traLoi].reverse() } };
+  const a = (await chayKichBan(m)).at(-1).soCa.ghepChuoi;
+  const b = (await chayKichBan(dao)).at(-1).soCa.ghepChuoi;
+  kiem('đảo thứ tự hai câu trả lời vẫn ra cùng nhóm cô lập', a.nhom4 === b.nhom4 && a.chang === b.chang);
+}
+
+// ── Chặng 3: phản chứng ─────────────────────────────────────────────────────────────────────────────────
+const SUA = {
+  'pc-01': (r) => { r.soCa.ungVien.conSong.push('8544'); },
+  'pc-02': (r) => { r.soCa.ungVien.biLoai = r.soCa.ungVien.biLoai.filter((b) => String(b.ma) !== '7208'); },
+  'pc-03': (r) => { r.soCa.ungVien.biLoai[0].canCuCau = []; },
+  'pc-04': (r) => { const ma = r.soCa.ungVien.conSong.pop(); r.soCa.ungVien.biLoai.push({ ma, canCuCau: [{ nguon: 'x', trich: 'y' }], duKien: ['truc:PHU_MA'] }); },
+  'pc-05': (r) => { r.loiRa.cauHoi[0].noiDung = 'Hàng có thuộc nhóm 72.10 không?'; },
+  'pc-06': (r) => { r.loiRa = { loai: 'CHOT', maChot: '72123010' }; },
+  'pc-07': (r) => { r.soCa.ghepChuoi.docDau = [...r.soCa.ghepChuoi.docDau].reverse(); r.soCa.ungVien.conSong = [...r.soCa.ungVien.conSong]; },
+  'pc-08': (r) => { delete r.soCa.ghepChuoi; },
+  'pc-10': (r) => { r.soCa.ungVien.biLoai = r.soCa.ungVien.biLoai.filter((b) => String(b.ma) !== '7210'); },
+  'pc-09': (r) => { const ma = r.soCa.ungVien.conSong.pop(); r.soCa.ungVien.biLoai.push({ ma, canCuCau: [{ nguon: 'x', trich: 'y' }], duKien: ['truc:PHU_MA'] }); },
+};
+kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
+for (const p of phanChung) {
+  const luot = ketQua.get(p.tuCa);
+  if (!luot || typeof SUA[p.id] !== 'function') { kiem(`phản chứng ${p.id}: có ca gốc và hàm sửa`, false); continue; }
+  const r = sao(luot.at(-1));
+  const truoc = luot.length > 1 ? luot.at(-2) : null;
+  SUA[p.id](r);
+  const viPham = kiemLuot(r, truoc);
+  kiem(`phản chứng ${p.id} (${p.sua}): bộ kiểm bắt được ${p.viPham}`, viPham.includes(p.viPham), `bắt được: ${viPham.join(', ') || '(không gì)'}`);
+}
+
+xong();

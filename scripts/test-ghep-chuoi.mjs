@@ -23,6 +23,8 @@ kiem('sổ ca rỗng hoặc hỏng không ném lỗi', G.chuCuaKhach(null) === '
   const t0 = Date.now();
   G.chuCuaKhach({ vanBanKhach: [{ luot: 1, vai: 'KHACH', chu: 'không rõ '.repeat(40000) }] });
   kiem('chữ 40.000 từ lặp: dưới 2 giây và bị cắt ở trần', Date.now() - t0 < 2000 && G.chuCuaKhach({ vanBanKhach: [{ luot: 1, vai: 'KHACH', chu: 'a '.repeat(40000) }] }).length <= 4000);
+  const dai = G.chuCuaKhach({ vanBanKhach: [{ luot: 1, vai: 'KHACH', chu: `MO_DAU ${'x '.repeat(5000)}` }, { luot: 2, vai: 'KHACH', chu: 'bổ sung: thép không gỉ CUOI_CUNG' }] });
+  kiem('quá trần: giữ lời mở đầu và phần mới nhất, bỏ phần giữa', dai.startsWith('MO_DAU') && dai.endsWith('CUOI_CUNG') && dai.length <= 4000);
 }
 
 // ── Lượt đầu: chưa có dữ kiện ──
@@ -35,6 +37,7 @@ kiem('lượt đầu: ghi vết ghép chuỗi ở chặng bậc 4', r1.soCa.ghep
 kiem('không sửa sổ ca đầu vào', JSON.stringify(s0) === truoc);
 kiem('chạy lại cho cùng kết quả', JSON.stringify(await luot(s0)) === JSON.stringify(r1));
 kiem('chỉ lấy số nhóm đọc đầu theo trần: nhóm thứ sáu trở đi không vào ứng viên', (await luot(s0, [...THEP, '8544', '7226', '7228'])).soCa.ungVien.conSong.length === G.SO_NHOM_HOI);
+kiem('mã trùng trong thứ tự đọc được gộp: không mất suất, không chặn việc cô lập', (await luot(s0, ['7210', '7210', '7212', '7212', '7208'])).soCa.ungVien.conSong.join() === '7210,7212,7208');
 kiem('mã không phải bốn chữ số trong thứ tự đọc bị bỏ', (await luot(s0, ['7210', '72', 'abcd', '7212'])).soCa.ungVien.conSong.join() === '7210,7212');
 
 // ── Trả lời rồi đi tiếp ──
@@ -59,7 +62,7 @@ kiem('câu đã có dữ kiện không được hỏi lại', r2.loiRa.loai !== 
 const s2 = traLoi(r2.soCa, 'truc:CHIEU_RONG', 'DUOI_600', 'Dưới 600 mm');
 const r3 = await luot(s2);
 kiem('còn một nhóm: chuyển sang chặng 6 và 8 số với đúng nhóm đó, ghi cách cô lập', r3.soCa.ghepChuoi.chang === 'BAC_6_8' && r3.soCa.ghepChuoi.nhom4 === '7212' && r3.soCa.ghepChuoi.coLapBang === 'LOAI_TRU_TRONG_NHOM_DOC_DAU');
-kiem('các nhóm đã loại ở bậc 4 vẫn nằm trong sổ ca kèm căn cứ', ['7208', '7209', '7210'].every((m) => r3.soCa.ungVien.biLoai.some((b) => String(b.ma) === m && b.canCuCau.length)));
+kiem('các nhóm đã loại ở bậc 4 vẫn nằm trong sổ ca kèm căn cứ, mỗi mục ghi bac 4', ['7208', '7209', '7210'].every((m) => r3.soCa.ungVien.biLoai.some((b) => String(b.ma) === m && b.canCuCau.length && b.bac === 4)));
 kiem('mọi ứng viên còn sống ở chặng dưới đều thuộc nhóm đã cô lập', r3.soCa.ungVien.conSong.length >= 1 && r3.soCa.ungVien.conSong.every((m) => String(m).replace(/^bieu:/, '').startsWith('7212')));
 kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới bậc 8 thì lối ra không phải CHOT', r3.loiRa.loai !== 'CHOT');
 {
@@ -72,7 +75,54 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   const r = await luot(mo('xyz'), []);
   kiem('thứ tự đọc rỗng: giữ hành vi của cầu nối S7, ghi rõ chặng', r.soCa.ghepChuoi.chang === 'BO_DI_BAC_TU_DAU' && ['CHUYEN_GIA', 'DUNG_HOI', 'CO_DIEU_KIEN', 'THU_LAI'].includes(r.loiRa.loai));
   const loi = await G.chayMotLuotGhepChuoi(mo('xyz'), { lapCacTruongHop: async () => { throw new Error('hỏng'); } });
-  kiem('phễu ném lỗi: không ném ra ngoài, rơi về cầu nối S7', loi.soCa.ghepChuoi.chang === 'BO_DI_BAC_TU_DAU');
+  kiem('phễu ném lỗi: không ném ra ngoài, rơi về cầu nối S7 và GHI LẠI lỗi (không nuốt im lặng)', loi.soCa.ghepChuoi.chang === 'BO_DI_BAC_TU_DAU' && loi.soCa.ghepChuoi.loiBac4 === 'hỏng' && r.soCa.ghepChuoi.loiBac4 === undefined);
+}
+
+// ── Dữ kiện bác cả cửa sổ: trượt sang các nhóm kế tiếp ──
+{
+  // Hai nhóm thép đã phủ mạ đứng đầu; khách nói hàng CHƯA phủ mạ. Cả cửa sổ bị bác: nhóm đúng nằm ngoài, phải lấy nhóm kế tiếp.
+  const thuTu = ['7210', '7212', '7208', '7209', '8544'];
+  const o = { soNhom: 2 };
+  const a = await luot(mo(), thuTu, o);
+  kiem('cửa sổ hai nhóm: lượt đầu chỉ có hai nhóm đọc đầu', a.soCa.ungVien.conSong.join() === '7210,7212' && a.soCa.ghepChuoi.soLanTruot === 0);
+  const b = await luot(traLoi(a.soCa, 'truc:CHIEU_RONG', 'KHONG_RO', 'Không rõ'), thuTu, o);
+  kiem('câu khách đã nói không rõ không bị hỏi lại', b.loiRa.loai !== 'DUNG_HOI' || b.loiRa.cauHoi.every((c) => c.khoa !== 'truc:CHIEU_RONG'));
+  // Dựng tình huống bác cả cửa sổ bằng một câu có sẵn của cửa: dùng bốn nhóm thép, trả lời phủ mạ ngược với hai nhóm đứng đầu.
+  const c0 = await luot(mo(), ['7210', '7212', '7208', '7209'], { soNhom: 4 });
+  const cauPhuMa = c0.soCa.cauCoTheHoi.find((c) => c.khoa === 'truc:PHU_MA');
+  kiem('có câu phủ mạ để dựng tình huống', Boolean(cauPhuMa));
+  const d = await luot(traLoi(c0.soCa, 'truc:PHU_MA', 'CHUA_PHU_MA', 'Chưa phủ, mạ hoặc tráng'), ['7210', '7212', '8544', '7208'], { soNhom: 2 });
+  kiem('không có câu phủ mạ cho đúng hai nhóm đều đã phủ mạ: dữ kiện không khớp câu nào thì không loại gì, không trượt', d.soCa.ghepChuoi.soLanTruot === 0 && d.soCa.ungVien.conSong.join() === '7210,7212');
+  // Cửa sổ ba nhóm 72.10, 72.12 (đã phủ mạ) và 72.08 (chưa phủ mạ): trả lời "dưới 600" rồi "chưa phủ mạ" → 72.12 sống nhờ chiều rộng
+  // nhưng bị bác vì phủ mạ, 72.08 bị bác vì chiều rộng: cả cửa sổ bị bác, phải trượt sang nhóm kế tiếp.
+  let e = await luot(mo(), ['7210', '7212', '7208', '7209', '8544'], { soNhom: 3 });
+  e = await luot(traLoi(e.soCa, 'truc:CHIEU_RONG', 'DUOI_600', 'Dưới 600 mm'), ['7210', '7212', '7208', '7209', '8544'], { soNhom: 3 });
+  kiem('trả lời "dưới 600": còn 72.12', e.soCa.ghepChuoi.conSongBac4.join() === '7212');
+  const f = await luot(traLoi(e.soCa, 'truc:PHU_MA', 'CHUA_PHU_MA', 'Chưa phủ, mạ hoặc tráng'), ['7210', '7212', '7208', '7209', '8544'], { soNhom: 3 });
+  kiem('thêm "chưa phủ mạ": mọi nhóm của cửa sổ đầu đều có căn cứ loại; kết quả không phụ thuộc thứ tự áp và không nhóm nào biến mất', ['7210', '7212', '7208'].every((m) => f.soCa.ghepChuoi.conSongBac4.includes(m) || f.soCa.ungVien.biLoai.some((x) => String(x.ma) === m && x.canCuCau.length && x.duKien.length)));
+}
+{
+  // Thứ tự đọc chỉ có hai nhóm đều đã phủ mạ; khách nói chưa phủ mạ nhưng không có câu phủ mạ tách hai nhóm này → không bác được.
+  // Dùng cặp có câu tách: 72.08 (chưa phủ mạ) và 72.10 (đã phủ mạ), cửa sổ một nhóm một.
+  const thuTu = ['7210', '7208'];
+  let a = await luot(mo(), thuTu, { soNhom: 2 });
+  a = await luot(traLoi(a.soCa, 'truc:PHU_MA', 'CHUA_PHU_MA', 'Chưa phủ, mạ hoặc tráng'), thuTu, { soNhom: 2 });
+  kiem('hai nhóm, trả lời loại một: còn đúng nhóm kia và chuyển chặng dưới', a.soCa.ghepChuoi.chang === 'BAC_6_8' && a.soCa.ghepChuoi.nhom4 === '7208');
+}
+
+{
+  // Trượt thật: cửa sổ hai nhóm 72.10 và 72.08; "chưa phủ mạ" loại 72.10, rồi câu sổ tay trả lời "có tráng mạ" bác nốt 72.08.
+  const tl = (r, khoa, gt, chu) => traLoi(r.soCa, khoa, gt, chu);
+  const chay = async (thuTu) => {
+    let r = await luot(mo('Thép cán phẳng'), thuTu, { soNhom: 2 });
+    r = await luot(tl(r, 'truc:PHU_MA', 'CHUA_PHU_MA', 'Chưa phủ, mạ hoặc tráng'), thuTu, { soNhom: 2 });
+    return luot(tl(r, 'phanBietNhom:7208|7210:c3ca353c', 'CO', 'Có'), thuTu, { soNhom: 2 });
+  };
+  const r = await chay(['7210', '7208', '8544', '4901']);
+  kiem('dữ kiện bác cả cửa sổ: trượt một lần sang hai nhóm kế tiếp', r.soCa.ghepChuoi.soLanTruot === 1 && r.soCa.ghepChuoi.docDau.join() === '7210,7208,8544,4901' && r.soCa.ungVien.conSong.join() === '8544,4901');
+  kiem('hai nhóm của cửa sổ trước nằm trong phần bị loại, có căn cứ, khoá dữ kiện và bac 4', ['7210', '7208'].every((m) => r.soCa.ungVien.biLoai.some((x) => String(x.ma) === m && x.canCuCau.length && x.duKien.length === 1 && x.bac === 4)));
+  const het = await chay(['7210', '7208']);
+  kiem('bác cả cửa sổ mà thứ tự đọc đã hết: chặng HET_UNG_VIEN, chuyển chuyên gia, không còn nhóm sống', het.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && het.soCa.ungVien.conSong.length === 0 && het.loiRa.loai === 'CHUYEN_GIA' && het.loiRa.lyDo === 'KHONG_UNG_VIEN');
 }
 
 // ── Hết câu để hỏi ──
