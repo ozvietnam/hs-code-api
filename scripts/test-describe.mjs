@@ -324,7 +324,7 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
       && c2956.text.endsWith(`xuất xứ Trung Quốc; ${moiChuan}`),
     JSON.stringify({ len: c2956.length, text: c2956.text, dropped: c2956.dropped }));
 
-  // Khử trùng nội bộ thongSoKyThuat nhưng KHÔNG gộp nhầm hai nhãn khác nhau cùng giá trị số
+  // Khử trùng nội bộ thongSoKyThuat nhưng KHÔNG gộp nhầm hai nhãn khác nhau hoặc bản không dấu hai chấm
   const c2956Dup = composeWithMeta({
     tenHang: 'Phụ kiện thử nghiệm ghép nối ống thép',
     thongSoKyThuat: ['Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm', 'Kích thước: 80x50x50mm', '80x50x50mm'],
@@ -337,6 +337,83 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
       && c2956Dup.text.split('80x50x50mm').length - 1 === 1
       && c2956Dup.trungLap.includes('thongSoKyThuat[item]'),
     JSON.stringify({ text: c2956Dup.text, trungLap: c2956Dup.trungLap }));
+
+  // 5 ca hồi quy soSanhSpec: nâng cấp giá trị trần → có nhãn & bảo vệ nhãn khác loại không dấu hai chấm
+  const cSpec1 = composeWithMeta({
+    tenHang: 'Khớp nối ống thép thử nghiệm',
+    thongSoKyThuat: ['13 mm', 'Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 1: [13 mm, ĐK trong: 13 mm, ĐK ngoài: 13 mm] → nâng cấp 13 mm và giữ đủ cả 2 nhãn',
+    cSpec1.text.includes('Đường kính trong: 13 mm')
+      && cSpec1.text.includes('Đường kính ngoài: 13 mm')
+      && cSpec1.text.split('13 mm').length - 1 === 2
+      && cSpec1.trungLap.includes('thongSoKyThuat[item]'),
+    cSpec1.text);
+
+  const cSpec2 = composeWithMeta({
+    tenHang: 'Khớp nối ống thép thử nghiệm',
+    thongSoKyThuat: ['Đường kính trong 13 mm', 'Đường kính ngoài: 13 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 2: [ĐK trong 13 mm, ĐK ngoài: 13 mm] → giữ cả hai, không xóa nhầm ĐK ngoài',
+    cSpec2.text.includes('Đường kính trong 13 mm') && cSpec2.text.includes('Đường kính ngoài: 13 mm'),
+    cSpec2.text);
+
+  const cSpec3 = composeWithMeta({
+    tenHang: 'Tấm đệm cao su công nghiệp',
+    thongSoKyThuat: ['dài 50 mm', 'Rộng: 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 3: [dài 50 mm, Rộng: 50 mm] → giữ cả hai, không xóa nhầm Rộng',
+    cSpec3.text.includes('dài 50 mm') && cSpec3.text.includes('Rộng: 50 mm'),
+    cSpec3.text);
+
+  const cSpec4 = composeWithMeta({
+    tenHang: 'Bộ đổi nguồn công nghiệp nhỏ gọn',
+    thongSoKyThuat: ['điện áp vào 24V', 'Điện áp ra: 24V'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 4: [điện áp vào 24V, Điện áp ra: 24V] → giữ cả hai, không xóa nhầm Điện áp ra',
+    cSpec4.text.includes('điện áp vào 24V') && cSpec4.text.includes('Điện áp ra: 24V'),
+    cSpec4.text);
+
+  const cSpec5 = composeWithMeta({
+    tenHang: 'Bông mút trang điểm thử nghiệm',
+    thongSoKyThuat: ['80x50x50mm', 'Kích thước: 80x50x50mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 5: [80x50x50mm, Kích thước: 80x50x50mm] → nâng cấp giữ bản có nhãn "Kích thước: 80x50x50mm"',
+    cSpec5.text.includes('Kích thước: 80x50x50mm') && cSpec5.text.split('80x50x50mm').length - 1 === 1,
+    cSpec5.text);
+
+  const cSpec6 = composeWithMeta({
+    tenHang: 'Khớp nối ống thép thử nghiệm',
+    thongSoKyThuat: ['Đường kính trong: 13 mm', '13 mm', 'Đường kính ngoài 13 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 6 (chiều ngược): bỏ "13 mm" trần nhưng GIỮ "Đường kính ngoài 13 mm"',
+    cSpec6.text.includes('Đường kính trong: 13 mm')
+      && cSpec6.text.includes('Đường kính ngoài 13 mm')
+      && cSpec6.text.split('13 mm').length - 1 === 2,
+    cSpec6.text);
+
+  // Chống ReDoS trên SPEC_CO_BAT_BUOC_RE: chuỗi số 40k + 'x' + 40k + 'z' phải chạy < 50 ms
+  const t0 = Date.now();
+  composeWithMeta({
+    tenHang: 'Phụ kiện thử ReDoS',
+    thongSoKyThuat: [`${'1'.repeat(40000)}x${'1'.repeat(40000)}z`, 'Kích thước: 80x50x50mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const redosMs = Date.now() - t0;
+  check(`#2956/#2957 ReDoS SPEC_CO_BAT_BUOC_RE 40k+40k < 50 ms (đo ${redosMs} ms)`, redosMs < 50, `${redosMs} ms`);
 
   // #2957: nhãn duongKinhTrong/duongKinhNgoai/kichCoRen/ren/tieuChuanRen/nhaSanXuat + lọc placeholder
   const a2957 = describeAttributes({
