@@ -164,5 +164,182 @@ assert('chương 64: nhãn upperMaterial là "mũ giày (phần trên)", không 
   );
 }
 
+// #2956 Mục 4c: khuôn khai báo ECUS Chương 96 (tạp phẩm) và nhận diện vật liệu/công dụng tạp phẩm.
+{
+  const { validateDeclaration, normalizeDeclaration, TINH_TRANG_ALLOWED } = require('../lib/declaration-validator');
+  const { phatHienTruong } = require('../lib/truong-dac-thu');
+
+  // 1) GET /api/chapter-declaration-fields?chapter=96 và ?hs=96162000
+  const kiemKhuon96 = (res, nhan) => {
+    const f = res._j?.fields || [];
+    const byKey = Object.fromEntries(f.map((x) => [x.key, x]));
+    assert(
+      `${nhan}: 200, source=chapter, đủ material/application (required) và dimensions (recommended)`,
+      res._s === 200
+        && res._j?.chapter === '96'
+        && res._j?.source === 'chapter'
+        && byKey.material?.required === true
+        && byKey.application?.required === true
+        && byKey.dimensions?.required === false
+        && res._j?.legalRefs?.[0] === thamChieu178,
+      res._j
+    );
+  };
+  kiemKhuon96(await call({ chapter: '96' }), 'chương 96');
+  kiemKhuon96(await call({ hs: '96162000' }), '?hs=96162000');
+
+  // 2) Ca thật #2956 (96162000) dạng trường cấu trúc: không còn NO_CHAPTER_CHECKLIST, điểm 100 (EXCELLENT, +15 so với 85 GOOD).
+  const d2956CauTruc = normalizeDeclaration({
+    tenHang: 'Bông mút trang điểm vô cực',
+    thanhPhanCauTao: 'PU ưa nước, không chứa latex',
+    congDung: 'xoa mỹ phẩm',
+    thongSoKyThuat: ['80x50x50mm'],
+    nhanHieu: 'VELTRA',
+    nhaSanXuat: 'Cong ty Mau ABC',
+    xuatXu: 'CN',
+    tinhTrang: TINH_TRANG_ALLOWED[0],
+    donViTinh: 'cái',
+  });
+  const v2956CauTruc = validateDeclaration(d2956CauTruc, '96162000');
+  assert(
+    '#2956 (96162000) dạng cấu trúc: hết NO_CHAPTER_CHECKLIST, điểm 100 EXCELLENT, present đủ material+application, missing rỗng',
+    !v2956CauTruc.warnings.some((w) => w.code === 'NO_CHAPTER_CHECKLIST')
+      && v2956CauTruc.score === 100
+      && v2956CauTruc.level === 'EXCELLENT'
+      && v2956CauTruc.passesCustomsAudit === true
+      && v2956CauTruc.chapterFields?.present.includes('material')
+      && v2956CauTruc.chapterFields?.present.includes('application')
+      && v2956CauTruc.chapterFields?.missing.length === 0,
+    { score: v2956CauTruc.score, level: v2956CauTruc.level, warnings: v2956CauTruc.warnings.map((w) => w.code), chapterFields: v2956CauTruc.chapterFields }
+  );
+
+  // 3) Ca thật #2956 (96162000) dạng gộp vào tenHang (không tách thanhPhanCauTao/congDung).
+  const d2956Gop = normalizeDeclaration({
+    tenHang: 'Mút trang điểm PU ưa nước, KT 80x50x50mm, dùng xoa mỹ phẩm',
+    xuatXu: 'CN',
+    tinhTrang: TINH_TRANG_ALLOWED[0],
+    donViTinh: 'cái',
+  });
+  const detMat = phatHienTruong({ key: 'material' }, d2956Gop);
+  const detApp = phatHienTruong({ key: 'application' }, d2956Gop);
+  const detDim = phatHienTruong({ key: 'dimensions' }, d2956Gop);
+  const v2956Gop = validateDeclaration(d2956Gop, '96162000');
+  assert(
+    '#2956 (96162000) dạng gộp tenHang: phatHienTruong bắt đúng material (mút/pu), application (dùng xoa mỹ phẩm), dimensions (80x50x50mm)',
+    detMat.co && /^(?:mút|pu)$/i.test(detMat.giaTri || '')
+      && detApp.co && detApp.giaTri === 'dùng xoa mỹ phẩm'
+      && detDim.co && /80\s*x\s*50/i.test(detDim.giaTri || ''),
+    { detMat, detApp, detDim }
+  );
+  assert(
+    '#2956 (96162000) dạng gộp tenHang: validateDeclaration đạt điểm 100 EXCELLENT, passesCustomsAudit=true',
+    v2956Gop.score === 100
+      && v2956Gop.level === 'EXCELLENT'
+      && v2956Gop.passesCustomsAudit === true
+      && !v2956Gop.warnings.some((w) => w.code === 'NO_CHAPTER_CHECKLIST'),
+    { score: v2956Gop.score, level: v2956Gop.level, diemTru: v2956Gop.diemTru, warnings: v2956Gop.warnings.map((w) => w.code) }
+  );
+
+  // Mở rộng vật liệu và công dụng tạp phẩm + phản chứng dương tính giả (pu li, bu lông, lông mi, xương sống, đầu mút, vàng ngà, bỏ dấu).
+  for (const [mau, kyVong] of [
+    ['Mút trang điểm ưa nước', true],
+    ['Tấm xốp chống sốc', true],
+    ['Đệm bọt polyurethane', true],
+    ['Bàn chải lông lợn', true],
+    ['Cọ trang điểm lông thỏ', true],
+    ['Cọ trang điểm lông tự nhiên, dùng tán phấn', true],
+    ['Áo lông vũ', true],
+    ['Nến sáp ong thơm', true],
+    ['Lược bằng ngà voi', true],
+    ['Đồ trang trí chạm khắc bằng ngà', true],
+    ['Lược xương chạm khắc', true],
+    ['Lược sừng trâu tự nhiên', true],
+    ['Cúc áo vỏ trai đánh bóng', true],
+    ['Khối pu li dẫn động máy bơm', false],
+    ['Bu lông lục giác M8x20mm', false],
+    ['Bu  lông đầu tròn M8', false],
+    ['Lược chải lông mi', false],
+    ['Máy triệt lông cầm tay', false],
+    ['Dao cạo lông chân', false],
+    ['Khung xương trần thạch cao', false],
+    ['Ghế văn phòng nâng đỡ xương sống', false],
+    ['Đầu mút dây cáp điện', false],
+    ['Giác mút chân không', false],
+    ['Vỏ hộp vàng ngà', false],
+    ['Hộp trang điểm màu trắng ngà', false],
+  ]) {
+    const kq = phatHienTruong({ key: 'material' }, { tenHang: mau });
+    assert(`#2956 material "${mau}" → ${kyVong}`, kq.co === kyVong, kq);
+  }
+  for (const [mau, kyVong] of [
+    ['Cọ trang điểm lông tự nhiên, dùng tán phấn', true],
+    ['Cọ trang điểm dùng chấm phấn nền', true],
+    ['Bàn chải dùng chải tóc khô', true],
+    ['Bút dùng viết bảng trắng', true],
+    ['Bình chân không dùng giữ nhiệt nước uống', true],
+    ['Bàn chải dùng vệ sinh răng miệng', true],
+    ['Bông mút dùng xoa', false],
+    ['Bút bi dùng viết', false],
+    ['Bộ thẻ đã được in nội dung về giáo dục', false],
+    ['Hàng tiêu dùng Việt Nam đóng gói', false],
+    ['Vật liệu xây dựng cát đá', false],
+    ['Van dừng chậm 5 giây', false],
+    ['Hộp đựng chai nước 500ml', false],
+  ]) {
+    const kq = phatHienTruong({ key: 'application' }, { tenHang: mau });
+    assert(`#2956 application "${mau}" → ${kyVong}`, kq.co === kyVong, kq);
+  }
+
+  // 4) Ca âm Chương 96 thiếu cả vật liệu và công dụng.
+  const dAm96 = normalizeDeclaration({
+    tenHang: 'Bộ dụng cụ mã 9616, KT 80x50x50mm',
+    xuatXu: 'CN',
+    tinhTrang: TINH_TRANG_ALLOWED[0],
+    donViTinh: 'cái',
+  });
+  const vAm96 = validateDeclaration(dAm96, '96162000');
+  assert(
+    '#2956 ca âm 96162000 thiếu vật liệu và công dụng: missingRequired đủ 2 trường, trừ -8 mỗi trường, passesCustomsAudit=false',
+    vAm96.missingRequired.includes('chapterSpecific.material')
+      && vAm96.missingRequired.includes('chapterSpecific.application')
+      && vAm96.diemTru.some((x) => x.ma === 'MISSING_MATERIAL' && x.diem === 8)
+      && vAm96.diemTru.some((x) => x.ma === 'MISSING_APPLICATION' && x.diem === 8)
+      && vAm96.passesCustomsAudit === false,
+    { score: vAm96.score, missingRequired: vAm96.missingRequired, diemTru: vAm96.diemTru, passesCustomsAudit: vAm96.passesCustomsAudit }
+  );
+
+  const dAm96Sach = normalizeDeclaration({
+    tenHang: 'Tạp phẩm đóng gói mã 9616, KT 80x50x50mm',
+    xuatXu: 'CN',
+    tinhTrang: TINH_TRANG_ALLOWED[0],
+    donViTinh: 'cái',
+  });
+  const vAm96Sach = validateDeclaration(dAm96Sach, '96162000');
+  assert(
+    '#2956 ca âm sạch 96162000 (không lỗi anti-pattern): chỉ thiếu material+application làm điểm tụt 84 và passesCustomsAudit=false',
+    vAm96Sach.score === 84
+      && vAm96Sach.passesCustomsAudit === false
+      && vAm96Sach.missingRequired.includes('chapterSpecific.material')
+      && vAm96Sach.missingRequired.includes('chapterSpecific.application'),
+    { score: vAm96Sach.score, missingRequired: vAm96Sach.missingRequired, diemTru: vAm96Sach.diemTru }
+  );
+
+  // 5) Ca phản chứng ReDoS: chuỗi lặp lớn không khớp chạy dưới 200 ms (ngưỡng cứng 2.000 ms).
+  const chuoiLapApp = 'dùng '.repeat(40000);
+  const chuoiLapMat = 'bu lông trắng ngà '.repeat(15000);
+  const chuoiLapDai = 'a'.repeat(100000);
+  const t0 = Date.now();
+  const rAppLap = phatHienTruong({ key: 'application' }, { tenHang: chuoiLapApp });
+  const rMatLap = phatHienTruong({ key: 'material' }, { tenHang: chuoiLapMat });
+  const rDaiApp = phatHienTruong({ key: 'application' }, { tenHang: chuoiLapDai });
+  const rDaiMat = phatHienTruong({ key: 'material' }, { tenHang: chuoiLapDai });
+  const elapsedMs = Date.now() - t0;
+  assert(
+    `#2956 ReDoS phatHienTruong chuỗi lặp lớn < 200 ms (đo ${elapsedMs} ms)`,
+    elapsedMs < 200 && !rAppLap.co && !rMatLap.co && !rDaiApp.co && !rDaiMat.co,
+    { elapsedMs, rAppLap, rMatLap, rDaiApp, rDaiMat }
+  );
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
