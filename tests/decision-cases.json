@@ -5326,6 +5326,68 @@
       "expectAsk": [
         "transformerPartForm"
       ]
+    },
+    {
+      "id": "8504-2193-hv-66-to-lt110",
+      "heading": "8504",
+      "text": "Máy biến áp lực ngâm dầu 500 kVA đầu điện áp cao từ 66 kV trở lên nhưng dưới 110 kV",
+      "expectHs": "85042193"
+    },
+    {
+      "id": "8504-2293-hv-66-to-lt110",
+      "heading": "8504",
+      "text": "Máy biến áp lực ngâm dầu 2.000 kVA đầu điện áp cao 66 kV đến dưới 110 kV",
+      "expectHs": "85042293"
+    },
+    {
+      "id": "8504-ask-hv-lt110-bare",
+      "heading": "8504",
+      "text": "Máy biến áp lực ngâm dầu 5.000 kVA đầu điện áp cao dưới 110 kV",
+      "expectAsk": [
+        "hvBand"
+      ]
+    },
+    {
+      "id": "8504-3121-ring-ct-lte220-text",
+      "heading": "8504",
+      "text": "Máy biến dòng dạng vòng loại khô 0.5 kVA dùng cho đường dây không quá 220 kV",
+      "expectHs": "85043121"
+    },
+    {
+      "id": "8504-9090-pcba-ups-civil",
+      "heading": "8504",
+      "text": "mạch in PCBA cho UPS dân dụng",
+      "expectHs": "85049090"
+    },
+    {
+      "id": "8504-ask-pcba-ups-bare",
+      "heading": "8504",
+      "text": "mạch in PCBA cho UPS",
+      "expectAsk": [
+        "partTarget"
+      ]
+    },
+    {
+      "id": "8504-ask-oil-lte10000",
+      "heading": "8504",
+      "text": "Máy biến áp lực ngâm dầu công suất không quá 10.000 kVA 110 kV",
+      "expectAsk": [
+        "liquidCapacity"
+      ]
+    },
+    {
+      "id": "8504-ask-dry-lte10000",
+      "heading": "8504",
+      "text": "Máy biến áp khô phòng nổ công suất không quá 10.000 kVA 110 kV",
+      "expectAsk": [
+        "dryCapacity"
+      ]
+    },
+    {
+      "id": "8504-2192-oil-optvi-10to650",
+      "heading": "8504",
+      "text": "Máy biến áp phân phối ngâm dầu công suất trên 10 kVA đến không quá 650 kVA đầu điện áp cao 110 kV",
+      "expectHs": "85042192"
     }
   ]
 }

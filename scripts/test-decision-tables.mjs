@@ -499,6 +499,78 @@ console.log('\n== #2958 Phần 2: bảng 8504 (72/72 lá, ca ERP NDR-240-24 / MR
     parsed: parseCommodityQuery('Cuộn cảm cố định kiểu con chip dùng cho bộ nguồn máy tính'),
   });
   check('#2958 8504 hồi quy B13 cuộn cảm con chip cho bộ nguồn máy tính → RESOLVED 85045010', rChipAdp.status === 'RESOLVED' && rChipAdp.hs === '85045010', `${rChipAdp.status} ${rChipAdp.hs || ''}`);
+
+  // Hồi quy Vòng 3 (oz-pr-auditor): bất biến 0 tự đảo chiều (TOTAL_SELF_INVERSIONS === 0) + R2-1/R2-2/R2-3/R07–R11
+  const selfInversions = [];
+  for (const inp of t8504.inputs) {
+    for (const [val, phrases] of Object.entries(inp.detect || {})) {
+      for (const p of phrases) {
+        const got = dt.extractFacts(t8504, { text: p }).facts[inp.attribute];
+        if (got !== val && got !== undefined) {
+          selfInversions.push(`${inp.attribute}:${val}->${got}("${p}")`);
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8504 bất biến 0 tự đảo chiều trên toàn bộ cụm detect (TOTAL_SELF_INVERSIONS === 0)',
+    selfInversions.length === 0,
+    selfInversions.slice(0, 6).join('; ')
+  );
+
+  // R2-1 (R01, R02, R03, tỷ số 110/66 kV): hvBand không còn preferOnConflict
+  for (const [q, exp, tag] of [
+    ['Máy biến áp lực ngâm dầu 500 kVA đầu điện áp cao từ 66 kV trở lên nhưng dưới 110 kV', '85042193', 'R01 500 kVA 66..<110 kV'],
+    ['Máy biến áp lực ngâm dầu 2.000 kVA đầu điện áp cao 66 kV đến dưới 110 kV', '85042293', 'R02 2.000 kVA 66..<110 kV'],
+    ['Máy biến áp lực ngâm dầu 5.000 kVA 110/66 kV', '85042292', 'R2-1 5.000 kVA 110/66 kV'],
+    ['Máy biến áp lực ngâm dầu 5.000 kVA 220 kV / 66 kV', '85042292', 'R2-1 5.000 kVA 220 kV / 66 kV'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  const r03 = dt.resolveHeading('8504', {
+    text: 'Máy biến áp lực ngâm dầu 5.000 kVA đầu điện áp cao dưới 110 kV',
+    parsed: parseCommodityQuery('Máy biến áp lực ngâm dầu 5.000 kVA đầu điện áp cao dưới 110 kV'),
+  });
+  check('#2958 8504 hồi quy R03 "dưới 110 kV" trần → INSUFFICIENT hỏi hvBand', r03.status === 'INSUFFICIENT' && r03.missingFacts.some((m) => m.attribute === 'hvBand'), `${r03.status} ${r03.hs || ''}`);
+
+  // R2-2 (R-CT): "không quá 220 kV" không bị cụm "quá 220 kV" đảo thành no
+  const rCtLte220 = dt.resolveHeading('8504', {
+    text: 'Máy biến dòng dạng vòng loại khô 0.5 kVA dùng cho đường dây không quá 220 kV',
+    parsed: parseCommodityQuery('Máy biến dòng dạng vòng loại khô 0.5 kVA dùng cho đường dây không quá 220 kV'),
+  });
+  check('#2958 8504 hồi quy R-CT "dạng vòng ... không quá 220 kV" → RESOLVED 85043121', rCtLte220.status === 'RESOLVED' && rCtLte220.hs === '85043121', `${rCtLte220.status} ${rCtLte220.hs || ''}`);
+  const rCtVuot220 = dt.resolveHeading('8504', {
+    text: 'Máy biến dòng dạng vòng loại khô 0.5 kVA đường dây vượt quá 220 kV',
+    parsed: parseCommodityQuery('Máy biến dòng dạng vòng loại khô 0.5 kVA đường dây vượt quá 220 kV'),
+  });
+  check('#2958 8504 hồi quy R2-2 "dạng vòng ... vượt quá 220 kV" → RESOLVED 85043122', rCtVuot220.status === 'RESOLVED' && rCtVuot220.hs === '85043122', `${rCtVuot220.status} ${rCtVuot220.hs || ''}`);
+
+  // R2-3 (R04, R05, R06): PCBA cho UPS dân dụng / UPS trần / UPS máy chủ
+  const r04 = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS dân dụng', parsed: parseCommodityQuery('mạch in PCBA cho UPS dân dụng') });
+  check('#2958 8504 hồi quy R04 "mạch in PCBA cho UPS dân dụng" → RESOLVED 85049090', r04.status === 'RESOLVED' && r04.hs === '85049090', `${r04.status} ${r04.hs || ''}`);
+  const r05 = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS', parsed: parseCommodityQuery('mạch in PCBA cho UPS') });
+  check('#2958 8504 hồi quy R05 "mạch in PCBA cho UPS" trần → INSUFFICIENT (part, hỏi partTarget)', r05.status === 'INSUFFICIENT' && r05.factsUsed?.goodsKind === 'part' && r05.missingFacts.some((m) => m.attribute === 'partTarget'), `${r05.status} ${r05.hs || ''}`);
+  const r06 = dt.resolveHeading('8504', { text: 'mạch in đã lắp ráp dùng cho UPS dân dụng', parsed: parseCommodityQuery('mạch in đã lắp ráp dùng cho UPS dân dụng') });
+  check('#2958 8504 hồi quy R06 "mạch in đã lắp ráp dùng cho UPS dân dụng" → RESOLVED 85049090', r06.status === 'RESOLVED' && r06.hs === '85049090', `${r06.status} ${r06.hs || ''}`);
+
+  // R07–R11: cận trên rộng cho 10.000/15.000/20.000/30.000 kVA + câu chữ optionsVi "trên X kVA đến không quá Y kVA"
+  for (const [q, attr, tag] of [
+    ['Máy biến áp lực ngâm dầu công suất không quá 10.000 kVA 110 kV', 'liquidCapacity', 'R07 dầu không quá 10.000 kVA'],
+    ['Máy biến áp lực ngâm dầu công suất không quá 15.000 kVA 110 kV', 'liquidCapacity', 'R08 dầu không quá 15.000 kVA'],
+    ['Máy biến áp lực ngâm dầu công suất không quá 20.000 kVA', 'liquidCapacity', 'R09 dầu không quá 20.000 kVA'],
+    ['Máy biến áp lực ngâm dầu công suất không quá 30.000 kVA', 'liquidCapacity', 'R09b dầu không quá 30.000 kVA'],
+    ['Máy biến áp khô phòng nổ công suất không quá 10.000 kVA 110 kV', 'dryCapacity', 'R10 khô không quá 10.000 kVA'],
+    ['Máy biến áp khô phòng nổ công suất không quá 15.000 kVA 110 kV', 'dryCapacity', 'R10b khô không quá 15.000 kVA'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → INSUFFICIENT hỏi ${attr}`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === attr), `${r.status} ${r.hs || ''}`);
+  }
+  const r11 = dt.resolveHeading('8504', {
+    text: 'Máy biến áp phân phối ngâm dầu công suất trên 10 kVA đến không quá 650 kVA đầu điện áp cao 110 kV',
+    parsed: parseCommodityQuery('Máy biến áp phân phối ngâm dầu công suất trên 10 kVA đến không quá 650 kVA đầu điện áp cao 110 kV'),
+  });
+  check('#2958 8504 hồi quy R11 "trên 10 kVA đến không quá 650 kVA ... 110 kV" → RESOLVED 85042192', r11.status === 'RESOLVED' && r11.hs === '85042192', `${r11.status} ${r11.hs || ''}`);
 }
 
 console.log('\n== tests/decision-cases.json ==');
