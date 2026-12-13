@@ -1847,6 +1847,33 @@ try {
     && Array.isArray(payloadD1LocalExplicitEv?.evidence)
     && !Object.prototype.hasOwnProperty.call(payloadD1LocalExplicitEv, 'attributes'),
     JSON.stringify({ payloadD1CuaAttrOnly, payloadD1CuaExplicitEv, payloadD1LocalAttrOnly, payloadD1LocalExplicitEv }));
+
+  // 16n. Hoi quy #3033/#3036: boc nhan OCR, URL noi dong, thong so tran, Object.prototype va khoaDem do sau 2
+  const n1W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V 50Hz; Tên gốc: Bơm nước' } });
+  const n1L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V 50Hz; Tên gốc: Bơm nước' } });
+  const n2W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Khay nhựa đựng linh kiện, kích thước 300x200mm' } });
+  const n2L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Khay nhựa đựng linh kiện, kích thước 300x200mm' } });
+  const n4W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' } });
+  const n4L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' } });
+  const nTranW = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 12000 sợi/kg' } });
+  const nTranL = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 12000 sợi/kg' } });
+  const nPipeTyLe = await goiTraEv({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: ['Lô hàng tỷ lệ 01/12'] }, khongDem: true });
+  const kDepthA = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa TPU đỏ' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  const kDepthB = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa PVC xanh' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  ca('#3033/#3036: boc nhan OCR, chan URL/thong so tran DN15/24V, chan ty le 01/12 va tach khoaDem do sau 2 (dao-worker + nam-dao-cf)',
+    n1W.cauTruyVanCuaA === 'bơm nước'
+    && n1L.cauTruyVanCuaA === 'bơm nước'
+    && !n2W.cauTruyVanCuaA?.includes('tên gốc')
+    && !n2L.cauTruyVanCuaA?.includes('tên gốc')
+    && n4W.cauTruyVanCuaA === 'van bi đồng'
+    && n4L.cauTruyVanCuaA === 'van bi đồng'
+    && !String(n4W.cauTruyVanPhu || '').includes('example.org')
+    && !String(n4L.cauTruyVanPhu || '').includes('example.org')
+    && nTranW.cauTruyVanCuaA === null
+    && nTranL.cauTruyVanCuaA === null
+    && nPipeTyLe.body.trangThai !== 'TRUNG_CUA_TAT'
+    && kDepthA.khoaDem !== kDepthB.khoaDem,
+    JSON.stringify({ n1W, n1L, n2W, n2L, n4W, n4L, nTranW, nTranL, pipeSt: nPipeTyLe.body.trangThai, kA: kDepthA.khoaDem, kB: kDepthB.khoaDem }));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

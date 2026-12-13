@@ -607,7 +607,7 @@ const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const chuanFactsVao = (v) => (laObj(v) || Array.isArray(v) ? v : null);
 const chuanEvidenceVao = (body) => (body?.evidence !== undefined && body.evidence !== null ? body.evidence : null);
 
-function chuanHoaAnToanKhoaDem(node, { depth = 0, maxDepth = 4, maxItems = 40, seen = new WeakSet() } = {}) {
+function chuanHoaAnToanKhoaDem(node, { depth = 0, maxDepth = 6, maxItems = 40, seen = new WeakSet() } = {}) {
   if (node === null || typeof node !== 'object') {
     if (typeof node === 'string' && node.length > 2000) return node.slice(0, 2000);
     if (typeof node === 'bigint') return String(node);
