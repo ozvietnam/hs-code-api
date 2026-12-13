@@ -7,7 +7,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { vanBanQuanLyFromText, normalizeDocCode } = require('../lib/legal-docs');
 const { splitPolicyText, levelOfLine } = require('../lib/policy-levels');
-const { buildTaxLookup } = require('../lib/tax-lookup');
+const { buildTaxLookup, locVanBanQuanLyTuCs, VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO } = require('../lib/tax-lookup');
 const { taxData } = require('../lib/data');
 
 let pass = 0, fail = 0;
@@ -131,13 +131,13 @@ check(
   r1006.policyLines,
 );
 
-// Ca hỗn hợp có thêm mệnh đề riêng cửa khẩu phụ (SECONDARY_BORDER_GATE): 10051000 bỏ 34/2025 nhưng giữ 42/2019, 33/2025 và 01/2024.
+// Ca hỗn hợp có thêm mệnh đề riêng cửa khẩu phụ (SECONDARY_BORDER_GATE): 10051000 bỏ 34/2025 (#2824) và 42/2019 (#2957 Mục 8), giữ 33/2025 và 01/2024.
 const r1005 = buildTaxLookup('10051000');
 check(
-  '#2824 10051000 (hỗn hợp + cửa khẩu phụ): bỏ 34/2025/TT-BCT, giữ 42/2019/TT-BCT, 33/2025/TT-BCT và 01/2024/TT-BNNPTNT',
+  '#2824/#2957 10051000 (hỗn hợp + cửa khẩu phụ): bỏ 34/2025/TT-BCT và 42/2019/TT-BCT, giữ 33/2025/TT-BCT và 01/2024/TT-BNNPTNT',
   Array.isArray(r1005.vanBanQuanLy)
     && !r1005.vanBanQuanLy.includes('34/2025/TT-BCT')
-    && r1005.vanBanQuanLy.includes('42/2019/TT-BCT')
+    && !r1005.vanBanQuanLy.includes('42/2019/TT-BCT')
     && r1005.vanBanQuanLy.includes('33/2025/TT-BCT')
     && r1005.vanBanQuanLy.includes('01/2024/TT-BNNPTNT'),
   r1005.vanBanQuanLy,
@@ -181,23 +181,138 @@ check(
   loiChiBienGioi.map((row) => row.hs),
 );
 
-const mauHonHop = honHop.filter(({ nonBorder }) => vanBanQuanLyFromText(nonBorder.join('; ')).length > 0).slice(0, 15);
+const mauHonHop = honHop
+  .filter(({ nonBorder }) => vanBanQuanLyFromText(nonBorder.join('; ')).some((d) => !VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO.has(normalizeDocCode(d))))
+  .slice(0, 15);
 const loiHonHop = [];
 for (const { row, nonBorder } of mauHonHop) {
-  const expected = vanBanQuanLyFromText(nonBorder.join('; '));
+  const expected = vanBanQuanLyFromText(
+    nonBorder.filter((d) => levelOfLine(d).rule !== 'REPORTING_REGIME').join('; '),
+  ).filter((d) => !VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO.has(normalizeDocCode(d)));
   const res = buildTaxLookup(row.hs);
   const actualKeys = new Set((res.vanBanQuanLy || []).map(normalizeDocCode));
   const thieu = expected.filter((d) => !actualKeys.has(normalizeDocCode(d)));
   const con34 = actualKeys.has('34/2025/TT-BCT');
+  const con42 = actualKeys.has('42/2019/TT-BCT');
   const matDongBorder = !(res.policyLines || []).some((l) => l.rule === 'BORDER_RESIDENT_LIST');
-  if (thieu.length || con34 || matDongBorder) {
-    loiHonHop.push({ hs: row.hs, thieu, con34, matDongBorder, actual: res.vanBanQuanLy });
+  if (thieu.length || con34 || con42 || matDongBorder) {
+    loiHonHop.push({ hs: row.hs, thieu, con34, con42, matDongBorder, actual: res.vanBanQuanLy });
   }
 }
 check(
-  `#2824 mẫu ${mauHonHop.length}/${honHop.length} mã hỗn hợp: giữ đủ văn bản thương mại, bỏ 34/2025/TT-BCT, policyLines giữ BORDER_RESIDENT_LIST`,
+  `#2824/#2957 mẫu ${mauHonHop.length}/${honHop.length} mã hỗn hợp: giữ đủ văn bản thương mại, bỏ 34/2025/TT-BCT và 42/2019/TT-BCT, policyLines giữ BORDER_RESIDENT_LIST`,
   mauHonHop.length > 0 && loiHonHop.length === 0,
   loiHonHop,
+);
+
+// --- Hồi quy #2957 Mục 8: lọc 42/2019/TT-BCT và REPORTING_REGIME khỏi vanBanQuanLy ---
+const r73079910 = buildTaxLookup('73079910');
+check(
+  '#2957 73079910: vanBanQuanLy bằng đúng [33/2025/TT-BCT], giữ nguyên policyByHs và policyLines cửa khẩu phụ',
+  JSON.stringify(r73079910.vanBanQuanLy) === JSON.stringify(['33/2025/TT-BCT'])
+    && typeof r73079910.policyByHs === 'string'
+    && r73079910.policyByHs.includes('42/2019/TT-BCT')
+    && r73079910.policyByHs.includes('33/2025/TT-BCT')
+    && (r73079910.policyLines || []).some((l) => l.rule === 'SECONDARY_BORDER_GATE'),
+  { vanBanQuanLy: r73079910.vanBanQuanLy, policyByHs: r73079910.policyByHs },
+);
+
+const r73071900 = buildTaxLookup('73071900');
+check(
+  '#2957 73071900: vanBanQuanLy bằng đúng [33/2025/TT-BCT, 10/2024/TT-BXD], không chứa 42/2019/TT-BCT',
+  JSON.stringify(r73071900.vanBanQuanLy) === JSON.stringify(['33/2025/TT-BCT', '10/2024/TT-BXD'])
+    && (r73071900.policyLines || []).some((l) => l.rule === 'SECONDARY_BORDER_GATE'),
+  r73071900.vanBanQuanLy,
+);
+
+const r84818011 = buildTaxLookup('84818011');
+check(
+  '#2957/#648 84818011: vanBanQuanLy vẫn là []',
+  Array.isArray(r84818011.vanBanQuanLy) && r84818011.vanBanQuanLy.length === 0,
+  r84818011.vanBanQuanLy,
+);
+
+// Quét vét cạn toàn bộ 11.871 mã trong data/tax.json
+const con42ToanBieu = [];
+let soMaGiu33 = 0;
+let soMaKyVong33 = 0;
+const lechViSaiToanBieu = [];
+for (const row of allRows) {
+  const res = buildTaxLookup(row.hs);
+  const actual = res.vanBanQuanLy || [];
+  const actualNorm = actual.map(normalizeDocCode);
+  if (actualNorm.includes('42/2019/TT-BCT')) con42ToanBieu.push(row.hs);
+  if (actualNorm.includes('33/2025/TT-BCT')) soMaGiu33 += 1;
+
+  const nonFiltered = splitPolicyText(row.cs || '')
+    .filter((d) => {
+      const rule = levelOfLine(d).rule;
+      return rule !== 'BORDER_RESIDENT_LIST' && rule !== 'REPORTING_REGIME';
+    })
+    .join('; ');
+  const expected = nonFiltered
+    ? vanBanQuanLyFromText(nonFiltered).filter((d) => !VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO.has(normalizeDocCode(d)))
+    : [];
+  if (expected.map(normalizeDocCode).includes('33/2025/TT-BCT')) soMaKyVong33 += 1;
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    lechViSaiToanBieu.push({ hs: row.hs, expected, actual });
+  }
+}
+check(
+  `#2957 toàn biểu (${allRows.length} mã): 0 mã còn 42/2019/TT-BCT trong vanBanQuanLy`,
+  allRows.length === 11871 && con42ToanBieu.length === 0,
+  { total: allRows.length, con42: con42ToanBieu.slice(0, 10) },
+);
+check(
+  `#2957 toàn biểu: giữ đủ ${soMaGiu33}/${soMaKyVong33} mã cửa khẩu phụ có 33/2025/TT-BCT`,
+  soMaKyVong33 === 2015 && soMaGiu33 === 2015,
+  { soMaGiu33, soMaKyVong33 },
+);
+check(
+  '#2957 so sánh vi sai toàn biểu: 0 văn bản thương mại hay căn cứ khác bị mất hoặc lệch thứ tự',
+  lechViSaiToanBieu.length === 0,
+  lechViSaiToanBieu.slice(0, 5),
+);
+
+// Kiểm thử đơn vị trực tiếp trên locVanBanQuanLyTuCs và VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO
+check(
+  '#2957 unit: VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO chứa 42/2019/TT-BCT và bị đóng băng',
+  VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO instanceof Set
+    && VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO.has('42/2019/TT-BCT')
+    && Object.isFrozen(VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO),
+);
+check(
+  '#2957 unit locVanBanQuanLyTuCs: lọc sạch đoạn REPORTING_REGIME',
+  JSON.stringify(locVanBanQuanLyTuCs('Chế độ báo cáo định kỳ (42/2019/TT-BCT, 99/2020/TT-BCT); Kiểm tra chất lượng (10/2024/TT-BXD)'))
+    === JSON.stringify(['10/2024/TT-BXD'])
+    && JSON.stringify(locVanBanQuanLyTuCs('(42/2019/TT-BCT)')) === JSON.stringify([]),
+);
+check(
+  '#2957 unit locVanBanQuanLyTuCs: lọc sạch đoạn BORDER_RESIDENT_LIST',
+  JSON.stringify(
+    locVanBanQuanLyTuCs('Hàng hóa được nhập khẩu dưới hình thức mua bán, trao đổi của cư dân biên giới (42/2019/TT-BCT & 34/2025/TT-BCT )'),
+  ) === JSON.stringify([]),
+);
+check(
+  '#2957 unit locVanBanQuanLyTuCs: đoạn SECONDARY_BORDER_GATE có 42/2019 viết thường/khoảng trắng thừa chỉ giữ 33/2025/TT-BCT',
+  JSON.stringify(
+    locVanBanQuanLyTuCs('DM HH mua bán, trao đổi qua cửa khẩu phụ, lối mở biên giới của thương nhân (  42/2019/tt-bct ,  33/2025/TT-BCT  )'),
+  ) === JSON.stringify(['33/2025/TT-BCT']),
+);
+const csNhnnMau = 'Hàng hóa nhập khẩu của cơ sỏ in, đúc tiền (07/2023/TT-NHNN); Thiết bị mạng (04/2023/TT-BTTTT); DM HH qua cửa khẩu phụ (42/2019/TT-BCT, 33/2025/TT-BCT)';
+check(
+  '#2957 unit locVanBanQuanLyTuCs: csInDucTienDaHa=true lọc đúng NHNN và 42/2019/TT-BCT, giữ văn bản khác',
+  JSON.stringify(locVanBanQuanLyTuCs(csNhnnMau, { csInDucTienDaHa: true }))
+    === JSON.stringify(['04/2023/TT-BTTTT', '33/2025/TT-BCT'])
+    && JSON.stringify(locVanBanQuanLyTuCs(csNhnnMau, { csInDucTienDaHa: false }))
+    === JSON.stringify(['07/2023/TT-NHNN', '04/2023/TT-BTTTT', '33/2025/TT-BCT']),
+);
+check(
+  '#2957 unit locVanBanQuanLyTuCs: chuỗi rỗng/null trả [] và khử trùng giữ thứ tự',
+  JSON.stringify(locVanBanQuanLyTuCs('')) === JSON.stringify([])
+    && JSON.stringify(locVanBanQuanLyTuCs(null)) === JSON.stringify([])
+    && JSON.stringify(locVanBanQuanLyTuCs('Hóa chất (82/2022/NĐ-CP); DM qua cửa khẩu phụ (42/2019/TT-BCT, 33/2025/TT-BCT); Hóa chất (82/2022/ND-CP)'))
+    === JSON.stringify(['82/2022/NĐ-CP', '33/2025/TT-BCT']),
 );
 
 console.log(`\n${pass} passed, ${fail} failed`);
