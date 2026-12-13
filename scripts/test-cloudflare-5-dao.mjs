@@ -1343,7 +1343,22 @@ try {
     conTranhChapChuaGiai: false,
     cauHoiConThieu: [],
   });
-  const dsTdcEv = [kqDucDc24v.mucChuan, kqDucPipe.mucChuan].filter(Boolean);
+  const kqDucProto = ducMucTuDienChuan({
+    id: 'tdc-proto-toString',
+    tenHang: 'bộ lọc khí nén đặc thù kiểm prototype',
+    tenBanChatVi: 'bộ lọc khí nén bằng nhựa',
+    cumDinhDanh: ['bộ lọc khí nén đặc thù kiểm prototype'],
+    laBoPhan: true,
+    dieuKienBatBuoc: [{ khoa: 'toString', toanTu: 'present' }],
+    soNhomUngVien: 2,
+    maHsChot: '39269099',
+    canCuCau: [{ idCau: 'nhom:3926:ct:16#1', trich: 'Móng tay nhân tạo' }],
+    vetKiemTra: vetMongTayTest,
+    daDoiChieuDoiThu: true,
+    conTranhChapChuaGiai: false,
+    cauHoiConThieu: [],
+  });
+  const dsTdcEv = [kqDucDc24v.mucChuan, kqDucPipe.mucChuan, kqDucProto.mucChuan].filter(Boolean);
   const goiEvDir = path.join(tmpDir, 'goi-ev');
   const outEv = dongGoi5DaoCloudflare({
     thuMucGoc: GOC,
@@ -1860,92 +1875,14 @@ try {
   const nPipeTyLe = await goiTraEv({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: ['Lô hàng tỷ lệ 01/12'] }, khongDem: true });
   const kDepthA = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa TPU đỏ' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
   const kDepthB = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa PVC xanh' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
-  const protoProxyDb = {
-    prepare(sql) {
-      const stmt = dbEvTheoDao.dao_1_buoc0.prepare(sql);
-      return {
-        bind(...a) {
-          const bound = stmt.bind(...a);
-          return {
-            async all() {
-              const r = await bound.all();
-              if (sql.includes('cua_tat_tu_dien')) {
-                r.results = [...(r.results || []), {
-                  id: 'proto-toString',
-                  ten_chuan: 'máy bơm ly tâm giả lập',
-                  loai: 'CHUAN',
-                  ma_hs: '84137099',
-                  nhom_4: '8413',
-                  uu_tien: 99,
-                  khoa_chuan: 'may bom ly tam',
-                  la_bo_phan: 0,
-                  cum_loai_tru: '[]',
-                  dieu_kien_bat_buoc: JSON.stringify([{ khoa: 'toString', toanTu: 'present' }]),
-                }];
-              }
-              return r;
-            },
-            first: () => bound.first(),
-          };
-        },
-        async all() {
-          const r = await stmt.all();
-          if (sql.includes('cua_tat_tu_dien')) {
-            r.results = [...(r.results || []), {
-              id: 'proto-toString',
-              ten_chuan: 'máy bơm ly tâm giả lập',
-              loai: 'CHUAN',
-              ma_hs: '84137099',
-              nhom_4: '8413',
-              uu_tien: 99,
-              khoa_chuan: 'may bom ly tam',
-              la_bo_phan: 0,
-              cum_loai_tru: '[]',
-              dieu_kien_bat_buoc: JSON.stringify([{ khoa: 'toString', toanTu: 'present' }]),
-            }];
-          }
-          return r;
-        },
-        first: () => stmt.first(),
-      };
-    },
-  };
-  const protoResW = await (await daoWorker.fetch(new Request('https://d/buoc0', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
-    body: JSON.stringify({ ten: 'máy bơm ly tâm', attributes: {} }),
-  }), { DB: protoProxyDb, DAO_BEARER_TOKEN: tokenDaoTest })).json();
-  const protoTatLocal = traCuaTatTuDienChuan({ moTaKhach: 'máy bơm ly tâm', thuocTinh: {} }, [{
-    id: 'proto-toString',
-    tenChuan: 'máy bơm ly tâm giả lập',
-    loai: 'CHUAN',
-    maHs: '84137099',
-    nhom4: '8413',
-    uuTien: 99,
-    khoaChuan: 'may bom ly tam',
-    laBoPhan: false,
-    cumLoaiTru: [],
-    dieuKienBatBuoc: [{ khoa: 'toString', toanTu: 'present' }],
-  }]);
-  const boGoiCucBoProto = taoBoThucThi5DaoCucBo({
-    boNho: outEv.boNho,
-    thuMucGoc: GOC,
-    dsTuDienChuan: [{
-      id: 'proto-toString',
-      tenChuan: 'máy bơm ly tâm giả lập',
-      loai: 'CHUAN',
-      maHs: '84137099',
-      nhom4: '8413',
-      uuTien: 99,
-      khoaChuan: 'may bom ly tam',
-      laBoPhan: false,
-      cumLoaiTru: [],
-      dieuKienBatBuoc: [{ khoa: 'toString', toanTu: 'present' }],
-    }],
-  });
-  const protoCucBoRes = await boGoiCucBoProto('dao_1_buoc0', '', { ten: 'máy bơm ly tâm', attributes: {} });
-  ca('#3033/#3036: boc nhan OCR, chan URL/thong so tran DN15/24V/10kV/100psi, chan ty le 01/12, khoa Object.prototype va tach khoaDem do sau 2',
-    n1W.cauTruyVanCuaA === 'bơm nước'
+  const nSpaceW = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V Chất liệu: đồng thau Tên gốc: Van bi đồng' } });
+  const nSpaceL = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Thông số: 220V Chất liệu: đồng thau Tên gốc: Van bi đồng' } });
+  const protoResW = await goiBuoc0Ev({ ten: 'bộ lọc khí nén đặc thù kiểm prototype', attributes: {} });
+  const protoCucBoRes = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'bộ lọc khí nén đặc thù kiểm prototype', attributes: {} });
+  const protoTatLocal = traCuaTatTuDienChuan({ moTaKhach: 'bộ lọc khí nén đặc thù kiểm prototype', thuocTinh: {} }, dsTdcEv);
+  ca('#3033/#3036: boc nhan OCR (ke ca tach dau cach), chan URL/thong so tran DN15/24V/10kV/100psi, chan ty le 01/12, khoa Object.prototype that va tach khoaDem do sau 2',
+    kqDucProto.trangThai === 'DA_DUC_CHUAN'
+    && n1W.cauTruyVanCuaA === 'bơm nước'
     && n1L.cauTruyVanCuaA === 'bơm nước'
     && !n2W.cauTruyVanCuaA?.includes('tên gốc')
     && !n2L.cauTruyVanCuaA?.includes('tên gốc')
@@ -1953,14 +1890,20 @@ try {
     && n4L.cauTruyVanCuaA === 'van bi đồng'
     && !String(n4W.cauTruyVanPhu || '').includes('example.org')
     && !String(n4L.cauTruyVanPhu || '').includes('example.org')
+    && nSpaceW.cauTruyVanCuaA === 'đồng thau'
+    && nSpaceL.cauTruyVanCuaA === 'đồng thau'
+    && !String(nSpaceW.cauTruyVanPhu || '').includes('chất liệu:')
+    && !String(nSpaceL.cauTruyVanPhu || '').includes('chất liệu:')
     && nTranW.cauTruyVanCuaA === null
     && nTranL.cauTruyVanCuaA === null
     && nPipeTyLe.body.trangThai !== 'TRUNG_CUA_TAT'
     && protoResW.cuaTatTrung === false
-    && protoTatLocal.trangThai !== 'TRUNG_TU_DIEN_CHUAN'
     && protoCucBoRes.cuaTatTrung === false
+    && protoTatLocal.trangThai === 'CAN_HOI_NGAY_TU_TU_DIEN_CHUAN'
+    && Array.isArray(protoTatLocal.thuocTinhThieu)
+    && protoTatLocal.thuocTinhThieu.includes('toString')
     && kDepthA.khoaDem !== kDepthB.khoaDem,
-    JSON.stringify({ n1W, n1L, n2W, n2L, n4W, n4L, nTranW, nTranL, pipeSt: nPipeTyLe.body.trangThai, protoResW, protoTatLocal, protoCucBoRes, kA: kDepthA.khoaDem, kB: kDepthB.khoaDem }));
+    JSON.stringify({ kqDucProtoSt: kqDucProto.trangThai, n1W, n1L, n2W, n2L, n4W, n4L, nSpaceW, nSpaceL, nTranW, nTranL, pipeSt: nPipeTyLe.body.trangThai, protoResW, protoTatLocal, protoCucBoRes, kA: kDepthA.khoaDem, kB: kDepthB.khoaDem }));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
