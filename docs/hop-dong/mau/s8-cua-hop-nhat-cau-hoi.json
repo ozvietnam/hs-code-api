@@ -1,0 +1,904 @@
+{
+  "phienBan": "s8-cua-hop-nhat-cau-hoi@1",
+  "moTa": "Bộ ca mẫu của khế ước S8 (cửa hợp nhất câu hỏi phân biệt). Kỳ vọng là bản chụp phần cốt lõi của đầu ra thật trên dữ liệu thật của kho; phanChung là các ca cố ý làm sai để chứng minh cổng bắt được.",
+  "coDuKien": "hs_cua_cau_hoi",
+  "hopDongLienQuan": [
+    "docs/hop-dong/s7-tang-hoi-thoai-dung-hoi-chot.md",
+    "docs/hop-dong/ket-qua-phan-loai.md",
+    "docs/decisions/0019-cua-hop-nhat-cau-hoi.md"
+  ],
+  "mau": [
+    {
+      "id": "s8-01",
+      "ten": "Nhựa, cao su, bộ phận máy: câu của sổ tay vào khuôn chung, nhánh lấy từ bản ghi gốc, câu tham chiếu bị lọc",
+      "loai": "HOP_NHAT",
+      "moTa": "Câu \"Hàng có phải là Thảm cao su…\" giữ lại, chữ gợi ý \"(phải → nhóm …)\" bị bỏ khỏi câu hỏi, nhánh Có giữ 40.16 và Không giữ 39.26 lấy từ loaiTru của sổ tay. Câu \"…thuộc nhóm 40.16?\" là câu tham chiếu nên bị lọc.",
+      "dauVao": {
+        "ungVien": [
+          "3926",
+          "4016",
+          "8487"
+        ],
+        "moTa": "Giác hút chân không lắp trên tay máy gắp phôi"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "phanBietNhom:3926|4016:41797374",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Hàng có phải là \"Thảm cao su chống mỏi, thảm cao su trải sàn, tấm cao su phủ sàn, tấm lót cao su lưu hóa\" không?",
+            "giu": {
+              "CO": [
+                "4016"
+              ],
+              "KHONG": [
+                "3926"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "CAU_THAM_CHIEU": 1
+        }
+      }
+    },
+    {
+      "id": "s8-02",
+      "ten": "Thép cán phẳng: ba trục đọc từ tên nhóm thành ba câu, mỗi lựa chọn ghi giữ nhóm nào; trục chỉ hỏi không vào",
+      "loai": "HOP_NHAT",
+      "moTa": "Chiều rộng tách 72.12 khỏi ba nhóm còn lại; phủ mạ tách 72.08 và 72.09 khỏi 72.10 và 72.12; cách cán tách 72.08 khỏi 72.09. Hai trục loại thép và dạng thép là trục chỉ hỏi nên bị lọc.",
+      "dauVao": {
+        "ungVien": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "moTa": "Thép không hợp kim cán phẳng"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "truc:CHIEU_RONG",
+            "nguon": "SOI_TRUC",
+            "doTin": "LUAT_SUY",
+            "noiDung": "Chiều rộng của hàng là bao nhiêu mm?",
+            "giu": {
+              "DUOI_600": [
+                "7212"
+              ],
+              "TU_600": [
+                "7208",
+                "7209",
+                "7210"
+              ]
+            }
+          },
+          {
+            "khoa": "truc:PHU_MA",
+            "nguon": "SOI_TRUC",
+            "doTin": "LUAT_SUY",
+            "noiDung": "Hàng đã được dát phủ, mạ hoặc tráng chưa?",
+            "giu": {
+              "CHUA_PHU_MA": [
+                "7208",
+                "7209"
+              ],
+              "DA_PHU_MA": [
+                "7210",
+                "7212"
+              ]
+            }
+          },
+          {
+            "khoa": "phanBietNhom:7208|7210:c3ca353c",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Sản phẩm cán phẳng (chưa mạ kim loại quý) có được tráng, mạ hoặc phủ kim loại, hoặc phủ sơn, men hoặc chất dẻo?",
+            "giu": {
+              "CO": [
+                "7210"
+              ],
+              "KHONG": [
+                "7208"
+              ]
+            }
+          },
+          {
+            "khoa": "truc:CACH_CAN",
+            "nguon": "SOI_TRUC",
+            "doTin": "LUAT_SUY",
+            "noiDung": "Hàng được cán nóng hay cán nguội (ép nguội)?",
+            "giu": {
+              "CAN_NONG": [
+                "7208"
+              ],
+              "CAN_NGUOI": [
+                "7209"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "TRUC_CHI_HOI": 2
+        }
+      }
+    },
+    {
+      "id": "s8-03",
+      "ten": "Vải dệt kim: câu dữ kiện giữ lại, câu gọi tới Chương 59 và các nhóm khác bị lọc",
+      "loai": "HOP_NHAT",
+      "moTa": "Minh hoạ ranh giới giữa câu dữ kiện (vải có tạo vòng lông không) và câu tham chiếu (vải thuộc Chương 59…).",
+      "dauVao": {
+        "ungVien": [
+          "6001",
+          "6005",
+          "5906"
+        ],
+        "moTa": "Vải dệt kim từ polyester"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "phanBietNhom:6001|6005:9b47e4c3",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Vải dệt kim sợi dọc có tạo vòng lông?",
+            "giu": {
+              "CO": [
+                "6001"
+              ],
+              "KHONG": [
+                "6005"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "CAU_THAM_CHIEU": 3,
+          "KHONG_TACH_UNG_VIEN": 1
+        }
+      }
+    },
+    {
+      "id": "s8-04",
+      "ten": "Sữa: nhiều dữ kiện khác nhau trên các cặp nhóm chồng nhau không bị gộp nhầm thành câu trùng",
+      "loai": "HOP_NHAT",
+      "moTa": "Hai câu khác chữ trên cùng một cặp nhóm là hai dữ kiện khác nhau. Câu đụng tới nhóm đứng đầu thứ tự đọc đứng trước.",
+      "dauVao": {
+        "ungVien": [
+          "0403",
+          "0402",
+          "1901",
+          "0401"
+        ],
+        "moTa": "Viên sữa"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "phanBietNhom:0402|0403:4cbb76e0",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Sữa hoặc kem đã được làm đông, lên men hoặc axit hoá?",
+            "giu": {
+              "CO": [
+                "0403"
+              ],
+              "KHONG": [
+                "0402"
+              ]
+            }
+          },
+          {
+            "khoa": "phanBietNhom:0403|1901:9f32b5e3",
+            "nguon": "SO_TAY",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Sản phẩm làm từ sữa bằng cách thay thế một hay nhiều thành phần tự nhiên bằng chất khác không?",
+            "giu": {
+              "CO": [
+                "1901"
+              ],
+              "KHONG": [
+                "0403"
+              ]
+            }
+          },
+          {
+            "khoa": "phanBietNhom:0401|0403:aa492ef5",
+            "nguon": "SO_TAY",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Sữa và kem này đã được làm đông, được lên men hoặc được axit hoá?",
+            "giu": {
+              "CO": [
+                "0403"
+              ],
+              "KHONG": [
+                "0401"
+              ]
+            }
+          },
+          {
+            "khoa": "phanBietNhom:0402|1901:4790d734",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa bởi chất khác?",
+            "giu": {
+              "CO": [
+                "1901"
+              ],
+              "KHONG": [
+                "0402"
+              ]
+            }
+          },
+          {
+            "khoa": "phanBietNhom:0401|0402:6ea7c6f8",
+            "nguon": "SO_TAY",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Sữa và kem này đã được làm cô đặc hoặc pha thêm đường hoặc chất làm ngọt khác?",
+            "giu": {
+              "CO": [
+                "0402"
+              ],
+              "KHONG": [
+                "0401"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "CAU_THAM_CHIEU": 3
+        }
+      }
+    },
+    {
+      "id": "s8-05",
+      "ten": "Áp câu trả lời chiều rộng dưới 600 mm: loại 72.10 và 72.08, giữ 72.12; mã ngoài phạm vi câu không đổi",
+      "loai": "AP_DUNG",
+      "moTa": "Câu chiều rộng phân biệt bốn nhóm thép. Nhóm 85.44 không thuộc câu này nên không bị đụng tới.",
+      "dauVao": {
+        "conSong": [
+          "7210",
+          "7212",
+          "7208",
+          "8544"
+        ],
+        "cau": {
+          "khoa": "truc:CHIEU_RONG",
+          "nguon": "SOI_TRUC",
+          "doTin": "LUAT_SUY",
+          "noiDung": "Chiều rộng của hàng là bao nhiêu mm?",
+          "ungVienPhanBiet": [
+            "7208",
+            "7209",
+            "7210",
+            "7212"
+          ],
+          "luaChon": [
+            {
+              "value": "DUOI_600",
+              "labelVi": "Dưới 600 mm",
+              "giu": [
+                "7212"
+              ]
+            },
+            {
+              "value": "TU_600",
+              "labelVi": "Từ 600 mm trở lên",
+              "giu": [
+                "7208",
+                "7209",
+                "7210"
+              ]
+            }
+          ],
+          "canCuCau": [
+            {
+              "idCau": "bieu:7208",
+              "nguon": "bieu:7208",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7209",
+              "nguon": "bieu:7209",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7210",
+              "nguon": "bieu:7210",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7212",
+              "nguon": "bieu:7212",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            }
+          ],
+          "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+          "hinhThucThuThap": "NHAP_THONG_SO_SO",
+          "loaiCau": "DU_KIEN",
+          "uuTien": 1
+        },
+        "giaTri": "DUOI_600"
+      },
+      "kyVong": {
+        "conSong": [
+          "7212",
+          "8544"
+        ],
+        "biLoai": [
+          {
+            "ma": "7210",
+            "canCuCau": [
+              {
+                "idCau": "bieu:7208",
+                "nguon": "bieu:7208",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7209",
+                "nguon": "bieu:7209",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7210",
+                "nguon": "bieu:7210",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7212",
+                "nguon": "bieu:7212",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              }
+            ],
+            "duKien": [
+              "truc:CHIEU_RONG"
+            ]
+          },
+          {
+            "ma": "7208",
+            "canCuCau": [
+              {
+                "idCau": "bieu:7208",
+                "nguon": "bieu:7208",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7209",
+                "nguon": "bieu:7209",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7210",
+                "nguon": "bieu:7210",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7212",
+                "nguon": "bieu:7212",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              }
+            ],
+            "duKien": [
+              "truc:CHIEU_RONG"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s8-06",
+      "ten": "Áp câu trả lời lên mã 8 số: mã nằm dưới nhóm bị bỏ thì bị loại, kèm căn cứ và khoá dữ kiện",
+      "loai": "AP_DUNG",
+      "moTa": "Ứng viên ở bậc 8 số vẫn bị loại theo nhóm 4 số của nó.",
+      "dauVao": {
+        "conSong": [
+          "72104912",
+          "72123010",
+          "85444296"
+        ],
+        "cau": {
+          "khoa": "truc:CHIEU_RONG",
+          "nguon": "SOI_TRUC",
+          "doTin": "LUAT_SUY",
+          "noiDung": "Chiều rộng của hàng là bao nhiêu mm?",
+          "ungVienPhanBiet": [
+            "7208",
+            "7209",
+            "7210",
+            "7212"
+          ],
+          "luaChon": [
+            {
+              "value": "DUOI_600",
+              "labelVi": "Dưới 600 mm",
+              "giu": [
+                "7212"
+              ]
+            },
+            {
+              "value": "TU_600",
+              "labelVi": "Từ 600 mm trở lên",
+              "giu": [
+                "7208",
+                "7209",
+                "7210"
+              ]
+            }
+          ],
+          "canCuCau": [
+            {
+              "idCau": "bieu:7208",
+              "nguon": "bieu:7208",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7209",
+              "nguon": "bieu:7209",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7210",
+              "nguon": "bieu:7210",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7212",
+              "nguon": "bieu:7212",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            }
+          ],
+          "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+          "hinhThucThuThap": "NHAP_THONG_SO_SO",
+          "loaiCau": "DU_KIEN",
+          "uuTien": 1
+        },
+        "giaTri": "DUOI_600"
+      },
+      "kyVong": {
+        "conSong": [
+          "72123010",
+          "85444296"
+        ],
+        "biLoai": [
+          {
+            "ma": "72104912",
+            "canCuCau": [
+              {
+                "idCau": "bieu:7208",
+                "nguon": "bieu:7208",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7209",
+                "nguon": "bieu:7209",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7210",
+                "nguon": "bieu:7210",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              },
+              {
+                "idCau": "bieu:7212",
+                "nguon": "bieu:7212",
+                "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+              }
+            ],
+            "duKien": [
+              "truc:CHIEU_RONG"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s8-07",
+      "ten": "Trả lời không rõ thì không loại mã nào",
+      "loai": "AP_DUNG",
+      "moTa": "KHONG_RO không phải dữ kiện.",
+      "dauVao": {
+        "conSong": [
+          "7210",
+          "7212",
+          "7208"
+        ],
+        "cau": {
+          "khoa": "truc:CHIEU_RONG",
+          "nguon": "SOI_TRUC",
+          "doTin": "LUAT_SUY",
+          "noiDung": "Chiều rộng của hàng là bao nhiêu mm?",
+          "ungVienPhanBiet": [
+            "7208",
+            "7209",
+            "7210",
+            "7212"
+          ],
+          "luaChon": [
+            {
+              "value": "DUOI_600",
+              "labelVi": "Dưới 600 mm",
+              "giu": [
+                "7212"
+              ]
+            },
+            {
+              "value": "TU_600",
+              "labelVi": "Từ 600 mm trở lên",
+              "giu": [
+                "7208",
+                "7209",
+                "7210"
+              ]
+            }
+          ],
+          "canCuCau": [
+            {
+              "idCau": "bieu:7208",
+              "nguon": "bieu:7208",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7209",
+              "nguon": "bieu:7209",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7210",
+              "nguon": "bieu:7210",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7212",
+              "nguon": "bieu:7212",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            }
+          ],
+          "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+          "hinhThucThuThap": "NHAP_THONG_SO_SO",
+          "loaiCau": "DU_KIEN",
+          "uuTien": 1
+        },
+        "giaTri": "KHONG_RO"
+      },
+      "kyVong": {
+        "conSong": [
+          "7210",
+          "7212",
+          "7208"
+        ],
+        "biLoai": []
+      }
+    },
+    {
+      "id": "s8-08",
+      "ten": "Một câu trả lời không bao giờ loại sạch ứng viên",
+      "loai": "AP_DUNG",
+      "moTa": "Nếu lựa chọn không giữ mã nào còn sống thì giữ nguyên tập ứng viên; việc đó để tầng hội thoại xử lý như một mâu thuẫn.",
+      "dauVao": {
+        "conSong": [
+          "7210",
+          "7208"
+        ],
+        "cau": {
+          "khoa": "truc:CHIEU_RONG",
+          "nguon": "SOI_TRUC",
+          "doTin": "LUAT_SUY",
+          "noiDung": "Chiều rộng của hàng là bao nhiêu mm?",
+          "ungVienPhanBiet": [
+            "7208",
+            "7209",
+            "7210",
+            "7212"
+          ],
+          "luaChon": [
+            {
+              "value": "DUOI_600",
+              "labelVi": "Dưới 600 mm",
+              "giu": [
+                "7212"
+              ]
+            },
+            {
+              "value": "TU_600",
+              "labelVi": "Từ 600 mm trở lên",
+              "giu": [
+                "7208",
+                "7209",
+                "7210"
+              ]
+            }
+          ],
+          "canCuCau": [
+            {
+              "idCau": "bieu:7208",
+              "nguon": "bieu:7208",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, được cán nóng, chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7209",
+              "nguon": "bieu:7209",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600 mm trở lên, cán nguội (ép nguội), chưa dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7210",
+              "nguon": "bieu:7210",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            },
+            {
+              "idCau": "bieu:7212",
+              "nguon": "bieu:7212",
+              "trich": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+            }
+          ],
+          "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+          "hinhThucThuThap": "NHAP_THONG_SO_SO",
+          "loaiCau": "DU_KIEN",
+          "uuTien": 1
+        },
+        "giaTri": "DUOI_600"
+      },
+      "kyVong": {
+        "conSong": [
+          "7210",
+          "7208"
+        ],
+        "biLoai": []
+      }
+    },
+    {
+      "id": "s8-09",
+      "ten": "Câu của nguồn chưa duyệt (bản đồ 4 số, AI nhập) không vào danh sách hỏi",
+      "loai": "GOP",
+      "moTa": "Câu trả lời của câu hỏi sẽ được dùng để loại mã, nên nguồn chưa qua duyệt chỉ được ghi nhận ở phần bị lọc.",
+      "dauVao": {
+        "cau": [
+          {
+            "khoa": "banDo4So:4401|4415:mau",
+            "nguon": "BAN_DO_4SO",
+            "doTin": "AI_NHAP",
+            "noiDung": "Hộp, thùng thưa đã qua sử dụng này còn dùng tiếp được hay chỉ còn dùng làm nhiên liệu?",
+            "ungVienPhanBiet": [
+              "4401",
+              "4415"
+            ],
+            "luaChon": [
+              {
+                "value": "CON_DUNG_DUOC",
+                "labelVi": "Còn dùng tiếp được",
+                "giu": [
+                  "4415"
+                ]
+              },
+              {
+                "value": "CHI_LAM_NHIEN_LIEU",
+                "labelVi": "Chỉ còn dùng làm nhiên liệu",
+                "giu": [
+                  "4401"
+                ]
+              }
+            ],
+            "canCuCau": [
+              {
+                "nguon": "ct.4415.10",
+                "trich": "những loại đó không thể sử dụng được trừ việc sử dụng như nhiên liệu thì bị loại trừ (nhóm 44.01)"
+              }
+            ],
+            "vaiTroNguoiTraLoi": "KHACH_MUA",
+            "hinhThucThuThap": "CHON_1_CHAM"
+          }
+        ],
+        "ungVien": [
+          "4401",
+          "4415"
+        ]
+      },
+      "kyVong": {
+        "khoa": [],
+        "doTin": [],
+        "soCanCu": [],
+        "biLoc": [
+          {
+            "khoa": "banDo4So:4401|4415:mau",
+            "lyDo": "NGUON_CHUA_DUYET"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s8-10",
+      "ten": "Hai nguồn đưa cùng một câu trên cùng cặp mã: giữ câu tin hơn, gộp căn cứ",
+      "loai": "GOP",
+      "moTa": "Câu của nguồn người duyệt đứng lại, căn cứ của hai nguồn được gộp, câu kia ghi vào phần bị lọc với lý do trùng.",
+      "dauVao": {
+        "cau": [
+          {
+            "khoa": "phanBietNhom:3926|4016:41797374",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Hàng có phải là \"Thảm cao su chống mỏi, thảm cao su trải sàn, tấm cao su phủ sàn, tấm lót cao su lưu hóa\" không?",
+            "ungVienPhanBiet": [
+              "3926",
+              "4016"
+            ],
+            "luaChon": [
+              {
+                "value": "CO",
+                "labelVi": "Có",
+                "giu": [
+                  "4016"
+                ]
+              },
+              {
+                "value": "KHONG",
+                "labelVi": "Không",
+                "giu": [
+                  "3926"
+                ]
+              }
+            ],
+            "canCuCau": [
+              {
+                "nguon": "nhom4016.nhom",
+                "trich": "(2) Tấm phủ sàn và tấm, đệm trải sàn (kể cả thảm trong nhà tắm)"
+              }
+            ],
+            "vaiTroNguoiTraLoi": "KHACH_MUA",
+            "hinhThucThuThap": "CHON_1_CHAM",
+            "tacDongThue": {
+              "mfnMin": 0,
+              "mfnMax": 30,
+              "chenh": 30,
+              "theoMa": [
+                {
+                  "ma": "3926",
+                  "mfnMin": 0,
+                  "mfnMax": 20
+                },
+                {
+                  "ma": "4016",
+                  "mfnMin": 3,
+                  "mfnMax": 30
+                }
+              ]
+            },
+            "loaiCau": "DU_KIEN",
+            "uuTien": 1
+          },
+          {
+            "khoa": "nguonKhac:mau",
+            "nguon": "DI_BANG",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Hàng có phải là \"Thảm cao su chống mỏi, thảm cao su trải sàn, tấm cao su phủ sàn, tấm lót cao su lưu hóa\" không?",
+            "ungVienPhanBiet": [
+              "3926",
+              "4016"
+            ],
+            "luaChon": [
+              {
+                "value": "CO",
+                "labelVi": "Có",
+                "giu": [
+                  "4016"
+                ]
+              },
+              {
+                "value": "KHONG",
+                "labelVi": "Không",
+                "giu": [
+                  "3926"
+                ]
+              }
+            ],
+            "canCuCau": [
+              {
+                "nguon": "bieu:4016#1",
+                "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+              }
+            ],
+            "vaiTroNguoiTraLoi": "KHACH_MUA",
+            "hinhThucThuThap": "CHON_1_CHAM",
+            "tacDongThue": {
+              "mfnMin": 0,
+              "mfnMax": 30,
+              "chenh": 30,
+              "theoMa": [
+                {
+                  "ma": "3926",
+                  "mfnMin": 0,
+                  "mfnMax": 20
+                },
+                {
+                  "ma": "4016",
+                  "mfnMin": 3,
+                  "mfnMax": 30
+                }
+              ]
+            },
+            "loaiCau": "DU_KIEN",
+            "uuTien": 1
+          }
+        ],
+        "ungVien": [
+          "3926",
+          "4016"
+        ]
+      },
+      "kyVong": {
+        "khoa": [
+          "nguonKhac:mau"
+        ],
+        "doTin": [
+          "NGUOI_DUYET"
+        ],
+        "soCanCu": [
+          2
+        ],
+        "biLoc": [
+          {
+            "khoa": "phanBietNhom:3926|4016:41797374",
+            "lyDo": "TRUNG_CAU"
+          }
+        ]
+      }
+    }
+  ],
+  "phanChung": [
+    {
+      "id": "pc-01",
+      "tuCa": "s8-01",
+      "sua": "gắn lại chữ gợi ý \"(có → nhóm 40.16; không → nhóm 39.26)\" vào câu hỏi",
+      "viPham": "GOI_Y_NHANH_TRONG_CAU"
+    },
+    {
+      "id": "pc-02",
+      "tuCa": "s8-03",
+      "sua": "cho một câu gọi tới \"nhóm 32.08\" lọt vào danh sách hỏi",
+      "viPham": "CAU_THAM_CHIEU_LOT"
+    },
+    {
+      "id": "pc-03",
+      "tuCa": "s8-01",
+      "sua": "đổi độ tin của câu thành AI_NHAP",
+      "viPham": "NGUON_CHUA_DUYET_LOT"
+    },
+    {
+      "id": "pc-04",
+      "tuCa": "s8-02",
+      "sua": "cho mọi lựa chọn của câu chiều rộng cùng giữ cả bốn nhóm",
+      "viPham": "KHONG_TACH_UNG_VIEN"
+    },
+    {
+      "id": "pc-05",
+      "tuCa": "s8-02",
+      "sua": "đảo thứ tự hai câu đầu mà không đánh lại uuTien",
+      "viPham": "THU_TU_SAI"
+    },
+    {
+      "id": "pc-06",
+      "tuCa": "s8-01",
+      "sua": "xoá căn cứ của câu",
+      "viPham": "THIEU_CAN_CU"
+    },
+    {
+      "id": "pc-07",
+      "tuCa": "s8-05",
+      "sua": "loại thêm mã 8544 vốn nằm ngoài phạm vi của câu",
+      "viPham": "LOAI_NGOAI_PHAM_VI"
+    },
+    {
+      "id": "pc-08",
+      "tuCa": "s8-05",
+      "sua": "làm rơi mã 7208 khỏi cả phần còn sống lẫn phần bị loại",
+      "viPham": "MAT_UNG_VIEN"
+    },
+    {
+      "id": "pc-09",
+      "tuCa": "s8-02",
+      "sua": "ghi lựa chọn \"dưới 600 mm\" giữ nhóm 72.10",
+      "viPham": "GIU_TRAI_CHU_LUAT"
+    }
+  ]
+}
