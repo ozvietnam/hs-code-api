@@ -163,6 +163,63 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
     optsMayDeXuat.some((x) => x.hs === '73072110'),
     kinds(optsMayDeXuat),
   );
+
+  // Biên seen/biLoaiSaiNhanh:
+  // (a) AI sai nhánh rồi dossier.alternatives lặp rỗng whyNot → vẫn bị loại
+  const optsLapRong = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren', source: 'engine-loop:alt' },
+    ],
+    dossier: {
+      product: { nameVi: 'chạc chữ T bằng gang sắt dẻo có ren', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [{ hs: '73072110', whyNot: '' }],
+    },
+  });
+  check(
+    '#2957 mục 2 biên (a): AI sai nhánh rồi dossier.alternatives lặp rỗng whyNot → vẫn bị loại',
+    !optsLapRong.some((x) => x.hs === '73072110'),
+    kinds(optsLapRong),
+  );
+
+  // (b) AI sai nhánh đứng trước rồi kiem-truoc-chot:* đứng sau → giữ bản kiem-truoc-chot
+  const optsMaySauAiSai = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren', source: 'engine-loop:alt' },
+      { hs: '73072110', reason: 'Dòng 7307.21.10 có tiền lệ cùng loại hàng', source: 'kiem-truoc-chot:tien-le' },
+    ],
+    dossier: { product: { nameVi: 'mặt bích nối ống', form: 'hoàn chỉnh' }, decision: 'DE_XUAT', alternatives: [] },
+  });
+  const oMaySau = optsMaySauAiSai.find((x) => x.hs === '73072110');
+  check(
+    '#2957 mục 2 biên (b): AI sai nhánh đứng trước rồi kiem-truoc-chot:* đứng sau → giữ bản máy đề nghị',
+    Boolean(oMaySau) && /Máy đề nghị xem/.test(oMaySau.canCuVi || ''),
+    JSON.stringify(oMaySau),
+  );
+
+  // (c) AI sai nhánh đứng trước rồi phần tử khác có lý do hợp lệ đứng sau → giữ bản hợp lệ
+  const optsHopLeSauAiSai = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren', source: 'engine-loop:alt' },
+    ],
+    dossier: {
+      product: { nameVi: 'chạc chữ T bằng gang sắt dẻo có ren', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [{ hs: '73072110', whyNot: 'loại vì dòng này là mặt bích bằng thép không gỉ còn hàng là chạc gang dẻo' }],
+    },
+  });
+  const oHopLeSau = optsHopLeSauAiSai.find((x) => x.hs === '73072110');
+  check(
+    '#2957 mục 2 biên (c): AI sai nhánh đứng trước rồi phần tử có lý do hợp lệ đứng sau → giữ bản hợp lệ',
+    Boolean(oHopLeSau) && /thép không gỉ còn hàng/.test(oHopLeSau.canCuVi || ''),
+    JSON.stringify(oHopLeSau),
+  );
 }
 
 // 13. #243 mục 3.3: nối tên/công dụng hàng vào coChinhSach của declarationOptions (gồm theoTenVi khi có dòng theo tên khác first)

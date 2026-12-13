@@ -250,6 +250,67 @@ const runA = async () => {
   const taggedReason = `Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren [AI_CHUA_KIEM — ${fFlange?.ghiChu || ''} Tên nguyên văn: ${fFlange?.tenNguyenVan || ''}]`;
   const fLapLai = K.kiemLyDoLoai({ hs: '73072110', reason: taggedReason });
   check('E7: gọi lại kiemLyDoLoai sau khi engine-loop đã gắn nhãn [AI_CHUA_KIEM] vẫn giữ saiNhanhCay', fLapLai?.saiNhanhCay === true, fLapLai);
+
+  // E8: 8 câu whyNot phủ định hợp lệ trên 73072110 → phải trả null (0 bắt nhầm); câu khẳng định có "thép không gỉ" vẫn xử lý đúng
+  const cauPhuDinhHopLe = [
+    'không áp dụng cho hàng gang dẻo',
+    'dòng này không dành cho hàng gang dẻo',
+    'Mã 73072110 không áp dụng cho phụ kiện gang dẻo có ren',
+    'Phân nhóm này không dành cho chạc chữ T bằng gang',
+    'không dùng dòng này cho hàng gang dẻo',
+    'Không chọn dòng này cho chạc gang dẻo có ren',
+    'Loại: không phải dành cho hàng bằng gang dẻo',
+    'Không phải dòng này cho hàng gang dẻo',
+  ];
+  const biBatNhamPhuDinh = cauPhuDinhHopLe
+    .map((txt) => ({ txt, r: K.kiemLyDoLoai({ hs: '73072110', reason: txt }) }))
+    .filter((x) => x.r !== null);
+  check(
+    'E8: 8 câu whyNot phủ định trước neo trên 73072110 đều trả null (0 bắt nhầm)',
+    biBatNhamPhuDinh.length === 0,
+    biBatNhamPhuDinh,
+  );
+  const fKhangDinhCoInox1 = K.kiemLyDoLoai({ hs: '73072110', reason: 'Dòng thép không gỉ dành cho mặt bích gang dẻo' });
+  const fKhangDinhCoInox2 = K.kiemLyDoLoai({ hs: '73072110', reason: 'Phân nhóm thép không gỉ nếu hàng là gang dẻo' });
+  const fDungNhanhInox = K.kiemLyDoLoai({ hs: '73072110', reason: 'dùng cho mặt bích bằng thép không gỉ' });
+  check(
+    'E9: cụm kỹ thuật "thép không gỉ" trước neo không bị nhầm thành phủ định',
+    fKhangDinhCoInox1?.saiNhanhCay === true && fKhangDinhCoInox2?.saiNhanhCay === true && fDungNhanhInox === null,
+    { fKhangDinhCoInox1, fKhangDinhCoInox2, fDungNhanhInox },
+  );
+
+  // E10: các mã thật đa vật liệu và "đồng xu" trong data/tax.json không bị gán nhầm nhánh đơn vật liệu
+  const caDaVatLieuVaXu = [
+    ['95043050', 'Ứng viên cùng nhóm nếu hàng bằng nhựa plastic'],
+    ['95043050', 'Ứng viên cùng nhóm nếu hàng bằng thép'],
+    ['85192010', 'Ứng viên cùng nhóm nếu hàng bằng thép'],
+    ['84812020', 'Ứng viên cùng nhóm nếu hàng bằng nhựa plastic'],
+    ['94069020', 'Ứng viên cùng nhóm nếu hàng bằng nhựa plastic'],
+    ['98413000', 'Ứng viên cùng nhóm nếu hàng bằng nhựa plastic'],
+    ['84818097', 'Ứng viên cùng nhóm nếu hàng bằng thép cacbon'],
+    ['84818097', 'Ứng viên cùng nhóm nếu hàng là gang dẻo'],
+    ['83062910', 'Ứng viên cùng nhóm nếu hàng bằng thép'],
+    ['73269030', 'Ứng viên cùng nhóm nếu hàng là gang đúc'],
+  ];
+  const biBatNhamTax = caDaVatLieuVaXu
+    .map(([hs, reason]) => ({ hs, reason, r: K.kiemLyDoLoai({ hs, reason }) }))
+    .filter((x) => x.r?.saiNhanhCay === true);
+  check(
+    'E10: mã thật "đồng xu" (95043050, 85192010) & nhánh đa vật liệu (84812020, 94069020, 98413000, 84818097, 83062910, 73269030) không bị bắt sai nhánh',
+    biBatNhamTax.length === 0,
+    biBatNhamTax,
+  );
+
+  // E11: chống ReDoS tuyến tính O(n) trên chuỗi khoảng trắng dài 40.000 ký tự
+  const t0 = performance.now();
+  const rSp1 = K.kiemLyDoLoai({ hs: '73072110', reason: `${' '.repeat(40000)}x` });
+  const rSp2 = K.kiemLyDoLoai({ hs: '73072110', reason: `nếu ${' '.repeat(40000)}a` });
+  const dtMs = performance.now() - t0;
+  check(
+    'E11: tuyến tính O(n) chống ReDoS trên 40.000 khoảng trắng (< 50 ms, trả null)',
+    rSp1 === null && rSp2 === null && dtMs < 50,
+    { dtMs: Number(dtMs.toFixed(2)), rSp1, rSp2 },
+  );
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
