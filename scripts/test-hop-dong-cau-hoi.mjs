@@ -126,6 +126,90 @@ check('factKeyTheoChu: câu gộp hai dữ kiện (đường kính + ren, NSX + 
   factKeyTheoChu('Đường kính và tiêu chuẩn ren của đầu nối là gì?') === null
   && factKeyTheoChu('Nhà sản xuất hoặc nhãn hiệu của sản phẩm là gì?') === null);
 
+// ── R2 (4 lỗi chặn + 3 ghi nhận kiểm toán độc lập): chống lọc oan & bịt kín L1 ──────────────────────────────
+check('R2 Chặn 1: mặt cắt ngang 3916 & kích thước/hình dạng đặc thù trả null ngay, không rơi xuống tv.theoNhan',
+  factKeyTheoChu('Kích thước mặt cắt ngang lớn nhất của sợi nhựa có vượt quá 1 mm (nhóm 39.16) không?') === null
+  && factKeyTheoChu('kích thước mặt cắt ngang trên 1 mm') === null
+  && factKeyTheoChu('Kích thước bên trong hình chữ nhật là bao nhiêu?') === null
+  && factKeyTheoChu('Kích thước cắt góc của tấm nhựa?') === null);
+check('R2 Chặn 4a: "hình dạng" đứng riêng (co/tê/măng sông 7307) trả null, không khớp kichThuoc',
+  factKeyTheoChu('Hình dạng đầu nối là co (khuỷu), tê (chạc 3), măng sông hay nối thẳng?') === null
+  && factKeyTheoChu('hình dạng đầu nối') === null);
+check('R2 Chặn 4b + 4c: câu gộp >= 2 nhóm dữ kiện độc lập và câu gộp tiếng Anh diameter+thread trả null',
+  factKeyTheoChu('Công suất và công dụng cụ thể của động cơ là gì?') === null
+  && factKeyTheoChu('Kích thước và chất liệu của sản phẩm?') === null
+  && factKeyTheoChu('What is the inner diameter and thread standard?') === null
+  && factKeyTheoChu('inner diameter and thread standard') === null);
+
+{
+  // R2 Chặn 2: câu DONG_8 trục định tính mở (dungCho/congDung/chatLieu) không bị lọc oan bởi attrs.congDung/chatLieu chung; chỉ lọc khi có trong attrs.facts[]
+  const outDong8Mo = {
+    results: [{ hs: '392690', duKien: true }],
+    status: 'NEED_FACTS',
+    nextAction: {
+      type: 'ASK_USER',
+      questions: [
+        { attribute: null, loai: 'DONG_8', khoa: 'dungCho', phanNhom: ['392690'], questionVi: 'Hàng dùng cho máy móc công nghiệp hay đồ gia dụng?', canCu: 'so-tay', nguon: 'nhom3926.nhom', trich: 'Dùng cho máy' },
+        { attribute: null, loai: 'DONG_8', khoa: 'chatLieu', phanNhom: ['392690'], questionVi: 'Nhựa này có kết hợp với sợi dệt hoặc kim loại không?', canCu: 'so-tay', nguon: 'nhom3926.nhom', trich: 'Chất liệu nhựa' },
+        { attribute: 'application', loai: 'TRUONG_KHAI', khoa: 'application', questionVi: 'Công dụng cụ thể của sản phẩm là gì?', canCu: 'truong-khai-nhom', nguon: 'TT39', trich: 'Công dụng cụ thể' },
+      ],
+    },
+  };
+  const rGiuDong8 = ganHopDongCauHoi(outDong8Mo, { attrs: { tenHang: 'Linh kiện nhựa', chatLieu: 'nhựa', congDung: 'dùng trong nhà máy' } });
+  check('R2 Chặn 2 (chiều giữ): attrs.congDung/chatLieu chung ⇒ GIỮ nguyên 2 câu DONG_8 (dungCho, chatLieu), vẫn lọc câu TRUONG_KHAI application',
+    rGiuDong8.nextAction.questions.length === 2
+    && rGiuDong8.nextAction.questions.every((q) => q.loai === 'DONG_8'),
+    rGiuDong8.nextAction.questions.map((q) => ({ loai: q.loai, khoa: q.khoa })));
+  const rLocBangFacts = ganHopDongCauHoi(outDong8Mo, {
+    attrs: {
+      tenHang: 'Linh kiện nhựa',
+      chatLieu: 'nhựa',
+      congDung: 'dùng trong nhà máy',
+      facts: [{ key: 'dungCho', valueVi: 'dùng cho máy dệt công nghiệp' }],
+    },
+  });
+  check('R2 Chặn 2 (chiều lọc đích danh): trả lời dungCho trong attrs.facts[] ⇒ lọc đúng câu DONG_8 dungCho, vẫn giữ câu DONG_8 chatLieu',
+    rLocBangFacts.nextAction.questions.length === 1
+    && rLocBangFacts.nextAction.questions[0].khoa === 'chatLieu',
+    rLocBangFacts.nextAction.questions.map((q) => q.khoa));
+
+  // R2 Chặn 4a/4b/4c + Ghi nhận phép hội vs phép tuyển + alias missingFacts
+  const outR2Llm = {
+    results: [{ hs: '730799', duKien: true }],
+    status: 'NEED_FACTS',
+    missingFacts: [
+      { key: 'pipeDiameter', questionVi: 'Đường kính ống danh nghĩa?' },
+      { key: 'phuongPhapCheTao', questionVi: 'Đúc hay không đúc?' },
+    ],
+    nextAction: {
+      type: 'ASK_USER',
+      questions: [
+        { attribute: null, loai: 'DONG_8', khoa: 'duongKinhTrong', phanNhom: ['730799'], questionVi: 'Đường kính trong bao nhiêu mm?', canCu: 'so-tay', nguon: 'nhom7307.nhom', trich: 'Đường kính trong' },
+        { attribute: null, fact: 'hình dạng đầu nối', questionVi: 'Hình dạng đầu nối là co (khuỷu), tê (chạc 3), măng sông hay nối thẳng?' },
+        { attribute: null, fact: 'công suất và công dụng', questionVi: 'Công suất và công dụng cụ thể của động cơ là gì?' },
+        { attribute: null, fact: 'inner diameter and thread standard', questionVi: 'What is the inner diameter and thread standard?' },
+        { attribute: null, fact: 'nhà sản xuất và nhãn hiệu', questionVi: 'Nhà sản xuất và nhãn hiệu của sản phẩm là gì?' },
+      ],
+    },
+  };
+  const rR2Thieu = ganHopDongCauHoi(outR2Llm, {
+    attrs: { tenHang: 'Đầu nối thép', duongKinhTrong: '13mm', kichThuoc: '50x30mm', congDung: 'nối ống', nhanHieu: 'AISAJAN' },
+  });
+  check('R2 Chặn 4 & phép hội: lọc duongKinhTrong (+ alias pipeDiameter trong missingFacts), giữ đủ 4 câu hình dạng / công suất+công dụng / EN diameter+thread / NSX VÀ nhãn hiệu khi thiếu 1 vế',
+    rR2Thieu.nextAction.questions.length === 4
+    && rR2Thieu.missingFacts.length === 1
+    && rR2Thieu.missingFacts[0].key === 'phuongPhapCheTao',
+    { qs: rR2Thieu.nextAction.questions.map((q) => q.questionVi), mf: rR2Thieu.missingFacts });
+  const rR2Du = ganHopDongCauHoi(outR2Llm, {
+    attrs: { tenHang: 'Đầu nối thép', duongKinhTrong: '13mm', ren: '1/4 inch', nhanHieu: 'AISAJAN', nhaSanXuat: 'ACME' },
+  });
+  check('R2 chiều đủ dữ kiện: khi có đủ ren + NSX + nhãn hiệu ⇒ lọc cả EN diameter+thread và câu hội "nhà sản xuất và nhãn hiệu", giữ 2 câu hình dạng + công suất&công dụng',
+    rR2Du.nextAction.questions.length === 2
+    && rR2Du.nextAction.questions.some((q) => /Hình dạng đầu nối/.test(q.questionVi))
+    && rR2Du.nextAction.questions.some((q) => /Công suất và công dụng/.test(q.questionVi)),
+    rR2Du.nextAction.questions.map((q) => q.questionVi));
+}
+
 // ── Ca #2957 Mục 1: lọc 3 câu lặp (duongKinhTrong, dungCho, câu gộp đường kính + ren), giữ câu đúc/không đúc ──
 const out2957 = {
   results: [{ hs: '730719', duKien: true }],
@@ -454,6 +538,28 @@ check('thongSoKhach: bỏ tenHangZh khỏi chuỗi thông số và hiển thị 
     check('L1 api/classify OFF: khoaCache khớp sha256 100 phần trăm với origin/main khi có attributes tiếng Việt và tenHangZh',
       khoaGhiNhan.length === 1 && khoaGhiNhan[0] === khoaMainKyVong,
       { thucTe: khoaGhiNhan[0], kyVong: khoaMainKyVong });
+
+    // R2 Chặn 3: khi HS_THONG_SO_VAO_HO_SO=off NHƯNG HS_HO_SO=on, khoaCache vẫn khớp 100 phần trăm origin/main (không rò attrsHoSo)
+    process.env.HS_HO_SO = 'on';
+    khoaGhiNhan.length = 0;
+    cc.ganDbChoTest({
+      async query(sql, params) {
+        if (/SELECT phan_hoi FROM classify_cache/.test(String(sql)) && params?.[0]) khoaGhiNhan.push(params[0]);
+        return { rows: [] };
+      },
+    });
+    await goiClassify(payload2956, 'khoa-cong-2956');
+    cc.ganDbChoTest(null);
+    delete process.env.HS_HO_SO;
+    check('R2 Chặn 3 (HS_THONG_SO_VAO_HO_SO=off & HS_HO_SO=on): khoaCache vẫn khớp sha256 100 phần trăm origin/main',
+      khoaGhiNhan.length === 1 && khoaGhiNhan[0] === khoaMainKyVong,
+      { thucTe: khoaGhiNhan[0], kyVong: khoaMainKyVong });
+
+    // R2 Ghi nhận nhỏ: tenHangZhGui đọc được cả attributes.nameZh / thongSo.nameZh khi cờ OFF
+    const rAttrNameZh = await goiClassify({ tenHang: 'Mút trang điểm', attributes: { nameZh: '美妆蛋' } });
+    check('R2 ghi nhận nhỏ: khi cờ OFF, attributes.nameZh cũng được trả trên phản hồi attrs.nameZh',
+      rAttrNameZh._s === 200 && rAttrNameZh._j?.attrs?.nameZh === '美妆蛋',
+      rAttrNameZh._j?.attrs);
     check('L1 api/classify OFF: prompt LLM KHÔNG đổi (không nhận 美妆蛋 hay thông số từ body.thongSo), phản hồi attrs.nameZh đã có 美妆蛋 và không có thongSoKhach',
       rOff._s === 200
       && promptsOff.length > 0

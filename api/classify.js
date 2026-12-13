@@ -255,13 +255,13 @@ async function handler(req, res) {
     // L1-5d (#648): cờ HS_HO_SO=on + mã top thuộc lát 1 ⇒ thêm `hoSo`, khối `ecus` sinh bằng vietMoTa; off/shadow ⇒ kết quả y cũ.
     // Trường mới của bên gọi (loaiToKhai, manufacturer…) chỉ đi vào động cơ hồ sơ, không vào `attrs` của phản hồi.
     const attrsHoSoGoc = { ...attrs, loaiToKhai: body?.loaiToKhai, manufacturer: body?.manufacturer, dimensions: body?.dimensions, condition: body?.condition, packaging: body?.packaging, brand: body?.brand, model: body?.model, duKien: body?.duKien };
-    const attrsHoSo = {
+    const attrsHoSo = batThongSoKhach ? {
       ...attrsHoSoGoc,
       manufacturer: body?.manufacturer || attrs.nhaSanXuat || attrs.manufacturer,
       dimensions: body?.dimensions || attrs.kichThuoc || attrs.dimensions,
       brand: body?.brand || attrs.nhanHieu || attrs.thuongHieu || attrs.brand,
       model: body?.model || attrs.model,
-    };
+    } : attrsHoSoGoc;
     // #725-45: kenhGoi = tên khoá dịch vụ (null = công khai/HS_API_TOKEN) — chỉ ERP (có nút "Áp mã") nhận câu "bấm Áp mã lại".
     const kenhGoi = serviceCaller(req);
     // S9 (ADR-0021) — cờ HS_GHEP_CHUOI mặc định TẮT. Bật: lượt của kênh chữ tự do qua Cổng được bộ ghép chuỗi xét TRƯỚC động cơ
@@ -271,11 +271,13 @@ async function handler(req, res) {
     if (gc && gc.hoiNgay) return res.status(200).json({ ...gc.than, attrs, usage: [], ms: Date.now() - started });
     const kemGhepChuoi = (than) => (gc && gc.khoi ? { ...than, ghepChuoi: gc.khoi } : than);
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.
-    if (gc && gc.tenHangChoDongCo) { attrs.tenHang = gc.tenHangChoDongCo; attrsHoSo.tenHang = gc.tenHangChoDongCo; attrsHoSoGoc.tenHang = gc.tenHangChoDongCo; }
-    // Bản sao attrs cho phản hồi HTTP (sau classify & khoaCache): điền nameZh từ tenHangZh nếu đang null (#2956 mục 2).
+    if (gc && gc.tenHangChoDongCo) { attrs.tenHang = gc.tenHangChoDongCo; attrsHoSo.tenHang = gc.tenHangChoDongCo; }
+    // Bản sao attrs cho phản hồi HTTP (sau classify & khoaCache): điền nameZh từ tenHangZh/nameZh trong body nếu đang null (#2956 mục 2).
     const tenHangZhGui = chuKhongRong(body?.tenHangZh)
       || chuKhongRong(laObjThuan(body?.attributes) ? body.attributes.tenHangZh : null)
-      || chuKhongRong(laObjThuan(body?.thongSo) ? body.thongSo.tenHangZh : null);
+      || chuKhongRong(laObjThuan(body?.attributes) ? body.attributes.nameZh : null)
+      || chuKhongRong(laObjThuan(body?.thongSo) ? body.thongSo.tenHangZh : null)
+      || chuKhongRong(laObjThuan(body?.thongSo) ? body.thongSo.nameZh : null);
     const attrsTraVe = (!attrs.nameZh && tenHangZhGui) ? { ...attrs, nameZh: tenHangZhGui } : attrs;
     // Định danh bên gọi đã có sẵn (Cổng OZ gọi /api/identify trước): dùng lại ở bước nghiên cứu của hồ sơ thay vì định danh
     // lại từ đầu. CHỈ nhận từ khoá dịch vụ — trường này chứa URL để máy mở lại, không nhận từ lượt công khai/HS_API_TOKEN.
@@ -341,11 +343,9 @@ async function handler(req, res) {
       }
       // dinhDanh chỉ đổi được phản hồi khi hồ sơ ở chế độ 'on' cho lượt này (khối hoSo/ecus). off/shadow: phản hồi y hệt
       // dù có hay không ⇒ dùng chung dòng cache (không làm rớt tỉ lệ trúng); 'on': vào khoá ⇒ hai kết quả không đè nhau.
-      const hoSoBat = cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on';
-      const dinhDanhVaoKhoa = dinhDanh && hoSoBat ? dinhDanh : undefined;
-      const attrsHoSoChoKhoa = (batThongSoKhach || hoSoBat) ? attrsHoSo : attrsHoSoGoc;
+      const dinhDanhVaoKhoa = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
       const khoa = dungCache
-        ? khoaCache(attrs, { ...attrsHoSoChoKhoa, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req) })
+        ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req) })
         : null;
       if (dungCache && !boQuaDoc) {
         const tram = await docCache(khoa, pb);
