@@ -95,5 +95,24 @@ try {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
+check(
+  'hồi quy #2962 M1 (?ten=thuế GTGT trên sổ thật): Luật gốc 48/2024/QH15 (HET_HIEU_LUC_MOT_PHAN) đứng đầu, đủ Luật/NĐ/TT GTGT và loại Luật cũ 13/2008/QH12 khỏi top 10',
+  b2Codes[0] === '48/2024/QH15'
+    && ['48/2024/QH15', '181/2025/NĐ-CP', '174/2025/NĐ-CP', '69/2025/TT-BTC'].every(c => b2Codes.includes(c))
+    && !b2Codes.includes('13/2008/QH12'),
+  JSON.stringify(b2Codes),
+);
+
+await handler({ method: 'GET', url: '/api/dataset?resource=legal_status&ten=thuế xuất khẩu nhập khẩu', query: { resource: 'legal_status', ten: 'thuế xuất khẩu nhập khẩu' }, headers: {} }, res);
+const bXnk = JSON.parse(res.__b || '{}');
+const xnkCodes = (bXnk.items || []).map(x => x.soHieu);
+check(
+  'đối chứng đa sắc thuế: ?ten=thuế xuất khẩu nhập khẩu giữ Luật gốc 107/2016/QH13 đứng đầu trước văn bản đa luật 90/2025/QH15 và không lẫn HET_HIEU_LUC',
+  xnkCodes[0] === '107/2016/QH13'
+    && (bXnk.items || []).every(x => x.tinhTrang !== 'HET_HIEU_LUC')
+    && (!xnkCodes.includes('90/2025/QH15') || xnkCodes.indexOf('107/2016/QH13') < xnkCodes.indexOf('90/2025/QH15')),
+  JSON.stringify(xnkCodes),
+);
+
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);
