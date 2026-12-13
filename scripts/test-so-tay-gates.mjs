@@ -1715,5 +1715,122 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     JSON.stringify({ distinctCamBien, htCamBien: htCamBien.dapAnDieuKien, nhanh: htCamBien.nhanh }));
 }
 
+// ── #2700 H-1: đánh dấu HOAC không tất định, ưu tiên traNguon đúng dòng gây thiếu & chống rò dòng TRAI ──
+{
+  const pt0560 = 'Dây thun TPU – T4024 (12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử)';
+  const cd0560 = chotDong8({ hs: '39269099', productText: pt0560 });
+  check('[#2700 H-1 OZ-2026-0560] chotDong8(39269099) giữ ketQua THIEU_SO_LIEU, traNguon[0] đúng tax.39269020 và mọi missingFacts đều mang khongTatDinh:true',
+    cd0560.ketQua === 'THIEU_SO_LIEU'
+    && cd0560.traNguon?.[0]?.nguon === 'tax.39269020'
+    && Array.isArray(cd0560.missingFacts) && cd0560.missingFacts.length > 0
+    && cd0560.missingFacts.every((m) => m.khongTatDinh === true),
+    JSON.stringify(cd0560));
+
+  const cdQuat = chotDong8({ hs: '39269099', productText: 'Thanh nhựa dùng cho quạt điện' });
+  check('[#2700 H-1 39269020 dương tính] mô tả khớp công dụng quạt → THIEU_SO_LIEU hỏi laBoPhan tất định (!khongTatDinh) và traNguon[0] trỏ đúng tax.39269020',
+    cdQuat.ketQua === 'THIEU_SO_LIEU'
+    && JSON.stringify((cdQuat.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['laBoPhan'])
+    && !cdQuat.missingFacts[0].khongTatDinh
+    && cdQuat.traNguon?.[0]?.nguon === 'tax.39269020',
+    JSON.stringify(cdQuat));
+
+  const cd7018Rong = chotDong8({ hs: '70189010', productText: '' });
+  const cd7018Khac = chotDong8({ hs: '70189010', productText: 'Hạt nhựa trang trí' });
+  check('[#2700 H-1 70189010] không có mô tả vẫn giữ THIEU_SO_LIEU có duongKinh; mô tả khác tên loại trả KHONG_THE_CHOT',
+    cd7018Rong.ketQua === 'THIEU_SO_LIEU'
+    && (cd7018Rong.missingFacts || []).some((m) => m.fact === 'duongKinh')
+    && cd7018Khac.ketQua === 'KHONG_THE_CHOT'
+    && cd7018Khac.lyDo === 'ranh-gioi-so-chu-khong-tat-dinh',
+    JSON.stringify({ cd7018Rong, cd7018Khac }));
+
+  // Hồi quy CI mốc vật liệu 854620 (t3-010 / pbvl-010 / 8546-015): chotDong8 giữ THIEU_SO_LIEU y hệt main, gắn khongTatDinh:true.
+  const ca8546 = [
+    ['t3-010', 'Máy đúc composite dùng để làm cách điện cho máy biến điện'],
+    ['pbvl-010', 'Bộ cách điện cho công tắc mạch 24kV dùng trong trạm biến áp'],
+    ['8546-015', 'Sứ đứng cách điện dùng trong trạm biến áp'],
+  ].map(([id, moTa]) => ({ id, kq: chotDong8({ hs: '854620', productText: moTa }) }));
+  check('[#2700 H-1 hồi quy 854620] t3-010 / pbvl-010 / 8546-015 giữ ketQua THIEU_SO_LIEU, traNguon[0] tax.85462010 và missingFacts có khongTatDinh:true',
+    ca8546.every(({ kq }) => kq.ketQua === 'THIEU_SO_LIEU'
+      && kq.traNguon?.[0]?.nguon === 'tax.85462010'
+      && Array.isArray(kq.missingFacts) && kq.missingFacts.length > 0
+      && kq.missingFacts.every((m) => m.khongTatDinh === true)),
+    JSON.stringify(ca8546));
+
+  // Fixture cô lập trong TEST_DATA_DIR trên phân nhóm 100590:
+  // dòng 1 chỉ có khongTatDinh (tenLoai: Phao); dòng 2 có HOAC gồm phương án không khớp tên loại, phương án TRAI và phương án tất định khả thi.
+  const { dataPath } = require('../lib/data-paths.js');
+  const st1005 = JSON.parse(fs.readFileSync(path.join('data', 'so-tay', '1005.json'), 'utf8'));
+  st1005.dong8 = (st1005.dong8 || []).filter((d) => !String(d.hs || '').startsWith('100590')).concat([
+    {
+      hs: '10059010',
+      dieuKien: 'tên loại hàng: Phao',
+      nguon: 'tax.10059010',
+      trich: '10059010 - - Dòng chỉ có điều kiện tên loại không tất định',
+      loaiKhac: false,
+      dieuKienSo: [{ fact: 'tenLoai', op: 'TEN_LOAI', value: 'Phao' }],
+    },
+    {
+      hs: '10059091',
+      dieuKien: 'HOAC kiểm thử lọc phương án TRAI và ưu tiên lá tất định',
+      nguon: 'tax.10059091',
+      trich: '10059091 - - Dòng có HOAC với phương án nhựa và đường kính không quá 10 mm',
+      loaiKhac: false,
+      dieuKienSo: [{
+        op: 'HOAC',
+        phuongAn: [
+          [{ fact: 'tenLoai', op: 'TEN_LOAI', value: 'Quạt' }, { fact: 'laBoPhan', op: 'CO' }],
+          [{ fact: 'chatLieu', op: 'LA', value: 'gỗ' }, { fact: 'chieuRong', op: '<=', value: 50, donVi: 'mm' }],
+          [{ fact: 'chatLieu', op: 'LA', value: 'plastic' }, { fact: 'duongKinh', op: '<=', value: 10, donVi: 'mm' }],
+        ],
+      }],
+    },
+    {
+      hs: '10059099',
+      dieuKien: 'Loại khác',
+      nguon: 'tax.10059099',
+      trich: '10059099 - - Loại khác',
+      loaiKhac: true,
+      dieuKienSo: [],
+    },
+  ]);
+  fs.mkdirSync(dataPath('so-tay'), { recursive: true });
+  fs.writeFileSync(dataPath('so-tay/1005.json'), JSON.stringify(st1005));
+
+  const cdHoac = chotDong8({ hs: '10059099', productText: 'Sản phẩm bằng nhựa TPU' });
+  const tatDinhHoac = (cdHoac.missingFacts || []).filter((m) => !m.khongTatDinh);
+  check('[#2700 H-1 HOAC dương tính] ưu tiên duongKinh tất định (!khongTatDinh) lên đầu, bỏ chieuRong (TRAI) và chatLieu (THOA), traNguon[0] trỏ đúng tax.10059091',
+    cdHoac.ketQua === 'THIEU_SO_LIEU'
+    && JSON.stringify(tatDinhHoac.map((m) => m.fact)) === JSON.stringify(['duongKinh'])
+    && cdHoac.missingFacts?.[0]?.fact === 'duongKinh'
+    && !(cdHoac.missingFacts || []).some((m) => m.fact === 'chieuRong' || m.fact === 'chatLieu')
+    && cdHoac.traNguon?.[0]?.nguon === 'tax.10059091',
+    JSON.stringify(cdHoac));
+
+  // Hồi quy Vòng 2: dòng đã bị loại cứng (TRAI) không được lọt vào dongCoMissing / traNguon.
+  const cd8481Dong = chotDong8({ hs: '84811019', productText: 'Van giảm áp bằng đồng' });
+  const nguonDong = (cd8481Dong.traNguon || []).map((x) => x.nguon);
+  check('[#2700 H-1 Vòng 2 traNguon đồng] 84811019 + "Van giảm áp bằng đồng" → traNguon[0] là tax.84811021, không rò tax.84811011 (TRAI)',
+    cd8481Dong.ketQua === 'THIEU_SO_LIEU'
+    && nguonDong[0] === 'tax.84811021'
+    && !nguonDong.includes('tax.84811011'),
+    JSON.stringify(cd8481Dong));
+
+  const cd8481Nhua = chotDong8({ hs: '84811019', productText: 'Van giảm áp bằng nhựa' });
+  const nguonNhua = (cd8481Nhua.traNguon || []).map((x) => x.nguon);
+  check('[#2700 H-1 Vòng 2 traNguon nhựa] 84811019 + "Van giảm áp bằng nhựa" → traNguon[0] là tax.84811091, không rò tax.84811011 (TRAI)',
+    cd8481Nhua.ketQua === 'THIEU_SO_LIEU'
+    && nguonNhua[0] === 'tax.84811091'
+    && !nguonNhua.includes('tax.84811011'),
+    JSON.stringify(cd8481Nhua));
+
+  const cd6406Nhua = chotDong8({ hs: '640690', productText: 'Sản phẩm bằng nhựa' });
+  const nguon6406 = (cd6406Nhua.traNguon || []).map((x) => x.nguon);
+  check('[#2700 H-1 Vòng 2 traNguon 640690] 640690 + "Sản phẩm bằng nhựa" → không rò dòng cao su sen.64069042 (TRAI) vào traNguon',
+    cd6406Nhua.ketQua === 'THIEU_SO_LIEU'
+    && nguon6406.length > 0
+    && !nguon6406.includes('sen.64069042'),
+    JSON.stringify(cd6406Nhua));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

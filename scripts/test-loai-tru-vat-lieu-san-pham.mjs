@@ -388,12 +388,14 @@ for (const b of CA_BIEN_NGUON) {
     const kq9030 = H.apDung(out9030, { rawAttrs: { tenHang: moTa } });
     const qs9030 = kq9030.nextAction?.questions || [];
     const pb9030 = qs9030.filter((q) => q.loai === 'PHAN_BIET_NHOM');
-    check('OZV-2067 (thuận · dừng 903033): sinh 2 câu PHAN_BIET_NHOM (90.30↔85.36 từ ch90.chuong và 90.30↔90.32 từ nhom9032.nhom) + câu DONG_8 có đủ canCu/nguon/trich',
+    // #2700 H-1: sau khi chặn câu HOAC không tất định lạc sản phẩm của 90303320, phân nhóm phẳng 5 dòng 9030.33 đi đúng đường CHON_DONG_8 (hoi-theo-so-tay.js).
+    check('OZV-2067 (thuận · dừng 903033): sinh 2 câu PHAN_BIET_NHOM (90.30↔85.36 từ ch90.chuong và 90.30↔90.32 từ nhom9032.nhom) + câu CHON_DONG_8 (bieu-thue) có đủ canCu/nguon/trich (không rò DONG_8 lạc sản phẩm từ 90303320)',
       kq9030.nextAction?.canCuCauHoi === 'so-tay'
       && pb9030.length === 2
       && pb9030.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch90.chuong' && /85\.36/.test(q.questionVi))
       && pb9030.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom9032.nhom' && /90\.32/.test(q.questionVi))
-      && qs9030.some((q) => q.loai === 'DONG_8' && q.canCu === 'ranh-gioi-pn6'),
+      && qs9030.some((q) => q.loai === 'CHON_DONG_8' && q.canCu === 'bieu-thue' && q.khoa === 'chon_dong_903033' && /tax\.90303310/.test(q.nguon || '') && Boolean(q.trich))
+      && !qs9030.some((q) => q.loai === 'DONG_8'),
       JSON.stringify(qs9030));
 
     const out8536 = {
