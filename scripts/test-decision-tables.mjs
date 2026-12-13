@@ -766,6 +766,198 @@ console.log('\n== #2958 Phần 2 Ca 6: bảng 8538 (11/11 lá bằng câu chữ,
   );
 }
 
+console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu chữ, sạch S8, 0 tự đảo chiều, ưu tiên điện áp cao, ranh giới 8538/8536/8504) ==');
+{
+  const t8537 = dt.loadTable('8537');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8537 = dt.tableCoverage('8537', taxData);
+
+  check(
+    '#2958 8537 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8537) && t8537.verified === false && t8537.verifiedBy === null && t8537.verifiedAt === null && t8537.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8537 phủ đủ 15/15 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8537.leaves.length === 15 && cov8537.covered.length === 15 && cov8537.missingHs.length === 0 && cov8537.badHs.length === 0,
+    `${cov8537.covered.length}/${cov8537.leaves.length} miss=${cov8537.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8537 mọi luật đều có when tường minh khác rỗng',
+    t8537.rules.length >= 15 && t8537.rules.every((r) => r.when && Object.keys(r.when).length > 0),
+    `rules=${t8537.rules.length}`
+  );
+
+  // S8 + S5 + sạch 0 mã HS trong labelVi, questionVi, optionsVi và detect
+  const reMaHsCam8537 = /\b8[45]\d{2}\b|\b853[5-8]\.\d{2}|\b84\.(?:15|18|50|71|86)\b|\b85\.(?:04|08|09|16|17|25|26|3[5-8]|43)\b|\b90\.32\b|\b91\.07\b|\.\d{2}\b/;
+  const loiSachS8 = [];
+  for (const inp of t8537.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if (!/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8537.test(inp.labelVi) || reMaHsCam8537.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8537.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8537.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO') loiSachS8.push(`${inp.attribute}:nhapSo`);
+    if (inp.attribute === 'panelVoltage' && (s5.vaiTroNguoiTraLoi !== 'NHA_CUNG_CAP' || s5.hinhThucThuThap !== 'CHUP_TEM_NHAN')) {
+      loiSachS8.push(`panelVoltage:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  check('#2958 8537 mọi câu hỏi sạch 0 mã HS, DU_KIEN, không hai vế, đủ optionsVi và hợp S5', loiSachS8.length === 0, loiSachS8.slice(0, 6).join('; '));
+
+  // Bất biến TOTAL_SELF_INVERSIONS === 0 + 0 crossPhrase + 0 crossBoundary
+  const selfInv8537 = [];
+  const crossPhrase8537 = [];
+  const crossBoundary8537 = [];
+  for (const inp of t8537.inputs) {
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        const ext = dt.extractFacts(t8537, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8537.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (inp.attribute !== 'assemblyScope' && ext.assemblyScope === 'partOrBoundary') {
+          crossBoundary8537.push(`${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) crossPhrase8537.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+          }
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8537 bất biến TOTAL_SELF_INVERSIONS === 0 (extractFacts + crossPhrase + crossBoundary)',
+    selfInv8537.length === 0 && crossPhrase8537.length === 0 && crossBoundary8537.length === 0,
+    [...selfInv8537, ...crossPhrase8537, ...crossBoundary8537].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 15/15 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8537 = [
+    ['85371011', 'Bảng điều khiển thích hợp sử dụng cho hệ thống điều khiển phân tán điện áp 220V'],
+    ['85371012', 'Bảng điều khiển số CNC có trang bị bộ xử lý lập trình điện áp 220VAC'],
+    ['85371013', 'Bảng mạch điều khiển của máy giặt điện áp 220V'],
+    ['85371019', 'Bảng chuyển mạch hạ thế 380V'],
+    ['85371020', 'Bảng phân phối điện chỉ dùng cho máy xử lý dữ liệu tự động và thiết bị viễn thông 220V'],
+    ['85371030', 'Bộ điều khiển logic lập trình PLC cho máy tự động dịch chuyển, xử lý và kẹp giữ khuôn cho thiết bị bán dẫn điện áp 24VDC'],
+    ['85371040', 'Bộ điều khiển động cơ điện áp đầu ra 48VDC cường độ dòng điện 400A'],
+    ['85371091', 'Tủ điện lắp ráp sử dụng trong thiết bị sóng vô tuyến điện áp 220V'],
+    ['85371092', 'Tủ lắp ráp phù hợp sử dụng cho hệ thống điều khiển phân tán điện áp 24VDC'],
+    ['85371099', 'Tủ phân phối điện công nghiệp hạ thế 380V'],
+    ['85372011', 'Bảng chuyển mạch cao áp 110 kV gắn thiết bị ngắt nối bảo vệ mạch có nguồn phụ 24VDC'],
+    ['85372019', 'Bảng chuyển mạch trung thế 22 kV có mạch điều khiển 24VDC'],
+    ['85372021', 'Bảng điều khiển cao áp 110 kV gắn thiết bị bảo vệ mạch có nguồn phụ 24VDC'],
+    ['85372029', 'Bảng điều khiển trung thế 35 kV cho trạm biến áp có cuộn cắt 24VDC'],
+    ['85372090', 'Tủ phân phối điện trung thế 22kV có cuộn cắt / mạch điều khiển 24VDC'],
+  ];
+  const hit8537 = new Set();
+  for (const [exp, q] of leafCases8537) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8537.add(exp);
+    check(`#2958 8537 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8537 đạt đủ 15/15 lá bằng câu chữ thuần', hit8537.size === 15, `${hit8537.size}/15`);
+
+  // Ưu tiên điện áp cao trước điện áp phụ trợ (kV / KV / 1,5 kV + 24VDC / 110VDC / 220VAC)
+  for (const [q, exp, tag] of [
+    ['Tủ phân phối điện trung thế 22kV có cuộn cắt / mạch điều khiển 24VDC', '85372090', '22kV + 24VDC → 85372090'],
+    ['Tủ phân phối điện trung thế 22KV có cuộn cắt và nguồn điều khiển 24 VDC', '85372090', '22KV + 24 VDC → 85372090'],
+    ['Tủ phân phối điện 1,5 kV có cuộn cắt 24VDC', '85372090', '1,5 kV + 24VDC → 85372090'],
+    ['Bảng chuyển mạch cao áp 110KV gắn máy cắt 110kV có mạch phụ 22 kV và nguồn 24VDC', '85372011', '110KV + 22kV + 24VDC → 85372011'],
+    ['Bảng chuyển mạch trung thế 35KV có cuộn cắt 110VDC', '85372019', '35KV + 110VDC → 85372019'],
+    ['Bảng điều khiển cao áp 66KV gắn thiết bị bảo vệ mạch có nguồn phụ 48VDC', '85372021', '66KV + 48VDC → 85372021'],
+    ['Bảng điều khiển trung thế 22KV có nguồn điều khiển 220VAC', '85372029', '22KV + 220VAC → 85372029'],
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 ưu tiên điện áp cao (${tag})`, r.status === 'RESOLVED' && r.hs === exp && r.factsUsed?.panelVoltage === 'gt1000v', `${r.status} ${r.hs || ''} v=${r.factsUsed?.panelVoltage}`);
+  }
+
+  // Mốc biên 1.000 V: tường minh bằng chữ thì chốt, mốc trần / ký hiệu mất sau tidy thì hỏi
+  for (const [q, exp, tag] of [
+    ['Tủ phân phối điện công nghiệp điện áp không quá 1.000 V', '85371099', 'không quá 1.000 V'],
+    ['Tủ phân phối điện công nghiệp điện áp không vượt quá 1,000 V', '85371099', 'không vượt quá 1,000 V'],
+    ['Tủ phân phối điện công nghiệp voltage not exceeding 1,000 V', '85371099', 'not exceeding 1,000 V'],
+    ['Tủ phân phối điện điện áp trên 1.000 V', '85372090', 'trên 1.000 V'],
+    ['Tủ phân phối điện điện áp trên 1,000 V', '85372090', 'trên 1,000 V'],
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 ranh giới 1.000 V tường minh (${tag}) → ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  for (const q of [
+    'Tủ phân phối điện công nghiệp 1000V',
+    'Tủ phân phối điện công nghiệp 1.000V',
+    'Tủ phân phối điện công nghiệp 1,000V',
+    'Tủ phân phối điện công nghiệp > 1000V',
+    'Tủ phân phối điện công nghiệp <= 1000V',
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 mốc biên trần "${q}" → INSUFFICIENT hỏi panelVoltage`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'panelVoltage'), `${r.status} ${r.hs || ''}`);
+  }
+
+  // Chống đảo cực phủ định trên toàn bộ tiền tố phủ định phổ biến
+  for (const [q, exp, tag] of [
+    ['Tủ điện công nghiệp 380V không dùng cho sóng vô tuyến và quạt điện', '85371099', 'không dùng cho sóng vô tuyến/quạt'],
+    ['Tủ điện công nghiệp 380V không dùng cho thiết bị bán dẫn', '85371099', 'không dùng cho thiết bị bán dẫn'],
+    ['Bảng điều khiển công nghiệp 380V không dùng cho hệ thống điều khiển phân tán và không có bộ xử lý lập trình', '85371019', 'không DCS & không bộ xử lý lập trình'],
+    ['Tủ điều khiển PLC 24VDC không dùng cho thiết bị bán dẫn', '85371012', 'PLC công nghiệp phủ định bán dẫn'],
+    ['Tủ điều khiển rơ le bán dẫn không có bộ xử lý lập trình 380V', '85371019', 'rơ le bán dẫn không cướp 85371030'],
+    ['Bảng chuyển mạch cao áp 110 kV không gắn thiết bị ngắt nối bảo vệ mạch', '85372019', '110kV không gắn thiết bị ngắt'],
+    ['Bảng chuyển mạch trung thế 22 kV không gắn thiết bị 66 kV', '85372019', '22kV phủ định 66kV'],
+    ['Bảng điều khiển cơ điện phi lập trình 220V', '85371019', 'phi lập trình'],
+    ['Electromechanical control panel 220V without processor', '85371019', 'without processor'],
+    ['Bộ điều khiển động cơ điện áp đầu ra 24VDC dòng dưới 300A', '85371099', 'dòng dưới 300A ngoài 85371040'],
+    ['Bộ điều khiển động cơ điện áp đầu ra 48VDC dòng trên 500A', '85371099', 'dòng trên 500A ngoài 85371040'],
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 chống đảo cực phủ định (${tag}) → ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Ca 2/4/5/7 #2958: 4 model catalogue trần bắt buộc INSUFFICIENT, không đoán mò
+  for (const bare of ['Controller SK-15.6A', 'Servo amplifier MR-J4-70B-RJ', 'Positioning module QD75D4', 'Servo amplifier MR-J4W3-444B']) {
+    const r = dt.resolveHeading('8537', { text: bare, parsed: parseCommodityQuery(bare) });
+    check(
+      `#2958 8537 model trần "${bare}" → INSUFFICIENT hỏi panelVoltage + lvPanelClass`,
+      r.status === 'INSUFFICIENT'
+        && r.missingFacts.some((m) => m.attribute === 'panelVoltage')
+        && r.missingFacts.some((m) => m.attribute === 'lvPanelClass'),
+      `${r.status} ${r.hs || ''} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Ranh giới sạch 8538 (vỏ rỗng/bộ phận), 8536 (khí cụ đơn lẻ), 8504 (nguồn/biến tần), 8543/8517/9032: 0 chốt sai sang 8537
+  for (const [q, tag] of [
+    ['Vỏ tủ điện rỗng 380V', '8538 vỏ tủ rỗng đơn'],
+    ['Vỏ tủ điều khiển PLC 24VDC chưa lắp thiết bị', '8538 vỏ tủ PLC rỗng'],
+    ['Thanh cái đồng là bộ phận của bảng phân phối cho máy chủ 220V', '8538 bộ phận bảng phân phối'],
+    ['Giá đỡ của mạch in đã được dập định hình của bảng mạch điều khiển máy giặt điện áp 220V', '8538 3831/TB-TCHQ'],
+    ['Mô-đun bàn phím cảm ứng điện dung không kèm màn hình hiển thị dùng cho tủ điều khiển điện áp 24V', '8538 4814/TB-TCHQ'],
+    ['Vỏ tủ phân phối trung thế 22kV rỗng chưa lắp thiết bị', '8538 vỏ tủ trung thế rỗng'],
+    ['Aptomat MCCB 3 pha 400V 100A', '8536 khí cụ đơn lẻ'],
+    ['Aptomat MCCB 3 pha 400V dùng cho tủ phân phối điện công nghiệp', '8536 khí cụ lắp cho tủ'],
+    ['Bộ nguồn chuyển mạch SMPS 24VDC 10A', '8504 SMPS đơn'],
+    ['Bộ nguồn chuyển mạch SMPS 24VDC dùng cho tủ điều khiển PLC', '8504 SMPS cho tủ PLC'],
+    ['Biến tần VFD 380V 5.5kW', '8504 biến tần VFD'],
+    ['Servo amplifier MR-J4W3-444B biến tần AC-DC-AC 200VAC', '8504 servo biến tần AC-DC-AC'],
+    ['Thiết bị điều khiển từ xa hồng ngoại không dây cho máy điều hòa 220V', '8543 loại trừ Chú giải 10'],
+    ['Tổng đài điện thoại văn phòng 220VAC', '8517 loại trừ tổng đài'],
+    ['Bộ điều khiển tự động vòng kín dùng cảm biến nhiệt độ 220VAC', '9032 loại trừ điều khiển tự động'],
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 ranh giới sạch (${tag}) không chốt sai vào 8537`, r.status !== 'RESOLVED', `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
