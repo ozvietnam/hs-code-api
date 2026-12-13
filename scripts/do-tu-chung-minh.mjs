@@ -13,8 +13,8 @@
 // Ở đây bộ đi bậc vẫn bật kênh tiền lệ của phễu: nhóm đúng vì thế luôn có trong rổ, tức phép thử "có loại nhầm nhóm đúng
 // không" gắt hơn chứ không dễ hơn. Muốn đo phễu có tìm ra nhóm đúng hay không thì dùng scripts/do-cac-truong-hop.mjs.
 //
-// Dùng:  node scripts/do-tu-chung-minh.mjs                  (cả ba bộ; thu-sach lấy cách 8 ca một, khoảng 5 phút)
-//        node scripts/do-tu-chung-minh.mjs --buoc=1         (thu-sach đủ mọi ca, khoảng 20 phút)
+// Dùng:  node scripts/do-tu-chung-minh.mjs                  (cả ba bộ; thu-sach lấy cách 8 ca một, khoảng 1 phút)
+//        node scripts/do-tu-chung-minh.mjs --buoc=1         (thu-sach đủ mọi ca, khoảng 4 phút)
 //        node scripts/do-tu-chung-minh.mjs --bo=thu-sach    (chỉ một bộ; nhiều bộ thì cách nhau dấu phẩy)
 // Chỉ đọc, 0 lượt LLM, không ghi vào data/ thật.
 import './test-isolate-data.mjs';

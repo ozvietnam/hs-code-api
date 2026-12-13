@@ -16,8 +16,8 @@
 //              hỏng và ca trùng mô tả với nửa DUC. Đây là bộ để tin số: nửa này không bao giờ được đúc vào từ điển.
 // Bộ nào lấy từ kho thông báo (tb50, thu-sach) thì TẮT kênh tiền lệ của phễu, kẻo phễu tìm lại đúng thông báo đang thử.
 //
-// Dùng:  node scripts/do-cac-truong-hop.mjs                  (cả ba bộ; thu-sach lấy cách 4 ca một, khoảng 3 phút)
-//        node scripts/do-cac-truong-hop.mjs --buoc=1         (thu-sach đủ mọi ca, khoảng 8 phút)
+// Dùng:  node scripts/do-cac-truong-hop.mjs                  (cả ba bộ; thu-sach lấy cách 4 ca một, khoảng 2 phút)
+//        node scripts/do-cac-truong-hop.mjs --buoc=1         (thu-sach đủ mọi ca, khoảng 5 phút)
 //        node scripts/do-cac-truong-hop.mjs --bo=thu-sach    (chỉ một bộ; nhiều bộ thì cách nhau dấu phẩy)
 // Chỉ đọc, 0 lượt LLM, không ghi vào data/ thật.
 import './test-isolate-data.mjs';
