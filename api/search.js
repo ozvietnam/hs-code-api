@@ -120,7 +120,7 @@ module.exports = async function handler(req, res) {
     appendAccess({ route: '/api/search', ms: Date.now() - startedTt, querySnippet: String(q).slice(0, 80), hsCode: null, cheDo: 'tri_thuc' });
     return res.status(200).json(kq);
   }
-  if (cheDo === 'truong_hop') {
+  if (String(req.query.che_do || '').trim() === 'truong_hop') {
     // Vòng quay lại Bước 0 + bảng "các trường hợp có thể" (lib/tri-thuc/cac-truong-hop.js). Tất định, 0 lượt LLM, không quyết mã.
     // Chỉ chạy khi gọi đúng che_do=truong_hop; các cách gọi cũ không đổi. Cửa MCP đọc kết quả ở đây.
     const startedTh = Date.now();
