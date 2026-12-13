@@ -8,7 +8,7 @@
     "docs/decisions/0012-di-bang-may-di-llm-tra-loi.md",
     "docs/decisions/0018-tang-hoi-thoai-so-ca-dung-hoi-chot.md"
   ],
-  "tranLuotHoi": 3,
+  "tranLuotHoi": 4,
   "tranCauMoiLuot": 3,
   "mau": [
     {
@@ -116,7 +116,7 @@
           "bacDaChungMinh": 6,
           "luotHoi": {
             "daHoi": 0,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [],
             "cauKhongRo": []
           }
@@ -317,7 +317,7 @@
           "bacDaChungMinh": 8,
           "luotHoi": {
             "daHoi": 1,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [
               "chonDong8:853952"
             ],
@@ -455,7 +455,7 @@
           "bacDaChungMinh": 6,
           "luotHoi": {
             "daHoi": 0,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [],
             "cauKhongRo": []
           }
@@ -512,9 +512,9 @@
     },
     {
       "id": "s7-04",
-      "ten": "Thép mạ dạng cuộn: hết ba lượt hỏi mà khách vẫn không rõ chiều rộng thì trả lời có điều kiện, không treo",
+      "ten": "Thép mạ dạng cuộn: hết bốn lượt hỏi mà khách vẫn không rõ chiều rộng thì trả lời có điều kiện kèm gợi ý hỏi chuyên gia OZ, không treo",
       "nhomVanDe": "CO_DIEU_KIEN",
-      "moTa": "Hai nhóm 72.10 và 72.12 chỉ khác ngưỡng chiều rộng 600 mm. Khách không biết. Máy trả bảng rẽ nhánh phủ đủ hai nhóm còn sống và chuyển câu hỏi sang vai nhà cung cấp.",
+      "moTa": "Hai nhóm 72.10 và 72.12 chỉ khác ngưỡng chiều rộng 600 mm. Khách không biết. Máy trả bảng rẽ nhánh phủ đủ hai nhóm còn sống, không chọn sẵn nhánh nào, và gợi ý hỏi chuyên gia OZ (CEO quyết 13/12/2026).",
       "dauVao": {
         "soCa": {
           "phienBan": "s7-so-ca@1",
@@ -547,6 +547,14 @@
               "luot": 4,
               "vai": "KHACH",
               "chu": "Chưa hỏi được xưởng",
+              "traLoiCho": [
+                "truc:CHIEU_RONG"
+              ]
+            },
+            {
+              "luot": 5,
+              "vai": "KHACH",
+              "chu": "Tôi không biết thêm gì nữa",
               "traLoiCho": [
                 "truc:CHIEU_RONG"
               ]
@@ -614,8 +622,8 @@
           "vet": [],
           "bacDaChungMinh": null,
           "luotHoi": {
-            "daHoi": 3,
-            "tranLuot": 3,
+            "daHoi": 4,
+            "tranLuot": 4,
             "cauDaHoi": [
               "truc:CHIEU_RONG"
             ],
@@ -629,6 +637,10 @@
         "loiRa": {
           "loai": "CO_DIEU_KIEN",
           "lyDo": "HET_LUOT_HOI",
+          "goiYTiepTheo": {
+            "hanhDong": "HOI_CHUYEN_GIA_OZ",
+            "chuHienThi": "Hỏi chuyên gia OZ"
+          },
           "dapAnDieuKien": [
             {
               "neu": [
@@ -666,7 +678,8 @@
           "cauChuyenVai": [
             {
               "khoa": "truc:CHIEU_RONG",
-              "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+              "vaiTroNguoiTraLoi": "CHUYEN_VIEN_XNK",
+              "vaiTroGoc": "NHA_CUNG_CAP",
               "hinhThucThuThap": "NHAP_THONG_SO_SO"
             }
           ]
@@ -770,7 +783,7 @@
           "bacDaChungMinh": null,
           "luotHoi": {
             "daHoi": 0,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [],
             "cauKhongRo": []
           }
@@ -927,7 +940,7 @@
           "bacDaChungMinh": null,
           "luotHoi": {
             "daHoi": 1,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [
               "truc:CHIEU_RONG"
             ],
@@ -1161,7 +1174,7 @@
           "bacDaChungMinh": 6,
           "luotHoi": {
             "daHoi": 0,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [],
             "cauKhongRo": []
           }
@@ -1257,7 +1270,7 @@
           "bacDaChungMinh": null,
           "luotHoi": {
             "daHoi": 0,
-            "tranLuot": 3,
+            "tranLuot": 4,
             "cauDaHoi": [],
             "cauKhongRo": []
           },
@@ -1348,6 +1361,18 @@
       "tuCa": "s7-04",
       "sua": "đặt bacDaChungMinh của kỳ vọng thành 4 dù vết rỗng",
       "viPham": "BAC_VUOT_VET"
+    },
+    {
+      "id": "pc-13",
+      "tuCa": "s7-04",
+      "sua": "bỏ gợi ý hỏi chuyên gia OZ khỏi lối ra trả lời có điều kiện",
+      "viPham": "THIEU_GOI_Y_CHUYEN_GIA"
+    },
+    {
+      "id": "pc-14",
+      "tuCa": "s7-04",
+      "sua": "đánh dấu một nhánh là mặc định",
+      "viPham": "NHANH_CHON_SAN"
     }
   ]
 }

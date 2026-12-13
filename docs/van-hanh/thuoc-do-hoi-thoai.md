@@ -38,7 +38,17 @@ Cả ba cắm vào đúng vai `nguoiTraLoi: KHACH_GIA_LAP` của khế ước v�
 | `TIEN_TRI` | Với mỗi câu, chọn lựa chọn mà `giu[]` chứa mã đúng (so theo tiền tố ở bậc của câu). Không lựa chọn nào chứa mã đúng thì trả `KHONG_RO` và ghi một `cauBay`. Bằng chứng loại `TIEN_TRI`. | **Chất lượng của máy hỏi:** nếu khách trả lời hoàn hảo thì cần mấy câu, có ra mã đúng không. Đây là trần của cả hệ. | Không |
 | `MO_HINH:<tên>` | Một mô hình đọc `hoSoThat`, trả lựa chọn hoặc `KHONG_RO`, kèm `trich` lấy từ `hoSoThat`. Bằng chứng đi qua `kiemBangChung`. | **Mô hình nào đủ dùng** cho vai `LLM_NHA`: so từng câu với `TIEN_TRI`. | Có |
 
-`IM_LANG` và `TIEN_TRI` tất định, chạy trong CI được. `MO_HINH` chạy tay hoặc trên máy có mô hình; dữ liệu là thông báo phân loại công khai nên không vướng luật dữ liệu riêng tư, nhưng kịch bản vẫn không được gửi gì ngoài `hoSoThat` và câu hỏi.
+`IM_LANG` và `TIEN_TRI` tất định, chạy trong CI được. `MO_HINH` chạy tay hoặc trên máy có mô hình.
+
+**Ba mô hình phải đo cho vai `MO_HINH` (CEO quyết 13/12/2026):**
+
+| Mô hình | Chạy ở đâu | Ghi chú |
+|---|---|---|
+| MiniMax | chuỗi đang dùng của hệ thống | Mốc so sánh. |
+| Gemini Flash (bản miễn phí) | qua khoá miễn phí | Chỉ được dùng vì bộ đo là thông báo phân loại công khai. Dữ liệu tờ khai thật của khách không bao giờ đi bản miễn phí. |
+| Mô hình tại nhà | card RTX 5060 Ti 16 GB | **Chọn mô hình bé nhất chạy được để thử trước**; chỉ lên mô hình lớn hơn khi mô hình bé không đạt. Ghi tên, phiên bản, mức lượng tử hoá, bộ nhớ card lúc cao nhất và số câu mỗi phút. |
+
+Kịch bản không được gửi cho mô hình thứ gì ngoài `hoSoThat` và câu hỏi.
 
 ## 4. Một ca chạy thế nào
 
@@ -102,7 +112,7 @@ Mỗi lượt chạy in thêm `20` ca đầu của từng loại lỗi kèm mô 
 ```
 node scripts/do-hoi-thoai.mjs --nguoi=IM_LANG --buoc=1
 node scripts/do-hoi-thoai.mjs --nguoi=TIEN_TRI --buoc=1
-node scripts/do-hoi-thoai.mjs --nguoi=MO_HINH:<tên> --buoc=10
+node scripts/do-hoi-thoai.mjs --nguoi=MO_HINH:<tên> --buoc=10    (chạy ba lần: MiniMax, Gemini Flash bản miễn phí, mô hình tại nhà)
 node scripts/do-hoi-thoai.mjs --bo=4so-phan-van --nguoi=IM_LANG
 ```
 

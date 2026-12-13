@@ -19,7 +19,8 @@ test('1. moSoCa: sổ ca rỗng đúng khuôn; kênh lạ, người trả lời 
   const s = H.moSoCa({ maLuot: 'L1', kenh: 'CONG_MCP', nguoiTraLoi: 'LLM_CUA_KHACH', loiKhach: '  Bóng đèn LED 9W  ' });
   assert.equal(s.phienBan, 's7-so-ca@1');
   assert.deepEqual(s.vanBanKhach, [{ luot: 1, vai: 'KHACH', chu: 'Bóng đèn LED 9W' }]);
-  assert.deepEqual(s.luotHoi, { daHoi: 0, tranLuot: 3, cauDaHoi: [], cauKhongRo: [] });
+  assert.deepEqual(s.luotHoi, { daHoi: 0, tranLuot: 4, cauDaHoi: [], cauKhongRo: [] });
+  assert.equal(H.TRAN_LUOT_HOI, 4, 'CEO quyết 13/12/2026: tối đa 4 lượt hỏi');
   assert.deepEqual([s.duKien, s.ungVien.conSong, s.cauCoTheHoi, s.vet, s.bacDaChungMinh], [[], [], [], [], null]);
   assert.throws(() => H.moSoCa({ kenh: 'FAX', nguoiTraLoi: 'NGUOI', loiKhach: 'a' }));
   assert.throws(() => H.moSoCa({ kenh: 'ERP', nguoiTraLoi: 'AI_LA', loiKhach: 'a' }));
@@ -62,7 +63,7 @@ test('4. nhanTraLoi: trả sổ ca mới, không sửa sổ ca cũ; lời khách
   assert.deepEqual(s1.vanBanKhach[1], { luot: 2, vai: 'KHACH', chu: 'Đuôi xoáy E27', traLoiCho: ['chonDong8:853952'] });
   assert.equal(s1.vanBanKhach[0].chu, s0.vanBanKhach[0].chu);
   assert.deepEqual([s1.duKien[0].hopLe, s1.duKien[0].giaTri], [true, 'REN_XOAY']);
-  assert.deepEqual(s1.luotHoi, { daHoi: 1, tranLuot: 3, cauDaHoi: ['chonDong8:853952'], cauKhongRo: [] });
+  assert.deepEqual(s1.luotHoi, { daHoi: 1, tranLuot: 4, cauDaHoi: ['chonDong8:853952'], cauKhongRo: [] });
 });
 
 test('5. nhanTraLoi: lượt mà bằng chứng bị bác không tính vào số lượt hỏi; trả lời không rõ thì tính và ghi vào cauKhongRo; trả lời được sau đó thì gỡ khỏi cauKhongRo', () => {
@@ -91,16 +92,20 @@ test('6. Đi trọn một ca: hỏi một câu, khách trả lời có lời tr�
 test('7. Hết lượt hỏi thì không bao giờ hỏi nữa; khách không rõ khi còn lượt thì lý do là NGUOI_TRA_LOI_KHONG_RO; bảng rẽ nhánh phủ mọi ứng viên', () => {
   const s = ca('s7-01').dauVao.soCa;
   s.luotHoi.daHoi = 3;
+  assert.equal(H.quyetLoiRa(s).loai, 'DUNG_HOI', 'lượt thứ tư vẫn được hỏi');
+  s.luotHoi.daHoi = 4;
   const het = H.quyetLoiRa(s);
   assert.deepEqual([het.loai, het.lyDo, het.dapAnDieuKien.map((n) => n.ma).sort()], ['CO_DIEU_KIEN', 'HET_LUOT_HOI', ['85395210', '85395290']]);
   const kr = ca('s7-01').dauVao.soCa;
-  kr.luotHoi = { daHoi: 1, tranLuot: 3, cauDaHoi: ['chonDong8:853952'], cauKhongRo: ['chonDong8:853952'] };
+  kr.luotHoi = { daHoi: 1, tranLuot: 4, cauDaHoi: ['chonDong8:853952'], cauKhongRo: ['chonDong8:853952'] };
   const r = H.quyetLoiRa(kr);
   assert.deepEqual([r.loai, r.lyDo], ['CO_DIEU_KIEN', 'NGUOI_TRA_LOI_KHONG_RO']);
-  assert.deepEqual(r.cauChuyenVai, [{ khoa: 'chonDong8:853952', vaiTroNguoiTraLoi: 'KHACH_MUA', hinhThucThuThap: 'CHON_1_CHAM' }]);
+  assert.deepEqual(r.cauChuyenVai, [{ khoa: 'chonDong8:853952', vaiTroNguoiTraLoi: 'CHUYEN_VIEN_XNK', vaiTroGoc: 'KHACH_MUA', hinhThucThuThap: 'CHON_1_CHAM' }]);
+  assert.deepEqual(r.goiYTiepTheo, { hanhDong: 'HOI_CHUYEN_GIA_OZ', chuHienThi: 'Hỏi chuyên gia OZ' }, 'khách không rõ thì gợi ý hỏi chuyên gia OZ');
+  assert.ok(r.dapAnDieuKien.every((n) => !('macDinh' in n) && !('chonSan' in n)), 'không chọn sẵn nhánh nào');
   // ứng viên không có câu hỏi nào phân biệt vẫn phải có nhánh
   const le = ca('s7-01').dauVao.soCa;
-  le.ungVien.conSong.push('85395100'); le.luotHoi.daHoi = 3;
+  le.ungVien.conSong.push('85395100'); le.luotHoi.daHoi = 4;
   const r2 = H.quyetLoiRa(le);
   assert.ok(r2.dapAnDieuKien.some((n) => n.ma === '85395100' && n.neu[0].giaTri === 'CHUA_PHAN_BIET'), 'ứng viên 85395100 bị rơi khỏi bảng rẽ nhánh');
   assert.equal(H.quyetLoiRa({ ...ca('s7-01').dauVao.soCa, cauCoTheHoi: [] }).lyDo, 'KHONG_CON_CAU_HOI');
@@ -149,7 +154,7 @@ test('11. Mâu thuẫn: hỏi đúng một câu xác nhận trên khoá trái nh
   const r = H.quyetLoiRa(s);
   assert.deepEqual([r.loai, r.cauHoi.length, r.cauHoi[0].khoa, r.cauHoi[0].xacNhanMauThuan], ['DUNG_HOI', 1, 'truc:CHIEU_RONG', true]);
   assert.equal(JSON.stringify(s), truoc);
-  assert.deepEqual(H.quyetLoiRa({ ...s, luotHoi: { ...s.luotHoi, daHoi: 3 } }), { loai: 'CHUYEN_GIA', lyDo: 'MAU_THUAN_DU_KIEN' });
+  assert.deepEqual(H.quyetLoiRa({ ...s, luotHoi: { ...s.luotHoi, daHoi: 4 } }), { loai: 'CHUYEN_GIA', lyDo: 'MAU_THUAN_DU_KIEN' });
   assert.deepEqual(H.quyetLoiRa({ ...s, cauCoTheHoi: [] }), { loai: 'CHUYEN_GIA', lyDo: 'MAU_THUAN_DU_KIEN' });
 });
 

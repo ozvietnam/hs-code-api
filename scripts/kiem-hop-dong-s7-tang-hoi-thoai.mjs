@@ -152,6 +152,10 @@ function kiemLoiRa(ca) {
       if (!Array.isArray(n.canCuCau) || !n.canCuCau.length) them('NHANH_KHONG_CAN_CU');
     }
     for (const c of (lr.cauChuyenVai || [])) if (!VAI_TRO.includes(c.vaiTroNguoiTraLoi) || !HINH_THUC.includes(c.hinhThucThuThap)) them('THIEU_VAI_TRO');
+    // CEO 13/12/2026: khách không rõ thì gợi ý "Hỏi chuyên gia OZ"; câu còn thiếu chuyển cho chuyên viên; không chọn sẵn nhánh nào.
+    const gy = lr.goiYTiepTheo || {};
+    if (gy.hanhDong !== 'HOI_CHUYEN_GIA_OZ' || gy.chuHienThi !== 'Hỏi chuyên gia OZ' || (lr.cauChuyenVai || []).some((c) => c.vaiTroNguoiTraLoi !== 'CHUYEN_VIEN_XNK')) them('THIEU_GOI_Y_CHUYEN_GIA');
+    if (nhanh.some((n) => n.macDinh === true || n.chonSan === true)) them('NHANH_CHON_SAN');
   }
 
   if (lr.loai === 'CHUYEN_GIA') {
@@ -201,9 +205,9 @@ kiem('khế ước liệt kê tài sản bắt buộc tái sử dụng',
 kiem('khế ước nêu mọi mã vi phạm mà cổng dùng trong ca phản chứng', (docJson(TEP_MAU).phanChung || []).every((p) => kheUoc.includes(p.viPham)), JSON.stringify((docJson(TEP_MAU).phanChung || []).filter((p) => !kheUoc.includes(p.viPham)).map((p) => p.viPham)));
 kiem('phiếu giao việc đủ Phiếu việc 6 dòng ADR-0036, Khuôn lệnh 6 mục OZV-810, tên mô-đun và nhắc danh-sach-test.txt',
   ['ADR-0036', 'OZV-810', TEP_MO_DUN, 'scripts/danh-sach-test.txt', 'scripts/do-hoi-thoai.mjs'].every((t) => phieu.includes(t)));
-kiem('ADR-0018 trỏ tới khế ước, thước đo và nêu các quyết định còn chờ CEO', [TEP_KHE_UOC, TEP_THUOC_DO, 'Chờ CEO quyết'].every((t) => adr.includes(t)));
+kiem('ADR-0018 trỏ tới khế ước, thước đo và ghi năm điểm CEO đã quyết ngày 13/12/2026', [TEP_KHE_UOC, TEP_THUOC_DO, 'CEO đã quyết', 'Hỏi chuyên gia OZ'].every((t) => adr.includes(t)));
 kiem('đặc tả thước đo nêu ba người trả lời giả lập và các số phải bằng 0',
-  ['IM_LANG', 'TIEN_TRI', 'MO_HINH', 'chotSai', 'treo', 'cauThamChieu', 'duKienKhongBangChung', 'scripts/do-hoi-thoai.mjs'].every((t) => thuocDo.includes(t)));
+  ['IM_LANG', 'TIEN_TRI', 'MO_HINH', 'chotSai', 'treo', 'cauThamChieu', 'duKienKhongBangChung', 'scripts/do-hoi-thoai.mjs', 'MiniMax', 'Gemini Flash', '5060 Ti'].every((t) => thuocDo.includes(t)));
 
 // ── Chặng 1B: bộ ca mẫu khớp kho luật thật ─────────────────────────────────────────────────────────────
 const tepMau = docJson(TEP_MAU);
@@ -212,7 +216,7 @@ const phanChung = Array.isArray(tepMau.phanChung) ? tepMau.phanChung : [];
 kiem('tệp mẫu có ít nhất 6 ca, mã ca không trùng, đủ s7-01 đến s7-08',
   mau.length >= 6 && new Set(mau.map((m) => m.id)).size === mau.length && ['s7-01', 's7-02', 's7-03', 's7-04', 's7-05', 's7-06', 's7-07', 's7-08'].every((id) => mau.some((m) => m.id === id)));
 kiem('bộ mẫu phủ đủ bốn lối ra nghiệp vụ', ['CHOT', 'DUNG_HOI', 'CO_DIEU_KIEN', 'CHUYEN_GIA'].every((l) => mau.some((m) => m.kyVong.loiRa.loai === l)));
-kiem('trần lượt hỏi và trần câu mỗi lượt của tệp mẫu khớp khế ước (3 và 3)', tepMau.tranLuotHoi === 3 && tepMau.tranCauMoiLuot === 3 && kheUoc.includes('tranLuot'));
+kiem('trần lượt hỏi và trần câu mỗi lượt của tệp mẫu khớp khế ước (4 lượt theo CEO 13/12/2026, 3 câu)', tepMau.tranLuotHoi === 4 && tepMau.tranCauMoiLuot === 3 && kheUoc.includes('mặc định `4`') && mau.every((m) => m.dauVao.soCa.luotHoi.tranLuot === 4));
 
 const taxData = docJson('data/tax.json');
 const gomTheoKhoa = (o, dung, ra = []) => { if (Array.isArray(o)) o.forEach((x) => gomTheoKhoa(x, dung, ra)); else if (o && typeof o === 'object') { if (dung(o)) ra.push(o); Object.values(o).forEach((x) => gomTheoKhoa(x, dung, ra)); } return ra; };
@@ -249,6 +253,8 @@ const SUA = {
   'pc-10': (c) => { c.kyVong.loiRa = { loai: 'CO_DIEU_KIEN', lyDo: 'NGUOI_TRA_LOI_KHONG_RO', dapAnDieuKien: [{ neu: [{ khoa: 'truc:CHIEU_RONG', giaTri: 'TU_600_MM' }], ma: '7210', canCuCau: [{ idCau: 'bieu:7210' }] }, { neu: [{ khoa: 'truc:CHIEU_RONG', giaTri: 'DUOI_600_MM' }], ma: '7212', canCuCau: [{ idCau: 'bieu:7212' }] }] }; c.kyVong.status = 'NEED_FACTS'; c.kyVong.trangThaiPhapLy = STATUS_MAP.NEED_FACTS; c.kyVong.hienThiBatBuoc = HIEN_THI.DU_KIEN; },
   'pc-11': (c) => { const q = c.kyVong.loiRa.cauHoi[0]; c.kyVong.loiRa.cauHoi = [q, sao(q), sao(q), sao(q)]; },
   'pc-12': (c) => { c.kyVong.bacDaChungMinh = 4; },
+  'pc-13': (c) => { delete c.kyVong.loiRa.goiYTiepTheo; },
+  'pc-14': (c) => { c.kyVong.loiRa.dapAnDieuKien[0].macDinh = true; },
 };
 kiem('có ít nhất 10 ca phản chứng, mã không trùng, ca nào cũng có hàm sửa trong cổng', phanChung.length >= 10 && new Set(phanChung.map((p) => p.id)).size === phanChung.length && phanChung.every((p) => typeof SUA[p.id] === 'function'), JSON.stringify(phanChung.filter((p) => typeof SUA[p.id] !== 'function').map((p) => p.id)));
 for (const p of phanChung) {
@@ -276,6 +282,7 @@ if (co(TEP_MO_DUN)) {
     if (kvM.loai === 'CHOT') kiem(`chặng 2 — ${m.id}: mã chốt ${lr.maChot}`, String(lr.maChot) === String(kvM.maChot));
     if (kvM.loai === 'DUNG_HOI') kiem(`chặng 2 — ${m.id}: hỏi đúng các khoá ${kvM.cauHoi.map((c) => c.khoa).join(', ')}`, JSON.stringify((lr.cauHoi || []).map((c) => c.khoa).sort()) === JSON.stringify(kvM.cauHoi.map((c) => c.khoa).sort()));
     if (kvM.loai === 'CO_DIEU_KIEN') kiem(`chặng 2 — ${m.id}: bảng rẽ nhánh phủ đúng các mã`, JSON.stringify((lr.dapAnDieuKien || []).map((n) => String(n.ma)).sort()) === JSON.stringify(kvM.dapAnDieuKien.map((n) => String(n.ma)).sort()));
+    if (kvM.loai === 'CO_DIEU_KIEN') kiem(`chặng 2 — ${m.id}: có gợi ý hỏi chuyên gia OZ, câu còn thiếu chuyển cho chuyên viên`, (lr.goiYTiepTheo || {}).hanhDong === 'HOI_CHUYEN_GIA_OZ' && (lr.cauChuyenVai || []).every((c) => c.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK'));
     if (kvM.loai === 'CHUYEN_GIA') kiem(`chặng 2 — ${m.id}: lý do ${lr.lyDo}`, lr.lyDo === kvM.lyDo);
     const viPham = kiemLoiRa({ dauVao: m.dauVao, kyVong: { ...m.kyVong, loiRa: lr } });
     kiem(`chặng 2 — ${m.id}: đầu ra thật qua bộ kiểm bất biến`, viPham.length === 0, viPham.join(', '));

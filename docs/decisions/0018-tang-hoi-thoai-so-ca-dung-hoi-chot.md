@@ -1,6 +1,6 @@
 # ADR-0018 — Tầng hội thoại: sổ ca, luật dừng theo chứng cứ, bằng chứng của dữ kiện, người trả lời thay được và thước đo khách giả lập
 
-- **Trạng thái:** Đề xuất — theo chỉ đạo CEO Anh Thắng ngày `13/12/2026` ("làm chắc hợp đồng giữa Cổng và chatbot trước, áp cho mọi chatbot; viết đặc tả thước đo"). Có hiệu lực từng phần khi các điểm ở mục "Chờ CEO quyết" được trả lời.
+- **Trạng thái:** CEO Anh Thắng chỉ đạo và quyết năm điểm ngày `13/12/2026` ("làm chắc hợp đồng giữa Cổng và chatbot trước, áp cho mọi chatbot; viết đặc tả thước đo"). Có hiệu lực khi Quản trị dự án duyệt gộp PR #3001.
 - **Liên quan:** [ADR-0005](0005-repo-la-ban-do-luat-llm-la-nguoi-doc.md), [ADR-0012](0012-di-bang-may-di-llm-tra-loi.md), [ADR-0014](0014-sau-manh-ghep-hoan-thien-phan-loai-hs.md), [ADR-0016](0016-cong-du-ban-chat-buoc-0-va-pheu-hop-nhat-loai-tru.md), [`docs/hop-dong/ket-qua-phan-loai.md`](../hop-dong/ket-qua-phan-loai.md), [`docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md`](../hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md), Luật `L1`, `L2`, `L3`, `L5` của [`docs/luat-duong-khach.md`](../luat-duong-khach.md).
 - **Khế ước:** [`docs/hop-dong/s7-tang-hoi-thoai-dung-hoi-chot.md`](../hop-dong/s7-tang-hoi-thoai-dung-hoi-chot.md). **Thước đo:** [`docs/van-hanh/thuoc-do-hoi-thoai.md`](../van-hanh/thuoc-do-hoi-thoai.md).
 
@@ -27,17 +27,19 @@ CEO cũng cân nhắc đặt một mô hình nhỏ tại máy chủ nhà để t
 7. **Không thêm `status` mới, không đổi nghĩa "mã đã chốt".** Lối ra ánh xạ sang hợp đồng kết quả bằng `anhXaHopDongKetQua` sẵn có; `CO_DIEU_KIEN` đi kèm `NEED_FACTS` và chỉ thêm hai trường.
 8. **Nối vào đường khách sau cờ mặc định tắt** `hs_tang_hoi_thoai` (chữ thường cho tới khi PR nối khai cờ), chạy bóng trước. Lõi thuần chưa nối đường nào nên chưa cần cờ. Việc nối và đo giao trạm `mac-agy` theo phiếu [`docs/giao-viec/mui-s7-tang-hoi-thoai.md`](../giao-viec/mui-s7-tang-hoi-thoai.md).
 
-## Chờ CEO quyết
+## CEO đã quyết (13/12/2026)
 
-Những điểm dưới đây thuộc quyền CEO. Khế ước đang ghi phương án đề xuất; đổi thì sửa khế ước, tệp mẫu và cổng trong cùng một PR.
+Năm điểm thuộc quyền CEO, đã có câu trả lời cùng ngày. Khế ước, tệp mẫu, cổng và lõi `lib/tri-thuc/hoi-thoai.js` đã theo đúng các câu trả lời này.
 
-| Số | Câu hỏi | Đề xuất trong khế ước | Vì sao cần CEO |
+| Số | Câu hỏi | CEO quyết | Đã vào đâu |
 |---|---|---|---|
-| 1 | Một ca được hỏi tối đa mấy lượt? | `3` lượt, mỗi lượt tối đa `3` câu | Đổi trải nghiệm của khách; con số sẽ được đo lại bằng thước đo. |
-| 2 | Hết lượt thì trả bảng rẽ nhánh hay chọn sẵn nhánh hay gặp nhất? | Chỉ trả bảng, không chọn sẵn | Ngày 24/11 CEO từng cho phép "chốt kèm giả định khi một nhánh gần như luôn đúng"; hợp đồng kết quả lại coi mã dự kiến là chưa chốt. Hai điều này cần một câu chốt. |
-| 3 | Câu chữ hiện cho khách ở lối ra trả lời có điều kiện | Dùng lại nhãn "Dự kiến — chưa chốt" | Chữ nói với khách do CEO duyệt (kế hoạch giai đoạn 2, nguyên tắc 3). |
-| 4 | Khách trả lời "không rõ" thì chuyển câu hỏi cho ai? | Theo vai của S5: nhà cung cấp hoặc chuyên viên | Đụng quy trình của `ERP` và nhân sự. |
-| 5 | Mô hình tại nhà dùng cho vai `LLM_NHA` ở kênh nào trước? | Chờ số đo của thước đo rồi mới chọn | Liên quan chi phí máy và luật dữ liệu riêng tư. |
+| 1 | Một ca được hỏi tối đa mấy lượt? | **Tối đa 4 lượt** ("cho chắc chắn"). Mỗi lượt giữ trần 3 câu. | `TRAN_LUOT_HOI = 4`; khế ước mục 4.3 |
+| 2 | Hết lượt thì trả bảng rẽ nhánh hay chọn sẵn nhánh hay gặp nhất? | **Chỉ trả bảng rẽ nhánh**, không chọn sẵn. | Khế ước mục 4.1; mã vi phạm `NHANH_CHON_SAN` |
+| 3 | Chữ hiện cho khách ở lối ra trả lời có điều kiện | **Đồng ý** dùng lại nhãn "Dự kiến — chưa chốt". | Khế ước mục 4.1 |
+| 4 | Khách trả lời "không rõ" thì sao? | **Gợi ý "Hỏi chuyên gia OZ".** | `goiYTiepTheo`; câu còn thiếu giao `CHUYEN_VIEN_XNK`; mã vi phạm `THIEU_GOI_Y_CHUYEN_GIA` |
+| 5 | Đo vai mô hình bằng những mô hình nào? | **MiniMax, Gemini Flash (bản miễn phí), và mô hình tại nhà chạy trên card RTX 5060 Ti 16 GB — chọn mô hình bé nhất để thử.** | Đặc tả thước đo mục 3 |
+
+Ghi chú cho điểm 5: bộ đo là thông báo phân loại công khai nên được phép gửi cho bản miễn phí. Dữ liệu tờ khai thật của khách vẫn theo luật riêng tư hiện hành, không đi bản miễn phí.
 
 ## Hệ quả
 
@@ -56,8 +58,8 @@ Ba chỗ lệch thấy được khi rà, ghi lại để xử lý riêng, không
 
 ## Việc tiếp theo
 
-1. CEO trả lời năm câu ở mục "Chờ CEO quyết".
+1. Quản trị dự án soát và gộp PR #3001.
 2. Lõi thuần `lib/tri-thuc/hoi-thoai.js` đã có cùng ADR này (cổng `scripts/kiem-hop-dong-s7-tang-hoi-thoai.mjs` qua cả hai chặng). Trạm `mac-agy` làm phần còn lại theo phiếu giao việc: nối bộ đi bậc vào sổ ca, khách giả lập và `scripts/do-hoi-thoai.mjs`.
 3. Chạy thước đo với `IM_LANG` và `TIEN_TRI` trên đủ bộ; báo số theo đặc tả.
-4. Đo vai `MO_HINH` với chuỗi mô hình đang dùng và với mô hình nhỏ tại nhà; chọn mô hình nhỏ nhất có chốt sai bằng 0.
+4. Đo vai `MO_HINH` với MiniMax, Gemini Flash (bản miễn phí) và mô hình bé nhất chạy được trên card RTX 5060 Ti 16 GB; chọn mô hình nhỏ nhất có chốt sai bằng 0.
 5. Nối lối ra vào Cổng (`phan_loai_hs`, `bo_sung_du_kien`, `ket_qua_phan_loai`) ở kho `ozplugin`; việc này cần quyền kho đó.

@@ -2,8 +2,8 @@
 
 Tài liệu này là **khế ước đơn vị S7**: quy định một ca phân loại đi qua nhiều lượt hỏi đáp như thế nào, ai được trả lời, khi nào máy chốt, khi nào hỏi, khi nào dừng mà không treo. Khế ước áp cho mọi kênh (Cổng MCP, trợ lý, bot Zalo, ERP) và mọi người trả lời (chatbot của khách, mô hình của mình, người thật).
 
-- **Trạng thái:** ĐỀ XUẤT, viết ngày 13/12/2026. Lõi thuần `lib/tri-thuc/hoi-thoai.js` đã có và qua cổng chặng 2; **chưa nối** bộ đi bậc, chưa nối đường khách nào, chưa có thước đo chạy. Các điểm phải chờ CEO quyết nằm ở [`ADR-0018`](../decisions/0018-tang-hoi-thoai-so-ca-dung-hoi-chot.md) mục "Chờ CEO quyết".
-- **Tệp mẫu:** [`mau/s7-tang-hoi-thoai.json`](mau/s7-tang-hoi-thoai.json) (`8` ca mẫu `s7-01` đến `s7-08`, `12` ca phản chứng `pc-01` đến `pc-12`).
+- **Trạng thái:** CEO duyệt năm điểm quyết định ngày 13/12/2026 (ADR-0018 mục "CEO đã quyết"); có hiệu lực khi PR được soát và gộp. Lõi thuần `lib/tri-thuc/hoi-thoai.js` đã có và qua cổng chặng 2; **chưa nối** bộ đi bậc, chưa nối đường khách nào, chưa có thước đo chạy. Năm điểm CEO đã quyết nằm ở [`ADR-0018`](../decisions/0018-tang-hoi-thoai-so-ca-dung-hoi-chot.md) mục "CEO đã quyết".
+- **Tệp mẫu:** [`mau/s7-tang-hoi-thoai.json`](mau/s7-tang-hoi-thoai.json) (`8` ca mẫu `s7-01` đến `s7-08`, `14` ca phản chứng `pc-01` đến `pc-14`).
 - **Cổng máy:** [`scripts/kiem-hop-dong-s7-tang-hoi-thoai.mjs`](../../scripts/kiem-hop-dong-s7-tang-hoi-thoai.mjs). Chặng 1 luôn chạy; chặng 2 tự bật khi có mô-đun.
 - **Thước đo:** [`docs/van-hanh/thuoc-do-hoi-thoai.md`](../van-hanh/thuoc-do-hoi-thoai.md) (khách giả lập, kịch bản `scripts/do-hoi-thoai.mjs`).
 - **Phiếu giao việc:** [`docs/giao-viec/mui-s7-tang-hoi-thoai.md`](../giao-viec/mui-s7-tang-hoi-thoai.md).
@@ -71,7 +71,7 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 | `cauCoTheHoi[]` | dạng câu hỏi mục 4.2 | Các câu mà lõi câu hỏi dựng được cho tập ứng viên hiện tại. `quyetLoiRa` chỉ **lọc và xếp** các câu này, không tự nghĩ câu. |
 | `vet[]` | dạng của `kiemVet` | Vết đã đi, mỗi bước có trích nguyên văn. |
 | `bacDaChungMinh` | `null \| 2 \| 4 \| 6 \| 8` | Theo `tinhBacDaChungMinh` của S5. |
-| `luotHoi` | `{ daHoi, tranLuot, cauDaHoi[], cauKhongRo[] }` | Sổ đếm lượt hỏi. `tranLuot` mặc định `3`. |
+| `luotHoi` | `{ daHoi, tranLuot, cauDaHoi[], cauKhongRo[] }` | Sổ đếm lượt hỏi. `tranLuot` mặc định `4` (CEO quyết 13/12/2026). |
 | `trangThaiBoDiBac` | tuỳ chọn | Trạng thái bộ đi bậc trả ở lượt gần nhất. |
 | `loiDongCo` | tuỳ chọn | Mã lỗi kỹ thuật của lượt gần nhất (ví dụ `ENGINE_TIMEOUT`). |
 
@@ -96,13 +96,15 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 |---|---|---|---|
 | `CHOT` | `RESOLVED_BY_TABLE` | "Mã đã chốt (chờ người khai xác nhận)" | Như hợp đồng kết quả. Người khai vẫn xác nhận. |
 | `DUNG_HOI` | `NEED_FACTS` | "Dự kiến — chưa chốt", hoặc "Dự kiến mã 8 số — chưa chốt" khi `bacDaChungMinh = 6` | Hỏi đúng các câu trong `cauHoi`, gửi lại dữ kiện kèm bằng chứng. |
-| `CO_DIEU_KIEN` | `NEED_FACTS` | như `DUNG_HOI` | Hiện bảng `dapAnDieuKien`. **Không hỏi lại chính người vừa trả lời không rõ**; câu còn thiếu chuyển sang vai trong `cauChuyenVai`. |
+| `CO_DIEU_KIEN` | `NEED_FACTS` | như `DUNG_HOI` | Hiện bảng `dapAnDieuKien` và gợi ý **"Hỏi chuyên gia OZ"** (`goiYTiepTheo`). **Không hỏi lại chính người vừa trả lời không rõ**; câu còn thiếu nằm ở `cauChuyenVai`, giao cho chuyên viên. |
 | `CHUYEN_GIA` | `NEEDS_EXPERT` | "Chưa xác định được mã — cần chuyên viên / thử lại", riêng tách dòng: "Tách dòng khai riêng — chờ người khai kiểm tra" | Mời chuyên viên. Không hiện mã như đề xuất. |
 | `THU_LAI` | `NEEDS_EXPERT` (`RETRY`) | như `CHUYEN_GIA` | Gọi lại sau. Không tính vào lượt hỏi. |
 
-`CO_DIEU_KIEN` là thứ duy nhất S7 thêm vào đầu ra. Nó đi kèm `NEED_FACTS` vì trạng thái pháp lý đúng là thiếu dữ kiện; phần thêm là hai trường `dapAnDieuKien[]` và `cauChuyenVai[]`, bên nhận cũ không đọc thì vẫn chạy như trước.
+`CO_DIEU_KIEN` là thứ duy nhất S7 thêm vào đầu ra. Nó đi kèm `NEED_FACTS` vì trạng thái pháp lý đúng là thiếu dữ kiện; phần thêm là ba trường `dapAnDieuKien[]`, `goiYTiepTheo` và `cauChuyenVai[]`, bên nhận cũ không đọc thì vẫn chạy như trước.
 
-`dapAnDieuKien[]`: `{ neu[{ khoa, giaTri, dienGiai }], ma, canCuCau[] }`. Bảng dựng từ các câu trong `cauCoTheHoi` chưa có câu trả lời đứng được: mỗi lựa chọn của mỗi câu cho một nhánh với từng mã trong `giu[]`. Ứng viên không có câu nào phân biệt vẫn có nhánh riêng, ghi rõ `CHUA_PHAN_BIET`. **Mọi ứng viên còn sống phải nằm trong ít nhất một nhánh.** Nhánh không bao giờ nâng `bacDaChungMinh`, và không nhánh nào được đánh dấu là mặc định.
+`goiYTiepTheo`: luôn là `{ hanhDong: "HOI_CHUYEN_GIA_OZ", chuHienThi: "Hỏi chuyên gia OZ" }` (CEO quyết 13/12/2026: khách trả lời không rõ thì gợi ý hỏi chuyên gia OZ, không chuyển câu hỏi lòng vòng). `cauChuyenVai[]`: `{ khoa, vaiTroNguoiTraLoi: "CHUYEN_VIEN_XNK", vaiTroGoc, hinhThucThuThap }` — câu còn thiếu giao cho chuyên viên; `vaiTroGoc` là vai mà S5 đã gắn cho câu, để chuyên viên biết nên hỏi khách hay nhà cung cấp.
+
+`dapAnDieuKien[]`: `{ neu[{ khoa, giaTri, dienGiai }], ma, canCuCau[] }`. Bảng dựng từ các câu trong `cauCoTheHoi` chưa có câu trả lời đứng được: mỗi lựa chọn của mỗi câu cho một nhánh với từng mã trong `giu[]`. Ứng viên không có câu nào phân biệt vẫn có nhánh riêng, ghi rõ `CHUA_PHAN_BIET`. **Mọi ứng viên còn sống phải nằm trong ít nhất một nhánh.** Nhánh không bao giờ nâng `bacDaChungMinh`. **Không nhánh nào được chọn sẵn hay đánh dấu là mặc định** (CEO quyết 13/12/2026: chỉ trả bảng rẽ nhánh).
 
 ### 4.2. Câu hỏi được phép
 
@@ -120,7 +122,7 @@ Thứ tự chọn câu: bậc thấp trước (nhóm 4 số, rồi phân nhóm 6
 ### 4.3. Trần
 
 - **Mỗi lượt tối đa `3` câu.** Đơn vị sinh câu có trần thấp hơn thì theo trần thấp hơn (S1b: `2` câu ở Bước 0; ADR-0016: `1` câu chốt bậc 4).
-- **Mỗi ca tối đa `tranLuot` lượt hỏi, mặc định `3`.** Hết trần thì lối ra là `CO_DIEU_KIEN` hoặc `CHUYEN_GIA`, không bao giờ là `DUNG_HOI`. `nhanTraLoi` là nơi duy nhất tăng `daHoi`: mỗi lượt có ít nhất một câu trả lời được nhận (kể cả "không rõ") tính một lượt.
+- **Mỗi ca tối đa `tranLuot` lượt hỏi, mặc định `4`** (CEO quyết 13/12/2026: "tối đa 4 lượt cho chắc chắn"). Hết trần thì lối ra là `CO_DIEU_KIEN` hoặc `CHUYEN_GIA`, không bao giờ là `DUNG_HOI`. `nhanTraLoi` là nơi duy nhất tăng `daHoi`: mỗi lượt có ít nhất một câu trả lời được nhận (kể cả "không rõ") tính một lượt.
 - Lượt `THU_LAI` và lượt bị từ chối vì bằng chứng không đứng được **không** tính vào `daHoi`.
 
 ## 5. Bằng chứng của dữ kiện
@@ -177,6 +179,8 @@ Bộ kiểm `kiemLoiRa` trong cổng là bản viết bằng mã của khế ư�
 | `CO_DIEU_KIEN_CHE_MAU_THUAN` | Trả lời có điều kiện khi dữ kiện còn trái nhau | `pc-10` |
 | `QUA_TRAN_CAU_MOI_LUOT` | Hỏi quá 3 câu một lượt | `pc-11` |
 | `BAC_VUOT_VET` | Ghi bậc đã chứng minh cao hơn vết đạt được | `pc-12` |
+| `THIEU_GOI_Y_CHUYEN_GIA` | Trả lời có điều kiện mà thiếu gợi ý "Hỏi chuyên gia OZ", hoặc câu còn thiếu không giao cho chuyên viên | `pc-13` |
+| `NHANH_CHON_SAN` | Đánh dấu một nhánh là mặc định hoặc chọn sẵn | `pc-14` |
 
 Cổng còn bắt các mã không có ca phản chứng riêng: `CHOT_SAI_MA`, `CHOT_KHI_MAU_THUAN`, `CHOT_VET_KHONG_DAT`, `LOAI_KHONG_CAN_CU`, `LOAI_BANG_DU_KIEN_MAU_THUAN`, `DE_TRANG_THAI_BO_DI_BAC`, `HOI_LAI_CAU_DA_KHONG_RO`, `CAU_NGOAI_UNG_VIEN`, `CAU_KHONG_CAN_CU`, `LUA_CHON_NGOAI_UNG_VIEN`, `LUA_CHON_LAM_LOT_UNG_VIEN`, `MAU_THUAN_KHONG_HOI_XAC_NHAN`, `CO_DIEU_KIEN_KHI_CON_LUOT`, `CO_DIEU_KIEN_KHI_CHI_MOT_UNG_VIEN`, `NHANH_NGOAI_UNG_VIEN`, `NHANH_THIEU_DIEU_KIEN`, `NHANH_KHONG_CAN_CU`, `LY_DO_KHONG_KHOP`, `CHUYEN_GIA_CO_MA_CHOT`, `ANH_XA_PHAP_LY_SAI`, `HIEN_THI_SAI`, `THIEU_VAI_TRO`, `DU_KIEN_KHONG_HOP_LE_CON_GIA_TRI`.
 
@@ -187,7 +191,7 @@ Cổng còn bắt các mã không có ca phản chứng riêng: `CHOT_SAI_MA`, `
 | `s7-01` | Bóng đèn LED 9W, lượt đầu | `DUNG_HOI` | Còn hai dòng 8 số thì hỏi đúng một câu, mỗi lựa chọn ghi giữ dòng nào. |
 | `s7-02` | Bóng đèn LED, lượt hai | `CHOT` | Dữ kiện có lời khách làm bằng chứng, vết đạt tới bậc 8, còn một dòng. |
 | `s7-03` | Bóng đèn LED, chatbot tự suy | `DUNG_HOI` | Lời trích không có trong lời khách thì dữ kiện thành không rõ. |
-| `s7-04` | Thép mạ dạng cuộn, khách không rõ chiều rộng | `CO_DIEU_KIEN` | Hết ba lượt thì trả bảng rẽ nhánh phủ đủ 72.10 và 72.12, chuyển câu hỏi sang nhà cung cấp. |
+| `s7-04` | Thép mạ dạng cuộn, khách không rõ chiều rộng | `CO_DIEU_KIEN` | Hết bốn lượt thì trả bảng rẽ nhánh phủ đủ 72.10 và 72.12, không chọn sẵn nhánh nào, gợi ý hỏi chuyên gia OZ. |
 | `s7-05` | Thép mạ, mô tả ghi hai chiều rộng | `DUNG_HOI` | Dữ kiện trái nhau thì không loại nhóm nào, hỏi xác nhận. |
 | `s7-06` | Thép mạ, hỏi rồi vẫn trái nhau | `CHUYEN_GIA` | Mâu thuẫn không gỡ được thì không rẽ nhánh. |
 | `s7-07` | Động cơ 3 pha 15 kW | `DUNG_HOI` | Không hỏi lại số pha, công suất; dòng luật kiểu tham chiếu thành câu dữ kiện. |
@@ -210,7 +214,7 @@ Các điểm lệch khác (hỏi mục đích sử dụng, tên cờ đi bảng 
 ## 11. Chưa làm và giới hạn
 
 - Mới có lõi thuần và `12` ca kiểm ở `scripts/test-hoi-thoai.mjs`. Chưa có phần nối bộ đi bậc (điền `ungVien`, `vet`, `cauCoTheHoi` kèm `giu[]`), chưa có khách giả lập và kịch bản đo; mọi con số về hiệu quả phải chờ thước đo chạy.
-- `tranLuot = 3` và trần 3 câu là đề xuất, chưa đo. Thước đo sẽ cho biết số nào hợp lý.
+- `tranLuot = 4` do CEO quyết; trần 3 câu mỗi lượt giữ theo hợp đồng kết quả. Cả hai chưa được đo; thước đo sẽ cho biết thực tế một ca cần mấy lượt.
 - Luật bằng chứng không chặn được chatbot bịa lời khách ở kênh Cổng (mục 5).
 - Câu hỏi phân biệt nhóm 4 số mới sinh được ở ít ca; S7 không sinh câu hỏi mới, nên với các ca đó lối ra sẽ thường là `CO_DIEU_KIEN`.
 - Ca mẫu `s7-04`, `s7-05`, `s7-06`, `s7-08` dựng ứng viên bằng tay để minh hoạ luật; chỉ `s7-01`, `s7-02`, `s7-03`, `s7-07` có vết đi qua `kiemVet` thật.

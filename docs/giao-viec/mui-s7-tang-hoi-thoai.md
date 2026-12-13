@@ -1,6 +1,6 @@
 # Mũi giao việc S7 — Nối bộ đi bậc vào tầng hội thoại (`lib/tri-thuc/hoi-thoai.js`) và dựng thước đo khách giả lập (`scripts/do-hoi-thoai.mjs`)
 
-> **Trạng thái hiện tại:** Đã có khế ước, `8` ca mẫu, `12` ca phản chứng, cổng kiểm qua cả hai chặng, và lõi thuần `lib/tri-thuc/hoi-thoai.js` (`moSoCa`, `kiemBangChung`, `nhanTraLoi`, `quyetLoiRa`) cùng `scripts/test-hoi-thoai.mjs`. Phiếu này giao dev phần còn thiếu: nối bộ đi bậc vào sổ ca, ba người trả lời giả lập và kịch bản đo. Chưa nối vào đường khách nào.
+> **Trạng thái hiện tại:** Đã có khế ước, `8` ca mẫu, `14` ca phản chứng, cổng kiểm qua cả hai chặng, và lõi thuần `lib/tri-thuc/hoi-thoai.js` (`moSoCa`, `kiemBangChung`, `nhanTraLoi`, `quyetLoiRa`) cùng `scripts/test-hoi-thoai.mjs`. Phiếu này giao dev phần còn thiếu: nối bộ đi bậc vào sổ ca, ba người trả lời giả lập và kịch bản đo. Chưa nối vào đường khách nào.
 
 ---
 
@@ -38,7 +38,7 @@
    - Luật bằng chứng đã có bản chạy thật ở `scripts/di-bang/di-bang.mjs` (`kiemHopLeBangChung`, bằng chứng hỏng thì đổi thành không rõ). Đưa đúng luật đó vào `lib/`, không đổi nghĩa.
    - Bộ đi bậc trả `cauHoi` dạng `{khoa, noiDung, luaChon[{value,labelVi}], canCuCau[{idCau}]}` và chưa có `giu[]` cho từng lựa chọn. `giu[]` là phần phải thêm ở S7 (suy từ nhánh mà lựa chọn dẫn tới), không sửa bộ đi bậc.
    - Bộ `thu-sach-hai-phan` đếm ngày 13/12/2026 được `1.815` ca. Bộ `4so-phan-van` có `44` ca.
-   - Năm điểm chờ CEO quyết ở `ADR-0018`; các trần (`3` lượt, `3` câu) phải là hằng số đặt tên, đổi một chỗ.
+   - CEO đã quyết năm điểm ngày 13/12/2026 (`ADR-0018` mục "CEO đã quyết"): tối đa `4` lượt hỏi, mỗi lượt `3` câu; hết lượt chỉ trả bảng rẽ nhánh; khách không rõ thì gợi ý "Hỏi chuyên gia OZ"; vai `MO_HINH` đo bằng MiniMax, Gemini Flash (bản miễn phí) và mô hình bé nhất chạy được trên card RTX 5060 Ti 16 GB. Các trần là hằng số đặt tên trong `lib/tri-thuc/hoi-thoai.js`, đổi một chỗ.
 
 4. **ĐẦU NỐI RÚT-CẮM:**
    - Mũi này **không nối đường khách**. Mô-đun và kịch bản đo chạy độc lập.
