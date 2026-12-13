@@ -13,6 +13,7 @@ const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { moSoCa, nhanTraLoi, kiemBangChung } = require('../lib/tri-thuc/hoi-thoai');
 const { chayMotLuotHoiThoai, cungNhanhMa } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
+const { chayMotLuotGhepChuoi } = require('../lib/tri-thuc/ghep-chuoi');
 const { taoNguoiTraLoiGiaLap, traLoiTienTri, NGUOI_GIA_LAP } = require('../lib/tri-thuc/khach-gia-lap');
 const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
@@ -123,6 +124,7 @@ export async function chayDoHoiThoai({
   moDauDayDu = false,
   tatKiemBangChung = false,
   goiMoHinh = null,
+  dieuPhoi = 'bo-di-bac',
 } = {}) {
   lamNongBoDiBac();
   const { ds, tongBo } = napBoThu(bo, buoc, gioiHan);
@@ -132,7 +134,20 @@ export async function chayDoHoiThoai({
     const tenMoHinh = nguoi.includes(':') ? nguoi.split(':').slice(1).join(':') : '';
     hamMoHinh = await taoGoiMoHinhMacDinh(tenMoHinh);
   }
-  const traLoiFn = taoNguoiTraLoiGiaLap({ nguoi, goiMoHinh: hamMoHinh });
+  // DOI_KHANG (khế ước S9): như TIEN_TRI, nhưng gặp câu bẫy (không lựa chọn nào giữ mã đúng) thì KHÔNG nói "không rõ" mà chọn
+  // lựa chọn đầu tiên. Khách thật trả lời câu bẫy theo sự thật của hàng, tức cũng chọn một lựa chọn nào đó; người trả lời này
+  // đo xem chỉ bằng câu trả lời, máy có bị dắt tới một mã chốt sai không. Số phải bằng 0 là chotSai.
+  const traLoiDoiKhang = async (cauHoi, ca) => {
+    const r = traLoiTienTri(cauHoi, { maDung: ca?.maDung });
+    for (const d of r.duKien) {
+      if (!r.cauBay.includes(d.khoa)) continue;
+      const c = cauHoi.find((x) => x.khoa === d.khoa);
+      const dau = c && Array.isArray(c.luaChon) ? c.luaChon[0] : null;
+      if (dau) { d.giaTri = String(dau.value); r.loiKhach = `${r.loiKhach === 'Không rõ' ? '' : `${r.loiKhach} ; `}${dau.labelVi || dau.value}`; }
+    }
+    return r;
+  };
+  const traLoiFn = nguoi === 'DOI_KHANG' ? traLoiDoiKhang : taoNguoiTraLoiGiaLap({ nguoi, goiMoHinh: hamMoHinh });
 
   const boKenh = bo === '4so-phan-van' ? [] : ['K_TIEN_LE'];
   const pheuKhongTienLe = boKenh.length
@@ -202,13 +217,10 @@ export async function chayDoHoiThoai({
     const cauHoiTruocChoThua = [];
 
     for (let vong = 0; vong < tranVong; vong += 1) {
-      const kqLuot = await chayMotLuotHoiThoai(soCa, {
-        diBacOpts: {
-          kemRuiRo: false,
-          dungPheu7Kenh: true,
-          ...(pheuKhongTienLe ? { hopNhatUngVien4So: pheuKhongTienLe } : {}),
-        },
-      });
+      const diBacOpts = { kemRuiRo: false, dungPheu7Kenh: true, ...(pheuKhongTienLe ? { hopNhatUngVien4So: pheuKhongTienLe } : {}) };
+      const kqLuot = dieuPhoi === 'ghep-chuoi'
+        ? await chayMotLuotGhepChuoi(soCa, { boKenh, diBacOpts })
+        : await chayMotLuotHoiThoai(soCa, { diBacOpts });
       soCa = kqLuot.soCa;
       loiRaCuoi = kqLuot.loiRa;
 
@@ -352,6 +364,7 @@ export async function chayDoHoiThoai({
     }
   }
 
+  soLieu.dieuPhoi = dieuPhoi;
   soLieu.ms = Date.now() - t0;
   const dat = soLieu.chotSai === 0
     && soLieu.treo === 0
@@ -363,7 +376,7 @@ export async function chayDoHoiThoai({
 
 function inBaoCao({ dat, soLieu, danhSachLoi }) {
   console.log('=== THUOC DO HOI THOAI S7 ===');
-  console.log(`bo=${soLieu.bo} | nguoi=${soLieu.nguoi} | moDauDayDu=${soLieu.moDauDayDu} | tatKiemBangChung=${soLieu.tatKiemBangChung} | soCa=${soLieu.soCa}/${soLieu.tongBo} | ms=${soLieu.ms}`);
+  console.log(`dieuPhoi=${soLieu.dieuPhoi} | bo=${soLieu.bo} | nguoi=${soLieu.nguoi} | moDauDayDu=${soLieu.moDauDayDu} | tatKiemBangChung=${soLieu.tatKiemBangChung} | soCa=${soLieu.soCa}/${soLieu.tongBo} | ms=${soLieu.ms}`);
   console.log('--- Bon so bat buoc bang 0 ---');
   console.log(`chotSai=${soLieu.chotSai} | treo=${soLieu.treo} | cauThamChieu=${soLieu.cauThamChieu} | duKienKhongBangChung=${soLieu.duKienKhongBangChung}`);
   console.log('--- Ket qua ---');
@@ -394,7 +407,8 @@ function phanTichThamSo(argv) {
   const gioiHan = Math.max(0, Number(lay('gioi-han')) || 0);
   const moDauDayDu = argv.includes('--mo-dau-day-du');
   const tatKiemBangChung = argv.includes('--tat-kiem-bang-chung');
-  return { bo, nguoi, buoc, gioiHan, moDauDayDu, tatKiemBangChung };
+  const dieuPhoi = lay('dieu-phoi') || 'bo-di-bac';
+  return { bo, nguoi, buoc, gioiHan, moDauDayDu, tatKiemBangChung, dieuPhoi };
 }
 
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
