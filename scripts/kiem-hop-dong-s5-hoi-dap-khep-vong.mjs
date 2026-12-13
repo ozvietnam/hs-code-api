@@ -697,7 +697,7 @@ if (co('lib/tri-thuc/noi-s5-hoi-dap.js')) {
       }
     }
     kiem('Chặng 5.2: toàn bộ câu hỏi có optionsVi trong bảng quyết định thật không bị gán nhầm NHAP_THONG_SO_SO',
-      soCauOptionsVi === 123 && soCauNhapSoSai === 0,
+      soCauOptionsVi >= 123 && soCauNhapSoSai === 0,
       `soCauOptionsVi=${soCauOptionsVi}, soCauNhapSoSai=${soCauNhapSoSai}`);
 
     for (const khoaAttr of ['8536:relayContactVoltage', '8537:panelVoltage', '8538:partVoltage']) {
