@@ -1,0 +1,3036 @@
+{
+  "heading": "8504",
+  "titleVi": "Máy biến điện (máy biến áp và máy biến dòng), máy biến đổi điện tĩnh (ví dụ, bộ chỉnh lưu) và cuộn cảm",
+  "verified": false,
+  "verifiedBy": null,
+  "verifiedAt": null,
+  "essenceTestVi": "Hàng là chấn lưu đèn phóng; máy biến điện sử dụng điện môi lỏng (tách theo công suất danh định kVA, loại ổn áp từng nấc/đo lường và đầu điện áp cao kV); máy biến điện không dùng điện môi lỏng (tách theo công suất danh định kVA, loại đo lường/quét về/trung tần/đồ chơi/tần số từ 3 MHz/thích ứng/khô phòng nổ và điện áp kV); máy biến đổi điện tĩnh (dùng cho máy xử lý dữ liệu hoặc viễn thông như UPS/PSU/sạc, máy nạp trên 100 kVA, bộ chỉnh lưu khác, bộ nghịch lưu hay loại khác); cuộn cảm khác (cho bộ nguồn máy tính/viễn thông, kiểu con chip hay theo kVA); hay bộ phận của chúng?",
+  "sourceVi": "Biểu thuế 2026 nhóm 85.04 (72 dòng lá): 8504.10 chấn lưu (1 lá); 8504.21/22/23 máy biến điện điện môi lỏng theo mốc 650, 10.000, 15.000, 20.000, 30.000 kVA và 66/110 kV (14 lá); 8504.31/32/33/34 máy biến điện khác theo mốc 1, 5, 10, 16, 500, 10.000, 15.000 kVA và 1/66/110/220 kV kèm nhánh thích ứng và khô phòng nổ (39 lá); 8504.40 máy biến đổi điện tĩnh gồm .11 UPS ADP/viễn thông, .19 loại khác cho ADP/viễn thông, .20 máy nạp trên 100 kVA, .30 bộ chỉnh lưu khác, .40 bộ nghịch lưu, .90 loại khác (6 lá); 8504.50 cuộn cảm khác (5 lá); 8504.90 bộ phận (7 lá). Chú giải chi tiết HS 2022 nhóm 85.04, SEN 2022 nhóm 85.04; tiền lệ 788/TB-TCHQ, 1112/TB-TCHQ, 2307/TB-TCHQ, 2765/TB-TCHQ, 3218/TB-TCHQ, 3219/TB-TCHQ, 3633/TB-TCHQ, 3635/TB-TCHQ, 20320/TB-CHQ, 43049/CHQ-NVTHQ, 1055/TB-TCHQ, 1056/TB-TCHQ, 1907/TB-TCHQ, 1908/TB-TCHQ, 3330–3334/TB-TCHQ, 6965–6968/TB-TCHQ, 1506/TB-TCHQ, 7626–7627/TB-TCHQ.",
+  "inputs": [
+    {
+      "attribute": "goodsKind",
+      "type": "enum",
+      "domain": [
+        "ballast",
+        "transformer",
+        "staticConverter",
+        "inductor",
+        "part"
+      ],
+      "preferOnConflict": "part",
+      "labelVi": "Loại thiết bị điện",
+      "questionVi": "Hàng là loại thiết bị nào: chấn lưu dùng cho đèn phóng hoặc ống phóng; máy biến điện (máy biến áp hoặc máy biến dòng); máy biến đổi điện tĩnh (bộ nguồn, bộ chỉnh lưu, bộ nghịch lưu, UPS, biến tần); cuộn cảm hoặc cuộn kháng; hay bộ phận của các thiết bị trên?",
+      "optionsVi": {
+        "ballast": "Chấn lưu dùng cho đèn phóng hoặc ống phóng",
+        "transformer": "Máy biến điện (máy biến áp, máy biến dòng, máy biến thế)",
+        "staticConverter": "Máy biến đổi điện tĩnh (bộ nguồn, UPS, bộ chỉnh lưu, bộ nghịch lưu, biến tần, bộ sạc…)",
+        "inductor": "Cuộn cảm hoặc cuộn kháng",
+        "part": "Bộ phận của chấn lưu, máy biến điện, máy biến đổi điện tĩnh hoặc cuộn cảm"
+      },
+      "detect": {
+        "ballast": [
+          "chấn lưu đèn phóng",
+          "chấn lưu ống phóng",
+          "chấn lưu đèn huỳnh quang",
+          "chấn lưu điện tử",
+          "chấn lưu sắt từ",
+          "chấn lưu đèn",
+          "chấn lưu",
+          "tăng phô đèn",
+          "tăng phô",
+          "ballast for discharge lamp",
+          "electronic ballast",
+          "magnetic ballast",
+          "fluorescent ballast",
+          "hid ballast",
+          "ballast",
+          "镇流器"
+        ],
+        "transformer": [
+          "máy biến áp đo lường",
+          "máy biến dòng đo lường",
+          "máy biến đổi đo lường",
+          "máy biến áp quét về",
+          "máy biến điện trung tần",
+          "máy biến áp thích ứng",
+          "máy biến áp tăng giảm từng nấc",
+          "máy điều chỉnh điện áp trượt",
+          "máy ổn áp từng nấc",
+          "máy biến áp loại khô phòng nổ",
+          "máy biến áp khô phòng nổ",
+          "máy biến áp ngâm dầu",
+          "máy biến áp phân phối",
+          "máy biến áp lực",
+          "máy biến áp nguồn",
+          "máy biến áp tự ngẫu",
+          "máy biến áp cách ly",
+          "máy biến áp khô",
+          "máy biến áp",
+          "máy biến thế",
+          "máy biến dòng",
+          "máy biến điện",
+          "biến áp đo lường",
+          "biến dòng đo lường",
+          "biến áp quét về",
+          "biến áp trung tần",
+          "biến áp thích ứng",
+          "biến áp tự ngẫu",
+          "biến áp ngâm dầu",
+          "biến áp cách ly",
+          "biến áp điều khiển",
+          "biến áp khô",
+          "biến áp",
+          "biến thế",
+          "biến dòng",
+          "liquid dielectric transformer",
+          "oil immersed transformer",
+          "dry type transformer",
+          "instrument transformer",
+          "current transformer",
+          "potential transformer",
+          "voltage transformer",
+          "flyback transformer",
+          "matching transformer",
+          "step voltage regulator",
+          "slide regulator",
+          "autotransformer",
+          "transformer",
+          "变压器"
+        ],
+        "staticConverter": [
+          "máy biến đổi điện tĩnh",
+          "máy biến đổi tĩnh điện",
+          "thiết bị biến đổi điện tĩnh",
+          "thiết bị biến đổi tĩnh điện",
+          "bộ biến đổi điện tĩnh",
+          "bộ biến đổi tĩnh điện",
+          "bộ nguồn cấp điện liên tục",
+          "bộ lưu điện ups",
+          "bộ cấp nguồn ups",
+          "bộ nguồn chuyển mạch",
+          "bộ cấp nguồn máy chủ",
+          "thiết bị cung cấp nguồn",
+          "bộ nguồn tổ ong",
+          "nguồn tổ ong",
+          "bộ nguồn một chiều",
+          "bộ cấp nguồn điện",
+          "bộ cấp nguồn",
+          "bộ nguồn điện",
+          "bộ nguồn",
+          "mô đun nguồn",
+          "nguồn chuyển mạch",
+          "bộ chỉnh lưu",
+          "chỉnh lưu",
+          "bộ nghịch lưu",
+          "máy nghịch lưu",
+          "bộ kích điện",
+          "bộ khuếch đại servo",
+          "driver động cơ servo",
+          "driver servo",
+          "servo amplifier",
+          "servo drive",
+          "biến tần vfd",
+          "biến tần",
+          "bộ biến tần",
+          "máy nạp ắc quy",
+          "máy nạp ắc qui",
+          "máy nạp pin",
+          "bộ sạc ắc quy",
+          "bộ sạc ắc qui",
+          "củ sạc điện thoại",
+          "bộ sạc điện thoại",
+          "sạc pin điện thoại",
+          "sạc pin máy tính bảng",
+          "sạc pin xe điện",
+          "sạc không dây",
+          "củ sạc nhanh",
+          "củ sạc",
+          "tẩu sạc ô tô",
+          "tẩu sạc",
+          "bộ sạc pin",
+          "bộ sạc điện",
+          "bộ sạc",
+          "bộ chuyển đổi điện áp",
+          "bộ chuyển đổi nguồn",
+          "bộ chuyển nguồn điện",
+          "bộ đổi nguồn",
+          "bộ đổi điện tĩnh",
+          "static converter",
+          "uninterruptible power supply",
+          "power supply unit",
+          "switching mode power supply",
+          "switched mode power supply",
+          "waterproof power supply",
+          "power supply",
+          "psu máy chủ",
+          "psu server",
+          "smps adaptor",
+          "smps adapter",
+          "travel adapter",
+          "travel adaptor",
+          "dc dc converter",
+          "ac dc converter",
+          "rectifier",
+          "inverter",
+          "battery charger",
+          "charger",
+          "ups",
+          "vfd",
+          "开关电源",
+          "整流器",
+          "逆变器",
+          "变频器"
+        ],
+        "inductor": [
+          "cuộn cảm dùng cho bộ nguồn cấp điện",
+          "cuộn cảm dùng cho bộ nguồn",
+          "cuộn cảm cho bộ nguồn",
+          "cuộn cảm dùng cho nguồn",
+          "cuộn cảm cố định kiểu con chip",
+          "cuộn cảm kiểu con chip",
+          "cuộn cảm chip",
+          "cuộn cảm smd",
+          "cuộn cảm dán",
+          "cuộn cảm cố định",
+          "cuộn cảm điện",
+          "cuộn cảm",
+          "kháng bù ngang",
+          "cuộn kháng bù ngang",
+          "cuộn kháng lọc sóng hài",
+          "cuộn kháng hạn chế dòng",
+          "cuộn kháng điện",
+          "cuộn kháng",
+          "choke coil",
+          "chip inductor",
+          "smd inductor",
+          "power inductor",
+          "inductor for power supply",
+          "inductor for power supplies",
+          "shunt reactor",
+          "current limiting reactor",
+          "inductor",
+          "电感器",
+          "电抗器"
+        ],
+        "part": [
+          "tấm tản nhiệt",
+          "cụm tấm tản nhiệt",
+          "ống tản nhiệt đã lắp ráp",
+          "ống tản nhiệt biến áp",
+          "cánh tản nhiệt biến áp",
+          "mạch in pcba cho ups",
+          "mạch in pcba cho",
+          "pcba cho ups",
+          "pcba dùng cho bộ nguồn",
+          "pcba dùng cho",
+          "pcba của bộ nguồn",
+          "pcba của",
+          "mạch in đã lắp ráp dùng cho",
+          "mạch in đã lắp ráp cho",
+          "mạch in đã lắp ráp của",
+          "bo mạch đã lắp ráp dùng cho bộ nguồn",
+          "bo mạch đã lắp ráp của bộ nguồn",
+          "lõi sắt hợp kim vô định hình",
+          "lõi hợp kim vô định hình",
+          "lõi của cuộn cảm dùng cho máy biến thế",
+          "lõi thép của biến áp",
+          "lõi sắt của biến áp",
+          "lõi của biến áp",
+          "lõi sắt biến áp",
+          "lõi thép biến áp",
+          "lõi thép từ biến áp",
+          "lõi từ biến áp",
+          "lõi biến áp",
+          "lõi máy biến áp",
+          "lõi máy biến thế",
+          "vỏ nhựa dùng cho chấn lưu",
+          "vỏ dùng cho chấn lưu",
+          "dùng cho chấn lưu",
+          "vỏ chấn lưu",
+          "bộ phận của chấn lưu",
+          "phụ tùng của chấn lưu",
+          "bộ phận chấn lưu",
+          "phụ tùng chấn lưu",
+          "bộ phận của máy biến áp",
+          "bộ phận của máy biến thế",
+          "bộ phận của máy biến điện",
+          "bộ phận của máy biến dòng",
+          "bộ phận của biến áp",
+          "bộ phận của biến thế",
+          "bộ phận máy biến áp",
+          "bộ phận máy biến điện",
+          "bộ phận biến áp",
+          "phụ tùng máy biến áp",
+          "bộ phận của ups",
+          "bộ phận của bộ biến đổi",
+          "bộ phận bộ biến đổi tĩnh",
+          "bộ phận của bộ nguồn",
+          "bộ phận của cuộn cảm",
+          "bộ phận cuộn cảm",
+          "phụ tùng cuộn cảm",
+          "vỏ máy biến áp",
+          "thùng dầu máy biến áp",
+          "radiator panel for transformer",
+          "transformer radiator",
+          "transformer core",
+          "amorphous alloy core",
+          "assembled printed circuit for",
+          "parts of ballast",
+          "parts of transformer",
+          "parts of static converter",
+          "parts of inductor",
+          "bộ phận của hàng hóa",
+          "phụ tùng biến áp"
+        ]
+      }
+    },
+    {
+      "attribute": "dielectricType",
+      "type": "enum",
+      "domain": [
+        "liquid",
+        "nonLiquid"
+      ],
+      "labelVi": "Loại điện môi máy biến điện",
+      "questionVi": "Máy biến điện này có sử dụng điện môi lỏng (ngâm dầu hoặc chất lỏng cách điện) hay là loại khác không sử dụng điện môi lỏng (biến áp khô, cách điện không khí hoặc nhựa đúc)?",
+      "optionsVi": {
+        "liquid": "Sử dụng điện môi lỏng (máy biến áp ngâm dầu, cách điện bằng chất lỏng)",
+        "nonLiquid": "Không sử dụng điện môi lỏng (máy biến áp khô, cách điện không khí/nhựa đúc, biến áp điện tử…)"
+      },
+      "detect": {
+        "liquid": [
+          "sử dụng điện môi lỏng",
+          "điện môi lỏng",
+          "biến áp dầu",
+          "máy biến áp dầu",
+          "ngâm dầu",
+          "ngâm trong dầu",
+          "cách điện dầu",
+          "chất lỏng cách điện",
+          "liquid dielectric",
+          "oil immersed",
+          "oil filled",
+          "oil cooled",
+          "油浸式"
+        ],
+        "nonLiquid": [
+          "không sử dụng điện môi lỏng",
+          "không dùng điện môi lỏng",
+          "không ngâm dầu",
+          "máy biến áp loại khô phòng nổ",
+          "máy biến áp khô phòng nổ",
+          "loại khô phòng nổ",
+          "máy biến áp loại khô",
+          "máy biến áp khô",
+          "biến áp loại khô",
+          "biến áp khô",
+          "loại khô",
+          "kiểu khô",
+          "đúc nhựa epoxy",
+          "nhựa đúc khô",
+          "cách điện khô",
+          "dry type",
+          "dry transformer",
+          "cast resin",
+          "non liquid dielectric",
+          "干式"
+        ]
+      }
+    },
+    {
+      "attribute": "liquidCapacity",
+      "type": "enum",
+      "domain": [
+        "lte1kva",
+        "gt1To5kva",
+        "gt5To10kva",
+        "gt10To650kva",
+        "gt650To10000kva",
+        "gt10000To15000kva",
+        "gt15000To20000kva",
+        "gt20000To30000kva",
+        "gt30000kva"
+      ],
+      "labelVi": "Công suất danh định máy biến điện điện môi lỏng",
+      "questionVi": "Công suất danh định (kVA) của máy biến điện điện môi lỏng nằm trong khoảng nào?",
+      "optionsVi": {
+        "lte1kva": "Không quá 1 kVA",
+        "gt1To5kva": "Trên 1 kVA đến không quá 5 kVA",
+        "gt5To10kva": "Trên 5 kVA đến không quá 10 kVA",
+        "gt10To650kva": "Trên 10 kVA đến không quá 650 kVA",
+        "gt650To10000kva": "Trên 650 kVA đến không quá 10.000 kVA",
+        "gt10000To15000kva": "Trên 10.000 kVA đến không quá 15.000 kVA",
+        "gt15000To20000kva": "Trên 15.000 kVA đến không quá 20.000 kVA",
+        "gt20000To30000kva": "Trên 20.000 kVA đến không quá 30.000 kVA",
+        "gt30000kva": "Trên 30.000 kVA"
+      },
+      "detect": {
+        "lte1kva": [
+          "không quá 1 kva",
+          "không quá 1kva",
+          "không quá 5 kva",
+          "không quá 5kva",
+          "không quá 10 kva",
+          "không quá 10kva",
+          "không quá 650 kva",
+          "không quá 650kva",
+          "không quá 10.000 kva",
+          "không quá 10000 kva",
+          "không quá 10.000kva",
+          "không quá 10000kva",
+          "không quá 15.000 kva",
+          "không quá 15000 kva",
+          "không quá 15.000kva",
+          "không quá 15000kva",
+          "không quá 20.000 kva",
+          "không quá 20000 kva",
+          "không quá 20.000kva",
+          "không quá 20000kva",
+          "không quá 30.000 kva",
+          "không quá 30000 kva",
+          "không quá 30.000kva",
+          "không quá 30000kva",
+          "dưới 1 kva",
+          "55 va",
+          "100 va",
+          "200 va",
+          "500 va",
+          "0.5 kva",
+          "0,5 kva",
+          "0.8 kva",
+          "1 kva",
+          "1kva"
+        ],
+        "gt1To5kva": [
+          "trên 1 kva nhưng không quá 5 kva",
+          "trên 1 kva đến không quá 5 kva",
+          "trên 1 đến không quá 5 kva",
+          "trên 1 kva không quá 5 kva",
+          "trên 1 kva đến 5 kva",
+          "trên 1 đến 5 kva",
+          "không quá 5 kva",
+          "không quá 5kva",
+          "2 kva",
+          "2kva",
+          "3 kva",
+          "3kva",
+          "4 kva",
+          "5 kva",
+          "5kva"
+        ],
+        "gt5To10kva": [
+          "trên 5 kva nhưng không quá 10 kva",
+          "trên 5 kva đến không quá 10 kva",
+          "trên 5 đến không quá 10 kva",
+          "trên 5 kva không quá 10 kva",
+          "trên 5 kva đến 10 kva",
+          "trên 5 đến 10 kva",
+          "không quá 10 kva",
+          "không quá 10kva",
+          "6 kva",
+          "7.5 kva",
+          "8 kva",
+          "8kva",
+          "10 kva",
+          "10kva"
+        ],
+        "gt10To650kva": [
+          "trên 10 kva nhưng không quá 650 kva",
+          "trên 10 kva đến không quá 650 kva",
+          "trên 10 đến không quá 650 kva",
+          "trên 10 kva không quá 650 kva",
+          "trên 10 kva đến 650 kva",
+          "trên 10 đến 650 kva",
+          "không quá 650 kva",
+          "không quá 650kva",
+          "15 kva",
+          "25 kva",
+          "50 kva",
+          "75 kva",
+          "100 kva",
+          "100kva",
+          "160 kva",
+          "200 kva",
+          "250 kva",
+          "250kva",
+          "320 kva",
+          "400 kva",
+          "500 kva",
+          "500kva",
+          "560 kva",
+          "630 kva",
+          "630kva",
+          "650 kva",
+          "650kva"
+        ],
+        "gt650To10000kva": [
+          "trên 650 kva nhưng không quá 10.000 kva",
+          "trên 650 kva đến không quá 10.000 kva",
+          "trên 650 kva đến không quá 10000 kva",
+          "trên 650 đến không quá 10.000 kva",
+          "trên 650 kva đến 10.000 kva",
+          "trên 650 đến 10.000 kva",
+          "không quá 10.000 kva",
+          "không quá 10000 kva",
+          "không quá 10.000kva",
+          "không quá 10000kva",
+          "750 kva",
+          "800 kva",
+          "1000 kva",
+          "1.000 kva",
+          "1000kva",
+          "1250 kva",
+          "1.250 kva",
+          "1500 kva",
+          "1.500 kva",
+          "1600 kva",
+          "2000 kva",
+          "2.000 kva",
+          "2500 kva",
+          "2.500 kva",
+          "3000 kva",
+          "3.000 kva",
+          "4000 kva",
+          "5000 kva",
+          "5.000 kva",
+          "6300 kva",
+          "6.300 kva",
+          "8000 kva",
+          "8.000 kva",
+          "10000 kva",
+          "10.000 kva",
+          "10000kva",
+          "10 mva",
+          "5 mva",
+          "2 mva"
+        ],
+        "gt10000To15000kva": [
+          "trên 10.000 kva nhưng không quá 15.000 kva",
+          "trên 10.000 kva đến không quá 15.000 kva",
+          "trên 10000 kva đến không quá 15000 kva",
+          "trên 10.000 kva không quá 15.000 kva",
+          "trên 10.000 kva đến 15.000 kva",
+          "trên 10.000 đến 15.000 kva",
+          "không quá 15.000 kva",
+          "không quá 15000 kva",
+          "không quá 15.000kva",
+          "không quá 15000kva",
+          "12000 kva",
+          "12.000 kva",
+          "12500 kva",
+          "12.500 kva",
+          "15000 kva",
+          "15.000 kva",
+          "15000kva",
+          "12 mva",
+          "15 mva"
+        ],
+        "gt15000To20000kva": [
+          "trên 15.000 kva nhưng không quá 20.000 kva",
+          "trên 15.000 kva đến không quá 20.000 kva",
+          "trên 15000 kva đến không quá 20000 kva",
+          "trên 15.000 kva không quá 20.000 kva",
+          "trên 15.000 kva đến 20.000 kva",
+          "trên 15.000 đến 20.000 kva",
+          "không quá 20.000 kva",
+          "không quá 20000 kva",
+          "không quá 20.000kva",
+          "không quá 20000kva",
+          "16000 kva",
+          "16.000 kva",
+          "18000 kva",
+          "18.000 kva",
+          "20000 kva",
+          "20.000 kva",
+          "20000kva",
+          "16 mva",
+          "18 mva",
+          "20 mva"
+        ],
+        "gt20000To30000kva": [
+          "trên 20.000 kva nhưng không quá 30.000 kva",
+          "trên 20.000 kva đến không quá 30.000 kva",
+          "trên 20000 kva đến không quá 30000 kva",
+          "trên 20.000 kva đến 30.000 kva",
+          "trên 20.000 đến 30.000 kva",
+          "không quá 30.000 kva",
+          "không quá 30000 kva",
+          "không quá 30.000kva",
+          "không quá 30000kva",
+          "25000 kva",
+          "25.000 kva",
+          "25000kva",
+          "30000 kva",
+          "30.000 kva",
+          "30000kva",
+          "25 mva",
+          "30 mva"
+        ],
+        "gt30000kva": [
+          "trên 30.000 kva",
+          "trên 30000 kva",
+          "35000 kva",
+          "35.000 kva",
+          "40000 kva",
+          "40.000 kva",
+          "50000 kva",
+          "50.000 kva",
+          "63000 kva",
+          "63.000 kva",
+          "100000 kva",
+          "100.000 kva",
+          "40 mva",
+          "50 mva",
+          "63 mva",
+          "100 mva"
+        ]
+      }
+    },
+    {
+      "attribute": "liquidKind",
+      "type": "enum",
+      "domain": [
+        "stepVoltageRegulator",
+        "instrumentTransformer",
+        "otherLiquid"
+      ],
+      "labelVi": "Chủng loại máy biến điện điện môi lỏng",
+      "questionVi": "Máy biến điện điện môi lỏng này là máy ổn áp từng nấc (biến áp tự ngẫu); máy biến đổi đo lường (biến áp hoặc biến dòng đo lường); hay máy biến điện phân phối hoặc biến áp lực loại khác?",
+      "optionsVi": {
+        "stepVoltageRegulator": "Máy ổn áp từng nấc (biến áp tự ngẫu ngâm dầu)",
+        "instrumentTransformer": "Máy biến đổi đo lường (máy biến áp hoặc máy biến dòng đo lường)",
+        "otherLiquid": "Máy biến điện điện môi lỏng loại khác (biến áp phân phối, biến áp lực…)"
+      },
+      "detect": {
+        "stepVoltageRegulator": [
+          "máy ổn áp từng nấc",
+          "ổn áp từng nấc",
+          "biến áp tự ngẫu",
+          "máy biến áp tự ngẫu",
+          "step voltage regulator",
+          "autotransformer"
+        ],
+        "instrumentTransformer": [
+          "máy biến đổi đo lường",
+          "máy biến áp đo lường",
+          "máy biến dòng đo lường",
+          "biến đổi đo lường",
+          "biến áp đo lường",
+          "biến dòng đo lường",
+          "máy biến dòng điện",
+          "instrument transformer",
+          "current transformer",
+          "voltage transformer",
+          "potential transformer"
+        ],
+        "otherLiquid": [
+          "máy biến áp phân phối",
+          "biến áp phân phối",
+          "máy biến áp lực",
+          "biến áp lực",
+          "máy biến áp nguồn",
+          "biến áp nguồn",
+          "máy biến áp trạm",
+          "biến áp trạm",
+          "máy biến áp thích ứng",
+          "biến áp thích ứng",
+          "matching transformer",
+          "distribution transformer",
+          "power transformer",
+          "loại biến áp dầu thông thường"
+        ]
+      }
+    },
+    {
+      "attribute": "dryCapacity",
+      "type": "enum",
+      "domain": [
+        "lte1kva",
+        "gt1To5kva",
+        "gt5To10kva",
+        "gt10To16kva",
+        "gt16To500kva",
+        "gt500To10000kva",
+        "gt10000To15000kva",
+        "gt15000kva"
+      ],
+      "labelVi": "Công suất danh định máy biến điện không dùng điện môi lỏng",
+      "questionVi": "Công suất danh định (kVA) của máy biến điện không dùng điện môi lỏng nằm trong khoảng nào?",
+      "optionsVi": {
+        "lte1kva": "Không quá 1 kVA",
+        "gt1To5kva": "Trên 1 kVA đến không quá 5 kVA",
+        "gt5To10kva": "Trên 5 kVA đến không quá 10 kVA",
+        "gt10To16kva": "Trên 10 kVA đến không quá 16 kVA",
+        "gt16To500kva": "Trên 16 kVA đến không quá 500 kVA",
+        "gt500To10000kva": "Trên 500 kVA đến không quá 10.000 kVA",
+        "gt10000To15000kva": "Trên 10.000 kVA đến không quá 15.000 kVA",
+        "gt15000kva": "Trên 15.000 kVA"
+      },
+      "detect": {
+        "lte1kva": [
+          "không quá 1 kva",
+          "không quá 1kva",
+          "không quá 5 kva",
+          "không quá 5kva",
+          "không quá 10 kva",
+          "không quá 10kva",
+          "không quá 16 kva",
+          "không quá 16kva",
+          "không quá 500 kva",
+          "không quá 500kva",
+          "không quá 10.000 kva",
+          "không quá 10000 kva",
+          "không quá 10.000kva",
+          "không quá 10000kva",
+          "không quá 15.000 kva",
+          "không quá 15000 kva",
+          "không quá 15.000kva",
+          "không quá 15000kva",
+          "dưới 1 kva",
+          "5 va",
+          "10 va",
+          "20 va",
+          "30 va",
+          "50 va",
+          "100 va",
+          "200 va",
+          "300 va",
+          "500 va",
+          "0.2 kva",
+          "0.5 kva",
+          "0,5 kva",
+          "0.8 kva",
+          "1 kva",
+          "1kva"
+        ],
+        "gt1To5kva": [
+          "trên 1 kva nhưng không quá 5 kva",
+          "trên 1 kva đến không quá 5 kva",
+          "trên 1 đến không quá 5 kva",
+          "trên 1 kva không quá 5 kva",
+          "trên 1 kva đến 5 kva",
+          "trên 1 đến 5 kva",
+          "không quá 5 kva",
+          "không quá 5kva",
+          "2 kva",
+          "2kva",
+          "3 kva",
+          "3kva",
+          "4 kva",
+          "5 kva",
+          "5kva"
+        ],
+        "gt5To10kva": [
+          "trên 5 kva nhưng không quá 10 kva",
+          "trên 5 kva đến không quá 10 kva",
+          "trên 5 đến không quá 10 kva",
+          "trên 5 kva không quá 10 kva",
+          "trên 5 kva đến 10 kva",
+          "trên 5 đến 10 kva",
+          "không quá 10 kva",
+          "không quá 10kva",
+          "6 kva",
+          "7.5 kva",
+          "8 kva",
+          "8kva",
+          "10 kva",
+          "10kva"
+        ],
+        "gt10To16kva": [
+          "trên 10 kva nhưng không quá 16 kva",
+          "trên 10 kva đến không quá 16 kva",
+          "trên 10 đến không quá 16 kva",
+          "trên 10 kva không quá 16 kva",
+          "trên 10 kva đến 16 kva",
+          "trên 10 đến 16 kva",
+          "không quá 16 kva",
+          "không quá 16kva",
+          "12 kva",
+          "12kva",
+          "15 kva",
+          "15kva",
+          "16 kva",
+          "16kva"
+        ],
+        "gt16To500kva": [
+          "trên 16 kva nhưng không quá 500 kva",
+          "trên 16 kva đến không quá 500 kva",
+          "trên 16 đến không quá 500 kva",
+          "trên 16 kva không quá 500 kva",
+          "trên 16 kva đến 500 kva",
+          "trên 16 đến 500 kva",
+          "không quá 500 kva",
+          "không quá 500kva",
+          "20 kva",
+          "25 kva",
+          "30 kva",
+          "50 kva",
+          "75 kva",
+          "100 kva",
+          "100kva",
+          "160 kva",
+          "200 kva",
+          "250 kva",
+          "250kva",
+          "300 kva",
+          "400 kva",
+          "500 kva",
+          "500kva"
+        ],
+        "gt500To10000kva": [
+          "trên 500 kva nhưng không quá 10.000 kva",
+          "trên 500 kva đến không quá 10.000 kva",
+          "trên 500 kva đến không quá 10000 kva",
+          "trên 500 đến không quá 10.000 kva",
+          "trên 500 kva đến 10.000 kva",
+          "trên 500 đến 10.000 kva",
+          "không quá 10.000 kva",
+          "không quá 10000 kva",
+          "không quá 10.000kva",
+          "không quá 10000kva",
+          "630 kva",
+          "750 kva",
+          "800 kva",
+          "1000 kva",
+          "1.000 kva",
+          "1250 kva",
+          "1.250 kva",
+          "1500 kva",
+          "1.500 kva",
+          "2000 kva",
+          "2.000 kva",
+          "2500 kva",
+          "2.500 kva",
+          "3000 kva",
+          "3.000 kva",
+          "5000 kva",
+          "5.000 kva",
+          "8000 kva",
+          "8.000 kva",
+          "10000 kva",
+          "10.000 kva",
+          "2 mva",
+          "5 mva",
+          "10 mva"
+        ],
+        "gt10000To15000kva": [
+          "trên 10.000 kva nhưng không quá 15.000 kva",
+          "trên 10.000 kva đến không quá 15.000 kva",
+          "trên 10000 kva đến không quá 15000 kva",
+          "trên 10.000 kva không quá 15.000 kva",
+          "trên 10.000 kva đến 15.000 kva",
+          "trên 10.000 đến 15.000 kva",
+          "không quá 15.000 kva",
+          "không quá 15000 kva",
+          "không quá 15.000kva",
+          "không quá 15000kva",
+          "12000 kva",
+          "12.000 kva",
+          "12500 kva",
+          "12.500 kva",
+          "15000 kva",
+          "15.000 kva",
+          "12 mva",
+          "15 mva"
+        ],
+        "gt15000kva": [
+          "trên 15.000 kva",
+          "trên 15000 kva",
+          "16000 kva",
+          "16.000 kva",
+          "20000 kva",
+          "20.000 kva",
+          "25000 kva",
+          "25.000 kva",
+          "30000 kva",
+          "30.000 kva",
+          "40000 kva",
+          "40.000 kva",
+          "20 mva",
+          "25 mva",
+          "30 mva"
+        ]
+      }
+    },
+    {
+      "attribute": "hvBand",
+      "type": "enum",
+      "domain": [
+        "lt66kv",
+        "from66ToLt110kv",
+        "gte110kv"
+      ],
+      "labelVi": "Cấp đầu điện áp cao",
+      "questionVi": "Đầu điện áp cao của máy biến điện thuộc mức nào: dưới 66 kV; từ 66 kV đến dưới 110 kV; hay từ 110 kV trở lên?",
+      "optionsVi": {
+        "lt66kv": "Dưới 66 kV (ví dụ hạ thế 0,4 kV hoặc trung thế 6 kV, 10 kV, 22 kV, 35 kV)",
+        "from66ToLt110kv": "Từ 66 kV trở lên nhưng dưới 110 kV (ví dụ 66 kV, 72,5 kV, 88 kV)",
+        "gte110kv": "Từ 110 kV trở lên (ví dụ 110 kV, 132 kV, 220 kV, 500 kV)"
+      },
+      "detect": {
+        "lt66kv": [
+          "dưới 66 kv",
+          "dưới 66kv",
+          "điện áp cao dưới 66 kv",
+          "dưới 110 kv",
+          "dưới 110kv",
+          "380v",
+          "400v",
+          "0.4 kv",
+          "0,4 kv",
+          "6 kv",
+          "10 kv",
+          "11 kv",
+          "15 kv",
+          "22 kv",
+          "22kv",
+          "24 kv",
+          "33 kv",
+          "35 kv",
+          "35kv",
+          "36 kv",
+          "50 kv"
+        ],
+        "from66ToLt110kv": [
+          "từ 66 kv đến dưới 110 kv",
+          "từ 66 kv trở lên nhưng dưới 110 kv",
+          "66 kv đến dưới 110 kv",
+          "dưới 110 kv",
+          "dưới 110kv",
+          "66 kv 0.4 kv",
+          "66 kv 0,4 kv",
+          "66 kv 22 kv",
+          "66 kv 10 kv",
+          "66 kv 6 kv",
+          "66 kv 35 kv",
+          "66 0.4 kv",
+          "66 0,4 kv",
+          "66 22 kv",
+          "66 10 kv",
+          "66 6 kv",
+          "66 35 kv",
+          "66kv 22kv",
+          "66kv 0.4kv",
+          "66 kv",
+          "66kv",
+          "69 kv",
+          "72.5 kv",
+          "72,5 kv",
+          "88 kv",
+          "90 kv",
+          "100 kv"
+        ],
+        "gte110kv": [
+          "từ 110 kv trở lên",
+          "trên 110 kv",
+          "110 kv 72.5 kv",
+          "110 kv 72,5 kv",
+          "110 kv 66 kv",
+          "110 kv 35 kv",
+          "110 kv 22 kv",
+          "110 kv 0.4 kv",
+          "110 kv 0,4 kv",
+          "220 kv 110 kv",
+          "220 kv 66 kv",
+          "220 kv 35 kv",
+          "220 kv 22 kv",
+          "500 kv 220 kv",
+          "110 66 kv",
+          "110 22 kv",
+          "110 35 kv",
+          "110 10 kv",
+          "110 6 kv",
+          "110 0.4 kv",
+          "110 0,4 kv",
+          "220 110 kv",
+          "220 66 kv",
+          "220 22 kv",
+          "220 35 kv",
+          "500 220 kv",
+          "110kv 72.5kv",
+          "110kv 66kv",
+          "110kv 22kv",
+          "110kv 35kv",
+          "110kv 0.4kv",
+          "220kv 110kv",
+          "220kv 66kv",
+          "500kv 220kv",
+          "110 kv",
+          "110kv",
+          "115 kv",
+          "123 kv",
+          "132 kv",
+          "150 kv",
+          "220 kv",
+          "220kv",
+          "230 kv",
+          "230kv",
+          "330 kv",
+          "400 kv",
+          "400kv",
+          "500 kv",
+          "500kv"
+        ]
+      }
+    },
+    {
+      "attribute": "tf31Kind",
+      "type": "enum",
+      "domain": [
+        "instrumentVoltage",
+        "instrumentCurrent",
+        "flyback",
+        "intermediateFreq",
+        "toyModel",
+        "matching",
+        "stepOrSlide",
+        "other31"
+      ],
+      "labelVi": "Loại máy biến điện công suất không quá 1 kVA",
+      "questionVi": "Máy biến điện không dùng điện môi lỏng công suất không quá 1 kVA là loại nào: máy biến áp đo lường; máy biến dòng đo lường; máy biến áp quét về; máy biến điện trung tần; dùng cho đồ chơi hoặc mô hình; biến áp thích ứng phối hợp trở kháng; biến áp tăng giảm từng nấc hoặc điều chỉnh điện áp trượt; hay loại khác?",
+      "optionsVi": {
+        "instrumentVoltage": "Máy biến áp đo lường (VT/PT)",
+        "instrumentCurrent": "Máy biến dòng đo lường (CT)",
+        "flyback": "Máy biến áp quét về (biến áp tần số quét ngược / flyback)",
+        "intermediateFreq": "Máy biến điện trung tần (IF transformer)",
+        "toyModel": "Sử dụng cho đồ chơi, mô hình thu nhỏ hoặc mô hình giải trí tương tự",
+        "matching": "Biến áp thích ứng phối hợp trở kháng (matching transformer)",
+        "stepOrSlide": "Máy biến áp tăng hoặc giảm từng nấc; máy điều chỉnh điện áp trượt",
+        "other31": "Máy biến điện công suất không quá 1 kVA loại khác"
+      },
+      "detect": {
+        "instrumentVoltage": [
+          "máy biến áp đo lường",
+          "biến áp đo lường",
+          "máy biến điện áp đo lường",
+          "voltage transformer",
+          "potential transformer",
+          "measuring voltage transformer"
+        ],
+        "instrumentCurrent": [
+          "máy biến dòng đo lường",
+          "biến dòng đo lường",
+          "máy biến dòng dạng vòng",
+          "biến dòng dạng vòng",
+          "máy biến dòng điện",
+          "máy biến dòng",
+          "biến dòng",
+          "current transformer",
+          "ring type current transformer"
+        ],
+        "flyback": [
+          "máy biến áp quét về",
+          "biến áp quét về",
+          "biến áp tần số quét ngược",
+          "tần số quét ngược",
+          "biến áp cao áp crt",
+          "flyback transformer",
+          "line output transformer"
+        ],
+        "intermediateFreq": [
+          "máy biến điện trung tần",
+          "máy biến áp trung tần",
+          "biến điện trung tần",
+          "biến áp trung tần",
+          "intermediate frequency transformer",
+          "if transformer"
+        ],
+        "toyModel": [
+          "dùng cho đồ chơi",
+          "cho đồ chơi",
+          "mô hình thu nhỏ",
+          "mô hình giải trí",
+          "đồ chơi mô hình",
+          "for toys",
+          "scale models",
+          "recreational models"
+        ],
+        "matching": [
+          "biến áp thích ứng",
+          "máy biến áp thích ứng",
+          "phối hợp trở kháng",
+          "matching transformer",
+          "impedance matching transformer"
+        ],
+        "stepOrSlide": [
+          "tăng giảm từng nấc",
+          "máy biến áp tăng giảm",
+          "biến áp tăng giảm",
+          "máy điều chỉnh điện áp trượt",
+          "điều chỉnh điện áp trượt",
+          "biến áp vô cấp trượt",
+          "step up down transformer",
+          "step up transformer",
+          "step down transformer",
+          "slide regulator",
+          "variac"
+        ],
+        "other31": [
+          "biến áp nguồn nhỏ loại khác",
+          "biến áp xung loại khác",
+          "biến áp cách ly điều khiển",
+          "biến áp công suất nhỏ loại khác",
+          "biến áp không quá 1 kva loại khác",
+          "other transformer lte 1 kva"
+        ]
+      }
+    },
+    {
+      "attribute": "instrumentVoltage",
+      "type": "enum",
+      "domain": [
+        "lt1kv",
+        "from1ToLt66kv",
+        "from66ToLt110kv",
+        "gte110kv"
+      ],
+      "labelVi": "Cấp điện áp của máy biến áp hoặc biến dòng đo lường",
+      "questionVi": "Cấp điện áp đường dây của máy biến áp hoặc biến dòng đo lường thuộc mức nào: dưới 1 kV; từ 1 kV đến dưới 66 kV; từ 66 kV đến dưới 110 kV; hay từ 110 kV trở lên?",
+      "optionsVi": {
+        "lt1kv": "Dưới 1 kV (hạ thế, ví dụ 220 V, 380 V, 600 V, 0,66 kV)",
+        "from1ToLt66kv": "Từ 1 kV trở lên nhưng dưới 66 kV (ví dụ 6 kV, 10 kV, 22 kV, 35 kV)",
+        "from66ToLt110kv": "Từ 66 kV trở lên nhưng dưới 110 kV (ví dụ 66 kV, 72,5 kV)",
+        "gte110kv": "Từ 110 kV trở lên (ví dụ 110 kV, 220 kV, 500 kV)"
+      },
+      "detect": {
+        "lt1kv": [
+          "dưới 1 kv",
+          "dưới 1kv",
+          "hạ thế",
+          "0.4 kv",
+          "0,4 kv",
+          "0.66 kv",
+          "0,66 kv",
+          "0.72 kv",
+          "220v",
+          "380v",
+          "400v",
+          "600v",
+          "660v",
+          "low voltage"
+        ],
+        "from1ToLt66kv": [
+          "từ 1 kv đến dưới 66 kv",
+          "từ 1 kv trở lên nhưng dưới 66 kv",
+          "1 kv đến dưới 66 kv",
+          "3 kv",
+          "6 kv",
+          "10 kv",
+          "11 kv",
+          "15 kv",
+          "22 kv",
+          "22kv",
+          "24 kv",
+          "33 kv",
+          "35 kv",
+          "35kv",
+          "36 kv"
+        ],
+        "from66ToLt110kv": [
+          "từ 66 kv đến dưới 110 kv",
+          "từ 66 kv trở lên nhưng dưới 110 kv",
+          "66 kv đến dưới 110 kv",
+          "66 kv",
+          "66kv",
+          "69 kv",
+          "72.5 kv",
+          "72,5 kv",
+          "88 kv"
+        ],
+        "gte110kv": [
+          "từ 110 kv trở lên",
+          "trên 220 kv",
+          "trên 220kv",
+          "vượt quá 220 kv",
+          "vượt quá 220kv",
+          "vượt 220 kv",
+          "vượt 220kv",
+          "lớn hơn 220 kv",
+          "lớn hơn 220kv",
+          "110 kv",
+          "110kv",
+          "115 kv",
+          "123 kv",
+          "132 kv",
+          "220 kv",
+          "220kv",
+          "230 kv",
+          "230kv",
+          "330 kv",
+          "330kv",
+          "400 kv",
+          "400kv",
+          "500 kv",
+          "500kv"
+        ]
+      }
+    },
+    {
+      "attribute": "ringCtLte220kv",
+      "type": "enum",
+      "domain": [
+        "yes",
+        "no"
+      ],
+      "preferOnConflict": "no",
+      "labelVi": "Biến dòng dạng vòng cho đường dây không quá 220 kV",
+      "questionVi": "Máy biến dòng đo lường dùng cho đường dây từ 110 kV trở lên này có phải loại dạng vòng dùng cho đường dây có điện áp không quá 220 kV không?",
+      "optionsVi": {
+        "yes": "Có — máy biến dòng dạng vòng dùng cho đường dây có điện áp không quá 220 kV",
+        "no": "Không — loại kết cấu khác (không phải dạng vòng) hoặc dùng cho đường dây trên 220 kV"
+      },
+      "detect": {
+        "yes": [
+          "dạng vòng dùng cho đường dây không quá 220 kv",
+          "dạng vòng 110 kv",
+          "dạng vòng 220 kv",
+          "biến dòng dạng vòng",
+          "dạng vòng",
+          "ring type current transformer",
+          "ring type"
+        ],
+        "no": [
+          "không phải dạng vòng",
+          "kiểu trụ đứng",
+          "kiểu sứ đứng",
+          "dạng thanh cái",
+          "trên 220 kv",
+          "trên 220kv",
+          "vượt quá 220 kv",
+          "vượt quá 220kv",
+          "vượt 220 kv",
+          "vượt 220kv",
+          "lớn hơn 220 kv",
+          "lớn hơn 220kv",
+          "230 kv",
+          "230kv",
+          "330 kv",
+          "330kv",
+          "400 kv",
+          "400kv",
+          "500 kv",
+          "500kv",
+          "non ring type",
+          "post type current transformer"
+        ]
+      }
+    },
+    {
+      "attribute": "tf32Kind",
+      "type": "enum",
+      "domain": [
+        "instrumentMatching",
+        "instrumentOther",
+        "toyModel",
+        "minFreq3Mhz",
+        "matching",
+        "other32"
+      ],
+      "labelVi": "Loại máy biến điện công suất trên 1 đến 16 kVA",
+      "questionVi": "Máy biến điện không dùng điện môi lỏng công suất trên 1 đến 16 kVA thuộc loại nào: máy biến đổi đo lường loại thích ứng; máy biến đổi đo lường loại khác; dùng cho đồ chơi hoặc mô hình; loại có tần số tối thiểu 3 MHz; biến áp thích ứng không phải đo lường; hay máy biến điện loại khác?",
+      "optionsVi": {
+        "instrumentMatching": "Máy biến đổi đo lường (biến áp hoặc biến dòng) loại thích ứng phối hợp trở kháng",
+        "instrumentOther": "Máy biến đổi đo lường (biến áp hoặc biến dòng) loại khác",
+        "toyModel": "Sử dụng cho đồ chơi, mô hình thu nhỏ hoặc mô hình giải trí tương tự",
+        "minFreq3Mhz": "Loại khác có tần số hoạt động từ 3 MHz trở lên",
+        "matching": "Biến áp thích ứng phối hợp trở kháng (không phải đo lường)",
+        "other32": "Máy biến điện không dùng điện môi lỏng loại khác"
+      },
+      "detect": {
+        "instrumentMatching": [
+          "máy biến đổi đo lường thích ứng",
+          "biến đổi đo lường thích ứng",
+          "biến áp đo lường thích ứng",
+          "biến dòng đo lường thích ứng",
+          "instrument matching transformer"
+        ],
+        "instrumentOther": [
+          "máy biến đổi đo lường",
+          "máy biến áp đo lường",
+          "máy biến dòng đo lường",
+          "biến đổi đo lường",
+          "biến áp đo lường",
+          "biến dòng đo lường",
+          "instrument transformer"
+        ],
+        "toyModel": [
+          "dùng cho đồ chơi",
+          "cho đồ chơi",
+          "mô hình thu nhỏ",
+          "mô hình giải trí",
+          "for toys",
+          "scale models"
+        ],
+        "minFreq3Mhz": [
+          "tần số tối thiểu 3 mhz",
+          "tần số từ 3 mhz trở lên",
+          "tần số 3 mhz",
+          "tần số 5 mhz",
+          "tần số 10 mhz",
+          "tần số 13.56 mhz",
+          "3 mhz",
+          "3mhz",
+          "5 mhz",
+          "10 mhz",
+          "minimum frequency of 3 mhz"
+        ],
+        "matching": [
+          "biến áp thích ứng",
+          "máy biến áp thích ứng",
+          "phối hợp trở kháng",
+          "matching transformer"
+        ],
+        "other32": [
+          "biến áp khô công nghiệp thông thường",
+          "biến áp khô cách ly",
+          "biến áp khô 3 pha thông thường",
+          "biến áp khô loại khác",
+          "biến áp không phải đo lường loại khác",
+          "other dry transformer"
+        ]
+      }
+    },
+    {
+      "attribute": "tfHighPowerVariant",
+      "type": "enum",
+      "domain": [
+        "matching",
+        "explosionProofDry",
+        "otherDry"
+      ],
+      "labelVi": "Biến thể máy biến điện công suất trên 16 kVA",
+      "questionVi": "Máy biến điện không dùng điện môi lỏng công suất trên 16 kVA là biến áp thích ứng phối hợp trở kháng; máy biến áp loại khô phòng nổ; hay loại khô thông thường khác?",
+      "optionsVi": {
+        "matching": "Biến áp thích ứng phối hợp trở kháng (matching transformer)",
+        "explosionProofDry": "Máy biến áp loại khô phòng nổ (dùng môi trường dễ cháy nổ, hầm mỏ…)",
+        "otherDry": "Máy biến điện không dùng điện môi lỏng loại khác (biến áp khô phân phối/nguồn thông thường)"
+      },
+      "detect": {
+        "matching": [
+          "biến áp thích ứng",
+          "máy biến áp thích ứng",
+          "phối hợp trở kháng",
+          "matching transformer"
+        ],
+        "explosionProofDry": [
+          "máy biến áp loại khô phòng nổ",
+          "máy biến áp khô phòng nổ",
+          "biến áp khô phòng nổ",
+          "loại khô phòng nổ",
+          "phòng nổ",
+          "chống cháy nổ",
+          "explosion proof dry transformer",
+          "explosion proof"
+        ],
+        "otherDry": [
+          "biến áp khô phân phối",
+          "máy biến áp khô phân phối",
+          "biến áp khô thông thường",
+          "biến áp khô loại khác",
+          "biến áp khô trạm",
+          "biến áp khô nhựa đúc thông thường",
+          "biến áp đúc nhựa epoxy thông thường",
+          "standard dry type transformer",
+          "other dry transformer"
+        ]
+      }
+    },
+    {
+      "attribute": "converterType",
+      "type": "enum",
+      "domain": [
+        "upsAdpTelecom",
+        "otherAdpTelecom",
+        "batteryChargerGt100kva",
+        "otherRectifier",
+        "inverter",
+        "otherConverter"
+      ],
+      "labelVi": "Loại máy biến đổi điện tĩnh",
+      "questionVi": "Máy biến đổi điện tĩnh này thuộc loại nào: bộ nguồn cấp điện liên tục (UPS) dùng cho máy xử lý dữ liệu hoặc thiết bị viễn thông; bộ nguồn/sạc khác dùng cho máy xử lý dữ liệu hoặc thiết bị viễn thông; máy nạp ắc quy/pin công suất trên 100 kVA; bộ chỉnh lưu AC sang DC khác; bộ nghịch lưu DC sang AC; hay loại khác (UPS dân dụng, DC-DC, biến tần AC-DC-AC, nguồn chuyển mạch tivi…)?",
+      "optionsVi": {
+        "upsAdpTelecom": "Bộ nguồn cấp điện liên tục (UPS) dùng cho máy xử lý dữ liệu tự động hoặc thiết bị viễn thông",
+        "otherAdpTelecom": "Bộ nguồn, PSU máy chủ, bộ sạc/adapter khác dùng cho máy tính hoặc thiết bị viễn thông",
+        "batteryChargerGt100kva": "Máy nạp ắc quy, pin có công suất danh định trên 100 kVA",
+        "otherRectifier": "Bộ chỉnh lưu AC sang DC khác (không dùng cho máy tính hay thiết bị viễn thông)",
+        "inverter": "Bộ nghịch lưu (chuyển đổi điện một chiều DC sang xoay chiều AC)",
+        "otherConverter": "Máy biến đổi điện tĩnh loại khác (UPS dân dụng, bộ đổi DC-DC, biến tần VFD/servo AC-DC-AC, SMPS tivi…)"
+      },
+      "detect": {
+        "upsAdpTelecom": [
+          "ups cho máy chủ viễn thông",
+          "ups cho máy chủ",
+          "ups cho trung tâm dữ liệu",
+          "ups cho máy xử lý dữ liệu",
+          "ups cho máy tính",
+          "ups cho thiết bị viễn thông",
+          "ups dùng cho máy chủ",
+          "ups dùng cho máy tính",
+          "ups dùng cho viễn thông",
+          "ups máy chủ",
+          "ups viễn thông",
+          "bộ lưu điện ups cho máy chủ",
+          "bộ lưu điện ups cho máy tính",
+          "ups for server",
+          "ups for telecom",
+          "ups for data processing",
+          "ups for adp"
+        ],
+        "otherAdpTelecom": [
+          "power supply unit for server",
+          "switching mode power supply adapter cho máy chủ",
+          "psu for server",
+          "psu máy chủ",
+          "psu server",
+          "bộ nguồn máy chủ bộ chỉnh lưu",
+          "bộ chỉnh lưu dùng cho thiết bị viễn thông",
+          "bộ chỉnh lưu cho thiết bị viễn thông",
+          "chỉnh lưu viễn thông",
+          "bộ cấp nguồn cho máy chủ",
+          "thiết bị cung cấp nguồn cho máy chủ",
+          "bộ nguồn cho máy chủ",
+          "bộ nguồn máy chủ",
+          "bộ nguồn máy tính",
+          "nguồn máy tính",
+          "bộ nguồn cho thiết bị viễn thông",
+          "bộ nguồn viễn thông",
+          "bộ nguồn sạc điện thoại",
+          "sạc pin điện thoại di động",
+          "sạc pin điện thoại",
+          "sạc điện thoại di động",
+          "sạc điện thoại",
+          "củ sạc điện thoại di động",
+          "củ sạc điện thoại",
+          "bộ sạc điện thoại",
+          "tẩu sạc điện thoại",
+          "sạc pin máy tính bảng",
+          "sạc pin máy tính xách tay",
+          "sạc laptop",
+          "adapter laptop",
+          "adapter máy tính",
+          "charger for mobile phone",
+          "phone charger",
+          "laptop power adapter",
+          "computer power supply",
+          "telecom rectifier",
+          "telecom power supply"
+        ],
+        "batteryChargerGt100kva": [
+          "máy nạp ắc quy trên 100 kva",
+          "máy nạp ắc qui trên 100 kva",
+          "máy nạp pin trên 100 kva",
+          "bộ sạc ắc quy trên 100 kva",
+          "máy nạp ắc quy công suất 120 kva",
+          "máy nạp ắc quy công suất 150 kva",
+          "máy nạp ắc quy công suất 200 kva",
+          "máy nạp ắc qui công suất 150 kva",
+          "máy nạp pin công suất 150 kva",
+          "máy nạp pin 150 kva",
+          "battery charger over 100 kva",
+          "battery charger exceeding 100 kva"
+        ],
+        "otherRectifier": [
+          "bộ chỉnh lưu ac dc cho tủ điện",
+          "chỉnh lưu ac dc cho tủ điện",
+          "bộ chỉnh lưu ac sang dc cho tủ điện",
+          "bộ chỉnh lưu cho tủ điện",
+          "chỉnh lưu cho tủ điện",
+          "bộ chỉnh lưu cho đèn led",
+          "chỉnh lưu ac dc cho đèn led",
+          "smps adaptor cho đèn led",
+          "smps adaptor chỉnh lưu ac dc cho tấm thảm nhiệt",
+          "smps adaptor cho tấm thảm nhiệt",
+          "bộ chuyển đổi điện áp smps adaptor chỉnh lưu ac dc",
+          "bộ chỉnh lưu công nghiệp",
+          "chỉnh lưu công nghiệp",
+          "bộ chỉnh lưu mạ điện",
+          "chỉnh lưu mạ điện",
+          "bộ chỉnh lưu cho máy hàn",
+          "chỉnh lưu cho máy hàn",
+          "bộ chỉnh lưu không dùng cho máy tính",
+          "bộ chỉnh lưu không dùng cho viễn thông",
+          "bộ chỉnh lưu khác",
+          "mô đun chỉnh lưu trạm sạc",
+          "mô đun nguồn chỉnh lưu trạm sạc",
+          "waterproof power supply chỉnh lưu",
+          "industrial rectifier",
+          "electroplating rectifier",
+          "ac dc rectifier for industrial cabinet",
+          "ac dc rectifier for led"
+        ],
+        "inverter": [
+          "bộ nghịch lưu năng lượng mặt trời",
+          "bộ nghịch lưu điện mặt trời",
+          "máy nghịch lưu năng lượng mặt trời",
+          "bộ nghịch lưu hòa lưới",
+          "bộ nghịch lưu dc sang ac",
+          "bộ nghịch lưu dc ac",
+          "bộ nghịch lưu",
+          "máy nghịch lưu",
+          "nghịch lưu",
+          "kích điện dc sang ac",
+          "bộ kích điện 12v sang 220v",
+          "bộ kích điện 24v sang 220v",
+          "solar inverter",
+          "pv inverter",
+          "grid tie inverter",
+          "hybrid inverter",
+          "dc ac inverter",
+          "power inverter",
+          "sạc không dây magsafe"
+        ],
+        "otherConverter": [
+          "ups dùng cho dân dụng",
+          "ups dân dụng",
+          "bộ nguồn cấp điện liên tục ups dân dụng",
+          "bộ lưu điện ups dân dụng",
+          "bộ khuếch đại servo biến tần ac dc ac",
+          "bộ khuếch đại servo biến tần",
+          "servo amplifier biến tần ac dc ac",
+          "biến tần ac dc ac",
+          "biến tần vfd",
+          "bộ biến tần vfd",
+          "variable frequency drive",
+          "bộ nguồn chuyển mạch smps cho màn hình tivi",
+          "bộ nguồn chuyển mạch dùng cho màn hình tivi",
+          "bộ nguồn chuyển mạch cho màn hình tivi",
+          "nguồn chuyển mạch cho màn hình tivi",
+          "smps adaptor cho màn hình tivi",
+          "smps adapter cho màn hình tivi",
+          "smps cho màn hình tivi",
+          "bộ chuyển đổi dc dc",
+          "bộ chuyển nguồn điện một chiều dc dc",
+          "bộ chuyển nguồn điện 1 chiều",
+          "dc dc converter",
+          "máy nạp ắc quy không quá 100 kva",
+          "sạc pin xe máy điện",
+          "sạc pin xe đạp điện",
+          "bộ nguồn đèn led dân dụng loại khác",
+          "bộ biến đổi tĩnh điện loại khác"
+        ]
+      }
+    },
+    {
+      "attribute": "inductorKind",
+      "type": "enum",
+      "domain": [
+        "adpTelecomPower",
+        "chipType",
+        "otherLte2500kva",
+        "otherGt2500To10000kva",
+        "otherGt10000kva"
+      ],
+      "preferOnConflict": "adpTelecomPower",
+      "labelVi": "Loại và công suất cuộn cảm hoặc cuộn kháng",
+      "questionVi": "Cuộn cảm hoặc cuộn kháng này thuộc loại nào: dùng cho bộ nguồn máy xử lý dữ liệu hoặc thiết bị viễn thông; cuộn cảm cố định kiểu con chip; hay cuộn cảm/cuộn kháng loại khác theo mức công suất danh định (không quá 2.500 kVA, trên 2.500 đến 10.000 kVA, hay trên 10.000 kVA)?",
+      "optionsVi": {
+        "adpTelecomPower": "Dùng cho bộ nguồn cấp điện của máy xử lý dữ liệu tự động hoặc thiết bị viễn thông",
+        "chipType": "Cuộn cảm cố định kiểu con chip (chip inductor / SMD)",
+        "otherLte2500kva": "Cuộn cảm hoặc cuộn kháng loại khác có công suất danh định không quá 2.500 kVA",
+        "otherGt2500To10000kva": "Cuộn cảm hoặc cuộn kháng loại khác có công suất danh định trên 2.500 kVA đến không quá 10.000 kVA",
+        "otherGt10000kva": "Cuộn cảm hoặc cuộn kháng loại khác có công suất danh định trên 10.000 kVA"
+      },
+      "detect": {
+        "adpTelecomPower": [
+          "cuộn cảm cố định kiểu con chip dùng cho bộ nguồn máy tính",
+          "cuộn cảm chip dùng cho bộ nguồn máy tính",
+          "dùng cho bộ nguồn máy tính",
+          "dùng cho bộ nguồn máy xử lý dữ liệu",
+          "dùng cho bộ nguồn thiết bị viễn thông",
+          "bộ nguồn máy xử lý dữ liệu",
+          "bộ nguồn thiết bị viễn thông",
+          "cho nguồn máy chủ",
+          "for power supplies for adp",
+          "for telecom power supply"
+        ],
+        "chipType": [
+          "cuộn cảm cố định kiểu con chip",
+          "kiểu con chip",
+          "dạng con chip",
+          "cuộn cảm chip",
+          "cuộn cảm smd",
+          "cuộn cảm dán bề mặt",
+          "chip type fixed inductor",
+          "chip inductor",
+          "smd inductor"
+        ],
+        "otherLte2500kva": [
+          "không quá 2.500 kva",
+          "không quá 2500 kva",
+          "dưới 2.500 kva",
+          "50 kva",
+          "100 kva",
+          "250 kva",
+          "500 kva",
+          "1000 kva",
+          "1.000 kva",
+          "2000 kva",
+          "2.000 kva",
+          "2500 kva",
+          "2.500 kva"
+        ],
+        "otherGt2500To10000kva": [
+          "trên 2.500 kva đến 10.000 kva",
+          "trên 2.500 kva nhưng không quá 10.000 kva",
+          "3000 kva",
+          "3.000 kva",
+          "4000 kva",
+          "5000 kva",
+          "5.000 kva",
+          "6000 kva",
+          "8000 kva",
+          "8.000 kva",
+          "10000 kva",
+          "10.000 kva",
+          "5 mvar",
+          "8 mvar"
+        ],
+        "otherGt10000kva": [
+          "trên 10.000 kva",
+          "trên 10000 kva",
+          "15000 kva",
+          "15.000 kva",
+          "20000 kva",
+          "20.000 kva",
+          "30000 kva",
+          "50000 kva",
+          "65 mvar",
+          "65mvar",
+          "50 mvar",
+          "25 mvar",
+          "15 mvar"
+        ]
+      }
+    },
+    {
+      "attribute": "partTarget",
+      "type": "enum",
+      "domain": [
+        "ballastPart",
+        "adpTelecomPcb",
+        "transformerLte10000kva",
+        "transformerGt10000kva",
+        "otherPart"
+      ],
+      "labelVi": "Thiết bị đích của bộ phận",
+      "questionVi": "Bộ phận này dùng cho thiết bị nào: bộ phận của chấn lưu đèn phóng; mạch in đã lắp ráp dùng cho bộ nguồn, UPS hoặc cuộn cảm của máy xử lý dữ liệu hoặc thiết bị viễn thông; bộ phận dùng cho máy biến điện công suất không quá 10.000 kVA; bộ phận dùng cho máy biến điện công suất trên 10.000 kVA; hay bộ phận của bộ biến đổi tĩnh điện hoặc cuộn cảm loại khác?",
+      "optionsVi": {
+        "ballastPart": "Bộ phận của chấn lưu đèn phóng hoặc ống phóng",
+        "adpTelecomPcb": "Mạch in đã lắp ráp dùng cho bộ nguồn, UPS hoặc cuộn cảm của máy xử lý dữ liệu hoặc thiết bị viễn thông",
+        "transformerLte10000kva": "Bộ phận dùng cho máy biến điện có công suất không quá 10.000 kVA",
+        "transformerGt10000kva": "Bộ phận dùng cho máy biến điện có công suất trên 10.000 kVA",
+        "otherPart": "Bộ phận dùng cho bộ biến đổi điện tĩnh, cuộn cảm hoặc thiết bị loại khác"
+      },
+      "detect": {
+        "ballastPart": [
+          "vỏ nhựa dùng cho chấn lưu",
+          "vỏ dùng cho chấn lưu",
+          "vỏ chấn lưu",
+          "bộ phận của chấn lưu",
+          "phụ tùng của chấn lưu",
+          "bộ phận chấn lưu",
+          "phụ tùng chấn lưu",
+          "dùng cho chấn lưu",
+          "parts of ballast"
+        ],
+        "adpTelecomPcb": [
+          "mạch in pcba cho ups máy chủ",
+          "mạch in pcba cho ups viễn thông",
+          "mạch in pcba cho ups máy tính",
+          "pcba cho ups máy chủ",
+          "pcba cho ups viễn thông",
+          "pcba cho ups máy tính",
+          "pcba dùng cho ups máy chủ",
+          "pcba dùng cho ups viễn thông",
+          "pcba dùng cho ups máy tính",
+          "mạch in đã lắp ráp dùng cho ups máy chủ",
+          "mạch in đã lắp ráp dùng cho ups viễn thông",
+          "mạch in đã lắp ráp cho ups máy chủ",
+          "mạch in đã lắp ráp cho ups viễn thông",
+          "mạch in đã lắp ráp dùng cho bộ nguồn máy chủ",
+          "mạch in đã lắp ráp dùng cho bộ nguồn máy tính",
+          "mạch in đã lắp ráp dùng cho bộ nguồn thiết bị viễn thông",
+          "mạch in đã lắp ráp dùng cho cuộn cảm nguồn máy tính",
+          "bo mạch đã lắp ráp dùng cho bộ nguồn máy tính",
+          "pcba dùng cho bộ nguồn máy chủ",
+          "pcba của bộ nguồn viễn thông",
+          "assembled printed circuit for server power supply",
+          "assembled printed circuit for telecom power",
+          "8504.40.11",
+          "8504.40.19",
+          "8504.50.10",
+          "85044011",
+          "85044019",
+          "85045010"
+        ],
+        "transformerLte10000kva": [
+          "máy biến áp có công suất không quá 10.000 kva",
+          "máy biến áp công suất không quá 10.000 kva",
+          "máy biến áp có công suất dưới 10.000 kva",
+          "máy biến áp dưới 10.000 kva",
+          "biến áp không quá 10.000 kva",
+          "biến áp dưới 10.000 kva",
+          "biến áp phân phối 1.000 kva",
+          "biến áp phân phối 2.500 kva",
+          "biến áp 500 kva",
+          "biến áp 1.000 kva",
+          "biến áp 1000 kva",
+          "biến áp 2.000 kva",
+          "biến áp 5.000 kva",
+          "biến áp 10.000 kva",
+          "transformer not exceeding 10000 kva"
+        ],
+        "transformerGt10000kva": [
+          "máy biến áp có công suất trên 10.000 kva",
+          "máy biến áp công suất trên 10.000 kva",
+          "máy biến điện công suất trên 10.000 kva",
+          "biến áp trên 10.000 kva",
+          "biến áp nguồn 15.000 kva",
+          "biến áp nguồn 25.000 kva",
+          "biến áp lực 25.000 kva",
+          "biến áp lực 40.000 kva",
+          "biến áp 15.000 kva",
+          "biến áp 20.000 kva",
+          "biến áp 25.000 kva",
+          "biến áp 40.000 kva",
+          "biến áp 63 mva",
+          "transformer exceeding 10000 kva"
+        ],
+        "otherPart": [
+          "pcba cho ups dân dụng",
+          "pcba dùng cho ups dân dụng",
+          "mạch in pcba cho ups dân dụng",
+          "mạch in đã lắp ráp dùng cho ups dân dụng",
+          "mạch in đã lắp ráp cho ups dân dụng",
+          "bộ phận của ups dân dụng",
+          "bộ phận của bộ biến đổi tĩnh điện",
+          "bộ phận của bộ biến đổi điện tĩnh",
+          "bộ phận bộ biến đổi tĩnh",
+          "bộ phận của bộ chỉnh lưu",
+          "bộ phận của bộ nghịch lưu",
+          "bộ phận của biến tần",
+          "bộ phận của cuộn cảm",
+          "phụ tùng cuộn cảm",
+          "parts of static converter",
+          "parts of inductor"
+        ]
+      }
+    },
+    {
+      "attribute": "transformerPartForm",
+      "type": "enum",
+      "domain": [
+        "radiatorPanel",
+        "otherTransformerPart"
+      ],
+      "labelVi": "Dạng bộ phận của máy biến điện",
+      "questionVi": "Bộ phận máy biến điện này là tấm, cụm tấm tản nhiệt hoặc ống tản nhiệt đã lắp ráp thành dạng tấm phẳng dùng cho biến áp phân phối và biến áp nguồn; hay là bộ phận máy biến điện loại khác (như lõi từ, cuộn dây, vỏ thùng)?",
+      "optionsVi": {
+        "radiatorPanel": "Tấm, cụm tấm tản nhiệt hoặc ống tản nhiệt đã lắp ráp thành dạng tấm phẳng/cụm tấm",
+        "otherTransformerPart": "Bộ phận máy biến điện loại khác (lõi sắt từ, lõi hợp kim vô định hình, cuộn dây, vỏ thùng…)"
+      },
+      "detect": {
+        "radiatorPanel": [
+          "tấm tản nhiệt",
+          "cụm tấm tản nhiệt",
+          "ống tản nhiệt đã lắp ráp",
+          "ống tản nhiệt biến áp",
+          "cánh tản nhiệt biến áp",
+          "radiator panel",
+          "radiator assembly",
+          "transformer radiator"
+        ],
+        "otherTransformerPart": [
+          "lõi sắt hợp kim vô định hình",
+          "lõi hợp kim vô định hình",
+          "lõi thép của biến áp",
+          "lõi sắt của biến áp",
+          "lõi của biến áp",
+          "lõi sắt biến áp",
+          "lõi thép biến áp",
+          "lõi thép từ biến áp",
+          "lõi từ biến áp",
+          "lõi biến áp",
+          "lõi máy biến áp",
+          "lõi máy biến thế",
+          "vỏ máy biến áp",
+          "thùng dầu máy biến áp",
+          "cuộn dây biến áp",
+          "transformer core",
+          "amorphous alloy core",
+          "other transformer part"
+        ]
+      }
+    }
+  ],
+  "hitPolicy": "PRIORITY",
+  "rules": [
+    {
+      "id": "r-10-00-ballast",
+      "priority": 80,
+      "when": {
+        "goodsKind": "ballast"
+      },
+      "hs": "85041000",
+      "gir": "GIR 6",
+      "reasonVi": "Chấn lưu dùng cho đèn phóng hoặc ống phóng → 8504.10.00.",
+      "source": "Biểu thuế 2026 dòng 8504.10.00"
+    },
+    {
+      "id": "r-21-11-liquid-inst-lte1-gte110",
+      "priority": 78,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "lte1kva",
+        "liquidKind": "instrumentTransformer",
+        "hvBand": "gte110kv"
+      },
+      "hs": "85042111",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường dùng điện môi lỏng công suất danh định không quá 1 kVA và đầu điện áp cao từ 110 kV trở lên → 8504.21.11.",
+      "source": "Biểu thuế 2026 dòng 8504.21.11; SEN 2022"
+    },
+    {
+      "id": "r-21-19-liquid-step",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": {
+          "in": [
+            "lte1kva",
+            "gt1To5kva",
+            "gt5To10kva",
+            "gt10To650kva"
+          ]
+        },
+        "liquidKind": "stepVoltageRegulator"
+      },
+      "hs": "85042119",
+      "gir": "GIR 6",
+      "reasonVi": "Máy ổn áp từng nấc (biến áp tự ngẫu) dùng điện môi lỏng công suất không quá 650 kVA → 8504.21.19.",
+      "source": "Biểu thuế 2026 dòng 8504.21.19; SEN 2022"
+    },
+    {
+      "id": "r-21-19-liquid-inst-lte1-lt110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "lte1kva",
+        "liquidKind": "instrumentTransformer",
+        "hvBand": {
+          "in": [
+            "lt66kv",
+            "from66ToLt110kv"
+          ]
+        }
+      },
+      "hs": "85042119",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường dùng điện môi lỏng công suất không quá 1 kVA nhưng đầu điện áp cao dưới 110 kV → 8504.21.19.",
+      "source": "Biểu thuế 2026 dòng 8504.21.19; SEN 2022"
+    },
+    {
+      "id": "r-21-19-liquid-inst-1to5",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt1To5kva",
+        "liquidKind": "instrumentTransformer"
+      },
+      "hs": "85042119",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường dùng điện môi lỏng công suất trên 1 kVA đến không quá 5 kVA → 8504.21.19.",
+      "source": "Biểu thuế 2026 dòng 8504.21.19; SEN 2022"
+    },
+    {
+      "id": "r-21-92-liquid-gt10-gte110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt10To650kva",
+        "liquidKind": {
+          "in": [
+            "instrumentTransformer",
+            "otherLiquid"
+          ]
+        },
+        "hvBand": "gte110kv"
+      },
+      "hs": "85042192",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất trên 10 đến 650 kVA và đầu điện áp cao từ 110 kV trở lên → 8504.21.92.",
+      "source": "Biểu thuế 2026 dòng 8504.21.92; SEN 2022"
+    },
+    {
+      "id": "r-21-93-liquid-gt10-66to110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt10To650kva",
+        "liquidKind": {
+          "in": [
+            "instrumentTransformer",
+            "otherLiquid"
+          ]
+        },
+        "hvBand": "from66ToLt110kv"
+      },
+      "hs": "85042193",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất trên 10 đến 650 kVA và đầu điện áp cao từ 66 kV đến dưới 110 kV → 8504.21.93.",
+      "source": "Biểu thuế 2026 dòng 8504.21.93; SEN 2022"
+    },
+    {
+      "id": "r-21-99-liquid-other-lte10",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": {
+          "in": [
+            "lte1kva",
+            "gt1To5kva",
+            "gt5To10kva"
+          ]
+        },
+        "liquidKind": "otherLiquid"
+      },
+      "hs": "85042199",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất không quá 10 kVA → 8504.21.99.",
+      "source": "Biểu thuế 2026 dòng 8504.21.99"
+    },
+    {
+      "id": "r-21-99-liquid-inst-5to10",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt5To10kva",
+        "liquidKind": "instrumentTransformer"
+      },
+      "hs": "85042199",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường điện môi lỏng công suất trên 5 kVA đến không quá 10 kVA (thuộc nhánh loại khác) → 8504.21.99.",
+      "source": "Biểu thuế 2026 dòng 8504.21.99"
+    },
+    {
+      "id": "r-21-99-liquid-gt10-lt66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt10To650kva",
+        "liquidKind": {
+          "in": [
+            "instrumentTransformer",
+            "otherLiquid"
+          ]
+        },
+        "hvBand": "lt66kv"
+      },
+      "hs": "85042199",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất trên 10 đến 650 kVA và đầu điện áp cao dưới 66 kV → 8504.21.99.",
+      "source": "Biểu thuế 2026 dòng 8504.21.99"
+    },
+    {
+      "id": "r-22-11-liquid-step-gte66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt650To10000kva",
+        "liquidKind": "stepVoltageRegulator",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        }
+      },
+      "hs": "85042211",
+      "gir": "GIR 6",
+      "reasonVi": "Máy ổn áp từng nấc điện môi lỏng công suất trên 650 đến 10.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.22.11.",
+      "source": "Biểu thuế 2026 dòng 8504.22.11; SEN 2022"
+    },
+    {
+      "id": "r-22-19-liquid-step-lt66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt650To10000kva",
+        "liquidKind": "stepVoltageRegulator",
+        "hvBand": "lt66kv"
+      },
+      "hs": "85042219",
+      "gir": "GIR 6",
+      "reasonVi": "Máy ổn áp từng nấc điện môi lỏng công suất trên 650 đến 10.000 kVA, đầu điện áp cao dưới 66 kV → 8504.22.19.",
+      "source": "Biểu thuế 2026 dòng 8504.22.19; SEN 2022"
+    },
+    {
+      "id": "r-22-92-liquid-other-gte110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt650To10000kva",
+        "liquidKind": {
+          "in": [
+            "instrumentTransformer",
+            "otherLiquid"
+          ]
+        },
+        "hvBand": "gte110kv"
+      },
+      "hs": "85042292",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất trên 650 đến 10.000 kVA, đầu điện áp cao từ 110 kV trở lên → 8504.22.92.",
+      "source": "Biểu thuế 2026 dòng 8504.22.92; SEN 2022"
+    },
+    {
+      "id": "r-22-93-liquid-other-66to110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt650To10000kva",
+        "liquidKind": {
+          "in": [
+            "instrumentTransformer",
+            "otherLiquid"
+          ]
+        },
+        "hvBand": "from66ToLt110kv"
+      },
+      "hs": "85042293",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất trên 650 đến 10.000 kVA, đầu điện áp cao từ 66 kV đến dưới 110 kV → 8504.22.93.",
+      "source": "Biểu thuế 2026 dòng 8504.22.93; SEN 2022"
+    },
+    {
+      "id": "r-22-99-liquid-other-lt66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt650To10000kva",
+        "liquidKind": {
+          "in": [
+            "instrumentTransformer",
+            "otherLiquid"
+          ]
+        },
+        "hvBand": "lt66kv"
+      },
+      "hs": "85042299",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng loại khác công suất trên 650 đến 10.000 kVA, đầu điện áp cao dưới 66 kV → 8504.22.99.",
+      "source": "Biểu thuế 2026 dòng 8504.22.99"
+    },
+    {
+      "id": "r-23-10-liquid-10kto15k",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt10000To15000kva"
+      },
+      "hs": "85042310",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng công suất danh định trên 10.000 kVA nhưng không quá 15.000 kVA → 8504.23.10.",
+      "source": "Biểu thuế 2026 dòng 8504.23.10"
+    },
+    {
+      "id": "r-23-21-liquid-15kto20k",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt15000To20000kva"
+      },
+      "hs": "85042321",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng công suất danh định trên 15.000 kVA nhưng không quá 20.000 kVA → 8504.23.21.",
+      "source": "Biểu thuế 2026 dòng 8504.23.21"
+    },
+    {
+      "id": "r-23-22-liquid-20kto30k",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt20000To30000kva"
+      },
+      "hs": "85042322",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng công suất danh định trên 20.000 kVA nhưng không quá 30.000 kVA → 8504.23.22.",
+      "source": "Biểu thuế 2026 dòng 8504.23.22"
+    },
+    {
+      "id": "r-23-29-liquid-gt30k",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "liquid",
+        "liquidCapacity": "gt30000kva"
+      },
+      "hs": "85042329",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện điện môi lỏng công suất danh định trên 30.000 kVA → 8504.23.29.",
+      "source": "Biểu thuế 2026 dòng 8504.23.29"
+    },
+    {
+      "id": "r-31-11-vt-gte110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentVoltage",
+        "instrumentVoltage": "gte110kv"
+      },
+      "hs": "85043111",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp từ 110 kV trở lên → 8504.31.11.",
+      "source": "Biểu thuế 2026 dòng 8504.31.11"
+    },
+    {
+      "id": "r-31-12-vt-66to110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentVoltage",
+        "instrumentVoltage": "from66ToLt110kv"
+      },
+      "hs": "85043112",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp từ 66 kV đến dưới 110 kV → 8504.31.12.",
+      "source": "Biểu thuế 2026 dòng 8504.31.12"
+    },
+    {
+      "id": "r-31-13-vt-1to66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentVoltage",
+        "instrumentVoltage": "from1ToLt66kv"
+      },
+      "hs": "85043113",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp từ 1 kV đến dưới 66 kV → 8504.31.13.",
+      "source": "Biểu thuế 2026 dòng 8504.31.13"
+    },
+    {
+      "id": "r-31-19-vt-lt1",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentVoltage",
+        "instrumentVoltage": "lt1kv"
+      },
+      "hs": "85043119",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp dưới 1 kV → 8504.31.19.",
+      "source": "Biểu thuế 2026 dòng 8504.31.19"
+    },
+    {
+      "id": "r-31-21-ct-ring-lte220",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentCurrent",
+        "instrumentVoltage": "gte110kv",
+        "ringCtLte220kv": "yes"
+      },
+      "hs": "85043121",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến dòng đo lường không dùng điện môi lỏng công suất không quá 1 kVA, đường dây từ 110 kV trở lên, loại dạng vòng không quá 220 kV → 8504.31.21.",
+      "source": "Biểu thuế 2026 dòng 8504.31.21; SEN 2022"
+    },
+    {
+      "id": "r-31-22-ct-gte110-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentCurrent",
+        "instrumentVoltage": "gte110kv",
+        "ringCtLte220kv": "no"
+      },
+      "hs": "85043122",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến dòng đo lường không dùng điện môi lỏng công suất không quá 1 kVA, đường dây từ 110 kV trở lên, loại khác → 8504.31.22.",
+      "source": "Biểu thuế 2026 dòng 8504.31.22"
+    },
+    {
+      "id": "r-31-23-ct-66to110",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentCurrent",
+        "instrumentVoltage": "from66ToLt110kv"
+      },
+      "hs": "85043123",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến dòng đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp từ 66 kV đến dưới 110 kV → 8504.31.23.",
+      "source": "Biểu thuế 2026 dòng 8504.31.23"
+    },
+    {
+      "id": "r-31-24-ct-1to66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentCurrent",
+        "instrumentVoltage": "from1ToLt66kv"
+      },
+      "hs": "85043124",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến dòng đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp từ 1 kV đến dưới 66 kV → 8504.31.24.",
+      "source": "Biểu thuế 2026 dòng 8504.31.24"
+    },
+    {
+      "id": "r-31-29-ct-lt1",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "instrumentCurrent",
+        "instrumentVoltage": "lt1kv"
+      },
+      "hs": "85043129",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến dòng đo lường không dùng điện môi lỏng công suất không quá 1 kVA, điện áp dưới 1 kV → 8504.31.29.",
+      "source": "Biểu thuế 2026 dòng 8504.31.29"
+    },
+    {
+      "id": "r-31-30-flyback",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "flyback"
+      },
+      "hs": "85043130",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp quét về (biến áp tần số quét ngược) công suất không quá 1 kVA → 8504.31.30.",
+      "source": "Biểu thuế 2026 dòng 8504.31.30; SEN 2022"
+    },
+    {
+      "id": "r-31-40-if",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "intermediateFreq"
+      },
+      "hs": "85043140",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện trung tần công suất không quá 1 kVA → 8504.31.40.",
+      "source": "Biểu thuế 2026 dòng 8504.31.40"
+    },
+    {
+      "id": "r-31-91-toy",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "toyModel"
+      },
+      "hs": "85043191",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện khác công suất không quá 1 kVA sử dụng cho đồ chơi, mô hình thu nhỏ hoặc giải trí tương tự → 8504.31.91.",
+      "source": "Biểu thuế 2026 dòng 8504.31.91"
+    },
+    {
+      "id": "r-31-92-matching",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "matching"
+      },
+      "hs": "85043192",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng khác công suất không quá 1 kVA → 8504.31.92.",
+      "source": "Biểu thuế 2026 dòng 8504.31.92; SEN 2022"
+    },
+    {
+      "id": "r-31-93-step-slide",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "stepOrSlide"
+      },
+      "hs": "85043193",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp tăng hoặc giảm từng nấc; máy điều chỉnh điện áp trượt công suất không quá 1 kVA → 8504.31.93.",
+      "source": "Biểu thuế 2026 dòng 8504.31.93; SEN 2022"
+    },
+    {
+      "id": "r-31-99-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "lte1kva",
+        "tf31Kind": "other31"
+      },
+      "hs": "85043199",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng công suất không quá 1 kVA loại khác → 8504.31.99.",
+      "source": "Biểu thuế 2026 dòng 8504.31.99"
+    },
+    {
+      "id": "r-32-11-inst-matching-lte5",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt1To5kva",
+        "tf32Kind": "instrumentMatching"
+      },
+      "hs": "85043211",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường không dùng điện môi lỏng công suất trên 1 đến 5 kVA, loại biến áp thích ứng → 8504.32.11.",
+      "source": "Biểu thuế 2026 dòng 8504.32.11; SEN 2022"
+    },
+    {
+      "id": "r-32-19-inst-other-lte5",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt1To5kva",
+        "tf32Kind": "instrumentOther"
+      },
+      "hs": "85043219",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường không dùng điện môi lỏng công suất trên 1 đến 5 kVA loại khác → 8504.32.19.",
+      "source": "Biểu thuế 2026 dòng 8504.32.19"
+    },
+    {
+      "id": "r-32-20-toy",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": {
+          "in": [
+            "gt1To5kva",
+            "gt5To10kva",
+            "gt10To16kva"
+          ]
+        },
+        "tf32Kind": "toyModel"
+      },
+      "hs": "85043220",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng công suất trên 1 đến 16 kVA dùng cho đồ chơi, mô hình thu nhỏ hoặc giải trí → 8504.32.20.",
+      "source": "Biểu thuế 2026 dòng 8504.32.20"
+    },
+    {
+      "id": "r-32-30-min3mhz",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": {
+          "in": [
+            "gt1To5kva",
+            "gt5To10kva",
+            "gt10To16kva"
+          ]
+        },
+        "tf32Kind": "minFreq3Mhz"
+      },
+      "hs": "85043230",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng công suất trên 1 đến 16 kVA có tần số tối thiểu 3 MHz → 8504.32.30.",
+      "source": "Biểu thuế 2026 dòng 8504.32.30"
+    },
+    {
+      "id": "r-32-41-matching-lte10",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": {
+          "in": [
+            "gt1To5kva",
+            "gt5To10kva"
+          ]
+        },
+        "tf32Kind": "matching"
+      },
+      "hs": "85043241",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng loại khác công suất trên 1 đến 10 kVA → 8504.32.41.",
+      "source": "Biểu thuế 2026 dòng 8504.32.41; SEN 2022"
+    },
+    {
+      "id": "r-32-41-inst-matching-5to10",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt5To10kva",
+        "tf32Kind": "instrumentMatching"
+      },
+      "hs": "85043241",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường loại thích ứng công suất trên 5 đến 10 kVA (vượt mốc 5 kVA của 8504.32.1) → 8504.32.41.",
+      "source": "Biểu thuế 2026 dòng 8504.32.41; SEN 2022"
+    },
+    {
+      "id": "r-32-49-other-lte10",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": {
+          "in": [
+            "gt1To5kva",
+            "gt5To10kva"
+          ]
+        },
+        "tf32Kind": "other32"
+      },
+      "hs": "85043249",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 1 đến 10 kVA → 8504.32.49.",
+      "source": "Biểu thuế 2026 dòng 8504.32.49"
+    },
+    {
+      "id": "r-32-49-inst-other-5to10",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt5To10kva",
+        "tf32Kind": "instrumentOther"
+      },
+      "hs": "85043249",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi đo lường không dùng điện môi lỏng công suất trên 5 đến 10 kVA loại khác → 8504.32.49.",
+      "source": "Biểu thuế 2026 dòng 8504.32.49"
+    },
+    {
+      "id": "r-32-51-matching-10to16",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10To16kva",
+        "tf32Kind": {
+          "in": [
+            "matching",
+            "instrumentMatching"
+          ]
+        }
+      },
+      "hs": "85043251",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 10 đến 16 kVA → 8504.32.51.",
+      "source": "Biểu thuế 2026 dòng 8504.32.51; SEN 2022"
+    },
+    {
+      "id": "r-32-59-other-10to16",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10To16kva",
+        "tf32Kind": {
+          "in": [
+            "other32",
+            "instrumentOther"
+          ]
+        }
+      },
+      "hs": "85043259",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 10 đến 16 kVA → 8504.32.59.",
+      "source": "Biểu thuế 2026 dòng 8504.32.59"
+    },
+    {
+      "id": "r-33-11-matching-gte66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt16To500kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043311",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 16 đến 500 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.33.11.",
+      "source": "Biểu thuế 2026 dòng 8504.33.11; SEN 2022"
+    },
+    {
+      "id": "r-33-19-other-gte66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt16To500kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": {
+          "in": [
+            "explosionProofDry",
+            "otherDry"
+          ]
+        }
+      },
+      "hs": "85043319",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 16 đến 500 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.33.19.",
+      "source": "Biểu thuế 2026 dòng 8504.33.19; SEN 2022"
+    },
+    {
+      "id": "r-33-91-matching-lt66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt16To500kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043391",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 16 đến 500 kVA, đầu điện áp cao dưới 66 kV → 8504.33.91.",
+      "source": "Biểu thuế 2026 dòng 8504.33.91; SEN 2022"
+    },
+    {
+      "id": "r-33-99-other-lt66",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt16To500kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": {
+          "in": [
+            "explosionProofDry",
+            "otherDry"
+          ]
+        }
+      },
+      "hs": "85043399",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 16 đến 500 kVA, đầu điện áp cao dưới 66 kV → 8504.33.99.",
+      "source": "Biểu thuế 2026 dòng 8504.33.99"
+    },
+    {
+      "id": "r-34-11-10kto15k-gte66-matching",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10000To15000kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043411",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 10.000 đến 15.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.34.11.",
+      "source": "Biểu thuế 2026 dòng 8504.34.11; SEN 2022"
+    },
+    {
+      "id": "r-34-12-10kto15k-gte66-exproof",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10000To15000kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "explosionProofDry"
+      },
+      "hs": "85043412",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp loại khô phòng nổ công suất trên 10.000 đến 15.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.34.12.",
+      "source": "Biểu thuế 2026 dòng 8504.34.12; SEN 2022"
+    },
+    {
+      "id": "r-34-13-10kto15k-gte66-other",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10000To15000kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "otherDry"
+      },
+      "hs": "85043413",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 10.000 đến 15.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.34.13.",
+      "source": "Biểu thuế 2026 dòng 8504.34.13; SEN 2022"
+    },
+    {
+      "id": "r-34-14-500to10k-matching",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt500To10000kva",
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043414",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 500 đến 10.000 kVA → 8504.34.14.",
+      "source": "Biểu thuế 2026 dòng 8504.34.14; SEN 2022"
+    },
+    {
+      "id": "r-34-14-10kto15k-lt66-matching",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10000To15000kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043414",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 10.000 đến 15.000 kVA, đầu điện áp cao dưới 66 kV → 8504.34.14.",
+      "source": "Biểu thuế 2026 dòng 8504.34.14; SEN 2022"
+    },
+    {
+      "id": "r-34-15-500to10k-exproof",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt500To10000kva",
+        "tfHighPowerVariant": "explosionProofDry"
+      },
+      "hs": "85043415",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp loại khô phòng nổ công suất trên 500 đến 10.000 kVA → 8504.34.15.",
+      "source": "Biểu thuế 2026 dòng 8504.34.15"
+    },
+    {
+      "id": "r-34-15-10kto15k-lt66-exproof",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10000To15000kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "explosionProofDry"
+      },
+      "hs": "85043415",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp loại khô phòng nổ công suất trên 10.000 đến 15.000 kVA, đầu điện áp cao dưới 66 kV → 8504.34.15.",
+      "source": "Biểu thuế 2026 dòng 8504.34.15"
+    },
+    {
+      "id": "r-34-19-500to10k-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt500To10000kva",
+        "tfHighPowerVariant": "otherDry"
+      },
+      "hs": "85043419",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 500 đến 10.000 kVA → 8504.34.19.",
+      "source": "Biểu thuế 2026 dòng 8504.34.19"
+    },
+    {
+      "id": "r-34-19-10kto15k-lt66-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt10000To15000kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "otherDry"
+      },
+      "hs": "85043419",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 10.000 đến 15.000 kVA, đầu điện áp cao dưới 66 kV → 8504.34.19.",
+      "source": "Biểu thuế 2026 dòng 8504.34.19"
+    },
+    {
+      "id": "r-34-22-gt15k-gte66-matching",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt15000kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043422",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 15.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.34.22.",
+      "source": "Biểu thuế 2026 dòng 8504.34.22; SEN 2022"
+    },
+    {
+      "id": "r-34-23-gt15k-gte66-exproof",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt15000kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "explosionProofDry"
+      },
+      "hs": "85043423",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp loại khô phòng nổ công suất trên 15.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.34.23.",
+      "source": "Biểu thuế 2026 dòng 8504.34.23; SEN 2022"
+    },
+    {
+      "id": "r-34-24-gt15k-gte66-other",
+      "priority": 76,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt15000kva",
+        "hvBand": {
+          "in": [
+            "from66ToLt110kv",
+            "gte110kv"
+          ]
+        },
+        "tfHighPowerVariant": "otherDry"
+      },
+      "hs": "85043424",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 15.000 kVA, đầu điện áp cao từ 66 kV trở lên → 8504.34.24.",
+      "source": "Biểu thuế 2026 dòng 8504.34.24; SEN 2022"
+    },
+    {
+      "id": "r-34-25-gt15k-lt66-matching",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt15000kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "matching"
+      },
+      "hs": "85043425",
+      "gir": "GIR 6",
+      "reasonVi": "Biến áp thích ứng không dùng điện môi lỏng công suất trên 15.000 kVA, đầu điện áp cao dưới 66 kV → 8504.34.25.",
+      "source": "Biểu thuế 2026 dòng 8504.34.25; SEN 2022"
+    },
+    {
+      "id": "r-34-26-gt15k-lt66-exproof",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt15000kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "explosionProofDry"
+      },
+      "hs": "85043426",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến áp loại khô phòng nổ công suất trên 15.000 kVA, đầu điện áp cao dưới 66 kV → 8504.34.26.",
+      "source": "Biểu thuế 2026 dòng 8504.34.26"
+    },
+    {
+      "id": "r-34-29-gt15k-lt66-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "transformer",
+        "dielectricType": "nonLiquid",
+        "dryCapacity": "gt15000kva",
+        "hvBand": "lt66kv",
+        "tfHighPowerVariant": "otherDry"
+      },
+      "hs": "85043429",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến điện không dùng điện môi lỏng loại khác công suất trên 15.000 kVA, đầu điện áp cao dưới 66 kV → 8504.34.29.",
+      "source": "Biểu thuế 2026 dòng 8504.34.29"
+    },
+    {
+      "id": "r-40-11-ups-adp-telecom",
+      "priority": 76,
+      "when": {
+        "goodsKind": "staticConverter",
+        "converterType": "upsAdpTelecom"
+      },
+      "hs": "85044011",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ nguồn cấp điện liên tục (UPS) dùng cho máy xử lý dữ liệu tự động hoặc thiết bị viễn thông → 8504.40.11.",
+      "source": "Biểu thuế 2026 dòng 8504.40.11; SEN 2022"
+    },
+    {
+      "id": "r-40-19-other-adp-telecom",
+      "priority": 75,
+      "when": {
+        "goodsKind": "staticConverter",
+        "converterType": "otherAdpTelecom"
+      },
+      "hs": "85044019",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi điện tĩnh loại khác dùng cho máy xử lý dữ liệu tự động hoặc thiết bị viễn thông (PSU máy chủ, củ sạc điện thoại/máy tính bảng/laptop…) → 8504.40.19.",
+      "source": "Biểu thuế 2026 dòng 8504.40.19; tiền lệ 3218/TB-TCHQ, 1112/TB-TCHQ, 2307/TB-TCHQ, 2765/TB-TCHQ"
+    },
+    {
+      "id": "r-40-20-charger-gt100kva",
+      "priority": 75,
+      "when": {
+        "goodsKind": "staticConverter",
+        "converterType": "batteryChargerGt100kva"
+      },
+      "hs": "85044020",
+      "gir": "GIR 6",
+      "reasonVi": "Máy nạp ắc quy, pin có công suất danh định trên 100 kVA → 8504.40.20.",
+      "source": "Biểu thuế 2026 dòng 8504.40.20"
+    },
+    {
+      "id": "r-40-30-other-rectifier",
+      "priority": 75,
+      "when": {
+        "goodsKind": "staticConverter",
+        "converterType": "otherRectifier"
+      },
+      "hs": "85044030",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ chỉnh lưu khác (chỉnh lưu AC sang DC không dùng cho máy xử lý dữ liệu hay thiết bị viễn thông) → 8504.40.30.",
+      "source": "Biểu thuế 2026 dòng 8504.40.30; tiền lệ 3633/TB-TCHQ, 3635/TB-TCHQ, 20320/TB-CHQ, 3219/TB-TCHQ"
+    },
+    {
+      "id": "r-40-40-inverter",
+      "priority": 75,
+      "when": {
+        "goodsKind": "staticConverter",
+        "converterType": "inverter"
+      },
+      "hs": "85044040",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ nghịch lưu (chuyển đổi dòng điện một chiều DC sang xoay chiều AC) → 8504.40.40.",
+      "source": "Biểu thuế 2026 dòng 8504.40.40; tiền lệ 43049/CHQ-NVTHQ"
+    },
+    {
+      "id": "r-40-90-other-converter",
+      "priority": 75,
+      "when": {
+        "goodsKind": "staticConverter",
+        "converterType": "otherConverter"
+      },
+      "hs": "85044090",
+      "gir": "GIR 6",
+      "reasonVi": "Máy biến đổi điện tĩnh loại khác (UPS dân dụng, bộ đổi DC-DC, biến tần AC-DC-AC/VFD, bộ nguồn chuyển mạch SMPS cho màn hình tivi…) → 8504.40.90.",
+      "source": "Biểu thuế 2026 dòng 8504.40.90; tiền lệ 3330–3334/TB-TCHQ, 1908/TB-TCHQ, 1055/TB-TCHQ, 1056/TB-TCHQ"
+    },
+    {
+      "id": "r-50-10-inductor-adp-telecom",
+      "priority": 76,
+      "when": {
+        "goodsKind": "inductor",
+        "inductorKind": "adpTelecomPower"
+      },
+      "hs": "85045010",
+      "gir": "GIR 6",
+      "reasonVi": "Cuộn cảm dùng cho bộ nguồn cấp điện của thiết bị xử lý dữ liệu tự động và các khối chức năng của chúng, và thiết bị viễn thông → 8504.50.10.",
+      "source": "Biểu thuế 2026 dòng 8504.50.10"
+    },
+    {
+      "id": "r-50-20-inductor-chip",
+      "priority": 75,
+      "when": {
+        "goodsKind": "inductor",
+        "inductorKind": "chipType"
+      },
+      "hs": "85045020",
+      "gir": "GIR 6",
+      "reasonVi": "Cuộn cảm cố định kiểu con chip (chip inductor / SMD) → 8504.50.20.",
+      "source": "Biểu thuế 2026 dòng 8504.50.20; SEN 2022; tiền lệ 6965–6968/TB-TCHQ"
+    },
+    {
+      "id": "r-50-93-inductor-lte2500",
+      "priority": 75,
+      "when": {
+        "goodsKind": "inductor",
+        "inductorKind": "otherLte2500kva"
+      },
+      "hs": "85045093",
+      "gir": "GIR 6",
+      "reasonVi": "Cuộn cảm hoặc cuộn kháng loại khác có công suất danh định không quá 2.500 kVA → 8504.50.93.",
+      "source": "Biểu thuế 2026 dòng 8504.50.93"
+    },
+    {
+      "id": "r-50-94-inductor-2500to10k",
+      "priority": 75,
+      "when": {
+        "goodsKind": "inductor",
+        "inductorKind": "otherGt2500To10000kva"
+      },
+      "hs": "85045094",
+      "gir": "GIR 6",
+      "reasonVi": "Cuộn cảm hoặc cuộn kháng loại khác có công suất danh định trên 2.500 kVA nhưng không quá 10.000 kVA → 8504.50.94.",
+      "source": "Biểu thuế 2026 dòng 8504.50.94"
+    },
+    {
+      "id": "r-50-95-inductor-gt10k",
+      "priority": 75,
+      "when": {
+        "goodsKind": "inductor",
+        "inductorKind": "otherGt10000kva"
+      },
+      "hs": "85045095",
+      "gir": "GIR 6",
+      "reasonVi": "Cuộn cảm hoặc cuộn kháng loại khác có công suất danh định trên 10.000 kVA → 8504.50.95.",
+      "source": "Biểu thuế 2026 dòng 8504.50.95; tiền lệ 1506/TB-TCHQ"
+    },
+    {
+      "id": "r-90-10-part-ballast",
+      "priority": 76,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "ballastPart"
+      },
+      "hs": "85049010",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ phận của hàng hóa thuộc phân nhóm 8504.10 (chấn lưu đèn phóng hoặc ống phóng) → 8504.90.10.",
+      "source": "Biểu thuế 2026 dòng 8504.90.10"
+    },
+    {
+      "id": "r-90-20-part-adp-pcb",
+      "priority": 76,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "adpTelecomPcb"
+      },
+      "hs": "85049020",
+      "gir": "GIR 6",
+      "reasonVi": "Mạch in đã lắp ráp dùng cho hàng hóa thuộc phân nhóm 8504.40.11, 8504.40.19 hoặc 8504.50.10 → 8504.90.20.",
+      "source": "Biểu thuế 2026 dòng 8504.90.20"
+    },
+    {
+      "id": "r-90-31-part-tf-lte10k-radiator",
+      "priority": 75,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "transformerLte10000kva",
+        "transformerPartForm": "radiatorPanel"
+      },
+      "hs": "85049031",
+      "gir": "GIR 6",
+      "reasonVi": "Tấm, cụm tấm tản nhiệt hoặc ống tản nhiệt đã lắp ráp dạng tấm phẳng/cụm tấm dùng cho máy biến điện công suất không quá 10.000 kVA → 8504.90.31.",
+      "source": "Biểu thuế 2026 dòng 8504.90.31"
+    },
+    {
+      "id": "r-90-39-part-tf-lte10k-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "transformerLte10000kva",
+        "transformerPartForm": "otherTransformerPart"
+      },
+      "hs": "85049039",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ phận loại khác dùng cho máy biến điện có công suất không quá 10.000 kVA → 8504.90.39.",
+      "source": "Biểu thuế 2026 dòng 8504.90.39; tiền lệ 7626/TB-TCHQ, 7627/TB-TCHQ"
+    },
+    {
+      "id": "r-90-41-part-tf-gt10k-radiator",
+      "priority": 75,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "transformerGt10000kva",
+        "transformerPartForm": "radiatorPanel"
+      },
+      "hs": "85049041",
+      "gir": "GIR 6",
+      "reasonVi": "Tấm, cụm tấm tản nhiệt hoặc ống tản nhiệt đã lắp ráp dạng tấm phẳng/cụm tấm dùng cho máy biến điện công suất trên 10.000 kVA → 8504.90.41.",
+      "source": "Biểu thuế 2026 dòng 8504.90.41"
+    },
+    {
+      "id": "r-90-49-part-tf-gt10k-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "transformerGt10000kva",
+        "transformerPartForm": "otherTransformerPart"
+      },
+      "hs": "85049049",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ phận loại khác dùng cho máy biến điện có công suất trên 10.000 kVA → 8504.90.49.",
+      "source": "Biểu thuế 2026 dòng 8504.90.49"
+    },
+    {
+      "id": "r-90-90-part-other",
+      "priority": 75,
+      "when": {
+        "goodsKind": "part",
+        "partTarget": "otherPart"
+      },
+      "hs": "85049090",
+      "gir": "GIR 6",
+      "reasonVi": "Bộ phận loại khác của hàng hóa thuộc nhóm 85.04 → 8504.90.90.",
+      "source": "Biểu thuế 2026 dòng 8504.90.90"
+    }
+  ]
+}

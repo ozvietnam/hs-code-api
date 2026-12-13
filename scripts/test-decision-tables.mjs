@@ -283,6 +283,296 @@ console.log('\n== #2958 Phần 2: bảng 8471 (22/22 lá, máy đọc mã vạch
   }
 }
 
+console.log('\n== #2958 Phần 2: bảng 8504 (72/72 lá, ca ERP NDR-240-24 / MR-J4W3-444B, ranh giới 85.04 ↔ 85.37) ==');
+{
+  const t8504 = dt.loadTable('8504');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const { cauPhanBietUngVien } = require(join(ROOT, 'lib', 'hop-dong-cau-hoi.js'));
+  const cov8504 = dt.tableCoverage('8504', taxData);
+
+  check(
+    '#2958 8504 tồn tại, verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8504) && t8504.verified === false && t8504.verifiedBy === null && t8504.verifiedAt === null && t8504.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8504 phủ đủ 72/72 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8504.leaves.length === 72 && cov8504.covered.length === 72 && cov8504.missingHs.length === 0 && cov8504.badHs.length === 0,
+    `${cov8504.covered.length}/${cov8504.leaves.length} miss=${cov8504.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8504 mọi luật đều có when tường minh khác rỗng',
+    t8504.rules.length >= 72 && t8504.rules.every((r) => r.when && Object.keys(r.when).length > 0),
+    `rules=${t8504.rules.length}`
+  );
+  check(
+    '#2958 8504 mọi input dùng enum, câu hỏi DU_KIEN theo S8, không mũi tên gợi ý và không NHAP_THONG_SO_SO theo S5',
+    t8504.inputs.every((inp) => {
+      const opts = dt.optionsViOf(inp);
+      const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+      return inp.type === 'enum'
+        && Array.isArray(inp.domain) && inp.domain.length >= 2
+        && Array.isArray(opts) && opts.length === inp.domain.length
+        && cuaCauHoi.phanLoaiCau(inp.questionVi) === 'DU_KIEN'
+        && /\?$/.test(inp.questionVi)
+        && !inp.questionVi.includes('→')
+        && s5.hinhThucThuThap !== 'NHAP_THONG_SO_SO';
+    })
+  );
+
+  // Phản chứng chuỗi model trần: tuyệt đối không đoán mò
+  for (const bare of ['NDR-240-24', 'MR-J4W3-444B', 'MR-J4-70B-RJ']) {
+    const r = dt.resolveHeading('8504', { text: bare, parsed: parseCommodityQuery(bare) });
+    check(
+      `#2958 8504 model trần "${bare}" → INSUFFICIENT và hỏi goodsKind`,
+      r.status === 'INSUFFICIENT' && r.missingFacts[0]?.attribute === 'goodsKind' && r.narrowed.length === 72,
+      `${r.status} ${r.hs || ''} ask=${r.missingFacts.map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Ca 3 ERP: Power supply NDR-240-24
+  const psBare = dt.resolveHeading('8504', { text: 'Power supply NDR-240-24', parsed: parseCommodityQuery('Power supply NDR-240-24') });
+  check(
+    '#2958 8504 Ca 3 "Power supply NDR-240-24" → INSUFFICIENT thu hẹp 6 lá 8504.40 và hỏi converterType',
+    psBare.status === 'INSUFFICIENT'
+      && psBare.factsUsed?.goodsKind === 'staticConverter'
+      && psBare.narrowed.length === 6
+      && psBare.narrowed.every((h) => h.startsWith('850440'))
+      && psBare.missingFacts.map((m) => m.attribute).join(',') === 'converterType',
+    `${psBare.status} narrowed=${psBare.narrowed.join(',')} ask=${psBare.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const psRect = dt.resolveHeading('8504', {
+    text: 'Power supply NDR-240-24 bộ chỉnh lưu AC-DC cho tủ điện công nghiệp',
+    parsed: parseCommodityQuery('Power supply NDR-240-24 bộ chỉnh lưu AC-DC cho tủ điện công nghiệp'),
+  });
+  check('#2958 8504 Ca 3 NDR-240-24 chỉnh lưu AC-DC công nghiệp → RESOLVED 85044030', psRect.status === 'RESOLVED' && psRect.hs === '85044030', `${psRect.status} ${psRect.hs}`);
+  const psInteractive = dt.resolveHeading('8504', {
+    text: 'Power supply NDR-240-24',
+    parsed: parseCommodityQuery('Power supply NDR-240-24'),
+    facts: { converterType: 'otherRectifier' },
+  });
+  check('#2958 8504 Ca 3 hỏi đáp bổ sung converterType=otherRectifier → RESOLVED 85044030', psInteractive.status === 'RESOLVED' && psInteractive.hs === '85044030', `${psInteractive.status} ${psInteractive.hs}`);
+
+  // Ca 7 ERP: Servo amplifier MR-J4W3-444B
+  const srvBare = dt.resolveHeading('8504', { text: 'Servo amplifier MR-J4W3-444B', parsed: parseCommodityQuery('Servo amplifier MR-J4W3-444B') });
+  check(
+    '#2958 8504 Ca 7 "Servo amplifier MR-J4W3-444B" → INSUFFICIENT thu hẹp 6 lá 8504.40 và hỏi converterType',
+    srvBare.status === 'INSUFFICIENT'
+      && srvBare.factsUsed?.goodsKind === 'staticConverter'
+      && srvBare.narrowed.length === 6
+      && srvBare.narrowed.every((h) => h.startsWith('850440'))
+      && srvBare.missingFacts.map((m) => m.attribute).join(',') === 'converterType',
+    `${srvBare.status} narrowed=${srvBare.narrowed.join(',')} ask=${srvBare.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  for (const [q, exp, note] of [
+    ['Bộ khuếch đại servo biến tần AC-DC-AC', '85044090', 'servo biến tần AC-DC-AC'],
+    ['Biến tần VFD điều khiển động cơ 3 pha', '85044090', 'biến tần VFD'],
+    ['Power supply unit for server PSU máy chủ', '85044019', '3218/TB-TCHQ'],
+    ['Bộ nguồn cấp điện liên tục UPS cho máy chủ viễn thông', '85044011', 'SEN 2022 UPS ADP/viễn thông'],
+    ['Bộ nguồn cấp điện liên tục UPS dùng cho dân dụng', '85044090', '3333/TB-TCHQ'],
+    ['Bộ chuyển đổi điện áp SMPS adaptor chỉnh lưu AC-DC cho tấm thảm nhiệt', '85044030', '3633/TB-TCHQ'],
+    ['Bộ nguồn chuyển mạch SMPS cho màn hình tivi', '85044090', '1908/TB-TCHQ'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 (${note}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+
+  // Ranh giới biến áp dầu / khô và nhánh :td1 / :td2 trong 8504.34
+  const tfNoDielectric = dt.resolveHeading('8504', { text: 'Máy biến áp 250 kVA', parsed: parseCommodityQuery('Máy biến áp 250 kVA') });
+  check(
+    '#2958 8504 biến áp thiếu điện môi → INSUFFICIENT hỏi dielectricType và chỉ giữ 8504.2x/3x',
+    tfNoDielectric.status === 'INSUFFICIENT'
+      && tfNoDielectric.missingFacts[0]?.attribute === 'dielectricType'
+      && tfNoDielectric.narrowed.every((h) => h.startsWith('85042') || h.startsWith('85043')),
+    `${tfNoDielectric.status} ask=${tfNoDielectric.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const dry2k = dt.resolveHeading('8504', { text: 'Máy biến áp loại khô phòng nổ 2.000 kVA', parsed: parseCommodityQuery('Máy biến áp loại khô phòng nổ 2.000 kVA') });
+  check('#2958 8504.34 (:td2 <=10.000 kVA) biến áp khô phòng nổ 2.000 kVA → RESOLVED 85043415 không hỏi thừa hvBand', dry2k.status === 'RESOLVED' && dry2k.hs === '85043415', `${dry2k.status} ${dry2k.hs}`);
+  const dry12kAsk = dt.resolveHeading('8504', { text: 'Máy biến áp loại khô phòng nổ 12.000 kVA', parsed: parseCommodityQuery('Máy biến áp loại khô phòng nổ 12.000 kVA') });
+  check(
+    '#2958 8504.34 (:td1/:td2 >10.000..15.000 kVA) thiếu điện áp → INSUFFICIENT thu hẹp 85043412/85043415 và hỏi hvBand',
+    dry12kAsk.status === 'INSUFFICIENT'
+      && dry12kAsk.narrowed.length === 2
+      && dry12kAsk.narrowed.includes('85043412')
+      && dry12kAsk.narrowed.includes('85043415')
+      && dry12kAsk.missingFacts.map((m) => m.attribute).join(',') === 'hvBand',
+    `${dry12kAsk.status} narrowed=${dry12kAsk.narrowed.join(',')} ask=${dry12kAsk.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const dry12kTd1 = dt.resolveHeading('8504', { text: 'Máy biến áp loại khô phòng nổ 12.000 kVA', facts: { hvBand: 'gte110kv' } });
+  const dry12kTd2 = dt.resolveHeading('8504', { text: 'Máy biến áp loại khô phòng nổ 12.000 kVA', facts: { hvBand: 'lt66kv' } });
+  check('#2958 8504.34 (:td1 vs :td2) 12.000 kVA >=66 kV → 85043412; <66 kV → 85043415', dry12kTd1.hs === '85043412' && dry12kTd2.hs === '85043415', `${dry12kTd1.hs}/${dry12kTd2.hs}`);
+
+  // Đối xứng câu phân biệt liên nhóm 85.04 ↔ 85.37 qua cauPhanBietUngVien
+  const pbFwd = cauPhanBietUngVien({ ungVien: ['8504', '8537'], productText: 'Servo amplifier MR-J4W3-444B' });
+  const pbRev = cauPhanBietUngVien({ ungVien: ['8537', '8504'], productText: 'Servo amplifier MR-J4W3-444B' });
+  const qFwd = (pbFwd.questions || []).find((q) => q.loai === 'PHAN_BIET' && q.canCu === 'so-tay');
+  const qRev = (pbRev.questions || []).find((q) => q.loai === 'PHAN_BIET' && q.canCu === 'so-tay');
+  check(
+    '#2958 ranh giới 85.04 ↔ 85.37 đối xứng qua cauPhanBietUngVien với cùng factKey và căn cứ sổ tay',
+    Boolean(qFwd && qRev)
+      && qFwd.factKey === qRev.factKey
+      && qFwd.ungVienPhanBiet.includes('8504') && qFwd.ungVienPhanBiet.includes('8537')
+      && qRev.ungVienPhanBiet.includes('8504') && qRev.ungVienPhanBiet.includes('8537')
+      && /85\.04/.test(qFwd.questionVi) && /85\.37/.test(qFwd.questionVi),
+    JSON.stringify({ fwd: qFwd?.factKey, rev: qRev?.factKey })
+  );
+
+  // Hồi quy Vòng 2 (oz-pr-auditor): khóa chặt 6 lỗi chặn detect + ghi nhận phụ 8504.50.10/.20
+  // 1. A20/A21/C12: ringCtLte220kv (8504.31.21 vs 8504.31.22)
+  for (const [q, exp, tag] of [
+    ['máy biến dòng dạng vòng loại khô 0.5 kVA 500 kV', '85043122', 'A20 ring CT 500 kV'],
+    ['máy biến dòng dạng vòng loại khô 0.5 kVA đường dây trên 220 kV', '85043122', 'A21 ring CT trên 220 kV'],
+    ['Máy biến dòng đo lường loại khô 0.5 kVA dạng vòng 230 kV', '85043122', 'C12 ring CT 230 kV'],
+    ['máy biến dòng dạng vòng loại khô 0.5 kVA 220 kV', '85043121', 'ring CT không quá 220 kV'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+
+  // 2. A27/A29/C01: goodsKind.part & partTarget.adpTelecomPcb (8504.90)
+  const rPcbaUps = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS 85044011', parsed: parseCommodityQuery('mạch in PCBA cho UPS 85044011') });
+  check('#2958 8504 hồi quy A27 "mạch in PCBA cho UPS 85044011" → RESOLVED 85049020 (part)', rPcbaUps.status === 'RESOLVED' && rPcbaUps.hs === '85049020' && rPcbaUps.factsUsed?.goodsKind === 'part', `${rPcbaUps.status} ${rPcbaUps.hs || ''}`);
+  const rPartTf5k = dt.resolveHeading('8504', { text: 'bộ phận của biến áp 5.000 kVA', parsed: parseCommodityQuery('bộ phận của biến áp 5.000 kVA') });
+  check(
+    '#2958 8504 hồi quy A29 "bộ phận của biến áp 5.000 kVA" → INSUFFICIENT (part, hỏi transformerPartForm, narrowed 85049031/85049039)',
+    rPartTf5k.status === 'INSUFFICIENT'
+      && rPartTf5k.factsUsed?.goodsKind === 'part'
+      && rPartTf5k.narrowed.length === 2
+      && rPartTf5k.narrowed.includes('85049031')
+      && rPartTf5k.narrowed.includes('85049039')
+      && rPartTf5k.missingFacts.map((m) => m.attribute).join(',') === 'transformerPartForm',
+    `${rPartTf5k.status} narrowed=${rPartTf5k.narrowed.join(',')} ask=${rPartTf5k.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const rCore5k = dt.resolveHeading('8504', { text: 'lõi thép của biến áp 5.000 kVA', parsed: parseCommodityQuery('lõi thép của biến áp 5.000 kVA') });
+  check('#2958 8504 hồi quy A29 "lõi thép của biến áp 5.000 kVA" → goodsKind=part, không bị transformer cướp', rCore5k.factsUsed?.goodsKind === 'part' && rCore5k.narrowed.every((h) => h.startsWith('850490')), `${rCore5k.status} ${rCore5k.hs || ''} kind=${rCore5k.factsUsed?.goodsKind}`);
+  const rShellBallast = dt.resolveHeading('8504', { text: 'Vỏ nhựa dùng cho chấn lưu đèn huỳnh quang', parsed: parseCommodityQuery('Vỏ nhựa dùng cho chấn lưu đèn huỳnh quang') });
+  check('#2958 8504 hồi quy C01 "Vỏ nhựa dùng cho chấn lưu đèn huỳnh quang" → RESOLVED 85049010 (không 85041000)', rShellBallast.status === 'RESOLVED' && rShellBallast.hs === '85049010' && rShellBallast.factsUsed?.goodsKind === 'part', `${rShellBallast.status} ${rShellBallast.hs || ''}`);
+
+  // 3. B01–B04: hvBand 2 cấp điện áp (SEN sen:85042111:2)
+  for (const [q, exp, tag] of [
+    ['Máy biến áp lực ngâm dầu 500 kVA 110/22 kV', '85042192', 'B01 500 kVA 110/22 kV'],
+    ['Máy biến áp lực ngâm dầu 2.000 kVA 110/35 kV', '85042292', 'B02 2.000 kVA 110/35 kV'],
+    ['Máy biến áp lực ngâm dầu 2.000 kVA 66/22 kV', '85042293', 'B03 2.000 kVA 66/22 kV'],
+    ['Máy biến áp lực ngâm dầu 5.000 kVA 66 kV / 0.4 kV', '85042293', 'B04 5.000 kVA 66 kV / 0.4 kV'],
+    ['Máy biến áp lực ngâm dầu 5.000 kVA 110 kV / 72.5 kV', '85042292', 'B04b 5.000 kVA 110 kV / 72.5 kV'],
+    ['Máy biến áp khô phòng nổ 12.000 kVA 110/22 kV', '85043412', 'B04c khô phòng nổ 12.000 kVA 110/22 kV'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+
+  // 4. B05/B06: liquidCapacity không suy bừa từ cụm cận trên rộng
+  for (const [q, tag] of [
+    ['Máy biến áp phân phối ngâm dầu công suất không quá 650 kVA đầu điện áp cao 110 kV', 'B05 không quá 650 kVA'],
+    ['Máy biến đổi đo lường ngâm dầu công suất không quá 5 kVA đầu điện áp cao 110 kV', 'B06 không quá 5 kVA'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → INSUFFICIENT hỏi liquidCapacity`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'liquidCapacity'), `${r.status} ${r.hs || ''} ask=${r.missingFacts.map((m) => m.attribute).join(',')}`);
+  }
+
+  // 5. B08–B11/C06/Rectifier trần: otherRectifier không cướp ADP/viễn thông/SMPS TV/rectifier trần
+  for (const [q, exp, tag] of [
+    ['Bộ chỉnh lưu dùng cho thiết bị viễn thông', '85044019', 'B08 chỉnh lưu viễn thông'],
+    ['Bộ nguồn máy chủ bộ chỉnh lưu AC-DC', '85044019', 'B09 nguồn máy chủ chỉnh lưu'],
+    ['Bộ nguồn sạc điện thoại 20W chỉnh lưu AC-DC', '85044019', 'B10 sạc điện thoại chỉnh lưu'],
+    ['Switching mode power supply adapter cho máy chủ', '85044019', 'B11 SMPS adapter máy chủ'],
+    ['SMPS adaptor cho màn hình tivi', '85044090', 'C06 SMPS adaptor tivi'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  for (const bareRect of ['Rectifier 48V 30A', 'Bộ chỉnh lưu 48V 50A']) {
+    const r = dt.resolveHeading('8504', { text: bareRect, parsed: parseCommodityQuery(bareRect) });
+    check(`#2958 8504 hồi quy "${bareRect}" thiếu đối tượng → INSUFFICIENT hỏi converterType`, r.status === 'INSUFFICIENT' && r.factsUsed?.goodsKind === 'staticConverter' && r.missingFacts.map((m) => m.attribute).join(',') === 'converterType', `${r.status} ${r.hs || ''}`);
+  }
+
+  // 6. B07: dielectricType không suy diễn từ biến thể "biến áp thích ứng"
+  const rMatchOil = dt.resolveHeading('8504', {
+    text: 'Biến áp thích ứng ngâm dầu công suất 2.000 kVA đầu điện áp cao 110 kV',
+    parsed: parseCommodityQuery('Biến áp thích ứng ngâm dầu công suất 2.000 kVA đầu điện áp cao 110 kV'),
+  });
+  check('#2958 8504 hồi quy B07 biến áp thích ứng ngâm dầu 2.000 kVA 110 kV → RESOLVED 85042292 (dielectricType=liquid)', rMatchOil.status === 'RESOLVED' && rMatchOil.hs === '85042292' && rMatchOil.factsUsed?.dielectricType === 'liquid', `${rMatchOil.status} ${rMatchOil.hs || ''} diel=${rMatchOil.factsUsed?.dielectricType}`);
+
+  // 7. B13 (ghi nhận phụ): cuộn cảm kiểu con chip dùng cho bộ nguồn máy tính → 85045010 (ưu tiên trên 85045020)
+  const rChipAdp = dt.resolveHeading('8504', {
+    text: 'Cuộn cảm cố định kiểu con chip dùng cho bộ nguồn máy tính',
+    parsed: parseCommodityQuery('Cuộn cảm cố định kiểu con chip dùng cho bộ nguồn máy tính'),
+  });
+  check('#2958 8504 hồi quy B13 cuộn cảm con chip cho bộ nguồn máy tính → RESOLVED 85045010', rChipAdp.status === 'RESOLVED' && rChipAdp.hs === '85045010', `${rChipAdp.status} ${rChipAdp.hs || ''}`);
+
+  // Hồi quy Vòng 3 (oz-pr-auditor): bất biến 0 tự đảo chiều (TOTAL_SELF_INVERSIONS === 0) + R2-1/R2-2/R2-3/R07–R11
+  const selfInversions = [];
+  for (const inp of t8504.inputs) {
+    for (const [val, phrases] of Object.entries(inp.detect || {})) {
+      for (const p of phrases) {
+        const got = dt.extractFacts(t8504, { text: p }).facts[inp.attribute];
+        if (got !== val && got !== undefined) {
+          selfInversions.push(`${inp.attribute}:${val}->${got}("${p}")`);
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8504 bất biến 0 tự đảo chiều trên toàn bộ cụm detect (TOTAL_SELF_INVERSIONS === 0)',
+    selfInversions.length === 0,
+    selfInversions.slice(0, 6).join('; ')
+  );
+
+  // R2-1 (R01, R02, R03, tỷ số 110/66 kV): hvBand không còn preferOnConflict
+  for (const [q, exp, tag] of [
+    ['Máy biến áp lực ngâm dầu 500 kVA đầu điện áp cao từ 66 kV trở lên nhưng dưới 110 kV', '85042193', 'R01 500 kVA 66..<110 kV'],
+    ['Máy biến áp lực ngâm dầu 2.000 kVA đầu điện áp cao 66 kV đến dưới 110 kV', '85042293', 'R02 2.000 kVA 66..<110 kV'],
+    ['Máy biến áp lực ngâm dầu 5.000 kVA 110/66 kV', '85042292', 'R2-1 5.000 kVA 110/66 kV'],
+    ['Máy biến áp lực ngâm dầu 5.000 kVA 220 kV / 66 kV', '85042292', 'R2-1 5.000 kVA 220 kV / 66 kV'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  const r03 = dt.resolveHeading('8504', {
+    text: 'Máy biến áp lực ngâm dầu 5.000 kVA đầu điện áp cao dưới 110 kV',
+    parsed: parseCommodityQuery('Máy biến áp lực ngâm dầu 5.000 kVA đầu điện áp cao dưới 110 kV'),
+  });
+  check('#2958 8504 hồi quy R03 "dưới 110 kV" trần → INSUFFICIENT hỏi hvBand', r03.status === 'INSUFFICIENT' && r03.missingFacts.some((m) => m.attribute === 'hvBand'), `${r03.status} ${r03.hs || ''}`);
+
+  // R2-2 (R-CT): "không quá 220 kV" không bị cụm "quá 220 kV" đảo thành no
+  const rCtLte220 = dt.resolveHeading('8504', {
+    text: 'Máy biến dòng dạng vòng loại khô 0.5 kVA dùng cho đường dây không quá 220 kV',
+    parsed: parseCommodityQuery('Máy biến dòng dạng vòng loại khô 0.5 kVA dùng cho đường dây không quá 220 kV'),
+  });
+  check('#2958 8504 hồi quy R-CT "dạng vòng ... không quá 220 kV" → RESOLVED 85043121', rCtLte220.status === 'RESOLVED' && rCtLte220.hs === '85043121', `${rCtLte220.status} ${rCtLte220.hs || ''}`);
+  const rCtVuot220 = dt.resolveHeading('8504', {
+    text: 'Máy biến dòng dạng vòng loại khô 0.5 kVA đường dây vượt quá 220 kV',
+    parsed: parseCommodityQuery('Máy biến dòng dạng vòng loại khô 0.5 kVA đường dây vượt quá 220 kV'),
+  });
+  check('#2958 8504 hồi quy R2-2 "dạng vòng ... vượt quá 220 kV" → RESOLVED 85043122', rCtVuot220.status === 'RESOLVED' && rCtVuot220.hs === '85043122', `${rCtVuot220.status} ${rCtVuot220.hs || ''}`);
+
+  // R2-3 (R04, R05, R06): PCBA cho UPS dân dụng / UPS trần / UPS máy chủ
+  const r04 = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS dân dụng', parsed: parseCommodityQuery('mạch in PCBA cho UPS dân dụng') });
+  check('#2958 8504 hồi quy R04 "mạch in PCBA cho UPS dân dụng" → RESOLVED 85049090', r04.status === 'RESOLVED' && r04.hs === '85049090', `${r04.status} ${r04.hs || ''}`);
+  const r05 = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS', parsed: parseCommodityQuery('mạch in PCBA cho UPS') });
+  check('#2958 8504 hồi quy R05 "mạch in PCBA cho UPS" trần → INSUFFICIENT (part, hỏi partTarget)', r05.status === 'INSUFFICIENT' && r05.factsUsed?.goodsKind === 'part' && r05.missingFacts.some((m) => m.attribute === 'partTarget'), `${r05.status} ${r05.hs || ''}`);
+  const r06 = dt.resolveHeading('8504', { text: 'mạch in đã lắp ráp dùng cho UPS dân dụng', parsed: parseCommodityQuery('mạch in đã lắp ráp dùng cho UPS dân dụng') });
+  check('#2958 8504 hồi quy R06 "mạch in đã lắp ráp dùng cho UPS dân dụng" → RESOLVED 85049090', r06.status === 'RESOLVED' && r06.hs === '85049090', `${r06.status} ${r06.hs || ''}`);
+
+  // R07–R11: cận trên rộng cho 10.000/15.000/20.000/30.000 kVA + câu chữ optionsVi "trên X kVA đến không quá Y kVA"
+  for (const [q, attr, tag] of [
+    ['Máy biến áp lực ngâm dầu công suất không quá 10.000 kVA 110 kV', 'liquidCapacity', 'R07 dầu không quá 10.000 kVA'],
+    ['Máy biến áp lực ngâm dầu công suất không quá 15.000 kVA 110 kV', 'liquidCapacity', 'R08 dầu không quá 15.000 kVA'],
+    ['Máy biến áp lực ngâm dầu công suất không quá 20.000 kVA', 'liquidCapacity', 'R09 dầu không quá 20.000 kVA'],
+    ['Máy biến áp lực ngâm dầu công suất không quá 30.000 kVA', 'liquidCapacity', 'R09b dầu không quá 30.000 kVA'],
+    ['Máy biến áp khô phòng nổ công suất không quá 10.000 kVA 110 kV', 'dryCapacity', 'R10 khô không quá 10.000 kVA'],
+    ['Máy biến áp khô phòng nổ công suất không quá 15.000 kVA 110 kV', 'dryCapacity', 'R10b khô không quá 15.000 kVA'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 hồi quy ${tag} → INSUFFICIENT hỏi ${attr}`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === attr), `${r.status} ${r.hs || ''}`);
+  }
+  const r11 = dt.resolveHeading('8504', {
+    text: 'Máy biến áp phân phối ngâm dầu công suất trên 10 kVA đến không quá 650 kVA đầu điện áp cao 110 kV',
+    parsed: parseCommodityQuery('Máy biến áp phân phối ngâm dầu công suất trên 10 kVA đến không quá 650 kVA đầu điện áp cao 110 kV'),
+  });
+  check('#2958 8504 hồi quy R11 "trên 10 kVA đến không quá 650 kVA ... 110 kV" → RESOLVED 85042192', r11.status === 'RESOLVED' && r11.hs === '85042192', `${r11.status} ${r11.hs || ''}`);
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
