@@ -11,6 +11,9 @@
 // Hai loại ca phải soi từng ca:
 //   BI_BAC_NHAM : nhóm đúng bị gạch vì vật liệu (mục tiêu 0 ca, còn một ca thì kịch bản thoát mã 1);
 //   TUT         : cách (a) có nhóm đúng trong 10 đầu mà cách (b) không còn (mục tiêu 0 ca, còn một ca thì thoát mã 1).
+//   BAC_NHAM_CHUONG: chương của nhóm đúng nằm trong chuongBiBac (mục tiêu 0 ca, còn một ca thì thoát mã 1).
+// Thước đo "LỌC CHƯƠNG TRƯỚC, NHÓM SAU" (CEO 13/12): vị trí nhóm đúng trong thuTuDoc (đứng đầu, 3, 5, 10, 20, 40 nhóm đầu), và hai
+// phép canh không đẩy lùi: nhóm đúng đang đứng đầu bảng mà ra ngoài 3 nhóm đọc đầu; đang trong 10 đầu bảng mà ra ngoài thuTuDoc.
 //
 // Ba bộ ca công khai:
 //   tb50     : 50 ca thông báo phân loại (tests/bo-50-ca-tb-tchq.json);
@@ -63,7 +66,7 @@ function napBo(ten) {
 async function doBo(ten) {
   const ds = napBo(ten);
   const boKenh = ten === '4so200' ? [] : ['K_TIEN_LE'];
-  const kq = { bo: ten, soCa: ds.length, a: { co: 0, t1: 0, t3: 0 }, b: { co: 0, t1: 0, t3: 0 }, soCachDoc: 0, ms: 0, biBacNham: [], tut: [], giu: { t12: 0, t123: 0, t1234: 0, ch3: 0, ch5: 0, ch8: 0, chMoi: 0, soNhom: 0, soChuong: 0, lonNhat: 0 } };
+  const kq = { bo: ten, soCa: ds.length, a: { co: 0, t1: 0, t3: 0 }, b: { co: 0, t1: 0, t3: 0 }, soCachDoc: 0, ms: 0, biBacNham: [], tut: [], giu: { t12: 0, t123: 0, t1234: 0, ch3: 0, ch5: 0, ch8: 0, chMoi: 0, soNhom: 0, soChuong: 0, lonNhat: 0 }, doc: { t1: 0, t3: 0, t5: 0, t10: 0, t20: 0, t40: 0, dauBangRaNgoai3: 0, trong10RaNgoai40: 0 }, chuongBac: { luot: 0, ca: 0, nham: [] } };
   for (const c of ds) {
     const t0 = Date.now();
     const r = await lapCacTruongHop(c.ten, { boKenh });
@@ -84,6 +87,14 @@ async function doBo(ten) {
     const hc = (r.chuongGiu || []).findIndex((x) => c.nhomDung.some((m) => m.slice(0, 2) === x.ma2));
     if (hc >= 0) { kq.giu.chMoi += 1; if (hc < 3) kq.giu.ch3 += 1; if (hc < 5) kq.giu.ch5 += 1; if (hc < 8) kq.giu.ch8 += 1; }
     kq.giu.soNhom += t1234.length; kq.giu.soChuong += (r.chuongGiu || []).length; kq.giu.lonNhat = Math.max(kq.giu.lonNhat, r.kichThuoc || 0);
+    // Thứ tự đọc (lọc chương trước, nhóm sau): nhóm đúng ở vị trí nào của thuTuDoc; và hai phép canh "không đẩy lùi".
+    const vd = (r.thuTuDoc || []).findIndex((m) => c.nhomDung.includes(m));
+    if (vd >= 0) for (const n of [1, 3, 5, 10, 20, 40]) if (vd < n) kq.doc[`t${n}`] += 1;
+    if (vb === 0 && !(vd >= 0 && vd < 3)) kq.doc.dauBangRaNgoai3 += 1;
+    if (vb >= 0 && vb < 10 && vd < 0) kq.doc.trong10RaNgoai40 += 1;
+    const cb = r.chuongBiBac || [];
+    if (cb.length) { kq.chuongBac.luot += cb.length; kq.chuongBac.ca += 1; }
+    if (cb.some((x) => c.nhomDung.some((m) => m.slice(0, 2) === x.ma2))) kq.chuongBac.nham.push({ id: c.id, ten: c.ten.slice(0, 90), nhomDung: c.nhomDung, chuongBiBac: cb });
     const bac = r.biBac.filter((x) => c.nhomDung.includes(x.ma4)).map((x) => x.ma4);
     if (bac.length) kq.biBacNham.push({ id: c.id, ten: c.ten.slice(0, 90), nhomDung: c.nhomDung, biBac: bac, vatLieu: r.banChat.vatLieuNoiRo });
     else if (va >= 0 && va < 10 && vb < 0) kq.tut.push({ id: c.id, ten: c.ten.slice(0, 70), nhomDung: c.nhomDung, hangCu: va + 1 });
@@ -98,17 +109,22 @@ if (boLa.length) { console.error(`Bộ không có: ${boLa.join(', ')}. Chọn tr
 const cacBo = chonBo.length ? chonBo : BO_HOP_LE;
 let tongBacNham = 0;
 let tongTut = 0;
+let tongBacNhamChuong = 0;
 for (const ten of cacBo) {
   const k = await doBo(ten);
   tongBacNham += k.biBacNham.length;
   tongTut += k.tut.length;
+  tongBacNhamChuong += k.chuongBac.nham.length;
   console.log(`[${k.bo}] ${k.soCa} ca | trung bình ${(k.soCachDoc / (k.soCa || 1)).toFixed(1)} cách đọc/ca | ${(k.ms / (k.soCa || 1)).toFixed(0)} ms/ca`);
   console.log(`    (a) một cách đọc:   nhóm đúng có mặt ${k.a.co}/${k.soCa} | đứng đầu ${k.a.t1} | trong 3 đầu ${k.a.t3}`);
   console.log(`    (b) nhiều cách đọc: nhóm đúng có mặt ${k.b.co}/${k.soCa} | đứng đầu ${k.b.t1} | trong 3 đầu ${k.b.t3}`);
   console.log(`    KHÔNG LỌT: tầng 1 ${k.b.co} | + nhóm đã thấy ${k.giu.t12} | + nhóm còn lại ${k.giu.t123} | + nhóm theo hồ sơ chữ ${k.giu.t1234} (trung bình giữ ${(k.giu.soNhom / (k.soCa || 1)).toFixed(1)} nhóm/ca) | chương đúng trong 3 chương đầu ${k.giu.ch3}, 5 chương ${k.giu.ch5}, 8 chương ${k.giu.ch8}, mọi chương giữ ${k.giu.chMoi} (trung bình ${(k.giu.soChuong / (k.soCa || 1)).toFixed(1)} chương/ca) | gói lớn nhất ${k.giu.lonNhat} byte`);
+  console.log(`    THỨ TỰ ĐỌC (thuTuDoc): nhóm đúng đứng đầu ${k.doc.t1} | trong 3 đầu ${k.doc.t3} | 5 đầu ${k.doc.t5} | 10 đầu ${k.doc.t10} | 20 đầu ${k.doc.t20} | 40 đầu ${k.doc.t40} | đang đứng đầu bảng mà ra ngoài 3 nhóm đọc đầu ${k.doc.dauBangRaNgoai3} ca | đang trong 10 đầu bảng mà ra ngoài thuTuDoc ${k.doc.trong10RaNgoai40} ca`);
+  console.log(`    LỌC CHƯƠNG: ${k.chuongBac.luot} lượt bác chương ở ${k.chuongBac.ca} ca | BAC_NHAM_CHUONG: ${k.chuongBac.nham.length} ca`);
+  for (const s of k.chuongBac.nham) console.log(`      BAC_NHAM_CHUONG ${JSON.stringify(s)}`);
   console.log(`    BI_BAC_NHAM: ${k.biBacNham.length} ca | TUT (cách cũ có, cách mới mất): ${k.tut.length} ca`);
   for (const s of k.biBacNham) console.log(`      BI_BAC_NHAM ${JSON.stringify(s)}`);
   for (const s of k.tut.slice(0, 20)) console.log(`      TUT ${JSON.stringify(s)}`);
 }
-console.log(`do-cac-truong-hop: số ca nhóm đúng bị bác nhầm = ${tongBacNham}; số ca tụt = ${tongTut}`);
-process.exit(tongBacNham || tongTut ? 1 : 0);
+console.log(`do-cac-truong-hop: số ca nhóm đúng bị bác nhầm = ${tongBacNham}; số ca tụt = ${tongTut}; số ca bác nhầm chương đúng = ${tongBacNhamChuong}`);
+process.exit(tongBacNham || tongTut || tongBacNhamChuong ? 1 : 0);

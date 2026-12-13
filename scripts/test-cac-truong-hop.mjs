@@ -189,5 +189,67 @@ await test('15. Gói không vượt trần 8 KB kể cả khi rất nhiều nhó
   assert.equal(r.thongKe.soNhomTraVe, r.truongHop.length);
 });
 
+await test('16. Thứ tự đọc (chương trước, nhóm sau): thuTuDoc không trùng, nằm trọn trong lưới, không chứa nhóm bị bác; nhóm đầu bảng luôn trong 3 nhóm đọc đầu', async () => {
+  for (const q of ['Bẫy chuột / Nhựa / Bẫy chuột', 'Thức ăn bổ sung cho lợn - premix vitamin', 'Vải dệt kim từ polyester, định lượng 180 g/m2']) {
+    const r = await lapCacTruongHop(q);
+    const luoi = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    assert.ok(Array.isArray(r.thuTuDoc) && r.thuTuDoc.length > 0 && r.thuTuDoc.length <= 40, `${q}: thuTuDoc dài ${r.thuTuDoc && r.thuTuDoc.length}`);
+    assert.equal(r.thuTuDoc.length, Math.min(40, luoi.length), `${q}: thuTuDoc phải lấy đủ 40 nhóm khi lưới còn nhóm`);
+    assert.equal(new Set(r.thuTuDoc).size, r.thuTuDoc.length, `${q}: thuTuDoc trùng nhóm`);
+    assert.ok(r.thuTuDoc.every((m) => luoi.includes(m)), `${q}: thuTuDoc có nhóm ngoài lưới`);
+    const bac = new Set(r.biBac.map((x) => x.ma4));
+    assert.ok(r.thuTuDoc.every((m) => !bac.has(m)), `${q}: thuTuDoc có nhóm đã bị bác`);
+    assert.ok(r.thuTuDoc.slice(0, 3).includes(r.truongHop[0].ma4), `${q}: nhóm đầu bảng ${r.truongHop[0].ma4} bị đẩy ra ngoài 3 nhóm đọc đầu`);
+    assert.deepEqual(r.nhomDocDau.map((x) => x.ma4), r.thuTuDoc.slice(0, 5));
+    assert.ok(r.huongDan.includes('thuTuDoc'));
+    assert.ok(r.kichThuoc <= TRAN_KICH_THUOC);
+  }
+});
+
+await test('17. Thứ tự đọc xen đúng mẫu hai nhóm hồ sơ chữ, một nhóm phễu; hồ sơ chữ không chấm được thì đi theo thứ tự phễu', async () => {
+  const { hoSoChu } = require('../lib/tri-thuc/ho-so-chu');
+  const q = 'Bẫy chuột bằng nhựa';
+  const pheu = ['8543', '4202', '3926', '9603', '7326'];
+  const r = await lapCacTruongHop(q, { timRo: async () => pheu, timThucThe: khongThucThe });
+  const luoi = new Set([...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo]);
+  const hoSo = hoSoChu().chamNhomTheoChuong(q, 5000).map((x) => x.ma4).filter((m) => luoi.has(m));
+  const bang = r.truongHop.map((x) => x.ma4);
+  // dựng lại thứ tự theo định nghĩa: HO_SO, HO_SO, PHEU, lặp lại, bỏ nhóm đã xếp
+  const mong = []; const da = new Set(); const vt = { h: 0, p: 0 };
+  for (let b = 0; mong.length < 9; b += 1) {
+    const laPheu = b % 3 === 2; const ds = laPheu ? bang : hoSo; const k = laPheu ? 'p' : 'h';
+    while (vt[k] < ds.length && da.has(ds[vt[k]])) vt[k] += 1;
+    if (vt[k] < ds.length) { mong.push(ds[vt[k]]); da.add(ds[vt[k]]); }
+    if (vt.h >= hoSo.length && vt.p >= bang.length) break;
+  }
+  assert.deepEqual(r.thuTuDoc.slice(0, mong.length), mong);
+  assert.ok(!r.thuTuDoc.includes('7326'), '7326 trái vật liệu nhựa, đã bị bác thì không được vào thứ tự đọc');
+  // mô tả không có chữ nào hồ sơ chấm được: thứ tự đọc là thứ tự phễu rồi tới phần còn lại của lưới
+  const r2 = await lapCacTruongHop('qwzxk', { timRo: async () => ['8543', '4202', '3926'], timThucThe: khongThucThe });
+  assert.deepEqual(r2.thuTuDoc.slice(0, 3), r2.truongHop.map((x) => x.ma4).slice(0, 3));
+});
+
+// Vải ghi rõ dệt thoi: mọi nhóm của Chương 60 (vải dệt kim hoặc móc) đều trái trục kiểu dệt.
+const CA_BAC_CHUONG = [{ moTa: 'Vải dệt thoi từ sợi len lông cừu chải thô, thành phần lông cừu pha nylon, dạng cuộn', chuong: '60' }];
+await test('18. Lọc chương: chương bị bác không còn trong chuongGiu, không có nhóm nào trong lưới, có lý do; không dữ kiện thì không bác chương nào', async () => {
+  const { moiNhomCuaChuong } = require('../lib/tri-thuc/cac-truong-hop');
+  assert.ok(moiNhomCuaChuong('73').includes('7326') && moiNhomCuaChuong('73').every((m) => /^73\d{2}$/.test(m)));
+  assert.deepEqual(moiNhomCuaChuong('98'), []);
+  for (const q of CA_BAC_CHUONG) {
+    const r = await lapCacTruongHop(q.moTa);
+    assert.ok(r.chuongBiBac.some((c) => c.ma2 === q.chuong), `${q.moTa}: mong chương ${q.chuong} bị bác, có ${JSON.stringify(r.chuongBiBac)}`);
+    const giu = new Set(r.chuongGiu.map((c) => c.ma2));
+    const luoi = [...r.truongHop.map((x) => x.ma4), ...r.nhomDaThay, ...r.nhomConLai, ...r.nhomTheoHoSo];
+    for (const c of r.chuongBiBac) {
+      assert.ok(!giu.has(c.ma2), `chương ${c.ma2} vừa bị bác vừa được giữ`);
+      assert.ok(luoi.every((m) => m.slice(0, 2) !== c.ma2), `chương ${c.ma2} bị bác mà còn nhóm trong lưới`);
+      assert.ok(/^MOI_NHOM_TRAI_/.test(c.lyDo) && c.soNhom === moiNhomCuaChuong(c.ma2).length);
+    }
+    assert.equal(r.thongKe.soChuongBiBac, r.chuongBiBac.length);
+  }
+  const r0 = await lapCacTruongHop('Chất phụ gia dùng trong sản xuất');
+  assert.deepEqual(r0.chuongBiBac, [], 'mô tả không nêu vật liệu, không nêu trục thì không chương nào bị bác');
+});
+
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -122,5 +122,34 @@ await test('9. Chịu tải: mô tả 40.000 từ lặp chấm dưới 2 giây (
   }
 });
 
+await test('10. Chương trước, nhóm sau (dạng mềm): điểm nhóm nhân với điểm chương; chương gần hơn kéo nhóm của nó lên; tất định, giảm dần', () => {
+  // Hai nhóm có chữ giống hệt nhau; chương 11 có thêm chú giải chương nói đúng chữ của câu hỏi, chương 22 thì không.
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+  const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'hsc-'));
+  fs.mkdirSync(path.join(thuMuc, 'luat-goc'));
+  const dong = (ds) => ds.map((o) => JSON.stringify(o)).join('\n') + '\n';
+  fs.writeFileSync(path.join(thuMuc, 'luat-goc', 'bieu.jsonl'), dong([{ id: 'bieu:2201', nguyenVan: 'bột mì zzkq' }, { id: 'bieu:1101', nguyenVan: 'bột mì zzkq' }, { id: 'bieu:1102', nguyenVan: 'bột ngô' }, { id: 'bieu:3301', nguyenVan: 'tinh dầu' }]));
+  fs.writeFileSync(path.join(thuMuc, 'luat-goc', 'chuong.jsonl'), dong([{ id: 'chuong:11', nguyenVan: 'chương này gồm sản phẩm xay xát zzkq từ ngũ cốc' }, { id: 'chuong:22', nguyenVan: 'đồ uống và rượu' }, { id: 'chuong:33', nguyenVan: 'tinh dầu và nước hoa' }]));
+  const nho = H.dungHoSoChu({ thuMucData: thuMuc, nguon: ['LUAT'] });
+  const phang = nho.chamNhom('bột mì zzkq xay xát', 5);
+  assert.equal(phang[0].diem, phang[1].diem, 'tiền đề: xếp phẳng thì hai nhóm bằng điểm');
+  const mem = nho.chamNhomTheoChuong('bột mì zzkq xay xát', 5);
+  assert.equal(mem[0].ma4, '1101', 'chương 11 gần mô tả hơn nên 11.01 đứng trên 22.01');
+  assert.ok(mem.some((x) => x.ma4 === '2201'), 'nhóm của chương xa vẫn còn, không bị loại cứng');
+  assert.ok(mem.every((x, i) => i === 0 || mem[i - 1].diem >= x.diem), 'giảm dần');
+  assert.deepEqual(mem, nho.chamNhomTheoChuong('bột mì zzkq xay xát', 5), 'tất định');
+  assert.equal(nho.chamNhomTheoChuong('bột mì zzkq xay xát', 1).length, 1);
+  assert.deepEqual(nho.chamNhomTheoChuong('qwerty', 5), []);
+  fs.rmSync(thuMuc, { recursive: true, force: true });
+});
+
+await test('11. Hồ sơ thật: xếp có tính điểm chương trả đủ số nhóm yêu cầu, mã hợp lệ, không trùng', () => {
+  const ds = hs.chamNhomTheoChuong('Thức ăn bổ sung cho lợn dạng bột premix vitamin', 60);
+  assert.equal(ds.length, 60);
+  assert.equal(new Set(ds.map((x) => x.ma4)).size, 60);
+  assert.ok(ds.every((x) => /^\d{4}$/.test(x.ma4) && !x.ma4.startsWith('98') && x.diem > 0));
+  assert.equal(ds[0].ma4, '2309');
+});
+
 console.log(`test-ho-so-chu: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

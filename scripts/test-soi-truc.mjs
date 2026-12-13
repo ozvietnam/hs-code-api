@@ -92,8 +92,14 @@ kiem('thiếu dữ kiện thì bảng trả câu hỏi trục kèm nhóm liên q
 const r3 = await lapCacTruongHop('Bẫy chuột / Nhựa / Bẫy chuột');
 kiem('hàng không dính trục nào: không nhóm nào bị bác vì trục, không có câu hỏi trục', !r3.biBac.some((x) => x.truc) && r3.cauHoiTruc.length === 0 && !('duKienTruc' in r3));
 
+// ── 5b. Bộ kích thước làm chiều rộng mơ hồ (thông báo 2151/TB-TCHQ: khai rộng 1000 mm, giám định 0,33x68 mm, nhóm đúng 72.12) ──
+const moTa2151 = 'Thép không hợp kim mạ kẽm dạng cuộn. Chiều rộng: 1000 mm, dày: 0.33mm — Thép không hợp kim, cán phẳng, dạng đai và dải, được mạ hoặc tráng hợp kim nhôm - kẽm. Kích cỡ (dày x rộng) ≈(0,33x68)mm';
+kiem('mô tả có bộ kích thước "0,33x68 mm": không lấy chiều rộng làm dữ kiện, 72.12 không bị bác', !('CHIEU_RONG' in dk(moTa2151).thongSo) && !bac(['7210', '7212'], moTa2151).includes('CHIEU_RONG'), JSON.stringify(dk(moTa2151)) + ' | ' + bac(['7210', '7212'], moTa2151));
+kiem('bộ kích thước viết kiểu khác cũng mơ hồ: "1500 mm x 30 m", "1200×2400 mm", "2 * 3 cm"', ['khổ rộng 150cm, kích thước 1500 mm x 30 m', 'chiều rộng 1200 mm, tấm 1200×2400 mm', 'chiều rộng 20 mm, cỡ 2 * 3 cm'].every((t) => !('CHIEU_RONG' in dk(t).thongSo)));
+kiem('không có bộ kích thước thì chiều rộng vẫn là dữ kiện như cũ; chữ x không kẹp giữa hai số không tính', dk('thép mạ kẽm chiều rộng 1200 mm').thongSo.CHIEU_RONG.min === 1200 && dk('chiều rộng 600 mm, model 5x').thongSo.CHIEU_RONG.min === 600 && dk('xốp EVA chiều rộng 700 mm').thongSo.CHIEU_RONG.min === 700);
+
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
