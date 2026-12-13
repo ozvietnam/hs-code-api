@@ -1,0 +1,447 @@
+{
+  "phienBan": "s9-ghep-chuoi@1",
+  "moTa": "Bộ ca mẫu của khế ước S9 (bộ ghép chuỗi). Thứ tự đọc được tiêm cố định để ca mẫu không đổi khi phễu và từ điển đổi; câu hỏi lấy từ cửa S8 thật. Kỳ vọng là bản chụp phần cốt lõi của đầu ra thật; phanChung là các ca cố ý làm sai để chứng minh cổng bắt được.",
+  "co": "HS_GHEP_CHUOI",
+  "hopDongLienQuan": [
+    "docs/hop-dong/s7-tang-hoi-thoai-dung-hoi-chot.md",
+    "docs/hop-dong/s8-cua-hop-nhat-cau-hoi.md",
+    "docs/decisions/0021-ghep-chuoi-hoi-thoai.md"
+  ],
+  "mau": [
+    {
+      "id": "gc-01",
+      "ten": "Lượt đầu, chưa có dữ kiện: ứng viên là các nhóm đọc đầu, máy hỏi câu dữ kiện",
+      "dauVao": {
+        "loiMoDau": "Thép không hợp kim cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "traLoi": []
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "truc:CHIEU_RONG",
+          "truc:PHU_MA",
+          "phanBietNhom:7208|7210:c3ca353c"
+        ]
+      }
+    },
+    {
+      "id": "gc-02",
+      "ten": "Một câu trả lời loại hai nhóm; tập nhóm đọc đầu đứng yên",
+      "dauVao": {
+        "loiMoDau": "Thép không hợp kim cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "DA_PHU_MA",
+            "loiKhach": "Đã phủ, mạ hoặc tráng"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "7210",
+          "7212"
+        ],
+        "biLoai": [
+          "7208",
+          "7209"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "truc:CHIEU_RONG"
+        ]
+      }
+    },
+    {
+      "id": "gc-03",
+      "ten": "Còn đúng một nhóm: giao bộ đi bậc đi tiếp từ nhóm đó; bộ ghép chuỗi không tự chốt",
+      "dauVao": {
+        "loiMoDau": "Thép không hợp kim cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "DA_PHU_MA",
+            "loiKhach": "Đã phủ, mạ hoặc tráng"
+          },
+          {
+            "khoa": "truc:CHIEU_RONG",
+            "giaTri": "DUOI_600",
+            "loiKhach": "Dưới 600 mm"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "7212",
+        "coLapBang": "LOAI_TRU_TRONG_NHOM_DOC_DAU",
+        "loiRa": "CO_DIEU_KIEN"
+      }
+    },
+    {
+      "id": "gc-04",
+      "ten": "Khách trả lời không rõ: không loại nhóm nào",
+      "dauVao": {
+        "loiMoDau": "Thép không hợp kim cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "KHONG_RO",
+            "loiKhach": "Không rõ"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "truc:CHIEU_RONG",
+          "phanBietNhom:7208|7210:c3ca353c",
+          "truc:CACH_CAN"
+        ]
+      }
+    },
+    {
+      "id": "gc-05",
+      "ten": "Bằng chứng không đứng được (lời trích không có trong lời khách): dữ kiện không được dùng để loại nhóm",
+      "dauVao": {
+        "loiMoDau": "Thép không hợp kim cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "DA_PHU_MA",
+            "loiKhach": "đã mạ",
+            "bangChung": {
+              "loai": "LOI_KHACH",
+              "trich": "chữ này khách không hề nói"
+            }
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "7210",
+          "7212",
+          "7208",
+          "7209"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "truc:CHIEU_RONG",
+          "truc:PHU_MA",
+          "phanBietNhom:7208|7210:c3ca353c"
+        ]
+      }
+    },
+    {
+      "id": "gc-06",
+      "ten": "Hai nhóm không có câu phân biệt: trả lời có điều kiện, bảng có đủ hai nhóm, không treo",
+      "dauVao": {
+        "loiMoDau": "Động cơ và sách",
+        "thuTuDoc": [
+          "8501",
+          "4901"
+        ],
+        "traLoi": []
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8501",
+          "4901"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8501",
+          "4901"
+        ],
+        "biLoai": [],
+        "loiRa": "CO_DIEU_KIEN",
+        "maTrongBang": [
+          "4901",
+          "8501"
+        ]
+      }
+    },
+    {
+      "id": "gc-07",
+      "ten": "Thứ tự đọc rỗng: giữ hành vi của cầu nối S7",
+      "dauVao": {
+        "loiMoDau": "xyz",
+        "thuTuDoc": [],
+        "traLoi": []
+      },
+      "kyVong": {
+        "chang": "BO_DI_BAC_TU_DAU",
+        "loiRa": "CHUYEN_GIA"
+      }
+    },
+    {
+      "id": "gc-08",
+      "ten": "Câu của sổ tay: trả lời \"đã lên men\" loại nhóm sữa cô đặc, ba nhóm còn lại vẫn sống",
+      "dauVao": {
+        "loiMoDau": "Viên sữa",
+        "thuTuDoc": [
+          "0403",
+          "0402",
+          "1901",
+          "0401"
+        ],
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:0402|0403:4cbb76e0",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "0403",
+          "0402",
+          "1901",
+          "0401"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "0403",
+          "1901",
+          "0401"
+        ],
+        "biLoai": [
+          "0402"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "phanBietNhom:0403|1901:9f32b5e3",
+          "phanBietNhom:0401|0403:aa492ef5"
+        ]
+      }
+    },
+    {
+      "id": "gc-09",
+      "ten": "Hai dữ kiện bác cả cửa sổ hai nhóm: loại cả hai kèm căn cứ rồi trượt sang hai nhóm kế tiếp của thứ tự đọc",
+      "dauVao": {
+        "loiMoDau": "Thép cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7208",
+          "8544",
+          "4901"
+        ],
+        "soNhom": 2,
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "CHUA_PHU_MA",
+            "loiKhach": "Chưa phủ, mạ hoặc tráng"
+          },
+          {
+            "khoa": "phanBietNhom:7208|7210:c3ca353c",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "7210",
+          "7208",
+          "8544",
+          "4901"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8544",
+          "4901"
+        ],
+        "biLoai": [
+          "7208",
+          "7210"
+        ],
+        "loiRa": "CO_DIEU_KIEN",
+        "maTrongBang": [
+          "4901",
+          "8544"
+        ]
+      }
+    },
+    {
+      "id": "gc-10",
+      "ten": "Dữ kiện bác cả cửa sổ và thứ tự đọc đã hết: báo hết ứng viên, chuyển chuyên gia, không giả vờ còn nhóm",
+      "dauVao": {
+        "loiMoDau": "Thép cán phẳng",
+        "thuTuDoc": [
+          "7210",
+          "7208"
+        ],
+        "soNhom": 2,
+        "traLoi": [
+          {
+            "khoa": "truc:PHU_MA",
+            "giaTri": "CHUA_PHU_MA",
+            "loiKhach": "Chưa phủ, mạ hoặc tráng"
+          },
+          {
+            "khoa": "phanBietNhom:7208|7210:c3ca353c",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "HET_UNG_VIEN",
+        "docDau": [
+          "7210",
+          "7208"
+        ],
+        "soLanTruot": 0,
+        "conSong": [],
+        "biLoai": [
+          "7208",
+          "7210"
+        ],
+        "loiRa": "CHUYEN_GIA"
+      }
+    }
+  ],
+  "phanChung": [
+    {
+      "id": "pc-01",
+      "tuCa": "gc-02",
+      "sua": "thêm vào ứng viên còn sống một nhóm không nằm trong các nhóm đọc đầu",
+      "viPham": "UNG_VIEN_NGOAI_DOC_DAU"
+    },
+    {
+      "id": "pc-02",
+      "tuCa": "gc-02",
+      "sua": "làm rơi một nhóm đọc đầu khỏi cả phần còn sống lẫn phần bị loại",
+      "viPham": "MAT_UNG_VIEN"
+    },
+    {
+      "id": "pc-03",
+      "tuCa": "gc-02",
+      "sua": "xoá căn cứ của một nhóm bị loại",
+      "viPham": "LOAI_THIEU_CAN_CU"
+    },
+    {
+      "id": "pc-04",
+      "tuCa": "gc-05",
+      "sua": "loại một nhóm bằng dữ kiện có bằng chứng không đứng được",
+      "viPham": "LOAI_BANG_DU_KIEN_KHONG_DUNG"
+    },
+    {
+      "id": "pc-05",
+      "tuCa": "gc-01",
+      "sua": "cho một câu tham chiếu lọt vào câu hỏi gửi khách",
+      "viPham": "CAU_KHONG_HOP_LE"
+    },
+    {
+      "id": "pc-06",
+      "tuCa": "gc-03",
+      "sua": "đổi lối ra thành CHOT khi chưa có vết tới bậc 8",
+      "viPham": "TU_CHOT"
+    },
+    {
+      "id": "pc-07",
+      "tuCa": "gc-02",
+      "sua": "đổi tập nhóm đọc đầu sau một câu trả lời câu đóng",
+      "viPham": "DOC_DAU_DOI_VI_CAU_DONG"
+    },
+    {
+      "id": "pc-08",
+      "tuCa": "gc-01",
+      "sua": "xoá vết ghép chuỗi khỏi sổ ca",
+      "viPham": "THIEU_VET_GHEP"
+    },
+    {
+      "id": "pc-09",
+      "tuCa": "gc-04",
+      "sua": "loại một nhóm dù khách trả lời không rõ",
+      "viPham": "LOAI_BANG_DU_KIEN_KHONG_DUNG"
+    },
+    {
+      "id": "pc-10",
+      "tuCa": "gc-09",
+      "sua": "sau khi trượt, xoá khỏi phần bị loại một nhóm của cửa sổ trước",
+      "viPham": "MAT_UNG_VIEN"
+    }
+  ]
+}

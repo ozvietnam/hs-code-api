@@ -157,7 +157,8 @@
         ],
         "biLocTheoLyDo": {
           "CAU_THAM_CHIEU": 3,
-          "KHONG_TACH_UNG_VIEN": 1
+          "KHONG_TACH_UNG_VIEN": 1,
+          "NGUON_CHUA_DUYET": 2
         }
       }
     },
@@ -843,6 +844,254 @@
           }
         ]
       }
+    },
+    {
+      "id": "s8-11",
+      "ten": "Lớp đi bảng (LOP_DI_BANG): phân biệt ba nhóm polyme Chương 39 từ cau-khach.jsonl, nhánh lấy từ nut gốc",
+      "loai": "HOP_NHAT",
+      "moTa": "Câu lớp đi bảng cấp Chương 39 tách 39.01, 39.02 và 39.03 theo đơn vị monome vượt trội; hai cạnh bản đồ 4 số chưa duyệt bị lọc với NGUON_CHUA_DUYET.",
+      "dauVao": {
+        "ungVien": [
+          "3901",
+          "3902",
+          "3903"
+        ],
+        "moTa": "Hạt nhựa nguyên sinh"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "lopDiBang:chuong:39:daaf0c61",
+            "nguon": "LOP_DI_BANG",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Với \"Plastic và các sản phẩm bằng plastic\", hàng hóa thuộc trường hợp nào dưới đây?",
+            "giu": {
+              "LC_1": [
+                "3901"
+              ],
+              "LC_2": [
+                "3902"
+              ],
+              "LC_3": [
+                "3903"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "KHONG_TACH_UNG_VIEN": 1,
+          "NGUON_CHUA_DUYET": 2
+        }
+      }
+    },
+    {
+      "id": "s8-12",
+      "ten": "Ranh giới phân nhóm 6 số (RANH_GIOI_PN6): tách hai dòng 8 số trong 0101.30 bằng hồ sơ đã duyệt, gộp trùng với sổ tay dòng 8",
+      "loai": "HOP_NHAT",
+      "moTa": "Hồ sơ ranh giới 010130 đã CLAUDE_DUYET tách 01013010 (nhân giống) khỏi 01013090 (loại khác); câu trùng chữ từ SO_TAY_BAC_SAU được gộp căn cứ và ghi TRUNG_CAU.",
+      "dauVao": {
+        "ungVien": [
+          "01013010",
+          "01013090"
+        ],
+        "moTa": "Lừa sống"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "ranhGioiPn6:010130:dungLamGiong",
+            "nguon": "RANH_GIOI_PN6",
+            "doTin": "CLAUDE_DUYET",
+            "noiDung": "Hàng có dùng để nhân giống, làm giống hoặc gieo trồng không?",
+            "giu": {
+              "CO": [
+                "01013010"
+              ],
+              "KHONG": [
+                "01013090"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "TRUNG_CAU": 1
+        }
+      }
+    },
+    {
+      "id": "s8-13",
+      "ten": "Sổ tay bậc sâu (SO_TAY_BAC_SAU): tách phân nhóm 6 số của nhóm 85.01 theo công suất và loại dòng điện cùng lớp đi bảng",
+      "loai": "HOP_NHAT",
+      "moTa": "Tiêu chí 6 số của sổ tay 8501 dựng câu khoảng công suất (37,5 W và 750 W) và loại dòng điện (DC/AC), không bác oan phân nhóm không ràng thuộc tính; kết hợp thêm hai câu bậc 6 số của LOP_DI_BANG.",
+      "dauVao": {
+        "ungVien": [
+          "850110",
+          "850120",
+          "850131"
+        ],
+        "moTa": "Động cơ điện"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "lopDiBang:bieu:8501:03ba1dd9",
+            "nguon": "LOP_DI_BANG",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Với \"Động cơ điện và máy phát điện (trừ tổ máy phát điện)\", hàng hóa thuộc trường hợp nào dưới đây?",
+            "giu": {
+              "LC_1": [
+                "850110",
+                "850120"
+              ],
+              "LC_2": [
+                "850131"
+              ]
+            }
+          },
+          {
+            "khoa": "soTayTieuChi6:8501:congSuat",
+            "nguon": "SO_TAY_BAC_SAU",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Công suất (định mức) của hàng là bao nhiêu W/kW?",
+            "giu": {
+              "KHONG_QUA_37,5": [
+                "850110",
+                "850131"
+              ],
+              "TREN_37,5_DEN_750": [
+                "850120",
+                "850131"
+              ],
+              "TREN_750": [
+                "850120"
+              ]
+            }
+          },
+          {
+            "khoa": "soTayTieuChi6:8501:loaiDongDien",
+            "nguon": "SO_TAY_BAC_SAU",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Hàng dùng điện một chiều (DC) hay xoay chiều (AC)?",
+            "giu": {
+              "MOT_CHIEU": [
+                "850110",
+                "850120",
+                "850131"
+              ],
+              "KHAC": [
+                "850110",
+                "850120"
+              ]
+            }
+          },
+          {
+            "khoa": "lopDiBang:bieu:8501:99e2d68a",
+            "nguon": "LOP_DI_BANG",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Với \"Động cơ điện và máy phát điện (trừ tổ máy phát điện)\", hàng hóa thuộc trường hợp nào dưới đây?",
+            "giu": {
+              "LC_1": [
+                "850120"
+              ],
+              "LC_2": [
+                "850131"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "CHUA_HO_TRO_DANG_CAU": 2
+        }
+      }
+    },
+    {
+      "id": "s8-14",
+      "ten": "Bảng quyết định (BANG_QUYET_DINH): bảng gỡ nhầm đã duyệt tách 85.04, 85.06 và 85.07 ở độ tin NGUOI_DUYET",
+      "loai": "HOP_NHAT",
+      "moTa": "Bảng CF-storage-vs-converter (verified: true) dựng câu energyFunction tách 85.04 khỏi 85.06/85.07 và câu rechargeable giữ an toàn luật không ràng thuộc tính (85.04); câu endUse không tách bậc 4 số bị lọc KHONG_TACH_UNG_VIEN.",
+      "dauVao": {
+        "ungVien": [
+          "8504",
+          "8506",
+          "8507"
+        ],
+        "moTa": "Pin sạc dự phòng"
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "bangQuyetDinh:CF-storage-vs-converter:energyFunction",
+            "nguon": "BANG_QUYET_DINH",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Chức năng chính: LƯU TRỮ điện (tích/xả) hay chỉ BIẾN ĐỔI điện?",
+            "giu": {
+              "store": [
+                "8506",
+                "8507"
+              ],
+              "convert": [
+                "8504"
+              ]
+            }
+          },
+          {
+            "khoa": "bangQuyetDinh:CF-storage-vs-converter:rechargeable",
+            "nguon": "BANG_QUYET_DINH",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Sạc lại được không?",
+            "giu": {
+              "yes": [
+                "8504",
+                "8507"
+              ],
+              "no": [
+                "8504",
+                "8506"
+              ]
+            }
+          },
+          {
+            "khoa": "phanBietNhom:8506|8507:d92baa62",
+            "nguon": "SO_TAY",
+            "doTin": "AI_DA_KIEM",
+            "noiDung": "Pin/bộ pin có thể sạc lại được?",
+            "giu": {
+              "CO": [
+                "8507"
+              ],
+              "KHONG": [
+                "8506"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {
+          "KHONG_TACH_UNG_VIEN": 1,
+          "NGUON_CHUA_DUYET": 1
+        }
+      }
+    },
+    {
+      "id": "s8-15",
+      "ten": "Bản đồ 4 số (BAN_DO_4SO): cạnh đất sét 25.07 và 25.08 giữ nhãn AI_NHAP nên vào cửa được đếm và bị lọc NGUON_CHUA_DUYET",
+      "loai": "HOP_NHAT",
+      "moTa": "Đầu đọc BAN_DO_4SO đọc cạnh 2508 sang 2507 với đầy đủ nhánh NEU/CON_NEU và căn cứ, giữ đúng nguonLoai AI_NHAP để cửa chặn không đưa tới khách cho tới khi được duyệt.",
+      "dauVao": {
+        "ungVien": [
+          "2507",
+          "2508"
+        ],
+        "moTa": "Đất sét tự nhiên",
+        "nguon": [
+          "BAN_DO_4SO"
+        ]
+      },
+      "kyVong": {
+        "cau": [],
+        "biLocTheoLyDo": {
+          "NGUON_CHUA_DUYET": 1
+        }
+      }
     }
   ],
   "phanChung": [
@@ -947,6 +1196,36 @@
       "tuCa": "s8-07",
       "sua": "trả lời không rõ mà vẫn loại một mã",
       "viPham": "KHONG_RO_MA_VAN_LOAI"
+    },
+    {
+      "id": "pc-18",
+      "tuCa": "s8-11",
+      "sua": "đảo nhánh giữ của LC_1 và LC_2 ở câu LOP_DI_BANG (3901 thành 3902)",
+      "viPham": "NHANH_KHONG_KHOP_NGUON"
+    },
+    {
+      "id": "pc-19",
+      "tuCa": "s8-12",
+      "sua": "đảo nhánh Có và Không ở câu RANH_GIOI_PN6 (01013010 thành 01013090)",
+      "viPham": "NHANH_KHONG_KHOP_NGUON"
+    },
+    {
+      "id": "pc-20",
+      "tuCa": "s8-13",
+      "sua": "đảo nhánh giữa hai khoảng công suất ở câu SO_TAY_BAC_SAU (tieuChi6 8501)",
+      "viPham": "NHANH_KHONG_KHOP_NGUON"
+    },
+    {
+      "id": "pc-21",
+      "tuCa": "s8-14",
+      "sua": "đảo nhánh store và convert ở câu BANG_QUYET_DINH (CF-storage-vs-converter)",
+      "viPham": "NHANH_KHONG_KHOP_NGUON"
+    },
+    {
+      "id": "pc-22",
+      "tuCa": "s8-15",
+      "sua": "cho câu AI_NHAP của BAN_DO_4SO lọt vào danh sách hỏi",
+      "viPham": "NGUON_CHUA_DUYET_LOT"
     }
   ]
 }

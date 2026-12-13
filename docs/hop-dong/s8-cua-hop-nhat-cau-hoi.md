@@ -24,7 +24,7 @@ Cửa **không**:
 | `apDungTraLoi(conSong, cau, giaTri)` | tập mã còn sống, một câu, giá trị khách chọn | `{ conSong[], biLoai[{ ma, canCuCau, duKien }] }` |
 | `phanLoaiCau(noiDung)` | chữ câu hỏi | `'DU_KIEN'` hoặc `'THAM_CHIEU'` |
 | `cauTachDuoc(cau, conSong)` | một câu, tập mã còn sống | đúng / sai |
-| `dauDocSoTay`, `dauDocSoiTruc` | `{ ungVien, moTa }` | `{ cau[], biLoc[] }` |
+| `dauDocSoTay`, `dauDocSoiTruc`, `dauDocLopDiBang`, `dauDocRanhGioiPn6`, `dauDocSoTayBacSau`, `dauDocBangQuyetDinh`, `dauDocBanDo4So` | `{ ungVien, moTa }` | `{ cau[], biLoc[] }` |
 
 Mọi hàm không sửa đầu vào và cho cùng kết quả khi chạy lại. `cauCoTheHoi` đặt thẳng vào sổ ca S7; `biLoai` đặt thẳng vào `ungVien.biLoai` của sổ ca.
 
@@ -61,15 +61,15 @@ Một đầu đọc là một hàm `({ ungVien, moTa }) => { cau[], biLoc[] }` �
 - **`SO_TAY`** — gọi `cauPhanBietUngVien` của `lib/hop-dong-cau-hoi.js` (lõi dựng câu sẵn có), tối đa `5` ứng viên. Với mỗi câu loại `PHAN_BIET` trên hai mã 4 số: bỏ chữ gợi ý ở cuối câu; tìm lại bản ghi gốc trong sổ tay (`lib/so-tay-gates.js`, `loadSoTay`) bằng cách tính lại khoá; `phanBiet` cho nhánh Có theo `neuCo`, nhánh Không theo `neuKhong`; `loaiTru` cho nhánh Có là nhóm ở `sangNhom`, nhánh Không là nhóm chủ sổ tay. Không tìm được bản ghi gốc hoặc nhánh không rõ một-một thì lọc với `KHONG_RO_NHANH`; dạng câu khác thì `CHUA_HO_TRO_DANG_CAU`.
 - **`SOI_TRUC`** — đọc ràng buộc từ chữ tên nhóm bằng `rangBuocCuaNhom` của `lib/tri-thuc/soi-truc.js`. Trục trạng thái có từ hai nhóm mang ràng buộc thành một câu, mỗi trạng thái một lựa chọn. Trục thông số thành câu khoảng số với nhãn "Dưới X", "Từ X trở lên", "Từ X đến dưới Y". Trục chỉ hỏi của `soi-truc.js` bị lọc với `TRUC_CHI_HOI` (ràng buộc không đủ chắc để loại nhóm); khoảng số không theo quy ước từ-đến-dưới bị lọc với `NGUONG_KHAC_QUY_UOC`. Căn cứ là nguyên văn tên nhóm trong biểu thuế, độ tin `LUAT_SUY`.
 
-### 4.2 Đầu đọc còn phải làm (phiếu [`mui-s8-cua-hop-nhat-cau-hoi.md`](../giao-viec/mui-s8-cua-hop-nhat-cau-hoi.md))
+### 4.2 Năm đầu đọc mở rộng (thẻ `#3010`, phiếu [`mui-s8-cua-hop-nhat-cau-hoi.md`](../giao-viec/mui-s8-cua-hop-nhat-cau-hoi.md))
 
-| Tên | Nguồn | Ghi chú |
-|---|---|---|
-| `LOP_DI_BANG` | `data/ho-so-ma/lop-di-bang/<chương>/cau-khach.jsonl` | `giu[]` suy từ `nut` của từng lựa chọn; phủ bậc 4, 6, 8 số |
-| `RANH_GIOI_PN6` | `data/ho-so/ranh-gioi/<6 số>.json` | chỉ bản đã duyệt; bậc 6 số |
-| `SO_TAY_BAC_SAU` | `tieuChi6`, `dong8` của sổ tay | bậc 6 và 8 số |
-| `BANG_QUYET_DINH` | các bảng quyết định | bảng chưa duyệt giữ nhãn gốc nên bị lọc (ADR-0017) |
-| `BAN_DO_4SO` | `data/do-thi/ban-do-4so` | nhãn `AI_NHAP`: vào cửa để được đếm, bị lọc cho tới khi được duyệt |
+| Tên | Mô-đun | Nguồn | Ghi chú |
+|---|---|---|---|
+| `LOP_DI_BANG` | `lib/tri-thuc/dau-doc-cau-hoi/lop-di-bang.js` | `data/ho-so-ma/lop-di-bang/<chương>/cau-khach.jsonl` + `data/luat-goc/bieu.jsonl` | `giu[]` suy từ `nut` (giải nút `:td*` qua cây biểu); phủ bậc 4, 6, 8 số; độ tin `AI_DA_KIEM` |
+| `RANH_GIOI_PN6` | `lib/tri-thuc/dau-doc-cau-hoi/ranh-gioi-pn6.js` | `data/ho-so/ranh-gioi/<6 số>.json` (qua `loadRanhGioiDuyet`) | bậc 8 số trong cùng phân nhóm 6 số; giữ nguyên `duyet.boi` (`CLAUDE_DUYET` đi qua, `MAY_KIEM` bị lọc `NGUON_CHUA_DUYET`) |
+| `SO_TAY_BAC_SAU` | `lib/tri-thuc/dau-doc-cau-hoi/so-tay-bac-sau.js` | `tieuChi6[]`, `dong8[]` của `data/so-tay/<4 số>.json` (qua `loadSoTay`) | bậc 6 số và bậc 8 số thuần sổ tay; không trộn `ranh-gioi`; giữ nhãn độ tin thận trọng nhất |
+| `BANG_QUYET_DINH` | `lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh.js` | `data/conflict-tables.json` + `data/decision-tables/<4 số>.json` | `verified: true` mang nhãn `NGUOI_DUYET`, `verified: false` giữ `AI_NHAP` để cửa lọc `NGUON_CHUA_DUYET` (ADR-0017) |
+| `BAN_DO_4SO` | `lib/tri-thuc/dau-doc-cau-hoi/ban-do-4so.js` | `data/do-thi/ban-do-4so/<4 số>.json` | giữ nhãn `AI_NHAP`: vào cửa để được đếm, bị lọc `NGUON_CHUA_DUYET` cho tới khi được duyệt |
 
 ## 5. Luật lọc
 
@@ -78,6 +78,7 @@ Câu bị lọc luôn nằm trong `biLoc[]` với một lý do. Số câu vào b
 | Lý do | Khi nào | Ai ghi |
 |---|---|---|
 | `CAU_THAM_CHIEU` | chữ câu gọi tới nhóm, phân nhóm, chương, phần, mã hay chú giải | khâu gộp |
+| `CAU_HAI_VE` | câu chọn giữa hai vế ("là A, hay là B?") mà lựa chọn lại là Có / Không | khâu gộp |
 | `NGUON_CHUA_DUYET` | `doTin` không thuộc `DO_TIN_DUOC_HOI` | khâu gộp |
 | `THIEU_CAN_CU` | không có `canCuCau`, hoặc có mục thiếu `trich` | khâu gộp |
 | `THIEU_VAI_TRO` | thiếu hoặc sai `vaiTroNguoiTraLoi`, `hinhThucThuThap` | khâu gộp |
@@ -132,6 +133,7 @@ Cổng kiểm cho đầu ra thật của mọi ca mẫu qua hai bộ kiểm bấ
 | `CAN_CU_KHONG_GHIM` | căn cứ của câu trục không khớp nguyên văn tên nhóm trong kho luật |
 | `GIU_TRAI_CHU_LUAT` | lựa chọn "dưới ngưỡng" giữ một nhóm mà chữ tên nhóm ghi từ ngưỡng đó trở lên |
 | `NHANH_KHONG_KHOP_SO_TAY` | nhánh Có, Không của câu sổ tay không khớp bản ghi gốc |
+| `NHANH_KHONG_KHOP_NGUON` | tập mã `giu[]` của câu nguồn mới (`LOP_DI_BANG`, `RANH_GIOI_PN6`, `SO_TAY_BAC_SAU`, `BANG_QUYET_DINH`) không khớp dữ liệu gốc |
 | `LY_DO_LOC_LA` | lý do lọc không thuộc bảng ở mục 5 |
 | `MAT_UNG_VIEN` | sau khi áp câu trả lời, có mã không nằm ở phần còn sống lẫn phần bị loại |
 | `LOAI_NGOAI_PHAM_VI` | loại một mã nằm ngoài phạm vi của câu |

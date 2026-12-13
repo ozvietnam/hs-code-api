@@ -54,6 +54,7 @@ let ozGoi = 0;
 // XOÁ fixture này cùng phần A dưới đây ≤ 2 tuần sau khi HS_GON_DAU_RA / HS_MAX_VONG_SUA được xác nhận ổn trên prod.
 const GOC = require('../tests/fixtures/engine-loop-goc/engine-loop.688bf156.js');
 const MOI = require('../lib/engine-loop.js');
+const { ganTbTchqChoResults } = require('../lib/classify.js');
 const { TRAN } = MOI;
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${String(x).slice(0, 900)}`); } };
@@ -163,18 +164,65 @@ check('A0 SYS_R1 trùng mốc mới 688bf156 (sha256 ghim — KHÔNG đổi từ
 check('A0 SYS_R2 trùng mốc mới 688bf156 (sha256 ghim — KHÔNG đổi từ 6280c65)', sha(MOI.SYS_R2) === '6d1267b2028d80fa264b4c3bb34fafabfc3dadd80d69fe40714d965077cd5677' && MOI.SYS_R2 === GOC.SYS_R2, sha(MOI.SYS_R2));
 // #725-45 nâng trần lần "tắt suy nghĩ" 30 s → 45 s (LOOP_THINKING_OFF_TIMEOUT_MS); so từng byte với bản gốc thì ghim lại 30 s.
 const TAT = { HS_GON_DAU_RA: 'off', HS_MAX_VONG_SUA: 'off', LOOP_THINKING_OFF_TIMEOUT_MS: '30000' };
+// #2957 mục 3: bản MOI lọc và cắt ngắn results[].tbTchq ở đầu ra sau khi phân loại xong (không đụng đường LLM, không nhân bản
+// fixture đóng băng 688bf156). Chiếu duy nhất bản sao aOut.results của GOC qua ganTbTchqChoResults theo đúng công thức hangTb
+// của lib/engine-loop.js, giữ nguyên so từng byte toàn bộ calls, err, conLai và mọi trường khác của out.
+function chieuGocTheoLocTbTchq(aOutIn, scName) {
+  if (!aOutIn || !Array.isArray(aOutIn.results)) return aOutIn;
+  const aOut = JSON.parse(JSON.stringify(aOutIn));
+  const raw = SC[scName]().attrs || {};
+  const pf = aOut?.queryUnderstanding?.productFactsVi || {};
+  const hangKhach = {
+    tenHang: raw.tenHang || pf.tenHangVi || '',
+    moTa: [raw.tenHang, raw.chatLieu, raw.congDung, raw.chucNang, typeof raw.specs === 'string' ? raw.specs : null].filter(Boolean).join('. ') || pf.tenHangVi || '',
+  };
+  const hangTb = {
+    tenHang: hangKhach.tenHang || pf.tenHangVi || '',
+    moTa: [hangKhach.moTa, pf.tenHangVi, pf.banChat, pf.chatLieu].filter(Boolean).join('. '),
+  };
+  ganTbTchqChoResults(aOut.results, hangTb);
+  return JSON.parse(JSON.stringify(aOut, UNDEF));
+}
+const luuPhanA = new Map();
 for (const name of Object.keys(SC)) {
   const a = await chay(GOC, name);
   const b = await chay(MOI, name, TAT);
-  const sa = JSON.stringify({ calls: a.calls, out: a.out, err: a.err, conLai: a.conLai });
+  luuPhanA.set(name, { a, b });
+  const aOut = chieuGocTheoLocTbTchq(a.out, name);
+  const sa = JSON.stringify({ calls: a.calls, out: aOut, err: a.err, conLai: a.conLai });
   const sb = JSON.stringify({ calls: b.calls, out: b.out, err: b.err, conLai: b.conLai });
   check(`A tắt = origin/main từng byte: ${name} (${a.calls.length} lời gọi AI)`, sa === sb && !a.err && a.calls.length > 0, lechDau(sa, sb) || a.err);
+}
+// Kiểm chứng tường minh #2957 mục 3 trên 2 kịch bản có >= 6 tiền lệ: GOC giữ thô (6 và 12), MOI cắt còn 5 + tbTchqTotal,
+// và canCuPhapLy mục 6.1.d giữ nguyên tổng số tiền lệ trong kho (6 và 12).
+{
+  const muc61d = (out) => (out?.canCuPhapLy?.cacBuoc?.[1]?.taiLieu || []).find((t) => t.id === '6.1.d');
+  const caQuat = luuPhanA.get('sổ tay full — không giải trình → UNRESOLVED');
+  const caOcam = luuPhanA.get('ổ cắm — bảng quyết định ghi đè');
+  const rQuatGoc = caQuat?.a?.raw?.results?.[0];
+  const rQuatMoi = caQuat?.b?.raw?.results?.[0];
+  const rOcamGoc = caOcam?.a?.raw?.results?.[0];
+  const rOcamMoi = caOcam?.b?.raw?.results?.[0];
+  check(
+    'A #2957 mục 3: 85098090 (6->3, <=5) và 85366992 (12->5) lọc/cắt đúng + tbTchqTotal, canCuPhapLy 6.1.d giữ nguyên tổng 6 và 12',
+    rQuatGoc?.hs === '85098090' && (rQuatGoc.tbTchq || []).length === 6
+      && rQuatMoi?.hs === '85098090' && (rQuatMoi.tbTchq || []).length === 3 && rQuatMoi.tbTchqTotal === 6
+      && muc61d(caQuat.a.raw)?.soTienLe === 6 && muc61d(caQuat.b.raw)?.soTienLe === 6
+      && rOcamGoc?.hs === '85366992' && (rOcamGoc.tbTchq || []).length === 12
+      && rOcamMoi?.hs === '85366992' && (rOcamMoi.tbTchq || []).length === 5 && rOcamMoi.tbTchqTotal === 12
+      && muc61d(caOcam.a.raw)?.soTienLe === 12 && muc61d(caOcam.b.raw)?.soTienLe === 12,
+    JSON.stringify({
+      quat: { goc: rQuatGoc?.tbTchq?.length, moi: rQuatMoi?.tbTchq?.length, total: rQuatMoi?.tbTchqTotal, ccGoc: muc61d(caQuat?.a?.raw)?.soTienLe, ccMoi: muc61d(caQuat?.b?.raw)?.soTienLe },
+      ocam: { goc: rOcamGoc?.tbTchq?.length, moi: rOcamMoi?.tbTchq?.length, total: rOcamMoi?.tbTchqTotal, ccGoc: muc61d(caOcam?.a?.raw)?.soTienLe, ccMoi: muc61d(caOcam?.b?.raw)?.soTienLe },
+    }),
+  );
 }
 // Biến thể tắt khác: HS_GON_DAU_RA nhận 0/false; với HS_MAX_VONG_SUA chỉ "off" là công tắc tắt ("0" là trần 0 vòng sửa).
 {
   const a = await chay(GOC, 'câu trích bịa ×3 — chặn tới trần');
   const b = await chay(MOI, 'câu trích bịa ×3 — chặn tới trần', { HS_GON_DAU_RA: '0', HS_MAX_VONG_SUA: 'OFF', LOOP_THINKING_OFF_TIMEOUT_MS: '30000' });
-  check('A HS_GON_DAU_RA=0 + HS_MAX_VONG_SUA=OFF (hoa) cũng = origin/main', JSON.stringify(a.calls) === JSON.stringify(b.calls) && JSON.stringify(a.out) === JSON.stringify(b.out), lechDau(JSON.stringify(a.calls), JSON.stringify(b.calls)));
+  const aOut = chieuGocTheoLocTbTchq(a.out, 'câu trích bịa ×3 — chặn tới trần');
+  check('A HS_GON_DAU_RA=0 + HS_MAX_VONG_SUA=OFF (hoa) cũng = origin/main', JSON.stringify(a.calls) === JSON.stringify(b.calls) && JSON.stringify(aOut) === JSON.stringify(b.out), lechDau(JSON.stringify(a.calls), JSON.stringify(b.calls)));
 }
 
 // ═════════ B. MẶC ĐỊNH BẬT ═════════

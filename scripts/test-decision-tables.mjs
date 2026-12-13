@@ -218,6 +218,71 @@ console.log('\n== 8708: thân vỏ (8708.29) vs bộ phận bắt vào khung g�
   check('điều kiện {in:[…]} trên enum chữ khớp được (nút xả két nước xe tải → 87089194)', plug.status === 'RESOLVED' && plug.hs === '87089194', `${plug.status} ${plug.hs}`);
 }
 
+console.log('\n== #2958 Phần 2: bảng 8471 (22/22 lá, máy đọc mã vạch) và mở rộng 8537 (HMI hạ thế, không đoán model trần) ==');
+{
+  const t8471 = dt.loadTable('8471');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  check('#2958 8471 tồn tại, verified=false, hitPolicy=PRIORITY', Boolean(t8471) && t8471.verified === false && t8471.hitPolicy === 'PRIORITY');
+  check(
+    '#2958 8471 mọi luật đều có when tường minh khác rỗng (không có when rỗng)',
+    t8471.rules.length >= 22 && t8471.rules.every((r) => r.when && Object.keys(r.when).length > 0),
+    `rules=${t8471.rules.length}`
+  );
+  check(
+    '#2958 8471 mọi câu hỏi là DU_KIEN theo S8, kết thúc bằng ? và không chứa mũi tên gợi ý',
+    t8471.inputs.every((inp) => cuaCauHoi.phanLoaiCau(inp.questionVi) === 'DU_KIEN' && /\?$/.test(inp.questionVi) && !inp.questionVi.includes('→'))
+  );
+
+  const bcErp = dt.resolveHeading('8471', { text: 'Barcode reader R3016PMG-16H', parsed: parseCommodityQuery('Barcode reader R3016PMG-16H') });
+  check('#2958 8471 "Barcode reader R3016PMG-16H" → RESOLVED 84719010', bcErp.status === 'RESOLVED' && bcErp.hs === '84719010', `${bcErp.status} ${bcErp.hs}`);
+  const bcVi = dt.resolveHeading('8471', { text: 'máy đọc mã vạch', parsed: parseCommodityQuery('máy đọc mã vạch') });
+  check('#2958 8471 "máy đọc mã vạch" → RESOLVED 84719010', bcVi.status === 'RESOLVED' && bcVi.hs === '84719010', `${bcVi.status} ${bcVi.hs}`);
+  const bare8471 = dt.resolveHeading('8471', { text: 'Thiết bị dữ liệu model R3016PMG-16H', parsed: parseCommodityQuery('Thiết bị dữ liệu model R3016PMG-16H') });
+  check(
+    '#2958 8471 thiếu loại thiết bị / model trần → INSUFFICIENT và hỏi adpUnitKind',
+    bare8471.status === 'INSUFFICIENT' && bare8471.missingFacts.some((m) => m.attribute === 'adpUnitKind'),
+    `${bare8471.status} ask=${bare8471.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  const ambigReader = dt.resolveHeading('8471', { text: 'đầu đọc quang học công nghiệp', parsed: parseCommodityQuery('đầu đọc quang học công nghiệp') });
+  check(
+    '#2958 8471 "đầu đọc quang học công nghiệp" thu hẹp 8471.90 và hỏi reader90Kind',
+    ambigReader.status === 'INSUFFICIENT'
+      && ambigReader.narrowed.length === 4
+      && ambigReader.narrowed.every((h) => h.startsWith('847190'))
+      && ambigReader.missingFacts.some((m) => m.attribute === 'reader90Kind'),
+    `${ambigReader.status} narrowed=${ambigReader.narrowed.join(',')}`
+  );
+
+  // 8537 mở rộng detect: HMI + điện áp hạ thế → 85371012 (theo 103/TB-TCHQ)
+  const t8537 = dt.loadTable('8537');
+  check('#2958 8537 giữ verified=false', Boolean(t8537) && t8537.verified === false);
+  for (const q of [
+    'Màn hình điều khiển cảm ứng Siemens SIMATIC HMI KTP 1200 Basic 24VDC',
+    'HMI touch screen controller DC 24V',
+    'Màn hình cảm ứng điều khiển HMI SK-15.6A 24VDC',
+    'Màn hình HMI 220VAC',
+    'man hinh cam ung dieu khien 24 vdc',
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 "${q}" → RESOLVED 85371012`, r.status === 'RESOLVED' && r.hs === '85371012', `${r.status} ${r.hs || ''} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`);
+  }
+  const hmiNoV = dt.resolveHeading('8537', { text: 'Màn hình cảm ứng điều khiển HMI', parsed: parseCommodityQuery('Màn hình cảm ứng điều khiển HMI') });
+  check(
+    '#2958 8537 HMI thiếu điện áp → INSUFFICIENT và hỏi panelVoltage',
+    hmiNoV.status === 'INSUFFICIENT' && hmiNoV.missingFacts.some((m) => m.attribute === 'panelVoltage'),
+    `${hmiNoV.status} ask=${hmiNoV.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  // 8537 phản chứng model trần: tuyệt đối không đoán mò từ chuỗi mã model
+  for (const bare of ['Controller SK-15.6A', 'Servo amplifier MR-J4-70B-RJ', 'Positioning module QD75D4', '16-channel input module QX40-S1']) {
+    const r = dt.resolveHeading('8537', { text: bare, parsed: parseCommodityQuery(bare) });
+    check(
+      `#2958 8537 model trần "${bare}" → INSUFFICIENT (không đoán mò)`,
+      r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'panelVoltage'),
+      `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`
+    );
+  }
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
