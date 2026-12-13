@@ -984,9 +984,30 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
     ['Tủ điện công nghiệp 380V có lắp aptomat, khởi động từ và rơ-le bảo vệ', '85371099', 'B1 không va tủ có lắp aptomat/khởi động từ/rơ-le'],
     ['Bảng chuyển mạch trung thế 22kV có gắn cầu dao cách ly', '85372019', 'B1 không va bảng chuyển mạch có gắn cầu dao'],
     ['Tủ điện điều khiển biến tần 380V', '85371099', 'B1 không va tủ điện điều khiển biến tần'],
+    ['Tủ phân phối điện tổng 380V có thanh cái đồng và aptomat MCCB', '85371099', 'R3 B1 tủ tổng thanh cái đồng + MCCB'],
+    ['Tủ điện công nghiệp 380V có lắp aptomat MCCB 3 pha và khởi động từ contactor', '85371099', 'R3 B1 tủ MCCB 3 pha + contactor'],
+    ['Tủ phân phối điện nhà xưởng 380V gồm aptomat 3 pha, rơ le nhiệt và cầu chì ống', '85371099', 'R3 B1 tủ rơ le nhiệt + cầu chì ống'],
+    ['Tủ điện phân phối công nghiệp 380V có chống sét lan truyền và cầu đấu dây', '85371099', 'R3 B1 tủ chống sét + cầu đấu dây'],
+    ['Tủ điện công nghiệp 380V tích hợp máy biến dòng và đồng hồ đo', '85371099', 'R3 B1 tủ máy biến dòng'],
+    ['Bảng điều khiển PLC 220V lắp rơ le trung gian và nút nhấn', '85371012', 'R3 B1 PLC lắp rơ le trung gian'],
+    ['Bảng điều khiển cơ điện 220V có rơ le thời gian và công tắc hành trình', '85371019', 'R3 B1 cơ điện rơ le thời gian + công tắc hành trình'],
+    ['Tủ điện lắp ráp công nghiệp 220V có ổ cắm điện và aptomat chống giật', '85371099', 'R3 B1 tủ lắp ráp ổ cắm + aptomat chống giật'],
+    ['Bảng chuyển mạch cao áp 110kV có gắn máy cắt 110kV và cầu dao cách ly cao thế', '85372011', 'R3 B1 110kV máy cắt + cầu dao cách ly cao thế'],
+    ['Bảng chuyển mạch cao áp 110kV có gắn thiết bị ngắt nối bảo vệ mạch có nguồn phụ 220VAC', '85372011', 'R3 M1 110kV có gắn thiết bị + nguồn phụ 220VAC'],
   ]) {
     const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
-    check(`#2958 8537 R2 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+    check(`#2958 8537 R2/R3 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+
+  // R3 B2: panel đỡ / tấm đỡ phẳng phân phối điện trần (không nêu máy tính/máy chủ/viễn thông/phát sóng) không chốt 85371020
+  for (const q of [
+    'Panel đỡ phân phối điện công nghiệp 380V',
+    'Panel đỡ phân phối điện 220V',
+    'Tấm đỡ phẳng phân phối điện nhà xưởng 380V',
+    'Tấm đỡ phẳng phân phối điện 220V',
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 R3 B2 phản chứng "${q}" không chốt 85371020`, r.hs !== '85371020' && r.factsUsed?.lvPanelClass !== 'distributionItTelecom', `${r.status} ${r.hs || ''} cls=${r.factsUsed?.lvPanelClass}`);
   }
 
   // Ca 2/4/5/7 #2958: 4 model catalogue trần bắt buộc INSUFFICIENT, không đoán mò
@@ -1017,7 +1038,6 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
     ['Giá đỡ của mạch in đã được dập định hình của bảng mạch điều khiển máy giặt điện áp 220V', '8538 3831/TB-TCHQ'],
     ['Mô-đun bàn phím cảm ứng điện dung không kèm màn hình hiển thị dùng cho tủ điều khiển điện áp 24V', '8538 4814/TB-TCHQ'],
     ['Vỏ tủ phân phối trung thế 22kV rỗng chưa lắp thiết bị', '8538 vỏ tủ trung thế rỗng'],
-    ['Aptomat MCCB 3 pha 400V 100A', '8536 aptomat MCCB đơn'],
     ['Aptomat MCCB 380V lắp tủ phân phối điện công nghiệp', '8536 aptomat lắp tủ'],
     ['Aptomat MCB 220V 32A cho tủ phân phối điện', '8536 aptomat MCB cho tủ'],
     ['Aptomat MCCB 3 pha 400V dùng cho tủ phân phối điện công nghiệp', '8536 khí cụ dùng cho tủ'],
@@ -1044,6 +1064,46 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
       `${r.status} ${r.hs || ''} scope=${r.factsUsed?.assemblyScope} narrowed=${r.narrowed.length}`
     );
   }
+  const standalone8536 = dt.resolveHeading('8537', { text: 'Aptomat MCCB 3 pha 400V 100A', parsed: parseCommodityQuery('Aptomat MCCB 3 pha 400V 100A') });
+  check('#2958 8537 R3 B1 khí cụ đơn lẻ không kèm tên tủ "Aptomat MCCB 3 pha 400V 100A" không chốt vào 8537', standalone8536.status !== 'RESOLVED', `${standalone8536.status} ${standalone8536.hs || ''}`);
+
+  // R3 B1 tiền lệ TB-TCHQ thật trong data/precedents.json: 0/21 lệch 8537*, 488/TB-TCHQ → 85371012, 4978/TB-TCHQ không bị partOrBoundary, 0/185 ngoại nhóm chốt sai
+  const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
+  let p8537Count = 0;
+  let p8537Disagree = 0;
+  let p8537PartBoundary = 0;
+  let hit488Ok = false;
+  let hit4978Count = 0;
+  let hit4978Blocked = 0;
+  let outCount = 0;
+  let outWrong = 0;
+  const outHeads = ['8538', '8536', '8504', '8543', '8517', '9107'];
+  for (const [hsKey, list] of Object.entries(precedentsMap)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      if (cleanKey.startsWith('8537')) {
+        p8537Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        const r = dt.resolveHeading('8537', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED' && expHs.length === 8 && r.hs !== expHs) p8537Disagree++;
+        if (r.factsUsed?.assemblyScope === 'partOrBoundary') p8537PartBoundary++;
+        if (/488\/TB-TCHQ/i.test(ref) && r.status === 'RESOLVED' && r.hs === '85371012') hit488Ok = true;
+        if (/4978\/TB-TCHQ/i.test(ref)) {
+          hit4978Count++;
+          if (r.factsUsed?.assemblyScope === 'partOrBoundary') hit4978Blocked++;
+        }
+      } else if (outHeads.some((pre) => cleanKey.startsWith(pre))) {
+        outCount++;
+        const r = dt.resolveHeading('8537', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED') outWrong++;
+      }
+    }
+  }
+  check('#2958 8537 R3 tiền lệ 8537* (21 ca): 0 lệch mã, 0 bị partOrBoundary, 488/TB-TCHQ → 85371012 và 4978/TB-TCHQ sạch', p8537Count >= 21 && p8537Disagree === 0 && p8537PartBoundary === 0 && hit488Ok && hit4978Count > 0 && hit4978Blocked === 0, `n=${p8537Count} disagree=${p8537Disagree} partB=${p8537PartBoundary} 488=${hit488Ok} 4978=${hit4978Count}/${hit4978Blocked}`);
+  check('#2958 8537 R3 tiền lệ ngoại nhóm (8538/8536/8504/8543/8517/9107): 0 chốt sai vào 8537', outCount >= 185 && outWrong === 0, `n=${outCount} wrong=${outWrong}`);
 }
 
 console.log('\n== tests/decision-cases.json ==');
