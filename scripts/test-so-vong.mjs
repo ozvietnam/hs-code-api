@@ -463,6 +463,133 @@ try {
     && jsonRaLoHong?.theoTinHieu?.CF_SAI_LECH_RO === 1
     && !noiDungRaTong.includes('0912345678') && !noiDungRaTong.includes('0101234567') && !noiDungRaTong.includes('106123456789'),
     JSON.stringify({ status: cli.status, stderr: cli.stderr, tkStdout, nd: dongRaNguDem.length, bt: dongRaBoTro.length }));
+
+  // ── 10. Hồi quy soát vòng 1: khuôn thật api/classify (attrs.tenHang), chặn PII khóa tự do (#261), cauHoiThuongHoi & cạnh biên
+  const phClassifyThat = {
+    status: 'NEED_FACTS',
+    results: caS502.dauVao.results,
+    vetDaKiem: caS502.dauVao.vetDaKiem,
+    attrs: {
+      tenHang: 'Động cơ bước 57CM22C trục 8mm, SĐT 0912345678',
+      facts: [{ key: 'cong_suat_dinh_muc_watts', valueVi: '35W' }],
+    },
+    nextAction: { type: 'ASK_USER', questions: [{ ...caS502.dauVao.question }] },
+  };
+  const dClassifyThat = SV.taoDongSoVongHoiDap({
+    kenh: 'classify',
+    phanHoi: phClassifyThat,
+    ketQuaBac: { bacDaChungMinh: 4, maChot: false },
+    dongY: true,
+    maLuot: 'luot-classify-that-01',
+    luc: '2026-12-13T11:00:00.000Z',
+  });
+  const gClassifyThat = gomSoVong([dClassifyThat], {
+    phanHoi: [{ maLuot: 'luot-classify-that-01', correctedHsCode: '85011059' }],
+    ngay: '2026-12-13',
+  });
+  const dSuggestFallback = SV.taoDongSoVongHoiDap({
+    kenh: 'suggest',
+    phanHoi: {
+      status: 'REVIEW',
+      suggestions: [{ hsCode: '85167990' }],
+      queryUnderstanding: { productFactsVi: { tenHangVi: 'Máy sấy sinh tố 350W' } },
+    },
+    dongY: true,
+    maLuot: 'luot-suggest-fb-01',
+  });
+  kiem('S5 khuôn thật api/classify (attrs.tenHang) & fallback suggest: coChu=true, che PII, nối maLuot trong gomSoVong',
+    dClassifyThat.coChu === true
+    && String(dClassifyThat.moTa).includes('Động cơ bước 57CM22C trục 8mm')
+    && !String(dClassifyThat.moTa).includes('0912345678')
+    && gClassifyThat.thongKe.noiTheoMaLuot === 1
+    && gClassifyThat.hangChoNguDem[0]?.goiYChuyenGia === '85011059'
+    && dSuggestFallback.coChu === true && dSuggestFallback.moTa === 'Máy sấy sinh tố 350W',
+    JSON.stringify({ dClassifyThat, tk: gClassifyThat.thongKe, dSuggestFallback }));
+
+  const dChanPii261 = SV.taoDongSoVongHoiDap({
+    kenh: 'classify',
+    phanHoi: {
+      status: 'NEED_FACTS',
+      results: caS502.dauVao.results,
+      attrs: {
+        tenHang: 'Công ty TNHH ABC bí mật 0912345678',
+        facts: [
+          { key: 'Công ty TNHH ABC SĐT 0912345678 MST 0101234567', valueVi: 'Có' },
+          { key: 'a@b.vn', valueVi: '1' },
+          { key: 'id_0912345678', valueVi: '1' },
+          { key: 'cong_suat_dinh_muc_watts', valueVi: '35W' },
+        ],
+      },
+    },
+    cauHoiDaGan: [{
+      factKey: 'Tên khách Công ty ABC 0912345678',
+      vaiTroNguoiTraLoi: 'KHACH_LA_0912345678',
+      hinhThucThuThap: 'GUI_ZALO_0912345678',
+      canCuCau: [
+        { idCau: 'Công ty ABC MST 0101234567' },
+        { idCau: 'tk:106123456789' },
+        { idCau: 'bieu:850110#1' },
+      ],
+    }],
+    dongY: false,
+  });
+  const dChanPiiObj = SV.taoDongSoVongHoiDap({
+    kenh: 'classify',
+    phanHoi: { status: 'NEED_FACTS', results: caS502.dauVao.results },
+    daTraLoi: { 'Công ty XYZ 0987654321': 'Có', 'a@b.vn': '1', dien_ap_nguon: '24VDC' },
+    dongY: false,
+  });
+  const chuoi261 = `${JSON.stringify(dChanPii261)} ${JSON.stringify(dChanPiiObj)}`;
+  kiem('S5 phủ định #261 (dongY=false): khóa chuanKhoaCau & danh sách trắng vaiTro/hinhThuc/canCu, 0 rò PII trong toàn dòng JSON',
+    JSON.stringify(dChanPii261.khoaDaTraLoi) === JSON.stringify(['cong_suat_dinh_muc_watts'])
+    && JSON.stringify(dChanPiiObj.khoaDaTraLoi) === JSON.stringify(['dien_ap_nguon'])
+    && dChanPii261.cauHoiHoiKhach[0]?.factKey === null
+    && dChanPii261.cauHoiHoiKhach[0]?.vaiTro === null
+    && dChanPii261.cauHoiHoiKhach[0]?.hinhThuc === null
+    && JSON.stringify(dChanPii261.cauHoiHoiKhach[0]?.canCu) === JSON.stringify(['bieu:850110#1'])
+    && ['0912345678', '0987654321', '0101234567', '106123456789', 'a@b.vn', 'Công ty', 'ABC', 'XYZ', 'KHACH_LA', 'GUI_ZALO'].every((x) => !chuoi261.includes(x)),
+    chuoi261.slice(0, 350));
+
+  const dChotCoFactsDongY = SV.taoDongSoVongHoiDap({
+    kenh: 'classify',
+    phanHoi: {
+      ...phanHoiChot8,
+      attrs: { tenHang: 'Van điện từ 6V', facts: [{ key: 'dien_ap_nguon', valueVi: '6V' }] },
+    },
+    ketQuaBac: { bacDaChungMinh: 8, maChot: true },
+    dongY: true,
+    maLuot: 'luot-chot-facts-1',
+  });
+  const dChotCoFactsKhong = SV.taoDongSoVongHoiDap({
+    kenh: 'classify',
+    phanHoi: {
+      ...phanHoiChot8,
+      attrs: { tenHang: 'Van điện từ 6V', facts: [{ key: 'dien_ap_nguon', valueVi: '6V' }] },
+    },
+    ketQuaBac: { bacDaChungMinh: 8, maChot: true },
+    dongY: false,
+  });
+  const gKhongHoiDongY = gomSoVong([dChotCoFactsDongY], { ngay: '2026-12-13' });
+  const gKhongHoiKhong = gomSoVong([dChotCoFactsKhong], { ngay: '2026-12-13' });
+  kiem('gomSoVong cauHoiThuongHoi: lượt không hỏi câu nào (cauHoiHoiKhach=[]) kèm facts trả lời sẵn ra [] ở cả dongY=true/false',
+    dChotCoFactsDongY.hoiDap.length === 1
+    && !('cauHoi' in dChotCoFactsDongY.hoiDap[0])
+    && gKhongHoiDongY.bangLoHong.cauHoiThuongHoi.length === 0
+    && gKhongHoiKhong.bangLoHong.cauHoiThuongHoi.length === 0,
+    JSON.stringify({ y: gKhongHoiDongY.bangLoHong.cauHoiThuongHoi, n: gKhongHoiKhong.bangLoHong.cauHoiThuongHoi }));
+
+  const gCanhBien = gomSoVong([], {
+    caDaSoat: [{ ...caS505.dauVao, tenHang: '   ', moTaHang: caS505.dauVao.tenHang }],
+    bong5Dao: [{ id: 'cf-dau-gach', tenHang: 'Cảm biến quang 24VDC', lyDoHangCho: '---' }],
+    ngay: '2026-12-13',
+  });
+  kiem('gomSoVong cạnh biên: caDaSoat tenHang khoảng trắng rơi về moTaHang; lyDoHangCho toàn dấu gạch không ra CF__',
+    gCanhBien.thongKe.caDaSoatDat === 1
+    && gCanhBien.hangDaXacNhan.length === 1
+    && gCanhBien.bangLoHong.theoTinHieu.CF_THIEU_CHUNG_CU_KIEM_VET === 1
+    && !('CF__' in gCanhBien.bangLoHong.theoTinHieu)
+    && !('CF_' in gCanhBien.bangLoHong.theoTinHieu),
+    JSON.stringify({ tk: gCanhBien.thongKe, th: gCanhBien.bangLoHong.theoTinHieu }));
 } finally {
   fs.rmSync(thuMucS5, { recursive: true, force: true });
 }
