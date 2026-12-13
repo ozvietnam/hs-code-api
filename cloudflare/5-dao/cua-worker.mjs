@@ -576,6 +576,27 @@ function hopNhatUngVien({ r1, r2, r3, gioiHan = 18 }) {
     .slice(0, gioiHan);
 }
 
+export const SCHEMA_D1_SO_BONG_SQL = [
+  'CREATE TABLE IF NOT EXISTS so_bong_5_dao (',
+  '  id INTEGER PRIMARY KEY AUTOINCREMENT,',
+  '  thoi_diem TEXT NOT NULL,',
+  '  pathname TEXT NOT NULL,',
+  '  ban_du_lieu TEXT NOT NULL,',
+  '  ket_qua_doi_chung TEXT NOT NULL,',
+  '  ma_hs_origin TEXT,',
+  '  ban_ghi_json TEXT NOT NULL',
+  ');',
+].join('\n') + '\n';
+
+function cheThongTinPii(s) {
+  return String(s ?? '')
+    .replace(/\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?::\d+)?\b/g, '[IP_NOI_BO]')
+    .replace(/(?:\+84|\b0)(?:[35789][\s.-]?\d{2,3}[\s.-]?\d{3}[\s.-]?\d{3}|2\d[\s.-]?\d{3,4}[\s.-]?\d{4})\b/g, '[DA_CHE_SDT]')
+    .replace(/[A-Z0-9._\x25+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[DA_CHE_EMAIL]')
+    .replace(/(?:(?:\bmst\b|mã\s*số\s*thuế)\s*[:=-]?\s*\d{10}(?:-\d{3})?|\b\d{10}-\d{3}\b)/giu, '[DA_CHE_MST]')
+    .replace(/\b\d{11,12}\b/g, '[DA_CHE_SO_TK]');
+}
+
 async function chayChuoi5Dao({
   ten,
   maHs = null,
@@ -583,6 +604,8 @@ async function chayChuoi5Dao({
   thuocTinh = null,
   facts = null,
   thuocTinhDaXacMinh = null,
+  origin = null,
+  nowMs = null,
   banDuLieu,
   goiBanSao,
 }) {
@@ -655,13 +678,21 @@ async function chayChuoi5Dao({
     }),
   ];
   if (maHs) {
+    const effOrigin = origin ? String(origin).trim().toUpperCase() : null;
+    const effNowMs = (nowMs !== null && nowMs !== undefined && Number.isFinite(Number(nowMs)))
+      ? Number(nowMs)
+      : null;
     sau.push(
       goiDaoVoiDuPhong({
         daoId: 'dao_5_thue_chinh_sach',
         capTaiKhoan: SO_DO_5_DAO.dao_5_thue_chinh_sach,
         khoaBam: `${banDuLieu}:d5:${maHs}`,
         pathDuong: '/thue',
-        body: { maHs },
+        body: {
+          maHs,
+          ...(effOrigin ? { origin: effOrigin } : {}),
+          ...(effNowMs !== null ? { nowMs: effNowMs } : {}),
+        },
         goiBanSao,
       }),
     );
@@ -804,8 +835,9 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
     }
     const k = Math.max(1, Math.min(5, Number(url.searchParams.get('k')) || 3));
     const maHs = url.searchParams.get('maHs') ? String(url.searchParams.get('maHs')).trim() : null;
+    const origin = url.searchParams.get('origin') || url.searchParams.get('xuatXu') || null;
     try {
-      const kq = await chayChuoi5Dao({ ten: q, maHs, k, banDuLieu, goiBanSao });
+      const kq = await chayChuoi5Dao({ ten: q, maHs, k, origin, nowMs, banDuLieu, goiBanSao });
       if (kq.ok) {
         return phanHoiJson({
           ok: true,
@@ -890,19 +922,74 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
   if (quyetDinh.hanhDong === 'CHUYEN_TIEP_120_KEM_BONG_5_DAO') {
     const res = await chuyenTiepVeOrigin120(request, url, env, quyetDinh, {}, bodyText);
     if (tenTruyVan.length >= 2) {
+      const resBong = res.clone();
       const tacVuBong = (async () => {
         try {
-          const kq = await chayChuoi5Dao({ ten: tenTruyVan, k: 3, banDuLieu, goiBanSao });
+          const [kq, originJson] = await Promise.all([
+            chayChuoi5Dao({ ten: tenTruyVan, k: 3, banDuLieu, goiBanSao }),
+            resBong.json().catch(() => null),
+          ]);
+          const dsUngVien = kq.out?.ungVien4So || [];
+          const top5 = dsUngVien.slice(0, 5).map((x) => x.ma4);
+          const tatCaMa4 = new Set(dsUngVien.map((x) => x.ma4).filter(Boolean));
+          const rawOriginHs = originJson?.results?.[0]?.hs
+            || originJson?.suggestions?.[0]?.hsCode
+            || originJson?.maChot
+            || null;
+          const maHsOriginDigits = String(rawOriginHs ?? '').replace(/\D/g, '');
+          const maHsOrigin = maHsOriginDigits.length >= 4 ? maHsOriginDigits : null;
+          const ma4Origin = maHsOrigin ? maHsOrigin.slice(0, 4) : null;
+
+          let ketQuaDoiChung = 'CHUA_CO_DAP_AN_ORIGIN';
+          if (ma4Origin && /^\d{4}$/.test(ma4Origin)) {
+            if (top5.includes(ma4Origin)) ketQuaDoiChung = 'KHOP_NHOM_4';
+            else if (!tatCaMa4.has(ma4Origin)) ketQuaDoiChung = 'SAI_LECH_RO';
+          }
+
           const banGhi = {
+            thoiDiem: new Date(nowMs).toISOString(),
             pathname: url.pathname,
             banDuLieu,
+            tenHang: cheThongTinPii(tenTruyVan),
             ok: kq.ok,
             trangThai: kq.out?.trangThai || null,
             maHs: kq.out?.maHs || null,
-            top5: (kq.out?.ungVien4So || []).slice(0, 5).map((x) => x.ma4),
+            top5,
+            maHsOrigin,
+            ma4Origin,
+            ketQuaDoiChung,
           };
+
           if (env?.__SO_BONG_5_DAO && typeof env.__SO_BONG_5_DAO.ghi === 'function') {
             await env.__SO_BONG_5_DAO.ghi(banGhi);
+          }
+
+          if (env?.SO_BONG_DB && typeof env.SO_BONG_DB.prepare === 'function') {
+            await env.SO_BONG_DB.prepare(
+              'INSERT INTO so_bong_5_dao (thoi_diem, pathname, ban_du_lieu, ket_qua_doi_chung, ma_hs_origin, ban_ghi_json) VALUES (?, ?, ?, ?, ?, ?)',
+            ).bind(
+              banGhi.thoiDiem,
+              banGhi.pathname,
+              banGhi.banDuLieu,
+              banGhi.ketQuaDoiChung,
+              banGhi.maHsOrigin,
+              JSON.stringify(banGhi),
+            ).run();
+          } else if (env?.SO_BONG_THU_NHAN_URL) {
+            const target = new URL(String(env.SO_BONG_THU_NHAN_URL));
+            const choPhepHttp = String(env?.__CHO_PHEP_HTTP_NOI_BO || '') === '1';
+            if (target.protocol === 'https:' || choPhepHttp) {
+              const fetcher = typeof env?.__FETCH === 'function' ? env.__FETCH : fetch;
+              const token = String(env?.CUA_BEARER_TOKEN || '').trim();
+              await fetcher(target.toString(), {
+                method: 'POST',
+                headers: {
+                  'content-type': 'application/json',
+                  ...(token ? { authorization: `Bearer ${token}` } : {}),
+                },
+                body: JSON.stringify(banGhi),
+              });
+            }
           }
         } catch {
           // Luong bong tuyet doi khong duoc lam anh huong luot khach
@@ -1041,12 +1128,22 @@ export default {
     }
 
     if (pathname === '/thue') {
+      const origin = String(body?.origin || body?.xuatXu || '').trim().toUpperCase() || undefined;
+      const rawNow = body?.nowMs ?? env?.__NOW_MS;
+      const nowMs = (rawNow !== null && rawNow !== undefined && Number.isFinite(Number(rawNow)))
+        ? Number(rawNow)
+        : undefined;
+      const payloadThue = {
+        ...body,
+        ...(origin ? { origin } : {}),
+        ...(nowMs !== undefined ? { nowMs } : {}),
+      };
       const r = await goiDaoVoiDuPhong({
         daoId: 'dao_5_thue_chinh_sach',
         capTaiKhoan: SO_DO_5_DAO.dao_5_thue_chinh_sach,
         khoaBam: `${banDuLieu}:thue:${body?.maHs || ''}`,
         pathDuong: '/thue',
-        body,
+        body: payloadThue,
         goiBanSao,
       });
       return phanHoiJson(r.ok ? r.kq : { ok: false, loi: r.loi }, { status: r.ok ? 200 : 502 });
@@ -1059,6 +1156,11 @@ export default {
       }
       const k = Math.max(1, Math.min(5, Number(body?.k) || 3));
       const maHs = body?.maHs ? String(body.maHs).trim() : null;
+      const origin = String(body?.origin || body?.xuatXu || '').trim().toUpperCase() || null;
+      const rawNow = body?.nowMs ?? env?.__NOW_MS;
+      const nowMs = (rawNow !== null && rawNow !== undefined && Number.isFinite(Number(rawNow)))
+        ? Number(rawNow)
+        : null;
       const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
       const thuocTinhVao = laObj(body?.thuocTinh) ? body.thuocTinh : null;
       const factsVao = laObj(body?.facts) ? body.facts : null;
@@ -1066,7 +1168,10 @@ export default {
       const dauVetThuocTinh = (thuocTinhVao || factsVao || xacMinhVao)
         ? JSON.stringify({ t: thuocTinhVao, f: factsVao, x: xacMinhVao })
         : '';
-      const khoaDem = await bamHex(`${banDuLieu}:${pathname}:${ten}:${maHs || ''}:${k}:${dauVetThuocTinh}`);
+      const dauVetThue = (origin || nowMs !== null)
+        ? `:${origin || 'CN'}:${nowMs ?? ''}`
+        : '';
+      const khoaDem = await bamHex(`${banDuLieu}:${pathname}:${ten}:${maHs || ''}:${k}:${dauVetThuocTinh}${dauVetThue}`);
       const demStore = env?.__BO_DEM;
       if (!body?.khongDem && demStore && typeof demStore.get === 'function') {
         const hit = await demStore.get(khoaDem);
@@ -1080,6 +1185,8 @@ export default {
         thuocTinh: thuocTinhVao,
         facts: factsVao,
         thuocTinhDaXacMinh: xacMinhVao,
+        origin,
+        nowMs,
         banDuLieu,
         goiBanSao,
       });
