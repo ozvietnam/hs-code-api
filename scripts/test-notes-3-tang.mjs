@@ -15,6 +15,7 @@ const require = createRequire(import.meta.url);
 process.env.HS_API_TOKEN = 'test-token';
 
 const handler = require('../api/notes.js');
+const { chuanMaNotes } = require('../lib/gir-notes.js');
 
 let pass = 0, fail = 0;
 const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, console.log(`FAIL ${n}`, d === undefined ? '' : JSON.stringify(d).slice(0, 400))); };
@@ -80,6 +81,113 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
   const r = await get({ hs: '8481', level: 'all', full: '1' });
   const phan = tang(r._j?.chain, 'SECTION');
   check('8481 full=1: PHẦN kèm cả "KHÁI QUÁT CHUNG"', phan && /KHÁI QUÁT CHUNG/.test(phan.noteVi || ''), phan?.noteVi?.length);
+}
+
+// ---- #2956 Mục 6: giữ đúng cấp mã HS, không bịa mã 0000/phân nhóm giả và hỗ trợ tắt nutLuat ----
+{
+  check('chuanMaNotes: giữ đúng cấp độ 2, 4, 6, 8 số và rỗng khi dưới 2 số',
+    chuanMaNotes('9') === ''
+    && chuanMaNotes('96') === '96'
+    && chuanMaNotes('9616') === '9616'
+    && chuanMaNotes('96.16') === '9616'
+    && chuanMaNotes('9616.20') === '961620'
+    && chuanMaNotes('9616.20.00') === '96162000',
+    {
+      c1: chuanMaNotes('9'),
+      c2: chuanMaNotes('96'),
+      c4: chuanMaNotes('9616'),
+      c6: chuanMaNotes('9616.20'),
+      c8: chuanMaNotes('9616.20.00'),
+    });
+
+  for (const [nhan, q] of [
+    ['?hs=9616', { hs: '9616' }],
+    ['?heading=9616', { heading: '9616' }],
+    ['?hs=9616&level=all', { hs: '9616', level: 'all' }],
+    ['?hs=9616&capDo=day_du', { hs: '9616', capDo: 'day_du' }],
+  ]) {
+    const r = await get(q);
+    const j = r._j || {};
+    const levels = (j.chain || []).map((e) => e.level).join(',');
+    const coPnGia = (j.chain || []).some((e) => e.level === 'SUBHEADING' || e.code === '961600');
+    check(`#2956 ${nhan}: hsCode=9616, chain đúng 3 tầng SECTION,CHAPTER,HEADING, 0 SUBHEADING 961600 giả`,
+      r._s === 200 && j.found === true && j.hsCode === '9616' && levels === 'SECTION,CHAPTER,HEADING' && !coPnGia,
+      { status: r._s, hsCode: j.hsCode, levels, coPnGia });
+  }
+
+  for (const [maGia, pnGia, tieuDeGia] of [
+    ['96160000', '961600', 'Phân nhóm 9616.00'],
+    ['85050000', '850500', 'Phân nhóm 8505.00'],
+  ]) {
+    const r = await get({ hs: maGia });
+    const j = r._j || {};
+    const chain = j.chain || [];
+    const biBia = chain.some((e) => e.level === 'SUBHEADING' || e.code === pnGia || e.titleVi === tieuDeGia);
+    check(`#2956 ?hs=${maGia} (không tồn tại trong biểu): KHÔNG bịa SUBHEADING ${pnGia} hay "${tieuDeGia}"`,
+      r._s === 200 && j.found === true && !biBia && chain.map((e) => e.level).join(',') === 'SECTION,CHAPTER,HEADING',
+      { status: r._s, chain: chain.map((e) => `${e.level}:${e.code}:${e.titleVi}`) });
+  }
+
+  const r961620 = await get({ hs: '961620' });
+  const j961620 = r961620._j || {};
+  const lv961620 = (j961620.chain || []).map((e) => `${e.level}:${e.code}`).join(',');
+  check('#2956 ?hs=961620 (6 số có thật): hsCode=961620, chain đúng 4 tầng SECTION,CHAPTER,HEADING,SUBHEADING',
+    r961620._s === 200
+    && j961620.hsCode === '961620'
+    && (j961620.chain || []).map((e) => e.level).join(',') === 'SECTION,CHAPTER,HEADING,SUBHEADING'
+    && tang(j961620.chain, 'SUBHEADING')?.code === '961620',
+    { status: r961620._s, hsCode: j961620.hsCode, lv961620 });
+
+  const r96162000 = await get({ hs: '96162000' });
+  const j96162000 = r96162000._j || {};
+  const lv96162000 = (j96162000.chain || []).map((e) => `${e.level}:${e.code}`).join(',');
+  check('#2956 ?hs=96162000 (8 số có thật): hsCode=96162000, chain đúng 5 tầng tới NATIONAL:96162000',
+    r96162000._s === 200
+    && j96162000.hsCode === '96162000'
+    && (j96162000.chain || []).map((e) => e.level).join(',') === 'SECTION,CHAPTER,HEADING,SUBHEADING,NATIONAL'
+    && tang(j96162000.chain, 'NATIONAL')?.code === '96162000',
+    { status: r96162000._s, hsCode: j96162000.hsCode, lv96162000 });
+
+  const r040900 = await get({ hs: '040900' });
+  check('#2956 ?hs=040900 (phân nhóm đuôi 00 có thật trong biểu): giữ đủ SUBHEADING:040900',
+    r040900._s === 200
+    && r040900._j?.hsCode === '040900'
+    && tang(r040900._j?.chain, 'SUBHEADING')?.code === '040900',
+    { status: r040900._s, chain: (r040900._j?.chain || []).map((e) => `${e.level}:${e.code}`) });
+
+  const len9616MacDinh = JSON.stringify((await get({ hs: '9616' }))._j).length;
+  const len96162000DayDu = JSON.stringify((await get({ hs: '96162000', capDo: 'day_du' }))._j).length;
+
+  for (const [nhan, q, lenGoc] of [
+    ['?hs=9616&nutLuat=0', { hs: '9616', nutLuat: '0' }, len9616MacDinh],
+    ['?hs=96162000&capDo=day_du&nutLuat=0', { hs: '96162000', capDo: 'day_du', nutLuat: '0' }, len96162000DayDu],
+    ['?hs=9616&kemNutLuat=0', { hs: '9616', kemNutLuat: '0' }, len9616MacDinh],
+  ]) {
+    const r = await get(q);
+    const j = r._j || {};
+    const lenTat = JSON.stringify(j).length;
+    check(`#2956 ${nhan}: nutLuat=[], nutLuatAn=true, có nutLuatDayDu và nhỏ hơn một nửa mặc định`,
+      r._s === 200
+      && Array.isArray(j.nutLuat)
+      && j.nutLuat.length === 0
+      && j.nutLuatAn === true
+      && typeof j.nutLuatDayDu === 'string'
+      && j.nutLuatDayDu.startsWith('/api/notes?')
+      && j.nutLuatDayDu.includes('full=1')
+      && lenTat < lenGoc / 2,
+      { status: r._s, nutLen: j.nutLuat?.length, nutLuatAn: j.nutLuatAn, nutLuatDayDu: j.nutLuatDayDu, lenTat, lenGoc });
+  }
+
+  const rCapDoTat = await get({ hs: '9616', capDo: 'nhom', nutLuat: 'false' });
+  check('#2956 ?hs=9616&capDo=nhom&nutLuat=false: nhánh capDo tắt nutLuat trả [], nutLuatAn=true, giữ HEADING',
+    rCapDoTat._s === 200
+    && Array.isArray(rCapDoTat._j?.nutLuat)
+    && rCapDoTat._j.nutLuat.length === 0
+    && rCapDoTat._j.nutLuatAn === true
+    && typeof rCapDoTat._j.nutLuatDayDu === 'string'
+    && rCapDoTat._j.chain?.length === 1
+    && rCapDoTat._j.chain[0]?.level === 'HEADING',
+    rCapDoTat._j);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
