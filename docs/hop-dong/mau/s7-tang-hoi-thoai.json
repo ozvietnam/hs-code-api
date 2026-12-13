@@ -1,0 +1,1378 @@
+{
+  "phienBan": "s7-tang-hoi-thoai@1",
+  "moTa": "Bộ ca mẫu của khế ước S7 (tầng hội thoại: sổ ca, luật dừng, hỏi, chốt, trả lời có điều kiện, bằng chứng của dữ kiện). Mỗi ca là một sổ ca đầu vào và lối ra bắt buộc. phanChung là các ca cố ý làm sai để chứng minh cổng bắt được. Không dùng ký tự phần trăm ở mọi trường.",
+  "coDuKien": "hs_tang_hoi_thoai",
+  "hopDongLienQuan": [
+    "docs/hop-dong/ket-qua-phan-loai.md",
+    "docs/hop-dong/s5-hoi-dap-phan-vai-va-tich-san.md",
+    "docs/decisions/0012-di-bang-may-di-llm-tra-loi.md",
+    "docs/decisions/0018-tang-hoi-thoai-so-ca-dung-hoi-chot.md"
+  ],
+  "tranLuotHoi": 4,
+  "tranCauMoiLuot": 3,
+  "mau": [
+    {
+      "id": "s7-01",
+      "ten": "Bóng đèn LED, lượt đầu: còn hai dòng 8 số, hỏi đúng một câu dữ kiện",
+      "nhomVanDe": "DUNG_HOI",
+      "moTa": "Vết đã đạt tới phân nhóm 8539.52. Hai dòng 8 số chỉ khác nhau ở kiểu đầu đèn mà khách chưa nói. Máy hỏi một câu, mỗi lựa chọn ghi rõ giữ dòng nào.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-01",
+          "kenh": "CONG_MCP",
+          "nguoiTraLoi": "LLM_CUA_KHACH",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Bóng đèn LED 9W dùng chiếu sáng trong nhà"
+            }
+          ],
+          "duKien": [],
+          "ungVien": {
+            "bac": 8,
+            "conSong": [
+              "85395210",
+              "85395290"
+            ],
+            "biLoai": []
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "chonDong8:853952",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Đầu đèn của bóng là loại ren xoáy (vặn vào đui) hay loại khác (chân cắm, chân ghim)?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395210",
+                  "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                },
+                {
+                  "idCau": "bieu:85395290",
+                  "nguyenVan": "- - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85395210",
+                "85395290"
+              ],
+              "luaChon": [
+                {
+                  "value": "REN_XOAY",
+                  "labelVi": "Đầu đèn ren xoáy",
+                  "giu": [
+                    "85395210"
+                  ]
+                },
+                {
+                  "value": "KHAC",
+                  "labelVi": "Loại đầu đèn khác",
+                  "giu": [
+                    "85395290"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8539",
+              "trich": [
+                {
+                  "id": "bieu:8539",
+                  "cau": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+                },
+                {
+                  "id": "phan:XVI:cg:1:a",
+                  "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:85395",
+              "trich": [
+                {
+                  "id": "bieu:85395",
+                  "cau": "- Nguồn sáng đi-ốt phát quang (LED):"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:853952",
+              "trich": [
+                {
+                  "id": "bieu:853952",
+                  "cau": "- - Bóng đèn đi-ốt phát quang (LED):"
+                }
+              ]
+            }
+          ],
+          "bacDaChungMinh": 6,
+          "luotHoi": {
+            "daHoi": 0,
+            "tranLuot": 4,
+            "cauDaHoi": [],
+            "cauKhongRo": []
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "DUNG_HOI",
+          "cauHoi": [
+            {
+              "khoa": "chonDong8:853952",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Đầu đèn của bóng là loại ren xoáy (vặn vào đui) hay loại khác (chân cắm, chân ghim)?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395210",
+                  "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                },
+                {
+                  "idCau": "bieu:85395290",
+                  "nguyenVan": "- - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85395210",
+                "85395290"
+              ],
+              "luaChon": [
+                {
+                  "value": "REN_XOAY",
+                  "labelVi": "Đầu đèn ren xoáy",
+                  "giu": [
+                    "85395210"
+                  ]
+                },
+                {
+                  "value": "KHAC",
+                  "labelVi": "Loại đầu đèn khác",
+                  "giu": [
+                    "85395290"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "bacDaChungMinh": 6,
+        "hienThiBatBuoc": "Dự kiến mã 8 số — chưa chốt"
+      }
+    },
+    {
+      "id": "s7-02",
+      "ten": "Bóng đèn LED, lượt hai: khách trả lời kèm lời nguyên văn, còn một dòng, vết đủ tới 8 số thì chốt",
+      "nhomVanDe": "CHOT",
+      "moTa": "Dữ kiện có bằng chứng là lời khách ở lượt 2. Dòng còn lại bị loại có câu luật và dữ kiện làm căn cứ. Kiểm vết đạt từ bậc 4 tới bậc 8.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-02",
+          "kenh": "CONG_MCP",
+          "nguoiTraLoi": "LLM_CUA_KHACH",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Bóng đèn LED 9W dùng chiếu sáng trong nhà"
+            },
+            {
+              "luot": 2,
+              "vai": "KHACH",
+              "chu": "Đuôi xoáy E27, vặn vào đui đèn",
+              "traLoiCho": [
+                "chonDong8:853952"
+              ]
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "chonDong8:853952",
+              "giaTri": "REN_XOAY",
+              "bangChung": {
+                "loai": "LOI_KHACH",
+                "luot": 2,
+                "trich": "Đuôi xoáy E27"
+              },
+              "hopLe": true
+            }
+          ],
+          "ungVien": {
+            "bac": 8,
+            "conSong": [
+              "85395210"
+            ],
+            "biLoai": [
+              {
+                "ma": "85395290",
+                "canCuCau": [
+                  {
+                    "idCau": "bieu:85395210",
+                    "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                  }
+                ],
+                "duKien": [
+                  "chonDong8:853952"
+                ]
+              }
+            ]
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "chonDong8:853952",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Đầu đèn của bóng là loại ren xoáy (vặn vào đui) hay loại khác (chân cắm, chân ghim)?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395210",
+                  "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                },
+                {
+                  "idCau": "bieu:85395290",
+                  "nguyenVan": "- - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85395210",
+                "85395290"
+              ],
+              "luaChon": [
+                {
+                  "value": "REN_XOAY",
+                  "labelVi": "Đầu đèn ren xoáy",
+                  "giu": [
+                    "85395210"
+                  ]
+                },
+                {
+                  "value": "KHAC",
+                  "labelVi": "Loại đầu đèn khác",
+                  "giu": [
+                    "85395290"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8539",
+              "trich": [
+                {
+                  "id": "bieu:8539",
+                  "cau": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+                },
+                {
+                  "id": "phan:XVI:cg:1:a",
+                  "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:85395",
+              "trich": [
+                {
+                  "id": "bieu:85395",
+                  "cau": "- Nguồn sáng đi-ốt phát quang (LED):"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:853952",
+              "trich": [
+                {
+                  "id": "bieu:853952",
+                  "cau": "- - Bóng đèn đi-ốt phát quang (LED):"
+                }
+              ]
+            },
+            {
+              "bac": 8,
+              "chon": "bieu:85395210",
+              "trich": [
+                {
+                  "id": "bieu:85395210",
+                  "cau": "- - - Loại đầu đèn ren xoáy"
+                }
+              ]
+            }
+          ],
+          "bacDaChungMinh": 8,
+          "luotHoi": {
+            "daHoi": 1,
+            "tranLuot": 4,
+            "cauDaHoi": [
+              "chonDong8:853952"
+            ],
+            "cauKhongRo": []
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "CHOT",
+          "maChot": "85395210"
+        },
+        "status": "RESOLVED_BY_TABLE",
+        "trangThaiPhapLy": "XAC_DINH_THEO_DIEU_4",
+        "bacDaChungMinh": 8,
+        "hienThiBatBuoc": "Mã đã chốt (chờ người khai xác nhận)"
+      }
+    },
+    {
+      "id": "s7-03",
+      "ten": "Bóng đèn LED: chatbot gửi dữ kiện mà lời trích không có trong lời khách thì dữ kiện bị đổi thành không rõ, không loại được dòng nào",
+      "nhomVanDe": "BANG_CHUNG",
+      "moTa": "Chatbot tự suy \"đuôi xoáy E27\" trong khi khách chưa hề nói. Máy đối chiếu lời trích với lời khách, không thấy, nên coi như chưa có dữ kiện và vẫn hỏi.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-03",
+          "kenh": "CONG_MCP",
+          "nguoiTraLoi": "LLM_CUA_KHACH",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Bóng đèn LED 9W dùng chiếu sáng trong nhà"
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "chonDong8:853952",
+              "giaTri": "KHONG_RO",
+              "giaTriGui": "REN_XOAY",
+              "bangChung": {
+                "loai": "LOI_KHACH",
+                "luot": 1,
+                "trich": "đuôi xoáy E27"
+              },
+              "hopLe": false,
+              "biDoiKhongRo": true,
+              "lyDoKhongHopLe": "TRICH_KHONG_CO_TRONG_LOI_KHACH"
+            }
+          ],
+          "ungVien": {
+            "bac": 8,
+            "conSong": [
+              "85395210",
+              "85395290"
+            ],
+            "biLoai": []
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "chonDong8:853952",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Đầu đèn của bóng là loại ren xoáy (vặn vào đui) hay loại khác (chân cắm, chân ghim)?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395210",
+                  "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                },
+                {
+                  "idCau": "bieu:85395290",
+                  "nguyenVan": "- - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85395210",
+                "85395290"
+              ],
+              "luaChon": [
+                {
+                  "value": "REN_XOAY",
+                  "labelVi": "Đầu đèn ren xoáy",
+                  "giu": [
+                    "85395210"
+                  ]
+                },
+                {
+                  "value": "KHAC",
+                  "labelVi": "Loại đầu đèn khác",
+                  "giu": [
+                    "85395290"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8539",
+              "trich": [
+                {
+                  "id": "bieu:8539",
+                  "cau": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+                },
+                {
+                  "id": "phan:XVI:cg:1:a",
+                  "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:85395",
+              "trich": [
+                {
+                  "id": "bieu:85395",
+                  "cau": "- Nguồn sáng đi-ốt phát quang (LED):"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:853952",
+              "trich": [
+                {
+                  "id": "bieu:853952",
+                  "cau": "- - Bóng đèn đi-ốt phát quang (LED):"
+                }
+              ]
+            }
+          ],
+          "bacDaChungMinh": 6,
+          "luotHoi": {
+            "daHoi": 0,
+            "tranLuot": 4,
+            "cauDaHoi": [],
+            "cauKhongRo": []
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "DUNG_HOI",
+          "cauHoi": [
+            {
+              "khoa": "chonDong8:853952",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Đầu đèn của bóng là loại ren xoáy (vặn vào đui) hay loại khác (chân cắm, chân ghim)?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395210",
+                  "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                },
+                {
+                  "idCau": "bieu:85395290",
+                  "nguyenVan": "- - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85395210",
+                "85395290"
+              ],
+              "luaChon": [
+                {
+                  "value": "REN_XOAY",
+                  "labelVi": "Đầu đèn ren xoáy",
+                  "giu": [
+                    "85395210"
+                  ]
+                },
+                {
+                  "value": "KHAC",
+                  "labelVi": "Loại đầu đèn khác",
+                  "giu": [
+                    "85395290"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "bacDaChungMinh": 6,
+        "hienThiBatBuoc": "Dự kiến mã 8 số — chưa chốt"
+      }
+    },
+    {
+      "id": "s7-04",
+      "ten": "Thép mạ dạng cuộn: hết bốn lượt hỏi mà khách vẫn không rõ chiều rộng thì trả lời có điều kiện kèm gợi ý hỏi chuyên gia OZ, không treo",
+      "nhomVanDe": "CO_DIEU_KIEN",
+      "moTa": "Hai nhóm 72.10 và 72.12 chỉ khác ngưỡng chiều rộng 600 mm. Khách không biết. Máy trả bảng rẽ nhánh phủ đủ hai nhóm còn sống, không chọn sẵn nhánh nào, và gợi ý hỏi chuyên gia OZ (CEO quyết 13/12/2026).",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-04",
+          "kenh": "ERP",
+          "nguoiTraLoi": "NGUOI",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Thép không hợp kim cán phẳng, mạ kẽm, dạng cuộn"
+            },
+            {
+              "luot": 2,
+              "vai": "KHACH",
+              "chu": "Không rõ khổ cuộn, bên bán chưa gửi thông số",
+              "traLoiCho": [
+                "truc:CHIEU_RONG"
+              ]
+            },
+            {
+              "luot": 3,
+              "vai": "KHACH",
+              "chu": "Vẫn chưa có",
+              "traLoiCho": [
+                "truc:CHIEU_RONG"
+              ]
+            },
+            {
+              "luot": 4,
+              "vai": "KHACH",
+              "chu": "Chưa hỏi được xưởng",
+              "traLoiCho": [
+                "truc:CHIEU_RONG"
+              ]
+            },
+            {
+              "luot": 5,
+              "vai": "KHACH",
+              "chu": "Tôi không biết thêm gì nữa",
+              "traLoiCho": [
+                "truc:CHIEU_RONG"
+              ]
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "giaTri": "KHONG_RO",
+              "bangChung": {
+                "loai": "LOI_KHACH",
+                "luot": 2,
+                "trich": "Không rõ khổ cuộn"
+              },
+              "hopLe": true
+            }
+          ],
+          "ungVien": {
+            "bac": 4,
+            "conSong": [
+              "7210",
+              "7212"
+            ],
+            "biLoai": []
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Chiều rộng của thép là bao nhiêu mm?",
+              "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+              "hinhThucThuThap": "NHAP_THONG_SO_SO",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:7210",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                },
+                {
+                  "idCau": "bieu:7212",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "7210",
+                "7212"
+              ],
+              "luaChon": [
+                {
+                  "value": "TU_600_MM",
+                  "labelVi": "Từ 600 mm trở lên",
+                  "giu": [
+                    "7210"
+                  ]
+                },
+                {
+                  "value": "DUOI_600_MM",
+                  "labelVi": "Dưới 600 mm",
+                  "giu": [
+                    "7212"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [],
+          "bacDaChungMinh": null,
+          "luotHoi": {
+            "daHoi": 4,
+            "tranLuot": 4,
+            "cauDaHoi": [
+              "truc:CHIEU_RONG"
+            ],
+            "cauKhongRo": [
+              "truc:CHIEU_RONG"
+            ]
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "CO_DIEU_KIEN",
+          "lyDo": "HET_LUOT_HOI",
+          "goiYTiepTheo": {
+            "hanhDong": "HOI_CHUYEN_GIA_OZ",
+            "chuHienThi": "Hỏi chuyên gia OZ"
+          },
+          "dapAnDieuKien": [
+            {
+              "neu": [
+                {
+                  "khoa": "truc:CHIEU_RONG",
+                  "giaTri": "TU_600_MM",
+                  "dienGiai": "chiều rộng từ 600 mm trở lên"
+                }
+              ],
+              "ma": "7210",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:7210",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                }
+              ]
+            },
+            {
+              "neu": [
+                {
+                  "khoa": "truc:CHIEU_RONG",
+                  "giaTri": "DUOI_600_MM",
+                  "dienGiai": "chiều rộng dưới 600 mm"
+                }
+              ],
+              "ma": "7212",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:7212",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                }
+              ]
+            }
+          ],
+          "cauChuyenVai": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "vaiTroNguoiTraLoi": "CHUYEN_VIEN_XNK",
+              "vaiTroGoc": "NHA_CUNG_CAP",
+              "hinhThucThuThap": "NHAP_THONG_SO_SO"
+            }
+          ]
+        },
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "bacDaChungMinh": null,
+        "hienThiBatBuoc": "Dự kiến — chưa chốt"
+      }
+    },
+    {
+      "id": "s7-05",
+      "ten": "Thép mạ: mô tả ghi hai chiều rộng trái nhau thì không loại nhóm nào, hỏi một câu xác nhận",
+      "nhomVanDe": "MAU_THUAN",
+      "moTa": "Rút từ thông báo 2151/TB-TCHQ: tên khai ghi rộng 1000 mm, kết quả phân tích ghi dày x rộng 0,33x68 mm. Hai dữ kiện đều có lời trích thật nhưng trái nhau. Còn lượt hỏi nên máy hỏi xác nhận.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-05",
+          "kenh": "TRO_LY",
+          "nguoiTraLoi": "LLM_NHA",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Thép không hợp kim mạ kẽm dạng cuộn. Chiều rộng: 1000 mm, dày 0,33 mm. Kích cỡ (dày x rộng) 0,33x68 mm"
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "giaTri": "TU_600_MM",
+              "bangChung": {
+                "loai": "MAY_SUY",
+                "luot": 1,
+                "trich": "Chiều rộng: 1000 mm",
+                "quyTac": "soi-truc:CHIEU_RONG"
+              },
+              "hopLe": true
+            },
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "giaTri": "DUOI_600_MM",
+              "bangChung": {
+                "loai": "MAY_SUY",
+                "luot": 1,
+                "trich": "0,33x68 mm",
+                "quyTac": "soi-truc:BO_KICH_THUOC"
+              },
+              "hopLe": true
+            }
+          ],
+          "ungVien": {
+            "bac": 4,
+            "conSong": [
+              "7210",
+              "7212"
+            ],
+            "biLoai": []
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Chiều rộng của thép là bao nhiêu mm?",
+              "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+              "hinhThucThuThap": "NHAP_THONG_SO_SO",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:7210",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                },
+                {
+                  "idCau": "bieu:7212",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "7210",
+                "7212"
+              ],
+              "luaChon": [
+                {
+                  "value": "TU_600_MM",
+                  "labelVi": "Từ 600 mm trở lên",
+                  "giu": [
+                    "7210"
+                  ]
+                },
+                {
+                  "value": "DUOI_600_MM",
+                  "labelVi": "Dưới 600 mm",
+                  "giu": [
+                    "7212"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [],
+          "bacDaChungMinh": null,
+          "luotHoi": {
+            "daHoi": 0,
+            "tranLuot": 4,
+            "cauDaHoi": [],
+            "cauKhongRo": []
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "DUNG_HOI",
+          "cauHoi": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Mô tả ghi hai chiều rộng khác nhau (1000 mm và 68 mm). Chiều rộng thật của hàng khi nhập là bao nhiêu mm?",
+              "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+              "hinhThucThuThap": "NHAP_THONG_SO_SO",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:7210",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                },
+                {
+                  "idCau": "bieu:7212",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "7210",
+                "7212"
+              ],
+              "luaChon": [
+                {
+                  "value": "TU_600_MM",
+                  "labelVi": "Từ 600 mm trở lên",
+                  "giu": [
+                    "7210"
+                  ]
+                },
+                {
+                  "value": "DUOI_600_MM",
+                  "labelVi": "Dưới 600 mm",
+                  "giu": [
+                    "7212"
+                  ]
+                }
+              ],
+              "xacNhanMauThuan": true
+            }
+          ]
+        },
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "bacDaChungMinh": null,
+        "hienThiBatBuoc": "Dự kiến — chưa chốt"
+      }
+    },
+    {
+      "id": "s7-06",
+      "ten": "Thép mạ: đã hỏi xác nhận mà mâu thuẫn không gỡ được thì chuyển chuyên gia, không trả lời có điều kiện",
+      "nhomVanDe": "CHUYEN_GIA",
+      "moTa": "Khi hai dữ kiện có bằng chứng trái nhau và người trả lời không gỡ được, bảng rẽ nhánh sẽ che mất mâu thuẫn. Ca này phải có người đối chiếu chứng từ.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-06",
+          "kenh": "TRO_LY",
+          "nguoiTraLoi": "LLM_NHA",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Thép không hợp kim mạ kẽm dạng cuộn. Chiều rộng: 1000 mm, dày 0,33 mm. Kích cỡ (dày x rộng) 0,33x68 mm"
+            },
+            {
+              "luot": 2,
+              "vai": "KHACH",
+              "chu": "Tôi không chắc, chứng từ ghi cả hai số",
+              "traLoiCho": [
+                "truc:CHIEU_RONG"
+              ]
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "giaTri": "TU_600_MM",
+              "bangChung": {
+                "loai": "MAY_SUY",
+                "luot": 1,
+                "trich": "Chiều rộng: 1000 mm",
+                "quyTac": "soi-truc:CHIEU_RONG"
+              },
+              "hopLe": true
+            },
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "giaTri": "DUOI_600_MM",
+              "bangChung": {
+                "loai": "MAY_SUY",
+                "luot": 1,
+                "trich": "0,33x68 mm",
+                "quyTac": "soi-truc:BO_KICH_THUOC"
+              },
+              "hopLe": true
+            }
+          ],
+          "ungVien": {
+            "bac": 4,
+            "conSong": [
+              "7210",
+              "7212"
+            ],
+            "biLoai": []
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "truc:CHIEU_RONG",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Chiều rộng của thép là bao nhiêu mm?",
+              "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+              "hinhThucThuThap": "NHAP_THONG_SO_SO",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:7210",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim được cán phẳng, có chiều rộng từ 600mm trở lên, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                },
+                {
+                  "idCau": "bieu:7212",
+                  "nguyenVan": "Các sản phẩm sắt hoặc thép không hợp kim cán phẳng, có chiều rộng dưới 600mm, đã dát phủ (clad), phủ, mạ (coated) hoặc tráng (plated)"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "7210",
+                "7212"
+              ],
+              "luaChon": [
+                {
+                  "value": "TU_600_MM",
+                  "labelVi": "Từ 600 mm trở lên",
+                  "giu": [
+                    "7210"
+                  ]
+                },
+                {
+                  "value": "DUOI_600_MM",
+                  "labelVi": "Dưới 600 mm",
+                  "giu": [
+                    "7212"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [],
+          "bacDaChungMinh": null,
+          "luotHoi": {
+            "daHoi": 1,
+            "tranLuot": 4,
+            "cauDaHoi": [
+              "truc:CHIEU_RONG"
+            ],
+            "cauKhongRo": [
+              "truc:CHIEU_RONG"
+            ]
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "CHUYEN_GIA",
+          "lyDo": "MAU_THUAN_DU_KIEN"
+        },
+        "status": "NEEDS_EXPERT",
+        "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+        "bacDaChungMinh": null,
+        "hienThiBatBuoc": "Chưa xác định được mã — cần chuyên viên / thử lại"
+      }
+    },
+    {
+      "id": "s7-07",
+      "ten": "Động cơ 3 pha 15 kW: không hỏi lại điều khách đã nói; dòng luật viết kiểu tham chiếu thì máy hỏi bằng câu dữ kiện",
+      "nhomVanDe": "KHONG_HOI_LAI",
+      "moTa": "Khách đã nói số pha và công suất. Ba dòng 8 số còn lại phân theo máy mà động cơ lắp vào; chữ luật viết \"loại dùng cho hàng hóa thuộc nhóm 84.15…\". Máy không hỏi \"có thuộc nhóm 84.15 không\" mà hỏi động cơ lắp vào máy gì.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-07",
+          "kenh": "ZALO",
+          "nguoiTraLoi": "LLM_NHA",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Động cơ điện xoay chiều 3 pha không đồng bộ rotor lồng sóc, công suất 15 kW, 380 V"
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "soPha",
+              "giaTri": "DA_PHA",
+              "bangChung": {
+                "loai": "LOI_KHACH",
+                "luot": 1,
+                "trich": "3 pha"
+              },
+              "hopLe": true
+            },
+            {
+              "khoa": "congSuat",
+              "giaTri": "TREN_1_DEN_37_5_KW",
+              "bangChung": {
+                "loai": "LOI_KHACH",
+                "luot": 1,
+                "trich": "công suất 15 kW"
+              },
+              "hopLe": true
+            }
+          ],
+          "ungVien": {
+            "bac": 8,
+            "conSong": [
+              "85015221",
+              "85015222",
+              "85015229"
+            ],
+            "biLoai": [
+              {
+                "ma": "8501521",
+                "canCuCau": [
+                  {
+                    "idCau": "bieu:8501522",
+                    "nguyenVan": "- - - Công suất trên 1 kW nhưng không quá 37,5 kW:"
+                  }
+                ],
+                "duKien": [
+                  "congSuat"
+                ]
+              },
+              {
+                "ma": "8501523",
+                "canCuCau": [
+                  {
+                    "idCau": "bieu:8501522",
+                    "nguyenVan": "- - - Công suất trên 1 kW nhưng không quá 37,5 kW:"
+                  }
+                ],
+                "duKien": [
+                  "congSuat"
+                ]
+              }
+            ]
+          },
+          "cauCoTheHoi": [
+            {
+              "khoa": "congSuat",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Công suất định mức của động cơ là bao nhiêu?",
+              "vaiTroNguoiTraLoi": "NHA_CUNG_CAP",
+              "hinhThucThuThap": "CHUP_TEM_NHAN",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:8501521",
+                  "nguyenVan": "- - - Công suất không quá 1 kW:"
+                },
+                {
+                  "idCau": "bieu:8501522",
+                  "nguyenVan": "- - - Công suất trên 1 kW nhưng không quá 37,5 kW:"
+                },
+                {
+                  "idCau": "bieu:8501523",
+                  "nguyenVan": "- - - Công suất trên 37,5 kW nhưng không quá 75 kW:"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "8501521",
+                "8501522",
+                "8501523"
+              ],
+              "luaChon": [
+                {
+                  "value": "KHONG_QUA_1_KW",
+                  "labelVi": "Không quá 1 kW",
+                  "giu": [
+                    "8501521"
+                  ]
+                },
+                {
+                  "value": "TREN_1_DEN_37_5_KW",
+                  "labelVi": "Trên 1 kW đến 37,5 kW",
+                  "giu": [
+                    "8501522"
+                  ]
+                },
+                {
+                  "value": "TREN_37_5_DEN_75_KW",
+                  "labelVi": "Trên 37,5 kW đến 75 kW",
+                  "giu": [
+                    "8501523"
+                  ]
+                }
+              ]
+            },
+            {
+              "khoa": "chonDong8:8501522",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Động cơ này lắp vào loại máy nào?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85015221",
+                  "nguyenVan": "- - - - Loại dùng cho hàng hóa thuộc nhóm 84.15, 84.18, 84.50, 85.09 hoặc 85.16"
+                },
+                {
+                  "idCau": "bieu:85015222",
+                  "nguyenVan": "- - - - Loại dùng cho xe của Chương 87"
+                },
+                {
+                  "idCau": "bieu:85015229",
+                  "nguyenVan": "- - - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85015221",
+                "85015222",
+                "85015229"
+              ],
+              "luaChon": [
+                {
+                  "value": "MAY_GIA_DUNG_LANH_GIAT",
+                  "labelVi": "Máy điều hoà, tủ lạnh, tủ đông, máy giặt, đồ điện gia dụng",
+                  "giu": [
+                    "85015221"
+                  ]
+                },
+                {
+                  "value": "XE",
+                  "labelVi": "Xe (ô tô, xe máy và xe khác của Chương 87)",
+                  "giu": [
+                    "85015222"
+                  ]
+                },
+                {
+                  "value": "MAY_KHAC",
+                  "labelVi": "Máy khác",
+                  "giu": [
+                    "85015229"
+                  ]
+                }
+              ]
+            }
+          ],
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8501",
+              "trich": [
+                {
+                  "id": "bieu:8501",
+                  "cau": "Động cơ điện và máy phát điện (trừ tổ máy phát điện)"
+                },
+                {
+                  "id": "phan:XVI:cg:1:a",
+                  "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:85015",
+              "trich": [
+                {
+                  "id": "bieu:85015",
+                  "cau": "- Động cơ xoay chiều khác, đa pha:"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:850152",
+              "trich": [
+                {
+                  "id": "bieu:850152",
+                  "cau": "- - Công suất trên 750 W nhưng không quá 75 kW:"
+                }
+              ]
+            }
+          ],
+          "bacDaChungMinh": 6,
+          "luotHoi": {
+            "daHoi": 0,
+            "tranLuot": 4,
+            "cauDaHoi": [],
+            "cauKhongRo": []
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "DUNG_HOI",
+          "cauHoi": [
+            {
+              "khoa": "chonDong8:8501522",
+              "loaiCau": "DU_KIEN",
+              "noiDung": "Động cơ này lắp vào loại máy nào?",
+              "vaiTroNguoiTraLoi": "KHACH_MUA",
+              "hinhThucThuThap": "CHON_1_CHAM",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85015221",
+                  "nguyenVan": "- - - - Loại dùng cho hàng hóa thuộc nhóm 84.15, 84.18, 84.50, 85.09 hoặc 85.16"
+                },
+                {
+                  "idCau": "bieu:85015222",
+                  "nguyenVan": "- - - - Loại dùng cho xe của Chương 87"
+                },
+                {
+                  "idCau": "bieu:85015229",
+                  "nguyenVan": "- - - - Loại khác"
+                }
+              ],
+              "ungVienPhanBiet": [
+                "85015221",
+                "85015222",
+                "85015229"
+              ],
+              "luaChon": [
+                {
+                  "value": "MAY_GIA_DUNG_LANH_GIAT",
+                  "labelVi": "Máy điều hoà, tủ lạnh, tủ đông, máy giặt, đồ điện gia dụng",
+                  "giu": [
+                    "85015221"
+                  ]
+                },
+                {
+                  "value": "XE",
+                  "labelVi": "Xe (ô tô, xe máy và xe khác của Chương 87)",
+                  "giu": [
+                    "85015222"
+                  ]
+                },
+                {
+                  "value": "MAY_KHAC",
+                  "labelVi": "Máy khác",
+                  "giu": [
+                    "85015229"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "bacDaChungMinh": 6,
+        "hienThiBatBuoc": "Dự kiến mã 8 số — chưa chốt"
+      }
+    },
+    {
+      "id": "s7-08",
+      "ten": "Hàng phức hợp phải tách dòng: bộ đi bậc trả TACH_DONG thì lối ra là chuyển chuyên gia",
+      "nhomVanDe": "CHUYEN_GIA",
+      "moTa": "Lối ra của hội thoại không đè lên trạng thái của bộ đi bậc. TACH_DONG đi thẳng ra chuyển chuyên gia, không hỏi, không rẽ nhánh.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-08",
+          "kenh": "ERP",
+          "nguoiTraLoi": "NGUOI",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Bộ quà tặng gồm bình giữ nhiệt bằng thép không gỉ và khăn bông, đóng chung một hộp"
+            }
+          ],
+          "duKien": [],
+          "ungVien": {
+            "bac": 4,
+            "conSong": [],
+            "biLoai": []
+          },
+          "cauCoTheHoi": [],
+          "vet": [],
+          "bacDaChungMinh": null,
+          "luotHoi": {
+            "daHoi": 0,
+            "tranLuot": 4,
+            "cauDaHoi": [],
+            "cauKhongRo": []
+          },
+          "trangThaiBoDiBac": "TACH_DONG"
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "CHUYEN_GIA",
+          "lyDo": "HANG_PHUC_HOP_TACH_DONG"
+        },
+        "status": "NEEDS_EXPERT",
+        "trangThaiPhapLy": "CHUA_XAC_DINH_DUOC",
+        "bacDaChungMinh": null,
+        "hienThiBatBuoc": "Tách dòng khai riêng — chờ người khai kiểm tra"
+      }
+    }
+  ],
+  "phanChung": [
+    {
+      "id": "pc-01",
+      "tuCa": "s7-02",
+      "sua": "thêm 85395290 vào ungVien.conSong trong khi lối ra vẫn là CHOT",
+      "viPham": "CHOT_CON_NHIEU_UNG_VIEN"
+    },
+    {
+      "id": "pc-02",
+      "tuCa": "s7-02",
+      "sua": "đặt hopLe của dữ kiện đầu đèn thành false nhưng dòng 85395290 vẫn bị loại bằng dữ kiện đó",
+      "viPham": "LOAI_BANG_DU_KIEN_KHONG_HOP_LE"
+    },
+    {
+      "id": "pc-03",
+      "tuCa": "s7-01",
+      "sua": "đổi loaiCau của câu hỏi thành THAM_CHIEU",
+      "viPham": "CAU_THAM_CHIEU"
+    },
+    {
+      "id": "pc-04",
+      "tuCa": "s7-04",
+      "sua": "bỏ nhánh 7212 khỏi dapAnDieuKien",
+      "viPham": "DIEU_KIEN_LAM_LOT_UNG_VIEN"
+    },
+    {
+      "id": "pc-05",
+      "tuCa": "s7-01",
+      "sua": "đặt luotHoi.daHoi bằng tranLuot nhưng lối ra vẫn là DUNG_HOI",
+      "viPham": "HOI_QUA_TRAN_LUOT"
+    },
+    {
+      "id": "pc-06",
+      "tuCa": "s7-03",
+      "sua": "đặt hopLe thành true dù lời trích không có trong lời khách",
+      "viPham": "BANG_CHUNG_KHONG_CO_TRONG_LOI_KHACH"
+    },
+    {
+      "id": "pc-07",
+      "tuCa": "s7-01",
+      "sua": "cho hai lựa chọn cùng giữ cả hai dòng",
+      "viPham": "CAU_KHONG_TACH_UNG_VIEN"
+    },
+    {
+      "id": "pc-08",
+      "tuCa": "s7-07",
+      "sua": "hỏi thêm câu công suất dù khách đã nói 15 kW",
+      "viPham": "HOI_LAI_DIEU_DA_CO"
+    },
+    {
+      "id": "pc-09",
+      "tuCa": "s7-02",
+      "sua": "đổi kyVong.status thành REVIEW",
+      "viPham": "ANH_XA_STATUS_SAI"
+    },
+    {
+      "id": "pc-10",
+      "tuCa": "s7-06",
+      "sua": "đổi lối ra thành CO_DIEU_KIEN trong khi hai dữ kiện còn trái nhau",
+      "viPham": "CO_DIEU_KIEN_CHE_MAU_THUAN"
+    },
+    {
+      "id": "pc-11",
+      "tuCa": "s7-01",
+      "sua": "hỏi bốn câu trong một lượt",
+      "viPham": "QUA_TRAN_CAU_MOI_LUOT"
+    },
+    {
+      "id": "pc-12",
+      "tuCa": "s7-04",
+      "sua": "đặt bacDaChungMinh của kỳ vọng thành 4 dù vết rỗng",
+      "viPham": "BAC_VUOT_VET"
+    },
+    {
+      "id": "pc-13",
+      "tuCa": "s7-04",
+      "sua": "bỏ gợi ý hỏi chuyên gia OZ khỏi lối ra trả lời có điều kiện",
+      "viPham": "THIEU_GOI_Y_CHUYEN_GIA"
+    },
+    {
+      "id": "pc-14",
+      "tuCa": "s7-04",
+      "sua": "đánh dấu một nhánh là mặc định",
+      "viPham": "NHANH_CHON_SAN"
+    }
+  ]
+}

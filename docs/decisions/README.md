@@ -25,3 +25,4 @@ Quyết định cấp công ty (văn phòng OZ) nằm ở Gitea `ozvietnam/oz-in
 - [0015](0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md) — Bàn giao quyền Quản trị dự án & Khóa duyệt gộp `mac-agy-duyet` (CEO 07/12/2026)
 - [0016](0016-cong-du-ban-chat-buoc-0-va-pheu-hop-nhat-loai-tru.md) — Thước "Nhắm Mắt Vẽ Hàng" ở Bước 0 (`S1b`), trần bậc mở dần `2 → 4 → 6 → 8` & Phễu hợp nhất đa kênh loại trừ bằng luật (CEO 07/12/2026)
 - [0017](0017-bang-chua-duyet-chi-tu-van-khong-bat-review.md) — Bảng quyết định chưa duyệt chỉ tư vấn: không bật `review.needed`; chữ tư vấn ở `decisionAdvisory` (CEO 11/12/2026, #2958)
+- [0018](0018-tang-hoi-thoai-so-ca-dung-hoi-chot.md) — Tầng hội thoại: sổ ca, luật dừng theo chứng cứ (chốt, hỏi, trả lời có điều kiện, chuyển chuyên gia), bằng chứng của dữ kiện, người trả lời thay được, thước đo khách giả lập (đề xuất, CEO 13/12/2026)
