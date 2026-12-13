@@ -180,9 +180,9 @@ const demDong = (tep, tienTo) => fs.readFileSync(path.join(GOC, tep), 'utf8')
 const soBieu98 = demDong('data/luat-goc/bieu.jsonl', 'bieu:98');
 const soChuong98 = demDong('data/luat-goc/chuong.jsonl', 'chuong:98');
 const soTax98 = Object.keys(taxData).filter((k) => k.startsWith('98')).length;
-kiem('hiện trạng #2748: 856 nút bieu:98*, 457 dòng tax 98*, 0 bản ghi chuong:98*',
-  soBieu98 === 856 && soTax98 === 457 && soChuong98 === 0,
-  JSON.stringify({ soBieu98, soTax98, soChuong98 }));
+kiem('hiện trạng #2748: 856 nút bieu:98*, 457 dòng tax 98*, 42 bản ghi chuong:98* và chu(chuong:98:cg:1:1) khác null',
+  soBieu98 === 856 && soTax98 === 457 && soChuong98 === 42 && chu('chuong:98:cg:1:1') != null,
+  JSON.stringify({ soBieu98, soTax98, soChuong98, cg11: chu('chuong:98:cg:1:1') !== null }));
 
 kiem('loai-tru: tapSoat(9102) chứa chuong:91:cg:1:g#1', tapSoat('9102').has('chuong:91:cg:1:g#1'));
 

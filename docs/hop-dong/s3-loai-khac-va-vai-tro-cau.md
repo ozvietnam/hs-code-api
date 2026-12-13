@@ -142,16 +142,16 @@ Quy tắc kiểm tra của `scripts/luat-goc/kiem-vai-tro-cau.mjs`:
 
 - Trong `data/luat-goc/bieu.jsonl` đã có **`856` nút `bieu:98*`**.
 - Trong `data/tax.json` đã có **`457` dòng 8 số thuộc Chương 98** (trên tổng `11.871` dòng biểu thuế).
-- Theo thống kê tại thẻ `#2748` và `docs/activeContext.md` (`06/12/2026`), có **`264` dòng biểu trỏ tới `"khoản 1.1 Chương 98"`**, nhưng **`data/luat-goc/chuong.jsonl` hiện có `0` bản ghi `chuong:98*`** vì kho chưa nhận được tệp `PDF` (tài liệu định dạng di động) Biểu thuế XNK gốc phần Chú giải Chương 98.
+- Theo thống kê tại thẻ `#2748` và `docs/activeContext.md` (`06/12/2026`), có **`264` dòng biểu trỏ tới `"khoản 1.1 Chương 98"`**. Toàn bộ Mục II Chương 98 (khoản `1` gồm `1.1`..`1.9` và khoản `2` gồm `2.1`, `2.2` với `a)`, `b)`, `b.1)`..`b.12)`) đã được số hóa nguyên văn từ Công báo Chính phủ số `767 + 768` ngày `19/06/2023` của Nghị định `26/2023/NĐ-CP` (tr. `76`–`95`, cập nhật tên `3` Bộ theo Điều 2 Nghị định `201/2026/NĐ-CP`) vào `data/luat-goc/chuong.jsonl` gồm **`42` bản ghi `chuong:98*`** và **`224` câu** trong `data/luat-goc/cau/chuong.jsonl`, kiểm chứng offline qua `scripts/luat-goc/chuong-98.mjs`.
 
-### 4.2 Quy cách khung nút chờ dữ liệu gốc (`chuong:98:cg:1:1...`)
+### 4.2 Quy cách nút Chú giải Chương 98 (`chuong:98:cg:1:1...`)
 
-Khi được cấp `PDF` Biểu thuế XNK gốc (hoặc văn bản pháp quy chính thức tương đương), đội dữ liệu nạp Chú giải Chương 98 vào `data/luat-goc/chuong.jsonl` và bảng toạ độ câu `data/luat-goc/cau/chuong.jsonl` theo đúng khuôn chuẩn của 97 chương hiện có:
+Các nút Chương 98 trong `data/luat-goc/chuong.jsonl` và bảng toạ độ câu `data/luat-goc/cau/chuong.jsonl` tuân theo đúng khuôn chuẩn `nut-luat@1` và bất biến cha tiền tố (`id.startsWith(cha + ':')`) của `97` chương hiện có:
 
 - **Quy ước mã nút (`id`):**
-  - Gốc chương: `chuong:98`
-  - Khối chú giải chính: `chuong:98:cg:1`, `chuong:98:cg:1:1`, `chuong:98:cg:1:1:a`, `chuong:98:cg:1:1:b`, ... và các mục tiếp theo (`chuong:98:cg:1:2`, `chuong:98:cg:2`, ...) bám đúng đánh số khoản/điểm trong bản `PDF` gốc.
-- **Khuôn bản ghi chờ nhận (`data/luat-goc/chuong.jsonl`):**
+  - Gốc chương: `chuong:98` (`cha: null`)
+  - Khối chú giải chính: `chuong:98:cg:1`, `chuong:98:cg:1:1`, `chuong:98:cg:1:1:a`, `chuong:98:cg:1:1:b`, ... tới `chuong:98:cg:1:9`, và khối cách thức phân loại / điều kiện / thủ tục: `chuong:98:cg:2`, `chuong:98:cg:2:1`, `chuong:98:cg:2:2`, `chuong:98:cg:2:2:a`, `chuong:98:cg:2:2:b`, `chuong:98:cg:2:2:b:1`..`chuong:98:cg:2:2:b:12` (cùng các nút con `b.1.1`, `b.1.2`, `b.5.1`..`b.5.4`, `b.9.1`, `b.9.2`, `b.10.1`, `b.10.2`, `b.11.1`, `b.11.2`).
+- **Khuôn bản ghi (`data/luat-goc/chuong.jsonl`):**
 
 ```json
 {
@@ -159,21 +159,21 @@ Khi được cấp `PDF` Biểu thuế XNK gốc (hoặc văn bản pháp quy ch
   "loai": "CHU_GIAI",
   "cha": "chuong:98:cg:1",
   "so": "1.1",
-  "nguyenVan": "<CHỜ NẠP NGUYÊN VĂN TỪ PDF BIỂU THUẾ XNK GỐC>",
+  "nguyenVan": "1.1. Bộ linh kiện CKD của ô tô hoặc bộ linh kiện không đồng bộ nhập khẩu để sản xuất, lắp ráp ô tô được phân loại và áp dụng mức thuế suất thuế nhập khẩu ưu đãi quy định tại Chương 98 theo hướng dẫn tại điểm b.5 khoản 2 Chương 98 hoặc quy định tại nhóm 98.21, nhóm 98.36 hoặc nhóm 98.49.",
   "lop": "LUAT",
   "nguon": {
-    "vanBan": "<Tên Nghị định / Biểu thuế XNK gốc>",
-    "ban": "<Phiên bản / năm hiệu lực>",
-    "trang": 0
+    "vanBan": "Nghị định 26/2023/NĐ-CP (Công báo số 767 + 768 ngày 19/06/2023; cập nhật Điều 2 NĐ 201/2026/NĐ-CP)",
+    "ban": "2026.04.05",
+    "trang": 76
   },
   "hieuLuc": {
-    "tu": "2026-01-01",
+    "tu": "2023-07-15",
     "den": null
   }
 }
 ```
 
-- **Luật sắt chống bịa chữ luật (`ADR-0005`):** **CẤM TUYỆT ĐỐI** tự viết lại, tóm tắt hoặc bịa nội dung vào `nguyenVan` khi chưa có `PDF` gốc. Mọi bản ghi `chuong:98:cg:*` khi nạp phải đi kèm số trang thật trong `nguon.trang` và vượt qua kiểm tra `ghim` toạ độ câu.
+- **Luật sắt chống bịa chữ luật (`ADR-0005`):** **CẤM TUYỆT ĐỐI** tự viết lại, tóm tắt hoặc bịa nội dung vào `nguyenVan`. Mọi bản ghi `chuong:98:cg:*` đi kèm số trang in thật `76..95` trong `nguon.trang`, khớp `sha256` ngoại tuyến trong `scripts/luat-goc/chuong-98.mjs` và vượt qua kiểm tra `ghim` toạ độ câu.
 
 ### 4.3 Bảo toàn rào chắn `lib/chapter98.js`
 
