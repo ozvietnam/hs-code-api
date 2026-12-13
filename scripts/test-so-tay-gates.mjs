@@ -1715,31 +1715,46 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     JSON.stringify({ distinctCamBien, htCamBien: htCamBien.dapAnDieuKien, nhanh: htCamBien.nhanh }));
 }
 
-// ── #2700 H-1: chặn rò rỉ điều kiện HOAC không tất định & ưu tiên traNguon đúng dòng gây thiếu ──
+// ── #2700 H-1: đánh dấu HOAC không tất định, ưu tiên traNguon đúng dòng gây thiếu & chống rò dòng TRAI ──
 {
   const pt0560 = 'Dây thun TPU – T4024 (12000 sợi/kg, nhựa TPU, dùng để cột sản phẩm trong sản xuất, điện tử)';
   const cd0560 = chotDong8({ hs: '39269099', productText: pt0560 });
-  check('[#2700 H-1 OZ-2026-0560] chotDong8(39269099) trả KHONG_THE_CHOT (ranh-gioi-so-chu-khong-tat-dinh), không rò rỉ missingFacts từ 39269020',
-    cd0560.ketQua === 'KHONG_THE_CHOT'
-    && cd0560.lyDo === 'ranh-gioi-so-chu-khong-tat-dinh'
-    && !cd0560.missingFacts,
+  check('[#2700 H-1 OZ-2026-0560] chotDong8(39269099) giữ ketQua THIEU_SO_LIEU, traNguon[0] đúng tax.39269020 và mọi missingFacts đều mang khongTatDinh:true',
+    cd0560.ketQua === 'THIEU_SO_LIEU'
+    && cd0560.traNguon?.[0]?.nguon === 'tax.39269020'
+    && Array.isArray(cd0560.missingFacts) && cd0560.missingFacts.length > 0
+    && cd0560.missingFacts.every((m) => m.khongTatDinh === true),
     JSON.stringify(cd0560));
 
   const cdQuat = chotDong8({ hs: '39269099', productText: 'Thanh nhựa dùng cho quạt điện' });
-  check('[#2700 H-1 39269020 dương tính] mô tả khớp công dụng quạt → THIEU_SO_LIEU chỉ hỏi laBoPhan và traNguon[0] trỏ đúng tax.39269020',
+  check('[#2700 H-1 39269020 dương tính] mô tả khớp công dụng quạt → THIEU_SO_LIEU hỏi laBoPhan tất định (!khongTatDinh) và traNguon[0] trỏ đúng tax.39269020',
     cdQuat.ketQua === 'THIEU_SO_LIEU'
     && JSON.stringify((cdQuat.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['laBoPhan'])
+    && !cdQuat.missingFacts[0].khongTatDinh
     && cdQuat.traNguon?.[0]?.nguon === 'tax.39269020',
     JSON.stringify(cdQuat));
 
   const cd7018Rong = chotDong8({ hs: '70189010', productText: '' });
   const cd7018Khac = chotDong8({ hs: '70189010', productText: 'Hạt nhựa trang trí' });
-  check('[#2700 H-1 70189010] không có mô tả vẫn hỏi duongKinh (không rò tenLoai); mô tả khác tên loại trả KHONG_THE_CHOT',
+  check('[#2700 H-1 70189010] không có mô tả vẫn giữ THIEU_SO_LIEU có duongKinh; mô tả khác tên loại trả KHONG_THE_CHOT',
     cd7018Rong.ketQua === 'THIEU_SO_LIEU'
-    && JSON.stringify((cd7018Rong.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['duongKinh'])
+    && (cd7018Rong.missingFacts || []).some((m) => m.fact === 'duongKinh')
     && cd7018Khac.ketQua === 'KHONG_THE_CHOT'
     && cd7018Khac.lyDo === 'ranh-gioi-so-chu-khong-tat-dinh',
     JSON.stringify({ cd7018Rong, cd7018Khac }));
+
+  // Hồi quy CI mốc vật liệu 854620 (t3-010 / pbvl-010 / 8546-015): chotDong8 giữ THIEU_SO_LIEU y hệt main, gắn khongTatDinh:true.
+  const ca8546 = [
+    ['t3-010', 'Máy đúc composite dùng để làm cách điện cho máy biến điện'],
+    ['pbvl-010', 'Bộ cách điện cho công tắc mạch 24kV dùng trong trạm biến áp'],
+    ['8546-015', 'Sứ đứng cách điện dùng trong trạm biến áp'],
+  ].map(([id, moTa]) => ({ id, kq: chotDong8({ hs: '854620', productText: moTa }) }));
+  check('[#2700 H-1 hồi quy 854620] t3-010 / pbvl-010 / 8546-015 giữ ketQua THIEU_SO_LIEU, traNguon[0] tax.85462010 và missingFacts có khongTatDinh:true',
+    ca8546.every(({ kq }) => kq.ketQua === 'THIEU_SO_LIEU'
+      && kq.traNguon?.[0]?.nguon === 'tax.85462010'
+      && Array.isArray(kq.missingFacts) && kq.missingFacts.length > 0
+      && kq.missingFacts.every((m) => m.khongTatDinh === true)),
+    JSON.stringify(ca8546));
 
   // Fixture cô lập trong TEST_DATA_DIR trên phân nhóm 100590:
   // dòng 1 chỉ có khongTatDinh (tenLoai: Phao); dòng 2 có HOAC gồm phương án không khớp tên loại, phương án TRAI và phương án tất định khả thi.
@@ -1756,7 +1771,7 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     },
     {
       hs: '10059091',
-      dieuKien: 'HOAC kiểm thử lọc phương án không khả thi',
+      dieuKien: 'HOAC kiểm thử lọc phương án TRAI và ưu tiên lá tất định',
       nguon: 'tax.10059091',
       trich: '10059091 - - Dòng có HOAC với phương án nhựa và đường kính không quá 10 mm',
       loaiKhac: false,
@@ -1782,9 +1797,12 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   fs.writeFileSync(dataPath('so-tay/1005.json'), JSON.stringify(st1005));
 
   const cdHoac = chotDong8({ hs: '10059099', productText: 'Sản phẩm bằng nhựa TPU' });
-  check('[#2700 H-1 HOAC dương tính] chỉ hỏi duongKinh từ phương án khả thi (bỏ tenLoai/laBoPhan/chieuRong và bỏ chatLieu đã THOA), traNguon[0] trỏ đúng tax.10059091',
+  const tatDinhHoac = (cdHoac.missingFacts || []).filter((m) => !m.khongTatDinh);
+  check('[#2700 H-1 HOAC dương tính] ưu tiên duongKinh tất định (!khongTatDinh) lên đầu, bỏ chieuRong (TRAI) và chatLieu (THOA), traNguon[0] trỏ đúng tax.10059091',
     cdHoac.ketQua === 'THIEU_SO_LIEU'
-    && JSON.stringify((cdHoac.missingFacts || []).map((m) => m.fact)) === JSON.stringify(['duongKinh'])
+    && JSON.stringify(tatDinhHoac.map((m) => m.fact)) === JSON.stringify(['duongKinh'])
+    && cdHoac.missingFacts?.[0]?.fact === 'duongKinh'
+    && !(cdHoac.missingFacts || []).some((m) => m.fact === 'chieuRong' || m.fact === 'chatLieu')
     && cdHoac.traNguon?.[0]?.nguon === 'tax.10059091',
     JSON.stringify(cdHoac));
 

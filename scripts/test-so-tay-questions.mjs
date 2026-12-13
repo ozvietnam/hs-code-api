@@ -2058,19 +2058,33 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
     qs0560
   );
 
-  // Mô tả rỗng trên 39269099: không rò tenLoai/dungCho; câu laBoPhan dùng tiếng Việt sạch và trỏ đúng tax.39269020 (không phải 39269010).
-  const r3926Rong = await call({ hs: '39269099', productText: '' });
-  const qBp3926 = (r3926Rong._j?.questions || []).find((q) => q.key === 'laBoPhan');
+  // Dương tính 39269020: mô tả khớp công dụng quạt → vẫn hỏi laBoPhan với nguon đúng tax.39269020.
+  const rQuat = await call({ hs: '39269099', productText: 'Thanh nhựa dùng cho quạt điện' });
+  const qsQuat = (rQuat._j?.questions || []).filter((q) => q.loai === 'DONG_BIEU');
   assert(
-    '[#2700 H-1 39269099 rỗng] không rò tenLoai/dungCho; câu laBoPhan tiếng Việt tự nhiên, không lộ tên biến và nguon đúng tax.39269020',
+    '[#2700 H-1 39269020 dương tính] "Thanh nhựa dùng cho quạt điện" vẫn hỏi đúng 1 câu DONG_BIEU laBoPhan sạch tiếng Việt kèm nguon tax.39269020',
+    rQuat._s === 200
+      && qsQuat.length === 1
+      && qsQuat[0].key === 'laBoPhan'
+      && qsQuat[0].nguon === 'tax.39269020'
+      && /bộ phận|hàng hoàn chỉnh/i.test(qsQuat[0].questionVi)
+      && !qsQuat[0].questionVi.includes('laBoPhan'),
+    qsQuat
+  );
+
+  // Mô tả rỗng trên 39269099: không lọc bỏ bằng khongTatDinh; mọi câu DONG_BIEU dùng tiếng Việt sạch (bỏ ví dụ lạc nhóm, không lộ camelCase) và nguon đúng tax.39269020.
+  const r3926Rong = await call({ hs: '39269099', productText: '' });
+  const qs3926Rong = (r3926Rong._j?.questions || []).filter((q) => q.loai === 'DONG_BIEU');
+  const qBp3926 = qs3926Rong.find((q) => q.key === 'laBoPhan');
+  assert(
+    '[#2700 H-1 39269099 rỗng] productText rỗng giữ hành vi hỏi câu bình thường, mọi câu DONG_BIEU sạch tiếng Việt và nguon đúng tax.39269020',
     r3926Rong._s === 200
-      && !(r3926Rong._j?.questions || []).some((q) => q.loai === 'DONG_BIEU' && ['tenLoai', 'dungCho'].includes(q.key))
+      && qs3926Rong.length > 0
       && Boolean(qBp3926)
-      && qBp3926.nguon === 'tax.39269020'
-      && /bộ phận|hàng hoàn chỉnh/i.test(qBp3926.questionVi)
-      && !qBp3926.questionVi.includes('laBoPhan')
-      && !/Cần xác định đặc điểm|khóa cửa|đèn pha|rơ le/i.test(qBp3926.questionVi),
-    r3926Rong._j?.questions
+      && qs3926Rong.every((q) => q.nguon === 'tax.39269020'
+        && !q.questionVi.includes(q.key)
+        && !/Cần xác định đặc điểm|khóa cửa|đèn pha|rơ le|ghi rõ loại máy/i.test(q.questionVi)),
+    qs3926Rong
   );
 
   // Fixture cô lập trong TEST_DATA_DIR trên phân nhóm 100590:
@@ -2163,8 +2177,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
   const rRedos4 = gotNgoacViDuChung(`Hàng (${'ab '.repeat(40000)})?`);
   const msRedos = Date.now() - t0Redos;
   assert(
-    `[#2700 H-1 Vòng 2 gotNgoacViDuChung ReDoS] 4 chuỗi 40.000 token chạy tuyến tính dưới 500 ms (${msRedos} ms)`,
-    msRedos < 500
+    `[#2700 H-1 Vòng 2 gotNgoacViDuChung ReDoS] 4 chuỗi 40.000 token chạy tuyến tính dưới 50 ms (${msRedos} ms)`,
+    msRedos < 50
       && rRedos1.endsWith(')a')
       && rRedos2.endsWith(')a')
       && rRedos3 === '(a)a'
