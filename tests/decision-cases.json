@@ -1059,6 +1059,24 @@
       "expectHs": "85371020"
     },
     {
+      "id": "8537-1020-lv-dist-primarily-adp",
+      "heading": "8537",
+      "text": "Bảng phân phối điện chủ yếu dùng cho máy xử lý dữ liệu tự động điện áp 220V",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1020-lv-panel-do-telecom",
+      "heading": "8537",
+      "text": "Panel đỡ phân phối điện cho thiết bị viễn thông điện áp 48VDC",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1020-lv-tam-do-phang-server",
+      "heading": "8537",
+      "text": "Tấm đỡ phẳng phân phối điện cho máy chủ điện áp 220VAC",
+      "expectHs": "85371020"
+    },
+    {
       "id": "8537-1020-lv-server-pdu",
       "heading": "8537",
       "text": "Thanh nguồn PDU tủ rack máy chủ điện áp 220VAC",
@@ -1080,6 +1098,24 @@
       "id": "8537-1040-lv-motor-24vdc-300a",
       "heading": "8537",
       "text": "Bộ điều khiển động cơ đầu ra 24VDC dòng 300A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-60vdc-300a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ 60VDC 300A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-96vdc-500a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ 96VDC 500A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-72vdc-500a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ đầu ra 72VDC 500A",
       "expectHs": "85371040"
     },
     {
@@ -4778,25 +4814,25 @@
       ]
     },
     {
-      "id": "8537-ask-boundary-8538-empty-cabinet",
+      "id": "8537-ask-hv-ctrl-110kv-no-verb",
       "heading": "8537",
-      "text": "Vỏ tủ điện rỗng 380V",
+      "text": "Bảng điều khiển trạm biến áp 110 kV",
       "expectAsk": [
-        "lvPanelClass"
+        "incorporates66kvSwitchgear"
       ]
     },
     {
-      "id": "8537-ask-boundary-8536-single-mccb",
+      "id": "8537-ask-lv-ctrl-no-role",
       "heading": "8537",
-      "text": "Aptomat MCCB 3 pha 400V 100A",
+      "text": "Bảng điều khiển 220V không dùng cho máy điều hòa không khí",
       "expectAsk": [
-        "lvPanelClass"
+        "controlBoardRole"
       ]
     },
     {
-      "id": "8537-ask-boundary-8504-smps",
+      "id": "8537-ask-lv-plc-bare-24vdc",
       "heading": "8537",
-      "text": "Bộ nguồn chuyển mạch SMPS 24VDC 10A",
+      "text": "Bộ điều khiển lập trình PLC 24VDC",
       "expectAsk": [
         "lvPanelClass"
       ]

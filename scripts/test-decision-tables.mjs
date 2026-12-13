@@ -905,15 +905,33 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
     check(`#2958 8537 mốc biên trần "${q}" → INSUFFICIENT hỏi panelVoltage`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'panelVoltage'), `${r.status} ${r.hs || ''}`);
   }
 
-  // Chống đảo cực phủ định trên toàn bộ tiền tố phủ định phổ biến
+  // Chống đảo cực phủ định trên toàn bộ tiền tố phủ định phổ biến + hồi quy đối kháng Vòng 2 (B2a/B2b/B3/B4)
   for (const [q, exp, tag] of [
     ['Tủ điện công nghiệp 380V không dùng cho sóng vô tuyến và quạt điện', '85371099', 'không dùng cho sóng vô tuyến/quạt'],
+    ['Tủ điện công nghiệp 380V không dùng trong quạt điện', '85371099', 'B2b không dùng trong quạt điện'],
+    ['Tủ điện công nghiệp 380V không sử dụng trong quạt điện', '85371099', 'B2b không sử dụng trong quạt điện'],
+    ['Tủ điện công nghiệp 380V không dùng trong thiết bị sóng vô tuyến', '85371099', 'B2b không dùng trong thiết bị sóng vô tuyến'],
+    ['Tủ điện công nghiệp 380V không sử dụng trong thiết bị sóng vô tuyến', '85371099', 'B2b không sử dụng trong thiết bị sóng vô tuyến'],
+    ['Tủ phân phối điện công nghiệp 380V không sử dụng trong các thiết bị sóng vô tuyến', '85371099', 'B2b không sử dụng trong các thiết bị sóng vô tuyến'],
+    ['Tủ điện công nghiệp 380V không phù hợp sử dụng cho hệ thống điều khiển phân tán', '85371099', 'phủ định DCS trên tủ công nghiệp'],
     ['Tủ điện công nghiệp 380V không dùng cho thiết bị bán dẫn', '85371099', 'không dùng cho thiết bị bán dẫn'],
-    ['Bảng điều khiển công nghiệp 380V không dùng cho hệ thống điều khiển phân tán và không có bộ xử lý lập trình', '85371019', 'không DCS & không bộ xử lý lập trình'],
+    ['Tủ điện công nghiệp 380V không phải PLC bán dẫn', '85371099', 'B4 tủ công nghiệp phủ định PLC bán dẫn'],
+    ['Tủ điều khiển PLC 380V cho hệ thống điều hòa không khí', '85371012', 'B2a tủ PLC cho hệ thống điều hòa giữ 85371012'],
     ['Tủ điều khiển PLC 24VDC không dùng cho thiết bị bán dẫn', '85371012', 'PLC công nghiệp phủ định bán dẫn'],
-    ['Tủ điều khiển rơ le bán dẫn không có bộ xử lý lập trình 380V', '85371019', 'rơ le bán dẫn không cướp 85371030'],
-    ['Bảng chuyển mạch cao áp 110 kV không gắn thiết bị ngắt nối bảo vệ mạch', '85372019', '110kV không gắn thiết bị ngắt'],
+    ['Tủ điều khiển PLC 24VDC không dùng cho kẹp giữ khuôn bán dẫn', '85371012', 'B4 PLC phủ định kẹp giữ khuôn bán dẫn'],
+    ['Bảng điều khiển công nghiệp 380V không dùng cho hệ thống điều khiển phân tán và không có bộ xử lý lập trình', '85371019', 'không DCS & không bộ xử lý lập trình'],
+    ['Tủ điều khiển thiết bị bán dẫn không có bộ xử lý lập trình 380V', '85371019', 'bán dẫn ngoài kẹp khuôn không cướp 85371030'],
+    ['Bảng chuyển mạch cao áp 110 kV không gắn thiết bị ngắt nối bảo vệ mạch', '85372019', 'B3 110kV không gắn thiết bị ngắt'],
+    ['Bảng chuyển mạch cao áp 110 kV không gắn máy cắt', '85372019', 'B3 110kV không gắn máy cắt'],
+    ['Bảng chuyển mạch cao áp 110 kV không gắn máy cắt 110 kV', '85372019', 'B3 110kV không gắn máy cắt 110 kV'],
+    ['Bảng chuyển mạch cao áp 110 kV không tích hợp máy cắt 110 kV', '85372019', 'B3 110kV không tích hợp máy cắt 110 kV'],
+    ['Bảng chuyển mạch cao áp 110 kV không lắp máy cắt 66 kV', '85372019', 'B3 110kV không lắp máy cắt 66 kV'],
+    ['Bảng chuyển mạch cao áp 110 kV không có máy cắt 66 kV', '85372019', 'B3 110kV không có máy cắt 66 kV'],
+    ['Bảng điều khiển cao áp 110 kV không có bảo vệ 66 kV', '85372029', 'B3 110kV không có bảo vệ 66 kV'],
+    ['Bảng chuyển mạch cao áp trừ loại từ 66kV trở lên', '85372019', 'B3 trừ loại từ 66kV trở lên'],
+    ['Bảng điều khiển cao áp 110 kV không có thiết bị ngắt nối bảo vệ mạch điện từ 66 kV trở lên', '85372029', 'B3 không có thiết bị ngắt nối bảo vệ >= 66kV'],
     ['Bảng chuyển mạch trung thế 22 kV không gắn thiết bị 66 kV', '85372019', '22kV phủ định 66kV'],
+    ['Bảng chuyển mạch 22kV điện áp chịu đựng xung 110kV', '85372019', 'B3 BIL xung 110kV không chốt 85372011'],
     ['Bảng điều khiển cơ điện phi lập trình 220V', '85371019', 'phi lập trình'],
     ['Electromechanical control panel 220V without processor', '85371019', 'without processor'],
     ['Bộ điều khiển động cơ điện áp đầu ra 24VDC dòng dưới 300A', '85371099', 'dòng dưới 300A ngoài 85371040'],
@@ -921,6 +939,54 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
   ]) {
     const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8537 chống đảo cực phủ định (${tag}) → ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Hồi quy B2a + B3 + B4 không chốt sai khi phủ định / thiếu động từ gắn
+  for (const q of [
+    'Bảng điều khiển 220V không dùng cho máy điều hòa không khí',
+    'Bảng điều khiển 220V không dùng cho máy giặt',
+    'Bảng điều khiển 220V không dùng cho tủ lạnh',
+    'Bảng điều khiển 220V không dùng cho máy hút bụi',
+    'Bảng điều khiển 220V không dùng cho nồi cơm điện',
+    'Bảng điều khiển 220V không dùng cho điều hòa không khí',
+    'Bảng điều khiển 220V không thích hợp sử dụng cho hệ thống điều khiển phân tán',
+    'Bảng điều khiển 220V không tích hợp bộ xử lý lập trình',
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 R2 B2a phủ định "${q}" giữ INSUFFICIENT hỏi controlBoardRole`, r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'controlBoardRole'), `${r.status} ${r.hs || ''} role=${r.factsUsed?.controlBoardRole}`);
+  }
+  const b4BareCab = dt.resolveHeading('8537', { text: 'Tủ điện 380V không phải PLC bán dẫn', parsed: parseCommodityQuery('Tủ điện 380V không phải PLC bán dẫn') });
+  check('#2958 8537 R2 B4 "Tủ điện 380V không phải PLC bán dẫn" không chốt 85371030', b4BareCab.status !== 'RESOLVED' && b4BareCab.factsUsed?.lvPanelClass !== 'plcSemiconductorFab', `${b4BareCab.status} ${b4BareCab.hs || ''}`);
+  const b3Ctrl110 = dt.resolveHeading('8537', { text: 'Bảng điều khiển trạm biến áp 110 kV', parsed: parseCommodityQuery('Bảng điều khiển trạm biến áp 110 kV') });
+  check(
+    '#2958 8537 R2 B3 "Bảng điều khiển trạm biến áp 110 kV" thiếu động từ gắn → INSUFFICIENT hỏi incorporates66kvSwitchgear (8537.20.2x)',
+    b3Ctrl110.status === 'INSUFFICIENT'
+      && b3Ctrl110.missingFacts.some((m) => m.attribute === 'incorporates66kvSwitchgear')
+      && b3Ctrl110.narrowed.every((h) => h.startsWith('8537202')),
+    `${b3Ctrl110.status} ${b3Ctrl110.hs || ''} narrowed=${b3Ctrl110.narrowed.join(',')}`
+  );
+
+  // Hồi quy B2a dương tính + MEDIUM-1 (85371020) + MEDIUM-2 (85371040 biên 300A/500A)
+  for (const [q, exp, tag] of [
+    ['Bảng điều khiển bếp từ 220V', '85371013', 'B2a bếp từ'],
+    ['Bảng điều khiển bình nóng lạnh 220V', '85371013', 'B2a bình nóng lạnh'],
+    ['Bảng điều khiển nồi cơm điện 220V', '85371013', 'B2a nồi cơm điện'],
+    ['Bảng điều khiển lò vi sóng 220V', '85371013', 'B2a lò vi sóng'],
+    ['Bảng điều khiển lò nướng điện 220V', '85371013', 'B2a lò nướng điện'],
+    ['Bảng điều khiển máy xay sinh tố 220V', '85371013', 'B2a máy xay sinh tố'],
+    ['Bảng phân phối điện chủ yếu dùng cho máy xử lý dữ liệu tự động điện áp 220V', '85371020', 'M1 chủ yếu dùng ADP'],
+    ['Panel đỡ phân phối điện cho thiết bị viễn thông điện áp 48VDC', '85371020', 'M1 panel đỡ viễn thông'],
+    ['Tấm đỡ phẳng phân phối điện cho máy chủ điện áp 220VAC', '85371020', 'M1 tấm đỡ phẳng máy chủ'],
+    ['Bộ điều khiển động cơ 60VDC 300A', '85371040', 'M2 60VDC 300A'],
+    ['Bộ điều khiển động cơ 96VDC 500A', '85371040', 'M2 96VDC 500A'],
+    ['Bộ điều khiển động cơ đầu ra 72VDC 500A', '85371040', 'M2 đầu ra 72VDC 500A'],
+    ['Tủ điện công nghiệp 380V có gắn aptomat', '85371099', 'B1 không va tủ điện có gắn aptomat'],
+    ['Tủ điện công nghiệp 380V có lắp aptomat, khởi động từ và rơ-le bảo vệ', '85371099', 'B1 không va tủ có lắp aptomat/khởi động từ/rơ-le'],
+    ['Bảng chuyển mạch trung thế 22kV có gắn cầu dao cách ly', '85372019', 'B1 không va bảng chuyển mạch có gắn cầu dao'],
+    ['Tủ điện điều khiển biến tần 380V', '85371099', 'B1 không va tủ điện điều khiển biến tần'],
+  ]) {
+    const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8537 R2 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
   }
 
   // Ca 2/4/5/7 #2958: 4 model catalogue trần bắt buộc INSUFFICIENT, không đoán mò
@@ -935,26 +1001,48 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
     );
   }
 
-  // Ranh giới sạch 8538 (vỏ rỗng/bộ phận), 8536 (khí cụ đơn lẻ), 8504 (nguồn/biến tần), 8543/8517/9032: 0 chốt sai sang 8537
+  // Ranh giới sạch BLOCKING-1 (30 ca: 8538 vỏ rỗng/bộ phận, 8536 khí cụ đơn lẻ, 8504 nguồn/biến tần, 9032/8543/8517): kích hoạt partOrBoundary, 0 chốt sai sang 8537
   for (const [q, tag] of [
     ['Vỏ tủ điện rỗng 380V', '8538 vỏ tủ rỗng đơn'],
     ['Vỏ tủ điều khiển PLC 24VDC chưa lắp thiết bị', '8538 vỏ tủ PLC rỗng'],
+    ['Vỏ tủ điện công nghiệp rỗng chưa lắp thiết bị 380V', '8538 vỏ tủ công nghiệp rỗng'],
+    ['Vỏ bảng chuyển mạch trung thế 22kV', '8538 vỏ bảng chuyển mạch'],
+    ['Khung tủ điện phân phối hạ thế 380V', '8538 khung tủ điện'],
+    ['Tấm mặt tủ điều khiển PLC 24VDC', '8538 tấm mặt tủ'],
+    ['Nắp tủ phân phối điện công nghiệp 380V', '8538 nắp tủ'],
+    ['Cánh cửa tủ điện công nghiệp 380V', '8538 cánh cửa tủ'],
+    ['Thanh cái đồng bảng phân phối cho máy chủ 220V', '8538 thanh cái đồng'],
+    ['Bo mạch rời dùng cho tủ điều khiển PLC 24VDC', '8538 bo mạch rời'],
     ['Thanh cái đồng là bộ phận của bảng phân phối cho máy chủ 220V', '8538 bộ phận bảng phân phối'],
     ['Giá đỡ của mạch in đã được dập định hình của bảng mạch điều khiển máy giặt điện áp 220V', '8538 3831/TB-TCHQ'],
     ['Mô-đun bàn phím cảm ứng điện dung không kèm màn hình hiển thị dùng cho tủ điều khiển điện áp 24V', '8538 4814/TB-TCHQ'],
     ['Vỏ tủ phân phối trung thế 22kV rỗng chưa lắp thiết bị', '8538 vỏ tủ trung thế rỗng'],
-    ['Aptomat MCCB 3 pha 400V 100A', '8536 khí cụ đơn lẻ'],
-    ['Aptomat MCCB 3 pha 400V dùng cho tủ phân phối điện công nghiệp', '8536 khí cụ lắp cho tủ'],
+    ['Aptomat MCCB 3 pha 400V 100A', '8536 aptomat MCCB đơn'],
+    ['Aptomat MCCB 380V lắp tủ phân phối điện công nghiệp', '8536 aptomat lắp tủ'],
+    ['Aptomat MCB 220V 32A cho tủ phân phối điện', '8536 aptomat MCB cho tủ'],
+    ['Aptomat MCCB 3 pha 400V dùng cho tủ phân phối điện công nghiệp', '8536 khí cụ dùng cho tủ'],
+    ['Khởi động từ contactor 380V lắp tủ điều khiển động cơ', '8536 khởi động từ'],
+    ['Công tắc tơ 380V cho tủ điện công nghiệp', '8536 công tắc tơ'],
+    ['Rơ le 24VDC của tủ điều khiển PLC', '8536 rơ le của tủ PLC'],
+    ['Cầu dao cách ly 22kV lắp tủ phân phối trung thế', '8536 cầu dao cách ly'],
+    ['Bộ nguồn SMPS 24VDC tủ điều khiển PLC', '8504 bộ nguồn SMPS'],
+    ['Nguồn tổ ong 24VDC cho bảng điều khiển HMI', '8504 nguồn tổ ong'],
     ['Bộ nguồn chuyển mạch SMPS 24VDC 10A', '8504 SMPS đơn'],
     ['Bộ nguồn chuyển mạch SMPS 24VDC dùng cho tủ điều khiển PLC', '8504 SMPS cho tủ PLC'],
     ['Biến tần VFD 380V 5.5kW', '8504 biến tần VFD'],
     ['Servo amplifier MR-J4W3-444B biến tần AC-DC-AC 200VAC', '8504 servo biến tần AC-DC-AC'],
+    ['Bộ điều tốc tự động vòng kín 220VAC dùng cảm biến', '9032 bộ điều tốc tự động'],
+    ['Bộ điều chỉnh điện áp tự động 220VAC', '9032 bộ điều chỉnh điện áp tự động'],
+    ['Bộ điều khiển nhiệt độ tự động có cảm biến 220VAC', '9032 bộ điều khiển nhiệt độ tự động'],
     ['Thiết bị điều khiển từ xa hồng ngoại không dây cho máy điều hòa 220V', '8543 loại trừ Chú giải 10'],
     ['Tổng đài điện thoại văn phòng 220VAC', '8517 loại trừ tổng đài'],
-    ['Bộ điều khiển tự động vòng kín dùng cảm biến nhiệt độ 220VAC', '9032 loại trừ điều khiển tự động'],
   ]) {
     const r = dt.resolveHeading('8537', { text: q, parsed: parseCommodityQuery(q) });
-    check(`#2958 8537 ranh giới sạch (${tag}) không chốt sai vào 8537`, r.status !== 'RESOLVED', `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+    check(
+      `#2958 8537 R2 B1 ranh giới sạch (${tag}) kích hoạt partOrBoundary và không chốt vào 8537`,
+      r.status !== 'RESOLVED' && r.factsUsed?.assemblyScope === 'partOrBoundary' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.assemblyScope} narrowed=${r.narrowed.length}`
+    );
   }
 }
 
