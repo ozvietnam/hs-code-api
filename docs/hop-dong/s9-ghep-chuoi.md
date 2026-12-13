@@ -2,7 +2,7 @@
 
 > **Quyết định kiến trúc:** [ADR-0021](../decisions/0021-ghep-chuoi-hoi-thoai.md). **Mô-đun:** `lib/tri-thuc/ghep-chuoi.js` (0 lượt LLM, không ghi). **Ca mẫu:** [`mau/s9-ghep-chuoi.json`](mau/s9-ghep-chuoi.json). **Cổng kiểm:** `scripts/kiem-hop-dong-s9-ghep-chuoi.mjs`. **Thước đo:** `scripts/do-hoi-thoai.mjs --dieu-phoi=ghep-chuoi`.
 >
-> **Trạng thái:** mô-đun đã có và đã đo, chưa nối đường khách nào. Cờ dự kiến khi nối: `hs_ghep_chuoi` (viết thường cho tới khi PR nối khai cờ trong `data/luat/bang-co.json`).
+> **Trạng thái:** mô-đun đã có và đã đo; đã nối vào `/api/classify` qua `lib/tri-thuc/noi-ghep-chuoi.js` sau cờ `HS_GHEP_CHUOI` (mặc định tắt, khai ở `data/luat/bang-co.json`).
 
 ## 1. Vì sao cần
 
@@ -103,9 +103,17 @@ Không viết lại; chỉ gọi:
 
 ## 8. Nối vào đường khách
 
-- Mũi này không nối đường nào. Khi nối: một đầu nối duy nhất sau cờ mặc định tắt `hs_ghep_chuoi`; tắt cờ thì đầu ra trùng từng byte với bản chính; chạy bóng trước (Luật `L1`, `L5`). Theo ADR-0020, PR bật sẵn cờ này là PR làn 2.
-- Điều kiện trước khi nối: `chotSai = 0` dưới `DOI_KHANG` trên trọn bộ, và có số đo với người trả lời `MO_HINH`.
-- Nối vào Cổng nằm ở kho `ozplugin`.
+Một đầu nối duy nhất: `lib/tri-thuc/noi-ghep-chuoi.js`, gọi từ `api/classify.js` **trước** động cơ, sau cờ `HS_GHEP_CHUOI` (chỉ `on` mới bật). Cờ tắt hoặc lượt ngoài kênh: hàm trả `null`, đầu ra của `/api/classify` trùng với bản trước khi có đầu nối.
+
+- **Phạm vi:** chỉ lượt của khoá dịch vụ `cong-oz` mà thân yêu cầu không mang dữ kiện có cấu trúc của ERP (`facts`, `duKien`, `supplierHs`, `nameZh`, `tenHangEn`, `tenHangZh`, `specs`, `tier`, `auto`, `boQuaCache`, `dinhDanh`), không debug, không bench. Đó là kênh chữ tự do của chatbot Lễ tân.
+- **Không trạng thái:** Cổng nối câu trả lời của khách vào tên hàng dưới dạng `<tên hàng> | Bổ sung: <chữ khách>`. Đầu nối tách mô tả gốc và từng lần bổ sung, mở sổ ca từ mô tả gốc rồi chạy lại từng lượt. Chữ bổ sung luôn được thêm vào mô tả.
+- **Đọc câu trả lời (`docTraLoi`):** với câu đã hỏi ở lượt trước, theo thứ tự: đúng một nhãn lựa chọn xuất hiện nguyên trong chữ khách; câu Có / Không và chữ khách mở đầu bằng có hoặc không; lựa chọn dạng khoảng số và chữ khách có đúng một số kèm đơn vị `mm`, `cm`, `m`. Đọc được thì thành dữ kiện với bằng chứng `LOI_KHACH` trích từ chính chữ khách; không đọc được thì ghi "không rõ" để câu đó không bị hỏi lại.
+- **Một câu mỗi lượt** (`SO_CAU_MOI_LUOT`), để câu trả lời "có" không thể bị gán nhầm câu. Trần số lượt theo S7.
+- **Hỏi trước:** lối ra là `DUNG_HOI` thì trả ngay `status: NEED_FACTS`, `nextAction.type: ASK_USER` kèm câu hỏi, `results` rỗng, không gọi động cơ. `questionVi` là `noiDung` của câu nối thêm nhãn các lựa chọn của chính câu đó; không dựng chữ câu hỏi mới (Luật `L2`, tệp khai ở `noiDungCauHoi.chuyenTiep` của `data/luat/dau-noi.json`).
+- **Hết câu để hỏi:** động cơ chạy như cũ, nhận tên hàng ghi từng cặp "Hỏi: … Trả lời: …" thay cho chuỗi bổ sung không ngữ cảnh, và phản hồi mang thêm khối `ghepChuoi` (mô tả ở `docs/hop-dong/ket-qua-phan-loai.md` mục 5.1).
+- **Lỗi trong đầu nối:** không ném ra ngoài; động cơ chạy như cũ và lỗi được ghi ở `ghepChuoi.loi`.
+- Theo ADR-0020, bật sẵn cờ này trong mã là PR làn 2. Bật bằng biến môi trường trên máy thật là việc của Quản trị máy chủ theo lệnh của CEO (ADR-0021 mục "Bật trên máy thật").
+- Chưa chạy bóng và chưa đo bằng người trả lời `MO_HINH` trước khi bật; hai việc đó vẫn phải làm (phiếu `mui-s9`).
 
 ## 9. Giới hạn đã biết và việc tiếp theo
 

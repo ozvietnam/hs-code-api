@@ -1,6 +1,6 @@
 # Mũi giao việc S9 — Đo bộ ghép chuỗi (`lib/tri-thuc/ghep-chuoi.js`) bằng người trả lời mô hình và làm ba phần còn thiếu
 
-> **Trạng thái hiện tại:** Đã có khế ước, `10` kịch bản mẫu, `10` ca phản chứng, cổng kiểm ba chặng, mô-đun `lib/tri-thuc/ghep-chuoi.js`, `scripts/test-ghep-chuoi.mjs`, và hai tuỳ chọn mới của thước đo (`--dieu-phoi=ghep-chuoi`, `--nguoi=DOI_KHANG`). Số đo bản đầu ghi ở `ADR-0021`. Phiếu này giao dev phần còn thiếu. Chưa nối vào đường khách nào.
+> **Trạng thái hiện tại:** Đã có khế ước, `10` kịch bản mẫu, `10` ca phản chứng, cổng kiểm ba chặng, mô-đun `lib/tri-thuc/ghep-chuoi.js`, `scripts/test-ghep-chuoi.mjs`, và hai tuỳ chọn mới của thước đo (`--dieu-phoi=ghep-chuoi`, `--nguoi=DOI_KHANG`). Số đo bản đầu ghi ở `ADR-0021`. Phiếu này giao dev phần còn thiếu. Đã nối vào `/api/classify` sau cờ `HS_GHEP_CHUOI` (mặc định tắt) qua `lib/tri-thuc/noi-ghep-chuoi.js`.
 
 ---
 
@@ -28,7 +28,7 @@
      - `lib/tri-thuc/ghep-chuoi.js`, `docs/hop-dong/mau/s9-ghep-chuoi.json`, `scripts/kiem-hop-dong-s9-ghep-chuoi.mjs`, `scripts/test-ghep-chuoi.mjs`: **chỉ sửa cùng lúc với khế ước**, và hỏi trước trên thẻ khi đổi một luật `G1` đến `G7`
      - `scripts/danh-sach-test.txt` nếu thêm tệp test
      - Phần câu hỏi mở cần sửa `lib/tri-thuc/hoi-thoai.js` cùng khế ước S7, tệp mẫu và cổng S7: làm thành PR riêng
-   - **CẤM đụng:** `lib/tri-thuc/bo-di-bac/*`, `lib/tri-thuc/cua-cau-hoi.js` (thuộc thẻ #3010), `lib/hop-dong-cau-hoi.js`, mọi đường khách (`api/`, `lib/engine-loop.js`). Không dùng ký tự phần trăm trong mã, tài liệu và báo cáo đo.
+   - **CẤM đụng:** `lib/tri-thuc/bo-di-bac/*`, `lib/tri-thuc/cua-cau-hoi.js` (thuộc thẻ #3010), `lib/hop-dong-cau-hoi.js`, `lib/engine-loop.js` và các tệp `api/` ngoài phần đầu nối đã có. Không dùng ký tự phần trăm trong mã, tài liệu và báo cáo đo.
 
 3. **ĐÃ BIẾT:**
    - Khế ước: [`docs/hop-dong/s9-ghep-chuoi.md`](../hop-dong/s9-ghep-chuoi.md). Số đo bản đầu và cách đọc: `ADR-0021`.
@@ -38,8 +38,8 @@
    - Ba mô hình cho vai `MO_HINH` (CEO 13/12/2026): MiniMax, Gemini Flash bản miễn phí, và mô hình bé nhất chạy được trên card RTX 5060 Ti 16 GB.
 
 4. **ĐẦU NỐI RÚT-CẮM:**
-   - Mũi này **không nối đường khách**. Mô-đun chỉ được gọi từ thước đo, cổng và test.
-   - Khi nối (mũi sau): một đầu nối duy nhất sau cờ mặc định tắt `hs_ghep_chuoi`; tắt cờ thì đầu ra trùng từng byte với bản chính; chạy bóng theo Luật `L5`. PR bật sẵn cờ là PR làn 2 theo `ADR-0020`.
+   - Đầu nối đã có: `lib/tri-thuc/noi-ghep-chuoi.js`, sau cờ `HS_GHEP_CHUOI` mặc định tắt; tắt cờ thì đầu ra của `/api/classify` trùng với bản trước. Mũi này không thêm đầu nối thứ hai.
+   - Việc còn thiếu của đầu nối: chạy bóng theo Luật `L5` (ghi số lượt hỏi, số câu đọc được câu trả lời, số câu thành "không rõ"), và để Cổng gửi câu trả lời kèm khoá câu hỏi thay cho chữ tự do (việc ở kho `ozplugin`).
 
 5. **HỢP ĐỒNG "XONG KHI NÀO":**
    - `node scripts/kiem-hop-dong-s9-ghep-chuoi.mjs` và `node scripts/test-ghep-chuoi.mjs` xanh, `EXIT=0`, đếm bằng `node scripts/dem-ca-test.mjs`.

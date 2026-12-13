@@ -93,6 +93,20 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `onDinh`, `onDinhCanCu` | Mọi phản hồi có `results[]` | `true` chỉ vì lấy từ đệm/kho, **không** có nghĩa là mã đúng hay đã chốt |
 | `attrs`, `usage`, `ms`, `phases` | Mọi lượt 200 | `usage` không bao giờ tới khách (Cổng bỏ) |
 
+### 5.1. Khối `ghepChuoi` (chỉ có khi cờ `HS_GHEP_CHUOI` bật và lượt gọi thuộc kênh chữ tự do của Cổng)
+
+Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép chuỗi (khế ước S9) còn câu dữ kiện đáng hỏi, lớp vỏ trả ngay `status: NEED_FACTS`, `nextAction.type: ASK_USER` với **một** câu trong `nextAction.questions[]` (các trường như mục 3.1; `factKeyNguon` là `ghep-chuoi`), `results` rỗng, không gọi động cơ. Khi không còn câu để hỏi, động cơ chạy như cũ và phản hồi mang thêm khối:
+
+| Trường | Nghĩa |
+|---|---|
+| `ghepChuoi.chang`, `loiRa`, `lyDo` | bộ ghép chuỗi dừng ở chặng nào, lối ra của luật dừng S7 |
+| `ghepChuoi.nhomDaXet[]`, `nhomConLai[]` | các nhóm 4 số đã vào cửa sổ và các nhóm còn sống |
+| `ghepChuoi.nhomDaLoai[]` | `{ ma, duKien[], trich }`: nhóm bị loại, khoá dữ kiện đã loại nó và lời trích căn cứ |
+| `ghepChuoi.dapAnDieuKien[]`, `goiYTiepTheo` | bảng rẽ nhánh và gợi ý hỏi chuyên gia OZ khi lối ra là trả lời có điều kiện |
+| `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
+
+Khối này **chỉ để giải thích và đo**. Nó không phải mã đã chốt và không đổi quy tắc "mã chắc" ở mục 1: bên nhận vẫn chỉ coi là chốt khi `status` là `RESOLVED_BY_TABLE`.
+
 ## 6. Bên tiêu thụ hiện đọc thế nào (06/12/2026)
 
 | Bên | Đọc | Khớp hợp đồng? |
