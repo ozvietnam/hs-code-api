@@ -205,5 +205,52 @@ const runA = async () => {
   delete process.env.MINIMAX_API_KEY;
 }
 
+// ═══ E. #2957 mục 2 — kiểm mâu thuẫn cứng giữa lý do AI gán cho mã thay thế và nhánh cây biểu thuế ═══════════════════════
+{
+  const fFlange = K.kiemLyDoLoai({ hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren' });
+  check(
+    'E1: 73072110 (thép không gỉ › Mặt bích) gán "gang sắt dẻo có ren" → saiNhanhCay + AI_CHUA_KIEM + nêu nhánh 73072/730721',
+    fFlange?.saiNhanhCay === true
+      && fFlange?.nguonLoai === 'AI_CHUA_KIEM'
+      && /73072/.test(fFlange?.tenNguyenVan || '')
+      && /thép không gỉ/i.test(fFlange?.tenNguyenVan || '')
+      && /730721/.test(fFlange?.tenNguyenVan || '')
+      && /Mặt bích/i.test(fFlange?.tenNguyenVan || ''),
+    fFlange,
+  );
+  const fDucHopLe = K.kiemLyDoLoai({ hs: '73071900', reason: 'Ứng viên cùng nhóm nếu hàng là phụ kiện đúc bằng gang dẻo' });
+  check('E2: 73071900 (phụ kiện dạng đúc, loại khác) + "phụ kiện đúc bằng gang dẻo" → null (hợp lệ)', fDucHopLe === null, fDucHopLe);
+
+  const fGangKhongDeo = K.kiemLyDoLoai({ hs: '73071190', reason: 'Ứng viên cùng nhóm nếu hàng là phụ kiện đúc bằng gang dẻo' });
+  check('E3: 73071190 (gang đúc không dẻo) gán "gang dẻo" → saiNhanhCay', fGangKhongDeo?.saiNhanhCay === true && fGangKhongDeo?.nguonLoai === 'AI_CHUA_KIEM', fGangKhongDeo);
+
+  const fHanGiapMoi = K.kiemLyDoLoai({ hs: '73072310', reason: 'Ứng viên cùng nhóm nếu hàng có ren trong' });
+  check('E4: 73072310 (hàn giáp mối) gán "có ren trong" → saiNhanhCay', fHanGiapMoi?.saiNhanhCay === true && fHanGiapMoi?.nguonLoai === 'AI_CHUA_KIEM', fHanGiapMoi);
+
+  const fRen = K.kiemLyDoLoai({ hs: '73071900', reason: 'Ứng viên cùng nhóm nếu hàng là phụ kiện thép rèn' });
+  const fKhuyuBich = K.kiemLyDoLoai({ hs: '73072210', reason: 'Ứng viên cùng nhóm nếu hàng là mặt bích' });
+  const fDongThep = K.kiemLyDoLoai({ hs: '74121000', reason: 'Ứng viên cùng nhóm nếu hàng bằng thép' });
+  const fNhomNhua = K.kiemLyDoLoai({ hs: '76090000', reason: 'Ứng viên cùng nhóm nếu hàng bằng nhựa' });
+  check(
+    'E5: các cặp vật liệu/dạng hàng bổ sung (đúc vs rèn, khuỷu vs bích, đồng vs thép, nhôm vs nhựa) → saiNhanhCay',
+    fRen?.saiNhanhCay === true && fKhuyuBich?.saiNhanhCay === true && fDongThep?.saiNhanhCay === true && fNhomNhua?.saiNhanhCay === true,
+    { fRen, fKhuyuBich, fDongThep, fNhomNhua },
+  );
+
+  const fAnToan1 = K.kiemLyDoLoai({ hs: '73072110', reason: 'loại vì dòng này là mặt bích bằng thép không gỉ còn hàng là chạc gang dẻo' });
+  const fAnToan2 = K.kiemLyDoLoai({ hs: '73072110', reason: 'nếu hàng không phải gang' });
+  const fAnToan3 = K.kiemLyDoLoai({ hs: '73072110', reason: 'Dòng này là mặt bích bằng thép không gỉ' });
+  const fAnToan4 = K.kiemLyDoLoai({ hs: '73072110', reason: 'Hàng thuộc loại gang dẻo, không phải mặt bích thép không gỉ' });
+  check(
+    'E6: ca ngược an toàn (vế đối lập "còn", phủ định "không phải", mô tả đúng nhánh, mô tả về hàng) → null (0 bắt nhầm)',
+    fAnToan1 === null && fAnToan2 === null && fAnToan3 === null && fAnToan4 === null,
+    { fAnToan1, fAnToan2, fAnToan3, fAnToan4 },
+  );
+
+  const taggedReason = `Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren [AI_CHUA_KIEM — ${fFlange?.ghiChu || ''} Tên nguyên văn: ${fFlange?.tenNguyenVan || ''}]`;
+  const fLapLai = K.kiemLyDoLoai({ hs: '73072110', reason: taggedReason });
+  check('E7: gọi lại kiemLyDoLoai sau khi engine-loop đã gắn nhãn [AI_CHUA_KIEM] vẫn giữ saiNhanhCay', fLapLai?.saiNhanhCay === true, fLapLai);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
