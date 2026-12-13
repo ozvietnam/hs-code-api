@@ -1,6 +1,6 @@
 {
   "_comment": "Mô tả hàng chịu quản lý trích từ văn bản KHÔNG có bảng mã HS (hoặc bảng mã chưa được trích) — lib/policy-name-match.js khớp theo cụm từ vào tên dòng biểu thuế / tên hàng / công dụng, lọc theo chương, trả cờ mức 'NV kiểm' (không chặn cứng, luôn kèm căn cứ). Mỗi mục: nguon = số hiệu + điều/mục hoặc nơi trích (không bịa), cumTu = cụm tiếng Việt có dấu (khớp nguyên cụm, theo âm tiết), chapters = chương 2 số được phép khớp (tránh 'kính' khớp kính xây dựng chương 70), loaiTacDong = cùng bộ mã với plhq-hs-index (KIEM_TRA_CHAT_LUONG, CONG_BO_HOP_QUY, DANG_KY_LUU_HANH, GIAY_PHEP, KIEM_TRA_ATTP, KHAC…). Thêm mục mới: xem docs/backlog/07-mot-engine.md mục 'Cờ theo tên'.",
-  "version": "2026-10-09",
+  "version": "2026-12-13",
   "rules": [
     {
       "id": "byt-05-2022-d6-43-kinh-mat",
@@ -40,11 +40,44 @@
       "nguon": "16/2026/TT-BNV — 08 nhóm rủi ro cao (data/ktcn-regime-2026.json, nguồn thứ cấp)",
       "soHieu": "16/2026/TT-BNV",
       "trichDan": "thang máy, cần trục, cầu trục, vận thăng, nồi hơi và thiết bị áp lực, thiết bị nâng, phương tiện bảo vệ cá nhân, thiết bị hàn",
-      "cumTu": ["thang máy", "thang cuốn", "cần trục", "cầu trục", "vận thăng", "nồi hơi", "bình chịu áp lực", "thiết bị nâng", "máy hàn", "thiết bị hàn", "mũ bảo hộ", "dây đai an toàn", "giày bảo hộ"],
-      "chapters": ["39", "40", "42", "64", "65", "73", "84", "85"],
+      "cumTu": [
+        "thang máy",
+        "thang cuốn",
+        "cần trục",
+        "cầu trục",
+        "vận thăng",
+        "nồi hơi",
+        "bình khí nén chịu áp lực",
+        "bình chịu áp lực",
+        "bình tích áp",
+        "thiết bị áp lực",
+        "bình chịu áp",
+        "nồi hấp áp lực",
+        "xe nâng người",
+        "sàn nâng người",
+        "bàn nâng người",
+        "thang nâng người",
+        "thiết bị nâng người",
+        "giỏ nâng người",
+        "xe thang nâng người",
+        "thiết bị nâng",
+        "máy hàn",
+        "thiết bị hàn",
+        "mũ bảo hộ",
+        "dây đai an toàn",
+        "giày bảo hộ"
+      ],
+      "loaiTruCumTu": [
+        "nồi áp suất điện gia dụng",
+        "nồi cơm điện",
+        "nồi hấp thực phẩm gia dụng",
+        "đồ chơi",
+        "mô hình thu nhỏ"
+      ],
+      "chapters": ["39", "40", "42", "64", "65", "73", "84", "85", "87"],
       "coQuan": "BNV",
       "loaiTacDong": "KIEM_TRA_CHAT_LUONG",
-      "ghiChu": "Văn bản bị thay chưa xác minh (TT 01/2021/TT-BLĐTBXH?). Cụm 'mũ bảo hộ / dây đai an toàn / giày bảo hộ' là ví dụ điển hình của 'phương tiện bảo vệ cá nhân' — NV kiểm phụ lục."
+      "ghiChu": "Thông tư 16/2026/TT-BNV đang hiệu lực (thay thế 01/2021/TT-BLĐTBXH đã hết hiệu lực theo sổ oz-wiki-plhq), áp dụng cho thiết bị nâng người, thiết bị áp lực, phương tiện bảo vệ cá nhân và thiết bị có yêu cầu nghiêm ngặt về an toàn lao động — chuyên viên đối chiếu phụ lục."
     },
     {
       "id": "bnnmt-27-2026-vat-tu-nong-nghiep",
@@ -193,6 +226,68 @@
       "coQuan": "BKHCN",
       "loaiTacDong": "CONG_BO_HOP_QUY",
       "ghiChu": "Sản phẩm chiếu sáng bằng công nghệ LED (gồm đèn LED thông dụng di động hoặc đèn LED dùng pin, sạc USB khai vào nhóm 8513 và đèn chiếu sáng nhóm 9405 chưa gắn dòng mã trực tiếp) thuộc mức rủi ro trung bình theo Phụ lục II mục 7.3 Thông tư 36/2026/TT-BKHCN — phải công bố hợp quy theo QCVN 19:2025/BKHCN (Điều 82 khoản 1 Nghị định 37/2026/NĐ-CP). Chuyên viên đối chiếu phạm vi và trường hợp loại trừ của QCVN 19:2025/BKHCN."
+    },
+    {
+      "id": "qh15-42-2024-vu-khi-cong-cu-ho-tro",
+      "nguon": "42/2024/QH15 — Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ (sổ oz-wiki-plhq)",
+      "soHieu": "42/2024/QH15",
+      "trichDan": "vũ khí thể thao, vũ khí thô sơ, súng săn, công cụ hỗ trợ (thiết bị phóng điện, dùi cui điện, súng bắn điện, bình xịt hơi cay)",
+      "cumTu": [
+        "công cụ hỗ trợ",
+        "thiết bị phóng điện",
+        "dùi cui điện",
+        "súng bắn điện",
+        "bình xịt hơi cay",
+        "súng săn",
+        "vũ khí thể thao",
+        "vũ khí thô sơ",
+        "đạn thể thao"
+      ],
+      "loaiTruCumTu": [
+        "súng bắn keo",
+        "súng phun sơn",
+        "súng bắn vít",
+        "súng hàn",
+        "súng rửa xe",
+        "súng xịt khí",
+        "súng bắn đinh",
+        "súng đo nhiệt độ",
+        "súng massage",
+        "đồ chơi"
+      ],
+      "chapters": ["85", "93"],
+      "coQuan": "BCA",
+      "loaiTacDong": "GIAY_PHEP",
+      "ghiChu": "Vũ khí, vật liệu nổ và công cụ hỗ trợ thuộc diện quản lý, cấp giấy phép của Bộ Công an theo Luật 42/2024/QH15 (và danh mục KTCN Bộ Công an tại 125/2026/TT-BCA nếu trùng mã) — chuyên viên bắt buộc kiểm tra giấy phép trước khi nhập khẩu."
+    },
+    {
+      "id": "byt-15-2024-tiep-xuc-thuc-pham",
+      "nguon": "15/2024/TT-BYT — Danh mục thực phẩm, phụ gia thực phẩm và dụng cụ chứa đựng thực phẩm, vật liệu bao gói tiếp xúc trực tiếp với thực phẩm (sổ oz-wiki-plhq)",
+      "soHieu": "15/2024/TT-BYT",
+      "trichDan": "dụng cụ chứa đựng thực phẩm, vật liệu bao gói tiếp xúc trực tiếp với thực phẩm",
+      "cumTu": [
+        "tiếp xúc trực tiếp với thực phẩm",
+        "tiếp xúc trực tiếp thực phẩm",
+        "tiếp xúc thực phẩm",
+        "dụng cụ chứa đựng thực phẩm",
+        "vật liệu bao gói tiếp xúc trực tiếp với thực phẩm",
+        "bao bì tiếp xúc thực phẩm",
+        "hộp đựng thực phẩm",
+        "màng bọc thực phẩm",
+        "bình sữa trẻ em"
+      ],
+      "loaiTruCumTu": [
+        "thức ăn chăn nuôi",
+        "thức ăn thủy sản",
+        "phân bón",
+        "hóa chất công nghiệp",
+        "đựng rác",
+        "phế thải"
+      ],
+      "chapters": ["39", "40", "44", "48", "69", "70", "73", "76"],
+      "coQuan": "BYT",
+      "loaiTacDong": "KIEM_TRA_ATTP",
+      "ghiChu": "Dụng cụ, bao bì chứa đựng và tiếp xúc trực tiếp với thực phẩm thuộc diện tự công bố / kiểm tra nhà nước về an toàn thực phẩm theo Thông tư 15/2024/TT-BYT và Nghị định 15/2018/NĐ-CP — chuyên viên đối chiếu phụ lục và quy chuẩn vật liệu tương ứng."
     }
   ]
 }
