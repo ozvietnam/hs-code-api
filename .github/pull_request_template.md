@@ -41,6 +41,18 @@ Công tắc: <!-- `HS_TEN_CO` (mặc định tắt), đã khai ở data/luat/ban
 
 <!-- Ô không liên quan: đánh dấu và ghi "không áp dụng". -->
 
+## Phiếu làn 2
+
+<!-- Nếu PR KHÔNG thuộc làn 2, giữ đúng chữ "không áp dụng".
+     Nếu là làn 2 (cửa một chiều theo ADR-0020 mục 2: .github/, triển khai, mở đường vào, riêng tư/chuỗi mô hình, bật sẵn/gỡ cờ đổi quyết định LLM), xoá "không áp dụng", điền đủ 6 dòng (tối đa 10 dòng, ít nhất 5 dòng thực) và gửi GD-HS duyệt bằng dòng GD-DUYET-LAN-2 <sha>:
+     - Mục tiêu: phục vụ mục tiêu nào của dự án; nếu không làm thì chậm ở đâu.
+     - Đổi gì: đổi gì với khách hoặc bên ngoài.
+     - Bằng chứng: số đo trước/sau hoặc chạy bóng (Luật L5), kèm lệnh đo.
+     - Sai thì sao: thiệt hại xấu nhất hình dung được.
+     - Quay lại: một bước cụ thể (tắt cờ nào, hoàn commit nào) và mất bao lâu.
+     - Theo dõi: ai chịu trách nhiệm theo dõi sau khi gộp, trong bao lâu. -->
+không áp dụng
+
 ## Test
 
 <!-- Lệnh đã chạy + tổng số ca + EXIT của chính lần chạy đó. Trọn bộ `npm test` lấy ở CI. -->
