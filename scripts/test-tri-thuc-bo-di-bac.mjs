@@ -42,22 +42,23 @@ async function test(ten, fn) {
   }
 }
 
-await test('1. kiemPhuTuDienChuong phân biệt đúng chương đã phủ (39, 84, 85) và chưa phủ (04) kể cả khi không truyền chuongDuKien', async () => {
+await test('1. kiemPhuTuDienChuong phân biệt đúng chương chuẩn đã phủ đủ 96/96 (04, 39, 84, 85) và Chương 98 chưa phủ kể cả khi không truyền chuongDuKien', async () => {
   const ds = danhSachChuongDaPhuTuDien();
-  assert.ok(ds.length >= 60, `kỳ vọng ít nhất 60 chương đã phủ, thực tế ${ds.length}`);
+  assert.ok(ds.length >= 96, `kỳ vọng ít nhất 96 chương đã phủ, thực tế ${ds.length}`);
+  assert.equal(kiemPhuTuDienChuong('04'), true);
   assert.equal(kiemPhuTuDienChuong('39'), true);
   assert.equal(kiemPhuTuDienChuong('84'), true);
   assert.equal(kiemPhuTuDienChuong('85'), true);
-  assert.equal(kiemPhuTuDienChuong('04'), false);
+  assert.equal(kiemPhuTuDienChuong('98'), false);
 
-  const kq = await diBacPhanLoai({ tenHang: 'Mật ong tự nhiên', chuongDuKien: '04' });
+  const kq = await diBacPhanLoai({ tenHang: 'Bộ linh kiện ô tô dạng rời CKD chưa lắp ráp', chuongDuKien: '98' });
   assert.equal(kq.trangThai, TRANG_THAI_H4.CHUA_PHU_TU_DIEN);
   assert.equal(kq.canFallbackDongCoCu, true);
   assert.equal(kq.bacDaChungMinh, null);
   assert.equal(kq.daChot, false);
   assert.equal(kq.hopDongKetQua.status, 'NEEDS_EXPERT');
 
-  const kqTuPhatHien = await diBacPhanLoai({ tenHang: 'Trứng chim' });
+  const kqTuPhatHien = await diBacPhanLoai({ tenHang: 'Trứng cá dùng làm giống nhóm 9851' });
   assert.equal(kqTuPhatHien.trangThai, TRANG_THAI_H4.CHUA_PHU_TU_DIEN);
   assert.equal(kqTuPhatHien.canFallbackDongCoCu, true);
 });

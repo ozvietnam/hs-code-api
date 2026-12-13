@@ -15,13 +15,24 @@ const KQ = ['GIONG', 'KHAC_CHU', 'KHAC_NGHIA_NGHI', 'THIEU_O_TT31', 'THIEU_O_KHO
 const KL = ['KHAC_NGHIA', 'CUNG_NGHIA', 'LOI_IN', 'KHONG_RO'];
 const BK = ['TT31', 'KHO', 'CA_HAI', 'KHONG_BAN_NAO'];
 
-const kho = []; const hang = [];
+const kho = []; const hang = []; const ngoaiTt31 = [];
 for (const f of ['phan', 'chuong']) {
-  const k = docL(`data/luat-goc/${f}.jsonl`).filter((n) => LA_CG(n.id)); const h = docL(`data/luat-goc/doi-chieu-tt31/${f}.jsonl`);
-  kiem(`${f}: mỗi nút cg/cgpn/cgbs đúng một dòng, đúng thứ tự kho (${k.length})`,
+  const tatCa = docL(`data/luat-goc/${f}.jsonl`).filter((n) => LA_CG(n.id));
+  const k = f === 'chuong'
+    ? tatCa.filter((n) => {
+      if (!n.id.startsWith('chuong:98:')) return true;
+      ngoaiTt31.push(n);
+      return false;
+    })
+    : tatCa;
+  const h = docL(`data/luat-goc/doi-chieu-tt31/${f}.jsonl`);
+  kiem(`${f}: mỗi nút cg/cgpn/cgbs (phạm vi TT31 01..97) đúng một dòng, đúng thứ tự kho (${k.length})`,
     JSON.stringify(h.filter((x) => x.kq !== 'THIEU_O_KHO').map((x) => x.id)) === JSON.stringify(k.map((x) => x.id)));
   kho.push(...k); hang.push(...h);
 }
+kiem('chuong:98* ngoài phạm vi TT31 đều mang nguồn Nghị định 26/2023/NĐ-CP',
+  ngoaiTt31.length === 0 || ngoaiTt31.every((n) => /^Nghị định 26\/2023\/NĐ-CP/.test(String(n.nguon?.vanBan || ''))),
+  ngoaiTt31.map((n) => n.id).join(','));
 const chuKho = new Map(kho.map((n) => [n.id, n.nguyenVan])); const theoId = new Map(hang.map((h) => [h.id, h]));
 kiem('không trùng id', theoId.size === hang.length);
 kiem('kq đúng danh mục', hang.every((h) => KQ.includes(h.kq) && Array.isArray(h.khac)));

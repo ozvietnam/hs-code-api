@@ -48,5 +48,121 @@ assert('chương 64: nhãn upperMaterial là "mũ giày (phần trên)", không 
   assert('validator: "quai bằng nhựa giả da PU, đế ngoài bằng nhựa" → đủ mũ + đế', !thieu('Dép, quai bằng nhựa giả da PU, đế ngoài bằng nhựa, mũi không gắn bảo vệ').some((k) => k === 'upperMaterial' || k === 'soleMaterial'));
 }
 
+// #2962 nhánh (c): khử trùng required và recommended trong applyHsOverride, chặn trừ điểm kép (-8 và -3).
+{
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { applyHsOverride, getDeclarationFieldSpec } = require('../lib/compliance-data');
+  const { validateDeclaration, normalizeDeclaration, TINH_TRANG_ALLOWED } = require('../lib/declaration-validator');
+
+  // 1) Quét toàn bộ 11.871 mã HS 8 số trong data/tax.json: 0 mã trùng required ∩ recommended hoặc lặp khóa nội bộ.
+  const taxRaw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/tax.json'), 'utf8'));
+  const allCodes = Array.isArray(taxRaw) ? taxRaw.map((x) => x.hs) : Object.keys(taxRaw);
+  const trungGiao = [];
+  const trungNoiBo = [];
+  for (const hs of allCodes) {
+    const spec = getDeclarationFieldSpec(hs);
+    if (!spec) continue;
+    const req = spec.required.map((f) => f.key);
+    const rec = spec.recommended.map((f) => f.key);
+    const giao = req.filter((k) => rec.includes(k));
+    if (giao.length) trungGiao.push({ hs, giao });
+    if (new Set(req).size !== req.length || new Set(rec).size !== rec.length) trungNoiBo.push({ hs, req, rec });
+  }
+  assert(`toàn bộ ${allCodes.length} mã HS: 0 mã trùng giữa required và recommended`, allCodes.length === 11871 && trungGiao.length === 0, trungGiao.slice(0, 5));
+  assert('toàn bộ biểu thuế: 0 mã lặp khóa nội bộ trong required hoặc recommended', trungNoiBo.length === 0, trungNoiBo.slice(0, 5));
+
+  // 2) Kiểm chứng cụ thể 4 mã đại diện trước đây bị override nâng khóa từ recommended lên required.
+  const kiemChiRequired = (hs, key) => {
+    const spec = getDeclarationFieldSpec(hs);
+    const req = spec.required.map((f) => f.key);
+    const rec = spec.recommended.map((f) => f.key);
+    return { ok: req.includes(key) && !rec.includes(key), req, rec };
+  };
+  for (const [hs, key] of [
+    ['39201090', 'thickness'],
+    ['63079090', 'dimensions'],
+    ['73181510', 'modelNumber'],
+    ['84135090', 'modelNumber'],
+  ]) {
+    const kq = kiemChiRequired(hs, key);
+    assert(`override ${hs}: ${key} chỉ ở required, không lặp ở recommended`, kq.ok, kq);
+  }
+  const spec8413 = getDeclarationFieldSpec('84135090');
+  assert('override 84135090: giữ nguyên headPressure ở recommended', spec8413.recommended.map((f) => f.key).includes('headPressure'), spec8413.recommended.map((f) => f.key));
+
+  // 3) Đo thực tế validateDeclaration trên 39201090 (thiếu thickness) và 73181510 (thiếu modelNumber):
+  //    chỉ trừ -8 một lần ở missingRequired (điểm 92, tăng +3 so với 89 khi bị trừ kép -8 và -3).
+  const d3920 = normalizeDeclaration({
+    tenHang: 'Tấm màng nhựa PE dạng cuộn khổ 120cm x 500cm',
+    tinhTrang: TINH_TRANG_ALLOWED[0],
+    xuatXu: 'CN',
+    donViTinh: 'kg',
+    thanhPhanCauTao: 'Nhựa polyethylene PE',
+    thongSoKyThuat: ['120cm x 500cm'],
+    chapterSpecific: { polymerType: 'PE', form: 'dạng cuộn', dimensions: '120cm x 500cm' },
+  });
+  const v3920 = validateDeclaration(d3920, '39201090');
+  assert(
+    'validateDeclaration 39201090 thiếu thickness: chỉ báo ở missingRequired, điểm 92 (+3, không trừ kép)',
+    v3920.missingRequired.includes('chapterSpecific.thickness')
+      && !v3920.missingRecommended.includes('chapterSpecific.thickness')
+      && v3920.diemTru.some((x) => x.ma === 'MISSING_THICKNESS' && x.diem === 8)
+      && !v3920.diemTru.some((x) => x.ma === 'RECOMMENDED_THICKNESS')
+      && v3920.score === 92,
+    { score: v3920.score, missingRequired: v3920.missingRequired, missingRecommended: v3920.missingRecommended, diemTru: v3920.diemTru }
+  );
+
+  const d7318 = normalizeDeclaration({
+    tenHang: 'Bu lông đầu lục giác thép inox 304 cỡ 8mm x 30mm',
+    tinhTrang: TINH_TRANG_ALLOWED[0],
+    xuatXu: 'CN',
+    donViTinh: 'kg',
+    thanhPhanCauTao: 'Thép inox 304',
+    congDung: 'Lắp ráp khung máy',
+    thongSoKyThuat: ['8mm x 30mm'],
+    chapterSpecific: { steelGrade: 'inox 304', form: 'bu lông ren', dimensions: '8mm x 30mm', application: 'lắp ráp khung máy' },
+  });
+  const v7318 = validateDeclaration(d7318, '73181510');
+  assert(
+    'validateDeclaration 73181510 thiếu modelNumber: chỉ báo ở missingRequired, điểm 92 (+3, không trừ kép)',
+    v7318.missingRequired.includes('chapterSpecific.modelNumber')
+      && !v7318.missingRecommended.includes('chapterSpecific.modelNumber')
+      && v7318.diemTru.some((x) => x.ma === 'MISSING_MODELNUMBER' && x.diem === 8)
+      && !v7318.diemTru.some((x) => x.ma === 'RECOMMENDED_MODELNUMBER')
+      && v7318.score === 92,
+    { score: v7318.score, missingRequired: v7318.missingRequired, missingRecommended: v7318.missingRecommended, diemTru: v7318.diemTru }
+  );
+
+  // 4) Unit test trực tiếp applyHsOverride cho nhánh addRequired, addRecommended và replace.
+  const uAddReq = applyHsOverride(['polymerType'], ['thickness', 'dimensions'], { addRequired: ['thickness', 'polymerType'] });
+  assert(
+    'applyHsOverride addRequired: gỡ khóa khỏi recommended và không lặp trong required',
+    JSON.stringify(uAddReq.required) === JSON.stringify(['polymerType', 'thickness'])
+      && JSON.stringify(uAddReq.recommended) === JSON.stringify(['dimensions']),
+    uAddReq
+  );
+
+  const uAddRec = applyHsOverride(['voltage', 'power'], ['dimensions'], { addRecommended: ['voltage', 'dimensions', 'weight'] });
+  assert(
+    'applyHsOverride addRecommended: không thêm trùng khóa đã có ở required hay recommended',
+    JSON.stringify(uAddRec.required) === JSON.stringify(['voltage', 'power'])
+      && JSON.stringify(uAddRec.recommended) === JSON.stringify(['dimensions', 'weight']),
+    uAddRec
+  );
+
+  const uReplace = applyHsOverride(['oldReq'], ['oldRec'], {
+    replace: true,
+    required: ['power', 'voltage', 'power'],
+    recommended: ['voltage', 'weight', 'weight', 'power'],
+  });
+  assert(
+    'applyHsOverride replace: lọc trùng nội bộ và loại khỏi recommended mọi khóa đã có ở required',
+    JSON.stringify(uReplace.required) === JSON.stringify(['power', 'voltage'])
+      && JSON.stringify(uReplace.recommended) === JSON.stringify(['weight']),
+    uReplace
+  );
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

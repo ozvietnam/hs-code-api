@@ -273,5 +273,254 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
   }
 }
 
+// ── #2956 Mục 4 (96162000) & #2957 Mục 6 (73079910): khử lặp thành phần↔thông số, giữ ĐK trong/NSX, lọc placeholder ──
+{
+  const { describeAttributes, labelOf } = require('./lib/describe-attributes');
+  const { laThongSoRongNghia } = require('./lib/describe-compose');
+  const moiChuan = ['Mới 100', String.fromCharCode(37)].join('');
+
+  // #2956: ánh xạ thuộc tính kichThuoc + nhaSanXuat, khử lặp thanhPhan↔thongSo, giữ kích thước + NSX + công dụng <= 200
+  const a2956 = describeAttributes({
+    chatLieu: 'PU ưa nước, không chứa latex',
+    kichThuoc: '80x50x50mm',
+    nhaSanXuat: 'Cong ty Mau ABC',
+    congDung: 'xoa mỹ phẩm',
+  });
+  check('#2956 attrs: nhận Kích thước + NSX và ghi attributesUsed đầy đủ',
+    a2956.specs.includes('Kích thước: 80x50x50mm')
+      && a2956.specs.includes('NSX: Cong ty Mau ABC')
+      && a2956.used.includes('kichThuoc')
+      && a2956.used.includes('nhaSanXuat'),
+    JSON.stringify(a2956));
+
+  const d2956 = normalizeDeclaration({
+    declaration: {
+      tenHang: 'Bông mút trang điểm vô cực',
+      nhanHieu: 'VELTRA',
+      thanhPhanCauTao: 'PU ưa nước, không chứa latex',
+      thongSoKyThuat: [
+        'Chất liệu: PU ưa nước, không chứa latex',
+        'nở to khi thấm nước',
+        'Kích thước: 80x50x50mm',
+        'NSX: Cong ty Mau ABC',
+      ],
+      congDung: 'xoa mỹ phẩm',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: moiChuan,
+    },
+  }, {});
+  const c2956 = composeWithMeta(d2956, { keepMaterial: true, keepCongDung: true });
+  check('#2956 compose: khử lặp thành phần↔thông số (PU ưa nước chỉ xuất hiện 1 lần), ghi trungLap',
+    c2956.trungLap.includes('thongSoKyThuat[item]')
+      && c2956.text.split('PU ưa nước').length - 1 === 1
+      && !c2956.fullText.includes('Chất liệu: PU ưa nước'),
+    JSON.stringify({ text: c2956.text, trungLap: c2956.trungLap }));
+  check('#2956 compose: giữ kích thước 80x50x50mm + NSX + công dụng trong <= 200 ký tự, giữ đuôi chuẩn',
+    c2956.length <= ECUS_MAX_LENGTH
+      && c2956.text.includes('Kích thước: 80x50x50mm')
+      && c2956.text.includes('NSX: Cong ty Mau ABC')
+      && c2956.text.includes('công dụng: xoa mỹ phẩm')
+      && c2956.text.endsWith(`xuất xứ Trung Quốc; ${moiChuan}`),
+    JSON.stringify({ len: c2956.length, text: c2956.text, dropped: c2956.dropped }));
+
+  // Khử trùng nội bộ thongSoKyThuat nhưng KHÔNG gộp nhầm hai nhãn khác nhau hoặc bản không dấu hai chấm
+  const c2956Dup = composeWithMeta({
+    tenHang: 'Phụ kiện thử nghiệm ghép nối ống thép',
+    thongSoKyThuat: ['Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm', 'Kích thước: 80x50x50mm', '80x50x50mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956/#2957 compose: khử trùng 80x50x50mm nội bộ, vẫn giữ đủ ĐK trong và ĐK ngoài cùng số 13 mm',
+    c2956Dup.text.includes('Đường kính trong: 13 mm')
+      && c2956Dup.text.includes('Đường kính ngoài: 13 mm')
+      && c2956Dup.text.split('80x50x50mm').length - 1 === 1
+      && c2956Dup.trungLap.includes('thongSoKyThuat[item]'),
+    JSON.stringify({ text: c2956Dup.text, trungLap: c2956Dup.trungLap }));
+
+  // 5 ca hồi quy soSanhSpec: nâng cấp giá trị trần → có nhãn & bảo vệ nhãn khác loại không dấu hai chấm
+  const cSpec1 = composeWithMeta({
+    tenHang: 'Khớp nối ống thép thử nghiệm',
+    thongSoKyThuat: ['13 mm', 'Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 1: [13 mm, ĐK trong: 13 mm, ĐK ngoài: 13 mm] → nâng cấp 13 mm và giữ đủ cả 2 nhãn',
+    cSpec1.text.includes('Đường kính trong: 13 mm')
+      && cSpec1.text.includes('Đường kính ngoài: 13 mm')
+      && cSpec1.text.split('13 mm').length - 1 === 2
+      && cSpec1.trungLap.includes('thongSoKyThuat[item]'),
+    cSpec1.text);
+
+  const cSpec2 = composeWithMeta({
+    tenHang: 'Khớp nối ống thép thử nghiệm',
+    thongSoKyThuat: ['Đường kính trong 13 mm', 'Đường kính ngoài: 13 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 2: [ĐK trong 13 mm, ĐK ngoài: 13 mm] → giữ cả hai, không xóa nhầm ĐK ngoài',
+    cSpec2.text.includes('Đường kính trong 13 mm') && cSpec2.text.includes('Đường kính ngoài: 13 mm'),
+    cSpec2.text);
+
+  const cSpec3 = composeWithMeta({
+    tenHang: 'Tấm đệm cao su công nghiệp',
+    thongSoKyThuat: ['dài 50 mm', 'Rộng: 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 3: [dài 50 mm, Rộng: 50 mm] → giữ cả hai, không xóa nhầm Rộng',
+    cSpec3.text.includes('dài 50 mm') && cSpec3.text.includes('Rộng: 50 mm'),
+    cSpec3.text);
+
+  const cSpec4 = composeWithMeta({
+    tenHang: 'Bộ đổi nguồn công nghiệp nhỏ gọn',
+    thongSoKyThuat: ['điện áp vào 24V', 'Điện áp ra: 24V'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 4: [điện áp vào 24V, Điện áp ra: 24V] → giữ cả hai, không xóa nhầm Điện áp ra',
+    cSpec4.text.includes('điện áp vào 24V') && cSpec4.text.includes('Điện áp ra: 24V'),
+    cSpec4.text);
+
+  const cSpec5 = composeWithMeta({
+    tenHang: 'Bông mút trang điểm thử nghiệm',
+    thongSoKyThuat: ['80x50x50mm', 'Kích thước: 80x50x50mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 5: [80x50x50mm, Kích thước: 80x50x50mm] → nâng cấp giữ bản có nhãn "Kích thước: 80x50x50mm"',
+    cSpec5.text.includes('Kích thước: 80x50x50mm') && cSpec5.text.split('80x50x50mm').length - 1 === 1,
+    cSpec5.text);
+
+  const cSpec6 = composeWithMeta({
+    tenHang: 'Khớp nối ống thép thử nghiệm',
+    thongSoKyThuat: ['Đường kính trong: 13 mm', '13 mm', 'Đường kính ngoài 13 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('soSanhSpec ca 6 (chiều ngược): bỏ "13 mm" trần nhưng GIỮ "Đường kính ngoài 13 mm"',
+    cSpec6.text.includes('Đường kính trong: 13 mm')
+      && cSpec6.text.includes('Đường kính ngoài 13 mm')
+      && cSpec6.text.split('13 mm').length - 1 === 2,
+    cSpec6.text);
+
+  // Chống ReDoS trên SPEC_CO_BAT_BUOC_RE: chuỗi số 40k + 'x' + 40k + 'z' phải chạy < 50 ms
+  const t0 = Date.now();
+  composeWithMeta({
+    tenHang: 'Phụ kiện thử ReDoS',
+    thongSoKyThuat: [`${'1'.repeat(40000)}x${'1'.repeat(40000)}z`, 'Kích thước: 80x50x50mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const redosMs = Date.now() - t0;
+  check(`#2956/#2957 ReDoS SPEC_CO_BAT_BUOC_RE 40k+40k < 50 ms (đo ${redosMs} ms)`, redosMs < 50, `${redosMs} ms`);
+
+  // #2957: nhãn duongKinhTrong/duongKinhNgoai/kichCoRen/ren/tieuChuanRen/nhaSanXuat + lọc placeholder
+  const a2957 = describeAttributes({
+    duongKinhTrong: '13 mm',
+    duongKinhNgoai: '20 mm',
+    kichCoRen: '1/4 inch',
+    ren: 'BSP',
+    tieuChuanRen: 'ISO 228',
+    nhaSanXuat: 'Nha may Mau XYZ',
+  });
+  check('#2957 attrs: giữ nguyên chữ "Đường kính trong", "Đường kính ngoài", "Cỡ ren", "Ren", "Tiêu chuẩn ren", "NSX"',
+    a2957.specs.includes('Đường kính trong: 13 mm')
+      && a2957.specs.includes('Đường kính ngoài: 20 mm')
+      && a2957.specs.includes('Cỡ ren: 1/4 inch')
+      && a2957.specs.includes('Ren: BSP')
+      && a2957.specs.includes('Tiêu chuẩn ren: ISO 228')
+      && a2957.specs.includes('NSX: Nha may Mau XYZ'),
+    JSON.stringify(a2957.specs));
+  check('#2957 labelOf: các khóa đồng nghĩa EN/VN trả đúng nhãn chuẩn',
+    labelOf('innerDiameter') === 'Đường kính trong'
+      && labelOf('idDiameter') === 'Đường kính trong'
+      && labelOf('outerDiameter') === 'Đường kính ngoài'
+      && labelOf('odDiameter') === 'Đường kính ngoài'
+      && labelOf('duongKinh') === 'Đường kính'
+      && labelOf('manufacturer') === 'NSX'
+      && labelOf('hangSanXuat') === 'NSX'
+      && labelOf('kichThuoc') === 'Kích thước',
+    JSON.stringify([labelOf('innerDiameter'), labelOf('outerDiameter'), labelOf('manufacturer'), labelOf('kichThuoc')]));
+
+  const placeholderList = [
+    'Mác thép: chưa xác định',
+    'Mác thép: chua xac dinh',
+    'Mác thép: không xác định',
+    'Mác thép: N/A',
+    'Mác thép: ',
+    'chưa xác định',
+    'chưa có thông tin',
+    'chưa rõ thông tin',
+    'none',
+    'null',
+    'undefined',
+    'tbd',
+    'chưa có',
+    'không có',
+  ];
+  check('#2957 laThongSoRongNghia: chặn đủ mọi placeholder rỗng nghĩa',
+    placeholderList.every((s) => laThongSoRongNghia(s) === true),
+    JSON.stringify(placeholderList.filter((s) => !laThongSoRongNghia(s))));
+
+  const realSpecs = [
+    'không chứa latex',
+    'thép không gỉ',
+    'không ren',
+    'Chất liệu: thép không gỉ',
+    'Vật liệu: PU ưa nước, không chứa latex',
+    'Đường kính trong: 13 mm',
+  ];
+  check('#2957 laThongSoRongNghia: KHÔNG lọc nhầm thông số thật có chữ "không"',
+    realSpecs.every((s) => laThongSoRongNghia(s) === false),
+    JSON.stringify(realSpecs.filter((s) => laThongSoRongNghia(s))));
+
+  const d2957 = normalizeDeclaration({
+    declaration: {
+      tenHang: 'Chạc chia 3 khí nén ren 1/4',
+      thanhPhanCauTao: 'sắt',
+      thongSoKyThuat: [
+        'Mác thép: chưa xác định',
+        'bề mặt mạ kẽm mờ',
+        'Đường kính trong: 13 mm',
+        'Cỡ ren: 1/4 inch',
+        'NSX: Nha may Mau XYZ',
+      ],
+      chapterSpecific: { steelGrade: 'chưa xác định' },
+      congDung: 'chia nhánh khí nén',
+      xuatXu: 'CN',
+      donViTinh: 'kg',
+      tinhTrang: moiChuan,
+    },
+  }, {});
+  const c2957 = composeWithMeta(d2957, { keepCongDung: true });
+  check('#2957 compose: loại "Mác thép: chưa xác định" khỏi cả text và fullText',
+    !c2957.text.includes('chưa xác định') && !c2957.fullText.includes('chưa xác định'),
+    JSON.stringify({ text: c2957.text, fullText: c2957.fullText }));
+  check('#2957 compose: giữ "Đường kính trong: 13 mm" ở đầu khối thông số + giữ "NSX" trong <= 200 ký tự',
+    c2957.length <= ECUS_MAX_LENGTH
+      && c2957.text.includes('Đường kính trong: 13 mm')
+      && c2957.text.includes('NSX: Nha may Mau XYZ')
+      && c2957.text.indexOf('Đường kính trong: 13 mm') < c2957.text.indexOf('NSX: Nha may Mau XYZ'),
+    JSON.stringify({ len: c2957.length, text: c2957.text }));
+
+  // Cắt bất khả kháng (> 200 ký tự tên hàng): vẫn loại placeholder và cứu Đường kính trong
+  const d2957Dai = normalizeDeclaration({
+    declaration: {
+      tenHang: 'Chạc chia ba nhánh khí nén bằng sắt hợp kim dùng cho hệ thống đường ống dẫn khí công nghiệp áp lực cao trong dây chuyền lắp ráp tự động và đóng gói cơ khí chính xác tại nhà máy sản xuất linh kiện',
+      thongSoKyThuat: ['Mác thép: chưa xác định', 'Đường kính trong: 13 mm'],
+      xuatXu: 'CN',
+      donViTinh: 'kg',
+      tinhTrang: moiChuan,
+    },
+  }, {});
+  const c2957Dai = composeWithMeta(d2957Dai);
+  check('#2957 hard-trim: tên > 200 ký tự vẫn loại placeholder và cứu "Đường kính trong: 13 mm"',
+    c2957Dai.length <= ECUS_MAX_LENGTH
+      && !c2957Dai.text.includes('chưa xác định')
+      && c2957Dai.text.includes('Đường kính trong: 13 mm'),
+    JSON.stringify({ len: c2957Dai.length, text: c2957Dai.text }));
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

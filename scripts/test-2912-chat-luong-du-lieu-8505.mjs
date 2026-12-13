@@ -210,12 +210,14 @@ async function goiGet(handler, url, query) {
     rHeadingNhom._json);
 
   const rHeadingDayDu = await goiGet(notesHandler, '/api/notes', { heading: '8505', capDo: 'day_du' });
-  kiem('Mục 4 (/api/notes heading=8505&capDo=day_du): trả đủ chain (>= 3 tầng) thay vì rơi về buildChapterNote',
+  const levelsHeadingDayDu = (rHeadingDayDu._json?.chain || []).map((c) => c.level).join(',');
+  kiem('Mục 4 (/api/notes heading=8505&capDo=day_du): trả đúng 3 tầng SECTION,CHAPTER,HEADING với hsCode 8505 (không bịa 85050000 hay SUBHEADING 850500)',
     rHeadingDayDu._status === 200
     && Array.isArray(rHeadingDayDu._json?.chain)
-    && rHeadingDayDu._json.chain.length >= 3
-    && rHeadingDayDu._json.hsCode === '85050000',
-    { status: rHeadingDayDu._status, len: rHeadingDayDu._json?.chain?.length, hsCode: rHeadingDayDu._json?.hsCode });
+    && rHeadingDayDu._json.chain.length === 3
+    && levelsHeadingDayDu === 'SECTION,CHAPTER,HEADING'
+    && rHeadingDayDu._json.hsCode === '8505',
+    { status: rHeadingDayDu._status, len: rHeadingDayDu._json?.chain?.length, levels: levelsHeadingDayDu, hsCode: rHeadingDayDu._json?.hsCode });
 
   const rChapNhom = await goiGet(notesHandler, '/api/notes', { chapter: '85', capDo: 'nhom' });
   kiem('Mục 4 (/api/notes chapter=85&capDo=nhom): trả 400 MISSING_HS_OR_HEADING rõ ràng',
