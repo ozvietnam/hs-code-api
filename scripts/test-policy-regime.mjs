@@ -395,19 +395,19 @@ check('duoc: dẫn Luật 105/2016/QH13, Luật 44/2024/QH15, NĐ 163/2025/NĐ-C
   JSON.stringify({ legalBasis: duoc.legalBasis, basisReviewedAt: duoc.basisReviewedAt }));
 
 const kdtv = procedures['kiem-dich-thuc-vat'];
-check('kiem-dich-thuc-vat: dẫn TT 14/2024/TT-BNNPTNT (đang áp dụng) thay TT 30/2014, TT 18/2024 và TT 27/2026/TT-BNNMT (CON_HIEU_LUC)',
+check('kiem-dich-thuc-vat: dẫn TT 14/2024/TT-BNNPTNT và 19/VBHN-BNNPTNT/2024 (đang áp dụng Nguồn A), TT 18/2024 và TT 27/2026/TT-BNNMT (CON_HIEU_LUC)',
   kdtv.legalBasis.includes('14/2024/TT-BNNPTNT')
   && laDangApDungNguonA('14/2024/TT-BNNPTNT')
   && evaluateStatusAt('14/2024/TT-BNNPTNT')?.active === true
   && ['18/2024/TT-BNNPTNT', '27/2026/TT-BNNMT'].every((so) => kdtv.legalBasis.includes(so) && laConHieuLucNguonA(so))
   && kdtv.legalBasis.includes('19/VBHN-BNNPTNT/2024')
+  && laDangApDungNguonA('19/VBHN-BNNPTNT/2024')
   && kdtv.basisReviewedAt === '2026-12-14',
   JSON.stringify({ legalBasis: kdtv.legalBasis, basisReviewedAt: kdtv.basisReviewedAt }));
 
 const kddv = procedures['kiem-dich-dong-vat'];
-check('kiem-dich-dong-vat: dẫn TT 01/2026/TT-BNNMT, TT 22/2026/TT-BNNMT (CON_HIEU_LUC) và 67/2026/VBHN-BNNMT thay TT 25/2016',
-  ['01/2026/TT-BNNMT', '22/2026/TT-BNNMT'].every((so) => kddv.legalBasis.includes(so) && laConHieuLucNguonA(so))
-  && kddv.legalBasis.includes('67/2026/VBHN-BNNMT')
+check('kiem-dich-dong-vat: dẫn TT 01/2026/TT-BNNMT, TT 22/2026/TT-BNNMT và 67/2026/VBHN-BNNMT (CON_HIEU_LUC Nguồn A) thay TT 25/2016',
+  ['01/2026/TT-BNNMT', '22/2026/TT-BNNMT', '67/2026/VBHN-BNNMT'].every((so) => kddv.legalBasis.includes(so) && laConHieuLucNguonA(so))
   && kddv.basisReviewedAt === '2026-12-14',
   JSON.stringify({ legalBasis: kddv.legalBasis, basisReviewedAt: kddv.basisReviewedAt }));
 
@@ -415,11 +415,11 @@ function tachPhanCanCuHienHanh(legalBasis) {
   let s = String(legalBasis || '');
   // Bỏ mệnh đề/câu riêng nêu văn bản đã hết hiệu lực
   s = s.replace(/[^.;()]*\bhết hiệu lực\b[^.;()]*/gi, ' ');
-  // Trong ngoặc đơn chỉ bỏ tiểu mệnh đề nêu văn bản đã bị thay thế ("thay ..." / "thay thế ...") tới dấu ; / — / )
+  // Trong ngoặc đơn chỉ bỏ tiểu mệnh đề thay thế văn bản cụ thể ("thay <văn bản> [và <văn bản>]"), dừng chặt ở dấu , / ; / — / )
   s = s.replace(/\(([^()]*)\)/g, (_, noiDung) => {
     const sach = noiDung
-      .replace(/\bthay(?:\s+thế)?\b[^;—]*/gi, ' ')
-      .replace(/[^;—]*\bhết hiệu lực\b[^;—]*/gi, ' ');
+      .replace(/\bthay(?:\s+thế)?\s+(?:cho\s+)?(?:Luật|Nghị định|NĐ|Thông tư|TT|Quyết định|QĐ|\d)[^,;—]*/gi, ' ')
+      .replace(/[^,;—]*\bhết hiệu lực\b[^,;—]*/gi, ' ');
     return `(${sach})`;
   });
   return s;
@@ -450,23 +450,30 @@ for (const [code, item] of Object.entries(procedures)) {
     loiThuTucHetHieuLuc.push({ code, hetHieuLuc: kq.hetHieuLuc });
   }
 }
-check('quét tự động toàn bộ 14 thủ tục (sau tách mệnh đề thay/hết hiệu lực): 0 văn bản Nguồn A mang HET_HIEU_LUC',
-  Object.keys(procedures).length === 14 && tongKhopNguonA >= 30 && loiThuTucHetHieuLuc.length === 0,
-  JSON.stringify({ tongKhopNguonA, loiThuTucHetHieuLuc }));
+const attpSach = tachPhanCanCuHienHanh(procedures.attp.legalBasis);
+check('quét tự động toàn bộ 14 thủ tục (sau tách mệnh đề thay/hết hiệu lực): 0 văn bản Nguồn A mang HET_HIEU_LUC và giữ nguyên NQ 09/2026, 15/2026 trên attp',
+  Object.keys(procedures).length === 14
+  && tongKhopNguonA >= 35
+  && loiThuTucHetHieuLuc.length === 0
+  && attpSach.includes('09/2026/NQ-CP')
+  && attpSach.includes('15/2026/NQ-CP'),
+  JSON.stringify({ tongKhopNguonA, loiThuTucHetHieuLuc, attpSach }));
 
 // CA NGƯỢC kiểm chứng bộ tách không bị mù
 const cnHoaChatCu = quetCanCuHetHieuLuc('Luật Hóa chất 2007; Nghị định 113/2017/NĐ-CP; TT 32/2017/TT-BCT', plhqNguonA);
 const cnGpNkCu = quetCanCuHetHieuLuc('Nghị định 69/2018/NĐ-CP', plhqNguonA);
 const cnKddvCu = quetCanCuHetHieuLuc('Luật Thú y 2015; TT 01/2026/TT-BNNMT (hiệu lực 01/01/2026); TT 25/2016/TT-BNNPTNT', plhqNguonA);
 const cnAnTrongNgoac = quetCanCuHetHieuLuc('TT 01/2026/TT-BNNMT (áp dụng kèm TT 25/2016/TT-BNNPTNT)', plhqNguonA);
+const cnSauDauPhay = quetCanCuHetHieuLuc('Nghị định 292/2026/NĐ-CP (hiệu lực 05/9/2026, thay Nghị định 69/2018/NĐ-CP, kèm TT 32/2017/TT-BCT)', plhqNguonA);
 const cnThayTheHopLe = quetCanCuHetHieuLuc('Nghị định 292/2026/NĐ-CP (hiệu lực 05/9/2026, thay Nghị định 69/2018/NĐ-CP)', plhqNguonA);
-check('CA NGƯỢC bộ quét thủ tục: bắt đúng văn bản HET_HIEU_LUC ở căn cứ cũ hoặc lồng trong ngoặc không phải mệnh đề thay thế, bỏ qua mệnh đề thay thế hợp lệ',
+check('CA NGƯỢC bộ quét thủ tục: bắt đúng văn bản HET_HIEU_LUC ở căn cứ cũ, trong ngoặc hoặc sau dấu phẩy cạnh mệnh đề thay, bỏ qua mệnh đề thay hợp lệ',
   cnHoaChatCu.hetHieuLuc.length === 2
   && cnGpNkCu.hetHieuLuc.length === 1 && cnGpNkCu.hetHieuLuc[0].soHieu === '69/2018/NĐ-CP'
   && cnKddvCu.hetHieuLuc.length === 1 && cnKddvCu.hetHieuLuc[0].soHieu === '25/2016/TT-BNNPTNT'
   && cnAnTrongNgoac.hetHieuLuc.length === 1 && cnAnTrongNgoac.hetHieuLuc[0].soHieu === '25/2016/TT-BNNPTNT'
+  && cnSauDauPhay.hetHieuLuc.length === 1 && cnSauDauPhay.hetHieuLuc[0].soHieu === '32/2017/TT-BCT'
   && cnThayTheHopLe.hetHieuLuc.length === 0 && cnThayTheHopLe.soKhopA === 1,
-  JSON.stringify({ cnHoaChatCu, cnGpNkCu, cnKddvCu, cnAnTrongNgoac, cnThayTheHopLe }));
+  JSON.stringify({ cnHoaChatCu, cnGpNkCu, cnKddvCu, cnAnTrongNgoac, cnSauDauPhay, cnThayTheHopLe }));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
