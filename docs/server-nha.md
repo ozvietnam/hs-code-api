@@ -1,5 +1,7 @@
 # Bàn giao: dựng `hs-code-api` trên server nhà
 
+> **Cập nhật hiện hành (`13/12/2026`):** Tài liệu bàn giao gốc bên dưới viết ngày `07/09/2026` trước khi gỡ Vercel. Thực tế hiện nay Vercel đã gỡ hẳn từ `09/10/2026`; kho có `16` handler trong `api/*.js`, `~1 GB` dữ liệu tĩnh trong `data/` (không tính `data/oz-export/`), chạy `server.js` trên Coolify (kèm Postgres cho bảng runtime/duyệt) và phối hợp kiến trúc `5` Đạo Cloudflare (`docs/van-hanh/luong-5-dao-cloudflare.md`).
+
 **Người nhận:** dev quản lý server nhà · **Người viết:** Claude · **Ngày:** 2026-09-07
 **Bối cảnh:** Vercel Pro đã huỷ. Mặt công khai chuyển sang CDN tĩnh (xem
 `docs/backlog/06-static-cdn.md`). Tài liệu này chỉ nói về **phần còn lại** —

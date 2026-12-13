@@ -4,16 +4,16 @@ Mọi thay đổi đi qua PR (không đẩy thẳng `main`). **Sắp sửa `api/
 
 ## Mục tiêu & Kiến trúc
 
-- **Dịch vụ HTTP API** cho `erp-xnk`, Cổng OZ và bot gọi sang: xác định mã HS (`POST /api/classify`, `/api/suggest`, `/api/identify`), tra thuế (`GET /api/tax?hs=X`), sinh mô tả tờ khai TT 39/2018 (`POST /api/describe`). Track B công khai + landing SEO đã hoãn vô thời hạn (#34).
-- **Runtime:** Handler serverless-style (`api/*.js`) chạy qua `server.js` + `routes.json` (Docker/Coolify, domain `hs-kb.uythacnhapkhau.com`, đã gỡ Vercel 09/10/2026). **Nguồn sự thật là GitHub `ozvietnam/hs-code-api`** (Gitea ERP chỉ đồng bộ dữ liệu tĩnh một chiều).
+- **Dịch vụ HTTP API & Nền tảng tra mã (`#2962`):** Cung cấp API cho `erp-xnk`, Cổng OZ và chatbot/MCP (`POST /api/classify`, `/api/suggest`, `/api/identify`, `/api/describe`, `GET /api/tax?hs=X`), kết hợp kiến trúc nền tảng 5 Đạo Cloudflare (`ADR-0016` / `cloudflare/5-dao/`). Track B công khai + trang SEO đã hoãn vô thời hạn (`#34`).
+- **Runtime:** `16` handler trong `api/*.js` chạy qua `server.js` + `routes.json` (Docker/Coolify trên máy chủ `.120`, tên miền `hs-kb.uythacnhapkhau.com`, đã gỡ Vercel `09/10/2026`), cùng 2 Worker Cloudflare (`cloudflare/5-dao/{cua,dao}-worker.mjs`) đọc D1. **Nguồn sự thật là GitHub `ozvietnam/hs-code-api`** (Gitea ERP chỉ đồng bộ dữ liệu tĩnh một chiều).
 - **Dữ liệu:** Bảng tra tĩnh JSON trong `data/` + Postgres cho dữ liệu ghi lúc chạy / bảng chỉ đọc được duyệt (`data/rui-ro-phan-loai/qd-2079.json`). Tìm ngữ nghĩa nhúng (`lib/embed-pool.js`, `Xenova/multilingual-e5-small`) đi sau cờ `HS_EMBED_POOL` (mặc định TẮT, xem `data/luat/bang-co.json`).
 - **Chuỗi LLM & Quyền riêng tư (`lib/llm-tier.js`, `lib/llm.mjs`, `lib/llm-privacy.js`):** MiniMax trả phí (`MiniMax-M2.7-highspeed`) → DeepSeek → Hermes → OpenRouter → Gemini free (`GEMINI_FREE_KEYS`) → khóa Gemini trả phí (`GEMINI_TRA_PHI_CHOT_CUOI`). Dữ liệu chỉ mô tả hàng hóa bọc `withHangHoa()` (phụ thuộc env `HS_KHACH_MO_CHUOI_AI`); dữ liệu tờ khai thật (`declaration-sheet`, `dispute-draft`, `declaration-check`, `data/oz-export/`, `oz-gold`, `HS_INTERNAL_CALLERS`, `locTheoQuyen`, `lib/ho-so/*` dùng câu Oz) **LUÔN bọc `withPrivateData()`** → chỉ đi `LLM_NO_TRAIN_PROVIDERS`, hết thì trả `NO_PRIVATE_LLM`. Batch trên tờ khai Oz đặt `HS_LLM_PRIVATE_ALL=true`. Chi tiết `HS_GEMINI_FREE_CHO_KHACH` ghi ở `bang-co.json`.
 
 ## Cấu trúc mã chính
 
-- `api/` (15 tệp handler, gộp route qua `routes.json` — `dataset.js`, `tariff.js`; `requireAuth(req, res)` mặc định kín trừ allowlist ở `lib/public-access.js` và 4 endpoint AI công khai qua `requireAuthOrPublicLlm` / `HS_PUBLIC_LLM=false`).
-- `lib/` (mã nghiệp vụ: `data.js`, `data-paths.js`, `hs-tree.js`, `hs-tree-sources.js`, `nguon-loai.js`, `bieu-thue.js`, `so-tay.js`, `so-tay-runtime.js`, `engine-loop.js`, `classify.js`, `gir.js`, `legal-basis.js`, `tax-mapper.js`, `search-utils.js`, `tri-thuc/*`, `do-thi/*`).
-- `data/`, `scripts/`, `public/admin/`, `tests/` (`data/oz-export/` gitignored chứa dữ liệu riêng tư; `data/wco-op/` công khai từ 11/10/2026 kèm `lib/wco-op.js#BAN_QUYEN`).
+- `api/` (`16` tệp handler, gộp route qua `routes.json` — `dataset.js`, `tariff.js`; `requireAuth(req, res)` mặc định kín trừ allowlist ở `lib/public-access.js` và 4 endpoint AI công khai qua `requireAuthOrPublicLlm` / `HS_PUBLIC_LLM=false`).
+- `lib/` (mã nghiệp vụ: `data.js`, `data-paths.js`, `hs-tree.js`, `hs-tree-sources.js`, `nguon-loai.js`, `bieu-thue.js`, `so-tay.js`, `so-tay-runtime.js`, `engine-loop.js`, `classify.js`, `gir.js`, `legal-basis.js`, `tax-mapper.js`, `search-utils.js`, `tri-thuc/*` Móng v2 & `bo-di-bac/`, `do-thi/*`, `cloudflare/*`).
+- `cloudflare/5-dao/`, `data/` (`~1 GB` không tính `data/oz-export/`), `scripts/`, `public/admin/`, `tests/` (`data/oz-export/` gitignored chứa dữ liệu riêng tư; `data/wco-op/` công khai từ 11/10/2026 kèm `lib/wco-op.js#BAN_QUYEN`).
 
 ## Workflow sửa mã & Luật bất biến
 

@@ -1,5 +1,7 @@
 # Chạy hs-code-api trên Coolify (server nhà) — thay Vercel
 
+> **Cập nhật hiện hành (`13/12/2026`):** Việc chuyển từ Vercel sang Coolify đã hoàn tất từ `09/10/2026`. Mục `4. Chuyển đổi an toàn` bên dưới là tài liệu lịch sử của giai đoạn cắt chuyển song song; hiện tại hệ thống chạy trực tiếp trên Coolify (`server.js` + `routes.json`, `16` handler `api/*.js`) kết hợp `5` Đạo Cloudflare (`docs/van-hanh/luong-5-dao-cloudflare.md`).
+
 CEO chốt 29/09/2026: bỏ Vercel, chạy trên Coolify của server nhà. GitHub
 `ozvietnam/hs-code-api` vẫn là nguồn sự thật; Coolify build từ nhánh `main`.
 

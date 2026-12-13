@@ -1,23 +1,28 @@
-# Bàn Giao Ca Sống — `hs-code-api` (`10/12/2026` ca sáng)
+# Bàn Giao Ca Sống — `hs-code-api` (`13/12/2026`)
 
-> **Luật giữ kho nhẹ:** Luôn giữ `<= 50` dòng (`< 4 KB`). Lịch sử cũ xem [`lich-su/activeContext-2026-11-den-07-12.md`](lich-su/activeContext-2026-11-den-07-12.md); lộ trình xem [`roadmap.md`](roadmap.md).
+> **Luật giữ kho nhẹ:** Luôn giữ `<= 50` dòng (`< 4 KB`, `0` ký tự phần trăm). Lịch sử cũ xem [`lich-su/activeContext-2026-11-den-07-12.md`](lich-su/activeContext-2026-11-den-07-12.md); lộ trình xem [`roadmap.md`](roadmap.md).
 
-## 1. Mốc kho `origin/main` (`0022fa9a9`, `10/12/2026` ca sáng)
+## 1. Mốc kho `origin/main` (`cd8c3e8f3`, `13/12/2026`)
 
-- **`5` Đạo Cloudflare (`CF-1 -> CF-5` xong trong kho):** `CF-1..CF-4` (`#2910,#2913,#2916,#2918` `fdd49ad17`) và `CF-5` `#2932` (`3b1595c9b`, `oz-b0-tra` Bước `0`, [`yeu-cau-2026-12-09-cam-phich-oz-b0-tra-song-song.md`](viec/yeu-cau-2026-12-09-cam-phich-oz-b0-tra-song-song.md)). Trên `.131`: `bundleSha 43f811d7...`, `0` lệch chữ luật, `198/200` `D1`, `32/32` vận hành, `tk2 = oz-hs-luat-thu`, nạp rải `4` ngày `D1`. Xem [`luong-5-dao-cloudflare.md`](van-hanh/luong-5-dao-cloudflare.md).
-- **Chuỗi tốc độ `P1a` (`#1830`, `5060-agy`, `0` đổi `SHA-256`):** Đã gộp `15` PR trên `main`: `#2930` (`c54915001` `H4` `13,8x`), `#2929` (`115a1f5e3` `timThucThe` `58,5x`), `#2934` (`eb95cefd3` `searchCandidates` `4,96x`), `#2933` (`f836a1268` `goiBac` `7,2x–7,6x`), `#2940` (`48864628d` `phaiDoc` `64,1x–66,4x`), `#2941` (`1620cbac8` `chi-muc` `FTS5` `16,2x`/`3,63x`), `#2942` (`93e979e9c` `dan-chieu` `6,6x`), `#2943` (`7992b8759` `dung-bang-canh` `1,55x–1,60x`), `#2945` (`430f676ee` `tieu-chi-6` `4,96x`), `#2946` (`e9da2cc9a` `tang-khong-ma` `16,6x–21,2x`), `#2947` (`bffe0b861` `dinh-tuyen-loai-khac` `diBacPhanLoai` `2,56x`), `#2948` (`b0dd1693b` `lien-tuong` `0`-ULP `1,46x` lạnh / `30.178x` ấm), `#2949` (`530c7b03d` `precedent-search` `0`-ULP `6,42x`), `#2950` (`982ad4fb3` `confusion-pairs` `14,9x`/`48,7x`/`254x`), `#2951` (`0022fa9a9` `hop-nhat-ung-vien` cầu nối `37x–40,6x` / tổng `1,30x`).
-- **Bước `0` (`#2863`), sửa lỗi & bản đồ:** Đã gộp `#2931` (`6e4bfd39d`, cờ `HS_TIEN_LE_GIU_DAU` `#2927`), `#2944` (`f5ef31492`, đồng bộ bản đồ mốc trước), trọn `10` lô `#2863` đợt mới (`#2921..#2925,#2935..#2939`, `0` PR `#2863` còn mở) và `#2926` (`data/trade-synonyms.json`); giữ đóng băng `146` lô Hàng B. `.120` thu thập `3/3` luồng `shadow` tới `2026-12-14`.
+- **Mục tiêu duy nhất (`#2962`, CEO chốt `11/12`):** Hoàn thiện `4` mảng nền tảng (**Móng v2, Bước `0`, `API`, `5` Đạo Cloudflare** `ADR-0016`) phục vụ `MCP` và chatbot; cỗ máy cũ (`lib/engine-loop.js`) chỉ bảo trì pháp lý/sự cố. Đã đóng `81` thẻ/PR cũ ngày `11/12`.
+- **`5` Đạo Cloudflare & Gia cố nền (`#2959..#2972` đã gộp):**
+  - `#2963` (`ef412e689` + `#2970` `ee0c1b34f`): sửa xếp hạng `searchByTen` trong `lib/plhq-registry.js` và đồng bộ `plhq-sync` (`3.527` văn bản).
+  - `#2964` (`d99f6cb59`): Bước `0` trần `2` không dừng trước bậc `4` (hết `79/250` ca bị giữ oan).
+  - `#2965` (`7bab608da`): rút gọn `AGENTS.md` dưới `6 KB`, khử trùng với `CLAUDE.md`.
+  - `#2966`, `#2967`, `#2959`: sửa ca `#2956`, `#2957`, `#2958` (`41/2026/TT-BXD`, bông mút `96162000`, cặp `7307`, bảng tư vấn không bật `review.needed`).
+  - `#2968` (`5064ee816`): Đạo `5` đủ trường `GET /api/tax` (`11.871` mã), lật vách đá `31/12/2026` động, nối sổ bóng `5` Đạo sang `ngu-dem`.
+  - `#2971` (`632945fd3`) & `#2969` (`618d7feba`): tách `lib/tri-thuc/bo-di-bac.js` thành `8` mô-đun `<= 600` dòng; gia hạn xét `HS_BONG_TRI_THUC_E_A` sang `2026-12-22`.
+  - `#2972` (`cd8c3e8f3`): soát hạn `31/12/2026` cho `vatReduction` (`174/2025/NĐ-CP`) và `mfnTemporaryFuel` (`43/2026/NQ-CP`) ngày `13/12/2026` (`tariff` và `ktcnLists` còn `DUE`).
+- **Tốc độ `P1a` (`#1830`, `5060-agy`):** Đã gộp trọn `18` PR (`#2929..#2955`, `0` đổi `SHA-256`).
 
-## 2. Danh sách `PR` đang mở thực tế trên GitHub (`4` PR tồn cũ, ngoài `#2952`)
+## 2. Hàng đợi `PR` & Thẻ đang mở (`13/12/2026`)
 
-| PR | Trạm | Nội dung | Trạng thái |
+| Hạng mục | Trạm | Nội dung | Trạng thái |
 |---|---|---|---|
-| **`#2706, #2731, #2734, #2740`** | Các trạm | `4` PR tồn cũ (`#2740` nhãn `tra-tho`); bên cạnh PR bản đồ `#2952` | Dọn sau khi ổn định `P1` |
+| **`#2973`** | `5060-agy` | `api/notes`: không bịa phân nhóm không tồn tại, tuỳ chọn ẩn `nutLuat` (`#2956`) | Đang mở (`0` `tra-tho`) |
+| **`#2748`, `#2739`, `#2741`** | `gpu-nha-agy` | Số hoá Chú giải Ch.`98` (`chuong:98:cg:1:1`), phủ `chot` `5` chương cuối (`96/96` chương chuẩn), chuẩn vai trò câu bậc `4` | Đợt dọn Móng v2 `13/12` |
 
-## 3. Việc ưu tiên kế tiếp (`P1 -> P4` & `.131`)
+## 3. Việc ưu tiên kế tiếp (`#2962` & Mốc `31/12/2026`)
 
-- **`P1a` (`.120` & `5060-agy`):** `.120` thu thập `3` luồng `shadow` tới `2026-12-14` (`GET /api/admin/xet-moc-bong-p1a`); `5060-agy` tiếp `#1830` sau `15` PR tốc độ đã gộp và chốt `oz-b0-tra` `.120` khi `QT` bật.
-- **`P1b` (`gpu-nha-agy`):** Theo dõi bóng `S5` (`/api/admin/bong-s5-hoi-dap`).
-- **`.131` (`QT` / `mac-agy`):** Nạp rải `4` ngày `D1` (`tk2 = oz-hs-luat-thu`) theo [`yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md`](viec/yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md), triển khai Worker sống & mở `CHE_DO_CHUYEN_TAI`.
-- **`P2` (`hitachi-agy` / `mac-agy` / `5060-agy`):** Chạy lô hậu kiểm tờ khai `ERP` 2 trục bằng công cụ `#2919`.
-- **`P3` (`PLHQ` / `gpu-nha-agy`):** Giữ cổng vách đá `31/12/2026` (`174/2025/NĐ-CP`, `43/2026/NQ-CP`).
+- **Cloudflare `5` Đạo (`.131` / `QT` / `mac-agy`):** Nạp đủ `D1` `5` Đạo lên `10` tài khoản `oz-cf`, triển khai `cloudflare/5-dao/{cua,dao}-worker.mjs`, bật chạy bóng & đối chiếu `200` ca với máy nhà (`M2`), đo thời gian từ Việt Nam.
+- **Bảo trì pháp lý & khách (`M1`, `#2956..#2958`, `#243`, `#1475`):** Giữ cổng vách đá `31/12/2026`, soát lại `tariff` & `ktcnLists` đang `DUE`, hoàn tất các mục còn lại của `#2956/#2957` và `#2586` (Chú giải `2` Phần XVI trong bộ đi bậc).
