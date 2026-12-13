@@ -1227,6 +1227,20 @@
       "dieuKienBat": "ĐANG TẮT. Đổi prompt vòng 1 (L1): chỉ bật sau khi QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên các ca ERP có facts[] (ca chuẩn OZ-2026-0560 'Dây thun TPU' 39269099) — so mã đầu, số câu hỏi còn lại và số lượt LLM với cờ tắt."
     },
     {
+      "ten": "HS_GHEP_CHUOI",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "S9 / ADR-0021: bộ ghép chuỗi (thứ tự đọc, cửa câu hỏi S8, bộ đi bậc, luật dừng S7) xét lượt /api/classify của kênh chữ tự do qua Cổng (chatbot Lễ tân) TRƯỚC động cơ, 0 lượt LLM. Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay kèm một câu; không thì động cơ chạy như cũ và phản hồi mang thêm khối ghepChuoi. Phạm vi theo danh sách trắng: thân yêu cầu chỉ mang tên hàng, chất liệu, công dụng; lượt ERP (luôn mang thêm attributes, thongSo, facts hoặc trường khác), debug và bench không bị đụng. Chỉ on mới bật.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/noi-ghep-chuoi.js",
+        "doan": "env['HS_GHEP_CHUOI']) || '').trim().toLowerCase() === 'on';"
+      },
+      "dieuKienBat": "ĐANG TẮT trong mã. CEO chỉ đạo ngày 13/12/2026 bật trên máy thật để thử trực tiếp trên chatbot.uythacnhapkhau.com. Số đo trước khi bật (thước đo hội thoại, 1.815 ca, khách hoàn hảo và khách đối kháng): 0 ca chốt sai. Tắt lại bằng cách bỏ biến môi trường; đầu ra khi tắt trùng với bản trước khi có đầu nối."
+    },
+    {
       "ten": "HS_GIU_CONG_SUAT_VA_LOC_DC",
       "macDinh": "tắt",
       "macDinhBat": false,
