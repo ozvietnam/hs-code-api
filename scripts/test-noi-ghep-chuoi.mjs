@@ -88,8 +88,10 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
 {
   const r = await goi('xyz', []);
   kiem('không có ứng viên: không hỏi ngay, để động cơ chạy; khối ghi rõ chặng', r.hoiNgay === false && r.khoi.chang === 'BO_DI_BAC_TU_DAU');
-  const loi = await N.hoiTruocBangGhepChuoi({ attrs: { tenHang: 'Thép cán phẳng' }, kenhGoi: 'cong-oz', body: {}, env: BAT, tuyChon: null });
-  kiem('lỗi trong đầu nối: không ném ra ngoài, để động cơ chạy, có ghi lỗi hoặc ghi chặng', loi && loi.hoiNgay === false && Boolean(loi.khoi.loi || loi.khoi.chang));
+  const loi = await N.hoiTruocBangGhepChuoi({ attrs: { tenHang: 'Thép cán phẳng' }, kenhGoi: 'cong-oz', body: {}, env: BAT, tuyChon: { lapCacTruongHop: async () => { throw new Error('phễu hỏng'); } } });
+  kiem('lỗi trong đầu nối: không ném ra ngoài, để động cơ chạy, có ghi lỗi hoặc ghi chặng', loi && loi.hoiNgay === false && Boolean(loi.khoi.loi || loi.khoi.loiBac4) && String(loi.khoi.loi || loi.khoi.loiBac4).includes('phễu hỏng'));
+  const khongTuyChon = await N.hoiTruocBangGhepChuoi({ attrs: { tenHang: 'xy' }, kenhGoi: 'cong-oz', body: {}, env: BAT, tuyChon: null });
+  kiem('tuỳ chọn rỗng không làm hỏng đầu nối', khongTuyChon && typeof khongTuyChon.hoiNgay === 'boolean');
   kiem('tên hàng quá ngắn: bỏ qua', (await goi('a')) === null || (await goi('a')).hoiNgay === false);
 }
 {
@@ -98,6 +100,54 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   kiem('không hỏi quá số câu đang có; hết câu hoặc hết lượt thì để động cơ chạy', r.hoiNgay === false);
   kiem('khi để động cơ chạy: tên hàng cho động cơ ghi từng cặp câu hỏi và câu trả lời, không để câu trả lời cộc lốc', typeof r.tenHangChoDongCo === 'string' && r.tenHangChoDongCo.startsWith('Thép không hợp kim cán phẳng | Hỏi: ') && r.tenHangChoDongCo.includes('Trả lời: a b') && r.tenHangChoDongCo.length <= 1200);
   kiem('lượt đầu chưa có bổ sung: không đổi tên hàng của động cơ', (await goi('Động cơ và sách', ['8501', '4901'])).tenHangChoDongCo === undefined);
+}
+// ── Bốn lỗi lộ ra khi thử trên chatbot thật ngày 14/12/2026 ──
+{
+  // (1) Hỏi lặp: "máy khoan cầm tay" — một lần trả lời "có" là đủ, không bị hỏi ba lần cùng một ý.
+  const KHOAN = ['8467', '8465', '8459', '8464', '8205'];
+  const k1 = await goi('Máy khoan cầm tay', KHOAN);
+  const cauK1 = k1.than.nextAction.questions[0].questionVi;
+  const giong = (a, b) => { const A = new Set(a.toLowerCase().split(/\s+/)); const B = new Set(b.toLowerCase().split(/\s+/)); return [...A].filter((x) => B.has(x)).length / new Set([...A, ...B]).size; };
+  let ten = 'Máy khoan cầm tay'; const daHoi = [cauK1]; let r = k1;
+  for (let i = 0; i < 6 && r.hoiNgay; i += 1) { ten = `${ten} | Bổ sung: có`; r = await goi(ten, KHOAN); if (r.hoiNgay) daHoi.push(r.than.nextAction.questions[0].questionVi); }
+  kiem('máy khoan cầm tay, khách luôn trả lời "có": không có hai câu nào gần như trùng chữ nhau trong cả cuộc hỏi', daHoi.every((a, i) => daHoi.slice(0, i).every((b) => giong(a, b) < 0.8)), JSON.stringify(daHoi).slice(0, 400));
+  kiem('máy khoan cầm tay: nhiều nhất hai câu ở chặng nhóm rồi tới lượt động cơ, 84.67 còn sống', daHoi.length <= 2 && r.hoiNgay === false && r.khoi.nhomConLai.includes('8467'), `${daHoi.length} câu`);
+
+  // (2) Câu dài hơn chỗ kênh hiển thị được: không hỏi, có ghi lý do.
+  const DEN = ['8539', '9405', '8541', '8509', '8513'];
+  const d1 = await goi('Bóng đèn LED', DEN);
+  const moiCau = [];
+  let rd = d1; let tenD = 'Bóng đèn LED';
+  for (let i = 0; i < 6 && rd.hoiNgay; i += 1) { moiCau.push(rd.than.nextAction.questions[0].questionVi); tenD = `${tenD} | Bổ sung: không rõ lắm`; rd = await goi(tenD, DEN); }
+  kiem('không câu nào gửi khách dài quá trần của kênh', N.DAI_CAU_KENH === 160 && [...daHoi, ...moiCau].every((c) => c.length <= N.DAI_CAU_KENH));
+  kiem('câu quá dài được ghi là bị bỏ kèm lý do, không biến mất im lặng', (d1.khoi.cauBoQua || []).some((x) => x.lyDo === 'QUA_DAI_CHO_KENH'), JSON.stringify(d1.khoi.cauBoQua || []).slice(0, 200));
+  kiem('bóng đèn LED: không còn câu chọn giữa hai vế với lựa chọn Có / Không', moiCau.every((c) => !/\) hay nguồn sáng/.test(c)), JSON.stringify(moiCau).slice(0, 300));
+
+  // (3) Động cơ không hỏi lại câu khách đã được hỏi.
+  const than = { status: 'NEED_FACTS', nextAction: { type: 'ASK_USER', questions: [
+    { questionVi: 'Hàng có phải là "Đèn LED dải" không? (phải → nhóm 94.05, không thuộc nhóm 85.39)' }, { questionVi: 'Hàng có phải là "Loại đầu đèn ren xoáy" không?' }] } };
+  const loc = N.boCauDaHoi(than, ['Hàng có phải là "Đèn LED dải" không?']);
+  kiem('câu của động cơ trùng câu đã hỏi ở chặng ghép chuỗi bị bỏ; câu khác giữ nguyên; không sửa đầu vào', loc.nextAction.questions.length === 1 && loc.nextAction.questions[0].questionVi.includes('ren xoáy') && than.nextAction.questions.length === 2 && loc.status === 'NEED_FACTS');
+  kiem('CA NGƯỢC: nếu bỏ xong không còn câu nào thì giữ nguyên như động cơ trả', N.boCauDaHoi({ nextAction: { questions: [{ questionVi: 'Hàng có phải là "Đèn LED dải" không? (…)' }] } }, ['Hàng có phải là "Đèn LED dải" không?']).nextAction.questions.length === 1);
+  kiem('CA NGƯỢC: không có câu đã hỏi, thân không có câu hỏi, hoặc chữ đã hỏi quá ngắn thì không đổi gì', N.boCauDaHoi(than, []) === than && N.boCauDaHoi(than, null) === than && N.boCauDaHoi({ results: [] }, ['Hàng có phải là "Đèn LED dải" không?']).results.length === 0 && N.boCauDaHoi(than, ['Hàng']) === than && N.boCauDaHoi(null, ['abc']) === null);
+  const xong2 = await goi('Thép không hợp kim cán phẳng | Bổ sung: a b | Bổ sung: c d | Bổ sung: e f | Bổ sung: g h | Bổ sung: i k');
+  kiem('khi tới lượt động cơ: đầu nối trao chữ đầy đủ của các câu đã hỏi để lọc câu trùng', xong2.hoiNgay === false && Array.isArray(xong2.cauDaHoi) && xong2.cauDaHoi.length >= 1 && xong2.cauDaHoi.every((c) => c.length > 12 && c.endsWith('?')), JSON.stringify(xong2.cauDaHoi || null).slice(0, 200));
+
+  // (4) Câu trả lời trần không vào chữ tìm nhóm; chữ bổ sung có nội dung riêng thì vào.
+  const thay = [];
+  const pheu = { lapCacTruongHop: async (chu) => { thay.push(String(chu)); return { thuTuDoc: THEP }; } };
+  const tran = await goi('Thép không hợp kim cán phẳng | Bổ sung: khoảng 500 mm', THEP, { tuyChon: pheu });
+  kiem('câu trả lời trần ("khoảng 500 mm") được đọc thành dữ kiện và không lọt vào chữ phễu đọc', thay.length >= 2 && thay.every((c) => !/500/.test(c)) && tran.khoi.nhomDaLoai.length > 0, JSON.stringify(thay).slice(0, 200));
+  thay.length = 0;
+  const pheuSua = { lapCacTruongHop: async (chu) => { thay.push(String(chu)); return { thuTuDoc: SUA }; } };
+  const coA = await goi('Viên sữa | Bổ sung: có ạ', SUA, { tuyChon: pheuSua });
+  kiem('trả lời "có ạ" cũng không lọt vào chữ phễu đọc, dữ kiện vẫn đứng được', thay.length >= 2 && thay.every((c) => !/có ạ/.test(c)) && coA.khoi.nhomDaLoai.length === 1, JSON.stringify(thay).slice(0, 200));
+  thay.length = 0;
+  const dai = await goi('Thép không hợp kim cán phẳng | Bổ sung: 500 mm, loại cuộn dày 2 ly dùng làm mái tôn lợp nhà xưởng', THEP, { tuyChon: pheu });
+  kiem('CA NGƯỢC: chữ bổ sung có nội dung riêng vẫn vào chữ phễu đọc', thay.some((c) => /mái tôn/.test(c)), JSON.stringify(dai.khoi.nhomDaLoai.map((x) => x.ma)));
+  thay.length = 0;
+  await goi('Thép không hợp kim cán phẳng | Bổ sung: hàng này của Hòa Phát', THEP, { tuyChon: pheu });
+  kiem('CA NGƯỢC: chữ bổ sung không đọc ra câu trả lời vẫn vào chữ phễu đọc', thay.some((c) => /Hòa Phát/.test(c)));
 }
 
 xong();
