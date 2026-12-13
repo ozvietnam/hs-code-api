@@ -73,6 +73,39 @@ const R1_SOCKET = { product: { nameVi: 'ổ cắm điện âm tường', nameEn:
 r = await run({ tenHang: '86型墙壁暗装电源插座带开关五孔面板家用', nameZh: '86型墙壁暗装电源插座带开关五孔面板家用', specs: '额定电流: 10A; 额定电压: 250V' }, [R1_SOCKET, { decision: 'CHOT', hs: '85366932', confidence: 80, reason: 'ổ cắm', basis: [{ stream: 'SAN_PHAM', claim: 'ổ cắm 10A', evidence: '额定电流: 10A' }], conditions: [], alternatives: [], questions: [] }]);
 check('bảng 8536 đã duyệt ghi đè → RESOLVED_BY_TABLE 85366992', r.status === 'RESOLVED_BY_TABLE' && r.results[0]?.hs === '85366992' && r.results[0].resolverOverride?.from === '85366932', JSON.stringify([r.status, r.results.map((x) => x.hs)]));
 
+// 4b. Bảng quyết định CHƯA duyệt (8412) chỉ về mã khác → CHỈ TƯ VẤN (ADR-0017, đo trên ERP 10/12/2026: xi lanh khí nén
+// chốt 84123100 độ tin 98 bị gắn "cần chuyên viên" vì bảng 8412 chưa duyệt đọc chữ "linh kiện" thành BỘ PHẬN → 84129090).
+// Cơ chế: cờ review chỉ phụ thuộc `verified` của bảng — ca ngược bên dưới bật verified cho đúng bảng đó thì bảng ghi đè.
+{
+  const fs = require('fs');
+  const path = require('path');
+  const dt = require('../lib/decision-tables');
+  const R1_CYL = { product: { nameVi: 'xi lanh khí nén', nameEn: 'pneumatic cylinder', nameZh: '', purpose: 'tạo chuyển động tịnh tiến bằng khí nén', mechanism: 'khí nén', material: 'hợp kim nhôm', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8412', subheading6: '841231', why: 'xi lanh khí nén tịnh tiến', confidence: 95 }], verify: { searchVi: ['xi lanh khí nén'], codes8: ['84123100', '84129090'], micQuery: 'pneumatic cylinder', unknowns: [] } };
+  const R2_CYL = { decision: 'CHOT', hs: '84123100', confidence: 98, reason: 'xi lanh khí nén chuyển động tịnh tiến', basis: [{ stream: 'SAN_PHAM', claim: 'xi lanh khí nén', evidence: 'Xi lanh khí nén' }], conditions: [], alternatives: [], questions: [] };
+  const CYL = { tenHang: 'Xi lanh khí nén RMT20-300SA-AV (linh kiện máy tự động hóa)' };
+  check('tiền đề: bảng 8412 thật đang CHƯA duyệt và chỉ về 84129090 với tên hàng này', dt.loadTable('8412')?.verified === false && dt.resolveHeading('8412', { text: CYL.tenHang }).hs === '84129090');
+  r = await run(CYL, [R1_CYL, R2_CYL]);
+  const noteAdv = r.decisionAdvisory?.noteVi || '';
+  check('bảng chưa duyệt khác mã → mã động cơ giữ nguyên 84123100, độ tin 98 không bị hạ, trạng thái REVIEW', r.status === 'REVIEW' && r.results[0]?.hs === '84123100' && r.results[0].confidence === 98 && !r.results[0].resolverOverride, JSON.stringify([r.status, r.results.map((x) => [x.hs, x.confidence])]));
+  check('… KHÔNG bật review.needed, review.reasons không có chữ của bảng', r.review.needed === false && !r.review.reasons.some((x) => /Bảng quyết định/.test(x)), JSON.stringify(r.review));
+  check('… chữ tư vấn vẫn tới bên gọi: decisionAdvisory (hs, agrees=false, tableVerified=false, noteVi) + antiPatternWarnings', r.decisionAdvisory?.hs === '84129090' && r.decisionAdvisory.agrees === false && r.decisionAdvisory.tableVerified === false && /chưa CEO duyệt — chỉ tư vấn, không đổi mã/.test(noteAdv) && r.antiPatternWarnings.some((w) => w.description === noteAdv), JSON.stringify(r.decisionAdvisory));
+  check('… mã bảng có mặt trong results để chọn (source decision-table-advisory, không đứng đầu)', r.results.some((x, i) => i > 0 && x.hs === '84129090' && x.source === 'decision-table-advisory' && x.tableVerified === false));
+  // Ca ngược: CÙNG bảng, CÙNG tên hàng, chỉ đổi verified=true (bản sao trong thư mục dữ liệu tạm) → bảng ghi đè như 8536.
+  const src = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/decision-tables/8412.json'), 'utf8'));
+  const dir = path.join(process.env.HS_DATA_DIR, 'decision-tables');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, '8412.json');
+  fs.writeFileSync(file, JSON.stringify({ ...src, verified: true, verifiedBy: 'test', verifiedAt: '2026-12-11' }));
+  dt._reset();
+  try {
+    r = await run(CYL, [R1_CYL, R2_CYL]);
+    check('ca ngược: bảng 8412 ĐÃ duyệt → ghi đè RESOLVED_BY_TABLE 84129090, không còn decisionAdvisory', r.status === 'RESOLVED_BY_TABLE' && r.results[0]?.hs === '84129090' && r.results[0].resolverOverride?.from === '84123100' && r.decisionAdvisory == null, JSON.stringify([r.status, r.results.map((x) => x.hs), r.decisionAdvisory]));
+  } finally {
+    fs.rmSync(file, { force: true });
+    dt._reset();
+  }
+}
+
 // 5. Câu trích bịa → chặn; AI vẫn bịa → sau trần vòng → NEEDS_EXPERT/NEED_FACTS, không chốt
 const BIA = { decision: 'CHOT', hs: '84672900', confidence: 90, reason: 'dụng cụ có động cơ điện', basis: [{ stream: 'SAN_PHAM', claim: 'có động cơ điện', evidence: '电动机 220V' }], conditions: [], alternatives: [], questions: [] };
 // 5a. HS_MAX_VONG_SUA=off → trần cũ MAX_ROUNDS = 4 (hai vòng sửa).
