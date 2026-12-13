@@ -13,7 +13,10 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { lookupTradeTerms } = require(path.join(ROOT, 'lib', 'trade-synonyms.js'));
-const { searchCandidates } = require(path.join(ROOT, 'lib', 'search-utils.js'));
+const { searchCandidates, detectQueryMaterials, whenMaterialBoost, TRADE_WHEN_MATERIAL_BOOST } = require(path.join(ROOT, 'lib', 'search-utils.js'));
+const { filterTradeAnchoredTail } = require(path.join(ROOT, 'lib', 'search-low-confidence.js'));
+const { breadcrumbOf } = require(path.join(ROOT, 'lib', 'hs-breadcrumb.js'));
+const searchHandler = require(path.join(ROOT, 'api', 'search.js'));
 const cp = require(path.join(ROOT, 'lib', 'confusion-pairs.js'));
 const thesaurus = require(path.join(ROOT, 'data', 'trade-synonyms.json'));
 const tax = require(path.join(ROOT, 'data', 'tax.json'));
@@ -163,18 +166,217 @@ function check(name, cond, detail = '') {
   }
 }
 
-// 4. ReDoS guard (Quy tắc 6b): < 2000 ms cho chuỗi lặp 40000 từ
+// 4. Kiểm thử đầu-cuối /api/search (#2957 Mục 4 & #2956 Mục 5) + hàm thuần lọc đuôi / ưu tiên vật liệu
+async function callSearch(query) {
+  const res = {
+    statusCode: 0,
+    payload: null,
+    headers: {},
+    setHeader(k, v) { this.headers[k] = v; },
+    getHeader(k) { return this.headers[k]; },
+    status(c) { this.statusCode = c; return this; },
+    json(p) { this.payload = p; return this; },
+    end() { return this; },
+  };
+  await searchHandler({ method: 'GET', url: '/api/search', query, headers: {} }, res);
+  return res;
+}
+
 {
+  // 4a. Unit test whenMaterialBoost (phủ định + 5 họ + tránh dương giả đồng)
+  check(
+    '4a. whenMaterialBoost loại mệnh đề phủ định "(không phải thép không gỉ)" khi truy vấn inox (TRADE_WHEN_MATERIAL_BOOST > 0)',
+    TRADE_WHEN_MATERIAL_BOOST > 0
+      && whenMaterialBoost(
+        'chạc ba ren inox 304',
+        'Bằng sắt hoặc thép không đúc (không phải thép không gỉ), đường kính trong dưới 15 cm',
+      ) === 0
+      && whenMaterialBoost('chạc ba ren inox 304', 'Bằng thép không gỉ (inox 304/316)') === TRADE_WHEN_MATERIAL_BOOST
+      && whenMaterialBoost('chạc ba ren sắt khí nén', 'Bằng sắt hoặc thép không đúc (không phải thép không gỉ)') === TRADE_WHEN_MATERIAL_BOOST,
+  );
+  check(
+    '4b. whenMaterialBoost & detectQueryMaterials tránh dương giả đồng (hợp đồng, đồng hồ, đồng bộ, đồng phục, đồng trục, đồng tâm, đồng phân, đồng vị, đồng xu)',
+    whenMaterialBoost('hợp đồng mua bán chạc ba', 'Bằng hợp kim đồng / đồng thau') === 0
+      && whenMaterialBoost('đồng hồ đo áp suất', 'Bằng đồng thau') === 0
+      && whenMaterialBoost('dây đai đồng bộ', 'Đai răng đồng bộ bằng cao su') === 0
+      && whenMaterialBoost('đồng phục công nhân', 'Bằng đồng / brass') === 0
+      && whenMaterialBoost('phích cắm cáp đồng trục', 'Phích cắm / ổ cắm cho cáp đồng trục') === 0
+      && !detectQueryMaterials('cáp đồng trục').dong
+      && !detectQueryMaterials('ống đồng tâm').dong
+      && !detectQueryMaterials('chất đồng phân hóa học').dong
+      && !detectQueryMaterials('đồng vị phóng xạ').dong
+      && !detectQueryMaterials('đồng xu lưu niệm').dong
+      && detectQueryMaterials('chạc ba ren đồng khí nén').dong
+      && whenMaterialBoost('chạc ba ren đồng khí nén', 'Bằng hợp kim đồng / đồng thau') === TRADE_WHEN_MATERIAL_BOOST,
+  );
+  check(
+    '4c. filterTradeAnchoredTail không cắt khi rỗng/thiếu tradeMatches, cắt đúng đuôi điểm thấp ngoài chương neo',
+    filterTradeAnchoredTail([{ hsCode: '03055400', score: 73 }], { tradeMatches: [] }).removed === 0
+      && filterTradeAnchoredTail(
+        [
+          { hsCode: '73079990', score: 355, tradeMatch: { entryId: 'x' } },
+          { hsCode: '73071100', score: 50 },
+          { hsCode: '49119910', score: 120 },
+          { hsCode: '03055400', score: 73 },
+        ],
+        { tradeMatches: [{ candidates: [{ hsCode: '73079990' }] }] },
+      ).results.map((r) => r.hsCode).join(',') === '73079990,73071100,49119910',
+  );
+
+  // 4d. Đầu-cuối "chạc ba ren sắt khí nén" (limit=15)
+  const rSat = await callSearch({ q: 'chạc ba ren sắt khí nén', limit: '15' });
+  const satResults = rSat.payload?.results || [];
+  const satCodes = satResults.map((r) => r.hsCode);
+  const satAsks = rSat.payload?.clarifyingQuestionsVi || [];
+  const item73079990 = satResults.find((r) => r.hsCode === '73079990');
+  check(
+    '4d. GET /api/search "chạc ba ren sắt khí nén" (limit=15) chỉ còn đúng 5 mã phụ kiện ống (0 mã 0305/2517/6201/6202)',
+    rSat.statusCode === 200
+      && satResults.length === 5
+      && satCodes.every((h) => !/^(0305|2517|6201|6202)/.test(h)),
+    satCodes.join(','),
+  );
+  check(
+    '4e. "chạc ba ren sắt khí nén": top 3 đều thuộc 7307 đứng trên 74122091 và 39174000',
+    satCodes.slice(0, 3).every((h) => h.startsWith('7307'))
+      && satCodes.indexOf('74122091') >= 3
+      && satCodes.indexOf('39174000') >= 3,
+    satCodes.join(','),
+  );
+  check(
+    '4f. "chạc ba ren sắt khí nén": bỏ câu hỏi vật liệu thừa, thay bằng câu đúc (7307.19) vs không đúc (7307.99) và giữ câu đường kính trong < 15 cm',
+    satAsks.every((a) => !/^Vật liệu chế tạo .* là gì/i.test(a))
+      && satAsks.some((a) => a.includes('7307.19') && a.includes('7307.99') && /không đúc/i.test(a))
+      && satAsks.some((a) => /đường kính trong dưới 15 cm/i.test(a)),
+    JSON.stringify(satAsks),
+  );
+  check(
+    '4g. "chạc ba ren sắt khí nén": 73079990.breadcrumb.siblingCodes có { hsCode: "73079910", nameVi: "Có đường kính trong dưới 15 cm" }',
+    Array.isArray(item73079990?.breadcrumb?.siblingCodes)
+      && item73079990.breadcrumb.siblingCodes.some(
+        (s) => s.hsCode === '73079910' && s.nameVi === 'Có đường kính trong dưới 15 cm',
+      ),
+    JSON.stringify(item73079990?.breadcrumb?.siblingCodes),
+  );
+
+  // 4h-4j. Biến thể đồng / nhựa / gang / chưa nêu vật liệu
+  const rDong = await callSearch({ q: 'chạc ba ren đồng khí nén', limit: '15' });
+  check(
+    '4h. GET /api/search "chạc ba ren đồng khí nén" đưa 74122091 lên hạng 1 và bỏ câu hỏi vật liệu thừa',
+    rDong.statusCode === 200
+      && rDong.payload?.results?.[0]?.hsCode === '74122091'
+      && (rDong.payload?.clarifyingQuestionsVi || []).every((a) => !/^Vật liệu chế tạo .* là gì/i.test(a)),
+    (rDong.payload?.results || []).map((r) => r.hsCode).join(','),
+  );
+
+  const rNhua = await callSearch({ q: 'chạc ba khí nén nhựa', limit: '15' });
+  check(
+    '4i. GET /api/search "chạc ba khí nén nhựa" đưa 39174000 lên hạng 1 và bỏ câu hỏi vật liệu thừa',
+    rNhua.statusCode === 200
+      && rNhua.payload?.results?.[0]?.hsCode === '39174000'
+      && (rNhua.payload?.clarifyingQuestionsVi || []).every((a) => !/^Vật liệu chế tạo .* là gì/i.test(a)),
+    (rNhua.payload?.results || []).map((r) => r.hsCode).join(','),
+  );
+
+  const rChuaNeu = await callSearch({ q: 'chạc ba khí nén', limit: '15' });
+  check(
+    '4j. GET /api/search "chạc ba khí nén" (chưa nêu vật liệu) VẪN giữ câu hỏi "Vật liệu chế tạo ... là gì"',
+    rChuaNeu.statusCode === 200
+      && (rChuaNeu.payload?.clarifyingQuestionsVi || []).some((a) => /^Vật liệu chế tạo .* là gì/i.test(a)),
+    JSON.stringify(rChuaNeu.payload?.clarifyingQuestionsVi),
+  );
+
+  // 4k-4l. "bông mút trang điểm" (limit=15) và công tắc tatLocDuoiNhieu=1
+  const rBm = await callSearch({ q: 'bông mút trang điểm', limit: '15' });
+  const bmCodes = (rBm.payload?.results || []).map((r) => r.hsCode);
+  check(
+    '4k. GET /api/search "bông mút trang điểm" (limit=15): 96162000 đứng #1, 0 mã 7019*, 0 mã 6907*, 0 mã 4205*',
+    rBm.statusCode === 200
+      && bmCodes[0] === '96162000'
+      && bmCodes.every((h) => !/^(7019|6907|4205)/.test(h)),
+    bmCodes.join(','),
+  );
+  const rBmFull = await callSearch({ q: 'bông mút trang điểm', limit: '15', tatLocDuoiNhieu: '1' });
+  const bmFullCodes = (rBmFull.payload?.results || []).map((r) => r.hsCode);
+  check(
+    '4l. GET /api/search "bông mút trang điểm" với tatLocDuoiNhieu=1 trả đầy đủ đuôi như trước',
+    rBmFull.statusCode === 200
+      && bmFullCodes[0] === '96162000'
+      && bmFullCodes.length > bmCodes.length
+      && bmFullCodes.some((h) => /^(7019|6907|4205)/.test(h)),
+    `${bmCodes.length} vs ${bmFullCodes.length}`,
+  );
+
+  // 4m-4n. Khóa sạch siblingCodes: 0 rò nút ảo ~r, 0 mã ngoài 8 số, 0 nameVi rỗng, không xuất mảng rỗng
+  for (const [hs, expectPresent] of [
+    ['21069069', true],
+    ['12122190', false],
+    ['14019000', true],
+    ['28129000', false],
+  ]) {
+    const rHs = await callSearch({ q: hs, limit: '5' });
+    const hit = (rHs.payload?.results || []).find((x) => x.hsCode === hs);
+    const sibs = hit?.breadcrumb?.siblingCodes;
+    const okShape = expectPresent
+      ? Array.isArray(sibs)
+        && sibs.length > 0
+        && sibs.every((s) => /^\d{8}$/.test(s.hsCode) && !s.hsCode.includes('~r') && typeof s.nameVi === 'string' && s.nameVi.length > 0)
+      : sibs === undefined;
+    check(
+      `4m. GET /api/search?q=${hs}: siblingCodes sạch (${expectPresent ? 'chỉ lá 8 số có nameVi' : 'không xuất mảng rỗng'})`,
+      rHs.statusCode === 200 && Boolean(hit) && okShape,
+      JSON.stringify(sibs),
+    );
+  }
+
+  let badVirtual = 0;
+  let badFormat = 0;
+  let badEmptyName = 0;
+  let totalWithSibs = 0;
+  for (const hs of Object.keys(tax)) {
+    if (!/^\d{8}$/.test(hs)) continue;
+    const crumb = breadcrumbOf(hs);
+    const sibs = searchHandler.buildSiblingCodes(crumb, tax);
+    if (sibs.length > 0) totalWithSibs += 1;
+    for (const s of sibs) {
+      if (String(s.hsCode || '').includes('~r')) badVirtual += 1;
+      if (!/^\d{8}$/.test(String(s.hsCode || ''))) badFormat += 1;
+      if (!s.nameVi || !String(s.nameVi).trim()) badEmptyName += 1;
+    }
+  }
+  check(
+    `4n. Quét toàn bộ biểu thuế (${totalWithSibs} mã có siblingCodes): 0 nút ảo ~r, 0 mã sai 8 số, 0 nameVi rỗng`,
+    totalWithSibs > 0 && badVirtual === 0 && badFormat === 0 && badEmptyName === 0,
+    JSON.stringify({ totalWithSibs, badVirtual, badFormat, badEmptyName }),
+  );
+}
+
+// 5. ReDoS guard (Quy tắc 6b): < 2000 ms cho chuỗi lặp 40000 từ
+{
+  const longBong = 'bông '.repeat(40000);
+  const longChac = 'chạc '.repeat(40000);
+  const longNeg = '(không phải '.repeat(40000);
+
   const t0 = performance.now();
-  searchCandidates('bông '.repeat(40000), { topCandidates: 10 });
+  searchCandidates(longBong, { topCandidates: 10 });
   const searchMs = performance.now() - t0;
 
   const t1 = performance.now();
-  cp.matchByText('chạc '.repeat(40000));
+  cp.matchByText(longChac);
   const matchMs = performance.now() - t1;
 
-  check(`4a. ReDoS searchCandidates("bông ".repeat(40000)) < 2000 ms (đo ${searchMs.toFixed(1)} ms)`, searchMs < 2000);
-  check(`4b. ReDoS matchByText("chạc ".repeat(40000)) < 2000 ms (đo ${matchMs.toFixed(1)} ms)`, matchMs < 2000);
+  const t2 = performance.now();
+  whenMaterialBoost(longChac, longNeg);
+  const matMs = performance.now() - t2;
+
+  const t3 = performance.now();
+  await callSearch({ q: longChac, limit: '15' });
+  const apiMs = performance.now() - t3;
+
+  check(`5a. ReDoS searchCandidates("bông ".repeat(40000)) < 2000 ms (đo ${searchMs.toFixed(1)} ms)`, searchMs < 2000);
+  check(`5b. ReDoS matchByText("chạc ".repeat(40000)) < 2000 ms (đo ${matchMs.toFixed(1)} ms)`, matchMs < 2000);
+  check(`5c. ReDoS whenMaterialBoost(40000 từ lặp) < 2000 ms (đo ${matMs.toFixed(1)} ms)`, matMs < 2000);
+  check(`5d. ReDoS GET /api/search("chạc ".repeat(40000)) < 2000 ms (đo ${apiMs.toFixed(1)} ms)`, apiMs < 2000);
 }
 
 console.log(`${passed}/${passed + failed} passed, ${failed} failed`);
