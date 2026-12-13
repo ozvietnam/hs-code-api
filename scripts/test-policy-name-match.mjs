@@ -67,24 +67,30 @@ check('ministries 90049010 cộng thêm Bộ Y tế (cơ quan ban hành văn b�
 check('ministries 22030091 có BCT (28/2026/TT-BCT), không trùng', mapTaxLookup('22030091').ministries.filter((m) => m.code === 'BCT').length === 1);
 
 // 9. Hồi quy #243: cờ chính sách theo bản chất mặt hàng (xe nâng người, thiết bị áp lực, CCHT, đồ tiếp xúc thực phẩm).
-// 9a. Xe nâng người 22 m trên 84289090, 87059090 (bật 16/2026/TT-BNV + BNV) và 84279000 (đã có HS8 16/2026/TT-BNV, không nhân đôi).
+// 9a. Xe nâng người 22 m trên 84289090, 87059090 (bật 16/2026/TT-BNV + BNV qua luật tách riêng) và 84279000 (đã có HS8 16/2026/TT-BNV, không nhân đôi).
 const xeNang8428 = buildTaxLookup('84289090', { name: 'Xe nâng người 22 m' });
 check(
-  '#243 84289090 "Xe nâng người 22 m" bật 16/2026/TT-BNV (BNV) qua policyByName và cộng BNV vào ministries',
+  '#243 84289090 "Xe nâng người 22 m" bật 16/2026/TT-BNV (BNV) qua bnv-16-2026-xe-nang-nguoi và cộng BNV vào ministries',
   xeNang8428.reviewByName === true
     && xeNang8428.hasActionablePolicy === true
-    && xeNang8428.policyByName?.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.ruleId === 'bnv-16-2026-thiet-bi-an-toan')
+    && xeNang8428.policyByName?.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.ruleId === 'bnv-16-2026-xe-nang-nguoi')
     && xeNang8428.ministries.some((m) => m.code === 'BNV' && m.fromPolicyDoc),
   JSON.stringify({ reviewByName: xeNang8428.reviewByName, policyByName: xeNang8428.policyByName, ministries: xeNang8428.ministries.map((m) => m.code) }),
 );
 const xeNang8705 = mapTaxLookup('87059090', { productNameVi: 'Xe nâng người 22 m' });
 check(
-  '#243 87059090 "Xe nâng người 22 m" bật 16/2026/TT-BNV (BNV) qua policyByName và cộng BNV vào ministries',
+  '#243 87059090 "Xe nâng người 22 m" bật 16/2026/TT-BNV (BNV) qua bnv-16-2026-xe-nang-nguoi và cộng BNV vào ministries',
   xeNang8705.reviewByName === true
     && xeNang8705.hasActionablePolicy === true
-    && xeNang8705.policyByName?.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.ruleId === 'bnv-16-2026-thiet-bi-an-toan')
+    && xeNang8705.policyByName?.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.ruleId === 'bnv-16-2026-xe-nang-nguoi')
     && xeNang8705.ministries.some((m) => m.code === 'BNV' && m.fromPolicyDoc),
   JSON.stringify({ reviewByName: xeNang8705.reviewByName, policyByName: xeNang8705.policyByName, ministries: xeNang8705.ministries.map((m) => m.code) }),
+);
+const xeNangKep8428 = buildTaxLookup('84289090', { name: 'Xe nâng người gắn bình tích áp' });
+check(
+  '#243 84289090 khớp cả 2 luật 16/2026/TT-BNV (xe nâng người + bình tích áp) vẫn tự khử trùng còn đúng 1 dòng soHieu',
+  (xeNangKep8428.policyByName || []).filter((m) => m.soHieu === '16/2026/TT-BNV').length === 1,
+  JSON.stringify(xeNangKep8428.policyByName),
 );
 const xeNang8427 = buildTaxLookup('84279000', { name: 'Xe nâng người 22 m' });
 const dongBnv8427 = (xeNang8427.policyLines || []).filter((l) => l.soHieu === '16/2026/TT-BNV' || String(l.text || '').includes('16/2026/TT-BNV'));
@@ -96,13 +102,39 @@ check(
     && dongBnv8427[0].source === 'oz-wiki-plhq',
   JSON.stringify({ policyByName: xeNang8427.policyByName, dongBnv8427 }),
 );
+// Phủ định Chương 87: không báo giả 16/2026/TT-BNV trên dây đai an toàn ô tô (87082100/87082920), xe cần trục khoan (87052000), xe kéo (8701).
+const daiAnToan870821MacDinh = buildTaxLookup('87082100');
+const daiAnToan870821Ten = buildTaxLookup('87082100', { name: 'dây đai an toàn ghế ô tô' });
+const daiAnToan870821LoaiTruMa = buildTaxLookup('87082100', { name: 'dây đai an toàn xe nâng người' });
+const daiAnToan870829MacDinh = buildTaxLookup('87082920');
+const daiAnToan870829Ten = buildTaxLookup('87082920', { name: 'dây đai an toàn ghế ô tô' });
+check(
+  '#243 phủ định Ch.87: 87082100 và 87082920 (mặc định biểu thuế + "dây đai an toàn ghế ô tô" + loaiTruMaHs 8708) không gắn 16/2026/TT-BNV',
+  ![daiAnToan870821MacDinh, daiAnToan870821Ten, daiAnToan870821LoaiTruMa, daiAnToan870829MacDinh, daiAnToan870829Ten]
+    .some((r) => (r.policyByName || []).some((m) => m.soHieu === '16/2026/TT-BNV')),
+  JSON.stringify({
+    m870821: daiAnToan870821MacDinh.policyByName,
+    t870821: daiAnToan870821Ten.policyByName,
+    l870821: daiAnToan870821LoaiTruMa.policyByName,
+    m870829: daiAnToan870829MacDinh.policyByName,
+    t870829: daiAnToan870829Ten.policyByName,
+  }),
+);
+const xeKhoan870520 = buildTaxLookup('87052000');
+const xeKeo8701 = buildTaxLookup('87019110', { name: 'xe kéo sân bay' });
+check(
+  '#243 phủ định Ch.87: 87052000 (xe cần trục khoan) và 87019110 (xe kéo) không báo giả 16/2026/TT-BNV',
+  !(xeKhoan870520.policyByName || []).some((m) => m.soHieu === '16/2026/TT-BNV')
+    && !(xeKeo8701.policyByName || []).some((m) => m.soHieu === '16/2026/TT-BNV'),
+  JSON.stringify({ xeKhoan870520: xeKhoan870520.policyByName, xeKeo8701: xeKeo8701.policyByName }),
+);
 
 // 9b. Thiết bị phóng điện cầm tay (công cụ hỗ trợ) trên 93040090 bật 42/2024/QH15 (BCA, GIAY_PHEP) + ministries có BCA.
 const ccht9304 = buildTaxLookup('93040090', { name: 'Thiết bị phóng điện cầm tay (công cụ hỗ trợ)' });
 check(
   '#243 93040090 "Thiết bị phóng điện cầm tay (công cụ hỗ trợ)" bật 42/2024/QH15 (BCA, GIAY_PHEP) và có BCA trong ministries',
   ccht9304.reviewByName === true
-    && ccht9304.policyByName?.some((m) => m.soHieu === '42/2024/QH15' && m.coQuan === 'BCA' && m.loaiTacDong === 'GIAY_PHEP' && m.ruleId === 'qh15-42-2024-vu-khi-cong-cu-ho-tro')
+    && ccht9304.policyByName?.some((m) => m.soHieu === '42/2024/QH15' && m.coQuan === 'BCA' && m.loaiTacDong === 'GIAY_PHEP' && m.ruleId === 'qh15-42-2024-vu-khi-cong-cu-ho-tro' && !String(m.ghiChu || '').includes('125/2026/TT-BCA'))
     && ccht9304.ministries.filter((m) => m.code === 'BCA').length === 1,
   JSON.stringify({ policyByName: ccht9304.policyByName, ministries: ccht9304.ministries.map((m) => m.code) }),
 );
@@ -114,15 +146,19 @@ check(
   JSON.stringify({ policyByName: ccht8501.policyByName, ministries: ccht8501.ministries.map((m) => m.code) }),
 );
 
-// 9c. Bình tích áp khí nén 500L trên 73110099 và 84798999 bật 16/2026/TT-BNV.
+// 9c. Bình tích áp khí nén 500L trên mã thật 73110099 và 84798970 (đều có trong data/tax.json) bật 16/2026/TT-BNV qua buildTaxLookup.
 const binh7311 = buildTaxLookup('73110099', { name: 'Bình tích áp khí nén 500L' });
-const binh8479Match = matchPolicyByName({ hs: '84798999', productNameVi: 'Bình tích áp khí nén 500L' });
+const binh8479 = buildTaxLookup('84798970', { name: 'Bình tích áp khí nén 500L' });
 check(
-  '#243 73110099 và 84798999 "Bình tích áp khí nén 500L" bật 16/2026/TT-BNV (BNV)',
-  binh7311.reviewByName === true
+  '#243 73110099 và 84798970 "Bình tích áp khí nén 500L" bật 16/2026/TT-BNV (BNV) end-to-end qua buildTaxLookup',
+  binh7311.found === true
+    && binh7311.reviewByName === true
     && binh7311.policyByName?.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.cumTu === 'bình tích áp')
-    && binh8479Match.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.cumTu === 'bình tích áp'),
-  JSON.stringify({ binh7311: binh7311.policyByName, binh8479Match }),
+    && binh8479.found === true
+    && binh8479.reviewByName === true
+    && binh8479.policyByName?.some((m) => m.soHieu === '16/2026/TT-BNV' && m.coQuan === 'BNV' && m.cumTu === 'bình tích áp')
+    && binh8479.ministries.some((m) => m.code === 'BNV' && m.fromPolicyDoc),
+  JSON.stringify({ binh7311: binh7311.policyByName, binh8479: { found: binh8479.found, policyByName: binh8479.policyByName, ministries: binh8479.ministries?.map((m) => m.code) } }),
 );
 
 // 9d. Hộp nhựa PP chứa đựng, tiếp xúc trực tiếp thực phẩm trên 39269099 bật 15/2024/TT-BYT; mã đã có HS8 15/2024/TT-BYT (39231090) không sinh dòng đôi.
@@ -144,7 +180,7 @@ check(
   JSON.stringify({ policyByName: hopNhua3923.policyByName, dongNameAttp3923 }),
 );
 
-// 9e. Ca ngược không bắt nhầm + kiểm chứng cụm loại trừ loaiTruCumTu.
+// 9e. Ca ngược không bắt nhầm + kiểm chứng cụm loại trừ loaiTruCumTu (gồm biến thể dấu cũ "thức ăn thuỷ sản").
 check(
   '#243 ca ngược: "súng phun sơn khí nén" (85/93) không bật cờ theo tên',
   matchPolicyByName({ hs: '85081100', productNameVi: 'súng phun sơn khí nén' }).length === 0
@@ -161,9 +197,11 @@ check(
     && !matchPolicyByName({ hs: '85166090', productNameVi: 'nồi áp suất điện gia dụng chịu thiết bị áp lực' }).some((m) => m.soHieu === '16/2026/TT-BNV'),
 );
 check(
-  '#243 ca ngược: "thùng nhựa đựng hóa chất công nghiệp" (39) không bật cờ theo tên và cụm loại trừ chặn bao bì hóa chất công nghiệp',
+  '#243 ca ngược: "thùng nhựa đựng hóa chất công nghiệp" (39) và biến thể "thức ăn thủy sản" / "thức ăn thuỷ sản" không bật 15/2024/TT-BYT',
   matchPolicyByName({ hs: '39269099', productNameVi: 'thùng nhựa đựng hóa chất công nghiệp' }).length === 0
-    && !matchPolicyByName({ hs: '39269099', productNameVi: 'bao bì tiếp xúc thực phẩm hoặc đựng hóa chất công nghiệp' }).some((m) => m.soHieu === '15/2024/TT-BYT'),
+    && !matchPolicyByName({ hs: '39269099', productNameVi: 'bao bì tiếp xúc thực phẩm hoặc đựng hóa chất công nghiệp' }).some((m) => m.soHieu === '15/2024/TT-BYT')
+    && !matchPolicyByName({ hs: '39269099', productNameVi: 'bao bì tiếp xúc thực phẩm cho thức ăn thủy sản' }).some((m) => m.soHieu === '15/2024/TT-BYT')
+    && !matchPolicyByName({ hs: '39269099', productNameVi: 'bao bì tiếp xúc thực phẩm cho thức ăn thuỷ sản' }).some((m) => m.soHieu === '15/2024/TT-BYT'),
 );
 
 // 9f. Mọi soHieu trong data/policy-name-rules.json đều tồn tại và đang hiệu lực trong data/plhq-registry.json.
@@ -173,7 +211,7 @@ const luatKhongHopLe = tatCaLuatTen
   .filter(({ doc }) => !doc || !['CON_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN'].includes(doc.tinhTrang));
 check(
   '#243 toàn bộ soHieu trong data/policy-name-rules.json tồn tại và còn hiệu lực trong plhq-registry.json',
-  tatCaLuatTen.length >= 9 && luatKhongHopLe.length === 0,
+  tatCaLuatTen.length >= 10 && luatKhongHopLe.length === 0,
   JSON.stringify(luatKhongHopLe),
 );
 
