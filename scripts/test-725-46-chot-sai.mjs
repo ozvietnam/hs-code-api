@@ -479,6 +479,37 @@ const runA = async () => {
       && tbTchqGate('73269099').entries.length === 21,
     { results: (r2957.results || []).map((x) => ({ hs: x.hs, coTb: 'tbTchq' in x, len: x.tbTchq?.length, total: x.tbTchqTotal })) },
   );
+
+  // F9: canCuPhapLy mục 6.1.d giữ nguyên tổng số tiền lệ trong kho qua tbTchqTotal (73269099 ở results[0] cắt còn 5, 6.1.d vẫn là 21)
+  const TEN_TANGDO = 'Tăng đơ JIS, 1 tròn + 1 móc, mạ điện, bằng sắt, size 22mm, dùng điều chỉnh độ căng cáp';
+  const R1_TANGDO = {
+    product: { nameVi: 'Tăng đơ JIS bằng sắt mạ điện', nameEn: 'galvanized iron turnbuckle JIS', purpose: 'điều chỉnh độ căng cáp', mechanism: 'không áp dụng', material: 'sắt mạ điện', form: 'hoàn chỉnh', evidence: {} },
+    hypotheses: [{ chapter: '73', heading4: '7326', subheading6: '732690', why: 'sản phẩm khác bằng sắt hoặc thép', confidence: 92 }],
+    verify: { searchVi: ['tăng đơ sắt'], notesChapters: ['73'], codes8: ['73269099'], micQuery: null, unknowns: [] },
+  };
+  const R2_TANGDO = {
+    decision: 'CHOT', hs: '73269099', confidence: 92, gir: 'GIR 1 và GIR 6',
+    reason: 'Tăng đơ bằng sắt mạ điện dùng điều chỉnh độ căng cáp thuộc 7326.90.99.',
+    basis: [{ stream: 'SAN_PHAM', claim: 'tăng đơ JIS bằng sắt mạ điện', evidence: 'Tăng đơ JIS, 1 tròn + 1 móc, mạ điện, bằng sắt' }],
+    conditions: [],
+    alternatives: [],
+    questions: [],
+  };
+  calls = [];
+  script = [R1_TANGDO, R2_TANGDO, { ...R2_TANGDO, explanations: [] }];
+  const rTangDo = await classify({ tenHang: TEN_TANGDO, chatLieu: 'sắt mạ điện', congDung: 'điều chỉnh độ căng cáp' }, {});
+  const topTangDo = rTangDo.results?.[0];
+  const muc61d = (rTangDo.canCuPhapLy?.cacBuoc?.[1]?.taiLieu || []).find((t) => t.id === '6.1.d');
+  check(
+    'F9: canCuPhapLy mục 6.1.d giữ nguyên tổng số kho qua tbTchqTotal (73269099: tbTchq cắt còn 5, 5517/TB-TCHQ #1, 6.1.d soTienLe=21)',
+    topTangDo?.hs === '73269099'
+      && topTangDo?.tbTchq?.length === 5
+      && topTangDo?.tbTchq?.[0]?.tbTchqNumber === '5517/TB-TCHQ'
+      && topTangDo?.tbTchqTotal === 21
+      && muc61d?.trangThai === 'CO_TIEN_LE_KHOP'
+      && muc61d?.soTienLe === 21,
+    { hs: topTangDo?.hs, len: topTangDo?.tbTchq?.length, top1: topTangDo?.tbTchq?.[0]?.tbTchqNumber, total: topTangDo?.tbTchqTotal, muc61d },
+  );
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
