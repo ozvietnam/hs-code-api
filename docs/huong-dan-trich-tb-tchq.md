@@ -154,3 +154,18 @@ Trên 2.879 bản ghi TB-TCHQ/TB-CHQ trong `data/precedents.json`; tất cả đ
 Cách làm: mở `sourceUrl` của bản ghi (`data/precedents.json`), trích lại **cùng số hiệu, cùng mã, cùng
 mặt hàng** vào một tệp community mới, rồi chạy `data:merge-community`. Bản mỏng sẽ được thay, không sinh
 dòng trùng. Bản ghi cũ đã có lý do đủ thì giữ, không đọc lại.
+
+## 8. Chia đôi kho thông báo: nửa đúc, nửa thử (#2986, 13/12/2026)
+
+Kho thông báo được chia cố định thành hai nửa theo **số thông báo**, quy tắc nằm ở một chỗ duy nhất:
+`lib/tri-thuc/chia-doi-tb-tchq.js` (`nuaCuaSo(so)` trả `DUC` hoặc `THU`).
+
+- **Nửa DUC:** được phép làm nguồn đúc tên bổ trợ cho thực thể và từ điển (#2987).
+- **Nửa THU:** chỉ để đo, không bao giờ được đúc. `scripts/do-cac-truong-hop.mjs` và `scripts/do-tu-chung-minh.mjs` lấy bộ ca
+  `thu-sach` từ nửa này, đã bỏ bản ghi hỏng và ca trùng mô tả với nửa DUC.
+
+Ai đúc từ thông báo phải ghi số thông báo (hoặc nút `tb:…`) làm căn cứ ngay trong bản ghi đúc. Cổng
+`scripts/test-bo-thu-sach.mjs` soát `data/thuc-the/` và `data/buoc-0/tu-dien/`: dẫn một thông báo nửa THU là đỏ.
+
+Bản ghi hỏng (không số, của nước ngoài, không có mô tả, chỉ có tiêu đề văn bản) được `lyDoBanGhiHong()` nhận ra và bỏ khỏi
+bộ thử; muốn sửa nội dung thì làm theo mục 7 (trích lại vào tệp community), không sửa tay `data/precedents.json`.

@@ -9,11 +9,16 @@
 //   BI_BAC_NHAM : nhóm đúng bị gạch vì vật liệu (mục tiêu 0 ca, còn một ca thì kịch bản thoát mã 1);
 //   TUT         : cách (a) có nhóm đúng trong 10 đầu mà cách (b) không còn (mục tiêu 0 ca, còn một ca thì thoát mã 1).
 //
-// Ba bộ ca công khai. Bộ nào lấy từ kho thông báo phân loại (tb50, tien-le) thì TẮT kênh tiền lệ của phễu, kẻo phễu tìm lại
-// đúng thông báo đang thử. Bộ 4so200 có tên hàng trùng nguồn đúc kho thực thể: số của bộ này đẹp hơn thực tế.
+// Ba bộ ca công khai:
+//   tb50     : 50 ca thông báo phân loại (tests/bo-50-ca-tb-tchq.json);
+//   4so200   : 200 món ERP. Tên hàng của bộ này trùng nguồn đúc kho thực thể: số của bộ này đẹp hơn thực tế;
+//   thu-sach : BỘ THỬ SẠCH (#2986) — nửa THU của kho thông báo phân loại theo lib/tri-thuc/chia-doi-tb-tchq.js, đã bỏ bản ghi
+//              hỏng và ca trùng mô tả với nửa DUC. Đây là bộ để tin số: nửa này không bao giờ được đúc vào từ điển.
+// Bộ nào lấy từ kho thông báo (tb50, thu-sach) thì TẮT kênh tiền lệ của phễu, kẻo phễu tìm lại đúng thông báo đang thử.
 //
-// Dùng:  node scripts/do-cac-truong-hop.mjs                          (tb50 + 4so200, khoảng 1 phút)
-//        node scripts/do-cac-truong-hop.mjs --tien-le [--thu=1] [--buoc=2]   (thêm mẫu tiền lệ; --buoc=2 lấy cách một ca)
+// Dùng:  node scripts/do-cac-truong-hop.mjs                  (cả ba bộ; thu-sach lấy cách 4 ca một, khoảng 3 phút)
+//        node scripts/do-cac-truong-hop.mjs --buoc=1         (thu-sach đủ mọi ca, khoảng 8 phút)
+//        node scripts/do-cac-truong-hop.mjs --bo=thu-sach    (chỉ một bộ; nhiều bộ thì cách nhau dấu phẩy)
 // Chỉ đọc, 0 lượt LLM, không ghi vào data/ thật.
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
@@ -25,6 +30,7 @@ const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { lapCacTruongHop } = require('../lib/tri-thuc/cac-truong-hop');
 const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
+const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 
 const thamSo = (ten, macDinh) => Number((process.argv.find((a) => a.startsWith(`--${ten}=`)) || `--${ten}=${macDinh}`).split('=')[1]) || macDinh;
 
@@ -40,18 +46,13 @@ function napBo(ten) {
         ca.push({ id: `${tep.slice(4, 6)}-${o.ca}`, ten: o.moTa, nhomDung: (o.nhom || []).map(String) });
       }
     }
-  } else if (ten === 'tien-le') {
-    const p = JSON.parse(fs.readFileSync(path.join(GOC, 'data/precedents.json'), 'utf8'));
-    const thu = thamSo('thu', 1);
-    const buoc = thamSo('buoc', 1);
-    let i = 0;
-    for (const k of Object.keys(p).sort()) {
-      if (!/^\d{4,8}$/.test(k)) continue;
-      const x = (p[k] || [])[thu - 1];
-      if (!x || !x.productName) continue;
-      if (i % buoc === 0) ca.push({ id: `${k}:${x.tbTchqNumber}`, ten: x.productName, nhomDung: [k.slice(0, 4)] });
-      i += 1;
-    }
+  } else if (ten === 'thu-sach') {
+    const r = phanLoaiKho(JSON.parse(fs.readFileSync(path.join(GOC, 'data/precedents.json'), 'utf8')));
+    const buoc = thamSo('buoc', 4);
+    r.ca.forEach((c, i) => { if (i % buoc === 0) ca.push({ id: c.id, ten: c.ten, nhomDung: c.nhomDung }); });
+    const tk = r.thongKe;
+    const soHong = Object.values(tk.hong).reduce((a, b) => a + b, 0);
+    console.log(`[thu-sach] kho ${tk.banGhi} bản ghi | nửa THU ${tk.nuaThu} | bỏ ${soHong} bản ghi hỏng cả kho ${JSON.stringify(tk.hong)} | bỏ ${tk.thuTrungTenNuaDuc} ca trùng mô tả nửa DUC | ca sạch ${tk.caThuSach} | đo ${ca.length} ca (cách ${buoc} ca lấy một)`);
   }
   return ca;
 }
@@ -78,7 +79,11 @@ async function doBo(ten) {
   return kq;
 }
 
-const cacBo = ['tb50', '4so200', ...(process.argv.includes('--tien-le') ? ['tien-le'] : [])];
+const BO_HOP_LE = ['tb50', '4so200', 'thu-sach'];
+const chonBo = (process.argv.find((a) => a.startsWith('--bo=')) || '').slice(5).split(',').map((x) => x.trim()).filter(Boolean);
+const boLa = chonBo.filter((b) => !BO_HOP_LE.includes(b));
+if (boLa.length) { console.error(`Bộ không có: ${boLa.join(', ')}. Chọn trong: ${BO_HOP_LE.join(', ')}`); process.exit(2); }
+const cacBo = chonBo.length ? chonBo : BO_HOP_LE;
 let tongBacNham = 0;
 let tongTut = 0;
 for (const ten of cacBo) {

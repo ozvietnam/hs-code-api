@@ -8,12 +8,14 @@
 //   tb50    : 50 ca thông báo phân loại (tests/bo-50-ca-tb-tchq.json);
 //   4so200  : 200 ca nhóm 4 số (data/bo-chuan/4so-v1.jsonl + 4so-v2.jsonl). LƯU Ý: tên hàng của bộ này trùng nguồn đúc
 //             kho thực thể (tên thị trường), nên không dùng bộ này để khen bằng chứng theo tên;
-//   tien-le : thông báo phân loại trong data/precedents.json, mỗi mã lấy thông báo thứ --thu (mặc định 1). Đây là mẫu
-//             độc lập với kho thực thể, khoảng 1.250 ca cho mỗi giá trị --thu.
+//   thu-sach: BỘ THỬ SẠCH (#2986) — nửa THU của kho thông báo phân loại theo lib/tri-thuc/chia-doi-tb-tchq.js, đã bỏ bản
+//             ghi hỏng và ca trùng mô tả với nửa DUC. Nửa này không bao giờ được đúc vào từ điển.
+// Ở đây bộ đi bậc vẫn bật kênh tiền lệ của phễu: nhóm đúng vì thế luôn có trong rổ, tức phép thử "có loại nhầm nhóm đúng
+// không" gắt hơn chứ không dễ hơn. Muốn đo phễu có tìm ra nhóm đúng hay không thì dùng scripts/do-cac-truong-hop.mjs.
 //
-// Dùng:  node scripts/do-tu-chung-minh.mjs                       (tb50 + 4so200, khoảng 2 phút)
-//        node scripts/do-tu-chung-minh.mjs --tien-le             (thêm mẫu tiền lệ, khoảng 8 phút)
-//        node scripts/do-tu-chung-minh.mjs --tien-le --thu=2     (mẫu tiền lệ khác: thông báo thứ 2 của mỗi mã)
+// Dùng:  node scripts/do-tu-chung-minh.mjs                  (cả ba bộ; thu-sach lấy cách 8 ca một, khoảng 5 phút)
+//        node scripts/do-tu-chung-minh.mjs --buoc=1         (thu-sach đủ mọi ca, khoảng 20 phút)
+//        node scripts/do-tu-chung-minh.mjs --bo=thu-sach    (chỉ một bộ; nhiều bộ thì cách nhau dấu phẩy)
 // Chỉ đọc, 0 lượt LLM, không ghi vào data/ thật.
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
@@ -24,8 +26,9 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { diBacPhanLoai } = require('../lib/tri-thuc/bo-di-bac');
+const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 
-function napBo(ten, thu) {
+function napBo(ten, buoc) {
   const ca = [];
   if (ten === 'tb50') {
     for (const c of JSON.parse(fs.readFileSync(path.join(GOC, 'tests/bo-50-ca-tb-tchq.json'), 'utf8')).cases) ca.push({ id: `tb-${c.stt}`, ten: c.cauKhach, nhomDung: [String(c.ma).slice(0, 4)] });
@@ -37,19 +40,18 @@ function napBo(ten, thu) {
         ca.push({ id: `${tep.slice(4, 6)}-${o.ca}`, ten: o.moTa, nhomDung: (o.nhom || []).map(String) });
       }
     }
-  } else if (ten === 'tien-le') {
-    const p = JSON.parse(fs.readFileSync(path.join(GOC, 'data/precedents.json'), 'utf8'));
-    for (const k of Object.keys(p).sort()) {
-      if (!/^\d{4,8}$/.test(k)) continue;
-      const x = (p[k] || [])[thu - 1];
-      if (x && x.productName) ca.push({ id: `${k}:${x.tbTchqNumber}`, ten: x.productName, nhomDung: [k.slice(0, 4)] });
-    }
+  } else if (ten === 'thu-sach') {
+    const r = phanLoaiKho(JSON.parse(fs.readFileSync(path.join(GOC, 'data/precedents.json'), 'utf8')));
+    r.ca.forEach((c, i) => { if (i % buoc === 0) ca.push({ id: c.id, ten: c.ten, nhomDung: c.nhomDung }); });
+    const tk = r.thongKe;
+    const soHong = Object.values(tk.hong).reduce((a, b) => a + b, 0);
+    console.log(`[thu-sach] kho ${tk.banGhi} bản ghi | nửa THU ${tk.nuaThu} | bỏ ${soHong} bản ghi hỏng cả kho | bỏ ${tk.thuTrungTenNuaDuc} ca trùng mô tả nửa DUC | ca sạch ${tk.caThuSach} | đo ${ca.length} ca (cách ${buoc} ca lấy một)`);
   }
   return ca;
 }
 
-async function doBo(ten, thu) {
-  const ds = napBo(ten, thu);
+async function doBo(ten, buoc) {
+  const ds = napBo(ten, buoc);
   const kq = { bo: ten, soCa: ds.length, apDung: 0, luotLoai: 0, caCoLoai: 0, sai: [], coBangChungTen: 0, nhomDungCoBangChungTen: 0 };
   for (const c of ds) {
     let r;
@@ -74,14 +76,17 @@ async function doBo(ten, thu) {
   return kq;
 }
 
-const coTienLe = process.argv.includes('--tien-le');
-const thu = Number((process.argv.find((a) => a.startsWith('--thu=')) || '--thu=1').slice(6)) || 1;
-const cacBo = ['tb50', '4so200', ...(coTienLe ? ['tien-le'] : [])];
+const BO_HOP_LE = ['tb50', '4so200', 'thu-sach'];
+const buoc = Number((process.argv.find((a) => a.startsWith('--buoc=')) || '--buoc=8').slice(7)) || 8;
+const chonBo = (process.argv.find((a) => a.startsWith('--bo=')) || '').slice(5).split(',').map((x) => x.trim()).filter(Boolean);
+const boLa = chonBo.filter((b) => !BO_HOP_LE.includes(b));
+if (boLa.length) { console.error(`Bộ không có: ${boLa.join(', ')}. Chọn trong: ${BO_HOP_LE.join(', ')}`); process.exit(2); }
+const cacBo = chonBo.length ? chonBo : BO_HOP_LE;
 let tongSai = 0;
 for (const ten of cacBo) {
-  const k = await doBo(ten, thu);
+  const k = await doBo(ten, buoc);
   tongSai += k.sai.length;
-  console.log(`[${k.bo}${ten === 'tien-le' ? ` thứ ${thu}` : ''}] ${k.soCa} ca | áp dụng ${k.apDung} ca | loại ${k.luotLoai} lượt nhóm ở ${k.caCoLoai} ca | LOẠI NHẦM NHÓM ĐÚNG: ${k.sai.length} ca`);
+  console.log(`[${k.bo}] ${k.soCa} ca | áp dụng ${k.apDung} ca | loại ${k.luotLoai} lượt nhóm ở ${k.caCoLoai} ca | LOẠI NHẦM NHÓM ĐÚNG: ${k.sai.length} ca`);
   console.log(`    (ghi nhận, không dùng để loại) ca có nhóm mang bằng chứng tên: ${k.coBangChungTen}; nhóm đúng nằm trong số đó: ${k.nhomDungCoBangChungTen}`);
   for (const s of k.sai) console.log(`    SAI ${JSON.stringify(s)}`);
 }
