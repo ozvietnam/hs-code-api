@@ -1,6 +1,6 @@
 # Mũi giao việc S9 — Đo bộ ghép chuỗi (`lib/tri-thuc/ghep-chuoi.js`) bằng người trả lời mô hình và làm ba phần còn thiếu
 
-> **Trạng thái hiện tại:** Đã có khế ước, `8` kịch bản mẫu, `9` ca phản chứng, cổng kiểm ba chặng, mô-đun `lib/tri-thuc/ghep-chuoi.js`, `scripts/test-ghep-chuoi.mjs`, và hai tuỳ chọn mới của thước đo (`--dieu-phoi=ghep-chuoi`, `--nguoi=DOI_KHANG`). Số đo bản đầu ghi ở `ADR-0021`. Phiếu này giao dev phần còn thiếu. Chưa nối vào đường khách nào.
+> **Trạng thái hiện tại:** Đã có khế ước, `10` kịch bản mẫu, `10` ca phản chứng, cổng kiểm ba chặng, mô-đun `lib/tri-thuc/ghep-chuoi.js`, `scripts/test-ghep-chuoi.mjs`, và hai tuỳ chọn mới của thước đo (`--dieu-phoi=ghep-chuoi`, `--nguoi=DOI_KHANG`). Số đo bản đầu ghi ở `ADR-0021`. Phiếu này giao dev phần còn thiếu. Chưa nối vào đường khách nào.
 
 ---
 
@@ -20,7 +20,7 @@
 ## 2. Khuôn lệnh 6 mục (chuẩn `OZV-810`)
 
 1. **MỤC TIÊU (1 câu):**
-   Đo bộ ghép chuỗi bằng người trả lời `MO_HINH` trên ba mô hình CEO đã chọn, rồi làm lần lượt ba phần còn thiếu của khế ước mục 9 (câu hỏi mở của Bước 0, tự áp dữ kiện máy đọc được, số nhóm đem ra hỏi), mỗi phần kèm số trước và sau.
+   Đo bộ ghép chuỗi bằng người trả lời `MO_HINH` trên ba mô hình CEO đã chọn, rồi làm lần lượt các phần còn thiếu của khế ước mục 9 theo thứ tự: câu hỏi mở của Bước 0, tự áp dữ kiện máy đọc được, đường lùi từ chặng 6 và 8 số, số nhóm trong cửa sổ, mỗi phần kèm số trước và sau.
 
 2. **Ô ĐẤT ĐƯỢC CHẠM:**
    - **ĐƯỢC tạo / sửa:**
