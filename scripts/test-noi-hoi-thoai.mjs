@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+// scripts/test-noi-hoi-thoai.mjs — Kiểm đơn vị và tích hợp lớp nối bộ đi bậc với tầng hội thoại S7 và khách giả lập.
+// Tất định, 0 lượt LLM mạng, không ghi vào data/ thật, không chứa ký tự phần trăm ASCII.
+import './test-isolate-data.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { chayDoHoiThoai } from './do-hoi-thoai.mjs';
+
+const require = createRequire(import.meta.url);
+const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+const { moSoCa, nhanTraLoi, quyetLoiRa } = require('../lib/tri-thuc/hoi-thoai');
+const {
+  suyGiuChoCauHoi,
+  chuyenKetQuaBoDiBacSangSoCa,
+  chayMotLuotHoiThoai,
+} = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
+const {
+  NGUOI_GIA_LAP,
+  khopMaTrongGiu,
+  traLoiImLang,
+  traLoiTienTri,
+  traLoiMoHinh,
+} = require('../lib/tri-thuc/khach-gia-lap');
+const { kiemLoiRa } = (() => {
+  // Dùng cùng cấu trúc bất biến cơ bản của S7 (không re-run cổng kia làm side-effect)
+  return { kiemLoiRa: null };
+})();
+void kiemLoiRa;
+
+let passed = 0;
+let failed = 0;
+async function test(ten, fn) {
+  try {
+    await fn();
+    passed += 1;
+    console.log(`PASS ${ten}`);
+  } catch (e) {
+    failed += 1;
+    console.log(`FAIL ${ten}: ${String(e && e.message).slice(0, 400)}`);
+  }
+}
+
+await test('1. suyGiuChoCauHoi: suy đúng giu[] cho từng luaChon dưới nút biểu và gắn THAM_CHIEU cho câu hỏi chọn nhóm/chương', () => {
+  const conSong = ['85395210', '85395290'];
+  const qDuKien = suyGiuChoCauHoi({
+    khoa: 'chon_duoi_bieu_853952',
+    noiDung: 'Cần bổ sung dữ kiện kỹ thuật để chọn nhánh dưới bieu:853952',
+    luaChon: [
+      { value: 'bieu:85395210', labelVi: '- - - Loại đầu đèn ren xoáy' },
+      { value: 'bieu:85395290', labelVi: '- - - Loại khác' },
+    ],
+    canCuCau: [{ idCau: 'bieu:85395210' }, { idCau: 'bieu:85395290' }],
+  }, conSong);
+  assert.equal(qDuKien.loaiCau, 'DU_KIEN');
+  assert.deepEqual(qDuKien.ungVienPhanBiet, ['85395210', '85395290']);
+  assert.deepEqual(qDuKien.luaChon[0].giu, ['85395210']);
+  assert.deepEqual(qDuKien.luaChon[1].giu, ['85395290']);
+
+  for (const khoa of ['chon_duoi_bac4', 'chon_duoi_bac4_hop_nhat', 'chon_chuong_2_so']) {
+    const qRef = suyGiuChoCauHoi({
+      khoa,
+      noiDung: 'Cần xác nhận hàng thuộc nhóm 4 số nào: 8539; 9405?',
+      luaChon: [{ value: 'bieu:8539', labelVi: '8539' }, { value: 'bieu:9405', labelVi: '9405' }],
+      canCuCau: [{ idCau: 'bieu:8539' }],
+    }, ['8539', '9405']);
+    assert.equal(qRef.loaiCau, 'THAM_CHIEU');
+  }
+});
+
+await test('2. chuyenKetQuaBoDiBacSangSoCa: hạ CHOT còn REVIEW xuống CHUA_DU_CAN_CU, giữ nguyên đầu vào, bacDaChungMinh không vượt vết', () => {
+  const s0 = moSoCa({ maLuot: 't-2', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Van bi đồng' });
+  const truoc = JSON.stringify(s0);
+  const kqReview = {
+    trangThai: 'CHOT',
+    daChot: false,
+    maChot: '84818099',
+    vet: [{ bac: 4, chon: 'bieu:8481', trich: [{ id: 'bieu:8481', cau: 'Vòi, van và các thiết bị tương tự dùng cho đường ống, nồi hơi, bể chứa, thùng chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt độ' }] }],
+    hopDongKetQua: { status: 'REVIEW', review: { needed: true } },
+  };
+  const s1 = chuyenKetQuaBoDiBacSangSoCa(s0, kqReview);
+  assert.equal(JSON.stringify(s0), truoc, 'không được sửa sổ ca đầu vào');
+  assert.equal(s1.trangThaiBoDiBac, 'CHUA_DU_CAN_CU');
+  assert.notEqual(quyetLoiRa(s1).loai, 'CHOT', 'REVIEW tuyệt đối không được CHOT');
+  assert.ok(s1.bacDaChungMinh == null || s1.bacDaChungMinh <= 4);
+
+  const sTach = chuyenKetQuaBoDiBacSangSoCa(s0, { trangThai: 'TACH_DONG', vet: [], cauHoi: [] });
+  assert.deepEqual(quyetLoiRa(sTach), { loai: 'CHUYEN_GIA', lyDo: 'HANG_PHUC_HOP_TACH_DONG' });
+});
+
+await test('3. khopMaTrongGiu & TIEN_TRI: phân biệt đúng nhánh :tdN qua cây biểu và bắt cauBay khi thiếu lựa chọn giữ mã đúng', () => {
+  assert.equal(khopMaTrongGiu('84818099', ['848180:td6']), true);
+  assert.equal(khopMaTrongGiu('84818099', ['848180:td1']), false);
+
+  const cauHoi = [{
+    khoa: 'chon_duoi_bieu_853952',
+    loaiCau: 'DU_KIEN',
+    noiDung: 'Đầu đèn?',
+    luaChon: [
+      { value: 'bieu:85395210', labelVi: 'Loại đầu đèn ren xoáy', giu: ['85395210'] },
+      { value: 'bieu:85395290', labelVi: 'Loại khác', giu: ['85395290'] },
+    ],
+  }];
+  const kqDung = traLoiTienTri(cauHoi, { maDung: '85395210' });
+  assert.deepEqual(kqDung.cauBay, []);
+  assert.equal(kqDung.duKien[0].giaTri, 'bieu:85395210');
+  assert.equal(kqDung.duKien[0].bangChung.loai, 'TIEN_TRI');
+
+  const kqBay = traLoiTienTri(cauHoi, { maDung: '85395100' });
+  assert.deepEqual(kqBay.cauBay, ['chon_duoi_bieu_853952']);
+  assert.equal(kqBay.duKien[0].giaTri, 'KHONG_RO');
+
+  const kqImLang = traLoiImLang(cauHoi);
+  assert.equal(kqImLang.duKien[0].giaTri, 'KHONG_RO');
+});
+
+await test('4. MO_HINH: chỉ nhận hoSoThat + cauHoi (không lộ maDung/giu[]), trích hợp lệ qua kiemBangChung, trích bịa bị đổi thành KHONG_RO', async () => {
+  const cauHoi = [{
+    khoa: 'chon_duoi_bieu_853952',
+    loaiCau: 'DU_KIEN',
+    noiDung: 'Đầu đèn là ren xoáy hay loại khác?',
+    luaChon: [
+      { value: 'bieu:85395210', labelVi: 'Ren xoáy', giu: ['85395210'] },
+      { value: 'bieu:85395290', labelVi: 'Loại khác', giu: ['85395290'] },
+    ],
+  }];
+  let payloadGui = '';
+  const kqHopLe = await traLoiMoHinh(cauHoi, {
+    hoSoThat: 'Bóng đèn LED dạng tròn, có đui đèn ren xoáy E27 bằng nhôm.',
+    goiMoHinh: async (msgs) => {
+      payloadGui = msgs.map((m) => m.content).join('\n');
+      return JSON.stringify({
+        traLoi: [{ khoa: 'chon_duoi_bieu_853952', giaTri: 'bieu:85395210', trich: 'đui đèn ren xoáy E27' }],
+      });
+    },
+  });
+  assert.ok(!payloadGui.includes('giu'), 'tuyệt đối không gửi giu[] cho MO_HINH');
+  assert.ok(!payloadGui.includes('85395210') || payloadGui.includes('bieu:85395210'));
+
+  const s0 = moSoCa({ maLuot: 't-mh-1', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Bóng đèn LED' });
+  const s1 = nhanTraLoi(s0, { taiLieu: kqHopLe.taiLieu, duKien: kqHopLe.duKien });
+  assert.equal(s1.duKien[0].hopLe, true);
+  assert.equal(s1.duKien[0].giaTri, 'bieu:85395210');
+
+  const kqBia = await traLoiMoHinh(cauHoi, {
+    hoSoThat: 'Bóng đèn LED dạng tuýp chân cắm.',
+    goiMoHinh: async () => JSON.stringify({
+      traLoi: [{ khoa: 'chon_duoi_bieu_853952', giaTri: 'bieu:85395210', trich: 'đui đèn ren xoáy E27' }],
+    }),
+  });
+  const sBia = nhanTraLoi(s0, { taiLieu: kqBia.taiLieu, duKien: kqBia.duKien });
+  assert.equal(sBia.duKien[0].hopLe, false);
+  assert.equal(sBia.duKien[0].biDoiKhongRo, true);
+  assert.equal(sBia.duKien[0].giaTri, 'KHONG_RO');
+  assert.equal(sBia.luotHoi.daHoi, 0, 'bằng chứng bị bác không tính lượt hỏi');
+});
+
+await test('5. Đi trọn cuộc hội thoại thực tế với chayMotLuotHoiThoai + TIEN_TRI (Instant Coffee 21011111) và IM_LANG', async () => {
+  const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
+  const diBacOpts = { hopNhatUngVien4So: (a) => hopNhatUngVien4So({ ...a, boKenh: ['K_TIEN_LE'] }) };
+  let s = moSoCa({ maLuot: 't-e2e-1', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Instant Coffee' });
+  let loiRa = null;
+  for (let i = 0; i < 6; i += 1) {
+    const r = await chayMotLuotHoiThoai(s, { diBacOpts });
+    s = r.soCa;
+    loiRa = r.loiRa;
+    if (loiRa.loai !== 'DUNG_HOI') break;
+    assert.ok(loiRa.cauHoi.every((c) => c.loaiCau === 'DU_KIEN'), 'không hỏi câu tham chiếu');
+    const ans = traLoiTienTri(loiRa.cauHoi, { maDung: '21011111' });
+    s = nhanTraLoi(s, { loiKhach: ans.loiKhach, duKien: ans.duKien });
+  }
+  assert.ok(loiRa && loiRa.loai !== 'DUNG_HOI', 'phải dừng, không treo');
+  assert.ok(s.bacDaChungMinh >= 4, `vết phải đi ít nhất tới bậc 4, thực tế ${s.bacDaChungMinh}`);
+  if (loiRa.loai === 'CHOT') assert.equal(loiRa.maChot, '21011111');
+
+  const sIm = moSoCa({ maLuot: 't-e2e-im', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Instant Coffee' });
+  const rIm0 = await chayMotLuotHoiThoai(sIm, { diBacOpts });
+  assert.equal(rIm0.loiRa.loai, 'DUNG_HOI');
+  const ansIm = traLoiImLang(rIm0.loiRa.cauHoi);
+  const sIm1 = nhanTraLoi(rIm0.soCa, { loiKhach: ansIm.loiKhach, duKien: ansIm.duKien });
+  const rIm1 = await chayMotLuotHoiThoai(sIm1, { diBacOpts });
+  assert.equal(rIm1.loiRa.loai, 'CO_DIEU_KIEN');
+  assert.equal(rIm1.loiRa.lyDo, 'NGUOI_TRA_LOI_KHONG_RO');
+});
+
+await test('6. Phản chứng hai chiều thước đo: tắt kiểm bằng chứng -> duKienKhongBangChung > 0 & dat=false; bật lại -> về 0 & dat=true', async () => {
+  const tat = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 10, tatKiemBangChung: true });
+  assert.ok(tat.soLieu.duKienKhongBangChung > 0, `kỳ vọng > 0 khi tắt kiểm, thấy ${tat.soLieu.duKienKhongBangChung}`);
+  assert.equal(tat.dat, false);
+
+  const bat = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 10, tatKiemBangChung: false });
+  assert.equal(bat.soLieu.duKienKhongBangChung, 0);
+  assert.equal(bat.soLieu.chotSai, 0);
+  assert.equal(bat.soLieu.treo, 0);
+  assert.equal(bat.soLieu.cauThamChieu, 0);
+  assert.equal(bat.dat, true);
+});
+
+await test('7. Chống treo máy (Luật 9, quy tắc 6b): 40.000 từ lặp chạy dưới 2 giây và 0 ký tự phần trăm trong các tệp S7 mới', async () => {
+  const dai = 'bóng đèn led '.repeat(40000);
+  const t0 = Date.now();
+  const s0 = moSoCa({ maLuot: 't-redos', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: dai });
+  const r = await chayMotLuotHoiThoai(s0);
+  const dt = Date.now() - t0;
+  assert.ok(dt < 2000, `quá chậm với 40.000 từ lặp: ${dt} ms`);
+  assert.ok(r.loiRa && r.loiRa.loai);
+
+  const kyTuPhanTram = String.fromCharCode(37);
+  for (const rel of [
+    'lib/tri-thuc/noi-hoi-thoai-bo-di-bac.js',
+    'lib/tri-thuc/khach-gia-lap.js',
+    'scripts/do-hoi-thoai.mjs',
+    'scripts/test-noi-hoi-thoai.mjs',
+  ]) {
+    const nd = fs.readFileSync(path.join(GOC, rel), 'utf8');
+    assert.equal(nd.includes(kyTuPhanTram), false, `${rel} không được chứa ký tự phần trăm ASCII`);
+  }
+});
+
+console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
