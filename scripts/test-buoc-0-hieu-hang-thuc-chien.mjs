@@ -617,6 +617,53 @@ async function main() {
   assert.equal(JSON.stringify(kqUrlMaHoa).includes(KY_TU_PHAN_TRAM), false, 'LOW-3: URL fallback trong nguonChungCo không lọt ký tự phần trăm');
   passed += 1;
 
+  // 7g. Hồi quy nhãn OCR, thông số trần và an toàn prototype trên attributes.evidence
+  const kqNhanOcr1 = chuanHoaB0({
+    moTaKhach: '',
+    attributes: { evidence: 'Thông số: 220V 50Hz; Tên gốc: Bơm nước' },
+  });
+  assert.equal(kqNhanOcr1.tenBanChatVi, 'bơm nước', '7g-1: phải bỏ qua đoạn Thông số trần để lấy đúng Tên gốc: Bơm nước');
+  assert.equal(kqNhanOcr1.cauTruyVanCuaA, 'bơm nước', '7g-1: cauTruyVanCuaA phải sạch là bơm nước');
+
+  const kqNhanOcr2 = chuanHoaB0({
+    moTaKhach: '',
+    attributes: { evidence: 'Tên gốc: Khay nhựa đựng linh kiện, kích thước 300x200mm' },
+  });
+  assert.equal(kqNhanOcr2.tenBanChatVi.includes('tên gốc'), false, '7g-2: tenBanChatVi không được dính tiền tố tên gốc:');
+  assert.equal(kqNhanOcr2.cauTruyVanCuaA.includes('tên gốc'), false, '7g-2: cauTruyVanCuaA không được dính tiền tố tên gốc:');
+
+  const kqThongSoTranObj = hieuHangBuoc0({
+    moTaKhach: 'hàng mẫu',
+    attributes: { evidence: { congSuat: '1.1 kW', dienAp: '380V' } },
+  });
+  assert.equal(kqThongSoTranObj.cauTruyVanCuaA, null, '7g-3a: hàng mẫu kèm object chỉ có thông số điện phải khóa cauTruyVanCuaA=null');
+  assert.equal(kqThongSoTranObj.tranBacChoPhep, 0, '7g-3a: không được mở trần bậc khi thiếu tên hàng');
+
+  const kqThongSoTranStr = hieuHangBuoc0({
+    moTaKhach: 'hàng mẫu',
+    attributes: { evidence: '220V 50Hz' },
+  });
+  assert.equal(kqThongSoTranStr.cauTruyVanCuaA, null, '7g-3b: hàng mẫu kèm chuỗi chỉ có 220V 50Hz phải khóa cauTruyVanCuaA=null');
+
+  const kqDaDongUrl = hieuHangBuoc0({
+    moTaKhach: 'hàng mẫu',
+    attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' },
+  });
+  assert.equal(kqDaDongUrl.cauTruyVanCuaA, 'van bi đồng', '7g-4: OCR nhiều dòng kèm URL phải trích sạch van bi đồng');
+  assert.equal(kqDaDongUrl.tenBanChatVi.includes('example.org'), false, '7g-4: không được lọt tên miền URL vào tenBanChatVi');
+  assert.equal(kqDaDongUrl.thuocTinhDaXacMinh.dimensions, '12000 sợi/kg', '7g-4: giữ nguyên dấu gạch chéo trong đơn vị 12000 sợi/kg');
+
+  const kqProto = chuanHoaB0({
+    moTaKhach: 'Dây thun',
+    attributes: { evidence: [{ key: 'constructor', value: 'abc' }, { fact: 'toString', value: 'def' }] },
+  });
+  assert.equal(
+    JSON.stringify(kqProto.thuocTinhDaXacMinh).includes('native code'),
+    false,
+    '7g-5: ANH_XA_KHOA_EVIDENCE không được tra nhầm khóa Object.prototype'
+  );
+  passed += 1;
+
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;
   console.log(`=== SO DO BUOC 0 (THUC CHIEN 1688/ERP) ===`);
   console.log(`Truoc (S1 chuanHoaB0 don le): ${truocMoDuoc}/${tongHopLe} ca mo duoc Cua A`);
