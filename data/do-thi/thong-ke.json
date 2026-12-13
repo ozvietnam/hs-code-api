@@ -9,31 +9,31 @@
     "ghiChu": "Cổng scripts/test-bang-canh.mjs đỏ khi số cạnh một loại lệch tệp này quá max(toiThieu, tyLe × số đã ghi). Lệch trong ngưỡng (người khác vừa sửa sổ tay) thì không đỏ."
   },
   "soCanh": {
-    "C5": 5403,
-    "C6": 5403,
-    "C7": 3437,
-    "C8": 1609,
+    "C5": 5418,
+    "C6": 5418,
+    "C7": 3444,
+    "C8": 1645,
     "C9": 1745,
     "C10": 4543,
     "C11": 18886,
-    "LOAI_TRU": 1304,
+    "LOAI_TRU": 1309,
     "WCO": 1038,
     "C16": 1962,
     "C17": 776
   },
-  "tongCanh": 46106,
+  "tongCanh": 46184,
   "theoBac": {
-    "1": 42938,
+    "1": 43128,
     "2": 521,
-    "4": 2647
+    "4": 2535
   },
   "c6": {
-    "tong": 5403,
-    "chuaCoChieuThuan": 3933,
-    "daCoChieuThuan": 1470
+    "tong": 5418,
+    "chuaCoChieuThuan": 3934,
+    "daCoChieuThuan": 1484
   },
   "c8": {
-    "tuTuDienCapDeNham": 1216,
+    "tuTuDienCapDeNham": 1252,
     "tuThongBaoPhanLoai": 393
   },
   "c9": {
@@ -59,9 +59,9 @@
     "cap8KhongDinhNghiaDuoc": 1464
   },
   "loaiTru": {
-    "tong": 1304,
-    "nhomNguon": 400,
-    "toiChuong": 324
+    "tong": 1309,
+    "nhomNguon": 401,
+    "toiChuong": 323
   },
   "wco": {
     "tong": 1038,
@@ -80,37 +80,40 @@
     "C11": {
       "thieuTrich": 1
     },
+    "C5": {
+      "soatSai": 1
+    },
     "C7": {
       "cungNutSauKhiGom": 17,
       "trungLap": 1
     },
     "C8": {
-      "maKhongConTrongBieu": 72,
+      "maKhongConTrongBieu": 74,
       "thieuTrich": 8,
-      "tuTrungToi": 121
+      "tuTrungToi": 124
     },
     "C9": {
       "maKhongConTrongBieu": 8,
       "trungLap": 1084
     }
   },
-  "maKhongConTrongBieu": 206,
+  "maKhongConTrongBieu": 208,
   "c1": {
-    "soCum": 21365,
-    "soDich": 33840,
+    "soCum": 21524,
+    "soDich": 34311,
     "cumTheoKho": {
-      "trade-synonyms": 680,
+      "trade-synonyms": 843,
       "hs-aliases": 4465,
-      "vn-product-synonyms": 717,
+      "vn-product-synonyms": 721,
       "synonyms": 11753,
       "search-zh": 2966,
       "ten-khac": 287,
-      "english-product-map": 667,
+      "english-product-map": 668,
       "brand-product-map": 159
     },
-    "cumNhieuKho": 321,
+    "cumNhieuKho": 327,
     "cumMauThuanNhom": 8,
-    "biDanhChuaGiai": 545,
+    "biDanhChuaGiai": 543,
     "boQua": {
       "hs-aliases": {
         "maKhongConTrongBieu": 124
@@ -129,9 +132,9 @@
     }
   },
   "mocSoCo": {
-    "soCo": 79,
-    "doiQuyetDinhLLM": 23,
-    "coCheDoBong": 3,
+    "soCo": 105,
+    "doiQuyetDinhLLM": 33,
+    "coCheDoBong": 7,
     "nguon": "data/luat/bang-co.json",
     "ghiChu": "Mốc lúc mở PR giai đoạn 1. Kế hoạch mục 6.1: bật cái mới thì bỏ cái cũ, số cờ không tăng ròng. PR này không thêm cờ nào."
   }

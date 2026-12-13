@@ -5040,7 +5040,12 @@
     "chạc chia 3",
     "chạc chữ y",
     "tê chia khí",
-    "khớp nối ống"
+    "khớp nối ống",
+    "chạc ba ren",
+    "chạc 3 khí nén",
+    "nối chữ t",
+    "pipe tee",
+    "pneumatic tee"
    ],
    "excludeIfAny": [
     "van",
@@ -5059,7 +5064,17 @@
     },
     {
      "hs": "73079990",
-     "whenVi": "Bằng sắt hoặc thép (phụ kiện ống sắt/thép)",
+     "whenVi": "Bằng sắt hoặc thép không đúc (không phải thép không gỉ), đường kính trong từ 15 cm trở lên hoặc loại khác",
+     "confidence": "medium"
+    },
+    {
+     "hs": "73079910",
+     "whenVi": "Bằng sắt hoặc thép không đúc (không phải thép không gỉ), đường kính trong dưới 15 cm",
+     "confidence": "medium"
+    },
+    {
+     "hs": "73071900",
+     "whenVi": "Bằng gang dẻo hoặc thép đúc (trừ gang không rèn được 7307.11)",
      "confidence": "medium"
     },
     {
@@ -5079,13 +5094,14 @@
     }
    ],
    "askVi": [
-    "Vật liệu chế tạo của chạc chia / phụ kiện là gì: đồng/đồng thau (7412), sắt/thép (7307) hay chất dẻo/plastic (3917)?",
+    "Vật liệu chế tạo của chạc chia / phụ kiện là gì: đồng/đồng thau (7412), sắt/thép không đúc (7307.99), gang dẻo/thép đúc (7307.19) hay chất dẻo/plastic (3917)?",
+    "Nếu bằng sắt/thép không đúc (7307.99): đường kính trong dưới 15 cm (7307.99.10) hay từ 15 cm trở lên (7307.99.90)?",
     "Hàng có gắn van điều chỉnh hoặc bộ phận chuyển động cơ khí bên trong không (nếu có van thì xét 8481)?"
    ],
    "chotSom": true,
-   "gir": "GIR 1",
+   "gir": "GIR 1, GIR 6",
    "basis": "RULE_TABLE",
-   "sourceVi": "Biểu thuế 2026: nhóm 7412 (phụ kiện ống bằng đồng), nhóm 7307 (phụ kiện ống bằng sắt/thép), nhóm 3917 (phụ kiện ống bằng chất dẻo). Thực địa OZV-2371: 'chạc chia 3 hơi khí nén zonye ren 1/4' trước đây bị kéo nhầm sang van 8481 do thiếu từ điển. Phụ kiện ống nối khí nén/nước thuần túy phân loại theo vật liệu (chương 73, 74, 39), không phải van 8481."
+   "sourceVi": "Biểu thuế 2026: nhóm 7412 (phụ kiện ống bằng đồng), nhóm 7307 (phụ kiện ống bằng sắt/thép: 7307.19.00 gang dẻo/thép đúc, 7307.99.10 không đúc đường kính trong dưới 15 cm, 7307.99.90 loại khác), nhóm 3917 (phụ kiện ống bằng chất dẻo). Thực địa OZV-2371: 'chạc chia 3 hơi khí nén zonye ren 1/4' trước đây bị kéo nhầm sang van 8481 do thiếu từ điển. Phụ kiện ống nối khí nén/nước thuần túy phân loại theo vật liệu (chương 73, 74, 39), không phải van 8481."
   },
   {
    "id": "load-cell",
@@ -6025,7 +6041,75 @@
    "gir": "GIR 1, GIR 6",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 2026 phân nhóm 8518.40 (Thiết bị tăng âm điện âm tần): 8518.40.40 (từ 6 đường tín hiệu đầu vào trở lên) và 8518.40.90 (loại khác, dưới 6 đường đầu vào); không tồn tại mã 8518.40.00."
+  },
+  {
+   "id": "bong-mut-trang-diem-9616",
+   "titleVi": "Bông mút trang điểm / bông phấn / miếng xoa chấm mỹ phẩm",
+   "terms": [
+    "bông mút trang điểm",
+    "mút trang điểm",
+    "mút tán nền",
+    "bông phấn trang điểm",
+    "miếng xoa mỹ phẩm",
+    "bông tán kem nền",
+    "bông mút vô cực",
+    "makeup sponge",
+    "cosmetic puff",
+    "powder puff",
+    "beauty sponge",
+    "美妆蛋",
+    "化妆海绵",
+    "粉扑"
+   ],
+   "excludeIfAny": [
+    "cọ trang điểm",
+    "chổi trang điểm",
+    "cọ đánh nền",
+    "makeup brush",
+    "cosmetic brush",
+    "bông tẩy trang",
+    "cotton pad",
+    "son môi",
+    "phấn mắt",
+    "phấn phủ",
+    "kem lót",
+    "nước hoa",
+    "túi đựng mỹ phẩm",
+    "hộp phấn rỗng",
+    "mút rửa chén",
+    "mút rửa bát",
+    "bọt biển tắm"
+   ],
+   "excludeReasonVi": "Nếu là cọ/bút lông trang điểm (9603.30), bông tẩy trang (5601), hay bản thân chế phẩm mỹ phẩm (son, phấn mắt, phấn phủ 3304) thì không phải miếng/bông mút xoa chấm mỹ phẩm 9616.20.00.",
+   "candidates": [
+    {
+     "hs": "96162000",
+     "whenVi": "Miếng mút, bông phấn dùng để xoa hoặc chấm mỹ phẩm và các sản phẩm trang điểm (làm bằng mọi vật liệu: mút xốp polyurethane, cao su, nhung/bông dệt... theo Chú giải chi tiết HS 96.16 mục (4))",
+     "confidence": "high"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "3304",
+     "whyVi": "Nhóm 33.04 là chế phẩm trang điểm/mỹ phẩm (son, phấn mắt, kem nền...), không phải dụng cụ xoa chấm mỹ phẩm 9616.20.00."
+    },
+    {
+     "prefix": "3926",
+     "whyVi": "Nhóm 39.26 là sản phẩm khác bằng plastic; theo Chú giải 1(v) Chương 39 và CGCT 96.16 mục (4), bông/miếng mút trang điểm bằng vật liệu xốp plastic xếp đích danh vào 9616.20.00."
+    },
+    {
+     "prefix": "961610",
+     "whyVi": "Phân nhóm 9616.10 là bình, lọ xịt nước hoa/trang điểm có cơ chế tạo bụi nước, không phải miếng/bông mút xoa chấm mỹ phẩm 9616.20.00."
+    }
+   ],
+   "askVi": [
+    "Hàng nhập riêng bông mút/miếng xoa chấm mỹ phẩm (9616.20.00), hay là bộ mỹ phẩm có kèm bông phấn (33.04) hoặc cọ/bút lông trang điểm (9603.30)?"
+   ],
+   "chotSom": true,
+   "gir": "GIR 1 + Chú giải 1(v) Chương 39",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế XNK 2026 mã 9616.20.00 (Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm — Powder puffs and pads) và Chú giải chi tiết HS 2022 nhóm 96.16 mục (4): gồm miếng và tấm dùng cho mỹ phẩm làm bằng mọi chất liệu (mút cao su, xốp plastic, nhung, bông, lông...)."
   }
  ],
- "updatedAt": "2026-12-09T13:25:00Z"
+ "updatedAt": "2026-12-13T02:00:00Z"
 }
