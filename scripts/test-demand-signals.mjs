@@ -49,6 +49,31 @@ check('không mã HS → không tín hiệu', signalsFromSheet({ sheet: { ...SHE
 check('nhãn đã có rủi ro trong watchlist → không báo "chưa theo dõi"', !signalsFromSheet({ sheet: { ...SHEET, trademark: { ...SHEET.trademark, risk: { matched: true } } }, mapped: MAPPED }).some((s) => s.t === 'BRAND_UNLISTED'));
 
 check('无品牌 không phải "nhãn chỉ có chữ Hán"', !signalsFromSheet({ sheet: { ...SHEET, fields: [{ key: 'brand', status: 'UNTRANSLATED', valueZh: '无品牌' }] }, mapped: MAPPED }).some((s) => s.t === 'BRAND_HAN_ONLY'));
+for (const genZh of ['中性', '中性包装', '无商标', '白牌', '自主品牌']) {
+  const sigGen = signalsFromSheet({
+    sheet: {
+      ...SHEET,
+      fields: [{ key: 'brand', status: 'UNTRANSLATED', valueZh: genZh, source: 'SITE', method: 'EXTRACT' }],
+      trademark: { brand: genZh, brandStatus: 'BRANDED', risk: null },
+    },
+    mapped: MAPPED,
+  });
+  check(`#141 "${genZh}" không phát BRAND_UNLISTED và BRAND_HAN_ONLY`,
+    !sigGen.some((s) => s.t === 'BRAND_UNLISTED' || s.t === 'BRAND_HAN_ONLY'), JSON.stringify(sigGen));
+}
+for (const realZh of ['侨柠', '无印良品']) {
+  const sigReal = signalsFromSheet({
+    sheet: {
+      ...SHEET,
+      fields: [{ key: 'brand', status: 'UNTRANSLATED', valueZh: realZh, source: 'SITE', method: 'EXTRACT' }],
+      trademark: { brand: realZh, brandStatus: 'BRANDED', risk: null },
+    },
+    mapped: MAPPED,
+  });
+  check(`#141 nhãn Hán thật "${realZh}" vẫn phát đủ BRAND_UNLISTED và BRAND_HAN_ONLY`,
+    sigReal.some((s) => s.t === 'BRAND_UNLISTED' && s.k === realZh)
+    && sigReal.some((s) => s.t === 'BRAND_HAN_ONLY' && s.k === realZh), JSON.stringify(sigReal));
+}
 const { extractSpecs } = require('../lib/extract-specs');
 const ex = await extractSpecs({ specsZh: [{ key: '品牌', value: '无品牌' }] }, { llm: async () => ({ json: { attributes: [] } }) });
 check('无品牌 → "không nhãn hiệu" (tất định)', ex.attributes.find((a) => a.key === 'brand')?.valueVi === 'không nhãn hiệu', JSON.stringify(ex.attributes));
