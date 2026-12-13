@@ -474,7 +474,12 @@ function macDinhGoiBanSao(env) {
 
   return async (daoId, tk, pathDuong, body) => {
     const headers = taoHeaders();
-    const bodyStr = JSON.stringify(body);
+    let bodyStr;
+    try {
+      bodyStr = JSON.stringify(body);
+    } catch {
+      bodyStr = tuanTuHoaAnToanKhoaDem(body);
+    }
 
     const binding = env?.[tk] || env?.[`DAO_${tk.toUpperCase()}`];
     if (binding && typeof binding.fetch === 'function') {
@@ -506,7 +511,7 @@ function macDinhGoiBanSao(env) {
   };
 }
 
-function taoDanhSachTruyVan5Dao(tenSach, cauTruyVanCuaA) {
+export function taoDanhSachTruyVan5Dao(tenSach, cauTruyVanCuaA, cauTruyVanPhu = null) {
   const ds = [];
   const them = (s) => {
     const clean = String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
@@ -514,6 +519,7 @@ function taoDanhSachTruyVan5Dao(tenSach, cauTruyVanCuaA) {
   };
   them(tenSach);
   them(cauTruyVanCuaA);
+  them(cauTruyVanPhu);
   const manhDau = String(tenSach ?? '').split(/\s*[/|;\n]+\s*/)[0];
   if (manhDau) them(manhDau);
   return ds;
@@ -597,11 +603,52 @@ function cheThongTinPii(s) {
     .replace(/\b\d{11,12}\b/g, '[DA_CHE_SO_TK]');
 }
 
+const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const chuanFactsVao = (v) => (laObj(v) || Array.isArray(v) ? v : null);
+const chuanEvidenceVao = (body) => (body?.evidence !== undefined && body.evidence !== null ? body.evidence : null);
+
+function chuanHoaAnToanKhoaDem(node, { depth = 0, maxDepth = 4, maxItems = 40, seen = new WeakSet() } = {}) {
+  if (node === null || typeof node !== 'object') {
+    if (typeof node === 'string' && node.length > 2000) return node.slice(0, 2000);
+    if (typeof node === 'bigint') return String(node);
+    return node;
+  }
+  if (seen.has(node)) return '[CIRCULAR]';
+  if (depth >= maxDepth) return Array.isArray(node) ? '[MAX_DEPTH_ARR]' : '[MAX_DEPTH_OBJ]';
+  seen.add(node);
+  if (Array.isArray(node)) {
+    const n = Math.min(node.length, maxItems);
+    const out = [];
+    for (let i = 0; i < n; i += 1) {
+      out.push(chuanHoaAnToanKhoaDem(node[i], { depth: depth + 1, maxDepth, maxItems, seen }));
+    }
+    if (node.length > maxItems) out.push(`[TRUNCATED:${node.length}]`);
+    seen.delete(node);
+    return out;
+  }
+  const keys = Object.keys(node);
+  const n = Math.min(keys.length, maxItems);
+  const out = {};
+  for (let i = 0; i < n; i += 1) {
+    const k = keys[i];
+    out[k] = chuanHoaAnToanKhoaDem(node[k], { depth: depth + 1, maxDepth, maxItems, seen });
+  }
+  if (keys.length > maxItems) out.__truncatedKeys = keys.length;
+  seen.delete(node);
+  return out;
+}
+
+function tuanTuHoaAnToanKhoaDem(val) {
+  return JSON.stringify(chuanHoaAnToanKhoaDem(val));
+}
+
 async function chayChuoi5Dao({
   ten,
   maHs = null,
   k = 3,
   thuocTinh = null,
+  attributes = null,
+  evidence = null,
   facts = null,
   thuocTinhDaXacMinh = null,
   origin = null,
@@ -609,11 +656,18 @@ async function chayChuoi5Dao({
   banDuLieu,
   goiBanSao,
 }) {
+  const thuocTinhSach = laObj(thuocTinh) ? thuocTinh : null;
+  const attributesSach = laObj(attributes) ? attributes : null;
+  const evidenceSach = (evidence !== undefined && evidence !== null) ? evidence : null;
+  const factsSach = chuanFactsVao(facts);
+  const xacMinhSach = laObj(thuocTinhDaXacMinh) ? thuocTinhDaXacMinh : null;
   const dauVaoBuoc0 = {
     ten,
-    ...(thuocTinh ? { thuocTinh } : {}),
-    ...(facts ? { facts } : {}),
-    ...(thuocTinhDaXacMinh ? { thuocTinhDaXacMinh } : {}),
+    ...(thuocTinhSach ? { thuocTinh: thuocTinhSach } : {}),
+    ...(attributesSach ? { attributes: attributesSach } : {}),
+    ...(evidenceSach !== null ? { evidence: evidenceSach } : {}),
+    ...(factsSach ? { facts: factsSach } : {}),
+    ...(xacMinhSach ? { thuocTinhDaXacMinh: xacMinhSach } : {}),
   };
   const vet = [];
   const r1 = await goiDaoVoiDuPhong({
@@ -642,7 +696,11 @@ async function chayChuoi5Dao({
     };
   }
 
-  const dsTruyVan = taoDanhSachTruyVan5Dao(ten, r1.ok ? r1.kq?.cauTruyVanCuaA : null);
+  const dsTruyVan = taoDanhSachTruyVan5Dao(
+    ten,
+    r1.ok ? r1.kq?.cauTruyVanCuaA : null,
+    r1.ok ? r1.kq?.cauTruyVanPhu : null,
+  );
   const [r2, r3] = await Promise.all([
     goiDaoVoiDuPhong({
       daoId: 'dao_2_chi_muc',
@@ -898,12 +956,14 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
     const extra = { 'x-oz-cf-ban-du-lieu': banDuLieu };
     if (tenTruyVan.length >= 2) {
       try {
-        const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
         const kq = await chayChuoi5Dao({
           ten: tenTruyVan,
           k: 5,
           thuocTinh: laObj(bodyJson?.thuocTinh) ? bodyJson.thuocTinh : null,
-          facts: laObj(bodyJson?.facts) ? bodyJson.facts : null,
+          attributes: laObj(bodyJson?.attributes) ? bodyJson.attributes : null,
+          evidence: chuanEvidenceVao(bodyJson),
+          facts: chuanFactsVao(bodyJson?.facts),
+          thuocTinhDaXacMinh: laObj(bodyJson?.thuocTinhDaXacMinh) ? bodyJson.thuocTinhDaXacMinh : null,
           banDuLieu,
           goiBanSao,
         });
@@ -926,7 +986,17 @@ async function xuLyTuyenCongKhaiBien({ request, url, env, ctx, banDuLieu, goiBan
       const tacVuBong = (async () => {
         try {
           const [kq, originJson] = await Promise.all([
-            chayChuoi5Dao({ ten: tenTruyVan, k: 3, banDuLieu, goiBanSao }),
+            chayChuoi5Dao({
+              ten: tenTruyVan,
+              k: 3,
+              thuocTinh: laObj(bodyJson?.thuocTinh) ? bodyJson.thuocTinh : null,
+              attributes: laObj(bodyJson?.attributes) ? bodyJson.attributes : null,
+              evidence: chuanEvidenceVao(bodyJson),
+              facts: chuanFactsVao(bodyJson?.facts),
+              thuocTinhDaXacMinh: laObj(bodyJson?.thuocTinhDaXacMinh) ? bodyJson.thuocTinhDaXacMinh : null,
+              banDuLieu,
+              goiBanSao,
+            }),
             resBong.json().catch(() => null),
           ]);
           const dsUngVien = kq.out?.ungVien4So || [];
@@ -1161,12 +1231,19 @@ export default {
       const nowMs = (rawNow !== null && rawNow !== undefined && Number.isFinite(Number(rawNow)))
         ? Number(rawNow)
         : null;
-      const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
       const thuocTinhVao = laObj(body?.thuocTinh) ? body.thuocTinh : null;
-      const factsVao = laObj(body?.facts) ? body.facts : null;
+      const attributesVao = laObj(body?.attributes) ? body.attributes : null;
+      const evidenceVao = chuanEvidenceVao(body);
+      const factsVao = chuanFactsVao(body?.facts);
       const xacMinhVao = laObj(body?.thuocTinhDaXacMinh) ? body.thuocTinhDaXacMinh : null;
-      const dauVetThuocTinh = (thuocTinhVao || factsVao || xacMinhVao)
-        ? JSON.stringify({ t: thuocTinhVao, f: factsVao, x: xacMinhVao })
+      const dauVetThuocTinh = (thuocTinhVao || attributesVao || evidenceVao !== null || factsVao || xacMinhVao)
+        ? tuanTuHoaAnToanKhoaDem({
+            t: thuocTinhVao,
+            f: factsVao,
+            x: xacMinhVao,
+            ...(attributesVao ? { a: attributesVao } : {}),
+            ...(evidenceVao !== null ? { e: evidenceVao } : {}),
+          })
         : '';
       const dauVetThue = (origin || nowMs !== null)
         ? `:${origin || 'CN'}:${nowMs ?? ''}`
@@ -1183,6 +1260,8 @@ export default {
         maHs,
         k,
         thuocTinh: thuocTinhVao,
+        attributes: attributesVao,
+        evidence: evidenceVao,
         facts: factsVao,
         thuocTinhDaXacMinh: xacMinhVao,
         origin,

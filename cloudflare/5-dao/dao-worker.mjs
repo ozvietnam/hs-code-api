@@ -238,21 +238,23 @@ function kiemTraMotDieuKien(dk, giaTriVao) {
 
 function rutThuocTinhDonViTuTen(tenSach) {
   const out = {};
-  const mPower = /(?<![\p{L}\p{N}])(\d+(?:[.,]\d+)?)\s*(kw|w)(?![\p{L}\p{N}])/iu.exec(tenSach);
+  const s = String(tenSach ?? '');
+  if (!s) return out;
+  const mPower = /(?<![\p{L}\p{N}])(\d+(?:[.,]\d+)?)\s*(kw|w)(?![\p{L}\p{N}])/iu.exec(s);
   if (mPower) {
     const num = Number(mPower[1].replace(',', '.'));
     if (Number.isFinite(num)) {
       out.powerW = mPower[2].toLowerCase() === 'kw' ? num * 1000 : num;
     }
   }
-  const mVolt = /(?<![\p{L}\p{N}])(?:dc|ac)?\s*(\d+(?:[.,]\d+)?)\s*(kv|v|vac|vdc)(?![\p{L}\p{N}])/iu.exec(tenSach);
+  const mVolt = /(?<![\p{L}\p{N}])(?:dc|ac)?\s*(\d+(?:[.,]\d+)?)\s*(kv|v|vac|vdc)(?![\p{L}\p{N}])/iu.exec(s);
   if (mVolt) {
     const num = Number(mVolt[1].replace(',', '.'));
     if (Number.isFinite(num)) {
       out.voltageV = mVolt[2].toLowerCase() === 'kv' ? num * 1000 : num;
     }
   }
-  const mPipe = /\b(?:ren\s+|phi\s+)?(DN\s*\d+|G?\d+\/\d+(?:\s*(?:inch|mm))?)\b/iu.exec(tenSach);
+  const mPipe = /(?<![\p{L}\p{N}/])(?:ren\s+|phi\s+)?(DN\s*\d{1,4}|G?\d{1,2}\/\d{1,2}(?:\s*(?:inch|mm))?)(?!\/\d)(?![\p{L}\p{N}])/iu.exec(s);
   if (mPipe) out.pipeDiameter = mPipe[1].trim();
   return out;
 }
@@ -354,15 +356,19 @@ function timKhopBuoc0GiuDau(dl, { nguon, vanBanBoKhoangTrang, tenThuong }) {
   return doDaiTotNhat;
 }
 
-function laChuoiRongNghia(tenSach) {
+export function laChuoiRongNghia(tenSach) {
   if (RE_THONG_SO_PHI_MODEL.test(tenSach)) return false;
   const conLai = String(tenSach ?? '')
+    .replace(/https?:\/\/\S+/gi, ' ')
     .replace(RE_CHI_LA_NHAN_MODEL, ' ')
     .replace(RE_RONG_KHACH, ' ')
-    .replace(/(?:^|[\s,;])hàng(?=$|[\s,;])/giu, ' ')
+    .replace(/(?:^|[\s,;])(?:hàng|đơn(?:\s*hàng)?|mã\s*đơn)(?=$|[\s,;])/giu, ' ')
+    .replace(/\bOZ-\d{4}-\d+\b/gi, ' ')
+    .replace(/(?<![A-Za-z0-9._-])(?=[A-Za-z0-9._-]*\d)(?=[A-Za-z0-9._-]*[A-Za-z])[A-Za-z0-9._-]{2,}(?![A-Za-z0-9._-])/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return !conLai || conLai.length <= 2;
+  return !conLai || conLai.length <= 2 || /^\d+(?:\s+\d+)*$/.test(conLai);
 }
 
 function lamSachTruyVanCuaACoBan(tenSach) {
@@ -414,6 +420,369 @@ async function docMetaD1(db) {
 
 const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 
+const MAX_EVIDENCE_DEPTH_CF = 3;
+const MAX_EVIDENCE_ITEMS_CF = 40;
+const MAX_EVIDENCE_CHARS_CF = 2000;
+const MAX_KHOA_NEO_EVIDENCE_CF = 60;
+const RE_PHAN_TRAM_ASCII_CF = new RegExp('\\u0025', 'g');
+const KHOA_SIEU_DU_LIEU_CF = new Set([
+  'url', 'href', 'link', 'source', 'sourceurl', 'source_url',
+  'verified', 'confidence', 'score', 'id', 'maluot', 'ma_luot',
+  'timestamp', 'createdat', 'created_at', 'updatedat', 'updated_at',
+  'origin', 'xuatxu', 'xuat_xu', 'hs', 'hscode', 'hs_code', 'mahs', 'ma_hs',
+  'evidence', 'nguon',
+]);
+const KHOA_ENTRY_VAL_CF = ['valueVi', 'value', 'text', 'quote', 'trich', 'fact'];
+const KHOA_ENTRY_ALL_CF = new Set(['key', 'label', 'attribute', 'valuevi', 'value', 'text', 'quote', 'trich', 'fact']);
+const RE_LOAI_SIEU_DU_LIEU_CF = /^(?:web|ocr|pdf|image|img|photo|api|manual|user|customer|catalog|text|note|fact|evidence|spec|link|url|site|file|doc|document|sheet|erp|system|auto)$/i;
+const CHAT_LIEU_NHANH_CJK_CF = [
+  ['热塑性聚氨酯', 'nhựa tpu'],
+  ['聚氨酯', 'nhựa pu'],
+  ['不锈钢', 'thép không gỉ'],
+  ['铝合金', 'hợp kim nhôm'],
+  ['硅胶', 'silicone'],
+  ['丁腈橡胶', 'cao su nbr'],
+];
+const RE_MENH_DE_MAY_CHU_CF = /(?:dùng\s+cho|lắp\s+cho|phụ\s+tùng\s+(?:cho|của)|linh\s+kiện\s+(?:cho|của)|sử\s+dụng\s+cho|\b(?:used\s+|suitable\s+|compatible\s+)?for\s+(?:[\p{L}\p{N}-]+\s+){0,3}(?:machines?|valves?|pumps?|motors?|cars?|trucks?|compressors?|engines?)\b)(?:[^,.;\n]|\.(?=\d)){0,80}/giu;
+const RE_CHAT_LIEU_EV_CF = /(?<![\p{L}\p{N}])(?:nhựa|plastic|tpu|pu|pvc|pp|pe|hdpe|ldpe|abs|pc|pom|ptfe|teflon|pmma|acrylic|pet|pa66?|nylon|eva|peek|silicone|epoxy|composite|cao\s*su|rubber|nbr|epdm|fkm|viton|latex|thép(?:\s*không\s*gỉ)?|inox(?:\s*\d+)?|sus\s*\d+|gang|sắt|đồng(?:\s*thau|\s*đỏ)?|nhôm|hợp\s*kim|kẽm|kim\s*loại|thủy\s*tinh|gốm(?:\s*sứ)?|sứ|gỗ|giấy|carton|vải|cotton|polyester|da\s*(?:thật|nhân\s*tạo|tổng\s*hợp)|hóa\s*chất|dung\s*dịch|axit|steel|stainless|aluminum|aluminium|brass|copper|alloy|glass|wood|paper|fabric)(?![\p{L}\p{N}])/iu;
+const RE_BAN_CHAT_EV_CF = /(?<![\p{L}\p{N}])(?:dùng\s*để|cột|buộc|bọc|ốp|lưng|điện\s*thoại|bơm|van|động\s*cơ|máy|cảm\s*biến|biến\s*tần|rơ\s*le|aptomat|xi\s*lanh|lọc|gioăng|phớt|vòng\s*đệm|tấm|phiến|màng|cuộn|ống|dây|cáp|sợi|hộp|túi|khay|khung|nắp|vỏ|bo\s*mạch|pcb|bu\s*lông|ốc|vít|lò\s*xo|bánh\s*răng|vòng\s*bi|làm\s*kín|chống\s*trượt|cách\s*điện|cách\s*nhiệt|truyền\s*động|đóng\s*gói|tẩy\s*rửa|đánh\s*bóng|chiếu\s*sáng|ly\s*tâm|trục\s*vít|một\s*chiều|xoay\s*chiều|khí\s*nén|thủy\s*lực|điện\s*từ|quang\s*điện|servo|bước|piston|pump|valve|motor|sensor|filter|gasket|seal|case|cover|band|sheet|film|pipe|tube|cable|wire)(?![\p{L}\p{N}])/iu;
+
+function lamSachPhanTramCf(v) {
+  return String(v ?? '')
+    .normalize('NFC')
+    .replace(RE_PHAN_TRAM_ASCII_CF, ' phần trăm')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function dichNhanhChatLieuCjkCf(s) {
+  let kq = String(s ?? '');
+  if (!kq || !RE_CJK.test(kq)) return kq;
+  for (const [zh, vi] of CHAT_LIEU_NHANH_CJK_CF) {
+    if (kq.includes(zh)) {
+      kq = kq.split(zh).join(` ${vi} `);
+    }
+  }
+  return kq
+    .replace(/(?<![\p{L}\p{N}])(tpu|pu|nbr)(?:\s+\1)+(?![\p{L}\p{N}])/giu, '$1')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function laChuoiBoQuaEvidenceCf(s) {
+  if (!s) return true;
+  if (/^(?:true|false|null|undefined)$/i.test(s)) return true;
+  if (/^[+-]?\d+(?:[.,]\d+)?$/.test(s)) return true;
+  if (/^https?:\/\/\S+$/i.test(s)) return true;
+  return false;
+}
+
+function dinhDangSoCoIchCf(khoa, num) {
+  const k = String(khoa ?? '').trim();
+  if (!k || typeof num !== 'number' || !Number.isFinite(num)) return '';
+  if (/^power_?w$/i.test(k)) return `${num}W`;
+  if (/^power_?kw$/i.test(k)) return `${num}kW`;
+  if (/^voltage_?v$/i.test(k)) return `${num}V`;
+  if (/^(?:weight|khoiLuong)_?kg$/i.test(k)) return `${num}kg`;
+  if (/^(?:length|width|height|diameter|thickness)_?mm$/i.test(k)) return `${num}mm`;
+  return `${k} ${num}`;
+}
+
+function daDayEvidenceCf(state) {
+  return state.chuoi.length >= MAX_EVIDENCE_ITEMS_CF
+    || state.tongDoDai + (state.chuoi.length > 0 ? 2 : 0) >= MAX_EVIDENCE_CHARS_CF;
+}
+
+function themChuoiEvidenceCf(state, rawStr) {
+  if (daDayEvidenceCf(state) || typeof rawStr !== 'string') return;
+  const rawTrim = rawStr.trim();
+  if (!rawTrim || /^https?:\/\/\S+$/i.test(rawTrim)) return;
+  const sach = dichNhanhChatLieuCjkCf(lamSachPhanTramCf(rawTrim));
+  if (laChuoiBoQuaEvidenceCf(sach) || state.daThay.has(sach)) return;
+  const sep = state.chuoi.length > 0 ? 2 : 0;
+  const conLai = MAX_EVIDENCE_CHARS_CF - state.tongDoDai - sep;
+  if (conLai <= 0) return;
+  const muc = sach.length > conLai ? sach.slice(0, conLai).trim() : sach;
+  if (!muc || state.daThay.has(muc)) return;
+  state.daThay.add(sach);
+  state.daThay.add(muc);
+  state.chuoi.push(muc);
+  state.tongDoDai += sep + muc.length;
+}
+
+function thuThapManhEvidenceCf(node, state, depth = 0, tuyChon = {}) {
+  if (daDayEvidenceCf(state) || node == null || typeof node === 'boolean' || typeof node === 'number') return;
+  if (typeof node === 'string') {
+    themChuoiEvidenceCf(state, node);
+    return;
+  }
+  if (depth >= MAX_EVIDENCE_DEPTH_CF) return;
+  if (Array.isArray(node)) {
+    if (state.daDuyet.has(node)) return;
+    state.daDuyet.add(node);
+    for (let i = 0; i < node.length; i += 1) {
+      if (daDayEvidenceCf(state)) break;
+      thuThapManhEvidenceCf(node[i], state, depth + 1, tuyChon);
+    }
+    return;
+  }
+  if (!laObj(node)) return;
+  if (state.daDuyet.has(node)) return;
+  state.daDuyet.add(node);
+
+  const khoaRaw = [node.key, node.attribute, node.label].find((x) => typeof x === 'string' && x.trim()) || null;
+  const khoaLower = khoaRaw ? khoaRaw.trim().toLowerCase() : '';
+  const boQuaEntry = Boolean(khoaLower && KHOA_SIEU_DU_LIEU_CF.has(khoaLower));
+
+  if (!boQuaEntry) {
+    for (const ek of KHOA_ENTRY_VAL_CF) {
+      if (daDayEvidenceCf(state)) break;
+      if (!Object.prototype.hasOwnProperty.call(node, ek)) continue;
+      const evVal = node[ek];
+      if (evVal == null || typeof evVal === 'boolean') continue;
+      if (typeof evVal === 'string') {
+        const trimmed = evVal.trim();
+        if (!trimmed) continue;
+        if (khoaLower === 'type' && RE_LOAI_SIEU_DU_LIEU_CF.test(trimmed)) continue;
+        themChuoiEvidenceCf(state, trimmed);
+      } else if (typeof evVal === 'number' && Number.isFinite(evVal) && khoaRaw) {
+        const fmt = dinhDangSoCoIchCf(khoaRaw, evVal);
+        if (fmt) themChuoiEvidenceCf(state, fmt);
+      } else if (Array.isArray(evVal) || laObj(evVal)) {
+        thuThapManhEvidenceCf(evVal, state, depth + 1, tuyChon);
+      }
+    }
+  }
+
+  for (const k of Object.keys(node)) {
+    if (daDayEvidenceCf(state)) break;
+    const kLower = k.toLowerCase();
+    if (KHOA_SIEU_DU_LIEU_CF.has(kLower) || KHOA_ENTRY_ALL_CF.has(kLower)) continue;
+    const v = node[k];
+    if (v == null || typeof v === 'boolean') continue;
+    if (kLower === 'type' && typeof v === 'string' && RE_LOAI_SIEU_DU_LIEU_CF.test(v.trim())) continue;
+    if (typeof v === 'string') {
+      themChuoiEvidenceCf(state, v);
+    } else if (typeof v === 'number' && Number.isFinite(v)) {
+      if (tuyChon.choPhepSoTheoKhoa) {
+        const fmt = dinhDangSoCoIchCf(k, v);
+        if (fmt) themChuoiEvidenceCf(state, fmt);
+      }
+    } else if (Array.isArray(v) || laObj(v)) {
+      thuThapManhEvidenceCf(v, state, depth + 1, tuyChon);
+    }
+  }
+}
+
+export function trichChuoiEvidenceCf(raw) {
+  const state = { chuoi: [], daThay: new Set(), daDuyet: new WeakSet(), tongDoDai: 0 };
+  thuThapManhEvidenceCf(raw, state, 0);
+  return state.chuoi;
+}
+
+export function gopVanBanEvidenceCf(body) {
+  if (!laObj(body)) return '';
+  const state = { chuoi: [], daThay: new Set(), daDuyet: new WeakSet(), tongDoDai: 0 };
+  if (body.evidence !== undefined) {
+    thuThapManhEvidenceCf(body.evidence, state, 0);
+  }
+  if (laObj(body.attributes)) {
+    if (body.attributes.evidence !== undefined) {
+      thuThapManhEvidenceCf(body.attributes.evidence, state, 0);
+    }
+    for (const k of Object.keys(body.attributes)) {
+      if (daDayEvidenceCf(state)) break;
+      const kLower = k.toLowerCase();
+      if (KHOA_SIEU_DU_LIEU_CF.has(kLower)) continue;
+      const v = body.attributes[k];
+      if (v == null || typeof v === 'boolean') continue;
+      if (kLower === 'type' && typeof v === 'string' && RE_LOAI_SIEU_DU_LIEU_CF.test(v.trim())) continue;
+      if (typeof v === 'string') {
+        themChuoiEvidenceCf(state, v);
+      } else if (typeof v === 'number' && Number.isFinite(v)) {
+        const fmt = dinhDangSoCoIchCf(k, v);
+        if (fmt) themChuoiEvidenceCf(state, fmt);
+      } else if (Array.isArray(v) || laObj(v)) {
+        thuThapManhEvidenceCf(v, state, 1, { choPhepSoTheoKhoa: true });
+      }
+    }
+  }
+  if (laObj(body.thuocTinh) && body.thuocTinh.evidence !== undefined) {
+    thuThapManhEvidenceCf(body.thuocTinh.evidence, state, 0);
+  }
+  if (Array.isArray(body.facts)) {
+    thuThapManhEvidenceCf(body.facts, state, 0, { choPhepSoTheoKhoa: true });
+  }
+  return state.chuoi.join('; ');
+}
+
+function catMenhDeMayChuCf(vanBan) {
+  return String(vanBan ?? '')
+    .replace(RE_MENH_DE_MAY_CHU_CF, ' ')
+    .replace(/\s*[,;]\s*[,;]+\s*/g, '; ')
+    .replace(/^[\s,;.|/:-]+|[\s,;.|/:-]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function catGonRanhGioiTuCf(s, maxLen = 60) {
+  const sach = String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (!sach) return '';
+  if (sach.length <= maxLen) return sach;
+  const veDau = sach.split(/[;|\n]+/)[0].trim();
+  if (veDau.length >= 4 && veDau.length <= maxLen) return veDau;
+  const khuc = sach.slice(0, maxLen + 1);
+  const idx = khuc.lastIndexOf(' ');
+  const kq = idx >= 6 ? khuc.slice(0, idx).trim() : sach.slice(0, maxLen).trim();
+  return kq.replace(/[,;:|/-]+$/, '').trim();
+}
+
+function rutThuocTinhPhangTuAttributesCf(attributes) {
+  if (!laObj(attributes)) return {};
+  const out = {};
+  for (const [k, v] of Object.entries(attributes)) {
+    if (KHOA_SIEU_DU_LIEU_CF.has(k.toLowerCase())) continue;
+    if (typeof v === 'string' && v.trim() !== '') {
+      out[k] = lamSachPhanTramCf(v);
+    } else if (typeof v === 'number' && Number.isFinite(v)) {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+function rutThuocTinhTuFactsCf(facts) {
+  if (laObj(facts)) return facts;
+  if (!Array.isArray(facts)) return {};
+  const state = { chuoi: [], daThay: new Set(), daDuyet: new WeakSet(), tongDoDai: 0 };
+  thuThapManhEvidenceCf(facts, state, 0, { choPhepSoTheoKhoa: true });
+  const vanBanSach = state.chuoi.length ? catMenhDeMayChuCf(state.chuoi.join('; ')) : '';
+  const out = vanBanSach ? rutThuocTinhDonViTuTen(vanBanSach) : {};
+  const gioiHan = Math.min(facts.length, MAX_EVIDENCE_ITEMS_CF);
+  for (let i = 0; i < gioiHan; i += 1) {
+    const item = facts[i];
+    if (!laObj(item)) continue;
+    const k = [item.key, item.attribute, item.label].find((x) => typeof x === 'string' && x.trim());
+    if (k) {
+      const kTrim = k.trim();
+      if (!KHOA_SIEU_DU_LIEU_CF.has(kTrim.toLowerCase())) {
+        const val = [item.valueVi, item.value, item.text, item.quote, item.fact].find((x) => (
+          (typeof x === 'string' && x.trim() !== '') || (typeof x === 'number' && Number.isFinite(x))
+        ));
+        if (val !== undefined) {
+          out[kTrim] = typeof val === 'string' ? lamSachPhanTramCf(val) : val;
+        }
+      }
+      continue;
+    }
+    for (const [fk, fv] of Object.entries(item)) {
+      const fkLower = fk.toLowerCase();
+      if (KHOA_SIEU_DU_LIEU_CF.has(fkLower) || KHOA_ENTRY_ALL_CF.has(fkLower)) continue;
+      if (typeof fv === 'number' && Number.isFinite(fv)) {
+        out[fk] = fv;
+      } else if (typeof fv === 'string' && fv.trim() !== '') {
+        out[fk] = lamSachPhanTramCf(fv);
+      }
+    }
+  }
+  return out;
+}
+
+function lamSachManhChoTruyVanPhuCf(manh) {
+  return String(manh ?? '')
+    .normalize('NFC')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/[\u3400-\u9fff\uf900-\ufaff]+/g, ' ')
+    .replace(RE_CHI_LA_NHAN_MODEL, ' ')
+    .replace(/\bOZ-\d{4}-\d+\b/gi, ' ')
+    .replace(/[()[\]{}]+/g, ' ')
+    .replace(/^\s*[:;,.|-]+\s*|\s*[:;,.|-]+\s*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/(?<![\p{L}\p{N}])([\p{L}\p{N}]+(?:\s+[\p{L}\p{N}]+)?)(?:\s+\1)+(?![\p{L}\p{N}])/giu, '$1');
+}
+
+function taoCauTruyVanPhuTuEvidenceCf(evidenceSach, { tenSach, cauTruyVanCuaA } = {}) {
+  if (!evidenceSach) return null;
+  const tenLower = String(tenSach ?? '').trim().toLowerCase();
+  const cuaALower = String(cauTruyVanCuaA ?? '').trim().toLowerCase();
+  const rawManh = evidenceSach.split(/[;|\n]+/);
+  const uuTien = [];
+  const phu = [];
+
+  for (const m of rawManh) {
+    const sach = lamSachManhChoTruyVanPhuCf(m);
+    if (!sach || sach.length < 3 || laChuoiRongNghia(sach)) continue;
+    const coChatLieu = RE_CHAT_LIEU_EV_CF.test(sach);
+    const coBanChat = RE_BAN_CHAT_EV_CF.test(sach);
+    if (!coChatLieu && !coBanChat) continue;
+    if (coChatLieu) uuTien.push(sach);
+    else phu.push(sach);
+  }
+
+  const gom = [...uuTien, ...phu];
+  if (!gom.length) return null;
+
+  const chon = [];
+  for (const item of gom) {
+    if (chon.some((x) => x === item || x.includes(item))) continue;
+    let thay = false;
+    for (let i = 0; i < chon.length; i += 1) {
+      if (item.includes(chon[i])) {
+        chon[i] = item;
+        thay = true;
+        break;
+      }
+    }
+    if (!thay) chon.push(item);
+  }
+
+  const ghep = chon.join(' ').replace(/\s+/g, ' ').trim();
+  const kq = catGonRanhGioiTuCf(ghep, 60);
+  if (!kq || kq.length < 3 || laChuoiRongNghia(kq)) return null;
+  if (kq === tenLower || (cuaALower && kq === cuaALower)) return null;
+  return kq;
+}
+
+function cuuCauTruyVanCuaATuEvidenceCf(evidenceSach) {
+  if (!evidenceSach) return null;
+  const rawManh = evidenceSach.split(/[;|\n]+/);
+  for (const m of rawManh) {
+    const sach = String(m ?? '')
+      .replace(/[\u3400-\u9fff\uf900-\ufaff]+/g, ' ')
+      .replace(/^\s*[:;,.|-]+\s*|\s*[:;,.|-]+\s*$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!sach || laChuoiRongNghia(sach)) continue;
+    const cuaA = lamSachTruyVanCuaACoBan(sach);
+    if (cuaA && !laChuoiRongNghia(cuaA)) {
+      const gon = catGonRanhGioiTuCf(cuaA, 60);
+      if (gon && gon.length >= 3 && !laChuoiRongNghia(gon)) return gon;
+    }
+  }
+  const boCjk = evidenceSach.replace(/[\u3400-\u9fff\uf900-\ufaff]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const cuaATong = lamSachTruyVanCuaACoBan(boCjk);
+  if (!cuaATong || laChuoiRongNghia(cuaATong)) return null;
+  const gon = catGonRanhGioiTuCf(cuaATong, 60);
+  return (gon && gon.length >= 3 && !laChuoiRongNghia(gon)) ? gon : null;
+}
+
+function coBiCamBoiCumLoaiTruTrenTen(dl, { vanBanBoKhoangTrang, tenThuong }) {
+  for (const lt of dl.cumLoaiTru || []) {
+    const ltSach = String(lt ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+    if (!ltSach) continue;
+    if (RE_CJK.test(ltSach)) {
+      if (vanBanBoKhoangTrang.includes(ltSach.replace(/\s+/g, ''))) return true;
+    } else if (tenThuong.includes(ltSach.toLowerCase())) {
+      return true;
+    }
+  }
+  return false;
+}
+
 async function xuLyBuoc0(db, body) {
   const tenSach = String(body?.ten ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
   if (tenSach.length < 2) {
@@ -428,7 +797,26 @@ async function xuLyBuoc0(db, body) {
     };
   }
 
-  const tapKhoaNeo = rutTapKhoaNeoTuVanBan(tenSach);
+  const evidenceText = gopVanBanEvidenceCf(body);
+  const coEvidence = evidenceText.length > 0;
+  const evidenceSach = coEvidence ? catMenhDeMayChuCf(evidenceText) : '';
+  const laTenRong = laChuoiRongNghia(tenSach);
+
+  const tapKhoaNeoTen = rutTapKhoaNeoTuVanBan(tenSach);
+  let tapKhoaNeo = tapKhoaNeoTen;
+  if (evidenceSach) {
+    const daCoNeo = new Set(tapKhoaNeoTen);
+    const neoBoSung = [];
+    for (const k of rutTapKhoaNeoTuVanBan(evidenceSach)) {
+      if (!daCoNeo.has(k)) {
+        daCoNeo.add(k);
+        neoBoSung.push(k);
+        if (neoBoSung.length >= MAX_KHOA_NEO_EVIDENCE_CF) break;
+      }
+    }
+    if (neoBoSung.length) tapKhoaNeo = [...tapKhoaNeoTen, ...neoBoSung];
+  }
+
   const [neoRows, metaRowNguCanh] = await Promise.all([
     truyVanTheoDanhSachKhoa(db, 'SELECT khoa, muc_ids_json FROM d1_neo_cum WHERE khoa IN', '', tapKhoaNeo),
     db.prepare("SELECT gia_tri FROM meta_pack WHERE khoa = 'numericTermContext'").first(),
@@ -452,24 +840,42 @@ async function xuLyBuoc0(db, body) {
   const vanBanGiuDau = chuanGiuDau(tenSach);
   const vanBanGiuDauCoVien = vanBanGiuDau ? ` ${vanBanGiuDau} ` : ' ';
 
+  const evBoKhoangTrang = evidenceSach ? evidenceSach.replace(/\s+/g, '') : '';
+  const evThuong = evidenceSach ? evidenceSach.toLowerCase() : '';
+  const evLatin = evidenceSach ? chuanLatin(evidenceSach) : '';
+  const evLatinCoVien = evLatin ? ` ${evLatin} ` : ' ';
+  const evCoDau = evidenceSach ? coDauTiengViet(evidenceSach) : false;
+  const evGiuDau = evidenceSach ? chuanGiuDau(evidenceSach) : '';
+  const evGiuDauCoVien = evGiuDau ? ` ${evGiuDau} ` : ' ';
+
   const rawNguCanhSo = docJsonAnToan(metaRowNguCanh?.gia_tri, []);
   const coTuNguCanhSo = Array.isArray(rawNguCanhSo) && rawNguCanhSo.some((w) => {
     const wl = chuanLatin(w);
     return wl && vanBanLatinCoVien.includes(` ${wl} `);
   });
+  const coTuNguCanhSoEv = Boolean(evidenceSach) && Array.isArray(rawNguCanhSo) && rawNguCanhSo.some((w) => {
+    const wl = chuanLatin(w);
+    return wl && (vanBanLatinCoVien.includes(` ${wl} `) || evLatinCoVien.includes(` ${wl} `));
+  });
 
   const thuocTinhCuaTat = {
+    ...(evidenceSach ? rutThuocTinhDonViTuTen(evidenceSach) : {}),
     ...rutThuocTinhDonViTuTen(tenSach),
+    ...rutThuocTinhPhangTuAttributesCf(body?.attributes),
     ...(laObj(body?.thuocTinh) ? body.thuocTinh : {}),
-    ...(laObj(body?.facts) ? body.facts : {}),
+    ...rutThuocTinhTuFactsCf(body?.facts),
     ...(laObj(body?.thuocTinhDaXacMinh) ? body.thuocTinhDaXacMinh : {}),
   };
 
   const ungVienCuaTat = [];
   let buoc0TotNhat = null;
   let cumZhTotNhat = null;
+  let buoc0EvidenceTotNhat = null;
+  let cumZhEvidenceTotNhat = null;
   const ungVien = [];
+  const ungVienEv = [];
   const daThemUv = new Set();
+  const daThemUvEv = new Set();
 
   for (const r of mucRows) {
     const dl = docJsonAnToan(r.du_lieu_json, {});
@@ -496,6 +902,16 @@ async function xuLyBuoc0(db, body) {
       if (doDai > 0 && (!buoc0TotNhat || doDai > buoc0TotNhat.doDai)) {
         buoc0TotNhat = { doDai, dl };
       }
+      if (evidenceSach && (laTenRong || !coBiCamBoiCumLoaiTruTrenTen(dl, { vanBanBoKhoangTrang, tenThuong }))) {
+        const doDaiEv = timKhopBuoc0GiuDau(dl, {
+          nguon: evidenceSach,
+          vanBanBoKhoangTrang: evBoKhoangTrang,
+          tenThuong: evThuong,
+        });
+        if (doDaiEv > 0 && (!buoc0EvidenceTotNhat || doDaiEv > buoc0EvidenceTotNhat.doDai)) {
+          buoc0EvidenceTotNhat = { doDai: doDaiEv, dl };
+        }
+      }
       continue;
     }
 
@@ -503,6 +919,16 @@ async function xuLyBuoc0(db, body) {
       const doDai = timKhopBuoc0GiuDau(dl, { nguon: tenSach, vanBanBoKhoangTrang, tenThuong });
       if (doDai > 0 && (!cumZhTotNhat || doDai > cumZhTotNhat.doDai)) {
         cumZhTotNhat = { doDai, dl };
+      }
+      if (evidenceSach) {
+        const doDaiEv = timKhopBuoc0GiuDau(dl, {
+          nguon: evidenceSach,
+          vanBanBoKhoangTrang: evBoKhoangTrang,
+          tenThuong: evThuong,
+        });
+        if (doDaiEv > 0 && (!cumZhEvidenceTotNhat || doDaiEv > cumZhEvidenceTotNhat.doDai)) {
+          cumZhEvidenceTotNhat = { doDai: doDaiEv, dl };
+        }
       }
       continue;
     }
@@ -523,17 +949,50 @@ async function xuLyBuoc0(db, body) {
         }
         return true;
       });
-      if (!coCumKhop) continue;
-      const biCam = (dl.cumLoaiTru || []).some((ex) => {
-        const exFold = chuanLatin(ex);
-        return exFold && vanBanLatinCoVien.includes(` ${exFold} `);
-      });
-      if (biCam) continue;
-      for (const ma4 of dl.dsMa4 || []) {
-        const k = `${ma4}:K_THUONG_MAI`;
-        if (!daThemUv.has(k)) {
-          daThemUv.add(k);
-          ungVien.push({ ma4, kenh: 'K_THUONG_MAI', diem: 5 });
+      if (coCumKhop) {
+        const biCam = (dl.cumLoaiTru || []).some((ex) => {
+          const exFold = chuanLatin(ex);
+          return exFold && vanBanLatinCoVien.includes(` ${exFold} `);
+        });
+        if (!biCam) {
+          for (const ma4 of dl.dsMa4 || []) {
+            const k = `${ma4}:K_THUONG_MAI`;
+            if (!daThemUv.has(k)) {
+              daThemUv.add(k);
+              ungVien.push({ ma4, kenh: 'K_THUONG_MAI', diem: 5 });
+            }
+          }
+        }
+        continue;
+      }
+      if (evidenceSach) {
+        const coCumKhopEv = (dl.cumKhop || []).some((cum) => {
+          const s = String(cum ?? '').normalize('NFC').trim();
+          if (!s) return false;
+          if (RE_CJK.test(s)) {
+            return evBoKhoangTrang.includes(s.replace(/\s+/g, ''));
+          }
+          const cumFold = chuanLatin(s);
+          if (!cumFold || !evLatinCoVien.includes(` ${cumFold} `)) return false;
+          if (/^\d+$/.test(cumFold) && !coTuNguCanhSoEv) return false;
+          if (evCoDau) {
+            const cumGiuDau = chuanGiuDau(s);
+            if (!cumGiuDau || !evGiuDauCoVien.includes(` ${cumGiuDau} `)) return false;
+          }
+          return true;
+        });
+        if (!coCumKhopEv) continue;
+        const biCamEv = (dl.cumLoaiTru || []).some((ex) => {
+          const exFold = chuanLatin(ex);
+          return exFold && (vanBanLatinCoVien.includes(` ${exFold} `) || evLatinCoVien.includes(` ${exFold} `));
+        });
+        if (biCamEv) continue;
+        for (const ma4 of dl.dsMa4 || []) {
+          const k = `${ma4}:K_THUONG_MAI`;
+          if (!daThemUv.has(k) && !daThemUvEv.has(k)) {
+            daThemUvEv.add(k);
+            ungVienEv.push({ ma4, kenh: 'K_THUONG_MAI', diem: laTenRong ? 5 : 4 });
+          }
         }
       }
       continue;
@@ -544,14 +1003,38 @@ async function xuLyBuoc0(db, body) {
         const cumFold = chuanLatin(cum);
         return cumFold.length >= 3 && vanBanLatinCoVien.includes(` ${cumFold} `);
       });
-      if (!coCumKhop) continue;
-      for (const ma4 of dl.dsMa4 || []) {
-        const k = `${ma4}:K_DE_NHAM`;
-        if (!daThemUv.has(k)) {
-          daThemUv.add(k);
-          ungVien.push({ ma4, kenh: 'K_DE_NHAM', diem: 4 });
+      if (coCumKhop) {
+        for (const ma4 of dl.dsMa4 || []) {
+          const k = `${ma4}:K_DE_NHAM`;
+          if (!daThemUv.has(k)) {
+            daThemUv.add(k);
+            ungVien.push({ ma4, kenh: 'K_DE_NHAM', diem: 4 });
+          }
+        }
+        continue;
+      }
+      if (evidenceSach) {
+        const coCumKhopEv = (dl.cumKhop || []).some((cum) => {
+          const cumFold = chuanLatin(cum);
+          return cumFold.length >= 3 && evLatinCoVien.includes(` ${cumFold} `);
+        });
+        if (!coCumKhopEv) continue;
+        for (const ma4 of dl.dsMa4 || []) {
+          const k = `${ma4}:K_DE_NHAM`;
+          if (!daThemUv.has(k) && !daThemUvEv.has(k)) {
+            daThemUvEv.add(k);
+            ungVienEv.push({ ma4, kenh: 'K_DE_NHAM', diem: laTenRong ? 4 : 3 });
+          }
         }
       }
+    }
+  }
+
+  for (const uvEv of ungVienEv) {
+    const k = `${uvEv.ma4}:${uvEv.kenh}`;
+    if (!daThemUv.has(k)) {
+      daThemUv.add(k);
+      ungVien.push(uvEv);
     }
   }
 
@@ -583,9 +1066,26 @@ async function xuLyBuoc0(db, body) {
     }
   }
 
-  const cauTruyVanCuaA = buoc0TotNhat?.dl?.cauTruyVanCuaA
+  let cauTruyVanCuaA = buoc0TotNhat?.dl?.cauTruyVanCuaA
     || cumZhTotNhat?.dl?.cauTruyVanCuaA
     || lamSachTruyVanCuaACoBan(tenSach);
+
+  if (!cauTruyVanCuaA && laTenRong && evidenceSach) {
+    const rawCuu = buoc0EvidenceTotNhat?.dl?.cauTruyVanCuaA
+      || cumZhEvidenceTotNhat?.dl?.cauTruyVanCuaA
+      || cuuCauTruyVanCuaATuEvidenceCf(evidenceSach);
+    if (rawCuu) {
+      const gon = catGonRanhGioiTuCf(rawCuu, 60);
+      if (gon && gon.length >= 3 && !laChuoiRongNghia(gon)) {
+        cauTruyVanCuaA = gon;
+      }
+    }
+  }
+
+  let cauTruyVanPhu = null;
+  if (evidenceSach && (!laTenRong || cauTruyVanCuaA)) {
+    cauTruyVanPhu = taoCauTruyVanPhuTuEvidenceCf(evidenceSach, { tenSach, cauTruyVanCuaA });
+  }
 
   return {
     status: 200,
@@ -593,6 +1093,7 @@ async function xuLyBuoc0(db, body) {
       ok: true,
       cuaTatTrung: false,
       cauTruyVanCuaA,
+      ...(cauTruyVanPhu ? { cauTruyVanPhu } : {}),
       ungVien,
     },
   };
