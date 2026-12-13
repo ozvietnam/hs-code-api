@@ -284,5 +284,21 @@ await test('20. Đọc từng vế nối vào lưới: tên hàng chỉ chiếm 
   assert.ok(r.kichThuoc <= TRAN_KICH_THUOC);
 });
 
+await test('21. Kịch bản đo: bộ kiểm chéo nua-duc chỉ chạy khi gọi rõ, chỉ in phần phép bác, thoát mã 0 khi không bác nhầm; bộ lạ thoát mã 2', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const kichBan = fileURLToPath(new URL('./do-cac-truong-hop.mjs', import.meta.url));
+  const chay = (...thamSo) => spawnSync(process.execPath, [kichBan, ...thamSo], { encoding: 'utf8', timeout: 240000 });
+  const r = chay('--bo=nua-duc', '--buoc=300');
+  assert.equal(r.status, 0, `mã thoát ${r.status}: ${String(r.stdout).slice(-300)}`);
+  assert.match(r.stdout, /\[nua-duc\] \d+ bản ghi lành của nửa DUC/);
+  assert.match(r.stdout, /KIỂM CHÉO PHÉP BÁC/);
+  assert.match(r.stdout, /BI_BAC_NHAM: 0 ca \| BAC_NHAM_CHUONG: 0 ca/);
+  assert.ok(!/một cách đọc|KHÔNG LỌT|THỨ TỰ ĐỌC/.test(r.stdout), 'bộ nua-duc không được in số có mặt, đứng đầu, không lọt');
+  const la = chay('--bo=khong-co');
+  assert.equal(la.status, 2);
+  assert.match(la.stderr, /nua-duc/);
+});
+
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
