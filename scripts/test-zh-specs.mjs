@@ -83,7 +83,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
   const synKeys = Object.keys(synDict.keys || {});
   const badKeys = synKeys.filter((k) => !chapFields[k] && !EXTRA_ECUS_KEYS.has(k));
   check('bất biến 1: mọi khóa attribute-synonyms-zh đều thuộc chapter-declaration-fields hoặc 5 khóa ECUS/kiện/xuất xứ cố định',
-    badKeys.length === 0 && synKeys.length === 90, JSON.stringify(badKeys));
+    badKeys.length === 0 && synKeys.length >= 90, JSON.stringify({ badKeys, count: synKeys.length }));
 
   // Bất biến 2: 0 nhãn trùng nội bộ trong cùng 1 khóa và 0 xung đột chéo mới giữa 2 khóa khác nhau
   // (chỉ giữ đúng 7 nhãn đa nghĩa có chủ đích sẵn có trong lib/zh-specs.js).
@@ -125,7 +125,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
   check('bất biến 3b: isNoiseLabel không lọc nhầm bất kỳ nhãn thật nào trong attribute-synonyms-zh',
     swallowedByFilter.length === 0, JSON.stringify(swallowedByFilter));
 
-  // 4a. Đo kiểm Trước/Sau trên 10 nhãn kỹ thuật mới từ nhu cầu #141 (ánh xạ 1-đối-1 vào khóa chuẩn thuộc chapter-declaration-fields).
+  // 4a. Đo kiểm Trước/Sau trên 8 nhãn kỹ thuật mới từ nhu cầu #141 (ánh xạ 1-đối-1 vào khóa chuẩn thuộc chapter-declaration-fields).
   const NEW_SYN_141 = [
     ['操作方式', 'controlType'],
     ['织法', 'constructionType'],
@@ -134,38 +134,36 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     ['适用行业', 'application'],
     ['适用车系', 'application'],
     ['适用车型', 'application'],
-    ['充电方式', 'powerSource'],
     ['最大气压', 'pressureRating'],
-    ['表盘直径', 'dimensions'],
   ];
-  check('#141 nhóm A: 10 nhãn kỹ thuật mới ánh xạ đúng 1-đối-1 vào khóa chuẩn chapter-declaration-fields',
+  check('#141 nhóm A: 8 nhãn kỹ thuật mới ánh xạ đúng 1-đối-1 vào khóa chuẩn chapter-declaration-fields',
     NEW_SYN_141.every(([lbl, key]) => {
       const ks = keysForLabel(lbl);
       return Boolean(chapFields[key]) && ks.length === 1 && ks[0] === key && !isNoiseLabel(lbl);
     }),
     JSON.stringify(NEW_SYN_141.map(([lbl, key]) => ({ lbl, key, got: keysForLabel(lbl), noise: isNoiseLabel(lbl) }))));
 
-  // 4b. Đo kiểm 20 nhãn rác bán hàng/marketing/hậu cần mới từ #141 (+ toàn bộ nhãn rác #141 sẵn có) bị lọc sạch.
+  // 4b. Đo kiểm 16 nhãn rác thuần bán hàng/marketing mới từ #141 bị lọc sạch.
   const NEW_NOISE_141 = [
-    '适合季节', '适用节日', '领标',
+    '适合季节', '适用节日',
     '主要下游销售地区1', '主要下游销售地区2', '产品质量等级',
     '定制支持', '定制类型', '按关系送礼', '适用送礼关系',
     '风格类型', '流行趋势词', '修饰词', '外贸类型',
-    '淘货类别', '港澳台', '风水', '礼盒主题',
-    '套餐类型', '最小包装',
+    '淘货类别', '风水', '礼盒主题',
   ];
   const lg = lexiconFor(null);
-  check('#141 nhóm B: 20 nhãn rác mới đều bị isNoiseLabel chặn và không khớp nhầm từ điển',
+  check('#141 nhóm B: 16 nhãn rác thuần bán hàng mới đều bị isNoiseLabel chặn và không khớp nhầm từ điển',
     NEW_NOISE_141.every((lbl) => isNoiseLabel(lbl) && keysForLabel(lbl).length === 0 && !labelKept(lg, lbl)),
     JSON.stringify(NEW_NOISE_141.filter((lbl) => !isNoiseLabel(lbl) || keysForLabel(lbl).length > 0 || labelKept(lg, lbl))));
 
-  // Bảo vệ chống ép sai nhãn mơ hồ/đa nghĩa và giữ nguyên rào cản 规格 / 眼镜结构.
+  // Bảo vệ chống ép sai nhãn mơ hồ/đa nghĩa và giữ nguyên các nhãn nhạy cảm hải quan/SHTT/đè thông số.
   const KEPT_OUT_141 = [
     '类型', '规格', '眼镜结构', '印刷工艺', '表面工艺', '安全等级',
     '安装方式', '层数', '开合方式', '图案', '透明度', '配件',
     '高度类型', '冷却系统类型', '塑料积木类型', '多米诺类型',
+    '港澳台', '最小包装', '套餐类型', '领标', '充电方式', '表盘直径',
   ];
-  check('#141 kỷ luật chống ép sai: 16 nhãn mơ hồ/chưa có khóa chuẩn giữ ngoài cả hai từ điển',
+  check('#141 kỷ luật chống ép sai và bảo vệ XNK: 22 nhãn mơ hồ/nhạy cảm hải quan giữ ngoài cả hai từ điển',
     KEPT_OUT_141.every((lbl) => keysForLabel(lbl).length === 0 && !isNoiseLabel(lbl)),
     JSON.stringify(KEPT_OUT_141.filter((lbl) => keysForLabel(lbl).length > 0 || isNoiseLabel(lbl))));
   check('#141 bảo vệ SKU: 已选规格(度数) vẫn ánh xạ về lensPower, không rơi sang dimensions',
@@ -190,61 +188,68 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     miss6204Before.map((m) => m.key).includes('garmentType') && miss6204After.length === 0,
     JSON.stringify({ before: miss6204Before.map((m) => m.key), after: miss6204After.map((m) => m.key) }));
 
-  // 4d. Đo kiểm source-filter + extractSpecs + declaration-sheet trên mẫu 1688 thật (không gọi mạng).
-  const filteredWatch = filterSources({
-    hsCode: '91021100',
+  // 4d. Đo kiểm source-filter + bảo vệ 4 nhãn nhạy cảm XNK + extractSpecs + declaration-sheet (không gọi mạng).
+  const filteredProtect = filterSources({
+    hsCode: '84561100',
     specs: [
-      { key: '表盘直径', value: '40mm' },
-      { key: '充电方式', value: 'USB' },
+      { key: '操作方式', value: 'CNC' },
+      { key: '适用行业', value: '五金加工' },
+      { key: '港澳台', value: '中国台湾' },
+      { key: '最小包装', value: '80g/卷' },
+      { key: '套餐类型', value: '主机+锂电池+充电器套装' },
+      { key: '领标', value: '原厂标' },
       { key: '适合季节', value: '四季' },
       { key: '适用节日', value: '春节' },
-      { key: '领标', value: '无领标' },
       { key: '风格类型', value: '商务通勤' },
-      { key: '套餐类型', value: '官方标配' },
-      { key: '最小包装', value: '1只/盒' },
+      { key: '定制支持', value: '支持来图定制' },
+      { key: '外贸类型', value: '出口' },
+      { key: '礼盒主题', value: '节日礼盒' },
     ],
+    descriptionText: '港澳台：中国台湾\n最小包装：80g/卷\n适合季节：四季',
   });
-  check('#141 source-filter: giữ 表盘直径/充电方式, lọc sạch 6 nhãn rác mới với lý do NOISE',
-    filteredWatch.specs.some((s) => s.key === '表盘直径')
-      && filteredWatch.specs.some((s) => s.key === '充电方式')
-      && ['适合季节', '适用节日', '领标', '风格类型', '套餐类型', '最小包装'].every((z) => filteredWatch.dropped.some((d) => d.label === z && d.reason === 'NOISE'))
-      && filteredWatch.miscLabels.length === 0,
-    JSON.stringify({ kept: filteredWatch.specs.map((s) => s.key), dropped: filteredWatch.dropped, misc: filteredWatch.miscLabels }));
+  check('#141 source-filter: giữ nhãn kỹ thuật + bảo vệ 港澳台/最小包装/套餐类型/领标 (không xóa NOISE), lọc sạch 6 nhãn rác mới',
+    filteredProtect.specs.some((s) => s.key === '操作方式')
+      && filteredProtect.specs.some((s) => s.key === '适用行业')
+      && filteredProtect.specs.some((s) => s.key === '最小包装' && s.value === '80g/卷')
+      && ['港澳台', '套餐类型', '领标'].every((z) => filteredProtect.miscLabels.includes(z))
+      && ['港澳台', '最小包装', '套餐类型', '领标'].every((z) => !filteredProtect.dropped.some((d) => d.label === z))
+      && filteredProtect.desc.includes('港澳台：中国台湾')
+      && filteredProtect.desc.includes('最小包装：80g/卷')
+      && !filteredProtect.desc.includes('适合季节')
+      && ['适合季节', '适用节日', '风格类型', '定制支持', '外贸类型', '礼盒主题'].every((z) => filteredProtect.dropped.some((d) => d.src === 'specs' && d.label === z && d.reason === 'NOISE')),
+    JSON.stringify({ kept: filteredProtect.specs.map((s) => s.key), misc: filteredProtect.miscLabels, desc: filteredProtect.desc, dropped: filteredProtect.dropped }));
 
-  const exWatch = await extractSpecs({
+  const exSpec = await extractSpecs({
     specsZh: [
-      { key: '表盘直径', value: '40mm' },
       { key: '最大气压', value: '0.8MPa' },
       { key: '操作方式', value: 'CNC' },
       { key: '适合季节', value: '四季' },
       { key: '修饰词', value: '爆款推荐' },
     ],
   }, { llm: async () => ({ json: { attributes: [] } }) });
-  const exDim = exWatch.attributes.find((a) => a.key === 'dimensions');
-  const exPress = exWatch.attributes.find((a) => a.key === 'pressureRating');
-  const exCtrl = exWatch.attributes.find((a) => a.key === 'controlType');
-  check('#141 extractSpecs: rút tất định 表盘直径(part=mặt số) + 最大气压 + 操作方式, bỏ nhãn rác, không gọi AI',
-    exWatch.llmUsed === false
-      && exDim?.valueVi === '40mm' && exDim?.part?.vi === 'mặt số'
+  const exPress = exSpec.attributes.find((a) => a.key === 'pressureRating');
+  const exCtrl = exSpec.attributes.find((a) => a.key === 'controlType');
+  check('#141 extractSpecs: rút tất định 最大气压 + 操作方式, bỏ nhãn rác thuần marketing, không gọi AI',
+    exSpec.llmUsed === false
       && exPress?.valueVi === '0.8MPa'
       && exCtrl?.valueVi === 'CNC'
-      && exWatch.filter?.dropped?.some((d) => d.label === '适合季节' && d.reason === 'NOISE')
-      && exWatch.filter?.dropped?.some((d) => d.label === '修饰词' && d.reason === 'NOISE'),
-    JSON.stringify({ llmUsed: exWatch.llmUsed, attrs: exWatch.attributes, filter: exWatch.filter }));
+      && exSpec.filter?.dropped?.some((d) => d.label === '适合季节' && d.reason === 'NOISE')
+      && exSpec.filter?.dropped?.some((d) => d.label === '修饰词' && d.reason === 'NOISE'),
+    JSON.stringify({ llmUsed: exSpec.llmUsed, attrs: exSpec.attributes, filter: exSpec.filter }));
 
   const origLlm = llmTier.callLLMJson;
   try {
     llmTier.callLLMJson = async (system, user) => {
       if (system.includes('THÔNG SỐ SẢN PHẨM')) {
-        return {
-          json: {
-            attributes: [
-              { key: 'application', valueVi: 'gia công cơ khí kim loại', sourceId: 'specs', evidenceText: '适用行业：金属加工' },
-            ],
-          },
-          provider: 'stub',
-          model: 'stub',
-        };
+        const u = JSON.parse(user);
+        const attrs = [];
+        if ((u.translate || []).some((t) => t.key === 'application' && t.valueZh === '金属加工')) {
+          attrs.push({ key: 'application', valueVi: 'gia công cơ khí kim loại', sourceId: 'specs', evidenceText: '适用行业：金属加工' });
+        }
+        if ((u.translate || []).some((t) => t.key === 'powerSource' && t.valueZh === '锂电池')) {
+          attrs.push({ key: 'powerSource', valueVi: 'pin lithium', sourceId: 'specs', evidenceText: '供电方式：锂电池' });
+        }
+        return { json: { attributes: attrs }, provider: 'stub', model: 'stub' };
       }
       const u = JSON.parse(user);
       return {
@@ -279,7 +284,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         { key: '适合季节', value: '四季' },
         { key: '定制支持', value: '支持来图定制' },
         { key: '外贸类型', value: '出口' },
-        { key: '港澳台', value: '不含港澳台' },
+        { key: '流行趋势词', value: '工业风' },
       ],
     });
     const fSheet = (k) => sheetRes.json?.fields?.find((x) => x.key === k);
@@ -288,7 +293,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         && fSheet('controlType')?.valueVi === 'CNC' && fSheet('controlType')?.status === 'HAVE'
         && fSheet('application')?.valueVi === 'gia công cơ khí kim loại' && fSheet('application')?.status === 'HAVE'
         && sheetRes.json.missing.length === 0
-        && ['适合季节', '定制支持', '外贸类型', '港澳台'].every((z) => sheetRes.json.extraction?.filter?.dropped?.some((d) => d.label === z && d.reason === 'NOISE'))
+        && ['适合季节', '定制支持', '外贸类型', '流行趋势词'].every((z) => sheetRes.json.extraction?.filter?.dropped?.some((d) => d.label === z && d.reason === 'NOISE'))
         && (sheetRes.json.extraction?.filter?.miscLabels || []).length === 0,
       JSON.stringify({
         status: sheetRes.status,
@@ -296,6 +301,32 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         app: fSheet('application'),
         missing: sheetRes.json?.missing,
         filter: sheetRes.json?.extraction?.filter,
+      }));
+
+    // Hồi quy chống đè thông số (auditor MEDIUM-5 & MEDIUM-6):
+    // 充电方式: Type-C không đè 供电方式: 锂电池 thành Type-C; 表盘直径: 40mm không đè 产品尺寸: 240x40x10mm thành 40mm.
+    const sheetNoOverwrite = await buildDeclarationSheet({
+      hsCode: '90189090',
+      titleZh: '便携式电子医疗检测仪',
+      specsZh: [
+        { key: '供电方式', value: '锂电池' },
+        { key: '充电方式', value: 'Type-C' },
+        { key: '表盘直径', value: '40mm' },
+        { key: '产品尺寸', value: '240x40x10mm' },
+        { key: '材质', value: '塑料' },
+        { key: '品牌', value: 'MedCheck' },
+        { key: '型号', value: 'MC-10' },
+      ],
+    });
+    const fNoOw = (k) => sheetNoOverwrite.json?.fields?.find((x) => x.key === k);
+    check('#141 hồi quy chống đè: 供电方式(锂电池) không bị 充电方式(Type-C) đè, và 产品尺寸(240x40x10mm) không bị 表盘直径(40mm) đè',
+      sheetNoOverwrite.status === 200
+        && fNoOw('powerSource')?.valueVi === 'pin lithium'
+        && fNoOw('dimensions')?.valueVi === '240x40x10mm',
+      JSON.stringify({
+        status: sheetNoOverwrite.status,
+        powerSource: fNoOw('powerSource'),
+        dimensions: fNoOw('dimensions'),
       }));
   } finally {
     llmTier.callLLMJson = origLlm;
