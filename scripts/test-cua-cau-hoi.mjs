@@ -6,6 +6,7 @@ import { boKiem } from './lib-luat.mjs';
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('test-cua-cau-hoi');
 const C = require('../lib/tri-thuc/cua-cau-hoi.js');
+const { chu } = require('../lib/tri-thuc/ghim-toa-do.js');
 
 const cau = (o = {}) => ({
   khoa: 'k1', nguon: 'SO_TAY', doTin: 'NGUOI_DUYET', noiDung: 'Hàng đã được lên men chưa?', ungVienPhanBiet: ['0401', '0403'],
@@ -98,6 +99,47 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
   kiem('thép cán phẳng: không câu nào còn chữ gợi ý nhánh', r.cauCoTheHoi.every((c) => !c.noiDung.includes('→')));
   const ap = C.apDungTraLoi(['7210', '7212', '7208', '7209', '8544'], rong, 'DUOI_600');
   kiem('áp "dưới 600": còn 72.12 và mã ngoài phạm vi', ap.conSong.join() === '7212,8544' && ap.biLoai.length === 3);
+}
+// ── Đồng bộ nhãn S8 cho trục DONG_GOI_BAN_LE (#2989) ──
+{
+  const VAI_TRO_S8 = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
+  const HINH_THUC_S8 = ['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'TAI_MSDS_CATALOG', 'NHAP_THONG_SO_SO'];
+  const LY_DO_S8 = ['CAU_THAM_CHIEU', 'CAU_HAI_VE', 'NGUON_CHUA_DUYET', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'KHONG_TACH_UNG_VIEN', 'TRUNG_CAU', 'KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'THIEU_KHOA_HOAC_CHU', 'DAU_DOC_LOI'];
+  const kiemCauHoiS8 = (kq, ungVien) => {
+    const loi = [];
+    const ds = Array.isArray(kq.cauCoTheHoi) ? kq.cauCoTheHoi : [];
+    if (new Set(ds.map((c) => c.khoa)).size !== ds.length) loi.push('TRUNG_KHOA');
+    ds.forEach((c, i) => {
+      if (c.uuTien !== i + 1) loi.push('THU_TU_SAI');
+      if (/→/u.test(String(c.noiDung))) loi.push('GOI_Y_NHANH_TRONG_CAU');
+      if (c.loaiCau !== 'DU_KIEN' || C.phanLoaiCau(c.noiDung) !== 'DU_KIEN') loi.push('CAU_THAM_CHIEU_LOT');
+      if (!C.DO_TIN_DUOC_HOI.includes(c.doTin)) loi.push('NGUON_CHUA_DUYET_LOT');
+      if (!Array.isArray(c.canCuCau) || !c.canCuCau.length || c.canCuCau.some((x) => !String((x && x.trich) || '').trim())) loi.push('THIEU_CAN_CU');
+      if (!VAI_TRO_S8.includes(c.vaiTroNguoiTraLoi) || !HINH_THUC_S8.includes(c.hinhThucThuThap)) loi.push('THIEU_VAI_TRO');
+      if (!C.cauTachDuoc(c, ungVien)) loi.push('KHONG_TACH_UNG_VIEN');
+      if (c.nguon === 'SOI_TRUC' && (c.canCuCau || []).some((x) => chu(x.idCau) !== x.trich)) loi.push('CAN_CU_KHONG_GHIM');
+    });
+    if ((kq.biLoc || []).some((b) => !LY_DO_S8.includes(b.lyDo))) loi.push('LY_DO_LOC_LA');
+    return loi;
+  };
+  for (const [cap, chuaMa, daMa] of [[['5205', '5207'], '5205', '5207'], [['5402', '5406'], '5402', '5406'], [['5509', '5511'], '5509', '5511'], [['5106', '5109'], '5106', '5109']]) {
+    const r = C.hopNhatCauHoi({ ungVien: cap, moTa: 'Sợi dệt' });
+    const q = r.cauCoTheHoi.find((c) => c.khoa === 'truc:DONG_GOI_BAN_LE');
+    const optChua = q && q.luaChon.find((o) => o.value === 'CHUA_DONG_GOI_BAN_LE');
+    const optDa = q && q.luaChon.find((o) => o.value === 'DA_DONG_GOI_BAN_LE');
+    const vp = kiemCauHoiS8(r, cap);
+    kiem(`truc:DONG_GOI_BAN_LE trên ${cap.join('/')}: nhãn tiếng Việt chuẩn, tách đúng nhánh và đạt kiemCauHoi 0 vi phạm`,
+      Boolean(q) && q.nguon === 'SOI_TRUC' && q.doTin === 'LUAT_SUY'
+      && optChua && optChua.labelVi === 'Chưa đóng gói để bán lẻ' && optChua.giu.join() === chuaMa
+      && optDa && optDa.labelVi === 'Đã đóng gói để bán lẻ' && optDa.giu.join() === daMa
+      && vp.length === 0,
+      vp.join(', '));
+    const apChua = C.apDungTraLoi(cap, q, 'CHUA_DONG_GOI_BAN_LE');
+    const apDa = C.apDungTraLoi(cap, q, 'DA_DONG_GOI_BAN_LE');
+    kiem(`truc:DONG_GOI_BAN_LE trên ${cap.join('/')}: áp câu trả lời giữ đúng nhóm`,
+      apChua.conSong.join() === chuaMa && apChua.biLoai.map((b) => b.ma).join() === daMa
+      && apDa.conSong.join() === daMa && apDa.biLoai.map((b) => b.ma).join() === chuaMa);
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);

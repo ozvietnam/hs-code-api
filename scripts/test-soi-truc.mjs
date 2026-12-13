@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const S = require('../lib/tri-thuc/soi-truc');
 const { chu } = require('../lib/tri-thuc/ghim-toa-do');
+const { danhSachNutBieu } = require('../lib/tri-thuc/bac-bieu');
 const { lapCacTruongHop } = require('../lib/tri-thuc/cac-truong-hop');
 
 let dat = 0;
@@ -165,6 +166,99 @@ const fs = require('node:fs');
 const path = require('node:path');
 kiem('lib/tri-thuc/soi-truc.js sạch 0 ký tự phần trăm ASCII',
   !fs.readFileSync(path.resolve(process.cwd(), 'lib/tri-thuc/soi-truc.js'), 'utf8').includes(PCT));
+
+// ── 5e. Mở rộng DONG_GOI_BAN_LE, CHIEU_RONG (Chương 60 & toán tử hơn), DUNG_TICH_CHUA (#2989) ──────────────────
+const dsMa4 = danhSachNutBieu().map((n) => /^bieu:(\d{4})$/.exec(String(n))).filter(Boolean).map((m) => m[1]).sort();
+const nhomPhuDongGoi = dsMa4.filter((m) => 'DONG_GOI_BAN_LE' in rb(m).trangThai);
+const nhomPhuChieuRong = dsMa4.filter((m) => 'CHIEU_RONG' in rb(m).thongSo);
+const nhomPhuDungTich = dsMa4.filter((m) => 'DUNG_TICH_CHUA' in rb(m).thongSo);
+
+const KY_VONG_CHUA_BAN_LE = ['5004', '5005', '5106', '5107', '5108', '5205', '5206', '5402', '5403', '5509', '5510'];
+const KY_VONG_DA_BAN_LE = ['5109', '5207', '5406', '5511'];
+const KY_VONG_DONG_GOI = [...KY_VONG_CHUA_BAN_LE, ...KY_VONG_DA_BAN_LE].sort();
+kiem('DONG_GOI_BAN_LE phủ đúng 15 nhóm sợi thật (11 chưa đóng gói, 4 đã đóng gói)',
+  nhomPhuDongGoi.join(',') === KY_VONG_DONG_GOI.join(',')
+  && KY_VONG_CHUA_BAN_LE.every((m) => tt(m, 'DONG_GOI_BAN_LE') === 'CHUA_DONG_GOI_BAN_LE')
+  && KY_VONG_DA_BAN_LE.every((m) => tt(m, 'DONG_GOI_BAN_LE') === 'DA_DONG_GOI_BAN_LE'),
+  nhomPhuDongGoi.join(','));
+kiem('DONG_GOI_BAN_LE loại trừ sạch 50.06, 51.10, 52.04, 54.01, 55.08 và Chương 30–38 (30.04, 35.06, 38.08)',
+  ['5006', '5110', '5204', '5401', '5508', '3004', '3506', '3808'].every((m) => tt(m, 'DONG_GOI_BAN_LE') === ''));
+kiem('DONG_GOI_BAN_LE đọc đúng mô tả rõ và bác đúng cặp sợi chưa/đã đóng gói bán lẻ, không bác nhóm ngoại lệ',
+  dk('Sợi bông đơn chưa đóng gói để bán lẻ').trangThai.DONG_GOI_BAN_LE === 'CHUA_DONG_GOI_BAN_LE'
+  && dk('Sợi filament không đóng gói bán lẻ').trangThai.DONG_GOI_BAN_LE === 'CHUA_DONG_GOI_BAN_LE'
+  && dk('Sợi không được đóng gói để bán lẻ').trangThai.DONG_GOI_BAN_LE === 'CHUA_DONG_GOI_BAN_LE'
+  && dk('Sợi đã hoặc chưa nhuộm, chưa đóng gói để bán lẻ').trangThai.DONG_GOI_BAN_LE === 'CHUA_DONG_GOI_BAN_LE'
+  && dk('Sợi len đã được đóng gói để bán lẻ').trangThai.DONG_GOI_BAN_LE === 'DA_DONG_GOI_BAN_LE'
+  && bac(['5204', '5205', '5206', '5207'], 'Sợi bông chưa đóng gói để bán lẻ') === '5207:DONG_GOI_BAN_LE'
+  && bac(['5205', '5207'], 'Sợi đã hoặc chưa nhuộm, chưa đóng gói để bán lẻ') === '5207:DONG_GOI_BAN_LE'
+  && bac(['5401', '5402', '5403', '5406'], 'Sợi filament đã đóng gói để bán lẻ') === '5402:DONG_GOI_BAN_LE,5403:DONG_GOI_BAN_LE'
+  && bac(['5508', '5509', '5510', '5511'], 'Sợi staple acrylic đã đóng gói bán lẻ') === '5509:DONG_GOI_BAN_LE,5510:DONG_GOI_BAN_LE'
+  && S.soiTruc(uv('5205', '5207'), 'Sợi bông').cauHoi.some((c) => c.truc === 'DONG_GOI_BAN_LE'));
+kiem('DONG_GOI_BAN_LE: chặn sạch ca mơ hồ hai chiều, dấu gạch chéo và phủ định/loại trừ trước "đã đóng gói"',
+  [
+    'Sợi bông đã hoặc chưa đóng gói để bán lẻ',
+    'Sợi bông chưa hoặc đã đóng gói để bán lẻ',
+    'Sợi bông đã đóng gói để bán lẻ hoặc chưa đóng gói để bán lẻ',
+    'Sợi bông đã đóng gói để bán lẻ hoặc chưa',
+    'Sợi bông đã đóng gói bán lẻ hoặc chưa bán lẻ',
+    'Sợi bông chưa đóng gói để bán lẻ hoặc đã đóng gói',
+    'Sợi bông đã/chưa đóng gói để bán lẻ',
+    'Sợi không phải dạng đã đóng gói để bán lẻ',
+    'Sợi không phải đã đóng gói để bán lẻ',
+    'Sợi loại không phải đã đóng gói bán lẻ',
+    'Sợi trừ loại đã đóng gói để bán lẻ',
+  ].every((m) => !('DONG_GOI_BAN_LE' in dk(m).trangThai) && bac(['5205', '5207'], m) === ''));
+
+kiem('CHIEU_RONG phủ đúng 12 nhóm (9 nhóm thép + 60.02, 60.03, 60.04) và không chạm 54.04/54.05 ("chiều rộng bề mặt")',
+  nhomPhuChieuRong.join(',') === '6002,6003,6004,7208,7209,7210,7211,7212,7219,7220,7225,7226'
+  && rb('6002').thongSo.CHIEU_RONG.khoang[0].max === 300 && rb('6002').thongSo.CHIEU_RONG.khoang[0].maxDong === true
+  && rb('6003').thongSo.CHIEU_RONG.khoang[0].max === 300 && rb('6003').thongSo.CHIEU_RONG.khoang[0].maxDong === true
+  && rb('6004').thongSo.CHIEU_RONG.khoang[0].min === 300 && rb('6004').thongSo.CHIEU_RONG.khoang[0].minDong === false
+  && !rb('5404').thongSo.CHIEU_RONG && !rb('5405').thongSo.CHIEU_RONG,
+  nhomPhuChieuRong.join(','));
+kiem('CHIEU_RONG Chương 60 bác đúng biên 30 cm vs 30,5 cm, hỗ trợ toán tử "hơn" và không đảo chiều "không hơn"',
+  bac(['6002', '6003', '6004'], 'Vải dệt kim có khổ rộng 30 cm') === '6004:CHIEU_RONG'
+  && bac(['6002', '6003', '6004'], 'Vải dệt kim có khổ rộng 30,5 cm') === '6002:CHIEU_RONG,6003:CHIEU_RONG'
+  && bac(['6002', '6004'], 'Vải dệt kim có khổ rộng hơn 30 cm') === '6002:CHIEU_RONG'
+  && !('CHIEU_RONG' in dk('Vải dệt kim có khổ rộng không hơn 30 cm').thongSo)
+  && bac(['6002', '6003', '6004'], 'Vải dệt kim có khổ rộng không hơn 30 cm') === ''
+  && bac(['4407', '4408'], 'Gỗ xẻ dọc có độ dày hơn 6 mm') === '4408:CHIEU_DAY'
+  && bac(['5208', '5209'], 'Vải dệt thoi có trọng lượng hơn 200 g/m2') === '5208:DINH_LUONG'
+  && S.soiTruc(uv('6002', '6004'), 'Vải dệt kim có sợi đàn hồi').cauHoi.some((c) => c.truc === 'CHIEU_RONG'));
+
+kiem('DUNG_TICH_CHUA phủ đúng 4 nhóm 73.09, 73.10, 76.11, 76.12 và không gán cho 73.11/76.13',
+  nhomPhuDungTich.join(',') === '7309,7310,7611,7612'
+  && rb('7309').thongSo.DUNG_TICH_CHUA.khoang[0].min === 300 && rb('7309').thongSo.DUNG_TICH_CHUA.khoang[0].minDong === false
+  && rb('7611').thongSo.DUNG_TICH_CHUA.khoang[0].min === 300 && rb('7611').thongSo.DUNG_TICH_CHUA.khoang[0].minDong === false
+  && rb('7310').thongSo.DUNG_TICH_CHUA.khoang[0].max === 300 && rb('7310').thongSo.DUNG_TICH_CHUA.khoang[0].maxDong === true
+  && rb('7612').thongSo.DUNG_TICH_CHUA.khoang[0].max === 300 && rb('7612').thongSo.DUNG_TICH_CHUA.khoang[0].maxDong === true
+  && !rb('7311').thongSo.DUNG_TICH_CHUA && !rb('7613').thongSo.DUNG_TICH_CHUA,
+  nhomPhuDungTich.join(','));
+kiem('DUNG_TICH_CHUA bác đúng biên 300/301 lít, 0,3 m3 vs 0,31 m3, 0,5 m3, kích thước phụ và giữ 73.11/76.13',
+  bac(['7309', '7310', '7611', '7612'], 'Bồn thép dung tích 300 lít') === '7309:DUNG_TICH_CHUA,7611:DUNG_TICH_CHUA'
+  && bac(['7309', '7310', '7611', '7612'], 'Bồn thép dung tích 301 lít') === '7310:DUNG_TICH_CHUA,7612:DUNG_TICH_CHUA'
+  && bac(['7309', '7310', '7611', '7612'], 'Bồn thép dung tích 0,3 m3') === '7309:DUNG_TICH_CHUA,7611:DUNG_TICH_CHUA'
+  && bac(['7309', '7310', '7611', '7612'], 'Bồn thép dung tích 0,31 m3') === '7310:DUNG_TICH_CHUA,7612:DUNG_TICH_CHUA'
+  && bac(['7309', '7310', '7611', '7612'], 'Bồn chứa sức chứa 0,5 m3') === '7310:DUNG_TICH_CHUA,7612:DUNG_TICH_CHUA'
+  && bac(['7309', '7310', '7611', '7612'], 'Bồn chứa thể tích chứa 0,5 m³') === '7310:DUNG_TICH_CHUA,7612:DUNG_TICH_CHUA'
+  && bac(['7309', '7310'], 'Bồn thép dung tích 300 lít (1000x500 mm)') === '7309:DUNG_TICH_CHUA'
+  && bac(['7309', '7310', '7311', '7613'], 'Bồn chứa khí nén bằng thép, dung tích 14000 lít') === '7310:DUNG_TICH_CHUA'
+  && dk('Bình tích áp bằng thép, dung tích 150l').thongSo.DUNG_TICH_CHUA.min === 150
+  && S.soiTruc(uv('7309', '7310'), 'Bồn chứa bằng thép').cauHoi.some((c) => c.truc === 'DUNG_TICH_CHUA'));
+kiem('DUNG_TICH_CHUA: chặn model trần, lưu lượng l/phút & m3/h, dải 200–500 lít, hai số dung tích và dấu chấm hàng nghìn 1.000 lít',
+  [
+    'Thùng thép 100L',
+    'Bồn thép dung tích 1.000 lít',
+    'Máy bơm sức chứa 500 l/phút',
+    'Thiết bị dung tích 500 l/h',
+    'Hệ thống sức chứa 5 m3/h',
+    'Bồn thép dung tích 200 lít - 500 lít',
+    'Bồn thép dung tích 200 lít đến 500 lít',
+    'Bồn thép dung tích 200l - 500l',
+    'Bồn thép dung tích 200l/500l',
+    'Bồn thép dung tích 200 lít và dung tích 500 lít',
+  ].every((m) => !('DUNG_TICH_CHUA' in dk(m).thongSo) && bac(['7309', '7310'], m) === ''));
+
 const rLacDe1 = await lapCacTruongHop('Hạt thủy tinh, kích thước từ 0.045mm đến 0.3 mm.', { boKenh: ['K_TIEN_LE'] });
 const top5LacDe1 = rLacDe1.thuTuDoc.slice(0, 5);
 kiem('lapCacTruongHop chặn câu hỏi trục lạc đề khi cặp nhóm chỉ đứng hạng 4–5 ngoài top-2',
@@ -183,12 +277,12 @@ kiem('lapCacTruongHop giữ câu KIEU_DET khi 52.08 và 60.05 cùng họ vải d
   `hoDet=${JSON.stringify(rHoDet.cauHoiTruc)} | ngoaiHo=${JSON.stringify(rNgoaiHo.cauHoiTruc)}`);
 
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `]]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
