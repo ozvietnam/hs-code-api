@@ -1791,15 +1791,15 @@
       "template": "headgearSafety",
       "required": [
         "material",
-        "application",
-        "modelNumber"
+        "application"
       ],
       "recommended": [
+        "modelNumber",
         "size",
         "targetGroup",
         "color"
       ],
-      "noteVi": "Mũ bảo hiểm/mũ bảo hộ/vật đội đầu khác — chất liệu vỏ (ABS/thép/cao su/nhựa), công dụng (xe máy/bảo hộ lao động/bơi), model; cỡ/đối tượng nếu có",
+      "noteVi": "Mũ bảo hiểm/mũ bảo hộ/vật đội đầu khác — chất liệu vỏ (ABS/thép/cao su/nhựa/silicon), công dụng (xe máy/bảo hộ lao động/bơi); model, cỡ, đối tượng nếu có",
       "subcodeCount": 8,
       "sampleHs": "65061010"
     },
@@ -2834,15 +2834,15 @@
       "template": "lockHardware",
       "required": [
         "material",
-        "application",
-        "dimensions",
-        "modelNumber"
+        "application"
       ],
       "recommended": [
+        "dimensions",
+        "modelNumber",
         "powerSource",
         "color"
       ],
-      "noteVi": "Ổ khóa, khóa móc và chìa bằng kim loại — vật liệu, công dụng (khóa móc/cửa/xe/nội thất/chìa rời), kích thước, model; nguồn điện chỉ ghi nếu là khóa điện",
+      "noteVi": "Ổ khóa, khóa móc và chìa bằng kim loại — vật liệu, công dụng (khóa móc/cửa/xe/nội thất/chìa rời); kích thước, model và nguồn điện (nếu là khóa điện) khi có",
       "subcodeCount": 9,
       "sampleHs": "83011000"
     },
@@ -5145,15 +5145,13 @@
       "required": [
         "application",
         "material",
-        "dimensions",
         "modelNumber"
       ],
       "recommended": [
-        "partNumber",
-        "brand",
+        "dimensions",
         "color"
       ],
-      "noteVi": "Bộ phận và phụ kiện xe cơ giới 87.01–87.05 — lắp cho vị trí và loại xe nào (xe con/tải/máy kéo), vật liệu, kích thước, model/mã phụ tùng",
+      "noteVi": "Bộ phận và phụ kiện xe cơ giới 87.01–87.05 — lắp cho vị trí và loại xe nào (xe con/tải/máy kéo), vật liệu, model/mã phụ tùng; kích thước nếu có",
       "subcodeCount": 119,
       "sampleHs": "87081010"
     },
@@ -5735,7 +5733,6 @@
         "powerSource",
         "dimensions",
         "targetGroup",
-        "brand",
         "color"
       ],
       "noteVi": "Đồng hồ đeo tay/bỏ túi (vỏ không bằng kim loại quý) — chất liệu vỏ/dây, model; nguồn điện (pin hay cơ không dùng điện), kích thước mặt, đối tượng nếu có",
@@ -5753,7 +5750,6 @@
       ],
       "recommended": [
         "modelNumber",
-        "brand",
         "color"
       ],
       "noteVi": "Bộ phận và phụ kiện nhạc cụ (dây đàn, máy nhịp, phụ kiện đàn) — dùng cho nhạc cụ nào (piano/guitar/nhạc cụ điện), vật liệu, kích thước; model nếu có",
@@ -5890,15 +5886,15 @@
       "template": "carvingGelatinArticle",
       "required": [
         "material",
-        "form",
         "application"
       ],
       "recommended": [
+        "form",
         "dimensions",
         "color",
         "modelNumber"
       ],
-      "noteVi": "Vỏ viên nang gelatin và sản phẩm chạm khắc/đúc từ sáp, nhựa tự nhiên — vật liệu (gelatin/sáp/vật liệu chạm khắc), dạng (vỏ viên nang/hình đúc/hộp), công dụng (dược phẩm/trang trí/khác)",
+      "noteVi": "Vỏ viên nang gelatin và sản phẩm chạm khắc/đúc từ sáp, nhựa tự nhiên — vật liệu (gelatin/sáp/vật liệu chạm khắc), công dụng (dược phẩm/trang trí/khác); dạng, kích thước, màu sắc nếu có",
       "subcodeCount": 3,
       "sampleHs": "96020010"
     }

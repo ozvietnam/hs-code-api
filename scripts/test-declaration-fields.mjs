@@ -271,6 +271,151 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
       sigNoHead.some((s) => s.t === 'NO_HEADING_TEMPLATE' && s.k === '1801'),
     JSON.stringify({ tpl: resolveTemplateId('1801'), noHead })
   );
+
+  // 5b. Đo thật validateDeclaration trên 4 ca nghiệp vụ (khóa lỗi kiểm toán r2: 8708, 8301, 6506, 9602 + 9102/9209).
+  const { validateDeclaration, normalizeDeclaration, TINH_TRANG_ALLOWED } = require('../lib/declaration-validator.js');
+
+  // Ca 1: 87083021 má phanh đĩa có mã phụ tùng, không có dimensions -> passesCustomsAudit=true, không MISSING_DIMENSIONS, không partNumber trùng modelNumber.
+  const spec8708 = getDeclarationFieldSpec('87083021');
+  const req8708 = (spec8708?.required || []).map((f) => f.key);
+  const rec8708 = (spec8708?.recommended || []).map((f) => f.key);
+  const v8708 = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Má phanh đĩa xe ô tô con',
+      thanhPhanCauTao: 'Thép hợp kim và vật liệu ma sát gốm',
+      congDung: 'Lắp cho phanh đĩa xe ô tô con',
+      model: 'D1210',
+      xuatXu: 'CN',
+      donViTinh: 'bộ',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '87083021'
+  );
+  check(
+    '#141 validateDeclaration 87083021 (má phanh đĩa không dimensions): passesCustomsAudit=true, không MISSING_DIMENSIONS, không partNumber/brand',
+    v8708.passesCustomsAudit === true &&
+      !v8708.missingRequired.includes('chapterSpecific.dimensions') &&
+      !v8708.diemTru.some((x) => x.ma === 'MISSING_DIMENSIONS' || x.ma === 'RECOMMENDED_PARTNUMBER') &&
+      !req8708.includes('partNumber') &&
+      !rec8708.includes('partNumber') &&
+      !rec8708.includes('brand'),
+    JSON.stringify({ pass: v8708.passesCustomsAudit, score: v8708.score, missReq: v8708.missingRequired, diemTru: v8708.diemTru })
+  );
+
+  // Ca 1b (phản chứng trừ điểm kép 8708): khi thiếu modelNumber chỉ trừ -8 ở MISSING_MODELNUMBER, không bị trừ kép RECOMMENDED_PARTNUMBER.
+  const v8708NoModel = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Má phanh đĩa xe ô tô con',
+      thanhPhanCauTao: 'Thép hợp kim và gốm',
+      congDung: 'Lắp cho phanh đĩa xe ô tô con',
+      xuatXu: 'CN',
+      donViTinh: 'bộ',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '87083021'
+  );
+  check(
+    '#141 validateDeclaration 87083021 thiếu modelNumber: chỉ trừ MISSING_MODELNUMBER (-8), không trừ kép RECOMMENDED_PARTNUMBER',
+    v8708NoModel.diemTru.some((x) => x.ma === 'MISSING_MODELNUMBER' && x.diem === 8) &&
+      !v8708NoModel.diemTru.some((x) => x.ma === 'RECOMMENDED_PARTNUMBER'),
+    JSON.stringify(v8708NoModel.diemTru)
+  );
+
+  // Ca 2: 83011000 khóa móc cơ & 83017000 phôi chìa rời không có modelNumber -> passesCustomsAudit=true; 83014020 giữ override không giao recommended.
+  for (const [hs, ten, mat, use] of [
+    ['83011000', 'Khóa móc cơ đồng thau', 'Đồng thau và thép tôi', 'Dùng khóa cửa cổng gia đình'],
+    ['83017000', 'Phôi chìa khóa rời đồng thau', 'Đồng thau', 'Dùng cắt chìa cho ổ khóa cửa'],
+  ]) {
+    const v83 = validateDeclaration(
+      normalizeDeclaration({
+        tenHang: ten,
+        thanhPhanCauTao: mat,
+        congDung: use,
+        xuatXu: 'CN',
+        donViTinh: 'cái',
+        tinhTrang: TINH_TRANG_ALLOWED[0],
+      }),
+      hs
+    );
+    check(
+      `#141 validateDeclaration ${hs} không modelNumber: passesCustomsAudit=true, missingRequired rỗng`,
+      v83.passesCustomsAudit === true && v83.missingRequired.length === 0,
+      JSON.stringify({ pass: v83.passesCustomsAudit, score: v83.score, missReq: v83.missingRequired })
+    );
+  }
+  const spec83014020 = getDeclarationFieldSpec('83014020');
+  const req83014020 = (spec83014020?.required || []).map((f) => f.key);
+  const rec83014020 = (spec83014020?.recommended || []).map((f) => f.key);
+  check(
+    '#141 override 83014020 (khóa cửa thông minh): giữ modelNumber, dimensions, voltage ở required và không giao recommended',
+    spec83014020?.source === 'hs' &&
+      ['material', 'application', 'modelNumber', 'dimensions', 'voltage'].every((k) => req83014020.includes(k)) &&
+      req83014020.filter((k) => rec83014020.includes(k)).length === 0,
+    JSON.stringify({ source: spec83014020?.source, req83014020, rec83014020 })
+  );
+
+  // Ca 3: 65069100 mũ bơi silicon không có modelNumber -> passesCustomsAudit=true.
+  const v6506 = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Mũ bơi cao su silicon',
+      thanhPhanCauTao: 'Cao su silicon',
+      congDung: 'Dùng đội đầu khi bơi lội',
+      xuatXu: 'CN',
+      donViTinh: 'cái',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '65069100'
+  );
+  check(
+    '#141 validateDeclaration 65069100 (mũ bơi silicon không modelNumber): passesCustomsAudit=true, không MISSING_MODELNUMBER',
+    v6506.passesCustomsAudit === true &&
+      !v6506.missingRequired.includes('chapterSpecific.modelNumber') &&
+      v6506.missingRequired.length === 0,
+    JSON.stringify({ pass: v6506.passesCustomsAudit, score: v6506.score, missReq: v6506.missingRequired })
+  );
+
+  // Ca 4: 96020010 vỏ viên nang gelatin rỗng -> passesCustomsAudit=true, không bị MISSING_FORM.
+  const v9602 = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Vỏ viên nang gelatin rỗng cỡ 0',
+      thanhPhanCauTao: 'Gelatin dược phẩm',
+      congDung: 'Dùng đóng vỏ viên nang dược phẩm',
+      xuatXu: 'CN',
+      donViTinh: 'kg',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '96020010'
+  );
+  check(
+    '#141 validateDeclaration 96020010 (vỏ viên nang gelatin rỗng): passesCustomsAudit=true, không MISSING_FORM',
+    v9602.passesCustomsAudit === true &&
+      !v9602.missingRequired.includes('chapterSpecific.form') &&
+      !v9602.diemTru.some((x) => x.ma === 'MISSING_FORM'),
+    JSON.stringify({ pass: v9602.passesCustomsAudit, score: v9602.score, missReq: v9602.missingRequired, diemTru: v9602.diemTru })
+  );
+
+  // Ca 5: 9102 và 9209 bỏ brand thừa khỏi recommended; đồng hồ cơ 91022100 đạt passesCustomsAudit=true.
+  const rec9102 = (getDeclarationFieldSpec('91022100')?.recommended || []).map((f) => f.key);
+  const rec9209 = (getDeclarationFieldSpec('92093000')?.recommended || []).map((f) => f.key);
+  const v9102 = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Đồng hồ đeo tay cơ tự động vỏ thép không gỉ',
+      thanhPhanCauTao: 'Thép không gỉ 316L',
+      model: 'SNK809',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '91022100'
+  );
+  check(
+    '#141 9102 và 9209: bỏ brand thừa khỏi recommended; đồng hồ cơ 91022100 passesCustomsAudit=true',
+    !rec9102.includes('brand') &&
+      !rec9209.includes('brand') &&
+      v9102.passesCustomsAudit === true &&
+      v9102.missingRequired.length === 0,
+    JSON.stringify({ rec9102, rec9209, pass: v9102.passesCustomsAudit, score: v9102.score })
+  );
 }
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
