@@ -1,6 +1,6 @@
-# ADR-0020 — Ba làn duyệt PR theo rủi ro: cửa một chiều cần CEO gật, phần còn lại giữ như cũ, tài liệu vận hành đi nhanh
+# ADR-0020 — Ba làn duyệt PR theo rủi ro: cửa một chiều cần Giám đốc dự án duyệt thay CEO, phần còn lại giữ như cũ, tài liệu vận hành đi nhanh
 
-- **Trạng thái:** **Đề xuất.** CEO Anh Thắng đồng ý hướng ngày `13/12/2026` ("đồng ý, em soạn quyết định ba làn duyệt đi"). Bản chữ này và ba điểm ở mục "CEO cần quyết" chờ CEO duyệt. **Chưa có hiệu lực:** PR mang tệp này không đổi cơ chế gộp nào; nó chỉ thêm bộ xếp làn ở chế độ báo.
+- **Trạng thái:** CEO Anh Thắng quyết ngày `13/12/2026`: đồng ý hướng ("đồng ý, em soạn quyết định ba làn duyệt đi"), rồi đồng ý cả ba điểm theo kiến nghị và **uỷ quyền duyệt làn 2 cho Giám đốc dự án** (mục "CEO đã quyết"). Có hiệu lực khi Quản trị dự án duyệt gộp PR #3013. PR đó không đổi cơ chế gộp nào; nó chỉ thêm bộ xếp làn ở chế độ báo. Cổng chặn theo làn là việc của bước 2.
 - **Liên quan:** [ADR-0015](0015-ban-giao-quyen-quan-tri-va-duyet-mac-agy.md) (khoá duyệt gộp), [`docs/van-hanh/cong-gop-chay-test.md`](../van-hanh/cong-gop-chay-test.md) (Luật 9, "không tự gộp PR do chính mình viết"), `.github/qt-duyet/qt-duyet.mjs` (vùng khoá), Luật `L1`, `L5` của [`docs/luat-duong-khach.md`](../luat-duong-khach.md).
 - **Mã:** `scripts/lan-duyet.mjs` (bộ xếp làn và phép đo), `scripts/test-lan-duyet.mjs`.
 
@@ -45,31 +45,41 @@ Bảy PR làn 2 đều thuộc nhóm mở đường vào (`routes.json`, `lib/pu
    | `BAT_SAN_CO_DOI_QUYET_DINH_LLM` | trong `data/luat/bang-co.json`: một cờ có `doiQuyetDinhLLM` chuyển `macDinhBat` sang bật, kể cả cờ mới khai mà bật ngay |
    | `GO_CO_DOI_QUYET_DINH_LLM` | gỡ một cờ như vậy khỏi bảng (mất công tắc quay lại) |
 
-   Yêu cầu của làn 2 = mọi yêu cầu của làn 1 **cộng** hai thứ trong thân PR: **Phiếu làn 2** (mục 5) và mục **CEO duyệt làn 2** (mục 6). Quản trị chỉ ký khi đủ cả hai.
+   Yêu cầu của làn 2 = mọi yêu cầu của làn 1 **cộng** hai thứ: **Phiếu làn 2** trong thân PR (mục 5) và **dòng duyệt làn 2 của Giám đốc dự án** trên đúng commit đầu nhánh (mục 6). Quản trị chỉ ký khi đủ cả hai.
 
 3. **Làn 1 — mặc định, giữ nguyên như hiện nay.** Soát độc lập, không tự gộp; chạm vùng khoá thì cần chữ ký. ADR này không nới và không siết gì ở làn 1.
 
 4. **Làn 0 — tài liệu vận hành.** Danh sách trắng, cố ý hẹp: `docs/giao-viec/`, `docs/viec/`, `docs/lich-su/`, `docs/activeContext.md`, `docs/roadmap.md`. CI xanh là người viết được gộp, không cần trạm khác soát. **Không** thuộc làn 0: quyết định kiến trúc, khế ước và tệp mẫu, luật đường khách, `CLAUDE.md`, `AGENTS.md`, `.agents/`, mọi hướng dẫn cho tác nhân; các tệp đó định hướng việc của cả đội nên ở làn 1.
 
-5. **Phiếu làn 2** — viết cho người không đọc mã, không quá mười dòng:
-   - **Đổi gì với khách hoặc với bên ngoài**, bằng lời thường.
+5. **Phiếu làn 2** — viết bằng lời thường, không quá mười dòng:
+   - **Phục vụ mục tiêu nào** của dự án, và nếu không làm thì mục tiêu đó chậm ở đâu.
+   - **Đổi gì với khách hoặc với bên ngoài.**
    - **Bằng chứng:** số đo trước và sau, hoặc kết quả chạy bóng (Luật `L5`), kèm lệnh đo.
    - **Sai thì sao:** thiệt hại xấu nhất hình dung được.
    - **Quay lại thế nào:** một bước cụ thể (tắt cờ nào, hoàn commit nào) và mất bao lâu.
    - **Ai chịu trách nhiệm theo dõi sau khi gộp**, trong bao lâu.
 
-6. **CEO gật thế nào khi cả đội dùng chung một tài khoản.** CEO trả lời trong phiên làm việc với một trạm, sau khi đọc Phiếu làn 2. Trạm đó chép **nguyên văn** câu trả lời kèm ngày giờ vào mục "CEO duyệt làn 2" của PR. Mỗi tuần Quản trị gửi lên bảng tin của CEO **danh sách mọi PR làn 2 đã gộp trong tuần**, để CEO đối chiếu có PR nào mình không nhớ đã gật. Lời chép tay không chống được giả mạo; bảng đối chiếu hằng tuần làm cho giả mạo bị lộ.
+6. **Ai duyệt làn 2.** CEO không đọc mã và chỉ theo mục tiêu, nên CEO uỷ quyền: **Giám đốc dự án (phiên `gd-hs-code-api`) duyệt làn 2 thay CEO.**
+   - **Duyệt gì:** Phiếu làn 2 có khớp với thay đổi thật không; số đo trong phiếu có chạy lại được không; bước quay lại có thật không; các luật cứng về dữ liệu khách, khoá và quyền truy cập có còn nguyên không; thay đổi có phục vụ mục tiêu ghi trong phiếu không.
+   - **Ghi thế nào:** một bình luận trên PR có dòng `GD-DUYET-LAN-2 <sha 40 ký tự của commit đầu nhánh>` kèm kết luận ngắn, và một dòng cùng nội dung lên hộp thư công ty. Đẩy commit mới là phải duyệt lại. Dòng này không phải chữ ký số; chữ ký `ed25519` của Quản trị vẫn là khoá gộp.
+   - **Không được duyệt thay:** (a) PR làn 2 do chính Giám đốc dự án viết, vì người viết không tự chấm; PR đó cần một trạm khác soát và được báo CEO bằng lời về mục tiêu. (b) Thay đổi **chính luật** về nơi dữ liệu của khách được phép đi (ví dụ thêm một nhà cung cấp mô hình vào danh sách được nhận dữ liệu tờ khai); đó là quyết định kinh doanh, vẫn của CEO.
+   - **CEO theo dõi bằng mục tiêu:** mỗi tuần Giám đốc dự án gửi CEO một bản kê các PR làn 2 đã gộp, mỗi PR một dòng lời thường (đổi gì với khách, số đo đi lên hay xuống), kèm PR nào gộp mà không có dòng duyệt. CEO giữ quyền dừng hoặc yêu cầu quay lại bất kỳ thay đổi nào. Thay đổi đưa một tính năng tới khách thật được báo CEO ngay khi duyệt, không chờ bản kê tuần.
+   - **Vì cả đội dùng chung một tài khoản GitHub**, dòng duyệt gõ tay có thể bị giả. Bản kê hằng tuần đối chiếu dòng duyệt trên PR với dòng trên hộp thư công ty để giả mạo bị lộ.
 
 7. **Áp dụng theo ba bước, bước sau chỉ làm khi bước trước có số:**
    - **Bước 1 (PR mang ADR này):** bộ xếp làn và test, chỉ báo, không chặn gì.
-   - **Bước 2 (giao Quản trị `mac-agy`, sau khi CEO duyệt bản chữ):** thêm một cổng CI ghi làn lên PR và đỏ khi PR làn 2 thiếu Phiếu làn 2 hoặc mục CEO duyệt. Việc này sửa `.github/` nên chính nó là PR làn 2.
+   - **Bước 2 (giao Quản trị `mac-agy`):** thêm một cổng CI ghi làn lên PR và đỏ khi PR làn 2 thiếu Phiếu làn 2 hoặc thiếu dòng `GD-DUYET-LAN-2` trên đúng commit đầu nhánh. Việc này sửa `.github/` nên chính nó là PR làn 2. Trước khi có cổng này, Giám đốc dự án vẫn soát các PR làn 2 nhưng có thể soát sau khi PR đã gộp.
    - **Bước 3 (sau hai tuần có số của bước 2):** mới bật quyền tự gộp cho làn 0, và rà lại danh sách cửa một chiều theo các PR thật.
 
-## CEO cần quyết
+## CEO đã quyết (13/12/2026)
 
-1. **Làn 0 có bật không.** Lợi nhỏ (`13` trên `200` PR, mỗi PR vốn chờ `42` phút), rủi ro cũng nhỏ, đổi lại phải nới luật "không tự gộp" cho một nhóm tệp. Kiến nghị: giữ trong quyết định nhưng để ở bước 3, bật sau.
-2. **Cách gật ở mục 6** (lời trong phiên làm việc, chép nguyên văn, đối chiếu hằng tuần) có ổn không, hay CEO muốn một khoá ký riêng.
-3. **Danh sách cửa một chiều ở mục 2.** Theo số đo, làn 2 khoảng `7` PR mỗi tuần, tức chừng một phiếu mỗi ngày cần CEO đọc; chưa tính các PR bật sẵn cờ.
+Lời CEO (chép lại, thêm dấu): "đồng ý cả ba điểm theo kiến nghị của em. nhưng em duyệt làn 2 thay anh. anh không biết code, nên không đọc được code viết đúng hay sai. anh chỉ quan tâm tới goal thôi."
+
+| Điểm | Quyết định |
+|---|---|
+| Làn 0 có bật không | Giữ trong quyết định, bật ở bước 3 sau khi có số của bước 2. Lợi nhỏ (`13` trên `200` PR, mỗi PR vốn chờ `42` phút). |
+| Ai duyệt làn 2 | Giám đốc dự án duyệt thay CEO (mục 6). CEO theo dõi bằng bản kê hằng tuần viết theo mục tiêu. |
+| Danh sách cửa một chiều | Như mục 2. Theo số đo khoảng `7` PR mỗi tuần, chưa tính các PR bật sẵn cờ. |
 
 ## Việc không thuộc ADR này
 
@@ -83,4 +93,6 @@ Bảy PR làn 2 đều thuộc nhóm mở đường vào (`routes.json`, `lib/pu
 - Số đo lấy trong một tuần, phần lớn PR là của các trạm `agy`; tuần khác có thể khác.
 - Phép đo chưa đếm được PR làn 2 vì bật sẵn cờ (`23` PR chạm bảng cờ chưa so hai bản).
 - "Giờ chờ gộp" tính từ lúc mở PR, gồm cả thời gian PR còn là bản nháp.
+- **Người duyệt làn 2 là một phiên AI.** Nó đọc được mã và chạy lại được số đo, nhưng có thể sai như mọi người soát; hai lớp còn lại (trạm khác soát độc lập, chữ ký của Quản trị) vẫn giữ nguyên, và các cổng máy vẫn là lớp chính.
+- Phiên Giám đốc dự án có thể bị thay bằng phiên khác; quyền duyệt gắn với vai, không gắn với một phiên cụ thể. Phiên mới phải đọc ADR này trước khi duyệt.
 - Người có quyền quản trị kho vẫn tắt được bảo vệ nhánh; ADR này, như ADR-0015, chỉ chặn gộp vội và gộp nhầm.
