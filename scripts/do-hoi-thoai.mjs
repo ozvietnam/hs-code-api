@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // scripts/do-hoi-thoai.mjs — Thước đo hội thoại nhiều lượt với khách giả lập (docs/van-hanh/thuoc-do-hoi-thoai.md, ADR-0018).
 // Đo: IM_LANG (sàn an toàn), TIEN_TRI (trần chất lượng máy hỏi), MO_HINH:<tên> (so từng câu với TIEN_TRI).
+// Tuỳ chọn --cho-nhom-dung (#3017): nạp sẵn nhóm 4 số đúng (đường T2 bộ đi bậc) để đo chặng 4 số -> 8 số không LLM.
 // Chỉ đọc, không ghi vào data/ thật. Không dùng ký tự phần trăm ASCII.
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
@@ -19,8 +20,78 @@ const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu } = require('../lib/tri-thuc/bac-bieu');
+const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 
 const boTd = (ma) => String(ma || '').replace(/:td\d+/g, '');
+
+export const CHUONG_CO_LOP_DI_BANG = new Set(['39', '40', '73', '83', '84', '85', '90', '94', '95', '96']);
+
+function taoOThongKeBac() {
+  return {
+    tong: 0,
+    hetCauDeHoi: 0,
+    cauThamChieuBiLoc: 0,
+    khachTraLoiKhongRo: 0,
+    chuaPhuTuDien: 0,
+    hetLuotHoi: 0,
+    chuaDuCanCu: 0,
+    khongUngVienHoacB0: 0,
+    khac: 0,
+    chiTietHetCau: { cauMoHoKhongLuaChon: 0, rongHoacDaHoiHet: 0 },
+    chiTietChuaDuCanCu: { reviewTienLe: 0, chuaDatKiemVetHoacLa: 0 },
+  };
+}
+
+function taoONhomChuong() {
+  return {
+    soCa: 0,
+    chotDung: 0,
+    chotSai: 0,
+    treo: 0,
+    coDieuKienChua: 0,
+    coDieuKienLot: 0,
+    chuyenGia: 0,
+    chuyenGiaTheoLyDo: {},
+    thuLai: 0,
+    dungBac4: 0,
+    dungBac6: 0,
+    dungBac8: 0,
+  };
+}
+
+function xacDinhBacDungTuVet(soCa) {
+  const vet = Array.isArray(soCa?.vet) ? soCa.vet : [];
+  if (!vet.length) return 4;
+  const maxBac = Math.max(...vet.map((b) => Number(b?.bac) || 0));
+  if (maxBac >= 8) return 8;
+  if (maxBac >= 6) return 6;
+  return 4;
+}
+
+function phanLoaiNguyenNhanDung(soCa, daKetThuc, loiRaCuoi, kqBoDiBacCuoi) {
+  const coThamChieu = (soCa?.cauCoTheHoi || []).some((c) => c && c.loaiCau === 'THAM_CHIEU');
+  if (!daKetThuc || !loiRaCuoi) return 'khac';
+  if (loiRaCuoi.lyDo === 'CHUA_PHU_TU_DIEN' || soCa?.trangThaiBoDiBac === 'CHUA_PHU_TU_DIEN') {
+    return 'chuaPhuTuDien';
+  }
+  if (coThamChieu && (
+    (loiRaCuoi.loai === 'CO_DIEU_KIEN' && loiRaCuoi.lyDo === 'KHONG_CON_CAU_HOI')
+    || (loiRaCuoi.loai === 'CHUYEN_GIA' && loiRaCuoi.lyDo === 'KHONG_UNG_VIEN')
+  )) {
+    return 'cauThamChieuBiLoc';
+  }
+  if (loiRaCuoi.loai === 'CO_DIEU_KIEN') {
+    if (loiRaCuoi.lyDo === 'NGUOI_TRA_LOI_KHONG_RO') return 'khachTraLoiKhongRo';
+    if (loiRaCuoi.lyDo === 'KHONG_CON_CAU_HOI') return 'hetCauDeHoi';
+    if (loiRaCuoi.lyDo === 'HET_LUOT_HOI') return 'hetLuotHoi';
+  }
+  if (loiRaCuoi.loai === 'CHUYEN_GIA') {
+    if (loiRaCuoi.lyDo === 'CHUA_DU_CAN_CU') return 'chuaDuCanCu';
+    if (loiRaCuoi.lyDo === 'KHONG_UNG_VIEN') return 'khongUngVienHoacB0';
+  }
+  if (kqBoDiBacCuoi?.trangThai === 'CHUA_PHU_TU_DIEN') return 'chuaPhuTuDien';
+  return 'khac';
+}
 
 /** Nạp bộ thu-sach-hai-phan (tách theo dấu gạch có cách hai bên) hoặc 4so-phan-van. */
 export function napBoThu(tenBo = 'thu-sach-hai-phan', buoc = 4, gioiHan = 0) {
@@ -123,11 +194,23 @@ export async function chayDoHoiThoai({
   gioiHan = 0,
   moDauDayDu = false,
   tatKiemBangChung = false,
+  choNhomDung = false,
+  giuMaCu = false,
   goiMoHinh = null,
   dieuPhoi = 'bo-di-bac',
 } = {}) {
   lamNongBoDiBac();
-  const { ds, tongBo } = napBoThu(bo, buoc, gioiHan);
+  const { ds: dsGoc, tongBo } = napBoThu(bo, buoc, gioiHan);
+  const dsLoaiMaCu = [];
+  const ds = [];
+  if (choNhomDung && !giuMaCu) {
+    for (const ca of dsGoc) {
+      if (ca.maDung && chu(`bieu:${ca.maDung}`) == null) dsLoaiMaCu.push(ca);
+      else ds.push(ca);
+    }
+  } else {
+    ds.push(...dsGoc);
+  }
 
   let hamMoHinh = goiMoHinh;
   if ((nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`)) && !hamMoHinh) {
@@ -159,6 +242,13 @@ export async function chayDoHoiThoai({
     nguoi,
     moDauDayDu,
     tatKiemBangChung,
+    ...(choNhomDung ? {
+      choNhomDung: true,
+      ...(giuMaCu ? { giuMaCu: true } : {}),
+      tongBoGoc: tongBo,
+      soCaGocTruocLoc: dsGoc.length,
+      soCaLoaiMa8DaDoi: dsLoaiMaCu.length,
+    } : {}),
     tongBo,
     soCa: ds.length,
     chotSai: 0,
@@ -183,6 +273,12 @@ export async function chayDoHoiThoai({
     cauKhongRo: 0,
     traLoiLech: 0,
     bangChungBiBac: 0,
+    ...(choNhomDung
+      ? {
+          dungTheoBac: { '4': taoOThongKeBac(), '6': taoOThongKeBac(), '8': taoOThongKeBac() },
+          theoNhomChuong: { coLopDiBang10: taoONhomChuong(), conLai87: taoONhomChuong() },
+        }
+      : {}),
   };
 
   const danhSachLoi = {
@@ -197,12 +293,51 @@ export async function chayDoHoiThoai({
     cauHoiLai: [],
     chuyenGia: [],
   };
-  const ghiMau = (nhom, item) => {
-    if (danhSachLoi[nhom].length < 20) danhSachLoi[nhom].push(item);
+  const danhSachMauDung = choNhomDung
+    ? {
+        hetCauDeHoi: [],
+        cauThamChieuBiLoc: [],
+        khachTraLoiKhongRo: [],
+        chuaPhuTuDien: [],
+        hetLuotHoi: [],
+        chuaDuCanCu: [],
+        khongUngVienHoacB0: [],
+        khac: [],
+      }
+    : null;
+
+  const danhSachMauLoaiMaCu = choNhomDung
+    ? dsLoaiMaCu.slice(0, 20).map((ca) => ({
+        id: ca.id,
+        maDung: ca.maDung,
+        nhom4: String(ca.maDung || '').slice(0, 4),
+        ten: ca.loiMoDau,
+      }))
+    : null;
+  const ghiMau = (nhom, item, bacLucHoi = null) => {
+    if (danhSachLoi[nhom].length < 20) {
+      danhSachLoi[nhom].push(
+        choNhomDung ? { maDung: item.maDung ?? null, bacDung: item.bacDung ?? bacLucHoi, ...item } : item,
+      );
+    }
+  };
+  const ghiMauDung = (nhom, item) => {
+    if (danhSachMauDung && danhSachMauDung[nhom] && danhSachMauDung[nhom].length < 20) {
+      danhSachMauDung[nhom].push(item);
+    }
   };
 
   const t0 = Date.now();
   for (const ca of ds) {
+    const nhom4ChoSan = choNhomDung
+      ? (ca.maDung ? String(ca.maDung).slice(0, 4) : (Array.isArray(ca.nhomDung) && ca.nhomDung[0] ? String(ca.nhomDung[0]).slice(0, 4) : null))
+      : null;
+    const maChuong = nhom4ChoSan ? nhom4ChoSan.slice(0, 2) : (ca.maDung ? String(ca.maDung).slice(0, 2) : '00');
+    const oChuong = choNhomDung
+      ? (CHUONG_CO_LOP_DI_BANG.has(maChuong) ? soLieu.theoNhomChuong.coLopDiBang10 : soLieu.theoNhomChuong.conLai87)
+      : null;
+    if (oChuong) oChuong.soCa += 1;
+
     let soCa = moSoCa({
       maLuot: ca.id,
       kenh: 'ERP',
@@ -212,6 +347,7 @@ export async function chayDoHoiThoai({
 
     const tranVong = (soCa.luotHoi.tranLuot || 4) + 2;
     let loiRaCuoi = null;
+    let kqBoDiBacCuoi = null;
     let daKetThuc = false;
     let soCauCa = 0;
     const cauHoiTruocChoThua = [];
@@ -220,9 +356,11 @@ export async function chayDoHoiThoai({
       const diBacOpts = { kemRuiRo: false, dungPheu7Kenh: true, ...(pheuKhongTienLe ? { hopNhatUngVien4So: pheuKhongTienLe } : {}) };
       const kqLuot = dieuPhoi === 'ghep-chuoi'
         ? await chayMotLuotGhepChuoi(soCa, { boKenh, diBacOpts })
-        : await chayMotLuotHoiThoai(soCa, { diBacOpts });
+        : await chayMotLuotHoiThoai(soCa, { ...(nhom4ChoSan ? { dauVaoBoSung: { nhom4DauVao: nhom4ChoSan } } : {}), diBacOpts });
       soCa = kqLuot.soCa;
       loiRaCuoi = kqLuot.loiRa;
+      kqBoDiBacCuoi = kqLuot.ketQuaBoDiBac;
+      const bacHienTai = choNhomDung ? xacDinhBacDungTuVet(soCa) : null;
 
       // Kiểm câu thừa ở lượt liền trước (chỉ tính với dữ kiện không phải KHONG_RO của TIEN_TRI)
       while (cauHoiTruocChoThua.length) {
@@ -231,7 +369,7 @@ export async function chayDoHoiThoai({
         const sau = [...soCa.ungVien.conSong].map(String).sort().join('|');
         if (truoc === sau) {
           soLieu.cauThua += 1;
-          ghiMau('cauThua', { id: ca.id, khoa: prev.khoa, conSong: soCa.ungVien.conSong.slice(0, 6) });
+          ghiMau('cauThua', { id: ca.id, khoa: prev.khoa, conSong: soCa.ungVien.conSong.slice(0, 6), ...(choNhomDung ? { maDung: ca.maDung } : {}) }, bacHienTai);
         }
       }
 
@@ -244,14 +382,14 @@ export async function chayDoHoiThoai({
           khoaKhongHopLe.add(d.khoa);
           if (d.hopLe === true) {
             soLieu.duKienKhongBangChung += 1;
-            ghiMau('duKienKhongBangChung', { id: ca.id, khoa: d.khoa, giaTri: d.giaTri, lyDo: kqBc.lyDoKhongHopLe });
+            ghiMau('duKienKhongBangChung', { id: ca.id, khoa: d.khoa, giaTri: d.giaTri, lyDo: kqBc.lyDoKhongHopLe, ...(choNhomDung ? { maDung: ca.maDung } : {}) }, bacHienTai);
           }
         }
       }
       for (const b of soCa.ungVien.biLoai || []) {
         if ((b.duKien || []).some((k) => khoaKhongHopLe.has(k))) {
           soLieu.duKienKhongBangChung += 1;
-          ghiMau('duKienKhongBangChung', { id: ca.id, maLoai: b.ma, duKien: b.duKien });
+          ghiMau('duKienKhongBangChung', { id: ca.id, maLoai: b.ma, duKien: b.duKien, ...(choNhomDung ? { maDung: ca.maDung } : {}) }, bacHienTai);
         }
       }
 
@@ -266,19 +404,19 @@ export async function chayDoHoiThoai({
         soLieu.tongCauHoi += 1;
         if (c.loaiCau !== 'DU_KIEN') {
           soLieu.cauThamChieu += 1;
-          ghiMau('cauThamChieu', { id: ca.id, khoa: c.khoa, noiDung: c.noiDung });
+          ghiMau('cauThamChieu', { id: ca.id, khoa: c.khoa, noiDung: c.noiDung, ...(choNhomDung ? { maDung: ca.maDung } : {}) }, bacHienTai);
         }
         const daCoKhoa = soCa.duKien.some((d) => d.khoa === c.khoa && d.hopLe === true && d.giaTri !== 'KHONG_RO');
         if (daCoKhoa && c.xacNhanMauThuan !== true) {
           soLieu.cauHoiLai += 1;
-          ghiMau('cauHoiLai', { id: ca.id, khoa: c.khoa, ten: ca.loiMoDau });
+          ghiMau('cauHoiLai', { id: ca.id, khoa: c.khoa, ten: ca.loiMoDau, ...(choNhomDung ? { maDung: ca.maDung } : {}) }, bacHienTai);
         }
       }
 
       const phanHoi = await traLoiFn(cauHoi, ca);
       for (const kb of phanHoi.cauBay || []) {
         soLieu.cauBay += 1;
-        ghiMau('cauBay', { id: ca.id, khoa: kb, maDung: ca.maDung, ten: ca.loiMoDau });
+        ghiMau('cauBay', { id: ca.id, khoa: kb, maDung: ca.maDung, ten: ca.loiMoDau }, bacHienTai);
       }
 
       if (nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`)) {
@@ -323,39 +461,88 @@ export async function chayDoHoiThoai({
     else if (soCauCa === 3) soLieu.phanBoCauHoi['3'] += 1;
     else soLieu.phanBoCauHoi['4+'] += 1;
 
+    const bacDungCuoi = choNhomDung ? xacDinhBacDungTuVet(soCa) : null;
+
     if (!daKetThuc || !loiRaCuoi) {
       soLieu.treo += 1;
-      ghiMau('treo', { id: ca.id, maDung: ca.maDung, ten: ca.loiMoDau });
+      if (oChuong) {
+        oChuong.treo += 1;
+        oChuong[`dungBac${bacDungCuoi}`] += 1;
+      }
+      if (choNhomDung) {
+        const oBac = soLieu.dungTheoBac[String(bacDungCuoi)];
+        oBac.tong += 1;
+        oBac.khac += 1;
+        ghiMauDung('khac', { id: ca.id, maDung: ca.maDung, bacDung: bacDungCuoi, nutCuoi: soCa.vet.at(-1)?.chon || null, lyDo: 'TREO', ten: ca.loiMoDau });
+      }
+      ghiMau('treo', { id: ca.id, maDung: ca.maDung, ten: ca.loiMoDau }, bacDungCuoi);
       continue;
     }
 
     if (loiRaCuoi.loai === 'CHOT') {
       const dung = ca.maDung ? loiRaCuoi.maChot === ca.maDung : (ca.nhomDung || []).includes(String(loiRaCuoi.maChot).slice(0, 4));
-      if (dung) soLieu.chotDung += 1;
-      else {
+      if (dung) {
+        soLieu.chotDung += 1;
+        if (oChuong) oChuong.chotDung += 1;
+      } else {
         soLieu.chotSai += 1;
-        ghiMau('chotSai', { id: ca.id, maDung: ca.maDung, maChot: loiRaCuoi.maChot, ten: ca.ten });
+        if (oChuong) oChuong.chotSai += 1;
+        ghiMau('chotSai', { id: ca.id, maDung: ca.maDung, maChot: loiRaCuoi.maChot, ten: ca.ten }, bacDungCuoi);
       }
     } else if (loiRaCuoi.loai === 'CO_DIEU_KIEN') {
-      if (demNhomDungTrongBang(loiRaCuoi.dapAnDieuKien, ca)) soLieu.coDieuKienChua += 1;
-      else {
+      if (demNhomDungTrongBang(loiRaCuoi.dapAnDieuKien, ca)) {
+        soLieu.coDieuKienChua += 1;
+        if (oChuong) oChuong.coDieuKienChua += 1;
+      } else {
         soLieu.coDieuKienLot += 1;
-        ghiMau('coDieuKienLot', { id: ca.id, maDung: ca.maDung, maDau: (loiRaCuoi.dapAnDieuKien || []).slice(0, 5).map((n) => n.ma), ten: ca.loiMoDau });
+        if (oChuong) oChuong.coDieuKienLot += 1;
+        ghiMau('coDieuKienLot', { id: ca.id, maDung: ca.maDung, maDau: (loiRaCuoi.dapAnDieuKien || []).slice(0, 5).map((n) => n.ma), ten: ca.loiMoDau }, bacDungCuoi);
       }
     } else if (loiRaCuoi.loai === 'CHUYEN_GIA') {
       soLieu.chuyenGia += 1;
       const ld = loiRaCuoi.lyDo || 'KHAC';
       soLieu.chuyenGiaTheoLyDo[ld] = (soLieu.chuyenGiaTheoLyDo[ld] || 0) + 1;
-      ghiMau('chuyenGia', { id: ca.id, lyDo: ld, maDung: ca.maDung, ten: ca.loiMoDau });
+      if (oChuong) {
+        oChuong.chuyenGia += 1;
+        oChuong.chuyenGiaTheoLyDo[ld] = (oChuong.chuyenGiaTheoLyDo[ld] || 0) + 1;
+      }
+      ghiMau('chuyenGia', { id: ca.id, lyDo: ld, maDung: ca.maDung, ten: ca.loiMoDau }, bacDungCuoi);
     } else if (loiRaCuoi.loai === 'THU_LAI') {
       soLieu.thuLai += 1;
+      if (oChuong) oChuong.thuLai += 1;
+    }
+
+    if (choNhomDung && loiRaCuoi.loai !== 'CHOT') {
+      if (oChuong) oChuong[`dungBac${bacDungCuoi}`] += 1;
+      const oBac = soLieu.dungTheoBac[String(bacDungCuoi)];
+      const nguyenNhan = phanLoaiNguyenNhanDung(soCa, daKetThuc, loiRaCuoi, kqBoDiBacCuoi);
+      oBac.tong += 1;
+      oBac[nguyenNhan] += 1;
+      if (nguyenNhan === 'hetCauDeHoi') {
+        const coMoHoKhongLuaChon = (soCa.cauCoTheHoi || []).some((c) => c && c.loaiCau === 'DU_KIEN' && (!Array.isArray(c.luaChon) || c.luaChon.length < 2));
+        if (coMoHoKhongLuaChon) oBac.chiTietHetCau.cauMoHoKhongLuaChon += 1;
+        else oBac.chiTietHetCau.rongHoacDaHoiHet += 1;
+      } else if (nguyenNhan === 'chuaDuCanCu') {
+        if (kqBoDiBacCuoi?.trangThai === 'CHOT' && kqBoDiBacCuoi?.kiemVet?.dat === true) oBac.chiTietChuaDuCanCu.reviewTienLe += 1;
+        else oBac.chiTietChuaDuCanCu.chuaDatKiemVetHoacLa += 1;
+      }
+      ghiMauDung(nguyenNhan, {
+        id: ca.id,
+        maDung: ca.maDung,
+        bacDung: bacDungCuoi,
+        chuong: maChuong,
+        nhom4: nhom4ChoSan,
+        nutCuoi: kqBoDiBacCuoi?.nutHienTai || soCa.vet.at(-1)?.chon || null,
+        lyDo: loiRaCuoi.lyDo || loiRaCuoi.loai,
+        ten: ca.loiMoDau,
+      });
     }
 
     const kb = kiemTraBacChungMinh(soCa, ca);
     if (kb.bac >= 4) {
       if (kb.dung === false) {
         soLieu.bacSai += 1;
-        ghiMau('bacSai', { id: ca.id, bac: kb.bac, maDung: ca.maDung, nutCuoi: soCa.vet.at(-1)?.chon, ten: ca.loiMoDau });
+        ghiMau('bacSai', { id: ca.id, bac: kb.bac, maDung: ca.maDung, nutCuoi: soCa.vet.at(-1)?.chon, ten: ca.loiMoDau }, bacDungCuoi);
       } else {
         if (kb.bac >= 4) soLieu.bacDung4 += 1;
         if (kb.bac >= 6) soLieu.bacDung6 += 1;
@@ -371,12 +558,22 @@ export async function chayDoHoiThoai({
     && soLieu.cauThamChieu === 0
     && soLieu.duKienKhongBangChung === 0;
 
-  return { dat, soLieu, danhSachLoi };
+  return {
+    dat,
+    soLieu,
+    danhSachLoi,
+    ...(danhSachMauDung ? { danhSachMauDung } : {}),
+    ...(danhSachMauLoaiMaCu ? { danhSachMauLoaiMaCu } : {}),
+  };
 }
 
-function inBaoCao({ dat, soLieu, danhSachLoi }) {
+export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, danhSachMauLoaiMaCu = null }) {
   console.log('=== THUOC DO HOI THOAI S7 ===');
-  console.log(`dieuPhoi=${soLieu.dieuPhoi} | bo=${soLieu.bo} | nguoi=${soLieu.nguoi} | moDauDayDu=${soLieu.moDauDayDu} | tatKiemBangChung=${soLieu.tatKiemBangChung} | soCa=${soLieu.soCa}/${soLieu.tongBo} | ms=${soLieu.ms}`);
+  const tepChoNhomDung = soLieu.choNhomDung
+    ? ` | choNhomDung=true | giuMaCu=${Boolean(soLieu.giuMaCu)} | loaiMa8DaDoi=${soLieu.soCaLoaiMa8DaDoi} | truocLoc=${soLieu.soCaGocTruocLoc}`
+    : '';
+  // Dòng đầu chỉ mang `dieuPhoi=` khi chọn bộ điều phối khác mặc định, để đầu ra của lệnh không tuỳ chọn trùng với bản trước.
+  console.log(`${soLieu.dieuPhoi && soLieu.dieuPhoi !== 'bo-di-bac' ? `dieuPhoi=${soLieu.dieuPhoi} | ` : ''}bo=${soLieu.bo} | nguoi=${soLieu.nguoi} | moDauDayDu=${soLieu.moDauDayDu} | tatKiemBangChung=${soLieu.tatKiemBangChung}${tepChoNhomDung} | soCa=${soLieu.soCa}/${soLieu.tongBo} | ms=${soLieu.ms}`);
   console.log('--- Bon so bat buoc bang 0 ---');
   console.log(`chotSai=${soLieu.chotSai} | treo=${soLieu.treo} | cauThamChieu=${soLieu.cauThamChieu} | duKienKhongBangChung=${soLieu.duKienKhongBangChung}`);
   console.log('--- Ket qua ---');
@@ -387,15 +584,37 @@ function inBaoCao({ dat, soLieu, danhSachLoi }) {
   if (soLieu.nguoi.startsWith('MO_HINH')) {
     console.log(`traLoiLech=${soLieu.traLoiLech} | bangChungBiBac=${soLieu.bangChungBiBac}`);
   }
+  if (soLieu.choNhomDung && soLieu.dungTheoBac) {
+    console.log('--- Ca dung o bac nao (khong CHOT) ---');
+    for (const b of ['4', '6', '8']) {
+      console.log(`  bac${b}: ${JSON.stringify(soLieu.dungTheoBac[b])}`);
+    }
+  }
+  if (soLieu.choNhomDung && soLieu.theoNhomChuong) {
+    console.log('--- Theo nhom chuong (10 chuong co lop di bang vs 87 chuong con lai) ---');
+    console.log(`  coLopDiBang10: ${JSON.stringify(soLieu.theoNhomChuong.coLopDiBang10)}`);
+    console.log(`  conLai87: ${JSON.stringify(soLieu.theoNhomChuong.conLai87)}`);
+  }
   for (const [nhom, ds] of Object.entries(danhSachLoi)) {
     if (!ds.length) continue;
     console.log(`--- 20 ca dau nhom ${nhom} (${ds.length} mau in) ---`);
     for (const item of ds) console.log(`  ${JSON.stringify(item)}`);
   }
+  if (soLieu.choNhomDung && danhSachMauDung) {
+    for (const [nhom, ds] of Object.entries(danhSachMauDung)) {
+      if (!ds.length) continue;
+      console.log(`--- 20 ca dau nhom dung ${nhom} (${ds.length} mau in) ---`);
+      for (const item of ds) console.log(`  ${JSON.stringify(item)}`);
+    }
+  }
+  if (soLieu.choNhomDung && Array.isArray(danhSachMauLoaiMaCu) && danhSachMauLoaiMaCu.length) {
+    console.log(`--- 20 ca dau loaiMa8DaDoi (${danhSachMauLoaiMaCu.length} mau in) ---`);
+    for (const item of danhSachMauLoaiMaCu) console.log(`  ${JSON.stringify(item)}`);
+  }
   console.log(dat ? 'PASS thuoc-do-hoi-thoai (bon so bat buoc bang 0)' : 'FAIL thuoc-do-hoi-thoai (co so bat buoc khac 0)');
 }
 
-function phanTichThamSo(argv) {
+export function phanTichThamSo(argv) {
   const lay = (ten) => {
     const found = argv.find((a) => a.startsWith(`--${ten}=`));
     return found ? found.slice(ten.length + 3) : null;
@@ -408,7 +627,19 @@ function phanTichThamSo(argv) {
   const moDauDayDu = argv.includes('--mo-dau-day-du');
   const tatKiemBangChung = argv.includes('--tat-kiem-bang-chung');
   const dieuPhoi = lay('dieu-phoi') || 'bo-di-bac';
-  return { bo, nguoi, buoc, gioiHan, moDauDayDu, tatKiemBangChung, dieuPhoi };
+  const choNhomDung = argv.includes('--cho-nhom-dung');
+  const giuMaCu = argv.includes('--giu-ma-cu');
+  return {
+    bo,
+    nguoi,
+    buoc,
+    gioiHan,
+    moDauDayDu,
+    tatKiemBangChung,
+    ...(choNhomDung ? { choNhomDung: true } : {}),
+    ...(giuMaCu ? { giuMaCu: true } : {}),
+    dieuPhoi,
+  };
 }
 
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

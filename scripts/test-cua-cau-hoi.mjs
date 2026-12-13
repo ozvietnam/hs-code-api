@@ -94,13 +94,105 @@ kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách r�
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);
 kiem('chạy lại cho cùng kết quả', JSON.stringify(C.hopNhatCauHoi({ ungVien: ['3926', '4016', '8487'], moTa: 'Gioăng cao su' })) === JSON.stringify(C.hopNhatCauHoi({ ungVien: ['3926', '4016', '8487'], moTa: 'Gioăng cao su' })));
 
+// ── Năm đầu đọc mở rộng (thẻ #3010) ──
+
+// 1) LOP_DI_BANG: giải nút :td*, gom trùng nhan, cấp 4/6/8 số
+{
+  const { giaiNut, khoaBanGhi, docCauKhachChuong } = require('../lib/tri-thuc/dau-doc-cau-hoi/lop-di-bang.js');
+  const td = giaiNut('bieu:1511903:td1');
+  kiem('LOP_DI_BANG: giải nút :td* qua bieu.jsonl ra đúng tập mã thuần số con cháu', JSON.stringify(td) === JSON.stringify(['15119031', '15119032']));
+  kiem('LOP_DI_BANG: nút :td* không tồn tại trả mảng rỗng', giaiNut('bieu:999999:td99').length === 0);
+
+  const r4 = C.hopNhatCauHoi({ ungVien: ['3901', '3902', '3903'], moTa: 'Hạt nhựa', nguon: ['LOP_DI_BANG'] });
+  kiem('LOP_DI_BANG bậc 4 số: câu chuong:39 tách 3901, 3902, 3903 đúng nhánh', r4.cauCoTheHoi.length === 1 && r4.cauCoTheHoi[0].nguon === 'LOP_DI_BANG' && r4.cauCoTheHoi[0].luaChon.length === 3);
+
+  // Kiểm tra gom lựa chọn trùng nhan: chọn một bản ghi thật có 2 luaChon trùng nhan
+  let capTrung = null;
+  for (const ch of ['39', '84', '85']) {
+    for (const r of docCauKhachChuong(ch)) {
+      const seen = new Map();
+      for (const lc of r.luaChon || []) {
+        const nhan = String(lc.nhan || '').trim();
+        const ma = giaiNut(lc.nut);
+        if (!ma.length) continue;
+        if (seen.has(nhan)) {
+          const khac = (r.luaChon || []).find((x) => String(x.nhan || '').trim() !== nhan && giaiNut(x.nut).length > 0);
+          if (khac) { capTrung = { r, a: seen.get(nhan)[0], b: ma[0], c: giaiNut(khac.nut)[0], nhan }; break; }
+        } else seen.set(nhan, ma);
+      }
+      if (capTrung) break;
+    }
+    if (capTrung) break;
+  }
+  if (capTrung) {
+    const rt = C.dauDocLopDiBang({ ungVien: [capTrung.a, capTrung.b, capTrung.c] });
+    const q = rt.cau.find((x) => x.khoa === khoaBanGhi(capTrung.r));
+    const optTrung = q && q.luaChon.find((o) => o.labelVi === capTrung.nhan);
+    kiem('LOP_DI_BANG: gom hai luaChon trùng nhan vào cùng một lựa chọn chứa cả hai mã', Boolean(optTrung) && optTrung.giu.includes(capTrung.a) && optTrung.giu.includes(capTrung.b));
+  }
+}
+
+// 2) RANH_GIOI_PN6: bậc 8 số CLAUDE_DUYET đi qua, MAY_KIEM bị lọc NGUON_CHUA_DUYET, ngưỡng hỗn hợp bị lọc NGUONG_KHAC_QUY_UOC
+{
+  const rOk = C.hopNhatCauHoi({ ungVien: ['85444294', '85444295', '85444296'], moTa: 'Cáp điện có đầu nối', nguon: ['RANH_GIOI_PN6'] });
+  const qDk = rOk.cauCoTheHoi.find((q) => q.khoa === 'ranhGioiPn6:854442:duongKinhLoi');
+  kiem('RANH_GIOI_PN6: hồ sơ CLAUDE_DUYET 854442 sinh câu đường kính lõi 3 khoảng tách dòng 8 số', Boolean(qDk) && qDk.doTin === 'CLAUDE_DUYET' && qDk.luaChon.length === 3 && qDk.luaChon.find((o) => o.value === 'TREN_19,5').giu.join() === '85444296');
+
+  const rMayKiem = C.hopNhatCauHoi({ ungVien: ['85433020', '85433091', '85433099'], moTa: 'Máy mạ điện', nguon: ['RANH_GIOI_PN6'] });
+  kiem('RANH_GIOI_PN6: tệp MAY_KIEM (854330) giữ nguyên nhãn để cửa lọc NGUON_CHUA_DUYET', rMayKiem.cauCoTheHoi.length === 0 && (rMayKiem.thongKe.biLocTheoLyDo.NGUON_CHUA_DUYET || 0) >= 1);
+
+  const rMixed = C.hopNhatCauHoi({ ungVien: ['48239010', '48239020', '48239099'], moTa: 'Giấy cắt theo kích thước', nguon: ['RANH_GIOI_PN6'] });
+  kiem('RANH_GIOI_PN6: mốc ngưỡng lẫn <= và >= (482390) bị lọc NGUONG_KHAC_QUY_UOC', (rMixed.thongKe.biLocTheoLyDo.NGUONG_KHAC_QUY_UOC || 0) >= 1);
+}
+
+// 3) SO_TAY_BAC_SAU: bậc 6 số (tieuChi6 tu-vung + FACT_LABELS cũ) và bậc 8 số thuần sổ tay (không trộn ranh-gioi)
+{
+  const r6Tv = C.hopNhatCauHoi({ ungVien: ['850110', '850120', '850131'], moTa: 'Động cơ điện', nguon: ['SO_TAY_BAC_SAU'] });
+  const qCs = r6Tv.cauCoTheHoi.find((q) => q.khoa === 'soTayTieuChi6:8501:congSuat');
+  kiem('SO_TAY_BAC_SAU tieuChi6 (tu-vung): tách 850110/850120/850131 theo công suất', Boolean(qCs) && qCs.luaChon.find((o) => o.value === 'TREN_750').giu.join() === '850120');
+
+  const r6Cu = C.hopNhatCauHoi({ ungVien: ['010391', '010392'], moTa: 'Lợn sống', nguon: ['SO_TAY_BAC_SAU'] });
+  kiem('SO_TAY_BAC_SAU tieuChi6 (FACT_LABELS cũ): 010391/010392 sinh câu Khối lượng (kg)?', r6Cu.cauCoTheHoi.length === 1 && r6Cu.cauCoTheHoi[0].noiDung === 'Khối lượng (kg)?' && r6Cu.cauCoTheHoi[0].luaChon.find((o) => o.value === 'DUOI_50').giu.join() === '010391');
+
+  const r8 = C.hopNhatCauHoi({ ungVien: ['01013010', '01013090'], moTa: 'Lừa sống', nguon: ['SO_TAY_BAC_SAU'] });
+  kiem('SO_TAY_BAC_SAU dong8: tách 01013010/01013090 bằng dữ liệu thuần của sổ tay', r8.cauCoTheHoi.length === 1 && r8.cauCoTheHoi[0].khoa === 'soTayDong8:010130:dungLamGiong' && r8.cauCoTheHoi[0].luaChon.find((o) => o.value === 'CO').giu.join() === '01013010');
+
+  const r4No = C.dauDocSoTayBacSau({ ungVien: ['8501', '8502'], moTa: 'Động cơ' });
+  kiem('SO_TAY_BAC_SAU: ứng viên 4 số không sinh rác câu 6/8 số', r4No.cau.length === 0 && r4No.biLoc.length === 0);
+}
+
+// 4) BANG_QUYET_DINH: conflict-tables (requireAny/requireAlsoAny) và decision-tables (verified: true vs false)
+{
+  const rCf = C.hopNhatCauHoi({ ungVien: ['8504', '8506', '8507'], moTa: 'Pin sạc dự phòng', nguon: ['BANG_QUYET_DINH'] });
+  kiem('BANG_QUYET_DINH conflict-table verified:true: sinh câu NGUOI_DUYET tách 8504/8506/8507', rCf.cauCoTheHoi.length === 2 && rCf.cauCoTheHoi.every((q) => q.doTin === 'NGUOI_DUYET'));
+
+  const rReqMiss = C.hopNhatCauHoi({ ungVien: ['8414', '8419'], moTa: 'Quạt thông gió dân dụng', nguon: ['BANG_QUYET_DINH'] });
+  const rReqHit = C.hopNhatCauHoi({ ungVien: ['8414', '8419'], moTa: 'Cánh quạt tháp giải nhiệt', nguon: ['BANG_QUYET_DINH'] });
+  kiem('BANG_QUYET_DINH requireAny/requireAlsoAny: không khớp mô tả thì không bật; khớp đủ mới bật', rReqMiss.cauCoTheHoi.length === 0 && rReqHit.cauCoTheHoi.length === 1 && rReqHit.cauCoTheHoi[0].khoa === 'bangQuyetDinh:CF-cooling-tower-fan-blade:coolingTowerFanImport');
+
+  const rDtVer = C.hopNhatCauHoi({ ungVien: ['85361011', '85361012', '85362011'], moTa: 'Thiết bị đóng ngắt', nguon: ['BANG_QUYET_DINH'] });
+  kiem('BANG_QUYET_DINH decision-table verified:true (8536): sinh câu NGUOI_DUYET cả enum lẫn khoảng số', rDtVer.cauCoTheHoi.length >= 2 && rDtVer.cauCoTheHoi.every((q) => q.doTin === 'NGUOI_DUYET') && rDtVer.cauCoTheHoi.some((q) => q.khoa === 'bangQuyetDinh:8536:currentA'));
+
+  const rDtUnver = C.hopNhatCauHoi({ ungVien: ['72082500', '72082600'], moTa: 'Thép cán nóng', nguon: ['BANG_QUYET_DINH'] });
+  kiem('BANG_QUYET_DINH decision-table verified:false (7208): giữ AI_NHAP nên bị lọc NGUON_CHUA_DUYET', rDtUnver.cauCoTheHoi.length === 0 && (rDtUnver.thongKe.biLocTheoLyDo.NGUON_CHUA_DUYET || 0) >= 1);
+}
+
+// 5) BAN_DO_4SO: giữ AI_NHAP để bị lọc NGUON_CHUA_DUYET, đúng nhánh NEU/CON_NEU
+{
+  const rawBd = C.dauDocBanDo4So({ ungVien: ['2507', '2508'], moTa: 'Đất sét' });
+  kiem('BAN_DO_4SO: đọc cạnh 2508->2507 đủ nhánh NEU/CON_NEU và giữ doTin AI_NHAP', rawBd.cau.length === 1 && rawBd.cau[0].doTin === 'AI_NHAP' && rawBd.cau[0].luaChon.length === 2);
+  const gBd = C.hopNhatCauHoi({ ungVien: ['2507', '2508'], moTa: 'Đất sét', nguon: ['BAN_DO_4SO'] });
+  kiem('BAN_DO_4SO qua cửa: AI_NHAP không lọt vào danh sách hỏi và được đếm NGUON_CHUA_DUYET', gBd.cauCoTheHoi.length === 0 && gBd.thongKe.biLocTheoLyDo.NGUON_CHUA_DUYET === 1);
+}
+
 // ── Chịu tải (Luật 9, quy tắc 6b) ──
-for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"Phần I " lặp', 'Phần I '.repeat(40000)], ['"(phải → " lặp', '(phải → '.repeat(40000)], ['khoảng trắng', ' '.repeat(200000) + '?']]) {
+for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"Phần I " lặp', 'Phần I '.repeat(40000)], ['"(phải → " lặp', '(phải → '.repeat(40000)], ['khoảng trắng', ' '.repeat(200000) + '?'], ['"tháp giải nhiệt " lặp', 'tháp giải nhiệt '.repeat(40000)]]) {
   const t0 = Date.now();
   C.phanLoaiCau(chuDai);
   C.gopCau([cau({ noiDung: chuDai })], { ungVien: UV });
-  C.hopNhatCauHoi({ ungVien: ['3926', '4016'], moTa: chuDai });
-  kiem(`chịu tải ${ten}: dưới 2 giây`, Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
+  C.hopNhatCauHoi({ ungVien: ['3926', '4016', '8414', '8419', '3901', '3902'], moTa: chuDai });
+  C.hopNhatCauHoi({ ungVien: ['85361011', '85361012', '85362011'], moTa: chuDai });
+  kiem(`chịu tải ${ten} (đủ 7 đầu đọc): dưới 2 giây`, Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 }
 
 xong();
