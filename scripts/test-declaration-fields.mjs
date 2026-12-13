@@ -139,5 +139,139 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   );
 }
 
+// 5. #141: đủ 12 nhóm 4 số bổ sung từ nhu cầu hàng thật (ngoài PRIORITY_CHAPTERS).
+{
+  const { TEMPLATES, resolveTemplateId } = require('../lib/declaration-field-templates.js');
+  const { lexiconFor } = require('../lib/heading-lexicon.js');
+  const { sheetFieldDefs } = require('../lib/declaration-sheet.js');
+  const { signalsFromSheet } = require('../lib/demand-signals.js');
+  const headingFields = require('../data/heading-declaration-fields.json');
+  const chapterCatalog = require('../data/chapter-declaration-fields.json');
+  const synZh = require('../data/attribute-synonyms-zh.json');
+
+  const NHOM_141 = [
+    ['3606', '36061000'],
+    ['4205', '42050010'],
+    ['5608', '56081100'],
+    ['6506', '65061010'],
+    ['6905', '69051000'],
+    ['7610', '76101010'],
+    ['8301', '83011000'],
+    ['8708', '87081010'],
+    ['9102', '91021100'],
+    ['9209', '92093000'],
+    ['9503', '95030010'],
+    ['9602', '96020010'],
+  ];
+  const ELECTRIC_KEYS = ['voltage', 'power', 'powerSource'];
+  const catalogFields = chapterCatalog.fields || {};
+  const zhKeys = synZh.keys || {};
+
+  check(
+    '#141 heading-declaration-fields.json: chapterFallback=0 và mappedTemplates=headings (>= 351)',
+    headingFields.stats?.chapterFallback === 0 &&
+      headingFields.stats?.mappedTemplates === headingFields.stats?.headings &&
+      headingFields.stats?.headings >= 351,
+    JSON.stringify(headingFields.stats)
+  );
+
+  for (const [h, sample8] of NHOM_141) {
+    const tplId = resolveTemplateId(h);
+    const tpl = tplId ? TEMPLATES[tplId] : null;
+    check(
+      `#141 nhóm ${h}: resolveTemplateId trả template hợp lệ trong TEMPLATES`,
+      Boolean(tplId && tpl && Array.isArray(tpl.required) && tpl.noteVi),
+      JSON.stringify({ h, tplId })
+    );
+
+    const spec = getDeclarationFieldSpec(sample8);
+    const reqKeys = (spec?.required || []).map((f) => f.key);
+    const recKeys = (spec?.recommended || []).map((f) => f.key);
+    const overlap = reqKeys.filter((k) => recKeys.includes(k));
+    check(
+      `#141 nhóm ${h} (${sample8}): source='heading', heading='${h}', required >= 2, required ∩ recommended = rỗng`,
+      spec?.source === 'heading' &&
+        spec?.heading === h &&
+        reqKeys.length >= 2 &&
+        overlap.length === 0 &&
+        new Set(reqKeys).size === reqKeys.length &&
+        new Set(recKeys).size === recKeys.length,
+      JSON.stringify({ source: spec?.source, heading: spec?.heading, reqKeys, recKeys, overlap })
+    );
+
+    const allKeys = [...reqKeys, ...recKeys];
+    const missingCatalog = allKeys.filter((k) => !catalogFields[k]);
+    const missingZh = allKeys.filter((k) => !zhKeys[k]);
+    check(
+      `#141 nhóm ${h}: mọi khóa required và recommended có đủ trong chapter-declaration-fields và attribute-synonyms-zh`,
+      missingCatalog.length === 0 && missingZh.length === 0,
+      JSON.stringify({ missingCatalog, missingZh })
+    );
+
+    const reqElectric = reqKeys.filter((k) => ELECTRIC_KEYS.includes(k));
+    check(
+      `#141 nhóm ${h}: required không đòi voltage/power/powerSource`,
+      reqElectric.length === 0,
+      JSON.stringify(reqElectric)
+    );
+
+    const lex = lexiconFor(sample8);
+    check(
+      `#141 nhóm ${h} (${sample8}): lexiconFor trả source='heading'`,
+      lex?.source === 'heading',
+      JSON.stringify({ source: lex?.source })
+    );
+
+    const { heading: sheetHeading } = sheetFieldDefs(sample8);
+    const sigs = signalsFromSheet({
+      sheet: { hsCode: sample8, heading: sheetHeading, fields: [], missing: [], trademark: {} },
+      mapped: { hsListings: [], policyLines: [] },
+      specsZh: [],
+    });
+    check(
+      `#141 nhóm ${h} (${sample8}): sheetFieldDefs có heading và signalsFromSheet không phát NO_HEADING_TEMPLATE`,
+      sheetHeading?.code === h && !sigs.some((s) => s.t === 'NO_HEADING_TEMPLATE'),
+      JSON.stringify({ sheetHeading, noTpl: sigs.filter((s) => s.t === 'NO_HEADING_TEMPLATE') })
+    );
+  }
+
+  // Ca cơ khí cụ thể (#725 / OZV-1718): không bị đòi voltage/power/powerSource ở required.
+  const CA_CO_KHI = [
+    ['83011000', 'Khóa móc cơ bằng đồng thau'],
+    ['91022100', 'Đồng hồ đeo tay cơ tự động vỏ thép không gỉ'],
+    ['95030099', 'Đồ chơi xếp hình bằng nhựa ABS cho trẻ em'],
+    ['87081010', 'Cản trước xe máy kéo bằng thép'],
+  ];
+  for (const [hs, moTa] of CA_CO_KHI) {
+    const spec = getDeclarationFieldSpec(hs);
+    const reqKeys = (spec?.required || []).map((f) => f.key);
+    const recKeys = (spec?.recommended || []).map((f) => f.key);
+    const overlap = reqKeys.filter((k) => recKeys.includes(k));
+    const missingKeys = missingStructured(hs, { description: moTa }).map((f) => f.key);
+    check(
+      `#141 ca cơ khí ${hs}: required và missingStructured không đòi voltage/power/powerSource, không trùng required/recommended`,
+      !ELECTRIC_KEYS.some((k) => reqKeys.includes(k)) &&
+        !ELECTRIC_KEYS.some((k) => missingKeys.includes(k)) &&
+        overlap.length === 0,
+      JSON.stringify({ reqKeys, recKeys, missingKeys })
+    );
+  }
+
+  // Ca ngược: nhóm ngoài PRIORITY_CHAPTERS và ngoài HEADING_MAP vẫn không có template nhóm.
+  const { heading: noHead } = sheetFieldDefs('18010010');
+  const sigNoHead = signalsFromSheet({
+    sheet: { hsCode: '18010010', heading: noHead, fields: [], missing: [], trademark: {} },
+    mapped: { hsListings: [], policyLines: [] },
+    specsZh: [],
+  });
+  check(
+    '#141 ca ngược 1801 (ngoài PRIORITY_CHAPTERS và HEADING_MAP): không có template và vẫn phát NO_HEADING_TEMPLATE',
+    resolveTemplateId('1801') === null &&
+      noHead === null &&
+      sigNoHead.some((s) => s.t === 'NO_HEADING_TEMPLATE' && s.k === '1801'),
+    JSON.stringify({ tpl: resolveTemplateId('1801'), noHead })
+  );
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
