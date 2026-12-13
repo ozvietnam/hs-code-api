@@ -39,6 +39,15 @@ kiem('ứng viên 8 số vẫn khớp câu 4 số theo tiền tố', C.cauTachDu
 }
 kiem('câu tham chiếu bị lọc', lyDo(C.gopCau([cau({ noiDung: 'Hàng thuộc nhóm 04.03?' })], { ungVien: UV })).join() === 'CAU_THAM_CHIEU');
 kiem('câu hai vế với lựa chọn Có / Không bị lọc', lyDo(C.gopCau([cau({ noiDung: 'Hàng là dụng cụ cầm tay, hay là máy đặt trên sàn?' })], { ungVien: UV })).join() === 'CAU_HAI_VE' && lyDo(C.gopCau([cau({ noiDung: 'Hàng dệt kim hay là dệt thoi?' })], { ungVien: UV })).join() === 'CAU_HAI_VE');
+kiem('câu hai vế không có dấu phẩy ("Là A hay B?") với lựa chọn Có / Không cũng bị lọc [chatbot thật 14/12/2026: bóng đèn LED]',
+  C.laCauHaiVe(cau({ noiDung: 'Là bóng đèn (dây tóc, phóng điện, hồ quang, pha hàn kín) hay nguồn sáng đi-ốt phát quang (LED)?' })) && C.laCauHaiVe(cau({ noiDung: 'Hàng có chứa lá thuốc lá hay chỉ làm từ chất thay thế lá thuốc lá?' })));
+kiem('CA NGƯỢC: câu có-không thật có chữ "hay" (kết bằng "không?", "chưa?" hoặc mở bằng "có phải") không bị lọc nhầm',
+  !C.laCauHaiVe(cau({ noiDung: 'Hàng là vỏ gươm hay bao súng không?' })) && !C.laCauHaiVe(cau({ noiDung: 'Hàng đã tẩm thuốc hay đóng gói để bán lẻ chưa?' })) && !C.laCauHaiVe(cau({ noiDung: 'Hàng hoá có phải là khẩu trang phẫu thuật hay mặt nạ dệt thuộc nhóm 63.07?' })) && !C.laCauHaiVe(cau({ noiDung: 'Là đèn được nối với một bộ gá cố định?' })));
+{
+  const t0 = Date.now();
+  C.laCauHaiVe(cau({ noiDung: `${'hay '.repeat(40000)}?` }));
+  kiem('khuôn câu hai vế trên chữ 40.000 từ lặp: dưới 2 giây', Date.now() - t0 < 2000);
+}
 kiem('CA NGƯỢC: "một hay nhiều" và câu hai vế có lựa chọn riêng cho từng vế không bị lọc nhầm', C.gopCau([cau({ noiDung: 'Có thay một hay nhiều thành phần tự nhiên không?' })], { ungVien: UV }).cauCoTheHoi.length === 1 && !C.laCauHaiVe({ noiDung: 'Hàng được cán nóng, hay là cán nguội?', luaChon: [{ value: 'CAN_NONG' }, { value: 'CAN_NGUOI' }] }) && !C.laCauHaiVe(null));
 kiem('câu nguồn chưa duyệt bị lọc', lyDo(C.gopCau([cau({ doTin: 'AI_NHAP' })], { ungVien: UV })).join() === 'NGUON_CHUA_DUYET');
 kiem('câu nhãn độ tin lạ bị lọc như chưa duyệt', lyDo(C.gopCau([cau({ doTin: 'TU_DAT' })], { ungVien: UV })).join() === 'NGUON_CHUA_DUYET');

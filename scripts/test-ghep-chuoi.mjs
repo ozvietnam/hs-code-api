@@ -125,6 +125,49 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   kiem('bác cả cửa sổ mà thứ tự đọc đã hết: chặng HET_UNG_VIEN, chuyển chuyên gia, không còn nhóm sống', het.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && het.soCa.ungVien.conSong.length === 0 && het.loiRa.loai === 'CHUYEN_GIA' && het.loiRa.lyDo === 'KHONG_UNG_VIEN');
 }
 
+// ── G8: không hỏi lại cùng một câu ──
+// Ca thật trên chatbot 14/12/2026: "máy khoan cầm tay" bị hỏi ba lần cùng một ý, mỗi lần bằng chữ của một chú giải khác nhau.
+{
+  const KHOAN = ['8467', '8465', '8459', '8464', '8205'];
+  const A = 'phanBietNhom:8465|8467:882d274e'; // "Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện"
+  const CUNG_CHU = ['phanBietNhom:8459|8467:5ea6ff94', 'phanBietNhom:8464|8467:41e4a917']; // cùng mô tả, chép trong chú giải 84.59 và 84.64
+  const KHAC_CHU = 'phanBietNhom:8205|8467:fbfb7104'; // mô tả khác chữ của chính nhóm 84.67, trong chú giải 82.05
+  kiem('độ giống chữ: trùng nguyên văn là 1, khác dấu thanh ("thuỷ" và "thủy") vẫn là một từ, câu khác nghĩa thì thấp',
+    G.doGiongChu('Dụng cụ cầm tay thủy lực', 'dụng cụ cầm tay THUỶ lực') === 1 && G.doGiongChu('Tinh dầu mù tạt', 'Tinh dầu') < G.NGUONG_CUNG_CAU && G.doGiongChu('', 'a') === 0 && G.doGiongChu(null, null) === 0);
+  {
+    const t0 = Date.now();
+    G.doGiongChu('dụng cụ '.repeat(40000), 'cầm tay '.repeat(40000));
+    kiem('độ giống chữ trên hai câu 40.000 từ lặp: dưới 2 giây', Date.now() - t0 < 2000);
+  }
+  const r0 = await luot(mo('Máy khoan cầm tay'), KHOAN);
+  const hoi0 = r0.loiRa.cauHoi.map((c) => c.khoa);
+  kiem('lượt đầu: trong danh sách hỏi không có hai câu cùng chữ; câu bị bỏ được ghi kèm lý do',
+    hoi0.includes(A) && !CUNG_CHU.some((k) => hoi0.includes(k)) && CUNG_CHU.every((k) => r0.soCa.ghepChuoi.cauBoQua.some((x) => x.khoa === k && x.lyDo === 'CUNG_CAU_TRONG_DANH_SACH' && x.tuKhoa === A)));
+  const rCo = await luot(traLoi(r0.soCa, A, 'CO', 'Có'), KHOAN);
+  kiem('khách trả lời "Có" một lần: ba nhóm có cùng mô tả trong chú giải đều bị loại, 84.67 còn lại', rCo.soCa.ungVien.conSong.join() === '8467,8205' && ['8465', '8459', '8464'].every((m) => rCo.soCa.ungVien.biLoai.some((b) => String(b.ma) === m)));
+  kiem('phép loại suy từ câu cùng chữ ghi khoá của câu khách ĐÃ trả lời, ghi rõ áp cho câu nào, và có căn cứ của chính câu đó',
+    CUNG_CHU.every((k) => rCo.soCa.ungVien.biLoai.some((b) => b.cungCau === k && b.duKien.join() === A && b.canCuCau.length && b.bac === 4)));
+  kiem('đã nhận "Có" cho một mô tả của 84.67: câu nhận diện khác chữ về 84.67 không hỏi nữa, hai nhóm của câu đó cùng ở lại',
+    rCo.loiRa.loai !== 'DUNG_HOI' && rCo.soCa.ghepChuoi.cauBoQua.some((x) => x.khoa === KHAC_CHU && x.lyDo === 'DA_NHAN_DIEN_NHOM' && x.nhom === '8467'));
+  const rKr = await luot(traLoi(r0.soCa, A, 'KHONG_RO', 'Không rõ'), KHOAN);
+  const hoiKr = rKr.loiRa.cauHoi.map((c) => c.khoa);
+  kiem('khách không rõ: không nhóm nào bị loại, câu cùng chữ không bị hỏi lại, câu khác chữ vẫn được hỏi',
+    rKr.soCa.ungVien.biLoai.length === 0 && !CUNG_CHU.some((k) => hoiKr.includes(k)) && hoiKr.includes(KHAC_CHU) && CUNG_CHU.every((k) => rKr.soCa.ghepChuoi.cauBoQua.some((x) => x.khoa === k && x.lyDo === 'CUNG_CAU_DA_HOI')));
+  const rKhong = await luot(traLoi(r0.soCa, A, 'KHONG', 'Không'), KHOAN);
+  kiem('khách trả lời "Không": 84.67 bị loại bằng chính câu đó; các câu cùng chữ không còn được hỏi', rKhong.soCa.ungVien.biLoai.some((b) => String(b.ma) === '8467' && b.duKien.join() === A) && !CUNG_CHU.some((k) => (rKhong.loiRa.cauHoi || []).map((c) => c.khoa).includes(k)));
+  kiem('CA NGƯỢC: dữ kiện có bằng chứng không đứng được thì không suy ra gì cho câu cùng chữ',
+    (await luot(nhanTraLoi(r0.soCa, { loiKhach: 'ừ', duKien: [{ khoa: A, giaTri: 'CO', bangChung: { loai: 'LOI_KHACH', trich: 'chữ khách không hề nói' } }] }), KHOAN)).soCa.ungVien.biLoai.length === 0);
+  // suyTuCauDaHoi: hai câu cùng chữ đã hỏi mà trả lời trái nhau thì không áp gì, và câu thứ ba cũng không hỏi.
+  const c3 = (khoa) => ({ khoa, noiDung: 'Hàng có phải là "dụng cụ cầm tay gắn động cơ điện" không?', luaChon: [{ value: 'CO', giu: ['8467'] }, { value: 'KHONG', giu: ['8459'] }] });
+  const s = G.suyTuCauDaHoi([c3('a'), c3('b'), c3('c')], new Map([['a', 'CO'], ['b', 'KHONG']]), new Set(['a', 'b']));
+  kiem('hai câu cùng chữ đã hỏi có câu trả lời trái nhau: câu thứ ba nhận "không rõ" (không áp, không hỏi)', s.get('c').giaTri === 'KHONG_RO' && !s.has('a') && !s.has('b'));
+  kiem('câu không phải Có / Không không tham gia suy', G.suyTuCauDaHoi([{ khoa: 'x', noiDung: 'Chiều rộng?', luaChon: [{ value: 'DUOI_600' }, { value: 'TU_600' }] }, { khoa: 'y', noiDung: 'Chiều rộng?', luaChon: [{ value: 'DUOI_600' }, { value: 'TU_600' }] }], new Map([['x', 'DUOI_600']]), new Set(['x'])).size === 0);
+  kiem('nhomNhanDien: chỉ nhận câu Có / Không dạng "Hàng có phải là "…" không?" có nhánh Có giữ đúng một nhóm', G.nhomNhanDien(c3('a')) === '8467' && G.nhomNhanDien({ ...c3('a'), noiDung: 'Máy có đặt trên sàn không?' }) === null && G.nhomNhanDien(null) === null);
+  // Kênh gọi từ chối câu: câu không vào danh sách hỏi và được ghi lý do.
+  const rLoc = await luot(mo('Máy khoan cầm tay'), KHOAN, { locCauHoi: (c) => (c.khoa === A ? 'QUA_DAI_CHO_KENH' : null) });
+  kiem('kênh gọi từ chối một câu: câu đó không được hỏi, có ghi lý do', !rLoc.loiRa.cauHoi.some((c) => c.khoa === A) && rLoc.soCa.ghepChuoi.cauBoQua.some((x) => x.khoa === A && x.lyDo === 'QUA_DAI_CHO_KENH'));
+}
+
 // ── Hết câu để hỏi ──
 {
   const r = await luot(mo('Động cơ và sách'), ['8501', '4901']);
