@@ -111,5 +111,169 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   check('động cơ cũ không vỡ: bảng 8708 ghi đè → CHON 8708.99.62 + CUNG_NHOM 8708.29.99 + 7326 theo vật liệu', r2.status === 'RESOLVED_BY_TABLE' && r2.results[0]?.hs === '87089962' && opts2[0]?.kind === 'CHON' && opts2[0].hs === '87089962' && opts2.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87082999') && opts2.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'), JSON.stringify([r2.status, r2.results.map((x) => x.hs), kinds(opts2), r2.error]));
 }
 
+// 12. #2957 mục 2: chặn mã thay thế mà lý do AI gán mâu thuẫn cứng với nhánh vật liệu/dạng hàng trong cây biểu thuế
+{
+  const opts7307 = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác có đường kính trong dưới 15 cm' },
+    results: [{ hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác có đường kính trong dưới 15 cm' }],
+    dossier: {
+      product: { nameVi: 'chạc chữ T bằng gang sắt dẻo có ren', material: 'gang sắt dẻo', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [
+        { hs: '73072110', whyNot: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren' },
+        { hs: '73071900', whyNot: 'Ứng viên cùng nhóm nếu hàng là phụ kiện đúc bằng gang dẻo' },
+      ],
+    },
+  });
+  check(
+    '#2957 mục 2: 73079910 loại sạch 73072110 (mặt bích thép không gỉ gán nhầm gang dẻo có ren), giữ 73071900',
+    !opts7307.some((x) => x.hs === '73072110') && opts7307.some((x) => x.hs === '73071900' && x.kind === 'CUNG_NHOM'),
+    kinds(opts7307),
+  );
+
+  // Ca ngược an toàn: câu có vế đối lập "còn" mô tả đúng nhánh không bị loại nhầm khỏi phương án
+  const optsAnToan = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [{ hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' }],
+    dossier: {
+      product: { nameVi: 'chạc chữ T bằng gang sắt dẻo có ren', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [
+        { hs: '73072110', whyNot: 'loại vì dòng này là mặt bích bằng thép không gỉ còn hàng là chạc gang dẻo' },
+      ],
+    },
+  });
+  check(
+    '#2957 mục 2 ca ngược: câu loại đúng nhánh có vế "còn" không bị chặn nhầm',
+    optsAnToan.some((x) => x.hs === '73072110'),
+    kinds(optsAnToan),
+  );
+
+  // Nguồn kiem-truoc-chot:* (máy đề nghị xem) không bị bộ lọc saiNhanhCay loại bỏ
+  const optsMayDeXuat = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Nếu hàng là gang sắt dẻo có ren (mô phỏng nguồn máy đề nghị)', source: 'kiem-truoc-chot:tien-le' },
+    ],
+    dossier: { product: { nameVi: 'chạc nối ống', form: 'hoàn chỉnh' }, decision: 'DE_XUAT', alternatives: [] },
+  });
+  check(
+    '#2957 mục 2: ứng viên nguồn kiem-truoc-chot:* không bị lọc nhầm',
+    optsMayDeXuat.some((x) => x.hs === '73072110'),
+    kinds(optsMayDeXuat),
+  );
+
+  // Biên seen/biLoaiSaiNhanh:
+  // (a) AI sai nhánh rồi dossier.alternatives lặp rỗng whyNot → vẫn bị loại
+  const optsLapRong = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren', source: 'engine-loop:alt' },
+    ],
+    dossier: {
+      product: { nameVi: 'chạc chữ T bằng gang sắt dẻo có ren', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [{ hs: '73072110', whyNot: '' }],
+    },
+  });
+  check(
+    '#2957 mục 2 biên (a): AI sai nhánh rồi dossier.alternatives lặp rỗng whyNot → vẫn bị loại',
+    !optsLapRong.some((x) => x.hs === '73072110'),
+    kinds(optsLapRong),
+  );
+
+  // (b) AI sai nhánh đứng trước rồi kiem-truoc-chot:* đứng sau → giữ bản kiem-truoc-chot
+  const optsMaySauAiSai = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren', source: 'engine-loop:alt' },
+      { hs: '73072110', reason: 'Dòng 7307.21.10 có tiền lệ cùng loại hàng', source: 'kiem-truoc-chot:tien-le' },
+    ],
+    dossier: { product: { nameVi: 'mặt bích nối ống', form: 'hoàn chỉnh' }, decision: 'DE_XUAT', alternatives: [] },
+  });
+  const oMaySau = optsMaySauAiSai.find((x) => x.hs === '73072110');
+  check(
+    '#2957 mục 2 biên (b): AI sai nhánh đứng trước rồi kiem-truoc-chot:* đứng sau → giữ bản máy đề nghị',
+    Boolean(oMaySau) && /Máy đề nghị xem/.test(oMaySau.canCuVi || ''),
+    JSON.stringify(oMaySau),
+  );
+
+  // (c) AI sai nhánh đứng trước rồi phần tử khác có lý do hợp lệ đứng sau → giữ bản hợp lệ
+  const optsHopLeSauAiSai = buildDeclarationOptions({
+    top: { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+    results: [
+      { hs: '73079910', confidence: 82, reason: 'Phụ kiện nối ống khác' },
+      { hs: '73072110', reason: 'Ứng viên cùng nhóm nếu hàng là gang sắt dẻo có ren', source: 'engine-loop:alt' },
+    ],
+    dossier: {
+      product: { nameVi: 'chạc chữ T bằng gang sắt dẻo có ren', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [{ hs: '73072110', whyNot: 'loại vì dòng này là mặt bích bằng thép không gỉ còn hàng là chạc gang dẻo' }],
+    },
+  });
+  const oHopLeSau = optsHopLeSauAiSai.find((x) => x.hs === '73072110');
+  check(
+    '#2957 mục 2 biên (c): AI sai nhánh đứng trước rồi phần tử có lý do hợp lệ đứng sau → giữ bản hợp lệ',
+    Boolean(oHopLeSau) && /thép không gỉ còn hàng/.test(oHopLeSau.canCuVi || ''),
+    JSON.stringify(oHopLeSau),
+  );
+}
+
+// 13. #243 mục 3.3: nối tên/công dụng hàng vào coChinhSach của declarationOptions (gồm theoTenVi khi có dòng theo tên khác first)
+{
+  const optsKinh = buildDeclarationOptions({
+    top: { hs: '90049090', confidence: 82, reason: 'Kính đọc sách loại khác' },
+    results: [{ hs: '90049090', confidence: 82, reason: 'Kính đọc sách loại khác' }],
+    dossier: {
+      product: { nameVi: 'kính lão đọc sách', purpose: 'đọc sách', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [],
+    },
+  });
+  const csKinh = optsKinh[0]?.coChinhSach;
+  check(
+    '#243 mục 3.3: 90049090 + "kính lão đọc sách" → coChinhSach NOTICE dẫn 05/2022/TT-BYT (không còn NONE)',
+    csKinh?.level === 'NOTICE' && /05\/2022\/TT-BYT/.test(csKinh?.lineVi || '') && !csKinh?.theoTenVi,
+    JSON.stringify(csKinh),
+  );
+
+  const optsCauTruc = buildDeclarationOptions({
+    top: { hs: '84289090', confidence: 82, reason: 'Thiết bị nâng hạ nhà xưởng' },
+    results: [{ hs: '84289090', confidence: 82, reason: 'Thiết bị nâng hạ nhà xưởng' }],
+    dossier: {
+      product: { nameVi: 'cầu trục nhà xưởng 5 tấn', purpose: 'nâng hạ hàng trong xưởng', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [],
+    },
+  });
+  const csCauTruc = optsCauTruc[0]?.coChinhSach;
+  check(
+    '#243 mục 3.3: 84289090 + "cầu trục nhà xưởng 5 tấn" → giữ lineVi theo mã và hiện thêm theoTenVi dẫn 16/2026/TT-BNV',
+    csCauTruc?.level === 'NOTICE'
+      && /49\/2026\/TT-BXD/.test(csCauTruc?.lineVi || '')
+      && /16\/2026\/TT-BNV/.test(csCauTruc?.theoTenVi || ''),
+    JSON.stringify(csCauTruc),
+  );
+
+  const optsNangHa = buildDeclarationOptions({
+    top: { hs: '84289090', confidence: 82, reason: 'Thiết bị nâng hạ' },
+    results: [{ hs: '84289090', confidence: 82, reason: 'Thiết bị nâng hạ' }],
+    dossier: {
+      product: { nameVi: 'thiết bị nâng hạ nhà xưởng', form: 'hoàn chỉnh' },
+      decision: 'CHOT',
+      alternatives: [],
+    },
+  });
+  const csNangHa = optsNangHa[0]?.coChinhSach;
+  check(
+    '#243 mục 3.3: 84289090 + "thiết bị nâng hạ nhà xưởng" → theoTenVi dẫn 16/2026/TT-BNV',
+    csNangHa?.level === 'NOTICE' && /16\/2026\/TT-BNV/.test(csNangHa?.theoTenVi || ''),
+    JSON.stringify(csNangHa),
+  );
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);
