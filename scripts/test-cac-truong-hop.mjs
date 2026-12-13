@@ -68,7 +68,7 @@ await test('6. Nhóm trái vật liệu khách nói rõ được tách ra biBac 
   const nhua = await lapCacTruongHop('Bẫy chuột / Nhựa / Bẫy chuột', { timRo: tim, timThucThe: khongThucThe });
   // Nhóm phễu đã thấy mà trái vật liệu (không có khoá `tu`); nhóm còn lại và nhóm theo hồ sơ bị bác mang khoá `tu`.
   assert.deepEqual(nhua.biBac.filter((x) => !x.tu).map((x) => x.ma4).sort(), ['4421', '7326']);
-  assert.ok(nhua.biBac.filter((x) => x.tu).every((x) => ['NHOM_CON_LAI', 'HO_SO'].includes(x.tu) && x.lyDo));
+  assert.ok(nhua.biBac.filter((x) => x.tu).every((x) => ['NHOM_CON_LAI', 'HO_SO', 'VE', 'LUAT_CHUONG'].includes(x.tu) && x.lyDo));
   assert.ok(nhua.biBac.every((x) => /^bieu:\d{4}$/.test(x.cau)));
   assert.deepEqual(nhua.truongHop.map((x) => x.ma4), ['3926']);
   const haiVatLieu = await lapCacTruongHop('Bộ nồi / thép không gỉ, tay cầm nhựa / đồ dùng nhà bếp', { timRo: async () => ['7323', '3924'], timThucThe: khongThucThe });
@@ -158,9 +158,10 @@ await test('13. Lưới giữ: nhóm đã thấy, nhóm còn lại của chươn
     for (const c of chuongT1) for (const m of nhomConLaiCuaChuong(c)) assert.ok(tat.includes(m) || bac.has(m), `${q}: nhóm còn lại ${m} của chương ${c} không được giữ`);
     // chương: phần đầu theo hồ sơ chữ (giảm dần theo diemHoSo), phần sau là chương chỉ phễu thấy (giảm dần theo diem); phủ mọi chương của nhóm đã thấy
     const dauHs = r.chuongGiu.filter((c) => typeof c.diemHoSo === 'number');
-    const sauPheu = r.chuongGiu.filter((c) => typeof c.diemHoSo !== 'number' && c.tu !== 'VE');
+    const sauPheu = r.chuongGiu.filter((c) => typeof c.diemHoSo !== 'number' && c.tu !== 'VE' && c.tu !== 'LOAI_SANG');
     const cuoiVe = r.chuongGiu.filter((c) => c.tu === 'VE');
-    assert.deepEqual(r.chuongGiu, [...dauHs, ...sauPheu, ...cuoiVe], 'chương theo hồ sơ đứng trước, chương chỉ từng vế thấy đứng cuối');
+    const cuoiLuat = r.chuongGiu.filter((c) => c.tu === 'LOAI_SANG');
+    assert.deepEqual(r.chuongGiu, [...dauHs, ...sauPheu, ...cuoiVe, ...cuoiLuat], 'chương theo hồ sơ đứng trước, chương từng vế và chương loại trừ đứng cuối');
     assert.ok(dauHs.every((c, i) => i === 0 || dauHs[i - 1].diemHoSo >= c.diemHoSo) && sauPheu.every((c, i) => i === 0 || sauPheu[i - 1].diem >= c.diem));
     const chuongGiu = new Set(r.chuongGiu.map((c) => c.ma2));
     assert.ok([...t1, ...r.nhomDaThay].every((m) => chuongGiu.has(m.slice(0, 2))));
@@ -245,7 +246,7 @@ await test('18. Lọc chương: chương bị bác không còn trong chuongGiu, 
     for (const c of r.chuongBiBac) {
       assert.ok(!giu.has(c.ma2), `chương ${c.ma2} vừa bị bác vừa được giữ`);
       assert.ok(luoi.every((m) => m.slice(0, 2) !== c.ma2), `chương ${c.ma2} bị bác mà còn nhóm trong lưới`);
-      assert.ok(/^MOI_NHOM_TRAI_/.test(c.lyDo) && c.soNhom === moiNhomCuaChuong(c.ma2).length);
+      assert.ok(/^(?:MOI_NHOM_TRAI_|LOAI_TRU_CHU_GIAI)/.test(c.lyDo) && c.soNhom === moiNhomCuaChuong(c.ma2).length);
     }
     assert.equal(r.thongKe.soChuongBiBac, r.chuongBiBac.length);
   }
@@ -298,6 +299,18 @@ await test('21. Kịch bản đo: bộ kiểm chéo nua-duc chỉ chạy khi g�
   const la = chay('--bo=khong-co');
   assert.equal(la.status, 2);
   assert.match(la.stderr, /nua-duc/);
+});
+
+await test('22. Hạng mục 2: cauHoiTruc xét 5 nhóm đầu thuTuDoc và sinh canhBaoChuong đúng trích dẫn dưới trần 8 KB', async () => {
+  const { soiTruc } = require('../lib/tri-thuc/soi-truc');
+  const { chu } = require('../lib/tri-thuc/ghim-toa-do');
+  const r = await lapCacTruongHop('Thép cuộn không hợp kim cán nóng, chưa dát phủ');
+  const top5Doc = r.thuTuDoc.slice(0, 5).map((ma4) => ({ ma4, ten: chu(`bieu:${ma4}`) })).filter((u) => u.ten != null);
+  const kyVongHoi = soiTruc(top5Doc, 'Thép cuộn không hợp kim cán nóng, chưa dát phủ').cauHoi.slice(0, 4).map((c) => c.truc);
+  assert.deepEqual(r.cauHoiTruc.map((c) => c.truc), kyVongHoi.slice(0, r.cauHoiTruc.length), 'cauHoiTruc phải lấy theo 5 nhóm đầu thuTuDoc');
+  const rCb = await lapCacTruongHop('Tấm plastic đã in hoa văn, ký tự trang trí làm tranh ảnh quảng cáo');
+  assert.ok(Array.isArray(rCb.canhBaoChuong) && rCb.canhBaoChuong.length >= 1, 'phải có cảnh báo/định nghĩa cấp chương');
+  assert.ok(rCb.kichThuoc <= TRAN_KICH_THUOC);
 });
 
 console.log(`test-cac-truong-hop: ${passed} passed, ${failed} failed`);

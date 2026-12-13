@@ -151,5 +151,28 @@ await test('11. Hồ sơ thật: xếp có tính điểm chương trả đủ s�
   assert.equal(ds[0].ma4, '2309');
 });
 
+await test('12. Nạp chú giải Phần (phan.jsonl) theo BANG_PHAN_CHUONG: vào hồ sơ chương, không vào nhóm, loại trừ 77 và 98', () => {
+  const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+  const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'hsc-phan-'));
+  fs.mkdirSync(path.join(thuMuc, 'luat-goc'));
+  const dong = (ds) => ds.map((o) => JSON.stringify(o)).join('\n') + '\n';
+  fs.writeFileSync(path.join(thuMuc, 'luat-goc', 'bieu.jsonl'), dong([
+    { id: 'bieu:8413', nguyenVan: 'máy bơm chất lỏng' },
+    { id: 'bieu:8501', nguyenVan: 'động cơ điện' },
+    { id: 'bieu:7326', nguyenVan: 'sản phẩm sắt thép' },
+  ]));
+  fs.writeFileSync(path.join(thuMuc, 'luat-goc', 'phan.jsonl'), dong([
+    { id: 'phan:XVI:cg:2', nguyenVan: 'chú giải phần mười sáu zzkqphan bo phan may' },
+    { id: 'phan:XXII:cg:1', nguyenVan: 'chương 98 ưu đãi zzkq98' },
+  ]));
+  const nho = H.dungHoSoChu({ thuMucData: thuMuc, nguon: ['LUAT'] });
+  const ch = nho.chamChuong('zzkqphan bo phan may', 5).map((x) => x.ma2);
+  assert.ok(ch.includes('84') && ch.includes('85'), `phải kéo cả Ch.84 và Ch.85 theo Phần XVI: ${ch.join(',')}`);
+  assert.ok(!ch.includes('73'), 'không kéo chương ngoài phần');
+  assert.deepEqual(nho.chamNhom('zzkqphan bo phan may', 5), [], 'chú giải phần chỉ vào hồ sơ chương, không vào nhóm');
+  assert.deepEqual(nho.chamChuong('zzkq98', 5), [], 'không nạp chương 77/98');
+  fs.rmSync(thuMuc, { recursive: true, force: true });
+});
+
 console.log(`test-ho-so-chu: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
