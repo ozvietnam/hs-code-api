@@ -772,7 +772,8 @@ module.exports = async function handler(req, res) {
       }
       const n = T.nodeOf(hs);
       if (!n) return res.status(404).json({ found: false, hs, message: 'Mã không có trong biểu thuế / cây' });
-      const compact = /^(1|true|on)$/i.test(String(req.query.compact || '').trim());
+      const chonThamSo = (a, b) => (a != null && String(a).trim() !== '' ? a : b);
+      const compact = /^(1|true|on)$/i.test(String(chonThamSo(req.query.compact, req.query.gon) ?? '').trim());
       const cha = n.parent ? T.nodeOf(n.parent) : null;
       const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
       if (compact) {
@@ -801,6 +802,38 @@ module.exports = async function handler(req, res) {
       const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
       const con = n.children.slice(0, 200).map((id) => nut(T.nodeOf(id)));
       const src = S.sourcesOf(n.id);
+      const rawPhaiDoc = String(chonThamSo(req.query.phaiDoc, req.query.kemPhaiDoc) ?? '').trim();
+      const anPhaiDoc = /^(0|false|off|none|khong)$/i.test(rawPhaiDoc);
+      const tomTatPhaiDoc = /^(tom_tat|tom-tat|summary)$/i.test(rawPhaiDoc);
+      const coPhaiDoc = n.cap >= 4 || n.id.length >= 4;
+      const phaiDocDayDu = `/api/tree?hs=${n.id}`;
+      let phaiDocKhoi = {};
+      if (coPhaiDoc) {
+        if (anPhaiDoc) {
+          phaiDocKhoi = { phaiDoc: null, phaiDocAn: true, phaiDocDayDu };
+        } else if (tomTatPhaiDoc) {
+          const pd = (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id); } catch { return null; } })();
+          const demMucBuoc = (b) => (Number.isFinite(b?.tong) ? b.tong : (Array.isArray(b?.muc) ? b.muc.reduce((acc, m) => acc + (Array.isArray(m?.gom) ? m.gom.length : 1), 0) : 0));
+          const buocTomTat = pd && Array.isArray(pd.trinhTu) ? pd.trinhTu.map((b) => ({ buoc: b.buoc, soMuc: demMucBuoc(b) })) : [];
+          phaiDocKhoi = pd
+            ? {
+                phaiDoc: {
+                  id: pd.id,
+                  cap: n.cap,
+                  cheDo: 'TOM_TAT_CHI_MUC',
+                  soBuoc: buocTomTat.length,
+                  tongMuc: buocTomTat.reduce((s, b) => s + b.soMuc, 0),
+                  buoc: buocTomTat,
+                  phaiDocDayDu,
+                },
+                phaiDocTomTat: true,
+                phaiDocDayDu,
+              }
+            : { phaiDoc: null, phaiDocTomTat: true, phaiDocDayDu };
+        } else {
+          phaiDocKhoi = { phaiDoc: (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id); } catch { return null; } })() }; // ADR-0005: luật nối tới nút này, phải đọc
+        }
+      }
       return res.status(200).json({
         found: true, hs: n.id,
         nut: nut(n),
@@ -809,7 +842,7 @@ module.exports = async function handler(req, res) {
         anhEm: T.siblingsOf(n.id).slice(0, 100).map(nut),
         con, ...(n.children.length > 200 ? { conConLai: n.children.length - 200 } : {}),
         ...(lk ? { loaiKhac: lk } : {}),
-        ...(n.cap >= 4 || n.id.length >= 4 ? { phaiDoc: (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id); } catch { return null; } })() } : {}), // ADR-0005: luật nối tới nút này, phải đọc
+        ...phaiDocKhoi,
         nguon: src ? src.nguon : {},
         ghiChu: 'Cấu trúc suy từ chữ số của mã (2 chương, 4 nhóm, 5–6 phân nhóm WCO, 7 tiêu đề quốc gia, 8 dòng). Nút suyRa=true là tiêu đề bị lược khi nhập biểu thuế: cấu trúc chắc; tên có thì lấy nguyên văn biểu thuế Tổng cục (tenNguon), không có thì để null — không bịa. Phạm vi \"Loại khác\" đi theo dòng gạch của biểu (kể cả tiêu đề không mã). Nhãn nguồn: NGUYEN_VAN / DA_KIEM / AI_CHUA_KIEM.',
       });
