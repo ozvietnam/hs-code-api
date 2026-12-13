@@ -15,7 +15,7 @@ từ điển và chỉ ra dữ liệu còn thiếu. Tài liệu này ghi cái đ
 ## Một dòng sổ vòng có gì
 
 `ts`, `duong`, `ms`, `cachDoc` (các cách Bước 0 đọc mô tả và số nhóm mỗi cách tìm ra), `ungVien` (tối đa 20 nhóm 4 số, số cách
-đọc tìm ra, có bằng chứng tên trong kho hay không), `biBac`, `laBoPhan`, `tinHieu`.
+đọc tìm ra, có bằng chứng tên trong kho hay không), `biBac`, `laBoPhan`, `trucHoi` (các trục máy đã hỏi lại), `tinHieu`.
 
 Tín hiệu thiếu do máy tự gắn, không cần biết đáp án:
 
@@ -25,7 +25,8 @@ Tín hiệu thiếu do máy tự gắn, không cần biết đáp án:
 | `KHONG_TEN_KHOP_KHO` | Không nhóm nào trong danh sách có bằng chứng tên trong kho thực thể: thiếu cầu nối tên sang luật |
 | `DANH_SACH_BI_CAT` | Tìm thấy nhiều nhóm hơn số trả về: nhóm đúng có thể nằm ngoài danh sách |
 | `CAC_CACH_DOC_LECH` | Từ 3 cách đọc trở lên mà nhóm đứng đầu chỉ một cách đọc tìm ra |
-| `CO_NHOM_BI_BAC` | Có nhóm bị bác vì trái vật liệu khách nói rõ (để soát bác nhầm) |
+| `CO_NHOM_BI_BAC` | Có nhóm bị bác vì trái vật liệu hoặc trái trục khách nói rõ (để soát bác nhầm) |
+| `THIEU_DU_KIEN_TRUC` | Các nhóm đứng đầu khác nhau ở một trục luật mà mô tả chưa nói; máy đã sinh câu hỏi (#2989), tên trục ghi ở `trucHoi` |
 
 ## Quyền riêng tư
 
