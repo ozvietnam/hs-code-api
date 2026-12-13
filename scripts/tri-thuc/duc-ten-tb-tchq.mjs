@@ -24,11 +24,9 @@ const { nuaCuaSo, lyDoBanGhiHong, chuanSoThongBao } = require('../../lib/tri-thu
 const { ducTen, chuan } = require('../../lib/tri-thuc/ten-tu-thong-bao');
 
 const THU_MUC = path.join(GOC, 'data', 'thuc-the', 'nguon');
-// Chương HOÃN, chưa ghi tệp nguồn (đo 13/12/2026 trên commit 594edbc13):
-//   23, 71, 85, 87, 96: dựng lại kho bằng dung-thuc-the.mjs khi CHƯA thêm gì đã ra khác bản trong repo (kho lệch nguồn từ trước);
-//   39: có chỉ mục vector data/thuc-the/39.e5.json, dựng lại với --khong-e5 sẽ xoá chỉ mục đó.
-// Gỡ một chương khỏi danh sách này sau khi kho của chương đó dựng lại ra đúng bản trong repo.
-export const CHUONG_HOAN = Object.freeze(['23', '39', '71', '85', '87', '96']);
+// Danh sách chương hoãn (trước đây từng giữ 23, 39, 71, 85, 87, 96 vì kho lệch nguồn / có 39.e5.json).
+// Từ #2994 toàn bộ 97/97 chương thực thể đã đồng bộ khớp nguồn và 39.e5.json được dựng lại đồng bộ nên danh sách rỗng.
+export const CHUONG_HOAN = Object.freeze([]);
 const tenTep = (ch) => `ten-tb-tchq-${ch}.jsonl`;
 
 /** Dựng nội dung các tệp nguồn từ kho trong repo. Trả { tep: Map(chương -> chuỗi jsonl), thongKe }. */

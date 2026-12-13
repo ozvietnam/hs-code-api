@@ -8,9 +8,10 @@
 //   - chot chỉ nhận khi kết quả MiniMax là CHOT_* và MỌI câu trích trong vết ghim được (ghim-toa-do).
 //
 // Dùng:
-//   node scripts/tri-thuc/dung-thuc-the.mjs [--chuong 39] [--lam-moi-tu ~/tu-dien] [--luc 2026-11-30T00:00:00Z] [--khong-e5]
+//   node scripts/tri-thuc/dung-thuc-the.mjs [--chuong 39] [--lam-moi-tu ~/tu-dien] [--luc 2026-11-30T00:00:00Z] [--khong-e5] [--thu-muc-ra <thư mục>]
 //     --lam-moi-tu: chép phần của chương từ ~/tu-dien/{ten-khac-gpu,ket-qua}.jsonl (dây chuyền .131) vào
 //                   data/thuc-the/nguon/<ch>.*.jsonl rồi mới dựng. Không có cờ này thì dựng từ bản chụp trong repo.
+//     --thu-muc-ra: ghi <ch>.jsonl và <ch>.e5.json ra thư mục chỉ định (luôn đọc nguồn từ data/thuc-the/nguon, không đụng tệp kho).
 // Ra: data/thuc-the/<ch>.jsonl (mỗi dòng một thực thể) + tóm tắt số đếm ra stdout. Cổng kiểm hỏng thì thoát mã 1.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,15 +26,39 @@ const g = require(path.join(REPO, 'lib', 'tri-thuc', 'ghim-toa-do.js'));
 const cm = require(path.join(REPO, 'lib', 'tri-thuc', 'chi-muc.js'));
 
 const thamSo = (ten, mac) => { const i = process.argv.indexOf(ten); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : mac; };
+function docThuMucRa(argv) {
+  for (let i = 2; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--thu-muc-ra') {
+      const giaTri = argv[i + 1];
+      if (!giaTri || giaTri.startsWith('--')) {
+        console.error('LOI_THAM_SO: thieu duong dan cho --thu-muc-ra');
+        process.exit(1);
+      }
+      return giaTri;
+    }
+    if (a.startsWith('--thu-muc-ra=')) {
+      const giaTri = a.slice('--thu-muc-ra='.length);
+      if (!giaTri) {
+        console.error('LOI_THAM_SO: thieu duong dan cho --thu-muc-ra=');
+        process.exit(1);
+      }
+      return giaTri;
+    }
+  }
+  return null;
+}
 const CHUONG = String(thamSo('--chuong', '39')).padStart(2, '0');
 const LAM_MOI = thamSo('--lam-moi-tu', null);
 // --khong-e5: không dựng chỉ mục vector e5 (Ch.84/85: chỉ mục ~10 MB/chương không lưu vào git khi cờ tìm nghĩa đang tắt).
 const KHONG_E5 = process.argv.includes('--khong-e5');
 const LUC_EP = thamSo('--luc', null);
+const THU_MUC_RA = docThuMucRa(process.argv);
 
 const LUAT = path.join(REPO, 'data', 'luat-goc');
-const RA_DIR = path.join(REPO, 'data', 'thuc-the');
-const NGUON_DIR = path.join(RA_DIR, 'nguon');
+const KHO_THUC_THE_DIR = path.join(REPO, 'data', 'thuc-the');
+const NGUON_DIR = path.join(KHO_THUC_THE_DIR, 'nguon');
+const RA_DIR = THU_MUC_RA ? path.resolve(THU_MUC_RA) : KHO_THUC_THE_DIR;
 const TEP_GPU = path.join(NGUON_DIR, `${CHUONG}.ten-khac-gpu.jsonl`);
 const TEP_KQ = path.join(NGUON_DIR, `${CHUONG}.ket-qua.jsonl`);
 const TEP_TEN_KHAC = path.join(REPO, 'data', 'ho-so-ma', 'doc-mot-lan', CHUONG, 'ten-khac.jsonl');
@@ -846,12 +871,12 @@ fs.writeFileSync(TEP_RA, banGhi.map((r) => JSON.stringify(r) + '\n').join(''));
 // Dùng chung mô-đun với script dựng riêng (scripts/tri-thuc/dung-chi-muc-e5.mjs): chỉ mục vector của
 // `ten` + `tenKhac`, tiền tố "passage: ", mean pooling, normalize — Xenova/multilingual-e5-small dtype q8
 // (lib/embed-pool.js). Tất định. Mô hình không nạp được → bỏ qua chỉ mục, .jsonl vẫn ghi bình thường.
+const tepE5 = path.join(RA_DIR, `${CHUONG}.e5.json`);
 let e5;
 if (KHONG_E5) {
-  const tepE5 = path.join(RA_DIR, `${CHUONG}.e5.json`);
-  const cu = fs.existsSync(tepE5); if (cu) fs.unlinkSync(tepE5); // chỉ mục cũ không còn khớp tệp thực thể vừa dựng
+  const cu = fs.existsSync(tepE5); if (cu) fs.unlinkSync(tepE5); // chỉ mục cũ trong RA_DIR không còn khớp tệp thực thể vừa dựng
   e5 = { ghi: false, lyDo: 'BO_QUA_THEO_CO_KHONG_E5', ...(cu ? { daXoaChiMucCu: true } : {}) };
-} else e5 = await dungChiMucE5(banGhi, CHUONG);
+} else e5 = await dungChiMucE5(banGhi, CHUONG, { tepRa: tepE5 });
 
 // ---------- 10. tóm tắt ----------
 const demLop = {}; const demNguon = {};
