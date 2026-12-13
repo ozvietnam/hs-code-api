@@ -44,7 +44,7 @@ const {
   doiChungSongSongBoChuan5Dao,
 } = require('../lib/cloudflare/nam-dao-cf.js');
 const { chu: docCauLuatNha } = require('../lib/tri-thuc/ghim-toa-do');
-const { ducMucTuDienChuan } = require('../lib/tri-thuc/tu-dien-chuan-dau-ra');
+const { ducMucTuDienChuan, traCuaTatTuDienChuan } = require('../lib/tri-thuc/tu-dien-chuan-dau-ra');
 const { buildTaxLookup } = require('../lib/tax-lookup');
 const { dataPath } = require('../lib/data-paths');
 const { thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
@@ -1855,12 +1855,96 @@ try {
   const n2L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Khay nhựa đựng linh kiện, kích thước 300x200mm' } });
   const n4W = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' } });
   const n4L = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: 'Tên gốc: Van bi đồng\nURL: https://example.org/x\nThông số: DN15\nQuy cách: 12000 sợi/kg' } });
-  const nTranW = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 12000 sợi/kg' } });
-  const nTranL = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 12000 sợi/kg' } });
+  const nTranW = await goiBuoc0Ev({ ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 10kV; 100psi; 12000 sợi/kg' } });
+  const nTranL = await boGoiCucBoEv('dao_1_buoc0', '', { ten: 'Hàng mẫu', attributes: { evidence: '24V 20W; DN15; 10kV; 100psi; 12000 sợi/kg' } });
   const nPipeTyLe = await goiTraEv({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: ['Lô hàng tỷ lệ 01/12'] }, khongDem: true });
   const kDepthA = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa TPU đỏ' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
   const kDepthB = await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: [{ nested: { text: 'nhựa PVC xanh' } }] }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
-  ca('#3033/#3036: boc nhan OCR, chan URL/thong so tran DN15/24V, chan ty le 01/12 va tach khoaDem do sau 2 (dao-worker + nam-dao-cf)',
+  const protoProxyDb = {
+    prepare(sql) {
+      const stmt = dbEvTheoDao.dao_1_buoc0.prepare(sql);
+      return {
+        bind(...a) {
+          const bound = stmt.bind(...a);
+          return {
+            async all() {
+              const r = await bound.all();
+              if (sql.includes('cua_tat_tu_dien')) {
+                r.results = [...(r.results || []), {
+                  id: 'proto-toString',
+                  ten_chuan: 'máy bơm ly tâm giả lập',
+                  loai: 'CHUAN',
+                  ma_hs: '84137099',
+                  nhom_4: '8413',
+                  uu_tien: 99,
+                  khoa_chuan: 'may bom ly tam',
+                  la_bo_phan: 0,
+                  cum_loai_tru: '[]',
+                  dieu_kien_bat_buoc: JSON.stringify([{ khoa: 'toString', toanTu: 'present' }]),
+                }];
+              }
+              return r;
+            },
+            first: () => bound.first(),
+          };
+        },
+        async all() {
+          const r = await stmt.all();
+          if (sql.includes('cua_tat_tu_dien')) {
+            r.results = [...(r.results || []), {
+              id: 'proto-toString',
+              ten_chuan: 'máy bơm ly tâm giả lập',
+              loai: 'CHUAN',
+              ma_hs: '84137099',
+              nhom_4: '8413',
+              uu_tien: 99,
+              khoa_chuan: 'may bom ly tam',
+              la_bo_phan: 0,
+              cum_loai_tru: '[]',
+              dieu_kien_bat_buoc: JSON.stringify([{ khoa: 'toString', toanTu: 'present' }]),
+            }];
+          }
+          return r;
+        },
+        first: () => stmt.first(),
+      };
+    },
+  };
+  const protoResW = await (await daoWorker.fetch(new Request('https://d/buoc0', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenDaoTest}` },
+    body: JSON.stringify({ ten: 'máy bơm ly tâm', attributes: {} }),
+  }), { DB: protoProxyDb, DAO_BEARER_TOKEN: tokenDaoTest })).json();
+  const protoTatLocal = traCuaTatTuDienChuan({ moTaKhach: 'máy bơm ly tâm', thuocTinh: {} }, [{
+    id: 'proto-toString',
+    tenChuan: 'máy bơm ly tâm giả lập',
+    loai: 'CHUAN',
+    maHs: '84137099',
+    nhom4: '8413',
+    uuTien: 99,
+    khoaChuan: 'may bom ly tam',
+    laBoPhan: false,
+    cumLoaiTru: [],
+    dieuKienBatBuoc: [{ khoa: 'toString', toanTu: 'present' }],
+  }]);
+  const boGoiCucBoProto = taoBoThucThi5DaoCucBo({
+    boNho: outEv.boNho,
+    thuMucGoc: GOC,
+    dsTuDienChuan: [{
+      id: 'proto-toString',
+      tenChuan: 'máy bơm ly tâm giả lập',
+      loai: 'CHUAN',
+      maHs: '84137099',
+      nhom4: '8413',
+      uuTien: 99,
+      khoaChuan: 'may bom ly tam',
+      laBoPhan: false,
+      cumLoaiTru: [],
+      dieuKienBatBuoc: [{ khoa: 'toString', toanTu: 'present' }],
+    }],
+  });
+  const protoCucBoRes = await boGoiCucBoProto('dao_1_buoc0', '', { ten: 'máy bơm ly tâm', attributes: {} });
+  ca('#3033/#3036: boc nhan OCR, chan URL/thong so tran DN15/24V/10kV/100psi, chan ty le 01/12, khoa Object.prototype va tach khoaDem do sau 2',
     n1W.cauTruyVanCuaA === 'bơm nước'
     && n1L.cauTruyVanCuaA === 'bơm nước'
     && !n2W.cauTruyVanCuaA?.includes('tên gốc')
@@ -1872,8 +1956,11 @@ try {
     && nTranW.cauTruyVanCuaA === null
     && nTranL.cauTruyVanCuaA === null
     && nPipeTyLe.body.trangThai !== 'TRUNG_CUA_TAT'
+    && protoResW.cuaTatTrung === false
+    && protoTatLocal.trangThai !== 'TRUNG_TU_DIEN_CHUAN'
+    && protoCucBoRes.cuaTatTrung === false
     && kDepthA.khoaDem !== kDepthB.khoaDem,
-    JSON.stringify({ n1W, n1L, n2W, n2L, n4W, n4L, nTranW, nTranL, pipeSt: nPipeTyLe.body.trangThai, kA: kDepthA.khoaDem, kB: kDepthB.khoaDem }));
+    JSON.stringify({ n1W, n1L, n2W, n2L, n4W, n4L, nTranW, nTranL, pipeSt: nPipeTyLe.body.trangThai, protoResW, protoTatLocal, protoCucBoRes, kA: kDepthA.khoaDem, kB: kDepthB.khoaDem }));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

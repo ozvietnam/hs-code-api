@@ -376,7 +376,7 @@ function lamSachTruyVanCuaACoBan(tenSach) {
   if (laChuoiRongNghia(tenSach)) return null;
   let s = tenSach.toLowerCase();
   s = s
-    .replace(/\b(?:dc|ac)?\s*\d+(?:[.,]\d+)?\s*(?:v|vac|vdc|w|kw|mw|hz|khz|a|ma|bar|mpa|kpa|rpm|mm|cm|dm|m|kg|g|ml|l|ip\d+)\b/giu, ' ')
+    .replace(/\b(?:dc|ac)?\s*\d+(?:[.,]\d+)?\s*(?:v|vac|vdc|kv|w|kw|mw|hz|khz|a|ma|bar|mpa|kpa|psi|rpm|mm|cm|dm|m|kg|g|ml|l|ip\d+)\b/giu, ' ')
     .replace(/\b(?:dn|pn)\s*\d+\b/giu, ' ')
     .replace(/\b\d+(?:[.,]\d+)?\s*(?:sợi|cái|chiếc|miếng|tờ|tấm|viên|hạt|cuộn)\s*\/\s*(?:kg|g|gam|tấn|lít|lit|hộp|thùng|bao|túi|bộ|cuộn)\b/giu, ' ');
   s = s.replace(/\s+(?:làm\s+)?bằng\s+(?:nhựa|plastic|thép(?:\s+không\s+gỉ)?|inox|nhôm|đồng|sắt|hợp\s+kim|cao\s+su|silicone|thủy\s+tinh|gỗ|giấy|vải)\b.*$/iu, '');
@@ -459,7 +459,7 @@ function tachCacDoanEvidenceSachCf(vanBanHoacMang) {
   for (const muc of nguon) {
     if (typeof muc !== 'string' || !muc.trim()) continue;
     for (const thoBanDau of muc.split(/[;\n|]+/)) {
-      const cacMau = thoBanDau.split(/(?=(?:^|\s)(?:tên\s*(?:gốc|hàng|sp|sản\s*phẩm|khai\s*báo)|thông\s*số(?:\s*kỹ\s*thuật)?|mô\s*tả(?:\s*hàng(?:\s*hóa)?)?|ghi\s*chú|chú\s*thích|quy\s*cách|kích\s*thước|điện\s*áp|công\s*suất|url|link)\s*[:：])/iu);
+      const cacMau = thoBanDau.split(/(?=(?:^|\s)(?:tên\s*(?:gốc|hàng|sp|sản\s*phẩm|khai\s*báo)|thông\s*số(?:\s*kỹ\s*thuật)?|mô\s*tả(?:\s*hàng(?:\s*hóa)?)?|ghi\s*chú|chú\s*thích|chất\s*liệu|vật\s*liệu|công\s*dụng|quy\s*cách|kích\s*thước|điện\s*áp|công\s*suất|url|link|specs?|specifications?|description|desc|product(?:\s*name)?|name)\s*[:：])/iu);
       for (const tho of cacMau) {
         let s = tho.replace(/https?:\/\/\S+/gi, ' ').replace(/\s+/g, ' ').trim();
         for (let vong = 0; vong < 3 && s; vong += 1) {
