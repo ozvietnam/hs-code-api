@@ -42,9 +42,9 @@ llmTier.callLLMJson = async (sys, user, opts) => {
   if (next === undefined) throw new Error('test: hết kịch bản LLM');
   return { json: typeof next === 'function' ? next() : next, provider: 'gia-lap', model: 'gia-lap' };
 };
-const { classify } = require('../lib/classify');
+const { classify, tbTchqGate, ganTbTchqChoResults } = require('../lib/classify');
 const { countIndependentSources } = require('../lib/precedent-search.js');
-const { doGiongTenHang } = require('../lib/giong-ten-hang.js');
+const { doGiongTenHang, chonTbTchqChoKetQua } = require('../lib/giong-ten-hang.js');
 const K = require('../lib/kiem-truoc-chot.js');
 
 const nz = (s) => String(s || '').replace(/\D/g, '');
@@ -310,6 +310,174 @@ const runA = async () => {
     'E11: tuyến tính O(n) chống ReDoS trên 40.000 khoảng trắng (< 50 ms, trả null)',
     rSp1 === null && rSp2 === null && dtMs < 50,
     { dtMs: Number(dtMs.toFixed(2)), rSp1, rSp2 },
+  );
+}
+
+// ═══ F. #2957 mục 3 — lọc và cắt ngắn mảng tiền lệ results[].tbTchq ở đầu ra ═══════════════════════════════════════════════
+{
+  const byteSize = (v) => Buffer.byteLength(JSON.stringify(v), 'utf8');
+
+  // F1: tbTchqGate(hs) giữ nguyên toàn vẹn mảng gốc (không đổi chữ ký, không cắt hay biến đổi mảng)
+  const g7326 = tbTchqGate('73269099');
+  const g3824 = tbTchqGate('38249999');
+  check(
+    'F1: tbTchqGate giữ nguyên 100 phần trăm (73269099 đủ 21 mục, 38249999 đủ 475 mục)',
+    g7326.hasPrecedent === true && g7326.entries.length === 21
+      && g3824.hasPrecedent === true && g3824.entries.length === 475
+      && byteSize(g3824.entries) > 600000,
+    { n7326: g7326.entries?.length, n3824: g3824.entries?.length, b3824: byteSize(g3824.entries || []) },
+  );
+
+  // F2: 73269099 ở results[1] cho các mặt hàng không liên quan (chạc chia 3, gối đỡ bóng thép, bánh xe bi cầu) -> 0 mục, bỏ trường tbTchq, gắn tbTchqTotal=21
+  const caLacDe7326 = [
+    { tenHang: 'Chạc chia 3 khí nén sắt ren 1/4', moTa: 'Chạc chia 3 khí nén, chất liệu sắt, dùng phân chia nguồn khí nén trong công nghiệp, đã ren, đường kính trong 13mm' },
+    { tenHang: 'gối đỡ bóng thép công nghiệp', moTa: 'gối đỡ bóng thép không gỉ dùng cho băng tải công nghiệp' },
+    { tenHang: 'bánh xe bi cầu bằng thép', moTa: 'bánh xe bi cầu bằng thép mạ kẽm dùng cho xe đẩy hàng' },
+  ];
+  const kqLacDe = caLacDe7326.map((hang) => {
+    const res = [{ hs: '73079910' }, { hs: '73269099' }];
+    ganTbTchqChoResults(res, hang);
+    return {
+      ten: hang.tenHang,
+      coTb: 'tbTchq' in res[1],
+      total: res[1].tbTchqTotal,
+    };
+  });
+  check(
+    'F2: 73269099 ở results[1] cho hàng lạc đề -> 0 mục, bỏ hẳn trường tbTchq, gắn tbTchqTotal=21',
+    kqLacDe.every((x) => x.coTb === false && x.total === 21),
+    kqLacDe,
+  );
+
+  // F3: 5517/TB-TCHQ đứng hạng #1 trên results[0] khi đúng hàng tăng đơ JIS (73269099), cắt còn <= 5 mục + tbTchqTotal=21
+  const res5517 = [{ hs: '73269099' }];
+  ganTbTchqChoResults(res5517, {
+    tenHang: 'Tăng đơ JIS, 1 tròn + 1 móc, mạ điện, bằng sắt, size 22mm',
+    moTa: 'Tăng đơ JIS, 1 tròn + 1 móc, mạ điện, bằng sắt, size 22mm, dùng điều chỉnh độ căng cáp thanh giằng',
+  });
+  check(
+    'F3: 5517/TB-TCHQ đứng hạng #1 trên results[0] cho tăng đơ JIS (73269099), <= 5 mục, tbTchqTotal=21',
+    Array.isArray(res5517[0].tbTchq)
+      && res5517[0].tbTchq.length === 5
+      && res5517[0].tbTchq[0]?.tbTchqNumber === '5517/TB-TCHQ'
+      && res5517[0].tbTchqTotal === 21,
+    { len: res5517[0].tbTchq?.length, top1: res5517[0].tbTchq?.[0]?.tbTchqNumber, total: res5517[0].tbTchqTotal },
+  );
+
+  // F4: 38249999 trên results[0] giảm từ 475 mục / >600 KB xuống <= 5 mục / < 15 KB + tbTchqTotal=475 (cả khớp tên lẫn fallback)
+  const res3824Khop = [{ hs: '38249999' }];
+  ganTbTchqChoResults(res3824Khop, {
+    tenHang: 'Chất điện phân pin lithium-ion',
+    moTa: 'Lithium-ion Battery Electrolyte dùng sản xuất pin',
+  });
+  const res3824DuPhong = [{ hs: '38249999' }];
+  ganTbTchqChoResults(res3824DuPhong, { tenHang: 'XYZ-9999', moTa: 'XYZ-9999' });
+  const b3824Khop = byteSize(res3824Khop[0].tbTchq || []);
+  const b3824DuPhong = byteSize(res3824DuPhong[0].tbTchq || []);
+  check(
+    'F4: 38249999 trên results[0] giảm từ 475 mục xuống <= 5 mục và < 15 KB, tbTchqTotal=475, 4614/TB-TCHQ hạng #1',
+    res3824Khop[0].tbTchq?.length === 5
+      && b3824Khop < 15000
+      && res3824Khop[0].tbTchqTotal === 475
+      && res3824Khop[0].tbTchq[0]?.tbTchqNumber === '4614/TB-TCHQ'
+      && res3824DuPhong[0].tbTchq?.length === 5
+      && b3824DuPhong < 15000
+      && res3824DuPhong[0].tbTchqTotal === 475,
+    { lenKhop: res3824Khop[0].tbTchq?.length, b3824Khop, top1: res3824Khop[0].tbTchq?.[0]?.tbTchqNumber, b3824DuPhong },
+  );
+
+  // F5: phân biệt results[0] (tối đa 5) vs results[1] (tối đa 3), tbTchqTotal chỉ gắn khi bị cắt/lọc giảm, hỗ trợ trường description và sắp ổn định khi bằng điểm
+  const resChinhPhu = [{ hs: '85369012' }, { hs: '85369012' }];
+  ganTbTchqChoResults(resChinhPhu, { tenHang: TEN, moTa: TEN });
+  const g3801 = tbTchqGate('38012000');
+  const resDu = [{ hs: '38012000' }];
+  ganTbTchqChoResults(resDu, { tenHang: 'Graphit dạng bán keo', moTa: 'Graphit dạng bán keo dùng sản xuất lõi khuôn' });
+  const bangDiem = chonTbTchqChoKetQua(
+    [
+      { tbTchqNumber: 'A/TB', productName: 'Bơm nước công nghiệp trục ngang' },
+      { tbTchqNumber: 'B/TB', productName: 'Bơm nước công nghiệp trục ngang' },
+      { tbTchqNumber: 'C/TB', productName: 'Bơm nước công nghiệp trục ngang' },
+    ],
+    { tenHang: 'Bơm nước công nghiệp', moTa: 'Bơm nước công nghiệp trục ngang' },
+    { isPrimary: true },
+  );
+  check(
+    'F5: results[0] <= 5, results[1] <= 3 (đều có 6201/TB-TCHQ); mã 38012000 (có mục description) giữ đủ không gắn tbTchqTotal; bằng điểm giữ thứ tự gốc',
+    resChinhPhu[0].tbTchq?.length === 5 && resChinhPhu[0].tbTchqTotal === 8
+      && resChinhPhu[1].tbTchq?.length === 3 && resChinhPhu[1].tbTchqTotal === 8
+      && resChinhPhu[1].tbTchq.some((e) => /6201/.test(e.tbTchqNumber || ''))
+      && resDu[0].tbTchq?.length === g3801.entries.length
+      && resDu[0].tbTchq.some((e) => !e.productName && typeof e.description === 'string')
+      && !('tbTchqTotal' in resDu[0])
+      && bangDiem.entries.map((x) => x.tbTchqNumber).join(',') === 'A/TB,B/TB,C/TB',
+    { r0: resChinhPhu[0].tbTchq?.length, r1: resChinhPhu[1].tbTchq?.length, n3801: g3801.entries.length, resDuLen: resDu[0].tbTchq?.length, bangDiem: bangDiem.entries.map((x) => x.tbTchqNumber) },
+  );
+
+  // F6: gọi lại ganTbTchqChoResults khi một mã từ results[0] bị hạ xuống results[1] -> xoá sạch tbTchq cũ lạc đề
+  const rHaBac = [{ hs: '73269099' }];
+  const hangGoiDo = { tenHang: 'gối đỡ bóng thép công nghiệp', moTa: 'gối đỡ bóng thép không gỉ dùng cho băng tải công nghiệp' };
+  ganTbTchqChoResults(rHaBac, hangGoiDo);
+  const coTruoc = Array.isArray(rHaBac[0].tbTchq) && rHaBac[0].tbTchq.length > 0;
+  const rSau = [{ hs: '73079910' }, rHaBac[0]];
+  ganTbTchqChoResults(rSau, hangGoiDo);
+  check(
+    'F6: mã bị hạ từ results[0] xuống results[1] -> xoá sạch tbTchq cũ lạc đề, giữ tbTchqTotal=21',
+    coTruoc && !('tbTchq' in rSau[1]) && rSau[1].tbTchqTotal === 21,
+    { coTruoc, hasTb: 'tbTchq' in rSau[1], total: rSau[1].tbTchqTotal },
+  );
+
+  // F7: quét toàn bộ 81 mã có >= 10 tiền lệ trong data/tax.json -> mọi mã đều <= 5 mục và < 15 KB sau chonTbTchqChoKetQua
+  const { taxData } = require('../lib/data.js');
+  const dsLon = Object.keys(taxData).filter((k) => {
+    const g = tbTchqGate(k);
+    return g.hasPrecedent && g.entries.length >= 10;
+  });
+  let maxSauMuc = 0;
+  let maxSauByte = 0;
+  for (const hs of dsLon) {
+    const g = tbTchqGate(hs);
+    const tenMau = g.entries[0]?.productName || g.entries[0]?.description || '';
+    const chon = chonTbTchqChoKetQua(g.entries, { tenHang: tenMau, moTa: tenMau }, { isPrimary: true });
+    if (chon.entries.length > maxSauMuc) maxSauMuc = chon.entries.length;
+    const b = byteSize(chon.entries);
+    if (b > maxSauByte) maxSauByte = b;
+  }
+  check(
+    'F7: toàn bộ 81 mã >= 10 tiền lệ trong biểu thuế sau lọc chính đều <= 5 mục và < 15 KB',
+    dsLon.length >= 80 && maxSauMuc <= 5 && maxSauByte < 15000,
+    { soMa: dsLon.length, maxSauMuc, maxSauByte },
+  );
+
+  // F8: end-to-end qua classify (động cơ loop, LLM giả lập) cho ca #2957: results[0]=73079910, results[1]=73269099 -> bỏ tbTchq lạc đề, gắn tbTchqTotal=21
+  const TEN_2957 = 'Chạc chia 3 khí nén, chất liệu sắt, dùng phân chia nguồn khí nén trong công nghiệp, đã ren, đường kính trong 13mm';
+  const R1_2957 = {
+    product: { nameVi: 'Chạc chia 3 khí nén bằng sắt có ren', nameEn: 'iron three-way pneumatic tee fitting', purpose: 'phân chia nguồn khí nén trong công nghiệp', mechanism: 'không áp dụng', material: 'sắt', form: 'hoàn chỉnh', evidence: {} },
+    hypotheses: [
+      { chapter: '73', heading4: '7307', subheading6: '730799', why: 'phụ kiện ghép nối ống bằng sắt/thép', confidence: 90 },
+      { chapter: '73', heading4: '7326', subheading6: '732690', why: 'sản phẩm khác bằng sắt/thép', confidence: 40 },
+    ],
+    verify: { searchVi: ['chạc chia 3 khí nén', 'phụ kiện ống sắt'], notesChapters: ['73'], codes8: ['73079910', '73269099'], micQuery: null, unknowns: [] },
+  };
+  const R2_2957 = {
+    decision: 'CHOT', hs: '73079910', confidence: 90, gir: 'GIR 1 và GIR 6',
+    reason: 'Chạc chia 3 ống khí nén bằng sắt có ren, đường kính trong 13mm dưới 15cm thuộc 7307.99.10.',
+    basis: [{ stream: 'SAN_PHAM', claim: 'chạc chia 3 khí nén chất liệu sắt đường kính trong 13mm', evidence: 'Chạc chia 3 khí nén, chất liệu sắt' }],
+    conditions: [],
+    alternatives: [{ hs: '73269099', whyNot: 'Nhóm 73.26 chỉ dành cho sản phẩm khác bằng sắt thép chưa được chi tiết ở nhóm 73.07.' }],
+    questions: [],
+  };
+  calls = [];
+  script = [R1_2957, R2_2957, { ...R2_2957, explanations: [] }];
+  const r2957 = await classify({ tenHang: TEN_2957, chatLieu: 'sắt', congDung: 'phân chia nguồn khí nén trong công nghiệp' }, {});
+  const alt7326 = (r2957.results || []).find((x, i) => i > 0 && x.hs === '73269099');
+  check(
+    'F8: classify loop ca #2957 -> results[1]=73269099 bỏ hẳn tbTchq lạc đề và gắn tbTchqTotal=21 (tbTchqGate vẫn đủ 21)',
+    r2957.results?.[0]?.hs === '73079910'
+      && Boolean(alt7326)
+      && !('tbTchq' in alt7326)
+      && alt7326.tbTchqTotal === 21
+      && tbTchqGate('73269099').entries.length === 21,
+    { results: (r2957.results || []).map((x) => ({ hs: x.hs, coTb: 'tbTchq' in x, len: x.tbTchq?.length, total: x.tbTchqTotal })) },
   );
 }
 
