@@ -15,7 +15,7 @@
 | **Móng v2 & Bước `0`** | `23.412` thực thể (`91/96` chương chuẩn có `chot` tại `cd8c3e8f3`), `data/buoc-0/tu-dien/*.jsonl` (`9` miền + `16` lô `#2863`), `data/trade-synonyms.json`, `#2964` (trần `2` Bước `0` không chặn trước bậc `4`), `bo-di-bac/` tách `8` mô-đun (`#2971`), `S1..S6` (`ADR-0014`) |
 | **`5` Đạo Cloudflare** | `CF-1..CF-5` (`#2910..#2932`), `#2968` (Đạo `5` đủ trường `GET /api/tax` `11.871` mã, vách đá `31/12/2026` động, sổ bóng `5` Đạo nối `ngu-dem`) |
 | **Tốc độ `P1a` & Bóng `S5`** | `18` PR `#1830` (`#2929..#2955`, `0` đổi `SHA-256`); bóng `S5` (`#2908`, `#2911`); gia hạn `HS_BONG_TRI_THUC_E_A` tới `2026-12-22` (`#2969`) |
-| **Pháp lý & Chính sách** | `plhq-sync` xanh (`#2963`, `#2970`, `3.527` văn bản), vách đá `31/12/2026` (`#2972`: `174/2025/NĐ-CP`, `43/2026/NQ-CP`), `#2966/#2967/#2959`, hậu kiểm `ERP` `2` trục (`#2919`) |
+| **Pháp lý & Chính sách** | `plhq-sync` xanh (`#2963`, `#2970`, `3.533` văn bản), vách đá `31/12/2026` (`#2972`: `174/2025/NĐ-CP`, `43/2026/NQ-CP`), `#2966/#2967/#2959`, hậu kiểm `ERP` `2` trục (`#2919`) |
 
 ## 3. Việc Trọng Tâm Kế Tiếp (`#2962` · `A ∩ B = ∅`)
 
