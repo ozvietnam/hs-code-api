@@ -254,7 +254,7 @@ function rutThuocTinhDonViTuTen(tenSach) {
       out.voltageV = mVolt[2].toLowerCase() === 'kv' ? num * 1000 : num;
     }
   }
-  const mPipe = /\b(?:ren\s+|phi\s+)?(DN\s*\d+|G?\d+\/\d+(?:\s*(?:inch|mm))?)(?!\/\d)\b/iu.exec(s);
+  const mPipe = /(?<![\p{L}\p{N}/])(?:ren\s+|phi\s+)?(DN\s*\d{1,4}|G?\d{1,2}\/\d{1,2}(?:\s*(?:inch|mm))?)(?!\/\d)(?![\p{L}\p{N}])/iu.exec(s);
   if (mPipe) out.pipeDiameter = mPipe[1].trim();
   return out;
 }
@@ -356,7 +356,7 @@ function timKhopBuoc0GiuDau(dl, { nguon, vanBanBoKhoangTrang, tenThuong }) {
   return doDaiTotNhat;
 }
 
-function laChuoiRongNghia(tenSach) {
+export function laChuoiRongNghia(tenSach) {
   if (RE_THONG_SO_PHI_MODEL.test(tenSach)) return false;
   const conLai = String(tenSach ?? '')
     .replace(/https?:\/\/\S+/gi, ' ')
@@ -364,7 +364,7 @@ function laChuoiRongNghia(tenSach) {
     .replace(RE_RONG_KHACH, ' ')
     .replace(/(?:^|[\s,;])(?:hàng|đơn(?:\s*hàng)?|mã\s*đơn)(?=$|[\s,;])/giu, ' ')
     .replace(/\bOZ-\d{4}-\d+\b/gi, ' ')
-    .replace(/\b(?=[A-Za-z0-9._-]*\d)(?=[A-Za-z0-9._-]*[A-Za-z])[A-Za-z0-9._-]{2,}\b/g, ' ')
+    .replace(/(?<![A-Za-z0-9._-])(?=[A-Za-z0-9._-]*\d)(?=[A-Za-z0-9._-]*[A-Za-z])[A-Za-z0-9._-]{2,}(?![A-Za-z0-9._-])/g, ' ')
     .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -443,7 +443,7 @@ const CHAT_LIEU_NHANH_CJK_CF = [
   ['硅胶', 'silicone'],
   ['丁腈橡胶', 'cao su nbr'],
 ];
-const RE_MENH_DE_MAY_CHU_CF = /(?:dùng\s+cho|lắp\s+cho|phụ\s+tùng\s+(?:cho|của)|linh\s+kiện\s+(?:cho|của)|sử\s+dụng\s+cho|\bfor\s+(?:machine|valve|pump|motor|car|truck))[^,.;\n]{0,80}/giu;
+const RE_MENH_DE_MAY_CHU_CF = /(?:dùng\s+cho|lắp\s+cho|phụ\s+tùng\s+(?:cho|của)|linh\s+kiện\s+(?:cho|của)|sử\s+dụng\s+cho|\b(?:used\s+|suitable\s+|compatible\s+)?for\s+(?:[\p{L}\p{N}-]+\s+){0,3}(?:machines?|valves?|pumps?|motors?|cars?|trucks?|compressors?|engines?)\b)(?:[^,.;\n]|\.(?=\d)){0,80}/giu;
 const RE_CHAT_LIEU_EV_CF = /(?<![\p{L}\p{N}])(?:nhựa|plastic|tpu|pu|pvc|pp|pe|hdpe|ldpe|abs|pc|pom|ptfe|teflon|pmma|acrylic|pet|pa66?|nylon|eva|peek|silicone|epoxy|composite|cao\s*su|rubber|nbr|epdm|fkm|viton|latex|thép(?:\s*không\s*gỉ)?|inox(?:\s*\d+)?|sus\s*\d+|gang|sắt|đồng(?:\s*thau|\s*đỏ)?|nhôm|hợp\s*kim|kẽm|kim\s*loại|thủy\s*tinh|gốm(?:\s*sứ)?|sứ|gỗ|giấy|carton|vải|cotton|polyester|da\s*(?:thật|nhân\s*tạo|tổng\s*hợp)|hóa\s*chất|dung\s*dịch|axit|steel|stainless|aluminum|aluminium|brass|copper|alloy|glass|wood|paper|fabric)(?![\p{L}\p{N}])/iu;
 const RE_BAN_CHAT_EV_CF = /(?<![\p{L}\p{N}])(?:dùng\s*để|cột|buộc|bọc|ốp|lưng|điện\s*thoại|bơm|van|động\s*cơ|máy|cảm\s*biến|biến\s*tần|rơ\s*le|aptomat|xi\s*lanh|lọc|gioăng|phớt|vòng\s*đệm|tấm|phiến|màng|cuộn|ống|dây|cáp|sợi|hộp|túi|khay|khung|nắp|vỏ|bo\s*mạch|pcb|bu\s*lông|ốc|vít|lò\s*xo|bánh\s*răng|vòng\s*bi|làm\s*kín|chống\s*trượt|cách\s*điện|cách\s*nhiệt|truyền\s*động|đóng\s*gói|tẩy\s*rửa|đánh\s*bóng|chiếu\s*sáng|ly\s*tâm|trục\s*vít|một\s*chiều|xoay\s*chiều|khí\s*nén|thủy\s*lực|điện\s*từ|quang\s*điện|servo|bước|piston|pump|valve|motor|sensor|filter|gasket|seal|case|cover|band|sheet|film|pipe|tube|cable|wire)(?![\p{L}\p{N}])/iu;
 
@@ -465,6 +465,8 @@ function dichNhanhChatLieuCjkCf(s) {
   }
   return kq
     .replace(/(?<![\p{L}\p{N}])(tpu|pu|nbr)(?:\s+\1)+(?![\p{L}\p{N}])/giu, '$1')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -489,7 +491,8 @@ function dinhDangSoCoIchCf(khoa, num) {
 }
 
 function daDayEvidenceCf(state) {
-  return state.chuoi.length >= MAX_EVIDENCE_ITEMS_CF || state.tongDoDai >= MAX_EVIDENCE_CHARS_CF;
+  return state.chuoi.length >= MAX_EVIDENCE_ITEMS_CF
+    || state.tongDoDai + (state.chuoi.length > 0 ? 2 : 0) >= MAX_EVIDENCE_CHARS_CF;
 }
 
 function themChuoiEvidenceCf(state, rawStr) {
@@ -653,21 +656,35 @@ function rutThuocTinhPhangTuAttributesCf(attributes) {
 function rutThuocTinhTuFactsCf(facts) {
   if (laObj(facts)) return facts;
   if (!Array.isArray(facts)) return {};
-  const manh = trichChuoiEvidenceCf(facts);
-  const out = manh.length ? rutThuocTinhDonViTuTen(manh.join('; ')) : {};
+  const state = { chuoi: [], daThay: new Set(), daDuyet: new WeakSet(), tongDoDai: 0 };
+  thuThapManhEvidenceCf(facts, state, 0, { choPhepSoTheoKhoa: true });
+  const vanBanSach = state.chuoi.length ? catMenhDeMayChuCf(state.chuoi.join('; ')) : '';
+  const out = vanBanSach ? rutThuocTinhDonViTuTen(vanBanSach) : {};
   const gioiHan = Math.min(facts.length, MAX_EVIDENCE_ITEMS_CF);
   for (let i = 0; i < gioiHan; i += 1) {
     const item = facts[i];
     if (!laObj(item)) continue;
     const k = [item.key, item.attribute, item.label].find((x) => typeof x === 'string' && x.trim());
-    if (!k) continue;
-    const kTrim = k.trim();
-    if (KHOA_SIEU_DU_LIEU_CF.has(kTrim.toLowerCase())) continue;
-    const val = [item.valueVi, item.value, item.text, item.quote, item.fact].find((x) => (
-      (typeof x === 'string' && x.trim() !== '') || (typeof x === 'number' && Number.isFinite(x))
-    ));
-    if (val !== undefined) {
-      out[kTrim] = typeof val === 'string' ? lamSachPhanTramCf(val) : val;
+    if (k) {
+      const kTrim = k.trim();
+      if (!KHOA_SIEU_DU_LIEU_CF.has(kTrim.toLowerCase())) {
+        const val = [item.valueVi, item.value, item.text, item.quote, item.fact].find((x) => (
+          (typeof x === 'string' && x.trim() !== '') || (typeof x === 'number' && Number.isFinite(x))
+        ));
+        if (val !== undefined) {
+          out[kTrim] = typeof val === 'string' ? lamSachPhanTramCf(val) : val;
+        }
+      }
+      continue;
+    }
+    for (const [fk, fv] of Object.entries(item)) {
+      const fkLower = fk.toLowerCase();
+      if (KHOA_SIEU_DU_LIEU_CF.has(fkLower) || KHOA_ENTRY_ALL_CF.has(fkLower)) continue;
+      if (typeof fv === 'number' && Number.isFinite(fv)) {
+        out[fk] = fv;
+      } else if (typeof fv === 'string' && fv.trim() !== '') {
+        out[fk] = lamSachPhanTramCf(fv);
+      }
     }
   }
   return out;
@@ -842,7 +859,7 @@ async function xuLyBuoc0(db, body) {
   });
 
   const thuocTinhCuaTat = {
-    ...(coEvidence ? rutThuocTinhDonViTuTen(evidenceText) : {}),
+    ...(evidenceSach ? rutThuocTinhDonViTuTen(evidenceSach) : {}),
     ...rutThuocTinhDonViTuTen(tenSach),
     ...rutThuocTinhPhangTuAttributesCf(body?.attributes),
     ...(laObj(body?.thuocTinh) ? body.thuocTinh : {}),

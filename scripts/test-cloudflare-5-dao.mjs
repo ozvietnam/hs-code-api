@@ -35,6 +35,9 @@ const {
   phanLoaiVaNapSoBong5Dao,
   xuatSqlD1Cho5Dao,
   taoDanhSachTruyVan5Dao,
+  trichChuoiEvidenceCf: trichChuoiEvidenceCfLocal,
+  gopVanBanEvidenceCf: gopVanBanEvidenceCfLocal,
+  laChuoiRongNghiaCf: laChuoiRongNghiaCfLocal,
   dieuPhoiCua5Dao,
   taoBoThucThi5DaoCucBo,
   kiemDoiChung5DaoVoiNha,
@@ -51,7 +54,7 @@ const cuaModule = await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/cu
 const cuaWorker = cuaModule.default;
 const daoModule = await import(pathToFileURL(path.join(GOC, 'cloudflare/5-dao/dao-worker.mjs')).href);
 const daoWorker = daoModule.default;
-const { trichChuoiEvidenceCf, gopVanBanEvidenceCf } = daoModule;
+const { trichChuoiEvidenceCf, gopVanBanEvidenceCf, laChuoiRongNghia } = daoModule;
 
 function taoD1GiaLap(sqliteDb) {
   return {
@@ -1325,7 +1328,22 @@ try {
     conTranhChapChuaGiai: false,
     cauHoiConThieu: [],
   });
-  const dsTdcEv = kqDucDc24v.mucChuan ? [kqDucDc24v.mucChuan] : [];
+  const kqDucPipe = ducMucTuDienChuan({
+    id: 'tdc-pipe-w46a',
+    tenHang: 'khớp nối ống nhựa đặc thù',
+    tenBanChatVi: 'khớp nối đường ống bằng nhựa',
+    cumDinhDanh: ['khớp nối ống nhựa đặc thù'],
+    laBoPhan: true,
+    dieuKienBatBuoc: [{ khoa: 'pipeDiameter', toanTu: 'present' }],
+    soNhomUngVien: 2,
+    maHsChot: '39269099',
+    canCuCau: [{ idCau: 'nhom:3926:ct:16#1', trich: 'Móng tay nhân tạo' }],
+    vetKiemTra: vetMongTayTest,
+    daDoiChieuDoiThu: true,
+    conTranhChapChuaGiai: false,
+    cauHoiConThieu: [],
+  });
+  const dsTdcEv = [kqDucDc24v.mucChuan, kqDucPipe.mucChuan].filter(Boolean);
   const goiEvDir = path.join(tmpDir, 'goi-ev');
   const outEv = dongGoi5DaoCloudflare({
     thuMucGoc: GOC,
@@ -1574,6 +1592,261 @@ try {
     && l1.khoaDem !== l3.khoaDem
     && l4.khoaDem.endsWith(':5:'),
     JSON.stringify({ workerSize: demEvWorker.size, tuDemW: [c1.body.tuDem, c2.body.tuDem, c3.body.tuDem, c4.body.tuDem], tuDemL: [l1.tuDem, l2.tuDem, l3.tuDem, l4.tuDem], khoaNoEv: l4.khoaDem }));
+
+  // 16h. BLOCKING-1 (audit V1): pipeDiameter 2 chieu — chan ngay thang 15/06/2026, 2026/06/15, 06/2026, 1/2/2026; nhan dung G1/2, DN25, ren 1/2 inch, phi 3/4
+  const pipeNgaySai = ['Ngày nhập 15/06/2026', 'Chứng từ 2026/06/15', 'Lô hàng 06/2026', 'Đợt 1/2/2026'];
+  const pipeHopLe = ['Đầu nối ren G1/2 bằng nhựa', 'Đường kính ống DN25', 'đầu nối ren 1/2 inch', 'ống phi 3/4'];
+  const kqPipeSaiD1 = [];
+  const kqPipeSaiLocal = [];
+  for (const ev of pipeNgaySai) {
+    kqPipeSaiD1.push((await goiTraEv({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: [ev] }, khongDem: true })).body.trangThai);
+    kqPipeSaiLocal.push((await dieuPhoiCua5Dao({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: [ev] }, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv })).trangThai);
+  }
+  const kqPipeDungD1 = [];
+  const kqPipeDungLocal = [];
+  for (const ev of pipeHopLe) {
+    kqPipeDungD1.push((await goiTraEv({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: [ev] }, khongDem: true })).body.trangThai);
+    kqPipeDungLocal.push((await dieuPhoiCua5Dao({ ten: 'khớp nối ống nhựa đặc thù', attributes: { evidence: [ev] }, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv })).trangThai);
+  }
+  ca('#2962 audit BLOCKING-1 pipeDiameter 2 chieu: ngay 15/06/2026, 2026/06/15, 06/2026, 1/2/2026 khong trung gia; G1/2, DN25, ren 1/2 inch, phi 3/4 trung dung (D1 + cuc bo)',
+    kqDucPipe.trangThai === 'DA_DUC_CHUAN'
+    && kqPipeSaiD1.every((st) => st !== 'TRUNG_CUA_TAT')
+    && kqPipeSaiLocal.every((st) => st !== 'TRUNG_CUA_TAT')
+    && kqPipeDungD1.every((st) => st === 'TRUNG_CUA_TAT')
+    && kqPipeDungLocal.every((st) => st === 'TRUNG_CUA_TAT'),
+    JSON.stringify({ kqPipeSaiD1, kqPipeSaiLocal, kqPipeDungD1, kqPipeDungLocal }));
+
+  // 16i. BLOCKING-2 (audit V1): chan menh de may chu ro vao thuocTinhCuaTat, so thap phan 1.5kW & tinh tu tieng Anh
+  const b2CtD1 = await goiTraEv({ ten: 'động cơ điện một chiều', attributes: { evidence: 'dùng cho máy bơm 24V 20W' }, khongDem: true });
+  const b2CtLocal = await dieuPhoiCua5Dao({ ten: 'động cơ điện một chiều', attributes: { evidence: 'dùng cho máy bơm 24V 20W' }, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  const b2KwB0 = await goiBuoc0Ev({ ten: 'Gioăng làm kín cao su', attributes: { evidence: 'dùng cho máy bơm ly tâm 1.5kW model AR2000' } });
+  const b2KwD1 = await goiTraEv({ ten: 'Gioăng làm kín cao su', attributes: { evidence: 'dùng cho máy bơm ly tâm 1.5kW model AR2000' }, k: 5, khongDem: true });
+  const b2KwLocal = await dieuPhoiCua5Dao({ ten: 'Gioăng làm kín cao su', attributes: { evidence: 'dùng cho máy bơm ly tâm 1.5kW model AR2000' }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  const b2EnB0 = await goiBuoc0Ev({ ten: 'Gioăng làm kín cao su', attributes: { evidence: 'for centrifugal water pump AR2000' } });
+  const b2EnD1 = await goiTraEv({ ten: 'Gioăng làm kín cao su', attributes: { evidence: 'for centrifugal water pump AR2000' }, k: 5, khongDem: true });
+  const b2EnLocal = await dieuPhoiCua5Dao({ ten: 'Gioăng làm kín cao su', attributes: { evidence: 'for centrifugal water pump AR2000' }, k: 5, bundleSha: outEv.manifest.bundleSha, goiDao: boGoiCucBoEv });
+  const top5B2KwD1 = (b2KwD1.body.ungVien4So || []).slice(0, 5).map((x) => x.ma4);
+  const top5B2KwLocal = (b2KwLocal.ungVien4So || []).slice(0, 5).map((x) => x.ma4);
+  const top5B2EnD1 = (b2EnD1.body.ungVien4So || []).slice(0, 5).map((x) => x.ma4);
+  const top5B2EnLocal = (b2EnLocal.ungVien4So || []).slice(0, 5).map((x) => x.ma4);
+  ca('#2962 audit BLOCKING-2: menh de may chu khong ro thuocTinhCuaTat (24V 20W), khong lot 1.5kW AR2000, khong lot for centrifugal water pump AR2000 (D1 + cuc bo)',
+    b2CtD1.body.trangThai !== 'TRUNG_CUA_TAT'
+    && b2CtLocal.trangThai !== 'TRUNG_CUA_TAT'
+    && !Object.prototype.hasOwnProperty.call(b2KwB0, 'cauTruyVanPhu')
+    && !b2KwB0.ungVien.some((u) => ['8413', '8481', '8501'].includes(u.ma4))
+    && !top5B2KwD1.some((m) => ['8413', '8481', '8501'].includes(m))
+    && !top5B2KwLocal.some((m) => ['8413', '8481', '8501'].includes(m))
+    && !Object.prototype.hasOwnProperty.call(b2EnB0, 'cauTruyVanPhu')
+    && !b2EnB0.ungVien.some((u) => ['8413', '8481', '8501'].includes(u.ma4))
+    && !top5B2EnD1.some((m) => ['8413', '8481', '8501'].includes(m))
+    && !top5B2EnLocal.some((m) => ['8413', '8481', '8501'].includes(m)),
+    JSON.stringify({ b2CtD1: b2CtD1.body.trangThai, b2CtLocal: b2CtLocal.trangThai, b2KwB0, top5B2KwD1, top5B2KwLocal, b2EnB0, top5B2EnD1, top5B2EnLocal }));
+
+  // 16j. BLOCKING-3 (audit V1): chong crash circular object (trich/gop/dieuPhoi/cua-worker) & dung som bien 1998-1999 ky tu + chan doc 500 getter trong khoaDem
+  const cycEv = { text: 'Dây thun bằng nhựa TPU (热塑性聚氨酯)', quote: 'cột sản phẩm' };
+  cycEv.self = cycEv;
+  const cycTrichW = trichChuoiEvidenceCf(cycEv);
+  const cycTrichL = trichChuoiEvidenceCfLocal(cycEv);
+  const cycGopW = gopVanBanEvidenceCf({ attributes: { evidence: cycEv } });
+  const cycGopL = gopVanBanEvidenceCfLocal({ attributes: { evidence: cycEv } });
+  const cycLocal = await dieuPhoiCua5Dao({
+    ten: 'Dây thun T4024',
+    attributes: { evidence: cycEv },
+    k: 5,
+    bundleSha: outEv.manifest.bundleSha,
+    boDem: new Map(),
+    goiDao: boGoiCucBoEv,
+  });
+  const mockCircularReq = {
+    url: 'https://cua.example/tra',
+    method: 'POST',
+    headers: new Headers({ 'content-type': 'application/json', authorization: 'Bearer cua-ev-token' }),
+    json: async () => ({ ten: 'Dây thun T4024', attributes: { evidence: cycEv }, k: 5 }),
+  };
+  const cycCuaRes = await cuaWorker.fetch(mockCircularReq, envCuaEv);
+  const cycCuaBody = await cycCuaRes.json();
+
+  const kqBien1998 = [];
+  for (const lenDau of [1998, 1999]) {
+    let readsW = 0;
+    let readsL = 0;
+    const taoMangBien = (onRead) => {
+      const a = [];
+      for (let i = 0; i < 500; i += 1) {
+        Object.defineProperty(a, i, {
+          enumerable: true,
+          get() {
+            onRead();
+            return i === 0 ? 'x'.repeat(lenDau) : `nhựa tpu phần tử ${i}`;
+          },
+        });
+      }
+      return a;
+    };
+    const outW = trichChuoiEvidenceCf(taoMangBien(() => { readsW += 1; }));
+    const outL = trichChuoiEvidenceCfLocal(taoMangBien(() => { readsL += 1; }));
+    kqBien1998.push({ lenDau, lenW: outW.length, readsW, lenL: outL.length, readsL });
+  }
+
+  let readsKhoaDemLocal = 0;
+  const mang500KhoaDem = [];
+  for (let i = 0; i < 500; i += 1) {
+    Object.defineProperty(mang500KhoaDem, i, {
+      enumerable: true,
+      get() {
+        readsKhoaDemLocal += 1;
+        return `mảnh ${i} nhựa TPU`;
+      },
+    });
+  }
+  await dieuPhoiCua5Dao({
+    ten: 'Dây thun T4024',
+    attributes: { evidence: mang500KhoaDem },
+    k: 5,
+    bundleSha: outEv.manifest.bundleSha,
+    boDem: new Map(),
+    goiDao: async (daoId) => (daoId === 'dao_4_goi_bac' ? { goiLuat: [] } : { cuaTatTrung: false, ungVien: [{ ma4: '3926', kenh: 'K_THUONG_MAI', diem: 5 }] }),
+  });
+
+  ca('#2962 audit BLOCKING-3: circular object khong crash tren trich/gop/dieuPhoi/cua-worker; bien 1998-1999 ky tu dung som <= 2/500 getter; khoaDem doc <= 40/500 getter',
+    cycGopW === cycGopL
+    && cycTrichW.includes('Dây thun bằng nhựa TPU (nhựa tpu)')
+    && cycTrichL.includes('Dây thun bằng nhựa TPU (nhựa tpu)')
+    && cycLocal.ok === true && (cycLocal.ungVien4So || []).slice(0, 5).some((x) => x.ma4 === '3926')
+    && cycCuaRes.status === 200 && (cycCuaBody.ungVien4So || []).slice(0, 5).some((x) => x.ma4 === '3926')
+    && kqBien1998.every((x) => x.lenW === 1 && x.readsW <= 2 && x.lenL === 1 && x.readsL <= 2)
+    && readsKhoaDemLocal <= 41,
+    JSON.stringify({ cycGopSame: cycGopW === cycGopL, cycCuaStatus: cycCuaRes.status, kqBien1998, readsKhoaDemLocal }));
+
+  // 16k. MEDIUM-1 (audit V1): doi chung parity tuyet doi dao-worker vs nam-dao-cf tren 26 khoa rac metaEv & facts: [{ powerW: 20 }]
+  const mauParityMeta = {
+    evidence: [
+      {
+        url: 'https://a.example/1',
+        href: 'https://a.example/2',
+        link: 'https://a.example/3',
+        source: 'erp',
+        sourceUrl: 'https://a.example/4',
+        source_url: 'https://a.example/5',
+        verified: true,
+        confidence: 99,
+        score: 0.99,
+        id: 'id-999',
+        maLuot: 'LUOT-888',
+        ma_luot: 'LUOT-777',
+        timestamp: '2026-12-13T00:00:00Z',
+        createdAt: '2026-12-13',
+        created_at: '2026-12-12',
+        updatedAt: '2026-12-14',
+        updated_at: '2026-12-14',
+        origin: 'CN-SECRET',
+        xuatXu: 'VN-SECRET',
+        xuat_xu: 'JP-SECRET',
+        hs: '9999',
+        hsCode: '99998888',
+        hs_code: '99997777',
+        maHs: '99996666',
+        ma_hs: '99995555',
+        nguon: 'noi-bo-secret',
+        text: 'Dây thun bằng nhựa TPU (热塑性聚氨酯)',
+      },
+    ],
+    attributes: {
+      maLuot: 'ATTR-LUOT',
+      origin: 'ATTR-CN',
+      hsCode: '88887777',
+      href: 'https://attr.example',
+      link: 'https://link.example',
+      material: 'nhựa kỹ thuật',
+    },
+    facts: [{ powerW: 20 }, { key: 'voltageV', value: 24 }],
+  };
+  const gopParityW = gopVanBanEvidenceCf(mauParityMeta);
+  const gopParityL = gopVanBanEvidenceCfLocal(mauParityMeta);
+  const trichParityW = trichChuoiEvidenceCf(mauParityMeta.evidence);
+  const trichParityL = trichChuoiEvidenceCfLocal(mauParityMeta.evidence);
+  const ctFactsObjD1 = await goiTraEv({ ten: 'động cơ điện một chiều', facts: [{ powerW: 20 }, { voltageV: 24 }], khongDem: true });
+  const ctFactsObjLocal = await dieuPhoiCua5Dao({
+    ten: 'động cơ điện một chiều',
+    facts: [{ powerW: 20 }, { voltageV: 24 }],
+    bundleSha: outEv.manifest.bundleSha,
+    goiDao: boGoiCucBoEv,
+  });
+  ca('#2962 audit MEDIUM-1 parity dao-worker === nam-dao-cf: loc sach 26 khoa rac (maLuot/origin/hsCode/href/link) va giu facts: [{ powerW: 20 }] -> TRUNG_CUA_TAT',
+    gopParityW === gopParityL
+    && JSON.stringify(trichParityW) === JSON.stringify(trichParityL)
+    && !/LUOT-888|LUOT-777|ATTR-LUOT|CN-SECRET|VN-SECRET|JP-SECRET|ATTR-CN|99998888|99997777|99996666|99995555|88887777|attr\.example|link\.example|noi-bo-secret/.test(gopParityL)
+    && gopParityL.includes('20W')
+    && gopParityL.includes('24V')
+    && ctFactsObjD1.body.trangThai === 'TRUNG_CUA_TAT' && ctFactsObjD1.body.maHs === '85011049'
+    && ctFactsObjLocal.trangThai === 'TRUNG_CUA_TAT' && ctFactsObjLocal.maHs === '85011049',
+    JSON.stringify({ gopParityW, gopParityL, ctFactsObjD1: ctFactsObjD1.body.trangThai, ctFactsObjLocal: ctFactsObjLocal.trangThai }));
+
+  // 16l. MEDIUM-2 (audit V1): chong ReDoS O(N^2) -> O(N) tren 'a-'.repeat(40000) < 50 ms
+  const chuoiRedos = 'a-'.repeat(40000);
+  const tRedosFnW0 = performance.now();
+  laChuoiRongNghia(chuoiRedos);
+  const dtRedosFnW = performance.now() - tRedosFnW0;
+  const tRedosFnL0 = performance.now();
+  laChuoiRongNghiaCfLocal(chuoiRedos);
+  const dtRedosFnL = performance.now() - tRedosFnL0;
+  const tRedosB0 = performance.now();
+  await goiBuoc0Ev({ ten: chuoiRedos });
+  const dtRedosB0 = performance.now() - tRedosB0;
+  ca('#2962 audit MEDIUM-2 chong ReDoS: a-.repeat(40000) chay O(N) < 50 ms tren laChuoiRongNghia (dao-worker + nam-dao-cf) & /buoc0',
+    dtRedosFnW < 50 && dtRedosFnL < 50 && dtRedosB0 < 50,
+    JSON.stringify({ dtRedosFnW: Number(dtRedosFnW.toFixed(2)), dtRedosFnL: Number(dtRedosFnL.toFixed(2)), dtRedosB0: Number(dtRedosB0.toFixed(2)) }));
+
+  // 16m. LOW-1 (audit V1): khong nhan doi attributes.evidence sang truong evidence rieng tren cua-worker & dieuPhoiCua5Dao
+  let payloadD1CuaAttrOnly = null;
+  let payloadD1CuaExplicitEv = null;
+  const envSpyLow1 = {
+    BAN_DU_LIEU: outEv.manifest.bundleSha,
+    CUA_BEARER_TOKEN: 'cua-ev-token',
+    __GOI_BAN_SAO: async (daoId, _tk, _path, payload) => {
+      if (daoId === 'dao_1_buoc0') {
+        if (!payloadD1CuaAttrOnly) payloadD1CuaAttrOnly = payload;
+        else payloadD1CuaExplicitEv = payload;
+        return { ok: true, cuaTatTrung: false, cauTruyVanCuaA: 'dây thun', ungVien: [{ ma4: '3926', kenh: 'K_THUONG_MAI', diem: 5 }] };
+      }
+      if (daoId === 'dao_4_goi_bac') return { ok: true, goiLuat: [] };
+      return { ok: true, ungVien: [] };
+    },
+  };
+  await cuaWorker.fetch(new Request('https://cua.example/tra', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer cua-ev-token' },
+    body: JSON.stringify({ ten: 'Dây thun T4024', attributes: { evidence: ['nhựa TPU'] } }),
+  }), envSpyLow1);
+  await cuaWorker.fetch(new Request('https://cua.example/tra', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer cua-ev-token' },
+    body: JSON.stringify({ ten: 'Dây thun T4024', evidence: ['nhựa TPU'] }),
+  }), envSpyLow1);
+
+  let payloadD1LocalAttrOnly = null;
+  let payloadD1LocalExplicitEv = null;
+  const spyGoiDaoLow1 = async (daoId, _tk, payload) => {
+    if (daoId === 'dao_1_buoc0') {
+      if (!payloadD1LocalAttrOnly) payloadD1LocalAttrOnly = payload;
+      else payloadD1LocalExplicitEv = payload;
+      return { cuaTatTrung: false, cauTruyVanCuaA: 'dây thun', ungVien: [{ ma4: '3926', kenh: 'K_THUONG_MAI', diem: 5 }] };
+    }
+    if (daoId === 'dao_4_goi_bac') return { goiLuat: [] };
+    return { ungVien: [] };
+  };
+  await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', attributes: { evidence: ['nhựa TPU'] }, bundleSha: outEv.manifest.bundleSha, goiDao: spyGoiDaoLow1 });
+  await dieuPhoiCua5Dao({ ten: 'Dây thun T4024', evidence: ['nhựa TPU'], bundleSha: outEv.manifest.bundleSha, goiDao: spyGoiDaoLow1 });
+  ca('#2962 audit LOW-1: khong nhan doi attributes.evidence sang truong evidence rieng; chi truyen evidence khi caller truyen tuong minh',
+    Boolean(payloadD1CuaAttrOnly?.attributes?.evidence)
+    && !Object.prototype.hasOwnProperty.call(payloadD1CuaAttrOnly, 'evidence')
+    && Array.isArray(payloadD1CuaExplicitEv?.evidence)
+    && !Object.prototype.hasOwnProperty.call(payloadD1CuaExplicitEv, 'attributes')
+    && Boolean(payloadD1LocalAttrOnly?.attributes?.evidence)
+    && !Object.prototype.hasOwnProperty.call(payloadD1LocalAttrOnly, 'evidence')
+    && Array.isArray(payloadD1LocalExplicitEv?.evidence)
+    && !Object.prototype.hasOwnProperty.call(payloadD1LocalExplicitEv, 'attributes'),
+    JSON.stringify({ payloadD1CuaAttrOnly, payloadD1CuaExplicitEv, payloadD1LocalAttrOnly, payloadD1LocalExplicitEv }));
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

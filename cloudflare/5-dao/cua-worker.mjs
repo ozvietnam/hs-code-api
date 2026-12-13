@@ -474,7 +474,12 @@ function macDinhGoiBanSao(env) {
 
   return async (daoId, tk, pathDuong, body) => {
     const headers = taoHeaders();
-    const bodyStr = JSON.stringify(body);
+    let bodyStr;
+    try {
+      bodyStr = JSON.stringify(body);
+    } catch {
+      bodyStr = tuanTuHoaAnToanKhoaDem(body);
+    }
 
     const binding = env?.[tk] || env?.[`DAO_${tk.toUpperCase()}`];
     if (binding && typeof binding.fetch === 'function') {
@@ -600,13 +605,42 @@ function cheThongTinPii(s) {
 
 const laObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const chuanFactsVao = (v) => (laObj(v) || Array.isArray(v) ? v : null);
-const chuanEvidenceVao = (body) => {
-  if (body?.evidence !== undefined && body.evidence !== null) return body.evidence;
-  if (laObj(body?.attributes) && body.attributes.evidence !== undefined && body.attributes.evidence !== null) {
-    return body.attributes.evidence;
+const chuanEvidenceVao = (body) => (body?.evidence !== undefined && body.evidence !== null ? body.evidence : null);
+
+function chuanHoaAnToanKhoaDem(node, { depth = 0, maxDepth = 4, maxItems = 40, seen = new WeakSet() } = {}) {
+  if (node === null || typeof node !== 'object') {
+    if (typeof node === 'string' && node.length > 2000) return node.slice(0, 2000);
+    if (typeof node === 'bigint') return String(node);
+    return node;
   }
-  return null;
-};
+  if (seen.has(node)) return '[CIRCULAR]';
+  if (depth >= maxDepth) return Array.isArray(node) ? '[MAX_DEPTH_ARR]' : '[MAX_DEPTH_OBJ]';
+  seen.add(node);
+  if (Array.isArray(node)) {
+    const n = Math.min(node.length, maxItems);
+    const out = [];
+    for (let i = 0; i < n; i += 1) {
+      out.push(chuanHoaAnToanKhoaDem(node[i], { depth: depth + 1, maxDepth, maxItems, seen }));
+    }
+    if (node.length > maxItems) out.push(`[TRUNCATED:${node.length}]`);
+    seen.delete(node);
+    return out;
+  }
+  const keys = Object.keys(node);
+  const n = Math.min(keys.length, maxItems);
+  const out = {};
+  for (let i = 0; i < n; i += 1) {
+    const k = keys[i];
+    out[k] = chuanHoaAnToanKhoaDem(node[k], { depth: depth + 1, maxDepth, maxItems, seen });
+  }
+  if (keys.length > maxItems) out.__truncatedKeys = keys.length;
+  seen.delete(node);
+  return out;
+}
+
+function tuanTuHoaAnToanKhoaDem(val) {
+  return JSON.stringify(chuanHoaAnToanKhoaDem(val));
+}
 
 async function chayChuoi5Dao({
   ten,
@@ -624,11 +658,7 @@ async function chayChuoi5Dao({
 }) {
   const thuocTinhSach = laObj(thuocTinh) ? thuocTinh : null;
   const attributesSach = laObj(attributes) ? attributes : null;
-  const evidenceSach = (evidence !== undefined && evidence !== null)
-    ? evidence
-    : (attributesSach && attributesSach.evidence !== undefined && attributesSach.evidence !== null
-      ? attributesSach.evidence
-      : null);
+  const evidenceSach = (evidence !== undefined && evidence !== null) ? evidence : null;
   const factsSach = chuanFactsVao(facts);
   const xacMinhSach = laObj(thuocTinhDaXacMinh) ? thuocTinhDaXacMinh : null;
   const dauVaoBuoc0 = {
@@ -1207,7 +1237,7 @@ export default {
       const factsVao = chuanFactsVao(body?.facts);
       const xacMinhVao = laObj(body?.thuocTinhDaXacMinh) ? body.thuocTinhDaXacMinh : null;
       const dauVetThuocTinh = (thuocTinhVao || attributesVao || evidenceVao !== null || factsVao || xacMinhVao)
-        ? JSON.stringify({
+        ? tuanTuHoaAnToanKhoaDem({
             t: thuocTinhVao,
             f: factsVao,
             x: xacMinhVao,
