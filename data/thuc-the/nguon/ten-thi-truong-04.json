@@ -1,0 +1,220 @@
+[
+ {
+  "id": "t04:g001",
+  "ten": "Sữa tách béo tiệt trùng UHT dạng lỏng không đường hàm lượng béo 0,5 phần trăm",
+  "moTa": "Sữa bò chưa cô đặc, chưa pha đường hoặc chất tạo ngọt, dạng lỏng đóng hộp 1 lít, hàm lượng chất béo 0,5 phần trăm",
+  "ma": "04011010",
+  "giaDinh": [
+   "Áp dụng Quy tắc 1: mặt hàng là sữa bò chưa cô đặc, chưa pha đường, dạng lỏng, hàm lượng béo 0,5 phần trăm, phù hợp mô tả nhóm 0401.",
+   "Áp dụng Quy tắc 6: chọn phân nhóm và mã 8 số phù hợp với đặc điểm dạng lỏng và hàm lượng béo không quá 1 phần trăm.",
+   "Hàng hóa là sữa tách béo tiệt trùng UHT dạng lỏng, không đường, hàm lượng chất béo 0,5 phần trăm, thuộc loại sữa và kem chưa cô đặc, chưa pha thêm đường hoặc chất tạo ngọt khác, dạng lỏng.",
+   "GIR 1: Sữa và kem, chưa cô đặc và chưa pha thêm đường hoặc chất tạo ngọt khác"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0401",
+    "trich": "Sữa và kem, chưa cô đặc và chưa pha thêm đường hoặc chất tạo ngọt khác\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06); "
+   },
+   {
+    "bac": 6,
+    "chon": "040110",
+    "trich": "- Có hàm lượng chất béo không quá 1% tính theo khối lượng:"
+   },
+   {
+    "bac": 8,
+    "chon": "04011010",
+    "trich": "- - Dạng lỏng"
+   }
+  ],
+  "moHinhA": "gh/gpt-4.1",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0401",
+    "trich": "Sữa và kem, chưa cô đặc và chưa pha thêm đường hoặc chất tạo ngọt khác\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06); "
+   },
+   {
+    "bac": 6,
+    "chon": "040110",
+    "trich": "- Có hàm lượng chất béo không quá 1% tính theo khối lượng:"
+   },
+   {
+    "bac": 8,
+    "chon": "04011010",
+    "trich": "- - Dạng lỏng"
+   }
+  ],
+  "moHinhB": "minimax/MiniMax-M2.7",
+  "miniMaxKhop": true,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t04:g002",
+  "ten": "Sữa bột tách kem không đường bao 25 kg hàm lượng chất béo 1 phần trăm",
+  "moTa": "Sữa bột gầy (skimmed milk powder) chưa pha thêm đường hoặc chất tạo ngọt, hàm lượng chất béo 1 phần trăm, đóng bao tịnh 25 kg",
+  "ma": "04021041",
+  "giaDinh": [
+   "Áp dụng Quy tắc 1: Hàng là sữa bột tách kem, chưa pha thêm đường, hàm lượng chất béo 1 phần trăm, phù hợp mô tả nhóm 04.02.",
+   "Áp dụng Quy tắc 6: Chọn đúng dòng 8 số dựa vào dạng bột, hàm lượng chất béo không quá 1,5 phần trăm, chưa pha thêm đường, đóng gói trên 20 kg.",
+   "Hàng là sữa bột gầy, không đường, hàm lượng chất béo 1 phần trăm, đóng bao 25 kg.",
+   "GIR 1: sữa và kem đã cô đặc hoặc đã pha thêm đường hoặc chất tạo ngọt khác"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0402",
+    "trich": "Sữa và kem, đã cô đặc hoặc đã pha thêm đường hoặc chất tạo ngọt khác\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06); "
+   },
+   {
+    "bac": 6,
+    "chon": "040210",
+    "trich": "- Dạng bột, hạt hoặc các thể rắn khác, có hàm lượng chất béo không quá 1,5% tính theo khối lượng:"
+   },
+   {
+    "bac": 7,
+    "chon": "0402104",
+    "trich": "- - Chưa pha thêm đường hoặc chất tạo ngọt khác:"
+   },
+   {
+    "bac": 8,
+    "chon": "04021041",
+    "trich": "- - - Đóng gói với khối lượng tịnh từ 20 kg trở lên"
+   }
+  ],
+  "moHinhA": "gh/gpt-4.1",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0402",
+    "trich": "Sữa và kem, đã cô đặc hoặc đã pha thêm đường hoặc chất tạo ngọt khác\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06);"
+   },
+   {
+    "bac": 6,
+    "chon": "040210",
+    "trich": "- Dạng bột, hạt hoặc các thể rắn khác, có hàm lượng chất béo không quá 1,5% tính theo khối lượng:"
+   },
+   {
+    "bac": 7,
+    "chon": "0402104",
+    "trich": "- - Chưa pha thêm đường hoặc chất tạo ngọt khác:"
+   },
+   {
+    "bac": 8,
+    "chon": "04021041",
+    "trich": "- - - Đóng gói với khối lượng tịnh từ 20 kg trở lên"
+   }
+  ],
+  "moHinhB": "minimax/MiniMax-M2.7",
+  "miniMaxKhop": true,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t04:g003",
+  "ten": "Bơ lạt tự nhiên tách từ sữa bò dạng khối 5 kg",
+  "moTa": "Bơ tự nhiên nguyên chất làm từ sữa bò, không phải chất phết từ bơ sữa, đóng khối 5 kg",
+  "ma": "04051000",
+  "giaDinh": [
+   "Áp dụng Quy tắc 1: mặt hàng là bơ tự nhiên nguyên chất làm từ sữa bò, phù hợp mô tả nhóm 04.05.",
+   "Áp dụng Quy tắc 6: chọn đúng dòng 8 số mô tả 'bơ' vì không phải chất phết từ bơ sữa hay loại khác.",
+   "Hàng hóa là bơ lạt tự nhiên, không pha trộn, không phải chất phết, dạng khối, phù hợp mô tả tại mã 04051000.",
+   "Theo GIR 1: sản phẩm thu được từ sữa bò"
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0405",
+    "trich": "Bơ và các chất béo và các loại dầu khác tách từ sữa; chất phết từ bơ sữa (dairy spreads)\n(a) Côn trùng không còn sống, không thích hợp sử dụng cho người (nhóm 05.11);"
+   },
+   {
+    "bac": 6,
+    "chon": "040510",
+    "trich": "- Bơ"
+   },
+   {
+    "bac": 8,
+    "chon": "04051000",
+    "trich": "- Bơ"
+   }
+  ],
+  "moHinhA": "gh/gpt-4.1",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0405",
+    "trich": "Bơ và các chất béo và các loại dầu khác tách từ sữa; chất phết từ bơ sữa (dairy spreads)\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06); "
+   },
+   {
+    "bac": 6,
+    "chon": "040510",
+    "trich": "- Bơ"
+   },
+   {
+    "bac": 8,
+    "chon": "04051000",
+    "trich": "- Bơ"
+   }
+  ],
+  "moHinhB": "minimax/MiniMax-M2.7",
+  "miniMaxKhop": true,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ },
+ {
+  "id": "t04:g004",
+  "ten": "Pho mát vân xanh Roquefort ủ men Penicillium roqueforti",
+  "moTa": "Pho mát vân xanh sản xuất từ men Penicillium roqueforti nguyên khối chưa xát nhỏ",
+  "ma": "04064000",
+  "giaDinh": [
+   "Áp dụng Quy tắc 1: phân loại theo mô tả mặt hàng phù hợp nhất với mô tả pháp lý của phân nhóm và nhóm.",
+   "Áp dụng Quy tắc 6: lựa chọn mã 8 số dựa trên mô tả chi tiết nhất phù hợp với đặc điểm hàng hóa.",
+   "Mặt hàng là pho mát vân xanh sản xuất từ men Penicillium roqueforti, nguyên khối, chưa xát nhỏ, phù hợp mô tả tại mã 04064000.",
+   "GIR 1: Phân loại theo đặc tính cấu tạo và thành phần của sản phẩm."
+  ],
+  "vetA": [
+   {
+    "bac": 4,
+    "chon": "0406",
+    "trich": "Pho mát và curd\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06); "
+   },
+   {
+    "bac": 6,
+    "chon": "040640",
+    "trich": "Pho mát vân xanh và pho mát khác có vân được sản xuất từ men Penicillium roqueforti"
+   },
+   {
+    "bac": 8,
+    "chon": "04064000",
+    "trich": "Pho mát vân xanh và pho mát khác có vân được sản xuất từ men Penicillium roqueforti"
+   }
+  ],
+  "moHinhA": "gh/gpt-4.1",
+  "vetB": [
+   {
+    "bac": 4,
+    "chon": "0406",
+    "trich": "Pho mát và curd\n(c) Các sản phẩm thu được từ sữa bằng cách thay thế một hoặc nhiều thành phần tự nhiên của sữa (ví dụ, chất béo butyric) bởi chất khác (ví dụ, chất béo oleic) (nhóm 19.01 hoặc 21.06); "
+   },
+   {
+    "bac": 6,
+    "chon": "040640",
+    "trich": "Pho mát vân xanh và pho mát khác có vân được sản xuất từ men Penicillium roqueforti"
+   },
+   {
+    "bac": 8,
+    "chon": "04064000",
+    "trich": "Pho mát vân xanh và pho mát khác có vân được sản xuất từ men Penicillium roqueforti"
+   }
+  ],
+  "moHinhB": "minimax/MiniMax-M2.7",
+  "miniMaxKhop": true,
+  "nguonTen": [
+   "khai-trien-chuan"
+  ]
+ }
+]

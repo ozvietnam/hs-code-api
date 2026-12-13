@@ -33,7 +33,7 @@ export const BO_CA_CHUAN_H4 = [
   {
     id: 'T1-04-chuong-chua-phu-tu-dien',
     tang: 'T1',
-    dauVao: { tenHang: 'Mật ong tự nhiên', chuongDuKien: '04' },
+    dauVao: { tenHang: 'Bộ linh kiện ô tô dạng rời CKD chưa lắp ráp', chuongDuKien: '98' },
     kyVong: {
       trangThai: TRANG_THAI_H4.CHUA_PHU_TU_DIEN,
       bacDaChungMinh: null,
