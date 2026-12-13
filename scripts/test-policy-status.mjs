@@ -64,9 +64,39 @@ check(
   { policyStatus: r0101.policyStatus, policyCheckStatus: r0101.policyCheckStatus },
 );
 
+for (const hs of ['73079910', '96170010']) {
+  const r = mapTaxLookup(hs);
+  check(
+    `#2956 ${hs} có cs nhưng hasActionablePolicy=false → RECORDED + CO_LUU_Y_DIEU_KIEN`,
+    r.policyStatus === 'RECORDED'
+      && r.hasActionablePolicy === false
+      && r.policyCheckStatus === 'CO_LUU_Y_DIEU_KIEN',
+    { policyStatus: r.policyStatus, policyCheckStatus: r.policyCheckStatus, policyLevel: r.policyLevel, hasActionablePolicy: r.hasActionablePolicy },
+  );
+}
+
+for (const hs of ['90131020', '85151911']) {
+  const r = mapTaxLookup(hs);
+  check(
+    `#2956 ${hs} trống cs nhưng reviewByName NOTICE → warning + CO_LUU_Y_DIEU_KIEN, không trỏ hsListings rỗng`,
+    r.policyStatus === 'NOT_RECORDED'
+      && r.reviewByName === true
+      && r.policyLevel === 'NOTICE'
+      && r.policyCheckStatus === 'CO_LUU_Y_DIEU_KIEN'
+      && r.policyNoteSeverity === 'warning'
+      && !r.hsListings
+      && !String(r.policyNoteVi || '').includes('CHƯA ghi nhận')
+      && !String(r.policyNoteVi || '').includes('hsListings'),
+    { policyStatus: r.policyStatus, policyCheckStatus: r.policyCheckStatus, policyLevel: r.policyLevel, policyNoteSeverity: r.policyNoteSeverity, policyNoteVi: r.policyNoteVi },
+  );
+}
+
 let totalAll = 0;
 let badCheckStatus = 0;
+let blockingStatusMismatch = 0;
+let nonBlockingPromoted = 0;
 let actionableNoteConflict = 0;
+let phantomListingsRef = 0;
 let statusInvariantMismatch = 0;
 for (const rec of Object.values(taxData)) {
   totalAll += 1;
@@ -74,19 +104,25 @@ for (const rec of Object.values(taxData)) {
   const expectedStatus = String(rec.cs || '').trim() ? 'RECORDED' : 'NOT_RECORDED';
   if (m.policyStatus !== expectedStatus) statusInvariantMismatch += 1;
   if (!VALID_CHECK_STATUS.has(m.policyCheckStatus)) badCheckStatus += 1;
+  if (m.policyLevel === 'BLOCKING' && m.policyCheckStatus !== 'DA_CO_CHINH_SACH_BAT_BUOC') blockingStatusMismatch += 1;
+  if (m.policyLevel !== 'BLOCKING' && m.policyCheckStatus === 'DA_CO_CHINH_SACH_BAT_BUOC') nonBlockingPromoted += 1;
   if (m.hasActionablePolicy === true && String(m.policyNoteVi || '').includes('CHƯA ghi nhận')) {
     actionableNoteConflict += 1;
   }
+  const hasListings = Array.isArray(m.hsListings) && m.hsListings.length > 0;
+  if (!hasListings && String(m.policyNoteVi || '').includes('hsListings')) {
+    phantomListingsRef += 1;
+  }
 }
 check(
-  `#2956 toàn biểu ${totalAll} mã: 0 mã hasActionablePolicy ghi CHƯA ghi nhận`,
-  totalAll === 11871 && actionableNoteConflict === 0,
-  { totalAll, actionableNoteConflict },
+  `#2956 toàn biểu ${totalAll} mã: 0 mã hasActionablePolicy ghi CHƯA ghi nhận và 0 mã không có hsListings trỏ hsListings`,
+  totalAll === 11871 && actionableNoteConflict === 0 && phantomListingsRef === 0,
+  { totalAll, actionableNoteConflict, phantomListingsRef },
 );
 check(
-  `#2956 toàn biểu ${totalAll} mã: mọi mã có policyCheckStatus chuẩn và giữ bất biến policyStatus`,
-  totalAll === 11871 && badCheckStatus === 0 && statusInvariantMismatch === 0,
-  { totalAll, badCheckStatus, statusInvariantMismatch },
+  `#2956 toàn biểu ${totalAll} mã: DA_CO_CHINH_SACH_BAT_BUOC khớp đúng policyLevel=BLOCKING, mọi mã có policyCheckStatus chuẩn và giữ bất biến policyStatus`,
+  totalAll === 11871 && badCheckStatus === 0 && blockingStatusMismatch === 0 && nonBlockingPromoted === 0 && statusInvariantMismatch === 0,
+  { totalAll, badCheckStatus, blockingStatusMismatch, nonBlockingPromoted, statusInvariantMismatch },
 );
 
 console.log(`\n${pass} passed, ${fail} failed`);
