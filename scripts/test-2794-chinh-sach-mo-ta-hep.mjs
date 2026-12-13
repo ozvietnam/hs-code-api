@@ -218,5 +218,87 @@ console.log('4. Quét toàn biểu 11.871 mã (tắt vs bật)');
     downgradedNamedLine === 0 && downgradedTotal > 0, { downgradedTotal, downgradedNamedLine });
 }
 
+// 5. #2957 Mục 5 — 41/2026/TT-BXD ống/phụ tùng cấp thoát nước & công trình dẫn nước trên dòng chung "Loại khác" (73071900, 73030019)
+console.log('5. #2957 Mục 5: 41/2026/TT-BXD cấp thoát nước / công trình dẫn nước + kiểm ReDoS 40.000 từ');
+{
+  // 5a. Khi cờ TẮT: 73071900 & 73030019 giữ nguyên BLOCKING & không gắn dieuKienMoTa
+  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+  for (const name of [null, 'Chạc chia 3 khí nén sắt ren 1/4']) {
+    const rOff = buildTaxLookup('73071900', { origin: 'CN', name });
+    const l41Off = (rOff.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
+    check(`cờ TẮT 73071900 (name=${name ? 'khí nén' : 'rỗng'}): giữ BLOCKING & không gắn dieuKienMoTa`,
+      rOff.policyLevel === 'BLOCKING' && rOff.hasActionablePolicy === true && l41Off?.level === 'BLOCKING' && !l41Off?.dieuKienMoTa,
+      { level: rOff.policyLevel, l41Off });
+  }
+
+  // 5b. Khi cờ BẬT: 73071900 & 73030019 hàng công nghiệp/rỗng hạ NOTICE kèm dieuKienMoTa
+  process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
+  for (const name of [null, 'Chạc chia 3 khí nén sắt ren 1/4']) {
+    const r7307 = buildTaxLookup('73071900', { origin: 'CN', name });
+    const l41 = (r7307.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
+    check(`cờ BẬT 73071900 (name=${name ? 'khí nén' : 'rỗng'}): hạ NOTICE, hasActionablePolicy === false, kèm dieuKienMoTa`,
+      r7307.policyLevel === 'NOTICE'
+        && r7307.hasActionablePolicy === false
+        && l41?.level === 'NOTICE'
+        && /công trình dẫn nước/i.test(l41?.dieuKienMoTa || ''),
+      { level: r7307.policyLevel, actionable: r7307.hasActionablePolicy, l41 });
+  }
+
+  const r7303 = buildTaxLookup('73030019', { origin: 'CN', name: 'Ống gang đúc dẫn khí nén công nghiệp' });
+  const l41_7303 = (r7303.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
+  check('cờ BẬT 73030019 (ống gang khí nén): hạ NOTICE, hasActionablePolicy === false, kèm dieuKienMoTa',
+    r7303.policyLevel === 'NOTICE'
+      && r7303.hasActionablePolicy === false
+      && l41_7303?.level === 'NOTICE'
+      && /công trình dẫn nước/i.test(l41_7303?.dieuKienMoTa || ''),
+    { level: r7303.policyLevel, actionable: r7303.hasActionablePolicy, l41_7303 });
+
+  // 5c. Ca ngược an toàn: giữ BLOCKING khi hàng là ống/phụ tùng cấp thoát nước, công trình dẫn nước, ván dăm 44101100, hoặc dòng đích danh 39174000
+  for (const [hs, name] of [
+    ['73071900', 'Phụ tùng nối bằng gang dẻo dùng cho các công trình dẫn nước'],
+    ['73071900', 'Ống dẫn nước sinh hoạt cấp thoát nước đô thị'],
+    ['73030019', 'Ống gang dẻo dùng cho công trình dẫn nước'],
+  ]) {
+    const rNuoc = buildTaxLookup(hs, { origin: 'CN', name });
+    const l41Nuoc = (rNuoc.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
+    check(`ca ngược ${hs} "${name.slice(0, 36)}…": giữ BLOCKING & hasActionablePolicy === true`,
+      rNuoc.policyLevel === 'BLOCKING' && rNuoc.hasActionablePolicy === true && l41Nuoc?.level === 'BLOCKING',
+      { level: rNuoc.policyLevel, actionable: rNuoc.hasActionablePolicy, l41Nuoc });
+  }
+
+  for (const hs of ['44101100', '39174000']) {
+    const rKhac = buildTaxLookup(hs, { origin: 'CN' });
+    const l41Khac = (rKhac.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
+    check(`ca ngược ${hs} (41/2026/TT-BXD không thuộc diện hạ): giữ BLOCKING & hasActionablePolicy === true`,
+      rKhac.policyLevel === 'BLOCKING' && rKhac.hasActionablePolicy === true && l41Khac?.level === 'BLOCKING',
+      { level: rKhac.policyLevel, actionable: rKhac.hasActionablePolicy, l41Khac });
+  }
+
+  // Đồng bộ cột cs nếu dẫn 41/2026/TT-BXD
+  const listingBxd41 = {
+    soHieu: '41/2026/TT-BXD',
+    active: true,
+    match: { level: 'HS8', code: '73071900' },
+    moTa: 'Ống và phụ tùng (phụ kiện ghép nối): Bằng gang dẻo dùng cho các công trình dẫn nước',
+    loaiTacDong: 'KIEM_TRA_CHAT_LUONG',
+  };
+  const syncBxd = classifyPolicy('SPHH VLXD nhóm 2 (41/2026/TT-BXD) KTCL', null, [listingBxd41], [], { hangText: 'Chạc chia 3 khí nén sắt ren 1/4' });
+  const csBxd = syncBxd.policyLines.find((l) => l.rule === 'CS_THEO_MO_TA_HEP');
+  check('đồng bộ cột cs dẫn 41/2026/TT-BXD khi bị hạ mô tả hẹp: hạ CS_THEO_MO_TA_HEP (NOTICE)',
+    syncBxd.policyLevel === 'NOTICE' && csBxd?.level === 'NOTICE' && /dẫn nước/i.test(csBxd?.dieuKienMoTa || ''),
+    { level: syncBxd.policyLevel, csBxd });
+
+  // 5d. Quy tắc 6b ReDoS: 40.000 từ bất lợi < 2000 ms
+  const tuBatLoi = Array.from({ length: 40000 }, (_, i) => (i % 3 === 0 ? 'cấp' : i % 3 === 1 ? 'thoát' : 'dẫn')).join(' ');
+  const t0 = performance.now();
+  const rRedos = buildTaxLookup('73071900', { origin: 'CN', name: tuBatLoi });
+  const elapsedMs = performance.now() - t0;
+  check(`ReDoS 40.000 từ trên 73071900: ${elapsedMs.toFixed(1)} ms (< 2000 ms)`,
+    elapsedMs < 2000 && rRedos.policyLevel === 'NOTICE',
+    { elapsedMs: Number(elapsedMs.toFixed(1)), level: rRedos.policyLevel });
+
+  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
