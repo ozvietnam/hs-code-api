@@ -60,8 +60,11 @@ kiem('thép đã mạ rộng 1200 mm: bác 72.08, 72.09 (chưa phủ mạ), bác
   bac(['7208', '7209', '7210', '7212'], 'Thép cuộn không hợp kim, cán phẳng, mạ kẽm, chiều rộng 1200 mm') === '7208:PHU_MA,7209:PHU_MA,7212:CHIEU_RONG');
 kiem('chiều rộng đúng 600 mm thuộc "từ 600 mm trở lên": giữ 72.10, bác 72.12; 599 mm thì ngược lại',
   bac(['7210', '7212'], 'thép mạ kẽm chiều rộng 600 mm') === '7212:CHIEU_RONG' && bac(['7210', '7212'], 'thép mạ kẽm chiều rộng 599 mm') === '7210:CHIEU_RONG');
-kiem('thép cán phẳng: bác nhóm dây 72.17, thanh que 72.13, bán thành phẩm 72.07; giữ ống 73.06 (không ràng)',
-  bac(['7217', '7213', '7207', '7306', '7210'], 'Thép cuộn cán phẳng mạ kẽm') === '7217:DANG_THEP,7213:DANG_THEP,7207:DANG_THEP');
+kiem('trục dạng thép CHỈ HỎI: khai "cán phẳng" không làm mất nhóm thanh và que 72.28, dây 72.17, bán thành phẩm 72.07 (ca thật 857/TB-TCHQ)',
+  bac(['7217', '7213', '7207', '7228', '7306', '7225'], 'Thép hợp kim cán phẳng (hàm lượng C ≈ 0,12%, Cr ≈ 0,23%, Ni ≈ 3,14% tính theo trọng lượng)') === '');
+kiem('mọi trục đánh dấu chiHoi không bao giờ xuất hiện trong danh sách bác',
+  S.TRUC_TRANG_THAI.filter((t) => t.chiHoi).map((t) => t.ten).sort().join() === 'DANG_THEP,LOAI_THEP'
+  && !S.soiTruc(uv('7204', '7207', '7213', '7216', '7217', '7219', '7225', '7228', '7229'), 'Thép không gỉ cán phẳng dạng cuộn, dây thép hợp kim, phế liệu').biBac.some((x) => ['DANG_THEP', 'LOAI_THEP'].includes(x.truc)));
 kiem('vải dệt kim: bác 52.08 (dệt thoi), giữ 60.05; vải 250 g/m2 dệt thoi: bác 52.08 (không quá 200), giữ 52.09',
   bac(['5208', '6005'], 'Vải dệt kim đan dọc từ bông') === '5208:KIEU_DET' && bac(['5208', '5209'], 'Vải dệt thoi từ bông, trọng lượng 250 g/m2') === '5208:DINH_LUONG');
 kiem('thịt đông lạnh: bác 02.01 (tươi hoặc ướp lạnh), giữ 02.02', bac(['0201', '0202'], 'Thịt trâu không xương đông lạnh') === '0201:BAO_QUAN');
