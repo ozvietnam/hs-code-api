@@ -961,7 +961,7 @@
       }
     },
     {
-      "attribute": "motorOutputVoltageBand",
+      "attribute": "outputVoltageVdc",
       "type": "enum",
       "domain": [
         "dc24To120v",
@@ -1072,7 +1072,7 @@
       }
     },
     {
-      "attribute": "motorOutputCurrentBand",
+      "attribute": "outputCurrentA",
       "type": "enum",
       "domain": [
         "a300To500",
@@ -1679,8 +1679,8 @@
         "assemblyScope": "completePanel",
         "panelVoltage": "lte1000v",
         "lvPanelClass": "motorController",
-        "motorOutputVoltageBand": "dc24To120v",
-        "motorOutputCurrentBand": "a300To500"
+        "outputVoltageVdc": "dc24To120v",
+        "outputCurrentA": "a300To500"
       },
       "hs": "85371040",
       "gir": "GIR 6",
@@ -1694,7 +1694,7 @@
         "assemblyScope": "completePanel",
         "panelVoltage": "lte1000v",
         "lvPanelClass": "motorController",
-        "motorOutputVoltageBand": "outsideDc24To120v"
+        "outputVoltageVdc": "outsideDc24To120v"
       },
       "hs": "85371099",
       "gir": "GIR 6",
@@ -1708,7 +1708,7 @@
         "assemblyScope": "completePanel",
         "panelVoltage": "lte1000v",
         "lvPanelClass": "motorController",
-        "motorOutputCurrentBand": "outsideA300To500"
+        "outputCurrentA": "outsideA300To500"
       },
       "hs": "85371099",
       "gir": "GIR 6",

@@ -788,6 +788,12 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
     t8537.rules.length >= 15 && t8537.rules.every((r) => r.when && Object.keys(r.when).length > 0),
     `rules=${t8537.rules.length}`
   );
+  const attrs8537 = new Set(t8537.inputs.map((i) => i.attribute));
+  check(
+    '#2958 8537 giữ nguyên 4 tên khóa anh-xa-cu (panelVoltage, outputVoltageVdc, outputCurrentA, controlBoardRole)',
+    ['panelVoltage', 'outputVoltageVdc', 'outputCurrentA', 'controlBoardRole'].every((k) => attrs8537.has(k)),
+    `attrs=${[...attrs8537].join(',')}`
+  );
 
   // S8 + S5 + sạch 0 mã HS trong labelVi, questionVi, optionsVi và detect
   const reMaHsCam8537 = /\b8[45]\d{2}\b|\b853[5-8]\.\d{2}|\b84\.(?:15|18|50|71|86)\b|\b85\.(?:04|08|09|16|17|25|26|3[5-8]|43)\b|\b90\.32\b|\b91\.07\b|\.\d{2}\b/;
