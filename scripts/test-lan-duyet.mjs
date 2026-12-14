@@ -16,6 +16,8 @@ kiem('danh sách tệp rỗng không được coi là làn 0', lan() === 1 && ph
 
 // ── Làn 2: cửa một chiều theo đường dẫn ──
 kiem('khoá và CI: làn 2', lan('.github/qt-duyet/qt-duyet.mjs') === 2 && lan('.github/workflows/test-all.yml') === 2);
+kiem('chính bộ xếp làn là làn 2: PR sửa scripts/lan-duyet.mjs không tự xếp mình vào làn 1', lan('scripts/lan-duyet.mjs') === 2 && JSON.stringify(phanLan({ tep: ['scripts/lan-duyet.mjs'] }).lyDo) === JSON.stringify([{ tep: 'scripts/lan-duyet.mjs', luat: 'KHOA_VA_CI' }]));
+kiem('CA NGƯỢC: tệp test của bộ xếp làn và tệp tên gần giống vẫn là làn 1', lan('scripts/test-lan-duyet.mjs') === 1 && lan('scripts/lan-duyet.mjs.bak') === 1 && lan('x/scripts/lan-duyet.mjs') === 1);
 kiem('triển khai: làn 2', lan('Dockerfile') === 2 && lan('package.json') === 2 && lan('package-lock.json') === 2 && lan('server.js') === 2);
 kiem('mở đường vào: làn 2', lan('routes.json') === 2 && lan('lib/public-access.js') === 2 && lan('lib/auth.js') === 2 && lan('lib/cors.js') === 2 && lan('lib/public-llm.js') === 2 && lan('lib/public-llm-meter.js') === 2);
 kiem('quyền riêng tư và chuỗi mô hình: làn 2', lan('lib/llm-privacy.js') === 2 && lan('lib/privacy-filter.js') === 2 && lan('lib/llm-tier.js') === 2 && lan('lib/llm.mjs') === 2);

@@ -38,7 +38,7 @@ Bảy PR làn 2 đều thuộc nhóm mở đường vào (`routes.json`, `lib/pu
 
    | Mã lý do | Gồm |
    |---|---|
-   | `KHOA_VA_CI` | `.github/` (khoá duyệt, cổng bảo vệ, quy trình CI) |
+   | `KHOA_VA_CI` | `.github/` (khoá duyệt, cổng bảo vệ, quy trình CI) và `scripts/lan-duyet.mjs` (chính bộ xếp làn: cổng CI chạy tệp này, nới nó là nới cổng; thêm 14/12/2026) |
    | `TRIEN_KHAI` | `Dockerfile`, `docker-compose*`, `package.json`, `package-lock.json`, `server.js` |
    | `MO_DUONG_VAO` | `routes.json`, `lib/auth.js`, `lib/cors.js`, `lib/public-access.js`, `lib/public-llm.js`, `lib/public-llm-meter.js` |
    | `RIENG_TU_VA_CHUOI_MO_HINH` | `lib/llm-privacy.js`, `lib/privacy-filter.js`, `lib/llm-tier.js`, `lib/llm.mjs` |
@@ -93,6 +93,7 @@ Lời CEO (chép lại, thêm dấu): "đồng ý cả ba điểm theo kiến ng
 - Số đo lấy trong một tuần, phần lớn PR là của các trạm `agy`; tuần khác có thể khác.
 - Phép đo chưa đếm được PR làn 2 vì bật sẵn cờ (`23` PR chạm bảng cờ chưa so hai bản).
 - "Giờ chờ gộp" tính từ lúc mở PR, gồm cả thời gian PR còn là bản nháp.
+- **Dòng duyệt làn 2 không có chữ ký.** Khác với `MAC-AGY-DUYET` (chữ ký `ed25519`), dòng `GD-DUYET-LAN-2 <sha>` chỉ là chữ. Cổng CI (PR #3023) chỉ nhận dòng này từ tài khoản có quyền trên kho (chủ kho, thành viên, cộng tác viên), nên người ngoài không tự duyệt được. Nhưng mọi trạm của công ty dùng chung một tài khoản GitHub, nên giữa các trạm với nhau dòng này dựa trên kỷ luật: chỉ phiên Giám đốc dự án được viết, và không viết cho PR của chính mình. Muốn chặt hơn thì cần một khoá ký riêng cho vai này; chưa làm.
 - **Người duyệt làn 2 là một phiên AI.** Nó đọc được mã và chạy lại được số đo, nhưng có thể sai như mọi người soát; hai lớp còn lại (trạm khác soát độc lập, chữ ký của Quản trị) vẫn giữ nguyên, và các cổng máy vẫn là lớp chính.
 - Phiên Giám đốc dự án có thể bị thay bằng phiên khác; quyền duyệt gắn với vai, không gắn với một phiên cụ thể. Phiên mới phải đọc ADR này trước khi duyệt.
 - Người có quyền quản trị kho vẫn tắt được bảo vệ nhánh; ADR này, như ADR-0015, chỉ chặn gộp vội và gộp nhầm.

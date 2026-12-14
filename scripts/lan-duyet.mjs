@@ -17,11 +17,13 @@ import { fileURLToPath } from 'node:url';
 import { thuocVungKhoa } from '../.github/qt-duyet/qt-duyet.mjs';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const PHIEN_BAN = 'lan-duyet@1';
+export const PHIEN_BAN = 'lan-duyet@2';
 
 /** Cửa một chiều theo đường dẫn. Mỗi mục: [biểu thức, mã lý do]. */
 export const LAN_2 = [
   [/^\.github\//, 'KHOA_VA_CI'],
+  // Chính bộ xếp làn: cổng CI `lan-duyet` chạy tệp này, nên nới nó là nới cổng. Không để nó tự xếp mình vào làn 1.
+  [/^scripts\/lan-duyet\.mjs$/, 'KHOA_VA_CI'],
   [/^Dockerfile/, 'TRIEN_KHAI'], [/^docker-compose/, 'TRIEN_KHAI'], [/^package(-lock)?\.json$/, 'TRIEN_KHAI'], [/^server\.js$/, 'TRIEN_KHAI'],
   [/^routes\.json$/, 'MO_DUONG_VAO'], [/^lib\/auth\.js$/, 'MO_DUONG_VAO'], [/^lib\/cors\.js$/, 'MO_DUONG_VAO'], [/^lib\/public-access\.js$/, 'MO_DUONG_VAO'], [/^lib\/public-llm(-meter)?\.js$/, 'MO_DUONG_VAO'],
   [/^lib\/llm-privacy\.js$/, 'RIENG_TU_VA_CHUOI_MO_HINH'], [/^lib\/privacy-filter\.js$/, 'RIENG_TU_VA_CHUOI_MO_HINH'], [/^lib\/llm-tier\.js$/, 'RIENG_TU_VA_CHUOI_MO_HINH'], [/^lib\/llm\.mjs$/, 'RIENG_TU_VA_CHUOI_MO_HINH'],
