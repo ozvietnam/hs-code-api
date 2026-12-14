@@ -191,6 +191,33 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
       apFil.conSong.join() === filMa && apFil.biLoai.map((b) => b.ma).join() === stpMa
       && apStp.conSong.join() === stpMa && apStp.biLoai.map((b) => b.ma).join() === filMa);
   }
+  for (const [cap, thMa, ttMa] of [[['5402', '5403'], '5402', '5403'], [['5404', '5405'], '5404', '5405'], [['5407', '5408'], '5407', '5408'], [['5501', '5502'], '5501', '5502'], [['5503', '5504'], '5503', '5504'], [['5512', '5516'], '5512', '5516']]) {
+    const r = C.hopNhatCauHoi({ ungVien: cap, moTa: 'Sản phẩm xơ sợi nhân tạo', nguon: ['SOI_TRUC'] });
+    const q = r.cauCoTheHoi.find((c) => c.khoa === 'truc:NGUON_XO_NHAN_TAO');
+    const optTh = q && q.luaChon.find((o) => o.value === 'XO_TONG_HOP');
+    const optTt = q && q.luaChon.find((o) => o.value === 'XO_TAI_TAO');
+    const vp = kiemCauHoiS8(r, cap);
+    kiem(`truc:NGUON_XO_NHAN_TAO trên ${cap.join('/')}: nhãn S8 sạch (0 mã HS, đơn câu DU_KIEN, không hai vế), tách đúng nhánh và đạt kiemCauHoi 0 vi phạm`,
+      Boolean(q) && q.nguon === 'SOI_TRUC' && q.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(q.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(q.noiDung)
+      && !C.laCauHaiVe(q) && !C.laCauHaiVe({ noiDung: q.noiDung, luaChon: [{ value: 'CO' }, { value: 'KHONG' }] })
+      && optTh && optTh.labelVi === 'Xơ sợi tổng hợp' && optTh.giu.join() === thMa
+      && optTt && optTt.labelVi === 'Xơ sợi tái tạo' && optTt.giu.join() === ttMa
+      && vp.length === 0,
+      vp.join(', '));
+    const apTh = C.apDungTraLoi(cap, q, 'XO_TONG_HOP');
+    const apTt = C.apDungTraLoi(cap, q, 'XO_TAI_TAO');
+    kiem(`truc:NGUON_XO_NHAN_TAO trên ${cap.join('/')}: áp câu trả lời giữ đúng nhóm`,
+      apTh.conSong.join() === thMa && apTh.biLoai.map((b) => b.ma).join() === ttMa
+      && apTt.conSong.join() === ttMa && apTt.biLoai.map((b) => b.ma).join() === thMa);
+  }
+  {
+    const r6212 = C.hopNhatCauHoi({ ungVien: ['6212', '5208'], moTa: 'Áo nịt ngực', nguon: ['SOI_TRUC'] });
+    const vp6212 = kiemCauHoiS8(r6212, ['6212', '5208']);
+    kiem('SOI_TRUC S8 hồi quy 62.12/52.08: không còn sinh câu rác KIEU_DET khi 62.12 không ràng dệt kim và đạt 0 vi phạm S8',
+      vp6212.length === 0 && !r6212.cauCoTheHoi.some((c) => c.khoa === 'truc:KIEU_DET'),
+      vp6212.join(', '));
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);

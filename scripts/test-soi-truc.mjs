@@ -323,7 +323,7 @@ kiem('CHAI_XO đọc đúng dữ kiện dương tính tiếng Việt/Anh (CHUA_C
   && bac(['5101', '5102', '5105'], 'Lông cừu đã chải kỹ') === '5101:CHAI_XO,5102:CHAI_XO'
   && bac(['5201', '5203'], 'Cotton, not carded or combed') === '5203:CHAI_XO'
   && bac(['5201', '5203'], 'Cotton, carded') === '5201:CHAI_XO'
-  && bac(['5503', '5504', '5506', '5507'], 'Xơ staple tổng hợp chưa qua chải thô') === '5506:CHAI_XO,5507:CHAI_XO'
+  && bac(['5503', '5504', '5506', '5507'], 'Xơ staple tổng hợp chưa qua chải thô') === '5504:NGUON_XO_NHAN_TAO,5506:CHAI_XO,5507:CHAI_XO'
   && bac(['5503', '5506'], 'Xơ staple tổng hợp đã chải thô') === '5503:CHAI_XO'
   && S.soiTruc(uv('5201', '5203'), 'Xơ bông').cauHoi.some((c) => c.truc === 'CHAI_XO'));
 kiem('CHAI_XO chặn sạch chưa/không chải kỹ đứng riêng (uncombed sliver thuộc 52.03), phủ định hai chiều có không/chưa, gạch nối/ngoặc, máy móc và từ không liên quan',
@@ -749,7 +749,7 @@ kiem('FILAMENT_HAY_STAPLE đọc đúng dữ kiện ghi rõ, bác chéo sạch C
   && bac(['5401', '5508'], 'Chỉ khâu làm từ sợi filament nhân tạo') === '5508:FILAMENT_HAY_STAPLE'
   && bac(['5401', '5508'], 'Chỉ khâu làm từ xơ staple nhân tạo') === '5401:FILAMENT_HAY_STAPLE'
   && bac(['5402', '5404', '5501', '5505', '5509'], 'Sợi filament tổng hợp chưa đóng gói bán lẻ') === '5509:FILAMENT_HAY_STAPLE'
-  && bac(['5407', '5408', '5512', '5515', '5516'], 'Vải dệt thoi từ xơ staple tái tạo') === '5407:FILAMENT_HAY_STAPLE,5408:FILAMENT_HAY_STAPLE'
+  && bac(['5407', '5408', '5512', '5515', '5516'], 'Vải dệt thoi từ xơ staple tái tạo') === '5407:FILAMENT_HAY_STAPLE,5408:FILAMENT_HAY_STAPLE,5512:NGUON_XO_NHAN_TAO,5515:NGUON_XO_NHAN_TAO'
   && S.soiTruc(uv('5401', '5508'), 'Chỉ khâu nhân tạo').cauHoi.some((c) => c.truc === 'FILAMENT_HAY_STAPLE')
   && S.soiTruc(uv('5407', '5512'), 'Vải dệt thoi polyester').cauHoi.some((c) => c.truc === 'FILAMENT_HAY_STAPLE'));
 kiem('FILAMENT_HAY_STAPLE chặn vải pha cả hai (TB-TCHQ 2471/2618/2915/4115/521), câu hai chiều, phủ định và hàng ngoài dệt (in 3D, bóng đèn, ghim bấm)',
@@ -792,13 +792,167 @@ kiem('FILAMENT_HAY_STAPLE chặn vải pha cả hai (TB-TCHQ 2471/2618/2915/4115
     'Ghim bấm giấy staple số 10 và máy bấm stapler',
   ].every((m) => !('FILAMENT_HAY_STAPLE' in dk(m).trangThai) && !bac(['5401', '5402', '5407', '5508', '5509', '5512', '5514', '5515', '5516'], m).includes('FILAMENT_HAY_STAPLE')));
 
+// ── 5i. Sửa khớp nhầm KIEU_DET (7 nhóm phi-dệt) và mở rộng NGUON_XO_NHAN_TAO (19 nhóm Ch.54–55) (#2989) ───────
+const KY_VONG_DET_THOI = ['5007', '5111', '5112', '5113', '5208', '5209', '5210', '5211', '5212', '5309', '5310', '5311', '5407', '5408', '5512', '5513', '5514', '5515', '5516', '5809'];
+const KY_VONG_DET_KIM = ['6001', '6002', '6003', '6004', '6005', '6006', '6101', '6102', '6103', '6104', '6105', '6106', '6107', '6108', '6109', '6110', '6111', '6112', '6113', '6114', '6115', '6116', '6117'];
+const BAY_NHOM_LOI_KIEU_DET = ['6212', '7316', '8447', '8485', '8487', '8548', '9817'];
+const nhomDetThoiBieu = dsMa4.filter((m) => tt(m, 'KIEU_DET') === 'DET_THOI');
+const nhomDetKimBieu = dsMa4.filter((m) => tt(m, 'KIEU_DET') === 'DET_KIM');
+const nhomKhongDetBieu = dsMa4.filter((m) => tt(m, 'KIEU_DET') === 'KHONG_DET');
+kiem('KIEU_DET giữ đủ 23/23 nhóm DET_KIM Ch.60–61 và 20/20 nhóm DET_THOI, xóa sạch 7/7 nhóm khớp nhầm (62.12, 73.16, 84.47, 84.85, 84.87, 85.48, 98.17) và 0 nhóm phi-dệt',
+  nhomDetKimBieu.join(',') === KY_VONG_DET_KIM.join(',')
+  && nhomDetThoiBieu.join(',') === KY_VONG_DET_THOI.join(',')
+  && nhomKhongDetBieu.length === 0
+  && BAY_NHOM_LOI_KIEU_DET.every((m) => tt(m, 'KIEU_DET') === ''),
+  `detKim=${nhomDetKimBieu.join(',')} | detThoi=${nhomDetThoiBieu.join(',')} | khongDet=${nhomKhongDetBieu.join(',')}`);
+kiem('KIEU_DET hồi quy 7/7 nhóm phi-dệt: "Áo nịt ngực vải dệt thoi" không còn bác oan 62.12, máy móc/neo móc/máy dệt kim không bị bác, chữ "dệt móc"/"bằng vải móc" vẫn nhận DET_KIM',
+  bac(['6212'], 'Áo nịt ngực vải dệt thoi') === ''
+  && bac(['6212', '6109'], 'Áo nịt ngực vải dệt thoi') === '6109:KIEU_DET'
+  && bac(BAY_NHOM_LOI_KIEU_DET, 'Sản phẩm bằng vải dệt thoi') === ''
+  && bac(BAY_NHOM_LOI_KIEU_DET, 'Vải không dệt') === ''
+  && [...S.rangBuocCuaNhom('Khăn dệt móc').trangThai.KIEU_DET.chapNhan].join(',') === 'DET_KIM'
+  && [...S.rangBuocCuaNhom('Túi làm bằng vải móc').trangThai.KIEU_DET.chapNhan].join(',') === 'DET_KIM'
+  && !('KIEU_DET' in S.rangBuocCuaNhom('Máy dệt kim tròn').trangThai)
+  && !('KIEU_DET' in S.rangBuocCuaNhom('Máy dệt móc tự động').trangThai)
+  && !('KIEU_DET' in S.rangBuocCuaNhom('Áo nịt ngực được làm hoặc không được làm từ dệt kim hoặc móc').trangThai)
+  && !('KIEU_DET' in S.rangBuocCuaNhom('Vải tuyn, không bao gồm vải dệt thoi, dệt kim hoặc móc').trangThai)
+  && !('KIEU_DET' in S.rangBuocCuaNhom('Máy sản xuất sản phẩm không dệt').trangThai));
+
+const KY_VONG_XO_TONG_HOP = ['5402', '5404', '5407', '5501', '5503', '5506', '5509', '5512', '5513', '5514', '5515'];
+const KY_VONG_XO_TAI_TAO = ['5403', '5405', '5408', '5502', '5504', '5507', '5510', '5516'];
+const KY_VONG_NGUON_XO = [...KY_VONG_XO_TONG_HOP, ...KY_VONG_XO_TAI_TAO].sort();
+const NAM_NHOM_NHAN_TAO = ['5401', '5406', '5505', '5508', '5511'];
+const nhomPhuNguonXoBieu = dsMa4.filter((m) => 'NGUON_XO_NHAN_TAO' in rb(m).trangThai);
+kiem('NGUON_XO_NHAN_TAO phủ chính xác 19/19 nhóm Ch.54–55 (11 XO_TONG_HOP, 8 XO_TAI_TAO), giữ 5 nhóm "nhân tạo" không ràng và 0 nhóm ngoài Ch.54–55',
+  nhomPhuNguonXoBieu.join(',') === KY_VONG_NGUON_XO.join(',')
+  && KY_VONG_XO_TONG_HOP.every((m) => tt(m, 'NGUON_XO_NHAN_TAO') === 'XO_TONG_HOP')
+  && KY_VONG_XO_TAI_TAO.every((m) => tt(m, 'NGUON_XO_NHAN_TAO') === 'XO_TAI_TAO')
+  && NAM_NHOM_NHAN_TAO.every((m) => tt(m, 'NGUON_XO_NHAN_TAO') === '')
+  && ['5210', '5211', '2104', '2712', '2936', '3202', '3204', '3208', '4002', '4115', '4202', '4203', '6403', '7104', '7116', '8519', '8521'].every((m) => tt(m, 'NGUON_XO_NHAN_TAO') === ''),
+  nhomPhuNguonXoBieu.join(','));
+kiem('NGUON_XO_NHAN_TAO tôn trọng luatBo cho vế "pha ... tổng hợp" và khongRang cho "có hoặc không / tổng hợp hoặc tái tạo"',
+  !('NGUON_XO_NHAN_TAO' in S.rangBuocCuaNhom('Vải dệt thoi từ bông, pha chủ yếu với sợi filament tổng hợp').trangThai)
+  && !('NGUON_XO_NHAN_TAO' in S.rangBuocCuaNhom('Sợi filament, có hoặc không làm từ sợi filament tổng hợp').trangThai)
+  && !('NGUON_XO_NHAN_TAO' in S.rangBuocCuaNhom('Vải dệt thoi từ sợi filament tổng hợp hoặc tái tạo').trangThai));
+kiem('NGUON_XO_NHAN_TAO đọc đúng mô tả tường minh Việt/Anh, bác chéo sạch 19 nhóm Ch.54–55, giữ 5 nhóm "nhân tạo" và sinh câu hỏi khi thiếu',
+  [
+    'Sợi filament tổng hợp chưa đóng gói bán lẻ',
+    'Sợi monofilament tổng hợp 100 dtex',
+    'Tô (tow) filament tổng hợp',
+    'Tô (tow) tổng hợp',
+    'Xơ staple tổng hợp chưa chải thô',
+    'Vải dệt thoi từ sợi tổng hợp',
+    'Vải dệt thoi tổng hợp',
+    'Vải dệt kim tổng hợp',
+    'Vật liệu dệt tổng hợp dạng dải',
+    'Vải dệt thoi từ sợi filament tổng hợp, đã hoặc chưa nhuộm',
+    'Sợi filament tổng hợp (trừ chỉ khâu), không có sợi đàn hồi',
+    'Synthetic filament yarn',
+    'Synthetic staple fiber',
+    'Synthetic monofilament 80 dtex',
+    'Synthetic tow for spinning',
+    'Synthetic woven fabric',
+    'Not dyed synthetic filament yarn',
+  ].every((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO === 'XO_TONG_HOP')
+  && [
+    'Sợi filament tái tạo chưa đóng gói bán lẻ',
+    'Sợi monofilament tái tạo 100 dtex',
+    'Tô (tow) filament tái tạo',
+    'Tô filament tái tạo',
+    'Xơ staple tái tạo đã chải thô',
+    'Vải dệt thoi từ xơ staple tái tạo',
+    'Vải dệt thoi tái tạo',
+    'Vải dệt kim tái tạo',
+    'Sợi đơn tái tạo',
+    'Vật liệu dệt tái tạo dạng dải',
+    'Artificial filament yarn',
+    'Artificial staple fibre',
+    'Artificial monofilament',
+    'Artificial tow',
+    'Artificial woven fabric',
+    'Not bleached artificial staple fiber',
+  ].every((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO === 'XO_TAI_TAO')
+  && bac(['5401', '5402', '5403', '5406'], 'Sợi filament tổng hợp') === '5403:NGUON_XO_NHAN_TAO'
+  && bac(['5404', '5405'], 'Sợi monofilament tái tạo 100 dtex') === '5404:NGUON_XO_NHAN_TAO'
+  && bac(['5407', '5408'], 'Vải dệt thoi bằng sợi filament tổng hợp') === '5408:NGUON_XO_NHAN_TAO'
+  && bac(['5501', '5502'], 'Tô (tow) filament tái tạo') === '5501:NGUON_XO_NHAN_TAO'
+  && bac(['5503', '5504', '5505'], 'Xơ staple tổng hợp') === '5504:NGUON_XO_NHAN_TAO'
+  && bac(['5506', '5507'], 'Xơ staple tái tạo') === '5506:NGUON_XO_NHAN_TAO'
+  && bac(['5508', '5509', '5510', '5511'], 'Sợi từ xơ staple tổng hợp') === '5510:NGUON_XO_NHAN_TAO'
+  && bac(['5512', '5515', '5516'], 'Vải dệt thoi từ xơ staple tái tạo') === '5512:NGUON_XO_NHAN_TAO,5515:NGUON_XO_NHAN_TAO'
+  && S.soiTruc(uv('5402', '5403'), 'Sợi filament nhân tạo').cauHoi.some((c) => c.truc === 'NGUON_XO_NHAN_TAO')
+  && S.soiTruc(uv('5512', '5516'), 'Vải dệt thoi từ xơ staple nhân tạo').cauHoi.some((c) => c.truc === 'NGUON_XO_NHAN_TAO'));
+kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo phi-dệt, tên polymer trần, vải pha (5515.11, 52.10/52.11, TB-TCHQ 889/1799), nêu hai phía và phủ định',
+  [
+    'Da tổng hợp PU dùng làm túi xách',
+    'Cao su tổng hợp SBR dạng tấm',
+    'Nhựa tổng hợp PVC nguyên sinh',
+    'Dầu nhờn tổng hợp toàn phần 5W-30',
+    'Đá quý tổng hợp chưa gắn',
+    'Da tái tạo ép tấm',
+    'Nhựa tái tạo từ phế liệu công nghiệp',
+    'Thiết bị tái tạo âm thanh kỹ thuật số',
+    'Vải phủ cao su tổng hợp',
+    'Vải tráng nhựa tổng hợp PVC',
+    'Vải giả da tổng hợp',
+    'Sợi thủy tinh tổng hợp',
+    'Synthetic rubber gasket',
+    'Synthetic leather handbag',
+    'Artificial leather jacket',
+    'Artificial flowers for decoration',
+    `Vải dệt thoi 100${PCT} polyester`,
+    'Sợi nylon 66 chưa đóng gói bán lẻ',
+    'Vải dệt thoi viscose rayon',
+    'Sợi acrylic kéo sợi',
+    'Vải lyocell tencel',
+    'Vải dệt thoi từ xơ staple tổng hợp pha viscose',
+    `Vải dệt thoi từ xơ staple tổng hợp, thành phần 65${PCT} polyester và 35${PCT} viscose`,
+    `Vải dệt thoi từ xơ staple tái tạo, thành phần 80${PCT} xơ ngắn visco — 57,0${PCT} staple polyester và 43,0${PCT} filament polyester`,
+    `Vải dệt thoi bằng sợi filament tái tạo, thành phần 53${PCT} Acetate, 47${PCT} Polyester`,
+    'Vải dệt thoi từ bông pha xơ sợi tổng hợp',
+    'Vải dệt thoi từ bông pha xơ staple tái tạo',
+    'Sợi trộn từ xơ tổng hợp và bông',
+    'Vải hỗn hợp xơ staple tổng hợp và len',
+    'Sợi xơ tổng hợp kết hợp với sợi bông',
+    'Synthetic filament yarn blended with cotton',
+    'Synthetic/viscose blend woven fabric',
+    'Artificial staple fiber mixed with wool',
+    'Mix synthetic yarn with silk',
+    'Synthetic staple yarn combined with cotton',
+    'Vải dệt thoi sợi tổng hợp hoặc tái tạo',
+    'Sợi nhân tạo tái tạo hay tổng hợp',
+    'Synthetic or artificial filament yarn',
+    'Synthetic/artificial staple fiber',
+    'Vải không phải sợi tổng hợp',
+    'Vải không phải là sợi filament tổng hợp',
+    'Chưa phải xơ staple tái tạo',
+    'Vải không làm từ sợi tổng hợp',
+    'Vải không chứa xơ tái tạo',
+    'Vải trừ loại vải dệt thoi từ sợi filament tổng hợp',
+    'Vải có hoặc không làm từ sợi tổng hợp',
+    'Vải đã hoặc chưa làm từ xơ tái tạo',
+    'Sợi tổng hợp hoặc không',
+    'Sợi tự nhiên hoặc tổng hợp',
+    'Not synthetic filament yarn',
+    'Not made of artificial staple fiber',
+    'Without synthetic woven fabric',
+    'Except synthetic staple fibre',
+    'Excluding artificial filament yarn',
+    'Other than synthetic yarn',
+    'Whether or not synthetic filament yarn',
+    'Non-synthetic woven fabric',
+    'Non-artificial yarn',
+    'Synthetic or natural fiber',
+    'Natural or synthetic yarn',
+  ].every((m) => !('NGUON_XO_NHAN_TAO' in dk(m).trangThai) && !bac(['5210', '5211', '5402', '5403', '5407', '5408', '5503', '5504', '5512', '5515', '5516'], m).includes('NGUON_XO_NHAN_TAO')));
+
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5407', '5508'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
