@@ -281,5 +281,65 @@ await test('8. Chế độ --cho-nhom-dung (#3017): bảo toàn đầu ra mặc 
   assert.ok(nguoc.soLieu.duKienKhongBangChung > 0);
 });
 
+await test('9. Chế độ --cau-s8 (#3054): bảo toàn 100 phần trăm chế độ cũ, bỏ qua khi thiếu --cho-nhom-dung, IM_LANG giữ mã đúng và TIEN_TRI tất định đủ bảo toàn', async () => {
+  const optsCu = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=200', '--cho-nhom-dung']);
+  assert.equal('cauS8' in optsCu, false, 'không gắn cauS8 khi không truyền --cau-s8');
+  const kqCu = await chayDoHoiThoai(optsCu);
+  assert.equal('cauS8' in kqCu.soLieu, false);
+  assert.equal('thongKeCauS8' in kqCu.soLieu, false);
+
+  const optsThieuNhom = phanTichThamSo(['--nguoi=IM_LANG', '--buoc=200', '--cau-s8']);
+  assert.equal('cauS8' in optsThieuNhom, false, 'thiếu --cho-nhom-dung phải bỏ qua --cau-s8');
+  const kqThieuNhom = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.IM_LANG, buoc: 200, choNhomDung: false, cauS8: true });
+  assert.equal('cauS8' in kqThieuNhom.soLieu, false);
+  assert.equal('thongKeCauS8' in kqThieuNhom.soLieu, false);
+
+  const optsBat = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=60', '--cho-nhom-dung', '--cau-s8']);
+  assert.equal(optsBat.choNhomDung, true);
+  assert.equal(optsBat.cauS8, true);
+
+  const im = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.IM_LANG, buoc: 60, choNhomDung: true, cauS8: true });
+  assert.equal(im.soLieu.cauS8, true);
+  assert.equal(im.soLieu.chotSai, 0);
+  assert.equal(im.soLieu.treo, 0);
+  assert.equal(im.soLieu.cauThamChieu, 0);
+  assert.equal(im.soLieu.duKienKhongBangChung, 0);
+  assert.equal(im.soLieu.thongKeCauS8.tong.maDungBiLoai, 0);
+  assert.equal(im.soLieu.thongKeCauS8.tong.soCaGiuMaDung, im.soLieu.thongKeCauS8.tong.soCaDungHetCau);
+  assert.equal(im.soLieu.thongKeCauS8.mauMatMaDungImLang.length, 0);
+
+  const tt1 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true, cauS8: true });
+  const tt2 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true, cauS8: true });
+  const chuan = (o) => JSON.stringify({ ...o, soLieu: { ...o.soLieu, ms: 0 } });
+  assert.equal(chuan(tt1), chuan(tt2), 'chế độ --cho-nhom-dung --cau-s8 phải tất định hoàn toàn');
+
+  const sl = tt1.soLieu;
+  const tk = sl.thongKeCauS8;
+  assert.equal(sl.treo, 0);
+  assert.equal(sl.cauThamChieu, 0);
+  assert.equal(sl.duKienKhongBangChung, 0);
+  assert.equal(sl.chotDung + sl.chotSai + sl.coDieuKienChua + sl.coDieuKienLot + sl.chuyenGia + sl.thuLai + sl.treo, sl.soCa);
+  assert.equal(tk.bac4.soCaDungHetCau, sl.dungTheoBac['4'].hetCauDeHoi);
+  assert.equal(tk.bac6.soCaDungHetCau, sl.dungTheoBac['6'].hetCauDeHoi);
+  assert.equal(tk.bac4.soCaDungHetCau + tk.bac6.soCaDungHetCau, tk.tong.soCaDungHetCau);
+
+  for (const ten of ['bac4', 'bac6', 'tong']) {
+    const o = tk[ten];
+    assert.equal(o.soCaCoCauS8 + o.soCaKhongCoCauS8, o.soCaDungHetCau, `${ten}: tổng có câu + không có câu phải bằng soCaDungHetCau`);
+    assert.equal(o.soCaGiuMaDung + o.maDungBiLoai, o.soCaDungHetCau, `${ten}: giữ mã đúng + bị loại phải bằng soCaDungHetCau`);
+    assert.equal(o.maDungMatTruocS8 + o.maDungBiS8Loai, o.maDungBiLoai, `${ten}: tách mất trước S8 + bị S8 loại phải khớp maDungBiLoai`);
+    assert.equal(o.cauBayTrongPhamVi + o.cauBayNgoaiPhamVi, o.cauBayS8, `${ten}: tách câu bẫy trong/ngoài phạm vi phải khớp cauBayS8`);
+    const tongPb = Object.values(o.phanBoCauHoiS8).reduce((a, b) => a + b, 0);
+    assert.equal(tongPb, o.soCaDungHetCau, `${ten}: tổng phanBoCauHoiS8 phải bằng soCaDungHetCau`);
+    const tongChiTiet = Object.values(o.phanBoChiTietS8).reduce((a, b) => a + b, 0);
+    assert.equal(tongChiTiet, o.soCaDungHetCau, `${ten}: tổng phanBoChiTietS8 phải bằng soCaDungHetCau`);
+  }
+
+  const tongNhom4 = tk.nhom4KhongCoCau.reduce((s, x) => s + x.soCa, 0);
+  const tongPn6 = tk.pn6KhongCoCau.reduce((s, x) => s + x.soCa, 0);
+  assert.equal(tongNhom4, tk.bac4.soCaKhongCoCauS8, 'tổng ca trong nhom4KhongCoCau phải khớp bac4.soCaKhongCoCauS8');
+  assert.equal(tongPn6, tk.bac6.soCaKhongCoCauS8, 'tổng ca trong pn6KhongCoCau phải khớp bac6.soCaKhongCoCauS8');
+});
+
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
