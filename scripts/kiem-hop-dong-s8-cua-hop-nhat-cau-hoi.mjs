@@ -6,6 +6,9 @@ import './test-isolate-data.mjs';
 //    nguồn mở rộng (`LOP_DI_BANG`, `RANH_GIOI_PN6`, `SO_TAY_BAC_SAU`, `BANG_QUYET_DINH`) phải khớp nhánh với dữ liệu gốc.
 //  - Chặng 3: phản chứng — cố ý làm sai đầu ra, bộ kiểm phải bắt đúng mã vi phạm.
 // Chỉ đọc, 0 lượt LLM, không mạng.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
@@ -15,6 +18,7 @@ const { kiem, xong } = boKiem('kiem-hop-dong-s8-cua-hop-nhat-cau-hoi');
 const C = require('../lib/tri-thuc/cua-cau-hoi.js');
 const { chu } = require('../lib/tri-thuc/ghim-toa-do.js');
 const { loadSoTay, loadRanhGioiDuyet, khoaCuaFact } = require('../lib/so-tay-gates.js');
+const { sourcesFor, quoteInSource, squash } = require('../lib/so-tay.js');
 const { FACT_LABELS } = require('../lib/so-tay-cau-hoi.js');
 const { rangBuocCuaNhom } = require('../lib/tri-thuc/soi-truc.js');
 const DK = require('../lib/dieu-kien-so.js');
@@ -45,13 +49,39 @@ const LY_DO_LOC = ['CAU_THAM_CHIEU', 'CAU_HAI_VE', 'NGUON_CHUA_DUYET', 'THIEU_CA
 const LY_DO_DAU_DOC = ['KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'DAU_DOC_LOI'];
 const VAI_TRO = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
 const HINH_THUC = ['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'TAI_MSDS_CATALOG', 'NHAP_THONG_SO_SO'];
-const MA_VI_PHAM = ['GOI_Y_NHANH_TRONG_CAU', 'CAU_THAM_CHIEU_LOT', 'NGUON_CHUA_DUYET_LOT', 'KHONG_TACH_UNG_VIEN', 'THU_TU_SAI', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'TRUNG_KHOA', 'CAN_CU_KHONG_GHIM', 'GIU_TRAI_CHU_LUAT', 'NHANH_KHONG_KHOP_SO_TAY', 'LY_DO_LOC_LA', 'MAT_UNG_VIEN', 'LOAI_NGOAI_PHAM_VI', 'LOAI_THIEU_CAN_CU', 'LOAI_SACH_UNG_VIEN', 'KHONG_RO_MA_VAN_LOAI'];
+const MA_VI_PHAM = ['GOI_Y_NHANH_TRONG_CAU', 'CAU_THAM_CHIEU_LOT', 'NGUON_CHUA_DUYET_LOT', 'KHONG_TACH_UNG_VIEN', 'THU_TU_SAI', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'TRUNG_KHOA', 'CAN_CU_KHONG_GHIM', 'GIU_TRAI_CHU_LUAT', 'NHANH_KHONG_KHOP_SO_TAY', 'HAI_CHIEU_THIEU_CAN_CU_KHONG', 'LY_DO_LOC_LA', 'MAT_UNG_VIEN', 'LOAI_NGOAI_PHAM_VI', 'LOAI_THIEU_CAN_CU', 'LOAI_SACH_UNG_VIEN', 'KHONG_RO_MA_VAN_LOAI'];
 const sao = (o) => JSON.parse(JSON.stringify(o));
 const nhomTrong = (v) => [...new Set(String(v || '').match(/\d{2}\.?\d{2}/g) || [])].map((x) => x.replace(/\D/g, '').slice(0, 4));
 const so = (x) => String(x == null ? '' : x).replace(/\D/g, '');
 const cungNhanh = (a, b) => Boolean(a) && Boolean(b) && (a.startsWith(b) || b.startsWith(a));
 const bam8 = (s) => createHash('sha256').update(String(s || '')).digest('hex').slice(0, 8);
 const mangBang = (a, b) => JSON.stringify([...a].map(String).sort()) === JSON.stringify([...b].map(String).sort());
+
+const _srcSoTayCache = new Map();
+function layNguonSoTay(h4) {
+  if (!_srcSoTayCache.has(h4)) _srcSoTayCache.set(h4, sourcesFor(h4));
+  return _srcSoTayCache.get(h4);
+}
+function kiemCanCuKhongSoTay(x, dsNhom = []) {
+  if (!x || x.haiChieu !== true) return 'hai-chieu-khong-true';
+  const nk = String(x.nguonKhong || '').trim();
+  const tk = String(x.trichKhong || '').trim();
+  if (!nk) return 'thieu-nguon-khong';
+  if (!tk || tk.length > 600) return 'thieu-hoac-dai-trich-khong';
+  if (/^bieu:\d{4}$/.test(nk)) {
+    const van = chu(nk);
+    if (!van) return `nguon-khong-khong-ton-tai:${nk}`;
+    return quoteInSource(tk, squash(van)) ? null : 'trich-khong-khong-nguyen-van';
+  }
+  const tapNhom = new Set((dsNhom || []).map((m) => so(m).slice(0, 4)).filter((m) => m.length === 4));
+  const mNhom = /^(?:nhom|tax\.|wco\.|sen\.)(\d{4})/.exec(nk);
+  if (mNhom) tapNhom.add(mNhom[1]);
+  for (const h4 of tapNhom) {
+    const src = layNguonSoTay(h4);
+    if (nk in src) return quoteInSource(tk, squash(src[nk])) ? null : 'trich-khong-khong-nguyen-van';
+  }
+  return `nguon-khong-khong-hop-le:${nk}`;
+}
 
 // ── Đọc độc lập dữ liệu gốc cho kiểm chứng nhánh các nguồn mới ────────────────────────────────────────────
 let _bieuConCache = null;
@@ -394,8 +424,23 @@ function kiemCauHoi(kq, ungVien) {
         }
         for (const x of s.phanBiet || []) {
           if (!x || !x.hoi || khoaCua(x.nguon || `so-tay.${chuSo}`, x.trich || x.hoi) !== c.khoa || !nhomTrong(x.neuCo).includes(co2[0])) continue;
-          if (khoaLoaiTru.has(c.khoa)) { if (khongGiuCaHai && c.motChieu === true) khop = true; }
-          else if (khong2.length === 1 && nhomTrong(x.neuKhong).includes(khong2[0]) && c.motChieu !== true) khop = true;
+          if (x.haiChieu === true) {
+            const hopLeKhong = kiemCanCuKhongSoTay(x, [chuSo, kia]) === null;
+            if (!hopLeKhong) {
+              if (khongGiuCaHai && c.motChieu === true) khop = true;
+              else { khop = true; them('HAI_CHIEU_THIEU_CAN_CU_KHONG'); }
+            } else if (khong2.length === 1 && nhomTrong(x.neuKhong).includes(khong2[0]) && c.motChieu !== true) {
+              khop = true;
+              const duHaiTrich = Array.isArray(c.canCuCau)
+                && c.canCuCau.length >= 2
+                && c.canCuCau.some((cc) => cc && cc.nguon === String(x.nguonKhong) && cc.trich === String(x.trichKhong));
+              if (!duHaiTrich) them('HAI_CHIEU_THIEU_CAN_CU_KHONG');
+            }
+          } else if (khoaLoaiTru.has(c.khoa)) {
+            if (khongGiuCaHai && c.motChieu === true) khop = true;
+          } else if (khong2.length === 1 && nhomTrong(x.neuKhong).includes(khong2[0]) && c.motChieu !== true) {
+            khop = true;
+          }
         }
         if (khoaLoaiTru.has(c.khoa) && co2[0] === kia && khongGiuCaHai && c.motChieu === true) khop = true;
       }
@@ -448,6 +493,31 @@ kiem('khế ước nêu mọi lý do lọc mà cửa dùng', LY_DO_LOC.every((t)
 kiem('khế ước nêu mọi mã vi phạm dùng trong ca phản chứng', phanChung.every((p) => kheUoc.includes(p.viPham)), JSON.stringify(phanChung.filter((p) => !kheUoc.includes(p.viPham)).map((p) => p.viPham)));
 kiem('khế ước liệt kê tài sản bắt buộc tái sử dụng', ['lib/hop-dong-cau-hoi.js', 'cauPhanBietUngVien', 'lib/so-tay-gates.js', 'lib/tri-thuc/soi-truc.js', 'lib/tri-thuc/hoi-thoai.js', 'lib/tri-thuc/phan-vai-cau-hoi.js'].every((t) => kheUoc.includes(t)));
 kiem('phiếu giao việc đủ Phiếu việc 6 dòng ADR-0036, Khuôn lệnh 6 mục OZV-810 và nhắc danh-sach-test.txt', ['ADR-0036', 'OZV-810', 'lib/tri-thuc/cua-cau-hoi.js', 'scripts/danh-sach-test.txt', 'scripts/do-phu-cau-hoi.mjs'].every((t) => phieu.includes(t)));
+{
+  const thuMucSoTay = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'so-tay');
+  const tepSoTay = fs.readdirSync(thuMucSoTay).filter((f) => /^\d{4}\.json$/.test(f)).sort();
+  let soHaiChieu = 0;
+  const loiHaiChieu = [];
+  for (const f of tepSoTay) {
+    const chuSo = f.slice(0, 4);
+    const st = loadSoTay(chuSo);
+    for (const x of (st && st.phanBiet) || []) {
+      if (!x || x.haiChieu === undefined) continue;
+      soHaiChieu += 1;
+      const dsNhom = [chuSo, ...nhomTrong(x.neuCo), ...nhomTrong(x.neuKhong)];
+      const k = kiemCanCuKhongSoTay(x, dsNhom);
+      if (k) loiHaiChieu.push(`${chuSo}:${x.neuCo}->${x.neuKhong}:${k}`);
+    }
+  }
+  kiem('mọi bản ghi sổ tay khai haiChieu đều có nguonKhong và trichKhong nguyên văn hợp lệ', soHaiChieu === 30 && loiHaiChieu.length === 0, JSON.stringify({ soHaiChieu, loiHaiChieu }));
+  kiem(
+    'cổng kiemCanCuKhongSoTay bắt được bản ghi khai haiChieu thiếu trichKhong, thiếu nguonKhong, sai nguyên văn hoặc haiChieu false',
+    kiemCanCuKhongSoTay({ haiChieu: true, nguonKhong: 'bieu:0403' }, ['0401', '0403']) === 'thieu-hoac-dai-trich-khong'
+      && kiemCanCuKhongSoTay({ haiChieu: true, trichKhong: 'abc' }, ['0401', '0403']) === 'thieu-nguon-khong'
+      && kiemCanCuKhongSoTay({ haiChieu: true, nguonKhong: 'bieu:0403', trichKhong: 'lời trích bịa hoàn toàn không có thật' }, ['0401', '0403']) === 'trich-khong-khong-nguyen-van'
+      && kiemCanCuKhongSoTay({ haiChieu: false, nguonKhong: 'bieu:0403', trichKhong: 'Sữa chua' }, ['0401', '0403']) === 'hai-chieu-khong-true',
+  );
+}
 kiem('ADR-0019 trỏ tới khế ước và ghi số đo độ phủ', [TEP_KHE_UOC, 'scripts/do-phu-cau-hoi.mjs', '8.144'].every((t) => adr.includes(t)));
 kiem('tệp mẫu có ít nhất 15 ca, mã không trùng, đủ ba loại ca', mau.length >= 15 && new Set(mau.map((m) => m.id)).size === mau.length && ['HOP_NHAT', 'AP_DUNG', 'GOP'].every((l) => mau.some((m) => m.loai === l)));
 
@@ -533,6 +603,10 @@ const SUA = {
   'pc-22': (kq) => {
     const bd = C.dauDocBanDo4So({ ungVien: ['2507', '2508'], moTa: 'Đất sét tự nhiên' }).cau[0];
     kq.cauCoTheHoi.push({ ...bd, loaiCau: 'DU_KIEN', uuTien: kq.cauCoTheHoi.length + 1 });
+  },
+  'pc-23': (kq) => {
+    const c = kq.cauCoTheHoi.find((x) => x.khoa === 'phanBietNhom:0401|0403:aa492ef5');
+    c.canCuCau = c.canCuCau.slice(0, 1);
   },
 };
 kiem('có ít nhất 13 ca phản chứng, ca nào cũng có hàm sửa trong cổng', phanChung.length >= 13 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
