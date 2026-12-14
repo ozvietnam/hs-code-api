@@ -212,9 +212,52 @@ Cùng `1.692` ca nhưng lời mở đầu là mô tả đầy đủ của hàng 
 
 **Chưa giải được, việc tiếp theo:**
 
-- Lời mở đầu không có nghĩa và nhóm đúng ngoài thứ tự đọc (`245` ca): cần câu hỏi mở của Bước 0 và độ phủ của phễu.
+- Lời mở đầu không có nghĩa và nhóm đúng ngoài thứ tự đọc (`245` ca): đã thêm câu hỏi mở của Bước 0 ở mục "Quy tắc G12" bên dưới; phần phễu bị chữ bề mặt đánh lừa khi khách đã tả đầy đủ vẫn là thẻ riêng của phễu.
 - Nguồn xác nhận hàng độc lập để nâng "một mã kèm điều kiện" thành chốt.
 - Đo bằng mô hình đóng vai khách trước khi nghĩ tới đường khách; quyết khi nào câu nhận dạng đáng tốn một lượt hỏi.
+
+## Câu hỏi mở của Bước 0 khi khách không nhận ra mô tả nào (14/12/2026, quy tắc G12, thẻ #3098)
+
+**Việc phải giải.** Sau G10 và G11, đường không dùng mô hình trên `1.692` ca (`--bo-ma-cu`, `TIEN_TRI`) vẫn để rơi mã đúng ở `286` ca (`O 1` mở đầu không có nghĩa `72`, `O 2` ngoài danh sách phễu `165`, `O 3` ngoài cửa sổ `37`, `O 5` khác `12`). Khi đổi lời mở đầu sang mô tả đầy đủ (`--mo-dau-day-du`), `coDieuKienLot` tụt xuống `104` (`O 1 = 0`). Nguyên nhân gốc là khách nói quá ít ở lượt mở đầu, trong khi `hieuHangBuoc0` (`lib/tri-thuc/buoc-0-hieu-hang.js`) đã có sẵn `cauHoiMoCua4So` chưa được nối qua S9.
+
+**Quyết định.** Thêm **quy tắc G12** vào [`docs/hop-dong/s9-ghep-chuoi.md`](../hop-dong/s9-ghep-chuoi.md) sau tuỳ chọn `hoiMoBuoc0` của `chayMotLuotGhepChuoi` (chỉ có tác dụng khi `nhanDangNhom` bật; **mặc định tắt**, chưa nối đường khách):
+
+1. Khi khách đã được hỏi câu nhận dạng của cửa sổ đầu và trả lời `"không rõ"` hoặc `"không mô tả nào ở trên đúng"`, nếu `hieuHangBuoc0` có `cauHoiMoCua4So`, câu mở chưa hỏi và còn lượt hỏi, máy hỏi đúng một câu mở Bước 0 (lấy nguyên văn `noiDung`, `canCuCau`, `vaiTroNguoiTraLoi`, `hinhThucThuThap` từ Bước 0, Luật `L2`), đi một mình, tối đa một lần mỗi ca.
+2. Câu trả lời có thêm từ có nghĩa mới được cộng vào `chuCuaKhach` (giữ nguyên trần `4.000` ký tự và mức hiệu năng `40.000` từ lặp dưới `2` giây theo quy tắc 6b) để tính lại `thuTuDoc`; các nhóm khách đã gạt bằng `"không mô tả nào"` trước đó vẫn bị loại kèm căn cứ nếu xuất hiện lại trong `thuTuDoc` mới. Khách trả lời `"không rõ"` hoặc không thêm từ mới thì không đổi `chuCuaKhach`, đi tiếp đường cũ.
+3. Giữ nguyên G11: mọi ca đi qua câu mở rồi đi tới `CHOT` (kể cả qua `BO_DI_BAC_CHOT`) đều hạ thành `CO_DIEU_KIEN` một dòng.
+
+**Số đo chính thức** (`scripts/do-hoi-thoai.mjs --buoc=1 --dieu-phoi=ghep-chuoi --nhan-dang-nhom --bo-ma-cu`, `1.692` trên `1.815` ca sau khi bỏ `123` ca mã cũ, cây sạch đã commit tại `0b02f8011c85c40453ae1b0f165125cf0ca8a77c`, `EXIT=0`, `0` lượt LLM):
+
+| Số, `1.692` ca (`--bo-ma-cu`) | Tắt G12 (`TIEN_TRI`) | Phương án (a) `TIEN_TRI` | Phương án (a) `DOI_KHANG` | Phương án (a) `IM_LANG` | Phương án (b) `TIEN_TRI` | Phương án (b) `DOI_KHANG` |
+|---|---|---|---|---|---|---|
+| `chotSai`, `treo`, `cauThamChieu`, `duKienKhongBangChung` | `0` | `0` | `0` | `0` | `0` | `0` |
+| đi tới **đúng mã 8 số** (`chotDung` cộng `motMaDung`) | `874` (`1+873`) | **`878`** (`1+877`) | `862` (`1+861`) | `0` | `858` (`0+858`) | `852` (`0+852`) |
+| `motMaSai` | `0` | `0` | `12` | `0` | `0` | `3` |
+| `coDieuKienChua` | `1.266` | **`1.396`** | `1.273` | `1.148` | `1.406` | `1.333` |
+| `coDieuKienLot` | `286` | **`144`** | `43` | `523` | `154` | `47` |
+| `chuyenGia` | `139` | `151` | `375` | `21` | `132` | `312` |
+| tổng số câu đã hỏi | `5.702` | `6.011` | `5.698` | `6.953` | `6.104` | `5.851` |
+| số câu mở đã hỏi (`soCauMoDaHoi`) | `0` | `397` | `202` | `1.126` | `505` | `376` |
+| ca trả lời mở có nghĩa / đổi `thuTuDoc` | `0 / 0` | `386 / 386` | `195 / 195` | `0 / 0` | `494 / 494` | `369 / 369` |
+| nhóm đúng vào `5` nhóm đầu nhờ câu mở | `0` | `267` | `156` | `0` | `280` | `218` |
+
+**Rã `144` ca `coDieuKienLot` còn lại (phương án a) so với tắt (`286`) và phương án b (`154`) dưới `TIEN_TRI`:**
+
+| Ô nguyên nhân (#3056) | Tắt G12 (`286`) | Phương án a (`144`) | Phương án b (`154`) |
+|---|---|---|---|
+| `O 1`: mở đầu không có nghĩa | `72` | `2` | `1` |
+| `O 2`: ngoài danh sách phễu | `165` | `77` | `79` |
+| `O 3`: ngoài cửa sổ (`6_10 / 11_20 / 21_40`) | `37` (`0 / 0 / 37`) | `46` (`0 / 13 / 33`) | `53` (`0 / 13 / 40`) |
+| `O 4`: bị loại trong cửa sổ | `0` | `0` | `0` |
+| `O 5`: khác (`CO_TRONG_PHEU_NGOAI_THU_TU_DOC_40` / bị bác Bước 0) | `12` | `19` | `21` |
+
+**Phân bố số lượt hỏi mỗi ca (`luotHoi.daHoi`, `1.692` ca, `TIEN_TRI`) và so sánh (a) vs (b):**
+
+- Tắt G12: `0` lượt `21` · `1` lượt `132` · `2` lượt `194` · `3` lượt `408` · `4` lượt `937` · `5+` lượt `0`.
+- Phương án (a): `0` lượt `21` · `1` lượt `53` · `2` lượt `108` · `3` lượt `403` · `4` lượt `1.107` · `5+` lượt `0`.
+- Phương án (b): `0` lượt `1` · `1` lượt `48` · `2` lượt `119` · `3` lượt `393` · `4` lượt `1.131` · `5+` lượt `0`.
+- So sánh hai phương án (#3098 mục 7): phương án (a) giữ và tăng nhẹ số ca đi tới đúng `8` số (`878` so với `874`), kéo `coDieuKienLot` xuống thấp hơn (`144` so với `154`), giữ ô "quá xa" (`O 3`) ở `46` so với `53`, và hỏi ít câu mở hơn (`397` so với `505`). Phương án (b) kéo thêm `10` ca vào bảng có điều kiện (`1.406` so với `1.396`) nhưng tiêu mất một lượt ở các ca mở đầu ngắn vốn đã đúng ở cửa sổ đầu, nên giảm `20` ca `8` số đúng (`858` so với `878`) và đẩy thêm `7` ca vào ô `21_40` (`40` so với `33`).
+- Ghi nhận về `TIEN_TRI` cho ô nhóm đúng vắng mặt: khi nhóm đúng không nằm trong cửa sổ cuối hay phần chờ xét, `TIEN_TRI` không có lựa chọn khớp nên trả `"không rõ"` thay vì `"không mô tả nào"`, làm các ca đó vẫn đếm vào `coDieuKienLot` trong thước đo trong khi khách thật chọn `"không mô tả nào"` sẽ được chuyển chuyên gia.
 
 ## Hệ quả
 
