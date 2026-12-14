@@ -2240,6 +2240,321 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
   );
 }
 
+console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ranh giới 8210/8433/8441/8452/8462/8465/8472/8423/8443/8419/8479 và Chú giải 1 & 2(a) Phần XVI, tiền lệ TB-TCHQ) ==');
+{
+  const t8422 = dt.loadTable('8422');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8422 = dt.tableCoverage('8422', taxData);
+
+  check(
+    '#2958 8422 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8422) && t8422.verified === false && t8422.verifiedBy === null && t8422.verifiedAt === null && t8422.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8422 phủ đủ 7/7 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8422.leaves.length === 7 && cov8422.covered.length === 7 && cov8422.missingHs.length === 0 && cov8422.badHs.length === 0,
+    `${cov8422.covered.length}/${cov8422.leaves.length} miss=${cov8422.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8422 mọi luật đều có when tường minh khóa packagingScope=inScope, 0 preferOnConflict và không assumeIfUnknown cho 3 trục quyết định',
+    t8422.rules.length === 7
+      && t8422.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.packagingScope === 'inScope')
+      && t8422.inputs.every((i) => i.preferOnConflict == null)
+      && t8422.inputs.find((i) => i.attribute === 'packagingScope')?.assumeIfUnknown === 'inScope'
+      && t8422.inputs.find((i) => i.attribute === 'goodsKind')?.assumeIfUnknown === 'completeMachine'
+      && t8422.inputs.find((i) => i.attribute === 'machineFunction')?.assumeIfUnknown == null
+      && t8422.inputs.find((i) => i.attribute === 'dishwasherScale')?.assumeIfUnknown == null
+      && t8422.inputs.find((i) => i.attribute === 'partsTargetMachine')?.assumeIfUnknown == null,
+    `rules=${t8422.rules.length}`
+  );
+
+  // S8 + S5 + dauDocBangQuyetDinh + 0 mã HS và chữ tham chiếu luật trong labelVi, questionVi, optionsVi, detect
+  const reMaHsCam8422 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:8422|8452|8472|8441|8210|8433|8462|8465|8423|8443|8419|8479|8413|8481|8501|8516|8537|4010|5910|4016)\b|\b(?:chương\s+\d+|phần\s+[ivx]+|nhóm\s+\d+|nhóm|phân\s+nhóm|chú\s+giải|gir\s*\d)\b/iu;
+  const loiSachS8 = [];
+  for (const inp of t8422.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8422.test(inp.labelVi) || reMaHsCam8422.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8422.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8422.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') {
+      loiSachS8.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  const doc8422 = cuaCauHoi.dauDocBangQuyetDinh({ ungVien: cov8422.leaves, moTa: '' });
+  const gop8422 = cuaCauHoi.gopCau(doc8422.cau, { ungVien: cov8422.leaves });
+  const lyDo8422 = gop8422.thongKe.biLocTheoLyDo || {};
+  check(
+    '#2958 8422 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi, hợp S5 và qua dauDocBangQuyetDinh 0 tham chiếu/hai vế/thiếu vai trò',
+    loiSachS8.length === 0
+      && doc8422.cau.length === 5
+      && doc8422.biLoc.length === 0
+      && !lyDo8422.CAU_THAM_CHIEU
+      && !lyDo8422.CAU_HAI_VE
+      && !lyDo8422.THIEU_VAI_TRO
+      && !lyDo8422.THIEU_CAN_CU,
+    loiSachS8.slice(0, 6).join('; ') || JSON.stringify(lyDo8422)
+  );
+
+  // Bất biến sạch từ vựng: 0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase (phraseHits & substring), 0 crossBoundary, 0 bareRiskyTokens, 0 dùng cho vô chủ ngữ, 0 cụt đuôi động từ, 0 byte 0x25
+  const rawDups8422 = [];
+  const normDups8422 = [];
+  const selfInv8422 = [];
+  const crossPhrase8422 = [];
+  const crossSub8422 = [];
+  const crossBoundary8422 = [];
+  const bareRisky8422 = new Set([
+    'bộ phận', 'linh kiện', 'phụ tùng', 'phụ kiện', 'máy rót', 'đóng nắp', 'dán nhãn',
+    'đóng gói', 'gia đình', 'công nghiệp', 'nhà hàng', 'loại khác', 'bao gói',
+    'hút chân không', 'màng co', 'đóng đai', 'đóng bao', 'rửa bát', 'rửa chai', 'nạp ga',
+  ]);
+  const bareHits8422 = [];
+  const dungChoNoSubj8422 = [];
+  const trailingVerb8422 = [];
+  for (const inp of t8422.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        const low1 = p1.toLowerCase();
+        if (bareRisky8422.has(low1)) bareHits8422.push(`${inp.attribute}:${v1}("${p1}")`);
+        if (inp.attribute === 'packagingScope' && v1 === 'inScope' && /^dùng cho\b/i.test(p1)) dungChoNoSubj8422.push(p1);
+        if (inp.attribute === 'goodsKind' && v1 === 'completeMachine' && /\s(?:có|gồm)$/i.test(p1)) trailingVerb8422.push(p1);
+        if (seenRaw.has(p1)) rawDups8422.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8422.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8422, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8422.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (inp.attribute !== 'packagingScope' && ext.packagingScope === 'partOrBoundary') {
+          crossBoundary8422.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) {
+              crossPhrase8422.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+            if (low1.includes(p2.toLowerCase())) {
+              crossSub8422.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+          }
+        }
+      }
+    }
+  }
+  const raw8422Buf = readFileSync(join(ROOT, 'data', 'decision-tables', '8422.json'));
+  const pctBytes8422 = [...raw8422Buf].filter((b) => b === 0x25).length;
+  check(
+    '#2958 8422 bất biến sạch từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossBoundary, 0 bareRiskyTokens, 0 vô chủ ngữ, 0 cụt đuôi, 0 byte 0x25)',
+    rawDups8422.length === 0
+      && normDups8422.length === 0
+      && selfInv8422.length === 0
+      && crossPhrase8422.length === 0
+      && crossSub8422.length === 0
+      && crossBoundary8422.length === 0
+      && bareHits8422.length === 0
+      && dungChoNoSubj8422.length === 0
+      && trailingVerb8422.length === 0
+      && pctBytes8422 === 0,
+    [...rawDups8422, ...normDups8422, ...selfInv8422, ...crossPhrase8422, ...crossSub8422, ...crossBoundary8422, ...bareHits8422, ...dungChoNoSubj8422, ...trailingVerb8422, ...(pctBytes8422 ? [`0x25=${pctBytes8422}`] : [])].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 7/7 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8422 = [
+    ['84221100', 'Máy rửa bát đĩa gia đình đặt sàn rộng 60 cm cao 85 cm sâu 60 cm'],
+    ['84221900', 'Máy rửa bát đĩa công nghiệp kiểu cửa sập dùng cho nhà hàng'],
+    ['84222000', 'Máy làm sạch và sấy khô chai lọ thủy tinh công nghiệp'],
+    ['84223000', 'Máy chiết rót định lượng chất lỏng và đóng nắp chai tự động'],
+    ['84224000', 'Máy đóng gói tự động dạng nằm bọc màng co nhiệt'],
+    ['84229010', 'Tay phun nước rời dùng cho máy rửa bát đĩa gia đình'],
+    ['84229090', 'Đầu vòi chiết rót chuyên dùng dùng cho máy chiết rót định lượng'],
+  ];
+  const hit8422 = new Set();
+  for (const [exp, q] of leafCases8422) {
+    const r = dt.resolveHeading('8422', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8422.add(exp);
+    check(`#2958 8422 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8422 đạt đủ 7/7 lá bằng câu chữ thuần', hit8422.size === 7, `${hit8422.size}/7`);
+
+  // Ngưỡng Chú giải phân nhóm 8422.11, chức năng phụ theo Chú giải HS 2022, chống hijack & chống over-block
+  for (const [q, exp, tag] of [
+    ['Máy rửa bát đĩa đặt sàn kích thước rộng 65 cm, cao 95 cm, sâu 70 cm', '84221100', 'ngưỡng biên Chú giải 8422.11 đúng 65x95x70 cm'],
+    ['Máy rửa bát đặt bàn 6 bộ loại sử dụng trong gia đình', '84221100', 'máy rửa bát đặt bàn gia đình'],
+    ['Máy rửa bát đĩa gia đình có 2 tay phun nước và 3 khay xếp bát đĩa', '84221100', 'máy rửa bát nêu cấu tạo tay phun/khay không bị cướp sang parts'],
+    ['Máy rửa bát đĩa gia đình có bộ phận sấy khô và bơm tuần hoàn nước tích hợp', '84221100', 'máy rửa bát có bộ phận sấy khô/bơm tích hợp không over-block'],
+    ['Máy rửa bát đĩa Electrolux loại đặt bàn', '84221100', 'máy rửa bát có tên hãng xen giữa + loại đặt bàn'],
+    ['Household dishwashing machine countertop 6 place settings', '84221100', 'EN household countertop dishwasher'],
+    ['Máy rửa bát băng chuyền khách sạn kích thước vượt 65 x 95 x 70 cm', '84221900', 'máy rửa bát băng chuyền vượt 65x95x70 cm'],
+    ['Máy rửa bát đĩa đặt sàn kích thước rộng 66 cm, cao 96 cm, sâu 71 cm', '84221900', 'vượt biên 65x95x70 cm'],
+    ['Máy rửa bát Winterhalter dùng cho nhà hàng', '84221900', 'máy rửa bát tên hãng xen giữa dùng cho nhà hàng'],
+    ['Commercial hood type dishwasher for restaurant kitchen', '84221900', 'EN commercial hood type dishwasher'],
+    ['Máy rửa chai lọ tự động có bộ phận tiệt trùng bằng hơi nước', '84222000', 'Chú giải HS (1) máy rửa chai kèm tiệt trùng không bị nồi hấp chặn'],
+    ['Bottle washing and drying machine for beverage line', '84222000', 'EN bottle washing and drying'],
+    ['Máy chiết rót định lượng kèm cân định lượng kiểm soát trọng lượng', '84223000', 'Chú giải HS (2) máy rót kèm cân không over-block'],
+    ['Máy dán nhãn chai tự động có chức năng in, cắt và dán nhãn', '84223000', 'Chú giải HS (5) máy dán nhãn có in không over-block'],
+    ['Máy nạp ga CO2 cho đồ uống đóng chai tự động', '84223000', 'Chú giải HS (6) máy nạp ga đồ uống'],
+    ['Máy chiết rót 3 trong 1 rửa chiết rót đóng nắp chai nước tinh khiết', '84223000', 'monoblock 3 trong 1 rửa-rót-đóng nắp'],
+    ['Máy bọc cổ chai niêm phong nắp chai tự động', '84223000', 'máy bọc cổ chai capsuling'],
+    ['Máy tạo hình rót hàn túi tự động VFFS machine', '84223000', 'máy tạo hình rót hàn túi FFS'],
+    ['Máy hút chân không công nghiệp vòi ngoài đóng gói thực phẩm', '84224000', 'máy hút chân không đóng gói'],
+    ['Máy đóng đai thùng carton tự động bằng dây đai nhựa', '84224000', 'Chú giải HS (7) máy đóng đai thùng'],
+    ['Máy quấn màng PE pallet hàng hóa tự động', '84224000', 'máy quấn màng pallet'],
+    ['Máy đóng gói tự động có gắn máy in phun ngày sản xuất', '84224000', 'máy đóng gói kèm in ngày sản xuất không over-block'],
+    ['Khay xếp bát đĩa chuyên dụng của máy rửa bát gia đình', '84229010', 'khay xếp bát đĩa máy rửa bát gia đình'],
+    ['Hộp chứa viên rửa bát rời của máy rửa bát gia đình', '84229010', 'hộp chứa viên rửa bát không bị viên rửa bát tẩy rửa chặn'],
+    ['Bộ phận rời chuyên dùng cho máy rửa bát đĩa loại gia đình', '84229010', 'bộ phận chuyên dùng cho máy rửa bát gia đình'],
+    ['Spray arm for household dishwasher', '84229010', 'EN spray arm for household dishwasher'],
+    ['Tay phun nước rời của máy rửa bát công nghiệp nhà hàng', '84229090', 'tay phun máy rửa bát công nghiệp'],
+    ['Cụm mâm xoay giữ chai rời của máy chiết rót chai', '84229090', 'mâm xoay giữ chai máy chiết rót'],
+    ['Thanh hàm hàn nhiệt cơ khí rời của máy đóng gói tự động', '84229090', 'thanh hàm hàn nhiệt cơ khí máy đóng gói'],
+    ['Cụm đầu phóng nhãn cơ khí rời của máy dán nhãn chai', '84229090', 'đầu phóng nhãn cơ khí máy dán nhãn'],
+    ['Bộ phận rời chuyên dùng cho máy rửa bát Winterhalter kiểu cửa sập', '84229090', 'bộ phận máy rửa bát kiểu cửa sập có tên hãng'],
+  ]) {
+    const r = dt.resolveHeading('8422', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8422 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Thiếu quy mô máy rửa bát, thiếu máy đích của bộ phận hoặc mô tả/model trần -> bắt buộc INSUFFICIENT
+  for (const [q, expAsk, expNarrowed, tag] of [
+    ['Máy rửa bát', 'dishwasherScale', ['84221100', '84221900'], 'máy rửa bát chung hỏi dishwasherScale'],
+    ['Máy rửa bát đĩa Bosch model SMS6ZCI49E', 'dishwasherScale', ['84221100', '84221900'], 'máy rửa bát nêu model trần không tự đoán gia đình'],
+    ['Bộ phận rời chuyên dùng của máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'bộ phận máy rửa bát chung hỏi partsTargetMachine'],
+    ['Tay phun nước rời của máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'tay phun máy rửa bát thiếu gia đình hay công nghiệp'],
+    ['Hàng nhóm 8422', 'machineFunction', null, 'hàng chung thiếu chức năng hỏi machineFunction'],
+    ['Thiết bị dây chuyền thực phẩm model K-200', 'machineFunction', null, 'model trần không đoán chức năng'],
+  ]) {
+    const r = dt.resolveHeading('8422', { text: q, parsed: parseCommodityQuery(q) });
+    const narrowOk = !expNarrowed || (r.narrowed.length === expNarrowed.length && expNarrowed.every((h) => r.narrowed.includes(h)));
+    check(
+      `#2958 8422 (${tag}) → INSUFFICIENT hỏi ${expAsk}`,
+      r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === expAsk) && narrowOk,
+      `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Chặn sạch >= 25 ca đối kháng ngoại phạm vi (7 loại trừ Chú giải HS 2022, máy độc lập 84.23/84.43/84.19/84.79/84.24/84.38 và bộ phận tách nhóm riêng Chú giải 1 & 2(a) Phần XVI)
+  const outScopeCases8422 = [
+    ['Máy khâu miệng bao tải cầm tay chạy điện', '84.52 máy khâu miệng bao'],
+    ['Máy may miệng bao sau khi đã chứa sản phẩm', '84.52 máy may miệng bao'],
+    ['Bag closing sewing machine for woven sacks', '84.52 EN bag closing sewing machine'],
+    ['Máy lồng phong bì văn phòng tự động', '84.72 máy lồng phong bì'],
+    ['Máy đặt thư vào phong bì và bọc băng giấy văn phòng', '84.72 máy đặt thư vào phong bì'],
+    ['Envelope inserting machine for office mailroom', '84.72 EN envelope inserting machine'],
+    ['Máy sản xuất túi giấy và hộp giấy trống từ cuộn giấy kraft', '84.41 máy sản xuất túi giấy trống'],
+    ['Máy sản xuất túi/hộp giấy trống', '84.41 máy sản xuất túi/hộp giấy trống'],
+    ['Cardboard box making machine from paperboard sheets', '84.41 EN cardboard box making machine'],
+    ['Dụng cụ đóng chai cơ khí gia dụng trọng lượng không quá 10 kg', '82.10 dụng cụ đóng chai gia dụng <= 10 kg'],
+    ['Máy đóng chai cơ khí gia dụng trọng lượng 6 kg', '82.10 máy đóng chai cơ khí gia dụng'],
+    ['Hand operated bottle capper mechanical appliance not exceeding 10 kg', '82.10 EN hand operated bottle capper'],
+    ['Máy đóng kiện rơm cỏ khô nông nghiệp gắn máy kéo', '84.33 máy đóng kiện rơm'],
+    ['Agricultural straw baler for hay harvesting', '84.33 EN straw baler'],
+    ['Máy ép kiện phế liệu kim loại vụn thủy lực', '84.62 máy ép kiện phế liệu kim loại'],
+    ['Hydraulic scrap metal baler press', '84.62 EN scrap metal baler'],
+    ['Máy bắn đinh đóng thùng gỗ công nghiệp', '84.65 máy bắn đinh thùng gỗ'],
+    ['Wood crate nailing machine pneumatic', '84.65 EN crate nailing machine'],
+    ['Cân kiểm tra trọng lượng độc lập trên dây chuyền', '84.23 cân kiểm tra trọng lượng độc lập'],
+    ['Standalone checkweigher machine for quality inspection', '84.23 EN standalone checkweigher'],
+    ['Máy in phun ngày sản xuất độc lập ký tự nhỏ', '84.43 máy in phun ngày sản xuất độc lập'],
+    ['Continuous inkjet printer for date coding', '84.43 EN continuous inkjet printer'],
+    ['Nồi hấp tiệt trùng y tế bằng hơi nước áp suất cao', '84.19 nồi hấp tiệt trùng y tế'],
+    ['Medical autoclave steam sterilizer for hospital', '84.19 EN medical autoclave'],
+    ['Máy rửa linh kiện cơ khí bằng sóng siêu âm công nghiệp', '84.79 máy rửa linh kiện siêu âm'],
+    ['Ultrasonic parts cleaner for metal mechanical components', '84.79 EN ultrasonic parts cleaner'],
+    ['Máy rửa xe cao áp dùng nước áp lực lớn', '84.24 máy rửa xe cao áp'],
+    ['Máy rửa rau củ quả công nghiệp', '84.38 máy rửa rau củ'],
+    ['Bơm tuần hoàn nước dùng cho máy rửa bát', '84.13 bơm tuần hoàn nước máy rửa bát'],
+    ['Bơm tuần hoàn nước rời là bộ phận của máy rửa bát gia đình', '84.13 Chú giải 2(a) thắng 2(b) bơm máy rửa bát'],
+    ['Van điện từ cấp nước máy rửa bát', '84.81 van điện từ cấp nước máy rửa bát'],
+    ['Động cơ điện dùng cho máy đóng gói', '85.01 động cơ điện dùng cho máy đóng gói'],
+    ['Điện trở đun nước máy rửa bát', '85.16 điện trở đun nước máy rửa bát'],
+    ['Bảng mạch điều khiển máy rửa bát', '85.37 bảng mạch điều khiển máy rửa bát'],
+    ['Bảng mạch điều khiển là bộ phận của máy rửa bát gia đình', '85.37 Chú giải 2(a) thắng 2(b) bảng mạch máy rửa bát'],
+    ['Băng tải cao su dùng cho máy đóng gói', '40.10 băng tải cao su dùng cho máy đóng gói'],
+    ['Gioăng cao su lưu hóa dùng cho máy chiết rót', '40.16 gioăng cao su lưu hóa máy chiết rót'],
+    ['Viên nén rửa bát tẩy rửa dùng cho máy rửa bát gia đình', '34.02 viên nén rửa bát tẩy rửa'],
+  ];
+  for (const [q, tag] of outScopeCases8422) {
+    const r = dt.resolveHeading('8422', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8422 ngoại phạm vi (${tag}) bị chặn và không chốt vào 8422`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0 && r.factsUsed?.packagingScope === 'partOrBoundary',
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.packagingScope} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (2 ca 8422* và toàn kho 4.912 ca ngoài 8422)
+  const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
+  let p8422Count = 0;
+  let p8422Agree = 0;
+  let p8422Disagree = 0;
+  let p8422Blocked = 0;
+  let hit6281 = false;
+  let hit1428 = false;
+  let hit1428Sibling8433Blocked = false;
+  let hit1428Sibling8436Blocked = false;
+  let out8422AllCount = 0;
+  let out8422AllWrong = 0;
+  for (const [hsKey, list] of Object.entries(precedentsMap)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      if (cleanKey.startsWith('8422')) {
+        p8422Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        const r = dt.resolveHeading('8422', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.factsUsed?.packagingScope === 'partOrBoundary') p8422Blocked++;
+        if (r.status === 'RESOLVED') {
+          const ok = expHs.length === 8 ? r.hs === expHs : r.hs.startsWith(expHs);
+          if (ok) p8422Agree++;
+          else p8422Disagree++;
+        }
+        if (/6281\/TCHQ-TXNK/i.test(ref) && r.status === 'RESOLVED' && r.hs === '84223000') hit6281 = true;
+        if (/1428\/TCHQ-TXNK/i.test(ref) && r.status === 'RESOLVED' && r.hs === '84224000') hit1428 = true;
+      } else {
+        out8422AllCount++;
+        const r = dt.resolveHeading('8422', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED') out8422AllWrong++;
+        if (cleanKey === '8433' && /1428\/TCHQ-TXNK/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit1428Sibling8433Blocked = true;
+        if (cleanKey === '8436' && /1428\/TCHQ-TXNK/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit1428Sibling8436Blocked = true;
+      }
+    }
+  }
+  check(
+    '#2958 8422 tiền lệ thật 8422* (2/2: 6281/TCHQ-TXNK -> 84223000, 1428/TCHQ-TXNK -> 84224000): 0 lệch mã, 0 over-block',
+    p8422Count === 2 && p8422Agree === 2 && p8422Disagree === 0 && p8422Blocked === 0 && hit6281 && hit1428,
+    `n=${p8422Count} agree=${p8422Agree} disagree=${p8422Disagree} blocked=${p8422Blocked} hits=${hit6281}/${hit1428}`
+  );
+  check(
+    '#2958 8422 cặp anh em 1428/TCHQ-TXNK ngoài 8422 (8433 phân loại trứng, 8436 ấp trứng) bị chặn sạch',
+    hit1428Sibling8433Blocked && hit1428Sibling8436Blocked,
+    `8433=${hit1428Sibling8433Blocked} 8436=${hit1428Sibling8436Blocked}`
+  );
+  check(
+    '#2958 8422 toàn kho tiền lệ ngoài 8422 (4.912 ca): 0 chốt sai vào 8422',
+    out8422AllCount >= 4900 && out8422AllWrong === 0,
+    `n=${out8422AllCount} wrong=${out8422AllWrong}`
+  );
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;

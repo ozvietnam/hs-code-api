@@ -63,15 +63,15 @@
     },
     "8422": {
       "status": "draft",
-      "doneAt": "2026-09-17",
-      "by": "cursor-agent-b2",
+      "doneAt": "2026-12-14",
+      "by": "5060-agy",
       "commit": "pending",
       "leafCount": 7,
       "table": true,
       "rules": 7,
-      "gateVi": "oz: 3/13 (23%)",
-      "draftAt": "2026-09-18",
-      "noteVi": "Bảng đúng cấu trúc nhưng chưa nhận ra tên hàng thật (nghiệm thu 2026-09-18). Xem: npm run dict:table -- 8422 --oz"
+      "gateVi": "oz: 9/13 (0 lệch); text: 7/7",
+      "draftAt": "2026-12-14",
+      "noteVi": "Đã chuẩn hóa đủ 7/7 lá nhóm 84.22 bằng câu chữ thực tế (7 luật, 0 preferOnConflict) theo 5 trục S8 (packagingScope, goodsKind, machineFunction, dishwasherScale, partsTargetMachine), khóa ngưỡng kích thước Chú giải phân nhóm 8422.11 (rộng <= 65 cm, cao <= 95 cm, sâu <= 70 cm), chặn 7 loại trừ Chú giải HS 2022 (82.10/84.33/84.41/84.52/84.62/84.65/84.72), cân/máy in/tiệt trùng/rửa linh kiện siêu âm độc lập và bộ phận tách nhóm riêng theo Chú giải 1 và 2(a) Phần XVI, sạch S8/S5 và từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25), khớp 2/2 tiền lệ 8422* (6281/TCHQ-TXNK -> 84223000, 1428/TCHQ-TXNK -> 84224000) và 0/4.912 chốt sai ngoài 8422 (#2958); giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8427": {
       "status": "done",
