@@ -228,6 +228,8 @@ const SUA = {
   'pc-15': (r) => { r.loiRa = { loai: 'CHOT', maChot: r.loiRa.dapAnDieuKien[0].ma }; },
   // G11: chốt ở ca mà khách chỉ mới nói "không mô tả nào" (nhóm còn lại do lời khách dựng nên).
   'pc-16': (r) => { r.loiRa = { loai: 'CHOT', maChot: '84798900' }; },
+  // G10: câu nhận dạng đưa lại một nhóm đã bị dữ kiện khác loại (lỗi người soát độc lập bắt được ở PR #3096).
+  'pc-17': (r) => { const q = r.loiRa.cauHoi[0]; q.luaChon.unshift({ value: 'NHOM_8484', labelVi: 'x', giu: ['8484'] }); q.canCuCau.unshift({ idCau: 'bieu:8484', nguon: 'bieu:8484', trich: 'x' }); },
 };
 kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 for (const p of phanChung) {

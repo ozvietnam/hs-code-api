@@ -269,6 +269,27 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   const c3 = await bat(traLoi(c1.soCa, K2, 'NHOM_8451', 'Mô tả thứ hai'));
   kiem('chọn nhóm ở cửa sổ thứ hai: nhóm đó được cô lập, cả cửa sổ đầu vẫn nằm trong phần bị loại', c3.soCa.ghepChuoi.nhom4 === '8451' && c3.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && [...PHOT.slice(0, 5), '8479'].every((m) => c3.soCa.ungVien.biLoai.some((x) => x.ma === m)));
 
+  // Một dữ kiện có sẵn đã loại bớt nhóm của cửa sổ trước khi câu nhận dạng được hỏi (người soát độc lập bắt được, PR #3096).
+  {
+    const KS8 = 'phanBietNhom:8484|8487:2c493418';
+    const coSan = traLoi(p0, KS8, 'CO', 'Có');
+    const e1 = await bat(coSan);
+    const q1 = e1.loiRa.cauHoi[0];
+    kiem('dữ kiện có sẵn đã loại một nhóm của cửa sổ: câu nhận dạng chỉ đưa các nhóm còn sống, khoá vẫn theo cả cửa sổ', e1.soCa.ungVien.conSong.join() === '4016,8487,8482,8422' && e1.loiRa.cauHoi.length === 1 && q1.khoa === K1 && q1.luaChon.map((o) => o.value).join() === 'NHOM_4016,NHOM_8487,NHOM_8482,NHOM_8422,KHONG_MO_TA_NAO' && q1.canCuCau.length === 4 && !q1.ungVienPhanBiet.includes('8484') && q1.luaChon.at(-1).giu.join() === '8479,8451');
+    const e2 = await bat(traLoi(e1.soCa, K1, 'NHOM_4016', 'Mô tả thứ nhất'));
+    kiem('chọn một nhóm còn sống: nhóm đó được cô lập, nhóm đã bị dữ kiện kia loại vẫn nằm trong phần bị loại', e2.soCa.ghepChuoi.nhom4 === '4016' && e2.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && ['8484', '8487', '8482', '8422'].every((m) => e2.soCa.ungVien.biLoai.some((x) => x.ma === m)));
+    const e3 = await bat(traLoi(e1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
+    kiem('không mô tả nào ở câu đã thu hẹp: cả năm nhóm của cửa sổ nằm trong phần bị loại, cửa sổ trượt', e3.soCa.ghepChuoi.soLanTruot === 1 && e3.soCa.ungVien.conSong.join() === '8479,8451' && PHOT.slice(0, 5).every((m) => e3.soCa.ungVien.biLoai.some((x) => x.ma === m)));
+    const e4 = await bat(traLoi(e1.soCa, K1, 'NHOM_8484', 'x'));
+    kiem('chọn đúng nhóm mà dữ kiện kia đã loại: hai dữ kiện trái nhau, không áp lựa chọn, chuyển chuyên gia', e4.loiRa.loai === 'CHUYEN_GIA' && e4.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && e4.soCa.ghepChuoi.mauThuanNhanDang === K1 && e4.soCa.ghepChuoi.chang === 'BAC_4' && e4.soCa.ungVien.conSong.join() === '4016,8487,8482,8422' && e4.soCa.ghepChuoi.coLapBang === undefined);
+    // Thứ tự nhận hai câu trả lời không đổi kết quả (G6): chọn 8484 trước, dữ kiện loại 8484 đến sau.
+    const e5 = await bat(traLoi(traLoi(a1.soCa, K1, 'NHOM_8484', 'x'), KS8, 'CO', 'Có'));
+    kiem('đảo thứ tự hai dữ kiện trái nhau vẫn ra chuyển chuyên gia', e5.loiRa.loai === 'CHUYEN_GIA' && e5.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM');
+    // Dữ kiện có sẵn KHÔNG loại nhóm khách chọn thì lựa chọn được áp như thường.
+    const e6 = await bat(traLoi(traLoi(a1.soCa, K1, 'NHOM_8487', 'x'), KS8, 'CO', 'Có'));
+    kiem('dữ kiện kia giữ nhóm khách chọn: không mâu thuẫn, lựa chọn được áp', e6.soCa.ghepChuoi.nhom4 === '8487' && e6.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && e6.loiRa.lyDo !== 'MAU_THUAN_NHAN_DANG_NHOM');
+  }
+
   // Khách không rõ.
   const d1 = await bat(traLoi(a1.soCa, K1, 'KHONG_RO', 'Không rõ'));
   kiem('không rõ: câu nhận dạng không được hỏi lại, cửa sổ đứng yên, máy quay về câu loại trừ hoặc trả lời có điều kiện', !d1.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON) && d1.soCa.ghepChuoi.soLanTruot === 0 && d1.soCa.ungVien.conSong.join() === PHOT.slice(0, 5).join() && ['DUNG_HOI', 'CO_DIEU_KIEN'].includes(d1.loiRa.loai));

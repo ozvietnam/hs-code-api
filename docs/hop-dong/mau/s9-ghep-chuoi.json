@@ -733,6 +733,105 @@
           "phanBietNhom:8484|8487:2c493418"
         ]
       }
+    },
+    {
+      "id": "gc-19",
+      "ten": "G10, một dữ kiện có sẵn đã loại một nhóm của cửa sổ: câu nhận dạng chỉ đưa các nhóm còn sống",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:8484|8487:2c493418",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [
+          "8484"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8484|4016|8487|8482|8422"
+        ]
+      }
+    },
+    {
+      "id": "gc-20",
+      "ten": "G10, khách chọn đúng nhóm mà dữ kiện khác đã loại: hai dữ kiện trái nhau, chuyển chuyên gia",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:8484|8487:2c493418",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          },
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_8484",
+            "loiKhach": "Mô tả thứ nhất"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [
+          "8484"
+        ],
+        "loiRa": "CHUYEN_GIA",
+        "lyDo": "MAU_THUAN_NHAN_DANG_NHOM"
+      }
     }
   ],
   "phanChung": [
@@ -831,6 +930,12 @@
       "tuCa": "gc-16",
       "sua": "chốt thẳng một mã ở ca khách chỉ mới nói không mô tả nào",
       "viPham": "CHOT_KHI_KHACH_NHAN_DANG"
+    },
+    {
+      "id": "pc-17",
+      "tuCa": "gc-19",
+      "sua": "đưa lại vào câu nhận dạng một nhóm đã bị dữ kiện khác loại",
+      "viPham": "CAU_KHONG_HOP_LE"
     }
   ]
 }
