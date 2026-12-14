@@ -1999,22 +1999,21 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const tlKhong = C.apDungTraLoi(['8474', '8716'], cau3, 'KHONG');
   const tlKhongRo = C.apDungTraLoi(['8474', '8716'], cau3, 'KHONG_RO');
   check(
-    // Thẻ #3109: bản ghi 8716 -> 8474 đã khai hai chiều hợp lệ (haiChieu: true + trichKhong + nguonKhong) với cả hai vế từ
-    // nhom8716.nhom, nên KHONG giữ 8716 và loại 8474, không mang motChieu, canCuCau có đủ 2 lời trích.
-    '#3067 (Đường 3 cua-cau-hoi): [8474, 8716] chỉ ra đúng 1 câu DU_KIEN sạch hai chiều (không còn bẫy Rơ moóc trộn bê tông): apDungTraLoi CO → 8474, KHONG → 8716, KHONG_RO → giữ cả hai',
+    // Rút cờ hai chiều theo soát mẫu #3109: câu có tiền giả định "rơ moóc" là một chiều. Máy đứng riêng 84.74 không phải rơ moóc
+    // trả lời "Không" không thể bị loại khỏi 84.74; chỉ "Có" mới loại 87.16.
+    '#3067 (Đường 3 cua-cau-hoi): [8474, 8716] chỉ ra đúng 1 câu DU_KIEN sạch một chiều (không còn bẫy Rơ moóc trộn bê tông): apDungTraLoi CO → 8474, KHONG → giữ cả hai, KHONG_RO → giữ cả hai',
     c3067.cauCoTheHoi.length === 1
       && cCont.cauCoTheHoi.length === 1
       && cau3.nguon === 'SO_TAY'
       && cau3.loaiCau === 'DU_KIEN'
       && /đặc tính cơ bản của máy/.test(cau3.noiDung)
       && !c3067.cauCoTheHoi.some((q) => laCauBayBeTong(q.noiDung))
-      && cau3.motChieu === undefined
-      && cau3.canCuCau.length === 2
+      && cau3.motChieu === true
+      && cau3.canCuCau.length === 1
       && JSON.stringify(tlCo.conSong) === JSON.stringify(['8474'])
       && JSON.stringify(tlCo.biLoai.map((x) => x.ma)) === JSON.stringify(['8716'])
-      && JSON.stringify(tlKhong.conSong) === JSON.stringify(['8716'])
-      && JSON.stringify(tlKhong.biLoai.map((x) => x.ma)) === JSON.stringify(['8474'])
-      && tlKhong.biLoai[0].canCuCau.length === 2
+      && JSON.stringify(tlKhong.conSong) === JSON.stringify(['8474', '8716'])
+      && tlKhong.biLoai.length === 0
       && JSON.stringify(tlKhongRo.conSong) === JSON.stringify(['8474', '8716']),
     { cauCoTheHoi: c3067.cauCoTheHoi, tlCo, tlKhong, tlKhongRo },
   );

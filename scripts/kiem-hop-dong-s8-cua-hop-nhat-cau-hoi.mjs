@@ -509,7 +509,7 @@ kiem('phiếu giao việc đủ Phiếu việc 6 dòng ADR-0036, Khuôn lệnh 6
       if (k) loiHaiChieu.push(`${chuSo}:${x.neuCo}->${x.neuKhong}:${k}`);
     }
   }
-  kiem('mọi bản ghi sổ tay khai haiChieu đều có nguonKhong và trichKhong nguyên văn hợp lệ', soHaiChieu === 30 && loiHaiChieu.length === 0, JSON.stringify({ soHaiChieu, loiHaiChieu }));
+  kiem('mọi bản ghi sổ tay khai haiChieu đều có nguonKhong và trichKhong nguyên văn hợp lệ', soHaiChieu === 28 && loiHaiChieu.length === 0, JSON.stringify({ soHaiChieu, loiHaiChieu }));
   kiem(
     'cổng kiemCanCuKhongSoTay bắt được bản ghi khai haiChieu thiếu trichKhong, thiếu nguonKhong, sai nguyên văn hoặc haiChieu false',
     kiemCanCuKhongSoTay({ haiChieu: true, nguonKhong: 'bieu:0403' }, ['0401', '0403']) === 'thieu-hoac-dai-trich-khong'
@@ -605,7 +605,7 @@ const SUA = {
     kq.cauCoTheHoi.push({ ...bd, loaiCau: 'DU_KIEN', uuTien: kq.cauCoTheHoi.length + 1 });
   },
   'pc-23': (kq) => {
-    const c = kq.cauCoTheHoi.find((x) => x.khoa === 'phanBietNhom:0401|0403:aa492ef5');
+    const c = kq.cauCoTheHoi.find((x) => x.khoa === 'phanBietNhom:2504|2803:fb147931');
     c.canCuCau = c.canCuCau.slice(0, 1);
   },
 };

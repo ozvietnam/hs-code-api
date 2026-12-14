@@ -441,13 +441,19 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
 // ── Khai hai chiều có căn cứ nhánh "Không" trong sổ tay (thẻ #3109) ──
 {
   const giu = (c, v) => c.luaChon.find((o) => o.value === v).giu.join();
-  const rSua = C.hopNhatCauHoi({ ungVien: ['0401', '0403'], moTa: 'Sữa tươi tiệt trùng', nguon: ['SO_TAY'] });
+  const rGraphit = C.hopNhatCauHoi({ ungVien: ['2803', '2504'], moTa: 'Than chì', nguon: ['SO_TAY'] });
+  const qGraphit = rGraphit.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:2504|2803:fb147931');
+  kiem('#3109: cặp 2504|2803 khai hai chiều hợp lệ: không mang motChieu, KHONG chỉ giữ 2803, canCuCau đủ 2 lời trích',
+    Boolean(qGraphit) && qGraphit.motChieu === undefined && giu(qGraphit, 'CO') === '2504' && giu(qGraphit, 'KHONG') === '2803'
+    && qGraphit.canCuCau.length === 2 && qGraphit.canCuCau.some((x) => x.nguon === 'bieu:2504'));
+  const apGraphitKhong = C.apDungTraLoi(['2803', '2504'], qGraphit, 'KHONG');
+  kiem('#3109: áp KHONG cho 2504|2803 loại 2504 kèm đủ 2 căn cứ', apGraphitKhong.conSong.join() === '2803' && apGraphitKhong.biLoai.map((b) => b.ma).join() === '2504' && apGraphitKhong.biLoai[0].canCuCau.length === 2);
+
+  // Rút cờ hai chiều ở 0401|0403 (buttermilk) và 8474|8716 (rơ moóc): trở lại hành vi một chiều an toàn.
+  const rSua = C.hopNhatCauHoi({ ungVien: ['0401', '0403'], moTa: 'Buttermilk tươi', nguon: ['SO_TAY'] });
   const qSua = rSua.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:0401|0403:aa492ef5');
-  kiem('#3109: cặp 0401|0403 khai hai chiều hợp lệ: không mang motChieu, KHONG chỉ giữ 0401, canCuCau đủ 2 lời trích',
-    Boolean(qSua) && qSua.motChieu === undefined && giu(qSua, 'CO') === '0403' && giu(qSua, 'KHONG') === '0401'
-    && qSua.canCuCau.length === 2 && qSua.canCuCau.some((x) => x.nguon === 'nhom0403.nhom'));
-  const apSuaKhong = C.apDungTraLoi(['0401', '0403'], qSua, 'KHONG');
-  kiem('#3109: áp KHONG cho 0401|0403 loại 0403 kèm đủ 2 căn cứ', apSuaKhong.conSong.join() === '0401' && apSuaKhong.biLoai.map((b) => b.ma).join() === '0403' && apSuaKhong.biLoai[0].canCuCau.length === 2);
+  kiem('#3109: cặp 0401|0403 đã rút cờ về một chiều: giữ motChieu, KHONG giữ cả 0401 lẫn 0403, canCuCau 1 lời trích',
+    Boolean(qSua) && qSua.motChieu === true && giu(qSua, 'CO') === '0403' && giu(qSua, 'KHONG') === '0401,0403' && qSua.canCuCau.length === 1);
 
   // Ca lỗi: haiChieu true nhưng thiếu trichKhong hoặc nguonKhong thì KHÔNG coi là hai chiều (giữ nguyên hành vi một chiều).
   const { loadSoTay } = require('../lib/so-tay-gates.js');
