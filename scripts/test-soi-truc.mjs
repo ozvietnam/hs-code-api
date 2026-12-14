@@ -38,7 +38,7 @@ kiem('52.08 ràng dệt thoi và trọng lượng không quá 200 g/m2; 52.09 r�
   && rb('5209').thongSo.DINH_LUONG.khoang[0].min === 200 && rb('5209').thongSo.DINH_LUONG.khoang[0].minDong === false);
 kiem('ví dụ trong ngoặc không phải ràng buộc: 70.19 "(ví dụ, sợi xe (yarn), sợi thô, vải dệt thoi)" không ràng kiểu dệt', tt('7019', 'KIEU_DET') === '', tt('7019', 'KIEU_DET'));
 kiem('"đã hoặc chưa tráng" (kính 70.05) và danh sách cách gia công của giấy 48.11 không ràng trục phủ mạ', tt('7005', 'PHU_MA') === '' && tt('4811', 'PHU_MA') === '');
-kiem('tên nhóm không nói gì về trục thì không ràng: ống thép 73.04, 73.06', Object.keys(rb('7304').trangThai).length === 0 && Object.keys(rb('7306').trangThai).length === 0);
+kiem('tên nhóm không nói gì về trục thì không ràng: ống thép 73.06, phụ kiện 73.07', Object.keys(rb('7306').trangThai).length === 0 && Object.keys(rb('7307').trangThai).length === 0);
 kiem('"không dệt kim hoặc móc" không bị đọc thành dệt kim',
   !('KIEU_DET' in S.rangBuocCuaNhom('Áo khoác ngoài, không dệt kim hoặc móc').trangThai) && [...S.rangBuocCuaNhom('Vải dệt kim hoặc móc khác').trangThai.KIEU_DET.chapNhan].join() === 'DET_KIM');
 
@@ -130,7 +130,8 @@ kiem('TY_TRONG_XO_STAPLE_TONG_HOP phân biệt staple tổng hợp với sợi f
   && !('TY_TRONG_XO_STAPLE_TONG_HOP' in dk(`Vải dệt thoi 90${PCT} xơ staple tái tạo visco`).thongSo)
   && bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} xơ staple modacrylic`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
   && bac(['5512', '5513', '5514'], `Vải dệt thoi 84,6${PCT} staple polyester, 6,6${PCT} bông`) === '5512:TY_TRONG_XO_STAPLE_TONG_HOP'
-  && bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} sợi filament polyester`) === ''
+  && !bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} sợi filament polyester`).includes('TY_TRONG_XO_STAPLE_TONG_HOP')
+  && bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} sợi filament polyester`) === '5512:FILAMENT_HAY_STAPLE,5513:FILAMENT_HAY_STAPLE,5514:FILAMENT_HAY_STAPLE'
   && S.soiTruc(uv('5512', '5513', '5514'), 'Vải dệt thoi từ xơ staple tổng hợp').cauHoi.some((c) => c.truc === 'TY_TRONG_XO_STAPLE_TONG_HOP'));
 
 kiem('CHIEU_DAY đọc đúng 44.07/44.08 (6 mm), 74.09/74.10 (0,15 mm), 76.06/76.07 (0,2 mm)',
@@ -463,10 +464,12 @@ kiem('DUONG_KINH_NGOAI phủ đúng 73.05 (> 406,4 mm) trên toàn 1.269 nhóm b
   && ['7304', '7306', '7018', '9827', '9828', '9829'].every((m) => !rb(m).thongSo.DUONG_KINH_NGOAI),
   nhomPhuDuongKinhBieu.join(','));
 kiem('DUONG_KINH_NGOAI đọc rõ biên 406,4 mm vs 406,5 mm, đổi cm ra mm, nhận đk ngoài / outer diameter / OD và bác đúng 73.05',
-  bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 406,4 mm') === '7305:DUONG_KINH_NGOAI'
-  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 406,5 mm') === ''
-  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 40,64 cm') === '7305:DUONG_KINH_NGOAI'
-  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 40,65 cm') === ''
+  bac(['7304', '7305', '7306'], 'Ống thép có đường kính ngoài 406,4 mm') === '7305:DUONG_KINH_NGOAI'
+  && bac(['7304', '7305', '7306'], 'Ống thép có đường kính ngoài 406,5 mm') === ''
+  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 406,4 mm') === '7304:MOI_NOI_ONG,7305:DUONG_KINH_NGOAI'
+  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 406,5 mm') === '7304:MOI_NOI_ONG'
+  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 40,64 cm') === '7304:MOI_NOI_ONG,7305:DUONG_KINH_NGOAI'
+  && bac(['7304', '7305', '7306'], 'Ống thép hàn có đường kính ngoài 40,65 cm') === '7304:MOI_NOI_ONG'
   && bac(['7305', '7306'], 'Ống thép đk ngoài 219 mm') === '7305:DUONG_KINH_NGOAI'
   && bac(['7305', '7306'], 'Steel pipe outer diameter 300 mm') === '7305:DUONG_KINH_NGOAI'
   && bac(['7305', '7306'], 'Steel pipe outer diameter: 50 cm') === ''
@@ -599,13 +602,159 @@ kiem('DIEN_AP chặn hai cấp điện áp ở mọi vị trí, voltage trần/m
     'Công tắc điện áp 220V và điện áp 380V',
   ].every((m) => !('DIEN_AP' in dk(m).thongSo) && bac(['8535', '8536'], m) === ''));
 
+// ── 5h. Mở rộng MOI_NOI_ONG (73.04) và FILAMENT_HAY_STAPLE (Ch.54/55) (#2989) ──────────────────────────────────
+const nhomPhuMoiNoiBieu = dsMa4.filter((m) => 'MOI_NOI_ONG' in rb(m).trangThai);
+const nhomPhuMoiNoiHsTree = dsMa4Khong98.filter((m) => 'MOI_NOI_ONG' in rbHsTree(m).trangThai);
+kiem('MOI_NOI_ONG phủ chính xác duy nhất 73.04 (KHONG_NOI) trên toàn 1.269 nhóm bieu và 1.228 nhóm hsTree, không dính 73.03/73.05/73.06/73.07',
+  nhomPhuMoiNoiBieu.join(',') === '7304'
+  && nhomPhuMoiNoiHsTree.join(',') === '7304'
+  && tt('7304', 'MOI_NOI_ONG') === 'KHONG_NOI'
+  && ['7303', '7305', '7306', '7307'].every((m) => tt(m, 'MOI_NOI_ONG') === ''),
+  `bieu=${nhomPhuMoiNoiBieu.join(',')} | hsTree=${nhomPhuMoiNoiHsTree.join(',')}`);
+kiem('MOI_NOI_ONG đọc rõ KHONG_NOI (giữ 73.04) và CO_MOI_NOI (bác 73.04, giữ 73.05/73.06) trên đủ mẫu tiếng Việt/Anh và ca hàn dọc TB-TCHQ',
+  [
+    'Ống không nối bằng thép hợp kim',
+    'Ống thép không nối dùng dẫn dầu',
+    'Ống không mối nối chịu áp lực',
+    'Ống không có mối nối',
+    'Ống liền mạch thép không gỉ',
+    'Ống thép không hàn - nối',
+    'Seamless steel pipe ASTM A106',
+    'Seamless steel tube SAE 4130',
+    'Seamless pipe 219mm',
+    'Seamless tube',
+  ].every((m) => dk(m).trangThai.MOI_NOI_ONG === 'KHONG_NOI' && bac(['7304', '7305', '7306'], m) === '')
+  && [
+    'Ống thép hàn mạ kẽm nhúng nóng',
+    'Ống sắt hàn đen',
+    'Ống hàn thẳng đường kính 168mm',
+    'Ống hàn dọc bằng thép',
+    'Ống hàn xoắn dẫn nước',
+    'Ống hàn điện trở tiêu chuẩn ASTM A53',
+    'Ống hàn hồ quang chìm',
+    'Ống có mối hàn',
+    'Ống nối hàn đường kính 219mm',
+    'Ống thép không gỉ được hàn chìm theo chiều dọc bằng hồ quang',
+    'Ống thép không hợp kim đã hàn dọc theo chiều dài',
+    'Ống thép không hợp kim được hàn kháng điện theo chiều dọc',
+    'Welded steel pipe ASTM A53',
+    'Welded steel tube',
+    'Welded pipe 200mm',
+    'Welded tube',
+    'ERW steel pipe 89mm',
+    'ERW pipe',
+    'Ống thép LSAW đường kính 508mm',
+    'Ống thép SSAW dẫn dầu',
+  ].every((m) => dk(m).trangThai.MOI_NOI_ONG === 'CO_MOI_NOI' && bac(['7304', '7305', '7306'], m) === '7304:MOI_NOI_ONG')
+  && S.soiTruc(uv('7304', '7306'), 'Ống thép hàn').biBac[0].lyDo.includes('không nối'));
+kiem('MOI_NOI_ONG chặn sạch ống đúc/gang đúc 73.03, phụ kiện hàn 73.07, máy/que/dây hàn, phủ định không/chưa hàn và câu mơ hồ hai chiều',
+  [
+    'Ống đúc chịu nhiệt',
+    'Ống gang đúc dẫn nước',
+    'Ống thép đúc',
+    'Phụ kiện hàn đối đầu bằng thép',
+    'Phụ kiện ống thép hàn',
+    'Mặt bích cổ hàn thép không gỉ',
+    'Co hàn 90 độ bằng thép',
+    'Tê hàn thép không gỉ',
+    'Máy hàn hồ quang điện',
+    'Máy hàn ống thép hàn tự động',
+    'Que hàn điện cực thép',
+    'Dây hàn lõi thuốc',
+    'Ống thép không hàn',
+    'Ống thép chưa hàn',
+    'Ống không có mối hàn',
+    'Unwelded steel pipe',
+    'Un-welded pipe',
+    'Non-welded steel tube',
+    'Not welded pipe',
+    'Welded pipe fitting ASTM A234',
+    'Ống thép hàn hoặc không nối',
+    'Ống thép không nối hoặc hàn',
+    'Ống thép hàn/không nối',
+    'Ống thép hàn điện trở hoặc liền mạch',
+    'Steel pipe seamless or welded',
+    'Steel pipe welded or seamless',
+    'Steel pipe seamless/welded',
+    'Ống thép trừ ống hàn',
+    'Ống thép không phải ống hàn',
+    'Ống thép không phải ống không nối',
+    'Ống thép trừ loại ống không nối',
+    'Not seamless steel pipe',
+    'Non-seamless pipe',
+    'Other than welded steel pipe',
+    'Except seamless pipe',
+  ].every((m) => !('MOI_NOI_ONG' in dk(m).trangThai) && bac(['7303', '7304', '7305', '7306', '7307'], m) === ''));
+
+const KY_VONG_FILAMENT = ['5401', '5402', '5403', '5406', '5407', '5408'];
+const KY_VONG_STAPLE = ['5503', '5504', '5506', '5507', '5508', '5509', '5510', '5511', '5512', '5513', '5514', '5515', '5516'];
+const KY_VONG_FIL_STP = [...KY_VONG_FILAMENT, ...KY_VONG_STAPLE].sort();
+const nhomPhuFilStpBieu = dsMa4.filter((m) => 'FILAMENT_HAY_STAPLE' in rb(m).trangThai);
+kiem('FILAMENT_HAY_STAPLE phủ chính xác 6 nhóm Ch.54 (SOI_FILAMENT) và 13 nhóm Ch.55 (XO_STAPLE) trên 1.269 nhóm bieu; bỏ sạch 39.16, 54.04–54.05, 55.01–55.02, 55.05',
+  nhomPhuFilStpBieu.join(',') === KY_VONG_FIL_STP.join(',')
+  && KY_VONG_FILAMENT.every((m) => tt(m, 'FILAMENT_HAY_STAPLE') === 'SOI_FILAMENT')
+  && KY_VONG_STAPLE.every((m) => tt(m, 'FILAMENT_HAY_STAPLE') === 'XO_STAPLE')
+  && ['3916', '5404', '5405', '5501', '5502', '5505'].every((m) => tt(m, 'FILAMENT_HAY_STAPLE') === ''),
+  nhomPhuFilStpBieu.join(','));
+kiem('FILAMENT_HAY_STAPLE tôn trọng luatBo cho vế "pha ... với sợi filament" và khongRang cho "có hoặc không pha sợi filament"',
+  [...S.rangBuocCuaNhom('Vải dệt thoi từ xơ staple tổng hợp, pha chủ yếu hoặc duy nhất với sợi filament nhân tạo').trangThai.FILAMENT_HAY_STAPLE.chapNhan].join(',') === 'XO_STAPLE'
+  && !('FILAMENT_HAY_STAPLE' in S.rangBuocCuaNhom('Vải dệt thoi từ bông, có hoặc không pha sợi filament nhân tạo').trangThai));
+kiem('FILAMENT_HAY_STAPLE đọc đúng dữ kiện ghi rõ, bác chéo sạch Ch.54 vs Ch.55, giữ nguyên 54.04/55.01/55.05 và sinh câu hỏi khi thiếu',
+  [
+    'Chỉ khâu từ sợi filament polyester',
+    'Vải dệt thoi bằng sợi filament tổng hợp',
+    'Sợi đơn từ filament polyurethan đàn hồi',
+    '100 percent polyester filament yarn',
+    'Filament nylon yarn 70D',
+  ].every((m) => dk(m).trangThai.FILAMENT_HAY_STAPLE === 'SOI_FILAMENT')
+  && [
+    'Chỉ khâu làm từ xơ staple polyester',
+    'Sợi staple tổng hợp chưa đóng gói bán lẻ',
+    'Sợi ngắn staple PE/PET',
+    'Polyester staple fiber 1.4D x 38mm',
+    'Viscose staple fibre',
+    'Spun polyester staple yarn',
+  ].every((m) => dk(m).trangThai.FILAMENT_HAY_STAPLE === 'XO_STAPLE')
+  && bac(['5401', '5508'], 'Chỉ khâu làm từ sợi filament nhân tạo') === '5508:FILAMENT_HAY_STAPLE'
+  && bac(['5401', '5508'], 'Chỉ khâu làm từ xơ staple nhân tạo') === '5401:FILAMENT_HAY_STAPLE'
+  && bac(['5402', '5404', '5501', '5505', '5509'], 'Sợi filament tổng hợp chưa đóng gói bán lẻ') === '5509:FILAMENT_HAY_STAPLE'
+  && bac(['5407', '5408', '5512', '5515', '5516'], 'Vải dệt thoi từ xơ staple tái tạo') === '5407:FILAMENT_HAY_STAPLE,5408:FILAMENT_HAY_STAPLE'
+  && S.soiTruc(uv('5401', '5508'), 'Chỉ khâu nhân tạo').cauHoi.some((c) => c.truc === 'FILAMENT_HAY_STAPLE')
+  && S.soiTruc(uv('5407', '5512'), 'Vải dệt thoi polyester').cauHoi.some((c) => c.truc === 'FILAMENT_HAY_STAPLE'));
+kiem('FILAMENT_HAY_STAPLE chặn vải pha cả hai (TB-TCHQ 2471/2618/2915/4115/521), câu hai chiều, phủ định và hàng ngoài dệt (in 3D, bóng đèn, ghim bấm)',
+  [
+    `Vải dệt thoi từ sợi filament polyester — thành phần 84,6${PCT} staple polyester, 6,6${PCT} bông`,
+    `Vải dệt thoi thành phần 92,1${PCT} filament polyeste không dún và 7,9${PCT} staple polyeste`,
+    `Vải dệt thoi 100${PCT} filament polyester ép dính lớp không dệt từ xơ staple polyester`,
+    `Vải dệt thoi gồm 42,5${PCT} staple polyester và 46,5${PCT} filament polyester`,
+    `Vải dệt thoi 35,64${PCT} xơ staple tái tạo và 46,3${PCT} xơ filament polyester`,
+    'Vải dệt thoi từ sợi filament pha xơ ngắn bông',
+    'Sợi filament hoặc staple',
+    'Sợi filament/staple',
+    'Vải dệt thoi sợi filament hay xơ ngắn',
+    'Sợi không phải filament',
+    'Vải không phải sợi filament',
+    'Vải trừ sợi filament',
+    'Vải không phải xơ staple',
+    'Vải trừ xơ staple',
+    'Sợi không làm từ sợi filament',
+    'Not filament yarn',
+    'Non-staple fiber',
+    'Other than staple yarn',
+    'Whether or not filament yarn',
+    'Nhựa in 3D PLA filament 1.75mm',
+    'Bóng đèn dây tóc tungsten filament 60W',
+    'Tô (tow) filament tổng hợp polyester',
+    'Ghim bấm giấy staple số 10 và máy bấm stapler',
+  ].every((m) => !('FILAMENT_HAY_STAPLE' in dk(m).trangThai) && !bac(['5401', '5402', '5407', '5508', '5509', '5512', '5514', '5515', '5516'], m).includes('FILAMENT_HAY_STAPLE')));
+
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép hàn '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi filament ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7305', '8535'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5407', '5508'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }

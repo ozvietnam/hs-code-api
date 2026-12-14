@@ -168,6 +168,28 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
     kiem('SOI_TRUC S8 trên 7606/7607 (CHIEU_DAY): đạt kiemCauHoi 0 vi phạm và ghi rõ lý do lọc NGUONG_KHAC_QUY_UOC trong biLoc',
       vpDay.length === 0 && rDay.biLoc.some((b) => b.khoa === 'truc:CHIEU_DAY' && b.nguon === 'SOI_TRUC' && b.lyDo === 'NGUONG_KHAC_QUY_UOC'),
       `${vpDay.join(', ')} | ${JSON.stringify(rDay.biLoc)}`);
+    const rOng = C.hopNhatCauHoi({ ungVien: ['7304', '7306'], moTa: 'Ống thép', nguon: ['SOI_TRUC'] });
+    const vpOng = kiemCauHoiS8(rOng, ['7304', '7306']);
+    kiem('SOI_TRUC S8 trên 7304/7306 (MOI_NOI_ONG): đạt kiemCauHoi 0 vi phạm và không sinh câu rác khi chỉ 1 nhóm ràng',
+      vpOng.length === 0 && rOng.cauCoTheHoi.length === 0, vpOng.join(', '));
+  }
+  for (const [cap, filMa, stpMa] of [[['5401', '5508'], '5401', '5508'], [['5402', '5509'], '5402', '5509'], [['5407', '5512'], '5407', '5512']]) {
+    const r = C.hopNhatCauHoi({ ungVien: cap, moTa: 'Sản phẩm dệt nhân tạo', nguon: ['SOI_TRUC'] });
+    const q = r.cauCoTheHoi.find((c) => c.khoa === 'truc:FILAMENT_HAY_STAPLE');
+    const optFil = q && q.luaChon.find((o) => o.value === 'SOI_FILAMENT');
+    const optStp = q && q.luaChon.find((o) => o.value === 'XO_STAPLE');
+    const vp = kiemCauHoiS8(r, cap);
+    kiem(`truc:FILAMENT_HAY_STAPLE trên ${cap.join('/')}: nhãn tiếng Việt chuẩn, tách đúng nhánh và đạt kiemCauHoi 0 vi phạm`,
+      Boolean(q) && q.nguon === 'SOI_TRUC' && q.doTin === 'LUAT_SUY'
+      && optFil && optFil.labelVi === 'Sợi filament' && optFil.giu.join() === filMa
+      && optStp && optStp.labelVi === 'Xơ staple' && optStp.giu.join() === stpMa
+      && vp.length === 0,
+      vp.join(', '));
+    const apFil = C.apDungTraLoi(cap, q, 'SOI_FILAMENT');
+    const apStp = C.apDungTraLoi(cap, q, 'XO_STAPLE');
+    kiem(`truc:FILAMENT_HAY_STAPLE trên ${cap.join('/')}: áp câu trả lời giữ đúng nhóm`,
+      apFil.conSong.join() === filMa && apFil.biLoai.map((b) => b.ma).join() === stpMa
+      && apStp.conSong.join() === stpMa && apStp.biLoai.map((b) => b.ma).join() === filMa);
   }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
