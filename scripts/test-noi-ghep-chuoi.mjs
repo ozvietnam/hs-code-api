@@ -270,4 +270,96 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   }
 }
 
+// ── Đọc dữ kiện từ lời mở đầu / chữ khách đã có trước khi hỏi (#3072) ──
+{
+  const cauDay = { khoa: 'truc:CHIEU_DAY', nguon: 'SOI_TRUC', luaChon: [{ value: 'DUOI_3', labelVi: 'Dưới 3 mm' }, { value: 'TU_3', labelVi: 'Từ 3 mm trở lên' }] };
+  const cauDkNgoai = { khoa: 'truc:DUONG_KINH_NGOAI', nguon: 'SOI_TRUC', luaChon: [{ value: 'KHONG_QUA_406,4', labelVi: 'Không quá 406,4 mm' }, { value: 'TREN_406,4', labelVi: 'Trên 406,4 mm' }] };
+  const cauCachCan = { khoa: 'truc:CACH_CAN', nguon: 'SOI_TRUC', luaChon: [{ value: 'CAN_NONG', labelVi: 'Cán nóng' }, { value: 'CAN_NGUOI', labelVi: 'Cán nguội (ép nguội)' }] };
+
+  // 1. Ca thật 14/12/2026: "thép cuộn cán phẳng không hợp kim, chưa phủ mạ, cán nóng, rộng 1200 mm".
+  const CA_THAT = 'thép cuộn cán phẳng không hợp kim, chưa phủ mạ, cán nóng, rộng 1200 mm';
+  const rThep = await goiMacDinh(CA_THAT, THEP);
+  const daDocThep = (rThep.khoi.duKienTuMoDau || []).map((d) => d.khoa);
+  kiem('ca thật (mặc định, 7210/7212/7208/7209): đọc truc:CHIEU_RONG và truc:CACH_CAN từ lời mở đầu, không hỏi lại chiều rộng hay cách cán',
+    daDocThep.includes('truc:CHIEU_RONG')
+    && (rThep.hoiNgay === false || rThep.than.nextAction.questions.every((q) => !['truc:CHIEU_RONG', 'truc:CACH_CAN'].includes(q.factKey)))
+    && rThep.khoi.nhomDaLoai.some((b) => b.ma === '7212' && b.duKien.includes('truc:CHIEU_RONG'))
+    && (rThep.khoi.duKienTuMoDau || []).some((d) => d.khoa === 'truc:CHIEU_RONG' && d.giaTri === 'TU_600' && d.trich === 'rộng 1200 mm'),
+    JSON.stringify(rThep.khoi));
+
+  const rCanNong = await goiMacDinh(CA_THAT, ['7208', '7209', '7212']);
+  kiem('ca thật (mặc định, 7208/7209/7212): đọc cả chiều rộng lẫn cách cán, không còn câu chiều rộng và không còn câu cách cán',
+    (rCanNong.hoiNgay === false || rCanNong.than.nextAction.questions.every((q) => !['truc:CHIEU_RONG', 'truc:CACH_CAN'].includes(q.factKey)))
+    && (rCanNong.khoi.duKienTuMoDau || []).some((d) => d.khoa === 'truc:CHIEU_RONG' && d.giaTri === 'TU_600')
+    && (rCanNong.khoi.duKienTuMoDau || []).some((d) => d.khoa === 'truc:CACH_CAN' && d.giaTri === 'CAN_NONG' && d.trich === 'cán nóng'),
+    JSON.stringify(rCanNong.khoi));
+
+  const rPheu = await N.hoiTruocBangGhepChuoi({ attrs: { tenHang: CA_THAT }, kenhGoi: 'cong-oz', body: { tenHang: CA_THAT }, env: BAT });
+  kiem('ca thật (phễu thật): sau sửa không còn hỏi câu chiều rộng và không còn hỏi câu cách cán',
+    (rPheu.hoiNgay === false || rPheu.than.nextAction.questions.every((q) => !['truc:CHIEU_RONG', 'truc:CACH_CAN'].includes(q.factKey)))
+    && (rPheu.khoi.duKienTuMoDau || []).some((d) => d.khoa === 'truc:CHIEU_RONG' && d.giaTri === 'TU_600' && d.trich === 'rộng 1200 mm'),
+    JSON.stringify(rPheu.khoi));
+
+  // 2. Các dạng số theo trục chuẩn và nguồn chữ khách (chatLieu, congDung).
+  const cauRongTruc = { ...cauRong, nguon: 'SOI_TRUC' };
+  kiem('đọc "chiều rộng 1.200mm", "dày 2,5 mm", "đường kính ngoài 60 mm" đúng giá trị và nguyên văn trích',
+    N.docDuKienMoDau(cauRongTruc, 'Thép cuộn chiều rộng 1.200mm')?.giaTri === 'TU_600'
+    && N.docDuKienMoDau(cauRongTruc, 'Thép cuộn chiều rộng 1.200mm')?.trich === 'chiều rộng 1.200mm'
+    && N.docDuKienMoDau(cauDay, 'Tấm inox dày 2,5 mm')?.giaTri === 'DUOI_3'
+    && N.docDuKienMoDau(cauDay, 'Tấm inox dày 2,5 mm')?.trich === 'dày 2,5 mm'
+    && N.docDuKienMoDau(cauDkNgoai, 'Ống thép đường kính ngoài 60 mm')?.giaTri === 'KHONG_QUA_406,4'
+    && N.docDuKienMoDau(cauDkNgoai, 'Ống thép đường kính ngoài 60 mm')?.trich === 'đường kính ngoài 60 mm');
+  kiem('đọc được nhãn "cán nóng" khi không có nhãn anh em',
+    N.docDuKienMoDau(cauCachCan, 'Thép cuộn cán nóng')?.giaTri === 'CAN_NONG'
+    && N.docDuKienMoDau(cauCachCan, 'Thép cuộn cán nóng')?.trich === 'cán nóng');
+  const rCongDung = await N.hoiTruocBangGhepChuoi({
+    attrs: { tenHang: 'Thép cuộn không hợp kim', chatLieu: 'thép, cán nóng', congDung: 'xây dựng, rộng 1200 mm' },
+    kenhGoi: 'cong-oz',
+    body: { tenHang: 'Thép cuộn không hợp kim', chatLieu: 'thép, cán nóng', congDung: 'xây dựng, rộng 1200 mm' },
+    env: BAT,
+    tuyChon: { lapCacTruongHop: async () => ({ thuTuDoc: ['7208', '7209', '7212'] }) },
+  });
+  kiem('đọc được thông số và nhãn từ chatLieu / congDung trước khi hỏi',
+    (rCongDung.khoi.duKienTuMoDau || []).some((d) => d.khoa === 'truc:CHIEU_RONG' && d.giaTri === 'TU_600')
+    && (rCongDung.khoi.duKienTuMoDau || []).some((d) => d.khoa === 'truc:CACH_CAN' && d.giaTri === 'CAN_NONG'));
+
+  // 3. Ca ngược bắt buộc: không đọc bừa, vẫn hỏi như cũ.
+  const rHaiSo = await goiMacDinh('Thép cuộn rộng 500 mm và rộng 1200 mm', THEP);
+  kiem('CA NGƯỢC: hai số cho cùng một trục thì không đọc, vẫn hỏi câu chiều rộng',
+    N.docDuKienMoDau(cauRongTruc, 'Thép cuộn rộng 500 mm và rộng 1200 mm') === null
+    && N.docDuKienMoDau(cauRongTruc, 'Thép cuộn rộng 500 mm và 1200 mm') === null
+    && rHaiSo.hoiNgay === true && rHaiSo.than.nextAction.questions[0].factKey === 'truc:CHIEU_RONG');
+
+  const rSoTran = await goiMacDinh('Thép cuộn cán phẳng không hợp kim 1200 mm', THEP);
+  kiem('CA NGƯỢC: số không kèm từ chỉ trục thì không đọc, vẫn hỏi câu chiều rộng',
+    N.docDuKienMoDau(cauRongTruc, 'Thép cuộn cán phẳng không hợp kim 1200 mm') === null
+    && rSoTran.hoiNgay === true && rSoTran.than.nextAction.questions[0].factKey === 'truc:CHIEU_RONG');
+
+  kiem('CA NGƯỢC: bộ kích thước nhân (0,33x68 mm), số mơ hồ (1.219 mm), toán tử gián tiếp (dưới/khoảng), câu không phải SOI_TRUC đều không đọc',
+    N.docDuKienMoDau(cauRongTruc, 'Thép cuộn rộng 1200 mm, kích thước 0,33x68 mm') === null
+    && N.docDuKienMoDau(cauRongTruc, 'Thép cuộn chiều rộng 1.219 mm') === null
+    && N.docDuKienMoDau(cauRongTruc, 'Thép cuộn rộng dưới 600 mm') === null
+    && N.docDuKienMoDau(cauRong, 'Thép cuộn rộng 1200 mm') === null
+    && N.docDuKienMoDau({ khoa: 'truc:CHUA_CO_TRUC', nguon: 'SOI_TRUC', luaChon: cauRongTruc.luaChon }, 'chưa có trục 1200 mm') === null);
+
+  const rCoKhong = await goi('Viên sữa có đường, không phụ gia', SUA);
+  kiem('CA NGƯỢC: không đọc câu Có / Không từ chữ "có" / "không" trong lời mở đầu',
+    N.docDuKienMoDau(cauCoKhong, 'Viên sữa có đường, không phụ gia') === null
+    && rCoKhong.hoiNgay === true && rCoKhong.than.nextAction.questions[0].options.join() === 'Có,Không');
+
+  kiem('CA NGƯỢC: hai nhãn cùng câu hoặc phủ định ("cán nóng hoặc cán nguội", "không phải cán nóng") thì không đọc',
+    N.docDuKienMoDau(cauCachCan, 'Thép cuộn cán nóng hoặc cán nguội') === null
+    && N.docDuKienMoDau(cauCachCan, 'Thép cuộn không phải cán nóng') === null);
+
+  // 4. Quy tắc 6b: chữ khách 40.000 từ lặp dưới 2 giây.
+  {
+    const t0 = Date.now();
+    for (const chu of ['rộng 1200 mm '.repeat(40000), 'cán nóng '.repeat(40000), 'chiều rộng '.repeat(40000), ' '.repeat(200000)]) {
+      N.docDuKienMoDau(cauRongTruc, chu);
+      N.docDuKienMoDau(cauCachCan, chu);
+    }
+    kiem('quy tắc 6b (#3072): docDuKienMoDau với 40.000 từ lặp dưới 2 giây', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
+  }
+}
+
 xong();

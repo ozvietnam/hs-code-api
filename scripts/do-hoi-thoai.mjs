@@ -15,6 +15,7 @@ const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { moSoCa, nhanTraLoi, kiemBangChung } = require('../lib/tri-thuc/hoi-thoai');
 const { chayMotLuotHoiThoai, cungNhanhMa } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
 const { chayMotLuotGhepChuoi } = require('../lib/tri-thuc/ghep-chuoi');
+const { docDuKienTuSoCa } = require('../lib/tri-thuc/noi-ghep-chuoi');
 const { taoNguoiTraLoiGiaLap, traLoiTienTri, khopMaTrongGiu, NGUOI_GIA_LAP } = require('../lib/tri-thuc/khach-gia-lap');
 const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
@@ -740,6 +741,7 @@ export async function chayDoHoiThoai({
   cauS8 = false,
   goiMoHinh = null,
   dieuPhoi = 'bo-di-bac',
+  docMoDau = false,
 } = {}) {
   const batCauS8 = Boolean(choNhomDung && cauS8);
   lamNongBoDiBac();
@@ -842,6 +844,20 @@ export async function chayDoHoiThoai({
   const demNhom4KhongCoCauS8 = batCauS8 ? new Map() : null;
   const demPn6KhongCoCauS8 = batCauS8 ? new Map() : null;
   const tkGhepChuoi = dieuPhoi === 'ghep-chuoi' ? taoThongKeGhepChuoi() : null;
+  const batDocMoDau = Boolean(dieuPhoi === 'ghep-chuoi' && docMoDau);
+  const tkDocMoDau = batDocMoDau
+    ? {
+        soDuKienDocDuoc: 0,
+        soCaCoDoc: 0,
+        soCaDocKhopTienTri: 0,
+        docSaiSoVoiTienTri: 0,
+        docNgoaiPhamViMaDung: 0,
+        docLoaiMaDungKhiBay: 0,
+        mauDocSai: [],
+        mauDocLoaiMaDung: [],
+        mauDocDung: [],
+      }
+    : null;
 
   const danhSachLoi = {
     chotSai: [],
@@ -913,6 +929,9 @@ export async function chayDoHoiThoai({
     let kqBoDiBacCuoi = null;
     let daKetThuc = false;
     let soCauCa = 0;
+    let daTuDocCa = false;
+    let tuDocConLai = batDocMoDau ? 12 : 0;
+    const daThuTuDoc = batDocMoDau ? new Set() : null;
     const cauHoiTruocChoThua = [];
     const cauHoiTrongCa = tkGhepChuoi ? new Map() : null;
     const cacheLapTrongCa = tkGhepChuoi ? new Map() : null;
@@ -976,6 +995,63 @@ export async function chayDoHoiThoai({
       }
 
       const cauHoi = loiRaCuoi.cauHoi || [];
+      if (batDocMoDau && tuDocConLai > 0) {
+        const docDuoc = [];
+        for (const c of cauHoi) {
+          if (!c || !c.khoa || daThuTuDoc.has(c.khoa)) continue;
+          daThuTuDoc.add(c.khoa);
+          const kqDoc = docDuKienTuSoCa(c, soCa);
+          if (kqDoc) docDuoc.push({ c, kqDoc });
+        }
+        if (docDuoc.length) {
+          if (!daTuDocCa) { daTuDocCa = true; tkDocMoDau.soCaCoDoc += 1; }
+          const duKienTuMoDau = [];
+          for (const { c, kqDoc } of docDuoc) {
+            tkDocMoDau.soDuKienDocDuoc += 1;
+            const tt = traLoiTienTri([c], { maDung: ca.maDung });
+            const dkTt = tt.duKien?.[0];
+            if (dkTt && dkTt.giaTri !== 'KHONG_RO') {
+              if (dkTt.giaTri !== kqDoc.giaTri) {
+                tkDocMoDau.docSaiSoVoiTienTri += 1;
+                if (tkDocMoDau.mauDocSai.length < 30) {
+                  tkDocMoDau.mauDocSai.push({
+                    id: ca.id,
+                    maDung: ca.maDung,
+                    khoa: c.khoa,
+                    docGiaTri: kqDoc.giaTri,
+                    tienTriGiaTri: dkTt.giaTri,
+                    trich: kqDoc.trich,
+                    moDau: moDauCa.slice(0, 240),
+                  });
+                }
+              } else {
+                tkDocMoDau.soCaDocKhopTienTri += 1;
+                if (tkDocMoDau.mauDocDung.length < 20) {
+                  tkDocMoDau.mauDocDung.push({ id: ca.id, khoa: c.khoa, giaTri: kqDoc.giaTri, trich: kqDoc.trich });
+                }
+              }
+            } else {
+              const trongPhamVi = Boolean(ca.maDung && khopMaTrongGiu(ca.maDung, c.ungVienPhanBiet));
+              const giuMa = trongPhamVi && khopMaTrongGiu(ca.maDung, (c.luaChon || []).find((o) => String(o.value) === String(kqDoc.giaTri))?.giu || []);
+              if (trongPhamVi && !giuMa) {
+                tkDocMoDau.docLoaiMaDungKhiBay += 1;
+                if (tkDocMoDau.mauDocLoaiMaDung.length < 20) {
+                  tkDocMoDau.mauDocLoaiMaDung.push({ id: ca.id, maDung: ca.maDung, khoa: c.khoa, docGiaTri: kqDoc.giaTri, trich: kqDoc.trich, moDau: moDauCa.slice(0, 240) });
+                }
+              } else {
+                tkDocMoDau.docNgoaiPhamViMaDung += 1;
+              }
+            }
+            duKienTuMoDau.push({ khoa: c.khoa, giaTri: kqDoc.giaTri, bangChung: { loai: 'LOI_KHACH', trich: kqDoc.trich } });
+          }
+          const daHoiTruoc = soCa.luotHoi.daHoi;
+          soCa = nhanTraLoi(soCa, { duKien: duKienTuMoDau });
+          soCa.luotHoi.daHoi = daHoiTruoc;
+          tuDocConLai -= 1;
+          vong -= 1;
+          continue;
+        }
+      }
       for (const c of cauHoi) {
         if (cauHoiTrongCa && c && c.khoa && !cauHoiTrongCa.has(c.khoa)) {
           cauHoiTrongCa.set(c.khoa, c);
@@ -1369,6 +1445,10 @@ export async function chayDoHoiThoai({
   if (tkGhepChuoi) {
     soLieu.thongKeGhepChuoi = chotThongKeGhepChuoi(tkGhepChuoi);
   }
+  if (tkDocMoDau) {
+    soLieu.docMoDau = true;
+    soLieu.thongKeDocMoDau = tkDocMoDau;
+  }
 
   soLieu.dieuPhoi = dieuPhoi;
   soLieu.ms = Date.now() - t0;
@@ -1450,6 +1530,23 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   if (soLieu.dieuPhoi === 'ghep-chuoi' && soLieu.thongKeGhepChuoi) {
     inBaoCaoGhepChuoi(soLieu.thongKeGhepChuoi, soLieu.coDieuKienLot);
   }
+  if (soLieu.docMoDau && soLieu.thongKeDocMoDau) {
+    const td = soLieu.thongKeDocMoDau;
+    console.log('--- Doc du kien tu loi mo dau (#3072) ---');
+    console.log(`soCaCoDoc=${td.soCaCoDoc} | soDuKienDocDuoc=${td.soDuKienDocDuoc} | khopTienTri=${td.soCaDocKhopTienTri} | docSaiSoVoiTienTri=${td.docSaiSoVoiTienTri} | docNgoaiPhamViMaDung=${td.docNgoaiPhamViMaDung} | docLoaiMaDungKhiBay=${td.docLoaiMaDungKhiBay}`);
+    if (td.mauDocSai.length) {
+      console.log(`--- 30 ca dau docSaiSoVoiTienTri (${td.mauDocSai.length} mau in) ---`);
+      for (const m of td.mauDocSai) console.log(`  ${JSON.stringify(m)}`);
+    }
+    if (td.mauDocLoaiMaDung.length) {
+      console.log(`--- 20 ca dau docLoaiMaDungKhiBay (${td.mauDocLoaiMaDung.length} mau in) ---`);
+      for (const m of td.mauDocLoaiMaDung) console.log(`  ${JSON.stringify(m)}`);
+    }
+    if (td.mauDocDung.length) {
+      console.log(`--- 20 ca dau doc dung (${td.mauDocDung.length} mau in) ---`);
+      for (const m of td.mauDocDung) console.log(`  ${JSON.stringify(m)}`);
+    }
+  }
   console.log(dat ? 'PASS thuoc-do-hoi-thoai (bon so bat buoc bang 0)' : 'FAIL thuoc-do-hoi-thoai (co so bat buoc khac 0)');
 }
 
@@ -1506,6 +1603,7 @@ export function phanTichThamSo(argv) {
   const moDauDayDu = argv.includes('--mo-dau-day-du');
   const tatKiemBangChung = argv.includes('--tat-kiem-bang-chung');
   const dieuPhoi = lay('dieu-phoi') || 'bo-di-bac';
+  const docMoDau = argv.includes('--doc-mo-dau');
   const choNhomDung = argv.includes('--cho-nhom-dung');
   const giuMaCu = argv.includes('--giu-ma-cu');
   const cauS8 = argv.includes('--cau-s8');
@@ -1516,6 +1614,7 @@ export function phanTichThamSo(argv) {
     gioiHan,
     moDauDayDu,
     tatKiemBangChung,
+    ...(docMoDau ? { docMoDau: true } : {}),
     ...(choNhomDung ? { choNhomDung: true } : {}),
     ...(giuMaCu ? { giuMaCu: true } : {}),
     ...(choNhomDung && cauS8 ? { cauS8: true } : {}),
