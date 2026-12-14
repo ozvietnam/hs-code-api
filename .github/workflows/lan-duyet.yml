@@ -15,7 +15,8 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  # GitHub yêu cầu quyền ghi pull-requests (mức write) để POST/PATCH bình luận luồng PR tại repos/.../issues/<pr>/comments, tránh HTTP 403
+  pull-requests: write
   issues: write
   statuses: write
 
