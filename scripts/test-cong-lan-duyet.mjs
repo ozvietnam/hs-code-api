@@ -208,6 +208,13 @@ kiem('tep === null -> failure', quyetLanDuyet({ sha: SHA_1, tep: null, thanPr: P
     && (yml.match(/actions\/checkout@/g) || []).length === 1
     && !/head\.(sha|ref)|github\.head_ref|comment\.body|pull_request\.(title|body)/.test(yml)
     && yml.includes('node .github/lan-duyet/lan-duyet-ci.mjs'));
+  kiem('workflow lan-duyet.yml cấp đúng quyền tối thiểu (pull-requests: write, giữ contents: read)',
+    /^\s*contents:\s*read\s*$/m.test(yml)
+    && /^\s*pull-requests:\s*write\s*$/m.test(yml)
+    && /^\s*issues:\s*write\s*$/m.test(yml)
+    && /^\s*statuses:\s*write\s*$/m.test(yml)
+    && !/^\s*pull-requests:\s*read\s*$/m.test(yml)
+    && !/^\s*contents:\s*write\s*$/m.test(yml));
 }
 
 // ── 5b. Kiểm thử offline toàn bộ xuLyPr với ghFn giả lập ──────────────────────────────────────────────────────────
