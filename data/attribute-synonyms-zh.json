@@ -889,17 +889,17 @@
       "labelVi": "Loại dầu gốc",
       "zh": [
         "基础油类型",
-        "基础油",
         "基础油种类",
         "基础油类别",
         "基础油分类",
         "润滑油基础油",
+        "润滑脂基础油",
         "油品类型",
         "机油类型",
         "合成类型",
         "基础油组成"
       ],
-      "noteVi": "Loại dầu gốc bôi trơn (nhóm 2710 dầu khoáng từ 70 phần trăm trở lên, nhóm 3403 tổng hợp/bán tổng hợp); không gắn nhãn trần 类型, 油品 hay giá trị 全合成."
+      "noteVi": "Loại dầu gốc bôi trơn (nhóm 2710 dầu khoáng từ 70 phần trăm trở lên, nhóm 3403 tổng hợp/bán tổng hợp); không gắn nhãn trần 基础油 (độ dài 3 sẽ cướp 基础油品牌/基础油产地/基础油粘度 khỏi brand/origin/viscosityGrade), 类型, 油品 hay giá trị 全合成."
     },
     "applicationSurface": {
       "labelVi": "Bề mặt dùng",
@@ -929,17 +929,20 @@
         "熔体指数",
         "熔体流动性",
         "熔指(MFI)",
-        "MFR",
-        "MFI"
+        "熔指(MFR)",
+        "熔流率(MFR)",
+        "熔融指数(MFI)",
+        "熔融指数(MFR)",
+        "MFR(g/10min)",
+        "MFI(g/10min)"
       ],
       "unitHint": "g/10min",
-      "noteVi": "Chỉ số tốc độ chảy nóng chảy hạt nhựa nguyên sinh theo GB/T 3682.1 (nhóm 3901–3914); không gắn nhãn trần 流动性, 流动速率 hay 指数."
+      "noteVi": "Chỉ số tốc độ chảy nóng chảy hạt nhựa nguyên sinh theo GB/T 3682.1 (nhóm 3901–3914); không gắn nhãn trần ASCII MFR/MFI (độ dài 3 cướp MFR料号/MFR型号/MFR品牌 và rò MFI认证/苹果MFI芯片), cũng không gắn 流动性, 流动速率 hay 指数."
     },
     "cylinderCount": {
       "labelVi": "Số xy lanh",
       "zh": [
         "气缸数",
-        "缸数",
         "汽缸数",
         "气缸数量",
         "发动机缸数",
@@ -949,7 +952,7 @@
         "缸数及排列"
       ],
       "unitHint": "xy lanh",
-      "noteVi": "Số xy lanh động cơ đốt trong và máy nén khí piston theo GB/T 725 (nhóm 8407–8408, 8414); không gắn nhãn trần 气缸 hay 缸 để tránh trùng xi lanh 8412 và 缸径 (boreDiameter)."
+      "noteVi": "Số xy lanh động cơ đốt trong và máy nén khí piston theo GB/T 725 (nhóm 8407–8408, 8414); không gắn nhãn trần 缸数 (tránh rò 油缸数量/液压缸数量 xi-lanh thủy lực 8462), 气缸 hay 缸 để tránh trùng xi lanh 8412 và 缸径 (boreDiameter)."
     },
     "operatingWeight": {
       "labelVi": "Trọng lượng vận hành",
@@ -958,14 +961,14 @@
         "整机工作质量",
         "操作重量",
         "整机工作重量",
-        "整机重量",
         "运行重量",
         "作业重量",
         "使用重量",
-        "机重"
+        "挖掘机工作重量",
+        "整机作业重量"
       ],
       "unitHint": "kg/tấn",
-      "noteVi": "Trọng lượng vận hành máy công trình/máy làm đất (nhóm 8429); không gắn nhãn trần 重量 (netWeight), 包装重量 (packageWeight) hay 质量."
+      "noteVi": "Trọng lượng vận hành máy công trình/máy làm đất (nhóm 8429); không gắn 整机重量 (tránh cướp netWeight trên máy in 8443/laptop 8471/động cơ 8501/điều hòa 8415), 机重 (tránh rò 裸机重/手机重/单机重/主机重/空机重/整机重), 重量 (netWeight), 包装重量 (packageWeight) hay 质量."
     },
     "bucketCapacity": {
       "labelVi": "Dung tích gầu",
@@ -975,13 +978,11 @@
         "标准斗容",
         "斗容",
         "挖斗容量",
-        "斗容量",
-        "料斗容积",
         "装斗容量",
         "额定斗容"
       ],
       "unitHint": "m³",
-      "noteVi": "Dung tích gầu máy xúc đào và máy xúc lật (nhóm 8429); không gắn nhãn trần 容量, 容积 hay 铲斗."
+      "noteVi": "Dung tích gầu máy xúc đào và máy xúc lật (nhóm 8429); không gắn 斗容量 (cướp 电熨斗容量 8516 và 漏斗容量 3924 khỏi volumeMl), 料斗容积 (phễu nạp liệu 8477/8422), 容量, 容积 hay 铲斗."
     },
     "voltagePrimary": {
       "labelVi": "Điện áp đầu vào",
@@ -1053,7 +1054,9 @@
       "labelVi": "Kiểu đầu nối",
       "zh": [
         "连接器类型",
-        "接头类型",
+        "电气接头类型",
+        "航空接头类型",
+        "线束接头类型",
         "接插件类型",
         "端子类型",
         "插头类型",
@@ -1063,7 +1066,7 @@
         "插头插座类型",
         "排针类型"
       ],
-      "noteVi": "Kiểu đầu nối dây dẫn, cáp điện, đầu cốt, chân pin và cầu đấu theo GB/T 5095 (nhóm 8536.90); không trùng 连接方式/接口类型/接口 (connectivity), 插孔类型/插脚类型 (poleCount), 接口尺寸 (pipeDiameter) hay nhãn trần 连接器/接头/端子/插头."
+      "noteVi": "Kiểu đầu nối dây dẫn, cáp điện, đầu cốt, chân pin và cầu đấu theo GB/T 5095 (nhóm 8536.90); không gắn nhãn chung 接头类型 (tránh rò phụ kiện ống 7307/8481), không trùng 连接方式/接口类型/接口 (connectivity), 插孔类型/插脚类型 (poleCount), 接口尺寸 (pipeDiameter) hay nhãn trần 连接器/接头/端子/插头."
     }
   }
 }

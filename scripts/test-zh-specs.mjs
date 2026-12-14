@@ -779,37 +779,40 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     llmTier.callLLMJson = origLlmLo2;
   }
 
-  // ── #141 Lô 3 (2026-12-14): 11 khóa cuối phủ trọn 102/102 khóa chapter-declaration-fields (+108 nhãn ZH chuẩn GB/T & 1688) ──
+  // ── #141 Lô 3 (2026-12-14, vá R2): 11 khóa cuối phủ trọn 102/102 khóa chapter-declaration-fields (+111 nhãn ZH chuẩn GB/T & 1688) ──
   const LO3_KEYS_11 = [
     'baseOilType', 'applicationSurface', 'meltIndex', 'cylinderCount',
     'operatingWeight', 'bucketCapacity', 'voltagePrimary', 'voltageSecondary',
     'loadIndex', 'speedRating', 'connectorType',
   ];
   const LO3_EXACT_1TO1 = [
-    // baseOilType (10)
-    ['基础油类型', 'baseOilType'], ['基础油', 'baseOilType'], ['基础油种类', 'baseOilType'],
-    ['基础油类别', 'baseOilType'], ['基础油分类', 'baseOilType'], ['润滑油基础油', 'baseOilType'],
+    // baseOilType (10 — gỡ nhãn trần 基础油 tránh cướp brand/origin/viscosityGrade)
+    ['基础油类型', 'baseOilType'], ['基础油种类', 'baseOilType'],
+    ['基础油类别', 'baseOilType'], ['基础油分类', 'baseOilType'], ['润滑油基础油', 'baseOilType'], ['润滑脂基础油', 'baseOilType'],
     ['油品类型', 'baseOilType'], ['机油类型', 'baseOilType'], ['合成类型', 'baseOilType'], ['基础油组成', 'baseOilType'],
     // applicationSurface (10)
     ['适用表面', 'applicationSurface'], ['适用基材', 'applicationSurface'], ['适用底材', 'applicationSurface'],
     ['适用材质', 'applicationSurface'], ['涂装基材', 'applicationSurface'], ['粘接材质', 'applicationSurface'],
     ['粘接基材', 'applicationSurface'], ['使用表面', 'applicationSurface'], ['施涂表面', 'applicationSurface'], ['施工基面', 'applicationSurface'],
-    // meltIndex (11)
+    // meltIndex (15 — gỡ nhãn trần ASCII MFR/MFI, thay bằng nhãn gắn ngữ cảnh rõ ràng)
     ['熔融指数', 'meltIndex'], ['熔体流动速率', 'meltIndex'], ['熔体质量流动速率', 'meltIndex'],
     ['熔指', 'meltIndex'], ['熔流率', 'meltIndex'], ['熔融流动速率', 'meltIndex'],
-    ['熔体指数', 'meltIndex'], ['熔体流动性', 'meltIndex'], ['熔指(MFI)', 'meltIndex'], ['MFR', 'meltIndex'], ['MFI', 'meltIndex'],
-    // cylinderCount (9)
-    ['气缸数', 'cylinderCount'], ['缸数', 'cylinderCount'], ['汽缸数', 'cylinderCount'],
+    ['熔体指数', 'meltIndex'], ['熔体流动性', 'meltIndex'], ['熔指(MFI)', 'meltIndex'],
+    ['熔指(MFR)', 'meltIndex'], ['熔流率(MFR)', 'meltIndex'], ['熔融指数(MFI)', 'meltIndex'],
+    ['熔融指数(MFR)', 'meltIndex'], ['MFR(g/10min)', 'meltIndex'], ['MFI(g/10min)', 'meltIndex'],
+    // cylinderCount (8 — gỡ nhãn trần 缸数 tránh rò 油缸数量/液压缸数量)
+    ['气缸数', 'cylinderCount'], ['汽缸数', 'cylinderCount'],
     ['气缸数量', 'cylinderCount'], ['发动机缸数', 'cylinderCount'], ['缸体数', 'cylinderCount'],
     ['缸数排列', 'cylinderCount'], ['气缸数目', 'cylinderCount'], ['缸数及排列', 'cylinderCount'],
-    // operatingWeight (9)
+    // operatingWeight (9 — gỡ 整机重量/机重, bổ sung 挖掘机工作重量/整机作业重量)
     ['工作重量', 'operatingWeight'], ['整机工作质量', 'operatingWeight'], ['操作重量', 'operatingWeight'],
-    ['整机工作重量', 'operatingWeight'], ['整机重量', 'operatingWeight'], ['运行重量', 'operatingWeight'],
-    ['作业重量', 'operatingWeight'], ['使用重量', 'operatingWeight'], ['机重', 'operatingWeight'],
-    // bucketCapacity (9)
+    ['整机工作重量', 'operatingWeight'], ['运行重量', 'operatingWeight'],
+    ['作业重量', 'operatingWeight'], ['使用重量', 'operatingWeight'],
+    ['挖掘机工作重量', 'operatingWeight'], ['整机作业重量', 'operatingWeight'],
+    // bucketCapacity (7 — gỡ 斗容量/料斗容积 tránh cướp 电熨斗容量/漏斗容量/料斗容积)
     ['铲斗容量', 'bucketCapacity'], ['铲斗容积', 'bucketCapacity'], ['标准斗容', 'bucketCapacity'],
-    ['斗容', 'bucketCapacity'], ['挖斗容量', 'bucketCapacity'], ['斗容量', 'bucketCapacity'],
-    ['料斗容积', 'bucketCapacity'], ['装斗容量', 'bucketCapacity'], ['额定斗容', 'bucketCapacity'],
+    ['斗容', 'bucketCapacity'], ['挖斗容量', 'bucketCapacity'],
+    ['装斗容量', 'bucketCapacity'], ['额定斗容', 'bucketCapacity'],
     // voltagePrimary (9 độc lập; 输入电压 kiểm riêng ở mục đa nghĩa)
     ['初级电压', 'voltagePrimary'], ['一次侧电压', 'voltagePrimary'], ['原边电压', 'voltagePrimary'],
     ['高压侧电压', 'voltagePrimary'], ['额定一次电压', 'voltagePrimary'], ['一次电压', 'voltagePrimary'],
@@ -826,17 +829,17 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     ['速度级别', 'speedRating'], ['速度等级', 'speedRating'], ['速度符号', 'speedRating'],
     ['速度代号', 'speedRating'], ['轮胎速度级别', 'speedRating'], ['轮胎速度等级', 'speedRating'],
     ['轮胎速度符号', 'speedRating'], ['最高速度级别', 'speedRating'], ['最高速度等级', 'speedRating'], ['速度标识', 'speedRating'],
-    // connectorType (10)
-    ['连接器类型', 'connectorType'], ['接头类型', 'connectorType'], ['接插件类型', 'connectorType'],
-    ['端子类型', 'connectorType'], ['插头类型', 'connectorType'], ['接线端子类型', 'connectorType'],
+    // connectorType (12 — thay 接头类型 bằng 电气接头类型/航空接头类型/线束接头类型)
+    ['连接器类型', 'connectorType'], ['电气接头类型', 'connectorType'], ['航空接头类型', 'connectorType'], ['线束接头类型', 'connectorType'],
+    ['接插件类型', 'connectorType'], ['端子类型', 'connectorType'], ['插头类型', 'connectorType'], ['接线端子类型', 'connectorType'],
     ['连接器种类', 'connectorType'], ['连接器形式', 'connectorType'], ['插头插座类型', 'connectorType'], ['排针类型', 'connectorType'],
   ];
   const totalZhLabelsAll = synKeys.reduce((acc, k) => acc + (synDict.keys[k]?.zh || []).length, 0);
-  check('#141 lô 3 (a): đủ 11 khóa mới (107 khóa tổng, 457 nhãn ZH) và 106 nhãn độc lập ánh xạ đúng 1-đối-1',
+  check('#141 lô 3 (a): đủ 11 khóa mới (107 khóa tổng, 460 nhãn ZH) và 109 nhãn độc lập ánh xạ đúng 1-đối-1',
     synKeys.length === 107
-      && totalZhLabelsAll === 457
+      && totalZhLabelsAll === 460
       && LO3_KEYS_11.every((k) => Boolean(synDict.keys[k]) && Boolean(chapFields[k]))
-      && LO3_EXACT_1TO1.length === 106
+      && LO3_EXACT_1TO1.length === 109
       && LO3_EXACT_1TO1.every(([lbl, key]) => {
         const ks = keysForLabel(lbl);
         return ks.length === 1 && ks[0] === key && !isNoiseLabel(lbl);
@@ -899,10 +902,10 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
 
   // 33 câu ví dụ công khai chuẩn GB/T & 1688 (24 câu từ kit cho 8 khóa + 9 câu cho loadIndex/speedRating/connectorType):
   // Trước (0247d8813): 0/33 trúng đúng khóa (21 rỗng, 12 gán nhầm sang voltage/netWeight/storageCapacity+volumeMl/material/liftCapacity).
-  // Sau: 33/33 trích trúng 1-đối-1 đúng khóa + đúng giá trị, kèm MFR/MFI dạng bảng cấu trúc.
+  // Sau (R2): 33/33 trích trúng 1-đối-1 đúng khóa + đúng giá trị, kèm nhãn meltIndex có ngữ cảnh MFR(g/10min)/MFI(g/10min)/熔指(MFR).
   const LO3_PUBLIC_33 = [
     ['baseOilType', '基础油类型：全合成PAO四类基础油', '基础油类型', '全合成PAO四类基础油'],
-    ['baseOilType', '基础油：深度精制矿物油（II类）', '基础油', '深度精制矿物油（II类）'],
+    ['baseOilType', '润滑油基础油：深度精制矿物油（II类）', '润滑油基础油', '深度精制矿物油（II类）'],
     ['baseOilType', '机油类型：半合成油', '机油类型', '半合成油'],
     ['applicationSurface', '适用基材：冷轧钢板、镀锌板、铝合金', '适用基材', '冷轧钢板、镀锌板、铝合金'],
     ['applicationSurface', '粘接材质：金属、玻璃、陶瓷、ABS塑料', '粘接材质', '金属、玻璃、陶瓷、ABS塑料'],
@@ -943,13 +946,22 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       && rows.length === 1 && rows[0].key === expKey && rows[0].value === expVal && rows[0].ambiguous === false;
     if (!ok) badPublic33.push({ expKey, line, ps, rows });
   }
-  const exMfiLatin = extractZhSpecs({ specs: [{ key: 'MFR', value: '12 g/10min' }, { key: 'MFI', value: '8 g/10min' }] });
-  check('#141 lô 3 (c): 33/33 ví dụ công khai GB/T & 1688 trích trúng 1-đối-1 (trước 0/33 → sau 33/33) và MFR/MFI cấu trúc khớp meltIndex',
+  const exMfiCtx = extractZhSpecs({
+    specs: [
+      { key: 'MFR(g/10min)', value: '12' },
+      { key: 'MFI(g/10min)', value: '8' },
+      { key: '熔指(MFR)', value: '15 g/10min' },
+      { key: '熔流率(MFR)', value: '6.5 g/10min' },
+      { key: '熔融指数(MFI)', value: '2.0 g/10min' },
+      { key: '熔融指数(MFR)', value: '4.0 g/10min' },
+    ],
+  });
+  check('#141 lô 3 (c): 33/33 ví dụ công khai GB/T & 1688 trích trúng 1-đối-1 (trước 0/33 → sau 33/33) và 6 nhãn meltIndex gắn ngữ cảnh MFR/MFI khớp sạch',
     LO3_PUBLIC_33.length === 33
       && badPublic33.length === 0
-      && exMfiLatin.length === 2
-      && exMfiLatin.every((r) => r.key === 'meltIndex' && r.ambiguous === false),
-    JSON.stringify({ badPublic33, exMfiLatin }));
+      && exMfiCtx.length === 6
+      && exMfiCtx.every((r) => r.key === 'meltIndex' && r.ambiguous === false),
+    JSON.stringify({ badPublic33, exMfiCtx }));
 
   // Đo kiểm Trước/Sau trên missingStructured cho toàn bộ 11 khóa mới (8 nhóm/mã thật).
   const LO3_MISSING_CASES = [
@@ -974,7 +986,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
   check('#141 lô 3 (d): missingStructured trên 8 nhóm/mã thật phủ trọn 11 khóa mới (có nhãn ZH → giảm về 0 ô thiếu)',
     badMissingLo3.length === 0, JSON.stringify(badMissingLo3));
 
-  // Hồi quy bảo vệ toàn bộ khóa cũ + chống rò rỉ chuỗi con (25 nhãn trần/nguy hiểm giữ ngoài cả hai từ điển).
+  // Hồi quy bảo vệ toàn bộ khóa cũ + chống cướp khóa R2 (BLOCKER-1..3 + 3 sạch hóa kiểm toán 968fc457).
   const PRESERVED_OLD_LO3 = [
     ['电压', ['voltage']],
     ['额定电压', ['voltage']],
@@ -990,8 +1002,13 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     ['重量', ['netWeight']],
     ['净重', ['netWeight']],
     ['手机重量', ['netWeight']],
+    ['整机重量', ['netWeight']],
     ['容量', ['storageCapacity', 'volumeMl']],
     ['容积', ['volumeMl']],
+    ['电熨斗容量', ['storageCapacity', 'volumeMl']],
+    ['漏斗容量', ['storageCapacity', 'volumeMl']],
+    ['料斗容量', ['storageCapacity', 'volumeMl']],
+    ['料斗容积', ['volumeMl']],
     ['材质', ['material']],
     ['外壳材质', ['material']],
     ['品类', ['garmentType']],
@@ -1004,28 +1021,46 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     ['接口尺寸', ['pipeDiameter']],
     ['轮胎层级', ['plyRating']],
     ['插头材质', ['material']],
+    ['MFR料号', ['partNumber']],
+    ['MFR型号', ['modelNumber']],
+    ['MFR品牌', ['brand']],
+    ['基础油品牌', ['brand']],
+    ['基础油产地', ['origin']],
+    ['基础油粘度', ['viscosityGrade']],
   ];
   const badPreservedLo3 = PRESERVED_OLD_LO3.filter(([lbl, exp]) => {
     const got = keysForLabel(lbl);
     return got.length !== exp.length || !exp.every((k) => got.includes(k));
   }).map(([lbl, exp]) => ({ lbl, exp, got: keysForLabel(lbl) }));
-  check('#141 lô 3 (e1) không gãy nhãn cũ: 28 nhãn thuộc voltage/outputVoltage/rpm/liftCapacity/netWeight/connectivity/poleCount/plyRating giữ nguyên',
+  check('#141 lô 3 (e1) không gãy/cướp khóa cũ (R2): 39 nhãn cũ và ghép xuyên chương (MFR料号/MFR型号/MFR品牌, 整机重量, 电熨斗容量/漏斗容量/料斗容积, 基础油品牌/产地/粘度) giữ đúng khóa gốc',
     badPreservedLo3.length === 0, JSON.stringify(badPreservedLo3));
 
   const GUARDED_OUT_LO3 = [
-    '油品', '表面', '基材', '流动性', '流动速率', '指数', '气缸', '质量', '铲斗',
-    '输入', '高压', '低压', '负荷', '载荷', '速度', '额定速度', '最高速度',
-    '连接器', '接头', '接插件', '端子', '插头', '排针', '端子间距', '排针间距',
+    '油品', '基础油', '基础油闪点', '表面', '基材', '流动性', '流动速率', '指数',
+    'MFR', 'MFI', 'MFI认证', '是否MFI认证', '苹果MFI芯片',
+    '气缸', '缸数', '油缸数量', '液压缸数量',
+    '质量', '机重', '裸机重', '手机重', '单机重', '主机重', '空机重', '整机重',
+    '铲斗', '输入', '高压', '低压', '负荷', '载荷', '速度', '额定速度', '最高速度',
+    '连接器', '接头', '接头类型', '水管接头类型', '接插件', '端子', '插头', '排针', '端子间距', '排针间距',
   ];
-  check('#141 lô 3 (e2) chống khớp con: 25 nhãn trần/nguy hiểm giữ ngoài cả hai từ điển (0 rò rỉ, 0 noise)',
+  check('#141 lô 3 (e2) chống khớp con R2: 44 nhãn trần/nguy hiểm (MFR/MFI/MFI认证, 机重/裸机重/手机重, 缸数/油缸数量, 接头类型, 基础油) giữ ngoài cả hai từ điển',
     GUARDED_OUT_LO3.every((lbl) => keysForLabel(lbl).length === 0 && !isNoiseLabel(lbl)),
     JSON.stringify(GUARDED_OUT_LO3.filter((lbl) => keysForLabel(lbl).length > 0 || isNoiseLabel(lbl))
       .map((lbl) => ({ lbl, ks: keysForLabel(lbl), noise: isNoiseLabel(lbl) }))));
 
   const b0GuardLo3 = chuanHoaB0({
-    moTaKhach: 'Hộp công tắc cơ bằng nhựa ABS',
+    moTaKhach: 'Cáp sạc Lightning chứng nhận MFI và phụ kiện ống thủy lực',
     thongSoZh: [
       { key: '材质', value: 'ABS' },
+      { key: 'MFI认证', value: 'Apple C94 20W' },
+      { key: '是否MFI认证', value: '是' },
+      { key: '苹果MFI芯片', value: 'C94' },
+      { key: '裸机重', value: '180g' },
+      { key: '手机重', value: '195g' },
+      { key: '油缸数量', value: '2' },
+      { key: '液压缸数量', value: '4' },
+      { key: '接头类型', value: '20mm' },
+      { key: '基础油闪点', value: '220C' },
       { key: '速度', value: '100mm/s' },
       { key: '负荷', value: '50N' },
       { key: '端子间距', value: '2.54mm' },
@@ -1034,12 +1069,12 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       { key: '基材', value: 'FR-4' },
     ],
   });
-  check('#141 lô 3 (e3) chuanHoaB0: không rò rỉ bất kỳ khóa nào trong 11 khóa mới từ nhãn trần/khác ngành',
+  check('#141 lô 3 (e3) chuanHoaB0 R2: không rò rỉ bất kỳ khóa nào trong 11 khóa mới từ MFI认证/裸机重/油缸数量/接头类型/nhãn trần',
     b0GuardLo3.thuocTinhDaXacMinh?.material === 'ABS'
       && LO3_KEYS_11.every((k) => !(k in (b0GuardLo3.thuocTinhDaXacMinh || {}))),
     JSON.stringify(b0GuardLo3.thuocTinhDaXacMinh));
 
-  // End-to-end buildDeclarationSheet (stub LLM, không mạng) cho 85043119, 40111000, 85369012.
+  // End-to-end buildDeclarationSheet (stub LLM, không mạng) cho 85043119, 40111000, 85369012 + hồi quy chống cướp khóa R2.
   const origLlmLo3 = llmTier.callLLMJson;
   try {
     llmTier.callLLMJson = async (system, user) => {
@@ -1142,6 +1177,114 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         && f8536('connectorType')?.valueVi === 'đầu cốt tròn bấm dây' && f8536('connectorType')?.status === 'HAVE'
         && sheet85369012.json.missing.length === 0,
       JSON.stringify({ ct: f8536('connectorType'), missing: sheet85369012.json?.missing }));
+
+    // Hồi quy R2 chống cướp khóa xuyên chương (audit 968fc457):
+    // 1) BLOCKER-1a: 85423100 với MFR料号 -> partNumber HAVE, 0 rò meltIndex.
+    const sheet8542Mfr = await buildDeclarationSheet({
+      hsCode: '85423100',
+      titleZh: 'STM32微控制器芯片MFR料号测试',
+      specsZh: [
+        { key: 'MFR料号', value: 'STM32F103C8T6' },
+        { key: 'MFR型号', value: 'STM32F103' },
+        { key: 'MFR品牌', value: 'ST' },
+        { key: '芯片功能', value: 'MCU' },
+        { key: '芯片封装', value: 'LQFP-48' },
+      ],
+    });
+    const all8542Mfr = [...(sheet8542Mfr.json?.fields || []), ...(sheet8542Mfr.json?.extras || [])];
+    check('#141 lô 3 (g1) R2 chống cướp BLOCKER-1 (85423100): MFR料号 → partNumber HAVE, MFR型号 → modelNumber, MFR品牌 → brand, 0 rò meltIndex',
+      sheet8542Mfr.status === 200
+        && sheet8542Mfr.json?.fields?.find((x) => x.key === 'partNumber')?.status === 'HAVE'
+        && sheet8542Mfr.json?.fields?.find((x) => x.key === 'partNumber')?.valueVi === 'STM32F103C8T6'
+        && sheet8542Mfr.json?.fields?.find((x) => x.key === 'modelNumber')?.valueVi === 'STM32F103'
+        && sheet8542Mfr.json?.fields?.find((x) => x.key === 'brand')?.valueVi === 'ST'
+        && !all8542Mfr.some((x) => x.key === 'meltIndex' && x.valueVi),
+      JSON.stringify({
+        pn: sheet8542Mfr.json?.fields?.find((x) => x.key === 'partNumber'),
+        mn: sheet8542Mfr.json?.fields?.find((x) => x.key === 'modelNumber'),
+        br: sheet8542Mfr.json?.fields?.find((x) => x.key === 'brand'),
+        melt: all8542Mfr.filter((x) => x.key === 'meltIndex'),
+      }));
+
+    // 2) BLOCKER-1b: 85444299 cáp Apple MFI认证 -> 0 rò meltIndex.
+    const sheet8544Mfi = await buildDeclarationSheet({
+      hsCode: '85444299',
+      titleZh: '苹果数据线MFI认证C94',
+      specsZh: [
+        { key: 'MFI认证', value: 'Apple C94 20W' },
+        { key: '线长', value: '1m' },
+        { key: '品牌', value: 'Anker' },
+        { key: '型号', value: 'A8632' },
+      ],
+    });
+    const all8544Mfi = [...(sheet8544Mfi.json?.fields || []), ...(sheet8544Mfi.json?.extras || [])];
+    check('#141 lô 3 (g2) R2 chống cướp BLOCKER-1 (85444299): MFI认证(Apple C94 20W) không rò meltIndex',
+      sheet8544Mfi.status === 200 && !all8544Mfi.some((x) => x.key === 'meltIndex' && x.valueVi),
+      JSON.stringify({ melt: all8544Mfi.filter((x) => x.key === 'meltIndex'), extras: sheet8544Mfi.json?.extras }));
+
+    // 3) BLOCKER-2: 84433211 máy in với 整机重量: 5.2kg -> giữ netWeight, 0 rò operatingWeight.
+    const sheet8443Wt = await buildDeclarationSheet({
+      hsCode: '84433211',
+      titleZh: '激光打印机整机重量测试',
+      specsZh: [
+        { key: '整机重量', value: '5.2kg' },
+        { key: '品牌', value: 'PrintCo' },
+        { key: '型号', value: 'P-100' },
+      ],
+    });
+    const all8443Wt = [...(sheet8443Wt.json?.fields || []), ...(sheet8443Wt.json?.extras || [])];
+    check('#141 lô 3 (g3) R2 chống cướp BLOCKER-2 (84433211): 整机重量(5.2kg) giữ netWeight và không rò operatingWeight',
+      sheet8443Wt.status === 200
+        && all8443Wt.some((x) => x.key === 'netWeight' && x.valueVi === '5.2kg')
+        && !all8443Wt.some((x) => x.key === 'operatingWeight' && x.valueVi),
+      JSON.stringify({ nw: all8443Wt.filter((x) => x.key === 'netWeight'), ow: all8443Wt.filter((x) => x.key === 'operatingWeight') }));
+
+    // 4) BLOCKER-3: 电熨斗容量 (85164000), 漏斗容量 (39241000), 料斗容积 (84771010), 料斗容量 (84223000) -> về volumeMl (extractSpecs), 0 rò bucketCapacity trên cả extractSpecs lẫn buildDeclarationSheet.
+    for (const [hsCap, titleCap, lblCap, valCap, expectSheetVol] of [
+      ['85164000', '蒸汽电熨斗水箱测试', '电熨斗容量', '300ml', false],
+      ['39241000', '塑料漏斗容量测试', '漏斗容量', '500ml', false],
+      ['84771010', '注塑机料斗容积测试', '料斗容积', '50L', true],
+      ['84223000', '包装机料斗容量测试', '料斗容量', '20L', false],
+    ]) {
+      const exCap = await extractSpecs({
+        specsZh: [{ key: lblCap, value: valCap }],
+        needKeys: ['volumeMl'],
+      }, { llm: async () => ({ json: { attributes: [] } }) });
+      const rCap = await buildDeclarationSheet({
+        hsCode: hsCap,
+        titleZh: titleCap,
+        specsZh: [
+          { key: lblCap, value: valCap },
+          { key: '品牌', value: 'TestCo' },
+          { key: '型号', value: 'C-01' },
+        ],
+      });
+      const allCap = [...(rCap.json?.fields || []), ...(rCap.json?.extras || [])];
+      check(`#141 lô 3 (g4) R2 chống cướp BLOCKER-3 (${hsCap}): ${lblCap}=${valCap} về volumeMl, 0 rò bucketCapacity`,
+        exCap.llmUsed === false
+          && exCap.attributes.some((a) => a.key === 'volumeMl' && a.valueVi === valCap)
+          && !exCap.attributes.some((a) => a.key === 'bucketCapacity')
+          && rCap.status === 200
+          && (!expectSheetVol || allCap.some((x) => x.key === 'volumeMl' && x.valueVi === valCap))
+          && !allCap.some((x) => x.key === 'bucketCapacity' && x.valueVi),
+        JSON.stringify({ ex: exCap.attributes, vm: allCap.filter((x) => x.key === 'volumeMl'), bc: allCap.filter((x) => x.key === 'bucketCapacity') }));
+    }
+
+    // 5) Sạch hóa connectorType: phụ kiện ống 73079900 với 接头类型: 20mm -> 0 rò connectorType.
+    const sheet7307Pipe = await buildDeclarationSheet({
+      hsCode: '73079900',
+      titleZh: '不锈钢管件接头类型20mm',
+      specsZh: [
+        { key: '接头类型', value: '20mm' },
+        { key: '材质', value: '304不锈钢' },
+        { key: '品牌', value: 'PipeCo' },
+        { key: '型号', value: 'DN20' },
+      ],
+    });
+    const all7307 = [...(sheet7307Pipe.json?.fields || []), ...(sheet7307Pipe.json?.extras || [])];
+    check('#141 lô 3 (g5) R2 sạch hóa connectorType (73079900): 接头类型(20mm) trên phụ kiện ống không rò connectorType',
+      sheet7307Pipe.status === 200 && !all7307.some((x) => x.key === 'connectorType' && x.valueVi),
+      JSON.stringify({ ct: all7307.filter((x) => x.key === 'connectorType'), extras: sheet7307Pipe.json?.extras }));
   } finally {
     llmTier.callLLMJson = origLlmLo3;
   }
