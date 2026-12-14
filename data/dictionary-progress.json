@@ -2,6 +2,18 @@
   "version": 1,
   "noteVi": "Sổ tiến độ vòng lặp theo nhóm 4 số. Trạng thái: open → claimed → draft (có bảng, chưa qua cửa dữ liệu thật) → done (qua cửa). `done` = có data/decision-tables/<nhóm>.json phủ mọi lá + dict:check xanh (test khoá). `dictionary` = mới có mục từ điển tên (chuẩn cũ 2026-09-16), chưa có bảng — hàng đợi vẫn coi là open. Cập nhật bằng scripts/dict-queue.mjs --claim / --done / --release, không sửa tay.",
   "headings": {
+    "6805": {
+      "status": "draft",
+      "doneAt": "2026-12-14",
+      "by": "mac-agy",
+      "commit": "pending",
+      "leafCount": 3,
+      "table": true,
+      "rules": 3,
+      "gateVi": "text: 3/3",
+      "draftAt": "2026-12-14",
+      "noteVi": "Bảng quyết định 6805 phủ 3/3 lá BT2026 (68051000, 68052000, 68053000) theo 2 trục S8 (abrasiveScope, backingMaterial), giữ CA-47 về 68052000 và Giấy nhám tròn P60 thiếu nền giữ INSUFFICIENT, 0 tự đảo chiều, 0 byte 0x25; giữ draft và verified=false chờ CEO/QT duyệt."
+    },
     "7208": {
       "status": "done",
       "doneAt": "2026-10-04",
@@ -26,6 +38,30 @@
       "entries": 1,
       "table": false,
       "noteVi": "Từ điển tên đã có (cursor-agent 2026-09-16); còn thiếu bảng quyết định theo thuộc tính."
+    },
+    "7318": {
+      "status": "draft",
+      "doneAt": "2026-12-14",
+      "by": "mac-agy",
+      "commit": "pending",
+      "leafCount": 19,
+      "table": true,
+      "rules": 19,
+      "gateVi": "text: 19/19",
+      "draftAt": "2026-12-14",
+      "noteVi": "Bảng quyết định 7318 phủ 19/19 lá BT2026 theo 5 trục S8 (fastenerScope, threadedKind, threadedType, nonThreadedType, shankDiameterBand), hỗ trợ dò ren hệ mét M2..M16/M18..M30 và token MdxL/MdxLmm, thiếu đường kính giữ INSUFFICIENT hỏi shankDiameterBand, 0 tự đảo chiều, 0 byte 0x25; giữ draft và verified=false chờ CEO/QT duyệt."
+    },
+    "8207": {
+      "status": "draft",
+      "doneAt": "2026-12-14",
+      "by": "mac-agy",
+      "commit": "pending",
+      "leafCount": 10,
+      "table": true,
+      "rules": 10,
+      "gateVi": "text: 10/10",
+      "draftAt": "2026-12-14",
+      "noteVi": "Bảng quyết định 8207 phủ 10/10 lá BT2026 theo 3 trục S8 (toolScope, toolOperation, rockWorkingPart), giải thích rõ 8207.70 for milling dù BT2026 dịch là cán, giữ CA-49 mũi mài hợp kim ở INSUFFICIENT, khớp 5/5 tiền lệ 8207* và 0/4.915 chốt sai ngoài 8207, 0 tự đảo chiều, 0 byte 0x25; giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8405": {
       "status": "draft",
@@ -191,7 +227,7 @@
       "rules": 81,
       "gateVi": "text: 72/72",
       "draftAt": "2026-12-14",
-      "noteVi": "Bảng quyết định 8504 dựng cho #2958 Phần 2 (72/72 lá, chưa CEO/QT duyệt)."
+      "noteVi": "Bảng quyết định 8504 dựng cho #2958 Phần 2 (72/72 lá, chưa CEO/QT duyệt); bổ sung cụm detect an toàn cho converterType=otherConverter (biến tần điều khiển động cơ, bộ khuếch đại điều khiển servo) giữ nguyên model trần INSUFFICIENT."
     },
     "8505": {
       "status": "draft",

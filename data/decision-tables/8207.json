@@ -1,0 +1,477 @@
+{
+  "heading": "8207",
+  "titleVi": "Dụng cụ có thể thay thế được dùng cho dụng cụ cầm tay, có hoặc không gắn động cơ, hoặc cho máy công cụ (ví dụ, để ép, dập, đục lỗ, tarô, ren, khoan, doa, chuốt, phay/cán, tiện hoặc bắt vít), kể cả khuôn để kéo hoặc ép đùn kim loại, và dụng cụ khoan đá hoặc khoan đất",
+  "verified": false,
+  "verifiedBy": null,
+  "verifiedAt": null,
+  "hitPolicy": "PRIORITY",
+  "essenceTestVi": "Hàng có phải dụng cụ có thể thay thế được (interchangeable tools) lắp vào dụng cụ cầm tay hoặc máy công cụ nhóm 84.57–84.65, 84.67, 84.79 hay máy khoan đá/đất 84.30 với bộ phận làm việc bằng kim loại cơ bản, carbua kim loại, gốm kim loại (cermet) hoặc kim cương/đá quý gắn nền kim loại (loại trừ đá mài ép kết khối không có răng cắt kim loại và đĩa đánh bóng nỉ/da/cao su nhóm 68.04/Chương 40/42/59; lưỡi cưa 82.02; lưỡi bào 82.05; dao/lưỡi cắt máy 82.08; mảnh dao/đầu gốm kim loại chưa lắp 82.09; đầu kẹp dụng cụ 84.66; chổi cước máy 96.03)? Nếu đúng: dụng cụ khoan đá hoặc khoan đất có bộ phận làm việc bằng gốm kim loại cermet (8207.13.00) hay vật liệu khác kể cả bộ phận rời (8207.19.00); khuôn kéo hoặc ép đùn kim loại (8207.20.00); dụng cụ ép, dập hoặc đục lỗ (8207.30.00); dụng cụ tarô hoặc ren (8207.40.00); dụng cụ khoan trừ khoan đá (8207.50.00); dụng cụ doa hoặc chuốt (8207.60.00); dụng cụ phay theo văn bản gốc WCO 8207.70 for milling dù Biểu thuế tiếng Việt ghi 'dụng cụ để cán' (8207.70.00); dụng cụ tiện (8207.80.00); hay dụng cụ thay thế được khác như đầu vặn vít, trục dao bào, dụng cụ xoi mộng gỗ (8207.90.00)?",
+  "sourceVi": "Biểu thuế 2026 nhóm 82.07 (10 dòng lá): 8207.13.00 khoan đá/đất có bộ phận làm việc bằng gốm kim loại; 8207.19.00 khoan đá/đất loại khác kể cả bộ phận; 8207.20.00 khuôn kéo hoặc ép đùn kim loại; 8207.30.00 ép, dập hoặc đục lỗ; 8207.40.00 tarô hoặc ren; 8207.50.00 khoan trừ khoan đá; 8207.60.00 doa hoặc chuốt; 8207.70.00 dụng cụ phay (WCO 'for milling', BT2026 dịch là 'dụng cụ để cán'); 8207.80.00 tiện; 8207.90.00 dụng cụ thay đổi được khác. Chú giải 1 và 2 Chương 82; Chú giải chi tiết HS 2022 nhóm 82.07; tiền lệ 3927/TB-TCHQ, 3928/TB-TCHQ, 3929/TB-TCHQ, 3930/TB-TCHQ (8207.30.00).",
+  "inputs": [
+    {
+      "attribute": "toolScope",
+      "type": "enum",
+      "domain": [
+        "inScope",
+        "unmountedAbrasive",
+        "knifeOrBlade"
+      ],
+      "assumeIfUnknown": "inScope",
+      "labelVi": "Phạm vi dụng cụ thay thế được bằng kim loại hay đá mài, lưỡi cắt rời",
+      "questionVi": "Sản phẩm là dụng cụ có thể thay thế được bằng kim loại cơ bản, hợp kim cứng hoặc gốm kim loại lắp vào máy công cụ hay dụng cụ cầm tay; hay là đá mài không cốt kim loại, đĩa đánh bóng nỉ/cao su, lưỡi cưa, dao cắt máy, mảnh cắt chưa lắp hoặc đầu kẹp dao?",
+      "optionsVi": {
+        "inScope": "Dụng cụ có thể thay thế được có răng cắt hoặc bề mặt làm việc bằng kim loại cơ bản, carbua kim loại, gốm kim loại hoặc gắn hạt mài trên thân kim loại có răng/rãnh cắt",
+        "unmountedAbrasive": "Đá mài ép kết khối không có răng cắt kim loại hoặc đĩa đánh bóng bằng nỉ, da, cao su",
+        "knifeOrBlade": "Lưỡi cưa, lưỡi bào rời, dao và lưỡi cắt lắp cho máy, mảnh cắt rời chưa lắp vào thân dao, đầu kẹp dụng cụ hoặc chổi cước máy"
+      },
+      "detect": {
+        "inScope": [],
+        "unmountedAbrasive": [
+          "đá mài không cốt kim loại",
+          "đá mài không có răng cắt",
+          "đá mài ép kết khối",
+          "đá mài kết khối",
+          "đĩa đánh bóng bằng nỉ",
+          "đĩa đánh bóng bằng cao su",
+          "đĩa đánh bóng bằng da",
+          "bánh mài nỉ",
+          "bánh đánh bóng bằng vải",
+          "grinding wheel",
+          "vitrified grinding wheel",
+          "polishing pad of felt",
+          "rubber polishing wheel"
+        ],
+        "knifeOrBlade": [
+          "lưỡi cưa đĩa",
+          "lưỡi cưa vòng",
+          "lưỡi cưa xích",
+          "lưỡi cưa",
+          "lưỡi bào tay",
+          "lưỡi bào gỗ cầm tay",
+          "dao cắt cho máy",
+          "lưỡi dao cho máy",
+          "lưỡi cắt công nghiệp",
+          "dao băm gỗ",
+          "lưỡi dao cắt giấy",
+          "mảnh dao chưa gắn",
+          "mảnh hợp kim chưa lắp",
+          "mảnh insert chưa lắp",
+          "mảnh gốm kim loại chưa lắp",
+          "đĩa cán chưa lắp ráp",
+          "thanh vonfram dùng để sản xuất",
+          "thanh von f ram dùng để sản xuất",
+          "dùng để sản xuất mũi khoan",
+          "phôi thanh cacbua",
+          "đầu kẹp dao",
+          "bầu kẹp mũi khoan",
+          "mâm cặp",
+          "chổi cước đánh gỉ",
+          "bàn chải kim loại gắn máy",
+          "saw blade",
+          "machine knife",
+          "cutting blade for machine",
+          "unmounted cermet insert",
+          "indexable insert",
+          "tool holder",
+          "drill chuck",
+          "collet chuck",
+          "wire brush for machine"
+        ]
+      }
+    },
+    {
+      "attribute": "toolOperation",
+      "type": "enum",
+      "domain": [
+        "rockDrilling",
+        "drawingDie",
+        "pressingStamping",
+        "tappingThreading",
+        "drilling",
+        "boringBroaching",
+        "milling",
+        "turning",
+        "otherOperation"
+      ],
+      "labelVi": "Công dụng gia công của dụng cụ thay thế được",
+      "questionVi": "Dụng cụ thay thế được này dùng cho nguyên công nào: khoan đá hoặc khoan đất; khuôn kéo hoặc ép đùn kim loại; ép, dập hoặc đục lỗ; tarô hoặc tạo ren; khoan kim loại/gỗ/nhựa (trừ khoan đá); doa hoặc chuốt; phay; tiện; hay công dụng khác như vặn vít, bào gỗ, xoi mộng?",
+      "optionsVi": {
+        "rockDrilling": "Khoan đá hoặc khoan đất (mũi khoan đá, khoan đất, khoan địa chất, khoan bê tông, mũi đục đá)",
+        "drawingDie": "Khuôn kéo hoặc ép đùn kim loại (khuôn kéo dây, kéo ống, ép đùn thanh kim loại)",
+        "pressingStamping": "Ép, dập hoặc đục lỗ (khuôn dập nguội/nóng, chày cối đột dập, đế đỡ khuôn máy dập)",
+        "tappingThreading": "Tarô hoặc tạo ren (mũi taro, bàn ren, hộp ren, dao cắt ren trong/ngoài)",
+        "drilling": "Khoan kim loại, gỗ, nhựa (mũi khoan xoắn, mũi khoan hợp kim, mũi khoan thép gió, trừ khoan đá)",
+        "boringBroaching": "Doa hoặc chuốt (mũi doa, dao doa, dao chuốt, dụng cụ xoáy rộng)",
+        "milling": "Phay cắt gọt kim loại hoặc vật liệu khác (dao phay ngón, dao phay mặt, dao phay cầu, dao phay lăn răng)",
+        "turning": "Tiện (dao tiện ngoài/trong/rãnh/cắt đứt, cán dao tiện ghép mảnh)",
+        "otherOperation": "Công dụng thay thế khác (đầu vặn vít, mũi bắn vít, trục dao bào xoắn, dụng cụ đục lỗ mộng, đầu khuấy)"
+      },
+      "detect": {
+        "rockDrilling": [
+          "khoan đá hoặc khoan đất",
+          "khoan đá",
+          "khoan đất",
+          "mũi khoan đá",
+          "mũi khoan đất",
+          "mũi khoan sàn",
+          "mũi khoan hạt cúc",
+          "mũi khoan giếng",
+          "mũi khoan địa chất",
+          "mũi khoan hầm mỏ",
+          "búa khoan đá",
+          "mũi khoan bê tông",
+          "mũi đục bê tông",
+          "choòng khoan",
+          "rock drilling",
+          "earth boring",
+          "rock drill bit",
+          "tricone bit",
+          "pdc bit",
+          "凿岩钻头"
+        ],
+        "drawingDie": [
+          "khuôn kéo hoặc ép đùn kim loại",
+          "khuôn kéo dây",
+          "khuôn kéo ống",
+          "khuôn kéo sợi kim loại",
+          "khuôn kéo kim loại",
+          "khuôn ép đùn kim loại",
+          "khuôn đùn kim loại",
+          "khuôn đùn nhôm",
+          "khuôn đùn đồng",
+          "đĩa kéo dây",
+          "drawing die",
+          "wire drawing die",
+          "extrusion die for metal",
+          "extruding metal"
+        ],
+        "pressingStamping": [
+          "dụng cụ để ép dập hoặc đục lỗ",
+          "khuôn dập nguội",
+          "khuôn dập nóng",
+          "khuôn dập kim loại",
+          "khuôn dập tấm",
+          "khuôn dập liên hoàn",
+          "khuôn đột dập",
+          "khuôn đột lỗ",
+          "chày dập",
+          "chày đột",
+          "cối dập",
+          "cối đột",
+          "đế đỡ khuôn của máy dập",
+          "dụng cụ dập tạo lỗ",
+          "cold forging die",
+          "cold forging knockout",
+          "cold forging punch",
+          "cold forging mandrel",
+          "stamping die",
+          "pressing die",
+          "punching die"
+        ],
+        "tappingThreading": [
+          "dụng cụ để tarô hoặc ren",
+          "dụng cụ taro",
+          "dụng cụ tạo ren",
+          "mũi taro xoắn",
+          "mũi taro thẳng",
+          "mũi taro nén",
+          "mũi taro hợp kim",
+          "mũi taro",
+          "mũi ta rô",
+          "mũi tarô",
+          "taro xoắn",
+          "bàn ren",
+          "hộp ren",
+          "lưỡi ren",
+          "dao ren",
+          "tapping tool",
+          "thread tap",
+          "threading die",
+          "tap and die",
+          "丝锥"
+        ],
+        "drilling": [
+          "dụng cụ để khoan trừ khoan đá",
+          "dụng cụ để khoan",
+          "mũi khoan hợp kim",
+          "mũi khoan thép gió",
+          "mũi khoan hss",
+          "mũi khoan cacbua",
+          "mũi khoan carbide",
+          "mũi khoan xoắn",
+          "mũi khoan trôn ốc",
+          "mũi khoan tâm",
+          "mũi khoan định tâm",
+          "mũi khoan 2 cạnh",
+          "mũi khoan than",
+          "mũi khoan kim loại",
+          "mũi khoan thép",
+          "mũi khoan inox",
+          "mũi khoan gỗ",
+          "mũi khoan nhựa",
+          "mũi khoan mạch in",
+          "mũi khoan pcb",
+          "mũi khoan bậc",
+          "bộ mũi khoan kim loại",
+          "bộ mũi khoan",
+          "twist drill",
+          "drill bit for metal",
+          "center drill",
+          "carbide drill",
+          "hss drill",
+          "麻花钻"
+        ],
+        "boringBroaching": [
+          "dụng cụ để doa hoặc chuốt",
+          "dụng cụ doa",
+          "dụng cụ chuốt",
+          "dụng cụ xoáy rộng",
+          "mũi doa",
+          "dao doa",
+          "lưỡi doa",
+          "dao chuốt",
+          "trục chuốt",
+          "boring tool",
+          "boring bar",
+          "reamer",
+          "broach",
+          "broaching tool",
+          "铰刀",
+          "拉刀"
+        ],
+        "milling": [
+          "dụng cụ để phay",
+          "dụng cụ để cán",
+          "dụng cụ phay",
+          "dao phay ngón",
+          "dao phay cầu",
+          "dao phay mặt",
+          "dao phay đĩa",
+          "dao phay trụ",
+          "dao phay rãnh",
+          "dao phay ren",
+          "dao phay lăn răng",
+          "dao phay ghép mảnh",
+          "dao phay hợp kim",
+          "dao phay",
+          "mũi phay",
+          "lưỡi dao phay",
+          "end mill",
+          "endmill",
+          "face mill",
+          "milling cutter",
+          "milling tool",
+          "hob cutter",
+          "铣刀"
+        ],
+        "turning": [
+          "dụng cụ để tiện",
+          "dụng cụ tiện",
+          "dao tiện ngoài",
+          "dao tiện trong",
+          "dao tiện rãnh",
+          "dao tiện ren",
+          "dao tiện cắt đứt",
+          "dao tiện ghép mảnh",
+          "dao tiện hợp kim",
+          "dao tiện",
+          "cán dao tiện",
+          "turning tool",
+          "lathe tool",
+          "turning holder",
+          "tool bit for turning",
+          "车刀"
+        ],
+        "otherOperation": [
+          "đầu vặn vít",
+          "đầu bắn vít",
+          "đầu vít 4 cạnh",
+          "đầu vít",
+          "mũi vặn vít",
+          "mũi bắt vít",
+          "đầu tua vít",
+          "đầu tuốc nơ vít",
+          "trục dao bào xoắn",
+          "dao bào gỗ gắn máy",
+          "dụng cụ làm nhẵn bóng",
+          "dụng cụ cắt rãnh",
+          "dụng cụ đục lỗ mộng",
+          "dụng cụ khuấy sơn",
+          "đầu khuấy vữa",
+          "screwdriver bit",
+          "hex bit",
+          "impact bit",
+          "nut setter",
+          "mortising chisel",
+          "planer cutterhead"
+        ]
+      }
+    },
+    {
+      "attribute": "rockWorkingPart",
+      "type": "enum",
+      "domain": [
+        "cermet",
+        "other"
+      ],
+      "labelVi": "Chất liệu bộ phận làm việc của dụng cụ khoan đá hoặc khoan đất",
+      "questionVi": "Bộ phận làm việc của dụng cụ khoan đá hoặc khoan đất này làm bằng gốm kim loại (cermet) hay bằng vật liệu khác (thép hợp kim, gắn kim cương, hoặc là bộ phận rời của dụng cụ khoan đá)?",
+      "optionsVi": {
+        "cermet": "Có bộ phận làm việc bằng gốm kim loại (cermet)",
+        "other": "Có bộ phận làm việc bằng vật liệu khác (thép, hợp kim thép, gắn kim cương) hoặc bộ phận rời của dụng cụ khoan đá"
+      },
+      "detect": {
+        "cermet": [
+          "có bộ phận làm việc bằng gốm kim loại",
+          "bộ phận làm việc bằng gốm kim loại",
+          "bằng gốm kim loại",
+          "gốm kim loại",
+          "đầu gốm kim loại",
+          "lưỡi gốm kim loại",
+          "cermets",
+          "cermet",
+          "with working part of cermets"
+        ],
+        "other": [
+          "không phải gốm kim loại",
+          "bằng thép hợp kim",
+          "bằng thép",
+          "gắn kim cương",
+          "kim cương nhân tạo",
+          "hạt cúc vàng",
+          "mũi khoan hạt cúc vàng",
+          "vật liệu khác",
+          "bộ phận của dụng cụ khoan đá",
+          "other than of cermets",
+          "pdc",
+          "diamond rock bit",
+          "tungsten carbide steel body"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "r-8207-1300-rock-cermet",
+      "priority": 60,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "rockDrilling",
+        "rockWorkingPart": "cermet"
+      },
+      "hs": "82071300",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ khoan đá hoặc khoan đất có bộ phận làm việc bằng gốm kim loại (cermet) → 8207.13.00.",
+      "source": "Biểu thuế 2026 dòng 8207.13.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-1900-rock-other",
+      "priority": 60,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "rockDrilling",
+        "rockWorkingPart": "other"
+      },
+      "hs": "82071900",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ khoan đá hoặc khoan đất có bộ phận làm việc bằng vật liệu khác ngoài gốm kim loại (kể cả bộ phận rời) → 8207.19.00.",
+      "source": "Biểu thuế 2026 dòng 8207.19.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-2000-drawing-die",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "drawingDie"
+      },
+      "hs": "82072000",
+      "gir": "GIR 6",
+      "reasonVi": "Khuôn dùng để kéo hoặc ép đùn kim loại → 8207.20.00.",
+      "source": "Biểu thuế 2026 dòng 8207.20.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-3000-pressing-stamping",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "pressingStamping"
+      },
+      "hs": "82073000",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ có thể thay thế được dùng để ép, dập hoặc đục lỗ → 8207.30.00.",
+      "source": "Biểu thuế 2026 dòng 8207.30.00; tiền lệ 3927/TB-TCHQ, 3928/TB-TCHQ, 3929/TB-TCHQ, 3930/TB-TCHQ"
+    },
+    {
+      "id": "r-8207-4000-tapping-threading",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "tappingThreading"
+      },
+      "hs": "82074000",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ có thể thay thế được dùng để tarô hoặc tạo ren (mũi taro, bàn ren, hộp ren…) → 8207.40.00.",
+      "source": "Biểu thuế 2026 dòng 8207.40.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-5000-drilling",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "drilling"
+      },
+      "hs": "82075000",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ có thể thay thế được dùng để khoan kim loại, gỗ, nhựa (trừ các loại để khoan đá/đất) → 8207.50.00.",
+      "source": "Biểu thuế 2026 dòng 8207.50.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-6000-boring-broaching",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "boringBroaching"
+      },
+      "hs": "82076000",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ có thể thay thế được dùng để doa hoặc chuốt → 8207.60.00.",
+      "source": "Biểu thuế 2026 dòng 8207.60.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-7000-milling",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "milling"
+      },
+      "hs": "82077000",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ có thể thay thế được dùng để phay (dao phay ngón, dao phay mặt, dao phay lăn răng — theo nguyên văn WCO 8207.70 'for milling' dù Biểu thuế tiếng Việt ghi 'dụng cụ để cán') → 8207.70.00.",
+      "source": "Biểu thuế 2026 dòng 8207.70.00; WCO HS 2022 subheading 8207.70 ('for milling')"
+    },
+    {
+      "id": "r-8207-8000-turning",
+      "priority": 50,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "turning"
+      },
+      "hs": "82078000",
+      "gir": "GIR 6",
+      "reasonVi": "Dụng cụ có thể thay thế được dùng để tiện → 8207.80.00.",
+      "source": "Biểu thuế 2026 dòng 8207.80.00; Chú giải HS 2022 nhóm 82.07"
+    },
+    {
+      "id": "r-8207-9000-other",
+      "priority": 40,
+      "when": {
+        "toolScope": "inScope",
+        "toolOperation": "otherOperation"
+      },
+      "hs": "82079000",
+      "gir": "GIR 6",
+      "reasonVi": "Các dụng cụ có thể thay đổi được khác (đầu vặn vít, trục dao bào, dụng cụ xoi mộng, dụng cụ làm nhẵn bóng…) → 8207.90.00.",
+      "source": "Biểu thuế 2026 dòng 8207.90.00; Chú giải HS 2022 nhóm 82.07"
+    }
+  ]
+}
