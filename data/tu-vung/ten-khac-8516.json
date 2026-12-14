@@ -22,6 +22,30 @@
         "nhan": "NGUYEN_VAN"
       },
       "ghiChu": "Mục gắn ở nút 7 số 8516101 (đúng lúc đánh giá nút), không ở dòng 8 số: 'Bình thủy điện' là tên gọi phổ thông của bình đun nước nóng có dự trữ — dòng 8516.10.11, phân biệt với bộ đun nước kiểu nhúng 8516.10.30. Điều kiện phân biệt giữ ở dòng .11 (tenLoai + TRONG GIA_DINH trong sổ tay), không gắn đk vào nút."
+    },
+    {
+      "kieu": "TEN_LOAI",
+      "loai": "DONG_NGHIA",
+      "capNguon": "L1",
+      "ma": "85166010",
+      "giaTri": "Nồi nấu cơm",
+      "cachDoc": {
+        "vi": [
+          "nồi cơm điện"
+        ],
+        "en": [
+          "rice cooker",
+          "rice cookers",
+          "electric rice cooker"
+        ],
+        "zh": []
+      },
+      "nguon": {
+        "tap": "data/bieu-thue/2026.04.05/bieu-chinh.jsonl.gz#85166010",
+        "trich": "- - Nồi nấu cơm | - - Rice cookers",
+        "nhan": "NGUYEN_VAN"
+      },
+      "ghiChu": "Nồi cơm điện là tên thương mại phổ thông của dòng 8516.60.10 (Nồi nấu cơm / Rice cookers; đối chiếu thêm dòng 8536.50.40 'dùng cho nồi cơm điện'). Dòng anh em 8516.60.90 là 'Loại khác'. Tiền tố công dụng ('lòng nồi cơm điện', 'dùng cho nồi cơm điện') bị chặn bởi RE_TIEN_TO_CONG_DUNG và goTieuDeChaDaVe."
     }
   ]
 }
