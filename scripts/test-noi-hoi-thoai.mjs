@@ -7,7 +7,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { chayDoHoiThoai, phanTichThamSo, CHUONG_CO_LOP_DI_BANG } from './do-hoi-thoai.mjs';
+import {
+  chayDoHoiThoai,
+  phanTichThamSo,
+  CHUONG_CO_LOP_DI_BANG,
+  phanTichMoDauKhongNghia,
+  taoThongKeGhepChuoi,
+  phanLoaiCaCoDieuKienLotGhepChuoi,
+  chotThongKeGhepChuoi,
+} from './do-hoi-thoai.mjs';
 
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -339,6 +347,111 @@ await test('9. Chế độ --cau-s8 (#3054): bảo toàn 100 phần trăm chế 
   const tongPn6 = tk.pn6KhongCoCau.reduce((s, x) => s + x.soCa, 0);
   assert.equal(tongNhom4, tk.bac4.soCaKhongCoCauS8, 'tổng ca trong nhom4KhongCoCau phải khớp bac4.soCaKhongCoCauS8');
   assert.equal(tongPn6, tk.bac6.soCaKhongCoCauS8, 'tổng ca trong pn6KhongCoCau phải khớp bac6.soCaKhongCoCauS8');
+});
+
+await test('10. Chế độ --dieu-phoi=ghep-chuoi (#3056): bảo toàn chế độ mặc định, đủ 5 ô khớp coDieuKienLot, bảng vị trí (a), số nhóm top-5 (b) và Ô 4/Ô 5', async () => {
+  const macDinh = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 200 });
+  assert.equal('thongKeGhepChuoi' in macDinh.soLieu, false, 'mặc định bo-di-bac không được gắn thongKeGhepChuoi');
+
+  assert.equal(phanTichMoDauKhongNghia('L4951405').laKhongNghia, true);
+  assert.equal(phanTichMoDauKhongNghia('Chất kết').laKhongNghia, true);
+  assert.equal(phanTichMoDauKhongNghia('MKH 10003').laKhongNghia, true);
+  assert.equal(phanTichMoDauKhongNghia('Keo dán LOCTITE').laKhongNghia, false);
+  assert.equal(phanTichMoDauKhongNghia('Máy bơm nước ly tâm').laKhongNghia, false);
+
+  const optsMd = phanTichThamSo(['--dieu-phoi=ghep-chuoi', '--mo-dau-day-du']);
+  assert.equal(optsMd.dieuPhoi, 'ghep-chuoi');
+  assert.equal(optsMd.moDauDayDu, true);
+
+  const g1 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, dieuPhoi: 'ghep-chuoi' });
+  const g2 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, dieuPhoi: 'ghep-chuoi' });
+  const chuan = (o) => JSON.stringify({ ...o, soLieu: { ...o.soLieu, ms: 0 } });
+  assert.equal(chuan(g1), chuan(g2), '--dieu-phoi=ghep-chuoi phải tất định hoàn toàn');
+
+  const sl = g1.soLieu;
+  assert.deepEqual([sl.chotSai, sl.treo, sl.cauThamChieu, sl.duKienKhongBangChung], [0, 0, 0, 0]);
+  const tk = sl.thongKeGhepChuoi;
+  assert.ok(tk && typeof tk.quyTacMoDauKhongNghia === 'string' && tk.quyTacMoDauKhongNghia.length > 20);
+
+  const o = tk.namO;
+  const tong5O = o.moDauKhongNghia.soCa
+    + o.ngoaiDanhSachPheu.soCa
+    + o.ngoaiCuaSo.soCa
+    + o.biLoaiTrongCuaSo.soCa
+    + o.khac.soCa;
+  assert.equal(tong5O, sl.coDieuKienLot, 'tổng 5 ô phải bằng đúng coDieuKienLot');
+
+  const vt = tk.viTriTrongThuTuDoc;
+  let tongViTri = 0;
+  let tongGiuDuoc = 0;
+  let tongRoi = 0;
+  let tongChuyenGia = 0;
+  for (const row of [vt.dungDau, vt.thu2Den5, vt.thu6Den40, vt.khongCo]) {
+    assert.equal(row.giuDuoc + row.roi + row.chuyenGia, row.tong, `${row.nhan}: tổng kết cục phải khớp tong`);
+    tongViTri += row.tong;
+    tongGiuDuoc += row.giuDuoc;
+    tongRoi += row.roi;
+    tongChuyenGia += row.chuyenGia;
+  }
+  assert.equal(tongViTri, sl.soCa, 'tổng 4 hàng vị trí phải bằng soCa');
+  assert.equal(tongGiuDuoc, sl.chotDung + sl.coDieuKienChua);
+  assert.equal(tongRoi, sl.coDieuKienLot + sl.chotSai);
+  assert.equal(tongChuyenGia, sl.chuyenGia + sl.thuLai + sl.treo);
+
+  const t5 = tk.soNhomConSongTop5;
+  assert.equal(t5.tong, vt.dungDau.tong + vt.thu2Den5.tong, 'tổng top 5 phải khớp dungDau + thu2Den5');
+  assert.equal(t5.motNhom + t5.haiNhom + t5.tuBaNhomTroLen + t5.khongConNhom, t5.tong, 'phân bố số nhóm còn sống top 5 phải khớp tong');
+
+  const gMd = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 120, dieuPhoi: 'ghep-chuoi', moDauDayDu: true });
+  const oMd = gMd.soLieu.thongKeGhepChuoi.namO;
+  assert.equal(
+    oMd.moDauKhongNghia.soCa + oMd.ngoaiDanhSachPheu.soCa + oMd.ngoaiCuaSo.soCa + oMd.biLoaiTrongCuaSo.soCa + oMd.khac.soCa,
+    gMd.soLieu.coDieuKienLot,
+    'bất biến 5 ô phải đúng cả khi bật --mo-dau-day-du',
+  );
+
+  // Kiểm riêng nhánh Ô 4 (biLoaiTrongCuaSo) và Ô 5 (khac) qua đơn vị tất định
+  const tkDonVi = taoThongKeGhepChuoi();
+  const cauHoiGia = new Map([[
+    'truc:PHU_MA',
+    {
+      khoa: 'truc:PHU_MA',
+      nguon: 'SOI_TRUC',
+      noiDung: 'Hàng đã phủ, mạ hay chưa?',
+      luaChon: [{ value: 'CHUA_PHU_MA', labelVi: 'Chưa phủ, mạ hoặc tráng' }],
+    },
+  ]]);
+  await phanLoaiCaCoDieuKienLotGhepChuoi(tkDonVi, {
+    ca: { id: 'test-o4', maDung: '72101100', loiMoDau: 'Thép cuộn cán phẳng không hợp kim' },
+    moDau: 'Thép cuộn cán phẳng không hợp kim',
+    rLap: { thuTuDoc: ['7210', '7212', '7208'], truongHop: [{ ma4: '7210' }], nhomDaThay: [], nhomConLai: [], nhomTheoHoSo: [], nhomTheoVe: [], biBac: [] },
+    soCa: {
+      ghepChuoi: { docDau: ['7210', '7212', '7208'], chang: 'BAC_4' },
+      duKien: [{ khoa: 'truc:PHU_MA', giaTri: 'CHUA_PHU_MA', hopLe: true, bangChung: { loai: 'TIEN_TRI' } }],
+      ungVien: {
+        biLoai: [{ ma: '7210', bac: 4, duKien: ['truc:PHU_MA'], canCuCau: [{ nguon: 'bieu:7210' }] }],
+      },
+    },
+    loiRaCuoi: { loai: 'CO_DIEU_KIEN', dapAnDieuKien: [{ ma: '7208' }] },
+    cauHoiTrongCa: cauHoiGia,
+    boKenh: ['K_TIEN_LE'],
+  });
+  await phanLoaiCaCoDieuKienLotGhepChuoi(tkDonVi, {
+    ca: { id: 'test-o5-bibac', maDung: '60053990', loiMoDau: 'Vải dệt thoi tổng hợp nhuộm màu' },
+    moDau: 'Vải dệt thoi tổng hợp nhuộm màu',
+    rLap: { thuTuDoc: ['5407'], truongHop: [], nhomDaThay: [], nhomConLai: [], nhomTheoHoSo: [], nhomTheoVe: [], biBac: [{ ma4: '6005', lyDo: 'TRAI_TRUC:KIEU_DET', tu: 'HO_SO' }] },
+    soCa: { ghepChuoi: { docDau: ['5407'], chang: 'BAC_4' }, duKien: [], ungVien: { biLoai: [] } },
+    loiRaCuoi: { loai: 'CO_DIEU_KIEN', dapAnDieuKien: [{ ma: '5407' }] },
+    cauHoiTrongCa: new Map(),
+    boKenh: ['K_TIEN_LE'],
+  });
+  const chotDonVi = chotThongKeGhepChuoi(tkDonVi);
+  assert.equal(chotDonVi.namO.biLoaiTrongCuaSo.soCa, 1);
+  assert.equal(chotDonVi.namO.biLoaiTrongCuaSo.top20CauLoaiNham[0].khoaCau, 'truc:PHU_MA');
+  assert.equal(chotDonVi.namO.biLoaiTrongCuaSo.top20CauLoaiNham[0].nguonCau, 'SOI_TRUC');
+  assert.equal(chotDonVi.namO.biLoaiTrongCuaSo.mau20CaDau[0].chiTiet.luaChonTienTri, 'CHUA_PHU_MA');
+  assert.equal(chotDonVi.namO.khac.soCa, 1);
+  assert.equal(chotDonVi.namO.khac.mau20CaDau[0].chiTiet.lyDoKhac, 'BI_BAC_O_BUOC_0');
 });
 
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);
