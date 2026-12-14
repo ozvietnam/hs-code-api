@@ -2021,6 +2021,37 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Vòng ngoài rời của ổ bi cầu rãnh sâu 6205', '84829900', 'vòng ngoài rời không bị ổ bi cầu cướp'],
     ['Lồng giữ đũa kim rỗng bằng thép', '84829900', 'lồng rỗng không có đũa kim'],
     ['Phớt chắn vòng bi chuyên dùng của ổ bi cầu', '84829900', 'phớt chắn chuyên dùng ổ bi'],
+    // Hồi quy R2 Lỗi 2 (15 ca dương tính đảo chiều độ dài & cấu tạo ổ hoàn chỉnh vs bộ phận rời)
+    ['Vòng trong rời của ổ bi cầu rãnh sâu có nắp chắn bụi bằng thép', '84829900', 'R2 L2 vòng trong rời của ổ bi cầu có nắp chắn'],
+    ['Lồng giữ bi rời bằng đồng của ổ bi cầu rãnh sâu có 9 rãnh', '84829900', 'R2 L2 lồng giữ bi rời của ổ bi cầu có 9 rãnh'],
+    ['Vòng ngoài rời của vòng bi cầu rãnh sâu có rãnh lắp phanh', '84829900', 'R2 L2 vòng ngoài rời của vòng bi cầu có rãnh'],
+    ['Viên bi thép đánh bóng dùng cho ổ bi cầu rãnh sâu có độ chính xác G10', '84829100', 'R2 L2 viên bi thép đánh bóng G10'],
+    ['Viên bi thép hiệu chuẩn cấp G10 dùng cho ổ bi cầu rãnh sâu có đường kính 6 mm', '84829100', 'R2 L2 viên bi thép hiệu chuẩn cấp G10'],
+    ['Viên bi thép rời của ổ bi cầu gồm 1000 viên đóng hộp đạt cấp chính xác G16', '84829100', 'R2 L2 viên bi thép rời cấp G16'],
+    ['Ổ đũa côn gồm vòng trong có bích, con lăn côn và vòng ngoài', '84822000', 'R2 L2 ổ đũa côn hoàn chỉnh gồm vòng trong có bích'],
+    ['Ổ bi cầu rãnh sâu 6205 có phớt chắn vòng bi 2 mặt và vòng cách thép', '84821000', 'R2 L2 ổ bi cầu 6205 có phớt chắn 2 mặt'],
+    ['Ổ đũa trụ NU205 có vòng ngoài rời và cụm lồng đũa trụ lắp sẵn đồng bộ', '84825000', 'R2 L2 ổ đũa trụ NU205 đồng bộ'],
+    ['Ổ bi cầu rãnh sâu 6205 có bi thép, vòng trong, vòng ngoài và vòng cách', '84821000', 'R2 L2 ổ bi cầu 6205 đủ bi thép vòng trong vòng ngoài'],
+    ['Ổ bi cầu tiếp xúc góc 7205 có bi thép và lồng giữ bi đồng', '84821000', 'R2 L2 ổ bi cầu 7205 có bi thép và lồng đồng'],
+    ['Bộ phận của ổ bi cầu 6205', '84829900', 'R2 L2 bộ phận của ổ bi cầu'],
+    ['Bộ phận vòng trong của ổ đũa côn 30205', '84829900', 'R2 L2 bộ phận vòng trong của ổ đũa côn'],
+    ['Lồng giữ bi bằng nhựa rỗng chưa lắp bi thép', '84829900', 'R2 L2 lồng giữ bi bằng nhựa rỗng chưa lắp bi thép'],
+    ['Bi đồng thau dùng cho vòng bi', '84829100', 'R2 L2 bi đồng thau dùng cho vòng bi'],
+    // Hồi quy R2 Lỗi 3 (7 ca chống over-block dùng cho trục/hộp giảm tốc/con lăn/moay-ơ/puli/gối đỡ/không phải ổ trượt + phòng thủ R3)
+    ['Ổ bi cầu rãnh sâu 6205 dùng cho trục truyền động động cơ', '84821000', 'R2 L3 dùng cho trục truyền động động cơ'],
+    ['Ổ đũa côn 30205 dùng cho hộp giảm tốc bánh răng', '84822000', 'R2 L3 dùng cho hộp giảm tốc bánh răng'],
+    ['Ổ bi cầu 6205 dùng cho con lăn băng tải', '84821000', 'R2 L3 dùng cho con lăn băng tải'],
+    ['Ổ đũa côn 30205 dùng cho moay-ơ bánh xe', '84822000', 'R2 L3 dùng cho moay-ơ bánh xe'],
+    ['Ổ bi cầu 6205 dùng cho puli dây đai', '84821000', 'R2 L3 dùng cho puli dây đai'],
+    ['Ổ bi cầu rãnh sâu 6205 rời không kèm vỏ dùng cho gối đỡ trục', '84821000', 'R2 L3 rời không kèm vỏ dùng cho gối đỡ trục'],
+    ['Ổ bi cầu rãnh sâu 6205 không phải ổ trượt', '84821000', 'R2 L3 phủ định không phải ổ trượt'],
+    ['Ổ bi cầu 6205 dùng cho hộp số tự động', '84821000', 'R2 phòng thủ dùng cho hộp số tự động'],
+    ['Ổ đũa kim HK1210 dùng cho bánh răng hộp số', '84824000', 'R2 phòng thủ dùng cho bánh răng hộp số'],
+    ['Ổ bi cầu rãnh sâu 6205 dùng cho trục khuỷu động cơ', '84821000', 'R2 phòng thủ dùng cho trục khuỷu động cơ'],
+    // Hồi quy R2 Lỗi 4 (ổ kết hợp tiếng Anh & tiếng Việt đảo thứ tự)
+    ['Combined needle roller and thrust ball bearing NKX20', '84828000', 'R2 L4 EN combined needle + thrust ball'],
+    ['Combined cylindrical roller and angular contact ball bearing', '84828000', 'R2 L4 EN combined cylindrical + angular contact'],
+    ['Ổ kết hợp đũa kim và bi cầu chặn trục', '84828000', 'R2 L4 VI ổ kết hợp đũa kim và bi cầu'],
   ]) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8482 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
@@ -2033,6 +2064,9 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Bạc đạn máy móc', 'rollingElementGeometry', 'bạc đạn trần không đoán cầu'],
     ['Bi thép đường kính 10 mm', 'steelBallTolerance', 'bi thép thiếu dung sai Chú giải 7'],
     ['Bi thép đã đánh bóng đường kính 8 mm', 'steelBallTolerance', 'bi thép đánh bóng thiếu dung sai'],
+    ['Bi thép đường kính 6 mm dùng cho vòng bi', 'steelBallTolerance', 'R2 L1 bi thép dùng cho vòng bi thiếu dung sai phải hỏi'],
+    ['Viên bi thép dùng cho ổ bi cầu', 'steelBallTolerance', 'R2 L1 viên bi thép dùng cho ổ bi cầu thiếu dung sai phải hỏi'],
+    ['viên bi thép 6mm cho vòng bi', 'steelBallTolerance', 'R2 L1 bi thép 6mm cho vòng bi thiếu dung sai phải hỏi'],
     ['Phần tử lăn rời dùng cho ổ bi và ổ đũa', 'rollingPartKind', 'phần tử lăn rời thiếu phân biệt bi hay con lăn'],
   ]) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
@@ -2077,6 +2111,22 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Con lăn băng tải đúc bằng thép có tích hợp vòng bi', '8431 con lăn băng tải tích hợp vòng bi'],
     ['Moay-ơ bánh xe ô tô có gắn sẵn vòng bi và cảm biến ABS', '8708 moay-ơ bánh xe ô tô'],
     ['Gioăng phớt cao su lưu hóa rời dùng cho trục quay', '4016 gioăng phớt cao su rời'],
+    // Hồi quy R2 Lỗi 1 (bi thép vượt dung sai Chú giải 7 Chương 84 dù ghi dùng cho vòng bi/ổ bi, cả dấu phẩy và dấu chấm)
+    ['Bi thép dùng cho vòng bi sai số vượt quá 0,05 mm', 'R2 L1 bi thép dùng cho vòng bi sai số vượt quá 0,05 mm'],
+    ['Bi thép dùng cho vòng bi sai số lớn hơn 0,05 mm', 'R2 L1 bi thép dùng cho vòng bi sai số lớn hơn 0,05 mm'],
+    ['Bi thép dùng cho vòng bi sai số trên 0,05 mm', 'R2 L1 bi thép dùng cho vòng bi sai số trên 0,05 mm'],
+    ['Bi thép dùng cho vòng bi sai số 0,2 mm', 'R2 L1 bi thép dùng cho vòng bi sai số 0,2 mm'],
+    ['Bi thép dùng cho ổ bi sai số 0,2 mm', 'R2 L1 bi thép dùng cho ổ bi sai số 0,2 mm'],
+    ['Bi thép sai số 0,1 mm dùng cho vòng bi', 'R2 L1 bi thép sai số 0,1 mm dùng cho vòng bi'],
+    ['Bi thép nghiền dùng cho vòng bi', 'R2 L1 bi thép nghiền dùng cho vòng bi'],
+    ['Bi thép sai số 0,06 mm dùng cho vòng bi', 'R2 L1 bi thép sai số 0,06 mm dùng cho vòng bi'],
+    ['Bi thép sai số 0.2 mm', 'R2 L1 bi thép sai số 0.2 mm dấu chấm'],
+    // Hồi quy R2 Lỗi 2 (ca 1: bi thép chưa hiệu chuẩn dùng cho vòng bi cầu rãnh sâu có đường kính 10 mm)
+    ['Bi thép chưa hiệu chuẩn dùng cho vòng bi cầu rãnh sâu có đường kính 10 mm', 'R2 L2 bi thép chưa hiệu chuẩn dùng cho vòng bi cầu rãnh sâu có đường kính'],
+    // Hồi quy R2 Lỗi 3 (gối đỡ gắn lõi vòng bi rời 8483.20 & vỏ gối đỡ dùng cho ổ bi 8483.30)
+    ['Gối đỡ trục UCP205 đã gắn lõi vòng bi rời', 'R2 L3 8483.20 gối đỡ trục UCP205 đã gắn lõi vòng bi rời'],
+    ['Gối đỡ ổ bi UCP205 gắn sẵn ruột vòng bi rời', 'R2 L3 8483.20 gối đỡ gắn sẵn ruột vòng bi rời'],
+    ['Vỏ gối đỡ dùng cho ổ bi 6205', 'R2 L3 8483.30 vỏ gối đỡ dùng cho ổ bi'],
   ];
   for (const [q, tag] of outScopeCases8482) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
