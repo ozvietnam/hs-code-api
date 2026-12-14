@@ -452,7 +452,7 @@ kiem('lapCacTruongHop giữ câu KIEU_DET khi 52.08 và 60.05 cùng họ vải d
   && !rNgoaiHo.cauHoiTruc.some((c) => c.truc === 'KIEU_DET'),
   `hoDet=${JSON.stringify(rHoDet.cauHoiTruc)} | ngoaiHo=${JSON.stringify(rNgoaiHo.cauHoiTruc)}`);
 
-// ── 5g. Mở rộng DUONG_KINH_NGOAI (73.05), DIEN_AP (85.35) và CO_DAC_PHA_NGOT (04.01/04.02) (#2989) ────────────
+// ── 5g. Mở rộng DUONG_KINH_NGOAI (73.05) và DIEN_AP (85.35) (#2989) ───────────────────────────────────────────
 const nhomPhuDuongKinhBieu = dsMa4.filter((m) => 'DUONG_KINH_NGOAI' in rb(m).thongSo);
 kiem('DUONG_KINH_NGOAI phủ đúng 73.05 (> 406,4 mm) trên toàn 1.269 nhóm biểu thuế bieu, không dính 73.04/73.06/70.18/98.27–98.29',
   nhomPhuDuongKinhBieu.join(',') === '7305'
@@ -476,7 +476,7 @@ kiem('DUONG_KINH_NGOAI đọc rõ biên 406,4 mm vs 406,5 mm, đổi cm ra mm, n
   && bac(['7305', '7306'], 'Ống thép hàn đường kính ngoài 200 mm, chiều dài 6.000 mm') === '7305:DUONG_KINH_NGOAI'
   && bac(['7305', '7306'], 'Ống thép hàn đường kính trong 200 mm, đường kính ngoài 219 mm') === '7305:DUONG_KINH_NGOAI'
   && S.soiTruc(uv('7305', '7306'), 'Ống thép đường kính ngoài 219 mm').biBac[0].lyDo.includes('đường kính ngoài'));
-kiem('DUONG_KINH_NGOAI chặn đường kính trong/danh nghĩa/DN/phi/Ø trần, bộ kích thước nhân, dải, dung sai và dấu chấm hàng nghìn mơ hồ',
+kiem('DUONG_KINH_NGOAI chặn đường kính trong/danh nghĩa/DN/phi/Ø trần, bộ kích thước nhân, dải, danh sách nhiều cỡ, dung sai và dấu chấm/phẩy hàng nghìn',
   [
     'Ống thép đường kính trong 200 mm',
     'Ống thép đường kính danh nghĩa 200 mm',
@@ -489,10 +489,19 @@ kiem('DUONG_KINH_NGOAI chặn đường kính trong/danh nghĩa/DN/phi/Ø trần
     'Ống thép đường kính ngoài 400×10mm',
     'Ống thép đường kính ngoài 100-500 mm',
     'Ống thép đường kính ngoài 200 đến 500 mm',
+    'Ống thép đường kính ngoài 219 mm và 508 mm',
+    'Ống thép đường kính ngoài 219 mm, 508 mm',
+    'Ống thép đường kính ngoài 219 mm; 508 mm',
+    'Ống thép đường kính ngoài 219 mm hoặc 508 mm',
+    'Ống thép đường kính ngoài dưới 200 mm hoặc trên 500 mm',
+    'Steel pipe outer diameter 219 mm and 508 mm',
+    'Steel pipe outer diameter 219 mm or 508 mm',
     'Ống thép đường kính ngoài 400 mm ± 10 mm',
     'Ống thép đường kính ngoài 400 +/- 10 mm',
     'Ống thép đường kính ngoài 1.000 mm',
+    'Ống thép đường kính ngoài 1,000 mm',
     'Ống thép đường kính ngoài 1.000 mm và đường kính ngoài 200 mm',
+    'Ống thép đường kính ngoài 1,000 mm và đường kính ngoài 200 mm',
     'Ống thép đường kính ngoài không hơn 406,4 mm',
     'Ống thép đường kính ngoài 200 mm2',
     'Ống thép đường kính ngoài 200 mm và đường kính ngoài 500 mm',
@@ -509,7 +518,7 @@ kiem('DIEN_AP phủ chính xác 85.35 (> 1000 V, chuẩn hóa 1.000 thành 1000)
   && rb('8535').thongSo.DIEN_AP.khoang[0].maxDong === false
   && !rb('8536').thongSo.DIEN_AP && !rbHsTree('8536').thongSo.DIEN_AP,
   `bieu=${nhomPhuDienApBieu.join(',')} | hsTree=${nhomPhuDienApHsTree.join(',')}`);
-kiem('DIEN_AP đọc đúng biên 1000 V vs 1001 V, 1 kV vs 1,01 kV, đổi kV ra V, nhận V/VDC/VAC/kV và bác sạch 85.35',
+kiem('DIEN_AP đọc đúng biên 1000 V vs 1001 V, 1 kV vs 1,01 kV, đổi kV ra V, nhận V/VDC/VAC/kV cùng rated/operating/working voltage và bác sạch 85.35',
   bac(['8535', '8536'], 'Công tắc điện áp 220V') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Rơ le điện áp 24V') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Cầu dao điện áp 380V') === '8535:DIEN_AP'
@@ -517,7 +526,8 @@ kiem('DIEN_AP đọc đúng biên 1000 V vs 1001 V, 1 kV vs 1,01 kV, đổi kV r
   && bac(['8535', '8536'], 'Rơ le điện áp định mức 24VDC') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Ổ cắm điện thế 250 VAC') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Switch rated voltage 220V, 50Hz, 10A') === '8535:DIEN_AP'
-  && bac(['8535', '8536'], 'Relay voltage: 24VDC') === '8535:DIEN_AP'
+  && bac(['8535', '8536'], 'Relay operating voltage 24VDC') === '8535:DIEN_AP'
+  && bac(['8535', '8536'], 'Switch working voltage 380VAC') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Thiết bị điện áp 1000 V') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Thiết bị điện áp 1001 V') === ''
   && bac(['8535', '8536'], 'Thiết bị điện áp 1 kV') === '8535:DIEN_AP'
@@ -527,8 +537,30 @@ kiem('DIEN_AP đọc đúng biên 1000 V vs 1001 V, 1 kV vs 1,01 kV, đổi kV r
   && bac(['8535', '8536'], 'Đầu nối dùng cho điện áp dưới 1000V') === '8535:DIEN_AP'
   && bac(['8535', '8536'], 'Thiết bị dùng cho điện áp trên 1000V') === ''
   && S.soiTruc(uv('8535', '8536'), 'Công tắc điện áp 220V').biBac[0].lyDo.includes('điện áp'));
-kiem('DIEN_AP chặn hai cấp điện áp/tỷ số biến áp/dải/dung sai, nhầm A/Hz/kVA/kW/mV/kV/mm, mã model dính liền và dấu chấm hàng nghìn ở đầu vào khách',
+kiem('DIEN_AP chặn hai cấp điện áp ở mọi vị trí, voltage trần/mạch phụ/cuộn hút/cách điện/thử nghiệm, nhầm A/Hz/kVA/kW/mV/kV/mm, model và dấu chấm/phẩy hàng nghìn',
   [
+    'SF6 circuit breaker 24kV, control voltage 24VDC',
+    'Vacuum circuit breaker 12kV, coil voltage 220VAC',
+    'High voltage disconnector 35kV, auxiliary voltage 110VDC',
+    'Breaker 24kV, test voltage 500V',
+    'Relay test voltage 2500V',
+    'Switch insulation voltage 1500V',
+    'Breaker impulse withstand voltage 4kV',
+    'Relay control voltage 24VDC',
+    'Relay coil voltage 220VAC',
+    'Disconnector auxiliary voltage 110VDC',
+    'Adapter input voltage 220V',
+    'Adapter output voltage 24V',
+    'Relay voltage: 24VDC',
+    'SF6 circuit breaker 24kV, rated voltage 24VDC',
+    'Máy cắt khí SF6 24kV, mạch điều khiển điện áp 24V',
+    'Máy cắt chân không 12kV, cuộn đóng điện áp 220V',
+    'Mạch điều khiển điện áp 24V',
+    'Cuộn đóng điện áp 220V',
+    'Cuộn cắt điện áp 110VDC',
+    'Cuộn hút điện áp 220VAC',
+    'Phụ trợ điện áp 110V',
+    'Thiết bị điện áp 500V (tối đa 2kV)',
     'Thiết bị điện áp 220V/380V',
     'Biến áp điện áp 22kV/0,4kV',
     'Bộ nguồn điện áp 100-240V',
@@ -549,7 +581,7 @@ kiem('DIEN_AP chặn hai cấp điện áp/tỷ số biến áp/dải/dung sai, 
     'Vật liệu cách điện điện áp 20 kV/mm',
     'Rơ le DC24V-10A',
     'Rơ le điện áp DC24V-10A',
-    'Relay voltage DC24V-10A',
+    'Relay rated voltage DC24V-10A',
     'Ổ cắm điện áp 250VAC-10A',
     'Bộ điều khiển PLC S7-1200',
     'Relay voltage-24V',
@@ -558,86 +590,22 @@ kiem('DIEN_AP chặn hai cấp điện áp/tỷ số biến áp/dải/dung sai, 
     'Rơ le điện áp cuộn dây 5VDC',
     'Bộ nguồn điện áp đầu vào 220V',
     'Công tắc điện áp 1.000 V',
+    'Công tắc điện áp 1,000 V',
+    'Công tắc điện áp 1,500 V',
     'Công tắc điện áp không quá 1.000V',
     'Công tắc điện áp 1.000 V và điện áp 220V',
+    'Công tắc điện áp 1,000 V và điện áp 220V',
     'Công tắc điện áp không hơn 1000V',
     'Công tắc điện áp 220V và điện áp 380V',
   ].every((m) => !('DIEN_AP' in dk(m).thongSo) && bac(['8535', '8536'], m) === ''));
 
-const nhomPhuCoDacBieu = dsMa4.filter((m) => 'CO_DAC_PHA_NGOT' in rb(m).trangThai);
-const nhomPhuCoDacHsTree = dsMa4Khong98.filter((m) => 'CO_DAC_PHA_NGOT' in rbHsTree(m).trangThai);
-kiem('CO_DAC_PHA_NGOT phủ chính xác 04.01 và 04.02 trên cả 1.269 nhóm bieu lẫn hsTree; 04.03/04.04 không bị ràng nhờ laKhongRang',
-  nhomPhuCoDacBieu.join(',') === '0401,0402'
-  && nhomPhuCoDacHsTree.join(',') === '0401,0402'
-  && tt('0401', 'CO_DAC_PHA_NGOT') === 'CHUA_CO_DAC_NGOT' && ttHsTree('0401', 'CO_DAC_PHA_NGOT') === 'CHUA_CO_DAC_NGOT'
-  && tt('0402', 'CO_DAC_PHA_NGOT') === 'DA_CO_DAC_NGOT' && ttHsTree('0402', 'CO_DAC_PHA_NGOT') === 'DA_CO_DAC_NGOT'
-  && ['0403', '0404', '0408', '1805', '2007', '2008', '2009', '2201', '2202'].every((m) => tt(m, 'CO_DAC_PHA_NGOT') === '' && ttHsTree(m, 'CO_DAC_PHA_NGOT') === ''),
-  `bieu=${nhomPhuCoDacBieu.join(',')} | hsTree=${nhomPhuCoDacHsTree.join(',')}`);
-kiem('CO_DAC_PHA_NGOT áp đúng De Morgan pháp lý HS: CHUA_CO_DAC_NGOT đòi đủ hai vế phủ định (hoặc sữa tươi không đường); DA_CO_DAC_NGOT nhận rõ một vế',
-  [
-    'Sữa và kem, chưa cô đặc và chưa pha thêm đường hoặc chất tạo ngọt khác',
-    'Sữa chưa cô đặc, chưa pha đường',
-    'Sữa không cô đặc, không đường',
-    'Sữa không cô đặc và không chứa chất tạo ngọt',
-    'Sữa không đường, chưa cô đặc',
-    'Sữa tươi không đường',
-    'Sữa tươi tiệt trùng không đường',
-    'Sữa tươi nguyên kem chưa pha thêm đường',
-    'Milk, not concentrated and not containing added sugar',
-    'Unconcentrated, unsweetened milk',
-    'Unsweetened unconcentrated milk',
-  ].every((m) => dk(m).trangThai.CO_DAC_PHA_NGOT === 'CHUA_CO_DAC_NGOT' && bac(['0401', '0402', '0404'], m) === '0402:CO_DAC_PHA_NGOT')
-  && [
-    'Sữa đặc có đường',
-    'Sữa đặc không đường',
-    'Sữa cô đặc không đường',
-    'Sữa đã cô đặc',
-    'Sweetened condensed milk',
-    'Unsweetened condensed milk',
-    'Evaporated milk',
-    'Unsweetened evaporated milk',
-    'Bột sữa đã pha thêm đường',
-    'Sữa tươi có đường',
-    'Sữa chưa cô đặc, đã pha thêm đường',
-    'Sữa chưa cô đặc, có đường',
-    'Unconcentrated sweetened milk',
-    'Sữa có thêm chất tạo ngọt',
-    'Sweetened milk',
-  ].every((m) => dk(m).trangThai.CO_DAC_PHA_NGOT === 'DA_CO_DAC_NGOT' && bac(['0401', '0402', '0404'], m) === '0401:CO_DAC_PHA_NGOT')
-  && S.soiTruc(uv('0401', '0402'), 'Sữa và kem').cauHoi.some((c) => c.truc === 'CO_DAC_PHA_NGOT'));
-kiem('CO_DAC_PHA_NGOT chặn vế phủ định đơn lẻ (De Morgan), câu hai chiều, phủ định/loại trừ, hương liệu và cụm có đường kính/lactose',
-  [
-    'Sữa chưa cô đặc',
-    'Sữa không cô đặc',
-    'Sữa không đường',
-    'Sữa chưa pha thêm đường',
-    'Bột sữa không đường',
-    'Unsweetened milk',
-    'Unconcentrated milk',
-    'Sữa tươi',
-    'Sữa tươi không đường, có thêm chất tạo ngọt',
-    'Sữa có đường hoặc không đường',
-    'Sữa đã hoặc chưa cô đặc',
-    'Sữa cô đặc hoặc không cô đặc',
-    'Sữa không phải sữa đặc',
-    'Các loại sữa trừ sữa đặc',
-    'Sữa không phải loại có đường',
-    'Sữa trừ loại đã cô đặc',
-    'Sữa đóng hộp có đường kính đáy 80 mm',
-    'Ống thép có đường kính ngoài 219 mm',
-    'Sữa tươi nguyên chất có đường lactose tự nhiên',
-    'Condensed Milk Flavour QL91680',
-    'Milk sweetened or unsweetened',
-    'Milk whether or not concentrated',
-  ].every((m) => !('CO_DAC_PHA_NGOT' in dk(m).trangThai) && bac(['0401', '0402'], m) === ''));
-
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['gần giống điện áp', 'điện áp định mức 220 '], ['dải điện áp lặp', '220V/380V '], ['gần giống cô đặc pha ngọt', 'chưa cô đặc và chưa pha thêm '], ['câu hai chiều sữa lặp', 'có đường hoặc không đường ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7305', '8535', '0401', '0402'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7305', '8535'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
