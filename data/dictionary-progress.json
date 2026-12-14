@@ -295,13 +295,15 @@
     },
     "8535": {
       "status": "draft",
-      "doneAt": "2026-09-17",
-      "by": "cursor-agent-b3",
-      "commit": "1737da2",
+      "doneAt": "2026-12-14",
+      "by": "5060-agy",
+      "commit": "pending",
       "leafCount": 14,
-      "gateVi": "text: 0/14 (0%)",
-      "draftAt": "2026-09-18",
-      "noteVi": "Bảng đúng cấu trúc nhưng chưa nhận ra tên hàng thật (nghiệm thu 2026-09-18). Xem: npm run dict:table -- 8535 --oz"
+      "table": true,
+      "rules": 15,
+      "gateVi": "text: 14/14",
+      "draftAt": "2026-12-14",
+      "noteVi": "Đã chuẩn hóa đủ 14/14 lá nhóm 85.35 (điện áp trên 1.000 V) bằng câu chữ thực tế và chốt R5: sạch S8 DU_KIEN và từ vựng (0 trùng, 0 tự đảo nghĩa, 0 crossBoundary, 0 crossPhrase trên 10 thuộc tính và tinh chỉnh tập cha khác độ dài có chủ đích trên transformerCombination), xóa sạch toàn bộ 28 cụm tỷ số trạm trần 2 số để giữ trọn khí cụ MV 6/10/22/24/33/35 kV lẫn HV 66/110/220 kV và 21/21 BIL không dùng preferOnConflict, giữ apparatusScope.inScope 12 cụm gốc khóa cứng tủ 8537 và tách transformerCombination (đổi sang hợp cầu chì dài 11 ký tự để LBS 24 kV tích hợp cầu chì chốt đúng 8535.30 còn MBA tích hợp cầu chì/LBS vẫn bị chặn sạch), khớp 4/4 tiền lệ 8535* và 0/4.910 chốt sai trên toàn kho ngoài 8535 (#2958); giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8536": {
       "status": "done",

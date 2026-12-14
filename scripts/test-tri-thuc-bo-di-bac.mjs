@@ -26,6 +26,7 @@ const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 const { goiBac } = require('../lib/tri-thuc/goi-bac');
 const { kiemVet } = require('../lib/tri-thuc/kiem-vet');
 const { lamSachPhanTram, laToaDoLuat } = require('../lib/tri-thuc/bo-di-bac/nen-tang');
+const { dungCauHoiTuGoi } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
 const { moSoCa, nhanTraLoi } = require('../lib/tri-thuc/hoi-thoai');
 const { chayMotLuotHoiThoai } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
 const { traLoiTienTri } = require('../lib/tri-thuc/khach-gia-lap');
@@ -1174,6 +1175,170 @@ await test('32. Ca ngược N3 (#3061 R2): chỉ giữ nguyên văn lá trích l
   assert.notEqual(kq.vet[0].trich[0], dauVao.vet[0].trich[0]);
   assert.notEqual(kq.kiemVet, dauVao.kiemVet);
   assert.notEqual(kq.kiemVet.chuLuat, dauVao.kiemVet.chuLuat);
+});
+
+await test('33. Dương tính N2 (#3061): dungCauHoiTuGoi giữ đủ nhánh con > 6 (kể cả nhánh Loại khác cuối) và đi xuyên S7 tới CHOT mã đích vị trí thứ 7+', async () => {
+  // 1. Nút biểu thuế thật có >= 7 nhánh con trực tiếp, không bị diemMoHo chặn (bieu:0810: 8 nhánh, cuối là bieu:081090 - Loại khác)
+  const goi0810 = goiBac({ nut: 'bieu:0810', du: true });
+  assert.ok(goi0810 && !goi0810.loi && Array.isArray(goi0810.luaChon));
+  assert.ok(goi0810.luaChon.length >= 7, `kỳ vọng bieu:0810 có >= 7 nhánh con, thực tế ${goi0810.luaChon.length}`);
+  assert.ok(
+    /Loại khác/i.test(String(goi0810.luaChon[goi0810.luaChon.length - 1].chu || '')),
+    'nhánh cuối của bieu:0810 phải là nhánh Loại khác',
+  );
+
+  // 2. Kiểm trực tiếp cả hai nhánh dungCauHoiTuGoi: chon_duoi_* và cuaA.hoiKhach (kèm kiểm thêm nút 10 nhánh bieu:848180)
+  const kiemDuNhanhVaCanCu = (goi, dsCau, nhan) => {
+    assert.ok(Array.isArray(dsCau) && dsCau.length >= 1, `${nhan}: phải trả ít nhất 1 câu hỏi`);
+    const c0 = dsCau[0];
+    const nhanhCoChu = goi.luaChon.filter((l) => chu(l.id) != null);
+    assert.equal(c0.luaChon.length, goi.luaChon.length, `${nhan}: luaChon không được cắt 6`);
+    assert.equal(c0.canCuCau.length, nhanhCoChu.length, `${nhan}: canCuCau không được cắt 4`);
+    for (let idx = 6; idx < goi.luaChon.length; idx += 1) {
+      const id = goi.luaChon[idx].id;
+      assert.ok(c0.luaChon.some((o) => o.value === id), `${nhan}: thiếu lựa chọn ở vị trí index ${idx} (${id})`);
+      if (chu(id) != null) {
+        assert.ok(c0.canCuCau.some((cc) => cc.idCau === id), `${nhan}: thiếu canCuCau ở vị trí index ${idx} (${id})`);
+      }
+    }
+  };
+
+  const cauChonDuoi = dungCauHoiTuGoi(goi0810);
+  assert.equal(cauChonDuoi[0].khoa, 'chon_duoi_bieu_0810');
+  kiemDuNhanhVaCanCu(goi0810, cauChonDuoi, 'chon_duoi_bieu_0810');
+
+  const cuaAGia0810 = {
+    hoiKhach: {
+      bac: 6,
+      ungVien: [goi0810.nut],
+      cauHoi: ['Hàng hóa thuộc loại quả tươi nào trong nhóm 08.10?'],
+    },
+  };
+  const cauCuaA0810 = dungCauHoiTuGoi(goi0810, '', cuaAGia0810);
+  assert.equal(cauCuaA0810[0].khoa, 'cuaA_bac6_1');
+  kiemDuNhanhVaCanCu(goi0810, cauCuaA0810, 'cuaA_bieu_0810');
+
+  const goi848180 = goiBac({ nut: 'bieu:848180', du: true });
+  assert.ok(goi848180 && !goi848180.loi && goi848180.luaChon.length >= 10);
+  const cauCuaA848180 = dungCauHoiTuGoi(goi848180, '', {
+    hoiKhach: {
+      bac: 6,
+      ungVien: [goi848180.nut],
+      cauHoi: ['Van thuộc loại nào dưới phân nhóm 8481.80?'],
+    },
+  });
+  assert.equal(cauCuaA848180[0].khoa, 'cuaA_bac6_1');
+  kiemDuNhanhVaCanCu(goi848180, cauCuaA848180, 'cuaA_bieu_848180');
+
+  // 3. Kiểm xuyên suốt cầu nối S7 (chayMotLuotHoiThoai + traLoiTienTri + nhanTraLoi) cho 2 mã đích nằm ở vị trí thứ 7 và thứ 8 (Loại khác)
+  const cacCaDichSau6 = [
+    { nhom4: '0810', maDich8So: '08109099', loiKhach: 'Quả tươi nhiệt đới chưa nêu cụ thể', luotNutRongToiThieu: 2 },
+    { nhom4: '0810', maDich8So: '08107000', loiKhach: 'Quả tươi nguyên trái thu hoạch mùa thu', luotNutRongToiThieu: 1 },
+  ];
+  for (const ca of cacCaDichSau6) {
+    let soCa = moSoCa({
+      maLuot: `n2-${ca.maDich8So}`,
+      kenh: 'ERP',
+      nguoiTraLoi: 'KHACH_GIA_LAP',
+      loiKhach: ca.loiKhach,
+    });
+    let loiRaCuoi = null;
+    let soLuotNutRong = 0;
+    for (let luot = 0; luot < 6; luot += 1) {
+      const kqLuot = await chayMotLuotHoiThoai(soCa, {
+        dauVaoBoSung: { nhom4DauVao: ca.nhom4 },
+        diBacOpts: { kemRuiRo: false, dungPheu7Kenh: true },
+      });
+      soCa = kqLuot.soCa;
+      loiRaCuoi = kqLuot.loiRa;
+      if (loiRaCuoi.loai !== 'DUNG_HOI') break;
+      const cau = loiRaCuoi.cauHoi[0];
+      const phanHoi = traLoiTienTri(loiRaCuoi.cauHoi, { maDung: ca.maDich8So });
+      if (soCa.ungVien.conSong.length >= 7) {
+        soLuotNutRong += 1;
+        assert.equal(loiRaCuoi.loai, 'DUNG_HOI');
+        assert.ok(Array.isArray(cau.luaChon) && cau.luaChon.length >= 7, `${ca.maDich8So}: luaChon phải >= 7`);
+        assert.equal(cau.luaChon.length, soCa.ungVien.conSong.length, `${ca.maDich8So}: luaChon phải khớp toàn bộ conSong`);
+        assert.ok(
+          soCa.ungVien.conSong.every((s) => (cau.ungVienPhanBiet || []).includes(s)),
+          `${ca.maDich8So}: ungVienPhanBiet phải phủ đủ 100 phần trăm conSong`,
+        );
+        assert.equal(phanHoi.cauBay.length, 0, `${ca.maDich8So}: traLoiTienTri không được gặp câu bẫy`);
+        const dkChon = phanHoi.duKien.find((d) => d.khoa === cau.khoa);
+        const viTriChon = cau.luaChon.findIndex((o) => String(o.value) === String(dkChon?.giaTri));
+        assert.ok(viTriChon >= 6, `${ca.maDich8So}: phải chọn đúng nhánh từ vị trí thứ 7 trở đi (index >= 6), thực tế ${viTriChon}`);
+      }
+      soCa = nhanTraLoi(soCa, { loiKhach: phanHoi.loiKhach, duKien: phanHoi.duKien });
+    }
+    assert.ok(
+      soLuotNutRong >= ca.luotNutRongToiThieu,
+      `${ca.maDich8So}: kỳ vọng ít nhất ${ca.luotNutRongToiThieu} lượt nút >= 7 nhánh, thực tế ${soLuotNutRong}`,
+    );
+    assert.equal(loiRaCuoi?.loai, 'CHOT', `${ca.maDich8So}: phải đạt CHOT, thực tế ${JSON.stringify(loiRaCuoi)}`);
+    assert.equal(loiRaCuoi?.maChot, ca.maDich8So);
+    const kv = kiemVet({ vet: soCa.vet });
+    assert.equal(kv.dat, true, `${ca.maDich8So}: kiemVet phải đạt`);
+    assert.equal(kv.sai, 0);
+  }
+});
+
+await test('34. Phản chứng / Bất biến S7 N2 (#3061): nút >= 7 nhánh không lọt ứng viên nào trong conSong và không đánh rơi canCuCau ngoài 6 nhánh đầu', async () => {
+  const cacNhomRong = [
+    { nhom4: '0810', loiKhach: 'Quả tươi chưa phân loại' },
+    { nhom4: '2902', loiKhach: 'Hydrocarbon mạch vòng công nghiệp' },
+    { nhom4: '2915', loiKhach: 'Axit monocarboxylic mạch hở no' },
+  ];
+  for (const mau of cacNhomRong) {
+    const goi = goiBac({ nut: `bieu:${mau.nhom4}`, du: true });
+    assert.ok(goi && !goi.loi && goi.luaChon.length >= 7, `${mau.nhom4}: phải có >= 7 nhánh con`);
+
+    const soCaDau = moSoCa({
+      maLuot: `n2-bat-bien-${mau.nhom4}`,
+      kenh: 'ERP',
+      nguoiTraLoi: 'KHACH_GIA_LAP',
+      loiKhach: mau.loiKhach,
+    });
+    const kqLuot = await chayMotLuotHoiThoai(soCaDau, {
+      dauVaoBoSung: { nhom4DauVao: mau.nhom4 },
+      diBacOpts: { kemRuiRo: false, dungPheu7Kenh: true },
+    });
+    assert.equal(kqLuot.loiRa.loai, 'DUNG_HOI', `${mau.nhom4}: lượt 1 phải DUNG_HOI`);
+    const conSong = kqLuot.soCa.ungVien.conSong;
+    assert.ok(conSong.length >= 7, `${mau.nhom4}: conSong phải >= 7`);
+    const cau = kqLuot.loiRa.cauHoi[0];
+    assert.ok(cau && Array.isArray(cau.luaChon) && cau.luaChon.length === conSong.length);
+
+    // Bất biến 1: mọi s trong conSong đều có mặt trong ungVienPhanBiet và có ít nhất 1 opt.giu chứa s (0 ứng viên bị lọt)
+    for (const s of conSong) {
+      assert.ok(
+        Array.isArray(cau.ungVienPhanBiet) && cau.ungVienPhanBiet.includes(s),
+        `${mau.nhom4}: ứng viên ${s} bị lọt khỏi ungVienPhanBiet`,
+      );
+      assert.ok(
+        cau.luaChon.some((opt) => Array.isArray(opt.giu) && opt.giu.includes(s)),
+        `${mau.nhom4}: ứng viên ${s} không có opt.giu nào giữ`,
+      );
+    }
+
+    // Bất biến 2: mọi lựa chọn từ vị trí thứ 7 trở đi (index >= 6) không bị đánh rơi căn cứ canCuCau
+    const tapCanCu = new Set((cau.canCuCau || []).map((cc) => cc.idCau));
+    const luaChonSau6 = cau.luaChon.slice(6);
+    assert.ok(luaChonSau6.length >= 1, `${mau.nhom4}: phải có ít nhất 1 lựa chọn ngoài 6 nhánh đầu`);
+    for (const opt of luaChonSau6) {
+      if (chu(opt.value) != null) {
+        assert.ok(tapCanCu.has(opt.value), `${mau.nhom4}: lựa chọn ngoài 6 nhánh đầu (${opt.value}) bị rơi canCuCau`);
+      }
+    }
+    const kyVongCanCu = goi.luaChon.filter((l) => chu(l.id) != null).length;
+    assert.equal(cau.canCuCau.length, kyVongCanCu, `${mau.nhom4}: canCuCau phải giữ đủ ${kyVongCanCu} nhánh có chữ`);
+
+    // Bất biến 3: traLoiTienTri với mọi nhánh ngoài 6 nhánh đầu đều không gặp câu bẫy
+    for (const opt of luaChonSau6) {
+      const maThu = String(opt.value).replace(/^bieu:/, '');
+      const ph = traLoiTienTri([cau], { maDung: maThu });
+      assert.equal(ph.cauBay.length, 0, `${mau.nhom4}: nhánh ${opt.value} bị biến thành câu bẫy`);
+    }
+  }
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);
