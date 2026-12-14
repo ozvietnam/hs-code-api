@@ -10,7 +10,7 @@ process.env.HS_CLASSIFY_CROSSCHECK = '0';
 process.env.HS_ACCESS_LOG = '0';
 console.error = () => {}; console.warn = () => {};
 
-const { buildDeclarationOptions, detectMainMaterial, isPartLike, laNhanhMayXeHoanChinh } = require('../lib/declaration-options.js');
+const { buildDeclarationOptions, detectMainMaterial, isPartLike, laNhanhMayXeHoanChinh, laTenBoPhanChinh } = require('../lib/declaration-options.js');
 const { taxData } = require('../lib/data.js');
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${x}`); } };
@@ -378,30 +378,103 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
     kinds(optsAiXepNham),
   );
 
-  // Kiểm trực tiếp laNhanhMayXeHoanChinh
-  const dungMay = ['84742011', '847420', '84148049', '85044090', '87164000'];
-  const khongPhaiMay = ['84749000', '84314990', '87082999', '87169099', '85049090', '84819090', '73239310'];
+  // Kiểm trực tiếp laNhanhMayXeHoanChinh (nhóm/phân nhóm máy hoàn chỉnh vs bộ phận thuần + hỗn hợp)
+  const dungMay = ['84742011', '847420', '84148049', '85044090', '87164000', '86080020', '84146011', lastOf('841460'), lastOf('841582'), '87042122', lastOf('902140'), lastOf('902150'), lastOf('903110')];
+  const khongPhaiMay = [
+    '84749000', '84314990', '87082999', '87169099', '85049090', '84819090', '73239310',
+    '84839099', '848390', '84529099', '845290', '85059090', '850590', '90229090', '902290',
+    '90279000', '86080090', '84012000', '87100000', '87150000', '88040010', '88051000', '88052100',
+  ];
   check(
-    '#3067 laNhanhMayXeHoanChinh: true cho 84742011/847420/84148049/85044090/87164000',
-    dungMay.every((h) => laNhanhMayXeHoanChinh(h) === true),
+    '#3067 laNhanhMayXeHoanChinh: true cho máy/xe thật kể cả dòng nhắc bộ phận lọc/làm lạnh/nén/trừ bộ phận/86080020',
+    dungMay.every((h) => h && laNhanhMayXeHoanChinh(h) === true),
     JSON.stringify(dungMay.map((h) => [h, laNhanhMayXeHoanChinh(h)])),
   );
   check(
-    '#3067 laNhanhMayXeHoanChinh: false cho 84749000/84314990/87082999/87169099/85049090/84819090/73239310',
+    '#3067 laNhanhMayXeHoanChinh: false cho 23 mã bộ phận thuần & phân nhóm bộ phận hỗn hợp Ch.84–90',
     khongPhaiMay.every((h) => laNhanhMayXeHoanChinh(h) === false),
     JSON.stringify(khongPhaiMay.map((h) => [h, laNhanhMayXeHoanChinh(h)])),
   );
 
-  // Kiểm ReDoS: 40.000 từ lặp chạy dưới 2000 ms
+  // Phân nhóm bộ phận hỗn hợp (84839099, 85059090, 86080090) giữ THEO_VAT_LIEU; 86080020 thiết bị cơ điện chặn
+  for (const hsMix of ['84839099', '85059090', '86080090']) {
+    const oMix = buildDeclarationOptions({
+      top: { hs: hsMix, confidence: 80, reason: 'Phân nhóm bộ phận hỗn hợp' },
+      results: [],
+      dossier: { product: { nameVi: 'cụm bánh răng hộp số có vỏ thép', material: 'thép' }, decision: 'CHOT' },
+    });
+    check(
+      `#3067 phân nhóm bộ phận hỗn hợp (${hsMix}): không chặn oan THEO_VAT_LIEU 73269099`,
+      oMix.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'),
+      kinds(oMix),
+    );
+  }
+  const o86080020 = buildDeclarationOptions({
+    top: { hs: '86080020', confidence: 84, reason: 'Thiết bị tín hiệu cơ điện' },
+    results: [],
+    dossier: { product: { nameVi: 'thiết bị tín hiệu đường sắt cơ điện có vỏ thép bảo vệ', material: 'thép' }, decision: 'CHOT' },
+  });
+  check(
+    '#3067 86080020 (Thiết bị cơ điện hoàn chỉnh): 0 THEO_VAT_LIEU',
+    !o86080020.some((x) => x.kind === 'THEO_VAT_LIEU'),
+    kinds(o86080020),
+  );
+
+  // Lỗi #2: tên bộ phận tiếng Anh head-final + cụm tiếng Việt đồ gá / chân đế / bản đế giữ THEO_VAT_LIEU ngay cả trên nhánh máy
+  const hsXeCon = lastOf('870323');
+  const caBoPhanHeadFinal = [
+    ['84742011', 'Steel cover plate for crusher'],
+    ['84742011', 'Manganese steel liner plate'],
+    ['84742011', 'Steel bracket for crusher'],
+    ['84295200', 'Excavator bucket plate'],
+    [hsXeCon, 'Skid plate for car'],
+    ['84592910', 'Đồ gá thép cho máy phay'],
+    ['84148049', 'Chân đế thép máy nén khí'],
+    ['86080020', 'Bản đế đường ray thép'],
+  ];
+  for (const [hs, ten] of caBoPhanHeadFinal) {
+    const oBp = buildDeclarationOptions({
+      top: { hs, confidence: 80, reason: ten },
+      results: [],
+      dossier: { product: { nameVi: ten, material: 'thép' }, decision: 'DE_XUAT' },
+    });
+    check(
+      `#3067 laTenBoPhanChinh + THEO_VAT_LIEU (${hs}: ${ten}): giữ 73269099`,
+      laTenBoPhanChinh(ten) === true && oBp.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'),
+      JSON.stringify({ tenBp: laTenBoPhanChinh(ten), opts: kinds(oBp) }),
+    );
+  }
+  const caMayHeadFinal = [
+    ['84742011', 'Mobile jaw crusher with steel chassis and protective cover'],
+    ['84148049', 'Air compressor with steel housing'],
+    ['84742011', 'Bộ máy nghiền đá di động trên khung kéo'],
+    ['84742011', moTa3067],
+  ];
+  for (const [hs, ten] of caMayHeadFinal) {
+    const oMay = buildDeclarationOptions({
+      top: { hs, confidence: 85, reason: ten },
+      results: [],
+      dossier: { product: { nameVi: ten, material: 'thép' }, decision: 'CHOT' },
+    });
+    check(
+      `#3067 máy hoàn chỉnh head-final (${hs}: ${ten.slice(0, 48)}): chặn THEO_VAT_LIEU`,
+      laTenBoPhanChinh(ten) === false && !oMay.some((x) => x.kind === 'THEO_VAT_LIEU'),
+      JSON.stringify({ tenBp: laTenBoPhanChinh(ten), opts: kinds(oMay) }),
+    );
+  }
+
+  // Kiểm ReDoS: 40.000 từ lặp chạy dưới 2000 ms cho cả isPartLike và laTenBoPhanChinh
   const chuoiDai = 'bánh lốp mút xốp cốp sau '.repeat(10000);
+  const chuoiDauCauDai = `${'mobile crusher '.repeat(10000)}${' .,-;'.repeat(4000)}`;
   const t0 = Date.now();
   const kqDai = isPartLike({ product: { nameVi: chuoiDai, form: 'hoàn chỉnh' }, topHs: '84742011', texts: [chuoiDai] });
   const kqDai2 = isPartLike({ product: { nameVi: chuoiDai } });
+  const kqTenDai = laTenBoPhanChinh(chuoiDauCauDai);
   const ms = Date.now() - t0;
   check(
-    `#3067 chống ReDoS: 40.000 từ lặp kết thúc trong ${ms} ms (< 2000 ms) và trả false`,
-    ms < 2000 && kqDai === false && kqDai2 === false,
-    JSON.stringify({ ms, kqDai, kqDai2 }),
+    `#3067 chống ReDoS: 40.000 từ lặp + chuỗi dấu câu dài kết thúc trong ${ms} ms (< 2000 ms) và trả false`,
+    ms < 2000 && kqDai === false && kqDai2 === false && kqTenDai === false,
+    JSON.stringify({ ms, kqDai, kqDai2, kqTenDai }),
   );
 }
 

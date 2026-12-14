@@ -129,6 +129,32 @@ check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?
     !(res3067?.dossier?.declarationOptions || []).some((x) => x.kind === 'THEO_VAT_LIEU' || x.hs === '73269099'),
     res3067?.dossier?.declarationOptions,
   );
+
+  // Lỗi #3: R1 trả verify.codes8 là chuỗi không phải mảng ('84742090') → không ném TypeError và dossier.verify.codes8 chuẩn hóa thành []
+  const verifyChuoiGoc = {
+    searchVi: ['trạm nghiền đá di động'],
+    notesChapters: ['84'],
+    codes8: '84742090',
+    micQuery: null,
+    unknowns: [],
+  };
+  script = [
+    { ...r1TramNghien, verify: verifyChuoiGoc },
+    { ...r2TramNghien, decision: 'HOI', hs: '847420' },
+    { ...r2TramNghien, decision: 'HOI', hs: '847420' },
+  ];
+  calls = [];
+  const resChuoi = await classify({
+    tenHang: 'Trạm nghiền đá di động lắp trên rơ moóc bánh lốp',
+    chatLieu: 'thép',
+  }, {});
+  check(
+    '#3067 mục 2 biên non-array: verify.codes8="84742090" không ném lỗi và chuẩn hóa về [] (không mutate bản gốc)',
+    Array.isArray(resChuoi?.dossier?.verify?.codes8)
+      && resChuoi.dossier.verify.codes8.length === 0
+      && verifyChuoiGoc.codes8 === '84742090',
+    { out: resChuoi?.dossier?.verify, goc: verifyChuoiGoc.codes8 },
+  );
 }
 
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
