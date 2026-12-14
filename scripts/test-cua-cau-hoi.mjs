@@ -438,4 +438,42 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
   kiem('câu của nguồn khác không mang cờ một chiều và mỗi lựa chọn vẫn loại được nhóm', truc.cauCoTheHoi.length >= 1 && truc.cauCoTheHoi.every((c) => c.motChieu === undefined && c.luaChon.every((o) => o.giu.length < c.ungVienPhanBiet.length)));
 }
 
+// ── Khai hai chiều có căn cứ nhánh "Không" trong sổ tay (thẻ #3109) ──
+{
+  const giu = (c, v) => c.luaChon.find((o) => o.value === v).giu.join();
+  const rSua = C.hopNhatCauHoi({ ungVien: ['0401', '0403'], moTa: 'Sữa tươi tiệt trùng', nguon: ['SO_TAY'] });
+  const qSua = rSua.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:0401|0403:aa492ef5');
+  kiem('#3109: cặp 0401|0403 khai hai chiều hợp lệ: không mang motChieu, KHONG chỉ giữ 0401, canCuCau đủ 2 lời trích',
+    Boolean(qSua) && qSua.motChieu === undefined && giu(qSua, 'CO') === '0403' && giu(qSua, 'KHONG') === '0401'
+    && qSua.canCuCau.length === 2 && qSua.canCuCau.some((x) => x.nguon === 'nhom0403.nhom'));
+  const apSuaKhong = C.apDungTraLoi(['0401', '0403'], qSua, 'KHONG');
+  kiem('#3109: áp KHONG cho 0401|0403 loại 0403 kèm đủ 2 căn cứ', apSuaKhong.conSong.join() === '0401' && apSuaKhong.biLoai.map((b) => b.ma).join() === '0403' && apSuaKhong.biLoai[0].canCuCau.length === 2);
+
+  // Ca lỗi: haiChieu true nhưng thiếu trichKhong hoặc nguonKhong thì KHÔNG coi là hai chiều (giữ nguyên hành vi một chiều).
+  const { loadSoTay } = require('../lib/so-tay-gates.js');
+  const st1806 = loadSoTay('1806');
+  const pbGoc = st1806 && Array.isArray(st1806.phanBiet) ? st1806.phanBiet.find((x) => x && /sôcôla trắng/i.test(String(x.trich || x.hoi || ''))) : null;
+  if (pbGoc) {
+    try {
+      pbGoc.haiChieu = true;
+      pbGoc.nguonKhong = 'bieu:1704';
+      pbGoc.trichKhong = '   ';
+      const rThieuTrich = C.hopNhatCauHoi({ ungVien: ['1704', '1806'], moTa: 'Kẹo mềm', nguon: ['SO_TAY'] });
+      const qThieuTrich = rThieuTrich.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:1704|1806:efb68010');
+      kiem('#3109 (CA NGƯỢC): haiChieu true mà thiếu trichKhong vẫn là câu một chiều', Boolean(qThieuTrich) && qThieuTrich.motChieu === true && giu(qThieuTrich, 'KHONG') === '1704,1806' && qThieuTrich.canCuCau.length === 1);
+
+      // Trường hợp trichKhong hợp lệ và trùng với trich (cùng một đoạn nêu cả hai vế).
+      pbGoc.nguonKhong = pbGoc.nguon;
+      pbGoc.trichKhong = pbGoc.trich;
+      const rTrung = C.hopNhatCauHoi({ ungVien: ['1704', '1806'], moTa: 'Kẹo mềm', nguon: ['SO_TAY'] });
+      const qTrung = rTrung.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:1704|1806:efb68010');
+      kiem('#3109: trichKhong có thể trùng trich khi cùng đoạn nêu hai vế; canCuCau mang đủ cả hai', Boolean(qTrung) && qTrung.motChieu === undefined && giu(qTrung, 'KHONG') === '1806' && qTrung.canCuCau.length === 2);
+    } finally {
+      delete pbGoc.haiChieu;
+      delete pbGoc.nguonKhong;
+      delete pbGoc.trichKhong;
+    }
+  }
+}
+
 xong();
