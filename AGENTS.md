@@ -28,7 +28,7 @@ Chi tiết curl, ví dụ hỏi–đáp, quy trình 6 bước và số đo lịc
   - Biểu thuế `11.871` mã: `data/tax.json` (`data/SOURCES.json`, `data/data-freshness.json`)
   - Chú giải chương (`87`) & nhóm 4 số (`1.269`): `data/notes.json`, `data/chu-giai-heading.json`, `data/explanatory-notes.json`
   - Tiền lệ TB-TCHQ (1.103 mã trong biểu hiện hành): `data/precedents.json`
-  - Cảnh báo mã dễ nhầm (92) & bảng quyết định: `data/conflicts.json`, `data/conflict-tables.json`
+  - Cảnh báo mã dễ nhầm (97) & bảng quyết định: `data/conflicts.json`, `data/conflict-tables.json`
   - Văn bản pháp luật (113) & mã loại hình: `data/legal-docs.json`, `data/customs-types.json`
 - **Playbook ngắn:** `POST /api/suggest` → làm đúng `nextAction` (`NEED_FACTS` hỏi từng câu có `optionsVi` rồi gọi lại kèm `facts`; `REVIEW`/`RESOLVED_BY_TABLE` đưa tối đa 3 gợi ý; `NEEDS_EXPERT` dừng chuyển chuyên viên) → chốt mã xong gọi `GET /api/tax?hs=<mã>&origin=CN` (đọc `acfta.forOrigin`, `mfnTemporary`, `vatReduction`, `policyByHs`) → `POST /api/describe` nếu cần mô tả ECUS.
 
