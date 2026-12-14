@@ -239,8 +239,8 @@ console.log('\n== #2958 Phần 2: bảng 8471 (22/22 lá, máy đọc mã vạch
   check('#2958 8471 "máy đọc mã vạch" → RESOLVED 84719010', bcVi.status === 'RESOLVED' && bcVi.hs === '84719010', `${bcVi.status} ${bcVi.hs}`);
   const bare8471 = dt.resolveHeading('8471', { text: 'Thiết bị dữ liệu model R3016PMG-16H', parsed: parseCommodityQuery('Thiết bị dữ liệu model R3016PMG-16H') });
   check(
-    '#2958 8471 thiếu loại thiết bị / model trần → INSUFFICIENT và hỏi adpUnitKind',
-    bare8471.status === 'INSUFFICIENT' && bare8471.missingFacts.some((m) => m.attribute === 'adpUnitKind'),
+    '#2958 8471 thiếu loại thiết bị / model trần → INSUFFICIENT và hỏi adpRole',
+    bare8471.status === 'INSUFFICIENT' && bare8471.missingFacts.some((m) => m.attribute === 'adpRole'),
     `${bare8471.status} ask=${bare8471.missingFacts.map((m) => m.attribute).join(',')}`
   );
   const ambigReader = dt.resolveHeading('8471', { text: 'đầu đọc quang học công nghiệp', parsed: parseCommodityQuery('đầu đọc quang học công nghiệp') });
@@ -3151,16 +3151,23 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     `${cov8471.covered.length}/${cov8471.leaves.length} miss=${cov8471.missingHs.join(',')}`
   );
   check(
-    '#2958 8471 mọi luật khóa adpScope=inScope, adpScope.detect.inScope rỗng (0 cửa sau), 0 preferOnConflict và khóa portableWeightBand',
+    '#2958 8471 mọi luật khóa adpScope=inScope và standaloneAdp=adpMachineOrUnit, adpScope.detect.inScope rỗng (0 cửa sau), chỉ cho phép preferOnConflict trên 2 cổng 2 chiều (adpRole, standaloneAdp) và khóa portableWeightBand',
     t8471.rules.length === 24
-      && t8471.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.adpScope === 'inScope')
-      && t8471.inputs.every((i) => i.preferOnConflict == null)
+      && t8471.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.adpScope === 'inScope' && r.when.standaloneAdp === 'adpMachineOrUnit')
       && t8471.inputs[0]?.attribute === 'adpScope'
       && t8471.inputs[0]?.assumeIfUnknown === 'inScope'
       && (t8471.inputs[0]?.detect?.inScope || []).length === 0
+      && t8471.inputs[0]?.preferOnConflict == null
+      && t8471.inputs.find((i) => i.attribute === 'standaloneAdp')?.assumeIfUnknown === 'adpMachineOrUnit'
+      && t8471.inputs.find((i) => i.attribute === 'standaloneAdp')?.preferOnConflict === 'adpMachineOrUnit'
+      && t8471.inputs.find((i) => i.attribute === 'adpRole')?.assumeIfUnknown == null
+      && t8471.inputs.find((i) => i.attribute === 'adpRole')?.preferOnConflict === 'completeOrProcessor'
       && t8471.inputs.find((i) => i.attribute === 'portableWeightBand')?.assumeIfUnknown === 'lte10kg'
       && t8471.inputs
-        .filter((i) => !['adpScope', 'portableWeightBand'].includes(i.attribute))
+        .filter((i) => !['adpRole', 'standaloneAdp'].includes(i.attribute))
+        .every((i) => i.preferOnConflict == null)
+      && t8471.inputs
+        .filter((i) => !['adpScope', 'standaloneAdp', 'portableWeightBand'].includes(i.attribute))
         .every((i) => i.assumeIfUnknown == null),
     `rules=${t8471.rules.length}`
   );
@@ -3193,7 +3200,7 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
   check(
     '#2958 8471 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi, hợp S5 và qua dauDocBangQuyetDinh 0 tham chiếu/hai vế/thiếu vai trò',
     loiSachS8_8471.length === 0
-      && doc8471.cau.length === 10
+      && doc8471.cau.length === 13
       && doc8471.biLoc.length === 0
       && !lyDo8471.CAU_THAM_CHIEU
       && !lyDo8471.CAU_HAI_VE
@@ -3237,8 +3244,9 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
 
         const ext = dt.extractFacts(t8471, { text: p1 }).facts;
         if (ext[inp.attribute] !== v1) selfInv8471.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
-        if (inp.attribute !== 'adpScope' && ext.adpScope === 'partOrBoundary') {
-          crossBoundary8471.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+        if (!['adpScope', 'standaloneAdp'].includes(inp.attribute)) {
+          if (ext.adpScope === 'partOrBoundary') crossBoundary8471.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+          if (ext.standaloneAdp === 'externalStandalone') crossBoundary8471.push(`ext:${inp.attribute}:${v1}("${p1}")`);
         }
         const f1 = conflictResolver.foldProductText(p1);
         const o1 = conflictResolver.originalProductText(p1);
@@ -3355,9 +3363,9 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
 
   // Mô tả thiếu thông tin / cụm trần -> bắt buộc INSUFFICIENT, không đoán bừa
   for (const [q, expAsk, expNarrowed, tag] of [
-    ['Thiết bị dữ liệu model R3016PMG-16H', 'adpUnitKind', null, 'model trần hỏi adpUnitKind'],
-    ['Dell Precision 7960 Rack', 'adpUnitKind', null, '351/TB-CHQ model trần hỏi adpUnitKind'],
-    ['Máy tính công nghiệp', 'adpUnitKind', null, 'máy tính công nghiệp trần không đoán Panel PC vs Box PC'],
+    ['Thiết bị dữ liệu model R3016PMG-16H', 'adpRole', null, 'model trần hỏi adpRole'],
+    ['Dell Precision 7960 Rack', 'adpRole', null, '351/TB-CHQ model trần hỏi adpRole'],
+    ['Máy tính công nghiệp', 'adpRole', null, 'máy tính công nghiệp trần không đoán Panel PC vs Box PC'],
     ['Máy xử lý dữ liệu xách tay không quá 10 kg', 'portableKind', ['84713020', '84713090'], 'xách tay <=10 kg thiếu loại laptop hay khác'],
     ['Máy tính xách tay lưu động nặng 12 kg', 'adpComputerClass', ['84714110', '84714190'], 'xách tay >10 kg thiếu phân hạng PC hay công nghiệp'],
     ['Máy xử lý dữ liệu chứa trong cùng một vỏ', 'adpComputerClass', ['84714110', '84714190'], 'cùng một vỏ thiếu PC hay khác'],
@@ -3365,7 +3373,7 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     ['Mini PC 16GB RAM', 'processingUnitTarget', ['84715010', '84715090'], 'mini PC thiếu đối tượng cá nhân hay công nghiệp'],
     ['Bộ nhập xuất dữ liệu kết nối máy tính', 'ioUnitKind', ['84716030', '84716040', '84716090'], 'bộ nhập xuất chung hỏi ioUnitKind'],
     ['Bộ lưu trữ máy tính 16TB', 'storageUnitKind', ['84717020', '84717030', '84717040', '84717090'], 'bộ lưu trữ chung hỏi storageUnitKind'],
-    ['Ổ cứng di động 2TB USB-C', 'adpUnitKind', null, 'ổ cứng di động không rõ HDD hay SSD không đoán bừa HDD'],
+    ['Ổ cứng di động 2TB USB-C', 'adpRole', null, 'ổ cứng di động không rõ HDD hay SSD không đoán bừa HDD'],
     ['Đầu đọc quang học công nghiệp', 'reader90Kind', ['84719010', '84719030', '84719040', '84719090'], 'đầu đọc quang học chung hỏi reader90Kind'],
   ]) {
     const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
@@ -3375,6 +3383,121 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
       r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === expAsk) && narrowOk,
       `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
     );
+  }
+
+  // Hồi quy Vòng 2 (782adfdd): đủ 59 ca đối kháng B1 (14) + B2 (19) + B3 (10) + B4 (8 + 2 âm tính) + B5 (8)
+  // B1 (14/14): máy hoàn chỉnh / bộ xử lý kèm ổ đĩa cứng, ổ quang, bàn phím, chuột, vân tay, bút cảm ứng KHÔNG bị 8471.60/.70/.90 cướp mã
+  for (const [q, exp, tag] of [
+    ['Laptop 14 inch kèm ổ đĩa cứng 1TB', '84713020', 'R2 B1-01 laptop kèm ổ đĩa cứng'],
+    ['Notebook HP 15 inch có ổ đĩa cứng 1TB và ổ đĩa quang DVD', '84713020', 'R2 B1-02 notebook có HDD và DVD'],
+    ['Laptop gaming RTX 4060 kèm chuột không dây', '84713020', 'R2 B1-03 laptop kèm chuột không dây'],
+    ['Laptop văn phòng kèm bàn phím không dây và chuột không dây', '84713020', 'R2 B1-04 laptop kèm bàn phím chuột không dây'],
+    ['MacBook Pro 14 inch kèm chuột không dây và bàn phím cơ', '84713020', 'R2 B1-05 MacBook Pro kèm chuột bàn phím cơ'],
+    ['iPad Pro 12.9 inch kèm bàn phím bluetooth và bút cảm ứng', '84713090', 'R2 B1-06 iPad Pro kèm bàn phím bluetooth và bút cảm ứng'],
+    ['Máy tính bảng 11 inch kèm bàn phím không dây', '84713090', 'R2 B1-07 máy tính bảng kèm bàn phím không dây'],
+    ['All-in-One PC 24 inch kèm bàn phím không dây và chuột không dây', '84714110', 'R2 B1-08 All-in-One PC kèm bàn phím chuột'],
+    ['iMac 24 inch M3 kèm bàn phím không dây và chuột không dây', '84714110', 'R2 B1-09 iMac kèm bàn phím chuột'],
+    ['Máy tính xách tay tích hợp đầu đọc vân tay sinh trắc học và bàn phím cơ', '84713020', 'R2 B1-10 laptop tích hợp vân tay sinh trắc học và bàn phím cơ'],
+    ['Máy chủ rack 2U Dell PowerEdge tích hợp 2 ổ đĩa cứng gắn trong 4TB', '84715090', 'R2 B1-11 rack server tích hợp 2 HDD gắn trong'],
+    ['Máy chủ dạng tháp Tower Server lắp 4 ổ đĩa cứng từ tính 8TB', '84715090', 'R2 B1-12 tower server lắp 4 HDD từ tính'],
+    ['Máy chủ server rackmount dùng cho trung tâm dữ liệu kèm 2 ổ đĩa cứng HDD', '84715090', 'R2 B1-13 server rackmount kèm 2 HDD'],
+    ['Mini PC văn phòng Intel NUC kèm ổ đĩa cứng gắn trong 1TB', '84715010', 'R2 B1-14 Mini PC văn phòng kèm HDD gắn trong'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // B2 (19/19): bộ phận, phụ kiện, màn hình/bàn phím/pin/quạt thay thế, ốp lưng, túi đựng, giá đỡ, hộp đựng HDD, cáp SATA-USB, tủ mạng rack bị chặn sạch
+  for (const [q, tag] of [
+    ['Vỏ case cho laptop HP 14 inch bằng nhựa ABS', 'R2 B2-01 vỏ case cho laptop'],
+    ['Vỏ case của laptop Dell Latitude', 'R2 B2-02 vỏ case của laptop'],
+    ['Vỏ case dùng cho laptop 15.6 inch', 'R2 B2-03 vỏ case dùng cho laptop'],
+    ['Vỏ case rời bằng nhôm cho PC', 'R2 B2-04 vỏ case rời'],
+    ['Thanh RAM 16GB DDR4 dùng cho laptop', 'R2 B2-05 thanh RAM dùng cho laptop'],
+    ['Màn hình LCD thay thế cho laptop 14 inch', 'R2 B2-06 màn hình LCD thay thế'],
+    ['Màn hình LED thay thế 15.6 inch cho máy tính xách tay', 'R2 B2-07 màn hình LED thay thế'],
+    ['Bàn phím thay thế cho laptop ThinkPad', 'R2 B2-08 bàn phím thay thế'],
+    ['Quạt tản nhiệt thay thế cho laptop gaming', 'R2 B2-09 quạt tản nhiệt thay thế'],
+    ['Pin lithium thay thế cho laptop Dell 60Wh', 'R2 B2-10 pin lithium thay thế'],
+    ['Pin dự phòng cho laptop 20000mAh 65W', 'R2 B2-11 pin dự phòng cho laptop'],
+    ['Sạc MacBook Pro 140W USB-C', 'R2 B2-12 sạc MacBook'],
+    ['Adapter nguồn 19V 4.74A cho laptop', 'R2 B2-13 adapter nguồn'],
+    ['Ốp lưng bảo vệ cho iPad Pro 12.9 inch', 'R2 B2-14 ốp lưng bảo vệ cho iPad'],
+    ['Dán cường lực bảo vệ màn hình máy tính bảng 11 inch', 'R2 B2-15 dán cường lực'],
+    ['Bút cảm ứng cho iPad kết nối Bluetooth', 'R2 B2-16 bút cảm ứng cho iPad'],
+    ['Túi đựng MacBook Air 13 inch chống sốc', 'R2 B2-17 túi đựng MacBook'],
+    ['Hộp đựng ổ đĩa cứng 2.5 inch USB 3.0', 'R2 B2-18 hộp đựng ổ đĩa cứng'],
+    ['Tủ mạng rack 42U chứa máy chủ', 'R2 B2-19 tủ mạng rack'],
+    ['Apple Pencil cho iPad Pro', 'R2 B2-ext Apple Pencil cho iPad'],
+    ['Túi đựng laptop 15.6 inch có dây đeo', 'R2 B2-ext túi đựng laptop'],
+    ['Giá đỡ laptop bằng nhôm gập gọn', 'R2 B2-ext giá đỡ laptop'],
+    ['Đế tản nhiệt laptop 2 quạt LED', 'R2 B2-ext đế tản nhiệt laptop'],
+    ['Cáp kết nối ổ đĩa cứng SATA sang USB', 'R2 B2-ext cáp kết nối ổ đĩa cứng'],
+    ['Tủ rack server 42U cho phòng máy', 'R2 B2-ext tủ rack server'],
+    ['Bộ sạc laptop 65W USB-C', 'R2 B2-standalone bộ sạc laptop 65W'],
+    ['Túi chống sốc laptop 14 inch', 'R2 B2-standalone túi chống sốc laptop 14 inch'],
+    ['Màn hình máy tính LCD 24 inch', 'R2 B2-standalone màn hình máy tính LCD 24 inch'],
+    ['Bộ nguồn máy tính rời 650W', 'R2 B2-standalone bộ nguồn máy tính rời 650W'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8471 (${tag}) bị chặn sạch (narrowed=0)`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // B3 (10/10): máy hoàn chỉnh/hệ thống có nhắc màn hình LCD/LED, ổ SSD gắn trong, bộ sạc/túi chống sốc/bộ nguồn đi kèm vượt sạch Tầng 2 standaloneAdp
+  for (const [q, exp, tag] of [
+    ['Laptop Dell Latitude 14 inch RAM 16GB ổ cứng thể rắn SSD 512GB', '84713020', 'R2 B3-01 laptop có ổ cứng thể rắn SSD'],
+    ['Laptop HP 15 inch trang bị ổ đĩa thể rắn 1TB', '84713020', 'R2 B3-02 laptop trang bị ổ đĩa thể rắn'],
+    ['Laptop Lenovo ThinkPad gắn ổ SSD gắn trong 512GB', '84713020', 'R2 B3-03 laptop gắn ổ SSD gắn trong'],
+    ['Laptop Asus 14 inch tích hợp solid state drive 1TB', '84713020', 'R2 B3-04 laptop tích hợp solid state drive'],
+    ['Laptop Dell 14 inch kèm bộ sạc laptop 65W', '84713020', 'R2 B3-05 laptop kèm bộ sạc laptop'],
+    ['Máy tính xách tay HP kèm bộ sạc máy tính xách tay và túi chống sốc laptop', '84713020', 'R2 B3-06 laptop kèm sạc và túi chống sốc'],
+    ['Laptop văn phòng 14 inch đi kèm cục sạc laptop 65W và túi chống sốc laptop', '84713020', 'R2 B3-07 laptop kèm cục sạc và túi chống sốc'],
+    ['Bộ máy tính để bàn đồng bộ cá nhân gồm thùng máy, màn hình máy tính LCD 24 inch, bàn phím và chuột', '84714910', 'R2 B3-08 bộ PC gồm màn hình máy tính LCD'],
+    ['Bộ PC để bàn trọn bộ gồm thùng máy, màn hình máy tính LED 27 inch, bàn phím và chuột', '84714910', 'R2 B3-09 bộ PC gồm màn hình máy tính LED'],
+    ['Thùng máy tính để bàn cá nhân lắp sẵn bộ nguồn máy tính rời 650W và ổ SSD gắn trong 1TB', '84715010', 'R2 B3-10 thùng PC lắp bộ nguồn rời và ổ SSD'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) không bị over-block → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // B4 (8/8 + 2 âm tính): ngưỡng khối lượng >10 kg (kể cả dính liền 12kg và số thập phân 10.5/11.5/12.5/14.2 kg) không bao giờ chốt 84713020
+  for (const [q, expSt, expVal, tag] of [
+    ['Laptop nặng 12kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-01 laptop nặng 12kg'],
+    ['Laptop cá nhân nặng 12kg', 'RESOLVED', '84714110', 'R2 B4-02 laptop cá nhân nặng 12kg'],
+    ['Laptop nặng 10.5 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-03 laptop nặng 10.5 kg'],
+    ['Laptop công nghiệp nặng 11.5 kg tích hợp màn hình bàn phím', 'RESOLVED', '84714190', 'R2 B4-04 laptop công nghiệp nặng 11.5 kg'],
+    ['Laptop nặng 12.5 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-05 laptop nặng 12.5 kg'],
+    ['Laptop công nghiệp trọng lượng 14.2 kg', 'RESOLVED', '84714190', 'R2 B4-06 laptop công nghiệp trọng lượng 14.2 kg'],
+    ['Laptop khối lượng 25 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-07 laptop khối lượng 25 kg'],
+    ['Máy tính xách tay 12 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-08 máy tính xách tay 12 kg'],
+    ['Laptop mỏng nhẹ 1.2 kg', 'RESOLVED', '84713020', 'R2 B4-neg1 laptop 1.2 kg vẫn 84713020'],
+    ['Laptop 1,4kg', 'RESOLVED', '84713020', 'R2 B4-neg2 laptop 1,4kg vẫn 84713020'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const ok = expSt === 'RESOLVED'
+      ? (r.status === 'RESOLVED' && r.hs === expVal)
+      : (r.status === 'INSUFFICIENT' && r.narrowed.length === expVal.length && expVal.every((h) => r.narrowed.includes(h)));
+    check(`#2958 8471 (${tag}) → ${expSt} ${Array.isArray(expVal) ? expVal.join('/') : expVal}`, ok, `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')}`);
+  }
+
+  // B5 (8/8): phủ cụm rackmount server, card màn hình/đồ họa GPU, chuột rời, và chặn SSD rời / màn hình LCD-LED rời
+  for (const [q, expSt, expVal, tag] of [
+    ['Máy chủ server rackmount 2U dùng cho trung tâm dữ liệu', 'RESOLVED', '84715090', 'R2 B5-01 máy chủ server rackmount'],
+    ['Server rackmount 1U Dual Xeon không màn hình', 'RESOLVED', '84715090', 'R2 B5-02 server rackmount'],
+    ['Rackmount server 4U lắp tủ mạng', 'RESOLVED', '84715090', 'R2 B5-03 rackmount server'],
+    ['Card màn hình GPU chuẩn PCIe 16GB cho máy tính', 'RESOLVED', '84718070', 'R2 B5-04 card màn hình GPU'],
+    ['Card đồ họa GPU rời lắp khe PCIe máy tính', 'RESOLVED', '84718070', 'R2 B5-05 card đồ họa GPU'],
+    ['Chuột rời kết nối cổng USB cho máy tính', 'RESOLVED', '84716040', 'R2 B5-06 chuột rời'],
+    ['SSD rời 2TB cổng USB-C', 'BLOCKED', null, 'R2 B5-07 SSD rời bị chặn'],
+    ['Màn hình LCD rời 24 inch độ phân giải Full HD', 'BLOCKED', null, 'R2 B5-08 màn hình LCD rời bị chặn'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const ok = expSt === 'RESOLVED' ? (r.status === 'RESOLVED' && r.hs === expVal) : (r.status !== 'RESOLVED' && r.narrowed.length === 0);
+    check(`#2958 8471 (${tag}) → ${expSt}${expVal ? ` ${expVal}` : ''}`, ok, `${r.status} ${r.hs || ''} narrowed=${r.narrowed.length}`);
   }
 
   // Chặn sạch >= 60 ca đối kháng ngoại phạm vi (Chú giải 2 Phần XVI 84.73, 5 nhóm Chú giải 6(D), Chú giải 6(E), Chú giải 6(a) Chương 85 SSD/USB/SD, 85.04/85.34/85.42/85.44)
@@ -3451,10 +3574,11 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
   ];
   for (const [q, tag] of outScopeCases8471) {
     const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const blockedByScopeOrStandalone = r.factsUsed?.adpScope === 'partOrBoundary' || r.factsUsed?.standaloneAdp === 'externalStandalone';
     check(
       `#2958 8471 ngoại phạm vi (${tag}) bị chặn và không chốt vào 8471`,
-      r.status !== 'RESOLVED' && r.narrowed.length === 0 && r.factsUsed?.adpScope === 'partOrBoundary',
-      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} narrowed=${r.narrowed.length}`
+      r.status !== 'RESOLVED' && r.narrowed.length === 0 && blockedByScopeOrStandalone,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
     );
   }
 
@@ -3494,7 +3618,7 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
       } else {
         out8471AllCount++;
         if (r.status === 'RESOLVED') out8471AllWrong++;
-        if (r.status !== 'RESOLVED' && r.narrowed.length === 0 && r.factsUsed?.adpScope === 'partOrBoundary') {
+        if (r.status !== 'RESOLVED' && r.narrowed.length === 0 && (r.factsUsed?.adpScope === 'partOrBoundary' || r.factsUsed?.standaloneAdp === 'externalStandalone')) {
           for (const keyRef of ['529/TB-TCHQ', '437/TB-TCHQ', '1141/TB-CHQ', '939/TB-TCHQ', '940/TB-TCHQ', '381/TB-CHQ', '2307/TB-TCHQ', '2765/TB-TCHQ', '1447/TCHQ-TXNK', '5967/TB-TCHQ', '3270/TB-TCHQ', '974/TB-CHQ', '524/TB-TCHQ', '5725/TCHQ-TXNK']) {
             if (ref === keyRef && cleanKey !== '12112000' && cleanKey !== '38249099') blockedBoundaryRefs.add(`${cleanKey}:${keyRef}`);
           }
