@@ -141,6 +141,8 @@ Bốn câu đầu là **câu nhận diện**: máy đọc mô tả của một n
 
 **Quyết định:** ở kênh khách, chặng ghép chuỗi chỉ hỏi câu về **đặc điểm của hàng**; câu nhận diện không gửi khách (`CAU_NHAN_DIEN_DE_DONG_CO`, `noi-ghep-chuoi@5`). Câu thứ năm (thông số theo trục) và các câu như "đã lên men chưa" giữ nguyên. Bộ ghép chuỗi và thước đo không đổi: phép lọc nằm ở đầu nối kênh, giống trần độ dài.
 
+Câu nhận diện viết dạng cụm danh từ ("ốp lưng điện thoại bằng nhựa" bị hỏi "Hòm, vali hoặc túi xách tay?") không bắt được bằng chữ, nên thêm phép nhận ra bằng cấu trúc: câu Có / Không mà "Có" chỉ giữ một nhóm không đứng đầu thứ tự đọc (`CAU_HOI_SANG_NHOM_KHAC`). Soi 20 tên hàng thông dụng qua phễu thật trên máy dựng (gọi thẳng `hoiTruocBangGhepChuoi`, không qua chatbot): sau hai phép lọc, 15 tên không còn câu nào của chặng này (tới thẳng động cơ), 5 tên nhận một câu: cán nóng hay cán nguội (thép cuộn); sợi filament hay xơ staple (vải dệt thoi polyester); đã lên men chưa (sữa chua uống); nguồn sáng LED có kèm bộ nguồn không (bóng đèn led); phích cắm hoặc ổ cắm có kèm dây dẫn không (dây cáp điện, câu này chưa hay).
+
 Đã cân nhắc và không chọn: (a) dùng bằng chứng tên mạnh của phễu (`bangChungTen.hang = MANH`) để coi nhóm đứng đầu là đã xác lập. Đo trên 1.815 ca (kịch bản nháp): nhóm đứng đầu có bằng chứng tên mạnh duy nhất ở 89 ca, đúng 80, sai 9; chưa đủ để tự xác lập nhóm. (b) Hỏi xác nhận theo chữ của chính nhóm: `chotSai` khác `0` với người trả lời đối kháng và số câu gần gấp đôi (ghi ở thẻ #3056).
 
 ## Hệ quả

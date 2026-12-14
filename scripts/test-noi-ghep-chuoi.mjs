@@ -110,12 +110,12 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
 {
   const ck = (noiDung, luaChon = [{ value: 'CO' }, { value: 'KHONG' }]) => N.laCauNhanDien({ noiDung, luaChon });
   kiem('câu nhận diện: hỏi hàng LÀ một thứ khác, lựa chọn Có / Không',
-    ['Hàng có phải là "Máy tính (calculator), máy kế toán, máy tính tiền" không?', 'Hàng là bộ điện thoại?', 'Hàng hoá có phải là bột đồng hoặc vảy đồng?', 'Hàng này là đá quý và bán quý không?', 'Sản phẩm là cát chứa feldspathic?', 'Là đệm hoặc đệm ghế loại dài được trình bày riêng?'].every((c) => ck(c)));
+    ['Hàng có phải là "Máy tính (calculator), máy kế toán, máy tính tiền" không?', 'Hàng là bộ điện thoại?', 'Hàng hoá có phải là bột đồng hoặc vảy đồng?', 'Hàng này là đá quý và bán quý không?', 'Sản phẩm là cát chứa feldspathic?', 'Là đệm hoặc đệm ghế loại dài được trình bày riêng?', 'Chỉ là bộ phận chuyển mạch đơn giản (vd hai chuyển mạch và một đầu nối), không phải bảng/tủ tổ hợp?'].every((c) => ck(c)));
   kiem('CA NGƯỢC: câu về đặc điểm của hàng không phải câu nhận diện',
     ['Chiều rộng của hàng là bao nhiêu mm?', 'Nguồn sáng LED có chứa thêm các phần tử nhằm mục đích cung cấp nguồn điện?', 'Hàng này có được trộn với nước vôi để dùng trong y học không?', 'Sữa hoặc kem đã được làm đông, lên men hoặc axit hoá?', 'Hàng có đầu đèn ren xoáy không?'].every((c) => !ck(c)));
   kiem('CA NGƯỢC: câu chọn giữa hai nhãn (không phải Có / Không) không bị coi là câu nhận diện', !ck('Là bóng đèn hay bộ đèn hoàn chỉnh?', [{ value: 'BONG' }, { value: 'BO_DEN' }]) && !ck('Hàng là bộ điện thoại?', []));
   const t0 = Date.now();
-  for (const tu of ['hàng ', 'là ', 'có phải ', 'sản phẩm này ']) N.laCauNhanDien({ noiDung: tu.repeat(40000), luaChon: [{ value: 'CO' }, { value: 'KHONG' }] });
+  for (const tu of ['hàng ', 'là ', 'có phải ', 'sản phẩm này ', 'chỉ ']) N.laCauNhanDien({ noiDung: tu.repeat(40000), luaChon: [{ value: 'CO' }, { value: 'KHONG' }] });
   kiem('khuôn câu nhận diện: 40.000 từ lặp chạy dưới 2 giây (quy tắc 6b)', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 
   const KHOAN = ['8467', '8465', '8459', '8464', '8205'];
@@ -130,6 +130,19 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   kiem('CA NGƯỢC: thép cán phẳng vẫn được hỏi câu thông số (chiều rộng), giống cách cũ', th.hoiNgay === true && th.than.nextAction.questions[0].questionVi === (await goi('Thép không hợp kim cán phẳng', THEP)).than.nextAction.questions[0].questionVi && /Chiều rộng/.test(th.than.nextAction.questions[0].questionVi));
   const su = await goiMacDinh('Sữa chua uống', SUA);
   kiem('CA NGƯỢC: câu Có / Không về một đặc điểm ("đã lên men chưa") vẫn hỏi', su.hoiNgay === true && /lên men/.test(su.than.nextAction.questions[0].questionVi), su.hoiNgay ? su.than.nextAction.questions[0].questionVi : 'không hỏi');
+  // Câu Có / Không mà "Có" chỉ giữ một nhóm không đứng đầu thứ tự đọc: hỏi hàng có phải thật ra là thứ của nhóm khác.
+  const cau2 = (giuCo, giuKhong) => ({ noiDung: 'Hòm, vali hoặc túi xách tay?', luaChon: [{ value: 'CO', giu: giuCo }, { value: 'KHONG', giu: giuKhong }] });
+  kiem('câu mà "Có" chỉ giữ một nhóm KHÔNG đứng đầu: là câu hỏi sang nhóm khác', N.laCauHoiSangNhomKhac(cau2(['4202'], ['3926']), ['3926', '4202', '8517']));
+  kiem('CA NGƯỢC: "Có" giữ nhóm đứng đầu, "Có" giữ từ hai nhóm, câu nhiều lựa chọn, hoặc không biết thứ hạng: không phải',
+    !N.laCauHoiSangNhomKhac(cau2(['3926'], ['4202']), ['3926', '4202']) && !N.laCauHoiSangNhomKhac(cau2(['4202', '8517'], ['3926']), ['3926', '4202', '8517'])
+    && !N.laCauHoiSangNhomKhac({ noiDung: 'Hàng được cán nóng hay cán nguội?', luaChon: [{ value: 'CAN_NONG', giu: ['7208'] }, { value: 'CAN_NGUOI', giu: ['7209'] }] }, ['7210', '7208', '7209'])
+    && !N.laCauHoiSangNhomKhac(cau2(['4202'], ['3926']), []) && !N.laCauHoiSangNhomKhac(cau2(['4202'], ['3926']), undefined));
+  const SUA2 = ['0401', '0403'];
+  const tuoi = await goiMacDinh('Sữa tươi tiệt trùng', SUA2);
+  const chua = await goiMacDinh('Sữa chua uống', SUA);
+  kiem('cùng câu "đã lên men chưa": hỏi khi nhóm sữa lên men đứng đầu, không hỏi khi nhóm sữa tươi đứng đầu (ghi lý do)',
+    chua.hoiNgay === true && tuoi.hoiNgay === false && (tuoi.khoi.cauBoQua || []).some((x) => x.lyDo === 'CAU_HOI_SANG_NHOM_KHAC'), JSON.stringify(tuoi.khoi).slice(0, 300));
+  kiem('CA NGƯỢC: cách cũ thì sữa tươi vẫn bị hỏi câu đó', (await goi('Sữa tươi tiệt trùng', SUA2)).hoiNgay === true);
   // Đi hết cuộc hỏi ở chế độ mặc định: không lượt nào khách nhận câu nhận diện.
   const moi = [];
   for (const [ten0, tt] of [['Máy khoan cầm tay', KHOAN], ['Bàn phím máy tính có dây', PHIM], ['Bóng đèn LED', ['8539', '9405', '8541', '8509', '8513']], ['Ghế văn phòng xoay', ['9401', '9404', '8304', '9403', '9406']]]) {
