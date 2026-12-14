@@ -218,6 +218,54 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
       vp6212.length === 0 && !r6212.cauCoTheHoi.some((c) => c.khoa === 'truc:KIEU_DET'),
       vp6212.join(', '));
   }
+  {
+    const uvThuoc = ['3003', '3004'];
+    const rawThuoc = C.dauDocSoiTruc({ ungVien: uvThuoc });
+    const qRawThuoc = rawThuoc.cau.find((c) => c.khoa === 'truc:DONG_GOI_THUOC');
+    const rThuoc = C.hopNhatCauHoi({ ungVien: uvThuoc, moTa: 'Thuốc thú y chứa kháng sinh', nguon: ['SOI_TRUC'] });
+    const qThuoc = rThuoc.cauCoTheHoi.find((c) => c.khoa === 'truc:DONG_GOI_THUOC');
+    const optChua = qThuoc && qThuoc.luaChon.find((o) => o.value === 'CHUA_CHIA_LIEU_BAN_LE');
+    const optDa = qThuoc && qThuoc.luaChon.find((o) => o.value === 'DA_CHIA_LIEU_BAN_LE');
+    const vpThuoc = kiemCauHoiS8(rThuoc, uvThuoc);
+    kiem('truc:DONG_GOI_THUOC trên 3003/3004: dauDocSoiTruc sinh câu LUAT_SUY, 0 mã HS, DU_KIEN, không hai vế, căn cứ nguyên văn và 0 vi phạm S8',
+      Boolean(qRawThuoc) && Boolean(qThuoc) && qThuoc.nguon === 'SOI_TRUC' && qThuoc.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(qThuoc.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(qThuoc.noiDung)
+      && !C.laCauHaiVe(qThuoc) && !C.laCauHaiVe({ noiDung: qThuoc.noiDung, luaChon: [{ value: 'CO' }, { value: 'KHONG' }] })
+      && qThuoc.canCuCau.length === 2 && qThuoc.canCuCau.every((x) => chu(x.idCau) === x.trich)
+      && optChua && optChua.labelVi === 'Chưa đóng gói theo liều lượng hoặc bán lẻ' && optChua.giu.join() === '3003'
+      && optDa && optDa.labelVi === 'Đã đóng gói theo liều lượng hoặc bán lẻ' && optDa.giu.join() === '3004'
+      && vpThuoc.length === 0,
+      vpThuoc.join(', '));
+    const apChua = C.apDungTraLoi(['3003', '3004', '3005'], qThuoc, 'CHUA_CHIA_LIEU_BAN_LE');
+    const apDa = C.apDungTraLoi(['3003', '3004', '3005'], qThuoc, 'DA_CHIA_LIEU_BAN_LE');
+    kiem('truc:DONG_GOI_THUOC: apDungTraLoi loại đúng nhánh đối nghịch và giữ nguyên mã ngoài phạm vi (30.05)',
+      apChua.conSong.join() === '3003,3005' && apChua.biLoai.map((b) => b.ma).join() === '3004'
+      && apDa.conSong.join() === '3004,3005' && apDa.biLoai.map((b) => b.ma).join() === '3003');
+  }
+  {
+    const uvGiay = ['4804', '4805', '4810'];
+    const rawGiay = C.dauDocSoiTruc({ ungVien: uvGiay });
+    const qRawGiay = rawGiay.cau.find((c) => c.khoa === 'truc:TRANG_GIAY_VO_CO');
+    const rGiay = C.hopNhatCauHoi({ ungVien: uvGiay, moTa: 'Giấy và bìa dạng cuộn', nguon: ['SOI_TRUC'] });
+    const qGiay = rGiay.cauCoTheHoi.find((c) => c.khoa === 'truc:TRANG_GIAY_VO_CO');
+    const optKhong = qGiay && qGiay.luaChon.find((o) => o.value === 'KHONG_TRANG_GIAY');
+    const optVoCo = qGiay && qGiay.luaChon.find((o) => o.value === 'DA_TRANG_VO_CO');
+    const vpGiay = kiemCauHoiS8(rGiay, uvGiay);
+    kiem('truc:TRANG_GIAY_VO_CO trên 4804/4805/4810: dauDocSoiTruc sinh câu LUAT_SUY, 0 mã HS, DU_KIEN, không hai vế, căn cứ nguyên văn và 0 vi phạm S8',
+      Boolean(qRawGiay) && Boolean(qGiay) && qGiay.nguon === 'SOI_TRUC' && qGiay.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(qGiay.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(qGiay.noiDung)
+      && !C.laCauHaiVe(qGiay) && !C.laCauHaiVe({ noiDung: qGiay.noiDung, luaChon: [{ value: 'CO' }, { value: 'KHONG' }] })
+      && qGiay.canCuCau.length === 3 && qGiay.canCuCau.every((x) => chu(x.idCau) === x.trich)
+      && optKhong && optKhong.labelVi === 'Giấy, bìa không tráng' && optKhong.giu.join() === '4804,4805'
+      && optVoCo && optVoCo.labelVi === 'Giấy, bìa đã tráng cao lanh hoặc chất vô cơ' && optVoCo.giu.join() === '4810'
+      && vpGiay.length === 0,
+      vpGiay.join(', '));
+    const apKhong = C.apDungTraLoi(['4804', '4805', '4810', '4811'], qGiay, 'KHONG_TRANG_GIAY');
+    const apVoCo = C.apDungTraLoi(['4804', '4805', '4810', '4811'], qGiay, 'DA_TRANG_VO_CO');
+    kiem('truc:TRANG_GIAY_VO_CO: apDungTraLoi loại đúng nhánh đối nghịch và giữ nguyên mã ngoài phạm vi (48.11)',
+      apKhong.conSong.join() === '4804,4805,4811' && apKhong.biLoai.map((b) => b.ma).join() === '4810'
+      && apVoCo.conSong.join() === '4810,4811' && apVoCo.biLoai.map((b) => b.ma).join() === '4804,4805');
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);
