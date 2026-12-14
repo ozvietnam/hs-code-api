@@ -65,9 +65,9 @@ if (duongV3 && fs.existsSync(`data/versions/${duongV3.file}`)) {
   check('snapshot v3 tồn tại trong data/versions/', false);
 }
 
-// 6. data-freshness: mục tariff hết DUE sau lần đối chiếu 12/11/2026
+// 6. data-freshness: mục tariff giữ ngày đối chiếu từ mốc 12/11/2026 trở đi và còn ghi chú QĐ 1309
 const fresh = JSON.parse(fs.readFileSync(new URL('../data/data-freshness.json', import.meta.url), 'utf8'));
-check('data-freshness: tariff.lastCheckedAt = 2026-11-12 + có ghiChuSoat nêu QĐ 1309', fresh.sources.tariff?.lastCheckedAt === '2026-11-12' && /1309\/QĐ-BCT/.test(fresh.sources.tariff?.ghiChuSoat || ''));
+check('data-freshness: tariff.lastCheckedAt >= 2026-11-12 + có ghiChuSoat nêu QĐ 1309', (fresh.sources.tariff?.lastCheckedAt || '') >= '2026-11-12' && /1309\/QĐ-BCT/.test(fresh.sources.tariff?.ghiChuSoat || ''));
 
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
