@@ -102,6 +102,15 @@ Chạy lại đúng các câu đó trên máy phát triển lộ thêm hai lỗi
 
 **Chưa sửa, đã ghi ở khế ước mục 9:** câu kỹ thuật khách không biết mà vẫn trả lời (bóng đèn LED: câu về phần tử cấp nguồn); độ trễ mỗi lượt hỏi và việc Lễ tân hỏi một câu riêng trước khi gọi phân loại (thuộc kho của Lễ tân và Cổng).
 
+## Sau khi giao việc cho Lễ tân và Cổng (14/12/2026)
+
+CEO chỉ đạo việc của Cổng và chatbot giao thẳng qua hộp thư `ai-memory`. Hai phiếu gửi lúc 07:55; hai dự án trả lời trong khoảng nửa giờ:
+
+- **Lễ tân (zalo-bot PR #397):** trần hiển thị câu hỏi lên `480` ký tự; lượt chỉ hỏi lại không còn đi qua hàng chờ nền; câu hỏi mở đầu của Lễ tân thu hẹp. Tôi đo lại trên chatbot thật lúc 08:30: ba câu mở đầu nhận câu hỏi của chặng ghép chuỗi sau `0,7`, `0,9` và `1,8` giây (trước đó `21` đến `25` giây); một lượt trả lời tiếp mất `1,6` giây; máy khoan cầm tay không còn bị hỏi câu mở đầu.
+- **Cổng (ozplugin PR #767):** trần nối tên hàng lên `1.200` ký tự; đánh thức thợ nền ngay khi có việc; không phục vụ lại kết quả `NEED_FACTS` từ lớp đệm; xác nhận chuyển nguyên `options[]`, `factKey` và khối `ghepChuoi`. Cổng đề xuất trường `traLoiGhepChuoi` cho câu trả lời có khoá.
+
+Phía hs-code-api làm theo: `DAI_CAU_KENH` lên `480`, và nhận `traLoiGhepChuoi` (khế ước S9 mục 8). Một điểm tôi thêm vào đề xuất của Cổng: mỗi mục phải mang nguyên văn lời khách (`chu`), vì khế ước S7 không cho mô hình của bên gọi tự khẳng định dữ kiện mà không có lời khách.
+
 ## Hệ quả
 
 - Tầng hội thoại có một đường chạy thật từ mô tả tới câu hỏi dữ kiện, đo được bằng một thước đo.

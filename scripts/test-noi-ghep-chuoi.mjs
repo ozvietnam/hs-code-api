@@ -105,22 +105,26 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
 {
   // (1) Hỏi lặp: "máy khoan cầm tay" — một lần trả lời "có" là đủ, không bị hỏi ba lần cùng một ý.
   const KHOAN = ['8467', '8465', '8459', '8464', '8205'];
-  const k1 = await goi('Máy khoan cầm tay', KHOAN);
+  // Trần 160 ký tự (trần của Lễ tân tới sáng 14/12/2026) để giữ nguyên kịch bản đã gặp trên chatbot thật.
+  const goi160 = (ten, thuTuDoc) => goi(ten, thuTuDoc, { tuyChon: { lapCacTruongHop: async () => ({ thuTuDoc }), daiCauKenh: 160 } });
+  const k1 = await goi160('Máy khoan cầm tay', KHOAN);
   const cauK1 = k1.than.nextAction.questions[0].questionVi;
   const giong = (a, b) => { const A = new Set(a.toLowerCase().split(/\s+/)); const B = new Set(b.toLowerCase().split(/\s+/)); return [...A].filter((x) => B.has(x)).length / new Set([...A, ...B]).size; };
   let ten = 'Máy khoan cầm tay'; const daHoi = [cauK1]; let r = k1;
-  for (let i = 0; i < 6 && r.hoiNgay; i += 1) { ten = `${ten} | Bổ sung: có`; r = await goi(ten, KHOAN); if (r.hoiNgay) daHoi.push(r.than.nextAction.questions[0].questionVi); }
+  for (let i = 0; i < 6 && r.hoiNgay; i += 1) { ten = `${ten} | Bổ sung: có`; r = await goi160(ten, KHOAN); if (r.hoiNgay) daHoi.push(r.than.nextAction.questions[0].questionVi); }
   kiem('máy khoan cầm tay, khách luôn trả lời "có": không có hai câu nào gần như trùng chữ nhau trong cả cuộc hỏi', daHoi.every((a, i) => daHoi.slice(0, i).every((b) => giong(a, b) < 0.8)), JSON.stringify(daHoi).slice(0, 400));
   kiem('máy khoan cầm tay: MỘT câu ở chặng nhóm là đủ loại ba nhóm có cùng mô tả trong chú giải, rồi tới lượt động cơ; 84.67 còn sống',
     daHoi.length === 1 && r.hoiNgay === false && r.khoi.nhomConLai.join() === '8467,8205' && ['8465', '8459', '8464'].every((m) => r.khoi.nhomDaLoai.some((x) => x.ma === m)), `${daHoi.length} câu, còn ${r.khoi.nhomConLai.join()}`);
 
   // (2) Câu dài hơn chỗ kênh hiển thị được: không hỏi, có ghi lý do.
   const DEN = ['8539', '9405', '8541', '8509', '8513'];
-  const d1 = await goi('Bóng đèn LED', DEN);
+  const d1 = await goi160('Bóng đèn LED', DEN);
   const moiCau = [];
   let rd = d1; let tenD = 'Bóng đèn LED';
-  for (let i = 0; i < 6 && rd.hoiNgay; i += 1) { moiCau.push(rd.than.nextAction.questions[0].questionVi); tenD = `${tenD} | Bổ sung: không rõ lắm`; rd = await goi(tenD, DEN); }
-  kiem('không câu nào gửi khách dài quá trần của kênh', N.DAI_CAU_KENH === 160 && [...daHoi, ...moiCau].every((c) => c.length <= N.DAI_CAU_KENH));
+  for (let i = 0; i < 6 && rd.hoiNgay; i += 1) { moiCau.push(rd.than.nextAction.questions[0].questionVi); tenD = `${tenD} | Bổ sung: không rõ lắm`; rd = await goi160(tenD, DEN); }
+  kiem('không câu nào gửi khách dài quá trần của kênh (thử với trần 160)', [...daHoi, ...moiCau].every((c) => c.length <= 160));
+  kiem('trần mặc định của kênh là 480 ký tự, theo trần hiển thị mới của Lễ tân', N.DAI_CAU_KENH === 480 && (await goi('Bóng đèn LED', DEN)).than.nextAction.questions[0].questionVi.length <= 480);
+  kiem('CA NGƯỢC: với trần 480, câu 181 ký tự của máy khoan được hỏi (trần 160 thì không)', (await goi('Máy khoan cầm tay', KHOAN)).than.nextAction.questions[0].questionVi.length > 160 && cauK1.length <= 160);
   kiem('câu quá dài được ghi là bị bỏ kèm lý do, không biến mất im lặng', (d1.khoi.cauBoQua || []).some((x) => x.lyDo === 'QUA_DAI_CHO_KENH'), JSON.stringify(d1.khoi.cauBoQua || []).slice(0, 200));
   kiem('bóng đèn LED: không còn câu chọn giữa hai vế với lựa chọn Có / Không', moiCau.every((c) => !/\) hay nguồn sáng/.test(c)), JSON.stringify(moiCau).slice(0, 300));
 
@@ -149,6 +153,68 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   thay.length = 0;
   await goi('Thép không hợp kim cán phẳng | Bổ sung: hàng này của Hòa Phát', THEP, { tuyChon: pheu });
   kiem('CA NGƯỢC: chữ bổ sung không đọc ra câu trả lời vẫn vào chữ phễu đọc', thay.some((c) => /Hòa Phát/.test(c)));
+}
+
+// ── Câu trả lời có khoá (`traLoiGhepChuoi`), theo đề xuất của Cổng ngày 14/12/2026 ──
+{
+  const goiK = (tenHang, traLoiGhepChuoi, thuTuDoc = THEP) => N.hoiTruocBangGhepChuoi({ attrs: { tenHang }, kenhGoi: 'cong-oz', body: { tenHang, traLoiGhepChuoi }, env: BAT, tuyChon: { lapCacTruongHop: async () => ({ thuTuDoc }) } });
+  const TEN = 'Thép không hợp kim cán phẳng';
+  const dau = await goi(TEN);
+  const q1 = dau.than.nextAction.questions[0];
+  kiem('lượt đầu: câu hỏi mang factKey và options để bên gọi gửi lại câu trả lời có khoá', q1.factKey === q1.khoa && q1.options.length >= 2 && q1.factKeyNguon === 'ghep-chuoi');
+  kiem('trường traLoiGhepChuoi nằm trong danh sách trắng: lượt gọi ở lại kênh chữ tự do', N.TRUONG_DUOC_PHEP.has('traLoiGhepChuoi') && N.thuocKenhChuTuDo({ kenhGoi: 'cong-oz', body: { tenHang: TEN, traLoiGhepChuoi: [{ factKey: q1.factKey, giaTri: q1.options[0], chu: 'x y' }] } }));
+  kiem('CA NGƯỢC: thêm trường lạ bên cạnh traLoiGhepChuoi thì lượt gọi vẫn rời kênh (ERP không bị đụng)', !N.thuocKenhChuTuDo({ kenhGoi: 'cong-oz', body: { tenHang: TEN, traLoiGhepChuoi: [{ factKey: 'a', giaTri: 'b' }], attributes: { evidence: 'x', auto: '0' } } }));
+
+  // Cùng một câu trả lời, gửi bằng khoá và gửi bằng chữ, phải cho cùng kết quả.
+  const bangChu = await goi(`${TEN} | Bổ sung: ${q1.options[0]}`);
+  const bangKhoa = await goiK(TEN, [{ factKey: q1.factKey, giaTri: q1.options[0], chu: q1.options[0] }]);
+  const cot = (r) => JSON.stringify({ h: r.hoiNgay, con: r.khoi.nhomConLai, loai: r.khoi.nhomDaLoai.map((x) => x.ma), cau: r.hoiNgay ? r.than.nextAction.questions[0].khoa : null });
+  kiem('trả lời bằng khoá cho cùng kết quả với trả lời bằng chữ: cùng nhóm bị loại, cùng câu kế tiếp', cot(bangKhoa) === cot(bangChu) && bangKhoa.khoi.nhomDaLoai.length > 0, `${cot(bangKhoa)} | ${cot(bangChu)}`);
+  kiem('số lượt đã dùng đếm cả lượt trả lời bằng khoá', bangKhoa.khoi.soLuotDaDung === 1);
+
+  // Lời khách diễn đạt khác nhãn: mô hình của bên gọi chọn nhãn, lời khách làm bằng chứng.
+  const dienDat = await goiK(TEN, [{ factKey: q1.factKey, giaTri: q1.options[0], chu: 'loại khổ hẹp anh ạ' }]);
+  kiem('lời khách không trùng nhãn: vẫn dùng được vì có nguyên văn lời khách làm bằng chứng', dienDat.khoi.nhomDaLoai.length === bangKhoa.khoi.nhomDaLoai.length && dienDat.khoi.nhomDaLoai.length > 0);
+
+  // Luật S7: người trả lời là mô hình của bên gọi thì dữ kiện phải có lời khách. Thiếu `chu` là "không rõ".
+  const thieuChu = await goiK(TEN, [{ factKey: q1.factKey, giaTri: q1.options[0] }]);
+  kiem('CA NGƯỢC: câu trả lời có khoá mà thiếu lời khách thì không loại nhóm nào, và câu đó không bị hỏi lại', thieuChu.khoi.nhomDaLoai.length === 0 && (!thieuChu.hoiNgay || thieuChu.than.nextAction.questions[0].khoa !== q1.khoa));
+  const nhanLa = await goiK(TEN, [{ factKey: q1.factKey, giaTri: 'một nhãn không có trong lựa chọn', chu: 'tôi nghĩ là loại khác' }]);
+  kiem('CA NGƯỢC: giá trị không phải một lựa chọn của câu thì ghi "không rõ", không loại nhóm nào', nhanLa.khoi.nhomDaLoai.length === 0);
+  const khongRo = await goiK(TEN, [{ factKey: q1.factKey, giaTri: 'không rõ', chu: 'tôi chưa đo' }]);
+  kiem('trả lời "không rõ" bằng khoá: không loại nhóm nào, câu đó không bị hỏi lại', khongRo.khoi.nhomDaLoai.length === 0 && (!khongRo.hoiNgay || khongRo.than.nextAction.questions[0].khoa !== q1.khoa));
+
+  // Cổng gửi cả hai cách cho cùng một lượt: không tính hai lần.
+  const caHai = await goiK(`${TEN} | Bổ sung: ${q1.options[0]}`, [{ factKey: q1.factKey, giaTri: q1.options[0], chu: q1.options[0] }]);
+  kiem('gửi cả khoá lẫn chữ cho cùng một lượt: chỉ tính một lượt, câu kế tiếp không bị ghi "không rõ" oan', cot(caHai) === cot(bangKhoa) && caHai.khoi.soLuotDaDung === 1, cot(caHai));
+
+  // Hai lượt: lượt một bằng khoá, lượt hai bằng chữ.
+  if (bangKhoa.hoiNgay) {
+    const q2 = bangKhoa.than.nextAction.questions[0];
+    const lan2Chu = await goiK(`${TEN} | Bổ sung: ${q2.options[0]}`, [{ factKey: q1.factKey, giaTri: q1.options[0], chu: q1.options[0] }]);
+    const lan2Khoa = await goiK(TEN, [{ factKey: q1.factKey, giaTri: q1.options[0], chu: q1.options[0] }, { factKey: q2.factKey, giaTri: q2.options[0], chu: q2.options[0] }]);
+    kiem('hai lượt: khoá rồi chữ cho cùng kết quả với khoá rồi khoá', cot(lan2Chu) === cot(lan2Khoa) && lan2Khoa.khoi.soLuotDaDung === 2, `${cot(lan2Chu)} | ${cot(lan2Khoa)}`);
+    const dao = await goiK(TEN, [{ factKey: q2.factKey, giaTri: q2.options[0], chu: q2.options[0] }, { factKey: q1.factKey, giaTri: q1.options[0], chu: q1.options[0] }]);
+    kiem('thứ tự các mục trong mảng không đổi kết quả (khớp theo khoá, không theo vị trí)', cot(dao) === cot(lan2Khoa));
+  }
+
+  // Khoá lạ: không loại nhóm, nhưng lời khách vẫn tới động cơ và khoá được ghi lại.
+  const la = await goiK(TEN, [{ factKey: 'khoa-khong-co', giaTri: 'Có', chu: 'hàng mạ kẽm nhúng nóng' }]);
+  kiem('khoá không khớp câu nào: không loại nhóm, ghi lại khoá', la.khoi.nhomDaLoai.length === 0 && JSON.stringify(la.khoi.traLoiKhongKhop) === '["khoa-khong-co"]');
+  const het = await goiK('Động cơ và sách', [{ factKey: 'khoa-khong-co', giaTri: 'Có', chu: 'hàng mạ kẽm nhúng nóng' }], ['8501', '4901']);
+  kiem('khoá không khớp, tới lượt động cơ: lời khách có trong tên hàng gửi động cơ', het.hoiNgay === false && String(het.tenHangChoDongCo).includes('hàng mạ kẽm nhúng nóng'));
+
+  // Dạng sai và giới hạn.
+  kiem('trường sai dạng hoặc mục sai dạng: bỏ qua, không ném lỗi', N.docTraLoiCoKhoa(null).size === 0 && N.docTraLoiCoKhoa({ a: 1 }).size === 0 && N.docTraLoiCoKhoa([null, 1, 'x', { factKey: 1, giaTri: 'a' }, { factKey: 'a' }, { factKey: ' ', giaTri: 'b' }, { factKey: 'ok', giaTri: 'Có', chu: 5 }]).size === 1);
+  kiem('quá 10 mục chỉ nhận 10 mục đầu; khoá và giá trị bị cắt ở trần', N.docTraLoiCoKhoa(Array.from({ length: 30 }, (_, i) => ({ factKey: `k${i}`, giaTri: 'Có' }))).size === 10 && [...N.docTraLoiCoKhoa([{ factKey: 'k'.repeat(500), giaTri: 'g'.repeat(900) }]).entries()].every(([k, v]) => k.length === 120 && v.giaTri.length === 300));
+  const saiDang = await goiK(TEN, { factKey: q1.factKey, giaTri: q1.options[0] });
+  kiem('traLoiGhepChuoi không phải mảng: đầu nối chạy như không có trường này', saiDang.hoiNgay === true && saiDang.than.nextAction.questions[0].khoa === q1.khoa);
+  {
+    const t0 = Date.now();
+    N.docTraLoiCoKhoa([{ factKey: 'k', giaTri: 'có '.repeat(40000), chu: 'không rõ '.repeat(40000) }]);
+    N.duKienTuTraLoiCoKhoa({ khoa: 'k', luaChon: [{ value: 'CO', labelVi: 'Có' }, { value: 'KHONG', labelVi: 'Không' }] }, { giaTri: 'có '.repeat(40000), chu: 'không rõ '.repeat(40000) });
+    kiem('chữ 40.000 từ lặp trong câu trả lời có khoá: dưới 2 giây', Date.now() - t0 < 2000);
+  }
 }
 
 xong();
