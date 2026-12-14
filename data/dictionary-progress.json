@@ -312,15 +312,15 @@
     },
     "8537": {
       "status": "draft",
-      "doneAt": "2026-09-17",
-      "by": "cursor-agent-b4",
-      "commit": "21341f3",
+      "doneAt": "2026-12-14",
+      "by": "5060-agy",
+      "commit": "pending",
       "leafCount": 15,
       "table": true,
-      "rules": 16,
-      "gateVi": "oz: 0/56 (0%)",
-      "draftAt": "2026-09-18",
-      "noteVi": "Bảng đúng cấu trúc nhưng chưa nhận ra tên hàng thật (nghiệm thu 2026-09-18). Xem: npm run dict:table -- 8537 --oz"
+      "rules": 17,
+      "gateVi": "oz: 0/56 (giữ draft, không đoán điện áp cụm alias trần); text: 15/15",
+      "draftAt": "2026-12-14",
+      "noteVi": "Đã nâng cấp đủ 15/15 lá bằng ca câu chữ thực tế, sửa đúng phân nhánh 8537.20 bảng chuyển mạch/bảng điều khiển theo Biểu thuế 2026, ưu tiên điện áp cao trước nguồn phụ trợ, sạch S8 DU_KIEN, 0 tự đảo chiều và chặn ranh giới 8538/8536/8504/9032 (#2958 Phần 2 Ca 2/4/5/7); giữ draft để không đoán điện áp khi cụm alias trần thiếu thông số V."
     },
     "8538": {
       "status": "draft",

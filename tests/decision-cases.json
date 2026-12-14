@@ -1005,166 +1005,183 @@
       ]
     },
     {
-      "id": "8537-f-85371020",
+      "id": "8537-1011-lv-ctrl-dcs",
       "heading": "8537",
-      "text": "kiểm r-lv-dist-it",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "distributionItTelecom"
-      },
-      "expectHs": "85371020"
-    },
-    {
-      "id": "8537-f-85371030",
-      "heading": "8537",
-      "text": "kiểm r-lv-plc-semi",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "plcSemiconductorFab"
-      },
-      "expectHs": "85371030"
-    },
-    {
-      "id": "8537-f-85371040",
-      "heading": "8537",
-      "text": "kiểm r-lv-motor-drive",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "motorDriveHighCurrent",
-        "outputVoltageVdc": 24,
-        "outputCurrentA": 300
-      },
-      "expectHs": "85371040"
-    },
-    {
-      "id": "8537-f-85371011",
-      "heading": "8537",
-      "text": "kiểm r-lv-ctrl-dcs",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "controlBoard",
-        "controlBoardRole": "dcsDistributed"
-      },
+      "text": "Bảng điều khiển thích hợp sử dụng cho hệ thống điều khiển phân tán điện áp 220V",
       "expectHs": "85371011"
     },
     {
-      "id": "8537-f-85371012",
+      "id": "8537-1012-lv-ctrl-plc-cnc",
       "heading": "8537",
-      "text": "kiểm r-lv-ctrl-plc",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "controlBoard",
-        "controlBoardRole": "plcWithProcessor"
-      },
+      "text": "Bảng điều khiển số CNC có trang bị bộ xử lý lập trình điện áp 220VAC",
       "expectHs": "85371012"
     },
     {
-      "id": "8537-f-85371013",
+      "id": "8537-1012-lv-ctrl-489tbtchq",
       "heading": "8537",
-      "text": "kiểm r-lv-ctrl-appliance",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "controlBoard",
-        "controlBoardRole": "applianceHvacWhiteGoods"
-      },
+      "text": "Bảng điều khiển có 4 nút bấm gắn trên bản mạch điện tử có trang bị bộ xử lý lập trình dùng cho điện áp dưới 1.000V",
+      "expectHs": "85371012"
+    },
+    {
+      "id": "8537-1013-lv-ctrl-washing-machine",
+      "heading": "8537",
+      "text": "Bảng mạch điều khiển của máy giặt điện áp 220V",
       "expectHs": "85371013"
     },
     {
-      "id": "8537-f-85371019",
+      "id": "8537-1013-lv-ctrl-aircon",
       "heading": "8537",
-      "text": "kiểm r-lv-ctrl-other",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "controlBoard",
-        "controlBoardRole": "otherControl"
-      },
+      "text": "Bảng điều khiển cho máy điều hòa không khí điện áp 220VAC",
+      "expectHs": "85371013"
+    },
+    {
+      "id": "8537-1019-lv-switchboard",
+      "heading": "8537",
+      "text": "Bảng chuyển mạch hạ thế 380V",
       "expectHs": "85371019"
     },
     {
-      "id": "8537-f-85371091",
+      "id": "8537-1019-lv-ctrl-no-processor",
       "heading": "8537",
-      "text": "kiểm r-lv-other-radio",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "otherAssembly",
-        "otherAssemblyUse": "radioOrElectricFan"
-      },
+      "text": "Bảng điều khiển nút nhấn cơ điện không có bộ xử lý lập trình điện áp 220V",
+      "expectHs": "85371019"
+    },
+    {
+      "id": "8537-1019-lv-4978tbtchq-tv-pcba",
+      "heading": "8537",
+      "text": "Bản mạch điều khiển Control PCB Assembly dùng cho màn hình OLED tivi điện áp dưới 1000V",
+      "expectHs": "85371019"
+    },
+    {
+      "id": "8537-1020-lv-dist-adp-telecom",
+      "heading": "8537",
+      "text": "Bảng phân phối điện chỉ dùng cho máy xử lý dữ liệu tự động và thiết bị viễn thông 220V",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1020-lv-dist-primarily-adp",
+      "heading": "8537",
+      "text": "Bảng phân phối điện chủ yếu dùng cho máy xử lý dữ liệu tự động điện áp 220V",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1020-lv-panel-do-telecom",
+      "heading": "8537",
+      "text": "Panel đỡ phân phối điện cho thiết bị viễn thông điện áp 48VDC",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1020-lv-tam-do-phang-server",
+      "heading": "8537",
+      "text": "Tấm đỡ phẳng phân phối điện cho máy chủ điện áp 220VAC",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1020-lv-server-pdu",
+      "heading": "8537",
+      "text": "Thanh nguồn PDU tủ rack máy chủ điện áp 220VAC",
+      "expectHs": "85371020"
+    },
+    {
+      "id": "8537-1030-lv-plc-semiconductor-mold",
+      "heading": "8537",
+      "text": "Bộ điều khiển logic lập trình PLC cho máy tự động dịch chuyển, xử lý và kẹp giữ khuôn cho thiết bị bán dẫn điện áp 24VDC",
+      "expectHs": "85371030"
+    },
+    {
+      "id": "8537-1040-lv-motor-48vdc-400a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ điện áp đầu ra 48VDC cường độ dòng điện 400A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-24vdc-300a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ đầu ra 24VDC dòng 300A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-60vdc-300a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ 60VDC 300A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-96vdc-500a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ 96VDC 500A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1040-lv-motor-72vdc-500a",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ đầu ra 72VDC 500A",
+      "expectHs": "85371040"
+    },
+    {
+      "id": "8537-1091-lv-other-radio",
+      "heading": "8537",
+      "text": "Tủ điện lắp ráp sử dụng trong thiết bị sóng vô tuyến điện áp 220V",
       "expectHs": "85371091"
     },
     {
-      "id": "8537-f-85371092",
+      "id": "8537-1091-lv-other-electric-fan",
       "heading": "8537",
-      "text": "kiểm r-lv-other-dcs",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "otherAssembly",
-        "otherAssemblyUse": "dcsDistributed"
-      },
+      "text": "Hộp công tắc lắp ráp dùng trong quạt điện hạ thế 220V",
+      "expectHs": "85371091"
+    },
+    {
+      "id": "8537-1092-lv-other-dcs",
+      "heading": "8537",
+      "text": "Tủ lắp ráp phù hợp sử dụng cho hệ thống điều khiển phân tán điện áp 24VDC",
       "expectHs": "85371092"
     },
     {
-      "id": "8537-f-85371099",
+      "id": "8537-1099-lv-other-industrial-dist",
       "heading": "8537",
-      "text": "kiểm r-lv-other-nec",
-      "facts": {
-        "panelVoltage": "lte1000v",
-        "lvPanelClass": "otherAssembly",
-        "otherAssemblyUse": "otherNec"
-      },
+      "text": "Tủ phân phối điện công nghiệp hạ thế 380V",
       "expectHs": "85371099"
     },
     {
-      "id": "8537-f-85372011",
+      "id": "8537-1099-lv-other-plc-block-620tbtchq",
       "heading": "8537",
-      "text": "kiểm r-hv-ctrl-66kv",
-      "facts": {
-        "panelVoltage": "gt1000v",
-        "hvPanelFunction": "control",
-        "incorporates66kvSwitchgear": "yes"
-      },
+      "text": "Bộ điều khiển lập trình PLC dạng mô-đun rời công nghiệp điện áp 24VDC",
+      "expectHs": "85371099"
+    },
+    {
+      "id": "8537-1099-lv-motor-out-of-range",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ điện áp đầu ra 48VDC dòng 150A",
+      "expectHs": "85371099"
+    },
+    {
+      "id": "8537-2011-hv-switchboard-110kv-aux24vdc",
+      "heading": "8537",
+      "text": "Bảng chuyển mạch cao áp 110 kV gắn thiết bị ngắt nối bảo vệ mạch có nguồn phụ 24VDC",
       "expectHs": "85372011"
     },
     {
-      "id": "8537-f-85372019",
+      "id": "8537-2019-hv-switchboard-22kv-aux24vdc",
       "heading": "8537",
-      "text": "kiểm r-hv-ctrl-other",
-      "facts": {
-        "panelVoltage": "gt1000v",
-        "hvPanelFunction": "control",
-        "incorporates66kvSwitchgear": "no"
-      },
+      "text": "Bảng chuyển mạch trung thế 22 kV có mạch điều khiển 24VDC",
       "expectHs": "85372019"
     },
     {
-      "id": "8537-f-85372021",
+      "id": "8537-2021-hv-control-110kv-aux24vdc",
       "heading": "8537",
-      "text": "kiểm r-hv-dist-66kv",
-      "facts": {
-        "panelVoltage": "gt1000v",
-        "hvPanelFunction": "distribution",
-        "incorporates66kvSwitchgear": "yes"
-      },
+      "text": "Bảng điều khiển cao áp 110 kV gắn thiết bị bảo vệ mạch có nguồn phụ 24VDC",
       "expectHs": "85372021"
     },
     {
-      "id": "8537-f-85372029",
+      "id": "8537-2029-hv-control-35kv-aux24vdc",
       "heading": "8537",
-      "text": "kiểm r-hv-dist-other",
-      "facts": {
-        "panelVoltage": "gt1000v",
-        "hvPanelFunction": "distribution",
-        "incorporates66kvSwitchgear": "no"
-      },
+      "text": "Bảng điều khiển trung thế 35 kV cho trạm biến áp có cuộn cắt 24VDC",
       "expectHs": "85372029"
     },
     {
-      "id": "8537-f-85372090",
+      "id": "8537-2090-hv-dist-22kv-aux24vdc",
       "heading": "8537",
-      "text": "kiểm r-hv-other",
-      "facts": {
-        "panelVoltage": "gt1000v",
-        "hvPanelFunction": "otherHv"
-      },
+      "text": "Tủ phân phối điện trung thế 22kV có cuộn cắt / mạch điều khiển 24VDC",
       "expectHs": "85372090"
     },
     {
@@ -4755,11 +4772,68 @@
       ]
     },
     {
+      "id": "8537-ask-bare-servo-mrj4w3-444b",
+      "heading": "8537",
+      "text": "Servo amplifier MR-J4W3-444B",
+      "expectAsk": [
+        "panelVoltage",
+        "lvPanelClass"
+      ]
+    },
+    {
       "id": "8537-ask-bare-input-qx40s1",
       "heading": "8537",
       "text": "16-channel input module QX40-S1",
       "expectAsk": [
         "panelVoltage",
+        "lvPanelClass"
+      ]
+    },
+    {
+      "id": "8537-ask-voltage-1000v-bare",
+      "heading": "8537",
+      "text": "Tủ phân phối điện công nghiệp 1000V",
+      "expectAsk": [
+        "panelVoltage"
+      ]
+    },
+    {
+      "id": "8537-ask-hv-kind-22kv-bare",
+      "heading": "8537",
+      "text": "Tủ trung thế 22kV",
+      "expectAsk": [
+        "hvPanelFunction"
+      ]
+    },
+    {
+      "id": "8537-ask-motor-missing-current",
+      "heading": "8537",
+      "text": "Bộ điều khiển động cơ điện áp đầu ra 48VDC",
+      "expectAsk": [
+        "outputCurrentA"
+      ]
+    },
+    {
+      "id": "8537-ask-hv-ctrl-110kv-no-verb",
+      "heading": "8537",
+      "text": "Bảng điều khiển trạm biến áp 110 kV",
+      "expectAsk": [
+        "incorporates66kvSwitchgear"
+      ]
+    },
+    {
+      "id": "8537-ask-lv-ctrl-no-role",
+      "heading": "8537",
+      "text": "Bảng điều khiển 220V không dùng cho máy điều hòa không khí",
+      "expectAsk": [
+        "controlBoardRole"
+      ]
+    },
+    {
+      "id": "8537-ask-lv-plc-bare-24vdc",
+      "heading": "8537",
+      "text": "Bộ điều khiển lập trình PLC 24VDC",
+      "expectAsk": [
         "lvPanelClass"
       ]
     },
