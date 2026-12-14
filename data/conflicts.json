@@ -586,7 +586,8 @@
       "40169990",
       "84879000",
       "39209931",
-      "39169029"
+      "39169029",
+      "96162000"
     ],
     "reasonsVi": [
       "Mã 3924.90.90 áp dụng cho các vật phẩm bằng plastic dùng trong gia đình, vệ sinh hoặc nhà vệ sinh; 39269099 cho các vật phẩm plastic không thuộc nhóm này.",
@@ -595,7 +596,8 @@
       "Mã 4016.99.90 áp dụng cho các vật phẩm bằng cao su lưu hóa; 39269099 chỉ áp dụng cho vật phẩm bằng plastic.",
       "Mã 8487.90.00 áp dụng cho các bộ phận của máy móc không được chi tiết ở nơi khác; 39269099 áp dụng cho các vật phẩm plastic thành phẩm không phải là bộ phận máy móc cụ thể.",
       "Mã 39209931 áp dụng cho tấm, phiến hoặc khối chữ nhật cắt từ tấm nhựa trùng ngưng/tái sắp xếp (như POM) chưa gia công sâu; 39269099 chỉ áp dụng khi đã khoan, phay, mài/vát cạnh sâu hơn làm nhẵn gờ hoặc cắt hình khác chữ nhật.",
-      "Mã 39169029 áp dụng cho thanh, que nhựa trùng ngưng/tái sắp xếp ép đùn một công đoạn, cắt đoạn dài hơn kích thước mặt cắt ngang và chưa gia công sâu; khác với sản phẩm gia công hoàn thiện 39269099."
+      "Mã 39169029 áp dụng cho thanh, que nhựa trùng ngưng/tái sắp xếp ép đùn một công đoạn, cắt đoạn dài hơn kích thước mặt cắt ngang và chưa gia công sâu; khác với sản phẩm gia công hoàn thiện 39269099.",
+      "Mã 9616.20.00 áp dụng cho miếng và tấm để xoa, chấm mỹ phẩm hoặc sản phẩm trang điểm (kể cả bông mút trang điểm bằng mút PU hay plastic); theo Chú giải 2(z) Chương 39 và CGCT 96.16 mục (4), các mặt hàng thuộc Chương 96 bị loại trừ khỏi 3926.90.99."
     ],
     "precedents": [
       {
@@ -819,20 +821,74 @@
     "precedents": [],
     "sourceFile": "conflict_index.json"
   },
+  "84122100": {
+    "hsCode": "84122100",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "84123100",
+      "84122900",
+      "84129090",
+      "85011099",
+      "40169390"
+    ],
+    "reasonsVi": [
+      "Mã 8412.21.00 áp dụng cho động cơ hoặc xi lanh thủy lực chuyển động tịnh tiến hoạt động bằng dầu hoặc chất lỏng chịu áp lực theo CGCT 84.12 mục (B)(3); khác với xi lanh khí nén chuyển động tịnh tiến hoạt động bằng khí nén thuộc mã 8412.31.00.",
+      "Mã 8412.21.00 chỉ áp dụng cho xi lanh thủy lực chuyển động tịnh tiến (đẩy thẳng theo trục piston); động cơ hoặc mô tơ thủy lực chuyển động quay hay bộ chuyển động thủy lực quay thuộc phân nhóm loại khác 8412.29.00 theo CGCT 84.12 mục (B)(4) và Biểu thuế 2026.",
+      "Mã 8412.21.00 áp dụng cho xi lanh thủy lực hoàn chỉnh nguyên chiếc; các bộ phận chuyên dùng nhập rời như ống xi lanh, piston, cần piston, nắp đầu xi lanh được phân loại vào mã 8412.90.90 theo Chú giải 2(b) Phần XVI và CGCT 84.12 mục Bộ phận.",
+      "Mã 8412.21.00 chỉ bao gồm động cơ và xi lanh thủy lực không hoạt động bằng điện; các loại động cơ điện hoặc xi lanh truyền động bằng động cơ điện (electric cylinder, linear actuator điện) bị loại trừ khỏi nhóm 84.12 sang nhóm 85.01 (như 8501.10.99 tùy công suất và loại dòng điện) theo CGCT 84.12.",
+      "Mã 4016.93.90 áp dụng cho gioăng, phớt, vòng đệm làm kín bằng cao su lưu hóa (trừ cao su cứng) nhập rời dù dùng cho xi lanh thủy lực; Chú giải 1(a) Phần XVI loại trừ các sản phẩm kỹ thuật bằng cao su lưu hóa sang nhóm 40.16, không xếp vào 8412.21.00 hay 8412.90.90."
+    ],
+    "precedents": [
+      {
+        "tbTchqNumber": "869/TB-TCHQ",
+        "productName": "Hydraulic cylinder (Xy lanh thủy lực tác động kép)",
+        "determinedHsCode": "84122100",
+        "declaredHsCode": null,
+        "reasoning": null
+      }
+    ],
+    "sourceFile": "conflict_index.json"
+  },
+  "84122900": {
+    "hsCode": "84122900",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "84122100",
+      "84123900",
+      "84129090",
+      "84136090"
+    ],
+    "reasonsVi": [
+      "Mã 8412.29.00 áp dụng cho động cơ, mô tơ thủy lực loại khác (như mô tơ thủy lực chuyển động quay, bộ chuyển động thủy lực quay điều khiển van, hệ thống tổ hợp động lực thủy lực theo CGCT 84.12 mục (B)(4) và (B)(6)); nếu chuyển động tịnh tiến dạng xi lanh đẩy thẳng thì xếp mã 8412.21.00.",
+      "Mã 8412.29.00 sử dụng môi chất là dầu hoặc chất lỏng thủy lực chịu áp lực; động cơ, mô tơ dạng quay hoặc bộ truyền động quay chạy bằng khí nén được phân loại sang mã 8412.39.00 theo Biểu thuế 2026 và CGCT 84.12 mục (C).",
+      "Mã 8412.29.00 áp dụng cho động cơ hoặc mô tơ thủy lực hoàn chỉnh; các bộ phận chuyên dùng nhập rời của động cơ thủy lực (trừ trục truyền, trục khuỷu thuộc 84.83 và gioăng cao su thuộc 40.16) được xếp vào mã 8412.90.90 theo Chú giải 2(b) Phần XVI.",
+      "Mã 8413.60.90 áp dụng cho bơm thủy lực (bơm chất lỏng kiểu quay nhóm 84.13) có chức năng biến đổi cơ năng thành áp suất dòng chất lỏng; khác với mô tơ thủy lực 8412.29.00 nhận áp suất chất lỏng từ ngoài để tạo ra cơ năng chuyển động quay."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
   "84123100": {
     "hsCode": "84123100",
     "riskLevel": "ORANGE",
     "confusedWith": [
       "84122100",
       "84123900",
-      "84129000",
-      "84798999"
+      "84129090",
+      "84798970",
+      "84812090",
+      "84818099",
+      "85011099",
+      "40169390"
     ],
     "reasonsVi": [
-      "Mã 8412.31.00 là xi lanh dùng khí nén, trong khi 8412.21.00 là xi lanh dùng chất lỏng thủy lực.",
-      "Mã 8412.31.00 chỉ các loại động cơ khí nén có chuyển động tịnh tiến (xi lanh), còn 8412.39.00 là các loại động cơ khí nén khác (ví dụ: động cơ quay).",
-      "Mã 8412.31.00 áp dụng cho xi lanh hoàn chỉnh, trong khi 8412.90.00 là mã cho các bộ phận của động cơ hoặc mô tơ thuộc nhóm 8412.",
-      "Mã 8412.31.00 là xi lanh khí nén chuyên dụng, còn 8479.89.99 là mã chung cho các loại máy móc cơ khí có chức năng riêng biệt khác không phải xi lanh."
+      "Mã 8412.31.00 là xi lanh khí nén chuyển động tịnh tiến (hoạt động bằng khí nén theo CGCT 84.12 mục (C)(2)), trong khi 8412.21.00 là xi lanh thủy lực hoạt động bằng dầu hoặc chất lỏng chịu áp lực.",
+      "Mã 8412.31.00 chỉ áp dụng cho động cơ khí nén chuyển động tịnh tiến (xi lanh đẩy thẳng); các loại động cơ hoặc mô tơ khí nén chuyển động quay hay bộ điều khiển quay khí nén thuộc mã 8412.39.00 theo CGCT 84.12 mục (C)(1) và (C)(3).",
+      "Mã 8412.31.00 áp dụng cho xi lanh khí nén hoàn chỉnh nguyên chiếc (như ca RMT20-300SA-AV); chỉ xếp vào mã 8412.90.90 khi hàng là bộ phận chuyên dùng nhập rời như ống xi lanh, piston, cần piston, nắp đầu xi lanh theo Chú giải 2(b) Phần XVI và CGCT 84.12 mục Bộ phận.",
+      "Mã 8412.31.00 là động cơ hoặc xi lanh khí nén đã được định danh tại nhóm 84.12; mã 8479.89.70 chỉ áp dụng cho máy và thiết bị cơ khí không hoạt động bằng điện có chức năng riêng biệt chưa được chi tiết ở nơi khác thuộc Chương 84 (theo Chú giải 2 Chương 84, nhóm 84.12 ưu tiên trước nhóm 84.79).",
+      "Mã 8481.20.90 áp dụng cho van dùng trong truyền động dầu thủy lực hoặc khí nén để đóng mở, điều chỉnh lưu lượng hoặc hướng dòng khí; khác với xi lanh khí nén 8412.31.00 có chức năng chuyển hóa năng lượng khí nén thành chuyển động cơ học tịnh tiến.",
+      "Mã 8481.80.99 áp dụng cho vòi, van và thiết bị điều chỉnh dòng chảy khác thuộc nhóm 84.81; không khai nhầm xi lanh khí nén thuần tạo chuyển động tịnh tiến sang van điều khiển nhóm 84.81 dù xi lanh dùng để dẫn động van.",
+      "Mã 8501.10.99 áp dụng cho động cơ điện (và xi lanh truyền động bằng động cơ điện có tính chất động cơ điện thuộc nhóm 85.01 tùy công suất); CGCT 84.12 loại trừ các loại động cơ hoạt động bằng điện khỏi nhóm 84.12.",
+      "Mã 4016.93.90 áp dụng cho gioăng, phớt, vòng đệm làm kín bằng cao su lưu hóa (trừ cao su cứng) nhập rời; Chú giải 1(a) Phần XVI loại trừ các sản phẩm kỹ thuật bằng cao su lưu hóa sang nhóm 40.16, không xếp vào 8412.31.00 hay 8412.90.90."
     ],
     "precedents": [
       {
@@ -841,8 +897,55 @@
         "determinedHsCode": "84123100",
         "declaredHsCode": null,
         "reasoning": null
+      },
+      {
+        "tbTchqNumber": "757/TB-TCHQ",
+        "productName": "Bộ điều chỉnh tiết lưu khí nén (Pneumatic Throttle Control, model TCMA-6448)",
+        "determinedHsCode": "84123100",
+        "declaredHsCode": null,
+        "reasoning": null
       }
     ],
+    "sourceFile": "conflict_index.json"
+  },
+  "84123900": {
+    "hsCode": "84123900",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "84123100",
+      "84122900",
+      "84129090",
+      "84812090",
+      "84818099"
+    ],
+    "reasonsVi": [
+      "Mã 8412.39.00 áp dụng cho động cơ, mô tơ khí nén dạng quay (động cơ cánh quạt, bánh răng, piston xuyên tâm hoặc bộ truyền động quay khí nén điều khiển van theo CGCT 84.12 mục (C)(1) và (C)(3)); nếu chuyển động tịnh tiến dạng xi lanh thì xếp 8412.31.00.",
+      "Mã 8412.39.00 chạy bằng nguồn khí nén chịu áp lực; các loại động cơ hoặc mô tơ chuyển động quay chạy bằng dầu hoặc chất lỏng thủy lực thuộc mã 8412.29.00 theo Biểu thuế 2026 và CGCT 84.12 mục (B).",
+      "Mã 8412.39.00 áp dụng cho động cơ hoặc bộ truyền động quay khí nén hoàn chỉnh; các bộ phận chuyên dùng nhập rời (trừ trục truyền thuộc 84.83 và gioăng cao su thuộc 40.16) thuộc mã 8412.90.90 theo Chú giải 2(b) Phần XVI.",
+      "Mã 8481.20.90 áp dụng cho van dùng trong hệ thống truyền động khí nén hoặc thủy lực để đóng mở, điều tiết dòng khí; khác với bộ truyền động quay khí nén nhập rời (pneumatic rotary actuator) chuyển áp lực khí thành chuyển động quay thuộc 8412.39.00 theo CGCT 84.12 mục (C)(3).",
+      "Mã 8481.80.99 áp dụng cho các loại van, vòi điều chỉnh dòng chảy khác (hoặc van hoàn chỉnh đã lắp liền cơ cấu truyền động); bộ truyền động khí nén dạng quay xuất nhập khẩu riêng rẽ dùng để điều khiển van nắp quay xếp 8412.39.00."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "84129090": {
+    "hsCode": "84129090",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "84123100",
+      "84122100",
+      "40169390",
+      "84842000",
+      "84099977"
+    ],
+    "reasonsVi": [
+      "Mã 8412.90.90 chỉ áp dụng cho bộ phận chuyên dùng nhập rời (ống xi lanh, piston, cần piston, nắp đầu xi lanh, thanh truyền) của động cơ, xi lanh thủy lực hoặc khí nén theo CGCT 84.12 mục Bộ phận; xi lanh khí nén nguyên chiếc hoàn chỉnh (như ca RMT20-300SA-AV dù tên thương mại có chữ linh kiện) phải xếp 8412.31.00.",
+      "Mã 8412.90.90 là bộ phận nhập rời; xi lanh thủy lực chuyển động tịnh tiến nguyên chiếc (đủ thân, piston, trục piston, gioăng làm kín lắp hoàn chỉnh) được phân loại vào mã 8412.21.00 theo CGCT 84.12 mục (B)(3).",
+      "Mã 4016.93.90 áp dụng cho gioăng, phớt, vòng đệm làm kín bằng cao su lưu hóa (trừ cao su cứng) nhập rời; Chú giải 1(a) Phần XVI loại trừ các sản phẩm kỹ thuật bằng cao su lưu hóa sang nhóm 40.16, không xếp vào bộ phận xi lanh 8412.90.90.",
+      "Mã 8484.20.00 áp dụng cho bộ làm kín kiểu cơ khí (phớt cơ khí chống rò rỉ gồm vòng trượt, lò xo) đã được định danh tại nhóm 84.84; theo Chú giải 2(a) Phần XVI, bộ phận đã định danh riêng ở nhóm 84.84 phải xếp vào 8484.20.00 trong mọi trường hợp.",
+      "Mã 8409.99.77 áp dụng cho piston chuyên dùng của động cơ đốt trong kiểu piston thuộc nhóm 84.07 hoặc 84.08 theo Chú giải 2(b) Phần XVI và CGCT 84.09; không nhầm với piston của xi lanh thủy lực hoặc khí nén thuộc nhóm 84.12 xếp vào 8412.90.90."
+    ],
+    "precedents": [],
     "sourceFile": "conflict_index.json"
   },
   "84713090": {
@@ -1916,6 +2019,26 @@
       "Mã 8513.10.30 tách riêng cho đèn gắn trên mũ thợ mỏ và đèn thợ khai thác đá; các đèn điện xách tay thông dụng khác thuộc 8513.10.90.",
       "Mã 8539.52.90 là bóng đèn LED rời (nguồn sáng), không có vỏ đèn, công tắc và nguồn năng lượng riêng cấu thành đèn xách tay 85.13.",
       "Mã 8513.90.90 chỉ là bộ phận của đèn xách tay thuộc nhóm 85.13 (khác chi tiết phản quang/công tắc 8513.90.30), không áp dụng cho đèn nguyên chiếc."
+    ],
+    "precedents": [],
+    "sourceFile": "conflict_index.json"
+  },
+  "96162000": {
+    "hsCode": "96162000",
+    "riskLevel": "ORANGE",
+    "confusedWith": [
+      "39249090",
+      "39269099",
+      "40161090",
+      "40169999",
+      "96033000"
+    ],
+    "reasonsVi": [
+      "Mã 9616.20.00 áp dụng cho miếng và tấm để xoa, chấm mỹ phẩm hoặc sản phẩm trang điểm (như bông mút trang điểm PU ưa nước, bông phấn) làm bằng mọi chất liệu theo CGCT 96.16 mục (4); mã 3924.90.90 chỉ áp dụng cho vật phẩm gia dụng hoặc phục vụ vệ sinh khác bằng plastic không dùng để xoa, chấm mỹ phẩm.",
+      "Mã 3926.90.99 là nhóm vét cuối Chương 39 cho sản phẩm khác bằng plastic chưa được chi tiết ở nơi khác; theo Chú giải 2(z) Chương 39, các mặt hàng thuộc Chương 96 bị loại trừ khỏi Chương 39 nên bông mút trang điểm bằng mút PU phải xếp vào 9616.20.00 (thuế MFN 25 phần trăm thay vì 12 phần trăm của 3926.90.99).",
+      "Mã 4016.10.90 áp dụng cho sản phẩm khác từ cao su xốp lưu hóa (trừ cao su cứng); theo Chú giải 2(e) Chương 40 loại trừ sản phẩm thuộc Chương 96 và CGCT 96.16 mục (4) nêu rõ miếng, tấm xoa mỹ phẩm bằng mọi chất liệu kể cả mút cao su đều xếp vào 9616.20.00.",
+      "Mã 4016.99.99 áp dụng cho các sản phẩm khác bằng cao su lưu hóa (trừ cao su cứng) không thuộc nhóm chi tiết hơn; miếng và tấm xoa mỹ phẩm làm bằng cao su hoặc mút cao su bị loại trừ khỏi Chương 40 theo Chú giải 2(e) Chương 40 để xếp vào 9616.20.00.",
+      "Mã 9603.30.00 chỉ áp dụng cho bút lông vẽ, cọ và chổi trang điểm có đầu lông chải; khác với miếng, bông mút hoặc tấm xoa mỹ phẩm không có đầu lông chải thuộc 9616.20.00 (CGCT 96.03 mục loại trừ (g) loại trừ nùi bông thoa phấn trang điểm sang nhóm 96.16)."
     ],
     "precedents": [],
     "sourceFile": "conflict_index.json"
