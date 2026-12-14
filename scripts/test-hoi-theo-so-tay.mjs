@@ -1876,5 +1876,144 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('OZV-2389 (ngược): tấm tản nhiệt MBA vẫn hỏi PHAN_BIET_NHOM 8414↔8504 (loaiTru)', pbTam.length >= 1 && pbTam[0].loai === 'PHAN_BIET_NHOM', pbTam);
 }
 
+// ───────── #3067 (mục 1): phân biệt đặc tính cơ bản 84.74 ↔ 87.16 (tránh hỏi lạc đề "Rơ moóc trộn bê tông") ─────────
+{
+  const S = require('../lib/so-tay.js');
+  const HD = require('../lib/hop-dong-cau-hoi.js');
+  const C = require('../lib/tri-thuc/cua-cau-hoi.js');
+  const cg = JSON.parse(fs.readFileSync('data/chu-giai-heading.json', 'utf8'));
+  const st8716 = JSON.parse(fs.readFileSync('data/so-tay/8716.json', 'utf8'));
+  const pb8716 = (st8716.phanBiet || []).find((x) => x.neuCo === '8474' && x.neuKhong === '8716');
+  const lt8716 = (st8716.loaiTru || []).find((x) => x.sangNhom === '8474');
+  const v8716 = S.verifySoTay(st8716, '8716');
+
+  const tachTrich = (t) => String(t || '').split('…').map((s) => s.trim()).filter(Boolean);
+  check(
+    '#3067 (căn cứ 8716): phanBiet 8474/8716 và loaiTru 8474 dùng cùng nguồn nhom8716.nhom + trích nguyên văn trong chu-giai-heading.json, đạt verifySoTay',
+    Boolean(pb8716 && lt8716)
+      && pb8716.nguon === 'nhom8716.nhom'
+      && lt8716.nguon === 'nhom8716.nhom'
+      && pb8716.trich === lt8716.trich
+      && pb8716.nguonLoai === 'AI_DA_KIEM'
+      && tachTrich(pb8716.trich).length >= 2
+      && tachTrich(pb8716.trich).every((f) => cg['8716'].nhom.includes(f))
+      && S.checkItem('phanBiet', pb8716, S.sourcesFor('8716'), '8716') === null
+      && S.checkItem('loaiTru', lt8716, S.sourcesFor('8716'), '8716') === null
+      && v8716.loai.length === 0
+      && v8716.dat === v8716.tong
+      && st8716.kiemTra?.tong === v8716.tong
+      && st8716.kiemTra?.dat === v8716.dat,
+    { pb8716, lt8716, loai: v8716.loai, dat: v8716.dat, tong: v8716.tong },
+  );
+
+  check(
+    '#3067 (câu sạch): phanLoaiCau === DU_KIEN và laCauHaiVe === false',
+    C.phanLoaiCau(pb8716.hoi) === 'DU_KIEN'
+      && C.laCauHaiVe({ noiDung: pb8716.hoi, luaChon: [{ value: 'CO' }, { value: 'KHONG' }] }) === false,
+    pb8716.hoi,
+  );
+
+  const q3067 = 'trạm nghiền đá di động lắp trên rơ moóc bánh lốp (phễu cấp liệu rung, máy nghiền búa/phản kích dẫn động puli, băng tải ra liệu), không tự hành';
+  const qSang = 'trạm sàng di động lắp trên rơ moóc bánh lốp';
+  const qBeTong = 'rơ moóc trộn bê tông kéo sau xe tải';
+  const qContainer = 'sơ mi rơ moóc sàn phẳng chở container 40 feet';
+  const qCoDinh = 'máy nghiền hàm đá công nghiệp lắp cố định trong mỏ đá';
+
+  check(
+    '#3067 (khopPhanBiet 2 chiều): khớp trạm nghiền đá di động, trạm sàng di động, rơ moóc trộn bê tông; KHÔNG khớp rơ moóc container thuần hay máy cố định',
+    Boolean(H.khopPhanBiet(pb8716.hoi, q3067, '8474', '8716'))
+      && Boolean(H.khopPhanBiet(pb8716.hoi, q3067, '8716', '8474'))
+      && Boolean(H.khopPhanBiet(pb8716.hoi, qSang, '8474', '8716'))
+      && Boolean(H.khopPhanBiet(pb8716.hoi, qSang, '8716', '8474'))
+      && Boolean(H.khopPhanBiet(pb8716.hoi, qBeTong, '8474', '8716'))
+      && Boolean(H.khopPhanBiet(pb8716.hoi, qBeTong, '8716', '8474'))
+      && H.khopPhanBiet(pb8716.hoi, qContainer, '8474', '8716') === null
+      && H.khopPhanBiet(pb8716.hoi, qContainer, '8716', '8474') === null
+      && H.khopPhanBiet(pb8716.hoi, qCoDinh, '8474', '8716') === null,
+    {
+      k3067: H.khopPhanBiet(pb8716.hoi, q3067, '8474', '8716'),
+      kSang: H.khopPhanBiet(pb8716.hoi, qSang, '8474', '8716'),
+      kBeTong: H.khopPhanBiet(pb8716.hoi, qBeTong, '8474', '8716'),
+      kContainer: H.khopPhanBiet(pb8716.hoi, qContainer, '8474', '8716'),
+    },
+  );
+
+  // Đường 1: lib/hoi-theo-so-tay.js (HS_HOI_THEO_SO_TAY=on)
+  const laCauBayBeTong = (s) => /Hàng có phải là "Rơ moóc trộn bê tông" không\?/i.test(String(s || ''));
+  const taoOut3067 = (top, alt, moTa) => ({
+    status: 'NEED_FACTS',
+    results: [{ hs: top, hsLevel: top.length, confidence: 60, reason: 'thiếu dữ kiện', duKien: true }],
+    missing: ['Thông số?'],
+    missingStructured: [],
+    dossier: {
+      product: { nameVi: moTa },
+      hypotheses: [
+        { heading4: top.slice(0, 4), ...(top.length >= 6 ? { subheading6: top } : {}), confidence: 60 },
+        { heading4: alt.slice(0, 4), ...(alt.length >= 6 ? { subheading6: alt } : {}), confidence: 40 },
+      ],
+      alternatives: [{ hs: alt }],
+    },
+    nextAction: { type: 'ASK_USER', questions: [{ attribute: null, questionVi: 'Thông số?', whereToFind: 'catalogue' }] },
+  });
+  const kq1 = await voi('on', () => H.apDung(taoOut3067('847420', '8716', q3067), { rawAttrs: { tenHang: q3067 } }));
+  const kq1Dao = await voi('on', () => H.apDung(taoOut3067('8716', '847420', q3067), { rawAttrs: { tenHang: q3067 } }));
+  const kq1BeTong = await voi('on', () => H.apDung(taoOut3067('847431', '8716', qBeTong), { rawAttrs: { tenHang: qBeTong } }));
+  const pb1Cont = H.cauPhanBietNhom('8716', ['8716', '8474'], qContainer);
+  check(
+    '#3067 (Đường 1 hoi-theo-so-tay): ca trạm nghiền đá [847420, 8716] cả 2 chiều và ca rơ moóc trộn bê tông hỏi câu đặc tính cơ bản (nhom8716.nhom), không hỏi bẫy trộn bê tông; container thuần không bị hỏi oan',
+    kq1.nextAction.questions[0]?.loai === 'PHAN_BIET_NHOM'
+      && kq1.nextAction.questions[0]?.nguon === 'nhom8716.nhom'
+      && /đặc tính cơ bản của máy/.test(kq1.nextAction.questions[0]?.questionVi || '')
+      && /84\.74/.test(kq1.nextAction.questions[0]?.questionVi || '')
+      && /87\.16/.test(kq1.nextAction.questions[0]?.questionVi || '')
+      && !kq1.nextAction.questions.some((q) => laCauBayBeTong(q.questionVi))
+      && kq1Dao.nextAction.questions[0]?.loai === 'PHAN_BIET_NHOM'
+      && /đặc tính cơ bản của máy/.test(kq1Dao.nextAction.questions[0]?.questionVi || '')
+      && kq1BeTong.nextAction.questions[0]?.loai === 'PHAN_BIET_NHOM'
+      && /đặc tính cơ bản của máy/.test(kq1BeTong.nextAction.questions[0]?.questionVi || '')
+      && !kq1BeTong.nextAction.questions.some((q) => laCauBayBeTong(q.questionVi))
+      && pb1Cont.length === 0,
+    { q1: kq1.nextAction.questions, q1Dao: kq1Dao.nextAction.questions, q1BeTong: kq1BeTong.nextAction.questions, pb1Cont },
+  );
+
+  // Đường 2: lib/hop-dong-cau-hoi.js (cauPhanBietUngVien)
+  const hdThuan = HD.cauPhanBietUngVien({ ungVien: ['847420', '871640'], productText: q3067 });
+  const hdNguoc = HD.cauPhanBietUngVien({ ungVien: ['871640', '847420'], productText: q3067 });
+  check(
+    '#3067 (Đường 2 hop-dong-cau-hoi): [847420, 871640] cả 2 chiều chỉ sinh đúng 1 câu phân biệt đặc tính cơ bản (khử trùng loaiTru), không sinh câu bẫy Rơ moóc trộn bê tông',
+    hdThuan.questions.length === 1
+      && hdNguoc.questions.length === 1
+      && hdThuan.questions[0].nguon === 'nhom8716.nhom'
+      && hdThuan.questions[0].khopMoTa === true
+      && /đặc tính cơ bản của máy/.test(hdThuan.questions[0].questionVi)
+      && !laCauBayBeTong(hdThuan.questions[0].questionVi)
+      && hdThuan.questions[0].factKey === hdNguoc.questions[0].factKey,
+    { hdThuan: hdThuan.questions, hdNguoc: hdNguoc.questions },
+  );
+
+  // Đường 3: lib/tri-thuc/cua-cau-hoi.js (hopNhatCauHoi + apDungTraLoi)
+  const c3067 = C.hopNhatCauHoi({ ungVien: ['8474', '8716'], moTa: q3067 });
+  const cCont = C.hopNhatCauHoi({ ungVien: ['8716', '8474'], moTa: qContainer });
+  const cau3 = c3067.cauCoTheHoi[0];
+  const tlCo = C.apDungTraLoi(['8474', '8716'], cau3, 'CO');
+  const tlKhong = C.apDungTraLoi(['8474', '8716'], cau3, 'KHONG');
+  const tlKhongRo = C.apDungTraLoi(['8474', '8716'], cau3, 'KHONG_RO');
+  check(
+    '#3067 (Đường 3 cua-cau-hoi): [8474, 8716] chỉ ra đúng 1 câu DU_KIEN sạch (không còn bẫy Rơ moóc trộn bê tông), apDungTraLoi CO → 8474, KHONG → 8716, KHONG_RO → giữ cả hai',
+    c3067.cauCoTheHoi.length === 1
+      && cCont.cauCoTheHoi.length === 1
+      && cau3.nguon === 'SO_TAY'
+      && cau3.loaiCau === 'DU_KIEN'
+      && /đặc tính cơ bản của máy/.test(cau3.noiDung)
+      && !c3067.cauCoTheHoi.some((q) => laCauBayBeTong(q.noiDung))
+      && JSON.stringify(tlCo.conSong) === JSON.stringify(['8474'])
+      && JSON.stringify(tlCo.biLoai.map((x) => x.ma)) === JSON.stringify(['8716'])
+      && JSON.stringify(tlKhong.conSong) === JSON.stringify(['8716'])
+      && JSON.stringify(tlKhong.biLoai.map((x) => x.ma)) === JSON.stringify(['8474'])
+      && JSON.stringify(tlKhongRo.conSong) === JSON.stringify(['8474', '8716']),
+    { cauCoTheHoi: c3067.cauCoTheHoi, tlCo, tlKhong, tlKhongRo },
+  );
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
