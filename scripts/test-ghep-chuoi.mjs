@@ -185,4 +185,96 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   kiem('hai nhóm không có câu phân biệt: trả lời có điều kiện, bảng có đủ cả hai nhóm, không treo', r.loiRa.loai === 'CO_DIEU_KIEN' && ['8501', '4901'].every((m) => r.loiRa.dapAnDieuKien.some((n) => String(n.ma) === m)));
 }
 
+// ── G10, G11: câu nhận dạng nhóm và luật không chốt khi nhóm do khách nhận dạng (opts.nhanDangNhom, mặc định tắt) ──
+{
+  const ND = require('../lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js');
+  const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi.js');
+  const PHOT = ['8484', '4016', '8487', '8482', '8422', '8479', '8451'];
+  const K1 = ND.khoaNhanDang(PHOT.slice(0, 5));
+  const K2 = ND.khoaNhanDang(PHOT.slice(5));
+  const bat = (soCa, thuTu = PHOT) => luot(soCa, thuTu, { nhanDangNhom: true });
+  const p0 = mo('Phốt làm kín dầu NOK');
+
+  // Mặc định tắt: không có gì đổi.
+  const tat = await luot(p0, PHOT);
+  kiem('tắt (mặc định): không hỏi câu nhận dạng, sổ ca không ghi nhóm chờ xét', !tat.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON) && !('choXet' in tat.soCa.ghepChuoi) && !('hoiNhanDang' in tat.soCa.ghepChuoi));
+
+  // Đầu đọc.
+  const q = ND.dauDocNhanDangNhom({ cuaSo: PHOT.slice(0, 5), conLai: PHOT.slice(5) }).cau[0];
+  kiem('đầu đọc: một lựa chọn cho mỗi nhóm của cửa sổ, nhãn là chữ nhóm trong biểu thuế, lựa chọn cuối giữ đúng nhóm chờ xét', q.luaChon.length === 6 && PHOT.slice(0, 5).every((m, i) => q.luaChon[i].value === `NHOM_${m}` && q.luaChon[i].giu.join() === m && q.luaChon[i].labelVi === ND.chuNhom(m) && q.luaChon[i].labelVi.length > 10) && q.luaChon[5].value === ND.KHONG_MO_TA_NAO && q.luaChon[5].giu.join() === '8479,8451');
+  kiem('đầu đọc: chữ câu là câu dữ kiện theo cửa S8 và không nhắc số nhóm; căn cứ là dòng biểu thuế của từng nhóm', phanLoaiCau(q.noiDung) === 'DU_KIEN' && ![...q.noiDung].some((ch) => ch >= '0' && ch <= '9') && q.canCuCau.length === 5 && q.canCuCau.every((x, i) => x.idCau === `bieu:${PHOT[i]}` && x.trich === ND.chuNhom(PHOT[i])));
+  kiem('đầu đọc: hết nhóm chờ xét thì lựa chọn không mô tả nào giữ rỗng', ND.dauDocNhanDangNhom({ cuaSo: ['8479', '8451'], conLai: [] }).cau[0].luaChon.at(-1).giu.length === 0);
+  kiem('đầu đọc: chỉ một nhóm và không có nhóm chờ xét thì không dựng câu; nhóm không có chữ trong biểu thuế thì không dựng câu', ND.dauDocNhanDangNhom({ cuaSo: ['8484'], conLai: [] }).cau.length === 0 && ND.dauDocNhanDangNhom({ cuaSo: ['8484', '0000'], conLai: [] }).biLoc[0].lyDo === 'KHONG_CO_CHU_NHOM');
+  kiem('khoá và giá trị: nhận đúng dạng, từ chối dạng lạ', ND.laKhoaNhanDang(K1) && !ND.laKhoaNhanDang('nhanDangNhom:84x4') && !ND.laKhoaNhanDang('truc:CHIEU_RONG') && !ND.laKhoaNhanDang(null) && ND.nhomCuaGiaTri('NHOM_8484') === '8484' && ND.nhomCuaGiaTri('KHONG_MO_TA_NAO') === null && ND.nhomCuaGiaTri('NHOM_84') === null);
+  {
+    const t0 = Date.now();
+    const dai = `nhanDangNhom:${'8484|'.repeat(40000)}`;
+    kiem('khoá 40.000 nhóm lặp: dưới 2 giây và bị từ chối vì quá dài', ND.laKhoaNhanDang(dai) === false && ND.nhomCuaGiaTri(`NHOM_${'1'.repeat(40000)}`) === null && Date.now() - t0 < 2000);
+  }
+
+  // Lượt đầu.
+  const truocP = JSON.stringify(p0);
+  const a1 = await bat(p0);
+  kiem('bật, lượt đầu: máy hỏi đúng một câu, là câu nhận dạng của cửa sổ', a1.loiRa.loai === 'DUNG_HOI' && a1.loiRa.cauHoi.length === 1 && a1.loiRa.cauHoi[0].khoa === K1 && a1.soCa.ghepChuoi.hoiNhanDang === K1 && a1.soCa.ghepChuoi.chang === 'BAC_4');
+  kiem('bật, lượt đầu: sổ ca ghi nhóm chờ xét; ứng viên còn sống vẫn là cửa sổ', a1.soCa.ghepChuoi.choXet.join() === '8479,8451' && a1.soCa.ungVien.conSong.join() === PHOT.slice(0, 5).join());
+  kiem('bật: không sửa sổ ca đầu vào, chạy lại cho cùng kết quả', JSON.stringify(p0) === truocP && JSON.stringify(await bat(p0)) === JSON.stringify(a1));
+  kiem('bật, thứ tự đọc chỉ có một nhóm: không có gì để chọn, không hỏi câu nhận dạng', !(await bat(p0, ['8484'])).loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON));
+
+  // Khách chọn một nhóm.
+  const b1 = await bat(traLoi(a1.soCa, K1, 'NHOM_8484', 'Mô tả thứ nhất'));
+  kiem('khách chọn một nhóm: sang chặng 6 và 8 số từ nhóm đó, ghi cô lập bằng khách nhận dạng', b1.soCa.ghepChuoi.chang === 'BAC_6_8' && b1.soCa.ghepChuoi.nhom4 === '8484' && b1.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG');
+  kiem('khách chọn một nhóm: bốn nhóm còn lại của cửa sổ bị loại, căn cứ là chữ của nhóm được chọn, dữ kiện là khoá của câu', ['4016', '8487', '8482', '8422'].every((m) => b1.soCa.ungVien.biLoai.some((x) => x.ma === m && x.bac === 4 && x.duKien.join() === K1 && x.canCuCau.length === 1 && x.canCuCau[0].idCau === 'bieu:8484')));
+  kiem('khách chọn một nhóm: nhóm chờ xét không bị ghi là đã loại', !b1.soCa.ungVien.biLoai.some((x) => ['8479', '8451'].includes(String(x.ma))));
+  kiem('khách chọn một nhóm: câu nhận dạng không được hỏi lại', !b1.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON));
+
+  // G11.
+  const b2 = await bat(traLoi(b1.soCa, 'chon_duoi_bieu_8484', 'bieu:848420', 'Dòng thứ hai'));
+  kiem('G11: vết tới bậc 8 sau khi khách chọn nhóm thì KHÔNG chốt, trả một mã kèm điều kiện', b2.loiRa.loai === 'CO_DIEU_KIEN' && b2.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' && b2.loiRa.dapAnDieuKien.length === 1 && b2.loiRa.dapAnDieuKien[0].ma === '84842000' && b2.soCa.ghepChuoi.haChot === 'NHOM_DO_KHACH_NHAN_DANG');
+  kiem('G11: điều kiện ghi khoá câu nhận dạng, lựa chọn của khách và chữ của nhóm; căn cứ là dòng biểu thuế của nhóm; có gợi ý hỏi chuyên gia', b2.loiRa.dapAnDieuKien[0].neu[0].khoa === K1 && b2.loiRa.dapAnDieuKien[0].neu[0].giaTri === 'NHOM_8484' && b2.loiRa.dapAnDieuKien[0].neu[0].dienGiai === ND.chuNhom('8484') && b2.loiRa.dapAnDieuKien[0].canCuCau[0].idCau === 'bieu:8484' && b2.loiRa.goiYTiepTheo.hanhDong === 'HOI_CHUYEN_GIA_OZ');
+  kiem('G11: ca đi qua bậc nhóm nên sổ ca vẫn ghi đủ cửa sổ và cách cô lập', b2.soCa.ghepChuoi.chang === 'BAC_6_8' && b2.soCa.ghepChuoi.docDau.join() === PHOT.slice(0, 5).join() && b2.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG');
+  {
+    // Cùng các câu trả lời nhưng tắt tuỳ chọn: dữ kiện nhận dạng không được áp, máy không chốt nhờ nó và không hạ lối ra.
+    const kTat = await luot(b2.soCa, PHOT);
+    kiem('tắt: dữ kiện nhận dạng trong sổ ca không được áp ở bậc nhóm', kTat.soCa.ghepChuoi.coLapBang !== 'KHACH_NHAN_DANG' && !('haChot' in kTat.soCa.ghepChuoi));
+  }
+  {
+    const chot = { soCa: b2.soCa, loiRa: { loai: 'CHOT', maChot: '84842000' }, ketQuaBoDiBac: null };
+    const truocChot = JSON.stringify(chot);
+    const ha = G.haChotKhiKhachNhanDang(chot);
+    kiem('haChotKhiKhachNhanDang: mã chốt thuộc nhóm khách đã chọn thì hạ thành có điều kiện; không sửa đầu vào', ha.loiRa.loai === 'CO_DIEU_KIEN' && ha.loiRa.dapAnDieuKien[0].ma === '84842000' && JSON.stringify(chot) === truocChot);
+    const lech = G.haChotKhiKhachNhanDang({ ...chot, loiRa: { loai: 'CHOT', maChot: '40169390' } });
+    kiem('haChotKhiKhachNhanDang: mã chốt nằm ngoài nhóm khách đã chọn là hai nguồn trái nhau, chuyển chuyên gia', lech.loiRa.loai === 'CHUYEN_GIA' && lech.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && lech.soCa.ghepChuoi.haChot === 'MAU_THUAN_NHAN_DANG_NHOM');
+    const khongND = { soCa: a1.soCa, loiRa: { loai: 'CHOT', maChot: '84842000' }, ketQuaBoDiBac: null };
+    kiem('haChotKhiKhachNhanDang: ca không có lựa chọn nhận dạng thì lối ra chốt giữ nguyên; lối ra khác chốt giữ nguyên', G.haChotKhiKhachNhanDang(khongND) === khongND && G.haChotKhiKhachNhanDang(b1) === b1);
+    const kr = traLoi(a1.soCa, K1, 'KHONG_RO', 'Không rõ');
+    kiem('haChotKhiKhachNhanDang: câu nhận dạng khách trả lời không rõ không tính là đã chọn nhóm', G.haChotKhiKhachNhanDang({ soCa: kr, loiRa: { loai: 'CHOT', maChot: '84842000' } }).loiRa.loai === 'CHOT');
+  }
+
+  // Khách nói không mô tả nào.
+  const c1 = await bat(traLoi(a1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
+  kiem('không mô tả nào: cả cửa sổ bị loại, mỗi nhóm bằng chính chữ của nó, và cửa sổ trượt một lần', c1.soCa.ghepChuoi.soLanTruot === 1 && c1.soCa.ungVien.conSong.join() === '8479,8451' && PHOT.slice(0, 5).every((m) => c1.soCa.ungVien.biLoai.some((x) => x.ma === m && x.duKien.join() === K1 && x.canCuCau[0].idCau === `bieu:${m}`)));
+  kiem('không mô tả nào: các nhóm đã vào cửa sổ giữ nguyên ở đầu, máy hỏi câu nhận dạng của cửa sổ mới', c1.soCa.ghepChuoi.docDau.join() === PHOT.join() && c1.loiRa.loai === 'DUNG_HOI' && c1.loiRa.cauHoi.length === 1 && c1.loiRa.cauHoi[0].khoa === K2 && c1.soCa.ghepChuoi.choXet.length === 0);
+  const c2 = await bat(traLoi(c1.soCa, K2, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
+  kiem('không mô tả nào tới hết thứ tự đọc: hết ứng viên, chuyển chuyên gia, không giả vờ còn nhóm', c2.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && c2.soCa.ungVien.conSong.length === 0 && c2.loiRa.loai === 'CHUYEN_GIA' && c2.soCa.ungVien.biLoai.length === PHOT.length);
+  const c3 = await bat(traLoi(c1.soCa, K2, 'NHOM_8451', 'Mô tả thứ hai'));
+  kiem('chọn nhóm ở cửa sổ thứ hai: nhóm đó được cô lập, cả cửa sổ đầu vẫn nằm trong phần bị loại', c3.soCa.ghepChuoi.nhom4 === '8451' && c3.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && [...PHOT.slice(0, 5), '8479'].every((m) => c3.soCa.ungVien.biLoai.some((x) => x.ma === m)));
+
+  // Khách không rõ.
+  const d1 = await bat(traLoi(a1.soCa, K1, 'KHONG_RO', 'Không rõ'));
+  kiem('không rõ: câu nhận dạng không được hỏi lại, cửa sổ đứng yên, máy quay về câu loại trừ hoặc trả lời có điều kiện', !d1.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON) && d1.soCa.ghepChuoi.soLanTruot === 0 && d1.soCa.ungVien.conSong.join() === PHOT.slice(0, 5).join() && ['DUNG_HOI', 'CO_DIEU_KIEN'].includes(d1.loiRa.loai));
+
+  // Trần lượt hỏi của S7 vẫn áp.
+  {
+    const het = JSON.parse(JSON.stringify(p0));
+    het.luotHoi.daHoi = het.luotHoi.tranLuot;
+    const r = await bat(het);
+    kiem('hết lượt hỏi: không hỏi câu nhận dạng', r.loiRa.loai !== 'DUNG_HOI');
+  }
+  // Giá trị lạ cho câu nhận dạng: không áp gì.
+  {
+    const la = await bat(traLoi(a1.soCa, K1, 'NHOM_9999', 'x'));
+    kiem('giá trị trả lời không thuộc các lựa chọn: không loại nhóm nào, không trượt', la.soCa.ungVien.biLoai.length === 0 && la.soCa.ghepChuoi.soLanTruot === 0);
+  }
+}
+
 xong();
