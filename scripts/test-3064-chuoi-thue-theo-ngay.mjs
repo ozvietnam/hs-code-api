@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
 /**
- * Kịch bản diễn tập và cổng kiểm định #3064 (PR A: chuỗi GTGT + căn cứ pháp lý theo ngày VN):
+ * Kịch bản diễn tập và cổng kiểm định #3064 (PR A + PR B: chuỗi GTGT, căn cứ pháp lý và MFN tạm thời theo ngày VN):
  *   1. Trước mốc 01/01/2027 (T_TRUOC = 23:59:59+07:00 31/12/2026):
- *      - Trùng từng byte với đầu ra gốc trên toàn bộ 11.871 dòng tax.json (cả taxVat, canCu.vat,
- *        mapSearchResult, tomTatThueDongCon, mappedHs, buildDeclarationOptions, daChotSomTrade).
- *      - Hình dạng khóa camelCase của mapTaxRecord và mapSearchResult không thay đổi (0 thêm/0 bớt).
+ *      - GTGT trùng từng byte với đầu ra gốc trên toàn bộ 11.871 dòng tax.json.
+ *      - 5 mã xăng dầu trong bộ 10 mã #3058 và 18 mã NQ 43/2026 phản ánh mfn="0" và mfnTemporary trên
+ *        declarationOptions[].thue (cả taxOf và nhánh chốt sớm daChotSomTrade).
+ *      - Hình dạng khóa camelCase của mapTaxRecord và mapSearchResult giữ nguyên; 5 mã không xăng dầu
+ *        giữ nguyên đúng 4 khóa thue trong declarationOptions[].thue.
  *   2. Sau mốc 01/01/2027 (T_SAU = 00:00:01+07:00 và T_SANG = 09:00:00+07:00 01/01/2027):
  *      - Quét toàn bộ 11.871 dòng: 0 dòng còn mức "8" trong taxVat hoặc canCuVat.muc;
  *        0 dòng còn trỏ "174/2025" trong canCuVat.vanBan; toàn bộ trả "Luật Thuế GTGT".
- *      - Trên bộ 10 mã đại diện #3058 + 3 mã biên ('star/5/8/10', 'star/8/10', Chương 98) +
- *        phân nhóm 6 số 940521 + nhánh chốt sớm daChotSomTrade:
- *        taxVat, canCu.vat, declarationOptions[].thue.vat cùng chuyển về mức thường và khớp 100 phần trăm giữa T_SAU và T_SANG.
+ *      - Toàn bộ 18 mã NQ 43/2026 (gồm 5 mã xăng dầu #3058) + nhánh daChotSomTrade quay về mfn nền,
+ *        mất mfnTemporary và mang mfnTemporaryNote.status="HET_HAN"; khớp 100 phần trăm giữa T_SAU và T_SANG.
  *   3. Trích dẫn văn bản đi qua lib/legal-basis.js (VAN_BAN_THUE_GTGT, trichDanCanCuVat).
  */
 import { createRequire } from 'node:module';
@@ -23,8 +24,30 @@ process.env.HS_CLASSIFY_CROSSCHECK = '0';
 process.env.HS_ACCESS_LOG = '0';
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
+import fs from 'node:fs';
+
+// Tiêm 1 mục tổng hợp thuần trong bộ nhớ Node (require cache, không ghi tệp trên đĩa)
+// để kiểm tra nhánh chốt sớm daChotSomTrade trên mã xăng dầu 27101221 mà không đụng tệp dữ liệu gốc.
+{
+  const tradeSynonymsData = require('../data/trade-synonyms.json');
+  const targetArr = Array.isArray(tradeSynonymsData) ? tradeSynonymsData : tradeSynonymsData.entries;
+  targetArr.push({
+    id: 'xang-dien-tap-3064',
+    titleVi: 'Xăng diễn tập 3064',
+    terms: ['xăng thử nghiệm diễn tập 3064'],
+    excludeIfAny: [],
+    candidates: [{ hs: '27101221', whenVi: 'Xăng RON 95 chưa pha chì diễn tập 3064', confidence: 'high' }],
+    avoid: [],
+    chotSom: true,
+    gir: 'GIR 1',
+    basis: 'RULE_TABLE',
+    sourceVi: 'Diễn tập #3064',
+  });
+}
+
 const { taxData } = require('../lib/data.js');
 const { quyetDinhVatHienThi, vatReductionOf } = require('../lib/vat-reduction.js');
+const { mfnChoPhuongAnKhai } = require('../lib/thue-tam-thoi.js');
 const { VAN_BAN_THUE_GTGT, trichDanCanCuVat } = require('../lib/legal-basis.js');
 const { mapTaxRecord, mapSearchResult } = require('../lib/tax-mapper.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
@@ -89,16 +112,16 @@ const T_SAU = '2026-12-31T17:00:01.000Z';   // 00:00:01+07:00 ngày 01/01/2027
 const T_SANG = '2027-01-01T02:00:00.000Z';  // 09:00:00+07:00 ngày 01/01/2027
 
 const BO_10_MA_3058 = [
-  { hs: '39269099', mfn: '12', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '85044090', mfn: '0', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '96162000', mfn: '25', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '94054290', mfn: '10', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '04041011', mfn: '0', vatTruoc: '5/8/10', vatSau: '5/10', coNd174Truoc: true },
-  { hs: '27101221', mfn: '10', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '27101971', mfn: '7', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '27090020', mfn: '3', vatTruoc: '10/8', vatSau: '10', coNd174Truoc: false },
-  { hs: '27101920', mfn: '5', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
-  { hs: '27111900', mfn: '5', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true },
+  { hs: '39269099', mfn: '12', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
+  { hs: '85044090', mfn: '0', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
+  { hs: '96162000', mfn: '25', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
+  { hs: '94054290', mfn: '10', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
+  { hs: '04041011', mfn: '0', vatTruoc: '5/8/10', vatSau: '5/10', coNd174Truoc: true, laXangDau: false },
+  { hs: '27101221', mfn: '10', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
+  { hs: '27101971', mfn: '7', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
+  { hs: '27090020', mfn: '3', vatTruoc: '10/8', vatSau: '10', coNd174Truoc: false, laXangDau: true },
+  { hs: '27101920', mfn: '5', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
+  { hs: '27111900', mfn: '5', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
 ];
 
 // ── 1. Kiểm tra trích dẫn qua lib/legal-basis.js ──────────────────────────────────────────────────
@@ -202,13 +225,24 @@ check(
       khoaKhongTamThoi(recTruoc) === khoaKhongTamThoi(recSau)
       && khoaKhongTamThoi(srTruoc) === khoaKhongTamThoi(srSau);
 
+    const optTruocThue = optTruoc[0]?.thue;
+    const optSauThue = optSau[0]?.thue;
+    const optSangThue = optSang[0]?.thue;
+
     const truocDat =
       recTruoc.taxVat === m.vatTruoc
       && srTruoc.taxVat === m.vatTruoc
       && lkTruoc.taxVat === m.vatTruoc
       && lkTruoc.canCu?.vat?.vanBan === expectedVanBanTruoc
       && lkTruoc.canCu?.vat?.muc === m.vatTruoc
-      && optTruoc[0]?.thue?.vat === m.vatTruoc;
+      && optTruocThue?.vat === m.vatTruoc
+      && (m.laXangDau
+        ? optTruocThue?.mfn === '0'
+          && optTruocThue?.mfnTemporary?.rate === '0'
+          && optTruocThue?.mfnTemporary?.baseRate === m.mfn
+          && !('mfnTemporaryNote' in optTruocThue)
+        : optTruocThue?.mfn === m.mfn
+          && Object.keys(optTruocThue || {}).join(',') === 'mfn,acftaCn,acftaNoteVi,vat');
 
     const sauDat =
       recSau.taxVat === m.vatSau
@@ -224,9 +258,16 @@ check(
       && lkSang.canCu?.vat?.vanBan === 'Luật Thuế GTGT'
       && lkSang.canCu?.vat?.muc === m.vatSau
       && lkSauExplicit.canCu?.vat?.vanBan === 'Luật Thuế GTGT'
-      && optSau[0]?.thue?.vat === m.vatSau
-      && optSang[0]?.thue?.vat === m.vatSau
-      && optSau[0]?.thue?.mfn === m.mfn; // PR A chưa đổi MFN xăng dầu
+      && optSauThue?.vat === m.vatSau
+      && optSangThue?.vat === m.vatSau
+      && optSauThue?.mfn === m.mfn
+      && optSangThue?.mfn === m.mfn
+      && (m.laXangDau
+        ? !('mfnTemporary' in (optSauThue || {}))
+          && !('mfnTemporary' in (optSangThue || {}))
+          && optSauThue?.mfnTemporaryNote?.status === 'HET_HAN'
+          && optSangThue?.mfnTemporaryNote?.status === 'HET_HAN'
+        : !('mfnTemporary' in (optSauThue || {})) && !('mfnTemporaryNote' in (optSauThue || {})));
 
     if (!khoaGiong || !truocDat || !sauDat) {
       loi10Ma.push({
@@ -309,6 +350,94 @@ check(
       sau: clSau?.dossier?.declarationOptions?.[0]?.thue,
       sang: clSang?.dossier?.declarationOptions?.[0]?.thue,
     },
+  );
+}
+
+// ── 6. PR B: quét đủ 18 mã NQ 43/2026 + đối chứng ngoài diện & nhánh chốt sớm xăng dầu ───────────
+{
+  const rawTamThoi = JSON.parse(fs.readFileSync('data/thue-tam-thoi.json', 'utf8'));
+  const ds18Ma = [];
+  const seen = new Set();
+  for (const nhom of Object.values(rawTamThoi.nhom || {})) {
+    for (const k of nhom.khoang || []) {
+      if (k.to !== '2026-12-31') continue;
+      for (const dhKey of k.dongHang || []) {
+        for (const ma of nhom.dongHang?.[dhKey]?.ma || []) {
+          if (!seen.has(ma)) {
+            seen.add(ma);
+            ds18Ma.push(ma);
+          }
+        }
+      }
+    }
+  }
+  const loi18Ma = [];
+  for (const ma of ds18Ma) {
+    const baseRate = taxData[ma]?.mfn || null;
+    const fTruoc = mfnChoPhuongAnKhai(ma, { baseRate, now: T_TRUOC });
+    const fSau = mfnChoPhuongAnKhai(ma, { baseRate, now: T_SAU });
+    const optTruoc = buildDeclarationOptions({ top: { hs: ma, confidence: 85, reason: 'quét 18 mã #3064' }, now: T_TRUOC });
+    const optSau = buildDeclarationOptions({ top: { hs: ma, confidence: 85, reason: 'quét 18 mã #3064' }, now: T_SAU });
+    const optSang = buildDeclarationOptions({ top: { hs: ma, confidence: 85, reason: 'quét 18 mã #3064' }, now: T_SANG });
+    if (
+      fTruoc.mfn !== '0'
+      || fTruoc.mfnTemporary?.rate !== '0'
+      || fSau.mfn !== baseRate
+      || fSau.mfnTemporary
+      || fSau.mfnTemporaryNote?.status !== 'HET_HAN'
+      || optTruoc[0]?.thue?.mfn !== '0'
+      || optTruoc[0]?.thue?.mfnTemporary?.baseRate !== baseRate
+      || optSau[0]?.thue?.mfn !== baseRate
+      || optSau[0]?.thue?.mfnTemporary
+      || optSau[0]?.thue?.mfnTemporaryNote?.status !== 'HET_HAN'
+      || optSang[0]?.thue?.mfn !== baseRate
+      || optSang[0]?.thue?.mfnTemporaryNote?.status !== 'HET_HAN'
+    ) {
+      loi18Ma.push({ ma, baseRate, fTruoc, fSau, optT: optTruoc[0]?.thue, optS: optSau[0]?.thue });
+    }
+  }
+  const ngoaiDien = mfnChoPhuongAnKhai('27101211', { baseRate: taxData['27101211']?.mfn, now: T_TRUOC });
+  check(
+    `Toàn bộ ${ds18Ma.length}/${ds18Ma.length} mã NQ 43/2026 phản ánh mfn="0" trước mốc và tự quay về MFN nền + HET_HAN sau mốc; ngoài diện 27101211 giữ nguyên`,
+    ds18Ma.length === 18
+      && loi18Ma.length === 0
+      && ngoaiDien.mfn === taxData['27101211']?.mfn
+      && !('mfnTemporary' in ngoaiDien)
+      && !('mfnTemporaryNote' in ngoaiDien),
+    loi18Ma.slice(0, 2),
+  );
+
+  const clXangTruoc = await withFakeNow(T_TRUOC, () =>
+    classify({ tenHang: 'xăng thử nghiệm diễn tập 3064' }, { engine: 'loop' }),
+  );
+  const clXangSau = await withFakeNow(T_SAU, () =>
+    classify({ tenHang: 'xăng thử nghiệm diễn tập 3064' }, { engine: 'loop' }),
+  );
+  const clXangSang = await withFakeNow(T_SANG, () =>
+    classify({ tenHang: 'xăng thử nghiệm diễn tập 3064' }, { engine: 'loop' }),
+  );
+  const thTruoc = clXangTruoc?.dossier?.declarationOptions?.[0]?.thue;
+  const thSau = clXangSau?.dossier?.declarationOptions?.[0]?.thue;
+  const thSang = clXangSang?.dossier?.declarationOptions?.[0]?.thue;
+  const xangChotSom = (clXangTruoc?.engine?.gates || []).some((g) => g.earlyExitTradeChotSom === true);
+  check(
+    'Nhánh daChotSomTrade trên mã xăng dầu 27101221: trước mốc mfn="0"/mfnTemporary/vat="8/10", T_SAU & T_SANG về mfn="10"/HET_HAN/vat="10"',
+    xangChotSom
+      && clXangTruoc?.results?.[0]?.hs === '27101221'
+      && thTruoc?.mfn === '0'
+      && thTruoc?.mfnTemporary?.rate === '0'
+      && thTruoc?.mfnTemporary?.baseRate === '10'
+      && !('mfnTemporaryNote' in (thTruoc || {}))
+      && thTruoc?.vat === '8/10'
+      && thSau?.mfn === '10'
+      && !('mfnTemporary' in (thSau || {}))
+      && thSau?.mfnTemporaryNote?.status === 'HET_HAN'
+      && thSau?.vat === '10'
+      && thSang?.mfn === '10'
+      && !('mfnTemporary' in (thSang || {}))
+      && thSang?.mfnTemporaryNote?.status === 'HET_HAN'
+      && thSang?.vat === '10',
+    { xangChotSom, thTruoc, thSau, thSang },
   );
 }
 
