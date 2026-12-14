@@ -168,6 +168,27 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
     kiem('SOI_TRUC S8 trên 7606/7607 (CHIEU_DAY): đạt kiemCauHoi 0 vi phạm và ghi rõ lý do lọc NGUONG_KHAC_QUY_UOC trong biLoc',
       vpDay.length === 0 && rDay.biLoc.some((b) => b.khoa === 'truc:CHIEU_DAY' && b.nguon === 'SOI_TRUC' && b.lyDo === 'NGUONG_KHAC_QUY_UOC'),
       `${vpDay.join(', ')} | ${JSON.stringify(rDay.biLoc)}`);
+    const rSua = C.hopNhatCauHoi({ ungVien: ['0401', '0402'], moTa: 'Sữa và kem', nguon: ['SOI_TRUC'] });
+    const qSua = rSua.cauCoTheHoi.find((c) => c.khoa === 'truc:CO_DAC_PHA_NGOT');
+    const optChuaSua = qSua && qSua.luaChon.find((o) => o.value === 'CHUA_CO_DAC_NGOT');
+    const optDaSua = qSua && qSua.luaChon.find((o) => o.value === 'DA_CO_DAC_NGOT');
+    const vpSua = kiemCauHoiS8(rSua, ['0401', '0402']);
+    kiem('truc:CO_DAC_PHA_NGOT trên 0401/0402: nhãn tiếng Việt chuẩn, tách đúng nhánh và đạt kiemCauHoi 0 vi phạm',
+      Boolean(qSua) && qSua.nguon === 'SOI_TRUC' && qSua.doTin === 'LUAT_SUY'
+      && optChuaSua && optChuaSua.labelVi === 'Chưa cô đặc và chưa pha thêm đường hoặc chất tạo ngọt khác' && optChuaSua.giu.join() === '0401'
+      && optDaSua && optDaSua.labelVi === 'Đã cô đặc hoặc đã pha thêm đường hoặc chất tạo ngọt khác' && optDaSua.giu.join() === '0402'
+      && vpSua.length === 0,
+      vpSua.join(', '));
+    const apChuaSua = C.apDungTraLoi(['0401', '0402'], qSua, 'CHUA_CO_DAC_NGOT');
+    const apDaSua = C.apDungTraLoi(['0401', '0402'], qSua, 'DA_CO_DAC_NGOT');
+    kiem('truc:CO_DAC_PHA_NGOT trên 0401/0402: áp câu trả lời giữ đúng nhóm',
+      apChuaSua.conSong.join() === '0401' && apChuaSua.biLoai.map((b) => b.ma).join() === '0402'
+      && apDaSua.conSong.join() === '0402' && apDaSua.biLoai.map((b) => b.ma).join() === '0401');
+    const rOng = C.hopNhatCauHoi({ ungVien: ['7305', '7306'], moTa: 'Ống thép hàn', nguon: ['SOI_TRUC'] });
+    const rDien = C.hopNhatCauHoi({ ungVien: ['8535', '8536'], moTa: 'Thiết bị đóng ngắt mạch', nguon: ['SOI_TRUC'] });
+    kiem('SOI_TRUC S8 trên 7305/7306 (DUONG_KINH_NGOAI) và 8535/8536 (DIEN_AP): 0 vi phạm và không sinh câu rác khi chỉ 1 nhóm ràng',
+      kiemCauHoiS8(rOng, ['7305', '7306']).length === 0 && rOng.cauCoTheHoi.length === 0
+      && kiemCauHoiS8(rDien, ['8535', '8536']).length === 0 && rDien.cauCoTheHoi.length === 0);
   }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
