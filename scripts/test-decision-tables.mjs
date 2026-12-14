@@ -2652,6 +2652,7 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
       && t8480.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.mouldScope === 'inScope')
       && t8480.inputs.every((i) => i.preferOnConflict == null)
       && t8480.inputs.find((i) => i.attribute === 'mouldScope')?.assumeIfUnknown === 'inScope'
+      && (t8480.inputs.find((i) => i.attribute === 'mouldScope')?.detect?.inScope || []).length === 0
       && t8480.inputs.find((i) => i.attribute === 'articleCategory')?.assumeIfUnknown === 'productionMould'
       && t8480.inputs.find((i) => i.attribute === 'patternMaterial')?.assumeIfUnknown == null
       && t8480.inputs.find((i) => i.attribute === 'mouldedMaterialType')?.assumeIfUnknown == null
@@ -2870,12 +2871,26 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
     ['Khuôn bằng nhôm đúc quay bồn nước nhựa PE', '84807990', 'vỏ nhôm đúc quay bồn nước nhựa'],
     ['PET bottle blow mould of steel', '84807990', 'EN PET bottle blow mould'],
     ['khuon thoi chai nhua pet bang thep', '84807990', 'không dấu khuôn thổi chai nhựa PET'],
-    // Hồi quy R2 B4 (khuôn hoàn chỉnh nêu kèm đế khuôn tiêu chuẩn không bị cướp sang 84802000; đế khuôn trần vẫn về 84802000)
-    ['Khuôn ép phun vỏ nhựa ABS có đế khuôn tiêu chuẩn LKM', '84807190', 'R2 B4 khuôn ép phun vỏ nhựa có đế khuôn tiêu chuẩn LKM'],
-    ['Khuôn ép phun nắp chai nhựa có đế khuôn bằng thép S50C', '84807190', 'R2 B4 khuôn ép phun nắp chai nhựa có đế khuôn bằng thép'],
-    ['Khuôn đúc áp lực hợp kim nhôm có tấm đế khuôn bằng thép', '84804100', 'R2 B4 khuôn đúc áp lực hợp kim nhôm có tấm đế khuôn'],
-    ['Khuôn thổi can nhựa bằng nhôm lắp trên đế khuôn thép', '84807990', 'R2 B4 khuôn thổi can nhựa lắp trên đế khuôn thép'],
+    // Hồi quy R3 R2-1 (7/7 "Đế khuôn <loại khuôn>" về đúng 84802000; khuôn hoàn chỉnh/có lòng khuôn kèm đế khuôn về đúng lá sản xuất)
+    ['Đế khuôn ép phun vỏ nhựa ABS bằng thép S50C', '84802000', 'R3 R2-1 đế khuôn ép phun vỏ nhựa'],
+    ['Đế khuôn ép phun nắp chai nhựa tiêu chuẩn LKM', '84802000', 'R3 R2-1 đế khuôn ép phun nắp chai nhựa'],
+    ['Đế khuôn đúc áp lực hợp kim nhôm bằng thép', '84802000', 'R3 R2-1 đế khuôn đúc áp lực hợp kim nhôm'],
+    ['Đế khuôn thổi chai nhựa PET tiêu chuẩn', '84802000', 'R3 R2-1 đế khuôn thổi chai nhựa PET'],
+    ['Đế khuôn đúc gạch bê tông bằng thép', '84802000', 'R3 R2-1 đế khuôn đúc gạch bê tông'],
+    ['Đế khuôn đúc chai thủy tinh bằng gang', '84802000', 'R3 R2-1 đế khuôn đúc chai thủy tinh'],
+    ['Đế khuôn ép nén gioăng cao su bằng thép', '84802000', 'R3 R2-1 đế khuôn ép nén gioăng cao su'],
+    ['Khuôn ép phun vỏ nhựa ABS có lòng khuôn tạo hình và đế khuôn tiêu chuẩn LKM', '84807190', 'R3 R2-1 khuôn ép phun vỏ nhựa có lòng khuôn và đế khuôn tiêu chuẩn LKM'],
+    ['Khuôn ép phun nắp chai nhựa đã gia công lòng khuôn có đế khuôn bằng thép S50C', '84807190', 'R3 R2-1 khuôn ép phun nắp chai đã gia công lòng khuôn có đế khuôn thép'],
+    ['Khuôn đúc áp lực hợp kim nhôm có lòng khuôn tạo hình và tấm đế khuôn bằng thép', '84804100', 'R3 R2-1 khuôn đúc áp lực có lòng khuôn và tấm đế khuôn thép'],
+    ['Khuôn thổi can nhựa bằng nhôm có lòng khuôn tạo hình lắp trên đế khuôn thép', '84807990', 'R3 R2-1 khuôn thổi can nhựa có lòng khuôn lắp trên đế khuôn thép'],
     ['Đế khuôn tiêu chuẩn LKM bằng thép S50C chưa gia công lòng khuôn', '84802000', 'R2 B4 đế khuôn tiêu chuẩn LKM chưa gia công lòng khuôn'],
+    // Hồi quy R3 R2-2 (6 ca khuôn hoàn chỉnh tích hợp cảm biến/xi lanh hoặc đúc vật phẩm bằng thủy tinh không bị over-block)
+    ['Khuôn ép phun vỏ nhựa ABS tích hợp cảm biến nhiệt độ PT100', '84807190', 'R3 R2-2 khuôn ép phun tích hợp cảm biến PT100 không over-block'],
+    ['Khuôn ép phun vỏ nhựa ABS có cảm biến nhiệt độ loại K tích hợp', '84807190', 'R3 R2-2 khuôn ép phun có cảm biến loại K tích hợp không over-block'],
+    ['Khuôn đúc áp lực hợp kim nhôm tích hợp xi lanh thủy lực 160 bar rút lõi', '84804100', 'R3 R2-2 khuôn đúc áp lực tích hợp xi lanh 160 bar không over-block'],
+    ['Khuôn đúc áp lực hợp kim nhôm có xi lanh thủy lực tác động kép tích hợp', '84804100', 'R3 R2-2 khuôn đúc áp lực có xi lanh tác động kép không over-block'],
+    ['Khuôn bằng thép đúc chai lọ bằng thủy tinh', '84805000', 'R3 R2-2 khuôn bằng thép đúc chai lọ bằng thủy tinh không over-block'],
+    ['Khuôn bằng gang đúc cốc bằng thủy tinh', '84805000', 'R3 R2-2 khuôn bằng gang đúc cốc bằng thủy tinh không over-block'],
     // Hồi quy R2 B5 (neo chủ ngữ patternMaterial: không bị đồng là vật liệu đúc hay chốt định vị cướp sang 84803010)
     ['Mẫu làm khuôn đúc cát bằng nhôm dùng để đúc chi tiết bằng hợp kim đồng', '84803090', 'R2 B5 mẫu bằng nhôm đúc chi tiết hợp kim đồng'],
     ['Mẫu làm khuôn đúc cát làm bằng gỗ có chốt định vị bằng đồng thau', '84803090', 'R2 B5 mẫu bằng gỗ có chốt định vị bằng đồng thau'],
@@ -3036,6 +3051,18 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
     ['Khuôn nhựa đúc sô cô la công nghiệp', 'R2 B6 84.38 khuôn nhựa đúc sô cô la'],
     ['Khuôn silicone nướng bánh hình hoa', 'R2 B6 84.38 khuôn silicone nướng bánh'],
     ['Khuôn đúc xà phòng thủ công', 'R2 B6 WCO (h) khuôn đúc xà phòng'],
+    // Hồi quy R3 R2-2 & R2-3 (cảm biến K/J đủ 3 giới từ, bạc tự bôi trơn 8483.30, bán dẫn vỏ thép 84.86, 3 cụm EN/VN tròn 130/130)
+    ['Cảm biến nhiệt độ loại K dùng cho khuôn ép phun nhựa', 'R3 R2-2 90.25 cảm biến loại K dùng cho khuôn'],
+    ['Cảm biến nhiệt độ loại J cho khuôn đúc áp lực', 'R3 R2-2 90.25 cảm biến loại J cho khuôn'],
+    ['Xi lanh thủy lực 200 bar của khuôn đúc áp lực', 'R3 R2-2 84.12 xi lanh 200 bar của khuôn'],
+    ['Bạc dẫn hướng tự bôi trơn dùng cho khuôn ép nhựa', 'R3 R2-3 8483.30 bạc dẫn hướng tự bôi trơn dùng cho khuôn'],
+    ['Bạc dẫn hướng tự bôi trơn bằng than chì dùng cho khuôn ép nhựa', 'R3 R2-3 8483.30 bạc dẫn hướng tự bôi trơn than chì dùng cho khuôn'],
+    ['Bạc tự bôi trơn bằng đồng than chì cho khuôn đúc áp lực', 'R3 R2-3 8483.30 bạc tự bôi trơn đồng than chì cho khuôn'],
+    ['Khuôn đúc bằng thép hợp kim dùng để đóng gói chip bán dẫn', 'R3 R2-3 84.86 bán dẫn vỏ thép không bị inScope đè'],
+    ['Khuôn ép phun bằng thép hợp kim đóng gói chip bán dẫn QFN', 'R3 R2-3 84.86 ép phun bán dẫn vỏ thép không bị inScope đè'],
+    ['Graphite sintering mould for diamond tools', 'R3 EN 68.15 graphite sintering mould'],
+    ['Ceramic mould for casting metal parts', 'R3 EN 69.03 ceramic mould for casting'],
+    ['Khuôn đúc hình trụ bằng sáp làm nến', 'R3 VN WCO (h) bằng sáp làm nến'],
   ];
   for (const [q, tag] of outScopeCases8480) {
     const r = dt.resolveHeading('8480', { text: q, parsed: parseCommodityQuery(q) });
