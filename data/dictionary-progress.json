@@ -303,7 +303,7 @@
       "rules": 15,
       "gateVi": "text: 14/14",
       "draftAt": "2026-12-14",
-      "noteVi": "Đã chuẩn hóa đủ 14/14 lá nhóm 85.35 (điện áp trên 1.000 V) bằng câu chữ thực tế, sạch S8 DU_KIEN và từ vựng (0 trùng, 0 tự đảo nghĩa, 0 crossPhrase), phân tách chuẩn 8535.2x tự động ngắt vs 8535.30 không tự ngắt (1213/TCHQ-TXNK, 10923/TCHQ-TXNK, 15493/TB-TCHQ) và 8535.90.90 (2829/TCHQ-TXNK), ưu tiên điện áp cao trước mạch điều khiển hạ thế, chặn ranh giới 8536/8537/8538/8504/8544/8546/9022/9032 và 0/4.910 chốt sai trên toàn kho tiền lệ ngoài 8535 (#2958); giữ draft và verified=false chờ CEO/QT duyệt."
+      "noteVi": "Đã chuẩn hóa đủ 14/14 lá nhóm 85.35 (điện áp trên 1.000 V) bằng câu chữ thực tế và chốt R2: sạch S8 DU_KIEN và từ vựng (0 trùng, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary), chống BIL 3 chữ số đè điện áp định mức bằng preferOnConflict, tách 2 lớp apparatusScope và standaloneApparatus để không chặn oan thiết bị có vỏ sứ/bảo vệ MBA/đấu nối cáp điện trong khi vẫn chặn sạch ngoại nhóm 8536/8537/8538/8504/8544/8546/9022/9032, hoàn thiện ELCB và đối xứng mốc biên 1.001 V, 1.500 V, 36/40/65/66/72,5 kV, khớp 4/4 tiền lệ 8535* và 0/4.910 chốt sai trên toàn kho ngoài 8535 (#2958); giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8536": {
       "status": "done",
