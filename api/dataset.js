@@ -16,7 +16,7 @@ const { buildKpiDashboard } = require('../lib/ml-log');
 const { getProducts, getGeneratedProducts, isLoaiKhac, getCodeStats, getStatsSummary } = require('../lib/loai-khac-products');
 const { getAccuracyStats } = require('../lib/learned-corrections');
 const { readErrorLog } = require('../lib/error-monitor');
-const { getProcedureByCode, listProcedures, getProcedures } = require('../lib/policy-procedures');
+const { getProcedureByCode, listProcedures, getProcedures, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
 const { detectRepeatedPatterns } = require('../lib/feedback-store');
 const { listPromptVersions } = require('../lib/prompt-version');
 const { getEnrichedForHs } = require('../lib/enriched-data');
@@ -772,31 +772,22 @@ module.exports = async function handler(req, res) {
       }
       const n = T.nodeOf(hs);
       if (!n) return res.status(404).json({ found: false, hs, message: 'Mã không có trong biểu thuế / cây' });
+      const { laThamSoGon, mapTreePayloadGon } = require('../lib/tax-mapper');
       const chonThamSo = (a, b) => (a != null && String(a).trim() !== '' ? a : b);
-      const compact = /^(1|true|on)$/i.test(String(chonThamSo(req.query.compact, req.query.gon) ?? '').trim());
+      const compact = laThamSoGon(req.query.compact, req.query.gon);
       const cha = n.parent ? T.nodeOf(n.parent) : null;
       const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
       if (compact) {
-        const nutGon = (x) => ({
-          id: x.id,
-          cap: x.cap,
-          ten: T.labelOf(x),
-          tenVi: x.tenVi || null,
-          ...(x.cap === 8 ? { mfn: taxData[x.id]?.mfn ?? null, loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}),
-          ...(x.suyRa ? { suyRa: true } : {}),
-        });
-        return res.status(200).json({
-          found: true,
-          hs: n.id,
-          compact: true,
-          nut: nutGon(n),
-          duongDan: T.ancestorsOf(n.id).map(nutGon),
-          cha: cha ? nutGon(cha) : null,
-          anhEm: T.siblingsOf(n.id).slice(0, 100).map(nutGon),
-          con: n.children.slice(0, 200).map((id) => nutGon(T.nodeOf(id))),
-          ...(n.children.length > 200 ? { conConLai: n.children.length - 200 } : {}),
-          ...(lk ? { loaiKhac: lk } : {}),
-        });
+        return res.status(200).json(mapTreePayloadGon({
+          node: n,
+          parent: cha,
+          ancestors: T.ancestorsOf(n.id),
+          siblings: T.siblingsOf(n.id),
+          children: n.children.map((id) => T.nodeOf(id)).filter(Boolean),
+          loaiKhac: lk,
+          labelOf: T.labelOf,
+          taxData,
+        }));
       }
       const S = require('../lib/hs-tree-sources');
       const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });
@@ -1223,6 +1214,7 @@ module.exports = async function handler(req, res) {
 
     if (resource === 'policy_procedures') {
       const { code, hs } = req.query;
+      const rawCondition = req.query.condition ?? req.query.tinhTrang;
       // ?code=attp → 1 procedure detail
       if (code) {
         const proc = getProcedureByCode(String(code));
@@ -1230,12 +1222,66 @@ module.exports = async function handler(req, res) {
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         return res.status(200).json({ found: true, ...proc });
       }
-      // ?hs=10011100 → procedures applicable to this HS code
+      // ?hs=10011100 → procedures applicable to this HS code (kèm ?condition=used|new cho Chương 84/85 theo QĐ 18/2019/QĐ-TTg)
       if (hs) {
+        const hsClean = String(hs).replace(/\D/g, '').slice(0, 8);
         const enriched = getEnrichedForHs(hs);
-        const procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
+        let procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
+        const evalUsed = danhGiaMayMocQuaSuDung(hsClean, rawCondition);
+        const hasCondition = rawCondition !== undefined && String(rawCondition).trim() !== '';
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
-        return res.status(200).json({ hsCode: String(hs).replace(/\D/g,'').slice(0,8), total: procedures.length, procedures });
+        if (!evalUsed.inScope) {
+          if (!hasCondition) {
+            return res.status(200).json({ hsCode: hsClean, total: procedures.length, procedures });
+          }
+          return res.status(200).json({
+            hsCode: hsClean,
+            condition: evalUsed.condition,
+            applicable: false,
+            usedMachineryPolicy: evalUsed,
+            total: procedures.length,
+            procedures,
+          });
+        }
+        if (evalUsed.condition === 'new') {
+          procedures = procedures.filter((p) => p.code !== 'may-moc-da-qua-su-dung');
+          return res.status(200).json({
+            hsCode: hsClean,
+            condition: 'new',
+            applicable: false,
+            usedMachineryPolicy: evalUsed,
+            total: procedures.length,
+            procedures,
+          });
+        }
+        if (evalUsed.condition === 'used') {
+          if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
+            procedures = [...procedures, { ...evalUsed.procedure, matchedRaw: 'QĐ 18/2019/QĐ-TTg (đã qua sử dụng)' }];
+          }
+          return res.status(200).json({
+            hsCode: hsClean,
+            condition: 'used',
+            applicable: true,
+            legalBasis: evalUsed.legalBasis,
+            usedMachineryPolicy: evalUsed,
+            total: procedures.length,
+            procedures,
+          });
+        }
+        if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
+          procedures = [...procedures, { ...evalUsed.procedure, conditional: true, matchedRaw: 'QĐ 18/2019/QĐ-TTg (tùy tình trạng mới hoặc đã qua sử dụng)' }];
+        }
+        return res.status(200).json({
+          hsCode: hsClean,
+          condition: null,
+          conditional: true,
+          askConditionVi: evalUsed.askConditionVi,
+          conditionOptions: evalUsed.conditionOptions,
+          legalBasis: evalUsed.legalBasis,
+          usedMachineryPolicy: evalUsed,
+          total: procedures.length,
+          procedures,
+        });
       }
       // No params → list all procedure types
       const all = listProcedures();

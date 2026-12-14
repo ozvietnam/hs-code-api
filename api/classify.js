@@ -30,6 +30,7 @@ const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
+const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
 function parseSupplierHs(v) {
@@ -137,16 +138,50 @@ async function handler(req, res) {
   // Chế độ phụ ?mode=extract_specs (/api/extract-specs) KHÔNG nằm trong 4 endpoint mở công khai → vẫn Bearer-only.
   const extractMode = String(req.query?.mode || '') === 'extract_specs';
   if (extractMode ? requireAuth(req, res) : requireAuthOrPublicLlm(req, res)) return;
-  // H-7 (#2700): mọi phản hồi classify có results[] mang thêm engineVersion + onDinh (lib/phien-ban-dong-co.js). Chỉ THÊM
-  // trường; phản hồi lỗi / quá giờ / extract_specs giữ nguyên. Gắn ở MỘT chỗ để mọi nhánh trả (cache, kho, động cơ) đều có.
-  if (!extractMode && typeof res.json === 'function') {
-    const jsonGoc = res.json.bind(res);
-    res.json = (p) => jsonGoc(ganPhienBan(p));
-  }
-
   let body = req.body;
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { return res.status(400).json({ error: 'Invalid JSON body' }); }
+  }
+
+  // #3086: cờ gon/compact chỉ áp cho phản hồi HTTP 200 ở bước đóng gói cuối (sau ganPhienBan),
+  // không làm nhiễm classify_cache, kho đáp án, chạy bóng hay lưu lượt hỏi.
+  const chonThamSo = (a, b) => (typeof a === 'boolean' || (a != null && String(a).trim() !== '') ? a : b);
+  const gon = !extractMode && laThamSoGon(
+    chonThamSo(req.query?.compact, body?.compact),
+    chonThamSo(req.query?.gon, body?.gon),
+  );
+  // Loại bỏ gon/compact khỏi bản sao body đưa vào hoiTruocBangGhepChuoi và ganHopDongCauHoi
+  // để thuocKenhChuTuDo (danh sách trắng trong noi-ghep-chuoi.js) không bị chặn khi caller gửi { tenHang, gon: true }.
+  const bodyKhongGon = (body && typeof body === 'object' && !Array.isArray(body) && ('gon' in body || 'compact' in body))
+    ? Object.fromEntries(Object.entries(body).filter(([k]) => k !== 'gon' && k !== 'compact'))
+    : body;
+
+  // H-7 (#2700): mọi phản hồi classify có results[] mang thêm engineVersion + onDinh (lib/phien-ban-dong-co.js). Chỉ THÊM
+  // trường; phản hồi lỗi / quá giờ / extract_specs giữ nguyên. Gắn ở MỘT chỗ để mọi nhánh trả (cache, kho, động cơ) đều có.
+  if (!extractMode && typeof res.json === 'function') {
+    let httpStatus = typeof res.statusCode === 'number' && res.statusCode > 0 ? res.statusCode : 200;
+    if (typeof res.status === 'function') {
+      const statusGoc = res.status.bind(res);
+      res.status = (code) => {
+        httpStatus = code;
+        return statusGoc(code);
+      };
+    }
+    const jsonGoc = res.json.bind(res);
+    res.json = (p) => {
+      const coPhienBan = ganPhienBan(p);
+      if (
+        gon
+        && httpStatus === 200
+        && coPhienBan
+        && typeof coPhienBan === 'object'
+        && !coPhienBan.error
+        && coPhienBan.trangThai !== 'QUA_GIO'
+      ) {
+        return jsonGoc(mapClassifyPayloadGon(coPhienBan));
+      }
+      return jsonGoc(coPhienBan);
+    };
   }
 
   // POST /api/extract-specs (rewrite → ?mode=extract_specs): rút thông số chuẩn từ chữ
@@ -281,7 +316,7 @@ async function handler(req, res) {
             const dinhDanhVaoKhoaTam = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
             const kCache = khoaCache({ ...attrs, tenHang: tichLuy }, { ...attrsHoSo, tenHang: tichLuy, dinhDanh: dinhDanhVaoKhoaTam }, { tier, kenhGoi, noiBo: laNoiBoOz(req) });
             const tramTruoc = await docCache(kCache, phienBanDuLieu());
-            if (tramTruoc) snap = tomTatPhanHoiLuot(ganHopDongCauHoi(tramTruoc, { attrs: { ...attrs, tenHang: tichLuy }, body }));
+            if (tramTruoc) snap = tomTatPhanHoiLuot(ganHopDongCauHoi(tramTruoc, { attrs: { ...attrs, tenHang: tichLuy }, body: bodyKhongGon }));
           } catch { /* giữ null */ }
         }
         lichSuLuot.push(snap);
@@ -291,7 +326,7 @@ async function handler(req, res) {
     // S9 (ADR-0021) — cờ HS_GHEP_CHUOI mặc định TẮT. Bật: lượt của kênh chữ tự do qua Cổng được bộ ghép chuỗi xét TRƯỚC động cơ
     // (0 lượt LLM). Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay; không thì động cơ chạy như cũ và phản hồi mang thêm khối
     // `ghepChuoi`. Tắt hoặc lượt ngoài kênh: `gc` là null, mọi dòng dưới đây cho đầu ra y như trước.
-    const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body, debug, holdout: wantsEvalHoldout(req) });
+    const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body: bodyKhongGon, debug, holdout: wantsEvalHoldout(req) });
     if (gc && gc.hoiNgay) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
     const kemGhepChuoi = (than) => (gc && gc.khoi ? { ...boCauDaHoi(than, gc.cauDaHoi), ghepChuoi: gc.khoi } : than);
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.
@@ -360,7 +395,7 @@ async function handler(req, res) {
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
           return res.status(200).json(kemGhepChuoi(ganHoiDapPhanVai({
-            ...ganHopDongCauHoi(tra.phanHoi, { attrs, body }), attrs: attrsTraVe, usage: [], ms: Date.now() - started,
+            ...ganHopDongCauHoi(tra.phanHoi, { attrs, body: bodyKhongGon }), attrs: attrsTraVe, usage: [], ms: Date.now() - started,
             khoDapAn: true, phienBanDuLieu: pb,
           }, { kenh: 'classify' })));
         }
@@ -380,7 +415,7 @@ async function handler(req, res) {
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           // Trúng cache: không có lượt LLM nào ⇒ usage rỗng (không tính phí token cho lượt này).
-          return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...ganHopDongCauHoi(tram, { attrs, body }), attrs: attrsTraVe, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb }, { kenh: 'classify' }))));
+          return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...ganHopDongCauHoi(tram, { attrs, body: bodyKhongGon }), attrs: attrsTraVe, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb }, { kenh: 'classify' }))));
         }
         donPhienBanCu(pb); // đổi phiên bản dữ liệu ⇒ dọn dòng cũ (một lần mỗi tiến trình, không ném)
       }
@@ -406,7 +441,7 @@ async function handler(req, res) {
         xepBongTriThucEA(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
         xepBongPheuH4(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
       }
-      return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result, { attrs, body }), started, mocPhases), attrs: attrsTraVe, usage }, { kenh: 'classify' }))));
+      return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result, { attrs, body: bodyKhongGon }), started, mocPhases), attrs: attrsTraVe, usage }, { kenh: 'classify' }))));
     }
     // Lượt công khai / HS_API_TOKEN: đếm chi phí LLM (L0j, #547 — chỉ đếm, không chặn). Shape phản hồi không đổi.
     // OZV-1363: thêm phases ngoài engine (classifyMs/ganHoSoMs/afterEngineMs) — không đổi mã/status.
@@ -423,7 +458,7 @@ async function handler(req, res) {
       xepBongTriThucEA(attrs, kq.v, { noiBo: false, caller: null });
       xepBongPheuH4(attrs, kq.v, { noiBo: false, caller: null });
     }
-    return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v, { attrs, body }), started, mocPhases), attrs: attrsTraVe }, { kenh: 'classify' }))));
+    return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v, { attrs, body: bodyKhongGon }), started, mocPhases), attrs: attrsTraVe }, { kenh: 'classify' }))));
   } catch (e) {
     return res.status(502).json({ error: 'Classify failed', detail: String(e.message).slice(0, 240) });
   }

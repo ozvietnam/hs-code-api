@@ -15,6 +15,8 @@ import {
   taoThongKeGhepChuoi,
   phanLoaiCaCoDieuKienLotGhepChuoi,
   chotThongKeGhepChuoi,
+  laCauChonCayBieu,
+  cauTachNhanhTaiNut,
 } from './do-hoi-thoai.mjs';
 
 const require = createRequire(import.meta.url);
@@ -452,6 +454,81 @@ await test('10. Chế độ --dieu-phoi=ghep-chuoi (#3056): bảo toàn chế đ
   assert.equal(chotDonVi.namO.biLoaiTrongCuaSo.mau20CaDau[0].chiTiet.luaChonTienTri, 'CHUA_PHU_MA');
   assert.equal(chotDonVi.namO.khac.soCa, 1);
   assert.equal(chotDonVi.namO.khac.mau20CaDau[0].chiTiet.lyDoKhac, 'BI_BAC_O_BUOC_0');
+});
+
+await test('11. Theo doi S8 de tra loi hon CAY_BIEU (#3054 sau #3061): tach nhanh dung nut, bao toan luong mac dinh va bat bien tren buoc=60', async () => {
+  assert.equal(laCauChonCayBieu({ khoa: 'chon_duoi_bieu_8414' }), true);
+  assert.equal(laCauChonCayBieu({ khoa: 'bieu:841459' }), true);
+  assert.equal(laCauChonCayBieu({ khoa: 'x', nguon: 'CAY_BIEU' }), true);
+  assert.equal(laCauChonCayBieu({ khoa: 'ranhGioiPn6:190531:chuaCaCao', nguon: 'RANH_GIOI_PN6' }), false);
+  assert.equal(laCauChonCayBieu({ khoa: 'chon_duoi_bac4' }), false);
+
+  const cauTrongMotNhanh = {
+    khoa: 'ranhGioiPn6:190531:chuaCaCao',
+    ungVienPhanBiet: ['19053110', '19053120'],
+    luaChon: [
+      { value: 'CO', giu: ['19053110'] },
+      { value: 'KHONG', giu: ['19053120'] },
+    ],
+  };
+  assert.equal(
+    cauTachNhanhTaiNut(cauTrongMotNhanh, ['19053110', '19053120', '19053210', '19053220'], ['190531', '190532']),
+    false,
+    'cau chi tach ben trong 190531 khong duoc tinh la tach duoc nut 19053',
+  );
+  assert.equal(
+    cauTachNhanhTaiNut(cauTrongMotNhanh, ['19053110', '19053120'], ['19053110', '19053120']),
+    true,
+    'cau tach truc tiep con cua 190531 phai tra true',
+  );
+
+  const optsMacDinh = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=60', '--cho-nhom-dung']);
+  assert.equal('json' in optsMacDinh, false);
+  const optsJson = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=60', '--cho-nhom-dung', '--json']);
+  assert.equal(optsJson.json, true);
+
+  const kqKhongS8 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true });
+  assert.equal('thongKeCauS8' in kqKhongS8.soLieu, false);
+  assert.deepEqual(
+    [kqKhongS8.soLieu.chotSai, kqKhongS8.soLieu.treo, kqKhongS8.soLieu.cauThamChieu, kqKhongS8.soLieu.duKienKhongBangChung],
+    [0, 0, 0, 0],
+  );
+
+  const tt1 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true, cauS8: true });
+  const tt2 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true, cauS8: true });
+  const chuan = (o) => JSON.stringify({ ...o, soLieu: { ...o.soLieu, ms: 0 } });
+  assert.equal(chuan(tt1), chuan(tt2), 'theo doi CAY_BIEU S8 phai tat dinh 100 phan tram');
+
+  if (tt1.soLieu.thongKeCauS8.tong.soCaDungHetCau === 0) {
+    assert.equal(tt1.soLieu.chotDung, kqKhongS8.soLieu.chotDung);
+    assert.equal(tt1.soLieu.coDieuKienChua, kqKhongS8.soLieu.coDieuKienChua);
+    assert.equal(tt1.soLieu.chuyenGia, kqKhongS8.soLieu.chuyenGia);
+  }
+
+  const tk = tt1.soLieu.thongKeCauS8;
+  const cb = tk.cayBieu;
+  assert.ok(cb && tk.soNutCayBieuCoCauS8DeHon > 0, 'phai co it nhat 1 nut CAY_BIEU co cau S8 de hon tren buoc=60');
+  assert.equal(tk.soNutCayBieu, cb.soNutCayBieu);
+  assert.equal(tk.soNutCayBieuCoCauS8DeHon, cb.soNutCayBieuCoCauS8DeHon);
+  assert.equal(tk.soCaGapCayBieu, cb.soCaGapCayBieu);
+  assert.equal(tk.soCaCayBieuCoCauS8DeHon, cb.soCaCayBieuCoCauS8DeHon);
+  assert.equal(cb.bac4.soNutGap + cb.bac6.soNutGap, cb.tong.soNutGap);
+  assert.equal(cb.cauBayTrongPhamVi + cb.cauBayNgoaiPhamVi, cb.cauBayS8);
+
+  for (const ten of ['bac4', 'bac6', 'tong']) {
+    const o = cb[ten];
+    assert.equal(o.soNutCoCauS8DeHon + o.soNutKhongCoCauS8DeHon, o.soNutGap, `${ten}: tong nut CAY_BIEU phai khop`);
+    assert.equal(o.soCaCoCauS8DeHon + o.soCaKhongCoCauS8DeHon, o.soCaGap, `${ten}: tong ca CAY_BIEU phai khop`);
+    assert.ok(o.soNutCoCauS8TrongCayCon >= o.soNutCoCauS8DeHon);
+  }
+  const tongPb = Object.values(cb.phanBoLuotS8DeHonMoiCa).reduce((a, b) => a + b, 0);
+  assert.equal(tongPb, cb.soCaGapCayBieu);
+
+  const im = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.IM_LANG, buoc: 60, choNhomDung: true, cauS8: true });
+  const cbIm = im.soLieu.thongKeCauS8.cayBieu;
+  assert.equal(cbIm.maDungBiS8Loai, 0);
+  assert.equal(cbIm.soCaGiuMaDung, cbIm.soCaGapCayBieu);
+  assert.equal(cbIm.mauMatMaDungImLang.length, 0);
 });
 
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);

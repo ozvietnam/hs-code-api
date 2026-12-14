@@ -71,5 +71,169 @@ check('#2517 (L1): cờ TẮT ⇒ prompt vòng 1 qua cửa API không có thông
 check('#2695: cờ BẬT ⇒ phản hồi /api/classify — searchTextVi giữ cụm "2.2w" khách đã ghi', /2\.2w/i.test(qu?.searchTextVi || ''), qu);
 check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?.productFactsVi?.tenHangVi === 'Động cơ điện một chiều 24V', qu?.productFactsVi);
 
+// #3067 mục 2: dossier.verify.codes8 phải lọc theo biểu thuế VN (taxData), bỏ mã ngoài biểu VN (84742010/84742090), mã 4 số, trùng lặp
+{
+  const verifyGoc = {
+    searchVi: ['trạm nghiền đá di động'],
+    notesChapters: ['84'],
+    codes8: ['84742010', '84742090', '84742011', '84742021', '84742011', '8474', 'abc'],
+    micQuery: null,
+    unknowns: ['nguồn cấp điện'],
+  };
+  const r1TramNghien = {
+    product: {
+      nameVi: 'trạm nghiền đá di động lắp trên rơ moóc bánh lốp',
+      purpose: 'nghiền đá khai thác khoáng sản',
+      mechanism: 'hoạt động bằng điện',
+      material: 'thép',
+      form: 'hoàn chỉnh',
+      evidence: {},
+    },
+    hypotheses: [{ chapter: '84', heading4: '8474', subheading6: '847420', why: 'máy nghiền đá', confidence: 85 }],
+    verify: verifyGoc,
+  };
+  const r2TramNghien = {
+    decision: 'CHOT',
+    hs: '84742011',
+    confidence: 85,
+    reason: 'Trạm nghiền đá hoạt động bằng điện, dùng cho đá',
+    gir: 'GIR 1',
+    basis: [{ stream: 'SAN_PHAM', claim: 'máy nghiền đá', evidence: 'trạm nghiền đá di động' }],
+    conditions: [],
+    alternatives: [],
+    questions: [],
+  };
+  script = [r1TramNghien, r2TramNghien, r2TramNghien];
+  calls = [];
+  const res3067 = await classify({
+    tenHang: 'Trạm nghiền đá di động lắp trên rơ moóc bánh lốp, hoạt động bằng điện, không tự hành',
+    chatLieu: 'thép',
+  }, {});
+  const outCodes8 = res3067?.dossier?.verify?.codes8;
+  check(
+    '#3067 mục 2: dossier.verify.codes8 chỉ còn đúng ["84742011","84742021"] (bỏ 84742010/84742090, 4 số, trùng lặp)',
+    Array.isArray(outCodes8) && outCodes8.length === 2 && outCodes8[0] === '84742011' && outCodes8[1] === '84742021',
+    res3067?.dossier?.verify,
+  );
+  check(
+    '#3067 mục 2: giữ nguyên các trường khác của dossier.verify và không mutate r1.verify gốc',
+    JSON.stringify(res3067?.dossier?.verify?.searchVi) === JSON.stringify(['trạm nghiền đá di động'])
+      && JSON.stringify(res3067?.dossier?.verify?.notesChapters) === JSON.stringify(['84'])
+      && res3067?.dossier?.verify?.micQuery === null
+      && JSON.stringify(res3067?.dossier?.verify?.unknowns) === JSON.stringify(['nguồn cấp điện'])
+      && verifyGoc.codes8.length === 7,
+    { out: res3067?.dossier?.verify, gocLen: verifyGoc.codes8.length },
+  );
+  check(
+    '#3067 tích hợp mục 2+4 trên engine-loop: trạm nghiền đá bánh lốp 84742011 có 0 phương án THEO_VAT_LIEU (không lộ 73269099)',
+    !(res3067?.dossier?.declarationOptions || []).some((x) => x.kind === 'THEO_VAT_LIEU' || x.hs === '73269099'),
+    res3067?.dossier?.declarationOptions,
+  );
+
+  // Lỗi #3: R1 trả verify.codes8 là chuỗi không phải mảng ('84742090') → không ném TypeError và dossier.verify.codes8 chuẩn hóa thành []
+  const verifyChuoiGoc = {
+    searchVi: ['trạm nghiền đá di động'],
+    notesChapters: ['84'],
+    codes8: '84742090',
+    micQuery: null,
+    unknowns: [],
+  };
+  script = [
+    { ...r1TramNghien, verify: verifyChuoiGoc },
+    { ...r2TramNghien, decision: 'HOI', hs: '847420' },
+    { ...r2TramNghien, decision: 'HOI', hs: '847420' },
+  ];
+  calls = [];
+  const resChuoi = await classify({
+    tenHang: 'Trạm nghiền đá di động lắp trên rơ moóc bánh lốp',
+    chatLieu: 'thép',
+  }, {});
+  check(
+    '#3067 mục 2 biên non-array: verify.codes8="84742090" không ném lỗi và chuẩn hóa về [] (không mutate bản gốc)',
+    Array.isArray(resChuoi?.dossier?.verify?.codes8)
+      && resChuoi.dossier.verify.codes8.length === 0
+      && verifyChuoiGoc.codes8 === '84742090',
+    { out: resChuoi?.dossier?.verify, goc: verifyChuoiGoc.codes8 },
+  );
+
+  // #3067 mục 3: lọc nhiễu candidates.precedentCodes (giữ 84742011/84742019/84742021 + off-heading >=85, bỏ ngoài biểu + cov<60 + off-heading <85)
+  const ozMod = require('../lib/oz-precedent-search.js');
+  const { locPrecedentCodes } = require('../lib/engine-loop.js');
+  const savedOz = ozMod.searchOzByKeyword;
+  ozMod.searchOzByKeyword = async () => ({
+    items: [
+      { hsCode: '84742011', tenHang: 'Trạm nghiền đá di động', ozCount: 1, matchCoverage: 65 },
+      { hsCode: '84742011', tenHang: 'Máy nghiền đá hàm kẹp', ozCount: 4, matchCoverage: 92 },
+      { hsCode: '84742010', tenHang: 'Mã giả ngoài biểu VN', ozCount: 5, matchCoverage: 95 },
+      { hsCode: '84742019', tenHang: 'Máy nghiền đá búa', ozCount: 2, matchCoverage: 75 },
+      { hsCode: '84742021', tenHang: 'Máy sàng đá rung', ozCount: 1, matchCoverage: 60 },
+      { hsCode: '84099137', tenHang: 'Piston động cơ', ozCount: 6, matchCoverage: 68 },
+      { hsCode: '70072990', tenHang: 'Kính an toàn nhiều lớp', ozCount: 3, matchCoverage: 65 },
+      { hsCode: '70071990', tenHang: 'Kính tôi an toàn', ozCount: 4, matchCoverage: 52 },
+      { hsCode: '69141000', tenHang: 'Sản phẩm bằng sứ khác', ozCount: 9, matchCoverage: 45 },
+      { hsCode: '87168010', tenHang: 'Rơ moóc khác khớp rất cao', ozCount: 2, matchCoverage: 88 },
+    ],
+  });
+  try {
+    script = [r1TramNghien, r2TramNghien, r2TramNghien];
+    calls = [];
+    const resMuc3 = await classify({
+      tenHang: 'Trạm nghiền đá di động lắp trên rơ moóc bánh lốp, hoạt động bằng điện, không tự hành',
+      chatLieu: 'thép',
+    }, {});
+    const pc = resMuc3?.candidates?.precedentCodes || [];
+    const hsList = pc.map((x) => x.hs);
+    check(
+      '#3067 mục 3: giữ đúng tiền lệ thật 84742011/84742019/84742021 (+ off-heading >= 85) theo thứ tự cov/ozCount',
+      JSON.stringify(pc) === JSON.stringify([
+        { hs: '84742011', ozCount: 4 },
+        { hs: '87168010', ozCount: 2 },
+        { hs: '84742019', ozCount: 2 },
+        { hs: '84742021', ozCount: 1 },
+      ]),
+      pc,
+    );
+    check(
+      '#3067 mục 3: loại sạch nhiễu 84099137, 70072990, 70071990, 69141000 và mã ngoài biểu 84742010',
+      ['84742010', '84099137', '70072990', '70071990', '69141000'].every((bad) => !hsList.includes(bad)),
+      hsList,
+    );
+    check(
+      '#3067 mục 3: giữ nguyên shape {hs, ozCount} và không đổi số lượt LLM (1 lượt earlyExitHoi như đối chứng)',
+      pc.every((x) => Object.keys(x).join(',') === 'hs,ozCount') && calls.length === 1,
+      { keys: pc.map((x) => Object.keys(x)), calls: calls.length },
+    );
+    // Kiểm tra thêm đường đủ 2 vòng LLM (unknowns rỗng): vẫn 2 lượt LLM và locPrecedentCodes lọc sạch nhiễu
+    script = [{ ...r1TramNghien, verify: { ...verifyGoc, unknowns: [] } }, r2TramNghien, r2TramNghien];
+    calls = [];
+    const resMuc3V2 = await classify({
+      tenHang: 'Trạm nghiền đá di động lắp trên rơ moóc bánh lốp, hoạt động bằng điện, không tự hành',
+      chatLieu: 'thép',
+    }, {});
+    check(
+      '#3067 mục 3 (đường 2 vòng): 2 lượt LLM không đổi và precedentCodes sạch nhiễu',
+      calls.length === 2
+        && JSON.stringify(resMuc3V2?.candidates?.precedentCodes) === JSON.stringify([
+          { hs: '84742011', ozCount: 4 },
+          { hs: '87168010', ozCount: 2 },
+          { hs: '84742019', ozCount: 2 },
+          { hs: '84742021', ozCount: 1 },
+        ]),
+      { calls: calls.length, pc: resMuc3V2?.candidates?.precedentCodes },
+    );
+    const filteredAvoid = locPrecedentCodes(
+      [{ hs: '87168010', oz: 2, cov: 95 }, { hs: '84742011', oz: 3, cov: 80 }],
+      { headings: ['8474'], avoidPrefixes: ['8716'] },
+    );
+    check(
+      '#3067 mục 3 ca ngược: locPrecedentCodes tôn trọng avoidPrefixes từ điển cấm',
+      filteredAvoid.length === 1 && filteredAvoid[0].hs === '84742011',
+      filteredAvoid,
+    );
+  } finally {
+    ozMod.searchOzByKeyword = savedOz;
+  }
+}
+
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
