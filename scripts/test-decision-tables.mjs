@@ -2052,6 +2052,22 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Combined needle roller and thrust ball bearing NKX20', '84828000', 'R2 L4 EN combined needle + thrust ball'],
     ['Combined cylindrical roller and angular contact ball bearing', '84828000', 'R2 L4 EN combined cylindrical + angular contact'],
     ['Ổ kết hợp đũa kim và bi cầu chặn trục', '84828000', 'R2 L4 VI ổ kết hợp đũa kim và bi cầu'],
+    // Hồi quy R3 phép trừ gọn (không over-block R2-B1..B5, R1-B3-6, và không cướp bộ phận rời R2-C1..C6, R2-D3)
+    ['Vòng bi cầu dùng cho gối đỡ UCP205 rời không kèm vỏ', '84821000', 'R3 rời không kèm vỏ cho gối đỡ UCP205'],
+    ['Ổ bi cầu rãnh sâu dùng cho moay-ơ bánh xe ô tô', '84821000', 'R3 ổ bi dùng cho moay-ơ bánh xe ô tô'],
+    ['Ổ đũa côn 32008 dùng cho hộp giảm tốc bánh răng công nghiệp', '84822000', 'R3 ổ côn dùng cho hộp giảm tốc công nghiệp'],
+    ['Ổ đũa côn 32008 dùng cho hộp giảm tốc bánh răng trụ', '84822000', 'R3 B1 hộp giảm tốc bánh răng trụ'],
+    ['Ổ đũa côn 32008 dùng cho hộp giảm tốc bánh răng hành tinh', '84822000', 'R3 B2 hộp giảm tốc bánh răng hành tinh'],
+    ['Ổ bi cầu 6205 dùng cho trục truyền động động cơ đốt trong', '84821000', 'R3 B3 trục truyền động động cơ đốt trong'],
+    ['Ổ đũa cầu 22210 dùng cho con lăn băng tải công nghiệp', '84823000', 'R3 B4 con lăn băng tải công nghiệp'],
+    ['Ổ bi cầu 6205 dùng cho puli dây đai thang', '84821000', 'R3 B5 puli dây đai thang'],
+    ['Bộ phận rời gồm vòng trong, vòng ngoài và vòng cách rỗng của ổ bi cầu 6205', '84829900', 'R3 C1 bộ phận rời gồm vòng trong vòng ngoài vòng cách rỗng'],
+    ['Vòng trong rời và lồng giữ bi rỗng của ổ bi cầu 6205', '84829900', 'R3 C2 vòng trong rời và lồng giữ bi rỗng'],
+    ['Vòng ngoài rời và lồng giữ bi đồng rỗng của ổ bi cầu 6205', '84829900', 'R3 C3 vòng ngoài rời và lồng giữ bi đồng rỗng'],
+    ['Vòng trong rời lắp sẵn đồng bộ với phớt chắn của ổ bi cầu 6205', '84829900', 'R3 C4 vòng trong rời lắp sẵn đồng bộ'],
+    ['Ổ bi cầu 6205 có bi thép đánh bóng và vòng cách thép', '84821000', 'R3 C5 ổ bi 6205 có bi thép đánh bóng và vòng cách'],
+    ['Ổ đũa trụ NU205 hoàn chỉnh có vòng ngoài rời', '84825000', 'R3 C6 ổ đũa trụ NU205 hoàn chỉnh có vòng ngoài rời'],
+    ['Viên bi thép đường kính 10 mm sai lệch dưới 0,05 mm đã đánh bóng', '84829100', 'R3 D3 viên bi thép đánh bóng sai lệch dưới 0,05 mm'],
   ]) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8482 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
@@ -2127,6 +2143,27 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Gối đỡ trục UCP205 đã gắn lõi vòng bi rời', 'R2 L3 8483.20 gối đỡ trục UCP205 đã gắn lõi vòng bi rời'],
     ['Gối đỡ ổ bi UCP205 gắn sẵn ruột vòng bi rời', 'R2 L3 8483.20 gối đỡ gắn sẵn ruột vòng bi rời'],
     ['Vỏ gối đỡ dùng cho ổ bi 6205', 'R2 L3 8483.30 vỏ gối đỡ dùng cho ổ bi'],
+    // Hồi quy R3 R2-A1..A18 & R2-D1..D2 (chặn sạch 8483/8431/4016 có đuôi dùng cho và bi thép hiệu chuẩn mâu thuẫn sai số)
+    ['Gối đỡ ổ bi dùng cho trục truyền động động cơ', 'R3 A1 gối đỡ ổ bi dùng cho trục truyền động'],
+    ['Bạc lót trục dùng cho hộp giảm tốc bánh răng', 'R3 A2 bạc lót trục dùng cho hộp giảm tốc'],
+    ['Gối đỡ ổ bi UCP205 có lắp sẵn ổ bi cầu dùng cho con lăn băng tải', 'R3 A3 UCP205 lắp ổ bi cầu dùng cho con lăn băng tải'],
+    ['Gối đỡ ổ bi UCF208 có lắp ổ bi cầu dùng cho hộp số', 'R3 A4 UCF208 lắp ổ bi cầu dùng cho hộp số'],
+    ['Cụm gối đỡ vòng bi gang đúc kèm ổ bi cầu dùng cho puli dây đai', 'R3 A5 cụm gối đỡ kèm ổ bi cầu dùng cho puli'],
+    ['Gối đỡ ổ bi UCP205 dùng cho hộp giảm tốc bánh răng', 'R3 A6 UCP205 dùng cho hộp giảm tốc bánh răng'],
+    ['Ổ trượt bằng đồng dùng cho trục truyền động', 'R3 A7 ổ trượt đồng dùng cho trục truyền động'],
+    ['Vỏ gối đỡ rời thay thế cho gối đỡ UCP205', 'R3 A8 vỏ gối đỡ rời thay thế cho UCP205'],
+    ['Vỏ ổ bi rời không có vòng bi dùng cho trục khuỷu', 'R3 A9 vỏ ổ bi rời dùng cho trục khuỷu'],
+    ['Bạc biên trục khuỷu bằng đồng dùng cho trục khuỷu động cơ', 'R3 A10 bạc biên trục khuỷu dùng cho trục khuỷu'],
+    ['Bánh răng hộp số dùng cho hộp giảm tốc bánh răng', 'R3 A11 bánh răng hộp số dùng cho hộp giảm tốc'],
+    ['Gioăng phớt cao su lưu hóa rời dùng cho hộp giảm tốc bánh răng', 'R3 A12 gioăng phớt cao su rời dùng cho hộp giảm tốc'],
+    ['Gối đỡ ổ bi UCP205 dùng cho moay-ơ bánh xe', 'R3 A13 UCP205 dùng cho moay-ơ bánh xe'],
+    ['Bạc lót đồng dùng cho trục cam', 'R3 A14 bạc lót đồng dùng cho trục cam'],
+    ['Bạc lót trục bằng đồng dùng cho khớp nối', 'R3 A15 bạc lót trục dùng cho khớp nối'],
+    ['Ổ trượt không con lăn dùng cho bánh răng', 'R3 A16 ổ trượt không con lăn dùng cho bánh răng'],
+    ['Vỏ ổ đỡ bằng gang có lắp ổ bi cầu 6205 dùng cho trục truyền động', 'R3 A17 vỏ ổ đỡ gang lắp 6205 dùng cho trục truyền động'],
+    ['Con lăn băng tải thép có gắn sẵn ổ bi cầu 6205 dùng cho trục truyền động', 'R3 A18 con lăn băng tải gắn sẵn 6205 dùng cho trục truyền động'],
+    ['Bi thép hiệu chuẩn sai số 0,08 mm', 'R3 D1 bi thép hiệu chuẩn mâu thuẫn sai số 0,08 mm'],
+    ['Viên bi thép đánh bóng sai số 0,06 mm', 'R3 D2 viên bi thép đánh bóng sai số 0,06 mm'],
   ];
   for (const [q, tag] of outScopeCases8482) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
