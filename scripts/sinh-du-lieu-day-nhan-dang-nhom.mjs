@@ -83,6 +83,8 @@ function napDauDocNhanDangNhom() {
 
 const G10 = napDauDocNhanDangNhom();
 
+export { G10 };
+
 const KHUON_CON_LAI = /chưa được chi tiết|chưa được ghi|chưa chi tiết|ở nơi khác|ở các nhóm khác/;
 const KHUON_KHAC_DAU_TEN = /^(?:các )?(?:sản phẩm|mặt hàng|loại|chế phẩm|máy|thiết bị)[^;]{0,40}\bkhác\b/;
 
@@ -98,7 +100,7 @@ const RE_PHU_THUOC_BIEU = new RegExp(
 
 const THU_MUC_CAM_TRONG_KHO = new Set(['data', 'lib', 'api', 'scripts', 'tests', 'public', 'docs', '.git', '.github', '.agents']);
 
-function kiemTraDuongDanRaAnToan(raRaw) {
+export function kiemTraDuongDanRaAnToan(raRaw) {
   if (!raRaw || !String(raRaw).trim()) {
     return { ok: false, lyDo: 'Thiếu --ra <thu-muc-ngoai-repo>' };
   }
@@ -136,11 +138,11 @@ function kiemTraDuongDanRaAnToan(raRaw) {
   return { ok: true, absOut };
 }
 
-function sha256Hex(s) {
+export function sha256Hex(s) {
   return crypto.createHash('sha256').update(s).digest('hex');
 }
 
-function docPhienBanDuLieu() {
+export function docPhienBanDuLieu() {
   let banTax = 'unknown';
   try {
     const idx = JSON.parse(fs.readFileSync(path.join(GOC, 'data/versions/index.json'), 'utf8'));
@@ -160,7 +162,7 @@ function docPhienBanDuLieu() {
   return `bieu-${banBieu}|tax-${banTax}`;
 }
 
-function laNhomConLai(h4) {
+export function laNhomConLai(h4) {
   const ten = G10.chuNhom(h4).normalize('NFC').toLowerCase();
   if (!ten) return false;
   return KHUON_CON_LAI.test(ten) || KHUON_KHAC_DAU_TEN.test(ten);
@@ -170,7 +172,7 @@ function chiaLayDu100(n) {
   return n - Math.floor(n / 100) * 100;
 }
 
-function chonPhanTheoBam(canonicalKey) {
+export function chonPhanTheoBam(canonicalKey) {
   const bam = crypto.createHash('sha256').update(String(canonicalKey)).digest();
   const bucket = chiaLayDu100(bam.readUInt32BE(0));
   if (bucket < 80) return 'train';
