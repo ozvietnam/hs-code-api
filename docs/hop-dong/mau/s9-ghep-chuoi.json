@@ -1,5 +1,5 @@
 {
-  "phienBan": "s9-ghep-chuoi@3",
+  "phienBan": "s9-ghep-chuoi@4",
   "moTa": "Bộ ca mẫu của khế ước S9 (bộ ghép chuỗi). Thứ tự đọc được tiêm cố định để ca mẫu không đổi khi phễu và từ điển đổi; câu hỏi lấy từ cửa S8 thật. Kỳ vọng là bản chụp phần cốt lõi của đầu ra thật; phanChung là các ca cố ý làm sai để chứng minh cổng bắt được.",
   "co": "HS_GHEP_CHUOI",
   "hopDongLienQuan": [
@@ -832,6 +832,179 @@
         "loiRa": "CHUYEN_GIA",
         "lyDo": "MAU_THUAN_NHAN_DANG_NHOM"
       }
+    },
+    {
+      "id": "gc-21",
+      "ten": "G12: khách nói không mô tả nào ở cửa sổ đầu -> hỏi đúng một mình câu mở Bước 0",
+      "dauVao": {
+        "loiMoDau": "MKH 10003",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "hoiMoBuoc0": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8479",
+          "8451"
+        ],
+        "biLoai": [
+          "4016",
+          "8422",
+          "8482",
+          "8484",
+          "8487"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "hoiMoBuoc0"
+        ]
+      }
+    },
+    {
+      "id": "gc-22",
+      "ten": "G12: khách trả lời câu mở -> tính lại thứ tự đọc vẫn giữ loại các nhóm đã gạt, chọn nhóm ở cửa sổ mới -> hạ chốt thành có điều kiện",
+      "dauVao": {
+        "loiMoDau": "MKH 10003",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "thuTuDocSauCauMo": [
+          "8484",
+          "7212",
+          "7210",
+          "7208",
+          "7209",
+          "8544"
+        ],
+        "nhanDangNhom": true,
+        "hoiMoBuoc0": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "hoiMoBuoc0",
+            "giaTri": "DA_MO_TA",
+            "loiKhach": "Thép không hợp kim cán phẳng mạ kẽm",
+            "bangChung": {
+              "loai": "LOI_KHACH",
+              "trich": "Thép không hợp kim cán phẳng mạ kẽm"
+            }
+          },
+          {
+            "khoa": "nhanDangNhom:7212|7210|7208|7209|8544",
+            "giaTri": "NHOM_7212",
+            "loiKhach": "Mô tả nhóm 7212"
+          },
+          {
+            "khoa": "truc:CHIEU_RONG",
+            "giaTri": "DUOI_600",
+            "loiKhach": "Dưới 600 mm"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "7212",
+        "coLapBang": "KHACH_NHAN_DANG",
+        "loiRa": "CO_DIEU_KIEN"
+      }
+    },
+    {
+      "id": "gc-23",
+      "ten": "G12: khách trả lời không rõ cho câu mở -> không hỏi lại câu mở và giữ thứ tự đọc cũ trượt cửa sổ",
+      "dauVao": {
+        "loiMoDau": "MKH 10003",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "thuTuDocSauCauMo": [
+          "7212",
+          "7210"
+        ],
+        "nhanDangNhom": true,
+        "hoiMoBuoc0": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "hoiMoBuoc0",
+            "giaTri": "KHONG_RO",
+            "loiKhach": "Không rõ"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8479",
+          "8451"
+        ],
+        "biLoai": [
+          "4016",
+          "8422",
+          "8482",
+          "8484",
+          "8487"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8479|8451"
+        ]
+      }
     }
   ],
   "phanChung": [
@@ -936,6 +1109,24 @@
       "tuCa": "gc-19",
       "sua": "đưa lại vào câu nhận dạng một nhóm đã bị dữ kiện khác loại",
       "viPham": "CAU_KHONG_HOP_LE"
+    },
+    {
+      "id": "pc-18",
+      "tuCa": "gc-21",
+      "sua": "gửi câu hỏi mở Bước 0 kèm một câu khác trong cùng lượt",
+      "viPham": "CAU_MO_KHONG_MOT_MINH"
+    },
+    {
+      "id": "pc-19",
+      "tuCa": "gc-23",
+      "sua": "hỏi lại câu hỏi mở Bước 0 lần thứ hai trong cùng ca",
+      "viPham": "HOI_CAU_MO_LAN_HAI"
+    },
+    {
+      "id": "pc-20",
+      "tuCa": "gc-22",
+      "sua": "chốt thẳng mã 8 số sau khi ca đã đi qua câu hỏi mở Bước 0",
+      "viPham": "CHOT_SAU_CAU_MO"
     }
   ]
 }

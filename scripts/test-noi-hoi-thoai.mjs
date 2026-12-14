@@ -531,5 +531,27 @@ await test('11. Theo doi S8 de tra loi hon CAY_BIEU (#3054 sau #3061): tach nhan
   assert.equal(cbIm.mauMatMaDungImLang.length, 0);
 });
 
+await test('12. Tuy chon --hoi-mo-buoc-0 va --hoi-mo-ngay-khi-khong-nghia (#3098): tat giu nguyen, bat giu bat bien', async () => {
+  const optsA = phanTichThamSo(['--dieu-phoi=ghep-chuoi', '--nhan-dang-nhom', '--hoi-mo-buoc-0']);
+  assert.equal(optsA.hoiMoBuoc0, true);
+  assert.equal('hoiMoNgayKhiKhongNghia' in optsA, false);
+  const optsB = phanTichThamSo(['--dieu-phoi=ghep-chuoi', '--nhan-dang-nhom', '--hoi-mo-buoc-0', '--hoi-mo-ngay-khi-khong-nghia']);
+  assert.equal(optsB.hoiMoBuoc0, true);
+  assert.equal(optsB.hoiMoNgayKhiKhongNghia, true);
+
+  const tat = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, dieuPhoi: 'ghep-chuoi', nhanDangNhom: true });
+  assert.equal('hoiMoBuoc0' in tat.soLieu, false, 'tat --hoi-mo-buoc-0 khong duoc gan khoi hoiMoBuoc0');
+
+  const bat = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, dieuPhoi: 'ghep-chuoi', nhanDangNhom: true, hoiMoBuoc0: true });
+  const sl = bat.soLieu;
+  assert.deepEqual([sl.chotSai, sl.treo, sl.cauThamChieu, sl.duKienKhongBangChung, sl.nhanDangNhom.motMaSai], [0, 0, 0, 0, 0]);
+  assert.equal(sl.hoiMoBuoc0.phuongAn, 'a_sau_nhan_dang_dau');
+  assert.ok(sl.hoiMoBuoc0.soCauMoDaHoi > 0 && sl.hoiMoBuoc0.soCaTraLoiMoCoNghia > 0);
+  const o = sl.thongKeGhepChuoi.namO;
+  assert.equal(o.moDauKhongNghia.soCa + o.ngoaiDanhSachPheu.soCa + o.ngoaiCuaSo.soCa + o.biLoaiTrongCuaSo.soCa + o.khac.soCa, sl.coDieuKienLot);
+  const tongPbLuot = Object.values(sl.hoiMoBuoc0.phanBoLuotHoi).reduce((a, b) => a + b, 0);
+  assert.equal(tongPbLuot, sl.soCa);
+});
+
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

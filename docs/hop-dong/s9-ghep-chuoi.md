@@ -23,8 +23,11 @@ S9 không thêm kho, không thêm câu hỏi, không thêm luật dừng. Nó ch
 | `locCauHoi` | hàm của kênh gọi: nhận một câu, trả lý do câu đó không hỏi được ở kênh (ví dụ quá dài so với chỗ kênh hiển thị) hoặc `null`; câu bị từ chối ghi vào `ghepChuoi.cauBoQua` |
 
 | `nhanDangNhom` | `true` thì bật câu nhận dạng nhóm (G10) và luật không chốt khi nhóm do khách nhận dạng (G11). **Mặc định tắt**: tắt thì mô-đun chạy y như trước. Đầu nối đường khách (mục 8) chưa bật tuỳ chọn này |
+| `hoiMoBuoc0` | `true` (và `nhanDangNhom` bật) thì bật câu hỏi mở của Bước 0 (G12). **Mặc định tắt**: tắt thì mô-đun chạy y như trước |
+| `hoiMoNgayKhiKhongNghia` | tuỳ chọn phụ của G12 để so phương án (b) trong thước đo: hỏi mở ngay lượt đầu khi lời mở đầu có dưới `3` từ có nghĩa |
+| `hieuHangBuoc0` | chỉ dùng trong test: tiêm kết quả `hieuHangBuoc0` cố định |
 
-Các hàm khác: `chuCuaKhach(soCa)`, `bacNhom(soCa, opts)`, `haChotKhiKhachNhanDang(kq)`.
+Các hàm khác: `chuCuaKhach(soCa)`, `laMoDauKhongNghia(moDau)`, `bacNhom(soCa, opts)`, `haChotKhiKhachNhanDang(kq)`.
 
 ## 3. Một lượt đi thế nào
 
@@ -37,6 +40,7 @@ Mỗi lượt là **hàm thuần của sổ ca**: tính lại từ đầu từ c
 4. **Áp dữ kiện:** mỗi dữ kiện đứng được trong sổ ca (đã qua `kiemBangChung`, không phải "không rõ", không mâu thuẫn) có câu cùng khoá thì đi qua `apDungTraLoi`. Nhóm bị loại mang căn cứ của câu, khoá dữ kiện và `bac: 4`.
 5. **Trượt cửa sổ:** nếu một dữ kiện bác **mọi** nhóm còn sống (lựa chọn khách chọn không giữ nhóm nào, và mọi nhóm còn sống đều thuộc phạm vi của câu), đó là bằng chứng nhóm đúng nằm ngoài cửa sổ. Cả cửa sổ bị loại bằng chính dữ kiện đó, rồi cửa sổ lấy `SO_NHOM_HOI` nhóm kế tiếp của thứ tự đọc và áp lại các dữ kiện. Tối đa `TRAN_TRUOT` lần mỗi lượt.
 5b. **Câu nhận dạng nhóm (G10, chỉ khi `nhanDangNhom` bật).** Trước bước 3, bộ ghép chuỗi áp lần lượt các câu nhận dạng đã có câu trả lời đứng được, bắt đầu từ cửa sổ đầu: khách chọn một nhóm thì còn đúng nhóm đó (sang chặng `BAC_6_8`); khách chọn "Không mô tả nào ở trên đúng" thì cả cửa sổ bị loại và cửa sổ trượt; hết thứ tự đọc thì `HET_UNG_VIEN`. Cửa sổ hiện tại chưa từng được hỏi câu nhận dạng thì lượt này hỏi đúng một câu đó.
+5c. **Câu hỏi mở của Bước 0 (G12, chỉ khi `nhanDangNhom` và `hoiMoBuoc0` cùng bật).** Khi khách đã được hỏi câu nhận dạng cửa sổ đầu và trả lời `"không rõ"` hoặc `"không mô tả nào ở trên đúng"` (chưa chọn nhóm nào, chưa từng hỏi câu mở trong ca, còn lượt hỏi và `hieuHangBuoc0` có `cauHoiMoCua4So`), lượt này hỏi đúng một câu mở của Bước 0, đi một mình. Câu trả lời có thêm từ có nghĩa mới được tính vào `chuCuaKhach` để tính lại thứ tự đọc; các nhóm khách đã gạt bằng `"không mô tả nào"` vẫn bị loại nếu xuất hiện lại.
 6. **Rẽ theo số nhóm còn sống:**
 
 | Chặng (`ghepChuoi.chang`) | Khi nào | Làm gì |
@@ -47,14 +51,14 @@ Mỗi lượt là **hàm thuần của sổ ca**: tính lại từ đầu từ c
 | `HET_UNG_VIEN` | mọi cửa sổ đều bị dữ kiện bác và thứ tự đọc đã hết | không còn nhóm sống; `quyetLoiRa` chuyển chuyên gia với lý do hết ứng viên |
 | `BO_DI_BAC_TU_DAU` | thứ tự đọc rỗng hoặc bậc 4 lỗi | giữ kết quả của bước 0; lỗi được ghi ở `ghepChuoi.loiBac4`, không nuốt |
 
-Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[], soCauBac4, soLanTruot, nhom4?, coLapBang?, loiBac4?, cauBoQua[]?, choXet[]?, hoiNhanDang?, haChot? }`. Ba trường cuối chỉ có khi `nhanDangNhom` bật: `choXet` là các nhóm của thứ tự đọc chưa vào cửa sổ; `hoiNhanDang` là khoá của câu nhận dạng vừa gửi; `haChot` ghi lý do một lối ra `CHOT` bị hạ (G11). Khi nhóm khách chọn trái với một dữ kiện khác, sổ ca có thêm `mauThuanNhanDang` (khoá của câu nhận dạng). `coLapBang` nhận thêm giá trị `KHACH_NHAN_DANG`. `cauBoQua` là các câu tách được nhưng không hỏi, mỗi mục ghi `khoa` và `lyDo` (`CUNG_CAU_DA_HOI`, `CUNG_CAU_TRONG_DANH_SACH`, `DA_NHAN_DIEN_NHOM`, hoặc lý do của kênh gọi). Nhóm bị loại nhờ quy tắc G8 mang thêm `cungCau` (khoá của câu được áp theo). `docDau` là mọi nhóm đã từng vào cửa sổ trong lượt, theo thứ tự đọc. `coLapBang` là `CHI_MOT_NHOM_DOC_DAU` hoặc `LOAI_TRU_TRONG_NHOM_DOC_DAU`.
+Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[], soCauBac4, soLanTruot, nhom4?, coLapBang?, loiBac4?, cauBoQua[]?, choXet[]?, hoiNhanDang?, hoiMoBuoc0?, haChot? }`. Bốn trường cuối chỉ có khi `nhanDangNhom` / `hoiMoBuoc0` bật: `choXet` là các nhóm của thứ tự đọc chưa vào cửa sổ; `hoiNhanDang` là khoá của câu nhận dạng vừa gửi; `hoiMoBuoc0` là khoá câu hỏi mở Bước 0 vừa gửi (`hoiMoBuoc0`); `haChot` ghi lý do một lối ra `CHOT` bị hạ (G11, G12). Khi nhóm khách chọn trái với một dữ kiện khác, sổ ca có thêm `mauThuanNhanDang` (khoá của câu nhận dạng). `coLapBang` nhận thêm giá trị `KHACH_NHAN_DANG`. `cauBoQua` là các câu tách được nhưng không hỏi, mỗi mục ghi `khoa` và `lyDo` (`CUNG_CAU_DA_HOI`, `CUNG_CAU_TRONG_DANH_SACH`, `DA_NHAN_DIEN_NHOM`, hoặc lý do của kênh gọi). Nhóm bị loại nhờ quy tắc G8 mang thêm `cungCau` (khoá của câu được áp theo). `docDau` là mọi nhóm đã từng vào cửa sổ trong lượt, theo thứ tự đọc. `coLapBang` là `CHI_MOT_NHOM_DOC_DAU` hoặc `LOAI_TRU_TRONG_NHOM_DOC_DAU`.
 
 ## 4. Luật
 
 - **G0. Bằng chứng khẳng định thắng loại trừ.** Bộ đi bậc tự chốt được thì dùng kết quả đó, không đi đường loại trừ.
 - **G1. Câu trả lời câu đóng không làm xáo cửa sổ.** Câu trả lời "Có", "Dưới 600 mm" tác động qua `apDungTraLoi`, không qua tìm kiếm. Nó chỉ có thể làm cửa sổ **trượt thêm** (G5); các nhóm đã từng vào cửa sổ giữ nguyên vị trí ở đầu `docDau`.
 - **G2. Chỉ loại bằng dữ kiện đứng được.** Bằng chứng không đứng được và câu trả lời "không rõ" không loại nhóm nào. Câu khách đã nói "không rõ" không được hỏi lại (luật của S7).
-- **G3. Mọi câu tới khách đi qua cửa S8 hoặc bộ đi bậc,** rồi qua luật câu hỏi của S7. Bộ ghép chuỗi không dựng chữ câu hỏi (Luật `L2`). Ngoại lệ duy nhất là câu nhận dạng nhóm của G10: nó do đầu đọc `lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js` dựng, không qua `hopNhatCauHoi` (cửa không biết thứ tự đọc) và không qua phép "tách được" của S7 (lựa chọn "không mô tả nào" giữ nhóm ngoài phần còn sống). Bù lại, cổng S9 kiểm riêng hình dạng của câu này ở mọi lượt (`CAU_KHONG_HOP_LE`, `NHAN_DANG_KHONG_MOT_MINH`).
+- **G3. Mọi câu tới khách đi qua cửa S8 hoặc bộ đi bậc,** rồi qua luật câu hỏi của S7. Bộ ghép chuỗi không dựng chữ câu hỏi (Luật `L2`). Ngoại lệ nằm ở hai đầu đọc chuyên trách của S9 và Bước 0: câu nhận dạng nhóm của G10 do đầu đọc `lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js` dựng, và câu hỏi mở của G12 lấy **nguyên văn** `noiDung`, `canCuCau`, `vaiTroNguoiTraLoi`, `hinhThucThuThap` từ `lib/tri-thuc/buoc-0-hieu-hang.js` (`cauHoiMoCua4So`, vì câu mở không có lựa chọn nên chưa đi qua phép "tách được" của S7). Cổng S9 kiểm riêng hình dạng hai loại câu này ở mọi lượt (`CAU_KHONG_HOP_LE`, `NHAN_DANG_KHONG_MOT_MINH`, `CAU_MO_KHONG_MOT_MINH`).
 - **G4. Bộ ghép chuỗi không tự chốt.** Lối ra `CHOT` chỉ đến từ `quyetLoiRa` khi vết của bộ đi bậc đạt tới bậc 8 (Luật `L3`).
 - **G5. Không nhóm nào biến mất, và không giả vờ còn nhóm.** Mỗi nhóm đã vào cửa sổ hoặc còn sống hoặc nằm trong phần bị loại kèm căn cứ. Dữ kiện bác cả cửa sổ thì trượt; hết thứ tự đọc thì báo `HET_UNG_VIEN`.
 - **G6. Thuần và chạy lại được.** Cùng sổ ca cho cùng kết quả; đầu vào không bị sửa; thứ tự nhận các câu trả lời không đổi nhóm được cô lập.
@@ -81,6 +85,12 @@ Sổ ca được ghi thêm `ghepChuoi { phienBan, chang, docDau[], conSongBac4[]
   - **lựa chọn nhận dạng được đối chiếu với đường thường.** Trước khi áp một lựa chọn `NHOM_<mã>`, bộ ghép chuỗi chạy trọn các bước 3 tới 5 trên cửa sổ đó như khi không có câu nhận dạng (áp mọi dữ kiện đứng được, kể cả phép suy từ câu cùng chữ của G8 và phép bác cả cửa sổ). Nhóm khách chọn còn sống và cửa sổ không trượt thì lựa chọn được áp: các nhóm còn sống khác bị loại bằng chữ của nhóm được chọn, nhóm đã bị dữ kiện khác loại giữ căn cứ của dữ kiện đó. Ngược lại là **hai dữ kiện trái nhau**: lựa chọn không được áp, ứng viên giữ đúng như đường thường, sổ ca ghi `ghepChuoi.mauThuanNhanDang`, lối ra là `CHUYEN_GIA` với lý do `MAU_THUAN_NHAN_DANG_NHOM`. Mâu thuẫn được xét **trước mọi nhánh khác**, kể cả khi bộ đi bậc tự chốt được ở bước 0;
   - câu nhận dạng **đi một mình** trong lượt và **đi trước** các câu loại trừ; luật dừng S7 vẫn có tiếng nói trước: lỗi kỹ thuật, dữ kiện trái nhau, hết ứng viên và trần lượt hỏi giữ nguyên. Mỗi câu nhận dạng tốn một lượt hỏi của ca.
 - **G11. Nhóm do khách nhận dạng thì không chốt.** Một lựa chọn của khách không phải bằng chứng độc lập về hàng: người trả lời `DOI_KHANG` chọn đại lựa chọn đầu vẫn dắt được máy tới một mã 8 số (số đo ở ADR-0021). Ca nào có lựa chọn nhận dạng nhóm đứng được mà lối ra là `CHOT`, ở **bất kỳ chặng nào** kể cả `BO_DI_BAC_CHOT` (bộ đi bậc tự đi tiếp được nhờ chính các dữ kiện khách trả lời sau khi chọn nhóm), thì `haChotKhiKhachNhanDang` hạ lối ra thành `CO_DIEU_KIEN`, lý do `NHOM_DO_KHACH_NHAN_DANG`, bảng **một dòng**: điều kiện là hàng đúng mô tả của nhóm khách đã chọn, mã là mã lẽ ra được chốt, căn cứ là dòng biểu thuế của nhóm. Câu trả lời `KHONG_MO_TA_NAO` cũng tính: nhóm còn lại sau khi khách gạt các nhóm khác (ví dụ nhóm cuối cùng của thứ tự đọc) vẫn là nhóm do lời khách dựng nên; điều kiện khi đó là hàng đúng mô tả của nhóm chứa mã. Khách đã chọn một nhóm mà mã lẽ ra được chốt nằm ngoài mọi nhóm khách đã chọn là hai nguồn trái nhau: lối ra là `CHUYEN_GIA`, lý do `MAU_THUAN_NHAN_DANG_NHOM`. Muốn chốt thật thì cần một nguồn xác nhận hàng **độc lập với lựa chọn của khách** (tài liệu của hàng, mô hình đọc mô tả, hoặc chuyên viên); nguồn đó chưa nằm trong khế ước này.
+- **G12. Câu hỏi mở của Bước 0 khi khách không nhận ra mô tả nào.** Chỉ chạy khi `nhanDangNhom` và `hoiMoBuoc0` cùng bật (mặc định tắt; đầu nối đường khách chưa bật):
+  - **khi nào hỏi mở:** khách đã được hỏi câu nhận dạng của cửa sổ ĐẦU và trả lời `"không rõ"` hoặc `"không mô tả nào ở trên đúng"` (chưa chọn nhóm nào), Bước 0 (`hieuHangBuoc0`) có `cauHoiMoCua4So` khác rỗng, câu mở (`khoa = hoiMoBuoc0`) chưa từng được hỏi trong ca, và còn lượt hỏi. Tuỳ chọn phụ `hoiMoNgayKhiKhongNghia` (phương án b để so trên thước đo) hỏi mở ngay ở lượt đầu khi lời mở đầu có dưới `3` từ có nghĩa; còn lại như phương án chuẩn. Lượt này hỏi đúng **một câu mở** (`nguon = BUOC_0_CAU_MO`, `cauMo = true`, `luaChon = []`), **đi một mình**; mỗi ca hỏi tối đa **một** câu mở;
+  - **chữ câu hỏi:** lấy nguyên văn `noiDung`, `canCuCau`, `vaiTroNguoiTraLoi`, `hinhThucThuThap` từ `hieuHangBuoc0`; bộ ghép chuỗi không tự viết câu (Luật `L2`);
+  - **câu trả lời là chữ của khách:** lượt trả lời `hoiMoBuoc0` có bằng chứng đứng được, không phải `"không rõ"` và có thêm ít nhất một từ có nghĩa mới được tính vào `chuCuaKhach` (giữ nguyên trần `4.000` ký tự để tránh tràn phễu theo quy tắc 6b). Thứ tự đọc tính lại trên chữ mới; câu nhận dạng hỏi lại trên cửa sổ mới (khoá câu khác vì cửa sổ khác); mọi nhóm khách đã gạt ở các lượt `"không mô tả nào"` trước đó vẫn bị loại kèm căn cứ nếu xuất hiện lại trong thứ tự đọc mới;
+  - **khách không trả lời được câu mở** (`"không rõ"` hoặc không thêm từ có nghĩa mới nào): không hỏi lại, giữ nguyên `chuCuaKhach` và thứ tự đọc cũ, quay về đường cũ (trượt cửa sổ hoặc câu loại trừ S8);
+  - **giữ G11:** mọi ca có câu trả lời câu mở đứng được mà đạt `CHOT` (kể cả ở chặng `BO_DI_BAC_CHOT`) vẫn bị `haChotKhiKhachNhanDang` hạ thành `CO_DIEU_KIEN` một dòng (không bao giờ `CHOT` sau câu mở).
 
 ## 5. Bất biến và mã vi phạm
 
@@ -95,9 +105,12 @@ Cổng kiểm cho mọi lượt của mọi kịch bản mẫu qua bộ kiểm b
 | `LOAI_BANG_DU_KIEN_KHONG_DUNG` | nhóm bậc 4 bị loại bởi dữ kiện không đứng được, hoặc không ghi khoá dữ kiện |
 | `CAU_KHONG_HOP_LE` | câu gửi khách không phải câu dữ kiện, thiếu căn cứ, dưới hai lựa chọn, hoặc lựa chọn giữ mã ngoài các ứng viên còn sống. Riêng câu nhận dạng nhóm (G10): mỗi nhóm còn sống phải là đúng một lựa chọn giữ riêng nhóm đó, có nhãn và có căn cứ; lựa chọn "không mô tả nào" phải đứng cuối và giữ **đúng** các nhóm chờ xét (`ghepChuoi.choXet`) |
 | `NHAN_DANG_KHONG_MOT_MINH` | câu nhận dạng nhóm được gửi cùng câu khác trong một lượt (G10) |
+| `CAU_MO_KHONG_MOT_MINH` | câu hỏi mở Bước 0 được gửi cùng câu khác trong một lượt (G12) |
+| `HOI_CAU_MO_LAN_HAI` | hỏi lại câu hỏi mở Bước 0 quá một lần trong một ca (G12) |
+| `CHOT_SAU_CAU_MO` | lối ra `CHOT` ở ca đã có câu trả lời câu hỏi mở Bước 0 đứng được (G12) |
 | `CHOT_KHI_KHACH_NHAN_DANG` | lối ra `CHOT` ở ca có câu trả lời nhận dạng nhóm đứng được, kể cả "không mô tả nào" (G11; cổng tự tính từ dữ kiện của sổ ca, không gọi hàm của mô-đun) |
 | `TU_CHOT` | lối ra `CHOT` khi không ở chặng `BAC_6_8` hoặc `BO_DI_BAC_CHOT` với vết tới bậc 8 |
-| `DOC_DAU_DOI_VI_CAU_DONG` | sau một câu trả lời câu đóng, các nhóm đã từng vào cửa sổ không còn đứng nguyên ở đầu `docDau` |
+| `DOC_DAU_DOI_VI_CAU_DONG` | sau một câu trả lời câu đóng (trừ lượt ngay sau câu trả lời câu mở Bước 0 có nội dung mới), các nhóm đã từng vào cửa sổ không còn đứng nguyên ở đầu `docDau` |
 | `HOI_LAP_CUNG_CAU` | câu Có / Không gửi khách là cùng một câu (theo G8) với một câu Có / Không đã hỏi ở lượt trước, hoặc hai câu trong cùng một lượt là cùng một câu (cổng tự tính định nghĩa G8, không gọi hàm của mô-đun) |
 
 ## 6. Thước đo và người trả lời đối kháng
@@ -108,6 +121,7 @@ Cổng kiểm cho mọi lượt của mọi kịch bản mẫu qua bộ kiểm b
 - `--nguoi=DOI_KHANG`: như `TIEN_TRI`, nhưng gặp câu mà không lựa chọn nào giữ mã đúng thì **chọn lựa chọn đầu tiên** thay vì nói "không rõ". Khách thật trả lời loại câu đó theo sự thật của hàng, tức cũng chọn một lựa chọn; người trả lời này đo xem chỉ bằng câu trả lời, máy có bị dắt tới một mã chốt sai không.
 
 - `--nhan-dang-nhom` (chỉ với `--dieu-phoi=ghep-chuoi`): bật `nhanDangNhom`. Báo cáo thêm một khối: `motMaDung` và `motMaSai` (ca có lối ra `NHOM_DO_KHACH_NHAN_DANG` mà mã kèm điều kiện đúng, hoặc sai, so với mã đúng của ca), số câu nhận dạng đã hỏi, số lần khách chọn một nhóm, số lần khách nói không mô tả nào. Các ca này vẫn được đếm vào `coDieuKienChua` hoặc `coDieuKienLot` như mọi lối ra có điều kiện. `motMaSai` dưới `TIEN_TRI` phải bằng `0`; dưới `DOI_KHANG` nó đo số ca lẽ ra thành `chotSai` nếu thiếu G11.
+- `--hoi-mo-buoc-0` và `--hoi-mo-ngay-khi-khong-nghia` (chỉ với `--dieu-phoi=ghep-chuoi --nhan-dang-nhom`): bật `hoiMoBuoc0` (phương án a) hoặc hỏi mở ngay lượt đầu khi mở đầu dưới `3` từ có nghĩa (phương án b để so sánh). Báo cáo thêm khối số đo câu mở (`soCauMoDaHoi`, `soCaTraLoiMoCoNghia`, `soCaDoiThuTuDocSauCauMo`, `soCaNhomDungVao5DauNhoCauMo`, `phanBoLuotHoi`). `TIEN_TRI` và `DOI_KHANG` trả lời câu mở bằng mô tả đầy đủ của ca; `IM_LANG` nói `"không rõ"`; `MO_HINH` đọc `hoSoThat` và trả câu mô tả ngắn kèm trích nguyên văn.
 - `--bo-ma-cu` (chỉ với `--dieu-phoi=ghep-chuoi`): bỏ các ca mà mã 8 số đúng không còn trong biểu hiện hành, như `--cho-nhom-dung` vẫn làm. Cần khi đo chặng đi sâu tới 8 số: mã đã đổi thì không đường nào tới được.
 
 Số phải theo dõi, đếm bằng ca trên bộ `thu-sach-hai-phan`:
@@ -127,6 +141,7 @@ Số gốc và số sau của bản đầu ghi ở ADR-0021.
 
 Không viết lại; chỉ gọi:
 
+- `lib/tri-thuc/buoc-0-hieu-hang.js` (`hieuHangBuoc0`, trường `cauHoiMoCua4So`).
 - `lib/tri-thuc/cac-truong-hop.js` (`lapCacTruongHop`, trường `thuTuDoc`).
 - `lib/tri-thuc/cua-cau-hoi.js` (`hopNhatCauHoi`, `apDungTraLoi`, `cauTachDuoc`).
 - `lib/tri-thuc/hoi-thoai.js` (`moSoCa`, `nhanTraLoi`, `kiemBangChung`, `quyetLoiRa`).
@@ -165,7 +180,7 @@ Một đầu nối duy nhất: `lib/tri-thuc/noi-ghep-chuoi.js`, gọi từ `api
 - **Mô tả bổ sung bằng chữ tự do có thể làm đổi cửa sổ.** Khi khách thêm mô tả hoặc tài liệu, thứ tự đọc được tính lại; nhóm cũ có thể rời cửa sổ mà không có căn cứ loại. Dữ kiện đã có vẫn giữ và được áp lại, nhưng chưa có luật neo các nhóm đã hỏi.
 - **Chưa có thao tác đính chính.** Khách nói "nhầm, không phải nhựa mà là thép" thì chữ "nhựa" vẫn nằm trong chữ tìm ứng viên. Cần một thao tác rút lại lượt nói ở sổ ca S7.
 - **Hàng bộ, hàng nhiều chức năng, phụ kiện đi kèm (quy tắc 2 và 3).** Chữ của khách được gộp phẳng; một dữ kiện về phụ kiện có thể loại oan nhóm của mặt hàng chính. Khế ước S2 (hàng phức hợp) chưa được nối vào đây.
-- **Câu hỏi mở cho "nét còn thiếu" của Bước 0** (`cauHoiMoCua4So`) chưa đi qua được luật câu hỏi của S7, vì chúng không có lựa chọn. Cần mở rộng S7 bằng một dạng câu mở: câu trả lời là chữ của khách, được thêm vào chữ tìm ứng viên, không loại nhóm nào. Chưa làm.
+- **Câu hỏi mở cho "nét còn thiếu" của Bước 0** (`cauHoiMoCua4So`) đã được nối vào S9 qua quy tắc G12 (sau tuỳ chọn `hoiMoBuoc0`, mặc định tắt, chưa bật ở đường khách và chưa đo trên mô hình thật `MO_HINH`). Nhánh phễu bị chữ bề mặt đánh lừa khi khách đã tả đầy đủ vẫn là thẻ riêng của phễu.
 - **Dữ kiện máy đọc được ngay từ mô tả** (`duKienTruc` của `lapCacTruongHop`, loại bằng chứng `MAY_SUY`) chưa được tự áp như một câu trả lời; hiện chỉ có tác dụng qua phần bác nhóm của phễu.
 - **Câu khách trả lời sai vì không biết.** Thử trên chatbot thật 14/12/2026: với "bóng đèn LED", câu "nguồn sáng LED có chứa thêm phần tử cấp nguồn hoặc điều khiển nguồn không?" là câu kỹ thuật; khách không biết mà trả lời "không" thì nhóm 85.39 bị loại ở bậc 4. Động cơ vẫn chạy tự do sau đó (không bị bó vào các nhóm còn lại), nhưng khối `ghepChuoi` ghi nhóm đúng là đã loại. Cần vai trò người trả lời của câu (`vaiTroNguoiTraLoi`) được dùng để chọn câu cho kênh khách mua, và lựa chọn "không rõ" hiển thị rõ.
 - **Độ trễ mỗi lượt hỏi trên chatbot khoảng 21 đến 24 giây** dù bộ ghép chuỗi trả lời trong dưới nửa giây; phần còn lại nằm ở Lễ tân và Cổng (hàng chờ, tin "đang tra"). Ngoài phạm vi kho này.
