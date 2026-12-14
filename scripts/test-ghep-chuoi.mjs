@@ -285,6 +285,37 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
     // Thứ tự nhận hai câu trả lời không đổi kết quả (G6): chọn 8484 trước, dữ kiện loại 8484 đến sau.
     const e5 = await bat(traLoi(traLoi(a1.soCa, K1, 'NHOM_8484', 'x'), KS8, 'CO', 'Có'));
     kiem('đảo thứ tự hai dữ kiện trái nhau vẫn ra chuyển chuyên gia', e5.loiRa.loai === 'CHUYEN_GIA' && e5.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM');
+    // Ba đường lọt người soát độc lập bắt được ở vòng soát thứ hai (PR #3096): phép kiểm mâu thuẫn phải dùng ĐÚNG đường thường.
+    {
+      // (1) Nhóm khách chọn bị loại qua phép suy từ câu cùng chữ (G8), không phải bởi câu trả lời trực tiếp.
+      const KHOAN = ['8467', '8465', '8459', '8464', '8205'];
+      let k = mo('Máy khoan cầm tay');
+      k = traLoi(k, ND.khoaNhanDang(KHOAN), 'NHOM_8459', 'x');
+      k = traLoi(k, 'phanBietNhom:8465|8467:882d274e', 'CO', 'Có');
+      const thuong = await luot(k, KHOAN); // đường thường, tắt nhận dạng: 8459 phải bị loại thì ca kiểm này mới có nghĩa
+      const r = await bat(k, KHOAN);
+      kiem('mâu thuẫn qua câu cùng chữ (G8): nhóm khách chọn đã bị phép suy loại thì chuyển chuyên gia, không đi tiếp từ nhóm đó', !thuong.soCa.ghepChuoi.conSongBac4.includes('8459') && r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.nhom4 === undefined && JSON.stringify(r.soCa.ghepChuoi.conSongBac4) === JSON.stringify(thuong.soCa.ghepChuoi.conSongBac4));
+    }
+    {
+      // (2) Nhóm khách chọn nằm trong cửa sổ bị một dữ kiện bác (đường thường không còn giữ nhóm đó).
+      const T = ['7208', '7210', '7209', '7212'];
+      let k = mo('thép');
+      k = traLoi(k, 'phanBietNhom:7208|7210:c3ca353c', 'CO', 'Có');
+      k = traLoi(k, 'truc:PHU_MA', 'DA_PHU_MA', 'Đã phủ, mạ hoặc tráng');
+      k = traLoi(k, ND.khoaNhanDang(['7208', '7210']), 'NHOM_7208', 'x');
+      const thuong = await luot(k, T, { soNhom: 2 });
+      const r = await luot(k, T, { soNhom: 2, nhanDangNhom: true });
+      kiem('mâu thuẫn khi dữ kiện khác bác nhóm khách chọn: chuyển chuyên gia, ứng viên còn sống đúng như đường thường', !thuong.soCa.ghepChuoi.conSongBac4.includes('7208') && r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.chang === 'BAC_4' && JSON.stringify(r.soCa.ghepChuoi.conSongBac4) === JSON.stringify(thuong.soCa.ghepChuoi.conSongBac4));
+    }
+    {
+      // (3) Bộ đi bậc tự chốt ở bước 0 nhờ dữ kiện chọn nhánh, nhưng nhóm khách chọn trái với một dữ kiện khác: mâu thuẫn đi trước.
+      let k = traLoi(a1.soCa, K1, 'NHOM_8484', 'Mô tả thứ nhất');
+      k = traLoi(k, 'chon_duoi_bieu_8484', 'bieu:848420', 'Dòng thứ hai');
+      const truocMT = await bat(k);
+      k = traLoi(k, KS8, 'CO', 'Có');
+      const r = await bat(k);
+      kiem('mâu thuẫn đi trước cả khi bộ đi bậc tự chốt được ở bước 0: không trả một mã kèm điều kiện, chuyển chuyên gia', truocMT.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' && r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.chang === 'BAC_4');
+    }
     // Dữ kiện có sẵn KHÔNG loại nhóm khách chọn thì lựa chọn được áp như thường.
     const e6 = await bat(traLoi(traLoi(a1.soCa, K1, 'NHOM_8487', 'x'), KS8, 'CO', 'Có'));
     kiem('dữ kiện kia giữ nhóm khách chọn: không mâu thuẫn, lựa chọn được áp', e6.soCa.ghepChuoi.nhom4 === '8487' && e6.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && e6.loiRa.lyDo !== 'MAU_THUAN_NHAN_DANG_NHOM');
