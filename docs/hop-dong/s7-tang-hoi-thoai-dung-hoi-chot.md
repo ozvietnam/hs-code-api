@@ -71,7 +71,7 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 | `cauCoTheHoi[]` | dạng câu hỏi mục 4.2 | Các câu mà lõi câu hỏi dựng được cho tập ứng viên hiện tại. `quyetLoiRa` chỉ **lọc và xếp** các câu này, không tự nghĩ câu. |
 | `vet[]` | dạng của `kiemVet` | Vết đã đi, mỗi bước có trích nguyên văn. |
 | `bacDaChungMinh` | `null \| 2 \| 4 \| 6 \| 8` | Theo `tinhBacDaChungMinh` của S5. |
-| `luotHoi` | `{ daHoi, tranLuot, cauDaHoi[], cauKhongRo[] }` | Sổ đếm lượt hỏi. `tranLuot` mặc định `4` (CEO quyết 13/12/2026). |
+| `luotHoi` | `{ daHoi, tranLuot, cauDaHoi[], cauKhongRo[], luotMienTinh? }` | Sổ đếm lượt hỏi. `tranLuot` mặc định `4` (CEO quyết 13/12/2026). `luotMienTinh` chỉ có khi ca đã có lượt được miễn tính vì bằng chứng bị bác (mục 5, luật 2). |
 | `trangThaiBoDiBac` | tuỳ chọn | Trạng thái bộ đi bậc trả ở lượt gần nhất. |
 | `loiDongCo` | tuỳ chọn | Mã lỗi kỹ thuật của lượt gần nhất (ví dụ `ENGINE_TIMEOUT`). |
 
@@ -140,7 +140,7 @@ Mỗi dữ kiện mang `bangChung { loai, luot?, trich?, quyTac?, khoaCau?, valu
 Luật:
 
 1. Câu trả lời "không rõ" (`KHONG_RO`) không cần bằng chứng.
-2. Dữ kiện có bằng chứng **không đứng được** thì máy đổi giá trị thành `KHONG_RO`, ghi `biDoiKhongRo: true`, giữ giá trị gốc ở `giaTriGui` và lý do ở `lyDoKhongHopLe` (ca `s7-03`). Lượt đó không tính vào `daHoi`.
+2. Dữ kiện có bằng chứng **không đứng được** thì máy đổi giá trị thành `KHONG_RO`, ghi `biDoiKhongRo: true`, giữ giá trị gốc ở `giaTriGui` và lý do ở `lyDoKhongHopLe` (ca `s7-03`). **Lần đầu** một câu bị như vậy thì lượt đó không tính vào `daHoi` và câu được hỏi lại. Đã hỏi lại `TRAN_HOI_LAI_KHI_BANG_CHUNG_BI_BAC` lần (hiện là `1`) mà bằng chứng của câu đó vẫn không đứng được thì câu được coi là "không rõ": lượt được tính, khoá vào `cauKhongRo`, dữ kiện ghi thêm `hetLanHoiLai: true`, và câu **không được hỏi nữa**. Dữ kiện vẫn không đứng được và không loại ứng viên nào. Mỗi ca chỉ được miễn tính `TRAN_LUOT_MIEN_TINH` lượt (hiện là `1`, ghi ở `luotHoi.luotMienTinh`) vì cả lượt bị bác bằng chứng; lượt như vậy sau đó vẫn tính vào `daHoi`, vì với khách bị hỏi lại cũng là một lượt. Nhờ hai trần này số lượt của một ca không bao giờ vượt `tranLuot` cộng `TRAN_LUOT_MIEN_TINH`. Lý do: người trả lời là mô hình thường trích lệch nguyên văn nhiều lần liền; không có trần này thì máy hỏi mãi một câu và ca bị treo (đo 14/12/2026 trên bộ ghép chuỗi với `qwen3:8b` đóng vai khách: `92` ca treo, cả `92` đều có bằng chứng bị bác; thẻ #3057).
 3. **Chỉ dữ kiện đứng được mới được dùng để loại ứng viên.**
 4. Hai dữ kiện đứng được trên cùng một khoá mà trái nhau là **mâu thuẫn** (R2, R3; ca `s7-05`, `s7-06`). Máy không chọn hộ bên nào.
 
