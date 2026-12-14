@@ -2527,10 +2527,70 @@
       "expectHs": "84121000"
     },
     {
-      "id": "8412-electric-cyl",
+      "id": "8412-wind-engine",
       "heading": "8412",
-      "text": "xy lanh điện 24V hành trình 100mm",
+      "text": "động cơ gió cơ khí dẫn động bơm tưới tiêu",
       "expectHs": "84128000"
+    },
+    {
+      "id": "8412-spring-motor",
+      "heading": "8412",
+      "text": "động cơ lò xo dây cót cho hộp nhạc",
+      "expectHs": "84128000"
+    },
+    {
+      "id": "8412-steam-power-unit",
+      "heading": "8412",
+      "text": "tổ máy động lực hơi nước gắn nồi hơi",
+      "expectHs": "84128000"
+    },
+    {
+      "id": "8412-rmt20-linh-kien",
+      "heading": "8412",
+      "text": "Xi lanh khí nén không trục RMT20-300SA-AV (linh kiện khí nén công nghiệp)",
+      "expectHs": "84123100"
+    },
+    {
+      "id": "8412-pneu-piston-seal",
+      "heading": "8412",
+      "text": "Xi lanh khí nén tác động kép, piston từ, kèm gioăng phớt lắp đặt",
+      "expectHs": "84123100"
+    },
+    {
+      "id": "8412-pneu-accessories",
+      "heading": "8412",
+      "text": "Xi lanh khí nén tác động kép, piston từ, kèm phụ kiện lắp đặt",
+      "expectHs": "84123100"
+    },
+    {
+      "id": "8412-overblock-compressor",
+      "heading": "8412",
+      "text": "Xi lanh khí nén dùng cho máy nén khí",
+      "expectHs": "84123100"
+    },
+    {
+      "id": "8412-overblock-valve",
+      "heading": "8412",
+      "text": "Xi lanh khí nén lắp kèm van điện từ",
+      "expectHs": "84123100"
+    },
+    {
+      "id": "8412-overblock-rubber-seal",
+      "heading": "8412",
+      "text": "Xi lanh thủy lực có phớt cao su chống rò rỉ",
+      "expectHs": "84122100"
+    },
+    {
+      "id": "8412-pneu-rotary",
+      "heading": "8412",
+      "text": "xi lanh xoay khí nén 90 độ",
+      "expectHs": "84123900"
+    },
+    {
+      "id": "8412-hyd-rotary",
+      "heading": "8412",
+      "text": "bộ truyền động quay thủy lực",
+      "expectHs": "84122900"
     },
     {
       "id": "8412-part-cyl",
@@ -2545,6 +2605,24 @@
       "expectHs": "84129090"
     },
     {
+      "id": "8412-part-ty",
+      "heading": "8412",
+      "text": "ty xi lanh khí nén",
+      "expectHs": "84129090"
+    },
+    {
+      "id": "8412-part-sleeve",
+      "heading": "8412",
+      "text": "ống lót xi lanh thủy lực",
+      "expectHs": "84129090"
+    },
+    {
+      "id": "8412-part-seal-kit",
+      "heading": "8412",
+      "text": "seal kit xi lanh thủy lực",
+      "expectHs": "84129090"
+    },
+    {
       "id": "8412-part-reaction",
       "heading": "8412",
       "text": "bộ phận động cơ phản lực",
@@ -2553,7 +2631,7 @@
     {
       "id": "8412-part-steam",
       "heading": "8412",
-      "text": "phụ tùng tua bin hơi nước tổ máy hơi nước",
+      "text": "bộ phận của tổ máy động lực hơi nước gắn nồi hơi",
       "expectHs": "84129020"
     },
     {
@@ -2562,6 +2640,30 @@
       "text": "xi lanh 100mm",
       "expectAsk": [
         "engineType"
+      ]
+    },
+    {
+      "id": "8412-rmt20-bare-ask",
+      "heading": "8412",
+      "text": "RMT20-300SA-AV",
+      "expectAsk": [
+        "engineType"
+      ]
+    },
+    {
+      "id": "8412-parts-ambig-ask",
+      "heading": "8412",
+      "text": "bộ phận của động cơ thủy lực/khí nén hay phản lực",
+      "expectAsk": [
+        "partsFor"
+      ]
+    },
+    {
+      "id": "8412-parts-bare-ask",
+      "heading": "8412",
+      "text": "bộ phận động cơ",
+      "expectAsk": [
+        "partsFor"
       ]
     },
     {

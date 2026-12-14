@@ -1112,6 +1112,242 @@ console.log('\n== #2958 Phần 2 Ca 2/4/5/7: bảng 8537 (15/15 lá bằng câu 
   check('#2958 8537 R3 tiền lệ ngoại nhóm (8538/8536/8504/8543/8517/9107): 0 chốt sai vào 8537', outCount >= 185 && outWrong === 0, `n=${outCount} wrong=${outWrong}`);
 }
 
+console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ xi lanh điện, chống over-block, sạch S8) ==');
+{
+  const t8412 = dt.loadTable('8412');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8412 = dt.tableCoverage('8412', taxData);
+
+  check(
+    '#2958 8412 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8412) && t8412.verified === false && t8412.verifiedBy === null && t8412.verifiedAt === null && t8412.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8412 phủ đủ 9/9 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8412.leaves.length === 9 && cov8412.covered.length === 9 && cov8412.missingHs.length === 0 && cov8412.badHs.length === 0,
+    `${cov8412.covered.length}/${cov8412.leaves.length} miss=${cov8412.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8412 mọi luật đều có when tường minh khác rỗng và partsFor không có assumeIfUnknown',
+    t8412.rules.length === 9
+      && t8412.rules.every((r) => r.when && Object.keys(r.when).length > 0)
+      && t8412.inputs.find((i) => i.attribute === 'partsFor')?.assumeIfUnknown == null,
+    `rules=${t8412.rules.length}`
+  );
+
+  // S8 + S5 + 0 mã HS trong labelVi, questionVi, optionsVi, detect + câu hỏi đơn câu
+  const reMaHsCam8412 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:8412|8501|8502|8406|8407|8408|8409|8410|8411|8413|8414|8479|8481|8483|8484|4016|9108|9109|3604|8802|9306)\b/i;
+  const loiSachS8 = [];
+  for (const inp of t8412.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8412.test(inp.labelVi) || reMaHsCam8412.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8412.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8412.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') loiSachS8.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+  }
+  check('#2958 8412 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi và hợp S5', loiSachS8.length === 0, loiSachS8.slice(0, 6).join('; '));
+
+  // Bất biến sạch từ vựng: 0 trùng raw, 0 trùng chuẩn hóa, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary
+  const rawDups8412 = [];
+  const normDups8412 = [];
+  const selfInv8412 = [];
+  const crossPhrase8412 = [];
+  const crossBoundary8412 = [];
+  for (const inp of t8412.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        if (seenRaw.has(p1)) rawDups8412.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8412.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8412, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8412.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (inp.attribute !== 'engineScope' && ext.engineScope === 'partOrBoundary') {
+          crossBoundary8412.push(`${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) crossPhrase8412.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+          }
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8412 bất biến sạch từ vựng (0 trùng raw/chuẩn hóa, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary)',
+    rawDups8412.length === 0 && normDups8412.length === 0 && selfInv8412.length === 0 && crossPhrase8412.length === 0 && crossBoundary8412.length === 0,
+    [...rawDups8412, ...normDups8412, ...selfInv8412, ...crossPhrase8412, ...crossBoundary8412].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 9/9 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8412 = [
+    ['84121000', 'Động cơ phản lực xung đẩy mô hình'],
+    ['84122100', 'Xi lanh thủy lực tác động kép 2 chiều 50 tấn'],
+    ['84122900', 'Mô tơ thủy lực orbital truyền động quay'],
+    ['84123100', 'Xi lanh khí nén không trục RMT20-300SA-AV (linh kiện khí nén công nghiệp)'],
+    ['84123900', 'Mô tơ khí nén quay 1/4 HP'],
+    ['84128000', 'Động cơ gió cơ khí dẫn động bơm tưới tiêu'],
+    ['84129010', 'Bộ phận động cơ phản lực buồng đốt'],
+    ['84129020', 'Bộ phận của tổ máy động lực hơi nước gắn nồi hơi'],
+    ['84129090', 'Đầu lắc xi lanh khí nén'],
+  ];
+  const hit8412 = new Set();
+  for (const [exp, q] of leafCases8412) {
+    const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8412.add(exp);
+    check(`#2958 8412 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8412 đạt đủ 9/9 lá bằng câu chữ thuần', hit8412.size === 9, `${hit8412.size}/9`);
+
+  // Hồi quy #2958 Phần 1 Ca RMT20-300SA-AV + chống over-blocking trên xi lanh nguyên chiếc
+  for (const [q, exp, tag] of [
+    ['Xi lanh khí nén không trục RMT20-300SA-AV (linh kiện khí nén công nghiệp)', '84123100', 'RMT20 kèm linh kiện khí nén'],
+    ['Xi lanh khí nén tác động kép, piston từ, kèm phụ kiện lắp đặt', '84123100', 'piston từ + phụ kiện lắp đặt'],
+    ['Xi lanh khí nén tác động kép, piston từ, kèm gioăng phớt lắp đặt', '84123100', 'piston từ + gioăng phớt lắp đặt'],
+    ['Xi lanh khí nén dùng cho máy nén khí', '84123100', 'chống over-block dùng cho máy nén khí'],
+    ['Xi lanh khí nén lắp kèm van điện từ', '84123100', 'chống over-block lắp kèm van điện từ'],
+    ['Xi lanh thủy lực có phớt cao su chống rò rỉ', '84122100', 'chống over-block có phớt cao su'],
+    ['Xi lanh thủy lực có phớt làm kín chống rò rỉ', '84122100', 'chống over-block có phớt làm kín'],
+    ['Xi lanh khí nén dùng trong động cơ máy công nghiệp', '84123100', 'chống over-block dùng trong động cơ máy móc'],
+    ['Xi lanh khí nén bộ phận khí nén máy móc', '84123100', 'chống over-block cụm bộ phận khí nén'],
+    ['Động cơ lò xo dây cót cho hộp nhạc', '84128000', 'động cơ lò xo 84128000'],
+    ['Tổ máy động lực hơi nước gắn nồi hơi', '84128000', 'tổ máy hơi nước gắn nồi hơi 84128000'],
+  ]) {
+    const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8412 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Model trần và bộ phận mơ hồ: bắt buộc INSUFFICIENT, không đoán mò
+  const bareRmt = dt.resolveHeading('8412', { text: 'RMT20-300SA-AV', parsed: parseCommodityQuery('RMT20-300SA-AV') });
+  check('#2958 8412 model trần "RMT20-300SA-AV" → INSUFFICIENT hỏi engineType', bareRmt.status === 'INSUFFICIENT' && bareRmt.missingFacts.some((m) => m.attribute === 'engineType'), `${bareRmt.status} ${bareRmt.hs || ''}`);
+  for (const [q, tag] of [
+    ['bộ phận của động cơ thủy lực/khí nén hay phản lực', 'partsFor mơ hồ 3 nhánh'],
+    ['bộ phận động cơ', 'partsFor thiếu hẳn loại máy'],
+  ]) {
+    const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8412 (${tag}) → INSUFFICIENT thu hẹp 8412.90 và hỏi partsFor`,
+      r.status === 'INSUFFICIENT'
+        && r.factsUsed?.goodsKind === 'parts'
+        && r.narrowed.length === 3
+        && r.narrowed.every((h) => h.startsWith('841290'))
+        && r.missingFacts.some((m) => m.attribute === 'partsFor'),
+      `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Bộ phận rời chuyên dùng nhóm 84.12 phải đi đúng 8412.90.*
+  for (const [q, exp, tag] of [
+    ['bộ phận của xi lanh thủy lực', '84129090', 'bộ phận của xi lanh thủy lực'],
+    ['bộ phận xi lanh khí nén', '84129090', 'bộ phận xi lanh khí nén'],
+    ['bộ phận động cơ thủy lực', '84129090', 'bộ phận động cơ thủy lực'],
+    ['bộ phận động cơ khí nén', '84129090', 'bộ phận động cơ khí nén'],
+    ['thân xi lanh rời khí nén', '84129090', 'thân xi lanh rời'],
+    ['nắp đầu xi lanh thủy lực', '84129090', 'nắp đầu xi lanh'],
+    ['ống lót xi lanh thủy lực', '84129090', 'ống lót xi lanh'],
+    ['cần piston xi lanh khí nén', '84129090', 'cần piston xi lanh'],
+    ['ty xi lanh khí nén', '84129090', 'ty xi lanh'],
+    ['ty ben thủy lực', '84129090', 'ty ben thủy lực'],
+    ['đầu lắc xi lanh khí nén', '84129090', 'đầu lắc xi lanh'],
+    ['seal kit xi lanh thủy lực', '84129090', 'seal kit xi lanh'],
+    ['bộ phận động cơ phản lực', '84129010', 'bộ phận động cơ phản lực'],
+    ['bộ phận của tổ máy động lực hơi nước gắn nồi hơi', '84129020', 'bộ phận tổ máy hơi nước'],
+  ]) {
+    const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8412 bộ phận rời (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Loại trừ ngoại nhóm (xi lanh điện 85.01, động cơ điện 85.01, động cơ đốt trong 84.07/08/09, tua bin 84.06/10/11, bơm 84.13, máy nén/quạt 84.14, van 84.81, gioăng/phớt rời 4016/8484, ổ trượt 84.83)
+  for (const [q, tag] of [
+    ['xy lanh điện 24V hành trình 100mm', '8501 xy lanh điện'],
+    ['xi lanh điện tải trọng 500N', '8501 xi lanh điện'],
+    ['electric cylinder 24VDC stroke 100mm', '8501 electric cylinder'],
+    ['actuator điện điều khiển tuyến tính 24V', '8501 actuator điện'],
+    ['electric actuator LEFS16A-100-S1', '8501 electric actuator 3609/TB-TCHQ'],
+    ['động cơ điện 3 pha 5.5kW 380V', '8501 động cơ điện'],
+    ['tổ máy phát điện gió 2MW', '8502 tổ máy phát điện gió'],
+    ['động cơ diesel 4 kỳ dùng cho máy phát điện', '8408 động cơ diesel'],
+    ['piston động cơ đốt trong xe ô tô', '8409 piston động cơ đốt trong'],
+    ['ống lót xi lanh động cơ diesel', '8409 ống lót xi lanh động cơ diesel'],
+    ['tua bin hơi nước công suất 50MW', '8406 tua bin hơi nước'],
+    ['bộ phận tua bin hơi nước', '8406 bộ phận tua bin hơi nước'],
+    ['tua bin thủy lực nhà máy thủy điện', '8410 tua bin thủy lực'],
+    ['tua bin phản lực máy bay', '8411 tua bin phản lực'],
+    ['máy bơm chất lỏng ly tâm 2.2kW', '8413 máy bơm chất lỏng'],
+    ['bơm thủy lực piston áp lực cao', '8413 bơm thủy lực'],
+    ['máy nén khí trục vít 15kW', '8414 máy nén khí trục vít'],
+    ['quạt công nghiệp hướng trục 380V', '8414 quạt công nghiệp'],
+    ['van điện từ khí nén 5/2 24VDC', '8481 van điện từ khí nén'],
+    ['van thủy lực đảo chiều 4/3', '8481 van thủy lực'],
+    ['gioăng cao su rời chịu dầu dùng cho xi lanh thủy lực', '4016.93 gioăng cao su rời'],
+    ['phớt cao su rời dùng cho xi lanh khí nén', '4016.93 phớt cao su rời'],
+    ['phốt cao su rời dùng cho xi lanh thủy lực', '4016.93 phốt cao su rời'],
+    ['phớt cơ khí chịu áp lực cao', '8484.20 phớt cơ khí'],
+    ['phốt làm kín dầu NOK bộ phận làm kín dầu kiểu cơ khí', '8484.20 phốt làm kín dầu NOK'],
+    ['ổ cầu trượt spherical plain bearing dùng cho xi lanh thủy lực', '8483 ổ trượt 6591/TCHQ-TXNK'],
+  ]) {
+    const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8412 ngoại nhóm (${tag}) kích hoạt partOrBoundary và không chốt vào 8412`,
+      r.status !== 'RESOLVED' && r.factsUsed?.engineScope === 'partOrBoundary' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.engineScope} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (8412* và 12 nhóm ngoại nhóm)
+  const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
+  let p8412Count = 0;
+  let p8412Exact = 0;
+  let p8412Disagree = 0;
+  let p8412Blocked = 0;
+  let out8412Count = 0;
+  let out8412Wrong = 0;
+  let hit3609Rejected = 0;
+  const outHeads8412 = ['8501', '8406', '8407', '8408', '8409', '8410', '8411', '8413', '8414', '8481', '4016', '8484'];
+  for (const [hsKey, list] of Object.entries(precedentsMap)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      if (cleanKey.startsWith('8412')) {
+        p8412Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        const r = dt.resolveHeading('8412', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.factsUsed?.engineScope === 'partOrBoundary') p8412Blocked++;
+        if (r.status === 'RESOLVED' && r.hs === expHs) p8412Exact++;
+        else if (r.status === 'RESOLVED' && expHs.length === 8 && r.hs !== expHs) p8412Disagree++;
+      } else if (outHeads8412.some((pre) => cleanKey.startsWith(pre))) {
+        out8412Count++;
+        const r = dt.resolveHeading('8412', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED') out8412Wrong++;
+        if (/3609\/TB-TCHQ/i.test(ref) && r.factsUsed?.engineScope === 'partOrBoundary' && r.narrowed.length === 0) hit3609Rejected++;
+      }
+    }
+  }
+  check('#2958 8412 tiền lệ thật 8412* (4/4: 869, 504 x2, 757/TB-TCHQ): đúng tuyệt đối, 0 lệch mã, 0 over-block', p8412Count >= 4 && p8412Exact === p8412Count && p8412Disagree === 0 && p8412Blocked === 0, `exact=${p8412Exact}/${p8412Count} disagree=${p8412Disagree} blocked=${p8412Blocked}`);
+  check('#2958 8412 tiền lệ ngoại nhóm (8501/8406..8414/8481/4016/8484): 0 chốt sai vào 8412 và 3609/TB-TCHQ bị chặn', out8412Count >= 48 && out8412Wrong === 0 && hit3609Rejected >= 3, `n=${out8412Count} wrong=${out8412Wrong} 3609=${hit3609Rejected}`);
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
