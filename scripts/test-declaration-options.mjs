@@ -10,7 +10,7 @@ process.env.HS_CLASSIFY_CROSSCHECK = '0';
 process.env.HS_ACCESS_LOG = '0';
 console.error = () => {}; console.warn = () => {};
 
-const { buildDeclarationOptions, detectMainMaterial } = require('../lib/declaration-options.js');
+const { buildDeclarationOptions, detectMainMaterial, isPartLike, laNhanhMayXeHoanChinh } = require('../lib/declaration-options.js');
 const { taxData } = require('../lib/data.js');
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${x}`); } };
@@ -272,6 +272,136 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
     '#243 mục 3.3: 84289090 + "thiết bị nâng hạ nhà xưởng" → theoTenVi dẫn 16/2026/TT-BNV',
     csNangHa?.level === 'NOTICE' && /16\/2026\/TT-BNV/.test(csNangHa?.theoTenVi || ''),
     JSON.stringify(csNangHa),
+  );
+}
+
+// 14. #3067 mục 4: biên từ Unicode trong PART_RE + chốt chặn máy/xe hoàn chỉnh không đưa THEO_VAT_LIEU (73269099…)
+{
+  const moTa3067 = 'trạm nghiền đá di động lắp trên rơ moóc bánh lốp (phễu cấp liệu rung, máy nghiền búa/phản kích dẫn động puli, băng tải ra liệu), không tự hành';
+  const moTa3067MoRong = `${moTa3067}, gắn cố định trên khung kéo thép, có vỏ thép và tấm chắn bảo vệ`;
+  for (const [nhan, hs, ten] of [
+    ['84742011 mô tả gốc #3067', '84742011', moTa3067],
+    ['847420 (6 số) mô tả gốc #3067', '847420', moTa3067],
+    ['84742011 có khung kéo/vỏ thép/tấm chắn bảo vệ', '84742011', moTa3067MoRong],
+    ['847420 (6 số) có khung kéo/vỏ thép/tấm chắn bảo vệ', '847420', moTa3067MoRong],
+  ]) {
+    const opts = buildDeclarationOptions({
+      top: { hs, confidence: 85, reason: 'Trạm nghiền đá di động' },
+      results: [],
+      dossier: { product: { nameVi: ten, material: 'thép' }, decision: 'CHOT' },
+      partTexts: [ten],
+    });
+    check(
+      `#3067 (${nhan}): 0 phương án THEO_VAT_LIEU (không lộ 73269099)`,
+      !opts.some((x) => x.kind === 'THEO_VAT_LIEU' || x.hs === '73269099'),
+      kinds(opts),
+    );
+  }
+
+  // Máy/xe hoàn chỉnh khác Ch.84/85/87/90 có nhắc khung/vỏ/bảo vệ → 0 THEO_VAT_LIEU
+  for (const [nhan, hs, ten] of [
+    ['Ch.84 máy nén khí vỏ thép', '84148049', 'máy nén khí trục vít có vỏ thép cách âm và khung đế thép'],
+    ['Ch.85 máy biến áp vỏ thép', '85043319', 'máy biến áp khô 3 pha có vỏ thép bảo vệ'],
+    ['Ch.87 rơ moóc khung xương thép', '87163999', 'rơ moóc sàn phẳng khung xương thép tải trọng 30 tấn'],
+    ['Ch.90 máy đo kiểm vỏ thép', '90318090', 'máy đo tọa độ 3D có vỏ thép bảo vệ và khung đế gang'],
+  ]) {
+    const opts = buildDeclarationOptions({
+      top: { hs, confidence: 84, reason: nhan },
+      results: [],
+      dossier: { product: { nameVi: ten, material: 'thép' }, decision: 'CHOT' },
+    });
+    check(
+      `#3067 máy hoàn chỉnh (${nhan}): 0 THEO_VAT_LIEU`,
+      !opts.some((x) => x.kind === 'THEO_VAT_LIEU'),
+      kinds(opts),
+    );
+  }
+
+  // Hàng ngoài Ch.84–90 có form hoàn chỉnh (nồi inox có nắp kính) → 0 THEO_VAT_LIEU
+  const optsNoi = buildDeclarationOptions({
+    top: { hs: '73239310', confidence: 85, reason: 'nồi inox' },
+    results: [],
+    dossier: { product: { nameVi: 'nồi inox 3 đáy có nắp kính', material: 'inox 304', form: 'hoàn chỉnh' }, decision: 'CHOT' },
+  });
+  check(
+    '#3067 ngoài Ch.84–90 form hoàn chỉnh (73239310 nồi inox có nắp kính): 0 THEO_VAT_LIEU',
+    !optsNoi.some((x) => x.kind === 'THEO_VAT_LIEU'),
+    kinds(optsNoi),
+  );
+
+  // Biên từ Unicode trong PART_RE: không bắt nhầm từ chứa âm ghép, bắt đúng từ độc lập có dấu
+  const amGia = ['bánh lốp', 'mút xốp', 'cốp sau', 'bệnh viện', 'vỏi'];
+  check(
+    '#3067 biên từ Unicode: false cho bánh lốp / mút xốp / cốp sau / bệnh viện / vỏi',
+    amGia.every((t) => isPartLike({ product: { nameVi: t } }) === false),
+    JSON.stringify(amGia.map((t) => [t, isPartLike({ product: { nameVi: t } })])),
+  );
+  const tuBoPhan = ['tấm ốp', 'vỏ máy', 'bệ máy', 'đồ gá', 'tấm đế', 'nắp che'];
+  check(
+    '#3067 biên từ Unicode: true cho tấm ốp / vỏ máy / bệ máy / đồ gá / tấm đế / nắp che',
+    tuBoPhan.every((t) => isPartLike({ product: { nameVi: t } }) === true),
+    JSON.stringify(tuBoPhan.map((t) => [t, isPartLike({ product: { nameVi: t } })])),
+  );
+
+  // Giữ nguyên 100 phần trăm các ca bộ phận thật + ca AI lỡ xếp nhầm bộ phận vào nhánh máy
+  const optsLeap8708 = buildDeclarationOptions({
+    top: { hs: '87089962', confidence: 85, reason: 'Tấm bảo vệ gầm/pin xe Leapmotor C11' },
+    results: [],
+    dossier: { product: { nameVi: 'tấm bảo vệ gầm pin xe điện', material: 'thép mangan' }, decision: 'CHOT' },
+    partTexts: ['零跑C11电池底盘护板'],
+  });
+  check(
+    '#3067 giữ bộ phận thật: Leapmotor 87089962 vẫn có 73269099 THEO_VAT_LIEU',
+    optsLeap8708.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'),
+    kinds(optsLeap8708),
+  );
+
+  const optsBoPhan8474 = buildDeclarationOptions({
+    top: { hs: '84749000', confidence: 84, reason: 'Bộ phận máy nghiền đá' },
+    results: [],
+    dossier: { product: { nameVi: 'tấm lót thép mangan dùng cho máy nghiền đá', material: 'thép mangan' }, decision: 'CHOT' },
+  });
+  check(
+    '#3067 giữ bộ phận thật: 84749000 tấm lót máy nghiền đá vẫn có 73269099 THEO_VAT_LIEU',
+    optsBoPhan8474.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'),
+    kinds(optsBoPhan8474),
+  );
+
+  const optsAiXepNham = buildDeclarationOptions({
+    top: { hs: '84742011', confidence: 78, reason: 'AI lỡ xếp nhầm tấm lót vào nhánh máy nghiền' },
+    results: [],
+    dossier: { product: { nameVi: 'Tấm lót buồng nghiền bằng thép mangan cho máy nghiền đá', material: 'thép mangan' }, decision: 'DE_XUAT' },
+  });
+  check(
+    '#3067 ca AI lỡ xếp nhầm bộ phận vào nhánh máy (84742011 + đầu danh từ Tấm lót): vẫn trả 73269099 THEO_VAT_LIEU',
+    optsAiXepNham.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'),
+    kinds(optsAiXepNham),
+  );
+
+  // Kiểm trực tiếp laNhanhMayXeHoanChinh
+  const dungMay = ['84742011', '847420', '84148049', '85044090', '87164000'];
+  const khongPhaiMay = ['84749000', '84314990', '87082999', '87169099', '85049090', '84819090', '73239310'];
+  check(
+    '#3067 laNhanhMayXeHoanChinh: true cho 84742011/847420/84148049/85044090/87164000',
+    dungMay.every((h) => laNhanhMayXeHoanChinh(h) === true),
+    JSON.stringify(dungMay.map((h) => [h, laNhanhMayXeHoanChinh(h)])),
+  );
+  check(
+    '#3067 laNhanhMayXeHoanChinh: false cho 84749000/84314990/87082999/87169099/85049090/84819090/73239310',
+    khongPhaiMay.every((h) => laNhanhMayXeHoanChinh(h) === false),
+    JSON.stringify(khongPhaiMay.map((h) => [h, laNhanhMayXeHoanChinh(h)])),
+  );
+
+  // Kiểm ReDoS: 40.000 từ lặp chạy dưới 2000 ms
+  const chuoiDai = 'bánh lốp mút xốp cốp sau '.repeat(10000);
+  const t0 = Date.now();
+  const kqDai = isPartLike({ product: { nameVi: chuoiDai, form: 'hoàn chỉnh' }, topHs: '84742011', texts: [chuoiDai] });
+  const kqDai2 = isPartLike({ product: { nameVi: chuoiDai } });
+  const ms = Date.now() - t0;
+  check(
+    `#3067 chống ReDoS: 40.000 từ lặp kết thúc trong ${ms} ms (< 2000 ms) và trả false`,
+    ms < 2000 && kqDai === false && kqDai2 === false,
+    JSON.stringify({ ms, kqDai, kqDai2 }),
   );
 }
 
