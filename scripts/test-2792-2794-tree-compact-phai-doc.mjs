@@ -408,4 +408,60 @@ kiem(
     && !JSON.stringify(r85044090Sum.body.phaiDoc).includes('"trich"'),
 );
 
+// ── 6. Issue #3086: /api/tree?gon=1 trả theo bậc kế tiếp (không đổ anhEm ở nút có con) ──
+const r8536Def = await callTree({ hs: '8536' });
+const r8536Gon = await callTree({ hs: '8536', gon: '1' });
+const r8536Cmp = await callTree({ hs: '8536', compact: '1' });
+const r8536GonRaw = JSON.stringify(r8536Gon.body);
+kiem(
+  `#3086 tree 8536 gon=1 mở bậc kế tiếp (${r8536Def.bytes} B -> ${r8536Gon.bytes} B, ${r8536GonRaw.length} ky tu < 3.500), bỏ anhEm, giữ soAnhEm và con`,
+  r8536Gon.status === 200
+    && r8536Gon.body.compact === true
+    && r8536GonRaw === JSON.stringify(r8536Cmp.body)
+    && r8536GonRaw.length < 3500
+    && r8536Gon.body.anhEm === undefined
+    && Number.isInteger(r8536Gon.body.soAnhEm)
+    && r8536Gon.body.soAnhEm > 0
+    && Array.isArray(r8536Gon.body.con)
+    && r8536Gon.body.con.length === r8536Def.body.con.length
+    && !r8536GonRaw.includes('AI_CHUA_KIEM'),
+);
+
+const r7307GonOnly = await callTree({ hs: '7307', gon: '1' });
+const r7307GonRaw = JSON.stringify(r7307GonOnly.body);
+kiem(
+  `#3086 tree 7307 gon=1 mở bậc kế tiếp (${r7307GonRaw.length} ky tu < 2.000), bỏ anhEm, giữ soAnhEm và 3 con`,
+  r7307GonOnly.status === 200
+    && r7307GonRaw.length < 2000
+    && r7307GonOnly.body.anhEm === undefined
+    && r7307GonOnly.body.soAnhEm > 0
+    && r7307GonOnly.body.con.length === 3
+    && !r7307GonRaw.includes('AI_CHUA_KIEM'),
+);
+
+const r85ChGon = await callTree({ hs: '85', gon: '1' });
+kiem(
+  '#3086 tree cấp chương (85) gon=1: bỏ mảng anhEm, giữ soAnhEm và các nhóm 4 số con',
+  r85ChGon.status === 200
+    && r85ChGon.body.compact === true
+    && r85ChGon.body.anhEm === undefined
+    && r85ChGon.body.soAnhEm > 0
+    && Array.isArray(r85ChGon.body.con)
+    && r85ChGon.body.con.length > 0
+    && r85ChGon.body.con[0].cap === 4,
+);
+
+const r85044090Gon = await callTree({ hs: '85044090', gon: '1' });
+kiem(
+  '#3086 tree lá 8 số (85044090) gon=1: giữ anhEm gọn (<= 20), không có soAnhEm, giữ loaiKhac sạch AI_CHUA_KIEM',
+  r85044090Gon.status === 200
+    && Array.isArray(r85044090Gon.body.anhEm)
+    && r85044090Gon.body.anhEm.length > 0
+    && r85044090Gon.body.anhEm.length <= 20
+    && r85044090Gon.body.soAnhEm === undefined
+    && r85044090Gon.body.con.length === 0
+    && Boolean(r85044090Gon.body.loaiKhac)
+    && !JSON.stringify(r85044090Gon.body).includes('AI_CHUA_KIEM'),
+);
+
 xong();

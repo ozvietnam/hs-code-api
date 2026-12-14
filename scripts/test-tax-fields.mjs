@@ -5,7 +5,12 @@ import { createRequire } from 'module';
 import { normalizeUnit } from './normalize-units.mjs';
 const require = createRequire(import.meta.url);
 const { taxData } = require('../lib/data');
-const { mapTaxLookup } = require('../lib/tax-mapper');
+const { mapTaxLookup, laThamSoGon, mapSearchPayloadGon, mapTaxPayloadGon, mapTreePayloadGon, mapClassifyPayloadGon, mapDescribePayloadGon } = require('../lib/tax-mapper');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const rootDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 let pass = 0, fail = 0;
 const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, console.log(`FAIL ${n}`, d === undefined ? '' : JSON.stringify(d))); };
@@ -19,6 +24,422 @@ check(`mọi dòng hạn ngạch (${quotaRows.length}) đều tách được s�
 const q = mapTaxLookup('17011200').tariffQuota;
 check('17011200: 25% trong / 80% ngoài hạn ngạch', q?.mfnInQuota === 25 && q?.mfnOutQuota === 80);
 check('mã thường không có tariffQuota', !mapTaxLookup('84137011').tariffQuota);
+
+// ── Issue #3086: Hợp đồng & ca ngược cho phản hồi gọn (`gon=1` / `compact=1`) ──
+const savedEnv = {
+  HS_API_TOKEN: process.env.HS_API_TOKEN,
+  HS_SERVICE_TOKENS: process.env.HS_SERVICE_TOKENS,
+  HS_CLASSIFY_CROSSCHECK: process.env.HS_CLASSIFY_CROSSCHECK,
+  HS_ACCESS_LOG: process.env.HS_ACCESS_LOG,
+  HS_DATABASE_URL: process.env.HS_DATABASE_URL,
+  HS_GHEP_CHUOI: process.env.HS_GHEP_CHUOI,
+  HS_CLASSIFY_CACHE: process.env.HS_CLASSIFY_CACHE,
+  ZAI_API_KEY: process.env.ZAI_API_KEY,
+  MIC_OFF: process.env.MIC_OFF,
+};
+delete process.env.HS_API_TOKEN;
+process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong-3086';
+process.env.HS_CLASSIFY_CROSSCHECK = '0';
+process.env.HS_ACCESS_LOG = '0';
+process.env.MIC_OFF = '1';
+delete process.env.HS_DATABASE_URL;
+delete process.env.HS_GHEP_CHUOI;
+delete process.env.ZAI_API_KEY;
+
+const llmTier = require('../lib/llm-tier.js');
+const origCallLLMJson = llmTier.callLLMJson;
+const origConsoleError = console.error;
+const origConsoleWarn = console.warn;
+
+let llmCalls = 0;
+let mockMode = 'classify';
+llmTier.callLLMJson = async (system) => {
+  llmCalls += 1;
+  const sys = String(system || '');
+  if (mockMode === 'describe') {
+    return {
+      model: 'stub-desc',
+      provider: 'stub',
+      json: {
+        declaration: {
+          tenHang: 'Bộ chuyển mạch thyristor bù công suất phản kháng',
+          xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+          donViTinh: 'chiếc',
+          tinhTrang: 'Mới 100 phan tram',
+          nhanHieu: 'Chint',
+          model: 'JKL5C',
+          thongSoKyThuat: ['400VAC', '160A'],
+          thanhPhanCauTao: 'nhựa kỹ thuật, bán dẫn thyristor',
+          congDung: 'đóng cắt tụ bù công suất phản kháng',
+        },
+      },
+    };
+  }
+  if (sys.includes('mã HS 4 số')) return { provider: 'stub', model: 'stub', json: { headings: ['8536', '8504'] } };
+  if (sys.includes('DỮ KIỆN HÀNG HÓA')) return { provider: 'stub', model: 'stub', json: { tenHangVi: 'Bộ chuyển mạch thyristor', banChat: 'đóng cắt tụ bù' } };
+  return {
+    provider: 'stub',
+    model: 'stub',
+    json: {
+      results: [{ hs: '85365059', confidence: 88, reason: 'Công tắc điện tử xoay chiều dùng thyristor ghép quang, dòng 160A.' }],
+      missing: [],
+    },
+  };
+};
+
+const { buildTaxLookup } = require('../lib/tax-lookup.js');
+const { normalizeDocCode } = require('../lib/legal-docs.js');
+const cc = require('../lib/classify-cache.js');
+const searchHandler = require('../api/search.js');
+const taxHandler = require('../api/tax.js');
+const datasetHandler = require('../api/dataset.js');
+const classifyHandler = require('../api/classify.js');
+const describeHandler = require('../api/describe.js');
+
+function mkRes() {
+  return {
+    _s: 200,
+    _j: null,
+    _h: {},
+    statusCode: 200,
+    setHeader(k, v) { this._h[k] = v; },
+    getHeader(k) { return this._h[k]; },
+    removeHeader(k) { delete this._h[k]; },
+    status(c) { this._s = c; this.statusCode = c; return this; },
+    json(p) { this._j = p; return this; },
+    end() { return this; },
+  };
+}
+
+function stripVolatile(v) {
+  if (Array.isArray(v)) return v.map(stripVolatile);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k of Object.keys(v).sort()) {
+      if (k === 'ms' || k === 'phases' || k === 'llmTungVong' || /Ms$/.test(k)) continue;
+      o[k] = stripVolatile(v[k]);
+    }
+    return o;
+  }
+  return v;
+}
+
+function laMaChac(p) {
+  const r = Array.isArray(p?.results) ? p.results[0] : null;
+  return Boolean(
+    p?.status === 'RESOLVED_BY_TABLE'
+    && r
+    && String(r.hs || '').length === 8
+    && r.duKien !== true
+    && p.review?.needed !== true
+    && p.degraded !== true
+    && p.crossCheck?.secondDegraded !== true
+    && !p.engine?.error
+    && !p.llmError,
+  );
+}
+
+try {
+  console.error = () => {};
+  console.warn = () => {};
+
+  // 1. laThamSoGon — giá trị bật, tắt và ưu tiên compact trước gon
+  check(
+    '#3086 laThamSoGon: nhận đúng 1/true/on và boolean true',
+    laThamSoGon(true, undefined) === true
+      && laThamSoGon('1', undefined) === true
+      && laThamSoGon('true', undefined) === true
+      && laThamSoGon('ON', undefined) === true
+      && laThamSoGon(undefined, '1') === true
+      && laThamSoGon(undefined, true) === true
+      && laThamSoGon(undefined, 'ON') === true
+      && laThamSoGon('', '1') === true
+      && laThamSoGon('  ', 'true') === true
+      && laThamSoGon(null, '1') === true,
+  );
+  check(
+    '#3086 laThamSoGon: trả false cho rỗng/0/false/off/giá trị lạ và ưu tiên compact=0 thắng gon=1',
+    laThamSoGon(undefined, undefined) === false
+      && laThamSoGon(null, null) === false
+      && laThamSoGon('0', undefined) === false
+      && laThamSoGon('false', undefined) === false
+      && laThamSoGon('off', undefined) === false
+      && laThamSoGon(false, undefined) === false
+      && laThamSoGon(undefined, '0') === false
+      && laThamSoGon(undefined, 'false') === false
+      && laThamSoGon(undefined, 'off') === false
+      && laThamSoGon(undefined, 'yes') === false
+      && laThamSoGon('0', '1') === false
+      && laThamSoGon('false', '1') === false
+      && laThamSoGon(false, true) === false
+      && laThamSoGon('1', '0') === true
+      && laThamSoGon(true, false) === true,
+  );
+
+  // 2. GET /api/search — mặc định == gon=0, gọn < 6000, nhấc vatReduction/tradeTerms, 0 AI_CHUA_KIEM, không mutate
+  {
+    const qThy = 'bộ chuyển mạch thyristor bù công suất phản kháng';
+    const rDef = mkRes();
+    const rOff = mkRes();
+    const rCmp0Gon1 = mkRes();
+    const rGon = mkRes();
+    await searchHandler({ method: 'GET', url: '/api/search', query: { q: qThy, limit: '6' }, headers: {} }, rDef);
+    await searchHandler({ method: 'GET', url: '/api/search', query: { q: qThy, limit: '6', gon: '0' }, headers: {} }, rOff);
+    await searchHandler({ method: 'GET', url: '/api/search', query: { q: qThy, limit: '6', compact: '0', gon: '1' }, headers: {} }, rCmp0Gon1);
+    await searchHandler({ method: 'GET', url: '/api/search', query: { q: qThy, limit: '6', gon: '1' }, headers: {} }, rGon);
+    const sDef = JSON.stringify(rDef._j);
+    const sGon = JSON.stringify(rGon._j);
+    check('#3086 search: mặc định trùng từng byte với gon=0 và compact=0&gon=1', sDef === JSON.stringify(rOff._j) && sDef === JSON.stringify(rCmp0Gon1._j));
+    check('#3086 search thyristor limit=6 gon=1: dưới 6.000 ký tự, gon=true, 0 AI_CHUA_KIEM', rGon._j.gon === true && sGon.length < 6000 && !sGon.includes('AI_CHUA_KIEM'), { len: sGon.length });
+    check(
+      '#3086 search gon=1: nhấc vatReduction & tradeTerms lên đầu phản hồi, từng item chỉ giữ tham chiếu tradeTermId và breadcrumb.trailVi không còn levels',
+      Boolean(rGon._j.vatReduction)
+        && rGon._j.results.every((it) => it.vatReduction === undefined)
+        && Array.isArray(rGon._j.tradeTerms)
+        && rGon._j.tradeTerms.length === 1
+        && Boolean(rGon._j.results[0]?.tradeTerm?.tradeTermId)
+        && rGon._j.results[0]?.tradeTerm?.sourceVi === undefined
+        && rGon._j.results.every((it) => typeof it.breadcrumb?.trailVi === 'string' && it.breadcrumb?.levels === undefined && it.breadcrumb?.scopeVi === undefined),
+    );
+    check(
+      '#3086 search gon=1: confusionAlerts <= 3 có essenceTestVi nguyên văn, avoidedCodes <= 5 + avoidedTotal, giữ clarifyingQuestionsVi và decisions',
+      (rGon._j.confusionAlerts || []).length >= 1
+        && (rGon._j.confusionAlerts || []).length <= 3
+        && Boolean(rGon._j.confusionAlerts[0]?.essenceTestVi)
+        && (rGon._j.avoidedCodes || []).length <= 5
+        && rGon._j.avoidedTotal === rDef._j.avoidedTotal
+        && JSON.stringify(rGon._j.clarifyingQuestionsVi) === JSON.stringify(rDef._j.clarifyingQuestionsVi)
+        && Array.isArray(rGon._j.decisions)
+        && rGon._j.decisions.length === rDef._j.decisions.length,
+    );
+    const snapDef = JSON.stringify(rDef._j);
+    mapSearchPayloadGon(rDef._j);
+    check('#3086 mapSearchPayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(rDef._j) === snapDef);
+
+    const rLow = mkRes();
+    await searchHandler({ method: 'GET', url: '/api/search', query: { q: 'trạm sạc xe điện xyz999', limit: '6', gon: '1' }, headers: {} }, rLow);
+    check('#3086 search lowConfidence gon=1: vẫn gắn gon=true', rLow._s === 200 && rLow._j?.gon === true);
+  }
+
+  // 3. GET /api/tax & buildTaxLookup — mặc định == gon=0, < 6000, khử trùng legalDocs 1 lần, giữ Ch.98 / hạn ngạch / MFN tạm / 6 số / không nhiễm bản đầy đủ
+  {
+    const rDef = mkRes();
+    const rOff = mkRes();
+    const rBodyGonIgnored = mkRes();
+    const rGon = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN' }, headers: {} }, rDef);
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN', gon: '0' }, headers: {} }, rOff);
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN' }, headers: {}, body: { gon: true } }, rBodyGonIgnored);
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN', gon: '1' }, headers: {} }, rGon);
+    const sDef = JSON.stringify(rDef._j);
+    const sGon = JSON.stringify(rGon._j);
+    check('#3086 tax 85365099: mặc định trùng từng byte với gon=0 và bỏ qua body.gon (an toàn khóa đệm URL CDN)', sDef === JSON.stringify(rOff._j) && sDef === JSON.stringify(rBodyGonIgnored._j));
+    check('#3086 tax 85365099 gon=1: dưới 6.000 ký tự, gon=true, 0 AI_CHUA_KIEM, bỏ warnings/legalBasisRegistry/policyProcedures', rGon._j.gon === true && sGon.length < 6000 && !sGon.includes('AI_CHUA_KIEM') && rGon._j.warnings === undefined && rGon._j.legalBasisRegistry === undefined && rGon._j.policyProcedures === undefined, { len: sGon.length });
+
+    const docKeys = (rGon._j.legalDocs || []).map((d) => normalizeDocCode(d.code) || d.code.toUpperCase());
+    check('#3086 tax 85365099 gon=1: legalDocs khử trùng đúng 1 lần theo số hiệu chuẩn hóa và giữ đủ trường thuế/chính sách Lễ tân', docKeys.length > 0 && new Set(docKeys).size === docKeys.length && rGon._j.taxNkPreferential === rDef._j.taxNkPreferential && rGon._j.acfta?.forOrigin?.eligible === rDef._j.acfta?.forOrigin?.eligible && rGon._j.fta?.totNhat?.rate === rDef._j.fta?.totNhat?.rate && Boolean(rGon._j.canCu?.mfn) && (rGon._j.policyLines || []).every((l, i) => l.text === rDef._j.policyLines[i].text));
+
+    // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
+    const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
+    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
+    const snapTax = JSON.stringify(fullAfter);
+    mapTaxPayloadGon(fullAfter);
+    check('#3086 mapTaxPayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(fullAfter) === snapTax);
+
+    // Ch.98 mappedHs, hạn ngạch 17011200 (kể cả khử trùng 12/2018/TT-BTC vs TT-BCT), MFN tạm thời 27073000, policyByName 90049010
+    const gCh98 = buildTaxLookup('98041500', { origin: 'CN', gon: true });
+    check('#3086 tax Ch.98 (98041500) gon=1: giữ nguyên mappedHs', gCh98.gon === true && gCh98.mappedHs?.hsCode === '03061500');
+
+    const gQuota = buildTaxLookup('17011200', { origin: 'CN', gon: true });
+    const qKeys = (gQuota.legalDocs || []).map((d) => normalizeDocCode(d.code) || d.code.toUpperCase());
+    check('#3086 tax 17011200 gon=1: giữ tariffQuota (25/80), < 6.000 ký tự, 0 văn bản lặp trong legalDocs', gQuota.tariffQuota?.mfnInQuota === 25 && gQuota.tariffQuota?.mfnOutQuota === 80 && JSON.stringify(gQuota).length < 6000 && new Set(qKeys).size === qKeys.length, { len: JSON.stringify(gQuota).length, qKeys });
+
+    const gMfnTmp = buildTaxLookup('27073000', { origin: 'CN', now: '2026-04-01', gon: true });
+    check('#3086 tax 27073000 gon=1: giữ nguyên mfnTemporary khi đang hiệu lực', gMfnTmp.gon === true && gMfnTmp.mfnTemporary?.rate === '0' && gMfnTmp.mfnTemporary?.baseRate === '3');
+
+    const gByName = buildTaxLookup('90049010', { origin: 'CN', name: 'kính thuốc gọng nhựa', gon: true });
+    check('#3086 tax 90049010 gon=1: giữ policyByName tham chiếu docCode có trong legalDocs', Array.isArray(gByName.policyByName) && gByName.policyByName.length > 0 && gByName.legalDocs.some((d) => d.code === gByName.policyByName[0].docCode));
+
+    // Mã 6 số 940521&gon=1: nhấc vatReduction chung lên đầu
+    const gSub6 = buildTaxLookup('940521', { origin: 'CN', gon: true });
+    check('#3086 tax mã 6 số (940521&gon=1): found=false, isSubheading=true, nhấc vatReduction lên đầu và giữ đủ thuế + policyLevel', gSub6.found === false && gSub6.gon === true && gSub6.isSubheading === true && Boolean(gSub6.vatReduction) && gSub6.relatedHsCodes.length >= 2 && gSub6.relatedHsCodes.every((x) => x.vatReduction === undefined && x.taxNkPreferential != null && typeof x.policyLevel === 'string'));
+
+    // Mã không tồn tại 99999999&gon=1: trả nguyên found=false
+    const r404Def = mkRes();
+    const r404Gon = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '99999999' }, headers: {} }, r404Def);
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '99999999', gon: '1' }, headers: {} }, r404Gon);
+    check('#3086 tax mã không tồn tại (99999999&gon=1): trả nguyên trạng 404 như mặc định', r404Gon._s === 404 && JSON.stringify(r404Gon._j) === JSON.stringify(r404Def._j));
+  }
+
+  // 4. GET /api/tree — bậc kế tiếp (8536/7307 không đổ anhEm, lá 85044090 giữ anhEm <= 20)
+  {
+    const r8536 = mkRes();
+    const rLeaf = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/tree', query: { resource: 'hs_tree', hs: '8536', gon: '1' }, headers: {} }, r8536);
+    await datasetHandler({ method: 'GET', url: '/api/tree', query: { resource: 'hs_tree', hs: '85044090', gon: '1' }, headers: {} }, rLeaf);
+    check('#3086 tree 8536 gon=1: chỉ mở bậc kế tiếp (soAnhEm thay cho mảng anhEm, < 3.500 ký tự, 0 AI_CHUA_KIEM)', r8536._j.compact === true && r8536._j.anhEm === undefined && r8536._j.soAnhEm > 0 && r8536._j.con.length > 0 && JSON.stringify(r8536._j).length < 3500 && !JSON.stringify(r8536._j).includes('AI_CHUA_KIEM'));
+    check('#3086 tree lá 85044090 gon=1: giữ anhEm gọn (<= 20) và loaiKhac sạch AI_CHUA_KIEM', rLeaf._j.compact === true && Array.isArray(rLeaf._j.anhEm) && rLeaf._j.anhEm.length <= 20 && rLeaf._j.con.length === 0 && Boolean(rLeaf._j.loaiKhac) && !JSON.stringify(rLeaf._j).includes('AI_CHUA_KIEM'));
+    const treeCtx = { node: { id: '8536', cap: 4, tenVi: 'Nhom 8536' }, ancestors: [], siblings: [{ id: '8535', cap: 4, tenVi: 'Nhom 8535' }], children: [{ id: '853650', cap: 6, tenVi: 'PN' }], labelOf: (x) => x.tenVi, taxData };
+    const snapTree = JSON.stringify(treeCtx);
+    mapTreePayloadGon(treeCtx);
+    check('#3086 mapTreePayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(treeCtx) === snapTree);
+  }
+
+  // 5. POST /api/classify — mặc định == gon=0, cache isolation, HS_GHEP_CHUOI, hợp đồng laMaChac trên toàn bộ mẫu
+  {
+    mockMode = 'classify';
+    const bodyBase = { tenHang: 'Bộ chuyển mạch thyristor bù công suất phản kháng 400VAC 160A', chatLieu: 'nhựa kỹ thuật', congDung: 'đóng cắt tụ bù' };
+    const authHdr = { authorization: 'Bearer khoa-cong-3086' };
+
+    const rDef = mkRes();
+    const rOff = mkRes();
+    await classifyHandler({ method: 'POST', url: '/api/classify', query: {}, headers: authHdr, body: bodyBase }, rDef);
+    await classifyHandler({ method: 'POST', url: '/api/classify', query: { gon: '0' }, headers: authHdr, body: bodyBase }, rOff);
+    check('#3086 classify: mặc định khớp từng byte với gon=0 (bỏ trường thời gian ms/phases)', rDef._s === 200 && JSON.stringify(stripVolatile(rDef._j)) === JSON.stringify(stripVolatile(rOff._j)));
+
+    // (a) Ca ngược cache: classify gon=1 KHÔNG làm nhiễm classify_cache; lượt sau không gon nhận bản đầy đủ từ cache (0 LLM thêm)
+    const cacheStore = new Map();
+    const mockDb = {
+      async query(sql, params) {
+        const s = String(sql);
+        if (/SELECT phan_hoi FROM classify_cache/i.test(s)) {
+          const hit = cacheStore.get(`${params[0]}|${params[1]}`);
+          return { rows: hit ? [{ phan_hoi: JSON.parse(hit) }] : [] };
+        }
+        if (/INSERT INTO classify_cache/i.test(s)) {
+          cacheStore.set(`${params[0]}|${params[1]}`, params[2]);
+          return { rows: [] };
+        }
+        return { rows: [] };
+      },
+    };
+    process.env.HS_CLASSIFY_CACHE = 'on';
+    cc.ganDbChoTest(mockDb);
+    try {
+      llmCalls = 0;
+      const rColdGon = mkRes();
+      await classifyHandler({ method: 'POST', url: '/api/classify', query: {}, headers: authHdr, body: { ...bodyBase, gon: true } }, rColdGon);
+      const callsAfterCold = llmCalls;
+      const rHitFull = mkRes();
+      await classifyHandler({ method: 'POST', url: '/api/classify', query: {}, headers: authHdr, body: bodyBase }, rHitFull);
+      const rHitGon = mkRes();
+      await classifyHandler({ method: 'POST', url: '/api/classify', query: { gon: '1' }, headers: authHdr, body: bodyBase }, rHitGon);
+      const storedRaw = [...cacheStore.values()][0] || '';
+      check(
+        '#3086 CA NGƯỢC classify_cache: gon=1 không làm nhiễm cache — cache lưu bản đầy đủ, lượt sau không gon nhận bản đầy đủ + cached=true (0 LLM thêm)',
+        rColdGon._s === 200
+          && rColdGon._j.gon === true
+          && rColdGon._j.soTay === undefined
+          && rColdGon._j.usage === undefined
+          && !storedRaw.includes('"gon":true')
+          && storedRaw.includes('"soTay"')
+          && rHitFull._s === 200
+          && rHitFull._j.cached === true
+          && rHitFull._j.gon === undefined
+          && Boolean(rHitFull._j.soTay)
+          && Array.isArray(rHitFull._j.usage)
+          && rHitGon._s === 200
+          && rHitGon._j.cached === true
+          && rHitGon._j.gon === true
+          && rHitGon._j.soTay === undefined
+          && llmCalls === callsAfterCold,
+        { callsAfterCold, llmCalls, cachedFull: rHitFull._j?.cached, gonFull: rHitFull._j?.gon },
+      );
+    } finally {
+      cc.ganDbChoTest(null);
+      delete process.env.HS_CLASSIFY_CACHE;
+    }
+
+    // (b) Ca ngược HS_GHEP_CHUOI: cong-oz gửi { tenHang, gon: true } vẫn đi đúng qua thuocKenhChuTuDo (0 LLM)
+    process.env.HS_GHEP_CHUOI = 'on';
+    try {
+      const beforeGcCalls = llmCalls;
+      const rGcGon = mkRes();
+      await classifyHandler(
+        { method: 'POST', url: '/api/classify', query: {}, headers: authHdr, body: { tenHang: 'Thép không hợp kim cán phẳng', gon: true } },
+        rGcGon,
+      );
+      check(
+        '#3086 CA NGƯỢC HS_GHEP_CHUOI: cong-oz gửi { tenHang, gon: true } vẫn qua thuocKenhChuTuDo, trả NEED_FACTS + gon=true + ghepChuoi gọn (0 LLM)',
+        rGcGon._s === 200
+          && rGcGon._j.gon === true
+          && rGcGon._j.status === 'NEED_FACTS'
+          && rGcGon._j.nextAction?.type === 'ASK_USER'
+          && rGcGon._j.nextAction?.questions?.[0]?.factKeyNguon === 'ghep-chuoi'
+          && rGcGon._j.ghepChuoi?.loiRa === 'DUNG_HOI'
+          && rGcGon._j.ghepChuoi?.nhomDaXet === undefined
+          && llmCalls === beforeGcCalls,
+        { status: rGcGon._j?.status, ghepChuoi: rGcGon._j?.ghepChuoi, deltaLlm: llmCalls - beforeGcCalls },
+      );
+    } finally {
+      delete process.env.HS_GHEP_CHUOI;
+    }
+
+    // (c) Hợp đồng laMaChac trên TẤT CẢ mẫu docs/hop-dong/mau/ket-qua-phan-loai.json
+    const mauTep = JSON.parse(fs.readFileSync(path.join(rootDir, 'docs/hop-dong/mau/ket-qua-phan-loai.json'), 'utf8'));
+    const mauList = (mauTep.mau || []).filter((m) => m.httpStatus !== 503);
+    const allMatch = mauList.every((m) => {
+      const full = m.phanHoi || {};
+      const snap = JSON.stringify(full);
+      const gon = mapClassifyPayloadGon(full);
+      if (JSON.stringify(full) !== snap) return false;
+      const okChac = laMaChac(full) === laMaChac(gon);
+      const okStatus = full.status === gon.status && full.canCuPhapLy?.trangThai === gon.canCuPhapLy?.trangThai;
+      const okNext = full.nextAction?.type === gon.nextAction?.type && (full.nextAction?.questions || []).length === (gon.nextAction?.questions || []).length;
+      const okAi = !JSON.stringify(gon).includes('AI_CHUA_KIEM');
+      return okChac && okStatus && okNext && okAi;
+    });
+    check(`#3086 classify hợp đồng laMaChac khớp trên tất cả ${mauList.length} mẫu docs/hop-dong/mau/ket-qua-phan-loai.json`, mauList.length >= 10 && allMatch);
+
+    // Lỗi 400 không bị nén bởi gon=1
+    const rErr400 = mkRes();
+    await classifyHandler({ method: 'POST', url: '/api/classify', query: { gon: '1' }, headers: authHdr, body: { tenHang: 'a' } }, rErr400);
+    check('#3086 classify lỗi 400 không bị biến dạng khi gon=1', rErr400._s === 400 && Boolean(rErr400._j?.error) && rErr400._j?.gon === undefined);
+  }
+
+  // 6. POST /api/describe — mặc định == gon=0, gon=1 bỏ usage/chapterFields/fullText/legalBasis, giữ đủ trường
+  {
+    mockMode = 'describe';
+    const authHdr = { authorization: 'Bearer khoa-cong-3086' };
+    const descBody = { hsCode: '85365059', productName: 'Bộ chuyển mạch thyristor bù công suất phản kháng', origin: 'CN', brand: 'Chint', model: 'JKL5C', technicalSpec: '400VAC; 160A', purpose: 'đóng cắt tụ bù' };
+    const rDef = mkRes();
+    const rOff = mkRes();
+    const rGonQ = mkRes();
+    const rGonB = mkRes();
+    await describeHandler({ method: 'POST', url: '/api/describe', query: {}, headers: authHdr, body: descBody }, rDef);
+    await describeHandler({ method: 'POST', url: '/api/describe', query: { gon: '0' }, headers: authHdr, body: descBody }, rOff);
+    await describeHandler({ method: 'POST', url: '/api/describe', query: { gon: '1' }, headers: authHdr, body: descBody }, rGonQ);
+    await describeHandler({ method: 'POST', url: '/api/describe', query: {}, headers: authHdr, body: { ...descBody, gon: true } }, rGonB);
+    check('#3086 describe: mặc định khớp gon=0 (bỏ ms) và query gon=1 khớp body.gon=true', rDef._s === 200 && JSON.stringify(stripVolatile(rDef._j)) === JSON.stringify(stripVolatile(rOff._j)) && JSON.stringify(stripVolatile(rGonQ._j)) === JSON.stringify(stripVolatile(rGonB._j)));
+    check(
+      '#3086 describe gon=1: giữ customsDescription/hsCode/declaration/compliance/trademarkRisk/policyByHs, bỏ usage/fullText/chapterFields/legalBasis',
+      rGonQ._j.gon === true
+        && rGonQ._j.hsCode === '85365059'
+        && rGonQ._j.customsDescription === rDef._j.customsDescription
+        && rGonQ._j.usage === undefined
+        && rGonQ._j.descriptionMeta?.fullText === undefined
+        && rGonQ._j.compliance?.chapterFields === undefined
+        && typeof rGonQ._j.compliance?.valid === 'boolean'
+        && rGonQ._j.trademarkRisk?.matched === true
+        && (rGonQ._j.trademarkRisk?.matches || []).length <= 3
+        && rGonQ._j.trademarkRisk?.legalBasis === undefined
+        && rGonQ._j.policyByHs === rDef._j.contextUsed?.policyByHs
+        && JSON.stringify(rGonQ._j).length < JSON.stringify(rDef._j).length,
+    );
+    const snapDesc = JSON.stringify(rDef._j);
+    mapDescribePayloadGon(rDef._j);
+    check('#3086 mapDescribePayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(rDef._j) === snapDesc);
+  }
+} finally {
+  llmTier.callLLMJson = origCallLLMJson;
+  console.error = origConsoleError;
+  console.warn = origConsoleWarn;
+  for (const [k, v] of Object.entries(savedEnv)) {
+    if (v === undefined) delete process.env[k];
+    else process.env[k] = v;
+  }
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

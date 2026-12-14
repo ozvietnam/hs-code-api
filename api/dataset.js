@@ -772,31 +772,22 @@ module.exports = async function handler(req, res) {
       }
       const n = T.nodeOf(hs);
       if (!n) return res.status(404).json({ found: false, hs, message: 'Mã không có trong biểu thuế / cây' });
+      const { laThamSoGon, mapTreePayloadGon } = require('../lib/tax-mapper');
       const chonThamSo = (a, b) => (a != null && String(a).trim() !== '' ? a : b);
-      const compact = /^(1|true|on)$/i.test(String(chonThamSo(req.query.compact, req.query.gon) ?? '').trim());
+      const compact = laThamSoGon(req.query.compact, req.query.gon);
       const cha = n.parent ? T.nodeOf(n.parent) : null;
       const lk = n.cap === 8 && n.loaiKhac ? rt.loaiKhac(n.id) : null;
       if (compact) {
-        const nutGon = (x) => ({
-          id: x.id,
-          cap: x.cap,
-          ten: T.labelOf(x),
-          tenVi: x.tenVi || null,
-          ...(x.cap === 8 ? { mfn: taxData[x.id]?.mfn ?? null, loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}),
-          ...(x.suyRa ? { suyRa: true } : {}),
-        });
-        return res.status(200).json({
-          found: true,
-          hs: n.id,
-          compact: true,
-          nut: nutGon(n),
-          duongDan: T.ancestorsOf(n.id).map(nutGon),
-          cha: cha ? nutGon(cha) : null,
-          anhEm: T.siblingsOf(n.id).slice(0, 100).map(nutGon),
-          con: n.children.slice(0, 200).map((id) => nutGon(T.nodeOf(id))),
-          ...(n.children.length > 200 ? { conConLai: n.children.length - 200 } : {}),
-          ...(lk ? { loaiKhac: lk } : {}),
-        });
+        return res.status(200).json(mapTreePayloadGon({
+          node: n,
+          parent: cha,
+          ancestors: T.ancestorsOf(n.id),
+          siblings: T.siblingsOf(n.id),
+          children: n.children.map((id) => T.nodeOf(id)).filter(Boolean),
+          loaiKhac: lk,
+          labelOf: T.labelOf,
+          taxData,
+        }));
       }
       const S = require('../lib/hs-tree-sources');
       const nut = (x) => ({ id: x.id, cap: x.cap, ten: T.labelOf(x), tenVi: x.tenVi || null, tenEn: x.tenEn || null, suyRa: Boolean(x.suyRa), ...(x.tenNguon ? { tenNguon: x.tenNguon, tenNguonLoai: 'NGUYEN_VAN' } : {}), ...(x.cap === 8 ? { loaiKhac: Boolean(x.loaiKhac), gach: x.gach } : {}) });

@@ -5,6 +5,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 // Toàn bộ phần làm giàu nằm trong lib/tax-lookup.js — dùng chung với bản tĩnh
 // scripts/build-static.mjs, để hai mặt không bao giờ lệch nhau.
 const { buildTaxLookup } = require('../lib/tax-lookup');
+const { laThamSoGon } = require('../lib/tax-mapper');
 
 module.exports = function handler(req, res) {
   setCors(res, req, { publicRead: true });
@@ -18,6 +19,8 @@ module.exports = function handler(req, res) {
   // Nhận cả query lẫn body (ERP có thể gửi JSON); thiếu thì vẫn khớp bằng tên dòng biểu thuế.
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const { hs, origin } = req.query;
+  // Chỉ đọc compact/gon từ query URL để khóa đệm CDN không bao giờ trộn bản đầy đủ và bản gọn (#3086).
+  const gon = laThamSoGon(req.query.compact, req.query.gon);
   const name = String(req.query.name || body.name || '').trim().slice(0, 500) || null;
   const purpose = String(req.query.purpose || body.purpose || '').trim().slice(0, 500) || null;
   const coAuth = hasAuthorizationHeader(req);
@@ -30,7 +33,7 @@ module.exports = function handler(req, res) {
     });
   }
 
-  const result = buildTaxLookup(hs, { ...(origin ? { origin } : {}), name, purpose });
+  const result = buildTaxLookup(hs, { ...(origin ? { origin } : {}), name, purpose, ...(gon ? { gon: true } : {}) });
   if (!result.found) {
     res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'no-store');
     res?.removeHeader?.('Cache-Tag');

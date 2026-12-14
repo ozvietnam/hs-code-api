@@ -10,6 +10,7 @@ const { validateDisputeInput, soanHoSoGiaiTrinh } = require('../lib/dispute-draf
 const { validateInput: validateSourcingInput, runSourcingAssist } = require('../lib/mkt-sourcing');
 const { acquireServiceSlot } = require('../lib/service-rate-limit');
 const { hoSoApi } = require('../lib/ho-so/api');
+const { laThamSoGon, mapDescribePayloadGon } = require('../lib/tax-mapper');
 
 module.exports = async function handler(req, res) {
   setCors(res, req, { publicRead: true }); // khuyết danh giữ CORS "*" như trước Pha 0; có Authorization thì theo danh sách nguồn
@@ -49,17 +50,22 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  const gon = laThamSoGon(req.query?.compact ?? body?.compact, req.query?.gon ?? body?.gon);
+
   // Khoá dịch vụ có tên nhận thêm `usage` để tính phí; công khai / HS_API_TOKEN thì không (shape không đổi).
   if (serviceCaller(req) !== null) {
     // OZV-754: describe chỉ mang THÔNG TIN HÀNG (tên, mô tả, chất liệu) — withHangHoa: đủ chuỗi dự phòng
     // khi QT bật HS_KHACH_MO_CHUOI_AI; mặc định giữ #237 J1.
     const { result: out, usage } = await withHangHoa(() => withUsage(() => describeProduct(body, { noiBo: laNoiBoOz(req), caller: serviceCaller(req) })));
+    if (gon && out.status === 200) {
+      return res.status(out.status).json(mapDescribePayloadGon(out.json));
+    }
     const json = out.json && typeof out.json === 'object' && !Array.isArray(out.json) ? { ...out.json, usage } : out.json;
     return res.status(out.status).json(json);
   }
   // Lượt công khai / HS_API_TOKEN: đếm chi phí LLM (L0j, #547 — chỉ đếm, không chặn). Shape phản hồi không đổi.
   const out = await demLuotCongKhai('describe', () => describeProduct(body, { noiBo: false }), { req });
-  return res.status(out.status).json(out.json);
+  return res.status(out.status).json(gon && out.status === 200 ? mapDescribePayloadGon(out.json) : out.json);
 };
 
 /**

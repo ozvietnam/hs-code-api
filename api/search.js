@@ -4,7 +4,7 @@ const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { requireAuthUnlessPublic } = require('../lib/public-access');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData } = require('../lib/data');
-const { mapSearchResult } = require('../lib/tax-mapper');
+const { mapSearchResult, laThamSoGon, mapSearchPayloadGon } = require('../lib/tax-mapper');
 const { searchCandidates, detectQueryMaterials } = require('../lib/search-utils');
 const { filterLowConfidence, filterTradeAnchoredTail } = require('../lib/search-low-confidence');
 const { lookupAliases } = require('../lib/hs-aliases');
@@ -187,6 +187,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(kq);
   }
   const onlyCS = cs_only === '1' || cs_only === 'true';
+  const gon = laThamSoGon(req.query.compact, req.query.gon);
   // Dữ kiện tường minh cho bảng quyết định: ?facts={"thicknessMm":2,"form":"coil"}.
   // Câu hỏi ở clarifyingQuestionsVi nói cần thuộc tính nào; ERP trả lời bằng đúng tên đó.
   let facts = null;
@@ -212,13 +213,14 @@ module.exports = async function handler(req, res) {
       hsCode: null,
       lowConfidence: true,
     });
-    return res.status(200).json({
+    const lowPayload = {
       keyword: q,
       total: 0,
       results: [],
       lowConfidence: true,
       suggestionVi: lowConf.suggestionVi,
-    });
+    };
+    return res.status(200).json(gon ? mapSearchPayloadGon(lowPayload) : lowPayload);
   }
   const tatLocDuoiNhieu = req.query.tatLocDuoiNhieu === '1' || req.query.tatLocDuoiNhieu === 'true';
   const tailFiltered = tatLocDuoiNhieu
@@ -354,7 +356,7 @@ module.exports = async function handler(req, res) {
   // Từ điển mâu thuẫn: tên hàng khớp mặt hàng hay bị ấn định lại → tiêu chí phân biệt.
   const confusionAlerts = confusionAlertsFor(q, finalResults.slice(0, 5).map((r) => r.hsCode));
 
-  return res.status(200).json({
+  const payload = {
     keyword: q,
     total: finalResults.length,
     results: finalResults,
@@ -423,7 +425,8 @@ module.exports = async function handler(req, res) {
           },
         }
       : {}),
-  });
+  };
+  return res.status(200).json(gon ? mapSearchPayloadGon(payload) : payload);
 };
 
 module.exports.buildSiblingCodes = buildSiblingCodes;
