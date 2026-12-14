@@ -1069,6 +1069,23 @@ kiem('DONG_GOI_THUOC chặn sạch ca De Morgan ("chưa đóng gói bán lẻ" �
     'Ống tiêm bằng nhựa vô trùng dùng một lần không kèm thuốc',
     'Máy ép viên nén bao phim tự động',
     'Máy đóng gói thuốc theo liều lượng',
+    'Hỗn hợp hoạt chất làm nguyên liệu sản xuất thuốc viên nén',
+    'Nguyên liệu sản xuất thuốc dạng viên nén bao phim',
+    'Bột hỗn hợp dược chất dùng sản xuất thuốc viên nén',
+    'Được sử dụng trong các sản phẩm ở các dạng viên nang cứng, viên nén',
+    'Tá dược dập thẳng dùng sản xuất thuốc viên nén',
+    'Không phải dạng thuốc đóng gói để bán lẻ',
+    'Không phải loại thuốc viên nén',
+    'Thuốc trừ loại thuốc đã đóng gói để bán lẻ',
+    'Thuốc thú y dạng bột không dùng dạng dung dịch tiêm',
+    'Thuốc thú y dạng bột không ở dạng viên nén',
+    'Thuốc thử chẩn đoán đã đóng gói bán lẻ',
+    'Thuốc xịt muỗi đóng gói để bán lẻ',
+    'Thuốc sát trùng bề mặt đã đóng gói bán lẻ',
+    'Thuốc khử trùng chuồng trại đóng gói để bán lẻ',
+    'Thuốc hàn đóng gói để bán lẻ',
+    'Thuốc kích thích sinh trưởng cây trồng đóng gói để bán lẻ',
+    'Thuốc pháo đóng gói bán lẻ',
   ].every((m) => !('DONG_GOI_THUOC' in dk(m).trangThai) && bac(['3003', '3004'], m) === ''));
 
 const KY_VONG_KHONG_TRANG_GIAY = ['4804', '4805', '4807'];
@@ -1145,6 +1162,21 @@ kiem('TRANG_GIAY_VO_CO chặn sạch tranh chấp khai không tráng - giám đ�
     'Giấy tráng ảnh đã phơi sáng chưa tráng',
     'Bánh tráng gạo chưa tráng mè',
     'Máy tráng phủ cao lanh cho giấy cuộn',
+    'Kraft paper, not kaolin-coated',
+    'Paperboard, not clay-coated',
+    'Kraft paper without inorganic-coated surface',
+    'Giấy kraft không có lớp tráng phủ chất vô cơ',
+    'Giấy kraft không qua tráng phủ cao lanh',
+    'Giấy kraft không dùng lớp tráng cao lanh',
+    'Giấy bìa không tráng nhựa PE',
+    'Giấy bìa phủ lớp cao lanh, không tráng nhựa PE',
+    'Giấy in màu không tráng sáp',
+    'Paper not coated with plastic',
+    'Paper not coated with wax',
+    'Giấy bìa một mặt phủ cao lanh, mặt sau không tráng',
+    'Giấy nhám tráng chất vô cơ trên nền giấy kraft',
+    'Chảo nhôm không tráng men đóng hộp giấy kraft',
+    'Thép cuộn không tráng phủ, bọc giấy kraft chống ẩm',
   ].every((m) => !('TRANG_GIAY_VO_CO' in dk(m).trangThai) && bac(['4804', '4805', '4807', '4810', '4811'], m) === ''));
 
 // ── 5k. Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DONG_GOI_THUOC và TRANG_GIAY_VO_CO (quy tắc 6b) ──────
@@ -1163,6 +1195,8 @@ for (const [nhan, mau] of [
   ['giấy tráng lặp', 'giấy tráng phủ một mặt '],
   ['phủ định giấy lặp', 'không phải giấy và bìa đã được tráng phủ '],
   ['coated/uncoated lặp', 'uncoated non-coated paperboard coated or '],
+  ['nguyên liệu thuốc lặp', 'nguyên liệu sản xuất thuốc viên nén không phải dạng thuốc '],
+  ['phủ định tráng vô cơ lặp', 'giấy kraft không có lớp tráng phủ chất vô cơ not kaolin-coated '],
 ]) {
   const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
   const t0 = performance.now();
