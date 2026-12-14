@@ -553,5 +553,28 @@ await test('12. Tuy chon --hoi-mo-buoc-0 va --hoi-mo-ngay-khi-khong-nghia (#3098
   assert.equal(tongPbLuot, sl.soCa);
 });
 
+await test('13. Tuy chon --gop-bac-cay=<N> (#3103): tat giu nguyen dau ra, bat do du so luot, lua chon va do dai nhan', async () => {
+  const optsOff = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=60']);
+  assert.equal('gopBacCay' in optsOff, false);
+  const optsOn = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=60', '--gop-bac-cay=8']);
+  assert.equal(optsOn.gopBacCay, 8);
+  const optsAlias = phanTichThamSo(['--nguoi=TIEN_TRI', '--buoc=60', '--gop-bac=12']);
+  assert.equal(optsAlias.gopBacCay, 12);
+
+  const kqOff = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true });
+  assert.equal('gopBacCay' in kqOff.soLieu, false, 'tat --gop-bac-cay khong duoc gan khoi gopBacCay');
+
+  const kq8 = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 60, choNhomDung: true, gopBacCay: 8 });
+  const sl = kq8.soLieu;
+  assert.deepEqual([sl.chotSai, sl.treo, sl.cauThamChieu, sl.duKienKhongBangChung], [0, 0, 0, 0]);
+  const gb = sl.gopBacCay;
+  assert.ok(gb && gb.tranN === 8);
+  assert.equal(Object.values(gb.phanBoLuotHoi).reduce((a, b) => a + b, 0), sl.soCa);
+  assert.ok(gb.soCauCayBieu > 0 && gb.soCauDaGopBac > 0, 'phai co cau cay bieu da gop bac tren buoc=60');
+  assert.ok(gb.soLuaChonCauCayBieu.trungVi >= 2 && gb.soLuaChonCauCayBieu.lonNhat >= gb.soLuaChonCauCayBieu.trungVi);
+  assert.ok(gb.doDaiNhanCauCayBieu.trungVi > 0 && gb.doDaiNhanCauCayBieu.lonNhat >= gb.doDaiNhanCauCayBieu.trungVi);
+  assert.ok(gb.doDaiNhanCauCayBieu.vuot160 >= gb.doDaiNhanCauCayBieu.vuot320);
+});
+
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
