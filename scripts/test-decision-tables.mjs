@@ -2307,17 +2307,19 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
     loiSachS8.slice(0, 6).join('; ') || JSON.stringify(lyDo8422)
   );
 
-  // Bất biến sạch từ vựng: 0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase (phraseHits & substring), 0 crossBoundary, 0 bareRiskyTokens, 0 dùng cho vô chủ ngữ, 0 cụt đuôi động từ, 0 byte 0x25
+  // Bất biến sạch từ vựng: 0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase (phraseHits, substring & folded substring), 0 crossBoundary, 0 bareRiskyTokens, 0 dùng cho vô chủ ngữ, 0 cụt đuôi động từ, 0 byte 0x25
   const rawDups8422 = [];
   const normDups8422 = [];
   const selfInv8422 = [];
   const crossPhrase8422 = [];
   const crossSub8422 = [];
+  const crossFoldSub8422 = [];
   const crossBoundary8422 = [];
   const bareRisky8422 = new Set([
     'bộ phận', 'linh kiện', 'phụ tùng', 'phụ kiện', 'máy rót', 'đóng nắp', 'dán nhãn',
     'đóng gói', 'gia đình', 'công nghiệp', 'nhà hàng', 'loại khác', 'bao gói',
     'hút chân không', 'màng co', 'đóng đai', 'đóng bao', 'rửa bát', 'rửa chai', 'nạp ga',
+    'bơm tuần hoàn', 'plc', 'cảm biến quang', 'vòng bi', 'xi lanh khí nén', 'van điện từ',
   ]);
   const bareHits8422 = [];
   const dungChoNoSubj8422 = [];
@@ -2353,6 +2355,10 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
             if (low1.includes(p2.toLowerCase())) {
               crossSub8422.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
             }
+            const f2 = conflictResolver.foldProductText(p2);
+            if (f1.includes(f2)) {
+              crossFoldSub8422.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
           }
         }
       }
@@ -2361,18 +2367,19 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
   const raw8422Buf = readFileSync(join(ROOT, 'data', 'decision-tables', '8422.json'));
   const pctBytes8422 = [...raw8422Buf].filter((b) => b === 0x25).length;
   check(
-    '#2958 8422 bất biến sạch từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossBoundary, 0 bareRiskyTokens, 0 vô chủ ngữ, 0 cụt đuôi, 0 byte 0x25)',
+    '#2958 8422 bất biến sạch từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossFoldSub, 0 crossBoundary, 0 bareRiskyTokens, 0 vô chủ ngữ, 0 cụt đuôi, 0 byte 0x25)',
     rawDups8422.length === 0
       && normDups8422.length === 0
       && selfInv8422.length === 0
       && crossPhrase8422.length === 0
       && crossSub8422.length === 0
+      && crossFoldSub8422.length === 0
       && crossBoundary8422.length === 0
       && bareHits8422.length === 0
       && dungChoNoSubj8422.length === 0
       && trailingVerb8422.length === 0
       && pctBytes8422 === 0,
-    [...rawDups8422, ...normDups8422, ...selfInv8422, ...crossPhrase8422, ...crossSub8422, ...crossBoundary8422, ...bareHits8422, ...dungChoNoSubj8422, ...trailingVerb8422, ...(pctBytes8422 ? [`0x25=${pctBytes8422}`] : [])].slice(0, 6).join('; ')
+    [...rawDups8422, ...normDups8422, ...selfInv8422, ...crossPhrase8422, ...crossSub8422, ...crossFoldSub8422, ...crossBoundary8422, ...bareHits8422, ...dungChoNoSubj8422, ...trailingVerb8422, ...(pctBytes8422 ? [`0x25=${pctBytes8422}`] : [])].slice(0, 6).join('; ')
   );
 
   // Phủ trọn 7/7 lá bằng câu chữ thuần (không mớm facts)
@@ -2426,6 +2433,39 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
     ['Thanh hàm hàn nhiệt cơ khí rời của máy đóng gói tự động', '84229090', 'thanh hàm hàn nhiệt cơ khí máy đóng gói'],
     ['Cụm đầu phóng nhãn cơ khí rời của máy dán nhãn chai', '84229090', 'đầu phóng nhãn cơ khí máy dán nhãn'],
     ['Bộ phận rời chuyên dùng cho máy rửa bát Winterhalter kiểu cửa sập', '84229090', 'bộ phận máy rửa bát kiểu cửa sập có tên hãng'],
+    // Hồi quy R2 Lỗi 1 (bộ phận máy đóng gói/hút chân không/hàn miệng túi loại gia đình/đặt bàn -> 84229090, không bị cướp sang 84229010)
+    ['Bộ phận rời chuyên dùng của máy hút chân không loại dùng trong gia đình', '84229090', 'R2 L1 bộ phận máy hút chân không loại dùng trong gia đình'],
+    ['Bộ phận rời chuyên dùng của máy hàn miệng túi loại sử dụng trong gia đình', '84229090', 'R2 L1 bộ phận máy hàn miệng túi loại sử dụng trong gia đình'],
+    ['Phụ tùng máy đóng gói loại đặt bàn', '84229090', 'R2 L1 phụ tùng máy đóng gói loại đặt bàn'],
+    // Hồi quy R2 Lỗi 2 (khung phụ tùng/thay thế/chi tiết chuyên dùng đủ giới từ)
+    ['Phụ tùng thay thế dùng cho máy đóng gói tự động', '84229090', 'R2 L2 phụ tùng thay thế dùng cho máy đóng gói'],
+    ['Phụ tùng thay thế cho máy chiết rót chai', '84229090', 'R2 L2 phụ tùng thay thế cho máy chiết rót'],
+    ['Bộ phận thay thế của máy dán nhãn chai', '84229090', 'R2 L2 bộ phận thay thế của máy dán nhãn'],
+    ['Linh kiện thay thế dùng cho máy bọc màng co', '84229090', 'R2 L2 linh kiện thay thế dùng cho máy bọc màng co'],
+    ['Linh kiện dùng cho máy đóng đai thùng', '84229090', 'R2 L2 linh kiện dùng cho máy đóng đai'],
+    ['Phụ tùng dùng cho máy rửa chai lọ', '84229090', 'R2 L2 phụ tùng dùng cho máy rửa chai'],
+    ['Bộ phận rời cho máy nạp ga đồ uống', '84229090', 'R2 L2 bộ phận rời cho máy nạp ga'],
+    ['Spare parts for packing machine', '84229090', 'R2 L2 EN spare parts for packing machine'],
+    ['Replacement parts for filling machine', '84229090', 'R2 L2 EN replacement parts for filling machine'],
+    ['Vòi chiết rót của máy chiết rót định lượng', '84229090', 'R2 L2 vòi chiết rót của máy chiết rót'],
+    ['Khuôn định hình túi dùng cho máy đóng gói dạng đứng', '84229090', 'R2 L2 khuôn định hình túi dùng cho máy đóng gói'],
+    ['Dao cắt màng của máy đóng gói tự động', '84229090', 'R2 L2 dao cắt màng của máy đóng gói'],
+    ['Hàm hàn nhiệt dùng cho máy đóng gói màng co', '84229090', 'R2 L2 hàm hàn nhiệt dùng cho máy đóng gói'],
+    ['Phụ tùng thay thế dùng cho máy rửa bát đĩa gia đình', '84229010', 'R2 L2 phụ tùng thay thế dùng cho máy rửa bát gia đình'],
+    ['Cánh cửa rời của máy rửa bát gia đình', '84229010', 'R2 L2 cánh cửa rời của máy rửa bát gia đình'],
+    // Hồi quy R2 Lỗi 4 (monoblock 3-trong-1 rửa-chiết rót-đóng nắp -> 84223000)
+    ['Máy rửa chai, chiết rót và đóng nắp tự động', '84223000', 'R2 L4 monoblock rửa chai chiết rót và đóng nắp'],
+    ['Máy rửa chai chiết rót đóng nắp tự động', '84223000', 'R2 L4 monoblock rửa chai chiết rót đóng nắp'],
+    ['Máy rửa chai lọ, chiết rót và đóng nắp tự động', '84223000', 'R2 L4 monoblock rửa chai lọ chiết rót và đóng nắp'],
+    ['Máy làm sạch chai lọ, chiết rót và đóng nắp tự động', '84223000', 'R2 L4 monoblock làm sạch chai lọ chiết rót và đóng nắp'],
+    // Hồi quy R2 bảo vệ không over-block máy hoàn chỉnh tích hợp bơm/van/điện trở/PLC/cảm biến/băng tải/xi lanh/vòng bi
+    ['Máy rửa bát gia đình có bơm tuần hoàn nước tích hợp', '84221100', 'R2 không over-block máy rửa bát tích hợp bơm tuần hoàn'],
+    ['Máy rửa bát gia đình tích hợp van điện từ cấp nước và điện trở đun nước', '84221100', 'R2 không over-block máy rửa bát tích hợp van điện từ và điện trở'],
+    ['Máy rửa bát đĩa gia đình có gioăng cao su cửa kín nước', '84221100', 'R2 không over-block máy rửa bát có gioăng cao su cửa kín nước'],
+    ['Máy đóng gói tự động có PLC điều khiển và băng tải cao su cấp liệu', '84224000', 'R2 không over-block máy đóng gói có PLC và băng tải cao su'],
+    ['Máy chiết rót tự động tích hợp cảm biến quang phát hiện chai và xi lanh khí nén', '84223000', 'R2 không over-block máy chiết rót tích hợp cảm biến quang và xi lanh'],
+    ['Máy bọc màng co nhiệt tự động có động cơ điện 3 pha và tủ điện điều khiển', '84224000', 'R2 không over-block máy bọc màng co có động cơ điện và tủ điều khiển'],
+    ['Máy đóng gói tự động tích hợp vòng bi thép không gỉ và dây curoa cao su truyền động', '84224000', 'R2 không over-block máy đóng gói tích hợp vòng bi và dây curoa'],
   ]) {
     const r = dt.resolveHeading('8422', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8422 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
@@ -2437,6 +2477,10 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
     ['Máy rửa bát đĩa Bosch model SMS6ZCI49E', 'dishwasherScale', ['84221100', '84221900'], 'máy rửa bát nêu model trần không tự đoán gia đình'],
     ['Bộ phận rời chuyên dùng của máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'bộ phận máy rửa bát chung hỏi partsTargetMachine'],
     ['Tay phun nước rời của máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'tay phun máy rửa bát thiếu gia đình hay công nghiệp'],
+    ['Spare parts for dishwasher', 'partsTargetMachine', ['84229010', '84229090'], 'R2 L2 EN spare parts for dishwasher hỏi partsTargetMachine'],
+    ['Phụ tùng thay thế dùng cho máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'R2 L2 phụ tùng thay thế dùng cho máy rửa bát'],
+    ['Linh kiện của máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'R2 L2 linh kiện của máy rửa bát'],
+    ['Cánh cửa rời của máy rửa bát', 'partsTargetMachine', ['84229010', '84229090'], 'R2 L2 cánh cửa rời của máy rửa bát'],
     ['Hàng nhóm 8422', 'machineFunction', null, 'hàng chung thiếu chức năng hỏi machineFunction'],
     ['Thiết bị dây chuyền thực phẩm model K-200', 'machineFunction', null, 'model trần không đoán chức năng'],
   ]) {
@@ -2489,6 +2533,36 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
     ['Băng tải cao su dùng cho máy đóng gói', '40.10 băng tải cao su dùng cho máy đóng gói'],
     ['Gioăng cao su lưu hóa dùng cho máy chiết rót', '40.16 gioăng cao su lưu hóa máy chiết rót'],
     ['Viên nén rửa bát tẩy rửa dùng cho máy rửa bát gia đình', '34.02 viên nén rửa bát tẩy rửa'],
+    // Hồi quy R2 Lỗi 3 (đồng bộ bộ 3 giới từ dùng cho/cho/của máy cho linh kiện Chú giải 1 & 2(a) Phần XVI + 82.10 thủ công)
+    ['Bơm tuần hoàn của máy rửa bát gia đình', 'R2 L3 84.13 bơm tuần hoàn của máy rửa bát'],
+    ['Bơm xả nước cho máy rửa bát công nghiệp', 'R2 L3 84.13 bơm xả nước cho máy rửa bát'],
+    ['Bơm nước dùng cho máy rửa chai lọ', 'R2 L3 84.13 bơm nước dùng cho máy rửa chai'],
+    ['Bơm định lượng dùng cho máy chiết rót', 'R2 L3 84.13 bơm định lượng dùng cho máy chiết rót'],
+    ['Bơm hút chân không cho máy hút chân không đóng gói', 'R2 L3 84.14 bơm hút chân không cho máy hút chân không'],
+    ['Van điện từ của máy đóng gói tự động', 'R2 L3 84.81 van điện từ của máy đóng gói'],
+    ['Van chiết rót dùng cho máy chiết rót chai', 'R2 L3 84.81 van chiết rót dùng cho máy chiết rót'],
+    ['Mô tơ điện của máy đóng gói tự động', 'R2 L3 85.01 mô tơ điện của máy đóng gói'],
+    ['Điện trở gia nhiệt của máy rửa bát gia đình', 'R2 L3 85.16 điện trở gia nhiệt của máy rửa bát'],
+    ['Bảng mạch điều khiển của máy đóng gói tự động', 'R2 L3 85.37 bảng mạch điều khiển của máy đóng gói'],
+    ['Bo mạch điều khiển cho máy chiết rót chai', 'R2 L3 85.37 bo mạch điều khiển cho máy chiết rót'],
+    ['Bộ điều khiển lập trình PLC dùng cho máy đóng gói', 'R2 L3 85.37 PLC dùng cho máy đóng gói'],
+    ['Tủ điện điều khiển cho máy chiết rót tự động', 'R2 L3 85.37 tủ điện điều khiển cho máy chiết rót'],
+    ['Băng tải cao su của máy đóng gói tự động', 'R2 L3 40.10 băng tải cao su của máy đóng gói'],
+    ['Dây curoa cao su máy đóng gói tự động', 'R2 L3 40.10 dây curoa cao su máy đóng gói'],
+    ['Dây curoa cao su của máy chiết rót', 'R2 L3 40.10 dây curoa cao su của máy chiết rót'],
+    ['Gioăng cao su máy rửa bát gia đình', 'R2 L3 40.16 gioăng cao su máy rửa bát'],
+    ['Gioăng cao su của máy chiết rót chai', 'R2 L3 40.16 gioăng cao su của máy chiết rót'],
+    ['Phớt cao su cho máy đóng nắp chai', 'R2 L3 40.16 phớt cao su cho máy đóng nắp'],
+    ['Vòng bi dùng cho máy đóng gói tự động', 'R2 L3 84.82 vòng bi dùng cho máy đóng gói'],
+    ['Vòng bi của máy chiết rót chai', 'R2 L3 84.82 vòng bi của máy chiết rót'],
+    ['Xi lanh khí nén dùng cho máy đóng gói tự động', 'R2 L3 84.12 xi lanh khí nén dùng cho máy đóng gói'],
+    ['Xi lanh khí nén của máy chiết rót chai', 'R2 L3 84.12 xi lanh khí nén của máy chiết rót'],
+    ['Cảm biến quang dùng cho máy dán nhãn tự động', 'R2 L3 85.36/90.31 cảm biến quang dùng cho máy dán nhãn'],
+    ['Cảm biến quang của máy đóng gói tự động', 'R2 L3 85.36/90.31 cảm biến quang của máy đóng gói'],
+    ['Máy đóng nắp chai thủ công trọng lượng 4 kg', 'R2 L3 82.10 máy đóng nắp chai thủ công'],
+    ['Máy đóng chai bằng tay dùng trong gia đình', 'R2 L3 82.10 máy đóng chai bằng tay'],
+    ['Dụng cụ đóng chai thủ công không quá 10 kg', 'R2 L3 82.10 dụng cụ đóng chai thủ công'],
+    ['Dụng cụ đóng nắp chai bằng tay', 'R2 L3 82.10 dụng cụ đóng nắp chai bằng tay'],
   ];
   for (const [q, tag] of outScopeCases8422) {
     const r = dt.resolveHeading('8422', { text: q, parsed: parseCommodityQuery(q) });
