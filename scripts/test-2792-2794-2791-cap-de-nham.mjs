@@ -253,10 +253,11 @@ check('#2957 ranh giới 7307.1x <-> 7307.9x và 7307.21 (đúc gang/thép vs kh
   && conflicts['73079210']?.confusedWith?.includes('73071900'));
 
 const c8481 = conflicts['84818099'];
-check('#2957 ranh giới 7307 <-> 8481 hai chiều (cả 5 mã 7307* trỏ 84818099 và 84818099 giữ đủ mã cũ + chiếu ngược 73079910)',
+check('#2957 ranh giới 7307 <-> 8481 hai chiều (cả 5 mã 7307* trỏ 84818099 và 84818099 cập nhật mã sống AHTN 2022 + chiếu ngược 73079910)',
   new2957ConflictKeys.every((k) => conflicts[k]?.confusedWith?.includes('84818099'))
   && Boolean(c8481)
-  && ['84818020', '84818030', '84818040', '84818010', '8413', '73079910'].every((m) => c8481.confusedWith?.includes(m))
+  && ['84812090', '84818030', '84818073', '84818072', '8413', '73079910'].every((m) => c8481.confusedWith?.includes(m))
+  && ['84818020', '84818040', '84818010'].every((dead) => !c8481.confusedWith?.includes(dead))
   && Array.isArray(c8481.reasonsVi)
   && c8481.reasonsVi.length >= c8481.confusedWith.length,
   JSON.stringify(c8481?.confusedWith));
@@ -389,6 +390,81 @@ const rPrefix9616 = await callDataset({ resource: 'conflicts', hs: '9616' });
 check('[Ca âm tính] /api/conflicts?hs=9616 (tiền tố 4 số, endpoint chỉ tra khóa 8 số) trả 404 found=false',
   rPrefix9616.status === 404 && rPrefix9616.body.found === false,
   JSON.stringify({ status: rPrefix9616.status, body: rPrefix9616.body }));
+
+// 12. Pillar 1 AHTN 2017 -> AHTN 2022 (TT 31/2022/TT-BTC): 102 khóa chuẩn, 0 mã 8 số chết, 0 trùng lặp, 0 tự tham chiếu
+const allConflictKeys = Object.keys(conflicts);
+check('Pillar 1 conflicts.json giữ đúng 102 khóa top-level và mọi khóa top-level đều sống trong tax.json',
+  allConflictKeys.length === 102 && allConflictKeys.every((k) => Boolean(tax[k])),
+  JSON.stringify({ count: allConflictKeys.length, deadTop: allConflictKeys.filter((k) => !tax[k]) }));
+
+const dead8Remaining = [];
+const dupEntries = [];
+const selfRefEntries = [];
+const fixedDead107 = [
+  '04021090', '04022100', '04039000', '09029090', '11010000', '15049000', '17029000', '17029090',
+  '18069000', '19011000', '19011090', '19012000', '21011100', '21011200', '21012010', '22019000',
+  '22021000', '25309000', '28170000', '29072900', '29159000', '29163900', '29171200', '29173400',
+  '29189990', '30021200', '30029090', '30069200', '32061100', '32064900', '32081000', '32082000',
+  '32100000', '33079020', '33079060', '35010000', '35020000', '35030000', '38119000', '38123000',
+  '38231900', '38237000', '38249990', '39069090', '39232900', '39269094', '39269098', '42022200',
+  '42029200', '48239090', '49111000', '73170000', '73181400', '73181500', '73181600', '73181900',
+  '74153300', '83089000', '84099999', '84178000', '84198999', '84713010', '84714100', '84772000',
+  '84807900', '84811000', '84813000', '84814000', '84818010', '84818020', '84818040', '84818090',
+  '84819000', '84819020', '84819030', '85043100', '85044012', '85141000', '85143100', '85160000',
+  '85168000', '85171200', '85176254', '85176255', '85176262', '85176263', '85176264', '85176290',
+  '85177090', '85177930', '85177950', '85177980', '85285900', '85286100', '85286900', '85287100',
+  '85287200', '85287290', '85299090', '85389090', '85414000', '90019000', '90219090', '90328900',
+  '94017900', '94029000', '94039000',
+];
+const fixedDeadSet = new Set(fixedDead107);
+const fixedDeadHits = [];
+
+for (const k of allConflictKeys) {
+  const cw = Array.isArray(conflicts[k]?.confusedWith) ? conflicts[k].confusedWith : [];
+  if (new Set(cw).size !== cw.length) dupEntries.push(k);
+  if (cw.includes(k)) selfRefEntries.push(k);
+  for (const m of cw) {
+    if (/^\d{8}$/.test(m) && !tax[m]) dead8Remaining.push(`${k}:${m}`);
+    if (fixedDeadSet.has(m)) fixedDeadHits.push(`${k}:${m}`);
+  }
+}
+
+check('Pillar 1 không còn bất kỳ mã 8 số chết nào trong confusedWith của toàn bộ 102 mục',
+  dead8Remaining.length === 0,
+  JSON.stringify(dead8Remaining.slice(0, 15)));
+check('Pillar 1 không có mã trùng lặp và không có tự tham chiếu trong confusedWith của toàn bộ 102 mục',
+  dupEntries.length === 0 && selfRefEntries.length === 0,
+  JSON.stringify({ dupEntries, selfRefEntries }));
+check('Pillar 1 không còn mã nào trong danh sách 107 mã 8 số chết đã sửa xuất hiện trong confusedWith',
+  fixedDead107.length === 107 && fixedDeadHits.length === 0,
+  JSON.stringify(fixedDeadHits.slice(0, 15)));
+check('Pillar 1 giữ nguyên 4 mã nhóm 4 số có chủ đích (8413 trong 84818099 và 8533/8514/6301 trong 85168090)',
+  conflicts['84818099']?.confusedWith?.includes('8413')
+  && ['8533', '8514', '6301'].every((h4) => conflicts['85168090']?.confusedWith?.includes(h4)),
+  JSON.stringify({ c8481: conflicts['84818099']?.confusedWith, c8516: conflicts['85168090']?.confusedWith }));
+
+const p1SpotCheckHs = ['19011020', '30064010', '39269093', '84818099', '85176259', '85176269', '85286200', '85287111', '85334000', '94032090'];
+for (const hs of p1SpotCheckHs) {
+  const r = await callDataset({ resource: 'conflicts', hs });
+  const cw = Array.isArray(r.body.confusedWith) ? r.body.confusedWith : [];
+  const rv = Array.isArray(r.body.reasonsVi) ? r.body.reasonsVi : [];
+  const all8Live = cw.every((m) => /^\d{4}$/.test(m) || Boolean(tax[m]));
+  const cleanPct = hs === '85287111' || rv.every((s) => typeof s === 'string' && !s.includes(kyTuPhanTram));
+  check(`Pillar 1 /api/conflicts?hs=${hs} trả 200 found=true, toàn mã 8 số sống, không trùng/tự tham chiếu`,
+    r.status === 200
+    && r.body.found === true
+    && r.body.hsCode === hs
+    && cw.length >= 1
+    && all8Live
+    && new Set(cw).size === cw.length
+    && !cw.includes(hs)
+    && rv.length >= cw.length
+    && cleanPct,
+    JSON.stringify({ status: r.status, found: r.body.found, cw, rvLen: rv.length }));
+}
+check('Pillar 1 đối chiếu đại diện 30064010 đã chuyển 39069090 sang mã sống 39069099',
+  conflicts['30064010']?.confusedWith?.includes('39069099') && !conflicts['30064010']?.confusedWith?.includes('39069090'),
+  JSON.stringify(conflicts['30064010']?.confusedWith));
 
 console.log(`\ntest-2792-2794-2791-cap-de-nham: ${passed}/${passed + failed} ca dat`);
 if (failed > 0) process.exit(1);
