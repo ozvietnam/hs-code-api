@@ -123,8 +123,10 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   let rd = d1; let tenD = 'Bóng đèn LED';
   for (let i = 0; i < 6 && rd.hoiNgay; i += 1) { moiCau.push(rd.than.nextAction.questions[0].questionVi); tenD = `${tenD} | Bổ sung: không rõ lắm`; rd = await goi160(tenD, DEN); }
   kiem('không câu nào gửi khách dài quá trần của kênh (thử với trần 160)', [...daHoi, ...moiCau].every((c) => c.length <= 160));
-  kiem('trần mặc định của kênh là 480 ký tự, theo trần hiển thị mới của Lễ tân', N.DAI_CAU_KENH === 480 && (await goi('Bóng đèn LED', DEN)).than.nextAction.questions[0].questionVi.length <= 480);
-  kiem('CA NGƯỢC: với trần 480, câu 181 ký tự của máy khoan được hỏi (trần 160 thì không)', (await goi('Máy khoan cầm tay', KHOAN)).than.nextAction.questions[0].questionVi.length > 160 && cauK1.length <= 160);
+  const goi480 = (ten, thuTuDoc) => goi(ten, thuTuDoc, { tuyChon: { lapCacTruongHop: async () => ({ thuTuDoc }), daiCauKenh: 480 } });
+  kiem('trần mặc định của chặng ghép chuỗi là 160 ký tự (trần độ dễ đọc, không đi theo trần hiển thị 480 của Lễ tân)', N.DAI_CAU_KENH === 160 && (await goi('Bóng đèn LED', DEN)).than.nextAction.questions[0].questionVi.length <= 160);
+  kiem('mặc định: câu đầu của máy khoan và của bóng đèn LED đều không quá 160 ký tự', (await goi('Máy khoan cầm tay', KHOAN)).than.nextAction.questions[0].questionVi.length <= 160 && d1.than.nextAction.questions[0].questionVi === (await goi('Bóng đèn LED', DEN)).than.nextAction.questions[0].questionVi);
+  kiem('CA NGƯỢC: nới trần lên 480 thì câu 181 ký tự của máy khoan được hỏi (đúng lỗi đã gặp trên chatbot thật trưa 14/12)', (await goi480('Máy khoan cầm tay', KHOAN)).than.nextAction.questions[0].questionVi.length > 160 && cauK1.length <= 160);
   kiem('câu quá dài được ghi là bị bỏ kèm lý do, không biến mất im lặng', (d1.khoi.cauBoQua || []).some((x) => x.lyDo === 'QUA_DAI_CHO_KENH'), JSON.stringify(d1.khoi.cauBoQua || []).slice(0, 200));
   kiem('bóng đèn LED: không còn câu chọn giữa hai vế với lựa chọn Có / Không', moiCau.every((c) => !/\) hay nguồn sáng/.test(c)), JSON.stringify(moiCau).slice(0, 300));
 

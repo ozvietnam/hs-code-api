@@ -111,6 +111,20 @@ CEO chỉ đạo việc của Cổng và chatbot giao thẳng qua hộp thư `ai
 
 Phía hs-code-api làm theo: `DAI_CAU_KENH` lên `480`, và nhận `traLoiGhepChuoi` (khế ước S9 mục 8). Một điểm tôi thêm vào đề xuất của Cổng: mỗi mục phải mang nguyên văn lời khách (`chu`), vì khế ước S7 không cho mô hình của bên gọi tự khẳng định dữ kiện mà không có lời khách.
 
+## Thử lại trên chatbot thật sau khi bản `traLoiGhepChuoi` lên (14/12/2026, 11:22)
+
+Ba cuộc hỏi trên `chatbot.uythacnhapkhau.com`, giờ lấy từ dấu thời gian của tin nhắn:
+
+| Mặt hàng | Diễn biến | Kết luận |
+|---|---|---|
+| máy khoan cầm tay dùng pin | một câu của chặng ghép chuỗi sau `6,9` giây; trả lời "có"; kết quả `8467.21.00` kèm thuế, chính sách sau `5,7` giây | đạt |
+| bóng đèn led | ba lượt liên tiếp đều nhận một câu chép nguyên mô tả chú giải dài hơn `200` ký tự; câu thứ ba hỏi về "driver động cơ bước/servo" | **hỏng** |
+| thép cuộn cán phẳng không hợp kim, chưa phủ mạ | Lễ tân không gọi phân loại ở tin đầu, hỏi lại tên hàng ở tin hai; ở tin ba gửi tên hàng đã bị viết lại, mất "chưa phủ mạ" và "cán nóng"; máy hỏi chiều rộng dù khách đã ghi "rộng 1200 mm" | hỏng, hai lỗi khác nhau |
+
+**Bóng đèn led là lỗi của chính bản nâng trần lên `480`.** Với trần `160` (đêm 13/12) cùng mặt hàng đi hai câu ngắn rồi ra `8539.52`. Câu ngắn của cửa S8 là câu về một đặc tính; câu dài là nguyên một đoạn chú giải loại trừ của một nhóm trong cửa sổ. Khách trả lời "không" cho đoạn chú giải đó chỉ loại được một nhóm của một cặp, cửa sổ còn lại toàn nhóm xa mặt hàng, và câu kế tiếp càng lạc đề. Trần `160` vô tình là cái lọc chất lượng câu hỏi; nâng nó theo trần hiển thị của kênh là sai lý do. Sửa: `DAI_CAU_KENH` về `160` và ghi rõ đây là trần độ dễ đọc (`noi-ghep-chuoi@4`). Độ dài chỉ là thước thay thế; thước đúng (câu có hỏi về một đặc tính của hàng hay không) thuộc khế ước chặng đầu sẽ viết sau.
+
+Hai lỗi của ca thép cuộn chưa sửa ở đây: (1) phía Lễ tân (giao qua hộp thư `ai-memory` cho `oz/zalo-bot`); (2) phía hs-code-api: chuỗi hỏi lại một thông số khách đã ghi trong lời mở đầu, vì dữ kiện chỉ được đọc từ câu trả lời cho câu đã hỏi, chưa đọc từ lời mở đầu. Lỗi (2) vi phạm điều `HOI_LAI_DIEU_DA_CO` của khế ước S7 và sẽ có thẻ riêng.
+
 ## Hệ quả
 
 - Tầng hội thoại có một đường chạy thật từ mô tả tới câu hỏi dữ kiện, đo được bằng một thước đo.
