@@ -149,13 +149,15 @@
     },
     "8480": {
       "status": "draft",
-      "doneAt": "2026-09-17",
-      "by": "cursor-agent-b3",
-      "commit": "1737da2",
+      "doneAt": "2026-12-14",
+      "by": "5060-agy",
+      "commit": "pending",
       "leafCount": 12,
-      "gateVi": "oz: 0/4 (0%)",
-      "draftAt": "2026-09-18",
-      "noteVi": "Bảng đúng cấu trúc nhưng chưa nhận ra tên hàng thật (nghiệm thu 2026-09-18). Xem: npm run dict:table -- 8480 --oz"
+      "table": true,
+      "rules": 12,
+      "gateVi": "oz: 0/4 (giữ draft, không đoán vật liệu được đúc và công nghệ trên cụm alias trần); text: 12/12",
+      "draftAt": "2026-12-14",
+      "noteVi": "Đã chuẩn hóa đủ 12/12 lá nhóm 84.80 bằng câu chữ thực tế (12 luật, 0 preferOnConflict) theo 6 trục S8 (mouldScope, articleCategory, patternMaterial, mouldedMaterialType, mouldingProcess, forFootwearSoles) và chốt Phép Trừ Gọn R3 (B1-B6, R2-1/R2-2/R2-3): tách rạch ròi vật liệu làm vỏ khuôn (thép P20/H13, thép carbon, nhôm, đồng) khỏi vật liệu được đúc trong lòng khuôn; làm rỗng mouldScope.inScope (0 cửa sau) và gỡ sạch cụm linh kiện trần thiếu giới từ cùng cụm trần bằng thủy tinh/bằng than chì để không over-block khuôn tích hợp PT100/xi lanh 160 bar/bạc tự bôi trơn than chì hay khuôn thép đúc chai/cốc bằng thủy tinh; giữ trọn 7/7 Đế khuôn <loại khuôn> về 84802000 và chỉ đè productionMould khi có dấu hiệu hoàn chỉnh/lòng khuôn; chặn đủ 8 loại trừ Chú giải HS 2022 (a)-(h), 82.07/84.54/84.86/8477.90/8483.30/68.15/69.03/69.09/70.20/68.09/7308.40/70.17 và linh kiện Chú giải 1 & 2(a) Phần XVI đủ 3 giới từ; neo chủ ngữ patternMaterial chống đồng là vật liệu đúc hay chốt định vị cướp sang 84803010; sạch S8/S5 và từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossFoldSub, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25), khớp 2/2 tiền lệ 8480* (701/TB-TCHQ -> 84804900), chặn sạch các tiền lệ giáp ranh và 0/4.912 chốt sai ngoài 8480 (#2958); giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8481": {
       "status": "dictionary",
