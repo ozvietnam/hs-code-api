@@ -47,8 +47,8 @@ async function goiApiTax(query) {
 
 const prevHep = process.env.HS_CHINH_SACH_MO_TA_HEP;
 try {
-  // ── Phần 1: Mặc định TẮT cờ -> sạch trích dẫn hết hiệu lực nhưng giữ policyLevel cũ ──
-  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+  // ── Phần 1: Khi tắt HS_CHINH_SACH_MO_TA_HEP=off -> sạch trích dẫn hết hiệu lực nhưng giữ policyLevel cũ ──
+  process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
   const rOff = await goiApiTax({ hs: '38249999' });
   const dOff = rOff.body || {};
 

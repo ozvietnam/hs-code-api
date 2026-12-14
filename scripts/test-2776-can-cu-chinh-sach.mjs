@@ -18,29 +18,31 @@ check('coBangMa 36/2026/TT-BKHCN (bảng đã nạp)', P.coBangMa('36/2026/TT-BK
 check('coBangMa văn bản không có ⇒ false', P.coBangMa('99/9999/TT-XYZ') === false);
 check('coBangMa daDoiChieu: bảng 33/2026/TT-BCT chưa đối chiếu bản gốc ⇒ false', P.coBangMa('33/2026/TT-BCT', { daDoiChieu: true }) === false);
 
-// ── Cờ TẮT = như main ───────────────────────────────────────────────────────────────────────────────────────────────
+// ── Cờ TẮT quay lui (tắt cả HS_CAN_CU_DA_THAY và HS_CHINH_SACH_MO_TA_HEP) ───────────────────────────────────────
+process.env.HS_CAN_CU_DA_THAY = 'off';
+process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
 const t0 = mapTaxLookup('94052190');
-check('cờ TẮT: 367/QĐ-BKHCN vẫn BLOCKING (như main)', dong(t0, /367\/QĐ/).some((l) => l.level === 'BLOCKING'), dong(t0, /367/));
-check('cờ TẮT: 1182/QĐ-BCT PL1 vẫn BLOCKING (như main)', dong(t0, /1182\/QĐ-BCT-PL1/).some((l) => l.level === 'BLOCKING'));
-check('cờ TẮT: không có dòng CS_CAN_CU_DA_THAY', !(t0.policyLines || []).some((l) => l.rule === 'CS_CAN_CU_DA_THAY'));
+check('cờ TẮT quay lui: 367/QĐ-BKHCN vẫn BLOCKING', dong(t0, /367\/QĐ/).some((l) => l.level === 'BLOCKING'), dong(t0, /367/));
+check('cờ TẮT quay lui: 1182/QĐ-BCT PL1 vẫn BLOCKING', dong(t0, /1182\/QĐ-BCT-PL1/).some((l) => l.level === 'BLOCKING'));
+check('cờ TẮT quay lui: không có dòng CS_CAN_CU_DA_THAY', !(t0.policyLines || []).some((l) => l.rule === 'CS_CAN_CU_DA_THAY'));
 
-// ── Cờ BẬT ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-process.env.HS_CAN_CU_DA_THAY = 'on';
+// ── Cờ BẬT (mặc định ON theo #3084) ──────────────────────────────────────────────────────────────────────────────
+delete process.env.HS_CAN_CU_DA_THAY;
+delete process.env.HS_CHINH_SACH_MO_TA_HEP;
 const t1 = mapTaxLookup('94052190');
 const d367 = dong(t1, /367\/QĐ/);
 check('cờ BẬT: 367/QĐ-BKHCN hạ NOTICE, ghi "đã được thay từ 01/07/2026 bởi 36/2026/TT-BKHCN"',
   d367.length === 1 && d367[0].level === 'NOTICE' && d367[0].rule === 'CS_CAN_CU_DA_THAY' && /đã được thay từ 01\/07\/2026 bởi 36\/2026\/TT-BKHCN/.test(d367[0].text), d367);
 check('cờ BẬT: dòng của văn bản MỚI 36/2026/TT-BKHCN vẫn BLOCKING (nghĩa vụ hiện hành không mất)',
   (t1.policyLines || []).some((l) => l.soHieu === '36/2026/TT-BKHCN' && l.level === 'BLOCKING'));
-check('cờ BẬT (chiều an toàn): 1182 PL1 GIỮ BLOCKING — mã không có trong bảng 33/2026/TT-BCT và bảng đó chưa đối chiếu bản gốc',
-  dong(t1, /1182\/QĐ-BCT-PL1/).every((l) => l.level === 'BLOCKING' && l.rule !== 'CS_CAN_CU_DA_THAY'), dong(t1, /1182/));
-check('cờ BẬT: mức tổng 94052190 không đổi (BLOCKING)', t1.policyLevel === t0.policyLevel && t1.policyLevel === 'BLOCKING');
+check('cờ BẬT (#3084): 1182/QĐ-BCT PL1 hết hiệu lực hạ CS_CAN_CU_DA_THAY NOTICE và dẫn 33/2026/TT-BCT',
+  dong(t1, /1182\/QĐ-BCT-PL1/).every((l) => l.level === 'NOTICE' && l.rule === 'CS_CAN_CU_DA_THAY'), dong(t1, /1182/));
+check('cờ BẬT: mức tổng 94052190 vẫn BLOCKING (36/2026/TT-BKHCN còn hiệu lực)', t1.policyLevel === 'BLOCKING', t1.policyLevel);
 for (const hs of ['30049099', '85162900', '84159019', '95030099', '39269099', '73239310']) {
-  delete process.env.HS_CAN_CU_DA_THAY; const a = mapTaxLookup(hs).policyLevel;
-  process.env.HS_CAN_CU_DA_THAY = 'on'; const b = mapTaxLookup(hs).policyLevel;
+  process.env.HS_CAN_CU_DA_THAY = 'off'; const a = mapTaxLookup(hs).policyLevel;
+  delete process.env.HS_CAN_CU_DA_THAY; const b = mapTaxLookup(hs).policyLevel;
   check(`cờ BẬT: mức tổng ${hs} không đổi (${a})`, a === b, { a, b });
 }
-delete process.env.HS_CAN_CU_DA_THAY;
 
 // ── Căn cứ biểu thuế một nguồn: canCu = canCuChiTiet của chính dòng ─────────────────────────────────────────────────
 const x = await buildTaxLookup('94052190');

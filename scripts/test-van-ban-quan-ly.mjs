@@ -250,8 +250,14 @@ for (const row of allRows) {
       return rule !== 'BORDER_RESIDENT_LIST' && rule !== 'REPORTING_REGIME';
     })
     .join('; ');
+  const haInDucTien = (res.policyLines || []).some((l) => l.rule === 'CS_CO_SO_IN_DUC_TIEN');
   const expected = nonFiltered
-    ? vanBanQuanLyFromText(nonFiltered).filter((d) => !VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO.has(normalizeDocCode(d)))
+    ? vanBanQuanLyFromText(nonFiltered).filter((d) => {
+      const norm = normalizeDocCode(d);
+      if (VAN_BAN_CHE_DO_BAO_CAO_LOAI_BO.has(norm)) return false;
+      if (haInDucTien && norm === '07/2023/TT-NHNN') return false;
+      return true;
+    })
     : [];
   if (expected.map(normalizeDocCode).includes('33/2025/TT-BCT')) soMaKyVong33 += 1;
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {

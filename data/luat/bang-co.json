@@ -1020,45 +1020,45 @@
     },
     {
       "ten": "HS_NHAN_THIET_BI_Y_TE",
-      "macDinh": "tắt",
-      "macDinhBat": false,
+      "macDinh": "bật",
+      "macDinhBat": true,
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "GĐ hs-code-api",
-      "mucDich": "#2517 ca 3: dòng bảng danh mục \"Thiết bị y tế\" (19/2024/TT-BYT) khớp đúng 8 số trên dòng biểu CHUNG (vd 94054290 đèn LED) hạ BLOCKING → NOTICE \"Có thể: phải có đăng ký lưu hành nếu hàng là thiết bị y tế (…)\", trừ khi tên dòng/nhóm/chương hoặc tên hàng bên gọi nói y tế. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main (soát QT 05/12).",
+      "mucDich": "#2517 ca 3 & #3084: dòng bảng danh mục \"Thiết bị y tế\" (19/2024/TT-BYT) khớp đúng 8 số trên dòng biểu CHUNG (vd 94054290 đèn LED) mặc định hạ BLOCKING → NOTICE \"Có thể: phải có đăng ký lưu hành nếu hàng là thiết bị y tế (…)\", trừ khi tên dòng/nhóm/chương hoặc tên hàng bên gọi nói y tế. Không gọi LLM; tắt quay lui bằng off/0/false/no.",
       "chungCu": {
         "tep": "lib/policy-levels.js",
         "doan": "process.env.HS_NHAN_THIET_BI_Y_TE || '').trim());"
       },
-      "dieuKienBat": "QT bật sau khi đo trên danh sách mã có dòng 19/2024/TT-BYT khớp 8 số: số dòng hạ BLOCKING → NOTICE, soát tay từng dòng (không hạ nhầm hàng y tế thật). Hạ nhầm ⇒ tắt."
+      "dieuKienBat": "Mặc định BẬT từ #3084 (có nút quay lui off/0/false/no). Giữ nguyên BLOCKING mọi mã y tế đích danh (94051110, 30064010, 37011000, 30065000, 61151010, 87139000) và khi hangText nói y tế."
     },
     {
       "ten": "HS_CAN_CU_DA_THAY",
-      "macDinh": "tắt",
-      "macDinhBat": false,
+      "macDinh": "bật",
+      "macDinhBat": true,
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "GĐ hs-code-api",
-      "mucDich": "#2776 (CUS 07/12, 94052190): dòng cột cs dẫn căn cứ mà khung KTCN 2026 (data/ktcn-regime-2026.json) ghi đã được thay và đã tới ngày hiệu lực (1182/QĐ-BCT PL1 nhóm 2 → 33/2026/TT-BCT; 367/QĐ-BKHCN → 36/2026/TT-BKHCN) hạ BLOCKING → NOTICE \"Căn cứ cũ, đã được thay từ … bởi …\". Chỉ hạ khi bảng mã của MỌI văn bản thay thế đã có trong plhq-hs-index (coBangMa); chưa có ⇒ giữ nguyên. Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "mucDich": "#2776 & #3084: dòng cột cs dẫn căn cứ mà khung KTCN 2026 (data/ktcn-regime-2026.json) hoặc sổ đăng ký cộng đồng ghi đã hết hiệu lực / OUTDATED_BASIS không bao giờ giữ mức BLOCKING — mặc định hạ NOTICE \"Căn cứ cũ … (cần đối chiếu văn bản thay thế: …)\". Nghĩa vụ hiện hành đọc từ bảng danh mục văn bản mới. Không gọi LLM; tắt quay lui bằng off/0/false/no.",
       "chungCu": {
         "tep": "lib/policy-levels.js",
         "doan": "process.env.HS_CAN_CU_DA_THAY || '').trim());"
       },
-      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu: đếm số dòng hạ BLOCKING → NOTICE theo từng căn cứ cũ, soát tay mẫu mỗi căn cứ rằng mã có dòng nghĩa vụ của văn bản mới (nếu thuộc diện) — không mất nghĩa vụ nào. Sai ⇒ tắt."
+      "dieuKienBat": "Mặc định BẬT từ #3084 (có nút quay lui off/0/false/no). Dòng đứng trên căn cứ OUTDATED_BASIS không còn BLOCKING trên 85365099 hay toàn biểu 11.871 mã."
     },
     {
       "ten": "HS_CHINH_SACH_IN_DUC_TIEN",
-      "macDinh": "tắt",
-      "macDinhBat": false,
+      "macDinh": "bật",
+      "macDinhBat": true,
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "GĐ hs-code-api",
-      "mucDich": "#2792 (CUS 07/12, 39209931): 20 mã dẫn 07/2023/TT-NHNN (chương 32, 39, 48, 49, 72, 84) chỉ áp dụng cho hàng chuyên dùng phục vụ hoạt động in, đúc tiền do cơ sở in, đúc tiền nhập khẩu theo chỉ định của NHNN (Điều 4 TT 38/2018/TT-NHNN sửa đổi bởi TT 07/2023/TT-NHNN); hạ BLOCKING → INFO có điều kiện theo mô tả hàng (giữ BLOCKING nếu hangText nêu rõ in/đúc tiền hoặc NHNN) và sửa lỗi chính tả hiển thị \"cơ sỏ\" → \"cơ sở\". Đổi mức chính sách khách thấy (không gọi LLM) ⇒ sau cờ; tắt = như main.",
+      "mucDich": "#2792 & #3084: 20 mã dẫn 07/2023/TT-NHNN (chương 32, 39, 48, 49, 72, 84) chỉ áp dụng cho hàng chuyên dùng phục vụ hoạt động in, đúc tiền do cơ sở in, đúc tiền nhập khẩu theo chỉ định của NHNN (trích qua lib/legal-basis.js VAN_BAN_IN_DUC_TIEN_NHNN); mặc định hạ INFO có điều kiện khi không phải hàng in/đúc tiền (giữ BLOCKING nếu hangText nêu rõ in/đúc tiền như giấy in tiền polymer hoặc NHNN) và đã sửa chữ \"cơ sỏ\" thành \"cơ sở\" ở dữ liệu gốc. Không gọi LLM; tắt quay lui bằng off/0/false/no.",
       "chungCu": {
         "tep": "lib/policy-levels.js",
         "doan": "process.env.HS_CHINH_SACH_IN_DUC_TIEN || '').trim());"
       },
-      "dieuKienBat": "QT/Quản trị bật sau khi quét toàn biểu 11.871 mã: đúng 20 mã dẫn 07/2023/TT-NHNN chạm CS_CO_SO_IN_DUC_TIEN (16 mã hạ BLOCKING → INFO, 4 mã lĩnh vực in giữ BLOCKING do còn dòng 22/2018/TT-BTTTT hoặc 11/2024/TT-BTTTT, 11.851 mã còn lại 0 thay đổi), và giữ BLOCKING khi hangText nêu rõ in/đúc tiền hoặc NHNN. Sai ⇒ tắt."
+      "dieuKienBat": "Mặc định BẬT từ #3084 (có nút quay lui off/0/false/no). Giữ BLOCKING cho giấy in tiền polymer ở 39209931 và giữ BLOCKING ở 4 mã BTTTT (49119990, 84431300, 84431600, 84431900)."
     },
     {
       "ten": "HS_SO_TAY_DONG",
@@ -1429,17 +1429,17 @@
     },
     {
       "ten": "HS_CHINH_SACH_MO_TA_HEP",
-      "macDinh": "tắt",
-      "macDinhBat": false,
+      "macDinh": "bật",
+      "macDinhBat": true,
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
-      "chu": "5060-agy",
-      "mucDich": "#2794 mục 2 & #2914 mục 5 (85371019 / 85371099 / 38249999): khi bảng danh mục chuyên dụng hẹp (PCCC/CNCH 125/2026/TT-BCA, thiết bị phòng nổ 1182/QĐ-BCT) hoặc danh mục có soDong 1..3 ví dụ cụ thể thuộc ATTP 15/2024/TT-BYT, TBYT 19/2024/TT-BYT, Dược 09/2024/TT-BYT, hay hợp quy 33/2026/TT-BCT đơn chất Chương 38 gắn vào dòng biểu thuế 8 số chung \"Loại khác\" và tổ tiên mã lẫn mô tả hàng không thuộc diện ví dụ thì hạ BLOCKING → NOTICE kèm trường dieuKienMoTa (và canDoiChieuTenHang: true cho ca ví dụ hẹp). Dòng biểu đích danh hoặc mô tả hàng khớp diện luôn giữ BLOCKING. Tắt = khớp 100 phần trăm policyLevel origin/main.",
+      "chu": "mac-agy",
+      "mucDich": "#2794, #2914 & #3084: cơ chế chung đối chiếu mô tả dòng danh mục (LISTING_*) và điều kiện áp dụng dòng CONTROL từ cột cs so với cây biểu thuế và tên hàng/công dụng (hangText); khi mô tả danh mục hẹp hơn mã (hoặc văn bản chưa có bảng điều kiện) thì mặc định hạ về có điều kiện kèm nguyên văn mô tả (\"chỉ khi hàng là: …\" hoặc \"chưa đối chiếu điều kiện áp dụng\") và gắn trạng thái L6 doiChieuTenHang (CHUA_KIEM / DA_KIEM_KHONG_AP_DUNG / DA_KIEM_KHOP / CHUA_CO_BANG_DIEU_KIEN), chỉ giữ/nâng BLOCKING khi tên dòng/tổ tiên đã là hàng đó hoặc hangText khớp mô tả danh mục. Không gọi LLM; tắt quay lui bằng off/0/false/no.",
       "chungCu": {
         "tep": "lib/policy-levels.js",
         "doan": "process.env.HS_CHINH_SACH_MO_TA_HEP || '').trim());"
       },
-      "dieuKienBat": "Quản trị/QT soát bảng thống kê toàn biểu 11.871 mã (0 mã đích danh PCCC/phòng nổ bị hạ nhầm, 85371019 & 85371099 hạ BLOCKING → NOTICE cho hàng PLC thông thường và giữ BLOCKING khi hàng là tủ báo cháy / thiết bị phòng nổ)."
+      "dieuKienBat": "Mặc định BẬT từ #3084 (có nút quay lui off/0/false/no). Kiểm chứng 85365099, 39209931, 85044090, 68109900, 39231090, 84713090 cùng đầy đủ ca ngược phòng nổ / giấy in tiền / PCCC / thực phẩm."
     },
     {
       "ten": "HS_CHOT_6SO_MOT_DONG_8",

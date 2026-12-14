@@ -295,7 +295,7 @@ for (const [label, hs, opts] of exclHsCases) {
 // 5. Khử trùng chỉ với listings HS8 đang hiệu lực cùng soHieu (94052190, 94051191, 94051199, 85395210, 85395290)
 // và bảo toàn 90049010 cùng các mã chỉ có listing tiền tố HS4/HS6 (84261100, 38085220, 31024000)
 const r94052190 = buildTaxLookup('94052190', { origin: 'CN', name: 'Đèn bàn LED' });
-const lines36On9405 = (r94052190.policyLines || []).filter((l) => /36\/2026\/TT-BKHCN/.test(l.text || ''));
+const lines36On9405 = (r94052190.policyLines || []).filter((l) => (l.source === 'oz-wiki-plhq' || l.source === 'name') && /36\/2026\/TT-BKHCN/.test(l.text || ''));
 check(
   '94052190 + "Đèn bàn LED" (đã có 36/2026/TT-BKHCN HS8 trong listings): khử trùng sạch, reviewByName=false, chỉ đúng 1 dòng 36/2026 từ oz-wiki-plhq',
   r94052190.policyLevel === 'BLOCKING'
@@ -314,7 +314,7 @@ for (const [hs, name] of [
   ['94051199', 'Đèn LED cố định gắn trần'],
 ]) {
   const r = buildTaxLookup(hs, { origin: 'CN', name });
-  const lines36 = (r.policyLines || []).filter((l) => /36\/2026\/TT-BKHCN/.test(l.text || ''));
+  const lines36 = (r.policyLines || []).filter((l) => (l.source === 'oz-wiki-plhq' || l.source === 'name') && /36\/2026\/TT-BKHCN/.test(l.text || ''));
   check(
     `${hs} + "${name}" (đã có 36/2026/TT-BKHCN HS8 trong listings): khử trùng, không sinh dòng đôi`,
     r.policyLevel === 'BLOCKING'
