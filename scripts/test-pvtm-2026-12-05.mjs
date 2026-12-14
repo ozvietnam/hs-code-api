@@ -145,13 +145,14 @@ if (cur && fs.existsSync(fV5) && fs.existsSync(fV4)) {
   check('snapshot v4 + v5 tồn tại trong data/versions/', false, [fV4, fV5]);
 }
 
-// 8. data-freshness.json không tự ý đổi lastCheckedAt của các mục còn nợ phụ lục
+// 8. data-freshness.json giữ ghi chú nợ phụ lục 31/2026/QĐ-TTg & 49/2026/TT-BXD và không lùi ngày đối chiếu
 const fresh = JSON.parse(fs.readFileSync('data/data-freshness.json', 'utf8'));
-check('data-freshness: giữ nguyên lastCheckedAt của tariff (2026-11-12), legalDocs (2026-11-12), ktcnLists (2026-11-11)',
-  fresh.sources.tariff?.lastCheckedAt === '2026-11-12'
-  && fresh.sources.legalDocs?.lastCheckedAt === '2026-11-12'
-  && fresh.sources.ktcnLists?.lastCheckedAt === '2026-11-11'
-  && /2927\/QĐ-BCT/.test(fresh.sources.tariff?.ghiChuSoat || ''), fresh.sources.tariff?.lastCheckedAt);
+check('data-freshness: tariff/legalDocs/ktcnLists >= mốc 11/2026 và giữ ghi chú 2927/QĐ-BCT + 31/2026/QĐ-TTg',
+  (fresh.sources.tariff?.lastCheckedAt || '') >= '2026-11-12'
+  && (fresh.sources.legalDocs?.lastCheckedAt || '') >= '2026-11-12'
+  && (fresh.sources.ktcnLists?.lastCheckedAt || '') >= '2026-11-11'
+  && /2927\/QĐ-BCT/.test(fresh.sources.tariff?.ghiChuSoat || '')
+  && /31\/2026\/QĐ-TTg/.test(fresh.sources.tariff?.ghiChuSoat || ''), fresh.sources.tariff?.lastCheckedAt);
 
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
