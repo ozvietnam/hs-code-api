@@ -824,11 +824,10 @@
       "zh": [
         "轮胎层级",
         "帘布层级",
-        "胎体层级",
-        "层级"
+        "胎体层级"
       ],
       "unitHint": "PR",
-      "noteVi": "Số lớp bố lốp và săm cao su (nhóm 4011–4013, vd 4PR, 6PR, 8PR)."
+      "noteVi": "Số lớp bố lốp và săm cao su (nhóm 4011–4013, vd 4PR, 6PR, 8PR); không gắn nhãn trần 层级 để tránh khớp con sai sang 质量层级 hoặc số tầng kệ/hộp."
     },
     "articleType": {
       "labelVi": "Loại hàng vải",
@@ -860,33 +859,31 @@
         "活塞行程",
         "工作行程",
         "有效行程",
-        "标准行程",
-        "行程"
+        "标准行程"
       ],
       "unitHint": "mm",
-      "noteVi": "Hành trình pít-tông xy lanh khí nén/thủy lực (nhóm 8412)."
+      "noteVi": "Hành trình pít-tông xy lanh khí nén/thủy lực (nhóm 8412); không gắn nhãn trần 行程 để tránh khớp con sai sang 行程开关, 触发行程, X轴行程."
     },
     "packageType": {
       "labelVi": "Đóng gói linh kiện",
       "zh": [
         "封装形式",
         "封装类型",
-        "封装规格",
         "封装/外壳",
-        "封装"
+        "芯片封装",
+        "IC封装",
+        "器件封装"
       ],
-      "noteVi": "Kiểu đóng gói chân linh kiện bán dẫn/IC (nhóm 8532–8533, 8540–8542: QFP, SMD, DIP, BGA, SOP); khác 包装 (bao bì vận chuyển/bán lẻ)."
+      "noteVi": "Kiểu đóng gói chân linh kiện bán dẫn/IC (nhóm 8532–8533, 8540–8542: QFP, SMD, DIP, BGA, SOP); không gắn nhãn trần 封装 hay 封装规格 để tránh khớp con sai sang 封装宽度, 独立封装, 真空封装 hay bao bì đóng gói."
     },
     "function": {
       "labelVi": "Chức năng IC",
       "zh": [
         "芯片功能",
         "IC功能",
-        "芯片类型",
-        "器件类型",
         "电路功能"
       ],
-      "noteVi": "Chức năng/loại linh kiện bán dẫn và IC (nhóm 8532–8533, 8540–8542: MCU, diode, transistor); không gắn nhãn trần 功能 để tránh xung đột với machineFunction/applianceFunction."
+      "noteVi": "Chức năng linh kiện bán dẫn và IC (nhóm 8532–8533, 8540–8542: MCU, LDO, op-amp); không gắn nhãn trần 功能, 器件类型 hay 芯片类型 để tránh xung đột và ghi đè chức năng."
     }
   }
 }

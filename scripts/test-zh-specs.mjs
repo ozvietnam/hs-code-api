@@ -332,12 +332,12 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     llmTier.callLLMJson = origLlm;
   }
 
-  // ── #141 Lô 2 (2026-12-14): 6 khóa chuẩn còn thiếu của #141 (+30 nhãn 1-đối-1) + 2 nhãn rác sàn thuần + bảo vệ XNK + chống đè ──
+  // ── #141 Lô 2 (2026-12-14): 6 khóa chuẩn còn thiếu của #141 (+27 nhãn ngữ cảnh 1-đối-1) + 2 nhãn rác sàn thuần + chống lọt khớp con ──
+  const { chuanHoaB0 } = require('../lib/tri-thuc/dinh-danh-b0.js');
   const NEW_SYN_141_LO2 = [
     ['轮胎层级', 'plyRating'],
     ['帘布层级', 'plyRating'],
     ['胎体层级', 'plyRating'],
-    ['层级', 'plyRating'],
     ['纺织品类型', 'articleType'],
     ['毯类型', 'articleType'],
     ['家纺品类', 'articleType'],
@@ -353,19 +353,17 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     ['工作行程', 'strokeLength'],
     ['有效行程', 'strokeLength'],
     ['标准行程', 'strokeLength'],
-    ['行程', 'strokeLength'],
     ['封装形式', 'packageType'],
     ['封装类型', 'packageType'],
-    ['封装规格', 'packageType'],
     ['封装/外壳', 'packageType'],
-    ['封装', 'packageType'],
+    ['芯片封装', 'packageType'],
+    ['IC封装', 'packageType'],
+    ['器件封装', 'packageType'],
     ['芯片功能', 'function'],
     ['IC功能', 'function'],
-    ['芯片类型', 'function'],
-    ['器件类型', 'function'],
     ['电路功能', 'function'],
   ];
-  check('#141 lô 2 (a): 30 nhãn kỹ thuật mới thuộc 6 khóa chuẩn (#141 missingFields) ánh xạ đúng 1-đối-1 và synKeys >= 96',
+  check('#141 lô 2 (a): 27 nhãn kỹ thuật mới thuộc 6 khóa chuẩn (#141 missingFields) ánh xạ đúng 1-đối-1 và synKeys >= 96',
     synKeys.length >= 96 && NEW_SYN_141_LO2.every(([lbl, key]) => {
       const ks = keysForLabel(lbl);
       return Boolean(chapFields[key]) && ks.length === 1 && ks[0] === key && !isNoiseLabel(lbl);
@@ -390,6 +388,19 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       jiafang: keysForLabel('家纺品类'),
       gongneng: keysForLabel('功能'),
     }));
+
+  // Chặn khớp con (R1 audit): nhãn trần và nhãn ghép khác ngành KHÔNG ĐƯỢC khớp nhầm vào plyRating/strokeLength/packageType/function.
+  const GUARDED_NO_SUBSTR_LEAK_LO2 = [
+    '层级', '质量层级',
+    '行程', '行程开关', '触发行程', 'X轴行程',
+    '封装', '封装宽度', '独立封装', '真空封装', '封装规格', '封装方式', '封装工艺',
+    '器件类型', '保护器件类型', '发热器件类型', '过滤器件类型', '芯片类型',
+  ];
+  check('#141 lô 2 (a3) chống khớp con: 18 nhãn trần/khác ngành không khớp nhầm plyRating/strokeLength/packageType/function và không bị xếp noise',
+    GUARDED_NO_SUBSTR_LEAK_LO2.every((lbl) => keysForLabel(lbl).length === 0 && !isNoiseLabel(lbl)),
+    JSON.stringify(GUARDED_NO_SUBSTR_LEAK_LO2
+      .filter((lbl) => keysForLabel(lbl).length > 0 || isNoiseLabel(lbl))
+      .map((lbl) => ({ lbl, ks: keysForLabel(lbl), noise: isNoiseLabel(lbl) }))));
 
   // (b) Lọc rác cho 2 nhãn rác sàn thuần mới (质检报告编号, 有无质检报告).
   const NEW_NOISE_141_LO2 = ['质检报告编号', '有无质检报告'];
@@ -450,8 +461,8 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
 
   // Đo kiểm Trước/Sau trên missingStructured cho 4 nhóm thật trong #141 (4013, 6301, 8412, 8542).
   const miss4013Before = missingStructured('40131011', { tenHang: 'Săm cao su', specsZh: [{ key: '轮胎规格', value: '205/55R16' }, { key: '橡胶种类', value: '丁基橡胶' }] });
-  const miss4013After = missingStructured('40131011', { tenHang: 'Săm cao su', specsZh: [{ key: '轮胎规格', value: '205/55R16' }, { key: '橡胶种类', value: '丁基橡胶' }, { key: '层级', value: '4PR' }] });
-  check('#141 lô 2 4013: có 层级 → hết thiếu plyRating (trước 1 → sau 0)',
+  const miss4013After = missingStructured('40131011', { tenHang: 'Săm cao su', specsZh: [{ key: '轮胎规格', value: '205/55R16' }, { key: '橡胶种类', value: '丁基橡胶' }, { key: '轮胎层级', value: '4PR' }] });
+  check('#141 lô 2 4013: có 轮胎层级 → hết thiếu plyRating (trước 1 → sau 0)',
     miss4013Before.map((m) => m.key).includes('plyRating') && miss4013After.length === 0,
     JSON.stringify({ before: miss4013Before.map((m) => m.key), after: miss4013After.map((m) => m.key) }));
 
@@ -462,29 +473,29 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     JSON.stringify({ before: miss6301Before.map((m) => m.key), after: miss6301After.map((m) => m.key) }));
 
   const miss8412Before = missingStructured('84123100', { tenHang: 'Xi lanh khí nén', specsZh: [{ key: '工作压力', value: '0.8MPa' }, { key: '型号', value: 'SC32x100' }] });
-  const miss8412After = missingStructured('84123100', { tenHang: 'Xi lanh khí nén', specsZh: [{ key: '工作压力', value: '0.8MPa' }, { key: '型号', value: 'SC32x100' }, { key: '缸径', value: '32mm' }, { key: '行程', value: '100mm' }] });
-  check('#141 lô 2 8412: có 缸径 + 行程 → hết thiếu boreDiameter và strokeLength (trước 2 → sau 0)',
+  const miss8412After = missingStructured('84123100', { tenHang: 'Xi lanh khí nén', specsZh: [{ key: '工作压力', value: '0.8MPa' }, { key: '型号', value: 'SC32x100' }, { key: '缸径', value: '32mm' }, { key: '气缸行程', value: '100mm' }] });
+  check('#141 lô 2 8412: có 缸径 + 气缸行程 → hết thiếu boreDiameter và strokeLength (trước 2 → sau 0)',
     miss8412Before.some((m) => m.key === 'boreDiameter') && miss8412Before.some((m) => m.key === 'strokeLength') && miss8412After.length === 0,
     JSON.stringify({ before: miss8412Before.map((m) => m.key), after: miss8412After.map((m) => m.key) }));
 
   const miss8542Before = missingStructured('85423100', { tenHang: 'Vi mạch điều khiển', specsZh: [{ key: '料号', value: 'STM32F103C8T6' }] });
-  const miss8542After = missingStructured('85423100', { tenHang: 'Vi mạch điều khiển', specsZh: [{ key: '料号', value: 'STM32F103C8T6' }, { key: '芯片功能', value: 'MCU' }, { key: '封装', value: 'LQFP-48' }] });
-  check('#141 lô 2 8542: có 芯片功能 + 封装 → hết thiếu function và packageType (trước 2 → sau 0)',
+  const miss8542After = missingStructured('85423100', { tenHang: 'Vi mạch điều khiển', specsZh: [{ key: '料号', value: 'STM32F103C8T6' }, { key: '芯片功能', value: 'MCU' }, { key: '芯片封装', value: 'LQFP-48' }] });
+  check('#141 lô 2 8542: có 芯片功能 + 芯片封装 → hết thiếu function và packageType (trước 2 → sau 0)',
     miss8542Before.some((m) => m.key === 'function') && miss8542Before.some((m) => m.key === 'packageType') && miss8542After.length === 0,
     JSON.stringify({ before: miss8542Before.map((m) => m.key), after: miss8542After.map((m) => m.key) }));
 
-  // Rút tất định 0 gọi AI cho 4013, 8412, 8542 và cô lập phạm vi 层级 ngoài nhóm lốp (3924).
+  // Rút tất định 0 gọi AI cho 8412, 8542 và kiểm chuanHoaB0 hộp nhựa 3924 không bị lọt khóa lạ.
   const ex8412 = await extractSpecs({
     hsCode: '84123100',
     specsZh: [
       { key: '缸径', value: '32mm' },
-      { key: '行程', value: '100mm' },
+      { key: '气缸行程', value: '100mm' },
       { key: '工作压力', value: '0.8MPa' },
       { key: '外形尺寸', value: '180x45x45mm' },
       { key: '型号', value: 'SC32x100' },
     ],
   }, { llm: async () => ({ json: { attributes: [] } }) });
-  check('#141 lô 2 extractSpecs 8412: rút tất định 缸径/行程/工作压力/外形尺寸 không gọi AI và không đè dimensions',
+  check('#141 lô 2 extractSpecs 8412: rút tất định 缸径/气缸行程/工作压力/外形尺寸 không gọi AI và không đè dimensions',
     ex8412.llmUsed === false
       && ex8412.attributes.find((a) => a.key === 'boreDiameter')?.valueVi === '32mm'
       && ex8412.attributes.find((a) => a.key === 'strokeLength')?.valueVi === '100mm'
@@ -496,12 +507,12 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
     specsZh: [
       { key: '料号', value: 'STM32F103C8T6' },
       { key: '芯片功能', value: 'MCU' },
-      { key: '封装', value: 'LQFP-48' },
+      { key: '芯片封装', value: 'LQFP-48' },
       { key: '包装尺寸', value: '10x10x5cm' },
       { key: '质检报告编号', value: 'IC-2026-01' },
     ],
   }, { llm: async () => ({ json: { attributes: [] } }) });
-  check('#141 lô 2 extractSpecs 8542: rút tất định 芯片功能(MCU) + 封装(LQFP-48) không đè packageDimensions, bỏ 质检报告编号 NOISE',
+  check('#141 lô 2 extractSpecs 8542: rút tất định 芯片功能(MCU) + 芯片封装(LQFP-48) không đè packageDimensions, bỏ 质检报告编号 NOISE',
     ex8542.llmUsed === false
       && ex8542.attributes.find((a) => a.key === 'function')?.valueVi === 'MCU'
       && ex8542.attributes.find((a) => a.key === 'packageType')?.valueVi === 'LQFP-48'
@@ -509,19 +520,28 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       && ex8542.filter?.dropped?.some((d) => d.label === '质检报告编号' && d.reason === 'NOISE'),
     JSON.stringify({ llmUsed: ex8542.llmUsed, attrs: ex8542.attributes, filter: ex8542.filter }));
 
-  const ex3924Scope = await extractSpecs({
-    hsCode: '39249090',
-    specsZh: [
-      { key: '层级', value: '三层' },
-      { key: '塑料材质', value: 'PP' },
+  const b0Box3924 = chuanHoaB0({
+    moTaKhach: 'Hộp nhựa đựng đồ 3 tầng bằng nhựa PP',
+    thongSoZh: [
+      { key: '材质', value: 'PP' },
+      { key: '层级', value: '3层' },
+      { key: '质量层级', value: 'A' },
+      { key: '行程开关', value: '24V' },
+      { key: '封装宽度', value: '300mm' },
+      { key: '独立封装', value: '50ml' },
+      { key: '封装规格', value: '100g/袋' },
+      { key: '保护器件类型', value: '过流保护' },
     ],
-  }, { llm: async () => ({ json: { attributes: [] } }) });
-  check('#141 lô 2 cô lập nhóm 3924: 层级=三层 trên hộp nhựa đi vào misc, KHÔNG sinh plyRating',
-    !ex3924Scope.attributes.some((a) => a.key === 'plyRating')
-      && ex3924Scope.filter?.miscLabels?.includes('层级'),
-    JSON.stringify({ attrs: ex3924Scope.attributes, filter: ex3924Scope.filter }));
+  });
+  check('#141 lô 2 chuanHoaB0 hộp nhựa 3924: không rò rỉ plyRating/strokeLength/packageType/function từ nhãn trần/khác ngành',
+    b0Box3924.thuocTinhDaXacMinh?.material === 'PP'
+      && !('plyRating' in (b0Box3924.thuocTinhDaXacMinh || {}))
+      && !('strokeLength' in (b0Box3924.thuocTinhDaXacMinh || {}))
+      && !('packageType' in (b0Box3924.thuocTinhDaXacMinh || {}))
+      && !('function' in (b0Box3924.thuocTinhDaXacMinh || {})),
+    JSON.stringify(b0Box3924.thuocTinhDaXacMinh));
 
-  // (d) Hồi quy chống đè (anti-overwrite) cùng khóa đích và buildDeclarationSheet cho 4013 / 6301 / 8412 / 8542.
+  // (d) Hồi quy chống đè / chống lọt trên buildDeclarationSheet (4013, 6301, 8412, 8542, 8422, 3304, 3923).
   const origLlmLo2 = llmTier.callLLMJson;
   try {
     llmTier.callLLMJson = async (system, user) => {
@@ -529,10 +549,12 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         const u = JSON.parse(user);
         const attrs = [];
         for (const t of u.translate || []) {
+          if (t.key === 'plyRating' && t.valueZh === '8层') attrs.push({ key: 'plyRating', valueVi: '8 lớp bố', sourceId: 'specs', evidenceText: '轮胎层级：8层' });
           if (t.key === 'articleType' && t.valueZh === '法兰绒毯') attrs.push({ key: 'articleType', valueVi: 'chăn lông cừu flannel', sourceId: 'specs', evidenceText: '毯类型：法兰绒毯' });
           if (t.key === 'fiberContent' && t.valueZh === '聚酯纤维') attrs.push({ key: 'fiberContent', valueVi: '100 phan tram polyester', sourceId: 'specs', evidenceText: '面料成分：聚酯纤维' });
           if (t.key === 'constructionType' && t.valueZh === '针织') attrs.push({ key: 'constructionType', valueVi: 'dệt kim', sourceId: 'specs', evidenceText: '织法：针织' });
           if (t.key === 'rubberType' && t.valueZh === '丁基橡胶') attrs.push({ key: 'rubberType', valueVi: 'cao su butyl', sourceId: 'specs', evidenceText: '橡胶种类：丁基橡胶' });
+          if (t.key === 'function' && t.valueZh === '微控制器') attrs.push({ key: 'function', valueVi: 'vi điều khiển', sourceId: 'specs', evidenceText: '芯片功能：微控制器' });
           if (t.key === 'application' && t.valueZh === '汽车内胎') attrs.push({ key: 'application', valueVi: 'săm lốp xe ô tô', sourceId: 'specs', evidenceText: '用途：汽车内胎' });
           if (t.key === 'application' && t.valueZh === '盖毯保暖') attrs.push({ key: 'application', valueVi: 'đắp giữ ấm', sourceId: 'specs', evidenceText: '用途：盖毯保暖' });
           if (t.key === 'application' && t.valueZh === '气动执行机构') attrs.push({ key: 'application', valueVi: 'cơ cấu chấp hành khí nén', sourceId: 'specs', evidenceText: '用途：气动执行机构' });
@@ -558,15 +580,17 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       };
     };
 
-    // Chống đè cùng khóa plyRating: nhãn chính 轮胎层级(8PR) đứng trước nhãn phụ 层级(6PR) → giữ 8PR; SKU đang chọn(10PR) thắng bảng thuộc tính.
-    const sheet4013Primary = await buildDeclarationSheet({
+    // Chống đè BLOCKER-1 (40131011): 质量层级: A (ASCII) đứng trước 轮胎层级: 8层 (CJK) KHÔNG đè plyRating thành "A";
+    // và cùng độ tin cậy 0.95 trên 2 nhãn hợp lệ (轮胎层级 trước 帘布层级) thì better() giữ phần tử xuất hiện trước.
+    const sheet4013AntiLeak = await buildDeclarationSheet({
       hsCode: '40131011',
-      titleZh: '汽车橡胶内胎205/55R16',
+      titleZh: '汽车橡胶内胎205/55R16 质量层级测试',
       specsZh: [
+        { key: '质量层级', value: 'A' },
+        { key: '层级', value: 'B' },
         { key: '轮胎规格', value: '205/55R16' },
         { key: '橡胶种类', value: '丁基橡胶' },
-        { key: '轮胎层级', value: '8PR' },
-        { key: '层级', value: '6PR' },
+        { key: '轮胎层级', value: '8层' },
         { key: '材质', value: '橡胶' },
         { key: '尺寸', value: '205/55R16' },
         { key: '品牌', value: 'Maxxis' },
@@ -574,20 +598,42 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         { key: '用途', value: '汽车内胎' },
       ],
     });
-    const f4013 = (k) => sheet4013Primary.json?.fields?.find((x) => x.key === k);
-    check('#141 lô 2 (d1) chống đè plyRating 4013: nhãn chính 轮胎层级(8PR) không bị nhãn phụ 层级(6PR) ghi đè, 0 ô thiếu',
-      sheet4013Primary.status === 200
-        && f4013('plyRating')?.status === 'HAVE'
-        && f4013('plyRating')?.valueVi === '8PR'
-        && !sheet4013Primary.json.missing.some((m) => m.key === 'plyRating'),
-      JSON.stringify({ plyRating: f4013('plyRating'), missing: sheet4013Primary.json?.missing }));
+    const f4013Anti = (k) => sheet4013AntiLeak.json?.fields?.find((x) => x.key === k);
+    check('#141 lô 2 (d1) chống lọt plyRating 4013: 质量层级(A) và 层级(B) đứng trước KHÔNG đè 轮胎层级(8层 → 8 lớp bố)',
+      sheet4013AntiLeak.status === 200
+        && f4013Anti('plyRating')?.status === 'HAVE'
+        && f4013Anti('plyRating')?.valueVi === '8 lớp bố'
+        && !sheet4013AntiLeak.json.missing.some((m) => m.key === 'plyRating'),
+      JSON.stringify({ plyRating: f4013Anti('plyRating'), missing: sheet4013AntiLeak.json?.missing }));
+
+    const sheet4013Order = await buildDeclarationSheet({
+      hsCode: '40131011',
+      titleZh: '汽车橡胶内胎205/55R16 同信度顺序',
+      specsZh: [
+        { key: '轮胎规格', value: '205/55R16' },
+        { key: '橡胶种类', value: '丁基橡胶' },
+        { key: '轮胎层级', value: '8PR' },
+        { key: '帘布层级', value: '6PR' },
+        { key: '材质', value: '橡胶' },
+        { key: '尺寸', value: '205/55R16' },
+        { key: '品牌', value: 'Maxxis' },
+        { key: '型号', value: 'M-205' },
+        { key: '用途', value: '汽车内胎' },
+      ],
+    });
+    const f4013Ord = (k) => sheet4013Order.json?.fields?.find((x) => x.key === k);
+    check('#141 lô 2 (d1b) thứ tự better() 4013: cùng độ tin cậy 0.95 trên plyRating thì giữ phần tử xuất hiện trước (8PR)',
+      sheet4013Order.status === 200
+        && f4013Ord('plyRating')?.valueVi === '8PR'
+        && !sheet4013Order.json.missing.some((m) => m.key === 'plyRating'),
+      JSON.stringify(f4013Ord('plyRating')));
 
     const sheet4013Sku = await buildDeclarationSheet({
       hsCode: '40131011',
       titleZh: '汽车橡胶内胎205/55R16 SKU',
       specsZh: [
         { key: '轮胎规格', value: '205/55R16' },
-        { key: '层级', value: '6PR' },
+        { key: '帘布层级', value: '6PR' },
         { key: '材质', value: '橡胶' },
         { key: '品牌', value: 'Maxxis' },
         { key: '型号', value: 'M-205' },
@@ -595,7 +641,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       skuSelected: [{ group: '轮胎层级', value: '10PR' }],
     });
     const f4013Sku = (k) => sheet4013Sku.json?.fields?.find((x) => x.key === k);
-    check('#141 lô 2 (d2) ưu tiên SKU plyRating: skuSelected 轮胎层级(10PR) thắng bảng specs 层级(6PR)',
+    check('#141 lô 2 (d2) ưu tiên SKU_SELECTED trên plyRating: skuSelected 轮胎层级(10PR) thắng bảng specs 帘布层级(6PR)',
       sheet4013Sku.status === 200
         && f4013Sku('plyRating')?.valueVi === '10PR'
         && f4013Sku('plyRating')?.method === 'SKU_SELECTED',
@@ -628,15 +674,16 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         && (sheet6301.json.extraction?.filter?.miscLabels || []).length === 0,
       JSON.stringify({ art: f6301('articleType'), missing: sheet6301.json?.missing, filter: sheet6301.json?.extraction?.filter }));
 
-    // End-to-end 8412 + chống đè cùng khóa boreDiameter/strokeLength và độc lập với dimensions.
+    // End-to-end 8412 + chống lọt BLOCKER-2 (行程开关: 24V đứng trước KHÔNG điền bậy strokeLength) + độc lập dimensions.
     const sheet8412 = await buildDeclarationSheet({
       hsCode: '84123100',
       titleZh: '标准气缸SC32x100',
       specsZh: [
+        { key: '行程开关', value: '24V' },
         { key: '气缸缸径', value: '32mm' },
         { key: '缸径', value: '25mm' },
         { key: '气缸行程', value: '100mm' },
-        { key: '行程', value: '50mm' },
+        { key: '活塞行程', value: '50mm' },
         { key: '工作压力', value: '0.8MPa' },
         { key: '外形尺寸', value: '180x45x45mm' },
         { key: '材质', value: '铝合金' },
@@ -646,7 +693,7 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       ],
     });
     const f8412 = (k) => sheet8412.json?.fields?.find((x) => x.key === k);
-    check('#141 lô 2 (d3) declaration-sheet 8412: điền đủ boreDiameter(32mm)/strokeLength(100mm), nhãn chính thắng nhãn phụ, không đè dimensions',
+    check('#141 lô 2 (d3) declaration-sheet 8412: 行程开关(24V) không lọt strokeLength; giữ phần tử xuất hiện trước cùng độ tin cậy 0.95 (32mm/100mm) và không đè dimensions',
       sheet8412.status === 200
         && f8412('boreDiameter')?.valueVi === '32mm'
         && f8412('strokeLength')?.valueVi === '100mm'
@@ -654,16 +701,58 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
         && sheet8412.json.missing.length === 0,
       JSON.stringify({ bore: f8412('boreDiameter'), stroke: f8412('strokeLength'), dim: f8412('dimensions'), missing: sheet8412.json?.missing }));
 
-    // End-to-end 8542 + chống đè cùng khóa packageType/function.
+    const sheet8412OnlySwitch = await buildDeclarationSheet({
+      hsCode: '84123100',
+      titleZh: '气缸带行程开关24V',
+      specsZh: [
+        { key: '行程开关', value: '24V' },
+        { key: '气缸缸径', value: '32mm' },
+        { key: '工作压力', value: '0.8MPa' },
+        { key: '型号', value: 'SC32' },
+      ],
+    });
+    const f8412Sw = (k) => sheet8412OnlySwitch.json?.fields?.find((x) => x.key === k);
+    check('#141 lô 2 (d3b) chống lọt 8412: chỉ có 行程开关(24V) thì strokeLength vẫn MISSING (không điền 24V)',
+      sheet8412OnlySwitch.status === 200
+        && f8412Sw('strokeLength')?.status === 'MISSING'
+        && f8412Sw('strokeLength')?.valueVi === null,
+      JSON.stringify(f8412Sw('strokeLength')));
+
+    // Chống lọt BLOCKER-3 trên 8422 (封装宽度: 300mm), 3304 (独立封装: 50ml), 3923 (封装规格: 100g/袋): 0 phát sinh packageType.
+    for (const [hsLeak, titleLeak, badKey, badVal] of [
+      ['84223000', '自动包装封口机', '封装宽度', '300mm'],
+      ['33049990', '保湿精华液', '独立封装', '50ml'],
+      ['39232199', '食品包装袋', '封装规格', '100g/袋'],
+    ]) {
+      const rLeak = await buildDeclarationSheet({
+        hsCode: hsLeak,
+        titleZh: titleLeak,
+        specsZh: [
+          { key: badKey, value: badVal },
+          { key: '品牌', value: 'TestCo' },
+          { key: '型号', value: 'M-1' },
+        ],
+      });
+      const hasPkg = [...(rLeak.json?.fields || []), ...(rLeak.json?.extras || [])].some((x) => x.key === 'packageType' && x.valueVi);
+      check(`#141 lô 2 (d3c) chống lọt packageType trên ${hsLeak}: ${badKey}=${badVal} không sinh packageType`,
+        rLeak.status === 200 && !hasPkg,
+        JSON.stringify({ fields: rLeak.json?.fields?.filter((x) => x.key === 'packageType'), extras: rLeak.json?.extras }));
+    }
+
+    // End-to-end 8542 + chống đè BLOCKER-4: 器件类型(IC) và 芯片类型(MCU) đứng trước KHÔNG đè 芯片功能(微控制器 → vi điều khiển);
+    // 封装规格(100g/袋) không lọt packageType; cùng độ tin cậy 0.95 trên 封装形式(LQFP-48) trước 芯片封装(QFP-64) giữ phần tử xuất hiện trước.
     const sheet8542 = await buildDeclarationSheet({
       hsCode: '85423100',
       titleZh: 'STM32微控制器芯片',
       specsZh: [
-        { key: '料号', value: 'STM32F103C8T6' },
-        { key: '芯片功能', value: 'MCU' },
         { key: '器件类型', value: 'IC' },
+        { key: '芯片类型', value: 'MCU' },
+        { key: '封装规格', value: '100g/袋' },
+        { key: '料号', value: 'STM32F103C8T6' },
+        { key: '芯片功能', value: '微控制器' },
         { key: '封装形式', value: 'LQFP-48' },
-        { key: '封装', value: 'QFP-64' },
+        { key: '芯片封装', value: 'QFP-64' },
+        { key: '包装尺寸', value: '10x10x5cm' },
         { key: '材质', value: '塑料' },
         { key: '外形尺寸', value: '7x7mm' },
         { key: '品牌', value: 'ST' },
@@ -672,12 +761,14 @@ check('declarationFields 4 số không gắn hsCode 8 số', declarationFields('
       ],
     });
     const f8542 = (k) => sheet8542.json?.fields?.find((x) => x.key === k);
-    check('#141 lô 2 (d4) declaration-sheet 8542: điền đủ function(MCU)/packageType(LQFP-48), nhãn chính thắng nhãn phụ, 0 ô thiếu',
+    const e8542 = (k) => sheet8542.json?.extras?.find((x) => x.key === k);
+    check('#141 lô 2 (d4) declaration-sheet 8542: 器件类型(IC)/芯片类型(MCU) không đè 芯片功能(vi điều khiển); giữ phần tử xuất hiện trước LQFP-48 trên packageType và không đè packageDimensions',
       sheet8542.status === 200
-        && f8542('function')?.valueVi === 'MCU'
+        && f8542('function')?.valueVi === 'vi điều khiển'
         && f8542('packageType')?.valueVi === 'LQFP-48'
+        && e8542('packageDimensions')?.valueVi === '10x10x5cm'
         && sheet8542.json.missing.length === 0,
-      JSON.stringify({ fn: f8542('function'), pkg: f8542('packageType'), missing: sheet8542.json?.missing }));
+      JSON.stringify({ fn: f8542('function'), pkg: f8542('packageType'), pkgDim: e8542('packageDimensions'), missing: sheet8542.json?.missing }));
   } finally {
     llmTier.callLLMJson = origLlmLo2;
   }
