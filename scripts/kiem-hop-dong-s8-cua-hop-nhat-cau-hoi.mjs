@@ -379,15 +379,25 @@ function kiemCauHoi(kq, ungVien) {
       const khong2 = ((c.luaChon || []).find((o) => o.value === 'KHONG') || {}).giu || [];
       const khoaCua = (nguon, trich) => `phanBietNhom:${[a, b].sort().join('|')}:${createHash('sha256').update(`${nguon}|${trich}`).digest('hex').slice(0, 8)}`;
       let khop = false;
+      // Câu MỘT CHIỀU (gốc là câu loại trừ của chú giải: bản ghi loaiTru, hoặc phanBiet chép lại một bản ghi loaiTru cùng khoá):
+      // nhánh Có giữ đúng nhóm đích, nhánh Không phải giữ CẢ HAI nhóm và câu phải mang `motChieu: true`. Cổng tự tính, không gọi mô-đun.
+      const caHai = [a, b].map(String).sort().join();
+      const khongGiuCaHai = khong2.map(String).sort().join() === caHai && co2.length === 1;
       for (const [chuSo, kia] of [[a, b], [b, a]]) {
         const s = loadSoTay(chuSo);
         if (!s) continue;
-        for (const x of s.phanBiet || []) if (x && x.hoi && khoaCua(x.nguon || `so-tay.${chuSo}`, x.trich || x.hoi) === c.khoa && nhomTrong(x.neuCo).includes(co2[0]) && nhomTrong(x.neuKhong).includes(khong2[0])) khop = true;
+        const khoaLoaiTru = new Set();
         for (const x of s.loaiTru || []) {
           if (!x || !x.dieuKien || !nhomTrong(x.sangNhom).includes(kia)) continue;
           const cc = x.canCuLoaiTru && x.canCuLoaiTru.trich ? x.canCuLoaiTru : x;
-          if (khoaCua(cc.nguon || `so-tay.${chuSo}`, cc.trich || x.dieuKien) === c.khoa && co2[0] === kia && khong2[0] === chuSo) khop = true;
+          khoaLoaiTru.add(khoaCua(cc.nguon || `so-tay.${chuSo}`, cc.trich || x.dieuKien));
         }
+        for (const x of s.phanBiet || []) {
+          if (!x || !x.hoi || khoaCua(x.nguon || `so-tay.${chuSo}`, x.trich || x.hoi) !== c.khoa || !nhomTrong(x.neuCo).includes(co2[0])) continue;
+          if (khoaLoaiTru.has(c.khoa)) { if (khongGiuCaHai && c.motChieu === true) khop = true; }
+          else if (khong2.length === 1 && nhomTrong(x.neuKhong).includes(khong2[0]) && c.motChieu !== true) khop = true;
+        }
+        if (khoaLoaiTru.has(c.khoa) && co2[0] === kia && khongGiuCaHai && c.motChieu === true) khop = true;
       }
       if (!khop) them('NHANH_KHONG_KHOP_SO_TAY');
     }
