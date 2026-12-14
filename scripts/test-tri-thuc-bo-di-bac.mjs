@@ -26,7 +26,7 @@ const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 const { goiBac } = require('../lib/tri-thuc/goi-bac');
 const { kiemVet } = require('../lib/tri-thuc/kiem-vet');
 const { lamSachPhanTram, laToaDoLuat } = require('../lib/tri-thuc/bo-di-bac/nen-tang');
-const { dungCauHoiTuGoi } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
+const { dungCauHoiTuGoi, trichCanhBaoDiemMoHo } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
 const { moSoCa, nhanTraLoi } = require('../lib/tri-thuc/hoi-thoai');
 const { chayMotLuotHoiThoai } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
 const { traLoiTienTri } = require('../lib/tri-thuc/khach-gia-lap');
@@ -1339,6 +1339,203 @@ await test('34. Phản chứng / Bất biến S7 N2 (#3061): nút >= 7 nhánh kh
       assert.equal(ph.cauBay.length, 0, `${mau.nhom4}: nhánh ${opt.value} bị biến thành câu bẫy`);
     }
   }
+});
+
+await test('35. Dương tính N1 (#3061): câu mở moHo_* không chặn câu cây biểu chon_duoi_*, đi xuyên S7 tới CHOT và giữ trọn canhBaoRanhGioi kèm căn cứ', async () => {
+  // 1. Kiểm trực tiếp dungCauHoiTuGoi trên nút có diemMoHo CHƯA ĐỦ DỮ KIỆN và >= 2 nhánh con
+  for (const nut of ['bieu:3926', 'bieu:392690', 'bieu:8471']) {
+    const goi = goiBac({ nut, du: true });
+    assert.ok(goi && !goi.loi && Array.isArray(goi.luaChon) && goi.luaChon.length >= 2);
+    const coMoHoHoi = (goi.diemMoHo || []).some(
+      (m) => m && /CHƯA ĐỦ DỮ KIỆN/i.test(String(m.ketLuan || '')) && Boolean(Array.isArray(m.hoiKhach) ? m.hoiKhach[0] : m.hoiKhach),
+    );
+    assert.equal(coMoHoHoi, true, `${nut} phải có diemMoHo CHƯA ĐỦ DỮ KIỆN`);
+
+    const dsCau = dungCauHoiTuGoi(goi);
+    assert.ok(dsCau.length >= 2, `${nut}: phải trả cả câu cây biểu lẫn câu mở moHo_*`);
+    assert.ok(dsCau[0].khoa.startsWith('chon_duoi_'), `${nut}: câu đầu tiên phải là chon_duoi_*, thực tế ${dsCau[0].khoa}`);
+    assert.equal(dsCau[0].luaChon.length, goi.luaChon.length, `${nut}: chon_duoi_* phải giữ đủ luaChon`);
+    assert.equal(
+      dsCau[0].canCuCau.length,
+      goi.luaChon.filter((l) => chu(l.id) != null).length,
+      `${nut}: chon_duoi_* phải giữ đủ canCuCau`,
+    );
+    assert.ok(dsCau.slice(1).some((c) => String(c.khoa || '').startsWith('moHo_')), `${nut}: câu moHo_* vẫn đi kèm sau câu cây biểu`);
+  }
+
+  // Trường hợp biên luaChon.length < 2: khi không còn >= 2 nhánh con mới trả riêng cauMoHo
+  const goiMotNhanh = {
+    nut: 'bieu:3926',
+    luaChon: [{ id: 'bieu:392610', chu: chu('bieu:392610') }],
+    diemMoHo: [{
+      id: 'mh:test:1',
+      van: 'Điểm mơ hồ biên',
+      ketLuan: 'CHƯA ĐỦ DỮ KIỆN',
+      hoiKhach: 'Cần xác nhận thêm cấu tạo sản phẩm?',
+      luat: { 'bieu:392610': chu('bieu:392610') },
+    }],
+  };
+  const cauMotNhanh = dungCauHoiTuGoi(goiMotNhanh);
+  assert.equal(cauMotNhanh.length, 1);
+  assert.equal(cauMotNhanh[0].khoa, 'moHo_mh:test:1');
+
+  // 2. Kiểm xuyên suốt S7 (moSoCa -> chayMotLuotHoiThoai -> traLoiTienTri -> nhanTraLoi) trên 2 ca thật có diemMoHo ở bậc 4 và bậc 6
+  const kiemCanhBaoHopLe = (dsCanhBao, nhan) => {
+    assert.ok(Array.isArray(dsCanhBao) && dsCanhBao.length >= 1, `${nhan}: canhBaoRanhGioi không được rỗng`);
+    for (const cb of dsCanhBao) {
+      assert.ok(typeof cb.id === 'string' && cb.id.length > 0, `${nhan}: cảnh báo phải có id`);
+      assert.ok(Array.isArray(cb.canCuCau) && cb.canCuCau.length >= 1, `${nhan}: cảnh báo ${cb.id} phải có canCuCau`);
+      for (const cc of cb.canCuCau) {
+        const goc = chu(cc.idCau);
+        assert.notEqual(goc, null, `${nhan}: idCau ${cc.idCau} không có trong ghim-toa-do`);
+        assert.equal(cc.nguyenVan, goc, `${nhan}: nguyenVan của ${cc.idCau} phải khớp nguyên văn ghim-toa-do`);
+      }
+    }
+  };
+
+  const cacCaN1 = [
+    {
+      nhom4: '3926',
+      maDich8So: '39269099',
+      loiKhach: 'Chi tiết nhựa kỹ thuật đúc khuôn công nghiệp',
+      nutCoMoHo: ['bieu:3926', 'bieu:392690'],
+    },
+    {
+      nhom4: '8471',
+      maDich8So: '84713090',
+      loiKhach: 'Máy xử lý dữ liệu tự động dạng xách tay',
+      nutCoMoHo: ['bieu:8471', 'bieu:847130'],
+    },
+  ];
+
+  for (const ca of cacCaN1) {
+    let soCa = moSoCa({
+      maLuot: `n1-${ca.maDich8So}`,
+      kenh: 'ERP',
+      nguoiTraLoi: 'KHACH_GIA_LAP',
+      loiKhach: ca.loiKhach,
+    });
+    let loiRaCuoi = null;
+    let kqCuoi = null;
+    const nutMoHoDaHoi = new Set();
+
+    for (let luot = 0; luot < 6; luot += 1) {
+      const kqLuot = await chayMotLuotHoiThoai(soCa, {
+        dauVaoBoSung: { nhom4DauVao: ca.nhom4 },
+        diBacOpts: { kemRuiRo: false, dungPheu7Kenh: true },
+      });
+      soCa = kqLuot.soCa;
+      loiRaCuoi = kqLuot.loiRa;
+      kqCuoi = kqLuot.ketQuaBoDiBac;
+
+      if (loiRaCuoi.loai !== 'DUNG_HOI') break;
+
+      const nutHienTai = kqCuoi?.nutHienTai;
+      if (ca.nutCoMoHo.includes(nutHienTai)) {
+        nutMoHoDaHoi.add(nutHienTai);
+        assert.equal(loiRaCuoi.loai, 'DUNG_HOI', `${ca.maDich8So} tại ${nutHienTai} phải DUNG_HOI, không được kẹt CO_DIEU_KIEN`);
+        assert.ok(
+          loiRaCuoi.cauHoi.length >= 1 && String(loiRaCuoi.cauHoi[0].khoa || '').startsWith('chon_duoi_'),
+          `${ca.maDich8So} tại ${nutHienTai}: phải hỏi câu chon_duoi_*, thực tế ${JSON.stringify(loiRaCuoi.cauHoi.map((c) => c.khoa))}`,
+        );
+        assert.ok(
+          Array.isArray(loiRaCuoi.cauHoi[0].luaChon) && loiRaCuoi.cauHoi[0].luaChon.length >= 2,
+          `${ca.maDich8So} tại ${nutHienTai}: câu hỏi phải có >= 2 luaChon`,
+        );
+        kiemCanhBaoHopLe(kqCuoi.canhBaoRanhGioi, `${ca.maDich8So}@DUNG_HOI(${nutHienTai})`);
+        const goiNut = goiBac({ nut: nutHienTai, du: true });
+        for (const m of goiNut.diemMoHo || []) {
+          assert.ok(
+            kqCuoi.canhBaoRanhGioi.some((cb) => cb.nut === nutHienTai && cb.id === m.id),
+            `${ca.maDich8So}@DUNG_HOI(${nutHienTai}): thiếu cảnh báo ranh giới ${m.id}`,
+          );
+        }
+      }
+
+      const phanHoi = traLoiTienTri(loiRaCuoi.cauHoi, { maDung: ca.maDich8So });
+      assert.equal(phanHoi.cauBay.length, 0, `${ca.maDich8So}: traLoiTienTri không được gặp câu bẫy`);
+      soCa = nhanTraLoi(soCa, { loiKhach: phanHoi.loiKhach, duKien: phanHoi.duKien });
+    }
+
+    assert.ok(nutMoHoDaHoi.size >= 1, `${ca.maDich8So}: phải đi qua ít nhất 1 lượt DUNG_HOI tại nút có diemMoHo`);
+    assert.equal(loiRaCuoi?.loai, 'CHOT', `${ca.maDich8So}: phải chốt tới CHOT, thực tế ${JSON.stringify(loiRaCuoi)}`);
+    assert.equal(loiRaCuoi?.maChot, ca.maDich8So);
+    assert.equal(kqCuoi?.hopDongKetQua?.status, 'RESOLVED_BY_TABLE', `${ca.maDich8So}: canhBaoRanhGioi không được hạ REVIEW`);
+    const kv = kiemVet({ vet: soCa.vet });
+    assert.equal(kv.dat, true, `${ca.maDich8So}: kiemVet phải đạt`);
+    assert.equal(kv.sai, 0);
+
+    kiemCanhBaoHopLe(kqCuoi.canhBaoRanhGioi, `${ca.maDich8So}@CHOT`);
+    for (const nut of ca.nutCoMoHo) {
+      const goiNut = goiBac({ nut, du: true });
+      for (const m of goiNut.diemMoHo || []) {
+        assert.ok(
+          kqCuoi.canhBaoRanhGioi.some((cb) => cb.nut === nut && cb.id === m.id),
+          `${ca.maDich8So}@CHOT: thiếu cảnh báo ranh giới ${m.id} của nút ${nut}`,
+        );
+      }
+    }
+  }
+});
+
+await test('36. Phản chứng / Bất biến N1 (#3061): quét 5 nút thật có diemMoHo CHƯA ĐỦ DỮ KIỆN và >= 2 nhánh con không bao giờ chỉ trả moHo_*; trichCanhBaoDiemMoHo chuẩn nguyên văn', async () => {
+  const cacNutMoHo = ['bieu:3926', 'bieu:392690', 'bieu:3923', 'bieu:8471', 'bieu:3920'];
+  for (const nut of cacNutMoHo) {
+    const goi = goiBac({ nut, du: true });
+    assert.ok(goi && !goi.loi && Array.isArray(goi.luaChon) && goi.luaChon.length >= 2, `${nut}: phải có >= 2 nhánh con`);
+    const dsMoHoHoi = (goi.diemMoHo || []).filter(
+      (m) => m && /CHƯA ĐỦ DỮ KIỆN/i.test(String(m.ketLuan || '')) && Boolean(Array.isArray(m.hoiKhach) ? m.hoiKhach[0] : m.hoiKhach),
+    );
+    assert.ok(dsMoHoHoi.length >= 1, `${nut}: phải có ít nhất 1 diemMoHo CHƯA ĐỦ DỮ KIỆN`);
+
+    // Bất biến 1: dungCauHoiTuGoi KHÔNG BAO GIỜ chỉ trả moHo_* mà thiếu chon_duoi_*
+    const dsCau = dungCauHoiTuGoi(goi);
+    assert.equal(
+      dsCau.every((c) => String(c.khoa || '').startsWith('moHo_')),
+      false,
+      `${nut}: moHo_* không được đứng một mình chặn câu cây biểu`,
+    );
+    assert.ok(
+      String(dsCau[0]?.khoa || '').startsWith('chon_duoi_'),
+      `${nut}: câu đứng đầu phải là chon_duoi_*, thực tế ${dsCau[0]?.khoa}`,
+    );
+    assert.equal(dsCau[0].luaChon.length, goi.luaChon.length, `${nut}: câu cây biểu phải có đủ ${goi.luaChon.length} lựa chọn`);
+    assert.ok(dsCau.some((c) => String(c.khoa || '').startsWith('moHo_')), `${nut}: vẫn giữ câu moHo_* đi kèm`);
+
+    // Bất biến 2: trichCanhBaoDiemMoHo khử trùng đúng, sạch ký tự phần trăm ở lời máy và khớp nguyên văn ghim-toa-do ở canCuCau
+    const dsCanhBao = trichCanhBaoDiemMoHo([goi, goi]);
+    assert.equal(dsCanhBao.length, (goi.diemMoHo || []).length, `${nut}: phải giữ đủ và khử trùng mọi diemMoHo`);
+    for (const cb of dsCanhBao) {
+      assert.equal(cb.nut, nut);
+      assert.equal(RE_KY_TU_PHAN_TRAM.test(cb.van), false, `${nut}/${cb.id}: van phải sạch ký tự phần trăm`);
+      if (cb.ketLuan) assert.equal(RE_KY_TU_PHAN_TRAM.test(cb.ketLuan), false);
+      if (cb.hoiKhach) assert.equal(RE_KY_TU_PHAN_TRAM.test(cb.hoiKhach), false);
+      assert.ok(Array.isArray(cb.canCuCau) && cb.canCuCau.length >= 1, `${nut}/${cb.id}: phải có canCuCau`);
+      for (const cc of cb.canCuCau) {
+        const goc = chu(cc.idCau);
+        assert.notEqual(goc, null, `${nut}/${cb.id}: idCau ${cc.idCau} không hợp lệ`);
+        assert.equal(cc.nguyenVan, goc, `${nut}/${cb.id}: nguyenVan phải khớp nguyên văn ghim-toa-do`);
+      }
+    }
+
+    // Bất biến 3: tương thích cả gói gọn (goiDu=false, nơi m.luat là mảng id)
+    const goiGon = goiBac({ nut, du: false });
+    const cbGon = trichCanhBaoDiemMoHo([goiGon]);
+    for (const cb of cbGon) {
+      assert.ok(Array.isArray(cb.canCuCau) && cb.canCuCau.length >= 1, `${nut} (goiDu=false): phải có canCuCau`);
+      for (const cc of cb.canCuCau) {
+        assert.equal(cc.nguyenVan, chu(cc.idCau), `${nut} (goiDu=false): nguyenVan phải khớp ghim-toa-do`);
+      }
+    }
+  }
+
+  // Bất biến 4: khi m.luat rỗng/không có toạ độ hợp lệ nhưng goi.nut có chữ -> neo về [{ idCau: goi.nut, nguyenVan: chu(goi.nut) }]
+  const cbNeo = trichCanhBaoDiemMoHo([{
+    nut: 'bieu:3926',
+    diemMoHo: [{ id: 'mh:neo', van: 'Kiểm neo nút gốc', ketLuan: 'CHƯA ĐỦ DỮ KIỆN', luat: { 'khong:ton:tai': 'x' } }],
+  }]);
+  assert.equal(cbNeo.length, 1);
+  assert.deepEqual(cbNeo[0].canCuCau, [{ idCau: 'bieu:3926', nguyenVan: chu('bieu:3926') }]);
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);
