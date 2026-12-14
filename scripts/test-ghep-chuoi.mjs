@@ -154,7 +154,9 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   kiem('khách không rõ: không nhóm nào bị loại, câu cùng chữ không bị hỏi lại, câu khác chữ vẫn được hỏi',
     rKr.soCa.ungVien.biLoai.length === 0 && !CUNG_CHU.some((k) => hoiKr.includes(k)) && hoiKr.includes(KHAC_CHU) && CUNG_CHU.every((k) => rKr.soCa.ghepChuoi.cauBoQua.some((x) => x.khoa === k && x.lyDo === 'CUNG_CAU_DA_HOI')));
   const rKhong = await luot(traLoi(r0.soCa, A, 'KHONG', 'Không'), KHOAN);
-  kiem('khách trả lời "Không": 84.67 bị loại bằng chính câu đó; các câu cùng chữ không còn được hỏi', rKhong.soCa.ungVien.biLoai.some((b) => String(b.ma) === '8467' && b.duKien.join() === A) && !CUNG_CHU.some((k) => (rKhong.loiRa.cauHoi || []).map((c) => c.khoa).includes(k)));
+  // Câu này có gốc là câu loại trừ của chú giải nên là câu MỘT CHIỀU (cửa S8): "Không" không loại nhóm nào. Trước 14/12/2026 nhánh
+  // "Không" loại 84.67; đo với mô hình thật (thẻ #3057) cho thấy chính phép suy đó làm rơi nhóm đúng.
+  kiem('khách trả lời "Không" cho câu một chiều: không nhóm nào bị loại; các câu cùng chữ không còn được hỏi', rKhong.soCa.ungVien.biLoai.length === 0 && rKhong.soCa.ungVien.conSong.includes('8467') && !CUNG_CHU.some((k) => (rKhong.loiRa.cauHoi || []).map((c) => c.khoa).includes(k)));
   kiem('CA NGƯỢC: dữ kiện có bằng chứng không đứng được thì không suy ra gì cho câu cùng chữ',
     (await luot(nhanTraLoi(r0.soCa, { loiKhach: 'ừ', duKien: [{ khoa: A, giaTri: 'CO', bangChung: { loai: 'LOI_KHACH', trich: 'chữ khách không hề nói' } }] }), KHOAN)).soCa.ungVien.biLoai.length === 0);
   // suyTuCauDaHoi: hai câu cùng chữ đã hỏi mà trả lời trái nhau thì không áp gì, và câu thứ ba cũng không hỏi.

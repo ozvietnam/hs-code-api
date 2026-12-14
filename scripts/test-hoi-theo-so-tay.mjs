@@ -1999,7 +1999,9 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const tlKhong = C.apDungTraLoi(['8474', '8716'], cau3, 'KHONG');
   const tlKhongRo = C.apDungTraLoi(['8474', '8716'], cau3, 'KHONG_RO');
   check(
-    '#3067 (Đường 3 cua-cau-hoi): [8474, 8716] chỉ ra đúng 1 câu DU_KIEN sạch (không còn bẫy Rơ moóc trộn bê tông), apDungTraLoi CO → 8474, KHONG → 8716, KHONG_RO → giữ cả hai',
+    // Từ PR #3108: câu này có gốc là câu loại trừ của chú giải nhóm 87.16 nên là câu MỘT CHIỀU. "Không" (không phải rơ moóc lắp máy
+    // mang đặc tính cơ bản của máy) không chứng minh hàng không thuộc 84.74: máy trộn đứng riêng vẫn thuộc 84.74. Chỉ "Có" mới loại nhóm.
+    '#3067 (Đường 3 cua-cau-hoi): [8474, 8716] chỉ ra đúng 1 câu DU_KIEN sạch (không còn bẫy Rơ moóc trộn bê tông), câu một chiều: apDungTraLoi CO → 8474, KHONG → giữ cả hai, KHONG_RO → giữ cả hai',
     c3067.cauCoTheHoi.length === 1
       && cCont.cauCoTheHoi.length === 1
       && cau3.nguon === 'SO_TAY'
@@ -2008,8 +2010,9 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       && !c3067.cauCoTheHoi.some((q) => laCauBayBeTong(q.noiDung))
       && JSON.stringify(tlCo.conSong) === JSON.stringify(['8474'])
       && JSON.stringify(tlCo.biLoai.map((x) => x.ma)) === JSON.stringify(['8716'])
-      && JSON.stringify(tlKhong.conSong) === JSON.stringify(['8716'])
-      && JSON.stringify(tlKhong.biLoai.map((x) => x.ma)) === JSON.stringify(['8474'])
+      && cau3.motChieu === true
+      && JSON.stringify(tlKhong.conSong) === JSON.stringify(['8474', '8716'])
+      && tlKhong.biLoai.length === 0
       && JSON.stringify(tlKhongRo.conSong) === JSON.stringify(['8474', '8716']),
     { cauCoTheHoi: c3067.cauCoTheHoi, tlCo, tlKhong, tlKhongRo },
   );

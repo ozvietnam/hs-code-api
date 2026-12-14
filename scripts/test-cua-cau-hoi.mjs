@@ -420,4 +420,22 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
   kiem(`chịu tải ${ten} (đủ 7 đầu đọc): dưới 2 giây`, Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 }
 
+// ── Câu MỘT CHIỀU của sổ tay (gốc là câu loại trừ của chú giải) ──
+{
+  // Ca thật của thẻ #3057: "Kẹo mềm Morinaga tổng hợp" (nhóm đúng 17.04). Sổ tay 18.06 ghi "sôcôla trắng thì sang 17.04".
+  const r = C.hopNhatCauHoi({ ungVien: ['1704', '2106', '1806', '3302', '4202'], moTa: 'Kẹo mềm Morinaga tổng hợp', nguon: ['SO_TAY'] });
+  const q = r.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:1704|1806:efb68010');
+  const giu = (c, v) => c.luaChon.find((o) => o.value === v).giu.join();
+  kiem('câu loại trừ của sổ tay là câu một chiều: Có giữ nhóm đích, Không giữ cả hai nhóm', Boolean(q) && q.motChieu === true && giu(q, 'CO') === '1704' && giu(q, 'KHONG') === '1704,1806');
+  kiem('câu một chiều vẫn là câu tách được theo luật của cửa và của S7', C.cauTachDuoc(q, ['1704', '1806']));
+  const khong = C.apDungTraLoi(['1704', '2106', '1806'], q, 'KHONG');
+  kiem('trả lời Không cho câu một chiều: không loại nhóm nào (kẹo mềm không phải sôcôla trắng nhưng vẫn thuộc 17.04)', khong.conSong.join() === '1704,2106,1806' && khong.biLoai.length === 0);
+  const co = C.apDungTraLoi(['1704', '2106', '1806'], q, 'CO');
+  kiem('trả lời Có cho câu một chiều: loại nhóm chủ sổ tay, có căn cứ và khoá dữ kiện', co.conSong.join() === '1704,2106' && co.biLoai.length === 1 && co.biLoai[0].ma === '1806' && co.biLoai[0].duKien.join() === q.khoa && co.biLoai[0].canCuCau.length === 1);
+  kiem('mọi câu sổ tay của ca này đều là câu một chiều và không câu nào để nhánh Không loại nhóm', r.cauCoTheHoi.length >= 3 && r.cauCoTheHoi.every((c) => c.motChieu === true && c.luaChon.find((o) => o.value === 'KHONG').giu.length === 2 && c.luaChon.find((o) => o.value === 'CO').giu.length === 1));
+  // Ca ngược: các nguồn khác không bị đổi (câu trục vẫn hai chiều, không mang cờ một chiều).
+  const truc = C.hopNhatCauHoi({ ungVien: ['7210', '7212', '7208', '7209'], moTa: 'Thép không hợp kim cán phẳng', nguon: ['SOI_TRUC'] });
+  kiem('câu của nguồn khác không mang cờ một chiều và mỗi lựa chọn vẫn loại được nhóm', truc.cauCoTheHoi.length >= 1 && truc.cauCoTheHoi.every((c) => c.motChieu === undefined && c.luaChon.every((o) => o.giu.length < c.ungVienPhanBiet.length)));
+}
+
 xong();
