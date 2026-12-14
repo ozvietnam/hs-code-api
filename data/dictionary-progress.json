@@ -168,14 +168,16 @@
       "noteVi": "Từ điển tên đã có (cursor-agent 2026-09-16); còn thiếu bảng quyết định theo thuộc tính."
     },
     "8482": {
-      "status": "done",
-      "doneAt": "2026-09-17",
-      "by": "cursor-agent-b2",
+      "status": "draft",
+      "doneAt": "2026-12-14",
+      "by": "5060-agy",
       "commit": "pending",
       "leafCount": 8,
       "table": true,
-      "rules": 8,
-      "gateVi": "oz: 4/4 (100%)"
+      "rules": 9,
+      "gateVi": "oz: 3/4 (0 lệch); text: 8/8",
+      "draftAt": "2026-12-14",
+      "noteVi": "Đã chuẩn hóa đủ 8/8 lá nhóm 84.82 bằng câu chữ thực tế (9 luật, 0 preferOnConflict): tách 5 trục S8 (bearingScope, goodsKind, rollingElementGeometry, rollingPartKind, steelBallTolerance), khóa Chú giải 7 Chương 84 (bi thép đánh bóng dung sai không quá 1 phần trăm hoặc 0,05 mm vs 73.26) và Chú giải phân nhóm 4 Chương 84 (đũa kim đường kính không quá 5 mm và dài ít nhất gấp 3 lần đường kính), chặn sạch ngoại phạm vi 84.83/73.26/84.31/87.08/40.16/73.18, sạch S8/S5 và từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25), sửa 1015/TCHQ-TXNK chốt đúng 84829900 (1/1), chặn 25/25 tiền lệ 8483* và 0/4.913 chốt sai trên toàn kho tiền lệ ngoài 8482 (#2958); giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8504": {
       "status": "draft",

@@ -1858,6 +1858,295 @@ console.log('\n== #2958 bảng 8535 (14/14 lá trên 1.000 V bằng câu chữ, 
   );
 }
 
+console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ranh giới 8483/7326/8431/8708/8714/4016/7318, tiền lệ TB-TCHQ) ==');
+{
+  const t8482 = dt.loadTable('8482');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8482 = dt.tableCoverage('8482', taxData);
+
+  check(
+    '#2958 8482 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8482) && t8482.verified === false && t8482.verifiedBy === null && t8482.verifiedAt === null && t8482.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8482 phủ đủ 8/8 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8482.leaves.length === 8 && cov8482.covered.length === 8 && cov8482.missingHs.length === 0 && cov8482.badHs.length === 0,
+    `${cov8482.covered.length}/${cov8482.leaves.length} miss=${cov8482.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8482 mọi luật đều có when tường minh khóa bearingScope=inScope và 0 thuộc tính dùng preferOnConflict',
+    t8482.rules.length === 9
+      && t8482.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.bearingScope === 'inScope')
+      && t8482.inputs.every((i) => i.preferOnConflict == null)
+      && t8482.inputs.find((i) => i.attribute === 'rollingElementGeometry')?.assumeIfUnknown == null
+      && t8482.inputs.find((i) => i.attribute === 'steelBallTolerance')?.assumeIfUnknown == null,
+    `rules=${t8482.rules.length}`
+  );
+
+  // S8 + S5 + dauDocBangQuyetDinh + 0 mã HS trong labelVi, questionVi, optionsVi, detect + 0 byte 0x25
+  const reMaHsCam8482 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:848[1-4]|7326|7318|4016|8431|8708|8714|8501)\b|\b(?:chương\s+\d+|phần\s+[ivx]+|nhóm\s+\d+|phân\s+nhóm|chú\s+giải|gir\s*\d)\b/iu;
+  const loiSachS8 = [];
+  for (const inp of t8482.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8482.test(inp.labelVi) || reMaHsCam8482.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8482.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8482.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') {
+      loiSachS8.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  const doc8482 = cuaCauHoi.dauDocBangQuyetDinh({ ungVien: cov8482.leaves, moTa: '' });
+  const gop8482 = cuaCauHoi.gopCau(doc8482.cau, { ungVien: cov8482.leaves });
+  const lyDo8482 = gop8482.thongKe.biLocTheoLyDo || {};
+  check(
+    '#2958 8482 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi, hợp S5 và qua dauDocBangQuyetDinh 0 tham chiếu/hai vế/thiếu vai trò',
+    loiSachS8.length === 0
+      && doc8482.cau.length === 5
+      && doc8482.biLoc.length === 0
+      && !lyDo8482.CAU_THAM_CHIEU
+      && !lyDo8482.CAU_HAI_VE
+      && !lyDo8482.THIEU_VAI_TRO
+      && !lyDo8482.THIEU_CAN_CU,
+    loiSachS8.slice(0, 6).join('; ') || JSON.stringify(lyDo8482)
+  );
+
+  // Bất biến sạch từ vựng: 0 trùng raw/chuẩn hóa, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25
+  const rawDups8482 = [];
+  const normDups8482 = [];
+  const selfInv8482 = [];
+  const crossPhrase8482 = [];
+  const crossBoundary8482 = [];
+  const bareRisky8482 = new Set([
+    'bi', 'kim', 'trụ', 'cầu', 'côn', 'vòng', 'ổ bi', 'vòng bi', 'bạc đạn', 'bac dan',
+    'nk', 'lmk', '6001', '6205', '6204', '6203', '6301', '30205', '32008', '22210', '22212',
+    'bộ phận', 'linh kiện', 'phụ tùng', 'phụ kiện', 'vòng cách', 'bushing', 'rollers',
+    'bộ bi', 'ổ côn', 'ổ tang trống', 'ổ kim', 'bearing 6',
+  ]);
+  const bareHits8482 = [];
+  for (const inp of t8482.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        if (bareRisky8482.has(p1.toLowerCase())) bareHits8482.push(`${inp.attribute}:${v1}("${p1}")`);
+        if (seenRaw.has(p1)) rawDups8482.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8482.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8482, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8482.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (inp.attribute !== 'bearingScope' && ext.bearingScope === 'partOrBoundary') {
+          crossBoundary8482.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) {
+              crossPhrase8482.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+          }
+        }
+      }
+    }
+  }
+  const raw8482Buf = readFileSync(join(ROOT, 'data', 'decision-tables', '8482.json'));
+  const pctBytes8482 = [...raw8482Buf].filter((b) => b === 0x25).length;
+  check(
+    '#2958 8482 bất biến sạch từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25)',
+    rawDups8482.length === 0
+      && normDups8482.length === 0
+      && selfInv8482.length === 0
+      && crossPhrase8482.length === 0
+      && crossBoundary8482.length === 0
+      && bareHits8482.length === 0
+      && pctBytes8482 === 0,
+    [...rawDups8482, ...normDups8482, ...selfInv8482, ...crossPhrase8482, ...crossBoundary8482, ...bareHits8482, ...(pctBytes8482 ? [`0x25=${pctBytes8482}`] : [])].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 8/8 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8482 = [
+    ['84821000', 'Ổ bi cầu rãnh sâu 6205 2RS dùng cho mô tơ điện'],
+    ['84822000', 'Ổ đũa côn 30205 dùng cho hộp số ô tô'],
+    ['84823000', 'Ổ đũa cầu tang trống tự lựa 22210 dùng cho máy nghiền'],
+    ['84824000', 'Ổ đũa hình kim HK1210 chịu tải hướng kính'],
+    ['84825000', 'Ổ đũa hình trụ NU205 dùng cho trục truyền động'],
+    ['84828000', 'Ổ kết hợp bi cầu và đũa kim chịu tải hỗn hợp'],
+    ['84829100', 'Bi thép hiệu chuẩn sai lệch không quá 0,05 mm'],
+    ['84829900', 'Ống lót trục vòng bi adapter sleeve kèm đai ốc khóa và vòng đệm khóa'],
+  ];
+  const hit8482 = new Set();
+  for (const [exp, q] of leafCases8482) {
+    const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8482.add(exp);
+    check(`#2958 8482 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8482 đạt đủ 8/8 lá bằng câu chữ thuần', hit8482.size === 8, `${hit8482.size}/8`);
+
+  // WCO Opinions, Chú giải 7 & phân nhóm 4 Chương 84, chống over-block
+  for (const [q, exp, tag] of [
+    ['Bạc đạn trượt tuyến tính LM8UU có bi thép tuần hoàn', '84821000', 'trượt tuyến tính có bi thép'],
+    ['Ổ bi cầu rãnh sâu 6205 gồm vòng trong, vòng ngoài và bi thép', '84821000', 'ổ bi cầu đủ cấu tạo 2 vòng + bi'],
+    ['Ruột vòng bi lõi UC205 rời không vỏ đỡ', '84821000', 'ruột vòng bi UC205 rời không gối đỡ'],
+    ['Ổ bi cầu rãnh sâu 6205 không có vỏ gối đỡ', '84821000', 'phủ định không có vỏ gối đỡ'],
+    ['Cụm linh kiện vành côn và đũa côn của ổ đũa côn 32008', '84822000', 'cụm vành côn và đũa côn'],
+    ['Vòng bi đũa côn 30205 dùng cho trục truyền động hộp số', '84822000', 'ổ côn lắp trục truyền hộp số không over-block'],
+    ['Ổ đũa cầu tang trống 22210 dùng cho máy nghiền băng tải', '84823000', 'ổ tang trống dùng cho băng tải không over-block'],
+    ['Cụm lồng và đũa kim đường kính 2,5 mm dài 11,6 mm không có vòng trong vòng ngoài', '84824000', 'WCO 8482.40/1 cụm lồng và đũa kim'],
+    ['Needle roller and cage assembly diameter 2.5 mm length 20.8 mm', '84824000', 'WCO 8482.40/2 EN needle cage'],
+    ['Ổ đũa đường kính không quá 5 mm dài ít nhất gấp 3 lần đường kính', '84824000', 'Chú giải phân nhóm 4 ngưỡng đũa kim'],
+    ['Cụm lồng và con lăn trụ đã lắp ráp', '84825000', 'cụm lồng và con lăn trụ'],
+    ['Xích con lăn trụ chéo dùng cho chuyển động tuyến tính', '84825000', 'WCO 8482.50/1 xích con lăn trụ chéo'],
+    ['Vòng bi kết hợp bi cầu và đũa trụ', '84828000', 'ổ kết hợp bi cầu và đũa trụ'],
+    ['Bi thép đã đánh bóng đường kính 2 mm sai lệch không vượt quá 1 phần trăm', '84829100', 'Chú giải 7 bi thép dung sai không quá 1 phần trăm'],
+    ['Bi gốm silicon nitride cho vòng bi tốc độ cao', '84829100', 'bi gốm silicon cho vòng bi'],
+    ['Con lăn côn rời dùng cho ổ đũa côn 30205', '84829100', 'con lăn côn rời không hỏi dung sai bi thép'],
+    ['Đũa kim rời không lắp trong lồng giữ', '84829100', 'đũa kim rời'],
+    ['Vòng trong có bích gia công hoàn thiện của ổ đũa côn', '84829900', 'WCO 8482.99/1 vòng trong có bích'],
+    ['Vòng ngoài rời của ổ bi cầu rãnh sâu 6205', '84829900', 'vòng ngoài rời không bị ổ bi cầu cướp'],
+    ['Lồng giữ đũa kim rỗng bằng thép', '84829900', 'lồng rỗng không có đũa kim'],
+    ['Phớt chắn vòng bi chuyên dùng của ổ bi cầu', '84829900', 'phớt chắn chuyên dùng ổ bi'],
+  ]) {
+    const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8482 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Chuỗi trần thiếu hình dạng con lăn hoặc bi thép thiếu dung sai -> bắt buộc INSUFFICIENT
+  for (const [q, expAsk, tag] of [
+    ['Ổ lăn máy công nghiệp', 'rollingElementGeometry', 'ổ lăn chung chung'],
+    ['Vòng bi công nghiệp đường kính trong 25mm', 'rollingElementGeometry', 'vòng bi trần không đoán cầu'],
+    ['Bạc đạn máy móc', 'rollingElementGeometry', 'bạc đạn trần không đoán cầu'],
+    ['Bi thép đường kính 10 mm', 'steelBallTolerance', 'bi thép thiếu dung sai Chú giải 7'],
+    ['Bi thép đã đánh bóng đường kính 8 mm', 'steelBallTolerance', 'bi thép đánh bóng thiếu dung sai'],
+    ['Phần tử lăn rời dùng cho ổ bi và ổ đũa', 'rollingPartKind', 'phần tử lăn rời thiếu phân biệt bi hay con lăn'],
+  ]) {
+    const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8482 (${tag}) → INSUFFICIENT hỏi ${expAsk}`,
+      r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === expAsk),
+      `${r.status} ${r.hs || ''} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Chặn sạch >= 25 ca bẫy ngoại phạm vi OUT_OF_SCOPE_8482 (8483 gối đỡ/vỏ ổ/ổ trượt/bạc lót/trục-bánh răng-hộp số-khớp nối-vít me bi, 7326 bi thép chưa hiệu chuẩn/bi nghiền, 8431 con lăn băng tải, 8708/8714 moay-ơ, 4016 gioăng phớt rời)
+  const outScopeCases8482 = [
+    ['Gối đỡ ổ bi UCP205 bằng gang đúc', '8483.20 gối đỡ UCP205'],
+    ['Gối đỡ UCF208 có lắp ổ bi cầu', '8483.20 gối đỡ UCF208 lắp ổ bi cầu'],
+    ['Gối đỡ gang UCP205 có lắp sẵn ổ bi cầu rãnh sâu 6205', '8483.20 gối đỡ UCP205 có ổ bi cầu dài'],
+    ['Gối đỡ ổ bi mặt bích UCFL206', '8483.20 gối đỡ mặt bích UCFL206'],
+    ['Gối đỡ trục UCT205 dùng cho băng tải', '8483.20 gối đỡ UCT205'],
+    ['Gối đỡ ổ bi UCPA204 bằng gang', '8483.20 gối đỡ UCPA204'],
+    ['Cụm gối đỡ vòng bi gang đúc kèm ổ bi cầu', '8483.20 cụm gối đỡ vòng bi'],
+    ['Ổ bi gối đỡ UCP-205 dùng cho băng tải', '8483.20 ổ bi gối đỡ UCP-205'],
+    ['Vỏ ổ bi có lắp vòng bi cầu 6205', '8483.20 vỏ ổ bi có lắp vòng bi'],
+    ['Pillow block bearing unit UCP205', '8483.20 EN pillow block bearing unit'],
+    ['Plummer block housing with spherical roller bearing', '8483.20 EN plummer block'],
+    ['Flanged bearing unit UCF208', '8483.20 EN flanged bearing unit'],
+    ['Vỏ gối đỡ ổ bi rời bằng gang không lắp ổ bi', '8483.30 vỏ gối đỡ ổ bi rời'],
+    ['Vỏ ổ bi rời không có vòng bi bên trong', '8483.30 vỏ ổ bi rời'],
+    ['Bearing housing without bearing', '8483.30 EN bearing housing without bearing'],
+    ['Bạc lót trục bằng đồng không có con lăn', '8483.30 bạc lót trục đồng'],
+    ['Ổ trượt không con lăn dùng cho trục quay', '8483.30 ổ trượt không con lăn'],
+    ['Ổ cầu trượt spherical plain bearing GE30', '8483.30 ổ cầu trượt GE30'],
+    ['Plain shaft bearing bronze bushing', '8483.30 EN plain shaft bearing'],
+    ['Sleeve bearing self lubricating bushing', '8483.30 EN sleeve bearing'],
+    ['Bánh răng trục truyền bằng thép hợp kim', '8483.40 bánh răng trục truyền'],
+    ['Hộp giảm tốc bánh răng dùng cho băng tải', '8483.40 hộp giảm tốc bánh răng'],
+    ['Khớp nối trục đàn hồi truyền lực', '8483.60 khớp nối trục'],
+    ['Trục vít me bi ball screw dùng cho máy CNC', '8483.40 vít me bi'],
+    ['Bi thép chưa hiệu chuẩn sai số đường kính lớn hơn 0,05 mm', '7326 bi thép sai số lớn hơn 0,05 mm'],
+    ['Bi thép chưa hiệu chuẩn sai số lớn hơn 1 phần trăm', '7326 bi thép sai số lớn hơn 1 phần trăm'],
+    ['Viên bi thép chưa hiệu chuẩn sai số lớn hơn 0,05 mm dùng cho vòng bi', '7326 đảo ngữ bi thép chưa hiệu chuẩn dùng cho vòng bi'],
+    ['Bi thép nghiền xi măng đường kính 40 mm', '7326 bi thép nghiền xi măng'],
+    ['Uncalibrated steel balls tolerance exceeding 0.05 mm', '7326 EN uncalibrated steel balls'],
+    ['Con lăn băng tải đúc bằng thép có tích hợp vòng bi', '8431 con lăn băng tải tích hợp vòng bi'],
+    ['Moay-ơ bánh xe ô tô có gắn sẵn vòng bi và cảm biến ABS', '8708 moay-ơ bánh xe ô tô'],
+    ['Gioăng phớt cao su lưu hóa rời dùng cho trục quay', '4016 gioăng phớt cao su rời'],
+  ];
+  for (const [q, tag] of outScopeCases8482) {
+    const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8482 ngoại phạm vi (${tag}) bị chặn và không chốt vào 8482`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.bearingScope} tol=${r.factsUsed?.steelBallTolerance} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (8482*, 8483* và toàn kho 4.913 ca ngoài 8482)
+  const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
+  let p8482Count = 0;
+  let p8482Agree = 0;
+  let p8482Disagree = 0;
+  let p8482Blocked = 0;
+  let hit1015 = false;
+  let p8483Count = 0;
+  let p8483Wrong = 0;
+  let p8483Blocked = 0;
+  let hit24028Blocked = false;
+  let out8482AllCount = 0;
+  let out8482AllWrong = 0;
+  for (const [hsKey, list] of Object.entries(precedentsMap)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      if (cleanKey.startsWith('8482')) {
+        p8482Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        const r = dt.resolveHeading('8482', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.factsUsed?.bearingScope === 'partOrBoundary') p8482Blocked++;
+        if (r.status === 'RESOLVED') {
+          const ok = expHs.length === 8 ? r.hs === expHs : r.hs.startsWith(expHs);
+          if (ok) p8482Agree++;
+          else p8482Disagree++;
+        }
+        if (/1015\/TCHQ-TXNK/i.test(ref) && r.status === 'RESOLVED' && r.hs === '84829900') hit1015 = true;
+      } else {
+        out8482AllCount++;
+        const r = dt.resolveHeading('8482', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED') out8482AllWrong++;
+        if (cleanKey.startsWith('8483')) {
+          p8483Count++;
+          if (r.status === 'RESOLVED') p8483Wrong++;
+          if (r.narrowed.length === 0) p8483Blocked++;
+          if (/24028\/TB-CHQ/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit24028Blocked = true;
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8482 tiền lệ thật 8482* (1/1: 1015/TCHQ-TXNK -> 84829900): 0 lệch mã, 0 over-block',
+    p8482Count >= 1 && p8482Agree === p8482Count && p8482Disagree === 0 && p8482Blocked === 0 && hit1015,
+    `n=${p8482Count} agree=${p8482Agree} disagree=${p8482Disagree} blocked=${p8482Blocked} hit1015=${hit1015}`
+  );
+  check(
+    '#2958 8482 tiền lệ thật 8483* (25/25 bị chặn sạch, kể cả 24028/TB-CHQ gối đỡ UCP-205): 0 chốt sai vào 8482',
+    p8483Count >= 25 && p8483Wrong === 0 && p8483Blocked === p8483Count && hit24028Blocked,
+    `n=${p8483Count} wrong=${p8483Wrong} blocked=${p8483Blocked} hit24028=${hit24028Blocked}`
+  );
+  check(
+    '#2958 8482 toàn kho tiền lệ ngoài 8482 (4.913 ca): 0 chốt sai vào 8482',
+    out8482AllCount >= 4900 && out8482AllWrong === 0,
+    `n=${out8482AllCount} wrong=${out8482AllWrong}`
+  );
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
