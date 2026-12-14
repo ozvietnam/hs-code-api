@@ -145,7 +145,11 @@ async function handler(req, res) {
 
   // #3086: cờ gon/compact chỉ áp cho phản hồi HTTP 200 ở bước đóng gói cuối (sau ganPhienBan),
   // không làm nhiễm classify_cache, kho đáp án, chạy bóng hay lưu lượt hỏi.
-  const gon = !extractMode && laThamSoGon(req.query?.compact ?? body?.compact, req.query?.gon ?? body?.gon);
+  const chonThamSo = (a, b) => (typeof a === 'boolean' || (a != null && String(a).trim() !== '') ? a : b);
+  const gon = !extractMode && laThamSoGon(
+    chonThamSo(req.query?.compact, body?.compact),
+    chonThamSo(req.query?.gon, body?.gon),
+  );
   // Loại bỏ gon/compact khỏi bản sao body đưa vào hoiTruocBangGhepChuoi và ganHopDongCauHoi
   // để thuocKenhChuTuDo (danh sách trắng trong noi-ghep-chuoi.js) không bị chặn khi caller gửi { tenHang, gon: true }.
   const bodyKhongGon = (body && typeof body === 'object' && !Array.isArray(body) && ('gon' in body || 'compact' in body))

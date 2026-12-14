@@ -194,7 +194,6 @@ function phanTichNguonPhinh(endpoint, body) {
       + jsonLen(body.missingStructured)
       + jsonLen(body.phases)
       + jsonLen(body.attrs)
-      + jsonLen(body.usage)
       + jsonLen(body.queryUnderstanding);
     truongAiChuaKiem += jsonLen(body.explanatoryNote);
     vanBanLap += jsonLen(body.canCuPhapLy?.dieuKhoan);
@@ -202,7 +201,6 @@ function phanTichNguonPhinh(endpoint, body) {
     duongDanLap += jsonLen(body.descriptionMeta?.fullText);
     khoiChungLap += jsonLen(body.compliance?.chapterFields)
       + jsonLen(body.compliance?.fieldSpec)
-      + jsonLen(body.usage)
       + jsonLen(body.attributesUsed)
       + jsonLen(body.contextUsed);
     truongAiChuaKiem += 0;
@@ -256,7 +254,9 @@ function kiemHopDongGon(endpoint, fullBody, gonBody) {
     if (gonBody.nextAction?.type !== fullBody.nextAction?.type) return false;
     if (JSON.stringify(gonBody.results) !== JSON.stringify(fullBody.results)) return false;
     if ((fullBody.nextAction?.questions || []).length !== (gonBody.nextAction?.questions || []).length) return false;
-    return gonBody.usage === undefined && gonBody.soTay === undefined && gonBody.explanatoryNote === undefined;
+    if (Array.isArray(fullBody.usage) && !Array.isArray(gonBody.usage)) return false;
+    if (!Array.isArray(fullBody.usage) && gonBody.usage !== undefined) return false;
+    return gonBody.soTay === undefined && gonBody.explanatoryNote === undefined;
   }
   if (endpoint === 'describe') {
     if (gonBody.gon !== true || fullBody.degraded === true || gonBody.customsDescription !== fullBody.customsDescription) return false;
@@ -264,7 +264,9 @@ function kiemHopDongGon(endpoint, fullBody, gonBody) {
     if (!gonBody.declaration || !gonBody.compliance || !gonBody.descriptionMeta) return false;
     if (gonBody.compliance.level !== fullBody.compliance.level || gonBody.compliance.score !== fullBody.compliance.score) return false;
     if (gonBody.trademarkRisk?.matched !== fullBody.trademarkRisk?.matched) return false;
-    return gonBody.usage === undefined && gonBody.compliance.chapterFields === undefined;
+    if (Array.isArray(fullBody.usage) && !Array.isArray(gonBody.usage)) return false;
+    if (!Array.isArray(fullBody.usage) && gonBody.usage !== undefined) return false;
+    return gonBody.compliance.chapterFields === undefined;
   }
   return false;
 }

@@ -270,6 +270,53 @@ try {
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '99999999' }, headers: {} }, r404Def);
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '99999999', gon: '1' }, headers: {} }, r404Gon);
     check('#3086 tax mã không tồn tại (99999999&gon=1): trả nguyên trạng 404 như mặc định', r404Gon._s === 404 && JSON.stringify(r404Gon._j) === JSON.stringify(r404Def._j));
+
+    // L6 hồi quy tri-state null VAT & ACFTA + giữ noteVi loại trừ / tra dòng 10 số
+    const gVatNull1 = buildTaxLookup('02013000', { origin: 'CN', gon: true });
+    const gVatNull2 = buildTaxLookup('10011100', { origin: 'CN', gon: true });
+    check(
+      '#3086 L6 VAT tri-state (02013000, 10011100): giữ nguyên reduced=null & eligible=null (không ép thành false)',
+      gVatNull1.vatReduction?.reduced === null
+        && gVatNull1.vatReduction?.eligible === null
+        && gVatNull2.vatReduction?.reduced === null
+        && gVatNull2.vatReduction?.eligible === null,
+      { v1: gVatNull1.vatReduction, v2: gVatNull2.vatReduction },
+    );
+
+    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', gon: true });
+    check(
+      '#3086 L6 VAT loại trừ (22021020): eligible=false giữ nguyên noteVi giải thích loại trừ phụ lục',
+      gVatExcl.vatReduction?.eligible === false
+        && gVatExcl.vatReduction?.reduced === false
+        && typeof gVatExcl.vatReduction?.noteVi === 'string'
+        && gVatExcl.vatReduction.noteVi.length > 0,
+      gVatExcl.vatReduction,
+    );
+
+    const gAcftaNull1 = buildTaxLookup('16010010', { origin: 'CN', gon: true });
+    const gAcftaNull2 = buildTaxLookup('48101410', { origin: 'CN', gon: true });
+    check(
+      '#3086 L6 ACFTA tri-state tax (16010010, 48101410): giữ nguyên forOrigin.eligible=null và noteVi tra dòng 10 số',
+      gAcftaNull1.acfta?.forOrigin?.eligible === null
+        && typeof gAcftaNull1.acfta?.forOrigin?.noteVi === 'string'
+        && gAcftaNull1.acfta.forOrigin.noteVi.includes('10 số')
+        && gAcftaNull2.acfta?.forOrigin?.eligible === null
+        && typeof gAcftaNull2.acfta?.forOrigin?.noteVi === 'string'
+        && gAcftaNull2.acfta.forOrigin.noteVi.includes('10 số'),
+      { a1: gAcftaNull1.acfta?.forOrigin, a2: gAcftaNull2.acfta?.forOrigin },
+    );
+
+    const rSearchAcfta = mkRes();
+    await searchHandler({ method: 'GET', url: '/api/search', query: { q: '16010010', limit: '6', gon: '1' }, headers: {} }, rSearchAcfta);
+    const hit1601 = (rSearchAcfta._j?.results || []).find((x) => x.hsCode === '16010010');
+    check(
+      '#3086 L6 ACFTA tri-state search (16010010): giữ nguyên taxAcftaChina.eligible=null và noteVi tra dòng 10 số',
+      Boolean(hit1601)
+        && hit1601.taxAcftaChina?.eligible === null
+        && typeof hit1601.taxAcftaChina?.noteVi === 'string'
+        && hit1601.taxAcftaChina.noteVi.includes('10 số'),
+      hit1601?.taxAcftaChina,
+    );
   }
 
   // 4. GET /api/tree — bậc kế tiếp (8536/7307 không đổ anhEm, lá 85044090 giữ anhEm <= 20)
@@ -327,11 +374,11 @@ try {
       await classifyHandler({ method: 'POST', url: '/api/classify', query: { gon: '1' }, headers: authHdr, body: bodyBase }, rHitGon);
       const storedRaw = [...cacheStore.values()][0] || '';
       check(
-        '#3086 CA NGƯỢC classify_cache: gon=1 không làm nhiễm cache — cache lưu bản đầy đủ, lượt sau không gon nhận bản đầy đủ + cached=true (0 LLM thêm)',
+        '#3086 CA NGƯỢC classify_cache: gon=1 không làm nhiễm cache — cache lưu bản đầy đủ, khoá dịch vụ giữ usage, lượt sau không gon nhận bản đầy đủ + cached=true (0 LLM thêm)',
         rColdGon._s === 200
           && rColdGon._j.gon === true
           && rColdGon._j.soTay === undefined
-          && rColdGon._j.usage === undefined
+          && Array.isArray(rColdGon._j.usage)
           && !storedRaw.includes('"gon":true')
           && storedRaw.includes('"soTay"')
           && rHitFull._s === 200
@@ -343,6 +390,7 @@ try {
           && rHitGon._j.cached === true
           && rHitGon._j.gon === true
           && rHitGon._j.soTay === undefined
+          && Array.isArray(rHitGon._j.usage)
           && llmCalls === callsAfterCold,
         { callsAfterCold, llmCalls, cachedFull: rHitFull._j?.cached, gonFull: rHitFull._j?.gon },
       );
@@ -392,13 +440,30 @@ try {
     });
     check(`#3086 classify hợp đồng laMaChac khớp trên tất cả ${mauList.length} mẫu docs/hop-dong/mau/ket-qua-phan-loai.json`, mauList.length >= 10 && allMatch);
 
+    // Lượt công khai classify gon=1 KHÔNG có usage; query ?compact= rỗng fallback sang body.compact=true
+    const rClsPubGon = mkRes();
+    await classifyHandler({ method: 'POST', url: '/api/classify', query: { gon: '1' }, headers: {}, body: bodyBase }, rClsPubGon);
+    check(
+      '#3086 classify công khai gon=1: không có usage (tách biệt với khoá dịch vụ cong-oz có usage)',
+      rClsPubGon._s === 200 && rClsPubGon._j?.gon === true && rClsPubGon._j?.usage === undefined,
+      { status: rClsPubGon._s, hasUsage: rClsPubGon._j?.usage !== undefined },
+    );
+
+    const rClsEmptyQuery = mkRes();
+    await classifyHandler({ method: 'POST', url: '/api/classify', query: { compact: '' }, headers: {}, body: { ...bodyBase, compact: true } }, rClsEmptyQuery);
+    check(
+      '#3086 classify query ?compact= rỗng fallback sang body.compact=true',
+      rClsEmptyQuery._s === 200 && rClsEmptyQuery._j?.gon === true,
+      { status: rClsEmptyQuery._s, gon: rClsEmptyQuery._j?.gon },
+    );
+
     // Lỗi 400 không bị nén bởi gon=1
     const rErr400 = mkRes();
     await classifyHandler({ method: 'POST', url: '/api/classify', query: { gon: '1' }, headers: authHdr, body: { tenHang: 'a' } }, rErr400);
     check('#3086 classify lỗi 400 không bị biến dạng khi gon=1', rErr400._s === 400 && Boolean(rErr400._j?.error) && rErr400._j?.gon === undefined);
   }
 
-  // 6. POST /api/describe — mặc định == gon=0, gon=1 bỏ usage/chapterFields/fullText/legalBasis, giữ đủ trường
+  // 6. POST /api/describe — mặc định == gon=0, hợp đồng usage (dịch vụ giữ, công khai không có), fallback ?compact=
   {
     mockMode = 'describe';
     const authHdr = { authorization: 'Bearer khoa-cong-3086' };
@@ -407,17 +472,21 @@ try {
     const rOff = mkRes();
     const rGonQ = mkRes();
     const rGonB = mkRes();
+    const rGonPub = mkRes();
+    const rDescEmptyQuery = mkRes();
     await describeHandler({ method: 'POST', url: '/api/describe', query: {}, headers: authHdr, body: descBody }, rDef);
     await describeHandler({ method: 'POST', url: '/api/describe', query: { gon: '0' }, headers: authHdr, body: descBody }, rOff);
     await describeHandler({ method: 'POST', url: '/api/describe', query: { gon: '1' }, headers: authHdr, body: descBody }, rGonQ);
     await describeHandler({ method: 'POST', url: '/api/describe', query: {}, headers: authHdr, body: { ...descBody, gon: true } }, rGonB);
+    await describeHandler({ method: 'POST', url: '/api/describe', query: { gon: '1' }, headers: {}, body: descBody }, rGonPub);
+    await describeHandler({ method: 'POST', url: '/api/describe', query: { compact: '' }, headers: {}, body: { ...descBody, compact: true } }, rDescEmptyQuery);
     check('#3086 describe: mặc định khớp gon=0 (bỏ ms) và query gon=1 khớp body.gon=true', rDef._s === 200 && JSON.stringify(stripVolatile(rDef._j)) === JSON.stringify(stripVolatile(rOff._j)) && JSON.stringify(stripVolatile(rGonQ._j)) === JSON.stringify(stripVolatile(rGonB._j)));
     check(
-      '#3086 describe gon=1: giữ customsDescription/hsCode/declaration/compliance/trademarkRisk/policyByHs, bỏ usage/fullText/chapterFields/legalBasis',
+      '#3086 describe gon=1 (khoá dịch vụ cong-oz): giữ customsDescription/hsCode/declaration/compliance/trademarkRisk/policyByHs và giữ mảng usage hạch toán, bỏ fullText/chapterFields/legalBasis',
       rGonQ._j.gon === true
         && rGonQ._j.hsCode === '85365059'
         && rGonQ._j.customsDescription === rDef._j.customsDescription
-        && rGonQ._j.usage === undefined
+        && Array.isArray(rGonQ._j.usage)
         && rGonQ._j.descriptionMeta?.fullText === undefined
         && rGonQ._j.compliance?.chapterFields === undefined
         && typeof rGonQ._j.compliance?.valid === 'boolean'
@@ -426,6 +495,16 @@ try {
         && rGonQ._j.trademarkRisk?.legalBasis === undefined
         && rGonQ._j.policyByHs === rDef._j.contextUsed?.policyByHs
         && JSON.stringify(rGonQ._j).length < JSON.stringify(rDef._j).length,
+    );
+    check(
+      '#3086 describe công khai gon=1 không có usage và query ?compact= rỗng fallback sang body.compact=true',
+      rGonPub._s === 200
+        && rGonPub._j?.gon === true
+        && rGonPub._j?.usage === undefined
+        && rDescEmptyQuery._s === 200
+        && rDescEmptyQuery._j?.gon === true
+        && rDescEmptyQuery._j?.usage === undefined,
+      { pubUsage: rGonPub._j?.usage, emptyGon: rDescEmptyQuery._j?.gon },
     );
     const snapDesc = JSON.stringify(rDef._j);
     mapDescribePayloadGon(rDef._j);

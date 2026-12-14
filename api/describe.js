@@ -50,17 +50,19 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const gon = laThamSoGon(req.query?.compact ?? body?.compact, req.query?.gon ?? body?.gon);
+  const chonThamSo = (a, b) => (typeof a === 'boolean' || (a != null && String(a).trim() !== '') ? a : b);
+  const gon = laThamSoGon(
+    chonThamSo(req.query?.compact, body?.compact),
+    chonThamSo(req.query?.gon, body?.gon),
+  );
 
   // Khoá dịch vụ có tên nhận thêm `usage` để tính phí; công khai / HS_API_TOKEN thì không (shape không đổi).
   if (serviceCaller(req) !== null) {
     // OZV-754: describe chỉ mang THÔNG TIN HÀNG (tên, mô tả, chất liệu) — withHangHoa: đủ chuỗi dự phòng
     // khi QT bật HS_KHACH_MO_CHUOI_AI; mặc định giữ #237 J1.
     const { result: out, usage } = await withHangHoa(() => withUsage(() => describeProduct(body, { noiBo: laNoiBoOz(req), caller: serviceCaller(req) })));
-    if (gon && out.status === 200) {
-      return res.status(out.status).json(mapDescribePayloadGon(out.json));
-    }
-    const json = out.json && typeof out.json === 'object' && !Array.isArray(out.json) ? { ...out.json, usage } : out.json;
+    const baseJson = gon && out.status === 200 ? mapDescribePayloadGon(out.json) : out.json;
+    const json = baseJson && typeof baseJson === 'object' && !Array.isArray(baseJson) ? { ...baseJson, usage } : baseJson;
     return res.status(out.status).json(json);
   }
   // Lượt công khai / HS_API_TOKEN: đếm chi phí LLM (L0j, #547 — chỉ đếm, không chặn). Shape phản hồi không đổi.
