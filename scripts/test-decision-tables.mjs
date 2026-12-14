@@ -239,8 +239,8 @@ console.log('\n== #2958 Phần 2: bảng 8471 (22/22 lá, máy đọc mã vạch
   check('#2958 8471 "máy đọc mã vạch" → RESOLVED 84719010', bcVi.status === 'RESOLVED' && bcVi.hs === '84719010', `${bcVi.status} ${bcVi.hs}`);
   const bare8471 = dt.resolveHeading('8471', { text: 'Thiết bị dữ liệu model R3016PMG-16H', parsed: parseCommodityQuery('Thiết bị dữ liệu model R3016PMG-16H') });
   check(
-    '#2958 8471 thiếu loại thiết bị / model trần → INSUFFICIENT và hỏi adpUnitKind',
-    bare8471.status === 'INSUFFICIENT' && bare8471.missingFacts.some((m) => m.attribute === 'adpUnitKind'),
+    '#2958 8471 thiếu loại thiết bị / model trần → INSUFFICIENT và hỏi adpRole',
+    bare8471.status === 'INSUFFICIENT' && bare8471.missingFacts.some((m) => m.attribute === 'adpRole'),
     `${bare8471.status} ask=${bare8471.missingFacts.map((m) => m.attribute).join(',')}`
   );
   const ambigReader = dt.resolveHeading('8471', { text: 'đầu đọc quang học công nghiệp', parsed: parseCommodityQuery('đầu đọc quang học công nghiệp') });
@@ -3130,6 +3130,589 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
     '#2958 8480 toàn kho tiền lệ ngoài 8480 (4.912 ca): 0 chốt sai vào 8480',
     out8480AllCount >= 4900 && out8480AllWrong === 0,
     `n=${out8480AllCount} wrong=${out8480AllWrong}`
+  );
+}
+
+console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, khóa ngưỡng <=10 kg cho 8471.30, phép trừ adpScope inScope=[], Chú giải 6(C)-(E) Chương 84, Chú giải 2 Phần XVI, Chú giải 5 & 6(a) Chương 85, tiền lệ 8471* 11/12 & 0/4.902 chốt sai) ==');
+{
+  const t8471 = dt.loadTable('8471');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8471 = dt.tableCoverage('8471', taxData);
+
+  check(
+    '#2958 8471 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8471) && t8471.verified === false && t8471.verifiedBy === null && t8471.verifiedAt === null && t8471.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8471 phủ đủ 22/22 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8471.leaves.length === 22 && cov8471.covered.length === 22 && cov8471.missingHs.length === 0 && cov8471.badHs.length === 0,
+    `${cov8471.covered.length}/${cov8471.leaves.length} miss=${cov8471.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8471 mọi luật khóa adpScope=inScope và standaloneAdp=adpMachineOrUnit, adpScope.detect.inScope rỗng (0 cửa sau), chỉ cho phép preferOnConflict trên 3 cổng 2 chiều (standaloneAdp, adpRole, adpTargetRelation) và khóa portableWeightBand',
+    t8471.rules.length === 38
+      && t8471.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.adpScope === 'inScope' && r.when.standaloneAdp === 'adpMachineOrUnit')
+      && t8471.rules.filter((r) => r.priority === 110 && r.when.adpTargetRelation === 'machineIsTargetOnly' && r.when.adpRole == null).length === 14
+      && t8471.rules.filter((r) => r.priority === 100 && r.when.adpRole != null).length === 24
+      && t8471.inputs[0]?.attribute === 'adpScope'
+      && t8471.inputs[0]?.assumeIfUnknown === 'inScope'
+      && (t8471.inputs[0]?.detect?.inScope || []).length === 0
+      && t8471.inputs[0]?.preferOnConflict == null
+      && t8471.inputs.find((i) => i.attribute === 'standaloneAdp')?.assumeIfUnknown === 'adpMachineOrUnit'
+      && t8471.inputs.find((i) => i.attribute === 'standaloneAdp')?.preferOnConflict === 'adpMachineOrUnit'
+      && t8471.inputs.find((i) => i.attribute === 'adpTargetRelation')?.assumeIfUnknown === 'machineIsSubject'
+      && t8471.inputs.find((i) => i.attribute === 'adpTargetRelation')?.preferOnConflict === 'machineIsSubject'
+      && t8471.inputs.find((i) => i.attribute === 'adpRole')?.assumeIfUnknown == null
+      && t8471.inputs.find((i) => i.attribute === 'adpRole')?.preferOnConflict === 'completeOrProcessor'
+      && t8471.inputs.find((i) => i.attribute === 'portableWeightBand')?.assumeIfUnknown === 'lte10kg'
+      && t8471.inputs
+        .filter((i) => !['standaloneAdp', 'adpRole', 'adpTargetRelation'].includes(i.attribute))
+        .every((i) => i.preferOnConflict == null)
+      && t8471.inputs
+        .filter((i) => !['adpScope', 'standaloneAdp', 'adpTargetRelation', 'portableWeightBand'].includes(i.attribute))
+        .every((i) => i.assumeIfUnknown == null),
+    `rules=${t8471.rules.length}`
+  );
+
+  // S8 + S5 + dauDocBangQuyetDinh + 0 mã HS và chữ tham chiếu luật trong labelVi, questionVi, optionsVi, detect
+  const reMaHsCam8471 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:8471|8473|8443|8517|8518|8523|8525|8528|8504|8534|8537|8542|8544|8470|8456|8805|9102|9106|9207|9504)\b|\b(?:chương\s+\d+|phần\s+[ivx]+|nhóm\s+\d+|nhóm|phân\s+nhóm|chú\s+giải|gir\s*\d)\b/iu;
+  const loiSachS8_8471 = [];
+  for (const inp of t8471.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8_8471.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8_8471.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8_8471.push(`${inp.attribute}:haiVe`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8_8471.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8471.test(inp.labelVi) || reMaHsCam8471.test(inp.questionVi)) loiSachS8_8471.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8471.test(v) || v.includes('→')) loiSachS8_8471.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8471.test(p)) loiSachS8_8471.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') {
+      loiSachS8_8471.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  const doc8471 = cuaCauHoi.dauDocBangQuyetDinh({ ungVien: cov8471.leaves, moTa: '' });
+  const gop8471 = cuaCauHoi.gopCau(doc8471.cau, { ungVien: cov8471.leaves });
+  const lyDo8471 = gop8471.thongKe.biLocTheoLyDo || {};
+  check(
+    '#2958 8471 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi, hợp S5 và qua dauDocBangQuyetDinh 0 tham chiếu/hai vế/thiếu vai trò',
+    loiSachS8_8471.length === 0
+      && doc8471.cau.length === 14
+      && doc8471.biLoc.length === 0
+      && !lyDo8471.CAU_THAM_CHIEU
+      && !lyDo8471.CAU_HAI_VE
+      && !lyDo8471.THIEU_VAI_TRO
+      && !lyDo8471.THIEU_CAN_CU,
+    loiSachS8_8471.slice(0, 6).join('; ') || JSON.stringify(lyDo8471)
+  );
+
+  // Bất biến sạch từ vựng: 0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossFoldSub, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25
+  const rawDups8471 = [];
+  const normDups8471 = [];
+  const selfInv8471 = [];
+  const crossPhrase8471 = [];
+  const crossSub8471 = [];
+  const crossFoldSub8471 = [];
+  const crossBoundary8471 = [];
+  const bareRisky8471 = new Set([
+    'linh kiện', 'phụ kiện', 'phụ tùng', 'bộ phận', 'mô tơ', 'máy tính', 'pc', 'server', 'workstation',
+    'máy tính công nghiệp', 'bàn phím', 'keyboard', 'mouse', 'chuột', 'chuột máy', 'bảng vẽ', 'joystick',
+    'touchpad', 'plotter', 'ổ cứng', 'hdd', 'hard drive', 'ổ băng', 'ổ dvd', 'ổ cd', 'dvd rw', 'bộ lưu trữ',
+    'scanner', 'processing unit', 'ssd', 'usb', 'ram', 'thẻ nhớ', 'thẻ nhớ sd', 'thẻ nhớ microsd',
+    'màn hình', 'màn hình lcd', 'màn hình led', 'màn hình cảm ứng', 'loa', 'micro', 'camera', 'máy in',
+    'bo mạch chủ', 'mainboard', 'motherboard', 'vỏ máy', 'khung máy', 'quạt tản nhiệt', 'bản lề',
+    'card màn hình', 'card âm thanh', 'card hình ảnh', 'đầu đọc vân tay', 'máy chấm công vân tay',
+    'card đồ họa rời', 'card màn hình rời', 'graphics card', 'video card', 'sound card', 'vga card', 'gpu card',
+    'cáp', 'dây cáp', 'sạc', 'sạc pin', 'bộ nguồn', 'bộ nguồn máy tính', 'card mạng lan', 'card mạng wifi',
+  ]);
+  const bareHits8471 = [];
+  for (const inp of t8471.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        const low1 = p1.toLowerCase();
+        if (bareRisky8471.has(low1)) bareHits8471.push(`${inp.attribute}:${v1}("${p1}")`);
+        if (seenRaw.has(p1)) rawDups8471.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8471.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8471, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8471.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (!['adpScope', 'standaloneAdp'].includes(inp.attribute)) {
+          if (ext.adpScope === 'partOrBoundary') crossBoundary8471.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+          if (ext.standaloneAdp === 'externalStandalone') crossBoundary8471.push(`ext:${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) {
+              crossPhrase8471.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+            if (low1.includes(p2.toLowerCase())) {
+              crossSub8471.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+            const f2 = conflictResolver.foldProductText(p2);
+            if (f1.includes(f2)) {
+              crossFoldSub8471.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+          }
+        }
+      }
+    }
+  }
+  const raw8471Buf = readFileSync(join(ROOT, 'data', 'decision-tables', '8471.json'));
+  const pctBytes8471 = [...raw8471Buf].filter((b) => b === 0x25).length;
+  check(
+    '#2958 8471 bất biến sạch từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossFoldSub, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25)',
+    rawDups8471.length === 0
+      && normDups8471.length === 0
+      && selfInv8471.length === 0
+      && crossPhrase8471.length === 0
+      && crossSub8471.length === 0
+      && crossFoldSub8471.length === 0
+      && crossBoundary8471.length === 0
+      && bareHits8471.length === 0
+      && pctBytes8471 === 0,
+    [...rawDups8471, ...normDups8471, ...selfInv8471, ...crossPhrase8471, ...crossSub8471, ...crossFoldSub8471, ...crossBoundary8471, ...bareHits8471, ...(pctBytes8471 ? [`0x25=${pctBytes8471}`] : [])].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 22/22 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8471 = [
+    ['84713020', 'Laptop văn phòng Dell Latitude 14 inch 1.4 kg RAM 16GB SSD 512GB'],
+    ['84713090', 'Máy tính bảng công nghiệp gắn màn hình cảm ứng cầm tay 0.8 kg'],
+    ['84714110', 'Máy tính cá nhân để bàn All-in-One 24 inch tích hợp màn hình'],
+    ['84714190', 'Màn hình tương tác cảm ứng LED 75 inch tích hợp CPU kèm loa và mic'],
+    ['84714910', 'Bộ máy tính để bàn đồng bộ cá nhân gồm thùng máy màn hình bàn phím chuột'],
+    ['84714990', 'Hệ thống máy chủ doanh nghiệp đồng bộ nhiều tủ máy'],
+    ['84715010', 'Thùng máy trạm cá nhân dạng tháp không kèm màn hình'],
+    ['84715090', 'Cây máy tính công nghiệp Industrial PC lắp tủ không màn hình'],
+    ['84716030', 'Bàn phím cơ không dây kết nối Bluetooth cho máy tính'],
+    ['84716040', 'Chuột máy tính không dây quang học cổng USB'],
+    ['84716090', 'Đầu đọc RFID cố định kết nối máy chủ quản lý kho'],
+    ['84717020', 'Ổ đĩa cứng gắn ngoài 4TB cổng USB 3.0'],
+    ['84717030', 'Ổ băng từ sao lưu LTO-8 gắn tủ máy chủ'],
+    ['84717040', 'Ổ đĩa quang ghi DVD-RW gắn ngoài cổng USB'],
+    ['84717090', 'Hệ thống lưu trữ dữ liệu phân tán NAS 12 khay cho trung tâm dữ liệu'],
+    ['84718010', 'Bộ chia cổng USB 7 cổng tốc độ cao cho máy tính'],
+    ['84718070', 'Card thu tín hiệu hình ảnh 4K chuẩn PCIe lắp máy tính'],
+    ['84718090', 'Thiết bị đồng bộ hóa thời gian chuẩn cho hệ thống máy tính'],
+    ['84719010', 'Máy đọc mã vạch cầm tay không dây 2D cho kho vận'],
+    ['84719030', 'Hệ thống nhận dạng vân tay điện tử cổng USB cho kiểm soát vào ra'],
+    ['84719040', 'Máy đọc ký tự quang học OCR quét hộ chiếu tại quầy thủ tục'],
+    ['84719090', 'Đầu đọc thẻ từ 3 rãnh kết nối cổng USB'],
+  ];
+  const hit8471 = new Set();
+  for (const [exp, q] of leafCases8471) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8471.add(exp);
+    check(`#2958 8471 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8471 đạt đủ 22/22 lá bằng câu chữ thuần', hit8471.size === 22, `${hit8471.size}/22`);
+
+  // Bảo vệ máy hoàn chỉnh (anti-hijack & anti-overblock) + khóa ngưỡng khối lượng <= 10 kg vs > 10 kg + Chú giải 6(C) không over-block
+  for (const [q, exp, tag] of [
+    ['Laptop văn phòng 1.5 kg RAM 16GB SSD 512GB ổ cứng HDD 1TB kèm bàn phím chuột', '84713020', 'laptop có SSD/HDD/bàn phím/chuột không hijack/over-block'],
+    ['Laptop gaming 2.3 kg có card đồ họa rời RTX 4060, đầu đọc vân tay và bàn di chuột cảm ứng', '84713020', 'laptop có GPU rời/vân tay/touchpad không hijack'],
+    ['Máy tính xách tay 1.6 kg tích hợp webcam 1080p, loa, micro và card mạng WiFi', '84713020', 'laptop tích hợp webcam/loa/mic/wifi không over-block'],
+    ['Máy tính xách tay công nghiệp nặng 3 kg tích hợp CPU màn hình bàn phím', '84713020', 'laptop công nghiệp <=10 kg vẫn 84713020'],
+    ['Máy tính xách tay công nghiệp nặng 12 kg tích hợp CPU màn hình bàn phím', '84714190', 'ngưỡng >10 kg chuyển laptop công nghiệp sang 84714190'],
+    ['Máy tính xách tay cá nhân lưu động nặng 12 kg tích hợp CPU màn hình bàn phím', '84714110', 'ngưỡng >10 kg chuyển laptop cá nhân sang 84714110'],
+    ['Rugged portable computer weighing more than 10 kg', '84714190', 'EN rugged portable computer >10 kg -> 84714190'],
+    ['Máy tính bảng 10 inch 0.8 kg có khe cắm thẻ nhớ SD và loa mic tích hợp', '84713090', 'tablet có khe cắm thẻ nhớ SD không over-block'],
+    ['Kính thực tế ảo HoloLens 2 tích hợp máy tính xử lý dữ liệu', '84713090', 'HoloLens 2 -> 84713090'],
+    ['Máy tính cá nhân để bàn All-in-One 24 inch tích hợp màn hình kèm bàn phím không dây và chuột không dây', '84714110', 'AIO PC kèm bàn phím chuột không dây không hijack'],
+    ['Thiết bị gồm bộ xử lý dữ liệu trung tâm và màn hình cảm ứng đa điểm lắp đặt trong xe ô tô có khe cắm thẻ nhớ SD', '84714190', 'ADP màn hình cảm ứng lắp xe có khe SD -> 84714190'],
+    ['Bộ máy tính để bàn đồng bộ cá nhân gồm thùng máy màn hình bàn phím không dây và chuột quang học', '84714910', 'bộ PC đồng bộ kèm bàn phím chuột không hijack'],
+    ['Thùng máy tính để bàn cá nhân gồm bo mạch chủ, bộ nguồn máy tính 650W, ổ cứng HDD 2TB và card đồ họa rời', '84715010', 'thùng PC liệt kê bo mạch chủ/nguồn/HDD/GPU không over-block'],
+    ['Máy tính trạm workstation dạng tháp dùng cho thiết kế đồ họa', '84715010', 'workstation tower -> 84715010'],
+    ['Máy chủ rack 2U gắn tủ mạng có card mạng LAN 10GbE tích hợp', '84715090', 'rack server tích hợp card mạng LAN không over-block'],
+    ['Máy tính mini dạng thẻ hình dạng như một USB có khe đọc thẻ nhớ micro SD', '84715090', 'Compute Stick có USB/micro SD không over-block'],
+    ['Bàn phím máy tính rời kết nối USB có dây', '84716030', 'Chú giải 6(C) bàn phím rời vẫn thuộc 84716030'],
+    ['Màn hình cảm ứng rời kết nối USB nhập tọa độ X-Y cho máy tính', '84716040', 'Chú giải 6(C) màn hình cảm ứng X-Y không bị 85.28 over-block'],
+    ['Bảng trắng điện tử tương tác cảm ứng 78 inch không có CPU kết nối máy tính', '84716040', 'WCO 8471.60/1 bảng trắng tương tác không CPU -> 84716040'],
+    ['Ổ cứng cơ HDD rời 4TB chuẩn SATA cho máy tính', '84717020', 'Chú giải 6(C) ổ cứng cơ HDD rời vẫn thuộc 84717020'],
+    ['Ổ đĩa quang CD-ROM gắn ngoài USB cho máy tính', '84717040', 'Chú giải 6(C) ổ đĩa quang rời vẫn thuộc 84717040'],
+    ['Card đồ họa máy tính chuẩn PCIe 16GB', '84718070', 'card đồ họa máy tính PCIe -> 84718070'],
+    ['Bộ xử lý mật mã phần cứng HSM kết nối máy chủ', '84718090', 'WCO 8471.80/1 HSM -> 84718090'],
+    ['Máy quét tài liệu CCD phẳng để bàn kết nối máy tính', '84719040', 'WCO 8471.90/1 flatbed CCD scanner -> 84719040'],
+    ['may tinh xach tay dell 1.4 kg', '84713020', 'không dấu máy tính xách tay'],
+    ['o dia cung gan ngoai 4tb', '84717020', 'không dấu ổ đĩa cứng gắn ngoài'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Kiểm chứng tường minh facts portableWeightBand=over10kg chặn đường về 8471.30
+  const over10Interactive = dt.resolveHeading('8471', {
+    text: 'Laptop công nghiệp tích hợp màn hình bàn phím',
+    facts: { portableWeightBand: 'over10kg' },
+  });
+  check(
+    '#2958 8471 facts portableWeightBand=over10kg chuyển laptop công nghiệp sang 84714190 (không về 84713020)',
+    over10Interactive.status === 'RESOLVED' && over10Interactive.hs === '84714190',
+    `${over10Interactive.status} ${over10Interactive.hs || ''}`
+  );
+
+  // Mô tả thiếu thông tin / cụm trần -> bắt buộc INSUFFICIENT, không đoán bừa
+  for (const [q, expAsk, expNarrowed, tag] of [
+    ['Thiết bị dữ liệu model R3016PMG-16H', 'adpRole', null, 'model trần hỏi adpRole'],
+    ['Dell Precision 7960 Rack', 'adpRole', null, '351/TB-CHQ model trần hỏi adpRole'],
+    ['Máy tính công nghiệp', 'adpRole', null, 'máy tính công nghiệp trần không đoán Panel PC vs Box PC'],
+    ['Máy xử lý dữ liệu xách tay không quá 10 kg', 'portableKind', ['84713020', '84713090'], 'xách tay <=10 kg thiếu loại laptop hay khác'],
+    ['Máy tính xách tay lưu động nặng 12 kg', 'adpComputerClass', ['84714110', '84714190'], 'xách tay >10 kg thiếu phân hạng PC hay công nghiệp'],
+    ['Máy xử lý dữ liệu chứa trong cùng một vỏ', 'adpComputerClass', ['84714110', '84714190'], 'cùng một vỏ thiếu PC hay khác'],
+    ['Hệ thống xử lý dữ liệu', 'adpComputerClass', ['84714910', '84714990'], 'hệ thống thiếu PC hay khác'],
+    ['Mini PC 16GB RAM', 'processingUnitTarget', ['84715010', '84715090'], 'mini PC thiếu đối tượng cá nhân hay công nghiệp'],
+    ['Bộ nhập xuất dữ liệu kết nối máy tính', 'ioUnitKind', ['84716030', '84716040', '84716090'], 'bộ nhập xuất chung hỏi ioUnitKind'],
+    ['Bộ lưu trữ máy tính 16TB', 'storageUnitKind', ['84717020', '84717030', '84717040', '84717090'], 'bộ lưu trữ chung hỏi storageUnitKind'],
+    ['Ổ cứng di động 2TB USB-C', 'adpRole', null, 'ổ cứng di động không rõ HDD hay SSD không đoán bừa HDD'],
+    ['Đầu đọc quang học công nghiệp', 'reader90Kind', ['84719010', '84719030', '84719040', '84719090'], 'đầu đọc quang học chung hỏi reader90Kind'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const narrowOk = !expNarrowed || (r.narrowed.length === expNarrowed.length && expNarrowed.every((h) => r.narrowed.includes(h)));
+    check(
+      `#2958 8471 (${tag}) → INSUFFICIENT hỏi ${expAsk}`,
+      r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === expAsk) && narrowOk,
+      `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Hồi quy Vòng 2 (782adfdd): đủ 59 ca đối kháng B1 (14) + B2 (19) + B3 (10) + B4 (8 + 2 âm tính) + B5 (8)
+  // B1 (14/14): máy hoàn chỉnh / bộ xử lý kèm ổ đĩa cứng, ổ quang, bàn phím, chuột, vân tay, bút cảm ứng KHÔNG bị 8471.60/.70/.90 cướp mã
+  for (const [q, exp, tag] of [
+    ['Laptop 14 inch kèm ổ đĩa cứng 1TB', '84713020', 'R2 B1-01 laptop kèm ổ đĩa cứng'],
+    ['Notebook HP 15 inch có ổ đĩa cứng 1TB và ổ đĩa quang DVD', '84713020', 'R2 B1-02 notebook có HDD và DVD'],
+    ['Laptop gaming RTX 4060 kèm chuột không dây', '84713020', 'R2 B1-03 laptop kèm chuột không dây'],
+    ['Laptop văn phòng kèm bàn phím không dây và chuột không dây', '84713020', 'R2 B1-04 laptop kèm bàn phím chuột không dây'],
+    ['MacBook Pro 14 inch kèm chuột không dây và bàn phím cơ', '84713020', 'R2 B1-05 MacBook Pro kèm chuột bàn phím cơ'],
+    ['iPad Pro 12.9 inch kèm bàn phím bluetooth và bút cảm ứng', '84713090', 'R2 B1-06 iPad Pro kèm bàn phím bluetooth và bút cảm ứng'],
+    ['Máy tính bảng 11 inch kèm bàn phím không dây', '84713090', 'R2 B1-07 máy tính bảng kèm bàn phím không dây'],
+    ['All-in-One PC 24 inch kèm bàn phím không dây và chuột không dây', '84714110', 'R2 B1-08 All-in-One PC kèm bàn phím chuột'],
+    ['iMac 24 inch M3 kèm bàn phím không dây và chuột không dây', '84714110', 'R2 B1-09 iMac kèm bàn phím chuột'],
+    ['Máy tính xách tay tích hợp đầu đọc vân tay sinh trắc học và bàn phím cơ', '84713020', 'R2 B1-10 laptop tích hợp vân tay sinh trắc học và bàn phím cơ'],
+    ['Máy chủ rack 2U Dell PowerEdge tích hợp 2 ổ đĩa cứng gắn trong 4TB', '84715090', 'R2 B1-11 rack server tích hợp 2 HDD gắn trong'],
+    ['Máy chủ dạng tháp Tower Server lắp 4 ổ đĩa cứng từ tính 8TB', '84715090', 'R2 B1-12 tower server lắp 4 HDD từ tính'],
+    ['Máy chủ server rackmount dùng cho trung tâm dữ liệu kèm 2 ổ đĩa cứng HDD', '84715090', 'R2 B1-13 server rackmount kèm 2 HDD'],
+    ['Mini PC văn phòng Intel NUC kèm ổ đĩa cứng gắn trong 1TB', '84715010', 'R2 B1-14 Mini PC văn phòng kèm HDD gắn trong'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // B2 (19/19): bộ phận, phụ kiện, màn hình/bàn phím/pin/quạt thay thế, ốp lưng, túi đựng, giá đỡ, hộp đựng HDD, cáp SATA-USB, tủ mạng rack bị chặn sạch
+  for (const [q, tag] of [
+    ['Vỏ case cho laptop HP 14 inch bằng nhựa ABS', 'R2 B2-01 vỏ case cho laptop'],
+    ['Vỏ case của laptop Dell Latitude', 'R2 B2-02 vỏ case của laptop'],
+    ['Vỏ case dùng cho laptop 15.6 inch', 'R2 B2-03 vỏ case dùng cho laptop'],
+    ['Vỏ case rời bằng nhôm cho PC', 'R2 B2-04 vỏ case rời'],
+    ['Thanh RAM 16GB DDR4 dùng cho laptop', 'R2 B2-05 thanh RAM dùng cho laptop'],
+    ['Màn hình LCD thay thế cho laptop 14 inch', 'R2 B2-06 màn hình LCD thay thế'],
+    ['Màn hình LED thay thế 15.6 inch cho máy tính xách tay', 'R2 B2-07 màn hình LED thay thế'],
+    ['Bàn phím thay thế cho laptop ThinkPad', 'R2 B2-08 bàn phím thay thế'],
+    ['Quạt tản nhiệt thay thế cho laptop gaming', 'R2 B2-09 quạt tản nhiệt thay thế'],
+    ['Pin lithium thay thế cho laptop Dell 60Wh', 'R2 B2-10 pin lithium thay thế'],
+    ['Pin dự phòng cho laptop 20000mAh 65W', 'R2 B2-11 pin dự phòng cho laptop'],
+    ['Sạc MacBook Pro 140W USB-C', 'R2 B2-12 sạc MacBook'],
+    ['Adapter nguồn 19V 4.74A cho laptop', 'R2 B2-13 adapter nguồn'],
+    ['Ốp lưng bảo vệ cho iPad Pro 12.9 inch', 'R2 B2-14 ốp lưng bảo vệ cho iPad'],
+    ['Dán cường lực bảo vệ màn hình máy tính bảng 11 inch', 'R2 B2-15 dán cường lực'],
+    ['Bút cảm ứng cho iPad kết nối Bluetooth', 'R2 B2-16 bút cảm ứng cho iPad'],
+    ['Túi đựng MacBook Air 13 inch chống sốc', 'R2 B2-17 túi đựng MacBook'],
+    ['Hộp đựng ổ đĩa cứng 2.5 inch USB 3.0', 'R2 B2-18 hộp đựng ổ đĩa cứng'],
+    ['Tủ mạng rack 42U chứa máy chủ', 'R2 B2-19 tủ mạng rack'],
+    ['Apple Pencil cho iPad Pro', 'R2 B2-ext Apple Pencil cho iPad'],
+    ['Túi đựng laptop 15.6 inch có dây đeo', 'R2 B2-ext túi đựng laptop'],
+    ['Giá đỡ laptop bằng nhôm gập gọn', 'R2 B2-ext giá đỡ laptop'],
+    ['Đế tản nhiệt laptop 2 quạt LED', 'R2 B2-ext đế tản nhiệt laptop'],
+    ['Cáp kết nối ổ đĩa cứng SATA sang USB', 'R2 B2-ext cáp kết nối ổ đĩa cứng'],
+    ['Tủ rack server 42U cho phòng máy', 'R2 B2-ext tủ rack server'],
+    ['Bộ sạc laptop 65W USB-C', 'R2 B2-standalone bộ sạc laptop 65W'],
+    ['Túi chống sốc laptop 14 inch', 'R2 B2-standalone túi chống sốc laptop 14 inch'],
+    ['Màn hình máy tính LCD 24 inch', 'R2 B2-standalone màn hình máy tính LCD 24 inch'],
+    ['Bộ nguồn máy tính rời 650W', 'R2 B2-standalone bộ nguồn máy tính rời 650W'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8471 (${tag}) bị chặn sạch (narrowed=0)`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // B3 (10/10): máy hoàn chỉnh/hệ thống có nhắc màn hình LCD/LED, ổ SSD gắn trong, bộ sạc/túi chống sốc/bộ nguồn đi kèm vượt sạch Tầng 2 standaloneAdp
+  for (const [q, exp, tag] of [
+    ['Laptop Dell Latitude 14 inch RAM 16GB ổ cứng thể rắn SSD 512GB', '84713020', 'R2 B3-01 laptop có ổ cứng thể rắn SSD'],
+    ['Laptop HP 15 inch trang bị ổ đĩa thể rắn 1TB', '84713020', 'R2 B3-02 laptop trang bị ổ đĩa thể rắn'],
+    ['Laptop Lenovo ThinkPad gắn ổ SSD gắn trong 512GB', '84713020', 'R2 B3-03 laptop gắn ổ SSD gắn trong'],
+    ['Laptop Asus 14 inch tích hợp solid state drive 1TB', '84713020', 'R2 B3-04 laptop tích hợp solid state drive'],
+    ['Laptop Dell 14 inch kèm bộ sạc laptop 65W', '84713020', 'R2 B3-05 laptop kèm bộ sạc laptop'],
+    ['Máy tính xách tay HP kèm bộ sạc máy tính xách tay và túi chống sốc laptop', '84713020', 'R2 B3-06 laptop kèm sạc và túi chống sốc'],
+    ['Laptop văn phòng 14 inch đi kèm cục sạc laptop 65W và túi chống sốc laptop', '84713020', 'R2 B3-07 laptop kèm cục sạc và túi chống sốc'],
+    ['Bộ máy tính để bàn đồng bộ cá nhân gồm thùng máy, màn hình máy tính LCD 24 inch, bàn phím và chuột', '84714910', 'R2 B3-08 bộ PC gồm màn hình máy tính LCD'],
+    ['Bộ PC để bàn trọn bộ gồm thùng máy, màn hình máy tính LED 27 inch, bàn phím và chuột', '84714910', 'R2 B3-09 bộ PC gồm màn hình máy tính LED'],
+    ['Thùng máy tính để bàn cá nhân lắp sẵn bộ nguồn máy tính rời 650W và ổ SSD gắn trong 1TB', '84715010', 'R2 B3-10 thùng PC lắp bộ nguồn rời và ổ SSD'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) không bị over-block → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // B4 (8/8 + 2 âm tính): ngưỡng khối lượng >10 kg (kể cả dính liền 12kg và số thập phân 10.5/11.5/12.5/14.2 kg) không bao giờ chốt 84713020
+  for (const [q, expSt, expVal, tag] of [
+    ['Laptop nặng 12kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-01 laptop nặng 12kg'],
+    ['Laptop cá nhân nặng 12kg', 'RESOLVED', '84714110', 'R2 B4-02 laptop cá nhân nặng 12kg'],
+    ['Laptop nặng 10.5 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-03 laptop nặng 10.5 kg'],
+    ['Laptop công nghiệp nặng 11.5 kg tích hợp màn hình bàn phím', 'RESOLVED', '84714190', 'R2 B4-04 laptop công nghiệp nặng 11.5 kg'],
+    ['Laptop nặng 12.5 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-05 laptop nặng 12.5 kg'],
+    ['Laptop công nghiệp trọng lượng 14.2 kg', 'RESOLVED', '84714190', 'R2 B4-06 laptop công nghiệp trọng lượng 14.2 kg'],
+    ['Laptop khối lượng 25 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-07 laptop khối lượng 25 kg'],
+    ['Máy tính xách tay 12 kg', 'INSUFFICIENT', ['84714110', '84714190'], 'R2 B4-08 máy tính xách tay 12 kg'],
+    ['Laptop mỏng nhẹ 1.2 kg', 'RESOLVED', '84713020', 'R2 B4-neg1 laptop 1.2 kg vẫn 84713020'],
+    ['Laptop 1,4kg', 'RESOLVED', '84713020', 'R2 B4-neg2 laptop 1,4kg vẫn 84713020'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const ok = expSt === 'RESOLVED'
+      ? (r.status === 'RESOLVED' && r.hs === expVal)
+      : (r.status === 'INSUFFICIENT' && r.narrowed.length === expVal.length && expVal.every((h) => r.narrowed.includes(h)));
+    check(`#2958 8471 (${tag}) → ${expSt} ${Array.isArray(expVal) ? expVal.join('/') : expVal}`, ok, `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')}`);
+  }
+
+  // B5 (8/8): phủ cụm rackmount server, card màn hình/đồ họa GPU, chuột rời, và chặn SSD rời / màn hình LCD-LED rời
+  for (const [q, expSt, expVal, tag] of [
+    ['Máy chủ server rackmount 2U dùng cho trung tâm dữ liệu', 'RESOLVED', '84715090', 'R2 B5-01 máy chủ server rackmount'],
+    ['Server rackmount 1U Dual Xeon không màn hình', 'RESOLVED', '84715090', 'R2 B5-02 server rackmount'],
+    ['Rackmount server 4U lắp tủ mạng', 'RESOLVED', '84715090', 'R2 B5-03 rackmount server'],
+    ['Card màn hình GPU chuẩn PCIe 16GB cho máy tính', 'RESOLVED', '84718070', 'R2 B5-04 card màn hình GPU'],
+    ['Card đồ họa GPU rời lắp khe PCIe máy tính', 'RESOLVED', '84718070', 'R2 B5-05 card đồ họa GPU'],
+    ['Chuột rời kết nối cổng USB cho máy tính', 'RESOLVED', '84716040', 'R2 B5-06 chuột rời'],
+    ['SSD rời 2TB cổng USB-C', 'BLOCKED', null, 'R2 B5-07 SSD rời bị chặn'],
+    ['Màn hình LCD rời 24 inch độ phân giải Full HD', 'BLOCKED', null, 'R2 B5-08 màn hình LCD rời bị chặn'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const ok = expSt === 'RESOLVED' ? (r.status === 'RESOLVED' && r.hs === expVal) : (r.status !== 'RESOLVED' && r.narrowed.length === 0);
+    check(`#2958 8471 (${tag}) → ${expSt}${expVal ? ` ${expVal}` : ''}`, ok, `${r.status} ${r.hs || ''} narrowed=${r.narrowed.length}`);
+  }
+
+  // Hồi quy Vòng 3 (30 ca mới: 14 R2-1 + 13 R2-2 + 1 R2-3 + 2 bộ xử lý dùng cho máy tính để bàn/máy chủ, cùng kiểm sát biên 10.1/10,9 kg và ca mơ hồ Thiết bị dùng cho laptop)
+  // R2-1 (14/14): ngoại vi/lưu trữ/mở rộng/đầu đọc có "cho / dùng cho / kết nối <máy>" thắng ở priority 110 qua adpTargetRelation
+  for (const [q, exp, tag] of [
+    ['Bàn phím cơ không dây cho laptop', '84716030', 'R3 R2-1-01 bàn phím cho laptop'],
+    ['Bàn phím bluetooth dùng cho iPad', '84716030', 'R3 R2-1-02 bàn phím dùng cho iPad'],
+    ['Chuột không dây dùng cho laptop', '84716040', 'R3 R2-1-03 chuột dùng cho laptop'],
+    ['Chuột máy tính cho MacBook', '84716040', 'R3 R2-1-04 chuột cho MacBook'],
+    ['Bàn di chuột cho laptop kết nối USB', '84716040', 'R3 R2-1-05 bàn di chuột cho laptop'],
+    ['Bút quang dùng cho máy tính để bàn', '84716040', 'R3 R2-1-06 bút quang dùng cho máy tính để bàn'],
+    ['Đầu đọc RFID kết nối máy chủ quản lý kho', '84716090', 'R3 R2-1-07 RFID kết nối máy chủ'],
+    ['Ổ đĩa cứng gắn ngoài 4TB cho MacBook', '84717020', 'R3 R2-1-08 HDD gắn ngoài cho MacBook'],
+    ['Ổ băng từ LTO-8 dùng cho máy chủ', '84717030', 'R3 R2-1-09 ổ băng dùng cho máy chủ'],
+    ['Ổ đĩa quang DVD gắn ngoài cho laptop', '84717040', 'R3 R2-1-10 ổ đĩa quang cho laptop'],
+    ['USB hub 7 cổng cho MacBook', '84718010', 'R3 R2-1-11 USB hub cho MacBook'],
+    ['Trạm kết nối docking station cho laptop', '84718010', 'R3 R2-1-12 trạm kết nối cho laptop'],
+    ['Card đồ họa dùng cho máy tính trạm', '84718070', 'R3 R2-1-13 card đồ họa dùng cho máy tính trạm'],
+    ['Đầu đọc mã vạch cầm tay kết nối máy tính để bàn', '84719010', 'R3 R2-1-14 đầu đọc mã vạch kết nối máy tính để bàn'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  const rAmbigForLaptop = dt.resolveHeading('8471', { text: 'Thiết bị dùng cho laptop', parsed: parseCommodityQuery('Thiết bị dùng cho laptop') });
+  check(
+    '#2958 8471 (R3 R2-1 mơ hồ "Thiết bị dùng cho laptop") → INSUFFICIENT hỏi adpFunctionalUnitKind (không chốt 84713020)',
+    rAmbigForLaptop.status === 'INSUFFICIENT' && rAmbigForLaptop.missingFacts.some((m) => m.attribute === 'adpFunctionalUnitKind'),
+    `${rAmbigForLaptop.status} ${rAmbigForLaptop.hs || ''} ask=${(rAmbigForLaptop.missingFacts || []).map((m) => m.attribute).join(',')}`
+  );
+
+  // R2-2 (13/13): bộ sạc, túi chống sốc, SSD, màn hình LCD, bộ nguồn đơn lẻ mang tên dòng máy vẫn bị chặn sạch (narrowed=0)
+  for (const [q, tag] of [
+    ['Bộ sạc laptop Dell Latitude 65W', 'R3 R2-2-01 bộ sạc laptop Dell Latitude'],
+    ['Bộ sạc laptop HP EliteBook 90W', 'R3 R2-2-02 bộ sạc laptop HP EliteBook'],
+    ['Bộ sạc laptop Lenovo ThinkPad 65W', 'R3 R2-2-03 bộ sạc laptop Lenovo ThinkPad'],
+    ['Bộ sạc máy tính xách tay Dell XPS 130W', 'R3 R2-2-04 bộ sạc máy tính xách tay Dell XPS'],
+    ['Cục sạc laptop MacBook Pro 140W', 'R3 R2-2-05 cục sạc laptop MacBook Pro'],
+    ['Túi chống sốc laptop Dell 14 inch', 'R3 R2-2-06 túi chống sốc laptop Dell 14 inch'],
+    ['Túi chống sốc laptop MacBook Air 13 inch', 'R3 R2-2-07 túi chống sốc laptop MacBook Air'],
+    ['Túi chống sốc laptop gaming 15.6 inch', 'R3 R2-2-08 túi chống sốc laptop gaming'],
+    ['Ổ cứng thể rắn SSD 1TB cho laptop ThinkPad', 'R3 R2-2-09 SSD cho laptop ThinkPad'],
+    ['Ổ đĩa thể rắn 2TB cho máy chủ rack', 'R3 R2-2-10 ổ đĩa thể rắn cho máy chủ rack'],
+    ['Ổ SSD gắn trong 1TB cho máy tính trạm', 'R3 R2-2-11 ổ SSD gắn trong cho máy tính trạm'],
+    ['Màn hình máy tính LCD 24 inch cho máy tính để bàn', 'R3 R2-2-12 màn hình LCD cho máy tính để bàn'],
+    ['Bộ nguồn máy tính rời 850W cho máy chủ rack', 'R3 R2-2-13 bộ nguồn rời cho máy chủ rack'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8471 (${tag}) bị chặn sạch (narrowed=0)`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // R2-3 (1/1) + 2 ca bảo vệ bộ xử lý dùng cho máy tính để bàn / máy chủ + sát biên 10.1/10,9 kg
+  for (const [q, exp, tag] of [
+    ['Bộ PC để bàn gồm thùng máy, LCD monitor 24 inch, bàn phím, chuột', '84714910', 'R3 R2-3 bộ PC để bàn gồm LCD monitor'],
+    ['Bộ xử lý trung tâm dùng cho máy tính để bàn', '84715010', 'R3 proc-01 bộ xử lý trung tâm dùng cho máy tính để bàn'],
+    ['Bộ xử lý dùng cho máy chủ', '84715090', 'R3 proc-02 bộ xử lý dùng cho máy chủ'],
+    ['Laptop công nghiệp nặng 10.1 kg', '84714190', 'R3 bonus sát biên 10.1 kg -> 84714190'],
+    ['Laptop cá nhân nặng 10,9kg', '84714110', 'R3 bonus sát biên 10,9kg -> 84714110'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8471 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Chặn sạch >= 60 ca đối kháng ngoại phạm vi (Chú giải 2 Phần XVI 84.73, 5 nhóm Chú giải 6(D), Chú giải 6(E), Chú giải 6(a) Chương 85 SSD/USB/SD, 85.04/85.34/85.42/85.44)
+  const outScopeCases8471 = [
+    ['Bo mạch chủ dùng cho máy tính để bàn ATX', '84.73 bo mạch chủ dùng cho máy tính'],
+    ['Bo mạch chủ cho máy tính xách tay', '84.73 bo mạch chủ cho máy tính'],
+    ['Bo mạch chủ của máy tính công nghiệp', '84.73 bo mạch chủ của máy tính'],
+    ['Mainboard rời cho máy tính để bàn', '84.73 mainboard rời'],
+    ['Standalone motherboard for PC Socket AM5', '84.73 EN standalone motherboard'],
+    ['Thanh RAM dùng cho máy tính DDR5 16GB', '84.73 thanh RAM dùng cho máy tính'],
+    ['Bộ nhớ RAM rời cho máy tính xách tay 32GB', '84.73 bộ nhớ RAM rời'],
+    ['Vỏ case máy tính rời chuẩn ATX', '84.73 vỏ case máy tính rời'],
+    ['Khung vỏ dùng cho máy tính để bàn', '84.73 khung vỏ dùng cho máy tính'],
+    ['Khung máy chủ phiến blade server frame chưa lắp module', '84.73 khung máy chủ phiến'],
+    ['Vỏ nắp phía trên của trạm kết nối docking máy tính xách tay', '84.73 vỏ nắp phía trên'],
+    ['Quạt tản nhiệt CPU dùng cho máy tính để bàn', '84.14/84.73 quạt tản nhiệt CPU dùng cho máy tính'],
+    ['Quạt tản nhiệt cho máy tính xách tay rời', '84.14/84.73 quạt tản nhiệt cho máy tính'],
+    ['Bản lề màn hình cho laptop bằng kim loại', '83.02 bản lề màn hình cho laptop'],
+    ['Tấm tản nhiệt Vapor Chamber cho bộ vi xử lý', '84.19 vapor chamber'],
+    ['Ốp bảo vệ máy tính bảng bằng da tổng hợp', '42.02 ốp bảo vệ máy tính bảng'],
+    ['Phím bấm rời keycap bằng nhựa PBT cho bàn phím cơ', '84.73 phím bấm rời keycap'],
+    ['Chip vi xử lý CPU rời chưa lắp bo mạch', '85.42 chip vi xử lý CPU rời'],
+    ['Bản mạch in chưa gắn linh kiện dùng cho máy tính bảng', '85.34 bản mạch in trống'],
+    ['Bộ nguồn máy tính rời ATX 750W chuẩn 80 Plus', '85.04 bộ nguồn máy tính rời'],
+    ['Sạc pin laptop đầu ra 20V 65W chuẩn USB-C', '85.04 sạc pin laptop'],
+    ['Cáp tín hiệu video chuẩn VGA dài 1.5m kết nối máy tính và KVM Switch', '85.44 cáp tín hiệu VGA'],
+    ['Cáp sạc và truyền dẫn tín hiệu điện thoại kết nối laptop', '85.44 cáp sạc và truyền dẫn tín hiệu'],
+    ['Máy in laser đen trắng kết nối USB cho máy tính', '6(D)(i) 84.43 máy in laser'],
+    ['Máy in phun màu văn phòng kết nối WiFi', '6(D)(i) 84.43 máy in phun'],
+    ['Máy in kim 24 kim in hóa đơn liên tục', '6(D)(i) 84.43 máy in kim'],
+    ['Máy in nhiệt in tem mã vạch cổng USB', '6(D)(i) 84.43 máy in nhiệt'],
+    ['Máy photocopy kỹ thuật số đa năng cho văn phòng', '6(D)(i) 84.43 máy photocopy'],
+    ['Máy in đa chức năng vừa in vừa scan vừa copy', '6(D)(i) 84.43 máy in đa chức năng'],
+    ['Điện thoại thông minh màn hình cảm ứng 6.7 inch kết nối 5G', '6(D)(ii) 85.17 điện thoại thông minh'],
+    ['Smartphone 256GB dual SIM', '6(D)(ii) 85.17 EN smartphone'],
+    ['Bộ định tuyến mạng không dây băng tần kép WiFi 6', '6(D)(ii) 85.17 bộ định tuyến mạng'],
+    ['Router WiFi 6E gắn ăng ten ngoài', '6(D)(ii) 85.17 router WiFi'],
+    ['Thiết bị định tuyến router công nghiệp 4 cổng Gigabit', '6(D)(ii) 85.17 thiết bị định tuyến router'],
+    ['Bộ chuyển mạch mạng switch 24 cổng PoE gắn tủ rack', '6(D)(ii) 85.17 bộ chuyển mạch mạng switch'],
+    ['Switch mạng Ethernet 16 cổng Gigabit', '6(D)(ii) 85.17 switch mạng'],
+    ['Modem mạng cáp quang GPON 4 cổng LAN', '6(D)(ii) 85.17 modem mạng'],
+    ['Bộ phát WiFi gắn trần cho doanh nghiệp', '6(D)(ii) 85.17 bộ phát WiFi'],
+    ['Card mạng LAN rời chuẩn PCIe 10GbE cho máy chủ', '6(D)(ii) 85.17 card mạng LAN rời'],
+    ['Đồng hồ thông minh kết nối bluetooth với điện thoại và máy tính bảng', '85.17/91.02 đồng hồ thông minh'],
+    ['Loa vi tính để bàn 2.1 cổng 3.5mm', '6(D)(iii) 85.18 loa vi tính'],
+    ['Loa máy tính rời kết nối cổng USB', '6(D)(iii) 85.18 loa máy tính rời'],
+    ['Tai nghe chụp tai có micro chống ồn cho máy tính', '6(D)(iii) 85.18 tai nghe chụp tai'],
+    ['Tai nghe bluetooth không dây kết nối điện thoại và máy tính bảng', '6(D)(iii) 85.18 tai nghe bluetooth'],
+    ['Micro thu âm cổng USB dùng cho máy tính', '6(D)(iii) 85.18 micro thu âm'],
+    ['Camera giám sát IP ngoài trời độ phân giải 4K', '6(D)(iv) 85.25 camera giám sát'],
+    ['Camera hành trình ô tô tích hợp GPS', '6(D)(iv) 85.25 camera hành trình'],
+    ['Webcam rời độ phân giải Full HD gắn màn hình máy tính', '6(D)(iv) 85.25 webcam rời'],
+    ['Máy ảnh kỹ thuật số không gương lật ống kính rời', '6(D)(iv) 85.25 máy ảnh kỹ thuật số'],
+    ['Màn hình máy tính LCD 27 inch độ phân giải 4K cổng HDMI', '6(D)(v) 85.28 màn hình máy tính LCD'],
+    ['Màn hình máy tính LED 24 inch không có CPU', '6(D)(v) 85.28 màn hình máy tính LED'],
+    ['Màn hình hiển thị rời 32 inch cổng DisplayPort', '6(D)(v) 85.28 màn hình hiển thị rời'],
+    ['Máy chiếu projector văn phòng độ sáng 4000 lumen', '6(D)(v) 85.28 máy chiếu projector'],
+    ['Máy tiện CNC 5 trục có bộ điều khiển số tích hợp', '6(E) 84.58 máy tiện CNC'],
+    ['Máy phay CNC gia công kim loại tự động', '6(E) 84.59 máy phay CNC'],
+    ['Máy siêu âm y tế màu 4D có màn hình và bàn phím điều khiển', '6(E) 90.18 máy siêu âm y tế'],
+    ['Máy rút tiền tự động ATM có máy tính và đầu đọc thẻ từ tích hợp', '6(E) 84.72 máy rút tiền tự động ATM'],
+    ['Máy tính tiền POS bán lẻ có ngăn kéo đựng tiền và máy in hóa đơn', '6(E) 84.70 máy tính tiền POS'],
+    ['Màn hình điều khiển HMI 12 inch 24VDC cho tủ điện công nghiệp', '6(E) 85.37 màn hình điều khiển HMI'],
+    ['Bộ điều khiển lập trình PLC công nghiệp 32 ngõ vào ra', '6(E) 85.37 bộ điều khiển lập trình PLC'],
+    ['Bộ thiết bị đánh golf ảo gồm PC, màn hình, bàn phím và chuột', '6(E) 95.04 thiết bị đánh golf ảo'],
+    ['Ổ cứng thể rắn SSD 1TB chuẩn NVMe M.2', 'Chú giải 6(a) Ch.85 85.23 ổ cứng thể rắn SSD'],
+    ['Ổ đĩa thể rắn SSD 2TB chuẩn SATA III', 'Chú giải 6(a) Ch.85 85.23 ổ đĩa thể rắn SSD'],
+    ['Ổ cứng SSD rời gắn ngoài 4TB cổng USB-C', 'Chú giải 6(a) Ch.85 85.23 ổ cứng SSD rời'],
+    ['Ổ cứng di động 4TB Solid-state drive SSD cho máy vi tính', 'Chú giải 6(a) Ch.85 85.23 solid state drive SSD'],
+    ['Bút nhớ USB 128GB chuẩn USB 3.2', 'Chú giải 6(a) Ch.85 85.23 bút nhớ USB'],
+    ['USB flash drive 64GB metal body', 'Chú giải 6(a) Ch.85 85.23 EN USB flash drive'],
+    ['Thẻ nhớ SD rời 256GB tốc độ cao cho máy ảnh', 'Chú giải 6(a) Ch.85 85.23 thẻ nhớ SD rời'],
+    ['Thẻ nhớ microSD rời 128GB Class 10', 'Chú giải 6(a) Ch.85 85.23 thẻ nhớ microSD rời'],
+  ];
+  for (const [q, tag] of outScopeCases8471) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    const blockedByScopeOrStandalone = r.factsUsed?.adpScope === 'partOrBoundary' || r.factsUsed?.standaloneAdp === 'externalStandalone';
+    check(
+      `#2958 8471 ngoại phạm vi (${tag}) bị chặn và không chốt vào 8471`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0 && blockedByScopeOrStandalone,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (12 ca 8471* và toàn kho 4.902 ca ngoài 8471)
+  const precedentsMap8471 = require(join(ROOT, 'data', 'precedents.json'));
+  let p8471Count = 0;
+  let p8471Agree = 0;
+  let p8471Disagree = 0;
+  let p8471Blocked = 0;
+  let hit351Insuf = false;
+  const hit8471Refs = new Set();
+  const blockedBoundaryRefs = new Set();
+  let out8471AllCount = 0;
+  let out8471AllWrong = 0;
+  for (const [hsKey, list] of Object.entries(precedentsMap8471)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      const r = dt.resolveHeading('8471', { text: desc, parsed: parseCommodityQuery(desc) });
+      if (cleanKey.startsWith('8471')) {
+        p8471Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        if (r.factsUsed?.adpScope === 'partOrBoundary') p8471Blocked++;
+        if (r.status === 'RESOLVED') {
+          const ok = expHs.length === 8 ? r.hs === expHs : r.hs.startsWith(expHs);
+          if (ok) {
+            p8471Agree++;
+            hit8471Refs.add(ref);
+          } else {
+            p8471Disagree++;
+          }
+        } else if (/351\/TB-CHQ/i.test(ref) && r.status === 'INSUFFICIENT') {
+          hit351Insuf = true;
+        }
+      } else {
+        out8471AllCount++;
+        if (r.status === 'RESOLVED') out8471AllWrong++;
+        if (r.status !== 'RESOLVED' && r.narrowed.length === 0 && (r.factsUsed?.adpScope === 'partOrBoundary' || r.factsUsed?.standaloneAdp === 'externalStandalone')) {
+          for (const keyRef of ['529/TB-TCHQ', '437/TB-TCHQ', '1141/TB-CHQ', '939/TB-TCHQ', '940/TB-TCHQ', '381/TB-CHQ', '2307/TB-TCHQ', '2765/TB-TCHQ', '1447/TCHQ-TXNK', '5967/TB-TCHQ', '3270/TB-TCHQ', '974/TB-CHQ', '524/TB-TCHQ', '5725/TCHQ-TXNK']) {
+            if (ref === keyRef && cleanKey !== '12112000' && cleanKey !== '38249099') blockedBoundaryRefs.add(`${cleanKey}:${keyRef}`);
+          }
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8471 tiền lệ thật 8471* (11/12 agree, 0 disagree, 0 over-block, giữ 351/TB-CHQ model trần là INSUFFICIENT)',
+    p8471Count === 12
+      && p8471Agree === 11
+      && p8471Disagree === 0
+      && p8471Blocked === 0
+      && hit351Insuf
+      && ['5666/TB-TCHQ', '5501/TB-TCHQ', '1966/TB-TCHQ', '2580/TB-TCHQ', '350/TB-CHQ', '17693/TB-CHQ', '6468/TB-TCHQ', '14074/TB-CHQ', '24534/TB-CHQ', '7080/TB-TCHQ'].every((x) => hit8471Refs.has(x)),
+    `n=${p8471Count} agree=${p8471Agree} disagree=${p8471Disagree} blocked=${p8471Blocked} 351insuf=${hit351Insuf}`
+  );
+  check(
+    '#2958 8471 tiền lệ giáp ranh ngoài 8471 (SSD 529, khung blade 437/1141, vỏ docking 939/940, bản lề 381, sạc 2307/2765, đồng hồ 1447, tai nghe 5967, laser 3270, kính hiển vi 974, cáp VGA 524, golf 5725) bị chặn sạch',
+    ['85235111:529/TB-TCHQ', '84733090:437/TB-TCHQ', '84733090:1141/TB-CHQ', '84733090:939/TB-TCHQ', '84733090:940/TB-TCHQ', '83021000:381/TB-CHQ', '85044019:2307/TB-TCHQ', '85044019:2765/TB-TCHQ', '8517:1447/TCHQ-TXNK', '85183020:5967/TB-TCHQ', '84561100:3270/TB-TCHQ', '85371019:974/TB-CHQ', '85444299:524/TB-TCHQ', '95045090:5725/TCHQ-TXNK'].every((x) => blockedBoundaryRefs.has(x)),
+    `got=${[...blockedBoundaryRefs].sort().join(',')}`
+  );
+  check(
+    '#2958 8471 toàn kho tiền lệ ngoài 8471 (4.902 ca): 0 chốt sai vào 8471',
+    out8471AllCount >= 4900 && out8471AllWrong === 0,
+    `n=${out8471AllCount} wrong=${out8471AllWrong}`
   );
 }
 
