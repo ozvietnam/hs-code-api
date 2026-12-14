@@ -1215,13 +1215,349 @@ for (const [nhan, mau] of [
   kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
 }
 
+// ── 5l. Mở rộng LUU_HOA_CAO_SU (Ch.40) và THUOC_DA (Ch.41) (#2989) ─────────────────────────────────────────────
+const KY_VONG_CHUA_LUU_HOA = ['4005', '4006'];
+const KY_VONG_DA_LUU_HOA = ['4007', '4008', '4009', '4010', '4014', '4015', '4016'];
+const KY_VONG_LUU_HOA = [...KY_VONG_CHUA_LUU_HOA, ...KY_VONG_DA_LUU_HOA].sort();
+const nhomPhuLuuHoaBieu = dsMa4.filter((m) => 'LUU_HOA_CAO_SU' in rb(m).trangThai);
+const nhomPhuLuuHoaHsTree = dsMa4Khong98.filter((m) => 'LUU_HOA_CAO_SU' in rbHsTree(m).trangThai);
+kiem('LUU_HOA_CAO_SU phủ chính xác 9/9 nhóm Ch.40 (40.05–40.06 CHUA_LUU_HOA; 40.07–40.10, 40.14–40.16 DA_LUU_HOA) trên 1.269 bieu và 1.228 hsTree; giữ 40.01–40.04, 40.11–40.13, 40.17 và nhóm ngoài Ch.40 không ràng',
+  nhomPhuLuuHoaBieu.join(',') === KY_VONG_LUU_HOA.join(',')
+  && nhomPhuLuuHoaHsTree.join(',') === KY_VONG_LUU_HOA.join(',')
+  && KY_VONG_CHUA_LUU_HOA.every((m) => tt(m, 'LUU_HOA_CAO_SU') === 'CHUA_LUU_HOA' && ttHsTree(m, 'LUU_HOA_CAO_SU') === 'CHUA_LUU_HOA')
+  && KY_VONG_DA_LUU_HOA.every((m) => tt(m, 'LUU_HOA_CAO_SU') === 'DA_LUU_HOA' && ttHsTree(m, 'LUU_HOA_CAO_SU') === 'DA_LUU_HOA')
+  && ['4001', '4002', '4003', '4004', '4011', '4012', '4013', '4017', '3812', '4202'].every((m) => tt(m, 'LUU_HOA_CAO_SU') === '' && ttHsTree(m, 'LUU_HOA_CAO_SU') === ''),
+  `bieu=${nhomPhuLuuHoaBieu.join(',')} | hsTree=${nhomPhuLuuHoaHsTree.join(',')}`);
+kiem('LUU_HOA_CAO_SU tôn trọng khongRang cho "đã hoặc chưa lưu hóa" và không rơi mất 40.09/40.14 có cụm "có hoặc không kèm theo"',
+  !('LUU_HOA_CAO_SU' in S.rangBuocCuaNhom('Tấm bằng cao su, đã hoặc chưa lưu hóa').trangThai)
+  && !('LUU_HOA_CAO_SU' in S.rangBuocCuaNhom('Sản phẩm bằng cao su lưu hóa hoặc chưa lưu hóa').trangThai)
+  && tt('4009', 'LUU_HOA_CAO_SU') === 'DA_LUU_HOA'
+  && tt('4014', 'LUU_HOA_CAO_SU') === 'DA_LUU_HOA');
+kiem('LUU_HOA_CAO_SU đọc rõ dữ kiện VI/EN, bác đúng 40.05–40.06 vs 40.07–40.16, giữ nguyên 40.01–40.04/40.11–40.13/40.17 và sinh câu hỏi khi thiếu',
+  [
+    'Cao su hỗn hợp chưa lưu hóa dạng tấm',
+    'Cao su hỗn hợp, chưa lưu hóa, ở dạng nguyên sinh',
+    'Tấm cao su chưa lưu hóa dùng cán lốp',
+    'Dải cao su không xốp chưa được lưu hóa',
+    'Vòng đệm bằng cao su chưa lưu hóa',
+    'Cao su tổng hợp chưa lưu hóa dạng cuộn',
+    'Tấm cao su không lưu hóa màu đen',
+    'Unvulcanized rubber sheet',
+    'Unvulcanised compounded rubber strip',
+    'Non-vulcanized rubber in primary forms',
+    'Compounded rubber, unvulcanized',
+  ].every((m) => dk(m).trangThai.LUU_HOA_CAO_SU === 'CHUA_LUU_HOA'
+    && bac(['4001', '4005', '4006', '4007', '4008', '4009', '4010', '4011', '4014', '4015', '4016', '4017'], m)
+      === '4007:LUU_HOA_CAO_SU,4008:LUU_HOA_CAO_SU,4009:LUU_HOA_CAO_SU,4010:LUU_HOA_CAO_SU,4014:LUU_HOA_CAO_SU,4015:LUU_HOA_CAO_SU,4016:LUU_HOA_CAO_SU')
+  && [
+    'Dải cao su lưu hóa Hyperstop DB-2015 — Dải cao su không xốp đã lưu hóa, rộng 20mm, dày 15mm',
+    'Phốt làm kín (vòng đệm bằng cao su lưu hóa, không xốp), thành phần chính 100 phần trăm cao su lưu hóa',
+    'Gioăng cao su (rubber gasket, miếng đệm làm kín bằng cao su lưu hóa không xốp)',
+    'Bộ thanh cao su lưu hóa hoàn chỉnh (rubber liner bars) dùng làm lớp lót hủ nghiền',
+    'Tấm cao su xốp lưu hóa màu đen',
+    'Ống dẫn bằng cao su tổng hợp lưu hóa',
+    'Sản phẩm bằng cao su lưu hóa trừ cao su cứng',
+    'Tấm cao su đã lưu hóa, không phải cao su cứng',
+    'Ống dẫn dầu bằng cao su lưu hóa',
+    'Phớt chịu dầu bằng cao su lưu hóa',
+    'Vulcanized rubber gasket',
+    'Vulcanised non-cellular rubber strip',
+    'Vulcanized rubber other than hard rubber',
+    'Vulcanised rubber, excluding hard rubber',
+    'Rubber, vulcanized, in plates',
+  ].every((m) => dk(m).trangThai.LUU_HOA_CAO_SU === 'DA_LUU_HOA'
+    && bac(['4001', '4005', '4006', '4007', '4008', '4009', '4010', '4011', '4014', '4015', '4016', '4017'], m)
+      === '4005:LUU_HOA_CAO_SU,4006:LUU_HOA_CAO_SU')
+  && S.soiTruc(uv('4005', '4008', '4016'), 'Tấm cao su hỗn hợp dạng cuộn').cauHoi.some((c) => c.truc === 'LUU_HOA_CAO_SU'));
+kiem('LUU_HOA_CAO_SU chặn sạch tranh chấp hai phía, cao su cứng/ebonit 40.17, sợi lưu hóa (4033/TB-TCHQ), hóa chất/phụ gia/keo/nhãn/máy lưu hóa (798/1474/1849/821/5341/TB-TCHQ), phủ định và câu hai chiều',
+  [
+    'Cao su hỗn hợp, dạng hạt. Thành phần gồm copolyme styren, dầu khoáng, canxi cacbonat',
+    'Tấm cao su khai chưa lưu hóa — kết quả giám định: tấm cao su đã lưu hóa',
+    'Unvulcanized rubber — vulcanized rubber sheet',
+    'Tấm cao su cứng đã lưu hóa dạng thanh',
+    'Sản phẩm bằng cao su cứng (ebonit)',
+    'Ống bằng cao su lưu hóa cứng chịu axit',
+    'Hard rubber rod, vulcanized',
+    'Hard vulcanized rubber plate',
+    'Ebonite plate made of vulcanized rubber',
+    'Phim vân gỗ từ sợi lưu hóa của Plastic dùng tạo vân gỗ trên nhôm',
+    'Vulcanized fibre sheet for electrical insulation',
+    'Vulcanised fiber gasket',
+    'Chất gia tốc cao su N-330 (làm tăng độ cứng trong lưu hóa cao su, là muội carbon)',
+    'Hỗn hợp kẽm oxit (hỗ trợ chất xúc tiến lưu hóa cao su)',
+    'Chế phẩm ức chế lưu hóa cao su Black Inhibitor BK-1',
+    'Chất xúc tiến lưu hóa cao su đã điều chế',
+    'Chất độn chất xúc tác lưu hóa cao su',
+    'Phụ gia dùng cho cao su lưu hóa',
+    'Tác nhân hóa dẻo cho cao su chưa lưu hóa',
+    'Dầu khoáng sử dụng trong công nghiệp lưu hóa cao su',
+    'Dầu làm mềm cao su chưa lưu hóa',
+    'Keo dán cao su lưu hóa chịu nhiệt',
+    'Tấm nhãn dán băng cao su dùng để dán lên lốp xe đạp trước khi lưu hóa',
+    'Miếng dán sửa lốp trước khi lưu hóa',
+    'Băng dán lốp xe trước khi lưu hóa',
+    'Máy ép lưu hóa cao su thủy lực',
+    'Máy đùn cao su chưa lưu hóa',
+    'Khuôn ép cao su lưu hóa',
+    'Thiết bị thử nghiệm cao su lưu hóa',
+    'Lò lưu hóa cao su công nghiệp',
+    'Rubber accelerator for vulcanized rubber',
+    'Curing agent for vulcanized rubber',
+    'Rubber inhibitor for vulcanization process',
+    'Vulcanizing machine for rubber sheets',
+    'Vulcanization mould for rubber parts',
+    'Sticker applied before vulcanization on vulcanized rubber',
+    'Cao su đã hoặc chưa lưu hóa',
+    'Cao su có hoặc không lưu hóa',
+    'Cao su lưu hóa hoặc chưa lưu hóa',
+    'Cao su lưu hóa hay chưa',
+    'Cao su chưa hoặc đã lưu hóa',
+    'Cao su đã/chưa lưu hóa',
+    'Không phải cao su chưa lưu hóa',
+    'Không phải cao su lưu hóa',
+    'Không phải dạng tấm cao su lưu hóa',
+    'Trừ cao su lưu hóa',
+    'Trừ loại cao su chưa lưu hóa',
+    'Không làm bằng cao su lưu hóa',
+    'Whether or not vulcanized rubber',
+    'Not vulcanized rubber',
+    'Rubber, not vulcanized',
+    'Not made of vulcanized rubber',
+    'Without vulcanized rubber',
+    'Except vulcanized rubber',
+    'Other than vulcanized rubber',
+    'Excluding vulcanized non-cellular rubber',
+    'Vulcanized or unvulcanized rubber',
+    'Unvulcanized or vulcanized rubber',
+    'Vulcanised or not vulcanised rubber',
+  ].every((m) => !('LUU_HOA_CAO_SU' in dk(m).trangThai) && bac(['4005', '4006', '4007', '4008', '4016', '4017'], m) === ''));
+
+const KY_VONG_DA_SONG = ['4101', '4102', '4103'];
+const KY_VONG_DA_THUOC = ['4104', '4105', '4106', '4107', '4112', '4113', '4114'];
+const KY_VONG_THUOC_DA = [...KY_VONG_DA_SONG, ...KY_VONG_DA_THUOC].sort();
+const nhomPhuThuocDaBieu = dsMa4.filter((m) => 'THUOC_DA' in rb(m).trangThai);
+const nhomPhuThuocDaHsTree = dsMa4Khong98.filter((m) => 'THUOC_DA' in rbHsTree(m).trangThai);
+kiem('THUOC_DA phủ chính xác 10/10 nhóm Ch.41 (41.01–41.03 DA_SONG_CHUA_THUOC; 41.04–41.07, 41.12–41.14 DA_DA_THUOC) trên 1.269 bieu và 1.228 hsTree; giữ 41.15 và mọi nhóm ngoài Ch.41 không ràng',
+  nhomPhuThuocDaBieu.join(',') === KY_VONG_THUOC_DA.join(',')
+  && nhomPhuThuocDaHsTree.join(',') === KY_VONG_THUOC_DA.join(',')
+  && KY_VONG_DA_SONG.every((m) => tt(m, 'THUOC_DA') === 'DA_SONG_CHUA_THUOC' && ttHsTree(m, 'THUOC_DA') === 'DA_SONG_CHUA_THUOC')
+  && KY_VONG_DA_THUOC.every((m) => tt(m, 'THUOC_DA') === 'DA_DA_THUOC' && ttHsTree(m, 'THUOC_DA') === 'DA_DA_THUOC')
+  && ['4115', '3201', '3202', '3403', '3504', '4202', '4203', '4205', '4301', '6403', '6404', '8453', '9401'].every((m) => tt(m, 'THUOC_DA') === '' && ttHsTree(m, 'THUOC_DA') === ''),
+  `bieu=${nhomPhuThuocDaBieu.join(',')} | hsTree=${nhomPhuThuocDaHsTree.join(',')}`);
+kiem('THUOC_DA tôn trọng khongRang cho "đã hoặc chưa thuộc" và không bị rơi bởi "đã hoặc chưa khử lông hoặc lạng xẻ" của 41.01–41.13',
+  !('THUOC_DA' in S.rangBuocCuaNhom('Da sống của động vật họ trâu bò, đã hoặc chưa thuộc').trangThai)
+  && !('THUOC_DA' in S.rangBuocCuaNhom('Da thuộc hoặc chưa thuộc của cừu').trangThai)
+  && tt('4101', 'THUOC_DA') === 'DA_SONG_CHUA_THUOC'
+  && tt('4107', 'THUOC_DA') === 'DA_DA_THUOC');
+kiem('THUOC_DA đọc rõ dữ kiện VI/EN (kể cả ca thật 6363/TB-TCHQ phủ PU và da thuộc dầu 41.14), bác đúng 41.01–41.03 vs 41.04–41.14, giữ 41.15 và sinh câu hỏi khi thiếu',
+  [
+    'Da sống của động vật họ trâu bò, đã muối ướt',
+    'Da bò sống nguyên tấm bảo quản muối',
+    'Da cừu sống muối nguyên lông',
+    'Da bò chưa thuộc dạng nguyên con',
+    'Da trâu tươi chưa qua thuộc da',
+    'Da dê khô chưa được thuộc',
+    'Da động vật họ trâu bò, chưa qua quá trình thuộc da',
+    'Raw hides of bovine animals',
+    'Raw bovine skins, wet-salted',
+    'Untanned hides in fresh state',
+    'Untanned leather of sheep',
+    'Un-tanned sheepskins',
+  ].every((m) => dk(m).trangThai.THUOC_DA === 'DA_SONG_CHUA_THUOC'
+    && bac(['4101', '4102', '4103', '4104', '4105', '4106', '4107', '4112', '4113', '4114', '4115'], m)
+      === '4104:THUOC_DA,4105:THUOC_DA,4106:THUOC_DA,4107:THUOC_DA,4112:THUOC_DA,4113:THUOC_DA,4114:THUOC_DA')
+  && [
+    'Da bò thuộc phủ PU dạng tấm (quy cách 15 - 18 sq.ft/1 tấm. Da thuộc đã gia công thêm sau khi thuộc và làm mộc, dạng da có mặt cật đã được xẻ, dạng da nguyên con từ động vật họ bò',
+    'Da thuộc đã gia công thêm sau khi thuộc và làm mộc, dạng da có mặt cật đã được xẻ, dạng da nguyên con từ động vật họ bò',
+    'Da thuộc của động vật họ trâu bò, chưa gia công thêm',
+    'Da bò thuộc chất lượng cao, màu đen',
+    'Da cừu thuộc không có lông, đã xẻ',
+    'Da dê thuộc màu nâu',
+    'Da mộc của động vật họ trâu bò',
+    'Da bò mộc nguyên tấm',
+    'Da thuộc dầu (kể cả da thuộc dầu kết hợp)',
+    'Da láng bằng màng mỏng được tạo trước',
+    'Da nhũ kim loại dạng tấm',
+    'Da đã thuộc bằng crom',
+    'Da thuộc đã được gia công thêm sau khi thuộc, trừ da thuộc nhóm 41.14',
+    'Tanned leather of bovine animals',
+    'Crust leather in full grain',
+    'Patent leather in sheets',
+    'Chamois leather for polishing',
+    'Leather, tanned, split bovine',
+  ].every((m) => dk(m).trangThai.THUOC_DA === 'DA_DA_THUOC'
+    && bac(['4101', '4102', '4103', '4104', '4105', '4106', '4107', '4112', '4113', '4114', '4115'], m)
+      === '4101:THUOC_DA,4102:THUOC_DA,4103:THUOC_DA')
+  && S.soiTruc(uv('4101', '4104', '4107'), 'Da động vật họ trâu bò dạng nguyên con').cauHoi.some((c) => c.truc === 'THUOC_DA'));
+kiem('THUOC_DA chặn sạch động từ "da thuộc nhóm/chương/diện/loại...", da tổng hợp/PU/PVC/vụn/bột 41.15 (6359/1093/TB-TCHQ), thành phẩm da Ch.42/64/94 (195/4411), hóa chất/máy Ch.32/34/35/38/84 (555/9862/1187/4789/2182), phủ định và hai chiều',
+  [
+    'Da thuộc nhóm 41.14',
+    'Da bò thuộc nhóm 41.01',
+    'Da thuộc chương 41',
+    'Da thuộc phân nhóm 4104.11',
+    'Da thuộc phần VIII',
+    'Da thuộc diện kiểm dịch động vật',
+    'Da thuộc loại nguyên con',
+    'Da thuộc các nhóm 41.04 đến 41.07',
+    'Da thuộc danh mục hàng kiểm tra chuyên ngành',
+    'Da thuộc phạm vi điều chỉnh của thông tư',
+    'Da thuộc đối tượng chịu thuế',
+    'Da thuộc quyền sở hữu của doanh nghiệp',
+    'Da chưa thuộc nhóm 41.14',
+    'Da sống khai báo — kết quả giám định: da bò đã thuộc',
+    'Da bò khai chưa thuộc — kết quả giám định: da bò đã thuộc',
+    'Raw hides — tanned leather',
+    'Da thuộc tổng hợp dạng tấm, độ dày 1,2 mm',
+    'Da tổng hợp phủ PU dạng cuộn',
+    'Da nhân tạo PU SYNTHETIC LEATHER',
+    'Tấm nhựa giả da PVC',
+    'Tấm da PU dùng bọc nội thất',
+    'Tấm da PVC vân cá sấu',
+    'Vải simili giả da',
+    'Tấm da microfiber cao cấp',
+    'Composition leather in sheets',
+    'Reconstituted leather rolls',
+    'Artificial leather sheets',
+    'Synthetic leather fabric',
+    'Faux leather material',
+    'Imitation leather panels',
+    'Bột da dùng để sản xuất vải không dệt',
+    'Bột da sống đã crom hóa',
+    'Da vụn từ da thuộc không dùng sản xuất hàng da',
+    'Vụn da bò thuộc nén ép',
+    'Bụi da và phế liệu da thuộc',
+    'Leather dust and leather powder',
+    'Leather waste parings',
+    'Da lông cừu sống dùng cho ngành thuộc da lông',
+    'Raw furskins of mink',
+    'Túi xách tay bằng da bò thuộc',
+    'Ví cầm tay bằng da thuộc thật',
+    'Ba lô học sinh bằng da thuộc',
+    'Cặp tài liệu bằng da bò thuộc',
+    'Vali kéo bọc da thuộc',
+    'Ốp lưng da Alcantara S8 cho điện thoại di động',
+    'Vỏ nắp gập điện thoại có đèn LED bằng giả da',
+    'Vỏ đựng bút cảm ứng bọc ngoài bằng da bò',
+    'Bao da đựng máy tính bảng bằng da thuộc',
+    'Thắt lưng bằng da bò thuộc nguyên miếng',
+    'Dây lưng da thuộc khóa kim loại',
+    'Dây đeo đồng hồ bằng da bò thuộc',
+    'Giày da nam có mũ giày bằng da bò thuộc',
+    'Dép quai ngang bằng da thuộc',
+    'Ủng bảo hộ bằng da thuộc',
+    'Áo khoác bằng da cừu thuộc',
+    'Quần da bò thuộc',
+    'Găng tay bảo hộ bằng da thuộc',
+    'Bộ vỏ bọc ghế bằng da thuộc tổng hợp đã phủ PU 01 mặt',
+    'Ghế sofa bọc da bò thuộc',
+    'Yên xe đạp bọc da thuộc',
+    'Dầu bôi trơn xử lý cho da thuộc',
+    'Mỡ bôi trơn cho da thuộc',
+    'Chất màu hữu cơ tổng hợp dùng để sản xuất sơn cho da thuộc',
+    'Keo tạo màu RP Pigment 2002 dùng sản xuất sơn cho da thuộc',
+    'Chế phẩm thuốc nhuộm dùng cho da thuộc',
+    'Hóa chất thuộc da crom sunfat',
+    'Phụ gia tẩy nhờn làm sạch cho da trước khi thuộc',
+    'Chế phẩm hoàn tất thuộc da dạng bột',
+    'Chất thuộc da hữu cơ dùng trong công nghiệp thuộc da',
+    'Collagen Peptide tinh khiết cao từ da bò',
+    'Máy thuộc da và chế biến da sống hoặc da thuộc',
+    'Thiết bị ép vân bề mặt da thuộc',
+    'Tanned leather handbag',
+    'Patent leather shoes for men',
+    'Leather tanning machine',
+    'Tanning agent for raw hides',
+    'Da đã hoặc chưa thuộc',
+    'Da chưa thuộc hoặc đã thuộc',
+    'Da sống hoặc da thuộc',
+    'Da thuộc hay chưa thuộc',
+    'Không phải da thuộc',
+    'Không phải da bò thuộc',
+    'Không phải da sống',
+    'Trừ da thuộc',
+    'Trừ da sống',
+    'Trừ da bò sống',
+    'Không làm từ da bò thuộc',
+    'Whether or not tanned leather',
+    'Not tanned leather',
+    'Leather, not tanned',
+    'Except leather',
+    'Other than tanned leather',
+    'Excluding raw bovine hides',
+    'Raw or tanned leather',
+    'Tanned or raw hides',
+  ].every((m) => !('THUOC_DA' in dk(m).trangThai) && bac(['4101', '4102', '4103', '4104', '4105', '4106', '4107', '4112', '4113', '4114', '4115'], m) === ''));
+
+// Quét thực nghiệm toàn bộ tiền lệ trong data/precedents.json: bắt buộc 0 bác nhầm nhóm đúng
+{
+  const rawTl = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data/precedents.json'), 'utf8'));
+  const uvTheoChuong = new Map();
+  for (const m of dsMa4) {
+    const ch = m.slice(0, 2);
+    if (!uvTheoChuong.has(ch)) uvTheoChuong.set(ch, []);
+    uvTheoChuong.get(ch).push({ ma4: m, ten: ten(m) });
+  }
+  let tongTl = 0;
+  let biBacNham = 0;
+  let ch40Bac = 0;
+  let ch41Bac = 0;
+  for (const [k, ds] of Object.entries(rawTl)) {
+    if (!Array.isArray(ds)) continue;
+    for (const p of ds) {
+      tongTl += 1;
+      const ma4 = String(p.outcome || k || '').replace(/\D/g, '').slice(0, 4);
+      const uvCh = uvTheoChuong.get(ma4.slice(0, 2)) || [];
+      if (ma4.length !== 4 || uvCh.length < 2) continue;
+      const r = S.soiTruc(uvCh, String(p.productName || ''));
+      if (r.biBac.some((x) => x.ma4 === ma4)) biBacNham += 1;
+      if (ma4.startsWith('40') && r.biBac.some((x) => x.truc === 'LUU_HOA_CAO_SU')) ch40Bac += 1;
+      if (ma4.startsWith('41') && r.biBac.some((x) => x.truc === 'THUOC_DA')) ch41Bac += 1;
+    }
+  }
+  kiem(`quét toàn bộ ${tongTl} tiền lệ thật: BI_BAC_NHAM === 0 và bác được ca Ch.40 (>= 5) cùng Ch.41 (>= 2)`,
+    tongTl >= 4914 && biBacNham === 0 && ch40Bac >= 5 && ch41Bac >= 2,
+    `tong=${tongTl} biBacNham=${biBacNham} ch40Bac=${ch40Bac} ch41Bac=${ch41Bac}`);
+}
+
+// Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho LUU_HOA_CAO_SU và THUOC_DA (quy tắc 6b)
+const uv4041 = uv('4005', '4006', '4008', '4016', '4017', '4101', '4104', '4107', '4114', '4115');
+const haiTruc4041 = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'LUU_HOA_CAO_SU' || t.ten === 'THUOC_DA');
+S.duKienCuaHang('cao su chưa lưu hóa da bò thuộc');
+S.soiTruc(uv4041, 'cao su chưa lưu hóa da bò thuộc');
+for (const [nhan, mau] of [
+  ['cao su hỗn hợp lặp', 'cao su hỗn hợp tổng hợp không xốp '],
+  ['phủ định lưu hóa lặp', 'không phải dạng tấm cao su tổng hợp đã được lưu hóa '],
+  ['hóa chất lưu hóa lặp', 'chất xúc tiến gia tốc dầu hỗ trợ lưu hóa cao su '],
+  ['vulcanized lặp', 'unvulcanized non-vulcanized compounded rubber vulcanized or '],
+  ['da bò lặp', 'da động vật họ trâu bò tươi muối khô '],
+  ['da thuộc nhóm lặp', 'da thuộc nhóm 41.14 da thuộc chương 41 da thuộc loại '],
+  ['phủ định thuộc da lặp', 'không phải dạng tấm da bò đã thuộc trừ da cừu sống '],
+  ['tanned leather lặp', 'other than tanned bovine leather raw or untanned '],
+]) {
+  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
+  const t0 = performance.now();
+  for (const truc of haiTruc4041) {
+    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
+    if (truc.khongRang) truc.khongRang.test(chuoi20k);
+    for (const ttMoi of Object.values(truc.trangThai)) {
+      ttMoi.hang.test(chuoi20k);
+      ttMoi.luat.test(chuoi20k);
+      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
+    }
+  }
+  S.duKienCuaHang(chuoi20k);
+  S.soiTruc(uv4041, chuoi20k);
+  const ms = performance.now() - t0;
+  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
+}
+
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt '], ['gần giống lưu hóa cao su', 'cao su hỗn hợp không xốp chưa được lưu hóa '], ['gần giống thuộc da', 'da bò chưa qua quá trình thuộc da nhóm 41 ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447', '3003', '3004', '4804', '4805', '4807', '4810'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447', '3003', '3004', '4804', '4805', '4807', '4810', '4005', '4008', '4016', '4017', '4101', '4104', '4107', '4114', '4115'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
