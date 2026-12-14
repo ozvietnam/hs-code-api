@@ -884,6 +884,189 @@
         "电路功能"
       ],
       "noteVi": "Chức năng linh kiện bán dẫn và IC (nhóm 8532–8533, 8540–8542: MCU, LDO, op-amp); không gắn nhãn trần 功能, 器件类型 hay 芯片类型 để tránh xung đột và ghi đè chức năng."
+    },
+    "baseOilType": {
+      "labelVi": "Loại dầu gốc",
+      "zh": [
+        "基础油类型",
+        "基础油种类",
+        "基础油类别",
+        "基础油分类",
+        "润滑油基础油",
+        "润滑脂基础油",
+        "油品类型",
+        "机油类型",
+        "合成类型",
+        "基础油组成"
+      ],
+      "noteVi": "Loại dầu gốc bôi trơn (nhóm 2710 dầu khoáng từ 70 phần trăm trở lên, nhóm 3403 tổng hợp/bán tổng hợp); không gắn nhãn trần 基础油 (độ dài 3 sẽ cướp 基础油品牌/基础油产地/基础油粘度 khỏi brand/origin/viscosityGrade), 类型, 油品 hay giá trị 全合成."
+    },
+    "applicationSurface": {
+      "labelVi": "Bề mặt dùng",
+      "zh": [
+        "适用表面",
+        "适用基材",
+        "适用底材",
+        "适用材质",
+        "涂装基材",
+        "粘接材质",
+        "粘接基材",
+        "使用表面",
+        "施涂表面",
+        "施工基面"
+      ],
+      "noteVi": "Bề mặt/vật liệu nền thi công sơn, sáp đánh bóng, keo dán (nhóm 3208–3210, 3404–3405, 3506); không gắn nhãn trần 表面, 基材 hay 材质 để tránh đè chất liệu cấu tạo sản phẩm."
+    },
+    "meltIndex": {
+      "labelVi": "Chỉ số nóng chảy",
+      "zh": [
+        "熔融指数",
+        "熔体流动速率",
+        "熔体质量流动速率",
+        "熔指",
+        "熔流率",
+        "熔融流动速率",
+        "熔体指数",
+        "熔体流动性",
+        "熔指(MFI)",
+        "熔指(MFR)",
+        "熔流率(MFR)",
+        "熔融指数(MFI)",
+        "熔融指数(MFR)",
+        "MFR(g/10min)",
+        "MFI(g/10min)"
+      ],
+      "unitHint": "g/10min",
+      "noteVi": "Chỉ số tốc độ chảy nóng chảy hạt nhựa nguyên sinh theo GB/T 3682.1 (nhóm 3901–3914); không gắn nhãn trần ASCII MFR/MFI (độ dài 3 cướp MFR料号/MFR型号/MFR品牌 và rò MFI认证/苹果MFI芯片), cũng không gắn 流动性, 流动速率 hay 指数."
+    },
+    "cylinderCount": {
+      "labelVi": "Số xy lanh",
+      "zh": [
+        "气缸数",
+        "汽缸数",
+        "气缸数量",
+        "发动机缸数",
+        "缸体数",
+        "缸数排列",
+        "气缸数目",
+        "缸数及排列"
+      ],
+      "unitHint": "xy lanh",
+      "noteVi": "Số xy lanh động cơ đốt trong và máy nén khí piston theo GB/T 725 (nhóm 8407–8408, 8414); không gắn nhãn trần 缸数 (tránh rò 油缸数量/液压缸数量 xi-lanh thủy lực 8462), 气缸 hay 缸 để tránh trùng xi lanh 8412 và 缸径 (boreDiameter)."
+    },
+    "operatingWeight": {
+      "labelVi": "Trọng lượng vận hành",
+      "zh": [
+        "工作重量",
+        "整机工作质量",
+        "操作重量",
+        "整机工作重量",
+        "运行重量",
+        "作业重量",
+        "使用重量",
+        "挖掘机工作重量",
+        "整机作业重量"
+      ],
+      "unitHint": "kg/tấn",
+      "noteVi": "Trọng lượng vận hành máy công trình/máy làm đất (nhóm 8429); không gắn 整机重量 (tránh cướp netWeight trên máy in 8443/laptop 8471/động cơ 8501/điều hòa 8415), 机重 (tránh rò 裸机重/手机重/单机重/主机重/空机重/整机重), 重量 (netWeight), 包装重量 (packageWeight) hay 质量."
+    },
+    "bucketCapacity": {
+      "labelVi": "Dung tích gầu",
+      "zh": [
+        "铲斗容量",
+        "铲斗容积",
+        "标准斗容",
+        "斗容",
+        "挖斗容量",
+        "装斗容量",
+        "额定斗容"
+      ],
+      "unitHint": "m³",
+      "noteVi": "Dung tích gầu máy xúc đào và máy xúc lật (nhóm 8429); không gắn 斗容量 (cướp 电熨斗容量 8516 và 漏斗容量 3924 khỏi volumeMl), 料斗容积 (phễu nạp liệu 8477/8422), 容量, 容积 hay 铲斗."
+    },
+    "voltagePrimary": {
+      "labelVi": "Điện áp đầu vào",
+      "zh": [
+        "初级电压",
+        "一次侧电压",
+        "原边电压",
+        "高压侧电压",
+        "额定一次电压",
+        "一次电压",
+        "初级额定电压",
+        "一次绕组电压",
+        "原边额定电压",
+        "输入电压"
+      ],
+      "unitHint": "kV/V",
+      "noteVi": "Điện áp sơ cấp / đầu vào máy biến áp và bộ nguồn công nghiệp theo GB/T 1094.1 (nhóm 8504); chia sẻ có chủ đích nhãn 输入电压 với voltage (lọc theo needKeys/nhóm hàng), không gắn 额定输入电压/电源输入电压 để tránh hồi quy khóa voltage."
+    },
+    "voltageSecondary": {
+      "labelVi": "Điện áp đầu ra",
+      "zh": [
+        "次级电压",
+        "二次侧电压",
+        "副边电压",
+        "低压侧电压",
+        "额定二次电压",
+        "二次电压",
+        "次级额定电压",
+        "二次绕组电压",
+        "副边额定电压",
+        "输出电压"
+      ],
+      "unitHint": "kV/V",
+      "noteVi": "Điện áp thứ cấp / đầu ra máy biến áp và bộ nguồn công nghiệp theo GB/T 1094.1 (nhóm 8504); chia sẻ có chủ đích nhãn 输出电压 với outputVoltage (lọc theo needKeys/nhóm hàng), không gắn 额定输出电压/负载输出电压 để tránh hồi quy khóa outputVoltage."
+    },
+    "loadIndex": {
+      "labelVi": "Chỉ số tải",
+      "zh": [
+        "负荷指数",
+        "载重指数",
+        "载荷指数",
+        "轮胎负荷指数",
+        "轮胎载重指数",
+        "轮胎载荷指数",
+        "单胎负荷指数",
+        "载重级别",
+        "负荷等级",
+        "负荷代号"
+      ],
+      "noteVi": "Chỉ số tải trọng lốp xe theo GB/T 2978 và GB/T 2977 (nhóm 4011, vd 91, 121/118); không gắn nhãn trần 载重/承重 (liftCapacity), 轮胎层级 (plyRating) hay 负荷/载荷/等级."
+    },
+    "speedRating": {
+      "labelVi": "Chỉ số tốc độ",
+      "zh": [
+        "速度级别",
+        "速度等级",
+        "速度符号",
+        "速度代号",
+        "轮胎速度级别",
+        "轮胎速度等级",
+        "轮胎速度符号",
+        "最高速度级别",
+        "最高速度等级",
+        "速度标识"
+      ],
+      "noteVi": "Ký hiệu cấp tốc độ lốp xe theo GB/T 2978 và GB/T 2977 (nhóm 4011, vd V, H, W, Y); không gắn nhãn trần 速度, 最高速度, 额定速度 hay 转速 (rpm) và 打印速度 (printSpeed)."
+    },
+    "connectorType": {
+      "labelVi": "Kiểu đầu nối",
+      "zh": [
+        "连接器类型",
+        "电气接头类型",
+        "航空接头类型",
+        "线束接头类型",
+        "接插件类型",
+        "端子类型",
+        "插头类型",
+        "接线端子类型",
+        "连接器种类",
+        "连接器形式",
+        "插头插座类型",
+        "排针类型"
+      ],
+      "noteVi": "Kiểu đầu nối dây dẫn, cáp điện, đầu cốt, chân pin và cầu đấu theo GB/T 5095 (nhóm 8536.90); không gắn nhãn chung 接头类型 (tránh rò phụ kiện ống 7307/8481), không trùng 连接方式/接口类型/接口 (connectivity), 插孔类型/插脚类型 (poleCount), 接口尺寸 (pipeDiameter) hay nhãn trần 连接器/接头/端子/插头."
     }
   }
 }
