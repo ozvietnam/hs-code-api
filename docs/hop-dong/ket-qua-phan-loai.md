@@ -103,7 +103,7 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 | `ghepChuoi.nhomDaXet[]`, `nhomConLai[]` | các nhóm 4 số đã vào cửa sổ và các nhóm còn sống |
 | `ghepChuoi.nhomDaLoai[]` | `{ ma, duKien[], trich }`: nhóm bị loại, khoá dữ kiện đã loại nó và lời trích căn cứ |
 | `ghepChuoi.traLoiKhongKhop[]` | khoá của các câu trả lời có khoá (`traLoiGhepChuoi`) không khớp câu nào đã hỏi; không dùng để loại nhóm |
-| `ghepChuoi.cauBoQua[]` | `{ khoa, lyDo }`: câu tách được nhưng không hỏi (cùng chữ với câu đã hỏi, đã nhận diện nhóm, quá dài, hoặc là câu nhận diện không gửi khách: `CAU_NHAN_DIEN_DE_DONG_CO`, `CAU_HOI_SANG_NHOM_KHAC`); tối đa 10 mục |
+| `ghepChuoi.cauBoQua[]` | `{ khoa, lyDo }`: câu tách được nhưng không hỏi (cùng chữ với câu đã hỏi, đã nhận diện nhóm, quá dài, hoặc là câu nhận diện không gửi khách: `CAU_NHAN_DIEN_DE_DONG_CO`, `CAU_HOI_SANG_NHOM_KHAC`, `CAU_MOT_CHIEU` (câu một chiều của sổ tay, kênh khách không hỏi)); tối đa 10 mục |
 | `ghepChuoi.dapAnDieuKien[]`, `goiYTiepTheo` | bảng rẽ nhánh và gợi ý hỏi chuyên gia OZ khi lối ra là trả lời có điều kiện |
 | `ghepChuoi.duKienTuMoDau[]` | `{ khoa, giaTri, trich }`: các dữ kiện đã đọc sẵn từ chữ khách mở đầu, chất liệu hoặc công dụng trước khi hỏi (#3072) |
 | `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
