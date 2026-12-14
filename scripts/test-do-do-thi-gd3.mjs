@@ -301,6 +301,24 @@ try {
     { boKeys: Object.keys(boRes.ketQua || {}) },
   );
 
+  const ctyDir = path.join(tmpDir, 'gd3-test-kxpCTY');
+  fs.mkdirSync(ctyDir, { recursive: true });
+  const boCtyPath = path.join(ctyDir, 'bo-v3-mau.jsonl');
+  fs.copyFileSync(boMauPath, boCtyPath);
+  const boCtyJson = path.join(tmpDir, 'bo-out-cty.json');
+  execFileSync(
+    process.execPath,
+    [SCRIPT, '--llm', 'gia', `--bo=${boCtyPath}`, '--json', boCtyJson, '--che-pII'],
+    { cwd: GOC, env: envNenThat, encoding: 'utf8' },
+  );
+  const boCtyRaw = fs.readFileSync(boCtyJson, 'utf8');
+  const boCtyRes = JSON.parse(boCtyRaw);
+  kiem(
+    '--bo trong thư mục tạm chứa CTY vẫn xanh --che-pII và chỉ ghi basename của boPath',
+    boCtyRes.thamSo?.boPath === 'bo-v3-mau.jsonl' && !boCtyRaw.includes('gd3-test-kxpCTY'),
+    { boPathOut: boCtyRes.thamSo?.boPath },
+  );
+
   // ── 5. Zero-PII & không sửa bang-co.json ─────────────────────────────────────────────────
   const bangCoSau = fs.readFileSync(path.join(GOC, 'data/luat/bang-co.json'), 'utf8');
   const zMd = kiemTraZeroPii(m1Text);

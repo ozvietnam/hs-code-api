@@ -1126,7 +1126,11 @@ export async function chayBenchGd3(opts = {}) {
       phienBan: 'gd3-bench@1',
       thoiDiem: new Date().toISOString(),
       gitSha: docGitSha(),
-      thamSo,
+      thamSo: {
+        ...thamSo,
+        // Chỉ lưu basename trong JSON báo cáo để tránh thư mục tạm (ví dụ tên chứa CTY) kích hoạt nhầm bộ quét PII.
+        boPath: thamSo.boPath ? path.basename(thamSo.boPath) : null,
+      },
       chuoiMoHinh,
       co: coNen.tatCaCoTheoDoi,
       coNen,
