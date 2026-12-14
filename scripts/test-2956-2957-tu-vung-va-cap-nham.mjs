@@ -45,15 +45,22 @@ function check(name, cond, detail = '') {
     'bông mút trang điểm',
     'bong mut trang diem',
     'mút trang điểm',
+    'mút tán kem nền',
+    'mut tan kem nen',
+    'bông mút tán kem nền',
     'mút tán nền',
+    'mút tán phấn',
+    'mút xốp trang điểm',
     'bông phấn trang điểm',
     'miếng xoa mỹ phẩm',
     'bông tán kem nền',
     'bông mút vô cực',
     'makeup sponge',
+    'cosmetic sponge',
     'cosmetic puff',
     'powder puff',
     'beauty sponge',
+    'beauty blender',
   ]) {
     check(
       `1c. lookupTradeTerms("${q}") khớp bong-mut-trang-diem-9616`,
@@ -67,6 +74,24 @@ function check(name, cond, detail = '') {
     bmTop[0]?.hsCode === '96162000' && bmTop[0]?.tradeMatch?.entryId === 'bong-mut-trang-diem-9616',
     bmTop.slice(0, 5).map((c) => c.hsCode).join(','),
   );
+  for (const qTop1 of [
+    'mút tán kem nền',
+    'bông mút tán kem nền',
+    'mút tán phấn',
+    'mút xốp trang điểm',
+    'makeup sponge',
+    'cosmetic sponge',
+    'beauty blender',
+  ]) {
+    const qTop = searchCandidates(qTop1, { topCandidates: 10 });
+    check(
+      `1d2. searchCandidates("${qTop1}") xếp 96162000 đứng #1 và loại avoid 3304/3926/961610`,
+      qTop[0]?.hsCode === '96162000'
+        && qTop[0]?.tradeMatch?.entryId === 'bong-mut-trang-diem-9616'
+        && qTop.every((c) => !/^(3304|3926|961610)/.test(c.hsCode)),
+      qTop.slice(0, 5).map((c) => c.hsCode).join(','),
+    );
+  }
   check(
     '1e. tradeTermMatches có bong-mut-trang-diem-9616 và avoid loại 3304/3926',
     (bmTop.tradeTermMatches || []).some((m) => m.entryId === 'bong-mut-trang-diem-9616')
@@ -81,7 +106,16 @@ function check(name, cond, detail = '') {
     sonTop[0]?.hsCode?.startsWith('3304') && sonTop.every((c) => c.hsCode !== '96162000'),
     sonTop.slice(0, 3).map((c) => c.hsCode).join(','),
   );
-  for (const neg of ['kem nền che khuyết điểm', 'cọ trang điểm lông mềm', 'bông tẩy trang 100 miếng', 'son môi kèm bông mút']) {
+  for (const neg of [
+    'kem nền che khuyết điểm',
+    'kem nền trang điểm dạng lỏng',
+    'cọ trang điểm lông mềm',
+    'bông tẩy trang 100 miếng',
+    'son môi kèm bông mút',
+    'tấm mút xốp cách âm',
+    'mút rửa bát',
+    'bọt biển tự nhiên',
+  ]) {
     check(
       `1g. Ca ngược "${neg}" không kích hoạt bong-mut-trang-diem-9616`,
       !(lookupTradeTerms(neg).matches || []).some((m) => m.entryId === 'bong-mut-trang-diem-9616'),
@@ -91,13 +125,23 @@ function check(name, cond, detail = '') {
 
 // 2. #2957 Mục 4 — Mở rộng chac-chia-phu-kien-ong (73079910, 73071900)
 {
-  for (const q of ['chạc ba ren', 'chạc 3 khí nén', 'nối chữ t', 'pipe tee', 'pneumatic tee', 'chạc ba ren sắt khí nén']) {
+  for (const q of [
+    'chạc ba ren',
+    'chạc 3 khí nén',
+    'nối chữ t',
+    'pipe tee',
+    'pneumatic tee',
+    'chạc ba ren sắt khí nén',
+    'chạc chia 3 khí nén sắt',
+    'tê chia khí nén bằng sắt',
+    'đầu nối chữ T thép khí nén',
+  ]) {
     check(
       `2a. lookupTradeTerms("${q}") khớp chac-chia-phu-kien-ong`,
       (lookupTradeTerms(q).matches || []).some((m) => m.entryId === 'chac-chia-phu-kien-ong'),
     );
   }
-  for (const neg of ['van bi khí nén', 'bộ lọc khí nén']) {
+  for (const neg of ['van bi khí nén', 'bộ lọc khí nén', 'van chia khí có tay gạt', 'van chia khí 3 ngả tay gạt']) {
     check(
       `2b. Ca ngược "${neg}" bị loại khỏi chac-chia-phu-kien-ong`,
       !(lookupTradeTerms(neg).matches || []).some((m) => m.entryId === 'chac-chia-phu-kien-ong'),
@@ -112,6 +156,17 @@ function check(name, cond, detail = '') {
       && (cbTop.tradeTermMatches || []).some((m) => m.entryId === 'chac-chia-phu-kien-ong'),
     cbCodes.join(','),
   );
+  for (const qSat of ['chạc chia 3 khí nén sắt', 'tê chia khí nén bằng sắt', 'đầu nối chữ T thép khí nén']) {
+    const tSat = searchCandidates(qSat, { topCandidates: 10 });
+    const tCodes = tSat.map((c) => c.hsCode);
+    check(
+      `2c2. searchCandidates("${qSat}") đưa nhóm 7307 lên top 3 và loại hẳn 8481`,
+      tCodes.slice(0, 3).every((h) => h.startsWith('7307'))
+        && ['73079910', '73079990', '73071900'].every((h) => tCodes.slice(0, 3).includes(h))
+        && tCodes.every((h) => !h.startsWith('8481')),
+      tCodes.slice(0, 5).join(','),
+    );
+  }
   check(
     '2d. 73079910 và 73079990 mang tradeMatch.entryId = chac-chia-phu-kien-ong và tránh 8481',
     cbTop.find((c) => c.hsCode === '73079910')?.tradeMatch?.entryId === 'chac-chia-phu-kien-ong'
@@ -286,7 +341,7 @@ async function callSearch(query) {
     JSON.stringify(rChuaNeu.payload?.clarifyingQuestionsVi),
   );
 
-  // 4k-4l. "bông mút trang điểm" (limit=15) và công tắc tatLocDuoiNhieu=1
+  // 4k-4l. "bông mút trang điểm", "mút tán kem nền" (limit=15) và công tắc tatLocDuoiNhieu=1
   const rBm = await callSearch({ q: 'bông mút trang điểm', limit: '15' });
   const bmCodes = (rBm.payload?.results || []).map((r) => r.hsCode);
   check(
@@ -296,6 +351,18 @@ async function callSearch(query) {
       && bmCodes.every((h) => !/^(7019|6907|4205)/.test(h)),
     bmCodes.join(','),
   );
+  for (const qMut of ['mút tán kem nền', 'bông mút tán kem nền', 'mút tán phấn']) {
+    const rMut = await callSearch({ q: qMut, limit: '15' });
+    const mutCodes = (rMut.payload?.results || []).map((r) => r.hsCode);
+    check(
+      `4k2. GET /api/search "${qMut}" (limit=15): chỉ giữ 96162000 đứng #1, 0 mã nhiễu 7907*/8710*/2844*/3304*/3926*`,
+      rMut.statusCode === 200
+        && mutCodes.length === 1
+        && mutCodes[0] === '96162000'
+        && mutCodes.every((h) => !/^(7907|8710|2844|3304|3926)/.test(h)),
+      mutCodes.join(','),
+    );
+  }
   const rBmFull = await callSearch({ q: 'bông mút trang điểm', limit: '15', tatLocDuoiNhieu: '1' });
   const bmFullCodes = (rBmFull.payload?.results || []).map((r) => r.hsCode);
   check(
