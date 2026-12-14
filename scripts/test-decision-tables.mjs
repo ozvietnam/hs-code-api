@@ -2629,6 +2629,411 @@ console.log('\n== #2958 bảng 8422 (7/7 lá bằng câu chữ, sạch S8/S5, ra
   );
 }
 
+console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, tách vỏ khuôn vs vật liệu đúc, 8 loại trừ WCO và Chú giải 1 & 2(a) Phần XVI, tiền lệ 701/TB-TCHQ) ==');
+{
+  const t8480 = dt.loadTable('8480');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8480 = dt.tableCoverage('8480', taxData);
+
+  check(
+    '#2958 8480 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8480) && t8480.verified === false && t8480.verifiedBy === null && t8480.verifiedAt === null && t8480.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8480 phủ đủ 12/12 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8480.leaves.length === 12 && cov8480.covered.length === 12 && cov8480.missingHs.length === 0 && cov8480.badHs.length === 0,
+    `${cov8480.covered.length}/${cov8480.leaves.length} miss=${cov8480.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8480 mọi luật đều có when tường minh khóa mouldScope=inScope, 0 preferOnConflict và giữ assumeIfUnknown=null cho 4 trục vật liệu/công nghệ/đế giày',
+    t8480.rules.length === 12
+      && t8480.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.mouldScope === 'inScope')
+      && t8480.inputs.every((i) => i.preferOnConflict == null)
+      && t8480.inputs.find((i) => i.attribute === 'mouldScope')?.assumeIfUnknown === 'inScope'
+      && t8480.inputs.find((i) => i.attribute === 'articleCategory')?.assumeIfUnknown === 'productionMould'
+      && t8480.inputs.find((i) => i.attribute === 'patternMaterial')?.assumeIfUnknown == null
+      && t8480.inputs.find((i) => i.attribute === 'mouldedMaterialType')?.assumeIfUnknown == null
+      && t8480.inputs.find((i) => i.attribute === 'mouldingProcess')?.assumeIfUnknown == null
+      && t8480.inputs.find((i) => i.attribute === 'forFootwearSoles')?.assumeIfUnknown == null,
+    `rules=${t8480.rules.length}`
+  );
+
+  // S8 + S5 + dauDocBangQuyetDinh + 0 mã HS và chữ tham chiếu luật trong labelVi, questionVi, optionsVi, detect
+  const reMaHsCam8480 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:8480|8207|8454|8486|6815|6903|6909|6914|7020|7017|8523|8438|7308|7318|7320|8516|9025|8412|8482|4016|8477|3926|4417|7616|6809|9023)\b|\b(?:chương\s+\d+|phần\s+[ivx]+|nhóm\s+\d+|nhóm|phân\s+nhóm|chú\s+giải|gir\s*\d)\b/iu;
+  const loiSachS8 = [];
+  for (const inp of t8480.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8480.test(inp.labelVi) || reMaHsCam8480.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8480.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8480.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') {
+      loiSachS8.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  const doc8480 = cuaCauHoi.dauDocBangQuyetDinh({ ungVien: cov8480.leaves, moTa: '' });
+  const gop8480 = cuaCauHoi.gopCau(doc8480.cau, { ungVien: cov8480.leaves });
+  const lyDo8480 = gop8480.thongKe.biLocTheoLyDo || {};
+  check(
+    '#2958 8480 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi, hợp S5 và qua dauDocBangQuyetDinh 0 tham chiếu/hai vế/thiếu vai trò',
+    loiSachS8.length === 0
+      && doc8480.cau.length === 6
+      && doc8480.biLoc.length === 0
+      && !lyDo8480.CAU_THAM_CHIEU
+      && !lyDo8480.CAU_HAI_VE
+      && !lyDo8480.THIEU_VAI_TRO
+      && !lyDo8480.THIEU_CAN_CU,
+    loiSachS8.slice(0, 6).join('; ') || JSON.stringify(lyDo8480)
+  );
+
+  // Bất biến sạch từ vựng: 0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossFoldSub, 0 crossBoundary, 0 bareRiskyTokens, 0 vô chủ ngữ, 0 cụt đuôi, 0 byte 0x25
+  const rawDups8480 = [];
+  const normDups8480 = [];
+  const selfInv8480 = [];
+  const crossPhrase8480 = [];
+  const crossSub8480 = [];
+  const crossFoldSub8480 = [];
+  const crossBoundary8480 = [];
+  const bareRisky8480 = new Set([
+    'linh kiện', 'phụ kiện', 'phụ tùng', 'bộ phận', 'flask', 'khuôn dập',
+    'đồng', 'nhôm', 'gỗ', 'nhựa', 'thép', 'gang', 'phun', 'nén', 'thổi',
+    'khuôn', 'đế', 'mẫu', 'giày', 'dép', 'khuôn thép', 'khuôn nhôm', 'khuôn kim loại',
+    'kim loại', 'thủy tinh', 'gốm', 'gốm sứ', 'bê tông', 'cao su', 'plastic',
+    'lò xo', 'bu lông', 'ốc vít', 'cảm biến', 'điện trở', 'xi lanh', 'vòng bi', 'kênh dẫn nóng',
+    'khuôn đế', 'khuôn gốm', 'khuôn thủy tinh', 'ceramic mould', 'ceramic mold',
+    'injection', 'compression', 'blow', 'lưu hóa', 'hút chân không', 'đúc áp lực',
+    'thép làm khuôn', 'bột đúc',
+  ]);
+  const bareHits8480 = [];
+  const noSubject8480 = [];
+  const trailingVerb8480 = [];
+  for (const inp of t8480.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        const low1 = p1.toLowerCase();
+        if (bareRisky8480.has(low1)) bareHits8480.push(`${inp.attribute}:${v1}("${p1}")`);
+        if (inp.attribute === 'mouldScope' && /^(?:dùng cho|dùng để|dùng chế tạo)\b/i.test(p1)) noSubject8480.push(p1);
+        if (inp.attribute === 'articleCategory' && v1 === 'productionMould' && /\s(?:có|gồm)$/i.test(p1)) trailingVerb8480.push(p1);
+        if (seenRaw.has(p1)) rawDups8480.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8480.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8480, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8480.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (inp.attribute !== 'mouldScope' && ext.mouldScope === 'partOrBoundary') {
+          crossBoundary8480.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) {
+              crossPhrase8480.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+            if (low1.includes(p2.toLowerCase())) {
+              crossSub8480.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+            const f2 = conflictResolver.foldProductText(p2);
+            if (f1.includes(f2)) {
+              crossFoldSub8480.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+          }
+        }
+      }
+    }
+  }
+  const raw8480Buf = readFileSync(join(ROOT, 'data', 'decision-tables', '8480.json'));
+  const pctBytes8480 = [...raw8480Buf].filter((b) => b === 0x25).length;
+  check(
+    '#2958 8480 bất biến sạch từ vựng (0 trùng raw/norm, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossSub, 0 crossFoldSub, 0 crossBoundary, 0 bareRiskyTokens, 0 vô chủ ngữ, 0 cụt đuôi, 0 byte 0x25)',
+    rawDups8480.length === 0
+      && normDups8480.length === 0
+      && selfInv8480.length === 0
+      && crossPhrase8480.length === 0
+      && crossSub8480.length === 0
+      && crossFoldSub8480.length === 0
+      && crossBoundary8480.length === 0
+      && bareHits8480.length === 0
+      && noSubject8480.length === 0
+      && trailingVerb8480.length === 0
+      && pctBytes8480 === 0,
+    [...rawDups8480, ...normDups8480, ...selfInv8480, ...crossPhrase8480, ...crossSub8480, ...crossFoldSub8480, ...crossBoundary8480, ...bareHits8480, ...noSubject8480, ...trailingVerb8480, ...(pctBytes8480 ? [`0x25=${pctBytes8480}`] : [])].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 12/12 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8480 = [
+    ['84801000', 'Hộp khuôn đúc kim loại bằng gang dùng trong xưởng đúc cát'],
+    ['84802000', 'Đế khuôn ép phun nhựa tiêu chuẩn LKM bằng thép S50C'],
+    ['84803010', 'Mẫu làm khuôn đúc kim loại bằng đồng dùng tạo lòng khuôn cát'],
+    ['84803090', 'Mẫu làm khuôn đúc gang bằng gỗ dùng trong xưởng đúc cát'],
+    ['84804100', 'Khuôn đúc áp lực hợp kim nhôm bằng thép khuôn H13'],
+    ['84804900', 'Khuôn đúc trọng lực hợp kim nhôm bằng gang'],
+    ['84805000', 'Khuôn đúc thủy tinh bằng gang dùng thổi chai lọ'],
+    ['84806000', 'Khuôn bằng thép đúc ống cống bê tông đúc sẵn'],
+    ['84807110', 'Khuôn ép phun đế giày cao su bằng hợp kim nhôm'],
+    ['84807190', 'Khuôn ép phun vỏ nhựa ABS làm bằng thép hợp kim P20'],
+    ['84807910', 'Khuôn đúc rót trọng lực đế giày PU bằng nhôm'],
+    ['84807990', 'Khuôn thổi chai nhựa PET bằng thép hợp kim'],
+  ];
+  const hit8480 = new Set();
+  for (const [exp, q] of leafCases8480) {
+    const r = dt.resolveHeading('8480', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8480.add(exp);
+    check(`#2958 8480 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8480 đạt đủ 12/12 lá bằng câu chữ thuần', hit8480.size === 12, `${hit8480.size}/12`);
+
+  // Bẫy vỏ khuôn thép/nhôm/đồng vs vật liệu được đúc, tích hợp kênh dẫn nóng/xi lanh/bạc than chì, không dấu & EN
+  for (const [q, exp, tag] of [
+    ['Hộp khuôn đúc cát bằng nhôm dùng trong xưởng đúc', '84801000', 'hộp khuôn bằng nhôm'],
+    ['Foundry moulding box of cast iron for sand casting', '84801000', 'EN foundry moulding box'],
+    ['hop khuon duc kim loai bang gang', '84801000', 'không dấu hộp khuôn đúc kim loại'],
+    ['Đế khuôn đúc kim loại áp lực cao bằng thép', '84802000', 'đế khuôn đúc kim loại không bị cướp sang 84804100'],
+    ['Standard injection mould base of steel', '84802000', 'EN standard injection mould base'],
+    ['de khuon ep phun nhua tieu chuan', '84802000', 'không dấu đế khuôn ép phun nhựa'],
+    ['Hộp lõi đúc cát bằng đồng đỏ', '84803010', 'hộp lõi bằng đồng'],
+    ['Tấm mẫu bằng đồng dùng để làm khuôn cát', '84803010', 'tấm mẫu bằng đồng không bị dùng để làm khuôn chặn'],
+    ['Mẫu làm khuôn bằng đồng có chốt định vị bằng thép', '84803010', 'mẫu đồng có chốt thép không đảo sang otherMaterial'],
+    ['Mẫu làm khuôn đúc nhôm bằng đồng', '84803010', 'mẫu bằng đồng để đúc nhôm'],
+    ['Copper moulding pattern for sand casting', '84803010', 'EN copper moulding pattern'],
+    ['Mẫu làm khuôn đúc kim loại bằng gỗ', '84803090', 'mẫu đúc kim loại bằng gỗ không bị cướp sang 84804x'],
+    ['Mẫu dương bằng gỗ dùng để làm khuôn đúc cát', '84803090', 'mẫu dương bằng gỗ dùng để làm khuôn không over-block'],
+    ['Mẫu làm khuôn đúc đồng bằng gỗ', '84803090', 'mẫu bằng gỗ để đúc đồng không nhảy sang đồng'],
+    ['Mẫu làm khuôn bằng nhôm có chốt định vị bằng đồng', '84803090', 'mẫu nhôm có chốt đồng không đảo sang copper'],
+    ['Mẫu làm khuôn bằng thạch cao', '84803090', 'mẫu làm khuôn bằng thạch cao không bị khuôn đúc thạch cao 68.09 chặn'],
+    ['Wooden foundry pattern for metal casting', '84803090', 'EN wooden foundry pattern'],
+    ['Aluminium moulding pattern for sand casting', '84803090', 'EN aluminium moulding pattern'],
+    ['Khuôn bằng thép H13 dùng để đúc áp lực hợp kim nhôm', '84804100', 'vỏ thép H13 đúc áp lực hợp kim nhôm'],
+    ['Khuôn đúc áp lực hợp kim nhôm bằng thép làm khuôn H13', '84804100', 'thép làm khuôn H13 không over-block'],
+    ['Khuôn ép nén bột carbua kim loại thiêu kết', '84804100', 'ép nén bột carbua kim loại'],
+    ['Khuôn đúc áp lực hợp kim nhôm dùng cho máy đúc áp lực kim loại', '84804100', 'lắp cho máy đúc áp lực không over-block'],
+    ['Khuôn đúc áp lực hợp kim nhôm tích hợp xi lanh thủy lực rút lõi và hệ thống làm mát', '84804100', 'tích hợp xi lanh rút lõi không over-block'],
+    ['High pressure die casting mould for aluminium alloy', '84804100', 'EN high pressure die casting'],
+    ['Compression mould for metal carbide powder', '84804100', 'EN compression mould for metal carbide'],
+    ['Khuôn đúc trọng lực đồng nóng chảy bằng thép', '84804900', 'đúc trọng lực đồng nóng chảy bằng thép'],
+    ['Khuôn hình trụ đúc ly tâm ống gang', '84804900', 'đúc ly tâm ống gang'],
+    ['Khuôn đúc áp suất thấp hợp kim nhôm', '84804900', 'đúc áp suất thấp'],
+    ['Khuôn đúc vỏ mỏng kim loại gang', '84804900', 'đúc vỏ mỏng kim loại'],
+    ['Gravity die casting mould for metal parts', '84804900', 'EN gravity die casting mould'],
+    ['Centrifugal casting mould for iron pipes', '84804900', 'EN centrifugal casting mould'],
+    ['Khuôn bằng thép dùng để ép thấu kính thủy tinh', '84805000', 'vỏ thép ép thấu kính thủy tinh'],
+    ['Khuôn bằng gang đúc chai thủy tinh', '84805000', 'vỏ gang đúc chai thủy tinh'],
+    ['Khuôn đúc thạch anh nóng chảy bằng thép', '84805000', 'thạch anh nóng chảy'],
+    ['Cast iron mould for glass bottles', '84805000', 'EN cast iron mould for glass bottles'],
+    ['Khuôn bằng thép hợp kim đúc gạch gốm sứ', '84806000', 'vỏ thép đúc gạch gốm không bị khuôn bằng gốm chặn'],
+    ['Khuôn thép đúc sản phẩm chế tạo bằng gốm sứ', '84806000', 'khuôn thép đúc sản phẩm bằng gốm sứ không over-block'],
+    ['Khuôn đúc tượng thạch cao bằng thép', '84806000', 'vỏ thép đúc tượng thạch cao'],
+    ['Khuôn đúc đá mài tròn từ hạt mài khoáng bằng thép', '84806000', 'khuôn đúc đá mài khoáng'],
+    ['Steel mould for precast concrete pipes', '84806000', 'EN steel mould for precast concrete pipes'],
+    ['Khuôn bằng nhôm dùng để ép nén đế dép EVA', '84807110', 'vỏ nhôm ép nén đế dép EVA'],
+    ['Khuôn làm đế giày bằng phương pháp ép nén cao su', '84807110', 'làm đế giày ép nén cao su'],
+    ['Khuôn ép phun đế giày thể thao bằng nhựa PVC', '84807110', 'ép phun đế giày PVC'],
+    ['Aluminium compression mould for rubber shoe soles', '84807110', 'EN aluminium compression mould for rubber shoe soles'],
+    ['Khuôn bằng thép hợp kim P20 dùng để ép phun vỏ nhựa ABS', '84807190', 'vỏ thép P20 ép phun vỏ nhựa ABS'],
+    ['Khuôn ép phun vỏ nhựa ABS bằng thép làm khuôn P20', '84807190', 'thép làm khuôn P20 không over-block'],
+    ['Khuôn ép phun vỏ nhựa ABS làm bằng thép carbon S45C', '84807190', 'thép carbon S45C không bị khuôn carbon 68.15 chặn'],
+    ['Khuôn bằng đồng hợp kim dùng để ép phun linh kiện nhựa kỹ thuật', '84807190', 'vỏ hợp kim đồng ép phun nhựa không nhảy sang 84803010/84804100'],
+    ['Khuôn ép phun nắp chai nhựa PP bằng thép không gỉ tích hợp kênh dẫn nóng và xi lanh thủy lực rút lõi', '84807190', 'tích hợp kênh dẫn nóng và xi lanh rút lõi không over-block'],
+    ['Khuôn ép phun nắp chai nhựa PP có điện trở gia nhiệt và cảm biến nhiệt độ tích hợp', '84807190', 'tích hợp điện trở và cảm biến nhiệt độ không over-block'],
+    ['Khuôn ép phun linh kiện nhựa có lò xo đẩy và vòng bi dẫn hướng lắp sẵn', '84807190', 'có lò xo đẩy và vòng bi dẫn hướng lắp sẵn không over-block'],
+    ['Khuôn ép phun vỏ nhựa ABS lắp cho máy ép phun nhựa 180 tấn', '84807190', 'lắp cho máy ép phun nhựa không over-block'],
+    ['Khuôn ép phun vỏ nhựa ABS bằng thép có bạc dẫn hướng tự bôi trơn bằng than chì', '84807190', 'bạc tự bôi trơn bằng than chì không over-block'],
+    ['Khuôn lưu hóa lốp xe cao su bằng thép có gia nhiệt bằng điện', '84807190', 'Chú giải HS (G)(1) khuôn lưu hóa lốp xe'],
+    ['Khuôn ép lưu hóa gioăng cao su bằng thép', '84807190', 'khuôn ép lưu hóa gioăng cao su không bị gioăng rời chặn'],
+    ['Khuôn dập tạo viên bột nhựa ép nén bằng thép', '84807190', 'Chú giải HS (G) khuôn dập tạo viên bột nhựa không bị 82.07 chặn'],
+    ['Khuôn đúc tròng kính nhựa PC bằng phương pháp ép phun', '84807190', 'tròng kính nhựa PC vào 84807190 không nhảy sang thủy tinh'],
+    ['Khuôn ép phun nhựa hoàn chỉnh có đế khuôn tiêu chuẩn LKM làm vỏ điện tử', '84807190', 'khuôn hoàn chỉnh có đế khuôn tiêu chuẩn không bị cướp sang 84802000'],
+    ['Steel injection mould for ABS plastic housing for injection moulding machine', '84807190', 'EN steel injection mould for injection moulding machine'],
+    ['khuon ep phun vo nhua abs bang thep p20', '84807190', 'không dấu khuôn ép phun vỏ nhựa'],
+    ['Khuôn đúc thổi đế dép nhựa PVC bằng thép', '84807910', 'đúc thổi đế dép PVC'],
+    ['Gravity pouring mould for PU shoe soles', '84807910', 'EN gravity pouring mould for PU shoe soles'],
+    ['khuon duc rot trong luc de giay pu bang nhom', '84807910', 'không dấu khuôn đúc rót đế giày PU'],
+    ['Khuôn bằng thép không gỉ dùng để thổi chai nhựa PET', '84807990', 'vỏ inox thổi chai nhựa PET'],
+    ['Khuôn thổi chai nhựa PET lắp trên máy thổi chai nhựa', '84807990', 'lắp trên máy thổi chai nhựa không over-block'],
+    ['Khuôn bằng thép hợp kim hút chân không định hình nhiệt khay nhựa PP', '84807990', 'vỏ thép thermoforming khay nhựa'],
+    ['Khuôn bằng nhôm đúc quay bồn nước nhựa PE', '84807990', 'vỏ nhôm đúc quay bồn nước nhựa'],
+    ['PET bottle blow mould of steel', '84807990', 'EN PET bottle blow mould'],
+    ['khuon thoi chai nhua pet bang thep', '84807990', 'không dấu khuôn thổi chai nhựa PET'],
+  ]) {
+    const r = dt.resolveHeading('8480', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8480 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Thiếu vật liệu mẫu, thiếu công nghệ đúc, thiếu phân biệt đế giày hay cụm vỏ khuôn trần -> bắt buộc INSUFFICIENT
+  for (const [q, expAsk, expNarrowed, tag] of [
+    ['Mẫu làm khuôn', 'patternMaterial', ['84803010', '84803090'], 'mẫu làm khuôn chung hỏi patternMaterial'],
+    ['Mẫu làm khuôn đúc cát', 'patternMaterial', ['84803010', '84803090'], 'mẫu làm khuôn đúc cát thiếu vật liệu'],
+    ['Khuôn đúc kim loại', 'mouldingProcess', ['84804100', '84804900'], 'khuôn đúc kim loại thiếu công nghệ đúc'],
+    ['Khuôn đúc nhựa', 'mouldingProcess', ['84807110', '84807190', '84807910', '84807990'], 'khuôn đúc nhựa hỏi công nghệ và sản phẩm'],
+    ['Khuôn thép đúc plastic', 'mouldingProcess', ['84807110', '84807190', '84807910', '84807990'], 'cụm alias khuôn thép đúc plastic không đoán công nghệ'],
+    ['Khuôn ép phun nhựa ABS làm bằng thép hợp kim P20', 'forFootwearSoles', ['84807110', '84807190'], 'khuôn ép phun nhựa thiếu sản phẩm đế giày hay khác'],
+    ['Khuôn đúc đế giày cao su', 'mouldingProcess', ['84807110', '84807910'], 'khuôn đúc đế giày thiếu công nghệ phun/nén hay khác'],
+    ['Khuôn thép', 'mouldedMaterialType', null, 'khuôn thép trần không đoán vật liệu được đúc'],
+    ['Khuôn thép đúc', 'mouldedMaterialType', null, 'khuôn thép đúc trần không đoán vật liệu được đúc'],
+    ['Hàng hóa nhóm 8480', 'mouldedMaterialType', null, 'mô tả chung hỏi vật liệu được đúc'],
+  ]) {
+    const r = dt.resolveHeading('8480', { text: q, parsed: parseCommodityQuery(q) });
+    const narrowOk = !expNarrowed || (r.narrowed.length === expNarrowed.length && expNarrowed.every((h) => r.narrowed.includes(h)));
+    check(
+      `#2958 8480 (${tag}) → INSUFFICIENT hỏi ${expAsk}`,
+      r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === expAsk) && narrowOk,
+      `${r.status} ${r.hs || ''} narrowed=${r.narrowed.join(',')} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Chặn sạch >= 50 ca đối kháng ngoại phạm vi (8 loại trừ WCO (a)-(h), 82.07, 84.54, 84.86, 68.15, 69.03/69.09/69.14, 70.20, 68.09, 85.23, 84.38, phom giày, cốp pha 7308.40, bình cầu 70.17, linh kiện tách nhóm Chú giải 1 & 2(a) Phần XVI đủ 3 giới từ)
+  const outScopeCases8480 = [
+    ['Khuôn dập cắt tấm kim loại liên hoàn', '82.07 khuôn dập cắt liên hoàn'],
+    ['Khuôn đột lỗ kim loại bằng thép SKD11', '82.07 khuôn đột lỗ kim loại'],
+    ['Khuôn dập vuốt sâu kim loại tấm', '82.07 khuôn dập vuốt sâu'],
+    ['Khuôn dập uốn tấm thép', '82.07 khuôn dập uốn'],
+    ['Khuôn kéo dây đồng bằng hợp kim cứng', '82.07 khuôn kéo dây'],
+    ['Khuôn đùn thanh nhôm hợp kim', '82.07 khuôn đùn thanh nhôm'],
+    ['Khuôn rèn nguội trục thép', '82.07 khuôn rèn nguội'],
+    ['Metal stamping die progressive', '82.07 EN metal stamping die'],
+    ['Aluminium extrusion die for profiles', '82.07 EN aluminium extrusion die'],
+    ['Đầu khuôn đùn ống nhựa của máy đùn', '8477.90 đầu khuôn đùn ống nhựa'],
+    ['Khuôn đúc thỏi thép luyện kim', '84.54 khuôn đúc thỏi thép'],
+    ['Khuôn đúc phôi thỏi nhôm trong lò luyện kim', '84.54 khuôn đúc phôi thỏi'],
+    ['Ingot mould of cast iron for steelmaking', '84.54 EN ingot mould'],
+    ['Khuôn đóng gói chip bán dẫn IC', '84.86 khuôn đóng gói chip bán dẫn'],
+    ['Khuôn ép đóng gói bán dẫn bằng nhựa epoxy', '84.86 khuôn ép đóng gói bán dẫn'],
+    ['Semiconductor encapsulation mould for QFN chips', '84.86 EN semiconductor encapsulation mould'],
+    ['Khuôn đúc kim loại bằng than chì', '68.15 khuôn đúc kim loại bằng than chì'],
+    ['Khuôn đúc hợp kim nhôm làm bằng than chì', '68.15 khuôn đúc hợp kim nhôm làm bằng than chì'],
+    ['Khuôn đúc thủy tinh chế tạo bằng than chì', '68.15 khuôn đúc thủy tinh bằng than chì'],
+    ['Khuôn đúc kim loại bằng carbon', '68.15 khuôn đúc kim loại bằng carbon'],
+    ['Graphite mould for casting bronze', '68.15 EN graphite mould'],
+    ['Mould made of carbon for metal casting', '68.15 EN mould made of carbon'],
+    ['Khuôn làm bằng gốm sứ dùng đúc kim loại', '69.03/69.09 khuôn làm bằng gốm sứ'],
+    ['Khuôn đúc hợp kim nhôm làm bằng gốm chịu lửa', '69.03 khuôn đúc hợp kim nhôm bằng gốm chịu lửa'],
+    ['Khuôn đúc cao su bằng gốm sứ', '69.09 khuôn đúc cao su bằng gốm sứ'],
+    ['Mould made of ceramic for casting', '69.03/69.09 EN mould made of ceramic'],
+    ['Khuôn bằng thủy tinh dùng để đúc sản phẩm', '70.20 khuôn bằng thủy tinh'],
+    ['Khuôn đúc bằng thủy tinh', '70.20 khuôn đúc bằng thủy tinh'],
+    ['Khuôn làm bằng thủy tinh', '70.20 khuôn làm bằng thủy tinh'],
+    ['Khuôn đúc kim loại màu bằng thủy tinh', '70.20 khuôn đúc kim loại màu bằng thủy tinh'],
+    ['Mould made of glass for casting', '70.20 EN mould made of glass'],
+    ['Khuôn làm bằng thạch cao dùng để đúc tượng', '68.09 khuôn làm bằng thạch cao'],
+    ['Khuôn nhúng sản xuất găng tay cao su lỏng', 'WCO (a) khuôn nhúng găng tay'],
+    ['Ceramic hand former for latex gloves', 'WCO (a) EN ceramic hand former'],
+    ['Bản khuôn gốc sản xuất đĩa ghi CD', '85.23 bản khuôn gốc đĩa ghi'],
+    ['Optical disc stamper master', '85.23 EN optical disc stamper master'],
+    ['Khuôn làm bánh kẹo sô cô la công nghiệp', '84.38 khuôn làm bánh kẹo sô cô la'],
+    ['Chocolate mould for confectionery machine', '84.38 EN chocolate mould'],
+    ['Khuôn đúc nến bằng silicone', 'WCO (h) khuôn đúc nến'],
+    ['Phom giày bằng nhựa định hình thân giày', '39.26 phom giày định hình thân giày'],
+    ['Plastic shoe last for footwear manufacturing', '39.26 EN shoe last'],
+    ['Ván khuôn cốp pha thép xây dựng công trình', '7308.40 ván khuôn cốp pha thép'],
+    ['Cốp pha nhôm đúc bê tông tại công trình', '7610 cốp pha nhôm xây dựng'],
+    ['Construction formwork shuttering panel', '7308.40 EN construction formwork'],
+    ['Bình cầu thủy tinh phòng thí nghiệm glass flask', '70.17 bình cầu thí nghiệm'],
+    ['Khuôn nhựa dùng để hàn cell pin', '3926 đồ gá hàn cell pin'],
+    ['Chất tách khuôn dạng lỏng dùng cho khuôn đúc', '3403/3824 chất tách khuôn'],
+    ['Lò xo dùng cho khuôn ép nhựa', '73.20 lò xo dùng cho khuôn'],
+    ['Lò xo cho khuôn đúc áp lực', '73.20 lò xo cho khuôn'],
+    ['Lò xo của khuôn ép phun', '73.20 lò xo của khuôn'],
+    ['Bu lông dùng cho khuôn đúc kim loại', '73.18 bu lông dùng cho khuôn'],
+    ['Ốc vít của khuôn ép nhựa', '73.18 ốc vít của khuôn'],
+    ['Điện trở gia nhiệt dùng cho khuôn ép phun nhựa', '85.16 điện trở gia nhiệt dùng cho khuôn'],
+    ['Điện trở gia nhiệt cho khuôn đúc nhựa', '85.16 điện trở gia nhiệt cho khuôn'],
+    ['Điện trở gia nhiệt của khuôn ép nhựa', '85.16 điện trở gia nhiệt của khuôn'],
+    ['Thanh gia nhiệt kênh dẫn nóng dùng cho khuôn ép nhựa', '85.16 thanh gia nhiệt kênh dẫn nóng dùng cho khuôn'],
+    ['Cảm biến nhiệt độ dùng cho khuôn ép nhựa', '90.25 cảm biến nhiệt độ dùng cho khuôn'],
+    ['Cặp nhiệt điện của khuôn đúc áp lực', '90.25 cặp nhiệt điện của khuôn'],
+    ['Xi lanh thủy lực rút lõi dùng cho khuôn ép phun', '84.12 xi lanh thủy lực dùng cho khuôn'],
+    ['Xi lanh rút lõi thủy lực cho khuôn ép phun', '84.12 xi lanh rút lõi thủy lực cho khuôn'],
+    ['Xi lanh khí nén của khuôn đúc nhựa', '84.12 xi lanh khí nén của khuôn'],
+    ['Vòng bi dùng cho khuôn ép nhựa', '84.82 vòng bi dùng cho khuôn'],
+    ['Bạc bi dẫn hướng của khuôn ép phun', '84.82 bạc bi dẫn hướng của khuôn'],
+    ['Gioăng cao su rời dùng cho khuôn ép nhựa', '40.16 gioăng cao su rời dùng cho khuôn'],
+    ['Tủ điều khiển nhiệt độ kênh dẫn nóng rời', '85.37/90.32 tủ điều khiển kênh dẫn nóng rời'],
+  ];
+  for (const [q, tag] of outScopeCases8480) {
+    const r = dt.resolveHeading('8480', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8480 ngoại phạm vi (${tag}) bị chặn và không chốt vào 8480`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0 && r.factsUsed?.mouldScope === 'partOrBoundary',
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.mouldScope} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (2 ca 8480* và toàn kho 4.912 ca ngoài 8480)
+  const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
+  let p8480Count = 0;
+  let p8480Agree = 0;
+  let p8480Disagree = 0;
+  let p8480Blocked = 0;
+  let hit701Count = 0;
+  let hit6446Blocked = false;
+  let hit3930Blocked = false;
+  let hit1030Blocked = false;
+  let hit1049Blocked = false;
+  let hit1112Blocked = false;
+  let out8480AllCount = 0;
+  let out8480AllWrong = 0;
+  for (const [hsKey, list] of Object.entries(precedentsMap)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      if (cleanKey.startsWith('8480')) {
+        p8480Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        const r = dt.resolveHeading('8480', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.factsUsed?.mouldScope === 'partOrBoundary') p8480Blocked++;
+        if (r.status === 'RESOLVED') {
+          const ok = expHs.length === 8 ? r.hs === expHs : r.hs.startsWith(expHs);
+          if (ok) p8480Agree++;
+          else p8480Disagree++;
+        }
+        if (/701\/TB-TCHQ/i.test(ref) && r.status === 'RESOLVED' && r.hs === '84804900') hit701Count++;
+      } else {
+        out8480AllCount++;
+        const r = dt.resolveHeading('8480', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED') out8480AllWrong++;
+        if (cleanKey === '84542000' && /6446\/TCHQ-TXNK/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit6446Blocked = true;
+        if (cleanKey === '82073000' && /3930\/TB-TCHQ/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit3930Blocked = true;
+        if (cleanKey === '69141000' && /1030\/TCHQ-TXNK/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit1030Blocked = true;
+        if (cleanKey === '39269099' && /1049\/TB-TCHQ/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit1049Blocked = true;
+        if (cleanKey === '29209090' && /1112\/TB-TCHQ/i.test(ref) && r.status !== 'RESOLVED' && r.narrowed.length === 0) hit1112Blocked = true;
+      }
+    }
+  }
+  check(
+    '#2958 8480 tiền lệ thật 8480* (2/2 bản ghi 701/TB-TCHQ -> 84804900): 0 lệch mã, 0 over-block',
+    p8480Count === 2 && p8480Agree === 2 && p8480Disagree === 0 && p8480Blocked === 0 && hit701Count === 2,
+    `n=${p8480Count} agree=${p8480Agree} disagree=${p8480Disagree} blocked=${p8480Blocked} hit701=${hit701Count}`
+  );
+  check(
+    '#2958 8480 tiền lệ giáp ranh ngoài 8480 (6446/TCHQ-TXNK, 3930/TB-TCHQ, 1030/TCHQ-TXNK, 1049/TB-TCHQ, 1112/TB-TCHQ) bị chặn sạch',
+    hit6446Blocked && hit3930Blocked && hit1030Blocked && hit1049Blocked && hit1112Blocked,
+    `6446=${hit6446Blocked} 3930=${hit3930Blocked} 1030=${hit1030Blocked} 1049=${hit1049Blocked} 1112=${hit1112Blocked}`
+  );
+  check(
+    '#2958 8480 toàn kho tiền lệ ngoài 8480 (4.912 ca): 0 chốt sai vào 8480',
+    out8480AllCount >= 4900 && out8480AllWrong === 0,
+    `n=${out8480AllCount} wrong=${out8480AllWrong}`
+  );
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
