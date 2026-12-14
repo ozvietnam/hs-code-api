@@ -2207,150 +2207,199 @@
     {
       "id": "8535-r-fuse",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "fuse"
-      },
+      "text": "Cầu chì tự rơi FCO trung thế 24 kV vỏ sứ cách điện",
+      "expectHs": "85351000"
+    },
+    {
+      "id": "8535-fuse-tube-cabinet",
+      "heading": "8535",
+      "text": "Cầu chì ống cao thế 24 kV lắp trong tủ điện trung thế",
       "expectHs": "85351000"
     },
     {
       "id": "8535-r-cb-moulded",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "circuitBreaker",
-        "breakerVoltageClass": "below72_5kV",
-        "breakerKind": "mouldedCase"
-      },
+      "text": "Bộ ngắt mạch tự động loại hộp đúc MCCB 1500VDC cho hệ thống điện mặt trời",
       "expectHs": "85352110"
     },
     {
       "id": "8535-r-cb-elcb-lv",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "circuitBreaker",
-        "breakerVoltageClass": "below72_5kV",
-        "breakerKind": "elcb"
-      },
+      "text": "Bộ ngắt mạch tự động chống dòng rò tiếp đất ELCB điện áp 22 kV",
       "expectHs": "85352120"
     },
     {
       "id": "8535-r-cb-other-lv",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "circuitBreaker",
-        "breakerVoltageClass": "below72_5kV",
-        "breakerKind": "otherBreaker"
-      },
+      "text": "Bộ ngắt mạch tự động chân không VCB 24 kV có cuộn cắt 24VDC",
+      "expectHs": "85352190"
+    },
+    {
+      "id": "8535-cb-lv-bil",
+      "heading": "8535",
+      "text": "Bộ ngắt mạch tự động chân không cấp điện áp 22 kV điện áp chịu xung 110 kV",
+      "expectHs": "85352190"
+    },
+    {
+      "id": "8535-cb-lv-negation",
+      "heading": "8535",
+      "text": "Bộ ngắt mạch tự động 24 kV không phải hộp đúc và không chống dòng rò",
       "expectHs": "85352190"
     },
     {
       "id": "8535-r-cb-elcb-hv",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "circuitBreaker",
-        "breakerVoltageClass": "72_5kVOrMore",
-        "breaker72Elcb": "yes"
-      },
+      "text": "Bộ ngắt mạch tự động chống dòng rò tiếp đất ELCB điện áp 72,5 kV",
       "expectHs": "85352910"
     },
     {
       "id": "8535-r-cb-other-hv",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "circuitBreaker",
-        "breakerVoltageClass": "72_5kVOrMore",
-        "breaker72Elcb": "no"
-      },
+      "text": "Bộ ngắt mạch tự động khí SF6 điện áp 110 kV nguồn điều khiển 110VDC",
+      "expectHs": "85352990"
+    },
+    {
+      "id": "8535-cb-hv-negation",
+      "heading": "8535",
+      "text": "Bộ ngắt mạch tự động 220 kV không phải ELCB",
       "expectHs": "85352990"
     },
     {
       "id": "8535-r-sw-under36",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "isolatorSwitch",
-        "switchKind": "disconnectUnder36kV"
-      },
+      "text": "Thiết bị ngắt cách ly trung thế 22 kV",
+      "expectHs": "85353011"
+    },
+    {
+      "id": "8535-sw-under36-porcelain",
+      "heading": "8535",
+      "text": "Dao cách ly 22 kV lắp trên sứ cách điện",
       "expectHs": "85353011"
     },
     {
       "id": "8535-r-sw-disc-other",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "isolatorSwitch",
-        "switchKind": "otherDisconnect"
-      },
+      "text": "Cầu dao phụ tải trung thế LBS 24 kV động cơ truyền động 220VAC",
+      "expectHs": "85353019"
+    },
+    {
+      "id": "8535-sw-36kv-boundary",
+      "heading": "8535",
+      "text": "Dao cách ly 36 kV ngoài trời",
+      "expectHs": "85353019"
+    },
+    {
+      "id": "8535-sw-10923-non-auto",
+      "heading": "8535",
+      "text": "Máy cắt khí SF6 cấp điện áp 24 kV lắp trong tủ điện trung thế, đóng ngắt bằng tay hoặc qua mạch bảo vệ thứ cấp, bản thân máy không tự ngắt khi quá dòng",
       "expectHs": "85353019"
     },
     {
       "id": "8535-r-sw-66kv",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "isolatorSwitch",
-        "switchKind": "for66kVOrMore"
-      },
+      "text": "Dao cách ly 110 kV ngoài trời có bộ truyền động điện 220VAC",
+      "expectHs": "85353020"
+    },
+    {
+      "id": "8535-sw-15493-gis",
+      "heading": "8535",
+      "text": "Thiết bị đóng ngắt kiểu kín bằng khí SF6 110 kV (110kV SF6 Gas Insulated Switchgear, GIS) gồm dao cách ly, máy ngắt, máy biến dòng và chống sét",
       "expectHs": "85353020"
     },
     {
       "id": "8535-r-sw-other",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "isolatorSwitch",
-        "switchKind": "otherSwitch"
-      },
+      "text": "Dao cách ly 40,5 kV ngoài trời",
+      "expectHs": "85353090"
+    },
+    {
+      "id": "8535-sw-52kv",
+      "heading": "8535",
+      "text": "Thiết bị đóng ngắt điện 52 kV",
       "expectHs": "85353090"
     },
     {
       "id": "8535-r-surge",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "surgeProtection"
-      },
+      "text": "Chống sét van oxit kim loại ZnO 24 kV có vỏ sứ cách điện",
+      "expectHs": "85354000"
+    },
+    {
+      "id": "8535-surge-limiter",
+      "heading": "8535",
+      "text": "Bộ khống chế điện áp 22 kV không phải ổn áp tự động",
+      "expectHs": "85354000"
+    },
+    {
+      "id": "8535-surge-suppressor",
+      "heading": "8535",
+      "text": "Bộ triệt xung điện cao thế 35 kV",
       "expectHs": "85354000"
     },
     {
       "id": "8535-r-other-tap",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "other8535",
-        "other8535Kind": "transformerTapSwitch"
-      },
+      "text": "Bộ chuyển đổi theo nấc dùng cho máy biến áp phân phối ngâm dầu 22 kV",
+      "expectHs": "85359010"
+    },
+    {
+      "id": "8535-other-tap-connector",
+      "heading": "8535",
+      "text": "Đầu nối đã lắp ráp dùng cho máy biến áp phân phối 24 kV",
       "expectHs": "85359010"
     },
     {
       "id": "8535-r-other-motor",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "other8535",
-        "other8535Kind": "motorChangeOver"
-      },
+      "text": "Công tắc đảo chiều dùng khởi động động cơ điện 6,6 kV",
       "expectHs": "85359020"
     },
     {
       "id": "8535-r-other-nec",
       "heading": "8535",
-      "text": "hàng nhóm 8535",
-      "facts": {
-        "apparatusKind": "other8535",
-        "other8535Kind": "otherNec"
-      },
+      "text": "Đầu nối điện dùng cho điện áp trên 1.000 V gắn lên đoạn cuối dây dẫn",
+      "expectHs": "85359090"
+    },
+    {
+      "id": "8535-other-nec-cable-joint",
+      "heading": "8535",
+      "text": "Đầu nối cáp ngầm trung thế 24 kV dùng cho dây cáp điện lực",
+      "expectHs": "85359090"
+    },
+    {
+      "id": "8535-other-nec-junction",
+      "heading": "8535",
+      "text": "Hộp đấu nối cao thế 22 kV",
       "expectHs": "85359090"
     },
     {
       "id": "8535-ask",
       "heading": "8535",
       "text": "hàng hóa nhóm 8535",
+      "expectAsk": [
+        "apparatusKind"
+      ]
+    },
+    {
+      "id": "8535-ask-voltage",
+      "heading": "8535",
+      "text": "Cầu chì ống",
+      "expectAsk": [
+        "voltageOver1000v"
+      ]
+    },
+    {
+      "id": "8535-ask-1213-non-auto",
+      "heading": "8535",
+      "text": "Máy cắt điện chân không dùng cho điện áp trên 1.000 V, bản thân máy không tự động ngắt mạch mà phải thao tác bằng tay hoặc qua rơ le bảo vệ ngoài",
+      "expectAsk": [
+        "switchVoltageBand"
+      ]
+    },
+    {
+      "id": "8535-ask-ambiguous-cb",
+      "heading": "8535",
+      "text": "Máy cắt chân không 24 kV",
       "expectAsk": [
         "apparatusKind"
       ]
