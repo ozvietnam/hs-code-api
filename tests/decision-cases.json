@@ -2960,7 +2960,10 @@
       "id": "8482-balls",
       "heading": "8482",
       "text": "viên bi thép 6mm cho vòng bi",
-      "expectHs": "84829100"
+      "expectAsk": [
+        "steelBallTolerance"
+      ],
+      "noteVi": "Theo Chú giải 7 Chương 84, bi thép chỉ nêu công dụng cho vòng bi mà chưa nêu đánh bóng/dung sai (không quá 1 phần trăm hoặc 0,05 mm) phải hỏi steelBallTolerance, không tự đoán 8482.91."
     },
     {
       "id": "8482-cage",
@@ -2973,7 +2976,7 @@
       "heading": "8482",
       "text": "ổ lăn máy công nghiệp",
       "expectAsk": [
-        "bearingKind"
+        "rollingElementGeometry"
       ]
     },
     {
@@ -2981,6 +2984,414 @@
       "heading": "8482",
       "text": "vòng bi kết hợp bi đũa",
       "expectHs": "84828000"
+    },
+    {
+      "id": "8482-ball-deep-groove",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 2RS dùng cho mô tơ điện",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-ball-angular",
+      "heading": "8482",
+      "text": "Vòng bi cầu tiếp xúc góc 7205B dùng cho trục chính máy CNC",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-ball-insert-uc",
+      "heading": "8482",
+      "text": "Ruột vòng bi lõi UC205 rời không vỏ đỡ",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-ball-linear-steel-balls",
+      "heading": "8482",
+      "text": "Bạc đạn trượt tuyến tính LM8UU có bi thép tuần hoàn",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-ball-full-structure",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 gồm vòng trong, vòng ngoài và bi thép",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-tapered-cone-assembly",
+      "heading": "8482",
+      "text": "Cụm linh kiện vành côn và đũa côn của ổ đũa côn 32008",
+      "expectHs": "84822000"
+    },
+    {
+      "id": "8482-spherical-en",
+      "heading": "8482",
+      "text": "Spherical roller bearing 22212E",
+      "expectHs": "84823000"
+    },
+    {
+      "id": "8482-needle-cage-wco",
+      "heading": "8482",
+      "text": "Cụm lồng và đũa kim đường kính 2,5 mm dài 11,6 mm không có vòng trong vòng ngoài",
+      "expectHs": "84824000"
+    },
+    {
+      "id": "8482-needle-note4-threshold",
+      "heading": "8482",
+      "text": "Ổ đũa đường kính không quá 5 mm dài ít nhất gấp 3 lần đường kính",
+      "expectHs": "84824000"
+    },
+    {
+      "id": "8482-cylindrical-cage-assembly",
+      "heading": "8482",
+      "text": "Cụm lồng và con lăn trụ đã lắp ráp",
+      "expectHs": "84825000"
+    },
+    {
+      "id": "8482-cylindrical-crossed-wco",
+      "heading": "8482",
+      "text": "Xích con lăn trụ chéo dùng cho chuyển động tuyến tính",
+      "expectHs": "84825000"
+    },
+    {
+      "id": "8482-combined-ball-needle",
+      "heading": "8482",
+      "text": "Ổ kết hợp bi cầu và đũa kim chịu tải hỗn hợp",
+      "expectHs": "84828000"
+    },
+    {
+      "id": "8482-balls-calibrated-note7",
+      "heading": "8482",
+      "text": "Bi thép hiệu chuẩn sai lệch không quá 0,05 mm",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-balls-ceramic",
+      "heading": "8482",
+      "text": "Bi gốm silicon nitride cho vòng bi tốc độ cao",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-rollers-loose-tapered",
+      "heading": "8482",
+      "text": "Con lăn côn rời dùng cho ổ đũa côn 30205",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-needles-loose",
+      "heading": "8482",
+      "text": "Đũa kim rời không lắp trong lồng giữ",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-part-adapter-sleeve-1015",
+      "heading": "8482",
+      "text": "Ống lót trục vòng bi dùng cho máy công nghiệp (adapter sleeve): ống lót xẻ rãnh chuyên dùng cố định ổ lăn lỗ côn trên trục thẳng và trục bậc, cung cấp đồng bộ với đai ốc khóa và vòng đệm khóa",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-part-inner-ring-wco",
+      "heading": "8482",
+      "text": "Vòng trong có bích gia công hoàn thiện của ổ đũa côn",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-part-outer-ring-loose",
+      "heading": "8482",
+      "text": "Vòng ngoài rời của ổ bi cầu rãnh sâu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-part-empty-needle-cage",
+      "heading": "8482",
+      "text": "Lồng giữ đũa kim rỗng bằng thép",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-ask-bare-vong-bi",
+      "heading": "8482",
+      "text": "Vòng bi công nghiệp đường kính trong 25mm",
+      "expectAsk": [
+        "rollingElementGeometry"
+      ]
+    },
+    {
+      "id": "8482-ask-steel-ball-tolerance",
+      "heading": "8482",
+      "text": "Bi thép đường kính 10 mm",
+      "expectAsk": [
+        "steelBallTolerance"
+      ]
+    },
+    {
+      "id": "8482-ask-polished-ball-no-tol",
+      "heading": "8482",
+      "text": "Bi thép đã đánh bóng đường kính 8 mm",
+      "expectAsk": [
+        "steelBallTolerance"
+      ]
+    },
+    {
+      "id": "8482-ask-rolling-elements-ambig",
+      "heading": "8482",
+      "text": "Phần tử lăn rời dùng cho ổ bi và ổ đũa",
+      "expectAsk": [
+        "rollingPartKind"
+      ]
+    },
+    {
+      "id": "8482-r2-ask-ball-6mm-for-bearing",
+      "heading": "8482",
+      "text": "Bi thép đường kính 6 mm dùng cho vòng bi",
+      "expectAsk": [
+        "steelBallTolerance"
+      ]
+    },
+    {
+      "id": "8482-r2-ask-ball-for-ball-bearing",
+      "heading": "8482",
+      "text": "Viên bi thép dùng cho ổ bi cầu",
+      "expectAsk": [
+        "steelBallTolerance"
+      ]
+    },
+    {
+      "id": "8482-r2-balls-g10",
+      "heading": "8482",
+      "text": "Viên bi thép đánh bóng dùng cho ổ bi cầu rãnh sâu có độ chính xác G10",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-r2-balls-g10-calibrated",
+      "heading": "8482",
+      "text": "Viên bi thép hiệu chuẩn cấp G10 dùng cho ổ bi cầu rãnh sâu có đường kính 6 mm",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-r2-balls-g16-box",
+      "heading": "8482",
+      "text": "Viên bi thép rời của ổ bi cầu gồm 1000 viên đóng hộp đạt cấp chính xác G16",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-r2-balls-brass",
+      "heading": "8482",
+      "text": "Bi đồng thau dùng cho vòng bi",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-r2-part-inner-ring-shield",
+      "heading": "8482",
+      "text": "Vòng trong rời của ổ bi cầu rãnh sâu có nắp chắn bụi bằng thép",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r2-part-cage-bronze",
+      "heading": "8482",
+      "text": "Lồng giữ bi rời bằng đồng của ổ bi cầu rãnh sâu có 9 rãnh",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r2-part-outer-ring-snap",
+      "heading": "8482",
+      "text": "Vòng ngoài rời của vòng bi cầu rãnh sâu có rãnh lắp phanh",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r2-part-of-ball-bearing",
+      "heading": "8482",
+      "text": "Bộ phận của ổ bi cầu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r2-part-inner-tapered",
+      "heading": "8482",
+      "text": "Bộ phận vòng trong của ổ đũa côn 30205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r2-part-empty-plastic-cage",
+      "heading": "8482",
+      "text": "Lồng giữ bi bằng nhựa rỗng chưa lắp bi thép",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r2-tapered-flanged-complete",
+      "heading": "8482",
+      "text": "Ổ đũa côn gồm vòng trong có bích, con lăn côn và vòng ngoài",
+      "expectHs": "84822000"
+    },
+    {
+      "id": "8482-r2-ball-2face-seal",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 có phớt chắn vòng bi 2 mặt và vòng cách thép",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-cyl-nu205-complete",
+      "heading": "8482",
+      "text": "Ổ đũa trụ NU205 có vòng ngoài rời và cụm lồng đũa trụ lắp sẵn đồng bộ",
+      "expectHs": "84825000"
+    },
+    {
+      "id": "8482-r2-ball-6205-full-parts",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 có bi thép, vòng trong, vòng ngoài và vòng cách",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-ball-7205-brass-cage",
+      "heading": "8482",
+      "text": "Ổ bi cầu tiếp xúc góc 7205 có bi thép và lồng giữ bi đồng",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-ball-for-drive-shaft",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 dùng cho trục truyền động động cơ",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-tapered-for-gearbox",
+      "heading": "8482",
+      "text": "Ổ đũa côn 30205 dùng cho hộp giảm tốc bánh răng",
+      "expectHs": "84822000"
+    },
+    {
+      "id": "8482-r2-ball-for-conveyor-roller",
+      "heading": "8482",
+      "text": "Ổ bi cầu 6205 dùng cho con lăn băng tải",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-tapered-for-wheel-hub",
+      "heading": "8482",
+      "text": "Ổ đũa côn 30205 dùng cho moay-ơ bánh xe",
+      "expectHs": "84822000"
+    },
+    {
+      "id": "8482-r2-ball-for-pulley",
+      "heading": "8482",
+      "text": "Ổ bi cầu 6205 dùng cho puli dây đai",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-ball-for-pillow-block",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 rời không kèm vỏ dùng cho gối đỡ trục",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-ball-not-plain-bearing",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 không phải ổ trượt",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r2-combined-en-nkx20",
+      "heading": "8482",
+      "text": "Combined needle roller and thrust ball bearing NKX20",
+      "expectHs": "84828000"
+    },
+    {
+      "id": "8482-r2-combined-en-cyl-angular",
+      "heading": "8482",
+      "text": "Combined cylindrical roller and angular contact ball bearing",
+      "expectHs": "84828000"
+    },
+    {
+      "id": "8482-r3-tapered-helical-gearbox",
+      "heading": "8482",
+      "text": "Ổ đũa côn 32008 dùng cho hộp giảm tốc bánh răng trụ",
+      "expectHs": "84822000"
+    },
+    {
+      "id": "8482-r3-tapered-planetary-gearbox",
+      "heading": "8482",
+      "text": "Ổ đũa côn 32008 dùng cho hộp giảm tốc bánh răng hành tinh",
+      "expectHs": "84822000"
+    },
+    {
+      "id": "8482-r3-ball-ice-drive-shaft",
+      "heading": "8482",
+      "text": "Ổ bi cầu 6205 dùng cho trục truyền động động cơ đốt trong",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r3-spherical-ind-conveyor-roller",
+      "heading": "8482",
+      "text": "Ổ đũa cầu 22210 dùng cho con lăn băng tải công nghiệp",
+      "expectHs": "84823000"
+    },
+    {
+      "id": "8482-r3-ball-vbelt-pulley",
+      "heading": "8482",
+      "text": "Ổ bi cầu 6205 dùng cho puli dây đai thang",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r3-ball-ucp205-no-housing",
+      "heading": "8482",
+      "text": "Vòng bi cầu dùng cho gối đỡ UCP205 rời không kèm vỏ",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r3-parts-rings-empty-cage",
+      "heading": "8482",
+      "text": "Bộ phận rời gồm vòng trong, vòng ngoài và vòng cách rỗng của ổ bi cầu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r3-parts-inner-empty-cage",
+      "heading": "8482",
+      "text": "Vòng trong rời và lồng giữ bi rỗng của ổ bi cầu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r3-parts-outer-brass-cage",
+      "heading": "8482",
+      "text": "Vòng ngoài rời và lồng giữ bi đồng rỗng của ổ bi cầu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r3-parts-inner-synced-seal",
+      "heading": "8482",
+      "text": "Vòng trong rời lắp sẵn đồng bộ với phớt chắn của ổ bi cầu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r3-ball-6205-polished-balls-cage",
+      "heading": "8482",
+      "text": "Ổ bi cầu 6205 có bi thép đánh bóng và vòng cách thép",
+      "expectHs": "84821000"
+    },
+    {
+      "id": "8482-r3-cyl-nu205-complete-separable",
+      "heading": "8482",
+      "text": "Ổ đũa trụ NU205 hoàn chỉnh có vòng ngoài rời",
+      "expectHs": "84825000"
+    },
+    {
+      "id": "8482-r3-balls-polished-under-005",
+      "heading": "8482",
+      "text": "Viên bi thép đường kính 10 mm sai lệch dưới 0,05 mm đã đánh bóng",
+      "expectHs": "84829100"
+    },
+    {
+      "id": "8482-r4-part-inner-steel-empty-cage",
+      "heading": "8482",
+      "text": "Vòng trong bằng thép và lồng giữ bi rỗng rời của ổ bi cầu 6205",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r4-part-steel-rings-empty-cage",
+      "heading": "8482",
+      "text": "Bộ phận bằng thép: vòng trong, vòng ngoài và lồng giữ bi rỗng của ổ bi cầu",
+      "expectHs": "84829900"
+    },
+    {
+      "id": "8482-r4-ball-6205-full-viet",
+      "heading": "8482",
+      "text": "Ổ bi cầu rãnh sâu 6205 mới 100 phần trăm gồm vòng trong, vòng ngoài, bi thép và vòng cách",
+      "expectHs": "84821000"
     },
     {
       "id": "7208-coil-checker",
