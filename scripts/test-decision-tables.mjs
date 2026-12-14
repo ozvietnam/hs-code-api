@@ -2068,6 +2068,10 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Ổ bi cầu 6205 có bi thép đánh bóng và vòng cách thép', '84821000', 'R3 C5 ổ bi 6205 có bi thép đánh bóng và vòng cách'],
     ['Ổ đũa trụ NU205 hoàn chỉnh có vòng ngoài rời', '84825000', 'R3 C6 ổ đũa trụ NU205 hoàn chỉnh có vòng ngoài rời'],
     ['Viên bi thép đường kính 10 mm sai lệch dưới 0,05 mm đã đánh bóng', '84829100', 'R3 D3 viên bi thép đánh bóng sai lệch dưới 0,05 mm'],
+    // Hồi quy R4 (R3-21, R3-22, R3-23)
+    ['Vòng trong bằng thép và lồng giữ bi rỗng rời của ổ bi cầu 6205', '84829900', 'R4 R3-21 vòng trong bằng thép và lồng giữ bi rỗng rời'],
+    ['Bộ phận bằng thép: vòng trong, vòng ngoài và lồng giữ bi rỗng của ổ bi cầu', '84829900', 'R4 R3-22 bộ phận bằng thép vòng trong vòng ngoài lồng giữ bi rỗng'],
+    ['Ổ bi cầu rãnh sâu 6205 mới 100 phần trăm gồm vòng trong, vòng ngoài, bi thép và vòng cách', '84821000', 'R4 R3-23 ổ bi cầu 6205 gồm vòng trong vòng ngoài bi thép và vòng cách'],
   ]) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
     check(`#2958 8482 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
@@ -2164,6 +2168,8 @@ console.log('\n== #2958 bảng 8482 (8/8 lá bằng câu chữ, sạch S8/S5, ra
     ['Con lăn băng tải thép có gắn sẵn ổ bi cầu 6205 dùng cho trục truyền động', 'R3 A18 con lăn băng tải gắn sẵn 6205 dùng cho trục truyền động'],
     ['Bi thép hiệu chuẩn sai số 0,08 mm', 'R3 D1 bi thép hiệu chuẩn mâu thuẫn sai số 0,08 mm'],
     ['Viên bi thép đánh bóng sai số 0,06 mm', 'R3 D2 viên bi thép đánh bóng sai số 0,06 mm'],
+    // Hồi quy R4 (R3-14 đối xứng gắn sẵn ổ đũa / moay-ơ bánh xe tải)
+    ['Moay-ơ bánh xe tải có gắn sẵn ổ đũa côn 32008', 'R4 R3-14 moay-ơ bánh xe tải gắn sẵn ổ đũa côn'],
   ];
   for (const [q, tag] of outScopeCases8482) {
     const r = dt.resolveHeading('8482', { text: q, parsed: parseCommodityQuery(q) });
