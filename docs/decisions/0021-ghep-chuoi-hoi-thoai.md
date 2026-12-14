@@ -125,6 +125,24 @@ Ba cuộc hỏi trên `chatbot.uythacnhapkhau.com`, giờ lấy từ dấu thờ
 
 Hai lỗi của ca thép cuộn chưa sửa ở đây: (1) phía Lễ tân (giao qua hộp thư `ai-memory` cho `oz/zalo-bot`); (2) phía hs-code-api: chuỗi hỏi lại một thông số khách đã ghi trong lời mở đầu, vì dữ kiện chỉ được đọc từ câu trả lời cho câu đã hỏi, chưa đọc từ lời mở đầu. Lỗi (2) vi phạm điều `HOI_LAI_DIEU_DA_CO` của khế ước S7 và sẽ có thẻ riêng.
 
+### Chín cuộc hỏi trên chatbot thật (14/12/2026, 11:22 đến 12:20) và quyết định về câu nhận diện
+
+Ngoài ba mặt hàng ở trên, thử thêm sáu mặt hàng thông dụng. Câu đầu tiên khách nhận từ chặng ghép chuỗi:
+
+| Khách gõ | Câu máy hỏi |
+|---|---|
+| bàn phím máy tính có dây | Hàng có phải là "Máy tính (calculator), máy kế toán, máy tính tiền" không? |
+| tai nghe bluetooth không dây | Hàng là bộ điện thoại? |
+| ghế văn phòng xoay, khung thép, đệm mút bọc vải | Hàng có phải là "Các loại đệm, đệm ghế loại dài có gắn lò xo…, nếu được trình bày riêng" không? |
+| máy khoan cầm tay dùng pin | Hàng có phải là "Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ…" không? |
+| thép cuộn cán phẳng… rộng 1200 mm | Chiều rộng của hàng là bao nhiêu mm? |
+
+Bốn câu đầu là **câu nhận diện**: máy đọc mô tả của một nhóm khác (hoặc của chính nhóm khách vừa nêu) rồi hỏi khách có phải không. Khách đã nói hàng là gì; hỏi vậy là hỏi lại điều đã có hoặc hỏi điều lạc đề. Số đo cùng ngày nói cùng một ý: với khách trả lời hoàn hảo, loại câu này chiếm phần lớn câu ở bậc nhóm (nguồn `SO_TAY`: 2.693 câu trên 1.815 ca, 858 câu không lựa chọn nào giữ nhóm đúng; số kịch bản nháp) mà chỉ 30 trên 1.239 ca thu về một nhóm. Trên đường khách, động cơ vẫn chạy sau chặng này và quyết nhóm trên chính mô tả của khách, nên các câu đó chỉ thêm lượt hỏi.
+
+**Quyết định:** ở kênh khách, chặng ghép chuỗi chỉ hỏi câu về **đặc điểm của hàng**; câu nhận diện không gửi khách (`CAU_NHAN_DIEN_DE_DONG_CO`, `noi-ghep-chuoi@5`). Câu thứ năm (thông số theo trục) và các câu như "đã lên men chưa" giữ nguyên. Bộ ghép chuỗi và thước đo không đổi: phép lọc nằm ở đầu nối kênh, giống trần độ dài.
+
+Đã cân nhắc và không chọn: (a) dùng bằng chứng tên mạnh của phễu (`bangChungTen.hang = MANH`) để coi nhóm đứng đầu là đã xác lập. Đo trên 1.815 ca (kịch bản nháp): nhóm đứng đầu có bằng chứng tên mạnh duy nhất ở 89 ca, đúng 80, sai 9; chưa đủ để tự xác lập nhóm. (b) Hỏi xác nhận theo chữ của chính nhóm: `chotSai` khác `0` với người trả lời đối kháng và số câu gần gấp đôi (ghi ở thẻ #3056).
+
 ## Hệ quả
 
 - Tầng hội thoại có một đường chạy thật từ mô tả tới câu hỏi dữ kiện, đo được bằng một thước đo.
