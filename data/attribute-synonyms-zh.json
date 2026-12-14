@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "license": "CC BY 4.0 — dữ liệu mở của hs-code-api, dùng lại xin ghi nguồn",
   "note": "Từ điển nhãn thông số trên trang Taobao/Tmall/1688/Alibaba (tiếng Trung) → khóa trường khai báo chuẩn của hs-code-api (data/chapter-declaration-fields.json). Khóa trùng tên với data/attributes.json được dùng chung. Dùng cho: nhận diện thông số đã có (danh sách còn thiếu), rút thông số từ chữ (/api/extract-specs), và cho ozsource/ERP đặt tên khóa thống nhất. Mỗi mục zh liệt kê nhãn hay gặp; khớp theo nhãn đứng trước dấu ':' hoặc '：'.",
   "keys": {
@@ -818,6 +818,75 @@
         "产品类型",
         "款式类型"
       ]
+    },
+    "plyRating": {
+      "labelVi": "Số lớp bố",
+      "zh": [
+        "轮胎层级",
+        "帘布层级",
+        "胎体层级",
+        "层级"
+      ],
+      "unitHint": "PR",
+      "noteVi": "Số lớp bố lốp và săm cao su (nhóm 4011–4013, vd 4PR, 6PR, 8PR)."
+    },
+    "articleType": {
+      "labelVi": "Loại hàng vải",
+      "zh": [
+        "纺织品类型",
+        "毯类型",
+        "家纺品类",
+        "床品品类",
+        "窗帘类型",
+        "毛巾类型"
+      ],
+      "noteVi": "Loại sản phẩm dệt gia dụng / chăn màn (nhóm 6301–6310, 9404)."
+    },
+    "boreDiameter": {
+      "labelVi": "Đường kính xy lanh",
+      "zh": [
+        "气缸缸径",
+        "缸径",
+        "气缸内径",
+        "缸筒内径"
+      ],
+      "unitHint": "mm",
+      "noteVi": "Đường kính trong thân xy lanh khí nén/thủy lực (nhóm 8412)."
+    },
+    "strokeLength": {
+      "labelVi": "Hành trình",
+      "zh": [
+        "气缸行程",
+        "活塞行程",
+        "工作行程",
+        "有效行程",
+        "标准行程",
+        "行程"
+      ],
+      "unitHint": "mm",
+      "noteVi": "Hành trình pít-tông xy lanh khí nén/thủy lực (nhóm 8412)."
+    },
+    "packageType": {
+      "labelVi": "Đóng gói linh kiện",
+      "zh": [
+        "封装形式",
+        "封装类型",
+        "封装规格",
+        "封装/外壳",
+        "封装"
+      ],
+      "noteVi": "Kiểu đóng gói chân linh kiện bán dẫn/IC (nhóm 8532–8533, 8540–8542: QFP, SMD, DIP, BGA, SOP); khác 包装 (bao bì vận chuyển/bán lẻ)."
+    },
+    "function": {
+      "labelVi": "Chức năng IC",
+      "zh": [
+        "芯片功能",
+        "IC功能",
+        "芯片类型",
+        "器件类型",
+        "电路功能"
+      ],
+      "noteVi": "Chức năng/loại linh kiện bán dẫn và IC (nhóm 8532–8533, 8540–8542: MCU, diode, transistor); không gắn nhãn trần 功能 để tránh xung đột với machineFunction/applianceFunction."
     }
   }
 }

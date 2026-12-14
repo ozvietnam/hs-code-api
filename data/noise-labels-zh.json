@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "license": "CC BY 4.0 — dữ liệu mở của hs-code-api, dùng lại xin ghi nguồn",
   "note": "NHÃN RÁC toàn cục trên bảng thuộc tính Taobao/Tmall/1688 (bán hàng, marketing, hậu cần) — không bao giờ vào tờ khai hải quan. lib/source-filter.js bỏ các dòng này TRƯỚC khi gửi AI (CEO 10/10/2026: 'thư viện đặc điểm của từng nhóm mục tiêu — lọc bớt rác chủ động, giảm áp lực và nhiễu cho LLM'). Thứ tự luật: SKU đang chọn > nhãn thuộc thư viện nhóm (keep) > nhãn rác (noise) > còn lại (misc ≤ 300 ký tự). Nhãn có trong từ điển attribute-synonyms-zh của nhóm LUÔN thắng danh sách này. Addon ozsource giữ bản NOISE/POLICY riêng (src/lib/ocr-score.ts) để CHỌN ẢNH; hs-code-api là nơi lọc DÒNG.",
   "labels": {
@@ -114,7 +114,9 @@
     "外贸类型": "loại hình ngoại thương sàn tự gắn — thương mại (cùng họ 贸易属性)",
     "淘货类别": "phân nhóm thị hiếu mua sắm trên Taobao — marketing bán lẻ",
     "风水": "yếu tố phong thủy — marketing, không phải đặc tính hàng hóa",
-    "礼盒主题": "chủ đề hộp quà tặng — marketing (cùng họ 是否为礼品, 适用送礼场合)"
+    "礼盒主题": "chủ đề hộp quà tặng — marketing (cùng họ 是否为礼品, 适用送礼场合)",
+    "质检报告编号": "số hiệu phiếu kiểm nghiệm nội địa của shop trên sàn 1688/Taobao — không phải đặc tính hàng hay dữ kiện tờ khai/KTCL VN",
+    "有无质检报告": "cờ có/không phiếu kiểm nghiệm nội địa của shop trên sàn — tín hiệu bán hàng sàn (cùng họ 是否专利货源, 产品质量等级)"
   },
   "patterns": {
     "^是否(跨境|进口|现货|开票|加工|定制|专利|一件代发|为礼)": "các cờ có/không của sàn (是否…) về hậu cần/dịch vụ; KHÔNG bắt 是否支持… (có thể là tính năng) và 是否有度数 (từ điển kính, luật keep bắt trước)"
