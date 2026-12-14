@@ -1448,6 +1448,416 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
   check('#2958 8412 toàn kho tiền lệ ngoài 8412 (4.910 ca): 0 chốt sai vào 8412 và 3609/TB-TCHQ bị chặn', out8412AllCount >= 4900 && out8412AllWrong === 0 && hit3609Rejected >= 3, `n=${out8412AllCount} wrong=${out8412AllWrong} 3609=${hit3609Rejected}`);
 }
 
+console.log('\n== #2958 bảng 8535 (14/14 lá trên 1.000 V bằng câu chữ, sạch S8, ranh giới 8536/8537/8538/8504/8544/8546/9022/9032, tiền lệ TB-TCHQ) ==');
+{
+  const t8535 = dt.loadTable('8535');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8535 = dt.tableCoverage('8535', taxData);
+
+  check(
+    '#2958 8535 tồn tại, giữ verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY',
+    Boolean(t8535) && t8535.verified === false && t8535.verifiedBy === null && t8535.verifiedAt === null && t8535.hitPolicy === 'PRIORITY'
+  );
+  check(
+    '#2958 8535 phủ đủ 14/14 lá biểu thuế 2026 và 0 mã ngoài nhóm',
+    cov8535.leaves.length === 14 && cov8535.covered.length === 14 && cov8535.missingHs.length === 0 && cov8535.badHs.length === 0,
+    `${cov8535.covered.length}/${cov8535.leaves.length} miss=${cov8535.missingHs.join(',')}`
+  );
+  check(
+    '#2958 8535 mọi luật đều có when tường minh khác rỗng, voltageOver1000v không assumeIfUnknown và R4 không đặt preferOnConflict trên breakerVoltageClass/switchVoltageBand/transformerCombination',
+    t8535.rules.length === 15
+      && t8535.rules.every((r) => r.when && Object.keys(r.when).length > 0 && r.when.apparatusScope === 'inScope' && r.when.standaloneApparatus === 'switchgearDevice' && r.when.transformerCombination === 'standaloneSwitchgear' && r.when.voltageOver1000v === 'gt1000v')
+      && t8535.inputs.find((i) => i.attribute === 'voltageOver1000v')?.assumeIfUnknown == null
+      && t8535.inputs.find((i) => i.attribute === 'breakerVoltageClass')?.preferOnConflict == null
+      && t8535.inputs.find((i) => i.attribute === 'switchVoltageBand')?.preferOnConflict == null
+      && t8535.inputs.find((i) => i.attribute === 'transformerCombination')?.preferOnConflict == null,
+    `rules=${t8535.rules.length}`
+  );
+
+  // S8 + S5 + 0 mã HS trong labelVi, questionVi, optionsVi, detect + đơn câu 1 dấu hỏi
+  const reMaHsCam8535 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:853[5-8]|8504|8544|8546|8547|8532|8533|9022|9032)\b/i;
+  const loiSachS8 = [];
+  for (const inp of t8535.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    const cauKiemCoKhong = { noiDung: inp.questionVi, luaChon: [{ value: 'CO' }, { value: 'KHONG' }] };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8.push(`${inp.attribute}:haiVe`);
+    if (inp.domain.join(',') === 'yes,no' && cuaCauHoi.laCauHaiVe(cauKiemCoKhong) !== false) loiSachS8.push(`${inp.attribute}:haiVeCoKhong`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8535.test(inp.labelVi) || reMaHsCam8535.test(inp.questionVi)) loiSachS8.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8535.test(v) || v.includes('→')) loiSachS8.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8535.test(p)) loiSachS8.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') {
+      loiSachS8.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+    if (inp.attribute === 'voltageOver1000v' && (s5.vaiTroNguoiTraLoi !== 'NHA_CUNG_CAP' || s5.hinhThucThuThap !== 'CHUP_TEM_NHAN')) {
+      loiSachS8.push(`voltageOver1000v:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  check('#2958 8535 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi và hợp S5', loiSachS8.length === 0, loiSachS8.slice(0, 6).join('; '));
+
+  // Bất biến sạch từ vựng: 0 trùng raw/chuẩn hóa, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary
+  const rawDups8535 = [];
+  const normDups8535 = [];
+  const selfInv8535 = [];
+  const crossPhrase8535 = [];
+  const crossBoundary8535 = [];
+  for (const inp of t8535.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        if (seenRaw.has(p1)) rawDups8535.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8535.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8535, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) selfInv8535.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (inp.attribute !== 'apparatusScope' && inp.attribute !== 'standaloneApparatus' && inp.attribute !== 'transformerCombination') {
+          if (ext.apparatusScope === 'partOrBoundary') crossBoundary8535.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+          if (ext.standaloneApparatus === 'adjacentExternal') crossBoundary8535.push(`adj:${inp.attribute}:${v1}("${p1}")`);
+          if (ext.transformerCombination === 'integratedIntoHost') crossBoundary8535.push(`tc:${inp.attribute}:${v1}("${p1}")`);
+        }
+        const f1 = conflictResolver.foldProductText(p1);
+        const o1 = conflictResolver.originalProductText(p1);
+        for (const [v2, ps2] of Object.entries(inp.detect || {})) {
+          if (v2 === v1) continue;
+          for (const p2 of ps2) {
+            if (conflictResolver.phraseHits(f1, p2, o1)) {
+              // Cho phép tinh chỉnh tập cha dài hơn có chủ đích trên transformerCombination khi khác độ dài (và đã khóa selfInv === 0)
+              if (inp.attribute === 'transformerCombination' && f1.length !== conflictResolver.foldProductText(p2).length) continue;
+              crossPhrase8535.push(`${inp.attribute}:${v1}("${p1}")~${v2}("${p2}")`);
+            }
+          }
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8535 bất biến sạch từ vựng (0 trùng raw/chuẩn hóa, 0 tự đảo nghĩa, 0 crossPhrase, 0 crossBoundary)',
+    rawDups8535.length === 0 && normDups8535.length === 0 && selfInv8535.length === 0 && crossPhrase8535.length === 0 && crossBoundary8535.length === 0,
+    [...rawDups8535, ...normDups8535, ...selfInv8535, ...crossPhrase8535, ...crossBoundary8535].slice(0, 6).join('; ')
+  );
+
+  // Phủ trọn 14/14 lá bằng câu chữ thuần (không mớm facts)
+  const leafCases8535 = [
+    ['85351000', 'Cầu chì tự rơi FCO trung thế 24 kV vỏ sứ cách điện'],
+    ['85352110', 'Bộ ngắt mạch tự động loại hộp đúc MCCB 1500VDC cho hệ thống điện mặt trời'],
+    ['85352120', 'Bộ ngắt mạch tự động chống dòng rò tiếp đất ELCB điện áp 22 kV'],
+    ['85352190', 'Bộ ngắt mạch tự động chân không VCB 24 kV có cuộn cắt 24VDC'],
+    ['85352910', 'Bộ ngắt mạch tự động chống dòng rò tiếp đất ELCB điện áp 72,5 kV'],
+    ['85352990', 'Bộ ngắt mạch tự động khí SF6 điện áp 110 kV nguồn điều khiển 110VDC'],
+    ['85353011', 'Thiết bị ngắt cách ly trung thế 22 kV'],
+    ['85353019', 'Cầu dao phụ tải trung thế LBS 24 kV động cơ truyền động 220VAC'],
+    ['85353020', 'Dao cách ly 110 kV ngoài trời có bộ truyền động điện 220VAC'],
+    ['85353090', 'Dao cách ly 40,5 kV ngoài trời'],
+    ['85354000', 'Chống sét van oxit kim loại ZnO 24 kV có vỏ sứ cách điện'],
+    ['85359010', 'Bộ chuyển đổi theo nấc dùng cho máy biến áp phân phối ngâm dầu 22 kV'],
+    ['85359020', 'Công tắc đảo chiều dùng khởi động động cơ điện 6,6 kV'],
+    ['85359090', 'Đầu nối điện dùng cho điện áp trên 1.000 V gắn lên đoạn cuối dây dẫn'],
+  ];
+  const hit8535 = new Set();
+  for (const [exp, q] of leafCases8535) {
+    const r = dt.resolveHeading('8535', { text: q, parsed: parseCommodityQuery(q) });
+    if (r.status === 'RESOLVED' && r.hs === exp) hit8535.add(exp);
+    check(`#2958 8535 lá ${exp} RESOLVED bằng câu chữ không mớm facts`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  check('#2958 8535 đạt đủ 14/14 lá bằng câu chữ thuần', hit8535.size === 14, `${hit8535.size}/14`);
+
+  // Chống over-block, ưu tiên điện áp chính trước nguồn phụ trợ, chống BIL, mốc biên 36/40/40.5/66/72.5 kV và phủ định
+  for (const [q, exp, tag] of [
+    ['Cầu chì ống cao thế 24 kV lắp trong tủ điện trung thế', '85351000', 'cầu chì lắp tủ trung thế'],
+    ['Máy cắt tự động chân không VCB 24 kV lắp trong tủ điện trung thế', '85352190', 'VCB tự động lắp tủ trung thế'],
+    ['Bộ ngắt mạch tự động chân không cấp điện áp 22 kV điện áp chịu xung 110 kV', '85352190', 'chống BIL 110kV đè 22kV'],
+    ['Bộ ngắt mạch tự động 24 kV không phải hộp đúc và không chống dòng rò', '85352190', 'phủ định hộp đúc và ELCB'],
+    ['Bộ ngắt mạch tự động 220 kV không phải ELCB', '85352990', 'phủ định ELCB 220kV'],
+    ['Dao cách ly 22 kV lắp trên sứ cách điện', '85353011', 'dao cách ly lắp trên sứ'],
+    ['Dao cách ly 22 kV điện áp chịu xung 110 kV', '85353011', 'dao cách ly 22kV chống BIL 110kV'],
+    ['Dao cách ly 35 kV ngoài trời', '85353011', 'mốc biên dưới 36kV (35kV)'],
+    ['Dao cách ly 36 kV ngoài trời', '85353019', 'mốc biên 36kV -> 85353019'],
+    ['Thiết bị ngắt 40 kV', '85353019', 'mốc biên 40kV -> 85353019'],
+    ['Thiết bị đóng ngắt điện 52 kV', '85353090', 'khoảng (40; 66) kV'],
+    ['Dao cách ly 66 kV ngoài trời', '85353020', 'mốc biên 66kV -> 85353020'],
+    ['Chống sét van trung thế 24 kV không phải chống sét phóng xạ', '85354000', 'phủ định phóng xạ'],
+    ['Bộ khống chế điện áp 22 kV không phải ổn áp tự động', '85354000', 'phủ định ổn áp tự động'],
+    ['Bộ triệt xung điện cao thế 35 kV', '85354000', 'triệt xung điện 35kV'],
+    ['Đầu nối đã lắp ráp dùng cho máy biến áp phân phối ngâm dầu 24 kV', '85359010', 'đầu nối lắp ráp MBA ngâm dầu'],
+    ['Đầu nối cáp ngầm trung thế 24 kV dùng cho dây cáp điện lực', '85359090', 'đầu nối cáp ngầm trung thế'],
+    ['Công tắc đảo chiều chuyển nguồn 6 kV không khởi động động cơ', '85359090', 'phủ định khởi động động cơ'],
+    // Hồi quy R2/R3 Lỗi 1 (21 ca BIL): BIL 3 chữ số không đè điện áp định mức 2 chữ số (không dùng preferOnConflict 1 chiều)
+    ['Bộ ngắt mạch tự động chân không 24 kV điện áp chịu xung 110 kV', '85352190', 'R2 L1 VCB 24kV BIL 110kV'],
+    ['Bộ ngắt mạch tự động khí SF6 24 kV điện áp chịu xung 110 kV', '85352190', 'R2 L1 SF6 24kV BIL 110kV'],
+    ['Bộ ngắt mạch tự động chân không 35 kV điện áp chịu xung 170 kV', '85352190', 'R2 L1 VCB 35kV BIL 170kV'],
+    ['Bộ ngắt mạch tự động chân không 12 kV BIL 75 kV', '85352190', 'R2 L1 VCB 12kV BIL 75kV'],
+    ['Bộ ngắt mạch tự động khí SF6 22 kV điện áp chịu đựng xung sét 125 kV', '85352190', 'R2 L1 SF6 22kV BIL 125kV'],
+    ['Bộ ngắt mạch tự động chân không 35 kV điện áp chịu xung 200 kV', '85352190', 'R3 L1 VCB 35kV BIL 200kV'],
+    ['Bộ ngắt mạch tự động loại hộp đúc 12 kV điện áp chịu xung 75 kV', '85352110', 'R3 L1 hộp đúc 12kV BIL 75kV'],
+    ['Bộ ngắt mạch tự động ELCB 24 kV điện áp chịu xung 125 kV', '85352120', 'R2 L1 ELCB 24kV BIL 125kV'],
+    ['Dao cách ly 12 kV điện áp chịu xung 110 kV', '85353011', 'R2 L1 dao cách ly 12kV BIL 110kV'],
+    ['Cầu dao cách ly 12 kV điện áp chịu xung 110 kV', '85353011', 'R2 L1 cầu dao cách ly 12kV BIL 110kV'],
+    ['Dao cách ly 24 kV điện áp chịu xung 125 kV', '85353011', 'R2 L1 dao cách ly 24kV BIL 125kV'],
+    ['Dao cách ly 35 kV điện áp chịu xung 170 kV', '85353011', 'R2 L1 dao cách ly 35kV BIL 170kV'],
+    ['Cầu dao cách ly trung thế 24 kV có sứ cách điện và chịu xung 125 kV', '85353011', 'R3 L1 cầu dao 24kV sứ + BIL 125kV'],
+    ['Cầu dao phụ tải 24 kV điện áp chịu xung 125 kV', '85353019', 'R2 L1 LBS 24kV BIL 125kV'],
+    ['Cầu dao phụ tải trung thế 22 kV điện áp chịu xung 125 kV', '85353019', 'R3 L1 LBS 22kV BIL 125kV'],
+    ['Dao cách ly 36 kV điện áp chịu xung 170 kV', '85353019', 'R2 L1 dao cách ly 36kV BIL 170kV'],
+    ['Dao cách ly 40,5 kV điện áp chịu xung 185 kV', '85353090', 'R2 L1 dao cách ly 40,5kV BIL 185kV'],
+    ['Dao cách ly 52 kV điện áp chịu xung 220 kV', '85353090', 'R2 L1 dao cách ly 52kV BIL 220kV'],
+    ['Thiết bị đóng ngắt kiểu kín bằng khí SF6 110 kV điện áp chịu xung 550 kV', '85353020', 'R3 L1 GIS 110kV BIL 550kV'],
+    // Hồi quy R3/R5 Hồi quy A (trạm biến áp đa cấp điện áp & đường dây cao thế và trung thế)
+    ['Bộ ngắt mạch tự động khí SF6 110 kV lắp cho trạm biến áp 110/22 kV', '85352990', 'R3 A1 CB SF6 110kV trạm 110/22 kV'],
+    ['Bộ ngắt mạch tự động khí SF6 110 kV dùng cho trạm biến áp 110/35 kV', '85352990', 'R5 A2 CB SF6 110kV trạm 110/35 kV'],
+    ['Bộ ngắt mạch tự động khí SF6 110 kV - 35 kV', '85352990', 'R3 A3 CB SF6 110 kV - 35 kV'],
+    ['Bộ ngắt mạch tự động khí SF6 110 kV dùng cho đường dây cao thế và trung thế', '85352990', 'R3 A4 CB SF6 110kV đường dây cao thế và trung thế'],
+    ['Bộ ngắt mạch tự động khí SF6 220 kV cho trạm biến áp 220/110/22 kV', '85352990', 'R3 A5 CB SF6 220kV trạm 220/110/22 kV'],
+    ['Dao cách ly 110 kV cho trạm biến áp 110/22 kV', '85353020', 'R3 A6 dao cách ly 110kV trạm 110/22 kV'],
+    ['Dao cách ly 66 kV cho trạm biến áp 66/22 kV', '85353020', 'R3 A7 dao cách ly 66kV trạm 66/22 kV'],
+    ['Cầu dao cách ly 110 kV cho đường dây cao thế và trung thế', '85353020', 'R3 A8 cầu dao cách ly 110kV cao thế và trung thế'],
+    ['Thiết bị đóng ngắt kiểu kín bằng khí SF6 110 kV cho trạm biến áp 110/35/22 kV', '85353020', 'R3 A9 GIS 110kV trạm 110/35/22 kV'],
+    ['Dao cách ly 110 kV dùng cho trạm biến áp 110/22 kV', '85353020', 'R5 A10 dao cách ly 110kV trạm 110/22 kV'],
+    ['Dao cách ly 66 kV dùng cho trạm biến áp 66/22 kV', '85353020', 'R5 A11 dao cách ly 66kV trạm 66/22 kV'],
+    ['Dao cách ly ngoài trời 66 kV cho trạm biến áp 66/35 kV', '85353020', 'R5 A12 dao cách ly ngoài trời 66kV trạm 66/35 kV'],
+    // Hồi quy R4/R5 sửa R3-1 và R4-1: khí cụ MV 6/10/22/24/33/35 kV dùng cho trạm 110/6, 110/10, 110/22, 110/35, 132/33, 220/110/22 kV chốt đúng dải MV
+    ['Bộ ngắt mạch tự động khí SF6 24 kV dùng cho trạm biến áp 110/22 kV', '85352190', 'R4 R3-1 CB SF6 24kV trạm 110/22 kV'],
+    ['Bộ ngắt mạch tự động ELCB 22 kV dùng cho trạm biến áp 110/22 kV', '85352120', 'R4 R3-1 ELCB 22kV trạm 110/22 kV'],
+    ['Bộ ngắt mạch tự động 24 kV không phải hộp đúc và không chống dòng rò cho trạm biến áp 110/22 kV', '85352190', 'R4 R3-1 CB 24kV không hộp đúc/ELCB trạm 110/22 kV'],
+    ['Bộ ngắt mạch tự động loại hộp đúc 24 kV dùng cho trạm biến áp 110/22 kV', '85352110', 'R4 R3-1 hộp đúc 24kV trạm 110/22 kV'],
+    ['Bộ ngắt mạch tự động chân không 22 kV dùng cho trạm biến áp 110/22 kV', '85352190', 'R4 R3-1 VCB 22kV trạm 110/22 kV'],
+    ['Bộ ngắt mạch tự động chân không 24 kV dùng cho trạm biến áp 110/22 kV', '85352190', 'R4 R3-1 VCB 24kV trạm 110/22 kV'],
+    ['Cầu dao cách ly ngoài trời 35 kV dùng cho trạm biến áp 110/35 kV', '85353011', 'R4 R3-1 cầu dao cách ly 35kV trạm 110/35 kV'],
+    ['Cầu dao phụ tải 24 kV dùng cho trạm biến áp 220/110/22 kV', '85353019', 'R4 R3-1 LBS 24kV trạm 220/110/22 kV'],
+    ['Bộ ngắt mạch tự động ELCB 22 kV dùng cho substation 110/22 kV', '85352120', 'R4 R3-1 ELCB 22kV substation 110/22 kV'],
+    ['Bộ ngắt mạch tự động ELCB 22 kV dùng cho đường dây 110 kV', '85352120', 'R4 R3-1 ELCB 22kV đường dây 110 kV'],
+    ['Automatic vacuum circuit breaker 24kV for 110/22kV substation', '85352190', 'R4 R3-1 EN VCB 24kV 110/22kV substation'],
+    ['Cầu dao phụ tải LBS 22kV dùng cho trạm biến áp 66/22 kV', '85353019', 'R4 R3-1 LBS 22kV trạm 66/22 kV'],
+    ['Automatic SF6 circuit breaker 24kV for substation 110/22 kV', '85352190', 'R5 R4-1 EN SF6 24kV substation 110/22 kV'],
+    ['Automatic vacuum circuit breaker 24kV for substation 110/22 kV', '85352190', 'R5 R4-1 EN VCB 24kV substation 110/22 kV'],
+    ['Dao cách ly 10 kV dùng cho trạm biến áp 110/10 kV', '85353011', 'R5 R4-1 dao cách ly 10kV trạm 110/10 kV'],
+    ['Dao cách ly 6 kV dùng cho trạm biến áp 110/6 kV', '85353011', 'R5 R4-1 dao cách ly 6kV trạm 110/6 kV'],
+    ['Cầu dao phụ tải 6 kV dùng cho trạm biến áp 110/6 kV', '85353019', 'R5 R4-1 LBS 6kV trạm 110/6 kV'],
+    ['Dao cách ly 33 kV dùng cho trạm biến áp 132/33 kV', '85353011', 'R5 R4-1 dao cách ly 33kV trạm 132/33 kV'],
+    ['Bộ ngắt mạch tự động chân không 10 kV dùng cho trạm biến áp 110/10 kV', '85352190', 'R5 R4-1 VCB 10kV trạm 110/10 kV'],
+    ['Bộ ngắt mạch tự động ELCB 10 kV cho trạm biến áp 110/10 kV', '85352120', 'R5 R4-1 ELCB 10kV trạm 110/10 kV'],
+    ['Bộ ngắt mạch tự động chân không 33 kV dùng cho trạm biến áp 132/33 kV', '85352190', 'R5 R4-1 VCB 33kV trạm 132/33 kV'],
+    // Hồi quy R3/R4/R5 Hồi quy B dương tính: LBS kèm/tích hợp cầu chì chốt đúng 8535.30 (không bị transformerCombination chặn nhầm)
+    ['Cầu dao phụ tải 24 kV kèm cầu chì', '85353019', 'R3 B-pos LBS 24 kV kèm cầu chì'],
+    ['Cầu dao phụ tải kèm cầu chì 24 kV', '85353019', 'R3 B-pos LBS kèm cầu chì 24 kV'],
+    ['Cầu dao phụ tải 24 kV có cầu chì', '85353019', 'R3 B-pos LBS 24 kV có cầu chì'],
+    ['Cầu dao phụ tải trung thế 24 kV kèm cầu chì ống', '85353019', 'R4 B-pos LBS trung thế 24 kV kèm cầu chì ống'],
+    ['Cầu dao phụ tải LBS 24 kV có cầu chì bảo vệ', '85353019', 'R4 B-pos LBS 24 kV có cầu chì bảo vệ'],
+    ['Cầu dao phụ tải 24 kV tích hợp cầu chì', '85353019', 'R5 R4-2 LBS 24 kV tích hợp cầu chì'],
+    ['Load break switch 24kV with fuse', '85353019', 'R3 B-pos Load break switch 24kV with fuse'],
+    ['Load break switch 24kV fitted with fuse', '85353019', 'R5 R4-2 Load break switch 24kV fitted with fuse'],
+    ['Switch disconnector 24kV with fuse', '85353011', 'R3 B-pos Switch disconnector 24kV with fuse'],
+    // Hồi quy R2 Lỗi 2: thiết bị 8535 thật có vỏ sứ / polymer / composite / bảo vệ MBA / dùng cho MBA & cáp điện
+    ['Cầu chì 24 kV có vỏ sứ cách điện', '85351000', 'R2 L2 cầu chì 24kV vỏ sứ'],
+    ['Cầu chì ống 24 kV vỏ sứ cách điện', '85351000', 'R2 L2 cầu chì ống 24kV vỏ sứ'],
+    ['High voltage fuse 24kV with porcelain insulator', '85351000', 'R2 L2 HV fuse porcelain insulator'],
+    ['Cầu chì ống 22 kV bảo vệ máy biến áp phân phối ngâm dầu', '85351000', 'R2 L2 cầu chì bảo vệ MBA ngâm dầu'],
+    ['Cầu chì trung thế 24 kV bảo vệ máy biến áp 3 pha', '85351000', 'R2 L2 cầu chì bảo vệ MBA 3 pha'],
+    ['Dao cách ly 110 kV có sứ cách điện ngoài trời', '85353020', 'R2 L2 dao cách ly 110kV có sứ'],
+    ['Dao cách ly 66 kV có sứ cách điện', '85353020', 'R2 L2 dao cách ly 66kV có sứ'],
+    ['Cầu dao phụ tải 24 kV lắp trên sứ cách điện', '85353019', 'R2 L2 cầu dao phụ tải 24kV trên sứ'],
+    ['Chống sét van 22 kV có vỏ sứ cách điện', '85354000', 'R2 L2 chống sét van 22kV vỏ sứ'],
+    ['Chống sét van 24 kV vỏ polymer cách điện composite', '85354000', 'R2 L2 chống sét van composite'],
+    ['Chống sét van trung thế 22 kV bảo vệ máy biến áp 3 pha', '85354000', 'R2 L2 chống sét van bảo vệ MBA'],
+    ['Surge arrester 24kV with polymer insulator', '85354000', 'R2 L2 surge arrester polymer insulator'],
+    ['Bộ chuyển đổi theo nấc 24 kV dùng cho máy biến áp lực', '85359010', 'R2 L2 OLTC 24kV MBA lực'],
+    ['On load tap changer 110kV for power transformer', '85359010', 'R2 L2 OLTC 110kV power transformer'],
+    ['Đầu nối cáp 24 kV dùng cho dây cáp điện', '85359090', 'R2 L2 đầu nối cáp dùng cho dây cáp điện'],
+    ['Đầu nối cáp trung thế 22 kV cho cáp điện trung thế', '85359090', 'R2 L2 đầu nối cáp cho cáp trung thế'],
+    ['Hộp đấu nối 22 kV dùng cho cáp điện lực', '85359090', 'R2 L2 hộp đấu nối cho cáp điện lực'],
+    ['Đầu cáp co nhiệt 24 kV dùng cho cáp điện lực trung thế', '85359090', 'R2 L2 đầu cáp co nhiệt cho cáp điện lực'],
+    ['High voltage connector 24kV for power cable', '85359090', 'R2 L2 HV connector for power cable'],
+    // Hồi quy R2 Lỗi 3: ELCB + đối xứng biên 1.001 V / 1.500 V + biên 36/40/65/66/72,5 kV
+    ['Bộ ngắt mạch tự động ELCB 22 kV', '85352120', 'R2 L3 ELCB 22 kV'],
+    ['Bộ ngắt mạch tự động ELCB 24 kV', '85352120', 'R2 L3 ELCB 24 kV'],
+    ['ELCB 24 kV', '85352120', 'R2 L3 ELCB 24 kV ngắn'],
+    ['Bộ ngắt mạch tự động ELCB 72.5 kV', '85352910', 'R2 L3 ELCB 72.5 kV'],
+    ['Bộ ngắt mạch tự động ELCB 72,5 kV', '85352910', 'R2 L3 ELCB 72,5 kV'],
+    ['Bộ ngắt mạch tự động ELCB 72.5kV', '85352910', 'R2 L3 ELCB 72.5kV'],
+    ['Bộ ngắt mạch tự động ELCB 72,5kV', '85352910', 'R2 L3 ELCB 72,5kV'],
+    ['Bộ ngắt mạch tự động ELCB 145 kV', '85352910', 'R2 L3 ELCB 145 kV'],
+    ['Bộ ngắt mạch tự động loại hộp đúc 1001 V', '85352110', 'R2 L3 hộp đúc 1001 V'],
+    ['Bộ ngắt mạch tự động loại hộp đúc 1.001 V', '85352110', 'R2 L3 hộp đúc 1.001 V'],
+    ['Bộ ngắt mạch tự động loại hộp đúc 1500 V', '85352110', 'R2 L3 hộp đúc 1500 V'],
+    ['Bộ ngắt mạch tự động loại hộp đúc 1.500 V', '85352110', 'R2 L3 hộp đúc 1.500 V'],
+    ['Dao cách ly 1001 V', '85353011', 'R2 L3 dao cách ly 1001 V'],
+    ['Dao cách ly 1.001 V', '85353011', 'R2 L3 dao cách ly 1.001 V'],
+    ['Dao cách ly 1500 V', '85353011', 'R2 L3 dao cách ly 1500 V'],
+    ['Dao cách ly 1.500 V', '85353011', 'R2 L3 dao cách ly 1.500 V'],
+    ['Bộ ngắt mạch tự động khí SF6 72,5 kV', '85352990', 'R2 L3 SF6 72,5 kV'],
+    ['Máy cắt tự động khí SF6 72,5 kV', '85352990', 'R2 L3 máy cắt SF6 72,5 kV'],
+    ['Máy cắt tự động khí SF6 72.5 kV', '85352990', 'R2 L3 máy cắt SF6 72.5 kV'],
+    ['Cầu dao cách ly ngoài trời 36 kV', '85353019', 'R2 L3 cầu dao cách ly ngoài trời 36 kV'],
+    ['Cầu dao cách ly ngoài trời 40 kV', '85353019', 'R2 L3 cầu dao cách ly ngoài trời 40 kV'],
+    ['Cầu dao cách ly ngoài trời 66 kV', '85353020', 'R2 L3 cầu dao cách ly ngoài trời 66 kV'],
+    ['Cầu dao phụ tải LBS 36 kV', '85353019', 'R2 L3 LBS 36 kV'],
+    ['Thiết bị đóng ngắt điện 40 kV', '85353019', 'R2 L3 thiết bị đóng ngắt 40 kV'],
+    ['Thiết bị đóng ngắt kiểu kín bằng khí SF6 66 kV', '85353020', 'R2 L3 GIS SF6 66 kV'],
+    ['Dao cách ly 65 kV', '85353090', 'R2 L3 dao cách ly 65 kV'],
+  ]) {
+    const r = dt.resolveHeading('8535', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8535 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+
+  // Thiếu điện áp, mốc biên trần 1.000 V, máy cắt chưa rõ tự ngắt hay model trần: bắt buộc INSUFFICIENT
+  for (const [q, expAsk, tag] of [
+    ['Cầu chì ống', 'voltageOver1000v', 'cầu chì thiếu điện áp'],
+    ['Cầu chì 1000V', 'voltageOver1000v', 'mốc biên trần 1000V'],
+    ['Cầu chì 1.000V', 'voltageOver1000v', 'mốc biên trần 1.000V'],
+    ['Cầu chì > 1.000 V', 'voltageOver1000v', 'mốc biên mất dấu >'],
+    ['Cầu chì <= 1.000 V', 'voltageOver1000v', 'mốc biên mất dấu <='],
+    ['Máy cắt chân không 24 kV', 'apparatusKind', 'máy cắt thiếu dữ kiện tự ngắt 1213/TCHQ-TXNK'],
+    ['Bộ ngắt mạch tự động 24 kV', 'breakerKind', 'aptomat <72,5kV thiếu kiểu'],
+    ['Bộ ngắt mạch tự động 110 kV', 'breaker72Elcb', 'aptomat >=72,5kV thiếu ELCB'],
+    ['Thiết bị đóng ngắt điện 22 kV', 'switchRoleUnder36kV', '8535.30 <36kV thiếu chức năng ngắt'],
+    ['Công tắc đảo chiều 6 kV không dùng khởi động động cơ điện', 'other8535Kind', 'phủ định khởi động động cơ không chốt 85359020'],
+    ['ELK-04', 'apparatusKind', 'model trần ELK-04'],
+    ['VD4-24', 'apparatusKind', 'model trần VD4-24'],
+  ]) {
+    const r = dt.resolveHeading('8535', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8535 (${tag}) → INSUFFICIENT hỏi ${expAsk}`,
+      r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === expAsk),
+      `${r.status} ${r.hs || ''} ask=${(r.missingFacts || []).map((m) => m.attribute).join(',')}`
+    );
+  }
+
+  // Chặn sạch ranh giới ngoại nhóm (8536 <=1000V, 8537 tủ/bảng, 8538 bộ phận rời, 8504 MBA/nguồn, 8544 cáp, 8546 sứ, 9022 phóng xạ, 9032 ổn áp, 8532 tụ bù, 8481 nạp SF6)
+  for (const [q, tag] of [
+    ['Cầu chì ống hạ thế 380V', '8536 cầu chì 380V'],
+    ['Aptomat hộp đúc MCCB 400V', '8536 MCCB 400V'],
+    ['Chống sét lan truyền SPD 220V', '8536 SPD 220V'],
+    ['Đầu nối dây điện 250V', '8536 đầu nối 250V'],
+    ['Cầu chì điện áp không quá 1.000 V', '8536 không quá 1.000 V'],
+    ['Cầu chì điện áp không vượt quá 1.000 V', '8536 không vượt quá 1.000 V'],
+    ['Fuse for voltage not exceeding 1,000 V', '8536 not exceeding 1,000 V'],
+    ['Tủ điện phân phối trung thế 22 kV có lắp máy cắt tự động chân không', '8537 tủ trung thế lắp máy cắt'],
+    ['Bảng chuyển mạch cao áp 110 kV có gắn máy cắt 110 kV và cầu dao cách ly cao thế', '8537 bảng chuyển mạch 110kV'],
+    ['Tủ trung thế RMU hoàn chỉnh 24 kV gồm cầu dao phụ tải và cầu chì', '8537 tủ RMU hoàn chỉnh'],
+    ['Tủ điện RMU hoàn chỉnh 24 kV có cầu dao phụ tải 24 kV kèm cầu chì', 'R4 R3-2 8537 tủ RMU có LBS 24kV kèm cầu chì'],
+    ['Tủ điều khiển trung thế 24 kV có cầu dao phụ tải 24 kV kèm cầu chì', 'R4 R3-2 8537 tủ điều khiển có LBS 24kV kèm cầu chì'],
+    ['Tủ điện công nghiệp 24 kV có cầu dao phụ tải 24 kV kèm cầu chì', 'R4 R3-2 8537 tủ công nghiệp có LBS 24kV kèm cầu chì'],
+    ['MV switchboard 24kV load break switch 24kv with fuse', 'R4 R3-2 8537 MV switchboard LBS 24kV with fuse'],
+    ['Vỏ tủ trung thế rỗng 22 kV chưa lắp thiết bị', '8538 vỏ tủ rỗng'],
+    ['Lưỡi dao tiếp xúc đồng là bộ phận của cầu dao cách ly cao thế 110 kV', '8538 lưỡi dao tiếp xúc'],
+    ['Buồng dập hồ quang rời của máy cắt 24 kV', '8538 buồng dập hồ quang rời'],
+    ['Đế cầu chì rời 22 kV', '8538 đế cầu chì rời'],
+    ['Máy biến áp phân phối ngâm dầu 22 kV', '8504 MBA ngâm dầu'],
+    ['Máy biến áp phân phối 22 kV có gắn bộ chuyển nấc', 'R2/R3 8504 MBA có gắn bộ chuyển nấc'],
+    ['Power transformer 110kV with on load tap changer', 'R3 8504 MBA with OLTC'],
+    ['Distribution transformer 22kV fitted with tap changer', 'R3 8504 MBA fitted with tap changer'],
+    ['Máy biến áp phân phối 22 kV có cầu chì bảo vệ', 'R3 8504 MBA có cầu chì'],
+    ['Power transformer 24kV with fuse', 'R3 8504 MBA with fuse'],
+    ['Máy biến áp 22 kV có gắn chống sét van', 'R3 8504 MBA có gắn chống sét'],
+    ['Distribution transformer 22kV with surge arrester', 'R3 8504 MBA with surge arrester'],
+    ['Máy biến áp lực 110 kV tích hợp dao cách ly', 'R3 8504 MBA tích hợp dao cách ly'],
+    ['Power transformer 110kV with disconnector', 'R3 8504 MBA with disconnector'],
+    ['Máy biến áp phân phối 24 kV kèm cầu dao phụ tải', 'R4 R3-2 8504 MBA kèm cầu dao phụ tải'],
+    ['Máy biến áp 24 kV có cầu dao phụ tải có cầu chì', 'R4 R3-2 8504 MBA có cầu dao phụ tải có cầu chì'],
+    ['Máy biến áp 24 kV tích hợp cầu chì', 'R5 R4-2 8504 MBA tích hợp cầu chì'],
+    ['Máy biến áp 24 kV có cầu dao phụ tải tích hợp cầu chì', 'R5 R4-2 8504 MBA có LBS tích hợp cầu chì'],
+    ['Power transformer 24kV with load break switch and fuse', 'R4 R3-2 8504 Power transformer with LBS and fuse'],
+    ['Máy biến áp phân phối 24 kV kèm dao cắt phụ tải', 'R4 R3-2 8504 MBA kèm dao cắt phụ tải'],
+    ['Máy biến áp phân phối 24 kV có bộ chuyển đổi theo nấc', 'R4 R3-2 8504 MBA có bộ chuyển đổi theo nấc'],
+    ['Máy biến áp 24 kV có máy cắt chân không', 'R4 R3-2 8504 MBA có máy cắt chân không'],
+    ['Máy biến áp phân phối 22 kV có lắp dao cách ly', 'R4 R3-2 8504 MBA có lắp dao cách ly'],
+    ['Máy biến dòng cao thế đơn lẻ 110 kV', '8504 biến dòng đơn lẻ'],
+    ['Kháng bù ngang 550 kV', '8504 kháng bù ngang'],
+    ['Sứ cách điện 22 kV', '8546 sứ cách điện'],
+    ['Chuỗi sứ cách điện thủy tinh 110 kV', '8546 chuỗi sứ cách điện'],
+    ['Sứ xuyên máy biến áp 22 kV', 'R2 8546 sứ xuyên máy biến áp'],
+    ['Sứ cách điện 24 kV dùng cho dao cách ly', 'R3 8546 sứ dùng cho dao cách ly'],
+    ['Sứ cách điện dùng cho cầu chì tự rơi 24 kV', 'R3 8546 sứ dùng cho cầu chì'],
+    ['Sứ cách điện của cầu chì 24 kV', 'R3 8546 sứ của cầu chì'],
+    ['Sứ cách điện dùng cho chống sét van 22 kV', 'R3 8546 sứ dùng cho chống sét'],
+    ['Sứ cách điện dùng cho cầu dao phụ tải 24 kV', 'R3 8546 sứ dùng cho cầu dao phụ tải'],
+    ['Porcelain insulator for dropout fuse 24kV', 'R3 8546 insulator for dropout fuse'],
+    ['Porcelain insulator for disconnector 110kV', 'R3 8546 insulator for disconnector'],
+    ['Porcelain insulator for circuit breaker 24kV', 'R3 8546 insulator for circuit breaker'],
+    ['Polymer insulator for surge arrester 22kV', 'R3 8546 insulator for surge arrester'],
+    ['Porcelain insulator for load break switch 24kV', 'R3 8546 insulator for load break switch'],
+    ['Dây cáp điện trung thế 24 kV', '8544 dây cáp trung thế'],
+    ['Cáp điện lực cao thế 110 kV', '8544 cáp điện lực'],
+    ['Dây cáp điện trung thế 24 kV đã gắn đầu nối cáp', 'R2 8544 cáp đã gắn đầu nối'],
+    ['Dây cáp điện trung thế 24 kV có đầu nối cáp', 'R3 8544 cáp có đầu nối cáp'],
+    ['Cáp điện lực 24 kV kèm đầu cáp co nhiệt', 'R3 8544 cáp kèm đầu cáp co nhiệt'],
+    ['Power cable 24kV fitted with connectors', 'R3 8544 cable fitted with connectors'],
+    ['Medium voltage cable 24kV with elbow connector', 'R3 8544 cable with elbow connector'],
+    ['High voltage cable 110kV with cable joint', 'R3 8544 cable with cable joint'],
+    ['Dây cáp dẫn điện chưa lắp với đầu nối điện, điện áp 1,14 kV', 'R2 8544 cáp chưa gắn đầu nối 702/TB-TCHQ'],
+    ['Bộ điều chỉnh điện áp tự động 22 kV', '9032 ổn áp tự động'],
+    ['Bộ chống sét phóng xạ 22 kV', '9022 chống sét phóng xạ'],
+    ['Tụ bù trung thế 24 kV', '8532 tụ bù trung thế'],
+    ['Thiết bị nạp và đo áp suất khí SF6 dùng cho máy ngắt điện tự động 550kV', '8481 thiết bị nạp khí SF6 92/TB-TCHQ'],
+  ]) {
+    const r = dt.resolveHeading('8535', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#2958 8535 ngoại nhóm (${tag}) bị chặn và không chốt vào 8535`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.apparatusScope} v=${r.factsUsed?.voltageOver1000v} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (4 ca 8535* và toàn kho 4.910 ca ngoài 8535)
+  const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
+  let p8535Count = 0;
+  let p8535Disagree = 0;
+  let p8535Blocked = 0;
+  let hit2829 = false;
+  let hit1213 = false;
+  let hit10923 = false;
+  let hit15493 = false;
+  let out8535AllCount = 0;
+  let out8535AllWrong = 0;
+  for (const [hsKey, list] of Object.entries(precedentsMap)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      if (cleanKey.startsWith('8535')) {
+        p8535Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        const r = dt.resolveHeading('8535', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.factsUsed?.apparatusScope === 'partOrBoundary' || r.factsUsed?.transformerCombination === 'integratedIntoHost') p8535Blocked++;
+        if (r.status === 'RESOLVED' && expHs.length === 8 && r.hs !== expHs) p8535Disagree++;
+        if (r.status === 'RESOLVED' && expHs.length < 8 && !r.hs.startsWith(expHs)) p8535Disagree++;
+        if (/2829\/TCHQ-TXNK/i.test(ref) && r.status === 'RESOLVED' && r.hs === '85359090') hit2829 = true;
+        if (/1213\/TCHQ-TXNK/i.test(ref) && r.status === 'INSUFFICIENT' && r.narrowed.length > 0 && r.narrowed.every((h) => h.startsWith('853530'))) hit1213 = true;
+        if (/10923\/TCHQ-TXNK/i.test(ref) && r.status === 'RESOLVED' && r.hs === '85353019') hit10923 = true;
+        if (/15493\/TB-TCHQ/i.test(ref) && r.status === 'RESOLVED' && r.hs === '85353020') hit15493 = true;
+      } else {
+        out8535AllCount++;
+        const r = dt.resolveHeading('8535', { text: desc, parsed: parseCommodityQuery(desc) });
+        if (r.status === 'RESOLVED') out8535AllWrong++;
+      }
+    }
+  }
+  check(
+    '#2958 8535 tiền lệ thật 8535* (4/4: 2829->85359090, 1213->853530*, 10923->85353019, 15493->85353020): 0 lệch mã, 0 over-block',
+    p8535Count >= 4 && p8535Disagree === 0 && p8535Blocked === 0 && hit2829 && hit1213 && hit10923 && hit15493,
+    `n=${p8535Count} disagree=${p8535Disagree} blocked=${p8535Blocked} hits=${hit2829}/${hit1213}/${hit10923}/${hit15493}`
+  );
+  check(
+    '#2958 8535 toàn kho tiền lệ ngoài 8535 (4.910 ca): 0 chốt sai vào 8535',
+    out8535AllCount >= 4900 && out8535AllWrong === 0,
+    `n=${out8535AllCount} wrong=${out8535AllWrong}`
+  );
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;
