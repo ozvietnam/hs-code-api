@@ -16,7 +16,7 @@ const { buildKpiDashboard } = require('../lib/ml-log');
 const { getProducts, getGeneratedProducts, isLoaiKhac, getCodeStats, getStatsSummary } = require('../lib/loai-khac-products');
 const { getAccuracyStats } = require('../lib/learned-corrections');
 const { readErrorLog } = require('../lib/error-monitor');
-const { getProcedureByCode, listProcedures, getProcedures } = require('../lib/policy-procedures');
+const { getProcedureByCode, listProcedures, getProcedures, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
 const { detectRepeatedPatterns } = require('../lib/feedback-store');
 const { listPromptVersions } = require('../lib/prompt-version');
 const { getEnrichedForHs } = require('../lib/enriched-data');
@@ -1214,6 +1214,7 @@ module.exports = async function handler(req, res) {
 
     if (resource === 'policy_procedures') {
       const { code, hs } = req.query;
+      const rawCondition = req.query.condition ?? req.query.tinhTrang;
       // ?code=attp → 1 procedure detail
       if (code) {
         const proc = getProcedureByCode(String(code));
@@ -1221,12 +1222,66 @@ module.exports = async function handler(req, res) {
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         return res.status(200).json({ found: true, ...proc });
       }
-      // ?hs=10011100 → procedures applicable to this HS code
+      // ?hs=10011100 → procedures applicable to this HS code (kèm ?condition=used|new cho Chương 84/85 theo QĐ 18/2019/QĐ-TTg)
       if (hs) {
+        const hsClean = String(hs).replace(/\D/g, '').slice(0, 8);
         const enriched = getEnrichedForHs(hs);
-        const procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
+        let procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
+        const evalUsed = danhGiaMayMocQuaSuDung(hsClean, rawCondition);
+        const hasCondition = rawCondition !== undefined && String(rawCondition).trim() !== '';
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
-        return res.status(200).json({ hsCode: String(hs).replace(/\D/g,'').slice(0,8), total: procedures.length, procedures });
+        if (!evalUsed.inScope) {
+          if (!hasCondition) {
+            return res.status(200).json({ hsCode: hsClean, total: procedures.length, procedures });
+          }
+          return res.status(200).json({
+            hsCode: hsClean,
+            condition: evalUsed.condition,
+            applicable: false,
+            usedMachineryPolicy: evalUsed,
+            total: procedures.length,
+            procedures,
+          });
+        }
+        if (evalUsed.condition === 'new') {
+          procedures = procedures.filter((p) => p.code !== 'may-moc-da-qua-su-dung');
+          return res.status(200).json({
+            hsCode: hsClean,
+            condition: 'new',
+            applicable: false,
+            usedMachineryPolicy: evalUsed,
+            total: procedures.length,
+            procedures,
+          });
+        }
+        if (evalUsed.condition === 'used') {
+          if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
+            procedures = [...procedures, { ...evalUsed.procedure, matchedRaw: 'QĐ 18/2019/QĐ-TTg (đã qua sử dụng)' }];
+          }
+          return res.status(200).json({
+            hsCode: hsClean,
+            condition: 'used',
+            applicable: true,
+            legalBasis: evalUsed.legalBasis,
+            usedMachineryPolicy: evalUsed,
+            total: procedures.length,
+            procedures,
+          });
+        }
+        if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
+          procedures = [...procedures, { ...evalUsed.procedure, conditional: true, matchedRaw: 'QĐ 18/2019/QĐ-TTg (tùy tình trạng mới hoặc đã qua sử dụng)' }];
+        }
+        return res.status(200).json({
+          hsCode: hsClean,
+          condition: null,
+          conditional: true,
+          askConditionVi: evalUsed.askConditionVi,
+          conditionOptions: evalUsed.conditionOptions,
+          legalBasis: evalUsed.legalBasis,
+          usedMachineryPolicy: evalUsed,
+          total: procedures.length,
+          procedures,
+        });
       }
       // No params → list all procedure types
       const all = listProcedures();
