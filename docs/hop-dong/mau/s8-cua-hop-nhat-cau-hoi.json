@@ -220,7 +220,8 @@
                 "0403"
               ],
               "KHONG": [
-                "0401"
+                "0401",
+                "0403"
               ]
             }
           },
@@ -1099,6 +1100,41 @@
           "NGUON_CHUA_DUYET": 1
         }
       }
+    },
+    {
+      "id": "s8-16",
+      "ten": "Câu sổ tay khai hai chiều có căn cứ nhánh Không (thẻ #3109): graphit tự nhiên 25.04 và carbon 28.03",
+      "loai": "HOP_NHAT",
+      "moTa": "Bản ghi phanBiet khai haiChieu: true kèm nguonKhong và trichKhong nguyên văn thì nhánh Không loại nhóm neuCo (25.04), giữ neuKhong (28.03), không mang motChieu và canCuCau có đủ hai lời trích.",
+      "dauVao": {
+        "ungVien": [
+          "2803",
+          "2504"
+        ],
+        "moTa": "Than chi bot",
+        "nguon": [
+          "SO_TAY"
+        ]
+      },
+      "kyVong": {
+        "cau": [
+          {
+            "khoa": "phanBietNhom:2504|2803:fb147931",
+            "nguon": "SO_TAY",
+            "doTin": "NGUOI_DUYET",
+            "noiDung": "Hàng này là graphit tự nhiên không?",
+            "giu": {
+              "CO": [
+                "2504"
+              ],
+              "KHONG": [
+                "2803"
+              ]
+            }
+          }
+        ],
+        "biLocTheoLyDo": {}
+      }
     }
   ],
   "phanChung": [
@@ -1236,8 +1272,8 @@
     },
     {
       "id": "pc-23",
-      "tuCa": "s8-04",
-      "sua": "xoá lời trích căn cứ nhánh Không khỏi canCuCau của câu sổ tay hai chiều 04.01 và 04.03",
+      "tuCa": "s8-16",
+      "sua": "xoá lời trích căn cứ nhánh Không khỏi canCuCau của câu sổ tay hai chiều 25.04 và 28.03",
       "viPham": "HAI_CHIEU_THIEU_CAN_CU_KHONG"
     }
   ]
