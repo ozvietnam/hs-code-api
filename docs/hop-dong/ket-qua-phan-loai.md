@@ -105,6 +105,7 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 | `ghepChuoi.traLoiKhongKhop[]` | khoá của các câu trả lời có khoá (`traLoiGhepChuoi`) không khớp câu nào đã hỏi; không dùng để loại nhóm |
 | `ghepChuoi.cauBoQua[]` | `{ khoa, lyDo }`: câu tách được nhưng không hỏi (cùng chữ với câu đã hỏi, đã nhận diện nhóm, quá dài, hoặc là câu nhận diện không gửi khách: `CAU_NHAN_DIEN_DE_DONG_CO`, `CAU_HOI_SANG_NHOM_KHAC`); tối đa 10 mục |
 | `ghepChuoi.dapAnDieuKien[]`, `goiYTiepTheo` | bảng rẽ nhánh và gợi ý hỏi chuyên gia OZ khi lối ra là trả lời có điều kiện |
+| `ghepChuoi.duKienTuMoDau[]` | `{ khoa, giaTri, trich }`: các dữ kiện đã đọc sẵn từ chữ khách mở đầu, chất liệu hoặc công dụng trước khi hỏi (#3072) |
 | `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
 
 Khối này **chỉ để giải thích và đo**. Nó không phải mã đã chốt và không đổi quy tắc "mã chắc" ở mục 1: bên nhận vẫn chỉ coi là chốt khi `status` là `RESOLVED_BY_TABLE`.
