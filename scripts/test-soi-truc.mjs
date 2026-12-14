@@ -983,13 +983,245 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Synthetic fiber braiding',
   ].every((m) => !('NGUON_XO_NHAN_TAO' in dk(m).trangThai) && !bac(['5210', '5211', '5402', '5403', '5407', '5408', '5503', '5504', '5512', '5515', '5516'], m).includes('NGUON_XO_NHAN_TAO')));
 
+// ── 5j. Mở rộng DONG_GOI_THUOC (30.03 vs 30.04) và TRANG_GIAY_VO_CO (48.04/48.05/48.07 vs 48.10) (#2989) ───────
+const nhomPhuThuocBieu = dsMa4.filter((m) => 'DONG_GOI_THUOC' in rb(m).trangThai);
+const nhomPhuThuocHsTree = dsMa4Khong98.filter((m) => 'DONG_GOI_THUOC' in rbHsTree(m).trangThai);
+kiem('DONG_GOI_THUOC phủ chính xác 2/2 nhóm thuốc Ch.30 (30.03 CHUA_CHIA_LIEU_BAN_LE, 30.04 DA_CHIA_LIEU_BAN_LE) trên cả 1.269 nhóm bieu và 1.228 nhóm hsTree, không rò sang 30.05/30.06/38.08/21.06/23.09',
+  nhomPhuThuocBieu.join(',') === '3003,3004'
+  && nhomPhuThuocHsTree.join(',') === '3003,3004'
+  && tt('3003', 'DONG_GOI_THUOC') === 'CHUA_CHIA_LIEU_BAN_LE'
+  && tt('3004', 'DONG_GOI_THUOC') === 'DA_CHIA_LIEU_BAN_LE'
+  && ttHsTree('3003', 'DONG_GOI_THUOC') === 'CHUA_CHIA_LIEU_BAN_LE'
+  && ttHsTree('3004', 'DONG_GOI_THUOC') === 'DA_CHIA_LIEU_BAN_LE'
+  && ['3001', '3002', '3005', '3006', '3212', '3808', '2106', '2309', '5205', '5207', '9850'].every((m) => tt(m, 'DONG_GOI_THUOC') === ''),
+  `bieu=${nhomPhuThuocBieu.join(',')} | hsTree=${nhomPhuThuocHsTree.join(',')}`);
+kiem('DONG_GOI_THUOC tôn trọng khongRang cho "đã hoặc chưa đóng gói theo liều lượng" và luatBo cho "chưa đóng gói theo liều lượng"',
+  !('DONG_GOI_THUOC' in S.rangBuocCuaNhom('Thuốc dùng cho phòng bệnh, đã hoặc chưa đóng gói theo liều lượng').trangThai)
+  && !('DONG_GOI_THUOC' in S.rangBuocCuaNhom('Thuốc dùng cho chữa bệnh, có hoặc không đóng gói để bán lẻ').trangThai));
+kiem('DONG_GOI_THUOC đọc rõ dữ kiện VI/EN, bác đúng 30.03 vs 30.04 (kể cả luật De Morgan: viên nén đóng thùng xá chưa bán lẻ vẫn là 30.04) và sinh câu hỏi khi thiếu',
+  [
+    'Nguyên liệu sản xuất thuốc thú y, chưa được đóng gói theo liều lượng',
+    'Thuốc bột gồm hai hoạt chất đã pha trộn, chưa đóng gói theo liều lượng',
+    'Thuốc thú y dạng bột chưa chia liều, chưa đóng gói bán lẻ',
+    'Thuốc thú y chưa phân liều đóng bao 25 kg',
+    'Thuốc (trừ các mặt hàng thuộc nhóm 30.02), chưa được đóng gói theo liều lượng hoặc làm thành hình dạng nhất định hoặc đóng gói để bán lẻ',
+    'Medicament not put up in measured doses',
+    'Medicament not put up in measured doses or in forms or packings for retail sale',
+    'Pharmaceutical preparation in unmeasured doses',
+    'Medicine not in dosage form',
+  ].every((m) => dk(m).trangThai.DONG_GOI_THUOC === 'CHUA_CHIA_LIEU_BAN_LE' && bac(['3003', '3004', '3005'], m) === '3004:DONG_GOI_THUOC')
+  && [
+    'Thuốc kháng sinh đã được đóng gói theo liều lượng',
+    'Thuốc nhỏ tai, dạng lỏng, đã đóng gói bán lẻ trong lọ thủy tinh 10ml',
+    'Thuốc ho đóng gói để bán lẻ',
+    'Thuốc Rodogyl, mỗi viên nén bao phim chứa Spiramycin 750000 IU',
+    'Thuốc dạng viên nén bao phim điều trị tăng huyết áp',
+    'Thuốc viên nén đóng thùng xá, chưa đóng gói để bán lẻ',
+    'Tân dược Duodart, viên nang cứng, mỗi viên nang chứa 0,5 mg Dutasteride',
+    'Thuốc kê đơn Nokomide 40, viên nang mềm gelatin',
+    'Thuốc thú y chứa Amoxycillin, dạng huyễn dịch tiêm, đóng gói 100ml/chai',
+    'Thuốc kê đơn dạng hỗn dịch tiêm khớp',
+    'Thuốc thú y chứa kháng sinh Tylosin, dạng dung dịch tiêm',
+    'Thuốc chống huyết khối trong bơm tiêm đóng sẵn 0,4ml',
+    'Mỗi ống tiêm đóng sẵn 40mg/2ml chứa dung dịch vô trùng',
+    'Thuốc gây tê đóng trong ống tiêm 2ml',
+    'Thuốc giảm đau dạng miếng dán hấp thụ qua da',
+    'Fentanyl transdermal patch 25 mcg/h',
+    'Medicament put up in measured doses',
+    'Medicament put up in measured doses or packed for retail sale',
+    'Pharmaceutical product packed for retail sale',
+    'Medicine put up for retail sale',
+  ].every((m) => dk(m).trangThai.DONG_GOI_THUOC === 'DA_CHIA_LIEU_BAN_LE' && bac(['3003', '3004', '3005'], m) === '3003:DONG_GOI_THUOC')
+  && S.soiTruc(uv('3003', '3004'), 'Thuốc thú y chứa kháng sinh dạng bột').cauHoi.some((c) => c.truc === 'DONG_GOI_THUOC'));
+kiem('DONG_GOI_THUOC chặn sạch ca De Morgan ("chưa đóng gói bán lẻ" đứng riêng), hai phía, câu hai chiều, phủ định/loại trừ, hàng ngoài thuốc và máy móc',
+  [
+    'Thuốc thú y chưa đóng gói bán lẻ',
+    'Thuốc thú y chưa đóng gói để bán lẻ',
+    'Thuốc dạng bột không đóng gói bán lẻ',
+    'Thuốc thú y đóng gói bao 25 kg dạng bột',
+    'Medicament not put up for retail sale',
+    'Medicament not put up in forms or packings for retail sale',
+    'Medicament not packed for retail sale',
+    'Thuốc chưa đóng gói theo liều lượng — dạng viên nén bao phim',
+    'Thuốc chưa chia liều, đã đóng gói bán lẻ',
+    'Thuốc đã hoặc chưa đóng gói theo liều lượng',
+    'Thuốc có hoặc không đóng gói để bán lẻ',
+    'Thuốc đã đóng gói theo liều lượng hoặc chưa',
+    'Thuốc chưa chia liều hay đã chia liều',
+    'Thuốc không phải đã đóng gói theo liều lượng',
+    'Thuốc không phải dạng đóng gói bán lẻ',
+    'Thuốc không phải viên nén bao phim',
+    'Thuốc trừ dạng viên nang mềm',
+    'Thuốc trừ loại đã đóng gói theo liều lượng',
+    'Medicament whether or not put up in measured doses',
+    'Except medicaments put up in measured doses',
+    'Other than medicaments packed for retail sale',
+    'Excluding medicines put up for retail sale',
+    'Medicament put up in measured doses or not',
+    'Sợi bông đã đóng gói để bán lẻ',
+    'Bông gạc y tế đã đóng gói để bán lẻ',
+    'Thuốc trừ sâu đã đóng gói để bán lẻ',
+    'Thuốc diệt cỏ đóng gói để bán lẻ',
+    'Thuốc lá điếu đóng gói để bán lẻ',
+    'Thuốc nhuộm đã đóng gói để bán lẻ',
+    'Viên nén gỗ mùn cưa dùng làm nhiên liệu',
+    'Viên nén phân bón hữu cơ NPK',
+    'Ống tiêm bằng nhựa vô trùng dùng một lần không kèm thuốc',
+    'Máy ép viên nén bao phim tự động',
+    'Máy đóng gói thuốc theo liều lượng',
+    'Hỗn hợp hoạt chất làm nguyên liệu sản xuất thuốc viên nén',
+    'Nguyên liệu sản xuất thuốc dạng viên nén bao phim',
+    'Bột hỗn hợp dược chất dùng sản xuất thuốc viên nén',
+    'Được sử dụng trong các sản phẩm ở các dạng viên nang cứng, viên nén',
+    'Tá dược dập thẳng dùng sản xuất thuốc viên nén',
+    'Không phải dạng thuốc đóng gói để bán lẻ',
+    'Không phải loại thuốc viên nén',
+    'Thuốc trừ loại thuốc đã đóng gói để bán lẻ',
+    'Thuốc thú y dạng bột không dùng dạng dung dịch tiêm',
+    'Thuốc thú y dạng bột không ở dạng viên nén',
+    'Thuốc thử chẩn đoán đã đóng gói bán lẻ',
+    'Thuốc xịt muỗi đóng gói để bán lẻ',
+    'Thuốc sát trùng bề mặt đã đóng gói bán lẻ',
+    'Thuốc khử trùng chuồng trại đóng gói để bán lẻ',
+    'Thuốc hàn đóng gói để bán lẻ',
+    'Thuốc kích thích sinh trưởng cây trồng đóng gói để bán lẻ',
+    'Thuốc pháo đóng gói bán lẻ',
+  ].every((m) => !('DONG_GOI_THUOC' in dk(m).trangThai) && bac(['3003', '3004'], m) === ''));
+
+const KY_VONG_KHONG_TRANG_GIAY = ['4804', '4805', '4807'];
+const nhomPhuGiayBieu = dsMa4.filter((m) => 'TRANG_GIAY_VO_CO' in rb(m).trangThai);
+const nhomPhuGiayHsTree = dsMa4Khong98.filter((m) => 'TRANG_GIAY_VO_CO' in rbHsTree(m).trangThai);
+kiem('TRANG_GIAY_VO_CO phủ chính xác 4/4 nhóm Ch.48 (48.04, 48.05, 48.07 KHONG_TRANG_GIAY; 48.10 DA_TRANG_VO_CO) trên 1.269 bieu và 1.228 hsTree; giữ 48.02, 48.09, 48.11, 37.04 không ràng',
+  nhomPhuGiayBieu.join(',') === '4804,4805,4807,4810'
+  && nhomPhuGiayHsTree.join(',') === '4804,4805,4807,4810'
+  && KY_VONG_KHONG_TRANG_GIAY.every((m) => tt(m, 'TRANG_GIAY_VO_CO') === 'KHONG_TRANG_GIAY' && ttHsTree(m, 'TRANG_GIAY_VO_CO') === 'KHONG_TRANG_GIAY')
+  && tt('4810', 'TRANG_GIAY_VO_CO') === 'DA_TRANG_VO_CO'
+  && ttHsTree('4810', 'TRANG_GIAY_VO_CO') === 'DA_TRANG_VO_CO'
+  && ['4801', '4802', '4803', '4806', '4808', '4809', '4811', '4823', '3704', '3401', '3405', '7005'].every((m) => tt(m, 'TRANG_GIAY_VO_CO') === ''),
+  `bieu=${nhomPhuGiayBieu.join(',')} | hsTree=${nhomPhuGiayHsTree.join(',')}`);
+kiem('TRANG_GIAY_VO_CO tôn trọng khongRang cho "đã hoặc chưa tráng" và không bị đánh rơi bởi "có hoặc không có chất kết dính" của 48.10 hay "đã hoặc chưa được gia cố" của 48.07',
+  !('TRANG_GIAY_VO_CO' in S.rangBuocCuaNhom('Giấy và bìa, đã hoặc chưa tráng bằng cao lanh').trangThai)
+  && !('TRANG_GIAY_VO_CO' in S.rangBuocCuaNhom('Giấy và bìa, có hoặc không tráng phủ bề mặt').trangThai));
+kiem('TRANG_GIAY_VO_CO đọc rõ dữ kiện VI/EN, bác đúng 48.04/48.05/48.07 vs 48.10, giữ nguyên 48.02/48.11 và sinh câu hỏi khi thiếu',
+  [
+    'Giấy kraft chưa tẩy trắng, chưa tráng phủ, dạng cuộn',
+    'Giấy và bìa không tráng khác, định lượng 181 g/m2',
+    'Giấy A4 làm từ bột giấy hóa cơ tẩy trắng, chưa được thấm tẩm, chưa tráng phủ bề mặt',
+    'Giấy rập nổi làm từ bột hóa, chưa thấm tẩm, tráng phủ, dạng cuộn',
+    'Giấy chưa ngâm tẩm hay tráng phủ, định lượng 45 g/m2',
+    'Uncoated kraft paper in rolls 120gsm',
+    'Non-coated printing paperboard',
+    'Kraft paperboard, not coated',
+  ].every((m) => dk(m).trangThai.TRANG_GIAY_VO_CO === 'KHONG_TRANG_GIAY' && bac(['4802', '4804', '4805', '4807', '4810', '4811'], m) === '4810:TRANG_GIAY_VO_CO')
+  && [
+    'Giấy kraft đã tráng phủ hai mặt bằng hợp chất vô cơ',
+    'Giấy krafit đã tráng vô cơ một mặt bằng canxi carbonat',
+    'Bìa giấy tráng phủ cao lanh hai mặt dùng để in',
+    'Các tông hai lớp có một mặt được tráng phủ chất vô cơ',
+    'Giấy đã được tráng một hoặc cả hai mặt bằng cao lanh',
+    'Giấy đã tráng phủ lớp cao lanh một mặt',
+    'Kaolin-coated paperboard 250gsm',
+    'Clay-coated duplex board in sheets',
+    'Inorganic-coated kraft paper',
+    'Paperboard coated on both sides with China clay',
+    'Paper coated with calcium carbonate',
+  ].every((m) => dk(m).trangThai.TRANG_GIAY_VO_CO === 'DA_TRANG_VO_CO' && bac(['4802', '4804', '4805', '4807', '4810', '4811'], m) === '4804:TRANG_GIAY_VO_CO,4805:TRANG_GIAY_VO_CO,4807:TRANG_GIAY_VO_CO')
+  && S.soiTruc(uv('4804', '4805', '4810'), 'Giấy và bìa dạng cuộn 150 g/m2').cauHoi.some((c) => c.truc === 'TRANG_GIAY_VO_CO'));
+kiem('TRANG_GIAY_VO_CO chặn sạch tranh chấp khai không tráng - giám định đã tráng (TB-TCHQ 864/3262), câu hai chiều, phủ định/loại trừ, tráng nhựa/keo/hữu cơ 48.11 và hàng ngoài giấy',
+  [
+    'Giấy kraft không tráng — kết quả giám định hải quan: giấy đã tráng phủ chất vô cơ',
+    'Giấy tráng hai mặt (192mm x 1080m) — Giấy từ bột giấy hóa học, chưa tráng phủ, chưa in',
+    'Giấy kraft một mặt tráng phủ vô cơ — Giấy kraft đã tẩy trắng, không tráng phủ',
+    'Uncoated kraft paper — clay-coated paperboard',
+    'Giấy kraft không tráng, mặt ngoài đã tráng phủ',
+    'Giấy và bìa đã hoặc chưa tráng phủ',
+    'Giấy có hoặc không tráng cao lanh',
+    'Giấy đã tráng hoặc chưa tráng',
+    'Giấy không tráng hay đã tráng',
+    'Giấy tráng phủ hoặc không',
+    'Paper coated or uncoated',
+    'Paperboard uncoated or coated',
+    'Paper whether or not coated',
+    'Giấy không phải loại đã tráng phủ',
+    'Giấy không phải giấy không tráng',
+    'Giấy không phải tráng cao lanh',
+    'Giấy trừ loại giấy đã tráng vô cơ',
+    'Giấy trừ giấy kraft không tráng',
+    'Paper except coated paper',
+    'Other than uncoated kraft paper',
+    'Excluding clay-coated board',
+    'Giấy kraft tráng phủ nhựa PE một mặt',
+    'Giấy đã tráng phủ lớp keo polyacrylate tự dính',
+    'Giấy phức hợp tráng phủ nhôm mặt trong',
+    'Tấm giấy kraft cách điện một mặt tráng phủ lớp hữu cơ',
+    'Giấy đã tráng phủ bóng, hàm lượng bột giấy lớn hơn 10',
+    'Thép cuộn cán nguội không tráng kẽm kèm giấy chứng nhận CO',
+    'Vải dệt thoi không tráng phủ, đóng gói thùng carton',
+    'Sản phẩm không dệt từ bột giấy tẩy trắng, bề mặt chưa ngâm tẩm hay tráng phủ',
+    'Tấm, phim, giấy, bìa để tạo ảnh, đã phơi sáng nhưng chưa tráng',
+    'Giấy tráng ảnh đã phơi sáng chưa tráng',
+    'Bánh tráng gạo chưa tráng mè',
+    'Máy tráng phủ cao lanh cho giấy cuộn',
+    'Kraft paper, not kaolin-coated',
+    'Paperboard, not clay-coated',
+    'Kraft paper without inorganic-coated surface',
+    'Giấy kraft không có lớp tráng phủ chất vô cơ',
+    'Giấy kraft không qua tráng phủ cao lanh',
+    'Giấy kraft không dùng lớp tráng cao lanh',
+    'Giấy bìa không tráng nhựa PE',
+    'Giấy bìa phủ lớp cao lanh, không tráng nhựa PE',
+    'Giấy in màu không tráng sáp',
+    'Paper not coated with plastic',
+    'Paper not coated with wax',
+    'Giấy bìa một mặt phủ cao lanh, mặt sau không tráng',
+    'Giấy nhám tráng chất vô cơ trên nền giấy kraft',
+    'Chảo nhôm không tráng men đóng hộp giấy kraft',
+    'Thép cuộn không tráng phủ, bọc giấy kraft chống ẩm',
+  ].every((m) => !('TRANG_GIAY_VO_CO' in dk(m).trangThai) && bac(['4804', '4805', '4807', '4810', '4811'], m) === ''));
+
+// ── 5k. Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DONG_GOI_THUOC và TRANG_GIAY_VO_CO (quy tắc 6b) ──────
+const uv3048 = uv('3003', '3004', '4804', '4805', '4807', '4810');
+const haiTrucMoi = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'DONG_GOI_THUOC' || t.ten === 'TRANG_GIAY_VO_CO');
+S.duKienCuaHang('thuốc chưa đóng gói theo liều lượng giấy tráng phủ cao lanh');
+S.soiTruc(uv3048, 'thuốc chưa đóng gói theo liều lượng giấy tráng phủ cao lanh');
+for (const [nhan, mau] of [
+  ['thuốc lặp', 'thuốc '],
+  ['thuốc chưa chia liều lặp', 'thuốc chưa được đóng gói theo liều lượng '],
+  ['phủ định thuốc lặp', 'không phải dạng thuốc đã đóng gói để bán lẻ '],
+  ['medicament lặp', 'medicament pharmaceutical '],
+  ['viên nén lặp', 'mỗi viên nén bao phim '],
+  ['giấy lặp', 'giấy '],
+  ['giấy bìa kraft lặp', 'giấy bìa kraft '],
+  ['giấy tráng lặp', 'giấy tráng phủ một mặt '],
+  ['phủ định giấy lặp', 'không phải giấy và bìa đã được tráng phủ '],
+  ['coated/uncoated lặp', 'uncoated non-coated paperboard coated or '],
+  ['nguyên liệu thuốc lặp', 'nguyên liệu sản xuất thuốc viên nén không phải dạng thuốc '],
+  ['phủ định tráng vô cơ lặp', 'giấy kraft không có lớp tráng phủ chất vô cơ not kaolin-coated '],
+]) {
+  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
+  const t0 = performance.now();
+  for (const truc of haiTrucMoi) {
+    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
+    if (truc.khongRang) truc.khongRang.test(chuoi20k);
+    for (const ttMoi of Object.values(truc.trangThai)) {
+      ttMoi.hang.test(chuoi20k);
+      ttMoi.luat.test(chuoi20k);
+      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
+    }
+  }
+  S.duKienCuaHang(chuoi20k);
+  S.soiTruc(uv3048, chuoi20k);
+  const ms = performance.now() - t0;
+  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
+}
+
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447', '3003', '3004', '4804', '4805', '4807', '4810'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }
