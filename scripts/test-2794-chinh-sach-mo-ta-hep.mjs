@@ -41,19 +41,30 @@ const check = (name, cond, extra) => {
   }
 };
 
-// 1. Khi cờ TẮT (mặc định): giữ nguyên 100% hành vi origin/main
-console.log('1. Công tắc HS_CHINH_SACH_MO_TA_HEP mặc định TẮT');
+// 1. Khi cờ TẮT (off/0/false/no quay lui) và BẬT mặc định (unset/'')
+console.log('1. Công tắc HS_CHINH_SACH_MO_TA_HEP: quay lui (0/false/off) vs mặc định BẬT');
 {
-  for (const val of [undefined, '', '0', 'false', 'off']) {
+  for (const val of ['0', 'false', 'off', 'no']) {
+    process.env.HS_CHINH_SACH_MO_TA_HEP = val;
+    const r19 = buildTaxLookup('85371019', { origin: 'CN' });
+    const r99 = buildTaxLookup('85371099', { origin: 'CN' });
+    check(`cờ="${val}": 85371019 giữ BLOCKING & không gắn dieuKienMoTa`,
+      r19.policyLevel === 'BLOCKING' && !(r19.policyLines || []).some((l) => l.dieuKienMoTa),
+      { level: r19.policyLevel });
+    check(`cờ="${val}": 85371099 giữ BLOCKING & không gắn dieuKienMoTa`,
+      r99.policyLevel === 'BLOCKING' && !(r99.policyLines || []).some((l) => l.dieuKienMoTa),
+      { level: r99.policyLevel });
+  }
+  for (const val of [undefined, '']) {
     if (val === undefined) delete process.env.HS_CHINH_SACH_MO_TA_HEP;
     else process.env.HS_CHINH_SACH_MO_TA_HEP = val;
     const r19 = buildTaxLookup('85371019', { origin: 'CN' });
     const r99 = buildTaxLookup('85371099', { origin: 'CN' });
-    check(`cờ="${val ?? 'unset'}": 85371019 giữ BLOCKING & không gắn dieuKienMoTa`,
-      r19.policyLevel === 'BLOCKING' && !(r19.policyLines || []).some((l) => l.dieuKienMoTa),
+    check(`cờ="${val ?? 'unset'}" (mặc định BẬT): 85371019 hạ NOTICE kèm dieuKienMoTa`,
+      r19.policyLevel === 'NOTICE' && (r19.policyLines || []).some((l) => l.dieuKienMoTa),
       { level: r19.policyLevel });
-    check(`cờ="${val ?? 'unset'}": 85371099 giữ BLOCKING & không gắn dieuKienMoTa`,
-      r99.policyLevel === 'BLOCKING' && !(r99.policyLines || []).some((l) => l.dieuKienMoTa),
+    check(`cờ="${val ?? 'unset'}" (mặc định BẬT): 85371099 hạ NOTICE kèm dieuKienMoTa`,
+      r99.policyLevel === 'NOTICE' && (r99.policyLines || []).some((l) => l.dieuKienMoTa),
       { level: r99.policyLevel });
   }
   delete process.env.HS_CHINH_SACH_MO_TA_HEP;
@@ -68,11 +79,11 @@ process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
     check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): policyLevel === NOTICE`, r19.policyLevel === 'NOTICE', r19.policyLevel);
     check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): hasActionablePolicy === false`, r19.hasActionablePolicy === false, r19.hasActionablePolicy);
     const l1182 = (r19.policyLines || []).find((l) => l.soHieu === '1182/QĐ-BCT');
-    const cs1182 = (r19.policyLines || []).find((l) => l.rule === 'CS_THEO_MO_TA_HEP');
+    const cs1182 = (r19.policyLines || []).find((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.rule === 'CS_THEO_MO_TA_HEP');
     check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): listing 1182/QĐ-BCT hạ NOTICE kèm dieuKienMoTa phòng nổ`,
       l1182?.level === 'NOTICE' && /phòng nổ/i.test(l1182?.dieuKienMoTa || ''), l1182);
-    check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): dòng cs 1182/QĐ-BCT hạ NOTICE đồng bộ kèm dieuKienMoTa`,
-      cs1182?.level === 'NOTICE' && /phòng nổ/i.test(cs1182?.dieuKienMoTa || ''), cs1182);
+    check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): dòng cs 1182/QĐ-BCT hạ NOTICE (căn cứ đã thay hoặc mô tả hẹp)`,
+      cs1182?.level === 'NOTICE' && (cs1182.rule === 'CS_CAN_CU_DA_THAY' || /phòng nổ/i.test(cs1182?.dieuKienMoTa || '')), cs1182);
   }
 
   for (const name of [null, 'Tủ điều khiển PLC công nghiệp 24VDC']) {
@@ -81,13 +92,13 @@ process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
     check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): hasActionablePolicy === false`, r99.hasActionablePolicy === false, r99.hasActionablePolicy);
     const l125 = (r99.policyLines || []).find((l) => l.soHieu === '125/2026/TT-BCA');
     const l1182 = (r99.policyLines || []).find((l) => l.soHieu === '1182/QĐ-BCT');
-    const cs1182 = (r99.policyLines || []).find((l) => l.rule === 'CS_THEO_MO_TA_HEP');
+    const cs1182 = (r99.policyLines || []).find((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.rule === 'CS_THEO_MO_TA_HEP');
     check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): listing 125/2026/TT-BCA hạ NOTICE kèm dieuKienMoTa "Tủ trung tâm báo cháy"`,
       l125?.level === 'NOTICE' && l125?.dieuKienMoTa === 'Tủ trung tâm báo cháy', l125);
     check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): listing 1182/QĐ-BCT hạ NOTICE kèm dieuKienMoTa phòng nổ`,
       l1182?.level === 'NOTICE' && /phòng nổ/i.test(l1182?.dieuKienMoTa || ''), l1182);
     check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): dòng cs 1182/QĐ-BCT hạ NOTICE đồng bộ`,
-      cs1182?.level === 'NOTICE' && /phòng nổ/i.test(cs1182?.dieuKienMoTa || ''), cs1182);
+      cs1182?.level === 'NOTICE' && (cs1182.rule === 'CS_CAN_CU_DA_THAY' || /phòng nổ/i.test(cs1182?.dieuKienMoTa || '')), cs1182);
   }
 }
 
@@ -126,11 +137,13 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
   check('ca ngược 63079069 (16/2026/TT-BNV dây đai an toàn): giữ nguyên BLOCKING',
     rDai.policyLevel === 'BLOCKING', { level: rDai.policyLevel });
 
-  // 90200090 (33/2026/TT-BCT Bình tự cứu cá nhân mỏ hầm lò ≠ thiết bị phòng nổ): giữ BLOCKING
+  // 90200090: giữ BLOCKING tổng (qua 16/2026/TT-BNV), 33/2026/TT-BCT hạ NOTICE cho hàng thường và giữ BLOCKING khi đúng hàng mỏ hầm lò
   const rTuCuu = buildTaxLookup('90200090', { origin: 'CN' });
   const l33TuCuu = (rTuCuu.policyLines || []).find((l) => l.soHieu === '33/2026/TT-BCT');
-  check('ca ngược 90200090 (33/2026/TT-BCT bình tự cứu mỏ hầm lò): giữ BLOCKING không gắn nhãn phòng nổ',
-    rTuCuu.policyLevel === 'BLOCKING' && l33TuCuu?.level === 'BLOCKING', l33TuCuu);
+  const rTuCuuKhop = buildTaxLookup('90200090', { origin: 'CN', name: 'Bình tự cứu cá nhân sử dụng trong mỏ hầm lò' });
+  const l33TuCuuKhop = (rTuCuuKhop.policyLines || []).find((l) => l.soHieu === '33/2026/TT-BCT');
+  check('ca ngược 90200090: giữ BLOCKING tổng (16/2026/TT-BNV) & 33/2026/TT-BCT giữ BLOCKING khi đúng hàng mỏ hầm lò',
+    rTuCuu.policyLevel === 'BLOCKING' && l33TuCuu?.level === 'NOTICE' && !/phòng nổ/i.test(l33TuCuu?.text || '') && l33TuCuuKhop?.level === 'BLOCKING', l33TuCuu);
 
   // Ca thuận chống bắt nhầm \bex\b trên model PLC đuôi "-EX", Incoterms "Ex-Works" và chữ viết tắt "EXT"/"EXP"/"EXM"
   for (const name of [
@@ -159,12 +172,16 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
   check('rào chắn CS_THEO_MO_TA_HEP (2 văn bản, chỉ 1 bị hạ): dòng cs giữ CONTROL BLOCKING',
     csEdge2Vb?.level === 'BLOCKING' && csEdge2Vb?.rule !== 'CS_THEO_MO_TA_HEP', csEdge2Vb);
 
-  const listingRong1182 = {
-    soHieu: '1182/QĐ-BCT', active: true, match: { level: 'HS8', code: '85371019' },
+  const listingHep33 = {
+    soHieu: '33/2026/TT-BCT', active: true, match: { level: 'HS8', code: '85371019' },
+    moTa: 'Thiết bị điều khiển phòng nổ (Bảng điều khiển, Hộp nút nhấn)', loaiTacDong: 'KIEM_TRA_CHAT_LUONG',
+  };
+  const listingRong33 = {
+    soHieu: '33/2026/TT-BCT', active: true, match: { level: 'HS8', code: '85371019' },
     moTa: 'Tủ bảng điều khiển điện áp dưới 1000V', loaiTacDong: 'KIEM_TRA_CHAT_LUONG',
   };
-  const edgeConBlocking = classifyPolicy('Hàng hóa KTCN nhóm 2 (1182/QĐ-BCT-PL1-2021)', null, [listingHep1182, listingRong1182], [], {});
-  const csEdgeCon = edgeConBlocking.policyLines.find((l) => l.text.includes('1182/QĐ-BCT-PL1-2021'));
+  const edgeConBlocking = classifyPolicy('Hàng hóa KTCN nhóm 2 (33/2026/TT-BCT)', null, [listingHep33, listingRong33], [], {});
+  const csEdgeCon = edgeConBlocking.policyLines.find((l) => !l.source && l.text.includes('33/2026/TT-BCT'));
   check('rào chắn CS_THEO_MO_TA_HEP (cùng soHieu còn listing BLOCKING không hẹp): dòng cs giữ BLOCKING',
     csEdgeCon?.level === 'BLOCKING' && csEdgeCon?.rule !== 'CS_THEO_MO_TA_HEP', csEdgeCon);
 
@@ -184,45 +201,49 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
 
   const r283529 = buildTaxLookup('28352990', { origin: 'CN' });
   const l15Byt = (r283529.policyLines || []).find((l) => l.soHieu === '15/2024/TT-BYT' && l.loaiTacDong === 'KIEM_TRA_ATTP');
+  const r283529Khop = buildTaxLookup('28352990', { origin: 'CN', name: 'Phụ gia thực phẩm INS 340(iii) Trikali phosphat' });
+  const l15BytKhop = (r283529Khop.policyLines || []).find((l) => l.soHieu === '15/2024/TT-BYT' && l.loaiTacDong === 'KIEM_TRA_ATTP');
   check('không cắt cụt dieuKienMoTa trên 28352990 (15/2024/TT-BYT soDong=11, moTaMau=3): ghi rõ (+8 mô tả/dòng khác trong bảng)',
-    l15Byt?.level === 'BLOCKING' && /\(\+8 mô tả\/dòng khác trong bảng\)$/.test(l15Byt?.dieuKienMoTa || ''), l15Byt?.dieuKienMoTa);
+    l15Byt?.level === 'NOTICE' && /\(\+8 mô tả\/dòng khác trong bảng\)$/.test(l15Byt?.dieuKienMoTa || '') && l15BytKhop?.level === 'BLOCKING', l15Byt?.dieuKienMoTa);
 }
 
 // 4. Quét toàn biểu 11.871 mã: OFF sinh SHA-256 ổn định & ON không hạ bất kỳ dòng tên riêng nào
 console.log('4. Quét toàn biểu 11.871 mã (tắt vs bật)');
 {
   const codes = Object.keys(taxData).sort();
-  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+  process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
   const hOff = crypto.createHash('sha256');
   let downgradedTotal = 0;
   let downgradedNamedLine = 0;
   for (const hs of codes) {
     const rec = taxData[hs];
-    delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+    process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
     const off = mapTaxRecord(rec);
     hOff.update(JSON.stringify({ l: off.policyLevel, p: off.policyLines, w: off.warnings }));
-    process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
+    delete process.env.HS_CHINH_SACH_MO_TA_HEP;
     const on = mapTaxRecord(rec);
     const offB = (off.policyLines || []).filter((x) => x.level === 'BLOCKING').length;
     const onB = (on.policyLines || []).filter((x) => x.level === 'BLOCKING').length;
-    if (onB < offB) {
-      downgradedTotal += 1;
-      const ten = String(rec.vn || '').replace(/^[-\s–]+/, '').replace(/\s*[:：.]\s*$/, '').trim();
+    const offL = (off.policyLines || []).filter((x) => x.level === 'BLOCKING' && String(x.rule || '').startsWith('LISTING_')).length;
+    const onL = (on.policyLines || []).filter((x) => x.level === 'BLOCKING' && String(x.rule || '').startsWith('LISTING_')).length;
+    if (onB < offB) downgradedTotal += 1;
+    if (onL < offL) {
+      const ten = String(rec.vn || '').replace(/^[-\s–]+/, '').replace(/\s*\(SEN\)\s*/gi, '').replace(/\s*[:：.]\s*$/, '').trim();
       if (!/^(?:loại\s+)?khác$/iu.test(ten)) downgradedNamedLine += 1;
     }
   }
   delete process.env.HS_CHINH_SACH_MO_TA_HEP;
   const sha = hOff.digest('hex');
   check(`toàn biểu ${codes.length} mã: sinh SHA-256 OFF ổn định (${sha.slice(0, 12)})`, /^[0-9a-f]{64}$/.test(sha));
-  check(`toàn biểu ON: 0 dòng tên riêng bị hạ nhầm (tổng hạ trên dòng chung = ${downgradedTotal} mã)`,
+  check(`toàn biểu ON: 0 dòng danh mục tên riêng bị hạ nhầm (tổng mã có dòng hạ = ${downgradedTotal} mã)`,
     downgradedNamedLine === 0 && downgradedTotal > 0, { downgradedTotal, downgradedNamedLine });
 }
 
 // 5. #2957 Mục 5 — 41/2026/TT-BXD ống/phụ tùng cấp thoát nước & công trình dẫn nước trên dòng chung "Loại khác" (73071900, 73030019)
 console.log('5. #2957 Mục 5: 41/2026/TT-BXD cấp thoát nước / công trình dẫn nước + kiểm ReDoS 40.000 từ');
 {
-  // 5a. Khi cờ TẮT: 73071900 & 73030019 giữ nguyên BLOCKING & không gắn dieuKienMoTa
-  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+  // 5a. Khi cờ TẮT quay lui (off): 73071900 & 73030019 giữ nguyên BLOCKING & không gắn dieuKienMoTa
+  process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
   for (const name of [null, 'Chạc chia 3 khí nén sắt ren 1/4']) {
     const rOff = buildTaxLookup('73071900', { origin: 'CN', name });
     const l41Off = (rOff.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
@@ -232,7 +253,7 @@ console.log('5. #2957 Mục 5: 41/2026/TT-BXD cấp thoát nước / công trìn
   }
 
   // 5b. Khi cờ BẬT: 73071900 & 73030019 hàng công nghiệp/rỗng hạ NOTICE kèm dieuKienMoTa
-  process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
+  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
   for (const name of [null, 'Chạc chia 3 khí nén sắt ren 1/4']) {
     const r7307 = buildTaxLookup('73071900', { origin: 'CN', name });
     const l41 = (r7307.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');

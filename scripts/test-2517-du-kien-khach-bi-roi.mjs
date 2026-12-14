@@ -79,9 +79,10 @@ check('ca 2 ngược: "24 v" còn trong tên chuẩn (24V) ⇒ không nối th�
 // ── Ca 3 (#2517): cờ BYT 19/2024/TT-BYT ở 94054290 ────────────────────────────────────────────────────────────
 const { mapTaxLookup } = require('../lib/tax-mapper.js');
 const dongLH = (hs, o = {}) => (mapTaxLookup(hs, o).policyLines || []).filter((l) => /lưu hành/.test(l.text));
+process.env.HS_NHAN_THIET_BI_Y_TE = 'off';
 const den0 = dongLH('94054290', { productNameVi: 'Bóng đèn LED 9W đui E27' });
-check('ca 3 (L1): cờ HS_NHAN_THIET_BI_Y_TE TẮT ⇒ bóng LED 94054290 vẫn BLOCKING như main', den0.some((l) => l.level === 'BLOCKING') && !den0.some((l) => /nếu hàng là thiết bị y tế/.test(l.text)), den0);
-process.env.HS_NHAN_THIET_BI_Y_TE = 'on';
+check('ca 3 (L1 quay lui): cờ HS_NHAN_THIET_BI_Y_TE=off ⇒ bóng LED 94054290 giữ BLOCKING', den0.some((l) => l.level === 'BLOCKING') && !den0.some((l) => /nếu hàng là thiết bị y tế/.test(l.text)), den0);
+delete process.env.HS_NHAN_THIET_BI_Y_TE;
 const den = dongLH('94054290', { productNameVi: 'Bóng đèn LED 9W đui E27' });
 check('ca 3: bóng LED 94054290 — 19/2024/TT-BYT KHÔNG còn BLOCKING', den.length && den.every((l) => l.level !== 'BLOCKING'), den);
 check('ca 3: dòng nói rõ "nếu hàng là thiết bị y tế" + mô tả bảng', den.some((l) => /nếu hàng là thiết bị y tế/.test(l.text) && /y học/.test(l.text)), den.map((l) => l.text));

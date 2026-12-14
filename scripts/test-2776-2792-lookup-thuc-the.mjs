@@ -50,8 +50,8 @@ const EXPECTED_KEEP_BLOCKING_4 = ['49119990', '84431300', '84431600', '84431900'
 const savedFlag = process.env.HS_CHINH_SACH_IN_DUC_TIEN;
 
 try {
-  // ── 1. lib/tax-lookup.js: Cờ TẮT giữ nguyên hành vi origin/main ─────────────────────────────
-  delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
+  // ── 1. lib/tax-lookup.js: Cờ TẮT quay lui giữ nguyên hành vi cũ ────────────────────────────
+  process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'off';
   const off3920 = buildTaxLookup('39209931', { name: 'Tấm nhựa polyacetal POM' });
   check(
     'TaxLookup (cờ TẮT) 39209931 giữ BLOCKING và vanBanQuanLy có 07/2023/TT-NHNN',

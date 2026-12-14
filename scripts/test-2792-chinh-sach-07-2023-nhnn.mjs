@@ -36,8 +36,8 @@ const lineNhnn = (r) => (r.policyLines || []).find((l) => /07\/2023\/TT-NHNN/i.t
 const savedEnv = process.env.HS_CHINH_SACH_IN_DUC_TIEN;
 
 try {
-  // ── Ca 1: TẮT mặc định = như origin/main ────────────────────────────────────────────────────────
-  delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
+  // ── Ca 1: TẮT quay lui (HS_CHINH_SACH_IN_DUC_TIEN=off) ───────────────────────────────────────────
+  process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'off';
   const tOff = buildTaxLookup('39209931');
   const nhnnOff = lineNhnn(tOff);
   check(
@@ -51,8 +51,8 @@ try {
     nhnnOff,
   );
 
-  // ── Ca 2: BẬT HS_CHINH_SACH_IN_DUC_TIEN=on trên 39209931 không kèm hangText in tiền ────────────
-  process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'on';
+  // ── Ca 2: BẬT mặc định trên 39209931 không kèm hangText in tiền ─────────────────────────────────
+  delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
   const tOn = buildTaxLookup('39209931');
   const nhnnOn = lineNhnn(tOn);
   check(
@@ -91,9 +91,9 @@ try {
   const unexpectedChanged = [];
 
   for (const row of allRows) {
-    delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
+    process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'off';
     const cOff = classifyPolicy(row.cs, null);
-    process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'on';
+    delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
     const cOn = classifyPolicy(row.cs, null);
 
     const hasRule = (cOn.policyLines || []).some((l) => l.rule === 'CS_CO_SO_IN_DUC_TIEN');
@@ -125,9 +125,9 @@ try {
   const broken20 = [];
 
   for (const hs of EXPECTED_ALL_20) {
-    delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
+    process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'off';
     const bOff = buildTaxLookup(hs);
-    process.env.HS_CHINH_SACH_IN_DUC_TIEN = 'on';
+    delete process.env.HS_CHINH_SACH_IN_DUC_TIEN;
     const bOn = buildTaxLookup(hs);
 
     const lnOn = lineNhnn(bOn);

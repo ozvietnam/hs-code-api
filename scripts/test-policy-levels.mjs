@@ -99,8 +99,10 @@ check('cấm nhập chỉ hàng đã qua sử dụng → Lưu ý', classifyPolic
 check('cắt giảm kiểm tra → Thông tin', classifyPolicy('', {}, [L({ loaiTacDong: 'CAT_GIAM_KIEM_TRA' })]).policyLevel === 'INFO');
 check('trùng văn bản+thủ tục: bỏ dòng khớp nhóm khi đã khớp 8 số', listingLines([L({}), L({ match: { level: 'HS6', code: '853669' } })]).length === 1);
 check('cờ: hợp quy → requiresInspection', listingLines([L({})])[0].flag === 'requiresInspection');
-const s99 = mapTaxLookup('85366999');
-check('/api/tax 85366999: BLOCKING + requiresInspection (từ danh mục 36/2026)', s99.policyLevel === 'BLOCKING' && s99.hasActionablePolicy && s99.warnings?.requiresInspection === true, JSON.stringify([s99.policyLevel, s99.warnings?.requiresInspection]));
+const s99Empty = mapTaxLookup('85366999');
+check('/api/tax 85366999 (không tên hàng): NOTICE + chưa requiresInspection (danh mục hẹp 36/2026)', s99Empty.policyLevel === 'NOTICE' && !s99Empty.hasActionablePolicy && s99Empty.warnings?.requiresInspection === false, JSON.stringify([s99Empty.policyLevel, s99Empty.warnings?.requiresInspection]));
+const s99 = mapTaxLookup('85366999', { productNameVi: 'Ổ cắm điện dùng trong gia đình 16A' });
+check('/api/tax 85366999 (đúng tên hàng ổ cắm điện gia đình): BLOCKING + requiresInspection (36/2026)', s99.policyLevel === 'BLOCKING' && s99.hasActionablePolicy && s99.warnings?.requiresInspection === true, JSON.stringify([s99.policyLevel, s99.warnings?.requiresInspection]));
 
 const g = mapTaxLookup('25041000');
 check('cờ AI không căn cứ (than chì, tiêu chuẩn XK) bị gỡ, ghi flagsWithoutBasis', g.hasActionablePolicy === false && g.warnings?.requiresInspection === false && (g.warnings?.flagsWithoutBasis || []).includes('requiresInspection'), JSON.stringify([g.policyLevel, g.warnings?.flagsWithoutBasis]));
@@ -325,10 +327,10 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify({ allCount, orphanCount, orphanBadBasis, orphanBadFlag, orphanBadChem }),
   );
   check(
-    `#1830 toàn biểu: 326/326 mã orphan không BLOCKING có severity=LOW; 41/41 mã orphan BLOCKING giữ nguyên severity`,
-    orphanNonBlockingCount === 326
+    `#1830 toàn biểu: 329/329 mã orphan không BLOCKING có severity=LOW; 38/38 mã orphan BLOCKING giữ nguyên severity`,
+    orphanNonBlockingCount === 329
       && orphanNonBlockingBadSev === 0
-      && orphanBlockingCount === 41
+      && orphanBlockingCount === 38
       && orphanBlockingBadSev === 0,
     JSON.stringify({ orphanNonBlockingCount, orphanNonBlockingBadSev, orphanBlockingCount, orphanBlockingBadSev }),
   );

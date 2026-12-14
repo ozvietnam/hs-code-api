@@ -119,15 +119,16 @@ check('legal-docs: có 1310/QĐ-BCT ACTIVE, chương 17, verified, 6 mã',
   l1310?.status === 'ACTIVE' && l1310.verified === true && l1310.citedInHsCount === 6 && l1310.effectiveDate === '2026-06-16', l1310);
 check('thư viện riêng không lệch tình trạng với sổ cộng đồng', libraryConflicts(listDocs()).length === 0, libraryConflicts(listDocs()).map((x) => x.code));
 
-// 7. Phiên bản biểu thuế v5-2026-12-05-pvtm: khớp checksum + trùng byte tax.json; v4 -> v5 chỉ đổi cột cs của đúng 49 mã (+ 26140010 từ #1987)
+// 7. Phiên bản biểu thuế v5-2026-12-05-pvtm: còn trong sổ phiên bản, khớp checksum; v4 -> v5 chỉ đổi cột cs của đúng 49 mã (+ 26140010 từ #1987)
+// (Từ v6-2026-12-14-sua-co-so, v5 không còn là bản current — phép kiểm "current trùng tax.json" chuyển sang scripts/test-3084-chinh-sach-mo-ta-hep-va-het-hieu-luc.mjs.)
 const idx = loadIndex();
-const cur = idx.versions.find((v) => v.id === idx.current);
-check('versions: current = v5-2026-12-05-pvtm, 11.871 dòng', cur?.id === 'v5-2026-12-05-pvtm' && cur?.rowCount === 11871, cur);
+const cur = idx.versions.find((v) => v.id === 'v5-2026-12-05-pvtm');
+check('versions: còn v5-2026-12-05-pvtm, 11.871 dòng', cur?.id === 'v5-2026-12-05-pvtm' && cur?.rowCount === 11871, cur);
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const fV5 = `data/versions/${cur?.file}`;
 const fV4 = 'data/versions/tax-2026-11-21-pvtm.json';
 if (cur && fs.existsSync(fV5) && fs.existsSync(fV4)) {
-  check('snapshot v5 khớp checksum + trùng byte tax.json', cur.checksum === `sha256:${sha(fV5)}` && sha(fV5) === sha('data/tax.json'));
+  check('snapshot v5 khớp checksum', cur.checksum === `sha256:${sha(fV5)}`);
   const a = JSON.parse(fs.readFileSync(fV4, 'utf8'));
   const b = JSON.parse(fs.readFileSync(fV5, 'utf8'));
   const doiCs = [];
