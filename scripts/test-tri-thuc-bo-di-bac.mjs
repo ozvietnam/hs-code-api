@@ -25,7 +25,12 @@ const {
 const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 const { goiBac } = require('../lib/tri-thuc/goi-bac');
 const { kiemVet } = require('../lib/tri-thuc/kiem-vet');
+const { lamSachPhanTram, laToaDoLuat } = require('../lib/tri-thuc/bo-di-bac/nen-tang');
+const { moSoCa, nhanTraLoi } = require('../lib/tri-thuc/hoi-thoai');
+const { chayMotLuotHoiThoai } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
+const { traLoiTienTri } = require('../lib/tri-thuc/khach-gia-lap');
 
+const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const RE_KY_TU_PHAN_TRAM = new RegExp('\\u0025');
 
 let passed = 0;
@@ -1015,6 +1020,160 @@ await test('30. Cổng (c) QT #1830: 3 bảng bậc 4 (15 nhóm) đều DUNG_HOI
   assert.ok(Array.isArray(kq.cauHoi[0].canCuCau) && kq.cauHoi[0].canCuCau.length >= 4);
   assert.ok(kq.cauHoi[0].canCuCau.every((cc) => chu(cc.idCau) != null));
   assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
+});
+
+await test('31. Hồi quy N3 (#3061): giữ nguyên văn ký tự phần trăm trong vet qua diBacPhanLoai và chốt trọn luồng cầu nối + luật dừng S7', async () => {
+  const chu22071000 = chu('bieu:22071000');
+  assert.equal(typeof chu22071000, 'string');
+  assert.equal(chu22071000.includes(KY_TU_PHAN_TRAM), true, 'dòng biểu thuế bieu:22071000 phải thực sự chứa ký tự phần trăm');
+  const chu040210 = chu('bieu:040210');
+  assert.equal(typeof chu040210, 'string');
+  assert.equal(chu040210.includes(KY_TU_PHAN_TRAM), true, 'phân nhóm bieu:040210 (cha của 04021091) phải thực sự chứa ký tự phần trăm');
+
+  // Kiểm trực tiếp qua diBacPhanLoai trên 22071000
+  const kqDiBac = await diBacPhanLoai(
+    { nhom4DauVao: '2207', tenHang: 'Cồn etylic chưa biến tính nồng độ 96 phần trăm', duKien: { chonNut: '22071000' } },
+    { kemRuiRo: false, dungPheu7Kenh: true },
+  );
+  assert.equal(kqDiBac.trangThai, TRANG_THAI_H4.CHOT);
+  assert.equal(kqDiBac.maChot, '22071000');
+  assert.equal(
+    kqDiBac.vet.some((b) => (b.trich || []).some((t) => String(t.cau || '').includes(KY_TU_PHAN_TRAM))),
+    true,
+    'vet đi ra từ diBacPhanLoai phải giữ nguyên văn ký tự phần trăm của biểu thuế',
+  );
+  const kvDiBac = kiemVet({ vet: kqDiBac.vet });
+  assert.equal(kvDiBac.dat, true, `kiemVet sau diBacPhanLoai phải đạt, thực tế: ${JSON.stringify(kvDiBac.goiY)}`);
+  assert.equal(kvDiBac.sai, 0);
+
+  // Kiểm trọn luồng cầu nối S7 + luật dừng S7 (moSoCa -> chayMotLuotHoiThoai -> traLoiTienTri -> nhanTraLoi)
+  const cacCaS7 = [
+    { ma8: '22071000', loiKhach: 'Cồn etylic chưa biến tính' },
+    { ma8: '04021091', loiKhach: 'Bột sữa nâu (Caramelised milk powder)' },
+  ];
+  for (const ca of cacCaS7) {
+    let soCa = moSoCa({
+      maLuot: `n3-${ca.ma8}`,
+      kenh: 'ERP',
+      nguoiTraLoi: 'KHACH_GIA_LAP',
+      loiKhach: ca.loiKhach,
+    });
+    let loiRaCuoi = null;
+    let kqCuoi = null;
+    for (let luot = 0; luot < 6; luot += 1) {
+      const kqLuot = await chayMotLuotHoiThoai(soCa, {
+        dauVaoBoSung: { nhom4DauVao: ca.ma8.slice(0, 4) },
+        diBacOpts: { kemRuiRo: false, dungPheu7Kenh: true },
+      });
+      soCa = kqLuot.soCa;
+      loiRaCuoi = kqLuot.loiRa;
+      kqCuoi = kqLuot.ketQuaBoDiBac;
+      if (loiRaCuoi.loai !== 'DUNG_HOI') break;
+      const phanHoi = traLoiTienTri(loiRaCuoi.cauHoi, { maDung: ca.ma8 });
+      soCa = nhanTraLoi(soCa, { loiKhach: phanHoi.loiKhach, duKien: phanHoi.duKien });
+    }
+    assert.ok(kqCuoi && Array.isArray(kqCuoi.vet) && kqCuoi.vet.length >= 2);
+    assert.equal(
+      kqCuoi.vet.some((b) => (b.trich || []).some((t) => String(t.cau || '').includes(KY_TU_PHAN_TRAM))),
+      true,
+      `vet của ca ${ca.ma8} phải giữ nguyên văn ký tự phần trăm`,
+    );
+    const kvS7 = kiemVet({ vet: soCa.vet });
+    assert.equal(kvS7.dat, true, `kiemVet(soCa.vet) của ca ${ca.ma8} phải đạt`);
+    assert.equal(kvS7.sai, 0);
+    assert.equal(loiRaCuoi?.loai, 'CHOT', `luật dừng S7 phải trả CHOT cho ${ca.ma8}, thực tế: ${JSON.stringify(loiRaCuoi)}`);
+    assert.equal(loiRaCuoi?.maChot, ca.ma8);
+  }
+});
+
+await test('32. Ca ngược N3 (#3061 R2): chỉ giữ nguyên văn lá trích luật có toạ độ, làm sạch mọi chữ khách/máy viết và không chia sẻ tham chiếu', async () => {
+  // 1. Gọi thật diBacPhanLoai với chữ khách chứa ký tự phần trăm: ketQuaB0.nguonChungCo[0].trich phải sạch 0 ký tự phần trăm
+  const kqB0 = await diBacPhanLoai(
+    { tenHang: `Động cơ bước NEMA 23 hiệu suất 95${KY_TU_PHAN_TRAM}` },
+    { kemRuiRo: false, dungPheu7Kenh: false },
+  );
+  assert.ok(Array.isArray(kqB0.ketQuaB0?.nguonChungCo) && kqB0.ketQuaB0.nguonChungCo.length >= 1);
+  assert.equal(kqB0.ketQuaB0.nguonChungCo[0].trich, 'Động cơ bước NEMA 23 hiệu suất 95 phần trăm');
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(kqB0.ketQuaB0.nguonChungCo[0].trich), false);
+  assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqB0)), false);
+
+  // 2. Kiểm laToaDoLuat và lamSachPhanTram theo từng trường lá
+  assert.equal(laToaDoLuat('bieu:040120'), true);
+  assert.equal(laToaDoLuat('phan:XVI:cg:1:a'), true);
+  assert.equal(laToaDoLuat('gir:1#1'), true);
+  assert.equal(laToaDoLuat('khongPhaiToaDo'), false);
+  assert.equal(laToaDoLuat(''), false);
+
+  const cauLuatCoPhanTram = `Hàm lượng chất béo trên 1${KY_TU_PHAN_TRAM} nhưng không quá 6${KY_TU_PHAN_TRAM}`;
+  const chuoiMayViet = `Độ tin cậy 95${KY_TU_PHAN_TRAM} và thuế suất 10${KY_TU_PHAN_TRAM}`;
+  assert.equal(lamSachPhanTram(chuoiMayViet), 'Độ tin cậy 95 phần trăm và thuế suất 10 phần trăm');
+
+  const dauVao = {
+    noiDung: `Cần xác nhận nồng độ có trên 80${KY_TU_PHAN_TRAM} không?`,
+    lyDo: `Chưa rõ hàm lượng 1.5${KY_TU_PHAN_TRAM}`,
+    lyDoDung: `Thiếu dữ kiện ngưỡng 50${KY_TU_PHAN_TRAM}`,
+    canhBao: `Chênh lệch thuế 15${KY_TU_PHAN_TRAM}`,
+    reviewReasons: [`Tiền lệ lệch mức 20${KY_TU_PHAN_TRAM}`],
+    nguonChungCo: [{ nguon: 'moTaKhach', trich: `Động cơ bước NEMA 23 hiệu suất 95${KY_TU_PHAN_TRAM}` }],
+    vet: [{
+      bac: 6,
+      chon: 'bieu:040120',
+      lyDo: `Chọn theo ngưỡng béo trên 1${KY_TU_PHAN_TRAM}`,
+      trich: [{ id: 'bieu:040120', cau: cauLuatCoPhanTram }],
+    }],
+    trich: [{ id: 'bieu:040120', cau: cauLuatCoPhanTram }],
+    nguyenVan: cauLuatCoPhanTram,
+    canCuCau: [{ idCau: 'bieu:040120', nguyenVan: cauLuatCoPhanTram, trich: cauLuatCoPhanTram }],
+    kiemVet: {
+      dat: true,
+      trich: [{ id: 'bieu:040120', nguyenVan: cauLuatCoPhanTram }],
+      chuLuat: {
+        'bieu:040120': cauLuatCoPhanTram,
+        khongPhaiToaDo: `Ghi chú máy mức 50${KY_TU_PHAN_TRAM}`,
+      },
+    },
+    canCu: { idCau: 'bieu:040120', lyDo: `Đối chiếu mức 1${KY_TU_PHAN_TRAM}` },
+    canCuPhapLy: {
+      ghiChu: `Thuế suất ưu đãi 10${KY_TU_PHAN_TRAM}`,
+      trich: `Văn bản không gắn toạ độ mức 10${KY_TU_PHAN_TRAM}`,
+    },
+    trichDan: [{ idCau: 'bieu:040120', nguyenVan: cauLuatCoPhanTram, trich: cauLuatCoPhanTram }],
+  };
+
+  const kq = lamSachPhanTram(dauVao);
+
+  // Làm sạch 0x25 ở mọi chuỗi máy/khách viết và khoá không có toạ độ
+  assert.equal(kq.noiDung, 'Cần xác nhận nồng độ có trên 80 phần trăm không?');
+  assert.equal(kq.lyDo, 'Chưa rõ hàm lượng 1.5 phần trăm');
+  assert.equal(kq.lyDoDung, 'Thiếu dữ kiện ngưỡng 50 phần trăm');
+  assert.equal(kq.canhBao, 'Chênh lệch thuế 15 phần trăm');
+  assert.deepEqual(kq.reviewReasons, ['Tiền lệ lệch mức 20 phần trăm']);
+  assert.equal(kq.vet[0].lyDo, 'Chọn theo ngưỡng béo trên 1 phần trăm');
+  assert.equal(kq.canCu.lyDo, 'Đối chiếu mức 1 phần trăm');
+  assert.equal(kq.canCuPhapLy.ghiChu, 'Thuế suất ưu đãi 10 phần trăm');
+  assert.equal(kq.canCuPhapLy.trich, 'Văn bản không gắn toạ độ mức 10 phần trăm');
+  assert.equal(kq.nguonChungCo[0].trich, 'Động cơ bước NEMA 23 hiệu suất 95 phần trăm');
+  assert.equal(kq.kiemVet.chuLuat.khongPhaiToaDo, 'Ghi chú máy mức 50 phần trăm');
+
+  // Giữ nguyên văn ở mọi lá trích luật có toạ độ luật thật hoặc lá nguyenVan
+  assert.equal(kq.vet[0].trich[0].cau, cauLuatCoPhanTram);
+  assert.equal(kq.trich[0].cau, cauLuatCoPhanTram);
+  assert.equal(kq.nguyenVan, cauLuatCoPhanTram);
+  assert.equal(kq.canCuCau[0].nguyenVan, cauLuatCoPhanTram);
+  assert.equal(kq.canCuCau[0].trich, cauLuatCoPhanTram);
+  assert.equal(kq.kiemVet.chuLuat['bieu:040120'], cauLuatCoPhanTram);
+  assert.equal(kq.kiemVet.trich[0].nguyenVan, cauLuatCoPhanTram);
+  assert.equal(kq.trichDan[0].nguyenVan, cauLuatCoPhanTram);
+  assert.equal(kq.trichDan[0].trich, cauLuatCoPhanTram);
+
+  // 3. Không chia sẻ tham chiếu (0 mutable aliasing)
+  assert.notEqual(kq, dauVao);
+  assert.notEqual(kq.vet, dauVao.vet);
+  assert.notEqual(kq.vet[0], dauVao.vet[0]);
+  assert.notEqual(kq.vet[0].trich, dauVao.vet[0].trich);
+  assert.notEqual(kq.vet[0].trich[0], dauVao.vet[0].trich[0]);
+  assert.notEqual(kq.kiemVet, dauVao.kiemVet);
+  assert.notEqual(kq.kiemVet.chuLuat, dauVao.kiemVet.chuLuat);
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);
