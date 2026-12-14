@@ -246,6 +246,9 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
     kiem('haChotKhiKhachNhanDang: mã chốt nằm ngoài nhóm khách đã chọn là hai nguồn trái nhau, chuyển chuyên gia', lech.loiRa.loai === 'CHUYEN_GIA' && lech.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && lech.soCa.ghepChuoi.haChot === 'MAU_THUAN_NHAN_DANG_NHOM');
     const khongND = { soCa: a1.soCa, loiRa: { loai: 'CHOT', maChot: '84842000' }, ketQuaBoDiBac: null };
     kiem('haChotKhiKhachNhanDang: ca không có lựa chọn nhận dạng thì lối ra chốt giữ nguyên; lối ra khác chốt giữ nguyên', G.haChotKhiKhachNhanDang(khongND) === khongND && G.haChotKhiKhachNhanDang(b1) === b1);
+    const chiKhong = traLoi(a1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO);
+    const haKhong = G.haChotKhiKhachNhanDang({ soCa: chiKhong, loiRa: { loai: 'CHOT', maChot: '84798900' } });
+    kiem('haChotKhiKhachNhanDang: khách chỉ mới nói không mô tả nào thì mã chốt cũng bị hạ, điều kiện là chữ của nhóm chứa mã', haKhong.loiRa.loai === 'CO_DIEU_KIEN' && haKhong.loiRa.dapAnDieuKien[0].ma === '84798900' && haKhong.loiRa.dapAnDieuKien[0].neu[0].khoa === K1 && haKhong.loiRa.dapAnDieuKien[0].neu[0].giaTri === ND.KHONG_MO_TA_NAO && haKhong.loiRa.dapAnDieuKien[0].neu[0].dienGiai === ND.chuNhom('8479') && haKhong.loiRa.dapAnDieuKien[0].canCuCau[0].idCau === 'bieu:8479');
     const kr = traLoi(a1.soCa, K1, 'KHONG_RO', 'Không rõ');
     kiem('haChotKhiKhachNhanDang: câu nhận dạng khách trả lời không rõ không tính là đã chọn nhóm', G.haChotKhiKhachNhanDang({ soCa: kr, loiRa: { loai: 'CHOT', maChot: '84842000' } }).loiRa.loai === 'CHOT');
   }
@@ -256,6 +259,13 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   kiem('không mô tả nào: các nhóm đã vào cửa sổ giữ nguyên ở đầu, máy hỏi câu nhận dạng của cửa sổ mới', c1.soCa.ghepChuoi.docDau.join() === PHOT.join() && c1.loiRa.loai === 'DUNG_HOI' && c1.loiRa.cauHoi.length === 1 && c1.loiRa.cauHoi[0].khoa === K2 && c1.soCa.ghepChuoi.choXet.length === 0);
   const c2 = await bat(traLoi(c1.soCa, K2, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
   kiem('không mô tả nào tới hết thứ tự đọc: hết ứng viên, chuyển chuyên gia, không giả vờ còn nhóm', c2.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && c2.soCa.ungVien.conSong.length === 0 && c2.loiRa.loai === 'CHUYEN_GIA' && c2.soCa.ungVien.biLoai.length === PHOT.length);
+  {
+    // Thứ tự đọc sáu nhóm: khách gạt năm nhóm đầu thì còn đúng một nhóm, không có gì để hỏi nhận dạng. Nhóm đó KHÔNG được chốt.
+    const sau = PHOT.slice(0, 6);
+    const r1 = await bat(p0, sau);
+    const r2 = await bat(traLoi(r1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO), sau);
+    kiem('không mô tả nào, còn đúng một nhóm chờ xét: nhóm đó đi tiếp nhưng lối ra không bao giờ là chốt', r1.loiRa.cauHoi[0].luaChon.at(-1).giu.join() === '8479' && r2.soCa.ghepChuoi.nhom4 === '8479' && r2.loiRa.loai !== 'CHOT');
+  }
   const c3 = await bat(traLoi(c1.soCa, K2, 'NHOM_8451', 'Mô tả thứ hai'));
   kiem('chọn nhóm ở cửa sổ thứ hai: nhóm đó được cô lập, cả cửa sổ đầu vẫn nằm trong phần bị loại', c3.soCa.ghepChuoi.nhom4 === '8451' && c3.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && [...PHOT.slice(0, 5), '8479'].every((m) => c3.soCa.ungVien.biLoai.some((x) => x.ma === m)));
 

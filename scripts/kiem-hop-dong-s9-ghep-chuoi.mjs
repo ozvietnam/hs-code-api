@@ -117,8 +117,9 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
     if (guiDi.some((c) => chuDaHoi.some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
     if (guiDi.some((c, i) => guiDi.slice(0, i).some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
   }
-  // G11: ca có lựa chọn nhận dạng nhóm đứng được thì không được chốt. Tính độc lập với mô-đun, từ dữ kiện của sổ ca.
-  const khachDaChonNhom = mang(soCa.duKien).some((d) => d && dungDuoc.has(String(d.khoa)) && String(d.khoa).startsWith('nhanDangNhom:') && String(d.giaTri).startsWith('NHOM_'));
+  // G11: ca có câu trả lời nhận dạng nhóm đứng được (chọn một nhóm, hoặc "không mô tả nào") thì không được chốt. Tính độc lập
+  // với mô-đun, từ dữ kiện của sổ ca.
+  const khachDaChonNhom = mang(soCa.duKien).some((d) => d && dungDuoc.has(String(d.khoa)) && String(d.khoa).startsWith('nhanDangNhom:') && (String(d.giaTri).startsWith('NHOM_') || String(d.giaTri) === 'KHONG_MO_TA_NAO'));
   if (kq.loiRa && kq.loiRa.loai === 'CHOT' && khachDaChonNhom) them('CHOT_KHI_KHACH_NHAN_DANG');
   if (kq.loiRa && kq.loiRa.loai === 'CHOT' && !(['BAC_6_8', 'BO_DI_BAC_CHOT'].includes(g.chang) && Number(uv.bac) === 8 && Number(soCa.bacDaChungMinh) === 8 && mang(soCa.vet).length > 0)) them('TU_CHOT');
   // Câu trả lời câu đóng chỉ được làm cửa sổ TRƯỢT THÊM: các nhóm đã từng vào cửa sổ phải giữ nguyên, đúng thứ tự, ở đầu danh sách.
@@ -225,6 +226,8 @@ const SUA = {
   'pc-14': (r) => { r.loiRa.cauHoi[0].luaChon.at(-1).giu = ['9999']; },
   // G11: chốt thẳng mã 8 số dù nhóm do khách nhận dạng.
   'pc-15': (r) => { r.loiRa = { loai: 'CHOT', maChot: r.loiRa.dapAnDieuKien[0].ma }; },
+  // G11: chốt ở ca mà khách chỉ mới nói "không mô tả nào" (nhóm còn lại do lời khách dựng nên).
+  'pc-16': (r) => { r.loiRa = { loai: 'CHOT', maChot: '84798900' }; },
 };
 kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 for (const p of phanChung) {
