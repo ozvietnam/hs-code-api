@@ -5,7 +5,8 @@ import './test-isolate-data.mjs';
  * #2794 (Mô đun mở rộng/định vị PLC 8537.10.19/8537.10.12 vs 8538.90.19),
  * #2791 (MT-049 nối tiền lệ 504/TB-TCHQ),
  * #2824 (Mục 2a/2b/7b: công tắc thyristor EL-21, bộ điều tốc MD-11, conflicts và tienLeAnhEmCungTieuDe),
- * #2957 (Mục 9: cảnh báo cặp mã dễ nhầm sống nhóm 7307 phụ kiện ghép nối ống sắt/thép/gang vs van 8481).
+ * #2957 (Mục 9: cảnh báo cặp mã dễ nhầm sống nhóm 7307 phụ kiện ghép nối ống sắt/thép/gang vs van 8481),
+ * #2956 & #2958 (cảnh báo cụm mã dễ nhầm sống 96162000, cụm 8412 và sửa mã chết 84129000/84798999).
  * Thuần dữ liệu cục bộ, không gọi mạng hay LLM.
  */
 import fs from 'node:fs';
@@ -72,8 +73,9 @@ for (const k of newConflictKeys) {
 }
 check('conflicts.json[85371012] đã bổ sung 85389019', Boolean(conflicts['85371012']?.confusedWith?.includes('85389019')));
 const c3926 = conflicts['39269099']?.confusedWith || [];
-check('conflicts.json[39269099] giữ đủ mã cũ và thêm 39209931 + 39169029',
-  ['39249090', '39239090', '39259000', '40169990', '84879000', '39209931', '39169029'].every((m) => c3926.includes(m)), JSON.stringify(c3926));
+check('conflicts.json[39269099] thay mã chết 40169990 thành 40169999, giữ đủ mã sống cũ và thêm 39209931 + 39169029 + 96162000',
+  !c3926.includes('40169990')
+  && ['39249090', '39239090', '39259000', '40169999', '84879000', '39209931', '39169029', '96162000'].every((m) => c3926.includes(m)), JSON.stringify(c3926));
 
 // 5. Cửa A (Ch.85 & Ch.94)
 const tt94 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'thuc-the', 'nguon', 'ten-thi-truong-94.json'), 'utf8'));
@@ -285,6 +287,108 @@ const rPrefix7307 = await callDataset({ resource: 'conflicts', hs: '7307' });
 check('[Ca âm tính] /api/conflicts?hs=7307 (tiền tố 4 số, endpoint chỉ tra khóa 8 số) trả 404 found=false',
   rPrefix7307.status === 404 && rPrefix7307.body.found === false,
   JSON.stringify({ status: rPrefix7307.status, body: rPrefix7307.body }));
+
+// 11. #2956 & #2958: cụm mã dễ nhầm sống 96162000 + 8412* + chiếu ngược 39269099 (xóa sạch mã chết 84129000/84798999/40169990)
+const precedentsJson = require(path.join(ROOT, 'data', 'precedents.json'));
+const keys2956_2958 = ['39269099', '84122100', '84122900', '84123100', '84123900', '84129090', '96162000'];
+for (const k of keys2956_2958) {
+  const c = conflicts[k];
+  const cw = Array.isArray(c?.confusedWith) ? c.confusedWith : [];
+  const rv = Array.isArray(c?.reasonsVi) ? c.reasonsVi : [];
+  const precs = Array.isArray(c?.precedents) ? c.precedents : [];
+  const realTbNums = new Set((precedentsJson[k] || []).map((p) => p.tbTchqNumber));
+  const precsHopLe = precs.every((p) => p && realTbNums.has(p.tbTchqNumber) && p.determinedHsCode === k);
+  const hopLe = Boolean(
+    tax[k]
+    && c
+    && c.hsCode === k
+    && c.riskLevel === 'ORANGE'
+    && cw.length >= 4
+    && new Set(cw).size === cw.length
+    && !cw.includes(k)
+    && cw.every((m) => /^\d{8}$/.test(m) && Boolean(tax[m]))
+    && rv.length === cw.length
+    && rv.every((r) => typeof r === 'string' && r.length > 20 && !r.includes(kyTuPhanTram))
+    && precsHopLe,
+  );
+  check(`#2956/#2958 conflicts.json[${k}] toàn mã 8 số sống trong tax.json, lý do 1-1 sạch ký tự phần trăm, tiền lệ thật`,
+    hopLe,
+    JSON.stringify({ cwLen: cw.length, rvLen: rv.length, dead: cw.filter((m) => !tax[m]), precsHopLe }));
+}
+
+const c841231 = conflicts['84123100'];
+check('#2958 conflicts.json[84123100] xóa sạch mã chết 84129000/84798999, thay 84129090/84798970 và đủ mã thực chiến',
+  Boolean(c841231)
+  && !c841231.confusedWith.includes('84129000')
+  && !c841231.confusedWith.includes('84798999')
+  && c841231.reasonsVi.every((r) => !/8412\.?90\.?00|8479\.?89\.?99/.test(r))
+  && /37,5\s*W/.test(c841231.reasonsVi[6] || '')
+  && ['84122100', '84123900', '84129090', '84798970', '84812090', '84818099', '85011099', '40169390'].every((m) => c841231.confusedWith.includes(m))
+  && ['504/TB-TCHQ', '757/TB-TCHQ'].every((tb) => c841231.precedents.some((p) => p.tbTchqNumber === tb)),
+  JSON.stringify({ cw: c841231?.confusedWith, tb: c841231?.precedents?.map((p) => p.tbTchqNumber) }));
+
+check('#2958 cụm 84122100 / 84122900 / 84123900 / 84129090 đủ ranh giới đối chiếu, chuẩn GIR 6 (8409.99/84.08, 8501.10 <= 37,5 W) và tiền lệ 869/TB-TCHQ',
+  ['84123100', '84122900', '84129090', '85011099', '40169390'].every((m) => conflicts['84122100']?.confusedWith?.includes(m))
+  && /37,5\s*W/.test(conflicts['84122100']?.reasonsVi?.[3] || '')
+  && conflicts['84122100']?.precedents?.some((p) => p.tbTchqNumber === '869/TB-TCHQ')
+  && ['84122100', '84123900', '84129090', '84136090'].every((m) => conflicts['84122900']?.confusedWith?.includes(m))
+  && ['84123100', '84122900', '84129090', '84812090', '84818099'].every((m) => conflicts['84123900']?.confusedWith?.includes(m))
+  && ['84123100', '84122100', '40169390', '84842000', '84099977'].every((m) => conflicts['84129090']?.confusedWith?.includes(m))
+  && /84\.08/.test(conflicts['84129090']?.reasonsVi?.[4] || '')
+  && /8409\.91/.test(conflicts['84129090']?.reasonsVi?.[4] || '')
+  && /50 mm/.test(conflicts['84129090']?.reasonsVi?.[4] || '')
+  && /155 mm/.test(conflicts['84129090']?.reasonsVi?.[4] || ''));
+
+const c9616 = conflicts['96162000'];
+const c3926Sau = conflicts['39269099'];
+check('#2956 conflicts.json[96162000] đối chiếu đủ 39249090/39269099/40161090/40169999/96033000 và chiếu ngược 39269099 sạch mã chết 40169990',
+  Boolean(c9616)
+  && ['39249090', '39269099', '40161090', '40169999', '96033000'].every((m) => c9616.confusedWith.includes(m))
+  && !c9616.confusedWith.includes('40169990')
+  && c9616.reasonsVi.some((r) => /96\.16 mục \(4\)/.test(r))
+  && /cao su lưu hóa không xốp/i.test(c9616.reasonsVi[3] || '')
+  && !/mút cao su/i.test(c9616.reasonsVi[3] || '')
+  && Boolean(c3926Sau)
+  && !c3926Sau.confusedWith.includes('40169990')
+  && c3926Sau.reasonsVi.every((r) => !/4016\.?99\.?90/.test(r))
+  && ['39249090', '39239090', '39259000', '40169999', '84879000', '39209931', '39169029', '96162000'].every((m) => c3926Sau.confusedWith.includes(m))
+  && c3926Sau.reasonsVi.length === c3926Sau.confusedWith.length
+  && c3926Sau.reasonsVi.every((r) => !r.includes(kyTuPhanTram)),
+  JSON.stringify({ c9616: c9616?.confusedWith, c3926: c3926Sau?.confusedWith }));
+
+for (const hs of keys2956_2958) {
+  const r = await callDataset({ resource: 'conflicts', hs });
+  check(`#2956/#2958 /api/conflicts?hs=${hs} trả 200 found=true đủ confusedWith sống và reasonsVi`,
+    r.status === 200
+    && r.body.found === true
+    && r.body.hsCode === hs
+    && Array.isArray(r.body.confusedWith)
+    && r.body.confusedWith.length >= 4
+    && r.body.confusedWith.every((m) => Boolean(tax[m]))
+    && Array.isArray(r.body.reasonsVi)
+    && r.body.reasonsVi.length === r.body.confusedWith.length,
+    JSON.stringify({ status: r.status, found: r.body.found, len: r.body.confusedWith?.length }));
+}
+
+const r3926Conf = await callDataset({ resource: 'conflicts', hs: '39269099' });
+check('#2956 /api/conflicts?hs=39269099 trả 200 found=true kèm chiếu ngược 96162000 và không còn mã chết 40169990',
+  r3926Conf.status === 200
+  && r3926Conf.body.found === true
+  && Array.isArray(r3926Conf.body.confusedWith)
+  && !r3926Conf.body.confusedWith.includes('40169990')
+  && r3926Conf.body.confusedWith.includes('40169999')
+  && r3926Conf.body.confusedWith.includes('96162000'),
+  JSON.stringify({ status: r3926Conf.status, cw: r3926Conf.body.confusedWith }));
+
+const rDead84129000 = await callDataset({ resource: 'conflicts', hs: '84129000' });
+check('[Ca âm tính] /api/conflicts?hs=84129000 (mã chết đã loại bỏ) trả 404 found=false',
+  rDead84129000.status === 404 && rDead84129000.body.found === false,
+  JSON.stringify({ status: rDead84129000.status, body: rDead84129000.body }));
+
+const rPrefix9616 = await callDataset({ resource: 'conflicts', hs: '9616' });
+check('[Ca âm tính] /api/conflicts?hs=9616 (tiền tố 4 số, endpoint chỉ tra khóa 8 số) trả 404 found=false',
+  rPrefix9616.status === 404 && rPrefix9616.body.found === false,
+  JSON.stringify({ status: rPrefix9616.status, body: rPrefix9616.body }));
 
 console.log(`\ntest-2792-2794-2791-cap-de-nham: ${passed}/${passed + failed} ca dat`);
 if (failed > 0) process.exit(1);
