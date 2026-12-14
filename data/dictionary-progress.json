@@ -45,9 +45,9 @@
       "leafCount": 9,
       "table": true,
       "rules": 9,
-      "gateVi": "oz: 22/25 (0 lệch); text: 9/9",
+      "gateVi": "oz: 19/25 (0 lệch); text: 9/9",
       "draftAt": "2026-12-14",
-      "noteVi": "Đã chuẩn hóa đủ 9/9 lá nhóm 84.12 bằng câu chữ thực tế, sửa ca RMT20-300SA-AV (8412.31.00) và gỡ lật nhầm sang 8412.90.90 khi mô tả có linh kiện/piston/gioăng phớt đi kèm, tách loại trừ ngoại nhóm (xi lanh điện/động cơ điện 85.01, tua bin 84.06/84.10/84.11, động cơ đốt trong 84.07/84.08/84.09, bơm 84.13, máy nén khí/quạt 84.14, van 84.81, gioăng phớt rời 4016.93/8484.20) không over-block, gỡ assumeIfUnknown trên partsFor và sạch S8 DU_KIEN (#2958 Phần 1); giữ draft và verified=false chờ CEO/QT duyệt."
+      "noteVi": "Đã chuẩn hóa đủ 9/9 lá nhóm 84.12 bằng câu chữ thực tế, sửa ca RMT20-300SA-AV (8412.31.00) và hoàn tất sửa R2 (B1–B4, M1–M4): chống over-block bổ ngữ/phủ định và Chú giải HS (B)(4)/(B)(6)/(F)/(G), chặn hàng ngoại nhóm dùng cho xi lanh/mô tơ cùng loại trừ 91.08/85.02/36.04/70.17, giữ xi lanh có ty ben/đầu lắc/bộ phớt ở nhánh nguyên chiếc, đưa piston dùng cho xi lanh và cánh quạt cối xay gió về 8412.90.90, gỡ cụm cụt xi lanh thủy, sạch S8 DU_KIEN (#2958 Phần 1); giữ draft và verified=false chờ CEO/QT duyệt."
     },
     "8420": {
       "status": "draft",

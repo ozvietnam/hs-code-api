@@ -1218,17 +1218,57 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
   }
   check('#2958 8412 đạt đủ 9/9 lá bằng câu chữ thuần', hit8412.size === 9, `${hit8412.size}/9`);
 
-  // Hồi quy #2958 Phần 1 Ca RMT20-300SA-AV + chống over-blocking trên xi lanh nguyên chiếc
+  // Hồi quy #2958 Phần 1 Ca RMT20-300SA-AV + R2 B1/B3/M1–M3 (chống over-block, phủ định, Chú giải HS, không lật nguyên chiếc sang bộ phận)
   for (const [q, exp, tag] of [
     ['Xi lanh khí nén không trục RMT20-300SA-AV (linh kiện khí nén công nghiệp)', '84123100', 'RMT20 kèm linh kiện khí nén'],
     ['Xi lanh khí nén tác động kép, piston từ, kèm phụ kiện lắp đặt', '84123100', 'piston từ + phụ kiện lắp đặt'],
     ['Xi lanh khí nén tác động kép, piston từ, kèm gioăng phớt lắp đặt', '84123100', 'piston từ + gioăng phớt lắp đặt'],
     ['Xi lanh khí nén dùng cho máy nén khí', '84123100', 'chống over-block dùng cho máy nén khí'],
+    ['Xi lanh khí nén dùng cho máy nén khí trục vít', '84123100', 'R2 B1 dùng cho máy nén khí trục vít'],
+    ['Xi lanh thủy lực dùng cho máy ép có bơm thủy lực dẫn động', '84122100', 'R2 B1 máy ép có bơm thủy lực'],
     ['Xi lanh khí nén lắp kèm van điện từ', '84123100', 'chống over-block lắp kèm van điện từ'],
+    ['Xi lanh khí nén gắn kèm van điện từ khí nén 5/2', '84123100', 'R2 B1 gắn kèm van điện từ khí nén 5/2'],
+    ['Xi lanh khí nén gắn kèm van điện từ 5/2', '84123100', 'R2 B1 gắn kèm van điện từ 5/2'],
+    ['Xi lanh khí nén gắn van khí nén điều khiển', '84123100', 'R2 B1 gắn van khí nén điều khiển'],
+    ['Xi lanh khí nén kèm van tiết lưu khí nén chỉnh tốc độ', '84123100', 'R2 B1 kèm van tiết lưu khí nén'],
+    ['Xi lanh thủy lực tích hợp van thủy lực điều hướng', '84122100', 'R2 B1 tích hợp van thủy lực điều hướng'],
+    ['Xi lanh thủy lực tích hợp van một chiều chống tụt áp', '84122100', 'R2 B1 tích hợp van một chiều'],
+    ['Xi lanh thủy lực có phớt cơ khí chống rò rỉ', '84122100', 'R2 B1 có phớt cơ khí chống rò rỉ'],
     ['Xi lanh thủy lực có phớt cao su chống rò rỉ', '84122100', 'chống over-block có phớt cao su'],
     ['Xi lanh thủy lực có phớt làm kín chống rò rỉ', '84122100', 'chống over-block có phớt làm kín'],
+    ['Xi lanh khí nén có bạc lót trục chống mài mòn', '84123100', 'R2 B1 có bạc lót trục'],
+    ['Xi lanh khí nén có ổ trượt dẫn hướng', '84123100', 'R2 B1 có ổ trượt dẫn hướng'],
+    ['Xi lanh khí nén có cảm biến từ hành trình', '84123100', 'R2 B1 có cảm biến từ hành trình'],
+    ['Xi lanh khí nén kèm đầu nối nhanh PC8-02', '84123100', 'R2 B1 kèm đầu nối nhanh'],
+    ['Pneumatic cylinder with solenoid valve 24VDC', '84123100', 'R2 B1 Pneumatic cylinder with solenoid valve'],
+    ['Hydraulic cylinder with check valve', '84122100', 'R2 B1 Hydraulic cylinder with check valve'],
     ['Xi lanh khí nén dùng trong động cơ máy công nghiệp', '84123100', 'chống over-block dùng trong động cơ máy móc'],
     ['Xi lanh khí nén bộ phận khí nén máy móc', '84123100', 'chống over-block cụm bộ phận khí nén'],
+    ['Động cơ phản lực trừ tua bin phản lực', '84121000', 'R2 B1 câu biểu thuế trừ tua bin phản lực'],
+    ['Động cơ phản lực không phải tua bin phản lực', '84121000', 'R2 B1 phủ định tua bin phản lực'],
+    ['Trừ tua bin phản lực, động cơ phản lực dòng thẳng', '84121000', 'R2 B1 phủ định đặt trước động cơ phản lực dòng thẳng'],
+    ['reaction engines, other than turbo-jets', '84121000', 'R2 M1 reaction engines số nhiều'],
+    ['xi lanh không phải xi lanh điện, chạy khí nén tịnh tiến', '84123100', 'R2 B1 phủ định xi lanh điện'],
+    ['xi lanh khí nén không phải van khí nén', '84123100', 'R2 B1 phủ định van khí nén'],
+    ['xi lanh thủy lực không phải van thủy lực', '84122100', 'R2 B1 phủ định van thủy lực'],
+    ['Hệ thống động lực thủy lực gồm bơm thủy lực, động cơ điện, van điều khiển và bình chứa dầu', '84122900', 'R2 B1 Chú giải (B)(6) hệ thống động lực thủy lực'],
+    ['Bộ truyền động quay thủy lực dùng để điều khiển van bướm', '84122900', 'R2 B1 Chú giải (B)(4) điều khiển van bướm'],
+    ['Bộ truyền động quay khí nén dùng cho van bi', '84123900', 'R2 B1 Chú giải (B)(4) dùng cho van bi'],
+    ['Động cơ hơi nước kiểu piston có trục khuỷu và bánh đà', '84128000', 'R2 B1 Chú giải (F) động cơ hơi nước piston có trục khuỷu'],
+    ['Tổ máy động lực hơi nước gắn nồi hơi có hệ thống van an toàn', '84128000', 'R2 B1 Chú giải (G) tổ máy hơi nước có van an toàn'],
+    ['Động cơ không dùng điện, chạy khí nén dạng quay', '84123900', 'R2 M3 chạy khí nén dạng quay'],
+    ['Xi lanh khí nén có piston từ', '84123100', 'R2 B2 xi lanh có piston từ giữ 84123100'],
+    ['Xi lanh thủy lực có ty ben', '84122100', 'R2 B3 không lật có ty ben'],
+    ['Xi lanh khí nén có đầu lắc', '84123100', 'R2 B3 không lật có đầu lắc'],
+    ['Xi lanh khí nén kèm đầu nối', '84123100', 'R2 B3 không lật kèm đầu nối'],
+    ['Xi lanh thủy lực kèm bộ phớt', '84122100', 'R2 B3 không lật kèm bộ phớt'],
+    ['Xi lanh thủy lực có ống lót', '84122100', 'R2 B3 không lật có ống lót'],
+    ['Xi lanh khí nén thân nhôm có nắp', '84123100', 'R2 B3 không lật thân nhôm có nắp'],
+    ['Động cơ phản lực có buồng đốt', '84121000', 'R2 B3 không lật có buồng đốt'],
+    ['Xi lanh khí nén tác động kép có ty xi lanh bằng thép không gỉ', '84123100', 'R2 B3 tác động kép có ty xi lanh'],
+    ['Xi lanh thủy lực 2 chiều kèm bộ phớt xi lanh dự phòng', '84122100', 'R2 B3 2 chiều kèm bộ phớt xi lanh'],
+    ['Xi lanh khí nén không trục có đầu lắc xi lanh', '84123100', 'R2 B3 không trục có đầu lắc xi lanh'],
+    ['Xi lanh thủy lực hành trình 200mm có ống lót xi lanh mạ cứng', '84122100', 'R2 B3 hành trình có ống lót xi lanh'],
     ['Động cơ lò xo dây cót cho hộp nhạc', '84128000', 'động cơ lò xo 84128000'],
     ['Tổ máy động lực hơi nước gắn nồi hơi', '84128000', 'tổ máy hơi nước gắn nồi hơi 84128000'],
   ]) {
@@ -1255,12 +1295,14 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
     );
   }
 
-  // Bộ phận rời chuyên dùng nhóm 84.12 phải đi đúng 8412.90.*
+  // Bộ phận rời chuyên dùng nhóm 84.12 phải đi đúng 8412.90.* (gồm R2 B2 piston dùng cho xi lanh & M2 cánh quạt cối xay gió)
   for (const [q, exp, tag] of [
     ['bộ phận của xi lanh thủy lực', '84129090', 'bộ phận của xi lanh thủy lực'],
     ['bộ phận xi lanh khí nén', '84129090', 'bộ phận xi lanh khí nén'],
     ['bộ phận động cơ thủy lực', '84129090', 'bộ phận động cơ thủy lực'],
     ['bộ phận động cơ khí nén', '84129090', 'bộ phận động cơ khí nén'],
+    ['piston dùng cho xi lanh khí nén', '84129090', 'R2 B2 piston dùng cho xi lanh khí nén'],
+    ['piston cho xi lanh thủy lực', '84129090', 'R2 B2 piston cho xi lanh thủy lực'],
     ['thân xi lanh rời khí nén', '84129090', 'thân xi lanh rời'],
     ['nắp đầu xi lanh thủy lực', '84129090', 'nắp đầu xi lanh'],
     ['ống lót xi lanh thủy lực', '84129090', 'ống lót xi lanh'],
@@ -1268,7 +1310,10 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
     ['ty xi lanh khí nén', '84129090', 'ty xi lanh'],
     ['ty ben thủy lực', '84129090', 'ty ben thủy lực'],
     ['đầu lắc xi lanh khí nén', '84129090', 'đầu lắc xi lanh'],
+    ['bộ phớt xi lanh thủy lực', '84129090', 'bộ phớt xi lanh'],
     ['seal kit xi lanh thủy lực', '84129090', 'seal kit xi lanh'],
+    ['cánh quạt của cối xay gió', '84129090', 'R2 M2 cánh quạt của cối xay gió'],
+    ['buồng đốt động cơ phản lực', '84129010', 'R2 B3 buồng đốt động cơ phản lực'],
     ['bộ phận động cơ phản lực', '84129010', 'bộ phận động cơ phản lực'],
     ['bộ phận của tổ máy động lực hơi nước gắn nồi hơi', '84129020', 'bộ phận tổ máy hơi nước'],
   ]) {
@@ -1276,7 +1321,7 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
     check(`#2958 8412 bộ phận rời (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
   }
 
-  // Loại trừ ngoại nhóm (xi lanh điện 85.01, động cơ điện 85.01, động cơ đốt trong 84.07/08/09, tua bin 84.06/10/11, bơm 84.13, máy nén/quạt 84.14, van 84.81, gioăng/phớt rời 4016/8484, ổ trượt 84.83)
+  // Loại trừ ngoại nhóm (xi lanh điện 85.01, loại trừ Chú giải HS 85.02/91.08/36.04, xi lanh thủy tinh 70.17, động cơ đốt trong 84.07/08/09, tua bin 84.06/10/11, hàng ngoại nhóm dùng cho xi lanh/mô tơ 4016/8481/8482/8483/8484/cảm biến/ống hơi/đầu nối nhanh)
   for (const [q, tag] of [
     ['xy lanh điện 24V hành trình 100mm', '8501 xy lanh điện'],
     ['xi lanh điện tải trọng 500N', '8501 xi lanh điện'],
@@ -1284,7 +1329,15 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
     ['actuator điện điều khiển tuyến tính 24V', '8501 actuator điện'],
     ['electric actuator LEFS16A-100-S1', '8501 electric actuator 3609/TB-TCHQ'],
     ['động cơ điện 3 pha 5.5kW 380V', '8501 động cơ điện'],
+    ['động cơ gió gắn máy phát điện', 'R2 B2 8502 động cơ gió gắn máy phát điện'],
+    ['máy phát điện gắn động cơ gió', 'R2 B2 8502 máy phát điện gắn động cơ gió'],
     ['tổ máy phát điện gió 2MW', '8502 tổ máy phát điện gió'],
+    ['động cơ lò xo dùng cho đồng hồ', 'R2 B2 9108 động cơ lò xo dùng cho đồng hồ'],
+    ['động cơ lò xo đồng hồ', 'R2 B2 9108 động cơ lò xo đồng hồ'],
+    ['động cơ tên lửa bắn pháo hoa', 'R2 B2 3604 động cơ tên lửa bắn pháo hoa'],
+    ['tên lửa bắn pháo hoa', 'R2 B2 3604 tên lửa bắn pháo hoa'],
+    ['xi lanh thủy tinh 10ml dùng trong phòng thí nghiệm', 'R2 B4 7017 xi lanh thủy tinh'],
+    ['xy lanh thủy tinh chịu nhiệt 50ml', 'R2 B4 7017 xy lanh thủy tinh'],
     ['động cơ diesel 4 kỳ dùng cho máy phát điện', '8408 động cơ diesel'],
     ['piston động cơ đốt trong xe ô tô', '8409 piston động cơ đốt trong'],
     ['ống lót xi lanh động cơ diesel', '8409 ống lót xi lanh động cơ diesel'],
@@ -1292,18 +1345,31 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
     ['bộ phận tua bin hơi nước', '8406 bộ phận tua bin hơi nước'],
     ['tua bin thủy lực nhà máy thủy điện', '8410 tua bin thủy lực'],
     ['tua bin phản lực máy bay', '8411 tua bin phản lực'],
-    ['máy bơm chất lỏng ly tâm 2.2kW', '8413 máy bơm chất lỏng'],
-    ['bơm thủy lực piston áp lực cao', '8413 bơm thủy lực'],
-    ['máy nén khí trục vít 15kW', '8414 máy nén khí trục vít'],
-    ['quạt công nghiệp hướng trục 380V', '8414 quạt công nghiệp'],
-    ['van điện từ khí nén 5/2 24VDC', '8481 van điện từ khí nén'],
-    ['van thủy lực đảo chiều 4/3', '8481 van thủy lực'],
-    ['gioăng cao su rời chịu dầu dùng cho xi lanh thủy lực', '4016.93 gioăng cao su rời'],
-    ['phớt cao su rời dùng cho xi lanh khí nén', '4016.93 phớt cao su rời'],
+    ['gioăng cao su NBR dùng cho xi lanh thủy lực', 'R2 B2 4016.93 gioăng cao su NBR dùng cho xi lanh'],
+    ['phớt cao su NBR dùng cho xi lanh khí nén', 'R2 B2 4016.93 phớt cao su NBR dùng cho xi lanh'],
+    ['phớt cao su NBR dùng cho xi lanh khí nén có đường kính 40mm', 'R2 B2 4016.93 phớt cao su NBR + có đường kính'],
+    ['phớt chắn dầu NBR dùng cho xi lanh thủy lực', 'R2 B2 4016.93 phớt chắn dầu NBR dùng cho xi lanh'],
+    ['vòng đệm cao su O-ring cho xi lanh khí nén', 'R2 B2 4016.93 vòng đệm cao su O-ring cho xi lanh'],
+    ['gioăng cao su chịu dầu dùng cho xi lanh thủy lực', 'R2 B2 4016.93 gioăng cao su chịu dầu dùng cho xi lanh'],
+    ['gioăng cao su chịu dầu dùng cho xi lanh thủy lực có áp suất 250 bar', 'R2 B2 4016.93 gioăng cao su chịu dầu + có áp suất'],
+    ['phớt cao su dùng cho xi lanh khí nén', 'R2 B2 4016.93 phớt cao su dùng cho xi lanh'],
     ['phốt cao su rời dùng cho xi lanh thủy lực', '4016.93 phốt cao su rời'],
-    ['phớt cơ khí chịu áp lực cao', '8484.20 phớt cơ khí'],
     ['phốt làm kín dầu NOK bộ phận làm kín dầu kiểu cơ khí', '8484.20 phốt làm kín dầu NOK'],
-    ['ổ cầu trượt spherical plain bearing dùng cho xi lanh thủy lực', '8483 ổ trượt 6591/TCHQ-TXNK'],
+    ['phớt cơ khí 25mm dùng cho mô tơ thủy lực', 'R2 B2 8484.20 phớt cơ khí dùng cho mô tơ'],
+    ['van điện từ 5/2 dùng cho xi lanh khí nén', 'R2 B2 8481 van điện từ 5/2 dùng cho xi lanh'],
+    ['van điện từ 5/2 dùng cho xi lanh khí nén có cổng ren 1/4', 'R2 B2 8481 van điện từ 5/2 + có cổng ren'],
+    ['van điện từ 5/2 dùng cho xy lanh khí nén', 'R2 B2 8481 van điện từ 5/2 dùng cho xy lanh'],
+    ['van khí nén 5/2 dùng cho xi lanh khí nén', 'R2 B2 8481 van khí nén 5/2 dùng cho xi lanh'],
+    ['van thủy lực 4/3 dùng cho xi lanh thủy lực', 'R2 B2 8481 van thủy lực 4/3 dùng cho xi lanh'],
+    ['bạc đạn cầu dùng cho mô tơ thủy lực', 'R2 B2 8482 bạc đạn cầu dùng cho mô tơ'],
+    ['ổ bi cầu cho mô tơ khí nén', 'R2 B2 8482 ổ bi cầu cho mô tơ'],
+    ['vòng bi trục động cơ thủy lực', 'R2 B2 8482 vòng bi trục động cơ'],
+    ['vòng bi SKF dùng cho động cơ thủy lực', 'R2 B2 8482 vòng bi dùng cho động cơ'],
+    ['trục truyền động dùng cho động cơ thủy lực', 'R2 B2 8483 trục truyền động dùng cho động cơ'],
+    ['ổ cầu trượt spherical plain bearing dùng cho xi lanh thủy lực', '8483 ổ cầu trượt 6591/TCHQ-TXNK'],
+    ['cảm biến từ dùng cho xi lanh khí nén', 'R2 B2 cảm biến từ dùng cho xi lanh'],
+    ['ống hơi PU dùng cho xi lanh khí nén', 'R2 B2 ống hơi PU dùng cho xi lanh'],
+    ['đầu nối nhanh dùng cho xi lanh khí nén', 'R2 B2 đầu nối nhanh dùng cho xi lanh'],
   ]) {
     const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
     check(
@@ -1312,17 +1378,29 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
       `${r.status} ${r.hs || ''} scope=${r.factsUsed?.engineScope} narrowed=${r.narrowed.length}`
     );
   }
+  // Hàng ngoại nhóm đứng độc lập không nêu máy 84.12 (không đặt trần vào partOrBoundary để tránh over-block B1) vẫn không chốt vào 8412
+  for (const [q, tag] of [
+    ['máy bơm chất lỏng ly tâm 2.2kW', '8413 máy bơm chất lỏng độc lập'],
+    ['bơm thủy lực piston áp lực cao', '8413 bơm thủy lực độc lập'],
+    ['máy nén khí trục vít 15kW', '8414 máy nén khí trục vít độc lập'],
+    ['quạt công nghiệp hướng trục 380V', '8414 quạt công nghiệp độc lập'],
+    ['van điện từ khí nén 5/2 24VDC', '8481 van điện từ khí nén độc lập'],
+    ['van thủy lực đảo chiều 4/3', '8481 van thủy lực độc lập'],
+    ['phớt cơ khí chịu áp lực cao', '8484.20 phớt cơ khí độc lập'],
+  ]) {
+    const r = dt.resolveHeading('8412', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8412 ngoại nhóm độc lập (${tag}) không chốt vào 8412`, r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
+  }
 
-  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (8412* và 12 nhóm ngoại nhóm)
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (4 ca 8412* và toàn kho 4.910 ca ngoài 8412)
   const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
   let p8412Count = 0;
   let p8412Exact = 0;
   let p8412Disagree = 0;
   let p8412Blocked = 0;
-  let out8412Count = 0;
-  let out8412Wrong = 0;
+  let out8412AllCount = 0;
+  let out8412AllWrong = 0;
   let hit3609Rejected = 0;
-  const outHeads8412 = ['8501', '8406', '8407', '8408', '8409', '8410', '8411', '8413', '8414', '8481', '4016', '8484'];
   for (const [hsKey, list] of Object.entries(precedentsMap)) {
     if (!Array.isArray(list)) continue;
     const cleanKey = String(hsKey).replace(/\./g, '');
@@ -1336,16 +1414,16 @@ console.log('\n== #2958 Phần 1: bảng 8412 (9/9 lá, ca RMT20-300SA-AV, gỡ 
         if (r.factsUsed?.engineScope === 'partOrBoundary') p8412Blocked++;
         if (r.status === 'RESOLVED' && r.hs === expHs) p8412Exact++;
         else if (r.status === 'RESOLVED' && expHs.length === 8 && r.hs !== expHs) p8412Disagree++;
-      } else if (outHeads8412.some((pre) => cleanKey.startsWith(pre))) {
-        out8412Count++;
+      } else {
+        out8412AllCount++;
         const r = dt.resolveHeading('8412', { text: desc, parsed: parseCommodityQuery(desc) });
-        if (r.status === 'RESOLVED') out8412Wrong++;
+        if (r.status === 'RESOLVED') out8412AllWrong++;
         if (/3609\/TB-TCHQ/i.test(ref) && r.factsUsed?.engineScope === 'partOrBoundary' && r.narrowed.length === 0) hit3609Rejected++;
       }
     }
   }
   check('#2958 8412 tiền lệ thật 8412* (4/4: 869, 504 x2, 757/TB-TCHQ): đúng tuyệt đối, 0 lệch mã, 0 over-block', p8412Count >= 4 && p8412Exact === p8412Count && p8412Disagree === 0 && p8412Blocked === 0, `exact=${p8412Exact}/${p8412Count} disagree=${p8412Disagree} blocked=${p8412Blocked}`);
-  check('#2958 8412 tiền lệ ngoại nhóm (8501/8406..8414/8481/4016/8484): 0 chốt sai vào 8412 và 3609/TB-TCHQ bị chặn', out8412Count >= 48 && out8412Wrong === 0 && hit3609Rejected >= 3, `n=${out8412Count} wrong=${out8412Wrong} 3609=${hit3609Rejected}`);
+  check('#2958 8412 toàn kho tiền lệ ngoài 8412 (4.910 ca): 0 chốt sai vào 8412 và 3609/TB-TCHQ bị chặn', out8412AllCount >= 4900 && out8412AllWrong === 0 && hit3609Rejected >= 3, `n=${out8412AllCount} wrong=${out8412AllWrong} 3609=${hit3609Rejected}`);
 }
 
 console.log('\n== tests/decision-cases.json ==');
