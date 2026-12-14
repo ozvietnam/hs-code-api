@@ -22,7 +22,9 @@ const TEP_ADR = 'docs/decisions/0021-ghep-chuoi-hoi-thoai.md';
 const TEP_S9 = [TEP_KHE_UOC, TEP_MAU, TEP_PHIEU, TEP_ADR, 'scripts/kiem-hop-dong-s9-ghep-chuoi.mjs', 'scripts/test-ghep-chuoi.mjs', 'scripts/test-noi-ghep-chuoi.mjs', 'lib/tri-thuc/ghep-chuoi.js', 'lib/tri-thuc/noi-ghep-chuoi.js', 'lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js'];
 const CHANG = ['BAC_4', 'BAC_6_8', 'BO_DI_BAC_TU_DAU', 'BO_DI_BAC_CHOT', 'HET_UNG_VIEN'];
 const CHANG_PHAI_CO_MAU = ['BAC_4', 'BAC_6_8', 'BO_DI_BAC_TU_DAU', 'HET_UNG_VIEN'];
-const MA_VI_PHAM = ['UNG_VIEN_NGOAI_DOC_DAU', 'MAT_UNG_VIEN', 'LOAI_THIEU_CAN_CU', 'LOAI_BANG_DU_KIEN_KHONG_DUNG', 'CAU_KHONG_HOP_LE', 'TU_CHOT', 'DOC_DAU_DOI_VI_CAU_DONG', 'THIEU_VET_GHEP', 'HOI_LAP_CUNG_CAU', 'NHAN_DANG_KHONG_MOT_MINH', 'CHOT_KHI_KHACH_NHAN_DANG'];
+const MA_VI_PHAM = ['UNG_VIEN_NGOAI_DOC_DAU', 'MAT_UNG_VIEN', 'LOAI_THIEU_CAN_CU', 'LOAI_BANG_DU_KIEN_KHONG_DUNG', 'CAU_KHONG_HOP_LE', 'TU_CHOT', 'DOC_DAU_DOI_VI_CAU_DONG', 'THIEU_VET_GHEP', 'HOI_LAP_CUNG_CAU', 'NHAN_DANG_KHONG_MOT_MINH', 'CHOT_KHI_KHACH_NHAN_DANG', 'CAU_MO_KHONG_MOT_MINH', 'HOI_CAU_MO_LAN_HAI', 'CHOT_SAU_CAU_MO'];
+const VAI_TRO_MO = new Set(['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK']);
+const HINH_THUC_MO = new Set(['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'TAI_MSDS_CATALOG', 'NHAP_THONG_SO_SO']);
 const sao = (o) => JSON.parse(JSON.stringify(o));
 const mang = (x) => (Array.isArray(x) ? x : []);
 
@@ -94,7 +96,22 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
   // G10: câu nhận dạng nhóm đi một mình. Mỗi nhóm còn sống là đúng một lựa chọn giữ riêng nhóm đó; lựa chọn "không mô tả nào" là
   // lựa chọn DUY NHẤT được giữ nhóm ngoài phần còn sống, và chỉ được giữ đúng các nhóm chờ xét (rỗng khi không còn nhóm chờ xét).
   const laNhanDang = (c) => c && c.nguon === 'NHAN_DANG_NHOM';
+  const laCauMo = (c) => Boolean(c && (c.nguon === 'BUOC_0_CAU_MO' || c.cauMo === true));
   if (cauGui.some(laNhanDang) && cauGui.length !== 1) them('NHAN_DANG_KHONG_MOT_MINH');
+  // G12: câu hỏi mở Bước 0 đi một mình, chỉ hỏi tối đa một lần, mang nguyên căn cứ và siêu dữ liệu từ Bước 0.
+  if (cauGui.some(laCauMo) && cauGui.length !== 1) them('CAU_MO_KHONG_MOT_MINH');
+  {
+    const daHoiChung = new Set(mang(soCa.luotHoi && soCa.luotHoi.cauDaHoi).map(String));
+    const daGuiCauMoTruoc = mang(cacLuotTruoc).some((l) => l && l.loiRa && l.loiRa.loai === 'DUNG_HOI' && mang(l.loiRa.cauHoi).some(laCauMo));
+    if (cauGui.some(laCauMo) && (daHoiChung.has('hoiMoBuoc0') || daGuiCauMoTruoc || cauGui.filter(laCauMo).length > 1)) {
+      them('HOI_CAU_MO_LAN_HAI');
+    }
+  }
+  for (const c of cauGui.filter(laCauMo)) {
+    if (c.khoa !== 'hoiMoBuoc0' || c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || mang(c.luaChon).length !== 0 || !VAI_TRO_MO.has(c.vaiTroNguoiTraLoi) || !HINH_THUC_MO.has(c.hinhThucThuThap)) {
+      them('CAU_KHONG_HOP_LE');
+    }
+  }
   for (const c of cauGui.filter(laNhanDang)) {
     const choXet = mang(g.choXet).map(String);
     const lc = mang(c.luaChon);
@@ -104,7 +121,7 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
     const dungKhong = khong.length === 1 && lc.at(-1) === khong[0] && JSON.stringify(mang(khong[0].giu).map(String)) === JSON.stringify(choXet);
     if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || mang(c.canCuCau).length !== conSong.length || !dungNhom || !dungKhong) them('CAU_KHONG_HOP_LE');
   }
-  for (const c of cauGui.filter((x) => !laNhanDang(x))) {
+  for (const c of cauGui.filter((x) => !laNhanDang(x) && !laCauMo(x))) {
     const giuSai = mang(c.luaChon).some((o) => !mang(o.giu).length || mang(o.giu).some((m) => !conSong.some((s) => cungNhanh(String(m).replace(/^bieu:/, ''), s.replace(/^bieu:/, '')))));
     if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || mang(c.luaChon).length < 2 || giuSai) them('CAU_KHONG_HOP_LE');
   }
@@ -117,20 +134,35 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
     if (guiDi.some((c) => chuDaHoi.some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
     if (guiDi.some((c, i) => guiDi.slice(0, i).some((d) => cungCau(d, c)))) them('HOI_LAP_CUNG_CAU');
   }
-  // G11: ca có câu trả lời nhận dạng nhóm đứng được (chọn một nhóm, hoặc "không mô tả nào") thì không được chốt. Tính độc lập
-  // với mô-đun, từ dữ kiện của sổ ca.
+  // G11 & G12: ca có câu trả lời nhận dạng nhóm đứng được hoặc có câu trả lời câu mở Bước 0 đứng được thì không được chốt.
   const khachDaChonNhom = mang(soCa.duKien).some((d) => d && dungDuoc.has(String(d.khoa)) && String(d.khoa).startsWith('nhanDangNhom:') && (String(d.giaTri).startsWith('NHOM_') || String(d.giaTri) === 'KHONG_MO_TA_NAO'));
   if (kq.loiRa && kq.loiRa.loai === 'CHOT' && khachDaChonNhom) them('CHOT_KHI_KHACH_NHAN_DANG');
+  if (kq.loiRa && kq.loiRa.loai === 'CHOT' && dungDuoc.has('hoiMoBuoc0')) them('CHOT_SAU_CAU_MO');
   if (kq.loiRa && kq.loiRa.loai === 'CHOT' && !(['BAC_6_8', 'BO_DI_BAC_CHOT'].includes(g.chang) && Number(uv.bac) === 8 && Number(soCa.bacDaChungMinh) === 8 && mang(soCa.vet).length > 0)) them('TU_CHOT');
-  // Câu trả lời câu đóng chỉ được làm cửa sổ TRƯỢT THÊM: các nhóm đã từng vào cửa sổ phải giữ nguyên, đúng thứ tự, ở đầu danh sách.
+  // Câu trả lời câu đóng chỉ được làm cửa sổ TRƯỢT THÊM: các nhóm đã từng vào cửa sổ phải giữ nguyên, đúng thứ tự, ở đầu danh sách
+  // (ngoại lệ duy nhất: lượt ngay sau khi khách trả lời câu mở Bước 0 bằng mô tả mới khiến thứ tự đọc tính lại theo G12).
+  const dungDuocTruoc = truoc && truoc.soCa ? khoaDungDuoc(truoc.soCa) : new Set();
+  const laChuyenSauCauMo = Boolean(
+    truoc && truoc.loiRa && truoc.loiRa.loai === 'DUNG_HOI' && mang(truoc.loiRa.cauHoi).some(laCauMo)
+    && dungDuoc.has('hoiMoBuoc0') && !dungDuocTruoc.has('hoiMoBuoc0')
+  );
   const dTruoc = truoc && truoc.soCa && truoc.soCa.ghepChuoi ? mang(truoc.soCa.ghepChuoi.docDau) : null;
-  if (dTruoc && JSON.stringify(g.docDau.slice(0, dTruoc.length)) !== JSON.stringify(dTruoc)) them('DOC_DAU_DOI_VI_CAU_DONG');
+  if (dTruoc && !laChuyenSauCauMo && JSON.stringify(g.docDau.slice(0, dTruoc.length)) !== JSON.stringify(dTruoc)) them('DOC_DAU_DOI_VI_CAU_DONG');
   return loi;
 }
 
 /** Chạy một kịch bản mẫu, trả mọi lượt. */
 async function chayKichBan(m) {
-  const opts = { lapCacTruongHop: async () => ({ thuTuDoc: m.dauVao.thuTuDoc }), ...(m.dauVao.soNhom ? { soNhom: m.dauVao.soNhom } : {}), ...(m.dauVao.nhanDangNhom === true ? { nhanDangNhom: true } : {}) };
+  const lap = async (chu) => ({
+    thuTuDoc: m.dauVao.thuTuDocSauCauMo && String(chu || '') !== String(m.dauVao.loiMoDau || '') ? m.dauVao.thuTuDocSauCauMo : m.dauVao.thuTuDoc,
+  });
+  const opts = {
+    lapCacTruongHop: lap,
+    ...(m.dauVao.soNhom ? { soNhom: m.dauVao.soNhom } : {}),
+    ...(m.dauVao.nhanDangNhom === true ? { nhanDangNhom: true } : {}),
+    ...(m.dauVao.hoiMoBuoc0 === true ? { hoiMoBuoc0: true } : {}),
+    ...(m.dauVao.hoiMoNgayKhiKhongNghia === true ? { hoiMoNgayKhiKhongNghia: true } : {}),
+  };
   let soCa = moSoCa({ maLuot: m.id, kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: m.dauVao.loiMoDau });
   const luot = [await G.chayMotLuotGhepChuoi(soCa, opts)];
   for (const t of m.dauVao.traLoi) {
@@ -181,6 +213,7 @@ kiem('tệp mẫu có ít nhất 6 kịch bản, mã không trùng, đủ bốn 
 kiem('có kịch bản trượt cửa sổ', mau.some((m) => Number(m.kyVong.soLanTruot) >= 1));
 kiem('có kịch bản quy tắc G8: câu cùng chữ được áp theo câu đã trả lời, và câu khách không rõ thì câu cùng chữ không bị hỏi lại', ['gc-11', 'gc-12'].every((id) => mau.some((m) => m.id === id)) && kheUoc.includes('G8'));
 kiem('có kịch bản quy tắc G10 và G11: hỏi nhận dạng, khách chọn nhóm, khách nói không mô tả nào, khách không rõ, và hạ chốt thành có điều kiện', ['gc-13', 'gc-14', 'gc-15', 'gc-16', 'gc-17', 'gc-18'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true)) && ['G10', 'G11', 'nhanDangNhom', '--nhan-dang-nhom', 'NHOM_DO_KHACH_NHAN_DANG', 'MAU_THUAN_NHAN_DANG_NHOM', 'lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js'].every((t) => kheUoc.includes(t)));
+kiem('có kịch bản quy tắc G12: hỏi câu mở Bước 0 khi không nhận ra cửa sổ đầu, tính lại thứ tự đọc vẫn loại nhóm đã gạt, và hạ đường khi khách không rõ', ['gc-21', 'gc-22', 'gc-23'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true && m.dauVao.hoiMoBuoc0 === true)) && ['G12', 'hoiMoBuoc0', '--hoi-mo-buoc-0', '--hoi-mo-ngay-khi-khong-nghia', 'lib/tri-thuc/buoc-0-hieu-hang.js'].every((t) => kheUoc.includes(t)));
 kiem('mỗi mã vi phạm có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));
 
 // ── Chặng 2: chạy mô-đun thật theo kịch bản mẫu ─────────────────────────────────────────────────────────
@@ -230,6 +263,12 @@ const SUA = {
   'pc-16': (r) => { r.loiRa = { loai: 'CHOT', maChot: '84798900' }; },
   // G10: câu nhận dạng đưa lại một nhóm đã bị dữ kiện khác loại (lỗi người soát độc lập bắt được ở PR #3096).
   'pc-17': (r) => { const q = r.loiRa.cauHoi[0]; q.luaChon.unshift({ value: 'NHOM_8484', labelVi: 'x', giu: ['8484'] }); q.canCuCau.unshift({ idCau: 'bieu:8484', nguon: 'bieu:8484', trich: 'x' }); },
+  // G12: gửi câu hỏi mở Bước 0 kèm một câu hỏi khác trong cùng lượt.
+  'pc-18': (r) => { r.loiRa.cauHoi.push({ khoa: 'truc:PHU_MA', nguon: 'SOI_TRUC', loaiCau: 'DU_KIEN', noiDung: 'Hàng đã phủ, mạ hay chưa?', luaChon: [{ value: 'DA_PHU_MA', giu: ['7210'] }, { value: 'CHUA_PHU_MA', giu: ['7208'] }], canCuCau: [{ idCau: 'bieu:7210', nguon: 'bieu:7210', trich: 'x' }], ungVienPhanBiet: ['7208', '7210'] }); },
+  // G12: hỏi lại câu hỏi mở Bước 0 lần thứ hai trong cùng ca.
+  'pc-19': (r) => { r.loiRa = { loai: 'DUNG_HOI', cauHoi: [{ khoa: 'hoiMoBuoc0', nguon: 'BUOC_0_CAU_MO', cauMo: true, loaiCau: 'DU_KIEN', noiDung: 'Mặt hàng này là sản phẩm gì và dùng vào công dụng gì cụ thể?', canCuCau: [{ idCau: 'gir:1#1', nguon: 'gir:1#1', trich: 'x' }], vaiTroNguoiTraLoi: 'KHACH_MUA', hinhThucThuThap: 'CHON_1_CHAM', luaChon: [] }] }; },
+  // G12: chốt thẳng mã 8 số sau khi ca đã nhận câu trả lời cho câu hỏi mở Bước 0.
+  'pc-20': (r) => { r.loiRa = { loai: 'CHOT', maChot: '72123010' }; },
 };
 kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 for (const p of phanChung) {

@@ -339,4 +339,111 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   }
 }
 
+// ── G12: câu hỏi mở của Bước 0 khi khách không nhận ra mô tả nào (opts.hoiMoBuoc0, mặc định tắt) ──
+{
+  const ND = require('../lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js');
+  const KG = require('../lib/tri-thuc/khach-gia-lap.js');
+  const THEP2 = ['8484', '4016', '8487', '8482', '8422', '8479', '8451'];
+  const KM = ND.khoaNhanDang(THEP2.slice(0, 5));
+  const lapDynamic = async (chu) => ({
+    thuTuDoc: String(chu).includes('thép') ? ['8484', '7212', '7210', '7208', '7209', '8544'] : THEP2,
+  });
+  const m0 = mo('MKH 10003');
+
+  // Mặc định tắt hoiMoBuoc0: vẫn trượt sang cửa sổ kế tiếp, không hỏi câu mở.
+  const tat1 = await luot(m0, THEP2, { nhanDangNhom: true });
+  const tat2 = await luot(traLoi(tat1.soCa, KM, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO), THEP2, { nhanDangNhom: true });
+  kiem('tắt hoiMoBuoc0 (mặc định): không hỏi câu mở, trượt sang câu nhận dạng cửa sổ kế tiếp', tat2.loiRa.loai === 'DUNG_HOI' && tat2.loiRa.cauHoi[0].khoa === ND.khoaNhanDang(['8479', '8451']));
+
+  // Phương án (a): hỏi nhận dạng đầu -> khách không mô tả nào -> hỏi đúng một mình câu mở Bước 0 với nguyên văn Luật L2.
+  const giaB0 = () => ({
+    cauHoiMoCua4So: [{
+      mucTieuBac: 0,
+      noiDung: 'Hỏi nguyên văn từ Bước 0 về chất liệu và công dụng?',
+      vaiTroNguoiTraLoi: 'NHA_CUNG_CAP',
+      hinhThucThuThap: 'CHUP_TEM_NHAN',
+      canCuCau: [{ idCau: 'gir:1#1', nguon: 'gir:1#1' }],
+    }],
+  });
+  const a2 = await G.chayMotLuotGhepChuoi(
+    traLoi(tat1.soCa, KM, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO),
+    { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, hieuHangBuoc0: giaB0 },
+  );
+  const qMo = a2.loiRa.cauHoi[0];
+  kiem('G12: sau không mô tả nào ở cửa sổ đầu, hỏi đúng một mình câu mở và giữ nguyên văn Bước 0 (Luật L2)',
+    a2.loiRa.loai === 'DUNG_HOI' && a2.loiRa.cauHoi.length === 1 && qMo.khoa === G.KHOA_HOI_MO_BUOC_0 && qMo.nguon === G.NGUON_HOI_MO_BUOC_0
+    && qMo.noiDung === 'Hỏi nguyên văn từ Bước 0 về chất liệu và công dụng?' && qMo.vaiTroNguoiTraLoi === 'NHA_CUNG_CAP' && qMo.hinhThucThuThap === 'CHUP_TEM_NHAN' && a2.soCa.ghepChuoi.hoiMoBuoc0 === G.KHOA_HOI_MO_BUOC_0);
+
+  // Khách trả lời "không rõ" ở câu nhận dạng đầu cũng kích hoạt câu mở Bước 0.
+  const a2Kr = await G.chayMotLuotGhepChuoi(
+    traLoi(tat1.soCa, KM, 'KHONG_RO', 'Không rõ'),
+    { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, hieuHangBuoc0: giaB0 },
+  );
+  kiem('G12: sau không rõ ở cửa sổ đầu cũng hỏi câu mở Bước 0', a2Kr.loiRa.loai === 'DUNG_HOI' && a2Kr.loiRa.cauHoi.length === 1 && a2Kr.loiRa.cauHoi[0].khoa === G.KHOA_HOI_MO_BUOC_0);
+
+  // Trả lời câu mở có từ mới: chuCuaKhach thêm phần mới, thứ tự đọc tính lại nhưng nhóm 8484 đã gạt trước đó vẫn bị loại.
+  const sSauMo = nhanTraLoi(a2.soCa, {
+    loiKhach: 'thép không hợp kim cán phẳng',
+    duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép không hợp kim cán phẳng' } }],
+  });
+  const a3 = await G.chayMotLuotGhepChuoi(sSauMo, { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, hieuHangBuoc0: giaB0 });
+  kiem('G12: sau câu mở có từ mới, thứ tự đọc tính lại, 8484 đã gạt vẫn bị loại và hỏi nhận dạng cửa sổ mới',
+    a3.loiRa.loai === 'DUNG_HOI' && a3.loiRa.cauHoi.length === 1 && a3.loiRa.cauHoi[0].khoa === ND.khoaNhanDang(['7212', '7210', '7208', '7209', '8544'])
+    && a3.soCa.ungVien.biLoai.some((x) => String(x.ma) === '8484' && x.duKien.includes(KM) && x.canCuCau.length === 1));
+
+  // Trả lời câu mở KHÔNG thêm từ có nghĩa mới (chỉ lặp từ nối/nhãn/mã): chuCuaKhach giữ nguyên, không hỏi lại câu mở.
+  const sKhongThemTu = nhanTraLoi(a2.soCa, {
+    loiKhach: 'mã MKH 10003 của mẫu',
+    duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'mã MKH 10003 của mẫu' } }],
+  });
+  kiem('G12: câu trả lời mở không thêm từ có nghĩa mới không đổi chuCuaKhach', G.chuCuaKhach(sKhongThemTu) === 'MKH 10003');
+  const a3KhongTu = await G.chayMotLuotGhepChuoi(sKhongThemTu, { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true });
+  kiem('G12: không thêm từ mới và đã hỏi câu mở thì không hỏi lại, đi tiếp đường cũ',
+    a3KhongTu.loiRa.loai === 'DUNG_HOI' && a3KhongTu.loiRa.cauHoi[0].khoa === ND.khoaNhanDang(['8479', '8451']));
+
+  // Rủi ro 1 (quy tắc 6b): lời trả lời câu mở 40.000 từ lặp giữ trần <= 4000 và chạy dưới 2 giây.
+  {
+    const t0 = Date.now();
+    const s40k = nhanTraLoi(a2.soCa, {
+      loiKhach: 'thép '.repeat(40000),
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép' } }],
+    });
+    const chu40k = G.chuCuaKhach(s40k);
+    const r40k = await G.chayMotLuotGhepChuoi(s40k, { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true });
+    kiem('G12 hiệu năng 40.000 từ lặp ở câu mở: giữ trần 4.000 ký tự và xong dưới 2 giây',
+      chu40k.length <= 4000 && Date.now() - t0 < 2000 && r40k.loiRa.loai === 'DUNG_HOI');
+  }
+
+  // Phương án (b): hỏi mở ngay ở lượt đầu khi lời mở đầu có dưới 3 từ có nghĩa.
+  const b1 = await G.chayMotLuotGhepChuoi(m0, { lapCacTruongHop: async () => ({ thuTuDoc: [] }), nhanDangNhom: true, hoiMoBuoc0: true, hoiMoNgayKhiKhongNghia: true, hieuHangBuoc0: giaB0 });
+  kiem('G12 phương án (b): mở đầu vô nghĩa (< 3 từ có nghĩa) hỏi ngay câu mở ở lượt 1 kể cả khi thứ tự đọc rỗng',
+    G.laMoDauKhongNghia('MKH 10003') === true && G.laMoDauKhongNghia('Máy bơm nước ly tâm') === false
+    && b1.loiRa.loai === 'DUNG_HOI' && b1.loiRa.cauHoi.length === 1 && b1.loiRa.cauHoi[0].khoa === G.KHOA_HOI_MO_BUOC_0);
+
+  // Bảo vệ G12 khi đi tới CHOT sau câu mở (không qua lựa chọn nhóm): haChotKhiKhachNhanDang hạ thành CO_DIEU_KIEN.
+  {
+    const sChiMo = nhanTraLoi(m0, {
+      loiKhach: 'thép cán phẳng',
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép cán phẳng' } }],
+    });
+    const haMo = G.haChotKhiKhachNhanDang({ soCa: sChiMo, loiRa: { loai: 'CHOT', maChot: '72123010' } });
+    kiem('G12: lối ra CHOT sau câu mở Bước 0 bị hạ thành CO_DIEU_KIEN',
+      haMo.loiRa.loai === 'CO_DIEU_KIEN' && haMo.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' && haMo.loiRa.dapAnDieuKien[0].ma === '72123010');
+  }
+
+  // Người trả lời giả lập biết trả lời câu mở.
+  {
+    const ansTt = await KG.taoNguoiTraLoiGiaLap({ nguoi: 'TIEN_TRI' })([qMo], { maDung: '72123010', ten: 'Thép lá cán phẳng mạ kẽm' });
+    const ansIl = await KG.taoNguoiTraLoiGiaLap({ nguoi: 'IM_LANG' })([qMo], {});
+    const ansMh = await KG.taoNguoiTraLoiGiaLap({
+      nguoi: 'MO_HINH',
+      goiMoHinh: async () => JSON.stringify({ traLoi: [{ khoa: qMo.khoa, giaTri: 'Thép lá mạ kẽm để lợp mái', trich: 'Thép lá mạ kẽm' }] }),
+    })([qMo], { hoSoThat: 'Hồ sơ kỹ thuật: Thép lá mạ kẽm dùng lợp mái.' });
+    kiem('khách giả lập câu mở: TIEN_TRI trả mô tả đầy đủ, IM_LANG trả không rõ, MO_HINH trích hồ sơ thật',
+      ansTt.cauBay.length === 0 && ansTt.loiKhach === 'Thép lá cán phẳng mạ kẽm' && ansTt.duKien[0].giaTri === 'DA_MO_TA'
+      && ansIl.duKien[0].giaTri === 'KHONG_RO'
+      && ansMh.duKien[0].giaTri === 'DA_MO_TA' && ansMh.duKien[0].bangChung.loai === 'TAI_LIEU' && ansMh.loiKhach.includes('Thép lá'));
+  }
+}
+
 xong();
