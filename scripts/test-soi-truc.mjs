@@ -1784,6 +1784,34 @@ kiem('CACH_DIEN_DAY_CAP chặn sạch ca bẫy: vecni/sơn/dầu/giấy/băng ke
     'Except uninsulated steel rope',
     'Without insulated power cable',
   ].every((m) => !('CACH_DIEN_DAY_CAP' in dk(m).trangThai) && bac(['7312', '7413', '7614', '8544', '8546', '8547', '3208'], m) === ''));
+kiem('khóa chặt 17 ca bẫy mô tả thương mại dài nhựa nguyên sinh cuối câu, dây trần gắn kết cấu bọc cách điện, phủ định phế thải/mẩu vụn và hai chiều VI/EN',
+  [
+    'Ống cấp nước chịu áp lực cao đường kính 110mm nhựa HDPE nguyên sinh',
+    'Ống dẫn nước tưới tiêu nông nghiệp phi 90 nhựa PVC nguyên sinh',
+    'Màng phủ nông nghiệp hai mặt đen bạc nhựa PE nguyên sinh',
+    'Tấm lợp thông minh đặc ruột khổ 1,22m nhựa polycarbonate nguyên sinh',
+    'Hộp đựng cơm giữ nhiệt 3 ngăn cao cấp nhựa PP nguyên sinh',
+    'Pallet kho lạnh 1200x1000mm chất liệu: HDPE nguyên sinh',
+  ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 !== 'NGUYEN_SINH_NHUA'
+    && !bac(['3901', '3902', '3904', '3907', '3915', '3917', '3920', '3921', '3924', '3926'], m).includes('3917:')
+    && !bac(['3901', '3902', '3904', '3907', '3915', '3917', '3920', '3921', '3924', '3926'], m).includes('3920:')
+    && !bac(['3901', '3902', '3904', '3907', '3915', '3917', '3920', '3921', '3924', '3926'], m).includes('3921:')
+    && !bac(['3901', '3902', '3904', '3907', '3915', '3917', '3920', '3921', '3924', '3926'], m).includes('3924:'))
+  && [
+    'Không phải dạng mẩu vụn nhựa',
+    'Trừ các loại phế thải plastic',
+    'Plastic hoses or primary forms',
+    'Plastic profiles or primary forms',
+    'Polyethylene in primary forms or plastic profiles',
+  ].every((m) => !('DANG_NHUA_CH39' in dk(m).trangThai) && bac(['3901', '3907', '3915', '3917', '3920', '3926'], m) === '')
+  && [
+    'Dây đồng bện tao trần gắn trên thanh cái đã bọc cách điện',
+    'Dây nhôm trần kéo qua cột đã bọc cách điện',
+    'Dây cáp đồng chưa có lớp cách điện hoặc đã bọc cách điện',
+    'Insulated copper cable or uninsulated cable',
+    'Uninsulated copper cable or insulated cable',
+    'Enamelled copper wire or bare copper wire',
+  ].every((m) => !('CACH_DIEN_DAY_CAP' in dk(m).trangThai) && bac(['7312', '7413', '7614', '8544'], m) === ''));
 
 // Quét thực nghiệm toàn bộ tiền lệ trong data/precedents.json: bắt buộc 0 bác nhầm nhóm đúng
 {
