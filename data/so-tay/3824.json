@@ -320,7 +320,348 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "382410",
+      "thuTu": 1,
+      "dieuKien": "Các chất gắn đã điều chế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Các chất gắn đã điều chế",
+      "donVi": null,
+      "tuKhoa": [
+        "chất gắn đã điều chế"
+      ],
+      "nguon": "tax.38241000",
+      "trich": "38241000 - Các chất gắn đã điều chế dùng cho khuôn đúc hoặc lõi đúc",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382410",
+      "thuTu": 1,
+      "dieuKien": "dùng cho khuôn đúc hoặc lõi đúc",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": [
+        "khuôn đúc",
+        "lõi đúc"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "khuôn đúc",
+        "lõi đúc"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Chế phẩm này có gồm các chất gắn lõi đúc dựa trên sản phẩm nhựa tự nhiên, dầu hạt lanh, chất nhầy thực vật, dextrin, mật mía hoặc polyme thuộc chương 39 để trộn với cát đúc không?",
+          "nguon": "nhom3824.nhom",
+          "trich": "Nhóm này bao gồm các chất gắn lõi đúc dựa trên các sản phẩm nhựa tự nhiên (ví dụ, Colophan), dầu hạt lanh, các chất nhầy thực vật, dextrin, mật mía, các polyme thuộc chương 39..."
+        }
+      ],
+      "nguon": "tax.38241000",
+      "trich": "38241000 - Các chất gắn đã điều chế dùng cho khuôn đúc hoặc lõi đúc",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382430",
+      "thuTu": 2,
+      "dieuKien": "Carbua kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Carbua kim loại",
+      "donVi": null,
+      "tuKhoa": [
+        "carbua kim loại"
+      ],
+      "nguon": "tax.38243000",
+      "trich": "38243000 - Carbua kim loại không kết tụ trộn với nhau hoặc trộn với các chất gắn kim loại",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382430",
+      "thuTu": 2,
+      "chuaSoHoa": "Thiếu khoá trạng thái không kết tụ và trộn với nhau hoặc trộn với các chất gắn kim loại",
+      "nguon": "tax.38243000",
+      "trich": "38243000 - Carbua kim loại không kết tụ trộn với nhau hoặc trộn với các chất gắn kim loại",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382440",
+      "thuTu": 3,
+      "dieuKien": "Phụ gia đã điều chế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Phụ gia đã điều chế",
+      "donVi": null,
+      "tuKhoa": [
+        "phụ gia đã điều chế"
+      ],
+      "nguon": "tax.38244000",
+      "trich": "38244000 - Phụ gia đã điều chế dùng cho xi măng, vữa hoặc bê tông",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382440",
+      "thuTu": 3,
+      "dieuKien": "dùng cho xi măng, vữa hoặc bê tông",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": [
+        "xi măng",
+        "vữa",
+        "bê tông"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "xi măng",
+        "vữa",
+        "bê tông"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Phụ gia này có thành phần chính là natri hoặc kali silicat, natri hoặc kali fluorosilicat, hoặc dựa trên các oxit canxi, các axit béo không?",
+          "nguon": "nhom3824.nhom",
+          "trich": "(3) Phụ gia đã điều chế dùng cho xi măng, vữa hoặc bê tông, ví dụ, các phụ gia chống axit với thành phần chính là natri hoặc kali silicat và natri hoặc kali fluorosilicat, và các chế phẩm không thấm nước (có hoặc không chứa xà phòng), ví dụ, dựa trên các oxit canxi, các axit béo..."
+        }
+      ],
+      "nguon": "tax.38244000",
+      "trich": "38244000 - Phụ gia đã điều chế dùng cho xi măng, vữa hoặc bê tông",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382450",
+      "thuTu": 4,
+      "dieuKien": "Vữa và bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Vữa",
+        "bê tông"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "vữa",
+        "bê tông"
+      ],
+      "nguon": "tax.38245000",
+      "trich": "38245000 - Vữa và bê tông không chịu lửa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382450",
+      "thuTu": 4,
+      "chuaSoHoa": "Thiếu khoá thuộc tính không chịu lửa",
+      "nguon": "tax.38245000",
+      "trich": "38245000 - Vữa và bê tông không chịu lửa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382460",
+      "thuTu": 5,
+      "dieuKien": "Sorbitol trừ loại thuộc phân nhóm 2905.44",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Sorbitol",
+      "donVi": null,
+      "tuKhoa": [
+        "sorbitol"
+      ],
+      "dieuKienTru": "loại thuộc phân nhóm 2905.44",
+      "nguon": "tax.38246000",
+      "trich": "38246000 - Sorbitol trừ loại thuộc phân nhóm 2905.44",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382481",
+      "thuTu": 6,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382481",
+      "thuTu": 6,
+      "chuaSoHoa": "Thiếu khoá chứa chất oxirane (ethylene oxide)",
+      "nguon": "tax.38248100",
+      "trich": "38248100 - - Chứa oxirane (ethylene oxide)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382482",
+      "thuTu": 7,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382482",
+      "thuTu": 7,
+      "chuaSoHoa": "Thiếu khoá chứa chất polychlorinated biphenyls (PCBs), polychlorinated terphenyls (PCTs) hoặc polybrominated biphenyls (PBBs)",
+      "nguon": "tax.38248200",
+      "trich": "38248200 - - Chứa polychlorinated biphenyls (PCBs), polychlorinated terphenyls (PCTs) hoặc polybrominated biphenyls (PBBs)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382483",
+      "thuTu": 8,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382483",
+      "thuTu": 8,
+      "chuaSoHoa": "Thiếu khoá chứa chất tris(2,3-dibromopropyl) phosphate",
+      "nguon": "tax.38248300",
+      "trich": "38248300 - - Chứa tris(2,3-dibromopropyl) phosphate",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382484",
+      "thuTu": 9,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382484",
+      "thuTu": 9,
+      "chuaSoHoa": "Thiếu khoá chứa các hợp chất clo hữu cơ nêu tại phân nhóm 3824.84",
+      "nguon": "tax.38248400",
+      "trich": "38248400 - - Chứa aldrin (ISO), camphechlor (ISO) (toxaphene), chlordane (ISO), chlordecone (ISO), DDT (ISO) (clofenotane (INN), 1,1,1-trichloro-2,2-bis(p-chlorophenyl)ethane), dieldrin (ISO, INN), endosulfan (ISO), endrin (ISO), heptachlor (ISO) hoặc mirex (ISO))",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382485",
+      "thuTu": 10,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382485",
+      "thuTu": 10,
+      "chuaSoHoa": "Thiếu khoá chứa 1,2,3,4,5,6-hexachlorocyclohexane (HCH (ISO)), kể cả lindane (ISO, INN)",
+      "nguon": "tax.38248500",
+      "trich": "38248500 - - Chứa 1,2,3,4,5,6-hexachlorocyclohexane (HCH (ISO)), kể cả lindane (ISO, INN)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382486",
+      "thuTu": 11,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382486",
+      "thuTu": 11,
+      "chuaSoHoa": "Thiếu khoá chứa pentachlorobenzene (ISO) hoặc hexachlorobenzene (ISO)",
+      "nguon": "tax.38248600",
+      "trich": "38248600 - - Chứa pentachlorobenzene (ISO) hoặc hexachlorobenzene (ISO)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382487",
+      "thuTu": 12,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382487",
+      "thuTu": 12,
+      "dieuKien": "perfluorooctane sulphonic axit, muối của nó, perfluorooctane sulphonamides, hoặc perfluorooctane sulphonyl fluoride",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "perfluorooctane sulphonic axit",
+        "muối của nó",
+        "perfluorooctane sulphonamides",
+        "perfluorooctane sulphonyl fluoride"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "perfluorooctane sulphonic",
+        "perfluorooctane sulphonamides",
+        "perfluorooctane sulphonyl fluoride"
+      ],
+      "nguon": "tax.38248700",
+      "trich": "38248700 - - Chứa perfluorooctane sulphonic axit, muối của nó, perfluorooctane sulphonamides, hoặc perfluorooctane sulphonyl fluoride",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382488",
+      "thuTu": 13,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382488",
+      "thuTu": 13,
+      "chuaSoHoa": "Thiếu khoá chứa tetra-, penta-, hexa-, hepta- hoặc octabromodiphenyl ethers",
+      "nguon": "tax.38248800",
+      "trich": "38248800 - - Chứa tetra-, penta-, hexa-, hepta- hoặc octabromodiphenyl ethers",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382489",
+      "thuTu": 14,
+      "chuaSoHoa": "Thiếu khoá xác định hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguon": "tieuDe.38248",
+      "trich": "38248 Hàng hóa đã nêu trong Chú giải phân nhóm 3 của Chương này",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382489",
+      "thuTu": 14,
+      "chuaSoHoa": "Thiếu khoá chứa các paraffin đã clo hóa mạch ngắn",
+      "nguon": "tax.38248900",
+      "trich": "38248900 - - Chứa các paraffin đã clo hóa mạch ngắn",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382491",
+      "thuTu": 15,
+      "chuaSoHoa": "Thiếu khoá chứa chất methylphosphonate dioxaphosphinan nêu tại phân nhóm 3824.91",
+      "nguon": "tax.38249100",
+      "trich": "38249100 - - Hỗn hợp và chế phẩm chủ yếu chứa (5-ethyl-2- methyl-2-oxido-1,3,2-dioxaphosphinan-5-yl)methyl methyl methylphosphonate và bis[(5-ethyl-2-methyl-2-oxido-1,3,2- dioxaphosphinan-5-yl)methyl] methylphosphonate",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382492",
+      "thuTu": 16,
+      "dieuKien": "Các este polyglycol của axit methylphosphonic",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Các este polyglycol của axit methylphosphonic",
+      "donVi": null,
+      "tuKhoa": [
+        "este polyglycol",
+        "axit methylphosphonic"
+      ],
+      "nguon": "tax.38249200",
+      "trich": "38249200 - - Các este polyglycol của axit methylphosphonic",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "382499",
+      "thuTu": 17,
+      "phanConLai": true,
+      "nguon": "tieuDe.382499",
+      "trich": "382499 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "38241000",
@@ -328,7 +669,22 @@
       "loaiKhac": false,
       "nguon": "tax.38241000",
       "trich": "38241000 - Các chất gắn đã điều chế dùng cho khuôn đúc hoặc lõi đúc",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Các chất gắn đã điều chế"
+        },
+        {
+          "fact": "dungCho",
+          "op": "CONG_DUNG",
+          "value": [
+            "khuôn đúc",
+            "lõi đúc"
+          ]
+        }
+      ]
     },
     {
       "hs": "38243000",
@@ -336,7 +692,14 @@
       "loaiKhac": false,
       "nguon": "tax.38243000",
       "trich": "38243000 - Carbua kim loại không kết tụ trộn với nhau hoặc trộn với các chất gắn kim loại",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Carbua kim loại"
+        }
+      ]
     },
     {
       "hs": "38244000",
@@ -344,7 +707,23 @@
       "loaiKhac": false,
       "nguon": "tax.38244000",
       "trich": "38244000 - Phụ gia đã điều chế dùng cho xi măng, vữa hoặc bê tông",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Phụ gia đã điều chế"
+        },
+        {
+          "fact": "dungCho",
+          "op": "CONG_DUNG",
+          "value": [
+            "xi măng",
+            "vữa",
+            "bê tông"
+          ]
+        }
+      ]
     },
     {
       "hs": "38245000",
@@ -352,7 +731,17 @@
       "loaiKhac": false,
       "nguon": "tax.38245000",
       "trich": "38245000 - Vữa và bê tông không chịu lửa",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "Vữa",
+            "bê tông"
+          ]
+        }
+      ]
     },
     {
       "hs": "38246000",
@@ -360,7 +749,14 @@
       "loaiKhac": false,
       "nguon": "tax.38246000",
       "trich": "38246000 - Sorbitol trừ loại thuộc phân nhóm 2905.44",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Sorbitol"
+        }
+      ]
     },
     {
       "hs": "38248100",
@@ -368,7 +764,17 @@
       "loaiKhac": false,
       "nguon": "tax.38248100",
       "trich": "38248100 - - Chứa oxirane (ethylene oxide)",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "oxirane",
+            "ethylene oxide"
+          ]
+        }
+      ]
     },
     {
       "hs": "38248200",
@@ -376,7 +782,18 @@
       "loaiKhac": false,
       "nguon": "tax.38248200",
       "trich": "38248200 - - Chứa polychlorinated biphenyls (PCBs), polychlorinated terphenyls (PCTs) hoặc polybrominated biphenyls (PBBs)",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "polychlorinated biphenyls",
+            "polychlorinated terphenyls",
+            "polybrominated biphenyls"
+          ]
+        }
+      ]
     },
     {
       "hs": "38248300",
@@ -384,15 +801,41 @@
       "loaiKhac": false,
       "nguon": "tax.38248300",
       "trich": "38248300 - - Chứa tris(2,3-dibromopropyl) phosphate",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "tris(2,3-dibromopropyl) phosphate"
+        }
+      ]
     },
     {
       "hs": "38248400",
       "dieuKien": "Chứa aldrin, camphechlor (toxaphene), chlordane, chlordecone, DDT, dieldrin, endosulfan, endrin, heptachlor hoặc mirex",
       "loaiKhac": false,
       "nguon": "tax.38248400",
-      "trich": "38248400 - - Chứa aldrin (ISO), camphechlor (ISO) (toxaphene), chlordane (ISO), chlordecone (ISO), DDT (ISO)",
-      "nguonLoai": "AI_DA_KIEM"
+      "trich": "38248400 - - Chứa aldrin (ISO), camphechlor (ISO) (toxaphene), chlordane (ISO), chlordecone (ISO), DDT (ISO) (clofenotane (INN), 1,1,1-trichloro-2,2-bis(p-chlorophenyl)ethane), dieldrin (ISO, INN), endosulfan (ISO), endrin (ISO), heptachlor (ISO) hoặc mirex (ISO))",
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "aldrin",
+            "camphechlor",
+            "toxaphene",
+            "chlordane",
+            "chlordecone",
+            "DDT",
+            "dieldrin",
+            "endosulfan",
+            "endrin",
+            "heptachlor",
+            "mirex"
+          ]
+        }
+      ]
     },
     {
       "hs": "38248500",
@@ -400,7 +843,17 @@
       "loaiKhac": false,
       "nguon": "tax.38248500",
       "trich": "38248500 - - Chứa 1,2,3,4,5,6-hexachlorocyclohexane (HCH (ISO)), kể cả lindane (ISO, INN)",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "1,2,3,4,5,6-hexachlorocyclohexane",
+            "lindane"
+          ]
+        }
+      ]
     },
     {
       "hs": "38248600",
@@ -408,7 +861,17 @@
       "loaiKhac": false,
       "nguon": "tax.38248600",
       "trich": "38248600 - - Chứa pentachlorobenzene (ISO) hoặc hexachlorobenzene (ISO)",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "pentachlorobenzene",
+            "hexachlorobenzene"
+          ]
+        }
+      ]
     },
     {
       "hs": "38248700",
@@ -416,7 +879,18 @@
       "loaiKhac": false,
       "nguon": "tax.38248700",
       "trich": "38248700 - - Chứa perfluorooctane sulphonic axit, muối của nó, perfluorooctane sulphonamides, hoặc perfluorooctane sulphonyl fluoride",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "perfluorooctane sulphonic axit",
+            "perfluorooctane sulphonamides",
+            "perfluorooctane sulphonyl fluoride"
+          ]
+        }
+      ]
     },
     {
       "hs": "38248800",
@@ -424,7 +898,14 @@
       "loaiKhac": false,
       "nguon": "tax.38248800",
       "trich": "38248800 - - Chứa tetra-, penta-, hexa-, hepta- hoặc octabromodiphenyl ethers",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "tetra-, penta-, hexa-, hepta- hoặc octabromodiphenyl ethers"
+        }
+      ]
     },
     {
       "hs": "38248900",
@@ -432,15 +913,32 @@
       "loaiKhac": false,
       "nguon": "tax.38248900",
       "trich": "38248900 - - Chứa các paraffin đã clo hóa mạch ngắn",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "paraffin đã clo hóa mạch ngắn"
+        }
+      ]
     },
     {
       "hs": "38249100",
       "dieuKien": "Hỗn hợp/chế phẩm chủ yếu chứa các methylphosphonate dioxaphosphinan nêu tên (Công ước vũ khí hóa học)",
       "loaiKhac": false,
       "nguon": "tax.38249100",
-      "trich": "38249100 - - Hỗn hợp và chế phẩm chủ yếu chứa (5-ethyl-2- methyl-2-oxido-1,3,2-dioxaphosphinan-5-yl)methyl methyl methylphosphonate",
-      "nguonLoai": "AI_DA_KIEM"
+      "trich": "38249100 - - Hỗn hợp và chế phẩm chủ yếu chứa (5-ethyl-2- methyl-2-oxido-1,3,2-dioxaphosphinan-5-yl)methyl methyl methylphosphonate và bis[(5-ethyl-2-methyl-2-oxido-1,3,2- dioxaphosphinan-5-yl)methyl] methylphosphonate",
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "(5-ethyl-2- methyl-2-oxido-1,3,2-dioxaphosphinan-5-yl)methyl methyl methylphosphonate",
+            "bis[(5-ethyl-2-methyl-2-oxido-1,3,2- dioxaphosphinan-5-yl)methyl] methylphosphonate"
+          ]
+        }
+      ]
     },
     {
       "hs": "38249200",
@@ -448,7 +946,14 @@
       "loaiKhac": false,
       "nguon": "tax.38249200",
       "trich": "38249200 - - Các este polyglycol của axit methylphosphonic",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Các este polyglycol của axit methylphosphonic"
+        }
+      ]
     },
     {
       "hs": "38249910",
@@ -1130,6 +1635,8 @@
     "tax.38249970",
     "tax.38249991",
     "tax.38249999",
+    "tieuDe.38248",
+    "tieuDe.382499",
     "wco-op.382499.1",
     "wco-op.382499.10",
     "wco-op.382499.11",
@@ -1159,8 +1666,8 @@
     "ms": 5
   },
   "kiemTra": {
-    "tong": 85,
-    "dat": 85,
+    "tong": 116,
+    "dat": 116,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -1171,6 +1678,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 30,
+      "soPhanNhom": 17,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false

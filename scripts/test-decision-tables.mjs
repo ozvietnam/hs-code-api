@@ -4037,6 +4037,182 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
   );
 }
 
+console.log('\n== #2958 6805, 7318, 8207 và mở rộng 8504 (S8, 0 tự đảo chiều, 0 byte 0x25, ca dương tính/âm tính/đối kháng) ==');
+{
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const reMaHsCamChung = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:6804|6805|7317|7318|7415|7616|8202|8205|8207|8208|8209|8308|8309|8430|8466|8483|8504|8537|9018|9603)\b/i;
+
+  for (const [h, expLeaves] of [['6805', 3], ['7318', 19], ['8207', 10]]) {
+    const raw = readFileSync(join(ROOT, 'data', 'decision-tables', `${h}.json`), 'utf8');
+    check(`#2958 ${h} có 0 byte 0x25`, !raw.includes(String.fromCharCode(37)));
+    const t = dt.loadTable(h);
+    const cov = dt.tableCoverage(h, taxData);
+    check(
+      `#2958 ${h} tồn tại, verified=false, verifiedBy=null, verifiedAt=null, hitPolicy=PRIORITY`,
+      Boolean(t) && t.verified === false && t.verifiedBy === null && t.verifiedAt === null && t.hitPolicy === 'PRIORITY'
+    );
+    check(
+      `#2958 ${h} phủ đủ ${expLeaves}/${expLeaves} lá BT2026 và 0 mã ngoài nhóm`,
+      cov.leaves.length === expLeaves && cov.covered.length === expLeaves && cov.missingHs.length === 0 && cov.badHs.length === 0,
+      `${cov.covered.length}/${cov.leaves.length}`
+    );
+    check(
+      `#2958 ${h} mọi luật có when khác rỗng`,
+      t.rules.every((r) => r.when && Object.keys(r.when).length > 0)
+    );
+    const s8Ok = t.inputs.every((inp) => {
+      const opts = dt.optionsViOf(inp);
+      const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+      const texts = [inp.labelVi, inp.questionVi, ...Object.values(inp.optionsVi || {}), ...Object.values(inp.detect || {}).flat()];
+      return inp.type === 'enum'
+        && Array.isArray(inp.domain) && inp.domain.length >= 2
+        && cuaCauHoi.phanLoaiCau(inp.questionVi) === 'DU_KIEN'
+        && /\?$/.test(inp.questionVi)
+        && !inp.questionVi.includes('→')
+        && s5.hinhThucThuThap !== 'NHAP_THONG_SO_SO'
+        && texts.every((txt) => !reMaHsCamChung.test(String(txt || '')));
+    });
+    check(`#2958 ${h} sạch S8 DU_KIEN, S5 CHON_1_CHAM và 0 mã HS rò vào câu hỏi/detect`, s8Ok);
+
+    const selfInv = [];
+    for (const inp of t.inputs) {
+      for (const [val, phrases] of Object.entries(inp.detect || {})) {
+        for (const p of phrases) {
+          const got = dt.extractFacts(t, { text: p }).facts[inp.attribute];
+          if (got !== val && got !== undefined) selfInv.push(`${inp.attribute}:${val}->${got}("${p}")`);
+        }
+      }
+    }
+    check(`#2958 ${h} bất biến 0 tự đảo chiều (TOTAL_SELF_INVERSIONS === 0)`, selfInv.length === 0, selfInv.slice(0, 5).join('; '));
+  }
+
+  // 6805: dương tính CA-47, âm tính thiếu nền P60, đối kháng 6804 / 9018
+  for (const [q, exp, tag] of [
+    ['Giấy nhám tròn P60, kích thước 2 inch (D50mm), chất liệu bằng bột mài trên nền giấy dạng tròn', '68052000', 'CA-47 nền giấy tròn'],
+    ['Vải nhám cuộn P120 trên nền vải dệt', '68051000', 'vải nhám nền vải dệt'],
+    ['Nỉ đánh bóng nền vật liệu khác', '68053000', 'nỉ đánh bóng nền khác'],
+  ]) {
+    const r = dt.resolveHeading('6805', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 6805 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  const r6805Bare = dt.resolveHeading('6805', { text: 'Giấy nhám tròn P60', parsed: parseCommodityQuery('Giấy nhám tròn P60') });
+  check(
+    '#2958 6805 "Giấy nhám tròn P60" thiếu chất liệu nền → INSUFFICIENT hỏi backingMaterial',
+    r6805Bare.status === 'INSUFFICIENT' && r6805Bare.missingFacts.some((m) => m.attribute === 'backingMaterial'),
+    `${r6805Bare.status} ask=${r6805Bare.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  for (const [q, tag] of [
+    ['Đá mài ép kết khối có vật đỡ cứng bằng kim loại', '6804 đá mài kết khối'],
+    ['Đầu khoan mài nha khoa bằng hợp kim', '9018 đầu mài nha khoa'],
+  ]) {
+    const r = dt.resolveHeading('6805', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 6805 ngoại phạm vi (${tag}) bị chặn sạch (narrowed=0)`, r.status !== 'RESOLVED' && r.narrowed.length === 0, `${r.status} narrowed=${r.narrowed.length}`);
+  }
+
+  // 7318: dương tính CA-68/69/66/71/67/70/05/06/75, âm tính thiếu đường kính, đối kháng 7415/3926/8483
+  for (const [q, exp, tag] of [
+    ['Vít gỗ đầu bằng Phillips M6x40mm', '73181210', 'CA-68 vít gỗ M6x40mm'],
+    ['Ốc vít gỗ M4x20', '73181210', 'CA-69 ốc vít gỗ M4x20'],
+    ['Vít tự khoan M5x20', '73181410', 'CA-66 vít tự khoan M5x20'],
+    ['Vít tự khoan M4x20', '73181410', 'CA-71 vít tự khoan M4x20'],
+    ['Vít máy M3x16', '73181510', 'CA-67 M3x16'],
+    ['Vít M2.5x10', '73181510', 'CA-70 M2.5x10'],
+    ['Đinh tán ren mù standoff BSO4-M6x6', '73181510', 'CA-05 BSO4-M6x6'],
+    ['Đinh tán ren mù standoff BSO4-M2.5x6', '73181510', 'CA-06 BSO4-M2.5x6'],
+    ['BULÔNG THÉP KHÔNGGỈ 304 M20 x 300mmL', '73181590', 'CA-75 bulông M20'],
+  ]) {
+    const r = dt.resolveHeading('7318', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 7318 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  const r7318Ask = dt.resolveHeading('7318', { text: 'Bu lông thép không gỉ', parsed: parseCommodityQuery('Bu lông thép không gỉ') });
+  check(
+    '#2958 7318 thiếu đường kính → INSUFFICIENT hỏi shankDiameterBand',
+    r7318Ask.status === 'INSUFFICIENT' && r7318Ask.missingFacts.some((m) => m.attribute === 'shankDiameterBand'),
+    `${r7318Ask.status} ask=${r7318Ask.missingFacts.map((m) => m.attribute).join(',')}`
+  );
+  for (const [q, tag] of [
+    ['Vít bằng đồng thau M4x20', '7415 đồng thau'],
+    ['Bu lông nhựa nylon M6x30', '3926 nhựa'],
+    ['Vít me bi truyền động bước 5mm', '8483 vít me bi'],
+    ['Vòng đệm bằng cao su silicon D20', '4016/3926 vòng đệm cao su'],
+    ['Máy rửa cao áp high-pressure washer 150 bar', '8424 bẫy washer'],
+  ]) {
+    const r = dt.resolveHeading('7318', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 7318 ngoại phạm vi (${tag}) bị chặn sạch (narrowed=0)`, r.status !== 'RESOLVED' && r.narrowed.length === 0, `${r.status} ${r.hs || ''} narrowed=${r.narrowed.length}`);
+  }
+  const r7318NutTrap = dt.resolveHeading('7318', { text: 'Nút vặn điều chỉnh dây giày M4', parsed: parseCommodityQuery('Nút vặn điều chỉnh dây giày M4') });
+  check(
+    '#2958 7318 bẫy tiếng Việt "nút" không kích hoạt threadedType=nut và không chốt vào 7318',
+    r7318NutTrap.status !== 'RESOLVED' && r7318NutTrap.factsUsed?.threadedType !== 'nut',
+    `${r7318NutTrap.status} type=${r7318NutTrap.factsUsed?.threadedType}`
+  );
+
+  // 8207: dương tính CA-50..53, CA-61/74, giữ CA-49 và mũi khoan trần ở INSUFFICIENT, tiền lệ 5/5, đối kháng 6804/8202/8209
+  for (const [q, exp, tag] of [
+    ['Mũi taro hợp kim M6x1.0', '82074000', 'CA-50 mũi taro hợp kim'],
+    ['Mũi taro xoắn thép gió M8', '82074000', 'CA-51..53 mũi taro xoắn'],
+    ['Dao phay ngón hợp kim cứng D10', '82077000', 'CA-61 dao phay ngón'],
+    ['Dao phay ngón 4 me phủ TiAlN D6', '82077000', 'CA-74 dao phay ngón 4 me'],
+  ]) {
+    const r = dt.resolveHeading('8207', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8207 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''}`);
+  }
+  const r8207Ca49 = dt.resolveHeading('8207', {
+    text: 'Mũi mài kim loại, đầu mài bằng hợp kim dùng mài đá/thủy tinh',
+    parsed: parseCommodityQuery('Mũi mài kim loại, đầu mài bằng hợp kim dùng mài đá/thủy tinh'),
+  });
+  check(
+    '#2958 8207 CA-49 mũi mài hợp kim giữ INSUFFICIENT hỏi toolOperation (không đoán bừa)',
+    r8207Ca49.status === 'INSUFFICIENT' && r8207Ca49.missingFacts.some((m) => m.attribute === 'toolOperation'),
+    `${r8207Ca49.status} ${r8207Ca49.hs || ''}`
+  );
+  const r8207BareDrill = dt.resolveHeading('8207', { text: 'Mũi khoan', parsed: parseCommodityQuery('Mũi khoan') });
+  check(
+    '#2958 8207 "Mũi khoan" trần tách trung thực giữa khoan đá và khoan kim loại → INSUFFICIENT',
+    r8207BareDrill.status === 'INSUFFICIENT' && r8207BareDrill.missingFacts.some((m) => m.attribute === 'toolOperation'),
+    `${r8207BareDrill.status} ${r8207BareDrill.hs || ''}`
+  );
+  for (const [q, tag] of [
+    ['Đá mài ép kết khối không có răng cắt kim loại', '6804 đá mài'],
+    ['Lưỡi cưa đĩa hợp kim cắt gỗ 250mm', '8202 lưỡi cưa'],
+    ['Thanh vonfram dùng để sản xuất mũi khoan (CARBIDE) phi 6x45', '8209 phôi thanh chưa lắp'],
+  ]) {
+    const r = dt.resolveHeading('8207', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8207 ngoại phạm vi (${tag}) bị chặn sạch (narrowed=0)`, r.status !== 'RESOLVED' && r.narrowed.length === 0, `${r.status} ${r.hs || ''} narrowed=${r.narrowed.length}`);
+  }
+  const prec8207Map = require(join(ROOT, 'data', 'precedents.json'));
+  let p8207In = 0;
+  let p8207Ok = 0;
+  let p8207OutWrong = 0;
+  for (const [hsKey, list] of Object.entries(prec8207Map)) {
+    if (!Array.isArray(list)) continue;
+    const ck = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const r = dt.resolveHeading('8207', { text: p.productName || '', parsed: parseCommodityQuery(p.productName || '') });
+      if (ck.startsWith('8207')) {
+        p8207In++;
+        if (r.status === 'RESOLVED' && r.hs === String(p.outcome || ck).replace(/\./g, '')) p8207Ok++;
+      } else if (r.status === 'RESOLVED') {
+        p8207OutWrong++;
+      }
+    }
+  }
+  check('#2958 8207 khớp 5/5 tiền lệ 8207* và 0 chốt sai ngoài 8207', p8207In === 5 && p8207Ok === 5 && p8207OutWrong === 0, `in=${p8207Ok}/${p8207In} outWrong=${p8207OutWrong}`);
+
+  // 8504 mở rộng an toàn converterType=otherConverter cho CA-41 và Bộ khuếch đại điều khiển Servo, giữ model trần INSUFFICIENT
+  for (const [q, tag] of [
+    ['Máy biến đổi tĩnh điện(biến tần) 3 pha điều khiển động cơ', 'CA-41 máy biến đổi tĩnh điện(biến tần) điều khiển động cơ'],
+    ['Bộ khuếch đại điều khiển Servo MR-J4W3-444B', 'CA-21/76 Bộ khuếch đại điều khiển Servo'],
+    ['Bộ điều khiển động cơ servo 3 trục', 'Bộ điều khiển động cơ servo'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 mở rộng (${tag}) → RESOLVED 85044090`, r.status === 'RESOLVED' && r.hs === '85044090', `${r.status} ${r.hs || ''}`);
+  }
+  const raw8504 = readFileSync(join(ROOT, 'data', 'decision-tables', '8504.json'), 'utf8');
+  check('#2958 8504 giữ verified=false và 0 byte 0x25', dt.loadTable('8504').verified === false && !raw8504.includes(String.fromCharCode(37)));
+}
+
 console.log('\n== tests/decision-cases.json ==');
 {
   const cases = JSON.parse(readFileSync(join(ROOT, 'tests', 'decision-cases.json'), 'utf8')).cases;

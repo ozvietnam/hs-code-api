@@ -110,42 +110,101 @@
   "tieuChi6": [
     {
       "hs6": "210310",
-      "fact": "la_nuoc_xot_dau_tuong",
-      "op": "=",
-      "value": true,
+      "thuTu": 1,
+      "dieuKien": "Nước xốt đậu tương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Nước xốt đậu tương",
       "donVi": null,
-      "nguon": "wco.210310",
-      "trich": "210310 Sauces; soya",
+      "tuKhoa": [
+        "nước xốt đậu tương"
+      ],
+      "nguon": "tax.21031000",
+      "trich": "21031000 - Nước xốt đậu tương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "210310",
+      "thuTu": 1,
+      "dieuKien": "Nước xốt đậu tương",
+      "fact": "loaiNuocXotGiaVi",
+      "op": "TRONG",
+      "value": [
+        "NUOC_XOT"
+      ],
+      "donVi": null,
+      "nguon": "tax.21031000",
+      "trich": "21031000 - Nước xốt đậu tương",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "210320",
-      "fact": "la_ketchup_cau_chua_va_nuoc_xot_cau_chua_khac",
-      "op": "=",
-      "value": true,
+      "thuTu": 2,
+      "dieuKien": "Ketchup cà chua và nước xốt cà chua",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Ketchup cà chua",
+        "nước xốt cà chua"
+      ],
       "donVi": null,
-      "nguon": "wco.210320",
-      "trich": "210320 Sauces; tomato ketchup and other tomato sauces",
+      "tuKhoa": [
+        "ketchup cà chua",
+        "nước xốt cà chua"
+      ],
+      "nguon": "tax.21032000",
+      "trich": "21032000 - Ketchup cà chua và nước xốt cà chua khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "210320",
+      "thuTu": 2,
+      "dieuKien": "nước xốt cà chua",
+      "fact": "loaiNuocXotGiaVi",
+      "op": "TRONG",
+      "value": [
+        "NUOC_XOT"
+      ],
+      "donVi": null,
+      "nguon": "tax.21032000",
+      "trich": "21032000 - Ketchup cà chua và nước xốt cà chua khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "210320",
+      "thuTu": 2,
+      "phanConLai": true,
+      "nguon": "tax.21032000",
+      "trich": "21032000 - Ketchup cà chua và nước xốt cà chua khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "210330",
-      "fact": "la_bot_mu_tat_va_mu_tat_da_che_bien",
-      "op": "=",
-      "value": true,
+      "thuTu": 3,
+      "dieuKien": "Bột mù tạt mịn, bột mù tạt thô và mù tạt đã chế biến",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Bột mù tạt mịn",
+        "bột mù tạt thô",
+        "mù tạt đã chế biến"
+      ],
       "donVi": null,
-      "nguon": "wco.210330",
-      "trich": "210330 Mustard flour and meal and prepared mustard",
+      "tuKhoa": [
+        "bột mù tạt mịn",
+        "bột mù tạt thô",
+        "mù tạt đã chế biến"
+      ],
+      "nguon": "tax.21033000",
+      "trich": "21033000 - Bột mù tạt mịn, bột mù tạt thô và mù tạt đã chế biến",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "210390",
-      "fact": "la_nuoc_xot_va_gia_vi_hon_hop_va_bot_canh_hon_hop",
-      "op": "=",
-      "value": true,
-      "donVi": null,
-      "nguon": "wco.210390",
-      "trich": "210390 Sauces and preparations therefor; mixed condiments and mixed seasonings",
+      "thuTu": 4,
+      "phanConLai": true,
+      "nguon": "tieuDe.210390",
+      "trich": "210390 Loại khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -157,7 +216,21 @@
       "loaiKhac": false,
       "nguon": "tax.21031000",
       "trich": "21031000 - Nước xốt đậu tương",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Nước xốt đậu tương"
+        },
+        {
+          "fact": "loaiNuocXotGiaVi",
+          "op": "TRONG",
+          "value": [
+            "NUOC_XOT"
+          ]
+        }
+      ]
     },
     {
       "hs": "21032000",
@@ -166,7 +239,24 @@
       "loaiKhac": false,
       "nguon": "tax.21032000",
       "trich": "21032000 - Ketchup cà chua và nước xốt cà chua khác",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "Ketchup cà chua",
+            "nước xốt cà chua"
+          ]
+        },
+        {
+          "fact": "loaiNuocXotGiaVi",
+          "op": "TRONG",
+          "value": [
+            "NUOC_XOT"
+          ]
+        }
+      ]
     },
     {
       "hs": "21033000",
@@ -175,7 +265,18 @@
       "loaiKhac": false,
       "nguon": "tax.21033000",
       "trich": "21033000 - Bột mù tạt mịn, bột mù tạt thô và mù tạt đã chế biến",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": [
+            "Bột mù tạt mịn",
+            "bột mù tạt thô",
+            "mù tạt đã chế biến"
+          ]
+        }
+      ]
     },
     {
       "hs": "21039011",
@@ -445,6 +546,7 @@
     "tax.21039012",
     "tax.21039013",
     "tax.21039021",
+    "tieuDe.210390",
     "tieuDe.2103901",
     "tieuDe.2103902",
     "wco.210310",
@@ -460,10 +562,16 @@
     "ms": 0
   },
   "kiemTra": {
-    "tong": 30,
-    "dat": 30,
+    "tong": 33,
+    "dat": 33,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 7,
+      "soPhanNhom": 4,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

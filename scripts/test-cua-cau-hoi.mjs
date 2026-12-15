@@ -266,6 +266,54 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
       apKhong.conSong.join() === '4804,4805,4811' && apKhong.biLoai.map((b) => b.ma).join() === '4810'
       && apVoCo.conSong.join() === '4810,4811' && apVoCo.biLoai.map((b) => b.ma).join() === '4804,4805');
   }
+  {
+    const uvCaoSu = ['4005', '4006', '4008', '4016'];
+    const rawCaoSu = C.dauDocSoiTruc({ ungVien: uvCaoSu });
+    const qRawCaoSu = rawCaoSu.cau.find((c) => c.khoa === 'truc:LUU_HOA_CAO_SU');
+    const rCaoSu = C.hopNhatCauHoi({ ungVien: uvCaoSu, moTa: 'Tấm và vòng đệm cao su', nguon: ['SOI_TRUC'] });
+    const qCaoSu = rCaoSu.cauCoTheHoi.find((c) => c.khoa === 'truc:LUU_HOA_CAO_SU');
+    const optChua = qCaoSu && qCaoSu.luaChon.find((o) => o.value === 'CHUA_LUU_HOA');
+    const optDa = qCaoSu && qCaoSu.luaChon.find((o) => o.value === 'DA_LUU_HOA');
+    const vpCaoSu = kiemCauHoiS8(rCaoSu, uvCaoSu);
+    kiem('truc:LUU_HOA_CAO_SU trên 4005/4006/4008/4016: dauDocSoiTruc sinh câu LUAT_SUY, 0 mã HS, DU_KIEN, không hai vế, nhãn chuẩn, căn cứ nguyên văn và 0 vi phạm S8',
+      Boolean(qRawCaoSu) && Boolean(qCaoSu) && qCaoSu.nguon === 'SOI_TRUC' && qCaoSu.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(qCaoSu.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(qCaoSu.noiDung)
+      && !C.laCauHaiVe(qCaoSu)
+      && qCaoSu.canCuCau.length === 4 && qCaoSu.canCuCau.every((x) => chu(x.idCau) === x.trich)
+      && optChua && optChua.labelVi === 'Cao su chưa lưu hóa' && optChua.giu.join() === '4005,4006'
+      && optDa && optDa.labelVi === 'Cao su đã lưu hóa (trừ cao su cứng)' && optDa.giu.join() === '4008,4016'
+      && vpCaoSu.length === 0,
+      vpCaoSu.join(', '));
+    const apChua = C.apDungTraLoi(['4005', '4006', '4008', '4016', '4017'], qCaoSu, 'CHUA_LUU_HOA');
+    const apDa = C.apDungTraLoi(['4005', '4006', '4008', '4016', '4017'], qCaoSu, 'DA_LUU_HOA');
+    kiem('truc:LUU_HOA_CAO_SU: apDungTraLoi loại đúng nhánh đối nghịch và giữ nguyên mã ngoài phạm vi (40.17)',
+      apChua.conSong.join() === '4005,4006,4017' && apChua.biLoai.map((b) => b.ma).join() === '4008,4016'
+      && apDa.conSong.join() === '4008,4016,4017' && apDa.biLoai.map((b) => b.ma).join() === '4005,4006');
+  }
+  {
+    const uvDa = ['4101', '4102', '4104', '4107', '4114'];
+    const rawDa = C.dauDocSoiTruc({ ungVien: uvDa });
+    const qRawDa = rawDa.cau.find((c) => c.khoa === 'truc:THUOC_DA');
+    const rDa = C.hopNhatCauHoi({ ungVien: uvDa, moTa: 'Da động vật họ trâu bò', nguon: ['SOI_TRUC'] });
+    const qDa = rDa.cauCoTheHoi.find((c) => c.khoa === 'truc:THUOC_DA');
+    const optSong = qDa && qDa.luaChon.find((o) => o.value === 'DA_SONG_CHUA_THUOC');
+    const optThuoc = qDa && qDa.luaChon.find((o) => o.value === 'DA_DA_THUOC');
+    const vpDa = kiemCauHoiS8(rDa, uvDa);
+    kiem('truc:THUOC_DA trên 4101/4102/4104/4107/4114: dauDocSoiTruc sinh câu LUAT_SUY, 0 mã HS, DU_KIEN, không hai vế, nhãn chuẩn, căn cứ nguyên văn và 0 vi phạm S8',
+      Boolean(qRawDa) && Boolean(qDa) && qDa.nguon === 'SOI_TRUC' && qDa.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(qDa.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(qDa.noiDung)
+      && !C.laCauHaiVe(qDa)
+      && qDa.canCuCau.length === 5 && qDa.canCuCau.every((x) => chu(x.idCau) === x.trich)
+      && optSong && optSong.labelVi === 'Da sống (chưa thuộc)' && optSong.giu.join() === '4101,4102'
+      && optThuoc && optThuoc.labelVi === 'Da đã thuộc hoặc da mộc' && optThuoc.giu.join() === '4104,4107,4114'
+      && vpDa.length === 0,
+      vpDa.join(', '));
+    const apSong = C.apDungTraLoi(['4101', '4102', '4104', '4107', '4114', '4115'], qDa, 'DA_SONG_CHUA_THUOC');
+    const apThuoc = C.apDungTraLoi(['4101', '4102', '4104', '4107', '4114', '4115'], qDa, 'DA_DA_THUOC');
+    kiem('truc:THUOC_DA: apDungTraLoi loại đúng nhánh đối nghịch và giữ nguyên mã ngoài phạm vi (41.15)',
+      apSong.conSong.join() === '4101,4102,4115' && apSong.biLoai.map((b) => b.ma).join() === '4104,4107,4114'
+      && apThuoc.conSong.join() === '4104,4107,4114,4115' && apThuoc.biLoai.map((b) => b.ma).join() === '4101,4102');
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);
@@ -370,6 +418,68 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
   C.hopNhatCauHoi({ ungVien: ['3926', '4016', '8414', '8419', '3901', '3902'], moTa: chuDai });
   C.hopNhatCauHoi({ ungVien: ['85361011', '85361012', '85362011'], moTa: chuDai });
   kiem(`chịu tải ${ten} (đủ 7 đầu đọc): dưới 2 giây`, Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
+}
+
+// ── Câu MỘT CHIỀU của sổ tay (gốc là câu loại trừ của chú giải) ──
+{
+  // Ca thật của thẻ #3057: "Kẹo mềm Morinaga tổng hợp" (nhóm đúng 17.04). Sổ tay 18.06 ghi "sôcôla trắng thì sang 17.04".
+  const r = C.hopNhatCauHoi({ ungVien: ['1704', '2106', '1806', '3302', '4202'], moTa: 'Kẹo mềm Morinaga tổng hợp', nguon: ['SO_TAY'] });
+  const q = r.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:1704|1806:efb68010');
+  const giu = (c, v) => c.luaChon.find((o) => o.value === v).giu.join();
+  kiem('câu loại trừ của sổ tay là câu một chiều: Có giữ nhóm đích, Không giữ cả hai nhóm', Boolean(q) && q.motChieu === true && giu(q, 'CO') === '1704' && giu(q, 'KHONG') === '1704,1806');
+  kiem('câu một chiều vẫn là câu tách được theo luật của cửa và của S7', C.cauTachDuoc(q, ['1704', '1806']));
+  const khong = C.apDungTraLoi(['1704', '2106', '1806'], q, 'KHONG');
+  kiem('trả lời Không cho câu một chiều: không loại nhóm nào (kẹo mềm không phải sôcôla trắng nhưng vẫn thuộc 17.04)', khong.conSong.join() === '1704,2106,1806' && khong.biLoai.length === 0);
+  const co = C.apDungTraLoi(['1704', '2106', '1806'], q, 'CO');
+  kiem('trả lời Có cho câu một chiều: loại nhóm chủ sổ tay, có căn cứ và khoá dữ kiện', co.conSong.join() === '1704,2106' && co.biLoai.length === 1 && co.biLoai[0].ma === '1806' && co.biLoai[0].duKien.join() === q.khoa && co.biLoai[0].canCuCau.length === 1);
+  kiem('mọi câu sổ tay của ca này đều là câu một chiều và không câu nào để nhánh Không loại nhóm', r.cauCoTheHoi.length >= 3 && r.cauCoTheHoi.every((c) => c.motChieu === true && c.luaChon.find((o) => o.value === 'KHONG').giu.length === 2 && c.luaChon.find((o) => o.value === 'CO').giu.length === 1));
+  // Ca ngược: các nguồn khác không bị đổi (câu trục vẫn hai chiều, không mang cờ một chiều).
+  const truc = C.hopNhatCauHoi({ ungVien: ['7210', '7212', '7208', '7209'], moTa: 'Thép không hợp kim cán phẳng', nguon: ['SOI_TRUC'] });
+  kiem('câu của nguồn khác không mang cờ một chiều và mỗi lựa chọn vẫn loại được nhóm', truc.cauCoTheHoi.length >= 1 && truc.cauCoTheHoi.every((c) => c.motChieu === undefined && c.luaChon.every((o) => o.giu.length < c.ungVienPhanBiet.length)));
+}
+
+// ── Khai hai chiều có căn cứ nhánh "Không" trong sổ tay (thẻ #3109) ──
+{
+  const giu = (c, v) => c.luaChon.find((o) => o.value === v).giu.join();
+  const rGraphit = C.hopNhatCauHoi({ ungVien: ['2803', '2504'], moTa: 'Than chì', nguon: ['SO_TAY'] });
+  const qGraphit = rGraphit.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:2504|2803:fb147931');
+  kiem('#3109: cặp 2504|2803 khai hai chiều hợp lệ: không mang motChieu, KHONG chỉ giữ 2803, canCuCau đủ 2 lời trích',
+    Boolean(qGraphit) && qGraphit.motChieu === undefined && giu(qGraphit, 'CO') === '2504' && giu(qGraphit, 'KHONG') === '2803'
+    && qGraphit.canCuCau.length === 2 && qGraphit.canCuCau.some((x) => x.nguon === 'bieu:2504'));
+  const apGraphitKhong = C.apDungTraLoi(['2803', '2504'], qGraphit, 'KHONG');
+  kiem('#3109: áp KHONG cho 2504|2803 loại 2504 kèm đủ 2 căn cứ', apGraphitKhong.conSong.join() === '2803' && apGraphitKhong.biLoai.map((b) => b.ma).join() === '2504' && apGraphitKhong.biLoai[0].canCuCau.length === 2);
+
+  // Rút cờ hai chiều ở 0401|0403 (buttermilk) và 8474|8716 (rơ moóc): trở lại hành vi một chiều an toàn.
+  const rSua = C.hopNhatCauHoi({ ungVien: ['0401', '0403'], moTa: 'Buttermilk tươi', nguon: ['SO_TAY'] });
+  const qSua = rSua.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:0401|0403:aa492ef5');
+  kiem('#3109: cặp 0401|0403 đã rút cờ về một chiều: giữ motChieu, KHONG giữ cả 0401 lẫn 0403, canCuCau 1 lời trích',
+    Boolean(qSua) && qSua.motChieu === true && giu(qSua, 'CO') === '0403' && giu(qSua, 'KHONG') === '0401,0403' && qSua.canCuCau.length === 1);
+
+  // Ca lỗi: haiChieu true nhưng thiếu trichKhong hoặc nguonKhong thì KHÔNG coi là hai chiều (giữ nguyên hành vi một chiều).
+  const { loadSoTay } = require('../lib/so-tay-gates.js');
+  const st1806 = loadSoTay('1806');
+  const pbGoc = st1806 && Array.isArray(st1806.phanBiet) ? st1806.phanBiet.find((x) => x && /sôcôla trắng/i.test(String(x.trich || x.hoi || ''))) : null;
+  if (pbGoc) {
+    try {
+      pbGoc.haiChieu = true;
+      pbGoc.nguonKhong = 'bieu:1704';
+      pbGoc.trichKhong = '   ';
+      const rThieuTrich = C.hopNhatCauHoi({ ungVien: ['1704', '1806'], moTa: 'Kẹo mềm', nguon: ['SO_TAY'] });
+      const qThieuTrich = rThieuTrich.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:1704|1806:efb68010');
+      kiem('#3109 (CA NGƯỢC): haiChieu true mà thiếu trichKhong vẫn là câu một chiều', Boolean(qThieuTrich) && qThieuTrich.motChieu === true && giu(qThieuTrich, 'KHONG') === '1704,1806' && qThieuTrich.canCuCau.length === 1);
+
+      // Trường hợp trichKhong hợp lệ và trùng với trich (cùng một đoạn nêu cả hai vế).
+      pbGoc.nguonKhong = pbGoc.nguon;
+      pbGoc.trichKhong = pbGoc.trich;
+      const rTrung = C.hopNhatCauHoi({ ungVien: ['1704', '1806'], moTa: 'Kẹo mềm', nguon: ['SO_TAY'] });
+      const qTrung = rTrung.cauCoTheHoi.find((c) => c.khoa === 'phanBietNhom:1704|1806:efb68010');
+      kiem('#3109: trichKhong có thể trùng trich khi cùng đoạn nêu hai vế; canCuCau mang đủ cả hai', Boolean(qTrung) && qTrung.motChieu === undefined && giu(qTrung, 'KHONG') === '1806' && qTrung.canCuCau.length === 2);
+    } finally {
+      delete pbGoc.haiChieu;
+      delete pbGoc.nguonKhong;
+      delete pbGoc.trichKhong;
+    }
+  }
 }
 
 xong();

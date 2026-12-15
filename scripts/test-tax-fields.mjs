@@ -510,6 +510,133 @@ try {
     mapDescribePayloadGon(rDef._j);
     check('#3086 mapDescribePayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(rDef._j) === snapDesc);
   }
+
+  // ── Issue #3067 mục 5: QĐ 18/2019/QĐ-TTg & 02/2026/QĐ-TTg máy móc Chương 84/85 đã qua sử dụng ──
+  {
+    const {
+      normalizeCondition,
+      danhGiaMayMocQuaSuDung,
+      listProcedures,
+      getProcedureByCode,
+    } = require('../lib/policy-procedures.js');
+
+    check(
+      '#3067 mục 5 normalizeCondition: chuẩn hóa đủ biến thể used/new/null',
+      normalizeCondition('used') === 'used'
+        && normalizeCondition('da_qua_su_dung') === 'used'
+        && normalizeCondition('qsd') === 'used'
+        && normalizeCondition('cu') === 'used'
+        && normalizeCondition('đã qua sử dụng') === 'used'
+        && normalizeCondition('new') === 'new'
+        && normalizeCondition('moi') === 'new'
+        && normalizeCondition('mới') === 'new'
+        && normalizeCondition('Mới 100 phan tram') === 'new'
+        && normalizeCondition(undefined) === null
+        && normalizeCondition('') === null,
+    );
+
+    const evUsed84 = danhGiaMayMocQuaSuDung('84742011', 'used');
+    const evNew85 = danhGiaMayMocQuaSuDung('85044011', 'moi');
+    const evOmit84 = danhGiaMayMocQuaSuDung('84742011');
+    const evNon73 = danhGiaMayMocQuaSuDung('73079910', 'used');
+    check(
+      '#3067 mục 5 danhGiaMayMocQuaSuDung: Ch.84/85 phân biệt used/new/omitted và loại Ch.73',
+      evUsed84.applicable === true
+        && evUsed84.procedure?.code === 'may-moc-da-qua-su-dung'
+        && evUsed84.legalBasis.includes('18/2019/QĐ-TTg')
+        && evUsed84.legalBasis.includes('02/2026/QĐ-TTg')
+        && evNew85.inScope === true && evNew85.applicable === false && evNew85.procedure === null
+        && evOmit84.inScope === true && evOmit84.conditional === true && evOmit84.applicable === null
+        && evNon73.inScope === false && evNon73.applicable === false,
+      { evUsed84, evNew85, evOmit84, evNon73 },
+    );
+
+    const rProcCode = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', code: 'may-moc-da-qua-su-dung' }, headers: {} }, rProcCode);
+    const rProcList = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures' }, headers: {} }, rProcList);
+    const rProcUsed = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84742011', condition: 'used' }, headers: {} }, rProcUsed);
+    const rProcNew = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84742011', tinhTrang: 'moi' }, headers: {} }, rProcNew);
+    const rProcOmit = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84742011' }, headers: {} }, rProcOmit);
+    const rProcNon84 = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '10011100' }, headers: {} }, rProcNon84);
+
+    const baseProcs = listProcedures();
+    check(
+      '#3067 mục 5 /api/policy-procedures: danh sách mặc định giữ nguyên 14 mục byte-identical, ?code tìm được may-moc-da-qua-su-dung',
+      rProcList._s === 200
+        && rProcList._j?.total === 14
+        && JSON.stringify(rProcList._j) === JSON.stringify({ total: baseProcs.length, procedures: baseProcs })
+        && rProcCode._s === 200
+        && rProcCode._j?.code === 'may-moc-da-qua-su-dung'
+        && rProcCode._j?.ministry === 'BKHCN'
+        && getProcedureByCode('may-moc-da-qua-su-dung')?.code === 'may-moc-da-qua-su-dung',
+      { listTotal: rProcList._j?.total, codeStatus: rProcCode._s },
+    );
+    check(
+      '#3067 mục 5 /api/policy-procedures?hs=84742011: phân tách used vs new vs omitted, và giữ nguyên mã ngoài Ch.84/85',
+      rProcUsed._s === 200 && rProcUsed._j?.applicable === true
+        && (rProcUsed._j?.procedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
+        && (rProcUsed._j?.legalBasis || []).includes('18/2019/QĐ-TTg')
+        && (rProcUsed._j?.legalBasis || []).includes('02/2026/QĐ-TTg')
+        && rProcNew._s === 200 && rProcNew._j?.applicable === false
+        && !(rProcNew._j?.procedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
+        && rProcOmit._s === 200 && rProcOmit._j?.conditional === true
+        && (rProcOmit._j?.procedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung' && p.conditional === true)
+        && rProcNon84._s === 200 && rProcNon84._j?.usedMachineryPolicy === undefined && rProcNon84._j?.conditional === undefined,
+      { used: rProcUsed._j?.applicable, pNew: rProcNew._j?.applicable, omit: rProcOmit._j?.conditional, non84: Object.keys(rProcNon84._j || {}) },
+    );
+
+    const rTaxOmit = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN' }, headers: {} }, rTaxOmit);
+    const rTaxOmitGon = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN', gon: '1' }, headers: {} }, rTaxOmitGon);
+    const rTaxUsed = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN', condition: 'used' }, headers: {} }, rTaxUsed);
+    const rTaxUsedGon = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN', tinhTrang: 'da_qua_su_dung', gon: '1' }, headers: {} }, rTaxUsedGon);
+    const rTaxNew = mkRes();
+    taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN', condition: 'new' }, headers: {} }, rTaxNew);
+
+    const refOmit = buildTaxLookup('84742019', { origin: 'CN' });
+    check(
+      '#3067 mục 5 /api/tax bỏ trống condition: byte-identical mặc định (không chèn usedMachineryPolicy / may-moc-da-qua-su-dung)',
+      rTaxOmit._s === 200
+        && JSON.stringify(rTaxOmit._j) === JSON.stringify(refOmit)
+        && rTaxOmit._j?.usedMachineryPolicy === undefined
+        && !(rTaxOmit._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
+        && rTaxOmitGon._j?.usedMachineryPolicy === undefined,
+    );
+    check(
+      '#3067 mục 5 /api/tax?hs=84742019&condition=used: bật usedMachineryPolicy, may-moc-da-qua-su-dung, QĐ 18/2019 + 02/2026 và giữ được ở gon=1',
+      rTaxUsed._s === 200
+        && rTaxUsed._j?.usedMachineryPolicy?.applicable === true
+        && (rTaxUsed._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
+        && (rTaxUsed._j?.vanBanQuanLy || []).includes('18/2019/QĐ-TTg')
+        && (rTaxUsed._j?.vanBanQuanLy || []).includes('02/2026/QĐ-TTg')
+        && (rTaxUsed._j?.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18' && /18\/2019\/QĐ-TTg/.test(l.text) && /02\/2026\/QĐ-TTg/.test(l.text))
+        && rTaxUsed.getHeader('Cache-Control') === 'no-store'
+        && rTaxUsedGon._s === 200
+        && rTaxUsedGon._j?.gon === true
+        && rTaxUsedGon._j?.usedMachineryPolicy?.applicable === true
+        && (rTaxUsedGon._j?.legalDocs || []).some((d) => d.code === '18/2019/QĐ-TTg')
+        && (rTaxUsedGon._j?.legalDocs || []).some((d) => d.code === '02/2026/QĐ-TTg'),
+      { usedPolicy: rTaxUsed._j?.usedMachineryPolicy?.applicable, gonDocs: (rTaxUsedGon._j?.legalDocs || []).map((d) => d.code) },
+    );
+    check(
+      '#3067 mục 5 ca ngược /api/tax?hs=84742019&condition=new: miễn QĐ 18/2019, không gắn thủ tục máy cũ',
+      rTaxNew._s === 200
+        && rTaxNew._j?.usedMachineryPolicy?.inScope === true
+        && rTaxNew._j?.usedMachineryPolicy?.applicable === false
+        && rTaxNew._j?.usedMachineryPolicy?.condition === 'new'
+        && !(rTaxNew._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
+        && !(rTaxNew._j?.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18'),
+      rTaxNew._j?.usedMachineryPolicy,
+    );
+  }
 } finally {
   llmTier.callLLMJson = origCallLLMJson;
   console.error = origConsoleError;
