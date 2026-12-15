@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   chayDoHoiThoai,
+  cheDoBoThuSach,
   cheDoTienLeCuoi,
   phanTichThamSo,
   CHUONG_CO_LOP_DI_BANG,
@@ -210,16 +211,92 @@ await test('6. Phản chứng hai chiều thước đo: tắt kiểm bằng ch�
   assert.equal(bat.dat, true);
 });
 
-await test('6b. Thước đo không nhìn đáp án: phép đối chiếu tiền lệ cuối chỉ thấy nửa DUC khi đo trên kho thông báo, và gỡ bộ lọc sau khi đo', async () => {
+await test('6b. Thước đo không nhìn đáp án: bộ lọc nua-duc mặc định trên 4 kho (tien-le, de-nham, thuong-mai, bang-quyet-dinh) và gỡ sạch sau khi đo', async () => {
   assert.equal(cheDoTienLeCuoi('thu-sach-hai-phan'), 'nua-duc');
   assert.equal(cheDoTienLeCuoi('4so-phan-van'), 'day-du');
   assert.equal(cheDoTienLeCuoi('thu-sach-hai-phan', 'day-du'), 'day-du');
   assert.throws(() => cheDoTienLeCuoi('thu-sach-hai-phan', 'tat'));
-  const kq = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 50 });
-  assert.equal(kq.soLieu.tienLeCuoi, 'nua-duc');
+
+  assert.equal(cheDoBoThuSach('thu-sach-hai-phan'), 'nua-duc');
+  assert.equal(cheDoBoThuSach('4so-phan-van'), 'day-du');
+  assert.equal(cheDoBoThuSach('thu-sach-hai-phan', 'chi-tien-le'), 'chi-tien-le');
+  assert.equal(cheDoBoThuSach('thu-sach-hai-phan', 'day-du'), 'day-du');
+  assert.equal(cheDoBoThuSach('thu-sach-hai-phan', null, 'day-du'), 'day-du');
+  assert.throws(() => cheDoBoThuSach('thu-sach-hai-phan', 'tat'));
+  assert.throws(() => cheDoBoThuSach('thu-sach-hai-phan', 'nua-duc', 'day-du'));
+  assert.equal(phanTichThamSo(['--bo-thu-sach=chi-tien-le']).boThuSach, 'chi-tien-le');
+
   const TL = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
+  const CP = require('../lib/confusion-pairs');
+  const TS = require('../lib/trade-synonyms');
+  const DT = require('../lib/decision-tables');
+  const BQD = require('../lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh');
   const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
-  assert.ok(TL.napKhoTienLe().some((x) => nuaCuaSo(x.soTb) !== 'DUC'), 'sau khi đo, đường khách phải lại thấy đủ kho');
+
+  const tongCpGoc = CP.stats().total;
+  const tongTsGoc = TS.tradeTermStats().entries;
+  const luat8536Goc = DT.loadTable('8536').rules.length;
+  const luat8708Goc = DT.loadTable('8708').rules.length;
+  const cauCtGoc = BQD.dauDocBangQuyetDinh({ ungVien: ['84149029', '84195010'], moTa: 'cánh quạt tháp giải nhiệt' });
+  assert.ok(cauCtGoc.cau.some((c) => c.khoa.startsWith('bangQuyetDinh:CF-cooling-tower-fan-blade:')));
+
+  const kq = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 50 });
+  assert.equal(kq.soLieu.boThuSach, 'nua-duc');
+  assert.equal(kq.soLieu.tienLeCuoi, 'nua-duc');
+
+  // Đường khách sau khi chạy phải được hoàn nguyên 100 phần trăm về null ở cả 4 kho
+  assert.ok(TL.napKhoTienLe().some((x) => nuaCuaSo(x.soTb) !== 'DUC'), 'sau khi đo, tiền lệ cuối phải lại thấy đủ kho');
+  assert.equal(CP.stats().total, tongCpGoc, 'sau khi đo, confusion-pairs phải đủ mục gốc');
+  assert.equal(TS.tradeTermStats().entries, tongTsGoc, 'sau khi đo, trade-synonyms phải đủ mục gốc');
+  assert.equal(DT.loadTable('8536').rules.length, luat8536Goc, 'sau khi đo, 8536 phải đủ luật gốc');
+  assert.equal(DT.loadTable('8708').rules.length, luat8708Goc, 'sau khi đo, 8708 phải đủ luật gốc');
+
+  // Kiểm riêng từng bộ lọc đơn lẻ lọc đúng số mục/luật nửa THU và hoàn nguyên khi đặt null
+  try {
+    CP.datBoLocCapDeNham((e) => e.id === 'MT-001');
+    assert.equal(CP.stats().total, 1);
+    TS.datBoLocTuDienThuongMai((e) => e.id === 'thep-dai-can-nguoi-hep');
+    assert.equal(TS.tradeTermStats().entries, 1);
+    DT.datBoLocLuatQuyetDinh((r) => Boolean(r.verified === true) || !String(r.source || '').includes('7037/TB-TCHQ'));
+    assert.ok(DT.loadTable('8536').rules.length < luat8536Goc);
+    BQD.datBoLocLuatBangQuyetDinh((r) => Boolean(r.verified === true) || !JSON.stringify(r).includes('2943/TCHQ-TXNK'));
+    const cauCtLoc = BQD.dauDocBangQuyetDinh({ ungVien: ['84149029', '84195010'], moTa: 'cánh quạt tháp giải nhiệt' });
+    assert.equal(cauCtLoc.cau.some((c) => c.khoa.startsWith('bangQuyetDinh:CF-cooling-tower-fan-blade:')), false);
+  } finally {
+    CP.datBoLocCapDeNham(null);
+    TS.datBoLocTuDienThuongMai(null);
+    DT.datBoLocLuatQuyetDinh(null);
+    BQD.datBoLocLuatBangQuyetDinh(null);
+  }
+  assert.equal(CP.stats().total, tongCpGoc);
+  assert.equal(TS.tradeTermStats().entries, tongTsGoc);
+  assert.equal(DT.loadTable('8536').rules.length, luat8536Goc);
+
+  // Kiểm chứng số lượng mục bị lọc thật bởi chế độ nua-duc trên tham số bộ lọc thật
+  const { timDanNuaThu, chuanSoThongBao } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+  const khoPr = JSON.parse(fs.readFileSync(path.join(GOC, 'data/precedents.json'), 'utf8'));
+  const soThuocKho = new Set();
+  for (const arr of Object.values(khoPr)) for (const o of arr) { const s = chuanSoThongBao(o && o.tbTchqNumber); if (s) soThuocKho.add(s); }
+  const nutSangSo = new Map();
+  for (const dong of fs.readFileSync(path.join(GOC, 'data/luat-goc/thong-bao.jsonl'), 'utf8').split('\n')) {
+    if (!dong.trim()) continue;
+    const o = JSON.parse(dong);
+    if (o.id && o.so) { nutSangSo.set(o.id, o.so); soThuocKho.add(chuanSoThongBao(o.so)); }
+  }
+  const ctx = { soThuocKho, nutSangSo };
+  try {
+    CP.datBoLocCapDeNham((e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx).length === 0);
+    TS.datBoLocTuDienThuongMai((e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx).length === 0);
+    DT.datBoLocLuatQuyetDinh((r) => Boolean(r && r.verified === true) || timDanNuaThu(JSON.stringify(r), ctx).length === 0);
+    assert.equal(tongCpGoc - CP.stats().total, 81, 'confusion-pairs phải bỏ đúng 81 mục nửa THU');
+    assert.equal(tongTsGoc - TS.tradeTermStats().entries, 9, 'trade-synonyms phải bỏ đúng 9 mục nửa THU');
+    assert.equal(luat8536Goc - DT.loadTable('8536').rules.length, 3, '8536 phải bỏ đúng 3 luật nửa THU');
+    assert.equal(luat8708Goc - DT.loadTable('8708').rules.length, 7, '8708 phải bỏ đúng 7 luật nửa THU');
+  } finally {
+    CP.datBoLocCapDeNham(null);
+    TS.datBoLocTuDienThuongMai(null);
+    DT.datBoLocLuatQuyetDinh(null);
+  }
 });
 
 await test('7. Chống treo máy (Luật 9, quy tắc 6b): 40.000 từ lặp chạy dưới 2 giây và 0 ký tự phần trăm trong các tệp S7 mới', async () => {
