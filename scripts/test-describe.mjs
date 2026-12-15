@@ -522,5 +522,395 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     JSON.stringify({ len: c2957Dai.length, text: c2957Dai.text }));
 }
 
+// ── #2956 Mục 4b: tỉa mệnh đề con trùng lặp giữa thongSoKyThuat với tenHang/thanhPhanCauTao ──
+{
+  const {
+    tachVeCon,
+    tiaPhanTrungTrongSpec,
+    rutThongSoTuChapterSpecific,
+  } = require('./lib/describe-compose');
+  const moiChuan = ['Mới 100', String.fromCharCode(37)].join('');
+  const puDayDu = 'PU ưa nước (hydrophilic polyurethane)';
+  const demLan = (chuoi, cum) => chuoi.split(cum).length - 1;
+
+  // 1. Ca thực tế #2956 (96162000) KHÔNG có NSX: giữ trọn congDung + Kích thước + không chứa latex <= 200
+  const d4bKhongNsx = normalizeDeclaration({
+    declaration: {
+      tenHang: 'Bông mút trang điểm',
+      thanhPhanCauTao: puDayDu,
+      thongSoKyThuat: [
+        `${puDayDu}, không chứa latex`,
+        'Kích thước: 80x50x50mm',
+      ],
+      congDung: 'xoa mỹ phẩm',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: moiChuan,
+    },
+  }, {});
+  const c4bKhongNsx = composeWithMeta(d4bKhongNsx);
+  const c4bKhongNsxKeep = composeWithMeta(d4bKhongNsx, { keepMaterial: true, keepCongDung: true });
+  check('#2956-4b thực tế (không NSX): PU ưa nước đúng 1 lần, không bị cắt, giữ đủ công dụng + kích thước + không chứa latex',
+    demLan(c4bKhongNsx.fullText, puDayDu) === 1
+      && demLan(c4bKhongNsx.text, puDayDu) === 1
+      && c4bKhongNsx.fullLength <= ECUS_MAX_LENGTH
+      && c4bKhongNsx.truncated === false
+      && c4bKhongNsx.dropped.length === 0
+      && c4bKhongNsx.text.includes('Kích thước: 80x50x50mm')
+      && c4bKhongNsx.text.includes('không chứa latex')
+      && c4bKhongNsx.text.includes('công dụng: xoa mỹ phẩm')
+      && c4bKhongNsx.trungLap.includes('thongSoKyThuat[item]')
+      && c4bKhongNsxKeep.text === c4bKhongNsx.text,
+    JSON.stringify({ len: c4bKhongNsx.fullLength, truncated: c4bKhongNsx.truncated, text: c4bKhongNsx.text, dropped: c4bKhongNsx.dropped }));
+
+  // 2. Ca thực tế #2956 (96162000) CÓ NSX: PU ưa nước đúng 1 lần trong fullText & text, giữ được không chứa latex + NSX
+  const d4bCoNsx = normalizeDeclaration({
+    declaration: {
+      tenHang: 'Bông mút trang điểm',
+      thanhPhanCauTao: puDayDu,
+      thongSoKyThuat: [
+        `${puDayDu}, không chứa latex`,
+        'Kích thước: 80x50x50mm',
+        'NSX: Cong ty Mau ABC',
+      ],
+      congDung: 'xoa mỹ phẩm',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: moiChuan,
+    },
+  }, {});
+  const c4bCoNsx = composeWithMeta(d4bCoNsx, { keepMaterial: true, keepCongDung: true });
+  check('#2956-4b thực tế (có NSX): PU ưa nước đúng 1 lần trong fullText & text, giữ đủ Kích thước + NSX + không chứa latex + công dụng',
+    demLan(c4bCoNsx.fullText, puDayDu) === 1
+      && demLan(c4bCoNsx.text, puDayDu) === 1
+      && c4bCoNsx.fullLength <= ECUS_MAX_LENGTH
+      && c4bCoNsx.truncated === false
+      && c4bCoNsx.text.includes('Kích thước: 80x50x50mm')
+      && c4bCoNsx.text.includes('NSX: Cong ty Mau ABC')
+      && c4bCoNsx.text.includes('không chứa latex')
+      && c4bCoNsx.text.includes('công dụng: xoa mỹ phẩm')
+      && c4bCoNsx.trungLap.includes('thongSoKyThuat[item]'),
+    JSON.stringify({ len: c4bCoNsx.fullLength, text: c4bCoNsx.text, dropped: c4bCoNsx.dropped }));
+
+  // 3. Nhãn chất liệu/thành phần: bỏ nhãn "Chất liệu:" sau khi tỉa để không sinh "Chất liệu: không chứa latex"
+  const c4bNhanChatLieu = composeWithMeta({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: puDayDu,
+    thongSoKyThuat: [`Chất liệu: ${puDayDu}, không chứa latex`, 'Kích thước: 80x50x50mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const t4bMaterial = tiaPhanTrungTrongSpec(`Material: ${puDayDu}, không chứa latex`, [puDayDu]);
+  check('#2956-4b nhãn chất liệu: tỉa "Chất liệu: PU..., không chứa latex" thành "không chứa latex" (không còn nhãn Chất liệu)',
+    c4bNhanChatLieu.text.includes('không chứa latex')
+      && !c4bNhanChatLieu.fullText.includes('Chất liệu:')
+      && demLan(c4bNhanChatLieu.fullText, puDayDu) === 1
+      && c4bNhanChatLieu.trungLap.includes('thongSoKyThuat[item]')
+      && t4bMaterial.biTia === true
+      && t4bMaterial.ketQua === 'không chứa latex',
+    JSON.stringify({ text: c4bNhanChatLieu.text, t4bMaterial }));
+
+  // 4. Nhãn khác không phải chất liệu: giữ nguyên nhãn sau khi tỉa
+  const c4bNhanKhac = composeWithMeta({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: puDayDu,
+    thongSoKyThuat: ['Quy cách: PU ưa nước, đóng gói 2 cái/hộp'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn khác: "Quy cách: PU ưa nước, đóng gói 2 cái/hộp" giữ nhãn thành "Quy cách: đóng gói 2 cái/hộp"',
+    c4bNhanKhac.text.includes('Quy cách: đóng gói 2 cái/hộp')
+      && demLan(c4bNhanKhac.fullText, 'PU ưa nước') === 1
+      && c4bNhanKhac.trungLap.includes('thongSoKyThuat[item]'),
+    JSON.stringify({ text: c4bNhanKhac.text, trungLap: c4bNhanKhac.trungLap }));
+
+  // 5. Dấu phẩy thập phân giữa 2 chữ số: không cắt rách "0,75 kW" hay "1,5 mm"
+  const c4bThapPhan = composeWithMeta({
+    tenHang: 'Máy bơm nước ly tâm 220V',
+    thongSoKyThuat: ['0,75 kW, 220V'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const tachThapPhan = tachVeCon('0,75 kW, 1,5 mm; 220V');
+  check('#2956-4b dấu phẩy thập phân: "0,75 kW, 220V" khi tên có 220V giữ nguyên "0,75 kW" không cắt rách',
+    c4bThapPhan.text.includes('thông số: 0,75 kW;')
+      && demLan(c4bThapPhan.fullText, '220V') === 1
+      && c4bThapPhan.trungLap.includes('thongSoKyThuat[item]')
+      && JSON.stringify(tachThapPhan) === JSON.stringify(['0,75 kW', '1,5 mm', '220V']),
+    JSON.stringify({ text: c4bThapPhan.text, tachThapPhan }));
+
+  // 6. Ngoặc tròn chứa dấu phẩy: không cắt giữa ngoặc "(soft, hydrophilic)"
+  const c4bNgoacTron = composeWithMeta({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: 'PU ưa nước (soft, hydrophilic)',
+    thongSoKyThuat: ['PU ưa nước (soft, hydrophilic), không chứa latex'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b ngoặc tròn chứa dấu phẩy: tỉa trọn "PU ưa nước (soft, hydrophilic)", còn "không chứa latex"',
+    c4bNgoacTron.text.includes('thông số: không chứa latex;')
+      && demLan(c4bNgoacTron.fullText, 'PU ưa nước (soft, hydrophilic)') === 1
+      && c4bNgoacTron.trungLap.includes('thongSoKyThuat[item]'),
+    JSON.stringify({ text: c4bNgoacTron.text, trungLap: c4bNgoacTron.trungLap }));
+
+  // 7. Ngoặc vuông chứa dấu phẩy: tôn trọng độ sâu ngoặc `[...]`
+  const c4bNgoacVuong = composeWithMeta({
+    tenHang: 'Phụ kiện khớp nối công nghiệp',
+    thanhPhanCauTao: 'hợp kim [Fe, Cr, Ni]',
+    thongSoKyThuat: ['hợp kim [Fe, Cr, Ni], chống ăn mòn'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b ngoặc vuông chứa dấu phẩy: tỉa trọn "hợp kim [Fe, Cr, Ni]", còn "chống ăn mòn"',
+    c4bNgoacVuong.text.includes('thông số: chống ăn mòn;')
+      && demLan(c4bNgoacVuong.fullText, 'hợp kim [Fe, Cr, Ni]') === 1,
+    c4bNgoacVuong.text);
+
+  // 8. Vế còn lại sau khi tỉa lại trùng với phần tử khác trong thongSoKyThuat (cả 2 thứ tự)
+  const c4bTrungGiu1 = composeWithMeta({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: 'PU ưa nước',
+    thongSoKyThuat: ['không chứa latex', 'PU ưa nước, không chứa latex'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bTrungGiu2 = composeWithMeta({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: 'PU ưa nước',
+    thongSoKyThuat: ['PU ưa nước, không chứa latex', 'không chứa latex'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b trùng chéo trong thongSoKyThuat: ["không chứa latex", "PU ưa nước, không chứa latex"] không sinh lặp (cả 2 thứ tự)',
+    demLan(c4bTrungGiu1.fullText, 'không chứa latex') === 1
+      && demLan(c4bTrungGiu1.fullText, 'PU ưa nước') === 1
+      && c4bTrungGiu1.trungLap.includes('thongSoKyThuat[item]')
+      && demLan(c4bTrungGiu2.fullText, 'không chứa latex') === 1
+      && demLan(c4bTrungGiu2.fullText, 'PU ưa nước') === 1,
+    JSON.stringify({ t1: c4bTrungGiu1.text, t2: c4bTrungGiu2.text }));
+
+  // 9. Vế trùng với tenHang (không phải thanhPhan) -> tỉa gọn
+  const c4bTrungTen = composeWithMeta({
+    tenHang: 'Bông mút trang điểm không chứa latex',
+    thanhPhanCauTao: 'PU ưa nước',
+    thongSoKyThuat: ['không chứa latex, nở to khi thấm nước'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b vế trùng tenHang: tỉa "không chứa latex" đã nằm trong tenHang, giữ "nở to khi thấm nước"',
+    c4bTrungTen.text.includes('thông số: nở to khi thấm nước;')
+      && demLan(c4bTrungTen.fullText, 'không chứa latex') === 1
+      && c4bTrungTen.trungLap.includes('thongSoKyThuat[item]'),
+    c4bTrungTen.text);
+
+  // 10. Bảo toàn dấu phân cách gốc ("; " khi gốc dùng `;`, ", " khi gốc dùng `,`)
+  const t4bChamPhay = tiaPhanTrungTrongSpec('PU ưa nước; không chứa latex; mềm mịn', ['PU ưa nước']);
+  const t4bPhay = tiaPhanTrungTrongSpec('PU ưa nước (soft; fine), không chứa latex, mềm mịn', ['PU ưa nước (soft; fine)']);
+  check('#2956-4b bảo toàn dấu phân cách: giữ "; " cho nguồn dùng `;` và ", " khi `;` chỉ nằm trong ngoặc',
+    t4bChamPhay.biTia === true
+      && t4bChamPhay.ketQua === 'không chứa latex; mềm mịn'
+      && t4bPhay.biTia === true
+      && t4bPhay.ketQua === 'không chứa latex, mềm mịn',
+    JSON.stringify({ t4bChamPhay, t4bPhay }));
+
+  // 11. Mọi vế đều trùng rải giữa tenHang + thanhPhan -> bỏ hẳn khối thông số rỗng
+  const c4bHetVe = composeWithMeta({
+    tenHang: 'Bông mút trang điểm không chứa latex',
+    thanhPhanCauTao: 'PU ưa nước',
+    thongSoKyThuat: ['PU ưa nước, không chứa latex'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b mọi vế đều trùng rải trên tenHang + thanhPhan: bỏ sạch khối thongSoKyThuat',
+    !c4bHetVe.fullText.includes('thông số:')
+      && c4bHetVe.trungLap.includes('thongSoKyThuat[item]'),
+    JSON.stringify({ text: c4bHetVe.text, trungLap: c4bHetVe.trungLap }));
+
+  // 12. Đối chứng âm tính: không trùng bất kỳ vế nào -> giữ nguyên y hệt (kể cả nhãn Chất liệu và dấu phẩy thập phân)
+  const c4bAmTinh = composeWithMeta({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: 'silicon y tế',
+    thongSoKyThuat: ['Chất liệu: cao su tổng hợp, không chứa latex', '0,75 mm, màu hồng'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b đối chứng âm tính: không trùng vế nào thì giữ nguyên y hệt và trungLap rỗng',
+    c4bAmTinh.trungLap.length === 0
+      && c4bAmTinh.text.includes('Chất liệu: cao su tổng hợp, không chứa latex')
+      && c4bAmTinh.text.includes('0,75 mm, màu hồng'),
+    JSON.stringify({ text: c4bAmTinh.text, trungLap: c4bAmTinh.trungLap }));
+
+  // 13. Bảo vệ nhãn khác loại không tỉa chéo (Đường kính trong vs Đường kính ngoài)
+  const c4bKhacNhan = composeWithMeta({
+    tenHang: 'Khớp nối ống thép công nghiệp',
+    thongSoKyThuat: ['Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b bảo vệ nhãn khác loại: không tỉa chéo "13 mm" của Đường kính ngoài theo Đường kính trong',
+    c4bKhacNhan.text.includes('Đường kính trong: 13 mm')
+      && c4bKhacNhan.text.includes('Đường kính ngoài: 13 mm, dài 50 mm'),
+    c4bKhacNhan.text);
+
+  // 14. rutThongSoTuChapterSpecific cũng tỉa vế lặp lại thanhPhan và không lặp existingSpecs
+  const csTia = rutThongSoTuChapterSpecific({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: puDayDu,
+    chapterSpecific: {
+      feature: `${puDayDu}, không chứa latex`,
+      extra: `${puDayDu}, không chứa latex`,
+    },
+  }, []);
+  const csDaCo = rutThongSoTuChapterSpecific({
+    tenHang: 'Bông mút trang điểm',
+    thanhPhanCauTao: puDayDu,
+    chapterSpecific: {
+      feature: `${puDayDu}, không chứa latex`,
+    },
+  }, ['không chứa latex']);
+  check('#2956-4b rutThongSoTuChapterSpecific: tỉa vế lặp thanhPhan còn ["không chứa latex"] và bỏ hẳn khi existingSpecs đã có',
+    JSON.stringify(csTia) === JSON.stringify(['không chứa latex'])
+      && JSON.stringify(csDaCo) === JSON.stringify([]),
+    JSON.stringify({ csTia, csDaCo }));
+
+  // 15. Audit Blocker 1.1: không gắn sai nhãn "Điện áp:" lên "50Hz" khi vế đầu 220V bị tỉa
+  const c4bDienAp = composeWithMeta({
+    tenHang: 'Động cơ điện 3 pha 220V',
+    thongSoKyThuat: ['Điện áp: 220V, 50Hz'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn đo lường (Điện áp): tỉa 220V còn "50Hz", không sinh "Điện áp: 50Hz"',
+    c4bDienAp.text.includes('thông số: 50Hz;')
+      && !c4bDienAp.fullText.includes('Điện áp: 50Hz')
+      && c4bDienAp.trungLap.includes('thongSoKyThuat[item]'),
+    c4bDienAp.text);
+
+  // 16. Audit Blocker 1.2: không gắn sai nhãn "Công suất:" lên "điện áp 220V" hay "vỏ nhôm"
+  const c4bCongSuat1 = composeWithMeta({
+    tenHang: 'Máy bơm nước 0,75 kW',
+    thongSoKyThuat: ['Công suất: 0,75 kW, điện áp 220V'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bCongSuat2 = composeWithMeta({
+    tenHang: 'Máy bơm nước 0,75 kW',
+    thongSoKyThuat: ['Công suất: 0,75 kW, vỏ nhôm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn đo lường (Công suất): tỉa 0,75 kW còn "điện áp 220V" / "vỏ nhôm", không gắn sai "Công suất:"',
+    c4bCongSuat1.text.includes('thông số: điện áp 220V;')
+      && !c4bCongSuat1.fullText.includes('Công suất:')
+      && c4bCongSuat2.text.includes('thông số: vỏ nhôm;')
+      && !c4bCongSuat2.fullText.includes('Công suất:'),
+    JSON.stringify({ t1: c4bCongSuat1.text, t2: c4bCongSuat2.text }));
+
+  // 17. Audit Blocker 1.3: không gắn sai nhãn "Kích thước:" lên "nặng 15g"
+  const c4bKichThuoc = composeWithMeta({
+    tenHang: 'Bông mút 80x50x50mm',
+    thongSoKyThuat: ['Kích thước: 80x50x50mm, nặng 15g'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn đo lường (Kích thước): tỉa 80x50x50mm còn "nặng 15g", không sinh "Kích thước: nặng 15g"',
+    c4bKichThuoc.text.includes('thông số: nặng 15g;')
+      && !c4bKichThuoc.fullText.includes('Kích thước: nặng 15g')
+      && c4bKichThuoc.trungLap.includes('thongSoKyThuat[item]'),
+    c4bKichThuoc.text);
+
+  // 18. Audit Blocker 1.4: nguồn đa vế chứa nhãn khác loại ở vế 2 không tỉa chéo nhãn ĐK ngoài
+  const c4bNguonDaVe = composeWithMeta({
+    tenHang: 'Khớp nối ống thép công nghiệp',
+    thongSoKyThuat: ['áp suất 10 bar, Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nguồn đa vế khác nhãn: không tỉa mất 13 mm của "Đường kính ngoài" theo vế 2 "Đường kính trong: 13 mm"',
+    c4bNguonDaVe.text.includes('áp suất 10 bar, Đường kính trong: 13 mm')
+      && c4bNguonDaVe.text.includes('Đường kính ngoài: 13 mm, dài 50 mm')
+      && !c4bNguonDaVe.fullText.includes('Đường kính ngoài: dài 50 mm')
+      && c4bNguonDaVe.trungLap.length === 0,
+    JSON.stringify({ text: c4bNguonDaVe.text, trungLap: c4bNguonDaVe.trungLap }));
+
+  // 19. Audit Blocker 1.5: tenHang "phi 13 mm" không tỉa nhầm "Đường kính ngoài: 13 mm", nhưng tenHang ghi rõ "đường kính ngoài 13 mm" thì tỉa sạch
+  const c4bPhi13 = composeWithMeta({
+    tenHang: 'Ống thép phi 13 mm',
+    thongSoKyThuat: ['Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bGhiRoDkNgoai = composeWithMeta({
+    tenHang: 'Ống thép đường kính ngoài 13 mm',
+    thongSoKyThuat: ['Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b bảo vệ nhãn phân biệt chiều với tên tự do: "phi 13 mm" giữ nguyên ĐK ngoài, ghi rõ "đường kính ngoài 13 mm" tỉa còn "dài 50 mm"',
+    c4bPhi13.text.includes('Đường kính ngoài: 13 mm, dài 50 mm')
+      && c4bPhi13.trungLap.length === 0
+      && c4bGhiRoDkNgoai.text.includes('thông số: dài 50 mm;')
+      && !c4bGhiRoDkNgoai.fullText.includes('Đường kính ngoài: dài 50 mm'),
+    JSON.stringify({ phi13: c4bPhi13.text, ghiRo: c4bGhiRoDkNgoai.text }));
+
+  // 20. Audit Blocker 1.6: cùng nhãn "Đường kính trong: 13 mm" ở 2 spec -> tỉa vế đầu, không sinh "Đường kính trong: dài 50 mm"
+  const c4bCungNhanDk = composeWithMeta({
+    tenHang: 'Khớp nối ống thép công nghiệp',
+    thongSoKyThuat: ['Đường kính trong: 13 mm', 'Đường kính trong: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b cùng nhãn đo lường: ["ĐK trong: 13 mm", "ĐK trong: 13 mm, dài 50 mm"] ra "Đường kính trong: 13 mm; dài 50 mm"',
+    c4bCungNhanDk.text.includes('Đường kính trong: 13 mm; dài 50 mm')
+      && !c4bCungNhanDk.fullText.includes('Đường kính trong: dài 50 mm')
+      && c4bCungNhanDk.trungLap.includes('thongSoKyThuat[item]'),
+    c4bCungNhanDk.text);
+
+  // 21. Giữ nhãn đo lường khi vế đầu KHÔNG bị tỉa (chỉ tỉa vế sau) + bảo vệ nhãn hướng điện áp vào/ra
+  const c4bGiuNhanVeDau = composeWithMeta({
+    tenHang: 'Động cơ điện 3 pha',
+    thongSoKyThuat: ['Điện áp: 220V, 3 pha'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bDienApVaoRa = composeWithMeta({
+    tenHang: 'Bộ đổi nguồn điện áp vào 24V',
+    thongSoKyThuat: ['Điện áp ra: 24V, dòng 2A'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b giữ nhãn khi vế đầu không bị tỉa ("Điện áp: 220V") và không tỉa chéo "Điện áp vào 24V" vs "Điện áp ra: 24V"',
+    c4bGiuNhanVeDau.text.includes('thông số: Điện áp: 220V;')
+      && c4bDienApVaoRa.text.includes('Điện áp ra: 24V, dòng 2A')
+      && c4bDienApVaoRa.trungLap.length === 0,
+    JSON.stringify({ t1: c4bGiuNhanVeDau.text, t2: c4bDienApVaoRa.text }));
+
+  // 22. Audit ghi nhận nhỏ 1: danhSachNguon rỗng vẫn khử trùng nội bộ
+  const t4bNguonRong = tiaPhanTrungTrongSpec('PU ưa nước, PU ưa nước, không chứa latex', []);
+  check('#2956-4b danhSachNguon rỗng: vẫn khử trùng lặp nội bộ thành "PU ưa nước, không chứa latex"',
+    t4bNguonRong.biTia === true && t4bNguonRong.ketQua === 'PU ưa nước, không chứa latex',
+    JSON.stringify(t4bNguonRong));
+
+  // 23. Audit ghi nhận nhỏ 2: "Chất liệu: nhựa PP, nhựa PP" chỉ tự khử nội bộ thì GIỮ nhãn "Chất liệu: nhựa PP", còn trùng nguồn (kể cả đảo vế) thì bỏ nhãn
+  const t4bChatLieuTuLap1 = tiaPhanTrungTrongSpec('Chất liệu: nhựa PP, nhựa PP', []);
+  const t4bChatLieuTuLap2 = tiaPhanTrungTrongSpec('Chất liệu: nhựa PP, nhựa PP', ['Bông mút trang điểm']);
+  const t4bChatLieuDaoVe = tiaPhanTrungTrongSpec('Chất liệu: không chứa latex, PU ưa nước', ['PU ưa nước']);
+  check('#2956-4b nhãn Chất liệu tự khử nội bộ giữ "Chất liệu: nhựa PP", còn tỉa theo nguồn (kể cả đảo vế) bỏ nhãn',
+    t4bChatLieuTuLap1.biTia === true && t4bChatLieuTuLap1.ketQua === 'Chất liệu: nhựa PP'
+      && t4bChatLieuTuLap2.biTia === true && t4bChatLieuTuLap2.ketQua === 'Chất liệu: nhựa PP'
+      && t4bChatLieuDaoVe.biTia === true && t4bChatLieuDaoVe.ketQua === 'không chứa latex',
+    JSON.stringify({ t1: t4bChatLieuTuLap1, t2: t4bChatLieuTuLap2, t3: t4bChatLieuDaoVe }));
+
+  // 24. Audit Blocker 2: hiệu năng tuyến tính O(K) với K = 4000 vế khác nhau (< 200 ms)
+  const chuoi4000 = Array.from({ length: 4000 }, (_, i) => `ve_kiem_thu_${i}`).join(', ');
+  const tStart4k = Date.now();
+  const r4kSrc = tiaPhanTrungTrongSpec(chuoi4000, ['Bông mút trang điểm', puDayDu]);
+  const r4kEmpty = tiaPhanTrungTrongSpec(chuoi4000, []);
+  const bench4kMs = Date.now() - tStart4k;
+  check(`#2956-4b hiệu năng O(K) tiaPhanTrungTrongSpec K=4000 vế < 200 ms (đo ${bench4kMs} ms)`,
+    bench4kMs < 200 && r4kSrc.biTia === false && r4kEmpty.biTia === false,
+    `${bench4kMs} ms`);
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
