@@ -189,5 +189,27 @@ test('12. Chống treo máy: lời khách 40.000 từ lặp vẫn mở sổ, nh�
   }
 });
 
+test('13. R3b TIEN_LE_LECH_MA (#3116 Việc B): trả CO_DIEU_KIEN nhiều dòng kèm số TB và tên hàng, thiếu căn cứ rơi về CHUYEN_GIA', () => {
+  const s = ca('s7-09').dauVao.soCa;
+  const r = H.quyetLoiRa(s);
+  assert.equal(r.loai, 'CO_DIEU_KIEN');
+  assert.equal(r.lyDo, 'TIEN_LE_LECH_MA');
+  assert.deepEqual(r.dapAnDieuKien.map((n) => n.ma), ['85395210', '85395290']);
+  assert.equal(r.dapAnDieuKien[0].nguonPhuongAn, 'LUAT_BIEU_THUE');
+  assert.equal(r.dapAnDieuKien[1].nguonPhuongAn, 'TIEN_LE_HAI_QUAN');
+  assert.equal(r.dapAnDieuKien[1].soTb, '9999/TB-TCHQ');
+  assert.equal(r.dapAnDieuKien[1].tenHang, 'Bóng đèn LED dạng ống đui cài');
+  assert.deepEqual(r.goiYTiepTheo, { hanhDong: 'HOI_CHUYEN_GIA_OZ', chuHienThi: 'Hỏi chuyên gia OZ' });
+  assert.ok(r.dapAnDieuKien.every((n) => !('macDinh' in n) && !('chonSan' in n)));
+
+  // Phản chứng an toàn: thiếu tiền lệ, chỉ 1 ứng viên, vết chưa tới 8 hoặc dữ kiện loại không đứng được -> CHUYEN_GIA / CHUA_DU_CAN_CU
+  assert.deepEqual(H.quyetLoiRa({ ...s, tienLeLech: [] }), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  assert.deepEqual(H.quyetLoiRa({ ...s, ungVien: { ...s.ungVien, conSong: ['85395210'] } }), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  assert.deepEqual(H.quyetLoiRa({ ...s, vet: s.vet.slice(0, 3) }), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  const mat = JSON.parse(JSON.stringify(s));
+  mat.duKien[0].bangChung.trich = 'chân ghim G4';
+  assert.deepEqual(H.quyetLoiRa(mat), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+});
+
 console.log(`test-hoi-thoai: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

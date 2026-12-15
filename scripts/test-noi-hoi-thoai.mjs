@@ -666,5 +666,86 @@ await test('13. Tuy chon --gop-bac-cay=<N> (#3103): tat giu nguyen dau ra, bat d
   assert.ok(gb.doDaiNhanCauCayBieu.vuot160 >= gb.doDaiNhanCauCayBieu.vuot320);
 });
 
+await test('14. chuyenKetQuaBoDiBacSangSoCa với tienLeLechThanhDieuKien (#3116 Việc B): mặc định tắt, bật chỉ chuyển khi đủ vết 8 + không giả định + không S4 chặn', () => {
+  const s709 = JSON.parse(fs.readFileSync(path.join(GOC, 'docs/hop-dong/mau/s7-tang-hoi-thoai.json'), 'utf8')).mau.find((x) => x.id === 's7-09').dauVao.soCa;
+  const sBase = { ...JSON.parse(JSON.stringify(s709)), trangThaiBoDiBac: undefined, tienLeLech: undefined, ungVien: { bac: 8, conSong: ['85395210', '85395290'], biLoai: [] }, bacDaChungMinh: 6 };
+  const kqGoc = {
+    trangThai: 'CHOT',
+    daChot: false,
+    maChot: '85395210',
+    vet: s709.vet,
+    giaDinh: [],
+    ruiRoHaiQuan: { trangThaiKhuyenNghi: 'AN_TOAN' },
+    doiChieuTienLe: {
+      daDoiChieu: true,
+      khop: false,
+      reviewNeeded: true,
+      tienLeKhac: [
+        { ma: '85395290', soTb: '111/TB-TCHQ', tenHang: 'Bóng đèn LED đui cài' },
+        { ma: '68109100', soTb: '222/TB-TCHQ', tenHang: 'Cấu kiện đúc sẵn mã cũ hết hiệu lực' },
+      ],
+    },
+    hopDongKetQua: { status: 'REVIEW', review: { needed: true } },
+  };
+
+  // Mặc định tắt: giữ nguyên CHUA_DU_CAN_CU -> CHUYEN_GIA
+  const tat = chuyenKetQuaBoDiBacSangSoCa(sBase, kqGoc);
+  assert.equal(tat.trangThaiBoDiBac, 'CHUA_DU_CAN_CU');
+  assert.deepEqual(quyetLoiRa(tat), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+
+  // Bật tienLeLechThanhDieuKien: trả CO_DIEU_KIEN / TIEN_LE_LECH_MA nhiều dòng và chuẩn mã cũ 68109100 -> 68109110 (chuanMaSong)
+  const bat = chuyenKetQuaBoDiBacSangSoCa(sBase, kqGoc, { tienLeLechThanhDieuKien: true });
+  assert.equal(bat.trangThaiBoDiBac, 'TIEN_LE_LECH_MA');
+  assert.equal(bat.bacDaChungMinh, 6);
+  const lr = quyetLoiRa(bat);
+  assert.equal(lr.loai, 'CO_DIEU_KIEN');
+  assert.equal(lr.lyDo, 'TIEN_LE_LECH_MA');
+  assert.deepEqual(lr.dapAnDieuKien.map((n) => n.ma), ['85395210', '85395290', '68109110']);
+  assert.equal(lr.dapAnDieuKien[2].maGoc, '68109100');
+  assert.equal(lr.dapAnDieuKien[2].soTb, '222/TB-TCHQ');
+
+  // Kể cả khi khách đã chọn nhóm 8539, haChotKhiKhachNhanDang không được ghi đè CO_DIEU_KIEN / TIEN_LE_LECH_MA thành một mã
+  const { haChotKhiKhachNhanDang } = require('../lib/tri-thuc/ghep-chuoi');
+  const kqSauG11 = haChotKhiKhachNhanDang({ soCa: bat, loiRa: lr }, { nhanDangNhom: true, xacNhanMotNhom: true });
+  assert.equal(kqSauG11.loiRa.loai, 'CO_DIEU_KIEN');
+  assert.equal(kqSauG11.loiRa.lyDo, 'TIEN_LE_LECH_MA');
+  assert.equal(kqSauG11.loiRa.dapAnDieuKien.length, 3);
+
+  // Có giả định hoặc S4 chặn hoặc chỉ có tiền lệ trùng mã luật -> không hạ sang TIEN_LE_LECH_MA
+  const coGiaDinh = chuyenKetQuaBoDiBacSangSoCa(sBase, { ...kqGoc, giaDinh: [{ khoa: 'k', giaTri: 'v' }] }, { tienLeLechThanhDieuKien: true });
+  assert.equal(coGiaDinh.trangThaiBoDiBac, 'CHUA_DU_CAN_CU');
+  const coRuiRo = chuyenKetQuaBoDiBacSangSoCa(sBase, { ...kqGoc, ruiRoHaiQuan: { trangThaiKhuyenNghi: 'CAN_SOAT_LAI_KHONG_TU_CHOT' } }, { tienLeLechThanhDieuKien: true });
+  assert.equal(coRuiRo.trangThaiBoDiBac, 'CHUA_DU_CAN_CU');
+  const chiTrungMaLuat = chuyenKetQuaBoDiBacSangSoCa(sBase, { ...kqGoc, doiChieuTienLe: { reviewNeeded: true, tienLeKhac: [{ ma: '85395210', soTb: '333/TB-TCHQ', tenHang: 'Trùng nhánh luật' }] } }, { tienLeLechThanhDieuKien: true });
+  assert.equal(chiTrungMaLuat.trangThaiBoDiBac, 'CHUA_DU_CAN_CU');
+});
+
+await test('15. Thước đo --tien-le-lech-thanh-dieu-kien (#3116 Việc B): mặc định tắt giữ nguyên, bật giữ 4 số = 0 và không tăng motMaSai', async () => {
+  assert.equal('tienLeLechThanhDieuKien' in phanTichThamSo(['--nguoi=TIEN_TRI']), false);
+  assert.equal(phanTichThamSo(['--tien-le-lech-thanh-dieu-kien']).tienLeLechThanhDieuKien, true);
+
+  const chung = {
+    bo: 'thu-sach-hai-phan',
+    nguoi: NGUOI_GIA_LAP.TIEN_TRI,
+    buoc: 100,
+    dieuPhoi: 'ghep-chuoi',
+    nhanDangNhom: true,
+    boMaCu: true,
+    hoiMoBuoc0: true,
+    gopBacCay: 12,
+    mienLuotHoiMo: true,
+  };
+  const tat = await chayDoHoiThoai(chung);
+  assert.equal('tienLeLechMa' in tat.soLieu, false, 'mặc định tắt không được gắn khối tienLeLechMa');
+
+  const bat = await chayDoHoiThoai({ ...chung, tienLeLechThanhDieuKien: true });
+  const sl = bat.soLieu;
+  assert.equal(bat.dat, true);
+  assert.deepEqual([sl.chotSai, sl.treo, sl.cauThamChieu, sl.duKienKhongBangChung, sl.nhanDangNhom.motMaSai], [0, 0, 0, 0, 0]);
+  assert.ok(sl.tienLeLechMa && sl.tienLeLechMa.tong >= 0);
+  assert.equal(sl.tienLeLechMa.coMaDung + sl.tienLeLechMa.khongCoMaDung, sl.tienLeLechMa.tong);
+  assert.ok(sl.chuyenGia <= tat.soLieu.chuyenGia);
+});
+
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
