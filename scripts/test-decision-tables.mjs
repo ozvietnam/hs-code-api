@@ -4035,6 +4035,82 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     out8504AllCount >= 4850 && out8504AllWrong === 0,
     `n=${out8504AllCount} wrong=${out8504AllWrong}`
   );
+
+  // Hồi quy vòng 2 (oz-pr-auditor cd6158fb): khóa chặt 3 lỗi Cổng 3, Cổng 2 và đồng bộ goodsKind với PR #3105
+  // 1. Cổng 3 apparatusTargetRelation: bộ phận dùng cho MBA/SMPS/UPS/chấn lưu tuyệt đối không bị đảo sang thiết bị nguyên chiếc
+  for (const [q, tag] of [
+    ['Cuộn dây biến áp dùng cho máy biến áp phân phối ngâm dầu công suất 500 kVA điện áp cao 22 kV', 'cuộn dây dùng cho MBA 500 kVA'],
+    ['Phụ kiện biến áp dùng cho máy biến áp phân phối ngâm dầu công suất 500 kVA điện áp cao 22 kV', 'phụ kiện biến áp'],
+    ['Khung đỡ biến áp dùng cho máy biến áp ngâm dầu công suất 25.000 kVA', 'khung đỡ biến áp'],
+    ['Vỏ thùng máy biến áp dùng cho máy biến áp ngâm dầu công suất 25.000 kVA', 'vỏ thùng MBA'],
+    ['Phụ kiện dùng cho bộ nguồn chuyển mạch SMPS cho màn hình tivi', 'phụ kiện SMPS tivi'],
+    ['Vỏ nhựa dùng cho bộ nguồn chuyển mạch SMPS cho màn hình tivi', 'vỏ nhựa SMPS tivi'],
+    ['Phụ kiện dùng cho bộ nguồn cấp điện liên tục UPS máy chủ', 'phụ kiện UPS máy chủ'],
+    ['Khung giữ dùng cho UPS dùng cho máy chủ', 'khung giữ UPS máy chủ'],
+    ['Nắp đậy dùng cho chấn lưu điện tử dùng cho đèn huỳnh quang', 'nắp đậy chấn lưu'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    const inParts = (r.status === 'RESOLVED' && r.hs.startsWith('850490'))
+      || (r.status !== 'RESOLVED' && r.narrowed.length > 0 && r.narrowed.every((h) => h.startsWith('850490')));
+    check(`#2958 8504 R2 Cổng 3 (${tag}) về nhánh bộ phận 8504.90`, inParts, `${r.status} ${r.hs || r.narrowed.join(',')}`);
+  }
+
+  // 2. Cổng 2 standalonePowerApparatus: thiết bị 8504 & cụm PR #3105 kèm quạt tản nhiệt/tụ điện/động cơ 3 pha không bị chặn lố narrowed=0
+  for (const [q, exp, tag] of [
+    ['Bộ khuếch đại điều khiển Servo MR-J4W3-444B có quạt tản nhiệt', '85044090', 'servo MR-J4W3 + quạt tản nhiệt'],
+    ['Bộ điều khiển động cơ servo 3 pha có quạt tản nhiệt', '85044090', 'điều khiển servo + quạt tản nhiệt'],
+    ['Bộ điều khiển servo cho động cơ 3 pha', '85044090', 'điều khiển servo cho động cơ 3 pha'],
+    ['Biến tần 3 pha điều khiển động cơ điện 15 kW', '85044090', 'biến tần 3 pha động cơ điện'],
+    ['Biến tần điều khiển động cơ 3 pha 7.5 kW', '85044090', 'biến tần điều khiển động cơ 3 pha'],
+    ['UPS cho máy chủ có ắc quy axit chì 12V', '85044011', 'UPS máy chủ + ắc quy axit chì'],
+    ['UPS cho máy chủ có cầu chì và tụ điện', '85044011', 'UPS máy chủ + cầu chì tụ điện'],
+    ['PCBA cho UPS máy chủ có tụ điện và đi-ốt', '85049020', 'PCBA UPS + tụ điện đi-ốt'],
+    ['Củ sạc điện thoại di động có tụ điện và đi-ốt', '85044019', 'củ sạc điện thoại + tụ điện đi-ốt'],
+    ['Chip inductor SMD cho mạch có tụ điện và điện trở', '85045020', 'chip inductor SMD + tụ điện điện trở'],
+    ['Tăng phô điện tử đèn huỳnh quang 36W có tụ điện', '85041000', 'tăng phô điện tử + tụ điện'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 R2 Cổng 2 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || `narrowed=${r.narrowed.length}`}`);
+  }
+  for (const q of [
+    'Bộ sạc pin điện thoại có tụ điện và transistor',
+    'Driver động cơ servo cho động cơ điện 3 pha',
+    'Servo drive cho động cơ điện 3 pha 5kW',
+    'Variable frequency drive cho động cơ 3 pha',
+    'Bộ sạc ắc quy có cầu chì và tụ điện bên trong',
+    'Power transformer 500 kVA có quạt tản nhiệt',
+    'Current transformer 22 kV có cầu chì bảo vệ',
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 R2 Cổng 2 giữ trong 8504 (không narrowed=0): "${q}"`, r.status === 'RESOLVED' || r.narrowed.length > 0, `${r.status} narrowed=${r.narrowed.length}`);
+  }
+
+  // 3. Đồng bộ goodsKind với PR #3105 và các cụm ghép sạch của nhánh con
+  for (const [q, exp, tag] of [
+    ['Biến tần 3 pha 15 kW', '85044090', 'biến tần 3 pha'],
+    ['Biến tần 1 pha 2.2 kW', '85044090', 'biến tần 1 pha'],
+    ['Biến tần điều khiển động cơ 15 kW', '85044090', 'biến tần điều khiển động cơ'],
+    ['Bộ nguồn cho máy chủ', '85044019', 'bộ nguồn cho máy chủ'],
+    ['Chỉnh lưu cho tủ điện', '85044030', 'chỉnh lưu cho tủ điện'],
+    ['Biến áp nguồn ngâm dầu 500 kVA 22/0.4 kV', '85042199', 'biến áp nguồn ngâm dầu 500 kVA'],
+    ['Biến áp trạm ngâm dầu 1.000 kVA 35/0.4 kV', '85042299', 'biến áp trạm ngâm dầu 1.000 kVA'],
+    ['Biến áp tần số quét ngược không dùng điện môi lỏng 50 VA', '85043130', 'biến áp tần số quét ngược'],
+    ['Tấm tản nhiệt dùng cho biến áp 1.000 kVA', '85049031', 'tấm tản nhiệt dùng cho biến áp'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 R2 đồng bộ goodsKind (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || `narrowed=${r.narrowed.length}`}`);
+  }
+
+  // Bất biến đồng bộ Cổng 2: 100 phần trăm cụm của goodsKind khi đi kèm " có tụ điện" đều giữ standalonePowerApparatus=powerApparatus
+  const gkInp = t8504.inputs.find((i) => i.attribute === 'goodsKind');
+  let gkStdMiss = 0;
+  for (const arr of Object.values(gkInp.detect || {})) {
+    for (const p of arr) {
+      const f = dt.extractFacts(t8504, { text: `${p} có tụ điện` }).facts;
+      if (f.standalonePowerApparatus !== 'powerApparatus') gkStdMiss += 1;
+    }
+  }
+  check('#2958 8504 R2 bất biến 100 phần trăm cụm goodsKind không bị Cổng 2 chặn khi kèm linh kiện nội mạch (gkStdMiss === 0)', gkStdMiss === 0, `miss=${gkStdMiss}`);
 }
 
 console.log('\n== #2958 6805, 7318, 8207 và mở rộng 8504 (S8, 0 tự đảo chiều, 0 byte 0x25, ca dương tính/âm tính/đối kháng) ==');
