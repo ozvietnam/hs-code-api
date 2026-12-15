@@ -17,8 +17,13 @@ const { chayMotLuotHoiThoai, cungNhanhMa } = require('../lib/tri-thuc/noi-hoi-th
 const { chayMotLuotGhepChuoi, chuCuaKhach } = require('../lib/tri-thuc/ghep-chuoi');
 const { docDuKienTuSoCa } = require('../lib/tri-thuc/noi-ghep-chuoi');
 const { taoNguoiTraLoiGiaLap, traLoiTienTri, khopMaTrongGiu, NGUOI_GIA_LAP } = require('../lib/tri-thuc/khach-gia-lap');
-const { phanLoaiKho, nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+const { phanLoaiKho, nuaCuaSo, chuanSoThongBao, timDanNuaThu } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 const { datBoLocKhoTienLe } = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
+const { datBoLocCapDeNham } = require('../lib/confusion-pairs');
+const { datBoLocTuDienThuongMai } = require('../lib/trade-synonyms');
+const { datBoLocLuatQuyetDinh } = require('../lib/decision-tables');
+const { datBoLocLuatBangQuyetDinh } = require('../lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh');
+const { dataReadPath } = require('../lib/data-paths');
 const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
@@ -1317,15 +1322,115 @@ export function cheDoTienLeCuoi(bo, tienLeCuoi = null) {
   return bo === '4so-phan-van' ? 'day-du' : 'nua-duc';
 }
 
+const TAP_KHO_LOC_HOP_LE = Object.freeze(['tien-le', 'de-nham', 'thuong-mai', 'bang-quyet-dinh']);
+let _nguCanhSoThongBaoCache = null;
+
+function layNguCanhSoThongBao() {
+  if (_nguCanhSoThongBaoCache) return _nguCanhSoThongBaoCache;
+  const soThuocKho = new Set();
+  const tepTienLe = dataReadPath('precedents.json');
+  if (fs.existsSync(tepTienLe)) {
+    const kho = JSON.parse(fs.readFileSync(tepTienLe, 'utf8'));
+    for (const k of Object.keys(kho)) {
+      for (const o of (Array.isArray(kho[k]) ? kho[k] : [])) {
+        const s = chuanSoThongBao(o && o.tbTchqNumber);
+        if (s) soThuocKho.add(s);
+      }
+    }
+  }
+  const nutSangSo = new Map();
+  const tepTb = dataReadPath('luat-goc/thong-bao.jsonl');
+  if (fs.existsSync(tepTb)) {
+    for (const dong of fs.readFileSync(tepTb, 'utf8').split('\n')) {
+      if (!dong.trim()) continue;
+      const o = JSON.parse(dong);
+      if (o.id && o.so) {
+        nutSangSo.set(o.id, o.so);
+        const s = chuanSoThongBao(o.so);
+        if (s) soThuocKho.add(s);
+      }
+    }
+  }
+  _nguCanhSoThongBaoCache = { soThuocKho, nutSangSo };
+  return _nguCanhSoThongBaoCache;
+}
+
+/**
+ * Che do loc nua THU cho toan bo cac kho co nguon thong bao khi do tren thu-sach-hai-phan:
+ *   - 'nua-duc'     : mac dinh cho bo thong bao; loc ca tien-le, de-nham, thuong-mai va bang-quyet-dinh.
+ *   - 'chi-tien-le' : giu hanh vi loc rieng kho tien le cuoi (PR #3118) de doi chieu.
+ *   - 'day-du'      : bo tat ca bo loc, giu du lieu nhu duong khach.
+ * Tuong thich nguoc voi tuy chon --tien-le-cuoi.
+ */
+export function cheDoBoThuSach(bo, boThuSach = null, tienLeCuoi = null) {
+  if (boThuSach != null && boThuSach !== 'nua-duc' && boThuSach !== 'day-du' && boThuSach !== 'chi-tien-le') {
+    throw new Error(`--bo-thu-sach khong hop le: "${boThuSach}". Dung: nua-duc | chi-tien-le | day-du`);
+  }
+  if (tienLeCuoi != null && tienLeCuoi !== 'nua-duc' && tienLeCuoi !== 'day-du') {
+    throw new Error(`--tien-le-cuoi khong hop le: "${tienLeCuoi}". Dung: nua-duc | day-du`);
+  }
+  if (boThuSach != null && tienLeCuoi != null) {
+    if (boThuSach === 'day-du' && tienLeCuoi === 'nua-duc') {
+      throw new Error('Mau thuan tham so: --bo-thu-sach=day-du voi --tien-le-cuoi=nua-duc');
+    }
+    if (boThuSach !== 'day-du' && tienLeCuoi === 'day-du') {
+      throw new Error(`Mau thuan tham so: --bo-thu-sach=${boThuSach} voi --tien-le-cuoi=day-du`);
+    }
+  }
+  if (boThuSach) return boThuSach;
+  if (tienLeCuoi) return tienLeCuoi;
+  return bo === '4so-phan-van' ? 'day-du' : 'nua-duc';
+}
+
+function giaiTapKhoLoc(cheDo, khoLoc = null) {
+  if (Array.isArray(khoLoc)) {
+    const out = new Set();
+    for (const k of khoLoc) {
+      if (!TAP_KHO_LOC_HOP_LE.includes(k)) {
+        throw new Error(`khoLoc khong hop le: "${k}". Dung: ${TAP_KHO_LOC_HOP_LE.join(' | ')}`);
+      }
+      out.add(k);
+    }
+    return out;
+  }
+  if (cheDo === 'day-du') return new Set();
+  if (cheDo === 'chi-tien-le') return new Set(['tien-le']);
+  return new Set(TAP_KHO_LOC_HOP_LE);
+}
+
 export async function chayDoHoiThoai(opts = {}) {
-  const cheDo = cheDoTienLeCuoi(opts.bo || 'thu-sach-hai-phan', opts.tienLeCuoi ?? null);
-  datBoLocKhoTienLe(cheDo === 'nua-duc' ? (x) => nuaCuaSo(x.soTb) === 'DUC' : null);
+  const bo = opts.bo || 'thu-sach-hai-phan';
+  const cheDo = cheDoBoThuSach(bo, opts.boThuSach ?? null, opts.tienLeCuoi ?? null);
+  const tapKho = giaiTapKhoLoc(cheDo, opts.khoLoc ?? null);
+  const canNguCanh = tapKho.has('de-nham') || tapKho.has('thuong-mai') || tapKho.has('bang-quyet-dinh');
+  const ctx = canNguCanh ? layNguCanhSoThongBao() : null;
+
+  datBoLocKhoTienLe(tapKho.has('tien-le') ? (x) => nuaCuaSo(x.soTb) === 'DUC' : null);
+  datBoLocCapDeNham(tapKho.has('de-nham')
+    ? (e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx).length === 0
+    : null);
+  datBoLocTuDienThuongMai(tapKho.has('thuong-mai')
+    ? (e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx).length === 0
+    : null);
+  const locLuat = tapKho.has('bang-quyet-dinh')
+    ? (r) => Boolean(r && r.verified === true) || timDanNuaThu(JSON.stringify(r), ctx).length === 0
+    : null;
+  datBoLocLuatQuyetDinh(locLuat);
+  datBoLocLuatBangQuyetDinh(locLuat);
   try {
     const kq = await chayDoHoiThoaiMotLan(opts);
-    if (kq && kq.soLieu) kq.soLieu.tienLeCuoi = cheDo;
+    if (kq && kq.soLieu) {
+      kq.soLieu.boThuSach = cheDo;
+      kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
+      if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
+    }
     return kq;
   } finally {
     datBoLocKhoTienLe(null);
+    datBoLocCapDeNham(null);
+    datBoLocTuDienThuongMai(null);
+    datBoLocLuatQuyetDinh(null);
+    datBoLocLuatBangQuyetDinh(null);
   }
 }
 
@@ -2549,7 +2654,9 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   console.log(`${soLieu.dieuPhoi && soLieu.dieuPhoi !== 'bo-di-bac' ? `dieuPhoi=${soLieu.dieuPhoi} | ` : ''}bo=${soLieu.bo} | nguoi=${soLieu.nguoi} | moDauDayDu=${soLieu.moDauDayDu} | tatKiemBangChung=${soLieu.tatKiemBangChung}${tepChoNhomDung} | soCa=${soLieu.soCa}/${soLieu.tongBo} | ms=${soLieu.ms}`);
   console.log('--- Bon so bat buoc bang 0 ---');
   console.log(`chotSai=${soLieu.chotSai} | treo=${soLieu.treo} | cauThamChieu=${soLieu.cauThamChieu} | duKienKhongBangChung=${soLieu.duKienKhongBangChung}`);
-  if (soLieu.tienLeCuoi) console.log(`tienLeCuoi=${soLieu.tienLeCuoi}`);
+  if (soLieu.boThuSach || soLieu.tienLeCuoi) {
+    console.log(`boThuSach=${soLieu.boThuSach || 'khong'} | tienLeCuoi=${soLieu.tienLeCuoi || 'khong'}${Array.isArray(soLieu.khoLoc) ? ` | khoLoc=${soLieu.khoLoc.join(',')}` : ''}`);
+  }
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
   console.log(`bacDung4=${soLieu.bacDung4} | bacDung6=${soLieu.bacDung6} | bacDung8=${soLieu.bacDung8} | bacSai=${soLieu.bacSai}`);
@@ -2741,6 +2848,7 @@ export function phanTichThamSo(argv) {
   const tranLuotRaw = lay('tran-luot');
   const tranLuot = tranLuotRaw != null ? phanTichTranLuot(tranLuotRaw) : null;
   const mienLuotHoiMo = argv.includes('--mien-luot-hoi-mo');
+  const boThuSach = lay('bo-thu-sach');
   const tienLeCuoi = lay('tien-le-cuoi');
   const json = argv.includes('--json');
   return {
@@ -2767,6 +2875,7 @@ export function phanTichThamSo(argv) {
     ...(cauTimDai ? { cauTimDai } : {}),
     ...(tranLuot != null ? { tranLuot } : {}),
     ...(dieuPhoi === 'ghep-chuoi' && mienLuotHoiMo ? { mienLuotHoiMo: true } : {}),
+    ...(boThuSach ? { boThuSach } : {}),
     ...(tienLeCuoi ? { tienLeCuoi } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
