@@ -17,6 +17,14 @@ import {
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { TRAN_LUOT_HOI } = require('../lib/tri-thuc/hoi-thoai');
+const { verifySoTay } = require('../lib/so-tay');
+const { kiemTieuChi6 } = require('../lib/do-thi/tieu-chi-6');
+const { dauDocSoTayBacSau } = require('../lib/tri-thuc/dau-doc-cau-hoi/so-tay-bac-sau');
+const { phanLoaiCau, cauTachDuoc } = require('../lib/tri-thuc/cua-cau-hoi');
+const T = require('../lib/hs-tree');
+
+const LO_THU_10_NHOM = ['2106', '3824', '5407', '2202', '8544', '2103', '2818', '3208', '3302', '7226'];
+const NHOM_MOI_SOAN_TC6 = ['2106', '3824', '2202', '2103', '2818', '3208', '3302', '7226'];
 
 let xanh = 0;
 let do_ = 0;
@@ -124,6 +132,33 @@ await test('ghiKetQuaCa xuat du truong chi tiet cho Viec 1 va Viec 2', async () 
     assert.equal(kqMien.soLieu.thongKeLuotThucHoi.tranLuot, 4);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('lo thu 10 nhom Viec 3 dat verifySoTay, g6@1, 0 tienLe moi, va sinh cau DU_KIEN', () => {
+  const tree = T.tree();
+  for (const h4 of LO_THU_10_NHOM) {
+    const p = path.join(GOC, 'data', 'so-tay', `${h4}.json`);
+    const st = JSON.parse(fs.readFileSync(p, 'utf8'));
+    assert.equal(st?.kiemTra?.tieuChi6?.khuon, 'g6@1', `${h4} thieu khuon g6@1`);
+
+    const v = verifySoTay(st, h4);
+    assert.equal(v.loai.length, 0, `${h4} verifySoTay loai: ${JSON.stringify(v.loai)}`);
+
+    const kq = kiemTieuChi6(h4, st.tieuChi6);
+    assert.equal(kq.loi.length, 0, `${h4} kiemTieuChi6 loi: ${JSON.stringify(kq.loi)}`);
+
+    if (NHOM_MOI_SOAN_TC6.includes(h4)) {
+      const coTienLe = (st.tieuChi6 || []).some((m) => m && m.tienLe !== undefined);
+      assert.equal(coTienLe, false, `${h4} tieuChi6 khong duoc chua tienLe`);
+    }
+
+    const leaves = tree.codes.filter((c) => c.startsWith(h4));
+    const r = dauDocSoTayBacSau({ ungVien: leaves });
+    const duKien = r.cau.filter((c) => phanLoaiCau(c.noiDung) === 'DU_KIEN' && cauTachDuoc(c, leaves));
+    if (!['2818'].includes(h4)) {
+      assert.ok(duKien.length >= 1, `${h4} can it nhat 1 cau DU_KIEN tach duoc tu SO_TAY_BAC_SAU`);
+    }
   }
 });
 
