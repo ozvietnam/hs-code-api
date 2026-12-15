@@ -772,6 +772,144 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     JSON.stringify(csTia) === JSON.stringify(['không chứa latex'])
       && JSON.stringify(csDaCo) === JSON.stringify([]),
     JSON.stringify({ csTia, csDaCo }));
+
+  // 15. Audit Blocker 1.1: không gắn sai nhãn "Điện áp:" lên "50Hz" khi vế đầu 220V bị tỉa
+  const c4bDienAp = composeWithMeta({
+    tenHang: 'Động cơ điện 3 pha 220V',
+    thongSoKyThuat: ['Điện áp: 220V, 50Hz'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn đo lường (Điện áp): tỉa 220V còn "50Hz", không sinh "Điện áp: 50Hz"',
+    c4bDienAp.text.includes('thông số: 50Hz;')
+      && !c4bDienAp.fullText.includes('Điện áp: 50Hz')
+      && c4bDienAp.trungLap.includes('thongSoKyThuat[item]'),
+    c4bDienAp.text);
+
+  // 16. Audit Blocker 1.2: không gắn sai nhãn "Công suất:" lên "điện áp 220V" hay "vỏ nhôm"
+  const c4bCongSuat1 = composeWithMeta({
+    tenHang: 'Máy bơm nước 0,75 kW',
+    thongSoKyThuat: ['Công suất: 0,75 kW, điện áp 220V'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bCongSuat2 = composeWithMeta({
+    tenHang: 'Máy bơm nước 0,75 kW',
+    thongSoKyThuat: ['Công suất: 0,75 kW, vỏ nhôm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn đo lường (Công suất): tỉa 0,75 kW còn "điện áp 220V" / "vỏ nhôm", không gắn sai "Công suất:"',
+    c4bCongSuat1.text.includes('thông số: điện áp 220V;')
+      && !c4bCongSuat1.fullText.includes('Công suất:')
+      && c4bCongSuat2.text.includes('thông số: vỏ nhôm;')
+      && !c4bCongSuat2.fullText.includes('Công suất:'),
+    JSON.stringify({ t1: c4bCongSuat1.text, t2: c4bCongSuat2.text }));
+
+  // 17. Audit Blocker 1.3: không gắn sai nhãn "Kích thước:" lên "nặng 15g"
+  const c4bKichThuoc = composeWithMeta({
+    tenHang: 'Bông mút 80x50x50mm',
+    thongSoKyThuat: ['Kích thước: 80x50x50mm, nặng 15g'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nhãn đo lường (Kích thước): tỉa 80x50x50mm còn "nặng 15g", không sinh "Kích thước: nặng 15g"',
+    c4bKichThuoc.text.includes('thông số: nặng 15g;')
+      && !c4bKichThuoc.fullText.includes('Kích thước: nặng 15g')
+      && c4bKichThuoc.trungLap.includes('thongSoKyThuat[item]'),
+    c4bKichThuoc.text);
+
+  // 18. Audit Blocker 1.4: nguồn đa vế chứa nhãn khác loại ở vế 2 không tỉa chéo nhãn ĐK ngoài
+  const c4bNguonDaVe = composeWithMeta({
+    tenHang: 'Khớp nối ống thép công nghiệp',
+    thongSoKyThuat: ['áp suất 10 bar, Đường kính trong: 13 mm', 'Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b nguồn đa vế khác nhãn: không tỉa mất 13 mm của "Đường kính ngoài" theo vế 2 "Đường kính trong: 13 mm"',
+    c4bNguonDaVe.text.includes('áp suất 10 bar, Đường kính trong: 13 mm')
+      && c4bNguonDaVe.text.includes('Đường kính ngoài: 13 mm, dài 50 mm')
+      && !c4bNguonDaVe.fullText.includes('Đường kính ngoài: dài 50 mm')
+      && c4bNguonDaVe.trungLap.length === 0,
+    JSON.stringify({ text: c4bNguonDaVe.text, trungLap: c4bNguonDaVe.trungLap }));
+
+  // 19. Audit Blocker 1.5: tenHang "phi 13 mm" không tỉa nhầm "Đường kính ngoài: 13 mm", nhưng tenHang ghi rõ "đường kính ngoài 13 mm" thì tỉa sạch
+  const c4bPhi13 = composeWithMeta({
+    tenHang: 'Ống thép phi 13 mm',
+    thongSoKyThuat: ['Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bGhiRoDkNgoai = composeWithMeta({
+    tenHang: 'Ống thép đường kính ngoài 13 mm',
+    thongSoKyThuat: ['Đường kính ngoài: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b bảo vệ nhãn phân biệt chiều với tên tự do: "phi 13 mm" giữ nguyên ĐK ngoài, ghi rõ "đường kính ngoài 13 mm" tỉa còn "dài 50 mm"',
+    c4bPhi13.text.includes('Đường kính ngoài: 13 mm, dài 50 mm')
+      && c4bPhi13.trungLap.length === 0
+      && c4bGhiRoDkNgoai.text.includes('thông số: dài 50 mm;')
+      && !c4bGhiRoDkNgoai.fullText.includes('Đường kính ngoài: dài 50 mm'),
+    JSON.stringify({ phi13: c4bPhi13.text, ghiRo: c4bGhiRoDkNgoai.text }));
+
+  // 20. Audit Blocker 1.6: cùng nhãn "Đường kính trong: 13 mm" ở 2 spec -> tỉa vế đầu, không sinh "Đường kính trong: dài 50 mm"
+  const c4bCungNhanDk = composeWithMeta({
+    tenHang: 'Khớp nối ống thép công nghiệp',
+    thongSoKyThuat: ['Đường kính trong: 13 mm', 'Đường kính trong: 13 mm, dài 50 mm'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b cùng nhãn đo lường: ["ĐK trong: 13 mm", "ĐK trong: 13 mm, dài 50 mm"] ra "Đường kính trong: 13 mm; dài 50 mm"',
+    c4bCungNhanDk.text.includes('Đường kính trong: 13 mm; dài 50 mm')
+      && !c4bCungNhanDk.fullText.includes('Đường kính trong: dài 50 mm')
+      && c4bCungNhanDk.trungLap.includes('thongSoKyThuat[item]'),
+    c4bCungNhanDk.text);
+
+  // 21. Giữ nhãn đo lường khi vế đầu KHÔNG bị tỉa (chỉ tỉa vế sau) + bảo vệ nhãn hướng điện áp vào/ra
+  const c4bGiuNhanVeDau = composeWithMeta({
+    tenHang: 'Động cơ điện 3 pha',
+    thongSoKyThuat: ['Điện áp: 220V, 3 pha'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  const c4bDienApVaoRa = composeWithMeta({
+    tenHang: 'Bộ đổi nguồn điện áp vào 24V',
+    thongSoKyThuat: ['Điện áp ra: 24V, dòng 2A'],
+    xuatXu: { code: 'CN', nameVi: 'Trung Quốc' },
+    tinhTrang: moiChuan,
+  });
+  check('#2956-4b giữ nhãn khi vế đầu không bị tỉa ("Điện áp: 220V") và không tỉa chéo "Điện áp vào 24V" vs "Điện áp ra: 24V"',
+    c4bGiuNhanVeDau.text.includes('thông số: Điện áp: 220V;')
+      && c4bDienApVaoRa.text.includes('Điện áp ra: 24V, dòng 2A')
+      && c4bDienApVaoRa.trungLap.length === 0,
+    JSON.stringify({ t1: c4bGiuNhanVeDau.text, t2: c4bDienApVaoRa.text }));
+
+  // 22. Audit ghi nhận nhỏ 1: danhSachNguon rỗng vẫn khử trùng nội bộ
+  const t4bNguonRong = tiaPhanTrungTrongSpec('PU ưa nước, PU ưa nước, không chứa latex', []);
+  check('#2956-4b danhSachNguon rỗng: vẫn khử trùng lặp nội bộ thành "PU ưa nước, không chứa latex"',
+    t4bNguonRong.biTia === true && t4bNguonRong.ketQua === 'PU ưa nước, không chứa latex',
+    JSON.stringify(t4bNguonRong));
+
+  // 23. Audit ghi nhận nhỏ 2: "Chất liệu: nhựa PP, nhựa PP" chỉ tự khử nội bộ thì GIỮ nhãn "Chất liệu: nhựa PP", còn trùng nguồn (kể cả đảo vế) thì bỏ nhãn
+  const t4bChatLieuTuLap1 = tiaPhanTrungTrongSpec('Chất liệu: nhựa PP, nhựa PP', []);
+  const t4bChatLieuTuLap2 = tiaPhanTrungTrongSpec('Chất liệu: nhựa PP, nhựa PP', ['Bông mút trang điểm']);
+  const t4bChatLieuDaoVe = tiaPhanTrungTrongSpec('Chất liệu: không chứa latex, PU ưa nước', ['PU ưa nước']);
+  check('#2956-4b nhãn Chất liệu tự khử nội bộ giữ "Chất liệu: nhựa PP", còn tỉa theo nguồn (kể cả đảo vế) bỏ nhãn',
+    t4bChatLieuTuLap1.biTia === true && t4bChatLieuTuLap1.ketQua === 'Chất liệu: nhựa PP'
+      && t4bChatLieuTuLap2.biTia === true && t4bChatLieuTuLap2.ketQua === 'Chất liệu: nhựa PP'
+      && t4bChatLieuDaoVe.biTia === true && t4bChatLieuDaoVe.ketQua === 'không chứa latex',
+    JSON.stringify({ t1: t4bChatLieuTuLap1, t2: t4bChatLieuTuLap2, t3: t4bChatLieuDaoVe }));
+
+  // 24. Audit Blocker 2: hiệu năng tuyến tính O(K) với K = 4000 vế khác nhau (< 200 ms)
+  const chuoi4000 = Array.from({ length: 4000 }, (_, i) => `ve_kiem_thu_${i}`).join(', ');
+  const tStart4k = Date.now();
+  const r4kSrc = tiaPhanTrungTrongSpec(chuoi4000, ['Bông mút trang điểm', puDayDu]);
+  const r4kEmpty = tiaPhanTrungTrongSpec(chuoi4000, []);
+  const bench4kMs = Date.now() - tStart4k;
+  check(`#2956-4b hiệu năng O(K) tiaPhanTrungTrongSpec K=4000 vế < 200 ms (đo ${bench4kMs} ms)`,
+    bench4kMs < 200 && r4kSrc.biTia === false && r4kEmpty.biTia === false,
+    `${bench4kMs} ms`);
 }
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
