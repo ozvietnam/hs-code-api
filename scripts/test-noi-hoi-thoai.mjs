@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   chayDoHoiThoai,
+  cheDoTienLeCuoi,
   phanTichThamSo,
   CHUONG_CO_LOP_DI_BANG,
   phanTichMoDauKhongNghia,
@@ -207,6 +208,18 @@ await test('6. Phản chứng hai chiều thước đo: tắt kiểm bằng ch�
   assert.equal(bat.soLieu.treo, 0);
   assert.equal(bat.soLieu.cauThamChieu, 0);
   assert.equal(bat.dat, true);
+});
+
+await test('6b. Thước đo không nhìn đáp án: phép đối chiếu tiền lệ cuối chỉ thấy nửa DUC khi đo trên kho thông báo, và gỡ bộ lọc sau khi đo', async () => {
+  assert.equal(cheDoTienLeCuoi('thu-sach-hai-phan'), 'nua-duc');
+  assert.equal(cheDoTienLeCuoi('4so-phan-van'), 'day-du');
+  assert.equal(cheDoTienLeCuoi('thu-sach-hai-phan', 'day-du'), 'day-du');
+  assert.throws(() => cheDoTienLeCuoi('thu-sach-hai-phan', 'tat'));
+  const kq = await chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: NGUOI_GIA_LAP.TIEN_TRI, buoc: 50 });
+  assert.equal(kq.soLieu.tienLeCuoi, 'nua-duc');
+  const TL = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
+  const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+  assert.ok(TL.napKhoTienLe().some((x) => nuaCuaSo(x.soTb) !== 'DUC'), 'sau khi đo, đường khách phải lại thấy đủ kho');
 });
 
 await test('7. Chống treo máy (Luật 9, quy tắc 6b): 40.000 từ lặp chạy dưới 2 giây và 0 ký tự phần trăm trong các tệp S7 mới', async () => {
