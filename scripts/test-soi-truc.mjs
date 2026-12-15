@@ -1526,6 +1526,195 @@ kiem('THUOC_DA chặn sạch động từ "da thuộc nhóm/chương/diện/lo�
     'Tanned or raw hides',
   ].every((m) => !('THUOC_DA' in dk(m).trangThai) && bac(['4101', '4102', '4103', '4104', '4105', '4106', '4107', '4112', '4113', '4114', '4115'], m) === ''));
 
+// ── 5m. Mở rộng DANG_NHUA_CH39 (21 nhóm Ch.39) và CACH_DIEN_DAY_CAP (73.12, 74.13, 76.14 vs 85.44) (#2989) ──
+const KY_VONG_NGUYEN_SINH_39 = ['3901', '3902', '3903', '3904', '3905', '3906', '3907', '3908', '3909', '3910', '3911', '3912', '3913', '3914'];
+const KY_VONG_PHE_LIEU_39 = ['3915'];
+const KY_VONG_BTP_39 = ['3916', '3917', '3918', '3919', '3920', '3921'];
+const KY_VONG_DANG_NHUA_39 = [...KY_VONG_NGUYEN_SINH_39, ...KY_VONG_PHE_LIEU_39, ...KY_VONG_BTP_39].sort();
+const nhomPhuDangNhuaBieu = dsMa4.filter((m) => 'DANG_NHUA_CH39' in rb(m).trangThai);
+const nhomPhuDangNhuaHsTree = dsMa4Khong98.filter((m) => 'DANG_NHUA_CH39' in rbHsTree(m).trangThai);
+kiem('DANG_NHUA_CH39 phủ chính xác 21/21 nhóm Ch.39 (39.01–39.14 nguyên sinh, 39.15 phế liệu, 39.16–39.21 thanh/ống/tấm/màng) trên 1.269 bieu và 1.228 hsTree; giữ 39.22–39.26, 40.01–40.05 và 98.37 không ràng',
+  nhomPhuDangNhuaBieu.join(',') === KY_VONG_DANG_NHUA_39.join(',')
+  && nhomPhuDangNhuaHsTree.join(',') === KY_VONG_DANG_NHUA_39.join(',')
+  && KY_VONG_NGUYEN_SINH_39.every((m) => tt(m, 'DANG_NHUA_CH39') === 'NGUYEN_SINH_NHUA' && ttHsTree(m, 'DANG_NHUA_CH39') === 'NGUYEN_SINH_NHUA')
+  && KY_VONG_PHE_LIEU_39.every((m) => tt(m, 'DANG_NHUA_CH39') === 'PHE_LIEU_NHUA' && ttHsTree(m, 'DANG_NHUA_CH39') === 'PHE_LIEU_NHUA')
+  && KY_VONG_BTP_39.every((m) => tt(m, 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA' && ttHsTree(m, 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA')
+  && ['3922', '3923', '3924', '3925', '3926', '4001', '4002', '4003', '4005', '3208', '4811', '5903', '9837'].every((m) => tt(m, 'DANG_NHUA_CH39') === '' && (m === '9837' || ttHsTree(m, 'DANG_NHUA_CH39') === '')),
+  `bieu=${nhomPhuDangNhuaBieu.join(',')} | hsTree=${nhomPhuDangNhuaHsTree.join(',')}`);
+kiem('DANG_NHUA_CH39 tôn trọng khongRang cho "ở dạng nguyên sinh hoặc dạng tấm" (Ch.40) và không rơi 39.16/39.18/39.19 có cụm "đã hoặc chưa"/"có hoặc không"',
+  !('DANG_NHUA_CH39' in S.rangBuocCuaNhom('Polyme tổng hợp, ở dạng nguyên sinh hoặc dạng tấm, tờ hoặc dải').trangThai)
+  && !('DANG_NHUA_CH39' in S.rangBuocCuaNhom('Các polyme từ etylen, đã hoặc chưa ở dạng nguyên sinh').trangThai)
+  && tt('3916', 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA'
+  && tt('3918', 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA'
+  && tt('3919', 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA');
+kiem('DANG_NHUA_CH39 đọc rõ VI/EN 3 nhánh, bác đúng 39.01–39.14 vs 39.15 vs 39.16–39.21, luôn giữ 39.22–39.26 và sinh câu hỏi khi thiếu',
+  [
+    'Hạt nhựa nguyên sinh polyethylene HDPE dạng hạt',
+    'Polypropylene nguyên sinh dạng hạt (HF029), dùng để sản xuất màng nhựa BOPP',
+    'Hạt nhựa nguyên sinh polystyrene GPPS, dùng để sản xuất tấm mica',
+    'Polyme acrylat nguyên sinh dạng phân tán trong nước',
+    'POLYURETHAN nguyên sinh dùng để sản xuất tấm cách nhiệt',
+    'Nhựa PVC dạng nguyên sinh màu trắng',
+    'Các polyme từ styren dạng nguyên sinh',
+    'Bột nhựa PVC nguyên sinh K67',
+    'Polyethylene in primary forms',
+    'Polypropylene, in primary forms',
+    'Primary-form polymer resin pellets',
+  ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 === 'NGUYEN_SINH_NHUA'
+    && bac(['3901', '3902', '3907', '3915', '3916', '3917', '3919', '3920', '3921', '3926'], m)
+      === '3915:DANG_NHUA_CH39,3916:DANG_NHUA_CH39,3917:DANG_NHUA_CH39,3919:DANG_NHUA_CH39,3920:DANG_NHUA_CH39,3921:DANG_NHUA_CH39')
+  && [
+    'Phế liệu nhựa PET nghiền vụn',
+    'Phế liệu khay nhựa PET thu được sau sản xuất',
+    'Phế liệu lưới đánh cá nylon thải bỏ',
+    'Phế thải của plastic công nghiệp',
+    'Mẩu vụn của nhựa PVC cắt biên',
+    'Plastic scrap from molding process',
+    'PET waste parings',
+  ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 === 'PHE_LIEU_NHUA'
+    && bac(['3901', '3907', '3915', '3917', '3920', '3926'], m)
+      === '3901:DANG_NHUA_CH39,3907:DANG_NHUA_CH39,3917:DANG_NHUA_CH39,3920:DANG_NHUA_CH39')
+  && [
+    'Tấm nhựa PVC cứng dày 3 mm khổ 1220x2440 mm',
+    'Màng nhựa PE quấn pallet dạng cuộn',
+    'Cuộn màng BOPP dùng in bao bì',
+    'Tấm trải sàn bằng nhựa PP chưa ép nhiệt',
+    'Nhãn nhựa tự dính đã in thông tin từ PET',
+    'Băng keo nhựa tự dính OPP dạng cuộn',
+    'Ống nhựa PPR dẫn nước nóng lạnh',
+    'Ống xoắn ruột gà bằng nhựa đi từ nhựa Polypropylen nguyên sinh',
+    'Thanh nhựa định hình bằng plastic làm khung cửa',
+    'Phụ kiện nối ống bằng nhựa PVC phi 60 mm',
+    'Nhựa PVC dạng tấm phẳng không xốp',
+    'Plastic sheets of rigid PVC',
+    'Self-adhesive plastic tape in rolls',
+    'Plastic pipes for irrigation',
+  ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 === 'THANH_ONG_TAM_MANG_NHUA'
+    && bac(['3901', '3902', '3904', '3907', '3915', '3917', '3919', '3920', '3921', '3926'], m)
+      === '3901:DANG_NHUA_CH39,3902:DANG_NHUA_CH39,3904:DANG_NHUA_CH39,3907:DANG_NHUA_CH39,3915:DANG_NHUA_CH39')
+  && S.soiTruc(uv('3901', '3915', '3920'), 'Polyetylen công nghiệp').cauHoi.some((c) => c.truc === 'DANG_NHUA_CH39'));
+kiem('DANG_NHUA_CH39 chặn sạch ca bẫy: cao su Ch.40, dung dịch dung môi 32.08, nền giấy/vải/gỗ/kim loại phủ nhựa, bao bì/túi từ màng nhựa, máy sản xuất nhựa, khai báo tranh chấp, phủ định và hai chiều',
+  [
+    'Cao su tổng hợp SBR ở dạng nguyên sinh',
+    'Cao su tự nhiên dạng nguyên sinh hoặc dạng tấm',
+    'Synthetic rubber in primary forms',
+    'Tấm cao su silicon màu trắng',
+    'Acrylate copolymer ITRI-APC-2 (khai báo polyme acrylic dạng nguyên sinh): dung dịch poly trong dung môi hữu cơ',
+    'Dung dịch nhựa acrylic trong dung môi hữu cơ toluene, xylene',
+    'Giấy tráng nhựa PE dạng cuộn dùng làm cốc giấy',
+    'Vải dệt thoi tráng phủ nhựa PVC chống thấm',
+    'Ván lát sàn bằng bột gỗ ép đã tráng phủ nhựa 2 mặt',
+    'Tấm nhôm phủ nhựa PE dùng ốp mặt dựng',
+    'Ống thép bọc nhựa PE chống ăn mòn',
+    'Dây cáp đồng bọc nhựa PVC cách điện',
+    'Túi đựng thực phẩm làm từ màng nhựa PE',
+    'Bao bì đóng gói bằng màng nhựa BOPP',
+    'Vỏ hộp đựng linh kiện bằng tấm nhựa PVC',
+    'Khay đựng bằng nhựa PS dùng đóng gói',
+    'Hạt nhựa PET tái sinh sản xuất từ phế liệu nhựa',
+    'Hạt nhựa tái chế từ plastic scrap',
+    'Chất tạo màng cho màng film 7028 dạng lỏng',
+    'Phụ gia nhựa dùng làm tấm nhựa PVC',
+    'Máy ép hạt nhựa nguyên sinh công suất lớn',
+    'Máy đùn ống nhựa PVC tự động',
+    'Máy nghiền phế liệu nhựa công nghiệp',
+    'Khuôn đúc tấm nhựa polycarbonate',
+    'Dây chuyền thổi màng nhựa PE',
+    'Khai báo nhựa nguyên sinh — kết quả giám định là tấm nhựa PVC',
+    'Nhựa dạng nguyên sinh hoặc dạng tấm phẳng',
+    'Nhựa dạng tấm hoặc dạng nguyên sinh',
+    'Nhựa dạng nguyên sinh hay phế liệu nhựa',
+    'Nhựa đã hoặc chưa ở dạng nguyên sinh',
+    'Không phải nhựa dạng nguyên sinh',
+    'Không phải hạt nhựa nguyên sinh',
+    'Chưa phải phế liệu nhựa',
+    'Trừ tấm nhựa PVC',
+    'Trừ màng nhựa PE',
+    'Trừ phế liệu nhựa',
+    'Whether or not in primary forms',
+    'Polyethylene in primary forms or sheets',
+    'Not in primary forms',
+    'Other than primary-form polymer resins',
+    'Excluding plastic sheets',
+    'Except plastic scrap',
+    'Without plastic films',
+  ].every((m) => !('DANG_NHUA_CH39' in dk(m).trangThai) && bac(['3901', '3904', '3906', '3915', '3917', '3920', '3921', '3926', '3208', '4002'], m) === ''));
+
+const KY_VONG_CHUA_CACH_DIEN = ['7312', '7413', '7614'];
+const nhomPhuCachDienBieu = dsMa4.filter((m) => 'CACH_DIEN_DAY_CAP' in rb(m).trangThai);
+const nhomPhuCachDienHsTree = dsMa4Khong98.filter((m) => 'CACH_DIEN_DAY_CAP' in rbHsTree(m).trangThai);
+kiem('CACH_DIEN_DAY_CAP phủ chính xác 3/3 nhóm dây cáp kim loại chưa cách điện (73.12, 74.13, 76.14) trên 1.269 bieu và 1.228 hsTree; giữ 85.44/85.46/85.47 không ràng',
+  nhomPhuCachDienBieu.join(',') === KY_VONG_CHUA_CACH_DIEN.join(',')
+  && nhomPhuCachDienHsTree.join(',') === KY_VONG_CHUA_CACH_DIEN.join(',')
+  && KY_VONG_CHUA_CACH_DIEN.every((m) => tt(m, 'CACH_DIEN_DAY_CAP') === 'CHUA_CACH_DIEN' && ttHsTree(m, 'CACH_DIEN_DAY_CAP') === 'CHUA_CACH_DIEN')
+  && ['8544', '8546', '8547', '7408', '7605', '7217'].every((m) => tt(m, 'CACH_DIEN_DAY_CAP') === '' && ttHsTree(m, 'CACH_DIEN_DAY_CAP') === ''),
+  `bieu=${nhomPhuCachDienBieu.join(',')} | hsTree=${nhomPhuCachDienHsTree.join(',')}`);
+kiem('CACH_DIEN_DAY_CAP tôn trọng khongRang cho "đã hoặc chưa cách điện" và đọc đúng dây cáp đã/chưa cách điện VI/EN, bác sạch 73.12/74.13/76.14 cho cáp điện cách điện 85.44',
+  !('CACH_DIEN_DAY_CAP' in S.rangBuocCuaNhom('Dây bện tao bằng đồng, đã hoặc chưa cách điện').trangThai)
+  && !('CACH_DIEN_DAY_CAP' in S.rangBuocCuaNhom('Cáp nhôm có hoặc không cách điện').trangThai)
+  && [
+    'Cáp đồng trục có lớp điện môi cách điện và vỏ bọc ngoài',
+    'Cáp dẫn điện và tín hiệu điện tròn chống nhiễu có cách điện bằng plastic',
+    'Dây điện lõi đồng đã bọc cách điện bằng nhựa PVC',
+    'Dây dẫn điện lõi đồng mỗi sợi bọc cách điện',
+    'Dây nhôm tròn tráng men chịu nhiệt 220 độ dùng cuốn động cơ',
+    'Dây đồng tráng men cách điện đường kính 0,5 mm',
+    'Cáp điện lực lõi nhôm đã được cách điện XLPE',
+    'Insulated copper electric cable with connector',
+    'Insulated electrical wire 300V',
+    'Enamelled copper winding wire',
+    'Enameled aluminum wire',
+  ].every((m) => dk(m).trangThai.CACH_DIEN_DAY_CAP === 'CO_CACH_DIEN'
+    && bac(['7312', '7413', '7614', '8544'], m) === '7312:CACH_DIEN_DAY_CAP,7413:CACH_DIEN_DAY_CAP,7614:CACH_DIEN_DAY_CAP')
+  && [
+    'Dây cáp đồng bện tao trần chưa cách điện',
+    'Cáp nhôm lõi thép bện xoắn chưa được cách điện',
+    'Dây bện tao bằng thép không có lớp cách điện',
+    'Thừng cáp thép xoắn chưa cách điện dùng cẩu hàng',
+    'Uninsulated stranded copper wire',
+    'Non-insulated aluminum cable',
+  ].every((m) => dk(m).trangThai.CACH_DIEN_DAY_CAP === 'CHUA_CACH_DIEN'
+    && bac(['7312', '7413', '7614', '8544'], m) === ''));
+kiem('CACH_DIEN_DAY_CAP chặn sạch ca bẫy: vecni/sơn/dầu/giấy/băng keo/ống luồn/găng tay/vật sứ cách điện, thử điện áp cách điện, cáp dây giày 73.12 không ghi cách điện, phủ định và hai chiều',
+  [
+    'Vecni cách điện FPU 50V dùng sản xuất dây điện từ',
+    'Sơn cách điện phủ bản mạch điện tử',
+    'Dầu cách điện dùng cho máy biến áp',
+    'Giấy cách điện quấn cuộn dây biến áp',
+    'Băng keo cách điện PVC cuộn 18 mm',
+    'Băng dính cách điện chịu nhiệt',
+    'Ống luồn dây điện cách điện bằng nhựa PVC',
+    'Ống co nhiệt cách điện bọc đầu dây cáp',
+    'Găng tay cách điện cao thế bằng cao su',
+    'Ủng cách điện bảo hộ lao động',
+    'Thảm cao su cách điện 10kV',
+    'Vật cách điện bằng sứ dùng cho đường dây truyền tải',
+    'Phụ kiện cách điện bằng nhựa cho thiết bị điện',
+    'Sứ cách điện đứng trung thế 24kV',
+    'Cầu dao cách ly có điện áp cách điện định mức 690V',
+    'Thiết bị đo điện trở cách điện của dây cáp',
+    'Máy bọc cách điện dây cáp điện tự động',
+    'Dây đồng nguyên liệu sản xuất dây cáp điện',
+    'Dây giày bằng thép không gỉ SS2 Lace 150cm cáp xoắn tạo hình',
+    'Cáp đồng bện đã hoặc chưa cách điện',
+    'Dây cáp điện có hoặc không cách điện',
+    'Dây dẫn điện cách điện hoặc chưa cách điện',
+    'Dây cáp chưa cách điện hoặc đã cách điện',
+    'Dây điện đã/chưa cách điện',
+    'Không phải dây cáp điện đã cách điện',
+    'Không phải cáp đồng chưa cách điện',
+    'Trừ dây điện đã bọc cách điện',
+    'Trừ cáp nhôm chưa cách điện',
+    'Whether or not insulated copper wire',
+    'Insulated or uninsulated cable',
+    'Uninsulated or insulated stranded wire',
+    'Not insulated electric wire',
+    'Other than insulated copper cable',
+    'Excluding enamelled winding wire',
+    'Except uninsulated steel rope',
+    'Without insulated power cable',
+  ].every((m) => !('CACH_DIEN_DAY_CAP' in dk(m).trangThai) && bac(['7312', '7413', '7614', '8544', '8546', '8547', '3208'], m) === ''));
+
 // Quét thực nghiệm toàn bộ tiền lệ trong data/precedents.json: bắt buộc 0 bác nhầm nhóm đúng
 {
   const rawTl = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data/precedents.json'), 'utf8'));
@@ -1535,26 +1724,71 @@ kiem('THUOC_DA chặn sạch động từ "da thuộc nhóm/chương/diện/lo�
     if (!uvTheoChuong.has(ch)) uvTheoChuong.set(ch, []);
     uvTheoChuong.get(ch).push({ ma4: m, ten: ten(m) });
   }
+  const uvCap = ['7312', '7413', '7614', '8544'].map((m) => ({ ma4: m, ten: ten(m) }));
   let tongTl = 0;
   let biBacNham = 0;
   let ch40Bac = 0;
   let ch41Bac = 0;
+  let ch39Bac = 0;
+  let cachDien8544Bac = 0;
+  let cachDienBacNham = 0;
   for (const [k, ds] of Object.entries(rawTl)) {
     if (!Array.isArray(ds)) continue;
     for (const p of ds) {
       tongTl += 1;
       const ma4 = String(p.outcome || k || '').replace(/\D/g, '').slice(0, 4);
+      const q = String(p.productName || '');
       const uvCh = uvTheoChuong.get(ma4.slice(0, 2)) || [];
-      if (ma4.length !== 4 || uvCh.length < 2) continue;
-      const r = S.soiTruc(uvCh, String(p.productName || ''));
-      if (r.biBac.some((x) => x.ma4 === ma4)) biBacNham += 1;
-      if (ma4.startsWith('40') && r.biBac.some((x) => x.truc === 'LUU_HOA_CAO_SU')) ch40Bac += 1;
-      if (ma4.startsWith('41') && r.biBac.some((x) => x.truc === 'THUOC_DA')) ch41Bac += 1;
+      if (ma4.length === 4 && uvCh.length >= 2) {
+        const r = S.soiTruc(uvCh, q);
+        if (r.biBac.some((x) => x.ma4 === ma4)) biBacNham += 1;
+        if (ma4.startsWith('40') && r.biBac.some((x) => x.truc === 'LUU_HOA_CAO_SU')) ch40Bac += 1;
+        if (ma4.startsWith('41') && r.biBac.some((x) => x.truc === 'THUOC_DA')) ch41Bac += 1;
+        if (ma4.startsWith('39') && r.biBac.some((x) => x.truc === 'DANG_NHUA_CH39')) ch39Bac += 1;
+      }
+      if (['7312', '7413', '7614', '8544'].includes(ma4)) {
+        const rc = S.soiTruc(uvCap, q);
+        if (rc.biBac.some((x) => x.ma4 === ma4)) cachDienBacNham += 1;
+        if (ma4 === '8544' && rc.biBac.some((x) => x.truc === 'CACH_DIEN_DAY_CAP')) cachDien8544Bac += 1;
+      }
     }
   }
-  kiem(`quét toàn bộ ${tongTl} tiền lệ thật: BI_BAC_NHAM === 0 và bác được ca Ch.40 (>= 5) cùng Ch.41 (>= 2)`,
-    tongTl >= 4914 && biBacNham === 0 && ch40Bac >= 5 && ch41Bac >= 2,
-    `tong=${tongTl} biBacNham=${biBacNham} ch40Bac=${ch40Bac} ch41Bac=${ch41Bac}`);
+  kiem(`quét toàn bộ ${tongTl} tiền lệ thật: BI_BAC_NHAM === 0 và bác được ca Ch.40 (>= 5), Ch.41 (>= 2), Ch.39 (>= 75) cùng dây cáp cách điện 85.44 (>= 15, 0 bác nhầm 73.12/74.13/76.14)`,
+    tongTl >= 4914 && biBacNham === 0 && cachDienBacNham === 0 && ch40Bac >= 5 && ch41Bac >= 2 && ch39Bac >= 75 && cachDien8544Bac >= 15,
+    `tong=${tongTl} biBacNham=${biBacNham} cachDienBacNham=${cachDienBacNham} ch40Bac=${ch40Bac} ch41Bac=${ch41Bac} ch39Bac=${ch39Bac} cachDien8544Bac=${cachDien8544Bac}`);
+}
+
+// Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DANG_NHUA_CH39 và CACH_DIEN_DAY_CAP (quy tắc 6b)
+const uv39Cap = uv('3901', '3907', '3915', '3917', '3919', '3920', '3921', '3926', '7312', '7413', '7614', '8544');
+const haiTruc39Cap = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'DANG_NHUA_CH39' || t.ten === 'CACH_DIEN_DAY_CAP');
+S.duKienCuaHang('hạt nhựa nguyên sinh dây cáp điện có cách điện');
+S.soiTruc(uv39Cap, 'hạt nhựa nguyên sinh dây cáp điện có cách điện');
+for (const [nhan, mau] of [
+  ['nhựa nguyên sinh lặp', 'hạt nhựa polyethylene dạng nguyên sinh '],
+  ['bán thành phẩm nhựa lặp', 'tấm màng ống dẫn phụ kiện nối ống bằng nhựa pvc '],
+  ['phủ định nhựa lặp', 'không phải dạng tấm nhựa nguyên sinh trừ phế liệu nhựa '],
+  ['khai báo tranh chấp nhựa lặp', 'khai báo nhựa nguyên sinh dung dịch trong dung môi hữu cơ '],
+  ['primary forms tiếng Anh lặp', 'other than primary-form polymer resins in primary forms or sheets '],
+  ['dây cáp cách điện lặp', 'dây cáp điện lõi đồng đã bọc lớp điện môi cách điện '],
+  ['dây cáp chưa cách điện lặp', 'dây bện tao cáp đồng nhôm thép chưa được cách điện '],
+  ['vật liệu cách điện bẫy lặp', 'vecni sơn dầu băng keo ống luồn dây điện cách điện '],
+  ['insulated cable tiếng Anh lặp', 'other than insulated copper electric cable or uninsulated wire '],
+]) {
+  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
+  const t0 = performance.now();
+  for (const truc of haiTruc39Cap) {
+    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
+    if (truc.khongRang) truc.khongRang.test(chuoi20k);
+    for (const ttMoi of Object.values(truc.trangThai)) {
+      ttMoi.hang.test(chuoi20k);
+      ttMoi.luat.test(chuoi20k);
+      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
+    }
+  }
+  S.duKienCuaHang(chuoi20k);
+  S.soiTruc(uv39Cap, chuoi20k);
+  const ms = performance.now() - t0;
+  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
 }
 
 // Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho LUU_HOA_CAO_SU và THUOC_DA (quy tắc 6b)
@@ -1591,12 +1825,12 @@ for (const [nhan, mau] of [
 }
 
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt '], ['gần giống lưu hóa cao su', 'cao su hỗn hợp không xốp chưa được lưu hóa '], ['gần giống thuộc da', 'da bò chưa qua quá trình thuộc da nhóm 41 ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt '], ['gần giống lưu hóa cao su', 'cao su hỗn hợp không xốp chưa được lưu hóa '], ['gần giống thuộc da', 'da bò chưa qua quá trình thuộc da nhóm 41 '], ['gần giống dạng nhựa Ch39', 'hạt nhựa polypropylen dạng nguyên sinh tấm nhựa pvc '], ['gần giống dây cáp cách điện', 'dây cáp điện lõi đồng đã bọc lớp cách điện ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
   S.rangBuocCuaNhom(dai.slice(0, 200000));
-  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3916', '7304', '7305', '8535', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447', '3003', '3004', '4804', '4805', '4807', '4810', '4005', '4008', '4016', '4017', '4101', '4104', '4107', '4114', '4115'), dai);
+  S.soiTruc(uv('7208', '5208', '5512', '4407', '7410', '7607', '5205', '5207', '6002', '6004', '7309', '7310', '5101', '5105', '5201', '5203', '3901', '3915', '3916', '3920', '7304', '7305', '7312', '7413', '7614', '8535', '8544', '5401', '5402', '5403', '5407', '5408', '5508', '5516', '6212', '8447', '3003', '3004', '4804', '4805', '4807', '4810', '4005', '4008', '4016', '4017', '4101', '4104', '4107', '4114', '4115'), dai);
   const ms = Date.now() - t0;
   kiem(`40.000 từ lặp (${nhan}) xử lý dưới 2 giây`, ms < 2000, `${ms} ms`);
 }

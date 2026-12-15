@@ -314,6 +314,47 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
       apSong.conSong.join() === '4101,4102,4115' && apSong.biLoai.map((b) => b.ma).join() === '4104,4107,4114'
       && apThuoc.conSong.join() === '4104,4107,4114,4115' && apThuoc.biLoai.map((b) => b.ma).join() === '4101,4102');
   }
+  {
+    const uvNhua = ['3901', '3907', '3915', '3919', '3920'];
+    const rawNhua = C.dauDocSoiTruc({ ungVien: uvNhua });
+    const qRawNhua = rawNhua.cau.find((c) => c.khoa === 'truc:DANG_NHUA_CH39');
+    const rNhua = C.hopNhatCauHoi({ ungVien: uvNhua, moTa: 'Polyme plastic công nghiệp', nguon: ['SOI_TRUC'] });
+    const qNhua = rNhua.cauCoTheHoi.find((c) => c.khoa === 'truc:DANG_NHUA_CH39');
+    const optNS = qNhua && qNhua.luaChon.find((o) => o.value === 'NGUYEN_SINH_NHUA');
+    const optPL = qNhua && qNhua.luaChon.find((o) => o.value === 'PHE_LIEU_NHUA');
+    const optBTP = qNhua && qNhua.luaChon.find((o) => o.value === 'THANH_ONG_TAM_MANG_NHUA');
+    const vpNhua = kiemCauHoiS8(rNhua, uvNhua);
+    kiem('truc:DANG_NHUA_CH39 trên 3901/3907/3915/3919/3920: sinh câu LUAT_SUY 3 lựa chọn, 0 mã HS, DU_KIEN, nhãn chuẩn, căn cứ nguyên văn và 0 vi phạm S8',
+      Boolean(qRawNhua) && Boolean(qNhua) && qNhua.nguon === 'SOI_TRUC' && qNhua.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(qNhua.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(qNhua.noiDung)
+      && !C.laCauHaiVe(qNhua)
+      && qNhua.canCuCau.length === 5 && qNhua.canCuCau.every((x) => chu(x.idCau) === x.trich)
+      && optNS && optNS.labelVi === 'Nhựa ở dạng nguyên sinh (lỏng, bột nhão, hạt, bột, mảnh rời)' && optNS.giu.join() === '3901,3907'
+      && optPL && optPL.labelVi === 'Phế liệu, phế thải hoặc mẩu vụn của plastic' && optPL.giu.join() === '3915'
+      && optBTP && optBTP.labelVi === 'Dạng thanh, que, ống, phụ kiện nối ống, tấm, phiến, màng, lá, dải bằng plastic' && optBTP.giu.join() === '3919,3920'
+      && vpNhua.length === 0,
+      vpNhua.join(', '));
+    const apNS = C.apDungTraLoi(['3901', '3907', '3915', '3919', '3920', '3926'], qNhua, 'NGUYEN_SINH_NHUA');
+    const apPL = C.apDungTraLoi(['3901', '3907', '3915', '3919', '3920', '3926'], qNhua, 'PHE_LIEU_NHUA');
+    const apBTP = C.apDungTraLoi(['3901', '3907', '3915', '3919', '3920', '3926'], qNhua, 'THANH_ONG_TAM_MANG_NHUA');
+    kiem('truc:DANG_NHUA_CH39: apDungTraLoi loại đúng các nhánh đối nghịch và luôn giữ nguyên mã thành phẩm ngoài phạm vi (39.26)',
+      apNS.conSong.join() === '3901,3907,3926' && apNS.biLoai.map((b) => b.ma).join() === '3915,3919,3920'
+      && apPL.conSong.join() === '3915,3926' && apPL.biLoai.map((b) => b.ma).join() === '3901,3907,3919,3920'
+      && apBTP.conSong.join() === '3919,3920,3926' && apBTP.biLoai.map((b) => b.ma).join() === '3901,3907,3915');
+    // Kiểm đầu đọc S8 với CACH_DIEN_DAY_CAP: chỉ nhóm chưa cách điện bị ràng (tương tự MOI_NOI_ONG) nên lọc sạch KHONG_TACH_UNG_VIEN, 0 vi phạm S8 và nhãn tiếng Việt chuẩn.
+    const uvCap = ['7312', '7413', '7614', '8544'];
+    const rawCap = C.dauDocSoiTruc({ ungVien: uvCap });
+    const qRawCap = rawCap.cau.find((c) => c.khoa === 'truc:CACH_DIEN_DAY_CAP');
+    const rCap = C.hopNhatCauHoi({ ungVien: uvCap, moTa: 'Dây cáp kim loại', nguon: ['SOI_TRUC'] });
+    const vpCap = kiemCauHoiS8(rCap, uvCap);
+    kiem('truc:CACH_DIEN_DAY_CAP trên 7312/7413/7614/8544: nhãn CHUA_CACH_DIEN tiếng Việt chuẩn, lọc KHONG_TACH_UNG_VIEN sạch và 0 vi phạm S8',
+      Boolean(qRawCap) && qRawCap.luaChon.length === 1
+      && qRawCap.luaChon[0].labelVi === 'Dây bện tao, cáp kim loại chưa cách điện'
+      && !rCap.cauCoTheHoi.some((c) => c.khoa === 'truc:CACH_DIEN_DAY_CAP')
+      && rCap.biLoc.some((b) => b.khoa === 'truc:CACH_DIEN_DAY_CAP' && b.lyDo === 'KHONG_TACH_UNG_VIEN')
+      && vpCap.length === 0,
+      vpCap.join(', '));
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);
