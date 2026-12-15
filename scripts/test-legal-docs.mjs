@@ -110,17 +110,23 @@ function timBanGhiSo(key, doc, regMap) {
 }
 
 function timActiveLechNguonA(documentsMap, regNguonAMap, regTatCaMap = plhqTatCa) {
-  let soKhopTrucTiep = 0;
+  let soKhopTrucTiepA = 0;
+  let soKhopTrucTiepTatCa = 0;
+  let soKhopHauToMe = 0;
   let soKhopNguonADaDoiChieu = 0;
   let soChoPdfBacA = 0;
   const lech = [];
   const thieuDauDoiChieu = [];
+  const lechDauDoiChieu = [];
   const thieuNgayHieuLuc = [];
   for (const [key, doc] of Object.entries(documentsMap || {})) {
     const directA = regNguonAMap.get(khoa(doc.code || key));
-    if (directA) soKhopTrucTiep += 1;
+    if (directA) soKhopTrucTiepA += 1;
 
-    const { regDoc } = timBanGhiSo(key, doc, regTatCaMap);
+    const { regDoc, matchMode } = timBanGhiSo(key, doc, regTatCaMap);
+    if (matchMode === 'DIRECT_KHOA') soKhopTrucTiepTatCa += 1;
+    else if (matchMode === 'PARENT_DOC') soKhopHauToMe += 1;
+
     const daDoiChieu = Boolean(regDoc && regDoc.bacNguon === 'A' && (regDoc.hieuLucDaDoiChieu === true || regDoc.xacMinh?.hieuLucDaDoiChieu === true));
     if (daDoiChieu) soKhopNguonADaDoiChieu += 1;
     else if (regDoc) soChoPdfBacA += 1;
@@ -128,21 +134,35 @@ function timActiveLechNguonA(documentsMap, regNguonAMap, regTatCaMap = plhqTatCa
     if (regDoc && regDoc.bacNguon === 'A' && doc.status === 'ACTIVE' && TRANG_THAI_KHONG_ACTIVE.has(regDoc.tinhTrang)) {
       lech.push({ key, legalStatus: doc.status, regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang });
     }
-    if (!doc.validityCheck || !doc.validityCheck.checkedAt || !['NGUON_A_VERIFIED', 'PENDING_PRIMARY_PDF'].includes(doc.validityCheck.basis)) {
+    const vc = doc.validityCheck;
+    if (!vc || !vc.checkedAt || !['NGUON_A_VERIFIED', 'PENDING_PRIMARY_PDF'].includes(vc.basis)) {
       thieuDauDoiChieu.push(key);
+    } else if (regDoc) {
+      const kyVongBasis = daDoiChieu ? 'NGUON_A_VERIFIED' : 'PENDING_PRIMARY_PDF';
+      if (
+        vc.basis !== kyVongBasis
+        || vc.registryStatus !== regDoc.tinhTrang
+        || vc.registrySoHieu !== regDoc.soHieu
+        || vc.matchMode !== matchMode
+      ) {
+        lechDauDoiChieu.push({ key, vc, kyVongBasis, regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang, matchMode });
+      }
     }
     if (!doc.issuedDate || !doc.effectiveDate) {
       thieuNgayHieuLuc.push(key);
     }
   }
   return {
-    soKhopNguonA: soKhopTrucTiep,
-    soKhopTrucTiep,
+    soKhopNguonA: soKhopTrucTiepA,
+    soKhopTrucTiepA,
+    soKhopTrucTiepTatCa,
+    soKhopHauToMe,
     soKhopNguonADaDoiChieu,
     soChoPdfBacA,
     soDoiChieuDu: soKhopNguonADaDoiChieu + soChoPdfBacA,
     lech,
     thieuDauDoiChieu,
+    lechDauDoiChieu,
     thieuNgayHieuLuc,
   };
 }
@@ -159,13 +179,17 @@ assert('legal-docs.json giữ đủ total=113, 113 mục tài liệu và validit
   JSON.stringify({ total: idx.total, docs: docs.length, version: idx.version, validitySummary: idx.validitySummary }));
 
 const kqDoiChieu = timActiveLechNguonA(idx.documents, plhqNguonA, plhqTatCa);
-assert('đối chiếu chéo đủ 113/113 văn bản với plhq-registry.json (63 trực tiếp + 50 hậu tố/mẹ: 108 Nguồn A đã đối chiếu + 5 chờ PDF bậc A), 0 lệch ACTIVE, 0 thiếu validityCheck/effectiveDate',
-  kqDoiChieu.soKhopTrucTiep >= 63
+assert('đối chiếu chéo đủ 113/113 văn bản với plhq-registry.json (64 trực tiếp gồm 63 Nguồn A và 1 Nguồn B 9981/QD-BCA + 49 hậu tố/mẹ: 108 Nguồn A đã đối chiếu + 5 chờ PDF bậc A), 0 lệch ACTIVE, 0 lệch validityCheck',
+  kqDoiChieu.soKhopTrucTiepA === 63
+  && kqDoiChieu.soKhopTrucTiepTatCa === 64
+  && kqDoiChieu.soKhopHauToMe === 49
+  && kqDoiChieu.soKhopTrucTiepTatCa + kqDoiChieu.soKhopHauToMe === 113
   && kqDoiChieu.soKhopNguonADaDoiChieu === 108
   && kqDoiChieu.soChoPdfBacA === 5
   && kqDoiChieu.soDoiChieuDu === 113
   && kqDoiChieu.lech.length === 0
   && kqDoiChieu.thieuDauDoiChieu.length === 0
+  && kqDoiChieu.lechDauDoiChieu.length === 0
   && kqDoiChieu.thieuNgayHieuLuc.length === 0,
   JSON.stringify(kqDoiChieu));
 
@@ -176,17 +200,22 @@ const giaLapLech = {
   '1182/2021/QD-BCT': { ...idx.documents['1182/2021/QD-BCT'], status: 'ACTIVE' },
   '01/2024/FT-BNNPTNT': { ...idx.documents['01/2024/FT-BNNPTNT'], status: 'ACTIVE' },
   '1182/QD-BCT-PL1-2021': { ...idx.documents['1182/QD-BCT-PL1-2021'], status: 'ACTIVE', validityCheck: null },
+  '6266/QD-BCA': {
+    ...idx.documents['6266/QD-BCA'],
+    validityCheck: { ...idx.documents['6266/QD-BCA'].validityCheck, basis: 'NGUON_A_VERIFIED' },
+  },
 };
 const kqGiaLap = timActiveLechNguonA(giaLapLech, plhqNguonA, plhqTatCa);
-assert('CA NGƯỢC đối chiếu chéo (cả khóa hậu tố phụ lục và thiếu validityCheck): bắt đủ 5 lỗi lệch ACTIVE và 1 lỗi thiếu dấu đối chiếu',
+assert('CA NGƯỢC đối chiếu chéo (khóa hậu tố phụ lục, thiếu validityCheck và khai khống NGUON_A_VERIFIED trên 6266/QD-BCA): bắt đủ 5 lỗi ACTIVE, 1 lỗi thiếu dấu và 1 lỗi lệch basis',
   kqGiaLap.lech.length === 5
   && kqGiaLap.lech.some((x) => x.key === '01/2024/TT-BNNPTNT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
   && kqGiaLap.lech.some((x) => x.key === '69/2018/ND-CP' && x.regTinhTrang === 'HET_HIEU_LUC')
   && kqGiaLap.lech.some((x) => x.key === '1182/2021/QD-BCT' && x.regSoHieu === '1182/QĐ-BCT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
   && kqGiaLap.lech.some((x) => x.key === '01/2024/FT-BNNPTNT' && x.regSoHieu === '01/2024/TT-BNNPTNT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
   && kqGiaLap.lech.some((x) => x.key === '1182/QD-BCT-PL1-2021' && x.regSoHieu === '1182/QĐ-BCT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
-  && kqGiaLap.thieuDauDoiChieu.includes('1182/QD-BCT-PL1-2021'),
-  JSON.stringify({ lech: kqGiaLap.lech, thieuDau: kqGiaLap.thieuDauDoiChieu }));
+  && kqGiaLap.thieuDauDoiChieu.includes('1182/QD-BCT-PL1-2021')
+  && kqGiaLap.lechDauDoiChieu.some((x) => x.key === '6266/QD-BCA' && x.kyVongBasis === 'PENDING_PRIMARY_PDF'),
+  JSON.stringify({ lech: kqGiaLap.lech, thieuDau: kqGiaLap.thieuDauDoiChieu, lechDau: kqGiaLap.lechDauDoiChieu }));
 
 const doc01 = idx.documents['01/2024/TT-BNNPTNT'];
 assert('01/2024/TT-BNNPTNT và 3 khóa typo toàn văn bản mang status=AMENDED kèm note đối chiếu Nguồn A (TT 18/2024, TT 27/2026)',
