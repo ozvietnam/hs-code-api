@@ -1663,5 +1663,27 @@ await test('40. Gộp bậc cây biểu (#3103) — lựa chọn lạ không đ�
   }
 });
 
+await test('Đo không nhìn đáp án: bộ lọc kho tiền lệ của phép đối chiếu cuối (chỉ thước đo đặt, mặc định không lọc)', async () => {
+  const TL = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
+  const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+  const du = TL.napKhoTienLe().length;
+  assert.ok(du > 1000, `kho tiền lệ thật phải có trên 1.000 bản ghi, có ${du}`);
+  try {
+    TL.datBoLocKhoTienLe(() => false);
+    assert.equal(TL.napKhoTienLe().length, 0, 'bộ lọc bỏ hết thì kho rỗng (bộ nhớ đệm phải được xoá khi đặt bộ lọc)');
+    const ten = 'Van điện từ 6V đóng mở đường ống nước sinh hoạt thân nhựa';
+    const dc = TL.traDoiChieuTienLeCuoi('84818099', { tenHang: ten });
+    assert.equal(dc.tienLeKhac.length, 0);
+    assert.equal(dc.reviewNeeded, false);
+    TL.datBoLocKhoTienLe((x) => nuaCuaSo(x.soTb) === 'DUC');
+    const duc = TL.napKhoTienLe();
+    assert.ok(duc.length > 0 && duc.length < du, `nửa DUC phải là phần thật sự của kho (${duc.length} trên ${du})`);
+    assert.ok(duc.every((x) => nuaCuaSo(x.soTb) === 'DUC'), 'mọi bản ghi còn lại thuộc nửa DUC');
+  } finally {
+    TL.datBoLocKhoTienLe(null);
+  }
+  assert.equal(TL.napKhoTienLe().length, du, 'gỡ bộ lọc thì đường khách lại thấy đủ kho');
+});
+
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

@@ -17,7 +17,8 @@ const { chayMotLuotHoiThoai, cungNhanhMa } = require('../lib/tri-thuc/noi-hoi-th
 const { chayMotLuotGhepChuoi, chuCuaKhach } = require('../lib/tri-thuc/ghep-chuoi');
 const { docDuKienTuSoCa } = require('../lib/tri-thuc/noi-ghep-chuoi');
 const { taoNguoiTraLoiGiaLap, traLoiTienTri, khopMaTrongGiu, NGUOI_GIA_LAP } = require('../lib/tri-thuc/khach-gia-lap');
-const { phanLoaiKho } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+const { phanLoaiKho, nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+const { datBoLocKhoTienLe } = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
 const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
@@ -1305,7 +1306,30 @@ function chotThongKeGopBacCay(tk) {
   };
 }
 
-export async function chayDoHoiThoai({
+/**
+ * Phép đối chiếu tiền lệ cuối của bộ đi bậc (lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js) đọc data/precedents.json, nơi có
+ * thông báo của chính các ca đang đo. Khi đo trên kho thông báo phân loại, mặc định chỉ cho phép đối chiếu cuối thấy nửa DUC
+ * (tienLeCuoi='nua-duc'); 'day-du' giữ cách đo cũ để so sánh. Bộ '4so-phan-van' không lấy từ kho thông báo nên giữ đủ kho.
+ */
+export function cheDoTienLeCuoi(bo, tienLeCuoi = null) {
+  if (tienLeCuoi === 'day-du' || tienLeCuoi === 'nua-duc') return tienLeCuoi;
+  if (tienLeCuoi != null) throw new Error(`--tien-le-cuoi khong hop le: "${tienLeCuoi}". Dung: nua-duc | day-du`);
+  return bo === '4so-phan-van' ? 'day-du' : 'nua-duc';
+}
+
+export async function chayDoHoiThoai(opts = {}) {
+  const cheDo = cheDoTienLeCuoi(opts.bo || 'thu-sach-hai-phan', opts.tienLeCuoi ?? null);
+  datBoLocKhoTienLe(cheDo === 'nua-duc' ? (x) => nuaCuaSo(x.soTb) === 'DUC' : null);
+  try {
+    const kq = await chayDoHoiThoaiMotLan(opts);
+    if (kq && kq.soLieu) kq.soLieu.tienLeCuoi = cheDo;
+    return kq;
+  } finally {
+    datBoLocKhoTienLe(null);
+  }
+}
+
+async function chayDoHoiThoaiMotLan({
   bo = 'thu-sach-hai-phan',
   nguoi = NGUOI_GIA_LAP.IM_LANG,
   buoc = 4,
@@ -2527,6 +2551,7 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   console.log(`${soLieu.dieuPhoi && soLieu.dieuPhoi !== 'bo-di-bac' ? `dieuPhoi=${soLieu.dieuPhoi} | ` : ''}bo=${soLieu.bo} | nguoi=${soLieu.nguoi} | moDauDayDu=${soLieu.moDauDayDu} | tatKiemBangChung=${soLieu.tatKiemBangChung}${tepChoNhomDung} | soCa=${soLieu.soCa}/${soLieu.tongBo} | ms=${soLieu.ms}`);
   console.log('--- Bon so bat buoc bang 0 ---');
   console.log(`chotSai=${soLieu.chotSai} | treo=${soLieu.treo} | cauThamChieu=${soLieu.cauThamChieu} | duKienKhongBangChung=${soLieu.duKienKhongBangChung}`);
+  if (soLieu.tienLeCuoi) console.log(`tienLeCuoi=${soLieu.tienLeCuoi}`);
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
   console.log(`bacDung4=${soLieu.bacDung4} | bacDung6=${soLieu.bacDung6} | bacDung8=${soLieu.bacDung8} | bacSai=${soLieu.bacSai}`);
@@ -2718,6 +2743,7 @@ export function phanTichThamSo(argv) {
   const tranLuotRaw = lay('tran-luot');
   const tranLuot = tranLuotRaw != null ? phanTichTranLuot(tranLuotRaw) : null;
   const mienLuotHoiMo = argv.includes('--mien-luot-hoi-mo');
+  const tienLeCuoi = lay('tien-le-cuoi');
   const json = argv.includes('--json');
   return {
     bo,
@@ -2743,6 +2769,7 @@ export function phanTichThamSo(argv) {
     ...(cauTimDai ? { cauTimDai } : {}),
     ...(tranLuot != null ? { tranLuot } : {}),
     ...(dieuPhoi === 'ghep-chuoi' && mienLuotHoiMo ? { mienLuotHoiMo: true } : {}),
+    ...(tienLeCuoi ? { tienLeCuoi } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
