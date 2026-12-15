@@ -341,6 +341,28 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
   check(`#2956 quét đủ ${dsNhom4.length} nhóm 4 số mặc định: 0 vượt 29.500, 0 lặp nguyenVan/cau, và >= 600 nhóm <= 15.000 (thực tế ${soDuoi15k})`,
     dsNhom4.length >= 1200 && soVuotTran === 0 && soLapChuNut === 0 && soDuoi15k >= 600,
     { total: dsNhom4.length, soDuoi15k, soVuotTran, soLapChuNut });
+
+  // Hồi quy truy vấn cấp Chương thuần (?chapter=): không để nutLuat Phần XI/XVI đẩy mất nút Chương
+  for (const ch of ['50', '59', '61', '62', '84', '85']) {
+    const r = await get({ chapter: ch });
+    const j = r._j || {};
+    const len = JSON.stringify(j).length;
+    const nl = Array.isArray(j.nutLuat) ? j.nutLuat : [];
+    const giuNutChuong = nl.length > 0 && nl.every((n) => n.tang === 'CHAPTER') && nl.some((n) => n.id.startsWith(`bieu:${ch}`) || n.id.startsWith(`chuong:${ch}`));
+    check(`#2956 ?chapter=${ch}: không bị nút Phần đẩy mất nút Chương (${len} ký tự, ${nl.length} nút CHAPTER, !nutLuatBiRut)`,
+      r._s === 200 && j.found === true && len <= 29500 && giuNutChuong && !j.nutLuatBiRut,
+      { status: r._s, len, nutCount: nl.length, biRut: j.nutLuatBiRut, tangs: [...new Set(nl.map((n) => n.tang))] });
+  }
+  const rCh50Len = JSON.stringify((await get({ chapter: '50' }))._j).length;
+  check(`#2956 ?chapter=50 gọn dưới 3.000 ký tự (${rCh50Len}), không phình theo 126 nút Phần XI`, rCh50Len < 3000, { rCh50Len });
+
+  const rCh85Phan = await get({ chapter: '85', capDo: 'phan' });
+  check('#2956 ?chapter=85&capDo=phan: giữ trọn nút tầng SECTION khi hỏi riêng Phần',
+    rCh85Phan._s === 200
+    && Array.isArray(rCh85Phan._j?.nutLuat)
+    && rCh85Phan._j.nutLuat.length > 0
+    && rCh85Phan._j.nutLuat.every((n) => n.tang === 'SECTION'),
+    { nutCount: rCh85Phan._j?.nutLuat?.length });
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

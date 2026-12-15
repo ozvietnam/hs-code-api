@@ -99,21 +99,29 @@ function urlFullTheoThamSo({ hsCode, heading, chapNum, level }) {
   return `/api/notes?${thamSo}${level ? `&level=${level}` : ''}&full=1`;
 }
 
+function chonNutUuTien(gocNut) {
+  const nutCuThe = gocNut.filter((n) => TANG_CU_THE.has(n.tang));
+  if (nutCuThe.length > 0) return nutCuThe;
+  const nutChuong = gocNut.filter((n) => n.tang === 'CHAPTER');
+  if (nutChuong.length > 0) return nutChuong;
+  return gocNut;
+}
+
 // Giữ gọn nutLuat ở chế độ mặc định (!full) và giữ trần ~30.000 ký tự JSON cho ERP: không lặp nguyên văn đã có ở content/chain.
-function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
+function gioiHanKichThuoc(payload, { hsCode, heading, chapNum, level } = {}) {
   const curLen = JSON.stringify(payload).length;
   if (curLen <= NUT_GON_CAP) return payload;
-  const fullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum });
+  const fullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level });
   const headingFullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'HEADING' });
   const chapterFullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'CHAPTER' });
   const gocNut = !payload.nutLuatAn && Array.isArray(payload.nutLuat) ? payload.nutLuat : null;
   if (curLen <= SIZE_CAP) {
     if (gocNut && gocNut.length > 0) {
-      const nutCuThe = gocNut.filter((n) => TANG_CU_THE.has(n.tang));
-      if (nutCuThe.length > 0 && nutCuThe.length < gocNut.length) {
+      const nutGiu = chonNutUuTien(gocNut);
+      if (nutGiu.length > 0 && nutGiu.length < gocNut.length) {
         payload.nutLuatDayDu = fullUrl;
         payload.nutLuatTongSo = gocNut.length;
-        payload.nutLuat = nutCuThe;
+        payload.nutLuat = nutGiu;
       }
     }
     return payload;
@@ -122,8 +130,7 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
   if (gocNut && gocNut.length > 0) {
     payload.nutLuatDayDu = fullUrl;
     payload.nutLuatTongSo = gocNut.length;
-    const nutCuThe = gocNut.filter((n) => TANG_CU_THE.has(n.tang));
-    const nutGiu = nutCuThe.length > 0 ? nutCuThe : gocNut;
+    const nutGiu = chonNutUuTien(gocNut);
     // Bậc 2: chỉ giữ siêu dữ liệu tầng đang hỏi (Phần & Chương đã đủ trong chain[0] và content)
     payload.nutLuat = nutGiu;
     if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
@@ -407,7 +414,14 @@ module.exports = function handler(req, res) {
       ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
       source: 'GIR 5-level chain (kho luật gốc: phan, chuong, nhom, phan-nhom, sen, bieu)',
     };
-    if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode: maChoChain, heading: headingCode || heading, chapNum });
+    if (!muonFull) {
+      payload = gioiHanKichThuoc(payload, {
+        hsCode: maChoChain,
+        heading: headingCode || heading,
+        chapNum,
+        level: levelFilter && levelFilter !== 'all' ? levelFilter : undefined,
+      });
+    }
     return res.status(200).json(payload);
   }
 
