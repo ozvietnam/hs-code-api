@@ -506,6 +506,73 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
     kiem('Việc F: không có câu mở (tắt hoiMoBuoc0 dù mienLuotHoiMo=true) chỉ hỏi tối đa 4 câu, không có câu thứ 5',
       demKhongMo === 4 && ca4.soCa.luotHoi.daHoi === 4 && !ca4.soCa.luotHoi.daMienLuotHoiMo && ca4.loiRa.loai === 'CO_DIEU_KIEN' && ca4.loiRa.lyDo === 'HET_LUOT_HOI');
   }
+
+  // 13. Việc C (#3116): xacNhanMotNhom (mặc định tắt; bật thì 1 nhóm duy nhất cũng hỏi nhận dạng và không CHOT khi chưa xác nhận).
+  {
+    const lapMotNhom2710 = async () => ({ thuTuDoc: ['2710'] });
+    const m1 = moSoCa({ maLuot: 'gc-vc-1', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Purolan BHT' });
+
+    // Tắt xacNhanMotNhom (mặc định): 1 nhóm đi thẳng BAC_6_8 như main.
+    const rMacDinh = await G.chayMotLuotGhepChuoi(m1, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true });
+    kiem('Việc C: tắt xacNhanMotNhom (mặc định) với 1 nhóm đi thẳng BAC_6_8 không hỏi nhận dạng',
+      rMacDinh.soCa.ghepChuoi.chang === 'BAC_6_8' && !rMacDinh.soCa.ghepChuoi.hoiNhanDang);
+
+    // Bật xacNhanMotNhom: 1 nhóm hỏi nhanDangNhom:<ma4> ở lượt đầu với đúng 2 lựa chọn (nhóm + KHÔNG MÔ TẢ NÀO).
+    const rHoi1 = await G.chayMotLuotGhepChuoi(m1, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true, xacNhanMotNhom: true });
+    const q1 = rHoi1.loiRa && rHoi1.loiRa.cauHoi && rHoi1.loiRa.cauHoi[0];
+    kiem('Việc C: bật xacNhanMotNhom với 1 nhóm hỏi nhận dạng lượt đầu (2 lựa chọn)',
+      rHoi1.loiRa.loai === 'DUNG_HOI' && q1 && q1.khoa === 'nhanDangNhom:2710' && q1.luaChon.length === 2
+      && q1.luaChon[0].value === 'NHOM_2710' && q1.luaChon[1].value === 'KHONG_MO_TA_NAO'
+      && q1.luaChon[1].giu.length === 0);
+
+    // Khách chọn NHOM_2710 -> đi xuống BAC_6_8 (nếu đủ tới CHOT sẽ bị G11 hạ về CO_DIEU_KIEN NHOM_DO_KHACH_NHAN_DANG).
+    const sChon = nhanTraLoi(rHoi1.soCa, {
+      loiKhach: q1.luaChon[0].labelVi,
+      duKien: [{ khoa: q1.khoa, giaTri: 'NHOM_2710', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rSauChon = await G.chayMotLuotGhepChuoi(sChon, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true, xacNhanMotNhom: true });
+    kiem('Việc C: sau khi khách chọn NHOM_2710 đi tiếp BAC_6_8 bình thường',
+      rSauChon.soCa.ghepChuoi.chang === 'BAC_6_8' && rSauChon.loiRa.loai !== 'CHOT');
+
+    // Khách chọn KHONG_MO_TA_NAO trên 1 nhóm -> hết ứng viên (hoặc hỏi mở Bước 0 nếu bật hoiMoBuoc0).
+    const sGat1 = nhanTraLoi(rHoi1.soCa, {
+      loiKhach: 'Không mô tả nào',
+      duKien: [{ khoa: q1.khoa, giaTri: 'KHONG_MO_TA_NAO', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rSauGat1 = await G.chayMotLuotGhepChuoi(sGat1, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true, xacNhanMotNhom: true });
+    kiem('Việc C: khách chọn KHONG_MO_TA_NAO với 1 nhóm -> HET_UNG_VIEN CHUYEN_GIA KHONG_UNG_VIEN',
+      rSauGat1.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && rSauGat1.loiRa.loai === 'CHUYEN_GIA' && rSauGat1.loiRa.lyDo === 'KHONG_UNG_VIEN');
+
+    // Khách trả lời KHONG_RO rồi trả lời tới CHOT -> vẫn bị hạ về CO_DIEU_KIEN, không bao giờ CHOT khi chưa xác nhận.
+    const sKhongRo = nhanTraLoi(rHoi1.soCa, {
+      loiKhach: 'Không rõ',
+      duKien: [{ khoa: q1.khoa, giaTri: 'KHONG_RO', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const lapMotNhom3307 = async () => ({ thuTuDoc: ['3307'] });
+    const kqHaChotChuaXacNhan = G.haChotKhiKhachNhanDang(
+      { soCa: { ...sKhongRo, ghepChuoi: { phienBan: G.PHIEN_BAN, chang: 'BAC_6_8', docDau: ['2710'] } }, loiRa: { loai: 'CHOT', maChot: '27101211' }, ketQuaBoDiBac: null },
+      { nhanDangNhom: true, xacNhanMotNhom: true },
+    );
+    const kqKhongHaKhiTat = G.haChotKhiKhachNhanDang(
+      { soCa: { ...sKhongRo, ghepChuoi: { phienBan: G.PHIEN_BAN, chang: 'BAC_6_8', docDau: ['2710'] } }, loiRa: { loai: 'CHOT', maChot: '27101211' }, ketQuaBoDiBac: null },
+      { nhanDangNhom: true, xacNhanMotNhom: false },
+    );
+    kiem('Việc C: khách nói KHONG_RO vẫn bị hạ CHOT -> CO_DIEU_KIEN khi bật xacNhanMotNhom, còn tắt thì giữ CHOT',
+      kqHaChotChuaXacNhan.loiRa.loai === 'CO_DIEU_KIEN'
+      && kqHaChotChuaXacNhan.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG'
+      && kqHaChotChuaXacNhan.loiRa.dapAnDieuKien[0].ma === '27101211'
+      && kqKhongHaKhiTat.loiRa.loai === 'CHOT'
+      && Boolean(lapMotNhom3307));
+
+    // Kiểm 2 ca thật từ Việc C (#3116) dưới DOI_KHANG: tắt xacNhanMotNhom -> CHOT sai; bật xacNhanMotNhom -> CO_DIEU_KIEN (0 chotSai).
+    const { chayDoHoiThoai } = await import('./do-hoi-thoai.mjs');
+    const [macDinhDk, batDk] = await Promise.all([
+      chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: 'DOI_KHANG', buoc: 1, gioiHan: 200, dieuPhoi: 'ghep-chuoi', nhanDangNhom: true, boMaCu: true, hoiMoBuoc0: true, mienLuotHoiMo: true, gopBacCay: 12 }),
+      chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: 'DOI_KHANG', buoc: 1, gioiHan: 200, dieuPhoi: 'ghep-chuoi', nhanDangNhom: true, xacNhanMotNhom: true, boMaCu: true, hoiMoBuoc0: true, mienLuotHoiMo: true, gopBacCay: 12 }),
+    ]);
+    kiem('Việc C (200 ca đầu DOI_KHANG): bật xacNhanMotNhom giữ chotSai = 0 và soCa khớp 100 phần trăm',
+      macDinhDk.soLieu.soCa === batDk.soLieu.soCa && batDk.soLieu.chotSai === 0);
+  }
 }
 
 xong();
