@@ -122,8 +122,12 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
     if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || mang(c.canCuCau).length !== conSong.length || !dungNhom || !dungKhong) them('CAU_KHONG_HOP_LE');
   }
   for (const c of cauGui.filter((x) => !laNhanDang(x) && !laCauMo(x))) {
-    const giuSai = mang(c.luaChon).some((o) => !mang(o.giu).length || mang(o.giu).some((m) => !conSong.some((s) => cungNhanh(String(m).replace(/^bieu:/, ''), s.replace(/^bieu:/, '')))));
-    if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || mang(c.luaChon).length < 2 || giuSai) them('CAU_KHONG_HOP_LE');
+    const lc = mang(c.luaChon);
+    const phuDinh = lc.filter((o) => o && o.phuDinhNhanh === true);
+    const phuDinhSai = phuDinh.length > 1 || (phuDinh.length === 1 && (lc[lc.length - 1] !== phuDinh[0] || String(phuDinh[0].value) !== 'KHONG_MUC_NAO_DUNG' || mang(phuDinh[0].giu).length !== 0));
+    const thuong = lc.filter((o) => !(o && o.phuDinhNhanh === true));
+    const giuSai = thuong.some((o) => !mang(o.giu).length || mang(o.giu).some((m) => !conSong.some((s) => cungNhanh(String(m).replace(/^bieu:/, ''), s.replace(/^bieu:/, '')))));
+    if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !mang(c.canCuCau).length || thuong.length < 2 || phuDinhSai || giuSai) them('CAU_KHONG_HOP_LE');
   }
   // G8: không hỏi lại cùng một câu. Câu Có / Không gửi khách không được là cùng một câu (chữ gần như trùng, cùng chiều trên một
   // nhóm chung) với một câu Có / Không đã hỏi ở lượt trước, và hai câu trong cùng một lượt không được là cùng một câu.
@@ -160,6 +164,8 @@ async function chayKichBan(m) {
     lapCacTruongHop: lap,
     ...(m.dauVao.soNhom ? { soNhom: m.dauVao.soNhom } : {}),
     ...(m.dauVao.nhanDangNhom === true ? { nhanDangNhom: true } : {}),
+    ...(m.dauVao.xacNhanMotNhom === true ? { xacNhanMotNhom: true } : {}),
+    ...(m.dauVao.loiThoatCayBieu === true ? { loiThoatCayBieu: true } : {}),
     ...(m.dauVao.hoiMoBuoc0 === true ? { hoiMoBuoc0: true } : {}),
     ...(m.dauVao.hoiMoNgayKhiKhongNghia === true ? { hoiMoNgayKhiKhongNghia: true } : {}),
   };
@@ -180,7 +186,7 @@ const tomTat = (r) => {
     loiRa: r.loiRa.loai,
     ...(r.loiRa.loai === 'DUNG_HOI' && g.chang === 'BAC_4' ? { cauHoi: r.loiRa.cauHoi.map((c) => c.khoa) } : {}),
     ...(r.loiRa.loai === 'CO_DIEU_KIEN' && r.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' ? { lyDo: r.loiRa.lyDo, maDieuKien: r.loiRa.dapAnDieuKien.map((n) => String(n.ma)) } : {}),
-    ...(r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' ? { lyDo: r.loiRa.lyDo } : {}),
+    ...(r.loiRa.loai === 'CHUYEN_GIA' && ['MAU_THUAN_NHAN_DANG_NHOM', 'BAC_NHOM_NHAN_DANG'].includes(r.loiRa.lyDo) ? { lyDo: r.loiRa.lyDo } : {}),
     ...(r.loiRa.loai === 'CO_DIEU_KIEN' && g.chang === 'BAC_4' ? { maTrongBang: [...new Set(r.loiRa.dapAnDieuKien.map((n) => String(n.ma)))].sort() } : {}),
   };
 };
@@ -214,6 +220,7 @@ kiem('có kịch bản trượt cửa sổ', mau.some((m) => Number(m.kyVong.soL
 kiem('có kịch bản quy tắc G8: câu cùng chữ được áp theo câu đã trả lời, và câu khách không rõ thì câu cùng chữ không bị hỏi lại', ['gc-11', 'gc-12'].every((id) => mau.some((m) => m.id === id)) && kheUoc.includes('G8'));
 kiem('có kịch bản quy tắc G10 và G11: hỏi nhận dạng, khách chọn nhóm, khách nói không mô tả nào, khách không rõ, và hạ chốt thành có điều kiện', ['gc-13', 'gc-14', 'gc-15', 'gc-16', 'gc-17', 'gc-18'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true)) && ['G10', 'G11', 'nhanDangNhom', '--nhan-dang-nhom', 'NHOM_DO_KHACH_NHAN_DANG', 'MAU_THUAN_NHAN_DANG_NHOM', 'lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js'].every((t) => kheUoc.includes(t)));
 kiem('có kịch bản quy tắc G12: hỏi câu mở Bước 0 khi không nhận ra cửa sổ đầu, tính lại thứ tự đọc vẫn loại nhóm đã gạt, và hạ đường khi khách không rõ', ['gc-21', 'gc-22', 'gc-23'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true && m.dauVao.hoiMoBuoc0 === true)) && ['G12', 'hoiMoBuoc0', '--hoi-mo-buoc-0', '--hoi-mo-ngay-khi-khong-nghia', 'lib/tri-thuc/buoc-0-hieu-hang.js'].every((t) => kheUoc.includes(t)));
+kiem('có kịch bản quy tắc G13: lối thoát câu cây biểu đầu tiên dưới nhóm nhận dạng, mở lại cửa sổ khi còn lượt và chuyển chuyên gia khi hết lượt', ['gc-24', 'gc-25'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true && m.dauVao.loiThoatCayBieu === true)) && ['G13', 'loiThoatCayBieu', '--loi-thoat-cay-bieu', 'KHONG_MUC_NAO_DUNG', 'BAC_NHOM_NHAN_DANG'].every((t) => kheUoc.includes(t)));
 kiem('mỗi mã vi phạm có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));
 
 // ── Chặng 2: chạy mô-đun thật theo kịch bản mẫu ─────────────────────────────────────────────────────────
@@ -269,6 +276,8 @@ const SUA = {
   'pc-19': (r) => { r.loiRa = { loai: 'DUNG_HOI', cauHoi: [{ khoa: 'hoiMoBuoc0', nguon: 'BUOC_0_CAU_MO', cauMo: true, loaiCau: 'DU_KIEN', noiDung: 'Mặt hàng này là sản phẩm gì và dùng vào công dụng gì cụ thể?', canCuCau: [{ idCau: 'gir:1#1', nguon: 'gir:1#1', trich: 'x' }], vaiTroNguoiTraLoi: 'KHACH_MUA', hinhThucThuThap: 'CHON_1_CHAM', luaChon: [] }] }; },
   // G12: chốt thẳng mã 8 số sau khi ca đã nhận câu trả lời cho câu hỏi mở Bước 0.
   'pc-20': (r) => { r.loiRa = { loai: 'CHOT', maChot: '72123010' }; },
+  // G13: gán giu[] khác rỗng cho lựa chọn lối thoát câu cây biểu (phuDinhNhanh).
+  'pc-21': (r, luot) => { const luotCay = sao(luot[1]); luotCay.loiRa.cauHoi[0].luaChon.at(-1).giu = ['9999']; r.soCa = luotCay.soCa; r.loiRa = luotCay.loiRa; },
 };
 kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 for (const p of phanChung) {

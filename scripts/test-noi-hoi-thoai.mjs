@@ -12,6 +12,7 @@ import {
   cheDoBoThuSach,
   cheDoTienLeCuoi,
   phanTichThamSo,
+  phanTichTranLuotRieng,
   CHUONG_CO_LOP_DI_BANG,
   phanTichMoDauKhongNghia,
   taoThongKeGhepChuoi,
@@ -745,6 +746,53 @@ await test('15. Thước đo --tien-le-lech-thanh-dieu-kien (#3116 Việc B): m�
   assert.ok(sl.tienLeLechMa && sl.tienLeLechMa.tong >= 0);
   assert.equal(sl.tienLeLechMa.coMaDung + sl.tienLeLechMa.khongCoMaDung, sl.tienLeLechMa.tong);
   assert.ok(sl.chuyenGia <= tat.soLieu.chuyenGia);
+});
+
+await test('16. Việc D2 & Việc A: traLoiTienTri chọn KHONG_MUC_NAO_DUNG khi mã đúng lệch nút; --loi-thoat-cay-bieu và --tran-luot-rieng=2:3 an toàn', async () => {
+  const cauCoThoat = [{
+    khoa: 'chon_duoi_bieu_8504',
+    loaiCau: 'DU_KIEN',
+    noiDung: 'Nhánh dưới 8504?',
+    luaChon: [
+      { value: 'bieu:850410', labelVi: 'Chấn lưu', giu: ['850410'] },
+      { value: 'bieu:850421', labelVi: 'Biến thế điện môi lỏng', giu: ['850421'] },
+      { value: 'KHONG_MUC_NAO_DUNG', labelVi: 'Không mục nào đúng với hàng của tôi', phuDinhNhanh: true, giu: [] },
+    ],
+  }];
+  // Mã đúng nằm ở nhóm khác (73072990) -> chọn KHONG_MUC_NAO_DUNG, không tính cauBay.
+  const kqLech = traLoiTienTri(cauCoThoat, { maDung: '73072990' });
+  assert.deepEqual(kqLech.cauBay, []);
+  assert.equal(kqLech.duKien[0].giaTri, 'KHONG_MUC_NAO_DUNG');
+  // Mã đúng nằm dưới đúng nút 8504 -> chọn đúng nhánh 850410.
+  const kqCung = traLoiTienTri(cauCoThoat, { maDung: '85041090' });
+  assert.deepEqual(kqCung.cauBay, []);
+  assert.equal(kqCung.duKien[0].giaTri, 'bieu:850410');
+
+  assert.deepEqual(phanTichTranLuotRieng('2:3'), { dau: 2, cay: 3 });
+  assert.throws(() => phanTichTranLuotRieng('2'));
+  assert.equal(phanTichThamSo(['--dieu-phoi=ghep-chuoi', '--nhan-dang-nhom', '--loi-thoat-cay-bieu']).loiThoatCayBieu, true);
+
+  const chung = {
+    bo: 'thu-sach-hai-phan',
+    nguoi: 'DOI_KHANG',
+    buoc: 10,
+    dieuPhoi: 'ghep-chuoi',
+    nhanDangNhom: true,
+    xacNhanMotNhom: true,
+    boMaCu: true,
+    hoiMoBuoc0: true,
+    gopBacCay: 12,
+    mienLuotHoiMo: true,
+  };
+  const d2 = await chayDoHoiThoai({ ...chung, loiThoatCayBieu: true });
+  assert.equal(d2.dat, true);
+  assert.equal(d2.soLieu.chotSai, 0);
+  assert.ok(d2.soLieu.nhanDangNhom.khachThoatCayBieu > 0, 'phải có ít nhất 1 ca DOI_KHANG dùng lối thoát cây biểu');
+
+  const d1 = await chayDoHoiThoai({ ...chung, tranLuotRieng: '2:3' });
+  assert.equal(d1.dat, true);
+  assert.equal(d1.soLieu.chotSai, 0);
+  assert.deepEqual(d1.soLieu.thongKeLuotThucHoi.tranLuotRieng, { dau: 2, cay: 3 });
 });
 
 console.log(`test-noi-hoi-thoai: ${passed} passed, ${failed} failed`);

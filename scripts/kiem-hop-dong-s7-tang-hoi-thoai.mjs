@@ -131,8 +131,13 @@ function kiemLoiRa(ca) {
       const pb = Array.isArray(c.ungVienPhanBiet) ? c.ungVienPhanBiet.map(String) : [];
       if (pb.length < 2 || !pb.every((m) => conSong.some((s) => cungNhanh(m, s)))) them('CAU_NGOAI_UNG_VIEN');
       const lc = Array.isArray(c.luaChon) ? c.luaChon : [];
-      const giu = lc.map((o) => (Array.isArray(o.giu) ? o.giu.map(String).sort() : []));
-      if (lc.length < 2 || giu.some((g) => !g.length || !g.every((m) => pb.includes(m)))) them('LUA_CHON_NGOAI_UNG_VIEN');
+      const phuDinh = lc.filter((o) => o && o.phuDinhNhanh === true);
+      if (phuDinh.length > 1 || (phuDinh.length === 1 && (lc[lc.length - 1] !== phuDinh[0] || (Array.isArray(phuDinh[0].giu) ? phuDinh[0].giu.length : 0) !== 0))) {
+        them('CAU_KHONG_TACH_UNG_VIEN');
+      }
+      const thuong = lc.filter((o) => !(o && o.phuDinhNhanh === true));
+      const giu = thuong.map((o) => (Array.isArray(o.giu) ? o.giu.map(String).sort() : []));
+      if (thuong.length < 2 || giu.some((g) => !g.length || !g.every((m) => pb.includes(m)))) them('LUA_CHON_NGOAI_UNG_VIEN');
       if (!pb.every((m) => giu.some((g) => g.includes(m)))) them('LUA_CHON_LAM_LOT_UNG_VIEN');
       if (new Set(giu.map((g) => g.join('|'))).size < 2) them('CAU_KHONG_TACH_UNG_VIEN');
     }
