@@ -526,4 +526,14 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
   }
 }
 
+// ── Bảo vệ S8-11: các nhóm cùng dạng nguyên sinh (3901/3902/3903) ghi nhận minh bạch KHONG_TACH_UNG_VIEN (#2989) ──
+{
+  const rCungDang = C.hopNhatCauHoi({ ungVien: ['3901', '3902', '3903'], moTa: 'Hạt nhựa nguyên sinh' });
+  const qDang = rCungDang.cauCoTheHoi.find((c) => c.khoa === 'truc:DANG_NHUA_CH39');
+  const locDang = rCungDang.biLoc.find((b) => b.khoa === 'truc:DANG_NHUA_CH39' && b.nguon === 'SOI_TRUC');
+  kiem('#2989 (s8-11): 3901/3902/3903 cùng dạng nguyên sinh không lọt truc:DANG_NHUA_CH39 vào cauCoTheHoi mà ghi KHONG_TACH_UNG_VIEN trong biLoc',
+    !qDang && Boolean(locDang) && locDang.lyDo === 'KHONG_TACH_UNG_VIEN',
+    JSON.stringify({ qDang, locDang, biLocTheoLyDo: rCungDang.thongKe?.biLocTheoLyDo }));
+}
+
 xong();
