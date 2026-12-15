@@ -1647,7 +1647,6 @@ async function chayDoHoiThoaiMotLan({
 
     const tranVong = (soCa.luotHoi.tranLuot || 4) + (batMienLuotHoiMo ? 1 : 0) + 3;
     const lichSuLuotCa = [];
-    let daMienLuotCauMoCa = false;
     let loiRaCuoi = null;
     let kqBoDiBacCuoi = null;
     let daKetThuc = false;
@@ -1706,6 +1705,7 @@ async function chayDoHoiThoaiMotLan({
             ...(batNhanDangNhom ? { nhanDangNhom: true } : {}),
             ...(batHoiMoBuoc0 ? { hoiMoBuoc0: true } : {}),
             ...(batHoiMoNgay ? { hoiMoNgayKhiKhongNghia: true } : {}),
+            ...(batHoiMoBuoc0 && batMienLuotHoiMo ? { mienLuotHoiMo: true } : {}),
             ...(lapTruongHopCoGhi ? { lapCacTruongHop: lapTruongHopCoGhi } : {}),
           })
         : await chayMotLuotHoiThoai(soCa, { ...(nhom4ChoSan ? { dauVaoBoSung: { nhom4DauVao: nhom4ChoSan } } : {}), diBacOpts });
@@ -1888,6 +1888,7 @@ async function chayDoHoiThoaiMotLan({
 
       let duKienGui = phanHoi.duKien || [];
       const daHoiTruocLuot = Number(soCa?.luotHoi?.daHoi) || 0;
+      const daMienMoTruocLuot = Boolean(soCa?.luotHoi?.daMienLuotHoiMo);
       const loaiLuotHoiCa = phanLoaiLuotHoi(cauHoi);
       if (tatKiemBangChung && cauHoi.length > 0) {
         const c0 = cauHoi[0];
@@ -1915,17 +1916,14 @@ async function chayDoHoiThoaiMotLan({
         soCa = soCaSau;
       }
       const daHoiSauLuot = Number(soCa?.luotHoi?.daHoi) || 0;
-      if (daHoiSauLuot > daHoiTruocLuot) {
+      const vuaMienCauMo = Boolean(soCa?.luotHoi?.daMienLuotHoiMo) && !daMienMoTruocLuot;
+      if (daHoiSauLuot > daHoiTruocLuot || vuaMienCauMo) {
         lichSuLuotCa.push({
-          luot: daHoiSauLuot,
+          luot: lichSuLuotCa.length + 1,
           loai: loaiLuotHoiCa,
           dsKhoa: cauHoi.map((c) => c?.khoa).filter(Boolean),
           dsNguon: cauHoi.map((c) => c?.nguon || null),
         });
-        if (batMienLuotHoiMo && coCauMo && !daMienLuotCauMoCa) {
-          soCa.luotHoi.tranLuot = (Number(soCa.luotHoi.tranLuot) || 4) + 1;
-          daMienLuotCauMoCa = true;
-        }
       }
       if (coCauMo) {
         const chuSauMo = chuCuaKhach(soCa);
@@ -1950,7 +1948,7 @@ async function chayDoHoiThoaiMotLan({
     }
 
     const bacDungCuoi = choNhomDung ? xacDinhBacDungTuVet(soCa) : null;
-    dsLuotThucHoi.push(Number(soCa?.luotHoi?.daHoi) || 0);
+    dsLuotThucHoi.push(lichSuLuotCa.length);
     if (ttCayBieuS8 && caCayBieuS8) {
       chotCaCayBieuS8(ttCayBieuS8, caCayBieuS8);
     }
@@ -2351,7 +2349,7 @@ async function chayDoHoiThoaiMotLan({
           bacDung: bacDungCuoi ?? xacDinhBacDungTuVet(soCa),
           soUngVienConSong: Array.isArray(soCa.ungVien?.conSong) ? soCa.ungVien.conSong.length : 0,
           soUngVien8ConSong,
-          soLuotDaDung: Number(soCa?.luotHoi?.daHoi) || 0,
+          soLuotDaDung: lichSuLuotCa.length,
           luotCauMo,
           luotNhanDang,
           luotCayBieu,

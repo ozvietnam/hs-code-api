@@ -123,6 +123,7 @@ Thứ tự chọn câu: bậc thấp trước (nhóm 4 số, rồi phân nhóm 6
 
 - **Mỗi lượt tối đa `3` câu.** Đơn vị sinh câu có trần thấp hơn thì theo trần thấp hơn (S1b: `2` câu ở Bước 0; ADR-0016: `1` câu chốt bậc 4).
 - **Mỗi ca tối đa `tranLuot` lượt hỏi, mặc định `4`** (CEO quyết 13/12/2026: "tối đa 4 lượt cho chắc chắn"). Hết trần thì lối ra là `CO_DIEU_KIEN` hoặc `CHUYEN_GIA`, không bao giờ là `DUNG_HOI`. `nhanTraLoi` là nơi duy nhất tăng `daHoi`: mỗi lượt có ít nhất một câu trả lời được nhận (kể cả "không rõ") tính một lượt.
+- **Quyết định CEO 15/12/2026 (#3116 Việc F):** câu hỏi mở Bước 0 (`hoiMoBuoc0`, quy tắc G12) **không tính vào trần `4` lượt** khi tuỳ chọn `mienLuotHoiMo` (mặc định tắt, chỉ bật cùng `hoiMoBuoc0`) được kích hoạt. Các câu hỏi khác (nhận dạng nhóm, sổ tay, cây biểu) vẫn tính vào `daHoi` như cũ, nên một ca tối đa `5` câu và câu thứ `5` chỉ xuất hiện ở ca đã hỏi câu mở.
 - Lượt `THU_LAI` và lượt bị từ chối vì bằng chứng không đứng được **không** tính vào `daHoi`.
 
 ## 5. Bằng chứng của dữ kiện

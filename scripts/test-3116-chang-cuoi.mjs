@@ -126,10 +126,16 @@ await test('ghiKetQuaCa xuat du truong chi tiet cho Viec 1 va Viec 2', async () 
       gopBacCay: 8,
       nguoi: 'TIEN_TRI',
       mienLuotHoiMo: true,
+      ghiKetQuaCa: outFile,
     });
     assert.equal(kqMien.dat, true);
     assert.equal(kqMien.soLieu.thongKeLuotThucHoi.mienLuotHoiMo, true);
     assert.equal(kqMien.soLieu.thongKeLuotThucHoi.tranLuot, 4);
+    const savedMien = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+    for (const r of savedMien.ca) {
+      const tongLoai = r.luotTheoLoai.cauMo + r.luotTheoLoai.nhanDang + r.luotTheoLoai.cayBieu + r.luotTheoLoai.s8Bac4 + r.luotTheoLoai.khac;
+      assert.equal(tongLoai, r.soLuotDaDung);
+    }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
