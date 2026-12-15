@@ -83,6 +83,7 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 |---|---|---|
 | R0 | Động cơ lỗi hoặc quá giờ | `THU_LAI` |
 | R1 | Bộ đi bậc trả `TACH_DONG`, `CHUA_PHU_TU_DIEN` hoặc `CHUA_DU_CAN_CU`; hoặc không còn ứng viên | `CHUYEN_GIA`, lý do tương ứng |
+| R1c | (Tuỳ chọn `tienLeLechThanhDieuKien` của bộ đi bậc, mặc định tắt; thẻ #3116 Việc B.) Bộ đi bậc đã tới lá 8 số theo luật, vết đạt `kiemVet`, và **lý do duy nhất** khiến hợp đồng kết quả là `REVIEW` là phép đối chiếu tiền lệ cuối thấy thông báo phân loại cùng tên mà khác mã. Cầu nối đặt `trangThaiBoDiBac: TIEN_LE_LECH_MA`, `tienLeLech: { maTheoLuat, phuongAn[] }`, ứng viên là mã theo luật cùng các mã 8 số của tiền lệ | `CO_DIEU_KIEN`, lý do `TIEN_LE_LECH_MA`: dòng đầu là mã theo luật (căn cứ là vết biểu thuế), mỗi dòng sau là một mã tiền lệ (căn cứ là số thông báo và nguyên văn tên hàng). Không bao giờ `CHOT`, không bao giờ một dòng; không còn phương án khác mã thì về R1 như cũ. Xét sau R2, R3. |
 | R2 | Có hai dữ kiện đứng được trên cùng một khoá mà trái nhau, **còn** lượt hỏi và khoá đó chưa bị trả lời "không rõ" | `DUNG_HOI` với đúng một câu xác nhận (`xacNhanMauThuan: true`). Không loại ứng viên nào bằng khoá đó. |
 | R3 | Mâu thuẫn như R2 nhưng đã hỏi xác nhận mà không gỡ được, hoặc hết lượt | `CHUYEN_GIA`, lý do `MAU_THUAN_DU_KIEN` |
 | R4 | Còn đúng một ứng viên. Bậc đang xét là 8, vết đạt `kiemVet` tới bậc 8 và kết ở chính dòng đó, mọi ứng viên bị loại đều có câu luật và dữ kiện đứng được | `CHOT` |

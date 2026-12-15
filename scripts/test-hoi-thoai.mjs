@@ -167,6 +167,25 @@ test('10. Các nhánh phụ: lỗi động cơ thì THU_LAI; hết ứng viên t
   assert.deepEqual(H.quyetLoiRa(mat), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' }, 'dữ kiện dùng để loại không còn đứng được thì không được chốt');
 });
 
+test('10b. Luật R1c (tiền lệ lệch mã): bộ đi bậc tới lá 8 số theo luật nhưng có thông báo cùng tên khác mã thì ra mã có điều kiện nhiều dòng, không chốt, không một dòng', () => {
+  const chot = ca('s7-02').dauVao.soCa;
+  const maLuat = chot.ungVien.conSong[0];
+  const tl = { maTheoLuat: maLuat, phuongAn: [{ ma: '85423900', soTb: '1234/TB-TCHQ', tenHang: 'Vi mạch điều khiển' }] };
+  const s = { ...chot, trangThaiBoDiBac: 'TIEN_LE_LECH_MA', tienLeLech: tl, ungVien: { bac: 8, conSong: [maLuat, '85423900'], biLoai: [] } };
+  const lr = H.quyetLoiRa(s);
+  assert.equal(lr.loai, 'CO_DIEU_KIEN');
+  assert.equal(lr.lyDo, 'TIEN_LE_LECH_MA');
+  assert.deepEqual(lr.dapAnDieuKien.map((n) => n.ma), [maLuat, '85423900']);
+  assert.equal(lr.dapAnDieuKien[0].neu[0].giaTri, 'THEO_LUAT');
+  assert.ok(lr.dapAnDieuKien[0].canCuCau.length >= 1 && lr.dapAnDieuKien[0].canCuCau.every((c) => /^bieu:/.test(c.idCau)), 'dòng theo luật dẫn vết biểu thuế');
+  assert.deepEqual(lr.dapAnDieuKien[1].canCuCau, [{ idCau: 'tb:1234/TB-TCHQ', nguyenVan: 'Vi mạch điều khiển' }]);
+  assert.ok(!lr.maChot && lr.dapAnDieuKien.every((n) => !n.macDinh && !n.chonSan), 'không chọn sẵn nhánh nào');
+  assert.equal(lr.goiYTiepTheo.hanhDong, 'HOI_CHUYEN_GIA_OZ');
+  // Thiếu phương án hay chỉ còn một ứng viên thì không dùng R1c: rơi về đường cũ.
+  assert.notEqual(H.quyetLoiRa({ ...s, tienLeLech: null }).lyDo, 'TIEN_LE_LECH_MA');
+  assert.notEqual(H.quyetLoiRa({ ...s, ungVien: { bac: 8, conSong: [maLuat], biLoai: [] } }).lyDo, 'TIEN_LE_LECH_MA');
+});
+
 test('11. Mâu thuẫn: hỏi đúng một câu xác nhận trên khoá trái nhau; hết lượt hoặc không có câu để hỏi thì chuyển chuyên gia; quyetLoiRa không sửa đầu vào', () => {
   const s = ca('s7-05').dauVao.soCa;
   const truoc = JSON.stringify(s);

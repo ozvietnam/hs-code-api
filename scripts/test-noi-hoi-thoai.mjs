@@ -29,6 +29,7 @@ const {
   suyGiuChoCauHoi,
   chuyenKetQuaBoDiBacSangSoCa,
   chayMotLuotHoiThoai,
+  phuongAnTienLeLech,
 } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
 const {
   NGUOI_GIA_LAP,
@@ -101,6 +102,39 @@ await test('2. chuyenKetQuaBoDiBacSangSoCa: hạ CHOT còn REVIEW xuống CHUA_D
 
   const sTach = chuyenKetQuaBoDiBacSangSoCa(s0, { trangThai: 'TACH_DONG', vet: [], cauHoi: [] });
   assert.deepEqual(quyetLoiRa(sTach), { loai: 'CHUYEN_GIA', lyDo: 'HANG_PHUC_HOP_TACH_DONG' });
+});
+
+await test('2b. Luật R1c (tiền lệ lệch mã, mặc định tắt): chỉ khi tới lá 8 số theo luật, vết đạt, và lý do hạ duy nhất là tiền lệ cùng tên khác mã', () => {
+  const mauS7 = require('../docs/hop-dong/mau/s7-tang-hoi-thoai.json').mau;
+  const chot = JSON.parse(JSON.stringify(mauS7.find((m) => m.id === 's7-02').dauVao.soCa));
+  const maLuat = chot.ungVien.conSong[0];
+  const s0 = moSoCa({ maLuot: 't-2b', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'hàng thử' });
+  const kq = {
+    trangThai: 'CHOT', daChot: false, maChot: maLuat, vet: chot.vet,
+    hopDongKetQua: { status: 'REVIEW', review: { needed: true } },
+    doiChieuTienLe: { khop: false, tienLeKhac: [
+      { ma: '85423900', soTb: '1/TB-TCHQ', tenHang: 'Vi mạch' },
+      { ma: '85423900', soTb: '2/TB-TCHQ', tenHang: 'Vi mạch khác' },
+      { ma: maLuat, soTb: '3/TB-TCHQ', tenHang: 'trùng mã theo luật' },
+      { ma: '8542', soTb: '4/TB-TCHQ', tenHang: 'mã ngắn' },
+    ] },
+  };
+  const tat = chuyenKetQuaBoDiBacSangSoCa(s0, kq);
+  assert.equal(tat.trangThaiBoDiBac, 'CHUA_DU_CAN_CU', 'tắt tuỳ chọn thì như cũ');
+  assert.deepEqual(quyetLoiRa(tat), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  const bat = chuyenKetQuaBoDiBacSangSoCa(s0, kq, { tienLeLechThanhDieuKien: true });
+  assert.equal(bat.trangThaiBoDiBac, 'TIEN_LE_LECH_MA');
+  assert.deepEqual(bat.tienLeLech.phuongAn.map((p) => p.ma), ['85423900'], 'bỏ trùng, bỏ mã trùng mã theo luật, bỏ mã không đủ 8 số');
+  assert.deepEqual(bat.ungVien.conSong, [maLuat, '85423900']);
+  const lr = quyetLoiRa(bat);
+  assert.deepEqual([lr.loai, lr.lyDo], ['CO_DIEU_KIEN', 'TIEN_LE_LECH_MA']);
+  assert.notEqual(lr.loai, 'CHOT');
+  // Có lý do hạ khác, tiền lệ khớp, hay vết không tới 8 số thì không dùng R1c.
+  assert.equal(phuongAnTienLeLech({ ...kq, ruiRoHaiQuan: { trangThaiKhuyenNghi: 'CAN_SOAT_LAI_KHONG_TU_CHOT' } }, { dat: true }, 8), null);
+  assert.equal(phuongAnTienLeLech({ ...kq, doiChieuTienLe: { khop: true, tienLeKhac: [] } }, { dat: true }, 8), null);
+  assert.equal(phuongAnTienLeLech(kq, { dat: true }, 6), null);
+  assert.equal(phuongAnTienLeLech(kq, { dat: false }, 8), null);
+  assert.equal(phuongAnTienLeLech({ ...kq, doiChieuTienLe: { khop: false, tienLeKhac: [{ ma: maLuat }] } }, { dat: true }, 8), null, 'không còn phương án khác mã');
 });
 
 await test('3. khopMaTrongGiu & TIEN_TRI: phân biệt đúng nhánh :tdN qua cây biểu và bắt cauBay khi thiếu lựa chọn giữ mã đúng', () => {
