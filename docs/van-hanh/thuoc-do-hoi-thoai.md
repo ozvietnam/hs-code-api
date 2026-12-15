@@ -28,6 +28,8 @@ Cấm dùng trường `technicalSpec` làm nguồn trả lời: trường đó c
 
 Chỉ dùng nửa THU. Nửa DUC đã được đúc vào kho thực thể và hồ sơ chữ nên không dùng để đo việc tìm; nửa đó chỉ dùng để kiểm chéo phép bác (`scripts/do-cac-truong-hop.mjs --bo=nua-duc`).
 
+**Phép đối chiếu tiền lệ cuối không được thấy nửa THU.** Bộ đi bậc, khi đã tới mã 8 số, đối chiếu mã với kho thông báo `data/precedents.json` (`lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js#traDoiChieuTienLeCuoi`): có thông báo tên trùng mà mã khác thì hạ xuống `REVIEW`, chuỗi trả `CHUYEN_GIA`. Kho đó chứa thông báo của chính mọi ca đang đo, nên trước 15/12/2026 phép này đọc được đáp án: dưới `DOI_KHANG`, phần lớn mã sai bị chặn chỉ vì thông báo của chính ca đó mang mã đúng. Từ 15/12/2026 thước đo mặc định `--tien-le-cuoi=nua-duc` (bộ `thu-sach-hai-phan`): phép đối chiếu cuối chỉ thấy thông báo nửa DUC, cùng lý do thước đo bỏ kênh `K_TIEN_LE`. `--tien-le-cuoi=day-du` cho lại cách đo cũ để so sánh. Đường khách không đổi: khách thật luôn được đối chiếu với đủ kho. Dòng `tienLeCuoi=` trong báo cáo cho biết lượt đo dùng chế độ nào; số đo trước ngày này của `DOI_KHANG` (nhất là `chotSai` và `motMaSai`) không so được trực tiếp với số sau.
+
 ## 3. Ba người trả lời
 
 Cả ba cắm vào đúng vai `nguoiTraLoi: KHACH_GIA_LAP` của khế ước và nhận đúng thứ mà chatbot của khách nhận: danh sách `cauHoi` với `luaChon[].giu`.
