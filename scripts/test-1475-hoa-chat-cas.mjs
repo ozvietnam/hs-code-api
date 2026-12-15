@@ -528,5 +528,159 @@ function mkRes() {
     { direct: rMapDirect.policyLevel });
 }
 
+// ── 9. Hồi quy kiểm toán độc lập oz-pr-auditor (6 lỗi thực chất + 3 ghi chú nhỏ) ───────────────
+{
+  // 9.1 Suy diễn laHonHop cho 1 CAS có weightPercent < 100 và wording đơn chất
+  const ch36Low = danhGiaChinhSachHoaChat({ hsCode: '36041000', cas: '7429-90-5:3', importPurpose: 'KINH_DOANH' });
+  const ch29Low = danhGiaChinhSachHoaChat({ hsCode: '29143100', cas: '64-19-7:3' });
+  const donChat = danhGiaChinhSachHoaChat({ hsCode: '28070090', cas: '7429-90-5:100', importPurpose: 'KINH_DOANH' });
+  check('9.1 Suy diễn laHonHop khi 1 CAS < 100 phần trăm (36041000 7429-90-5:3 và 29143100 64-19-7:3 -> INFO); đơn chất 100 phần trăm không ghi vượt ngưỡng hỗn hợp',
+    ch36Low.laHonHop === true
+      && ch36Low.trackB_danhMucNd24.maKetLuan === 'KHONG_THUOC_HON_HOP_HOA_CHAT_CO_DIEU_KIEN'
+      && ch36Low.trackB_danhMucNd24.muc === 'INFO'
+      && ch36Low.trackB_danhMucNd24.customsBlocking === false
+      && ch29Low.laHonHop === true
+      && ch29Low.trackB_danhMucNd24.maKetLuan === 'KHONG_THUOC_HON_HOP_HOA_CHAT_KSDB'
+      && ch29Low.trackB_danhMucNd24.muc === 'INFO'
+      && donChat.laHonHop === false
+      && donChat.trackB_danhMucNd24.muc === 'BLOCKING'
+      && /đơn chất/.test(donChat.trackB_danhMucNd24.tomTatVi)
+      && !/vượt ngưỡng hỗn hợp/.test(donChat.trackB_danhMucNd24.tomTatVi),
+    { ch36: ch36Low.trackB_danhMucNd24.maKetLuan, ch29: ch29Low.trackB_danhMucNd24.maKetLuan, donChat: donChat.trackB_danhMucNd24.tomTatVi });
+
+  // 9.2 Không để pl3UnknownWeight hạ cấp BLOCKING của pl2Triggered
+  const pl2AndPl3UnkKd = danhGiaChinhSachHoaChat({
+    hsCode: '32129011',
+    importPurpose: 'KINH_DOANH',
+    ingredients: [
+      { cas: '7429-90-5', weightPercent: 65 },
+      { cas: '103-79-7', weightPercent: null },
+    ],
+  });
+  const pl2AndPl3UnkTsd = danhGiaChinhSachHoaChat({
+    hsCode: '32129011',
+    importPurpose: 'TU_SU_DUNG',
+    ingredients: [
+      { cas: '7429-90-5', weightPercent: 65 },
+      { cas: '103-79-7', weightPercent: null },
+    ],
+  });
+  check('9.2 pl2Triggered + pl3UnknownWeight: giữ nguyên PL II BLOCKING (KINH_DOANH) / NOTICE (TU_SU_DUNG) và nối thêm NOTICE CAS_ND24_PL3_CAN_HAM_LUONG',
+    pl2AndPl3UnkKd.trackB_danhMucNd24.maKetLuan === 'YEU_CAU_GCN_DU_DIEU_KIEN_KINH_DOANH_HOA_CHAT'
+      && pl2AndPl3UnkKd.trackB_danhMucNd24.muc === 'BLOCKING'
+      && pl2AndPl3UnkKd.trackB_danhMucNd24.customsBlocking === true
+      && pl2AndPl3UnkKd.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_CAN_HAM_LUONG' && l.level === 'NOTICE')
+      && pl2AndPl3UnkKd.luuYBoSung.some((s) => /Phụ lục III/.test(s))
+      && pl2AndPl3UnkTsd.trackB_danhMucNd24.maKetLuan === 'CONG_BO_MUC_DICH_SU_DUNG_CSDL_HOA_CHAT_KHONG_CAN_GCN'
+      && pl2AndPl3UnkTsd.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_CAN_HAM_LUONG' && l.level === 'NOTICE'),
+    { kd: pl2AndPl3UnkKd.trackB_danhMucNd24.maKetLuan, rules: pl2AndPl3UnkKd.policyLines.map((l) => [l.rule, l.level]) });
+
+  // 9.3a Chặn đảo dấu số âm thành dương
+  const negParam = trichThanhPhanCas({ cas: '7429-90-5:-65' });
+  const negTextAfter = trichThanhPhanCas({ text: 'CAS 7429-90-5 -65 phần trăm' });
+  const negTextBefore = trichThanhPhanCas({ text: '-65 phần trăm bột nhôm (CAS 7429-90-5)' });
+  check('9.3a Chặn đảo dấu số âm thành dương ở cả tham số cas và text tự do',
+    negParam.length === 1 && negParam[0].weightPercent === null
+      && negTextAfter.length === 1 && negTextAfter[0].weightPercent === null
+      && negTextBefore.length === 1 && negTextBefore[0].weightPercent === null,
+    { negParam, negTextAfter, negTextBefore });
+
+  // 9.3b Bảo toàn số thập phân dấu phẩy tiếng Việt trong chuỗi cas
+  const dec1 = trichThanhPhanCas({ cas: '7429-90-5:5,5' });
+  const dec2 = trichThanhPhanCas({ cas: '103-79-7:0,05;7429-90-5:5,5' });
+  const dec3 = trichThanhPhanCas({ cas: '7429-90-5:5,5,64742-94-5:94,5' });
+  const evalDec55 = danhGiaChinhSachHoaChat({ hsCode: '32129011', cas: '7429-90-5:5,5', importPurpose: 'KINH_DOANH' });
+  check('9.3b Giữ nguyên dấu phẩy thập phân tiếng Việt trong chuỗi cas (5,5 -> 5.5 BLOCKING; 0,05; 94,5)',
+    dec1.length === 1 && dec1[0].weightPercent === 5.5
+      && dec2.length === 2 && dec2[0].weightPercent === 0.05 && dec2[1].weightPercent === 5.5
+      && dec3.length === 2 && dec3[0].weightPercent === 5.5 && dec3[1].weightPercent === 94.5
+      && evalDec55.trackB_danhMucNd24.muc === 'BLOCKING',
+    { dec1, dec2, dec3, muc: evalDec55.trackB_danhMucNd24.muc });
+
+  // 9.3c Hỗ trợ dấu phẩy sau mã CAS trong ngoặc và chặn cướp hàm lượng giữa hai CAS
+  const parenComma = trichThanhPhanCas({
+    text: 'Dung môi (CAS: 64742-94-5, 65 phần trăm) và Bột nhôm (CAS: 7429-90-5, 3 phần trăm)',
+  });
+  const parenNoSteal = trichThanhPhanCas({
+    text: 'Dung môi (CAS: 64742-94-5, 65 phần trăm) và Bột nhôm (CAS: 7429-90-5)',
+  });
+  const afterCloseComma = trichThanhPhanCas({
+    text: 'Dung môi (CAS 64742-94-5), 65 phần trăm bột nhôm (CAS 7429-90-5)',
+  });
+  check('9.3c Hỗ trợ (CAS: ..., x phần trăm) và chặn cướp hàm lượng giữa hai CAS liền nhau',
+    parenComma.length === 2
+      && parenComma.find((x) => x.cas === '64742-94-5')?.weightPercent === 65
+      && parenComma.find((x) => x.cas === '7429-90-5')?.weightPercent === 3
+      && parenNoSteal.length === 2
+      && parenNoSteal.find((x) => x.cas === '64742-94-5')?.weightPercent === 65
+      && parenNoSteal.find((x) => x.cas === '7429-90-5')?.weightPercent === null
+      && afterCloseComma.length === 2
+      && afterCloseComma.find((x) => x.cas === '64742-94-5')?.weightPercent === null
+      && afterCloseComma.find((x) => x.cas === '7429-90-5')?.weightPercent === 65,
+    { parenComma, parenNoSteal, afterCloseComma });
+
+  // 9.4 Trục A: isNewChemicalForTesting=true với >= 1 kg KHÔNG rơi xuống MIEN_TRU_DUOI_10KG
+  const new1kg = danhGiaChinhSachHoaChat({ hsCode: '28070090', netMassKg: 1, isNewChemicalForTesting: true });
+  const new5kg = danhGiaChinhSachHoaChat({ hsCode: '28070090', netMassKg: 5, isNewChemicalForTesting: true });
+  const new05kg = danhGiaChinhSachHoaChat({ hsCode: '28070090', netMassKg: 0.5, isNewChemicalForTesting: true });
+  check('9.4 Trục A hóa chất mới thử nghiệm: 1 kg và 5 kg bắt buộc khai báo NSW (không rơi xuống miễn < 10 kg); chỉ < 1 kg mới miễn',
+    new1kg.trackA_khaiBaoNsw.batBuoc === true
+      && new1kg.trackA_khaiBaoNsw.maKetLuan === 'KHAI_BAO_HOA_CHAT_NHAP_KHAU_NSW'
+      && new5kg.trackA_khaiBaoNsw.batBuoc === true
+      && new5kg.trackA_khaiBaoNsw.maKetLuan === 'KHAI_BAO_HOA_CHAT_NHAP_KHAU_NSW'
+      && new05kg.trackA_khaiBaoNsw.batBuoc === false
+      && new05kg.trackA_khaiBaoNsw.maKetLuan === 'MIEN_TRU_HOA_CHAT_MOI_DUOI_1KG',
+    { k1: new1kg.trackA_khaiBaoNsw.maKetLuan, k5: new5kg.trackA_khaiBaoNsw.maKetLuan, k05: new05kg.trackA_khaiBaoNsw.maKetLuan });
+
+  // 9.5 Đồng bộ warnings.requiresLicense (bản đủ) và policyFlags.requiresLicense (gon=1) khi casBlocking
+  const fullBlock = buildTaxLookup('32129011', { cas: '7429-90-5:65', importPurpose: 'KINH_DOANH' });
+  const gonBlock = buildTaxLookup('32129011', { cas: '7429-90-5:65', importPurpose: 'KINH_DOANH', gon: true });
+  check('9.5 Đồng bộ requiresLicense trên cả bản đầy đủ (warnings) và gon=1 (policyFlags) khi casBlocking',
+    fullBlock.warnings?.requiresLicense === true
+      && fullBlock.warnings?.casDerived === true
+      && gonBlock.gon === true
+      && gonBlock.policyFlags?.requiresLicense === true,
+    { fullWarn: fullBlock.warnings, gonFlags: gonBlock.policyFlags });
+
+  // 9.6 Siết biên từ chuanHoaLoaiSanPham: chống miễn trừ oan cho phụ gia, đầu vào, dầu thông, ultrasonic cleaner
+  const traps = ['phụ gia sản xuất sơn', 'hóa chất đầu vào', 'dầu thông (pine oil)', 'ultrasonic cleaner'];
+  const trapResults = traps.map((cat) => {
+    const ev = danhGiaChinhSachHoaChat({
+      hsCode: '32129011',
+      cas: '7429-90-5:65',
+      importPurpose: 'KINH_DOANH',
+      productCategory: cat,
+    });
+    return { cat, normalized: ev.productCategory, maKetLuan: ev.trackB_danhMucNd24.maKetLuan, muc: ev.trackB_danhMucNd24.muc };
+  });
+  check('9.6 Siết biên từ chuanHoaLoaiSanPham: 4 chuỗi bẫy KHÔNG BAO GIỜ bị miễn trừ thành phẩm oan',
+    trapResults.every((r) => r.maKetLuan === 'YEU_CAU_GCN_DU_DIEU_KIEN_KINH_DOANH_HOA_CHAT' && r.muc === 'BLOCKING'),
+    trapResults);
+
+  // 9.7 Ghi chú nhỏ: 32129011 + SON_MUC_IN_THANH_PHAM vẫn gắn ranhGioiThanhPhamVi nhắc đối chiếu mã HS thành phẩm
+  const exempt3212 = danhGiaChinhSachHoaChat({
+    hsCode: '32129011',
+    cas: '7429-90-5:65',
+    importPurpose: 'KINH_DOANH',
+    productCategory: 'SON_MUC_IN_THANH_PHAM',
+  });
+  check('9.7 32129011 + SON_MUC_IN_THANH_PHAM vẫn gắn ranhGioiThanhPhamVi nhắc đối chiếu lại mã HS 32.08–32.10 / 32.15',
+    exempt3212.trackB_danhMucNd24.maKetLuan === 'MIEN_TRU_THANH_PHAM_DIEU_21_K6'
+      && /32\.08/.test(exempt3212.trackB_danhMucNd24.ranhGioiThanhPhamVi || '')
+      && exempt3212.luuYBoSung.some((s) => /32\.08/.test(s)),
+    exempt3212.trackB_danhMucNd24);
+
+  // 9.8 Ghi chú nhỏ: hasListingBlocking chỉ xét dòng oz-wiki-plhq ở mức BLOCKING (mã có listing NOTICE + CAS BLOCKING không trỏ hsListings)
+  const r3212WithCas = buildTaxLookup('32129011', { cas: '7429-90-5:65', importPurpose: 'KINH_DOANH' });
+  const r3808EmptyWithCas = buildTaxLookup('38085210', { cas: '7429-90-5:65', importPurpose: 'KINH_DOANH' });
+  check('9.8 policyNoteVi khi BLOCKING do CAS (kể cả trên mã có listing NOTICE như 38085210) không trỏ nhầm hsListings làm căn cứ bắt buộc',
+    r3212WithCas.policyLevel === 'BLOCKING'
+      && !String(r3212WithCas.policyNoteVi || '').includes('hsListings')
+      && r3808EmptyWithCas.policyLevel === 'BLOCKING'
+      && !String(r3808EmptyWithCas.policyNoteVi || '').includes('hsListings')
+      && String(r3808EmptyWithCas.policyNoteVi || '').includes('nghiaVuHoaChat'),
+    { n3212: r3212WithCas.policyNoteVi, n3808: r3808EmptyWithCas.policyNoteVi });
+}
+
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
