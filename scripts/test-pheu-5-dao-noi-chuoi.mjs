@@ -4,6 +4,7 @@ import './test-isolate-data.mjs';
  * 5 Đạo, và nguồn phễu 5 Đạo chạy cục bộ. Tất định, 0 LLM, 0 mạng, không ghi data/.
  */
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { hopNhatUngVien4So, datNguonPheuNgoai } = require('../lib/tri-thuc/hop-nhat-ung-vien.js');
@@ -65,7 +66,7 @@ check('4c. có bundleSha', typeof src.bundleSha === 'string' && src.bundleSha.le
 // 5. Nguồn chữ luật từ gói Đạo 4 (#3122): khớp chu() ở nhà cho mọi nút, mọi câu và mọi tên tiếng Anh của chương 64.
 const gt = require('../lib/tri-thuc/ghim-toa-do.js');
 const path = require('node:path');
-const thuMucLuat = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'luat-goc');
+const thuMucLuat = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'luat-goc');
 const goi64 = cf.dongGoi5DaoCloudflare({ dsChuong: ['64'], ngayThamChieu: '2026-12-09' });
 const nguonChu = cf.taoNguonChuTuGoiDao4(goi64.boNho.dao4);
 const dsId = [
