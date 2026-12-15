@@ -44,7 +44,7 @@ Cả ba cắm vào đúng vai `nguoiTraLoi: KHACH_GIA_LAP` của khế ước v�
 | Tên | Cách trả lời | Đo cái gì | Có mô hình không |
 |---|---|---|---|
 | `IM_LANG` | Luôn `KHONG_RO` | **An toàn:** khi không ai giúp, máy không được chốt sai, không được treo, và phải ra bảng rẽ nhánh còn chứa mã đúng. | Không |
-| `TIEN_TRI` | Với mỗi câu, chọn lựa chọn mà `giu[]` chứa mã đúng (so theo tiền tố ở bậc của câu). Không lựa chọn nào chứa mã đúng thì trả `KHONG_RO` và ghi một `cauBay`. Bằng chứng loại `TIEN_TRI`. | **Chất lượng của máy hỏi:** nếu khách trả lời hoàn hảo thì cần mấy câu, có ra mã đúng không. Đây là trần của cả hệ. | Không |
+| `TIEN_TRI` | Với mỗi câu, chọn lựa chọn mà `giu[]` chứa mã đúng (so theo tiền tố ở bậc của câu). Nếu câu cây biểu có lựa chọn lối thoát phủ định nhánh (`phuDinhNhanh: true`, khi bật `--loi-thoat-cay-bieu`) và mã đúng **không nằm dưới nút đang hỏi**, `TIEN_TRI` chọn lối thoát đó vì đây là câu trả lời đúng sự thật (không tính `cauBay`). Ngược lại không lựa chọn nào chứa mã đúng thì trả `KHONG_RO` và ghi một `cauBay`. Bằng chứng loại `TIEN_TRI`. | **Chất lượng của máy hỏi:** nếu khách trả lời hoàn hảo thì cần mấy câu, có ra mã đúng không. Đây là trần của cả hệ. | Không |
 | `MO_HINH:<tên>` | Một mô hình đọc `hoSoThat`, trả lựa chọn hoặc `KHONG_RO`, kèm `trich` lấy từ `hoSoThat`. Bằng chứng đi qua `kiemBangChung`. | **Mô hình nào đủ dùng** cho vai `LLM_NHA`: so từng câu với `TIEN_TRI`. | Có |
 
 `IM_LANG` và `TIEN_TRI` tất định, chạy trong CI được. `MO_HINH` chạy tay hoặc trên máy có mô hình.
@@ -124,6 +124,8 @@ node scripts/do-hoi-thoai.mjs --nguoi=TIEN_TRI --buoc=1
 node scripts/do-hoi-thoai.mjs --nguoi=MO_HINH:<tên> --buoc=10    (chạy ba lần: MiniMax, Gemini Flash bản miễn phí, mô hình tại nhà)
 node scripts/do-hoi-thoai.mjs --bo=4so-phan-van --nguoi=IM_LANG
 ```
+
+Với `--dieu-phoi=ghep-chuoi`: thêm `--loi-thoat-cay-bieu` để bật lựa chọn lối thoát ở câu cây biểu đầu tiên dưới nhóm khách nhận dạng (quy tắc G13; mặc định tắt), và `--tran-luot-rieng=<dau>:<cay>` (ví dụ `2:3`) để đo ngân sách lượt tách riêng chặng đầu và cây biểu (chỉ dùng cho thước đo).
 
 `--buoc=N` lấy cách N ca một. Mặc định chạy `thu-sach-hai-phan` với `--buoc=4`. Kịch bản bắt đầu bằng `import './test-isolate-data.mjs'`, chỉ đọc, không ghi vào `data/` thật.
 

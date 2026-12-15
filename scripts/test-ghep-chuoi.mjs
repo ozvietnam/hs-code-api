@@ -573,6 +573,66 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
     kiem('Việc C (200 ca đầu DOI_KHANG): bật xacNhanMotNhom giữ chotSai = 0 và soCa khớp 100 phần trăm',
       macDinhDk.soLieu.soCa === batDk.soLieu.soCa && batDk.soLieu.chotSai === 0);
   }
+
+  // 14. Việc D2 (#3116): quy tắc G13 — lối thoát ở câu cây biểu đầu tiên dưới nhóm khách nhận dạng (mặc định tắt).
+  {
+    const lapHaiNhom = async () => ({ thuTuDoc: ['8504', '7307'] });
+    const m0 = moSoCa({ maLuot: 'gc-vd2-1', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Khớp nối ống' });
+    const r0 = await G.chayMotLuotGhepChuoi(m0, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    const qNd = r0.loiRa.cauHoi[0];
+
+    const sChon8504 = nhanTraLoi(r0.soCa, {
+      loiKhach: qNd.luaChon[0].labelVi,
+      duKien: [{ khoa: qNd.khoa, giaTri: 'NHOM_8504', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+
+    // Tắt loiThoatCayBieu (mặc định): câu cây biểu KHÔNG có KHONG_MUC_NAO_DUNG.
+    const rTatD2 = await G.chayMotLuotGhepChuoi(sChon8504, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true });
+    const qTatD2 = rTatD2.loiRa && rTatD2.loiRa.cauHoi && rTatD2.loiRa.cauHoi[0];
+    kiem('Việc D2: mặc định tắt loiThoatCayBieu thì câu cây biểu không có lựa chọn thoát',
+      rTatD2.loiRa.loai === 'DUNG_HOI' && qTatD2 && !qTatD2.luaChon.some((o) => o.value === 'KHONG_MUC_NAO_DUNG'));
+
+    // Bật loiThoatCayBieu: câu cây biểu ĐẦU TIÊN dưới 8504 có lựa chọn thoát ở cuối với phuDinhNhanh: true, giu: [].
+    const rBatD2 = await G.chayMotLuotGhepChuoi(sChon8504, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    const qBatD2 = rBatD2.loiRa && rBatD2.loiRa.cauHoi && rBatD2.loiRa.cauHoi[0];
+    const optThoat = qBatD2 && qBatD2.luaChon.at(-1);
+    kiem('Việc D2: bật loiThoatCayBieu thì câu cây biểu đầu dưới nhóm nhận dạng có lối thoát ở cuối',
+      rBatD2.loiRa.loai === 'DUNG_HOI'
+      && qBatD2
+      && optThoat
+      && optThoat.value === 'KHONG_MUC_NAO_DUNG'
+      && optThoat.phuDinhNhanh === true
+      && Array.isArray(optThoat.giu) && optThoat.giu.length === 0);
+
+    // Chọn một nhánh thật ở câu cây biểu đầu (không bác nhóm): câu cây biểu THỨ HAI dưới 8504 không còn lựa chọn thoát.
+    const chonNhanh8504 = qBatD2.luaChon.find((o) => !o.phuDinhNhanh);
+    const sDiTiep = nhanTraLoi(rBatD2.soCa, {
+      loiKhach: chonNhanh8504.labelVi,
+      duKien: [{ khoa: qBatD2.khoa, giaTri: String(chonNhanh8504.value), bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rTiep = await G.chayMotLuotGhepChuoi(sDiTiep, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    const qTiep = rTiep.loiRa && rTiep.loiRa.cauHoi && rTiep.loiRa.cauHoi[0];
+    kiem('Việc D2: câu cây biểu thứ hai dưới cùng nhóm nhận dạng không lặp lại lựa chọn thoát',
+      rTiep.loiRa.loai !== 'DUNG_HOI' || (qTiep && !qTiep.luaChon.some((o) => o.value === 'KHONG_MUC_NAO_DUNG')));
+
+    // Khách chọn KHONG_MUC_NAO_DUNG khi còn lượt -> mở lại cửa sổ bỏ 8504, hỏi nhận dạng các nhóm còn lại (7307).
+    const sBac = nhanTraLoi(rBatD2.soCa, {
+      loiKhach: 'Không mục nào đúng với hàng của tôi',
+      duKien: [{ khoa: qBatD2.khoa, giaTri: 'KHONG_MUC_NAO_DUNG', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rMoLai = await G.chayMotLuotGhepChuoi(sBac, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    kiem('Việc D2: chọn KHONG_MUC_NAO_DUNG khi còn lượt -> mở lại cửa sổ bỏ 8504 và hỏi nhận dạng nhóm còn lại',
+      rMoLai.loiRa.loai === 'DUNG_HOI'
+      && rMoLai.loiRa.cauHoi[0].khoa === 'nhanDangNhom:7307'
+      && rMoLai.soCa.ungVien.biLoai.some((b) => String(b.ma) === '8504'));
+
+    // Hết lượt ngay khi chọn KHONG_MUC_NAO_DUNG -> chuyển chuyên gia lý do BAC_NHOM_NHAN_DANG.
+    const sHetLuot = JSON.parse(JSON.stringify(sBac));
+    sHetLuot.luotHoi.daHoi = sHetLuot.luotHoi.tranLuot;
+    const rHetLuot = await G.chayMotLuotGhepChuoi(sHetLuot, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    kiem('Việc D2: hết lượt ngay khi chọn KHONG_MUC_NAO_DUNG -> CHUYEN_GIA BAC_NHOM_NHAN_DANG',
+      rHetLuot.loiRa.loai === 'CHUYEN_GIA' && rHetLuot.loiRa.lyDo === 'BAC_NHOM_NHAN_DANG');
+  }
 }
 
 xong();

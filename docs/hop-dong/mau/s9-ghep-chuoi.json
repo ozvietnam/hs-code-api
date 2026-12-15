@@ -1005,6 +1005,133 @@
           "nhanDangNhom:8479|8451"
         ]
       }
+    },
+    {
+      "id": "gc-24",
+      "ten": "G13: khách chọn nhầm nhóm 8504 rồi bấm Không mục nào đúng ở câu cây biểu đầu tiên khi còn lượt -> mở lại cửa sổ bỏ 8504",
+      "dauVao": {
+        "loiMoDau": "Khớp nối",
+        "thuTuDoc": [
+          "8504",
+          "8481",
+          "7307"
+        ],
+        "nhanDangNhom": true,
+        "loiThoatCayBieu": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8504|8481|7307",
+            "giaTri": "NHOM_8504",
+            "loiKhach": "Biến thế điện"
+          },
+          {
+            "khoa": "chon_duoi_bieu_8504",
+            "giaTri": "KHONG_MUC_NAO_DUNG",
+            "loiKhach": "Không mục nào đúng với hàng của tôi"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8504",
+          "8481",
+          "7307"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8481",
+          "7307"
+        ],
+        "biLoai": [
+          "8504"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8481|7307"
+        ]
+      }
+    },
+    {
+      "id": "gc-25",
+      "ten": "G13: khách bác nhóm vừa chọn ở câu cây biểu đầu tiên đúng lượt thứ 4 (hết lượt) -> chuyển chuyên gia lý do BAC_NHOM_NHAN_DANG",
+      "dauVao": {
+        "loiMoDau": "Khớp nối",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451",
+          "8418",
+          "8419",
+          "8421",
+          "8504",
+          "8481"
+        ],
+        "nhanDangNhom": true,
+        "loiThoatCayBieu": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "nhanDangNhom:8479|8451|8418|8419|8421",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "nhanDangNhom:8504|8481",
+            "giaTri": "NHOM_8504",
+            "loiKhach": "Biến thế điện"
+          },
+          {
+            "khoa": "chon_duoi_bieu_8504",
+            "giaTri": "KHONG_MUC_NAO_DUNG",
+            "loiKhach": "Không mục nào đúng với hàng của tôi"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451",
+          "8418",
+          "8419",
+          "8421",
+          "8504",
+          "8481"
+        ],
+        "soLanTruot": 2,
+        "conSong": [
+          "8481"
+        ],
+        "biLoai": [
+          "4016",
+          "8418",
+          "8419",
+          "8421",
+          "8422",
+          "8451",
+          "8479",
+          "8482",
+          "8484",
+          "8487",
+          "8504"
+        ],
+        "loiRa": "CHUYEN_GIA",
+        "lyDo": "BAC_NHOM_NHAN_DANG"
+      }
     }
   ],
   "phanChung": [
@@ -1127,6 +1254,12 @@
       "tuCa": "gc-22",
       "sua": "chốt thẳng mã 8 số sau khi ca đã đi qua câu hỏi mở Bước 0",
       "viPham": "CHOT_SAU_CAU_MO"
+    },
+    {
+      "id": "pc-21",
+      "tuCa": "gc-24",
+      "sua": "gán giu[] khác rỗng cho lựa chọn lối thoát câu cây biểu",
+      "viPham": "CAU_KHONG_HOP_LE"
     }
   ]
 }
