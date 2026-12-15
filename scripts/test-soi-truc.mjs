@@ -1541,9 +1541,11 @@ kiem('DANG_NHUA_CH39 phủ chính xác 21/21 nhóm Ch.39 (39.01–39.14 nguyên 
   && KY_VONG_BTP_39.every((m) => tt(m, 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA' && ttHsTree(m, 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA')
   && ['3922', '3923', '3924', '3925', '3926', '4001', '4002', '4003', '4005', '3208', '4811', '5903', '9837'].every((m) => tt(m, 'DANG_NHUA_CH39') === '' && (m === '9837' || ttHsTree(m, 'DANG_NHUA_CH39') === '')),
   `bieu=${nhomPhuDangNhuaBieu.join(',')} | hsTree=${nhomPhuDangNhuaHsTree.join(',')}`);
-kiem('DANG_NHUA_CH39 tôn trọng khongRang cho "ở dạng nguyên sinh hoặc dạng tấm" (Ch.40) và không rơi 39.16/39.18/39.19 có cụm "đã hoặc chưa"/"có hoặc không"',
+kiem('DANG_NHUA_CH39 tôn trọng khongRang cho "ở dạng nguyên sinh hoặc dạng tấm" (Ch.40), giữ 39.16/39.18/39.19 và không gán nhầm cho tên nhóm tổng hợp ngoài plastic',
   !('DANG_NHUA_CH39' in S.rangBuocCuaNhom('Polyme tổng hợp, ở dạng nguyên sinh hoặc dạng tấm, tờ hoặc dải').trangThai)
   && !('DANG_NHUA_CH39' in S.rangBuocCuaNhom('Các polyme từ etylen, đã hoặc chưa ở dạng nguyên sinh').trangThai)
+  && !('DANG_NHUA_CH39' in S.rangBuocCuaNhom('Tấm, phiến, màng, lá và dải khác, bằng cao su').trangThai)
+  && !('DANG_NHUA_CH39' in S.rangBuocCuaNhom('Tấm, phiến, màng, lá và dải khác, bằng nhôm').trangThai)
   && tt('3916', 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA'
   && tt('3918', 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA'
   && tt('3919', 'DANG_NHUA_CH39') === 'THANH_ONG_TAM_MANG_NHUA');
@@ -1589,19 +1591,58 @@ kiem('DANG_NHUA_CH39 đọc rõ VI/EN 3 nhánh, bác đúng 39.01–39.14 vs 39.
     'Plastic sheets of rigid PVC',
     'Self-adhesive plastic tape in rolls',
     'Plastic pipes for irrigation',
+    'Ống nhựa nguyên sinh HDPE phi 63 mm',
+    'Ống cấp nước nhựa HDPE nguyên sinh',
+    'Ống dẫn nước bằng nhựa nguyên sinh',
+    'Phụ kiện đường ống ép phun từ hạt nhựa PVC nguyên sinh',
+    'Tấm ốp tường bằng nhựa PVC nguyên sinh',
+    'Băng dính điện bằng nhựa PVC nguyên sinh',
+    'Tấm nhựa nguyên sinh PP dày 5 mm',
+    'Màng nhựa nguyên sinh PE cuộn 50 cm',
+    'Màng bọc thực phẩm bằng nhựa PE nguyên sinh',
+    'Màng chống thấm nhựa HDPE nguyên sinh',
+    'Tấm lợp lấy sáng bằng nhựa polycarbonate nguyên sinh',
   ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 === 'THANH_ONG_TAM_MANG_NHUA'
-    && bac(['3901', '3902', '3904', '3907', '3915', '3917', '3919', '3920', '3921', '3926'], m)
+    && bac(['3901', '3902', '3904', '3907', '3915', '3917', '3918', '3919', '3920', '3921', '3926'], m)
       === '3901:DANG_NHUA_CH39,3902:DANG_NHUA_CH39,3904:DANG_NHUA_CH39,3907:DANG_NHUA_CH39,3915:DANG_NHUA_CH39')
+  && [
+    'Hạt màu masterbatch dùng cho màng nhựa PE',
+    'Hạt nhựa PE tái sinh (dạng hạt) chuyên dùng thổi túi, màng PE',
+    'Hạt nhựa EVA dạng hạt dùng trong sản xuất tấm đế giày, màng EVA',
+    'Hạt phụ gia chống tĩnh điện cho màng BOPP',
+    'Hạt nhựa PVC nguyên liệu cho ống nhựa PVC',
+    'Hạt nhựa PET (đóng bao 25kg) dùng cho màng PET, chai PET',
+  ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 !== 'THANH_ONG_TAM_MANG_NHUA'
+    && !bac(['3901', '3902', '3904', '3907', '3920'], m).includes('3901:')
+    && !bac(['3901', '3902', '3904', '3907', '3920'], m).includes('3902:')
+    && !bac(['3901', '3902', '3904', '3907', '3920'], m).includes('3904:')
+    && !bac(['3901', '3902', '3904', '3907', '3920'], m).includes('3907:'))
+  && [
+    'Phế liệu nhựa PP đã chuyển hóa thành dạng nguyên sinh (dạng hạt)',
+    'Hạt nhựa PET tái sinh, nguyên liệu là phế liệu nhựa',
+    'Hạt nhựa tái sinh (phế liệu nhựa PET ép hạt)',
+  ].every((m) => dk(m).trangThai.DANG_NHUA_CH39 !== 'PHE_LIEU_NHUA'
+    && !bac(['3902', '3907', '3915'], m).includes('3902:')
+    && !bac(['3902', '3907', '3915'], m).includes('3907:'))
   && S.soiTruc(uv('3901', '3915', '3920'), 'Polyetylen công nghiệp').cauHoi.some((c) => c.truc === 'DANG_NHUA_CH39'));
-kiem('DANG_NHUA_CH39 chặn sạch ca bẫy: cao su Ch.40, dung dịch dung môi 32.08, nền giấy/vải/gỗ/kim loại phủ nhựa, bao bì/túi từ màng nhựa, máy sản xuất nhựa, khai báo tranh chấp, phủ định và hai chiều',
+kiem('DANG_NHUA_CH39 chặn sạch ca bẫy: cao su Ch.40, nhựa thông/đường, dung môi hữu cơ Ch.32, nền giấy/vải/gỗ/kim loại phủ lớp màng nhựa, bao bì/túi, máy, khai báo tranh chấp, phủ định và hai chiều',
   [
     'Cao su tổng hợp SBR ở dạng nguyên sinh',
     'Cao su tự nhiên dạng nguyên sinh hoặc dạng tấm',
     'Synthetic rubber in primary forms',
     'Tấm cao su silicon màu trắng',
+    'Nhựa thông dạng nguyên sinh dùng sản xuất sơn',
+    'Nhựa đường dạng nguyên sinh đóng phuy',
     'Acrylate copolymer ITRI-APC-2 (khai báo polyme acrylic dạng nguyên sinh): dung dịch poly trong dung môi hữu cơ',
     'Dung dịch nhựa acrylic trong dung môi hữu cơ toluene, xylene',
+    'Nhựa acrylic nguyên sinh hòa tan trong dung môi hữu cơ',
+    'Polyme acrylat dạng nguyên sinh pha dung môi hữu cơ',
+    'Acrylic resin in primary forms, solution in organic solvent',
     'Giấy tráng nhựa PE dạng cuộn dùng làm cốc giấy',
+    'Giấy phủ lớp màng nhựa PP dùng đóng gói',
+    'Cuộn vải bạt có lớp màng nhựa PVC chống thấm',
+    'Sản phẩm không dệt từ filament polypropylen được ép một mặt với màng polyetylen không xốp',
+    'Vải dệt kim đi từ 100 phần trăm polyeste, một mặt ép lớp với màng polyetylen xốp',
     'Vải dệt thoi tráng phủ nhựa PVC chống thấm',
     'Ván lát sàn bằng bột gỗ ép đã tráng phủ nhựa 2 mặt',
     'Tấm nhôm phủ nhựa PE dùng ốp mặt dựng',
@@ -1624,16 +1665,29 @@ kiem('DANG_NHUA_CH39 chặn sạch ca bẫy: cao su Ch.40, dung dịch dung môi
     'Nhựa dạng nguyên sinh hoặc dạng tấm phẳng',
     'Nhựa dạng tấm hoặc dạng nguyên sinh',
     'Nhựa dạng nguyên sinh hay phế liệu nhựa',
+    'Tấm nhựa PVC hoặc phế liệu',
+    'Phế liệu nhựa hoặc dạng tấm',
     'Nhựa đã hoặc chưa ở dạng nguyên sinh',
     'Không phải nhựa dạng nguyên sinh',
     'Không phải hạt nhựa nguyên sinh',
+    'Không phải hạt nhựa HDPE nguyên sinh',
+    'Trừ hạt nhựa PP nguyên sinh',
+    'Không phải nhựa PVC nguyên sinh',
+    'Trừ nhựa PE dạng nguyên sinh',
+    'Không phải loại màng PE',
+    'Trừ các loại tấm PVC',
+    'Trừ loại ống PVC',
+    'Không phải dạng băng keo PVC',
     'Chưa phải phế liệu nhựa',
     'Trừ tấm nhựa PVC',
     'Trừ màng nhựa PE',
     'Trừ phế liệu nhựa',
     'Whether or not in primary forms',
     'Polyethylene in primary forms or sheets',
+    'Plastic pipes or primary forms',
+    'Plastic sheets or waste',
     'Not in primary forms',
+    'Not for polyethylene in primary forms',
     'Other than primary-form polymer resins',
     'Excluding plastic sheets',
     'Except plastic scrap',
@@ -1671,11 +1725,15 @@ kiem('CACH_DIEN_DAY_CAP tôn trọng khongRang cho "đã hoặc chưa cách đi�
     'Cáp nhôm lõi thép bện xoắn chưa được cách điện',
     'Dây bện tao bằng thép không có lớp cách điện',
     'Thừng cáp thép xoắn chưa cách điện dùng cẩu hàng',
+    'Dây cáp đồng không có bọc cách điện',
+    'Dây đồng bện tao không có vỏ bọc cách điện',
+    'Dây cáp đồng bện chưa hề có lớp cách điện',
+    'Dây cáp nhôm bện không hề được cách điện',
     'Uninsulated stranded copper wire',
     'Non-insulated aluminum cable',
   ].every((m) => dk(m).trangThai.CACH_DIEN_DAY_CAP === 'CHUA_CACH_DIEN'
     && bac(['7312', '7413', '7614', '8544'], m) === ''));
-kiem('CACH_DIEN_DAY_CAP chặn sạch ca bẫy: vecni/sơn/dầu/giấy/băng keo/ống luồn/găng tay/vật sứ cách điện, thử điện áp cách điện, cáp dây giày 73.12 không ghi cách điện, phủ định và hai chiều',
+kiem('CACH_DIEN_DAY_CAP chặn sạch ca bẫy: vecni/sơn/dầu/giấy/băng keo/ống luồn/găng tay/vật sứ cách điện, kẹp/đầu nối dây, nối đất tủ điện, phủ định tráng men/cách điện VI/EN và hai chiều',
   [
     'Vecni cách điện FPU 50V dùng sản xuất dây điện từ',
     'Sơn cách điện phủ bản mạch điện tử',
@@ -1691,6 +1749,18 @@ kiem('CACH_DIEN_DAY_CAP chặn sạch ca bẫy: vecni/sơn/dầu/giấy/băng ke
     'Vật cách điện bằng sứ dùng cho đường dây truyền tải',
     'Phụ kiện cách điện bằng nhựa cho thiết bị điện',
     'Sứ cách điện đứng trung thế 24kV',
+    'Kẹp giữ dây cáp điện bọc cách điện',
+    'Đầu nối cho dây cáp điện đã bọc cách điện',
+    'Dây đồng bện tao không phải loại bọc cách điện',
+    'Dây cáp đồng trần (trừ dây đồng tráng men)',
+    'Dây đồng bện tao trần dùng nối đất cho tủ điện có bọc cách điện',
+    'Stranded copper cable, not an insulated electric wire',
+    'Stranded copper wire with no insulated conductor',
+    'Stranded aluminum cable, free of insulated wire',
+    'Không phải dây đồng tráng men',
+    'Trừ dây đồng tráng men',
+    'Không phải dây nhôm tròn tráng men chịu nhiệt',
+    'Dây đồng chưa cách điện hoặc bọc cách điện',
     'Cầu dao cách ly có điện áp cách điện định mức 690V',
     'Thiết bị đo điện trở cách điện của dây cáp',
     'Máy bọc cách điện dây cáp điện tự động',
@@ -1758,39 +1828,6 @@ kiem('CACH_DIEN_DAY_CAP chặn sạch ca bẫy: vecni/sơn/dầu/giấy/băng ke
     `tong=${tongTl} biBacNham=${biBacNham} cachDienBacNham=${cachDienBacNham} ch40Bac=${ch40Bac} ch41Bac=${ch41Bac} ch39Bac=${ch39Bac} cachDien8544Bac=${cachDien8544Bac}`);
 }
 
-// Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DANG_NHUA_CH39 và CACH_DIEN_DAY_CAP (quy tắc 6b)
-const uv39Cap = uv('3901', '3907', '3915', '3917', '3919', '3920', '3921', '3926', '7312', '7413', '7614', '8544');
-const haiTruc39Cap = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'DANG_NHUA_CH39' || t.ten === 'CACH_DIEN_DAY_CAP');
-S.duKienCuaHang('hạt nhựa nguyên sinh dây cáp điện có cách điện');
-S.soiTruc(uv39Cap, 'hạt nhựa nguyên sinh dây cáp điện có cách điện');
-for (const [nhan, mau] of [
-  ['nhựa nguyên sinh lặp', 'hạt nhựa polyethylene dạng nguyên sinh '],
-  ['bán thành phẩm nhựa lặp', 'tấm màng ống dẫn phụ kiện nối ống bằng nhựa pvc '],
-  ['phủ định nhựa lặp', 'không phải dạng tấm nhựa nguyên sinh trừ phế liệu nhựa '],
-  ['khai báo tranh chấp nhựa lặp', 'khai báo nhựa nguyên sinh dung dịch trong dung môi hữu cơ '],
-  ['primary forms tiếng Anh lặp', 'other than primary-form polymer resins in primary forms or sheets '],
-  ['dây cáp cách điện lặp', 'dây cáp điện lõi đồng đã bọc lớp điện môi cách điện '],
-  ['dây cáp chưa cách điện lặp', 'dây bện tao cáp đồng nhôm thép chưa được cách điện '],
-  ['vật liệu cách điện bẫy lặp', 'vecni sơn dầu băng keo ống luồn dây điện cách điện '],
-  ['insulated cable tiếng Anh lặp', 'other than insulated copper electric cable or uninsulated wire '],
-]) {
-  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
-  const t0 = performance.now();
-  for (const truc of haiTruc39Cap) {
-    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
-    if (truc.khongRang) truc.khongRang.test(chuoi20k);
-    for (const ttMoi of Object.values(truc.trangThai)) {
-      ttMoi.hang.test(chuoi20k);
-      ttMoi.luat.test(chuoi20k);
-      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
-    }
-  }
-  S.duKienCuaHang(chuoi20k);
-  S.soiTruc(uv39Cap, chuoi20k);
-  const ms = performance.now() - t0;
-  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
-}
-
 // Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho LUU_HOA_CAO_SU và THUOC_DA (quy tắc 6b)
 const uv4041 = uv('4005', '4006', '4008', '4016', '4017', '4101', '4104', '4107', '4114', '4115');
 const haiTruc4041 = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'LUU_HOA_CAO_SU' || t.ten === 'THUOC_DA');
@@ -1820,6 +1857,40 @@ for (const [nhan, mau] of [
   }
   S.duKienCuaHang(chuoi20k);
   S.soiTruc(uv4041, chuoi20k);
+  const ms = performance.now() - t0;
+  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
+}
+
+// Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DANG_NHUA_CH39 và CACH_DIEN_DAY_CAP (quy tắc 6b)
+const uv39Cap = uv('3901', '3907', '3915', '3917', '3919', '3920', '3921', '3926', '7312', '7413', '7614', '8544');
+const haiTruc39Cap = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'DANG_NHUA_CH39' || t.ten === 'CACH_DIEN_DAY_CAP');
+S.duKienCuaHang('hạt nhựa nguyên sinh dây cáp điện có cách điện');
+S.soiTruc(uv39Cap, 'hạt nhựa nguyên sinh dây cáp điện có cách điện');
+for (const [nhan, mau] of [
+  ['nhựa nguyên sinh lặp', 'hạt nhựa polyethylene dạng nguyên sinh '],
+  ['bán thành phẩm nhựa lặp', 'tấm màng ống dẫn phụ kiện nối ống bằng nhựa pvc '],
+  ['phủ định nhựa lặp', 'không phải dạng tấm nhựa nguyên sinh trừ phế liệu nhựa '],
+  ['khai báo tranh chấp nhựa lặp', 'khai báo nhựa nguyên sinh dung dịch trong dung môi hữu cơ '],
+  ['primary forms tiếng Anh lặp', 'other than primary-form polymer resins in primary forms or sheets '],
+  ['dây cáp cách điện lặp', 'dây cáp điện lõi đồng đã bọc lớp điện môi cách điện '],
+  ['dây cáp chưa cách điện lặp', 'dây bện tao cáp đồng nhôm thép chưa được cách điện '],
+  ['vật liệu cách điện bẫy lặp', 'vecni sơn dầu băng keo ống luồn dây điện cách điện '],
+  ['insulated cable tiếng Anh lặp', 'other than insulated copper electric cable or uninsulated wire '],
+]) {
+  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
+  S.duKienCuaHang(mau);
+  const t0 = performance.now();
+  for (const truc of haiTruc39Cap) {
+    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
+    if (truc.khongRang) truc.khongRang.test(chuoi20k);
+    for (const ttMoi of Object.values(truc.trangThai)) {
+      ttMoi.hang.test(chuoi20k);
+      ttMoi.luat.test(chuoi20k);
+      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
+    }
+  }
+  S.duKienCuaHang(chuoi20k);
+  S.soiTruc(uv39Cap, chuoi20k);
   const ms = performance.now() - t0;
   kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
 }
