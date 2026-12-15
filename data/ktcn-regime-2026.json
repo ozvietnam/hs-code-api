@@ -1,13 +1,20 @@
 {
-  "_comment": "Khung kiểm tra chuyên ngành (KTCN) hàng nhập khẩu từ 2026 + bảng văn bản danh mục CŨ đã/đang bị thay. Dùng cho lib/policy-regime.js: /api/tax gắn policyBasisReview khi ô chính sách (cs) còn dẫn căn cứ cũ. KHÔNG đổi mã HS: danh mục mới chưa có phụ lục mã HS gốc trong repo, nên chỉ báo 'căn cứ cũ, cần đối chiếu' — không tự khẳng định mã còn/không còn phải kiểm tra. Mức tin cậy: HIGH = nguồn trích nguyên văn/Công báo; MEDIUM = cùng bộ, cùng phạm vi, khung cũ đã hết hiệu lực nhưng chưa thấy điều khoản thay thế nguyên văn; LOW = chỉ là gợi ý đối chiếu.",
-  "version": "2026-10-04",
-  "asOf": "2026-10-04",
+  "_comment": "Khung kiểm tra chuyên ngành (KTCN) hàng nhập khẩu từ 2026 theo NĐ 37/2026/NĐ-CP và bảng văn bản danh mục CŨ đã/đang bị thay. Dùng cho lib/policy-regime.js: /api/tax gắn policyBasisReview khi ô chính sách (cs) còn dẫn căn cứ cũ. Đối chiếu ngày 16/12/2026 với sổ Nguồn A data/plhq-registry.json (bản chụp 2026-12-13, 3.551 văn bản) và chỉ mục mã HS data/plhq-hs-index.json (đã nạp 14/16 thông tư danh mục 2026; còn 01/2026/TT-BNNMT chưa có bảng mã và 22/2026/TT-BNNMT là thông tư phân cấp cơ quan kiểm tra không kèm phụ lục mã HS). KHÔNG tự sửa cột cs của biểu thuế. Mức tin cậy: HIGH = điều khoản thay thế/bãi bỏ nguyên văn trên Nguồn A (Công báo hoặc Cổng thông tin Chính phủ); MEDIUM = cùng bộ, cùng phạm vi, khung cũ đã hết hiệu lực nhưng chưa có điều khoản bãi bỏ đích danh số hiệu cũ; LOW = văn bản cũ vẫn còn hiệu lực song song hoặc cần đối chiếu thêm phạm vi.",
+  "version": "2026-12-16",
+  "asOf": "2026-12-16",
   "sources": [
+    {
+      "id": "oz-wiki-plhq-nguon-a",
+      "kind": "PRIMARY",
+      "titleVi": "Sổ đăng ký pháp luật hải quan oz-wiki-plhq (data/plhq-registry.json, bản chụp 2026-12-13, 3.551 văn bản bậc Nguồn A từ Công báo và Cổng thông tin Chính phủ)",
+      "url": "https://github.com/ozvietnam/oz-wiki-plhq",
+      "noteVi": "Nguồn đối chiếu chính thống (congbao.chinhphu.vn, vanban.chinhphu.vn, datafiles.chinhphu.vn) xác minh ngày ban hành, ngày hiệu lực, tình trạng hiệu lực và điều khoản bãi bỏ/thay thế nguyên văn cho toàn bộ 16 thông tư trong lists."
+    },
     {
       "id": "oz-ktcn-2026",
       "kind": "SECONDARY",
       "titleVi": "Bài 'Kiểm tra chuyên ngành hàng nhập khẩu năm 2026' (CEO gửi 04/10/2026, viết theo quy định hiệu lực tại 04/10/2026)",
-      "noteVi": "Nguồn thứ cấp có trích nguyên văn điều luật và tự đánh dấu chỗ 'chưa xác minh được'. Trước khi đổi chính sách theo mã HS phải đối chiếu bản gốc trên congbao.chinhphu.vn / vanban.chinhphu.vn."
+      "noteVi": "Nguồn tổng hợp ban đầu khi dựng khung 2026; mọi thông tin ngày hiệu lực, văn bản bị thay và mức xác minh đã được đối chiếu lại bằng bản gốc Nguồn A ngày 16/12/2026."
     }
   ],
   "framework": {
@@ -40,7 +47,7 @@
     "foodSafetyDecree": {
       "code": "15/2018/NĐ-CP",
       "status": "ACTIVE",
-      "noteVi": "Vẫn áp dụng tại 10/2026: Nghị định 46/2026/NĐ-CP (thay NĐ 15/2018) đang bị tạm ngưng hiệu lực theo Nghị quyết 09/2026/NQ-CP (04/02/2026) và Nghị quyết 15/2026/NQ-CP (06/4/2026). Kiểm tra ATTP: giảm/thông thường 03 ngày làm việc, chặt 07 ngày làm việc (Điều 16, 17, 19). 09 trường hợp miễn kiểm tra tại Điều 13."
+      "noteVi": "Vẫn áp dụng tại 12/2026: Nghị định 46/2026/NĐ-CP (thay NĐ 15/2018) đang bị tạm ngưng hiệu lực theo Nghị quyết 09/2026/NQ-CP (04/02/2026) và Nghị quyết 15/2026/NQ-CP (06/4/2026). Kiểm tra ATTP: giảm/thông thường 03 ngày làm việc, chặt 07 ngày làm việc (Điều 16, 17, 19). 09 trường hợp miễn kiểm tra tại Điều 13."
     },
     "expired": [
       {
@@ -93,8 +100,9 @@
       "replaces": [
         "41/2023/TT-BCT"
       ],
-      "verification": "SECONDARY",
-      "noteVi": "Bài ghi mức tin cậy 'trung bình đến cao' cho quan hệ thay thế."
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-33-2026-tt-bct-469965.htm",
+      "noteVi": "Đối chiếu Nguồn A (Công báo 469965 ngày 17/7/2026, vanban.chinhphu.vn docid=218710): CON_HIEU_LUC từ 01/7/2026, thay thế TT 41/2023/TT-BCT."
     },
     {
       "code": "28/2026/TT-BCT",
@@ -107,7 +115,8 @@
         "11/2022/TT-BCT"
       ],
       "verification": "PRIMARY_QUOTED",
-      "noteVi": "Công báo số 328 ngày 14/6/2026. TT 11/2022/TT-BCT hết hiệu lực từ 17/7/2026 (đã xác minh nguyên văn). Không dẫn QĐ 1182/QĐ-BCT (2021) nữa."
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-28-2026-tt-bct-469681.htm",
+      "noteVi": "Công báo số 328 ngày 14/6/2026. Điều 4 khoản 2 bãi bỏ khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP) của QĐ 1182/QĐ-BCT cùng TT 11/2022/TT-BCT từ 17/7/2026."
     },
     {
       "code": "36/2026/TT-BKHCN",
@@ -117,11 +126,17 @@
       "effectiveDate": "2026-07-01",
       "scopeVi": "Xăng, dầu diesel, LPG, đồ chơi trẻ em, thiết bị điện và điện tử gia dụng, dây cáp điện, aptomat; thiết bị đầu cuối di động, trạm gốc, thiết bị vô tuyến từ 60 mW, thiết bị phát thanh truyền hình",
       "replaces": [
+        "29/2025/TT-BKHCN",
+        "30/2011/TT-BTTTT",
+        "15/2018/TT-BTTTT",
+        "10/2020/TT-BTTTT",
+        "58/2015/TTLT-BCT-BKHCN",
         "01/2009/TT-BKHCN",
         "10/2024/TT-BKHCN"
       ],
-      "verification": "SECONDARY",
-      "noteVi": "Bãi bỏ TT 01/2009/TT-BKHCN; thay TT 10/2024/TT-BKHCN (tin cậy trung bình đến cao)."
+      "verification": "PRIMARY_QUOTED",
+      "url": "https://vanban.chinhphu.vn/?docid=218716&pageid=27160",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (36-bkhcn.signed.pdf): Điều 6 khoản 2 điểm a, b, c, d, đ, e thay thế 29/2025/TT-BKHCN, 30/2011/TT-BTTTT, 15/2018/TT-BTTTT, 10/2020/TT-BTTTT, 58/2015/TTLT-BCT-BKHCN và 01/2009/TT-BKHCN từ 01/7/2026; TT 10/2024/TT-BKHCN cũng hết hiệu lực từ 01/7/2026."
     },
     {
       "code": "41/2026/TT-BXD",
@@ -134,7 +149,8 @@
         "10/2024/TT-BXD"
       ],
       "verification": "PRIMARY_QUOTED",
-      "noteVi": "Công báo số 404 ngày 17/7/2026."
+      "url": "https://vanban.chinhphu.vn/?docid=218644&pageid=27160",
+      "noteVi": "Công báo số 404 ngày 17/7/2026. Điều 18 khoản 3 bãi bỏ toàn bộ Thông tư 10/2024/TT-BXD từ 01/7/2026."
     },
     {
       "code": "49/2026/TT-BXD",
@@ -147,8 +163,9 @@
         "12/2022/TT-BGTVT",
         "62/2024/TT-BGTVT"
       ],
-      "verification": "SECONDARY",
-      "noteVi": "Cơ quan: Cục Đăng kiểm Việt Nam."
+      "verification": "PRIMARY_QUOTED",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/49-bxd.signed.pdf",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (49-bxd.signed.pdf): Điều 6 khoản 3 điểm a, b, c bãi bỏ 12/2022/TT-BGTVT, 62/2024/TT-BGTVT và Chương X, Phụ lục II, III của 71/2025/TT-BXD từ 01/7/2026. Cơ quan: Cục Đăng kiểm Việt Nam."
     },
     {
       "code": "27/2026/TT-BNNMT",
@@ -157,40 +174,73 @@
       "issuedDate": "2026-06-30",
       "effectiveDate": "2026-07-01",
       "scopeVi": "Rủi ro cao: thuốc bảo vệ thực vật, thuốc trừ chuột/nấm/cỏ, chất điều hoà sinh trưởng, chế phẩm diệt khuẩn nông nghiệp. Rủi ro trung bình: thức ăn chăn nuôi, phân bón, giống cây trồng, thuỷ sản, vật tư nông nghiệp khác",
-      "replaces": [],
+      "replaces": [
+        "16/2021/TT-BNNPTNT"
+      ],
       "verification": "PRIMARY_QUOTED",
-      "noteVi": "Công báo số 411 ngày 18/7/2026. Không bao gồm kiểm dịch động vật/thực vật/thuỷ sản (theo pháp luật kiểm dịch riêng)."
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-27-2026-tt-bnnmt-469989.htm",
+      "noteVi": "Công báo số 411 ngày 18/7/2026. Điều 6 khoản 2 bãi bỏ 16/2021/TT-BNNPTNT; Điều 6 khoản 3 bãi bỏ quy định kiểm tra chất lượng tại Phụ lục II và III của 01/2024/TT-BNNPTNT từ 01/7/2026; được sửa đổi, bổ sung bởi TT 44/2026/TT-BNNMT từ 09/10/2026. Không bao gồm kiểm dịch động vật/thực vật/thuỷ sản."
+    },
+    {
+      "code": "44/2026/TT-BNNMT",
+      "ministry": "BNNMT",
+      "kind": "QUALITY_RISK",
+      "issuedDate": "2026-10-09",
+      "effectiveDate": "2026-10-09",
+      "scopeVi": "Sửa đổi, bổ sung một số điều của Thông tư 27/2026/TT-BNNMT về Danh mục sản phẩm, hàng hóa có mức độ rủi ro trung bình, mức độ rủi ro cao thuộc trách nhiệm quản lý của Bộ Nông nghiệp và Môi trường",
+      "replaces": [],
+      "amends": [
+        "27/2026/TT-BNNMT"
+      ],
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219929&classid=1",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (44-bnnmt.signed.pdf, vanban.chinhphu.vn docid=219929): ban hành và có hiệu lực từ 09/10/2026, sửa đổi, bổ sung TT 27/2026/TT-BNNMT."
     },
     {
       "code": "22/2026/TT-BNNMT",
       "ministry": "BNNMT",
       "kind": "FOOD_SAFETY_AGENCY",
       "issuedDate": "2026-05-19",
-      "effectiveDate": "2026-09-01",
-      "scopeVi": "Cơ quan kiểm tra nhà nước về ATTP hàng nhập khẩu thuộc Bộ NN&MT: cơ quan do Chủ tịch UBND cấp tỉnh giao hoặc chỉ định, thay Cục Thú y và Cục Bảo vệ thực vật (khoản 1, 2 Điều 3)",
+      "effectiveDate": "2026-05-19",
+      "scopeVi": "Phân cấp, cắt giảm thủ tục và chỉ định cơ quan kiểm tra nhà nước về ATTP hàng nhập khẩu thuộc Bộ NN&MT (cơ quan do Chủ tịch UBND cấp tỉnh giao/chỉ định, thay Cục Thú y và Cục Bảo vệ thực vật); Điều 15 sửa đổi TT 01/2026/TT-BNNMT",
       "replaces": [],
-      "verification": "PRIMARY_QUOTED"
+      "verification": "PRIMARY_QUOTED",
+      "url": "https://vanban.chinhphu.vn/?classid=1&docid=218174&pageid=27160",
+      "noteVi": "Đối chiếu Nguồn A (vanban.chinhphu.vn docid=218174 và 67/2026/VBHN-BNNMT): ban hành và có hiệu lực từ 19/05/2026 (sửa ngày cũ 01/09/2026); không kèm phụ lục mã HS."
     },
     {
       "code": "01/2026/TT-BNNMT",
       "ministry": "BNNMT",
       "kind": "QUARANTINE",
-      "issuedDate": null,
+      "issuedDate": "2026-01-01",
       "effectiveDate": "2026-01-01",
-      "scopeVi": "Danh mục động vật, sản phẩm động vật trên cạn thuộc diện phải kiểm dịch và miễn kiểm dịch, kèm trình tự thủ tục (VBHN 67/VBHN-BNNMT năm 2026). Cơ quan: Cục Chăn nuôi và Thú y",
-      "replaces": [],
-      "verification": "SECONDARY"
+      "scopeVi": "Danh mục động vật, sản phẩm động vật trên cạn thuộc diện phải kiểm dịch và miễn kiểm dịch, kèm trình tự thủ tục (hợp nhất tại 67/2026/VBHN-BNNMT ngày 12/6/2026). Cơ quan: Cục Chăn nuôi và Thú y",
+      "replaces": [
+        "25/2016/TT-BNNPTNT",
+        "35/2018/TT-BNNPTNT",
+        "09/2022/TT-BNNPTNT",
+        "04/2024/TT-BNNPTNT",
+        "28/2025/TT-BNNMT"
+      ],
+      "verification": "PRIMARY_QUOTED",
+      "url": "https://vanban.chinhphu.vn/?docid=216592&pageid=27160",
+      "noteVi": "Đối chiếu Nguồn A (vanban.chinhphu.vn docid=216592 và 67/2026/VBHN-BNNMT): khoản 2 Điều 30 thay thế 25/2016, 35/2018, 09/2022, 04/2024/TT-BNNPTNT và 28/2025/TT-BNNMT từ 01/01/2026; được sửa bởi Điều 15 TT 22/2026/TT-BNNMT."
     },
     {
       "code": "16/2026/TT-BNV",
       "ministry": "BNV",
       "kind": "QUALITY_RISK",
-      "issuedDate": null,
+      "issuedDate": "2026-07-28",
       "effectiveDate": "2026-07-28",
       "scopeVi": "18 nhóm, 08 nhóm rủi ro cao: thang máy, cần trục, cầu trục, vận thăng, nồi hơi và thiết bị áp lực, thiết bị nâng, phương tiện bảo vệ cá nhân, thiết bị hàn",
-      "replaces": [],
-      "verification": "SECONDARY",
-      "noteVi": "Văn bản bị thay: CHƯA XÁC MINH (bài không khẳng định thay TT 01/2021/TT-BLĐTBXH)."
+      "replaces": [
+        "01/2021/TT-BLĐTBXH",
+        "26/2018/TT-BLĐTBXH",
+        "13/2024/TT-BLĐTBXH"
+      ],
+      "verification": "PRIMARY_QUOTED",
+      "url": "https://vanban.chinhphu.vn/?docid=219023&pageid=27160",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (16-bnv.signed.pdf, vanban.chinhphu.vn docid=219023): Điều 7 khoản 2 điểm a, b, c, d thay thế 01/2021/TT-BLĐTBXH, 26/2018/TT-BLĐTBXH, 13/2024/TT-BLĐTBXH và bãi bỏ Điều 16 TT 09/2025/TT-BNV từ 28/7/2026."
     },
     {
       "code": "125/2026/TT-BCA",
@@ -200,19 +250,21 @@
       "effectiveDate": "2026-07-01",
       "scopeVi": "Phương tiện phòng cháy chữa cháy và cứu nạn cứu hộ (8 sản phẩm), thiết bị an toàn giao thông, thiết bị giám sát an ninh công cộng",
       "replaces": [],
-      "verification": "SECONDARY",
-      "noteVi": "Nền: Luật 55/2024/QH15. Tem kiểm định cũ hết 30/6/2026. Thời hạn thủ tục: chưa xác minh."
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-125-2026-tt-bca-470259/67719.htm",
+      "noteVi": "Đối chiếu Nguồn A (Công báo 470259 ngày 20/8/2026): CON_HIEU_LUC từ 01/7/2026 trên nền Luật 55/2024/QH15 và NĐ 37/2026/NĐ-CP; riêng QĐ 8378/QĐ-BCA đã bị bãi bỏ bởi QĐ 4814/QĐ-BCA từ 28/7/2026."
     },
     {
       "code": "126/2026/TT-BQP",
       "ministry": "BQP",
       "kind": "QUALITY_RISK",
-      "issuedDate": null,
+      "issuedDate": "2026-09-02",
       "effectiveDate": "2026-09-02",
       "scopeVi": "Sản phẩm mật mã dân sự rủi ro cao. Cơ quan: Ban Cơ yếu Chính phủ",
       "replaces": [],
-      "verification": "SECONDARY",
-      "noteVi": "Chuyển tiếp 24 tháng cho sản phẩm đã cấp phép."
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://vanban.chinhphu.vn/?docid=219388&pageid=27160",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (126-bqp.signed.pdf, vanban.chinhphu.vn docid=219388): ban hành và có hiệu lực từ 02/9/2026; chuyển tiếp 24 tháng cho sản phẩm đã cấp phép."
     },
     {
       "code": "24/2026/TT-BYT",
@@ -220,9 +272,13 @@
       "kind": "QUALITY_RISK",
       "issuedDate": "2026-06-30",
       "effectiveDate": "2026-07-01",
-      "scopeVi": "Mức độ rủi ro và biện pháp quản lý thiết bị y tế; sửa TT 05/2022/TT-BYT",
-      "replaces": [],
-      "verification": "SECONDARY"
+      "scopeVi": "Mức độ rủi ro và biện pháp quản lý thiết bị y tế; Điều 3 sửa đổi Điều 8 TT 05/2022/TT-BYT",
+      "replaces": [
+        "59/2025/TT-BYT"
+      ],
+      "verification": "PRIMARY_QUOTED",
+      "url": "https://vanban.chinhphu.vn/?docid=218703&pageid=27160",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (24-byt.signed.pdf, vanban.chinhphu.vn docid=218703): Điều 4 khoản 2 bãi bỏ TT 59/2025/TT-BYT từ 01/7/2026; Điều 3 sửa Điều 8 (lộ trình kiểm định) của TT 05/2022/TT-BYT."
     },
     {
       "code": "26/2026/TT-BYT",
@@ -232,7 +288,9 @@
       "effectiveDate": "2026-07-01",
       "scopeVi": "Dược liệu, thuốc cổ truyền — rủi ro trung bình",
       "replaces": [],
-      "verification": "SECONDARY"
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://vanban.chinhphu.vn/?docid=218705&pageid=27160",
+      "noteVi": "Đối chiếu Nguồn A (vanban.chinhphu.vn docid=218705, 26-byt-kem.pdf): CON_HIEU_LUC từ 01/7/2026."
     },
     {
       "code": "27/2026/TT-BYT",
@@ -242,7 +300,9 @@
       "effectiveDate": "2026-07-01",
       "scopeVi": "Thực phẩm; dụng cụ chứa đựng, vật liệu bao gói tiếp xúc trực tiếp với thực phẩm — rủi ro trung bình, 8 nhóm (Công văn 1913/ATTP-KN hướng dẫn)",
       "replaces": [],
-      "verification": "SECONDARY"
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://vanban.chinhphu.vn/?docid=218706&pageid=27160",
+      "noteVi": "Đối chiếu PDF ký số Nguồn A (27-byt.signed.pdf, vanban.chinhphu.vn docid=218706): CON_HIEU_LUC từ 01/7/2026; bảng mã HS trong plhq-hs-index đã được xác minh bản gốc."
     },
     {
       "code": "28/2026/TT-BYT",
@@ -252,8 +312,9 @@
       "effectiveDate": "2026-07-01",
       "scopeVi": "Thuốc hoá dược, thuốc dược liệu, vắc xin, sinh phẩm, nguyên liệu làm thuốc — PL I rủi ro cao (10 nhóm), PL II rủi ro trung bình",
       "replaces": [],
-      "verification": "UNVERIFIED",
-      "noteVi": "Bài chỉ tìm được nguồn thứ cấp, chưa có trang gốc — kiểm lại với Bộ Y tế trước khi dùng."
+      "verification": "PRIMARY_VERIFIED",
+      "url": "https://vanban.chinhphu.vn/?classid=1&docid=218707&pageid=27160",
+      "noteVi": "Đã xác minh bản gốc Nguồn A (vanban.chinhphu.vn docid=218707, 28-byt.signed.pdf): CON_HIEU_LUC từ 01/7/2026 (gỡ trạng thái UNVERIFIED trước đây)."
     }
   ],
   "superseded": [
@@ -270,7 +331,7 @@
         "28/2026/TT-BCT"
       ],
       "effectiveFrom": "2026-07-17",
-      "noteVi": "Danh mục KT ATTP của Bộ Công Thương nay là TT 28/2026/TT-BCT (hiệu lực 17/7/2026). Mã này nằm trong danh mục cũ; chưa đối chiếu với phụ lục mã HS của TT 28/2026."
+      "noteVi": "Điều 4 khoản 2 TT 28/2026/TT-BCT (Công báo 328 ngày 14/6/2026) bãi bỏ Phụ lục 2 QĐ 1182/QĐ-BCT và TT 11/2022/TT-BCT từ 17/7/2026. Đối chiếu mã HS theo bảng TT 28/2026/TT-BCT."
     },
     {
       "id": "bct-nhom2-1182-pl1",
@@ -284,7 +345,7 @@
         "33/2026/TT-BCT"
       ],
       "effectiveFrom": "2026-07-01",
-      "noteVi": "Khung 'nhóm 2' hết hiệu lực từ 01/7/2026; danh mục rủi ro trung bình/cao của Bộ Công Thương nay là TT 33/2026/TT-BCT (hoá chất, nồi hơi, bình áp lực, chai LPG, thiết bị điện-điện tử, hiệu suất năng lượng). Cần đối chiếu mã với phụ lục TT 33/2026."
+      "noteVi": "Khung 'nhóm 2' (NĐ 132/2008, NĐ 74/2018) hết hiệu lực từ 01/7/2026; danh mục rủi ro trung bình/cao của Bộ Công Thương nay là TT 33/2026/TT-BCT (hoá chất, nồi hơi, bình áp lực, chai LPG, thiết bị điện-điện tử, hiệu suất năng lượng). Cần đối chiếu mã với phụ lục TT 33/2026/TT-BCT."
     },
     {
       "id": "bgtvt-12-2022",
@@ -299,7 +360,36 @@
         "49/2026/TT-BXD"
       ],
       "effectiveFrom": "2026-07-01",
-      "noteVi": "Bộ GTVT đã nhập vào Bộ Xây dựng; danh mục phương tiện giao thông nay là TT 49/2026/TT-BXD (rủi ro cao: ô tô, mô tô, xe gắn máy, xe bốn bánh có động cơ; rủi ro trung bình: phụ tùng, thiết bị GTVT, đường sắt). Chưa đối chiếu phụ lục mã HS."
+      "noteVi": "Điều 6 khoản 3 điểm a, b TT 49/2026/TT-BXD bãi bỏ TT 12/2022/TT-BGTVT và TT 62/2024/TT-BGTVT từ 01/7/2026 (Bộ GTVT đã nhập vào Bộ Xây dựng). Đối chiếu danh mục rủi ro phương tiện giao thông tại TT 49/2026/TT-BXD."
+    },
+    {
+      "id": "bxd-10-2024",
+      "patterns": [
+        "\\b10/2024/TT-BXD"
+      ],
+      "labelVi": "Danh mục vật liệu xây dựng nhóm 2 cũ của Bộ Xây dựng (TT 10/2024/TT-BXD)",
+      "relation": "REPLACED",
+      "confidence": "HIGH",
+      "replacedBy": [
+        "41/2026/TT-BXD"
+      ],
+      "effectiveFrom": "2026-07-01",
+      "noteVi": "Điều 18 khoản 3 TT 41/2026/TT-BXD (Công báo số 404 ngày 17/7/2026) bãi bỏ toàn bộ TT 10/2024/TT-BXD từ 01/7/2026. Đối chiếu mức rủi ro vật liệu xây dựng theo phụ lục TT 41/2026/TT-BXD."
+    },
+    {
+      "id": "bkhcn-29-2025",
+      "patterns": [
+        "\\b29/2025/TT-BKHCN",
+        "\\b01/2009/TT-BKHCN"
+      ],
+      "labelVi": "Danh mục hàng hoá nhóm 2 CNTT-viễn thông và chất lượng cũ của Bộ KH&CN (TT 29/2025/TT-BKHCN, TT 01/2009/TT-BKHCN)",
+      "relation": "REPLACED",
+      "confidence": "HIGH",
+      "replacedBy": [
+        "36/2026/TT-BKHCN"
+      ],
+      "effectiveFrom": "2026-07-01",
+      "noteVi": "Điều 6 khoản 2 điểm a và điểm e TT 36/2026/TT-BKHCN (36-bkhcn.signed.pdf) thay thế trực tiếp TT 29/2025/TT-BKHCN và TT 01/2009/TT-BKHCN từ 01/7/2026. Đối chiếu mức rủi ro trung bình/cao theo phụ lục TT 36/2026/TT-BKHCN."
     },
     {
       "id": "bkhcn-nhom2",
@@ -307,18 +397,16 @@
         "\\b2711/(?:2022/)?QD-BKHCN",
         "\\b366/QD-BKHCN",
         "\\b367/QD-BH?KCN",
-        "\\b29/2025/TT-BKHCN",
-        "\\b10/2024/TT-BKHCN",
-        "\\b01/2009/TT-BKHCN"
+        "\\b10/2024/TT-BKHCN"
       ],
-      "labelVi": "Danh mục 'nhóm 2' / hợp quy cũ của Bộ KH&CN",
+      "labelVi": "Danh mục 'nhóm 2' / hợp quy cũ của Bộ KH&CN (QĐ 2711/2022, QĐ 366, QĐ 367, TT 10/2024)",
       "relation": "LIKELY_REPLACED",
       "confidence": "MEDIUM",
       "replacedBy": [
         "36/2026/TT-BKHCN"
       ],
       "effectiveFrom": "2026-07-01",
-      "noteVi": "Khung 'nhóm 2' (NĐ 132/2008, NĐ 74/2018) hết hiệu lực từ 01/7/2026; danh mục rủi ro mới của Bộ KH&CN là TT 36/2026/TT-BKHCN. Hàng rủi ro trung bình chỉ công bố hợp quy, rủi ro cao mới đăng ký kiểm tra. Cần đối chiếu mã với phụ lục TT 36/2026."
+      "noteVi": "Khung 'nhóm 2' (NĐ 132/2008, NĐ 74/2018) hết hiệu lực từ 01/7/2026; danh mục rủi ro mới của Bộ KH&CN là TT 36/2026/TT-BKHCN. Hàng rủi ro trung bình chỉ công bố hợp quy, rủi ro cao mới đăng ký kiểm tra. Cần đối chiếu mã với phụ lục TT 36/2026/TT-BKHCN."
     },
     {
       "id": "bca-nhom2",
@@ -333,7 +421,7 @@
         "125/2026/TT-BCA"
       ],
       "effectiveFrom": "2026-07-01",
-      "noteVi": "Danh mục rủi ro mới của Bộ Công an là TT 125/2026/TT-BCA (PCCC & cứu nạn cứu hộ, thiết bị an toàn giao thông, giám sát an ninh). Tem kiểm định cũ hết 30/6/2026. Cần đối chiếu mã."
+      "noteVi": "Danh mục rủi ro mới của Bộ Công an là TT 125/2026/TT-BCA (hiệu lực 01/7/2026, Công báo 470259 ngày 20/8/2026); riêng QĐ 8378/QĐ-BCA đã bị bãi bỏ bởi QĐ 4814/QĐ-BCA từ 28/7/2026. QĐ 6266 và QĐ 9981 chưa có đủ PDF gốc xác nhận bãi bỏ tường minh trên sổ Nguồn A — đối chiếu bảng mã HS của TT 125/2026/TT-BCA."
     },
     {
       "id": "bct-hsnl-1725",
@@ -347,21 +435,21 @@
         "33/2026/TT-BCT"
       ],
       "effectiveFrom": "2026-07-01",
-      "noteVi": "Danh mục rủi ro của Bộ Công Thương (TT 33/2026/TT-BCT) có nhóm hiệu suất năng lượng. Cần đối chiếu mã với phụ lục TT 33/2026."
+      "noteVi": "Sổ Nguồn A (đối chiếu 04/12/2026) ghi QĐ 1725/QĐ-BCT vẫn CON_HIEU_LUC cho danh mục dán nhãn năng lượng; tuy nhiên cơ chế kiểm tra chuyên ngành chất lượng khi nhập khẩu từ 01/7/2026 chuyển sang khung rủi ro NĐ 37/2026/NĐ-CP và nhóm hiệu suất năng lượng tại TT 33/2026/TT-BCT — cần đối chiếu cả hai văn bản."
     },
     {
       "id": "bldtbxh-01-2021",
       "patterns": [
         "\\b01/2021/TT-BLDTBXH"
       ],
-      "labelVi": "Danh mục an toàn lao động của Bộ LĐ-TB&XH (TT 01/2021/TT-BLĐTBXH)",
-      "relation": "REVIEW",
-      "confidence": "LOW",
+      "labelVi": "Danh mục an toàn lao động của Bộ LĐ-TB&XH cũ (TT 01/2021/TT-BLĐTBXH)",
+      "relation": "REPLACED",
+      "confidence": "HIGH",
       "replacedBy": [
         "16/2026/TT-BNV"
       ],
       "effectiveFrom": "2026-07-28",
-      "noteVi": "Bộ LĐ-TB&XH đã giải thể, quản lý an toàn lao động chuyển về Bộ Nội vụ; danh mục rủi ro mới là TT 16/2026/TT-BNV (hiệu lực 28/7/2026). CHƯA XÁC MINH TT 16/2026 thay TT 01/2021 — hỏi Bộ Nội vụ trước khi đổi."
+      "noteVi": "Điều 7 khoản 2 điểm a TT 16/2026/TT-BNV (16-bnv.signed.pdf, hiệu lực 28/7/2026) thay thế trực tiếp TT 01/2021/TT-BLĐTBXH (Bộ LĐ-TB&XH đã chuyển quản lý an toàn lao động về Bộ Nội vụ). Đối chiếu bảng mã HS rủi ro trung bình/cao theo phụ lục TT 16/2026/TT-BNV."
     },
     {
       "id": "byt-15-2024",
@@ -375,7 +463,7 @@
         "27/2026/TT-BYT"
       ],
       "effectiveFrom": "2026-07-01",
-      "noteVi": "Kiểm tra ATTP vẫn theo NĐ 15/2018/NĐ-CP. Bộ Y tế ra thêm TT 27/2026/TT-BYT (thực phẩm, bao gói tiếp xúc thực phẩm — rủi ro trung bình). Chưa thấy nguồn nói TT 27/2026 thay TT 15/2024 — cần đối chiếu."
+      "noteVi": "Sổ Nguồn A xác nhận TT 15/2024/TT-BYT vẫn CON_HIEU_LUC (kiểm tra ATTP vẫn theo NĐ 15/2018/NĐ-CP do NĐ 46/2026 tạm ngưng). Bộ Y tế ban hành song song TT 27/2026/TT-BYT (rủi ro trung bình, hiệu lực 01/7/2026) — cần đối chiếu cả hai danh mục."
     },
     {
       "id": "bnnptnt-m1-kiem-dich",
@@ -389,7 +477,7 @@
         "01/2026/TT-BNNMT"
       ],
       "effectiveFrom": "2026-01-01",
-      "noteVi": "TT 01/2026/TT-BNNMT (hiệu lực 01/01/2026) ban hành lại danh mục động vật, sản phẩm động vật trên cạn phải kiểm dịch / miễn kiểm dịch; cơ quan là Cục Chăn nuôi và Thú y. Cần đối chiếu bảng mã HS."
+      "noteVi": "TT 01/2026/TT-BNNMT (hiệu lực 01/01/2026, hợp nhất tại 67/2026/VBHN-BNNMT) thay thế TT 25/2016/TT-BNNPTNT về danh mục động vật, sản phẩm động vật trên cạn phải kiểm dịch; còn TT 01/2024/TT-BNNPTNT mang trạng thái HET_HIEU_LUC_MOT_PHAN (Điều 6 khoản 3 TT 27/2026/TT-BNNMT chỉ bãi bỏ quy định kiểm tra chất lượng Phụ lục II và III). Cần đối chiếu bảng mã HS kiểm dịch hiện hành."
     }
   ]
 }

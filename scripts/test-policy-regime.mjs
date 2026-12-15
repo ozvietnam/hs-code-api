@@ -16,6 +16,7 @@ process.env.HS_ACCESS_LOG = '0';
 const { policyBasisReview, regimeStatusForCode, regimeSummary } = require('../lib/policy-regime.js');
 const { allDocuments, lookup: lookupPlhq, registryReview, evaluateStatusAt, tinhTrangTaiNgay, searchByTen, khoa, trichSoHieu } = require('../lib/plhq-registry.js');
 const { mapTaxLookup } = require('../lib/tax-mapper.js');
+const { buildTaxLookup } = require('../lib/tax-lookup.js');
 const { taxData } = require('../lib/data.js');
 const regime = require('../data/ktcn-regime-2026.json');
 const procedures = require('../data/policy-procedures.json');
@@ -46,7 +47,64 @@ check('trước 17/7/2026 → UPCOMING + NEEDS_REVIEW', early?.items[0].relation
 check('M12 (nguồn gen cây trồng) không khớp M1 kiểm dịch', policyBasisReview('Nguồn gen cây trồng cấm XK (01/2024/TT-BNNPTNT M12)') === null);
 check('văn bản không thuộc diện thay → null', policyBasisReview('Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I)') === null);
 check('cs trống → null', policyBasisReview('') === null && !('policyBasisReview' in mapTaxLookup('87032359')));
-check('BLĐTBXH viết có Đ vẫn khớp', policyBasisReview('SPHH phải KTNN về CL khi NK (01/2021/TT-BLĐTBXH)')?.items[0].confidence === 'LOW');
+const pb012021 = policyBasisReview('SPHH phải KTNN về CL khi NK (01/2021/TT-BLĐTBXH)', { asOf: '2026-12-16' });
+const pb012021Truoc = policyBasisReview('SPHH phải KTNN về CL khi NK (01/2021/TT-BLĐTBXH)', { asOf: '2026-07-20' });
+check('BLĐTBXH viết có Đ khớp bldtbxh-01-2021 REPLACED/HIGH (16/2026/TT-BNV từ 2026-07-28); trước mốc trả UPCOMING',
+  pb012021?.status === 'OUTDATED_BASIS'
+  && pb012021.items[0].id === 'bldtbxh-01-2021'
+  && pb012021.items[0].relation === 'REPLACED'
+  && pb012021.items[0].confidence === 'HIGH'
+  && pb012021.items[0].effectiveFrom === '2026-07-28'
+  && pb012021.items[0].replacedBy[0].code === '16/2026/TT-BNV'
+  && pb012021Truoc?.status === 'NEEDS_REVIEW'
+  && pb012021Truoc.items[0].relation === 'UPCOMING',
+  JSON.stringify({ pb012021, pb012021Truoc }));
+
+// 4b. Đồng bộ Nguồn A #3123 A2: version/asOf 2026-12-16, đủ 16 thông tư (kèm 44/2026/TT-BNNMT), không còn null issuedDate/UNVERIFIED/thiếu URL
+check('ktcn-regime-2026.json cập nhật version/asOf=2026-12-16, đủ 16 danh mục Nguồn A, 0 null issuedDate, 0 UNVERIFIED, 22/2026 hiệu lực 2026-05-19',
+  regime.version === '2026-12-16'
+  && regime.asOf === '2026-12-16'
+  && regime.lists.length >= 16
+  && regime.lists.some((l) => l.code === '44/2026/TT-BNNMT' && l.effectiveDate === '2026-10-09')
+  && regime.lists.find((l) => l.code === '22/2026/TT-BNNMT')?.effectiveDate === '2026-05-19'
+  && regime.lists.find((l) => l.code === '28/2026/TT-BYT')?.verification === 'PRIMARY_VERIFIED'
+  && regime.lists.every((l) => Boolean(l.issuedDate) && Boolean(l.url) && ['PRIMARY_QUOTED', 'PRIMARY_VERIFIED'].includes(l.verification)),
+  JSON.stringify({
+    version: regime.version,
+    asOf: regime.asOf,
+    listsCount: regime.lists.length,
+    badLists: regime.lists.filter((l) => !l.issuedDate || !l.url || !['PRIMARY_QUOTED', 'PRIMARY_VERIFIED'].includes(l.verification)).map((l) => l.code),
+  }));
+
+// 4c. Quy tắc bxd-10-2024 (41/2026/TT-BXD) và tách bkhcn-29-2025 (36/2026/TT-BKHCN) mức REPLACED/HIGH + bảo toàn #3084 trên 84145199
+const pb102024 = policyBasisReview('SPHH VLXD nhóm 2 (10/2024/TT-BXD) KTCL sau TQ', { asOf: '2026-12-16' });
+const pb102024Truoc = policyBasisReview('SPHH VLXD nhóm 2 (10/2024/TT-BXD) KTCL sau TQ', { asOf: '2026-06-15' });
+const reg102024 = regimeStatusForCode('10/2024/TT-BXD', { asOf: '2026-12-16' });
+check('bxd-10-2024: 10/2024/TT-BXD khớp quy tắc hs-code-api REPLACED/HIGH -> 41/2026/TT-BXD; CA NGƯỢC trước 2026-07-01 -> UPCOMING',
+  pb102024?.status === 'OUTDATED_BASIS'
+  && pb102024.items[0].id === 'bxd-10-2024'
+  && pb102024.items[0].source === 'hs-code-api'
+  && pb102024.items[0].relation === 'REPLACED'
+  && pb102024.items[0].confidence === 'HIGH'
+  && pb102024.items[0].replacedBy[0].code === '41/2026/TT-BXD'
+  && reg102024?.ruleId === 'bxd-10-2024'
+  && reg102024?.relation === 'REPLACED'
+  && pb102024Truoc?.status === 'NEEDS_REVIEW'
+  && pb102024Truoc.items[0].relation === 'UPCOMING',
+  JSON.stringify({ pb102024, reg102024, pb102024Truoc }));
+
+const pb292025 = policyBasisReview('SPHH CNTT-VT (29/2025/TT-BKHCN-PL1)', { asOf: '2026-12-16' });
+const pb2711 = policyBasisReview('Hàng hóa nhóm 2 (2711/QĐ-BKHCN 2022)', { asOf: '2026-12-16' });
+const lk84145199 = buildTaxLookup('84145199', { origin: 'CN' });
+check('bkhcn-29-2025 tách REPLACED/HIGH (29/2025 -> 36/2026); 2711 giữ LIKELY_REPLACED/MEDIUM; 84145199 bảo toàn policyLevel=NOTICE (#3084)',
+  pb292025?.items?.[0]?.id === 'bkhcn-29-2025'
+  && pb292025.items[0].relation === 'REPLACED'
+  && pb292025.items[0].confidence === 'HIGH'
+  && pb2711?.items?.[0]?.id === 'bkhcn-nhom2'
+  && pb2711.items[0].relation === 'LIKELY_REPLACED'
+  && pb2711.items[0].confidence === 'MEDIUM'
+  && lk84145199.policyLevel === 'NOTICE',
+  JSON.stringify({ pb292025: pb292025?.items?.[0], pb2711: pb2711?.items?.[0], level84145199: lk84145199.policyLevel }));
 
 // 5. Trích dẫn pháp luật trong warnings gắn trạng thái khung 2026
 const car = mapTaxLookup('84281031');
