@@ -446,6 +446,66 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
       && ansIl.duKien[0].giaTri === 'KHONG_RO'
       && ansMh.duKien[0].giaTri === 'DA_MO_TA' && ansMh.duKien[0].bangChung.loai === 'TAI_LIEU' && ansMh.loiKhach.includes('Thép lá'));
   }
+
+  // Việc F (#3116, CEO 15/12/2026): mienLuotHoiMo miễn tính lượt cho câu mở Bước 0; tắt thì tăng daHoi như cũ; không có câu mở thì giữ trần 4 câu.
+  {
+    const a2Mien = await G.chayMotLuotGhepChuoi(
+      traLoi(tat1.soCa, KM, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO),
+      { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, mienLuotHoiMo: true, hieuHangBuoc0: giaB0 },
+    );
+    kiem('Việc F: lượt hỏi mở đánh dấu ghepChuoi.mienLuotHoiMo = true khi bật mienLuotHoiMo',
+      a2Mien.soCa.ghepChuoi.mienLuotHoiMo === true && a2Mien.soCa.luotHoi.daHoi === 1 && a2Mien.soCa.luotHoi.tranLuot === 4);
+
+    const sSauMoMien = nhanTraLoi(a2Mien.soCa, {
+      loiKhach: 'thép không hợp kim cán phẳng',
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép không hợp kim cán phẳng' } }],
+    });
+    kiem('Việc F: trả lời câu mở không tăng luotHoi.daHoi, giữ nguyên tranLuot = 4, đặt daMienLuotHoiMo = true',
+      sSauMoMien.luotHoi.daHoi === 1 && sSauMoMien.luotHoi.tranLuot === 4 && sSauMoMien.luotHoi.daMienLuotHoiMo === true && sSauMoMien.luotHoi.cauDaHoi.includes(G.KHOA_HOI_MO_BUOC_0));
+
+    // Hỏi đủ 4 câu tính lượt (1 nhanDang đầu + câu mở miễn + 3 câu nữa = 5 câu hỏi tất cả), tới daHoi === 4 thì dừng HET_LUOT_HOI.
+    const thuTuDai = ['8484', '7212', '7210', '7208', '7209', '8544', '8479', '8451', '8414', '8413', '8419', '8421', '8481', '8483', '8501', '8504', '8536', '8537', '8543', '7308', '7318', '7326', '3919', '3920', '3921', '3926'];
+    const lapDynamicDai = async () => ({ thuTuDoc: thuTuDai });
+    let ca5 = await G.chayMotLuotGhepChuoi(sSauMoMien, { lapCacTruongHop: lapDynamicDai, nhanDangNhom: true, hoiMoBuoc0: true, mienLuotHoiMo: true, hieuHangBuoc0: giaB0 });
+    let soCauDaTraLoi = 2; // 1 nhận dạng + 1 câu mở
+    for (let step = 0; step < 5 && ca5.loiRa.loai === 'DUNG_HOI'; step += 1) {
+      const q = ca5.loiRa.cauHoi[0];
+      const oLast = q.luaChon[q.luaChon.length - 1];
+      const sau = nhanTraLoi(ca5.soCa, {
+        loiKhach: oLast.labelVi || 'Không',
+        duKien: [{ khoa: q.khoa, giaTri: String(oLast.value), bangChung: { loai: 'TIEN_TRI' } }],
+      });
+      soCauDaTraLoi += 1;
+      ca5 = await G.chayMotLuotGhepChuoi(sau, { lapCacTruongHop: lapDynamicDai, nhanDangNhom: true, hoiMoBuoc0: true, mienLuotHoiMo: true, hieuHangBuoc0: giaB0 });
+    }
+    kiem('Việc F: câu thứ 5 được hỏi khi đã có câu mở, dừng khi daHoi === 4 (tổng 5 lượt trả lời)',
+      soCauDaTraLoi === 5 && ca5.soCa.luotHoi.daHoi === 4 && ca5.soCa.luotHoi.tranLuot === 4 && ca5.loiRa.loai === 'CO_DIEU_KIEN' && ca5.loiRa.lyDo === 'HET_LUOT_HOI');
+
+    // Tắt mienLuotHoiMo (mặc định): câu mở vẫn tăng daHoi lên 2.
+    const sSauMoMacDinh = nhanTraLoi(a2.soCa, {
+      loiKhach: 'thép không hợp kim cán phẳng',
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép không hợp kim cán phẳng' } }],
+    });
+    kiem('Việc F: mặc định tắt thì trả lời câu mở vẫn cộng daHoi = 2 như main',
+      sSauMoMacDinh.luotHoi.daHoi === 2 && !sSauMoMacDinh.luotHoi.daMienLuotHoiMo);
+
+    // Bật mienLuotHoiMo nhưng ca KHÔNG có câu mở (tắt hoiMoBuoc0): dừng ở đúng 4 lượt, không có câu thứ 5.
+    const lapDai = async () => ({ thuTuDoc: thuTuDai.slice(1) });
+    let ca4 = await G.chayMotLuotGhepChuoi(m0, { lapCacTruongHop: lapDai, nhanDangNhom: true, hoiMoBuoc0: false, mienLuotHoiMo: true });
+    let demKhongMo = 0;
+    for (let step = 0; step < 6 && ca4.loiRa.loai === 'DUNG_HOI'; step += 1) {
+      const q = ca4.loiRa.cauHoi[0];
+      const oLast = q.luaChon[q.luaChon.length - 1];
+      const sau = nhanTraLoi(ca4.soCa, {
+        loiKhach: oLast.labelVi || 'Không',
+        duKien: [{ khoa: q.khoa, giaTri: String(oLast.value), bangChung: { loai: 'TIEN_TRI' } }],
+      });
+      demKhongMo += 1;
+      ca4 = await G.chayMotLuotGhepChuoi(sau, { lapCacTruongHop: lapDai, nhanDangNhom: true, hoiMoBuoc0: false, mienLuotHoiMo: true });
+    }
+    kiem('Việc F: không có câu mở (tắt hoiMoBuoc0 dù mienLuotHoiMo=true) chỉ hỏi tối đa 4 câu, không có câu thứ 5',
+      demKhongMo === 4 && ca4.soCa.luotHoi.daHoi === 4 && !ca4.soCa.luotHoi.daMienLuotHoiMo && ca4.loiRa.loai === 'CO_DIEU_KIEN' && ca4.loiRa.lyDo === 'HET_LUOT_HOI');
+  }
 }
 
 xong();
