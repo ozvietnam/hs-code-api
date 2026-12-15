@@ -229,6 +229,118 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
       r._s === 200 && j.found === true && dungCap,
       { status: r._s, hsCode: j.hsCode, senCount: muc.length, caps: muc.map((m) => m.capDo) });
   }
+
+  // ---- #2956 Mục 6 & #3085: khử lặp nguyenVan/cau trong nutLuat mặc định (!full) và hỗ trợ ?gon=1 / ?compact=1 ----
+  for (const [ma, ten] of [
+    ['9616', 'bông mút trang điểm'],
+    ['4202', 'ca anh em Chương 42 túi xách'],
+    ['7007', 'ca anh em Chương 70 kính an toàn'],
+    ['8204', 'ca anh em Chương 82 cờ lê'],
+    ['3304', 'ca anh em Chương 33 mỹ phẩm'],
+    ['9304', 'ca anh em Chương 93 thiết bị phóng điện'],
+    ['040900', 'ca ngược phân nhóm 00 có thật'],
+  ]) {
+    const r = await get({ hs: ma });
+    const j = r._j || {};
+    const len = JSON.stringify(j).length;
+    const nl = Array.isArray(j.nutLuat) ? j.nutLuat : [];
+    const khongLapChu = nl.every((n) => !('nguyenVan' in n) && !('cau' in n));
+    const duSieuDuLieu = nl.every((n) => typeof n.id === 'string' && typeof n.tang === 'string' && Boolean(n.lop) && 'nguon' in n && 'trang' in n && 'cha' in n && 'dan' in n);
+    check(`#2956 mặc định ?hs=${ma} (${ten}): <= 15.000 ký tự (${len}), 0 lặp nguyenVan/cau trong nutLuat, giữ đủ content và nutLuatDayDu`,
+      r._s === 200
+      && j.found === true
+      && len <= 15000
+      && nl.length > 0
+      && khongLapChu
+      && duSieuDuLieu
+      && typeof j.nutLuatDayDu === 'string'
+      && j.nutLuatDayDu.includes('full=1')
+      && !('gon' in j)
+      && typeof j.content === 'string'
+      && j.content.length > 20,
+      { status: r._s, len, nutCount: nl.length, khongLapChu, duSieuDuLieu, nutLuatDayDu: j.nutLuatDayDu });
+  }
+
+  // full=1 và ?id= giữ trọn nguyenVan và cau[]
+  for (const [nhan, q] of [
+    ['?hs=9616&full=1', { hs: '9616', full: '1' }],
+    ['?hs=9616&level=all&full=1', { hs: '9616', level: 'all', full: '1' }],
+  ]) {
+    const r = await get(q);
+    const j = r._j || {};
+    const nl = Array.isArray(j.nutLuat) ? j.nutLuat : [];
+    check(`#2956 ${nhan}: giữ trọn nguyenVan và mảng cau trong nutLuat`,
+      r._s === 200
+      && nl.length > 0
+      && nl.every((n) => typeof n.nguyenVan === 'string' && n.nguyenVan.length > 0)
+      && nl.some((n) => Array.isArray(n.cau) && n.cau.length > 0),
+      { status: r._s, nutCount: nl.length });
+  }
+  const rById9616 = await get({ id: 'nhom:9616:ct:1' });
+  check('#2956 ?id=nhom:9616:ct:1: giữ trọn nút gốc có nguyenVan',
+    rById9616._s === 200 && rById9616._j?.found === true && typeof rById9616._j?.nut?.nguyenVan === 'string' && rById9616._j.nut.nguyenVan.length > 10,
+    rById9616._j);
+
+  // ?gon=1 và ?compact=1 trên /api/notes + ca ngược biên
+  for (const [nhan, q] of [
+    ['?hs=9616&gon=1', { hs: '9616', gon: '1' }],
+    ['?hs=9616&compact=1', { hs: '9616', compact: '1' }],
+    ['?hs=96162000&compact=true', { hs: '96162000', compact: 'true' }],
+    ['?hs=9616&capDo=nhom&gon=1', { hs: '9616', capDo: 'nhom', gon: '1' }],
+  ]) {
+    const r = await get(q);
+    const j = r._j || {};
+    const len = JSON.stringify(j).length;
+    check(`#2956 ${nhan}: bật gon=true, ẩn nutLuat, giữ nutLuatDayDu và < 6.500 ký tự (${len})`,
+      r._s === 200
+      && j.found === true
+      && j.gon === true
+      && Array.isArray(j.nutLuat)
+      && j.nutLuat.length === 0
+      && j.nutLuatAn === true
+      && typeof j.nutLuatDayDu === 'string'
+      && j.nutLuatDayDu.includes('full=1')
+      && len < 6500,
+      { status: r._s, len, gon: j.gon, nutLen: j.nutLuat?.length, nutLuatAn: j.nutLuatAn });
+  }
+
+  const r9616DefRaw = JSON.stringify((await get({ hs: '9616' }))._j);
+  const r9616Gon0Raw = JSON.stringify((await get({ hs: '9616', gon: '0' }))._j);
+  const r9616Compact0Raw = JSON.stringify((await get({ hs: '9616', compact: '0' }))._j);
+  check('#2956 ca ngược ?gon=0 và ?compact=0: trùng từng byte với mặc định',
+    r9616Gon0Raw === r9616DefRaw && r9616Compact0Raw === r9616DefRaw);
+
+  const rGonNut1 = await get({ hs: '9616', gon: '1', nutLuat: '1' });
+  check('#2956 ca ngược ?gon=1&nutLuat=1: tôn trọng nutLuat=1 tường minh, giữ nutLuat và không đặt gon=true',
+    rGonNut1._s === 200 && Array.isArray(rGonNut1._j?.nutLuat) && rGonNut1._j.nutLuat.length > 0 && !('gon' in rGonNut1._j) && !rGonNut1._j.nutLuatAn,
+    { nutLen: rGonNut1._j?.nutLuat?.length, gon: rGonNut1._j?.gon, nutLuatAn: rGonNut1._j?.nutLuatAn });
+
+  const rGonFull1 = await get({ hs: '9616', gon: '1', full: '1' });
+  check('#2956 ca ngược ?gon=1&full=1: tôn trọng full=1, trả trọn nguyenVan và không đặt gon=true',
+    rGonFull1._s === 200 && Array.isArray(rGonFull1._j?.nutLuat) && rGonFull1._j.nutLuat.length > 0 && rGonFull1._j.nutLuat.every((n) => typeof n.nguyenVan === 'string' && n.nguyenVan.length > 0) && !('gon' in rGonFull1._j),
+    { nutLen: rGonFull1._j?.nutLuat?.length, gon: rGonFull1._j?.gon });
+
+  // Quét toàn bộ 1.269 nhóm 4 số: 0 nhóm vượt 29.500, 0 lặp nguyenVan/cau, và ít nhất 600 nhóm <= 15.000
+  const { napKho } = require('../lib/chu-giai-goc.js');
+  const khoToanBieu = napKho();
+  const dsNhom4 = [...khoToanBieu.bieuTheoId.keys()]
+    .map((id) => /^bieu:(\d{4})$/.exec(id)?.[1])
+    .filter(Boolean)
+    .sort();
+  let soDuoi15k = 0;
+  let soVuotTran = 0;
+  let soLapChuNut = 0;
+  for (const h4 of dsNhom4) {
+    const r = await get({ hs: h4 });
+    const j = r._j || {};
+    const len = JSON.stringify(j).length;
+    if (len <= 15000) soDuoi15k += 1;
+    if (len > 29500) soVuotTran += 1;
+    if ((j.nutLuat || []).some((n) => 'nguyenVan' in n || 'cau' in n)) soLapChuNut += 1;
+  }
+  check(`#2956 quét đủ ${dsNhom4.length} nhóm 4 số mặc định: 0 vượt 29.500, 0 lặp nguyenVan/cau, và >= 600 nhóm <= 15.000 (thực tế ${soDuoi15k})`,
+    dsNhom4.length >= 1200 && soVuotTran === 0 && soLapChuNut === 0 && soDuoi15k >= 600,
+    { total: dsNhom4.length, soDuoi15k, soVuotTran, soLapChuNut });
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

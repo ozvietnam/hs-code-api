@@ -8,8 +8,11 @@ const { notesCoverage } = require('../lib/notes-coverage');
 const { senFor } = require('../lib/sen');
 const { napKho, docNutTheoId, nutLuatCho } = require('../lib/chu-giai-goc');
 
+const NUT_GON_CAP = 15000;
 const SIZE_CAP = 29500;
 const GIA_TRI_TAT_NUT_LUAT = new Set(['0', 'false', 'off', 'none', 'khong']);
+const GIA_TRI_BAT_GON = new Set(['1', 'true', 'on', 'yes']);
+const TANG_CU_THE = new Set(['HEADING', 'SUBHEADING', 'NATIONAL', 'SEN']);
 
 const CAP_DO_HOP_LE = Object.freeze({
   nhom: ['HEADING'],
@@ -43,6 +46,37 @@ function muonTatNutLuat(nutLuatParam, kemNutLuat) {
   return false;
 }
 
+function tomTatNutLuat(n, rutDanId = false) {
+  return {
+    id: n.id,
+    tang: n.tang,
+    lop: n.lop,
+    nguon: n.nguon,
+    trang: n.trang,
+    cha: n.cha,
+    dan: n.dan ? (rutDanId ? n.dan.id : n.dan) : null,
+  };
+}
+
+function chuanNutLuatTheoCheDo(dsNut, muonFull) {
+  if (muonFull) return dsNut;
+  return dsNut.map((n) => tomTatNutLuat(n, false));
+}
+
+function muonGonNotes({ gon, compact, nutLuatParam, kemNutLuat, muonFull }) {
+  if (muonFull) return false;
+  for (const v of [nutLuatParam, kemNutLuat]) {
+    if (v != null && String(v).trim() !== '' && !GIA_TRI_TAT_NUT_LUAT.has(String(v).trim().toLowerCase())) {
+      return false;
+    }
+  }
+  for (const v of [gon, compact]) {
+    if (v == null) continue;
+    if (GIA_TRI_BAT_GON.has(String(v).trim().toLowerCase())) return true;
+  }
+  return false;
+}
+
 function senChoMaNotes(ma) {
   const d = String(ma || '').replace(/\D/g, '');
   if (d.length === 8) return senFor(d);
@@ -52,19 +86,6 @@ function senChoMaNotes(ma) {
   const capChoPhep = d.length === 6 ? new Set(['phanNhom6', 'nhom4']) : new Set(['nhom4']);
   const muc = goc.muc.filter((m) => capChoPhep.has(m.capDo));
   return muc.length ? { ...goc, muc } : null;
-}
-
-function rutGonNutChoVua(dsNut, tangGiua, giuNguyenVan = false, rutDanId = false) {
-  return dsNut
-    .filter((n) => tangGiua.has(n.tang))
-    .map((n) => (giuNguyenVan ? n : {
-      id: n.id,
-      lop: n.lop,
-      nguon: n.nguon,
-      trang: n.trang,
-      cha: n.cha,
-      dan: n.dan ? (rutDanId ? n.dan.id : n.dan) : null,
-    }));
 }
 
 function urlFullTheoThamSo({ hsCode, heading, chapNum, level }) {
@@ -78,19 +99,36 @@ function urlFullTheoThamSo({ hsCode, heading, chapNum, level }) {
   return `/api/notes?${thamSo}${level ? `&level=${level}` : ''}&full=1`;
 }
 
-// Giữ trần ~30.000 ký tự JSON cho ERP khi !full: giữ nguyên id/lop/nguon/trang/cha/dan của nutLuat, chỉ thu phần lặp.
+// Giữ gọn nutLuat ở chế độ mặc định (!full) và giữ trần ~30.000 ký tự JSON cho ERP: không lặp nguyên văn đã có ở content/chain.
 function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
-  if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
+  const curLen = JSON.stringify(payload).length;
+  if (curLen <= NUT_GON_CAP) return payload;
   const fullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum });
   const headingFullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'HEADING' });
   const chapterFullUrl = urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'CHAPTER' });
   const gocNut = !payload.nutLuatAn && Array.isArray(payload.nutLuat) ? payload.nutLuat : null;
+  if (curLen <= SIZE_CAP) {
+    if (gocNut && gocNut.length > 0) {
+      const nutCuThe = gocNut.filter((n) => TANG_CU_THE.has(n.tang));
+      if (nutCuThe.length > 0 && nutCuThe.length < gocNut.length) {
+        payload.nutLuatDayDu = fullUrl;
+        payload.nutLuatTongSo = gocNut.length;
+        payload.nutLuat = nutCuThe;
+      }
+    }
+    return payload;
+  }
   let fullShortNut = null;
   if (gocNut && gocNut.length > 0) {
     payload.nutLuatDayDu = fullUrl;
     payload.nutLuatTongSo = gocNut.length;
-    // Bậc 1: giữ nguyên văn tầng đang hỏi (HEADING/SUBHEADING/NATIONAL/SEN), giữ 6 trường cốt lõi Phần/Chương
-    payload.nutLuat = gocNut.map((n) => (['HEADING', 'SUBHEADING', 'NATIONAL', 'SEN'].includes(n.tang) ? n : {
+    const nutCuThe = gocNut.filter((n) => TANG_CU_THE.has(n.tang));
+    const nutGiu = nutCuThe.length > 0 ? nutCuThe : gocNut;
+    // Bậc 2: chỉ giữ siêu dữ liệu tầng đang hỏi (Phần & Chương đã đủ trong chain[0] và content)
+    payload.nutLuat = nutGiu;
+    if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
+    // Bậc 3: rút gọn chỉ giữ 6 trường cốt lõi (id, lop, nguon, trang, cha, dan) cho tầng đang hỏi
+    payload.nutLuat = nutGiu.map((n) => ({
       id: n.id,
       lop: n.lop,
       nguon: n.nguon,
@@ -99,14 +137,15 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum } = {}) {
       dan: n.dan || null,
     }));
     if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
-    // Bậc 2: chỉ giữ nguyên văn tầng đang hỏi (Phần & Chương đã đủ trong chain[0] và content)
-    payload.nutLuat = rutGonNutChoVua(gocNut, new Set(['HEADING', 'SUBHEADING', 'NATIONAL', 'SEN']), true);
-    if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
-    // Bậc 3: rút gọn chỉ giữ 6 trường cốt lõi (id, lop, nguon, trang, cha, dan) cho tầng đang hỏi
-    payload.nutLuat = rutGonNutChoVua(gocNut, new Set(['HEADING', 'SUBHEADING', 'NATIONAL', 'SEN']), false, false);
-    if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
     // Bậc 4: rút dan thành id câu dẫn
-    payload.nutLuat = rutGonNutChoVua(gocNut, new Set(['HEADING', 'SUBHEADING', 'NATIONAL', 'SEN']), false, true);
+    payload.nutLuat = nutGiu.map((n) => ({
+      id: n.id,
+      lop: n.lop,
+      nguon: n.nguon,
+      trang: n.trang,
+      cha: n.cha,
+      dan: n.dan ? (typeof n.dan === 'string' ? n.dan : n.dan.id) : null,
+    }));
     if (JSON.stringify(payload).length <= SIZE_CAP) return payload;
     // Bậc 5: thu gọn độ dài mảng nutLuat trước khi cắt HEADING.noteVi để giữ nguyên coverage.complete
     fullShortNut = payload.nutLuat;
@@ -229,7 +268,7 @@ module.exports = function handler(req, res) {
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'notes' })) return;
 
-  const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat } = req.query;
+  const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat, gon, compact } = req.query;
   const capDoParsed = phanGiaiCapDo(capDo);
   if (capDoParsed && !capDoParsed.hopLe) {
     return res.status(400).json({
@@ -239,7 +278,8 @@ module.exports = function handler(req, res) {
   }
   const levelFilter = String(level || '').trim() || null;
   const muonFull = xinFull(full);
-  const tatNutLuat = muonTatNutLuat(nutLuatParam, kemNutLuat);
+  const batGon = muonGonNotes({ gon, compact, nutLuatParam, kemNutLuat, muonFull });
+  const tatNutLuat = muonTatNutLuat(nutLuatParam, kemNutLuat) || batGon;
 
   // Hỗ trợ tra trực tiếp 1 nút gốc theo ?id=<nutId>
   if (id && !chapter && !heading && !hs) {
@@ -307,31 +347,22 @@ module.exports = function handler(req, res) {
     }
     const nutLuat = tatNutLuat
       ? []
-      : (() => {
-          const nutGoc = nutLuatCho({
+      : chuanNutLuatTheoCheDo(
+          nutLuatCho({
             hs: maMucTieu,
             chapter: maMucTieu ? null : chapNum,
             level: 'all',
             full: muonFull,
-          }).filter((n) => tangChoPhep.has(n.tang));
-          return muonFull
-            ? nutGoc
-            : nutGoc.map((n) => ({
-                id: n.id,
-                tang: n.tang,
-                lop: n.lop,
-                nguon: n.nguon,
-                trang: n.trang,
-                cha: n.cha,
-                dan: n.dan || null,
-              }));
-        })();
+          }).filter((n) => tangChoPhep.has(n.tang)),
+          muonFull,
+        );
     const fullUrl = urlFullTheoThamSo({ hsCode, heading: headingCode || heading, chapNum });
     let payload = {
       found: true,
       hsCode: maMucTieu,
       ...(maMucTieu ? {} : { chapter: parsedChap }),
       capDo: capDoParsed.khoa,
+      ...(batGon ? { gon: true } : {}),
       coverage: notesCoverage(maMucTieu || maChoCapDo),
       sen: maMucTieu && (tangChoPhep.has('NATIONAL') || tangChoPhep.has('SUBHEADING')) ? senChoMaNotes(maMucTieu) : null,
       chain,
@@ -361,16 +392,19 @@ module.exports = function handler(req, res) {
       chapNum,
       level: levelFilter && levelFilter !== 'all' ? levelFilter : undefined,
     });
-    const nutLuat = tatNutLuat ? [] : nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull });
+    const nutLuat = tatNutLuat
+      ? []
+      : chuanNutLuatTheoCheDo(nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull }), muonFull);
     let payload = {
       found: true,
       hsCode: maChoChain,
       level: levelFilter || 'all',
+      ...(batGon ? { gon: true } : {}),
       coverage: notesCoverage(maChoChain),
       sen: senChoMaNotes(maChoChain),
       chain,
       nutLuat,
-      ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : {}),
+      ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
       source: 'GIR 5-level chain (kho luật gốc: phan, chuong, nhom, phan-nhom, sen, bieu)',
     };
     if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode: maChoChain, heading: headingCode || heading, chapNum });
@@ -397,17 +431,21 @@ module.exports = function handler(req, res) {
   const fullUrl = urlFullTheoThamSo({ hsCode, heading: headingCode || heading, chapNum });
   const nutLuat = tatNutLuat
     ? []
-    : nutLuatCho({ chapter: chapNum, heading: headingCode || heading, hs: maMucTieu, full: muonFull });
+    : chuanNutLuatTheoCheDo(
+        nutLuatCho({ chapter: chapNum, heading: headingCode || heading, hs: maMucTieu, full: muonFull }),
+        muonFull,
+      );
   let payload = {
     found: true,
     chapter: parsedChap,
     hsCode: maMucTieu,
+    ...(batGon ? { gon: true } : {}),
     content,
     coverage: notesCoverage(maMucTieu || String(chapNum).padStart(2, '0')),
     sen: maMucTieu ? senChoMaNotes(maMucTieu) : null,
     chain,
     nutLuat,
-    ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : {}),
+    ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
     source: chapEntry.sourceDocument || 'Kho luật gốc HS 2022 (chuong.jsonl)',
   };
   if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode: maMucTieu, heading: headingCode || heading, chapNum });
