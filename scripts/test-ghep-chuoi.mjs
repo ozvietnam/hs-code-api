@@ -154,7 +154,9 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   kiem('khách không rõ: không nhóm nào bị loại, câu cùng chữ không bị hỏi lại, câu khác chữ vẫn được hỏi',
     rKr.soCa.ungVien.biLoai.length === 0 && !CUNG_CHU.some((k) => hoiKr.includes(k)) && hoiKr.includes(KHAC_CHU) && CUNG_CHU.every((k) => rKr.soCa.ghepChuoi.cauBoQua.some((x) => x.khoa === k && x.lyDo === 'CUNG_CAU_DA_HOI')));
   const rKhong = await luot(traLoi(r0.soCa, A, 'KHONG', 'Không'), KHOAN);
-  kiem('khách trả lời "Không": 84.67 bị loại bằng chính câu đó; các câu cùng chữ không còn được hỏi', rKhong.soCa.ungVien.biLoai.some((b) => String(b.ma) === '8467' && b.duKien.join() === A) && !CUNG_CHU.some((k) => (rKhong.loiRa.cauHoi || []).map((c) => c.khoa).includes(k)));
+  // Câu này có gốc là câu loại trừ của chú giải nên là câu MỘT CHIỀU (cửa S8): "Không" không loại nhóm nào. Trước 14/12/2026 nhánh
+  // "Không" loại 84.67; đo với mô hình thật (thẻ #3057) cho thấy chính phép suy đó làm rơi nhóm đúng.
+  kiem('khách trả lời "Không" cho câu một chiều: không nhóm nào bị loại; các câu cùng chữ không còn được hỏi', rKhong.soCa.ungVien.biLoai.length === 0 && rKhong.soCa.ungVien.conSong.includes('8467') && !CUNG_CHU.some((k) => (rKhong.loiRa.cauHoi || []).map((c) => c.khoa).includes(k)));
   kiem('CA NGƯỢC: dữ kiện có bằng chứng không đứng được thì không suy ra gì cho câu cùng chữ',
     (await luot(nhanTraLoi(r0.soCa, { loiKhach: 'ừ', duKien: [{ khoa: A, giaTri: 'CO', bangChung: { loai: 'LOI_KHACH', trich: 'chữ khách không hề nói' } }] }), KHOAN)).soCa.ungVien.biLoai.length === 0);
   // suyTuCauDaHoi: hai câu cùng chữ đã hỏi mà trả lời trái nhau thì không áp gì, và câu thứ ba cũng không hỏi.
@@ -183,6 +185,454 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
 {
   const r = await luot(mo('Động cơ và sách'), ['8501', '4901']);
   kiem('hai nhóm không có câu phân biệt: trả lời có điều kiện, bảng có đủ cả hai nhóm, không treo', r.loiRa.loai === 'CO_DIEU_KIEN' && ['8501', '4901'].every((m) => r.loiRa.dapAnDieuKien.some((n) => String(n.ma) === m)));
+}
+
+// ── G10, G11: câu nhận dạng nhóm và luật không chốt khi nhóm do khách nhận dạng (opts.nhanDangNhom, mặc định tắt) ──
+{
+  const ND = require('../lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js');
+  const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi.js');
+  const PHOT = ['8484', '4016', '8487', '8482', '8422', '8479', '8451'];
+  const K1 = ND.khoaNhanDang(PHOT.slice(0, 5));
+  const K2 = ND.khoaNhanDang(PHOT.slice(5));
+  const bat = (soCa, thuTu = PHOT) => luot(soCa, thuTu, { nhanDangNhom: true });
+  const p0 = mo('Phốt làm kín dầu NOK');
+
+  // Mặc định tắt: không có gì đổi.
+  const tat = await luot(p0, PHOT);
+  kiem('tắt (mặc định): không hỏi câu nhận dạng, sổ ca không ghi nhóm chờ xét', !tat.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON) && !('choXet' in tat.soCa.ghepChuoi) && !('hoiNhanDang' in tat.soCa.ghepChuoi));
+
+  // Đầu đọc.
+  const q = ND.dauDocNhanDangNhom({ cuaSo: PHOT.slice(0, 5), conLai: PHOT.slice(5) }).cau[0];
+  kiem('đầu đọc: một lựa chọn cho mỗi nhóm của cửa sổ, nhãn là chữ nhóm trong biểu thuế, lựa chọn cuối giữ đúng nhóm chờ xét', q.luaChon.length === 6 && PHOT.slice(0, 5).every((m, i) => q.luaChon[i].value === `NHOM_${m}` && q.luaChon[i].giu.join() === m && q.luaChon[i].labelVi === ND.chuNhom(m) && q.luaChon[i].labelVi.length > 10) && q.luaChon[5].value === ND.KHONG_MO_TA_NAO && q.luaChon[5].giu.join() === '8479,8451');
+  kiem('đầu đọc: chữ câu là câu dữ kiện theo cửa S8 và không nhắc số nhóm; căn cứ là dòng biểu thuế của từng nhóm', phanLoaiCau(q.noiDung) === 'DU_KIEN' && ![...q.noiDung].some((ch) => ch >= '0' && ch <= '9') && q.canCuCau.length === 5 && q.canCuCau.every((x, i) => x.idCau === `bieu:${PHOT[i]}` && x.trich === ND.chuNhom(PHOT[i])));
+  kiem('đầu đọc: hết nhóm chờ xét thì lựa chọn không mô tả nào giữ rỗng', ND.dauDocNhanDangNhom({ cuaSo: ['8479', '8451'], conLai: [] }).cau[0].luaChon.at(-1).giu.length === 0);
+  kiem('đầu đọc: chỉ một nhóm và không có nhóm chờ xét thì không dựng câu; nhóm không có chữ trong biểu thuế thì không dựng câu', ND.dauDocNhanDangNhom({ cuaSo: ['8484'], conLai: [] }).cau.length === 0 && ND.dauDocNhanDangNhom({ cuaSo: ['8484', '0000'], conLai: [] }).biLoc[0].lyDo === 'KHONG_CO_CHU_NHOM');
+  kiem('khoá và giá trị: nhận đúng dạng, từ chối dạng lạ', ND.laKhoaNhanDang(K1) && !ND.laKhoaNhanDang('nhanDangNhom:84x4') && !ND.laKhoaNhanDang('truc:CHIEU_RONG') && !ND.laKhoaNhanDang(null) && ND.nhomCuaGiaTri('NHOM_8484') === '8484' && ND.nhomCuaGiaTri('KHONG_MO_TA_NAO') === null && ND.nhomCuaGiaTri('NHOM_84') === null);
+  {
+    const t0 = Date.now();
+    const dai = `nhanDangNhom:${'8484|'.repeat(40000)}`;
+    kiem('khoá 40.000 nhóm lặp: dưới 2 giây và bị từ chối vì quá dài', ND.laKhoaNhanDang(dai) === false && ND.nhomCuaGiaTri(`NHOM_${'1'.repeat(40000)}`) === null && Date.now() - t0 < 2000);
+  }
+
+  // Lượt đầu.
+  const truocP = JSON.stringify(p0);
+  const a1 = await bat(p0);
+  kiem('bật, lượt đầu: máy hỏi đúng một câu, là câu nhận dạng của cửa sổ', a1.loiRa.loai === 'DUNG_HOI' && a1.loiRa.cauHoi.length === 1 && a1.loiRa.cauHoi[0].khoa === K1 && a1.soCa.ghepChuoi.hoiNhanDang === K1 && a1.soCa.ghepChuoi.chang === 'BAC_4');
+  kiem('bật, lượt đầu: sổ ca ghi nhóm chờ xét; ứng viên còn sống vẫn là cửa sổ', a1.soCa.ghepChuoi.choXet.join() === '8479,8451' && a1.soCa.ungVien.conSong.join() === PHOT.slice(0, 5).join());
+  kiem('bật: không sửa sổ ca đầu vào, chạy lại cho cùng kết quả', JSON.stringify(p0) === truocP && JSON.stringify(await bat(p0)) === JSON.stringify(a1));
+  kiem('bật, thứ tự đọc chỉ có một nhóm: không có gì để chọn, không hỏi câu nhận dạng', !(await bat(p0, ['8484'])).loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON));
+
+  // Khách chọn một nhóm.
+  const b1 = await bat(traLoi(a1.soCa, K1, 'NHOM_8484', 'Mô tả thứ nhất'));
+  kiem('khách chọn một nhóm: sang chặng 6 và 8 số từ nhóm đó, ghi cô lập bằng khách nhận dạng', b1.soCa.ghepChuoi.chang === 'BAC_6_8' && b1.soCa.ghepChuoi.nhom4 === '8484' && b1.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG');
+  kiem('khách chọn một nhóm: bốn nhóm còn lại của cửa sổ bị loại, căn cứ là chữ của nhóm được chọn, dữ kiện là khoá của câu', ['4016', '8487', '8482', '8422'].every((m) => b1.soCa.ungVien.biLoai.some((x) => x.ma === m && x.bac === 4 && x.duKien.join() === K1 && x.canCuCau.length === 1 && x.canCuCau[0].idCau === 'bieu:8484')));
+  kiem('khách chọn một nhóm: nhóm chờ xét không bị ghi là đã loại', !b1.soCa.ungVien.biLoai.some((x) => ['8479', '8451'].includes(String(x.ma))));
+  kiem('khách chọn một nhóm: câu nhận dạng không được hỏi lại', !b1.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON));
+
+  // G11.
+  const b2 = await bat(traLoi(b1.soCa, 'chon_duoi_bieu_8484', 'bieu:848420', 'Dòng thứ hai'));
+  kiem('G11: vết tới bậc 8 sau khi khách chọn nhóm thì KHÔNG chốt, trả một mã kèm điều kiện', b2.loiRa.loai === 'CO_DIEU_KIEN' && b2.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' && b2.loiRa.dapAnDieuKien.length === 1 && b2.loiRa.dapAnDieuKien[0].ma === '84842000' && b2.soCa.ghepChuoi.haChot === 'NHOM_DO_KHACH_NHAN_DANG');
+  kiem('G11: điều kiện ghi khoá câu nhận dạng, lựa chọn của khách và chữ của nhóm; căn cứ là dòng biểu thuế của nhóm; có gợi ý hỏi chuyên gia', b2.loiRa.dapAnDieuKien[0].neu[0].khoa === K1 && b2.loiRa.dapAnDieuKien[0].neu[0].giaTri === 'NHOM_8484' && b2.loiRa.dapAnDieuKien[0].neu[0].dienGiai === ND.chuNhom('8484') && b2.loiRa.dapAnDieuKien[0].canCuCau[0].idCau === 'bieu:8484' && b2.loiRa.goiYTiepTheo.hanhDong === 'HOI_CHUYEN_GIA_OZ');
+  kiem('G11: ca đi qua bậc nhóm nên sổ ca vẫn ghi đủ cửa sổ và cách cô lập', b2.soCa.ghepChuoi.chang === 'BAC_6_8' && b2.soCa.ghepChuoi.docDau.join() === PHOT.slice(0, 5).join() && b2.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG');
+  {
+    // Cùng các câu trả lời nhưng tắt tuỳ chọn: dữ kiện nhận dạng không được áp, máy không chốt nhờ nó và không hạ lối ra.
+    const kTat = await luot(b2.soCa, PHOT);
+    kiem('tắt: dữ kiện nhận dạng trong sổ ca không được áp ở bậc nhóm', kTat.soCa.ghepChuoi.coLapBang !== 'KHACH_NHAN_DANG' && !('haChot' in kTat.soCa.ghepChuoi));
+  }
+  {
+    const chot = { soCa: b2.soCa, loiRa: { loai: 'CHOT', maChot: '84842000' }, ketQuaBoDiBac: null };
+    const truocChot = JSON.stringify(chot);
+    const ha = G.haChotKhiKhachNhanDang(chot);
+    kiem('haChotKhiKhachNhanDang: mã chốt thuộc nhóm khách đã chọn thì hạ thành có điều kiện; không sửa đầu vào', ha.loiRa.loai === 'CO_DIEU_KIEN' && ha.loiRa.dapAnDieuKien[0].ma === '84842000' && JSON.stringify(chot) === truocChot);
+    const lech = G.haChotKhiKhachNhanDang({ ...chot, loiRa: { loai: 'CHOT', maChot: '40169390' } });
+    kiem('haChotKhiKhachNhanDang: mã chốt nằm ngoài nhóm khách đã chọn là hai nguồn trái nhau, chuyển chuyên gia', lech.loiRa.loai === 'CHUYEN_GIA' && lech.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && lech.soCa.ghepChuoi.haChot === 'MAU_THUAN_NHAN_DANG_NHOM');
+    const khongND = { soCa: a1.soCa, loiRa: { loai: 'CHOT', maChot: '84842000' }, ketQuaBoDiBac: null };
+    kiem('haChotKhiKhachNhanDang: ca không có lựa chọn nhận dạng thì lối ra chốt giữ nguyên; lối ra khác chốt giữ nguyên', G.haChotKhiKhachNhanDang(khongND) === khongND && G.haChotKhiKhachNhanDang(b1) === b1);
+    const chiKhong = traLoi(a1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO);
+    const haKhong = G.haChotKhiKhachNhanDang({ soCa: chiKhong, loiRa: { loai: 'CHOT', maChot: '84798900' } });
+    kiem('haChotKhiKhachNhanDang: khách chỉ mới nói không mô tả nào thì mã chốt cũng bị hạ, điều kiện là chữ của nhóm chứa mã', haKhong.loiRa.loai === 'CO_DIEU_KIEN' && haKhong.loiRa.dapAnDieuKien[0].ma === '84798900' && haKhong.loiRa.dapAnDieuKien[0].neu[0].khoa === K1 && haKhong.loiRa.dapAnDieuKien[0].neu[0].giaTri === ND.KHONG_MO_TA_NAO && haKhong.loiRa.dapAnDieuKien[0].neu[0].dienGiai === ND.chuNhom('8479') && haKhong.loiRa.dapAnDieuKien[0].canCuCau[0].idCau === 'bieu:8479');
+    const kr = traLoi(a1.soCa, K1, 'KHONG_RO', 'Không rõ');
+    kiem('haChotKhiKhachNhanDang: câu nhận dạng khách trả lời không rõ không tính là đã chọn nhóm', G.haChotKhiKhachNhanDang({ soCa: kr, loiRa: { loai: 'CHOT', maChot: '84842000' } }).loiRa.loai === 'CHOT');
+  }
+
+  // Khách nói không mô tả nào.
+  const c1 = await bat(traLoi(a1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
+  kiem('không mô tả nào: cả cửa sổ bị loại, mỗi nhóm bằng chính chữ của nó, và cửa sổ trượt một lần', c1.soCa.ghepChuoi.soLanTruot === 1 && c1.soCa.ungVien.conSong.join() === '8479,8451' && PHOT.slice(0, 5).every((m) => c1.soCa.ungVien.biLoai.some((x) => x.ma === m && x.duKien.join() === K1 && x.canCuCau[0].idCau === `bieu:${m}`)));
+  kiem('không mô tả nào: các nhóm đã vào cửa sổ giữ nguyên ở đầu, máy hỏi câu nhận dạng của cửa sổ mới', c1.soCa.ghepChuoi.docDau.join() === PHOT.join() && c1.loiRa.loai === 'DUNG_HOI' && c1.loiRa.cauHoi.length === 1 && c1.loiRa.cauHoi[0].khoa === K2 && c1.soCa.ghepChuoi.choXet.length === 0);
+  const c2 = await bat(traLoi(c1.soCa, K2, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
+  kiem('không mô tả nào tới hết thứ tự đọc: hết ứng viên, chuyển chuyên gia, không giả vờ còn nhóm', c2.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && c2.soCa.ungVien.conSong.length === 0 && c2.loiRa.loai === 'CHUYEN_GIA' && c2.soCa.ungVien.biLoai.length === PHOT.length);
+  {
+    // Thứ tự đọc sáu nhóm: khách gạt năm nhóm đầu thì còn đúng một nhóm, không có gì để hỏi nhận dạng. Nhóm đó KHÔNG được chốt.
+    const sau = PHOT.slice(0, 6);
+    const r1 = await bat(p0, sau);
+    const r2 = await bat(traLoi(r1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO), sau);
+    kiem('không mô tả nào, còn đúng một nhóm chờ xét: nhóm đó đi tiếp nhưng lối ra không bao giờ là chốt', r1.loiRa.cauHoi[0].luaChon.at(-1).giu.join() === '8479' && r2.soCa.ghepChuoi.nhom4 === '8479' && r2.loiRa.loai !== 'CHOT');
+  }
+  const c3 = await bat(traLoi(c1.soCa, K2, 'NHOM_8451', 'Mô tả thứ hai'));
+  kiem('chọn nhóm ở cửa sổ thứ hai: nhóm đó được cô lập, cả cửa sổ đầu vẫn nằm trong phần bị loại', c3.soCa.ghepChuoi.nhom4 === '8451' && c3.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && [...PHOT.slice(0, 5), '8479'].every((m) => c3.soCa.ungVien.biLoai.some((x) => x.ma === m)));
+
+  // Một dữ kiện có sẵn đã loại bớt nhóm của cửa sổ trước khi câu nhận dạng được hỏi (người soát độc lập bắt được, PR #3096).
+  {
+    const KS8 = 'phanBietNhom:8484|8487:2c493418';
+    const coSan = traLoi(p0, KS8, 'CO', 'Có');
+    const e1 = await bat(coSan);
+    const q1 = e1.loiRa.cauHoi[0];
+    kiem('dữ kiện có sẵn đã loại một nhóm của cửa sổ: câu nhận dạng chỉ đưa các nhóm còn sống, khoá vẫn theo cả cửa sổ', e1.soCa.ungVien.conSong.join() === '4016,8487,8482,8422' && e1.loiRa.cauHoi.length === 1 && q1.khoa === K1 && q1.luaChon.map((o) => o.value).join() === 'NHOM_4016,NHOM_8487,NHOM_8482,NHOM_8422,KHONG_MO_TA_NAO' && q1.canCuCau.length === 4 && !q1.ungVienPhanBiet.includes('8484') && q1.luaChon.at(-1).giu.join() === '8479,8451');
+    const e2 = await bat(traLoi(e1.soCa, K1, 'NHOM_4016', 'Mô tả thứ nhất'));
+    kiem('chọn một nhóm còn sống: nhóm đó được cô lập, nhóm đã bị dữ kiện kia loại vẫn nằm trong phần bị loại', e2.soCa.ghepChuoi.nhom4 === '4016' && e2.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && ['8484', '8487', '8482', '8422'].every((m) => e2.soCa.ungVien.biLoai.some((x) => x.ma === m)));
+    const e3 = await bat(traLoi(e1.soCa, K1, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO));
+    kiem('không mô tả nào ở câu đã thu hẹp: cả năm nhóm của cửa sổ nằm trong phần bị loại, cửa sổ trượt', e3.soCa.ghepChuoi.soLanTruot === 1 && e3.soCa.ungVien.conSong.join() === '8479,8451' && PHOT.slice(0, 5).every((m) => e3.soCa.ungVien.biLoai.some((x) => x.ma === m)));
+    const e4 = await bat(traLoi(e1.soCa, K1, 'NHOM_8484', 'x'));
+    kiem('chọn đúng nhóm mà dữ kiện kia đã loại: hai dữ kiện trái nhau, không áp lựa chọn, chuyển chuyên gia', e4.loiRa.loai === 'CHUYEN_GIA' && e4.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && e4.soCa.ghepChuoi.mauThuanNhanDang === K1 && e4.soCa.ghepChuoi.chang === 'BAC_4' && e4.soCa.ungVien.conSong.join() === '4016,8487,8482,8422' && e4.soCa.ghepChuoi.coLapBang === undefined);
+    // Thứ tự nhận hai câu trả lời không đổi kết quả (G6): chọn 8484 trước, dữ kiện loại 8484 đến sau.
+    const e5 = await bat(traLoi(traLoi(a1.soCa, K1, 'NHOM_8484', 'x'), KS8, 'CO', 'Có'));
+    kiem('đảo thứ tự hai dữ kiện trái nhau vẫn ra chuyển chuyên gia', e5.loiRa.loai === 'CHUYEN_GIA' && e5.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM');
+    // Ba đường lọt người soát độc lập bắt được ở vòng soát thứ hai (PR #3096): phép kiểm mâu thuẫn phải dùng ĐÚNG đường thường.
+    {
+      // (1) Nhóm khách chọn bị loại qua phép suy từ câu cùng chữ (G8), không phải bởi câu trả lời trực tiếp.
+      const KHOAN = ['8467', '8465', '8459', '8464', '8205'];
+      let k = mo('Máy khoan cầm tay');
+      k = traLoi(k, ND.khoaNhanDang(KHOAN), 'NHOM_8459', 'x');
+      k = traLoi(k, 'phanBietNhom:8465|8467:882d274e', 'CO', 'Có');
+      const thuong = await luot(k, KHOAN); // đường thường, tắt nhận dạng: 8459 phải bị loại thì ca kiểm này mới có nghĩa
+      const r = await bat(k, KHOAN);
+      kiem('mâu thuẫn qua câu cùng chữ (G8): nhóm khách chọn đã bị phép suy loại thì chuyển chuyên gia, không đi tiếp từ nhóm đó', !thuong.soCa.ghepChuoi.conSongBac4.includes('8459') && r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.nhom4 === undefined && JSON.stringify(r.soCa.ghepChuoi.conSongBac4) === JSON.stringify(thuong.soCa.ghepChuoi.conSongBac4));
+    }
+    {
+      // (2) Nhóm khách chọn nằm trong cửa sổ bị một dữ kiện bác (đường thường không còn giữ nhóm đó).
+      const T = ['7208', '7210', '7209', '7212'];
+      let k = mo('thép');
+      k = traLoi(k, 'phanBietNhom:7208|7210:c3ca353c', 'CO', 'Có');
+      k = traLoi(k, 'truc:PHU_MA', 'DA_PHU_MA', 'Đã phủ, mạ hoặc tráng');
+      k = traLoi(k, ND.khoaNhanDang(['7208', '7210']), 'NHOM_7208', 'x');
+      const thuong = await luot(k, T, { soNhom: 2 });
+      const r = await luot(k, T, { soNhom: 2, nhanDangNhom: true });
+      kiem('mâu thuẫn khi dữ kiện khác bác nhóm khách chọn: chuyển chuyên gia, ứng viên còn sống đúng như đường thường', !thuong.soCa.ghepChuoi.conSongBac4.includes('7208') && r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.chang === 'BAC_4' && JSON.stringify(r.soCa.ghepChuoi.conSongBac4) === JSON.stringify(thuong.soCa.ghepChuoi.conSongBac4));
+    }
+    {
+      // (3) Bộ đi bậc tự chốt ở bước 0 nhờ dữ kiện chọn nhánh, nhưng nhóm khách chọn trái với một dữ kiện khác: mâu thuẫn đi trước.
+      let k = traLoi(a1.soCa, K1, 'NHOM_8484', 'Mô tả thứ nhất');
+      k = traLoi(k, 'chon_duoi_bieu_8484', 'bieu:848420', 'Dòng thứ hai');
+      const truocMT = await bat(k);
+      k = traLoi(k, KS8, 'CO', 'Có');
+      const r = await bat(k);
+      kiem('mâu thuẫn đi trước cả khi bộ đi bậc tự chốt được ở bước 0: không trả một mã kèm điều kiện, chuyển chuyên gia', truocMT.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' && r.loiRa.loai === 'CHUYEN_GIA' && r.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.chang === 'BAC_4');
+    }
+    // Dữ kiện có sẵn KHÔNG loại nhóm khách chọn thì lựa chọn được áp như thường.
+    const e6 = await bat(traLoi(traLoi(a1.soCa, K1, 'NHOM_8487', 'x'), KS8, 'CO', 'Có'));
+    kiem('dữ kiện kia giữ nhóm khách chọn: không mâu thuẫn, lựa chọn được áp', e6.soCa.ghepChuoi.nhom4 === '8487' && e6.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && e6.loiRa.lyDo !== 'MAU_THUAN_NHAN_DANG_NHOM');
+  }
+
+  // Khách không rõ.
+  const d1 = await bat(traLoi(a1.soCa, K1, 'KHONG_RO', 'Không rõ'));
+  kiem('không rõ: câu nhận dạng không được hỏi lại, cửa sổ đứng yên, máy quay về câu loại trừ hoặc trả lời có điều kiện', !d1.loiRa.cauHoi?.some((c) => c.nguon === ND.NGUON) && d1.soCa.ghepChuoi.soLanTruot === 0 && d1.soCa.ungVien.conSong.join() === PHOT.slice(0, 5).join() && ['DUNG_HOI', 'CO_DIEU_KIEN'].includes(d1.loiRa.loai));
+
+  // Trần lượt hỏi của S7 vẫn áp.
+  {
+    const het = JSON.parse(JSON.stringify(p0));
+    het.luotHoi.daHoi = het.luotHoi.tranLuot;
+    const r = await bat(het);
+    kiem('hết lượt hỏi: không hỏi câu nhận dạng', r.loiRa.loai !== 'DUNG_HOI');
+  }
+  // Giá trị lạ cho câu nhận dạng: không áp gì.
+  {
+    const la = await bat(traLoi(a1.soCa, K1, 'NHOM_9999', 'x'));
+    kiem('giá trị trả lời không thuộc các lựa chọn: không loại nhóm nào, không trượt', la.soCa.ungVien.biLoai.length === 0 && la.soCa.ghepChuoi.soLanTruot === 0);
+  }
+}
+
+// ── G12: câu hỏi mở của Bước 0 khi khách không nhận ra mô tả nào (opts.hoiMoBuoc0, mặc định tắt) ──
+{
+  const ND = require('../lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js');
+  const KG = require('../lib/tri-thuc/khach-gia-lap.js');
+  const THEP2 = ['8484', '4016', '8487', '8482', '8422', '8479', '8451'];
+  const KM = ND.khoaNhanDang(THEP2.slice(0, 5));
+  const lapDynamic = async (chu) => ({
+    thuTuDoc: String(chu).includes('thép') ? ['8484', '7212', '7210', '7208', '7209', '8544'] : THEP2,
+  });
+  const m0 = mo('MKH 10003');
+
+  // Mặc định tắt hoiMoBuoc0: vẫn trượt sang cửa sổ kế tiếp, không hỏi câu mở.
+  const tat1 = await luot(m0, THEP2, { nhanDangNhom: true });
+  const tat2 = await luot(traLoi(tat1.soCa, KM, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO), THEP2, { nhanDangNhom: true });
+  kiem('tắt hoiMoBuoc0 (mặc định): không hỏi câu mở, trượt sang câu nhận dạng cửa sổ kế tiếp', tat2.loiRa.loai === 'DUNG_HOI' && tat2.loiRa.cauHoi[0].khoa === ND.khoaNhanDang(['8479', '8451']));
+
+  // Phương án (a): hỏi nhận dạng đầu -> khách không mô tả nào -> hỏi đúng một mình câu mở Bước 0 với nguyên văn Luật L2.
+  const giaB0 = () => ({
+    cauHoiMoCua4So: [{
+      mucTieuBac: 0,
+      noiDung: 'Hỏi nguyên văn từ Bước 0 về chất liệu và công dụng?',
+      vaiTroNguoiTraLoi: 'NHA_CUNG_CAP',
+      hinhThucThuThap: 'CHUP_TEM_NHAN',
+      canCuCau: [{ idCau: 'gir:1#1', nguon: 'gir:1#1' }],
+    }],
+  });
+  const a2 = await G.chayMotLuotGhepChuoi(
+    traLoi(tat1.soCa, KM, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO),
+    { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, hieuHangBuoc0: giaB0 },
+  );
+  const qMo = a2.loiRa.cauHoi[0];
+  kiem('G12: sau không mô tả nào ở cửa sổ đầu, hỏi đúng một mình câu mở và giữ nguyên văn Bước 0 (Luật L2)',
+    a2.loiRa.loai === 'DUNG_HOI' && a2.loiRa.cauHoi.length === 1 && qMo.khoa === G.KHOA_HOI_MO_BUOC_0 && qMo.nguon === G.NGUON_HOI_MO_BUOC_0
+    && qMo.noiDung === 'Hỏi nguyên văn từ Bước 0 về chất liệu và công dụng?' && qMo.vaiTroNguoiTraLoi === 'NHA_CUNG_CAP' && qMo.hinhThucThuThap === 'CHUP_TEM_NHAN' && a2.soCa.ghepChuoi.hoiMoBuoc0 === G.KHOA_HOI_MO_BUOC_0);
+
+  // Khách trả lời "không rõ" ở câu nhận dạng đầu cũng kích hoạt câu mở Bước 0.
+  const a2Kr = await G.chayMotLuotGhepChuoi(
+    traLoi(tat1.soCa, KM, 'KHONG_RO', 'Không rõ'),
+    { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, hieuHangBuoc0: giaB0 },
+  );
+  kiem('G12: sau không rõ ở cửa sổ đầu cũng hỏi câu mở Bước 0', a2Kr.loiRa.loai === 'DUNG_HOI' && a2Kr.loiRa.cauHoi.length === 1 && a2Kr.loiRa.cauHoi[0].khoa === G.KHOA_HOI_MO_BUOC_0);
+
+  // Trả lời câu mở có từ mới: chuCuaKhach thêm phần mới, thứ tự đọc tính lại nhưng nhóm 8484 đã gạt trước đó vẫn bị loại.
+  const sSauMo = nhanTraLoi(a2.soCa, {
+    loiKhach: 'thép không hợp kim cán phẳng',
+    duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép không hợp kim cán phẳng' } }],
+  });
+  const a3 = await G.chayMotLuotGhepChuoi(sSauMo, { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, hieuHangBuoc0: giaB0 });
+  kiem('G12: sau câu mở có từ mới, thứ tự đọc tính lại, 8484 đã gạt vẫn bị loại và hỏi nhận dạng cửa sổ mới',
+    a3.loiRa.loai === 'DUNG_HOI' && a3.loiRa.cauHoi.length === 1 && a3.loiRa.cauHoi[0].khoa === ND.khoaNhanDang(['7212', '7210', '7208', '7209', '8544'])
+    && a3.soCa.ungVien.biLoai.some((x) => String(x.ma) === '8484' && x.duKien.includes(KM) && x.canCuCau.length === 1));
+
+  // Trả lời câu mở KHÔNG thêm từ có nghĩa mới (chỉ lặp từ nối/nhãn/mã): chuCuaKhach giữ nguyên, không hỏi lại câu mở.
+  const sKhongThemTu = nhanTraLoi(a2.soCa, {
+    loiKhach: 'mã MKH 10003 của mẫu',
+    duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'mã MKH 10003 của mẫu' } }],
+  });
+  kiem('G12: câu trả lời mở không thêm từ có nghĩa mới không đổi chuCuaKhach', G.chuCuaKhach(sKhongThemTu) === 'MKH 10003');
+  const a3KhongTu = await G.chayMotLuotGhepChuoi(sKhongThemTu, { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true });
+  kiem('G12: không thêm từ mới và đã hỏi câu mở thì không hỏi lại, đi tiếp đường cũ',
+    a3KhongTu.loiRa.loai === 'DUNG_HOI' && a3KhongTu.loiRa.cauHoi[0].khoa === ND.khoaNhanDang(['8479', '8451']));
+
+  // Rủi ro 1 (quy tắc 6b): lời trả lời câu mở 40.000 từ lặp giữ trần <= 4000 và chạy dưới 2 giây.
+  {
+    const t0 = Date.now();
+    const s40k = nhanTraLoi(a2.soCa, {
+      loiKhach: 'thép '.repeat(40000),
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép' } }],
+    });
+    const chu40k = G.chuCuaKhach(s40k);
+    const r40k = await G.chayMotLuotGhepChuoi(s40k, { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true });
+    kiem('G12 hiệu năng 40.000 từ lặp ở câu mở: giữ trần 4.000 ký tự và xong dưới 2 giây',
+      chu40k.length <= 4000 && Date.now() - t0 < 2000 && r40k.loiRa.loai === 'DUNG_HOI');
+  }
+
+  // Phương án (b): hỏi mở ngay ở lượt đầu khi lời mở đầu có dưới 3 từ có nghĩa.
+  const b1 = await G.chayMotLuotGhepChuoi(m0, { lapCacTruongHop: async () => ({ thuTuDoc: [] }), nhanDangNhom: true, hoiMoBuoc0: true, hoiMoNgayKhiKhongNghia: true, hieuHangBuoc0: giaB0 });
+  kiem('G12 phương án (b): mở đầu vô nghĩa (< 3 từ có nghĩa) hỏi ngay câu mở ở lượt 1 kể cả khi thứ tự đọc rỗng',
+    G.laMoDauKhongNghia('MKH 10003') === true && G.laMoDauKhongNghia('Máy bơm nước ly tâm') === false
+    && b1.loiRa.loai === 'DUNG_HOI' && b1.loiRa.cauHoi.length === 1 && b1.loiRa.cauHoi[0].khoa === G.KHOA_HOI_MO_BUOC_0);
+
+  // Bảo vệ G12 khi đi tới CHOT sau câu mở (không qua lựa chọn nhóm): haChotKhiKhachNhanDang hạ thành CO_DIEU_KIEN.
+  {
+    const sChiMo = nhanTraLoi(m0, {
+      loiKhach: 'thép cán phẳng',
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép cán phẳng' } }],
+    });
+    const haMo = G.haChotKhiKhachNhanDang({ soCa: sChiMo, loiRa: { loai: 'CHOT', maChot: '72123010' } });
+    kiem('G12: lối ra CHOT sau câu mở Bước 0 bị hạ thành CO_DIEU_KIEN',
+      haMo.loiRa.loai === 'CO_DIEU_KIEN' && haMo.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG' && haMo.loiRa.dapAnDieuKien[0].ma === '72123010');
+  }
+
+  // Người trả lời giả lập biết trả lời câu mở.
+  {
+    const ansTt = await KG.taoNguoiTraLoiGiaLap({ nguoi: 'TIEN_TRI' })([qMo], { maDung: '72123010', ten: 'Thép lá cán phẳng mạ kẽm' });
+    const ansIl = await KG.taoNguoiTraLoiGiaLap({ nguoi: 'IM_LANG' })([qMo], {});
+    const ansMh = await KG.taoNguoiTraLoiGiaLap({
+      nguoi: 'MO_HINH',
+      goiMoHinh: async () => JSON.stringify({ traLoi: [{ khoa: qMo.khoa, giaTri: 'Thép lá mạ kẽm để lợp mái', trich: 'Thép lá mạ kẽm' }] }),
+    })([qMo], { hoSoThat: 'Hồ sơ kỹ thuật: Thép lá mạ kẽm dùng lợp mái.' });
+    kiem('khách giả lập câu mở: TIEN_TRI trả mô tả đầy đủ, IM_LANG trả không rõ, MO_HINH trích hồ sơ thật',
+      ansTt.cauBay.length === 0 && ansTt.loiKhach === 'Thép lá cán phẳng mạ kẽm' && ansTt.duKien[0].giaTri === 'DA_MO_TA'
+      && ansIl.duKien[0].giaTri === 'KHONG_RO'
+      && ansMh.duKien[0].giaTri === 'DA_MO_TA' && ansMh.duKien[0].bangChung.loai === 'TAI_LIEU' && ansMh.loiKhach.includes('Thép lá'));
+  }
+
+  // Việc F (#3116, CEO 15/12/2026): mienLuotHoiMo miễn tính lượt cho câu mở Bước 0; tắt thì tăng daHoi như cũ; không có câu mở thì giữ trần 4 câu.
+  {
+    const a2Mien = await G.chayMotLuotGhepChuoi(
+      traLoi(tat1.soCa, KM, ND.KHONG_MO_TA_NAO, ND.NHAN_KHONG_MO_TA_NAO),
+      { lapCacTruongHop: lapDynamic, nhanDangNhom: true, hoiMoBuoc0: true, mienLuotHoiMo: true, hieuHangBuoc0: giaB0 },
+    );
+    kiem('Việc F: lượt hỏi mở đánh dấu ghepChuoi.mienLuotHoiMo = true khi bật mienLuotHoiMo',
+      a2Mien.soCa.ghepChuoi.mienLuotHoiMo === true && a2Mien.soCa.luotHoi.daHoi === 1 && a2Mien.soCa.luotHoi.tranLuot === 4);
+
+    const sSauMoMien = nhanTraLoi(a2Mien.soCa, {
+      loiKhach: 'thép không hợp kim cán phẳng',
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép không hợp kim cán phẳng' } }],
+    });
+    kiem('Việc F: trả lời câu mở không tăng luotHoi.daHoi, giữ nguyên tranLuot = 4, đặt daMienLuotHoiMo = true',
+      sSauMoMien.luotHoi.daHoi === 1 && sSauMoMien.luotHoi.tranLuot === 4 && sSauMoMien.luotHoi.daMienLuotHoiMo === true && sSauMoMien.luotHoi.cauDaHoi.includes(G.KHOA_HOI_MO_BUOC_0));
+
+    // Hỏi đủ 4 câu tính lượt (1 nhanDang đầu + câu mở miễn + 3 câu nữa = 5 câu hỏi tất cả), tới daHoi === 4 thì dừng HET_LUOT_HOI.
+    const thuTuDai = ['8484', '7212', '7210', '7208', '7209', '8544', '8479', '8451', '8414', '8413', '8419', '8421', '8481', '8483', '8501', '8504', '8536', '8537', '8543', '7308', '7318', '7326', '3919', '3920', '3921', '3926'];
+    const lapDynamicDai = async () => ({ thuTuDoc: thuTuDai });
+    let ca5 = await G.chayMotLuotGhepChuoi(sSauMoMien, { lapCacTruongHop: lapDynamicDai, nhanDangNhom: true, hoiMoBuoc0: true, mienLuotHoiMo: true, hieuHangBuoc0: giaB0 });
+    let soCauDaTraLoi = 2; // 1 nhận dạng + 1 câu mở
+    for (let step = 0; step < 5 && ca5.loiRa.loai === 'DUNG_HOI'; step += 1) {
+      const q = ca5.loiRa.cauHoi[0];
+      const oLast = q.luaChon[q.luaChon.length - 1];
+      const sau = nhanTraLoi(ca5.soCa, {
+        loiKhach: oLast.labelVi || 'Không',
+        duKien: [{ khoa: q.khoa, giaTri: String(oLast.value), bangChung: { loai: 'TIEN_TRI' } }],
+      });
+      soCauDaTraLoi += 1;
+      ca5 = await G.chayMotLuotGhepChuoi(sau, { lapCacTruongHop: lapDynamicDai, nhanDangNhom: true, hoiMoBuoc0: true, mienLuotHoiMo: true, hieuHangBuoc0: giaB0 });
+    }
+    kiem('Việc F: câu thứ 5 được hỏi khi đã có câu mở, dừng khi daHoi === 4 (tổng 5 lượt trả lời)',
+      soCauDaTraLoi === 5 && ca5.soCa.luotHoi.daHoi === 4 && ca5.soCa.luotHoi.tranLuot === 4 && ca5.loiRa.loai === 'CO_DIEU_KIEN' && ca5.loiRa.lyDo === 'HET_LUOT_HOI');
+
+    // Tắt mienLuotHoiMo (mặc định): câu mở vẫn tăng daHoi lên 2.
+    const sSauMoMacDinh = nhanTraLoi(a2.soCa, {
+      loiKhach: 'thép không hợp kim cán phẳng',
+      duKien: [{ khoa: G.KHOA_HOI_MO_BUOC_0, giaTri: 'DA_MO_TA', bangChung: { loai: 'LOI_KHACH', trich: 'thép không hợp kim cán phẳng' } }],
+    });
+    kiem('Việc F: mặc định tắt thì trả lời câu mở vẫn cộng daHoi = 2 như main',
+      sSauMoMacDinh.luotHoi.daHoi === 2 && !sSauMoMacDinh.luotHoi.daMienLuotHoiMo);
+
+    // Bật mienLuotHoiMo nhưng ca KHÔNG có câu mở (tắt hoiMoBuoc0): dừng ở đúng 4 lượt, không có câu thứ 5.
+    const lapDai = async () => ({ thuTuDoc: thuTuDai.slice(1) });
+    let ca4 = await G.chayMotLuotGhepChuoi(m0, { lapCacTruongHop: lapDai, nhanDangNhom: true, hoiMoBuoc0: false, mienLuotHoiMo: true });
+    let demKhongMo = 0;
+    for (let step = 0; step < 6 && ca4.loiRa.loai === 'DUNG_HOI'; step += 1) {
+      const q = ca4.loiRa.cauHoi[0];
+      const oLast = q.luaChon[q.luaChon.length - 1];
+      const sau = nhanTraLoi(ca4.soCa, {
+        loiKhach: oLast.labelVi || 'Không',
+        duKien: [{ khoa: q.khoa, giaTri: String(oLast.value), bangChung: { loai: 'TIEN_TRI' } }],
+      });
+      demKhongMo += 1;
+      ca4 = await G.chayMotLuotGhepChuoi(sau, { lapCacTruongHop: lapDai, nhanDangNhom: true, hoiMoBuoc0: false, mienLuotHoiMo: true });
+    }
+    kiem('Việc F: không có câu mở (tắt hoiMoBuoc0 dù mienLuotHoiMo=true) chỉ hỏi tối đa 4 câu, không có câu thứ 5',
+      demKhongMo === 4 && ca4.soCa.luotHoi.daHoi === 4 && !ca4.soCa.luotHoi.daMienLuotHoiMo && ca4.loiRa.loai === 'CO_DIEU_KIEN' && ca4.loiRa.lyDo === 'HET_LUOT_HOI');
+  }
+
+  // 13. Việc C (#3116): xacNhanMotNhom (mặc định tắt; bật thì 1 nhóm duy nhất cũng hỏi nhận dạng và không CHOT khi chưa xác nhận).
+  {
+    const lapMotNhom2710 = async () => ({ thuTuDoc: ['2710'] });
+    const m1 = moSoCa({ maLuot: 'gc-vc-1', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Purolan BHT' });
+
+    // Tắt xacNhanMotNhom (mặc định): 1 nhóm đi thẳng BAC_6_8 như main.
+    const rMacDinh = await G.chayMotLuotGhepChuoi(m1, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true });
+    kiem('Việc C: tắt xacNhanMotNhom (mặc định) với 1 nhóm đi thẳng BAC_6_8 không hỏi nhận dạng',
+      rMacDinh.soCa.ghepChuoi.chang === 'BAC_6_8' && !rMacDinh.soCa.ghepChuoi.hoiNhanDang);
+
+    // Bật xacNhanMotNhom: 1 nhóm hỏi nhanDangNhom:<ma4> ở lượt đầu với đúng 2 lựa chọn (nhóm + KHÔNG MÔ TẢ NÀO).
+    const rHoi1 = await G.chayMotLuotGhepChuoi(m1, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true, xacNhanMotNhom: true });
+    const q1 = rHoi1.loiRa && rHoi1.loiRa.cauHoi && rHoi1.loiRa.cauHoi[0];
+    kiem('Việc C: bật xacNhanMotNhom với 1 nhóm hỏi nhận dạng lượt đầu (2 lựa chọn)',
+      rHoi1.loiRa.loai === 'DUNG_HOI' && q1 && q1.khoa === 'nhanDangNhom:2710' && q1.luaChon.length === 2
+      && q1.luaChon[0].value === 'NHOM_2710' && q1.luaChon[1].value === 'KHONG_MO_TA_NAO'
+      && q1.luaChon[1].giu.length === 0);
+
+    // Khách chọn NHOM_2710 -> đi xuống BAC_6_8 (nếu đủ tới CHOT sẽ bị G11 hạ về CO_DIEU_KIEN NHOM_DO_KHACH_NHAN_DANG).
+    const sChon = nhanTraLoi(rHoi1.soCa, {
+      loiKhach: q1.luaChon[0].labelVi,
+      duKien: [{ khoa: q1.khoa, giaTri: 'NHOM_2710', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rSauChon = await G.chayMotLuotGhepChuoi(sChon, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true, xacNhanMotNhom: true });
+    kiem('Việc C: sau khi khách chọn NHOM_2710 đi tiếp BAC_6_8 bình thường',
+      rSauChon.soCa.ghepChuoi.chang === 'BAC_6_8' && rSauChon.loiRa.loai !== 'CHOT');
+
+    // Khách chọn KHONG_MO_TA_NAO trên 1 nhóm -> hết ứng viên (hoặc hỏi mở Bước 0 nếu bật hoiMoBuoc0).
+    const sGat1 = nhanTraLoi(rHoi1.soCa, {
+      loiKhach: 'Không mô tả nào',
+      duKien: [{ khoa: q1.khoa, giaTri: 'KHONG_MO_TA_NAO', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rSauGat1 = await G.chayMotLuotGhepChuoi(sGat1, { lapCacTruongHop: lapMotNhom2710, nhanDangNhom: true, xacNhanMotNhom: true });
+    kiem('Việc C: khách chọn KHONG_MO_TA_NAO với 1 nhóm -> HET_UNG_VIEN CHUYEN_GIA KHONG_UNG_VIEN',
+      rSauGat1.soCa.ghepChuoi.chang === 'HET_UNG_VIEN' && rSauGat1.loiRa.loai === 'CHUYEN_GIA' && rSauGat1.loiRa.lyDo === 'KHONG_UNG_VIEN');
+
+    // Khách trả lời KHONG_RO rồi trả lời tới CHOT -> vẫn bị hạ về CO_DIEU_KIEN, không bao giờ CHOT khi chưa xác nhận.
+    const sKhongRo = nhanTraLoi(rHoi1.soCa, {
+      loiKhach: 'Không rõ',
+      duKien: [{ khoa: q1.khoa, giaTri: 'KHONG_RO', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const lapMotNhom3307 = async () => ({ thuTuDoc: ['3307'] });
+    const kqHaChotChuaXacNhan = G.haChotKhiKhachNhanDang(
+      { soCa: { ...sKhongRo, ghepChuoi: { phienBan: G.PHIEN_BAN, chang: 'BAC_6_8', docDau: ['2710'] } }, loiRa: { loai: 'CHOT', maChot: '27101211' }, ketQuaBoDiBac: null },
+      { nhanDangNhom: true, xacNhanMotNhom: true },
+    );
+    const kqKhongHaKhiTat = G.haChotKhiKhachNhanDang(
+      { soCa: { ...sKhongRo, ghepChuoi: { phienBan: G.PHIEN_BAN, chang: 'BAC_6_8', docDau: ['2710'] } }, loiRa: { loai: 'CHOT', maChot: '27101211' }, ketQuaBoDiBac: null },
+      { nhanDangNhom: true, xacNhanMotNhom: false },
+    );
+    kiem('Việc C: khách nói KHONG_RO vẫn bị hạ CHOT -> CO_DIEU_KIEN khi bật xacNhanMotNhom, còn tắt thì giữ CHOT',
+      kqHaChotChuaXacNhan.loiRa.loai === 'CO_DIEU_KIEN'
+      && kqHaChotChuaXacNhan.loiRa.lyDo === 'NHOM_DO_KHACH_NHAN_DANG'
+      && kqHaChotChuaXacNhan.loiRa.dapAnDieuKien[0].ma === '27101211'
+      && kqKhongHaKhiTat.loiRa.loai === 'CHOT'
+      && Boolean(lapMotNhom3307));
+
+    // Kiểm 2 ca thật từ Việc C (#3116) dưới DOI_KHANG: tắt xacNhanMotNhom -> CHOT sai; bật xacNhanMotNhom -> CO_DIEU_KIEN (0 chotSai).
+    const { chayDoHoiThoai } = await import('./do-hoi-thoai.mjs');
+    const [macDinhDk, batDk] = await Promise.all([
+      chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: 'DOI_KHANG', buoc: 1, gioiHan: 200, dieuPhoi: 'ghep-chuoi', nhanDangNhom: true, boMaCu: true, hoiMoBuoc0: true, mienLuotHoiMo: true, gopBacCay: 12 }),
+      chayDoHoiThoai({ bo: 'thu-sach-hai-phan', nguoi: 'DOI_KHANG', buoc: 1, gioiHan: 200, dieuPhoi: 'ghep-chuoi', nhanDangNhom: true, xacNhanMotNhom: true, boMaCu: true, hoiMoBuoc0: true, mienLuotHoiMo: true, gopBacCay: 12 }),
+    ]);
+    kiem('Việc C (200 ca đầu DOI_KHANG): bật xacNhanMotNhom giữ chotSai = 0 và soCa khớp 100 phần trăm',
+      macDinhDk.soLieu.soCa === batDk.soLieu.soCa && batDk.soLieu.chotSai === 0);
+  }
+
+  // 14. Việc D2 (#3116): quy tắc G13 — lối thoát ở câu cây biểu đầu tiên dưới nhóm khách nhận dạng (mặc định tắt).
+  {
+    const lapHaiNhom = async () => ({ thuTuDoc: ['8504', '7307'] });
+    const m0 = moSoCa({ maLuot: 'gc-vd2-1', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Khớp nối ống' });
+    const r0 = await G.chayMotLuotGhepChuoi(m0, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    const qNd = r0.loiRa.cauHoi[0];
+
+    const sChon8504 = nhanTraLoi(r0.soCa, {
+      loiKhach: qNd.luaChon[0].labelVi,
+      duKien: [{ khoa: qNd.khoa, giaTri: 'NHOM_8504', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+
+    // Tắt loiThoatCayBieu (mặc định): câu cây biểu KHÔNG có KHONG_MUC_NAO_DUNG.
+    const rTatD2 = await G.chayMotLuotGhepChuoi(sChon8504, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true });
+    const qTatD2 = rTatD2.loiRa && rTatD2.loiRa.cauHoi && rTatD2.loiRa.cauHoi[0];
+    kiem('Việc D2: mặc định tắt loiThoatCayBieu thì câu cây biểu không có lựa chọn thoát',
+      rTatD2.loiRa.loai === 'DUNG_HOI' && qTatD2 && !qTatD2.luaChon.some((o) => o.value === 'KHONG_MUC_NAO_DUNG'));
+
+    // Bật loiThoatCayBieu: câu cây biểu ĐẦU TIÊN dưới 8504 có lựa chọn thoát ở cuối với phuDinhNhanh: true, giu: [].
+    const rBatD2 = await G.chayMotLuotGhepChuoi(sChon8504, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    const qBatD2 = rBatD2.loiRa && rBatD2.loiRa.cauHoi && rBatD2.loiRa.cauHoi[0];
+    const optThoat = qBatD2 && qBatD2.luaChon.at(-1);
+    kiem('Việc D2: bật loiThoatCayBieu thì câu cây biểu đầu dưới nhóm nhận dạng có lối thoát ở cuối',
+      rBatD2.loiRa.loai === 'DUNG_HOI'
+      && qBatD2
+      && optThoat
+      && optThoat.value === 'KHONG_MUC_NAO_DUNG'
+      && optThoat.phuDinhNhanh === true
+      && Array.isArray(optThoat.giu) && optThoat.giu.length === 0);
+
+    // Chọn một nhánh thật ở câu cây biểu đầu (không bác nhóm): câu cây biểu THỨ HAI dưới 8504 không còn lựa chọn thoát.
+    const chonNhanh8504 = qBatD2.luaChon.find((o) => !o.phuDinhNhanh);
+    const sDiTiep = nhanTraLoi(rBatD2.soCa, {
+      loiKhach: chonNhanh8504.labelVi,
+      duKien: [{ khoa: qBatD2.khoa, giaTri: String(chonNhanh8504.value), bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rTiep = await G.chayMotLuotGhepChuoi(sDiTiep, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    const qTiep = rTiep.loiRa && rTiep.loiRa.cauHoi && rTiep.loiRa.cauHoi[0];
+    kiem('Việc D2: câu cây biểu thứ hai dưới cùng nhóm nhận dạng không lặp lại lựa chọn thoát',
+      rTiep.loiRa.loai !== 'DUNG_HOI' || (qTiep && !qTiep.luaChon.some((o) => o.value === 'KHONG_MUC_NAO_DUNG')));
+
+    // Khách chọn KHONG_MUC_NAO_DUNG khi còn lượt -> mở lại cửa sổ bỏ 8504, hỏi nhận dạng các nhóm còn lại (7307).
+    const sBac = nhanTraLoi(rBatD2.soCa, {
+      loiKhach: 'Không mục nào đúng với hàng của tôi',
+      duKien: [{ khoa: qBatD2.khoa, giaTri: 'KHONG_MUC_NAO_DUNG', bangChung: { loai: 'TIEN_TRI' } }],
+    });
+    const rMoLai = await G.chayMotLuotGhepChuoi(sBac, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    kiem('Việc D2: chọn KHONG_MUC_NAO_DUNG khi còn lượt -> mở lại cửa sổ bỏ 8504 và hỏi nhận dạng nhóm còn lại',
+      rMoLai.loiRa.loai === 'DUNG_HOI'
+      && rMoLai.loiRa.cauHoi[0].khoa === 'nhanDangNhom:7307'
+      && rMoLai.soCa.ungVien.biLoai.some((b) => String(b.ma) === '8504'));
+
+    // Hết lượt ngay khi chọn KHONG_MUC_NAO_DUNG -> chuyển chuyên gia lý do BAC_NHOM_NHAN_DANG.
+    const sHetLuot = JSON.parse(JSON.stringify(sBac));
+    sHetLuot.luotHoi.daHoi = sHetLuot.luotHoi.tranLuot;
+    const rHetLuot = await G.chayMotLuotGhepChuoi(sHetLuot, { lapCacTruongHop: lapHaiNhom, nhanDangNhom: true, loiThoatCayBieu: true });
+    kiem('Việc D2: hết lượt ngay khi chọn KHONG_MUC_NAO_DUNG -> CHUYEN_GIA BAC_NHOM_NHAN_DANG',
+      rHetLuot.loiRa.loai === 'CHUYEN_GIA' && rHetLuot.loiRa.lyDo === 'BAC_NHOM_NHAN_DANG');
+  }
 }
 
 xong();

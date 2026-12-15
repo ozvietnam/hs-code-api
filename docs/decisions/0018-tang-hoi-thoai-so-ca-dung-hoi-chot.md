@@ -33,7 +33,7 @@ Năm điểm thuộc quyền CEO, đã có câu trả lời cùng ngày. Khế �
 
 | Số | Câu hỏi | CEO quyết | Đã vào đâu |
 |---|---|---|---|
-| 1 | Một ca được hỏi tối đa mấy lượt? | **Tối đa 4 lượt** ("cho chắc chắn"). Mỗi lượt giữ trần 3 câu. | `TRAN_LUOT_HOI = 4`; khế ước mục 4.3 |
+| 1 | Một ca được hỏi tối đa mấy lượt? | **Tối đa 4 lượt** ("cho chắc chắn"). Mỗi lượt giữ trần 3 câu.<br>*(Cập nhật 15/12/2026, #3116 Việc F: câu hỏi mở Bước 0 [G12] **không tính vào trần 4 lượt** khi bật `mienLuotHoiMo` cùng `hoiMoBuoc0`; mọi câu khác vẫn tính như cũ, tối đa `5` câu cho ca có câu mở.)* | `TRAN_LUOT_HOI = 4`; `nhanTraLoi` + `ghep-chuoi.js` (`mienLuotHoiMo`, mặc định tắt); khế ước mục 4.3 |
 | 2 | Hết lượt thì trả bảng rẽ nhánh hay chọn sẵn nhánh hay gặp nhất? | **Chỉ trả bảng rẽ nhánh**, không chọn sẵn. | Khế ước mục 4.1; mã vi phạm `NHANH_CHON_SAN` |
 | 3 | Chữ hiện cho khách ở lối ra trả lời có điều kiện | **Đồng ý** dùng lại nhãn "Dự kiến — chưa chốt". | Khế ước mục 4.1 |
 | 4 | Khách trả lời "không rõ" thì sao? | **Gợi ý "Hỏi chuyên gia OZ".** | `goiYTiepTheo`; câu còn thiếu giao `CHUYEN_VIEN_XNK`; mã vi phạm `THIEU_GOI_Y_CHUYEN_GIA` |

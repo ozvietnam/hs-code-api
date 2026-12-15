@@ -71,8 +71,9 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 | `cauCoTheHoi[]` | dạng câu hỏi mục 4.2 | Các câu mà lõi câu hỏi dựng được cho tập ứng viên hiện tại. `quyetLoiRa` chỉ **lọc và xếp** các câu này, không tự nghĩ câu. |
 | `vet[]` | dạng của `kiemVet` | Vết đã đi, mỗi bước có trích nguyên văn. |
 | `bacDaChungMinh` | `null \| 2 \| 4 \| 6 \| 8` | Theo `tinhBacDaChungMinh` của S5. |
-| `luotHoi` | `{ daHoi, tranLuot, cauDaHoi[], cauKhongRo[] }` | Sổ đếm lượt hỏi. `tranLuot` mặc định `4` (CEO quyết 13/12/2026). |
-| `trangThaiBoDiBac` | tuỳ chọn | Trạng thái bộ đi bậc trả ở lượt gần nhất. |
+| `luotHoi` | `{ daHoi, tranLuot, cauDaHoi[], cauKhongRo[], luotMienTinh? }` | Sổ đếm lượt hỏi. `tranLuot` mặc định `4` (CEO quyết 13/12/2026). `luotMienTinh` chỉ có khi ca đã có lượt được miễn tính vì bằng chứng bị bác (mục 5, luật 2). |
+| `trangThaiBoDiBac` | tuỳ chọn | Trạng thái bộ đi bậc trả ở lượt gần nhất (`TIEN_LE_LECH_MA` khi bật `tienLeLechThanhDieuKien` và chỉ hạ chốt vì tiền lệ lệch mã). |
+| `tienLeLech[]` | tuỳ chọn | Danh sách tiền lệ Hải quan lệch nhánh khi `trangThaiBoDiBac` là `TIEN_LE_LECH_MA`: `{ ma, maGoc?, soTb?, tenHang? }` (`ma` là mã còn sống trên biểu thuế hiện hành). |
 | `loiDongCo` | tuỳ chọn | Mã lỗi kỹ thuật của lượt gần nhất (ví dụ `ENGINE_TIMEOUT`). |
 
 ## 4. Luật dừng: mỗi lượt đúng một trong năm lối ra
@@ -85,6 +86,7 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 | R1 | Bộ đi bậc trả `TACH_DONG`, `CHUA_PHU_TU_DIEN` hoặc `CHUA_DU_CAN_CU`; hoặc không còn ứng viên | `CHUYEN_GIA`, lý do tương ứng |
 | R2 | Có hai dữ kiện đứng được trên cùng một khoá mà trái nhau, **còn** lượt hỏi và khoá đó chưa bị trả lời "không rõ" | `DUNG_HOI` với đúng một câu xác nhận (`xacNhanMauThuan: true`). Không loại ứng viên nào bằng khoá đó. |
 | R3 | Mâu thuẫn như R2 nhưng đã hỏi xác nhận mà không gỡ được, hoặc hết lượt | `CHUYEN_GIA`, lý do `MAU_THUAN_DU_KIEN` |
+| R3b | Tuỳ chọn `tienLeLechThanhDieuKien` bật (mặc định tắt): bộ đi bậc đã tới lá 8 số, vết đạt `kiemVet` tới bậc 8, không giả định, không bị ma trận rủi ro chặn, chỉ bị hạ vì tiền lệ Hải quan lệch nhánh (`TIEN_LE_LECH_MA`) | `CO_DIEU_KIEN`, lý do `TIEN_LE_LECH_MA` (kèm mã luật và các mã tiền lệ lệch với số thông báo, tên hàng; không bao giờ thành `CHOT` hay một mã) |
 | R4 | Còn đúng một ứng viên. Bậc đang xét là 8, vết đạt `kiemVet` tới bậc 8 và kết ở chính dòng đó, mọi ứng viên bị loại đều có câu luật và dữ kiện đứng được | `CHOT` |
 | R4b | Còn đúng một ứng viên nhưng thiếu một trong các điều của R4 (chưa tới bậc 8, vết chưa đạt, dữ kiện dùng để loại không còn đứng được) | `CHUYEN_GIA`, lý do `CHUA_DU_CAN_CU` |
 | R5 | Còn từ hai ứng viên, còn lượt hỏi, và có ít nhất một câu hỏi được phép (mục 4.2) | `DUNG_HOI` |
@@ -100,7 +102,7 @@ Sổ ca là **một đối tượng JSON duy nhất cho một ca**, bên phục 
 | `CHUYEN_GIA` | `NEEDS_EXPERT` | "Chưa xác định được mã — cần chuyên viên / thử lại", riêng tách dòng: "Tách dòng khai riêng — chờ người khai kiểm tra" | Mời chuyên viên. Không hiện mã như đề xuất. |
 | `THU_LAI` | `NEEDS_EXPERT` (`RETRY`) | như `CHUYEN_GIA` | Gọi lại sau. Không tính vào lượt hỏi. |
 
-`CO_DIEU_KIEN` là thứ duy nhất S7 thêm vào đầu ra. Nó đi kèm `NEED_FACTS` vì trạng thái pháp lý đúng là thiếu dữ kiện; phần thêm là ba trường `dapAnDieuKien[]`, `goiYTiepTheo` và `cauChuyenVai[]`, bên nhận cũ không đọc thì vẫn chạy như trước.
+`CO_DIEU_KIEN` là thứ duy nhất S7 thêm vào đầu ra. Nó đi kèm `NEED_FACTS` vì trạng thái pháp lý đúng là thiếu dữ kiện; phần thêm là ba trường `dapAnDieuKien[]`, `goiYTiepTheo` và `cauChuyenVai[]`, bên nhận cũ không đọc thì vẫn chạy như trước. Với lý do `TIEN_LE_LECH_MA` (khi bật `tienLeLechThanhDieuKien`, mặc định tắt), `dapAnDieuKien[]` liệt kê ít nhất hai phương án gồm mã theo luật biểu thuế đã chứng minh (`LUAT_BIEU_THUE`) và từng mã từ tiền lệ Hải quan lệch nhánh kèm `soTb`, `tenHang` (`TIEN_LE_HAI_QUAN`); mã 8 số cũ đã gộp trên biểu thuế hiện hành được ánh xạ về mã sống qua `chuanMaSong` và giữ `maGoc`. `bacDaChungMinh` giữ mức `6` (nhãn "Dự kiến mã 8 số — chưa chốt"), không bao giờ trở thành `CHOT`.
 
 `goiYTiepTheo`: luôn là `{ hanhDong: "HOI_CHUYEN_GIA_OZ", chuHienThi: "Hỏi chuyên gia OZ" }` (CEO quyết 13/12/2026: khách trả lời không rõ thì gợi ý hỏi chuyên gia OZ, không chuyển câu hỏi lòng vòng). `cauChuyenVai[]`: `{ khoa, vaiTroNguoiTraLoi: "CHUYEN_VIEN_XNK", vaiTroGoc, hinhThucThuThap }` — câu còn thiếu giao cho chuyên viên; `vaiTroGoc` là vai mà S5 đã gắn cho câu, để chuyên viên biết nên hỏi khách hay nhà cung cấp.
 
@@ -123,6 +125,7 @@ Thứ tự chọn câu: bậc thấp trước (nhóm 4 số, rồi phân nhóm 6
 
 - **Mỗi lượt tối đa `3` câu.** Đơn vị sinh câu có trần thấp hơn thì theo trần thấp hơn (S1b: `2` câu ở Bước 0; ADR-0016: `1` câu chốt bậc 4).
 - **Mỗi ca tối đa `tranLuot` lượt hỏi, mặc định `4`** (CEO quyết 13/12/2026: "tối đa 4 lượt cho chắc chắn"). Hết trần thì lối ra là `CO_DIEU_KIEN` hoặc `CHUYEN_GIA`, không bao giờ là `DUNG_HOI`. `nhanTraLoi` là nơi duy nhất tăng `daHoi`: mỗi lượt có ít nhất một câu trả lời được nhận (kể cả "không rõ") tính một lượt.
+- **Quyết định CEO 15/12/2026 (#3116 Việc F):** câu hỏi mở Bước 0 (`hoiMoBuoc0`, quy tắc G12) **không tính vào trần `4` lượt** khi tuỳ chọn `mienLuotHoiMo` (mặc định tắt, chỉ bật cùng `hoiMoBuoc0`) được kích hoạt. Các câu hỏi khác (nhận dạng nhóm, sổ tay, cây biểu) vẫn tính vào `daHoi` như cũ, nên một ca tối đa `5` câu và câu thứ `5` chỉ xuất hiện ở ca đã hỏi câu mở.
 - Lượt `THU_LAI` và lượt bị từ chối vì bằng chứng không đứng được **không** tính vào `daHoi`.
 
 ## 5. Bằng chứng của dữ kiện
@@ -140,7 +143,7 @@ Mỗi dữ kiện mang `bangChung { loai, luot?, trich?, quyTac?, khoaCau?, valu
 Luật:
 
 1. Câu trả lời "không rõ" (`KHONG_RO`) không cần bằng chứng.
-2. Dữ kiện có bằng chứng **không đứng được** thì máy đổi giá trị thành `KHONG_RO`, ghi `biDoiKhongRo: true`, giữ giá trị gốc ở `giaTriGui` và lý do ở `lyDoKhongHopLe` (ca `s7-03`). Lượt đó không tính vào `daHoi`.
+2. Dữ kiện có bằng chứng **không đứng được** thì máy đổi giá trị thành `KHONG_RO`, ghi `biDoiKhongRo: true`, giữ giá trị gốc ở `giaTriGui` và lý do ở `lyDoKhongHopLe` (ca `s7-03`). **Lần đầu** một câu bị như vậy thì lượt đó không tính vào `daHoi` và câu được hỏi lại. Đã hỏi lại `TRAN_HOI_LAI_KHI_BANG_CHUNG_BI_BAC` lần (hiện là `1`) mà bằng chứng của câu đó vẫn không đứng được thì câu được coi là "không rõ": lượt được tính, khoá vào `cauKhongRo`, dữ kiện ghi thêm `hetLanHoiLai: true`, và câu **không được hỏi nữa**. Dữ kiện vẫn không đứng được và không loại ứng viên nào. Mỗi ca chỉ được miễn tính `TRAN_LUOT_MIEN_TINH` lượt (hiện là `1`, ghi ở `luotHoi.luotMienTinh`) vì cả lượt bị bác bằng chứng; lượt như vậy sau đó vẫn tính vào `daHoi`, vì với khách bị hỏi lại cũng là một lượt. Nhờ hai trần này số lượt của một ca không bao giờ vượt `tranLuot` cộng `TRAN_LUOT_MIEN_TINH`. Lý do: người trả lời là mô hình thường trích lệch nguyên văn nhiều lần liền; không có trần này thì máy hỏi mãi một câu và ca bị treo (đo 14/12/2026 trên bộ ghép chuỗi với `qwen3:8b` đóng vai khách: `92` ca treo, cả `92` đều có bằng chứng bị bác; thẻ #3057).
 3. **Chỉ dữ kiện đứng được mới được dùng để loại ứng viên.**
 4. Hai dữ kiện đứng được trên cùng một khoá mà trái nhau là **mâu thuẫn** (R2, R3; ca `s7-05`, `s7-06`). Máy không chọn hộ bên nào.
 
@@ -196,6 +199,7 @@ Cổng còn bắt các mã không có ca phản chứng riêng: `CHOT_SAI_MA`, `
 | `s7-06` | Thép mạ, hỏi rồi vẫn trái nhau | `CHUYEN_GIA` | Mâu thuẫn không gỡ được thì không rẽ nhánh. |
 | `s7-07` | Động cơ 3 pha 15 kW | `DUNG_HOI` | Không hỏi lại số pha, công suất; dòng luật kiểu tham chiếu thành câu dữ kiện. |
 | `s7-08` | Bộ quà tặng hai món | `CHUYEN_GIA` | Không đè lên `TACH_DONG` của bộ đi bậc. |
+| `s7-09` | Bóng đèn LED 9W, đuôi xoáy E27, có tiền lệ lệch mã | `CO_DIEU_KIEN` | Khi bật `tienLeLechThanhDieuKien`: trả bảng gồm mã theo luật và mã tiền lệ lệch kèm số thông báo, lý do `TIEN_LE_LECH_MA`, không thành `CHOT`. |
 
 Ca `s7-05` và `s7-06` rút từ thông báo 2151/TB-TCHQ (bộ kiểm chéo `nua-duc` bắt được ngày 13/12/2026).
 

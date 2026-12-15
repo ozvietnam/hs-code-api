@@ -116,5 +116,32 @@ check('3c. Ca nguoc 640419: chua neu mui bao ve thi van hoi la_64041910', () => 
   assert.equal(qs.some((q) => q.key === 'la_64041910'), true, JSON.stringify(qs));
 });
 
+check('4a. Lời khách "Không, không gắn đinh" (ca giày máy thật 15/12) KHÔNG chốt 64041110', () => {
+  const t = 'giày thể thao đế cao su mũ vải | Bổ sung: không phải giày đấu vật; giày cho nam người lớn | Bổ sung: Không, không gắn đinh';
+  const r = st.chotDong8({ hs: '640411', productText: t });
+  assert.notEqual(r.hs, '64041110', JSON.stringify(r));
+  assert.equal(DK.khopCumTrongChu(t, 'gắn đinh', { laTenLoai: true })?.trangThai, 'PHU_DINH');
+});
+
+check('4b. Ca ngược: "có gắn đinh" và "không, có gắn đinh" vẫn chốt 64041110', () => {
+  for (const t of ['giày thể thao có gắn đinh', 'giày gắn đinh chơi bóng đá', 'giày thể thao | Bổ sung: không, có gắn đinh']) {
+    const r = st.chotDong8({ hs: '640411', productText: t });
+    assert.equal(r.ketQua, 'CHOT', t);
+    assert.equal(r.hs, '64041110', t);
+  }
+});
+
+check('4c. "không" chỉ phủ định cụm mở đầu bằng động từ: "máy lọc không khí" vẫn khẳng định cụm "khí"', () => {
+  assert.equal(DK.khopCumTrongChu('máy lọc không khí gia đình', 'khí', { laTenLoai: true })?.trangThai, 'KHANG_DINH');
+});
+
+check('4d. ReDoS: ~40.000 từ lặp chạy < 2 giây', () => {
+  const t0 = Date.now();
+  DK.khopCumTrongChu(`${'không '.repeat(40000)}gắn đinh`, 'gắn đinh', { laTenLoai: true });
+  st.chotDong8({ hs: '640411', productText: `${'giày không gắn '.repeat(40000)}đinh` });
+  const dt = Date.now() - t0;
+  assert.ok(dt < 2000, `${dt}ms`);
+});
+
 console.log(`test-3080-ten-khac-8516-6404: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -27,7 +27,7 @@ const TEP_S7 = [TEP_KHE_UOC, TEP_MAU, TEP_PHIEU, TEP_ADR, TEP_THUOC_DO, 'scripts
 // ── Từ vựng của khế ước (mục 3 và 4 của khế ước) ───────────────────────────────────────────────────────
 const LOI_RA = ['CHOT', 'DUNG_HOI', 'CO_DIEU_KIEN', 'CHUYEN_GIA', 'THU_LAI'];
 const STATUS_THEO_LOI_RA = { CHOT: 'RESOLVED_BY_TABLE', DUNG_HOI: 'NEED_FACTS', CO_DIEU_KIEN: 'NEED_FACTS', CHUYEN_GIA: 'NEEDS_EXPERT', THU_LAI: 'NEEDS_EXPERT' };
-const LY_DO_CO_DIEU_KIEN = ['HET_LUOT_HOI', 'NGUOI_TRA_LOI_KHONG_RO', 'KHONG_CON_CAU_HOI'];
+const LY_DO_CO_DIEU_KIEN = ['HET_LUOT_HOI', 'NGUOI_TRA_LOI_KHONG_RO', 'KHONG_CON_CAU_HOI', 'TIEN_LE_LECH_MA'];
 const LY_DO_CHUYEN_GIA = ['MAU_THUAN_DU_KIEN', 'HANG_PHUC_HOP_TACH_DONG', 'CHUA_PHU_TU_DIEN', 'CHUA_DU_CAN_CU', 'KHONG_UNG_VIEN'];
 const TRANG_THAI_BO_DI_BAC_PHAI_CHUYEN = { TACH_DONG: 'HANG_PHUC_HOP_TACH_DONG', CHUA_PHU_TU_DIEN: 'CHUA_PHU_TU_DIEN', CHUA_DU_CAN_CU: 'CHUA_DU_CAN_CU' };
 const VAI_TRO = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
@@ -131,8 +131,13 @@ function kiemLoiRa(ca) {
       const pb = Array.isArray(c.ungVienPhanBiet) ? c.ungVienPhanBiet.map(String) : [];
       if (pb.length < 2 || !pb.every((m) => conSong.some((s) => cungNhanh(m, s)))) them('CAU_NGOAI_UNG_VIEN');
       const lc = Array.isArray(c.luaChon) ? c.luaChon : [];
-      const giu = lc.map((o) => (Array.isArray(o.giu) ? o.giu.map(String).sort() : []));
-      if (lc.length < 2 || giu.some((g) => !g.length || !g.every((m) => pb.includes(m)))) them('LUA_CHON_NGOAI_UNG_VIEN');
+      const phuDinh = lc.filter((o) => o && o.phuDinhNhanh === true);
+      if (phuDinh.length > 1 || (phuDinh.length === 1 && (lc[lc.length - 1] !== phuDinh[0] || (Array.isArray(phuDinh[0].giu) ? phuDinh[0].giu.length : 0) !== 0))) {
+        them('CAU_KHONG_TACH_UNG_VIEN');
+      }
+      const thuong = lc.filter((o) => !(o && o.phuDinhNhanh === true));
+      const giu = thuong.map((o) => (Array.isArray(o.giu) ? o.giu.map(String).sort() : []));
+      if (thuong.length < 2 || giu.some((g) => !g.length || !g.every((m) => pb.includes(m)))) them('LUA_CHON_NGOAI_UNG_VIEN');
       if (!pb.every((m) => giu.some((g) => g.includes(m)))) them('LUA_CHON_LAM_LOT_UNG_VIEN');
       if (new Set(giu.map((g) => g.join('|'))).size < 2) them('CAU_KHONG_TACH_UNG_VIEN');
     }
@@ -213,8 +218,8 @@ kiem('đặc tả thước đo nêu ba người trả lời giả lập và các
 const tepMau = docJson(TEP_MAU);
 const mau = Array.isArray(tepMau.mau) ? tepMau.mau : [];
 const phanChung = Array.isArray(tepMau.phanChung) ? tepMau.phanChung : [];
-kiem('tệp mẫu có ít nhất 6 ca, mã ca không trùng, đủ s7-01 đến s7-08',
-  mau.length >= 6 && new Set(mau.map((m) => m.id)).size === mau.length && ['s7-01', 's7-02', 's7-03', 's7-04', 's7-05', 's7-06', 's7-07', 's7-08'].every((id) => mau.some((m) => m.id === id)));
+kiem('tệp mẫu có ít nhất 6 ca, mã ca không trùng, đủ s7-01 đến s7-09',
+  mau.length >= 6 && new Set(mau.map((m) => m.id)).size === mau.length && ['s7-01', 's7-02', 's7-03', 's7-04', 's7-05', 's7-06', 's7-07', 's7-08', 's7-09'].every((id) => mau.some((m) => m.id === id)));
 kiem('bộ mẫu phủ đủ bốn lối ra nghiệp vụ', ['CHOT', 'DUNG_HOI', 'CO_DIEU_KIEN', 'CHUYEN_GIA'].every((l) => mau.some((m) => m.kyVong.loiRa.loai === l)));
 kiem('trần lượt hỏi và trần câu mỗi lượt của tệp mẫu khớp khế ước (4 lượt theo CEO 13/12/2026, 3 câu)', tepMau.tranLuotHoi === 4 && tepMau.tranCauMoiLuot === 3 && kheUoc.includes('mặc định `4`') && mau.every((m) => m.dauVao.soCa.luotHoi.tranLuot === 4));
 

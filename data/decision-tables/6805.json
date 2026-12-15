@@ -1,0 +1,194 @@
+{
+  "heading": "6805",
+  "titleVi": "Bột hoặc hạt mài tự nhiên hoặc nhân tạo, trên nền vật liệu dệt, giấy, bìa hoặc các vật liệu khác, đã hoặc chưa cắt theo hình hoặc khâu hoặc hoàn thiện cách khác",
+  "verified": false,
+  "verifiedBy": null,
+  "verifiedAt": null,
+  "hitPolicy": "PRIORITY",
+  "essenceTestVi": "Hàng có phải bột hoặc hạt mài tự nhiên hoặc nhân tạo (nhám, corundum, cacbua silic, ngọc thạch lựu, đá bọt, bột thủy tinh...) phủ trên nền vật liệu mềm hoặc dải/đĩa/khối gỗ mỏng như dũa mài (loại trừ đá mài dạng đĩa/bánh có vật đỡ cứng gắn lớp ép kết khối nhóm 68.04, miếng cọ rửa kim loại 73.23/74.18/76.15 hoặc đầu mài nha khoa 90.18)? Nếu đúng: nền chỉ bằng vải dệt (6805.10.00); nền chỉ bằng giấy hoặc bìa (6805.20.00); hay nền bằng vật liệu khác hoặc hỗn hợp như vải không dệt, nỉ, sợi lưu hóa, da, xốp, màng nhựa hoặc nền kết hợp vải và giấy (6805.30.00)?",
+  "sourceVi": "Biểu thuế 2026 nhóm 68.05 (3 dòng lá): 6805.10.00 trên nền chỉ bằng vải dệt; 6805.20.00 trên nền chỉ bằng giấy hoặc bìa; 6805.30.00 trên nền bằng vật liệu khác. Chú giải chi tiết HS 2022 nhóm 68.05 (loại trừ đá mài ép kết khối hoặc có vật đỡ cứng nhóm 68.04) và Chú giải 1 Chương 68.",
+  "inputs": [
+    {
+      "attribute": "abrasiveScope",
+      "type": "enum",
+      "domain": [
+        "inScope",
+        "bondedOrRigidWheel",
+        "nonTextileCleaning"
+      ],
+      "assumeIfUnknown": "inScope",
+      "labelVi": "Phạm vi vật liệu mài phủ trên nền hay đá mài kết khối, dụng cụ khác",
+      "questionVi": "Sản phẩm này là bột hoặc hạt mài phủ lên nền vải dệt, giấy, bìa hoặc vật liệu khác; hay là đá mài ép kết khối, đĩa mài có vật đỡ cứng, hoặc miếng bùi nhùi kim loại và đầu mài nha khoa?",
+      "optionsVi": {
+        "inScope": "Bột hoặc hạt mài phủ trên nền vải dệt, giấy, bìa, vải không dệt, nỉ, sợi lưu hóa, da, xốp hoặc vật liệu khác",
+        "bondedOrRigidWheel": "Đá mài khối, bánh mài hoặc đĩa mài gắn lớp ép kết khối hoặc có vật đỡ cứng bằng kim loại, gỗ, bìa cứng",
+        "nonTextileCleaning": "Bùi nhùi kim loại cọ rửa, bọt biển không phủ hạt mài hoặc đầu khoan mài nha khoa"
+      },
+      "detect": {
+        "inScope": [],
+        "bondedOrRigidWheel": [
+          "đá mài ép kết khối",
+          "đá mài kết khối",
+          "đá mài có vật đỡ cứng",
+          "đĩa mài có vật đỡ cứng",
+          "lớp ép kết khối",
+          "vật đỡ cứng",
+          "đá mài cắt",
+          "đá mài hợp kim",
+          "đá mài kim cương",
+          "đá mài gốm",
+          "đá mài trục",
+          "bánh mài kết khối",
+          "bánh mài gốm",
+          "đá cắt sắt",
+          "đá cắt kim loại",
+          "lưỡi cắt đá mài",
+          "bonded abrasive wheel",
+          "vitrified grinding wheel",
+          "resinoid grinding wheel",
+          "grinding wheel",
+          "cut off wheel",
+          "cutting disc"
+        ],
+        "nonTextileCleaning": [
+          "bùi nhùi thép",
+          "bùi nhùi kim loại",
+          "miếng cọ rửa bằng thép",
+          "đầu khoan mài nha khoa",
+          "mũi mài nha khoa",
+          "mũi khoan nha khoa",
+          "dental bur",
+          "steel wool"
+        ]
+      }
+    },
+    {
+      "attribute": "backingMaterial",
+      "type": "enum",
+      "domain": [
+        "wovenTextile",
+        "paperOrPaperboard",
+        "otherMaterial"
+      ],
+      "labelVi": "Chất liệu lớp nền mang bột hoặc hạt mài",
+      "questionVi": "Lớp nền mang bột hoặc hạt mài của sản phẩm làm bằng chất liệu gì?",
+      "optionsVi": {
+        "wovenTextile": "Chỉ bằng vải dệt (vải nhám, đai nhám nền vải dệt)",
+        "paperOrPaperboard": "Chỉ bằng giấy hoặc bìa (giấy nhám, đĩa nhám trên nền giấy hoặc bìa)",
+        "otherMaterial": "Vật liệu khác hoặc hỗn hợp (nỉ, vải không dệt, sợi lưu hóa, da, xốp, màng nhựa hoặc kết hợp giấy và vải)"
+      },
+      "detect": {
+        "wovenTextile": [
+          "trên nền chỉ bằng vải dệt",
+          "trên nền vải dệt",
+          "nền chỉ bằng vải dệt",
+          "nền vải dệt",
+          "nền bằng vải dệt",
+          "vải nhám",
+          "vải giáp",
+          "đai vải nhám",
+          "băng vải nhám",
+          "cuộn vải nhám",
+          "nhám vải",
+          "giáp vải",
+          "woven textile fabric only",
+          "base of woven textile fabric",
+          "abrasive cloth",
+          "cloth backing",
+          "cloth backed",
+          "砂布"
+        ],
+        "paperOrPaperboard": [
+          "trên nền chỉ bằng giấy hoặc bìa",
+          "trên nền chỉ bằng giấy",
+          "trên nền giấy hoặc bìa",
+          "bột mài trên nền giấy",
+          "trên nền giấy",
+          "trên nền bìa",
+          "nền chỉ bằng giấy",
+          "nền giấy hoặc bìa",
+          "nền bằng giấy",
+          "nền giấy",
+          "nền bìa",
+          "giấy giáp nền giấy",
+          "giấy nhám nền giấy",
+          "paper or paperboard only",
+          "base of paper",
+          "abrasive paper",
+          "paper backing",
+          "paper backed",
+          "paperboard backing",
+          "砂纸"
+        ],
+        "otherMaterial": [
+          "trên nền bằng vật liệu khác",
+          "trên nền vật liệu khác",
+          "nền vật liệu khác",
+          "nền vải không dệt",
+          "vải không dệt mài",
+          "vải không dệt có hạt mài",
+          "bánh nỉ đánh bóng",
+          "nỉ đánh bóng",
+          "nỉ đánh",
+          "nền nỉ",
+          "nền sợi lưu hóa",
+          "sợi lưu hóa",
+          "nền xốp",
+          "nhám xốp",
+          "mút xốp nhám",
+          "nền màng nhựa",
+          "nền phim nhựa",
+          "nhám film",
+          "nền bằng da",
+          "nền giấy và vải",
+          "hỗn hợp vải và giấy",
+          "hỗn hợp giấy và vải",
+          "non woven abrasive",
+          "vulcanised fibre",
+          "vulcanized fibre",
+          "foam backing",
+          "film backing",
+          "felt polishing wheel"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "r-6805-1000-woven",
+      "priority": 50,
+      "when": {
+        "abrasiveScope": "inScope",
+        "backingMaterial": "wovenTextile"
+      },
+      "hs": "68051000",
+      "gir": "GIR 6",
+      "reasonVi": "Bột hoặc hạt mài tự nhiên hay nhân tạo phủ trên nền chỉ bằng vải dệt → 6805.10.00.",
+      "source": "Biểu thuế 2026 dòng 6805.10.00; Chú giải HS 2022 nhóm 68.05"
+    },
+    {
+      "id": "r-6805-2000-paper",
+      "priority": 50,
+      "when": {
+        "abrasiveScope": "inScope",
+        "backingMaterial": "paperOrPaperboard"
+      },
+      "hs": "68052000",
+      "gir": "GIR 6",
+      "reasonVi": "Bột hoặc hạt mài tự nhiên hay nhân tạo phủ trên nền chỉ bằng giấy hoặc bìa → 6805.20.00.",
+      "source": "Biểu thuế 2026 dòng 6805.20.00; Chú giải HS 2022 nhóm 68.05"
+    },
+    {
+      "id": "r-6805-3000-other",
+      "priority": 50,
+      "when": {
+        "abrasiveScope": "inScope",
+        "backingMaterial": "otherMaterial"
+      },
+      "hs": "68053000",
+      "gir": "GIR 6",
+      "reasonVi": "Bột hoặc hạt mài tự nhiên hay nhân tạo phủ trên nền bằng vật liệu khác (không dệt, nỉ, sợi lưu hóa, xốp, màng nhựa, da hoặc nền hỗn hợp) → 6805.30.00.",
+      "source": "Biểu thuế 2026 dòng 6805.30.00; Chú giải HS 2022 nhóm 68.05"
+    }
+  ]
+}

@@ -55,6 +55,7 @@ let ozGoi = 0;
 const GOC = require('../tests/fixtures/engine-loop-goc/engine-loop.688bf156.js');
 const MOI = require('../lib/engine-loop.js');
 const { ganTbTchqChoResults } = require('../lib/classify.js');
+const { tradeClassifyHints } = require('../lib/trade-synonyms');
 const { TRAN } = MOI;
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${String(x).slice(0, 900)}`); } };
@@ -135,7 +136,19 @@ async function chay(mod, scName, env = {}) {
   const saved = Object.fromEntries(ENV_KEYS.map((k) => [k, process.env[k]]));
   for (const k of ENV_KEYS) delete process.env[k];
   for (const [k, v] of Object.entries({ ...(sc.env || {}), ...env })) process.env[k] = v;
-  ozMod.searchOzByKeyword = sc.oz || ozThat;
+  let ozLoCuoi = [];
+  let ozDaThayQ = new Set();
+  const ozGocFn = sc.oz || ozThat;
+  ozMod.searchOzByKeyword = async (q, lim) => {
+    if (ozDaThayQ.has(q)) { ozDaThayQ = new Set(); ozLoCuoi = []; }
+    ozDaThayQ.add(q);
+    const kq = await ozGocFn(q, lim);
+    for (const it of (kq && kq.items) || []) {
+      const hs = String(it.hsCode || '').replace(/\D/g, '');
+      ozLoCuoi.push({ q, hs, name: it.tenHang, oz: it.ozCount, cov: it.matchCoverage });
+    }
+    return kq;
+  };
   webMod.webFacts = sc.web || webThat;
   script = sc.steps.map(clone); calls = [];
   let out = null; let err = null;
@@ -152,7 +165,7 @@ async function chay(mod, scName, env = {}) {
     delete o.engine?.phases; // khối số đo phases (không khớp ms*) — vẫn bỏ trước so byte
     xoaTruongDoGio(o); // ms, msWeb, msTimWeb, gates[].ms…
   }
-  return { calls: calls.map(({ system, user, opts }) => ({ system, user, opts })), out: o, err, conLai: script.length, raw: out, rawCalls: calls };
+  return { calls: calls.map(({ system, user, opts }) => ({ system, user, opts })), out: o, err, conLai: script.length, raw: out, rawCalls: calls, ozLoCuoi };
 }
 const lechDau = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i += 1; return i >= a.length && a.length === b.length ? '' : `lệch tại ký tự ${i}: GOC «${a.slice(Math.max(0, i - 80), i + 120)}» ≠ MỚI «${b.slice(Math.max(0, i - 80), i + 120)}»`; };
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -164,10 +177,10 @@ check('A0 SYS_R1 trùng mốc mới 688bf156 (sha256 ghim — KHÔNG đổi từ
 check('A0 SYS_R2 trùng mốc mới 688bf156 (sha256 ghim — KHÔNG đổi từ 6280c65)', sha(MOI.SYS_R2) === '6d1267b2028d80fa264b4c3bb34fafabfc3dadd80d69fe40714d965077cd5677' && MOI.SYS_R2 === GOC.SYS_R2, sha(MOI.SYS_R2));
 // #725-45 nâng trần lần "tắt suy nghĩ" 30 s → 45 s (LOOP_THINKING_OFF_TIMEOUT_MS); so từng byte với bản gốc thì ghim lại 30 s.
 const TAT = { HS_GON_DAU_RA: 'off', HS_MAX_VONG_SUA: 'off', LOOP_THINKING_OFF_TIMEOUT_MS: '30000' };
-// #2957 mục 3: bản MOI lọc và cắt ngắn results[].tbTchq ở đầu ra sau khi phân loại xong (không đụng đường LLM, không nhân bản
-// fixture đóng băng 688bf156). Chiếu duy nhất bản sao aOut.results của GOC qua ganTbTchqChoResults theo đúng công thức hangTb
-// của lib/engine-loop.js, giữ nguyên so từng byte toàn bộ calls, err, conLai và mọi trường khác của out.
-function chieuGocTheoLocTbTchq(aOutIn, scName) {
+// #2957 mục 3 + #3067 mục 3: bản MOI lọc results[].tbTchq và candidates.precedentCodes ở đầu ra sau khi phân loại xong
+// (không đụng đường LLM, không nhân bản fixture đóng băng 688bf156). Chiếu bản sao aOut của GOC qua ganTbTchqChoResults
+// và locPrecedentCodes, giữ nguyên so từng byte toàn bộ calls, err, conLai và mọi trường khác của out.
+function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   if (!aOutIn || !Array.isArray(aOutIn.results)) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
   const raw = SC[scName]().attrs || {};
@@ -181,6 +194,18 @@ function chieuGocTheoLocTbTchq(aOutIn, scName) {
     moTa: [hangKhach.moTa, pf.tenHangVi, pf.banChat, pf.chatLieu].filter(Boolean).join('. '),
   };
   ganTbTchqChoResults(aOut.results, hangTb);
+  if (aOut.candidates && Array.isArray(aOut.candidates.precedentCodes) && aOut.candidates.precedentCodes.length > 0) {
+    const queryForTrade = [raw.tenHang, pf.tenHangVi, pf.banChat, pf.chatLieu, raw.nameZh].filter(Boolean).join(' ');
+    let avoidPrefixes = [];
+    try {
+      const th = tradeClassifyHints(queryForTrade);
+      if (th?.matches?.length) avoidPrefixes = th.avoidPrefixes || [];
+    } catch { /* từ điển lỗi → bỏ */ }
+    aOut.candidates.precedentCodes = MOI.locPrecedentCodes(ozLoCuoi, {
+      headings: aOut.candidates.headings || [],
+      avoidPrefixes,
+    });
+  }
   return JSON.parse(JSON.stringify(aOut, UNDEF));
 }
 const luuPhanA = new Map();
@@ -188,7 +213,7 @@ for (const name of Object.keys(SC)) {
   const a = await chay(GOC, name);
   const b = await chay(MOI, name, TAT);
   luuPhanA.set(name, { a, b });
-  const aOut = chieuGocTheoLocTbTchq(a.out, name);
+  const aOut = chieuGocTheoLocTbTchq(a.out, name, a.ozLoCuoi);
   const sa = JSON.stringify({ calls: a.calls, out: aOut, err: a.err, conLai: a.conLai });
   const sb = JSON.stringify({ calls: b.calls, out: b.out, err: b.err, conLai: b.conLai });
   check(`A tắt = origin/main từng byte: ${name} (${a.calls.length} lời gọi AI)`, sa === sb && !a.err && a.calls.length > 0, lechDau(sa, sb) || a.err);
@@ -199,6 +224,7 @@ for (const name of Object.keys(SC)) {
   const muc61d = (out) => (out?.canCuPhapLy?.cacBuoc?.[1]?.taiLieu || []).find((t) => t.id === '6.1.d');
   const caQuat = luuPhanA.get('sổ tay full — không giải trình → UNRESOLVED');
   const caOcam = luuPhanA.get('ổ cắm — bảng quyết định ghi đè');
+  const caDao = luuPhanA.get('dao hái cau — đường hạnh phúc');
   const rQuatGoc = caQuat?.a?.raw?.results?.[0];
   const rQuatMoi = caQuat?.b?.raw?.results?.[0];
   const rOcamGoc = caOcam?.a?.raw?.results?.[0];
@@ -216,12 +242,26 @@ for (const name of Object.keys(SC)) {
       ocam: { goc: rOcamGoc?.tbTchq?.length, moi: rOcamMoi?.tbTchq?.length, total: rOcamMoi?.tbTchqTotal, ccGoc: muc61d(caOcam?.a?.raw)?.soTienLe, ccMoi: muc61d(caOcam?.b?.raw)?.soTienLe },
     }),
   );
+  // Kiểm chứng tường minh #3067 mục 3: GOC giữ precedentCodes nhiễu ngoài nhóm / khớp thấp, MOI lọc sạch không đổi LLM calls.
+  const pcOcamGoc = caOcam?.a?.raw?.candidates?.precedentCodes || [];
+  const pcOcamMoi = caOcam?.b?.raw?.candidates?.precedentCodes || [];
+  const pcDaoGoc = caDao?.a?.raw?.candidates?.precedentCodes || [];
+  const pcDaoMoi = caDao?.b?.raw?.candidates?.precedentCodes || [];
+  check(
+    'A #3067 mục 3: GOC giữ precedentCodes nhiễu (90328939 / 96039090), MOI lọc sạch và giữ calls trùng từng byte',
+    pcOcamGoc.some((x) => x.hs === '90328939')
+      && !pcOcamMoi.some((x) => x.hs === '90328939')
+      && pcOcamMoi.some((x) => x.hs === '85366999')
+      && pcDaoGoc.some((x) => x.hs === '96039090')
+      && pcDaoMoi.length === 0,
+    JSON.stringify({ pcOcamGoc: pcOcamGoc.map((x) => x.hs), pcOcamMoi: pcOcamMoi.map((x) => x.hs), pcDaoGoc: pcDaoGoc.map((x) => x.hs), pcDaoMoi: pcDaoMoi.map((x) => x.hs) }),
+  );
 }
 // Biến thể tắt khác: HS_GON_DAU_RA nhận 0/false; với HS_MAX_VONG_SUA chỉ "off" là công tắc tắt ("0" là trần 0 vòng sửa).
 {
   const a = await chay(GOC, 'câu trích bịa ×3 — chặn tới trần');
   const b = await chay(MOI, 'câu trích bịa ×3 — chặn tới trần', { HS_GON_DAU_RA: '0', HS_MAX_VONG_SUA: 'OFF', LOOP_THINKING_OFF_TIMEOUT_MS: '30000' });
-  const aOut = chieuGocTheoLocTbTchq(a.out, 'câu trích bịa ×3 — chặn tới trần');
+  const aOut = chieuGocTheoLocTbTchq(a.out, 'câu trích bịa ×3 — chặn tới trần', a.ozLoCuoi);
   check('A HS_GON_DAU_RA=0 + HS_MAX_VONG_SUA=OFF (hoa) cũng = origin/main', JSON.stringify(a.calls) === JSON.stringify(b.calls) && JSON.stringify(aOut) === JSON.stringify(b.out), lechDau(JSON.stringify(a.calls), JSON.stringify(b.calls)));
 }
 

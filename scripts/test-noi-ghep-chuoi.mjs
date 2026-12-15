@@ -129,7 +129,10 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   const th = await goiMacDinh('Thép không hợp kim cán phẳng', THEP);
   kiem('CA NGƯỢC: thép cán phẳng vẫn được hỏi câu thông số (chiều rộng), giống cách cũ', th.hoiNgay === true && th.than.nextAction.questions[0].questionVi === (await goi('Thép không hợp kim cán phẳng', THEP)).than.nextAction.questions[0].questionVi && /Chiều rộng/.test(th.than.nextAction.questions[0].questionVi));
   const su = await goiMacDinh('Sữa chua uống', SUA);
-  kiem('CA NGƯỢC: câu Có / Không về một đặc điểm ("đã lên men chưa") vẫn hỏi', su.hoiNgay === true && /lên men/.test(su.than.nextAction.questions[0].questionVi), su.hoiNgay ? su.than.nextAction.questions[0].questionVi : 'không hỏi');
+  // Từ 14/12/2026 câu sổ tay có gốc là câu loại trừ của chú giải là câu MỘT CHIỀU ("Không" không loại nhóm nào, cửa S8 gắn motChieu).
+  // Kênh khách không hỏi loại câu đó: phần lớn chỉ tốn một lượt của khách. "Đã lên men chưa" thuộc loại này.
+  kiem('câu một chiều của sổ tay ("đã lên men chưa") không hỏi ở kênh khách, có ghi lý do', su.hoiNgay === false && (su.khoi.cauBoQua || []).some((x) => x.lyDo === 'CAU_MOT_CHIEU') && su.khoi.nhomConLai.includes('0403'), JSON.stringify(su.khoi).slice(0, 300));
+  kiem('CA NGƯỢC: cách cũ (hoiCauNhanDien) thì câu đó vẫn hỏi', (await goi('Sữa chua uống', SUA)).hoiNgay === true && /lên men/.test((await goi('Sữa chua uống', SUA)).than.nextAction.questions[0].questionVi));
   // Câu Có / Không mà "Có" chỉ giữ một nhóm không đứng đầu thứ tự đọc: hỏi hàng có phải thật ra là thứ của nhóm khác.
   const cau2 = (giuCo, giuKhong) => ({ noiDung: 'Hòm, vali hoặc túi xách tay?', luaChon: [{ value: 'CO', giu: giuCo }, { value: 'KHONG', giu: giuKhong }] });
   kiem('câu mà "Có" chỉ giữ một nhóm KHÔNG đứng đầu: là câu hỏi sang nhóm khác', N.laCauHoiSangNhomKhac(cau2(['4202'], ['3926']), ['3926', '4202', '8517']));
@@ -140,8 +143,8 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   const SUA2 = ['0401', '0403'];
   const tuoi = await goiMacDinh('Sữa tươi tiệt trùng', SUA2);
   const chua = await goiMacDinh('Sữa chua uống', SUA);
-  kiem('cùng câu "đã lên men chưa": hỏi khi nhóm sữa lên men đứng đầu, không hỏi khi nhóm sữa tươi đứng đầu (ghi lý do)',
-    chua.hoiNgay === true && tuoi.hoiNgay === false && (tuoi.khoi.cauBoQua || []).some((x) => x.lyDo === 'CAU_HOI_SANG_NHOM_KHAC'), JSON.stringify(tuoi.khoi).slice(0, 300));
+  kiem('cùng câu "đã lên men chưa": nhóm sữa tươi đứng đầu thì lý do vẫn là câu hỏi sang nhóm khác; nhóm sữa lên men đứng đầu thì lý do là câu một chiều',
+    chua.hoiNgay === false && (chua.khoi.cauBoQua || []).some((x) => x.lyDo === 'CAU_MOT_CHIEU') && tuoi.hoiNgay === false && (tuoi.khoi.cauBoQua || []).some((x) => x.lyDo === 'CAU_HOI_SANG_NHOM_KHAC'), JSON.stringify(chua.khoi).slice(0, 300));
   kiem('CA NGƯỢC: cách cũ thì sữa tươi vẫn bị hỏi câu đó', (await goi('Sữa tươi tiệt trùng', SUA2)).hoiNgay === true);
   // Đi hết cuộc hỏi ở chế độ mặc định: không lượt nào khách nhận câu nhận diện.
   const moi = [];
@@ -197,7 +200,7 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   const tran = await goi('Thép không hợp kim cán phẳng | Bổ sung: khoảng 500 mm', THEP, { tuyChon: pheu });
   kiem('câu trả lời trần ("khoảng 500 mm") được đọc thành dữ kiện và không lọt vào chữ phễu đọc', thay.length >= 2 && thay.every((c) => !/500/.test(c)) && tran.khoi.nhomDaLoai.length > 0, JSON.stringify(thay).slice(0, 200));
   thay.length = 0;
-  const pheuSua = { lapCacTruongHop: async (chu) => { thay.push(String(chu)); return { thuTuDoc: SUA }; } };
+  const pheuSua = { lapCacTruongHop: async (chu) => { thay.push(String(chu)); return { thuTuDoc: SUA }; }, hoiCauNhanDien: true }; // cách cũ: câu sữa vẫn được hỏi, để kiểm cơ chế đọc câu trả lời trần
   const coA = await goi('Viên sữa | Bổ sung: có ạ', SUA, { tuyChon: pheuSua });
   kiem('trả lời "có ạ" cũng không lọt vào chữ phễu đọc, dữ kiện vẫn đứng được', thay.length >= 2 && thay.every((c) => !/có ạ/.test(c)) && coA.khoi.nhomDaLoai.length === 1, JSON.stringify(thay).slice(0, 200));
   thay.length = 0;

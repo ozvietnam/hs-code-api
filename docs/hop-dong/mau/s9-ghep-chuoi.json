@@ -1,5 +1,5 @@
 {
-  "phienBan": "s9-ghep-chuoi@2",
+  "phienBan": "s9-ghep-chuoi@4",
   "moTa": "Bộ ca mẫu của khế ước S9 (bộ ghép chuỗi). Thứ tự đọc được tiêm cố định để ca mẫu không đổi khi phễu và từ điển đổi; câu hỏi lấy từ cửa S8 thật. Kỳ vọng là bản chụp phần cốt lõi của đầu ra thật; phanChung là các ca cố ý làm sai để chứng minh cổng bắt được.",
   "co": "HS_GHEP_CHUOI",
   "hopDongLienQuan": [
@@ -471,6 +471,667 @@
           "phanBietNhom:8205|8464:ade3864f"
         ]
       }
+    },
+    {
+      "id": "gc-13",
+      "ten": "G10, lượt đầu: máy hỏi đúng một câu nhận dạng nhóm cho cửa sổ, kèm lựa chọn không mô tả nào giữ các nhóm chờ xét",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": []
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8484|4016|8487|8482|8422"
+        ]
+      }
+    },
+    {
+      "id": "gc-14",
+      "ten": "G10, khách chọn một nhóm: các nhóm khác của cửa sổ bị loại bằng chữ của nhóm được chọn, bộ đi bậc đi tiếp từ nhóm đó",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_8484",
+            "loiKhach": "Mô tả thứ nhất"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "8484",
+        "coLapBang": "KHACH_NHAN_DANG",
+        "loiRa": "DUNG_HOI"
+      }
+    },
+    {
+      "id": "gc-15",
+      "ten": "G11, vết đạt tới bậc 8 sau khi khách nhận dạng nhóm: không chốt, trả một mã kèm điều kiện hàng đúng mô tả của nhóm",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_8484",
+            "loiKhach": "Mô tả thứ nhất"
+          },
+          {
+            "khoa": "chon_duoi_bieu_8484",
+            "giaTri": "bieu:848420",
+            "loiKhach": "Dòng thứ hai"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "8484",
+        "coLapBang": "KHACH_NHAN_DANG",
+        "loiRa": "CO_DIEU_KIEN",
+        "lyDo": "NHOM_DO_KHACH_NHAN_DANG",
+        "maDieuKien": [
+          "84842000"
+        ]
+      }
+    },
+    {
+      "id": "gc-16",
+      "ten": "G10, khách nói không mô tả nào: cả cửa sổ bị loại, cửa sổ trượt sang nhóm chờ xét và máy hỏi câu nhận dạng của cửa sổ mới",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8479",
+          "8451"
+        ],
+        "biLoai": [
+          "4016",
+          "8422",
+          "8482",
+          "8484",
+          "8487"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8479|8451"
+        ]
+      }
+    },
+    {
+      "id": "gc-17",
+      "ten": "G10, khách nói không mô tả nào tới hết thứ tự đọc: hết ứng viên, chuyển chuyên gia",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "nhanDangNhom:8479|8451",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "HET_UNG_VIEN",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "soLanTruot": 2,
+        "conSong": [],
+        "biLoai": [
+          "4016",
+          "8422",
+          "8451",
+          "8479",
+          "8482",
+          "8484",
+          "8487"
+        ],
+        "loiRa": "CHUYEN_GIA"
+      }
+    },
+    {
+      "id": "gc-18",
+      "ten": "G10, khách không rõ ở câu nhận dạng: không hỏi lại câu đó, quay về các câu loại trừ hoặc trả lời có điều kiện",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_RO",
+            "loiKhach": "Không rõ"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "phanBietNhom:8484|8487:2c493418"
+        ]
+      }
+    },
+    {
+      "id": "gc-19",
+      "ten": "G10, một dữ kiện có sẵn đã loại một nhóm của cửa sổ: câu nhận dạng chỉ đưa các nhóm còn sống",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:8484|8487:2c493418",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [
+          "8484"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8484|4016|8487|8482|8422"
+        ]
+      }
+    },
+    {
+      "id": "gc-20",
+      "ten": "G10, khách chọn đúng nhóm mà dữ kiện khác đã loại: hai dữ kiện trái nhau, chuyển chuyên gia",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "traLoi": [
+          {
+            "khoa": "phanBietNhom:8484|8487:2c493418",
+            "giaTri": "CO",
+            "loiKhach": "Có"
+          },
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_8484",
+            "loiKhach": "Mô tả thứ nhất"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [
+          "8484"
+        ],
+        "loiRa": "CHUYEN_GIA",
+        "lyDo": "MAU_THUAN_NHAN_DANG_NHOM"
+      }
+    },
+    {
+      "id": "gc-21",
+      "ten": "G12: khách nói không mô tả nào ở cửa sổ đầu -> hỏi đúng một mình câu mở Bước 0",
+      "dauVao": {
+        "loiMoDau": "MKH 10003",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "hoiMoBuoc0": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8479",
+          "8451"
+        ],
+        "biLoai": [
+          "4016",
+          "8422",
+          "8482",
+          "8484",
+          "8487"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "hoiMoBuoc0"
+        ]
+      }
+    },
+    {
+      "id": "gc-22",
+      "ten": "G12: khách trả lời câu mở -> tính lại thứ tự đọc vẫn giữ loại các nhóm đã gạt, chọn nhóm ở cửa sổ mới -> hạ chốt thành có điều kiện",
+      "dauVao": {
+        "loiMoDau": "MKH 10003",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "thuTuDocSauCauMo": [
+          "8484",
+          "7212",
+          "7210",
+          "7208",
+          "7209",
+          "8544"
+        ],
+        "nhanDangNhom": true,
+        "hoiMoBuoc0": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "hoiMoBuoc0",
+            "giaTri": "DA_MO_TA",
+            "loiKhach": "Thép không hợp kim cán phẳng mạ kẽm",
+            "bangChung": {
+              "loai": "LOI_KHACH",
+              "trich": "Thép không hợp kim cán phẳng mạ kẽm"
+            }
+          },
+          {
+            "khoa": "nhanDangNhom:7212|7210|7208|7209|8544",
+            "giaTri": "NHOM_7212",
+            "loiKhach": "Mô tả nhóm 7212"
+          },
+          {
+            "khoa": "truc:CHIEU_RONG",
+            "giaTri": "DUOI_600",
+            "loiKhach": "Dưới 600 mm"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "7212",
+        "coLapBang": "KHACH_NHAN_DANG",
+        "loiRa": "CO_DIEU_KIEN"
+      }
+    },
+    {
+      "id": "gc-23",
+      "ten": "G12: khách trả lời không rõ cho câu mở -> không hỏi lại câu mở và giữ thứ tự đọc cũ trượt cửa sổ",
+      "dauVao": {
+        "loiMoDau": "MKH 10003",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "thuTuDocSauCauMo": [
+          "7212",
+          "7210"
+        ],
+        "nhanDangNhom": true,
+        "hoiMoBuoc0": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "hoiMoBuoc0",
+            "giaTri": "KHONG_RO",
+            "loiKhach": "Không rõ"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "soLanTruot": 1,
+        "conSong": [
+          "8479",
+          "8451"
+        ],
+        "biLoai": [
+          "4016",
+          "8422",
+          "8482",
+          "8484",
+          "8487"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8479|8451"
+        ]
+      }
+    },
+    {
+      "id": "gc-24",
+      "ten": "G13: khách chọn nhầm nhóm 8504 rồi bấm Không mục nào đúng ở câu cây biểu đầu tiên khi còn lượt -> mở lại cửa sổ bỏ 8504",
+      "dauVao": {
+        "loiMoDau": "Khớp nối",
+        "thuTuDoc": [
+          "8504",
+          "8481",
+          "7307"
+        ],
+        "nhanDangNhom": true,
+        "loiThoatCayBieu": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8504|8481|7307",
+            "giaTri": "NHOM_8504",
+            "loiKhach": "Biến thế điện"
+          },
+          {
+            "khoa": "chon_duoi_bieu_8504",
+            "giaTri": "KHONG_MUC_NAO_DUNG",
+            "loiKhach": "Không mục nào đúng với hàng của tôi"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8504",
+          "8481",
+          "7307"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8481",
+          "7307"
+        ],
+        "biLoai": [
+          "8504"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8481|7307"
+        ]
+      }
+    },
+    {
+      "id": "gc-25",
+      "ten": "G13: khách bác nhóm vừa chọn ở câu cây biểu đầu tiên đúng lượt thứ 4 (hết lượt) -> chuyển chuyên gia lý do BAC_NHOM_NHAN_DANG",
+      "dauVao": {
+        "loiMoDau": "Khớp nối",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451",
+          "8418",
+          "8419",
+          "8421",
+          "8504",
+          "8481"
+        ],
+        "nhanDangNhom": true,
+        "loiThoatCayBieu": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "nhanDangNhom:8479|8451|8418|8419|8421",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          },
+          {
+            "khoa": "nhanDangNhom:8504|8481",
+            "giaTri": "NHOM_8504",
+            "loiKhach": "Biến thế điện"
+          },
+          {
+            "khoa": "chon_duoi_bieu_8504",
+            "giaTri": "KHONG_MUC_NAO_DUNG",
+            "loiKhach": "Không mục nào đúng với hàng của tôi"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451",
+          "8418",
+          "8419",
+          "8421",
+          "8504",
+          "8481"
+        ],
+        "soLanTruot": 2,
+        "conSong": [
+          "8481"
+        ],
+        "biLoai": [
+          "4016",
+          "8418",
+          "8419",
+          "8421",
+          "8422",
+          "8451",
+          "8479",
+          "8482",
+          "8484",
+          "8487",
+          "8504"
+        ],
+        "loiRa": "CHUYEN_GIA",
+        "lyDo": "BAC_NHOM_NHAN_DANG"
+      }
     }
   ],
   "phanChung": [
@@ -545,6 +1206,60 @@
       "tuCa": "gc-09",
       "sua": "sau khi trượt, xoá khỏi phần bị loại một nhóm của cửa sổ trước",
       "viPham": "MAT_UNG_VIEN"
+    },
+    {
+      "id": "pc-13",
+      "tuCa": "gc-13",
+      "sua": "gửi câu nhận dạng nhóm kèm một câu khác trong cùng lượt",
+      "viPham": "NHAN_DANG_KHONG_MOT_MINH"
+    },
+    {
+      "id": "pc-14",
+      "tuCa": "gc-13",
+      "sua": "cho lựa chọn không mô tả nào giữ một nhóm không nằm trong phần chờ xét",
+      "viPham": "CAU_KHONG_HOP_LE"
+    },
+    {
+      "id": "pc-15",
+      "tuCa": "gc-15",
+      "sua": "chốt thẳng mã 8 số dù nhóm do khách nhận dạng",
+      "viPham": "CHOT_KHI_KHACH_NHAN_DANG"
+    },
+    {
+      "id": "pc-16",
+      "tuCa": "gc-16",
+      "sua": "chốt thẳng một mã ở ca khách chỉ mới nói không mô tả nào",
+      "viPham": "CHOT_KHI_KHACH_NHAN_DANG"
+    },
+    {
+      "id": "pc-17",
+      "tuCa": "gc-19",
+      "sua": "đưa lại vào câu nhận dạng một nhóm đã bị dữ kiện khác loại",
+      "viPham": "CAU_KHONG_HOP_LE"
+    },
+    {
+      "id": "pc-18",
+      "tuCa": "gc-21",
+      "sua": "gửi câu hỏi mở Bước 0 kèm một câu khác trong cùng lượt",
+      "viPham": "CAU_MO_KHONG_MOT_MINH"
+    },
+    {
+      "id": "pc-19",
+      "tuCa": "gc-23",
+      "sua": "hỏi lại câu hỏi mở Bước 0 lần thứ hai trong cùng ca",
+      "viPham": "HOI_CAU_MO_LAN_HAI"
+    },
+    {
+      "id": "pc-20",
+      "tuCa": "gc-22",
+      "sua": "chốt thẳng mã 8 số sau khi ca đã đi qua câu hỏi mở Bước 0",
+      "viPham": "CHOT_SAU_CAU_MO"
+    },
+    {
+      "id": "pc-21",
+      "tuCa": "gc-24",
+      "sua": "gán giu[] khác rỗng cho lựa chọn lối thoát câu cây biểu",
+      "viPham": "CAU_KHONG_HOP_LE"
     }
   ]
 }

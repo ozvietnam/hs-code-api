@@ -145,6 +145,120 @@ Câu nhận diện viết dạng cụm danh từ ("ốp lưng điện thoại b�
 
 Đã cân nhắc và không chọn: (a) dùng bằng chứng tên mạnh của phễu (`bangChungTen.hang = MANH`) để coi nhóm đứng đầu là đã xác lập. Đo trên 1.815 ca (kịch bản nháp): nhóm đứng đầu có bằng chứng tên mạnh duy nhất ở 89 ca, đúng 80, sai 9; chưa đủ để tự xác lập nhóm. (b) Hỏi xác nhận theo chữ của chính nhóm: `chotSai` khác `0` với người trả lời đối kháng và số câu gần gấp đôi (ghi ở thẻ #3056).
 
+## Chặng đầu: câu nhận dạng nhóm và luật không chốt khi nhóm do khách nhận dạng (14/12/2026, quy tắc G10 và G11)
+
+**Việc phải giải.** Sau khi chặng 4 → 6 → 8 số được gỡ ba chỗ nghẽn (cho sẵn nhóm đúng: `1.457` trên `1.692` ca chốt đúng, `0` ca chốt sai), cả chuỗi tính từ lời mở đầu của khách vẫn chỉ chốt đúng `12` trên `1.815` ca. Chỗ nghẽn nằm ở chặng đầu, từ lời khách tới nhóm 4 số.
+
+**Nguyên nhân gốc** (số chính thức, `main` `96f9ba5fd`, `scripts/do-hoi-thoai.mjs --buoc=1 --dieu-phoi=ghep-chuoi --nguoi=TIEN_TRI`, `1.815` ca, 0 lượt LLM):
+
+| Nhóm đúng đứng ở đâu trong thứ tự đọc | Số ca | Kết cục |
+|---|---|---|
+| đứng đầu | `895` | giữ được trong bảng `892` |
+| thứ 2 tới 5 | `343` | giữ được trong bảng `340` |
+| thứ 6 tới 40 | `295` | **mất cả `295`** |
+| không có trong thứ tự đọc | `282` | mất `261`, chuyển chuyên gia `21` |
+
+1. **Máy chỉ có câu loại trừ từng cặp, không có câu hỏi thẳng hàng là gì.** Trong `1.238` ca nhóm đúng nằm ở 5 nhóm đọc đầu, hỏi hết câu chỉ `29` ca thu về một nhóm; `1.096` ca còn từ ba nhóm; `872` ca dừng vì hết câu. `1.983` trên `4.051` câu đã hỏi là câu mà không lựa chọn nào đúng với hàng.
+2. **Khách không có cách nói "không cái nào trong số này".** Cửa sổ chỉ trượt khi một dữ kiện bác cả cửa sổ, việc gần như không xảy ra, nên `295` ca nhóm đúng đứng thứ 6 tới 40 mất hết.
+3. **Kết quả chốt của cả chuỗi đang an toàn chỉ vì chặng đầu hiếm khi thu được về một nhóm.** Loại trừ chỉ đúng khi danh sách ứng viên có chứa nhóm đúng; làm cho chặng đầu thu hẹp tốt hơn mà không đổi luật chốt thì lộ ngay lỗ hổng này (đo ở dưới: `23` ca).
+
+**Quyết định.** Thêm hai quy tắc vào khế ước S9, sau tuỳ chọn `nhanDangNhom` của `chayMotLuotGhepChuoi`, **mặc định tắt**; đầu nối đường khách chưa bật.
+
+- **G10, hỏi thẳng hàng là gì.** Một câu chọn một cho cửa sổ: nhãn mỗi lựa chọn là nguyên văn chữ của nhóm trong biểu thuế (quy tắc 1), cộng lựa chọn "Không mô tả nào ở trên đúng" giữ các nhóm chờ xét. Chọn một nhóm thì còn đúng nhóm đó; chọn "không mô tả nào" thì cửa sổ trượt; "không rõ" thì quay về câu loại trừ. Câu này đi một mình và đi trước.
+- **G11, nhóm do khách nhận dạng thì không chốt.** Lựa chọn của khách không phải bằng chứng độc lập về hàng. Ca có câu trả lời nhận dạng (chọn một nhóm, hoặc "không mô tả nào") mà vết đạt tới bậc 8 thì lối ra là **một mã 8 số kèm điều kiện** "nếu hàng đúng mô tả của nhóm đó", không phải `CHOT`. Muốn chốt thật cần một nguồn xác nhận hàng độc lập với lựa chọn của khách; nguồn đó là việc tiếp theo.
+
+**Số đo sau** (số chính thức, cây sạch ở commit `7ad9e270e`, cùng lệnh, thêm `--nhan-dang-nhom`; tắt tuỳ chọn thì mọi số trùng `main`: `chotDung=12`, `coDieuKienChua=1220`, `coDieuKienLot=558`, `chuyenGia=25`, `tongCauHoi=4051`):
+
+| Số, `1.815` ca | `TIEN_TRI` tắt | `TIEN_TRI` bật | `DOI_KHANG` bật | `IM_LANG` bật |
+|---|---|---|---|---|
+| `chotSai`, `treo`, `cauThamChieu`, `duKienKhongBangChung` | `0` | `0` | `0` | `0` |
+| đi tới **đúng mã 8 số** (`chotDung` cộng `motMaDung`) | `12` | **`874`** | `874` | `0` |
+| một mã kèm điều kiện mà mã sai (`motMaSai`) | không có | `1` | `23` | `0` |
+| `coDieuKienChua` (gồm cả `motMaDung`) | `1.220` | `1.273` | `1.273` | `1.238` |
+| `coDieuKienLot` | `558` | `395` | `81` | `556` |
+| `chuyenGia` | `25` | `146` | `460` | `21` |
+| tổng số câu đã hỏi | `4.051` | `6.092` | `6.119` | `6.525` |
+
+Trên `1.692` ca còn lại sau khi bỏ `123` ca mã 8 số đúng không còn trong biểu hiện hành (`--bo-ma-cu`, `TIEN_TRI`):
+
+| Số, `1.692` ca | tắt | bật |
+|---|---|---|
+| đi tới đúng mã 8 số | `12` | **`874`** |
+| `motMaSai` | không có | `0` |
+| `coDieuKienChua` | `1.132` | `1.266` |
+| `coDieuKienLot` | `523` | `286` |
+| `chuyenGia` | `25` | `139` |
+| nhóm đúng trong 5 nhóm đọc đầu, thu về đúng một nhóm | `27` trên `1.148` | `1.148` trên `1.148` |
+| nhóm đúng đứng thứ 6 tới 40, giữ được | `0` trên `278` | `222` trên `278` |
+
+Cùng `1.692` ca nhưng lời mở đầu là mô tả đầy đủ của hàng thay cho tên khai (`--mo-dau-day-du`, `TIEN_TRI`): đi tới đúng mã 8 số từ `19` lên **`1.132`**, `motMaSai=0`; `coDieuKienChua` từ `1.422` lên `1.520`; `coDieuKienLot` từ `251` xuống `104`; `chuyenGia` từ `0` lên `68`. Khách tả hàng càng đủ thì nhóm đúng càng hay nằm trong thứ tự đọc, và câu nhận dạng càng có đất dùng.
+
+Đọc các số này:
+
+- **Soát độc lập** (`mac-agy`, 14/12) bắt được một lỗi của bản đầu: khi sổ ca đã có một dữ kiện loại bớt nhóm của cửa sổ, câu nhận dạng vẫn đưa cả nhóm đã bị loại ra cho khách chọn. Đã sửa ở commit `b8c220307` (câu chỉ đưa nhóm còn sống; khách chọn nhóm trái với dữ kiện khác thì chuyển chuyên gia). Đo lại bốn phép đo chính trên `b8c220307` (`TIEN_TRI` tắt và bật, `DOI_KHANG` bật, `TIEN_TRI` bật với `--bo-ma-cu`): mọi số trùng bảng trên. Vòng soát thứ hai bắt thêm ba đường lọt trong chính phép kiểm mâu thuẫn đó (bỏ sót phép suy G8; bị che khi dữ kiện bác nhóm cuối cùng; bộ đi bậc tự chốt ở bước 0). Sửa tận gốc ở commit `e7960839c`: lựa chọn nhận dạng chỉ được áp sau khi đường thường chạy xong trên cửa sổ đó, và mâu thuẫn được xét trước mọi nhánh. Đo lại cùng bốn phép đo trên `e7960839c`: mọi số vẫn trùng bảng trên. Bài học ghi lại: không viết bản rút gọn của một vòng luật đã có để kiểm chính vòng đó.
+- `motMaSai=1` dưới `TIEN_TRI` trên bộ đủ là một ca mã cũ (`55099110` không còn trong biểu); bỏ mã cũ thì bằng `0`.
+- **`23` ca `motMaSai` dưới `DOI_KHANG` là `23` ca sẽ thành `chotSai` nếu không có G11.** Đây là bằng chứng cho nguyên nhân 3 và là lý do G11 đi cùng G10 trong một bản.
+- `286` ca còn lọt: `245` ca nhóm đúng không có trong thứ tự đọc, `41` ca nhóm đúng đứng quá xa (bốn lượt hỏi không tới).
+- `chuyenGia` tăng từ `25` lên `139`: phần lớn (`88`) là ca đã tới đúng một nhóm, bộ đi bậc tới một mã nhưng vết chưa đủ căn cứ để đứng (`CHUA_DU_CAN_CU`, cùng loại với `169` ca của phép đo cho sẵn nhóm đúng). Trước đây các ca này nằm trong bảng năm nhóm.
+- Số câu hỏi tăng vì ca nào cũng có thêm ít nhất một câu nhận dạng. Số câu mà không lựa chọn nào đúng giảm từ `1.983` xuống `770`.
+- **`TIEN_TRI` là trần, không phải dự báo.** Nó nhận ra nhóm đúng từ chữ của biểu thuế trong mọi ca. Khách thật và mô hình đóng vai khách làm được bao nhiêu thì chưa đo (thẻ #3057).
+
+**Phương án đã cân và không chọn:**
+
+- *Mỗi nhóm một câu Có / Không theo chữ của chính nhóm* (bản nháp G9 sáng 14/12): số câu gần gấp đôi và `DOI_KHANG` cho `chotSai` bằng `3` và `2` ở hai biến thể. Một câu chọn một hỏi ít hơn, và G11 chặn đường chốt sai.
+- *Để bằng chứng tên mạnh của phễu tự xác lập nhóm:* nhóm đứng đầu duy nhất có bằng chứng tên mạnh đúng `80` ca, sai `9` ca (số kịch bản nháp, chưa qua kịch bản chính thức). Chưa đủ tin để chốt.
+- *Hỏi chương trước, nhóm sau:* thứ tự đọc của một ca thường trải trên từ 13 chương trở lên (số kịch bản nháp: `1.220` trên `1.815` ca), quá nhiều lựa chọn cho một câu.
+- *Coi cả thứ tự đọc là ứng viên còn sống của S7:* bảng trả lời có điều kiện sẽ dài tới 40 dòng. Giữ cửa sổ, ghi phần còn lại là nhóm chờ xét.
+
+**Chưa giải được, việc tiếp theo:**
+
+- Lời mở đầu không có nghĩa và nhóm đúng ngoài thứ tự đọc (`245` ca): đã thêm câu hỏi mở của Bước 0 ở mục "Quy tắc G12" bên dưới; phần phễu bị chữ bề mặt đánh lừa khi khách đã tả đầy đủ vẫn là thẻ riêng của phễu.
+- Nguồn xác nhận hàng độc lập để nâng "một mã kèm điều kiện" thành chốt.
+- Đo bằng mô hình đóng vai khách trước khi nghĩ tới đường khách; quyết khi nào câu nhận dạng đáng tốn một lượt hỏi.
+
+## Câu hỏi mở của Bước 0 khi khách không nhận ra mô tả nào (14/12/2026, quy tắc G12, thẻ #3098)
+
+**Việc phải giải.** Sau G10 và G11, đường không dùng mô hình trên `1.692` ca (`--bo-ma-cu`, `TIEN_TRI`) vẫn để rơi mã đúng ở `286` ca (`O 1` mở đầu không có nghĩa `72`, `O 2` ngoài danh sách phễu `165`, `O 3` ngoài cửa sổ `37`, `O 5` khác `12`). Khi đổi lời mở đầu sang mô tả đầy đủ (`--mo-dau-day-du`), `coDieuKienLot` tụt xuống `104` (`O 1 = 0`). Nguyên nhân gốc là khách nói quá ít ở lượt mở đầu, trong khi `hieuHangBuoc0` (`lib/tri-thuc/buoc-0-hieu-hang.js`) đã có sẵn `cauHoiMoCua4So` chưa được nối qua S9.
+
+**Quyết định.** Thêm **quy tắc G12** vào [`docs/hop-dong/s9-ghep-chuoi.md`](../hop-dong/s9-ghep-chuoi.md) sau tuỳ chọn `hoiMoBuoc0` của `chayMotLuotGhepChuoi` (chỉ có tác dụng khi `nhanDangNhom` bật; **mặc định tắt**, chưa nối đường khách):
+
+1. Khi khách đã được hỏi câu nhận dạng của cửa sổ đầu và trả lời `"không rõ"` hoặc `"không mô tả nào ở trên đúng"`, nếu `hieuHangBuoc0` có `cauHoiMoCua4So`, câu mở chưa hỏi và còn lượt hỏi, máy hỏi đúng một câu mở Bước 0 (lấy nguyên văn `noiDung`, `canCuCau`, `vaiTroNguoiTraLoi`, `hinhThucThuThap` từ Bước 0, Luật `L2`), đi một mình, tối đa một lần mỗi ca.
+2. Câu trả lời có thêm từ có nghĩa mới được cộng vào `chuCuaKhach` (giữ nguyên trần `4.000` ký tự và mức hiệu năng `40.000` từ lặp dưới `2` giây theo quy tắc 6b) để tính lại `thuTuDoc`; các nhóm khách đã gạt bằng `"không mô tả nào"` trước đó vẫn bị loại kèm căn cứ nếu xuất hiện lại trong `thuTuDoc` mới. Khách trả lời `"không rõ"` hoặc không thêm từ mới thì không đổi `chuCuaKhach`, đi tiếp đường cũ.
+3. Giữ nguyên G11: mọi ca đi qua câu mở rồi đi tới `CHOT` (kể cả qua `BO_DI_BAC_CHOT`) đều hạ thành `CO_DIEU_KIEN` một dòng.
+
+**Số đo chính thức** (`scripts/do-hoi-thoai.mjs --buoc=1 --dieu-phoi=ghep-chuoi --nhan-dang-nhom --bo-ma-cu`, `1.692` trên `1.815` ca sau khi bỏ `123` ca mã cũ, cây sạch đã commit tại `0b02f8011c85c40453ae1b0f165125cf0ca8a77c`, `EXIT=0`, `0` lượt LLM):
+
+| Số, `1.692` ca (`--bo-ma-cu`) | Tắt G12 (`TIEN_TRI`) | Phương án (a) `TIEN_TRI` | Phương án (a) `DOI_KHANG` | Phương án (a) `IM_LANG` | Phương án (b) `TIEN_TRI` | Phương án (b) `DOI_KHANG` |
+|---|---|---|---|---|---|---|
+| `chotSai`, `treo`, `cauThamChieu`, `duKienKhongBangChung` | `0` | `0` | `0` | `0` | `0` | `0` |
+| đi tới **đúng mã 8 số** (`chotDung` cộng `motMaDung`) | `874` (`1+873`) | **`878`** (`1+877`) | `862` (`1+861`) | `0` | `858` (`0+858`) | `852` (`0+852`) |
+| `motMaSai` | `0` | `0` | `12` | `0` | `0` | `3` |
+| `coDieuKienChua` | `1.266` | **`1.396`** | `1.273` | `1.148` | `1.406` | `1.333` |
+| `coDieuKienLot` | `286` | **`144`** | `43` | `523` | `154` | `47` |
+| `chuyenGia` | `139` | `151` | `375` | `21` | `132` | `312` |
+| tổng số câu đã hỏi | `5.702` | `6.011` | `5.698` | `6.953` | `6.104` | `5.851` |
+| số câu mở đã hỏi (`soCauMoDaHoi`) | `0` | `397` | `202` | `1.126` | `505` | `376` |
+| ca trả lời mở có nghĩa / đổi `thuTuDoc` | `0 / 0` | `386 / 386` | `195 / 195` | `0 / 0` | `494 / 494` | `369 / 369` |
+| nhóm đúng vào `5` nhóm đầu nhờ câu mở | `0` | `267` | `156` | `0` | `280` | `218` |
+
+**Rã `144` ca `coDieuKienLot` còn lại (phương án a) so với tắt (`286`) và phương án b (`154`) dưới `TIEN_TRI`:**
+
+| Ô nguyên nhân (#3056) | Tắt G12 (`286`) | Phương án a (`144`) | Phương án b (`154`) |
+|---|---|---|---|
+| `O 1`: mở đầu không có nghĩa | `72` | `2` | `1` |
+| `O 2`: ngoài danh sách phễu | `165` | `77` | `79` |
+| `O 3`: ngoài cửa sổ (`6_10 / 11_20 / 21_40`) | `37` (`0 / 0 / 37`) | `46` (`0 / 13 / 33`) | `53` (`0 / 13 / 40`) |
+| `O 4`: bị loại trong cửa sổ | `0` | `0` | `0` |
+| `O 5`: khác (`CO_TRONG_PHEU_NGOAI_THU_TU_DOC_40` / bị bác Bước 0) | `12` | `19` | `21` |
+
+**Phân bố số lượt hỏi mỗi ca (`luotHoi.daHoi`, `1.692` ca, `TIEN_TRI`) và so sánh (a) vs (b):**
+
+- Tắt G12: `0` lượt `21` · `1` lượt `132` · `2` lượt `194` · `3` lượt `408` · `4` lượt `937` · `5+` lượt `0`.
+- Phương án (a): `0` lượt `21` · `1` lượt `53` · `2` lượt `108` · `3` lượt `403` · `4` lượt `1.107` · `5+` lượt `0`.
+- Phương án (b): `0` lượt `1` · `1` lượt `48` · `2` lượt `119` · `3` lượt `393` · `4` lượt `1.131` · `5+` lượt `0`.
+- So sánh hai phương án (#3098 mục 7): phương án (a) giữ và tăng nhẹ số ca đi tới đúng `8` số (`878` so với `874`), kéo `coDieuKienLot` xuống thấp hơn (`144` so với `154`), giữ ô "quá xa" (`O 3`) ở `46` so với `53`, và hỏi ít câu mở hơn (`397` so với `505`). Phương án (b) kéo thêm `10` ca vào bảng có điều kiện (`1.406` so với `1.396`) nhưng tiêu mất một lượt ở các ca mở đầu ngắn vốn đã đúng ở cửa sổ đầu, nên giảm `20` ca `8` số đúng (`858` so với `878`) và đẩy thêm `7` ca vào ô `21_40` (`40` so với `33`).
+- Ghi nhận về `TIEN_TRI` cho ô nhóm đúng vắng mặt: khi nhóm đúng không nằm trong cửa sổ cuối hay phần chờ xét, `TIEN_TRI` không có lựa chọn khớp nên trả `"không rõ"` thay vì `"không mô tả nào"`, làm các ca đó vẫn đếm vào `coDieuKienLot` trong thước đo trong khi khách thật chọn `"không mô tả nào"` sẽ được chuyển chuyên gia.
+
 ## Hệ quả
 
 - Tầng hội thoại có một đường chạy thật từ mô tả tới câu hỏi dữ kiện, đo được bằng một thước đo.

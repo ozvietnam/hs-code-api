@@ -23,6 +23,7 @@ module.exports = function handler(req, res) {
   const gon = laThamSoGon(req.query.compact, req.query.gon);
   const name = String(req.query.name || body.name || '').trim().slice(0, 500) || null;
   const purpose = String(req.query.purpose || body.purpose || '').trim().slice(0, 500) || null;
+  const condition = String(req.query.condition || req.query.tinhTrang || body.condition || body.tinhTrang || '').trim().slice(0, 100) || null;
   const coAuth = hasAuthorizationHeader(req);
   if (!hs) {
     res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'no-store');
@@ -33,19 +34,19 @@ module.exports = function handler(req, res) {
     });
   }
 
-  const result = buildTaxLookup(hs, { ...(origin ? { origin } : {}), name, purpose, ...(gon ? { gon: true } : {}) });
+  const result = buildTaxLookup(hs, { ...(origin ? { origin } : {}), name, purpose, ...(condition ? { condition } : {}), ...(gon ? { gon: true } : {}) });
   if (!result.found) {
     res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'no-store');
     res?.removeHeader?.('Cache-Tag');
     return res.status(404).json(result);
   }
 
-  // Có Authorization → giữ cứng private, no-store; có name/purpose → phụ thuộc đầu vào riêng, no-store;
+  // Có Authorization → giữ cứng private, no-store; có name/purpose/condition → phụ thuộc đầu vào riêng, no-store;
   // còn lại lượt khuyết danh công khai → kẹp trần max-age + SWR không vượt qua 00:00:00+07:00 và gắn Cache-Tag nhóm 4 số.
   if (coAuth) {
     res.setHeader('Cache-Control', 'private, no-store');
     res?.removeHeader?.('Cache-Tag');
-  } else if (name || purpose) {
+  } else if (name || purpose || condition) {
     res.setHeader('Cache-Control', 'no-store');
     res?.removeHeader?.('Cache-Tag');
   } else {
