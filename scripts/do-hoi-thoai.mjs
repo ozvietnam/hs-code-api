@@ -24,7 +24,8 @@ const { datBoLocTuDienThuongMai } = require('../lib/trade-synonyms');
 const { datBoLocLuatQuyetDinh } = require('../lib/decision-tables');
 const { datBoLocLuatBangQuyetDinh } = require('../lib/tri-thuc/dau-doc-cau-hoi/bang-quyet-dinh');
 const { dataReadPath } = require('../lib/data-paths');
-const { hopNhatUngVien4So } = require('../lib/tri-thuc/hop-nhat-ung-vien');
+const { hopNhatUngVien4So, datNguonPheuNgoai } = require('../lib/tri-thuc/hop-nhat-ung-vien');
+const { taoNguonPheu5DaoCucBo } = require('../lib/cloudflare/nam-dao-cf');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
 const { nutTuKhoaChonDuoi, chuanTranGopBacCay } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
@@ -1437,15 +1438,34 @@ export async function chayDoHoiThoai(opts = {}) {
     : null;
   datBoLocLuatQuyetDinh(locLuat);
   datBoLocLuatBangQuyetDinh(locLuat);
+  // --pheu-5-dao (#3122, ADR-0022): phễu của chuỗi (thứ tự đọc và cửa vào bộ đi bậc) lấy từ phễu 5 Đạo chạy cục bộ thay cho
+  // 7 kênh nạp toàn biểu ở nhà. Gói 5 Đạo được đóng với cùng bộ lọc nửa THU như các kho ở nhà, để số đo không lọt bài thi.
+  let pheu5Dao = null;
+  if (opts.pheu5Dao) {
+    const locNguCanh = (e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx || layNguCanhSoThongBao()).length === 0;
+    pheu5Dao = taoNguonPheu5DaoCucBo({
+      thuMucGoc: GOC,
+      locBanGhi: ({ loai, banGhi }) => {
+        if (loai === 'tien-le') return !tapKho.has('tien-le') || nuaCuaSo(banGhi && banGhi.tbTchqNumber) === 'DUC';
+        if (loai === 'thong-bao') return !tapKho.has('tien-le') || nuaCuaSo(banGhi && banGhi.so) === 'DUC';
+        if (loai === 'de-nham') return !tapKho.has('de-nham') || locNguCanh(banGhi);
+        if (loai === 'thuong-mai') return !tapKho.has('thuong-mai') || locNguCanh(banGhi);
+        return true;
+      },
+    });
+    datNguonPheuNgoai(pheu5Dao.nguon);
+  }
   try {
     const kq = await chayDoHoiThoaiMotLan(opts);
     if (kq && kq.soLieu) {
+      if (pheu5Dao) kq.soLieu.pheu5Dao = { bundleSha: pheu5Dao.bundleSha, ...pheu5Dao.thongKe };
       kq.soLieu.boThuSach = cheDo;
       kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
       if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
     }
     return kq;
   } finally {
+    if (pheu5Dao) datNguonPheuNgoai(null);
     datBoLocKhoTienLe(null);
     datBoLocCapDeNham(null);
     datBoLocTuDienThuongMai(null);
@@ -2755,6 +2775,9 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   if (soLieu.boThuSach || soLieu.tienLeCuoi) {
     console.log(`boThuSach=${soLieu.boThuSach || 'khong'} | tienLeCuoi=${soLieu.tienLeCuoi || 'khong'}${Array.isArray(soLieu.khoLoc) ? ` | khoLoc=${soLieu.khoLoc.join(',')}` : ''}`);
   }
+  if (soLieu.pheu5Dao) {
+    console.log(`pheu=5-dao | bundleSha=${String(soLieu.pheu5Dao.bundleSha || '').slice(0, 12)} | soLuot=${soLieu.pheu5Dao.soLuot} | soLuotRong=${soLieu.pheu5Dao.soLuotRong}`);
+  }
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
   console.log(`bacDung4=${soLieu.bacDung4} | bacDung6=${soLieu.bacDung6} | bacDung8=${soLieu.bacDung8} | bacSai=${soLieu.bacSai}`);
@@ -2958,6 +2981,7 @@ export function phanTichThamSo(argv) {
   const boThuSach = lay('bo-thu-sach');
   const tienLeCuoi = lay('tien-le-cuoi');
   const tienLeLechThanhDieuKien = argv.includes('--tien-le-lech-thanh-dieu-kien');
+  const pheu5Dao = argv.includes('--pheu-5-dao');
   const json = argv.includes('--json');
   return {
     bo,
@@ -2989,6 +3013,7 @@ export function phanTichThamSo(argv) {
     ...(boThuSach ? { boThuSach } : {}),
     ...(tienLeCuoi ? { tienLeCuoi } : {}),
     ...(tienLeLechThanhDieuKien ? { tienLeLechThanhDieuKien: true } : {}),
+    ...(pheu5Dao ? { pheu5Dao: true } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
