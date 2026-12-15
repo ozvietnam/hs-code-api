@@ -62,5 +62,38 @@ const rong4 = await src.nguon({ truyVan: '25kg' });
 check('4b. câu vô nghĩa trả rỗng; đếm lượt và lượt rỗng', rong4.length === 0 && src.thongKe.soLuot === 3 && src.thongKe.soLuotRong === 1, JSON.stringify(src.thongKe));
 check('4c. có bundleSha', typeof src.bundleSha === 'string' && src.bundleSha.length >= 12);
 
+// 5. Nguồn chữ luật từ gói Đạo 4 (#3122): khớp chu() ở nhà cho mọi nút, mọi câu và mọi tên tiếng Anh của chương 64.
+const gt = require('../lib/tri-thuc/ghim-toa-do.js');
+const path = require('node:path');
+const thuMucLuat = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'luat-goc');
+const goi64 = cf.dongGoi5DaoCloudflare({ dsChuong: ['64'], ngayThamChieu: '2026-12-09' });
+const nguonChu = cf.taoNguonChuTuGoiDao4(goi64.boNho.dao4);
+const dsId = [
+  ...[...goi64.boNho.dao3.van.keys()].filter((k) => /^bieu:64/.test(k)),
+  ...goi64.boNho.dao3.cauLuat.filter((c) => /^bieu:64/.test(c.nut)).map((c) => c.id),
+  ...[...goi64.boNho.dao3.van.keys()].filter((k) => /^bieu:64\d{2,6}$/.test(k)).map((k) => `en:${k.slice(5)}`),
+];
+let soLech = 0; let soThieu = 0; const mau = [];
+for (const id of dsId) {
+  const nha = gt.chu(id, thuMucLuat);
+  const v = nguonChu(id);
+  if (nha != null && v == null) { soThieu += 1; if (mau.length < 3) mau.push(id); } else if (v !== nha) { soLech += 1; if (mau.length < 3) mau.push(id); }
+}
+check('5a. gói Đạo 4 trả đúng chu() cho nút, câu và tên tiếng Anh chương 64', dsId.length > 100 && soLech === 0 && soThieu === 0,
+  JSON.stringify({ n: dsId.length, soLech, soThieu, mau }));
+check('5b. có đủ ba loại id trong mẫu', dsId.some((x) => x.includes('#')) && dsId.some((x) => x.startsWith('en:')) && dsId.some((x) => /^bieu:\d+$/.test(x)));
+check('5c. id không có trong gói trả null', nguonChu('bieu:0101') === null && nguonChu('bieu:6404#9999') === null);
+
+// 6. Chỗ cắm chu(): nguồn cắm thắng khi không truyền thuMuc; truyền thuMuc thì vẫn đọc kho; gỡ thì về như cũ.
+const truocCam = gt.chu('bieu:6404');
+gt.datNguonChu((id) => (id === 'bieu:6404' ? 'CHU_GIA' : null));
+try {
+  check('6a. nguồn cắm trả lời chu(id)', gt.chu('bieu:6404') === 'CHU_GIA' && gt.chu('bieu:6403') === null);
+  check('6b. chu(id, thuMuc) bỏ qua nguồn cắm', gt.chu('bieu:6404', thuMucLuat) === truocCam);
+} finally {
+  gt.datNguonChu(null);
+}
+check('6c. gỡ nguồn thì về như cũ', gt.chu('bieu:6404') === truocCam && typeof truocCam === 'string');
+
 console.log(`test-pheu-5-dao-noi-chuoi: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

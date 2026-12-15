@@ -21,7 +21,7 @@ flowchart LR
 | **Đạo `1` (`dao_1_buoc0`)** | `tk1`, `tk2` | `/buoc0`, `/cua-tat` | Cửa tắt Từ điển chuẩn, Từ điển Bước `0`, `K_THUONG_MAI`, `K_DE_NHAM`, đầu nối `oz-b0-tra` | Tách hẳn khâu hiểu hàng; trượt mới gọi Đạo `2+3` |
 | **Đạo `2` (`dao_2_chi_muc`)** | `tk3`, `tk4` | `/chi-muc` | Chỉ mục ngược biên dịch sẵn cho `K_BIEU_THUE`, `K_THUC_THE`, `K_TIEN_LE` | Vượt trần `10 ms CPU / 128 MB RAM` của Worker miễn phí |
 | **Đạo `3` (`dao_3_do_thi`)** | `tk5`, `tk6` | `/do-thi` | Câu luật đã khử lặp nút gốc (chỉ lấy dòng có `#`) + cạnh loại trừ đồ thị `LOAI_SANG` | Loại bỏ `21.478` dòng `bieu:` lặp đôi của `cau_luat` |
-| **Đạo `4` (`dao_4_goi_bac`)** | `tk7`, `tk8` | `/goi`, `/goi-nhom` | Gói chữ luật nguyên văn chia mảnh `<= 6.500 B` khớp `ghim-toa-do.chu()` | Giữ `100` trên `100` chữ luật gốc, không cắt cụt |
+| **Đạo `4` (`dao_4_goi_bac`)** | `tk7`, `tk8` | `/goi`, `/goi-nhom` | Gói chữ luật nguyên văn chia mảnh `<= 6.500 B` khớp `ghim-toa-do.chu()`; từ #3122 thêm dòng `en:<mã>` (tên tiếng Anh) và `cau:<nut>` (toạ độ câu) trong cùng bảng `d4_goi` để `chu(id)` trả lời đủ, khoảng `117.768` dòng, `2` đợt nạp | Giữ `100` trên `100` chữ luật gốc, không cắt cụt |
 | **Đạo `5` (`dao_5_thue_chinh_sach`)** | `tk9`, `tk10` | `/thue` | Tra thuế MFN/ACFTA/VAT (kèm vách đá `31/12/2026 -> 01/01/2027`) & chính sách theo mã `8` số | Độc lập phần tra thuế & thủ tục sau chốt |
 
 ## 2. Phân Tuyến `16` Tệp `api/*.js` (`BANG_DINH_TUYEN_16_API_CF`)
