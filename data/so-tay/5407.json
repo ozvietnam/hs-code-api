@@ -968,7 +968,14 @@
       "loaiKhac": false,
       "nguon": "tax.54072000",
       "trich": "54072000 - Vải dệt thoi từ dải hoặc dạng tương tự",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tenLoai",
+          "op": "TEN_LOAI",
+          "value": "Vải dệt thoi từ dải"
+        }
+      ]
     },
     {
       "hs": "54073000",
@@ -1033,7 +1040,16 @@
       "loaiKhac": false,
       "nguon": "tax.54074200",
       "trich": "54074200 - - Đã nhuộm",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_NHUOM"
+          ]
+        }
+      ]
     },
     {
       "hs": "54074300",
@@ -1041,7 +1057,16 @@
       "loaiKhac": false,
       "nguon": "tax.54074300",
       "trich": "54074300 - - Từ các sợi có các màu khác nhau",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "TU_SOI_MAU"
+          ]
+        }
+      ]
     },
     {
       "hs": "54074400",
@@ -1049,7 +1074,16 @@
       "loaiKhac": false,
       "nguon": "tax.54074400",
       "trich": "54074400 - - Đã in",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_IN"
+          ]
+        }
+      ]
     },
     {
       "hs": "54075100",
@@ -1057,7 +1091,17 @@
       "loaiKhac": false,
       "nguon": "tax.54075100",
       "trich": "54075100 - - Chưa tẩy trắng hoặc đã tẩy trắng",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "CHUA_TAY_TRANG",
+            "DA_TAY_TRANG"
+          ]
+        }
+      ]
     },
     {
       "hs": "54075200",
@@ -1065,7 +1109,16 @@
       "loaiKhac": false,
       "nguon": "tax.54075200",
       "trich": "54075200 - - Đã nhuộm",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_NHUOM"
+          ]
+        }
+      ]
     },
     {
       "hs": "54075300",
@@ -1073,7 +1126,16 @@
       "loaiKhac": false,
       "nguon": "tax.54075300",
       "trich": "54075300 - - Từ các sợi có các màu khác nhau",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "TU_SOI_MAU"
+          ]
+        }
+      ]
     },
     {
       "hs": "54075400",
@@ -1081,7 +1143,16 @@
       "loaiKhac": false,
       "nguon": "tax.54075400",
       "trich": "54075400 - - Đã in",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_IN"
+          ]
+        }
+      ]
     },
     {
       "hs": "54076110",
@@ -1175,7 +1246,17 @@
       "loaiKhac": false,
       "nguon": "tax.54077100",
       "trich": "54077100 - - Chưa tẩy trắng hoặc đã tẩy trắng",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "CHUA_TAY_TRANG",
+            "DA_TAY_TRANG"
+          ]
+        }
+      ]
     },
     {
       "hs": "54077200",
@@ -1183,7 +1264,16 @@
       "loaiKhac": false,
       "nguon": "tax.54077200",
       "trich": "54077200 - - Đã nhuộm",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_NHUOM"
+          ]
+        }
+      ]
     },
     {
       "hs": "54077300",
@@ -1191,7 +1281,16 @@
       "loaiKhac": false,
       "nguon": "tax.54077300",
       "trich": "54077300 - - Từ các sợi có các màu khác nhau",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "TU_SOI_MAU"
+          ]
+        }
+      ]
     },
     {
       "hs": "54077400",
@@ -1199,7 +1298,16 @@
       "loaiKhac": false,
       "nguon": "tax.54077400",
       "trich": "54077400 - - Đã in",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_IN"
+          ]
+        }
+      ]
     },
     {
       "hs": "54078100",
@@ -1207,7 +1315,17 @@
       "loaiKhac": false,
       "nguon": "tax.54078100",
       "trich": "54078100 - - Chưa tẩy trắng hoặc đã tẩy trắng",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "CHUA_TAY_TRANG",
+            "DA_TAY_TRANG"
+          ]
+        }
+      ]
     },
     {
       "hs": "54078200",
@@ -1215,7 +1333,16 @@
       "loaiKhac": false,
       "nguon": "tax.54078200",
       "trich": "54078200 - - Đã nhuộm",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_NHUOM"
+          ]
+        }
+      ]
     },
     {
       "hs": "54078300",
@@ -1223,7 +1350,16 @@
       "loaiKhac": false,
       "nguon": "tax.54078300",
       "trich": "54078300 - - Từ các sợi có các màu khác nhau",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "TU_SOI_MAU"
+          ]
+        }
+      ]
     },
     {
       "hs": "54078400",
@@ -1231,7 +1367,16 @@
       "loaiKhac": false,
       "nguon": "tax.54078400",
       "trich": "54078400 - - Đã in",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_IN"
+          ]
+        }
+      ]
     },
     {
       "hs": "54079100",
@@ -1239,7 +1384,17 @@
       "loaiKhac": false,
       "nguon": "tax.54079100",
       "trich": "54079100 - - Chưa tẩy trắng hoặc đã tẩy trắng",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "CHUA_TAY_TRANG",
+            "DA_TAY_TRANG"
+          ]
+        }
+      ]
     },
     {
       "hs": "54079200",
@@ -1247,7 +1402,16 @@
       "loaiKhac": false,
       "nguon": "tax.54079200",
       "trich": "54079200 - - Đã nhuộm",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_NHUOM"
+          ]
+        }
+      ]
     },
     {
       "hs": "54079300",
@@ -1255,7 +1419,16 @@
       "loaiKhac": false,
       "nguon": "tax.54079300",
       "trich": "54079300 - - Từ các sợi có các màu khác nhau",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "TU_SOI_MAU"
+          ]
+        }
+      ]
     },
     {
       "hs": "54079400",
@@ -1263,7 +1436,16 @@
       "loaiKhac": false,
       "nguon": "tax.54079400",
       "trich": "54079400 - - Đã in",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "dieuKienSo": [
+        {
+          "fact": "tinhTrangTayTrang",
+          "op": "TRONG",
+          "value": [
+            "DA_IN"
+          ]
+        }
+      ]
     }
   ],
   "cay": {
