@@ -1287,6 +1287,183 @@
         "bacDaChungMinh": null,
         "hienThiBatBuoc": "Tách dòng khai riêng — chờ người khai kiểm tra"
       }
+    },
+    {
+      "id": "s7-09",
+      "ten": "Bóng đèn LED, đã chứng minh tới dòng 8 số nhưng tiền lệ Hải quan lệch nhánh -> CO_DIEU_KIEN nhiều dòng (TIEN_LE_LECH_MA)",
+      "nhomVanDe": "CO_DIEU_KIEN",
+      "moTa": "Khi bật tuỳ chọn tienLeLechThanhDieuKien, ca đã đạt kiểm vết tới bậc 8 và chỉ bị hạ vì tiền lệ lệch mã không chuyển chuyên gia mà trả bảng phương án gồm mã theo luật và mã tiền lệ kèm số thông báo, tên hàng.",
+      "dauVao": {
+        "soCa": {
+          "phienBan": "s7-so-ca@1",
+          "maLuot": "mau-s7-09",
+          "kenh": "CONG_MCP",
+          "nguoiTraLoi": "LLM_CUA_KHACH",
+          "vanBanKhach": [
+            {
+              "luot": 1,
+              "vai": "KHACH",
+              "chu": "Bóng đèn LED 9W dùng chiếu sáng trong nhà"
+            },
+            {
+              "luot": 2,
+              "vai": "KHACH",
+              "chu": "Đuôi xoáy E27, vặn vào đui đèn",
+              "traLoiCho": [
+                "chonDong8:853952"
+              ]
+            }
+          ],
+          "duKien": [
+            {
+              "khoa": "chonDong8:853952",
+              "giaTri": "REN_XOAY",
+              "bangChung": {
+                "loai": "LOI_KHACH",
+                "luot": 2,
+                "trich": "Đuôi xoáy E27"
+              },
+              "hopLe": true
+            }
+          ],
+          "ungVien": {
+            "bac": 8,
+            "conSong": [
+              "85395210",
+              "85395290"
+            ],
+            "biLoai": [
+              {
+                "ma": "85395290",
+                "canCuCau": [
+                  {
+                    "idCau": "bieu:85395210",
+                    "nguyenVan": "- - - Loại đầu đèn ren xoáy"
+                  }
+                ],
+                "duKien": [
+                  "chonDong8:853952"
+                ]
+              }
+            ]
+          },
+          "cauCoTheHoi": [],
+          "vet": [
+            {
+              "bac": 4,
+              "chon": "bieu:8539",
+              "trich": [
+                {
+                  "id": "bieu:8539",
+                  "cau": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+                },
+                {
+                  "id": "phan:XVI:cg:1:a",
+                  "cau": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:85395",
+              "trich": [
+                {
+                  "id": "bieu:85395",
+                  "cau": "- Nguồn sáng đi-ốt phát quang (LED):"
+                }
+              ]
+            },
+            {
+              "bac": 6,
+              "chon": "bieu:853952",
+              "trich": [
+                {
+                  "id": "bieu:853952",
+                  "cau": "- - Bóng đèn đi-ốt phát quang (LED):"
+                }
+              ]
+            },
+            {
+              "bac": 8,
+              "chon": "bieu:85395210",
+              "trich": [
+                {
+                  "id": "bieu:85395210",
+                  "cau": "- - - Loại đầu đèn ren xoáy"
+                }
+              ]
+            }
+          ],
+          "bacDaChungMinh": 6,
+          "trangThaiBoDiBac": "TIEN_LE_LECH_MA",
+          "tienLeLech": [
+            {
+              "ma": "85395290",
+              "soTb": "9999/TB-TCHQ",
+              "tenHang": "Bóng đèn LED dạng ống đui cài"
+            }
+          ],
+          "luotHoi": {
+            "daHoi": 1,
+            "tranLuot": 4,
+            "cauDaHoi": [
+              "chonDong8:853952"
+            ],
+            "cauKhongRo": []
+          }
+        }
+      },
+      "kyVong": {
+        "loiRa": {
+          "loai": "CO_DIEU_KIEN",
+          "lyDo": "TIEN_LE_LECH_MA",
+          "goiYTiepTheo": {
+            "hanhDong": "HOI_CHUYEN_GIA_OZ",
+            "chuHienThi": "Hỏi chuyên gia OZ"
+          },
+          "dapAnDieuKien": [
+            {
+              "neu": [
+                {
+                  "khoa": "doiChieuTienLe",
+                  "giaTri": "THEO_LUAT_85395210",
+                  "dienGiai": "Hàng khớp nhánh luật biểu thuế đã chứng minh tới dòng 85395210"
+                }
+              ],
+              "ma": "85395210",
+              "nguonPhuongAn": "LUAT_BIEU_THUE",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395210"
+                }
+              ]
+            },
+            {
+              "neu": [
+                {
+                  "khoa": "doiChieuTienLe",
+                  "giaTri": "TIEN_LE_9999/TB-TCHQ_85395290",
+                  "dienGiai": "Tiền lệ 9999/TB-TCHQ: Bóng đèn LED dạng ống đui cài"
+                }
+              ],
+              "ma": "85395290",
+              "nguonPhuongAn": "TIEN_LE_HAI_QUAN",
+              "soTb": "9999/TB-TCHQ",
+              "tenHang": "Bóng đèn LED dạng ống đui cài",
+              "canCuCau": [
+                {
+                  "idCau": "bieu:85395290"
+                }
+              ]
+            }
+          ],
+          "cauChuyenVai": []
+        },
+        "status": "NEED_FACTS",
+        "trangThaiPhapLy": "THIEU_DU_KIEN",
+        "bacDaChungMinh": 6,
+        "hienThiBatBuoc": "Dự kiến mã 8 số — chưa chốt"
+      }
     }
   ],
   "phanChung": [

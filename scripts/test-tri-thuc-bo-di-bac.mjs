@@ -26,8 +26,8 @@ const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 const { goiBac } = require('../lib/tri-thuc/goi-bac');
 const { kiemVet } = require('../lib/tri-thuc/kiem-vet');
 const { lamSachPhanTram, laToaDoLuat } = require('../lib/tri-thuc/bo-di-bac/nen-tang');
-const { dungCauHoiTuGoi, trichCanhBaoDiemMoHo } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
-const { moSoCa, nhanTraLoi } = require('../lib/tri-thuc/hoi-thoai');
+const { dungCauHoiTuGoi, trichCanhBaoDiemMoHo, moRongLatCatCayBieu, nhanDuongDiNguyenVan, nutTuKhoaChonDuoi, tapLuaChonCayBieuTaiNut } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
+const { moSoCa, nhanTraLoi, quyetLoiRa } = require('../lib/tri-thuc/hoi-thoai');
 const { chayMotLuotHoiThoai } = require('../lib/tri-thuc/noi-hoi-thoai-bo-di-bac');
 const { traLoiTienTri } = require('../lib/tri-thuc/khach-gia-lap');
 
@@ -1536,6 +1536,153 @@ await test('36. Phản chứng / Bất biến N1 (#3061): quét 5 nút thật c�
   }]);
   assert.equal(cbNeo.length, 1);
   assert.deepEqual(cbNeo[0].canCuCau, [{ idCau: 'bieu:3926', nguyenVan: chu('bieu:3926') }]);
+});
+
+await test('37. Gộp bậc cây biểu (#3103) — cây con vượt trần hỏi như cũ và tuỳ chọn mặc định tắt trùng hành vi cũ', () => {
+  const goi848110 = goiBac({ nut: 'bieu:848110', du: true });
+  const macDinh = dungCauHoiTuGoi(goi848110);
+  const tat = dungCauHoiTuGoi(goi848110, '', null, { gopBacCay: 0 });
+  assert.deepEqual(macDinh, tat, 'mặc định (gopBacCay=0) phải trùng hoàn toàn hành vi cũ');
+  assert.equal(macDinh[0].luaChon.length, 3);
+
+  // bieu:848180 có 10 nhánh con trực tiếp (> N=6 và N=8) và 27 nhánh tầng 2 (> N=12) -> giữ nguyên 1 bậc ở cả 3 ngưỡng
+  const goi848180 = goiBac({ nut: 'bieu:848180', du: true });
+  for (const n of [6, 8, 12]) {
+    const cau = dungCauHoiTuGoi(goi848180, '', null, { gopBacCay: n });
+    assert.equal(cau[0].luaChon.length, 10, `bieu:848180 dưới N=${n} phải giữ nguyên 10 lựa chọn 1 bậc`);
+    assert.deepEqual(cau[0].luaChon.map((o) => o.value), goi848180.luaChon.map((l) => l.id));
+  }
+
+  // bieu:73181 có 7 nhánh trực tiếp và 12 lá tầng 2 -> N=6 (7 > 6) và N=8 (12 > 8) hỏi 1 bậc 7 lựa chọn; N=12 (12 <= 12) gộp xuống 12 lá
+  const goi73181 = goiBac({ nut: 'bieu:73181', du: true });
+  assert.equal(dungCauHoiTuGoi(goi73181, '', null, { gopBacCay: 6 })[0].luaChon.length, 7);
+  assert.equal(dungCauHoiTuGoi(goi73181, '', null, { gopBacCay: 8 })[0].luaChon.length, 7);
+  const cau12 = dungCauHoiTuGoi(goi73181, '', null, { gopBacCay: 12 })[0];
+  assert.equal(cau12.luaChon.length, 12);
+  assert.ok(cau12.luaChon.every((o) => /^bieu:\d{8}$/.test(o.value)), 'N=12 phải đi thẳng xuống 12 lá 8 số');
+});
+
+await test('38. Gộp bậc cây biểu (#3103) — chuỗi một con đi thẳng không hỏi, giữ nguyên văn chữ biểu thuế (không cắt 90 ký tự)', async () => {
+  // Chuỗi 1 con bieu:853951 -> bieu:85395100 đi thẳng tới CHOT mà không hỏi thêm lượt nào
+  const kq1Con = await diBacPhanLoai({
+    tenHang: 'Mô-đun đèn LED',
+    nhom4DauVao: '8539',
+    duKien: { chonNut: 'bieu:853951' },
+  }, { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 8 });
+  assert.equal(kq1Con.trangThai, TRANG_THAI_H4.CHOT);
+  assert.equal(kq1Con.maChot, '85395100');
+  assert.equal(kq1Con.kiemVet?.dat, true);
+  assert.deepEqual(kq1Con.vet.map((v) => v.chon), ['bieu:8539', 'bieu:85395', 'bieu:853951', 'bieu:85395100']);
+
+  // bieu:848110 gộp xuống 6 lá; nhãn phải giữ nguyên văn đường đi không bị cắt 90 ký tự
+  const goi848110 = goiBac({ nut: 'bieu:848110', du: true });
+  const mr = moRongLatCatCayBieu('bieu:848110', goi848110.luaChon, 6);
+  assert.equal(mr.daGop, true);
+  assert.equal(mr.latCat.length, 6);
+  const cau848110 = dungCauHoiTuGoi(goi848110, '', null, { gopBacCay: 6 })[0];
+  const opt11 = cau848110.luaChon.find((o) => o.value === 'bieu:84811011');
+  const kyVong11 = nhanDuongDiNguyenVan([
+    { id: 'bieu:8481101', chu: chu('bieu:8481101') },
+    { id: 'bieu:84811011', chu: chu('bieu:84811011') },
+  ]);
+  assert.ok(opt11 && opt11.labelVi.length > 90, 'nhãn gộp nguyên văn không được cắt 90 ký tự');
+  assert.equal(opt11.labelVi, kyVong11);
+  assert.deepEqual(opt11.giu, ['84811011']);
+});
+
+await test('39. Gộp bậc cây biểu (#3103) — vết đủ bậc + phamViTru sau một lựa chọn gộp qua cả S7 quyetLoiRa', async () => {
+  // Khởi tạo từ bieu:848110: máy hỏi 1 câu gộp 6 lá
+  let s0 = moSoCa({ maLuot: 't-3103-vet', kenh: 'ERP', nguoiTraLoi: 'NGUOI', loiKhach: 'Van giảm áp bằng vật liệu khác ngoài sắt thép đồng và không phải plastic' });
+  const r1 = await chayMotLuotHoiThoai(s0, {
+    dauVaoBoSung: { nhom4DauVao: '8481', duKien: { chonNut: 'bieu:848110' } },
+    diBacOpts: { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 6 },
+  });
+  assert.equal(r1.loiRa.loai, 'DUNG_HOI');
+  const q = r1.loiRa.cauHoi.find((c) => c.khoa === 'chon_duoi_bieu_848110');
+  assert.ok(q && q.luaChon.length === 6, 'phải hỏi câu gộp 6 lá dưới bieu:848110');
+  assert.ok(q.luaChon.every((o) => Array.isArray(o.giu) && o.giu.length === 1), 'mỗi lựa chọn phải giữ đúng 1 nút đích');
+
+  // Chọn nút Loại khác 2 tầng dưới bieu:848110 -> bieu:8481109 -> bieu:84811099
+  const s1 = nhanTraLoi(r1.soCa, {
+    loiKhach: 'Van giảm áp loại khác',
+    duKien: [{ khoa: q.khoa, giaTri: 'bieu:84811099', bangChung: { loai: 'LUA_CHON', khoaCau: q.khoa, value: 'bieu:84811099' } }],
+  });
+  const r2 = await chayMotLuotHoiThoai(s1, {
+    dauVaoBoSung: { nhom4DauVao: '8481', duKien: { chonNut: 'bieu:848110' } },
+    diBacOpts: { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 6 },
+  });
+  assert.equal(r2.loiRa.loai, 'CHOT');
+  assert.equal(r2.loiRa.maChot, '84811099');
+  assert.deepEqual(r2.soCa.vet.map((v) => v.chon), ['bieu:8481', 'bieu:848110', 'bieu:8481109', 'bieu:84811099']);
+  assert.equal(kiemVet({ vet: r2.soCa.vet }).dat, true, 'vết phải đủ nút trung gian và phamViTru trên nút Loại khác');
+  assert.equal(quyetLoiRa(r2.soCa).loai, 'CHOT', 'S7 R4 đạt nguyên vẹn không cần sửa hoi-thoai.js');
+});
+
+await test('40. Gộp bậc cây biểu (#3103) — lựa chọn lạ không được áp (cả ở diBacPhanLoai lẫn cầu nối S7)', async () => {
+  // 1. Mã không tồn tại trong biểu (85395299) dù trùng tiền tố 853952 cũng bị bỏ qua
+  const kqKhongTonTai = await diBacPhanLoai({
+    tenHang: 'Bóng đèn LED',
+    nhom4DauVao: '8539',
+    duKien: { chonNut: 'bieu:85395299', chonCacNut: ['bieu:85395299'] },
+  }, { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 8 });
+  assert.notEqual(kqKhongTonTai.trangThai, TRANG_THAI_H4.CHOT);
+  assert.ok(!kqKhongTonTai.vet.some((v) => v.chon === 'bieu:853952'));
+
+  // 2. Giá trị không nằm trong tập lựa chọn tại nút hỏi (vd chọn cháu bieu:84818011 khi bieu:848180 không gộp dưới N=6, hoặc giá trị khác nhóm, hoặc chuỗi lạ)
+  assert.equal(nutTuKhoaChonDuoi('chon_duoi_bieu_848180'), 'bieu:848180');
+  assert.equal(tapLuaChonCayBieuTaiNut('bieu:848180', 6).has('bieu:84818011'), false);
+
+  const kqChonChauLa = await diBacPhanLoai({
+    tenHang: 'Van công nghiệp',
+    nhom4DauVao: '8481',
+    duKien: { chonNut: 'bieu:848180', chon_duoi_bieu_848180: 'bieu:84818011' },
+  }, { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 6 });
+  assert.notEqual(kqChonChauLa.trangThai, TRANG_THAI_H4.CHOT);
+  assert.equal(kqChonChauLa.vet.at(-1)?.chon, 'bieu:848180');
+
+  let s0 = moSoCa({ maLuot: 't-3103-la', kenh: 'ERP', nguoiTraLoi: 'NGUOI', loiKhach: 'Bu lông đinh vít bằng thép' });
+  const r1 = await chayMotLuotHoiThoai(s0, {
+    dauVaoBoSung: { nhom4DauVao: '7318', duKien: { chonNut: 'bieu:73181' } },
+    diBacOpts: { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 6 },
+  });
+  assert.equal(r1.loiRa.loai, 'DUNG_HOI');
+  const q73 = r1.loiRa.cauHoi.find((c) => c.khoa === 'chon_duoi_bieu_73181');
+  assert.ok(q73 && q73.luaChon.length === 7, 'bieu:73181 dưới N=6 phải hỏi 7 nhánh trực tiếp');
+
+  for (const giaTriLa of ['LUA_CHON_LA', 'bieu:85161010', 'bieu:73181210', 'bieu:73181999']) {
+    const sLa = nhanTraLoi(r1.soCa, {
+      loiKhach: 'Bu lông đinh vít bằng thép',
+      duKien: [{ khoa: q73.khoa, giaTri: giaTriLa, bangChung: { loai: 'LUA_CHON', khoaCau: q73.khoa, value: giaTriLa } }],
+    });
+    const rLa = await chayMotLuotHoiThoai(sLa, {
+      dauVaoBoSung: { nhom4DauVao: '7318', duKien: { chonNut: 'bieu:73181' } },
+      diBacOpts: { kemRuiRo: false, dungPheu7Kenh: false, gopBacCay: 6 },
+    });
+    assert.notEqual(rLa.loiRa.loai, 'CHOT', `lựa chọn lạ ${giaTriLa} không được phép dẫn tới CHOT`);
+    assert.equal(rLa.soCa.vet.at(-1)?.chon, 'bieu:73181', `lựa chọn lạ ${giaTriLa} không được đẩy vết đi tiếp`);
+  }
+});
+
+await test('Đo không nhìn đáp án: bộ lọc kho tiền lệ của phép đối chiếu cuối (chỉ thước đo đặt, mặc định không lọc)', async () => {
+  const TL = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
+  const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq');
+  const du = TL.napKhoTienLe().length;
+  assert.ok(du > 1000, `kho tiền lệ thật phải có trên 1.000 bản ghi, có ${du}`);
+  try {
+    TL.datBoLocKhoTienLe(() => false);
+    assert.equal(TL.napKhoTienLe().length, 0, 'bộ lọc bỏ hết thì kho rỗng (bộ nhớ đệm phải được xoá khi đặt bộ lọc)');
+    const ten = 'Van điện từ 6V đóng mở đường ống nước sinh hoạt thân nhựa';
+    const dc = TL.traDoiChieuTienLeCuoi('84818099', { tenHang: ten });
+    assert.equal(dc.tienLeKhac.length, 0);
+    assert.equal(dc.reviewNeeded, false);
+    TL.datBoLocKhoTienLe((x) => nuaCuaSo(x.soTb) === 'DUC');
+    const duc = TL.napKhoTienLe();
+    assert.ok(duc.length > 0 && duc.length < du, `nửa DUC phải là phần thật sự của kho (${duc.length} trên ${du})`);
+    assert.ok(duc.every((x) => nuaCuaSo(x.soTb) === 'DUC'), 'mọi bản ghi còn lại thuộc nửa DUC');
+  } finally {
+    TL.datBoLocKhoTienLe(null);
+  }
+  assert.equal(TL.napKhoTienLe().length, du, 'gỡ bộ lọc thì đường khách lại thấy đủ kho');
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);

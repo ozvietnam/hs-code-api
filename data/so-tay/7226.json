@@ -22,23 +22,101 @@
   "phanBiet": [],
   "tieuChi6": [
     {
-      "hs6": "722699",
-      "fact": "thickness",
-      "op": "<=",
-      "value": 6,
-      "donVi": "mm",
-      "nguon": "sen.7226",
-      "trich": "chiều dày không quá 6 mm",
+      "hs6": "722611",
+      "thuTu": 1,
+      "chuaSoHoa": "Thiếu khoá chất liệu thép silic kỹ thuật điện",
+      "nguon": "tieuDe.72261",
+      "trich": "72261 Bằng thép silic kỹ thuật điện",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722611",
+      "thuTu": 1,
+      "chuaSoHoa": "Thiếu khoá cấu trúc tế vi hạt tinh thể có định hướng",
+      "nguon": "tieuDe.722611",
+      "trich": "722611 Các hạt tinh thể (cấu trúc tế vi) có định hướng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722619",
+      "thuTu": 2,
+      "chuaSoHoa": "Thiếu khoá chất liệu thép silic kỹ thuật điện",
+      "nguon": "tieuDe.72261",
+      "trich": "72261 Bằng thép silic kỹ thuật điện",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722619",
+      "thuTu": 2,
+      "phanConLai": true,
+      "nguon": "tieuDe.722619",
+      "trich": "722619 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722620",
+      "thuTu": 3,
+      "chuaSoHoa": "Thiếu khoá chất liệu thép gió",
+      "nguon": "tieuDe.722620",
+      "trich": "722620 Bằng thép gió",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722691",
+      "thuTu": 4,
+      "dieuKien": "cán nóng",
+      "fact": "phuongPhapCheTao",
+      "op": "TRONG",
+      "value": [
+        "CAN_NONG"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "cán nóng"
+      ],
+      "nguon": "tieuDe.722691",
+      "trich": "722691 Chưa được gia công quá mức cán nóng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722691",
+      "thuTu": 4,
+      "chuaSoHoa": "Thiếu khoá trạng thái chưa được gia công quá mức cán nóng",
+      "nguon": "tieuDe.722691",
+      "trich": "722691 Chưa được gia công quá mức cán nóng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722692",
+      "thuTu": 5,
+      "dieuKien": "cán nguội",
+      "fact": "phuongPhapCheTao",
+      "op": "TRONG",
+      "value": [
+        "CAN_NGUOI"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "cán nguội"
+      ],
+      "nguon": "tieuDe.722692",
+      "trich": "722692 Chưa được gia công quá mức cán nguội (ép nguội)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "722692",
+      "thuTu": 5,
+      "chuaSoHoa": "Thiếu khoá trạng thái chưa được gia công quá mức cán nguội (ép nguội)",
+      "nguon": "tieuDe.722692",
+      "trich": "722692 Chưa được gia công quá mức cán nguội (ép nguội)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "722699",
-      "fact": "width",
-      "op": "<=",
-      "value": 500,
-      "donVi": "mm",
-      "nguon": "sen.7226",
-      "trich": "chiều rộng không quá 500 mm",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.722699",
+      "trich": "722699 Loại khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -620,7 +698,14 @@
     "tax.72269911",
     "tax.72269919",
     "tax.72269991",
-    "tax.72269999"
+    "tax.72269999",
+    "tieuDe.72261",
+    "tieuDe.722611",
+    "tieuDe.722619",
+    "tieuDe.722620",
+    "tieuDe.722691",
+    "tieuDe.722692",
+    "tieuDe.722699"
   ],
   "phienBan": "HS2022+SEN2022",
   "taoBoi": {
@@ -630,10 +715,16 @@
     "ms": 14
   },
   "kiemTra": {
-    "tong": 18,
-    "dat": 18,
+    "tong": 27,
+    "dat": 27,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 10,
+      "soPhanNhom": 6,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

@@ -142,7 +142,52 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "320810",
+      "thuTu": 1,
+      "dieuKien": "Từ polyeste",
+      "fact": "loaiNhuaPolyme",
+      "op": "TRONG",
+      "value": [
+        "POLYESTE"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "polyeste"
+      ],
+      "nguon": "tieuDe.320810",
+      "trich": "320810 Từ polyeste",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "320820",
+      "thuTu": 2,
+      "dieuKien": "Từ polyme acrylic hoặc polyme vinyl",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "polyme acrylic",
+        "polyme vinyl"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "polyme acrylic",
+        "polyme vinyl"
+      ],
+      "nguon": "tieuDe.320820",
+      "trich": "320820 Từ polyme acrylic hoặc polyme vinyl",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "320890",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tieuDe.320890",
+      "trich": "320890 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "32081011",
@@ -686,6 +731,9 @@
     "tax.32089019",
     "tax.32089029",
     "tax.32089090",
+    "tieuDe.320810",
+    "tieuDe.320820",
+    "tieuDe.320890",
     "wco-op.320810.1",
     "wco-op.320810.2",
     "wco-op.320820.1",
@@ -699,9 +747,9 @@
     "ms": 2
   },
   "kiemTra": {
-    "tong": 39,
-    "dat": 38,
-    "loai": 1,
+    "tong": 40,
+    "dat": 40,
+    "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
       "luc": "2026-10-11",
@@ -711,6 +759,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 3,
+      "soPhanNhom": 3,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false,

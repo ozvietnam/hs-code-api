@@ -28,3 +28,4 @@ Quyết định cấp công ty (văn phòng OZ) nằm ở Gitea `ozvietnam/oz-in
 - [0018](0018-tang-hoi-thoai-so-ca-dung-hoi-chot.md) — Tầng hội thoại: sổ ca, luật dừng theo chứng cứ (chốt, hỏi, trả lời có điều kiện, chuyển chuyên gia), bằng chứng của dữ kiện, người trả lời thay được, thước đo khách giả lập (đề xuất, CEO 13/12/2026)
 - [0019](0019-cua-hop-nhat-cau-hoi.md) — Cửa hợp nhất câu hỏi phân biệt: một khuôn chung, đầu đọc cắm thêm cho từng nguồn, chỉ câu dữ kiện đã duyệt mới tới khách, đo độ phủ theo cặp đối thủ thật (CEO 13/12/2026)
 - [0021](0021-ghep-chuoi-hoi-thoai.md) — Ghép chuỗi hội thoại: một bộ điều phối nối thứ tự đọc, cửa câu hỏi S8, bộ đi bậc và luật dừng S7; nối vào `/api/classify` sau cờ `HS_GHEP_CHUOI` mặc định tắt, hỏi dữ kiện trước khi gọi động cơ (CEO 13/12/2026)
+- [0022](0022-cloudflare-5-dao-mo-bang.md) — Cloudflare: giữ 5 Đạo, 10 tài khoản chia 5 cặp dự phòng; mở lại phần đóng băng 11/12; chặng 3 đặt vào Đạo 4 (CEO 15/12/2026)

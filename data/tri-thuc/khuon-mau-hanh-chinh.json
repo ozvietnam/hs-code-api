@@ -1,0 +1,356 @@
+{
+  "phienBan": "3114-v1",
+  "moTa": "Từ vựng khuôn mẫu hành chính để bỏ ở Bước 0 khi bật --bo-khuon-mau (mặc định TẮT). Không phải bảng từ khoá sang nhóm (ADR-0005): nguồn phân tán là kết quả thống kê thuần trên TB_NUA_DUC đã lọc sạch trùng LUAT/THUC_THE.",
+  "nguyenTacTachTap": "Chỉ đọc TB_NUA_DUC (nuaCuaSo === DUC && !lyDoBanGhiHong); tuyệt đối không đụng nửa THU.",
+  "nguongPhanTan": {
+    "soThongBaoToiThieu": 35,
+    "soChuongToiThieu": 13,
+    "tongBanGhiTbNuaDuc": 2390
+  },
+  "danhSachCum": [
+    {
+      "cum": "theo hồ sơ đề nghị xác định trước mã số thông tin mặt hàng như sau",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "theo hồ sơ xác định trước mã số thông tin mặt hàng như sau",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "cơ chế hoạt động cách thức sử dụng công dụng theo thiết kế",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tóm tắt mô tả hàng hóa được xác định trước mã số",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thuộc danh mục hàng hóa xuất khẩu nhập khẩu việt nam",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tại danh mục hàng hóa xuất khẩu nhập khẩu việt nam",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thông tin mô tả hàng hóa do doanh nghiệp cung cấp",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "danh mục hàng hóa xuất khẩu nhập khẩu việt nam",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tại danh mục hàng hóa xuất nhập khẩu việt nam",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "theo hồ sơ đề nghị xác định trước mã số",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thông tin hàng hóa do doanh nghiệp cung cấp",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "danh mục hàng hóa xuất nhập khẩu việt nam",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tóm tắt mô tả và đặc tính hàng hóa",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thành phần cấu tạo công thức hóa học",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "cơ chế hoạt động cách thức sử dụng",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "theo hồ sơ xác định trước mã số",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tên gọi theo cấu tạo công dụng",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "đề nghị xác định trước mã số",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "kết quả xác định trước mã số",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "hàm lượng tính trên trọng lượng",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC",
+      "soThongBaoTbNuaDuc": 102,
+      "soChuongTbNuaDuc": 27
+    },
+    {
+      "cum": "danh mục hàng hóa xuất khẩu",
+      "loaiNguon": "PHAN_TAN_TB_NUA_DUC",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Thống kê phân tán trên TB_NUA_DUC (2026 TB / 71 chương, 0 lần trong LUAT và THUC_THE; kết quả thống kê thuần, không gán mã HS theo ADR-0005)",
+      "soThongBaoTbNuaDuc": 2026,
+      "soChuongTbNuaDuc": 71
+    },
+    {
+      "cum": "kết quả phân tích phân loại",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Chỉ tiêu 1.78 điểm (3) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn tiêu đề phân tích/khai báo quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thông tin mặt hàng như sau",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "theo hồ sơ xác định trước",
+      "loaiNguon": "PHAN_TAN_TB_NUA_DUC",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Thống kê phân tán trên TB_NUA_DUC (135 TB / 23 chương, 0 lần trong LUAT và THUC_THE; kết quả thống kê thuần, không gán mã HS theo ADR-0005)",
+      "soThongBaoTbNuaDuc": 135,
+      "soChuongTbNuaDuc": 23
+    },
+    {
+      "cum": "tóm tắt mô tả hàng hóa",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "công dụng theo thiết kế",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "ký mã hiệu chủng loại",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "mẫu yêu cầu phân tích",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Chỉ tiêu 1.78 điểm (3) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn tiêu đề phân tích/khai báo quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tại tờ khai hải quan",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "xác định trước mã số",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC",
+      "soThongBaoTbNuaDuc": 215,
+      "soChuongTbNuaDuc": 36
+    },
+    {
+      "cum": "nhập khẩu việt nam",
+      "loaiNguon": "PHAN_TAN_TB_NUA_DUC",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Thống kê phân tán trên TB_NUA_DUC (2038 TB / 72 chương, 0 lần trong LUAT và THUC_THE; kết quả thống kê thuần, không gán mã HS theo ADR-0005)",
+      "soThongBaoTbNuaDuc": 2038,
+      "soChuongTbNuaDuc": 72
+    },
+    {
+      "cum": "quy trình sản xuất",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thông tin mặt hàng",
+      "loaiNguon": "PHAN_TAN_TB_NUA_DUC",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Thống kê phân tán trên TB_NUA_DUC (198 TB / 34 chương, 0 lần trong LUAT và THUC_THE; kết quả thống kê thuần, không gán mã HS theo ADR-0005)",
+      "soThongBaoTbNuaDuc": 198,
+      "soChuongTbNuaDuc": 34
+    },
+    {
+      "cum": "cách thức sử dụng",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "công thức hóa học",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "quy cách đóng gói",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thông số kỹ thuật",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "trạng thái vật lý",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "cơ chế hoạt động",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "mặt hàng như sau",
+      "loaiNguon": "PHAN_TAN_TB_NUA_DUC",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Thống kê phân tán trên TB_NUA_DUC (197 TB / 34 chương, 0 lần trong LUAT và THUC_THE; kết quả thống kê thuần, không gán mã HS theo ADR-0005)",
+      "soThongBaoTbNuaDuc": 197,
+      "soChuongTbNuaDuc": 34
+    },
+    {
+      "cum": "mục đích sử dụng",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tờ khai hải quan",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "mô tả kỹ thuật",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC",
+      "soThongBaoTbNuaDuc": 86,
+      "soChuongTbNuaDuc": 16
+    },
+    {
+      "cum": "tên thương mại",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "theo khai báo",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC",
+      "soThongBaoTbNuaDuc": 51,
+      "soChuongTbNuaDuc": 13
+    },
+    {
+      "cum": "nhà sản xuất",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "theo hồ sơ",
+      "loaiNguon": "PHAN_TAN_TB_NUA_DUC",
+      "cheDoXoa": "MOI_VI_TRI",
+      "nguon": "Thống kê phân tán trên TB_NUA_DUC (201 TB / 35 chương, 0 lần trong LUAT và THUC_THE; kết quả thống kê thuần, không gán mã HS theo ADR-0005)",
+      "soThongBaoTbNuaDuc": 201,
+      "soChuongTbNuaDuc": 35
+    },
+    {
+      "cum": "kích thước",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "ngoại quan",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "thành phần",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "công dụng",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "cấu tạo",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Điều 10 khoản 1 điểm d 85/2026/TT-BTC & cấu trúc hồ sơ xác định trước mã số quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "tên gọi",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC) & nhãn ô biểu mẫu quan sát trong TB_NUA_DUC"
+    },
+    {
+      "cum": "căn cứ",
+      "loaiNguon": "MAU_DON_VA_MO_DAU_TB",
+      "cheDoXoa": "NHAN_TRUONG",
+      "nguon": "Câu mở đầu / dẫn chiếu cố định của thông báo kết quả xác định trước mã số (TB-TCHQ) quan sát trong TB_NUA_DUC"
+    }
+  ]
+}

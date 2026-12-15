@@ -70,8 +70,27 @@ test('5. nhanTraLoi: lượt mà bằng chứng bị bác không tính vào số
   const s0 = ca('s7-01').dauVao.soCa;
   const K = 'chonDong8:853952';
   const bac = H.nhanTraLoi(s0, { duKien: [{ khoa: K, giaTri: 'REN_XOAY', bangChung: { loai: 'LOI_KHACH', trich: 'đuôi xoáy E27' } }] });
-  assert.deepEqual([bac.luotHoi.daHoi, bac.duKien[0].biDoiKhongRo, bac.luotHoi.cauKhongRo.length], [0, true, 0]);
+  assert.deepEqual([bac.luotHoi.daHoi, bac.duKien[0].biDoiKhongRo, bac.luotHoi.cauKhongRo.length, bac.luotHoi.luotMienTinh], [0, true, 0, 1]);
   assert.equal(H.quyetLoiRa(bac).loai, 'DUNG_HOI', 'bằng chứng bị bác thì vẫn hỏi lại được câu đó');
+  // Hỏi lại rồi mà bằng chứng vẫn bị bác: câu đó thành "không rõ", tính lượt, không hỏi nữa (không treo ca vì hỏi mãi một câu).
+  const bac2 = H.nhanTraLoi(bac, { duKien: [{ khoa: K, giaTri: 'REN_XOAY', bangChung: { loai: 'LOI_KHACH', trich: 'đuôi xoáy E27' } }] });
+  assert.deepEqual([bac2.luotHoi.daHoi, bac2.luotHoi.cauKhongRo, bac2.duKien[1].hopLe, bac2.duKien[1].biDoiKhongRo, bac2.duKien[1].hetLanHoiLai], [1, [K], false, true, true]);
+  assert.ok(!(H.quyetLoiRa(bac2).cauHoi || []).some((c) => c.khoa === K), 'sau lần hỏi lại, câu có bằng chứng bị bác hai lần không được hỏi nữa');
+  assert.notEqual(H.quyetLoiRa(bac2).loai, 'CHOT', 'dữ kiện bị bác không bao giờ dẫn tới chốt');
+  assert.equal(bac.duKien[0].hetLanHoiLai, undefined, 'lần bị bác đầu tiên không bị đánh dấu hết lần hỏi lại');
+  // Trả lời đứng được sau khi đã hết lần hỏi lại vẫn được nhận và gỡ câu khỏi danh sách không rõ.
+  const sua = H.nhanTraLoi(bac2, { loiKhach: 'đuôi xoáy', duKien: [{ khoa: K, giaTri: 'REN_XOAY', bangChung: { loai: 'LOI_KHACH', trich: 'đuôi xoáy' } }] });
+  assert.deepEqual([sua.luotHoi.daHoi, sua.luotHoi.cauKhongRo], [2, []]);
+  // Hai câu khác nhau, mỗi câu bị bác một lần: chưa câu nào hết lần hỏi lại.
+  // Câu KHÁC bị bác lần đầu ở một lượt sau: câu đó chưa hết lần hỏi lại, nhưng ca đã dùng hết lượt miễn tính nên lượt này được tính.
+  const haiCau = H.nhanTraLoi(bac, { duKien: [{ khoa: 'cauKhac', giaTri: 'X', bangChung: { loai: 'LOI_KHACH', trich: 'không có trong lời khách' } }] });
+  assert.deepEqual([haiCau.luotHoi.daHoi, haiCau.luotHoi.cauKhongRo, haiCau.luotHoi.luotMienTinh], [1, [], 1]);
+  // Số lượt của một ca có trần: người trả lời trích sai mãi thì sau tranLuot cộng một lượt là hết lượt hỏi, không treo.
+  let lap = s0; let soLuot = 0;
+  for (; soLuot < 20 && lap.luotHoi.daHoi < lap.luotHoi.tranLuot; soLuot += 1) lap = H.nhanTraLoi(lap, { duKien: [{ khoa: `cau-${soLuot}`, giaTri: 'X', bangChung: { loai: 'LOI_KHACH', trich: 'không có trong lời khách' } }] });
+  assert.equal(soLuot, lap.luotHoi.tranLuot + H.TRAN_LUOT_MIEN_TINH, 'trích sai mãi: số lượt bằng trần lượt hỏi cộng số lượt miễn tính');
+  // Ca không có dữ kiện nào bị bác thì sổ ca không có trường luotMienTinh.
+  assert.equal('luotMienTinh' in H.nhanTraLoi(s0, { loiKhach: 'Tôi không biết', duKien: [{ khoa: K, giaTri: 'KHONG_RO' }] }).luotHoi, false);
   const khongRo = H.nhanTraLoi(s0, { loiKhach: 'Tôi không biết', duKien: [{ khoa: K, giaTri: 'KHONG_RO' }] });
   assert.deepEqual([khongRo.luotHoi.daHoi, khongRo.luotHoi.cauKhongRo], [1, [K]]);
   const sau = H.nhanTraLoi(khongRo, { loiKhach: 'À, đuôi xoáy', duKien: [{ khoa: K, giaTri: 'REN_XOAY', bangChung: { loai: 'LOI_KHACH', trich: 'đuôi xoáy' } }] });
@@ -168,6 +187,28 @@ test('12. Chống treo máy: lời khách 40.000 từ lặp vẫn mở sổ, nh�
     assert.ok(s.vanBanKhach[0].chu.length <= 20000, 'lời khách phải được cắt');
     assert.ok(Date.now() - t0 < 2000, `chậm với "${JSON.stringify(tu)}": ${Date.now() - t0} ms`);
   }
+});
+
+test('13. R3b TIEN_LE_LECH_MA (#3116 Việc B): trả CO_DIEU_KIEN nhiều dòng kèm số TB và tên hàng, thiếu căn cứ rơi về CHUYEN_GIA', () => {
+  const s = ca('s7-09').dauVao.soCa;
+  const r = H.quyetLoiRa(s);
+  assert.equal(r.loai, 'CO_DIEU_KIEN');
+  assert.equal(r.lyDo, 'TIEN_LE_LECH_MA');
+  assert.deepEqual(r.dapAnDieuKien.map((n) => n.ma), ['85395210', '85395290']);
+  assert.equal(r.dapAnDieuKien[0].nguonPhuongAn, 'LUAT_BIEU_THUE');
+  assert.equal(r.dapAnDieuKien[1].nguonPhuongAn, 'TIEN_LE_HAI_QUAN');
+  assert.equal(r.dapAnDieuKien[1].soTb, '9999/TB-TCHQ');
+  assert.equal(r.dapAnDieuKien[1].tenHang, 'Bóng đèn LED dạng ống đui cài');
+  assert.deepEqual(r.goiYTiepTheo, { hanhDong: 'HOI_CHUYEN_GIA_OZ', chuHienThi: 'Hỏi chuyên gia OZ' });
+  assert.ok(r.dapAnDieuKien.every((n) => !('macDinh' in n) && !('chonSan' in n)));
+
+  // Phản chứng an toàn: thiếu tiền lệ, chỉ 1 ứng viên, vết chưa tới 8 hoặc dữ kiện loại không đứng được -> CHUYEN_GIA / CHUA_DU_CAN_CU
+  assert.deepEqual(H.quyetLoiRa({ ...s, tienLeLech: [] }), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  assert.deepEqual(H.quyetLoiRa({ ...s, ungVien: { ...s.ungVien, conSong: ['85395210'] } }), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  assert.deepEqual(H.quyetLoiRa({ ...s, vet: s.vet.slice(0, 3) }), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
+  const mat = JSON.parse(JSON.stringify(s));
+  mat.duKien[0].bangChung.trich = 'chân ghim G4';
+  assert.deepEqual(H.quyetLoiRa(mat), { loai: 'CHUYEN_GIA', lyDo: 'CHUA_DU_CAN_CU' });
 });
 
 console.log(`test-hoi-thoai: ${passed} passed, ${failed} failed`);
