@@ -37,6 +37,16 @@ kiem('bật: khách chọn nhóm khác chương với nhóm đầu thì máy h�
 kiem('câu xác nhận: hai lựa chọn nhóm (nhóm đầu trước) là chữ nguyên văn biểu thuế, cộng lựa chọn không mô tả nào giữ các nhóm còn lại', q2.luaChon.length === 3 && q2.luaChon[0].value === 'NHOM_8484' && q2.luaChon[1].value === 'NHOM_4016' && q2.luaChon[0].labelVi === ND.chuNhom('8484') && q2.luaChon[2].value === ND.KHONG_MO_TA_NAO && ['8487', '8482', '8422', '8479', '8451'].every((m) => q2.luaChon[2].giu.includes(m)) && q2.canCuCau.length === 2);
 kiem('câu xác nhận: là câu dữ kiện, không nhắc số nhóm', q2.loaiCau === 'DU_KIEN' && ![...q2.noiDung].some((ch) => ch >= '0' && ch <= '9'));
 
+// Câu xác nhận không tính vào trần lượt hỏi (tối đa 2 lần một ca); câu nhận dạng thường vẫn tính.
+{
+  const truocLuot = b1.soCa.luotHoi.daHoi;
+  const sau = traLoi(b1.soCa, K2, 'NHOM_4016', 'Mô tả thứ hai');
+  kiem('câu xác nhận được đánh dấu miễn tính lượt; trả lời nó không tăng số lượt, ghi soMienXacNhan và gỡ dấu', b1.soCa.ghepChuoi.mienLuotXacNhan === K2 && sau.luotHoi.daHoi === truocLuot && sau.luotHoi.soMienXacNhan === 1 && !('mienLuotXacNhan' in sau.ghepChuoi));
+  kiem('câu nhận dạng thường không được đánh dấu miễn và vẫn tính một lượt', !('mienLuotXacNhan' in a1.soCa.ghepChuoi) && chon4016.luotHoi.daHoi === a1.soCa.luotHoi.daHoi + 1);
+  const daHet = { ...b1.soCa, luotHoi: { ...b1.soCa.luotHoi, soMienXacNhan: 2 } };
+  kiem('đã miễn đủ 2 lần trong ca thì câu xác nhận tiếp theo tính lượt như thường', traLoi(daHet, K2, 'NHOM_4016', 'x').luotHoi.daHoi === truocLuot + 1);
+}
+
 // Khách giữ lựa chọn cũ.
 const giu = await luot(traLoi(b1.soCa, K2, 'NHOM_4016', 'Mô tả thứ hai'), BAT);
 kiem('khách giữ lựa chọn cũ: đi theo nhóm đó như G10, các nhóm khác của cửa sổ bị loại bằng chữ nhóm được chọn', giu.soCa.ghepChuoi.nhom4 === '4016' && giu.soCa.ghepChuoi.coLapBang === 'KHACH_NHAN_DANG' && ['8484', '8487', '8482', '8422'].every((m) => giu.soCa.ungVien.biLoai.some((x) => x.ma === m && x.canCuCau.some((c) => c.idCau === 'bieu:4016'))));
