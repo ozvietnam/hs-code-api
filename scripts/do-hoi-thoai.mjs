@@ -29,6 +29,8 @@ const { taoNguonPheu5DaoCucBo } = require('../lib/cloudflare/nam-dao-cf');
 const { datNguonChu, chu: chuLuat } = require('../lib/tri-thuc/ghim-toa-do');
 const { dungHoSoChu, datNguonHoSoChu } = require('../lib/tri-thuc/ho-so-chu');
 const { dongGoiHoSoChuCf, taoHoSoChuTuGoi } = require('../lib/cloudflare/ho-so-chu-cf');
+const { datTheoDoiTep } = require('../lib/kho-tep');
+const { taoBoDemNapTruoc } = require('../lib/cloudflare/kho-tep-cf');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
 const { nutTuKhoaChonDuoi, chuanTranGopBacCay } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
@@ -1466,7 +1468,16 @@ export async function chayDoHoiThoai(opts = {}) {
         return true;
       },
     });
-    if (opts.pheu5Dao) datNguonPheuNgoai(pheu5Dao.nguon);
+    // --tep-5-dao: mỗi lần phễu trả nhóm, đơn vị chương của các nhóm đó coi như đã nạp trước; đọc tệp theo khoá ngoài phần đó
+    // là một lần thiếu (trên Cửa lượt đó cần thêm một vòng nạp). Chỉ đếm, mọi lần đọc vẫn ra đĩa nên số đo không đổi.
+    if (opts.tep5Dao) {
+      BO_DEM_TEP = taoBoDemNapTruoc({ thuMucData: path.join(GOC, 'data') });
+      datTheoDoiTep((e) => BO_DEM_TEP.theoDoi(e));
+    }
+    const nguonPheu = opts.tep5Dao
+      ? async (arg) => { const ds = await pheu5Dao.nguon(arg); BO_DEM_TEP.napTheoUngVien(ds); return ds; }
+      : pheu5Dao.nguon;
+    if (opts.pheu5Dao) datNguonPheuNgoai(nguonPheu);
     // --chu-5-dao: chu(id) lấy từ gói Đạo 4; đếm lượt gói thiếu hoặc lệch so với kho ở nhà (chu(id, thuMuc) bỏ qua nguồn cắm).
     if (opts.chu5Dao) {
       const thuMucLuat = path.join(GOC, 'data', 'luat-goc');
@@ -1491,6 +1502,7 @@ export async function chayDoHoiThoai(opts = {}) {
       if (pheu5Dao && opts.pheu5Dao) kq.soLieu.pheu5Dao = { bundleSha: pheu5Dao.bundleSha, ...pheu5Dao.thongKe };
       if (chu5Dao) kq.soLieu.chu5Dao = { ...chu5Dao };
       if (hoSo5Dao) kq.soLieu.hoSo5Dao = { ...hoSo5Dao };
+      if (BO_DEM_TEP) kq.soLieu.tep5Dao = BO_DEM_TEP.thongKe();
       kq.soLieu.boThuSach = cheDo;
       kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
       if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
@@ -1500,12 +1512,20 @@ export async function chayDoHoiThoai(opts = {}) {
     if (pheu5Dao) datNguonPheuNgoai(null);
     if (chu5Dao) datNguonChu(null);
     if (hoSo5Dao) datNguonHoSoChu(null);
+    if (BO_DEM_TEP) { datTheoDoiTep(null); BO_DEM_TEP = null; }
     datBoLocKhoTienLe(null);
     datBoLocCapDeNham(null);
     datBoLocTuDienThuongMai(null);
     datBoLocLuatQuyetDinh(null);
     datBoLocLuatBangQuyetDinh(null);
   }
+}
+
+// --tep-5-dao (#3122): bộ đếm nạp trước dữ liệu não theo chương của ứng viên phễu; null khi tắt.
+let BO_DEM_TEP = null;
+function chayLuotGhepChuoiDem(soCa, chayOpts) {
+  if (BO_DEM_TEP) BO_DEM_TEP.batDauLuot();
+  return chayMotLuotGhepChuoi(soCa, chayOpts);
 }
 
 async function chayDoHoiThoaiMotLan({
@@ -1895,6 +1915,7 @@ async function chayDoHoiThoaiMotLan({
         }
       : null;
 
+    if (BO_DEM_TEP) BO_DEM_TEP.batDauCa();
     for (let vong = 0; vong < tranVong; vong += 1) {
       const diBacOpts = {
         kemRuiRo: false,
@@ -1919,7 +1940,7 @@ async function chayDoHoiThoaiMotLan({
         soCa.luotHoi.tranLuot = Math.max(tranLuotGocVong, (Number(soCa.luotHoi.daHoi) || 0) + 1);
       }
       let kqLuot = dieuPhoi === 'ghep-chuoi'
-        ? await chayMotLuotGhepChuoi(soCa, chayGhepChuoiOpts)
+        ? await chayLuotGhepChuoiDem(soCa, chayGhepChuoiOpts)
         : await chayMotLuotHoiThoai(soCa, {
             ...(nhom4ChoSan ? { dauVaoBoSung: { nhom4DauVao: nhom4ChoSan } } : {}),
             ...(batTienLeLechThanhDieuKien ? { tienLeLechThanhDieuKien: true } : {}),
@@ -1934,7 +1955,7 @@ async function chayDoHoiThoaiMotLan({
           const vuotRieng = !laCauMoMien && (loaiDuKien === 'cayBieu' ? daDungCay >= tranLuotRiengOpt.cay : daDungDau >= tranLuotRiengOpt.dau);
           if (vuotRieng) {
             soCa.luotHoi.tranLuot = Number(soCa.luotHoi.daHoi) || 0;
-            kqLuot = await chayMotLuotGhepChuoi(soCa, chayGhepChuoiOpts);
+            kqLuot = await chayLuotGhepChuoiDem(soCa, chayGhepChuoiOpts);
             soCa.luotHoi.tranLuot = tranLuotGocVong;
             if (kqLuot?.soCa?.luotHoi) kqLuot.soCa.luotHoi.tranLuot = tranLuotGocVong;
           }
@@ -2815,6 +2836,11 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   if (soLieu.hoSo5Dao) {
     console.log(`hoSo=5-dao | soTui=${soLieu.hoSo5Dao.soTui} | soTuiDoc=${soLieu.hoSo5Dao.soTuiDoc}`);
   }
+  if (soLieu.tep5Dao) {
+    const t = soLieu.tep5Dao;
+    console.log(`tep=5-dao | soCa=${t.soCa} | soLuot=${t.soLuot} | soLuotThieu=${t.soLuotThieu} | docTheoKhoa=${t.soDocTheoKhoa} | phu=${t.soPhu} | thieu=${t.soThieu} | thieuTheoLoai=${JSON.stringify(t.thieuTheoLoai)}`);
+    console.log(`tep=5-dao | donViNap=${t.soDonViNap} (${t.mbDonViNap} MB) | MBDaDocTheoKhoa=${t.mbDocTheoKhoa} | MBMoiCaLanh trungVi=${t.mbMoiCaTrungVi} lonNhat=${t.mbMoiCaLonNhat} | toanCuc: soDoc=${t.soDocToanCuc} soTep=${t.soTepToanCuc} MB=${t.mbToanCuc}`);
+  }
   if (soLieu.chu5Dao) {
     console.log(`chu=5-dao | soLuot=${soLieu.chu5Dao.soLuot} | soThieu=${soLieu.chu5Dao.soThieu} | soLech=${soLieu.chu5Dao.soLech} | thieuTheoLoai=${JSON.stringify(soLieu.chu5Dao.thieuTheoLoai)}`);
   }
@@ -3024,6 +3050,8 @@ export function phanTichThamSo(argv) {
   const pheu5Dao = argv.includes('--pheu-5-dao');
   const chu5Dao = argv.includes('--chu-5-dao');
   const hoSo5Dao = argv.includes('--ho-so-5-dao');
+  const tep5Dao = argv.includes('--tep-5-dao');
+  if (tep5Dao && !pheu5Dao) throw new Error('--tep-5-dao cần --pheu-5-dao (đơn vị nạp trước lấy từ nhóm ứng viên của phễu 5 Đạo)');
   const json = argv.includes('--json');
   return {
     bo,
@@ -3058,6 +3086,7 @@ export function phanTichThamSo(argv) {
     ...(pheu5Dao ? { pheu5Dao: true } : {}),
     ...(chu5Dao ? { chu5Dao: true } : {}),
     ...(hoSo5Dao ? { hoSo5Dao: true } : {}),
+    ...(tep5Dao ? { tep5Dao: true } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
