@@ -26,6 +26,7 @@ const { datBoLocLuatBangQuyetDinh } = require('../lib/tri-thuc/dau-doc-cau-hoi/b
 const { dataReadPath } = require('../lib/data-paths');
 const { hopNhatUngVien4So, datNguonPheuNgoai } = require('../lib/tri-thuc/hop-nhat-ung-vien');
 const { taoNguonPheu5DaoCucBo } = require('../lib/cloudflare/nam-dao-cf');
+const { datNguonChu, chu: chuLuat } = require('../lib/tri-thuc/ghim-toa-do');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
 const { nutTuKhoaChonDuoi, chuanTranGopBacCay } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
@@ -1441,7 +1442,8 @@ export async function chayDoHoiThoai(opts = {}) {
   // --pheu-5-dao (#3122, ADR-0022): phễu của chuỗi (thứ tự đọc và cửa vào bộ đi bậc) lấy từ phễu 5 Đạo chạy cục bộ thay cho
   // 7 kênh nạp toàn biểu ở nhà. Gói 5 Đạo được đóng với cùng bộ lọc nửa THU như các kho ở nhà, để số đo không lọt bài thi.
   let pheu5Dao = null;
-  if (opts.pheu5Dao) {
+  let chu5Dao = null;
+  if (opts.pheu5Dao || opts.chu5Dao) {
     const locNguCanh = (e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx || layNguCanhSoThongBao()).length === 0;
     pheu5Dao = taoNguonPheu5DaoCucBo({
       thuMucGoc: GOC,
@@ -1453,12 +1455,30 @@ export async function chayDoHoiThoai(opts = {}) {
         return true;
       },
     });
-    datNguonPheuNgoai(pheu5Dao.nguon);
+    if (opts.pheu5Dao) datNguonPheuNgoai(pheu5Dao.nguon);
+    // --chu-5-dao: chu(id) lấy từ gói Đạo 4; đếm lượt gói thiếu hoặc lệch so với kho ở nhà (chu(id, thuMuc) bỏ qua nguồn cắm).
+    if (opts.chu5Dao) {
+      const thuMucLuat = path.join(GOC, 'data', 'luat-goc');
+      chu5Dao = { soLuot: 0, soThieu: 0, soLech: 0, thieuTheoLoai: {} };
+      const nguonChu = pheu5Dao.nguonChu;
+      datNguonChu((id) => {
+        const v = nguonChu(id);
+        const nha = chuLuat(id, thuMucLuat);
+        chu5Dao.soLuot += 1;
+        if (v == null && nha != null) {
+          chu5Dao.soThieu += 1;
+          const loai = String(id).split(':')[0];
+          chu5Dao.thieuTheoLoai[loai] = (chu5Dao.thieuTheoLoai[loai] || 0) + 1;
+        } else if (v != null && nha != null && v !== nha) chu5Dao.soLech += 1;
+        return v;
+      });
+    }
   }
   try {
     const kq = await chayDoHoiThoaiMotLan(opts);
     if (kq && kq.soLieu) {
-      if (pheu5Dao) kq.soLieu.pheu5Dao = { bundleSha: pheu5Dao.bundleSha, ...pheu5Dao.thongKe };
+      if (pheu5Dao && opts.pheu5Dao) kq.soLieu.pheu5Dao = { bundleSha: pheu5Dao.bundleSha, ...pheu5Dao.thongKe };
+      if (chu5Dao) kq.soLieu.chu5Dao = { ...chu5Dao };
       kq.soLieu.boThuSach = cheDo;
       kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
       if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
@@ -1466,6 +1486,7 @@ export async function chayDoHoiThoai(opts = {}) {
     return kq;
   } finally {
     if (pheu5Dao) datNguonPheuNgoai(null);
+    if (chu5Dao) datNguonChu(null);
     datBoLocKhoTienLe(null);
     datBoLocCapDeNham(null);
     datBoLocTuDienThuongMai(null);
@@ -2778,6 +2799,9 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   if (soLieu.pheu5Dao) {
     console.log(`pheu=5-dao | bundleSha=${String(soLieu.pheu5Dao.bundleSha || '').slice(0, 12)} | soLuot=${soLieu.pheu5Dao.soLuot} | soLuotRong=${soLieu.pheu5Dao.soLuotRong}`);
   }
+  if (soLieu.chu5Dao) {
+    console.log(`chu=5-dao | soLuot=${soLieu.chu5Dao.soLuot} | soThieu=${soLieu.chu5Dao.soThieu} | soLech=${soLieu.chu5Dao.soLech} | thieuTheoLoai=${JSON.stringify(soLieu.chu5Dao.thieuTheoLoai)}`);
+  }
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
   console.log(`bacDung4=${soLieu.bacDung4} | bacDung6=${soLieu.bacDung6} | bacDung8=${soLieu.bacDung8} | bacSai=${soLieu.bacSai}`);
@@ -2982,6 +3006,7 @@ export function phanTichThamSo(argv) {
   const tienLeCuoi = lay('tien-le-cuoi');
   const tienLeLechThanhDieuKien = argv.includes('--tien-le-lech-thanh-dieu-kien');
   const pheu5Dao = argv.includes('--pheu-5-dao');
+  const chu5Dao = argv.includes('--chu-5-dao');
   const json = argv.includes('--json');
   return {
     bo,
@@ -3014,6 +3039,7 @@ export function phanTichThamSo(argv) {
     ...(tienLeCuoi ? { tienLeCuoi } : {}),
     ...(tienLeLechThanhDieuKien ? { tienLeLechThanhDieuKien: true } : {}),
     ...(pheu5Dao ? { pheu5Dao: true } : {}),
+    ...(chu5Dao ? { chu5Dao: true } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
