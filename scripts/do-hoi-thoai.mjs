@@ -30,7 +30,7 @@ const { datNguonChu, chu: chuLuat } = require('../lib/tri-thuc/ghim-toa-do');
 const { dungHoSoChu, datNguonHoSoChu } = require('../lib/tri-thuc/ho-so-chu');
 const { dongGoiHoSoChuCf, taoHoSoChuTuGoi } = require('../lib/cloudflare/ho-so-chu-cf');
 const { datTheoDoiTep, datNguonTep } = require('../lib/kho-tep');
-const { taoBoDemNapTruoc, taoNguonLatNhom } = require('../lib/cloudflare/kho-tep-cf');
+const { taoBoDemNapTruoc, taoNguonLatNhom, dongGoiTepNao, taoNguonTuGoiTepNao } = require('../lib/cloudflare/kho-tep-cf');
 const { nhomLienQuanSoTay } = require('../lib/so-tay-gates');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
@@ -1480,7 +1480,22 @@ export async function chayDoHoiThoai(opts = {}) {
       });
       datTheoDoiTep((e) => BO_DEM_TEP.theoDoi(e));
       // --tep-theo-nhom: hồ sơ đọc một lần đọc từ lát theo nhóm 4 số tách từ đĩa (như gói Cloudflare); đơn vị nạp thêm nhóm ứng viên.
-      if (opts.tepTheoNhom) datNguonTep(taoNguonLatNhom(path.join(GOC, 'data')));
+      // --tep-goi: thay lát tách tại chỗ bằng gói tệp não Đạo 4 (dongGoiTepNao) giữ trong bộ nhớ; mọi lần đọc trong phạm vi gói đi
+      // qua gói. Đọc ngoài phạm vi gói được đếm (phải bằng 0 thì não chạy được hoàn toàn từ gói).
+      if (opts.tepGoi) {
+        const goiTep = dongGoiTepNao(path.join(GOC, 'data'));
+        TEP_GOI = { soTep: goiTep.thongKe.soTep, soDong: goiTep.thongKe.soDong, mb: goiTep.thongKe.mb, ngoaiGoi: {}, soNgoaiGoi: 0 };
+        const tk = TEP_GOI;
+        datNguonTep(taoNguonTuGoiTepNao({
+          mucLuc: goiTep.mucLuc,
+          layNoiDung: (rel) => goiTep.tep.get(rel),
+          khiThieu: (kieu, rel) => {
+            if (kieu !== 'ngoaiGoi') return;
+            tk.soNgoaiGoi += 1;
+            if (Object.keys(tk.ngoaiGoi).length < 20 || tk.ngoaiGoi[rel]) tk.ngoaiGoi[rel] = (tk.ngoaiGoi[rel] || 0) + 1;
+          },
+        }));
+      } else if (opts.tepTheoNhom) datNguonTep(taoNguonLatNhom(path.join(GOC, 'data')));
     }
     const nguonPheu = opts.tep5Dao
       ? async (arg) => { const ds = await pheu5Dao.nguon(arg); BO_DEM_TEP.napTheoUngVien(ds); return ds; }
@@ -1511,6 +1526,7 @@ export async function chayDoHoiThoai(opts = {}) {
       if (chu5Dao) kq.soLieu.chu5Dao = { ...chu5Dao };
       if (hoSo5Dao) kq.soLieu.hoSo5Dao = { ...hoSo5Dao };
       if (BO_DEM_TEP) kq.soLieu.tep5Dao = BO_DEM_TEP.thongKe();
+      if (TEP_GOI) kq.soLieu.tepGoi = { ...TEP_GOI };
       kq.soLieu.boThuSach = cheDo;
       kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
       if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
@@ -1520,7 +1536,7 @@ export async function chayDoHoiThoai(opts = {}) {
     if (pheu5Dao) datNguonPheuNgoai(null);
     if (chu5Dao) datNguonChu(null);
     if (hoSo5Dao) datNguonHoSoChu(null);
-    if (BO_DEM_TEP) { datTheoDoiTep(null); datNguonTep(null); BO_DEM_TEP = null; }
+    if (BO_DEM_TEP) { datTheoDoiTep(null); datNguonTep(null); BO_DEM_TEP = null; TEP_GOI = null; }
     datBoLocKhoTienLe(null);
     datBoLocCapDeNham(null);
     datBoLocTuDienThuongMai(null);
@@ -1531,6 +1547,7 @@ export async function chayDoHoiThoai(opts = {}) {
 
 // --tep-5-dao (#3122): bộ đếm nạp trước dữ liệu não theo chương của ứng viên phễu; null khi tắt.
 let BO_DEM_TEP = null;
+let TEP_GOI = null;
 function chayLuotGhepChuoiDem(soCa, chayOpts) {
   if (BO_DEM_TEP) BO_DEM_TEP.batDauLuot();
   return chayMotLuotGhepChuoi(soCa, chayOpts);
@@ -2849,6 +2866,10 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
     console.log(`tep=5-dao | donVi=${t.theoNhom ? 'nhom' : 'chuong'}${t.top ? ` top=${t.top}` : ''} | soCa=${t.soCa} | soLuot=${t.soLuot} | soLuotThieu=${t.soLuotThieu} | docTheoKhoa=${t.soDocTheoKhoa} | phu=${t.soPhu} | thieu=${t.soThieu} | thieuTheoLoai=${JSON.stringify(t.thieuTheoLoai)}`);
     console.log(`tep=5-dao | donViNap=${t.soDonViNap} (${t.mbDonViNap} MB, ${JSON.stringify(t.mbNapTheoLoai)}) | MBDaDocTheoKhoa=${t.mbDocTheoKhoa} | MBMoiCaLanh trungVi=${t.mbMoiCaTrungVi} lonNhat=${t.mbMoiCaLonNhat} | toanCuc: soDoc=${t.soDocToanCuc} soTep=${t.soTepToanCuc} MB=${t.mbToanCuc}`);
   }
+  if (soLieu.tepGoi) {
+    const g = soLieu.tepGoi;
+    console.log(`tepGoi=dao-4 | soTep=${g.soTep} | soDong=${g.soDong} | MB=${g.mb} | soDocNgoaiGoi=${g.soNgoaiGoi} | ngoaiGoi=${JSON.stringify(g.ngoaiGoi)}`);
+  }
   if (soLieu.chu5Dao) {
     console.log(`chu=5-dao | soLuot=${soLieu.chu5Dao.soLuot} | soThieu=${soLieu.chu5Dao.soThieu} | soLech=${soLieu.chu5Dao.soLech} | thieuTheoLoai=${JSON.stringify(soLieu.chu5Dao.thieuTheoLoai)}`);
   }
@@ -3064,6 +3085,8 @@ export function phanTichThamSo(argv) {
   if (tepTheoNhom && !tep5Dao) throw new Error('--tep-theo-nhom cần --tep-5-dao');
   const tepTop = Math.max(0, Number(lay('tep-top')) || 0);
   if (tepTop && !tepTheoNhom) throw new Error('--tep-top cần --tep-theo-nhom');
+  const tepGoi = argv.includes('--tep-goi');
+  if (tepGoi && !tepTheoNhom) throw new Error('--tep-goi cần --tep-theo-nhom');
   const json = argv.includes('--json');
   return {
     bo,
@@ -3101,6 +3124,7 @@ export function phanTichThamSo(argv) {
     ...(tep5Dao ? { tep5Dao: true } : {}),
     ...(tepTheoNhom ? { tepTheoNhom: true } : {}),
     ...(tepTop ? { tepTop } : {}),
+    ...(tepGoi ? { tepGoi: true } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
