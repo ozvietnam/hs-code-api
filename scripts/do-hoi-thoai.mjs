@@ -1358,7 +1358,10 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null) {
           const txt = await res.text();
           throw new Error(`HTTP ${res.status}: ${txt.slice(0, 180)}`);
         }
-        const raw = (await res.text()).replace(/\s*(data:\s*\[DONE\]\s*)+$/, '').trim();
+        let raw = (await res.text()).trim();
+        while (/data:[ \t]*\[DONE\]$/.test(raw)) {
+          raw = raw.replace(/data:[ \t]*\[DONE\]$/, '').trim();
+        }
         const data = JSON.parse(raw);
         const content = data.choices?.[0]?.message?.content ?? '';
         if (!String(content).trim()) throw new Error('empty response');
