@@ -124,10 +124,16 @@ check('1. Mac dinh HS_PN6_ANH_EM_CHOT_DONG phai TAT', () => {
 await checkAsync('2. Ca noi com dien (851680 -> 851660 -> 85166010) va tat co giu nguyen main', async () => {
   const r1NoiCom = taoR1('851680', 'nồi cơm điện', ['Dùng cho máy đúc chữ hoặc máy sắp chữ; dùng cho lò công nghiệp?']);
 
-  // 2a. Cờ TẮT: giữ nguyên earlyExitHoi ở 851680 (y hệt main), không tự đổi sang 851660.
+  // 2a. Cờ TẮT: giữ nguyên earlyExitHoi ở 851680 (y hệt main), không tự đổi sang 851660 (bỏ trống === 'off').
   const offRun = await chayLoopGia(NOI_COM_DIEN, r1NoiCom, {
     HS_SO_TAY: 'full',
     HS_PN6_ANH_EM_CHOT_DONG: null,
+    HS_CHAN_CHOT_DONG_HOI_R1: 'on',
+    HS_HOI_THEO_SO_TAY: 'on',
+  });
+  const offExplicitRun = await chayLoopGia(NOI_COM_DIEN, r1NoiCom, {
+    HS_SO_TAY: 'full',
+    HS_PN6_ANH_EM_CHOT_DONG: 'off',
     HS_CHAN_CHOT_DONG_HOI_R1: 'on',
     HS_HOI_THEO_SO_TAY: 'on',
   });
@@ -138,7 +144,8 @@ await checkAsync('2. Ca noi com dien (851680 -> 851660 -> 85166010) va tat co gi
     false,
     JSON.stringify(offRun.out.engine?.gates),
   );
-  assert.ok(sha256(offRun.out.results) && offRun.r1Calls === 1 && offRun.r2Calls === 0);
+  assert.equal(sha256(offRun.out.results), sha256(offExplicitRun.out.results));
+  assert.ok(offRun.r1Calls === 1 && offRun.r2Calls === 0);
 
   // 2b. Cờ BẬT + chanHoiR1=on: kiemPhanNhomEarlyHoi đổi 851680 -> 851660 và ghi vết DOI_PHAN_NHOM;
   // sau đó hoiTheoSoTay chốt đúng dòng 85166010 (Nồi nấu cơm).
@@ -193,18 +200,26 @@ await checkAsync('3. Ca nguoc: noi dien da nang va dien tro dot nong dung cho no
     assert.equal(kpnDaNang.ok, true);
     assert.equal(kpnDaNang.hs6, '851680');
 
-    // 3b. Hàng thực sự là điện trở đốt nóng ("điện trở đốt nóng dùng cho nồi cơm điện") giữ 851680.
-    const dienTroText = 'điện trở đốt nóng bằng điện dùng cho nồi cơm điện 700W';
-    const kpnDienTro = engine.kiemPhanNhomEarlyHoi({
-      ee: { hs: '851680' },
-      r1: taoR1('851680', 'điện trở đốt nóng'),
-      raw: { tenHang: dienTroText },
-      gathered: { headings: ['8516'] },
-      product: { nameVi: 'điện trở đốt nóng', form: 'hoàn chỉnh' },
-      productText: dienTroText,
-    });
-    assert.equal(kpnDienTro.ok, true);
-    assert.equal(kpnDienTro.hs6, '851680');
+    // 3b. Hàng thực sự là điện trở đốt nóng / bộ phận dùng cho nồi cơm điện phải giữ nguyên 851680 (RE_TIEN_TO_CONG_DUNG).
+    for (const linhKienText of [
+      'điện trở đốt nóng bằng điện dùng cho nồi cơm điện 700W',
+      'mâm nhiệt dùng cho nồi cơm điện',
+      'thanh gia nhiệt dùng cho nồi cơm điện',
+      'dây mayso dùng cho nồi cơm điện',
+      'cảm biến nhiệt dùng cho nồi cơm điện',
+      'vỏ nhựa dùng cho nồi cơm điện',
+    ]) {
+      const kpnLk = engine.kiemPhanNhomEarlyHoi({
+        ee: { hs: '851680' },
+        r1: taoR1('851680', linhKienText),
+        raw: { tenHang: linhKienText },
+        gathered: { headings: ['8516'] },
+        product: { nameVi: linhKienText, form: 'hoàn chỉnh' },
+        productText: linhKienText,
+      });
+      assert.equal(kpnLk.ok, true, linhKienText);
+      assert.equal(kpnLk.hs6, '851680', linhKienText);
+    }
 
     // 3c. Bộ phận (isPartsLine) ở 960891 ("Ngòi bút máy") không bị kéo sang 960830 ("Bút máy").
     const kpnNgoi = engine.kiemPhanNhomEarlyHoi({
