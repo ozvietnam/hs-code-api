@@ -113,7 +113,7 @@ const runA = async () => {
   script = [R1B, R2B, { ...R2B, explanations: [] }, { ...R2B, explanations: [] }];
   const r = await classify({ tenHang: TEN_B }, {});
   check('B1: pinblock → luật không bắn (không kiemTruocChot)', !r.kiemTruocChot, r.kiemTruocChot);
-  check('B1: pinblock → decision giữ CHOT', r.dossier?.decision === 'CHOT', r.dossier?.decision);
+  check('B1: pinblock → status REVIEW, trangThaiPhanLoai CAN_XAC_NHAN, decision DE_XUAT (lưu decisionLlmGoc=CHOT)', r.status === 'REVIEW' && r.trangThaiPhanLoai === 'CAN_XAC_NHAN' && r.dossier?.decision === 'DE_XUAT' && r.dossier?.decisionLlmGoc === 'CHOT', { status: r.status, tt: r.trangThaiPhanLoai, dec: r.dossier?.decision, goc: r.dossier?.decisionLlmGoc });
   check('B1: pinblock → mã giữ 85369094', r.results?.[0]?.hs === '85369094', r.results?.map((x) => x.hs));
 }
 // B2: hàng đúng dòng có tên — chốt 85369012 cho terminal; TB 3056/3206 (85369019, dòng anh em cùng tiêu đề, khác ngưỡng 16 A)
@@ -386,12 +386,15 @@ const runA = async () => {
     { lenKhop: res3824Khop[0].tbTchq?.length, b3824Khop, top1: res3824Khop[0].tbTchq?.[0]?.tbTchqNumber, b3824DuPhong },
   );
 
-  // F5: phân biệt results[0] (tối đa 5) vs results[1] (tối đa 3), tbTchqTotal chỉ gắn khi bị cắt/lọc giảm, hỗ trợ trường description và sắp ổn định khi bằng điểm
+  // F5: phân biệt results[0] (tối đa 5) vs results[1] (tối đa 3), khử trùng tbTchqNumber (#3151 S5), giữ tbTchqTotal=8 kho gốc khi cắt/khử trùng, hỗ trợ description và sắp ổn định khi bằng điểm
   const resChinhPhu = [{ hs: '85369012' }, { hs: '85369012' }];
   ganTbTchqChoResults(resChinhPhu, { tenHang: TEN, moTa: TEN });
   const g3801 = tbTchqGate('38012000');
   const resDu = [{ hs: '38012000' }];
   ganTbTchqChoResults(resDu, { tenHang: 'Graphit dạng bán keo', moTa: 'Graphit dạng bán keo dùng sản xuất lõi khuôn' });
+  const g1208 = tbTchqGate('12081000');
+  const resKhongTrung = [{ hs: '12081000' }];
+  ganTbTchqChoResults(resKhongTrung, { tenHang: 'Bột đậu nành phụ gia thực phẩm', moTa: 'Bột đậu nành phụ gia thực phẩm' });
   const bangDiem = chonTbTchqChoKetQua(
     [
       { tbTchqNumber: 'A/TB', productName: 'Bơm nước công nghiệp trục ngang' },
@@ -401,16 +404,30 @@ const runA = async () => {
     { tenHang: 'Bơm nước công nghiệp', moTa: 'Bơm nước công nghiệp trục ngang' },
     { isPrimary: true },
   );
+  const khongTrungSo = (xs = []) => {
+    const nums = xs.map((e) => String(e?.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()).filter(Boolean);
+    return new Set(nums).size === nums.length;
+  };
   check(
-    'F5: results[0] <= 5, results[1] <= 3 (đều có 6201/TB-TCHQ); mã 38012000 (có mục description) giữ đủ không gắn tbTchqTotal; bằng điểm giữ thứ tự gốc',
-    resChinhPhu[0].tbTchq?.length === 5 && resChinhPhu[0].tbTchqTotal === 8
-      && resChinhPhu[1].tbTchq?.length === 3 && resChinhPhu[1].tbTchqTotal === 8
+    'F5: results[0] <= 5 (khử trùng còn 4 TB duy nhất), results[1] <= 3 (đều có 6201/TB-TCHQ); 38012000 giữ description; 12081000 giữ đủ không gắn tbTchqTotal; bằng điểm giữ thứ tự gốc',
+    resChinhPhu[0].tbTchq?.length === 4 && resChinhPhu[0].tbTchqTotal === 8 && khongTrungSo(resChinhPhu[0].tbTchq)
+      && resChinhPhu[1].tbTchq?.length === 3 && resChinhPhu[1].tbTchqTotal === 8 && khongTrungSo(resChinhPhu[1].tbTchq)
       && resChinhPhu[1].tbTchq.some((e) => /6201/.test(e.tbTchqNumber || ''))
-      && resDu[0].tbTchq?.length === g3801.entries.length
+      && resDu[0].tbTchq?.length === 2 && resDu[0].tbTchqTotal === g3801.entries.length && khongTrungSo(resDu[0].tbTchq)
       && resDu[0].tbTchq.some((e) => !e.productName && typeof e.description === 'string')
-      && !('tbTchqTotal' in resDu[0])
+      && resKhongTrung[0].tbTchq?.length === g1208.entries.length
+      && !('tbTchqTotal' in resKhongTrung[0])
       && bangDiem.entries.map((x) => x.tbTchqNumber).join(',') === 'A/TB,B/TB,C/TB',
-    { r0: resChinhPhu[0].tbTchq?.length, r1: resChinhPhu[1].tbTchq?.length, n3801: g3801.entries.length, resDuLen: resDu[0].tbTchq?.length, bangDiem: bangDiem.entries.map((x) => x.tbTchqNumber) },
+    {
+      r0: resChinhPhu[0].tbTchq?.length,
+      r1: resChinhPhu[1].tbTchq?.length,
+      n3801: g3801.entries.length,
+      resDuLen: resDu[0].tbTchq?.length,
+      n1208: g1208.entries.length,
+      resKhongTrungLen: resKhongTrung[0].tbTchq?.length,
+      hasTotal1208: 'tbTchqTotal' in resKhongTrung[0],
+      bangDiem: bangDiem.entries.map((x) => x.tbTchqNumber),
+    },
   );
 
   // F6: gọi lại ganTbTchqChoResults khi một mã từ results[0] bị hạ xuống results[1] -> xoá sạch tbTchq cũ lạc đề
