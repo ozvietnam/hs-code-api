@@ -1,10 +1,20 @@
 {
-  "version": "2026-12-05",
+  "version": "2026-12-16",
   "extractedFrom": "data/tax-enriched.json (LLM legalDocs) + data/tax.json cs (regex sweep)",
   "total": 113,
   "citations": {
     "fromEnriched": 18575,
     "fromRegexSweep": 880
+  },
+  "verifiedTitles": 113,
+  "verifiedTitlesUpdatedAt": "2026-11-26",
+  "validityCheckedAt": "2026-12-16",
+  "validitySummary": {
+    "total": 113,
+    "reconciled": 113,
+    "nguonAVerified": 108,
+    "pendingPrimaryPdf": 5,
+    "registryVersion": "2026-12-13"
   },
   "documents": {
     "42/2019/TT-BCT": {
@@ -111,6 +121,15 @@
       "effectiveDate": "2020-02-05",
       "verified": true,
       "verifiedSource": "chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "42/2019/TT-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN từ 2026-09-05 — Điều 25 bị BÃI BỎ bởi TT 48/2026/TT-BCT (Điều 20 khoản 3 điểm b)] theo sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A, đã đối chiếu hiệu lực); lần sửa 21/11/2026 KHÔNG tự đọc lại bản gốc TT 48/2026/TT-BCT (https://congbao.chinhphu.vn/van-ban/thong-tu-so-48-2026-tt-bct-470460.htm)."
     },
     "33/2025/TT-BCT": {
@@ -192,7 +211,16 @@
       "issuedDate": "2025-06-02",
       "effectiveDate": "2025-07-21",
       "verified": true,
-      "verifiedSource": "chinhphu.vn"
+      "verifiedSource": "chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "33/2025/TT-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "08/2023/TT-BCT": {
       "code": "08/2023/TT-BCT",
@@ -286,6 +314,16 @@
       "effectiveDate": "2023-05-16",
       "verified": true,
       "verifiedSource": "vbpl.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "08/2023/TT-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-12-31"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN từ 2026-09-05 — khoản 1 Điều 1 và Phụ lục I bị BÃI BỎ bởi TT 48/2026/TT-BCT (Điều 20 khoản 3 điểm c); Phụ lục I còn thực hiện chuyển tiếp đến 31/12/2026 (Điều 21 khoản 3)] theo sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A, đã đối chiếu hiệu lực); lần sửa 21/11/2026 KHÔNG tự đọc lại bản gốc TT 48/2026/TT-BCT (https://congbao.chinhphu.vn/van-ban/thong-tu-so-48-2026-tt-bct-470460.htm)."
     },
     "34/2025/TT-BCT": {
@@ -372,7 +410,16 @@
       "issuedDate": "2025-06-02",
       "effectiveDate": "2025-07-21",
       "verified": true,
-      "verifiedSource": "vanban.chinhphu.vn"
+      "verifiedSource": "vanban.chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "34/2025/TT-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "01/2024/TT-BNNPTNT": {
       "code": "01/2024/TT-BNNPTNT",
@@ -460,6 +507,15 @@
       "issuedDate": "2024-02-02",
       "effectiveDate": "2024-03-20",
       "replaces": "11/2021/TT-BNNPTNT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "01/2024/TT-BNNPTNT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN — sửa đổi bởi Điều 2 TT 18/2024/TT-BNNPTNT từ 2025-01-13; bãi bỏ các quy định về kiểm tra chất lượng đối với sản phẩm, hàng hóa tại Phụ lục II và Phụ lục III từ 2026-07-01 theo Điều 6 khoản 3 TT 27/2026/TT-BNNMT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq Nguồn A (bản chụp 2026-12-13, NGUON_A, đối chiếu 2026-11-21): https://chinhphu.vn/?docid=209723&pageid=27160",
       "verified": true,
       "verifiedSource": "chinhphu.vn"
@@ -525,6 +581,16 @@
       "replacedBy": "49/2026/TT-BXD",
       "verified": true,
       "verifiedSource": "vanban.chinhphu.vn + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "12/2022/TT-BGTVT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-07-01"
+      },
       "note": "[HẾT HIỆU LỰC 2026-07-01 — bị BÃI BỎ bởi 49/2026/TT-BXD từ 2026-07-01 — Điều 6 khoản 3 điểm a TT 49/2026/TT-BXD; trước đó bị SỬA ĐỔI, BỔ SUNG bởi 62/2024/TT-BGTVT từ 2025-02-15 — Điều 1 TT 62/2024/TT-BGTVT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vanban.chinhphu.vn/?docid=206074&pageid=27160"
     },
     "62/2024/TT-BGTVT": {
@@ -588,6 +654,16 @@
       "verified": true,
       "verifiedSource": "thuvienxuatnhapkhau.com (đối chiếu trích yếu) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
       "replacedBy": "49/2026/TT-BXD",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "62/2024/TT-BGTVT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-07-01"
+      },
       "note": "[HẾT HIỆU LỰC 2026-07-01 — bị BÃI BỎ bởi 49/2026/TT-BXD từ 2026-07-01 — Điều 6 khoản 3 điểm b TT 49/2026/TT-BXD] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vbpl.vn/search?q=62%2F2024%2FTT-BGTVT"
     },
     "765/QD-BCT": {
@@ -661,7 +737,16 @@
       "issuedDate": "2019-03-29",
       "effectiveDate": "2019-03-29",
       "verified": true,
-      "verifiedSource": "luatvietnam.vn + sct.dongnai.gov.vn"
+      "verifiedSource": "luatvietnam.vn + sct.dongnai.gov.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "765/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "23/2019/QD-TTG": {
       "code": "23/2019/QD-TTG",
@@ -721,6 +806,16 @@
       "verified": true,
       "verifiedSource": "vanban.chinhphu.vn + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
       "replacedBy": "31/2026/QĐ-TTg",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "23/2019/QĐ-TTg",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-08-14"
+      },
       "note": "[HẾT HIỆU LỰC 2026-08-14 — bị THAY THẾ bởi 31/2026/QĐ-TTg từ 2026-08-14 — Điều 5 khoản 1 QĐ 31/2026/QĐ-TTg (Công báo số 393 ngày 14-07-2026)] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vanban.chinhphu.vn/default.aspx?docid=197288&pageid=27160"
     },
     "113/2017/ND-CP": {
@@ -788,6 +883,16 @@
       "replacedBy": "26/2026/NĐ-CP",
       "verified": true,
       "verifiedSource": "congbao.chinhphu.vn + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "113/2017/NĐ-CP",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-01-17"
+      },
       "note": "[HẾT HIỆU LỰC 2026-01-17 — bị THAY THẾ bởi 26/2026/NĐ-CP từ 2026-01-17 — Điều 31 khoản 3 NĐ 26/2026/NĐ-CP (\"… hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành\"); trước đó bị SỬA ĐỔI, BỔ SUNG bởi 82/2022/NĐ-CP — Điều 1–2 NĐ 82/2022/NĐ-CP (PDF Công báo)] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-113-2017-nd-cp-24884/19507.htm"
     },
     "09/2024/TT-BYT": {
@@ -861,7 +966,16 @@
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
       "verified": true,
-      "verifiedSource": "chinhphu.vn + thoibaotaichinhvietnam.vn"
+      "verifiedSource": "chinhphu.vn + thoibaotaichinhvietnam.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "17/2023/TT-BNNPTNT": {
       "code": "17/2023/TT-BNNPTNT",
@@ -928,7 +1042,16 @@
       "effectiveDate": "2024-01-30",
       "replaces": "924/QD-BNN-TCLN",
       "verified": true,
-      "verifiedSource": "congbao.chinhphu.vn"
+      "verifiedSource": "congbao.chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "17/2023/TT-BNNPTNT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "2711/QD-BKHCN": {
       "code": "2711/QD-BKHCN",
@@ -979,6 +1102,15 @@
       "issuedDate": "2022-12-30",
       "effectiveDate": "2022-12-30",
       "replaces": "3810/QD-BKHCN, 3115/QD-BKHCN",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2711/QĐ-BKHCN",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Đã sửa đổi/bổ sung bởi QĐ 366/QĐ-BKHCN (2023), QĐ 367/QĐ-BKHCN (2024); phần CNTT-viễn thông thay bằng TT 29/2025/TT-BKHCN",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
@@ -1028,6 +1160,16 @@
       "verified": true,
       "verifiedSource": "luatvietnam.vn + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
       "replacedBy": "26/2026/NĐ-CP",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "82/2022/NĐ-CP",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-01-17"
+      },
       "note": "[HẾT HIỆU LỰC 2026-01-17 — bị THAY THẾ bởi 26/2026/NĐ-CP từ 2026-01-17 — Điều 31 khoản 3 NĐ 26/2026/NĐ-CP (\"… hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành\")] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-82-2022-nd-cp-38082.htm"
     },
     "1182/QD-BCT-PL2-2021": {
@@ -1075,6 +1217,15 @@
       "issuedDate": "2021-04-06",
       "effectiveDate": "2021-04-06",
       "replaces": "1325A/QD-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1182/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "[CÒN HIỆU LỰC MỘT PHẦN — văn bản gốc 1182/QĐ-BCT chưa hết toàn bộ theo sổ; riêng Phụ lục II này bị THAY THẾ bởi QĐ 1725/QĐ-BCT từ 2024-07-01 (Điều 3 khoản 2 QĐ 1725/QĐ-BCT), phần liên quan bị BÃI BỎ bởi TT 28/2026/TT-BCT từ 2026-07-17 (Điều 4 khoản 2, Công báo số 328 ngày 14-06-2026) — danh mục KCN ATTP BCT hiện hành theo TT 28/2026/TT-BCT] Phụ lục 2 của QĐ 1182/QĐ-BCT — Danh mục kiểm tra chuyên ngành về an toàn thực phẩm (sữa; nước giải khát, rượu, bia, cồn; dầu thực vật; bột, tinh bột, bánh, mứt, kẹo). Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://moit.gov.vn/van-ban-phap-luat/van-ban-dieu-hanh/quyet-dinh-ve-viec-ban-hanh-danh-muc-cac-mat-hang-nhap-khau-.html",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + caselaw.vn (PDF gốc BCT) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
@@ -1088,7 +1239,7 @@
       "issuerFullVi": "Bộ Công Thương",
       "titleVi": "Về việc ban hành Danh mục các mặt hàng nhập khẩu (kèm theo mã HS) thực hiện kiểm tra chuyên ngành thuộc trách nhiệm quản lý của Bộ Công Thương",
       "url": "https://thuvienphapluat.vn/van-ban/Xuat-nhap-khau/Quyet-dinh-1182-QD-BCT-2021-Danh-muc-hang-nhap-khau-thuc-hien-kiem-tra-chuyen-nganh-470522.aspx",
-      "status": "ACTIVE",
+      "status": "AMENDED",
       "domain": [
         "GIẤY_PHÉP",
         "KIỂM_TRA_CHẤT_LƯỢNG",
@@ -1126,7 +1277,16 @@
       "issuedDate": "2021-04-06",
       "effectiveDate": "2021-04-06",
       "replaces": "1325A/QD-BCT",
-      "note": "Phụ lục 1 của QĐ 1182/QĐ-BCT — Danh mục kiểm tra chuyên ngành về chất lượng sản phẩm, hàng hóa nhóm 2",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1182/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
+      "note": "Phụ lục 1 của QĐ 1182/QĐ-BCT — Danh mục kiểm tra chuyên ngành về chất lượng sản phẩm, hàng hóa nhóm 2. [HẾT HIỆU LỰC MỘT PHẦN] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): văn bản mẹ 1182/QĐ-BCT mang trạng thái HET_HIEU_LUC_MOT_PHAN (Phụ lục II bị thay thế bởi QĐ 1725/QĐ-BCT từ 2024-07-01 và bãi bỏ phần ATTP bởi TT 28/2026/TT-BCT từ 2026-07-17); khung chất lượng nhóm 2 (NĐ 132/2008, NĐ 74/2018) đã hết hiệu lực từ 2026-07-01 theo NĐ 37/2026/NĐ-CP, danh mục rủi ro chất lượng BCT hiện hành là TT 33/2026/TT-BCT.",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + caselaw.vn (PDF gốc BCT)"
     },
@@ -1180,6 +1340,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 7 — nguyên liệu làm thuốc là dược chất và bán thành phẩm",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -1233,9 +1402,19 @@
         "13022000"
       ],
       "issuedDate": "2024-09-19",
-      "effectiveDate": "2024-11-04",
+      "effectiveDate": "2024-11-02",
       "verified": true,
-      "verifiedSource": "thuvienphapluat.vn"
+      "verifiedSource": "thuvienphapluat.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "15/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
+      "note": "Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): CON_HIEU_LUC từ 2024-11-02 (kiểm tra ATTP vẫn áp dụng NĐ 15/2018/NĐ-CP do NĐ 46/2026/NĐ-CP tạm ngưng hiệu lực); áp dụng song song danh mục rủi ro trung bình tại TT 27/2026/TT-BYT từ 2026-07-01."
     },
     "11/2018/TT-BTTTT": {
       "code": "11/2018/TT-BTTTT",
@@ -1276,9 +1455,20 @@
         "84433229"
       ],
       "issuedDate": "2018-10-15",
-      "effectiveDate": "2018-12-01",
+      "effectiveDate": "2018-11-30",
       "verified": true,
-      "verifiedSource": "congbao.chinhphu.vn"
+      "verifiedSource": "congbao.chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "11/2018/TT-BTTTT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-12-31"
+      },
+      "note": "[SẮP HẾT HIỆU LỰC 2026-12-31] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): còn hiệu lực đến hết 2026-12-31, bị thay thế toàn bộ từ 2027-01-01 bởi TT 63/2026/TT-BKHCN (Điều 3 khoản 2, Công báo số 572 ngày 06/11/2026)."
     },
     "1182/QD-BCT": {
       "code": "1182/QD-BCT",
@@ -1329,6 +1519,15 @@
       "issuedDate": "2021-04-06",
       "effectiveDate": "2021-04-06",
       "replaces": "1325A/QD-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1182/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN — thay thế Phụ lục II từ 2024-07-01 theo Điều 3 khoản 2 QĐ 1725/QĐ-BCT; bãi bỏ khoản 1 Điều 2 và Phụ lục 2 danh mục ATTP từ 2026-07-17 theo Điều 4 khoản 2 TT 28/2026/TT-BCT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq Nguồn A (bản chụp 2026-12-13, NGUON_A, đối chiếu 2026-11-14; trùng với 1182/2021/QD-BCT — cùng 1 văn bản, normalize tách nhầm): https://moit.gov.vn/van-ban-phap-luat/van-ban-dieu-hanh/quyet-dinh-ve-viec-ban-hanh-danh-muc-cac-mat-hang-nhap-khau-.html",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + caselaw.vn"
@@ -1391,6 +1590,16 @@
       "verified": true,
       "verifiedSource": "congbao.chinhphu.vn + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
       "replacedBy": "16/2026/TT-BNV",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "01/2021/TT-BLĐTBXH",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-07-28"
+      },
       "note": "[HẾT HIỆU LỰC 2026-07-28 — bị THAY THẾ bởi 16/2026/TT-BNV từ 2026-07-28 — Điều 7 khoản 2 điểm a TT 16/2026/TT-BNV] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://congbao.chinhphu.vn/van-ban/thong-tu-so-01-2021-tt-bldtbxh-33806/35953.htm"
     },
     "2711/QD-BKHCN 2022": {
@@ -1439,6 +1648,15 @@
       "issuedDate": "2022-12-30",
       "effectiveDate": "2022-12-30",
       "replaces": "3810/QD-BKHCN, 3115/QD-BKHCN",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2711/QĐ-BKHCN",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Đã sửa đổi/bổ sung bởi QĐ 366/QĐ-BKHCN (2023), QĐ 367/QĐ-BKHCN (2024); phần CNTT-viễn thông thay bằng TT 29/2025/TT-BKHCN",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
@@ -1486,7 +1704,17 @@
       "effectiveDate": "2024-07-01",
       "replaces": "Phụ lục III của 1182/QD-BCT",
       "verified": true,
-      "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
+      "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1725/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
+      "note": "Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): CON_HIEU_LUC từ 2024-07-01 đối với danh mục kiểm tra hiệu suất năng lượng và dán nhãn năng lượng; cần đối chiếu song song nhóm hiệu suất năng lượng thuộc khung rủi ro NĐ 37/2026/NĐ-CP tại TT 33/2026/TT-BCT từ 2026-07-01."
     },
     "09/2024/TT-BYT-DM8": {
       "code": "09/2024/TT-BYT-DM8",
@@ -1522,6 +1750,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 8 — thuốc chỉ chứa 01 thành phần dược chất",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -1571,6 +1808,15 @@
       "issuedDate": "2021-04-06",
       "effectiveDate": "2021-04-06",
       "replaces": "1325A/QD-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1182/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN — thay thế Phụ lục II từ 2024-07-01 theo Điều 3 khoản 2 QĐ 1725/QĐ-BCT; bãi bỏ khoản 1 Điều 2 và Phụ lục 2 danh mục ATTP từ 2026-07-17 theo Điều 4 khoản 2 TT 28/2026/TT-BCT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq Nguồn A (bản chụp 2026-12-13, NGUON_A, đối chiếu 2026-11-14; trùng với 1182/2021/QD-BCT — cùng 1 văn bản, normalize tách nhầm): https://moit.gov.vn/van-ban-phap-luat/van-ban-dieu-hanh/quyet-dinh-ve-viec-ban-hanh-danh-muc-cac-mat-hang-nhap-khau-.html",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + caselaw.vn"
@@ -1621,6 +1867,16 @@
       "verifiedSource": "thuvienphapluat.vn + mst.gov.vn (Cổng Bộ KHCN) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
       "effectiveDate": "2025-12-31",
       "replacedBy": "36/2026/TT-BKHCN",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "29/2025/TT-BKHCN",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-07-01"
+      },
       "note": "[HẾT HIỆU LỰC 2026-07-01 — bị THAY THẾ bởi 36/2026/TT-BKHCN từ 2026-07-01 — Điều 6 khoản 2 điểm a TT 36/2026/TT-BKHCN] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vanban.chinhphu.vn/?docid=215881&pageid=27160"
     },
     "173/2018/TT-BQP": {
@@ -1664,10 +1920,21 @@
         "36033000"
       ],
       "issuedDate": "2018-12-31",
-      "effectiveDate": "2019-02-14",
+      "effectiveDate": "2019-01-01",
       "replaces": "40/2017/TT-BQP",
       "verified": true,
-      "verifiedSource": "caselaw.vn + luatvietnam.vn"
+      "verifiedSource": "caselaw.vn + luatvietnam.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "173/2018/TT-BQP",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-12-31"
+      },
+      "note": "[SẮP HẾT HIỆU LỰC 2026-12-31] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): ghi còn hiệu lực đến hết 2026-12-31 sau khi NĐ 69/2018/NĐ-CP được thay thế bởi NĐ 292/2026/NĐ-CP."
     },
     "2310/QD-BCT-2025": {
       "code": "2310/QD-BCT-2025",
@@ -1707,6 +1974,16 @@
       ],
       "issuedDate": "2025-08-14",
       "effectiveDate": "2025-08-14",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2310/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-08-14"
+      },
       "note": "Mã vụ việc AD19. Số hiệu hay viết 2310/QĐ-BCT-2025 hoặc 2310/QĐ-BCT.",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
@@ -1749,7 +2026,17 @@
         "17019910"
       ],
       "issuedDate": "2018-06-15",
-      "effectiveDate": "2018-07-30",
+      "effectiveDate": "2018-06-15",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "12/2018/TT-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-12-31"
+      },
       "note": "TYPO trong enrichment: Gemini ghi '12/2018/TT-BTC' nhưng văn bản đúng là 12/2018/TT-BCT (Bộ Công Thương). Cite ở HS 1701/2401 (hạn ngạch thuế quan đường/thuốc lá) — đúng phạm vi 12/2018/TT-BCT. TT-BTC thật là về giám sát tài chính TCTD, không liên quan HS. [HẾT HIỆU LỰC MỘT PHẦN: văn bản đúng 12/2018/TT-BCT bị BÃI BỎ bởi TT 48/2026/TT-BCT từ 2026-09-05 (Điều 20 khoản 2 điểm đ); Phụ lục I còn thực hiện chuyển tiếp đến 31/12/2026 (Điều 21 khoản 3) theo sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A, đã đối chiếu hiệu lực); lần sửa 21/11/2026 KHÔNG tự đọc lại bản gốc TT 48/2026/TT-BCT (https://congbao.chinhphu.vn/van-ban/thong-tu-so-48-2026-tt-bct-470460.htm).]",
       "verified": true,
       "verifiedSource": "congbao.chinhphu.vn"
@@ -1790,6 +2077,16 @@
       "issuedDate": "2021-06-30",
       "effectiveDate": "2021-08-15",
       "replacedBy": "11/2026/TT-BXD",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "04/2021/TT-BXD",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-06-01"
+      },
       "note": "[HẾT HIỆU LỰC 2026-06-01 — bị THAY THẾ bởi 11/2026/TT-BXD từ 2026-06-01 — Điều 5 khoản 2 TT 11/2026/TT-BXD] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vbpl.vn/boxaydung/Pages/vbpq-toanvan.aspx?ItemID=150532",
       "verified": true,
       "verifiedSource": "vbpl.vn (boxaydung) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)"
@@ -1830,6 +2127,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 1 — thuốc độc, nguyên liệu độc làm thuốc XK/NK đã xác định mã HS",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -1874,7 +2180,16 @@
       "issuedDate": "2025-07-25",
       "effectiveDate": "2025-09-09",
       "verified": true,
-      "verifiedSource": "congbao.chinhphu.vn + luatvietnam.vn"
+      "verifiedSource": "congbao.chinhphu.vn + luatvietnam.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "211/2025/NĐ-CP",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "29/2025/TT-BKHCN-PL2": {
       "code": "29/2025/TT-BKHCN-PL2",
@@ -1914,6 +2229,16 @@
       ],
       "issuedDate": "2025-11-13",
       "effectiveDate": "2025-12-31",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "29/2025/TT-BKHCN",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-07-01"
+      },
       "note": "[HẾT HIỆU LỰC 2026-07-01 — bị THAY THẾ bởi 36/2026/TT-BKHCN từ 2026-07-01 — Điều 6 khoản 2 điểm a TT 36/2026/TT-BKHCN] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vanban.chinhphu.vn/?docid=215881&pageid=27160",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + mst.gov.vn (Cổng Bộ KHCN) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
@@ -1955,9 +2280,18 @@
         "27101211"
       ],
       "issuedDate": "2019-12-16",
-      "effectiveDate": "2019-12-16",
+      "effectiveDate": "2020-01-29",
       "verified": true,
       "verifiedSource": "reference-trong-08/2023/TT-BCT (chinhphu.vn)",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "41/2019/TT-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN từ 2026-09-05 — Điều 3 và Phụ lục III bị BÃI BỎ bởi TT 48/2026/TT-BCT (Điều 20 khoản 3 điểm a); trước đó được sửa đổi bởi TT 08/2023/TT-BCT (Điều 2) từ 2023-05-16] theo sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A, đã đối chiếu hiệu lực); lần sửa 21/11/2026 KHÔNG tự đọc lại bản gốc TT 48/2026/TT-BCT (https://congbao.chinhphu.vn/van-ban/thong-tu-so-48-2026-tt-bct-470460.htm)."
     },
     "22/2018/TT-BTTTT": {
@@ -1999,6 +2333,15 @@
       ],
       "issuedDate": "2018-12-28",
       "effectiveDate": "2019-02-12",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "22/2018/TT-BTTTT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Sửa đổi bởi TT 11/2024/TT-BTTTT; hợp nhất tại VB 09/VBHN-BTTTT (2024)",
       "verified": true,
       "verifiedSource": "mst.gov.vn (Bộ) + caselaw.vn"
@@ -2040,6 +2383,16 @@
       ],
       "issuedDate": "2025-12-26",
       "effectiveDate": "2025-12-28",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3765/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-12-28"
+      },
       "note": "Mã vụ việc ER01.AD08. Gia hạn CBPG thêm 5 năm (28/12/2025–27/12/2030) cho đúng 20 mã HS tại Điều 1 (nhóm 7209, 7211, 7225.50.90). Mục 1 trang 3 (chú thích 1) loại trừ rõ ràng 9 mã thép không gỉ cán nguội (7219.32.00–7220.90.90 — biện pháp CBPG cũ đã chấm dứt theo QĐ 3011/QĐ-BCT ngày 12/11/2024); cột cs 9 mã này đã gỡ dòng 3765/QĐ-BCT từ v5-2026-12-05-pvtm.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + thuvienphapluat.vn"
@@ -2083,6 +2436,16 @@
       ],
       "issuedDate": "2025-11-13",
       "effectiveDate": "2025-12-31",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "29/2025/TT-BKHCN",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-07-01"
+      },
       "note": "[HẾT HIỆU LỰC 2026-07-01 — bị THAY THẾ bởi 36/2026/TT-BKHCN từ 2026-07-01 — Điều 6 khoản 2 điểm a TT 36/2026/TT-BKHCN] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vanban.chinhphu.vn/?docid=215881&pageid=27160",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + mst.gov.vn (Cổng Bộ KHCN) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
@@ -2135,6 +2498,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 11 — dược liệu làm thuốc",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -2175,6 +2547,15 @@
       ],
       "issuedDate": "2025-10-27",
       "effectiveDate": "2025-10-27",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3176/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Mã vụ việc AC03.AD20. Điều 1 & Điều 3: khởi xướng điều tra chống lẩn tránh PVTM đối với thép cán nóng Trung Quốc khổ rộng >1.880 mm đến ≤2.300 mm (26 mã HS, hiệu lực 27/10/2025; chưa phải quyết định áp thuế). Số hiệu hay viết 3176/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + moit.gov.vn"
@@ -2229,7 +2610,16 @@
       "effectiveDate": "2023-06-01",
       "replaces": "28/2020/QD-TTG",
       "verified": true,
-      "verifiedSource": "vanban.chinhphu.vn + caselaw.vn"
+      "verifiedSource": "vanban.chinhphu.vn + caselaw.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "13/2023/QĐ-TTg",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "09/2024/TT-BYT-DM14": {
       "code": "09/2024/TT-BYT-DM14",
@@ -2266,6 +2656,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 14 — mỹ phẩm XK/NK đã xác định mã HS",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -2307,6 +2706,15 @@
       ],
       "issuedDate": "2024-09-23",
       "effectiveDate": "2024-11-07",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "11/2024/TT-BTTTT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Bổ sung Danh mục hàng hóa NK theo mã HS lĩnh vực in (nhóm 84.40/84.41/84.42/84.43, khai báo theo NĐ 72/2022/NĐ-CP); sửa Danh mục phần cứng-điện tử của TT 09/2013/TT-BTTTT. Hợp nhất tại 09/VBHN-BTTTT (2024)",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + vcci.com.vn + caselaw.vn"
@@ -2351,6 +2759,16 @@
       "verified": true,
       "verifiedSource": "reference-trong-08/2023/TT-BCT (chinhphu.vn) + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
       "replacedBy": "292/2026/NĐ-CP",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "69/2018/NĐ-CP",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-09-05"
+      },
       "note": "[HẾT HIỆU LỰC 2026-09-05 — bị THAY THẾ bởi 292/2026/NĐ-CP từ 2026-09-05 — Điều 65 khoản 1 NĐ 292/2026/NĐ-CP (Công báo số 456 ngày 03-08-2026)] Đối chiếu hiệu lực theo sổ oz-wiki-plhq bản chụp 2026-11-12 (NGUON_A, đối chiếu 2026-10-04): https://vanban.chinhphu.vn/?docid=193756&pageid=27160"
     },
     "07/2023/TT-NHNN": {
@@ -2395,9 +2813,18 @@
         "39209929"
       ],
       "issuedDate": "2023-06-30",
-      "effectiveDate": "2023-08-15",
+      "effectiveDate": "2023-08-14",
       "verified": true,
-      "verifiedSource": "congbao.chinhphu.vn"
+      "verifiedSource": "congbao.chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "07/2023/TT-NHNN",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "6266/QD-BCA": {
       "code": "6266/QD-BCA",
@@ -2447,9 +2874,19 @@
         "62160099"
       ],
       "issuedDate": "2023-09-13",
-      "effectiveDate": "2023-09-13",
+      "effectiveDate": "2024-02-01",
       "replaces": "08/2019/TT-BCA",
-      "note": "Hiệu lực sau khi TT 08/2019/TT-BCA bị bãi bỏ. Theo dõi QĐ danh mục BCA mới hơn nếu Bộ Công an ban hành thay thế.",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "6266/QĐ-BCA",
+        "registryStatus": "CHUA_XAC_MINH",
+        "basis": "PENDING_PRIMARY_PDF",
+        "matchMode": "DIRECT_KHOA",
+        "blockerCode": "THIEU_BAI_TUONG_MINH"
+      },
+      "note": "Hiệu lực sau khi TT 08/2019/TT-BCA bị bãi bỏ (hiệu lực từ 2024-02-01 theo Nguồn A). [CHỜ PDF BẬC A — THIEU_BAI_TUONG_MINH] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13): nguồn thứ cấp ghi QĐ 8378/QĐ-BCA (14/10/2025) thay thế QĐ 6266/QĐ-BCA, và QĐ 8378/QĐ-BCA đã bị bãi bỏ từ 2026-07-28 theo QĐ 4814/QĐ-BCA (PDF ký đóng dấu trên vanban.bocongan.gov.vn); do thiếu PDF gốc bậc A của QĐ 8378/QĐ-BCA nên chưa chốt bãi bỏ tường minh Điều 2 đối với QĐ 6266/QĐ-BCA. Danh mục rủi ro hiện hành của Bộ Công an là TT 125/2026/TT-BCA (hiệu lực 2026-07-01).",
       "verified": true,
       "verifiedSource": "luatvietnam.vn"
     },
@@ -2491,7 +2928,17 @@
       ],
       "issuedDate": "2018-08-15",
       "effectiveDate": "2018-08-15",
-      "note": "Index năm 2018 = bảng mã HS phương tiện đo nhóm 2 (XNK). Có QĐ 2284/QĐ-BKHCN năm 2013 về công bố TCVN trang sức — KHÔNG nhầm số hiệu. Danh mục đo lường nhóm 2 đã được TT 03/2024/TT-BKHCN cập nhật từ 15/10/2024.",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2284/QĐ-BKHCN",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "PENDING_PRIMARY_PDF",
+        "matchMode": "DIRECT_KHOA",
+        "blockerCode": "THIEU_PDF_A"
+      },
+      "note": "Index năm 2018 = bảng mã HS phương tiện đo nhóm 2 (XNK). Có QĐ 2284/QĐ-BKHCN năm 2013 về công bố TCVN trang sức — KHÔNG nhầm số hiệu. Danh mục đo lường nhóm 2 đã được TT 03/2024/TT-BKHCN cập nhật từ 15/10/2024. [CHỜ PDF BẬC A — THIEU_PDF_A] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13): đã có bản đánh máy lại trên vntr.moit.gov.vn, đã rà soát mst.gov.vn, vbpl.vn, congbao.chinhphu.vn và vanban.chinhphu.vn nhưng chưa có bản gốc ký số của BKHCN để xác nhận hiệu lực Nguồn A.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + thuvienxuatnhapkhau.com"
     },
@@ -2531,7 +2978,16 @@
       "effectiveDate": "2024-11-15",
       "replaces": "09/2018/TT-BYT",
       "verified": true,
-      "verifiedSource": "vanban.chinhphu.vn"
+      "verifiedSource": "vanban.chinhphu.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "16/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "1182/QD-BCT-PL1": {
       "code": "1182/QD-BCT-PL1",
@@ -2541,7 +2997,7 @@
       "issuerFullVi": "Bộ Công Thương",
       "titleVi": "Về việc ban hành Danh mục các mặt hàng nhập khẩu (kèm theo mã HS) thực hiện kiểm tra chuyên ngành thuộc trách nhiệm quản lý của Bộ Công Thương",
       "url": "https://thuvienphapluat.vn/van-ban/Xuat-nhap-khau/Quyet-dinh-1182-QD-BCT-2021-Danh-muc-hang-nhap-khau-thuc-hien-kiem-tra-chuyen-nganh-470522.aspx",
-      "status": "ACTIVE",
+      "status": "AMENDED",
       "domain": [
         "KIỂM_TRA_CHẤT_LƯỢNG",
         "LƯỠNG_DỤNG"
@@ -2571,7 +3027,16 @@
       "issuedDate": "2021-04-06",
       "effectiveDate": "2021-04-06",
       "replaces": "1325A/QD-BCT",
-      "note": "Trùng với 1182/2021/QD-BCT — cùng 1 văn bản, normalize tách nhầm",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1182/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
+      "note": "Trùng với 1182/2021/QD-BCT — cùng 1 văn bản, normalize tách nhầm. [HẾT HIỆU LỰC MỘT PHẦN] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): văn bản mẹ 1182/QĐ-BCT mang trạng thái HET_HIEU_LUC_MOT_PHAN (Phụ lục II bị thay thế bởi QĐ 1725/QĐ-BCT từ 2024-07-01 và bãi bỏ phần ATTP bởi TT 28/2026/TT-BCT từ 2026-07-17); riêng Phụ lục 1 (nhóm 2 chất lượng) hết khung NĐ 132/2008 và NĐ 74/2018 từ 2026-07-01 theo NĐ 37/2026/NĐ-CP, danh mục rủi ro chất lượng BCT hiện hành là TT 33/2026/TT-BCT.",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + caselaw.vn"
     },
@@ -2611,6 +3076,16 @@
       ],
       "issuedDate": "2024-10-24",
       "effectiveDate": "2024-10-24",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2822/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2029-10-24"
+      },
       "note": "Mã vụ việc ER01.AD04. Gia hạn CBPG thêm 5 năm (24/10/2024–23/10/2029). Số hiệu hay viết 2822/QĐ-BCT-2024.",
       "verified": true,
       "verifiedSource": "moit.gov.vn + caselaw.vn"
@@ -2656,7 +3131,16 @@
       "issuedDate": "2023-12-29",
       "effectiveDate": "2024-02-15",
       "verified": true,
-      "verifiedSource": "Công báo số 95+96 ngày 19-01-2024 / oz-wiki-plhq"
+      "verifiedSource": "Công báo số 95+96 ngày 19-01-2024 / oz-wiki-plhq",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "45/2023/TT-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      }
     },
     "45/2023/TT-BCT-PL1": {
       "code": "45/2023/TT-BCT-PL1",
@@ -2695,7 +3179,16 @@
       "issuedDate": "2023-12-29",
       "effectiveDate": "2024-02-15",
       "verified": true,
-      "verifiedSource": "Công báo số 95+96 ngày 19-01-2024 / oz-wiki-plhq"
+      "verifiedSource": "Công báo số 95+96 ngày 19-01-2024 / oz-wiki-plhq",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "45/2023/TT-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      }
     },
     "691/QD-BCT-2023": {
       "code": "691/QD-BCT-2023",
@@ -2735,6 +3228,16 @@
       ],
       "issuedDate": "2023-03-21",
       "effectiveDate": "2023-03-22",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "691/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-03-22"
+      },
       "note": "Mã vụ việc ER02.SG04 (rà soát cuối kỳ tự vệ phôi thép và thép dài). KHÔNG gia hạn với phôi thép (7207.11.00; 7207.19.00; 7207.20.29; 7207.20.99; 7224.90.00; 9811.00.10). Thép dài: thuế tự vệ 6,3% (22/03/2023–21/03/2024) → 6,2% → 6,1% → 0% từ 22/03/2026 ⇒ biện pháp đã chấm dứt. Số hiệu hay viết 691/QĐ-BCT-2023 hoặc 691/QĐ-BCT. [Đối chiếu 21/11/2026 bản gốc https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/Q%C4%90%20691%20.pdf: Điều 2 không gia hạn với phôi thép (7207.11.00; 7207.19.00; 7207.20.29; 7207.20.99; 7224.90.00; 9811.00.10 dẫn chiếu 7224.90.00); Điều 1 gia hạn với thép dài (7213.10.10; 7213.10.90; 7213.91.20; 7214.20.31; 7214.20.41; 7227.90.10; 7227.90.90; 7228.30.10; 9811.00.10 dẫn chiếu ba mã 7227/7228); Thông báo mục 2: «Từ ngày 22/3/2026 trở đi: 0%». Cột cs của 14 mã đã gỡ dòng thuế tự vệ từ phiên bản v4-2026-11-21-pvtm.]",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -2770,6 +3273,15 @@
       ],
       "issuedDate": "2018-12-28",
       "effectiveDate": "2019-02-12",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "22/2018/TT-BTTTT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Sửa đổi bởi TT 11/2024/TT-BTTTT; hợp nhất tại VB 09/VBHN-BTTTT (2024)",
       "verified": true,
       "verifiedSource": "mst.gov.vn (Bộ) + caselaw.vn"
@@ -2816,7 +3328,17 @@
       ],
       "issuedDate": "2019-12-18",
       "effectiveDate": "2019-12-18",
-      "note": "Công bố mã HS cho 29 sản phẩm nhóm 2 (vũ khí, vật liệu nổ, công cụ hỗ trợ, áo giáp…). Căn cứ TT 08/2019/TT-BCA — thông tư này đã bị bãi bỏ, danh mục nhóm 2 BCA hiện theo QĐ 6266/QĐ-BCA (2023); cần đối chiếu mã HS với QĐ 6266. Số hiệu hay viết 9981/QĐ-BCA 2019.",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "9981/QĐ-BCA",
+        "registryStatus": "CHUA_XAC_MINH",
+        "basis": "PENDING_PRIMARY_PDF",
+        "matchMode": "DIRECT_KHOA",
+        "blockerCode": "THIEU_PDF_A"
+      },
+      "note": "Công bố mã HS cho 29 sản phẩm nhóm 2 (vũ khí, vật liệu nổ, công cụ hỗ trợ, áo giáp…). [CHỜ PDF BẬC A — THIEU_PDF_A] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13): đã rà vanban.bocongan.gov.vn, vbpl.vn, congbao.chinhphu.vn và vanban.chinhphu.vn nhưng chưa có bản gốc bậc A nên giữ nguyên trạng thái chờ xác minh hiệu lực (không tự chốt từ nguồn thứ cấp). Danh mục rủi ro hiện hành của Bộ Công an theo NĐ 37/2026/NĐ-CP là TT 125/2026/TT-BCA (hiệu lực 2026-07-01). Số hiệu hay viết 9981/QĐ-BCA 2019.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + lawnet.vn"
     },
@@ -2855,6 +3377,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 6 — nguyên liệu làm thuốc là chất phóng xạ sử dụng trong ngành y tế",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -2893,6 +3424,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 3 — nguyên liệu làm thuốc là dược chất hướng thần",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -2933,7 +3473,16 @@
       "issuedDate": "2019-03-29",
       "effectiveDate": "2019-03-29",
       "verified": true,
-      "verifiedSource": "luatvietnam.vn + sct.dongnai.gov.vn"
+      "verifiedSource": "luatvietnam.vn + sct.dongnai.gov.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "765/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      }
     },
     "235/QD-BCT-2023": {
       "code": "235/QD-BCT-2023",
@@ -2975,6 +3524,16 @@
       ],
       "issuedDate": "2023-02-13",
       "effectiveDate": "2023-02-13",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "235/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2028-02-13"
+      },
       "note": "Mã vụ việc AD16. Thuế CBPG 21,4% (ghế) / 35,2% (bàn) với hàng Trung Quốc, 5 năm từ 13/02/2023; HS 9401.31.00; 9401.39.00; 9401.41.00; 9401.49.00; 9401.61.00; 9401.69.90; 9401.71.00; 9401.79.90; 9401.80.00; 9403.30.00. Malaysia: chấm dứt điều tra (NK <3%).",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -3014,6 +3573,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 5 — thuốc, dược chất thuộc Danh mục chất cấm sử dụng trong một số ngành, lĩnh vực",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -3053,6 +3621,15 @@
       ],
       "issuedDate": "2019-03-29",
       "effectiveDate": "2019-03-29",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "765/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Alias (kèm ngày ban hành) của QĐ 765/QĐ-BCT ngày 29/03/2019 — cùng một văn bản; normalize tách nhầm",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + sct.dongnai.gov.vn"
@@ -3090,6 +3667,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 2 — nguyên liệu làm thuốc là dược chất gây nghiện",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -3125,6 +3711,16 @@
       ],
       "issuedDate": "2020-03-03",
       "effectiveDate": "2020-03-07",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "715/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2022-09-07"
+      },
       "note": "Mã vụ việc ER01.SG06. HS 3105.10.20; 3105.10.90; 3105.20.00; 3105.30.00; 3105.40.00; 3105.51.00; 3105.59.00; 3105.90.00. Thuế tự vệ 1.050.662 đ/tấn (07/03/2020) giảm dần, 0 đ/tấn từ 07/09/2022; Bộ Công Thương KHÔNG gia hạn (thông báo 20/09/2022, QĐ 1845/QĐ-BCT) ⇒ biện pháp đã chấm dứt. Số hiệu hay viết 715/QĐ-BCT-2020. [Đối chiếu 21/11/2026: Thông báo kèm QĐ 715/QĐ-BCT mục 3 ghi «Từ ngày 07/9/2022 trở đi: 0 đồng/tấn (nếu không gia hạn)» (https://pvtm.gov.vn/file/d3d12033-858b-4f92-b327-1d966b4f70ab); Bộ Công Thương thông báo không gia hạn (https://moit.gov.vn/tin-tuc/thong-bao/bo-cong-thuong-khong-gia-han-ap-dung-bien-phap-tu-ve-doi-voi-san-pham-phan-bon-dap-map-nhap-khau.html). Cột cs của 8 mã 3105 đã gỡ dòng thuế tự vệ từ phiên bản v4-2026-11-21-pvtm.]",
       "verified": true,
       "verifiedSource": "moit.gov.vn + vbpl.ts24.com.vn"
@@ -3161,6 +3757,16 @@
       "issuedDate": "2025-08-18",
       "effectiveDate": "2025-08-18",
       "replacedBy": "2174/QĐ-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2333/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-09-22"
+      },
       "note": "Mã vụ việc AD23. QĐ 2333/QĐ-BCT ngày 18/08/2025 là quyết định KHỞI XƯỚNG điều tra. Thuế CBPG chính thức: QĐ 2174/QĐ-BCT ngày 07/09/2026 — Điều 1: áp dụng với 8 mã 6907.21.21, 6907.21.22, 6907.21.23, 6907.21.24, 6907.21.91, 6907.21.92, 6907.21.93, 6907.21.94; Điều 2: hiệu lực sau 15 ngày kể từ ngày ban hành (sổ ghi 22/09/2026). Cột cs của 8 mã đổi sang dẫn 2174/QĐ-BCT từ phiên bản v4-2026-11-21-pvtm. Đã đọc bản gốc (PDF ký, bản quét) ngày 21/11/2026: https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/2026_7_09_QD%20so%202174_QD-BCT%20kem%20Thong%20bao%20ap%20thue%20CBPG%20chinh%20thuc%20(1).pdf. Khớp sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A: 2333/QĐ-BCT HET_HIEU_LUC từ 2026-09-22, thay bởi 2174/QĐ-BCT). Chưa đối chiếu: mức thuế theo từng công ty và thời hạn trong Thông báo kèm theo. Số hiệu hay viết 2333/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -3199,6 +3805,15 @@
       ],
       "issuedDate": "2025-10-27",
       "effectiveDate": "2025-10-27",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3176/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Mã vụ việc AC03.AD20. Số hiệu hay viết 3176/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "moit.gov.vn + luatvietnam.vn"
@@ -3238,6 +3853,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 9 — thuốc dạng phối hợp",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -3275,9 +3899,20 @@
       ],
       "issuedDate": "2025-07-21",
       "replacedBy": "1309/QĐ-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2105/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-06-16"
+      },
       "note": "Mã vụ việc AD13-AS01 (đường mía, chương 17). Sửa đổi QĐ 1989/QĐ-BCT ngày 03/08/2023. ĐÃ BỊ BÃI BỎ bởi QĐ 1309/QĐ-BCT ngày 02/06/2026, hiệu lực 16/06/2026 (kết quả rà soát cuối kỳ — biện pháp CBPG+CTC đường mía Thái Lan được tiếp tục áp dụng đến 15/06/2031). Xác nhận theo sổ oz-wiki-plhq (bản chụp 2026-11-12, NGUON_A, đối chiếu hiệu lực true, căn cứ Điều 3 khoản 4 QĐ 1309). Số hiệu hay viết 2105/QĐ-BCT-2025.",
       "verified": true,
-      "verifiedSource": "vbpl.ts24.com.vn + thuvienxuatnhapkhau.com + sổ oz-wiki-plhq (plhq-registry 2026-11-12)"
+      "verifiedSource": "vbpl.ts24.com.vn + thuvienxuatnhapkhau.com + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
+      "effectiveDate": "2025-07-21"
     },
     "1309/QD-BCT": {
       "code": "1309/QD-BCT",
@@ -3312,6 +3947,15 @@
       ],
       "issuedDate": "2026-06-02",
       "effectiveDate": "2026-06-16",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1309/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Vụ việc ER01.AD13-AS01. Rà soát cuối kỳ: tiếp tục áp biện pháp CBPG+CTC với đường mía Thái Lan 5 năm, đến 15/06/2031; bãi bỏ QĐ 2105/QĐ-BCT (Điều 3 khoản 4). Cột cs của 6 mã chương 17 trong tax.json đổi sang dẫn số này từ phiên bản v3-2026-11-12-duong-1309. Nguồn: sổ oz-wiki-plhq (bản chụp 2026-11-12, NGUON_A) + bản gốc moit.gov.vn (PDF quét, chưa bóc chữ từng dòng thuế).",
       "verified": true,
       "verifiedSource": "sổ oz-wiki-plhq (plhq-registry 2026-11-12, NGUON_A, đối chiếu hiệu lực true) + moit.gov.vn"
@@ -3349,6 +3993,15 @@
       ],
       "issuedDate": "2013-12-30",
       "effectiveDate": "2014-02-20",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "37/2013/TT-BCT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Được sửa đổi, bổ sung bởi TT 07/2026/TT-BCT (ban hành 24/02/2026, hiệu lực 10/04/2026).",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + congbao.chinhphu.vn"
@@ -3387,6 +4040,16 @@
       "issuedDate": "2025-09-05",
       "effectiveDate": "2025-09-20",
       "replacedBy": "121/QD-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2491/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-01-18"
+      },
       "note": "Mã vụ việc AD21 (HS 4411.12.00; 4411.13.00; 4411.14.00; 4411.92.00; 4411.93.00; 4411.94.00). Thuế tạm thời (hiệu lực sau 15 ngày, áp dụng 120 ngày; Trung Quốc 2,59%–39,88%, Thái Lan 8,30%–20,20%); thay bằng thuế CBPG chính thức tại QĐ 121/QĐ-BCT ngày 19/01/2026 (5 năm từ 19/01/2026). Số hiệu hay viết 2491/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -3424,6 +4087,16 @@
       ],
       "issuedDate": "2025-12-03",
       "effectiveDate": "2025-12-10",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3546/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-10-16"
+      },
       "note": "Mã vụ việc AR02.AD10 (rà soát lần thứ hai). HẾT HIỆU LỰC từ 16/10/2026 theo Điều 4 khoản 5 QĐ 2652/QĐ-BCT ngày 13/10/2026 (kết quả rà soát cuối kỳ ER01.AD10: gia hạn thêm 05 năm thuế CBPG với 6 mã 5402.33.10, 5402.33.90, 5402.46.10, 5402.46.90, 5402.47.10, 5402.47.90; Điều 3: hiệu lực 16/10/2026). Biện pháp VẪN ĐANG ÁP — cột cs của 6 mã đổi sang dẫn 2652/QĐ-BCT từ phiên bản v4-2026-11-21-pvtm. Đã đọc bản gốc (PDF ký, bản quét) ngày 21/11/2026: https://moit.gov.vn/upload/2005517/fck/files/QD_2652_ap_thue_vu_viec_ER01_AD10_fd85a.pdf. Khớp sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A: 3546/QĐ-BCT HET_HIEU_LUC từ 2026-10-16). Số hiệu hay viết 3546/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + sct.tayninh.gov.vn",
@@ -3464,6 +4137,16 @@
       ],
       "issuedDate": "2025-12-26",
       "effectiveDate": "2025-12-28",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3765/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2030-12-28"
+      },
       "note": "Mã vụ việc ER01.AD08. Gia hạn CBPG thêm 5 năm (28/12/2025–27/12/2030). Số hiệu hay viết 3765/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + moit.gov.vn (VnEconomy dẫn QĐ)"
@@ -3503,6 +4186,15 @@
       ],
       "issuedDate": "2023-03-14",
       "effectiveDate": "2023-03-14",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "366/QĐ-BKHCN",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Bổ sung ống thép không gỉ (HS 7306.40.20; 7306.40.90; 7306.61.10; 7306.61.90; 7306.69.10; 7306.69.90) theo QCVN 20:2019/BKHCN + SĐ1:2021 vào danh mục nhóm 2 của QĐ 2711/QĐ-BKHCN.",
       "verified": true,
       "verifiedSource": "vanban.chinhphu.vn + luatvietnam.vn"
@@ -3543,6 +4235,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 12 — các chất chiết xuất từ dược liệu, tinh dầu làm thuốc",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -3581,6 +4282,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 4 — nguyên liệu làm thuốc là tiền chất dùng làm thuốc",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -3618,6 +4328,16 @@
       ],
       "issuedDate": "2025-08-14",
       "effectiveDate": "2025-08-14",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2310/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2030-08-14"
+      },
       "note": "Mã vụ việc AD19. Số hiệu hay viết 2310/QĐ-BCT-2025 hoặc 2310/QĐ-BCT.",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
@@ -3656,6 +4376,16 @@
       "issuedDate": "2025-07-08",
       "effectiveDate": "2025-07-08",
       "replacedBy": "915/QD-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1978/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-04-16"
+      },
       "note": "Mã vụ việc ER01.AD12 (biện pháp gốc: QĐ 1975/QĐ-BCT ngày 18/08/2021). QĐ 1978/QĐ-BCT chỉ là quyết định điều tra rà soát cuối kỳ. Kết quả: QĐ 915/QĐ-BCT ngày 16/04/2026 — Điều 1: «Không gia hạn việc áp dụng biện pháp chống bán phá giá đối với một số sản phẩm thép hình chữ H có xuất xứ từ Ma-lai-xi-a được quy định cụ thể tại Quyết định số 1975/QĐ-BCT ngày 18 tháng 8 năm 2021»; Điều 2: có hiệu lực kể từ ngày ban hành. ⇒ KHÔNG còn thuế CBPG thép hình chữ H Ma-lai-xi-a; cột cs của 5 mã (72163311, 72163319, 72163390, 72287010, 72287090) đã gỡ dòng này từ phiên bản v4-2026-11-21-pvtm. Đã đọc bản gốc (PDF ký, bản quét) ngày 21/11/2026: https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD%20khong%20gia%20han%20ER01_AD12%20-%20signed.pdf. Khớp sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A: HET_HIEU_LUC từ 2026-04-16). Chưa đối chiếu: ngày chấm dứt thu thuế chính xác theo thời hạn 5 năm của QĐ 1975 (16/04/2026 là ngày QĐ 915 có hiệu lực). Số hiệu hay viết 1978/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "moit.gov.vn + tapchicongthuong.vn"
@@ -3692,6 +4422,16 @@
       "issuedDate": "2025-07-08",
       "effectiveDate": "2025-07-08",
       "replacedBy": "915/QD-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1978/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-04-16"
+      },
       "note": "Mã vụ việc ER01.AD12 (biện pháp gốc: QĐ 1975/QĐ-BCT ngày 18/08/2021). QĐ 1978/QĐ-BCT chỉ là quyết định điều tra rà soát cuối kỳ. Kết quả: QĐ 915/QĐ-BCT ngày 16/04/2026 — Điều 1: «Không gia hạn việc áp dụng biện pháp chống bán phá giá đối với một số sản phẩm thép hình chữ H có xuất xứ từ Ma-lai-xi-a được quy định cụ thể tại Quyết định số 1975/QĐ-BCT ngày 18 tháng 8 năm 2021»; Điều 2: có hiệu lực kể từ ngày ban hành. ⇒ KHÔNG còn thuế CBPG thép hình chữ H Ma-lai-xi-a; cột cs của 5 mã (72163311, 72163319, 72163390, 72287010, 72287090) đã gỡ dòng này từ phiên bản v4-2026-11-21-pvtm. Đã đọc bản gốc (PDF ký, bản quét) ngày 21/11/2026: https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD%20khong%20gia%20han%20ER01_AD12%20-%20signed.pdf. Khớp sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A: HET_HIEU_LUC từ 2026-04-16). Chưa đối chiếu: ngày chấm dứt thu thuế chính xác theo thời hạn 5 năm của QĐ 1975 (16/04/2026 là ngày QĐ 915 có hiệu lực). Số hiệu hay viết 1978/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "moit.gov.vn + tapchicongthuong.vn"
@@ -3731,7 +4471,17 @@
         "76042990"
       ],
       "issuedDate": "2024-09-23",
-      "effectiveDate": "2024-09-23",
+      "effectiveDate": "2024-10-03",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2531/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2029-10-03"
+      },
       "note": "Mã vụ việc ER01.AD05. Gia hạn CBPG thêm 5 năm (03/10/2024–02/10/2029), thuế 2,85%–35,58%; HS 7604.10.10; 7604.10.90; 7604.21.90; 7604.29.10; 7604.29.90. Số hiệu hay viết 2531/QĐ-BCT-2024.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -3766,6 +4516,16 @@
       ],
       "issuedDate": "2020-03-03",
       "effectiveDate": "2020-03-07",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "715/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2022-09-07"
+      },
       "note": "Mã vụ việc ER01.SG06. HS 3105.10.20; 3105.10.90; 3105.20.00; 3105.30.00; 3105.40.00; 3105.51.00; 3105.59.00; 3105.90.00. Thuế tự vệ 1.050.662 đ/tấn (07/03/2020) giảm dần, 0 đ/tấn từ 07/09/2022; Bộ Công Thương KHÔNG gia hạn (thông báo 20/09/2022, QĐ 1845/QĐ-BCT) ⇒ biện pháp đã chấm dứt. Số hiệu hay viết 715/QĐ-BCT-2020. [Đối chiếu 21/11/2026: Thông báo kèm QĐ 715/QĐ-BCT mục 3 ghi «Từ ngày 07/9/2022 trở đi: 0 đồng/tấn (nếu không gia hạn)» (https://pvtm.gov.vn/file/d3d12033-858b-4f92-b327-1d966b4f70ab); Bộ Công Thương thông báo không gia hạn (https://moit.gov.vn/tin-tuc/thong-bao/bo-cong-thuong-khong-gia-han-ap-dung-bien-phap-tu-ve-doi-voi-san-pham-phan-bon-dap-map-nhap-khau.html). Cột cs của 8 mã 3105 đã gỡ dòng thuế tự vệ từ phiên bản v4-2026-11-21-pvtm.]",
       "verified": true,
       "verifiedSource": "moit.gov.vn + vbpl.ts24.com.vn"
@@ -3804,6 +4564,16 @@
       ],
       "issuedDate": "2023-03-21",
       "effectiveDate": "2023-03-22",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "693/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-03-22"
+      },
       "note": "Mã vụ việc AC01.SG04 — thép cuộn, thép dây nhập khẩu (HS 7213.91.90; 7217.10.10; 7217.10.29; 7229.90.99; 9839.10.00). [Đối chiếu 05/12/2026 bản gốc pvtm.gov.vn: Mục 2 Thông báo quy định thuế bổ sung 6,3% → 6,2% → 6,1% → 0% từ 22/03/2026 trở đi ⇒ biện pháp đã chấm dứt (HET_HIEU_LUC 22/03/2026). Cột cs của 4 mã 7213.91.90, 7217.10.10, 7217.10.29, 7229.90.99 đã gỡ dòng PVTM từ phiên bản v5-2026-12-05-pvtm.]",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + moit.gov.vn"
@@ -3842,6 +4612,16 @@
       ],
       "issuedDate": "2025-12-26",
       "effectiveDate": "2025-12-28",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3765/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-12-28"
+      },
       "note": "Mã vụ việc ER01.AD08. Gia hạn CBPG thêm 5 năm (28/12/2025–27/12/2030). Số hiệu hay viết 3765/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + moit.gov.vn (VnEconomy dẫn QĐ)"
@@ -3877,6 +4657,16 @@
       ],
       "issuedDate": "2024-12-24",
       "effectiveDate": "2025-01-08",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "3453/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-01-08"
+      },
       "note": "HS 7308.20.11; 7308.20.19; 8502.31.10; 8502.31.20. Thuế CBPG 97% (Jiangsu Zhenjiang New Energy Equipment: 0%), 5 năm từ 08/01/2025. Số hiệu hay viết 3453/QĐ-BCT-2024.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -3920,7 +4710,17 @@
       "effectiveDate": "2024-07-01",
       "replaces": "Phụ lục III của 1182/QD-BCT",
       "verified": true,
-      "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
+      "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1725/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
+      "note": "Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): CON_HIEU_LUC từ 2024-07-01 đối với danh mục kiểm tra hiệu suất năng lượng và dán nhãn năng lượng; cần đối chiếu song song nhóm hiệu suất năng lượng thuộc khung rủi ro NĐ 37/2026/NĐ-CP tại TT 33/2026/TT-BCT từ 2026-07-01."
     },
     "367/QD-BHKCN": {
       "code": "367/QD-BHKCN",
@@ -3956,6 +4756,15 @@
       ],
       "issuedDate": "2024-03-12",
       "effectiveDate": "2024-03-12",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "367/QĐ-BKHCN",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "TYPO issuer trong enrichment: \"BHKCN\" → đúng là BKHCN (Bộ Khoa học và Công nghệ). Đèn LED (QCVN 19:2019/BKHCN): bóng LED có balát lắp liền, bóng LED 2 đầu, đèn LED xách tay, đèn LED cố định — kiểm tra chất lượng sau thông quan. QĐ 3830/QĐ-BKHCN ngày 21/11/2025 hủy bỏ mã HS 9405.11.99 (đèn LED cố định, mục 10.4) khỏi danh mục.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + mst.gov.vn (QĐ 3830/QĐ-BKHCN)"
@@ -3993,6 +4802,15 @@
       "issuedDate": "2022-12-30",
       "effectiveDate": "2022-12-30",
       "replaces": "3810/QD-BKHCN, 3115/QD-BKHCN",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2711/QĐ-BKHCN",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Đã sửa đổi/bổ sung bởi QĐ 366/QĐ-BKHCN (2023), QĐ 367/QĐ-BKHCN (2024); phần CNTT-viễn thông thay bằng TT 29/2025/TT-BKHCN",
       "verified": true,
       "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
@@ -4029,6 +4847,16 @@
       ],
       "issuedDate": "2023-03-21",
       "effectiveDate": "2023-03-22",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "691/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-03-22"
+      },
       "note": "Mã vụ việc ER02.SG04 (rà soát cuối kỳ tự vệ phôi thép và thép dài). KHÔNG gia hạn với phôi thép (7207.11.00; 7207.19.00; 7207.20.29; 7207.20.99; 7224.90.00; 9811.00.10). Thép dài: thuế tự vệ 6,3% (22/03/2023–21/03/2024) → 6,2% → 6,1% → 0% từ 22/03/2026 ⇒ biện pháp đã chấm dứt. Số hiệu hay viết 691/QĐ-BCT-2023 hoặc 691/QĐ-BCT. [Đối chiếu 21/11/2026 bản gốc https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/Q%C4%90%20691%20.pdf: Điều 2 không gia hạn với phôi thép (7207.11.00; 7207.19.00; 7207.20.29; 7207.20.99; 7224.90.00; 9811.00.10 dẫn chiếu 7224.90.00); Điều 1 gia hạn với thép dài (7213.10.10; 7213.10.90; 7213.91.20; 7214.20.31; 7214.20.41; 7227.90.10; 7227.90.90; 7228.30.10; 9811.00.10 dẫn chiếu ba mã 7227/7228); Thông báo mục 2: «Từ ngày 22/3/2026 trở đi: 0%». Cột cs của 14 mã đã gỡ dòng thuế tự vệ từ phiên bản v4-2026-11-21-pvtm.]",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -4065,6 +4893,16 @@
       ],
       "issuedDate": "2023-03-21",
       "effectiveDate": "2023-03-22",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "693/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-03-22"
+      },
       "note": "Mã vụ việc AC01.SG04 — thép cuộn, thép dây nhập khẩu (HS 7213.91.90; 7217.10.10; 7217.10.29; 7229.90.99; 9839.10.00). [Đối chiếu 05/12/2026 bản gốc pvtm.gov.vn: Mục 2 Thông báo quy định thuế bổ sung 6,3% → 6,2% → 6,1% → 0% từ 22/03/2026 trở đi ⇒ biện pháp đã chấm dứt (HET_HIEU_LUC 22/03/2026). Cột cs của 4 mã 7213.91.90, 7217.10.10, 7217.10.29, 7229.90.99 đã gỡ dòng PVTM từ phiên bản v5-2026-12-05-pvtm.]",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + moit.gov.vn"
@@ -4102,6 +4940,15 @@
       ],
       "issuedDate": "2022-07-20",
       "effectiveDate": "2022-09-15",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "10/2022/TT-BTTTT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Thay thế Phụ lục I, II của TT 13/2018/TT-BTTTT (danh mục SP an toàn thông tin mạng NK theo giấy phép, chương 84/85). Từ 03/2025 Bộ TT&TT sáp nhập vào Bộ KH&CN — theo dõi văn bản thay thế.",
       "verified": true,
       "verifiedSource": "mst.gov.vn (Cổng Bộ) + luatvietnam.vn"
@@ -4139,6 +4986,15 @@
       ],
       "issuedDate": "2024-03-12",
       "effectiveDate": "2024-03-12",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "367/QĐ-BKHCN",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Đèn LED (QCVN 19:2019/BKHCN): bóng LED có balát lắp liền, bóng LED 2 đầu, đèn LED xách tay, đèn LED cố định — kiểm tra chất lượng sau thông quan. QĐ 3830/QĐ-BKHCN ngày 21/11/2025 hủy bỏ mã HS 9405.11.99 (đèn LED cố định, mục 10.4) khỏi danh mục.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + mst.gov.vn (QĐ 3830/QĐ-BKHCN)"
@@ -4173,9 +5029,20 @@
       ],
       "issuedDate": "2025-07-21",
       "replacedBy": "1309/QĐ-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2105/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2026-06-16"
+      },
       "note": "Mã vụ việc AD13-AS01 (đường mía, chương 17). Sửa đổi QĐ 1989/QĐ-BCT ngày 03/08/2023. ĐÃ BỊ BÃI BỎ bởi QĐ 1309/QĐ-BCT ngày 02/06/2026, hiệu lực 16/06/2026 (kết quả rà soát cuối kỳ — biện pháp CBPG+CTC đường mía Thái Lan được tiếp tục áp dụng đến 15/06/2031). Xác nhận theo sổ oz-wiki-plhq (bản chụp 2026-11-12, NGUON_A, đối chiếu hiệu lực true, căn cứ Điều 3 khoản 4 QĐ 1309). Đây là key trùng với 2105/QD-BCT-2025 (số hiệu hay viết có đuôi năm).",
       "verified": true,
-      "verifiedSource": "vbpl.ts24.com.vn + thuvienxuatnhapkhau.com + sổ oz-wiki-plhq (plhq-registry 2026-11-12)"
+      "verifiedSource": "vbpl.ts24.com.vn + thuvienxuatnhapkhau.com + sổ oz-wiki-plhq (plhq-registry 2026-11-12)",
+      "effectiveDate": "2025-07-21"
     },
     "09/2024/TT-BYT-DM10": {
       "code": "09/2024/TT-BYT-DM10",
@@ -4207,6 +5074,15 @@
       ],
       "issuedDate": "2024-06-11",
       "effectiveDate": "2024-07-26",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "09/2024/TT-BYT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Danh mục 10 — vắc xin",
       "verified": true,
       "verifiedSource": "vbpl.vn + chinhphu.vn"
@@ -4238,9 +5114,19 @@
         "39202091"
       ],
       "issuedDate": "2025-07-14",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2027/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Mã vụ việc ER01.AD07 — màng BOPP (HS 3920.20.10; 3920.20.91). Kết luận: CHẤM DỨT, không gia hạn thuế CBPG (không còn thuế CBPG với BOPP). Số hiệu hay viết 2027/QĐ-BCT-2025 hoặc 2027/2025/QĐ-BCT.",
       "verified": true,
-      "verifiedSource": "moit.gov.vn"
+      "verifiedSource": "moit.gov.vn",
+      "effectiveDate": "2025-07-23"
     },
     "2027/QD-BCT-2025": {
       "code": "2027/QD-BCT-2025",
@@ -4269,6 +5155,15 @@
         "39202091"
       ],
       "issuedDate": "2025-07-14",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2027/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
       "note": "Mã vụ việc ER01.AD07 — màng BOPP (HS 3920.20.10; 3920.20.91). Điều 1: CHẤM DỨT, không gia hạn thuế CBPG quy định tại QĐ 1900/QĐ-BCT; Điều 2: hiệu lực từ 23/07/2025. QĐ 2027/QĐ-BCT còn hiệu lực với tư cách quyết định chấm dứt biện pháp; cột cs của 39202010 và 39202091 đã gỡ dòng «Áp thuế CBPG» từ phiên bản v5-2026-12-05-pvtm. Số hiệu hay viết 2027/QĐ-BCT-2025 hoặc 2027/2025/QĐ-BCT.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + moit.gov.vn",
@@ -4303,6 +5198,16 @@
       "issuedDate": "2025-07-18",
       "effectiveDate": "2025-07-18",
       "replacedBy": "1400/QĐ-BCT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2093/QĐ-BCT",
+        "registryStatus": "HET_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2026-06-14"
+      },
       "note": "Mã vụ việc AD22 (HS 7005.29.20; 7005.29.90). QĐ 2093/QĐ-BCT ngày 18/07/2025 là quyết định KHỞI XƯỚNG điều tra; thuế tạm thời theo QĐ 228/QĐ-BCT ngày 30/01/2026; thuế CBPG chính thức: QĐ 1400/QĐ-BCT ngày 12/06/2026 — Điều 1 (2 mã trên), Điều 2: hiệu lực 14/06/2026. Cột cs của 2 mã đổi từ (228/QĐ-BCT-2026) sang (1400/QĐ-BCT) từ phiên bản v4-2026-11-21-pvtm. Đã đọc bản gốc (PDF ký, bản quét) ngày 21/11/2026: https://pvtm.gov.vn/data/00195410-a87c-4a80-989d-83a83a4e020d/userfiles/files/QD%201400%20QD%20BCT%2012_06_2026.pdf. Khớp sổ oz-wiki-plhq bản chụp 2026-11-20 (NGUON_A: 2093 và 228 HET_HIEU_LUC từ 2026-06-14; 1400 CON_HIEU_LUC). Chưa đối chiếu: mức thuế theo từng công ty và thời hạn trong Thông báo kèm theo. Số hiệu hay viết 2093/QĐ-BCT-2025.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + moit.gov.vn"
@@ -4335,6 +5240,15 @@
       ],
       "issuedDate": "2018-12-28",
       "effectiveDate": "2019-02-12",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "47/2018/TT-NHNN",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Vàng nguyên liệu (HS 7108.12.10; 7108.12.90) thuộc quản lý NHNN.",
       "verified": true,
       "verifiedSource": "chinhphu.vn + congbao.chinhphu.vn"
@@ -4371,6 +5285,16 @@
       ],
       "issuedDate": "2025-01-14",
       "effectiveDate": "2025-01-29",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "143/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-01-29"
+      },
       "note": "Mã vụ việc AD17. HS 7312.10.91; 7312.10.99 (đường kính 9,0–16,0 mm). Thuế: Malaysia 9,79%–12,06%, Thái Lan 11%, Trung Quốc 10,48%–28%; 5 năm từ 29/01/2025 (đến 29/01/2030). Số hiệu hay viết 143/QĐ-BCT-2025. [Sửa đổi bởi QĐ 2927/QĐ-BCT ngày 04/11/2026, hiệu lực 19/11/2026 (vụ AR01.AD17): điều chỉnh mức thuế CBPG đối với Nhóm công ty Boxing (STT 12 Mục 3) xuống 4,47%; Mục 4 Thông báo giữ nguyên mô tả hàng hóa, mã HS và mức thuế các nhóm công ty khác theo QĐ 143/QĐ-BCT.]",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (QĐ 143 & QĐ 2927) + luatvietnam.vn"
@@ -4409,6 +5333,15 @@
       ],
       "issuedDate": "2022-07-20",
       "effectiveDate": "2022-09-15",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "10/2022/TT-BTTTT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Thay thế Phụ lục I, II của TT 13/2018/TT-BTTTT (danh mục SP an toàn thông tin mạng NK theo giấy phép, chương 84/85). Từ 03/2025 Bộ TT&TT sáp nhập vào Bộ KH&CN — theo dõi văn bản thay thế.",
       "verified": true,
       "verifiedSource": "mst.gov.vn (Cổng Bộ) + luatvietnam.vn"
@@ -4444,9 +5377,19 @@
         "93069010"
       ],
       "issuedDate": "2023-09-13",
-      "effectiveDate": "2023-09-13",
+      "effectiveDate": "2024-02-01",
       "replaces": "08/2019/TT-BCA",
-      "note": "Hiệu lực sau khi TT 08/2019/TT-BCA bị bãi bỏ. Theo dõi QĐ danh mục BCA mới hơn nếu Bộ Công an ban hành thay thế.",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "6266/QĐ-BCA",
+        "registryStatus": "CHUA_XAC_MINH",
+        "basis": "PENDING_PRIMARY_PDF",
+        "matchMode": "PARENT_DOC",
+        "blockerCode": "THIEU_BAI_TUONG_MINH"
+      },
+      "note": "Hiệu lực sau khi TT 08/2019/TT-BCA bị bãi bỏ (hiệu lực từ 2024-02-01 theo Nguồn A). [CHỜ PDF BẬC A — THIEU_BAI_TUONG_MINH] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13): nguồn thứ cấp ghi QĐ 8378/QĐ-BCA (14/10/2025) thay thế QĐ 6266/QĐ-BCA, và QĐ 8378/QĐ-BCA đã bị bãi bỏ từ 2026-07-28 theo QĐ 4814/QĐ-BCA (PDF ký đóng dấu trên vanban.bocongan.gov.vn); do thiếu PDF gốc bậc A của QĐ 8378/QĐ-BCA nên chưa chốt bãi bỏ tường minh Điều 2 đối với QĐ 6266/QĐ-BCA. Danh mục rủi ro hiện hành của Bộ Công an là TT 125/2026/TT-BCA (hiệu lực 2026-07-01).",
       "verified": true,
       "verifiedSource": "luatvietnam.vn"
     },
@@ -4482,7 +5425,17 @@
       ],
       "issuedDate": "2019-12-18",
       "effectiveDate": "2019-12-18",
-      "note": "Công bố mã HS cho 29 sản phẩm nhóm 2 (vũ khí, vật liệu nổ, công cụ hỗ trợ, áo giáp…). Căn cứ TT 08/2019/TT-BCA — thông tư này đã bị bãi bỏ, danh mục nhóm 2 BCA hiện theo QĐ 6266/QĐ-BCA (2023); cần đối chiếu mã HS với QĐ 6266. Số hiệu hay viết 9981/QĐ-BCA 2019.",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "9981/QĐ-BCA",
+        "registryStatus": "CHUA_XAC_MINH",
+        "basis": "PENDING_PRIMARY_PDF",
+        "matchMode": "PARENT_DOC",
+        "blockerCode": "THIEU_PDF_A"
+      },
+      "note": "Công bố mã HS cho 29 sản phẩm nhóm 2 (vũ khí, vật liệu nổ, công cụ hỗ trợ, áo giáp…). [CHỜ PDF BẬC A — THIEU_PDF_A] Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13): đã rà vanban.bocongan.gov.vn, vbpl.vn, congbao.chinhphu.vn và vanban.chinhphu.vn nhưng chưa có bản gốc bậc A nên giữ nguyên trạng thái chờ xác minh hiệu lực (không tự chốt từ nguồn thứ cấp). Danh mục rủi ro hiện hành của Bộ Công an theo NĐ 37/2026/NĐ-CP là TT 125/2026/TT-BCA (hiệu lực 2026-07-01). Số hiệu hay viết 9981/QĐ-BCA 2019.",
       "verified": true,
       "verifiedSource": "luatvietnam.vn + lawnet.vn"
     },
@@ -4516,7 +5469,16 @@
       "issuedDate": "2023-12-29",
       "effectiveDate": "2024-02-15",
       "verified": true,
-      "verifiedSource": "Công báo số 95+96 ngày 19-01-2024 / oz-wiki-plhq"
+      "verifiedSource": "Công báo số 95+96 ngày 19-01-2024 / oz-wiki-plhq",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "45/2023/TT-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      }
     },
     "1914/QD-BCT": {
       "code": "1914/QD-BCT",
@@ -4547,9 +5509,20 @@
         "29224220"
       ],
       "issuedDate": "2025-07-02",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1914/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2030-07-23"
+      },
       "note": "Mã vụ việc ER01.AD09. HS 2922.42.20. Gia hạn CBPG 5 năm (23/07/2025–22/07/2030), thuế 3.396.156–6.385.289 đ/tấn. Số hiệu hay viết 1914/QĐ-BCT-2025.",
       "verified": true,
-      "verifiedSource": "luatvietnam.vn + moit.gov.vn"
+      "verifiedSource": "luatvietnam.vn + moit.gov.vn",
+      "effectiveDate": "2025-07-23"
     },
     "1914/QD-BCT-2025": {
       "code": "1914/QD-BCT-2025",
@@ -4580,9 +5553,20 @@
         "29224220"
       ],
       "issuedDate": "2025-07-02",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1914/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-07-23"
+      },
       "note": "Mã vụ việc ER01.AD09. HS 2922.42.20. Gia hạn CBPG 5 năm (23/07/2025–22/07/2030), thuế 3.396.156–6.385.289 đ/tấn. Số hiệu hay viết 1914/QĐ-BCT-2025.",
       "verified": true,
-      "verifiedSource": "luatvietnam.vn + moit.gov.vn"
+      "verifiedSource": "luatvietnam.vn + moit.gov.vn",
+      "effectiveDate": "2025-07-23"
     },
     "125/2021/TT-BCA": {
       "code": "125/2021/TT-BCA",
@@ -4614,6 +5598,15 @@
       ],
       "issuedDate": "2021-12-30",
       "effectiveDate": "2022-03-01",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "125/2021/TT-BCA",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "QCVN 04:2021/BCA. Kèm Danh mục chi tiết mã số HS pháo hoa, pháo hoa nổ (chương 36).",
       "verified": true,
       "verifiedSource": "congbao.chinhphu.vn + chinhphu.vn"
@@ -4651,6 +5644,15 @@
       "issuedDate": "2024-02-02",
       "effectiveDate": "2024-03-20",
       "replaces": "11/2021/TT-BNNPTNT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "01/2024/TT-BNNPTNT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN — sửa đổi bởi Điều 2 TT 18/2024/TT-BNNPTNT từ 2025-01-13; bãi bỏ các quy định về kiểm tra chất lượng đối với sản phẩm, hàng hóa tại Phụ lục II và Phụ lục III từ 2026-07-01 theo Điều 6 khoản 3 TT 27/2026/TT-BNNMT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq Nguồn A (bản chụp 2026-12-13, NGUON_A, đối chiếu 2026-11-21; TYPO trong enrichment: \"FT\" → đúng là TT 01/2024/TT-BNNPTNT — cùng một văn bản): https://chinhphu.vn/?docid=209723&pageid=27160",
       "verified": true,
       "verifiedSource": "chinhphu.vn"
@@ -4688,6 +5690,15 @@
       "issuedDate": "2024-02-02",
       "effectiveDate": "2024-03-20",
       "replaces": "11/2021/TT-BNNPTNT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "01/2024/TT-BNNPTNT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN — sửa đổi bởi Điều 2 TT 18/2024/TT-BNNPTNT từ 2025-01-13; bãi bỏ các quy định về kiểm tra chất lượng đối với sản phẩm, hàng hóa tại Phụ lục II và Phụ lục III từ 2026-07-01 theo Điều 6 khoản 3 TT 27/2026/TT-BNNMT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq Nguồn A (bản chụp 2026-12-13, NGUON_A, đối chiếu 2026-11-21; TYPO issuer trong enrichment: \"BBNPTNT\" → đúng là BNNPTNT; cùng văn bản TT 01/2024/TT-BNNPTNT): https://chinhphu.vn/?docid=209723&pageid=27160",
       "verified": true,
       "verifiedSource": "chinhphu.vn"
@@ -4726,6 +5737,15 @@
       "issuedDate": "2024-02-02",
       "effectiveDate": "2024-03-20",
       "replaces": "11/2021/TT-BNNPTNT",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "01/2024/TT-BNNPTNT",
+        "registryStatus": "HET_HIEU_LUC_MOT_PHAN",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "[HẾT HIỆU LỰC MỘT PHẦN — sửa đổi bởi Điều 2 TT 18/2024/TT-BNNPTNT từ 2025-01-13; bãi bỏ các quy định về kiểm tra chất lượng đối với sản phẩm, hàng hóa tại Phụ lục II và Phụ lục III từ 2026-07-01 theo Điều 6 khoản 3 TT 27/2026/TT-BNNMT] Đối chiếu hiệu lực theo sổ oz-wiki-plhq Nguồn A (bản chụp 2026-12-13, NGUON_A, đối chiếu 2026-11-21; TYPO trong enrichment: \"01/I_2024\" → đúng là 01/2024/TT-BNNPTNT — cùng một văn bản): https://chinhphu.vn/?docid=209723&pageid=27160",
       "verified": true,
       "verifiedSource": "chinhphu.vn"
@@ -4763,6 +5783,16 @@
       ],
       "issuedDate": "2025-07-04",
       "effectiveDate": "2025-07-06",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1959/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC",
+        "registryValidUntil": "2030-07-06"
+      },
       "note": "Mã vụ việc AD20. Thuế CBPG chính thức 23,10%–27,83% với thép cán nóng Trung Quốc (dày 1,2–25,4 mm, rộng ≤1.880 mm) thuộc đủ 27 mã HS tại Điều 1 (nhóm 7208, 7211, 7225, 7226), 5 năm từ 06/07/2025 đến 06/07/2030; Ấn Độ: chấm dứt điều tra. Bổ sung vào cột cs của 26 mã còn thiếu từ v5-2026-12-05-pvtm.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 05/12/2026) + luatvietnam.vn"
@@ -4798,7 +5828,17 @@
       "effectiveDate": "2024-07-01",
       "replaces": "Phụ lục III của 1182/QD-BCT",
       "verified": true,
-      "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn"
+      "verifiedSource": "thuvienphapluat.vn + luatvietnam.vn",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1725/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "PARENT_DOC"
+      },
+      "note": "Đối chiếu 16/12/2026 theo sổ oz-wiki-plhq (bản chụp 2026-12-13, Nguồn A): CON_HIEU_LUC từ 2024-07-01 đối với danh mục kiểm tra hiệu suất năng lượng và dán nhãn năng lượng; cần đối chiếu song song nhóm hiệu suất năng lượng thuộc khung rủi ro NĐ 37/2026/NĐ-CP tại TT 33/2026/TT-BCT từ 2026-07-01."
     },
     "2652/QD-BCT": {
       "code": "2652/QD-BCT",
@@ -4831,6 +5871,15 @@
       ],
       "issuedDate": "2026-10-13",
       "effectiveDate": "2026-10-16",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2652/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA"
+      },
       "note": "Vụ việc ER01.AD10. Điều 1: gia hạn thêm 05 năm thuế CBPG với sợi dài polyester mã 5402.33.10, 5402.33.90, 5402.46.10, 5402.46.90, 5402.47.10, 5402.47.90 xuất xứ Ấn Độ, In-đô-nê-xi-a, Ma-lai-xi-a, Trung Quốc; Điều 3: hiệu lực 16/10/2026; Điều 4: QĐ 2302, 928, 2866, 2149, 3546, 3600/QĐ-BCT hết hiệu lực. Chưa đối chiếu mức thuế theo từng công ty trong Thông báo kèm theo. CHƯA có trong sổ oz-wiki-plhq bản chụp 2026-11-20 (cần bổ sung sổ).",
       "verified": true,
       "verifiedSource": "bản gốc moit.gov.vn (PDF ký, đọc 21/11/2026)"
@@ -4866,6 +5915,16 @@
       ],
       "issuedDate": "2026-09-07",
       "effectiveDate": "2026-09-22",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2174/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2031-09-22"
+      },
       "note": "Vụ việc AD23. Điều 1: thuế CBPG chính thức với gạch gốm, sứ ốp lát Ấn Độ mã 6907.21.21–6907.21.24, 6907.21.91–6907.21.94; Điều 2: hiệu lực sau 15 ngày kể từ ngày ban hành (sổ: 22/09/2026 – 22/09/2031). Chưa đối chiếu mức thuế theo từng công ty trong Thông báo kèm theo.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 21/11/2026) + sổ oz-wiki-plhq"
@@ -4898,6 +5957,16 @@
       ],
       "issuedDate": "2026-06-12",
       "effectiveDate": "2026-06-14",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1400/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2031-06-14"
+      },
       "note": "Vụ việc AD22. Điều 1: thuế CBPG chính thức với kính nổi không màu In-đô-nê-xi-a, Ma-lai-xi-a mã 7005.29.20, 7005.29.90; Điều 2: hiệu lực 14/06/2026 (sổ: đến 14/06/2031). Thay thuế tạm thời QĐ 228/QĐ-BCT. Chưa đối chiếu mức thuế theo từng công ty trong Thông báo kèm theo.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký, đọc 21/11/2026) + sổ oz-wiki-plhq"
@@ -4932,6 +6001,16 @@
       ],
       "issuedDate": "2026-11-04",
       "effectiveDate": "2026-11-19",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "2927/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2030-01-29"
+      },
       "note": "Mã vụ việc AR01.AD17. Điều 1 & Mục 1–2 Thông báo: điều chỉnh mức thuế CBPG đối với Nhóm công ty Boxing (STT 12 Mục 3 QĐ 143/QĐ-BCT) xuống 4,47%. Điều 4: có hiệu lực sau 15 ngày kể từ ngày ban hành (19/11/2026), áp dụng đến hết thời hạn QĐ 143/QĐ-BCT (29/01/2030). Mục 4 Thông báo: giữ nguyên mô tả hàng hóa (HS 7312.10.91; 7312.10.99) và mức thuế các công ty khác theo QĐ 143/QĐ-BCT.",
       "verified": true,
       "verifiedSource": "bản gốc pvtm.gov.vn (PDF ký số, đọc 05/12/2026) + sổ oz-wiki-plhq"
@@ -4969,11 +6048,19 @@
       ],
       "issuedDate": "2026-06-02",
       "effectiveDate": "2026-06-16",
+      "validityCheck": {
+        "checkedAt": "2026-12-16",
+        "source": "oz-wiki-plhq",
+        "registryVersion": "2026-12-13",
+        "registrySoHieu": "1310/QĐ-BCT",
+        "registryStatus": "CON_HIEU_LUC",
+        "basis": "NGUON_A_VERIFIED",
+        "matchMode": "DIRECT_KHOA",
+        "registryValidUntil": "2031-06-15"
+      },
       "note": "Mã vụ việc AC02.AD13-AS01. Điều 1–2: gia hạn từ 16/06/2026 biện pháp chống lẩn tránh PVTM (thuế CBPG 42,99% + CTC 4,65% = 47,64%, trừ 8 công ty Mục 3.2) đối với đường mía (HS 1701.13.00, 1701.14.00, 1701.91.00, 1701.99.10, 1701.99.90, 1702.90.91) xuất xứ Campuchia, In-đô-nê-xi-a, Lào, Ma-lai-xi-a, Mi-an-ma; thời hạn theo QĐ 1309/QĐ-BCT đến hết 15/06/2031.",
       "verified": true,
       "verifiedSource": "bản gốc moit.gov.vn (PDF ký, đọc 05/12/2026) + sổ oz-wiki-plhq"
     }
-  },
-  "verifiedTitles": 113,
-  "verifiedTitlesUpdatedAt": "2026-11-26"
+  }
 }
