@@ -1160,6 +1160,7 @@ async function xuLyChiMuc(db, body) {
   for (const r of rows) {
     const heSo = tanSuat.get(r.khoa) || 1;
     const dsMuc = docJsonAnToan(r.muc_json, []);
+    if (!Array.isArray(dsMuc)) continue; // dòng túi hồ sơ chữ ('hs:…') không phải danh sách mục
     for (const hit of dsMuc) {
       const ma4 = Array.isArray(hit) ? hit[0] : hit?.ma4;
       const kenh = Array.isArray(hit) ? hit[1] : hit?.kenh;
@@ -1181,6 +1182,27 @@ async function xuLyChiMuc(db, body) {
     }
   }
   return { status: 200, duLieu: { ok: true, ungVien } };
+}
+
+// Túi hồ sơ chữ (#3122, lib/cloudflare/ho-so-chu-cf.js): Đạo 2 chỉ trả túi theo khoá; não (Cửa) tự tính túi cần đọc và tự chấm
+// BM25 bằng taoHoSoChuTuGoi, nên ở đây không có logic chấm nào. Khoá chỉ nhận đúng dạng 'hs:meta' | 'hs:c:<n>' | 'hs:n:<n>'.
+const RE_KHOA_TUI_HO_SO = /^hs:(?:meta|[cn]:\d{1,6})$/;
+const TRAN_KHOA_TUI_HO_SO = 2000;
+async function xuLyHoSoTui(db, body) {
+  if (!Array.isArray(body?.khoa)) {
+    return { status: 400, duLieu: { ok: false, loi: 'Truong khoa phai la mang' } };
+  }
+  const dsKhoa = [...new Set(body.khoa.filter((k) => typeof k === 'string' && RE_KHOA_TUI_HO_SO.test(k)))];
+  if (dsKhoa.length > TRAN_KHOA_TUI_HO_SO) {
+    return { status: 400, duLieu: { ok: false, loi: `Qua ${TRAN_KHOA_TUI_HO_SO} khoa tui mot lan goi` } };
+  }
+  const rows = await truyVanTheoDanhSachKhoa(db, 'SELECT khoa, muc_json FROM d2_chi_muc WHERE khoa IN', '', dsKhoa);
+  const tui = {};
+  for (const r of rows) {
+    const o = docJsonAnToan(r.muc_json, null);
+    if (o && typeof o === 'object' && !Array.isArray(o)) tui[r.khoa] = o;
+  }
+  return { status: 200, duLieu: { ok: true, soKhoa: dsKhoa.length, tui } };
 }
 
 async function xuLyDoThi(db, body) {
@@ -1572,6 +1594,7 @@ export default {
     let ketQua;
     if (pathname === '/buoc0') ketQua = await xuLyBuoc0(db, body);
     else if (pathname === '/chi-muc') ketQua = await xuLyChiMuc(db, body);
+    else if (pathname === '/ho-so-tui') ketQua = await xuLyHoSoTui(db, body);
     else if (pathname === '/do-thi') ketQua = await xuLyDoThi(db, body);
     else if (pathname === '/goi') ketQua = await xuLyGoi(db, body);
     else if (pathname === '/goi-nhom') ketQua = await xuLyGoiNhom(db, body);
