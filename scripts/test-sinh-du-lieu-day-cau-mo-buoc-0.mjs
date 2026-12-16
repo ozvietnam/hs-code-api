@@ -15,13 +15,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GOC = path.resolve(__dirname, '..');
 
 const { moSoCa, nhanTraLoi, kiemBangChung } = require('../lib/tri-thuc/hoi-thoai');
-const { chuCuaKhach } = require('../lib/tri-thuc/ghep-chuoi');
+const { chuCuaKhach, NGUON_HOI_MO_BUOC_0 } = require('../lib/tri-thuc/ghep-chuoi');
 const { traLoiMoHinh } = require('../lib/tri-thuc/khach-gia-lap');
+const { napBoThu } = await import('./do-hoi-thoai.mjs');
 
 const STAMP = `${process.pid}-${Date.now()}`;
 const DIR_1 = path.join(os.tmpdir(), `hs-cau-mo-t1-${STAMP}`);
 const DIR_2 = path.join(os.tmpdir(), `hs-cau-mo-t2-${STAMP}`);
 const DIR_CAM = path.join(GOC, `tmp-cam-cau-mo-${STAMP}`);
+const DIR_LEAK = path.join(os.tmpdir(), `hs-cau-mo-leak-${STAMP}`);
 
 let daPass = 0;
 let daFail = 0;
@@ -38,6 +40,18 @@ function kiem(ten, dieuKien, chiTiet = '') {
 
 function sha256File(duongDan) {
   return crypto.createHash('sha256').update(fs.readFileSync(duongDan)).digest('hex');
+}
+
+function ngoacCanBang(str) {
+  let dTron = 0;
+  let dVuong = 0;
+  for (const ch of String(str || '')) {
+    if (ch === '(') dTron += 1;
+    else if (ch === ')') { if (dTron === 0) return false; dTron -= 1; }
+    else if (ch === '[') dVuong += 1;
+    else if (ch === ']') { if (dVuong === 0) return false; dVuong -= 1; }
+  }
+  return dTron === 0 && dVuong === 0;
 }
 
 function chayNode(args) {
@@ -74,7 +88,7 @@ try {
   // 3. Chạy 2 lần độc lập -> SHA-256 phải trùng khớp tuyệt đối
   const thamSo = [
     'scripts/sinh-du-lieu-day-cau-mo-buoc-0.mjs',
-    '--gioi-han-tien-le=120',
+    '--gioi-han-tien-le=200',
     '--so-mau-am=40',
     '--json',
   ];
@@ -96,10 +110,10 @@ try {
     .map((d) => JSON.parse(d));
 
   kiem('tập sinh có đủ tien_le_tach, tien_le_day_du và mau_am_thieu_thong_tin',
-    manifest.theoNguon.tien_le_tach > 0
-    && manifest.theoNguon.tien_le_day_du > 0
-    && manifest.theoNguon.mau_am_thieu_thong_tin === 40,
-    JSON.stringify(manifest.theoNguon));
+    manifest.theoNguonDuLieu.tien_le_tach > 0
+    && manifest.theoNguonDuLieu.tien_le_day_du > 0
+    && manifest.theoNguonDuLieu.mau_am_thieu_thong_tin === 40,
+    JSON.stringify(manifest.theoNguonDuLieu));
   kiem('có đủ cả hai loại đáp án CO_MO_TA và KHONG_RO và nhiều mẫu câu hỏi mở',
     manifest.theoDapAn.CO_MO_TA > 0
     && manifest.theoDapAn.KHONG_RO === 40
@@ -109,20 +123,24 @@ try {
     manifest.tongViDu === rows.length
     && manifest.theoPhan.train + manifest.theoPhan.val + manifest.theoPhan.holdout === rows.length);
 
+  const phanTheoNguonId = new Map();
   const phanTheoMoTa = new Map();
+  const phanTheoDapAn = new Map();
+  const phanTheoTrich = new Map();
   let cauTrucOk = true;
   let chiTietLoi = '';
 
   for (const row of rows) {
     if (
-      row.loaiCau !== 'BUOC_0_CAU_MO'
+      row.nguon !== NGUON_HOI_MO_BUOC_0
+      || row.loaiCau !== 'DU_KIEN'
       || row.khoa !== 'hoiMoBuoc0'
       || row.cauMo !== true
       || !Array.isArray(row.luaChon)
       || row.luaChon.length !== 0
       || !Array.isArray(row.canCuCau)
       || row.canCuCau.length === 0
-      || row.canCuCau.some((c) => typeof c !== 'string')
+      || row.canCuCau.some((c) => !(typeof c === 'string' || (c && typeof c.idCau === 'string')))
     ) {
       cauTrucOk = false;
       chiTietLoi = `sai khung câu mở ở ${row.id}`;
@@ -134,17 +152,57 @@ try {
       break;
     }
     const mk = khongDau(row.moTa);
+    const dk = khongDau(row.dapAn);
+    const tk = khongDau(row.trich);
+    if (phanTheoNguonId.has(row.nguonId) && phanTheoNguonId.get(row.nguonId) !== row.phan) {
+      cauTrucOk = false;
+      chiTietLoi = `rò nguonId ${row.nguonId} giữa các phần`;
+      break;
+    }
+    phanTheoNguonId.set(row.nguonId, row.phan);
     if (phanTheoMoTa.has(mk) && phanTheoMoTa.get(mk) !== row.phan) {
       cauTrucOk = false;
       chiTietLoi = `rò moTa giữa các phần ở ${row.id}`;
       break;
     }
     phanTheoMoTa.set(mk, row.phan);
+    if (!row.laDapAnAm) {
+      if (phanTheoDapAn.has(dk) && phanTheoDapAn.get(dk) !== row.phan) {
+        cauTrucOk = false;
+        chiTietLoi = `rò dapAn giữa các phần ở ${row.id}`;
+        break;
+      }
+      phanTheoDapAn.set(dk, row.phan);
+      if (phanTheoTrich.has(tk) && phanTheoTrich.get(tk) !== row.phan) {
+        cauTrucOk = false;
+        chiTietLoi = `rò trich giữa các phần ở ${row.id}`;
+        break;
+      }
+      phanTheoTrich.set(tk, row.phan);
+      if (!ngoacCanBang(row.trich) || !ngoacCanBang(row.dapAn)) {
+        cauTrucOk = false;
+        chiTietLoi = `ngoặc chưa đóng trong trich/dapAn ở ${row.id}`;
+        break;
+      }
+      const posTr = row.moTa.indexOf(row.trich);
+      if (
+        posTr >= 0
+        && (
+          (/\d$/.test(row.trich) && /^\.\d/.test(row.moTa.slice(posTr + row.trich.length, posTr + row.trich.length + 2)))
+          || (/^\d/.test(row.trich) && /\d\.$/.test(row.moTa.slice(Math.max(0, posTr - 2), posTr)))
+        )
+      ) {
+        cauTrucOk = false;
+        chiTietLoi = `cắt đứt số thập phân trong trich ở ${row.id}: ${row.trich}`;
+        break;
+      }
+    }
 
-    // Kiểm tra tương thích 100 phan tram với traLoiMoHinh -> nhanTraLoi -> kiemBangChung -> chuCuaKhach
+    // Kiểm tra tương thích với traLoiMoHinh -> nhanTraLoi -> kiemBangChung -> chuCuaKhach
     const cau = {
       khoa: row.khoa,
-      nguon: 'BUOC_0_CAU_MO',
+      nguon: row.nguon,
+      loaiCau: row.loaiCau,
       cauMo: true,
       noiDung: row.noiDung,
       luaChon: row.luaChon,
@@ -168,14 +226,14 @@ try {
     });
 
     if (row.laDapAnAm === false) {
-      if (!row.moTa.includes(row.trich) || row.trich.length < 12 || row.dapAn === 'KHONG_RO') {
+      if (!row.moTa.includes(row.trich) || row.trich.length < 15 || row.dapAn === 'KHONG_RO') {
         cauTrucOk = false;
         chiTietLoi = `trich/dapAn dương không hợp lệ ở ${row.id}`;
         break;
       }
-      const dk = soCaSau.duKien.find((d) => d.khoa === 'hoiMoBuoc0');
-      const kqBc = dk ? kiemBangChung(soCaSau, dk) : { hopLe: false };
-      if (!dk || dk.giaTri !== 'DA_MO_TA' || !kqBc.hopLe) {
+      const dkItem = soCaSau.duKien.find((d) => d.khoa === 'hoiMoBuoc0');
+      const kqBc = dkItem ? kiemBangChung(soCaSau, dkItem) : { hopLe: false };
+      if (!dkItem || dkItem.giaTri !== 'DA_MO_TA' || !kqBc.hopLe) {
         cauTrucOk = false;
         chiTietLoi = `kiemBangChung không đạt ở ${row.id}: ${JSON.stringify(kqBc)}`;
         break;
@@ -200,18 +258,45 @@ try {
   }
   kiem('mọi bản ghi khớp hợp đồng traLoiMoHinh, kiemBangChung, chuCuaKhach và không rò split', cauTrucOk, chiTietLoi);
 
-  // 5. Kiểm chống lọt bộ thử 1.815 ca phải đạt tongTrung === 0
+  // Kiểm không rò Jaccard >= 0.7 giữa val/holdout với train trên toàn bộ tập sinh thử
+  const tokTap = (s) => new Set(khongDau(s).split(/[^a-z0-9]+/).filter((x) => x.length >= 3));
+  const trainToks = rows.filter((r) => r.phan === 'train' && !r.laDapAnAm).map((r) => tokTap(r.moTa));
+  let soRoJaccard = 0;
+  for (const r of rows) {
+    if (r.phan === 'train' || r.laDapAnAm) continue;
+    const s = tokTap(r.moTa);
+    for (const ts of trainToks) {
+      let inter = 0;
+      for (const w of s) if (ts.has(w)) inter += 1;
+      const u = s.size + ts.size - inter;
+      if (u > 0 && inter / u >= 0.7) { soRoJaccard += 1; break; }
+    }
+  }
+  kiem('không rò tương đồng Jaccard >= 0.7 giữa val/holdout và train', soRoJaccard === 0, `soRoJaccard=${soRoJaccard}`);
+
+  // 5. Kiểm chống lọt bộ thử 1.815 ca phải đạt tongTrung === 0 + gài ca ngược bắt lọt EXIT=1
   const rKiem = chayNode(['scripts/kiem-lot-bo-thu-3099.mjs', `--du-lieu=${DIR_1}`, '--json']);
   const kqKiem = JSON.parse(rKiem.stdout || '{}');
   kiem('kiem-lot-bo-thu-3099 trả tongBoThu=1815, tongTrung=0, EXIT=0',
     rKiem.exit === 0 && kqKiem.tongBoThu === 1815 && kqKiem.tongTrung === 0,
     `exit=${rKiem.exit} ${rKiem.stdout}`);
 
+  const { ds: boThu } = napBoThu('thu-sach-hai-phan', 1, 5);
+  fs.mkdirSync(DIR_LEAK, { recursive: true });
+  fs.writeFileSync(
+    path.join(DIR_LEAK, 'all.jsonl'),
+    `${JSON.stringify({ id: `leak:${boThu[0].id}`, nguonId: boThu[0].id, moTa: boThu[0].ten })}\n`,
+    'utf8',
+  );
+  const rLot = chayNode(['scripts/kiem-lot-bo-thu-3099.mjs', `--du-lieu=${DIR_LEAK}`, '--json']);
+  kiem('ca ngược gài lọt thu-sach-hai-phan bị bắt với EXIT=1', rLot.exit === 1, `exit=${rLot.exit}`);
+
   assert.equal(daFail, 0);
 } finally {
   fs.rmSync(DIR_1, { recursive: true, force: true });
   fs.rmSync(DIR_2, { recursive: true, force: true });
   fs.rmSync(DIR_CAM, { recursive: true, force: true });
+  fs.rmSync(DIR_LEAK, { recursive: true, force: true });
 }
 
 console.log(`=== ALL ${daPass} TESTS PASSED ===`);
