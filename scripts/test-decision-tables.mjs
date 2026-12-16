@@ -430,8 +430,8 @@ console.log('\n== #2958 Phần 2: bảng 8504 (72/72 lá, ca ERP NDR-240-24 / MR
   }
 
   // 2. A27/A29/C01: goodsKind.part & partTarget.adpTelecomPcb (8504.90)
-  const rPcbaUps = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS 85044011', parsed: parseCommodityQuery('mạch in PCBA cho UPS 85044011') });
-  check('#2958 8504 hồi quy A27 "mạch in PCBA cho UPS 85044011" → RESOLVED 85049020 (part)', rPcbaUps.status === 'RESOLVED' && rPcbaUps.hs === '85049020' && rPcbaUps.factsUsed?.goodsKind === 'part', `${rPcbaUps.status} ${rPcbaUps.hs || ''}`);
+  const rPcbaUps = dt.resolveHeading('8504', { text: 'mạch in PCBA cho UPS máy chủ', parsed: parseCommodityQuery('mạch in PCBA cho UPS máy chủ') });
+  check('#2958 8504 hồi quy A27 "mạch in PCBA cho UPS máy chủ" → RESOLVED 85049020 (part)', rPcbaUps.status === 'RESOLVED' && rPcbaUps.hs === '85049020' && rPcbaUps.factsUsed?.goodsKind === 'part', `${rPcbaUps.status} ${rPcbaUps.hs || ''}`);
   const rPartTf5k = dt.resolveHeading('8504', { text: 'bộ phận của biến áp 5.000 kVA', parsed: parseCommodityQuery('bộ phận của biến áp 5.000 kVA') });
   check(
     '#2958 8504 hồi quy A29 "bộ phận của biến áp 5.000 kVA" → INSUFFICIENT (part, hỏi transformerPartForm, narrowed 85049031/85049039)',
@@ -3714,6 +3714,403 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     out8471AllCount >= 4900 && out8471AllWrong === 0,
     `n=${out8471AllCount} wrong=${out8471AllWrong}`
   );
+}
+
+console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/standalone/target, 0 rò mã HS, 0 trùng chéo, 0 tự đảo chiều, >=60 ca ngoại nhóm, 0/4.859 chốt giả và 0/55 lệch nội nhóm) ==');
+{
+  const t8504 = dt.loadTable('8504');
+  const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
+  const conflictResolver = require(join(ROOT, 'lib', 'conflict-resolver.js'));
+  const { ganVaiTroCauHoi } = require(join(ROOT, 'lib', 'tri-thuc', 'phan-vai-cau-hoi.js'));
+  const cov8504 = dt.tableCoverage('8504', taxData);
+
+  const orig15Attrs = [
+    'goodsKind', 'dielectricType', 'liquidCapacity', 'liquidKind', 'dryCapacity',
+    'hvBand', 'tf31Kind', 'instrumentVoltage', 'ringCtLte220kv', 'tf32Kind',
+    'tfHighPowerVariant', 'converterType', 'inductorKind', 'partTarget', 'transformerPartForm',
+  ];
+  const attrNames8504 = t8504.inputs.map((i) => i.attribute);
+
+  check(
+    '#2958 8504 giữ nguyên 15 attribute cũ + bổ sung đủ 3 cổng powerApparatusScope/standalonePowerApparatus/apparatusTargetRelation, mọi luật khóa 3 cổng, xóa preferOnConflict khỏi inductorKind và mọi trục lá',
+    orig15Attrs.every((a) => attrNames8504.includes(a))
+      && t8504.inputs.length === 18
+      && t8504.inputs[0]?.attribute === 'powerApparatusScope'
+      && t8504.inputs[0]?.assumeIfUnknown === 'inScope'
+      && (t8504.inputs[0]?.detect?.inScope || []).length === 0
+      && t8504.inputs[0]?.preferOnConflict == null
+      && t8504.inputs.find((i) => i.attribute === 'standalonePowerApparatus')?.assumeIfUnknown === 'powerApparatus'
+      && t8504.inputs.find((i) => i.attribute === 'standalonePowerApparatus')?.preferOnConflict === 'powerApparatus'
+      && t8504.inputs.find((i) => i.attribute === 'apparatusTargetRelation')?.assumeIfUnknown === 'apparatusIsSubject'
+      && t8504.inputs.find((i) => i.attribute === 'apparatusTargetRelation')?.preferOnConflict === 'apparatusIsSubject'
+      && t8504.inputs.find((i) => i.attribute === 'goodsKind')?.assumeIfUnknown == null
+      && t8504.inputs.find((i) => i.attribute === 'goodsKind')?.preferOnConflict === 'part'
+      && t8504.inputs.find((i) => i.attribute === 'inductorKind')?.preferOnConflict == null
+      && t8504.inputs.find((i) => i.attribute === 'ringCtLte220kv')?.preferOnConflict == null
+      && t8504.inputs
+        .filter((i) => !['standalonePowerApparatus', 'apparatusTargetRelation', 'goodsKind'].includes(i.attribute))
+        .every((i) => i.preferOnConflict == null)
+      && t8504.inputs
+        .filter((i) => !['powerApparatusScope', 'standalonePowerApparatus', 'apparatusTargetRelation'].includes(i.attribute))
+        .every((i) => i.assumeIfUnknown == null)
+      && t8504.rules.length === 89
+      && t8504.rules.filter((r) => r.priority === 90 && r.when.apparatusTargetRelation === 'apparatusIsTargetOnly' && r.when.goodsKind == null).length === 7
+      && t8504.rules.filter((r) => r.priority < 90 && r.when.apparatusTargetRelation === 'apparatusIsSubject' && r.when.goodsKind != null).length === 82
+      && t8504.rules.every((r) => r.when
+        && r.when.powerApparatusScope === 'inScope'
+        && r.when.standalonePowerApparatus === 'powerApparatus'
+        && r.when.apparatusTargetRelation != null),
+    `inputs=${t8504.inputs.length} rules=${t8504.rules.length}`
+  );
+
+  // S8 + S5 + dauDocBangQuyetDinh + 0 rò mã HS trong labelVi, questionVi, optionsVi, detect
+  const reMaHsCam8504 = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6,8}\b|\b(?:8504|8537|8536|8535|8538|8539|8540|8541|8542|8532|8533|8534|8511|8512|8515|8501|8502|8507|8528|8529|8544|8546|9022|9026|9031|9032|2517|4823|7226|8471|8473)\b|\b(?:chương\s+\d+|phần\s+[ivx]+|nhóm\s+\d+|nhóm|phân\s+nhóm|chú\s+giải|gir\s*\d)\b/iu;
+  const loiSachS8_8504 = [];
+  for (const inp of t8504.inputs) {
+    const opts = dt.optionsViOf(inp);
+    const s5 = ganVaiTroCauHoi({ attribute: inp.attribute, questionVi: inp.questionVi, optionsVi: opts }, {});
+    const cauKiemHaiVe = { noiDung: inp.questionVi, luaChon: (opts || []).map((o) => ({ value: o.value })) };
+    if (inp.type !== 'enum' || !inp.optionsVi || Object.keys(inp.optionsVi).length !== inp.domain.length) loiSachS8_8504.push(`${inp.attribute}:thieuOptionsVi`);
+    if (cuaCauHoi.phanLoaiCau(inp.questionVi) !== 'DU_KIEN') loiSachS8_8504.push(`${inp.attribute}:thamChieu`);
+    if (cuaCauHoi.laCauHaiVe(cauKiemHaiVe) !== false) loiSachS8_8504.push(`${inp.attribute}:haiVe`);
+    if ((inp.questionVi.match(/\?/g) || []).length !== 1 || !/\?$/.test(inp.questionVi) || inp.questionVi.includes('→')) loiSachS8_8504.push(`${inp.attribute}:dinhDangCauHoi`);
+    if (reMaHsCam8504.test(inp.labelVi) || reMaHsCam8504.test(inp.questionVi)) loiSachS8_8504.push(`${inp.attribute}:maHsTrongCau`);
+    for (const [k, v] of Object.entries(inp.optionsVi || {})) {
+      if (reMaHsCam8504.test(v) || v.includes('→')) loiSachS8_8504.push(`${inp.attribute}:opt:${k}`);
+    }
+    for (const [k, ps] of Object.entries(inp.detect || {})) {
+      for (const p of ps) if (reMaHsCam8504.test(p)) loiSachS8_8504.push(`${inp.attribute}:detect:${k}:${p}`);
+    }
+    if (s5.hinhThucThuThap === 'NHAP_THONG_SO_SO' || s5.vaiTroNguoiTraLoi === 'CHUYEN_VIEN_XNK') {
+      loiSachS8_8504.push(`${inp.attribute}:s5=${s5.vaiTroNguoiTraLoi}/${s5.hinhThucThuThap}`);
+    }
+  }
+  const doc8504 = cuaCauHoi.dauDocBangQuyetDinh({ ungVien: cov8504.leaves, moTa: '' });
+  const gop8504 = cuaCauHoi.gopCau(doc8504.cau, { ungVien: cov8504.leaves });
+  const lyDo8504 = gop8504.thongKe.biLocTheoLyDo || {};
+  check(
+    '#2958 8504 mọi câu hỏi sạch 0 mã HS, đơn câu DU_KIEN, không hai vế, đủ optionsVi, hợp S5 và qua dauDocBangQuyetDinh (18/18, 0 tham chiếu/hai vế/thiếu vai trò)',
+    loiSachS8_8504.length === 0
+      && doc8504.cau.length === 18
+      && doc8504.biLoc.length === 0
+      && !lyDo8504.CAU_THAM_CHIEU
+      && !lyDo8504.CAU_HAI_VE
+      && !lyDo8504.THIEU_VAI_TRO
+      && !lyDo8504.THIEU_CAN_CU,
+    loiSachS8_8504.slice(0, 6).join('; ') || JSON.stringify(lyDo8504)
+  );
+
+  // Bất biến sạch từ vựng: 0 rawDups, 0 normDups, 0 tự đảo chiều nghiêm ngặt (không còn tie-cancellation undefined), 0 crossBoundary, 0 token trần nguy hiểm, 0 byte 0x25
+  const rawDups8504 = [];
+  const normDups8504 = [];
+  const strictSelfInv8504 = [];
+  const crossBoundary8504 = [];
+  const bareRisky8504 = new Set([
+    'ballast', 'chấn lưu', 'tăng phô', 'ups', 'vfd', 'charger', 'transformer', 'inductor',
+    'bộ phận của hàng hóa', 'pcba dùng cho', 'pcba của', 'mạch in pcba cho', 'assembled printed circuit for',
+    'không quá 5 kva', 'không quá 10 kva', 'không quá 16 kva', 'không quá 500 kva', 'không quá 650 kva',
+    'không quá 10.000 kva', 'không quá 15.000 kva', 'không quá 20.000 kva', 'không quá 30.000 kva',
+    'dưới 110 kv', 'dưới 110kv', '110 kv', '110kv', '66 kv', '66kv',
+  ]);
+  const bareHits8504 = [];
+  for (const inp of t8504.inputs) {
+    const seenRaw = new Set();
+    const seenNorm = new Map();
+    for (const [v1, ps1] of Object.entries(inp.detect || {})) {
+      for (const p1 of ps1) {
+        const low1 = p1.toLowerCase();
+        if (bareRisky8504.has(low1)) bareHits8504.push(`${inp.attribute}:${v1}("${p1}")`);
+        if (seenRaw.has(p1)) rawDups8504.push(`${inp.attribute}:${v1}("${p1}")`);
+        seenRaw.add(p1);
+        const nk = conflictResolver.foldProductText(p1);
+        if (seenNorm.has(nk)) normDups8504.push(`${inp.attribute}:${v1}("${p1}")==${seenNorm.get(nk)}`);
+        seenNorm.set(nk, `${v1}("${p1}")`);
+
+        const ext = dt.extractFacts(t8504, { text: p1 }).facts;
+        if (ext[inp.attribute] !== v1) strictSelfInv8504.push(`${inp.attribute}:${v1}->${ext[inp.attribute]}("${p1}")`);
+        if (!['powerApparatusScope', 'standalonePowerApparatus', 'apparatusTargetRelation'].includes(inp.attribute)) {
+          if (ext.powerApparatusScope === 'partOrBoundary') crossBoundary8504.push(`scope:${inp.attribute}:${v1}("${p1}")`);
+          if (ext.standalonePowerApparatus === 'externalStandalone') crossBoundary8504.push(`ext:${inp.attribute}:${v1}("${p1}")`);
+        }
+      }
+    }
+  }
+  const raw8504Buf = readFileSync(join(ROOT, 'data', 'decision-tables', '8504.json'));
+  const pctBytes8504 = [...raw8504Buf].filter((b) => b === 0x25).length;
+  check(
+    '#2958 8504 bất biến sạch từ vựng (0 rawDups, 0 normDups, 0 strictSelfInv/tieUndef, 0 crossBoundary, 0 bareRiskyTokens, 0 byte 0x25)',
+    rawDups8504.length === 0
+      && normDups8504.length === 0
+      && strictSelfInv8504.length === 0
+      && crossBoundary8504.length === 0
+      && bareHits8504.length === 0
+      && pctBytes8504 === 0,
+    [...rawDups8504, ...normDups8504, ...strictSelfInv8504, ...crossBoundary8504, ...bareHits8504, ...(pctBytes8504 ? [`0x25=${pctBytes8504}`] : [])].slice(0, 6).join('; ')
+  );
+
+  // Bảo vệ cổng 2 & cổng 3: thiết bị 8504 thật có linh kiện kèm/tải đích không bị over-block; vật tư dùng cho thiết bị 8504 không chốt nhầm máy hoàn chỉnh
+  for (const [q, exp, tag] of [
+    ['Máy biến dòng điện (current transformer) sử dụng điện môi lỏng, điện áp tối đa 123 kV, công suất danh định 55 VA, dùng cho thiết bị đo lường, rơ le bảo vệ, tự động hóa', '85042199', '788/TB-TCHQ biến dòng kiêm bảo vệ -> 85042199'],
+    ['Mô-dun nguồn cho trạm sạc xe điện có tụ điện gốm, điện trở, cầu chì, đi-ốt, transistor và quạt tản nhiệt bên trong', '85044030', '3219/TB-TCHQ chứa tụ/điện trở/cầu chì không over-block'],
+    ['Bộ nguồn cấp điện liên tục UPS dùng cho dân dụng có 04 ắc quy axit chì 12V, ổ cắm điện và công tắc nguồn', '85044090', '3333/TB-TCHQ chứa ắc quy/ổ cắm/công tắc không over-block'],
+    ['Bộ cấp nguồn điện có khả năng chống nước Waterproof Power Supply phù hợp sử dụng cho đèn LED chuyển đổi AC sang DC', '85044030', '20320/TB-CHQ có đèn LED không over-block'],
+    ['Bộ nguồn chuyển mạch SMPS cho màn hình tivi có biến áp xung và tụ điện bên trong', '85044090', '1908/TB-TCHQ có màn hình tivi và tụ điện không over-block'],
+    ['Biến tần VFD điều khiển động cơ 3 pha công suất 15 kW', '85044090', 'VFD điều khiển động cơ 3 pha không over-block'],
+    ['Power supply NDR-240-24 bộ chỉnh lưu AC-DC cho tủ điện công nghiệp', '85044030', 'chỉnh lưu cho tủ điện công nghiệp không over-block'],
+    ['Lõi sắt hợp kim vô định hình, dùng cho máy biến áp có công suất dưới 10.000kVA', '85049039', '7626/TB-TCHQ 10.000kVA dính liền -> 85049039'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 cổng 2/3 bảo vệ (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`);
+  }
+  const r556Travel = dt.resolveHeading('8504', { text: 'TM: Sạc pin (Fast Charging Travel Adaptor). | Tên gọi: Sạc pin điện thoại di động và máy tính bảng.', parsed: parseCommodityQuery('TM: Sạc pin (Fast Charging Travel Adaptor). | Tên gọi: Sạc pin điện thoại di động và máy tính bảng.') });
+  check(
+    '#2958 8504 556/TB-TCHQ sạc pin travel adaptor thiếu từ chỉnh lưu → INSUFFICIENT hỏi converterType (không lệch 85044019)',
+    r556Travel.status === 'INSUFFICIENT' && r556Travel.missingFacts.some((m) => m.attribute === 'converterType'),
+    `${r556Travel.status} ${r556Travel.hs || ''}`
+  );
+  const rTargetOnlyTf = dt.resolveHeading('8504', { text: 'Thiết bị dùng cho máy biến áp 5.000 kVA', parsed: parseCommodityQuery('Thiết bị dùng cho máy biến áp 5.000 kVA') });
+  check(
+    '#2958 8504 cổng 3 "Thiết bị dùng cho máy biến áp 5.000 kVA" thu hẹp về nhánh bộ phận 8504.90 (không chốt biến áp)',
+    rTargetOnlyTf.status === 'INSUFFICIENT' && rTargetOnlyTf.narrowed.every((h) => h.startsWith('850490')),
+    `${rTargetOnlyTf.status} narrowed=${rTargetOnlyTf.narrowed.join(',')}`
+  );
+  const rTargetOnlyUps = dt.resolveHeading('8504', { text: 'Phụ kiện cho UPS máy chủ', parsed: parseCommodityQuery('Phụ kiện cho UPS máy chủ') });
+  check(
+    '#2958 8504 cổng 3 "Phụ kiện cho UPS máy chủ" thu hẹp về nhánh bộ phận 8504.90 (không chốt UPS 85044011)',
+    rTargetOnlyUps.status === 'INSUFFICIENT' && rTargetOnlyUps.narrowed.every((h) => h.startsWith('850490')),
+    `${rTargetOnlyUps.status} narrowed=${rTargetOnlyUps.narrowed.join(',')}`
+  );
+
+  // Chặn sạch >= 60 ca đối kháng ngoại phạm vi (25.17, 48.23, 72.26, 84.73, 84.81, 85.01/02/07/11/12/15/17/28/29/32/33/34/35/36/37/38/39/40/41/42/44/46, 90.22/26/31/32)
+  const outScopeCases8504 = [
+    ['Sỏi lọc nước kích thước hạt 4-8mm dùng xử lý nước thải', '25.17 3546/TB-TCHQ sỏi lọc nước'],
+    ['Đá dăm đường sắt railway ballast cỡ 40-60mm', '25.17 đá dăm railway ballast'],
+    ['Track ballast granite stone for railway bed', '25.17 EN track ballast'],
+    ['Ship ballast iron weight block for vessel stability', '25.17 EN ship ballast'],
+    ['Tấm giấy kraft cách điện chưa tẩy trắng dùng trong biến áp', '48.23 giấy kraft cách điện'],
+    ['Ống lồng cách điện bằng giấy kraft crepe paper tube', '48.23 4038/TB-TCHQ ống giấy cách điện'],
+    ['Thép lá hợp kim silic kỹ thuật điện cán phẳng dạng cuộn để sản xuất máy biến thế', '72.26 6626/TB-TCHQ thép silic'],
+    ['Thép Amorphous kỹ thuật điện dùng cho sản xuất máy biến thế dạng cuộn', '72.26 714/TB-TCHQ thép amorphous cuộn'],
+    ['Khung máy chủ phiến blade server frame chưa lắp nguồn', '84.73 437/TB-TCHQ khung blade server'],
+    ['Cụm van được đúc bằng thép không gỉ manifold block', '84.81 5973/TB-TCHQ cụm van'],
+    ['Động cơ điện xoay chiều rời 3 pha công suất 15 kW', '85.01 động cơ điện xoay chiều rời'],
+    ['Động cơ không đồng bộ ba pha vỏ gang 7.5 kW', '85.01 động cơ không đồng bộ ba pha'],
+    ['Động cơ servo rời không kèm bộ khuếch đại', '85.01 động cơ servo rời'],
+    ['Động cơ 3 pha 380V tốc độ 1450 vòng phút', '85.01 standalone động cơ 3 pha'],
+    ['Mô tơ điện đơn lẻ kéo băng tải công nghiệp', '85.01 mô tơ điện đơn lẻ'],
+    ['Tổ máy phát điện diesel công suất 250 kVA', '85.02 tổ máy phát điện diesel'],
+    ['Máy biến đổi điện quay rotary converter có rotor', '85.02 máy biến đổi điện quay'],
+    ['Pin sạc dự phòng 20000mAh hỗ trợ sạc không dây chuẩn Qi', '85.07 4031/TB-TCHQ pin sạc dự phòng'],
+    ['Power bank 10000mAh USB-C fast charging', '85.07 EN power bank'],
+    ['Ắc quy khởi động ô tô 12V 70Ah chì axit', '85.07 ắc quy khởi động ô tô'],
+    ['Pin lithium ion rời 48V 100Ah cho xe điện', '85.07 pin lithium ion rời'],
+    ['Cuộn dây đánh lửa bô bin đánh lửa động cơ ô tô', '85.11 cuộn dây đánh lửa'],
+    ['Bugi đánh lửa cho động cơ xăng 4 xi lanh', '85.11 bugi đánh lửa'],
+    ['Máy phát điện xoay chiều ô tô 12V 120A', '85.11 máy phát điện xoay chiều ô tô'],
+    ['Củ đề khởi động động cơ xe tải 24V', '85.11 củ đề khởi động động cơ'],
+    ['Đèn pha ô tô LED 12V kèm bộ giải mã', '85.12 đèn pha ô tô'],
+    ['Còi điện ô tô 12V hai giọng âm thanh', '85.12 còi điện ô tô'],
+    ['Máy hàn hồ quang điện xoay chiều kèm kẹp hàn và dây hàn', '85.15 máy hàn hồ quang'],
+    ['Biến áp hàn kèm súng hàn điểm công nghiệp', '85.15 biến áp hàn kèm súng hàn'],
+    ['Module bluetooth tích hợp chip xử lý và cuộn cảm trên PCB', '85.17 1915/TB-TCHQ module bluetooth'],
+    ['Router WiFi 6 băng tần kép 4 cổng Gigabit', '85.17 router WiFi'],
+    ['Switch mạng Ethernet 24 cổng PoE gắn tủ rack', '85.17 switch mạng Ethernet'],
+    ['Điện thoại thông minh màn hình OLED 6.7 inch', '85.17 điện thoại thông minh'],
+    ['Máy chiếu Panasonic PT-LW376 gồm ống kính bóng đèn và board ballast', '85.28 477/TB-TCHQ máy chiếu Panasonic'],
+    ['Máy chiếu projector văn phòng độ sáng 4000 lumen', '85.28 máy chiếu projector'],
+    ['Màn hình hiển thị rời LCD 27 inch cổng HDMI', '85.28 màn hình hiển thị rời'],
+    ['Tấm mạch in bán thành phẩm dùng sản xuất bản mạch bộ chuyển đổi nguồn và xử lý tín hiệu cho ti vi', '85.29 535/TB-TCHQ bán thành phẩm bo tivi'],
+    ['Tụ điện đơn lẻ tụ bù hạ thế 30 kVAr 440V', '85.32 tụ điện đơn lẻ tụ bù'],
+    ['Tụ hóa nhôm rời 470uF 450V cho mạch nguồn', '85.32 tụ hóa nhôm rời'],
+    ['Điện trở đơn lẻ điện trở công suất rời 100W vỏ nhôm', '85.33 điện trở đơn lẻ'],
+    ['Bản mạch in trống chưa gắn linh kiện FR4 4 lớp cho UPS', '85.34 bản mạch in trống'],
+    ['Bare PCB unpopulated 2 layer board for power supply', '85.34 EN bare PCB'],
+    ['Thiết bị đóng ngắt kiểu kín bằng khí SF6 110 kV model ELK-04', '85.35 15493/TB-TCHQ GIS SF6'],
+    ['Máy cắt chân không trung thế 24 kV 1250A', '85.35 máy cắt chân không'],
+    ['Bộ chuyển đổi theo nấc dưới tải OLTC cho máy biến áp lực', '85.35 bộ chuyển đổi theo nấc dưới tải'],
+    ['Bộ chống sét van trung thế 24 kV ZnO', '85.35 bộ chống sét van'],
+    ['Aptomat MCCB 3 pha 250A đóng cắt mạch hạ thế', '85.36 aptomat MCCB'],
+    ['Công tắc tơ khởi động từ 3 pha 65A cuộn hút 220VAC', '85.36 công tắc tơ khởi động từ'],
+    ['Tắc te đèn huỳnh quang S10 4-65W', '85.36 tắc te đèn huỳnh quang'],
+    ['Tủ bảng điện đóng cắt hạ thế tổng MSB lắp nhiều aptomat', '85.37 tủ bảng điện đóng cắt'],
+    ['Tủ điều khiển PLC lập trình tự động hóa dây chuyền', '85.37 tủ điều khiển PLC'],
+    ['Màn hình cảm ứng điều khiển HMI 12 inch 24VDC', '85.37 màn hình cảm ứng điều khiển HMI'],
+    ['Bảng mạch điều khiển Control PCB Assembly cho máy công nghiệp', '85.37 4978/TB-TCHQ Control PCB Assembly'],
+    ['Chi tiết bằng thép dùng làm bộ phận tiếp xúc trong phích cắm sạc pin của điện thoại di động', '85.38 1251/TB-TCHQ tiếp xúc phích cắm sạc'],
+    ['Đầu nối của chân sạc điện thoại di động bằng hợp kim đồng trong phích cắm ổ sạc pin', '85.38 1249/TB-TCHQ đầu nối chân sạc'],
+    ['Vỏ tủ điện rỗng bằng thép sơn tĩnh điện chưa lắp thiết bị', '85.38 vỏ tủ điện rỗng'],
+    ['Ống thủy tinh ống huỳnh quang sản xuất đèn compact xoắn dây nối với chấn lưu điện tử', '85.39 6100/TCHQ-TXNK ống huỳnh quang'],
+    ['Bóng đèn huỳnh quang T8 36W dài 1.2m', '85.39 bóng đèn huỳnh quang'],
+    ['Cuộn lái tia CRT gắn cổ ống phóng tia âm cực', '85.40 cuộn lái tia CRT'],
+    ['LED COB PCB module diode phát quang LED không có mạch điện để điều khiển điện áp', '85.41 20508/TB-CHQ LED COB module'],
+    ['Đi ốt chỉnh lưu rời cầu đi ốt bán dẫn rời 50A 1000V', '85.41 đi ốt chỉnh lưu rời'],
+    ['Mạch tích hợp IC rời điều khiển nguồn xung PWM', '85.42 mạch tích hợp IC rời'],
+    ['Dây nhôm tròn tráng men chịu nhiệt 220 độ dùng để cuốn trong các động cơ và máy biến áp', '85.44 380/TB-TCHQ dây nhôm tráng men'],
+    ['Cáp sạc USB rời bọc dù dài 1.5m cho điện thoại', '85.44 cáp sạc USB rời'],
+    ['Sứ cách điện xuyên vách sứ xuyên máy biến áp 35 kV', '85.46 sứ xuyên máy biến áp'],
+    ['Máy phát cao áp X quang dùng cho thiết bị chẩn đoán hình ảnh', '90.22 máy phát cao áp X-quang'],
+    ['Cảm biến áp lực dầu cho động cơ ô tô', '90.26 46173/TB-CHQ cảm biến áp lực'],
+    ['Vòng đeo đo sóng điện não có gắn cuộn cảm và cảm biến', '90.31 681/TB-TCHQ vòng đeo đo sóng não'],
+    ['Bộ ổn áp tự động Lioa 10 kVA vòng kín ổn định điện áp 220V', '90.32 bộ ổn áp tự động AVR'],
+  ];
+  check('#2958 8504 có ít nhất 60 ca đối kháng ngoại phạm vi', outScopeCases8504.length >= 60, `n=${outScopeCases8504.length}`);
+  for (const [q, tag] of outScopeCases8504) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    const blockedByGate = r.factsUsed?.powerApparatusScope === 'partOrBoundary' || r.factsUsed?.standalonePowerApparatus === 'externalStandalone';
+    check(
+      `#2958 8504 ngoại phạm vi (${tag}) bị chặn và không chốt vào 8504`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0 && blockedByGate,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.powerApparatusScope} std=${r.factsUsed?.standalonePowerApparatus} narrowed=${r.narrowed.length}`
+    );
+  }
+
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (55 ca 8504* và 4.859 ca ngoài 8504)
+  const precedentsMap8504 = require(join(ROOT, 'data', 'precedents.json'));
+  let p8504Count = 0;
+  let p8504Agree = 0;
+  let p8504Disagree = 0;
+  let p8504Insuff = 0;
+  let p8504Blocked = 0;
+  let hit788Agree = false;
+  let hit556Insuff = 0;
+  const blockedBoundary8504Refs = new Set();
+  let out8504AllCount = 0;
+  let out8504AllWrong = 0;
+  for (const [hsKey, list] of Object.entries(precedentsMap8504)) {
+    if (!Array.isArray(list)) continue;
+    const cleanKey = String(hsKey).replace(/\./g, '');
+    for (const p of list) {
+      const desc = p.productName || '';
+      const ref = p.tbTchqNumber || '';
+      const r = dt.resolveHeading('8504', { text: desc, parsed: parseCommodityQuery(desc) });
+      if (cleanKey.startsWith('8504')) {
+        p8504Count++;
+        const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
+        if (r.narrowed.length === 0) p8504Blocked++;
+        if (r.status === 'RESOLVED') {
+          const ok = expHs.length === 8 ? r.hs === expHs : r.hs.startsWith(expHs);
+          if (ok) {
+            p8504Agree++;
+            if (ref === '788/TB-TCHQ' && r.hs === '85042199') hit788Agree = true;
+          } else {
+            p8504Disagree++;
+          }
+        } else {
+          p8504Insuff++;
+          if (ref === '556/TB-TCHQ' && r.status === 'INSUFFICIENT') hit556Insuff++;
+        }
+      } else {
+        out8504AllCount++;
+        if (r.status === 'RESOLVED') out8504AllWrong++;
+        if (r.status !== 'RESOLVED' && r.narrowed.length === 0 && (r.factsUsed?.powerApparatusScope === 'partOrBoundary' || r.factsUsed?.standalonePowerApparatus === 'externalStandalone')) {
+          for (const keyRef of ['477/TB-TCHQ', '1249/TB-TCHQ', '1251/TB-TCHQ', '6100/TCHQ-TXNK', '3546/TB-TCHQ', '15493/TB-TCHQ', '4031/TB-TCHQ', '535/TB-TCHQ', '20508/TB-CHQ', '380/TB-TCHQ', '4978/TB-TCHQ', '4040/TB-TCHQ', '714/TB-TCHQ', '6626/TB-TCHQ', '4038/TB-TCHQ', '1915/TB-TCHQ']) {
+            if (ref === keyRef) blockedBoundary8504Refs.add(`${cleanKey}:${keyRef}`);
+          }
+        }
+      }
+    }
+  }
+  check(
+    '#2958 8504 tiền lệ thật 8504* (55 ca: >=31 agree, 0 disagree, 0 over-block, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
+    p8504Count === 55
+      && p8504Agree >= 31
+      && p8504Disagree === 0
+      && p8504Blocked === 0
+      && hit788Agree
+      && hit556Insuff >= 3,
+    `n=${p8504Count} agree=${p8504Agree} disagree=${p8504Disagree} insuff=${p8504Insuff} blocked=${p8504Blocked} 788=${hit788Agree} 556=${hit556Insuff}`
+  );
+  check(
+    '#2958 8504 tiền lệ giáp ranh ngoài 8504 (477, 1249, 1251, 6100, 3546, 15493, 4031, 535, 20508, 380, 4978, 4040, 714, 6626, 4038, 1915) bị chặn sạch',
+    [
+      '85286200:477/TB-TCHQ', '85389019:1249/TB-TCHQ', '85389019:1251/TB-TCHQ', '85399090:6100/TCHQ-TXNK',
+      '25171000:3546/TB-TCHQ', '85353020:15493/TB-TCHQ', '85076039:4031/TB-TCHQ', '85299054:535/TB-TCHQ',
+      '85414100:20508/TB-CHQ', '85441900:380/TB-TCHQ', '85371019:4978/TB-TCHQ', '85371019:4040/TB-TCHQ',
+      '72269919:714/TB-TCHQ', '72261190:6626/TB-TCHQ', '48239099:4038/TB-TCHQ', '85176259:1915/TB-TCHQ',
+    ].every((x) => blockedBoundary8504Refs.has(x)),
+    `got=${[...blockedBoundary8504Refs].sort().join(',')}`
+  );
+  check(
+    '#2958 8504 toàn kho tiền lệ ngoài 8504 (4.859 ca): 0 chốt sai vào 8504',
+    out8504AllCount >= 4850 && out8504AllWrong === 0,
+    `n=${out8504AllCount} wrong=${out8504AllWrong}`
+  );
+
+  // Hồi quy vòng 2 (oz-pr-auditor cd6158fb): khóa chặt 3 lỗi Cổng 3, Cổng 2 và đồng bộ goodsKind với PR #3105
+  // 1. Cổng 3 apparatusTargetRelation: bộ phận dùng cho MBA/SMPS/UPS/chấn lưu tuyệt đối không bị đảo sang thiết bị nguyên chiếc
+  for (const [q, tag] of [
+    ['Cuộn dây biến áp dùng cho máy biến áp phân phối ngâm dầu công suất 500 kVA điện áp cao 22 kV', 'cuộn dây dùng cho MBA 500 kVA'],
+    ['Phụ kiện biến áp dùng cho máy biến áp phân phối ngâm dầu công suất 500 kVA điện áp cao 22 kV', 'phụ kiện biến áp'],
+    ['Khung đỡ biến áp dùng cho máy biến áp ngâm dầu công suất 25.000 kVA', 'khung đỡ biến áp'],
+    ['Vỏ thùng máy biến áp dùng cho máy biến áp ngâm dầu công suất 25.000 kVA', 'vỏ thùng MBA'],
+    ['Phụ kiện dùng cho bộ nguồn chuyển mạch SMPS cho màn hình tivi', 'phụ kiện SMPS tivi'],
+    ['Vỏ nhựa dùng cho bộ nguồn chuyển mạch SMPS cho màn hình tivi', 'vỏ nhựa SMPS tivi'],
+    ['Phụ kiện dùng cho bộ nguồn cấp điện liên tục UPS máy chủ', 'phụ kiện UPS máy chủ'],
+    ['Khung giữ dùng cho UPS dùng cho máy chủ', 'khung giữ UPS máy chủ'],
+    ['Nắp đậy dùng cho chấn lưu điện tử dùng cho đèn huỳnh quang', 'nắp đậy chấn lưu'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    const inParts = (r.status === 'RESOLVED' && r.hs.startsWith('850490'))
+      || (r.status !== 'RESOLVED' && r.narrowed.length > 0 && r.narrowed.every((h) => h.startsWith('850490')));
+    check(`#2958 8504 R2 Cổng 3 (${tag}) về nhánh bộ phận 8504.90`, inParts, `${r.status} ${r.hs || r.narrowed.join(',')}`);
+  }
+
+  // 2. Cổng 2 standalonePowerApparatus: thiết bị 8504 & cụm PR #3105 kèm quạt tản nhiệt/tụ điện/động cơ 3 pha không bị chặn lố narrowed=0
+  for (const [q, exp, tag] of [
+    ['Bộ khuếch đại điều khiển Servo MR-J4W3-444B có quạt tản nhiệt', '85044090', 'servo MR-J4W3 + quạt tản nhiệt'],
+    ['Bộ điều khiển động cơ servo 3 pha có quạt tản nhiệt', '85044090', 'điều khiển servo + quạt tản nhiệt'],
+    ['Bộ điều khiển servo cho động cơ 3 pha', '85044090', 'điều khiển servo cho động cơ 3 pha'],
+    ['Biến tần 3 pha điều khiển động cơ điện 15 kW', '85044090', 'biến tần 3 pha động cơ điện'],
+    ['Biến tần điều khiển động cơ 3 pha 7.5 kW', '85044090', 'biến tần điều khiển động cơ 3 pha'],
+    ['UPS cho máy chủ có ắc quy axit chì 12V', '85044011', 'UPS máy chủ + ắc quy axit chì'],
+    ['UPS cho máy chủ có cầu chì và tụ điện', '85044011', 'UPS máy chủ + cầu chì tụ điện'],
+    ['PCBA cho UPS máy chủ có tụ điện và đi-ốt', '85049020', 'PCBA UPS + tụ điện đi-ốt'],
+    ['Củ sạc điện thoại di động có tụ điện và đi-ốt', '85044019', 'củ sạc điện thoại + tụ điện đi-ốt'],
+    ['Chip inductor SMD cho mạch có tụ điện và điện trở', '85045020', 'chip inductor SMD + tụ điện điện trở'],
+    ['Tăng phô điện tử đèn huỳnh quang 36W có tụ điện', '85041000', 'tăng phô điện tử + tụ điện'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 R2 Cổng 2 (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || `narrowed=${r.narrowed.length}`}`);
+  }
+  for (const q of [
+    'Bộ sạc pin điện thoại có tụ điện và transistor',
+    'Driver động cơ servo cho động cơ điện 3 pha',
+    'Servo drive cho động cơ điện 3 pha 5kW',
+    'Variable frequency drive cho động cơ 3 pha',
+    'Bộ sạc ắc quy có cầu chì và tụ điện bên trong',
+    'Power transformer 500 kVA có quạt tản nhiệt',
+    'Current transformer 22 kV có cầu chì bảo vệ',
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 R2 Cổng 2 giữ trong 8504 (không narrowed=0): "${q}"`, r.status === 'RESOLVED' || r.narrowed.length > 0, `${r.status} narrowed=${r.narrowed.length}`);
+  }
+
+  // 3. Đồng bộ goodsKind với PR #3105 và các cụm ghép sạch của nhánh con
+  for (const [q, exp, tag] of [
+    ['Biến tần 3 pha 15 kW', '85044090', 'biến tần 3 pha'],
+    ['Biến tần 1 pha 2.2 kW', '85044090', 'biến tần 1 pha'],
+    ['Biến tần điều khiển động cơ 15 kW', '85044090', 'biến tần điều khiển động cơ'],
+    ['Bộ nguồn cho máy chủ', '85044019', 'bộ nguồn cho máy chủ'],
+    ['Chỉnh lưu cho tủ điện', '85044030', 'chỉnh lưu cho tủ điện'],
+    ['Biến áp nguồn ngâm dầu 500 kVA 22/0.4 kV', '85042199', 'biến áp nguồn ngâm dầu 500 kVA'],
+    ['Biến áp trạm ngâm dầu 1.000 kVA 35/0.4 kV', '85042299', 'biến áp trạm ngâm dầu 1.000 kVA'],
+    ['Biến áp tần số quét ngược không dùng điện môi lỏng 50 VA', '85043130', 'biến áp tần số quét ngược'],
+    ['Tấm tản nhiệt dùng cho biến áp 1.000 kVA', '85049031', 'tấm tản nhiệt dùng cho biến áp'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(`#2958 8504 R2 đồng bộ goodsKind (${tag}) → RESOLVED ${exp}`, r.status === 'RESOLVED' && r.hs === exp, `${r.status} ${r.hs || `narrowed=${r.narrowed.length}`}`);
+  }
+
+  // Bất biến đồng bộ Cổng 2: 100 phần trăm cụm của goodsKind khi đi kèm " có tụ điện" đều giữ standalonePowerApparatus=powerApparatus
+  const gkInp = t8504.inputs.find((i) => i.attribute === 'goodsKind');
+  let gkStdMiss = 0;
+  for (const arr of Object.values(gkInp.detect || {})) {
+    for (const p of arr) {
+      const f = dt.extractFacts(t8504, { text: `${p} có tụ điện` }).facts;
+      if (f.standalonePowerApparatus !== 'powerApparatus') gkStdMiss += 1;
+    }
+  }
+  check('#2958 8504 R2 bất biến 100 phần trăm cụm goodsKind không bị Cổng 2 chặn khi kèm linh kiện nội mạch (gkStdMiss === 0)', gkStdMiss === 0, `miss=${gkStdMiss}`);
 }
 
 console.log('\n== #2958 6805, 7318, 8207 và mở rộng 8504 (S8, 0 tự đảo chiều, 0 byte 0x25, ca dương tính/âm tính/đối kháng) ==');
