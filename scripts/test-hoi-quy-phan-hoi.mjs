@@ -235,7 +235,19 @@ check('bộ chấm phân biệt đúng DAT, CHUA_DAT, CAN_LLM_KHONG_CHAY_CI, LOI
   && kqTongHop.chiTiet[5].ketQua === 'DAT'
 ), kqTongHop.chiTiet);
 
-// ── 7. Kiểm tài liệu luật đóng thẻ docs/van-hanh/luat-dong-the-phan-hoi.md ──────────────────────────
+// ── 7. Khóa hồi quy #2956: toàn bộ ca tất định của #2956 (kể cả fb-2956-06 và 2 ca anh em + 1 ca ngược) đều DAT ──
+const ca2956TatDinh = r1.chiTiet.filter((x) => x.theNguon === 2956 && x.ketQua !== 'CAN_LLM_KHONG_CHAY_CI');
+const ca2956ChuaDat = ca2956TatDinh.filter((x) => x.ketQua !== 'DAT');
+const id2956 = new Set(ca2956TatDinh.map((x) => x.id));
+check(
+  `thẻ #2956 đạt 100 phần trăm ca tất định (${ca2956TatDinh.length - ca2956ChuaDat.length}/${ca2956TatDinh.length}, gồm fb-2956-06 và 2 ca anh em + 1 ca ngược)`,
+  ca2956TatDinh.length >= 9
+  && ca2956ChuaDat.length === 0
+  && ['fb-2956-06', 'fb-2956-08', 'fb-2956-09', 'fb-2956-10'].every((id) => id2956.has(id)),
+  ca2956ChuaDat,
+);
+
+// ── 8. Kiểm tài liệu luật đóng thẻ docs/van-hanh/luat-dong-the-phan-hoi.md ──────────────────────────
 const docLuat = fs.readFileSync(path.join(GOC, 'docs', 'van-hanh', 'luat-dong-the-phan-hoi.md'), 'utf8');
 check('tài liệu luật đóng thẻ có đủ 4 trụ cột bắt buộc (#3085)', (
   docLuat.includes('data/bo-chuan/phan-hoi-nguoi-dung.jsonl')
