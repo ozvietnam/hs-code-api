@@ -314,6 +314,50 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
       apSong.conSong.join() === '4101,4102,4115' && apSong.biLoai.map((b) => b.ma).join() === '4104,4107,4114'
       && apThuoc.conSong.join() === '4104,4107,4114,4115' && apThuoc.biLoai.map((b) => b.ma).join() === '4101,4102');
   }
+  {
+    const { DAI_CAU_KENH } = require('../lib/tri-thuc/noi-ghep-chuoi.js');
+    const chuGui = (c) => `${String(c.noiDung).trim()} (${(c.luaChon || []).map((o) => String(o.labelVi || o.value)).filter(Boolean).join(' / ')})`;
+    const uvNhua = ['3901', '3907', '3915', '3919', '3920'];
+    const rawNhua = C.dauDocSoiTruc({ ungVien: uvNhua });
+    const qRawNhua = rawNhua.cau.find((c) => c.khoa === 'truc:DANG_NHUA_CH39');
+    const rNhua = C.hopNhatCauHoi({ ungVien: uvNhua, moTa: 'Polyme plastic công nghiệp', nguon: ['SOI_TRUC'] });
+    const qNhua = rNhua.cauCoTheHoi.find((c) => c.khoa === 'truc:DANG_NHUA_CH39');
+    const optNS = qNhua && qNhua.luaChon.find((o) => o.value === 'NGUYEN_SINH_NHUA');
+    const optPL = qNhua && qNhua.luaChon.find((o) => o.value === 'PHE_LIEU_NHUA');
+    const optBTP = qNhua && qNhua.luaChon.find((o) => o.value === 'THANH_ONG_TAM_MANG_NHUA');
+    const vpNhua = kiemCauHoiS8(rNhua, uvNhua);
+    kiem('truc:DANG_NHUA_CH39 trên 3901/3907/3915/3919/3920: sinh câu LUAT_SUY 3 lựa chọn, 0 mã HS, DU_KIEN, chuCauGui <= DAI_CAU_KENH, nhãn chuẩn, căn cứ nguyên văn và 0 vi phạm S8',
+      Boolean(qRawNhua) && Boolean(qNhua) && qNhua.nguon === 'SOI_TRUC' && qNhua.doTin === 'LUAT_SUY'
+      && C.phanLoaiCau(qNhua.noiDung) === 'DU_KIEN' && !/\d{2}\.?\d{2}/.test(qNhua.noiDung)
+      && !C.laCauHaiVe(qNhua)
+      && chuGui(qNhua).length <= DAI_CAU_KENH
+      && qNhua.canCuCau.length === 5 && qNhua.canCuCau.every((x) => chu(x.idCau) === x.trich)
+      && optNS && optNS.labelVi === 'Dạng nguyên sinh (hạt, bột, lỏng)' && optNS.giu.join() === '3901,3907'
+      && optPL && optPL.labelVi === 'Phế liệu, mẩu vụn plastic' && optPL.giu.join() === '3915'
+      && optBTP && optBTP.labelVi === 'Thanh, ống, phụ kiện ống, tấm, màng, dải' && optBTP.giu.join() === '3919,3920'
+      && vpNhua.length === 0,
+      `len=${qNhua ? chuGui(qNhua).length : -1}/${DAI_CAU_KENH} | ${vpNhua.join(', ')}`);
+    const apNS = C.apDungTraLoi(['3901', '3907', '3915', '3919', '3920', '3926'], qNhua, 'NGUYEN_SINH_NHUA');
+    const apPL = C.apDungTraLoi(['3901', '3907', '3915', '3919', '3920', '3926'], qNhua, 'PHE_LIEU_NHUA');
+    const apBTP = C.apDungTraLoi(['3901', '3907', '3915', '3919', '3920', '3926'], qNhua, 'THANH_ONG_TAM_MANG_NHUA');
+    kiem('truc:DANG_NHUA_CH39: apDungTraLoi loại đúng các nhánh đối nghịch và luôn giữ nguyên mã thành phẩm ngoài phạm vi (39.26)',
+      apNS.conSong.join() === '3901,3907,3926' && apNS.biLoai.map((b) => b.ma).join() === '3915,3919,3920'
+      && apPL.conSong.join() === '3915,3926' && apPL.biLoai.map((b) => b.ma).join() === '3901,3907,3919,3920'
+      && apBTP.conSong.join() === '3919,3920,3926' && apBTP.biLoai.map((b) => b.ma).join() === '3901,3907,3915');
+    // Kiểm đầu đọc S8 với CACH_DIEN_DAY_CAP: chỉ nhóm chưa cách điện bị ràng (tương tự MOI_NOI_ONG) nên lọc sạch KHONG_TACH_UNG_VIEN, 0 vi phạm S8 và nhãn tiếng Việt chuẩn.
+    const uvCap = ['7312', '7413', '7614', '8544'];
+    const rawCap = C.dauDocSoiTruc({ ungVien: uvCap });
+    const qRawCap = rawCap.cau.find((c) => c.khoa === 'truc:CACH_DIEN_DAY_CAP');
+    const rCap = C.hopNhatCauHoi({ ungVien: uvCap, moTa: 'Dây cáp kim loại', nguon: ['SOI_TRUC'] });
+    const vpCap = kiemCauHoiS8(rCap, uvCap);
+    kiem('truc:CACH_DIEN_DAY_CAP trên 7312/7413/7614/8544: nhãn CHUA_CACH_DIEN tiếng Việt chuẩn, lọc KHONG_TACH_UNG_VIEN sạch và 0 vi phạm S8',
+      Boolean(qRawCap) && qRawCap.luaChon.length === 1
+      && qRawCap.luaChon[0].labelVi === 'Dây, cáp kim loại chưa cách điện'
+      && !rCap.cauCoTheHoi.some((c) => c.khoa === 'truc:CACH_DIEN_DAY_CAP')
+      && rCap.biLoc.some((b) => b.khoa === 'truc:CACH_DIEN_DAY_CAP' && b.lyDo === 'KHONG_TACH_UNG_VIEN')
+      && vpCap.length === 0,
+      vpCap.join(', '));
+  }
 }
 kiem('tập ứng viên rỗng, một mã, hoặc mã lạ: trả danh sách rỗng, không ném lỗi', [[], ['7210'], ['0000', '9999'], null].every((uv) => C.hopNhatCauHoi({ ungVien: uv, moTa: '' }).cauCoTheHoi.length === 0));
 kiem('tên đầu đọc lạ bị bỏ qua', C.hopNhatCauHoi({ ungVien: ['7210', '7212'], nguon: ['KHONG_CO'] }).cauCoTheHoi.length === 0);
@@ -480,6 +524,16 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
       delete pbGoc.trichKhong;
     }
   }
+}
+
+// ── Bảo vệ S8-11: các nhóm cùng dạng nguyên sinh (3901/3902/3903) ghi nhận minh bạch KHONG_TACH_UNG_VIEN (#2989) ──
+{
+  const rCungDang = C.hopNhatCauHoi({ ungVien: ['3901', '3902', '3903'], moTa: 'Hạt nhựa nguyên sinh' });
+  const qDang = rCungDang.cauCoTheHoi.find((c) => c.khoa === 'truc:DANG_NHUA_CH39');
+  const locDang = rCungDang.biLoc.find((b) => b.khoa === 'truc:DANG_NHUA_CH39' && b.nguon === 'SOI_TRUC');
+  kiem('#2989 (s8-11): 3901/3902/3903 cùng dạng nguyên sinh không lọt truc:DANG_NHUA_CH39 vào cauCoTheHoi mà ghi KHONG_TACH_UNG_VIEN trong biLoc',
+    !qDang && Boolean(locDang) && locDang.lyDo === 'KHONG_TACH_UNG_VIEN',
+    JSON.stringify({ qDang, locDang, biLocTheoLyDo: rCungDang.thongKe?.biLocTheoLyDo }));
 }
 
 xong();
