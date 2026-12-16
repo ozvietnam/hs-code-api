@@ -4,9 +4,10 @@
  * CLI dong goi va kiem doi chung 5 dao Cloudflare tu du lieu goc cua hs-code-api.
  *
  * Dung:
- *   node scripts/cloudflare/dong-goi-5-dao.mjs --ra <thu-muc-ngoai-repo> [--chuong 39,73,84,85] [--khong-ho-so] [--kiem-doi-chung] [--json]
+ *   node scripts/cloudflare/dong-goi-5-dao.mjs --ra <thu-muc-ngoai-repo> [--chuong 39,73,84,85] [--khong-ho-so] [--khong-tep-nao] [--kiem-doi-chung] [--json]
  *
  * Goi toan bieu (khong --chuong) mang them tui ho so chu cho Dao 2 (tep dao-2-ho-so-tui.jsonl, #3122); --khong-ho-so de bo.
+ * Goi toan bieu cung mang tep nao cho Dao 4 (dao-4-tep-nao.jsonl, khoa tep:<rel> trong d4_goi, #3122); --khong-tep-nao de bo.
  */
 
 import { createRequire } from 'node:module';
@@ -25,6 +26,7 @@ function docThamSo(argv) {
     dsChuong: null,
     kiemDoiChung: false,
     khongHoSo: false,
+    khongTepNao: false,
     json: false,
     help: false,
   };
@@ -37,6 +39,8 @@ function docThamSo(argv) {
       kq.json = true;
     } else if (a === '--khong-ho-so') {
       kq.khongHoSo = true;
+    } else if (a === '--khong-tep-nao') {
+      kq.khongTepNao = true;
     } else if (a === '--kiem-doi-chung') {
       kq.kiemDoiChung = true;
     } else if (a === '--ra' && i + 1 < argv.length) {
@@ -89,7 +93,7 @@ function kiemThuMucRaAnToan(raDir) {
 async function chay() {
   const opts = docThamSo(process.argv.slice(2));
   if (opts.help) {
-    console.log('Dung: node scripts/cloudflare/dong-goi-5-dao.mjs --ra <thu-muc> [--chuong 39,73,84,85] [--khong-ho-so] [--kiem-doi-chung] [--json]');
+    console.log('Dung: node scripts/cloudflare/dong-goi-5-dao.mjs --ra <thu-muc> [--chuong 39,73,84,85] [--khong-ho-so] [--khong-tep-nao] [--kiem-doi-chung] [--json]');
     process.exit(0);
   }
   if (!opts.raDir && !opts.kiemDoiChung) {
@@ -105,6 +109,7 @@ async function chay() {
       thuMucRa: raAbs,
       dsChuong: opts.dsChuong,
       ...(opts.khongHoSo ? { hoSoChu: false } : {}),
+      ...(opts.khongTepNao ? { tepNao: false } : {}),
     });
   }
 
