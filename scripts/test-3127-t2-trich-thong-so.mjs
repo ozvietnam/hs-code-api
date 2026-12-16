@@ -78,6 +78,20 @@ for (const rel of ['lib/tri-thuc/trich-thong-so.js', 'scripts/test-3127-t2-trich
 
   const tsVv = T.trichThongSoTuMoTa(`Rượu vang 13,5${pc} v/v`);
   kiem('phanTram v/v nhận diện đúng', tsVv.thongSoSo.length === 1 && tsVv.thongSoSo[0].phanLoai === 'v/v' && tsVv.thongSoSo[0].giaTriChuan === 13.5);
+
+  const tsAudit = T.trichThongSoTuMoTa('Động cơ 1.500.000 W, nhiệt độ là - 18°C, thép 1/2 inch, 220/380V 50/60Hz');
+  kiem('chongPhanTachNhomSo: 1.500.000 W -> 1500000 W và - 18°C -> -18°C, loại 1/2 inch và 220/380V',
+    tsAudit.thongSoSo.some((x) => x.truc === 'congSuat' && x.giaTriChuan === 1500000)
+    && tsAudit.thongSoSo.some((x) => x.truc === 'nhietDoC' && x.giaTriChuan === -18)
+    && !tsAudit.thongSoSo.some((x) => x.truc === 'dai' || x.truc === 'dienAp' || x.truc === 'tanSo'),
+    tsAudit);
+
+  const tsNfd = T.trichThongSoTuMoTa('Hàng đã qua sử dụng 5 tấn độ ẩm 50 phần trăm'.normalize('NFD'));
+  kiem('chongNfdSaiPha: chuỗi NFD bắt đúng tấn/tình trạng và không bắt nhầm 50 pha',
+    tsNfd.tinhTrang === 'DA_QUA_SU_DUNG'
+    && tsNfd.thongSoSo.some((x) => x.truc === 'khoiLuong' && x.giaTriChuan === 5000)
+    && !tsNfd.thongSoSo.some((x) => x.truc === 'soPha'),
+    tsNfd);
 }
 
 // 4. Tình trạng, số CAS (kèm tổng kiểm tra), công thức hoá học
@@ -121,6 +135,32 @@ for (const rel of ['lib/tri-thuc/trich-thong-so.js', 'scripts/test-3127-t2-trich
   kiem('cayBieu: gộp bậc 85015 + 2,2 kW chọn đúng bieu:8501522', chon85015?.giaTri === 'bieu:8501522' && chon85015?.trich === '2,2 kW');
   kiem('chongHai: 85015 + 500 W không đoán bừa giữa hai nhánh công dụng', T.chonLuaChonTheoThongSo(q85015, 'Động cơ 500 W') === null);
   kiem('chongHai: 2 giá trị mâu thuẫn (2,2 kW và 5,5 kW) trả null', T.chonLuaChonTheoThongSo(q85015, 'Động cơ 2,2 kW và 5,5 kW') === null);
+  kiem('chongHai: dải rút đơn vị (từ 0,5 đến 2 kW / 0,5 hoặc 2 kW / < 2 kW) trả null',
+    T.chonLuaChonTheoThongSo(q85015, 'Động cơ 3 pha từ 0,5 đến 2 kW') === null
+    && T.chonLuaChonTheoThongSo(q85015, 'Động cơ 3 pha 0,5 hoặc 2 kW') === null
+    && T.chonLuaChonTheoThongSo(q85015, 'Động cơ 3 pha < 2 kW') === null);
+
+  const qPrefixMo = {
+    khoa: 'chon_duoi_bieu_8501_gia',
+    luaChon: [
+      { value: 'bieu:1', labelVi: '- - Dùng cho ô tô: → - - - Công suất không quá 100 W' },
+      { value: 'bieu:2', labelVi: '- - Dùng cho ô tô: → - - - Loại khác' },
+      { value: 'bieu:3', labelVi: '- - Dùng cho tàu thuỷ: → - - - Công suất không quá 100 W' },
+    ],
+  };
+  kiem('chongHai: Loại khác có tiền tố công dụng chưa chứng minh không tự gán tinhKhiet',
+    T.chonLuaChonTheoThongSo(qPrefixMo, 'Động cơ 500 W') === null);
+
+  const qCasMix = {
+    khoa: 'chon_duoi_bieu_cas',
+    luaChon: [
+      { value: 'bieu:a', labelVi: '- Axit sunfuric (CAS 7664-93-9)' },
+      { value: 'bieu:b', labelVi: '- Loại khác' },
+    ],
+  };
+  kiem('chongHai: hỗn hợp nhiều số CAS không tự chốt 1 nhánh CAS đơn chất',
+    T.chonLuaChonTheoThongSo(qCasMix, 'Hỗn hợp gồm axit sunfuric CAS 7664-93-9 và NaOH CAS 1310-73-2') === null
+    && T.chonLuaChonTheoThongSo(qCasMix, 'Axit sunfuric tinh khiết CAS 7664-93-9')?.giaTri === 'bieu:a');
 
   const q0402 = {
     khoa: 'chon_duoi_bieu_0402104',
