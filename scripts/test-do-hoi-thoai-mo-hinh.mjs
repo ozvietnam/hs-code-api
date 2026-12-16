@@ -12,9 +12,10 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { chayDoHoiThoai, docCauHinhMoHinh9Router, taoGoiMoHinhMacDinh } from './do-hoi-thoai.mjs';
+import { chayDoHoiThoai, docCauHinhMoHinh9Router, phanTichThamSo, taoGoiMoHinhMacDinh } from './do-hoi-thoai.mjs';
 
 const ENV_KEYS = [
+  'OZ_GPU_URL', 'OZ_GPU_MODEL',
   'OZ_9ROUTER_BASE_URL', 'OZ_9ROUTER_API_KEY', 'OZ_9ROUTER_ENV_FILE',
   'HERMES_BASE_URL', 'HERMES_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_API_KEY',
 ];
@@ -149,6 +150,176 @@ await test('4. chayDoHoiThoai voi MO_HINH:oz-nhe gui model=oz-nhe va ghi moHinhG
     assert.equal(kq.soLieu.moHinhGoi.loi, 0);
     assert.ok(models.length >= 1 && models.every((m) => m === 'oz-nhe'));
   } finally {
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});
+
+await test('5. ADR-0043: OZ_GPU_URL + OZ_GPU_MODEL duoc uu tien va 429/503 cho theo Retry-After khong tinh la loi', async () => {
+  const saved = luuEnv();
+  let luot = 0;
+  const seen = [];
+  const waits = [];
+  const srv = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (c) => { raw += c; });
+    req.on('end', () => {
+      luot += 1;
+      seen.push({ url: req.url, auth: req.headers.authorization, body: JSON.parse(raw || '{}') });
+      if (luot === 1) {
+        res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '7' });
+        res.end(JSON.stringify({ error: 'busy' }));
+        return;
+      }
+      if (luot === 2) {
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Retry-After': '3' });
+        res.end(JSON.stringify({ error: 'loading' }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ choices: [{ message: { content: '{"traLoi":[]}' } }] }));
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  try {
+    const { port } = srv.address();
+    xoaEnv();
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
+    process.env.OZ_GPU_MODEL = 'qwen3.5:9b';
+    process.env.OZ_9ROUTER_BASE_URL = 'http://127.0.0.1:9/v1';
+
+    const cfg = docCauHinhMoHinh9Router();
+    assert.equal(cfg.baseUrl, `http://127.0.0.1:${port}/v1`);
+    assert.equal(cfg.apiKey, 'oz-gpu-local');
+
+    const tk = {};
+    const goi = await taoGoiMoHinhMacDinh('OZ_GPU_MODEL', tk, {
+      sleep: async (ms) => { waits.push(ms); },
+    });
+    const out = await goi([{ role: 'user', content: 'hi' }]);
+    assert.equal(out, '{"traLoi":[]}');
+    assert.equal(seen.length, 3);
+    assert.equal(seen[0].body.model, 'qwen3.5:9b');
+    assert.deepEqual(waits, [7000, 3000]);
+    assert.equal(tk.goi, 1);
+    assert.equal(tk.thanhCong, 1);
+    assert.equal(tk.loi, 0);
+    assert.equal(tk.cho429Giay, 10);
+  } finally {
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});
+
+await test('6. ADR-0043: --ket-qua-jsonl ghi tung ca va chay tiep bo qua id da xong, 0 trung lap', async () => {
+  const saved = luuEnv();
+  let calls = 0;
+  const srv = http.createServer((req, res) => {
+    req.on('data', () => {});
+    req.on('end', () => {
+      calls += 1;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ traLoi: [] }) } }] }));
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3057-jsonl-'));
+  const tepJsonl = path.join(tmpDir, 'ket-qua.jsonl');
+  try {
+    const { port } = srv.address();
+    xoaEnv();
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
+    process.env.OZ_GPU_MODEL = 'qwen3.5:9b';
+
+    const parsed = phanTichThamSo(['--nguoi=MO_HINH:OZ_GPU_MODEL', `--ket-qua-jsonl=${tepJsonl}`]);
+    assert.equal(parsed.ketQuaJsonl, tepJsonl);
+
+    const r1 = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      nguoi: 'MO_HINH:OZ_GPU_MODEL',
+      dieuPhoi: 'ghep-chuoi',
+      nhanDangNhom: true,
+      boMaCu: true,
+      gopBacCay: 12,
+      buoc: 1,
+      gioiHan: 2,
+      ketQuaJsonl: tepJsonl,
+    });
+    assert.equal(r1.dat, true);
+    assert.equal(r1.soLieu.ketQuaJsonl.daGhiMoi, 2);
+    const callsAfterR1 = calls;
+    assert.ok(callsAfterR1 >= 2);
+
+    // Gia lap dong cuoi bi cat do khi ngat ngang giua chung: phai bo qua an toan, khong vo JSON.
+    fs.appendFileSync(tepJsonl, '{"id":"bi-cat-ngang"', 'utf8');
+
+    const r2 = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      nguoi: 'MO_HINH:OZ_GPU_MODEL',
+      dieuPhoi: 'ghep-chuoi',
+      nhanDangNhom: true,
+      boMaCu: true,
+      gopBacCay: 12,
+      buoc: 1,
+      gioiHan: 4,
+      ketQuaJsonl: tepJsonl,
+    });
+    assert.equal(r2.dat, true);
+    assert.equal(r2.soLieu.ketQuaJsonl.boQuaResume, 2);
+    assert.equal(r2.soLieu.ketQuaJsonl.daGhiMoi, 2);
+
+    const lines = fs.readFileSync(tepJsonl, 'utf8')
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter((s) => s && !s.startsWith('{"id":"bi-cat-ngang"'));
+    assert.equal(lines.length, 4);
+    const ids = lines.map((s) => JSON.parse(s).id);
+    assert.equal(new Set(ids).size, 4, 'khong duoc co id trung lap sau khi chay tiep');
+    assert.ok(calls > callsAfterR1, 'chay tiep chi goi cho 2 ca moi');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});
+
+await test('7. ADR-0043: ca bi loi mo hinh khong bi ghi nham vao ketQuaJsonl va dung khi loi lien tiep >= 5 ca', async () => {
+  const saved = luuEnv();
+  const srv = http.createServer((req, res) => {
+    req.on('data', () => {});
+    req.on('end', () => {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'gateway_down' }));
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3057-err-'));
+  const tepJsonl = path.join(tmpDir, 'ket-qua.jsonl');
+  try {
+    const { port } = srv.address();
+    xoaEnv();
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
+    process.env.OZ_GPU_MODEL = 'qwen3.5:9b';
+
+    await assert.rejects(
+      () => chayDoHoiThoai({
+        bo: 'thu-sach-hai-phan',
+        nguoi: 'MO_HINH:OZ_GPU_MODEL',
+        dieuPhoi: 'ghep-chuoi',
+        nhanDangNhom: true,
+        boMaCu: true,
+        gopBacCay: 12,
+        buoc: 1,
+        gioiHan: 10,
+        ketQuaJsonl: tepJsonl,
+      }),
+      /Dừng vì mô hình lỗi liên tiếp 5 ca/,
+    );
+    const body = fs.existsSync(tepJsonl) ? fs.readFileSync(tepJsonl, 'utf8').trim() : '';
+    const nonErrorLines = body ? body.split('\n').filter(Boolean) : [];
+    assert.ok(nonErrorLines.length < 5, 'ca bi loi khong duoc ghi nham vao tep ket-qua.jsonl');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
     await new Promise((r) => srv.close(r));
     khoiPhucEnv(saved);
   }

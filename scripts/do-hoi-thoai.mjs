@@ -1305,12 +1305,35 @@ function docTepEnvDonGian(filePath) {
   }
 }
 
+function docIdsDaXongJsonl(filePath) {
+  const ids = new Set();
+  if (!filePath || !fs.existsSync(filePath)) return ids;
+  for (const raw of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    try {
+      const obj = JSON.parse(line);
+      if (obj && obj.id != null && String(obj.id).trim()) {
+        ids.add(String(obj.id));
+      }
+    } catch {
+      // Bỏ qua dòng cuối bị cắt dở khi tiến trình bị ngắt đột ngột giữa lúc ghi.
+    }
+  }
+  return ids;
+}
+
 export function docCauHinhMoHinh9Router() {
   const clean = (v) => (v == null ? '' : String(v).trim().replace(/^["']|["']$/g, ''));
   const envFile = clean(process.env.OZ_9ROUTER_ENV_FILE) || path.join(os.homedir(), '.config', 'oz', '9router.env');
   const fileEnv = docTepEnvDonGian(envFile);
+  const gpuUrlRaw = clean(process.env.OZ_GPU_URL).replace(/\/+$/, '');
+  const gpuModel = clean(process.env.OZ_GPU_MODEL);
+  const dungGpuUrl = Boolean(gpuUrlRaw);
+  const gpuBase = gpuUrlRaw ? (gpuUrlRaw.endsWith('/v1') ? gpuUrlRaw : `${gpuUrlRaw}/v1`) : '';
   const baseUrl = (
-    clean(process.env.OZ_9ROUTER_BASE_URL)
+    gpuBase
+    || clean(process.env.OZ_9ROUTER_BASE_URL)
     || clean(process.env.HERMES_BASE_URL)
     || clean(process.env.OPENAI_BASE_URL)
     || clean(fileEnv.OZ_9ROUTER_BASE_URL)
@@ -1319,41 +1342,74 @@ export function docCauHinhMoHinh9Router() {
     clean(process.env.OZ_9ROUTER_API_KEY)
     || clean(process.env.HERMES_API_KEY)
     || clean(process.env.OPENAI_API_KEY)
-    || clean(fileEnv.OZ_9ROUTER_API_KEY)
+    || (dungGpuUrl ? 'oz-gpu-local' : clean(fileEnv.OZ_9ROUTER_API_KEY))
   );
-  return { baseUrl, apiKey, envFile };
+  return { baseUrl, apiKey, envFile, gpuModel, dungGpuUrl };
 }
 
-/** Tạo adapter gọi LLM cục bộ/9Router cho vai MO_HINH:<tên> khi chạy tay (#3057). */
-export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null) {
-  const model = String(tenMoHinh || '').trim();
+/** Tạo adapter gọi LLM cục bộ/9Router/cổng GPU cho vai MO_HINH:<tên> khi chạy tay hoặc ADR-0043 (#3057). */
+export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {}) {
+  const cfg = docCauHinhMoHinh9Router();
+  let model = String(tenMoHinh || '').trim();
+  if (model === 'OZ_GPU_MODEL' || model === 'auto' || (!model && cfg.dungGpuUrl && cfg.gpuModel)) {
+    model = cfg.gpuModel;
+    if (!model) {
+      throw new Error(`Thiếu biến OZ_GPU_MODEL cho --nguoi=MO_HINH:${tenMoHinh}`);
+    }
+  }
   if (thongKe) {
     thongKe.tenMoHinh = model || '(mac-dinh)';
     thongKe.goi = 0;
     thongKe.thanhCong = 0;
     thongKe.loi = 0;
+    thongKe.cho429Giay = 0;
     thongKe.loiDauTien = null;
   }
   if (model) {
-    const { baseUrl, apiKey } = docCauHinhMoHinh9Router();
+    const { baseUrl, apiKey } = cfg;
     if (!baseUrl || !apiKey) {
-      throw new Error(`Thiếu cấu hình 9Router/OpenAI (OZ_9ROUTER_BASE_URL + OZ_9ROUTER_API_KEY hoặc HERMES_BASE_URL + HERMES_API_KEY) cho --nguoi=MO_HINH:${model}`);
+      throw new Error(`Thiếu cấu hình 9Router/OpenAI/GPU (OZ_GPU_URL hoặc OZ_9ROUTER_BASE_URL + OZ_9ROUTER_API_KEY hoặc HERMES_BASE_URL + HERMES_API_KEY) cho --nguoi=MO_HINH:${model}`);
     }
+    const sleepFn = typeof tuyChon?.sleep === 'function'
+      ? tuyChon.sleep
+      : (ms) => new Promise((r) => setTimeout(r, ms));
+    const maxRetryWaitMs = Number.isFinite(Number(tuyChon?.maxRetryWaitMs))
+      ? Math.max(0, Number(tuyChon.maxRetryWaitMs))
+      : 1800 * 1000;
+    const timeoutMs = Number.isFinite(Number(tuyChon?.timeoutMs))
+      ? Math.max(1000, Number(tuyChon.timeoutMs))
+      : 90000;
     return async (messages) => {
       if (thongKe) thongKe.goi += 1;
       try {
-        const res = await fetch(`${baseUrl}/chat/completions`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model,
-            messages,
-            temperature: 0.1,
-            max_tokens: 400,
-            response_format: { type: 'json_object' },
-          }),
-          signal: AbortSignal.timeout(60000),
-        });
+        let choCongMs = 0;
+        let res = null;
+        while (true) {
+          res = await fetch(`${baseUrl}/chat/completions`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model,
+              messages,
+              temperature: 0.1,
+              max_tokens: 400,
+              response_format: { type: 'json_object' },
+            }),
+            signal: AbortSignal.timeout(timeoutMs),
+          });
+          if ((res.status === 429 || res.status === 503) && choCongMs < maxRetryWaitMs) {
+            await res.text().catch(() => '');
+            const rawRetry = res.headers?.get?.('retry-after');
+            const parsedRetry = rawRetry != null && rawRetry !== '' ? Number(rawRetry) : NaN;
+            const giay = Number.isFinite(parsedRetry) && parsedRetry > 0 ? parsedRetry : 20;
+            const waitMs = giay * 1000;
+            if (thongKe) thongKe.cho429Giay = (thongKe.cho429Giay || 0) + giay;
+            choCongMs += waitMs;
+            await sleepFn(waitMs);
+            continue;
+          }
+          break;
+        }
         if (!res.ok) {
           const txt = await res.text();
           throw new Error(`HTTP ${res.status}: ${txt.slice(0, 180)}`);
@@ -1712,6 +1768,7 @@ async function chayDoHoiThoaiMotLan({
   kenhNhung = null,
   soSanhNen = null,
   ghiKetQuaCa = null,
+  ketQuaJsonl = null,
   chiMucNhung = null,
   embedderNhung = null,
   boKhuonMau = false,
@@ -1735,7 +1792,7 @@ async function chayDoHoiThoaiMotLan({
   const batGopBacCay = tranGopBacCay >= 2;
   const batCauS8 = Boolean(choNhomDung && cauS8);
   lamNongBoDiBac();
-  const bangLa8 = (batCauS8 || (dieuPhoi === 'ghep-chuoi' && ghiKetQuaCa)) ? dungBangLa8TheoNhom4() : null;
+  const bangLa8 = (batCauS8 || (dieuPhoi === 'ghep-chuoi' && (ghiKetQuaCa || ketQuaJsonl))) ? dungBangLa8TheoNhom4() : null;
   const { ds: dsGoc, tongBo } = napBoThu(bo, buoc, gioiHan);
   const dsLoaiMaCu = [];
   const ds = [];
@@ -1755,12 +1812,34 @@ async function chayDoHoiThoaiMotLan({
     ds.push(...dsGoc);
   }
 
+  const tenMoHinhNhan = nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`);
   let hamMoHinh = goiMoHinh;
   let moHinhGoi = null;
-  if ((nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`)) && !hamMoHinh) {
+  if (tenMoHinhNhan && !hamMoHinh) {
     const tenMoHinh = nguoi.includes(':') ? nguoi.split(':').slice(1).join(':') : '';
     moHinhGoi = { tenMoHinh: tenMoHinh || '(mac-dinh)', goi: 0, thanhCong: 0, loi: 0, loiDauTien: null };
     hamMoHinh = await taoGoiMoHinhMacDinh(tenMoHinh, moHinhGoi);
+  }
+  const tepKetQuaJsonl = ketQuaJsonl ? path.resolve(String(ketQuaJsonl)) : null;
+  let daXongJsonlIds = null;
+  if (tepKetQuaJsonl) {
+    fs.mkdirSync(path.dirname(tepKetQuaJsonl), { recursive: true });
+    daXongJsonlIds = docIdsDaXongJsonl(tepKetQuaJsonl);
+    if (fs.existsSync(tepKetQuaJsonl)) {
+      const sz = fs.statSync(tepKetQuaJsonl).size;
+      if (sz > 0) {
+        const buf = Buffer.alloc(1);
+        const fd = fs.openSync(tepKetQuaJsonl, 'r');
+        try {
+          fs.readSync(fd, buf, 0, 1, sz - 1);
+        } finally {
+          fs.closeSync(fd);
+        }
+        if (buf[0] !== 10) {
+          fs.appendFileSync(tepKetQuaJsonl, '\n', 'utf8');
+        }
+      }
+    }
   }
   // DOI_KHANG (khế ước S9): như TIEN_TRI, nhưng gặp câu bẫy (không lựa chọn nào giữ mã đúng) thì KHÔNG nói "không rõ" mà chọn
   // lựa chọn đầu tiên. Khách thật trả lời câu bẫy theo sự thật của hàng, tức cũng chọn một lựa chọn nào đó; người trả lời này
@@ -1837,6 +1916,15 @@ async function chayDoHoiThoaiMotLan({
     ...(batBoMaCu ? { boMaCu: true, soCaLoaiMa8DaDoiGhepChuoi: dsLoaiMaCu.length } : {}),
     ...(batTienLeLechThanhDieuKien ? { tienLeLechMa: { tong: 0, coMaDung: 0, khongCoMaDung: 0, dungTheoMaLuat: 0, dungNhoMaTienLe: 0 } } : {}),
     ...(moHinhGoi ? { moHinhGoi } : {}),
+    ...(tepKetQuaJsonl ? {
+      ketQuaJsonl: {
+        tep: tepKetQuaJsonl,
+        daXongTruoc: daXongJsonlIds.size,
+        boQuaResume: 0,
+        daGhiMoi: 0,
+        boQuaDoLoiMoHinh: 0,
+      },
+    } : {}),
     ...(batGopBacCay ? { gopBacCay: null } : {}),
     chotSai: 0,
     treo: 0,
@@ -1981,8 +2069,56 @@ async function chayDoHoiThoaiMotLan({
 
   const danhSachKetQuaCa = tkGhepChuoi ? [] : null;
   const dsLuotThucHoi = [];
+  let loiLienTiepMoHinhCa = 0;
   const t0 = Date.now();
   for (const ca of ds) {
+    if (daXongJsonlIds && daXongJsonlIds.has(String(ca.id))) {
+      soLieu.ketQuaJsonl.boQuaResume += 1;
+      continue;
+    }
+    const loiMoHinhTruocCa = moHinhGoi ? moHinhGoi.loi : 0;
+    const snapCa = tepKetQuaJsonl ? {
+      chotSai: soLieu.chotSai,
+      treo: soLieu.treo,
+      cauThamChieu: soLieu.cauThamChieu,
+      duKienKhongBangChung: soLieu.duKienKhongBangChung,
+      motMaDung: soLieu.nhanDangNhom?.motMaDung || 0,
+      motMaSai: soLieu.nhanDangNhom?.motMaSai || 0,
+      bangChungBiBac: soLieu.bangChungBiBac,
+      cauKhongRo: soLieu.cauKhongRo,
+      traLoiLech: soLieu.traLoiLech,
+    } : null;
+    const ghiDongKetQuaJsonl = (banGhiCoBan) => {
+      if (!tepKetQuaJsonl) return;
+      if (moHinhGoi && moHinhGoi.loi > loiMoHinhTruocCa) {
+        soLieu.ketQuaJsonl.boQuaDoLoiMoHinh += 1;
+        loiLienTiepMoHinhCa += 1;
+        if (loiLienTiepMoHinhCa >= 5) {
+          throw new Error(`Dừng vì mô hình lỗi liên tiếp ${loiLienTiepMoHinhCa} ca (${moHinhGoi.loiDauTien || 'HTTP/Fetch lỗi'})`);
+        }
+        return;
+      }
+      loiLienTiepMoHinhCa = 0;
+      const chiSoCa = {
+        chotSai: soLieu.chotSai - snapCa.chotSai,
+        treo: soLieu.treo - snapCa.treo,
+        cauThamChieu: soLieu.cauThamChieu - snapCa.cauThamChieu,
+        duKienKhongBangChung: soLieu.duKienKhongBangChung - snapCa.duKienKhongBangChung,
+        motMaDung: (soLieu.nhanDangNhom?.motMaDung || 0) - snapCa.motMaDung,
+        motMaSai: (soLieu.nhanDangNhom?.motMaSai || 0) - snapCa.motMaSai,
+        bangChungBiBac: soLieu.bangChungBiBac - snapCa.bangChungBiBac,
+        cauKhongRo: soLieu.cauKhongRo - snapCa.cauKhongRo,
+        traLoiLech: soLieu.traLoiLech - snapCa.traLoiLech,
+      };
+      const dong = {
+        ...banGhiCoBan,
+        ...chiSoCa,
+        ...(moHinhGoi ? { moHinh: moHinhGoi.tenMoHinh } : {}),
+      };
+      daXongJsonlIds.add(String(ca.id));
+      fs.appendFileSync(tepKetQuaJsonl, `${JSON.stringify(dong)}\n`, 'utf8');
+      soLieu.ketQuaJsonl.daGhiMoi += 1;
+    };
     const nhom4ChoSan = choNhomDung
       ? (ca.maDung ? String(ca.maDung).slice(0, 4) : (Array.isArray(ca.nhomDung) && ca.nhomDung[0] ? String(ca.nhomDung[0]).slice(0, 4) : null))
       : null;
@@ -2399,6 +2535,15 @@ async function chayDoHoiThoaiMotLan({
         if (!rLapDau) rLapDau = await lapTruongHopCoGhi(moDauCa, { boKenh });
         capNhatViTriVaTop5GhepChuoi(tkGhepChuoi, { rLap: rLapDau, soCa, loiRaCuoi, ca, ketCuc: 'chuyenGia' });
       }
+      ghiDongKetQuaJsonl({
+        id: ca.id,
+        maDung: ca.maDung || null,
+        nhom4Dung: ca.maDung ? String(ca.maDung).slice(0, 4) : null,
+        pn6Dung: ca.maDung ? String(ca.maDung).slice(0, 6) : null,
+        trangThai: 'treo',
+        giuNhomDung: false,
+        dung8So: false,
+      });
       continue;
     }
 
@@ -2720,6 +2865,7 @@ async function chayDoHoiThoaiMotLan({
       }
     }
 
+    let banGhiJsonlCa = null;
     if (tkGhepChuoi) {
       const moDauThongKe = batHoiMoBuoc0 && daDoiChuSauCauMo ? chuCuaKhach(soCa) : moDauCa;
       const rLapThongKe = batHoiMoBuoc0 && daDoiChuSauCauMo ? (rLapCuoi || await lapTruongHopCoGhi(moDauThongKe, { boKenh })) : (rLapDau || await lapTruongHopCoGhi(moDauCa, { boKenh }));
@@ -2727,7 +2873,7 @@ async function chayDoHoiThoaiMotLan({
       capNhatViTriVaTop5GhepChuoi(tkGhepChuoi, { rLap: rLapThongKe, soCa, loiRaCuoi, ca, ketCuc: ketCucCa || 'chuyenGia' });
       const thuTuThongKe = rutThuTuDoc4So(rLapThongKe);
       const viTriIdx = timViTriNhomDung(thuTuThongKe, ca);
-      if (ghiKetQuaCa) {
+      if (ghiKetQuaCa || tepKetQuaJsonl) {
         const nhomDungIdsCa = ca.maDung
           ? [`bieu:${String(ca.maDung).slice(0, 4)}`]
           : (Array.isArray(ca.nhomDung) ? ca.nhomDung.map((m) => `bieu:${String(m).slice(0, 4)}`) : []);
@@ -2771,7 +2917,7 @@ async function chayDoHoiThoaiMotLan({
               kiemVetDat: kqBoDiBacCuoi?.kiemVet?.dat ?? null,
             }
           : null;
-        danhSachKetQuaCa.push({
+        banGhiJsonlCa = {
           id: ca.id,
           maDung: ca.maDung || null,
           nhom4Dung: ca.maDung ? String(ca.maDung).slice(0, 4) : null,
@@ -2796,7 +2942,8 @@ async function chayDoHoiThoaiMotLan({
           luotCayBieu,
           luotTheoLoai: demTheoLoai,
           ...(chiTietChuaDuCanCu ? { chiTietChuaDuCanCu } : {}),
-        });
+        };
+        danhSachKetQuaCa.push(banGhiJsonlCa);
       } else {
         danhSachKetQuaCa.push({
           id: ca.id,
@@ -2857,6 +3004,18 @@ async function chayDoHoiThoaiMotLan({
         if (kb.bac === 8) soLieu.bacDung8 += 1;
       }
     }
+    ghiDongKetQuaJsonl(banGhiJsonlCa || {
+      id: ca.id,
+      maDung: ca.maDung || null,
+      nhom4Dung: ca.maDung ? String(ca.maDung).slice(0, 4) : null,
+      pn6Dung: ca.maDung ? String(ca.maDung).slice(0, 6) : null,
+      trangThai: trangThaiCa,
+      giuNhomDung: ketCucCa === 'giuDuoc',
+      dung8So: dung8SoCa,
+      loaiLoiRa: loiRaCuoi?.loai || null,
+      lyDoLoiRa: loiRaCuoi?.lyDo || null,
+      bacDung: bacDungCuoi ?? xacDinhBacDungTuVet(soCa),
+    });
   }
 
   if (batCauS8 && soLieu.thongKeCauS8) {
@@ -3018,7 +3177,11 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   }
   if (soLieu.moHinhGoi) {
     const m = soLieu.moHinhGoi;
-    console.log(`moHinh | ten=${m.tenMoHinh} | goi=${m.goi} | thanhCong=${m.thanhCong} | loi=${m.loi}${m.loiDauTien ? ` | loiDauTien=${m.loiDauTien}` : ''}`);
+    console.log(`moHinh | ten=${m.tenMoHinh} | goi=${m.goi} | thanhCong=${m.thanhCong} | loi=${m.loi}${m.cho429Giay ? ` | cho429Giay=${m.cho429Giay}` : ''}${m.loiDauTien ? ` | loiDauTien=${m.loiDauTien}` : ''}`);
+  }
+  if (soLieu.ketQuaJsonl) {
+    const kq = soLieu.ketQuaJsonl;
+    console.log(`ketQuaJsonl | tep=${kq.tep} | daXongTruoc=${kq.daXongTruoc} | boQuaResume=${kq.boQuaResume} | daGhiMoi=${kq.daGhiMoi} | boQuaDoLoiMoHinh=${kq.boQuaDoLoiMoHinh}`);
   }
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
@@ -3210,6 +3373,7 @@ export function phanTichThamSo(argv) {
   const gopBacCay = chuanTranGopBacCay(lay('gop-bac-cay') ?? lay('gop-bac'));
   const kenhNhung = lay('kenh-nhung');
   const ghiKetQuaCa = lay('ghi-ket-qua-ca');
+  const ketQuaJsonl = lay('ket-qua-jsonl');
   const soSanhNen = lay('so-sanh-nen');
   const boKhuonMau = argv.includes('--bo-khuon-mau');
   const khongBacDaGiaTri = argv.includes('--khong-bac-da-gia-tri');
@@ -3257,6 +3421,7 @@ export function phanTichThamSo(argv) {
     ...(gopBacCay >= 2 ? { gopBacCay } : {}),
     ...(dieuPhoi === 'ghep-chuoi' && kenhNhung ? { kenhNhung } : {}),
     ...(ghiKetQuaCa ? { ghiKetQuaCa } : {}),
+    ...(ketQuaJsonl ? { ketQuaJsonl } : {}),
     ...(soSanhNen ? { soSanhNen } : {}),
     ...(boKhuonMau ? { boKhuonMau: true } : {}),
     ...(khongBacDaGiaTri ? { khongBacDaGiaTri: true } : {}),
