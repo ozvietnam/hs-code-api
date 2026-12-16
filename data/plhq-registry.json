@@ -1,14 +1,14 @@
 {
  "_comment": "Bản chụp sổ đăng ký văn bản của kho cộng đồng oz-wiki-plhq. KHÔNG sửa tay — chạy node scripts/sync-plhq.mjs. lib/plhq-registry.js đọc tệp này. Nguồn: oz-wiki-plhq — https://github.com/ozvietnam/oz-wiki-plhq (CC BY 4.0).",
  "attribution": "Nguồn: oz-wiki-plhq — https://github.com/ozvietnam/oz-wiki-plhq (CC BY 4.0)",
- "source": "https://raw.githubusercontent.com/ozvietnam/oz-wiki-plhq/main/dist/registry.json",
+ "source": "https://github.com/ozvietnam/oz-wiki-plhq/releases/latest/download/registry.json",
  "repo": "https://github.com/ozvietnam/oz-wiki-plhq",
  "license": "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
- "schemaVersion": "1.7.0",
+ "schemaVersion": "1.10.0",
  "lopDuLieu": "LUAT",
- "registryVersion": "2026-12-13",
- "syncedAt": "2026-12-13",
- "total": 3551,
+ "registryVersion": "2026-12-16",
+ "syncedAt": "2026-12-16",
+ "total": 3572,
  "documents": [
   {
    "id": "vb:01-2009-tt-bkhcn",
@@ -1062,7 +1062,8 @@
    "tinhTrang": "HET_HIEU_LUC_MOT_PHAN",
    "nhanh": [
     "thue/luat-thue",
-    "thue/thue-noi-dia-khau-nk"
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-ttdb"
    ],
    "quanHeNguoc": {
     "bi_thay_the_boi": [
@@ -1728,6 +1729,12 @@
       "so_hieu": "05/2007/QH12"
      },
      {
+      "tu": "142/2026/VBHN-TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "05/2007/QH12",
+      "pham_vi": "Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
       "tu": "20/2022/TT-BCT",
       "quan_he": "huong_dan",
       "so_hieu": "05/2007/QH12"
@@ -1748,6 +1755,18 @@
       "so_hieu": "05/2007/QH12"
      },
      {
+      "tu": "3324/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "05/2007/QH12",
+      "pham_vi": "Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "05/2007/QH12",
+      "pham_vi": "Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
       "tu": "36/2019/TT-BCT",
       "quan_he": "huong_dan",
       "so_hieu": "05/2007/QH12"
@@ -1763,6 +1782,13 @@
       "tu": "37/2026/NĐ-CP",
       "quan_he": "huong_dan",
       "so_hieu": "05/2007/QH12"
+     },
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "05/2007/QH12",
+      "pham_vi": "Luật Chất lượng sản phẩm, hàng hóa",
+      "tu_ngay": "2026-07-01"
      },
      {
       "tu": "48/2013/TT-BNNPTNT",
@@ -3808,6 +3834,7 @@
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
     "hai-quan/luat-khung",
+    "hai-quan/thu-tuc",
     "hai-quan/kiem-tra-giam-sat"
    ],
    "quanHeNguoc": {
@@ -3819,6 +3846,11 @@
      },
      {
       "tu": "12/2015/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "08/2015/NĐ-CP"
+     },
+     {
+      "tu": "121/2025/TT-BTC",
       "quan_he": "huong_dan",
       "so_hieu": "08/2015/NĐ-CP"
      },
@@ -4646,7 +4678,7 @@
   },
   {
    "id": "vb:09-2026-nq-cp",
-   "van": "be888342f11ffbbc6f074cb89c8ae779c03d43a363211f5fca1f1dccbde1bb79",
+   "van": "60444c5d0e2576fd34d9128fe57cbf2999d62dcff60919d6ce8c59819702ab3a",
    "soHieu": "09/2026/NQ-CP",
    "soHieuKhac": [],
    "ten": "Tạm ngưng hiệu lực và điều chỉnh thời hạn áp dụng Nghị định số 46/2026/NĐ-CP ngày 26 tháng 01 năm 2026 và Nghị quyết số 66.13/2026/NQ-CP ngày 27 tháng 01 năm 2026",
@@ -5257,7 +5289,8 @@
    "tinhTrang": "HET_HIEU_LUC_MOT_PHAN",
    "nhanh": [
     "thue/luat-thue",
-    "thue/thue-noi-dia-khau-nk"
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-ttdb"
    ],
    "quanHeNguoc": {},
    "nguonA": [
@@ -7536,6 +7569,45 @@
    "slug": "106-2017-nd-cp"
   },
   {
+   "id": "vb:106-2018-tt-btc",
+   "van": "2ae933402c35ab7e7000c61ac8bdf6ad38a9158b228e11f056fc67b83cc0aa2c",
+   "soHieu": "106/2018/TT-BTC",
+   "soHieuKhac": [],
+   "ten": "Sửa đổi, bổ sung khoản 2 Điều 5 Thông tư số 152/2011/TT-BTC ngày 11 tháng 11 năm 2011 hướng dẫn thi hành Nghị định số 67/2011/NĐ-CP ngày 08 tháng 8 năm 2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật thuế bảo vệ môi trường",
+   "loai": "THONG_TU",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2018-11-15",
+   "hieuLucTu": "2019-01-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "32/VBHN-BTC",
+      "quan_he": "hop_nhat",
+      "so_hieu": "106/2018/TT-BTC"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=195597",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/12/106-btc.signed.pdf",
+    "https://phapluat.gov.vn/legal-documents/136150"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "106-2018-tt-btc"
+  },
+  {
    "id": "vb:106-2026-vbhn-tt-bxd",
    "van": "bee31b67619720597f8a2eb562098d7f338c6fe060083b5fe32cd80f72cfcbd3",
    "soHieu": "106/2026/VBHN-TT-BXD",
@@ -7694,6 +7766,11 @@
       "so_hieu": "107/2016/QH13"
      },
      {
+      "tu": "182/2025/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "107/2016/QH13"
+     },
+     {
       "tu": "23489/CHQ-NVTHQ",
       "quan_he": "huong_dan",
       "so_hieu": "107/2016/QH13"
@@ -7714,6 +7791,16 @@
       "so_hieu": "107/2016/QH13",
       "tu_ngay": "2027-03-01",
       "pham_vi": "Quy định miễn thuế nhập khẩu đối với đơn hàng thương mại điện tử trị giá hải quan từ 1 triệu đồng trở xuống (Điều 12)"
+     }
+    ],
+    "bi_sua_doi_boi": [
+     {
+      "tu": "90/2025/QH15",
+      "quan_he": "sua_doi",
+      "so_hieu": "107/2016/QH13",
+      "tu_ngay": "2025-07-01",
+      "pham_vi": "Sửa đổi, bổ sung khoản 21 và bãi bỏ khoản 18 Điều 16 Luật Thuế XK, thuế NK về miễn thuế khoa học công nghệ, đổi mới sáng tạo (Điều 5)",
+      "can_cu": "Điều 5 Luật 90/2025/QH15"
      }
     ]
    },
@@ -8168,7 +8255,8 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/bieu-thue"
+    "thue/bieu-thue",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
    ],
    "quanHeNguoc": {},
    "nguonA": [
@@ -13347,6 +13435,35 @@
    "slug": "1197-tb-tchq-2020"
   },
   {
+   "id": "vb:1199-btc-cst-2013",
+   "van": "507dbe656e134374f4c36bee10867f6080ed9bb9738ea9197984cad3bc524e82",
+   "soHieu": "1199/BTC-CST",
+   "soHieuKhac": [],
+   "ten": "Về việc chính sách thuế bảo vệ môi trường đối với túi ni lông",
+   "loai": "CONG_VAN",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2013-01-23",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CHUA_XAC_MINH",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://thuvienphapluat.vn/cong-van/Thue-Phi-Le-Phi/Cong-van-1199-BTC-CST-thue-bao-ve-moi-truong-doi-voi-tui-ni-long-166897.aspx"
+   ],
+   "bacNguon": "B",
+   "xacMinh": {
+    "muc": "NGUON_B",
+    "hieuLucDaDoiChieu": false,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "1199-btc-cst-2013"
+  },
+  {
    "id": "vb:12-2007-qd-btm",
    "van": "8828dae94e352bb41eb8eb0363e20173c08dc2143ba435cb96183891f81a1d5d",
    "soHieu": "12/2007/QĐ-BTM",
@@ -14241,7 +14358,7 @@
   },
   {
    "id": "vb:121-2025-tt-btc",
-   "van": "ea4a738f0d518c7c8266fc607d074679ef6f7cc2b55eaf4b7c7e4bd235f6475d",
+   "van": "836f3c33a12edef571cfd4a955191b7d7edff8ffac0dc046ff8024ff75b2d1c4",
    "soHieu": "121/2025/TT-BTC",
    "soHieuKhac": [],
    "ten": "Sửa đổi, bổ sung một số điều của các Thông tư quy định về thủ tục hải quan, kiểm tra, giám sát hải quan, thuế xuất khẩu, thuế nhập khẩu và quản lý thuế đối với hàng hóa xuất khẩu, nhập khẩu",
@@ -17769,6 +17886,36 @@
    "slug": "131-2024-nd-cp"
   },
   {
+   "id": "vb:131-2025-qh15",
+   "van": "3fb938c8bd883ffda03eef7204b9e0809b02eb21b4bc4b6ebd6342c3c76f3628",
+   "soHieu": "131/2025/QH15",
+   "soHieuKhac": [],
+   "ten": "Luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ",
+   "loai": "LUAT",
+   "coQuan": "QH",
+   "ngayBanHanh": "2025-12-10",
+   "hieuLucTu": "2026-04-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "hai-quan/kiem-tra-giam-sat",
+    "hai-quan/thu-tuc"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=216511",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat131-2025.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "131-2025-qh15"
+  },
+  {
    "id": "vb:131-tb-chq-2025",
    "van": "41719229e8c1af316bb5fa196fce9648b70554285479835ed039aab8ad8d86fb",
    "soHieu": "131/TB-CHQ/2025",
@@ -20731,6 +20878,38 @@
    "slug": "142-2026-tt-btc"
   },
   {
+   "id": "vb:142-2026-vbhn-tt-bct",
+   "van": "8a437b9d89ccc37a3bf50e3ed6f80ef882fb45ab17e08f46b63d21e5dbeb3484",
+   "soHieu": "142/2026/VBHN-TT-BCT",
+   "soHieuKhac": [
+    "142/VBHN-BCT"
+   ],
+   "ten": "Thông tư quy định về quản lý chất lượng sản phẩm, hàng hóa thuộc trách nhiệm quản lý nhà nước của Bộ Công Thương",
+   "loai": "VAN_BAN_HOP_NHAT",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-12-12",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct",
+    "kiem-tra-chuyen-nganh/khung-chat-luong"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220614",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/142-vbhn-bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-15",
+    "chan": null
+   },
+   "slug": "142-2026-vbhn-tt-bct"
+  },
+  {
    "id": "vb:1420-tb-tchq-2022",
    "van": "56529fa131cbbdf00c5fe21cffcc23059fe037a0b6beeb9c7649a526432080b8",
    "soHieu": "1420/TB-TCHQ/2022",
@@ -21135,6 +21314,37 @@
     "chan": null
    },
    "slug": "143-tb-tchq-2024"
+  },
+  {
+   "id": "vb:143-vbhn-tt-bct-2026",
+   "van": "dbcb97f0201722c5f3d3390816a4838335eb0733079b0fbd909c93ab7f19df59",
+   "soHieu": "143/VBHN-TT-BCT",
+   "soHieuKhac": [
+    "143/VBHN-BCT"
+   ],
+   "ten": "Ban hành Quy chuẩn kỹ thuật quốc gia về mức rủi ro chấp nhận được trong đánh giá định lượng rủi ro cho các hoạt động dầu khí, xăng dầu, hóa chất và nhiệt điện",
+   "loai": "VAN_BAN_HOP_NHAT",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-12-14",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220635",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/143-vbhn-bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "143-vbhn-tt-bct-2026"
   },
   {
    "id": "vb:14313-tb-chq-2025",
@@ -22036,7 +22246,8 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/thue-noi-dia-khau-nk"
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-gtgt"
    ],
    "quanHeNguoc": {},
    "nguonA": [
@@ -22459,14 +22670,12 @@
     "kiem-tra-chuyen-nganh/an-toan-thuc-pham"
    ],
    "quanHeNguoc": {
-    "bi_sua_doi_boi": [
-     {
-      "tu": "155/2018/NĐ-CP",
-      "quan_he": "sua_doi",
-      "so_hieu": "15/2018/NĐ-CP"
-     }
-    ],
     "duoc_huong_dan_boi": [
+     {
+      "tu": "15/2024/TT-BYT",
+      "quan_he": "huong_dan",
+      "so_hieu": "15/2018/NĐ-CP"
+     },
      {
       "tu": "22/2026/TT-BNNMT",
       "quan_he": "huong_dan",
@@ -22483,6 +22692,13 @@
       "so_hieu": "15/2018/NĐ-CP"
      },
      {
+      "tu": "43/2018/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "15/2018/NĐ-CP",
+      "pham_vi": "Nghị định quy định chi tiết thi hành một số điều của Luật An toàn thực phẩm",
+      "tu_ngay": "2019-01-01"
+     },
+     {
       "tu": "48/2025/TT-BYT",
       "quan_he": "huong_dan",
       "so_hieu": "15/2018/NĐ-CP",
@@ -22497,6 +22713,13 @@
      {
       "tu": "8882/CHQ-GSQL",
       "quan_he": "huong_dan",
+      "so_hieu": "15/2018/NĐ-CP"
+     }
+    ],
+    "bi_sua_doi_boi": [
+     {
+      "tu": "155/2018/NĐ-CP",
+      "quan_he": "sua_doi",
       "so_hieu": "15/2018/NĐ-CP"
      }
     ],
@@ -22770,7 +22993,7 @@
   },
   {
    "id": "vb:15-2024-tt-byt",
-   "van": "97b32d8e141d437fe65e46a4812a0469c66648c888e283ae1628b0b9e6ccdc5a",
+   "van": "20d187c72d6dd8619e5cf23f2352f1287af260e01f7d5f619fc56912f68c4d36",
    "soHieu": "15/2024/TT-BYT",
    "soHieuKhac": [],
    "ten": "Ban hành Danh mục thực phẩm, phụ gia thực phẩm và dụng cụ chứa đựng thực phẩm, vật liệu bao gói tiếp xúc trực tiếp với thực phẩm đã được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam phải kiểm tra nhà nước về an toàn thực phẩm nhập khẩu thuộc phạm vi quản lý của Bộ Y tế",
@@ -22809,7 +23032,7 @@
   },
   {
    "id": "vb:15-2026-nq-cp",
-   "van": "d7c97e6bd04e02bb7d384768c364b56aed76b3127308e5f098bcacb6ef4ae8fb",
+   "van": "e392398dbac17758bf10bc45567b0f2bb44e4610ab0dd28ef51ddd7f65783646",
    "soHieu": "15/2026/NQ-CP",
    "soHieuKhac": [],
    "ten": "Tạm ngưng hiệu lực Nghị định số 46/2026/NĐ-CP ngày 26 tháng 01 năm 2026 và Nghị quyết số 66.13/2026/NQ-CP ngày 27 tháng 01 năm 2026 của Chính phủ",
@@ -23368,6 +23591,83 @@
     "chan": null
    },
    "slug": "151-tb-tchq-2024"
+  },
+  {
+   "id": "vb:152-2011-tt-btc",
+   "van": "9cd89a35d0b123139fdbc1392f1c78ba0d529583fdb4afe596f215358a6bd2a0",
+   "soHieu": "152/2011/TT-BTC",
+   "soHieuKhac": [],
+   "ten": "Hướng dẫn thi hành Nghị định số 67/2011/NĐ-CP ngày 08 tháng 8 năm 2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thuế bảo vệ môi trường",
+   "loai": "THONG_TU",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2011-11-11",
+   "hieuLucTu": "2012-01-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "HET_HIEU_LUC_MOT_PHAN",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "bi_sua_doi_boi": [
+     {
+      "tu": "106/2018/TT-BTC",
+      "quan_he": "sua_doi",
+      "so_hieu": "152/2011/TT-BTC",
+      "pham_vi": "Khoản 2 Điều 5 (đã được sửa đổi, bổ sung tại Điều 1 Thông tư 60/2015/TT-BTC)",
+      "tu_ngay": "2019-01-01",
+      "can_cu": "Điều 1 Thông tư 106/2018/TT-BTC"
+     },
+     {
+      "tu": "159/2012/TT-BTC",
+      "quan_he": "sua_doi",
+      "so_hieu": "152/2011/TT-BTC",
+      "pham_vi": "Khoản 4 Điều 1; điểm 2.4 khoản 2 Điều 2; bổ sung điểm 1.4 khoản 1 Điều 5; bổ sung điểm 2.2 và điểm 2.4 khoản 2 Điều 7",
+      "tu_ngay": "2012-11-15",
+      "can_cu": "Điều 1, 2, 3, 4, 5 Thông tư 159/2012/TT-BTC"
+     },
+     {
+      "tu": "60/2015/TT-BTC",
+      "quan_he": "sua_doi",
+      "so_hieu": "152/2011/TT-BTC",
+      "pham_vi": "Khoản 2 Điều 5",
+      "tu_ngay": "2015-05-01",
+      "can_cu": "Điều 1 Thông tư 60/2015/TT-BTC"
+     }
+    ],
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "1199/BTC-CST",
+      "quan_he": "huong_dan",
+      "so_hieu": "152/2011/TT-BTC"
+     },
+     {
+      "tu": "716/TCT-CS",
+      "quan_he": "huong_dan",
+      "so_hieu": "152/2011/TT-BTC"
+     }
+    ],
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "32/VBHN-BTC",
+      "quan_he": "hop_nhat",
+      "so_hieu": "152/2011/TT-BTC"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=153952",
+    "https://congbao.chinhphu.vn/van-ban/thong-tu-so-152-2011-tt-btc-11351.htm",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2011/11/11351/8700-1-2011619-620-1522011tt-btcpdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "152-2011-tt-btc"
   },
   {
    "id": "vb:15289-chq-nvthq-2026",
@@ -24309,7 +24609,11 @@
     "muc": "NGUON_A",
     "hieuLucDaDoiChieu": true,
     "ngay": "2026-11-15",
-    "chan": null
+    "chan": {
+     "ma": "SO_HIEU_LECH",
+     "viecTiep": "PDF tải từ https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/29/121signed-1769648656491392901604.pdf không khớp số hiệu/tiêu đề (SO_HIEU_TRANG_DAU_LECH:121/2025/TT-BTC); soát lại nguồn.",
+     "ngay": "2026-12-14"
+    }
    },
    "slug": "1557-2001-qd-tchq"
   },
@@ -25081,6 +25385,57 @@
     "chan": null
    },
    "slug": "1586-txnk-tghq-2018"
+  },
+  {
+   "id": "vb:159-2012-tt-btc",
+   "van": "b1b52cf6da19b386c371b3e277aaceaa2af839c33b821ccfcfbd8f7b98c33216",
+   "soHieu": "159/2012/TT-BTC",
+   "soHieuKhac": [],
+   "ten": "Sửa đổi, bổ sung Thông tư số 152/2011/TT-BTC ngày 11/11/2011 hướng dẫn thi hành Nghị định số 67/2011/NĐ-CP ngày 08/8/2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thuế bảo vệ môi trường",
+   "loai": "THONG_TU",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2012-09-28",
+   "hieuLucTu": "2012-11-15",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "1199/BTC-CST",
+      "quan_he": "huong_dan",
+      "so_hieu": "159/2012/TT-BTC"
+     },
+     {
+      "tu": "716/TCT-CS",
+      "quan_he": "huong_dan",
+      "so_hieu": "159/2012/TT-BTC"
+     }
+    ],
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "32/VBHN-BTC",
+      "quan_he": "hop_nhat",
+      "so_hieu": "159/2012/TT-BTC"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://congbao.chinhphu.vn/van-ban/thong-tu-so-159-2012-tt-btc-17051.htm",
+    "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=165501",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2012/9/17051/11836-1-2012645-646-1592012tt-btcpdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "159-2012-tt-btc"
   },
   {
    "id": "vb:159-2017-nd-cp",
@@ -25884,10 +26239,12 @@
   },
   {
    "id": "vb:16238-tb-chq-2025",
-   "van": "425d547b926c00091aea53cc282572e96bfac59f201dc0b5d7a576aaf5069898",
+   "van": "365e02c8c7bbad169ee79ef212cb2398825f437d68c7194dd06a8fac96c72305",
    "soHieu": "16238/TB-CHQ/2025",
-   "soHieuKhac": [],
-   "ten": "Phân loại mã HS theo tracuuhs.com (3919.90.92)",
+   "soHieuKhac": [
+    "16238/TB-CHQ"
+   ],
+   "ten": "Thông báo về kết quả xác định trước mã số (Nhãn nhựa tự dính đã in kích thước 26*12mm, PLASTIC LABEL, mã số 3919.90.92)",
    "loai": "THONG_BAO",
    "coQuan": "CHQ",
    "ngayBanHanh": "2025-07-25",
@@ -25907,7 +26264,7 @@
    "xacMinh": {
     "muc": "NGUON_A",
     "hieuLucDaDoiChieu": true,
-    "ngay": "2026-11-15",
+    "ngay": "2026-12-16",
     "chan": null
    },
    "slug": "16238-tb-chq-2025"
@@ -26574,7 +26931,7 @@
   },
   {
    "id": "vb:167-2025-nd-cp",
-   "van": "88c68901b4f41f73fcb5370c58805853452bd0296208be831fe6b77cb9504098",
+   "van": "445cae1cd13a6291f3bd397586c0b03c87d3e9291e221ed777d5c7bdc1900e5d",
    "soHieu": "167/2025/NĐ-CP",
    "soHieuKhac": [],
    "ten": "Sửa đổi, bổ sung một số điều của Nghị định số 08/2015/NĐ-CP quy định chi tiết và biện pháp thi hành Luật Hải quan về thủ tục hải quan, kiểm tra, giám sát, kiểm soát hải quan",
@@ -26585,10 +26942,17 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "hai-quan"
+    "hai-quan",
+    "hai-quan/thu-tuc",
+    "hai-quan/kiem-tra-giam-sat"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
+     {
+      "tu": "121/2025/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "167/2025/NĐ-CP"
+     },
      {
       "tu": "15029/CHQ-GSQL",
       "quan_he": "huong_dan",
@@ -28175,7 +28539,8 @@
    "hetHieuLucTu": "2026-12-31",
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/thue-noi-dia-khau-nk"
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-gtgt"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
@@ -28716,6 +29081,35 @@
     "chan": null
    },
    "slug": "176-2013-nd-cp"
+  },
+  {
+   "id": "vb:176-2026-tt-btc",
+   "van": "34fd3550e830a4eff343ea9ebf97d46cb48a3c4ce92b69b430950da2d0c6d8c4",
+   "soHieu": "176/2026/TT-BTC",
+   "soHieuKhac": [],
+   "ten": "Ban hành các chỉ tiêu thông tin để thực hiện thủ tục hải quan theo quy định tại Nghị định số 417/2026/NĐ-CP ngày 20 tháng 11 năm 2026 của Chính phủ quy định về quản lý hải quan đối với hàng hóa xuất khẩu, nhập khẩu qua nền tảng thương mại điện tử",
+   "loai": "THONG_TU",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2026-12-10",
+   "hieuLucTu": "2027-03-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CHUA_CO_HIEU_LUC",
+   "nhanh": [
+    "hai-quan/thu-tuc"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220636",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/176-btc.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "176-2026-tt-btc"
   },
   {
    "id": "vb:176-tb-tchq-2021",
@@ -30592,7 +30986,8 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/luat-thue"
+    "thue/luat-thue",
+    "thue/mien-giam-hoan"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
@@ -31352,7 +31747,7 @@
   },
   {
    "id": "vb:181-2025-nd-cp",
-   "van": "811b0ed7706f84a571d582886070f1065d53eb91bf9863e7f3de604aef5ce75b",
+   "van": "c8f4c818c928e612c34e9fb2750a8ea18008bd9d3609d1f7026f43f0fd851dfb",
    "soHieu": "181/2025/NĐ-CP",
    "soHieuKhac": [],
    "ten": "Quy định chi tiết thi hành một số điều của Luật Thuế giá trị gia tăng",
@@ -31363,7 +31758,9 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/bieu-thue"
+    "thue/bieu-thue",
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-gtgt"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
@@ -31866,7 +32263,7 @@
   },
   {
    "id": "vb:182-2025-nd-cp",
-   "van": "a5ea6dcad3d2112d40442a5a047d01a123da8304da85f84e4f428acc03997532",
+   "van": "476779175c64292877ab361035669076a44554b72ef588838133cba1b1fb3fb4",
    "soHieu": "182/2025/NĐ-CP",
    "soHieuKhac": [],
    "ten": "Sửa đổi, bổ sung một số điều của Nghị định số 134/2016/NĐ-CP ngày 01 tháng 9 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Thuế xuất khẩu, thuế nhập khẩu đã được sửa đổi, bổ sung theo Nghị định số 18/2021/NĐ-CP ngày 11 tháng 3 năm 2021 của Chính phủ",
@@ -31877,7 +32274,8 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/luat-thue"
+    "thue/luat-thue",
+    "thue/mien-giam-hoan"
    ],
    "quanHeNguoc": {},
    "nguonA": [
@@ -32007,7 +32405,7 @@
   },
   {
    "id": "vb:1828-qd-chq-2026",
-   "van": "4e54d30dde87144214f27ac2ac944cde2655b9afe816cf778ce36c07a887993b",
+   "van": "eda480ec252f1d8278ae9c379853f561c2560b3462a62055521ddd70c45b3c40",
    "soHieu": "1828/QĐ-CHQ",
    "soHieuKhac": [
     "1828/2026/QĐ-CHQ"
@@ -32018,7 +32416,7 @@
    "ngayBanHanh": "2026-11-12",
    "hieuLucTu": "2026-12-15",
    "hetHieuLucTu": null,
-   "tinhTrang": "CHUA_CO_HIEU_LUC",
+   "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
     "xuat-xu-fta/quy-tac-xuat-xu",
     "hai-quan/kiem-tra-giam-sat",
@@ -33965,7 +34363,11 @@
     "muc": "NGUON_A",
     "hieuLucDaDoiChieu": true,
     "ngay": "2026-11-15",
-    "chan": null
+    "chan": {
+     "ma": "SO_HIEU_LECH",
+     "viecTiep": "PDF tải từ https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/29/121signed-1769648656491392901604.pdf không khớp số hiệu/tiêu đề (SO_HIEU_TRANG_DAU_LECH:121/2025/TT-BTC); soát lại nguồn.",
+     "ngay": "2026-12-14"
+    }
    },
    "slug": "19-2002-qd-tchq"
   },
@@ -40175,7 +40577,18 @@
    "nhanh": [
     "kiem-tra-chuyen-nganh/bct"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "bi_sua_doi_boi": [
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "sua_doi",
+      "so_hieu": "21/2017/TT-BCT",
+      "pham_vi": "Ban hành Sửa đổi 01:2026 QCVN 01:2017/BCT về mức giới hạn Formaldehyt và Amin thơm trong sản phẩm dệt may",
+      "tu_ngay": "2026-07-01",
+      "can_cu": "Điều 1 và Điều 4 Thông tư 37/2026/TT-BCT"
+     }
+    ]
+   },
    "nguonA": [
     "https://congbao.chinhphu.vn/van-ban/thong-tu-so-21-2017-tt-bct-25104/19880.htm",
     "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2017/10/25104/19880-1-2017875-87621-2017-tt-bct.pdf",
@@ -40551,7 +40964,11 @@
     "muc": "NGUON_A",
     "hieuLucDaDoiChieu": true,
     "ngay": "2026-11-18",
-    "chan": null
+    "chan": {
+     "ma": "SO_HIEU_LECH",
+     "viecTiep": "URL PDF trên moit.gov.vn (QD_ket_qua_ra_soat_ER01_AD13-AS01_d2370.pdf) là toàn văn Quyết định 1309/QĐ-BCT (bãi bỏ 2105/QĐ-BCT), không phải toàn văn 2105/QĐ-BCT; chặn tự tải lặp để tránh gán nhầm PDF scan.",
+     "ngay": "2026-12-14"
+    }
    },
    "slug": "2105-qd-bct-2025"
   },
@@ -43317,6 +43734,12 @@
       "so_hieu": "22/2026/NĐ-CP"
      },
      {
+      "tu": "143/VBHN-TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "22/2026/NĐ-CP",
+      "pham_vi": "Nghị định quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Tiêu chuẩn và Quy chuẩn kỹ thuật"
+     },
+     {
       "tu": "15/2026/TT-BKHCN",
       "quan_he": "huong_dan",
       "so_hieu": "22/2026/NĐ-CP",
@@ -43324,11 +43747,24 @@
       "tu_ngay": "2026-01-16"
      },
      {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "22/2026/NĐ-CP",
+      "pham_vi": "Nghị định quy định chi tiết thi hành Luật Tiêu chuẩn và quy chuẩn kỹ thuật"
+     },
+     {
       "tu": "36/2026/TT-BCT",
       "quan_he": "huong_dan",
       "so_hieu": "22/2026/NĐ-CP",
       "pham_vi": "Nghị định hướng dẫn Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
       "tu_ngay": "2026-01-16"
+     },
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "22/2026/NĐ-CP",
+      "pham_vi": "Nghị định hướng dẫn Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
+      "tu_ngay": "2026-07-01"
      },
      {
       "tu": "68/2026/TT-BNNMT",
@@ -48079,7 +48515,8 @@
    "quanHeNguoc": {},
    "nguonA": [
     "https://vanban.chinhphu.vn/?pageid=27160&docid=216671",
-    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/24-ndcp.signed.pdf"
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/24-ndcp.signed.pdf",
+    "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-24-2026-nd-cp-468796.htm"
    ],
    "bacNguon": "A",
    "xacMinh": {
@@ -61605,6 +62042,39 @@
    "slug": "32-2026-tt-byt"
   },
   {
+   "id": "vb:32-vbhn-btc-2019",
+   "van": "02a2c618557d1430a601946ff7d3a5c19a0fd658bd8c8f7edd4bbec513646e08",
+   "soHieu": "32/VBHN-BTC",
+   "soHieuKhac": [
+    "32/2019/VBHN-BTC"
+   ],
+   "ten": "Văn bản hợp nhất Thông tư hướng dẫn thi hành Nghị định số 67/2011/NĐ-CP ngày 08 tháng 8 năm 2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật thuế Bảo vệ môi trường",
+   "loai": "VAN_BAN_HOP_NHAT",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2019-06-17",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-32-vbhn-btc-29124/27049.htm",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2019/6/29124/27049-1-2019511-51232-vbhn-btc.pdf",
+    "https://vbpq.mof.gov.vn/Detail?contentType=LegalDocument_VBHN&id=20820&tab=0"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "32-vbhn-btc-2019"
+  },
+  {
    "id": "vb:320-2025-nd-cp",
    "van": "502699a4572260abea39a7f2918722b41a2a0a3fd1b969c29b8352baf16cfe61",
    "soHieu": "320/2025/NĐ-CP",
@@ -61618,7 +62088,7 @@
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
     "thue/luat-thue",
-    "thue/mien-giam-hoan"
+    "thue/thue-noi-dia-khau-nk"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
@@ -64295,6 +64765,37 @@
    "slug": "332-tb-tchq-2018"
   },
   {
+   "id": "vb:3324-qd-bct-2026",
+   "van": "8dc8fd45d4fd84999b89ab3ff1b22fb818026116c8ba53c0a34374a581534667",
+   "soHieu": "3324/QĐ-BCT",
+   "soHieuKhac": [],
+   "ten": "Đính chính Thông tư số 34/2026/TT-BCT ngày 30 tháng 6 năm 2026 của Bộ trưởng Bộ Công Thương quy định về quản lý chất lượng sản phẩm, hàng hóa thuộc trách nhiệm quản lý nhà nước của Bộ Công Thương",
+   "loai": "QUYET_DINH",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-12-11",
+   "hieuLucTu": "2026-12-11",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct",
+    "kiem-tra-chuyen-nganh/khung-chat-luong"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/dinh-chinh-tt-34-bct.signed.pdf",
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=218711",
+    "https://phapluat.gov.vn/legal-documents/e2471480-f6a2-11f1-8038-e9cace9f9fc3"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "3324-qd-bct-2026"
+  },
+  {
    "id": "vb:3326-tb-tchq-2018",
    "van": "644195eb77f3924fe24af1a3d12d1379cc1e9b9c1ce0deb49b0eaa60bbe99445",
    "soHieu": "3326/TB-TCHQ/2018",
@@ -64875,6 +65376,36 @@
     "chan": null
    },
    "slug": "3350-tb-tchq-2019"
+  },
+  {
+   "id": "vb:3352-qd-bct-2026",
+   "van": "c752307354fdc928717db24583174a878930184928be01f7fd9f7cce944fe634",
+   "soHieu": "3352/QĐ-BCT",
+   "soHieuKhac": [],
+   "ten": "Đính chính Thông tư số 36/2026/TT-BCT ngày 30 tháng 6 năm 2026 của Bộ trưởng Bộ Công Thương ban hành “Sửa đổi 01:2026 QCVN 03:2012/BCT Quy chuẩn kỹ thuật quốc gia về Amôni nitrat dùng để sản xuất thuốc nổ ANFO”; “Sửa đổi 01:2026 QCVN 05:2015/BCT Quy chuẩn kỹ thuật quốc gia về Amôni nitrat dùng để sản xuất thuốc nổ nhũ tương” và “Sửa đổi 01:2026 QCVN 04A:2020/BCT Quy chuẩn kỹ thuật quốc gia về chất lượng tiền chất thuốc nổ sử dụng để sản xuất vật liệu nổ công nghiệp” và Thông tư số 37/2026/TT-BCT ngày 30 tháng 6 năm 2026 của Bộ trưởng Bộ Công Thương ban hành “Sửa đổi 01:2026 QCVN 01: 2017/BCT Quy chuẩn kỹ thuật quốc gia về mức giới hạn hàm lượng Formaldehyt và các Amin thơm chuyển hóa từ thuốc nhuộm Azo trong sản phẩm dệt may”; “Sửa đổi 01:2026 QCVN 02A: 2020/BCT Quy chuẩn kỹ thuật quốc gia về hàm lượng thủy ngân trong đèn huỳnh quang”; “Sửa đổi 01:2026 QCVN 08: 2020/BCT Quy chuẩn kỹ thuật quốc gia về giới hạn hàm lượng chì trong sơn”",
+   "loai": "QUYET_DINH",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-12-11",
+   "hieuLucTu": "2026-12-11",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/quyet-dinh-dinh-chinh-thong-tu-so-36-2026-tt-bct-ngay-30-thang-6-nam-2026-cua-bo-truong-bo-cong-thuong-ban-hanh-sua-doi-.html",
+    "https://moit.gov.vn/upload/2005517/20261215/Du_thao_Quyet_dinh_dinh_chinh_TT_36__TT37__trinh_ky__eb8db.pdf",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/dinh-chinh-tt-36-37-bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "3352-qd-bct-2026"
   },
   {
    "id": "vb:33593-tb-chq-2025",
@@ -66523,7 +67054,16 @@
    "nhanh": [
     "bo-may"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "3324/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "351/2026/NĐ-CP",
+      "pham_vi": "Nghị định quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Công Thương"
+     }
+    ]
+   },
    "nguonA": [
     "https://vanban.chinhphu.vn/?docid=219447&pageid=27160",
     "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/351_2026_nd-cp_11092026_1-signed.signed.pdf"
@@ -68248,7 +68788,17 @@
     "kiem-tra-chuyen-nganh/bct",
     "kiem-tra-chuyen-nganh/khung-chat-luong"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "bi_bai_bo_boi": [
+     {
+      "tu": "142/2026/VBHN-TT-BCT",
+      "quan_he": "bai_bo",
+      "so_hieu": "36/2019/TT-BCT",
+      "tu_ngay": "2026-07-01",
+      "can_cu": "Điều 18 khoản 2 điểm b Thông tư 34/2026/TT-BCT (VBHN 142/2026/VBHN-TT-BCT)"
+     }
+    ]
+   },
    "nguonA": [
     "https://congbao.chinhphu.vn/van-ban/thong-tu-so-36-2019-tt-bct-30427.htm",
     "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2019/11/30427/29425-1-202061-6236-2019-tt-bct.pdf",
@@ -68308,7 +68858,18 @@
    "nhanh": [
     "kiem-tra-chuyen-nganh/bct"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "bi_sua_doi_boi": [
+     {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "sua_doi",
+      "so_hieu": "36/2026/TT-BCT",
+      "pham_vi": "Đính chính lỗi kỹ thuật tại Mục III và Mục V Sửa đổi 01:2026 QCVN 04A:2020/BCT (Phụ lục III)",
+      "tu_ngay": "2026-12-11",
+      "can_cu": "Điều 1 khoản 1 và Điều 2 Quyết định 3352/QĐ-BCT"
+     }
+    ]
+   },
    "nguonA": [
     "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/36-bct.signed.pdf"
    ],
@@ -69923,6 +70484,12 @@
       "so_hieu": "37/2026/NĐ-CP"
      },
      {
+      "tu": "142/2026/VBHN-TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "37/2026/NĐ-CP",
+      "pham_vi": "Quy định chi tiết và biện pháp tổ chức, hướng dẫn thi hành Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
       "tu": "16/2026/TT-BNV",
       "quan_he": "huong_dan",
       "so_hieu": "37/2026/NĐ-CP"
@@ -69943,6 +70510,18 @@
       "so_hieu": "37/2026/NĐ-CP"
      },
      {
+      "tu": "3324/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "37/2026/NĐ-CP",
+      "pham_vi": "Nghị định quy định chi tiết một số điều và biện pháp để tổ chức, thi hành Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "37/2026/NĐ-CP",
+      "pham_vi": "Nghị định quy định chi tiết thi hành Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
       "tu": "36/2026/TT-BCT",
       "quan_he": "huong_dan",
       "so_hieu": "37/2026/NĐ-CP",
@@ -69953,6 +70532,13 @@
       "tu": "36/2026/TT-BKHCN",
       "quan_he": "huong_dan",
       "so_hieu": "37/2026/NĐ-CP"
+     },
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "37/2026/NĐ-CP",
+      "pham_vi": "Nghị định hướng dẫn Luật Chất lượng sản phẩm, hàng hóa",
+      "tu_ngay": "2026-07-01"
      },
      {
       "tu": "41/2026/TT-BXD",
@@ -70008,6 +70594,46 @@
     "chan": null
    },
    "slug": "37-2026-nd-cp"
+  },
+  {
+   "id": "vb:37-2026-tt-bct",
+   "van": "f85e2347f4f7aaf6ffde5dab5a0e5df4a6e15be7c211cf2b5dd4e7f2fdc3f3b2",
+   "soHieu": "37/2026/TT-BCT",
+   "soHieuKhac": [],
+   "ten": "Ban hành “Sửa đổi 01:2026 QCVN 01:2017/BCT Quy chuẩn kỹ thuật quốc gia về mức giới hạn hàm lượng Formaldehyt và các Amin thơm chuyển hóa từ thuốc nhuộm Azo trong sản phẩm dệt may”; “Sửa đổi 01:2026 QCVN 02A:2020/BCT Quy chuẩn kỹ thuật quốc gia về hàm lượng thủy ngân trong đèn huỳnh quang”; “Sửa đổi 01:2026 QCVN 08:2020/BCT Quy chuẩn kỹ thuật quốc gia về giới hạn hàm lượng chì trong sơn”",
+   "loai": "THONG_TU",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-06-30",
+   "hieuLucTu": "2026-07-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {
+    "bi_sua_doi_boi": [
+     {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "sua_doi",
+      "so_hieu": "37/2026/TT-BCT",
+      "pham_vi": "Đính chính lỗi kỹ thuật tại Mục III và Mục VII Sửa đổi 01:2026 QCVN 08:2020/BCT (Phụ lục III)",
+      "tu_ngay": "2026-12-11",
+      "can_cu": "Điều 1 khoản 2 và Điều 2 Quyết định 3352/QĐ-BCT"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=218714",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/37-bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "37-2026-tt-bct"
   },
   {
    "id": "vb:3700-tb-tchq-2019",
@@ -71298,6 +71924,14 @@
     ],
     "bi_bai_bo_boi": [
      {
+      "tu": "81/2019/TT-BTC",
+      "quan_he": "bai_bo",
+      "so_hieu": "38/2015/TT-BTC",
+      "pham_vi": "Điều 8, 9, 11, 12, 13 và 15 Mục I Chương II",
+      "tu_ngay": "2021-01-01",
+      "can_cu": "Điều 34 khoản 2 Thông tư 81/2019/TT-BTC"
+     },
+     {
       "tu": "86/2026/TT-BTC",
       "quan_he": "bai_bo",
       "so_hieu": "38/2015/TT-BTC",
@@ -71520,6 +72154,14 @@
       "pham_vi": "Điều 7",
       "tu_ngay": "2026-01-17",
       "can_cu": "khoản 3 Điều 12 Thông tư 01/2026/TT-BCT"
+     },
+     {
+      "tu": "142/2026/VBHN-TT-BCT",
+      "quan_he": "bai_bo",
+      "so_hieu": "38/2025/TT-BCT",
+      "pham_vi": "Điều 10",
+      "tu_ngay": "2026-07-01",
+      "can_cu": "Điều 18 khoản 2 điểm c Thông tư 34/2026/TT-BCT (VBHN 142/2026/VBHN-TT-BCT)"
      },
      {
       "tu": "26/2026/TT-BCT",
@@ -77336,9 +77978,20 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CHUA_CO_HIEU_LUC",
    "nhanh": [
-    "hai-quan/thu-tuc"
+    "hai-quan/thu-tuc",
+    "thue/mien-giam-hoan"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "176/2026/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "417/2026/NĐ-CP",
+      "tu_ngay": "2027-03-01",
+      "pham_vi": "Quy định các chỉ tiêu thông tin để thực hiện thủ tục hải quan đối với hàng hóa XNK qua nền tảng thương mại điện tử"
+     }
+    ]
+   },
    "nguonA": [
     "https://vanban.chinhphu.vn/?pageid=27160&docid=220347",
     "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/417_2026_ndcp_20112026-signed.signed.pdf",
@@ -78126,10 +78779,19 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "quan-ly-ngoai-thuong"
+    "quan-ly-ngoai-thuong",
+    "quan-ly-ngoai-thuong/giay-phep",
+    "kiem-tra-chuyen-nganh/bca",
+    "kiem-tra-chuyen-nganh/bct"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
+     {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "42/2024/QH15",
+      "pham_vi": "Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ"
+     },
      {
       "tu": "78/2026/TT-BCT",
       "quan_he": "huong_dan",
@@ -78943,6 +79605,37 @@
    "slug": "43-2017-nd-cp"
   },
   {
+   "id": "vb:43-2018-tt-bct",
+   "van": "9f5f0f8d9252e0a65de6a1c11a76af6cefe6a98aee0cccaf5d135caa9d2cd054",
+   "soHieu": "43/2018/TT-BCT",
+   "soHieuKhac": [],
+   "ten": "Quy định về quản lý an toàn thực phẩm thuộc trách nhiệm của Bộ Công Thương",
+   "loai": "THONG_TU",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2018-11-15",
+   "hieuLucTu": "2019-01-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/an-toan-thuc-pham",
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=195511",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/12/43-bct.signed.pdf",
+    "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/bo-cong-thuong-c3/trang-57.htm"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "43-2018-tt-bct"
+  },
+  {
    "id": "vb:43-2022-qh15",
    "van": "b18e83b5c3507a0a6c51e6c71e9eebccb20e4c68456f553246ed2315b695251a",
    "soHieu": "43/2022/QH15",
@@ -79738,6 +80431,36 @@
     "chan": null
    },
    "slug": "4389-tb-tchq-2022"
+  },
+  {
+   "id": "vb:439-2026-nd-cp",
+   "van": "09360cfdada9a44d22d869825907c8d4ed869d990c8ae27bcaafc2eb10c612fc",
+   "soHieu": "439/2026/NĐ-CP",
+   "soHieuKhac": [],
+   "ten": "Quy định việc thành lập và hoạt động kho, bãi, địa điểm tập kết, kiểm tra, giám sát hàng hóa xuất khẩu, nhập khẩu",
+   "loai": "NGHI_DINH",
+   "coQuan": "CP",
+   "ngayBanHanh": "2026-12-11",
+   "hieuLucTu": "2027-02-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CHUA_CO_HIEU_LUC",
+   "nhanh": [
+    "hai-quan/kiem-tra-giam-sat",
+    "hai-quan/thu-tuc"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220580",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/439_2026_ndcp_11122026-signed.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-15",
+    "chan": null
+   },
+   "slug": "439-2026-nd-cp"
   },
   {
    "id": "vb:44-2001-tt-bkhcnmt",
@@ -81396,12 +82119,18 @@
      {
       "tu": "09/2026/NQ-CP",
       "quan_he": "tam_ngung",
-      "so_hieu": "46/2026/NĐ-CP"
+      "so_hieu": "46/2026/NĐ-CP",
+      "pham_vi": "Tạm ngưng hiệu lực áp dụng đến hết ngày 15-04-2026",
+      "tu_ngay": "2026-02-04",
+      "can_cu": "Điều 1 khoản 1 Nghị quyết 09/2026/NQ-CP"
      },
      {
       "tu": "15/2026/NQ-CP",
       "quan_he": "tam_ngung",
-      "so_hieu": "46/2026/NĐ-CP"
+      "so_hieu": "46/2026/NĐ-CP",
+      "pham_vi": "Tạm ngưng hiệu lực áp dụng cho đến khi Luật An toàn thực phẩm (sửa đổi) và Nghị định hướng dẫn có hiệu lực thi hành",
+      "tu_ngay": "2026-04-06",
+      "can_cu": "Điều 1 khoản 1 Nghị quyết 15/2026/NQ-CP"
      }
     ],
     "duoc_huong_dan_boi": [
@@ -83376,6 +84105,14 @@
       "pham_vi": "Sửa đổi, bổ sung khoản 1 và khoản 25 Điều 5; khoản 5 Điều 9 Luật Thuế giá trị gia tăng",
       "tu_ngay": "2026-01-01",
       "can_cu": "Điều 1 khoản 1 và khoản 2 Luật 149/2025/QH15"
+     },
+     {
+      "tu": "90/2025/QH15",
+      "quan_he": "sua_doi",
+      "so_hieu": "48/2024/QH15",
+      "tu_ngay": "2025-07-01",
+      "pham_vi": "Sửa đổi, bổ sung điểm a khoản 1 Điều 9 Luật Thuế GTGT về xuất khẩu tại chỗ và DNCX (Điều 4)",
+      "can_cu": "Điều 4 Luật 90/2025/QH15"
      }
     ],
     "bi_bai_bo_boi": [
@@ -83386,6 +84123,13 @@
       "pham_vi": "Bãi bỏ khoản 3 Điều 12 và điểm c khoản 9 Điều 15 Luật Thuế giá trị gia tăng",
       "tu_ngay": "2026-01-01",
       "can_cu": "Điều 1 khoản 3 Luật 149/2025/QH15"
+     }
+    ],
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "181/2025/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "48/2024/QH15"
      }
     ]
    },
@@ -84105,7 +84849,7 @@
   },
   {
    "id": "vb:49-2026-tt-bnnmt",
-   "van": "3cf311bc00e7969c7039bad8f71889a8f78f3667564b92f8068cacb7a12ebe0b",
+   "van": "78be38dd970206d47c6c2d5ef34101505dca6311f3a850f6019322433be9e912",
    "soHieu": "49/2026/TT-BNNMT",
    "soHieuKhac": [],
    "ten": "Quy định về kiểm soát giết mổ và kiểm tra vệ sinh thú y",
@@ -84114,7 +84858,7 @@
    "ngayBanHanh": "2026-10-31",
    "hieuLucTu": "2026-12-15",
    "hetHieuLucTu": null,
-   "tinhTrang": "CHUA_CO_HIEU_LUC",
+   "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
     "kiem-tra-chuyen-nganh/kiem-dich",
     "kiem-tra-chuyen-nganh/bnnmt"
@@ -84850,6 +85594,14 @@
       "can_cu": "Điều 1"
      },
      {
+      "tu": "131/2025/QH15",
+      "quan_he": "sua_doi",
+      "so_hieu": "50/2005/QH11",
+      "pham_vi": "Sửa đổi, bổ sung nhiều điều của Luật Sở hữu trí tuệ (Điều 1 khoản 1–71, gồm Điều 211 xử phạt hành vi nhập khẩu hàng hóa giả mạo về SHTT)",
+      "tu_ngay": "2026-04-01",
+      "can_cu": "Điều 1 và Điều 2 Luật số 131/2025/QH15"
+     },
+     {
       "tu": "36/2009/QH12",
       "quan_he": "sua_doi",
       "so_hieu": "50/2005/QH11",
@@ -84868,6 +85620,16 @@
       "tu_ngay": "2025-10-01",
       "pham_vi": "Sửa đổi, bổ sung điểm b khoản 1 Điều 86, khoản 1 và khoản 3 Điều 135, điểm b khoản 2 Điều 164, câu mở đầu và điểm a khoản 1 cùng khoản 3 Điều 191; bỏ cụm từ \", Điều 86a\" tại khoản 3 Điều 60, khoản 4 Điều 65 và khoản 2 Điều 71; bãi bỏ các Điều 86a, 133a, khoản 2 Điều 135, Điều 136a, khoản 6 Điều 139, khoản 3 và khoản 4 Điều 164, khoản 2 Điều 191, Điều 191a, Điều 191b, khoản 4 Điều 194 của Luật Sở hữu trí tuệ số 50/2005/QH11",
       "can_cu": "Khoản 7 Điều 71 Luật 93/2025/QH15"
+     }
+    ],
+    "bi_bai_bo_boi": [
+     {
+      "tu": "131/2025/QH15",
+      "quan_he": "bai_bo",
+      "so_hieu": "50/2005/QH11",
+      "pham_vi": "Các điều 52, 101, 102, 103, 104, 105, 106 và 149",
+      "tu_ngay": "2026-04-01",
+      "can_cu": "Điều 1 khoản 72 và Điều 2 Luật số 131/2025/QH15"
      }
     ],
     "duoc_hop_nhat_boi": [
@@ -88923,6 +89685,14 @@
       "quan_he": "sua_doi",
       "so_hieu": "54/2014/QH13",
       "tu_ngay": "2019-01-01"
+     },
+     {
+      "tu": "90/2025/QH15",
+      "quan_he": "sua_doi",
+      "so_hieu": "54/2014/QH13",
+      "tu_ngay": "2025-07-01",
+      "pham_vi": "Sửa đổi, bổ sung Điều 42 và chế độ ưu tiên Luật Hải quan (Điều 3)",
+      "can_cu": "Điều 3 Luật 90/2025/QH15"
      }
     ],
     "duoc_huong_dan_boi": [
@@ -88972,6 +89742,18 @@
       "tu": "16107/CHQ-NVTHQ",
       "quan_he": "huong_dan",
       "so_hieu": "54/2014/QH13"
+     },
+     {
+      "tu": "167/2025/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "54/2014/QH13"
+     },
+     {
+      "tu": "176/2026/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "54/2014/QH13",
+      "tu_ngay": "2027-03-01",
+      "pham_vi": "Luật Hải quan"
      },
      {
       "tu": "17640/CHQ-GSQL",
@@ -89035,6 +89817,12 @@
       "quan_he": "huong_dan",
       "so_hieu": "54/2014/QH13",
       "pham_vi": "Luật Hải quan"
+     },
+     {
+      "tu": "439/2026/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "54/2014/QH13",
+      "pham_vi": "Luật Hải quan (sửa đổi bởi Luật 90/2025/QH15)"
      },
      {
       "tu": "45/2016/NĐ-CP",
@@ -89765,6 +90553,13 @@
       "tu": "32/2022/TT-BNNPTNT",
       "quan_he": "huong_dan",
       "so_hieu": "55/2010/QH12"
+     },
+     {
+      "tu": "43/2018/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "55/2010/QH12",
+      "pham_vi": "Luật An toàn thực phẩm",
+      "tu_ngay": "2019-01-01"
      },
      {
       "tu": "48/2012/TT-BNNPTNT",
@@ -91172,6 +91967,64 @@
    "slug": "5691-tb-tchq-2022"
   },
   {
+   "id": "vb:57-2010-qh12",
+   "van": "54eb67eae9ee4411bd3bceeba9a40c1a3ac16744dd547b5e7c16de95b41fb803",
+   "soHieu": "57/2010/QH12",
+   "soHieuKhac": [],
+   "ten": "Luật Thuế bảo vệ môi trường",
+   "loai": "LUAT",
+   "coQuan": "QH",
+   "ngayBanHanh": "2010-11-15",
+   "hieuLucTu": "2012-01-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "106/2018/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "57/2010/QH12"
+     },
+     {
+      "tu": "152/2011/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "57/2010/QH12"
+     },
+     {
+      "tu": "60/2015/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "57/2010/QH12"
+     },
+     {
+      "tu": "67/2011/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "57/2010/QH12"
+     },
+     {
+      "tu": "69/2012/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "57/2010/QH12"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://congbao.chinhphu.vn/van-ban/luat-so-57-2010-qh12-3964/5059.htm",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2010/11/3964/5059-1-2011165-166-572010qh12pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "57-2010-qh12"
+  },
+  {
    "id": "vb:57-2018-tt-bct",
    "van": "dafe8bab556aa5295d71b9047c84e6e9990a9f2a707f94a0e41a4f24c1a8bd05",
    "soHieu": "57/2018/TT-BCT",
@@ -91957,6 +92810,46 @@
     "chan": null
    },
    "slug": "577-tb-tchq-2018"
+  },
+  {
+   "id": "vb:579-2018-ubtvqh14",
+   "van": "c98d46ad9b718a70d9141a7f7765117199c8521b3b668db4a7cc17fac040bb21",
+   "soHieu": "579/2018/UBTVQH14",
+   "soHieuKhac": [],
+   "ten": "Nghị quyết về Biểu thuế bảo vệ môi trường",
+   "loai": "NGHI_QUYET",
+   "coQuan": "UBTVQH",
+   "ngayBanHanh": "2018-09-26",
+   "hieuLucTu": "2019-01-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt",
+    "thue/bieu-thue"
+   ],
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "106/2018/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "579/2018/UBTVQH14"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=195114",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/10/579.signed.pdf",
+    "https://phapluat.gov.vn/legal-documents/136577"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "579-2018-ubtvqh14"
   },
   {
    "id": "vb:579-tb-tchq-2018",
@@ -93507,6 +94400,53 @@
     "chan": null
    },
    "slug": "60-2014-nd-cp"
+  },
+  {
+   "id": "vb:60-2015-tt-btc",
+   "van": "0f8fe75c9dc3244dfbe4543defad294ff66200907b7e1a265cf58a51cf203f5a",
+   "soHieu": "60/2015/TT-BTC",
+   "soHieuKhac": [],
+   "ten": "Sửa đổi, bổ sung khoản 2 Điều 5 Thông tư số 152/2011/TT-BTC ngày 11/11/2011 hướng dẫn thi hành Nghị định số 67/2011/NĐ-CP ngày 08/8/2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật thuế bảo vệ môi trường",
+   "loai": "THONG_TU",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2015-04-27",
+   "hieuLucTu": "2015-05-01",
+   "hetHieuLucTu": "2019-01-01",
+   "tinhTrang": "HET_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "bi_thay_the_boi": [
+     {
+      "tu": "106/2018/TT-BTC",
+      "quan_he": "thay_the",
+      "so_hieu": "60/2015/TT-BTC",
+      "tu_ngay": "2019-01-01",
+      "can_cu": "Điều 2 khoản 2 Thông tư 106/2018/TT-BTC"
+     }
+    ],
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "32/VBHN-BTC",
+      "quan_he": "hop_nhat",
+      "so_hieu": "60/2015/TT-BTC"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://congbao.chinhphu.vn/van-ban/thong-tu-so-60-2015-tt-btc-11353.htm",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2015/4/11353/7063-1-2015551-552-602015tt-btcpdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "60-2015-tt-btc"
   },
   {
    "id": "vb:60-2019-tt-btc",
@@ -97835,6 +98775,54 @@
    "slug": "658-tb-tchq-2022"
   },
   {
+   "id": "vb:66-13-2026-nq-cp",
+   "van": "cff5485ca9a0c3b30c0836bc2ae124b21c395cb29d51aa845d0d3c31d76ff614",
+   "soHieu": "66.13/2026/NQ-CP",
+   "soHieuKhac": [],
+   "ten": "Quy định về công bố, đăng ký sản phẩm thực phẩm",
+   "loai": "NGHI_QUYET",
+   "coQuan": "CP",
+   "ngayBanHanh": "2026-01-27",
+   "hieuLucTu": "2026-01-27",
+   "hetHieuLucTu": null,
+   "tinhTrang": "TAM_NGUNG_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/an-toan-thuc-pham"
+   ],
+   "quanHeNguoc": {
+    "bi_tam_ngung_boi": [
+     {
+      "tu": "09/2026/NQ-CP",
+      "quan_he": "tam_ngung",
+      "so_hieu": "66.13/2026/NQ-CP",
+      "pham_vi": "Tạm ngưng hiệu lực áp dụng đến hết ngày 15-04-2026",
+      "tu_ngay": "2026-02-04",
+      "can_cu": "Điều 1 khoản 1 Nghị quyết 09/2026/NQ-CP"
+     },
+     {
+      "tu": "15/2026/NQ-CP",
+      "quan_he": "tam_ngung",
+      "so_hieu": "66.13/2026/NQ-CP",
+      "pham_vi": "Tạm ngưng hiệu lực áp dụng cho đến khi Luật An toàn thực phẩm (sửa đổi) và Nghị định hướng dẫn có hiệu lực thi hành",
+      "tu_ngay": "2026-04-06",
+      "can_cu": "Điều 1 khoản 2 Nghị quyết 15/2026/NQ-CP"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=216799",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/66.13-nqcp.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "66-13-2026-nq-cp"
+  },
+  {
    "id": "vb:66-2025-qh15",
    "van": "170c0983c653d366e8f7db59e1331cc67056945be86a94d865b0013683199b89",
    "soHieu": "66/2025/QH15",
@@ -97847,7 +98835,8 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "thue/bieu-thue"
+    "thue/bieu-thue",
+    "thue/thue-noi-dia-khau-nk/thue-ttdb"
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
@@ -98319,6 +99308,70 @@
     "chan": null
    },
    "slug": "665-tb-tchq-2018"
+  },
+  {
+   "id": "vb:67-2011-nd-cp",
+   "van": "9a54ff7eec56899efd54958df5275252122fd258ab648d51295ba61e1ef14c61",
+   "soHieu": "67/2011/NĐ-CP",
+   "soHieuKhac": [],
+   "ten": "Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thuế bảo vệ môi trường",
+   "loai": "NGHI_DINH",
+   "coQuan": "CP",
+   "ngayBanHanh": "2011-08-08",
+   "hieuLucTu": "2012-01-01",
+   "hetHieuLucTu": null,
+   "tinhTrang": "HET_HIEU_LUC_MOT_PHAN",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "106/2018/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "67/2011/NĐ-CP"
+     },
+     {
+      "tu": "152/2011/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "67/2011/NĐ-CP"
+     },
+     {
+      "tu": "159/2012/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "67/2011/NĐ-CP"
+     },
+     {
+      "tu": "60/2015/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "67/2011/NĐ-CP"
+     }
+    ],
+    "bi_sua_doi_boi": [
+     {
+      "tu": "69/2012/NĐ-CP",
+      "quan_he": "sua_doi",
+      "so_hieu": "67/2011/NĐ-CP",
+      "pham_vi": "Khoản 3 Điều 2",
+      "tu_ngay": "2012-11-15",
+      "can_cu": "Điều 1 Nghị định 69/2012/NĐ-CP"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=151226",
+    "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-67-2011-nd-cp-3965.htm",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2011/8/3965/7563-1-2011457-458-672011nd-cppdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "67-2011-nd-cp"
   },
   {
    "id": "vb:67-2013-nd-cp",
@@ -99090,6 +100143,12 @@
       "so_hieu": "68/2006/QH11"
      },
      {
+      "tu": "143/VBHN-TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "68/2006/QH11",
+      "pham_vi": "Luật Tiêu chuẩn và quy chuẩn kỹ thuật"
+     },
+     {
       "tu": "15/2026/TT-BKHCN",
       "quan_he": "huong_dan",
       "so_hieu": "68/2006/QH11",
@@ -99107,11 +100166,24 @@
       "so_hieu": "68/2006/QH11"
      },
      {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "68/2006/QH11",
+      "pham_vi": "Luật Tiêu chuẩn và quy chuẩn kỹ thuật"
+     },
+     {
       "tu": "36/2026/TT-BCT",
       "quan_he": "huong_dan",
       "so_hieu": "68/2006/QH11",
       "pham_vi": "Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
       "tu_ngay": "2007-01-01"
+     },
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "68/2006/QH11",
+      "pham_vi": "Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
+      "tu_ngay": "2026-07-01"
      },
      {
       "tu": "44/2025/TT-BNNMT",
@@ -99652,6 +100724,54 @@
    "slug": "6895-tb-tchq-2018"
   },
   {
+   "id": "vb:69-2012-nd-cp",
+   "van": "9775f1e3891678c47f41ed1f4f236c851b5f213c0ceb77a7a37051a2bc14182a",
+   "soHieu": "69/2012/NĐ-CP",
+   "soHieuKhac": [],
+   "ten": "Sửa đổi, bổ sung Khoản 3 Điều 2 Nghị định số 67/2011/NĐ-CP ngày 08 tháng 8 năm 2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thuế bảo vệ môi trường",
+   "loai": "NGHI_DINH",
+   "coQuan": "CP",
+   "ngayBanHanh": "2012-09-14",
+   "hieuLucTu": "2012-11-15",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "106/2018/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "69/2012/NĐ-CP"
+     },
+     {
+      "tu": "159/2012/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "69/2012/NĐ-CP"
+     },
+     {
+      "tu": "60/2015/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "69/2012/NĐ-CP"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-69-2012-nd-cp-1091.htm",
+    "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2012/9/1091/11649-1-2012605-606-692012nd-cppdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "69-2012-nd-cp"
+  },
+  {
    "id": "vb:69-2018-nd-cp",
    "van": "859c18c96f877d7531eba6660d9a65fd274139e8d8dfdea097a964cc7bbdb3ae",
    "soHieu": "69/2018/NĐ-CP",
@@ -99814,6 +100934,12 @@
       "tu": "26/2026/NĐ-CP",
       "quan_he": "huong_dan",
       "so_hieu": "69/2025/QH15"
+     },
+     {
+      "tu": "3352/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "69/2025/QH15",
+      "pham_vi": "Luật Hóa chất"
      }
     ]
    },
@@ -100508,6 +101634,12 @@
       "so_hieu": "70/2025/QH15"
      },
      {
+      "tu": "143/VBHN-TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "70/2025/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung một số điều của Luật Tiêu chuẩn và quy chuẩn kỹ thuật"
+     },
+     {
       "tu": "15/2026/TT-BKHCN",
       "quan_he": "huong_dan",
       "so_hieu": "70/2025/QH15",
@@ -100520,6 +101652,13 @@
       "so_hieu": "70/2025/QH15",
       "pham_vi": "Luật sửa đổi, bổ sung Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
       "tu_ngay": "2026-01-01"
+     },
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "70/2025/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung Luật Tiêu chuẩn và quy chuẩn kỹ thuật",
+      "tu_ngay": "2026-07-01"
      },
      {
       "tu": "44/2025/TT-BNNMT",
@@ -101947,6 +103086,35 @@
     "chan": null
    },
    "slug": "716-tb-tchq-2023"
+  },
+  {
+   "id": "vb:716-tct-cs-2013",
+   "van": "b1b6a4a2cd06450d05ca13a66af98020d2ed198763380ae919a0f71177e3d50b",
+   "soHieu": "716/TCT-CS",
+   "soHieuKhac": [],
+   "ten": "Về việc giải đáp vướng mắc chính sách thuế bảo vệ môi trường đối với bao bì đóng gói sẵn hàng hóa",
+   "loai": "CONG_VAN",
+   "coQuan": "BTC",
+   "ngayBanHanh": "2013-03-06",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CHUA_XAC_MINH",
+   "nhanh": [
+    "thue/thue-noi-dia-khau-nk",
+    "thue/thue-noi-dia-khau-nk/thue-bvmt"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://thuvienphapluat.vn/cong-van/Thue-Phi-Le-Phi/Cong-van-716-TCT-CS-giai-dap-vuong-mac-thue-bao-ve-moi-truong-176607.aspx"
+   ],
+   "bacNguon": "B",
+   "xacMinh": {
+    "muc": "NGUON_B",
+    "hieuLucDaDoiChieu": false,
+    "ngay": "2026-12-16",
+    "chan": null
+   },
+   "slug": "716-tct-cs-2013"
   },
   {
    "id": "vb:7164-tb-tchq-2018",
@@ -105488,9 +106656,21 @@
       "so_hieu": "78/2025/QH15"
      },
      {
+      "tu": "142/2026/VBHN-TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "78/2025/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung một số điều của Luật Chất lượng sản phẩm, hàng hóa"
+     },
+     {
       "tu": "31/2026/TT-BCT",
       "quan_he": "huong_dan",
       "so_hieu": "78/2025/QH15"
+     },
+     {
+      "tu": "3324/QĐ-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "78/2025/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung một số điều của Luật Chất lượng sản phẩm, hàng hóa"
      },
      {
       "tu": "36/2026/TT-BCT",
@@ -105498,6 +106678,13 @@
       "so_hieu": "78/2025/QH15",
       "pham_vi": "Luật sửa đổi, bổ sung Luật Chất lượng sản phẩm, hàng hóa",
       "tu_ngay": "2026-01-01"
+     },
+     {
+      "tu": "37/2026/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "78/2025/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung Luật Chất lượng sản phẩm, hàng hóa",
+      "tu_ngay": "2026-07-01"
      },
      {
       "tu": "93/2025/TT-BNNMT",
@@ -106470,7 +107657,7 @@
   },
   {
    "id": "vb:81-2019-tt-btc",
-   "van": "58ffdf49a0c01acb310470975af8a1493cd2c4d790e21a03b2ab6e1159f1edb7",
+   "van": "a18ab00d3856f869384c424b468aec0b0fcf0e61c551cbd4740a68fb20dc7319",
    "soHieu": "81/2019/TT-BTC",
    "soHieuKhac": [],
    "ten": "Quy định quản lý rủi ro trong hoạt động nghiệp vụ hải quan",
@@ -109087,7 +110274,7 @@
   },
   {
    "id": "vb:90-2025-qh15",
-   "van": "1edd05c8aab26302ab2ddf0f562365af46a69fdc557faae1ded7390dfc3fe361",
+   "van": "9dd57f1089d86c234572348dd585e9d9b7b7b0366ff6ffa31079367379ce3368",
    "soHieu": "90/2025/QH15",
    "soHieuKhac": [],
    "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đấu thầu, Luật Đầu tư theo phương thức đối tác công tư, Luật Hải quan, Luật Thuế giá trị gia tăng, Luật Thuế xuất khẩu, thuế nhập khẩu, Luật Đầu tư, Luật Đầu tư công, Luật Quản lý, sử dụng tài sản công",
@@ -109098,9 +110285,49 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "hai-quan/luat-khung"
+    "hai-quan/luat-khung",
+    "hai-quan/thu-tuc",
+    "thue/luat-thue",
+    "thue/mien-giam-hoan",
+    "thue/thue-noi-dia-khau-nk"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "121/2025/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "90/2025/QH15"
+     },
+     {
+      "tu": "167/2025/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "90/2025/QH15"
+     },
+     {
+      "tu": "176/2026/TT-BTC",
+      "quan_he": "huong_dan",
+      "so_hieu": "90/2025/QH15",
+      "tu_ngay": "2027-03-01",
+      "pham_vi": "Luật sửa đổi, bổ sung một số điều của các luật trong đó có Luật Hải quan"
+     },
+     {
+      "tu": "181/2025/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "90/2025/QH15"
+     },
+     {
+      "tu": "182/2025/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "90/2025/QH15"
+     },
+     {
+      "tu": "439/2026/NĐ-CP",
+      "quan_he": "huong_dan",
+      "so_hieu": "90/2025/QH15",
+      "pham_vi": "Luật sửa đổi Luật Hải quan và các luật liên quan"
+     }
+    ]
+   },
    "nguonA": [
     "https://vanban.chinhphu.vn/?pageid=27160&docid=214558",
     "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/90qh.signed.pdf"
@@ -111421,6 +112648,15 @@
     "bo-may"
    ],
    "quanHeNguoc": {
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "43/2018/TT-BCT",
+      "quan_he": "huong_dan",
+      "so_hieu": "98/2017/NĐ-CP",
+      "pham_vi": "Nghị định quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Công Thương",
+      "tu_ngay": "2019-01-01"
+     }
+    ],
     "bi_thay_the_boi": [
      {
       "tu": "96/2022/NĐ-CP",
@@ -112319,7 +113555,9 @@
    "hetHieuLucTu": null,
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
-    "quan-ly-ngoai-thuong/giay-phep"
+    "quan-ly-ngoai-thuong/giay-phep",
+    "kiem-tra-chuyen-nganh/bkhcn",
+    "kiem-tra-chuyen-nganh/khung-chat-luong"
    ],
    "quanHeNguoc": {},
    "nguonA": [
