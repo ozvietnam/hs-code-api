@@ -1497,12 +1497,19 @@ export async function chayDoHoiThoai(opts = {}) {
         }));
       } else if (opts.tepTheoNhom) datNguonTep(taoNguonLatNhom(path.join(GOC, 'data')));
     }
-    const nguonPheu = opts.tep5Dao
-      ? async (arg) => { const ds = await pheu5Dao.nguon(arg); BO_DEM_TEP.napTheoUngVien(ds); return ds; }
+    if (opts.doCpu) DO_CPU = { luotMs: [], luotDauMs: 0, pheuUs: 0 };
+    const nguonPheuGoc = opts.doCpu
+      ? async (arg) => { const c = process.cpuUsage(); try { return await pheu5Dao.nguon(arg); } finally { DO_CPU.pheuUs += cpuUs(process.cpuUsage(c)); } }
       : pheu5Dao.nguon;
+    const nguonPheu = opts.tep5Dao
+      ? async (arg) => { const ds = await nguonPheuGoc(arg); BO_DEM_TEP.napTheoUngVien(ds); return ds; }
+      : nguonPheuGoc;
     if (opts.pheu5Dao) datNguonPheuNgoai(nguonPheu);
     // --chu-5-dao: chu(id) lấy từ gói Đạo 4; đếm lượt gói thiếu hoặc lệch so với kho ở nhà (chu(id, thuMuc) bỏ qua nguồn cắm).
-    if (opts.chu5Dao) {
+    if (opts.chu5Dao && opts.doCpu) {
+      // Đo CPU: cắm thẳng nguồn chữ Đạo 4, không đối chiếu từng lần với kho ở nhà (việc đó không chạy trên Cửa).
+      datNguonChu(pheu5Dao.nguonChu);
+    } else if (opts.chu5Dao) {
       const thuMucLuat = path.join(GOC, 'data', 'luat-goc');
       chu5Dao = { soLuot: 0, soThieu: 0, soLech: 0, thieuTheoLoai: {} };
       const nguonChu = pheu5Dao.nguonChu;
@@ -1527,6 +1534,7 @@ export async function chayDoHoiThoai(opts = {}) {
       if (hoSo5Dao) kq.soLieu.hoSo5Dao = { ...hoSo5Dao };
       if (BO_DEM_TEP) kq.soLieu.tep5Dao = BO_DEM_TEP.thongKe();
       if (TEP_GOI) kq.soLieu.tepGoi = { ...TEP_GOI };
+      if (DO_CPU) kq.soLieu.doCpu = thongKeCpu(DO_CPU);
       kq.soLieu.boThuSach = cheDo;
       kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
       if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
@@ -1534,7 +1542,8 @@ export async function chayDoHoiThoai(opts = {}) {
     return kq;
   } finally {
     if (pheu5Dao) datNguonPheuNgoai(null);
-    if (chu5Dao) datNguonChu(null);
+    if (chu5Dao || (opts.chu5Dao && opts.doCpu)) datNguonChu(null);
+    DO_CPU = null;
     if (hoSo5Dao) datNguonHoSoChu(null);
     if (BO_DEM_TEP) { datTheoDoiTep(null); datNguonTep(null); BO_DEM_TEP = null; TEP_GOI = null; }
     datBoLocKhoTienLe(null);
@@ -1548,9 +1557,34 @@ export async function chayDoHoiThoai(opts = {}) {
 // --tep-5-dao (#3122): bộ đếm nạp trước dữ liệu não theo chương của ứng viên phễu; null khi tắt.
 let BO_DEM_TEP = null;
 let TEP_GOI = null;
+// --do-cpu (#3122): CPU mỗi lượt của não ở Cửa = CPU cả lượt trừ CPU phễu (trên Cloudflare phễu chạy ở các Đạo).
+let DO_CPU = null;
+const cpuUs = (d) => d.user + d.system;
 function chayLuotGhepChuoiDem(soCa, chayOpts) {
   if (BO_DEM_TEP) BO_DEM_TEP.batDauLuot();
-  return chayMotLuotGhepChuoi(soCa, chayOpts);
+  if (!DO_CPU) return chayMotLuotGhepChuoi(soCa, chayOpts);
+  const c0 = process.cpuUsage();
+  const pheu0 = DO_CPU.pheuUs;
+  const dau = DO_CPU.luotMs.length === 0;
+  return chayMotLuotGhepChuoi(soCa, chayOpts).then((kq) => {
+    const ms = (cpuUs(process.cpuUsage(c0)) - (DO_CPU.pheuUs - pheu0)) / 1000;
+    if (dau) DO_CPU.luotDauMs = ms;
+    DO_CPU.luotMs.push(ms);
+    return kq;
+  });
+}
+function thongKeCpu(d) {
+  const x = [...d.luotMs].sort((a, b) => a - b);
+  const pv = (q) => (x.length ? x[Math.min(x.length - 1, Math.floor(q * x.length))] : 0);
+  const tron = (v) => Math.round(v * 10) / 10;
+  const mu = process.memoryUsage();
+  return {
+    soLuot: x.length,
+    trungVi: tron(pv(0.5)), p90: tron(pv(0.9)), p99: tron(pv(0.99)), lonNhat: tron(x.length ? x[x.length - 1] : 0),
+    tongGiay: tron(x.reduce((a, b) => a + b, 0) / 1000), luotDau: tron(d.luotDauMs || 0),
+    soLuotTren10ms: x.filter((v) => v > 10).length, soLuotTren1s: x.filter((v) => v > 1000).length,
+    pheuGiay: tron(d.pheuUs / 1e6), heapMB: Math.round(mu.heapUsed / 1e6), rssMB: Math.round(mu.rss / 1e6),
+  };
 }
 
 async function chayDoHoiThoaiMotLan({
@@ -2866,6 +2900,10 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
     console.log(`tep=5-dao | donVi=${t.theoNhom ? 'nhom' : 'chuong'}${t.top ? ` top=${t.top}` : ''} | soCa=${t.soCa} | soLuot=${t.soLuot} | soLuotThieu=${t.soLuotThieu} | docTheoKhoa=${t.soDocTheoKhoa} | phu=${t.soPhu} | thieu=${t.soThieu} | thieuTheoLoai=${JSON.stringify(t.thieuTheoLoai)}`);
     console.log(`tep=5-dao | donViNap=${t.soDonViNap} (${t.mbDonViNap} MB, ${JSON.stringify(t.mbNapTheoLoai)}) | MBDaDocTheoKhoa=${t.mbDocTheoKhoa} | MBMoiCaLanh trungVi=${t.mbMoiCaTrungVi} lonNhat=${t.mbMoiCaLonNhat} | toanCuc: soDoc=${t.soDocToanCuc} soTep=${t.soTepToanCuc} MB=${t.mbToanCuc}`);
   }
+  if (soLieu.doCpu) {
+    const c = soLieu.doCpu;
+    console.log(`cpu=cua | soLuot=${c.soLuot} | msTrungVi=${c.trungVi} | p90=${c.p90} | p99=${c.p99} | lonNhat=${c.lonNhat} | luotDau=${c.luotDau} | tongGiay=${c.tongGiay} | tren10ms=${c.soLuotTren10ms} | tren1s=${c.soLuotTren1s} | pheuGiay=${c.pheuGiay} | heapMB=${c.heapMB} | rssMB=${c.rssMB}`);
+  }
   if (soLieu.tepGoi) {
     const g = soLieu.tepGoi;
     console.log(`tepGoi=dao-4 | soTep=${g.soTep} | soDong=${g.soDong} | MB=${g.mb} | soDocNgoaiGoi=${g.soNgoaiGoi} | ngoaiGoi=${JSON.stringify(g.ngoaiGoi)}`);
@@ -3086,6 +3124,8 @@ export function phanTichThamSo(argv) {
   const tepTop = Math.max(0, Number(lay('tep-top')) || 0);
   if (tepTop && !tepTheoNhom) throw new Error('--tep-top cần --tep-theo-nhom');
   const tepGoi = argv.includes('--tep-goi');
+  const doCpu = argv.includes('--do-cpu');
+  if (doCpu && !pheu5Dao) throw new Error('--do-cpu cần --pheu-5-dao (CPU phễu được trừ ra vì chạy ở các Đạo)');
   if (tepGoi && !tepTheoNhom) throw new Error('--tep-goi cần --tep-theo-nhom');
   const json = argv.includes('--json');
   return {
@@ -3125,6 +3165,7 @@ export function phanTichThamSo(argv) {
     ...(tepTheoNhom ? { tepTheoNhom: true } : {}),
     ...(tepTop ? { tepTop } : {}),
     ...(tepGoi ? { tepGoi: true } : {}),
+    ...(doCpu ? { doCpu: true } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
