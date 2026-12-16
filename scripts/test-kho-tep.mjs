@@ -156,5 +156,56 @@ const t = bd.thongKe();
 check('6e. bộ đếm: phủ, thiếu, lượt thiếu, toàn cục', t.soDocTheoKhoa === 4 && t.soPhu === 3 && t.soThieu === 1 && t.soLuotThieu === 1
   && t.soDocToanCuc === 1 && t.soTepToanCuc === 1 && t.soDonViNap === 2 && t.soCa === 1 && t.soLuot === 2 && t.thieuTheoLoai['so-tay'] === 1, JSON.stringify(t));
 
+// 7. Chế độ theo nhóm: lát nhóm của hồ sơ đọc một lần, nguồn lát, chính sách nhóm / nhẹ / top.
+const tach84 = cf.tachDocMotLanTheoNhom(DATA, '84');
+const dongGoc = (ten) => fs.readFileSync(path.join(DATA, 'ho-so-ma/doc-mot-lan/84', ten), 'utf8').split('\n').filter((d) => d.trim()).length;
+const dongLat = (ten) => [...tach84.entries()].filter(([k]) => k.endsWith(`.${ten}`)).reduce((n, [, v]) => n + v.split('\n').filter((d) => d.trim()).length, 0);
+check('7a. tách theo nhóm giữ đủ dòng của cả hai tệp', dongLat('dieu-kien.jsonl') === dongGoc('dieu-kien.jsonl') && dongLat('diem-mo-ho.jsonl') === dongGoc('diem-mo-ho.jsonl'));
+check('7b. lát nhóm chỉ chứa nút của nhóm đó', [...tach84.entries()].filter(([k]) => /\/nhom\/8481\./.test(k))
+  .every(([, v]) => v.split('\n').filter((d) => d.trim()).every((d) => JSON.parse(d).nut.startsWith('bieu:8481'))));
+check('7c. latCuaNut', hsd.latCuaNut('bieu:84811000') === '8481' && hsd.latCuaNut('bieu:8481:td1') === '8481' && hsd.latCuaNut('chuong:84') === 'chuong' && hsd.latCuaNut('bieu:84') === 'chuong');
+// hoSoNut qua lát trùng hệt qua cả chương, trên mọi nút có dữ liệu của chương 84 và 39.
+let soNut = 0;
+let lechNut = '';
+for (const cc of ['84', '39']) {
+  hsd.datLai();
+  const caChuong = hsd.hoSoChuong(cc);
+  const nuts = [...new Set([...caChuong.moHo.keys(), ...caChuong.giaiChong.keys(), ...caChuong.dieuKien.keys()])].filter((n) => /^bieu:\d{4}/.test(n));
+  const conTheoCha = new Map();
+  for (const n of caChuong.dieuKien.keys()) {
+    const cha = n.replace(/^bieu:(\d{4,}?)\d{2}$/, 'bieu:$1');
+    if (!conTheoCha.has(cha)) conTheoCha.set(cha, []);
+    conTheoCha.get(cha).push(n);
+  }
+  const nha = nuts.map((n) => JSON.stringify(hsd.hoSoNut(n, conTheoCha.get(n) || []), (k, v) => (v instanceof Map ? [...v] : v)));
+  kt.datNguonTep(cf.taoNguonLatNhom(DATA));
+  try {
+    hsd.datLai();
+    nuts.forEach((n, i) => {
+      soNut += 1;
+      const lat = JSON.stringify(hsd.hoSoNut(n, conTheoCha.get(n) || []), (k, v) => (v instanceof Map ? [...v] : v));
+      if (lat !== nha[i] && !lechNut) lechNut = n;
+    });
+    check(`7d-${cc}. hồ sơ cấp chương qua lát chương trùng cả chương`, (() => { const a = JSON.stringify(hsd.hoSoCapChuong(cc)); kt.datNguonTep(null); hsd.datLai(); const b = JSON.stringify(hsd.hoSoCapChuong(cc)); return a === b; })());
+  } finally {
+    kt.datNguonTep(null);
+    hsd.datLai();
+  }
+}
+check(`7e. hoSoNut qua lát nhóm trùng qua cả chương (${soNut} nút)`, soNut > 100 && !lechNut, lechNut);
+const nguonLat = cf.taoNguonLatNhom(DATA);
+check('7f. nguồn lát: dấu theo nhóm, lát có / không, khoá khác rơi về đĩa', nguonLat.co(hsd.REL_DAU_THEO_NHOM) === true
+  && typeof nguonLat.doc('ho-so-ma/doc-mot-lan/84/nhom/8481.dieu-kien.jsonl') === 'string' && nguonLat.doc('ho-so-ma/doc-mot-lan/84/nhom/8499.dieu-kien.jsonl') === null
+  && nguonLat.doc('so-tay/8504.json') === undefined && nguonLat.co('so-tay/8504.json') === undefined);
+check('7g. đơn vị theo nhóm: lát, nhẹ, ranh giới, chương', cf.donViCuaTep('ho-so-ma/doc-mot-lan/84/nhom/8481.dieu-kien.jsonl') === 'nhom:8481'
+  && cf.donViCuaTep('ho-so-ma/doc-mot-lan/84/nhom/chuong.diem-mo-ho.jsonl') === 'chuong:84' && cf.donViCuaTep('so-tay/8504.json', { theoNhom: true }) === 'nhe:8504'
+  && cf.donViCuaTep('do-thi/ban-do-4so/0703.json', { theoNhom: true }) === 'nhe:0703' && cf.donViCuaTep('ho-so/ranh-gioi/850440.json', { theoNhom: true }) === 'nhom:8504'
+  && cf.donViCuaTep('so-tay/8504.json') === 'chuong:85');
+const dv = cf.donViTuUngVien(['8504', '8516', '3923'], { theoNhom: true, top: 1, lanCan: (n4) => (n4 === '8504' ? ['8501'] : ['9999']) });
+check('7h. top và lân cận: chỉ nhóm đầu có hồ sơ lớn và mở rộng lân cận', JSON.stringify(dv.sort()) === JSON.stringify(['chuong:39', 'chuong:85', 'nhe:3923', 'nhe:8501', 'nhe:8504', 'nhe:8516', 'nhom:8504'].sort()), JSON.stringify(dv));
+const byteNhom = cf.tepCuaDonVi(DATA, 'nhom:8481', { theoNhom: true }).reduce((n, r) => n + cf.byteCuaTep(DATA, r), 0);
+const byteChuong = cf.tepCuaDonVi(DATA, 'chuong:84').reduce((n, r) => n + cf.byteCuaTep(DATA, r), 0);
+check('7i. đơn vị nhóm nhỏ hơn hẳn đơn vị cả chương', byteNhom > 0 && byteNhom * 10 < byteChuong, `${byteNhom} / ${byteChuong}`);
+
 console.log(`test-kho-tep: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
