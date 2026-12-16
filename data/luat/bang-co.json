@@ -1560,6 +1560,20 @@
         "tep": "lib/tri-thuc/so-vong.js",
         "doan": "String(process.env.HS_SO_VONG || '').trim().toLowerCase());"
       }
+    },
+    {
+      "ten": "HS_PN6_ANH_EM_CHOT_DONG",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Issue #3080 (ca nồi cơm điện): khi bật (on/1/true/yes), nếu phân nhóm 6 số vòng 1 chọn không chốt được dòng nào bằng chotDong8 mà đúng một phân nhóm anh em cùng nhóm 4 số thoả rào tiêu chí 6 số/nút cha và chốt duy nhất một dòng 8 số nhờ tên khác hoặc tên dòng, kiemPhanNhomEarlyHoi (lib/engine-loop.js) đổi sang phân nhóm anh em đó và ghi vết DOI_PHAN_NHOM; hai phân nhóm trở lên cùng chốt thì leo vòng 2 tranh chấp. Mặc định tắt bảo toàn 100 phan tram origin/main.",
+      "chungCu": {
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_PN6_ANH_EM_CHOT_DONG || '').trim());"
+      },
+      "dieuKienBat": "Đang TẮT mặc định (L1). Đo tĩnh hai chiều trên 16.231 câu hàng thật (oz-gold-final + precedents): 1 ca trái nhãn nguồn 850120->850132, 0 tranh chấp, 106 ca cứu đúng phân nhóm khi R1 trượt + cứu ca nồi cơm điện 851680->851660->85166010. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật qua Cổng thật rồi mới quyết bật HS_PN6_ANH_EM_CHOT_DONG=on."
     }
   ]
 }
