@@ -176,6 +176,19 @@ async function phaCua(thuMuc, { choDia = false } = {}) {
   if (global.gc) global.gc();
   const heapKho = process.memoryUsage().heapUsed;
   const c0 = process.cpuUsage();
+  const baoBiChan = () => ({
+    soLanBiChan: [...biChan.values()].reduce((a, b) => a + b, 0),
+    biChan: Object.fromEntries([...biChan.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40)),
+  });
+  try {
+    return await chayPhaCua({ thuMuc, dsMoTa, kqNha, pheuGhi, chu, mucLuc, tepMap, metaHs, tuiHs, heapKho, c0, baoBiChan });
+  } catch (e) {
+    // Não không nạp hay không chạy được khi thiếu đĩa: báo lỗi và chỗ bị chặn, không làm sập công cụ.
+    return { soMoTa: dsMoTa.length, loiNap: String(e && e.message || e).slice(0, 300), soLech: dsMoTa.length, ...baoBiChan(), soDocNgoaiGoi: 0, soKhoaChuThieu: 0, soTruyVanPheuThieu: 0 };
+  }
+}
+
+async function chayPhaCua({ dsMoTa, kqNha, pheuGhi, chu, mucLuc, tepMap, metaHs, tuiHs, heapKho, c0, baoBiChan }) {
   const kt = require('../../lib/kho-tep.js');
   const { taoNguonTuGoiTepNao } = require('../../lib/cloudflare/kho-tep-cf.js');
   const ngoaiGoi = new Map();
@@ -217,8 +230,7 @@ async function phaCua(thuMuc, { choDia = false } = {}) {
     soMoTa: dsMoTa.length,
     soLech,
     viDuLech,
-    soLanBiChan: [...biChan.values()].reduce((a, b) => a + b, 0),
-    biChan: Object.fromEntries([...biChan.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40)),
+    ...baoBiChan(),
     soDocNgoaiGoi: [...ngoaiGoi.values()].reduce((a, b) => a + b, 0),
     ngoaiGoi: Object.fromEntries([...ngoaiGoi.entries()].slice(0, 20)),
     soKhoaChuThieu: thieuChu.size,
@@ -257,6 +269,7 @@ async function chinh() {
     const bao = { dat, nha, cua };
     if (process.argv.includes('--json')) console.log(JSON.stringify(bao, null, 2));
     else {
+      if (cua.loiNap) console.log(`nao-khong-dia | loiNap=${cua.loiNap}`);
       console.log(`nao-khong-dia | dat=${dat} | soMoTa=${cua.soMoTa} | soLech=${cua.soLech} | biChan=${cua.soLanBiChan} | ngoaiGoi=${cua.soDocNgoaiGoi} | chuThieu=${cua.soKhoaChuThieu} | pheuThieu=${cua.soTruyVanPheuThieu}`);
       console.log(`nao-khong-dia | cpuNapMs=${cua.cpuNapMs} | cpuMoiLanGoiMs=${JSON.stringify(cua.cpuMoiLanGoiMs)} | heapNaoMB=${cua.heapNaoMB} | heapKhoNguonMB=${cua.heapKhoNguonMB} | heapMB=${cua.heapMB} | rssMB=${cua.rssMB}`);
       if (cua.soLanBiChan) console.log(`${process.argv.includes('--cho-dia') ? 'docDiaTrucTiep' : 'biChan'}: ${JSON.stringify(cua.biChan, null, 1)}`);
