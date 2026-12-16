@@ -185,8 +185,7 @@ function thuThapUngVienBieuThue(taxMap, chiMucBoThu, gioiHan = 0) {
 }
 
 function thuThapUngVienTienLe(taxMap, precedentsRaw, chiMucBoThu, gioiHan = 0) {
-  const daThay = new Set();
-  const ungVienTho = [];
+  const theoMoTa = new Map();
   for (const [maDung, arr] of Object.entries(precedentsRaw || {})) {
     if (!/^\d{8}$/.test(maDung) || maDung.startsWith('98') || !taxMap[maDung]) continue;
     if (chu(`bieu:${maDung}`) == null || !Array.isArray(arr)) continue;
@@ -196,14 +195,16 @@ function thuThapUngVienTienLe(taxMap, precedentsRaw, chiMucBoThu, gioiHan = 0) {
       if (!so || nuaCuaSo(so) !== 'DUC') continue;
       const moTa = String(o.productName || '').normalize('NFC').replace(/\s+/g, ' ').trim();
       if (moTa.length < 12) continue;
-      const khoaTrung = `${maDung}|${khongDau(moTa)}`;
-      if (daThay.has(khoaTrung)) continue;
-      const nguonId = `tb:${so}`;
-      if (kiemBanGhiLotBoThu({ id: nguonId, nguonId, moTa }, chiMucBoThu)) continue;
       const canonicalKey = khongDau(moTa);
       if (!canonicalKey) continue;
-      daThay.add(khoaTrung);
-      ungVienTho.push({
+      const nguonId = `tb:${so}`;
+      if (kiemBanGhiLotBoThu({ id: nguonId, nguonId, moTa }, chiMucBoThu)) continue;
+      if (!theoMoTa.has(canonicalKey)) {
+        theoMoTa.set(canonicalKey, { maSet: new Set(), ds: [] });
+      }
+      const nhom = theoMoTa.get(canonicalKey);
+      nhom.maSet.add(maDung);
+      nhom.ds.push({
         nguon: 'tien_le',
         nguonId,
         moTa,
@@ -212,6 +213,12 @@ function thuThapUngVienTienLe(taxMap, precedentsRaw, chiMucBoThu, gioiHan = 0) {
         canonicalKey,
       });
     }
+  }
+  const ungVienTho = [];
+  for (const nhom of theoMoTa.values()) {
+    if (nhom.maSet.size !== 1) continue;
+    nhom.ds.sort((a, b) => a.nguonId.localeCompare(b.nguonId));
+    ungVienTho.push(nhom.ds[0]);
   }
   ungVienTho.sort((a, b) => (
     a.maDung.localeCompare(b.maDung)

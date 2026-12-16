@@ -93,7 +93,9 @@ try {
   kiem('hai lần chạy cho cùng SHA-256 trên toàn bộ JSONL và manifest.json', khopSha);
 
   // 4. Kiểm cấu trúc manifest và hợp đồng từng bản ghi CAY_BIEU
-  const manifest = JSON.parse(fs.readFileSync(path.join(DIR_1, 'manifest.json'), 'utf8'));
+  const manifestBuf = fs.readFileSync(path.join(DIR_1, 'manifest.json'));
+  kiem('manifest.json không chứa byte ASCII 0x25', !manifestBuf.includes(0x25));
+  const manifest = JSON.parse(manifestBuf.toString('utf8'));
   const rows = fs.readFileSync(path.join(DIR_1, 'all.jsonl'), 'utf8')
     .split('\n')
     .filter((d) => d.trim())
@@ -116,6 +118,7 @@ try {
     && manifest.theoPhan.train + manifest.theoPhan.val + manifest.theoPhan.holdout === rows.length);
 
   const phanTheoMoTa = new Map();
+  const dapAnTheoCapMoTaNut = new Map();
   let cauTrucOk = true;
   let chiTietLoi = '';
   let soKhopTienTri = 0;
@@ -143,6 +146,13 @@ try {
       break;
     }
     phanTheoMoTa.set(mk, row.phan);
+    const capKey = `${mk}|${row.nut}`;
+    if (dapAnTheoCapMoTaNut.has(capKey) && dapAnTheoCapMoTaNut.get(capKey) !== row.dapAn) {
+      cauTrucOk = false;
+      chiTietLoi = `mâu thuẫn dapAn cho cùng (moTa, nut) ở ${row.id}`;
+      break;
+    }
+    dapAnTheoCapMoTaNut.set(capKey, row.dapAn);
 
     if (!String(row.khoa || '').startsWith('chon_duoi_bieu_') || nutTuKhoaChonDuoi(row.khoa) !== row.nut) {
       cauTrucOk = false;
@@ -218,4 +228,5 @@ try {
   fs.rmSync(DIR_CAM, { recursive: true, force: true });
 }
 
+console.log(`test-sinh-du-lieu-day-cay-bieu: ${daPass} passed, ${daFail} failed`);
 console.log(`=== ALL ${daPass} TESTS PASSED ===`);
