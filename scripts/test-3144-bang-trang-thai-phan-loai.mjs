@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+import './test-isolate-data.mjs';
+/**
+ * #3144 + #3151 S5 — Một bảng quy đổi trạng thái + rủi ro duy nhất, khóa GIR LLM_ASSERTED low,
+ * đưa cặp mã dễ nhầm (kể cả verified=false theo ADR-0017) ra confusionWarning + antiPatternWarnings,
+ * bắt ứng viên có TB-TCHQ bị loại bằng câu khẳng định chung, giữ confidence=null, khử trùng TB-TCHQ.
+ *
+ * Dữ liệu tổng hợp + stub LLM, không mạng, 0 byte 0x25.
+ */
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+process.env.MIC_OFF = '1';
+process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
+process.env.HS_CLASSIFY_CROSSCHECK = '0';
+process.env.HS_ACCESS_LOG = '0';
+console.error = () => {};
+console.warn = () => {};
+
+let passed = 0;
+let failed = 0;
+function check(name, cond, detail) {
+  if (cond) {
+    passed += 1;
+    console.log(`PASS ${name}`);
+  } else {
+    failed += 1;
+    console.error(`FAIL ${name}: ${JSON.stringify(detail)}`);
+  }
+}
+
+const {
+  quyDoiTrangThaiPhanLoai,
+  kiemBatBienTrangThai,
+  laGirChiLlmThap,
+} = require('../lib/bang-trang-thai-phan-loai.js');
+const llmTier = require('../lib/llm-tier.js');
+
+// ── 1. Unit tests bảng quy đổi duy nhất ──────────────────────────────────────────────────────────────
+{
+  const rev = quyDoiTrangThaiPhanLoai({
+    status: 'REVIEW',
+    rawDecision: 'CHOT',
+    top: { hs: '87091100', confidence: 92, conditions: [] },
+    girRulesApplied: [{ rule: '1', basis: 'LLM_ASSERTED', confidence: 'low' }],
+  });
+  check('1a. REVIEW không bao giờ trả decision CHOT hay ruiRo THAP (lưu decisionLlmGoc=CHOT)',
+    rev.trangThaiPhanLoai === 'CAN_XAC_NHAN'
+    && rev.decision === 'DE_XUAT'
+    && rev.decisionLlmGoc === 'CHOT'
+    && rev.ruiRoChon === 'VUA', rev);
+
+  const tableWithUnknown = quyDoiTrangThaiPhanLoai({
+    status: 'RESOLVED_BY_TABLE',
+    rawDecision: 'CHOT',
+    top: { hs: '73089099', confidence: 95, conditions: [{ fact: 'dùng trong kết cấu', status: 'UNKNOWN' }] },
+    girRulesApplied: [{ rule: '1', basis: 'RULE_TABLE', confidence: 'high' }],
+  });
+  check('1b. #3151 S5: RESOLVED_BY_TABLE nhưng còn condition UNKNOWN -> ruiRoChon VUA (không THAP)',
+    tableWithUnknown.trangThaiPhanLoai === 'DA_CHOT'
+    && tableWithUnknown.decision === 'CHOT'
+    && tableWithUnknown.ruiRoChon === 'VUA', tableWithUnknown);
+
+  const tableClean = quyDoiTrangThaiPhanLoai({
+    status: 'RESOLVED_BY_TABLE',
+    rawDecision: 'CHOT',
+    top: { hs: '85366992', confidence: 90, conditions: [{ fact: 'công suất 10A', status: 'MET' }] },
+    girRulesApplied: [{ rule: '1', basis: 'RULE_TABLE', confidence: 'high' }],
+    antiPatternWarnings: [],
+  });
+  check('1c. Ca dương tính: RESOLVED_BY_TABLE đủ MET + RULE_TABLE + 0 cảnh báo -> DA_CHOT + THAP',
+    tableClean.trangThaiPhanLoai === 'DA_CHOT'
+    && tableClean.decision === 'CHOT'
+    && tableClean.ruiRoChon === 'THAP', tableClean);
+
+  const nf = quyDoiTrangThaiPhanLoai({ status: 'NEED_FACTS', rawDecision: 'CHOT' });
+  const ne = quyDoiTrangThaiPhanLoai({ status: 'NEEDS_EXPERT', nextAction: { type: 'HUMAN_REVIEW' }, top: { hs: '85042199' } });
+  const nc = quyDoiTrangThaiPhanLoai({ status: 'NO_CANDIDATES' });
+  check('1d. Bảng quy đổi phủ đủ NEED_FACTS, NEEDS_EXPERT, NO_CANDIDATES và khóa bất biến',
+    nf.trangThaiPhanLoai === 'CAN_DU_KIEN' && nf.decision === 'HOI'
+    && ne.trangThaiPhanLoai === 'CAN_CHUYEN_GIA' && ne.reviewNeeded === true
+    && nc.trangThaiPhanLoai === 'KHONG_RA_MA' && nc.decision === '',
+    { nf, ne, nc });
+
+  check('1e. kiemBatBienTrangThai phát hiện mâu thuẫn CHOT + CAN_XAC_NHAN hoặc THAP trên LLM_ASSERTED',
+    kiemBatBienTrangThai({
+      status: 'REVIEW',
+      trangThaiPhanLoai: 'CAN_XAC_NHAN',
+      girRulesApplied: [{ rule: '1', basis: 'LLM_ASSERTED', confidence: 'low' }],
+      dossier: { decision: 'CHOT', declarationOptions: [{ ruiRo: 'THAP' }] },
+    }).dat === false
+    && laGirChiLlmThap([{ rule: '1', basis: 'LLM_ASSERTED', confidence: 'low' }]) === true
+    && laGirChiLlmThap([{ rule: '1', basis: 'DETERMINISTIC', confidence: 'high' }]) === false,
+    true);
+}
+
+// ── 2. Ca AGV (#3144 mục 1-4) + khử trùng TB-TCHQ (#3151 S5) qua classifyLoop ──────────────────────
+{
+  let turn = 0;
+  const R1_AGV = {
+    product: { nameVi: 'Xe tự hành AGV', nameEn: 'Automated guided vehicle AGV', purpose: 'vận chuyển hàng trong nhà xưởng', mechanism: 'chạy pin, điều khiển tự động', material: 'thép', form: 'hoàn chỉnh' },
+    hypotheses: [{ chapter: '87', heading4: '8709', subheading6: '870911', why: 'xe công xưởng chạy điện', confidence: 90 }],
+    verify: { searchVi: ['xe tự hành AGV'], codes8: ['87091100', '84287000'], micQuery: null, unknowns: [] },
+  };
+  const R2_AGV = {
+    decision: 'CHOT',
+    hs: '87091100',
+    confidence: 92,
+    reason: 'Xe tự hành vận chuyển hàng trong nhà xưởng thuộc nhóm 8709.',
+    gir: 'GIR 1; GIR 3(a); GIR 6',
+    basis: [{ stream: 'SAN_PHAM', claim: 'chạy điện', evidence: 'dùng pin' }],
+    conditions: [],
+    alternatives: [{ hs: '84287000', whyNot: 'xe tự hành vận chuyển hàng trong phạm vi hẹp được mô tả trực tiếp trong phạm vi nhóm 8709' }],
+    questions: [],
+  };
+  llmTier.callLLMJson = async () => {
+    turn += 1;
+    return { json: turn === 1 ? R1_AGV : R2_AGV, provider: 'stub', model: 'stub' };
+  };
+
+  const { classifyLoop } = require('../lib/engine-loop.js');
+  const out = await classifyLoop({
+    tenHang: 'Xe tự hành AGV, dùng pin, dạng thùng, dùng trong nhà xưởng, không có cơ cấu nâng hàng, không có buồng lái và chỗ ngồi, tốc độ tối đa 2.4 km/h',
+    hieu: 'Chuangxinsheng',
+    model: 'CXS-35kg',
+  }, { mic: false, crossCheck: false, timeoutMs: 10000 });
+
+  const opt0 = out.dossier?.declarationOptions?.[0];
+  const alt8428 = (out.results || []).find((x) => x.hs === '84287000');
+
+  check('2a. AGV đồng bộ CAN_XAC_NHAN + DE_XUAT (không còn CHOT đi cùng CAN_XAC_NHAN/REVIEW)',
+    out.status === 'REVIEW'
+    && out.trangThaiPhanLoai === 'CAN_XAC_NHAN'
+    && out.nextAction?.type === 'USER_CONFIRM'
+    && out.dossier?.decision === 'DE_XUAT'
+    && out.dossier?.decisionLlmGoc === 'CHOT'
+    && kiemBatBienTrangThai(out).dat === true,
+    { status: out.status, tt: out.trangThaiPhanLoai, dec: out.dossier?.decision });
+
+  check('2b. AGV GIR LLM_ASSERTED low -> không ruiRo THAP và canCuVi không tự nhận GIR 3(a)',
+    opt0 && opt0.ruiRo !== 'THAP'
+    && !/GIR 3\(a\)/.test(opt0.canCuVi || ''),
+    { ruiRo: opt0?.ruiRo, ruiRoVi: opt0?.ruiRoVi, canCuVi: opt0?.canCuVi });
+
+  check('2c. AGV (MT-013 verified:false) không im lặng (ADR-0017): hiện trong confusionWarning + antiPatternWarnings, KHÔNG bật review',
+    out.review?.needed === false
+    && out.confusionWarning?.advisoryOnly === true
+    && out.confusionWarning?.verified === false
+    && /MT-013/.test(out.confusionWarning?.noteVi || '')
+    && (out.confusionWarning?.pairsAdvisory || []).some((p) => p.id === 'MT-013')
+    && (out.antiPatternWarnings || []).some((w) => w.id === 'confusion-pair-MT-013' && /chưa duyệt/i.test(w.description)),
+    { review: out.review, confusionWarning: out.confusionWarning, anti: out.antiPatternWarnings });
+
+  check('2d. Ứng viên 84287000 giữ confidence=null (không thành 0), tbTchq hiển thị khử trùng <= 1 mục (tbTchqTotal=2) và bị gắn cờ thiếu đối chiếu',
+    alt8428
+    && alt8428.confidence === null
+    && (alt8428.tbTchq || []).length <= 1
+    && alt8428.tbTchqTotal === 2
+    && alt8428.chuaDoiChieuTienLe === true
+    && /Chưa đối chiếu tiền lệ TB-TCHQ/.test(alt8428.reason || '')
+    && (out.antiPatternWarnings || []).some((w) => w.id === 'alt-precedent-uncontrasted-84287000'),
+    alt8428);
+
+  // Ca ngược: ứng viên có TB-TCHQ được phân biệt ĐÍCH DANH bằng số thông báo và dữ kiện hàng -> không gắn cờ thiếu đối chiếu
+  turn = 0;
+  const R2_CONTRASTED = {
+    ...R2_AGV,
+    alternatives: [{ hs: '84287000', whyNot: '1538/TB-TCHQ nâng pallet có càng nâng, khác hàng này là xe dạng thùng không cơ cấu nâng.' }],
+  };
+  llmTier.callLLMJson = async () => {
+    turn += 1;
+    return { json: turn === 1 ? R1_AGV : R2_CONTRASTED, provider: 'stub', model: 'stub' };
+  };
+  const outContrasted = await classifyLoop({
+    tenHang: 'Xe tự hành AGV, dùng pin, dạng thùng, dùng trong nhà xưởng, không có cơ cấu nâng hàng',
+  }, { mic: false, crossCheck: false, timeoutMs: 10000 });
+  const altOk = (outContrasted.results || []).find((x) => x.hs === '84287000');
+  check('2e. Ca ngược: loại 84287000 đã dẫn đích danh 1538/TB-TCHQ + dữ kiện hàng -> không gắn chuaDoiChieuTienLe',
+    altOk && altOk.chuaDoiChieuTienLe !== true && !(outContrasted.antiPatternWarnings || []).some((w) => w.id === 'alt-precedent-uncontrasted-84287000'),
+    altOk);
+}
+
+// ── 3. Đường classify primary + validateClassifyResults giữ confidence null & khử trùng TB-TCHQ ──────
+{
+  const { validateClassifyResults, ganTbTchqChoResults } = require('../lib/classify.js');
+  const validated = validateClassifyResults([
+    { hs: '87091100', confidence: 92, reason: 'chọn' },
+    { hs: '84287000', confidence: null, reason: 'loại' },
+  ], ['8709', '8428']);
+  check('3a. validateClassifyResults giữ confidence=null cho ứng viên thay thế (không ép về 0)',
+    validated.results[0].confidence === 92 && validated.results[1].confidence === null,
+    validated.results);
+
+  const rsTb = [{ hs: '84287000', confidence: null, reason: 'kiểm' }];
+  ganTbTchqChoResults(rsTb, { tenHang: 'robot AGV chở hàng', moTa: 'robot AGV chở hàng' });
+  const seenNums = new Set();
+  let dupCount = 0;
+  for (const e of rsTb[0].tbTchq || []) {
+    const k = String(e?.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase();
+    if (k && seenNums.has(k)) dupCount += 1;
+    if (k) seenNums.add(k);
+  }
+  check('3b. #3151 S5: ganTbTchqChoResults khử trùng theo tbTchqNumber (0 bản trùng)',
+    dupCount === 0, { total: rsTb[0].tbTchqTotal, entries: rsTb[0].tbTchq });
+}
+
+assert.equal(failed, 0, `Có ${failed} ca đỏ`);
+console.log(`test-3144-bang-trang-thai-phan-loai: ${passed} passed, ${failed} failed`);

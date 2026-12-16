@@ -72,6 +72,7 @@ function napMoDun() {
     phaiDoc: require(path.join(GOC, 'lib', 'do-thi', 'phai-doc.js')).phaiDoc,
     conflictsData: require(path.join(GOC, 'lib', 'data.js')).conflictsData,
     confusionPairs: require(path.join(GOC, 'lib', 'confusion-pairs.js')),
+    bangTrangThai: require(path.join(GOC, 'lib', 'bang-trang-thai-phan-loai.js')),
     describeProduct: require(path.join(GOC, 'lib', 'describe-core.js')).describeProduct,
     validateDeclaration: require(path.join(GOC, 'lib', 'declaration-validator.js')).validateDeclaration,
     timMaHang: require(path.join(GOC, 'lib', 'truong-dac-thu.js')).timMaHang,
@@ -414,6 +415,42 @@ async function kiemTree(ca, M) {
 function kiemConflicts(ca, M) {
   const { dauVao = {}, dieuKienDat = {} } = ca;
   const loi = [];
+
+  if (dauVao.mode === 'confusion_alerts') {
+    const alerts = M.confusionPairs.confusionAlertsFor(dauVao.text, dauVao.candidates || []);
+    for (const id of dieuKienDat.mustHaveIds || []) {
+      if (!alerts.some((a) => a.id === id)) loi.push(`thiếu cảnh báo cặp mã ${id}`);
+    }
+    if (dieuKienDat.mustHaveSeverity) {
+      if (!alerts.some((a) => a.severity === dieuKienDat.mustHaveSeverity)) {
+        loi.push(`thiếu mức cảnh báo ${dieuKienDat.mustHaveSeverity}`);
+      }
+    }
+    return loi;
+  }
+
+  if (dauVao.mode === 'trang_thai_phan_loai') {
+    const qd = M.bangTrangThai.quyDoiTrangThaiPhanLoai(dauVao.input || {});
+    if (dieuKienDat.expectedTrangThai && qd.trangThaiPhanLoai !== dieuKienDat.expectedTrangThai) {
+      loi.push(`trangThaiPhanLoai=${qd.trangThaiPhanLoai} (kỳ vọng ${dieuKienDat.expectedTrangThai})`);
+    }
+    if (dieuKienDat.expectedDecision && qd.decision !== dieuKienDat.expectedDecision) {
+      loi.push(`decision=${qd.decision} (kỳ vọng ${dieuKienDat.expectedDecision})`);
+    }
+    if (dieuKienDat.expectedRuiRo && qd.ruiRoChon !== dieuKienDat.expectedRuiRo) {
+      loi.push(`ruiRoChon=${qd.ruiRoChon} (kỳ vọng ${dieuKienDat.expectedRuiRo})`);
+    }
+    const batBien = M.bangTrangThai.kiemBatBienTrangThai({
+      status: qd.status,
+      trangThaiPhanLoai: qd.trangThaiPhanLoai,
+      review: { needed: qd.reviewNeeded },
+      girRulesApplied: dauVao.input?.girRulesApplied || [],
+      antiPatternWarnings: dauVao.input?.antiPatternWarnings || [],
+      dossier: { decision: qd.decision, declarationOptions: [{ ruiRo: qd.ruiRoChon }] },
+    });
+    if (!batBien.dat) loi.push(`vi phạm bất biến: ${batBien.loi.join(', ')}`);
+    return loi;
+  }
 
   if (dauVao.mode === 'confusion_pair_id') {
     const entry = M.confusionPairs.getEntry(dauVao.id);
