@@ -5,6 +5,7 @@
 // Chỉ đọc, không ghi vào data/ thật. Không dùng ký tự phần trăm ASCII.
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -1282,14 +1283,112 @@ function kiemTraBacChungMinh(soCa, ca) {
   return { bac, dung: nhom.includes(nutCuoi.slice(0, 4)) };
 }
 
-/** Tạo adapter gọi LLM cục bộ/gateway cho vai MO_HINH:<tên> khi chạy tay. */
-async function taoGoiMoHinhMacDinh(tenMoHinh) {
+function docTepEnvDonGian(filePath) {
+  try {
+    if (!filePath || !fs.existsSync(filePath)) return {};
+    const out = {};
+    for (const raw of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eq = line.indexOf('=');
+      if (eq <= 0) continue;
+      const k = line.slice(0, eq).trim();
+      let v = line.slice(eq + 1).trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+        v = v.slice(1, -1);
+      }
+      out[k] = v;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+export function docCauHinhMoHinh9Router() {
+  const clean = (v) => (v == null ? '' : String(v).trim().replace(/^["']|["']$/g, ''));
+  const envFile = clean(process.env.OZ_9ROUTER_ENV_FILE) || path.join(os.homedir(), '.config', 'oz', '9router.env');
+  const fileEnv = docTepEnvDonGian(envFile);
+  const baseUrl = (
+    clean(process.env.OZ_9ROUTER_BASE_URL)
+    || clean(process.env.HERMES_BASE_URL)
+    || clean(process.env.OPENAI_BASE_URL)
+    || clean(fileEnv.OZ_9ROUTER_BASE_URL)
+  ).replace(/\/+$/, '');
+  const apiKey = (
+    clean(process.env.OZ_9ROUTER_API_KEY)
+    || clean(process.env.HERMES_API_KEY)
+    || clean(process.env.OPENAI_API_KEY)
+    || clean(fileEnv.OZ_9ROUTER_API_KEY)
+  );
+  return { baseUrl, apiKey, envFile };
+}
+
+/** Tạo adapter gọi LLM cục bộ/9Router cho vai MO_HINH:<tên> khi chạy tay (#3057). */
+export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null) {
+  const model = String(tenMoHinh || '').trim();
+  if (thongKe) {
+    thongKe.tenMoHinh = model || '(mac-dinh)';
+    thongKe.goi = 0;
+    thongKe.thanhCong = 0;
+    thongKe.loi = 0;
+    thongKe.loiDauTien = null;
+  }
+  if (model) {
+    const { baseUrl, apiKey } = docCauHinhMoHinh9Router();
+    if (!baseUrl || !apiKey) {
+      throw new Error(`Thiếu cấu hình 9Router/OpenAI (OZ_9ROUTER_BASE_URL + OZ_9ROUTER_API_KEY hoặc HERMES_BASE_URL + HERMES_API_KEY) cho --nguoi=MO_HINH:${model}`);
+    }
+    return async (messages) => {
+      if (thongKe) thongKe.goi += 1;
+      try {
+        const res = await fetch(`${baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature: 0.1,
+            max_tokens: 400,
+            response_format: { type: 'json_object' },
+          }),
+          signal: AbortSignal.timeout(60000),
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          throw new Error(`HTTP ${res.status}: ${txt.slice(0, 180)}`);
+        }
+        const raw = (await res.text()).replace(/\s*(data:\s*\[DONE\]\s*)+$/, '').trim();
+        const data = JSON.parse(raw);
+        const content = data.choices?.[0]?.message?.content ?? '';
+        if (!String(content).trim()) throw new Error('empty response');
+        if (thongKe) thongKe.thanhCong += 1;
+        return content;
+      } catch (e) {
+        if (thongKe) {
+          thongKe.loi += 1;
+          if (!thongKe.loiDauTien) thongKe.loiDauTien = String(e?.message || e).slice(0, 180);
+        }
+        throw e;
+      }
+    };
+  }
   const { callLLMJson } = require('../lib/llm-tier');
   return async (messages) => {
-    const sys = messages.find((m) => m.role === 'system')?.content || '';
-    const usr = messages.find((m) => m.role === 'user')?.content || '';
-    const res = await callLLMJson(sys, usr, { model: tenMoHinh || undefined, maxTokens: 400 });
-    return res?.json || res?.text || '';
+    if (thongKe) thongKe.goi += 1;
+    try {
+      const sys = messages.find((m) => m.role === 'system')?.content || '';
+      const usr = messages.find((m) => m.role === 'user')?.content || '';
+      const res = await callLLMJson(sys, usr, { maxTokens: 400 });
+      if (thongKe) thongKe.thanhCong += 1;
+      return res?.json || res?.text || '';
+    } catch (e) {
+      if (thongKe) {
+        thongKe.loi += 1;
+        if (!thongKe.loiDauTien) thongKe.loiDauTien = String(e?.message || e).slice(0, 180);
+      }
+      throw e;
+    }
   };
 }
 
@@ -1654,9 +1753,11 @@ async function chayDoHoiThoaiMotLan({
   }
 
   let hamMoHinh = goiMoHinh;
+  let moHinhGoi = null;
   if ((nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`)) && !hamMoHinh) {
     const tenMoHinh = nguoi.includes(':') ? nguoi.split(':').slice(1).join(':') : '';
-    hamMoHinh = await taoGoiMoHinhMacDinh(tenMoHinh);
+    moHinhGoi = { tenMoHinh: tenMoHinh || '(mac-dinh)', goi: 0, thanhCong: 0, loi: 0, loiDauTien: null };
+    hamMoHinh = await taoGoiMoHinhMacDinh(tenMoHinh, moHinhGoi);
   }
   // DOI_KHANG (khế ước S9): như TIEN_TRI, nhưng gặp câu bẫy (không lựa chọn nào giữ mã đúng) thì KHÔNG nói "không rõ" mà chọn
   // lựa chọn đầu tiên. Khách thật trả lời câu bẫy theo sự thật của hàng, tức cũng chọn một lựa chọn nào đó; người trả lời này
@@ -1732,6 +1833,7 @@ async function chayDoHoiThoaiMotLan({
     } : {}),
     ...(batBoMaCu ? { boMaCu: true, soCaLoaiMa8DaDoiGhepChuoi: dsLoaiMaCu.length } : {}),
     ...(batTienLeLechThanhDieuKien ? { tienLeLechMa: { tong: 0, coMaDung: 0, khongCoMaDung: 0, dungTheoMaLuat: 0, dungNhoMaTienLe: 0 } } : {}),
+    ...(moHinhGoi ? { moHinhGoi } : {}),
     ...(batGopBacCay ? { gopBacCay: null } : {}),
     chotSai: 0,
     treo: 0,
@@ -2910,6 +3012,10 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   }
   if (soLieu.chu5Dao) {
     console.log(`chu=5-dao | soLuot=${soLieu.chu5Dao.soLuot} | soThieu=${soLieu.chu5Dao.soThieu} | soLech=${soLieu.chu5Dao.soLech} | thieuTheoLoai=${JSON.stringify(soLieu.chu5Dao.thieuTheoLoai)}`);
+  }
+  if (soLieu.moHinhGoi) {
+    const m = soLieu.moHinhGoi;
+    console.log(`moHinh | ten=${m.tenMoHinh} | goi=${m.goi} | thanhCong=${m.thanhCong} | loi=${m.loi}${m.loiDauTien ? ` | loiDauTien=${m.loiDauTien}` : ''}`);
   }
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
