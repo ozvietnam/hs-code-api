@@ -56,6 +56,8 @@ const GOC = require('../tests/fixtures/engine-loop-goc/engine-loop.688bf156.js')
 const MOI = require('../lib/engine-loop.js');
 const { ganTbTchqChoResults } = require('../lib/classify.js');
 const { tradeClassifyHints } = require('../lib/trade-synonyms');
+const { quyDoiTrangThaiPhanLoai } = require('../lib/bang-trang-thai-phan-loai.js');
+const { confusionAlertsFor } = require('../lib/confusion-pairs.js');
 const { TRAN } = MOI;
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${String(x).slice(0, 900)}`); } };
@@ -177,12 +179,45 @@ check('A0 SYS_R1 trùng mốc mới 688bf156 (sha256 ghim — KHÔNG đổi từ
 check('A0 SYS_R2 trùng mốc mới 688bf156 (sha256 ghim — KHÔNG đổi từ 6280c65)', sha(MOI.SYS_R2) === '6d1267b2028d80fa264b4c3bb34fafabfc3dadd80d69fe40714d965077cd5677' && MOI.SYS_R2 === GOC.SYS_R2, sha(MOI.SYS_R2));
 // #725-45 nâng trần lần "tắt suy nghĩ" 30 s → 45 s (LOOP_THINKING_OFF_TIMEOUT_MS); so từng byte với bản gốc thì ghim lại 30 s.
 const TAT = { HS_GON_DAU_RA: 'off', HS_MAX_VONG_SUA: 'off', LOOP_THINKING_OFF_TIMEOUT_MS: '30000' };
-// #2957 mục 3 + #3067 mục 3: bản MOI lọc results[].tbTchq và candidates.precedentCodes ở đầu ra sau khi phân loại xong
-// (không đụng đường LLM, không nhân bản fixture đóng băng 688bf156). Chiếu bản sao aOut của GOC qua ganTbTchqChoResults
-// và locPrecedentCodes, giữ nguyên so từng byte toàn bộ calls, err, conLai và mọi trường khác của out.
+// #2957 mục 3 + #3067 mục 3 + #3144: bản MOI chiếu thêm chuẩn hoá hậu-LLM lên đầu ra sau khi LLM đã chạy xong
+// (lọc results[].tbTchq, locPrecedentCodes, bảng trạng thái + rủi ro #3144, cảnh báo cặp mã dễ nhầm ADR-0017,
+// đánh dấu ứng viên thiếu đối chiếu TB-TCHQ). Giữ nguyên so từng byte toàn bộ calls, err, conLai và mọi trường khác của out.
+function chenTruongSau(obj, afterKey, newKey, newVal) {
+  const out = {};
+  let inserted = false;
+  for (const k of Object.keys(obj)) {
+    out[k] = obj[k];
+    if (k === afterKey && !inserted) {
+      out[newKey] = newVal;
+      inserted = true;
+    }
+  }
+  if (!inserted) out[newKey] = newVal;
+  return out;
+}
+
 function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
-  if (!aOutIn || !Array.isArray(aOutIn.results)) return aOutIn;
+  if (!aOutIn) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
+  // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
+  if (!Array.isArray(aOut.results) || aOut.engine?.error) {
+    const qdErr = quyDoiTrangThaiPhanLoai({
+      status: aOut.status || 'NEEDS_EXPERT',
+      nextAction: aOut.nextAction || null,
+      engineError: true,
+    });
+    const outErr = {};
+    let daChen = false;
+    for (const k of Object.keys(aOut)) {
+      if (k === 'canCuPhapLy' && !daChen) {
+        outErr.trangThaiPhanLoai = qdErr.trangThaiPhanLoai;
+        daChen = true;
+      }
+      outErr[k] = aOut[k];
+    }
+    if (!daChen) outErr.trangThaiPhanLoai = qdErr.trangThaiPhanLoai;
+    return JSON.parse(JSON.stringify(outErr, UNDEF));
+  }
   const raw = SC[scName]().attrs || {};
   const pf = aOut?.queryUnderstanding?.productFactsVi || {};
   const hangKhach = {
@@ -194,6 +229,129 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
     moTa: [hangKhach.moTa, pf.tenHangVi, pf.banChat, pf.chatLieu].filter(Boolean).join('. '),
   };
   ganTbTchqChoResults(aOut.results, hangTb);
+
+  // #3144 mục 4: đánh dấu ứng viên thay thế có TB-TCHQ bị loại bằng câu chung chung
+  let altPrecedentUncontrasted = false;
+  const altPrecedentWarnings = [];
+  const RE_LOAI_CHUNG = /phạm\s+vi\s+nhóm|mô\s+tả\s+trực\s+tiếp|thuộc\s+nhóm|không\s+thuộc\s+nhóm|chỉ\s+dành\s+cho/iu;
+  for (const rAlt of aOut.results.slice(1)) {
+    const soTb = Number(rAlt?.tbTchqTotal || (Array.isArray(rAlt?.tbTchq) ? rAlt.tbTchq.length : 0));
+    if (!rAlt || soTb <= 0) continue;
+    const lyDo = String(rAlt.reason || '');
+    const daDanTb = /\/TB-|\d+\/CHQ|TB-TCHQ/i.test(lyDo);
+    if (!daDanTb && (Boolean(rAlt.lyDoChuaKiem) || RE_LOAI_CHUNG.test(lyDo))) {
+      rAlt.chuaDoiChieuTienLe = true;
+      altPrecedentUncontrasted = true;
+      altPrecedentWarnings.push({
+        id: `alt-precedent-uncontrasted-${rAlt.hs}`,
+        description: `Ứng viên ${rAlt.hs} có ${soTb} tiền lệ TB-TCHQ nhưng lý do loại chưa đối chiếu dữ kiện cụ thể của hàng.`,
+      });
+      if (!/chưa đối chiếu tiền lệ/i.test(lyDo)) {
+        const txt = `${lyDo} [Chưa đối chiếu tiền lệ TB-TCHQ (${soTb} văn bản) bằng dữ kiện hàng]`;
+        rAlt.reason = txt.length > 400 ? `${txt.slice(0, 399)}…` : txt;
+      }
+    }
+  }
+
+  // #3144 mục 3 (ADR-0017): cặp mã dễ nhầm theo ngữ cảnh văn bản
+  let pairAlerts = [];
+  try {
+    const pairText = [raw.tenHang, pf.tenHangVi, raw.congDung, pf.congDung, typeof raw.specs === 'string' ? raw.specs : ''].filter(Boolean).join('. ');
+    pairAlerts = confusionAlertsFor(pairText, aOut.results.map((r) => r.hs))
+      .filter((al) => al.matchedBy === 'text' && (al.severity === 'HIGH' || al.severity === 'CHECK'));
+  } catch { pairAlerts = []; }
+  const topPair = pairAlerts.find((al) => al.severity === 'HIGH') || pairAlerts[0] || null;
+  const confusionHighAlert = pairAlerts.find((al) => al.severity === 'HIGH') || null;
+  const pairWarnings = pairAlerts.slice(0, 2).map((al) => ({
+    id: `confusion-pair-${al.id}`,
+    description: al.verified
+      ? `Cặp mã dễ nhầm ${al.id} (${al.severity}): ${al.riskSummaryVi || al.nameVi}`
+      : `[Chưa duyệt — chỉ tham khảo, không tự đổi mã (ADR-0017)] ${al.id} (${al.severity}): ${al.riskSummaryVi || al.nameVi}`,
+  }));
+  const baseWarnings = [
+    ...(aOut.antiPatternWarnings || []),
+    ...pairWarnings,
+    ...altPrecedentWarnings,
+  ];
+  const pairSummaries = pairAlerts.slice(0, 2).map((al) => ({
+    id: al.id,
+    severity: al.severity,
+    verified: Boolean(al.verified),
+    advisoryOnly: !al.verified,
+    nameVi: al.nameVi,
+    riskSummaryVi: al.riskSummaryVi,
+    correctHs: al.correctHs,
+    declaredHs: al.declaredHs,
+  }));
+  if (aOut.confusionWarning && pairSummaries.length) {
+    aOut.confusionWarning = { ...aOut.confusionWarning, pairsAdvisory: pairSummaries };
+  } else if (!aOut.confusionWarning && topPair) {
+    aOut.confusionWarning = {
+      riskLevel: topPair.severity,
+      verified: Boolean(topPair.verified),
+      advisoryOnly: !topPair.verified,
+      noteVi: topPair.verified
+        ? `${topPair.id} (${topPair.severity}): ${topPair.riskSummaryVi || topPair.nameVi}`
+        : `${topPair.id} (${topPair.severity}, chưa duyệt — chỉ tham khảo, ADR-0017): ${topPair.riskSummaryVi || topPair.nameVi}`,
+      confusedWith: [...new Set([...(topPair.correctHs || []), ...(topPair.declaredHs || [])])].slice(0, 6),
+      reasonsVi: [topPair.riskSummaryVi || topPair.nameVi].filter(Boolean),
+      discriminatorsVi: (topPair.rules || []).slice(0, 4).map((r) => r.questionVi || r.criterionVi).filter(Boolean),
+      pairsAdvisory: pairSummaries,
+    };
+  }
+  aOut.antiPatternWarnings = baseWarnings;
+
+  const qd = quyDoiTrangThaiPhanLoai({
+    status: aOut.status,
+    nextAction: aOut.nextAction,
+    review: aOut.review,
+    rawDecision: aOut.dossier?.decision || '',
+    top: aOut.results[0] || null,
+    girRulesApplied: aOut.girRulesApplied || [],
+    antiPatternWarnings: baseWarnings,
+    confusionHighAlert,
+    altPrecedentUncontrasted,
+  });
+
+  if (aOut.dossier) {
+    const dGoc = aOut.dossier;
+    const dMoi = {};
+    for (const k of Object.keys(dGoc)) {
+      if (k === 'decision') {
+        dMoi.decision = qd.decision;
+        if (qd.decisionLlmGoc) dMoi.decisionLlmGoc = qd.decisionLlmGoc;
+      } else {
+        dMoi[k] = dGoc[k];
+      }
+    }
+    if (Array.isArray(dMoi.declarationOptions) && dMoi.declarationOptions.length > 0 && aOut.results[0]) {
+      const opt0 = dMoi.declarationOptions[0];
+      const top0 = aOut.results[0];
+      let canCuVi = opt0.canCuVi;
+      const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
+      if (!top0.resolverOverride && Array.isArray(aOut.girRulesApplied)) {
+        const verifiedIds = aOut.girRulesApplied
+          .filter((gg) => gg && (gg.basis === 'RULE_TABLE' || gg.basis === 'DETERMINISTIC'))
+          .map((gg) => gg.rule || gg.ruleKey || gg.id)
+          .filter(Boolean);
+        let prefix = '';
+        if (verifiedIds.length) prefix = `${verifiedIds.join('; ')}: `;
+        else if (aOut.girRulesApplied.length) {
+          const refIds = aOut.girRulesApplied.map((gg) => gg.rule || gg.ruleKey || gg.id).filter(Boolean);
+          prefix = refIds.length ? `GIR tham khảo (${refIds.join('; ')}, mô hình tự khai — chưa kiểm chứng): ` : '';
+        }
+        canCuVi = clip(`${prefix}${top0.reason || 'mã máy chọn'}`, 300);
+      }
+      dMoi.declarationOptions[0] = {
+        ...opt0,
+        canCuVi,
+        ruiRo: qd.ruiRoChon,
+        ruiRoVi: clip(qd.lyDoKhongThapVi || opt0.ruiRoVi, 300),
+      };
+    }
+    aOut.dossier = dMoi;
+  }
+
   if (aOut.candidates && Array.isArray(aOut.candidates.precedentCodes) && aOut.candidates.precedentCodes.length > 0) {
     const queryForTrade = [raw.tenHang, pf.tenHangVi, pf.banChat, pf.chatLieu, raw.nameZh].filter(Boolean).join(' ');
     let avoidPrefixes = [];
@@ -206,7 +364,7 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
       avoidPrefixes,
     });
   }
-  return JSON.parse(JSON.stringify(aOut, UNDEF));
+  return JSON.parse(JSON.stringify(chenTruongSau(aOut, 'nextAction', 'trangThaiPhanLoai', qd.trangThaiPhanLoai), UNDEF));
 }
 const luuPhanA = new Map();
 for (const name of Object.keys(SC)) {

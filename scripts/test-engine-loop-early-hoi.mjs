@@ -641,13 +641,15 @@ for (const decision of ['CHOT', 'HOI']) {
     questions: [{ fact: 'Chiều dày', question: 'Chiều dày không quá 1,5 mm hay trên 1,5 mm?', whereToFind: 'Mill Test Certificate' }],
   };
   const thepPosOn = await runCa(THEP_MA_KEM_MONG, R1_THEP_MONG, { env: { HS_CHAN_CHOT_DONG_HOI_R1: 'on' }, r2: R2_THEP_HOI_NGUONG });
-  check('#2694 ca ngược dương tính (đổi 2,0 mm -> 0,8 mm trên 721220, R2 HOI 6 số, unknowns rỗng, chotDong8 đọc ngưỡng số dương tính -> 72122020): vẫn CHOT 72122020 điểm >= 85',
+  check('#2694 ca ngược dương tính (đổi 2,0 mm -> 0,8 mm trên 721220, R2 HOI 6 số, unknowns rỗng, chotDong8 đọc ngưỡng số dương tính -> 72122020): REVIEW 72122020 (CAN_XAC_NHAN / DE_XUAT / decisionLlmGoc=CHOT) điểm >= 85',
     thepPosOn.girCalls === 1
       && thepPosOn.out.status === 'REVIEW'
-      && thepPosOn.out.dossier?.decision === 'CHOT'
+      && thepPosOn.out.trangThaiPhanLoai === 'CAN_XAC_NHAN'
+      && thepPosOn.out.dossier?.decision === 'DE_XUAT'
+      && thepPosOn.out.dossier?.decisionLlmGoc === 'CHOT'
       && thepPosOn.out.results?.[0]?.hs === '72122020'
       && (thepPosOn.out.results?.[0]?.confidence ?? 0) >= 85,
-    JSON.stringify({ status: thepPosOn.out.status, dec: thepPosOn.out.dossier?.decision, top: thepPosOn.out.results?.[0] }));
+    JSON.stringify({ status: thepPosOn.out.status, tt: thepPosOn.out.trangThaiPhanLoai, dec: thepPosOn.out.dossier?.decision, top: thepPosOn.out.results?.[0] }));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
