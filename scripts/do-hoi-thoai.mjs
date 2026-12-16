@@ -27,6 +27,8 @@ const { dataReadPath } = require('../lib/data-paths');
 const { hopNhatUngVien4So, datNguonPheuNgoai } = require('../lib/tri-thuc/hop-nhat-ung-vien');
 const { taoNguonPheu5DaoCucBo } = require('../lib/cloudflare/nam-dao-cf');
 const { datNguonChu, chu: chuLuat } = require('../lib/tri-thuc/ghim-toa-do');
+const { dungHoSoChu, datNguonHoSoChu } = require('../lib/tri-thuc/ho-so-chu');
+const { dongGoiHoSoChuCf, taoHoSoChuTuGoi } = require('../lib/cloudflare/ho-so-chu-cf');
 const { lamNongBoDiBac } = require('../lib/tri-thuc/bo-di-bac');
 const { chuanMaBieu, danhSachNutBieu, laConChauBieu, thongTinNutBieu } = require('../lib/tri-thuc/bac-bieu');
 const { nutTuKhoaChonDuoi, chuanTranGopBacCay } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet');
@@ -1443,6 +1445,15 @@ export async function chayDoHoiThoai(opts = {}) {
   // 7 kênh nạp toàn biểu ở nhà. Gói 5 Đạo được đóng với cùng bộ lọc nửa THU như các kho ở nhà, để số đo không lọt bài thi.
   let pheu5Dao = null;
   let chu5Dao = null;
+  // --ho-so-5-dao (#3122): hồ sơ chữ (BM25 chương và nhóm) chấm từ gói túi của Đạo 2 thay cho chỉ mục dựng trong tiến trình; đếm số
+  // túi đọc mỗi lần chấm để ước lượng tải D1 mỗi lượt.
+  let hoSo5Dao = null;
+  if (opts.hoSo5Dao) {
+    const goiHs = dongGoiHoSoChuCf(dungHoSoChu().xuatChiMuc());
+    hoSo5Dao = { soTui: goiHs.tui.size, soLanDoc: 0, soTuiDoc: 0 };
+    const tk = hoSo5Dao;
+    datNguonHoSoChu(taoHoSoChuTuGoi({ meta: goiHs.meta, layTui: (k) => { tk.soTuiDoc += 1; return goiHs.tui.get(k) || null; } }));
+  }
   if (opts.pheu5Dao || opts.chu5Dao) {
     const locNguCanh = (e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx || layNguCanhSoThongBao()).length === 0;
     pheu5Dao = taoNguonPheu5DaoCucBo({
@@ -1479,6 +1490,7 @@ export async function chayDoHoiThoai(opts = {}) {
     if (kq && kq.soLieu) {
       if (pheu5Dao && opts.pheu5Dao) kq.soLieu.pheu5Dao = { bundleSha: pheu5Dao.bundleSha, ...pheu5Dao.thongKe };
       if (chu5Dao) kq.soLieu.chu5Dao = { ...chu5Dao };
+      if (hoSo5Dao) kq.soLieu.hoSo5Dao = { ...hoSo5Dao };
       kq.soLieu.boThuSach = cheDo;
       kq.soLieu.tienLeCuoi = tapKho.has('tien-le') ? 'nua-duc' : 'day-du';
       if (Array.isArray(opts.khoLoc)) kq.soLieu.khoLoc = [...tapKho].sort();
@@ -1487,6 +1499,7 @@ export async function chayDoHoiThoai(opts = {}) {
   } finally {
     if (pheu5Dao) datNguonPheuNgoai(null);
     if (chu5Dao) datNguonChu(null);
+    if (hoSo5Dao) datNguonHoSoChu(null);
     datBoLocKhoTienLe(null);
     datBoLocCapDeNham(null);
     datBoLocTuDienThuongMai(null);
@@ -2799,6 +2812,9 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   if (soLieu.pheu5Dao) {
     console.log(`pheu=5-dao | bundleSha=${String(soLieu.pheu5Dao.bundleSha || '').slice(0, 12)} | soLuot=${soLieu.pheu5Dao.soLuot} | soLuotRong=${soLieu.pheu5Dao.soLuotRong}`);
   }
+  if (soLieu.hoSo5Dao) {
+    console.log(`hoSo=5-dao | soTui=${soLieu.hoSo5Dao.soTui} | soTuiDoc=${soLieu.hoSo5Dao.soTuiDoc}`);
+  }
   if (soLieu.chu5Dao) {
     console.log(`chu=5-dao | soLuot=${soLieu.chu5Dao.soLuot} | soThieu=${soLieu.chu5Dao.soThieu} | soLech=${soLieu.chu5Dao.soLech} | thieuTheoLoai=${JSON.stringify(soLieu.chu5Dao.thieuTheoLoai)}`);
   }
@@ -3007,6 +3023,7 @@ export function phanTichThamSo(argv) {
   const tienLeLechThanhDieuKien = argv.includes('--tien-le-lech-thanh-dieu-kien');
   const pheu5Dao = argv.includes('--pheu-5-dao');
   const chu5Dao = argv.includes('--chu-5-dao');
+  const hoSo5Dao = argv.includes('--ho-so-5-dao');
   const json = argv.includes('--json');
   return {
     bo,
@@ -3040,6 +3057,7 @@ export function phanTichThamSo(argv) {
     ...(tienLeLechThanhDieuKien ? { tienLeLechThanhDieuKien: true } : {}),
     ...(pheu5Dao ? { pheu5Dao: true } : {}),
     ...(chu5Dao ? { chu5Dao: true } : {}),
+    ...(hoSo5Dao ? { hoSo5Dao: true } : {}),
     ...(json ? { json: true } : {}),
     dieuPhoi,
   };
