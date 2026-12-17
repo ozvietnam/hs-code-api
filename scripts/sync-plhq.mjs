@@ -28,7 +28,8 @@ import { dirname, join, resolve } from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE_DIST_URL = 'https://raw.githubusercontent.com/ozvietnam/oz-wiki-plhq/main/dist';
+// Tải từ GitHub Releases (bản phát hành mới nhất, kèm SHA256SUMS): kho oz-wiki-plhq ngừng commit dist/ vào main (mục C2 bên kho đó).
+const BASE_DIST_URL = 'https://github.com/ozvietnam/oz-wiki-plhq/releases/latest/download';
 const URL_MAC_DINH = `${BASE_DIST_URL}/registry.json`;
 const URL_HS = `${BASE_DIST_URL}/hs-index.json`;
 const URL_DK = `${BASE_DIST_URL}/dieu-khoan.json`;
@@ -39,7 +40,7 @@ const URL_FTA = `${BASE_DIST_URL}/xuat-xu-fta.json`;
 const URL_DO_THI = `${BASE_DIST_URL}/do-thi-plhq.json`;
 const URL_MANIFEST = `${BASE_DIST_URL}/manifest.json`;
 
-/** Bảng 13 tệp máy chuẩn trong dist/manifest.json (1.7.0, chuẩn phân lớp lop-kho@1). */
+/** Bảng tệp máy chuẩn trong dist/manifest.json (chuẩn phân lớp lop-kho@1): 13 tệp từ 1.7.0, thêm 4 tệp LUAT ở lược đồ 1.10.0 = 17 tệp. */
 export const LOP_DU_LIEU_CHUAN_TEP = Object.freeze({
   'registry.json': 'LUAT',
   'hs-index.json': 'LUAT',
@@ -54,6 +55,10 @@ export const LOP_DU_LIEU_CHUAN_TEP = Object.freeze({
   'thu-tuc.json': 'LUAT',
   'thuc-the.json': 'RUT_TU_LUAT',
   'do-thi-plhq.json': 'RUT_TU_LUAT',
+  'bien-gioi-van-chuyen.json': 'LUAT',
+  'shtt-bien-gioi.json': 'LUAT',
+  'ktstq-aeo.json': 'LUAT',
+  'bang-thay-doi.json': 'LUAT',
 });
 
 /** Chuẩn tách lớp nội bộ (truong_lan) của các tệp đa tầng trong dist/manifest.json (1.7.0). */
@@ -130,7 +135,7 @@ async function taiHoacDocTep({ fromPath, url, batBuoc = false }) {
 }
 
 /**
- * Đối chiếu dist/manifest.json (lược đồ 1.7.0, chuẩn lớp dữ liệu lop-kho@1, đủ 13 tệp dist/*.json):
+ * Đối chiếu dist/manifest.json (lược đồ 1.7.0, chuẩn lớp dữ liệu lop-kho@1, đủ các tệp dist/*.json trong LOP_DU_LIEU_CHUAN_TEP):
  * kiểm major `1.x`, chuẩn lớp dữ liệu, truong_lan và SHA-256 + byte length của từng tệp đã tải.
  */
 export function kiemTraManifest(manifest, rawTextByFile = {}) {
@@ -156,7 +161,7 @@ export function kiemTraManifest(manifest, rawTextByFile = {}) {
     }
     for (const tenChuan of Object.keys(LOP_DU_LIEU_CHUAN_TEP)) {
       if (!manifest.tep[tenChuan]) {
-        throw new Error(`manifest.json (13 tệp) thiếu mục bắt buộc: ${tenChuan}`);
+        throw new Error(`manifest.json (${soTepChuan} tệp) thiếu mục bắt buộc: ${tenChuan}`);
       }
     }
   }
@@ -164,7 +169,7 @@ export function kiemTraManifest(manifest, rawTextByFile = {}) {
   for (const [tenTep, entry] of Object.entries(manifest.tep)) {
     const expectedLop = LOP_DU_LIEU_CHUAN_TEP[tenTep];
     if (!expectedLop) {
-      throw new Error(`manifest.json chứa tệp ngoài danh mục 13 tệp chuẩn: ${tenTep}`);
+      throw new Error(`manifest.json chứa tệp ngoài danh mục ${Object.keys(LOP_DU_LIEU_CHUAN_TEP).length} tệp chuẩn: ${tenTep}`);
     }
     if (!entry || typeof entry !== 'object') {
       throw new Error(`manifest.json tep["${tenTep}"] không hợp lệ`);
