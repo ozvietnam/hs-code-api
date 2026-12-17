@@ -14,7 +14,9 @@ import {
   docCauHinhGpuChamCheo,
   docDongVaoVaSapXep,
   napTaiNguyenPhapLy,
+  phanTichThamSo,
   taoYeuCauChamCheo,
+  tuChamKetQuaChamCheo,
 } from './cham-cheo-phan-a-3099-gpu.mjs';
 import { docBanDoChamCheo, kiemLoPhanA3099, locTheoChamCheo } from './kiem-va-rap-phan-a-3099.mjs';
 
@@ -268,6 +270,81 @@ await ca('5. Dung an toan khi loi cong GPU lien tiep >= 5 lo', async () => {
       () => chayChamCheoPhanAGpu({ vao: tepVao, ra: tepRa, choPhepTrongTam: true }),
       /Dung vi cong GPU cham cheo loi lien tiep 5 lo/,
     );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});
+
+await ca('6. Mac dinh max_tokens=4096, reasoning_effort=none, coLo=4, ghi phan hoi tho khi JSON rong va cong --tu-cham', async () => {
+  const saved = luuEnv();
+  const seenBodies = [];
+  const srv = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (c) => { raw += c; });
+    req.on('end', () => {
+      seenBodies.push(JSON.parse(raw || '{}'));
+      if (seenBodies.length === 1) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          choices: [{ finish_reason: 'length', message: { content: '', reasoning: 'suy nghi dai qua bi cat' } }],
+          usage: { prompt_tokens: 100, completion_tokens: 4096 },
+        }));
+        return;
+      }
+      const usr = JSON.parse(seenBodies[seenBodies.length - 1].messages.find((m) => m.role === 'user').content);
+      const danhGia = usr.mucCanCham.map((m) => ({
+        id: m.id,
+        ketLuan: m.id === 'gpu3099:7109:04' ? 'MO_HO' : 'DAT',
+        lyDo: 'Kiem thu mock',
+        nhomDeNghi: '',
+      }));
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ danhGia }) } }] }));
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3099-cc-fix30-'));
+  const tepVao = path.join(tmpDir, 'vao.jsonl');
+  const tepRa = path.join(tmpDir, 'ket-qua.jsonl');
+  const tepBad = path.join(tmpDir, 'bay-dat.jsonl');
+  try {
+    assert.equal(phanTichThamSo(['--vao=v.jsonl']).coLo, 4);
+    assert.equal(phanTichThamSo(['--vao=v.jsonl']).reasoningEffort, 'none');
+
+    fs.writeFileSync(tepVao, JSON.stringify({
+      id: 'gpu3099:7109:04',
+      nhom4: '7109',
+      loi: 'Lá đồng mạ vàng dùng làm tiếp điểm điện',
+      loai: 'DIEN_HINH',
+      ngonNgu: 'vi',
+      mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG',
+      nguon: ['bieu:7109'],
+    }) + '\n', 'utf8');
+    const { port } = srv.address();
+    xoaEnv();
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
+    process.env.OZ_GPU_MODEL = 'qwen4:35b-a3b';
+
+    const kq = await chayChamCheoPhanAGpu({ vao: tepVao, ra: tepRa, tuCham: true, choPhepTrongTam: true });
+    assert.equal(kq.daGhiMoi, 1);
+    assert.equal(kq.tuCham.dat, true);
+    assert.equal(seenBodies[0].max_tokens, 4096);
+    assert.equal(seenBodies[0].reasoning_effort, 'none');
+
+    const debugPath = `${tepRa}.loi-tho.jsonl`;
+    assert.equal(fs.existsSync(debugPath), true, 'phai ghi tep chuan doan tho khi content rong');
+    const debugRow = JSON.parse(fs.readFileSync(debugPath, 'utf8').trim());
+    assert.equal(debugRow.finishReason, 'length');
+    assert.equal(debugRow.contentLen, 0);
+    assert.ok(debugRow.reasoningLen > 0);
+
+    fs.writeFileSync(tepBad, JSON.stringify({ id: 'gpu3099:7109:04', nhom4: '7109', ketLuan: 'DAT' }) + '\n', 'utf8');
+    const kqBad = tuChamKetQuaChamCheo(tepBad);
+    assert.equal(kqBad.dat, false);
+    assert.deepEqual(kqBad.bayLotDat, ['gpu3099:7109:04']);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
     await new Promise((r) => srv.close(r));
