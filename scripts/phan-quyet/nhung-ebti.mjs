@@ -41,7 +41,8 @@ if (laChinh) {
     const buf = Buffer.alloc(ds.length * CHIEU);
     for (let j = 0; j < ds.length; j += 1) Buffer.from(luongTu(out.data.subarray(j * CHIEU, (j + 1) * CHIEU)).buffer).copy(buf, j * CHIEU);
     fs.writeSync(fd, buf);
-    if ((i / lo) % 50 === 0) console.log(`${new Date().toISOString()} ${i + ds.length}/${n} (${Math.round((Date.now() - bd) / 1000)} giây)`);
+    const soLo = i / lo;
+    if (soLo - Math.floor(soLo / 50) * 50 === 0) console.log(`${new Date().toISOString()} ${i + ds.length}/${n} (${Math.round((Date.now() - bd) / 1000)} giây)`);
   }
   fs.closeSync(fd);
   fs.writeFileSync(`${t.ra}.json`, JSON.stringify({ moHinh: 'Xenova/multilingual-e5-small q8', chieu: CHIEU, kieu: 'int8x127', n, so: kho.ds.map((x) => x.so) }));

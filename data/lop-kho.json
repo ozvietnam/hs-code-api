@@ -687,8 +687,8 @@
     {
       "duongDan": "data/phan-quyet/ebti-en/*",
       "lop": "TIEN_LE",
-      "aiDoc": ["scripts/phan-quyet/ebti-loc.mjs", "scripts/test-ebti-loc.mjs"],
-      "moTa": "Phán quyết phân loại EBTI của Liên minh châu Âu, bản tiếng Anh đã lọc (111.336 ca, CC BY 4.0): án lệ quốc tế tham khảo, không ràng buộc Hải quan Việt Nam; chưa mô-đun nào nạp."
+      "aiDoc": ["lib/tri-thuc/ca-tuong-tu.js", "scripts/phan-quyet/ebti-loc.mjs", "scripts/phan-quyet/nhung-ebti.mjs", "scripts/phan-quyet/do-ca-tuong-tu.mjs", "scripts/test-ebti-loc.mjs", "scripts/test-ca-tuong-tu.mjs"],
+      "moTa": "Phán quyết phân loại EBTI của Liên minh châu Âu, bản tiếng Anh đã lọc (111.336 ca, CC BY 4.0): án lệ quốc tế tham khảo, không ràng buộc Hải quan Việt Nam. Chỉ lib/tri-thuc/ca-tuong-tu.js đọc (tín hiệu tham khảo, đường khách sau cờ HS_CA_TUONG_TU tắt sẵn)."
     },
     {
       "duongDan": "data/bo-chuan/*.json",

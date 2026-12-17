@@ -1,16 +1,19 @@
 #!/usr/bin/env node
-// Đo tín hiệu "ca tương tự" (lib/tri-thuc/ca-tuong-tu.js, kho EBTI) trên bộ đề độc lập: phán quyết CROSS của Hải quan Mỹ.
-// Câu hỏi = tên hàng trong tiêu đề phán quyết Mỹ (bỏ "The tariff classification of" và "from <nước>").
-// Đáp án = 4 số đầu mã HTS của Mỹ (bỏ mã Chương 99). Chấm: nhóm 4 số đứng đầu phiếu có trùng một mã đáp án không (top-1),
-// có nằm trong 3 nhóm đầu không (top-3), và độ chính xác khi phiếu đầu chiếm từ 0,6 trở lên (tự tin).
-// Dùng: node scripts/phan-quyet/do-ca-tuong-tu.mjs --de=<cross-de.jsonl> [--k=10] [--lap-tu-khoa=1] [--he-so-moi=1] [--uu-tien=<uu-tien-hs6.json>] [--json]
+// Đo tín hiệu "ca tương tự" (lib/tri-thuc/ca-tuong-tu.js, kho EBTI) trên hai bộ đề độc lập:
+//   --bo=cross : phán quyết CROSS của Hải quan Mỹ; câu hỏi = tên hàng tiếng Anh trong tiêu đề; đáp án = 4 số đầu mã HTS (bỏ Ch.99).
+//   --bo=vn    : thông báo phân loại của Hải quan Việt Nam (bộ thu-sach-hai-phan của do-hoi-thoai.mjs, data/precedents.json);
+//                câu hỏi = phần tên hàng TIẾNG VIỆT đứng trước mô tả; đáp án = 4 số đầu mã đúng.
+// Kiểu tìm: --kieu=tu (BM25 tiếng Anh), nghia (vector e5-small, cần --nghia=<tiền tố tệp vector>), lai (cộng hai phiếu).
+// Chấm: nhóm 4 số đứng đầu phiếu đúng (top-1), trong 3 nhóm đầu (top-3), và độ chính xác khi phiếu đầu chiếm từ 0,6 (tự tin).
+// Dùng: node scripts/phan-quyet/do-ca-tuong-tu.mjs --bo=cross --de=<cross-de.jsonl> [--kieu=tu] [--k=20] [--lap-tu-khoa=2]
+//       node scripts/phan-quyet/do-ca-tuong-tu.mjs --bo=vn --kieu=nghia --nghia=<tiền tố> [--uu-tien=<uu-tien-hs6.json>] [--json]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { timCaTuongTu, gopPhieu } = require('../../lib/tri-thuc/ca-tuong-tu.js');
+const { timCaTuongTu, gopPhieu, nhungCau, timTheoNghia } = require('../../lib/tri-thuc/ca-tuong-tu.js');
 
 /** Tên hàng từ tiêu đề phán quyết CROSS. */
 export function cauTuTieuDe(s) {
@@ -23,16 +26,40 @@ export function cauTuTieuDe(s) {
 }
 export const ma4 = (hts) => String(hts || '').replace(/\D/g, '').slice(0, 4);
 
-export function cham(de, { k = 10, nguong = 0.6, uuTien = null, lapTuKhoa = 1, heSoMoi = 1 } = {}) {
+/** Phiếu theo nghĩa: trọng số mũ theo khoảng cách tới ca gần nhất (cosine của e5 dồn sát nhau). */
+export function phieuNghia(dsCa, nhiet = 0.02) {
+  if (!dsCa.length) return [];
+  const dau = dsCa[0].diem;
+  return gopPhieu(dsCa.map((c) => ({ ...c, diem: Math.exp((c.diem - dau) / nhiet) })));
+}
+/** Cộng hai bảng phiếu theo tỷ lệ. */
+export function congPhieu(a, b) {
+  const m = new Map();
+  for (const p of [...a, ...b]) m.set(p.ma, (m.get(p.ma) || 0) + p.tyLe);
+  const tong = [...m.values()].reduce((x, y) => x + y, 0) || 1;
+  return [...m].map(([ma, v]) => ({ ma, tyLe: Math.round((v / tong) * 1000) / 1000 })).sort((x, y) => y.tyLe - x.tyLe || x.ma.localeCompare(y.ma));
+}
+
+export function napDe(bo, tepDe) {
+  if (bo === 'cross') {
+    return fs.readFileSync(tepDe, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
+      .map((d) => ({ id: d.so, cau: cauTuTieuDe(d.subject), dapAn: [...new Set((d.hts || []).map(ma4).filter((m) => m.length === 4 && !m.startsWith('99')))] }))
+      .filter((d) => d.cau && d.dapAn.length);
+  }
+  throw new Error(`bộ đề lạ: ${bo}`);
+}
+
+export async function cham(de, { kieu = 'tu', k = 20, lapTuKhoa = 2, tienTo = null, nguong = 0.6, uuTien = null } = {}) {
   const tk = { tong: 0, top1: 0, top3: 0, tuTin: 0, tuTinDung: 0, rong: 0 };
   const theoBac = {};
   for (const d of de) {
-    const cau = cauTuTieuDe(d.subject);
-    const dapAn = new Set((d.hts || []).map(ma4).filter((m) => m.length === 4 && !m.startsWith('99')));
-    if (!cau || !dapAn.size) continue;
+    const dapAn = new Set(d.dapAn);
     tk.tong += 1;
-    const phieu = gopPhieu(timCaTuongTu(cau, { k, lapTuKhoa, heSoMoi }));
-    const bac = uuTien ? (uuTien.get([...dapAn][0]) || 'ngoai') : null;
+    let phieu = [];
+    const pTu = kieu !== 'nghia' ? gopPhieu(timCaTuongTu(d.cau, { k, lapTuKhoa })) : [];
+    const pNghia = kieu !== 'tu' ? phieuNghia(timTheoNghia(await nhungCau(d.cau), { k, tienTo })) : [];
+    phieu = kieu === 'tu' ? pTu : kieu === 'nghia' ? pNghia : congPhieu(pTu, pNghia);
+    const bac = uuTien ? (uuTien.get(d.dapAn[0]) || 'ngoai') : null;
     if (bac) { theoBac[bac] ||= { tong: 0, top1: 0 }; theoBac[bac].tong += 1; }
     if (!phieu.length) { tk.rong += 1; continue; }
     const dung1 = dapAn.has(phieu[0].ma);
@@ -46,21 +73,27 @@ export function cham(de, { k = 10, nguong = 0.6, uuTien = null, lapTuKhoa = 1, h
 const laChinh = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 if (laChinh) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
-  if (!t.de) { console.error('Dùng: node scripts/phan-quyet/do-ca-tuong-tu.mjs --de=<cross-de.jsonl> [--k=10] [--uu-tien=<tệp>]'); process.exit(2); }
-  const de = fs.readFileSync(t.de, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const bo = t.bo || 'cross';
+  let de;
+  if (bo === 'vn') {
+    const { napBoThu } = await import('../do-hoi-thoai.mjs');
+    de = napBoThu('thu-sach-hai-phan', 1).ds.map((c) => ({ id: c.id, cau: c.loiMoDau, dapAn: [String(c.maDung).slice(0, 4)] }));
+  } else {
+    if (!t.de) { console.error('Dùng: --bo=cross --de=<cross-de.jsonl> | --bo=vn ; [--kieu=tu|nghia|lai] [--nghia=<tiền tố>]'); process.exit(2); }
+    de = napDe('cross', t.de);
+  }
   let uuTien = null;
   if (t['uu-tien']) {
-    // Bậc ưu tiên theo nhóm 4 số: lấy bậc nhỏ nhất của các nhóm 6 số con.
     uuTien = new Map();
     for (const o of JSON.parse(fs.readFileSync(t['uu-tien'], 'utf8')).ma || []) {
       const m = String(o.hs6).slice(0, 4); const b = `bac${o.bac}`;
       if (!uuTien.has(m) || uuTien.get(m) > b) uuTien.set(m, b);
     }
   }
-  const kq = cham(de, { k: Number(t.k || 10), uuTien, lapTuKhoa: Number(t['lap-tu-khoa'] || 1), heSoMoi: Number(t['he-so-moi'] || 1) });
+  const kq = await cham(de, { kieu: t.kieu || 'tu', k: Number(t.k || 20), lapTuKhoa: Number(t['lap-tu-khoa'] || 2), tienTo: t.nghia || null, uuTien });
   if (t.json) console.log(JSON.stringify(kq));
   else {
-    console.log(`đề: ${kq.tong} phán quyết CROSS | đúng nhóm 4 số đứng đầu: ${kq.top1} | trong 3 nhóm đầu: ${kq.top3} | không ra ca nào: ${kq.rong}`);
+    console.log(`bộ ${bo}, kiểu ${t.kieu || 'tu'}: ${kq.tong} đề | đúng nhóm 4 số đứng đầu: ${kq.top1} | trong 3 nhóm đầu: ${kq.top3} | không ra ca nào: ${kq.rong}`);
     console.log(`tự tin (phiếu đầu từ 0,6): ${kq.tuTin} ca, đúng ${kq.tuTinDung}`);
     for (const [b, v] of Object.entries(kq.theoBac).sort()) console.log(`  ${b}: ${v.top1}/${v.tong} đúng đầu`);
   }
