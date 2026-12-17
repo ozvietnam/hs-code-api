@@ -1330,21 +1330,25 @@ export function docCauHinhMoHinh9Router() {
   const gpuUrlRaw = clean(process.env.OZ_GPU_URL).replace(/\/+$/, '');
   const gpuModel = clean(process.env.OZ_GPU_MODEL);
   const dungGpuUrl = Boolean(gpuUrlRaw);
-  const gpuBase = gpuUrlRaw ? (gpuUrlRaw.endsWith('/v1') ? gpuUrlRaw : `${gpuUrlRaw}/v1`) : '';
-  const baseUrl = (
-    gpuBase
-    || clean(process.env.OZ_9ROUTER_BASE_URL)
-    || clean(process.env.HERMES_BASE_URL)
-    || clean(process.env.OPENAI_BASE_URL)
-    || clean(fileEnv.OZ_9ROUTER_BASE_URL)
-  ).replace(/\/+$/, '');
-  const apiKey = (
-    clean(process.env.OZ_9ROUTER_API_KEY)
-    || clean(process.env.HERMES_API_KEY)
-    || clean(process.env.OPENAI_API_KEY)
-    || (dungGpuUrl ? 'oz-gpu-local' : clean(fileEnv.OZ_9ROUTER_API_KEY))
-  );
-  return { baseUrl, apiKey, envFile, gpuModel, dungGpuUrl };
+  if (dungGpuUrl) {
+    // Khi gui ve cong GPU noi bo (.131), CHI dung OZ_GPU_KEY / OZ_GPU_API_KEY hoac gia tri gia — cam gui khoa that 9Router/Hermes/OpenAI.
+    const baseUrl = gpuUrlRaw.endsWith('/v1') ? gpuUrlRaw : `${gpuUrlRaw}/v1`;
+    const apiKey = clean(process.env.OZ_GPU_KEY) || clean(process.env.OZ_GPU_API_KEY) || 'oz-gpu-local';
+    return { baseUrl, apiKey, envFile, gpuModel, dungGpuUrl };
+  }
+  const cacCap = [
+    [clean(process.env.OZ_9ROUTER_BASE_URL), clean(process.env.OZ_9ROUTER_API_KEY)],
+    [clean(process.env.HERMES_BASE_URL), clean(process.env.HERMES_API_KEY)],
+    [clean(process.env.OPENAI_BASE_URL), clean(process.env.OPENAI_API_KEY)],
+    [clean(fileEnv.OZ_9ROUTER_BASE_URL), clean(fileEnv.OZ_9ROUTER_API_KEY)],
+  ];
+  for (const [rawUrl, key] of cacCap) {
+    const baseUrl = rawUrl.replace(/\/+$/, '');
+    if (baseUrl && key) {
+      return { baseUrl, apiKey: key, envFile, gpuModel, dungGpuUrl };
+    }
+  }
+  return { baseUrl: '', apiKey: '', envFile, gpuModel, dungGpuUrl };
 }
 
 /** Tạo adapter gọi LLM cục bộ/9Router/cổng GPU cho vai MO_HINH:<tên> khi chạy tay hoặc ADR-0043 (#3057). */
@@ -2081,12 +2085,20 @@ async function chayDoHoiThoaiMotLan({
     }
     const loiMoHinhTruocCa = moHinhGoi ? moHinhGoi.loi : 0;
     const snapCa = tepKetQuaJsonl ? {
+      chotDung: soLieu.chotDung,
       chotSai: soLieu.chotSai,
+      coDieuKienChua: soLieu.coDieuKienChua,
+      coDieuKienLot: soLieu.coDieuKienLot,
+      chuyenGia: soLieu.chuyenGia,
+      thuLai: soLieu.thuLai,
       treo: soLieu.treo,
       cauThamChieu: soLieu.cauThamChieu,
       duKienKhongBangChung: soLieu.duKienKhongBangChung,
       motMaDung: soLieu.nhanDangNhom?.motMaDung || 0,
       motMaSai: soLieu.nhanDangNhom?.motMaSai || 0,
+      hoiXacNhanLech: soLieu.nhanDangNhom?.hoiXacNhanLech || 0,
+      khachChonNhom: soLieu.nhanDangNhom?.khachChonNhom || 0,
+      khachNoiKhong: soLieu.nhanDangNhom?.khachNoiKhong || 0,
       bangChungBiBac: soLieu.bangChungBiBac,
       cauKhongRo: soLieu.cauKhongRo,
       traLoiLech: soLieu.traLoiLech,
@@ -2103,12 +2115,20 @@ async function chayDoHoiThoaiMotLan({
       }
       loiLienTiepMoHinhCa = 0;
       const chiSoCa = {
+        chotDung: soLieu.chotDung - snapCa.chotDung,
         chotSai: soLieu.chotSai - snapCa.chotSai,
+        coDieuKienChua: soLieu.coDieuKienChua - snapCa.coDieuKienChua,
+        coDieuKienLot: soLieu.coDieuKienLot - snapCa.coDieuKienLot,
+        chuyenGia: soLieu.chuyenGia - snapCa.chuyenGia,
+        thuLai: soLieu.thuLai - snapCa.thuLai,
         treo: soLieu.treo - snapCa.treo,
         cauThamChieu: soLieu.cauThamChieu - snapCa.cauThamChieu,
         duKienKhongBangChung: soLieu.duKienKhongBangChung - snapCa.duKienKhongBangChung,
         motMaDung: (soLieu.nhanDangNhom?.motMaDung || 0) - snapCa.motMaDung,
         motMaSai: (soLieu.nhanDangNhom?.motMaSai || 0) - snapCa.motMaSai,
+        hoiXacNhanLech: (soLieu.nhanDangNhom?.hoiXacNhanLech || 0) - snapCa.hoiXacNhanLech,
+        khachChonNhom: (soLieu.nhanDangNhom?.khachChonNhom || 0) - snapCa.khachChonNhom,
+        khachNoiKhong: (soLieu.nhanDangNhom?.khachNoiKhong || 0) - snapCa.khachNoiKhong,
         bangChungBiBac: soLieu.bangChungBiBac - snapCa.bangChungBiBac,
         cauKhongRo: soLieu.cauKhongRo - snapCa.cauKhongRo,
         traLoiLech: soLieu.traLoiLech - snapCa.traLoiLech,
@@ -3190,6 +3210,9 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   if (soLieu.ketQuaJsonl) {
     const kq = soLieu.ketQuaJsonl;
     console.log(`ketQuaJsonl | tep=${kq.tep} | daXongTruoc=${kq.daXongTruoc} | boQuaResume=${kq.boQuaResume} | daGhiMoi=${kq.daGhiMoi} | boQuaDoLoiMoHinh=${kq.boQuaDoLoiMoHinh}`);
+    if (kq.daXongTruoc > 0) {
+      console.log(`CANH BAO TONG MOT PHAN: da bo qua ${kq.daXongTruoc} ca co san trong jsonl; chi so tren day chi tinh ${kq.daGhiMoi} ca moi. Chay --tong-tu-jsonl=${kq.tep} de cong du ca lo.`);
+    }
   }
   console.log('--- Ket qua ---');
   console.log(`chotDung=${soLieu.chotDung} | coDieuKienChua=${soLieu.coDieuKienChua} | coDieuKienLot=${soLieu.coDieuKienLot} | chuyenGia=${soLieu.chuyenGia} ${JSON.stringify(soLieu.chuyenGiaTheoLyDo)} | thuLai=${soLieu.thuLai}`);
@@ -3383,6 +3406,7 @@ export function phanTichThamSo(argv) {
   const kenhNhung = lay('kenh-nhung');
   const ghiKetQuaCa = lay('ghi-ket-qua-ca');
   const ketQuaJsonl = lay('ket-qua-jsonl');
+  const tongTuJsonl = lay('tong-tu-jsonl');
   const soSanhNen = lay('so-sanh-nen');
   const boKhuonMau = argv.includes('--bo-khuon-mau');
   const khongBacDaGiaTri = argv.includes('--khong-bac-da-gia-tri');
@@ -3432,6 +3456,7 @@ export function phanTichThamSo(argv) {
     ...(dieuPhoi === 'ghep-chuoi' && kenhNhung ? { kenhNhung } : {}),
     ...(ghiKetQuaCa ? { ghiKetQuaCa } : {}),
     ...(ketQuaJsonl ? { ketQuaJsonl } : {}),
+    ...(tongTuJsonl ? { tongTuJsonl } : {}),
     ...(soSanhNen ? { soSanhNen } : {}),
     ...(boKhuonMau ? { boKhuonMau: true } : {}),
     ...(khongBacDaGiaTri ? { khongBacDaGiaTri: true } : {}),
@@ -3455,9 +3480,99 @@ export function phanTichThamSo(argv) {
   };
 }
 
+export function tongHopKetQuaJsonl(filePath) {
+  const abs = path.resolve(String(filePath || ''));
+  if (!abs || !fs.existsSync(abs)) {
+    throw new Error(`Không tìm thấy tệp JSONL: ${abs}`);
+  }
+  const theoId = new Map();
+  let soDongCatDo = 0;
+  for (const raw of fs.readFileSync(abs, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    try {
+      const obj = JSON.parse(line);
+      if (obj && obj.id != null && String(obj.id).trim()) {
+        theoId.set(String(obj.id), obj);
+      }
+    } catch {
+      soDongCatDo += 1;
+    }
+  }
+  const tong = {
+    tep: abs,
+    tongCa: theoId.size,
+    soDongCatDo,
+    chotDung: 0,
+    chotSai: 0,
+    coDieuKienChua: 0,
+    coDieuKienLot: 0,
+    chuyenGia: 0,
+    thuLai: 0,
+    treo: 0,
+    cauThamChieu: 0,
+    duKienKhongBangChung: 0,
+    motMaDung: 0,
+    motMaSai: 0,
+    hoiXacNhanLech: 0,
+    khachChonNhom: 0,
+    khachNoiKhong: 0,
+    giuNhomDung: 0,
+    dung8So: 0,
+    bangChungBiBac: 0,
+    cauKhongRo: 0,
+    traLoiLech: 0,
+    theoTrangThai: {},
+  };
+  for (const r of theoId.values()) {
+    const n = (k) => (Number.isFinite(Number(r[k])) ? Number(r[k]) : 0);
+    const tt = String(r.trangThai || 'khac');
+    tong.theoTrangThai[tt] = (tong.theoTrangThai[tt] || 0) + 1;
+    tong.chotDung += n('chotDung') || (tt === 'chotDung' ? 1 : 0);
+    tong.chotSai += n('chotSai') || (tt === 'chotSai' ? 1 : 0);
+    tong.coDieuKienChua += n('coDieuKienChua') || (tt === 'coDieuKienChua' ? 1 : 0);
+    tong.coDieuKienLot += n('coDieuKienLot') || (tt === 'coDieuKienLot' ? 1 : 0);
+    tong.chuyenGia += n('chuyenGia') || (tt === 'chuyenGia' ? 1 : 0);
+    tong.thuLai += n('thuLai') || (tt === 'thuLai' ? 1 : 0);
+    tong.treo += n('treo') || (tt === 'treo' ? 1 : 0);
+    tong.cauThamChieu += n('cauThamChieu');
+    tong.duKienKhongBangChung += n('duKienKhongBangChung');
+    tong.motMaDung += n('motMaDung');
+    tong.motMaSai += n('motMaSai');
+    tong.hoiXacNhanLech += n('hoiXacNhanLech');
+    tong.khachChonNhom += n('khachChonNhom');
+    tong.khachNoiKhong += n('khachNoiKhong');
+    if (r.giuNhomDung === true) tong.giuNhomDung += 1;
+    if (r.dung8So === true) tong.dung8So += 1;
+    tong.bangChungBiBac += n('bangChungBiBac');
+    tong.cauKhongRo += n('cauKhongRo');
+    tong.traLoiLech += n('traLoiLech');
+  }
+  const dat = tong.chotSai === 0
+    && tong.treo === 0
+    && tong.cauThamChieu === 0
+    && tong.duKienKhongBangChung === 0;
+  return { dat, ...tong };
+}
+
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
   const opts = phanTichThamSo(process.argv.slice(2));
+  if (opts.tongTuJsonl) {
+    const tong = tongHopKetQuaJsonl(opts.tongTuJsonl);
+    if (opts.json) {
+      console.log(JSON.stringify(tong));
+    } else {
+      console.log('=== TONG HOP KET QUA TU JSONL ===');
+      console.log(`tep=${tong.tep} | tongCa=${tong.tongCa}${tong.soDongCatDo ? ` | soDongCatDo=${tong.soDongCatDo}` : ''}`);
+      console.log(`chotSai=${tong.chotSai} | treo=${tong.treo} | cauThamChieu=${tong.cauThamChieu} | duKienKhongBangChung=${tong.duKienKhongBangChung}`);
+      console.log(`chotDung=${tong.chotDung} | coDieuKienChua=${tong.coDieuKienChua} | coDieuKienLot=${tong.coDieuKienLot} | chuyenGia=${tong.chuyenGia} | thuLai=${tong.thuLai}`);
+      console.log(`giuNhomDung=${tong.giuNhomDung} | dung8So=${tong.dung8So} | motMaDung=${tong.motMaDung} | motMaSai=${tong.motMaSai} | hoiXacNhanLech=${tong.hoiXacNhanLech} | khachChonNhom=${tong.khachChonNhom} | khachNoiKhong=${tong.khachNoiKhong}`);
+      console.log(`traLoiLech=${tong.traLoiLech} | bangChungBiBac=${tong.bangChungBiBac} | cauKhongRo=${tong.cauKhongRo}`);
+      console.log(tong.dat ? 'PASS tong-tu-jsonl' : 'FAIL tong-tu-jsonl');
+    }
+    process.exit(tong.dat ? 0 : 1);
+  }
   const kq = await chayDoHoiThoai(opts);
   if (opts.json) console.log(JSON.stringify(kq));
   else inBaoCao(kq);
