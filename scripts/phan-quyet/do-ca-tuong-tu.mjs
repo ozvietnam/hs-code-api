@@ -74,12 +74,20 @@ const laChinh = process.argv[1] && fileURLToPath(import.meta.url) === path.resol
 if (laChinh) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
   const bo = t.bo || 'cross';
+  const kieu = t.kieu || 'tu';
+  // Kiểm tham số TRƯỚC khi nạp kho hay mô hình.
+  const loi = [];
+  if (!['cross', 'vn'].includes(bo)) loi.push(`--bo phải là cross hoặc vn (nhận ${bo})`);
+  if (!['tu', 'nghia', 'lai'].includes(kieu)) loi.push(`--kieu phải là tu, nghia hoặc lai (nhận ${kieu})`);
+  if (bo === 'cross' && (!t.de || !fs.existsSync(t.de))) loi.push('--bo=cross cần --de=<tệp đề có thật>');
+  if (kieu !== 'tu' && (!t.nghia || !fs.existsSync(`${t.nghia}.json`) || !fs.existsSync(`${t.nghia}.vec`))) loi.push('--kieu=nghia|lai cần --nghia=<tiền tố> có đủ <tiền tố>.json và <tiền tố>.vec');
+  if (t['uu-tien'] && !fs.existsSync(t['uu-tien'])) loi.push('--uu-tien trỏ tới tệp không có');
+  if (loi.length) { console.error(loi.join('\n')); process.exit(2); }
   let de;
   if (bo === 'vn') {
     const { napBoThu } = await import('../do-hoi-thoai.mjs');
     de = napBoThu('thu-sach-hai-phan', 1).ds.map((c) => ({ id: c.id, cau: c.loiMoDau, dapAn: [String(c.maDung).slice(0, 4)] }));
   } else {
-    if (!t.de) { console.error('Dùng: --bo=cross --de=<cross-de.jsonl> | --bo=vn ; [--kieu=tu|nghia|lai] [--nghia=<tiền tố>]'); process.exit(2); }
     de = napDe('cross', t.de);
   }
   let uuTien = null;
@@ -90,10 +98,10 @@ if (laChinh) {
       if (!uuTien.has(m) || uuTien.get(m) > b) uuTien.set(m, b);
     }
   }
-  const kq = await cham(de, { kieu: t.kieu || 'tu', k: Number(t.k || 20), lapTuKhoa: Number(t['lap-tu-khoa'] || 2), tienTo: t.nghia || null, uuTien });
+  const kq = await cham(de, { kieu, k: Number(t.k || 20), lapTuKhoa: Number(t['lap-tu-khoa'] || 2), tienTo: t.nghia || null, uuTien });
   if (t.json) console.log(JSON.stringify(kq));
   else {
-    console.log(`bộ ${bo}, kiểu ${t.kieu || 'tu'}: ${kq.tong} đề | đúng nhóm 4 số đứng đầu: ${kq.top1} | trong 3 nhóm đầu: ${kq.top3} | không ra ca nào: ${kq.rong}`);
+    console.log(`bộ ${bo}, kiểu ${kieu}: ${kq.tong} đề | đúng nhóm 4 số đứng đầu: ${kq.top1} | trong 3 nhóm đầu: ${kq.top3} | không ra ca nào: ${kq.rong}`);
     console.log(`tự tin (phiếu đầu từ 0,6): ${kq.tuTin} ca, đúng ${kq.tuTinDung}`);
     for (const [b, v] of Object.entries(kq.theoBac).sort()) console.log(`  ${b}: ${v.top1}/${v.tong} đúng đầu`);
   }

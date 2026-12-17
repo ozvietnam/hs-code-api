@@ -22,6 +22,14 @@ export function luongTu(v) {
   return o;
 }
 
+/** Chạy tiếp sau khi ngắt: số vector đã ghi đủ; cắt phần byte lẻ của lô ghi dở để nối sau đúng biên CHIEU byte. */
+export function catPhanLe(tepVec) {
+  if (!fs.existsSync(tepVec)) return 0;
+  const daCo = Math.floor(fs.statSync(tepVec).size / CHIEU);
+  if (fs.statSync(tepVec).size !== daCo * CHIEU) fs.truncateSync(tepVec, daCo * CHIEU);
+  return daCo;
+}
+
 const laChinh = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 if (laChinh) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
@@ -30,9 +38,10 @@ if (laChinh) {
   const kho = napKho();
   const n = kho.ds.length;
   const tepVec = `${t.ra}.vec`;
-  const daCo = fs.existsSync(tepVec) ? Math.floor(fs.statSync(tepVec).size / CHIEU) : 0;
-  const { pipeline } = await import('@huggingface/transformers');
-  const e = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8' });
+  fs.mkdirSync(path.dirname(path.resolve(tepVec)), { recursive: true });
+  const daCo = catPhanLe(tepVec);
+  const { khoiTaoModel } = require('../../lib/embed-pool.js'); // dùng chung một thực thể e5-small với đường tìm
+  const e = await khoiTaoModel();
   const fd = fs.openSync(tepVec, 'a');
   const bd = Date.now();
   for (let i = daCo; i < n; i += lo) {

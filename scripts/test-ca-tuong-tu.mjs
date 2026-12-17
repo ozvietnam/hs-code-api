@@ -6,7 +6,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { cauTuTieuDe, phieuNghia, congPhieu } from './phan-quyet/do-ca-tuong-tu.mjs';
-import { luongTu, CHIEU } from './phan-quyet/nhung-ebti.mjs';
+import { luongTu, CHIEU, catPhanLe } from './phan-quyet/nhung-ebti.mjs';
 
 const require = createRequire(import.meta.url);
 const C = require('../lib/tri-thuc/ca-tuong-tu.js');
@@ -53,6 +53,27 @@ await ca('tìm theo nghĩa trên vector giả: ca gần nhất theo cosine', () 
   const r = C.timTheoNghia(q, { tienTo, thuMuc: tam, k: 2 });
   can(r[0].so === 'C1' && r.length === 2, JSON.stringify(r.map((x) => [x.so, x.diem])));
 });
+await ca('tìm theo nghĩa: boQua bỏ ca đứng đầu mà vẫn trả đủ k; k không dương trả rỗng', () => {
+  const ds = C.napKho(tam).ds;
+  const tienTo = path.join(tam, 'vec');
+  const q = new Float32Array(CHIEU); const iC1 = ds.findIndex((x) => x.so === 'C1'); q[iC1] = 0.9; q[0] = 0.1;
+  const r = C.timTheoNghia(q, { tienTo, thuMuc: tam, k: 2, boQua: new Set(['C1']) });
+  can(r.length === 2 && !r.some((x) => x.so === 'C1'), JSON.stringify(r.map((x) => x.so)));
+  can(C.timTheoNghia(q, { tienTo, thuMuc: tam, k: 0 }).length === 0, 'k=0 phải rỗng');
+  can(C.timTheoNghia(q, { tienTo, thuMuc: tam, k: -3 }).length === 0, 'k âm phải rỗng');
+  can(C.timTheoNghia(new Float32Array(CHIEU), { tienTo, thuMuc: tam }).length === 0, 'qVec bằng 0 phải rỗng');
+});
+await ca('ca ngược: chưa dựng tệp vector thì trả rỗng, không ném ENOENT', () => {
+  C.datLai();
+  can(C.napVec(path.join(tam, 'khong-co'), { thuMuc: tam }) === null, 'napVec phải null');
+  const q = new Float32Array(CHIEU); q[0] = 1;
+  can(C.timTheoNghia(q, { tienTo: path.join(tam, 'khong-co'), thuMuc: tam }).length === 0, 'phải rỗng');
+  can(C.timTheoNghia(q, { thuMuc: tam }).length === 0, 'thiếu tienTo phải rỗng');
+});
+await ca('gộp phiếu theo 6 số', () => {
+  const p = C.gopPhieu([{ so: 'a', hs6: '392690', diem: 2 }, { so: 'b', hs6: '392610', diem: 1 }, { so: 'c', hs6: '392690', diem: 1 }], { cap: 6 });
+  can(p[0].ma === '392690' && p[0].soCa === 2 && p[1].ma === '392610' && Math.abs(p[0].tyLe - 0.75) < 0.001, JSON.stringify(p));
+});
 await ca('ca ngược: vector lệch số ca với kho bị từ chối', () => {
   C.datLai(); C.napKho(tam);
   const tienTo = path.join(tam, 'vec-lech');
@@ -60,6 +81,12 @@ await ca('ca ngược: vector lệch số ca với kho bị từ chối', () => 
   fs.writeFileSync(`${tienTo}.json`, JSON.stringify({ n: 1, chieu: CHIEU, so: ['A1'] }));
   let loi = false; try { C.napVec(tienTo, { thuMuc: tam }); } catch { loi = true; }
   can(loi, 'phải ném lỗi');
+});
+await ca('nhúng chạy tiếp: cắt byte lẻ của lô ghi dở', () => {
+  const tep = path.join(tam, 'do-dang.vec');
+  fs.writeFileSync(tep, Buffer.alloc(CHIEU * 3 + 17));
+  can(catPhanLe(tep) === 3 && fs.statSync(tep).size === CHIEU * 3, String(fs.statSync(tep).size));
+  can(catPhanLe(path.join(tam, 'chua-co.vec')) === 0, 'tệp chưa có phải 0');
 });
 await ca('phiếu theo nghĩa và cộng phiếu', () => {
   const p = phieuNghia([{ so: 'x', hs6: '851830', diem: 0.9 }, { so: 'y', hs6: '392690', diem: 0.85 }]);
