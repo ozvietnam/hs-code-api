@@ -4,26 +4,24 @@
 
 ## 1. Nguyên tắc & Kiến trúc ([ADR-0004](decisions/0004-quy-trinh-phan-loai-chuan-6-quy-tac.md), [ADR-0016](decisions/0016-cong-du-ban-chat-buoc-0-va-pheu-hop-nhat-loai-tru.md))
 
-- **Đo & An toàn:** Báo `X/Y` theo `2/4/6/8` số, `0` ký tự phần trăm; nối đường khách bọc cờ `TẮT` (`off`), chạy `shadow` trên `Cổng thật`.
-- **Từ điển chuẩn cuối chuỗi (CEO `09/12`):** Chỉ đúc sau **`Bước 0 + Phễu 7 kênh -> Đi bậc (4 -> 6 -> 8) -> kiemVet`**; đóng băng `146` lô Hàng B.
+- **Đo & An toàn:** Báo `X/Y` theo `2/4/6/8` số, `0` ký tự phần trăm; nối đường khách bọc cờ `TẮT` (`off`), chạy `shadow` trên `Cổng thật`; mọi việc GPU trên `.131` theo `ADR-0043` (`khungGio` trống, `--ket-qua ket-qua.jsonl`, có `docKetQua` + cách chấm).
+- **Từ điển chuẩn cuối chuỗi (CEO `09/12`):** Chỉ đúc sau **`Bước 0 + Phễu 7 kênh -> Đi bậc (4 -> 6 -> 8) -> kiemVet`**; đóng băng `146` lô Hàng B. Hậu kiểm ERP `#2882/#2919` chạy tất định (`0` GPU).
 
-## 2. Đã xong trên `origin/main` (`69e9b0bf9`, `13/12/2026` — Hoàn tất Móng v2)
+## 2. Đã xong trên `origin/main` (`6434ea9a8`, `17/12/2026`)
 
 | Mảng | Độ phủ đã gộp & kiểm máy trên `main` |
 |---|---|
-| **Móng v2 & Đồ thị** | **Xong trọn (`0` PR `tra-tho`, `0` thẻ `mong-dang-lam`):** `luat-goc` **`97/97` chương** (`3.613` nút, thêm `42` nút Ch.`98` NĐ `26/2023/NĐ-CP`, `#2748`/`#2984`); `doc-mot-lan` **`97/97`** (`#1968`), `nguong` **`96/96`** (`#1966`), `liet-ke` **`96/96`** (`#1967`), `11.414/11.414` dòng `8` số (`#2856,#2862`).<br>`chot` **`96/96` chương chuẩn** (`3.149` thực thể, `#2739`/`#2979`); `vai-tro-cau.jsonl` `18` dòng S3 (`8/8` ca `#2741`, `#2976`+`#2992`, `39/39`); `soat-canh-hai-ve` **`171/171` cạnh** (`18/18` lô `#1822`, `72/72`).<br>`vet-chu-giai-2-phan-xvi.js` sau cờ `TẮT` `HS_BAT_BUOC_VET_CG2_PXVI` (`#2586`/`#2985`, `20/20`); tách `bo-di-bac/*.js <= 600` dòng (`#2971`); giữ cổng `31/12/2026` (`#2972`); sửa API (`#2973,#2974,#2980,#2981,#2983`). `#2404` giữ `mong-cho`. |
-| Bước `0` & Dữ liệu | `data/buoc-0/tu-dien/*.jsonl` (`9` miền + `6` lô `#2863` cũ + `10` lô `#2921..#2925,#2935..#2939`, `#2920`), `1.228/1.228` `tenEn`, `#2697,#2915,#2917,#2926`, `#2931` (`HS_TIEN_LE_GIU_DAU`), `#2944` |
-| **`5` Đạo CF (`CF-1 -> CF-5`)** | `CF-1..CF-4` (`#2910,#2913,#2916,#2918` `fdd49ad17`), `CF-5` `#2932` (`3b1595c9b`, `oz-b0-tra`, [`yeu-cau-2026-12-09-cam-phich-oz-b0-tra-song-song.md`](viec/yeu-cau-2026-12-09-cam-phich-oz-b0-tra-song-song.md)); `.131` `bundleSha 43f811d7...`, `198/200`, `32/32` |
-| `P1a` & `P1b` | `.120` `3/3` `shadow` (`#2874..#2907`), `bo-di-bac.js` (`#2879`); `5060-agy` gộp `15` PR `#1830` (`0` đổi `SHA-256`: #2929..#2930, #2933..#2934, #2940..#2943, #2945..#2951); `P1b` `S5` (`#2908,#2911`) |
-| `P2` & `P3` | `tu-dien-chuan-dau-ra.js` + `ngu-dem.js` (`#2897,#2901,#2905`), hậu kiểm `ERP` 2 trục (`#2882,#2884,#2919`), `KTSTQ` (`#2693`), `PLHQ` (`#2778`) |
+| **Móng v2 & Đồ thị** | **Xong trọn (`97/97` `luat-goc` `3.613` nút, `96/96` `chot`/`nguong`/`liet-ke`, `11.414/11.414` dòng `8` số):** `#1966..#1968`, `#2739/#2979` (`3.149` thực thể `chot`), `#2741/#2976/#2992`, `#2748/#2984` (Ch.`98`), `#2586/#2985` (`HS_BAT_BUOC_VET_CG2_PXVI`), `#1822` (`171/171` cạnh). `#2404` giữ `mong-cho`. |
+| **Ghép chuỗi & Bước `0`** | Đã gộp G10–G14 (`#3170`), `#3116` (`#3120..#3130`), `#3114` (`#3115`), `#3145/#3149`, `#3144/#3152`, `#3108/#3109`. Đã xong `#2975` & `#2982`. |
+| **Pháp lý & Chính sách** | Đồng bộ `oz-wiki-plhq 1.10.0` (`#3164`, `#3169`, `#3171`), khung KTCN NĐ `37/2026` + `113` văn bản (`#3141`), hóa chất CAS NĐ `24/26/2026` (`#3138`). |
+| **`5` Đạo CF & Dạy tại nhà** | `ADR-0022` Đạo 2+4 & `--do-cpu`/`--tep-goi` (`#3132..#3160`). `.131` đã `XONG` `#7` (`9.226` Phần A) & `#8` (`1.692` ca `#3057`); đang chờ `#30` (`3099-cham-cheo-qwen4-9226`). |
 
 ## 3. Thứ tự ưu tiên `P1 -> P4` & Phân bổ trạm (`A ∩ B = ∅`)
 
 | Ưu tiên | Việc trọng tâm kế tiếp | Trạm |
 |---|---|---|
-| **`P1`** | **`P1a`:** `.120` thu `3` luồng `shadow` tới `2026-12-14` (`/api/admin/xet-moc-bong-p1a`); `5060-agy` tiếp `#1830` & chốt `oz-b0-tra` `.120`.<br>**`P1b`:** Theo dõi bóng `S5`; đo cờ `HS_BAT_BUOC_VET_CG2_PXVI` trên `.120`. | `QT` (`.120`), `5060-agy`<br>`gpu-nha-agy` |
-| **`P2`** | Hậu kiểm tờ khai `ERP` 2 trục bằng công cụ `#2919` (`#2885`). | `hitachi-agy`, `mac-agy`, `5060-agy` |
-| **`P3`** | Giữ cổng vách đá `31/12/2026` (`174/2025/NĐ-CP`, `43/2026/NQ-CP`). | `gpu-nha-agy` / `PLHQ` |
-| **`P4` & CF** | `.131` nạp rải `4` ngày `D1` ([`yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md`](viec/yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md), `tk2 = oz-hs-luat-thu`) rồi mở Worker; đóng băng `146` lô Hàng B. | `QT` (`.131`), `mac-agy`, `La Hán × NLM` |
+| **`P1` (`.131` & `#3057/#3099`)** | Chạy `#30` (`72g` chấm chéo `9.226` dòng) + sinh bù `7` nhóm thiếu/ca `SAI` -> dữ liệu R3 (`#3131`); gộp `#3159/#3163` để chạy `3057-lo-1-g14` trên `16g`; rà lỗi MCP (`#3143..#3151`) & `#3080` (`#3161`). | `mac-agy`, `gpu-nha-agy`, `QT` (`.131`) |
+| **`P2` (CF & `.120`)** | Vận hành `5` Đạo CF / Đạo 6 (`#3122/#3133/#3157`), bóng `HS_BONG_TRI_THUC_E_A` (xét `22/12`), nâng bản `.120` (`#3119`, hạn `25/12`) & `#3127` (`#3158/#3166`). | `QT` (`.120`/`.131`), `5060-agy`, `claude` |
+| **`P3` & `P4`** | Giữ cổng vách đá `31/12/2026` (`#3058/#3064`); mở rộng dữ liệu `PLHQ` + nạp có chọn lọc (`#3123/#3125/#3126`); đóng băng `146` lô Hàng B. | `PLHQ`, `mac-agy`, `La Hán × NLM` |
 
 > Lịch sử trước `08/12/2026`: [`lich-su/roadmap-chi-tiet-2026-12-07.md`](lich-su/roadmap-chi-tiet-2026-12-07.md).
