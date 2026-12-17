@@ -62,6 +62,15 @@ await ca('tìm theo nghĩa: boQua bỏ ca đứng đầu mà vẫn trả đủ k
   can(C.timTheoNghia(q, { tienTo, thuMuc: tam, k: 0 }).length === 0, 'k=0 phải rỗng');
   can(C.timTheoNghia(q, { tienTo, thuMuc: tam, k: -3 }).length === 0, 'k âm phải rỗng');
   can(C.timTheoNghia(new Float32Array(CHIEU), { tienTo, thuMuc: tam }).length === 0, 'qVec bằng 0 phải rỗng');
+  can(C.timTheoNghia(null, { tienTo, thuMuc: tam }).length === 0, 'qVec null phải rỗng');
+  const ngan = new Float32Array(10); ngan[0] = 1;
+  can(C.timTheoNghia(ngan, { tienTo, thuMuc: tam }).length === 0, 'qVec ngắn hơn chiều phải rỗng');
+  const dai = new Float32Array(CHIEU + 5); dai[0] = 1;
+  can(C.timTheoNghia(dai, { tienTo, thuMuc: tam }).length === 0, 'qVec dài hơn chiều phải rỗng');
+  const nan = new Float32Array(CHIEU); nan[0] = 1; nan[1] = Number.NaN;
+  can(C.timTheoNghia(nan, { tienTo, thuMuc: tam }).length === 0, 'qVec chứa NaN phải rỗng');
+  const tot = C.timTheoNghia(q, { tienTo, thuMuc: tam, k: 3 });
+  can(tot.every((x) => Number.isFinite(x.diem)), 'điểm phải hữu hạn');
 });
 await ca('ca ngược: chưa dựng tệp vector thì trả rỗng, không ném ENOENT', () => {
   C.datLai();
