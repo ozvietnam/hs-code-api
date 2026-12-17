@@ -484,6 +484,83 @@ export function rapViDuDayTuPhanA({
   return { outDir, cacBanGhi, manifest };
 }
 
+/** Đọc tệp JSONL kết quả chấm chéo khác họ (bỏ qua dòng cuối bị cắt dở; giữ kết luận mới nhất mỗi id). */
+export function docBanDoChamCheo(chamCheoPath) {
+  const abs = path.resolve(String(chamCheoPath || ''));
+  if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
+    const err = new Error(`Không tìm thấy tệp chấm chéo JSONL: ${abs}`);
+    err.exitCode = 2;
+    throw err;
+  }
+  const map = new Map();
+  let soDongCatDo = 0;
+  for (const raw of fs.readFileSync(abs, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    try {
+      const obj = JSON.parse(line);
+      if (obj && typeof obj.id === 'string' && obj.id.trim()) {
+        map.set(obj.id.trim(), obj);
+      }
+    } catch {
+      soDongCatDo += 1;
+    }
+  }
+  return { abs, map, soDongCatDo };
+}
+
+/** Chỉ giữ các dòng có ketLuan === 'DAT' từ giám khảo khác họ trước khi ráp R3 (#3099). */
+export function locTheoChamCheo(rowsDatCong, mapChamCheo) {
+  const dongGiu = [];
+  const thongKe = {
+    tongTruocLoc: rowsDatCong.length,
+    soDat: 0,
+    soSai: 0,
+    soMoHo: 0,
+    chuaCham: 0,
+    theoLoai: {
+      DIEN_HINH: { dat: 0, sai: 0, moHo: 0, chuaCham: 0 },
+      DE_NHAM: { dat: 0, sai: 0, moHo: 0, chuaCham: 0 },
+    },
+    mauBiLoai: [],
+  };
+  for (const row of rowsDatCong) {
+    const kLoai = row.loai === 'DE_NHAM' ? 'DE_NHAM' : 'DIEN_HINH';
+    const oLoai = thongKe.theoLoai[kLoai];
+    const cc = mapChamCheo.get(row.id);
+    if (!cc) {
+      thongKe.chuaCham += 1;
+      oLoai.chuaCham += 1;
+      continue;
+    }
+    const kl = String(cc.ketLuan || '').toUpperCase();
+    if (kl === 'DAT') {
+      thongKe.soDat += 1;
+      oLoai.dat += 1;
+      dongGiu.push(row);
+    } else {
+      if (kl === 'SAI') {
+        thongKe.soSai += 1;
+        oLoai.sai += 1;
+      } else {
+        thongKe.soMoHo += 1;
+        oLoai.moHo += 1;
+      }
+      if (thongKe.mauBiLoai.length < 20) {
+        thongKe.mauBiLoai.push({
+          id: row.id,
+          nhom4: row.nhom4,
+          loai: row.loai,
+          ketLuan: kl || 'KHONG_RO',
+          nhomDeNghi: cc.nhomDeNghi || '',
+          lyDo: cc.lyDo || '',
+        });
+      }
+    }
+  }
+  return { dongGiu, thongKe };
+}
+
 function phanTichThamSo(argv) {
   const layGiaTri = (cacTen) => {
     for (const ten of cacTen) {
@@ -495,10 +572,12 @@ function phanTichThamSo(argv) {
     return null;
   };
   const vao = layGiaTri(['vao', 'tu-phan-a']);
+  const tepChamCheo = layGiaTri(['tep-cham-cheo', 'cham-cheo']);
   const nguongRaw = layGiaTri(['nguong-giong']);
   const xuatDay = layGiaTri(['xuat-day']);
   return {
     vao,
+    tepChamCheo,
     nguongGiong: nguongRaw != null ? Number(nguongRaw) : 0.70,
     xuatDay,
     json: argv.includes('--json'),
@@ -525,9 +604,17 @@ if (laMain) {
       nguongGiong: opts.nguongGiong,
       chiMucBoThu,
     });
-    const kqThuHang = await doPhanBoThuHang(kqKiem.dongDat);
+    let rowsChoRap = kqKiem.dongDat;
+    let chamCheoThongKe = null;
+    if (opts.tepChamCheo) {
+      const { map, soDongCatDo } = docBanDoChamCheo(opts.tepChamCheo);
+      const kqLoc = locTheoChamCheo(kqKiem.dongDat, map);
+      rowsChoRap = kqLoc.dongGiu;
+      chamCheoThongKe = { ...kqLoc.thongKe, soDongCatDo };
+    }
+    const kqThuHang = await doPhanBoThuHang(rowsChoRap);
     const kqRap = rapViDuDayTuPhanA({
-      rowsDatCong: kqKiem.dongDat,
+      rowsDatCong: rowsChoRap,
       thuTuDocTheoId: kqThuHang.thuTuDocTheoId,
       chiMucBoThu,
       xuatDay: opts.xuatDay,
@@ -544,6 +631,7 @@ if (laMain) {
       soTruot: kqKiem.soTruot,
       demLyDo: kqKiem.demLyDo,
       thongKeDoGiong: kqKiem.thongKeDoGiong,
+      ...(chamCheoThongKe ? { chamCheo: chamCheoThongKe } : {}),
       phanBoThuHang: {
         tong: kqThuHang.tong,
         phanBo: kqThuHang.phanBo,
@@ -561,6 +649,13 @@ if (laMain) {
         `kiem-va-rap-phan-a-3099: tongDong=${baoCao.tongDong} dat=${baoCao.soDat} truot=${baoCao.soTruot} ` +
         `thuHang=${JSON.stringify(baoCao.phanBoThuHang.phanBo)} rapViDu=${baoCao.rapG10.tongViDu}`,
       );
+      if (chamCheoThongKe) {
+        console.log(
+          `  chamCheo: truoc=${chamCheoThongKe.tongTruocLoc} -> giuDAT=${chamCheoThongKe.soDat} ` +
+          `(SAI=${chamCheoThongKe.soSai}, MO_HO=${chamCheoThongKe.soMoHo}, chuaCham=${chamCheoThongKe.chuaCham}, ` +
+          `DE_NHAM=${JSON.stringify(chamCheoThongKe.theoLoai.DE_NHAM)})`,
+        );
+      }
       console.log(`  demLyDo=${JSON.stringify(baoCao.demLyDo)}`);
       console.log(`  doGiong(chiDongDat)=${JSON.stringify(baoCao.thongKeDoGiong.chiDongDat)}`);
       if (baoCao.outDir) {
