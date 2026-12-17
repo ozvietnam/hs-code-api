@@ -459,6 +459,38 @@ await test('9. ADR-0043: do-hoi-thoai giu nguyen mac dinh (khong gay moc 235/531
       temperature: 0.1,
       repeatPenalty: 1.1,
     });
+
+    // Edge case 1: OZ_GPU_URL co duoi /v1 van phai gui /api/chat khi bat --cong-gpu-api-chat.
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}/v1`;
+    const tkV1Suffix = {};
+    const goiV1Suffix = await taoGoiMoHinhMacDinh('qwen3.5:9b', tkV1Suffix, {
+      congGpuApiChat: true,
+      repeatPenalty: 1.1,
+    });
+    await goiV1Suffix([{ role: 'user', content: 'hi' }]);
+    assert.equal(seen[seen.length - 1].url, '/api/chat');
+    assert.equal(seen[seen.length - 1].body.options.repeat_penalty, 1.1);
+    assert.equal(tkV1Suffix.thamSoGui.endpoint, '/api/chat');
+    assert.equal(tkV1Suffix.thamSoGui.repeatPenalty, 1.1);
+
+    // Edge case 2: --cong-gpu-api-chat thieu OZ_GPU_URL phai bao loi thay vi roi ve /v1/chat/completions.
+    xoaEnv();
+    process.env.OZ_9ROUTER_BASE_URL = `http://127.0.0.1:${port}/v1`;
+    process.env.OZ_9ROUTER_API_KEY = 'sk-test';
+    await assert.rejects(
+      () => taoGoiMoHinhMacDinh('qwen3.5:9b', {}, { congGpuApiChat: true }),
+      /OZ_GPU_URL/,
+    );
+
+    // Edge case 3: tep JSONL tron dong cu thieu thamSoGui voi dong moi co thamSoGui -> tronThamSoGui=true.
+    const tepTron = path.join(tmpDir, 'tron.jsonl');
+    const dongCu = JSON.stringify({ id: 'old-1', trangThai: 'chotDung', chotDung: 1 });
+    const dongMoi = fs.readFileSync(tepApiChat, 'utf8').trim().split('\n')[0];
+    fs.writeFileSync(tepTron, `${dongCu}\n${dongMoi}\n`, 'utf8');
+    const tongTron = tongHopKetQuaJsonl(tepTron);
+    assert.equal(tongTron.tronThamSoGui, true);
+    assert.equal(tongTron.soDongThieuThamSoGui, 1);
+    assert.equal(tongTron.thamSoGui, undefined);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
     await new Promise((r) => srv.close(r));

@@ -1381,19 +1381,25 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {
       : 400;
     const chongLapNum = Number(tuyChon?.repeatPenalty);
     const repeatPenaltyGui = Number.isFinite(chongLapNum) && chongLapNum > 0 ? chongLapNum : null;
-    const dungApiChat = Boolean(tuyChon?.congGpuApiChat && dungGpuUrl);
+    const batApiChat = Boolean(tuyChon?.congGpuApiChat);
+    if (batApiChat && !dungGpuUrl) {
+      throw new Error('--cong-gpu-api-chat can bien moi truong OZ_GPU_URL');
+    }
+    const dungApiChat = Boolean(batApiChat && dungGpuUrl);
     if (repeatPenaltyGui != null && !dungApiChat) {
       throw new Error('--chong-lap (repeat_penalty) chi co hieu luc khi dung --cong-gpu-api-chat (/api/chat); /v1/chat/completions bo qua tham so nay');
     }
+    const rawGpuUrl = String(process.env.OZ_GPU_URL || '').trim().replace(/\/+$/, '');
+    const gpuRootUrl = rawGpuUrl.replace(/(?:\/api\/chat|\/v1\/chat\/completions|\/chat\/completions|\/v1)$/i, '');
     const target = dungApiChat
-      ? xacDinhEndpointGpu(String(process.env.OZ_GPU_URL || '').trim().replace(/\/+$/, ''))
+      ? xacDinhEndpointGpu(gpuRootUrl)
       : { url: `${baseUrl}/chat/completions`, mode: 'openai' };
     const thamSoGui = {
       cheDo: target.mode,
       endpoint: target.mode === 'ollama' ? '/api/chat' : '/v1/chat/completions',
       maxTokens: maxTokensGui,
       temperature: 0.1,
-      ...(repeatPenaltyGui != null ? { repeatPenalty: repeatPenaltyGui } : {}),
+      ...(target.mode === 'ollama' && repeatPenaltyGui != null ? { repeatPenalty: repeatPenaltyGui } : {}),
     };
     if (thongKe) thongKe.thamSoGui = thamSoGui;
 
@@ -3576,11 +3582,14 @@ export function tongHopKetQuaJsonl(filePath) {
   };
   const dsMoHinh = new Set();
   const mapThamSoGui = new Map();
+  let soDongThieuThamSoGui = 0;
   for (const r of theoId.values()) {
     const n = (k) => (Number.isFinite(Number(r[k])) ? Number(r[k]) : 0);
     if (typeof r.moHinh === 'string' && r.moHinh.trim()) dsMoHinh.add(r.moHinh.trim());
     if (r.thamSoGui && typeof r.thamSoGui === 'object') {
       mapThamSoGui.set(JSON.stringify(r.thamSoGui), r.thamSoGui);
+    } else {
+      soDongThieuThamSoGui += 1;
     }
     const tt = String(r.trangThai || 'khac');
     tong.theoTrangThai[tt] = (tong.theoTrangThai[tt] || 0) + 1;
@@ -3606,6 +3615,7 @@ export function tongHopKetQuaJsonl(filePath) {
   }
   const cacThamSoGui = [...mapThamSoGui.values()];
   const cacMoHinh = [...dsMoHinh];
+  const tronThamSoGui = cacThamSoGui.length > 1 || (cacThamSoGui.length >= 1 && soDongThieuThamSoGui > 0);
   const dat = tong.chotSai === 0
     && tong.treo === 0
     && tong.cauThamChieu === 0
@@ -3614,8 +3624,10 @@ export function tongHopKetQuaJsonl(filePath) {
     dat,
     ...tong,
     ...(cacMoHinh.length ? { cacMoHinh } : {}),
-    ...(cacThamSoGui.length === 1 ? { thamSoGui: cacThamSoGui[0] } : {}),
+    ...(cacThamSoGui.length === 1 && !tronThamSoGui ? { thamSoGui: cacThamSoGui[0] } : {}),
     ...(cacThamSoGui.length ? { cacThamSoGui } : {}),
+    ...(soDongThieuThamSoGui > 0 ? { soDongThieuThamSoGui } : {}),
+    ...(tronThamSoGui ? { tronThamSoGui: true } : {}),
   };
 }
 
@@ -3632,8 +3644,8 @@ if (laMain) {
       if (tong.cacMoHinh?.length || tong.cacThamSoGui?.length) {
         console.log(`moHinh=${(tong.cacMoHinh || []).join(',')} | thamSoGui=${JSON.stringify(tong.thamSoGui || tong.cacThamSoGui || [])}`);
       }
-      if ((tong.cacThamSoGui?.length || 0) > 1) {
-        console.log(`CANH BAO: tep JSONL tron ${tong.cacThamSoGui.length} cau hinh thamSoGui khac nhau, khong nen gop so thang.`);
+      if (tong.tronThamSoGui) {
+        console.log(`CANH BAO: tep JSONL tron ${tong.cacThamSoGui.length} cau hinh thamSoGui khac nhau (thieu=${tong.soDongThieuThamSoGui || 0}), khong nen gop so thang.`);
       }
       console.log(`chotSai=${tong.chotSai} | treo=${tong.treo} | cauThamChieu=${tong.cauThamChieu} | duKienKhongBangChung=${tong.duKienKhongBangChung}`);
       console.log(`chotDung=${tong.chotDung} | coDieuKienChua=${tong.coDieuKienChua} | coDieuKienLot=${tong.coDieuKienLot} | chuyenGia=${tong.chuyenGia} | thuLai=${tong.thuLai}`);
