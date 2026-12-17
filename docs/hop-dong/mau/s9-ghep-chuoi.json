@@ -1132,6 +1132,180 @@
         "loiRa": "CHUYEN_GIA",
         "lyDo": "BAC_NHOM_NHAN_DANG"
       }
+    },
+    {
+      "id": "gc-26",
+      "ten": "G14: khách chọn nhóm khác chương với nhóm đầu cửa sổ -> máy hỏi xác nhận đúng hai nhóm, cửa sổ sống là hai nhóm đó",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "xacNhanLechChuong": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_4016",
+            "loiKhach": "Mô tả thứ hai"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8484|4016"
+        ]
+      }
+    },
+    {
+      "id": "gc-27",
+      "ten": "G14: khách giữ lựa chọn cũ ở câu xác nhận -> đi theo nhóm đó như G10",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "xacNhanLechChuong": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_4016",
+            "loiKhach": "Mô tả thứ hai"
+          },
+          {
+            "khoa": "nhanDangNhom:8484|4016",
+            "giaTri": "NHOM_4016",
+            "loiKhach": "Mô tả thứ hai"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "4016",
+        "coLapBang": "KHACH_NHAN_DANG",
+        "loiRa": "DUNG_HOI"
+      }
+    },
+    {
+      "id": "gc-28",
+      "ten": "G14: khách đổi sang nhóm đầu ở câu xác nhận -> đi theo nhóm đầu",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "xacNhanLechChuong": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_4016",
+            "loiKhach": "Mô tả thứ hai"
+          },
+          {
+            "khoa": "nhanDangNhom:8484|4016",
+            "giaTri": "NHOM_8484",
+            "loiKhach": "Mô tả thứ nhất"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_6_8",
+        "nhom4": "8484",
+        "coLapBang": "KHACH_NHAN_DANG",
+        "loiRa": "DUNG_HOI"
+      }
+    },
+    {
+      "id": "gc-29",
+      "ten": "G14: khách nói không mô tả nào ở câu xác nhận -> loại cả hai, hỏi nhận dạng trên phần còn lại của cửa sổ",
+      "dauVao": {
+        "loiMoDau": "Phốt làm kín dầu NOK",
+        "thuTuDoc": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422",
+          "8479",
+          "8451"
+        ],
+        "nhanDangNhom": true,
+        "xacNhanLechChuong": true,
+        "traLoi": [
+          {
+            "khoa": "nhanDangNhom:8484|4016|8487|8482|8422",
+            "giaTri": "NHOM_4016",
+            "loiKhach": "Mô tả thứ hai"
+          },
+          {
+            "khoa": "nhanDangNhom:8484|4016",
+            "giaTri": "KHONG_MO_TA_NAO",
+            "loiKhach": "Không mô tả nào ở trên đúng"
+          }
+        ]
+      },
+      "kyVong": {
+        "chang": "BAC_4",
+        "docDau": [
+          "8484",
+          "4016",
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "soLanTruot": 0,
+        "conSong": [
+          "8487",
+          "8482",
+          "8422"
+        ],
+        "biLoai": [
+          "4016",
+          "8484"
+        ],
+        "loiRa": "DUNG_HOI",
+        "cauHoi": [
+          "nhanDangNhom:8487|8482|8422"
+        ]
+      }
     }
   ],
   "phanChung": [

@@ -2205,6 +2205,7 @@ async function chayDoHoiThoaiMotLan({
       let duKienGui = phanHoi.duKien || [];
       const daHoiTruocLuot = Number(soCa?.luotHoi?.daHoi) || 0;
       const daMienMoTruocLuot = Boolean(soCa?.luotHoi?.daMienLuotHoiMo);
+      const soMienXacNhanTruoc = Number(soCa?.luotHoi?.soMienXacNhan) || 0;
       const loaiLuotHoiCa = phanLoaiLuotHoi(cauHoi);
       if (tatKiemBangChung && cauHoi.length > 0) {
         const c0 = cauHoi[0];
@@ -2236,8 +2237,10 @@ async function chayDoHoiThoaiMotLan({
       }
       const daHoiSauLuot = Number(soCa?.luotHoi?.daHoi) || 0;
       const vuaMienCauMo = Boolean(soCa?.luotHoi?.daMienLuotHoiMo) && !daMienMoTruocLuot;
-      if (daHoiSauLuot > daHoiTruocLuot || vuaMienCauMo) {
-        if (!vuaMienCauMo) {
+      // G14 (#3057): câu xác nhận lệch chương được miễn tính lượt vẫn là một lượt khách thật sự trả lời, ghi vào lịch sử lượt.
+      const vuaMienXacNhan = (Number(soCa?.luotHoi?.soMienXacNhan) || 0) > soMienXacNhanTruoc;
+      if (daHoiSauLuot > daHoiTruocLuot || vuaMienCauMo || vuaMienXacNhan) {
+        if (!vuaMienCauMo && !vuaMienXacNhan) {
           if (loaiLuotHoiCa === 'cayBieu') daDungCay += 1;
           else daDungDau += 1;
         }

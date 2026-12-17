@@ -112,7 +112,19 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
       them('CAU_KHONG_HOP_LE');
     }
   }
-  for (const c of cauGui.filter(laNhanDang)) {
+  for (const c of cauGui.filter((x) => laNhanDang(x) && x.lyDoHoi === 'XAC_NHAN_LECH_CHUONG')) {
+    // G14: câu xác nhận đưa đúng hai nhóm còn sống (mỗi nhóm một lựa chọn giữ riêng nhóm đó, có nhãn và căn cứ); "không mô tả nào"
+    // đứng cuối và giữ đúng các nhóm còn sống khác của cửa sổ rồi tới các nhóm chờ xét.
+    const lc = mang(c.luaChon);
+    const khong = lc.filter((o) => String(o.value) === 'KHONG_MO_TA_NAO');
+    const nhom = lc.filter((o) => String(o.value) !== 'KHONG_MO_TA_NAO').map((o) => ({ ma: String(o.value).replace(/^NHOM_/, ''), o }));
+    const haiNhom = nhom.map((x) => x.ma);
+    const dungNhom = nhom.length === 2 && nhom.every((x) => conSong.includes(x.ma) && mang(x.o.giu).map(String).join() === x.ma && String(x.o.labelVi || '').trim());
+    const giuKhong = [...conSong.filter((m) => !haiNhom.includes(m)), ...mang(g.choXet).map(String)];
+    const dungKhong = khong.length === 1 && lc.at(-1) === khong[0] && JSON.stringify(mang(khong[0].giu).map(String)) === JSON.stringify(giuKhong);
+    if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || mang(c.canCuCau).length !== 2 || !dungNhom || !dungKhong) them('CAU_KHONG_HOP_LE');
+  }
+  for (const c of cauGui.filter((x) => laNhanDang(x) && x.lyDoHoi !== 'XAC_NHAN_LECH_CHUONG')) {
     const choXet = mang(g.choXet).map(String);
     const lc = mang(c.luaChon);
     const khong = lc.filter((o) => String(o.value) === 'KHONG_MO_TA_NAO');
@@ -166,6 +178,7 @@ async function chayKichBan(m) {
     ...(m.dauVao.nhanDangNhom === true ? { nhanDangNhom: true } : {}),
     ...(m.dauVao.xacNhanMotNhom === true ? { xacNhanMotNhom: true } : {}),
     ...(m.dauVao.loiThoatCayBieu === true ? { loiThoatCayBieu: true } : {}),
+    ...(m.dauVao.xacNhanLechChuong === true ? { xacNhanLechChuong: true } : {}),
     ...(m.dauVao.hoiMoBuoc0 === true ? { hoiMoBuoc0: true } : {}),
     ...(m.dauVao.hoiMoNgayKhiKhongNghia === true ? { hoiMoNgayKhiKhongNghia: true } : {}),
   };
@@ -221,6 +234,7 @@ kiem('có kịch bản quy tắc G8: câu cùng chữ được áp theo câu đ�
 kiem('có kịch bản quy tắc G10 và G11: hỏi nhận dạng, khách chọn nhóm, khách nói không mô tả nào, khách không rõ, và hạ chốt thành có điều kiện', ['gc-13', 'gc-14', 'gc-15', 'gc-16', 'gc-17', 'gc-18'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true)) && ['G10', 'G11', 'nhanDangNhom', '--nhan-dang-nhom', 'NHOM_DO_KHACH_NHAN_DANG', 'MAU_THUAN_NHAN_DANG_NHOM', 'lib/tri-thuc/dau-doc-cau-hoi/nhan-dang-nhom.js'].every((t) => kheUoc.includes(t)));
 kiem('có kịch bản quy tắc G12: hỏi câu mở Bước 0 khi không nhận ra cửa sổ đầu, tính lại thứ tự đọc vẫn loại nhóm đã gạt, và hạ đường khi khách không rõ', ['gc-21', 'gc-22', 'gc-23'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true && m.dauVao.hoiMoBuoc0 === true)) && ['G12', 'hoiMoBuoc0', '--hoi-mo-buoc-0', '--hoi-mo-ngay-khi-khong-nghia', 'lib/tri-thuc/buoc-0-hieu-hang.js'].every((t) => kheUoc.includes(t)));
 kiem('có kịch bản quy tắc G13: lối thoát câu cây biểu đầu tiên dưới nhóm nhận dạng, mở lại cửa sổ khi còn lượt và chuyển chuyên gia khi hết lượt', ['gc-24', 'gc-25'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true && m.dauVao.loiThoatCayBieu === true)) && ['G13', 'loiThoatCayBieu', '--loi-thoat-cay-bieu', 'KHONG_MUC_NAO_DUNG', 'BAC_NHOM_NHAN_DANG'].every((t) => kheUoc.includes(t)));
+kiem('có kịch bản quy tắc G14: khách chọn nhóm khác chương thì hỏi xác nhận hai nhóm, giữ lựa chọn, đổi sang nhóm đầu, gạt cả hai', ['gc-26', 'gc-27', 'gc-28', 'gc-29'].every((id) => mau.some((m) => m.id === id && m.dauVao.nhanDangNhom === true && m.dauVao.xacNhanLechChuong === true)) && ['G14', 'xacNhanLechChuong', '--xac-nhan-lech-chuong', 'XAC_NHAN_LECH_CHUONG', 'mienLuotXacNhan'].every((t) => kheUoc.includes(t)));
 kiem('mỗi mã vi phạm có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));
 
 // ── Chặng 2: chạy mô-đun thật theo kịch bản mẫu ─────────────────────────────────────────────────────────

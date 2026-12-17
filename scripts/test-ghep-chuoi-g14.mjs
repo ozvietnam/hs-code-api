@@ -76,6 +76,52 @@ kiem('khách chọn nhóm cùng chương với nhóm đầu: đi theo ngay, khô
 const dau = await luot(traLoi(a1.soCa, K1, 'NHOM_8484', 'Mô tả thứ nhất'), BAT);
 kiem('khách chọn đúng nhóm đầu: đi theo ngay, không hỏi lại', dau.soCa.ghepChuoi.nhom4 === '8484' && !dau.loiRa.cauHoi?.some((c) => c.lyDoHoi === G.LY_DO_XAC_NHAN_LECH_CHUONG));
 
+// ── Ba ca tái hiện của kiểm toán #3170 ──
+// (1) Khách gạt cả hai nhóm ở câu xác nhận rồi đi tới mã của nhóm còn lại: hạ chốt có điều kiện, không báo mâu thuẫn.
+{
+  const T3 = ['8484', '4016', '8487'];
+  const l3 = (soCa) => G.chayMotLuotGhepChuoi(soCa, { lapCacTruongHop: gia(T3), ...BAT });
+  const k1 = ND.khoaNhanDang(T3);
+  let r = await l3(traLoi(mo(), k1, 'NHOM_4016', 'Mô tả thứ hai'));
+  kiem('(1) cửa sổ ba nhóm: chọn nhóm khác chương thì hỏi xác nhận', r.loiRa.cauHoi?.[0]?.khoa === K2);
+  r = await l3(traLoi(r.soCa, K2, ND.KHONG_MO_TA_NAO, 'Không mô tả nào ở trên đúng'));
+  for (let i = 0; i < 6 && r.loiRa.loai === 'DUNG_HOI'; i += 1) {
+    const q = r.loiRa.cauHoi[0];
+    const o = q.luaChon.find((x) => (x.giu || []).some((g) => String(g).replace('bieu:', '').startsWith('8487'))) || q.luaChon[0];
+    r = await l3(traLoi(r.soCa, q.khoa, o.value, String(o.labelVi || o.value)));
+  }
+  kiem('(1) sau khi gạt cả hai ở câu xác nhận, đi tiếp nhóm 8487 và không báo MAU_THUAN_NHAN_DANG_NHOM', r.soCa.ghepChuoi.nhom4 === '8487' && r.loiRa.lyDo !== 'MAU_THUAN_NHAN_DANG_NHOM' && (r.loiRa.loai !== 'CO_DIEU_KIEN' || ['NHOM_DO_KHACH_NHAN_DANG', 'HET_LUOT_HOI', 'KHONG_CON_CAU_HOI'].includes(r.loiRa.lyDo)), JSON.stringify({ loai: r.loiRa.loai, lyDo: r.loiRa.lyDo, nhom4: r.soCa.ghepChuoi.nhom4 }));
+}
+// (2) Khách đổi sang nhóm đầu ở câu xác nhận rồi bác ở câu cây biểu đầu tiên (G13): mở lại phần còn lại của cửa sổ.
+{
+  const O13 = { ...BAT, loiThoatCayBieu: true, xacNhanMotNhom: true };
+  const l13 = (soCa) => G.chayMotLuotGhepChuoi(soCa, { lapCacTruongHop: gia(PHOT), ...O13 });
+  let r = await l13(traLoi(mo(), K1, 'NHOM_4016', 'Mô tả thứ hai'));
+  r = await l13(traLoi(r.soCa, K2, 'NHOM_8484', 'Mô tả thứ nhất'));
+  const qCay = r.loiRa.cauHoi?.[0];
+  kiem('(2) đổi sang nhóm đầu: sang câu cây biểu dưới nhóm đó', r.soCa.ghepChuoi.nhom4 === '8484' && qCay && String(qCay.khoa).includes('8484'));
+  r = await l13(traLoi(r.soCa, qCay.khoa, 'KHONG_MUC_NAO_DUNG', 'Không mục nào đúng với hàng của tôi'));
+  const qMoLai = r.loiRa.cauHoi?.[0];
+  kiem('(2) bác nhóm vừa đổi sang ở cây biểu: không báo mâu thuẫn, hỏi nhận dạng lại trên phần còn lại của cửa sổ (không còn 8484)', r.loiRa.lyDo !== 'MAU_THUAN_NHAN_DANG_NHOM' && r.soCa.ghepChuoi.chang === 'BAC_4' && qMoLai && ND.laKhoaNhanDang(qMoLai.khoa) && !qMoLai.khoa.includes('8484') && qMoLai.khoa.includes('4016'), JSON.stringify({ loai: r.loiRa.loai, lyDo: r.loiRa.lyDo, khoa: qMoLai?.khoa }));
+}
+// (3) Nhóm đầu cửa sổ đã bị một dữ kiện S8 loại: câu xác nhận lấy nhóm đứng đầu trong số nhóm CÒN ĐỨNG, và đúng khế ước G10.
+{
+  const m0 = moSoCa({ maLuot: 't', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Thép cán phẳng phủ mạ kẽm' });
+  const s0 = nhanTraLoi(m0, { loiKhach: 'đã phủ mạ', duKien: [{ khoa: 'truc:PHU_MA', giaTri: 'DA_PHU_MA', bangChung: { loai: 'TIEN_TRI' } }] });
+  // Dữ kiện phủ mạ loại 7208 và 7209. Thứ tự đọc 7208 đứng đầu: nhóm còn đứng đầu là 3926, trùng nhóm khách chọn, nên không hỏi lại.
+  const TA = ['7208', '3926', '7209', '7210', '7212'];
+  const rA = await G.chayMotLuotGhepChuoi(traLoi(s0, ND.khoaNhanDang(TA), 'NHOM_3926', 'Mô tả thứ hai'), { lapCacTruongHop: gia(TA), ...BAT });
+  kiem('(3a) nhóm đầu bị dữ kiện loại, nhóm còn đứng đầu trùng nhóm khách chọn: không hỏi lại, không mời nhóm 7208', !rA.loiRa.cauHoi?.some((c) => c.lyDoHoi === G.LY_DO_XAC_NHAN_LECH_CHUONG) && rA.soCa.ghepChuoi.nhom4 === '3926');
+  // Thứ tự đọc 7208, 7210, 3926: nhóm còn đứng đầu là 7210 (khác chương), câu xác nhận là [7210, 3926], không có 7208.
+  const TB = ['7208', '7210', '3926', '7209', '7212'];
+  const rB = await G.chayMotLuotGhepChuoi(traLoi(s0, ND.khoaNhanDang(TB), 'NHOM_3926', 'Mô tả thứ ba'), { lapCacTruongHop: gia(TB), ...BAT });
+  const q = rB.loiRa.cauHoi?.[0];
+  const conSong = rB.soCa.ungVien.conSong.map(String);
+  const choXet = (rB.soCa.ghepChuoi.choXet || []).map(String);
+  kiem('(3b) câu xác nhận lấy nhóm còn đứng đầu (7210), không mời lại 7208 đã bị dữ kiện loại', q && q.lyDoHoi === G.LY_DO_XAC_NHAN_LECH_CHUONG && q.khoa === ND.khoaNhanDang(['7210', '3926']), q?.khoa);
+  kiem('(3b) câu xác nhận đúng khế ước G14: hai nhóm đều còn sống, "không mô tả nào" giữ các nhóm còn sống khác rồi tới nhóm chờ xét', q && ['7210', '3926'].every((m) => conSong.includes(m)) && JSON.stringify(q.luaChon.at(-1).giu.map(String)) === JSON.stringify([...conSong.filter((m) => m !== '7210' && m !== '3926'), ...choXet]), JSON.stringify({ conSong, choXet, giu: q?.luaChon.at(-1).giu }));
+}
+
 // Không sửa đầu vào, chạy lại cùng kết quả.
 {
   const truoc = JSON.stringify(chon4016);
