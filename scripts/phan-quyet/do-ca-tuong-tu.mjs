@@ -3,7 +3,7 @@
 // Câu hỏi = tên hàng trong tiêu đề phán quyết Mỹ (bỏ "The tariff classification of" và "from <nước>").
 // Đáp án = 4 số đầu mã HTS của Mỹ (bỏ mã Chương 99). Chấm: nhóm 4 số đứng đầu phiếu có trùng một mã đáp án không (top-1),
 // có nằm trong 3 nhóm đầu không (top-3), và độ chính xác khi phiếu đầu chiếm từ 0,6 trở lên (tự tin).
-// Dùng: node scripts/phan-quyet/do-ca-tuong-tu.mjs --de=<cross-de.jsonl> [--k=10] [--uu-tien=<uu-tien-hs6.json>] [--json]
+// Dùng: node scripts/phan-quyet/do-ca-tuong-tu.mjs --de=<cross-de.jsonl> [--k=10] [--lap-tu-khoa=1] [--he-so-moi=1] [--uu-tien=<uu-tien-hs6.json>] [--json]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ export function cauTuTieuDe(s) {
 }
 export const ma4 = (hts) => String(hts || '').replace(/\D/g, '').slice(0, 4);
 
-export function cham(de, { k = 10, nguong = 0.6, uuTien = null } = {}) {
+export function cham(de, { k = 10, nguong = 0.6, uuTien = null, lapTuKhoa = 1, heSoMoi = 1 } = {}) {
   const tk = { tong: 0, top1: 0, top3: 0, tuTin: 0, tuTinDung: 0, rong: 0 };
   const theoBac = {};
   for (const d of de) {
@@ -31,7 +31,7 @@ export function cham(de, { k = 10, nguong = 0.6, uuTien = null } = {}) {
     const dapAn = new Set((d.hts || []).map(ma4).filter((m) => m.length === 4 && !m.startsWith('99')));
     if (!cau || !dapAn.size) continue;
     tk.tong += 1;
-    const phieu = gopPhieu(timCaTuongTu(cau, { k }));
+    const phieu = gopPhieu(timCaTuongTu(cau, { k, lapTuKhoa, heSoMoi }));
     const bac = uuTien ? (uuTien.get([...dapAn][0]) || 'ngoai') : null;
     if (bac) { theoBac[bac] ||= { tong: 0, top1: 0 }; theoBac[bac].tong += 1; }
     if (!phieu.length) { tk.rong += 1; continue; }
@@ -57,7 +57,7 @@ if (laChinh) {
       if (!uuTien.has(m) || uuTien.get(m) > b) uuTien.set(m, b);
     }
   }
-  const kq = cham(de, { k: Number(t.k || 10), uuTien });
+  const kq = cham(de, { k: Number(t.k || 10), uuTien, lapTuKhoa: Number(t['lap-tu-khoa'] || 1), heSoMoi: Number(t['he-so-moi'] || 1) });
   if (t.json) console.log(JSON.stringify(kq));
   else {
     console.log(`đề: ${kq.tong} phán quyết CROSS | đúng nhóm 4 số đứng đầu: ${kq.top1} | trong 3 nhóm đầu: ${kq.top3} | không ra ca nào: ${kq.rong}`);
