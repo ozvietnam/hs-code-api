@@ -117,12 +117,13 @@ function kiemLuot(kq, truoc, cacLuotTruoc = []) {
     // đứng cuối và giữ đúng các nhóm còn sống khác của cửa sổ rồi tới các nhóm chờ xét.
     const lc = mang(c.luaChon);
     const khong = lc.filter((o) => String(o.value) === 'KHONG_MO_TA_NAO');
-    const nhom = lc.filter((o) => String(o.value) !== 'KHONG_MO_TA_NAO').map((o) => ({ ma: String(o.value).replace(/^NHOM_/, ''), o }));
+    const nhom = lc.filter((o) => String(o.value) !== 'KHONG_MO_TA_NAO').map((o) => ({ ma: String(o.value).slice(5), o }));
     const haiNhom = nhom.map((x) => x.ma);
-    const dungNhom = nhom.length === 2 && nhom.every((x) => conSong.includes(x.ma) && mang(x.o.giu).map(String).join() === x.ma && String(x.o.labelVi || '').trim());
+    const dungNhom = nhom.length === 2 && haiNhom[0] !== haiNhom[1] && nhom.every((x) => String(x.o.value) === `NHOM_${x.ma}` && conSong.includes(x.ma) && mang(x.o.giu).map(String).join() === x.ma && String(x.o.labelVi || '').trim());
+    const dungCanCu = mang(c.canCuCau).length === 2 && haiNhom.every((m) => mang(c.canCuCau).some((x) => x && x.idCau === `bieu:${m}`));
     const giuKhong = [...conSong.filter((m) => !haiNhom.includes(m)), ...mang(g.choXet).map(String)];
     const dungKhong = khong.length === 1 && lc.at(-1) === khong[0] && JSON.stringify(mang(khong[0].giu).map(String)) === JSON.stringify(giuKhong);
-    if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || mang(c.canCuCau).length !== 2 || !dungNhom || !dungKhong) them('CAU_KHONG_HOP_LE');
+    if (c.loaiCau !== 'DU_KIEN' || phanLoaiCau(c.noiDung) !== 'DU_KIEN' || !dungCanCu || !dungNhom || !dungKhong) them('CAU_KHONG_HOP_LE');
   }
   for (const c of cauGui.filter((x) => laNhanDang(x) && x.lyDoHoi !== 'XAC_NHAN_LECH_CHUONG')) {
     const choXet = mang(g.choXet).map(String);
@@ -292,6 +293,12 @@ const SUA = {
   'pc-20': (r) => { r.loiRa = { loai: 'CHOT', maChot: '72123010' }; },
   // G13: gán giu[] khác rỗng cho lựa chọn lối thoát câu cây biểu (phuDinhNhanh).
   'pc-21': (r, luot) => { const luotCay = sao(luot[1]); luotCay.loiRa.cauHoi[0].luaChon.at(-1).giu = ['9999']; r.soCa = luotCay.soCa; r.loiRa = luotCay.loiRa; },
+  // G14: câu xác nhận đưa một nhóm đã bị loại (không còn sống) thay cho nhóm đầu.
+  'pc-22': (r) => { const q = r.loiRa.cauHoi[0]; q.luaChon[0] = { value: 'NHOM_9999', labelVi: 'x', giu: ['9999'] }; q.canCuCau[0] = { idCau: 'bieu:9999', nguon: 'bieu:9999', trich: 'x' }; },
+  // G14: lựa chọn "không mô tả nào" của câu xác nhận bỏ sót các nhóm còn sống khác của cửa sổ.
+  'pc-23': (r) => { r.loiRa.cauHoi[0].luaChon.at(-1).giu = [...r.soCa.ghepChuoi.choXet]; },
+  // G14: câu xác nhận chỉ còn một lựa chọn nhóm.
+  'pc-24': (r) => { const q = r.loiRa.cauHoi[0]; q.luaChon.splice(0, 1); q.canCuCau.splice(0, 1); },
 };
 kiem('ca phản chứng nào cũng có hàm sửa trong cổng', phanChung.length >= 8 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 for (const p of phanChung) {

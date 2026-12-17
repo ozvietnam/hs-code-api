@@ -122,6 +122,21 @@ kiem('khách chọn đúng nhóm đầu: đi theo ngay, không hỏi lại', dau
   kiem('(3b) câu xác nhận đúng khế ước G14: hai nhóm đều còn sống, "không mô tả nào" giữ các nhóm còn sống khác rồi tới nhóm chờ xét', q && ['7210', '3926'].every((m) => conSong.includes(m)) && JSON.stringify(q.luaChon.at(-1).giu.map(String)) === JSON.stringify([...conSong.filter((m) => m !== '7210' && m !== '3926'), ...choXet]), JSON.stringify({ conSong, choXet, giu: q?.luaChon.at(-1).giu }));
 }
 
+// (4) Kiểm toán vòng 2: phép suy G8 (câu cùng chữ với câu đã trả lời) loại nhóm cũng phải được tính khi chọn nhóm đầu cho câu xác nhận.
+{
+  const m0 = moSoCa({ maLuot: 't', kenh: 'ERP', nguoiTraLoi: 'KHACH_GIA_LAP', loiKhach: 'Máy khoan cầm tay' });
+  const s0 = traLoi(m0, 'phanBietNhom:8465|8467:882d274e', 'CO', 'Có');
+  const chay = (T, chon) => G.chayMotLuotGhepChuoi(traLoi(s0, ND.khoaNhanDang(T), chon, 'Mô tả'), { lapCacTruongHop: gia(T), ...BAT });
+  const TA = ['8459', '4016', '8467', '8464', '8465'];
+  const rA = await chay(TA, 'NHOM_4016');
+  const qA = rA.loiRa.cauHoi?.find((c) => c.lyDoHoi === G.LY_DO_XAC_NHAN_LECH_CHUONG);
+  kiem('(4a) nhóm đầu bị G8 loại: không gửi câu xác nhận có nhóm đó, câu xác nhận (nếu có) luôn đủ hai lựa chọn nhóm', !qA || (!qA.khoa.includes('8459') && qA.luaChon.filter((o) => o.value !== ND.KHONG_MO_TA_NAO).length === 2), qA?.khoa);
+  const TB = ['4016', '8459', '8467', '8464', '8465'];
+  const rB = await chay(TB, 'NHOM_8459');
+  const qB = rB.loiRa.cauHoi?.find((c) => c.lyDoHoi === G.LY_DO_XAC_NHAN_LECH_CHUONG);
+  kiem('(4b) nhóm khách chọn đã bị G8 loại: không hỏi xác nhận, luật G10 báo mâu thuẫn như cũ', !qB && (rB.soCa.ghepChuoi.mauThuanNhanDang || rB.loiRa.lyDo === 'MAU_THUAN_NHAN_DANG_NHOM'), JSON.stringify({ loai: rB.loiRa.loai, lyDo: rB.loiRa.lyDo, q: qB?.khoa, mt: rB.soCa.ghepChuoi.mauThuanNhanDang }));
+}
+
 // Không sửa đầu vào, chạy lại cùng kết quả.
 {
   const truoc = JSON.stringify(chon4016);
