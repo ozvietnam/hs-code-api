@@ -53,10 +53,11 @@ async function ca(ten, fn) {
   }
 }
 
-await ca('1. docCauHinhGpuChamCheo chuan URL, mac dinh qwen4:35b-a3b va co lap khoa GPU', async () => {
+await ca('1. docCauHinhGpuChamCheo bat buoc OZ_GPU_URL, chuan URL, mac dinh qwen4:35b-a3b va co lap khoa GPU', async () => {
   const saved = luuEnv();
   try {
     xoaEnv();
+    assert.throws(() => docCauHinhGpuChamCheo(), /Thieu bien OZ_GPU_URL/);
     process.env.OZ_GPU_URL = 'http://127.0.0.1:11439/';
     process.env.OZ_9ROUTER_API_KEY = 'sk-bi-mat-9router';
     process.env.OPENAI_API_KEY = 'sk-bi-mat-openai';

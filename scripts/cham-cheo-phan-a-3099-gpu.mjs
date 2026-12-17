@@ -36,15 +36,17 @@ function lamSachChuoi(s) {
   return txt.includes(KY_TU_PHAN_TRAM) ? txt.split(KY_TU_PHAN_TRAM).join(' phan tram') : txt;
 }
 
-export function chuanUrlCongGpu(rawUrl = process.env.OZ_GPU_URL || 'http://127.0.0.1:11434') {
+export function chuanUrlCongGpu(rawUrl = process.env.OZ_GPU_URL || '') {
   const s = String(rawUrl || '').trim().replace(/\/+$/, '');
-  if (!s) return 'http://127.0.0.1:11434/v1';
+  if (!s) {
+    throw new Error('Thieu bien OZ_GPU_URL (phai goi qua cong dieu phoi)');
+  }
   return s.endsWith('/v1') ? s : `${s}/v1`;
 }
 
 export function docCauHinhGpuChamCheo() {
   const clean = (v) => (v == null ? '' : String(v).trim().replace(/^["']|["']$/g, ''));
-  const baseUrl = chuanUrlCongGpu(clean(process.env.OZ_GPU_URL) || 'http://127.0.0.1:11434');
+  const baseUrl = chuanUrlCongGpu(clean(process.env.OZ_GPU_URL));
   const model = clean(process.env.OZ_GPU_MODEL) || 'qwen4:35b-a3b';
   // Chi dung khoa cua cong GPU (.131) hoac gia tri gia — khong lay khoa 9Router/Hermes/OpenAI.
   const apiKey = clean(process.env.OZ_GPU_KEY) || clean(process.env.OZ_GPU_API_KEY) || 'oz-gpu-local';
