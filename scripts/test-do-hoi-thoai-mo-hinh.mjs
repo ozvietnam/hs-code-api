@@ -361,3 +361,42 @@ await test('8. ADR-0043: ca bi loi mo hinh khong bi ghi nham vao ketQuaJsonl va 
     khoiPhucEnv(saved);
   }
 });
+
+await test('9. ADR-0043: OZ_GPU_URL tu gan repeat_penalty=1.1 cho qwen3.5 va max_tokens>=4096 cho gemma4', async () => {
+  const saved = luuEnv();
+  const seen = [];
+  const srv = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (c) => { raw += c; });
+    req.on('end', () => {
+      seen.push(JSON.parse(raw || '{}'));
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ choices: [{ message: { content: '{"traLoi":[]}' } }] }));
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  try {
+    const { port } = srv.address();
+    xoaEnv();
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
+    const goiQwen = await taoGoiMoHinhMacDinh('qwen3.5:9b');
+    await goiQwen([{ role: 'user', content: 'hi' }]);
+    assert.equal(seen[0].repeat_penalty, 1.1);
+    assert.equal(seen[0].max_tokens, 400);
+
+    const goiGemma = await taoGoiMoHinhMacDinh('gemma4:31b');
+    await goiGemma([{ role: 'user', content: 'hi' }]);
+    assert.ok(seen[1].max_tokens >= 4096, 'gemma4 phai nang max_tokens >= 4096');
+    assert.equal(seen[1].repeat_penalty, undefined);
+
+    xoaEnv();
+    process.env.OZ_9ROUTER_BASE_URL = `http://127.0.0.1:${port}/v1`;
+    process.env.OZ_9ROUTER_API_KEY = 'sk-test';
+    const goiCloud = await taoGoiMoHinhMacDinh('qwen3.5:9b');
+    await goiCloud([{ role: 'user', content: 'hi' }]);
+    assert.equal(seen[2].repeat_penalty, undefined, 'ngoai OZ_GPU_URL khong thay doi payload cu');
+  } finally {
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});

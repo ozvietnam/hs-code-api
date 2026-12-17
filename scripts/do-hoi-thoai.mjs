@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { taoThanYeuCauGpu } from './chuan-viec-gpu-131.mjs';
 
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -1389,16 +1390,26 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {
         let choCongMs = 0;
         let res = null;
         while (true) {
+          const thanReq = cfg.dungGpuUrl
+            ? taoThanYeuCauGpu({
+                model,
+                messages,
+                temperature: 0.1,
+                maxTokens: 400,
+                jsonMode: true,
+                mode: 'openai',
+              })
+            : {
+                model,
+                messages,
+                temperature: 0.1,
+                max_tokens: 400,
+                response_format: { type: 'json_object' },
+              };
           res = await fetch(`${baseUrl}/chat/completions`, {
             method: 'POST',
             headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model,
-              messages,
-              temperature: 0.1,
-              max_tokens: 400,
-              response_format: { type: 'json_object' },
-            }),
+            body: JSON.stringify(thanReq),
             signal: AbortSignal.timeout(timeoutMs),
           });
           if ((res.status === 429 || res.status === 503) && choCongMs < maxRetryWaitMs) {
