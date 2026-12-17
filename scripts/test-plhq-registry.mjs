@@ -415,9 +415,14 @@ const DANH_SACH_13_TEP_KY_VONG = [
   ['thu-tuc.json', 'LUAT'],
   ['thuc-the.json', 'RUT_TU_LUAT'],
   ['do-thi-plhq.json', 'RUT_TU_LUAT'],
+  // Lược đồ 1.10.0 thêm 4 tệp LUAT.
+  ['bien-gioi-van-chuyen.json', 'LUAT'],
+  ['shtt-bien-gioi.json', 'LUAT'],
+  ['ktstq-aeo.json', 'LUAT'],
+  ['bang-thay-doi.json', 'LUAT'],
 ];
-t('LOP_DU_LIEU_CHUAN_TEP khai đủ 13 tệp dist/*.json và đúng lớp lop-kho@1',
-  Object.keys(LOP_DU_LIEU_CHUAN_TEP).length === 13
+t('LOP_DU_LIEU_CHUAN_TEP khai đủ 17 tệp dist/*.json và đúng lớp lop-kho@1',
+  Object.keys(LOP_DU_LIEU_CHUAN_TEP).length === 17
   && DANH_SACH_13_TEP_KY_VONG.every(([ten, lop]) => LOP_DU_LIEU_CHUAN_TEP[ten] === lop)
   && TRUONG_LAN_CHUAN_TEP['do-thi-plhq.json'].BAC_1_CONG_BO === 'LUAT'
   && TRUONG_LAN_CHUAN_TEP['do-thi-plhq.json'].BAC_2_TAT_DINH === 'RUT_TU_LUAT'
@@ -632,7 +637,7 @@ t('rutGonThuTuc / rutGonPvtm / rutGonXuatXuFta / rutGonDoThiPlhq: chặn sai khu
     canh: [{ ...doThiSample.canh[0], bac_chung_cu: 'BAC_3_BO_TRO', lop_du_lieu: 'LUAT' }],
   })));
 
-// Dựng bộ 13 tệp đầy đủ trong thư mục tạm để kiểm thử manifest 13 tệp + E2E sync-plhq.mjs (ca thuận & ca ngược)
+// Dựng bộ 17 tệp đầy đủ trong thư mục tạm để kiểm thử manifest 17 tệp + E2E sync-plhq.mjs (ca thuận & ca ngược)
 const tmpE2eDir = mkdtempSync(join(tmpdir(), 'plhq-170-e2e-'));
 try {
   const hsSampleText = JSON.stringify({
@@ -673,6 +678,10 @@ try {
     'thu-tuc.json': thuText,
     'thuc-the.json': ttText,
     'do-thi-plhq.json': dtText,
+    'bien-gioi-van-chuyen.json': JSON.stringify({ luoc_do_phien_ban: '1.10.0', lop_du_lieu: 'LUAT', muc: [] }),
+    'shtt-bien-gioi.json': JSON.stringify({ luoc_do_phien_ban: '1.10.0', lop_du_lieu: 'LUAT', muc: [] }),
+    'ktstq-aeo.json': JSON.stringify({ luoc_do_phien_ban: '1.10.0', lop_du_lieu: 'LUAT', muc: [] }),
+    'bang-thay-doi.json': JSON.stringify({ luoc_do_phien_ban: '1.10.0', lop_du_lieu: 'LUAT', thay_doi: [] }),
   };
 
   const taoMucManifest = (ten) => {
@@ -690,23 +699,23 @@ try {
     phien_ban: '2026-12-04',
     luoc_do_phien_ban: '1.7.0',
     chuan_lop_du_lieu: 'lop-kho@1',
-    tong_tep: 13,
+    tong_tep: 17,
     tep: Object.fromEntries(Object.keys(LOP_DU_LIEU_CHUAN_TEP).map((ten) => [ten, taoMucManifest(ten)])),
   };
 
   const mf13Res = kiemTraManifest(manifest13Ok, noiDung13Tep);
-  t('kiemTraManifest 13 tệp: khớp toàn bộ sha256, bytes, lop_du_lieu và truong_lan cho đủ 13 tệp',
-    mf13Res.tongTep === 13 && mf13Res.daKiem.length === 13,
+  t('kiemTraManifest 17 tệp: khớp toàn bộ sha256, bytes, lop_du_lieu và truong_lan cho đủ 17 tệp',
+    mf13Res.tongTep === 17 && mf13Res.daKiem.length === 17,
     JSON.stringify(mf13Res));
 
   const tepThieu1 = { ...manifest13Ok.tep };
   delete tepThieu1['thuc-the.json'];
-  t('kiemTraManifest 13 tệp: chặn thiếu tệp, tệp lạ ngoài 13 tệp, sai lop_du_lieu nội tại hoặc sai truong_lan',
-    nemLoi(() => kiemTraManifest({ ...manifest13Ok, tong_tep: 12, tep: tepThieu1 }, {}))
+  t('kiemTraManifest 17 tệp: chặn thiếu tệp, tệp lạ ngoài 17 tệp, sai lop_du_lieu nội tại hoặc sai truong_lan',
+    nemLoi(() => kiemTraManifest({ ...manifest13Ok, tong_tep: 16, tep: tepThieu1 }, {}))
     && nemLoi(() => kiemTraManifest({ ...manifest13Ok, tep: tepThieu1 }, {}))
     && nemLoi(() => kiemTraManifest({
       ...manifest13Ok,
-      tong_tep: 14,
+      tong_tep: 18,
       tep: { ...manifest13Ok.tep, 'chu-giai-hs.json': { sha256: '0'.repeat(64), bytes: 2, lop_du_lieu: 'LUAT' } },
     }, {}))
     && nemLoi(() => kiemTraManifest(manifest13Ok, {
@@ -764,7 +773,7 @@ try {
   ];
   const logAll1 = execFileSync(process.execPath, argsFull, { cwd: _repoRoot, encoding: 'utf8' });
   const logAll2 = execFileSync(process.execPath, argsFull, { cwd: _repoRoot, encoding: 'utf8' });
-  t('E2E opt-in đầy đủ: ghi trọn 8 tệp chụp sau kiểm manifest 13 tệp + 40 mã VNACCS, lần 2 CHANGED=false',
+  t('E2E opt-in đầy đủ: ghi trọn 8 tệp chụp sau kiểm manifest 17 tệp + 40 mã VNACCS, lần 2 CHANGED=false',
     logAll1.includes('CHANGED=true')
     && logAll1.includes('khớp 40/40 mã')
     && logAll2.includes('CHANGED=false')
