@@ -46,14 +46,15 @@
       ]
     },
     "tienLe": {
-      "ten": "Tiền lệ (TB-TCHQ, tờ khai Oz, tiền lệ Trung Quốc)",
+      "ten": "Tiền lệ (TB-TCHQ, tờ khai Oz, tiền lệ Trung Quốc, phán quyết EBTI của EU)",
       "duLieu": "data/precedents.json, kho tờ khai Oz, data/…",
       "dauVet": [],
       "ghiChu": "data/precedents.json nạp qua lib/data.js mà gần như đường nào cũng nạp, nên không dò bằng dấu vết được. Tính là 'đọc tiền lệ' khi nạp một trong các máy tìm tiền lệ dưới đây.",
       "moDun": [
         "lib/precedent-search.js",
         "lib/oz-precedent-search.js",
-        "lib/tien-le-trung-tim.js"
+        "lib/tien-le-trung-tim.js",
+        "lib/tri-thuc/ca-tuong-tu.js"
       ]
     },
     "chuGiai": {
