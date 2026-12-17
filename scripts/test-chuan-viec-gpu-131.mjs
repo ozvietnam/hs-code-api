@@ -149,4 +149,16 @@ await test('5. Endpoint va tham so chuan cho gemma4 (>=4096) & qwen3.5 (repeat_p
   assert.equal(bodyOllamaQwen.options.repeat_penalty, 1.1);
   assert.equal(bodyOllamaQwen.options.num_predict, 500);
   assert.equal(bodyOllamaQwen.think, false);
+
+  const pOpenAiQwen = thamSoMoHinhGpuChuan('qwen3.5:9b', { maxTokens: 400, mode: 'openai' });
+  assert.equal(pOpenAiQwen.max_tokens, 400);
+  assert.equal(pOpenAiQwen.repeat_penalty, undefined, 'openai /v1/chat/completions bo qua repeat_penalty');
+
+  const bodyOpenAiQwen = taoThanYeuCauGpu({
+    model: 'qwen3.5:9b',
+    messages: [{ role: 'user', content: 'hi' }],
+    maxTokens: 400,
+    mode: 'openai',
+  });
+  assert.equal(bodyOpenAiQwen.repeat_penalty, undefined);
 });

@@ -362,40 +362,105 @@ await test('8. ADR-0043: ca bi loi mo hinh khong bi ghi nham vao ketQuaJsonl va 
   }
 });
 
-await test('9. ADR-0043: OZ_GPU_URL tu gan repeat_penalty=1.1 cho qwen3.5 va max_tokens>=4096 cho gemma4', async () => {
+await test('9. ADR-0043: do-hoi-thoai giu nguyen mac dinh (khong gay moc 235/531), ghi thamSoGui vao jsonl/--tong-tu-jsonl va ho tro --cong-gpu-api-chat', async () => {
   const saved = luuEnv();
   const seen = [];
   const srv = http.createServer((req, res) => {
     let raw = '';
     req.on('data', (c) => { raw += c; });
     req.on('end', () => {
-      seen.push(JSON.parse(raw || '{}'));
+      seen.push({ url: req.url, body: JSON.parse(raw || '{}') });
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ choices: [{ message: { content: '{"traLoi":[]}' } }] }));
+      if (req.url === '/api/chat') {
+        res.end(JSON.stringify({ message: { content: JSON.stringify({ traLoi: [] }) } }));
+        return;
+      }
+      res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ traLoi: [] }) } }] }));
     });
   });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3174-ts-'));
+  const tepDefault = path.join(tmpDir, 'default.jsonl');
+  const tepApiChat = path.join(tmpDir, 'apichat.jsonl');
   try {
     const { port } = srv.address();
     xoaEnv();
     process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
-    const goiQwen = await taoGoiMoHinhMacDinh('qwen3.5:9b');
-    await goiQwen([{ role: 'user', content: 'hi' }]);
-    assert.equal(seen[0].repeat_penalty, 1.1);
-    assert.equal(seen[0].max_tokens, 400);
+    process.env.OZ_GPU_MODEL = 'qwen3.5:9b';
 
-    const goiGemma = await taoGoiMoHinhMacDinh('gemma4:31b');
-    await goiGemma([{ role: 'user', content: 'hi' }]);
-    assert.ok(seen[1].max_tokens >= 4096, 'gemma4 phai nang max_tokens >= 4096');
-    assert.equal(seen[1].repeat_penalty, undefined);
+    const tkDef = {};
+    const goiDef = await taoGoiMoHinhMacDinh('OZ_GPU_MODEL', tkDef);
+    await goiDef([{ role: 'user', content: 'hi' }]);
+    assert.equal(seen[0].url, '/v1/chat/completions');
+    assert.equal(seen[0].body.max_tokens, 400);
+    assert.equal(seen[0].body.repeat_penalty, undefined);
+    assert.deepEqual(tkDef.thamSoGui, {
+      cheDo: 'openai',
+      endpoint: '/v1/chat/completions',
+      maxTokens: 400,
+      temperature: 0.1,
+    });
 
-    xoaEnv();
-    process.env.OZ_9ROUTER_BASE_URL = `http://127.0.0.1:${port}/v1`;
-    process.env.OZ_9ROUTER_API_KEY = 'sk-test';
-    const goiCloud = await taoGoiMoHinhMacDinh('qwen3.5:9b');
-    await goiCloud([{ role: 'user', content: 'hi' }]);
-    assert.equal(seen[2].repeat_penalty, undefined, 'ngoai OZ_GPU_URL khong thay doi payload cu');
+    await assert.rejects(
+      () => taoGoiMoHinhMacDinh('qwen3.5:9b', {}, { repeatPenalty: 1.1 }),
+      /cong-gpu-api-chat/,
+    );
+
+    const rDef = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      nguoi: 'MO_HINH:OZ_GPU_MODEL',
+      dieuPhoi: 'ghep-chuoi',
+      nhanDangNhom: true,
+      boMaCu: true,
+      gopBacCay: 12,
+      buoc: 1,
+      gioiHan: 1,
+      ketQuaJsonl: tepDefault,
+    });
+    assert.equal(rDef.soLieu.moHinhGoi.thamSoGui.maxTokens, 400);
+    const tongDef = tongHopKetQuaJsonl(tepDefault);
+    assert.equal(tongDef.thamSoGui.maxTokens, 400);
+    assert.equal(tongDef.thamSoGui.endpoint, '/v1/chat/completions');
+
+    const parsedFlags = phanTichThamSo([
+      '--nguoi=MO_HINH:OZ_GPU_MODEL',
+      '--cong-gpu-api-chat',
+      '--max-tokens-mo-hinh=4096',
+      '--chong-lap=1.1',
+    ]);
+    assert.equal(parsedFlags.congGpuApiChat, true);
+    assert.equal(parsedFlags.maxTokensMoHinh, 4096);
+    assert.equal(parsedFlags.chongLap, 1.1);
+
+    const rApiChat = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      nguoi: 'MO_HINH:OZ_GPU_MODEL',
+      dieuPhoi: 'ghep-chuoi',
+      nhanDangNhom: true,
+      boMaCu: true,
+      gopBacCay: 12,
+      buoc: 1,
+      gioiHan: 1,
+      ketQuaJsonl: tepApiChat,
+      ...parsedFlags,
+    });
+    const lastSeen = seen[seen.length - 1];
+    assert.equal(lastSeen.url, '/api/chat');
+    assert.equal(lastSeen.body.options.num_predict, 4096);
+    assert.equal(lastSeen.body.options.repeat_penalty, 1.1);
+    assert.equal(rApiChat.soLieu.moHinhGoi.thamSoGui.endpoint, '/api/chat');
+    assert.equal(rApiChat.soLieu.moHinhGoi.thamSoGui.repeatPenalty, 1.1);
+
+    const tongChat = tongHopKetQuaJsonl(tepApiChat);
+    assert.deepEqual(tongChat.thamSoGui, {
+      cheDo: 'ollama',
+      endpoint: '/api/chat',
+      maxTokens: 4096,
+      temperature: 0.1,
+      repeatPenalty: 1.1,
+    });
   } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
     await new Promise((r) => srv.close(r));
     khoiPhucEnv(saved);
   }

@@ -70,17 +70,19 @@ export function xacDinhEndpointGpu(rawUrl) {
   return { url: `${clean}/api/chat`, mode: 'ollama' };
 }
 
-/** Tao tham so chuan cho tung dong mo hinh: gemma4 >= 4096 token ra, qwen3.5 repeat_penalty 1.1. */
-export function thamSoMoHinhGpuChuan(model, { maxTokens = 4096, repeatPenalty } = {}) {
+/** Tao tham so chuan cho tung dong mo hinh: gemma4 >= 4096 token ra, qwen3.5 repeat_penalty 1.1 (chi khi mode='ollama' vi /v1/chat/completions bo qua repeat_penalty). */
+export function thamSoMoHinhGpuChuan(model, { maxTokens = 4096, repeatPenalty, mode = 'ollama' } = {}) {
   const rawMax = Number(maxTokens);
   const soToken = Number.isFinite(rawMax) && rawMax > 0 ? Math.trunc(rawMax) : 4096;
   const max_tokens = laMoHinhGemma4(model) ? Math.max(4096, soToken) : soToken;
   const out = { max_tokens };
-  if (laMoHinhQwen35(model)) {
-    const rp = Number(repeatPenalty);
-    out.repeat_penalty = Number.isFinite(rp) && rp > 0 ? rp : 1.1;
-  } else if (Number.isFinite(Number(repeatPenalty)) && Number(repeatPenalty) > 0) {
-    out.repeat_penalty = Number(repeatPenalty);
+  if (mode === 'ollama') {
+    if (laMoHinhQwen35(model)) {
+      const rp = Number(repeatPenalty);
+      out.repeat_penalty = Number.isFinite(rp) && rp > 0 ? rp : 1.1;
+    } else if (Number.isFinite(Number(repeatPenalty)) && Number(repeatPenalty) > 0) {
+      out.repeat_penalty = Number(repeatPenalty);
+    }
   }
   return out;
 }
@@ -97,7 +99,7 @@ export function taoThanYeuCauGpu({
   think,
 } = {}) {
   const tenModel = String(model || '').trim();
-  const chuan = thamSoMoHinhGpuChuan(tenModel, { maxTokens, repeatPenalty });
+  const chuan = thamSoMoHinhGpuChuan(tenModel, { maxTokens, repeatPenalty, mode });
   if (mode === 'ollama') {
     const options = {
       temperature,
@@ -119,7 +121,6 @@ export function taoThanYeuCauGpu({
     messages,
     temperature,
     max_tokens: chuan.max_tokens,
-    ...(chuan.repeat_penalty != null ? { repeat_penalty: chuan.repeat_penalty } : {}),
     ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
   };
   if (think === false) body.reasoning_effort = 'none';

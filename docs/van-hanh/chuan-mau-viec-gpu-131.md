@@ -32,7 +32,8 @@ gpu-viec dang-ky \
    - Đọc `OZ_GPU_URL`, `OZ_GPU_MODEL`, `OZ_GPU_LUONG`, `OZ_GPU_KET_QUA` qua cổng `.131:11439` (`72g`) hoặc `.131:11437` (`16g`); cấm hardcode cổng thô `11434/11436/1234`.
    - Vượt **Cổng Thử Ngắt `180s` (`GIAY_THU_NGAT`)**: ngắt `SIGTERM` sau `3` phút, chạy lại bỏ qua `id` đã xong, `0` trùng lặp.
    - Gặp HTTP `429`/`503`: chờ theo `Retry-After` (tối đa `30` phút/mục).
-   - Tham số chống lỗi đo thật: `gemma4:31b` dùng `num_predict` / `max_tokens >= 4096`; `qwen3.5:9b` gắn `repeat_penalty: 1.1`.
+   - Tham số chống lỗi đo thật: script GPU mới gọi qua **`/api/chat`** (`mode: 'ollama'` của `xacDinhEndpointGpu` + `taoThanYeuCauGpu`) để dùng `options.num_predict >= 4096` (`gemma4:31b`) và `options.repeat_penalty: 1.1` (`qwen3.5:9b`). Không gửi `repeat_penalty` ở cấp gốc `/v1/chat/completions` vì lớp tương thích OpenAI của Ollama bỏ qua trường này (đã đo trên `.131:11437`, `qwen3.5:9b`, `seed=7`: `/v1/chat/completions` ra chuỗi giống nhau hoàn toàn khi `repeat_penalty=2.0`, trong khi `/api/chat` thay đổi đầu ra ngay lập tức).
+   - Riêng `scripts/do-hoi-thoai.mjs` mặc định giữ nguyên `max_tokens=400` trên `/v1/chat/completions` để không làm gãy mốc so sánh cũ (`235/531` của lô 1) và luôn ghi `thamSoGui` vào `ket-qua.jsonl` lẫn `--tong-tu-jsonl` (muốn đổi qua `/api/chat` dùng cờ tường minh `--cong-gpu-api-chat` + `--chong-lap=1.1`).
    - Kèm **cổng tự chấm cuối lệnh** (có bước kiểm ca bẫy / bộ chuẩn, trượt trả mã `1`).
    - Tuân thủ **Tường lửa `Luật 91` (`0` PII)**: dữ liệu công cộng sạch hoặc nội mạng không chứa SĐT/CCCD/MST/tờ khai khách thật.
 7. **`--doc-ket-qua`:** Ghi rõ người đọc, tệp đọc và điều kiện đạt để mở PR.
