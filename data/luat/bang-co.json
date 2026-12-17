@@ -1560,6 +1560,20 @@
         "tep": "lib/tri-thuc/so-vong.js",
         "doan": "String(process.env.HS_SO_VONG || '').trim().toLowerCase());"
       }
+    },
+    {
+      "ten": "HS_TEN_EN_DONG8",
+      "macDinh": "off",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "Tên tiếng Anh của dòng 8 số (chu('en:<mã>'), trường en trong luaChon của goiBac) lấy từ cột tiếng Anh chính thức của chính dòng đó trong biểu thuế (data/bieu-thue/2026.04.05/bieu-chinh.jsonl.gz), thay cho tên HS6 lặp lại ở mọi dòng anh em (hiện bị goiBac xoá vì trùng). Tên bậc 6 số và tiêu đề không mã giữ nguyên.",
+      "chungCu": {
+        "tep": "lib/tri-thuc/ghim-toa-do.js",
+        "doan": "process.env.HS_TEN_EN_DONG8"
+      },
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên máy thật sau khi đo bằng chuỗi mô hình prod trên bộ hội thoại chuẩn cho thấy không giảm đúng mã."
     }
   ]
 }
