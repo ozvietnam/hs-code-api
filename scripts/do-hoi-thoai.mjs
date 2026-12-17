@@ -1309,19 +1309,20 @@ export function docCauHinhMoHinh9Router() {
   const clean = (v) => (v == null ? '' : String(v).trim().replace(/^["']|["']$/g, ''));
   const envFile = clean(process.env.OZ_9ROUTER_ENV_FILE) || path.join(os.homedir(), '.config', 'oz', '9router.env');
   const fileEnv = docTepEnvDonGian(envFile);
-  const baseUrl = (
-    clean(process.env.OZ_9ROUTER_BASE_URL)
-    || clean(process.env.HERMES_BASE_URL)
-    || clean(process.env.OPENAI_BASE_URL)
-    || clean(fileEnv.OZ_9ROUTER_BASE_URL)
-  ).replace(/\/+$/, '');
-  const apiKey = (
-    clean(process.env.OZ_9ROUTER_API_KEY)
-    || clean(process.env.HERMES_API_KEY)
-    || clean(process.env.OPENAI_API_KEY)
-    || clean(fileEnv.OZ_9ROUTER_API_KEY)
-  );
-  return { baseUrl, apiKey, envFile };
+  // Chon theo cap URL+khoa tu cung mot nguon de khong bao gio gui khoa OpenAI sang Hermes (hoac nguoc lai).
+  const cacCap = [
+    [clean(process.env.OZ_9ROUTER_BASE_URL), clean(process.env.OZ_9ROUTER_API_KEY)],
+    [clean(process.env.HERMES_BASE_URL), clean(process.env.HERMES_API_KEY)],
+    [clean(process.env.OPENAI_BASE_URL), clean(process.env.OPENAI_API_KEY)],
+    [clean(fileEnv.OZ_9ROUTER_BASE_URL), clean(fileEnv.OZ_9ROUTER_API_KEY)],
+  ];
+  for (const [rawUrl, key] of cacCap) {
+    const baseUrl = rawUrl.replace(/\/+$/, '');
+    if (baseUrl && key) {
+      return { baseUrl, apiKey: key, envFile };
+    }
+  }
+  return { baseUrl: '', apiKey: '', envFile };
 }
 
 /** Tạo adapter gọi LLM cục bộ/9Router cho vai MO_HINH:<tên> khi chạy tay (#3057). */

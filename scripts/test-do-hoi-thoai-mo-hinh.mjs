@@ -153,3 +153,25 @@ await test('4. chayDoHoiThoai voi MO_HINH:oz-nhe gui model=oz-nhe va ghi moHinhG
     khoiPhucEnv(saved);
   }
 });
+
+await test('5. docCauHinhMoHinh9Router chon theo cap cung nguon, khong tron HERMES_BASE_URL voi OPENAI_API_KEY', async () => {
+  const saved = luuEnv();
+  try {
+    xoaEnv();
+    process.env.OZ_9ROUTER_ENV_FILE = path.join(os.tmpdir(), `khong-ton-tai-${Date.now()}.env`);
+    process.env.HERMES_BASE_URL = 'http://hermes.invalid/v1';
+    process.env.OPENAI_API_KEY = 'sk-openai-bi-mat';
+
+    const cfg = docCauHinhMoHinh9Router();
+    assert.equal(cfg.baseUrl, '');
+    assert.equal(cfg.apiKey, '');
+    await assert.rejects(() => taoGoiMoHinhMacDinh('oz-nhe'), /Thiếu cấu hình 9Router\/OpenAI/);
+
+    process.env.OPENAI_BASE_URL = 'https://api.openai.invalid/v1/';
+    const cfg2 = docCauHinhMoHinh9Router();
+    assert.equal(cfg2.baseUrl, 'https://api.openai.invalid/v1');
+    assert.equal(cfg2.apiKey, 'sk-openai-bi-mat');
+  } finally {
+    khoiPhucEnv(saved);
+  }
+});
