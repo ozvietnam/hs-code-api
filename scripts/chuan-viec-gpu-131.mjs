@@ -7,7 +7,7 @@
  *   --bo-thi-mat nghiep vu, cam goi cong tho 11434/11436/1234, co cong tu cham cuoi lenh).
  * - Chuan hoa endpoint (/api/chat vs /v1/chat/completions) va tham so chong loi:
  *   gemma4 (>= 4096 token dau ra) va qwen3.5 (repeat_penalty: 1.1).
- * Tuyen doi khong chua ky tu phan tram ASCII (0x25).
+ * Tuyen doi khong chua ky tu phan tram ASCII (0x25) va khong hardcode IP noi bo.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,13 +18,11 @@ const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 export const CHUAN_CONG_GPU = Object.freeze({
   '72g': Object.freeze({
     cong: 11439,
-    url: 'http://192.168.1.131:11439',
     moHinh: ['gemma4:31b', 'qwen4:35b-a3b'],
     numPredictToiThieu: 4096,
   }),
   '16g': Object.freeze({
     cong: 11437,
-    url: 'http://192.168.1.131:11437',
     moHinh: ['qwen3.5:9b', 'bge-m3:latest', 'nomic-embed-text-v2-moe:latest', 'qwen3-embedding:0.6b'],
     repeatPenalty: 1.1,
   }),
@@ -44,8 +42,8 @@ const MAU_CAM_BO_THI_MAT = [
   /^(?:n\/a|none|null|khong co|không có|khong|không|chua ro|chưa rõ)$/i,
 ];
 
-const MAU_CAM_CONG_THO = /(?:127\.0\.0\.1|localhost|192\.168\.[0-9.]+):(?:11434|11436|1234)\b/;
-const MAU_TU_CHAM_CUOI_LENH = /(?:&&|\|\||;)\s*(?:node|python3?|bash|sh)\s+|(?:--min-pass-rate|--tong-tu-jsonl|--kiem|tu-cham|kiem-va-rap|kiem-)/i;
+const MAU_CAM_CONG_THO = /(?:127\.0\.0\.1|localhost|0\.0\.0\.0|\[::1\]|192\.168\.[0-9.]+):(?:11434|11436|1234)\b/i;
+const MAU_BUOC_TU_CHAM = /(?:tu[-_]?cham|cham[-_]?diem|kiem[-_]|tong[-_]tu[-_]jsonl|--min-pass-rate|--tong-tu-jsonl|--kiem(?:\s|=|$))/i;
 
 export function laMoHinhGemma4(model) {
   return /^gemma4(?:$|[:/-])/i.test(String(model || '').trim());
@@ -128,6 +126,30 @@ export function taoThanYeuCauGpu({
   return body;
 }
 
+/**
+ * Kiem tra --lenh co buoc tu cham chay noi tiep (&& hoac ;) sau khi viec chinh xong,
+ * tranh nham `cd repo && node viec.mjs` hay `|| node tu-cham.mjs` la co tu cham.
+ */
+export function kiemCongTuChamTrongLenh(lenh) {
+  const dsBuocAnd = String(lenh || '')
+    .split(/(?:&&|;)/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const buocThucThi = [];
+  for (const b of dsBuocAnd) {
+    // Khong tinh phan sau `||` la buoc tu cham vi chi chay khi lenh truoc loi.
+    const truocOr = b.split('||')[0].trim();
+    if (!truocOr || /^cd\s+/i.test(truocOr)) continue;
+    buocThucThi.push(truocOr);
+  }
+  if (!buocThucThi.length) return false;
+  if (buocThucThi.length === 1) {
+    return /(?:--min-pass-rate\b|--tong-tu-jsonl\b)/i.test(buocThucThi[0]);
+  }
+  const cacBuocSauChinh = buocThucThi.slice(1);
+  return cacBuocSauChinh.some((b) => MAU_BUOC_TU_CHAM.test(b) && /(?:^|\s)(?:node|python3?|bash|sh)\s+/i.test(b));
+}
+
 /** Kiem tra phieu dang ky viec GPU theo chuan 10 dieu kien CEO 17/12/2026 (viec #68+). */
 export function kiemPhieuDangKyGpu(phieu = {}, { kiemTraTepVao = false } = {}) {
   const loi = [];
@@ -170,31 +192,40 @@ export function kiemPhieuDangKyGpu(phieu = {}, { kiemTraTepVao = false } = {}) {
   }
 
   if (!vao) {
-    loi.push('thieu --vao (tept JSONL dau vao bat buoc de bang tinh tien do)');
+    loi.push('thieu --vao (tep JSONL dau vao bat buoc de bang tinh tien do)');
   } else if (!vao.endsWith('.jsonl')) {
     loi.push('--vao phai la tep .jsonl');
-  } else if (kiemTraTepVao && fs.existsSync(vao)) {
-    const ids = new Set();
-    const lines = fs.readFileSync(vao, 'utf8').split(/\r?\n/).filter((x) => x.trim());
-    if (!lines.length) loi.push('tep --vao rong');
-    for (let i = 0; i < lines.length; i += 1) {
-      try {
-        const obj = JSON.parse(lines[i]);
-        const id = obj?.id == null ? '' : String(obj.id).trim();
-        if (!id) { loi.push(`tep --vao dong ${i + 1} thieu truong id`); break; }
-        if (ids.has(id)) { loi.push(`tep --vao trung id "${id}"`); break; }
-        ids.add(id);
-      } catch {
-        loi.push(`tep --vao dong ${i + 1} loi JSON`);
-        break;
+  } else if (kiemTraTepVao) {
+    if (!fs.existsSync(vao)) {
+      loi.push(`khong tim thay tep --vao: ${vao}`);
+    } else {
+      const ids = new Set();
+      const lines = fs.readFileSync(vao, 'utf8').split(/\r?\n/).filter((x) => x.trim());
+      if (!lines.length) loi.push('tep --vao rong');
+      for (let i = 0; i < lines.length; i += 1) {
+        try {
+          const obj = JSON.parse(lines[i]);
+          const id = obj?.id == null ? '' : String(obj.id).trim();
+          if (!id) { loi.push(`tep --vao dong ${i + 1} thieu truong id`); break; }
+          if (ids.has(id)) { loi.push(`tep --vao trung id "${id}"`); break; }
+          ids.add(id);
+        } catch {
+          loi.push(`tep --vao dong ${i + 1} loi JSON`);
+          break;
+        }
       }
     }
   }
 
   if (!ketQua || !ketQua.endsWith('.jsonl')) {
     loi.push('--ket-qua phai la tep .jsonl');
-  } else if (vao && path.basename(vao) === path.basename(ketQua) && path.dirname(vao) === path.dirname(ketQua)) {
-    loi.push('--ket-qua khong duoc trung tep --vao');
+  } else if (vao) {
+    const goc = thuMuc || '/';
+    const vaoFull = path.posix.resolve(goc, vao);
+    const kqFull = path.posix.resolve(goc, ketQua);
+    if (vaoFull === kqFull) {
+      loi.push('--ket-qua khong duoc trung tep --vao');
+    }
   }
 
   if (!thuMuc || !/^(?:\/home\/oz\/gpu-viec|~\/gpu-viec)\/[a-z0-9._-]+\/[a-z0-9._-]+$/i.test(thuMuc)) {
@@ -210,7 +241,7 @@ export function kiemPhieuDangKyGpu(phieu = {}, { kiemTraTepVao = false } = {}) {
     if (MAU_CAM_CONG_THO.test(lenh)) {
       loi.push('--lenh cam goi thang cong tho 11434/11436/1234 (phai qua OZ_GPU_URL cua cong dieu phoi)');
     }
-    if (!MAU_TU_CHAM_CUOI_LENH.test(lenh)) {
+    if (!kiemCongTuChamTrongLenh(lenh)) {
       loi.push('--lenh bat buoc kem cong tu cham cuoi lenh (vd && node scripts/tu-cham.mjs ...)');
     }
   }

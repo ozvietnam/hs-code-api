@@ -41,12 +41,26 @@ await test('1. Phieu chuan 10/10 vuot cong va sinh dung lenh gpu-viec dang-ky', 
   assert.ok(cmd.includes('--vao '));
   assert.ok(cmd.includes('--chi-dem'));
   assert.ok(cmd.includes('--mo-ta-ceo '));
+
+  const kqTuChamCungFile = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"',
+  });
+  assert.equal(kqTuChamCungFile.dat, true);
 });
 
-await test('2. Bat cac loi that 17/12: thieu --vao, mo-ta-ceo lot ky thuat/card/model/ASCII-pct, bo-thi-mat ne', () => {
+await test('2. Bat cac loi that 17/12: thieu --vao, trung tuong doi ket-qua, mo-ta-ceo lot ky thuat/ASCII-pct, bo-thi-mat ne', () => {
   const kqThieuVao = kiemPhieuDangKyGpu({ ...PHIEU_CHUAN, vao: '' });
   assert.equal(kqThieuVao.dat, false);
   assert.ok(kqThieuVao.loi.some((x) => x.includes('--vao')));
+
+  const kqTrungTuongDoi = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    vao: '/home/oz/gpu-viec/hs-code-api/cham-cheo-351-ca/ket-qua.jsonl',
+    ketQua: 'ket-qua.jsonl',
+  });
+  assert.equal(kqTrungTuongDoi.dat, false);
+  assert.ok(kqTrungTuongDoi.loi.some((x) => x.includes('trung tep --vao')));
 
   for (const cauBad of [
     'Đo G14 với qwen3.5:9b trên card 16g ghi ket-qua.jsonl cho lô một.',
@@ -62,29 +76,37 @@ await test('2. Bat cac loi that 17/12: thieu --vao, mo-ta-ceo lot ky thuat/card/
   assert.ok(kqBoThiMat.loi.some((x) => x.includes('--bo-thi-mat')));
 });
 
-await test('3. Chan cong tho 11434/11436/1234, thieu OZ_GPU_* va thieu cong tu cham cuoi lenh', () => {
-  const kqCongTho = kiemPhieuDangKyGpu({
-    ...PHIEU_CHUAN,
-    lenh: 'OZ_GPU_URL=http://127.0.0.1:11434 node scripts/a.mjs --ket="$OZ_GPU_KET_QUA" && node scripts/tu-cham.mjs',
-  });
-  assert.equal(kqCongTho.dat, false);
-  assert.ok(kqCongTho.loi.some((x) => x.includes('11434')));
+await test('3. Chan cong tho (ke ca 0.0.0.0/[::1]), thieu OZ_GPU_* va lot cd repo && khong co cong tu cham cuoi lenh', () => {
+  for (const rawUrl of ['http://127.0.0.1:11434', 'http://0.0.0.0:11436', 'http://[::1]:1234']) {
+    const kqCongTho = kiemPhieuDangKyGpu({
+      ...PHIEU_CHUAN,
+      lenh: `OZ_GPU_URL=${rawUrl} node scripts/a.mjs --ket="$OZ_GPU_KET_QUA" && node scripts/tu-cham.mjs`,
+    });
+    assert.equal(kqCongTho.dat, false, `Phai chan ${rawUrl}`);
+  }
 
-  const kqThieuTuCham = kiemPhieuDangKyGpu({
-    ...PHIEU_CHUAN,
-    lenh: 'node scripts/a.mjs --ket="$OZ_GPU_KET_QUA"',
-  });
-  assert.equal(kqThieuTuCham.dat, false);
-  assert.ok(kqThieuTuCham.loi.some((x) => x.includes('tu cham')));
+  for (const lenhThieuCham of [
+    'node scripts/a.mjs --ket="$OZ_GPU_KET_QUA"',
+    'cd repo && node scripts/viec.mjs --vao="$PWD/vao.jsonl" --ket-qua-jsonl="$OZ_GPU_KET_QUA"',
+    'cd repo && node scripts/viec.mjs --ket-qua-jsonl="$OZ_GPU_KET_QUA" || node scripts/tu-cham.mjs',
+  ]) {
+    const kqThieu = kiemPhieuDangKyGpu({ ...PHIEU_CHUAN, lenh: lenhThieuCham });
+    assert.equal(kqThieu.dat, false, `Phai chan lenh khong tu cham: ${lenhThieuCham}`);
+  }
 
   const kq72gBanNgay = kiemPhieuDangKyGpu({ ...PHIEU_CHUAN, chiDem: false });
   assert.equal(kq72gBanNgay.dat, true);
   assert.ok(kq72gBanNgay.canhBao.some((x) => x.includes('--chi-dem')));
 });
 
-await test('4. Kiem tep vao.jsonl that tren dia bat buoc co id duy nhat', () => {
+await test('4. Kiem tep vao.jsonl that tren dia: bao loi khi khong ton tai hoac trung/thieu id', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-chuan-gpu-'));
   try {
+    const vaoThieu = path.join(tmpDir, 'khong-ton-tai.jsonl');
+    const kqThieu = kiemPhieuDangKyGpu({ ...PHIEU_CHUAN, vao: vaoThieu }, { kiemTraTepVao: true });
+    assert.equal(kqThieu.dat, false);
+    assert.ok(kqThieu.loi.some((x) => x.includes('khong tim thay')));
+
     const vaoHopLe = path.join(tmpDir, 'vao.jsonl');
     fs.writeFileSync(vaoHopLe, '{"id":"a1","ten":"bom"}\n{"id":"a2","ten":"van"}\n');
     assert.equal(kiemPhieuDangKyGpu({ ...PHIEU_CHUAN, vao: vaoHopLe }, { kiemTraTepVao: true }).dat, true);
@@ -100,12 +122,12 @@ await test('4. Kiem tep vao.jsonl that tren dia bat buoc co id duy nhat', () => 
 });
 
 await test('5. Endpoint va tham so chuan cho gemma4 (>=4096) & qwen3.5 (repeat_penalty=1.1)', () => {
-  assert.deepEqual(xacDinhEndpointGpu('http://192.168.1.131:11439'), {
-    url: 'http://192.168.1.131:11439/api/chat',
+  assert.deepEqual(xacDinhEndpointGpu('http://127.0.0.1:11439'), {
+    url: 'http://127.0.0.1:11439/api/chat',
     mode: 'ollama',
   });
-  assert.deepEqual(xacDinhEndpointGpu('http://192.168.1.131:11437/v1'), {
-    url: 'http://192.168.1.131:11437/v1/chat/completions',
+  assert.deepEqual(xacDinhEndpointGpu('http://127.0.0.1:11437/v1'), {
+    url: 'http://127.0.0.1:11437/v1/chat/completions',
     mode: 'openai',
   });
 

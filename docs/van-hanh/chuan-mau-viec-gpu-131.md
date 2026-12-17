@@ -42,4 +42,4 @@ gpu-viec dang-ky \
 
 ## 3. Phân Bổ Việc Theo 5 Tầng Nguồn Lực
 
-Xem kế hoạch phân bổ việc chi tiết tại [`../roadmap.md`](../roadmap.md) (mục 3: GPU `72g`, GPU `16g` / `5060`, `9Router`, Đội Thợ `0-Ultra-Token`, `Antigravity Ultra` tỉ lệ `10 - 80 - 10`).
+Xem phân bổ việc theo `5` tầng nguồn lực (GPU `72g`, GPU `16g` / `5060`, `9Router`, Đội Thợ `0-Ultra-Token`, `Antigravity Ultra` tỉ lệ `10 - 80 - 10`) trong bản cập nhật [`../roadmap.md`](../roadmap.md) (`#3173`) và sổ điều hành `oz-infra-codex` (`dieu-hanh/chuan-mau-viec-gpu-dem-va-phan-bo-nguon-luc.md`).
