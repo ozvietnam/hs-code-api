@@ -14,15 +14,21 @@ import { lamSachCross } from './lap-vao-doc.mjs';
 
 // Danh xưng + tối đa 2 chữ viết hoa liền sau (tên người). Không có lượng từ lồng nhau: tuyến tính.
 const RE_TEN = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][A-Za-z'’-]{0,30}(?:\s+[A-Z][A-Za-z'’-]{0,30})?/g;
-// Số điện thoại Mỹ: (212) 637-7020, 212-637-7020, 212.637.7020.
-const RE_DT = /\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
+// Số điện thoại Mỹ: (212) 637-7020, 212-637-7020, 212.637.7020 — kể cả khi chữ dính liền sau ("4486Website").
+const RE_DT = /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/g;
+// Tên cán bộ sau chức danh viết tắt: "NIS Judy Lee" (không đụng "NIS 231").
+const RE_CAN_BO = /\b(NIS|Import Specialist)\s+[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][a-z'’-]{1,30})?/g;
+// Bên xin phán quyết: "on behalf of [your client,] Công ty X (Thành phố, ST)".
+const RE_BEN_XIN = /on behalf of (?:your client,? )?[^.()]{1,80}(?:\([^)]{0,60}\))?/g;
 
 export function cheNguoi(s) {
-  let ten = 0; let dt = 0;
+  let ten = 0; let dt = 0; let ben = 0;
   const ra = xoaThuDienTu(String(s || ''))
     .replace(RE_TEN, () => { ten += 1; return '[tên]'; })
+    .replace(RE_CAN_BO, (m, chuc) => { ten += 1; return `${chuc} [tên]`; })
+    .replace(RE_BEN_XIN, () => { ben += 1; return 'on behalf of [bên xin]'; })
     .replace(RE_DT, () => { dt += 1; return '[điện thoại]'; });
-  return { ra, ten, dt };
+  return { ra, ten, dt, ben };
 }
 
 /** Các mã HTS phân loại hàng (bỏ Chương 99), giữ thứ tự, bỏ trùng. */
@@ -50,13 +56,13 @@ export function locMot(j) {
       biThuHoi: Boolean(j.operationallyRevoked) || thuHoi.length > 0, thuHoiBoi: thuHoi,
       van: sach.ra,
     },
-    ten: sach.ten + tieuDe.ten, dt: sach.dt + tieuDe.dt,
+    ten: sach.ten + tieuDe.ten, dt: sach.dt + tieuDe.dt, ben: sach.ben + tieuDe.ben,
   };
 }
 
 export function locThuMuc(tho) {
   const theoChuong = new Map(); const daCo = new Set();
-  const tk = { doc: 0, giu: 0, trung: 0, bo: {}, cheTen: 0, cheDienThoai: 0, biThuHoi: 0, theoChuong: {} };
+  const tk = { doc: 0, giu: 0, trung: 0, bo: {}, cheTen: 0, cheDienThoai: 0, cheBenXin: 0, biThuHoi: 0, theoChuong: {} };
   for (const f of fs.readdirSync(tho).filter((x) => x.endsWith('.jsonl')).sort()) {
     for (const dong of fs.readFileSync(path.join(tho, f), 'utf8').split('\n')) {
       if (!dong.trim()) continue;
@@ -66,7 +72,7 @@ export function locThuMuc(tho) {
       const r = locMot(j);
       if (!r.banGhi) { tk.bo[r.bo] = (tk.bo[r.bo] || 0) + 1; continue; }
       daCo.add(j.rulingNumber);
-      tk.giu += 1; tk.cheTen += r.ten; tk.cheDienThoai += r.dt; if (r.banGhi.biThuHoi) tk.biThuHoi += 1;
+      tk.giu += 1; tk.cheTen += r.ten; tk.cheDienThoai += r.dt; tk.cheBenXin += r.ben; if (r.banGhi.biThuHoi) tk.biThuHoi += 1;
       const c = r.banGhi.hs6.slice(0, 2);
       if (!theoChuong.has(c)) theoChuong.set(c, []);
       theoChuong.get(c).push(r.banGhi);

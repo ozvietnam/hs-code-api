@@ -45,6 +45,14 @@ ca('ca ngược: văn ngắn, số sai, không phải object', () => {
   can(locMot(thu({ text: 'RE: x short' })).bo === 'van-ngan', 'ngắn');
   can(locMot(thu({ rulingNumber: '../x' })).bo === 'so-sai' && locMot(null).bo === 'so-sai', 'số sai');
 });
+ca('che thêm: điện thoại dính chữ, "Re:" chữ thường cắt đầu thư, cán bộ NIS, bên xin "on behalf of"', () => {
+  const a = cheNguoi('Washington, DC 20250 Tel. 202.720.4486Website: x. Attn: Binding Rulings Section, NIS Judy Lee.These products. NIS 231 handles rice.');
+  can(!/4486|Judy|Lee/.test(a.ra) && a.ra.includes('NIS 231') && a.dt === 1 && a.ten === 1, a.ra);
+  const b = cheNguoi('requested a ruling on behalf of Stonehill Group LLC (Brooklyn, NY). You describe the goods.');
+  can(b.ra === 'requested a ruling on behalf of [bên xin]. You describe the goods.' && b.ben === 1, b.ra);
+  const r = locMot(thu({ text: `Water Shipping US Inc. 16945 Northchase Drive Houston, TX 77060 Re: The tariff classification of meat ${THAN} The applicable subheading will be 4202.21.9000.` }));
+  can(r.banGhi && !/Northchase|Houston|77060/.test(r.banGhi.van), r.banGhi && r.banGhi.van);
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -63,7 +71,7 @@ ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl
   fs.rmSync(tam, { recursive: true, force: true });
 });
 ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
-  for (const s of ['Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
+  for (const s of ['on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
 });
