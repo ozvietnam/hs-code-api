@@ -91,13 +91,16 @@ function cheTheo(s, re, ngan) {
 // Lượt 2: trong CÙNG CÂU với "[bên xin]" (tối đa 220 ký tự sau), che mọi tên công ty có hậu tố còn sót
 // ("[bên xin] client, Grillblazer, LLC", "a division of Berwick Offray LLC", "clients, Titin Athletic LLC and Samsung C&T America, Inc.").
 const RE_TEN_CTY = /(?:[A-Z0-9][\w&'’.\-]*[\s,]+){0,6}?(?:L\.?L\.?C\.?|LLC|Inc\.?|Corp(?:oration)?\.?|GmbH|Ltd\.?|Limited|Co\.,? Ltd\.?|S\.A\.|B\.V\.|L\.P\.)(?![A-Za-z])/g;
+// "dba Lilly Pulitzer", "DBA Speed Global", "doing business as (“DBA”) Gravis": tên thương mại theo sau.
+const RE_DBA_TEN = /\b(?:dba|d\/b\/a|DBA|D\/B\/A|t\/a|a\/k\/a|doing business as(?: \(“?DBA”?\))?)\s+(?:[A-Z0-9][\w&'’.\-]*(?:\s+|$)){1,5}/g;
 function cheCtyCungCau(s) {
   let ra = ''; let cuoi = 0; let dem = 0;
   for (let i = s.indexOf('[bên xin]'); i >= 0; i = s.indexOf('[bên xin]', cuoi)) {
     const tu = i + '[bên xin]'.length;
     let het = Math.min(s.length, tu + 220);
     const m = /\.\s+[A-Z]|\.[A-Z][a-z]/.exec(s.slice(tu, het)); if (m) het = tu + m.index;
-    const doan = s.slice(tu, het).replace(RE_TEN_CTY, (x) => (/[A-Z]/.test(x[0]) ? (dem += 1, '[bên xin]') : x));
+    const doan = s.slice(tu, het).replace(RE_TEN_CTY, (x) => (/[A-Z]/.test(x[0]) ? (dem += 1, '[bên xin]') : x))
+      .replace(RE_DBA_TEN, () => { dem += 1; return 'dba [bên xin]'; });
     ra += s.slice(cuoi, tu) + doan; cuoi = het;
     if (cuoi >= s.length) break;
   }

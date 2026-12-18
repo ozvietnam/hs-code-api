@@ -122,6 +122,7 @@ ca('vòng 4: khối người nhận sau "RE:", DBA viết hoa, tên công ty cù
     ['a ruling on behalf of your client a division of Berwick Offray LLC. The ribbon is woven.', /Berwick|Offray/],
     ['on behalf of your clients, Titin Athletic LLC and Samsung C&T America, Inc. The vest is padded.', /Titin|Samsung/],
     ['on behalf of Dr. Reddy’s Laboratories, Inc. The tablets are generic.', /Reddy/],
+    ['a ruling on behalf of Oxford Industries division, Sugartown Worldwide, LLC, dba Lilly Pulitzer. The flap is cork.', /Sugartown|Lilly|Pulitzer/],
   ];
   for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /\. The|; you/.test(r), r); }
 });
