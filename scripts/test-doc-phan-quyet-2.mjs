@@ -43,6 +43,16 @@ await ca('cầu: lấy dòng VN 851640 và câu luật theo tên Việt + chất
   can(/85164010/.test(y.messages[1].content) && /nồi hơi công nghiệp/.test(y.messages[1].content) && /2\. \[cauTao\]/.test(y.messages[1].content), y.messages[1].content.slice(0, 300));
 });
 
+await ca('lapCau dùng lại dòng VN lấy trước lượt A; lời nhắc lượt A có trần độ dài khi HS6 nhiều dòng', () => {
+  const truoc = dongVietNam('851640');
+  const cau = lapCau('851640', DOC_A, truoc);
+  can(cau.dongVN === truoc && cau.cauLuat.length > 0, 'không dùng lại dongTruoc');
+  const nhieu = dongVietNam('870322'); // 20 dòng 8 số + tiêu đề
+  const nhieuGia = Array.from({ length: 300 }, (_, i) => ({ ma: String(87032000 + i), chu: 'dòng '.repeat(20), dieuKien: ['câu hỏi điều kiện dài '.repeat(5)] }));
+  const y = thanA('m', { nguon: 'CROSS', van: VAN }, { maxTokens: 100, tatNghi: true }, [...nhieu, ...nhieuGia]);
+  const nd = y.messages[1].content; const doan = nd.slice(0, nd.indexOf('RULING TEXT'));
+  can(doan.length < 4600 && /dòng nữa/.test(doan) && nd.includes('80 ± 5 mL water tank'), `dài ${doan.length}`);
+});
 await ca('lượt A đi từ luật Việt Nam: lời nhắc có câu điều kiện dòng 8 số VN trước văn bản', () => {
   const y = thanA('m', { nguon: 'CROSS', van: VAN }, { maxTokens: 100, tatNghi: true }, dongVietNam('851640'));
   const nd = y.messages[1].content;

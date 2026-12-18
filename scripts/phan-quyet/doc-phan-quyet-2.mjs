@@ -81,8 +81,11 @@ export function thanA(model, dong, tc, dongVN = null) {
 }
 
 /** Bước cầu tất định: dòng VN + câu luật theo tên Việt và theo từng chất liệu chính (gộp, bỏ trùng). */
-export function lapCau(hs6, docA) {
-  const cau = cauSangLuatVN({ hs6, ten: docA?.tenChungVi || '' });
+export function lapCau(hs6, docA, dongTruoc = null) {
+  // dongTruoc: các dòng VN đã lấy trước lượt A — dùng lại, không gọi dongVietNam lần hai cho cùng văn bản.
+  const cau = dongTruoc
+    ? { hs6: String(hs6), dongVN: dongTruoc, cauLuat: docA?.tenChungVi ? cauLuatVietNam(docA.tenChungVi, String(hs6).slice(0, 4)) : [] }
+    : cauSangLuatVN({ hs6, ten: docA?.tenChungVi || '' });
   const daCo = new Set(cau.cauLuat.map((c) => c.id));
   for (const vl of mang(docA?.chatLieuChinhVi).slice(0, 3)) {
     for (const c of cauLuatVietNam(vl, String(hs6).slice(0, 4), { gioiHan: 6 })) if (!daCo.has(c.id)) { daCo.add(c.id); cau.cauLuat.push(c); }
@@ -141,7 +144,7 @@ if (laTepChinh(import.meta.url)) {
       let dongRa;
       if (!docA) dongRa = { loi: rA.loi || 'A:khong-boc-duoc-json', tho: String(rA.chu || '').slice(0, 300) };
       else {
-        const cau = lapCau(d.hs6, docA);
+        const cau = lapCau(d.hs6, docA, dongTruoc);
         const coDong8 = cau.dongVN.some((x) => x.ma);
         // Không có dòng 8 số VN dưới HS6 (mã nước ngoài không có trong biểu VN): không gọi lượt B, ghi rõ để soát tay.
         const rB = coDong8 ? await goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) }) : { chu: JSON.stringify({ traLoi: [], maVN: '', thieuDuKien: ['HS6 không có dòng 8 số trong biểu Việt Nam'], nhomDeNham: [] }) };
