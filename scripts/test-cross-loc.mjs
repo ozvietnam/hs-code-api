@@ -153,6 +153,9 @@ ca('vòng 6: "J. & P.", "the U.S. …", ngoặc kép mở, dba trước dấu ph
     ['a ruling on behalf of “U.S. Surgitech, Inc.” The pad is foam.', /Surgitech/],
     ['a ruling on behalf of "U.S. Surgitech, Inc." The pad is foam.', /Surgitech/],
     ['a ruling on behalf of your client Prinko Image Co. USA Inc. The pad is tape.', /Prinko|USA/],
+    ['a ruling on behalf of Juishi U.S.A. Fiberglass Co., you requested a ruling. The pad is glass.', /Juishi|Fiberglass/],
+    ['a ruling on behalf of Anhui Ruitong Intl. Trade Co., Ltd. The pad is a lens.', /Anhui|Ruitong|Trade/],
+    ['a ruling on behalf of Kathryn Bonanno, PG. FGA, Inc., you requested a ruling. The pad is wool.', /Bonanno|FGA/],
     ['a ruling on behalf of your client, The London Dough Co. USA (Dover, DE), also known as Doughlicious. The pad is dough.', /Dough|Dover/],
     ['a ruling on behalf of E. R. Squibb & Sons, LLC., a Bristol-Myers Squibb Company, you requested a ruling. The pad is a tablet.', /Squibb|Bristol/],
   ];

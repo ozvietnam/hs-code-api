@@ -31,7 +31,7 @@ const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg
   'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs',
   'incorporated', 'corporation', 'limited', 'company']); // "Flowers. Incorporated, dba …"
 // Chữ cái đầu tên viết tắt: "W.C. Bradley", "William M. Berry", "A.W.I. Acquisition Co." — dấu chấm KHÔNG phải hết câu.
-const RE_CON_HAU_TO = /^\s+(?:(?:USA|U\.S\.A\.?|America)\b|(?:[A-Z][\w&'’-]*\s+){0,3}(?:Inc|LLC|Ltd|Corp|Limited|GmbH)\b)/;
+const RE_CON_HAU_TO = /^\s+(?:(?:USA|U\.S\.A\.?|America)\b|(?:[A-Z][\w&'’-]*[,\s]+){0,3}(?:Inc|LLC|Ltd|Corp|Limited|GmbH|Co)\b)/;
 const LA_CHU_DAU = /^(?:[a-z]\.)*[a-z]$/;
 // Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
 const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']); // "Dr. Reddy’s Laboratories"
@@ -82,6 +82,7 @@ function hetBenXin(s, tu, ngan = false) {
       }
       if ((coKhoang || dinhCauMoi) && tiep && (HAU_TO.has(tiep.toLowerCase()) || LA_DBA.test(tiep))) continue; // "Acme Pty. Ltd.", "X Corp. DBA Y"
       if (coKhoang && LA_CHU_DAU.test(truoc) && tiep && /^[A-Z]/.test(tiep)) continue; // "W.C. Bradley", "Pedro O. Montalvo"
+      if (coKhoang && RE_CON_HAU_TO.test(sau)) continue; // "Kathryn Bonanno, PG. FGA, Inc., you …"
       if (coKhoang || dinhCauMoi) return i; // hết câu
     }
   }
