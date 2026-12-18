@@ -13,10 +13,24 @@ import { laTepChinh, xoaThuDienTu, laTiengAnh } from './chung-doc.mjs';
 const MOC_CUOI = ['The duties cited above', 'This ruling does not address', 'The holding set forth above', 'This ruling is being issued under',
   'For further information to assist', 'If you have any questions regarding the ruling', 'Duty rates are provided for your convenience'];
 
+// Có thư đặt "RE: <tiêu đề>" TRƯỚC khối người nhận ("Mr. X  Công ty  Số nhà  Thành phố, ST 12345  Dear …:" / "In your letter").
+// Nếu trong 600 ký tự đầu có mã bưu điện Mỹ trước lời chào / câu mở thân thư thì bỏ từ danh xưng đầu tiên tới đó.
+const RE_ZIP = /(?:\b[A-Z]{2}|\b[A-Z][a-z]+(?: [A-Z][a-z]+)?),? \d{5}(?:-\d{4})?\b/;
+const RE_MO_THAN = /Dear\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|is in response)|Your (?:letter|request)/;
+const RE_DANH_XUNG = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z]/;
+export function boKhoiNguoiNhan(t) {
+  const dau = t.slice(0, 600);
+  const mo = RE_MO_THAN.exec(dau); if (!mo) return t;
+  const truocMo = dau.slice(0, mo.index);
+  if (!RE_ZIP.test(truocMo)) return t;
+  const dx = RE_DANH_XUNG.exec(truocMo); if (!dx || dx.index < 4) return t;
+  return `${t.slice(0, dx.index).trimEnd()} ${t.slice(mo.index)}`;
+}
+
 /** Làm sạch toàn văn phán quyết CROSS. Trả chuỗi (có thể rỗng nếu không nhận ra cấu trúc thư). */
 export function lamSachCross(text) {
   // Chuẩn hoá khoảng trắng TRƯỚC khi tìm mốc (văn bản có xuống dòng giữa câu khuôn mẫu).
-  let t = String(text || '').replace(/[\r\n\t ]+/g, ' ');
+  let t = String(text || '').replace(/\s+/g, ' '); // \s gồm cả \v, \f, \u00a0 (văn bản cũ có \u000b giữa các dòng địa chỉ)
   // Bỏ đầu thư (cơ quan, số hồ sơ, TÊN + ĐỊA CHỈ người xin): cắt từ "RE:"/"Re:" (không dính sau chữ cái, vd "FURNITURE:";
   // văn bản cũ dính số "...02895RE:" vẫn nhận). Thư không có "RE:" thì cắt sau lời chào "Dear …:"; không có cả hai thì bỏ hẳn.
   const re = t.search(/(?<![A-Za-z])R[Ee]:\s/);
@@ -26,6 +40,7 @@ export function lamSachCross(text) {
     if (!chao) return '';
     t = t.slice(chao.index + chao[0].length);
   }
+  t = boKhoiNguoiNhan(t);
   t = t.replace(/Dear\s+[^:,\n]{1,80}[:,]\s*/, ''); // bỏ lời chào có tên người ("Dear Mr. X:" hoặc "Dear Mr. X,")
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }

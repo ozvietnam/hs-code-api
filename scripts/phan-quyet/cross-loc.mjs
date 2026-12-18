@@ -28,9 +28,10 @@ const RE_KHACH_CUA = /\byour\s+client\s*,?\s*(?=[A-Z0-9])/g;
 // Hậu tố công ty có dấu chấm: "Inc.", "Co.", "Pty. Ltd.". Sau hậu tố mà là chữ Hoa thì coi là HẾT TÊN, trừ khi chữ đó lại là hậu tố.
 const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 'pty', 'plc', 'p.l.c', 'b.v', 'n.v', 'a.g',
   's.r.l', 's.p.a', 's.a.s', 'k.k', 'gmbh', 'ag', 'sa', 'srl', 'bv', 'ind', 'inds', 'assn', 'assoc', 'mfrs', 'co.ltd', 'l.p', 'lp', 'llp',
-  'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept']);
+  'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']);
 // Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
-const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept']);
+const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']); // "Dr. Reddy’s Laboratories"
+const LA_DBA = /^(?:dba|d\/b\/a|d\.b\.a|t\/a|a\/k\/a|aka)$/i;
 // Chữ thường được phép nằm TRONG tên công ty; gặp chữ thường khác ("for", "on", "concerning", "whether"…) là hết tên.
 const CHU_TRONG_TEN = new Set(['of', 'and', 'de', 'des', 'du', 'la', 'le', 'el', 'the', 'y', 'e', 'et', 'und', 'dba', 'd/b/a', 'a/k/a', 'aka', 'van', 'von', 'da', 'do', 'di',
   'doing', 'business', 'as', 'trading', 't/a', 'formerly', 'known', 'also']); // "doing business as (“DBA”) X", "also known as"
@@ -61,13 +62,13 @@ function hetBenXin(s, tu, ngan = false) {
       // Văn bản CROSS cũ hay dính chữ sau dấu chấm ("Packaging.The", "BV.Product"): chữ Hoa + thường liền sau dấu chấm là câu mới.
       const dinhCauMoi = !coKhoang && /^[A-Z][a-z]/.test(sau);
       if (HAU_TO.has(truoc)) {
-        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep))) continue; // "Inc. (“CTI”)", "Inc. dba …"
+        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (tiep && LA_DBA.test(tiep))) continue; // "Inc. (“CTI”)", "Inc. dba …", "Inc. DBA …"
         if (!coKhoang && !dinhCauMoi) continue; // "Inc.,", "Inc./The Kroger Co."
         if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Pty. Ltd.", "Bros. Co. LLC"
         if (VIET_TAT_TIEP.has(truoc)) continue; // "St. Louis Group"
         return i; // "Spin Master Inc. Color photographs …"
       }
-      if ((coKhoang || dinhCauMoi) && tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Acme Pty. Ltd."
+      if ((coKhoang || dinhCauMoi) && tiep && (HAU_TO.has(tiep.toLowerCase()) || LA_DBA.test(tiep))) continue; // "Acme Pty. Ltd.", "X Corp. DBA Y"
       if (coKhoang || dinhCauMoi) return i; // hết câu
     }
   }
@@ -87,10 +88,26 @@ function cheTheo(s, re, ngan) {
   }
   return { ra: ra + s.slice(cuoi), dem };
 }
+// Lượt 2: trong CÙNG CÂU với "[bên xin]" (tối đa 220 ký tự sau), che mọi tên công ty có hậu tố còn sót
+// ("[bên xin] client, Grillblazer, LLC", "a division of Berwick Offray LLC", "clients, Titin Athletic LLC and Samsung C&T America, Inc.").
+const RE_TEN_CTY = /(?:[A-Z0-9][\w&'’.\-]*[\s,]+){0,6}?(?:L\.?L\.?C\.?|LLC|Inc\.?|Corp(?:oration)?\.?|GmbH|Ltd\.?|Limited|Co\.,? Ltd\.?|S\.A\.|B\.V\.|L\.P\.)(?![A-Za-z])/g;
+function cheCtyCungCau(s) {
+  let ra = ''; let cuoi = 0; let dem = 0;
+  for (let i = s.indexOf('[bên xin]'); i >= 0; i = s.indexOf('[bên xin]', cuoi)) {
+    const tu = i + '[bên xin]'.length;
+    let het = Math.min(s.length, tu + 220);
+    const m = /\.\s+[A-Z]|\.[A-Z][a-z]/.exec(s.slice(tu, het)); if (m) het = tu + m.index;
+    const doan = s.slice(tu, het).replace(RE_TEN_CTY, (x) => (/[A-Z]/.test(x[0]) ? (dem += 1, '[bên xin]') : x));
+    ra += s.slice(cuoi, tu) + doan; cuoi = het;
+    if (cuoi >= s.length) break;
+  }
+  return { ra: ra + s.slice(cuoi), dem };
+}
 export function cheBenXin(chu) {
   const a = cheTheo(String(chu || ''), RE_MO_BEN_XIN, false);
   const b = cheTheo(a.ra, RE_KHACH_CUA, true);
-  return { ra: b.ra, dem: a.dem + b.dem };
+  const c = cheCtyCungCau(b.ra);
+  return { ra: c.ra, dem: a.dem + b.dem + c.dem };
 }
 
 export function cheNguoi(s) {

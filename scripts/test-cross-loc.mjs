@@ -107,6 +107,24 @@ ca('hết hạn mức 160 ký tự mà chưa thấy hết câu: không nuốt c�
   const r = cheBenXin(dai).ra;
   can(r.startsWith('on behalf of [bên xin], ') && r.includes('Y'.repeat(150)), r.slice(0, 80));
 });
+ca('vòng 4: khối người nhận sau "RE:", DBA viết hoa, tên công ty cùng câu với bên xin, "Dr. Reddy’s"', () => {
+  const t1 = `RE: The tariff classification of Biokia berry products from Finland Ms. Jane Roe BDG International, Inc. 840 Tollgate Road Elgin, IL 60123 In your letter dated April 4, 2017, you requested a ruling. ${THAN}`;
+  const v1 = locMot(thu({ text: t1 })).banGhi.van;
+  can(!/BDG|Tollgate|Elgin|60123|Roe/.test(v1) && v1.startsWith('RE: The tariff classification of Biokia berry products from Finland In your letter'), v1.slice(0, 140));
+  const t2 = `RE: Article 509 Mr. John Doe Royal Customs Brokers, Inc., DBA Speed Global\u000b2299 Kenmore Ave\u000bBuffalo, NY 14207 In your letter you asked. ${THAN}`;
+  const v2 = locMot(thu({ text: t2 })).banGhi.van;
+  can(!/Royal|Kenmore|Buffalo|14207/.test(v2), v2.slice(0, 120));
+  const t3 = `RE: The tariff classification of a lamp Mr. Al Bo KPC Products 16 Goddard Irvine, California 92618 Dear Mr. Bo: ${THAN}`;
+  can(!/KPC|Goddard|Irvine|92618/.test(locMot(thu({ text: t3 })).banGhi.van), 't3');
+  const cs = [
+    ['on behalf of Mario Group Corp. DBA Mario Sardo Sales, Inc.; you requested a ruling.', /Mario|Sardo/],
+    ['on behalf of [x] its client, Grillblazer, LLC. The grill is steel.', /Grillblazer/],
+    ['a ruling on behalf of your client a division of Berwick Offray LLC. The ribbon is woven.', /Berwick|Offray/],
+    ['on behalf of your clients, Titin Athletic LLC and Samsung C&T America, Inc. The vest is padded.', /Titin|Samsung/],
+    ['on behalf of Dr. Reddy’s Laboratories, Inc. The tablets are generic.', /Reddy/],
+  ];
+  for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /\. The|; you/.test(r), r); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -125,7 +143,7 @@ ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl
   fs.rmSync(tam, { recursive: true, force: true });
 });
 ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
-  for (const s of ['your client, A, '.repeat(40000), 'behalf behalf '.repeat(40000), 'on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
+  for (const s of ['[bên xin] Aaa '.repeat(40000), `[bên xin] ${'Aaa Bbb, '.repeat(40000)}`, 'on behalf of X Inc. DBA '.repeat(40000), `RE: x ${'Mr. A '.repeat(40000)}`, 'your client, A, '.repeat(40000), 'behalf behalf '.repeat(40000), 'on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
 });
