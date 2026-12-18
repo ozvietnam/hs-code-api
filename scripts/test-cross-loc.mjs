@@ -129,14 +129,22 @@ ca('vòng 4: khối người nhận sau "RE:", DBA viết hoa, tên công ty cù
     ['a ruling on behalf of A.W.I. Acquisition Co., dba Allied International. The samples are returned.', /Acquisition|Allied/],
     ['a ruling on behalf of your client, J. Bond & Sons, Ltd. (dba JBS Equipment), located in Canada. The item is a bucket.', /Bond|JBS/],
     ['a ruling on behalf of your client, Flowers. Incorporated, dba Burton & Burton. The sample is retained.', /Flowers|Burton/],
+    ['a ruling on behalf of your client, U.S. Surgitech, Inc. The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of your client, S.A. Vitabri, of Besancon, France. The ruling concerns gazebos.', /Vitabri/],
   ];
   for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /\. The|; you/.test(r), r); }
 });
-ca('vòng 5: tên bên xin nhắc lại trong thân văn bản cũng bị che; không đụng chữ khác', () => {
-  const vao = 'In your letter, on behalf of your client, Pacific Motion DBA Stanton, you requested a ruling. Pacific Motion DBA Stanton, item the Upholstery Kit, is woven. Stanton also sells foam. The Motion Kit is red.';
-  const r = cheNguoi(vao).ra;
-  can(!/Pacific|Stanton/.test(r), r);
-  can(/Upholstery Kit, is woven/.test(r) && /The Motion Kit is red\./.test(r), r);
+ca('vòng 5: tên bên xin nhắc lại trong thân văn bản cũng bị che; không che nhầm địa danh / chữ thường', () => {
+  const r1 = cheNguoi('In your letter, on behalf of your client, Pacific Motion DBA Stanton, you requested a ruling. Pacific Motion DBA Stanton, item the Upholstery Kit, is woven. The Motion Kit is red.').ra;
+  can(!/Pacific|Stanton/.test(r1) && /Upholstery Kit, is woven/.test(r1) && /The Motion Kit is red\./.test(r1), r1);
+  const r2 = cheNguoi('a ruling on behalf of Gamex, Inc. of St.-Paul, Quebec. Gamex, Inc. purchases used tractors.').ra;
+  can(!/Gamex/.test(r2) && /purchases used tractors/.test(r2), r2);
+  const r3 = cheNguoi('a ruling on behalf of your client, Renault Samsung Motors of Gangseo-gu, Republic of Korea. The heads are cast in Japan and assembled in Republic of Korea.').ra;
+  can(!/Renault/.test(r3) && /assembled in Republic of Korea\./.test(r3), r3);
+  const r4 = cheNguoi('a ruling on behalf of your client, Flowers. Incorporated, dba Burton & Burton. The ribbon has Flowers printed on it.').ra;
+  can(!/Burton/.test(r4) && /has Flowers printed/.test(r4), r4);
+  const r5 = cheNguoi('on behalf of Acme S.A. The product is a valve.').ra;
+  can(/\[bên xin\]\. The product is a valve\./.test(r5), r5);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');

@@ -64,6 +64,8 @@ function hetBenXin(s, tu, ngan = false) {
       const coKhoang = sau === '' || /^\s/.test(sau);
       // Văn bản CROSS cũ hay dính chữ sau dấu chấm ("Packaging.The", "BV.Product"): chữ Hoa + thường liền sau dấu chấm là câu mới.
       const dinhCauMoi = !coKhoang && /^[A-Z][a-z]/.test(sau);
+      // Viết tắt đứng ĐẦU tên ("U.S. Surgitech, Inc.", "S.A. Vitabri"): đi tiếp; đứng cuối ("Acme S.A. The …") vẫn là hết tên.
+      if (j === tu && coKhoang && LA_CHU_DAU.test(truoc) && tiep && /^[A-Z]/.test(tiep)) continue;
       if (HAU_TO.has(truoc)) {
         if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (tiep && LA_DBA.test(tiep))) continue; // "Inc. (“CTI”)", "Inc. dba …", "Inc. DBA …"
         if (!coKhoang && !dinhCauMoi) continue; // "Inc.,", "Inc./The Kroger Co."
@@ -112,22 +114,29 @@ function cheCtyCungCau(s) {
   return { ra: ra + s.slice(cuoi), dem };
 }
 // Lượt 3: tên bên xin đã che ở câu mở đầu mà THÂN văn bản nhắc lại ("Pacific Motion DBA Stanton, item the …") → che nốt.
-// Tách theo dba / dấu phẩy để bắt cả tên chính lẫn tên thương mại; chỉ dùng mảnh có chữ Hoa và dài từ 6 ký tự (tránh "Inc", "LLC").
+// Chỉ dùng mảnh ĐẶC TRƯNG để không che nhầm địa danh / chữ thường ("Republic of Korea", "Flowers"):
+//  - cả tên khi không có dấu phẩy / ngoặc; - mảnh đầu (trước phẩy, ngoặc, dba) nếu từ 2 chữ;
+//  - mảnh đầu kèm hậu tố công ty ("Gamex, Inc."); - tên thương mại sau dba nếu từ 2 chữ.
+const RE_DAU_HAU_TO = /^(.+?(?:,\s*|\s+)(?:Inc|LLC|L\.L\.C|Corp|Corporation|Ltd|Limited|Co|GmbH|S\.A|B\.V)\.?)(?![A-Za-z])/;
+const RE_TACH_DBA = /\s*(?:,|\(|\)|\b(?:dba|DBA|d\/b\/a|D\/B\/A|t\/a|a\/k\/a)\b)\s*/;
+function manhDacTrung(t) {
+  const ra = [];
+  const goc = t.trim().replace(/[\s,.;:()]+$/, '');
+  const duoc = (x, haiChu) => x.length >= 6 && x.length <= 80 && /^[A-Z0-9]/.test(x) && (!haiChu || x.split(/\s+/).length >= 2);
+  if (!/[,(]/.test(goc) && duoc(goc, false)) ra.push(goc);
+  const dau = goc.split(RE_TACH_DBA)[0].trim().replace(/[\s.]+$/, '');
+  if (duoc(dau, true)) ra.push(dau);
+  const ht = RE_DAU_HAU_TO.exec(goc); if (ht && duoc(ht[1], false)) ra.push(ht[1]);
+  const dba = /\b(?:dba|DBA|d\/b\/a|D\/B\/A|t\/a|a\/k\/a)\s+([^,()]+)/.exec(goc);
+  if (dba) { const x = dba[1].trim().replace(/[\s.]+$/, ''); if (duoc(x, true)) ra.push(x); }
+  return ra;
+}
 function cheNhacLai(s, ten) {
-  const manh = new Set();
-  for (const t of ten) {
-    const goc = t.trim().replace(/[\s,.;:()]+$/, '');
-    if (goc.length >= 6 && goc.length <= 80) manh.add(goc);
-    for (const x of goc.split(/\s*(?:,|\(|\)|\b(?:dba|DBA|d\/b\/a|D\/B\/A|t\/a|a\/k\/a)\b)\s*/)) {
-      const y = x.trim().replace(/[\s,.;:]+$/, '');
-      if (y.length >= 6 && y.length <= 60 && y.split(/\s+/).length <= 6 && /[A-Z]/.test(y[0]) && !HAU_TO.has(y.toLowerCase().replace(/\.$/, ''))) manh.add(y);
-    }
-  }
+  const manh = new Set(ten.flatMap(manhDacTrung));
   let ra = s; let dem = 0;
   for (const x of [...manh].sort((p, q) => q.length - p.length)) {
-    ra = ra.split(x).join('\u0000');
-    const n = ra.split('\u0000').length - 1;
-    if (n) { dem += n; ra = ra.split('\u0000').join('[bên xin]'); }
+    const n = ra.split(x).length - 1;
+    if (n) { dem += n; ra = ra.split(x).join('[bên xin]'); }
   }
   return { ra, dem };
 }
