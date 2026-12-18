@@ -7,10 +7,10 @@
 //   B. Trả lời từng câu điều kiện Việt Nam bằng dữ kiện (dẫn số thứ tự dữ kiện), ra mã 8 số Việt Nam hoặc "thiếu dữ kiện";
 //      nhóm dễ nhầm CHỈ chọn trong các câu luật Việt Nam của bước cầu.
 // Môi trường và cách chạy lại giống doc-phan-quyet.mjs (OZ_GPU_URL, OZ_GPU_MODEL, OZ_GPU_KEY, OZ_GPU_LUONG, OZ_GPU_KET_QUA,
-// OZ_GPU_MAX_TOKENS, OZ_GPU_TAT_NGHI; SIGTERM thoát 143; chạy lại chỉ bỏ id đã có bản ghi).
+// OZ_GPU_MAX_TOKENS, OZ_GPU_TAT_NGHI; SIGTERM thoát 143 ngay, không ghi mục dở; chạy lại chỉ bỏ id đã có bản ghi).
 // Dùng: node scripts/phan-quyet/doc-phan-quyet-2.mjs --vao=<vao.jsonl(.gz)> [--ket-qua-jsonl=<tệp>] [--gioi-han=n]
 import fs from 'node:fs';
-import { docJsonl, laTepChinh, soDuong } from './chung-doc.mjs';
+import { docJsonl, laTepChinh, soDuong, ganDungNgay } from './chung-doc.mjs';
 import { bocJson, diemCuoi, goiMoHinh } from './doc-phan-quyet.mjs';
 import { cauSangLuatVN, cauLuatVietNam, dongVietNam } from './cau-luat-vn.mjs';
 
@@ -149,11 +149,10 @@ if (laTepChinh(import.meta.url)) {
   const daXong = new Set(fs.existsSync(tepRa) ? docJsonl(tepRa).filter((o) => o.id && o.banGhi).map((o) => o.id) : []);
   const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, gioiHan);
   const fd = fs.openSync(tepRa, 'a');
-  let i = 0; let xong = 0; let dung = false;
-  const xinDung = (tin) => { if (!dung) { dung = true; console.error(`nhận ${tin}: không nhận mục mới`); } };
-  process.on('SIGTERM', () => xinDung('SIGTERM')); process.on('SIGINT', () => xinDung('SIGINT'));
+  let i = 0; let xong = 0;
+  ganDungNgay(fd, () => i - xong);
   const tho = async () => {
-    while (!dung && i < viec.length) {
+    while (i < viec.length) {
       const d = viec[i]; i += 1;
       const bd = Date.now();
       const dongTruoc = dongVietNam(d.hs6); // tất định, trước khi đọc: đi từ luật Việt Nam
@@ -179,6 +178,6 @@ if (laTepChinh(import.meta.url)) {
   };
   await Promise.all(Array.from({ length: luong }, tho));
   fs.closeSync(fd);
-  console.log(`xong ${xong} mục (đã có trước ${daXong.size})${dung ? ' — dừng giữa chừng' : ''}`);
-  process.exit(dung ? 143 : 0);
+  console.log(`xong ${xong} mục (đã có trước ${daXong.size})`);
+  process.exit(0);
 }

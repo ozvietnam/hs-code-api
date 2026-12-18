@@ -8,7 +8,7 @@
 // Dùng: node scripts/phan-quyet/doc-phan-quyet.mjs --vao=<vao.jsonl> [--ket-qua-jsonl=<tệp>] [--gioi-han=n]
 import fs from 'node:fs';
 import path from 'node:path';
-import { docJsonl, laTepChinh, soDuong } from './chung-doc.mjs';
+import { docJsonl, laTepChinh, soDuong, ganDungNgay } from './chung-doc.mjs';
 
 export const PHIEN_BAN_LOI_NHAC = 'doc-phan-quyet@1';
 export const LOI_NHAC = `You read ONE customs tariff classification ruling (US CBP or EU BTI) and extract a structured record for a Vietnamese HS classification knowledge base.
@@ -102,12 +102,10 @@ if (laTepChinh(import.meta.url)) {
   const daXong = new Set(fs.existsSync(tepRa) ? docJsonl(tepRa).filter((o) => o.id && o.banGhi).map((o) => o.id) : []);
   const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, gioiHan);
   const fd = fs.openSync(tepRa, 'a');
-  let i = 0; let xong = 0; let dung = false;
-  const xinDung = (tin) => { if (!dung) { dung = true; console.error(`nhận ${tin}: không nhận mục mới, chờ mục đang đọc rồi đóng tệp`); } };
-  process.on('SIGTERM', () => xinDung('SIGTERM'));
-  process.on('SIGINT', () => xinDung('SIGINT'));
+  let i = 0; let xong = 0;
+  ganDungNgay(fd, () => i - xong);
   const tho = async () => {
-    while (!dung && i < viec.length) {
+    while (i < viec.length) {
       const d = viec[i]; i += 1;
       const bd = Date.now();
       const r = await goiMoHinh(d, { url, model, key, maxTokens, tatNghi });
@@ -120,6 +118,6 @@ if (laTepChinh(import.meta.url)) {
   };
   await Promise.all(Array.from({ length: luong }, tho));
   fs.closeSync(fd);
-  console.log(`xong ${xong} mục (đã có trước ${daXong.size})${dung ? ' — dừng giữa chừng, chạy lại để đọc tiếp' : ''}`);
-  process.exit(dung ? 143 : 0);
+  console.log(`xong ${xong} mục (đã có trước ${daXong.size})`);
+  process.exit(0);
 }
