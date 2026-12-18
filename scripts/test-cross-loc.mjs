@@ -53,6 +53,10 @@ ca('che thêm: điện thoại dính chữ, "Re:" chữ thường cắt đầu t
   const r = locMot(thu({ text: `Water Shipping US Inc. 16945 Northchase Drive Houston, TX 77060 Re: The tariff classification of meat ${THAN} The applicable subheading will be 4202.21.9000.` }));
   can(r.banGhi && !/Northchase|Houston|77060/.test(r.banGhi.van), r.banGhi && r.banGhi.van);
 });
+ca('xuống dòng \\r thành khoảng trắng, không dính chữ ("ChinaIn")', () => {
+  const v = locMot(thu()).banGhi.van;
+  can(v.startsWith('RE: The tariff classification of a handbag from China ') && !/ChinaStyle|China[A-Z]/.test(v), v.slice(0, 120));
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
