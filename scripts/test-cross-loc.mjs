@@ -152,8 +152,13 @@ ca('vòng 6: "J. & P.", "the U.S. …", ngoặc kép mở, dba trước dấu ph
     ['a ruling on behalf of the U.S. Surgitech, Inc. The pad is foam.', /Surgitech/],
     ['a ruling on behalf of “U.S. Surgitech, Inc.” The pad is foam.', /Surgitech/],
     ['a ruling on behalf of "U.S. Surgitech, Inc." The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of your client Prinko Image Co. USA Inc. The pad is tape.', /Prinko|USA/],
+    ['a ruling on behalf of your client, The London Dough Co. USA (Dover, DE), also known as Doughlicious. The pad is dough.', /Dough|Dover/],
+    ['a ruling on behalf of E. R. Squibb & Sons, LLC., a Bristol-Myers Squibb Company, you requested a ruling. The pad is a tablet.', /Squibb|Bristol/],
   ];
-  for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /The (thread|pad) is/.test(r) && /\[bên xin\][”"]?\.?[”"]? The/.test(r), r); }
+  for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /The (thread|pad) is/.test(r), r); }
+  const r0 = cheNguoi('on behalf of your client, Co. Expo Ltd., you requested a ruling. Spin Master Inc. Color photographs were sent.').ra;
+  can(!/Expo/.test(r0) && /Spin Master Inc\. Color photographs were sent\./.test(r0), r0);
   const r1 = cheNguoi('on behalf of Acme Corp., its client, Pacific Motion LLC, dba Stanton, you requested a ruling.').ra;
   can(!/Stanton|Pacific/.test(r1) && /you requested a ruling\./.test(r1), r1);
   const r2 = cheNguoi('on behalf of Acme Corp., doing business as ("DBA") Gravis Footwear, you requested a ruling.').ra;

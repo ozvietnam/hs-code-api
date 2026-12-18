@@ -31,6 +31,7 @@ const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg
   'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs',
   'incorporated', 'corporation', 'limited', 'company']); // "Flowers. Incorporated, dba …"
 // Chữ cái đầu tên viết tắt: "W.C. Bradley", "William M. Berry", "A.W.I. Acquisition Co." — dấu chấm KHÔNG phải hết câu.
+const RE_CON_HAU_TO = /^\s+(?:(?:USA|U\.S\.A\.?|America)\b|(?:[A-Z][\w&'’-]*\s+){0,3}(?:Inc|LLC|Ltd|Corp|Limited|GmbH)\b)/;
 const LA_CHU_DAU = /^(?:[a-z]\.)*[a-z]$/;
 // Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
 const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']); // "Dr. Reddy’s Laboratories"
@@ -45,7 +46,8 @@ function hetBenXin(s, tu, ngan = false) {
     const ch = s[i];
     if (ch === ';' || ch === '\n') return i;
     if (/\s/.test(ch) && i - tu > 2) {
-      const w = /^\s+([a-z][a-z/]*)\b/.exec(s.slice(i, i + 20));
+      const w = /^\s+([a-z][a-z/]*)\b(\s+[A-Z])?/.exec(s.slice(i, i + 24));
+      if (w && (w[1] === 'a' || w[1] === 'an') && w[2] && /,\s*$/.test(s.slice(tu, i + 1))) continue; // "LLC., a Bristol-Myers Squibb Company"
       if (w && !CHU_TRONG_TEN.has(w[1])) return i; // "Grohe America on whether …"
     }
     if (ch === ',' && ngan) {
@@ -73,6 +75,9 @@ function hetBenXin(s, tu, ngan = false) {
         if (!coKhoang && !dinhCauMoi) continue; // "Inc.,", "Inc./The Kroger Co."
         if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Pty. Ltd.", "Bros. Co. LLC"
         if (VIET_TAT_TIEP.has(truoc)) continue; // "St. Louis Group"
+        // Tên còn tiếp tới một hậu tố nữa ("Prinko Image Co. USA Inc.", "Co. Expo Ltd.", "The London Dough Co. USA (Dover, DE)").
+        if (RE_CON_HAU_TO.test(sau)) continue;
+        if (dauTen && tiep && /^[A-Z]/.test(tiep)) continue; // hậu tố đứng đầu tên: "Co. Expo Ltd."
         return i; // "Spin Master Inc. Color photographs …"
       }
       if ((coKhoang || dinhCauMoi) && tiep && (HAU_TO.has(tiep.toLowerCase()) || LA_DBA.test(tiep))) continue; // "Acme Pty. Ltd.", "X Corp. DBA Y"
