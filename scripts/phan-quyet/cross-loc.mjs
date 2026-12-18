@@ -61,11 +61,13 @@ function hetBenXin(s, tu, ngan = false) {
       const sau = s.slice(i + 1, i + 40);
       const m = /^[\s"”’)]*([A-Za-z][A-Za-z/]*|\()?/.exec(sau);
       const tiep = m && m[1];
-      const coKhoang = sau === '' || /^\s/.test(sau);
+      const coKhoang = sau === '' || /^["”’)]*\s/.test(sau); // 'Inc.” The …' cũng là hết câu
       // Văn bản CROSS cũ hay dính chữ sau dấu chấm ("Packaging.The", "BV.Product"): chữ Hoa + thường liền sau dấu chấm là câu mới.
       const dinhCauMoi = !coKhoang && /^[A-Z][a-z]/.test(sau);
       // Viết tắt đứng ĐẦU tên ("U.S. Surgitech, Inc.", "S.A. Vitabri"): đi tiếp; đứng cuối ("Acme S.A. The …") vẫn là hết tên.
-      if (j === tu && coKhoang && LA_CHU_DAU.test(truoc) && tiep && /^[A-Z]/.test(tiep)) continue;
+      const dauTen = /^(?:the\s+|["“‘'(]\s*)*$/i.test(s.slice(tu, j)); // "the U.S. Surgitech", "“U.S. Surgitech"
+      if (dauTen && coKhoang && LA_CHU_DAU.test(truoc) && tiep && /^[A-Z]/.test(tiep)) continue;
+      if (coKhoang && LA_CHU_DAU.test(truoc) && /^\s+&/.test(sau)) continue; // "J. & P. Coats, Inc."
       if (HAU_TO.has(truoc)) {
         if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (tiep && LA_DBA.test(tiep))) continue; // "Inc. (“CTI”)", "Inc. dba …", "Inc. DBA …"
         if (!coKhoang && !dinhCauMoi) continue; // "Inc.,", "Inc./The Kroger Co."
@@ -99,7 +101,8 @@ function cheTheo(s, re, ngan, ten = []) {
 // ("[bên xin] client, Grillblazer, LLC", "a division of Berwick Offray LLC", "clients, Titin Athletic LLC and Samsung C&T America, Inc.").
 const RE_TEN_CTY = /(?:[A-Z0-9][\w&'’.\-]*[\s,]+){0,6}?(?:L\.?L\.?C\.?|LLC|Inc\.?|Corp(?:oration)?\.?|GmbH|Ltd\.?|Limited|Co\.,? Ltd\.?|S\.A\.|B\.V\.|L\.P\.)(?![A-Za-z])/g;
 // "dba Lilly Pulitzer", "DBA Speed Global", "doing business as (“DBA”) Gravis": tên thương mại theo sau.
-const RE_DBA_TEN = /\b(?:dba|d\/b\/a|DBA|D\/B\/A|t\/a|a\/k\/a|doing business as(?: \(“?DBA”?\))?)\s+(?:[A-Z0-9][\w&'’.\-]*(?:\s+|$)){1,5}/g;
+// Tên sau dba có thể dừng trước ",", ";", ")" ("LLC, dba Stanton, you requested …").
+const RE_DBA_TEN = /\b(?:dba|d\/b\/a|DBA|D\/B\/A|t\/a|a\/k\/a|f\/k\/a|doing business as(?: \(["“]?DBA["”]?\))?|(?:also|formerly) known as|trading as)\s+[A-Z0-9][\w&'’.\-]*(?:\s+(?:&|[A-Z0-9][\w&'’.\-]*)){0,4}/g;
 function cheCtyCungCau(s) {
   let ra = ''; let cuoi = 0; let dem = 0;
   for (let i = s.indexOf('[bên xin]'); i >= 0; i = s.indexOf('[bên xin]', cuoi)) {

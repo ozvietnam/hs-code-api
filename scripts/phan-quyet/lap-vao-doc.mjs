@@ -15,7 +15,9 @@ const MOC_CUOI = ['The duties cited above', 'This ruling does not address', 'The
 
 // Có thư đặt "RE: <tiêu đề>" TRƯỚC khối người nhận ("Mr. X  Công ty  Số nhà  Thành phố, ST 12345  Dear …:" / "In your letter").
 // Nếu trong 600 ký tự đầu có mã bưu điện Mỹ trước lời chào / câu mở thân thư thì bỏ từ danh xưng đầu tiên tới đó.
-const RE_ZIP = /(?:\b[A-Z]{2}|\b[A-Z][a-z]+(?: [A-Z][a-z]+)?),? \d{5}(?:-\d{4})?\b/;
+// Địa chỉ Mỹ: "Elgin, IL 60123" (mã bang thật) hoặc ", Illinois 60123" (tên bang sau dấu phẩy). Không nhận "model AB 12345".
+const MA_BANG = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY';
+const RE_ZIP = new RegExp(`(?:\\b(?:${MA_BANG})|,\\s*[A-Z][a-z]+(?: [A-Z][a-z]+)?),? \\d{5}(?:-\\d{4})?\\b`);
 const RE_MO_THAN = /Dear\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|is in response)|Your (?:letter|request)/;
 const RE_DANH_XUNG = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z]/;
 export function boKhoiNguoiNhan(t) {

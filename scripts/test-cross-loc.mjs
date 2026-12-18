@@ -146,6 +146,27 @@ ca('vòng 5: tên bên xin nhắc lại trong thân văn bản cũng bị che; k
   const r5 = cheNguoi('on behalf of Acme S.A. The product is a valve.').ra;
   can(/\[bên xin\]\. The product is a valve\./.test(r5), r5);
 });
+ca('vòng 6: "J. & P.", "the U.S. …", ngoặc kép mở, dba trước dấu phẩy, "also known as", ZIP chỉ nhận mã bang thật', () => {
+  const cs = [
+    ['a ruling on behalf of J. & P. Coats, Inc. The thread is cotton.', /Coats|& P\./],
+    ['a ruling on behalf of the U.S. Surgitech, Inc. The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of “U.S. Surgitech, Inc.” The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of "U.S. Surgitech, Inc." The pad is foam.', /Surgitech/],
+  ];
+  for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /The (thread|pad) is/.test(r) && /\[bên xin\][”"]?\.?[”"]? The/.test(r), r); }
+  const r1 = cheNguoi('on behalf of Acme Corp., its client, Pacific Motion LLC, dba Stanton, you requested a ruling.').ra;
+  can(!/Stanton|Pacific/.test(r1) && /you requested a ruling\./.test(r1), r1);
+  const r2 = cheNguoi('on behalf of Acme Corp., doing business as ("DBA") Gravis Footwear, you requested a ruling.').ra;
+  can(!/Gravis/.test(r2) && /you requested a ruling\./.test(r2), r2);
+  const r3 = cheNguoi('on behalf of Doughlicious Ltd., also known as Doughlicious USA, you requested a ruling.').ra;
+  can(!/Doughlicious/.test(r3) && /you requested a ruling\./.test(r3), r3);
+  const t4 = `RE: The tariff classification of Dr. Martens model AB 12345 Your request asks about boots. ${THAN}`;
+  const v4 = locMot(thu({ text: t4 })).banGhi.van;
+  can(/^RE: The tariff classification of (?:Dr\. Martens|\[tên\]) model AB 12345 Your request/.test(v4), v4.slice(0, 120)); // tiêu đề không bị cắt ("Dr. Martens" bị che theo luật danh xưng là chấp nhận được)
+  const t5 = `RE: The tariff classification of boots from China Ms. Jane Roe Acme Shoes 1 Main St Springfield, Illinois 62701 Dear Ms. Roe: ${THAN}`;
+  const v5 = locMot(thu({ text: t5 })).banGhi.van;
+  can(!/Acme|Springfield|62701|Roe/.test(v5), v5.slice(0, 120));
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
