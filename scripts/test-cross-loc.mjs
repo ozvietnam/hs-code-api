@@ -7,14 +7,14 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cheNguoi, cacMaPhanLoai, locMot, locThuMuc } from './phan-quyet/cross-loc.mjs';
+import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc } from './phan-quyet/cross-loc.mjs';
 
 const GOC = path.dirname(fileURLToPath(import.meta.url));
 let dat = 0; let truot = 0;
 function ca(ten, fn) { try { fn(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { truot += 1; console.log(`FAIL ${ten}: ${e.message}`); } }
 const can = (dk, msg) => { if (!dk) throw new Error(msg); };
 
-const THAN = 'Style B31486 is a handbag constructed of 100% genuine leather. It is designed and sized to carry the small personal effects that are carried on a daily basis such as keys or a wallet. It has a textile-lined main compartment.';
+const THAN = 'Style B31486 is a handbag constructed of fully genuine leather. It is designed and sized to carry the small personal effects that are carried on a daily basis such as keys or a wallet. It has a textile-lined main compartment.';
 const thu = (o = {}) => ({
   rulingNumber: 'N111977', rulingDate: '2010-07-07T23:00:00', collection: 'ny', subject: 'The tariff classification of a handbag from China',
   tariffs: '4202.21.9000, 9903.88.15', revokedBy: [], modifiedBy: [], operationallyRevoked: false,
@@ -57,6 +57,28 @@ ca('xuống dòng \\r thành khoảng trắng, không dính chữ ("ChinaIn")', 
   const v = locMot(thu()).banGhi.van;
   can(v.startsWith('RE: The tariff classification of a handbag from China ') && !/ChinaStyle|China[A-Z]/.test(v), v.slice(0, 120));
 });
+ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết tắt trong ngoặc, "for your client", khoảng trắng không ngắt', () => {
+  const ca1 = [
+    ['a ruling on behalf of ABC Screens LLC dba Wizard Screens. The item is a screen.', 'a ruling on behalf of [bên xin]. The item is a screen.'],
+    ['on behalf of Gravis Ltd. (“Gravis”). You describe the item.', 'on behalf of [bên xin]. You describe the item.'],
+    ['on behalf of Coating Technologies Inc. (“CTI”). The sample is a coat.', 'on behalf of [bên xin]. The sample is a coat.'],
+    ['a ruling for your client, Premier 1 Supplies LLC. The sample was sent.', 'a ruling for your client [bên xin]. The sample was sent.'],
+    ['on behalf of\u00a0Gilbarco Inc. The pump is used.', 'on behalf of [bên xin]. The pump is used.'],
+    ['In your letter dated May 1, 2019, on behalf of Acme Corp., you requested a ruling.', 'In your letter dated May 1, 2019, on behalf of [bên xin], you requested a ruling.'],
+    ['on behalf of your client, Arcadian Organic & Natural Meat Co. You describe beef.', 'on behalf of your client [bên xin]. You describe beef.'],
+    ['on behalf of Wizard Inc. dba Wizard Screens. The screen is retractable.', 'on behalf of [bên xin]. The screen is retractable.'],
+    ['on behalf of Max Ltd. d/b/a Maxi Toys (Brooklyn, NY). The toy is plush.', 'on behalf of [bên xin]. The toy is plush.'],
+  ];
+  for (const [vao, mong] of ca1) { const r = cheBenXin(vao); can(r.ra === mong && r.dem === 1, `${r.ra} | ${mong}`); }
+});
+ca('đầu thư không có "RE:": cắt sau lời chào; không có cả lời chào thì bỏ; "FURNITURE:" không bị coi là "RE:"', () => {
+  const t1 = `N111878 July 14, 2010 CATEGORY: Country of Origin Mr. Bernhard Pommer EOS GmbH Robert-Stirling-Ring 1 Krailling Dear Mr. Pommer: ${THAN} The country of origin is Germany.`;
+  const r1 = locMot(thu({ text: t1 }));
+  can(r1.banGhi && !/Pommer|Robert-Stirling|Krailling|EOS GmbH/.test(r1.banGhi.van) && r1.banGhi.van.startsWith('Style B31486'), r1.banGhi && r1.banGhi.van.slice(0, 80));
+  can(locMot(thu({ text: `Mr. X Y Company 1 Main St ${THAN} ${THAN}` })).bo === 'van-ngan', 'không RE:, không Dear phải bỏ');
+  const r3 = locMot(thu({ text: `HOME FURNITURE: catalog. Mr. A B. RE: The tariff classification of chairs ${THAN}` }));
+  can(r3.banGhi && r3.banGhi.van.startsWith('RE: The tariff classification of chairs'), r3.banGhi && r3.banGhi.van.slice(0, 60));
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -75,7 +97,7 @@ ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl
   fs.rmSync(tam, { recursive: true, force: true });
 });
 ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
-  for (const s of ['on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
+  for (const s of ['on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
 });

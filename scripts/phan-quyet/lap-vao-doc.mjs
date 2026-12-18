@@ -17,8 +17,15 @@ const MOC_CUOI = ['The duties cited above', 'This ruling does not address', 'The
 export function lamSachCross(text) {
   // Chuẩn hoá khoảng trắng TRƯỚC khi tìm mốc (văn bản có xuống dòng giữa câu khuôn mẫu).
   let t = String(text || '').replace(/[\r\n\t ]+/g, ' ');
-  const re = t.search(/R[Ee]:\s/); // văn bản cũ dính chữ: "...02895RE: The ..."; có thư viết "Re:"
-  if (re >= 0) t = t.slice(re); // bỏ đầu thư: cơ quan, số hồ sơ, TÊN + ĐỊA CHỈ người xin
+  // Bỏ đầu thư (cơ quan, số hồ sơ, TÊN + ĐỊA CHỈ người xin): cắt từ "RE:"/"Re:" (không dính sau chữ cái, vd "FURNITURE:";
+  // văn bản cũ dính số "...02895RE:" vẫn nhận). Thư không có "RE:" thì cắt sau lời chào "Dear …:"; không có cả hai thì bỏ hẳn.
+  const re = t.search(/(?<![A-Za-z])R[Ee]:\s/);
+  if (re >= 0) t = t.slice(re);
+  else {
+    const chao = /Dear\s+[^:,\n]{1,80}[:,]\s*/.exec(t);
+    if (!chao) return '';
+    t = t.slice(chao.index + chao[0].length);
+  }
   t = t.replace(/Dear\s+[^:,\n]{1,80}[:,]\s*/, ''); // bỏ lời chào có tên người ("Dear Mr. X:" hoặc "Dear Mr. X,")
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }

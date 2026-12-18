@@ -18,15 +18,57 @@ const RE_TEN = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][A-Za-z'’-]{0,30}(?:\s+[A-Z]
 const RE_DT = /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/g;
 // Tên cán bộ sau chức danh viết tắt: "NIS Judy Lee" (không đụng "NIS 231").
 const RE_CAN_BO = /\b(NIS|Import Specialist)\s+[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][a-z'’-]{1,30})?/g;
-// Bên xin phán quyết: "on behalf of [your client,] Công ty X (Thành phố, ST)".
-const RE_BEN_XIN = /on behalf of (?:your client,? )?[^.()]{1,80}(?:\([^)]{0,60}\))?/g;
+// Bên xin phán quyết sau "on behalf of" / "for your client": che tới HẾT CÂU (gồm đuôi "Inc.", "dba …", "(“CTI”)"), không
+// dừng ở dấu chấm của hậu tố công ty. Quét tay tuyến tính, tối đa 160 ký tự mỗi chỗ; \s bắt cả khoảng trắng không ngắt.
+const RE_MO_BEN_XIN = /\b(?:on\s+behalf\s+of|for\s+your\s+client)(?:\s*,?\s*(?:your|their|its)\s+client)?\s*,?\s*/gi;
+const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 's.a', 'n.a', 'u.s', 'u.s.a', 'jr', 'sr', 'st', 'no', 'dept']);
+const MO_CAU = new Set(['You', 'The', 'This', 'These', 'In', 'A', 'An', 'Your', 'It', 'We', 'Our', 'Please', 'According', 'Based', 'Since', 'As', 'Samples', 'A sample']);
+const CHU_SAU_PHAY = new Set(['you', 'requesting', 'requested', 'regarding', 'concerning', 'which', 'for', 'in', 'on', 'dated']);
+function hetBenXin(s, tu) {
+  const den = Math.min(s.length, tu + 160);
+  for (let i = tu; i < den; i += 1) {
+    const ch = s[i];
+    if (ch === ';' || ch === '\n') return i;
+    if (ch === ',') {
+      const sau = /^,\s*([a-z]+)/.exec(s.slice(i, i + 20));
+      if (sau && CHU_SAU_PHAY.has(sau[1])) return i;
+    }
+    if (ch === '.') {
+      let j = i; while (j > tu && /[A-Za-z.]/.test(s[j - 1])) j -= 1;
+      const truoc = s.slice(j, i).toLowerCase();
+      const sau = s.slice(i + 1, i + 40);
+      const m = /^[\s"”’)]*([A-Za-z][A-Za-z/]*|\()?/.exec(sau);
+      const tiep = m && m[1];
+      const coKhoang = sau === '' || /^\s/.test(sau);
+      if (HAU_TO.has(truoc)) {
+        // "Inc. (“CTI”)", "Co. dba …": còn tên → đi tiếp; "Inc. You describe" → hết câu.
+        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (tiep && !MO_CAU.has(tiep)) || !coKhoang) continue;
+        return i;
+      }
+      if (coKhoang) return i; // dấu chấm hết câu
+    }
+  }
+  return den;
+}
+export function cheBenXin(chu) {
+  const s = String(chu || ''); let ra = ''; let cuoi = 0; let dem = 0; let m;
+  RE_MO_BEN_XIN.lastIndex = 0;
+  while ((m = RE_MO_BEN_XIN.exec(s))) {
+    const het = hetBenXin(s, m.index + m[0].length);
+    if (het <= m.index + m[0].length) continue;
+    ra += `${s.slice(cuoi, m.index)}${m[0].trim().replace(/\s+/g, ' ').replace(/,$/, '')} [bên xin]`;
+    cuoi = het; dem += 1; RE_MO_BEN_XIN.lastIndex = het;
+  }
+  return { ra: ra + s.slice(cuoi), dem };
+}
 
 export function cheNguoi(s) {
-  let ten = 0; let dt = 0; let ben = 0;
-  const ra = xoaThuDienTu(String(s || ''))
+  let ten = 0; let dt = 0;
+  const bx = cheBenXin(xoaThuDienTu(String(s || '')));
+  const ben = bx.dem;
+  const ra = bx.ra
     .replace(RE_TEN, () => { ten += 1; return '[tên]'; })
     .replace(RE_CAN_BO, (m, chuc) => { ten += 1; return `${chuc} [tên]`; })
-    .replace(RE_BEN_XIN, () => { ben += 1; return 'on behalf of [bên xin]'; })
     .replace(RE_DT, () => { dt += 1; return '[điện thoại]'; });
   return { ra, ten, dt, ben };
 }
