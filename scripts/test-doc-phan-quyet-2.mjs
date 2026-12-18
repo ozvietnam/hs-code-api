@@ -7,7 +7,8 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { lapCau, thanB, LOI_NHAC_A } from './phan-quyet/doc-phan-quyet-2.mjs';
+import { lapCau, thanA, thanB, LOI_NHAC_A } from './phan-quyet/doc-phan-quyet-2.mjs';
+import { dongVietNam } from './phan-quyet/cau-luat-vn.mjs';
 import { cham2 } from './phan-quyet/cham-doc-phan-quyet.mjs';
 import { docJsonl } from './phan-quyet/chung-doc.mjs';
 
@@ -42,13 +43,20 @@ await ca('cầu: lấy dòng VN 851640 và câu luật theo tên Việt + chất
   can(/85164010/.test(y.messages[1].content) && /nồi hơi công nghiệp/.test(y.messages[1].content) && /2\. \[cauTao\]/.test(y.messages[1].content), y.messages[1].content.slice(0, 300));
 });
 
-let dem = { A: 0, B: 0 };
+await ca('lượt A đi từ luật Việt Nam: lời nhắc có câu điều kiện dòng 8 số VN trước văn bản', () => {
+  const y = thanA('m', { nguon: 'CROSS', van: VAN }, { maxTokens: 100, tatNghi: true }, dongVietNam('851640'));
+  const nd = y.messages[1].content;
+  can(/VIETNAMESE TARIFF CONDITIONS/.test(nd) && /nồi hơi công nghiệp/.test(nd) && nd.indexOf('nồi hơi') < nd.indexOf('RULING TEXT'), nd.slice(0, 300));
+  can(!/VIETNAMESE TARIFF CONDITIONS/.test(thanA('m', { nguon: 'CROSS', van: VAN }, { maxTokens: 100, tatNghi: true }).messages[1].content), 'không có cây thì không chèn');
+});
+let dem = { A: 0, B: 0 }; let daThayDieuKienVN = false;
 const may = http.createServer((req, res) => {
   let body = ''; req.on('data', (c) => { body += c; });
   req.on('end', () => {
     const j = JSON.parse(body);
     const laA = j.messages[0].content === LOI_NHAC_A;
     dem[laA ? 'A' : 'B'] += 1;
+    if (laA) daThayDieuKienVN = /nồi hơi công nghiệp/.test(j.messages[1].content);
     const noiDung = laA ? JSON.stringify(DOC_A) : JSON.stringify(DOC_B(j.messages[1].content));
     res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: noiDung } }] }));
   });
@@ -67,7 +75,7 @@ const chay = () => new Promise((r) => {
 await ca('chạy bản 2: hai lượt A, B; bản ghi có dữ kiện, mã VN, cầu', async () => {
   const r = await chay();
   const k = docJsonl(raTep);
-  can(r.code === 0 && k.length === 1 && dem.A === 1 && dem.B === 1, `${r.code} ${JSON.stringify(dem)} ${r.out}`);
+  can(r.code === 0 && k.length === 1 && dem.A === 1 && dem.B === 1 && daThayDieuKienVN, `${r.code} ${JSON.stringify(dem)} ${daThayDieuKienVN} ${r.out}`);
   const b = k[0].banGhi;
   can(b && b.maVN === '85164090' && b.cau.dongVN.includes('85164090') && b.duKien.length === 3 && k[0].loiNhac === 'doc-phan-quyet@2', JSON.stringify(k[0]).slice(0, 300));
 });

@@ -2,7 +2,7 @@
 // Việc GPU "đọc phán quyết" bản 2 (lời nhắc doc-phan-quyet@2) — quy trình rút từ mũi khoan kim cương 18/12
 // (docs/mui-khoan/phan-quyet-my.md). Hai lượt AI cho mỗi phán quyết, xen một bước tất định:
 //   A. Đọc dữ kiện NGUYÊN TỬ theo khung trường của kho: {truong, giaTri, nguyenVan}; thành phần + thành phần tạo đặc trưng cơ bản;
-//      lý do / GRI nguyên văn.
+//      lý do / GRI nguyên văn. ĐI TỪ LUẬT VIỆT NAM: lượt A nhận sẵn câu điều kiện các dòng 8 số Việt Nam dưới HS6 của phán quyết.
 //   cầu (tất định, cau-luat-vn.mjs): dòng 8 số Việt Nam dưới HS6 + câu điều kiện; câu luật Việt Nam theo tên Việt và theo chất liệu.
 //   B. Trả lời từng câu điều kiện Việt Nam bằng dữ kiện (dẫn số thứ tự dữ kiện), ra mã 8 số Việt Nam hoặc "thiếu dữ kiện";
 //      nhóm dễ nhầm CHỈ chọn trong các câu luật Việt Nam của bước cầu.
@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import { docJsonl, laTepChinh, soDuong } from './chung-doc.mjs';
 import { bocJson, diemCuoi, goiMoHinh } from './doc-phan-quyet.mjs';
-import { cauSangLuatVN, cauLuatVietNam } from './cau-luat-vn.mjs';
+import { cauSangLuatVN, cauLuatVietNam, dongVietNam } from './cau-luat-vn.mjs';
 
 export const PHIEN_BAN_LOI_NHAC_2 = 'doc-phan-quyet@2';
 // Khung trường: theo data/attribute-frames.json (truongBuoc12) + trường khai báo TT 39.
@@ -50,8 +50,15 @@ const yeuCau = (model, he, nguoi, { maxTokens, tatNghi }) => ({
   messages: [{ role: 'system', content: he }, { role: 'user', content: nguoi }],
 });
 
-export function thanA(model, dong, tc) {
-  return yeuCau(model, LOI_NHAC_A, `SOURCE: ${dong.nguon}\nRULING TEXT:\n${String(dong.van).slice(0, 9000)}`, tc);
+/**
+ * Lượt A ĐI TỪ LUẬT VIỆT NAM (CEO 18/12): HS6 của phán quyết đã biết trước khi đọc, nên đưa sẵn các dòng 8 số Việt Nam và câu
+ * điều kiện của chúng; AI phải tìm trong phán quyết đúng những dữ kiện trả lời được các câu đó (và ghi rõ câu nào không có dữ kiện).
+ */
+export function thanA(model, dong, tc, dongVN = null) {
+  const ds = (dongVN || []).filter((d) => d.ma && d.dieuKien?.length)
+    .map((d) => `${d.ma} ${d.chu}\n   ? ${d.dieuKien.join('\n   ? ')}`).join('\n');
+  const vn = ds ? `\nVIETNAMESE TARIFF CONDITIONS under this subheading (find facts in the ruling that answer them; quote them in duKien):\n${ds}` : '';
+  return yeuCau(model, LOI_NHAC_A, `SOURCE: ${dong.nguon}${vn}\nRULING TEXT:\n${String(dong.van).slice(0, 9000)}`, tc);
 }
 
 /** Bước cầu tất định: dòng VN + câu luật theo tên Việt và theo từng chất liệu chính (gộp, bỏ trùng). */
@@ -96,7 +103,8 @@ if (laTepChinh(import.meta.url)) {
     while (!dung && i < viec.length) {
       const d = viec[i]; i += 1;
       const bd = Date.now();
-      const rA = await goiMoHinh(d, { url, model, key, than: thanA(model, d, tc) });
+      const dongTruoc = dongVietNam(d.hs6); // tất định, trước khi đọc: đi từ luật Việt Nam
+      const rA = await goiMoHinh(d, { url, model, key, than: thanA(model, d, tc, dongTruoc) });
       const docA = rA.chu ? bocJson(rA.chu) : null;
       let dongRa;
       if (!docA) dongRa = { loi: rA.loi || 'A:khong-boc-duoc-json', tho: String(rA.chu || '').slice(0, 300) };

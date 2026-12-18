@@ -7,6 +7,17 @@ nhắc `doc-phan-quyet@1` (PR #3182, việc GPU #100) được giữ làm mốc 
 Công cụ dùng tay: toàn văn phán quyết (rulings.cbp.gov), `lib/tri-thuc/goi-bac.js` (dòng 8 số Việt Nam + câu điều kiện),
 `lib/tim-luat.js` (câu luật Việt Nam nhắc tới hàng), `lib/tri-thuc/ghim-toa-do.js` (chữ nguyên văn câu luật).
 
+## Ba nguyên tắc CEO chốt (18/12/2026)
+
+1. **Đi từ luật Việt Nam.** Phán quyết nước ngoài là nguồn DỮ KIỆN về hàng, không phải căn cứ. Câu hỏi phải đặt ra từ cây mã
+   và câu luật Việt Nam (câu điều kiện dòng 8 số, chú giải loại trừ, chú giải chi tiết); đọc phán quyết là để tìm dữ kiện trả lời
+   những câu đó. Kinh nghiệm rút ra cũng ghi theo luật Việt Nam (câu luật nào quyết định, dữ kiện nào trả lời).
+2. **Ghi kho nhiều chiều.** Mỗi bản ghi nối theo mã (HS6, dòng 8 số Việt Nam), theo từng trường của khung (chất liệu, cấu tạo,
+   chức năng, nguyên lý, nơi dùng…), theo câu luật Việt Nam đã dùng, theo nhóm dễ nhầm có căn cứ, và theo nghĩa.
+3. **Cẩn thận từng văn bản một mới sinh ra tài sản.** Bản ghi nào trượt một cổng kiểm (câu trích không nguyên văn, mã Việt Nam
+   ngoài cây, trả lời không dẫn dữ kiện, lộ thông tin) thì KHÔNG vào kho mà vào hàng đợi soát tay. Chạy lớn chỉ sau khi CEO duyệt
+   mẫu; chạy theo từng lô nhóm ưu tiên ("Loại khác", hay dùng), soát mẫu từng lô.
+
 ## Ca 1. N366685 (30/11/2026): bàn là hơi nước mini, xuất xứ Trung Quốc → Mỹ 8516.40.4000
 
 | Bước | Đọc được gì | Căn cứ |
@@ -65,11 +76,11 @@ Bước cầu sang luật Việt Nam phải tìm thêm câu luật theo **chất
 | Bước | Ai làm | Việc | Công cụ |
 |---|---|---|---|
 | 1. Làm sạch | máy, tất định | bỏ đầu thư, lời chào, khuôn mẫu cuối thư, thư điện tử | `scripts/phan-quyet/lap-vao-doc.mjs` |
-| 2. Đọc dữ kiện | AI | dữ kiện NGUYÊN TỬ theo khung trường của kho: `{truong, giaTri, nguyenVan}`; với hàng nhiều thành phần ghi từng thành phần và thành phần tạo đặc trưng cơ bản; lý do GRI nguyên văn | lời nhắc @2 |
+| 2. Đọc dữ kiện, đi từ luật Việt Nam | AI | nhận sẵn câu điều kiện dòng 8 số Việt Nam dưới HS6 của phán quyết; tìm dữ kiện NGUYÊN TỬ trả lời các câu đó, theo khung trường của kho: `{truong, giaTri, nguyenVan}`; với hàng nhiều thành phần ghi từng thành phần và thành phần tạo đặc trưng cơ bản; lý do GRI nguyên văn | lời nhắc @2 |
 | 3. Kiểm nguyên văn | máy, tất định | mọi `nguyenVan` phải có trong văn bản (bỏ qua khoảng trắng, dấu nháy) | `cham-doc-phan-quyet.mjs` |
 | 4. Cầu sang luật Việt Nam | máy, tất định | từ HS6: các dòng 8 số Việt Nam + câu điều kiện; câu luật Việt Nam theo tên hàng VÀ theo chất liệu; câu thuộc nhóm khác = nhóm dễ nhầm có căn cứ | `scripts/phan-quyet/cau-luat-vn.mjs` |
 | 5. Trả lời điều kiện Việt Nam | AI | mỗi câu điều kiện: có / không / chưa rõ, kèm dữ kiện làm bằng chứng; ra mã 8 số Việt Nam đề xuất hoặc "thiếu dữ kiện: …" | lời nhắc @2 phần 2 |
-| 6. Ghi kho nhiều chiều | máy | bản ghi nối theo mã (HS6, dòng Việt Nam), theo từng trường, theo câu luật Việt Nam, theo nghĩa | sau khi CEO duyệt mẫu |
+| 6. Ghi kho nhiều chiều | máy | CHỈ bản ghi qua đủ cổng kiểm; bản trượt vào hàng đợi soát tay. Nối theo mã (HS6, dòng Việt Nam), theo từng trường, theo câu luật Việt Nam, theo nhóm dễ nhầm, theo nghĩa | sau khi CEO duyệt mẫu |
 
 Cổng chấm thêm cho @2: mã Việt Nam đề xuất phải nằm trong các dòng của bước 4; mỗi câu trả lời "có / không" phải dẫn ít nhất
 một dữ kiện đã qua kiểm nguyên văn; nhóm dễ nhầm chỉ nhận mã có câu luật Việt Nam ở bước 4.
