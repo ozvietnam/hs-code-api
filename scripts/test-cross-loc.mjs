@@ -74,6 +74,11 @@ ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết t�
     ['In the present case, your client, IIC, plans to import the cheese scrap.', 'In the present case, your client [bên xin], plans to import the cheese scrap.'],
     ['on behalf of your client, Koala Toys Pty. Ltd. (Sydney, Australia). The goods are toys.', 'on behalf of your client [bên xin]. The goods are toys.'],
     ['on behalf of Lucky Trading Co., Ltd. The sample is a cup.', 'on behalf of [bên xin]. The sample is a cup.'],
+    ['on behalf of Acme Packaging.The item is a box.', 'on behalf of [bên xin].The item is a box.'],
+    ['on behalf of Northern Paint Canada.The anti-corrosive lacquer coating is sold.', 'on behalf of [bên xin].The anti-corrosive lacquer coating is sold.'],
+    ['on behalf of your client, Holland Foods BV.Product literature was sent.', 'on behalf of your client [bên xin].Product literature was sent.'],
+    ['on behalf of Delta Tech Inc.The oil is of Chinese origin.', 'on behalf of [bên xin].The oil is of Chinese origin.'],
+    ['on behalf of Kappa Corp. Descriptive literature was provided.', 'on behalf of [bên xin]. Descriptive literature was provided.'],
     ['on behalf of Wizard Inc. dba Wizard Screens. The screen is retractable.', 'on behalf of [bên xin]. The screen is retractable.'],
     ['on behalf of Max Ltd. d/b/a Maxi Toys (Brooklyn, NY). The toy is plush.', 'on behalf of [bên xin]. The toy is plush.'],
   ];
@@ -86,6 +91,11 @@ ca('đầu thư không có "RE:": cắt sau lời chào; không có cả lời c
   can(locMot(thu({ text: `Mr. X Y Company 1 Main St ${THAN} ${THAN}` })).bo === 'van-ngan', 'không RE:, không Dear phải bỏ');
   const r3 = locMot(thu({ text: `HOME FURNITURE: catalog. Mr. A B. RE: The tariff classification of chairs ${THAN}` }));
   can(r3.banGhi && r3.banGhi.van.startsWith('RE: The tariff classification of chairs'), r3.banGhi && r3.banGhi.van.slice(0, 60));
+});
+ca('hết hạn mức 160 ký tự mà chưa thấy hết câu: không nuốt cả đoạn, dừng ở dấu phẩy / chấm đầu tiên', () => {
+  const dai = `on behalf of Omega Group ${'x'.repeat(40)} widgets, ${'y'.repeat(200)}`;
+  const r = cheBenXin(dai).ra;
+  can(r.startsWith('on behalf of [bên xin], ') && r.includes('y'.repeat(200)), r.slice(0, 80));
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');

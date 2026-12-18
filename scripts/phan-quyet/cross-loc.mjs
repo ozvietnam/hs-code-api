@@ -30,7 +30,8 @@ const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg
   'assn', 'assoc', 'mfrs', 'co.ltd', 'limited', 'company', 'corporation', 'l.p', 'lp', 'llp', 'l.l.p']);
 const MO_CAU = new Set(['You', 'The', 'This', 'These', 'In', 'A', 'An', 'Your', 'It', 'We', 'Our', 'Please', 'According', 'Based', 'Since',
   'As', 'Samples', 'Sample', 'Photographs', 'Photos', 'Literature', 'Descriptions', 'Illustrative', 'Product', 'Information', 'No',
-  'Pursuant', 'However', 'Additional', 'Technical', 'Specification', 'Specifications', 'Each', 'Both', 'All', 'One', 'Two']);
+  'Pursuant', 'However', 'Additional', 'Technical', 'Specification', 'Specifications', 'Each', 'Both', 'All', 'One', 'Two',
+  'Descriptive', 'Description', 'Descriptions', 'Brochures', 'Catalog', 'Item', 'Items', 'There', 'They', 'Subject', 'Merchandise']);
 const CHU_SAU_PHAY = new Set(['you', 'requesting', 'requested', 'regarding', 'concerning', 'which', 'for', 'in', 'on', 'dated']);
 function hetBenXin(s, tu, ngan = false) {
   const den = Math.min(s.length, tu + (ngan ? 80 : 160));
@@ -51,19 +52,23 @@ function hetBenXin(s, tu, ngan = false) {
       const m = /^[\s"”’)]*([A-Za-z][A-Za-z/]*|\()?/.exec(sau);
       const tiep = m && m[1];
       const coKhoang = sau === '' || /^\s/.test(sau);
+      // Văn bản CROSS cũ hay dính chữ sau dấu chấm ("Packaging.The", "BV.Product"): chữ Hoa + thường liền sau dấu chấm là câu mới.
+      const dinhCauMoi = !coKhoang && /^[A-Z][a-z]/.test(sau);
       if (HAU_TO.has(truoc)) {
-        // "Inc. (“CTI”)", "Co. dba …": còn tên → đi tiếp; "Inc. You describe" → hết câu.
-        // "Tên, Inc. Câu mới" (hậu tố đứng sau dấu phẩy) là dạng tên công ty khép kín → hết tên.
+        if (tiep && MO_CAU.has(tiep)) return i; // "Inc. The", "Inc.The", "BV.Product"
+        // "Tên, Inc. Câu mới" (hậu tố sau dấu phẩy) là tên công ty khép kín → hết tên.
         const sauPhay = s.slice(Math.max(tu, j - 2), j) === ', ';
-        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || !coKhoang) continue;
-        if (tiep && !MO_CAU.has(tiep) && !sauPhay) continue;
-        if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Co., Ltd." sau dấu phẩy
+        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (!coKhoang && !dinhCauMoi)) continue;
+        if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Pty. Ltd.", "Co., Ltd."
+        if (tiep && !sauPhay && coKhoang) continue;
         return i;
       }
-      if (coKhoang && tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Acme Pty. Ltd.": chữ sau dấu chấm vẫn là hậu tố
-      if (coKhoang) return i; // dấu chấm hết câu
+      if ((coKhoang || dinhCauMoi) && tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Acme Pty. Ltd."
+      if (coKhoang || dinhCauMoi) return i; // hết câu
     }
   }
+  // Quét hết hạn mức mà chưa thấy hết câu: KHÔNG che cả đoạn (sẽ nuốt mô tả hàng) — dừng ở dấu phẩy / chấm đầu tiên nếu có.
+  for (let i = tu; i < den; i += 1) if (s[i] === ',' || s[i] === '.') return i;
   return den;
 }
 function cheTheo(s, re, ngan) {
