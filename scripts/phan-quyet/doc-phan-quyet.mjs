@@ -103,7 +103,15 @@ if (laTepChinh(import.meta.url)) {
   const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, gioiHan);
   const fd = fs.openSync(tepRa, 'a');
   let i = 0; let xong = 0; let dung = false;
-  const xinDung = (tin) => { if (!dung) { dung = true; console.error(`nhận ${tin}: không nhận mục mới, chờ mục đang đọc rồi đóng tệp`); } };
+  // Bị ngắt (bảng GPU gửi SIGTERM rồi ~2 giây sau mở lượt mới trên CÙNG tệp): thoát NGAY, không ghi mục đang đọc dở —
+  // nếu chờ ghi, hai tiến trình chồng nhau sinh dòng trùng id. Mọi dòng đã ghi đều qua writeSync + fsync nên không có dòng dở;
+  // mục đang bay sẽ được đọc lại ở lượt sau.
+  const xinDung = (tin) => {
+    if (dung) return; dung = true;
+    try { fs.fsyncSync(fd); fs.closeSync(fd); } catch { /* đã đóng */ }
+    console.error(`nhận ${tin}: thoát ngay, bỏ ${i - xong} mục đang đọc dở (lượt sau đọc lại)`);
+    process.exit(143);
+  };
   process.on('SIGTERM', () => xinDung('SIGTERM'));
   process.on('SIGINT', () => xinDung('SIGINT'));
   const tho = async () => {
@@ -120,6 +128,6 @@ if (laTepChinh(import.meta.url)) {
   };
   await Promise.all(Array.from({ length: luong }, tho));
   fs.closeSync(fd);
-  console.log(`xong ${xong} mục (đã có trước ${daXong.size})${dung ? ' — dừng giữa chừng, chạy lại để đọc tiếp' : ''}`);
-  process.exit(dung ? 143 : 0);
+  console.log(`xong ${xong} mục (đã có trước ${daXong.size})`);
+  process.exit(0);
 }
