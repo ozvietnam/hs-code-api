@@ -59,7 +59,7 @@ export function bocJson(chu) {
 }
 
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
-async function goiMoHinh(dong, { url, model, key, maxTokens, tatNghi }) {
+export async function goiMoHinh(dong, { url, model, key, maxTokens, tatNghi, than = null }) {
   let choMs = 0;
   for (let lan = 0; lan < 8; lan += 1) {
     let res;
@@ -67,7 +67,7 @@ async function goiMoHinh(dong, { url, model, key, maxTokens, tatNghi }) {
       res = await fetch(diemCuoi(url), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: `Bearer ${key}` } : {}) },
-        body: JSON.stringify(thanYeuCau(model, dong, { maxTokens, tatNghi })),
+        body: JSON.stringify(than || thanYeuCau(model, dong, { maxTokens, tatNghi })),
         signal: AbortSignal.timeout(300000),
       });
     } catch (e) { await ngu(5000 * (lan + 1)); continue; }

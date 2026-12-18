@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+// Việc GPU "đọc phán quyết" bản 2 (lời nhắc doc-phan-quyet@2) — quy trình rút từ mũi khoan kim cương 18/12
+// (docs/mui-khoan/phan-quyet-my.md). Hai lượt AI cho mỗi phán quyết, xen một bước tất định:
+//   A. Đọc dữ kiện NGUYÊN TỬ theo khung trường của kho: {truong, giaTri, nguyenVan}; thành phần + thành phần tạo đặc trưng cơ bản;
+//      lý do / GRI nguyên văn.
+//   cầu (tất định, cau-luat-vn.mjs): dòng 8 số Việt Nam dưới HS6 + câu điều kiện; câu luật Việt Nam theo tên Việt và theo chất liệu.
+//   B. Trả lời từng câu điều kiện Việt Nam bằng dữ kiện (dẫn số thứ tự dữ kiện), ra mã 8 số Việt Nam hoặc "thiếu dữ kiện";
+//      nhóm dễ nhầm CHỈ chọn trong các câu luật Việt Nam của bước cầu.
+// Môi trường và cách chạy lại giống doc-phan-quyet.mjs (OZ_GPU_URL, OZ_GPU_MODEL, OZ_GPU_KEY, OZ_GPU_LUONG, OZ_GPU_KET_QUA,
+// OZ_GPU_MAX_TOKENS, OZ_GPU_TAT_NGHI; SIGTERM thoát 143; chạy lại chỉ bỏ id đã có bản ghi).
+// Dùng: node scripts/phan-quyet/doc-phan-quyet-2.mjs --vao=<vao.jsonl(.gz)> [--ket-qua-jsonl=<tệp>] [--gioi-han=n]
+import fs from 'node:fs';
+import { docJsonl, laTepChinh, soDuong } from './chung-doc.mjs';
+import { bocJson, diemCuoi, goiMoHinh } from './doc-phan-quyet.mjs';
+import { cauSangLuatVN, cauLuatVietNam } from './cau-luat-vn.mjs';
+
+export const PHIEN_BAN_LOI_NHAC_2 = 'doc-phan-quyet@2';
+// Khung trường: theo data/attribute-frames.json (truongBuoc12) + trường khai báo TT 39.
+export const TRUONG = ['tenHang', 'banChat', 'chatLieu', 'thanhPhan', 'cauTao', 'nguyenLyHoatDong', 'chucNangChinh', 'cachDung', 'noiDung',
+  'kichThuoc', 'congSuatDienAp', 'trangThai', 'dongGoi', 'khac'];
+
+export const LOI_NHAC_A = `You read ONE customs classification ruling (US CBP or EU BTI). Extract ATOMIC FACTS about the goods, each with the exact supporting text.
+Return ONLY one JSON object:
+{
+ "tenChungEn": "generic English name (no brand/model)",
+ "tenChungVi": "generic Vietnamese name as a Vietnamese customs officer writes it",
+ "chatLieuChinhVi": ["main materials in Vietnamese, e.g. \\"cao su lưu hoá\\", \\"plastic\\", \\"silicone\\""],
+ "duKien": [{"truong": "one of ${TRUONG.join(' | ')}", "giaTri": "the fact in Vietnamese", "nguyenVan": "EXACT text copied from the ruling that states it"}],
+ "thanhPhan": [{"ten": "component in Vietnamese", "vatLieu": "material in Vietnamese", "nguyenVan": "EXACT text"}],
+ "thanhPhanDacTrung": "component giving the essential character if the ruling says so, else empty string",
+ "lyDoNguyenVan": ["EXACT sentences of the ruling's reasoning (GRI, essential character, exclusions)"],
+ "gir": ["GRI numbers the ruling cites, e.g. \\"1\\", \\"3(b)\\", \\"6\\""]
+}
+Rules: one fact per item (material, dimension, power, function, use, component...). nguyenVan must be copied character-for-character from the ruling (machine-checked). Do not invent facts. No person/company names, addresses, model numbers, prices. Do not output the tariff code.`;
+
+export const LOI_NHAC_B = `You classify goods into the VIETNAMESE 8-digit tariff line under a given 6-digit subheading, using ONLY numbered facts read from a foreign ruling.
+Input: FACTS (numbered), VIETNAMESE LINES (code, text, condition questions), VIETNAMESE LEGAL SENTENCES (id, text, heading).
+Return ONLY one JSON object:
+{
+ "traLoi": [{"ma": "8-digit line", "cauHoi": "the condition question", "traLoi": "co | khong | chua-ro", "duKien": [fact numbers used]}],
+ "maVN": "chosen 8-digit Vietnamese line, or empty string if facts are insufficient",
+ "thieuDuKien": ["Vietnamese: which fact is missing to decide, if any"],
+ "nhomDeNham": [{"cauLuatId": "id of a VIETNAMESE LEGAL SENTENCE about ANOTHER heading", "viSao": "Vietnamese: why the goods do not fall there, citing fact numbers"}]
+}
+Rules: answer "co"/"khong" only when a fact supports it and list those fact numbers; otherwise "chua-ro". maVN must be one of the given lines. nhomDeNham may only use ids from the given legal sentences that belong to another heading.`;
+
+const yeuCau = (model, he, nguoi, { maxTokens, tatNghi }) => ({
+  model, temperature: 0.1, max_tokens: maxTokens, ...(tatNghi ? { reasoning_effort: 'none' } : {}),
+  response_format: { type: 'json_object' },
+  messages: [{ role: 'system', content: he }, { role: 'user', content: nguoi }],
+});
+
+export function thanA(model, dong, tc) {
+  return yeuCau(model, LOI_NHAC_A, `SOURCE: ${dong.nguon}\nRULING TEXT:\n${String(dong.van).slice(0, 9000)}`, tc);
+}
+
+/** Bước cầu tất định: dòng VN + câu luật theo tên Việt và theo từng chất liệu chính (gộp, bỏ trùng). */
+export function lapCau(hs6, docA) {
+  const cau = cauSangLuatVN({ hs6, ten: docA?.tenChungVi || '' });
+  const daCo = new Set(cau.cauLuat.map((c) => c.id));
+  for (const vl of (docA?.chatLieuChinhVi || []).slice(0, 3)) {
+    for (const c of cauLuatVietNam(vl, String(hs6).slice(0, 4), { k: 6 })) if (!daCo.has(c.id)) { daCo.add(c.id); cau.cauLuat.push(c); }
+  }
+  return cau;
+}
+
+export function thanB(model, docA, cau, tc) {
+  const duKien = (docA?.duKien || []).map((d, i) => `${i + 1}. [${d.truong}] ${d.giaTri}`).join('\n');
+  const thanhPhan = (docA?.thanhPhan || []).map((c) => `- ${c.ten}: ${c.vatLieu}`).join('\n');
+  const dong = cau.dongVN.map((d) => (d.ma ? `${d.ma} ${d.chu}${d.dieuKien.length ? `\n   ? ${d.dieuKien.join('\n   ? ')}` : ''}` : `[${d.tieuDe}] ${d.chu}`)).join('\n');
+  const luat = cau.cauLuat.map((c) => `${c.id} (nhóm ${c.nhom || '?'}${c.khac ? ', NHÓM KHÁC' : ''}): ${c.cau}`).join('\n');
+  return yeuCau(model, LOI_NHAC_B, `SUBHEADING: ${cau.hs6}\nFACTS:\n${duKien}\nCOMPONENTS:\n${thanhPhan}\nESSENTIAL CHARACTER: ${docA?.thanhPhanDacTrung || ''}\nVIETNAMESE LINES:\n${dong}\nVIETNAMESE LEGAL SENTENCES:\n${luat}`.slice(0, 12000), tc);
+}
+
+if (laTepChinh(import.meta.url)) {
+  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
+  const url = process.env.OZ_GPU_URL; const model = process.env.OZ_GPU_MODEL; const key = process.env.OZ_GPU_KEY || '';
+  const tepRa = t['ket-qua-jsonl'] || process.env.OZ_GPU_KET_QUA;
+  if (!t.vao || !url || !model || !tepRa) { console.error('Cần --vao, OZ_GPU_URL, OZ_GPU_MODEL và --ket-qua-jsonl hoặc OZ_GPU_KET_QUA'); process.exit(2); }
+  let gioiHan; let luong; let maxTokens;
+  try {
+    gioiHan = soDuong(t['gioi-han'], '--gioi-han', Infinity);
+    luong = soDuong(process.env.OZ_GPU_LUONG ?? process.env.OZ_GPU_CONCURRENCY, 'OZ_GPU_LUONG', 1);
+    maxTokens = soDuong(t['max-tokens'] ?? process.env.OZ_GPU_MAX_TOKENS, '--max-tokens', 4096);
+  } catch (e) { console.error(e.message); process.exit(2); }
+  const tc = { maxTokens, tatNghi: !/^(0|off|false|no)$/i.test(String(process.env.OZ_GPU_TAT_NGHI ?? '1')) };
+  void diemCuoi;
+  const vao = docJsonl(t.vao);
+  const daXong = new Set(fs.existsSync(tepRa) ? docJsonl(tepRa).filter((o) => o.id && o.banGhi).map((o) => o.id) : []);
+  const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, gioiHan);
+  const fd = fs.openSync(tepRa, 'a');
+  let i = 0; let xong = 0; let dung = false;
+  const xinDung = (tin) => { if (!dung) { dung = true; console.error(`nhận ${tin}: không nhận mục mới`); } };
+  process.on('SIGTERM', () => xinDung('SIGTERM')); process.on('SIGINT', () => xinDung('SIGINT'));
+  const tho = async () => {
+    while (!dung && i < viec.length) {
+      const d = viec[i]; i += 1;
+      const bd = Date.now();
+      const rA = await goiMoHinh(d, { url, model, key, than: thanA(model, d, tc) });
+      const docA = rA.chu ? bocJson(rA.chu) : null;
+      let dongRa;
+      if (!docA) dongRa = { loi: rA.loi || 'A:khong-boc-duoc-json', tho: String(rA.chu || '').slice(0, 300) };
+      else {
+        const cau = lapCau(d.hs6, docA);
+        const rB = await goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) });
+        const docB = rB.chu ? bocJson(rB.chu) : null;
+        dongRa = docB
+          ? { banGhi: { ...docA, ...docB, cau: { dongVN: cau.dongVN.filter((x) => x.ma).map((x) => x.ma), cauLuat: cau.cauLuat.map((c) => ({ id: c.id, nhom: c.nhom, khac: c.khac })) } } }
+          : { loi: rB.loi || 'B:khong-boc-duoc-json', docA, tho: String(rB.chu || '').slice(0, 300) };
+      }
+      fs.writeSync(fd, JSON.stringify({ id: d.id, nguon: d.nguon, so: d.so, hs6: d.hs6, mo: model, loiNhac: PHIEN_BAN_LOI_NHAC_2, ms: Date.now() - bd, ...dongRa }) + '\n');
+      fs.fsyncSync(fd);
+      xong += 1;
+      if (xong - Math.floor(xong / 10) * 10 === 0) console.log(`${new Date().toISOString()} ${xong}/${viec.length}`);
+    }
+  };
+  await Promise.all(Array.from({ length: luong }, tho));
+  fs.closeSync(fd);
+  console.log(`xong ${xong} mục (đã có trước ${daXong.size})${dung ? ' — dừng giữa chừng' : ''}`);
+  process.exit(dung ? 143 : 0);
+}

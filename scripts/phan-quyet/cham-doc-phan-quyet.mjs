@@ -15,7 +15,8 @@ const MANG = new Set(['chatLieu', 'canCuNguyenVan', 'lyDoNguyenVan', 'dacDiemQuy
 const MO_TA = ['tenChungEn', 'tenChungVi', 'banChat', 'chatLieu', 'cauTao', 'kichThuoc', 'congDung', 'cachDung', 'noiDung'];
 export const NGUONG = { duMuc: 1, bocDuoc: 0.9, duKhoa: 0.9, nguyenVan: 0.8, lo: 0 };
 
-const chuan = (s) => String(s || '').normalize('NFC').replace(/[“”«»]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+// So nguyên văn BỎ HẲN khoảng trắng: văn bản CROSS cũ hay dính chữ ("tractionon"), câu trích đúng vẫn phải đạt.
+const chuan = (s) => String(s || '').normalize('NFC').replace(/[“”«»]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, '').toLowerCase();
 
 /** Câu trích có nằm nguyên văn trong văn bản không (bỏ dấu câu cuối). */
 export function coNguyenVan(cau, van) {
@@ -87,10 +88,57 @@ export function cham(vao, ketQua) {
   return tk;
 }
 
+/** Chấm bản 2 (doc-phan-quyet@2): dữ kiện nguyên văn, mã VN hợp lệ, trả lời có dẫn dữ kiện, nhóm dễ nhầm có căn cứ VN, không lộ. */
+export const NGUONG_2 = { bocDuoc: 0.9, nguyenVan: 0.8, maVNHopLe: 1, traLoiCoDan: 0.9, nhomCoCanCu: 1, lo: 0 };
+export function cham2(vao, ketQua) {
+  const theoId = new Map(); for (const k of ketQua) { const cu = theoId.get(k.id); if (!cu || k.banGhi || !cu.banGhi) theoId.set(k.id, k); }
+  const tk = { vao: vao.length, coKetQua: 0, bocDuoc: 0, duKien: 0, duKienNguyenVan: 0, coMaVN: 0, maVNHopLe: 0, traLoiCoKhong: 0, traLoiCoDan: 0, nhomDeNham: 0, nhomCoCanCu: 0, lo: 0, loiMau: [] };
+  for (const d of vao) {
+    const k = theoId.get(d.id); if (!k) continue;
+    tk.coKetQua += 1;
+    const b = k.banGhi; if (!b) { if (tk.loiMau.length < 5) tk.loiMau.push({ id: d.id, loi: k.loi }); continue; }
+    tk.bocDuoc += 1;
+    const nDuKien = Array.isArray(b.duKien) ? b.duKien.length : 0;
+    for (const x of [...(b.duKien || []), ...(b.thanhPhan || [])]) { tk.duKien += 1; if (coNguyenVan(x?.nguyenVan, d.van)) tk.duKienNguyenVan += 1; }
+    for (const c of b.lyDoNguyenVan || []) { tk.duKien += 1; if (coNguyenVan(c, d.van)) tk.duKienNguyenVan += 1; }
+    const dongVN = new Set(b.cau?.dongVN || []);
+    if (b.maVN) { tk.coMaVN += 1; if (dongVN.has(String(b.maVN))) tk.maVNHopLe += 1; }
+    for (const tl of b.traLoi || []) {
+      if (tl?.traLoi !== 'co' && tl?.traLoi !== 'khong') continue;
+      tk.traLoiCoKhong += 1;
+      const ds = Array.isArray(tl.duKien) ? tl.duKien : [];
+      if (ds.length && ds.every((n) => Number.isInteger(n) && n >= 1 && n <= nDuKien)) tk.traLoiCoDan += 1;
+    }
+    const khac = new Set((b.cau?.cauLuat || []).filter((c) => c.khac).map((c) => c.id));
+    for (const n of b.nhomDeNham || []) { tk.nhomDeNham += 1; if (khac.has(n?.cauLuatId)) tk.nhomCoCanCu += 1; }
+    const chuMoTa = [b.tenChungEn, b.tenChungVi, ...(b.duKien || []).map((x) => x?.giaTri), ...(b.thanhPhan || []).map((x) => `${x?.ten} ${x?.vatLieu}`)].join(' ');
+    if (coThuDienTu(chuMoTa) || /\b(Mr|Ms|Mrs)\.\s/.test(chuMoTa) || coMaHs(chuMoTa)) tk.lo += 1;
+  }
+  const tyLe = (a, b) => (b ? a / b : 0);
+  tk.dat = {
+    duMuc: tk.coKetQua === tk.vao,
+    bocDuoc: tyLe(tk.bocDuoc, tk.coKetQua) >= NGUONG_2.bocDuoc,
+    nguyenVan: tyLe(tk.duKienNguyenVan, tk.duKien) >= NGUONG_2.nguyenVan,
+    maVNHopLe: tk.coMaVN > 0 && tyLe(tk.maVNHopLe, tk.coMaVN) >= NGUONG_2.maVNHopLe,
+    traLoiCoDan: tyLe(tk.traLoiCoDan, tk.traLoiCoKhong) >= NGUONG_2.traLoiCoDan,
+    nhomCoCanCu: tk.nhomDeNham === 0 || tyLe(tk.nhomCoCanCu, tk.nhomDeNham) >= NGUONG_2.nhomCoCanCu,
+    khongLo: tk.lo <= NGUONG_2.lo,
+  };
+  tk.datHet = Object.values(tk.dat).every(Boolean);
+  return tk;
+}
+
 if (laTepChinh(import.meta.url)) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
   if (!t.vao || !t['ket-qua']) { console.error('Dùng: --vao=<vao.jsonl> --ket-qua=<ket-qua.jsonl>'); process.exit(2); }
-  const tk = cham(docJsonl(t.vao), docJsonl(t['ket-qua']));
+  const ketQua = docJsonl(t['ket-qua']);
+  const ban2 = ketQua.some((k) => String(k.loiNhac || '').endsWith('@2'));
+  const tk = ban2 ? cham2(docJsonl(t.vao), ketQua) : cham(docJsonl(t.vao), ketQua);
+  if (ban2 && !t.json) {
+    console.log(`[bản 2] đầu vào ${tk.vao} | có kết quả ${tk.coKetQua} | bóc được ${tk.bocDuoc} | dữ kiện nguyên văn ${tk.duKienNguyenVan}/${tk.duKien} | có mã VN ${tk.coMaVN} (hợp lệ ${tk.maVNHopLe}) | trả lời có dẫn ${tk.traLoiCoDan}/${tk.traLoiCoKhong} | nhóm dễ nhầm có căn cứ ${tk.nhomCoCanCu}/${tk.nhomDeNham} | lộ ${tk.lo}`);
+    console.log(`đạt: ${JSON.stringify(tk.dat)}${tk.loiMau.length ? ` | lỗi mẫu: ${JSON.stringify(tk.loiMau)}` : ''}`);
+    process.exit(tk.datHet ? 0 : 1);
+  }
   if (t.json) console.log(JSON.stringify(tk));
   else {
     console.log(`đầu vào ${tk.vao} | có kết quả ${tk.coKetQua} | bóc được JSON ${tk.bocDuoc} | đủ khoá ${tk.duKhoa} | câu trích nguyên văn ${tk.cauNguyenVan}/${tk.cauTrich} | lộ ${tk.lo} | ms trung vị ${tk.msTrungVi}`);
