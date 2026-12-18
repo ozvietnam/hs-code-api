@@ -33,6 +33,8 @@ jobs:
       - name: Đồng bộ sổ đăng ký
         id: sync
         run: |
+          # pipefail: sync-plhq thoát mã khác 0 (vd manifest lệch) thì bước này ĐỎ, không bị tee nuốt thành xanh.
+          set -o pipefail
           node scripts/sync-plhq.mjs --summary "$RUNNER_TEMP/plhq-summary.md" --touch-freshness | tee "$RUNNER_TEMP/sync.log"
           grep -E '^(CHANGED|LARGE|TOUCHED)=' "$RUNNER_TEMP/sync.log" | tr 'A-Z' 'a-z' >> "$GITHUB_OUTPUT"
       - name: Đo song kiếm
