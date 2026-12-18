@@ -32,7 +32,8 @@ const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg
 // Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
 const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept']);
 // Chữ thường được phép nằm TRONG tên công ty; gặp chữ thường khác ("for", "on", "concerning", "whether"…) là hết tên.
-const CHU_TRONG_TEN = new Set(['of', 'and', 'de', 'des', 'du', 'la', 'le', 'el', 'the', 'y', 'e', 'et', 'und', 'dba', 'd/b/a', 'a/k/a', 'aka', 'van', 'von', 'da', 'do', 'di']);
+const CHU_TRONG_TEN = new Set(['of', 'and', 'de', 'des', 'du', 'la', 'le', 'el', 'the', 'y', 'e', 'et', 'und', 'dba', 'd/b/a', 'a/k/a', 'aka', 'van', 'von', 'da', 'do', 'di',
+  'doing', 'business', 'as', 'trading', 't/a', 'formerly', 'known', 'also']); // "doing business as (“DBA”) X", "also known as"
 const CHU_SAU_PHAY = new Set(['you', 'requesting', 'requested', 'regarding', 'concerning', 'which', 'for', 'in', 'on', 'dated']);
 function hetBenXin(s, tu, ngan = false) {
   const den = Math.min(s.length, tu + (ngan ? 80 : 160));

@@ -79,6 +79,8 @@ ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết t�
     ['on behalf of your client Fred Meyer, Inc./The Kroger Co. Style 5290 is a pajama.', 'on behalf of your client [bên xin]. Style 5290 is a pajama.'],
     ['on behalf your client, St. Louis Group. The product is a chemical.', 'on behalf your client [bên xin]. The product is a chemical.'],
     ['on behalf of West Coast Marketing DBA Thane Direct U.S.A. A sample of the exercise system was received.', 'on behalf of [bên xin]. A sample of the exercise system was received.'],
+    ['on behalf of your client Bulklift International LLC, doing business as (“DBA”) Gravis, for woven polypropylene sleeves.', 'on behalf of your client [bên xin], for woven polypropylene sleeves.'],
+    ['on behalf of Omega Ltd., trading as Omega Home, regarding a lamp.', 'on behalf of [bên xin], regarding a lamp.'],
     ['a ruling on behalf of Grohe America on whether the marking is acceptable.', 'a ruling on behalf of [bên xin] on whether the marking is acceptable.'],
     ['on behalf of Igloo Corporation concerning your request for a ruling.', 'on behalf of [bên xin] concerning your request for a ruling.'],
     ['on behalf of Bank of the West and Sons for three styles.', 'on behalf of [bên xin] for three styles.'],
