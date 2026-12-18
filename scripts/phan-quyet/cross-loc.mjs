@@ -25,13 +25,12 @@ const RE_CAN_BO = /\b(NIS|Import Specialist)\s+[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][
 const RE_MO_BEN_XIN = /(?:\b(?:[o0]n|of)\s+(?:the\s+)?|\b)behalf\s+(?:of|on)?\s*(?:(?:your|their|its)\s+client\b)?\s*,?\s*|\bfor\s+your\s+client\b\s*,?\s*/gi;
 // "your client, IIC, plans …" đứng riêng (sau dấu phẩy là TÊN viết hoa) → chỉ che phần tên tới dấu phẩy / hết câu.
 const RE_KHACH_CUA = /\byour\s+client\s*,?\s*(?=[A-Z0-9])/g;
-const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 's.a', 'n.a', 'u.s', 'u.s.a', 'jr', 'sr', 'st',
-  'no', 'dept', 'pty', 'plc', 'p.l.c', 'b.v', 'n.v', 'a.g', 's.r.l', 's.p.a', 's.a.s', 'k.k', 'gmbh', 'ag', 'sa', 'srl', 'bv', 'ind', 'inds',
-  'assn', 'assoc', 'mfrs', 'co.ltd', 'limited', 'company', 'corporation', 'l.p', 'lp', 'llp', 'l.l.p']);
-const MO_CAU = new Set(['You', 'The', 'This', 'These', 'In', 'A', 'An', 'Your', 'It', 'We', 'Our', 'Please', 'According', 'Based', 'Since',
-  'As', 'Samples', 'Sample', 'Photographs', 'Photos', 'Literature', 'Descriptions', 'Illustrative', 'Product', 'Information', 'No',
-  'Pursuant', 'However', 'Additional', 'Technical', 'Specification', 'Specifications', 'Each', 'Both', 'All', 'One', 'Two',
-  'Descriptive', 'Description', 'Descriptions', 'Brochures', 'Catalog', 'Item', 'Items', 'There', 'They', 'Subject', 'Merchandise']);
+// Hậu tố công ty có dấu chấm: "Inc.", "Co.", "Pty. Ltd.". Sau hậu tố mà là chữ Hoa thì coi là HẾT TÊN, trừ khi chữ đó lại là hậu tố.
+const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 'pty', 'plc', 'p.l.c', 'b.v', 'n.v', 'a.g',
+  's.r.l', 's.p.a', 's.a.s', 'k.k', 'gmbh', 'ag', 'sa', 'srl', 'bv', 'ind', 'inds', 'assn', 'assoc', 'mfrs', 'co.ltd', 'l.p', 'lp', 'llp',
+  'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept']);
+// Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group", "U.S. Holdings"): luôn đi tiếp.
+const VIET_TAT_TIEP = new Set(['u.s', 'u.s.a', 'st', 'mt', 'ft', 'no', 'dept']);
 const CHU_SAU_PHAY = new Set(['you', 'requesting', 'requested', 'regarding', 'concerning', 'which', 'for', 'in', 'on', 'dated']);
 function hetBenXin(s, tu, ngan = false) {
   const den = Math.min(s.length, tu + (ngan ? 80 : 160));
@@ -55,13 +54,11 @@ function hetBenXin(s, tu, ngan = false) {
       // Văn bản CROSS cũ hay dính chữ sau dấu chấm ("Packaging.The", "BV.Product"): chữ Hoa + thường liền sau dấu chấm là câu mới.
       const dinhCauMoi = !coKhoang && /^[A-Z][a-z]/.test(sau);
       if (HAU_TO.has(truoc)) {
-        if (tiep && MO_CAU.has(tiep)) return i; // "Inc. The", "Inc.The", "BV.Product"
-        // "Tên, Inc. Câu mới" (hậu tố sau dấu phẩy) là tên công ty khép kín → hết tên.
-        const sauPhay = s.slice(Math.max(tu, j - 2), j) === ', ';
-        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (!coKhoang && !dinhCauMoi)) continue;
-        if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Pty. Ltd.", "Co., Ltd."
-        if (tiep && !sauPhay && coKhoang) continue;
-        return i;
+        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep))) continue; // "Inc. (“CTI”)", "Inc. dba …"
+        if (!coKhoang && !dinhCauMoi) continue; // "Inc.,", "Inc./The Kroger Co."
+        if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Pty. Ltd.", "Bros. Co. LLC"
+        if (VIET_TAT_TIEP.has(truoc)) continue; // "St. Louis Group"
+        return i; // "Spin Master Inc. Color photographs …"
       }
       if ((coKhoang || dinhCauMoi) && tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Acme Pty. Ltd."
       if (coKhoang || dinhCauMoi) return i; // hết câu
