@@ -79,6 +79,9 @@ ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết t�
     ['on behalf of your client Fred Meyer, Inc./The Kroger Co. Style 5290 is a pajama.', 'on behalf of your client [bên xin]. Style 5290 is a pajama.'],
     ['on behalf your client, St. Louis Group. The product is a chemical.', 'on behalf your client [bên xin]. The product is a chemical.'],
     ['on behalf of West Coast Marketing DBA Thane Direct U.S.A. A sample of the exercise system was received.', 'on behalf of [bên xin]. A sample of the exercise system was received.'],
+    ['a ruling on behalf of Grohe America on whether the marking is acceptable.', 'a ruling on behalf of [bên xin] on whether the marking is acceptable.'],
+    ['on behalf of Igloo Corporation concerning your request for a ruling.', 'on behalf of [bên xin] concerning your request for a ruling.'],
+    ['on behalf of Bank of the West and Sons for three styles.', 'on behalf of [bên xin] for three styles.'],
     ['on behalf of Acme Packaging.The item is a box.', 'on behalf of [bên xin].The item is a box.'],
     ['on behalf of Northern Paint Canada.The anti-corrosive lacquer coating is sold.', 'on behalf of [bên xin].The anti-corrosive lacquer coating is sold.'],
     ['on behalf of your client, Holland Foods BV.Product literature was sent.', 'on behalf of your client [bên xin].Product literature was sent.'],
@@ -98,9 +101,9 @@ ca('đầu thư không có "RE:": cắt sau lời chào; không có cả lời c
   can(r3.banGhi && r3.banGhi.van.startsWith('RE: The tariff classification of chairs'), r3.banGhi && r3.banGhi.van.slice(0, 60));
 });
 ca('hết hạn mức 160 ký tự mà chưa thấy hết câu: không nuốt cả đoạn, dừng ở dấu phẩy / chấm đầu tiên', () => {
-  const dai = `on behalf of Omega Group ${'x'.repeat(40)} widgets, ${'y'.repeat(200)}`;
+  const dai = `on behalf of Omega Group Holdings Worldwide ${'Ab'.repeat(30)}, ${'Y'.repeat(150)} Z`;
   const r = cheBenXin(dai).ra;
-  can(r.startsWith('on behalf of [bên xin], ') && r.includes('y'.repeat(200)), r.slice(0, 80));
+  can(r.startsWith('on behalf of [bên xin], ') && r.includes('Y'.repeat(150)), r.slice(0, 80));
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
