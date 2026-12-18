@@ -44,9 +44,36 @@ await test('1. Phieu chuan 10/10 vuot cong va sinh dung lenh gpu-viec dang-ky', 
 
   const kqTuChamCungFile = kiemPhieuDangKyGpu({
     ...PHIEU_CHUAN,
-    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"',
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"',
   });
   assert.equal(kqTuChamCungFile.dat, true);
+
+  const kqChamPhanQuyet = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/phan-quyet/doc-phan-quyet-2.mjs --vao="../vao.jsonl" --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/phan-quyet/cham-doc-phan-quyet.mjs --vao="../vao.jsonl" --ket-qua="$OZ_GPU_KET_QUA" --ban=2',
+  });
+  assert.equal(kqChamPhanQuyet.dat, true, kqChamPhanQuyet.loi.join('; '));
+
+  const kqChongLapHoiThoai = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --cong-gpu-api-chat --chong-lap=1.1 --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"',
+  });
+  assert.equal(kqChongLapHoiThoai.dat, false);
+  assert.ok(kqChongLapHoiThoai.loi.some((x) => x.includes('--chong-lap')));
+
+  const kqThieuBuoc1 = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    ten: '3057-lo-2-1692',
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --cong-gpu-api-chat --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"',
+  });
+  assert.equal(kqThieuBuoc1.dat, false);
+  assert.ok(kqThieuBuoc1.loi.some((x) => x.includes('--buoc=1')));
 });
 
 await test('2. Bat cac loi that 17/12: thieu --vao, trung tuong doi ket-qua, mo-ta-ceo lot ky thuat/ASCII-pct, bo-thi-mat ne', () => {
@@ -161,4 +188,13 @@ await test('5. Endpoint va tham so chuan cho gemma4 (>=4096) & qwen3.5 (repeat_p
     mode: 'openai',
   });
   assert.equal(bodyOpenAiQwen.repeat_penalty, undefined);
+
+  const bodyChonJsonNgan = taoThanYeuCauGpu({
+    model: 'qwen3.5:9b',
+    messages: [{ role: 'user', content: 'hi' }],
+    maxTokens: 4096,
+    mode: 'ollama',
+    chonJsonNgan: true,
+  });
+  assert.equal(bodyChonJsonNgan.options.repeat_penalty, 1.0);
 });

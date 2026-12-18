@@ -43,7 +43,7 @@ const MAU_CAM_BO_THI_MAT = [
 ];
 
 const MAU_CAM_CONG_THO = /(?:127\.0\.0\.1|localhost|0\.0\.0\.0|\[::1\]|192\.168\.[0-9.]+):(?:11434|11436|1234)\b/i;
-const MAU_BUOC_TU_CHAM = /(?:tu[-_]?cham|cham[-_]?diem|kiem[-_]|tong[-_]tu[-_]jsonl|--min-pass-rate|--tong-tu-jsonl|--kiem(?:\s|=|$))/i;
+const MAU_BUOC_TU_CHAM = /(?:tu[-_]?cham|cham[-_]?(?:diem|[a-z0-9-]+)|kiem[-_]|tong[-_]tu[-_]jsonl|--min-pass-rate|--tong-tu-jsonl|--kiem(?:\s|=|$))/i;
 
 export function laMoHinhGemma4(model) {
   return /^gemma4(?:$|[:/-])/i.test(String(model || '').trim());
@@ -70,14 +70,16 @@ export function xacDinhEndpointGpu(rawUrl) {
   return { url: `${clean}/api/chat`, mode: 'ollama' };
 }
 
-/** Tao tham so chuan cho tung dong mo hinh: gemma4 >= 4096 token ra, qwen3.5 repeat_penalty 1.1 (chi khi mode='ollama' vi /v1/chat/completions bo qua repeat_penalty). */
-export function thamSoMoHinhGpuChuan(model, { maxTokens = 4096, repeatPenalty, mode = 'ollama' } = {}) {
+/** Tao tham so chuan cho tung dong mo hinh: gemma4 >= 4096 token ra, qwen3.5 repeat_penalty 1.1 cho sinh van ban dai (dat chonJsonNgan=true cho QA chon phuong an tu prompt de giu repeat_penalty=1.0). */
+export function thamSoMoHinhGpuChuan(model, { maxTokens = 4096, repeatPenalty, mode = 'ollama', chonJsonNgan = false } = {}) {
   const rawMax = Number(maxTokens);
   const soToken = Number.isFinite(rawMax) && rawMax > 0 ? Math.trunc(rawMax) : 4096;
   const max_tokens = laMoHinhGemma4(model) ? Math.max(4096, soToken) : soToken;
   const out = { max_tokens };
   if (mode === 'ollama') {
-    if (laMoHinhQwen35(model)) {
+    if (chonJsonNgan && repeatPenalty == null) {
+      out.repeat_penalty = 1.0;
+    } else if (laMoHinhQwen35(model)) {
       const rp = Number(repeatPenalty);
       out.repeat_penalty = Number.isFinite(rp) && rp > 0 ? rp : 1.1;
     } else if (Number.isFinite(Number(repeatPenalty)) && Number(repeatPenalty) > 0) {
@@ -94,12 +96,13 @@ export function taoThanYeuCauGpu({
   temperature = 0.1,
   maxTokens = 4096,
   repeatPenalty,
+  chonJsonNgan = false,
   jsonMode = true,
   mode = 'ollama',
   think,
 } = {}) {
   const tenModel = String(model || '').trim();
-  const chuan = thamSoMoHinhGpuChuan(tenModel, { maxTokens, repeatPenalty, mode });
+  const chuan = thamSoMoHinhGpuChuan(tenModel, { maxTokens, repeatPenalty, mode, chonJsonNgan });
   if (mode === 'ollama') {
     const options = {
       temperature,
@@ -244,6 +247,15 @@ export function kiemPhieuDangKyGpu(phieu = {}, { kiemTraTepVao = false } = {}) {
     }
     if (!kiemCongTuChamTrongLenh(lenh)) {
       loi.push('--lenh bat buoc kem cong tu cham cuoi lenh (vd && node scripts/tu-cham.mjs ...)');
+    }
+    if (/do-hoi-thoai\.mjs\b/i.test(lenh)) {
+      const mLap = /--chong-lap[=\s]+([0-9.]+)/i.exec(lenh);
+      if (mLap && Number(mLap[1]) > 1.0) {
+        loi.push('do-hoi-thoai.mjs cam dung --chong-lap > 1.0 (#122: repeat_penalty=1.1 phat token prompt lam tut dung8So 59->16/424; dat <= 1.0)');
+      }
+      if (/1692|lo-[123]/i.test(`${ten} ${vao}`) && !/--buoc[=\s]+1\b/i.test(lenh) && !/--cho-nhom-dung\b/i.test(lenh)) {
+        loi.push('do-hoi-thoai.mjs lo day du (1.692 ca) bat buoc ghi --buoc=1 --bo-ma-cu (mac dinh buoc=4 chi chay 454 ca)');
+      }
     }
   }
 
