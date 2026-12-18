@@ -20,16 +20,25 @@ const RE_DT = /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/g;
 const RE_CAN_BO = /\b(NIS|Import Specialist)\s+[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][a-z'’-]{1,30})?/g;
 // Bên xin phán quyết sau "on behalf of" / "for your client": che tới HẾT CÂU (gồm đuôi "Inc.", "dba …", "(“CTI”)"), không
 // dừng ở dấu chấm của hậu tố công ty. Quét tay tuyến tính, tối đa 160 ký tự mỗi chỗ; \s bắt cả khoảng trắng không ngắt.
-const RE_MO_BEN_XIN = /\b(?:on\s+behalf\s+of|for\s+your\s+client)(?:\s*,?\s*(?:your|their|its)\s+client)?\s*,?\s*/gi;
+// Mở: "on behalf of", kể cả lỗi gõ trong văn bản gốc ("0n behalf of", "on the behalf of", "of behalf of", "on behalf on your
+// client", "on behalf your client", "behalf of" thiếu "on") và "for your client" → che tới HẾT CÂU.
+const RE_MO_BEN_XIN = /(?:\b(?:[o0]n|of)\s+(?:the\s+)?|\b)behalf\s+(?:of|on)?\s*(?:(?:your|their|its)\s+client\b)?\s*,?\s*|\bfor\s+your\s+client\b\s*,?\s*/gi;
+// "your client, IIC, plans …" đứng riêng (sau dấu phẩy là TÊN viết hoa) → chỉ che phần tên tới dấu phẩy / hết câu.
+const RE_KHACH_CUA = /\byour\s+client\s*,?\s*(?=[A-Z0-9])/g;
 const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 's.a', 'n.a', 'u.s', 'u.s.a', 'jr', 'sr', 'st', 'no', 'dept']);
-const MO_CAU = new Set(['You', 'The', 'This', 'These', 'In', 'A', 'An', 'Your', 'It', 'We', 'Our', 'Please', 'According', 'Based', 'Since', 'As', 'Samples', 'A sample']);
+const MO_CAU = new Set(['You', 'The', 'This', 'These', 'In', 'A', 'An', 'Your', 'It', 'We', 'Our', 'Please', 'According', 'Based', 'Since',
+  'As', 'Samples', 'Sample', 'Photographs', 'Photos', 'Literature', 'Descriptions', 'Illustrative', 'Product', 'Information', 'No',
+  'Pursuant', 'However', 'Additional', 'Technical', 'Specification', 'Specifications', 'Each', 'Both', 'All', 'One', 'Two']);
 const CHU_SAU_PHAY = new Set(['you', 'requesting', 'requested', 'regarding', 'concerning', 'which', 'for', 'in', 'on', 'dated']);
-function hetBenXin(s, tu) {
-  const den = Math.min(s.length, tu + 160);
+function hetBenXin(s, tu, ngan = false) {
+  const den = Math.min(s.length, tu + (ngan ? 80 : 160));
   for (let i = tu; i < den; i += 1) {
     const ch = s[i];
     if (ch === ';' || ch === '\n') return i;
-    if (ch === ',') {
+    if (ch === ',' && ngan) {
+      // tên kiểu "Connell Bros. Co. LLC," có dấu phẩy sau tên: phẩy đầu tiên sau ít nhất 2 ký tự là hết tên
+      if (i - tu >= 2) return i;
+    } else if (ch === ',') {
       const sau = /^,\s*([a-z]+)/.exec(s.slice(i, i + 20));
       if (sau && CHU_SAU_PHAY.has(sau[1])) return i;
     }
@@ -42,7 +51,10 @@ function hetBenXin(s, tu) {
       const coKhoang = sau === '' || /^\s/.test(sau);
       if (HAU_TO.has(truoc)) {
         // "Inc. (“CTI”)", "Co. dba …": còn tên → đi tiếp; "Inc. You describe" → hết câu.
-        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || (tiep && !MO_CAU.has(tiep)) || !coKhoang) continue;
+        // "Tên, Inc. Câu mới" (hậu tố đứng sau dấu phẩy) là dạng tên công ty khép kín → hết tên.
+        const sauPhay = s.slice(Math.max(tu, j - 2), j) === ', ';
+        if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || !coKhoang) continue;
+        if (tiep && !MO_CAU.has(tiep) && !sauPhay) continue;
         return i;
       }
       if (coKhoang) return i; // dấu chấm hết câu
@@ -50,16 +62,22 @@ function hetBenXin(s, tu) {
   }
   return den;
 }
-export function cheBenXin(chu) {
-  const s = String(chu || ''); let ra = ''; let cuoi = 0; let dem = 0; let m;
-  RE_MO_BEN_XIN.lastIndex = 0;
-  while ((m = RE_MO_BEN_XIN.exec(s))) {
-    const het = hetBenXin(s, m.index + m[0].length);
+function cheTheo(s, re, ngan) {
+  let ra = ''; let cuoi = 0; let dem = 0; let m;
+  re.lastIndex = 0;
+  while ((m = re.exec(s))) {
+    if (m[0] === '') { re.lastIndex += 1; continue; }
+    const het = hetBenXin(s, m.index + m[0].length, ngan);
     if (het <= m.index + m[0].length) continue;
     ra += `${s.slice(cuoi, m.index)}${m[0].trim().replace(/\s+/g, ' ').replace(/,$/, '')} [bên xin]`;
-    cuoi = het; dem += 1; RE_MO_BEN_XIN.lastIndex = het;
+    cuoi = het; dem += 1; re.lastIndex = het;
   }
   return { ra: ra + s.slice(cuoi), dem };
+}
+export function cheBenXin(chu) {
+  const a = cheTheo(String(chu || ''), RE_MO_BEN_XIN, false);
+  const b = cheTheo(a.ra, RE_KHACH_CUA, true);
+  return { ra: b.ra, dem: a.dem + b.dem };
 }
 
 export function cheNguoi(s) {

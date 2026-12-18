@@ -66,6 +66,12 @@ ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết t�
     ['on behalf of\u00a0Gilbarco Inc. The pump is used.', 'on behalf of [bên xin]. The pump is used.'],
     ['In your letter dated May 1, 2019, on behalf of Acme Corp., you requested a ruling.', 'In your letter dated May 1, 2019, on behalf of [bên xin], you requested a ruling.'],
     ['on behalf of your client, Arcadian Organic & Natural Meat Co. You describe beef.', 'on behalf of your client [bên xin]. You describe beef.'],
+    ['received July 20, 2010, 0n behalf of TSPS Industries Inc., dba Tagg Industries; you requested a ruling.', 'received July 20, 2010, 0n behalf of [bên xin]; you requested a ruling.'],
+    ['a ruling behalf of Assa Abloy, Inc. Photographs were sent.', 'a ruling behalf of [bên xin]. Photographs were sent.'],
+    ['you requested a ruling, on the behalf of ResMed Motor Technologies, Inc., on the classification of a motor.', 'you requested a ruling, on the behalf of [bên xin], on the classification of a motor.'],
+    ['dated June 28, 2013, on behalf your client Forbes Foods, you requested a ruling.', 'dated June 28, 2013, on behalf your client [bên xin], you requested a ruling.'],
+    ['a ruling, of behalf of your client, Connell Bros. Co. LLC, on “Amino Acids.” The acid is pure.', 'a ruling, of behalf of your client [bên xin], on “Amino Acids.” The acid is pure.'],
+    ['In the present case, your client, IIC, plans to import the cheese scrap.', 'In the present case, your client [bên xin], plans to import the cheese scrap.'],
     ['on behalf of Wizard Inc. dba Wizard Screens. The screen is retractable.', 'on behalf of [bên xin]. The screen is retractable.'],
     ['on behalf of Max Ltd. d/b/a Maxi Toys (Brooklyn, NY). The toy is plush.', 'on behalf of [bên xin]. The toy is plush.'],
   ];
@@ -97,7 +103,7 @@ ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl
   fs.rmSync(tam, { recursive: true, force: true });
 });
 ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
-  for (const s of ['on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
+  for (const s of ['your client, A, '.repeat(40000), 'behalf behalf '.repeat(40000), 'on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
 });
