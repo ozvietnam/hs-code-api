@@ -25,7 +25,9 @@ const RE_CAN_BO = /\b(NIS|Import Specialist)\s+[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][
 const RE_MO_BEN_XIN = /(?:\b(?:[o0]n|of)\s+(?:the\s+)?|\b)behalf\s+(?:of|on)?\s*(?:(?:your|their|its)\s+client\b)?\s*,?\s*|\bfor\s+your\s+client\b\s*,?\s*/gi;
 // "your client, IIC, plans …" đứng riêng (sau dấu phẩy là TÊN viết hoa) → chỉ che phần tên tới dấu phẩy / hết câu.
 const RE_KHACH_CUA = /\byour\s+client\s*,?\s*(?=[A-Z0-9])/g;
-const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 's.a', 'n.a', 'u.s', 'u.s.a', 'jr', 'sr', 'st', 'no', 'dept']);
+const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 's.a', 'n.a', 'u.s', 'u.s.a', 'jr', 'sr', 'st',
+  'no', 'dept', 'pty', 'plc', 'p.l.c', 'b.v', 'n.v', 'a.g', 's.r.l', 's.p.a', 's.a.s', 'k.k', 'gmbh', 'ag', 'sa', 'srl', 'bv', 'ind', 'inds',
+  'assn', 'assoc', 'mfrs', 'co.ltd', 'limited', 'company', 'corporation', 'l.p', 'lp', 'llp', 'l.l.p']);
 const MO_CAU = new Set(['You', 'The', 'This', 'These', 'In', 'A', 'An', 'Your', 'It', 'We', 'Our', 'Please', 'According', 'Based', 'Since',
   'As', 'Samples', 'Sample', 'Photographs', 'Photos', 'Literature', 'Descriptions', 'Illustrative', 'Product', 'Information', 'No',
   'Pursuant', 'However', 'Additional', 'Technical', 'Specification', 'Specifications', 'Each', 'Both', 'All', 'One', 'Two']);
@@ -55,8 +57,10 @@ function hetBenXin(s, tu, ngan = false) {
         const sauPhay = s.slice(Math.max(tu, j - 2), j) === ', ';
         if (tiep === '(' || (tiep && /^[a-z]/.test(tiep)) || !coKhoang) continue;
         if (tiep && !MO_CAU.has(tiep) && !sauPhay) continue;
+        if (tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Co., Ltd." sau dấu phẩy
         return i;
       }
+      if (coKhoang && tiep && HAU_TO.has(tiep.toLowerCase())) continue; // "Acme Pty. Ltd.": chữ sau dấu chấm vẫn là hậu tố
       if (coKhoang) return i; // dấu chấm hết câu
     }
   }

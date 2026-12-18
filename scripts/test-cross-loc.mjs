@@ -72,6 +72,8 @@ ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết t�
     ['dated June 28, 2013, on behalf your client Forbes Foods, you requested a ruling.', 'dated June 28, 2013, on behalf your client [bên xin], you requested a ruling.'],
     ['a ruling, of behalf of your client, Connell Bros. Co. LLC, on “Amino Acids.” The acid is pure.', 'a ruling, of behalf of your client [bên xin], on “Amino Acids.” The acid is pure.'],
     ['In the present case, your client, IIC, plans to import the cheese scrap.', 'In the present case, your client [bên xin], plans to import the cheese scrap.'],
+    ['on behalf of your client, Koala Toys Pty. Ltd. (Sydney, Australia). The goods are toys.', 'on behalf of your client [bên xin]. The goods are toys.'],
+    ['on behalf of Lucky Trading Co., Ltd. The sample is a cup.', 'on behalf of [bên xin]. The sample is a cup.'],
     ['on behalf of Wizard Inc. dba Wizard Screens. The screen is retractable.', 'on behalf of [bên xin]. The screen is retractable.'],
     ['on behalf of Max Ltd. d/b/a Maxi Toys (Brooklyn, NY). The toy is plush.', 'on behalf of [bên xin]. The toy is plush.'],
   ];
