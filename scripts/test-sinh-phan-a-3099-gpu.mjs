@@ -5,6 +5,7 @@
  */
 import './test-isolate-data.mjs';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -204,24 +205,149 @@ await test('6. ADR-0043 #68+: maxTokens mac dinh >= 4096, --lo=b2 tranh trung id
     };
   };
   try {
-    const p = phanTichThamSo(['--vao', tepVao, '--ra', tepRa, '--lo=b2', '--tu-cham', '--min-pass-rate=0.95']);
-    assert.equal(p.maxTokens, 4096);
+    const p = phanTichThamSo(['--vao', tepVao, '--ra', tepRa, '--lo=B2', '--tu-cham', '--min-pass-rate=0.95', '--max-tokens=8192']);
+    assert.equal(p.maxTokens, 8192);
     assert.equal(p.lo, 'b2');
     assert.equal(p.tuCham, true);
     assert.equal(p.minPassRate, 0.95);
+    assert.equal(phanTichThamSo(['--min-pass-rate=0']).minPassRate, 0);
 
-    const kq = await chaySinhPhanAGpu({ ra: tepRa, vao: tepVao, gioiHan: 1, lo: 'b2', tuCham: true, minPassRate: 0.95, goiLlm: giaLlm });
+    // Chen 1 dong nhom ngoai muc tieu (9999) de dam bao tuChamLoPhanA chi tinh nhom trong danh sach muc tieu.
+    fs.writeFileSync(tepRa, '{"id":"gpu3099:9999:01","nhom4":"9999","loi":"Ngoai muc tieu 9999"}\n', 'utf8');
+
+    const kq = await chaySinhPhanAGpu({ ra: tepRa, vao: tepVao, gioiHan: 1, lo: 'B2', tuCham: true, minPassRate: 0.95, goiLlm: giaLlm });
     assert.ok(seenMaxTokens.every((n) => n >= 4096));
     assert.equal(kq.tuCham.dat, true);
+    assert.equal(kq.tuCham.soNhomXong, 1);
     assert.equal(docTrangThaiResume(tepRa).nhomDaXong.has('0101'), true);
     assert.match(fs.readFileSync(tepRa, 'utf8'), /"id":"gpu3099b2:0101:01"/);
 
-    // Chay thieu so nhom muc tieu (1/2 = 0.5 < 0.95) thi --tu-cham phai danh truot va dat process.exitCode=1.
-    const chamThieu = tuChamLoPhanA(tepRa, 2, { minPassRate: 0.95 });
+    // Chay thieu so nhom muc tieu (1/2 = 0.5 < 0.95) thi --tu-cham phai danh truot ca theo mang nhom lan theo so luong.
+    const chamThieu = tuChamLoPhanA(tepRa, ['0101', '8516'], { minPassRate: 0.95 });
     assert.equal(chamThieu.dat, false);
     assert.equal(chamThieu.tyLeNhom, 0.5);
+    assert.equal(tuChamLoPhanA(path.join(tmpDir, 'chua-ton-tai.jsonl'), 2, { minPassRate: 0.9 }).dat, false);
+
+    // Goi truc tiep chaySinhPhanAGpu bi thieu nhom (1/2) phai dat process.exitCode = 1.
+    const kqThieu = await chaySinhPhanAGpu({ ra: tepRa, vao: tepVao, gioiHan: 2, lo: 'b2', tuCham: true, minPassRate: 0.95, goiLlm: async () => { throw new Error('gia lap loi mang'); } });
+    assert.equal(kqThieu.tuCham.dat, false);
+    assert.equal(process.exitCode, 1);
   } finally {
     process.exitCode = 0;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+async function chayCli(args, envExtra = {}) {
+  return new Promise((resolve) => {
+    const child = spawn('node', ['scripts/sinh-phan-a-3099-gpu.mjs', ...args], {
+      env: { ...process.env, ...envExtra },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (d) => { stdout += d; });
+    child.stderr.on('data', (d) => { stderr += d; });
+    child.on('exit', (code, signal) => resolve({ code, signal, stdout, stderr }));
+  });
+}
+
+await test('7. CLI xu ly SIGTERM tuc thi (ca khi dang fetch hoac cho 429) va TU_CHAM_TRUOT tra dung exit code', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3099-cli-'));
+  const tepVao = path.join(tmpDir, 'vao.jsonl');
+  fs.writeFileSync(tepVao, '{"id":"0101","nhom4":"0101"}\n{"id":"8516","nhom4":"8516"}\n', 'utf8');
+
+  try {
+    // 7a. SIGTERM + --tu-cham khi tep --ra chua ton tai -> thoat sach ma 143, khong vo ENOENT exit 1.
+    let daNhanFetch;
+    const choFetch = new Promise((r) => { daNhanFetch = r; });
+    const srvHang = http.createServer((_req, _res) => { daNhanFetch(); });
+    await new Promise((r) => srvHang.listen(0, '127.0.0.1', r));
+    const raA = path.join(tmpDir, 'fresh-a.jsonl');
+    let childA;
+    const kqA = await (async () => {
+      const exitP = new Promise((resolve) => {
+        childA = spawn('node', ['scripts/sinh-phan-a-3099-gpu.mjs', '--vao', tepVao, '--ra', raA, '--tu-cham'], {
+          env: { ...process.env, OZ_GPU_URL: `http://127.0.0.1:${srvHang.address().port}` },
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        let stderr = '';
+        childA.stderr.on('data', (d) => { stderr += d; });
+        childA.on('exit', (code, signal) => resolve({ code, signal, stderr }));
+      });
+      await choFetch;
+      childA.kill('SIGTERM');
+      return exitP;
+    })();
+    srvHang.closeAllConnections?.();
+    srvHang.close();
+    assert.equal(kqA.code, 143, `stderr=${kqA.stderr}`);
+    assert.equal(fs.existsSync(raA), false);
+
+    // 7b. SIGTERM giua luc ngu 429 Retry-After: 30 -> huy ngay (< 3s) voi ma 143.
+    let daGui429;
+    const cho429 = new Promise((r) => { daGui429 = r; });
+    const srv429 = http.createServer((_req, res) => {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '30' });
+      res.end('{"error":"busy"}');
+      daGui429();
+    });
+    await new Promise((r) => srv429.listen(0, '127.0.0.1', r));
+    const raB = path.join(tmpDir, 'fresh-b.jsonl');
+    const t0 = Date.now();
+    let childB;
+    const kqB = await (async () => {
+      const exitP = new Promise((resolve) => {
+        childB = spawn('node', ['scripts/sinh-phan-a-3099-gpu.mjs', '--vao', tepVao, '--ra', raB, '--tu-cham'], {
+          env: { ...process.env, OZ_GPU_URL: `http://127.0.0.1:${srv429.address().port}` },
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        childB.on('exit', (code, signal) => resolve({ code, signal }));
+      });
+      await cho429;
+      await new Promise((r) => setTimeout(r, 80));
+      childB.kill('SIGTERM');
+      return exitP;
+    })();
+    const elapsedB = Date.now() - t0;
+    srv429.closeAllConnections?.();
+    srv429.close();
+    assert.equal(kqB.code, 143);
+    assert.ok(elapsedB < 3000, `Cho 429 khong huy tuc thi khi SIGTERM (${elapsedB}ms)`);
+
+    // 7c. 1/2 nhom loi HTTP 500 voi --tu-cham -> in TU_CHAM_TRUOT va thoat ma 1.
+    let idxReq = 0;
+    const mau0101 = {
+      dienHinh: [
+        { ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'Ngua dua nhap khau dong vat song thuoc trang trai' },
+        { ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'Ngua giong truong thanh phuc vu huan luyen' },
+        { ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'La keo tho van chuyen trong trang trai mien nui' },
+        { ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua pony lun nuoi canh khu du lich sinh thai' },
+        { ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua thien tap cuoi cau lac bo the thao ngoai troi' },
+        { ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua non giong Arab nuoi sinh san tai trang trai' },
+      ],
+      deNham: [],
+    };
+    const srvTruot = http.createServer((_req, res) => {
+      idxReq += 1;
+      if (idxReq === 1) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(mau0101) } }] }));
+      } else {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end('{"error":"fail8516"}');
+      }
+    });
+    await new Promise((r) => srvTruot.listen(0, '127.0.0.1', r));
+    const raC = path.join(tmpDir, 'truot-c.jsonl');
+    const kqC = await chayCli(['--vao', tepVao, '--ra', raC, '--tu-cham', '--min-pass-rate=0.9'], {
+      OZ_GPU_URL: `http://127.0.0.1:${srvTruot.address().port}`,
+    });
+    srvTruot.closeAllConnections?.();
+    srvTruot.close();
+    assert.equal(kqC.code, 1);
+    assert.match(kqC.stderr, /TU_CHAM_TRUOT/);
+  } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

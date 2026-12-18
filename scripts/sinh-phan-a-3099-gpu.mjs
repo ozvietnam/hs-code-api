@@ -232,6 +232,22 @@ function phanTichJsonAnToan(raw) {
   return null;
 }
 
+function nguCoHuy(ms, signal) {
+  if (!signal) return new Promise((r) => setTimeout(r, ms));
+  if (signal.aborted) return Promise.reject(new Error('Bi ngat boi SIGTERM'));
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new Error('Bi ngat boi SIGTERM'));
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
 export async function goiCongGpuJson(messages, {
   baseUrl = chuanUrlCongGpu(),
   model = String(process.env.OZ_GPU_MODEL || 'gemma4:31b').trim(),
@@ -241,7 +257,7 @@ export async function goiCongGpuJson(messages, {
   timeoutMs = 120000,
   maxRetryWaitMs = TRAN_CHO_429_MS,
   signal = null,
-  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  sleep = nguCoHuy,
 } = {}) {
   let choCongMs = 0;
   let res = null;
@@ -269,7 +285,7 @@ export async function goiCongGpuJson(messages, {
       const giay = Number.isFinite(parsed) && parsed > 0 ? parsed : 20;
       const waitMs = giay * 1000;
       choCongMs += waitMs;
-      await sleep(waitMs);
+      await sleep(waitMs, signal);
       continue;
     }
     break;
@@ -389,7 +405,7 @@ export function docTrangThaiResume(raPath) {
       const obj = JSON.parse(line);
       if (obj && typeof obj.id === 'string' && obj.id) {
         idDaCo.add(obj.id);
-        const m = /^gpu3099[a-z0-9_-]*:(\d{4}):/.exec(obj.id);
+        const m = /^gpu3099[a-z0-9_-]*:(\d{4}):/i.exec(obj.id);
         if (m) nhomDaXong.add(m[1]);
       }
       if (obj && typeof obj.loi === 'string' && obj.loi) {
@@ -436,11 +452,47 @@ export function docDanhSachNhomVao(vaoPath = null, gioiHan = 0) {
   return gioiHan > 0 ? ds.slice(0, gioiHan) : ds;
 }
 
-export function tuChamLoPhanA(raPath, soNhomMucTieu, { minPassRate = 0.9, nguongGiong = 0.70 } = {}) {
-  const kq = kiemLoPhanA3099(raPath, { nguongGiong });
+export function tuChamLoPhanA(raPath, nhomMucTieu, { minPassRate = 0.9, nguongGiong = 0.70 } = {}) {
+  const tapMucTieu = Array.isArray(nhomMucTieu) || nhomMucTieu instanceof Set
+    ? new Set([...nhomMucTieu].map((n) => String(n).trim()).filter(Boolean))
+    : null;
+  const tongNhom = tapMucTieu ? tapMucTieu.size : Math.max(0, Number(nhomMucTieu) || 0);
+  if (!raPath || !fs.existsSync(raPath)) {
+    return {
+      dat: false,
+      tongDong: 0,
+      soDat: 0,
+      soTruot: 0,
+      soNhomXong: 0,
+      tongNhom,
+      tyLeNhom: 0,
+      tyLeDat: 0,
+      nguong: minPassRate,
+    };
+  }
+  let dauVaoKiem = raPath;
+  if (tapMucTieu) {
+    const dongMucTieu = [];
+    for (const raw of fs.readFileSync(raPath, 'utf8').split(/\r?\n/)) {
+      const s = raw.trim();
+      if (!s) continue;
+      try {
+        const obj = JSON.parse(s);
+        const m = typeof obj?.id === 'string' ? /^gpu3099[a-z0-9_-]*:(\d{4}):/i.exec(obj.id) : null;
+        const nhomNguon = m ? m[1] : String(obj?.nhom4 || '').trim();
+        if (tapMucTieu.has(nhomNguon)) dongMucTieu.push(obj);
+      } catch {
+        // Bo qua dong cat do cuoi tep neu bi ngat giua chung.
+      }
+    }
+    dauVaoKiem = dongMucTieu;
+  }
+  const kq = kiemLoPhanA3099(dauVaoKiem, { nguongGiong });
   const st = docTrangThaiResume(raPath);
-  const tongNhom = Math.max(0, Number(soNhomMucTieu) || 0);
-  const tyLeNhom = tongNhom > 0 ? st.nhomDaXong.size / tongNhom : (st.nhomDaXong.size > 0 ? 1 : 0);
+  const soNhomXong = tapMucTieu
+    ? [...tapMucTieu].filter((n) => st.nhomDaXong.has(n)).length
+    : st.nhomDaXong.size;
+  const tyLeNhom = tongNhom > 0 ? soNhomXong / tongNhom : (soNhomXong > 0 ? 1 : 0);
   const tyLeDat = kq.tongDong > 0 ? kq.soDat / kq.tongDong : 0;
   const dat = kq.tongDong > 0 && tyLeNhom >= minPassRate && tyLeDat >= minPassRate;
   return {
@@ -448,7 +500,7 @@ export function tuChamLoPhanA(raPath, soNhomMucTieu, { minPassRate = 0.9, nguong
     tongDong: kq.tongDong,
     soDat: kq.soDat,
     soTruot: kq.soTruot,
-    soNhomXong: st.nhomDaXong.size,
+    soNhomXong,
     tongNhom,
     tyLeNhom: Math.round(tyLeNhom * 10000) / 10000,
     tyLeDat: Math.round(tyLeDat * 10000) / 10000,
@@ -478,7 +530,7 @@ export async function chaySinhPhanAGpu({
   fs.mkdirSync(path.dirname(raAbs), { recursive: true });
   damBaoXuongDongCuoi(raAbs);
 
-  const hauToLo = String(lo || '').trim().replace(/[^a-z0-9_-]/gi, '');
+  const hauToLo = String(lo || '').trim().replace(/[^a-z0-9_-]/gi, '').toLowerCase();
   const tienToId = hauToLo ? `gpu3099${hauToLo}` : 'gpu3099';
   const tranToken = Math.max(256, Math.trunc(Number(maxTokens) || 4096));
 
@@ -562,7 +614,7 @@ export async function chaySinhPhanAGpu({
     process.removeListener('SIGTERM', onSigterm);
   }
 
-  const ketQuaTuCham = tuCham ? tuChamLoPhanA(raAbs, dsNhom.length, { minPassRate }) : null;
+  const ketQuaTuCham = (tuCham && !biNgatTinHieu) ? tuChamLoPhanA(raAbs, dsNhom, { minPassRate }) : null;
   if (biNgatTinHieu) {
     process.exitCode = 143;
   } else if (ketQuaTuCham && !ketQuaTuCham.dat) {
@@ -594,14 +646,16 @@ export function phanTichThamSo(argv) {
   };
   const maxRaw = lay(['max-tokens']);
   const minRaw = lay(['min-pass-rate']);
+  const maxParsed = maxRaw != null ? Number(maxRaw) : NaN;
+  const minParsed = minRaw != null ? Number(minRaw) : NaN;
   return {
     ra: lay(['ra', 'ket-qua', 'ket-qua-jsonl']) || process.env.OZ_GPU_KET_QUA || null,
     vao: lay(['vao']),
     gioiHan: Math.max(0, Number(lay(['gioi-han'])) || 0),
-    maxTokens: maxRaw != null ? Math.max(256, Number(maxRaw) || 4096) : 4096,
-    lo: lay(['lo']) || '',
+    maxTokens: Number.isFinite(maxParsed) && maxParsed > 0 ? Math.max(256, Math.trunc(maxParsed)) : 4096,
+    lo: String(lay(['lo']) || '').trim().replace(/[^a-z0-9_-]/gi, '').toLowerCase(),
     tuCham: argv.includes('--tu-cham') || minRaw != null,
-    minPassRate: minRaw != null ? Math.min(1, Math.max(0, Number(minRaw) || 0.9)) : 0.9,
+    minPassRate: Number.isFinite(minParsed) ? Math.min(1, Math.max(0, minParsed)) : 0.9,
     json: argv.includes('--json'),
   };
 }
