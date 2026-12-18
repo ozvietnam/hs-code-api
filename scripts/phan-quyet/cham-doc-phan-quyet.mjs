@@ -7,7 +7,7 @@
 // Dùng: node scripts/phan-quyet/cham-doc-phan-quyet.mjs --vao=<vao.jsonl> --ket-qua=<ket-qua.jsonl> [--json]
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { docJsonl, laTepChinh, coThuDienTu } from './chung-doc.mjs';
 
 export const KHOA = ['tenChungEn', 'tenChungVi', 'banChat', 'chatLieu', 'cauTao', 'kichThuoc', 'congDung', 'cachDung', 'noiDung', 'trangThai',
   'canCuNguyenVan', 'lyDoNguyenVan', 'dacDiemQuyetDinh', 'nhomDeNham', 'cauHoiNenHoi'];
@@ -35,13 +35,28 @@ export function kiemBanGhi(b) {
   return loi;
 }
 
+// Mã HS trong khoá mô tả: dạng chấm 4.2(.2-4) KHÔNG theo sau là đơn vị đo; dãy 6-10 chữ số liền; "heading/nhóm 3924".
+const DON_VI = /^\s*(mm|cm|m|km|g|kg|mg|t|ml|l|w|kw|v|kv|a|mah|hz|in|inch|inches|lb|lbs|oz|ft|°|độ|vòng)\b/i;
+export function coMaHs(chu) {
+  const s = String(chu || '');
+  const re = /\b\d{4}\.\d{2}(?:\.\d{2,4})?\b/g; let m;
+  while ((m = re.exec(s))) if (!DON_VI.test(s.slice(m.index + m[0].length, m.index + m[0].length + 8))) return true;
+  const reLien = /(?<![\d.,])(\d{6,10})(?![\d.,])/g;
+  while ((m = reLien.exec(s))) {
+    const ch = Number(m[1].slice(0, 2));
+    if (ch >= 1 && ch <= 97 && !DON_VI.test(s.slice(m.index + m[0].length, m.index + m[0].length + 8))) return true;
+  }
+  return /\b(heading|subheading|chapter|nhóm|phân nhóm|chương)\s+\d{2}(?:\.?\d{2}){0,3}\b/i.test(s);
+}
+
 export function laLo(b) {
-  const chu = MO_TA.map((k) => JSON.stringify(b?.[k] ?? '')).join(' ');
-  return /[\w.+-]+@[\w-]+\.[\w.]+/.test(chu) || /\b(Mr|Ms|Mrs)\.\s/.test(chu) || /\b\d{4}\.\d{2}\b/.test(chu);
+  const chu = MO_TA.map((k) => (Array.isArray(b?.[k]) ? b[k].join(' ') : String(b?.[k] ?? ''))).join(' ');
+  return coThuDienTu(chu) || /\b(Mr|Ms|Mrs)\.\s/.test(chu) || coMaHs(chu);
 }
 
 export function cham(vao, ketQua) {
-  const theoId = new Map(); for (const k of ketQua) theoId.set(k.id, k);
+  // Chạy lại có thể ghi nhiều dòng cùng id (lỗi rồi đọc được): ưu tiên dòng có bản ghi, sau cùng thắng.
+  const theoId = new Map(); for (const k of ketQua) { const cu = theoId.get(k.id); if (!cu || k.banGhi || !cu.banGhi) theoId.set(k.id, k); }
   const tk = { vao: vao.length, coKetQua: 0, bocDuoc: 0, duKhoa: 0, cauTrich: 0, cauNguyenVan: 0, lo: 0, msTrungVi: null, loiMau: [] };
   const ms = [];
   for (const d of vao) {
@@ -60,7 +75,7 @@ export function cham(vao, ketQua) {
     if (laLo(k.banGhi)) tk.lo += 1;
   }
   ms.sort((a, b) => a - b); tk.msTrungVi = ms.length ? ms[Math.floor(ms.length / 2)] : null;
-  const tyLe = (a, b) => (b ? a / b : 1);
+  const tyLe = (a, b) => (b ? a / b : 0); // mẫu số 0 = không có bằng chứng ⇒ KHÔNG đạt
   tk.dat = {
     duMuc: tk.coKetQua === tk.vao,
     bocDuoc: tyLe(tk.bocDuoc, tk.coKetQua) >= NGUONG.bocDuoc,
@@ -72,12 +87,10 @@ export function cham(vao, ketQua) {
   return tk;
 }
 
-const laChinh = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-if (laChinh) {
+if (laTepChinh(import.meta.url)) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
   if (!t.vao || !t['ket-qua']) { console.error('Dùng: --vao=<vao.jsonl> --ket-qua=<ket-qua.jsonl>'); process.exit(2); }
-  const doc = (p) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-  const tk = cham(doc(t.vao), doc(t['ket-qua']));
+  const tk = cham(docJsonl(t.vao), docJsonl(t['ket-qua']));
   if (t.json) console.log(JSON.stringify(tk));
   else {
     console.log(`đầu vào ${tk.vao} | có kết quả ${tk.coKetQua} | bóc được JSON ${tk.bocDuoc} | đủ khoá ${tk.duKhoa} | câu trích nguyên văn ${tk.cauNguyenVan}/${tk.cauTrich} | lộ ${tk.lo} | ms trung vị ${tk.msTrungVi}`);

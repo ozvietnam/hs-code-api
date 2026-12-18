@@ -8,7 +8,7 @@
 // Dùng: node scripts/phan-quyet/doc-phan-quyet.mjs --vao=<vao.jsonl> [--ket-qua-jsonl=<tệp>] [--gioi-han=n]
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { docJsonl, laTepChinh, soDuong } from './chung-doc.mjs';
 
 export const PHIEN_BAN_LOI_NHAC = 'doc-phan-quyet@1';
 export const LOI_NHAC = `You read ONE customs tariff classification ruling (US CBP or EU BTI) and extract a structured record for a Vietnamese HS classification knowledge base.
@@ -32,11 +32,15 @@ Return ONLY one JSON object with exactly these keys:
 }
 Rules: copy canCuNguyenVan and lyDoNguyenVan character-for-character from the ruling (they will be machine-checked); use [] when the ruling gives none. Never invent facts that are not in the ruling for the descriptive keys. Do not include person names, company names, addresses, model numbers or prices. Do not output the tariff code in any key.`;
 
-export function thanYeuCau(model, dong) {
+/** Gốc OpenAI có /v1: nhận cả "http://may:11437" lẫn "http://may:11437/v1". */
+export const diemCuoi = (url) => { const u = String(url || '').replace(/\/+$/, ''); return `${/\/v1$/.test(u) ? u : `${u}/v1`}/chat/completions`; };
+
+export function thanYeuCau(model, dong, { maxTokens = 4096, tatNghi = true } = {}) {
   return {
     model,
     temperature: 0.1,
-    max_tokens: 1600,
+    max_tokens: maxTokens,
+    ...(tatNghi ? { reasoning_effort: 'none' } : {}), // qwen3.5 / qwen4 suy nghĩ dài dễ cạn trần token
     response_format: { type: 'json_object' },
     messages: [
       { role: 'system', content: LOI_NHAC },
@@ -55,15 +59,15 @@ export function bocJson(chu) {
 }
 
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
-async function goiMoHinh(dong, { url, model, key }) {
+async function goiMoHinh(dong, { url, model, key, maxTokens, tatNghi }) {
   let choMs = 0;
   for (let lan = 0; lan < 8; lan += 1) {
     let res;
     try {
-      res = await fetch(`${url.replace(/\/+$/, '')}/chat/completions`, {
+      res = await fetch(diemCuoi(url), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: `Bearer ${key}` } : {}) },
-        body: JSON.stringify(thanYeuCau(model, dong)),
+        body: JSON.stringify(thanYeuCau(model, dong, { maxTokens, tatNghi })),
         signal: AbortSignal.timeout(300000),
       });
     } catch (e) { await ngu(5000 * (lan + 1)); continue; }
@@ -73,31 +77,40 @@ async function goiMoHinh(dong, { url, model, key }) {
       choMs += ms; await ngu(ms); lan -= 1; continue;
     }
     if (!res.ok) { if (lan >= 2) return { loi: `HTTP ${res.status}` }; await ngu(5000); continue; }
-    const j = await res.json();
+    let j;
+    try { j = await res.json(); } catch { if (lan >= 2) return { loi: 'phan-hoi-khong-phai-json' }; await ngu(5000); continue; }
     const chu = j?.choices?.[0]?.message?.content || '';
     return { chu, dungLuong: j?.usage || null };
   }
   return { loi: 'het-lan-thu' };
 }
 
-const laChinh = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-if (laChinh) {
+if (laTepChinh(import.meta.url)) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
   const url = process.env.OZ_GPU_URL; const model = process.env.OZ_GPU_MODEL; const key = process.env.OZ_GPU_KEY || '';
   const tepRa = t['ket-qua-jsonl'] || process.env.OZ_GPU_KET_QUA;
   if (!t.vao || !url || !model || !tepRa) { console.error('Cần --vao, OZ_GPU_URL, OZ_GPU_MODEL và --ket-qua-jsonl hoặc OZ_GPU_KET_QUA'); process.exit(2); }
-  const vao = fs.readFileSync(t.vao, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
-  const daXong = new Set();
-  if (fs.existsSync(tepRa)) for (const l of fs.readFileSync(tepRa, 'utf8').split('\n')) { try { const o = JSON.parse(l); if (o.id) daXong.add(o.id); } catch { /* dòng ghi dở */ } }
-  const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, Number(t['gioi-han'] || Infinity));
-  const luong = Math.max(1, Number(process.env.OZ_GPU_LUONG || 1));
+  let gioiHan; let luong; let maxTokens;
+  try {
+    gioiHan = soDuong(t['gioi-han'], '--gioi-han', Infinity);
+    luong = soDuong(process.env.OZ_GPU_LUONG ?? process.env.OZ_GPU_CONCURRENCY, 'OZ_GPU_LUONG', 1);
+    maxTokens = soDuong(t['max-tokens'] ?? process.env.OZ_GPU_MAX_TOKENS, '--max-tokens', 4096);
+  } catch (e) { console.error(e.message); process.exit(2); }
+  const tatNghi = !/^(0|off|false|no)$/i.test(String(process.env.OZ_GPU_TAT_NGHI ?? '1'));
+  const vao = docJsonl(t.vao); // nhận cả .jsonl.gz
+  // Chạy lại: chỉ bỏ qua id ĐÃ CÓ bản ghi; dòng lỗi (429/503/ngắt 180 giây, JSON hỏng) được đọc lại.
+  const daXong = new Set(fs.existsSync(tepRa) ? docJsonl(tepRa).filter((o) => o.id && o.banGhi).map((o) => o.id) : []);
+  const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, gioiHan);
   const fd = fs.openSync(tepRa, 'a');
-  let i = 0; let xong = 0;
+  let i = 0; let xong = 0; let dung = false;
+  const xinDung = (tin) => { if (!dung) { dung = true; console.error(`nhận ${tin}: không nhận mục mới, chờ mục đang đọc rồi đóng tệp`); } };
+  process.on('SIGTERM', () => xinDung('SIGTERM'));
+  process.on('SIGINT', () => xinDung('SIGINT'));
   const tho = async () => {
-    while (i < viec.length) {
+    while (!dung && i < viec.length) {
       const d = viec[i]; i += 1;
       const bd = Date.now();
-      const r = await goiMoHinh(d, { url, model, key });
+      const r = await goiMoHinh(d, { url, model, key, maxTokens, tatNghi });
       const banGhi = r.chu ? bocJson(r.chu) : null;
       const dong = { id: d.id, nguon: d.nguon, so: d.so, hs6: d.hs6, mo: model, loiNhac: PHIEN_BAN_LOI_NHAC, ms: Date.now() - bd, ...(banGhi ? { banGhi } : { loi: r.loi || 'khong-boc-duoc-json', tho: String(r.chu || '').slice(0, 400) }) };
       fs.writeSync(fd, JSON.stringify(dong) + '\n'); fs.fsyncSync(fd);
@@ -107,5 +120,6 @@ if (laChinh) {
   };
   await Promise.all(Array.from({ length: luong }, tho));
   fs.closeSync(fd);
-  console.log(`xong ${xong} mục (đã có trước ${daXong.size})`);
+  console.log(`xong ${xong} mục (đã có trước ${daXong.size})${dung ? ' — dừng giữa chừng, chạy lại để đọc tiếp' : ''}`);
+  process.exit(dung ? 143 : 0);
 }

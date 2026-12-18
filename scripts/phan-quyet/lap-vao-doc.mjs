@@ -8,23 +8,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { laTepChinh, xoaThuDienTu, laTiengAnh } from './chung-doc.mjs';
 
 const MOC_CUOI = ['The duties cited above', 'This ruling does not address', 'The holding set forth above', 'This ruling is being issued under',
   'For further information to assist', 'If you have any questions regarding the ruling', 'Duty rates are provided for your convenience'];
-const THU_DIEN_TU = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 
 /** Làm sạch toàn văn phán quyết CROSS. Trả chuỗi (có thể rỗng nếu không nhận ra cấu trúc thư). */
 export function lamSachCross(text) {
-  let t = String(text || '').replace(/\r/g, '');
+  // Chuẩn hoá khoảng trắng TRƯỚC khi tìm mốc (văn bản có xuống dòng giữa câu khuôn mẫu).
+  let t = String(text || '').replace(/\r/g, '').replace(/[ \t\n]+/g, ' ');
   const re = t.search(/RE:\s/); // văn bản cũ dính chữ: "...02895RE: The ..."
   if (re >= 0) t = t.slice(re); // bỏ đầu thư: cơ quan, số hồ sơ, TÊN + ĐỊA CHỈ người xin
   t = t.replace(/Dear\s+[^:,\n]{1,80}[:,]\s*/, ''); // bỏ lời chào có tên người ("Dear Mr. X:" hoặc "Dear Mr. X,")
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
   t = t.slice(0, cuoi);
-  t = t.replace(THU_DIEN_TU, '[thư điện tử đã bỏ]');
-  return t.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  return xoaThuDienTu(t).trim();
 }
 
 /** Mã HTS đầu tiên không thuộc Chương 99. */
@@ -43,8 +42,7 @@ export function dongEbti(x) {
   return { id: `EBTI:${x.so}`, nguon: 'EBTI', so: x.so, ngay: x.tu || null, maGoc: x.cn, hs6: x.hs6, hsBan: x.hsBan || null, van };
 }
 
-const laChinh = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-if (laChinh) {
+if (laTepChinh(import.meta.url)) {
   const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
   if (!t.ra) { console.error('Dùng: --cross=<thư mục> [--ebti=<thư mục> --so-ebti=50 --hs6=<tệp mã cách nhau khoảng trắng>] --ra=<vao.jsonl>'); process.exit(2); }
   const ra = [];
@@ -65,6 +63,8 @@ if (laChinh) {
         const x = JSON.parse(l);
         if (hs6 && !hs6.has(x.hs6)) continue;
         if (!/^HS20(17|22)$/.test(x.hsBan || '') || !x.lyDo || x.lyDo.length < 150) continue; // ưu tiên phán quyết mới, có lý do
+        if (!laTiengAnh(x.moTa) && !laTiengAnh(`${x.moTa} ${x.lyDo}`)) continue; // nhãn ngôn ngữ của nguồn đôi khi sai
+        if (!laTiengAnh(x.lyDo)) continue;
         ung.push(x);
       }
     }
