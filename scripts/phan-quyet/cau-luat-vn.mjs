@@ -11,31 +11,41 @@ import { laTepChinh } from './chung-doc.mjs';
 
 const require = createRequire(import.meta.url);
 
-/** Dòng 8 số VN dưới HS6 (đi xuống qua các tiêu đề không mã), mỗi dòng kèm câu điều kiện. */
-export function dongVietNam(hs6) {
+/**
+ * Dòng 8 số VN dưới HS6, đi xuống MỌI nút trung gian chưa phải 8 số (tiêu đề không mã 7 số, tiêu đề tầng `:tdN`), tới 10 bậc.
+ * Gọi goiBac với du: true để câu điều kiện không bị cắt. Nút trung gian giữ câu điều kiện của chính nó.
+ */
+export function dongVietNam(hs6, { sauToiDa = 10 } = {}) {
   const { goiBac } = require('../../lib/tri-thuc/goi-bac.js');
   const ra = []; const daXet = new Set();
   const di = (nut, sau) => {
-    if (sau > 4 || daXet.has(nut)) return; daXet.add(nut);
-    let g; try { g = goiBac({ nut }); } catch { return; }
+    if (sau > sauToiDa || daXet.has(nut)) return; daXet.add(nut);
+    let g; try { g = goiBac({ nut, du: true }); } catch { return; }
     for (const l of g.luaChon || []) {
-      const ma = String(l.id || '').replace(/^bieu:/, '');
-      if (/^\d{8}$/.test(ma)) ra.push({ ma, chu: String(l.chu || '').replace(/^[-\s]+/, ''), ...(l.en ? { en: l.en } : {}), dieuKien: l.dieuKien || [] });
-      else if (/^\d{7}$/.test(ma)) { ra.push({ tieuDe: ma, chu: String(l.chu || '').replace(/^[-\s]+/, '') }); di(`bieu:${ma}`, sau + 1); }
+      const id = String(l.id || '');
+      const ma = id.replace(/^bieu:/, '');
+      const chu = String(l.chu || '').replace(/^[-\s]+/, '');
+      if (/^\d{8}$/.test(ma)) ra.push({ ma, chu, ...(l.en ? { en: l.en } : {}), dieuKien: l.dieuKien || [] });
+      else if (id) { ra.push({ tieuDe: ma, chu, dieuKien: l.dieuKien || [] }); di(id.startsWith('bieu:') ? id : `bieu:${ma}`, sau + 1); }
     }
   };
   di(String(hs6), 0);
   return ra;
 }
 
+/** Nhóm 4 số của một câu luật theo cauId (nhom:/bieu:/sen:/pn:); câu chú giải phần/chương không thuộc nhóm nào → null. */
+export function nhomCuaCau(cauId) {
+  const m = /^(?:nhom|bieu|sen|pn):(\d{4})/.exec(String(cauId || ''));
+  return m ? m[1] : null;
+}
+
 /** Câu luật VN nhắc tới hàng. nhomCua = 4 số của phán quyết; câu thuộc nhóm khác được gắn khac: true. */
-export function cauLuatVietNam(ten, nhomCua, { k = 12 } = {}) {
+export function cauLuatVietNam(ten, nhomCua, { gioiHan = 12 } = {}) {
   const { timLuat } = require('../../lib/tim-luat.js');
-  let r; try { r = timLuat(String(ten || ''), { k }); } catch { return []; }
+  let r; try { r = timLuat(String(ten || ''), { limit: gioiHan }); } catch { return []; }
   const ra = [];
-  for (const c of r?.cuaVao || []) {
-    const m = /^(?:nhom|bieu):(\d{4})/.exec(String(c.cauId || '')) || /^(?:sen):(\d{4})/.exec(String(c.cauId || ''));
-    const nhom = m ? m[1] : null;
+  for (const c of (r?.cuaVao || []).slice(0, gioiHan)) {
+    const nhom = nhomCuaCau(c.cauId);
     ra.push({ id: c.cauId, cau: String(c.cau || '').slice(0, 300), nhom, khac: Boolean(nhom && nhomCua && nhom !== nhomCua) });
   }
   return ra;

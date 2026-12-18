@@ -44,6 +44,25 @@ Return ONLY one JSON object:
 }
 Rules: answer "co"/"khong" only when a fact supports it and list those fact numbers; otherwise "chua-ro". maVN must be one of the given lines. nhomDeNham may only use ids from the given legal sentences that belong to another heading.`;
 
+const mang = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : [x]);
+const chuoi = (x) => (typeof x === 'string' ? x : x == null ? '' : String(x));
+/** Ghép các dòng tới ngân sách ký tự; dòng không vừa thì bỏ và ghi số dòng bị bỏ (không cắt mù giữa chừng). */
+export function catKhoi(dong, ngan) {
+  const ra = []; let dai = 0; let bo = 0;
+  for (const d of dong) { if (dai + d.length + 1 > ngan) { bo += 1; continue; } ra.push(d); dai += d.length + 1; }
+  return ra.join('\n') + (bo ? `\n(… ${bo} dòng nữa không đưa vào vì quá dài)` : '');
+}
+/** Chuẩn hoá kết quả lượt A: mọi trường mảng phải là mảng, mọi trường chữ phải là chữ. */
+export function chuanDocA(a) {
+  if (!a || typeof a !== 'object') return null;
+  return {
+    tenChungEn: chuoi(a.tenChungEn), tenChungVi: chuoi(a.tenChungVi), chatLieuChinhVi: mang(a.chatLieuChinhVi).map(chuoi).filter(Boolean),
+    duKien: mang(a.duKien).filter((d) => d && typeof d === 'object').map((d) => ({ truong: chuoi(d.truong), giaTri: chuoi(d.giaTri), nguyenVan: chuoi(d.nguyenVan) })),
+    thanhPhan: mang(a.thanhPhan).filter((d) => d && typeof d === 'object').map((d) => ({ ten: chuoi(d.ten), vatLieu: chuoi(d.vatLieu), nguyenVan: chuoi(d.nguyenVan) })),
+    thanhPhanDacTrung: chuoi(a.thanhPhanDacTrung), lyDoNguyenVan: mang(a.lyDoNguyenVan).map(chuoi).filter(Boolean), gir: mang(a.gir).map(chuoi).filter(Boolean),
+  };
+}
+
 const yeuCau = (model, he, nguoi, { maxTokens, tatNghi }) => ({
   model, temperature: 0.1, max_tokens: maxTokens, ...(tatNghi ? { reasoning_effort: 'none' } : {}),
   response_format: { type: 'json_object' },
@@ -55,8 +74,8 @@ const yeuCau = (model, he, nguoi, { maxTokens, tatNghi }) => ({
  * điều kiện của chúng; AI phải tìm trong phán quyết đúng những dữ kiện trả lời được các câu đó (và ghi rõ câu nào không có dữ kiện).
  */
 export function thanA(model, dong, tc, dongVN = null) {
-  const ds = (dongVN || []).filter((d) => d.ma && d.dieuKien?.length)
-    .map((d) => `${d.ma} ${d.chu}\n   ? ${d.dieuKien.join('\n   ? ')}`).join('\n');
+  const ds = catKhoi((dongVN || []).filter((d) => mang(d.dieuKien).length)
+    .map((d) => `${d.ma || `[${d.tieuDe}]`} ${d.chu}\n   ? ${mang(d.dieuKien).join('\n   ? ')}`), 4000);
   const vn = ds ? `\nVIETNAMESE TARIFF CONDITIONS under this subheading (find facts in the ruling that answer them; quote them in duKien):\n${ds}` : '';
   return yeuCau(model, LOI_NHAC_A, `SOURCE: ${dong.nguon}${vn}\nRULING TEXT:\n${String(dong.van).slice(0, 9000)}`, tc);
 }
@@ -65,18 +84,31 @@ export function thanA(model, dong, tc, dongVN = null) {
 export function lapCau(hs6, docA) {
   const cau = cauSangLuatVN({ hs6, ten: docA?.tenChungVi || '' });
   const daCo = new Set(cau.cauLuat.map((c) => c.id));
-  for (const vl of (docA?.chatLieuChinhVi || []).slice(0, 3)) {
-    for (const c of cauLuatVietNam(vl, String(hs6).slice(0, 4), { k: 6 })) if (!daCo.has(c.id)) { daCo.add(c.id); cau.cauLuat.push(c); }
+  for (const vl of mang(docA?.chatLieuChinhVi).slice(0, 3)) {
+    for (const c of cauLuatVietNam(vl, String(hs6).slice(0, 4), { gioiHan: 6 })) if (!daCo.has(c.id)) { daCo.add(c.id); cau.cauLuat.push(c); }
   }
   return cau;
 }
 
 export function thanB(model, docA, cau, tc) {
-  const duKien = (docA?.duKien || []).map((d, i) => `${i + 1}. [${d.truong}] ${d.giaTri}`).join('\n');
-  const thanhPhan = (docA?.thanhPhan || []).map((c) => `- ${c.ten}: ${c.vatLieu}`).join('\n');
-  const dong = cau.dongVN.map((d) => (d.ma ? `${d.ma} ${d.chu}${d.dieuKien.length ? `\n   ? ${d.dieuKien.join('\n   ? ')}` : ''}` : `[${d.tieuDe}] ${d.chu}`)).join('\n');
-  const luat = cau.cauLuat.map((c) => `${c.id} (nhóm ${c.nhom || '?'}${c.khac ? ', NHÓM KHÁC' : ''}): ${c.cau}`).join('\n');
-  return yeuCau(model, LOI_NHAC_B, `SUBHEADING: ${cau.hs6}\nFACTS:\n${duKien}\nCOMPONENTS:\n${thanhPhan}\nESSENTIAL CHARACTER: ${docA?.thanhPhanDacTrung || ''}\nVIETNAMESE LINES:\n${dong}\nVIETNAMESE LEGAL SENTENCES:\n${luat}`.slice(0, 12000), tc);
+  const duKien = catKhoi(mang(docA?.duKien).map((d, i) => `${i + 1}. [${d.truong}] ${d.giaTri}`), 3000);
+  const thanhPhan = catKhoi(mang(docA?.thanhPhan).map((c) => `- ${c.ten}: ${c.vatLieu}`), 1000);
+  const dong = catKhoi(cau.dongVN.map((d) => `${d.ma || `[${d.tieuDe}]`} ${d.chu}${mang(d.dieuKien).length ? `\n   ? ${mang(d.dieuKien).join('\n   ? ')}` : ''}`), 5000);
+  const luat = catKhoi(cau.cauLuat.map((c) => `${c.id} (nhóm ${c.nhom || '?'}${c.khac ? ', NHÓM KHÁC' : ''}): ${c.cau}`), 3000);
+  return yeuCau(model, LOI_NHAC_B, `SUBHEADING: ${cau.hs6}\nFACTS:\n${duKien}\nCOMPONENTS:\n${thanhPhan}\nESSENTIAL CHARACTER: ${chuoi(docA?.thanhPhanDacTrung).slice(0, 300)}\nVIETNAMESE LINES:\n${dong}\nVIETNAMESE LEGAL SENTENCES:\n${luat}`, tc);
+}
+
+/** Chuẩn hoá kết quả lượt B; mâu thuẫn L6 (đã chọn mã mà vẫn ghi thiếu dữ kiện) được gắn canSoat. */
+export function chuanDocB(b) {
+  if (!b || typeof b !== 'object') return null;
+  const ra = {
+    traLoi: mang(b.traLoi).filter((t) => t && typeof t === 'object').map((t) => ({ ma: chuoi(t.ma), cauHoi: chuoi(t.cauHoi), traLoi: chuoi(t.traLoi), duKien: mang(t.duKien).map(Number).filter(Number.isInteger) })),
+    maVN: chuoi(b.maVN).replace(/\D/g, ''),
+    thieuDuKien: mang(b.thieuDuKien).map(chuoi).filter(Boolean),
+    nhomDeNham: mang(b.nhomDeNham).filter((n) => n && typeof n === 'object').map((n) => ({ cauLuatId: chuoi(n.cauLuatId), viSao: chuoi(n.viSao) })),
+  };
+  if (ra.maVN && ra.thieuDuKien.length) ra.canSoat = 'maVN-va-thieuDuKien';
+  return ra;
 }
 
 if (laTepChinh(import.meta.url)) {
@@ -105,13 +137,15 @@ if (laTepChinh(import.meta.url)) {
       const bd = Date.now();
       const dongTruoc = dongVietNam(d.hs6); // tất định, trước khi đọc: đi từ luật Việt Nam
       const rA = await goiMoHinh(d, { url, model, key, than: thanA(model, d, tc, dongTruoc) });
-      const docA = rA.chu ? bocJson(rA.chu) : null;
+      const docA = chuanDocA(rA.chu ? bocJson(rA.chu) : null);
       let dongRa;
       if (!docA) dongRa = { loi: rA.loi || 'A:khong-boc-duoc-json', tho: String(rA.chu || '').slice(0, 300) };
       else {
         const cau = lapCau(d.hs6, docA);
-        const rB = await goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) });
-        const docB = rB.chu ? bocJson(rB.chu) : null;
+        const coDong8 = cau.dongVN.some((x) => x.ma);
+        // Không có dòng 8 số VN dưới HS6 (mã nước ngoài không có trong biểu VN): không gọi lượt B, ghi rõ để soát tay.
+        const rB = coDong8 ? await goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) }) : { chu: JSON.stringify({ traLoi: [], maVN: '', thieuDuKien: ['HS6 không có dòng 8 số trong biểu Việt Nam'], nhomDeNham: [] }) };
+        const docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null);
         dongRa = docB
           ? { banGhi: { ...docA, ...docB, cau: { dongVN: cau.dongVN.filter((x) => x.ma).map((x) => x.ma), cauLuat: cau.cauLuat.map((c) => ({ id: c.id, nhom: c.nhom, khac: c.khac })) } } }
           : { loi: rB.loi || 'B:khong-boc-duoc-json', docA, tho: String(rB.chu || '').slice(0, 300) };
