@@ -29,8 +29,8 @@ const RE_KHACH_CUA = /\byour\s+client\s*,?\s*(?=[A-Z0-9])/g;
 const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 'pty', 'plc', 'p.l.c', 'b.v', 'n.v', 'a.g',
   's.r.l', 's.p.a', 's.a.s', 'k.k', 'gmbh', 'ag', 'sa', 'srl', 'bv', 'ind', 'inds', 'assn', 'assoc', 'mfrs', 'co.ltd', 'l.p', 'lp', 'llp',
   'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept']);
-// Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group", "U.S. Holdings"): luôn đi tiếp.
-const VIET_TAT_TIEP = new Set(['u.s', 'u.s.a', 'st', 'mt', 'ft', 'no', 'dept']);
+// Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
+const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept']);
 const CHU_SAU_PHAY = new Set(['you', 'requesting', 'requested', 'regarding', 'concerning', 'which', 'for', 'in', 'on', 'dated']);
 function hetBenXin(s, tu, ngan = false) {
   const den = Math.min(s.length, tu + (ngan ? 80 : 160));

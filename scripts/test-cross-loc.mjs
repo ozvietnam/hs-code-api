@@ -78,6 +78,7 @@ ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết t�
     ['made on behalf of Plantation Patterns Furniture Company. FACTS: The goods are cushions.', 'made on behalf of [bên xin]. FACTS: The goods are cushions.'],
     ['on behalf of your client Fred Meyer, Inc./The Kroger Co. Style 5290 is a pajama.', 'on behalf of your client [bên xin]. Style 5290 is a pajama.'],
     ['on behalf your client, St. Louis Group. The product is a chemical.', 'on behalf your client [bên xin]. The product is a chemical.'],
+    ['on behalf of West Coast Marketing DBA Thane Direct U.S.A. A sample of the exercise system was received.', 'on behalf of [bên xin]. A sample of the exercise system was received.'],
     ['on behalf of Acme Packaging.The item is a box.', 'on behalf of [bên xin].The item is a box.'],
     ['on behalf of Northern Paint Canada.The anti-corrosive lacquer coating is sold.', 'on behalf of [bên xin].The anti-corrosive lacquer coating is sold.'],
     ['on behalf of your client, Holland Foods BV.Product literature was sent.', 'on behalf of your client [bên xin].Product literature was sent.'],
