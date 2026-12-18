@@ -8,7 +8,7 @@
 // Dùng: node scripts/phan-quyet/doc-phan-quyet.mjs --vao=<vao.jsonl> [--ket-qua-jsonl=<tệp>] [--gioi-han=n]
 import fs from 'node:fs';
 import path from 'node:path';
-import { docJsonl, laTepChinh, soDuong } from './chung-doc.mjs';
+import { docJsonl, laTepChinh, soDuong, ganDungNgay } from './chung-doc.mjs';
 
 export const PHIEN_BAN_LOI_NHAC = 'doc-phan-quyet@1';
 export const LOI_NHAC = `You read ONE customs tariff classification ruling (US CBP or EU BTI) and extract a structured record for a Vietnamese HS classification knowledge base.
@@ -102,20 +102,10 @@ if (laTepChinh(import.meta.url)) {
   const daXong = new Set(fs.existsSync(tepRa) ? docJsonl(tepRa).filter((o) => o.id && o.banGhi).map((o) => o.id) : []);
   const viec = vao.filter((d) => !daXong.has(d.id)).slice(0, gioiHan);
   const fd = fs.openSync(tepRa, 'a');
-  let i = 0; let xong = 0; let dung = false;
-  // Bị ngắt (bảng GPU gửi SIGTERM rồi ~2 giây sau mở lượt mới trên CÙNG tệp): thoát NGAY, không ghi mục đang đọc dở —
-  // nếu chờ ghi, hai tiến trình chồng nhau sinh dòng trùng id. Mọi dòng đã ghi đều qua writeSync + fsync nên không có dòng dở;
-  // mục đang bay sẽ được đọc lại ở lượt sau.
-  const xinDung = (tin) => {
-    if (dung) return; dung = true;
-    try { fs.fsyncSync(fd); fs.closeSync(fd); } catch { /* đã đóng */ }
-    console.error(`nhận ${tin}: thoát ngay, bỏ ${i - xong} mục đang đọc dở (lượt sau đọc lại)`);
-    process.exit(143);
-  };
-  process.on('SIGTERM', () => xinDung('SIGTERM'));
-  process.on('SIGINT', () => xinDung('SIGINT'));
+  let i = 0; let xong = 0;
+  ganDungNgay(fd, () => i - xong);
   const tho = async () => {
-    while (!dung && i < viec.length) {
+    while (i < viec.length) {
       const d = viec[i]; i += 1;
       const bd = Date.now();
       const r = await goiMoHinh(d, { url, model, key, maxTokens, tatNghi });

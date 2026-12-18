@@ -41,3 +41,19 @@ export function laTiengAnh(s) {
   let d = 0; for (const t of tu) if (TU_ANH.has(t)) d += 1;
   return d / tu.length >= 0.15;
 }
+
+/**
+ * Gắn xử lý ngắt cho script chạy lô ghi JSONL (doc-phan-quyet, doc-phan-quyet-2). Nhận SIGTERM/SIGINT ⇒ fsync, đóng tệp, thoát 143
+ * NGAY, không ghi mục đang đọc dở. Lý do: bảng GPU gửi SIGTERM rồi ~2 giây sau mở lượt mới trên CÙNG tệp; chờ ghi nốt sẽ sinh dòng
+ * trùng id. Mỗi dòng được ghi bằng writeSync + fsync trong một lượt vòng lặp sự kiện nên không có dòng dở; mục dở được đọc lại
+ * ở lượt sau (lượt chạy lại chỉ bỏ id đã có bản ghi). demDangDo(): số mục đang đọc, chỉ để ghi nhật ký.
+ */
+export function ganDungNgay(fd, demDangDo = () => 0) {
+  const xinDung = (tin) => {
+    try { fs.fsyncSync(fd); fs.closeSync(fd); } catch { /* đã đóng */ }
+    console.error(`nhận ${tin}: thoát ngay, bỏ ${demDangDo()} mục đang đọc dở (lượt sau đọc lại)`);
+    process.exit(143);
+  };
+  process.once('SIGTERM', () => xinDung('SIGTERM'));
+  process.once('SIGINT', () => xinDung('SIGINT'));
+}
