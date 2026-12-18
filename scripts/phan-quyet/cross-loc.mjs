@@ -28,7 +28,10 @@ const RE_KHACH_CUA = /\byour\s+client\s*,?\s*(?=[A-Z0-9])/g;
 // Hậu tố công ty có dấu chấm: "Inc.", "Co.", "Pty. Ltd.". Sau hậu tố mà là chữ Hoa thì coi là HẾT TÊN, trừ khi chữ đó lại là hậu tố.
 const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg', 'intl', 'pty', 'plc', 'p.l.c', 'b.v', 'n.v', 'a.g',
   's.r.l', 's.p.a', 's.a.s', 'k.k', 'gmbh', 'ag', 'sa', 'srl', 'bv', 'ind', 'inds', 'assn', 'assoc', 'mfrs', 'co.ltd', 'l.p', 'lp', 'llp',
-  'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']);
+  'l.l.p', 's.a', 'n.a', 'u.s', 'u.s.a', 'st', 'mt', 'ft', 'jr', 'sr', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs',
+  'incorporated', 'corporation', 'limited', 'company']); // "Flowers. Incorporated, dba …"
+// Chữ cái đầu tên viết tắt: "W.C. Bradley", "William M. Berry", "A.W.I. Acquisition Co." — dấu chấm KHÔNG phải hết câu.
+const LA_CHU_DAU = /^(?:[a-z]\.)*[a-z]$/;
 // Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
 const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']); // "Dr. Reddy’s Laboratories"
 const LA_DBA = /^(?:dba|d\/b\/a|d\.b\.a|t\/a|a\/k\/a|aka)$/i;
@@ -69,6 +72,7 @@ function hetBenXin(s, tu, ngan = false) {
         return i; // "Spin Master Inc. Color photographs …"
       }
       if ((coKhoang || dinhCauMoi) && tiep && (HAU_TO.has(tiep.toLowerCase()) || LA_DBA.test(tiep))) continue; // "Acme Pty. Ltd.", "X Corp. DBA Y"
+      if (coKhoang && LA_CHU_DAU.test(truoc) && tiep && /^[A-Z]/.test(tiep)) continue; // "W.C. Bradley", "Pedro O. Montalvo"
       if (coKhoang || dinhCauMoi) return i; // hết câu
     }
   }
@@ -76,7 +80,7 @@ function hetBenXin(s, tu, ngan = false) {
   for (let i = tu; i < den; i += 1) if (s[i] === ',' || s[i] === '.') return i;
   return den;
 }
-function cheTheo(s, re, ngan) {
+function cheTheo(s, re, ngan, ten = []) {
   let ra = ''; let cuoi = 0; let dem = 0; let m;
   re.lastIndex = 0;
   while ((m = re.exec(s))) {
@@ -84,6 +88,7 @@ function cheTheo(s, re, ngan) {
     const het = hetBenXin(s, m.index + m[0].length, ngan);
     if (het <= m.index + m[0].length) continue;
     ra += `${s.slice(cuoi, m.index)}${m[0].trim().replace(/\s+/g, ' ').replace(/,$/, '')} [bên xin]`;
+    ten.push(s.slice(m.index + m[0].length, het));
     cuoi = het; dem += 1; re.lastIndex = het;
   }
   return { ra: ra + s.slice(cuoi), dem };
@@ -106,11 +111,33 @@ function cheCtyCungCau(s) {
   }
   return { ra: ra + s.slice(cuoi), dem };
 }
+// Lượt 3: tên bên xin đã che ở câu mở đầu mà THÂN văn bản nhắc lại ("Pacific Motion DBA Stanton, item the …") → che nốt.
+// Tách theo dba / dấu phẩy để bắt cả tên chính lẫn tên thương mại; chỉ dùng mảnh có chữ Hoa và dài từ 6 ký tự (tránh "Inc", "LLC").
+function cheNhacLai(s, ten) {
+  const manh = new Set();
+  for (const t of ten) {
+    const goc = t.trim().replace(/[\s,.;:()]+$/, '');
+    if (goc.length >= 6 && goc.length <= 80) manh.add(goc);
+    for (const x of goc.split(/\s*(?:,|\(|\)|\b(?:dba|DBA|d\/b\/a|D\/B\/A|t\/a|a\/k\/a)\b)\s*/)) {
+      const y = x.trim().replace(/[\s,.;:]+$/, '');
+      if (y.length >= 6 && y.length <= 60 && y.split(/\s+/).length <= 6 && /[A-Z]/.test(y[0]) && !HAU_TO.has(y.toLowerCase().replace(/\.$/, ''))) manh.add(y);
+    }
+  }
+  let ra = s; let dem = 0;
+  for (const x of [...manh].sort((p, q) => q.length - p.length)) {
+    ra = ra.split(x).join('\u0000');
+    const n = ra.split('\u0000').length - 1;
+    if (n) { dem += n; ra = ra.split('\u0000').join('[bên xin]'); }
+  }
+  return { ra, dem };
+}
 export function cheBenXin(chu) {
-  const a = cheTheo(String(chu || ''), RE_MO_BEN_XIN, false);
-  const b = cheTheo(a.ra, RE_KHACH_CUA, true);
+  const ten = [];
+  const a = cheTheo(String(chu || ''), RE_MO_BEN_XIN, false, ten);
+  const b = cheTheo(a.ra, RE_KHACH_CUA, true, ten);
   const c = cheCtyCungCau(b.ra);
-  return { ra: c.ra, dem: a.dem + b.dem + c.dem };
+  const d = cheNhacLai(c.ra, ten);
+  return { ra: d.ra, dem: a.dem + b.dem + c.dem + d.dem };
 }
 
 export function cheNguoi(s) {

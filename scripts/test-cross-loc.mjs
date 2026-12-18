@@ -123,8 +123,20 @@ ca('vòng 4: khối người nhận sau "RE:", DBA viết hoa, tên công ty cù
     ['on behalf of your clients, Titin Athletic LLC and Samsung C&T America, Inc. The vest is padded.', /Titin|Samsung/],
     ['on behalf of Dr. Reddy’s Laboratories, Inc. The tablets are generic.', /Reddy/],
     ['a ruling on behalf of Oxford Industries division, Sugartown Worldwide, LLC, dba Lilly Pulitzer. The flap is cork.', /Sugartown|Lilly|Pulitzer/],
+    // vòng 5: chữ cái đầu viết tắt ("W.C.", "M.", "A.W.I.") không phải hết câu; "Flowers. Incorporated" gõ nhầm.
+    ['a ruling on behalf of your client, W.C. Bradley, DBA Zebco. The bags are vinyl.', /Bradley|Zebco/],
+    ['a ruling on behalf of your client, William M. Berry, dba Sundial Forest Products. The request was returned.', /Berry|Sundial/],
+    ['a ruling on behalf of A.W.I. Acquisition Co., dba Allied International. The samples are returned.', /Acquisition|Allied/],
+    ['a ruling on behalf of your client, J. Bond & Sons, Ltd. (dba JBS Equipment), located in Canada. The item is a bucket.', /Bond|JBS/],
+    ['a ruling on behalf of your client, Flowers. Incorporated, dba Burton & Burton. The sample is retained.', /Flowers|Burton/],
   ];
   for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /\. The|; you/.test(r), r); }
+});
+ca('vòng 5: tên bên xin nhắc lại trong thân văn bản cũng bị che; không đụng chữ khác', () => {
+  const vao = 'In your letter, on behalf of your client, Pacific Motion DBA Stanton, you requested a ruling. Pacific Motion DBA Stanton, item the Upholstery Kit, is woven. Stanton also sells foam. The Motion Kit is red.';
+  const r = cheNguoi(vao).ra;
+  can(!/Pacific|Stanton/.test(r), r);
+  can(/Upholstery Kit, is woven/.test(r) && /The Motion Kit is red\./.test(r), r);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
