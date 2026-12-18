@@ -237,14 +237,19 @@ export async function goiCongGpuJson(messages, {
   model = String(process.env.OZ_GPU_MODEL || 'gemma4:31b').trim(),
   apiKey = String(process.env.OZ_GPU_API_KEY || 'oz-gpu-local').trim(),
   temperature = 0.4,
-  maxTokens = 2400,
+  maxTokens = 4096,
   timeoutMs = 120000,
   maxRetryWaitMs = TRAN_CHO_429_MS,
+  signal = null,
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
 } = {}) {
   let choCongMs = 0;
   let res = null;
   while (true) {
+    if (signal?.aborted) throw new Error('Bi ngat boi SIGTERM');
+    const reqSignal = signal
+      ? AbortSignal.any([AbortSignal.timeout(timeoutMs), signal])
+      : AbortSignal.timeout(timeoutMs);
     res = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
@@ -255,7 +260,7 @@ export async function goiCongGpuJson(messages, {
         max_tokens: maxTokens,
         response_format: { type: 'json_object' },
       }),
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: reqSignal,
     });
     if ((res.status === 429 || res.status === 503) && choCongMs < maxRetryWaitMs) {
       await res.text().catch(() => '');
@@ -294,7 +299,7 @@ function lamSachLoiKhach(raw) {
   return s;
 }
 
-export function locVaChuanHoaKetQuaNhom(tl, parsed, { chiMucBoThu, daThayLoi }) {
+export function locVaChuanHoaKetQuaNhom(tl, parsed, { chiMucBoThu, daThayLoi, tienToId = 'gpu3099' }) {
   const ketQua = [];
   const loiTuChoi = [];
   const dsDienHinh = Array.isArray(parsed?.dienHinh) ? parsed.dienHinh : [];
@@ -308,7 +313,7 @@ export function locVaChuanHoaKetQuaNhom(tl, parsed, { chiMucBoThu, daThayLoi }) 
       ? muc.mucChiTiet
       : (CHOP_NHOM[i] || 'TEN_CHAT_LIEU_CONG_DUNG');
     const loi = lamSachLoiKhach(muc.loi);
-    const id = `gpu3099:${tl.nhom4}:${String(stt + 1).padStart(2, '0')}`;
+    const id = `${tienToId}:${tl.nhom4}:${String(stt + 1).padStart(2, '0')}`;
     const candidate = {
       id,
       nhom4: tl.nhom4,
@@ -346,7 +351,7 @@ export function locVaChuanHoaKetQuaNhom(tl, parsed, { chiMucBoThu, daThayLoi }) 
       ? muc.mucChiTiet
       : 'TEN_CHAT_LIEU_CONG_DUNG';
     const loi = lamSachLoiKhach(muc.loi);
-    const id = `gpu3099:${tl.nhom4}:dn${daDungIdx.size + 1}`;
+    const id = `${tienToId}:${tl.nhom4}:dn${daDungIdx.size + 1}`;
     const candidate = {
       id,
       nhom4: lt.sangNhom,
@@ -384,7 +389,7 @@ export function docTrangThaiResume(raPath) {
       const obj = JSON.parse(line);
       if (obj && typeof obj.id === 'string' && obj.id) {
         idDaCo.add(obj.id);
-        const m = /^gpu3099:(\d{4}):/.exec(obj.id);
+        const m = /^gpu3099[a-z0-9_-]*:(\d{4}):/.exec(obj.id);
         if (m) nhomDaXong.add(m[1]);
       }
       if (obj && typeof obj.loi === 'string' && obj.loi) {
@@ -431,10 +436,34 @@ export function docDanhSachNhomVao(vaoPath = null, gioiHan = 0) {
   return gioiHan > 0 ? ds.slice(0, gioiHan) : ds;
 }
 
+export function tuChamLoPhanA(raPath, soNhomMucTieu, { minPassRate = 0.9, nguongGiong = 0.70 } = {}) {
+  const kq = kiemLoPhanA3099(raPath, { nguongGiong });
+  const st = docTrangThaiResume(raPath);
+  const tongNhom = Math.max(0, Number(soNhomMucTieu) || 0);
+  const tyLeNhom = tongNhom > 0 ? st.nhomDaXong.size / tongNhom : (st.nhomDaXong.size > 0 ? 1 : 0);
+  const tyLeDat = kq.tongDong > 0 ? kq.soDat / kq.tongDong : 0;
+  const dat = kq.tongDong > 0 && tyLeNhom >= minPassRate && tyLeDat >= minPassRate;
+  return {
+    dat,
+    tongDong: kq.tongDong,
+    soDat: kq.soDat,
+    soTruot: kq.soTruot,
+    soNhomXong: st.nhomDaXong.size,
+    tongNhom,
+    tyLeNhom: Math.round(tyLeNhom * 10000) / 10000,
+    tyLeDat: Math.round(tyLeDat * 10000) / 10000,
+    nguong: minPassRate,
+  };
+}
+
 export async function chaySinhPhanAGpu({
   ra = process.env.OZ_GPU_KET_QUA || null,
   vao = null,
   gioiHan = 0,
+  maxTokens = 4096,
+  lo = '',
+  tuCham = false,
+  minPassRate = 0.9,
   choPhepTrongTam = false,
   goiLlm = null,
 } = {}) {
@@ -449,69 +478,96 @@ export async function chaySinhPhanAGpu({
   fs.mkdirSync(path.dirname(raAbs), { recursive: true });
   damBaoXuongDongCuoi(raAbs);
 
-  const dsNhom = docDanhSachNhomVao(vao, gioiHan);
+  const hauToLo = String(lo || '').trim().replace(/[^a-z0-9_-]/gi, '');
+  const tienToId = hauToLo ? `gpu3099${hauToLo}` : 'gpu3099';
+  const tranToken = Math.max(256, Math.trunc(Number(maxTokens) || 4096));
+
+  const dsNhom = [...new Set(docDanhSachNhomVao(vao, gioiHan))];
   const { nhomDaXong, idDaCo, daThayLoi } = docTrangThaiResume(raAbs);
   const taiNguyen = napTaiNguyenCongKhai();
-  const goi = goiLlm || ((msgs, opts) => goiCongGpuJson(msgs, opts));
+  const abortCtl = new AbortController();
+  const goi = goiLlm || ((msgs, opts) => goiCongGpuJson(msgs, { maxTokens: tranToken, signal: abortCtl.signal, ...opts }));
+
+  let biNgatTinHieu = false;
+  const onSigterm = () => {
+    biNgatTinHieu = true;
+    abortCtl.abort();
+  };
+  process.once('SIGTERM', onSigterm);
 
   let daGhiDong = 0;
   let nhomMoiXong = 0;
   let boQuaResume = 0;
   let loiLienTiep = 0;
 
-  for (const nhom4 of dsNhom) {
-    if (nhomDaXong.has(nhom4)) {
-      boQuaResume += 1;
-      continue;
-    }
-    const tl = taoTaiLieuCongKhaiNhom(nhom4, taiNguyen);
-    if (!tl) continue;
+  try {
+    for (const nhom4 of dsNhom) {
+      if (biNgatTinHieu) break;
+      if (nhomDaXong.has(nhom4)) {
+        boQuaResume += 1;
+        continue;
+      }
+      const tl = taoTaiLieuCongKhaiNhom(nhom4, taiNguyen);
+      if (!tl) continue;
 
-    let dongNhom = [];
-    try {
-      const userJson = taoYeuCauNhom(tl);
-      const parsed1 = await goi([
-        { role: 'system', content: HUONG_DAN_HE_THONG },
-        { role: 'user', content: userJson },
-      ], { temperature: 0.4 });
-      const r1 = locVaChuanHoaKetQuaNhom(tl, parsed1, { chiMucBoThu: taiNguyen.chiMucBoThu, daThayLoi });
-      dongNhom.push(...r1.ketQua);
-
-      const dienHinhCount = dongNhom.filter((d) => d.loai === 'DIEN_HINH').length;
-      if (dienHinhCount < 6) {
-        const userRetry = taoYeuCauNhom(tl, { soLuongDienHinh: 10 - dienHinhCount, boQuaLoaiTru: true });
-        const parsed2 = await goi([
+      let dongNhom = [];
+      try {
+        const userJson = taoYeuCauNhom(tl);
+        const parsed1 = await goi([
           { role: 'system', content: HUONG_DAN_HE_THONG },
-          { role: 'user', content: userRetry },
-        ], { temperature: 0.6 });
-        const r2 = locVaChuanHoaKetQuaNhom(tl, parsed2, { chiMucBoThu: taiNguyen.chiMucBoThu, daThayLoi });
-        let sttBoSung = dienHinhCount;
-        for (const item of r2.ketQua) {
-          if (item.loai !== 'DIEN_HINH' || sttBoSung >= 10) continue;
-          sttBoSung += 1;
-          item.id = `gpu3099:${nhom4}:${String(sttBoSung).padStart(2, '0')}`;
-          dongNhom.push(item);
-        }
-      }
-      loiLienTiep = 0;
-    } catch (err) {
-      loiLienTiep += 1;
-      console.error(`Loi nhom ${nhom4} (${loiLienTiep}): ${err?.message || err}`);
-      if (loiLienTiep >= 5) {
-        throw new Error(`Dung vi cong GPU loi lien tiep ${loiLienTiep} nhom: ${err?.message || err}`);
-      }
-      continue;
-    }
+          { role: 'user', content: userJson },
+        ], { temperature: 0.4, maxTokens: tranToken });
+        const r1 = locVaChuanHoaKetQuaNhom(tl, parsed1, { chiMucBoThu: taiNguyen.chiMucBoThu, daThayLoi, tienToId });
+        dongNhom.push(...r1.ketQua);
 
-    const dongChuaCo = dongNhom.filter((d) => !idDaCo.has(d.id));
-    if (dongChuaCo.length > 0) {
-      for (const d of dongChuaCo) idDaCo.add(d.id);
-      const chunk = `${dongChuaCo.map((d) => JSON.stringify(d)).join('\n')}\n`;
-      fs.appendFileSync(raAbs, chunk, 'utf8');
-      daGhiDong += dongChuaCo.length;
-      nhomMoiXong += 1;
-      nhomDaXong.add(nhom4);
+        const dienHinhCount = dongNhom.filter((d) => d.loai === 'DIEN_HINH').length;
+        if (dienHinhCount < 6 && !biNgatTinHieu) {
+          const userRetry = taoYeuCauNhom(tl, { soLuongDienHinh: 10 - dienHinhCount, boQuaLoaiTru: true });
+          const parsed2 = await goi([
+            { role: 'system', content: HUONG_DAN_HE_THONG },
+            { role: 'user', content: userRetry },
+          ], { temperature: 0.6, maxTokens: tranToken });
+          const r2 = locVaChuanHoaKetQuaNhom(tl, parsed2, { chiMucBoThu: taiNguyen.chiMucBoThu, daThayLoi, tienToId });
+          let sttBoSung = dienHinhCount;
+          for (const item of r2.ketQua) {
+            if (item.loai !== 'DIEN_HINH' || sttBoSung >= 10) continue;
+            sttBoSung += 1;
+            item.id = `${tienToId}:${nhom4}:${String(sttBoSung).padStart(2, '0')}`;
+            dongNhom.push(item);
+          }
+        }
+        loiLienTiep = 0;
+      } catch (err) {
+        if (biNgatTinHieu) break;
+        loiLienTiep += 1;
+        console.error(`Loi nhom ${nhom4} (${loiLienTiep}): ${err?.message || err}`);
+        if (loiLienTiep >= 5) {
+          throw new Error(`Dung vi cong GPU loi lien tiep ${loiLienTiep} nhom: ${err?.message || err}`);
+        }
+        continue;
+      }
+
+      if (biNgatTinHieu) break;
+      const dongChuaCo = dongNhom.filter((d) => !idDaCo.has(d.id));
+      if (dongChuaCo.length > 0) {
+        for (const d of dongChuaCo) idDaCo.add(d.id);
+        const chunk = `${dongChuaCo.map((d) => JSON.stringify(d)).join('\n')}\n`;
+        fs.appendFileSync(raAbs, chunk, 'utf8');
+        daGhiDong += dongChuaCo.length;
+        nhomMoiXong += 1;
+        nhomDaXong.add(nhom4);
+      }
     }
+  } finally {
+    process.removeListener('SIGTERM', onSigterm);
+  }
+
+  const ketQuaTuCham = tuCham ? tuChamLoPhanA(raAbs, dsNhom.length, { minPassRate }) : null;
+  if (biNgatTinHieu) {
+    process.exitCode = 143;
+  } else if (ketQuaTuCham && !ketQuaTuCham.dat) {
+    console.error(`TU_CHAM_TRUOT: tyLeNhom=${ketQuaTuCham.tyLeNhom} tyLeDat=${ketQuaTuCham.tyLeDat} < nguong=${ketQuaTuCham.nguong}`);
+    process.exitCode = 1;
   }
 
   return {
@@ -521,6 +577,8 @@ export async function chaySinhPhanAGpu({
     nhomMoiXong,
     daGhiDong,
     tongDongHienCo: idDaCo.size,
+    ...(biNgatTinHieu ? { biNgatTinHieu: true } : {}),
+    ...(ketQuaTuCham ? { tuCham: ketQuaTuCham } : {}),
   };
 }
 
@@ -534,10 +592,16 @@ export function phanTichThamSo(argv) {
     }
     return null;
   };
+  const maxRaw = lay(['max-tokens']);
+  const minRaw = lay(['min-pass-rate']);
   return {
     ra: lay(['ra', 'ket-qua', 'ket-qua-jsonl']) || process.env.OZ_GPU_KET_QUA || null,
     vao: lay(['vao']),
     gioiHan: Math.max(0, Number(lay(['gioi-han'])) || 0),
+    maxTokens: maxRaw != null ? Math.max(256, Number(maxRaw) || 4096) : 4096,
+    lo: lay(['lo']) || '',
+    tuCham: argv.includes('--tu-cham') || minRaw != null,
+    minPassRate: minRaw != null ? Math.min(1, Math.max(0, Number(minRaw) || 0.9)) : 0.9,
     json: argv.includes('--json'),
   };
 }

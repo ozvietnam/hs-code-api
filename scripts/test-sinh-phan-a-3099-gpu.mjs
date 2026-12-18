@@ -19,6 +19,7 @@ import {
   napTaiNguyenCongKhai,
   phanTichThamSo,
   taoTaiLieuCongKhaiNhom,
+  tuChamLoPhanA,
 } from './sinh-phan-a-3099-gpu.mjs';
 import { kiemLoPhanA3099 } from './kiem-va-rap-phan-a-3099.mjs';
 import { G10 } from './sinh-du-lieu-day-nhan-dang-nhom.mjs';
@@ -180,4 +181,47 @@ await test('5. Tu choi ghi ket qua vao ben trong kho git neu chua cho phep va 0 
     () => chaySinhPhanAGpu({ ra: 'data/tam-khong-duoc-ghi.jsonl', gioiHan: 1 }),
     /bên trong|repo/,
   );
+});
+
+await test('6. ADR-0043 #68+: maxTokens mac dinh >= 4096, --lo=b2 tranh trung id va --tu-cham chan lo thieu/truot', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3099-68plus-'));
+  const tepVao = path.join(tmpDir, 'vao.jsonl');
+  const tepRa = path.join(tmpDir, 'ket-qua.jsonl');
+  fs.writeFileSync(tepVao, '{"nhom4":"0101"}\n{"nhom4":"8516"}\n', 'utf8');
+  const seenMaxTokens = [];
+  const giaLlm = async (_msgs, opts) => {
+    seenMaxTokens.push(opts?.maxTokens);
+    return {
+      dienHinh: [
+        { slot: 1, ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'Ngua dua nhap khau dong vat song thuoc trang trai' },
+        { slot: 2, ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'Ngua giong truong thanh phuc vu huan luyen' },
+        { slot: 3, ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'La keo tho van chuyen trong trang trai mien nui' },
+        { slot: 4, ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua pony lun nuoi canh khu du lich sinh thai' },
+        { slot: 5, ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua thien tap cuoi cau lac bo the thao ngoai troi' },
+        { slot: 6, ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua non giong Arab nuoi sinh san tai trang trai' },
+      ],
+      deNham: [],
+    };
+  };
+  try {
+    const p = phanTichThamSo(['--vao', tepVao, '--ra', tepRa, '--lo=b2', '--tu-cham', '--min-pass-rate=0.95']);
+    assert.equal(p.maxTokens, 4096);
+    assert.equal(p.lo, 'b2');
+    assert.equal(p.tuCham, true);
+    assert.equal(p.minPassRate, 0.95);
+
+    const kq = await chaySinhPhanAGpu({ ra: tepRa, vao: tepVao, gioiHan: 1, lo: 'b2', tuCham: true, minPassRate: 0.95, goiLlm: giaLlm });
+    assert.ok(seenMaxTokens.every((n) => n >= 4096));
+    assert.equal(kq.tuCham.dat, true);
+    assert.equal(docTrangThaiResume(tepRa).nhomDaXong.has('0101'), true);
+    assert.match(fs.readFileSync(tepRa, 'utf8'), /"id":"gpu3099b2:0101:01"/);
+
+    // Chay thieu so nhom muc tieu (1/2 = 0.5 < 0.95) thi --tu-cham phai danh truot va dat process.exitCode=1.
+    const chamThieu = tuChamLoPhanA(tepRa, 2, { minPassRate: 0.95 });
+    assert.equal(chamThieu.dat, false);
+    assert.equal(chamThieu.tyLeNhom, 0.5);
+  } finally {
+    process.exitCode = 0;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
