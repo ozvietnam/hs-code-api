@@ -37,7 +37,8 @@ export function coNguyenVan(cau, van) {
   while (het > 0 && '.…;:,'.includes(c[het - 1])) het -= 1; // bỏ dấu câu cuối, tuyến tính (không regex neo cuối)
   c = c.slice(0, het);
   if (c.length < 8) return false;
-  if (nho.van !== van) nho = { van, g: boKhoangTrang(van) }; // một văn bản được so với nhiều câu trích liên tiếp
+  const vanChu = String(van ?? '');
+  if (nho.van !== vanChu) nho = { van: vanChu, g: boKhoangTrang(vanChu) }; // một văn bản được so với nhiều câu trích liên tiếp
   const { g } = nho;
   for (let i = g.ra.indexOf(c); i >= 0; i = g.ra.indexOf(c, i + 1)) if (laRanh(g, i) && laRanh(g, i + c.length)) return true;
   return false;
@@ -123,7 +124,8 @@ export function kiemBanGhi2(b) {
   if (typeof b.tenChungEn === 'string' && !b.tenChungEn.trim()) loi.push('rong:tenChungEn');
   if (Array.isArray(b.duKien) && b.duKien.some((x) => !x || typeof x !== 'object' || typeof x.nguyenVan !== 'string')) loi.push('sai-kieu:duKien[]');
   if (typeof b.maVN === 'string' && b.maVN && !/^\d{8}$/.test(b.maVN)) loi.push('sai-dang:maVN');
-  if (b.cau && !Array.isArray(b.cau.dongVN)) loi.push('sai-kieu:cau.dongVN');
+  if (b.cau && typeof b.cau === 'object' && !Array.isArray(b.cau.dongVN)) loi.push('sai-kieu:cau.dongVN');
+  if (b.cau && typeof b.cau === 'object' && !Array.isArray(b.cau.cauLuat)) loi.push('sai-kieu:cau.cauLuat');
   return loi;
 }
 
@@ -176,7 +178,7 @@ export function cham2(vao, ketQua, { maTax = null } = {}) {
 }
 
 if (laTepChinh(import.meta.url)) {
-  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
+  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
   if (!t.vao || !t['ket-qua']) { console.error('Dùng: --vao=<vao.jsonl> --ket-qua=<ket-qua.jsonl>'); process.exit(2); }
   const ketQua = docJsonl(t['ket-qua']);
   if (t.ban !== undefined && t.ban !== '1' && t.ban !== '2') { console.error('--ban chỉ nhận 1 hoặc 2'); process.exit(2); }

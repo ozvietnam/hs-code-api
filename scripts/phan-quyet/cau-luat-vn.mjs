@@ -57,7 +57,7 @@ export function cauSangLuatVN({ hs6, ten }) {
 }
 
 if (laTepChinh(import.meta.url)) {
-  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
+  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
   if (!/^\d{6}$/.test(String(t.hs6 || ''))) { console.error('Dùng: --hs6=<6 số> [--ten="tên hàng tiếng Việt"] [--json]'); process.exit(2); }
   const kq = cauSangLuatVN({ hs6: t.hs6, ten: t.ten });
   if (t.json) { console.log(JSON.stringify(kq)); process.exit(0); }

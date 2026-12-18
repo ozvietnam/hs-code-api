@@ -7,7 +7,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { lapCau, thanA, thanB, LOI_NHAC_A, chuanDocA, chuanDocB, catKhoi } from './phan-quyet/doc-phan-quyet-2.mjs';
+import { lapCau, thanA, thanB, LOI_NHAC_A, chuanDocA, chuanDocB, catKhoi, datDongVN } from './phan-quyet/doc-phan-quyet-2.mjs';
 import { dongVietNam } from './phan-quyet/cau-luat-vn.mjs';
 import { cham2, coNguyenVan } from './phan-quyet/cham-doc-phan-quyet.mjs';
 import { docJsonl } from './phan-quyet/chung-doc.mjs';
@@ -51,7 +51,7 @@ await ca('lapCau dùng lại dòng VN lấy trước lượt A; lời nhắc lư
   const nhieuGia = Array.from({ length: 300 }, (_, i) => ({ ma: String(87032000 + i), chu: 'dòng '.repeat(20), dieuKien: ['câu hỏi điều kiện dài '.repeat(5)] }));
   const y = thanA('m', { nguon: 'CROSS', van: VAN }, { maxTokens: 100, tatNghi: true }, [...nhieu, ...nhieuGia]);
   const nd = y.messages[1].content; const doan = nd.slice(0, nd.indexOf('RULING TEXT'));
-  can(doan.length < 4600 && /dòng nữa/.test(doan) && nd.includes('80 ± 5 mL water tank'), `dài ${doan.length}`);
+  can(doan.length < 6600 && /dòng nữa/.test(doan) && nd.includes('80 ± 5 mL water tank'), `dài ${doan.length}`);
 });
 await ca('lượt A đi từ luật Việt Nam: lời nhắc có câu điều kiện dòng 8 số VN trước văn bản', () => {
   const y = thanA('m', { nguon: 'CROSS', van: VAN }, { maxTokens: 100, tatNghi: true }, dongVietNam('851640'));
@@ -144,11 +144,43 @@ await ca('ngân sách khối: không cắt mù giữa dòng, báo số dòng b�
   const y = thanB('m', dai, lapCau('851640', DOC_A), { maxTokens: 100, tatNghi: true });
   can(/VIETNAMESE LEGAL SENTENCES:\n\S/.test(y.messages[1].content) && /85164090/.test(y.messages[1].content), 'khối câu luật / dòng VN bị dữ kiện dài đẩy mất');
 });
+await ca('cây dòng VN không gãy: đụng trần thì dừng, không nhảy cóc; quá trần thì bỏ chú dẫn trước khi bỏ dòng', () => {
+  const ra = catKhoi(['ngan1', 'x'.repeat(200), 'ngan2'], 100);
+  can(ra.startsWith('ngan1') && !ra.includes('ngan2') && /2 dòng nữa/.test(ra), ra);
+  const d = dongVietNam('401699');
+  const khoa = d.map((x) => x.ma || `[${x.tieuDe}]`);
+  for (const ngan of [8000, 3000, 1500]) {
+    const { chu, bac } = datDongVN(d, ngan);
+    const dau = chu.split('\n').filter((l) => !l.startsWith('   ?') && !l.startsWith('(…')).map((l) => l.split(' ')[0]);
+    // các dòng đưa vào phải là ĐOẠN ĐẦU liền mạch của cây (đúng thứ tự, không nhảy cóc)
+    can(dau.length > 0 && dau.every((k, i) => k === khoa[i]), `ngan ${ngan} bac ${bac}: ${dau.join(' ')}`);
+    if (bac < 2) can(dau.length === khoa.length, `ngan ${ngan} rụng dòng`);
+  }
+  can(datDongVN(d, 3000).bac >= 1 && !datDongVN(d, 3000).chu.includes('[mô tả:'), 'bậc 1 phải bỏ chú dẫn');
+});
+await ca('ca biên: coNguyenVan(văn bản null) không ném; cham2 với cau.cauLuat không phải mảng không ném', () => {
+  can(coNguyenVan('abc def ghi jkl', null) === false && coNguyenVan('abc def ghi jkl', undefined) === false, 'null');
+  const b = { ...docJsonl(raTep)[0].banGhi, cau: { dongVN: ['85164090'], cauLuat: 'x' } };
+  const kq = cham2(VAO, [{ id: VAO[0].id, banGhi: b }]);
+  can(kq.duKhoa === 0 && kq.loiMau[0].loi.includes('sai-kieu:cau.cauLuat'), JSON.stringify(kq.loiMau));
+});
 await ca('nguyên văn: khớp phải trọn chữ hai đầu ("not plastic" ≠ "knot plastic"), vẫn chịu chữ dính kiểu CROSS cũ', () => {
   can(!coNguyenVan('not plastic material', 'a knot plastic material here'), 'khớp xuyên chữ');
   can(coNguyenVan('not plastic material', 'it is not plastic material.'), 'khớp thường trượt');
   can(coNguyenVan('traction on the floor', 'high tractionon the floor.'), 'chữ dính trượt');
   const t0 = Date.now(); coNguyenVan('word word word word x', 'word '.repeat(40000)); can(Date.now() - t0 < 2000, 'chậm');
+});
+await ca('CLI: cờ --json không có dấu bằng được nhận', async () => {
+  const r = await new Promise((res) => {
+    const p = spawn(process.execPath, [path.join(GOC, 'phan-quyet/cham-doc-phan-quyet.mjs'), `--vao=${vaoTep}`, `--ket-qua=${raTep}`, '--ban=2', '--json']);
+    let out = ''; p.stdout.on('data', (c) => { out += c; }); p.on('close', (code) => res({ code, out }));
+  });
+  const j = JSON.parse(r.out); can(j.datHet === true && r.code === 0, r.out.slice(0, 200));
+  const r2 = await new Promise((res) => {
+    const p = spawn(process.execPath, [path.join(GOC, 'phan-quyet/cau-luat-vn.mjs'), '--hs6=851640', '--json']);
+    let out = ''; p.stdout.on('data', (c) => { out += c; }); p.on('close', () => res(out));
+  });
+  can(JSON.parse(r2).dongVN.some((x) => x.ma === '85164090'), r2.slice(0, 200));
 });
 may.close();
 fs.rmSync(tam, { recursive: true, force: true });

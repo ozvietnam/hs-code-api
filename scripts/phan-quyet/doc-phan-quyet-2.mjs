@@ -46,11 +46,30 @@ Rules: answer "co"/"khong" only when a fact supports it and list those fact numb
 
 const mang = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : [x]);
 const chuoi = (x) => (typeof x === 'string' ? x : x == null ? '' : String(x));
-/** Ghép các dòng tới ngân sách ký tự; dòng không vừa thì bỏ và ghi số dòng bị bỏ (không cắt mù giữa chừng). */
+/** Ghép các dòng theo thứ tự tới ngân sách ký tự; đụng trần thì DỪNG (không nhảy cóc), ghi số dòng còn lại. */
 export function catKhoi(dong, ngan) {
-  const ra = []; let dai = 0; let bo = 0;
-  for (const d of dong) { if (dai + d.length + 1 > ngan) { bo += 1; continue; } ra.push(d); dai += d.length + 1; }
+  const ra = []; let dai = 0; let i = 0;
+  for (; i < dong.length; i += 1) { const d = dong[i]; if (dai + d.length + 1 > ngan) break; ra.push(d); dai += d.length + 1; }
+  const bo = dong.length - i;
   return ra.join('\n') + (bo ? `\n(… ${bo} dòng nữa không đưa vào vì quá dài)` : '');
+}
+// Câu điều kiện có chú dẫn cuối "? [mô tả: …]" / "? [định nghĩa: …]": bỏ chú dẫn, giữ câu hỏi (cắt tại "? [" đầu tiên, tuyến tính).
+const boChuDan = (c) => { const i = c.indexOf('? ['); return i >= 0 ? c.slice(0, i + 1) : c; };
+/**
+ * Khối dòng VN GIỮ NGUYÊN CÂY cha–con: thử theo 3 bậc — đủ câu điều kiện kèm chú dẫn → câu điều kiện bỏ chú dẫn → chỉ mã/tên.
+ * Lấy bậc đầu tiên vừa trần; bậc cuối vẫn quá trần mới cắt (dừng hẳn, không nhảy cóc). Trả { chu, bac }.
+ */
+export function datDongVN(dongVN, ngan) {
+  const ds = mang(dongVN);
+  const dong = (bac) => ds.map((d) => {
+    const dk = bac === 2 ? [] : mang(d.dieuKien).map((c) => (bac === 1 ? boChuDan(chuoi(c)) : chuoi(c)));
+    return `${d.ma || `[${d.tieuDe}]`} ${d.chu}${dk.length ? `\n   ? ${dk.join('\n   ? ')}` : ''}`;
+  });
+  for (const bac of [0, 1, 2]) {
+    const l = dong(bac); const dai = l.reduce((a, x) => a + x.length + 1, 0);
+    if (dai <= ngan || bac === 2) return { chu: catKhoi(l, ngan), bac };
+  }
+  return { chu: '', bac: 2 };
 }
 /** Chuẩn hoá kết quả lượt A: mọi trường mảng phải là mảng, mọi trường chữ phải là chữ. */
 export function chuanDocA(a) {
@@ -74,8 +93,7 @@ const yeuCau = (model, he, nguoi, { maxTokens, tatNghi }) => ({
  * điều kiện của chúng; AI phải tìm trong phán quyết đúng những dữ kiện trả lời được các câu đó (và ghi rõ câu nào không có dữ kiện).
  */
 export function thanA(model, dong, tc, dongVN = null) {
-  const ds = catKhoi((dongVN || []).filter((d) => mang(d.dieuKien).length)
-    .map((d) => `${d.ma || `[${d.tieuDe}]`} ${d.chu}\n   ? ${mang(d.dieuKien).join('\n   ? ')}`), 4000);
+  const ds = datDongVN(dongVN, 6000).chu;
   const vn = ds ? `\nVIETNAMESE TARIFF CONDITIONS under this subheading (find facts in the ruling that answer them; quote them in duKien):\n${ds}` : '';
   return yeuCau(model, LOI_NHAC_A, `SOURCE: ${dong.nguon}${vn}\nRULING TEXT:\n${String(dong.van).slice(0, 9000)}`, tc);
 }
@@ -96,7 +114,7 @@ export function lapCau(hs6, docA, dongTruoc = null) {
 export function thanB(model, docA, cau, tc) {
   const duKien = catKhoi(mang(docA?.duKien).map((d, i) => `${i + 1}. [${d.truong}] ${d.giaTri}`), 3000);
   const thanhPhan = catKhoi(mang(docA?.thanhPhan).map((c) => `- ${c.ten}: ${c.vatLieu}`), 1000);
-  const dong = catKhoi(cau.dongVN.map((d) => `${d.ma || `[${d.tieuDe}]`} ${d.chu}${mang(d.dieuKien).length ? `\n   ? ${mang(d.dieuKien).join('\n   ? ')}` : ''}`), 5000);
+  const dong = datDongVN(cau.dongVN, 8000).chu;
   const luat = catKhoi(cau.cauLuat.map((c) => `${c.id} (nhóm ${c.nhom || '?'}${c.khac ? ', NHÓM KHÁC' : ''}): ${c.cau}`), 3000);
   return yeuCau(model, LOI_NHAC_B, `SUBHEADING: ${cau.hs6}\nFACTS:\n${duKien}\nCOMPONENTS:\n${thanhPhan}\nESSENTIAL CHARACTER: ${chuoi(docA?.thanhPhanDacTrung).slice(0, 300)}\nVIETNAMESE LINES:\n${dong}\nVIETNAMESE LEGAL SENTENCES:\n${luat}`, tc);
 }
@@ -115,7 +133,7 @@ export function chuanDocB(b) {
 }
 
 if (laTepChinh(import.meta.url)) {
-  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)=(.*)$/.exec(a); return m ? [m[1], m[2]] : [a, true]; }));
+  const t = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] ?? true] : [a, true]; }));
   const url = process.env.OZ_GPU_URL; const model = process.env.OZ_GPU_MODEL; const key = process.env.OZ_GPU_KEY || '';
   const tepRa = t['ket-qua-jsonl'] || process.env.OZ_GPU_KET_QUA;
   if (!t.vao || !url || !model || !tepRa) { console.error('Cần --vao, OZ_GPU_URL, OZ_GPU_MODEL và --ket-qua-jsonl hoặc OZ_GPU_KET_QUA'); process.exit(2); }
