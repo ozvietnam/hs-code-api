@@ -1,0 +1,71 @@
+import './test-isolate-data.mjs';
+// Lọc phán quyết CROSS công khai (scripts/phan-quyet/cross-loc.mjs): bỏ tên, địa chỉ, điện thoại, thư điện tử; bỏ mã Chương 99;
+// gắn cờ thu hồi; bỏ trùng; chia theo chương; ReDoS.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { cheNguoi, cacMaPhanLoai, locMot, locThuMuc } from './phan-quyet/cross-loc.mjs';
+
+const GOC = path.dirname(fileURLToPath(import.meta.url));
+let dat = 0; let truot = 0;
+function ca(ten, fn) { try { fn(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { truot += 1; console.log(`FAIL ${ten}: ${e.message}`); } }
+const can = (dk, msg) => { if (!dk) throw new Error(msg); };
+
+const THAN = 'Style B31486 is a handbag constructed of 100% genuine leather. It is designed and sized to carry the small personal effects that are carried on a daily basis such as keys or a wallet. It has a textile-lined main compartment.';
+const thu = (o = {}) => ({
+  rulingNumber: 'N111977', rulingDate: '2010-07-07T23:00:00', collection: 'ny', subject: 'The tariff classification of a handbag from China',
+  tariffs: '4202.21.9000, 9903.88.15', revokedBy: [], modifiedBy: [], operationallyRevoked: false,
+  text: `N111977\r\rJuly 8, 2010\r\rCLA-2-42\r\rRachael Becker\rCole Haan\rOne Cole Haan Drive\rYarmouth, ME 04096\r\rRE:\tThe tariff classification of a handbag from China\r\rDear Ms. Becker:\r\r${THAN} Please contact Mr. John Smith at (212) 637-7020 or john.smith@cbp.dhs.gov for samples. The applicable subheading will be 4202.21.9000.\r\rIf you have any questions regarding the ruling, contact National Import Specialist Jane Doe at jane.doe@cbp.dhs.gov.`,
+  ...o,
+});
+
+ca('bỏ đầu thư (tên, địa chỉ), lời chào, khuôn mẫu cuối; che tên người, điện thoại, thư điện tử', () => {
+  const r = locMot(thu());
+  const v = r.banGhi.van;
+  can(!/Rachael|Becker|Cole Haan Drive|Yarmouth|John Smith|Jane Doe|637-7020|@/.test(v), v);
+  can(v.includes('[tên]') && v.includes('[điện thoại]') && v.includes('genuine leather') && v.includes('4202.21.9000'), v);
+  can(r.ten === 1 && r.dt === 1, `${r.ten} ${r.dt}`);
+});
+ca('mã: bỏ Chương 99, bỏ trùng, hs6 từ mã đầu; không có mã phân loại thì bỏ', () => {
+  can(JSON.stringify(cacMaPhanLoai('9903.88.15, 4202.21.9000, 4202.21.9000, 6402.99.31, rác')) === '["4202.21.9000","6402.99.31"]', 'cacMa');
+  const r = locMot(thu());
+  can(r.banGhi.hs6 === '420221' && r.banGhi.cacMa.length === 1, JSON.stringify(r.banGhi.cacMa));
+  can(locMot(thu({ tariffs: '9903.88.15' })).bo === 'khong-ma-phan-loai', 'chỉ 9903 phải bỏ');
+});
+ca('cờ thu hồi: revokedBy / modifiedBy / operationallyRevoked', () => {
+  can(locMot(thu()).banGhi.biThuHoi === false, 'sạch');
+  const a = locMot(thu({ revokedBy: ['H300001'] })).banGhi;
+  can(a.biThuHoi && a.thuHoiBoi[0] === 'H300001', JSON.stringify(a));
+  can(locMot(thu({ operationallyRevoked: true })).banGhi.biThuHoi, 'operationallyRevoked');
+});
+ca('ca ngược: văn ngắn, số sai, không phải object', () => {
+  can(locMot(thu({ text: 'RE: x short' })).bo === 'van-ngan', 'ngắn');
+  can(locMot(thu({ rulingNumber: '../x' })).bo === 'so-sai' && locMot(null).bo === 'so-sai', 'số sai');
+});
+ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
+  const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
+  can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
+});
+ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl.gz + tong-ket.json', () => {
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'cross-loc-'));
+  const tho = path.join(tam, 'tho'); const ra = path.join(tam, 'ra'); fs.mkdirSync(tho);
+  fs.writeFileSync(path.join(tho, 'N111.jsonl'), [thu({ rulingNumber: 'N111979' }), thu(), thu(), thu({ rulingNumber: 'N111980', tariffs: '6402.99.31' })].map((x) => JSON.stringify(x)).join('\n') + '\n{hỏng\n');
+  const { tk } = locThuMuc(tho);
+  can(tk.doc === 5 && tk.giu === 3 && tk.trung === 1 && tk.bo['json-hong'] === 1 && tk.theoChuong['42'] === 2 && tk.theoChuong['64'] === 1, JSON.stringify(tk));
+  const r = spawnSync(process.execPath, [path.join(GOC, 'phan-quyet/cross-loc.mjs'), `--tho=${tho}`, `--ra=${ra}`], { encoding: 'utf8' });
+  const d42 = zlib.gunzipSync(fs.readFileSync(path.join(ra, '42.jsonl.gz'))).toString().trim().split('\n').map((l) => JSON.parse(l));
+  can(r.status === 0 && d42.map((x) => x.so).join(',') === 'N111977,N111979' && fs.existsSync(path.join(ra, 'tong-ket.json')), r.stdout + r.stderr);
+  const r2 = spawnSync(process.execPath, [path.join(GOC, 'phan-quyet/cross-loc.mjs'), '--tho'], { encoding: 'utf8' });
+  can(r2.status === 2, `thiếu tham số phải thoát 2: ${r2.status}`);
+  fs.rmSync(tam, { recursive: true, force: true });
+});
+ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
+  for (const s of ['Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
+    const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+  }
+});
+console.log(`test-cross-loc: ${dat} passed, ${truot} failed`);
+process.exit(truot ? 1 : 0);
