@@ -31,6 +31,7 @@ const NUOC_NHIEU_CHU = ['Hong Kong', 'South Korea', 'North Korea', 'United State
   'various countries', 'an unspecified country', 'unspecified countries', 'the European Union', 'Macau'];
 const RE_FROM_NUOC = new RegExp(`\\bfrom\\s+(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+)(?:\\s*(?:,|and|or)\\s*(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+))*`, 'g');
 const RE_DAU_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty|ATTN|Room\s+\d|Building\s+[A-Z0-9]|Suite\s+\d|Floor|Street|Road|Avenue|Ave\.|Blvd|Drive|Province|District|P\.\s?O\.\s?Box)\b|(?<![A-Za-z.\d-])\d{4,}(?![.\d-])|,\s*[A-Z]{2}\.?\s+\d{5}|D\.\s?C\.,?\s+\d{5}/;
+const RE_HAU_TO_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty)(?![A-Za-z])/;
 const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
 export function catKhoiNguoiNhan(chu) {
   let s = String(chu || '').replace(/\s+/g, ' ').trim();
@@ -39,7 +40,9 @@ export function catKhoiNguoiNhan(chu) {
   if (khoi) {
     let cat = -1;
     for (const m of s.matchAll(RE_FROM_NUOC)) { const het = m.index + m[0].length; if (het <= khoi.index) cat = het; }
-    if (cat < 0) { const cham = s.lastIndexOf(';', khoi.index); if (cham > 0) cat = cham; } // "…LED display panels; NEOTI, LLC."
+    // Không có "from <Nước>" trước dấu khối: chỉ cắt ở ";" khi sau đó là TÊN CÔNG TY ("…LED display panels; NEOTI, LLC."), không cắt vì số hiệu
+    // ("; Modification of NY 853255", "; 19 U.S.C. 1304", "Alkonat 1214 …").
+    if (cat < 0) { const cham = s.lastIndexOf(';', khoi.index); if (cham > 0 && RE_HAU_TO_KHOI.test(s.slice(cham))) cat = cham; }
     if (cat > 0) s = s.slice(0, cat);
   }
   return s.replace(/[\s;,:]+$/, '').trim();
