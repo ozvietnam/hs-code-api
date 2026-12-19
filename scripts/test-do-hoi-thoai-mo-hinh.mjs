@@ -383,7 +383,35 @@ await test('9. tong-tu-jsonl tach chotSai: ca co tra loi lech (khach gia mo hinh
   }
 });
 
-await test('10. ADR-0043: do-hoi-thoai giu nguyen mac dinh (khong gay moc 235/531), ghi thamSoGui vao jsonl/--tong-tu-jsonl va ho tro --cong-gpu-api-chat', async () => {
+await test('10. --cong-khach-mo-hinh: cong doc chotSaiKhongLech === 0; mac dinh van chotSai === 0; chi dung kem --tong-tu-jsonl', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cong-khach-mo-hinh-'));
+  try {
+    const tep = path.join(tmpDir, 'ket-qua.jsonl');
+    const chiLech = [
+      { id: 'a', trangThai: 'chotSai', chotSai: 1, traLoiLech: 2 },
+      { id: 'c', trangThai: 'chotDung', chotDung: 1, traLoiLech: 3 },
+    ];
+    fs.writeFileSync(tep, chiLech.map((x) => JSON.stringify(x)).join('\n') + '\n');
+    const macDinh = tongHopKetQuaJsonl(tep);
+    assert.equal(macDinh.cong, 'mac-dinh');
+    assert.equal(macDinh.dat, false, 'mac dinh: con chotSai la truot');
+    const khach = tongHopKetQuaJsonl(tep, { congKhachMoHinh: true });
+    assert.equal(khach.cong, 'khach-mo-hinh');
+    assert.equal(khach.chotSaiCoTraLoiLech, 1);
+    assert.equal(khach.dat, true, 'chi chot sai do khach tra loi lech: dat cong khach mo hinh');
+    fs.appendFileSync(tep, JSON.stringify({ id: 'b', trangThai: 'chotSai', chotSai: 1, traLoiLech: 0 }) + '\n');
+    assert.equal(tongHopKetQuaJsonl(tep, { congKhachMoHinh: true }).dat, false, 'may tu chot sai khi khach tra loi dung: truot');
+    fs.writeFileSync(tep, JSON.stringify({ id: 'x', trangThai: 'chotSai', chotSai: 1, traLoiLech: 1, treo: 1 }) + '\n');
+    assert.equal(tongHopKetQuaJsonl(tep, { congKhachMoHinh: true }).dat, false, 'treo van chan');
+    assert.equal(phanTichThamSo([`--tong-tu-jsonl=${tep}`, '--cong-khach-mo-hinh']).congKhachMoHinh, true);
+    assert.equal(phanTichThamSo([`--tong-tu-jsonl=${tep}`]).congKhachMoHinh, undefined);
+    assert.throws(() => phanTichThamSo(['--cong-khach-mo-hinh']), /chỉ dùng cùng --tong-tu-jsonl/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('11. ADR-0043: do-hoi-thoai giu nguyen mac dinh (khong gay moc 235/531), ghi thamSoGui vao jsonl/--tong-tu-jsonl va ho tro --cong-gpu-api-chat', async () => {
   const saved = luuEnv();
   const seen = [];
   const srv = http.createServer((req, res) => {
