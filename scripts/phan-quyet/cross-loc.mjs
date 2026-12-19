@@ -309,7 +309,7 @@ const TU_HOA = String.raw`(?!(?:Inc|Ltd|Corp|Co|LLC|LLP|NY|HQ)\b|[A-Z]{1,2}\d{4,
 const TEN_CTY = String.raw`(?!${TU_DUNG})${TU_HOA}(?:\s+(?:(?:of|and|de|du|la|y|&)\s+)?(?!(?:The|This|In|We|You|Your|It|A|An)\b)${TU_HOA}){0,8}`;
 const HAU_TO_CTY = String.raw`,?\s+(?:Inc|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|Corp|Co|GmbH|S\.A\.S|S\.A|S\.p\.A|B\.V|N\.V|P\.C|P\.A|Limited|Company|Corporation|Incorporated)\b\.?`;
 const HAU_TO_HEP = String.raw`,?\s+(?:Inc|LLC|L\.L\.C|Ltd|Corp|GmbH|S\.A\.S|S\.p\.A|B\.V|N\.V|Limited|Corporation|Incorporated)\b\.?`; // không có Co/Company (dễ trùng tên hàng)
-const HAU_TO_LUAT = String.raw`,?\s+(?:LLP|L\.L\.P|PLLC|P\.C|P\.A)\b\.?`;
+const HAU_TO_LUAT = String.raw`(?:,?\s+(?:LLP|L\.L\.P|PLLC)|,\s*(?:P\.C|P\.A))\b\.?`; // "X, P.C." mới là hãng luật ("the P.C. Gizmo", "S.P.A." thì không)
 const CTY_ME = String.raw`(?:,\s+(?:a|an)\s+(?:wholly[- ]owned\s+)?(?:subsidiary|division|affiliate)\s+of\s+(?:the\s+)?${TU_HOA}(?:\s+${TU_HOA}){0,5}(?:${HAU_TO_CTY})?)?`;
 const NGOAC = String.raw`(?:,?\s*\([^()]{1,40}\))?`;
 const MOT_TEN = String.raw`(?:\[bên xin\]|${TEN_CTY}\s+of\s+\[(?:bên xin|tên)\]|\[tên\](?:,?\s+of\s+${TEN_CTY}(?:${HAU_TO_CTY})?)?|${TEN_CTY}(?:,\s*${TU_HOA}){1,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?${HAU_TO_CTY}|${TEN_CTY}(?:${HAU_TO_CTY})?)${CTY_ME}${NGOAC}`; // "Sandler, Travis & Rosenberg, P.A."
@@ -364,7 +364,9 @@ export function boCauBenXin(van, giuDau = 0) {
   let s = String(van || ''); let dem = 0; let tu = 0;
   for (let vong = 0; vong < 50; vong += 1) {
     RE_CAU_MOI_GIOI.lastIndex = giuDau; const m = RE_CAU_MOI_GIOI.exec(s); if (!m || m.index > giuDau + VUNG_MO) break;
-    const a = Math.max(dauCau(s, m.index), Math.min(giuDau, m.index)); const b = ketCau(s, m.index + m[0].length);
+    const a = Math.max(dauCau(s, m.index), Math.min(giuDau, m.index));
+    const sau = /^[^.]{0,3}\./.exec(s.slice(m.index + m[0].length)); // "…, customs broker." hết câu ngay (câu sau có thể mở bằng "[tên]")
+    const b = sau ? m.index + m[0].length + sau[0].length : ketCau(s, m.index + m[0].length);
     if (a >= m.index) break;
     s = `${s.slice(0, a).trimEnd()} ${s.slice(b).trimStart()}`.trim(); dem += 1;
   }
