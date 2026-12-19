@@ -49,6 +49,10 @@ function hetBenXin(s, tu, ngan = false) {
   for (let i = tu; i < den; i += 1) {
     const ch = s[i];
     if (ch === ';' || ch === '\n') return i;
+    if (ch === '(') { // "Pentair Technical Solutions (a division of Pentair plc)": ngoặc công ty mẹ thuộc tên
+      const me = /^\(\s*(?:an?\s+)?(?:wholly[- ]owned\s+)?(?:division|subsidiary|affiliate|unit|member)\s+of\s+[^()]{1,50}\)/i.exec(s.slice(i, i + 80));
+      if (me) { i += me[0].length - 1; continue; }
+    }
     if (/\s/.test(ch) && i - tu > 2) {
       const w = /^\s+([a-z][a-z/]*)\b(\s+[A-Z])?/.exec(s.slice(i, i + 24));
       if (w && (w[1] === 'a' || w[1] === 'an') && w[2] && /,\s*$/.test(s.slice(tu, i + 1))) continue; // "LLC., a Bristol-Myers Squibb Company"
@@ -324,7 +328,7 @@ const TU_DUNG = String.raw`(?:See|Cf|Accord|Also|The|This|That|These|Those|In|On
 const TU_HOA = String.raw`(?!(?:Inc|INC|Ltd|LTD|Corp|CORP|Co|CO|LLC|LLP|GMBH|GmbH)\b|(?:NY|HQ)\s+[A-Z]?\d|[A-Z]{1,2}\d{4,}\b)(?:[A-Z]|[a-z]{1,3}(?=[A-Z]))[\w&'’/®™-]*(?:\.[A-Z][\w&'’/®™-]*)*(?:(?<=\b[A-Z]|\b(?:Mfg|Ag|Intl|Intrl|Bros|Int|Mfrs|Assn|Inds?|Mach|Eng|Elec|Prods?|Labs?))\.(?=\s+(?:[A-Z]|and\b|&)|,))?`; // "J.M.", "R." (tên viết tắt), "U.S., Inc."
 const TEN_CTY = String.raw`(?<![\w&'’-])(?!${TU_DUNG})${TU_HOA}(?:\s+(?:(?:of(?:\s+the)?|and|de|du|la|y|&)\s+)?(?!(?:The|This|In|We|You|Your|It|A|An|CBP)\b|Customs\s+and\s+Border)${TU_HOA}|\s*\((?:U\.?S\.?A?\.?|[A-Z][A-Za-z]{1,14})\)){0,8}`; // "IFL (US) Inc.", "Industries (Canada) Inc." // "counsel for Briggs and CBP" không nuốt "and CBP"; "Zisser Customs Law Group" vẫn là tên
 const HAU_TO_CTY = String.raw`(?:,?\s+(?:&\s+)?(?:Inc|INC|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|LTD|Corp|CORP|Co|CO|GmbH|GMBH|S\.A\.S|S\.A|S\.p\.A|B\.V|N\.V|P\.C|P\.A|L\.P|LP|PA|PC|AG|SA|SAS|Srl|S\.r\.l|KG|Pty|Pte|s\.r\.o|a\.s|Limited|LIMITED|Company|Corporation|Incorporated)(?![\w-])\.?){1,3}`; // "Co., Inc.", "Co. Ltd.", "& Co., Inc."
-const HAU_TO_HEP = String.raw`(?:,?\s+(?:&\s+)?Co\.?)?(?:,?\s+(?:Inc|INC|LLC|L\.L\.C|Ltd|LTD|Corp|CORP|GmbH|GMBH|S\.A\.S|S\.p\.A|B\.V|N\.V|Pte|Pty|L\.P|Limited|LIMITED|Corporation|Incorporated)(?![\w-])\.?){1,2}`; // không có Co/Company (dễ trùng tên hàng)
+const HAU_TO_HEP = String.raw`(?:,?\s+(?:&\s+)?(?:Co|CO)\.?)?(?:,?\s+(?:Inc|INC|LLC|L\.L\.C|Ltd|LTD|Corp|CORP|GmbH|GMBH|S\.A\.S|S\.p\.A|B\.V|N\.V|Pte|Pty|L\.P|Limited|LIMITED|Corporation|Incorporated)(?![\w-])\.?){1,2}`; // không có Co/Company (dễ trùng tên hàng)
 const HAU_TO_LUAT = String.raw`(?:,?\s+(?:LLP|L\.L\.P|PLLC)|,\s*(?:P\.C|P\.A))\b\.?`; // "X, P.C." mới là hãng luật ("the P.C. Gizmo", "S.P.A." thì không)
 const CTY_ME = String.raw`(?:,\s+(?:a|an)\s+(?:wholly[- ]owned\s+)?(?:[Ss]ubsidiary|[Dd]ivision|[Aa]ffiliate)\s+of\s+(?:the\s+)?${TU_HOA}(?:\s+${TU_HOA}){0,5}(?:${HAU_TO_CTY})?)?`;
 const NGOAC = String.raw`(?:,?\s*\([^()]{1,40}\))?`;
@@ -357,6 +361,7 @@ const RE_NGOAC_LUAT = /\(([^()]{2,80}?),?\s+(?:LLP|L\.L\.P\.|P\.C\.|P\.A\.|PLLC|
 const RE_DINH_NOI_O = /(?<=[\w\]]\.)[A-Z][^.]{0,80}?,\s+located\s+(?:in|at)\s+[^.]{0,80}\.\s*/g; // "ruling.Gumi…, located in -Si, South Korea."
 // "C.H. Robinson International Inc. filed Protest …" (cả thư): công ty có hậu tố ngay trước động từ nộp đơn là bên xin / đại diện.
 const RE_CTY_CHU_THUONG = new RegExp(String.raw`(?<=\b(?:supplier|manufacturer|exporter|seller|vendor|factory)\s+is\s|\b(?:supplied|manufactured|produced|made|sold|exported|imported)\s+by\s|\bpurchased\s+from\s)[A-Z][\w&'’-]*(?:\s+[A-Za-z][\w&'’-]*){0,3}${HAU_TO_HEP}${CTY_ME}`, 'g'); // N058603; kèm ", a wholly-owned subsidiary of <Cty mẹ>" (N044600)
+const RE_BO_PHAN_CHU_THE = new RegExp(String.raw`(?<![\w&'’-])(?!${TU_DUNG}|(?:CBP|NCSD|Customs|Court|Government|Commerce|Treasury)\b)[A-Z][\w&-]+['’]s\s+(?:[A-Z][\w&-]+\s+){1,3}(?:Group|Division|Unit|Department)(?=\s+(?:states|stated|claims|argues|asserts|contends|maintains|submitted|requested|notes|explains|indicates)\b)`, 'g'); // H297145
 const RE_CTY_HANH_DONG = new RegExp(String.raw`${TEN_CTY}${HAU_TO_HEP}(?=\s+(?:filed|submitted|requested|protested)\b)`, 'g');
 // Nhãn hàng "Distributed by Upfield US Inc," / "Imported by … LLC" (N325186): tên công ty có hậu tố trên nhãn là bên xin / nhà phân phối.
 const RE_PHAN_PHOI = new RegExp(String.raw`(?<=\b(?:[Dd]istributed|[Ii]mported|[Mm]arketed|DISTRIBUTED|IMPORTED)\s+(?:by|for|BY|FOR):?\s+)${TEN_CTY}${HAU_TO_HEP}`, 'g');
@@ -429,6 +434,7 @@ export function boTenSauMoc(van, giuDau = 0) {
   buoc(Math.max(0, giuDau - 1), vung(), RE_HAU_TO_MO_COI, (x) => { for (const m of x.matchAll(/[“"]([A-Z][^”"]{1,29})[”"]/g)) if (laTenTat(m[1])) themTat(m[1], ten, chuThe); return ''; }); // từ dấu hết tiêu đề (lookbehind thấy được)
   buoc(giuDau, s.length, RE_CTY_HANH_DONG, (x) => { hoc(x); return '[bên xin]'; });
   buoc(giuDau, s.length, RE_PHAN_PHOI, () => '[bên xin]');
+  buoc(giuDau, s.length, RE_BO_PHAN_CHU_THE, () => '[bên xin]');
   const r = cheTenDaHoc(s, giuDau, ten, chuThe); s = r.ra; dem += r.dem;
   return { ra: s, dem, ten: [...ten] };
 }
@@ -446,7 +452,7 @@ function cheTenDaHoc(van, giuDau, ten, chuThe = new Set()) {
     const re = new RegExp(String.raw`${truoc}(?<![\w-])${mau}(?![\w-])(?!\s+(?:model|brand|series|line)s?\b)${sau}(?!(?:,?\s+(?:Inc|LLC|Ltd|Corp|Co)\b\.?)?,?\s*v\.\s)`, 'g');
     const r = thayTrongVung(s, giuDau, s.length, re, () => '[bên xin]'); s = r.ra; dem += r.dem;
     if (motChu) { // "On the Vecoplan website", "Vecoplan product literature indicates" (H300870): việc / tài liệu của đương sự, không phải tên hàng
-      const re2 = new RegExp(String.raw`(?<![\w-])${mau}(?![\w-])(?=\s+(?:web\s?site|webpage|submission|request|letter|counsel|argument|position|protest|invoices?|entries|documentation|catalog(?:ue)?|brochure|product\s+literature|literature|marketing\s+materials?)\b)`, 'g');
+      const re2 = new RegExp(String.raw`(?<![\w-])(?<![“"]\s?)${mau}(?![\w-])(?=['’]s\b|\s+(?:web\s?site|webpage|submission|request|letter|counsel|argument|position|protest|invoices?|entries|documentation|catalog(?:ue)?|brochure|product\s+literature|literature|marketing\s+materials?)\b)`, 'g'); // sở hữu "’s" luôn là đương sự, kể cả sau "the" ("the Pentair’s XTV")
       const r2 = thayTrongVung(s, giuDau, s.length, re2, () => '[bên xin]'); s = r2.ra; dem += r2.dem;
     }
   }
@@ -462,8 +468,8 @@ function hocTuCum(cum, ten, chuThe) {
   }
 }
 export function boCauBenXin(van, giuDau = 0, tenBenXin = []) {
-  let s = String(van || ''); let dem = 0; let tu = 0; const tenCum = new Set(); const chuTheCum = new Set();
-  for (const x of tenBenXin) { const l = loiTen(String(x).replace(/\s*\(.*$/, ''), true); if (l && !/\s/.test(l)) { tenCum.add(l); chuTheCum.add(l); } } // "containers imported by Boxwell under" (H324644)
+  let s = String(van || ''); let dem = 0; let tu = 0; const tenCum = new Set(); const chuTheCum = new Set(); const soHuuCum = new Set();
+  for (const x of tenBenXin) { const l = loiTen(String(x).replace(/\s*\(.*$/, ''), true); if (l && !/\s/.test(l)) { tenCum.add(l); chuTheCum.add(l); } else if (l) { const d = l.split(/\s+/)[0]; if (d.length >= 4 && /^[A-Z][\w&-]+$/.test(d) && !CHU_DAU_CHUNG.test(d) && !DIA_DANH.test(d) && !RE_VAI_TRO.test(d)) soHuuCum.add(d); } } // "Pentair Technical Solutions" → chỉ che "Pentair’s" (sở hữu) // "containers imported by Boxwell under" (H324644)
   for (const x of tenBenXin) for (const m of String(x).matchAll(RE_TEN_TAT)) { const t = m[1] || m[2]; if (laTenTat(t)) themTat(t, tenCum, chuTheCum); } // tên tắt trong ngoặc của tên cheBenXin đã bỏ (H307939)
   for (let vong = 0; vong < 50; vong += 1) {
     RE_CAU_MOI_GIOI.lastIndex = giuDau; const m = RE_CAU_MOI_GIOI.exec(s); if (!m || m.index > giuDau + VUNG_MO) break;
@@ -505,6 +511,7 @@ export function boCauBenXin(van, giuDau = 0, tenBenXin = []) {
   s = s.replace(/(?<=(?:\bsubmitted|\bfiled|\b(?:19|20)\d\d|\d+\.\d+|[.)])\s)(?:(?<=\b(?:submitted|filed)\s)\((?=hereinafter))?(?:hereinafter,?\s+)?(?:also\s+)?referred\s+to\s+(?:herein\s+)?as\s+[“"]([A-Za-z][^”"]{0,29})[”"]\)(?:\s(?![.,;]))?/g, (x, t) => { if (laTenTat(t)) themTat(t, tenCum, chuTheCum); dem += 1; return ''; }); // H287457, H294502
   s = s.replace(/\b(submitted|filed)\s+(?=[.,;])/g, '$1');
   { const r = cheTenDaHoc(s, giuDau, tenCum, chuTheCum); s = r.ra; dem += r.dem; }
+  for (const d of soHuuCum) { const r = thayTrongVung(s, giuDau, s.length, new RegExp(String.raw`(?<![\w-])(?<![“"]\s?)${d.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=['’]s\b)`, 'g'), () => '[bên xin]'); s = r.ra; dem += r.dem; }
   // "[bên xin] (d/b/a …)", "[bên xin] dba Robix", "[bên xin], d/b/a Trux Accessories of Laval, Quebec (“Trux”)" — ngoặc tên tắt để bước sau xử lý
   s = s.replace(/\[bên xin\],?\s*\(?(?:d\/b\/a|dba|DBA)\s+[A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|&|of|and))*(?:,\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?(?=\s*\(|[,.;]))?\)?/g, '[bên xin]');
   // "representatives of Oriental motors, [bên xin], Angelo Cabanban and John Wong" (N049638): tên công ty viết thường lẫn và người đi kèm
@@ -523,7 +530,7 @@ export function boCauBenXin(van, giuDau = 0, tenBenXin = []) {
   s = s.replace(/(?<=\S) +,/g, ',')
     .replace(/\[bên xin\],\s+\d+[\w-]*\s+(?:[A-Z][\w.]*\s+){1,4}(?:Road|Rd|Street|St|Avenue|Ave|Drive|Dr|Blvd|Boulevard|Lane|Ln|Way|Court|Ct|Parkway|Pkwy|Highway|Hwy)\b\.?(?:,\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?){0,2}/g, '[bên xin]') // địa chỉ sau chỗ che (N133158)
     .replace(/\bAttn\.?:?\s*\[tên\],?\s*(?:(?:Supervisory|Senior|National|Acting)\s+)*Import\s+Specialist\b[\s,.;:]*/g, '') // "Attn.: [tên], Import Specialist" (H295154)
-    .replace(/,\s*,/g, ',').replace(/\b(filed|submitted|amended|initiated|issued),\s+(?=on\s+[A-Z][a-z]+\s+\d)/g, '$1 ').replace(/\[bên xin\]\.\)/g, '[bên xin])').replace(/(?<=[\w.])(?<!www\.)\[bên xin\]/g, ' [bên xin]').replace(/\[bên xin\](?=[A-Za-z])/g, '[bên xin] ');
+    .replace(/,\s*,/g, ',').replace(/\b(filed|submitted|amended|initiated|issued),\s+(?=on\s+[A-Z][a-z]+\s+\d)/g, '$1 ').replace(/\[bên xin\]\.\)/g, '[bên xin])').replace(/\[bên xin\]\.,/g, '[bên xin],').replace(/\[\[bên xin\]\]/g, '[bên xin]').replace(/(?<=[\w.])(?<!www\.)\[bên xin\]/g, ' [bên xin]').replace(/\[bên xin\](?=[A-Za-z])/g, '[bên xin] ');
   { const r = cheDiaChiSauBenXin(s); s = r.ra; dem += r.dem; } // địa chỉ lộ ra sau khi che tên (N003361, N325186)
   for (const x of tenCum) daHoc.add(x);
   return { ra: s, dem, ten: [...daHoc] };
