@@ -358,6 +358,27 @@ ca('vòng 14 (mac-agy vòng 8): "counsel for <Tên>", "<Tên> (“Requestor”)"
   }
   { const t0 = Date.now(); for (const k of ['counsel for Aa ', 'Aa (“Requestor”) ', 'Aa Bb Request for ', 'on behalf of AAAA ']) { boCauBenXin(`RE: x ${k.repeat(40000)}`, 4); lamTieuDe(k.repeat(40000), V, []); } can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
 });
+ca('vòng 15 (mac-agy vòng 9): "requested by", "counsel to", "by the X dba Y", hậu tố Pte / GMBH / Co. Ltd. / & Co., Inc. / Ag. and Mfg. Corp, A&D, "<Tên> Inc. filed"; tên án lệ luôn giữ', () => {
+  const cs = [
+    ['RE: x The internal advice was requested by LA Lucky of California. LA Lucky explains that the coffee is instant.', 'RE: x The internal advice was requested. [bên xin] explains that the coffee is instant.'],
+    ['RE: x our teleconference held with counsel to PSI on December 2, 2020. On July 7, 2019, PSI entered engines.', 'RE: x our teleconference held with counsel to [bên xin] on December 2, 2020. On July 7, 2019, [bên xin] entered engines.'],
+    ['RE: x In your letter dated July 2, 2024, filed by the Radix Group International dba DHL Global Forwarding, you requested a ruling.', 'RE: x In your letter dated July 2, 2024, filed, you requested a ruling.'],
+    ['RE: x the goods are made by a subsidiary of Ghim Li Global Pte. Ltd. in Cambodia. A photo was received from African Minerals Intrl. Co. Ltd., depicting gold.', 'RE: x the goods are made by a subsidiary of [bên xin] in Cambodia. A photo was received from [bên xin], depicting gold.'],
+    ['RE: x a ruling for Fownes Brothers & Co., Inc., you requested. A ruling for MESSTECHNIK GMBH, you requested. A ruling for Davidson Ag. and Mfg. Corp, you requested. A letter from Henson Co., Inc., that identifies it.', 'RE: x a ruling for [bên xin], you requested. A ruling for [bên xin], you requested. A ruling for [bên xin], you requested. A letter from [bên xin], that identifies it.'],
+    ['RE: x a request for internal advice that you submitted at the request of A&D Engineering, Inc. The A&D Engineering BPMs are monitors.', 'RE: x a request for internal advice that you submitted at the request of [bên xin]. The [bên xin] BPMs are monitors.'],
+  ];
+  for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }
+  { const r = boCauBenXin(`RE: x In your letter you requested a ruling. ${'The item is a plastic box. '.repeat(120)}On October 16, 2023, C.H. Robinson International Inc. filed Protest No. 1.`, 6).ra; can(/\[bên xin\] filed Protest No\. 1\.$/.test(r), r.slice(-80)); }
+  // tên án lệ giữ nguyên dù "V." viết hoa, nằm ngang ranh 2.500 ký tự, hay tên bên xin trùng tên trong án lệ
+  const an = ['Vista International Packaging Corp. V. United States, 19 CIT 868 (1995)', 'Conair Corp. v. United States, 29 CIT 888 (2005)', 'Bauerhin Technologies Limited Partnership, & John V. Carr & Son, Inc. v. United States, 110 F.3d 774 (1997)', 'United States v. Gibson-Thomsen Co., Inc., 27 C.C.P.A. 267'];
+  for (const a of an) {
+    for (const dem of [10, 2440, 2470]) {
+      const j = { rulingNumber: 'N999009', rulingDate: '2020-01-01', collection: 'ny', subject: 'The tariff classification of a box from China', tariffs: '3923.10.9000', text: `RE: The tariff classification of a box from China In your letter dated May 1, 2020, on behalf of Vista International Packaging Corp., you requested a ruling. ${'x'.repeat(dem)} The box is plastic. See ${a}. The box is a container.` };
+      const v = locMot(j).banGhi.van; can(v.includes(a) && !/on behalf/.test(v), `${a} @${dem}: ${v.slice(v.indexOf('See') - 20, v.indexOf('See') + 120)}`);
+    }
+  }
+  { const t0 = Date.now(); for (const k of ['Aa Bb ', 'Aa, ', 'Aa v. ', 'United States v. Aa ', 'counsel to Aa ', 'Aa Co. Ltd. ', 'Aa Mfg. and ']) { locMot({ rulingNumber: 'N999010', subject: 'x', tariffs: '3923.10.9000', text: `RE: x In your letter ${k.repeat(40000)}` }); } can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
