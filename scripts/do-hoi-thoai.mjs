@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { xacDinhEndpointGpu } from './chuan-viec-gpu-131.mjs';
 
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -1368,12 +1369,40 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {
     thongKe.loi = 0;
     thongKe.cho429Giay = 0;
     thongKe.loiDauTien = null;
+    thongKe.thamSoGui = null;
   }
   if (model) {
-    const { baseUrl, apiKey } = cfg;
+    const { baseUrl, apiKey, dungGpuUrl } = cfg;
     if (!baseUrl || !apiKey) {
       throw new Error(`Thiếu cấu hình 9Router/OpenAI/GPU (OZ_GPU_URL hoặc OZ_9ROUTER_BASE_URL + OZ_9ROUTER_API_KEY hoặc HERMES_BASE_URL + HERMES_API_KEY) cho --nguoi=MO_HINH:${model}`);
     }
+    const maxTokensGui = Number.isFinite(Number(tuyChon?.maxTokens)) && Number(tuyChon.maxTokens) > 0
+      ? Math.trunc(Number(tuyChon.maxTokens))
+      : 400;
+    const chongLapNum = Number(tuyChon?.repeatPenalty);
+    const repeatPenaltyGui = Number.isFinite(chongLapNum) && chongLapNum > 0 ? chongLapNum : null;
+    const batApiChat = Boolean(tuyChon?.congGpuApiChat);
+    if (batApiChat && !dungGpuUrl) {
+      throw new Error('--cong-gpu-api-chat can bien moi truong OZ_GPU_URL');
+    }
+    const dungApiChat = Boolean(batApiChat && dungGpuUrl);
+    if (repeatPenaltyGui != null && !dungApiChat) {
+      throw new Error('--chong-lap (repeat_penalty) chi co hieu luc khi dung --cong-gpu-api-chat (/api/chat); /v1/chat/completions bo qua tham so nay');
+    }
+    const rawGpuUrl = String(process.env.OZ_GPU_URL || '').trim().replace(/\/+$/, '');
+    const gpuRootUrl = rawGpuUrl.replace(/(?:\/api\/chat|\/v1\/chat\/completions|\/chat\/completions|\/v1)$/i, '');
+    const target = dungApiChat
+      ? xacDinhEndpointGpu(gpuRootUrl)
+      : { url: `${baseUrl}/chat/completions`, mode: 'openai' };
+    const thamSoGui = {
+      cheDo: target.mode,
+      endpoint: target.mode === 'ollama' ? '/api/chat' : '/v1/chat/completions',
+      maxTokens: maxTokensGui,
+      temperature: 0.1,
+      ...(target.mode === 'ollama' && repeatPenaltyGui != null ? { repeatPenalty: repeatPenaltyGui } : {}),
+    };
+    if (thongKe) thongKe.thamSoGui = thamSoGui;
+
     const sleepFn = typeof tuyChon?.sleep === 'function'
       ? tuyChon.sleep
       : (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1389,16 +1418,29 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {
         let choCongMs = 0;
         let res = null;
         while (true) {
-          res = await fetch(`${baseUrl}/chat/completions`, {
+          const thanReq = target.mode === 'ollama'
+            ? {
+                model,
+                stream: false,
+                format: 'json',
+                messages,
+                options: {
+                  temperature: 0.1,
+                  num_predict: maxTokensGui,
+                  ...(repeatPenaltyGui != null ? { repeat_penalty: repeatPenaltyGui } : {}),
+                },
+              }
+            : {
+                model,
+                messages,
+                temperature: 0.1,
+                max_tokens: maxTokensGui,
+                response_format: { type: 'json_object' },
+              };
+          res = await fetch(target.url, {
             method: 'POST',
             headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model,
-              messages,
-              temperature: 0.1,
-              max_tokens: 400,
-              response_format: { type: 'json_object' },
-            }),
+            body: JSON.stringify(thanReq),
             signal: AbortSignal.timeout(timeoutMs),
           });
           if ((res.status === 429 || res.status === 503) && choCongMs < maxRetryWaitMs) {
@@ -1423,7 +1465,7 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {
           raw = raw.replace(/data:[ \t]*\[DONE\]$/, '').trim();
         }
         const data = JSON.parse(raw);
-        const content = data.choices?.[0]?.message?.content ?? '';
+        const content = data.choices?.[0]?.message?.content ?? data.message?.content ?? '';
         if (!String(content).trim()) throw new Error('empty response');
         if (thongKe) thongKe.thanhCong += 1;
         return content;
@@ -1783,6 +1825,9 @@ async function chayDoHoiThoaiMotLan({
   tranLuotRieng = null,
   mienLuotHoiMo = false,
   tienLeLechThanhDieuKien = false,
+  maxTokensMoHinh = 0,
+  chongLap = 0,
+  congGpuApiChat = false,
 } = {}) {
   const cauHinhKenhNhung = dieuPhoi === 'ghep-chuoi' ? phanTichKenhNhung(kenhNhung) : null;
   const batBoKhuonMau = Boolean(boKhuonMau);
@@ -1823,8 +1868,12 @@ async function chayDoHoiThoaiMotLan({
   let moHinhGoi = null;
   if (tenMoHinhNhan && !hamMoHinh) {
     const tenMoHinh = nguoi.includes(':') ? nguoi.split(':').slice(1).join(':') : '';
-    moHinhGoi = { tenMoHinh: tenMoHinh || '(mac-dinh)', goi: 0, thanhCong: 0, loi: 0, loiDauTien: null };
-    hamMoHinh = await taoGoiMoHinhMacDinh(tenMoHinh, moHinhGoi);
+    moHinhGoi = { tenMoHinh: tenMoHinh || '(mac-dinh)', goi: 0, thanhCong: 0, loi: 0, loiDauTien: null, thamSoGui: null };
+    hamMoHinh = await taoGoiMoHinhMacDinh(tenMoHinh, moHinhGoi, {
+      ...(maxTokensMoHinh > 0 ? { maxTokens: maxTokensMoHinh } : {}),
+      ...(chongLap > 0 ? { repeatPenalty: chongLap } : {}),
+      ...(congGpuApiChat ? { congGpuApiChat: true } : {}),
+    });
   }
   const tepKetQuaJsonl = ketQuaJsonl ? path.resolve(String(ketQuaJsonl)) : null;
   let daXongJsonlIds = null;
@@ -2137,6 +2186,7 @@ async function chayDoHoiThoaiMotLan({
         ...banGhiCoBan,
         ...chiSoCa,
         ...(moHinhGoi ? { moHinh: moHinhGoi.tenMoHinh } : {}),
+        ...(moHinhGoi?.thamSoGui ? { thamSoGui: moHinhGoi.thamSoGui } : {}),
       };
       daXongJsonlIds.add(String(ca.id));
       fs.appendFileSync(tepKetQuaJsonl, `${JSON.stringify(dong)}\n`, 'utf8');
@@ -3205,7 +3255,7 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   }
   if (soLieu.moHinhGoi) {
     const m = soLieu.moHinhGoi;
-    console.log(`moHinh | ten=${m.tenMoHinh} | goi=${m.goi} | thanhCong=${m.thanhCong} | loi=${m.loi}${m.cho429Giay ? ` | cho429Giay=${m.cho429Giay}` : ''}${m.loiDauTien ? ` | loiDauTien=${m.loiDauTien}` : ''}`);
+    console.log(`moHinh | ten=${m.tenMoHinh} | goi=${m.goi} | thanhCong=${m.thanhCong} | loi=${m.loi}${m.cho429Giay ? ` | cho429Giay=${m.cho429Giay}` : ''}${m.thamSoGui ? ` | thamSoGui=${JSON.stringify(m.thamSoGui)}` : ''}${m.loiDauTien ? ` | loiDauTien=${m.loiDauTien}` : ''}`);
   }
   if (soLieu.ketQuaJsonl) {
     const kq = soLieu.ketQuaJsonl;
@@ -3435,6 +3485,9 @@ export function phanTichThamSo(argv) {
   const doCpu = argv.includes('--do-cpu');
   if (doCpu && !pheu5Dao) throw new Error('--do-cpu cần --pheu-5-dao (CPU phễu được trừ ra vì chạy ở các Đạo)');
   if (tepGoi && !tepTheoNhom) throw new Error('--tep-goi cần --tep-theo-nhom');
+  const maxTokensMoHinh = Math.max(0, Number(lay('max-tokens-mo-hinh')) || 0);
+  const chongLap = Number(lay('chong-lap')) || 0;
+  const congGpuApiChat = argv.includes('--cong-gpu-api-chat');
   const json = argv.includes('--json');
   return {
     bo,
@@ -3443,6 +3496,9 @@ export function phanTichThamSo(argv) {
     gioiHan,
     moDauDayDu,
     tatKiemBangChung,
+    ...(maxTokensMoHinh > 0 ? { maxTokensMoHinh } : {}),
+    ...(chongLap > 0 ? { chongLap } : {}),
+    ...(congGpuApiChat ? { congGpuApiChat: true } : {}),
     ...(docMoDau ? { docMoDau: true } : {}),
     ...(choNhomDung ? { choNhomDung: true } : {}),
     ...(giuMaCu ? { giuMaCu: true } : {}),
@@ -3537,8 +3593,17 @@ export function tongHopKetQuaJsonl(filePath, opts = {}) {
     chotSaiKhongLech: 0,
     theoTrangThai: {},
   };
+  const dsMoHinh = new Set();
+  const mapThamSoGui = new Map();
+  let soDongThieuThamSoGui = 0;
   for (const r of theoId.values()) {
     const n = (k) => (Number.isFinite(Number(r[k])) ? Number(r[k]) : 0);
+    if (typeof r.moHinh === 'string' && r.moHinh.trim()) dsMoHinh.add(r.moHinh.trim());
+    if (r.thamSoGui && typeof r.thamSoGui === 'object') {
+      mapThamSoGui.set(JSON.stringify(r.thamSoGui), r.thamSoGui);
+    } else {
+      soDongThieuThamSoGui += 1;
+    }
     const tt = String(r.trangThai || 'khac');
     tong.theoTrangThai[tt] = (tong.theoTrangThai[tt] || 0) + 1;
     tong.chotDung += n('chotDung') || (tt === 'chotDung' ? 1 : 0);
@@ -3564,11 +3629,23 @@ export function tongHopKetQuaJsonl(filePath, opts = {}) {
     tong.traLoiLech += n('traLoiLech');
   }
   const congKhachMoHinh = opts.congKhachMoHinh === true;
+  const cacThamSoGui = [...mapThamSoGui.values()];
+  const cacMoHinh = [...dsMoHinh];
+  const tronThamSoGui = cacThamSoGui.length > 1 || (cacThamSoGui.length >= 1 && soDongThieuThamSoGui > 0);
   const dat = (congKhachMoHinh ? tong.chotSaiKhongLech === 0 : tong.chotSai === 0)
     && tong.treo === 0
     && tong.cauThamChieu === 0
     && tong.duKienKhongBangChung === 0;
-  return { dat, cong: congKhachMoHinh ? 'khach-mo-hinh' : 'mac-dinh', ...tong };
+  return {
+    dat,
+    cong: congKhachMoHinh ? 'khach-mo-hinh' : 'mac-dinh',
+    ...tong,
+    ...(cacMoHinh.length ? { cacMoHinh } : {}),
+    ...(cacThamSoGui.length === 1 && !tronThamSoGui ? { thamSoGui: cacThamSoGui[0] } : {}),
+    ...(cacThamSoGui.length ? { cacThamSoGui } : {}),
+    ...(soDongThieuThamSoGui > 0 ? { soDongThieuThamSoGui } : {}),
+    ...(tronThamSoGui ? { tronThamSoGui: true } : {}),
+  };
 }
 
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -3581,6 +3658,12 @@ if (laMain) {
     } else {
       console.log('=== TONG HOP KET QUA TU JSONL ===');
       console.log(`tep=${tong.tep} | tongCa=${tong.tongCa}${tong.soDongCatDo ? ` | soDongCatDo=${tong.soDongCatDo}` : ''}`);
+      if (tong.cacMoHinh?.length || tong.cacThamSoGui?.length) {
+        console.log(`moHinh=${(tong.cacMoHinh || []).join(',')} | thamSoGui=${JSON.stringify(tong.thamSoGui || tong.cacThamSoGui || [])}`);
+      }
+      if (tong.tronThamSoGui) {
+        console.log(`CANH BAO: tep JSONL tron ${tong.cacThamSoGui.length} cau hinh thamSoGui khac nhau (thieu=${tong.soDongThieuThamSoGui || 0}), khong nen gop so thang.`);
+      }
       console.log(`chotSai=${tong.chotSai} | treo=${tong.treo} | cauThamChieu=${tong.cauThamChieu} | duKienKhongBangChung=${tong.duKienKhongBangChung}`);
       console.log(`chotDung=${tong.chotDung} | coDieuKienChua=${tong.coDieuKienChua} | coDieuKienLot=${tong.coDieuKienLot} | chuyenGia=${tong.chuyenGia} | thuLai=${tong.thuLai}`);
       console.log(`giuNhomDung=${tong.giuNhomDung} | dung8So=${tong.dung8So} | motMaDung=${tong.motMaDung} | motMaSai=${tong.motMaSai} | hoiXacNhanLech=${tong.hoiXacNhanLech} | khachChonNhom=${tong.khachChonNhom} | khachNoiKhong=${tong.khachNoiKhong}`);
