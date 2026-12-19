@@ -261,6 +261,28 @@ function kiemTax(ca, M) {
       if (note.toLowerCase().includes(String(sub).toLowerCase())) loi.push(`policyNoteVi vẫn chứa "${sub}"`);
     }
   }
+  if (dieuKienDat.bvmtCheck && typeof dieuKienDat.bvmtCheck === 'object') {
+    const b = dieuKienDat.bvmtCheck;
+    const d = r.bvmtDetail || null;
+    if (b.mustExist === true && !d) loi.push('thiếu bvmtDetail');
+    if (b.mustExist === false && d) loi.push(`lại có bvmtDetail=${JSON.stringify(d.category || d.code)}`);
+    if (d) {
+      if (b.expectedStatus && d.status !== b.expectedStatus) loi.push(`bvmtDetail.status=${d.status} (kỳ vọng ${b.expectedStatus})`);
+      if (b.expectedRateValue !== undefined && d.rateValue !== b.expectedRateValue) loi.push(`bvmtDetail.rateValue=${d.rateValue} (kỳ vọng ${b.expectedRateValue})`);
+      if (b.expectedUnit && d.unit !== b.expectedUnit) loi.push(`bvmtDetail.unit=${d.unit} (kỳ vọng ${b.expectedUnit})`);
+      if (b.requireMultiLayerFormula && !String(d.multiLayerFormulaVi || '').trim()) loi.push('bvmtDetail thiếu multiLayerFormulaVi');
+      if (b.requireExemptionSubstring) {
+        const exText = JSON.stringify(d.exemptions || []);
+        if (!exText.includes(b.requireExemptionSubstring)) loi.push(`bvmtDetail.exemptions thiếu "${b.requireExemptionSubstring}"`);
+      }
+      if (Array.isArray(b.mustIncludeDocs)) {
+        const docs = Array.isArray(d.legalBasis) ? d.legalBasis : [];
+        for (const doc of b.mustIncludeDocs) {
+          if (!docs.some((x) => String(x).includes(doc))) loi.push(`bvmtDetail.legalBasis thiếu ${doc}`);
+        }
+      }
+    }
+  }
   return loi;
 }
 

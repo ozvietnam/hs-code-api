@@ -1,0 +1,274 @@
+{
+  "_comment": "Dữ liệu định mức & điều kiện Thuế bảo vệ môi trường (BVMT) tất định theo Luật 57/2010/QH12, NQ 579/2018/UBTVQH14, NĐ 67/2011/NĐ-CP (sửa bởi NĐ 69/2012/NĐ-CP), TT 152/2011/TT-BTC (sửa bởi TT 159/2012/TT-BTC, TT 106/2018/TT-BTC), NQ 109/2025/UBTVQH15, NQ 19/2026/QH16 và NQ 43/2026/NQ-CP (#3148 mục 4). Không chứa byte 0x25.",
+  "version": "2026-12-19",
+  "groups": {
+    "TUI_NI_LONG": {
+      "category": "TUI_NI_LONG",
+      "labelVi": "Túi ni lông thuộc diện chịu thuế",
+      "status": "CO_DIEU_KIEN",
+      "rateValue": 50000,
+      "unit": "kg",
+      "rateDisplay": "50.000 đ/kg",
+      "baseRateValue": 50000,
+      "baseRateDisplay": "50.000 đ/kg",
+      "legalBasis": [
+        "579/2018/UBTVQH14",
+        "57/2010/QH12",
+        "67/2011/NĐ-CP",
+        "69/2012/NĐ-CP",
+        "152/2011/TT-BTC",
+        "159/2012/TT-BTC",
+        "106/2018/TT-BTC"
+      ],
+      "scopeConditionVi": "Chỉ áp dụng đối với túi, bao bì nhựa mỏng có hình dạng túi (có miệng túi, đáy túi, thành túi và đựng được sản phẩm) làm từ màng nhựa đơn HDPE, LDPE hoặc LLDPE (Khoản 3 Điều 2 NĐ 67/2011/NĐ-CP sửa bởi NĐ 69/2012/NĐ-CP; Khoản 4 Điều 1 TT 152/2011/TT-BTC sửa bởi TT 159/2012/TT-BTC). Mức 50.000 đ/kg theo Mục IV Khoản 1 Điều 1 NQ 579/2018/UBTVQH14 vẫn còn hiệu lực năm 2026 (NQ 109/2025/UBTVQH15 chỉ giảm cho xăng, dầu, mỡ nhờn).",
+      "nonEthyleneNoteVi": "Phân nhóm 3923.29 dành cho túi từ các polyme khác (không phải polyme từ etylen): chỉ phát sinh thuế BVMT nếu là túi đa lớp có thành phần màng nhựa đơn HDPE, LDPE hoặc LLDPE (tính theo tỷ lệ phần trăm trọng lượng màng PE chịu thuế).",
+      "multiLayerFormulaVi": "Túi ni lông đa lớp (làm từ màng HDPE, LDPE, LLDPE ghép với PA, PP, EVOH, nhôm, giấy...): tính thuế BVMT theo tỷ lệ phần trăm trọng lượng màng nhựa đơn HDPE, LDPE, LLDPE có trong túi nhân với mức 50.000 đ/kg (Điều 3 TT 159/2012/TT-BTC bổ sung điểm 1.4 khoản 1 Điều 5 TT 152/2011/TT-BTC). Người nhập khẩu tự kê khai theo định mức nguyên liệu/Spec/COA và chuẩn bị tài liệu xác nhận loại màng PE cùng tỷ lệ trọng lượng từng lớp.",
+      "exemptions": [
+        "Bao bì đóng gói sẵn hàng hóa nhập khẩu (tiết a1 khoản 4 Điều 1 TT 152/2011/TT-BTC sửa bởi Điều 1 TT 159/2012/TT-BTC).",
+        "Bao bì tự nhập khẩu để đóng gói sản phẩm do chính người nhập khẩu sản xuất, gia công, mua về đóng gói hoặc làm dịch vụ đóng gói — khai báo khi nhập khẩu; không bao gồm túi đựng hàng khi bán lẻ tại siêu thị/cửa hàng (tiết a2, a4).",
+        "Bao bì nhập khẩu bán trực tiếp cho tổ chức, cá nhân khác để đóng gói sản phẩm — lưu đủ 3 chứng từ: Hợp đồng mua bán trực tiếp, Bản chính văn bản cam kết của người mua, Bảng kê Mẫu số 03/TBVMT kèm dòng ghi chú không chịu thuế BVMT trên hóa đơn (tiết a3, b2).",
+        "Túi ni lông đáp ứng tiêu chí thân thiện với môi trường được Bộ TN&MT cấp Giấy chứng nhận (khoản 4 Điều 1 TT 152/2011/TT-BTC sửa bởi TT 159/2012/TT-BTC).",
+        "Túi/nguyên liệu nhập khẩu để gia công xuất khẩu, xuất khẩu trực tiếp, tạm nhập tái xuất, quá cảnh (Điều 4 Luật 57/2010/QH12; Điều 2 TT 159/2012/TT-BTC)."
+      ],
+      "prefixes": ["392321", "392329"]
+    },
+    "THAN_ANTRAXIT": {
+      "category": "THAN_DA",
+      "labelVi": "Than an-tra-xít (Anthracite)",
+      "status": "CO_MUC_CO_DINH",
+      "rateValue": 30000,
+      "unit": "tấn",
+      "rateDisplay": "30.000 đ/tấn",
+      "baseRateValue": 30000,
+      "baseRateDisplay": "30.000 đ/tấn",
+      "legalBasis": ["579/2018/UBTVQH14", "57/2010/QH12", "152/2011/TT-BTC"],
+      "scopeConditionVi": "Mức 30.000 đ/tấn đối với than an-tra-xít (antraxit) theo Mục II.2 Khoản 1 Điều 1 NQ 579/2018/UBTVQH14; không thu đối với hàng tạm nhập tái xuất, quá cảnh hoặc thuộc diện gia công/sản xuất xuất khẩu theo Luật 57/2010/QH12.",
+      "ma": ["27011100"]
+    },
+    "THAN_DA_KHAC": {
+      "category": "THAN_DA",
+      "labelVi": "Than nâu, than mỡ và than đá khác",
+      "status": "CO_MUC_CO_DINH",
+      "rateValue": 15000,
+      "unit": "tấn",
+      "rateDisplay": "15.000 đ/tấn",
+      "baseRateValue": 15000,
+      "baseRateDisplay": "15.000 đ/tấn",
+      "legalBasis": ["579/2018/UBTVQH14", "57/2010/QH12", "152/2011/TT-BTC"],
+      "scopeConditionVi": "Mức 15.000 đ/tấn đối với than nâu, than mỡ và than đá khác theo Mục II.1, II.3, II.4 Khoản 1 Điều 1 NQ 579/2018/UBTVQH14.",
+      "ma": ["27011210", "27011290", "27011900", "27012000", "27021000", "27022000"]
+    },
+    "THAN_BUN_VA_THAN_COC": {
+      "category": "THAN_CAN_DOI_CHIEU",
+      "labelVi": "Than bùn / than cốc (biểu thuế gắn cờ tham khảo MT/MT?)",
+      "status": "CHUA_XAC_DINH",
+      "rateValue": null,
+      "unit": "tấn",
+      "rateDisplay": null,
+      "legalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "scopeConditionVi": "Dữ liệu biểu thuế gắn cờ tham khảo MT/MT?, nhưng Mục II Khoản 1 Điều 1 NQ 579/2018/UBTVQH14 chỉ quy định Than nâu, Than an-tra-xít, Than mỡ và Than đá khác (không liệt kê than bùn hay than cốc). Đối chiếu Luật 57/2010/QH12 và thông số kỹ thuật trước khi kê khai.",
+      "ma": ["27030010", "27030020", "27040010", "27040020", "27040030"]
+    },
+    "XANG_DONG_CO": {
+      "category": "XANG_DAU",
+      "labelVi": "Xăng, trừ etanol",
+      "unit": "lít",
+      "baseRateValue": 4000,
+      "baseRateDisplay": "4.000 đ/lít",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "ethanolMa": ["27101222", "27101225", "27101228"],
+      "ethanolNoteVi": "Với xăng sinh học pha chế với etanol: thuế BVMT chỉ tính trên lượng xăng gốc hóa thạch, trừ etanol (Mục I.1 NQ 579/2018/UBTVQH14 & Điều 1 NQ 19/2026/QH16).",
+      "periods": [
+        {
+          "id": "NQ19_NQ43_2026",
+          "from": "2026-04-16",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM_0",
+          "rateValue": 0,
+          "rateDisplay": "0 đ/lít",
+          "legalBasis": ["19/2026/QH16", "43/2026/NQ-CP", "109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Xăng (trừ etanol) hưởng mức BVMT tạm thời 0 đ/lít từ 16/04/2026 đến hết 31/12/2026 theo NQ 19/2026/QH16 & NQ 43/2026/NQ-CP (nền 2026 trước đó là 2.000 đ/lít theo NQ 109/2025/UBTVQH15; mức nền NQ 579/2018/UBTVQH14 là 4.000 đ/lít từ 01/01/2027 nếu không gia hạn).",
+      "ma": [
+        "27101211", "27101212", "27101213", "27101221", "27101222", "27101223",
+        "27101224", "27101225", "27101226", "27101227", "27101228", "27101229",
+        "27101231", "27101239"
+      ]
+    },
+    "NHIEN_LIEU_BAY": {
+      "category": "XANG_DAU",
+      "labelVi": "Nhiên liệu bay",
+      "unit": "lít",
+      "baseRateValue": 3000,
+      "baseRateDisplay": "3.000 đ/lít",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "periods": [
+        {
+          "id": "NQ19_NQ43_2026",
+          "from": "2026-04-16",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM_0",
+          "rateValue": 0,
+          "rateDisplay": "0 đ/lít",
+          "legalBasis": ["19/2026/QH16", "43/2026/NQ-CP", "109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Nhiên liệu bay hưởng mức BVMT tạm thời 0 đ/lít đến hết 31/12/2026 theo NQ 19/2026/QH16 & NQ 43/2026/NQ-CP (quay về 3.000 đ/lít theo NQ 579/2018/UBTVQH14 từ 01/01/2027 nếu không gia hạn).",
+      "ma": ["27101981", "27101982"]
+    },
+    "DAU_DIESEL": {
+      "category": "XANG_DAU",
+      "labelVi": "Dầu diesel",
+      "unit": "lít",
+      "baseRateValue": 2000,
+      "baseRateDisplay": "2.000 đ/lít",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "periods": [
+        {
+          "id": "NQ19_NQ43_2026",
+          "from": "2026-04-16",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM_0",
+          "rateValue": 0,
+          "rateDisplay": "0 đ/lít",
+          "legalBasis": ["19/2026/QH16", "43/2026/NQ-CP", "109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Dầu diesel hưởng mức BVMT tạm thời 0 đ/lít đến hết 31/12/2026 theo NQ 19/2026/QH16 & NQ 43/2026/NQ-CP (quay về 2.000 đ/lít theo NQ 579/2018/UBTVQH14 từ 01/01/2027 nếu không gia hạn).",
+      "ma": ["27101971", "27101972"]
+    },
+    "DAU_HOA": {
+      "category": "XANG_DAU",
+      "labelVi": "Dầu hỏa",
+      "unit": "lít",
+      "baseRateValue": 1000,
+      "baseRateDisplay": "1.000 đ/lít",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "periods": [
+        {
+          "id": "NQ19_NQ43_2026",
+          "from": "2026-04-16",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM_0",
+          "rateValue": 0,
+          "rateDisplay": "0 đ/lít",
+          "legalBasis": ["19/2026/QH16", "43/2026/NQ-CP", "109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Dầu hỏa hưởng mức BVMT tạm thời 0 đ/lít đến hết 31/12/2026 theo NQ 19/2026/QH16 & NQ 43/2026/NQ-CP (quay về 1.000 đ/lít theo NQ 579/2018/UBTVQH14 từ 01/01/2027 nếu không gia hạn).",
+      "ma": ["27101983"]
+    },
+    "DAU_MAZUT": {
+      "category": "XANG_DAU",
+      "labelVi": "Dầu mazut (dầu nhiên liệu)",
+      "unit": "lít",
+      "baseRateValue": 2000,
+      "baseRateDisplay": "2.000 đ/lít",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "periods": [
+        {
+          "id": "NQ19_NQ43_2026",
+          "from": "2026-04-16",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM_0",
+          "rateValue": 0,
+          "rateDisplay": "0 đ/lít",
+          "legalBasis": ["19/2026/QH16", "43/2026/NQ-CP", "109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Dầu mazut hưởng mức BVMT tạm thời 0 đ/lít đến hết 31/12/2026 theo NQ 19/2026/QH16 & NQ 43/2026/NQ-CP (quay về 2.000 đ/lít theo NQ 579/2018/UBTVQH14 từ 01/01/2027 nếu không gia hạn).",
+      "ma": ["27101979"]
+    },
+    "DAU_NHON": {
+      "category": "XANG_DAU",
+      "labelVi": "Dầu nhờn",
+      "unit": "lít",
+      "baseRateValue": 2000,
+      "baseRateDisplay": "2.000 đ/lít",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "periods": [
+        {
+          "id": "NQ109_2025",
+          "from": "2026-01-01",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM",
+          "rateValue": 1000,
+          "rateDisplay": "1.000 đ/lít",
+          "legalBasis": ["109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Dầu nhờn áp mức BVMT 1.000 đ/lít đến hết 31/12/2026 theo NQ 109/2025/UBTVQH15 (KHÔNG thuộc 5 nhiên liệu giảm 0đ của NQ 19/2026/QH16); từ 01/01/2027 quay về mức 2.000 đ/lít theo NQ 579/2018/UBTVQH14 nếu không gia hạn.",
+      "ma": ["27101941", "27101942", "27101945", "27101946"]
+    },
+    "MO_NHON": {
+      "category": "XANG_DAU",
+      "labelVi": "Mỡ nhờn",
+      "unit": "kg",
+      "baseRateValue": 2000,
+      "baseRateDisplay": "2.000 đ/kg",
+      "baseLegalBasis": ["579/2018/UBTVQH14", "57/2010/QH12"],
+      "periods": [
+        {
+          "id": "NQ109_2025",
+          "from": "2026-01-01",
+          "to": "2026-12-31",
+          "status": "TAM_GIAM",
+          "rateValue": 1000,
+          "rateDisplay": "1.000 đ/kg",
+          "legalBasis": ["109/2025/UBTVQH15", "579/2018/UBTVQH14"]
+        }
+      ],
+      "scopeConditionVi": "Mỡ nhờn áp mức BVMT 1.000 đ/kg đến hết 31/12/2026 theo NQ 109/2025/UBTVQH15 (KHÔNG thuộc 5 nhiên liệu giảm 0đ của NQ 19/2026/QH16); từ 01/01/2027 quay về mức 2.000 đ/kg theo NQ 579/2018/UBTVQH14 nếu không gia hạn.",
+      "ma": ["27101944"]
+    },
+    "XANG_DAU_KHAC_2710": {
+      "category": "XANG_DAU_CAN_DOI_CHIEU",
+      "labelVi": "Sản phẩm dầu mỏ / dung môi / dầu trung khác (2710)",
+      "status": "CAN_DOI_CHIEU",
+      "rateValue": null,
+      "unit": "lít/kg",
+      "rateDisplay": null,
+      "legalBasis": ["57/2010/QH12", "579/2018/UBTVQH14", "152/2011/TT-BTC", "109/2025/UBTVQH15", "19/2026/QH16"],
+      "scopeConditionVi": "Biểu thuế gắn cờ MT, nhưng Luật 57/2010/QH12 và Mục I NQ 579/2018/UBTVQH14 chỉ đánh thuế BVMT đối với xăng, nhiên liệu bay, dầu diesel, dầu hỏa, dầu mazut, dầu nhờn và mỡ nhờn gốc hóa thạch (hoặc hỗn hợp chứa xăng, dầu, mỡ nhờn gốc hóa thạch tính theo tỷ lệ). Kiểm tra bản chất mặt hàng không phải dung môi/dầu cách điện tách riêng trước khi kê khai.",
+      "prefixes": ["2710"]
+    },
+    "DUNG_DICH_HCFC": {
+      "category": "HCFC",
+      "labelVi": "Dung dịch Hydro-chloro-fluoro-carbon (HCFC)",
+      "status": "CO_DIEU_KIEN",
+      "rateValue": 5000,
+      "unit": "kg",
+      "rateDisplay": "5.000 đ/kg",
+      "baseRateValue": 5000,
+      "baseRateDisplay": "5.000 đ/kg",
+      "legalBasis": ["579/2018/UBTVQH14", "57/2010/QH12", "152/2011/TT-BTC"],
+      "scopeConditionVi": "Mức 5.000 đ/kg đối với dung dịch HCFC, bao gồm cả dung dịch HCFC có trong hỗn hợp chứa dung dịch HCFC (Mục III Khoản 1 Điều 1 NQ 579/2018/UBTVQH14). Không áp thuế BVMT đối với chất không phải dung dịch HCFC.",
+      "prefixes": ["290371", "290372", "290373", "290374", "290375"]
+    },
+    "HON_HOP_3827_HCFC": {
+      "category": "HCFC_CAN_DOI_CHIEU",
+      "labelVi": "Hỗn hợp chứa dẫn xuất halogen hóa (3827 — chỉ thu nếu chứa dung dịch HCFC)",
+      "status": "CO_DIEU_KIEN",
+      "rateValue": 5000,
+      "unit": "kg",
+      "rateDisplay": "5.000 đ/kg (chỉ phần dung dịch HCFC nếu có)",
+      "baseRateValue": 5000,
+      "baseRateDisplay": "5.000 đ/kg",
+      "legalBasis": ["579/2018/UBTVQH14", "57/2010/QH12", "152/2011/TT-BTC"],
+      "scopeConditionVi": "Biểu thuế gắn cờ MT, nhưng Mục III NQ 579/2018/UBTVQH14 CHỈ thu 5.000 đ/kg đối với dung dịch HCFC và dung dịch HCFC có trong hỗn hợp (tính theo hàm lượng dung dịch HCFC trong hỗn hợp nếu có). Các hỗn hợp chỉ chứa HFC hoặc chất khác không chứa dung dịch HCFC thì KHÔNG thuộc diện chịu thuế BVMT.",
+      "prefixes": ["3827"]
+    },
+    "THUOC_HAN_CHE_SU_DUNG": {
+      "category": "THUOC_HAN_CHE_SU_DUNG",
+      "labelVi": "Chế phẩm 3808 / bảo quản gỗ 3405 (chỉ thu nếu thuộc danh mục hạn chế sử dụng)",
+      "status": "CO_DIEU_KIEN",
+      "rateValue": null,
+      "unit": "kg",
+      "rateDisplay": "500 đ/kg (diệt cỏ) hoặc 1.000 đ/kg (trừ mối, bảo quản lâm sản, khử trùng kho) — chỉ loại hạn chế sử dụng",
+      "legalBasis": ["579/2018/UBTVQH14", "57/2010/QH12", "152/2011/TT-BTC"],
+      "scopeConditionVi": "Biểu thuế gắn cờ MT, nhưng Mục V–VIII và Phụ lục NQ 579/2018/UBTVQH14 CHỈ đánh thuế BVMT đối với sản phẩm thuộc danh mục hạn chế sử dụng: (V) thuốc diệt cỏ hạn chế sử dụng 500 đ/kg; (VI) thuốc trừ mối hạn chế sử dụng (PMC 90 DP, PMs 100 CP) 1.000 đ/kg; (VII) thuốc bảo quản lâm sản hạn chế sử dụng (XM5 100 bột, LN5 90 bột) 1.000 đ/kg; (VIII) thuốc khử trùng kho hạn chế sử dụng (Aluminium Phosphide, Magnesium phosphide, Methyl Bromide theo Phụ lục) 1.000 đ/kg. Chế phẩm thông thường ngoài danh mục hạn chế sử dụng thì KHÔNG chịu thuế BVMT.",
+      "prefixes": ["3808", "3405"]
+    }
+  }
+}
