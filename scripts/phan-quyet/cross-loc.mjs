@@ -427,7 +427,7 @@ export function boCauBenXin(van, giuDau = 0) {
   }
   { const r = cheTenDaHoc(s, giuDau, tenCum); s = r.ra; dem += r.dem; }
   // Dọn dấu sau khi bỏ tên: ",," / "[bên xin].)" / chỗ che dính chữ ("2007.[bên xin] you", "ruling.[bên xin]At").
-  s = s.replace(/,\s*,/g, ',').replace(/\[bên xin\]\.\)/g, '[bên xin])').replace(/(?<=[\w.])\[bên xin\]/g, ' [bên xin]').replace(/\[bên xin\](?=[A-Za-z])/g, '[bên xin] ');
+  s = s.replace(/,\s*,/g, ',').replace(/\b(filed|submitted|amended|initiated|issued),\s+(?=on\s+[A-Z][a-z]+\s+\d)/g, '$1 ').replace(/\[bên xin\]\.\)/g, '[bên xin])').replace(/(?<=[\w.])\[bên xin\]/g, ' [bên xin]').replace(/\[bên xin\](?=[A-Za-z])/g, '[bên xin] ');
   return { ra: s, dem };
 }
 // "[bên xin], LLP" / "[bên xin] Inc. manufactures" → bỏ hậu tố công ty còn sót sau chỗ che; giữ dấu chấm nếu đó là hết câu.
