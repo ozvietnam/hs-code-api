@@ -442,6 +442,28 @@ ca('vòng 18 (mac-agy vòng 11 sau 84449dab): NIS <số> <Tên>, "meeting with y
   { const r = boCauBenXin('RE: x This letter is in reply to your request that you submitted on behalf of counsel on behalf of Goodman Global Holdings, Inc. (hereinafter also referred to as “GGH”). GGH contends that it is a part.', 6).ra; can(!/GGH|Goodman/.test(r), r); }
   { const v = thuR('N999205', 'In your letter you requested a ruling. See Texas Instruments Inc. v., 681 F.2d 778 (C.C.P.A. 1982).').van; can(/Texas Instruments Inc\. v\., 681 F\.2d/.test(v), v.slice(0, 300)); }
 });
+ca('vòng 19 (mac-agy vòng 12 sau 2f2a1c5e): tên có chữ thường / hậu tố ngoại (A.S., d.o.o., inc., LTD, L.P.), dấu chấm trong ngoặc tên tắt, "Front of the House", "referred to herein as" mồ côi, tên đã học + website / literature', () => {
+  const thuR = (id, text, subject = 'The tariff classification of a part') => locMot({ rulingNumber: id, subject, tariffs: '8504.31.4000', text: `RE: ${subject} ${text} ${'The item is a part of a machine. '.repeat(8)}` }).banGhi;
+  for (const [id, tx, re] of [
+    ['N999301', 'In your letter dated October 7, 2020, on behalf of your client, Onem Gida Sanayi ve Ticaret A.S., you requested a tariff classification ruling.', /Onem|Ticaret|A\.S/],
+    ['N999302', 'In your letter dated, June 19, 2014, on behalf of your client, Minerva textiles LTD, you requested a classification ruling.', /Minerva|textiles LTD/],
+    ['N999303', 'In your letter dated March 19, 2007 on behalf of MeadWestvaco Calmar, inc., you requested a tariff classification ruling.', /Calmar|inc\./],
+    ['N999304', 'In your letter dated May 19, 2015, on behalf of BG Boatguard d.o.o., you requested a tariff classification ruling.', /Boatguard|d\.o\.o/],
+    ['N999305', 'In your letter dated April 17, 2007, you requested a tariff classification ruling on behalf of your client, ept automotive, L.P. The merchandise is a connector.', /\bept\b|automotive, L\.P/],
+    ['H999306', 'This AFR was timely filed on June 27, 2018, by Seko Customs Brokerage, Inc., on behalf of U.S. Weights Inc. (“U.S. Weights” or “Protestant”), regarding belts. The U.S. Weight website shows the belts.', /Weights?”|Weight website|or “Protestant”\)/],
+    ['H999307', 'The AFR was timely filed on July 20, 2021, by Front of the House (“FOH Inc.” or “Protestant”). FOH is a brand. See the Front of the House website.', /FOH|Front of the House/],
+    ['H999308', 'This request for reconsideration was filed on behalf of your client, Sanko Tekstil Isletmeleri San. Ve Tic. A.S. (“Sanko” or “Requestor”). Sanko states that the pants are woven.', /Sanko|A\.S\./],
+    ['H999309', 'This is in response to your letter in which you appeal HQ H289652 on behalf of Vecoplan Maschinenfabrik GmbH & Co. KG. (“Vecoplan” or “protestant”). On the Vecoplan website, the machines are shredders. Vecoplan product literature indicates a patent.', /Vecoplan/],
+  ]) { const v = thuR(id, tx).van; can(!re.test(v), `${id}: ${v.slice(0, 360)}`); }
+  { const r = boCauBenXin('RE: x This letter replies to your request for a ruling pursuant to 19 CFR 177.2 referred to herein as “AMI”) on October 31, 2022. The AFR was filed referred to herein as “Protestant”) on July 20, 2017. The lamp (also referred to herein as “THL”) is halogen.', 6).ra;
+    can(!/AMI|referred to herein as “Protestant”/.test(r) && /\(also referred to herein as “THL”\)/.test(r), r); }
+  // không che nhầm / không nuốt câu sau: viết tắt có chấm giữa câu, ngoặc tên không ngoặc kép, hậu tố "s.r.o." cuối tên
+  for (const [id, tx, giu] of [
+    ['N999310', 'In your letter you requested a ruling. ' + 'The pistol emits a laser. '.repeat(20) + 'It registers on software programs like L.A.S.R. The rate is free. Chemicals are listed by C.A.S. registry number and C.A.S. No. 3380-34-5.', /programs like L\.A\.S\.R\. The rate is free\. Chemicals are listed by C\.A\.S\. registry number and C\.A\.S\. No\. 3380-34-5/],
+    ['N999311', 'In your letter dated January 21, 2026, you requested a tariff classification ruling on behalf of your client, PARTICLE s.r.o. We referred the information to our laboratory.', /ruling\. We referred the information/],
+    ['N999312', 'In your letter dated November 26, 2014, you requested a tariff classification ruling on behalf of your client Keyence Corporation of America (Keyence.) The prospective importation is a light.', /The prospective importation is a light/],
+  ]) { const v = thuR(id, tx).van; can(giu.test(v) && !/PARTICLE|Keyence/.test(v), `${id}: ${v.slice(0, 420)}`); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -464,7 +486,7 @@ ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', ()
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
   // mac-agy vòng 11: "for A.B.C. " lặp từng làm RE_MOC_MENH_DE treo (hai nhánh cùng khớp một dấu chấm); thêm các mẫu mới của vòng 17
-  for (const m of ['for A.B.C. ', 'for M.Z. Berger & Co. ', 'representatives of Acme Corp, John Smith and ', 'at the bequest of Alston & Bird ', 'Distributed by Acme Foods Inc ', 'Acme Manufacturing Company’s (“Acme”) ', '[bên xin], d/b/a Trux Accessories of Laval, ', 'on behalf of Beads by the Dozen ', 'NIS 361 Margaret ', 'Import Specialists Linda M. Hackett and ', '[bên xin] 433 Hackensack Ave, Hackensack, ', 'referred to as “GGH” ']) {
+  for (const m of ['for A.B.C. ', 'for M.Z. Berger & Co. ', 'representatives of Acme Corp, John Smith and ', 'at the bequest of Alston & Bird ', 'Distributed by Acme Foods Inc ', 'Acme Manufacturing Company’s (“Acme”) ', '[bên xin], d/b/a Trux Accessories of Laval, ', 'on behalf of Beads by the Dozen ', 'NIS 361 Margaret ', 'Import Specialists Linda M. Hackett and ', '[bên xin] 433 Hackensack Ave, Hackensack, ', 'referred to as “GGH” ', 'on behalf of your client, Onem Gida Sanayi ve Ticaret ', 'on behalf of U.S. Weights Inc. (“U.S. ', 'Vecoplan website ']) {
     const s = `RE: x ${m.repeat(Math.ceil(40000 / m.split(' ').length))}`;
     const t0 = Date.now(); boCauBenXin(s, 6); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
