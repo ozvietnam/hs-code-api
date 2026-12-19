@@ -81,6 +81,9 @@ function napMoDun() {
     hd: require(path.join(GOC, 'lib', 'hop-dong-cau-hoi.js')),
     noiGhepChuoi: require(path.join(GOC, 'lib', 'tri-thuc', 'noi-ghep-chuoi.js')),
     docTraLoi: require(path.join(GOC, 'lib', 'doc-tra-loi-bo-sung.js')),
+    timTruoc: require(path.join(GOC, 'lib', 'tim-truoc.js')),
+    pn6VatLieuTroi: require(path.join(GOC, 'lib', 'pn6-vat-lieu-troi.js')),
+    kiemTruocChot: require(path.join(GOC, 'lib', 'kiem-truoc-chot.js')),
   };
   return _mods;
 }
@@ -267,6 +270,39 @@ function kiemTax(ca, M) {
 async function kiemSearch(ca, M) {
   const { dauVao = {}, dieuKienDat = {} } = ca;
   const loi = [];
+  if (dauVao.mode === 'tim_truoc_pn6') {
+    const prevEnv = {
+      HS_TIM_TRUOC: process.env.HS_TIM_TRUOC,
+      HS_TIEN_XU_LY: process.env.HS_TIEN_XU_LY,
+      HS_PN6_VAT_LIEU_TROI: process.env.HS_PN6_VAT_LIEU_TROI,
+    };
+    let kqTim = null;
+    try {
+      process.env.HS_TIM_TRUOC = 'on';
+      process.env.HS_TIEN_XU_LY = dauVao.tienXuLy ? 'on' : 'off';
+      process.env.HS_PN6_VAT_LIEU_TROI = 'on';
+      kqTim = await M.timTruoc.timTruoc(dauVao.raw || {});
+    } finally {
+      for (const [k, v] of Object.entries(prevEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+    const pn6List = kqTim?.tomTat?.pn6?.[dauVao.heading4] || [];
+    const goiY = M.pn6VatLieuTroi.goiYPn6TheoVatLieu(dauVao.heading4, dauVao.raw || {}).map((x) => x.pn6);
+    const hop = [...new Set([...pn6List, ...goiY])];
+    for (const p of dieuKienDat.mustIncludePn6 || []) {
+      if (!hop.includes(p)) loi.push(`pn6[${dauVao.heading4}] thiếu ${p} (nhận [${hop.join(', ')}])`);
+    }
+    for (const p of dieuKienDat.mustNotIncludePn6 || []) {
+      if (pn6List.includes(p) || goiY.includes(p)) loi.push(`pn6[${dauVao.heading4}] vẫn lẫn ${p}`);
+    }
+    if (dauVao.contradictCondition) {
+      const checked = M.kiemTruocChot.kiemDieuKien([dauVao.contradictCondition], dauVao.topHs || '39232990');
+      if (checked[0]?.status === 'MET') loi.push('kiemDieuKien vẫn giữ MET cho điều kiện mâu thuẫn bằng chứng vật liệu trội');
+    }
+    return loi;
+  }
   const res = await goiHandlerGet(M.searchHandler, '/api/search', {
     q: dauVao.q,
     limit: String(dauVao.limit ?? 15),
