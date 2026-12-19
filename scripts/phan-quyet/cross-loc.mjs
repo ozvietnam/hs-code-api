@@ -197,7 +197,7 @@ export function cacMaPhanLoai(tariffs) {
 // Tiêu đề (subject) CROSS cũ hay dính khối người nhận: "…from ChinaMr. Fred Z…IGM Resins USA, Inc.3300 Westinghouse Blvd.Charlotte, NC 28273",
 // "…; Article 509Daniel E. Waltz…LLP2550 M Street NWWashington, D.C. 20037", "…from Finland Ms. Jane Roe BDG…". Cắt trước khối đó;
 // còn dấu địa chỉ thì lấy lại tiêu đề từ dòng "RE:" của văn bản đã lọc; vẫn bẩn thì để rỗng.
-const RE_CAT_TIEU_DE = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)|(?<=\d)(?=[A-Z][a-z]+\s[A-Z])|\[tên\]|\[bên xin\]/;
+const RE_CAT_TIEU_DE = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)|(?<=Article 509)(?=[A-Z])|\[tên\]|\[bên xin\]/;
 const RE_DIA_CHI_TIEU_DE = new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b|\\b(?:Mr|Ms|Mrs|Miss)\\.\\s+[A-Z]`);
 function catTieuDe(chu) {
   let s = String(chu || '').replace(/\s+/g, ' ').trim();
@@ -206,7 +206,7 @@ function catTieuDe(chu) {
 }
 export function lamTieuDe(subject, vanDaLoc) {
   const dau = catTieuDe(cheNguoi(catTieuDe(subject)).ra);
-  if (dau && !RE_DIA_CHI_TIEU_DE.test(dau)) return dau;
+  if (dau && /^[A-Z0-9"“‘']/.test(dau) && !RE_DIA_CHI_TIEU_DE.test(dau)) return dau; // "eived in this office…" (tiêu đề là thân thư cụt) → lấy từ RE:
   const re = /^RE:\s*(.{10,400}?)(?=\s(?:In your|Dear|This (?:replaces|is in response)|Your (?:letter|request))|$)/.exec(String(vanDaLoc || ''));
   const tuVan = re ? catTieuDe(re[1]) : '';
   return tuVan && !RE_DIA_CHI_TIEU_DE.test(tuVan) ? tuVan : '';

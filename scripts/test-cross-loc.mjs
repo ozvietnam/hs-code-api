@@ -198,6 +198,8 @@ ca('vòng 8: tiêu đề cắt khối người nhận dính liền (Mr./Ms., "Ar
     ['In your letter dated May 21, 2007, you requested a ruling on behalf of Acme Inc.', 'The tariff classification of widgets from China'],
     ['The tariff classification of Investigational Drug BI 10773 in bulk form, from Germany', 'The tariff classification of Investigational Drug BI 10773 in bulk form, from Germany'],
     ['The tariff classification of a 4Kids toy and 3M tape', 'The tariff classification of a 4Kids toy and 3M tape'],
+    ['The tariff classification of an 18Volt Cordless Drill and a 1Point Lift System from China', 'The tariff classification of an 18Volt Cordless Drill and a 1Point Lift System from China'],
+    ['eived in this office May 13, 2008, on behalf of Smiffys, you requested a ruling.', 'The tariff classification of widgets from China'],
   ];
   for (const [vao, mong] of cs) { const r = lamTieuDe(vao, V); can(r === mong, `${vao.slice(0, 40)} -> ${r}`); }
   can(lamTieuDe('Acme Inc.12 Main StreetBoston, MA 02110', 'RE: x Mr. John Roe, Boston, MA 02110 Dear') === '', 'bẩn cả hai nguồn phải rỗng');
