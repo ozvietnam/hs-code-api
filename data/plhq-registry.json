@@ -6,9 +6,9 @@
  "license": "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
  "schemaVersion": "1.10.0",
  "lopDuLieu": "LUAT",
- "registryVersion": "2026-12-17",
- "syncedAt": "2026-12-17",
- "total": 3574,
+ "registryVersion": "2026-12-19",
+ "syncedAt": "2026-12-19",
+ "total": 3583,
  "documents": [
   {
    "id": "vb:01-2009-tt-bkhcn",
@@ -6084,6 +6084,15 @@
       "so_hieu": "102/2020/NĐ-CP",
       "tu_ngay": "2024-11-15"
      }
+    ],
+    "duoc_huong_dan_boi": [
+     {
+      "tu": "65/2026/TT-BNNMT",
+      "quan_he": "huong_dan",
+      "so_hieu": "102/2020/NĐ-CP",
+      "pham_vi": "Quy định chi tiết khoản 5 Điều 13 Nghị định 102/2020/NĐ-CP về Hệ thống bảo đảm gỗ hợp pháp Việt Nam (VNTLAS)",
+      "can_cu": "Khoản 3 Điều 1 Thông tư 65/2026/TT-BNNMT"
+     }
     ]
    },
    "nguonA": [
@@ -7784,7 +7793,7 @@
   },
   {
    "id": "vb:107-2016-qh13",
-   "van": "1a9ed4768aa6362750295a908b63fac6c39c608c1fdef7755aca5ba158671bb6",
+   "van": "04f5b4a499c59aaaa9345dfcfd0425b91180edc990a3c32f32d76720035baf2b",
    "soHieu": "107/2016/QH13",
    "soHieuKhac": [],
    "ten": "Luật Thuế xuất khẩu, thuế nhập khẩu",
@@ -7801,6 +7810,11 @@
     "duoc_huong_dan_boi": [
      {
       "tu": "01/2025/QĐ-TTg",
+      "quan_he": "huong_dan",
+      "so_hieu": "107/2016/QH13"
+     },
+     {
+      "tu": "125/2017/NĐ-CP",
       "quan_he": "huong_dan",
       "so_hieu": "107/2016/QH13"
      },
@@ -14952,7 +14966,18 @@
    "nhanh": [
     "thue/bieu-thue"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "bi_thay_the_boi": [
+     {
+      "tu": "26/2023/NĐ-CP",
+      "quan_he": "thay_the",
+      "so_hieu": "122/2016/NĐ-CP",
+      "pham_vi": "toàn bộ",
+      "tu_ngay": "2023-07-15",
+      "can_cu": "Khoản 2 Điều 12 Nghị định 26/2023/NĐ-CP"
+     }
+    ]
+   },
    "nguonA": [
     "https://vanban.chinhphu.vn/?pageid=27160&docid=186238",
     "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/09/122.signed.pdf"
@@ -15890,6 +15915,57 @@
    "slug": "124-tb-chq-2025"
   },
   {
+   "id": "vb:125-2017-nd-cp",
+   "van": "01251c4b35841c4249ecfefd4e3bb3268d3a8057cd63da9d3b07d087ddd56303",
+   "soHieu": "125/2017/NĐ-CP",
+   "soHieuKhac": [],
+   "ten": "Sửa đổi, bổ sung một số điều của Nghị định số 122/2016/NĐ-CP ngày 01 tháng 9 năm 2016 của Chính phủ về Biểu thuế xuất khẩu, Biểu thuế nhập khẩu ưu đãi, Danh mục hàng hóa và mức thuế tuyệt đối, thuế hỗn hợp, thuế nhập khẩu ngoài hạn ngạch thuế quan",
+   "loai": "NGHI_DINH",
+   "coQuan": "CP",
+   "ngayBanHanh": "2017-11-16",
+   "hieuLucTu": "2018-01-01",
+   "hetHieuLucTu": "2023-07-15",
+   "tinhTrang": "HET_HIEU_LUC",
+   "nhanh": [
+    "thue/bieu-thue",
+    "thue/bieu-thue-xnk"
+   ],
+   "quanHeNguoc": {
+    "bi_bai_bo_boi": [
+     {
+      "tu": "26/2023/NĐ-CP",
+      "quan_he": "bai_bo",
+      "so_hieu": "125/2017/NĐ-CP",
+      "pham_vi": "toàn bộ",
+      "tu_ngay": "2023-07-15",
+      "can_cu": "Khoản 2 Điều 12 Nghị định 26/2023/NĐ-CP"
+     }
+    ],
+    "bi_sua_doi_boi": [
+     {
+      "tu": "57/2020/NĐ-CP",
+      "quan_he": "sua_doi",
+      "so_hieu": "125/2017/NĐ-CP",
+      "pham_vi": "một số điều",
+      "tu_ngay": "2020-07-10",
+      "can_cu": "Điều 2 Nghị định 57/2020/NĐ-CP"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=192060",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/11/nd-125.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-17",
+    "chan": null
+   },
+   "slug": "125-2017-nd-cp"
+  },
+  {
    "id": "vb:125-2020-nd-cp",
    "van": "41ce195912ece297fc700f5fe09d27468cd95e90d120f402fadb86d7bc95bd9a",
    "soHieu": "125/2020/NĐ-CP",
@@ -16009,6 +16085,38 @@
     "chan": null
    },
    "slug": "125-2026-tt-bca"
+  },
+  {
+   "id": "vb:125-2026-vbhn-tt-bnnmt",
+   "van": "43b557d493802d2727bcfac541da7c54bc8809cf3a0ed20b38601ddd2a7d335a",
+   "soHieu": "125/2026/VBHN-TT-BNNMT",
+   "soHieuKhac": [
+    "125/VBHN-BNNMT",
+    "125/2026/VBHN-BNNMT"
+   ],
+   "ten": "Ban hành Quy chuẩn kỹ thuật quốc gia về keo dán gỗ",
+   "loai": "VAN_BAN_HOP_NHAT",
+   "coQuan": "BNNMT",
+   "ngayBanHanh": "2026-12-17",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bnnmt"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220713",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/125-vbhn-bnnmt.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-18",
+    "chan": null
+   },
+   "slug": "125-2026-vbhn-tt-bnnmt"
   },
   {
    "id": "vb:125-tb-chq-2025",
@@ -21510,6 +21618,38 @@
    "slug": "144-2024-nd-cp"
   },
   {
+   "id": "vb:144-2026-vbhn-tt-bct",
+   "van": "575388144d03f07cc6c3610f439e900d489301a7891765c21716c0561eaa62a1",
+   "soHieu": "144/2026/VBHN-TT-BCT",
+   "soHieuKhac": [
+    "144/VBHN-BCT",
+    "144/2026/VBHN-BCT"
+   ],
+   "ten": "Ban hành Quy chuẩn kỹ thuật quốc gia về chất lượng tiền chất thuốc nổ sử dụng để sản xuất vật liệu nổ công nghiệp",
+   "loai": "VAN_BAN_HOP_NHAT",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-12-15",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220705",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/144-vbhn-bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-18",
+    "chan": null
+   },
+   "slug": "144-2026-vbhn-tt-bct"
+  },
+  {
    "id": "vb:144-tb-tchq-2020",
    "van": "0ed4e23b2dc2e98f29d7b04bd9b9b535fbe758086de1937bccaeeef992fe721d",
    "soHieu": "144/TB-TCHQ/2020",
@@ -21690,6 +21830,38 @@
     "chan": null
    },
    "slug": "1449-tb-tchq-2018"
+  },
+  {
+   "id": "vb:145-2026-vbhn-tt-bct",
+   "van": "e23b4b04c679b10943823de027d456237a838e2230e67c8fddb5c46da9c5bb6e",
+   "soHieu": "145/2026/VBHN-TT-BCT",
+   "soHieuKhac": [
+    "145/VBHN-BCT",
+    "145/2026/VBHN-BCT"
+   ],
+   "ten": "Ban hành Quy chuẩn kỹ thuật quốc gia về giới hạn hàm lượng chì trong sơn",
+   "loai": "VAN_BAN_HOP_NHAT",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2026-12-15",
+   "hieuLucTu": null,
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220706",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/145-vbhn-bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-18",
+    "chan": null
+   },
+   "slug": "145-2026-vbhn-tt-bct"
   },
   {
    "id": "vb:1455-tb-tchq-2021",
@@ -21881,6 +22053,12 @@
    ],
    "quanHeNguoc": {
     "duoc_huong_dan_boi": [
+     {
+      "tu": "63/2026/TT-BNNMT",
+      "quan_he": "huong_dan",
+      "so_hieu": "146/2025/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường (bao gồm Luật Lâm nghiệp)"
+     },
      {
       "tu": "64/2026/TT-BNNMT",
       "quan_he": "huong_dan",
@@ -25740,6 +25918,12 @@
       "tu": "128/2026/NĐ-CP",
       "quan_he": "huong_dan",
       "so_hieu": "16/2023/QH15"
+     },
+     {
+      "tu": "63/2026/TT-BNNMT",
+      "quan_he": "huong_dan",
+      "so_hieu": "16/2023/QH15",
+      "pham_vi": "Luật sửa đổi, bổ sung một số điều của Luật Lâm nghiệp (số 16/2017/QH14)"
      },
      {
       "tu": "85/2024/NĐ-CP",
@@ -36098,6 +36282,45 @@
    "slug": "193-2025-nd-cp"
   },
   {
+   "id": "vb:193-qd-bct-2021",
+   "van": "3f45f2462096745678c1e0923cf670ce58ece183bf7f5bb13bae065af9706da6",
+   "soHieu": "193/QĐ-BCT",
+   "soHieuKhac": [],
+   "ten": "Đính chính các Quy chuẩn kỹ thuật quốc gia ban hành kèm theo Thông tư số 45/2020/TT-BCT, Thông tư số 46/2020/TT-BCT, Thông tư số 47/2020/TT-BCT, Thông tư số 48/2020/TT-BCT, Thông tư số 49/2020/TT-BCT, Thông tư số 50/2020/TT-BCT",
+   "loai": "QUYET_DINH",
+   "coQuan": "BCT",
+   "ngayBanHanh": "2021-01-21",
+   "hieuLucTu": "2021-01-21",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bct"
+   ],
+   "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "144/2026/VBHN-TT-BCT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "193/QĐ-BCT",
+      "tu_ngay": "2026-12-15",
+      "pham_vi": "Đính chính số quy chuẩn QCVN 04:2020/BCT thành QCVN 04A:2020/BCT (hiệu lực từ 21-01-2021)"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=202542",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/01/193bct.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-19",
+    "chan": null
+   },
+   "slug": "193-qd-bct-2021"
+  },
+  {
    "id": "vb:1930-tb-tchq-2020",
    "van": "eec141f72f1b4f73929e5bc7d5a071567ecb0b8f53851560aa24229af07f431d",
    "soHieu": "1930/TB-TCHQ/2020",
@@ -43747,6 +43970,63 @@
     "chan": null
    },
    "slug": "22-2023-qh15"
+  },
+  {
+   "id": "vb:22-2023-tt-bnnptnt",
+   "van": "303e6a8e917085cfd46d9b51da4f19e899ac5d80b68d0b448c6520304e530e8c",
+   "soHieu": "22/2023/TT-BNNPTNT",
+   "soHieuKhac": [],
+   "ten": "Sửa đổi, bổ sung một số điều của các Thông tư trong lĩnh vực lâm nghiệp",
+   "loai": "THONG_TU",
+   "coQuan": "BNNPTNT",
+   "ngayBanHanh": "2023-12-15",
+   "hieuLucTu": "2024-02-01",
+   "hetHieuLucTu": "2027-01-15",
+   "tinhTrang": "HET_HIEU_LUC_MOT_PHAN",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bnnmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "125/2026/VBHN-TT-BNNMT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "22/2023/TT-BNNPTNT",
+      "tu_ngay": "2026-12-17",
+      "pham_vi": "Sửa đổi, bổ sung một số điều của các Thông tư trong lĩnh vực lâm nghiệp (hiệu lực từ 01-02-2024)"
+     }
+    ],
+    "bi_bai_bo_boi": [
+     {
+      "tu": "26/2025/TT-BNNMT",
+      "quan_he": "bai_bo",
+      "so_hieu": "22/2023/TT-BNNPTNT",
+      "pham_vi": "Khoản 2 Điều 33 bãi bỏ Điều 13 từ 16-05-2026; điểm c khoản 3 Điều 33 bãi bỏ Điều 2 và Điều 12 từ 01-07-2025",
+      "tu_ngay": "2025-07-01",
+      "can_cu": "Khoản 2 và điểm c khoản 3 Điều 33 Thông tư 26/2025/TT-BNNMT"
+     },
+     {
+      "tu": "63/2026/TT-BNNMT",
+      "quan_he": "bai_bo",
+      "so_hieu": "22/2023/TT-BNNPTNT",
+      "pham_vi": "Bãi bỏ toàn bộ Thông tư 22/2023/TT-BNNPTNT kể từ ngày 15-01-2027",
+      "tu_ngay": "2027-01-15",
+      "can_cu": "Điểm b khoản 2 Điều 21 Thông tư 63/2026/TT-BNNMT"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=209433",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/22-bnnptnt.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-19",
+    "chan": null
+   },
+   "slug": "22-2023-tt-bnnptnt"
   },
   {
    "id": "vb:22-2026-nd-cp",
@@ -51718,6 +51998,16 @@
     "kiem-tra-chuyen-nganh/bnnmt"
    ],
    "quanHeNguoc": {
+    "bi_sua_doi_boi": [
+     {
+      "tu": "22/2023/TT-BNNPTNT",
+      "quan_he": "sua_doi",
+      "so_hieu": "26/2022/TT-BNNPTNT",
+      "pham_vi": "Điều 2 sửa đổi, bổ sung một số điều và Phụ lục III Thông tư 26/2022/TT-BNNPTNT về quản lý, truy xuất nguồn gốc lâm sản (đã hết hiệu lực từ 01-07-2025 theo điểm c khoản 3 Điều 33 Thông tư 26/2025/TT-BNNMT)",
+      "tu_ngay": "2024-02-01",
+      "can_cu": "Điều 2 và Điều 14 Thông tư 22/2023/TT-BNNPTNT"
+     }
+    ],
     "bi_thay_the_boi": [
      {
       "tu": "26/2025/TT-BNNMT",
@@ -51743,7 +52033,7 @@
   },
   {
    "id": "vb:26-2023-nd-cp",
-   "van": "3ccd14345f7aa231c5d7ab743afe621ee45b869bcfe6f33ad89a43836eabc0b9",
+   "van": "1de432d35d7dc6702c1241e3120417f97266e88be792a2ce6af1233c91207655",
    "soHieu": "26/2023/NĐ-CP",
    "soHieuKhac": [],
    "ten": "Biểu thuế xuất khẩu, Biểu thuế nhập khẩu ưu đãi, Danh mục hàng hoá và mức thuế tuyệt đối, thuế hỗn hợp, thuế nhập khẩu ngoài hạn ngạch thuế quan",
@@ -51911,7 +52201,7 @@
   },
   {
    "id": "vb:26-2025-tt-bnnmt",
-   "van": "6c12c1e461ed23dc2e77344f438082450d56c26cbedd8e63b828b52e351e62cb",
+   "van": "b9a7e8566c54af8de9db90ee28e12040be8cd85dd61deef15f759c3c4cd22e1e",
    "soHieu": "26/2025/TT-BNNMT",
    "soHieuKhac": [
     "26/2025/TT-BNNPTNT"
@@ -51921,7 +52211,7 @@
    "coQuan": "BNNMT",
    "ngayBanHanh": "2025-06-24",
    "hieuLucTu": "2025-07-01",
-   "hetHieuLucTu": null,
+   "hetHieuLucTu": "2027-01-15",
    "tinhTrang": "CON_HIEU_LUC",
    "nhanh": [
     "kiem-tra-chuyen-nganh/bnnmt"
@@ -51932,6 +52222,16 @@
       "tu": "04/VBHN-BNNMT",
       "quan_he": "hop_nhat",
       "so_hieu": "26/2025/TT-BNNMT"
+     }
+    ],
+    "bi_thay_the_boi": [
+     {
+      "tu": "65/2026/TT-BNNMT",
+      "quan_he": "thay_the",
+      "so_hieu": "26/2025/TT-BNNMT",
+      "pham_vi": "Thay thế toàn bộ Thông tư 26/2025/TT-BNNMT quy định về quản lý lâm sản; xử lý lâm sản, thủy sản là tài sản được xác lập quyền sở hữu toàn dân",
+      "tu_ngay": "2027-01-15",
+      "can_cu": "Khoản 2 Điều 29 Thông tư 65/2026/TT-BNNMT"
      }
     ]
    },
@@ -51944,7 +52244,7 @@
    "xacMinh": {
     "muc": "NGUON_A",
     "hieuLucDaDoiChieu": true,
-    "ngay": "2026-11-14",
+    "ngay": "2026-12-19",
     "chan": null
    },
    "slug": "26-2025-tt-bnnmt"
@@ -56336,6 +56636,16 @@
     "kiem-tra-chuyen-nganh/bnnmt"
    ],
    "quanHeNguoc": {
+    "bi_sua_doi_boi": [
+     {
+      "tu": "22/2023/TT-BNNPTNT",
+      "quan_he": "sua_doi",
+      "so_hieu": "29/2019/TT-BNN",
+      "pham_vi": "Điều 12 sửa đổi, bổ sung một số điều Thông tư 29/2019/TT-BNN quy định xử lý động vật rừng là tang vật, vật chứng (đã hết hiệu lực từ 01-07-2025 theo điểm c khoản 3 Điều 33 Thông tư 26/2025/TT-BNNMT)",
+      "tu_ngay": "2024-02-01",
+      "can_cu": "Điều 12 và Điều 14 Thông tư 22/2023/TT-BNNPTNT"
+     }
+    ],
     "bi_bai_bo_boi": [
      {
       "tu": "26/2025/TT-BNNMT",
@@ -65452,7 +65762,24 @@
    "nhanh": [
     "kiem-tra-chuyen-nganh/bct"
    ],
-   "quanHeNguoc": {},
+   "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "144/2026/VBHN-TT-BCT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "3352/QĐ-BCT",
+      "tu_ngay": "2026-12-15",
+      "pham_vi": "Đính chính lỗi kỹ thuật Sửa đổi 01:2026 QCVN 04A:2020/BCT tại Mục III và Mục V (hiệu lực từ 11-12-2026)"
+     },
+     {
+      "tu": "145/2026/VBHN-TT-BCT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "3352/QĐ-BCT",
+      "tu_ngay": "2026-12-15",
+      "pham_vi": "Đính chính lỗi kỹ thuật Sửa đổi 01:2026 QCVN 08:2020/BCT tại Mục III và Mục VII (hiệu lực từ 11-12-2026)"
+     }
+    ]
+   },
    "nguonA": [
     "https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/quyet-dinh-dinh-chinh-thong-tu-so-36-2026-tt-bct-ngay-30-thang-6-nam-2026-cua-bo-truong-bo-cong-thuong-ban-hanh-sua-doi-.html",
     "https://moit.gov.vn/upload/2005517/20261215/Du_thao_Quyet_dinh_dinh_chinh_TT_36__TT37__trinh_ky__eb8db.pdf",
@@ -68919,6 +69246,15 @@
     "kiem-tra-chuyen-nganh/bct"
    ],
    "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "144/2026/VBHN-TT-BCT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "36/2026/TT-BCT",
+      "tu_ngay": "2026-12-15",
+      "pham_vi": "Ban hành Sửa đổi 01:2026 QCVN 04A:2020/BCT (hiệu lực từ 01-07-2026)"
+     }
+    ],
     "bi_sua_doi_boi": [
      {
       "tu": "3352/QĐ-BCT",
@@ -70677,6 +71013,15 @@
     "kiem-tra-chuyen-nganh/bct"
    ],
    "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "145/2026/VBHN-TT-BCT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "37/2026/TT-BCT",
+      "tu_ngay": "2026-12-15",
+      "pham_vi": "Ban hành Sửa đổi 01:2026 QCVN 08:2020/BCT về giới hạn hàm lượng chì trong sơn (hiệu lực từ 01-07-2026)"
+     }
+    ],
     "bi_sua_doi_boi": [
      {
       "tu": "3352/QĐ-BCT",
@@ -76750,14 +77095,14 @@
   },
   {
    "id": "vb:41-2013-qh13",
-   "van": "e35c9b7c22833017f42b952415bde69f11b8edee642feea4d9e08cc1ad20ff84",
+   "van": "379816318da0cf633ca6502b8932ea5fccbdf28dc3e4833878de8315ee23c231",
    "soHieu": "41/2013/QH13",
    "soHieuKhac": [],
    "ten": "Luật Bảo vệ và kiểm dịch thực vật",
    "loai": "LUAT",
    "coQuan": "QH",
    "ngayBanHanh": "2013-11-25",
-   "hieuLucTu": "2014-01-01",
+   "hieuLucTu": "2015-01-01",
    "hetHieuLucTu": null,
    "tinhTrang": "HET_HIEU_LUC_MOT_PHAN",
    "nhanh": [
@@ -81291,7 +81636,7 @@
       "quan_he": "thay_the",
       "so_hieu": "45/2005/QH11",
       "tu_ngay": "2016-09-01",
-      "can_cu": "Điều 4 Luật 107/2016/QH13 (quy định chuyển tiếp — Luật 45/2005/QH11 hết hiệu lực từ 01/09/2016)"
+      "can_cu": "Khoản 2 Điều 20 Luật 107/2016/QH13 (Luật 45/2005/QH11 hết hiệu lực từ 01/09/2016)"
      }
     ]
    },
@@ -84920,6 +85265,37 @@
     "chan": null
    },
    "slug": "49-2025-tt-bct"
+  },
+  {
+   "id": "vb:49-2026-nq-cp",
+   "van": "0472a7f2951db7604d65e60de1b269e94ce7c8aea9a9cf977dd74bddcc42fb61",
+   "soHieu": "49/2026/NQ-CP",
+   "soHieuKhac": [],
+   "ten": "Về tháo gỡ khó khăn, vướng mắc về cửa khẩu đối với hàng hóa phục vụ các dự án đầu tư và hàng hóa là sản phẩm đầu ra của các dự án đầu tư của nhà đầu tư Việt Nam tại Lào",
+   "loai": "NGHI_QUYET",
+   "coQuan": "CP",
+   "ngayBanHanh": "2026-12-16",
+   "hieuLucTu": "2026-12-16",
+   "hetHieuLucTu": "2031-12-16",
+   "tinhTrang": "CON_HIEU_LUC",
+   "nhanh": [
+    "hai-quan/kiem-tra-giam-sat",
+    "hai-quan/thu-tuc",
+    "quan-ly-ngoai-thuong/bien-gioi"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220693",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/49_2026_nq-cp_16122026-signed.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-18",
+    "chan": null
+   },
+   "slug": "49-2026-nq-cp"
   },
   {
    "id": "vb:49-2026-tt-bnnmt",
@@ -92196,7 +92572,7 @@
   },
   {
    "id": "vb:57-2020-nd-cp",
-   "van": "82c12a8fe7ef8c764d9bd5680f6b5c079f7136709919cb497616cc6c46f1efa3",
+   "van": "212f6d7527e0af2ec404e2bc221ba0e409d2196fad762abe57fe25c6304b8686",
    "soHieu": "57/2020/NĐ-CP",
    "soHieuKhac": [],
    "ten": "Sửa đổi, bổ sung một số điều của Nghị định số 122/2016/NĐ-CP ngày 01 tháng 9 năm 2016 của Chính phủ về Biểu thuế xuất khẩu, Biểu thuế nhập khẩu ưu đãi, Danh mục hàng hóa và mức thuế tuyệt đối, thuế hỗn hợp, thuế nhập khẩu ngoài hạn ngạch thuế quan và Nghị định số 125/2017/NĐ-CP ngày 16 tháng 11 năm 2017 sửa đổi, bổ sung một số điều của Nghị định số 122/2016/NĐ-CP",
@@ -96513,6 +96889,45 @@
    "slug": "63-2026-tt-bkhcn"
   },
   {
+   "id": "vb:63-2026-tt-bnnmt",
+   "van": "ee1b5ed6742230eb8dd7118fa014a995552d0cc3a7cc364a13c62c01c21fb96c",
+   "soHieu": "63/2026/TT-BNNMT",
+   "soHieuKhac": [],
+   "ten": "Quy định chi tiết một số điều và biện pháp tổ chức thi hành Luật Lâm nghiệp",
+   "loai": "THONG_TU",
+   "coQuan": "BNNMT",
+   "ngayBanHanh": "2026-11-28",
+   "hieuLucTu": "2027-01-15",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CHUA_CO_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bnnmt"
+   ],
+   "quanHeNguoc": {
+    "duoc_hop_nhat_boi": [
+     {
+      "tu": "125/2026/VBHN-TT-BNNMT",
+      "quan_he": "hop_nhat",
+      "so_hieu": "63/2026/TT-BNNMT",
+      "tu_ngay": "2026-12-17",
+      "pham_vi": "Quy định chi tiết một số điều và biện pháp tổ chức thi hành Luật Lâm nghiệp; thay thế tên cơ quan/đơn vị (hiệu lực từ 15-01-2027)"
+     }
+    ]
+   },
+   "nguonA": [
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220463",
+    "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/63-bnnmt.signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-19",
+    "chan": null
+   },
+   "slug": "63-2026-tt-bnnmt"
+  },
+  {
    "id": "vb:630-tb-tchq-2019",
    "van": "3a631d97dc199697cd2f0cca7bd3b6478f8917392877a7ff2197d2c3af56b0ea",
    "soHieu": "630/TB-TCHQ/2019",
@@ -98527,6 +98942,36 @@
     "chan": null
    },
    "slug": "65-2023-nd-cp"
+  },
+  {
+   "id": "vb:65-2026-tt-bnnmt",
+   "van": "361d8e34a8f69c485f28b5692a839c19e71bee4cec746e488ad26cf538f4a94d",
+   "soHieu": "65/2026/TT-BNNMT",
+   "soHieuKhac": [],
+   "ten": "Quy định về quản lý lâm sản; xử lý lâm sản, thủy sản là tài sản được xác lập quyền sở hữu toàn dân",
+   "loai": "THONG_TU",
+   "coQuan": "BNNMT",
+   "ngayBanHanh": "2026-11-28",
+   "hieuLucTu": "2027-01-15",
+   "hetHieuLucTu": null,
+   "tinhTrang": "CHUA_CO_HIEU_LUC",
+   "nhanh": [
+    "kiem-tra-chuyen-nganh/bnnmt"
+   ],
+   "quanHeNguoc": {},
+   "nguonA": [
+    "https://congbao.chinhphu.vn/van-ban/thong-tu-so-65-2026-tt-bnnmt-472091.htm",
+    "https://vanban.chinhphu.vn/?pageid=27160&docid=220514",
+    "https://congbaocdn.chinhphu.vn/180507251028987904/2026/12/18/472091-1797415385_v1_1797589368_signed.pdf"
+   ],
+   "bacNguon": "A",
+   "xacMinh": {
+    "muc": "NGUON_A",
+    "hieuLucDaDoiChieu": true,
+    "ngay": "2026-12-19",
+    "chan": null
+   },
+   "slug": "65-2026-tt-bnnmt"
   },
   {
    "id": "vb:65-tb-tchq-2024",
