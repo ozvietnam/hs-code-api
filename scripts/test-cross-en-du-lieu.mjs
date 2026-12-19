@@ -53,6 +53,9 @@ const MAU_LOT = {
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
   // Vòng 7: chỉ bỏ ĐÚNG cụm tên, nên "on behalf of the importer" (lập luận) còn lại là đúng; lọt = sau mốc còn tên viết hoa chưa che.
   cauBenXin: /\b[Bb]ehalf\s+(?:of|on)\s+(?:(?:your|their|its)\s+clients?,?\s+)?(?!\[|U\.S\.|CBP\b|Customs\b|the\b)[A-Z][a-z]|\b(?:submitted|filed|amended|initiated)\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\s+(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|\[)[A-Z][a-z]|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/, // chỉ xét 2.500 ký tự đầu (phần mở thư)
+  counselFor: /\b[Cc]ounsel\s+for\s+(?!\[|the\b|[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)[A-Z]/, // vòng 8
+  yeuCauNgoac: /[A-Za-z][\w&'’.-]*\s*\(\s*[“"](?:Requestor|Protestant)[”"]/,
+  tenTruocThuTuc: /^(?:RE:\s*)?(?!Request\b|Internal\b|Application\b)[A-Z][^;:]{0,80}?:?\s(?:Request for Internal Advice|Internal Advice Request)\b/, // xét tiêu đề + dòng RE
   ccCuoi: /(?<![\d,.]\s?)\b(?:Cc|CC):\s+[A-Z]|\bSincerely,\s+[A-Z]/, // "1,500 cc: Other" (dung tích) không tính // khối chữ ký / gửi kèm cuối thư HQ
   hangLuat: /\b(?:LLP|L\.L\.P\.|PLLC)(?=[\s,.;)]|$)|,\s*P\.[CA]\.(?=[\s,.;)]|$)|\b[Ll]aw\s+[Oo]ffices?\s+of\s+(?!\[)[A-Z]|\blaw\s+firm\s+of\s+(?!\[)[A-Z]/,
   esqDear: /\bEsq\.?:|\bDear:?\s*\[tên\]/,
@@ -67,7 +70,7 @@ ca('0 mẫu lọt: thư điện tử, danh xưng + tên, điện thoại, tên c
   const dem = {}; const vd = {};
   for (const { r } of banGhi) {
     for (const [k, re] of Object.entries(MAU_LOT)) {
-      if (re.test(k === 'cauBenXin' ? r.van.slice(0, 2500) : r.van)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
+      if (re.test(k === 'cauBenXin' ? r.van.slice(0, 2500) : k === 'tenTruocThuTuc' ? `${r.tieuDe}\n${r.van}` : r.van)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
     }
   }
   can(Object.keys(dem).length === 0, `lọt ${JSON.stringify(dem)} vd ${JSON.stringify(vd)}`);

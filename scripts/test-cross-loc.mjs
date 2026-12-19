@@ -338,6 +338,23 @@ ca('vòng 13 (mac-agy vòng 7): bỏ ĐÚNG cụm tên, giữ mô tả hàng; h�
   can(/“Dear Mom, You’re the Best,” and “Dear Dad, You’re the Best\.”/.test(t) && !/Smith|Sincerely|Gulis|Cc:|Chiu|Grigsby|Liberty/.test(t), t.slice(0, 200) + ' … ' + t.slice(-120));
   { const t0 = Date.now(); for (const k of ['Aa, ', 'Aa and ', 'on behalf of Aa ', 'law firm of Aa, ', 'J.M. ', 'Aa.Bb ', 'issued to NY N123456 and ']) boCauBenXin(`RE: x ${k.repeat(40000)}`, 4); for (const k of ['Dear Mom, ', 'Sincerely, ', 'Cc: ']) lamSachCross(`RE: x ${k.repeat(40000)}`); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
 });
+ca('vòng 14 (mac-agy vòng 8): "counsel for <Tên>", "<Tên> (“Requestor”)", "<Tên> Request for Internal Advice", hậu tố PA / s.r.o, "your subsidiary, X"', () => {
+  const cs = [
+    ['RE: x request for internal advice, initiated by counsel for Zippo Manufacturing Company (“requestor”), pertaining to hand warmers. Counsel for Overgaard argues. In its request, Overgaard identified two entries. The conference between counsel for Briggs and CBP was held. Counsel for the Protestant agreed.',
+      'RE: x request for internal advice, initiated by counsel for [bên xin] (“requestor”), pertaining to hand warmers. Counsel for [bên xin] argues. In its request, [bên xin] identified two entries. The conference between counsel for [bên xin] and CBP was held. Counsel for the Protestant agreed.'],
+    ['RE: x Specifically, Target General Merchandise (“Requestor”) is requesting a change. Target General Merchandise also states it.', 'RE: x Specifically, [bên xin] (“Requestor”) is requesting a change. [bên xin] also states it.'],
+    ['RE: x Protest No. 1, received on December 31, 2020, filed by Sonnenberg & Cummingham, PA, on behalf of [bên xin] or “Big Kahuna”), regarding textiles.', 'RE: x Protest No. 1, received on December 31, 2020, filed, regarding textiles.'],
+    ['RE: x you requested a tariff classification ruling on behalf of [bên xin] subsidiary, GENEWIZ. It is synthesized “in a GENEWIZ lab.”', 'RE: x you requested a tariff classification ruling. It is synthesized “in a [bên xin] lab.”'],
+    ['RE: x you requested a tariff classification ruling on behalf of your client [bên xin] s.r.o. We referred it to the laboratory.', 'RE: x you requested a tariff classification ruling. We referred it to the laboratory.'],
+  ];
+  for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }
+  const V = 'RE: x In your letter';
+  for (const [vao, ra] of [['Target General Merchandise Request for Internal Advice; 19 C.F.R. § 177.11; Classification of plush articles', 'Request for Internal Advice; 19 C.F.R. § 177.11; Classification of plush articles'],
+    ['Internal Advice Request; Classification of panels', 'Internal Advice Request; Classification of panels'], ['Application for Further Review of Protest No. 1; Classification of hinges', 'Application for Further Review of Protest No. 1; Classification of hinges']]) {
+    const t = lamTieuDe(vao, V, []); can(t === ra, `${t} ≠ ${ra}`);
+  }
+  { const t0 = Date.now(); for (const k of ['counsel for Aa ', 'Aa (“Requestor”) ', 'Aa Bb Request for ', 'on behalf of AAAA ']) { boCauBenXin(`RE: x ${k.repeat(40000)}`, 4); lamTieuDe(k.repeat(40000), V, []); } can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
