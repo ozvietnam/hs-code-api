@@ -94,12 +94,16 @@ await ca('ca ngược: tham số số hỏng (OZ_GPU_LUONG=abc) thoát mã 2, kh
   can(r.code === 2 && /OZ_GPU_LUONG/.test(r.out), `${r.code} ${r.out}`);
   let loi = false; try { soDuong('0', 'x', 1); } catch { loi = true; } can(loi, 'số 0 phải lỗi');
 });
-await ca('SIGTERM: không nhận mục mới, chờ mục đang đọc ghi xong, thoát 143', async () => {
+await ca('SIGTERM: thoát 143 NGAY, không ghi mục đang đọc dở; chạy lại đọc đủ, 0 dòng trùng id', async () => {
   const v9 = path.join(tam, 'vao9.jsonl'); const r9 = path.join(tam, 'ra9.jsonl');
   fs.writeFileSync(v9, [9, 9].map((n, k) => JSON.stringify({ id: `CROSS:N9${k}`, nguon: 'CROSS', so: `N9${k}`, hs6: '392490', van: VAN(9) })).join('\n') + '\n');
-  const r = await chayBatDongBo({ vao: v9, ra: r9, ngatSauMs: 600 });
-  const dong = fs.readFileSync(r9, 'utf8').trim().split('\n').filter(Boolean);
-  can(r.code === 143 && dong.length === 1 && JSON.parse(dong[0]).banGhi, `${r.code} ${dong.length} ${r.out}`);
+  const bd = Date.now();
+  const r = await chayBatDongBo({ vao: v9, ra: r9, ngatSauMs: 600 }); // mục 9 trả sau 1,5 giây ⇒ đang bay khi bị ngắt
+  const docDong = () => (fs.existsSync(r9) ? fs.readFileSync(r9, 'utf8').trim().split('\n').filter(Boolean) : []);
+  can(r.code === 143 && docDong().length === 0 && Date.now() - bd < 1400, `${r.code} ${docDong().length} ${Date.now() - bd}ms ${r.out}`);
+  const r2 = await chayBatDongBo({ vao: v9, ra: r9 });
+  const ids = docDong().map((l) => JSON.parse(l).id);
+  can(r2.code === 0 && ids.length === 2 && new Set(ids).size === 2, `${r2.code} ${JSON.stringify(ids)}`);
 });
 await ca('điểm cuối: nhận gốc có hoặc không có /v1', () => {
   can(diemCuoi('http://m:1') === 'http://m:1/v1/chat/completions' && diemCuoi('http://m:1/v1/') === 'http://m:1/v1/chat/completions', 'sai điểm cuối');

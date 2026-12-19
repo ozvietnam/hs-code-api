@@ -362,7 +362,28 @@ await test('8. ADR-0043: ca bi loi mo hinh khong bi ghi nham vao ketQuaJsonl va 
   }
 });
 
-await test('9. ADR-0043: do-hoi-thoai giu nguyen mac dinh (khong gay moc 235/531), ghi thamSoGui vao jsonl/--tong-tu-jsonl va ho tro --cong-gpu-api-chat', async () => {
+await test('9. tong-tu-jsonl tach chotSai: ca co tra loi lech (khach gia mo hinh) va ca khong lech (loi may); cong van chotSai === 0', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tach-chot-sai-'));
+  try {
+    const tep = path.join(tmpDir, 'ket-qua.jsonl');
+    const dong = [
+      { id: 'a', trangThai: 'chotSai', chotSai: 1, traLoiLech: 2 },
+      { id: 'b', trangThai: 'chotSai', chotSai: 1, traLoiLech: 0 },
+      { id: 'c', trangThai: 'chotDung', chotDung: 1, traLoiLech: 3 },
+      { id: 'd', trangThai: 'chotSai', traLoiLech: 1 },
+    ];
+    fs.writeFileSync(tep, dong.map((x) => JSON.stringify(x)).join('\n') + '\n');
+    const tong = tongHopKetQuaJsonl(tep);
+    assert.equal(tong.chotSai, 3);
+    assert.equal(tong.chotSaiCoTraLoiLech, 2);
+    assert.equal(tong.chotSaiKhongLech, 1);
+    assert.equal(tong.dat, false, 'cong giu nguyen: con chotSai la truot');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('10. ADR-0043: do-hoi-thoai giu nguyen mac dinh (khong gay moc 235/531), ghi thamSoGui vao jsonl/--tong-tu-jsonl va ho tro --cong-gpu-api-chat', async () => {
   const saved = luuEnv();
   const seen = [];
   const srv = http.createServer((req, res) => {

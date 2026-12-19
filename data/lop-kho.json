@@ -687,13 +687,19 @@
     {
       "duongDan": "data/phan-quyet/ebti-en/*",
       "lop": "TIEN_LE",
-      "aiDoc": ["scripts/phan-quyet/ebti-loc.mjs", "scripts/test-ebti-loc.mjs"],
-      "moTa": "Phán quyết phân loại EBTI của Liên minh châu Âu, bản tiếng Anh đã lọc (111.336 ca, CC BY 4.0): án lệ quốc tế tham khảo, không ràng buộc Hải quan Việt Nam; chưa mô-đun nào nạp."
+      "aiDoc": ["lib/tri-thuc/ca-tuong-tu.js", "scripts/phan-quyet/ebti-loc.mjs", "scripts/phan-quyet/nhung-ebti.mjs", "scripts/phan-quyet/do-ca-tuong-tu.mjs", "scripts/test-ebti-loc.mjs", "scripts/test-ca-tuong-tu.mjs"],
+      "moTa": "Phán quyết phân loại EBTI của Liên minh châu Âu, bản tiếng Anh đã lọc (111.336 ca, CC BY 4.0): án lệ quốc tế tham khảo, không ràng buộc Hải quan Việt Nam. Chỉ lib/tri-thuc/ca-tuong-tu.js đọc (tín hiệu tham khảo, đường khách sau cờ HS_CA_TUONG_TU tắt sẵn)."
+    },
+    {
+      "duongDan": "data/phan-quyet/cross-en/*",
+      "lop": "TIEN_LE",
+      "aiDoc": ["scripts/phan-quyet/cross-loc.mjs", "scripts/test-cross-loc.mjs"],
+      "moTa": "Phán quyết phân loại CROSS của Hải quan Mỹ, bản tiếng Anh đã lọc (miền công cộng; đã bỏ tên, địa chỉ người xin, che tên cán bộ, bên xin, điện thoại, thư điện tử; gắn cờ bị thu hồi): án lệ nước ngoài tham khảo, không ràng buộc Hải quan Việt Nam; chưa mô-đun đường khách nào nạp."
     },
     {
       "duongDan": "data/phan-quyet/thu-doc/*",
       "lop": "TIEN_LE",
-      "aiDoc": ["scripts/phan-quyet/doc-phan-quyet.mjs", "scripts/phan-quyet/doc-phan-quyet-2.mjs", "scripts/phan-quyet/cham-doc-phan-quyet.mjs", "scripts/phan-quyet/lap-vao-doc.mjs", "scripts/phan-quyet/chung-doc.mjs"],
+      "aiDoc": ["scripts/phan-quyet/doc-phan-quyet.mjs", "scripts/phan-quyet/doc-phan-quyet-2.mjs", "scripts/phan-quyet/cham-doc-phan-quyet.mjs", "scripts/phan-quyet/lap-vao-doc.mjs", "scripts/phan-quyet/chung-doc.mjs", "scripts/phan-quyet/hau-kiem.mjs"],
       "moTa": "Đầu vào chạy thử việc GPU đọc phán quyết phân loại quốc tế (150 CROSS miền công cộng + 50 EBTI CC BY 4.0, đã bỏ tên, địa chỉ, thư điện tử): án lệ nước ngoài tham khảo, không mô-đun đường khách nào nạp."
     },
     {
