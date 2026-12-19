@@ -51,7 +51,10 @@ const MAU_LOT = {
   canBoTen: /\b(?:NIS|Import Specialist)\s+[A-Z][a-z]/,
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
-  cauBenXin: /\bbehalf\s+(?:of|on)\b|\bfiled\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\b|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/i, // chỉ xét 2.500 ký tự đầu (phần mở thư)
+  // Vòng 7: chỉ bỏ ĐÚNG cụm tên, nên "on behalf of the importer" (lập luận) còn lại là đúng; lọt = sau mốc còn tên viết hoa chưa che.
+  cauBenXin: /\b[Bb]ehalf\s+(?:of|on)\s+(?:(?:your|their|its)\s+clients?,?\s+)?(?!\[|U\.S\.|CBP\b|Customs\b|the\b)[A-Z][a-z]|\b(?:submitted|filed|amended|initiated)\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\s+(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|\[)[A-Z][a-z]|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/, // chỉ xét 2.500 ký tự đầu (phần mở thư)
+  ccCuoi: /(?:^|\s)[Cc]c:\s+[A-Z]|\bSincerely,\s+[A-Z]/, // khối chữ ký / gửi kèm cuối thư HQ
+  hangLuat: /\b(?:LLP|L\.L\.P\.|PLLC|P\.C\.|P\.A\.)(?=[\s,.;)]|$)|\b[Ll]aw\s+[Oo]ffices?\s+of\s+(?!\[)[A-Z]|\blaw\s+firm\s+of\s+(?!\[)[A-Z]/,
   esqDear: /\bEsq\.?:|\bDear:?\s*\[tên\]/,
   attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
   duoiBenXin: /\[bên xin\][.,]?\s+(?:[A-Z][\w&'’./-]*,?\s+){1,6}(?:[A-Z]{2}|[A-Z][a-z]+),\s*you\s+request|\[bên xin\]\s+located\s+(?:on|in|at)\s+[A-Z][^.;]{0,60}\.\s+The\b/,

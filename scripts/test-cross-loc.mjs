@@ -248,7 +248,10 @@ ca('vòng 10: "your client. <Tên>, you…", địa chỉ không ZIP / N.Y. / n�
     'on behalf of Acme Inc. The product is sold in New York, NY. It is red.'];
   for (const x of giu) { const r = cheNguoi(x).ra; can(/Item Description 1 Tetraethoxysilane|sold in New York, NY\. It is red\./.test(r), r); }
   const V = 'RE: x In your letter';
-  can(lamTieuDe('The tariff classification of “Cards Against Humanity Explains the Joke” from China', V, ['Cards Against Humanity']) === 'The tariff classification of “[bên xin] Explains the Joke” from China', 'tiêu đề giữ phần sau chỗ che');
+  // Vòng 7 (mac-agy): tên bên xin trùng tên thương hiệu / sản phẩm trong tiêu đề GIỮ NGUYÊN; chỉ che khi đứng như tên công ty (trước hậu tố / cuối tiêu đề).
+  { const t = lamTieuDe('The tariff classification of “Cards Against Humanity Explains the Joke” from China', V, ['Cards Against Humanity']); can(t === 'The tariff classification of “Cards Against Humanity Explains the Joke” from China', t); }
+  { const t = lamTieuDe('The tariff classification of Water Pik model WP-900 from China', V, ['Water Pik, Inc']); can(t === 'The tariff classification of Water Pik model WP-900 from China', t); }
+  { const t = lamTieuDe('The tariff classification of LED display panels; NEOTI, LLC.', V, ['NEOTI, LLC']); can(t === 'The tariff classification of LED display panels', t); }
   { const r = lamTieuDe('The tariff classification of Mr. Moisturizing Shave Cream and Mrs. Moisturizing Shaving Cream from Canada', V); can(/^The tariff classification of .+ Cream and .+ Cream from Canada$/.test(r), r); } // không cụt; danh xưng có thể bị che thành [tên]
   can(lamTieuDe('The tariff classification of berry products from Finland Ms. Jane Roe BDG International, Inc.840 Tollgate Road', V) === 'The tariff classification of berry products from Finland', 'Ms. + công ty vẫn cắt');
   can(lamTieuDe('The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', V) === 'The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', 'tiêu đề sạch giữ nguyên');
@@ -280,7 +283,7 @@ ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / c
     ['RE: The tariff classification of a pump from Germany In your letter dated May 1, 2020, on behalf of your client Acme Inc. Widgets Ltd., importer, David P. Reichwein, dba – DPR, Inc., you requested a tariff classification ruling. The pump is made of steel. Samples were submitted by Sandi Siegel of M.E. Dey & Co., customs broker. The pump weighs 2 kg.',
       'RE: The tariff classification of a pump from Germany In your letter dated May 1, 2020, you requested a tariff classification ruling. The pump is made of steel. The pump weighs 2 kg.'],
     ['RE: Protest 123; Classification of a pump This is in response to the Application for Further Review of Protest No. 1 filed by Smith & Jones LLP on behalf of Acme Corp. The pump is steel. FACTS: The item is a pump.',
-      'RE: Protest 123; Classification of a pump This is in response to the Application for Further Review of Protest No. 1. The pump is steel. FACTS: The item is a pump.'],
+      'RE: Protest 123; Classification of a pump This is in response to the Application for Further Review of Protest No. 1 filed. The pump is steel. FACTS: The item is a pump.'],
     ['RE: x In your letter, on behalf of [bên xin] subsidiary, GENEWIZ, c/o Newell Rubbermaid, you requested a ruling. The item is a cup.', 'RE: x In your letter, you requested a ruling. The item is a cup.'],
     ['RE: x In your letter dated 2018, you requested a ruling, on behalf of your client Acme Inc., on tariff classification and status under NAFTA for two products, A Skin Mimicking Material and B Gel. The item is a pad.',
       'RE: x In your letter dated 2018, you requested a ruling, on tariff classification and status under NAFTA for two products, A Skin Mimicking Material and B Gel. The item is a pad.'],
@@ -290,7 +293,7 @@ ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / c
   for (const [vao, mong] of cs) { const r = boCauBenXin(vao).ra; can(r === mong, r); }
   const b = locMot({ rulingNumber: 'N999003', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '8413.70.2004', text: `RE: The tariff classification of a pump from Germany Dear Jane Roe, Esq.: In your letter dated May 1, 2020, on behalf of Beta GmbH & Co. KG, you requested a ruling. ${'The pump is a centrifugal pump made of cast iron with an electric motor. '.repeat(4)}` }).banGhi;
   can(!/Esq|Jane|Beta|behalf/.test(b.van) && b.van.startsWith('RE: The tariff classification of a pump from Germany'), b.van.slice(0, 160));
-  { const r = boCauBenXin('RE: x The importer, Hornady, through their customs broker, TLR, alleges the item is a cabinet. The item is wood.').ra; can(/customs broker, TLR, alleges/.test(r), r); } // câu lập luận có "customs broker" giữ nguyên
+  { const r = boCauBenXin('RE: x The importer, Hornady, through their customs broker, TLR, alleges the item is a cabinet. The item is wood.').ra; can(r === 'RE: x The importer, [bên xin], through their customs broker, [bên xin], alleges the item is a cabinet. The item is wood.', r); } // câu lập luận giữ nguyên, chỉ thay tên nhà nhập khẩu / môi giới
   { const r = boCauBenXin('RE: x In your letter on behalf of your client [bên xin] merchandise subject to this ruling is referred to as the Ts2 system that provides communications for the utility and is used for communication to and from meters in the field over long distances. The item is a radio.').ra; can(/merchandise subject to this ruling is referred to as the Ts2 system/.test(r) && !/behalf/.test(r), r); } // không thấy chỗ chuyển ý: chỉ bỏ tới hết chỗ che
   { const b = locMot({ rulingNumber: 'N999004', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '6201.93.3511', text: `RE: The tariff classification of a men’s jacket from Sri Lanka\r\rDear Ms. Schaefer\r\r\tThis letter replaces NY J89811. ${'The jacket is made of woven polyester fabric with a full front zipper. '.repeat(4)}` }).banGhi;
     can(!/Dear|Schaefer|\[tên\]/.test(b.van) && /Sri Lanka This letter replaces/.test(b.van), b.van.slice(0, 160)); } // lời chào không dấu câu (N015757)
@@ -302,6 +305,33 @@ ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / c
   { const t0 = Date.now(); boCauBenXin('classification ruling for Aa '.repeat(40000)); boCauBenXin(`classification ruling for ${'A.B. '.repeat(40000)}`); boCauBenXin(`issued to Aa, a subsidiary of ${'Bb '.repeat(40000)}`); boCauBenXin('issued to Aa '.repeat(40000)); boHauToBenXin('[bên xin], Inc. '.repeat(40000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
   { const t0 = Date.now(); lamSachCross(`RE: x ${'Dear Mr. Aaa '.repeat(40000)}`); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
   const t0 = Date.now(); boCauBenXin('on behalf of Acme Inc. '.repeat(5000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+});
+ca('vòng 13 (mac-agy vòng 7): bỏ ĐÚNG cụm tên, giữ mô tả hàng; hãng luật / môi giới / người nộp; Cc: cuối thư; "Dear …" trên hàng', () => {
+  const cs = [
+    // mất mô tả hàng khi "Inc." bị hiểu nhầm là hết câu (N110398)
+    ['RE: x In your letter dated June 8, 2010 you requested a ruling on behalf of Rodolfo Corral Inc. The submitted sample, Style 4340, is a tank top.', 'RE: x In your letter dated June 8, 2010 you requested a ruling. The submitted sample, Style 4340, is a tank top.'],
+    // mất tên hoá chất + CAS khi câu không có chỗ chuyển ý (N280174)
+    ['RE: x you requested a tariff classification ruling on behalf of [bên xin], on “Phosphine Gas, CAS # 7803-51-5.” It is a gas.', 'RE: x you requested a tariff classification ruling, on “Phosphine Gas, CAS # 7803-51-5.” It is a gas.'],
+    // "filed by <Hãng>" giữ "filed" (H316992)
+    ['RE: x Protest No. 1, timely filed by the law firm of Sandler, Travis & Rosenberg, P.A. on February 19, 2020, regarding salsa.', 'RE: x Protest No. 1, timely filed on February 19, 2020, regarding salsa.'],
+    ['RE: x the ruling request submitted on May 1, 2012 by Frank Zambrelli and your follow up letter, you requested a ruling.', 'RE: x the ruling request submitted on May 1, 2012 and your follow up letter, you requested a ruling.'],
+    ['RE: x Your Customs broker, Kuehne & Nagel, submitted a ruling request.', 'RE: x Your Customs broker, [bên xin], submitted a ruling request.'],
+    ['RE: x initiated by the law firm of Crowell & Moring LLP, on behalf of their client [bên xin] or “Requestor”), regarding wood.', 'RE: x initiated, regarding wood.'],
+    ['RE: x Venable LLP requested that certain information be treated as confidential.', 'RE: x [bên xin] requested that certain information be treated as confidential.'],
+    ['RE: x new counsel of record (Sandler, Travis & Rosenberg, P.A.), who replaced the previous counsel.', 'RE: x new counsel of record ([bên xin]), who replaced the previous counsel.'],
+    ['RE: x In that ruling your client was identified as prospective importer Innovairre Communications. Per your letter, the correct importer will be Quadriga Art LLC. On June 2 you requested a ruling.', 'RE: x In that ruling your client was identified as prospective importer [bên xin]. Per your letter, the correct importer will be [bên xin]. On June 2 you requested a ruling.'],
+    ['RE: x you requested a ruling. Shinola/Detroit, LLC, an affiliate of Bedrock, will import watches.', 'RE: x you requested a ruling. [bên xin], will import watches.'],
+    ['RE: x you requested a ruling on behalf of your client [bên xin].Gumihinhwarecision, located in -Si, South Korea.The item is an assembly.', 'RE: x you requested a ruling.The item is an assembly.'],
+    ['RE: x which was received on July 26, 2017. Inc. The ruling was requested on caps.', 'RE: x which was received on July 26, 2017. The ruling was requested on caps.'],
+  ];
+  for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }
+  // giữ nguyên: lập luận, tên sản phẩm viết hoa, "submitted by you", "initiated by U.S. Customs"
+  for (const x of ['RE: x The importer acting on behalf of the seller paid the duty.', 'RE: x you requested a tariff classification ruling for Lipobead Green-T, a chemical mixture.', 'RE: x The sample was submitted by you. A request initiated by U.S. Customs and Border Protection.']) { const r = boCauBenXin(x, 6).ra; can(r === x, r); }
+  // Cc: + chữ ký cuối thư HQ; "Dear …" trong ngoặc là chữ in trên hàng
+  const thu = `RE: The tariff classification of books Dear Ms. Smith: In your letter you requested a ruling. The books are entitled “Dear Mom, You’re the Best,” and “Dear Dad, You’re the Best.” ${'The books are printed on paper and bound in hardcover. '.repeat(12)}Sincerely, Yuliya A. Gulis, Director Commercial and Trade Facilitation Division Cc: Bruce H. Chiu, Esq. Cohen & Grigsby, P.C. 625 Liberty Avenue Pittsburgh, PA 15222`;
+  const t = lamSachCross(thu);
+  can(/“Dear Mom, You’re the Best,” and “Dear Dad, You’re the Best\.”/.test(t) && !/Smith|Sincerely|Gulis|Cc:|Chiu|Grigsby|Liberty/.test(t), t.slice(0, 200) + ' … ' + t.slice(-120));
+  { const t0 = Date.now(); for (const k of ['Aa, ', 'Aa and ', 'on behalf of Aa ', 'law firm of Aa, ', 'J.M. ', 'Aa.Bb ', 'issued to NY N123456 and ']) boCauBenXin(`RE: x ${k.repeat(40000)}`, 4); for (const k of ['Dear Mom, ', 'Sincerely, ', 'Cc: ']) lamSachCross(`RE: x ${k.repeat(40000)}`); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');

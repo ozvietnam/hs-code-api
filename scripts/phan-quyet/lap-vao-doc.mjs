@@ -89,9 +89,16 @@ export function lamSachCross(text, { giuMoc = false } = {}) {
     t = t.slice(chao.index + chao[0].length);
   }
   t = boKhoiNguoiNhan(t);
-  t = t.replace(/Dear:\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*|Dear\s+(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s+(?=[A-Z])/g, ''); // thêm: "Dear Ms. X" không dấu câu (N015757) // mọi lời chào (bản đính chính lặp lại thư) // bỏ lời chào có tên người ("Dear Mr. X:", "Dear Mr. X,", "Dear X, Esq.:", "Dear: X")
+  // Lời chào chỉ bỏ ở PHẦN MỞ (600 ký tự đầu, sau khối người nhận); phía sau chỉ bỏ lời chào có danh xưng ("Dear Mr. X:" của bản đính chính
+  // lặp lại thư) — không đụng chữ in trên hàng ("Dear Mom,", "Dear Santa …," trên thiệp, vỏ gối).
+  const RE_CHAO = /Dear:\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*|Dear\s+(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s+(?=[A-Z])/g;
+  const RE_CHAO_DANH_XUNG = /Dear:?\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]\s*|Dear:?\s*\[tên\]\s*[:,]?\s*/g;
+  const RE_CHAO_NGOAI_NGOAC = new RegExp(`(?<![“"‘'])(?:${RE_CHAO.source})`, 'g'); // "“Dear Mom, …”" là chữ trên hàng
+  t = t.slice(0, 600).replace(RE_CHAO_NGOAI_NGOAC, '') + t.slice(600).replace(RE_CHAO_DANH_XUNG, '');
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
+  // Chữ ký + danh sách gửi kèm cuối thư HQ ("Sincerely, <Tên>, Director …  Cc: <Luật sư>, <Hãng>, <địa chỉ>"): cắt ở nửa sau văn bản.
+  for (const re of [/\bSincerely,?\s/g, /(?:^|\s)[Cc]c:\s/g]) { let m; let cuoiCung = -1; while ((m = re.exec(t))) cuoiCung = m.index; if (cuoiCung > t.length / 2 && cuoiCung < cuoi) cuoi = cuoiCung; }
   t = t.slice(0, cuoi);
   t = xoaThuDienTu(t).trim();
   return giuMoc ? t : t.split(MOC_HET_TIEU_DE).join('');
