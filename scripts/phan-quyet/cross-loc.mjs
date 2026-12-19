@@ -339,8 +339,8 @@ const RE_TEN_SAU_MOC = new RegExp(String.raw`\b((?:submitted|filed|amended|initi
   + String.raw`|\b(issued)\s+to\s+${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b((?:classification|binding)\s+ruling)\s+for\s+(?:your\s+(?:company|customer|client),?\s+${MOT_TEN}|${TEN_CTY}${HAU_TO_CTY}${CTY_ME}${NGOAC})`, 'g');
 const RE_DAI_DIEN = new RegExp(String.raw`\b((?:the\s+)?law\s+firm(?:\s+of)?|[Ll]aw\s+[Oo]ffices?\s+of|[Cc]ounsel\s+for(?!\s+(?:the\s+)?(?:[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)\b)|counsel(?:\s+of\s+record)?|[Cc]ustoms\s+broker|freight\s+forwarder|(?:prospective\s+)?importer(?:\s+of\s+record)?|[Aa]t\s+the\s+request\s+of)(,?\s+|\s*\()(?!you\b|the\b|U\.S\.)(?:${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?(?:${HAU_TO_CTY})?)(\)?)`, 'g');
-const RE_HANG_LUAT = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?${HAU_TO_LUAT}(?!\.?\s*v\.\s)`, 'g'); // không đụng tên án lệ "X v. United States"
-const RE_CTY_HAU_TO = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,?\s*&\s*${TEN_CTY})?${HAU_TO_HEP}(?!,?\s*(?:Inc|Ltd|Corp)\b)(?!\.?\s*v\.\s)${CTY_ME}`, 'g'); // không đụng tên án lệ "Texas Instruments Inc. v. United States"
+const RE_HANG_LUAT = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?${HAU_TO_LUAT}(?![.,]*\s*v\.\s)`, 'g'); // không đụng tên án lệ "X v. United States"
+const RE_CTY_HAU_TO = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,?\s*&\s*${TEN_CTY})?${HAU_TO_HEP}(?!,?\s*(?:Inc|Ltd|Corp)\b)(?![.,]*\s*v\.\s)${CTY_ME}`, 'g'); // không đụng tên án lệ "Texas Instruments Inc. v. United States"
 const RE_NGOAC_LUAT = /\(([^()]{2,80}?),?\s+(?:LLP|L\.L\.P\.|P\.C\.|P\.A\.|PLLC|LLC|Inc\.?|Ltd\.?|Corp\.?)\)/g;
 const RE_DINH_NOI_O = /(?<=[\w\]]\.)[A-Z][^.]{0,80}?,\s+located\s+(?:in|at)\s+[^.]{0,80}\.\s*/g; // "ruling.Gumi…, located in -Si, South Korea."
 const RE_HAU_TO_MO_COI = /(?<=[.!?]\s+)(?:Inc|LLC|Ltd|Corp)\.?\s+(?=[A-Z])/g; // "…2017. Inc. The ruling…"
