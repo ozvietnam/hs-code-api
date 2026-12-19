@@ -51,6 +51,8 @@ const MAU_LOT = {
   canBoTen: /\b(?:NIS|Import Specialist)\s+[A-Z][a-z]/,
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
+  cauBenXin: /\bbehalf\s+(?:of|on)\b|\bfiled\s+by\b|\bcustoms\s+broker\b/i,
+  esqDear: /\bEsq\.?:|\bDear:?\s*\[tên\]/,
   attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
   duoiBenXin: /\[bên xin\][.,]?\s+(?:[A-Z][\w&'’./-]*,?\s+){1,6}(?:[A-Z]{2}|[A-Z][a-z]+),\s*you\s+request|\[bên xin\]\s+located\s+(?:on|in|at)\s+[A-Z][^.;]{0,60}\.\s+The\b/,
   tenTruocChucCanBo: /\b[A-Z][a-z'’-]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+,\s+(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist/,

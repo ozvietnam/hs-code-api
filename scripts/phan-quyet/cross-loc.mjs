@@ -259,6 +259,41 @@ export function lamTieuDe(subject, vanDaLoc, tenBenXin = []) {
   return tuVan && !RE_DIA_CHI_TIEU_DE.test(tuVan) ? tuVan : '';
 }
 
+// BỎ NGUYÊN CÂU nhận diện bên xin: câu chứa "behalf of", "filed by", "customs broker", "c/o", "o/a", "for your client". Câu này chỉ nói AI
+// xin phán quyết (tên công ty, vai trò, người, địa chỉ — đuôi dài vô tận), không mang thông tin phân loại; tên học được vẫn che chỗ nhắc lại.
+// Ranh giới câu: ". " + chữ Hoa, trừ sau viết tắt (Inc. Co. Ltd. Mr. U.S. A.S. de C.V. …) và chữ cái đơn; đầu câu không lùi quá câu mở thư
+// ("In your letter", "This is in response", "Your letter"…) để giữ dòng "RE: <tiêu đề>".
+const VIET_TAT_CAU = /(?:\b(?:Inc|Co|Ltd|Corp|Mr|Ms|Mrs|Dr|St|No|Nos|Jr|Sr|Bros|Mfg|Intl|Pty|Pte|Div|Dept|Ave|Blvd|Rd|Mt|Ft|Esq|Assn|Assoc|Ind|Inds|Chr|Wm|Jos|Geo|Chas|Thos|vs|etc|approx|Ref)|\b[A-Z]|\b(?:U\.S|U\.S\.A|L\.P|L\.L\.C|S\.A|B\.V|N\.V|A\.S|A\.G|C\.V|S\.A\. de C\.V|d\.o\.o|P\.C|L\.L\.P))$/;
+const RE_MOC_CAU_BEN_XIN = /\bbehalf\s+(?:of|on)\b|\bfiled\s+by\b|\bcustoms\s+broker\b|\bc\/o\b|\bo\/a\b|\bfor\s+your\s+client\b/gi;
+const RE_MO_THU = /\b(?:In your|In a letter|By letter|This is in response|Your (?:letter|request)|This replaces|This ruling|We have|In response|Dear)\b/g;
+// Sau viết tắt mà chữ kế là từ mở câu quen ("…Acme Corp. The pump is…") vẫn là hết câu.
+const RE_MO_CAU = /^["”’)]?\s+["“(]?(?:The|This|These|That|In|We|It|Its|Your|You|A|An|Samples?|Photographs?|Images?|Please|Our|As|According|Additionally|Also|However|There|Two|Three|Several|FACTS|ISSUE|LAW|Based|Pursuant|Accordingly)\b/;
+function laHetCau(s, i) {
+  return !VIET_TAT_CAU.test(s.slice(Math.max(0, i - 12), i)) || RE_MO_CAU.test(s.slice(i + 1, i + 40));
+}
+function ketCau(s, tu) {
+  const re = /[.!?](?=["”’)]?\s+["“(]?[A-Z0-9])/g; re.lastIndex = tu; let m;
+  while ((m = re.exec(s))) { if (laHetCau(s, m.index)) return m.index + 1; }
+  return s.length;
+}
+function dauCau(s, den) {
+  let dau = 0;
+  const re = /[.!?](?=["”’)]?\s+["“(]?[A-Z0-9])/g; let m;
+  while ((m = re.exec(s)) && m.index < den) { if (laHetCau(s, m.index)) dau = m.index + 1; }
+  const vung = s.slice(Math.max(0, den - 400), den); let mo = -1; let x;
+  RE_MO_THU.lastIndex = 0; while ((x = RE_MO_THU.exec(vung))) mo = Math.max(0, den - 400) + x.index;
+  return Math.max(dau, mo);
+}
+export function boCauBenXin(van) {
+  let s = String(van || ''); let dem = 0;
+  for (let vong = 0; vong < 200; vong += 1) {
+    RE_MOC_CAU_BEN_XIN.lastIndex = 0; const m = RE_MOC_CAU_BEN_XIN.exec(s); if (!m) break;
+    const a = dauCau(s, m.index); const b = ketCau(s, m.index + m[0].length);
+    s = `${s.slice(0, a).trimEnd()} ${s.slice(b).trimStart()}`.trim(); dem += 1;
+  }
+  return { ra: s, dem };
+}
+
 /** Một phán quyết thô → bản ghi công khai, hoặc { bo: lý do }. */
 export function locMot(j) {
   if (!j || typeof j !== 'object' || !/^[A-Z]{1,2}\d{5,6}$/.test(String(j.rulingNumber || ''))) return { bo: 'so-sai' };
@@ -268,6 +303,7 @@ export function locMot(j) {
   const ch = Number(hs6.slice(0, 2));
   if (hs6.length !== 6 || ch < 1 || ch > 97) return { bo: 'ma-ngoai-97-chuong' };
   const sach = cheNguoi(lamSachCross(j.text));
+  const bc = boCauBenXin(sach.ra); sach.ra = bc.ra; sach.boCau = bc.dem;
   if (sach.ra.length < 200) return { bo: 'van-ngan' };
   const tieuDe = cheNguoi(j.subject); // chỉ để đếm; chữ tiêu đề lấy từ lamTieuDe
   const thuHoi = [j.revokedBy, j.modifiedBy].flat().filter(Boolean).map(String);

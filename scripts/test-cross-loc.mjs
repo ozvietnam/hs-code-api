@@ -7,7 +7,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc, lamTieuDe } from './phan-quyet/cross-loc.mjs';
+import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc, lamTieuDe, boCauBenXin } from './phan-quyet/cross-loc.mjs';
 
 const GOC = path.dirname(fileURLToPath(import.meta.url));
 let dat = 0; let truot = 0;
@@ -273,6 +273,20 @@ ca('vòng 11: đuôi tên / địa chỉ sau bên xin (Chr., GmbH & Co. KG, Co.,
   const b = locMot({ rulingNumber: 'N999002', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '6404.19.3960', text: `RE: Mr. Ann Roe ADI Footwear Calle El Mirador, No. 5546, San Salvador, El SalvadorRE: The tariff classification of footwear from El Salvador In your letter you requested a ruling. ${'The shoe is made of leather with a rubber sole and textile lining. '.repeat(4)}` }).banGhi;
   can(b.van.startsWith('RE: The tariff classification of footwear from El Salvador In your letter') && !/Calle|Mirador|ADI/.test(b.van), b.van.slice(0, 140));
   const t0 = Date.now(); cheNguoi('[bên xin] '.repeat(20000) + 'Aa '.repeat(20000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+});
+ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / customs broker / c/o); giữ dòng RE và câu sự kiện; viết tắt cuối tên không nuốt câu sau', () => {
+  const cs = [
+    ['RE: The tariff classification of a pump from Germany In your letter dated May 1, 2020, on behalf of your client Acme Inc. Widgets Ltd., importer, David P. Reichwein, dba – DPR, Inc., you requested a tariff classification ruling. The pump is made of steel. Samples were submitted by Sandi Siegel of M.E. Dey & Co., customs broker. The pump weighs 2 kg.',
+      'RE: The tariff classification of a pump from Germany The pump is made of steel. The pump weighs 2 kg.'],
+    ['RE: Protest 123; Classification of a pump This is in response to the Application for Further Review of Protest No. 1 filed by Smith & Jones LLP on behalf of Acme Corp. The pump is steel. FACTS: The item is a pump.',
+      'RE: Protest 123; Classification of a pump The pump is steel. FACTS: The item is a pump.'],
+    ['RE: x In your letter, on behalf of [bên xin] subsidiary, GENEWIZ, c/o Newell Rubbermaid, you requested a ruling. The item is a cup.', 'RE: x The item is a cup.'],
+    ['RE: The tariff classification of a lamp from China Your client states that the lamp is used indoors. The lamp is brass.', 'RE: The tariff classification of a lamp from China Your client states that the lamp is used indoors. The lamp is brass.'],
+  ];
+  for (const [vao, mong] of cs) { const r = boCauBenXin(vao).ra; can(r === mong, r); }
+  const b = locMot({ rulingNumber: 'N999003', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '8413.70.2004', text: `RE: The tariff classification of a pump from Germany Dear Jane Roe, Esq.: In your letter dated May 1, 2020, on behalf of Beta GmbH & Co. KG, you requested a ruling. ${'The pump is a centrifugal pump made of cast iron with an electric motor. '.repeat(4)}` }).banGhi;
+  can(!/Esq|Jane|Beta|behalf/.test(b.van) && b.van.startsWith('RE: The tariff classification of a pump from Germany'), b.van.slice(0, 160));
+  const t0 = Date.now(); boCauBenXin('on behalf of Acme Inc. '.repeat(5000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');

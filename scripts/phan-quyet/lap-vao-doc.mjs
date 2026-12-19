@@ -30,9 +30,9 @@ const NUOC_NHIEU_CHU = ['Hong Kong', 'South Korea', 'North Korea', 'United State
   'Bosnia and Herzegovina', 'Trinidad and Tobago', 'Papua New Guinea', 'Puerto Rico', 'Burkina Faso', 'Ivory Coast', 'Sierra Leone', 'San Marino',
   'various countries', 'an unspecified country', 'unspecified countries', 'the European Union', 'Macau'];
 const RE_FROM_NUOC = new RegExp(`\\bfrom\\s+(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+)(?:\\s*(?:,|and|or)\\s*(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+))*`, 'g');
-const RE_DAU_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty|ATTN|Room\s+\d|Building\s+[A-Z0-9]|Suite\s+\d|Floor|Street|Road|Avenue|Ave\.|Blvd|Drive|Province|District|P\.\s?O\.\s?Box)\b|(?<![A-Za-z.\d-])(?!(?:19|20)\d\d(?![.\d-]))\d{4,}(?![.\d-])|,\s*[A-Z]{2}\.?\s+\d{5}|D\.\s?C\.,?\s+\d{5}/;
+const RE_DAU_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty|ATTN|Room\s+\d|Building\s+[A-Z0-9]|Suite\s+\d|Floor|Street|Road|Avenue|Ave\.|Blvd|Drive|Province|District|P\.\s?O\.\s?Box|B\.\s?V\.|Calle|Esq)\b|\b\d{4}\s?[A-Z]{2}\b|(?<![A-Za-z.\d-])(?!(?:19|20)\d\d(?![.\d-]))\d{4,}(?![.\d-])|,\s*[A-Z]{2}\.?\s+\d{5}|D\.\s?C\.,?\s+\d{5}/;
 const RE_HAU_TO_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty)(?![A-Za-z])/;
-const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]+(?=[^;]{0,150}?(?:\bInc\b|\bLLC\b|\bLLP\b|\bLtd\b|\bCorp|\bCo\.|Street|Road|Avenue|Suite|Blvd|Drive|\d{5}))|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
+const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]+(?=[^;]{0,150}?(?:\bInc\b|\bLLC\b|\bLLP\b|\bLtd\b|\bCorp|\bCo\.|Street|Road|Avenue|Suite|Blvd|Drive|Floor|B\.\s?V\.|Esq|\d{5}|\b\d{4}\s?[A-Z]{2}\b))|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
 export function catKhoiNguoiNhan(chu) {
   let s = String(chu || '').replace(/\s+/g, ' ').trim();
   const reDinh = /(?<=[a-z])R[Ee]:?\s+(?=The tariff|Tariff|Classification|The classification)/.exec(s); // "…El SalvadorRE The tariff…"
@@ -79,15 +79,15 @@ export function lamSachCross(text) {
   if (re >= 0) {
     t = t.slice(re);
     // "RE: <tên> <công ty> <địa chỉ>…El SalvadorRE: The tariff classification…" (N266926): khối người nhận đứng trước "RE:" thứ hai dính liền.
-    const re2 = /(?<=[a-z])R[Ee]:?\s+(?=The tariff|Tariff|Classification|The classification)/.exec(t.slice(0, 600));
-    if (re2) t = `RE: ${t.slice(re2.index + re2[0].length)}`;
+    const re2 = /(?<=[A-Za-z]\s?)R[Ee]:?\s+(?=The tariff|Tariff|Classification|The classification)/.exec(t.slice(4, 600));
+    if (re2) t = `RE: ${t.slice(4 + re2.index + re2[0].length)}`;
   } else {
     const chao = /Dear\s+[^:,\n]{1,80}[:,]\s*/.exec(t);
     if (!chao) return '';
     t = t.slice(chao.index + chao[0].length);
   }
   t = boKhoiNguoiNhan(t);
-  t = t.replace(/Dear\s+[^:,\n]{1,80}[:,]\s*/, ''); // bỏ lời chào có tên người ("Dear Mr. X:" hoặc "Dear Mr. X,")
+  t = t.replace(/Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*/, ''); // bỏ lời chào có tên người ("Dear Mr. X:", "Dear Mr. X,", "Dear X, Esq.:", "Dear: X")
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
   t = t.slice(0, cuoi);
