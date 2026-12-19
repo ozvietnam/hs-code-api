@@ -20,9 +20,41 @@ const MA_BANG = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|
 const RE_ZIP = new RegExp(`(?:\\b(?:${MA_BANG})|,\\s*[A-Z][a-z]+(?: [A-Z][a-z]+)?),? \\d{5}(?:-\\d{4})?\\b`);
 const RE_MO_THAN = /Dear\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|is in response)|Your (?:letter|request)/;
 const RE_DANH_XUNG = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z]/;
+
+// Cắt khối người nhận (tên, chức danh, công ty, địa chỉ — Mỹ hay nước ngoài) dính sau tiêu đề "The tariff classification of … from <Nước>".
+// Không dò từng mẫu tên/địa chỉ: tìm DẤU KHỐI (hậu tố công ty, chữ địa chỉ, ZIP / mã bưu chính, "ATTN") rồi cắt ngay sau "from <Nước>"
+// đứng TRƯỚC dấu khối đầu tiên; cộng các điểm cắt chắc chắn (danh xưng dính liền "ChinaMr.", "Article 509<Tên>", "ATTN", "Dear", "In your letter").
+const NUOC_NHIEU_CHU = ['Hong Kong', 'South Korea', 'North Korea', 'United States', 'United Kingdom', 'Great Britain', 'Sri Lanka', 'New Zealand',
+  'Czech Republic', 'Dominican Republic', 'El Salvador', 'Costa Rica', 'Saudi Arabia', 'South Africa', 'Viet Nam', 'the Netherlands', 'the Philippines',
+  'the Republic of Korea', 'Republic of Korea', 'the United States', 'the United Kingdom', 'the Dominican Republic', 'United Arab Emirates', 'the United Arab Emirates',
+  'Bosnia and Herzegovina', 'Trinidad and Tobago', 'Papua New Guinea', 'Puerto Rico', 'Burkina Faso', 'Ivory Coast', 'Sierra Leone', 'San Marino',
+  'various countries', 'an unspecified country', 'unspecified countries', 'the European Union', 'Macau'];
+const RE_FROM_NUOC = new RegExp(`\\bfrom\\s+(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+)(?:\\s*(?:,|and|or)\\s*(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+))*`, 'g');
+const RE_DAU_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty|ATTN|Room\s+\d|Building\s+[A-Z0-9]|Suite\s+\d|Floor|Street|Road|Avenue|Ave\.|Blvd|Drive|Province|District|P\.\s?O\.\s?Box)\b|\d{4,}|,\s*[A-Z]{2}\.?\s+\d{5}|D\.\s?C\.,?\s+\d{5}/;
+const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
+export function catKhoiNguoiNhan(chu) {
+  let s = String(chu || '').replace(/\s+/g, ' ').trim();
+  const chac = RE_CAT_CHAC.exec(s); if (chac) s = s.slice(0, chac.index);
+  const khoi = RE_DAU_KHOI.exec(s);
+  if (khoi) {
+    let cat = -1;
+    for (const m of s.matchAll(RE_FROM_NUOC)) { const het = m.index + m[0].length; if (het <= khoi.index) cat = het; }
+    if (cat < 0) { const cham = s.lastIndexOf(';', khoi.index); if (cham > 0) cat = cham; } // "…LED display panels; NEOTI, LLC."
+    if (cat > 0) s = s.slice(0, cat);
+  }
+  return s.replace(/[\s;,:]+$/, '').trim();
+}
+
+// Thân thư bắt đầu ở câu mở ("In your letter…", "Dear …", "This is in response…"). Mọi thứ giữa "RE:" và câu mở là tiêu đề + khối
+// người nhận: dựng lại thành "RE: <tiêu đề đã cắt khối> <thân thư>". Khoảng giữa quá dài (trên 800 ký tự) thì không đụng (không chắc là đầu thư).
 export function boKhoiNguoiNhan(t) {
+  const mo = RE_MO_THAN.exec(t.slice(0, 1500));
+  if (mo && /^R[Ee]:\s/.test(t) && mo.index <= 800) {
+    const tieuDe = catKhoiNguoiNhan(t.slice(3, mo.index));
+    return `RE: ${tieuDe} ${t.slice(mo.index)}`.replace(/^RE:\s+(?=\S)/, 'RE: ');
+  }
   const dau = t.slice(0, 600);
-  const mo = RE_MO_THAN.exec(dau); if (!mo) return t;
+  if (!mo || mo.index >= 600) return t;
   const truocMo = dau.slice(0, mo.index);
   if (!RE_ZIP.test(truocMo)) return t;
   const dx = RE_DANH_XUNG.exec(truocMo); if (!dx || dx.index < 4) return t;

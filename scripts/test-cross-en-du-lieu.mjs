@@ -51,6 +51,8 @@ const MAU_LOT = {
   canBoTen: /\b(?:NIS|Import Specialist)\s+[A-Z][a-z]/,
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
+  attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
+  tenTruocChucCanBo: /\b[A-Z][a-z'’-]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+,\s+(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist/,
 };
 // Có dấu phẩy trước mã bang ("Melville, NY 11747"); không bắt số model "MT 10026" (N004780).
 const RE_ZIP = new RegExp(`,\\s*(?:${MA_BANG})\\.?,? \\d{5}(?:-\\d{4})?\\b`);
@@ -75,6 +77,7 @@ const MAU_TIEU_DE = {
   danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
   tenDaChe: /\[tên\]|\[bên xin\]/,
   thuMo: /\bDear\b|In your (?:letter|request)/,
+  khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd)\b|\bATTN\b|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/,
   diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
 };
 ca('tiêu đề: 0 khối người nhận (danh xưng, tên đã che, Dear / In your letter, địa chỉ mã bang + ZIP)', () => {

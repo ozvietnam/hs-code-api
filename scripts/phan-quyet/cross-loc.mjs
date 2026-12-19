@@ -10,14 +10,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { laTepChinh, xoaThuDienTu } from './chung-doc.mjs';
-import { lamSachCross } from './lap-vao-doc.mjs';
+import { lamSachCross, catKhoiNguoiNhan } from './lap-vao-doc.mjs';
 
 // Danh xưng + tối đa 2 chữ viết hoa liền sau (tên người). Không có lượng từ lồng nhau: tuyến tính.
 const RE_TEN = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][A-Za-z'’-]{0,30}(?:\s+[A-Z][A-Za-z'’-]{0,30})?/g;
 // Số điện thoại Mỹ: (212) 637-7020, 212-637-7020, 212.637.7020 — kể cả khi chữ dính liền sau ("4486Website").
 const RE_DT = /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/g;
 // Tên cán bộ sau chức danh viết tắt: "NIS Judy Lee" (không đụng "NIS 231").
-const RE_CAN_BO = /\b(NIS|Import Specialist)\s+[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][a-z'’-]{1,30})?/g;
+// Không bắt chữ nối câu sau chức danh ("…Import Specialist This is our decision" — H343580).
+const RE_CAN_BO = /\b(NIS|Import Specialist)\s+(?!(?:This|It|That|The|These|In|Please|If|We|You|An?|For|Should|Any|As)\b)[A-Z][a-z'’-]{1,30}(?:\s+[A-Z][a-z'’-]{1,30})?/g;
+// "ATTN: Timothy R. Huyett, Supervisory Import Specialist" — tên sau ATTN và tên đứng TRƯỚC chức danh cán bộ.
+const RE_ATTN = /\bATTN:?\s+[A-Z][A-Za-z'’-]*\.?(?:\s+[A-Z][A-Za-z'’-]*\.?){0,3}/g;
+const RE_TEN_TRUOC_CHUC = /\b[A-Z][a-z'’-]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z'’-]+,\s+(?=(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist)/g;
 // Bên xin phán quyết sau "on behalf of" / "for your client": che tới HẾT CÂU (gồm đuôi "Inc.", "dba …", "(“CTI”)"), không
 // dừng ở dấu chấm của hậu tố công ty. Quét tay tuyến tính, tối đa 160 ký tự mỗi chỗ; \s bắt cả khoảng trắng không ngắt.
 // Mở: "on behalf of", kể cả lỗi gõ trong văn bản gốc ("0n behalf of", "on the behalf of", "of behalf of", "on behalf on your
@@ -155,7 +159,7 @@ export function cheBenXin(chu) {
   const b = cheTheo(a.ra, RE_KHACH_CUA, true, ten);
   const c = cheCtyCungCau(b.ra);
   const d = cheNhacLai(c.ra, ten);
-  return { ra: d.ra, dem: a.dem + b.dem + c.dem + d.dem };
+  return { ra: d.ra, dem: a.dem + b.dem + c.dem + d.dem, ten };
 }
 
 // Địa chỉ đường phố của bên xin ngay sau tên đã che (văn bản 2007-2009): "[bên xin] located at 48 S Service Road, Melville, NY 11747, you …",
@@ -184,8 +188,10 @@ export function cheNguoi(s) {
   const ra = dcx.ra
     .replace(RE_TEN, () => { ten += 1; return '[tên]'; })
     .replace(RE_CAN_BO, (m, chuc) => { ten += 1; return `${chuc} [tên]`; })
+    .replace(RE_ATTN, () => { ten += 1; return 'ATTN: [tên]'; })
+    .replace(RE_TEN_TRUOC_CHUC, () => { ten += 1; return '[tên], '; })
     .replace(RE_DT, () => { dt += 1; return '[điện thoại]'; });
-  return { ra, ten, dt, ben, dc };
+  return { ra, ten, dt, ben, dc, tenBenXin: bx.ten || [] };
 }
 
 /** Các mã HTS phân loại hàng (bỏ Chương 99), giữ thứ tự, bỏ trùng. */
@@ -195,20 +201,23 @@ export function cacMaPhanLoai(tariffs) {
 }
 
 // Tiêu đề (subject) CROSS cũ hay dính khối người nhận: "…from ChinaMr. Fred Z…IGM Resins USA, Inc.3300 Westinghouse Blvd.Charlotte, NC 28273",
-// "…; Article 509Daniel E. Waltz…LLP2550 M Street NWWashington, D.C. 20037", "…from Finland Ms. Jane Roe BDG…". Cắt trước khối đó;
-// còn dấu địa chỉ thì lấy lại tiêu đề từ dòng "RE:" của văn bản đã lọc; vẫn bẩn thì để rỗng.
-const RE_CAT_TIEU_DE = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)|(?<=Article 509)(?=[A-Z])|\[tên\]|\[bên xin\]/;
-const RE_DIA_CHI_TIEU_DE = new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b|\\b(?:Mr|Ms|Mrs|Miss)\\.\\s+[A-Z]`);
-function catTieuDe(chu) {
-  let s = String(chu || '').replace(/\s+/g, ' ').trim();
-  const m = RE_CAT_TIEU_DE.exec(s); if (m) s = s.slice(0, m.index);
+// "…from China Wang Bule Guangzhou … Co., Ltd. Room 1601-05, …". catKhoiNguoiNhan (lap-vao-doc) cắt khối theo dấu khối; sau đó che lại các
+// tên bên xin đã học từ thân văn bản ("…LED display panels; NEOTI, LLC."), che danh xưng (giữ "Dr. <Thương hiệu>" không dính liền) và cắt ở
+// chỗ che đầu tiên. Còn dấu địa chỉ / tiêu đề cụt thì lấy từ dòng "RE:" của văn bản đã lọc; vẫn bẩn thì để rỗng.
+const RE_DIA_CHI_TIEU_DE = new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b|\\b(?:Mr|Ms|Mrs|Miss)\\.\\s+[A-Z]|\\bATTN\\b`);
+function catTieuDe(chu, tenBenXin = []) {
+  let s = catKhoiNguoiNhan(chu);
+  if (tenBenXin.length) s = cheNhacLai(s, tenBenXin).ra;
+  s = s.replace(/(^|\s)Dr\.\s(?=[A-Z])/g, '$1Dr\u0001 '); // "Dr. Martens" là thương hiệu khi không dính liền chữ trước
+  s = cheNguoi(s).ra.replace(/Dr\u0001 /g, 'Dr. ');
+  const m = /\[tên\]|\[bên xin\]|\[địa chỉ\]|\[điện thoại\]/.exec(s); if (m) s = s.slice(0, m.index);
   return s.replace(/[\s;,:]+$/, '').trim();
 }
-export function lamTieuDe(subject, vanDaLoc) {
-  const dau = catTieuDe(cheNguoi(catTieuDe(subject)).ra);
+export function lamTieuDe(subject, vanDaLoc, tenBenXin = []) {
+  const dau = catTieuDe(subject, tenBenXin);
   if (dau && /^[A-Z0-9"“‘']/.test(dau) && !RE_DIA_CHI_TIEU_DE.test(dau)) return dau; // "eived in this office…" (tiêu đề là thân thư cụt) → lấy từ RE:
   const re = /^RE:\s*(.{10,400}?)(?=\s(?:In your|Dear|This (?:replaces|is in response)|Your (?:letter|request))|$)/.exec(String(vanDaLoc || ''));
-  const tuVan = re ? catTieuDe(re[1]) : '';
+  const tuVan = re ? catTieuDe(re[1], tenBenXin) : '';
   return tuVan && !RE_DIA_CHI_TIEU_DE.test(tuVan) ? tuVan : '';
 }
 
@@ -227,7 +236,7 @@ export function locMot(j) {
   return {
     banGhi: {
       so: j.rulingNumber, ngay: String(j.rulingDate || '').slice(0, 10), loai: j.collection || null,
-      tieuDe: lamTieuDe(j.subject, sach.ra), cacMa, hs6,
+      tieuDe: lamTieuDe(j.subject, sach.ra, sach.tenBenXin), cacMa, hs6,
       biThuHoi: Boolean(j.operationallyRevoked) || thuHoi.length > 0, thuHoiBoi: thuHoi,
       van: sach.ra,
     },

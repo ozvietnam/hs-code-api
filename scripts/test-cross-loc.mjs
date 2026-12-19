@@ -202,8 +202,30 @@ ca('vòng 8: tiêu đề cắt khối người nhận dính liền (Mr./Ms., "Ar
     ['eived in this office May 13, 2008, on behalf of Smiffys, you requested a ruling.', 'The tariff classification of widgets from China'],
   ];
   for (const [vao, mong] of cs) { const r = lamTieuDe(vao, V); can(r === mong, `${vao.slice(0, 40)} -> ${r}`); }
-  can(lamTieuDe('Acme Inc.12 Main StreetBoston, MA 02110', 'RE: x Mr. John Roe, Boston, MA 02110 Dear') === '', 'bẩn cả hai nguồn phải rỗng');
+  { const r = lamTieuDe('Acme Inc.12 Main StreetBoston, MA 02110', 'RE: x Mr. John Roe, Boston, MA 02110 Dear'); can(!/Acme|Main|Boston|John|02110/.test(r), `bẩn cả hai nguồn: ${r}`); }
   const t0 = Date.now(); lamTieuDe('Mr. '.repeat(40000), 'RE: ' + 'In your '.repeat(40000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+});
+ca('vòng 9: khối người nhận không danh xưng / địa chỉ nước ngoài, tên bên xin học từ thân thư, ATTN, tên trước chức danh cán bộ; giữ "Dr. Martens"', () => {
+  const V = 'RE: The tariff classification of widgets from China In your letter dated May 1, 2009, you requested a ruling.';
+  const cs = [
+    ['The tariff classification of plastic bags from China Wang Bule Guangzhou SIRUIER Green Packaging Technology Co., Ltd. Room 1601-05, Building B3, Tianhe District, Guangdong Province, China', 'The tariff classification of plastic bags from China'],
+    ['The tariff classification of a light fixture from China Jane Doe Brand X Lighting 123 Main Street Calgary, Alberta T2P 1J9 Canada', 'The tariff classification of a light fixture from China'],
+    ['The tariff classification of Dr. Martens boots from Vietnam', 'The tariff classification of Dr. Martens boots from Vietnam'],
+    ['The tariff classification of Building Blocks from Denmark', 'The tariff classification of Building Blocks from Denmark'],
+    ['The tariff classification of a road bicycle from Taiwan', 'The tariff classification of a road bicycle from Taiwan'],
+  ];
+  for (const [vao, mong] of cs) { const r = lamTieuDe(vao, V); can(r === mong, `${vao.slice(0, 40)} -> ${r}`); }
+  can(lamTieuDe('Classification of certain LED display panels; NEOTI, LLC.', V, ['NEOTI, LLC.']) === 'Classification of certain LED display panels', 'NEOTI');
+  const thu = (text) => locMot({ rulingNumber: 'N999001', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '8471.30.0100', text }).banGhi;
+  const THAN = 'The merchandise is a portable computer with a screen and keyboard used for data processing. '.repeat(4);
+  const b1 = thu(`RE: The tariff classification of a laptop from China Wang Bule Guangzhou SIRUIER Technology Co., Ltd. Room 1601-05, Building B3, Guangdong Province, China In your letter dated May 1, 2020, you requested a ruling. ${THAN}`);
+  can(b1.van.startsWith('RE: The tariff classification of a laptop from China In your letter') && !/Wang|SIRUIER|Room|Guangdong Province/.test(b1.van), b1.van.slice(0, 160));
+  const b2 = thu(`RE: The tariff classification of a laptop from Canada; Article 509 Daniel E. Waltz Squire Patton Boggs (US) LLP 2550 M Street NW Washington, D.C. 20037 Dear [x]: ${THAN}`);
+  can(!/Waltz|Squire|2550 M Street|20037/.test(b2.van) && /Article 509/.test(b2.van), b2.van.slice(0, 160));
+  const b3 = thu(`RE: The tariff classification of a laptop from China In your letter you requested a ruling. ${THAN} This merchandise is subject to review. ATTN: Timothy R. Huyett, Supervisory Import Specialist This is our decision.`);
+  can(!/Timothy|Huyett/.test(b3.van) && /This is our decision\./.test(b3.van), b3.van.slice(-160));
+  const r4 = cheNguoi('Please contact Jane Q. Roe, National Import Specialist at the address. Import Specialist This decision stands.').ra;
+  can(!/Jane|Roe/.test(r4) && /Import Specialist This decision stands\./.test(r4), r4);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
