@@ -309,15 +309,15 @@ function dauCau(s, den) {
 // Tên sản phẩm, hoá chất viết hoa giữ nguyên vì chỉ bắt tên ĐỨNG SAU MỐC hoặc CÓ HẬU TỐ công ty. "on behalf of" trong lập luận phía sau giữ nguyên.
 const VUNG_MO = 2500;
 const TU_DUNG = String.raw`(?:See|Cf|Accord|Also|The|This|That|These|Those|In|On|For|By|From|To|At|As|Of|And|Or|A|An|We|You|Your|Our|It|Its|Per|With|Since|When|Please|Pursuant|Customs|CBP|U\.S|United|National|Harmonized)\b`;
-const TU_HOA = String.raw`(?!(?:Inc|Ltd|Corp|Co|LLC|LLP|NY|HQ)\b|[A-Z]{1,2}\d{4,}\b)[A-Z&][\w&'’/-]*(?:\.[A-Z][\w&'’/-]*)*(?:(?<=\b[A-Z])\.(?=\s+[A-Z]))?`; // "J.M.", "R." (tên viết tắt)
-const TEN_CTY = String.raw`(?!${TU_DUNG})${TU_HOA}(?:\s+(?:(?:of|and|de|du|la|y|&)\s+)?(?!(?:The|This|In|We|You|Your|It|A|An|CBP|Customs|U\.S)\b)${TU_HOA}){0,8}`; // "counsel for Briggs and CBP" không nuốt "and CBP"
-const HAU_TO_CTY = String.raw`,?\s+(?:Inc|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|Corp|Co|GmbH|S\.A\.S|S\.A|S\.p\.A|B\.V|N\.V|P\.C|P\.A|PA|AG|SA|SAS|Srl|S\.r\.l|KG|Pty|Pte|s\.r\.o|a\.s|Limited|Company|Corporation|Incorporated)\b\.?`;
+const TU_HOA = String.raw`(?!(?:Inc|Ltd|Corp|Co|LLC|LLP|NY|HQ)\b|[A-Z]{1,2}\d{4,}\b)[A-Z&][\w&'’/-]*(?:\.[A-Z][\w&'’/-]*)*(?:(?<=\b[A-Z])\.(?=\s+[A-Z]|,))?`; // "J.M.", "R." (tên viết tắt), "U.S., Inc."
+const TEN_CTY = String.raw`(?!${TU_DUNG})${TU_HOA}(?:\s+(?:(?:of|and|de|du|la|y|&)\s+)?(?!(?:The|This|In|We|You|Your|It|A|An|CBP)\b|Customs\s+and\s+Border)${TU_HOA}){0,8}`; // "counsel for Briggs and CBP" không nuốt "and CBP"; "Zisser Customs Law Group" vẫn là tên
+const HAU_TO_CTY = String.raw`,?\s+(?:Inc|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|Corp|Co|GmbH|S\.A\.S|S\.A|S\.p\.A|B\.V|N\.V|P\.C|P\.A|PA|PC|AG|SA|SAS|Srl|S\.r\.l|KG|Pty|Pte|s\.r\.o|a\.s|Limited|Company|Corporation|Incorporated)\b\.?`;
 const HAU_TO_HEP = String.raw`,?\s+(?:Inc|LLC|L\.L\.C|Ltd|Corp|GmbH|S\.A\.S|S\.p\.A|B\.V|N\.V|Limited|Corporation|Incorporated)\b\.?`; // không có Co/Company (dễ trùng tên hàng)
 const HAU_TO_LUAT = String.raw`(?:,?\s+(?:LLP|L\.L\.P|PLLC)|,\s*(?:P\.C|P\.A))\b\.?`; // "X, P.C." mới là hãng luật ("the P.C. Gizmo", "S.P.A." thì không)
 const CTY_ME = String.raw`(?:,\s+(?:a|an)\s+(?:wholly[- ]owned\s+)?(?:subsidiary|division|affiliate)\s+of\s+(?:the\s+)?${TU_HOA}(?:\s+${TU_HOA}){0,5}(?:${HAU_TO_CTY})?)?`;
 const NGOAC = String.raw`(?:,?\s*\([^()]{1,40}\))?`;
 const MOT_TEN = String.raw`(?:\[bên xin\](?:${HAU_TO_CTY})?(?:,?\s+(?:subsidiary|affiliate|division|parent)(?:\s+company)?,?\s+${TEN_CTY}(?:${HAU_TO_CTY})?)?|${TEN_CTY}\s+of\s+\[(?:bên xin|tên)\]|\[tên\](?:,?\s+of\s+${TEN_CTY}(?:${HAU_TO_CTY})?)?|${TEN_CTY}(?:,\s*${TU_HOA}){1,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?${HAU_TO_CTY}|${TEN_CTY}(?:${HAU_TO_CTY})?)${CTY_ME}${NGOAC}`; // "Sandler, Travis & Rosenberg, P.A."
-const CUM_TEN = String.raw`,?\s*(?:(?:your|their|its|the)\s+(?:clients?|customers?|company|principal|subsidiary|affiliate|parent(?:\s+company)?),?\s+)?${MOT_TEN}(?:(?:,\s*|\s+)(?:and|&)\s+(?:\[bên xin\]|${TEN_CTY}${HAU_TO_CTY}))*(?:\s+or\s+[“"][^”"]{1,20}[”"]\)?)?`; // "[bên xin] or “Requestor”)" (ngoặc mở đã bị che)
+const CUM_TEN = String.raw`,?\s*(?:(?:your|their|its|the)\s+(?:clients?|customers?|company|principal|subsidiary|affiliate|parent(?:\s+company)?),?\s+)?${MOT_TEN}(?:(?:,\s*|\s+)(?:and|&)\s+(?:\[bên xin\]|${TEN_CTY}${HAU_TO_CTY}))*(?:\s+or\s+\(?[“"][^”"]{1,20}[”"]\)?)?`; // "[bên xin] or “Requestor”)" (ngoặc mở đã bị che)
 const RE_CUM_TEN = new RegExp(CUM_TEN, 'y');
 const RE_MOC_MENH_DE = /,?\s*\b(?:(?:[Oo]n\s+the\s+|[Oo]n\s+|[Oo]f\s+)?[Bb]ehalf\s+(?:of|on)\b|[Oo]n\s+behalf(?=,)|[Ff]or\s+your\s+clients?\b)/g;
 // Sau tên còn chuỗi đồng vị chỉ gồm tên riêng + từ nối ("…, importer, David P. Reichwein, dba – DPR, Inc., you requested"): bỏ tiếp tới chỗ

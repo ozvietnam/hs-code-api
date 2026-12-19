@@ -345,6 +345,9 @@ ca('vòng 14 (mac-agy vòng 8): "counsel for <Tên>", "<Tên> (“Requestor”)"
     ['RE: x Specifically, Target General Merchandise (“Requestor”) is requesting a change. Target General Merchandise also states it.', 'RE: x Specifically, [bên xin] (“Requestor”) is requesting a change. [bên xin] also states it.'],
     ['RE: x Protest No. 1, received on December 31, 2020, filed by Sonnenberg & Cummingham, PA, on behalf of [bên xin] or “Big Kahuna”), regarding textiles.', 'RE: x Protest No. 1, received on December 31, 2020, filed, regarding textiles.'],
     ['RE: x you requested a tariff classification ruling on behalf of [bên xin] subsidiary, GENEWIZ. It is synthesized “in a GENEWIZ lab.”', 'RE: x you requested a tariff classification ruling. It is synthesized “in a [bên xin] lab.”'],
+    ['RE: x Protest No. 1, timely filed by Thomas L. Jarvis on behalf of [bên xin] or (“Protestant”). The Protest pertains to fans.', 'RE: x Protest No. 1, timely filed. The Protest pertains to fans.'],
+    ['RE: x Protest No. 2, timely filed by Zisser Customs Law Group, PC, on September 24, 2019, concerning lazer material.', 'RE: x Protest No. 2, timely filed on September 24, 2019, concerning lazer material.'],
+    ['RE: x Protest No. 3, which was filed on December 21, 2022 by MVE Biological Solutions U.S., Inc. (“protestant”). The protest pertains to canisters.', 'RE: x Protest No. 3, which was filed on December 21, 2022. The protest pertains to canisters.'],
     ['RE: x you requested a tariff classification ruling on behalf of your client [bên xin] s.r.o. We referred it to the laboratory.', 'RE: x you requested a tariff classification ruling. We referred it to the laboratory.'],
   ];
   for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }
