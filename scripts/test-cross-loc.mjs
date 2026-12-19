@@ -1,0 +1,201 @@
+import './test-isolate-data.mjs';
+// Lọc phán quyết CROSS công khai (scripts/phan-quyet/cross-loc.mjs): bỏ tên, địa chỉ, điện thoại, thư điện tử; bỏ mã Chương 99;
+// gắn cờ thu hồi; bỏ trùng; chia theo chương; ReDoS.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc } from './phan-quyet/cross-loc.mjs';
+
+const GOC = path.dirname(fileURLToPath(import.meta.url));
+let dat = 0; let truot = 0;
+function ca(ten, fn) { try { fn(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { truot += 1; console.log(`FAIL ${ten}: ${e.message}`); } }
+const can = (dk, msg) => { if (!dk) throw new Error(msg); };
+
+const THAN = 'Style B31486 is a handbag constructed of fully genuine leather. It is designed and sized to carry the small personal effects that are carried on a daily basis such as keys or a wallet. It has a textile-lined main compartment.';
+const thu = (o = {}) => ({
+  rulingNumber: 'N111977', rulingDate: '2010-07-07T23:00:00', collection: 'ny', subject: 'The tariff classification of a handbag from China',
+  tariffs: '4202.21.9000, 9903.88.15', revokedBy: [], modifiedBy: [], operationallyRevoked: false,
+  text: `N111977\r\rJuly 8, 2010\r\rCLA-2-42\r\rRachael Becker\rCole Haan\rOne Cole Haan Drive\rYarmouth, ME 04096\r\rRE:\tThe tariff classification of a handbag from China\r\rDear Ms. Becker:\r\r${THAN} Please contact Mr. John Smith at (212) 637-7020 or john.smith@cbp.dhs.gov for samples. The applicable subheading will be 4202.21.9000.\r\rIf you have any questions regarding the ruling, contact National Import Specialist Jane Doe at jane.doe@cbp.dhs.gov.`,
+  ...o,
+});
+
+ca('bỏ đầu thư (tên, địa chỉ), lời chào, khuôn mẫu cuối; che tên người, điện thoại, thư điện tử', () => {
+  const r = locMot(thu());
+  const v = r.banGhi.van;
+  can(!/Rachael|Becker|Cole Haan Drive|Yarmouth|John Smith|Jane Doe|637-7020|@/.test(v), v);
+  can(v.includes('[tên]') && v.includes('[điện thoại]') && v.includes('genuine leather') && v.includes('4202.21.9000'), v);
+  can(r.ten === 1 && r.dt === 1, `${r.ten} ${r.dt}`);
+});
+ca('mã: bỏ Chương 99, bỏ trùng, hs6 từ mã đầu; không có mã phân loại thì bỏ', () => {
+  can(JSON.stringify(cacMaPhanLoai('9903.88.15, 4202.21.9000, 4202.21.9000, 6402.99.31, rác')) === '["4202.21.9000","6402.99.31"]', 'cacMa');
+  const r = locMot(thu());
+  can(r.banGhi.hs6 === '420221' && r.banGhi.cacMa.length === 1, JSON.stringify(r.banGhi.cacMa));
+  can(locMot(thu({ tariffs: '9903.88.15' })).bo === 'khong-ma-phan-loai', 'chỉ 9903 phải bỏ');
+});
+ca('cờ thu hồi: revokedBy / modifiedBy / operationallyRevoked', () => {
+  can(locMot(thu()).banGhi.biThuHoi === false, 'sạch');
+  const a = locMot(thu({ revokedBy: ['H300001'] })).banGhi;
+  can(a.biThuHoi && a.thuHoiBoi[0] === 'H300001', JSON.stringify(a));
+  can(locMot(thu({ operationallyRevoked: true })).banGhi.biThuHoi, 'operationallyRevoked');
+});
+ca('ca ngược: văn ngắn, số sai, không phải object', () => {
+  can(locMot(thu({ text: 'RE: x short' })).bo === 'van-ngan', 'ngắn');
+  can(locMot(thu({ rulingNumber: '../x' })).bo === 'so-sai' && locMot(null).bo === 'so-sai', 'số sai');
+});
+ca('che thêm: điện thoại dính chữ, "Re:" chữ thường cắt đầu thư, cán bộ NIS, bên xin "on behalf of"', () => {
+  const a = cheNguoi('Washington, DC 20250 Tel. 202.720.4486Website: x. Attn: Binding Rulings Section, NIS Judy Lee.These products. NIS 231 handles rice.');
+  can(!/4486|Judy|Lee/.test(a.ra) && a.ra.includes('NIS 231') && a.dt === 1 && a.ten === 1, a.ra);
+  const b = cheNguoi('requested a ruling on behalf of Stonehill Group LLC (Brooklyn, NY). You describe the goods.');
+  can(b.ra === 'requested a ruling on behalf of [bên xin]. You describe the goods.' && b.ben === 1, b.ra);
+  const r = locMot(thu({ text: `Water Shipping US Inc. 16945 Northchase Drive Houston, TX 77060 Re: The tariff classification of meat ${THAN} The applicable subheading will be 4202.21.9000.` }));
+  can(r.banGhi && !/Northchase|Houston|77060/.test(r.banGhi.van), r.banGhi && r.banGhi.van);
+});
+ca('xuống dòng \\r thành khoảng trắng, không dính chữ ("ChinaIn")', () => {
+  const v = locMot(thu()).banGhi.van;
+  can(v.startsWith('RE: The tariff classification of a handbag from China ') && !/ChinaStyle|China[A-Z]/.test(v), v.slice(0, 120));
+});
+ca('bên xin: che hết câu kể cả hậu tố công ty, dba, tên viết tắt trong ngoặc, "for your client", khoảng trắng không ngắt', () => {
+  const ca1 = [
+    ['a ruling on behalf of ABC Screens LLC dba Wizard Screens. The item is a screen.', 'a ruling on behalf of [bên xin]. The item is a screen.'],
+    ['on behalf of Gravis Ltd. (“Gravis”). You describe the item.', 'on behalf of [bên xin]. You describe the item.'],
+    ['on behalf of Coating Technologies Inc. (“CTI”). The sample is a coat.', 'on behalf of [bên xin]. The sample is a coat.'],
+    ['a ruling for your client, Premier 1 Supplies LLC. The sample was sent.', 'a ruling for your client [bên xin]. The sample was sent.'],
+    ['on behalf of\u00a0Gilbarco Inc. The pump is used.', 'on behalf of [bên xin]. The pump is used.'],
+    ['In your letter dated May 1, 2019, on behalf of Acme Corp., you requested a ruling.', 'In your letter dated May 1, 2019, on behalf of [bên xin], you requested a ruling.'],
+    ['on behalf of your client, Arcadian Organic & Natural Meat Co. You describe beef.', 'on behalf of your client [bên xin]. You describe beef.'],
+    ['received July 20, 2010, 0n behalf of TSPS Industries Inc., dba Tagg Industries; you requested a ruling.', 'received July 20, 2010, 0n behalf of [bên xin]; you requested a ruling.'],
+    ['a ruling behalf of Assa Abloy, Inc. Photographs were sent.', 'a ruling behalf of [bên xin]. Photographs were sent.'],
+    ['you requested a ruling, on the behalf of ResMed Motor Technologies, Inc., on the classification of a motor.', 'you requested a ruling, on the behalf of [bên xin], on the classification of a motor.'],
+    ['dated June 28, 2013, on behalf your client Forbes Foods, you requested a ruling.', 'dated June 28, 2013, on behalf your client [bên xin], you requested a ruling.'],
+    ['a ruling, of behalf of your client, Connell Bros. Co. LLC, on “Amino Acids.” The acid is pure.', 'a ruling, of behalf of your client [bên xin], on “Amino Acids.” The acid is pure.'],
+    ['In the present case, your client, IIC, plans to import the cheese scrap.', 'In the present case, your client [bên xin], plans to import the cheese scrap.'],
+    ['on behalf of your client, Koala Toys Pty. Ltd. (Sydney, Australia). The goods are toys.', 'on behalf of your client [bên xin]. The goods are toys.'],
+    ['on behalf of Lucky Trading Co., Ltd. The sample is a cup.', 'on behalf of [bên xin]. The sample is a cup.'],
+    ['a ruling on behalf of Spin Master Inc. Color photographs were received.', 'a ruling on behalf of [bên xin]. Color photographs were received.'],
+    ['made on behalf of Plantation Patterns Furniture Company. FACTS: The goods are cushions.', 'made on behalf of [bên xin]. FACTS: The goods are cushions.'],
+    ['on behalf of your client Fred Meyer, Inc./The Kroger Co. Style 5290 is a pajama.', 'on behalf of your client [bên xin]. Style 5290 is a pajama.'],
+    ['on behalf your client, St. Louis Group. The product is a chemical.', 'on behalf your client [bên xin]. The product is a chemical.'],
+    ['on behalf of West Coast Marketing DBA Thane Direct U.S.A. A sample of the exercise system was received.', 'on behalf of [bên xin]. A sample of the exercise system was received.'],
+    ['on behalf of your client Bulklift International LLC, doing business as (“DBA”) Gravis, for woven polypropylene sleeves.', 'on behalf of your client [bên xin], for woven polypropylene sleeves.'],
+    ['on behalf of Omega Ltd., trading as Omega Home, regarding a lamp.', 'on behalf of [bên xin], regarding a lamp.'],
+    ['a ruling on behalf of Grohe America on whether the marking is acceptable.', 'a ruling on behalf of [bên xin] on whether the marking is acceptable.'],
+    ['on behalf of Igloo Corporation concerning your request for a ruling.', 'on behalf of [bên xin] concerning your request for a ruling.'],
+    ['on behalf of Bank of the West and Sons for three styles.', 'on behalf of [bên xin] for three styles.'],
+    ['on behalf of Acme Packaging.The item is a box.', 'on behalf of [bên xin].The item is a box.'],
+    ['on behalf of Northern Paint Canada.The anti-corrosive lacquer coating is sold.', 'on behalf of [bên xin].The anti-corrosive lacquer coating is sold.'],
+    ['on behalf of your client, Holland Foods BV.Product literature was sent.', 'on behalf of your client [bên xin].Product literature was sent.'],
+    ['on behalf of Delta Tech Inc.The oil is of Chinese origin.', 'on behalf of [bên xin].The oil is of Chinese origin.'],
+    ['on behalf of Kappa Corp. Descriptive literature was provided.', 'on behalf of [bên xin]. Descriptive literature was provided.'],
+    ['on behalf of Wizard Inc. dba Wizard Screens. The screen is retractable.', 'on behalf of [bên xin]. The screen is retractable.'],
+    ['on behalf of Max Ltd. d/b/a Maxi Toys (Brooklyn, NY). The toy is plush.', 'on behalf of [bên xin]. The toy is plush.'],
+  ];
+  for (const [vao, mong] of ca1) { const r = cheBenXin(vao); can(r.ra === mong && r.dem === 1, `${r.ra} | ${mong}`); }
+});
+ca('đầu thư không có "RE:": cắt sau lời chào; không có cả lời chào thì bỏ; "FURNITURE:" không bị coi là "RE:"', () => {
+  const t1 = `N111878 July 14, 2010 CATEGORY: Country of Origin Mr. Bernhard Pommer EOS GmbH Robert-Stirling-Ring 1 Krailling Dear Mr. Pommer: ${THAN} The country of origin is Germany.`;
+  const r1 = locMot(thu({ text: t1 }));
+  can(r1.banGhi && !/Pommer|Robert-Stirling|Krailling|EOS GmbH/.test(r1.banGhi.van) && r1.banGhi.van.startsWith('Style B31486'), r1.banGhi && r1.banGhi.van.slice(0, 80));
+  can(locMot(thu({ text: `Mr. X Y Company 1 Main St ${THAN} ${THAN}` })).bo === 'van-ngan', 'không RE:, không Dear phải bỏ');
+  const r3 = locMot(thu({ text: `HOME FURNITURE: catalog. Mr. A B. RE: The tariff classification of chairs ${THAN}` }));
+  can(r3.banGhi && r3.banGhi.van.startsWith('RE: The tariff classification of chairs'), r3.banGhi && r3.banGhi.van.slice(0, 60));
+});
+ca('hết hạn mức 160 ký tự mà chưa thấy hết câu: không nuốt cả đoạn, dừng ở dấu phẩy / chấm đầu tiên', () => {
+  const dai = `on behalf of Omega Group Holdings Worldwide ${'Ab'.repeat(30)}, ${'Y'.repeat(150)} Z`;
+  const r = cheBenXin(dai).ra;
+  can(r.startsWith('on behalf of [bên xin], ') && r.includes('Y'.repeat(150)), r.slice(0, 80));
+});
+ca('vòng 4: khối người nhận sau "RE:", DBA viết hoa, tên công ty cùng câu với bên xin, "Dr. Reddy’s"', () => {
+  const t1 = `RE: The tariff classification of Biokia berry products from Finland Ms. Jane Roe BDG International, Inc. 840 Tollgate Road Elgin, IL 60123 In your letter dated April 4, 2017, you requested a ruling. ${THAN}`;
+  const v1 = locMot(thu({ text: t1 })).banGhi.van;
+  can(!/BDG|Tollgate|Elgin|60123|Roe/.test(v1) && v1.startsWith('RE: The tariff classification of Biokia berry products from Finland In your letter'), v1.slice(0, 140));
+  const t2 = `RE: Article 509 Mr. John Doe Royal Customs Brokers, Inc., DBA Speed Global\u000b2299 Kenmore Ave\u000bBuffalo, NY 14207 In your letter you asked. ${THAN}`;
+  const v2 = locMot(thu({ text: t2 })).banGhi.van;
+  can(!/Royal|Kenmore|Buffalo|14207/.test(v2), v2.slice(0, 120));
+  const t3 = `RE: The tariff classification of a lamp Mr. Al Bo KPC Products 16 Goddard Irvine, California 92618 Dear Mr. Bo: ${THAN}`;
+  can(!/KPC|Goddard|Irvine|92618/.test(locMot(thu({ text: t3 })).banGhi.van), 't3');
+  const cs = [
+    ['on behalf of Mario Group Corp. DBA Mario Sardo Sales, Inc.; you requested a ruling.', /Mario|Sardo/],
+    ['on behalf of [x] its client, Grillblazer, LLC. The grill is steel.', /Grillblazer/],
+    ['a ruling on behalf of your client a division of Berwick Offray LLC. The ribbon is woven.', /Berwick|Offray/],
+    ['on behalf of your clients, Titin Athletic LLC and Samsung C&T America, Inc. The vest is padded.', /Titin|Samsung/],
+    ['on behalf of Dr. Reddy’s Laboratories, Inc. The tablets are generic.', /Reddy/],
+    ['a ruling on behalf of Oxford Industries division, Sugartown Worldwide, LLC, dba Lilly Pulitzer. The flap is cork.', /Sugartown|Lilly|Pulitzer/],
+    // vòng 5: chữ cái đầu viết tắt ("W.C.", "M.", "A.W.I.") không phải hết câu; "Flowers. Incorporated" gõ nhầm.
+    ['a ruling on behalf of your client, W.C. Bradley, DBA Zebco. The bags are vinyl.', /Bradley|Zebco/],
+    ['a ruling on behalf of your client, William M. Berry, dba Sundial Forest Products. The request was returned.', /Berry|Sundial/],
+    ['a ruling on behalf of A.W.I. Acquisition Co., dba Allied International. The samples are returned.', /Acquisition|Allied/],
+    ['a ruling on behalf of your client, J. Bond & Sons, Ltd. (dba JBS Equipment), located in Canada. The item is a bucket.', /Bond|JBS/],
+    ['a ruling on behalf of your client, Flowers. Incorporated, dba Burton & Burton. The sample is retained.', /Flowers|Burton/],
+    ['a ruling on behalf of your client, U.S. Surgitech, Inc. The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of your client, S.A. Vitabri, of Besancon, France. The ruling concerns gazebos.', /Vitabri/],
+  ];
+  for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /\. The|; you/.test(r), r); }
+});
+ca('vòng 5: tên bên xin nhắc lại trong thân văn bản cũng bị che; không che nhầm địa danh / chữ thường', () => {
+  const r1 = cheNguoi('In your letter, on behalf of your client, Pacific Motion DBA Stanton, you requested a ruling. Pacific Motion DBA Stanton, item the Upholstery Kit, is woven. The Motion Kit is red.').ra;
+  can(!/Pacific|Stanton/.test(r1) && /Upholstery Kit, is woven/.test(r1) && /The Motion Kit is red\./.test(r1), r1);
+  const r2 = cheNguoi('a ruling on behalf of Gamex, Inc. of St.-Paul, Quebec. Gamex, Inc. purchases used tractors.').ra;
+  can(!/Gamex/.test(r2) && /purchases used tractors/.test(r2), r2);
+  const r3 = cheNguoi('a ruling on behalf of your client, Renault Samsung Motors of Gangseo-gu, Republic of Korea. The heads are cast in Japan and assembled in Republic of Korea.').ra;
+  can(!/Renault/.test(r3) && /assembled in Republic of Korea\./.test(r3), r3);
+  const r4 = cheNguoi('a ruling on behalf of your client, Flowers. Incorporated, dba Burton & Burton. The ribbon has Flowers printed on it.').ra;
+  can(!/Burton/.test(r4) && /has Flowers printed/.test(r4), r4);
+  const r5 = cheNguoi('on behalf of Acme S.A. The product is a valve.').ra;
+  can(/\[bên xin\]\. The product is a valve\./.test(r5), r5);
+});
+ca('vòng 6: "J. & P.", "the U.S. …", ngoặc kép mở, dba trước dấu phẩy, "also known as", ZIP chỉ nhận mã bang thật', () => {
+  const cs = [
+    ['a ruling on behalf of J. & P. Coats, Inc. The thread is cotton.', /Coats|& P\./],
+    ['a ruling on behalf of the U.S. Surgitech, Inc. The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of “U.S. Surgitech, Inc.” The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of "U.S. Surgitech, Inc." The pad is foam.', /Surgitech/],
+    ['a ruling on behalf of your client Prinko Image Co. USA Inc. The pad is tape.', /Prinko|USA/],
+    ['a ruling on behalf of Juishi U.S.A. Fiberglass Co., you requested a ruling. The pad is glass.', /Juishi|Fiberglass/],
+    ['a ruling on behalf of Anhui Ruitong Intl. Trade Co., Ltd. The pad is a lens.', /Anhui|Ruitong|Trade/],
+    ['a ruling on behalf of Kathryn Bonanno, PG. FGA, Inc., you requested a ruling. The pad is wool.', /Bonanno|FGA/],
+    ['a ruling on behalf of your client, The London Dough Co. USA (Dover, DE), also known as Doughlicious. The pad is dough.', /Dough|Dover/],
+    ['a ruling on behalf of E. R. Squibb & Sons, LLC., a Bristol-Myers Squibb Company, you requested a ruling. The pad is a tablet.', /Squibb|Bristol/],
+  ];
+  for (const [vao, cam] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && /The (thread|pad) is/.test(r), r); }
+  const r0 = cheNguoi('on behalf of your client, Co. Expo Ltd., you requested a ruling. Spin Master Inc. Color photographs were sent.').ra;
+  can(!/Expo/.test(r0) && /Spin Master Inc\. Color photographs were sent\./.test(r0), r0);
+  const r1 = cheNguoi('on behalf of Acme Corp., its client, Pacific Motion LLC, dba Stanton, you requested a ruling.').ra;
+  can(!/Stanton|Pacific/.test(r1) && /you requested a ruling\./.test(r1), r1);
+  const r2 = cheNguoi('on behalf of Acme Corp., doing business as ("DBA") Gravis Footwear, you requested a ruling.').ra;
+  can(!/Gravis/.test(r2) && /you requested a ruling\./.test(r2), r2);
+  const r3 = cheNguoi('on behalf of Doughlicious Ltd., also known as Doughlicious USA, you requested a ruling.').ra;
+  can(!/Doughlicious/.test(r3) && /you requested a ruling\./.test(r3), r3);
+  const t4 = `RE: The tariff classification of Dr. Martens model AB 12345 Your request asks about boots. ${THAN}`;
+  const v4 = locMot(thu({ text: t4 })).banGhi.van;
+  can(/^RE: The tariff classification of (?:Dr\. Martens|\[tên\]) model AB 12345 Your request/.test(v4), v4.slice(0, 120)); // tiêu đề không bị cắt ("Dr. Martens" bị che theo luật danh xưng là chấp nhận được)
+  const t5 = `RE: The tariff classification of boots from China Ms. Jane Roe Acme Shoes 1 Main St Springfield, Illinois 62701 Dear Ms. Roe: ${THAN}`;
+  const v5 = locMot(thu({ text: t5 })).banGhi.van;
+  can(!/Acme|Springfield|62701|Roe/.test(v5), v5.slice(0, 120));
+});
+ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
+  const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
+  can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
+});
+ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl.gz + tong-ket.json', () => {
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'cross-loc-'));
+  const tho = path.join(tam, 'tho'); const ra = path.join(tam, 'ra'); fs.mkdirSync(tho);
+  fs.writeFileSync(path.join(tho, 'N111.jsonl'), [thu({ rulingNumber: 'N111979' }), thu(), thu(), thu({ rulingNumber: 'N111980', tariffs: '6402.99.31' })].map((x) => JSON.stringify(x)).join('\n') + '\n{hỏng\n');
+  const { tk } = locThuMuc(tho);
+  can(tk.doc === 5 && tk.giu === 3 && tk.trung === 1 && tk.bo['json-hong'] === 1 && tk.theoChuong['42'] === 2 && tk.theoChuong['64'] === 1, JSON.stringify(tk));
+  const r = spawnSync(process.execPath, [path.join(GOC, 'phan-quyet/cross-loc.mjs'), `--tho=${tho}`, `--ra=${ra}`], { encoding: 'utf8' });
+  const d42 = zlib.gunzipSync(fs.readFileSync(path.join(ra, '42.jsonl.gz'))).toString().trim().split('\n').map((l) => JSON.parse(l));
+  can(r.status === 0 && d42.map((x) => x.so).join(',') === 'N111977,N111979' && fs.existsSync(path.join(ra, 'tong-ket.json')), r.stdout + r.stderr);
+  const r2 = spawnSync(process.execPath, [path.join(GOC, 'phan-quyet/cross-loc.mjs'), '--tho'], { encoding: 'utf8' });
+  can(r2.status === 2, `thiếu tham số phải thoát 2: ${r2.status}`);
+  fs.rmSync(tam, { recursive: true, force: true });
+});
+ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
+  for (const s of ['[bên xin] Aaa '.repeat(40000), `[bên xin] ${'Aaa Bbb, '.repeat(40000)}`, 'on behalf of X Inc. DBA '.repeat(40000), `RE: x ${'Mr. A '.repeat(40000)}`, 'your client, A, '.repeat(40000), 'behalf behalf '.repeat(40000), 'on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
+    const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+  }
+});
+console.log(`test-cross-loc: ${dat} passed, ${truot} failed`);
+process.exit(truot ? 1 : 0);
