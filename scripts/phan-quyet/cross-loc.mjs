@@ -288,12 +288,31 @@ function dauCau(s, den) {
 // Bỏ MỆNH ĐỀ chứ không bỏ cả câu: từ ", on behalf of …" / "filed by …" tới chỗ câu chuyển ý (", you requested", ", requesting",
 // " contesting", ", in which", ", on tariff…", ", for two products…", " regarding"…) hoặc hết câu — giữ phần còn lại của câu (tên sản phẩm).
 // "…, customs broker." (câu giới thiệu người nộp mẫu) thì bỏ cả câu. Không xoá dòng "RE: <tiêu đề>" (giuDau ký tự đầu).
-// Phân biệt hoa/thường tường minh (không cờ i) để "ruling for <Công ty>" / "issued to <Công ty>" / "initiated by <Công ty>" chỉ bắt khi tên viết hoa.
-const RE_MOC_MENH_DE = /,?\s*\b(?:(?:[Oo]n\s+the\s+|[Oo]n\s+|[Oo]f\s+)?[Bb]ehalf\s+(?:of|on)|[Ff]iled\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by|[Ff]or\s+your\s+clients?|initiated\s+by(?=\s+[A-Z])|(?<=\bissued\s+)to(?=\s+[A-Z][a-z])|(?<=\b(?:classification|binding)\s+ruling\s+)for\s+(?:your\s+(?:company|customer|client),?\s+)?(?=[A-Z]))\b/g;
+const RE_MOC_MENH_DE = /,?\s*\b(?:(?:[Oo]n\s+the\s+|[Oo]n\s+|[Oo]f\s+)?[Bb]ehalf\s+(?:of|on)|[Ff]iled\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by|[Ff]or\s+your\s+clients?)\b/g;
 const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s+which\b|on\s+(?:the\s+)?(?:tariff|classification|country|status|eligibility)\b|for\s+(?:the\s+)?(?:tariff|classification|two|three|four|five|several|a|an|its|their)\b|regarding\b|concerning\b|seeking\b|which\b|who\b|asking\b|to\s+(?:request|determine|obtain)\b|on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},)/g;
 const RE_CAU_MOI_GIOI = /\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/gi; // "Samples were submitted by <Tên> of <Công ty>, customs broker."
+// Tên công ty ngay sau "issued to" / "initiated by" / "(classification|binding) ruling for": chỉ bỏ ĐÚNG cụm tên (không bỏ mệnh đề — tên sản phẩm,
+// hoá chất cũng viết hoa). "ruling for" chỉ bắt khi tên có hậu tố công ty hoặc đứng sau "your company/customer/client".
+const TU_HOA = String.raw`[A-Z&][\w&'’-]*(?:\.[A-Z][\w&'’-]*)*(?:(?<=\.[A-Z])\.(?=\s+[A-Z][a-z]))?`; // "J.M", "C.O.P" — không nuốt dấu chấm hết câu
+const TEN_CTY = String.raw`${TU_HOA}(?:\s+(?:${TU_HOA}|of|and|de)){0,8}`;
+const CTY_ME = String.raw`(?:,\s+a\s+(?:wholly[- ]owned\s+)?(?:subsidiary|division)\s+of\s+(?:the\s+)?${TU_HOA}(?:\s+${TU_HOA}){0,5})?`; // ", a subsidiary of the J.M. Smucker Company"
+
+const HAU_TO_CTY = String.raw`,?\s+(?:Inc|LLC|LLP|Ltd|Corp|Co|GmbH|S\.A|Limited|Company)\b\.?`;
+const RE_TEN_SAU_MOC = new RegExp(String.raw`\b(issued)\s+to\s+(?!you\b|the\b|U\.S\.)${TEN_CTY}(?:${HAU_TO_CTY})?${CTY_ME}(?:\s*\([^()]{1,40}\))?`
+  + String.raw`|\b(initiated)\s+by\s+${TEN_CTY}(?:${HAU_TO_CTY})?${CTY_ME}(?:\s*\([^()]{1,40}\))?`
+  + String.raw`|\b((?:classification|binding)\s+ruling)\s+for\s+(?:your\s+(?:company|customer|client),?\s+${TEN_CTY}(?:${HAU_TO_CTY})?|${TEN_CTY}${HAU_TO_CTY})${CTY_ME}(?:\s*\([^()]{1,40}\))?`, 'g');
+export function boTenSauMoc(van, giuDau = 0) {
+  const s = String(van || ''); let dem = 0;
+  const ra = s.slice(0, giuDau) + s.slice(giuDau).replace(RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => {
+    if (o > 2500) return x;
+    dem += 1; const sau = toan.slice(o + x.length);
+    return `${a || b || c}${/\.$/.test(x) && (!sau.trim() || /^\s+[A-Z]/.test(sau)) ? '.' : ''}`;
+  });
+  return { ra, dem };
+}
 export function boCauBenXin(van, giuDau = 0) {
-  let s = String(van || ''); let dem = 0; let tu = 0;
+  const t = boTenSauMoc(van, giuDau);
+  let s = t.ra; let dem = t.dem; let tu = 0;
   for (let vong = 0; vong < 200; vong += 1) {
     RE_MOC_MENH_DE.lastIndex = Math.max(tu, giuDau); const m = RE_MOC_MENH_DE.exec(s); if (!m || m.index > 2500) break;
     const ketC = ketCau(s, m.index + m[0].length);
