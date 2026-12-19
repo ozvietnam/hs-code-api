@@ -265,8 +265,12 @@ function catTieuDe(chu, tenBenXin = []) {
 }
 // Tiêu đề HQ "<Tên công ty>( :) Request for Internal Advice; …" (H337896, H342446): tên đứng trước tên thủ tục là bên xin → bỏ.
 const RE_TEN_TRUOC_THU_TUC = /^(RE:\s*)?(?:[A-Z][\w&'’.,-]*\s+){1,6}?(?:[A-Z][\w&'’.,-]*)?:?\s*(?=Request for (?:Internal Advice|Reconsideration|Further Review)\b|Internal Advice Request\b)/;
-export function boTenTruocThuTuc(s) { return String(s || '').replace(RE_TEN_TRUOC_THU_TUC, '$1'); }
-export function lamTieuDe(subject, vanDaLoc, tenBenXin = []) { return boTenTruocThuTuc(lamTieuDe0(subject, vanDaLoc, tenBenXin)); }
+let reTenCuoiTieuDe = null; // "Application for Further Review of Protest No. 1; B&K, LLC" (H295445): tên công ty sau ";" cuối tiêu đề
+export function boTenTruocThuTuc(s) {
+  reTenCuoiTieuDe ||= new RegExp(String.raw`;\s*${TEN_CTY}${HAU_TO_CTY}\s*$`);
+  return String(s || '').replace(RE_TEN_TRUOC_THU_TUC, '$1').replace(reTenCuoiTieuDe, '');
+}
+export function lamTieuDe(subject, vanDaLoc, tenBenXin = []) { return boTenTruocThuTuc(lamTieuDe0(subject, vanDaLoc, tenBenXin).replace(/\s*Attn\.?:?\s*\[tên\].*$/, '')); } // "…shoesAttn. [tên], Import Specialist"
 function lamTieuDe0(subject, vanDaLoc, tenBenXin = []) {
   const dau = catTieuDe(subject, tenBenXin);
   if (dau && /^[A-Z0-9"“‘']/.test(dau) && !RE_DIA_CHI_TIEU_DE.test(dau)) return dau; // "eived in this office…" (tiêu đề là thân thư cụt) → lấy từ RE:
@@ -357,6 +361,8 @@ function thayTrongVung(s, tu, den, re, thay) {
 // ngoặc; chỉ học tên từ mốc CHẮC là bên xin / người đại diện ("At the request of", "importer", "broker", "counsel", hãng luật) và từ 2 chữ
 // viết hoa trở lên. KHÔNG học tên công ty có hậu tố / sau "issued to" (thường trùng thương hiệu: "Rolls Royce A250 Engine", "the Shinola 705").
 const RE_HAU_TO_DUOI = new RegExp(String.raw`(?:${HAU_TO_CTY}).*$|,\s+(?:a|an)\s+(?:wholly|subsidiary|division|affiliate).*$|\s*,?\s*\(.*$`);
+const RE_VAI_TRO = /^(?:[Pp]rotestant|[Rr]equestor|[Pp]etitioner|[Ii]mporter|[Aa]pplicant|[Cc]ompany|[Cc]lient|[Ss]urety|AFR|IA|SOM|HTSUS|CBP|NY|HQ|CIT|CAFC|GRI|ENs?|USA|US)$/;
+const RE_TEN_TAT = /\(\s*(?:hereinafter,?\s*)?(?:[“"]([A-Z][^”"]{1,29})[”"]|([A-Z][\w&'’.-]{1,29})\s*\))/g; // "(“Coway”)", "(Coway)"
 // "counsel for <Tên>" / "<Tên> (“Requestor”)" chắc chắn là bên xin: nhận cả tên 1 chữ (≥ 4 ký tự: "Overgaard", "Jammy"; hoặc 3 chữ hoa "ENS").
 function loiTen(x, motChu = false) {
   const t = String(x || '').replace(/^(?:the\s+(?:law\s+)?firm\s+of\s+|The\s+|(?:your|their|its|the)\s+(?:clients?|customers?|company|principal),?\s+)/, '').replace(RE_HAU_TO_DUOI, '').replace(/[\s,.;:]+$/, '').trim();
@@ -371,8 +377,12 @@ export function boTenSauMoc(van, giuDau = 0) {
   let s = String(van || ''); let dem = 0; const ten = new Set();
   const vung = () => Math.min(s.length, giuDau + VUNG_MO);
   const buoc = (tu, den, re, thay) => { const r = thayTrongVung(s, tu, den, re, thay); s = r.ra; dem += r.dem; };
-  const hoc = (x, motChu = false) => { for (const y of [x, String(x || '').split(/\s+of\s+/)[0]]) { const l = loiTen(y, motChu); if (l) ten.add(l); } }; // "LA Lucky of California" → cả "LA Lucky"
-  buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { if (a && /^(?:submitted|filed|initiated|requested)/.test(a)) hoc(x.slice(a.length).replace(/^\s*by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+)?/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
+  const hoc = (x, motChu = false) => {
+    for (const y of [x, String(x || '').split(/\s+of\s+/)[0]]) { const l = loiTen(y, motChu); if (l) ten.add(l); }
+    for (const m of String(x || '').matchAll(RE_TEN_TAT)) { const t = m[1] || m[2]; if (!RE_VAI_TRO.test(t)) ten.add(t); } // tên tắt "(“Coway”)"
+  }; // "LA Lucky of California" → cả "LA Lucky"
+  buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { if (!(a && /^(?:submitted|filed|initiated|requested)/.test(a))) for (const m of x.matchAll(RE_TEN_TAT)) { const t = m[1] || m[2]; if (!RE_VAI_TRO.test(t)) ten.add(t); }
+    if (a && /^(?:submitted|filed|initiated|requested)/.test(a)) hoc(x.slice(a.length).replace(/^\s*by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+)?/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_YEU_CAU, (x) => { hoc(x, true); return '[bên xin]'; });
   buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong, o, toan) => { hoc(x.slice(moc.length + noi.length, x.length - dong.length), /^[Cc]ounsel\s+(?:for|to)/.test(moc)); return `${moc}${noi}[bên xin]${dong}${!dong && giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_NGOAC_LUAT, () => '([bên xin])');
@@ -429,8 +439,17 @@ export function boCauBenXin(van, giuDau = 0) {
     s = `${s.slice(0, m.index)}${cham}${s.slice(den)}`.replace(/ {2,}/g, ' '); dem += 1; tu = m.index;
   }
   { const r = cheTenDaHoc(s, giuDau, tenCum); s = r.ra; dem += r.dem; }
+  // Tên gọi tắt của bên xin đặt trong ngoặc ngay sau chỗ che ("[bên xin] (“B&K”)", "(“Coway”)"): bỏ ngoặc, che mọi chỗ nhắc tên tắt (trừ vai trò).
+  { const tat = new Set();
+    s = s.replace(/\[bên xin\]\s*\(\s*(?:hereinafter,?\s*)?[“"]([^”"]{2,30})[”"](?:\s+or\s+[“"]([^”"]{2,30})[”"])?\s*\)/g, (x, a, b) => {
+      for (const t of [a, b]) if (t && !RE_VAI_TRO.test(t) && /^[A-Z]/.test(t)) tat.add(t);
+      const vai = [a, b].find((t) => t && /^(?:[Pp]rotestant|[Rr]equestor|[Pp]etitioner)$/.test(t));
+      return vai ? `[bên xin] (“${vai}”)` : '[bên xin]';
+    });
+    const r = cheTenDaHoc(s, giuDau, tat); s = r.ra; dem += r.dem; }
   // Dọn dấu sau khi bỏ tên: ",," / "[bên xin].)" / chỗ che dính chữ ("2007.[bên xin] you", "ruling.[bên xin]At").
-  s = s.replace(/,\s*,/g, ',').replace(/\b(filed|submitted|amended|initiated|issued),\s+(?=on\s+[A-Z][a-z]+\s+\d)/g, '$1 ').replace(/\[bên xin\]\.\)/g, '[bên xin])').replace(/(?<=[\w.])\[bên xin\]/g, ' [bên xin]').replace(/\[bên xin\](?=[A-Za-z])/g, '[bên xin] ');
+  s = s.replace(/\bAttn\.?:?\s*\[tên\],?\s*(?:(?:Supervisory|Senior|National|Acting)\s+)*Import\s+Specialist\b[\s,.;:]*/g, '') // "Attn.: [tên], Import Specialist" (H295154)
+    .replace(/,\s*,/g, ',').replace(/\b(filed|submitted|amended|initiated|issued),\s+(?=on\s+[A-Z][a-z]+\s+\d)/g, '$1 ').replace(/\[bên xin\]\.\)/g, '[bên xin])').replace(/(?<=[\w.])\[bên xin\]/g, ' [bên xin]').replace(/\[bên xin\](?=[A-Za-z])/g, '[bên xin] ');
   return { ra: s, dem };
 }
 // "[bên xin], LLP" / "[bên xin] Inc. manufactures" → bỏ hậu tố công ty còn sót sau chỗ che; giữ dấu chấm nếu đó là hết câu.
@@ -455,6 +474,8 @@ export function locMot(j) {
   if (hs6.length !== 6 || ch < 1 || ch > 97) return { bo: 'ma-ngoai-97-chuong' };
   const anLe = baoVeAnLe(lamSachCross(j.text, { giuMoc: true }));
   const sach = cheNguoi(anLe.ra);
+  reTenCuoiTieuDe ||= new RegExp(String.raw`;\s*${TEN_CTY}${HAU_TO_CTY}\s*$`);
+  sach.ra = sach.ra.replace(new RegExp(`${reTenCuoiTieuDe.source.slice(0, -1)}(?=${MOC_HET_TIEU_DE})`), ''); // dòng RE: "…; B&K, LLC⁣"
   const moc = sach.ra.indexOf(MOC_HET_TIEU_DE);
   const giuDau = moc >= 0 ? moc + 1 : 0;
   const bc = boCauBenXin(sach.ra, giuDau); sach.ra = traAnLe(boTenTruocThuTuc(boHauToBenXin(bc.ra.split(MOC_HET_TIEU_DE).join(''))), anLe.kho); sach.boCau = bc.dem;
