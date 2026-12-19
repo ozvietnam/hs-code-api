@@ -158,15 +158,34 @@ export function cheBenXin(chu) {
   return { ra: d.ra, dem: a.dem + b.dem + c.dem + d.dem };
 }
 
+// Địa chỉ đường phố của bên xin ngay sau tên đã che (văn bản 2007-2009): "[bên xin] located at 48 S Service Road, Melville, NY 11747, you …",
+// "[bên xin]. 9th St., Suite C701, Los Angeles, CA 90079, you …". Chỉ che khi đoạn giữa "[bên xin]" và "<Thành phố>, <MÃ BANG> <ZIP>"
+// (tối đa 160 ký tự, không qua ";") chỉ có chữ thường thuộc danh sách địa chỉ — không nuốt câu mô tả hàng.
+const MA_BANG = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY';
+const RE_DIA_CHI_SAU = new RegExp(`\\[bên xin\\]([^;]{0,160}?,\\s*(?:${MA_BANG})\\.?,?\\s+\\d{5}(?:-\\d{4})?)(?![\\d-])`, 'g');
+const CHU_DIA_CHI = new Set(['located', 'at', 'of', 'in', 'subsidiary', 'division', 'a', 'an', 'the', 'and', 'floor', 'fl', 'suite', 'ste', 'unit', 'room', 'building', 'c/o', 'p.o', 'box', 'st', 'th', 'nd', 'rd', 'with', 'offices', 'office', 'headquartered', 'based']);
+function cheDiaChiSauBenXin(s) {
+  let dem = 0;
+  const ra = s.replace(RE_DIA_CHI_SAU, (m, doan) => {
+    const thuong = doan.replace(/\[bên xin\]/g, ' ').match(/(?<![A-Za-z])[a-z][a-z/.]*/g) || [];
+    if (thuong.some((w) => !CHU_DIA_CHI.has(w.replace(/\.$/, '')))) return m;
+    dem += 1;
+    return '[bên xin] [địa chỉ]';
+  });
+  return { ra, dem };
+}
+
 export function cheNguoi(s) {
   let ten = 0; let dt = 0;
   const bx = cheBenXin(xoaThuDienTu(String(s || '')));
   const ben = bx.dem;
-  const ra = bx.ra
+  const dcx = cheDiaChiSauBenXin(bx.ra);
+  const dc = dcx.dem;
+  const ra = dcx.ra
     .replace(RE_TEN, () => { ten += 1; return '[tên]'; })
     .replace(RE_CAN_BO, (m, chuc) => { ten += 1; return `${chuc} [tên]`; })
     .replace(RE_DT, () => { dt += 1; return '[điện thoại]'; });
-  return { ra, ten, dt, ben };
+  return { ra, ten, dt, ben, dc };
 }
 
 /** Các mã HTS phân loại hàng (bỏ Chương 99), giữ thứ tự, bỏ trùng. */
@@ -194,13 +213,13 @@ export function locMot(j) {
       biThuHoi: Boolean(j.operationallyRevoked) || thuHoi.length > 0, thuHoiBoi: thuHoi,
       van: sach.ra,
     },
-    ten: sach.ten + tieuDe.ten, dt: sach.dt + tieuDe.dt, ben: sach.ben + tieuDe.ben,
+    ten: sach.ten + tieuDe.ten, dt: sach.dt + tieuDe.dt, ben: sach.ben + tieuDe.ben, dc: (sach.dc || 0) + (tieuDe.dc || 0),
   };
 }
 
 export function locThuMuc(tho) {
   const theoChuong = new Map(); const daCo = new Set();
-  const tk = { doc: 0, giu: 0, trung: 0, bo: {}, cheTen: 0, cheDienThoai: 0, cheBenXin: 0, biThuHoi: 0, theoChuong: {} };
+  const tk = { doc: 0, giu: 0, trung: 0, bo: {}, cheTen: 0, cheDienThoai: 0, cheBenXin: 0, cheDiaChi: 0, biThuHoi: 0, theoChuong: {} };
   for (const f of fs.readdirSync(tho).filter((x) => x.endsWith('.jsonl')).sort()) {
     for (const dong of fs.readFileSync(path.join(tho, f), 'utf8').split('\n')) {
       if (!dong.trim()) continue;
@@ -210,7 +229,7 @@ export function locThuMuc(tho) {
       const r = locMot(j);
       if (!r.banGhi) { tk.bo[r.bo] = (tk.bo[r.bo] || 0) + 1; continue; }
       daCo.add(j.rulingNumber);
-      tk.giu += 1; tk.cheTen += r.ten; tk.cheDienThoai += r.dt; tk.cheBenXin += r.ben; if (r.banGhi.biThuHoi) tk.biThuHoi += 1;
+      tk.giu += 1; tk.cheTen += r.ten; tk.cheDienThoai += r.dt; tk.cheBenXin += r.ben; tk.cheDiaChi += r.dc || 0; if (r.banGhi.biThuHoi) tk.biThuHoi += 1;
       const c = r.banGhi.hs6.slice(0, 2);
       if (!theoChuong.has(c)) theoChuong.set(c, []);
       theoChuong.get(c).push(r.banGhi);

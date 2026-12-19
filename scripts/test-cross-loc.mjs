@@ -175,6 +175,18 @@ ca('vòng 6: "J. & P.", "the U.S. …", ngoặc kép mở, dba trước dấu ph
   const v5 = locMot(thu({ text: t5 })).banGhi.van;
   can(!/Acme|Springfield|62701|Roe/.test(v5), v5.slice(0, 120));
 });
+ca('vòng 7: che địa chỉ đường phố ngay sau tên bên xin (văn bản 2007-2009); không che câu mô tả có thành phố + ZIP, không che số model', () => {
+  const cs = [
+    ['In your letter dated August 20, 2007, on behalf of Acme Planners Inc. located at 48 S Service Road, Melville, NY 11747, you requested a ruling.', /Service Road|Melville|11747/],
+    ['on behalf of Zeta Knit Inc. 9th St., Suite C701, Los Angeles, CA 90079, you requested a classification.', /Suite C701|Los Angeles|90079/],
+    ['on behalf of Big Co. subsidiary Small Co., 1411 Broadway, 7th floor, New York, NY 10018, you requested a classification.', /Broadway|10018/],
+    ['on behalf of Delta Inc. B, Unit 1D, Brooklyn Army Terminal, Brooklyn, NY 11220, you requested a classification.', /Brooklyn|11220/],
+  ];
+  for (const [vao, cam] of cs) { const r = cheNguoi(vao); can(!cam.test(r.ra) && /\[địa chỉ\], you requested/.test(r.ra) && r.dc === 1, r.ra); }
+  const giu = ['on behalf of Acme Inc. The carts are shipped to the warehouse in Dallas, TX 75201 for sale.', 'Model number MT 10026 measures 18 inches.'];
+  for (const x of giu) { const r = cheNguoi(x); can(/Dallas, TX 75201|MT 10026/.test(r.ra) && !r.dc, r.ra); }
+  const t0 = Date.now(); cheNguoi('[bên xin] '.repeat(40000) + ', NY 10018'); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);

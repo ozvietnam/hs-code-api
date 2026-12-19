@@ -52,7 +52,8 @@ const MAU_LOT = {
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
 };
-const RE_ZIP = new RegExp(`\\b(?:${MA_BANG}),? \\d{5}(?:-\\d{4})?\\b`);
+// Có dấu phẩy trước mã bang ("Melville, NY 11747"); không bắt số model "MT 10026" (N004780).
+const RE_ZIP = new RegExp(`,\\s*(?:${MA_BANG})\\.?,? \\d{5}(?:-\\d{4})?\\b`);
 
 ca('0 mẫu lọt: thư điện tử, danh xưng + tên, điện thoại, tên cán bộ, tên bên xin sau "behalf of" / "your client"', () => {
   const dem = {}; const vd = {};
