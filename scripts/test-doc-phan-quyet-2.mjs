@@ -68,7 +68,9 @@ const may = http.createServer((req, res) => {
     dem[laA ? 'A' : 'B'] += 1;
     if (laA) daThayDieuKienVN = /nồi hơi công nghiệp/.test(j.messages[1].content);
     const noiDung = laA ? JSON.stringify(DOC_A) : JSON.stringify(DOC_B(j.messages[1].content));
-    res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: noiDung } }] }));
+    const tra = () => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: noiDung } }] })); };
+    // Mục có dấu CHAM-LAM trả chậm 5 giây ⇒ đang bay khi bị ngắt (ca SIGTERM).
+    if (laA && /CHAM-LAM/.test(j.messages[1].content)) setTimeout(tra, 5000); else tra();
   });
 });
 await new Promise((r) => may.listen(0, '127.0.0.1', r));
@@ -169,6 +171,27 @@ await ca('nguyên văn: khớp phải trọn chữ hai đầu ("not plastic" ≠
   can(coNguyenVan('not plastic material', 'it is not plastic material.'), 'khớp thường trượt');
   can(coNguyenVan('traction on the floor', 'high tractionon the floor.'), 'chữ dính trượt');
   const t0 = Date.now(); coNguyenVan('word word word word x', 'word '.repeat(40000)); can(Date.now() - t0 < 2000, 'chậm');
+});
+await ca('SIGTERM bản 2: thoát 143 ngay sau mục 1, không ghi mục 2 đang dở; chạy lại ra 2/2 id, 0 trùng', async () => {
+  const vao3 = path.join(tam, 'vao3.jsonl'); const ra3 = path.join(tam, 'ra3.jsonl');
+  fs.writeFileSync(vao3, [{ id: 'CROSS:S1', van: VAN }, { id: 'CROSS:S2', van: `CHAM-LAM ${VAN}` }]
+    .map((d) => JSON.stringify({ ...d, nguon: 'CROSS', so: d.id.slice(6), hs6: '851640' })).join('\n') + '\n');
+  const docDong = () => (fs.existsSync(ra3) ? fs.readFileSync(ra3, 'utf8').split('\n').filter(Boolean) : []);
+  const chay3 = (ngat) => new Promise((res) => {
+    const p = spawn(process.execPath, [path.join(GOC, 'phan-quyet/doc-phan-quyet-2.mjs'), `--vao=${vao3}`], { env: { ...process.env, OZ_GPU_URL: `http://127.0.0.1:${may.address().port}`, OZ_GPU_MODEL: 'gia', OZ_GPU_KET_QUA: ra3, OZ_GPU_LUONG: '1' } });
+    let out = ''; p.stderr.on('data', (c) => { out += c; });
+    let luc = 0;
+    // Ngắt khi mục 1 đã ghi xong (không đoán giờ: nạp goi-bac lần đầu mất vài giây), lúc đó mục 2 đang chờ 5 giây ở lượt A.
+    const canh = ngat ? setInterval(() => { if (docDong().length === 1) { clearInterval(canh); luc = Date.now(); p.kill('SIGTERM'); } }, 30) : null;
+    p.on('close', (code) => { if (canh) clearInterval(canh); res({ code, out, ms: luc ? Date.now() - luc : 0 }); });
+  });
+  const r = await chay3(true);
+  const dong = docDong();
+  can(r.code === 143 && dong.length === 1 && JSON.parse(dong[0]).id === 'CROSS:S1' && JSON.parse(dong[0]).banGhi && r.ms < 1500, `${r.code} ${dong.length} ${r.ms}ms ${r.out}`);
+  can(dong.every((l) => { try { JSON.parse(l); return true; } catch { return false; } }), 'có dòng dở');
+  const r2 = await chay3(false);
+  const ids = docDong().map((l) => JSON.parse(l).id);
+  can(r2.code === 0 && ids.length === 2 && new Set(ids).size === 2, `${r2.code} ${JSON.stringify(ids)}`);
 });
 await ca('CLI: cờ --json không có dấu bằng được nhận', async () => {
   const r = await new Promise((res) => {
