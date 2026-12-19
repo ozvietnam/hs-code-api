@@ -446,7 +446,8 @@ export function boCauBenXin(van, giuDau = 0) {
   { const r = cheTenDaHoc(s, giuDau, tenCum, chuTheCum); s = r.ra; dem += r.dem; }
   // Tên gọi tắt của bên xin đặt trong ngoặc ngay sau chỗ che ("[bên xin] (“B&K”)", "(“Coway”)"): bỏ ngoặc, che mọi chỗ nhắc tên tắt (trừ vai trò).
   { const tat = new Set();
-    s = s.replace(/\b([A-Z][A-Z0-9&]{1,9})\s*\(\s*\[bên xin\]\s*\)/g, (x, a) => { if (!RE_VAI_TRO.test(a)) tat.add(a); return '[bên xin]'; }); // "Our client, CPI ([bên xin]) manufactures"
+    // "Our client, CPI ([bên xin]) manufactures" → che CPI (chủ thể); "1- LEV ([bên xin]) Green noise barrier" → giữ LEV (tên hàng), bỏ ngoặc
+    s = s.replace(/\b([A-Z][A-Z0-9&]{1,9})\s*\(\s*\[bên xin\]\s*\)(?=(\s+[A-Z0-9]|\s*[“"]?\s*[A-Z])?)/g, (x, a, hang) => { if (hang) return a; if (!RE_VAI_TRO.test(a)) tat.add(a); return '[bên xin]'; });
     s = s.replace(/\[bên xin\],?\s*\(\s*(?:hereinafter,?\s*)?(?:[“"]([^”"]{2,30})[”"]|([A-Z][\w&'’.-]{1,29}))(?:\s+or\s+[“"]([^”"]{2,30})[”"])?\s*\)/g, (x, a1, a2, b) => { const a = a1 || a2;
       for (const t of [a, b]) if (t && !RE_VAI_TRO.test(t) && /^[A-Z]/.test(t)) tat.add(t);
       const vai = [a, b].find((t) => t && /^(?:[Pp]rotestant|[Rr]equestor|[Pp]etitioner)$/.test(t));
