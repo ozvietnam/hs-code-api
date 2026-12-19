@@ -98,19 +98,35 @@ minimaxMode = 'down'; // trả lại trạng thái test 3 — các ca xoay khoá
 // 4. Khóa miễn phí hết lượt ngày → xoay khóa, khóa đó nghỉ tới nửa đêm giờ Thái Bình Dương
 process.env.GEMINI_FREE_KEYS = 'free-day,free-ok';
 reset();
+const tBeforeDay = Date.now();
 r = await callLLMJson('sys', 'user');
+const tAfterDay = Date.now();
 check('hết lượt ngày → xoay sang khóa kế', r.json.who === 'free-ok', JSON.stringify(calls));
 const until = _internal.cooldown.get('free-day');
-check('nghỉ ≤ 24h, > 1 phút', until > Date.now() + 60 * 1000 && until <= Date.now() + 24 * 3600 * 1000, String(until - Date.now()));
+const midBeforeDay = _internal.nextPacificMidnight(tBeforeDay);
+const midAfterDay = _internal.nextPacificMidnight(tAfterDay);
+check(
+  'nghỉ đúng tới nửa đêm Thái Bình Dương (≤ 24h, không đỏ lúc 23:59 PST)',
+  until >= midBeforeDay && until <= midAfterDay && until <= tAfterDay + 24 * 3600 * 1000,
+  `until=${until} [${midBeforeDay}..${midAfterDay}]`,
+);
 
 // 4b. OZV-749: thân 429 THẬT 557 ký tự (PerDay ở vị trí 431 — sau mốc cắt 300 ký tự của err.message)
-//     → khoá cạn hạn mức NGÀY vẫn phải nghỉ tới nửa đêm Thái Bình Dương (≈18h), không phải 65 giây.
+//     → khoá cạn hạn mức NGÀY vẫn phải nghỉ tới nửa đêm Thái Bình Dương, không phải 65 giây.
 process.env.GEMINI_FREE_KEYS = 'free-day-dai,free-ok';
 reset();
+const tBeforeDai = Date.now();
 r = await callLLMJson('sys', 'user');
+const tAfterDai = Date.now();
 check('thân dài: xoay sang khóa kế', r.json.who === 'free-ok', JSON.stringify(calls));
 const untilDai = _internal.cooldown.get('free-day-dai');
-check('thân dài: nghỉ tới nửa đêm Thái Bình Dương (≈18h, không phải 65 giây)', untilDai > Date.now() + 60 * 1000 && untilDai <= Date.now() + 24 * 3600 * 1000, `${Math.round((untilDai - Date.now()) / 60000)} phút`);
+const midBeforeDai = _internal.nextPacificMidnight(tBeforeDai);
+const midAfterDai = _internal.nextPacificMidnight(tAfterDai);
+check(
+  'thân dài: nghỉ đúng tới nửa đêm Thái Bình Dương (không phải 65 giây)',
+  untilDai >= midBeforeDai && untilDai <= midAfterDai && untilDai <= tAfterDai + 24 * 3600 * 1000,
+  `until=${untilDai} [${midBeforeDai}..${midAfterDai}]`,
+);
 
 // 4c. Chiều ngược: thân 429 cũng dài như vậy nhưng hết lượt theo PHÚT (PerMinute) → vẫn nghỉ đúng 65 giây.
 process.env.GEMINI_FREE_KEYS = 'free-min-dai,free-ok';
@@ -146,6 +162,33 @@ check('thân dài PerMinute: vẫn nghỉ đúng 65 giây', untilPhut - Date.now
   check('gemini.js: error giữ nguyên thân 557 ký tự trên object (err.body)', errThat?.body === THAN_429_NGAY, String(errThat?.body?.length));
   check('gemini.js: body KHÔNG enumerable — JSON.stringify không lộ THÂN LỖI (RetryInfo chỉ nằm trong body)', !JSON.stringify(errThat).includes('RetryInfo'));
   check('gemini.js: message vẫn ngắn (≤ 325 ký tự) cho log sạch', (errThat?.message || '').length <= 325, String(errThat?.message?.length));
+}
+
+// 4f. Tái hiện đúng ranh giới 23:59:30 PST (07:59:30Z, trước nửa đêm 30 giây — từng làm đỏ test-shard ở CI):
+//     PerDay vẫn chốt đúng nửa đêm Thái Bình Dương (08:00:00Z), PerMinute chốt +65 giây.
+{
+  const origNow = Date.now;
+  const mockNow = Date.parse('2026-12-19T07:59:30.000Z');
+  try {
+    Date.now = () => mockNow;
+    process.env.GEMINI_FREE_KEYS = 'free-day,free-day-dai,free-min,free-ok';
+    reset();
+    const resMid = await callLLMJson('sys', 'user');
+    check('23:59:30 PST: vẫn xoay sang khóa free-ok', resMid.json.who === 'free-ok', JSON.stringify(calls));
+    const expectedMid = _internal.nextPacificMidnight(mockNow);
+    check(
+      '23:59:30 PST: PerDay & thân dài chốt đúng nửa đêm TBĐ (chỉ còn 30 giây vẫn ĐẠT)',
+      _internal.cooldown.get('free-day') === expectedMid && _internal.cooldown.get('free-day-dai') === expectedMid,
+      JSON.stringify({ d: _internal.cooldown.get('free-day'), dai: _internal.cooldown.get('free-day-dai'), expectedMid }),
+    );
+    check(
+      '23:59:30 PST: PerMinute vẫn nghỉ đúng 65 giây (khác nửa đêm 30 giây)',
+      _internal.cooldown.get('free-min') === mockNow + 65_000,
+      String(_internal.cooldown.get('free-min')),
+    );
+  } finally {
+    Date.now = origNow;
+  }
 }
 
 // 5. MiniMax sập + mọi khóa miễn phí hết lượt + GEMINI_TRA_PHI_CHOT_CUOI=off → lỗi, KHÔNG đốt khóa trả phí (hành vi cũ)
