@@ -64,7 +64,7 @@ function check(name, cond, detail) {
   // Tương thích vẫn giữ: cùng nhóm/cùng khu vực 84xx, túi giấy 4819, đèn 9405 <-> 8539, bộ phận 8708 <-> 7616
   const giuGiay = cs.laTienLeOzTuongThich({ hs: '48194000', name: 'Túi giấy đóng gói bảo quản', oz: 4, cov: 82 }, bagCtx);
   const giuDen = cs.laTienLeOzTuongThich(
-    { hs: '85395200', name: 'Bóng đèn LED chiếu sáng 12W', oz: 4, cov: 80 },
+    { hs: '85395210', name: 'Bóng đèn LED chiếu sáng 12W', oz: 4, cov: 80 },
     { topHs: '94051199', product: { nameVi: 'Đèn chùm LED gắn trần', mechanism: 'điện', form: 'hoàn chỉnh' } },
   );
   const giuBoPhan = cs.laTienLeOzTuongThich(
@@ -80,6 +80,11 @@ function check(name, cond, detail) {
     giuGiay && giuDen && giuBoPhan && giuCungKhu84,
     { giuGiay, giuDen, giuBoPhan, giuCungKhu84 },
   );
+  const chanNoiBepTu = cs.laTienLeOzTuongThich(
+    { hs: '73239310', name: 'Nồi inox 3 đáy dùng cho bếp từ', oz: 6, cov: 85 },
+    { topHs: '85166090', product: { nameVi: 'Bếp từ đơn 2000W', mechanism: 'điện', form: 'hoàn chỉnh' } },
+  );
+  check('Chặn nồi inox 7323 "dùng cho bếp từ" kéo vào bếp từ 8516', chanNoiBepTu === false, chanNoiBepTu);
 }
 
 // 2. buildDeclarationOptions: không đưa 84224000 (BLOCKING 08/2023/TT-BCT) vào phương án của túi 3923
@@ -156,9 +161,15 @@ function check(name, cond, detail) {
       { reasons, optHs },
     );
 
-    // Kiểm tienLeUngHo dùng chung tienLeOzDanDau không trả ozDanDau=8422
+    // Kiểm tienLeUngHo dùng chung tienLeOzDanDau không trả ozDanDau=8422 hay nồi 7323 cho bếp từ 8516
     const tl = await tienLeUngHo('Túi màng nhựa đóng gói bảo quản', '39232199');
     check('tienLeUngHo: ozDanDau không bị kéo sang máy 8422', tl.ozDanDau === null, tl.ozDanDau);
+
+    ozSearch.searchOzByKeyword = async () => ({
+      items: [{ hsCode: '73239310', tenHang: 'Nồi inox 3 đáy dùng cho bếp từ', ozCount: 6, matchCoverage: 85 }],
+    });
+    const tlBep = await tienLeUngHo('Bếp từ đơn 2000W', '85166090');
+    check('tienLeUngHo: ozDanDau không kéo nồi 7323 dùng cho bếp từ vào bếp từ 8516', tlBep.ozDanDau === null, tlBep.ozDanDau);
   } finally {
     llmTier.callLLMJson = origCall;
     ozSearch.searchOzByKeyword = origOz;
