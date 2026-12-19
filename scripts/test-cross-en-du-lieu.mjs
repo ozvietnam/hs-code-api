@@ -51,7 +51,7 @@ const MAU_LOT = {
   canBoTen: /\b(?:NIS|Import Specialist)\s+[A-Z][a-z]/,
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
-  cauBenXin: /\bbehalf\s+(?:of|on)\b|\bfiled\s+by\b|\bcustoms\s+broker\b/i,
+  cauBenXin: /\bbehalf\s+(?:of|on)\b|\bfiled\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\b|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/i, // chỉ xét 2.500 ký tự đầu (phần mở thư)
   esqDear: /\bEsq\.?:|\bDear:?\s*\[tên\]/,
   attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
   duoiBenXin: /\[bên xin\][.,]?\s+(?:[A-Z][\w&'’./-]*,?\s+){1,6}(?:[A-Z]{2}|[A-Z][a-z]+),\s*you\s+request|\[bên xin\]\s+located\s+(?:on|in|at)\s+[A-Z][^.;]{0,60}\.\s+The\b/,
@@ -64,7 +64,7 @@ ca('0 mẫu lọt: thư điện tử, danh xưng + tên, điện thoại, tên c
   const dem = {}; const vd = {};
   for (const { r } of banGhi) {
     for (const [k, re] of Object.entries(MAU_LOT)) {
-      if (re.test(r.van)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
+      if (re.test(k === 'cauBenXin' ? r.van.slice(0, 2500) : r.van)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
     }
   }
   can(Object.keys(dem).length === 0, `lọt ${JSON.stringify(dem)} vd ${JSON.stringify(vd)}`);

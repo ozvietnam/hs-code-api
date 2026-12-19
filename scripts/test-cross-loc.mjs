@@ -289,6 +289,8 @@ ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / c
   for (const [vao, mong] of cs) { const r = boCauBenXin(vao).ra; can(r === mong, r); }
   const b = locMot({ rulingNumber: 'N999003', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '8413.70.2004', text: `RE: The tariff classification of a pump from Germany Dear Jane Roe, Esq.: In your letter dated May 1, 2020, on behalf of Beta GmbH & Co. KG, you requested a ruling. ${'The pump is a centrifugal pump made of cast iron with an electric motor. '.repeat(4)}` }).banGhi;
   can(!/Esq|Jane|Beta|behalf/.test(b.van) && b.van.startsWith('RE: The tariff classification of a pump from Germany'), b.van.slice(0, 160));
+  { const r = boCauBenXin('RE: x The importer, Hornady, through their customs broker, TLR, alleges the item is a cabinet. The item is wood.').ra; can(/customs broker, TLR, alleges/.test(r), r); } // câu lập luận có "customs broker" giữ nguyên
+  { const r = boCauBenXin('RE: x In your letter on behalf of your client [bên xin] merchandise subject to this ruling is referred to as the Ts2 system that provides communications for the utility and is used for communication to and from meters in the field over long distances. The item is a radio.').ra; can(/merchandise subject to this ruling is referred to as the Ts2 system/.test(r) && !/behalf/.test(r), r); } // không thấy chỗ chuyển ý: chỉ bỏ tới hết chỗ che
   const t0 = Date.now(); boCauBenXin('on behalf of Acme Inc. '.repeat(5000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {

@@ -290,7 +290,7 @@ function dauCau(s, den) {
 // "…, customs broker." (câu giới thiệu người nộp mẫu) thì bỏ cả câu. Không xoá dòng "RE: <tiêu đề>" (giuDau ký tự đầu).
 const RE_MOC_MENH_DE = /,?\s*\b(?:(?:on\s+the\s+|on\s+|of\s+)?behalf\s+(?:of|on)|filed\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by|for\s+your\s+clients?)\b/gi;
 const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s+which\b|on\s+(?:the\s+)?(?:tariff|classification|country|status|eligibility)\b|for\s+(?:the\s+)?(?:tariff|classification|two|three|four|five|several|a|an|its|their)\b|regarding\b|concerning\b|seeking\b|which\b|who\b|asking\b|to\s+(?:request|determine|obtain)\b)/g;
-const RE_CAU_MOI_GIOI = /\bcustoms\s+broker\b/gi;
+const RE_CAU_MOI_GIOI = /\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/gi; // "Samples were submitted by <Tên> of <Công ty>, customs broker."
 export function boCauBenXin(van, giuDau = 0) {
   let s = String(van || ''); let dem = 0; let tu = 0;
   for (let vong = 0; vong < 200; vong += 1) {
@@ -298,7 +298,12 @@ export function boCauBenXin(van, giuDau = 0) {
     const ketC = ketCau(s, m.index + m[0].length);
     RE_HET_MENH_DE.lastIndex = m.index + m[0].length; const h = RE_HET_MENH_DE.exec(s);
     let den = h && h.index < ketC ? h.index : ketC - 1; // giữ dấu chấm hết câu
-    if (h && h.index < ketC && /^,/.test(h[0]) === false && /^,/.test(m[0])) den = h.index; // ", on behalf of X regarding" → ", regarding" thành " regarding"
+    if (den - m.index > 160) {
+      // Không thấy chỗ chuyển ý gần: chỉ bỏ tới hết chỗ che bên xin cuối cùng trong 160 ký tự (không nuốt câu mô tả phía sau).
+      const doan = s.slice(m.index, m.index + 160); const k = doan.lastIndexOf('[bên xin]');
+      if (k < 0) { tu = m.index + 1; continue; }
+      den = m.index + k + '[bên xin]'.length;
+    }
     s = `${s.slice(0, m.index)}${s.slice(den)}`.replace(/\s{2,}/g, ' '); dem += 1; tu = m.index + 1;
   }
   for (let vong = 0; vong < 50; vong += 1) {
