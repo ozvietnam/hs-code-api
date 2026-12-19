@@ -386,6 +386,23 @@ ca('vòng 15 (mac-agy vòng 9): "requested by", "counsel to", "by the X dba Y", 
   }
   { const t0 = Date.now(); for (const k of ['Aa Bb ', 'Aa, ', 'Aa v. ', 'United States v. Aa ', 'counsel to Aa ', 'Aa Co. Ltd. ', 'Aa Mfg. and ']) { locMot({ rulingNumber: 'N999010', subject: 'x', tariffs: '3923.10.9000', text: `RE: x In your letter ${k.repeat(40000)}` }); } can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
 });
+ca('vòng 16 (mac-agy vòng 10): "for <Tên>, you requested", (Quốc gia) trong tên, L.P., dba, họp với <Tên>, tên gọi tắt; dòng RE giữ thương hiệu', () => {
+  const cs = [
+    ['RE: x In your letter dated August 20, 2008, for Becton, Dickinson and Company, you requested a ruling. In your letters dated May 1, for Givaudan Fragrances you requested a ruling. In your letter, for MEDI USA LP, you requested a ruling.', 'RE: x In your letter dated August 20, 2008, you requested a ruling. In your letters dated May 1 you requested a ruling. In your letter, you requested a ruling.'],
+    ['RE: x In your letter, for Mauna Kea Technologies, you requested a ruling. Per Mauna Kea’s letter, the items are probes. The Mauna Kea Cellvizio system is a probe.', 'RE: x In your letter, you requested a ruling. Per [bên xin]’s letter, the items are probes. The Mauna Kea Cellvizio system is a probe.'],
+    ['RE: x The importer is IFL (US) Inc., 3710-B Irongate Road, Bellingham, Washington. The item is a pump.', 'RE: x The importer is [bên xin]. The item is a pump.'],
+    ['RE: x Our client, CPI ([bên xin]) manufactures tubes. CPI states that the tubes are amplifiers.', 'RE: x Our client, [bên xin] manufactures tubes. [bên xin] states that the tubes are amplifiers.'],
+    ['RE: x on behalf of Blue Star Imports, L.P., you requested a ruling. The supplier [bên xin] dba Robix ships it.', 'RE: x, you requested a ruling. The supplier [bên xin] ships it.'],
+    ['RE: x NY N1, issued on behalf of [bên xin] to DSV Air & Sea, by U.S. Customs and Border Protection, concerning gel.', 'RE: x NY N1, issued, by U.S. Customs and Border Protection, concerning gel.'],
+    ['RE: x the protestant, [bên xin], (“Pactimo”). We held a teleconference with Destaco and counsel. CBP issued a notice to Destaco notifying it. A meeting with InnoLux on January 28. A representative from Oregon Tool attended. Pactimo states it.', 'RE: x the protestant, [bên xin]. We held a teleconference with [bên xin] and counsel. CBP issued a notice to [bên xin] notifying it. A meeting with [bên xin] on January 28. A representative from [bên xin] attended. [bên xin] states it.'],
+    ['RE: x your request, filed by North Face®, a Division of VF Corporation LLC (“Requestor”), for reconsideration.', 'RE: x your request, filed, for reconsideration.'],
+  ];
+  for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }
+  // dòng RE giữ thương hiệu trùng tên bên xin; thân thư vẫn che; án lệ có ";" giữ; thư dài không bị cụt sau 600 ký tự
+  { const v = locMot({ rulingNumber: 'N999012', subject: 'The tariff classification of Water Pik model WP-900 from China', tariffs: '8509.80.5095', text: `RE: The tariff classification of Water Pik model WP-900 from China In your letter dated May 30, 2012, on behalf of Water Pik, Inc., you requested a ruling. ${'The device is a water flosser. '.repeat(10)}The court in Continental Arms Corp.; Gehrig, Hoban & Co., Inc. v. United States held it.` }).banGhi.van;
+    can(v.startsWith('RE: The tariff classification of Water Pik model WP-900 from China In your letter') && !/behalf/.test(v) && /Continental Arms Corp\.; Gehrig, Hoban & Co\., Inc\. v\. United States/.test(v), v.slice(0, 160) + ' … ' + v.slice(-120)); }
+  { const t = lamSachCross(`RE: The tariff classification of a carton from France. Dear In your letter dated May 21, 2014, you requested a ruling. ${'The carton is made of cardboard. '.repeat(60)}The rate is free.`); can(t.startsWith('RE: The tariff classification of a carton from France. In your letter') && t.endsWith('The rate is free.'), t.slice(0, 120) + ' … ' + t.slice(-60)); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);

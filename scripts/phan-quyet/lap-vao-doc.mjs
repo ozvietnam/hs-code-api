@@ -94,7 +94,8 @@ export function lamSachCross(text, { giuMoc = false } = {}) {
   const RE_CHAO = /Dear:\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*|Dear\s+(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s+(?=[A-Z])/g;
   const RE_CHAO_DANH_XUNG = /Dear:?\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]\s*|Dear:?\s*\[tên\]\s*[:,]?\s*/g;
   const RE_CHAO_NGOAI_NGOAC = new RegExp(`(?<![“"‘'])(?:${RE_CHAO.source})`, 'g'); // "“Dear Mom, …”" là chữ trên hàng
-  t = t.slice(0, 600).replace(RE_CHAO_NGOAI_NGOAC, '') + t.slice(600).replace(RE_CHAO_DANH_XUNG, '');
+  // "Dear" trơ trọi trước câu mở thư (tên đã bị cắt): "… from France. Dear In your letter …"
+  t = t.slice(0, 600).replace(/\bDear[.:,]?(?=\s*\u2063?\s*(?:In|This|Your|We|Thank|Reference|Pursuant|On|Please)\b)\s*/g, '').replace(RE_CHAO_NGOAI_NGOAC, '') + t.slice(600).replace(RE_CHAO_DANH_XUNG, '');
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
   // Chữ ký + danh sách gửi kèm cuối thư HQ ("Sincerely, <Tên>, Director …  Cc: <Luật sư>, <Hãng>, <địa chỉ>"): "Sincerely," ở nửa sau,
