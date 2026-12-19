@@ -248,7 +248,7 @@ ca('vòng 10: "your client. <Tên>, you…", địa chỉ không ZIP / N.Y. / n�
   for (const x of giu) { const r = cheNguoi(x).ra; can(/Item Description 1 Tetraethoxysilane|sold in New York, NY\. It is red\./.test(r), r); }
   const V = 'RE: x In your letter';
   can(lamTieuDe('The tariff classification of “Cards Against Humanity Explains the Joke” from China', V, ['Cards Against Humanity']) === 'The tariff classification of “[bên xin] Explains the Joke” from China', 'tiêu đề giữ phần sau chỗ che');
-  { const r = lamTieuDe('The tariff classification of Mr. Moisturizing Shave Cream and Mrs. Moisturizing Shaving Cream from Canada', V); can(/Shave Cream and .* Shaving Cream from Canada$/.test(r), r); }
+  { const r = lamTieuDe('The tariff classification of Mr. Moisturizing Shave Cream and Mrs. Moisturizing Shaving Cream from Canada', V); can(/^The tariff classification of .+ Cream and .+ Cream from Canada$/.test(r), r); } // không cụt; danh xưng có thể bị che thành [tên]
   can(lamTieuDe('The tariff classification of berry products from Finland Ms. Jane Roe BDG International, Inc.840 Tollgate Road', V) === 'The tariff classification of berry products from Finland', 'Ms. + công ty vẫn cắt');
   can(lamTieuDe('The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', V) === 'The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', 'tiêu đề sạch giữ nguyên');
 });
