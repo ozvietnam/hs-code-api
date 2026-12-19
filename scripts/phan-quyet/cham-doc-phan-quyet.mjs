@@ -56,18 +56,31 @@ export function kiemBanGhi(b) {
   return loi;
 }
 
-// Mã HS trong khoá mô tả: dạng chấm 4.2(.2-4) KHÔNG theo sau là đơn vị đo; dãy 6-10 chữ số liền; "heading/nhóm 3924".
+// Mã HS trong khoá mô tả: dạng chấm 4.2(.2-4) KHÔNG theo sau là đơn vị đo; dãy 6-10 chữ số liền (không dính dấu "-":
+// số CAS "2649467-58-1" không phải mã HS, ca CROSS N364523); "heading/nhóm 3924".
 const DON_VI = /^\s*(mm|cm|m|km|g|kg|mg|t|ml|l|w|kw|v|kv|a|mah|hz|in|inch|inches|lb|lbs|oz|ft|°|độ|vòng)\b/i;
 export function coMaHs(chu) {
   const s = String(chu || '');
   const re = /\b\d{4}\.\d{2}(?:\.\d{2,4})?\b/g; let m;
   while ((m = re.exec(s))) if (!DON_VI.test(s.slice(m.index + m[0].length, m.index + m[0].length + 8))) return true;
-  const reLien = /(?<![\d.,])(\d{6,10})(?![\d.,])/g;
+  const reLien = /(?<![\d.,-])(\d{6,10})(?![\d.,-])/g;
   while ((m = reLien.exec(s))) {
     const ch = Number(m[1].slice(0, 2));
     if (ch >= 1 && ch <= 97 && !DON_VI.test(s.slice(m.index + m[0].length, m.index + m[0].length + 8))) return true;
   }
   return /\b(heading|subheading|chapter|nhóm|phân nhóm|chương)\s+\d{2}(?:\.?\d{2}){0,3}\b/i.test(s);
+}
+
+/** Che mã HS trong chữ mô tả bằng "[mã HS]" — dùng ĐÚNG các mẫu của coMaHs nên sau khi che, coMaHs trả false. */
+export function xoaMaHs(chu) {
+  const ngay = (all, het) => DON_VI.test(all.slice(het, het + 8));
+  let s = String(chu ?? '');
+  s = s.replace(/\b\d{4}\.\d{2}(?:\.\d{2,4})?\b/g, (m, off, all) => (ngay(all, off + m.length) ? m : '[mã HS]'));
+  s = s.replace(/(?<![\d.,-])(\d{6,10})(?![\d.,-])/g, (m, g, off, all) => {
+    const ch = Number(g.slice(0, 2));
+    return ch >= 1 && ch <= 97 && !ngay(all, off + m.length) ? '[mã HS]' : m;
+  });
+  return s.replace(/\b(heading|subheading|chapter|nhóm|phân nhóm|chương)\s+\d{2}(?:\.?\d{2}){0,3}\b/gi, '[mã HS]');
 }
 
 export function laLo(b) {
