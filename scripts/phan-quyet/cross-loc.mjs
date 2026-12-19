@@ -356,6 +356,7 @@ const RE_CTY_HAU_TO = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,?\s*&\s*${
 const RE_NGOAC_LUAT = /\(([^()]{2,80}?),?\s+(?:LLP|L\.L\.P\.|P\.C\.|P\.A\.|PLLC|LLC|Inc\.?|Ltd\.?|Corp\.?)\)/g;
 const RE_DINH_NOI_O = /(?<=[\w\]]\.)[A-Z][^.]{0,80}?,\s+located\s+(?:in|at)\s+[^.]{0,80}\.\s*/g; // "ruling.Gumi…, located in -Si, South Korea."
 // "C.H. Robinson International Inc. filed Protest …" (cả thư): công ty có hậu tố ngay trước động từ nộp đơn là bên xin / đại diện.
+const RE_CTY_CHU_THUONG = new RegExp(String.raw`(?<=\b(?:supplier|manufacturer|exporter|seller|vendor|factory)\s+is\s|\b(?:supplied|manufactured|produced|made|sold|exported|imported)\s+by\s|\bpurchased\s+from\s)[A-Z][\w&'’-]*(?:\s+[A-Za-z][\w&'’-]*){0,3}${HAU_TO_HEP}${CTY_ME}`, 'g'); // N058603; kèm ", a wholly-owned subsidiary of <Cty mẹ>" (N044600)
 const RE_CTY_HANH_DONG = new RegExp(String.raw`${TEN_CTY}${HAU_TO_HEP}(?=\s+(?:filed|submitted|requested|protested)\b)`, 'g');
 // Nhãn hàng "Distributed by Upfield US Inc," / "Imported by … LLC" (N325186): tên công ty có hậu tố trên nhãn là bên xin / nhà phân phối.
 const RE_PHAN_PHOI = new RegExp(String.raw`(?<=\b(?:[Dd]istributed|[Ii]mported|[Mm]arketed|DISTRIBUTED|IMPORTED)\s+(?:by|for|BY|FOR):?\s+)${TEN_CTY}${HAU_TO_HEP}`, 'g');
@@ -422,6 +423,7 @@ export function boTenSauMoc(van, giuDau = 0) {
     // ngoặc nơi chốn ("Njord Gear Co. (Canada)") vẫn che tên công ty, chỉ không học "Canada" làm tên tắt
     if (m && laTenTat(m[1])) themTat(m[1], ten, chuThe); hoc(x.replace(/['’]s$/, '')); return `[bên xin]${so || ''}`; });
   s = s.replace(/\[bên xin\](['’]s)?\s*\(\s*(?:hereinafter,?\s*)?[“"]?([A-Z][\w&'’.-]{1,29})[”"]?\s*\)/g, (x, so, t) => (ten.has(t) && chuThe.has(t) ? `[bên xin]${so || ''}` : x)); // bỏ ngoặc tên tắt đã học
+  buoc(giuDau, vung(), RE_CTY_CHU_THUONG, (x, o, toan) => `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`); // giữ dấu chấm hết câu (N279747)
   buoc(giuDau, vung(), RE_CTY_HAU_TO, (x, o, toan) => { return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, vung(), RE_DINH_NOI_O, () => '');
   buoc(Math.max(0, giuDau - 1), vung(), RE_HAU_TO_MO_COI, (x) => { for (const m of x.matchAll(/[“"]([A-Z][^”"]{1,29})[”"]/g)) if (laTenTat(m[1])) themTat(m[1], ten, chuThe); return ''; }); // từ dấu hết tiêu đề (lookbehind thấy được)
@@ -486,7 +488,7 @@ export function boCauBenXin(van, giuDau = 0, tenBenXin = []) {
     if (den > 0) { // đuôi tên còn sót: "Beads by the Dozen (hereinafter, “Beads” or “requester”)" (H328217), "DHT. L.P. (NOV)" (H300198)
       const duoi = /^(?:\s+(?:by|for|in|on|at)\s+the\s+[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3}(?=\s*\(\s*(?:hereinafter|[“"]))|\.\s+(?:L\.P|L\.L\.C|S\.A|B\.V|N\.V)\.?)(\s*\((?:hereinafter,?\s*)?[^()]{1,50}\))?/.exec(s.slice(den));
       if (duoi) { den += duoi[0].length; hocTuCum(duoi[0], tenCum, chuTheCum); }
-      hocTuCum(c[0], tenCum, chuTheCum);
+      if (c) hocTuCum(c[0], tenCum, chuTheCum); // nhánh "ht" có thể đặt den khi RE_CUM_TEN không khớp (mac-agy vòng 13)
     }
     if (den < 0) {
       // Không có tên viết hoa ngay sau mốc ("on behalf of your client, a manufacturer…"): bỏ tới hết chỗ che cuối cùng trong câu (≤160 ký tự).
@@ -500,8 +502,8 @@ export function boCauBenXin(van, giuDau = 0, tenBenXin = []) {
   }
   // CHỈ mảnh mồ côi đầu câu / ngay sau "submitted" (mệnh đề trước đã bị bỏ): "you submitted referred to as “GGH”).", "(“HTSUS”). referred to as “MHW”),"
   // — không đụng tên hàng "(collectively referred to as “Lip Pops®”)", "you referred to as “Jam Jar”".
-  s = s.replace(/(?<=(?:\bsubmitted|\bfiled|\b(?:19|20)\d\d|\d+\.\d+|[.)])\s)(?:(?<=\b(?:submitted|filed)\s)\((?=hereinafter))?(?:hereinafter,?\s+)?(?:also\s+)?referred\s+to\s+(?:herein\s+)?as\s+[“"]([A-Z][^”"]{0,29})[”"]\)(?:\s(?![.,;]))?/g, (x, t) => { if (laTenTat(t)) themTat(t, tenCum, chuTheCum); dem += 1; return ''; }); // H287457, H294502
-  s = s.replace(/\bsubmitted\s+(?=[.,;])/g, 'submitted');
+  s = s.replace(/(?<=(?:\bsubmitted|\bfiled|\b(?:19|20)\d\d|\d+\.\d+|[.)])\s)(?:(?<=\b(?:submitted|filed)\s)\((?=hereinafter))?(?:hereinafter,?\s+)?(?:also\s+)?referred\s+to\s+(?:herein\s+)?as\s+[“"]([A-Za-z][^”"]{0,29})[”"]\)(?:\s(?![.,;]))?/g, (x, t) => { if (laTenTat(t)) themTat(t, tenCum, chuTheCum); dem += 1; return ''; }); // H287457, H294502
+  s = s.replace(/\b(submitted|filed)\s+(?=[.,;])/g, '$1');
   { const r = cheTenDaHoc(s, giuDau, tenCum, chuTheCum); s = r.ra; dem += r.dem; }
   // "[bên xin] (d/b/a …)", "[bên xin] dba Robix", "[bên xin], d/b/a Trux Accessories of Laval, Quebec (“Trux”)" — ngoặc tên tắt để bước sau xử lý
   s = s.replace(/\[bên xin\],?\s*\(?(?:d\/b\/a|dba|DBA)\s+[A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|&|of|and))*(?:,\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?(?=\s*\(|[,.;]))?\)?/g, '[bên xin]');
