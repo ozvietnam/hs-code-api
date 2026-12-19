@@ -55,11 +55,13 @@ export function catKhoiNguoiNhan(chu) {
 
 // Thân thư bắt đầu ở câu mở ("In your letter…", "Dear …", "This is in response…"). Mọi thứ giữa "RE:" và câu mở là tiêu đề + khối
 // người nhận: dựng lại thành "RE: <tiêu đề đã cắt khối> <thân thư>". Khoảng giữa quá dài (trên 800 ký tự) thì không đụng (không chắc là đầu thư).
+// Mốc vô hình đánh dấu hết dòng "RE: <tiêu đề>" để bước lọc sau không xoá tiêu đề; lamSachCross bỏ mốc trừ khi được yêu cầu giữ.
+export const MOC_HET_TIEU_DE = '\u2063';
 export function boKhoiNguoiNhan(t) {
   const mo = RE_MO_THAN.exec(t.slice(0, 1500));
   if (mo && /^R[Ee]:\s/.test(t) && mo.index <= 800) {
     const tieuDe = catKhoiNguoiNhan(t.slice(3, mo.index));
-    return `RE: ${tieuDe} ${t.slice(mo.index)}`.replace(/^RE:\s+(?=\S)/, 'RE: ');
+    return `RE: ${tieuDe}${MOC_HET_TIEU_DE} ${t.slice(mo.index)}`.replace(/^RE:\s+(?=\S)/, 'RE: ');
   }
   const dau = t.slice(0, 600);
   if (!mo || mo.index >= 600) return t;
@@ -70,7 +72,7 @@ export function boKhoiNguoiNhan(t) {
 }
 
 /** Làm sạch toàn văn phán quyết CROSS. Trả chuỗi (có thể rỗng nếu không nhận ra cấu trúc thư). */
-export function lamSachCross(text) {
+export function lamSachCross(text, { giuMoc = false } = {}) {
   // Chuẩn hoá khoảng trắng TRƯỚC khi tìm mốc (văn bản có xuống dòng giữa câu khuôn mẫu).
   let t = String(text || '').replace(/\s+/g, ' '); // \s gồm cả \v, \f, \u00a0 (văn bản cũ có \u000b giữa các dòng địa chỉ)
   // Bỏ đầu thư (cơ quan, số hồ sơ, TÊN + ĐỊA CHỈ người xin): cắt từ "RE:"/"Re:" (không dính sau chữ cái, vd "FURNITURE:";
@@ -87,11 +89,12 @@ export function lamSachCross(text) {
     t = t.slice(chao.index + chao[0].length);
   }
   t = boKhoiNguoiNhan(t);
-  t = t.replace(/Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*/, ''); // bỏ lời chào có tên người ("Dear Mr. X:", "Dear Mr. X,", "Dear X, Esq.:", "Dear: X")
+  t = t.replace(/Dear:\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*/g, ''); // mọi lời chào (bản đính chính lặp lại thư) // bỏ lời chào có tên người ("Dear Mr. X:", "Dear Mr. X,", "Dear X, Esq.:", "Dear: X")
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
   t = t.slice(0, cuoi);
-  return xoaThuDienTu(t).trim();
+  t = xoaThuDienTu(t).trim();
+  return giuMoc ? t : t.split(MOC_HET_TIEU_DE).join('');
 }
 
 /** Mã HTS đầu tiên không thuộc Chương 99. */
