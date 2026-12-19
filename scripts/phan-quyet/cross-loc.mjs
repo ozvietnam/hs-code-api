@@ -194,6 +194,24 @@ export function cacMaPhanLoai(tariffs) {
   return [...new Set(ds)];
 }
 
+// Tiêu đề (subject) CROSS cũ hay dính khối người nhận: "…from ChinaMr. Fred Z…IGM Resins USA, Inc.3300 Westinghouse Blvd.Charlotte, NC 28273",
+// "…; Article 509Daniel E. Waltz…LLP2550 M Street NWWashington, D.C. 20037", "…from Finland Ms. Jane Roe BDG…". Cắt trước khối đó;
+// còn dấu địa chỉ thì lấy lại tiêu đề từ dòng "RE:" của văn bản đã lọc; vẫn bẩn thì để rỗng.
+const RE_CAT_TIEU_DE = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)|(?<=\d)(?=[A-Z][a-z]+\s[A-Z])|\[tên\]|\[bên xin\]/;
+const RE_DIA_CHI_TIEU_DE = new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b|\\b(?:Mr|Ms|Mrs|Miss)\\.\\s+[A-Z]`);
+function catTieuDe(chu) {
+  let s = String(chu || '').replace(/\s+/g, ' ').trim();
+  const m = RE_CAT_TIEU_DE.exec(s); if (m) s = s.slice(0, m.index);
+  return s.replace(/[\s;,:]+$/, '').trim();
+}
+export function lamTieuDe(subject, vanDaLoc) {
+  const dau = catTieuDe(cheNguoi(catTieuDe(subject)).ra);
+  if (dau && !RE_DIA_CHI_TIEU_DE.test(dau)) return dau;
+  const re = /^RE:\s*(.{10,400}?)(?=\s(?:In your|Dear|This (?:replaces|is in response)|Your (?:letter|request))|$)/.exec(String(vanDaLoc || ''));
+  const tuVan = re ? catTieuDe(re[1]) : '';
+  return tuVan && !RE_DIA_CHI_TIEU_DE.test(tuVan) ? tuVan : '';
+}
+
 /** Một phán quyết thô → bản ghi công khai, hoặc { bo: lý do }. */
 export function locMot(j) {
   if (!j || typeof j !== 'object' || !/^[A-Z]{1,2}\d{5,6}$/.test(String(j.rulingNumber || ''))) return { bo: 'so-sai' };
@@ -204,12 +222,12 @@ export function locMot(j) {
   if (hs6.length !== 6 || ch < 1 || ch > 97) return { bo: 'ma-ngoai-97-chuong' };
   const sach = cheNguoi(lamSachCross(j.text));
   if (sach.ra.length < 200) return { bo: 'van-ngan' };
-  const tieuDe = cheNguoi(j.subject);
+  const tieuDe = cheNguoi(j.subject); // chỉ để đếm; chữ tiêu đề lấy từ lamTieuDe
   const thuHoi = [j.revokedBy, j.modifiedBy].flat().filter(Boolean).map(String);
   return {
     banGhi: {
       so: j.rulingNumber, ngay: String(j.rulingDate || '').slice(0, 10), loai: j.collection || null,
-      tieuDe: tieuDe.ra, cacMa, hs6,
+      tieuDe: lamTieuDe(j.subject, sach.ra), cacMa, hs6,
       biThuHoi: Boolean(j.operationallyRevoked) || thuHoi.length > 0, thuHoiBoi: thuHoi,
       van: sach.ra,
     },

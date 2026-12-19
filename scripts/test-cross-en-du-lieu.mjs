@@ -70,10 +70,28 @@ ca('0 địa chỉ Mỹ (mã bang + ZIP) trong 600 ký tự đầu văn bản', 
   can(lot.length === 0, `${lot.length} bản ghi, vd ${lot.slice(0, 5).join(', ')}`);
 });
 
+// Tiêu đề không được mang khối người nhận: danh xưng (kể cả dính liền "ChinaMr."), tên đã che, "Dear", "In your letter", địa chỉ.
+const MAU_TIEU_DE = {
+  danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
+  tenDaChe: /\[tên\]|\[bên xin\]/,
+  thuMo: /\bDear\b|In your (?:letter|request)/,
+  diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
+};
+ca('tiêu đề: 0 khối người nhận (danh xưng, tên đã che, Dear / In your letter, địa chỉ mã bang + ZIP)', () => {
+  const dem = {}; const vd = {};
+  for (const { r } of banGhi) {
+    if (typeof r.tieuDe !== 'string') { dem.kieu = (dem.kieu || 0) + 1; continue; }
+    for (const [k, re] of Object.entries(MAU_TIEU_DE)) {
+      if (re.test(r.tieuDe)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
+    }
+  }
+  can(Object.keys(dem).length === 0, `lọt ${JSON.stringify(dem)} vd ${JSON.stringify(vd)}`);
+});
+
 ca('ReDoS: các mẫu kiểm trên 40.000 từ lặp dưới 2 giây', () => {
   for (const s of ['behalf of '.repeat(40000), 'your client, '.repeat(40000), '123 456 '.repeat(40000), 'Mr. '.repeat(40000)]) {
     const t0 = Date.now();
-    for (const re of [...Object.values(MAU_LOT), RE_ZIP]) re.test(s);
+    for (const re of [...Object.values(MAU_LOT), ...Object.values(MAU_TIEU_DE), RE_ZIP]) re.test(s);
     can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
 });

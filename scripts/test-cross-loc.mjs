@@ -7,7 +7,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc } from './phan-quyet/cross-loc.mjs';
+import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc, lamTieuDe } from './phan-quyet/cross-loc.mjs';
 
 const GOC = path.dirname(fileURLToPath(import.meta.url));
 let dat = 0; let truot = 0;
@@ -186,6 +186,22 @@ ca('vòng 7: che địa chỉ đường phố ngay sau tên bên xin (văn bản
   const giu = ['on behalf of Acme Inc. The carts are shipped to the warehouse in Dallas, TX 75201 for sale.', 'Model number MT 10026 measures 18 inches.'];
   for (const x of giu) { const r = cheNguoi(x); can(/Dallas, TX 75201|MT 10026/.test(r.ra) && !r.dc, r.ra); }
   const t0 = Date.now(); cheNguoi('[bên xin] '.repeat(40000) + ', NY 10018'); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+});
+ca('vòng 8: tiêu đề cắt khối người nhận dính liền (Mr./Ms., "Article 509<Tên>", "[tên]", Dear, In your letter); bẩn thì lấy từ dòng RE:', () => {
+  const V = 'RE: The tariff classification of widgets from China In your letter dated May 1, 2009, you requested a ruling.';
+  const cs = [
+    ['The tariff classification of Omnicat 432 from ChinaMr. Fred ZijlmansIGM Resins USA, Inc.3300 Westinghouse Blvd.Charlotte, NC 28273', 'The tariff classification of Omnicat 432 from China'],
+    ['The tariff classification of syrup from Canada; Article 509Daniel E. WaltzSquire Patton Boggs (US) LLP2550 M Street NWWashington, D.C.  20037', 'The tariff classification of syrup from Canada; Article 509'],
+    ['The tariff classification of berry products from Finland Ms. Jane Roe International, Inc.840 Tollgate RoadElgin, IL 60123', 'The tariff classification of berry products from Finland'],
+    ['The tariff classification of three girls’ garments from China. Dear Ms. Smith:', 'The tariff classification of three girls’ garments from China.'],
+    ['ght Services, Ltd.4659 World Parkway CircleSt. Louis, MO 63134', 'The tariff classification of widgets from China'],
+    ['In your letter dated May 21, 2007, you requested a ruling on behalf of Acme Inc.', 'The tariff classification of widgets from China'],
+    ['The tariff classification of Investigational Drug BI 10773 in bulk form, from Germany', 'The tariff classification of Investigational Drug BI 10773 in bulk form, from Germany'],
+    ['The tariff classification of a 4Kids toy and 3M tape', 'The tariff classification of a 4Kids toy and 3M tape'],
+  ];
+  for (const [vao, mong] of cs) { const r = lamTieuDe(vao, V); can(r === mong, `${vao.slice(0, 40)} -> ${r}`); }
+  can(lamTieuDe('Acme Inc.12 Main StreetBoston, MA 02110', 'RE: x Mr. John Roe, Boston, MA 02110 Dear') === '', 'bẩn cả hai nguồn phải rỗng');
+  const t0 = Date.now(); lamTieuDe('Mr. '.repeat(40000), 'RE: ' + 'In your '.repeat(40000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
