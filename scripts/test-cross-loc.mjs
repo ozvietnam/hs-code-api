@@ -430,6 +430,18 @@ ca('vòng 17 (mac-agy vòng 10 sau a9888097): cán bộ số nhiều, "for M.Z. 
   { const r = b('RE: x you requested a ruling on behalf of your client, Pearl Machine (Thailand) Co., Ltd. The final assembly occurs in Thailand using parts from Thailand and China. On behalf of your client, Precision Flexo & Gravure, LLC (“Precision”), you asked. Precision states it. The precision grinding is a process. The item is the Newest Mini Gaming PC (PC), a desktop. The PC has ports. It comprises Manual Tonneau Bed Covers and Common Panel Assembly; Manual Tonneau Co (PT00978689-D). The watches are imported by Njord Gear Co. (Canada). They ship from Canada.');
     can(/occurs in Thailand using parts from Thailand and China/.test(r) && /The precision grinding/.test(r) && /\[bên xin\] states it/.test(r) && /Gaming PC \(PC\), a desktop\. The PC has ports/.test(r) && /comprises Manual Tonneau Bed Covers and Common Panel Assembly; Manual Tonneau Co \(PT00978689-D\)/.test(r) && !/Njord/.test(r) && /They ship from Canada/.test(r), r); }
 });
+ca('vòng 18 (mac-agy vòng 11 sau 84449dab): NIS <số> <Tên>, "meeting with you and <Tên> officials", "(“Protestant” or “<Tên>”)", "KG. (“X” or …)", "referred to as “X”)" mồ côi; án lệ "v., 681 F.2d"', () => {
+  const thuR = (id, text, subject = 'The tariff classification of a part') => locMot({ rulingNumber: id, subject, tariffs: '8504.31.4000', text: `RE: ${subject} ${text} ${'The item is a part of a machine. '.repeat(8)}` }).banGhi;
+  { const v = thuR('N999201', 'In your letter you requested a ruling. ' + 'The cardigan is knitted. '.repeat(20) + 'Send it for review by NIS 361 Margaret Fitzgerald. (Attention: NIS 348 Rosemarie Hayward).').van;
+    can(!/Fitzgerald|Hayward|Margaret|Rosemarie/.test(v) && /review by NIS \[tên\]\./.test(v), v.slice(-400)); }
+  { const v = thuR('H999202', 'Our decision considers our meeting with you and Allegro officials on July 30, 2019. Allegro states that the sensor is a circuit.', 'Tariff classification of Allegro Microsystems “CA/CB Integrated Circuits”');
+    can(!/Allegro/.test(v.van.slice(v.van.indexOf('Our decision'))) && !/Allegro/.test(v.tieuDe) && /“CA\/CB Integrated Circuits”/.test(v.tieuDe), v.tieuDe + ' | ' + v.van.slice(0, 300)); }
+  { const v = thuR('H999203', 'This AFR, timely filed by counsel on behalf of Boxwell LLC. (“Protestant” or “Boxwell”). The containers imported by Boxwell under entry 1 were liquidated. Boxwell filed this Protest.').van; can(!/Boxwell/.test(v), v.slice(0, 300)); }
+  { const v = thuR('H999204', 'This is in response to your letter in which you appeal HQ H289652 on behalf of Vecoplan Maschinenfabrik GmbH & Co. KG. (“Vecoplan” or “protestant”). HQ H289652 was issued to the Port. Vecoplan maintains that it is a shredder. Its subsidiary company, Vecoplan LLC, holds patents.').van;
+    can(!/Vecoplan|KG\./.test(v) && /H289652\. HQ H289652 was issued/.test(v), v.slice(0, 400)); }
+  { const r = boCauBenXin('RE: x This letter is in reply to your request that you submitted on behalf of counsel on behalf of Goodman Global Holdings, Inc. (hereinafter also referred to as “GGH”). GGH contends that it is a part.', 6).ra; can(!/GGH|Goodman/.test(r), r); }
+  { const v = thuR('N999205', 'In your letter you requested a ruling. See Texas Instruments Inc. v., 681 F.2d 778 (C.C.P.A. 1982).').van; can(/Texas Instruments Inc\. v\., 681 F\.2d/.test(v), v.slice(0, 300)); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -450,6 +462,11 @@ ca('thư mục: bỏ trùng số, chia chương, sắp theo số; CLI ghi .jsonl
 ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', () => {
   for (const s of ['[bên xin] Aaa '.repeat(40000), `[bên xin] ${'Aaa Bbb, '.repeat(40000)}`, 'on behalf of X Inc. DBA '.repeat(40000), `RE: x ${'Mr. A '.repeat(40000)}`, 'your client, A, '.repeat(40000), 'behalf behalf '.repeat(40000), 'on behalf of Inc. '.repeat(40000), 'for your client, '.repeat(40000), 'on behalf of '.repeat(40000), 'NIS Aaa '.repeat(40000), 'on behalf of ('.repeat(40000), 'Mr. '.repeat(40000), 'Mr. Aaaa '.repeat(40000), '(212) '.repeat(40000), '212-637-'.repeat(40000), 'Dr '.repeat(40000)]) {
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+  }
+  // mac-agy vòng 11: "for A.B.C. " lặp từng làm RE_MOC_MENH_DE treo (hai nhánh cùng khớp một dấu chấm); thêm các mẫu mới của vòng 17
+  for (const m of ['for A.B.C. ', 'for M.Z. Berger & Co. ', 'representatives of Acme Corp, John Smith and ', 'at the bequest of Alston & Bird ', 'Distributed by Acme Foods Inc ', 'Acme Manufacturing Company’s (“Acme”) ', '[bên xin], d/b/a Trux Accessories of Laval, ', 'on behalf of Beads by the Dozen ', 'NIS 361 Margaret ', 'Import Specialists Linda M. Hackett and ', '[bên xin] 433 Hackensack Ave, Hackensack, ', 'referred to as “GGH” ']) {
+    const s = `RE: x ${m.repeat(Math.ceil(40000 / m.split(' ').length))}`;
+    const t0 = Date.now(); boCauBenXin(s, 6); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
 });
 console.log(`test-cross-loc: ${dat} passed, ${truot} failed`);
