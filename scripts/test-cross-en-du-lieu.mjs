@@ -52,7 +52,7 @@ const MAU_LOT = {
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
   // Vòng 7: chỉ bỏ ĐÚNG cụm tên, nên "on behalf of the importer" (lập luận) còn lại là đúng; lọt = sau mốc còn tên viết hoa chưa che.
-  cauBenXin: /\b[Bb]ehalf\s+(?:of|on)\s+(?:(?:your|their|its)\s+clients?,?\s+)?(?!\[|U\.S\.|CBP\b|Customs\b|the\b)[A-Z][a-z]|\b(?:submitted|filed|amended|initiated)\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\s+(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|\[)[A-Z][a-z]|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/, // chỉ xét 2.500 ký tự đầu (phần mở thư)
+  cauBenXin: /\b[Bb]ehalf\s+(?:of|on)\s+(?:(?:your|their|its)\s+clients?,?\s+)?(?!\[|U\.S\.|CBP\b|Customs\b|the\b)[A-Z][a-z]|\b(?:submitted|filed|amended|initiated)\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\s+(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|\[|(?:Section|President|Presidential|Public|Pub|Executive|Congress|Protestant|Importer|Requestor|Petitioner|Applicant|Legal|Note|Chapter|Government|Office|Department|Commission|Court|Federal|State|Act)\b)[A-Z][a-z]|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/, // chỉ xét 2.500 ký tự đầu (phần mở thư)
   counselFor: /\b[Cc]ounsel\s+for\s+(?!\[|the\b|[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)[A-Z]/, // vòng 8
   yeuCauNgoac: /[A-Za-z][\w&'’.-]*\s*\(\s*[“"](?:Requestor|Protestant)[”"]/,
   tenTruocThuTuc: /^(?:R[Ee]:\s*)?(?!R[Ee]:|Request\b|Internal\b|Application\b)[A-Z][^;:]{0,80}?:?\s(?:Request for Internal Advice|Internal Advice Request)\b/m, // xét tiêu đề + dòng RE
