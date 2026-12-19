@@ -293,13 +293,13 @@ const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s
 const RE_CAU_MOI_GIOI = /\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/gi; // "Samples were submitted by <Tên> of <Công ty>, customs broker."
 // Tên công ty ngay sau "issued to" / "initiated by" / "(classification|binding) ruling for": chỉ bỏ ĐÚNG cụm tên (không bỏ mệnh đề — tên sản phẩm,
 // hoá chất cũng viết hoa). "ruling for" chỉ bắt khi tên có hậu tố công ty hoặc đứng sau "your company/customer/client".
-const TU_HOA = String.raw`[A-Z&][\w&'’-]*(?:\.[A-Z][\w&'’-]*)*(?:(?<=\.[A-Z])\.(?=\s+[A-Z][a-z]))?`; // "J.M", "C.O.P" — không nuốt dấu chấm hết câu
+const TU_HOA = String.raw`(?!(?:Inc|Ltd|Corp|Co)\b)[A-Z&][\w&'’-]*(?:\.[A-Z][\w&'’-]*)*(?:(?<=\.[A-Z])\.(?=\s+[A-Z][a-z]))?`; // "J.M", "C.O.P" — không nuốt dấu chấm hết câu
 const TEN_CTY = String.raw`${TU_HOA}(?:\s+(?:${TU_HOA}|of|and|de)){0,8}`;
 const CTY_ME = String.raw`(?:,\s+a\s+(?:wholly[- ]owned\s+)?(?:subsidiary|division)\s+of\s+(?:the\s+)?${TU_HOA}(?:\s+${TU_HOA}){0,5})?`; // ", a subsidiary of the J.M. Smucker Company"
 
 const HAU_TO_CTY = String.raw`,?\s+(?:Inc|LLC|LLP|Ltd|Corp|Co|GmbH|S\.A|Limited|Company)\b\.?`;
 const RE_TEN_SAU_MOC = new RegExp(String.raw`\b(issued)\s+to\s+(?!you\b|the\b|U\.S\.)${TEN_CTY}(?:${HAU_TO_CTY})?${CTY_ME}(?:\s*\([^()]{1,40}\))?`
-  + String.raw`|\b(initiated)\s+by\s+${TEN_CTY}(?:${HAU_TO_CTY})?${CTY_ME}(?:\s*\([^()]{1,40}\))?`
+  + String.raw`|\b(initiated)\s+by\s+(?!U\.S\.|the\b)${TEN_CTY}(?:${HAU_TO_CTY})?${CTY_ME}(?:\s*\([^()]{1,40}\))?`
   + String.raw`|\b((?:classification|binding)\s+ruling)\s+for\s+(?:your\s+(?:company|customer|client),?\s+${TEN_CTY}(?:${HAU_TO_CTY})?|${TEN_CTY}${HAU_TO_CTY})${CTY_ME}(?:\s*\([^()]{1,40}\))?`, 'g');
 export function boTenSauMoc(van, giuDau = 0) {
   const s = String(van || ''); let dem = 0;
