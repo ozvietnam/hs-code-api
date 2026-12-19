@@ -374,7 +374,7 @@ function loiTen(x, motChu = false) {
 // "<Tên> (“Requestor”)" / "(“Protestant”)" — tên bên xin đứng ngay trước vai trò trong ngoặc (H337896).
 const RE_YEU_CAU = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:${HAU_TO_CTY})?(?=\s*\(\s*[“"](?:[Rr]equestor|[Pp]rotestant|[Pp]etitioner)[”"]\s*(?:\)|or\b))`, 'g');
 export function boTenSauMoc(van, giuDau = 0) {
-  let s = String(van || ''); let dem = 0; const ten = new Set();
+  let s = String(van || ''); let dem = 0; const ten = new Set(); const chuThe = new Set();
   const vung = () => Math.min(s.length, giuDau + VUNG_MO);
   const buoc = (tu, den, re, thay) => { const r = thayTrongVung(s, tu, den, re, thay); s = r.ra; dem += r.dem; };
   const hoc = (x, motChu = false) => {
@@ -384,14 +384,16 @@ export function boTenSauMoc(van, giuDau = 0) {
   buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { if (!(a && /^(?:submitted|filed|initiated|requested)/.test(a))) for (const m of x.matchAll(RE_TEN_TAT)) { const t = m[1] || m[2]; if (!RE_VAI_TRO.test(t)) ten.add(t); }
     if (a && /^(?:submitted|filed|initiated|requested)/.test(a)) hoc(x.slice(a.length).replace(/^\s*by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+)?/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_YEU_CAU, (x) => { hoc(x, true); return '[bên xin]'; });
-  buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong, o, toan) => { if (!/^(?:(?:tele)?conference|meeting|met|representatives?)\b/.test(moc)) hoc(x.slice(moc.length + noi.length, x.length - dong.length), /^[Cc]ounsel\s+(?:for|to)/.test(moc)); return `${moc}${noi}[bên xin]${dong}${!dong && giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
+  buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong, o, toan) => {
+    // "họp / hội đàm với <Tên>": học tên nhưng chỉ che chỗ nhắc lại khi tên đứng như chủ thể ("to Destaco notifying"), không che tên hàng
+    if (/^(?:(?:tele)?conference|meeting|met)\b/.test(moc)) { const l = loiTen(x.slice(moc.length + noi.length, x.length - dong.length), true); if (l) { ten.add(l); chuThe.add(l); } } else if (!/^representatives?\b/.test(moc)) hoc(x.slice(moc.length + noi.length, x.length - dong.length), /^[Cc]ounsel\s+(?:for|to)/.test(moc)); return `${moc}${noi}[bên xin]${dong}${!dong && giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_NGOAC_LUAT, () => '([bên xin])');
   buoc(giuDau, s.length, RE_HANG_LUAT, (x, o, toan) => { hoc(x); return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, vung(), RE_CTY_HAU_TO, (x, o, toan) => { return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, vung(), RE_DINH_NOI_O, () => '');
   buoc(Math.max(0, giuDau - 1), vung(), RE_HAU_TO_MO_COI, () => ''); // từ dấu hết tiêu đề (lookbehind thấy được)
   buoc(giuDau, s.length, RE_CTY_HANH_DONG, (x) => { hoc(x); return '[bên xin]'; });
-  const r = cheTenDaHoc(s, giuDau, ten); s = r.ra; dem += r.dem;
+  const r = cheTenDaHoc(s, giuDau, ten, chuThe); s = r.ra; dem += r.dem;
   return { ra: s, dem };
 }
 // Che lại chỗ nhắc tên đã học ở cả thân thư (không đụng tên án lệ "<Tên> v. United States").
