@@ -7,10 +7,11 @@ import './test-isolate-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { chayBoHoiQuy, docBoCa } from './do-hoi-quy-phan-hoi.mjs';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { taxData } = require('../lib/data.js');
 const { bvmtDetailOf } = require('../lib/thue-bvmt.js');
