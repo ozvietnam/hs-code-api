@@ -14,6 +14,7 @@ import { docJsonl, laTepChinh, soDuong, ganDungNgay } from './chung-doc.mjs';
 import { bocJson, diemCuoi, goiMoHinh } from './doc-phan-quyet.mjs';
 import { cauSangLuatVN, cauLuatVietNam, dongVietNam } from './cau-luat-vn.mjs';
 import { hauKiem } from './hau-kiem.mjs';
+import { locDuKienLuotA } from './danh-gia-tai-san.mjs';
 
 export const PHIEN_BAN_LOI_NHAC_2 = 'doc-phan-quyet@2';
 // Khung trường: theo data/attribute-frames.json (truongBuoc12) + trường khai báo TT 39.
@@ -162,16 +163,20 @@ if (laTepChinh(import.meta.url)) {
       let dongRa;
       if (!docA) dongRa = { loi: rA.loi || 'A:khong-boc-duoc-json', tho: String(rA.chu || '').slice(0, 300) };
       else {
-        const cau = lapCau(d.hs6, docA, dongTruoc);
+        const loA = locDuKienLuotA(docA, d.van, { minDuKien: 1 });
+        const docASach = loA.docA;
+        const cau = lapCau(d.hs6, docASach, dongTruoc);
         const coDong8 = cau.dongVN.some((x) => x.ma);
-        // Không có dòng 8 số VN dưới HS6 (mã nước ngoài không có trong biểu VN): không gọi lượt B, ghi rõ để soát tay.
-        const goiB = () => goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) });
-        let rB = coDong8 ? await goiB() : { chu: JSON.stringify({ traLoi: [], maVN: '', thieuDuKien: ['HS6 không có dòng 8 số trong biểu Việt Nam'], nhomDeNham: [] }) };
+        // Không có dòng 8 số VN hoặc Lượt A không còn dữ kiện nguyên văn sạch → bỏ Lượt B để không đốt GPU cho dữ kiện ảo.
+        const duDieuKienB = coDong8 && loA.dat;
+        const lyDoBo = !coDong8 ? 'HS6 không có dòng 8 số trong biểu Việt Nam' : 'Lượt A không trích được dữ kiện nguyên văn sạch để vào lượt B';
+        const goiB = () => goiMoHinh(d, { url, model, key, than: thanB(model, docASach, cau, tc) });
+        let rB = duDieuKienB ? await goiB() : { chu: JSON.stringify({ traLoi: [], maVN: '', thieuDuKien: [lyDoBo], nhomDeNham: [] }) };
         let docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null);
-        if (!docB && coDong8) { rB = await goiB(); docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null); } // JSON hỏng: gọi lại lượt B đúng một lần
+        if (!docB && duDieuKienB) { rB = await goiB(); docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null); } // JSON hỏng: gọi lại lượt B đúng một lần
         dongRa = docB
-          ? { banGhi: hauKiem({ ...docA, ...docB, cau: { dongVN: cau.dongVN.filter((x) => x.ma).map((x) => x.ma), cauLuat: cau.cauLuat.map((c) => ({ id: c.id, nhom: c.nhom, khac: c.khac })) } }) }
-          : { loi: rB.loi || 'B:khong-boc-duoc-json', docA, tho: String(rB.chu || '').slice(0, 300) };
+          ? { banGhi: hauKiem({ ...docASach, ...docB, cau: { dongVN: cau.dongVN.filter((x) => x.ma).map((x) => x.ma), cauLuat: cau.cauLuat.map((c) => ({ id: c.id, nhom: c.nhom, khac: c.khac })) } }) }
+          : { loi: rB.loi || 'B:khong-boc-duoc-json', docA: docASach, tho: String(rB.chu || '').slice(0, 300) };
       }
       fs.writeSync(fd, JSON.stringify({ id: d.id, nguon: d.nguon, so: d.so, hs6: d.hs6, mo: model, loiNhac: PHIEN_BAN_LOI_NHAC_2, ms: Date.now() - bd, ...dongRa }) + '\n');
       fs.fsyncSync(fd);
