@@ -81,6 +81,8 @@ function napMoDun() {
     hd: require(path.join(GOC, 'lib', 'hop-dong-cau-hoi.js')),
     noiGhepChuoi: require(path.join(GOC, 'lib', 'tri-thuc', 'noi-ghep-chuoi.js')),
     docTraLoi: require(path.join(GOC, 'lib', 'doc-tra-loi-bo-sung.js')),
+    chotSomCoKiem: require(path.join(GOC, 'lib', 'chot-som-co-kiem.js')),
+    declarationOptions: require(path.join(GOC, 'lib', 'declaration-options.js')),
   };
   return _mods;
 }
@@ -415,6 +417,34 @@ async function kiemTree(ca, M) {
 function kiemConflicts(ca, M) {
   const { dauVao = {}, dieuKienDat = {} } = ca;
   const loi = [];
+
+  if (dauVao.mode === 'oz_ban_chat') {
+    const lead = M.chotSomCoKiem.tienLeOzDanDau(dauVao.ozPrecedents || [], dauVao.ctx || {});
+    if (dieuKienDat.mustLeadHeading && lead?.nhom !== dieuKienDat.mustLeadHeading) {
+      loi.push(`tienLeOzDanDau=${lead?.nhom || null} (kỳ vọng ${dieuKienDat.mustLeadHeading})`);
+    }
+    if (dieuKienDat.noLeadHeading && lead?.nhom === dieuKienDat.noLeadHeading) {
+      loi.push(`tienLeOzDanDau vẫn dẫn nhóm nhiễu ${dieuKienDat.noLeadHeading}`);
+    }
+    if (dauVao.declarationTop) {
+      const opts = M.declarationOptions.buildDeclarationOptions({
+        top: dauVao.declarationTop,
+        results: [dauVao.declarationTop],
+        dossier: { product: dauVao.ctx?.product || {}, decision: 'CHOT', alternatives: [] },
+        gathered: { ozPrecedents: dauVao.ozPrecedents || [] },
+        review: { needed: Boolean(lead), reasons: lead ? [`Tiền lệ Oz xếp nhóm ${lead.nhom}`] : [] },
+        partTexts: dauVao.ctx?.partTexts || [],
+      });
+      const optHs = opts.map((x) => x.hs);
+      for (const p of dieuKienDat.noOptionPrefixes || []) {
+        if (optHs.some((c) => c.startsWith(p))) loi.push(`declarationOptions vẫn chứa mã nhiễu ${p} trong [${optHs.join(', ')}]`);
+      }
+      for (const p of dieuKienDat.mustOptionPrefixes || []) {
+        if (!optHs.some((c) => c.startsWith(p))) loi.push(`declarationOptions thiếu mã hợp lệ ${p} trong [${optHs.join(', ')}]`);
+      }
+    }
+    return loi;
+  }
 
   if (dauVao.mode === 'confusion_alerts') {
     const alerts = M.confusionPairs.confusionAlertsFor(dauVao.text, dauVao.candidates || []);
