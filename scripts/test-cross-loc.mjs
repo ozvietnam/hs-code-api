@@ -469,6 +469,14 @@ ca('vòng 19 (mac-agy vòng 12 sau 2f2a1c5e): tên có chữ thường / hậu t
   { const v = thuR('N999315', 'In your letter dated September 15, 2016, you requested a ruling for Placcel 205U, manufactured by Daicel Corporation. This request was sent to our laboratory.').van; can(/manufactured by \[bên xin\]\. This request was sent/.test(v), v.slice(0, 300)); }
   { const v = thuR('N999316', 'You submitted a tent. It will be imported by Columbia Brands USA, LLC, a wholly-owned subsidiary of Columbia Sportswear Company. The tent body is nylon.').van; can(!/Columbia/.test(v) && /The tent body is nylon/.test(v), v.slice(0, 300)); }
 });
+ca('vòng 20 (đuôi tồn dư sau #3191): "CO., LTD." viết hoa, ngoặc công ty mẹ "(a division of X plc)", "the X’s", bộ phận công ty là chủ thể', () => {
+  const thuR = (id, text, subject = 'The tariff classification of a part') => locMot({ rulingNumber: id, subject, tariffs: '8504.31.4000', text: `RE: ${subject} ${text} ${'The item is a part of a machine. '.repeat(8)}` }).banGhi;
+  { const v = thuR('N999401', 'In your letter dated March 13, 2009, you requested a ruling. The supplier is S&K International CO., LTD., Seoul, Korea. You submitted a sample.').van; can(!/S&K|International CO/.test(v) && /The supplier is \[bên xin\], Seoul, Korea\. You submitted/.test(v), v.slice(0, 300)); }
+  { const v = thuR('N999402', 'In your letter dated July 25, 2017, on behalf of your client Pentair Technical Solutions (a division of Pentair plc), you requested a ruling. The product is the Pentair’s XTV cable. Pentair’s cables are self-regulating.').van;
+    can(!/Pentair|plc\)/.test(v) && /2017, you requested a ruling/.test(v), v.slice(0, 300)); }
+  { const v = thuR('H999403', 'This is in response to your request. ' + 'The meal is feather meal. '.repeat(10) + 'Tyson’s Animal Nutrition Group states that the meal is feed. CBP’s National Commodity Specialist Division states that it agrees.').van;
+    can(!/Tyson/.test(v) && /CBP’s National Commodity Specialist Division states/.test(v), v.slice(-300)); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -491,7 +499,7 @@ ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', ()
     const t0 = Date.now(); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
   // mac-agy vòng 11: "for A.B.C. " lặp từng làm RE_MOC_MENH_DE treo (hai nhánh cùng khớp một dấu chấm); thêm các mẫu mới của vòng 17
-  for (const m of ['for A.B.C. ', 'for M.Z. Berger & Co. ', 'representatives of Acme Corp, John Smith and ', 'at the bequest of Alston & Bird ', 'Distributed by Acme Foods Inc ', 'Acme Manufacturing Company’s (“Acme”) ', '[bên xin], d/b/a Trux Accessories of Laval, ', 'on behalf of Beads by the Dozen ', 'NIS 361 Margaret ', 'Import Specialists Linda M. Hackett and ', '[bên xin] 433 Hackensack Ave, Hackensack, ', 'referred to as “GGH” ', 'on behalf of your client, Onem Gida Sanayi ve Ticaret ', 'on behalf of U.S. Weights Inc. (“U.S. ', 'Vecoplan website ']) {
+  for (const m of ['for A.B.C. ', 'for M.Z. Berger & Co. ', 'representatives of Acme Corp, John Smith and ', 'at the bequest of Alston & Bird ', 'Distributed by Acme Foods Inc ', 'Acme Manufacturing Company’s (“Acme”) ', '[bên xin], d/b/a Trux Accessories of Laval, ', 'on behalf of Beads by the Dozen ', 'NIS 361 Margaret ', 'Import Specialists Linda M. Hackett and ', '[bên xin] 433 Hackensack Ave, Hackensack, ', 'referred to as “GGH” ', 'on behalf of your client, Onem Gida Sanayi ve Ticaret ', 'on behalf of U.S. Weights Inc. (“U.S. ', 'Vecoplan website ', 'Tyson’s Animal Nutrition Group ', 'Pentair Technical Solutions (a division of ']) {
     const s = `RE: x ${m.repeat(Math.ceil(40000 / m.split(' ').length))}`;
     const t0 = Date.now(); boCauBenXin(s, 6); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
