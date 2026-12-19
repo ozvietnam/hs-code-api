@@ -35,7 +35,12 @@ const RE_HAU_TO_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc
 const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]+(?=[^;]{0,150}?(?:\bInc\b|\bLLC\b|\bLLP\b|\bLtd\b|\bCorp|\bCo\.|Street|Road|Avenue|Suite|Blvd|Drive|\d{5}))|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
 export function catKhoiNguoiNhan(chu) {
   let s = String(chu || '').replace(/\s+/g, ' ').trim();
+  const reDinh = /(?<=[a-z])R[Ee]:?\s+(?=The tariff|Tariff|Classification|The classification)/.exec(s); // "…El SalvadorRE The tariff…"
+  if (reDinh) s = s.slice(reDinh.index + reDinh[0].length);
   const chac = RE_CAT_CHAC.exec(s); if (chac) s = s.slice(0, chac.index);
+  // Danh xưng có khoảng trắng đứng SAU "from <Nước>" là người nhận ("…from China Mr. Bob Lee"), kể cả không có công ty theo sau.
+  let sauNuoc = -1; for (const m of s.matchAll(RE_FROM_NUOC)) sauNuoc = m.index + m[0].length;
+  if (sauNuoc > 0) { const dx = /\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z]/.exec(s.slice(sauNuoc)); if (dx) s = s.slice(0, sauNuoc + dx.index); }
   const khoi = RE_DAU_KHOI.exec(s);
   if (khoi) {
     let cat = -1;
@@ -71,8 +76,12 @@ export function lamSachCross(text) {
   // Bỏ đầu thư (cơ quan, số hồ sơ, TÊN + ĐỊA CHỈ người xin): cắt từ "RE:"/"Re:" (không dính sau chữ cái, vd "FURNITURE:";
   // văn bản cũ dính số "...02895RE:" vẫn nhận). Thư không có "RE:" thì cắt sau lời chào "Dear …:"; không có cả hai thì bỏ hẳn.
   const re = t.search(/(?<![A-Za-z])R[Ee]:\s/);
-  if (re >= 0) t = t.slice(re);
-  else {
+  if (re >= 0) {
+    t = t.slice(re);
+    // "RE: <tên> <công ty> <địa chỉ>…El SalvadorRE: The tariff classification…" (N266926): khối người nhận đứng trước "RE:" thứ hai dính liền.
+    const re2 = /(?<=[a-z])R[Ee]:?\s+(?=The tariff|Tariff|Classification|The classification)/.exec(t.slice(0, 600));
+    if (re2) t = `RE: ${t.slice(re2.index + re2[0].length)}`;
+  } else {
     const chao = /Dear\s+[^:,\n]{1,80}[:,]\s*/.exec(t);
     if (!chao) return '';
     t = t.slice(chao.index + chao[0].length);

@@ -252,6 +252,28 @@ ca('vòng 10: "your client. <Tên>, you…", địa chỉ không ZIP / N.Y. / n�
   can(lamTieuDe('The tariff classification of berry products from Finland Ms. Jane Roe BDG International, Inc.840 Tollgate Road', V) === 'The tariff classification of berry products from Finland', 'Ms. + công ty vẫn cắt');
   can(lamTieuDe('The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', V) === 'The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', 'tiêu đề sạch giữ nguyên');
 });
+ca('vòng 11: đuôi tên / địa chỉ sau bên xin (Chr., GmbH & Co. KG, Co., clients X and Y, bang viết đủ, chữ có dấu); RE dính; tiêu đề cắt [tên] ở cuối', () => {
+  const cs = [
+    ['on behalf of Chr. Hansen, Milwaukee, WI, you requested a ruling.', /Hansen|Milwaukee/, /\[bên xin\], you requested a ruling\./],
+    ['on behalf of your client Acme Intl. Marketing Consultants, of Germany, you requested a ruling.', /Marketing|Germany/, /\[bên xin\], you requested/],
+    ['on behalf of Beta GmbH & Co. KG of Düren, Germany. The item is a pump.', /KG|Düren/, /\[bên xin\]\. The item is a pump\./],
+    ['on behalf of your customer, A.B.O. International Co., you requested a ruling.', /A\.B\.O|International/, /\[bên xin\], you requested/],
+    ['filed on behalf of your clients Acme Corp. and FerniaCreek Global Supply Chain Consulting Group, for further review.', /FerniaCreek|Consulting/, /\[bên xin\], for further review\./],
+    ['on behalf of Acme Inc. located on Malaga Park Drive, New Jersey. The item is a motorcycle.', /Malaga|Jersey/, /\[bên xin\]\. The item is a motorcycle\./],
+    ['on behalf of Acme Oy located in Hännisentie, Koivulaht. The items are boards.', /Hännisentie|Koivulaht/, /\[bên xin\]\. The items are boards\./],
+    ['on behalf of Shinola/Detroit, LLC, an affiliate of Bedrock Manufacturing, you requested a ruling.', /Shinola|Bedrock/, /\[bên xin\], you requested/],
+    ['RE: The tariff classification of a bowl from China Mr. Bob Lee In your letter dated February 2, 2026, you requested a ruling.', /Bob|Lee/, /In your letter dated/],
+  ];
+  for (const [vao, cam, can2] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && can2.test(r), r); }
+  const giu = ['on behalf of Acme Inc. Samples, ingredient breakdowns and photos were provided.', 'on behalf of Acme Inc. The product is red, you requested a ruling.'];
+  for (const x of giu) { const r = cheNguoi(x).ra; can(/Samples, ingredient breakdowns|The product is red/.test(r), r); }
+  const V = 'RE: x In your';
+  can(lamTieuDe('The tariff classification of a plastic bowl from China Mr. Bob Lee', V) === 'The tariff classification of a plastic bowl from China', 'tên cuối tiêu đề');
+  can(lamTieuDe('RE Mr. Ann Roe ADI FootwearCalle El Mirador, No. 5546, Colonia Excalon, San Salvador, El SalvadorRE The tariff classification of footwear produced in El Salvador', V) === 'The tariff classification of footwear produced in El Salvador', 'RE dính');
+  const b = locMot({ rulingNumber: 'N999002', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '6404.19.3960', text: `RE: Mr. Ann Roe ADI Footwear Calle El Mirador, No. 5546, San Salvador, El SalvadorRE: The tariff classification of footwear from El Salvador In your letter you requested a ruling. ${'The shoe is made of leather with a rubber sole and textile lining. '.repeat(4)}` }).banGhi;
+  can(b.van.startsWith('RE: The tariff classification of footwear from El Salvador In your letter') && !/Calle|Mirador|ADI/.test(b.van), b.van.slice(0, 140));
+  const t0 = Date.now(); cheNguoi('[bên xin] '.repeat(20000) + 'Aa '.repeat(20000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);

@@ -52,6 +52,7 @@ const MAU_LOT = {
   benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
   attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
+  duoiBenXin: /\[bên xin\][.,]?\s+(?:[A-Z][\w&'’./-]*,?\s+){1,6}(?:[A-Z]{2}|[A-Z][a-z]+),\s*you\s+request|\[bên xin\]\s+located\s+(?:on|in|at)\s+[A-Z][^.;]{0,60}\.\s+The\b/,
   tenTruocChucCanBo: /\b[A-Z][a-z'’-]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+,\s+(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist/,
 };
 // Có dấu phẩy trước mã bang ("Melville, NY 11747"); không bắt số model "MT 10026" (N004780).
@@ -76,6 +77,7 @@ ca('0 địa chỉ Mỹ (mã bang + ZIP) trong 600 ký tự đầu văn bản', 
 const MAU_TIEU_DE = {
   danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
   thuMo: /\bDear\b|In your (?:letter|request)/,
+  tenCuoi: /\[(?:tên|bên xin)\]\s*$|[a-z]RE\s+The tariff/,
   khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd)\b|\bATTN\b|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/,
   diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
 };

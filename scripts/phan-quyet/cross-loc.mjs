@@ -13,7 +13,7 @@ import { laTepChinh, xoaThuDienTu } from './chung-doc.mjs';
 import { lamSachCross, catKhoiNguoiNhan } from './lap-vao-doc.mjs';
 
 // Danh xưng + tối đa 2 chữ viết hoa liền sau (tên người). Không có lượng từ lồng nhau: tuyến tính.
-const RE_TEN = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][A-Za-z'’-]{0,30}(?:\s+[A-Z][A-Za-z'’-]{0,30})?/g;
+const RE_TEN = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][A-Za-z'’-]{0,30}(?:\s+(?!(?:In|The|This|Dear|Your|We|It|Please)\b)[A-Z][A-Za-z'’-]{0,30})?/g; // không nuốt "In" của "In your letter" (N358418)
 // Số điện thoại Mỹ: (212) 637-7020, 212-637-7020, 212.637.7020 — kể cả khi chữ dính liền sau ("4486Website").
 const RE_DT = /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/g;
 // Tên cán bộ sau chức danh viết tắt: "NIS Judy Lee" (không đụng "NIS 231").
@@ -38,7 +38,7 @@ const HAU_TO = new Set(['inc', 'corp', 'co', 'ltd', 'llc', 'l.l.c', 'bros', 'mfg
 const RE_CON_HAU_TO = /^\s+(?:(?:USA|U\.S\.A\.?|America)\b|(?:[A-Z][\w&'’-]*[,\s]+){0,3}(?:Inc|LLC|Ltd|Corp|Limited|GmbH|Co)\b)/;
 const LA_CHU_DAU = /^(?:[a-z]\.)*[a-z]$/;
 // Viết tắt đứng TRƯỚC phần còn lại của tên ("St. Louis Group"): luôn đi tiếp.
-const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs']); // "Dr. Reddy’s Laboratories"
+const VIET_TAT_TIEP = new Set(['st', 'mt', 'ft', 'no', 'dept', 'dr', 'mr', 'ms', 'mrs', 'chr', 'wm', 'jos', 'geo', 'chas', 'thos', 'jas', 'benj', 'saml']); // "Dr. Reddy’s Laboratories"
 const LA_DBA = /^(?:dba|d\/b\/a|d\.b\.a|t\/a|a\/k\/a|aka)$/i;
 // Chữ thường được phép nằm TRONG tên công ty; gặp chữ thường khác ("for", "on", "concerning", "whether"…) là hết tên.
 const CHU_TRONG_TEN = new Set(['of', 'and', 'de', 'des', 'du', 'la', 'le', 'el', 'the', 'y', 'e', 'et', 'und', 'dba', 'd/b/a', 'a/k/a', 'aka', 'van', 'von', 'da', 'do', 'di',
@@ -110,7 +110,7 @@ function cheTheo(s, re, ngan, ten = []) {
 }
 // Lượt 2: trong CÙNG CÂU với "[bên xin]" (tối đa 220 ký tự sau), che mọi tên công ty có hậu tố còn sót
 // ("[bên xin] client, Grillblazer, LLC", "a division of Berwick Offray LLC", "clients, Titin Athletic LLC and Samsung C&T America, Inc.").
-const RE_TEN_CTY = /(?:[A-Z0-9][\w&'’.\-]*[\s,]+){0,6}?(?:L\.?L\.?C\.?|LLC|Inc\.?|Corp(?:oration)?\.?|GmbH|Ltd\.?|Limited|Co\.,? Ltd\.?|S\.A\.|B\.V\.|L\.P\.)(?![A-Za-z])/g;
+const RE_TEN_CTY = /(?:[A-Z0-9][\w&'’.\-]*[\s,]+){0,6}?(?:L\.?L\.?C\.?|LLC|Inc\.?|Corp(?:oration)?\.?|GmbH|Ltd\.?|Limited|Co\.,? Ltd\.?|Co\.(?:\s*KG)?|KG|S\.A\.|B\.V\.|L\.P\.)(?![A-Za-z])/g;
 // "dba Lilly Pulitzer", "DBA Speed Global", "doing business as (“DBA”) Gravis": tên thương mại theo sau.
 // Tên sau dba có thể dừng trước ",", ";", ")" ("LLC, dba Stanton, you requested …").
 const RE_DBA_TEN = /\b(?:dba|d\/b\/a|DBA|D\/B\/A|t\/a|a\/k\/a|f\/k\/a|doing business as(?: \(["“]?DBA["”]?\))?|(?:also|formerly) known as|trading as)\s+[A-Z0-9][\w&'’.\-]*(?:\s+(?:&|[A-Z0-9][\w&'’.\-]*)){0,4}/g;
@@ -182,7 +182,7 @@ const CHU_DIA_CHI = new Set(['located', 'at', 'of', 'in', 'on', 'subsidiary', 'd
 function cheDiaChiSauBenXin(s) {
   let dem = 0;
   const ra = s.replace(RE_DIA_CHI_SAU, (m, doan) => {
-    const thuong = doan.replace(/\[bên xin\]/g, ' ').match(/(?<![A-Za-z])[a-z][a-z/.]*/g) || [];
+    const thuong = doan.replace(/\[bên xin\]/g, ' ').match(/(?<!\p{L})\p{Ll}[\p{Ll}/.]*/gu) || [];
     if (thuong.some((w) => !CHU_DIA_CHI.has(w.replace(/\.$/, '')))) return m;
     if (!/\d|located|\b(?:Road|Street|Avenue|Ave|Blvd|Drive|Broadway|Floor|Suite)\b/.test(doan)) return m; // phải giống địa chỉ
     dem += 1;
@@ -191,11 +191,33 @@ function cheDiaChiSauBenXin(s) {
   return { ra, dem };
 }
 
+// Đuôi tên bên xin còn sót sau "[bên xin]" (hậu tố viết tắt cắt đứt tên: "Chr. Hansen", "GmbH & Co. KG", "A.B.O. International Co.";
+// địa chỉ không ZIP / bang viết đủ / nước ngoài: "located on Malaga Park Drive, New Jersey.", "Hansen, Milwaukee, WI, you requested").
+// Che đoạn từ "[bên xin]" tới ", you request… / , for / , which / regarding" hoặc tới câu mới, CHỈ KHI đoạn đó không có chữ thường nào ngoài
+// danh sách chữ nối của tên / địa chỉ (câu mô tả hàng luôn có chữ thường khác nên không bị nuốt). Tối đa 160 ký tự.
+const CHU_DUOI = new Set(['of', 'and', 'the', 'de', 'du', 'la', 'le', 'des', 'van', 'von', 'da', 'located', 'at', 'in', 'on', 'an', 'a', 'affiliate', 'subsidiary',
+  'division', 'wholly', 'owned', 'its', 'their', 'customer', 'customers', 'client', 'clients', 'parent', 'company', 'dba', 'd/b/a', 'aka', 'also', 'known', 'as',
+  'doing', 'business', 'formerly', 'floor', 'suite', 'unit', 'room', 'st', 'nd', 'rd', 'th', 'new', 'with', 'offices', 'based', 'headquartered', 'trading']);
+const RE_DUOI_BEN_XIN = /\[bên xin\](?!\s*\[)((?:[.,]\s*|\s+)(?=[A-Za-z0-9])[^;]{1,160}?)(?=,\s*(?:you\s+(?:requested|request|have|asked)|for\b|which\b)|\s+regarding\b|\.\s+(?:The|This|Your|In|We|A|An|It|Samples?|Photographs?|Images?|Descriptive|Product|Please)\b|\.$)/g;
+function cheDuoiBenXin(s) {
+  let dem = 0;
+  const ra = s.replace(RE_DUOI_BEN_XIN, (m, doan) => {
+    if (!/[A-Z]/.test(doan)) return m;
+    const thuong = doan.replace(/\[(?:bên xin|địa chỉ|tên)\]/g, ' ').match(/(?<!\p{L})\p{Ll}[\p{Ll}/.]*/gu) || [];
+    if (thuong.some((w) => !CHU_DUOI.has(w.replace(/\.$/, '')))) return m;
+    dem += 1;
+    return '[bên xin]';
+  });
+  return { ra, dem };
+}
+
 export function cheNguoi(s) {
   let ten = 0; let dt = 0;
   const bx = cheBenXin(xoaThuDienTu(String(s || '')));
   const ben = bx.dem;
-  const dcx = cheDiaChiSauBenXin(bx.ra);
+  const dcx0 = cheDiaChiSauBenXin(bx.ra);
+  const duoi = cheDuoiBenXin(dcx0.ra);
+  const dcx = { ra: duoi.ra, dem: dcx0.dem + duoi.dem };
   const dc = dcx.dem;
   const ra = dcx.ra
     .replace(RE_TEN, () => { ten += 1; return '[tên]'; })
@@ -222,7 +244,11 @@ function catTieuDe(chu, tenBenXin = []) {
   if (tenBenXin.length) s = cheNhacLai(s, tenBenXin).ra;
   s = s.replace(/(^|\s)Dr\.\s(?=[A-Z])/g, '$1Dr\u0001 '); // "Dr. Martens" là thương hiệu khi không dính liền chữ trước
   s = cheNguoi(s).ra.replace(/Dr\u0001 /g, 'Dr. ');
-  // Không cắt ở chỗ đã che: tên hãng / bên xin nằm GIỮA mô tả hàng ("of “[bên xin] Explains the Joke” from China") giữ nguyên phần còn lại.
+  // Không cắt ở chỗ đã che khi tên hãng / bên xin nằm GIỮA mô tả hàng ("of “[bên xin] Explains the Joke” from China"); CẮT khi chỗ che đứng
+  // cuối tiêu đề hoặc ngay sau là khối người nhận ("…from China [tên]", "[tên] ADI FootwearCalle El Mirador, No. 5546 …").
+  s = s.replace(/\s*\[(?:tên|bên xin|địa chỉ)\][\s.,;:]*$/, '');
+  const che = /\[(?:tên|bên xin)\](?=[^\[]{0,150}?(?:\bNo\.\s*\d|\bCalle\b|\bRoom\b|\bBuilding\b|Street|Road|Avenue|\b\d{4,}\b|[a-z]RE\b))/.exec(s);
+  if (che) s = s.slice(0, che.index);
   return s.replace(/[\s;,:]+$/, '').trim();
 }
 export function lamTieuDe(subject, vanDaLoc, tenBenXin = []) {
