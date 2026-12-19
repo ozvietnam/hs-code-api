@@ -1574,6 +1574,20 @@
         "doan": "process.env.HS_CA_TUONG_TU"
       },
       "dieuKienBat": "ĐANG TẮT mặc định (L1). Chỉ bật sau khi nối vào đường khách và đo bằng chuỗi mô hình prod trên bộ hội thoại chuẩn."
+    },
+    {
+      "ten": "HS_PN6_VAT_LIEU_TROI",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "mac-agy",
+      "mucDich": "#3148 mục 1: khi bật (on/1/true) cùng HS_TIM_TRUOC, phân tích tỷ lệ thành phần vật liệu/polyme từ chất liệu/mô tả (lib/pn6-vat-lieu-troi.js, gom theo Chú giải phân nhóm 1 Chương 39 và Chú giải 2 Phần XI) để đưa phân nhóm 6 số khớp vật liệu trội (vd 392321 cho túi PE 70 phần trăm / PA 20 / EVOH 10) vào danh sách pn6 trước vòng 1. Mặc định tắt bảo toàn 100 phần trăm bản gốc origin/main.",
+      "chungCu": {
+        "tep": "lib/tim-truoc.js",
+        "doan": "process.env.HS_PN6_VAT_LIEU_TROI || '').trim());"
+      },
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Sau khi gộp lên main, QT đo trực tiếp qua Cổng thật bằng chuỗi mô hình thật trên ca túi đa lớp PE 70 phần trăm / PA 20 / EVOH 10 (#3148), màng PP 75 phần trăm / PE 25, áo thun 65 phần trăm bông / 35 polyester và bộ chuẩn 3085."
     }
   ]
 }
