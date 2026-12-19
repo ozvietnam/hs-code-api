@@ -233,6 +233,23 @@ ca('vòng 9: khối người nhận không danh xưng / địa chỉ nước ngo
   const r4 = cheNguoi('Please contact Jane Q. Roe, National Import Specialist at the address. Import Specialist This decision stands.').ra;
   can(!/Jane|Roe/.test(r4) && /Import Specialist This decision stands\./.test(r4), r4);
 });
+ca('vòng 10: "your client. <Tên>, you…", địa chỉ không ZIP / N.Y. / nước ngoài sau bên xin; tiêu đề giữ phần sau chỗ che', () => {
+  const cs = [
+    ['In your letter, on behalf of your client. Redpath Sugar, you requested a ruling.', /Redpath/, /client \[bên xin\], you requested a ruling\./],
+    ['a ruling on behalf of Acme Inc. wholly owned subsidiary Beta Co., 1411 Broadway 7th Floor, New York, N.Y. 10018. The item is a scarf.', /Beta|Broadway|10018/, /\[địa chỉ\]\. The item is a scarf\./],
+    ['a ruling on behalf of Acme Inc. subsidiary, Beta Co., 1411 Broadway, 7th floor, New York, NY, you requested a ruling.', /Broadway|New York/, /\[địa chỉ\], you requested/],
+    ['a ruling on behalf of Acme Inc. at Blue Star Imports L. P. located at 150 Thorn Hill Road, Warrendale, PA. The sample is returned.', /Blue Star|Thorn Hill|Warrendale/, /\[địa chỉ\]\. The sample is returned\./],
+    ['a ruling on behalf of Gamma Ltd. new Trend Center, 704 Prince Edward Road East, San Po Kong, Kowloon, Hong Kong, you requested a ruling.', /Trend|Prince Edward|Kowloon/, /\[địa chỉ\], you requested/],
+    ['a ruling on behalf of your client Loov OU located at Toompuiestee 33a, 10149, Tallinn, Estonia regarding five products.', /Loov|Toompuiestee|Tallinn/, /\[địa chỉ\] regarding five products\./],
+  ];
+  for (const [vao, cam, can2] of cs) { const r = cheNguoi(vao).ra; can(!cam.test(r) && can2.test(r), r); }
+  const giu = ['a ruling on behalf of your client. Item Description 1 Tetraethoxysilane polymerized is a liquid.',
+    'on behalf of Acme Inc. The product is sold in New York, NY. It is red.'];
+  for (const x of giu) { const r = cheNguoi(x).ra; can(/Item Description 1 Tetraethoxysilane|sold in New York, NY\. It is red\./.test(r), r); }
+  const V = 'RE: x In your letter';
+  can(lamTieuDe('The tariff classification of “Cards Against Humanity Explains the Joke” from China', V, ['Cards Against Humanity']) === 'The tariff classification of “[bên xin] Explains the Joke” from China', 'tiêu đề giữ phần sau chỗ che');
+  can(lamTieuDe('The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', V) === 'The tariff classification of DeSheli Hair Kit Cosmetic Box, Style # 6-F03 (HK), from China', 'tiêu đề sạch giữ nguyên');
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);

@@ -99,6 +99,7 @@ function cheTheo(s, re, ngan, ten = []) {
   re.lastIndex = 0;
   while ((m = re.exec(s))) {
     if (m[0] === '') { re.lastIndex += 1; continue; }
+    if (s.startsWith('[bên xin]', m.index + m[0].length)) continue; // đã che ở lượt trước ("your client. <Tên>, you …")
     const het = hetBenXin(s, m.index + m[0].length, ngan);
     if (het <= m.index + m[0].length) continue;
     ra += `${s.slice(cuoi, m.index)}${m[0].trim().replace(/\s+/g, ' ').replace(/,$/, '')} [bên xin]`;
@@ -153,9 +154,15 @@ function cheNhacLai(s, ten) {
   }
   return { ra, dem };
 }
+// "on behalf of your client. Redpath Sugar, you requested …" (dấu chấm gõ nhầm sau "client"): chỉ che khi ngay sau tên là ", you request…"
+// — không đụng "…your client. Item Description 1 …" (hết câu thật).
+const RE_KHACH_CHAM = /(\bbehalf\s+of\s+(?:your|their|its)\s+client)\.\s+([A-Z][^.;,]{1,80}?)(?=,\s*you\s+(?:requested|request|have))/g;
 export function cheBenXin(chu) {
   const ten = [];
-  const a = cheTheo(String(chu || ''), RE_MO_BEN_XIN, false, ten);
+  let dem0 = 0;
+  const chu0 = String(chu || '').replace(RE_KHACH_CHAM, (m, mo, tenBx) => { dem0 += 1; ten.push(tenBx); return `${mo} [bên xin]`; });
+  const a = cheTheo(chu0, RE_MO_BEN_XIN, false, ten);
+  a.dem += dem0;
   const b = cheTheo(a.ra, RE_KHACH_CUA, true, ten);
   const c = cheCtyCungCau(b.ra);
   const d = cheNhacLai(c.ra, ten);
@@ -166,13 +173,18 @@ export function cheBenXin(chu) {
 // "[bên xin]. 9th St., Suite C701, Los Angeles, CA 90079, you …". Chỉ che khi đoạn giữa "[bên xin]" và "<Thành phố>, <MÃ BANG> <ZIP>"
 // (tối đa 160 ký tự, không qua ";") chỉ có chữ thường thuộc danh sách địa chỉ — không nuốt câu mô tả hàng.
 const MA_BANG = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY';
-const RE_DIA_CHI_SAU = new RegExp(`\\[bên xin\\]([^;]{0,160}?,\\s*(?:${MA_BANG})\\.?,?\\s+\\d{5}(?:-\\d{4})?)(?![\\d-])`, 'g');
-const CHU_DIA_CHI = new Set(['located', 'at', 'of', 'in', 'subsidiary', 'division', 'a', 'an', 'the', 'and', 'floor', 'fl', 'suite', 'ste', 'unit', 'room', 'building', 'c/o', 'p.o', 'box', 'st', 'th', 'nd', 'rd', 'with', 'offices', 'office', 'headquartered', 'based']);
+// Ba dạng kết thúc địa chỉ: (1) "<TP>, <MÃ BANG> <ZIP>"; (2) "<TP>, <MÃ BANG|N.Y.>" không ZIP, ngay sau là ", you …" / "." / ";"
+// ("Warrendale, PA.", "New York, NY, you requested"); (3) nước ngoài "<…>, <Nước>" ngay sau là ", you request…" / " regarding" và đoạn có số nhà
+// ("…704 Prince Edward Road East, …, Kowloon, Hong Kong, you requested", "Toompuiestee 33a, 10149, Tallinn, Estonia regarding").
+const BANG = `(?:${MA_BANG}|[A-Z]\\.\\s?[A-Z]\\.)`;
+const RE_DIA_CHI_SAU = new RegExp(`\\[bên xin\\]([^;]{0,200}?,\\s*(?:${BANG}\\.?,?\\s+\\d{5}(?:-\\d{4})?(?![\\d-])|${BANG}(?=\\.?(?:,\\s*you\\b|\\s*[.;]|\\s+you\\b))|[A-Z][a-z]+(?:\\s[A-Z][a-z]+)?(?=,\\s*you\\s+(?:requested|request|have)|\\s+regarding\\b)))`, 'g');
+const CHU_DIA_CHI = new Set(['located', 'at', 'of', 'in', 'on', 'subsidiary', 'division', 'a', 'an', 'the', 'and', 'floor', 'fl', 'suite', 'ste', 'unit', 'room', 'building', 'c/o', 'p.o', 'box', 'st', 'th', 'nd', 'rd', 'with', 'offices', 'office', 'headquartered', 'based', 'wholly', 'owned', 'new', 'its', 'their']);
 function cheDiaChiSauBenXin(s) {
   let dem = 0;
   const ra = s.replace(RE_DIA_CHI_SAU, (m, doan) => {
     const thuong = doan.replace(/\[bên xin\]/g, ' ').match(/(?<![A-Za-z])[a-z][a-z/.]*/g) || [];
     if (thuong.some((w) => !CHU_DIA_CHI.has(w.replace(/\.$/, '')))) return m;
+    if (!/\d|located|\b(?:Road|Street|Avenue|Ave|Blvd|Drive|Broadway|Floor|Suite)\b/.test(doan)) return m; // phải giống địa chỉ
     dem += 1;
     return '[bên xin] [địa chỉ]';
   });
@@ -210,7 +222,7 @@ function catTieuDe(chu, tenBenXin = []) {
   if (tenBenXin.length) s = cheNhacLai(s, tenBenXin).ra;
   s = s.replace(/(^|\s)Dr\.\s(?=[A-Z])/g, '$1Dr\u0001 '); // "Dr. Martens" là thương hiệu khi không dính liền chữ trước
   s = cheNguoi(s).ra.replace(/Dr\u0001 /g, 'Dr. ');
-  const m = /\[tên\]|\[bên xin\]|\[địa chỉ\]|\[điện thoại\]/.exec(s); if (m) s = s.slice(0, m.index);
+  // Không cắt ở chỗ đã che: tên hãng / bên xin nằm GIỮA mô tả hàng ("of “[bên xin] Explains the Joke” from China") giữ nguyên phần còn lại.
   return s.replace(/[\s;,:]+$/, '').trim();
 }
 export function lamTieuDe(subject, vanDaLoc, tenBenXin = []) {

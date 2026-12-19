@@ -49,7 +49,7 @@ const MAU_LOT = {
   danhXungTen: /\b(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]/,
   dienThoai: /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/,
   canBoTen: /\b(?:NIS|Import Specialist)\s+[A-Z][a-z]/,
-  benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]/,
+  benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
   attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
   tenTruocChucCanBo: /\b[A-Z][a-z'’-]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+,\s+(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist/,
@@ -75,7 +75,6 @@ ca('0 địa chỉ Mỹ (mã bang + ZIP) trong 600 ký tự đầu văn bản', 
 // Tiêu đề không được mang khối người nhận: danh xưng (kể cả dính liền "ChinaMr."), tên đã che, "Dear", "In your letter", địa chỉ.
 const MAU_TIEU_DE = {
   danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
-  tenDaChe: /\[tên\]|\[bên xin\]/,
   thuMo: /\bDear\b|In your (?:letter|request)/,
   khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd)\b|\bATTN\b|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/,
   diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
