@@ -323,7 +323,7 @@ const NGOAC = String.raw`(?:,?\s*\([^()]{1,40}\))?`;
 const MOT_TEN = String.raw`(?:\[bên xin\](?:[^.;\[\]]{1,30}?\[bên xin\])*(?:${HAU_TO_CTY})?(?:,?\s+(?:subsidiary|affiliate|division|parent)(?:\s+company)?,?\s+${TEN_CTY}(?:${HAU_TO_CTY})?)?|${TEN_CTY}\s+of\s+\[(?:bên xin|tên)\]|\[tên\](?:,?\s+of\s+${TEN_CTY}(?:${HAU_TO_CTY})?)?|${TEN_CTY}(?:,\s*${TU_HOA}){1,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?${HAU_TO_CTY}|${TEN_CTY}(?:${HAU_TO_CTY})?)(?:,?\s+(?:dba|DBA|d\/b\/a)\s+${TEN_CTY}(?:${HAU_TO_CTY})?)?${CTY_ME}${NGOAC}`; // "Sandler, Travis & Rosenberg, P.A."
 const CUM_TEN = String.raw`,?\s*(?:(?:your|their|its|the)\s+(?:clients?|customers?|company|principal|subsidiary|affiliate|parent(?:\s+company)?),?\s+)?${MOT_TEN}(?:(?:,\s*|\s+)(?:and|&)\s+(?:\[bên xin\]|${TEN_CTY}${HAU_TO_CTY}))*(?:\s+or\s+\(?[“"][^”"]{1,20}[”"]\)?)?`; // "[bên xin] or “Requestor”)" (ngoặc mở đã bị che)
 const RE_CUM_TEN = new RegExp(CUM_TEN, 'y');
-const RE_MOC_MENH_DE = /,?\s*\b(?:(?:[Oo]n\s+the\s+|[Oo]n\s+|[Oo]f\s+)?[Bb]ehalf\s+(?:of|on)\b|[Oo]n\s+behalf(?=,)|[Ff]or\s+your\s+clients?\b|[Ff]or(?=\s+[A-Z][^;]{1,100}?,?\s+you\s+(?:have\s+)?request))/g; // "…dated X, for Givaudan Fragrances, you requested"
+const RE_MOC_MENH_DE = /,?\s*\b(?:(?:[Oo]n\s+the\s+|[Oo]n\s+|[Oo]f\s+)?[Bb]ehalf\s+(?:of|on)\b|[Oo]n\s+behalf(?=,)|[Ff]or\s+your\s+clients?\b|[Ff]or(?=\s+[A-Z](?:[^;.]|\.(?!\s+[A-Z])){1,100}?,?\s+you\s+(?:have\s+)?request))/g; // không vượt qua hết câu // "…dated X, for Givaudan Fragrances, you requested"
 // Sau tên còn chuỗi đồng vị chỉ gồm tên riêng + từ nối ("…, importer, David P. Reichwein, dba – DPR, Inc., you requested"): bỏ tiếp tới chỗ
 // câu chuyển ý nếu trong ≤160 ký tự chỉ có chữ thường thuộc CHU_DONG_VI (không nuốt câu mô tả hàng — câu đó có chữ thường khác).
 const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s+which\b|regarding\b|concerning\b|seeking\b|asking\b|to\s+(?:request|determine|obtain)\b)/g;
@@ -342,7 +342,7 @@ const KHONG_PHAI_TEN = String.raw`(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|National
 const RE_TEN_SAU_MOC = new RegExp(String.raw`\b((?:submitted|filed|amended|initiated|requested|provided|prepared|sent|forwarded|represented)(?:\s+(?:on\s+)?[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?)?)\s+by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:(?<!(?:amended|provided|prepared|sent|forwarded|represented)\b[^.]{0,30})[Tt]he\s+(?=[A-Z]))?${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b(issued)(?:\s+on\s+behalf\s+of\s+\[bên xin\])?\s+to\s+${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b((?:classification|binding)\s+ruling)\s+for\s+(?:your\s+(?:company|customer|client),?\s+${MOT_TEN}|${TEN_CTY}${HAU_TO_CTY}${CTY_ME}${NGOAC})`, 'g');
-const RE_DAI_DIEN = new RegExp(String.raw`\b((?:the\s+)?law\s+firm(?:\s+of)?|[Ll]aw\s+[Oo]ffices?\s+of|[Cc]ounsel\s+(?:for|to)(?!\s+(?:the\s+)?(?:[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)\b)|counsel(?:\s+of\s+record)?|[Cc]ustoms\s+broker|freight\s+forwarder|(?:prospective\s+)?importer(?:\s+of\s+record)?|[Aa]t\s+the\s+request\s+of|(?:tele)?conference\s+with|meeting\s+with|met\s+with|representatives?\s+(?:of|from))(,?\s+|\s*\()(?!you\b|the\b|U\.S\.|(?:CBP|Counsel|NCSD|National|Headquarters|HQ|members?|staff|our|us|its|their|this)\b)(?:${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?(?:${HAU_TO_CTY})?)(\)?)`, 'g');
+const RE_DAI_DIEN = new RegExp(String.raw`\b((?:the\s+)?law\s+firm(?:\s+of)?|[Ll]aw\s+[Oo]ffices?\s+of|[Cc]ounsel\s+(?:for|to)(?!\s+(?:the\s+)?(?:[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)\b)|counsel(?:\s+of\s+record)?|[Cc]ustoms\s+broker|freight\s+forwarder|(?:prospective\s+)?importer(?:\s+of\s+record)?|[Aa]t\s+the\s+request\s+of|(?:tele)?conference\s+with|meeting\s+with|met\s+with|representatives?\s+from)(,?\s+|\s*\()(?!you\b|the\b|U\.S\.|(?:CBP|Counsel|NCSD|National|Headquarters|HQ|members?|staff|our|us|its|their|this|[Pp]rotestant|[Rr]equestor|[Ii]mporter|[Pp]etitioner|FDA|USDA|EPA|FCC|CPSC|FTC|NHTSA|ITC|USTR|WCO|EU|UN|ISO|ASTM|ANSI|DOT|DOE|DHS|OEM)\b)(?:${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?(?:${HAU_TO_CTY})?)(\)?)`, 'g');
 const RE_HANG_LUAT = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?${HAU_TO_LUAT}(?![.,]*\s*v\.\s)`, 'g'); // không đụng tên án lệ "X v. United States"
 const RE_CTY_HAU_TO = new RegExp(String.raw`(?<!\bv\.\s)${TEN_CTY}(?:,?\s*&\s*${TEN_CTY})?${HAU_TO_HEP}(?!,?\s*(?:Inc|Ltd|Corp)\b)(?![.,]*\s*v\.\s)${CTY_ME}`, 'g'); // không đụng tên án lệ "Texas Instruments Inc. v. United States"
 const RE_NGOAC_LUAT = /\(([^()]{2,80}?),?\s+(?:LLP|L\.L\.P\.|P\.C\.|P\.A\.|PLLC|LLC|Inc\.?|Ltd\.?|Corp\.?)\)/g;
@@ -366,7 +366,7 @@ const RE_TEN_TAT = /\(\s*(?:hereinafter,?\s*)?(?:[“"]([A-Z][^”"]{1,29})[”"
 // "counsel for <Tên>" / "<Tên> (“Requestor”)" chắc chắn là bên xin: nhận cả tên 1 chữ (≥ 4 ký tự: "Overgaard", "Jammy"; hoặc 3 chữ hoa "ENS").
 function loiTen(x, motChu = false) {
   const t = String(x || '').replace(/^(?:the\s+(?:law\s+)?firm\s+of\s+|The\s+|(?:your|their|its|the)\s+(?:clients?|customers?|company|principal),?\s+)/, '').replace(RE_HAU_TO_DUOI, '').replace(/[\s,.;:]+$/, '').trim();
-  if (/\[/.test(t)) return '';
+  if (/\[/.test(t) || RE_VAI_TRO.test(t) || /^(?:FDA|USDA|EPA|FCC|CPSC|FTC|NHTSA|ITC|USTR|WCO|EU|UN|ISO|ASTM|ANSI|DOT|DOE|DHS|OEM|CBP|NCSD)$/.test(t)) return '';
   const tu = t.split(/\s+/).filter((w) => /^[A-Z&]/.test(w));
   if (tu.length >= 2) return t.length >= 6 ? t : '';
   return motChu && tu.length === 1 && /^[A-Z][\w&'’-]+$/.test(t) && (t.length >= 4 || /^[A-Z]{3}$/.test(t)) ? t : ''; // "ENS", "NOV" (viết tắt 3 chữ hoa)
@@ -384,7 +384,7 @@ export function boTenSauMoc(van, giuDau = 0) {
   buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { if (!(a && /^(?:submitted|filed|initiated|requested)/.test(a))) for (const m of x.matchAll(RE_TEN_TAT)) { const t = m[1] || m[2]; if (!RE_VAI_TRO.test(t)) ten.add(t); }
     if (a && /^(?:submitted|filed|initiated|requested)/.test(a)) hoc(x.slice(a.length).replace(/^\s*by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+)?/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_YEU_CAU, (x) => { hoc(x, true); return '[bên xin]'; });
-  buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong, o, toan) => { hoc(x.slice(moc.length + noi.length, x.length - dong.length), /^(?:[Cc]ounsel\s+(?:for|to)|(?:tele)?conference|meeting|met\b)/.test(moc)); return `${moc}${noi}[bên xin]${dong}${!dong && giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
+  buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong, o, toan) => { if (!/^(?:(?:tele)?conference|meeting|met|representatives?)\b/.test(moc)) hoc(x.slice(moc.length + noi.length, x.length - dong.length), /^[Cc]ounsel\s+(?:for|to)/.test(moc)); return `${moc}${noi}[bên xin]${dong}${!dong && giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_NGOAC_LUAT, () => '([bên xin])');
   buoc(giuDau, s.length, RE_HANG_LUAT, (x, o, toan) => { hoc(x); return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, vung(), RE_CTY_HAU_TO, (x, o, toan) => { return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
@@ -452,7 +452,7 @@ export function boCauBenXin(van, giuDau = 0) {
       const vai = [a, b].find((t) => t && /^(?:[Pp]rotestant|[Rr]equestor|[Pp]etitioner)$/.test(t));
       return vai ? `[bên xin] (“${vai}”)` : '[bên xin]';
     });
-    const r = cheTenDaHoc(s, giuDau, tat); s = r.ra; dem += r.dem; }
+    const r = cheTenDaHoc(s, giuDau, tat, tat); s = r.ra; dem += r.dem; } // tên gọi tắt: chỉ che khi đứng như chủ thể
   // Dọn dấu sau khi bỏ tên: ",," / "[bên xin].)" / chỗ che dính chữ ("2007.[bên xin] you", "ruling.[bên xin]At").
   s = s.replace(/\[bên xin\]\s*\(?(?:d\/b\/a|dba|DBA)\s+[A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|&|of|and))*\)?/g, '[bên xin]').replace(/(?<=\S) +,/g, ',') // "[bên xin] (d/b/a …)", "[bên xin] dba Robix"
     .replace(/\[bên xin\],\s+\d+[\w-]*\s+(?:[A-Z][\w.]*\s+){1,4}(?:Road|Rd|Street|St|Avenue|Ave|Drive|Dr|Blvd|Boulevard|Lane|Ln|Way|Court|Ct|Parkway|Pkwy|Highway|Hwy)\b\.?(?:,\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?){0,2}/g, '[bên xin]') // địa chỉ sau chỗ che (N133158)
