@@ -63,6 +63,14 @@ ca('che mã HS trong chữ mô tả; giữ đơn vị đo; giữ nguyên câu ng
   can(!coMaHs(moTa) && b.hauKiem.maHsChe === 3, `${b.hauKiem.maHsChe} ${moTa}`);
   can(b.duKien[1].giaTri.includes('8516.40 mm') && b.thanhPhan[0].nguyenVan === 'plastic housing of heading 3926', 'mất đơn vị đo hoặc đổi nguyên văn');
 });
+ca('số CAS hoá chất ("2649467-58-1") không bị coi là mã HS, không bị che (ca CROSS N364523); mã HS liền 8 số vẫn che', () => {
+  for (const s of ['Số CAS 2649467-58-1', 'CAS No. 1310-73-2 và 7732-18-5', 'CAS 9004-34-6']) {
+    can(!coMaHs(s) && xoaMaHs(s) === s, `${s} -> ${xoaMaHs(s)}`);
+  }
+  can(coMaHs('mã 85169090') && xoaMaHs('mã 85169090') === 'mã [mã HS]', xoaMaHs('mã 85169090'));
+  const g = GOC_B(); g.duKien[0].giaTri = 'hoạt chất có Số CAS 2649467-58-1, độ tinh khiết 99';
+  const b = hauKiem(g); can(b.duKien[0].giaTri === g.duKien[0].giaTri && b.hauKiem.maHsChe === 0, JSON.stringify(b.duKien[0]));
+});
 ca('không sửa bản ghi gốc (trả bản sao)', () => {
   const g = GOC_B(); g.maVN = '99999999'; const truoc = JSON.stringify(g);
   hauKiem(g); can(JSON.stringify(g) === truoc, 'bản gốc bị sửa');
