@@ -96,6 +96,8 @@ check('OZV-826: hetHan chuỗi chính → gemini-free + boQua có "chuỗi chín
 minimaxMode = 'down'; // trả lại trạng thái test 3 — các ca xoay khoá miễn phí bên dưới cần chuỗi chính lỗi
 
 // 4. Khóa miễn phí hết lượt ngày → xoay khóa, khóa đó nghỉ tới nửa đêm giờ Thái Bình Dương
+// Lưu ý: nextPacificMidnight(now) trừ giờ/phút/giây nguyên và giữ phần dư ms, nên cắt phần ms (boMs) để tránh lệch ở ranh giới giây.
+const boMs = (x) => Math.floor(x / 1000) * 1000;
 process.env.GEMINI_FREE_KEYS = 'free-day,free-ok';
 reset();
 const tBeforeDay = Date.now();
@@ -103,11 +105,11 @@ r = await callLLMJson('sys', 'user');
 const tAfterDay = Date.now();
 check('hết lượt ngày → xoay sang khóa kế', r.json.who === 'free-ok', JSON.stringify(calls));
 const until = _internal.cooldown.get('free-day');
-const midBeforeDay = _internal.nextPacificMidnight(tBeforeDay);
-const midAfterDay = _internal.nextPacificMidnight(tAfterDay);
+const midBeforeDay = boMs(_internal.nextPacificMidnight(tBeforeDay));
+const midAfterDay = boMs(_internal.nextPacificMidnight(tAfterDay));
 check(
-  'nghỉ đúng tới nửa đêm Thái Bình Dương (≤ 24h, không đỏ lúc 23:59 PST)',
-  until >= midBeforeDay && until <= midAfterDay && until <= tAfterDay + 24 * 3600 * 1000,
+  'nghỉ đúng tới nửa đêm Thái Bình Dương (≤ 24h, không đỏ lúc 23:59 PST hay ranh giây)',
+  boMs(until) >= midBeforeDay && boMs(until) <= midAfterDay && until <= tAfterDay + 24 * 3600 * 1000,
   `until=${until} [${midBeforeDay}..${midAfterDay}]`,
 );
 
@@ -120,11 +122,11 @@ r = await callLLMJson('sys', 'user');
 const tAfterDai = Date.now();
 check('thân dài: xoay sang khóa kế', r.json.who === 'free-ok', JSON.stringify(calls));
 const untilDai = _internal.cooldown.get('free-day-dai');
-const midBeforeDai = _internal.nextPacificMidnight(tBeforeDai);
-const midAfterDai = _internal.nextPacificMidnight(tAfterDai);
+const midBeforeDai = boMs(_internal.nextPacificMidnight(tBeforeDai));
+const midAfterDai = boMs(_internal.nextPacificMidnight(tAfterDai));
 check(
   'thân dài: nghỉ đúng tới nửa đêm Thái Bình Dương (không phải 65 giây)',
-  untilDai >= midBeforeDai && untilDai <= midAfterDai && untilDai <= tAfterDai + 24 * 3600 * 1000,
+  boMs(untilDai) >= midBeforeDai && boMs(untilDai) <= midAfterDai && untilDai <= tAfterDai + 24 * 3600 * 1000,
   `until=${untilDai} [${midBeforeDai}..${midAfterDai}]`,
 );
 
@@ -185,6 +187,14 @@ check('thân dài PerMinute: vẫn nghỉ đúng 65 giây', untilPhut - Date.now
       '23:59:30 PST: PerMinute vẫn nghỉ đúng 65 giây (khác nửa đêm 30 giây)',
       _internal.cooldown.get('free-min') === mockNow + 65_000,
       String(_internal.cooldown.get('free-min')),
+    );
+    // Ranh giới nhảy giây (.996 sang .005): boMs giữ đơn điệu không bị tụt 990 ms
+    const mA = _internal.nextPacificMidnight(Date.parse('2026-12-19T07:59:30.996Z'));
+    const mB = _internal.nextPacificMidnight(Date.parse('2026-12-19T07:59:31.005Z'));
+    check(
+      'ranh giới giây: boMs(nextPacificMidnight) đơn điệu qua ranh .996 -> .005',
+      boMs(mA) <= boMs(mB) && boMs(mA) === boMs(expectedMid),
+      JSON.stringify({ mA, mB, boA: boMs(mA), boB: boMs(mB) }),
     );
   } finally {
     Date.now = origNow;
