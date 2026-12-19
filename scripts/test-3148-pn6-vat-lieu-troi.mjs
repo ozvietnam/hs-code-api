@@ -72,25 +72,26 @@ check('HS_PN6_VAT_LIEU_TROI mặc định TẮT', timTruocMod.batPn6VatLieuTroi(
   const gGop = goiYPn6TheoVatLieu('3923', { tenHang: 'Túi nhựa đa lớp', chatLieu: 'LDPE 40 phần trăm / HDPE 30 phần trăm / PP 30 phần trăm' });
   check('Gom LDPE 40 + HDPE 30 = 70 phần trăm polyme etylen (> PP 30) -> 392321', gGop[0]?.pn6 === '392321', gGop);
 
-  // Ca ngược: PP 70 / PE 30 -> PP trội -> 392329 ("Từ plastic khác"), KHÔNG chọn 392321
+  // Ca ngược: PP 70 / PE 30 -> PP trội -> 392329 ("Từ plastic khác"), KHÔNG chọn 392321; hòa 50/50 -> []
   const gPp = goiYPn6TheoVatLieu('3923', { tenHang: 'Túi màng nhựa đa lớp', chatLieu: 'PP 70 phần trăm / PE 30 phần trăm' });
+  const gHoa = goiYPn6TheoVatLieu('3923', { tenHang: 'Túi màng nhựa đa lớp', chatLieu: 'PE 50 phần trăm / PP 50 phần trăm' });
   check(
-    'Ca ngược: PP 70 phần trăm / PE 30 phần trăm chọn 392329, không kéo 392321',
-    gPp[0]?.pn6 === '392329' && !gPp.some((x) => x.pn6 === '392321'),
-    gPp,
+    'Ca ngược: PP 70 phần trăm / PE 30 phần trăm chọn 392329 (không kéo 392321) và hòa 50/50 tự dừng trả []',
+    gPp[0]?.pn6 === '392329' && !gPp.some((x) => x.pn6 === '392321') && gHoa.length === 0,
+    { gPp, gHoa },
   );
 
   // Ca ngược không có tỷ lệ & mới 100 phần trăm không bị nhận nhầm
   const gKhongTyLe = goiYPn6TheoVatLieu('3923', { tenHang: 'Túi nhựa mới 100 phần trăm, 1300 x 750 mm, dày 0.08 mm' });
   check('Ca ngược: không có tỷ lệ vật liệu ("mới 100 phần trăm") trả []', gKhongTyLe.length === 0, gKhongTyLe);
 
-  // Anh em khác nhóm/chương: 3920, 3917, 6109
+  // Anh em khác nhóm/chương: 3920, 3917, 6109 (kể cả nhãn "chất liệu: 65..."), 6109 không kéo nhầm 610990 "(other than cotton)"
   const gMang = goiYPn6TheoVatLieu('3920', { tenHang: 'Màng nhựa ghép', chatLieu: 'PP 75 phần trăm / PE 25 phần trăm' });
   const gOng = goiYPn6TheoVatLieu('3917', { tenHang: 'Ống nhựa cứng cấp nước', chatLieu: 'uPVC 80 phần trăm / phụ gia 20 phần trăm' });
-  const gAo = goiYPn6TheoVatLieu('6109', { tenHang: 'Áo thun nam', chatLieu: '65 phần trăm cotton / 35 phần trăm polyester' });
+  const gAo = goiYPn6TheoVatLieu('6109', { tenHang: 'Áo thun nam, chất liệu: 65 phần trăm cotton / 35 phần trăm polyester' });
   check(
-    'Anh em 3920 (PP trội -> 392020), 3917 (uPVC trội -> 391723), 6109 (cotton trội -> 610910)',
-    gMang[0]?.pn6 === '392020' && gOng[0]?.pn6 === '391723' && gAo[0]?.pn6 === '610910',
+    'Anh em 3920 (PP -> 392020), 3917 (uPVC -> 391723), 6109 có nhãn "chất liệu:" chỉ trả 610910 không lẫn 610990',
+    gMang[0]?.pn6 === '392020' && gOng[0]?.pn6 === '391723' && gAo[0]?.pn6 === '610910' && !gAo.some((x) => x.pn6 === '610990'),
     { gMang, gOng, gAo },
   );
 }
@@ -149,17 +150,24 @@ check('HS_PN6_VAT_LIEU_TROI mặc định TẮT', timTruocMod.batPn6VatLieuTroi(
     'Thuộc phân nhóm túi, bao khác (không phải ethylene polymer)',
     'Túi màng nhựa PP 70 phần trăm, PE 30 phần trăm',
   );
+  const trapKhac1 = mauThuanDieuKienVatLieu('Màng bằng polyme từ etylen, chưa kết hợp với vật liệu khác', 'PE 80 phần trăm / PA 20 phần trăm');
+  const trapKhac2 = mauThuanDieuKienVatLieu('Túi làm từ polyme từ etylen (PE), không phải dạng túi rác', 'PE 70 phần trăm / PA 20 / EVOH 10');
+  const trapKhac3 = mauThuanDieuKienVatLieu('Túi từ polyme từ propylen, khác với polyme từ etylen', 'PP 70 phần trăm / PE 30 phần trăm');
+  const trapKhac4 = mauThuanDieuKienVatLieu('Tấm từ poly(metyl metacrylat), không phải nhựa khác', 'PMMA 90 phần trăm / phụ gia 10 phần trăm');
   const condOut = kiemDieuKien(
     [
       { fact: 'Thuộc phân nhóm túi, bao khác (không phải ethylene polymer)', status: 'MET', evidence: 'Màng nhựa đa lớp: PE 70 phần trăm, PA 20, EVOH 10' },
       { fact: 'Dùng để đóng gói hàng hóa', status: 'MET', evidence: 'dùng đóng gói bảo quản' },
+      { fact: 'Màng bằng polyme từ etylen, chưa kết hợp với vật liệu khác', status: 'MET', evidence: 'PE 80 phần trăm / PA 20 phần trăm' },
     ],
     '39232990',
   );
   check(
-    'kiemDieuKien hạ MET xuống UNKNOWN (mauThuanBangChung) khi bằng chứng nêu PE 70 phần trăm nhưng vẫn giữ điều kiện hợp lệ',
-    Boolean(m1) && !mSafe && condOut[0]?.status === 'UNKNOWN' && condOut[0]?.mauThuanBangChung === true && condOut[1]?.status === 'MET',
-    { m1, mSafe, condOut },
+    'kiemDieuKien hạ MET khi phủ định trực tiếp PE 70 phần trăm và GIỮ NGUYÊN MET trên 4 ca bẫy khẳng định có "khác/không phải vật liệu khác"',
+    Boolean(m1) && !mSafe && !trapKhac1 && !trapKhac2 && !trapKhac3 && !trapKhac4
+      && condOut[0]?.status === 'UNKNOWN' && condOut[0]?.mauThuanBangChung === true
+      && condOut[1]?.status === 'MET' && condOut[2]?.status === 'MET',
+    { m1, mSafe, trapKhac1, trapKhac2, trapKhac3, trapKhac4, condOut },
   );
 }
 
