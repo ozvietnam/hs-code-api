@@ -1,26 +1,21 @@
-# Bàn Giao Ca Sống — `hs-code-api` (`13/12/2026` — Chốt xong Móng v2)
+# Bàn Giao Ca Sống — `hs-code-api` (`17/12/2026`)
 
-> **Luật giữ kho nhẹ:** Luôn giữ `<= 50` dòng (`< 4 KB`). Lịch sử cũ xem [`lich-su/activeContext-2026-11-den-07-12.md`](lich-su/activeContext-2026-11-den-07-12.md); lộ trình xem [`roadmap.md`](roadmap.md).
+> **Luật giữ kho nhẹ:** `docs/activeContext.md` `<= 60` dòng (`< 6 KB`), `docs/roadmap.md` `<= 80` dòng (`< 8 KB`). Chi tiết lộ trình 5 tầng nguồn lực xem [`roadmap.md`](roadmap.md); chuẩn đăng ký việc GPU `.131` xem [`van-hanh/chuan-mau-viec-gpu-131.md`](van-hanh/chuan-mau-viec-gpu-131.md).
 
-## 1. Mốc kho `origin/main` (`69e9b0bf9`, `13/12/2026`)
+## 1. Mốc kho `origin/main` (`892363615`, `17/12/2026`)
 
-- **Chốt trọn Móng v2 (`0` thẻ `mong-dang-lam`, `0` PR `tra-tho`, đã đóng `#2748, #2741, #2739, #2586, #1822, #1966, #1967, #1968`):**
-  - Đã gộp trọn chuỗi PR Móng v2 & sửa lỗi trên `main`: `#2973, #2974, #2980, #2981, #2983` (`5060-agy` — `/api/notes`, `/api/describe`, `/api/tree`, `/api/tax`, `compliance`), `#2976 + #2992` (`c9d0a3798, fb1afa93b` — `#2741` `18` dòng S3 `vai-tro-cau.jsonl`, `test-2741` `39/39`), `#2979` (`de5cd8320` — `#2739` `96/96` chương chuẩn có `chot`, `3.149` thực thể `chot`, `test-2739` `115/115`), `#2985` (`776e80980` — `#2586` `vet-chu-giai-2-phan-xvi.js` sau cờ mặc định `TẮT` `HS_BAT_BUOC_VET_CG2_PXVI`, `SHA-256 OFF == main` `250/250`, `test-2586` `20/20`), `#2984` (`69e9b0bf9` — `#2748` số hoá Chương `98` `+42` nút/`+224` câu/`+130` cạnh, `/api/notes` `SIZE_CAP = 29500`, `vanTayGoi` `doc-mot-lan/{72,87,98}`, `test-chuong-98-luat-goc` `12/12`).
-  - Độ phủ dữ liệu nền đã kiểm chứng: `luat-goc` `97/97` chương (`3.613` nút), `doc-mot-lan` `97/97`, `nguong` `96/96`, `liet-ke` `96/96`, `soat-canh-hai-ve` `171/171` cạnh (`18/18` lô, `test-bang-canh` `72/72`). `#2404` giữ mở tại `mong-cho` (đã cập nhật S3).
-- **`5` Đạo Cloudflare (`CF-1 -> CF-5`) & Tốc độ `P1a` (`#1830`):** `CF-1..CF-5` (`#2910,#2913,#2916,#2918,#2932` `3b1595c9b`) xong trong kho; `.131` `bundleSha 43f811d7...`, `198/200` `D1`, `32/32` vận hành, `tk2 = oz-hs-luat-thu`, nạp rải `4` ngày `D1` ([`luong-5-dao-cloudflare.md`](van-hanh/luong-5-dao-cloudflare.md)). `5060-agy` đã gộp `15` PR tốc độ `#1830` (`0` đổi `SHA-256`, `#2929..#2951`); `.120` thu `3/3` luồng `shadow` tới `2026-12-14`.
-- **Bước `0` (`#2863`):** Gộp `#2931` (`6e4bfd39d`, `HS_TIEN_LE_GIU_DAU`), trọn `10` lô mới (`#2921..#2925,#2935..#2939`, `0` PR `#2863` mở) và `#2926`; giữ đóng băng `146` lô Hàng B.
+- **Đã gộp mới nhất:** `#3163` (`OZ_GPU_URL/MODEL`, `429 Retry-After`, `--ket-qua-jsonl` + `--tong-tu-jsonl`, nuốt trọn `#3159`), `#3170` (`G14 --xac-nhan-lech-chuong`), `#3164` & `#3169/#3171` (`oz-wiki-plhq 1.10.0`), `#3122/#3160` (`5` Đạo CF & `--do-cpu`/`--tep-goi`), `#3144/#3152`, `#3145/#3149`, `#3138`, `#3141`, `#3120/#3130`. Móng v2 (`69e9b0bf9`) giữ trọn `97/97` `luat-goc`, `96/96` `chot`/`nguong`/`liet-ke`.
+- **Hàng GPU `.131` (`ADR-0039/0043`):** `#7` (`9.226` Phần A, `47/50`) & `#8` (`1.692` ca `#3057`) đã `XONG`. **Đang giữ nguyên `CHO_CHAY` tối `17/12` (cấm hủy `#30` & `#67`):** `#30` (`3099-cham-cheo-qwen4-9226`, `72g qwen4:35b-a3b`, `~280` phút) & `#67` (`3057-lo-1-g14-xac-nhan-lech-chuong`, `16g qwen3.5:9b`, `~180` phút). Mọi việc mới từ `#68+` phải qua chuẩn 10 điều kiện (kèm `--vao`, `--mo-ta-ceo` đời thường, `num_predict >= 4096` cho `gemma4`, `repeat_penalty 1.1` cho `qwen3.5`, thử ngắt `180s`, `429/503 Retry-After`, cổng tự chấm cuối lệnh).
 
-## 2. Danh sách `PR` đang mở thực tế trên GitHub (`2` PR ngoài Móng v2, `0` PR `tra-tho`)
+## 2. `PR` đang mở (`9` PR sạch xung đột trên `892363615`)
 
-| PR | Trạm / Nhánh | Nội dung | Trạng thái |
-|---|---|---|---|
-| **`#2975`** | `claude/repo-objectives-check-wqh2ne` | Vòng quay lại Bước `0` + bảng trường hợp (`#2962`) | Đang mở |
-| **`#2982`** | `auto/plhq-sync` | Đồng bộ sổ văn bản `oz-wiki-plhq 2026-12-13` | Đang mở |
+| Nhóm việc | PR đang mở | Trạng thái |
+|---|---|---|
+| `#3057` & `#3080` | **`#3161`** (`#3080` L1 mặc định `TẮT`) | `#3163` đã gộp, `#3159` đã đóng; `#67` đã duyệt `CHO_CHAY` |
+| `#3099` dữ liệu R3 (`#3131`) | **`#3162`**, **`#3167`**, **`#3168`**, **`#3172`** | Đã đồng bộ `main` `892363615` (`MERGEABLE`), kiểm toán `ĐẠT`, chờ `CI`/QT |
+| `#3127`, `CI` & bản đồ | **`#3158`**, **`#3166`**, **`#3165`**, **`#3173`** | `#3166` đã đồng bộ `main`; `#3165` đỏ `pham-vi` chờ chủ thẻ |
 
-## 3. Việc ưu tiên kế tiếp (`P1 -> P4` & `.131`)
+## 3. Nhịp ưu tiên ngay kế tiếp (`P1 -> P4`)
 
-- **`P1a` (`.120` & `5060-agy`):** `.120` thu thập `3` luồng `shadow` tới `2026-12-14` (`GET /api/admin/xet-moc-bong-p1a`); `5060-agy` tiếp `#1830` và chốt `oz-b0-tra` `.120` khi `QT` bật.
-- **`P1b` (`gpu-nha-agy` & `.120`):** Theo dõi bóng `S5` (`/api/admin/bong-s5-hoi-dap`); đo thực nghiệm cờ `HS_BAT_BUOC_VET_CG2_PXVI` trên `.120`.
-- **`.131` (`QT` / `mac-agy`):** Nạp rải `4` ngày `D1` (`tk2 = oz-hs-luat-thu`) theo [`yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md`](viec/yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md), triển khai Worker sống & mở `CHE_DO_CHUYEN_TAI`.
-- **`P2` (`hitachi-agy` / `mac-agy` / `5060-agy`):** Chạy lô hậu kiểm tờ khai `ERP` 2 trục bằng công cụ `#2919`.
-- **`P3` (`PLHQ` / `gpu-nha-agy`):** Giữ cổng vách đá `31/12/2026` (`174/2025/NĐ-CP`, `43/2026/NQ-CP`).
+- **Kết thúc `#67` (`16g`) & `#30` (`72g`):** Chấm `--tong-tu-jsonl` (`motMaDung`, `motMaSai`, `hoiXacNhanLech` so `235/531` + `351` ca lệch cũ); lọc `--tep-cham-cheo` qua `kiem-va-rap-phan-a-3099.mjs`, chuẩn hóa việc `#68+` sinh bù `7` nhóm thiếu trước khi dạy R3 `50/50`.
+- **Nối 5 tầng nguồn lực:** Giữ bóng `5` Đạo CF & Đạo 6 (`#3133/#3122`), rà `HS_BONG_TRI_THUC_E_A` (`22/12`), nâng `.120` (`#3119`, `25/12`), vá `4` ca MCP (`#3143..#3151`) qua thợ `0đ`, chốt cổng thuế `31/12/2026` (`#3058/#3064`).
