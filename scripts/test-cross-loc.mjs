@@ -213,6 +213,9 @@ ca('vòng 9: khối người nhận không danh xưng / địa chỉ nước ngo
     ['The tariff classification of Dr. Martens boots from Vietnam', 'The tariff classification of Dr. Martens boots from Vietnam'],
     ['The tariff classification of Building Blocks from Denmark', 'The tariff classification of Building Blocks from Denmark'],
     ['The tariff classification of a road bicycle from Taiwan', 'The tariff classification of a road bicycle from Taiwan'],
+    ['The tariff classification of meat from Canada. Correction to Ruling Number N087749', 'The tariff classification of meat from Canada. Correction to Ruling Number N087749'],
+    ['The status of tea from the United States; Article 509; Eligibility under 9801.00.1095', 'The status of tea from the United States; Article 509; Eligibility under 9801.00.1095'],
+    ['Protest No. 3501-24-103378; Classification of a Paint Sprayer from China', 'Protest No. 3501-24-103378; Classification of a Paint Sprayer from China'],
   ];
   for (const [vao, mong] of cs) { const r = lamTieuDe(vao, V); can(r === mong, `${vao.slice(0, 40)} -> ${r}`); }
   can(lamTieuDe('Classification of certain LED display panels; NEOTI, LLC.', V, ['NEOTI, LLC.']) === 'Classification of certain LED display panels', 'NEOTI');
