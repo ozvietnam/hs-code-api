@@ -288,8 +288,9 @@ function dauCau(s, den) {
 // Bỏ MỆNH ĐỀ chứ không bỏ cả câu: từ ", on behalf of …" / "filed by …" tới chỗ câu chuyển ý (", you requested", ", requesting",
 // " contesting", ", in which", ", on tariff…", ", for two products…", " regarding"…) hoặc hết câu — giữ phần còn lại của câu (tên sản phẩm).
 // "…, customs broker." (câu giới thiệu người nộp mẫu) thì bỏ cả câu. Không xoá dòng "RE: <tiêu đề>" (giuDau ký tự đầu).
-const RE_MOC_MENH_DE = /,?\s*\b(?:(?:on\s+the\s+|on\s+|of\s+)?behalf\s+(?:of|on)|filed\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by|for\s+your\s+clients?)\b/gi;
-const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s+which\b|on\s+(?:the\s+)?(?:tariff|classification|country|status|eligibility)\b|for\s+(?:the\s+)?(?:tariff|classification|two|three|four|five|several|a|an|its|their)\b|regarding\b|concerning\b|seeking\b|which\b|who\b|asking\b|to\s+(?:request|determine|obtain)\b)/g;
+// Phân biệt hoa/thường tường minh (không cờ i) để "ruling for <Công ty>" / "issued to <Công ty>" / "initiated by <Công ty>" chỉ bắt khi tên viết hoa.
+const RE_MOC_MENH_DE = /,?\s*\b(?:(?:[Oo]n\s+the\s+|[Oo]n\s+|[Oo]f\s+)?[Bb]ehalf\s+(?:of|on)|[Ff]iled\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by|[Ff]or\s+your\s+clients?|initiated\s+by(?=\s+[A-Z])|(?<=\bissued\s+)to(?=\s+[A-Z][a-z])|(?<=\b(?:classification|binding)\s+ruling\s+)for\s+(?:your\s+(?:company|customer|client),?\s+)?(?=[A-Z]))\b/g;
+const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s+which\b|on\s+(?:the\s+)?(?:tariff|classification|country|status|eligibility)\b|for\s+(?:the\s+)?(?:tariff|classification|two|three|four|five|several|a|an|its|their)\b|regarding\b|concerning\b|seeking\b|which\b|who\b|asking\b|to\s+(?:request|determine|obtain)\b|on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},)/g;
 const RE_CAU_MOI_GIOI = /\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/gi; // "Samples were submitted by <Tên> of <Công ty>, customs broker."
 export function boCauBenXin(van, giuDau = 0) {
   let s = String(van || ''); let dem = 0; let tu = 0;
@@ -315,6 +316,11 @@ export function boCauBenXin(van, giuDau = 0) {
   return { ra: s, dem };
 }
 
+// "[bên xin], LLP" / "[bên xin] Inc. manufactures" → bỏ hậu tố công ty còn sót sau chỗ che; giữ dấu chấm nếu đó là hết câu.
+export function boHauToBenXin(van) {
+  return String(van || '').replace(/\[bên xin\],?\s+(?:Inc|LLC|LLP|Ltd|Corp)\b(\.?)/g, (x, cham, o, toan) => { const sau = toan.slice(o + x.length); return `[bên xin]${cham && (!sau.trim() || /^\s+[A-Z]/.test(sau)) ? '.' : ''}`; });
+}
+
 /** Một phán quyết thô → bản ghi công khai, hoặc { bo: lý do }. */
 export function locMot(j) {
   if (!j || typeof j !== 'object' || !/^[A-Z]{1,2}\d{5,6}$/.test(String(j.rulingNumber || ''))) return { bo: 'so-sai' };
@@ -326,7 +332,7 @@ export function locMot(j) {
   const sach = cheNguoi(lamSachCross(j.text, { giuMoc: true }));
   const moc = sach.ra.indexOf(MOC_HET_TIEU_DE);
   const giuDau = moc >= 0 ? moc + 1 : 0;
-  const bc = boCauBenXin(sach.ra, giuDau); sach.ra = bc.ra.split(MOC_HET_TIEU_DE).join(''); sach.boCau = bc.dem;
+  const bc = boCauBenXin(sach.ra, giuDau); sach.ra = boHauToBenXin(bc.ra.split(MOC_HET_TIEU_DE).join('')); sach.boCau = bc.dem;
   if (sach.ra.length < 200) return { bo: 'van-ngan' };
   const tieuDe = cheNguoi(j.subject); // chỉ để đếm; chữ tiêu đề lấy từ lamTieuDe
   const thuHoi = [j.revokedBy, j.modifiedBy].flat().filter(Boolean).map(String);
