@@ -108,6 +108,7 @@
   .bench-vs .vs-box.new .n { background: linear-gradient(120deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .bench-vs .vs-box .c { font-size: .78rem; color: var(--muted); margin-top: 4px; }
   @media (max-width: 720px) { .bench-grid { grid-template-columns: 1fr; } }
+  .bench-grid > *, .lk-grid > *, .fb-grid > * { min-width: 0; }
 
   /* Loại khác corpus */
   .lk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
@@ -136,7 +137,7 @@
   }
   .toolbar input { flex: 1; min-width: 200px; }
   .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); }
-  .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: .9rem; }
   thead th {
     background: var(--bg-soft); text-align: left; padding: 12px 14px;
