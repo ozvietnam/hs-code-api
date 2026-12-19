@@ -335,7 +335,7 @@ function noiDongVi(s, den) {
 const RE_CAU_MOI_GIOI = /\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/gi; // "Samples were submitted by <Tên> of <Công ty>, customs broker."
 // "<động từ> (on <ngày>,) by|to <Tên>" → giữ động từ + ngày. "classification/binding ruling for <Tên có hậu tố>" → "… ruling".
 const KHONG_PHAI_TEN = String.raw`(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|National\b|this\b|our\b|us\b|mail\b|email\b|e-mail\b|fax\b|Headquarters\b|Regulations\b|(?:Protestant|Importer|Requestor|Petitioner|Applicant|Legal|Part|Sample|Model|Note|Section|Chapter|Heading|Subheading|Explanatory|General|Government|President|Presidential|Executive|Public|Pub|Congress|Office|Department|Commission|Court|Federal|State|Act)\b)`;
-const RE_TEN_SAU_MOC = new RegExp(String.raw`\b((?:submitted|filed|amended|initiated|requested)(?:\s+(?:on\s+)?[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?)?)\s+by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:(?<!amended\b[^.]{0,30})[Tt]he\s+(?=[A-Z]))?${KHONG_PHAI_TEN}${CUM_TEN}`
+const RE_TEN_SAU_MOC = new RegExp(String.raw`\b((?:submitted|filed|amended|initiated|requested|provided|prepared|sent|forwarded|represented)(?:\s+(?:on\s+)?[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?)?)\s+by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:(?<!(?:amended|provided|prepared|sent|forwarded|represented)\b[^.]{0,30})[Tt]he\s+(?=[A-Z]))?${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b(issued)\s+to\s+${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b((?:classification|binding)\s+ruling)\s+for\s+(?:your\s+(?:company|customer|client),?\s+${MOT_TEN}|${TEN_CTY}${HAU_TO_CTY}${CTY_ME}${NGOAC})`, 'g');
 const RE_DAI_DIEN = new RegExp(String.raw`\b((?:the\s+)?law\s+firm(?:\s+of)?|[Ll]aw\s+[Oo]ffices?\s+of|[Cc]ounsel\s+(?:for|to)(?!\s+(?:the\s+)?(?:[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)\b)|counsel(?:\s+of\s+record)?|[Cc]ustoms\s+broker|freight\s+forwarder|(?:prospective\s+)?importer(?:\s+of\s+record)?|[Aa]t\s+the\s+request\s+of)(,?\s+|\s*\()(?!you\b|the\b|U\.S\.)(?:${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?(?:${HAU_TO_CTY})?)(\)?)`, 'g');
@@ -372,7 +372,7 @@ export function boTenSauMoc(van, giuDau = 0) {
   const vung = () => Math.min(s.length, giuDau + VUNG_MO);
   const buoc = (tu, den, re, thay) => { const r = thayTrongVung(s, tu, den, re, thay); s = r.ra; dem += r.dem; };
   const hoc = (x, motChu = false) => { for (const y of [x, String(x || '').split(/\s+of\s+/)[0]]) { const l = loiTen(y, motChu); if (l) ten.add(l); } }; // "LA Lucky of California" → cả "LA Lucky"
-  buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { if (a) hoc(x.slice(a.length).replace(/^\s*by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+)?/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
+  buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { if (a && /^(?:submitted|filed|initiated|requested)/.test(a)) hoc(x.slice(a.length).replace(/^\s*by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+)?/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_YEU_CAU, (x) => { hoc(x, true); return '[bên xin]'; });
   buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong, o, toan) => { hoc(x.slice(moc.length + noi.length, x.length - dong.length), /^[Cc]ounsel\s+(?:for|to)/.test(moc)); return `${moc}${noi}[bên xin]${dong}${!dong && giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, s.length, RE_NGOAC_LUAT, () => '([bên xin])');
@@ -441,7 +441,7 @@ export function boHauToBenXin(van) {
 // BẢO VỆ TÊN ÁN LỆ: "<Tên> v./V. United States" và "United States v. <Tên>" được cất đi (thay bằng mã giữ chỗ) TRƯỚC mọi bước che,
 // trả lại SAU cùng — không phụ thuộc vùng 2.500 ký tự hay hoa/thường của "v." (mac-agy vòng 9: N330500, N108095, N255214, H343580).
 const TU_AN = String.raw`(?:[A-Z][\w&'’.-]*,?|&|and|of|de|for)`;
-const RE_AN_LE = new RegExp(String.raw`(?<![\w&])(?:${TU_AN}\s+){0,12}[A-Z][\w&'’.-]*,?\s+[Vv]s?\.\s+(?:the\s+)?(?:United\s+States|U\.\s?S\.(?:A\.)?)|\bUnited\s+States\s+[Vv]s?\.\s+[A-Z][\w&'’.-]*,?(?:\s+${TU_AN}){0,12}`, 'g');
+const RE_AN_LE = new RegExp(String.raw`(?<![\w&])(?:${TU_AN}\s+){0,12}[A-Z][\w&'’.-]*,?\s+(?:[Vv]s?\.|versus)\s+(?:the\s+)?(?:United\s+States|U\.\s?S\.(?:A\.)?)|\bUnited\s+States\s+(?:[Vv]s?\.|versus)\s+[A-Z][\w&'’.-]*,?(?:\s+${TU_AN}){0,12}`, 'g');
 export function baoVeAnLe(s) { const kho = []; const ra = String(s || '').replace(RE_AN_LE, (x) => { kho.push(x); return `\uE000${kho.length - 1}\uE001`; }); return { ra, kho }; }
 export function traAnLe(s, kho) { return String(s || '').replace(/\uE000(\d+)\uE001/g, (x, i) => kho[Number(i)] ?? x); }
 
