@@ -216,6 +216,7 @@ ca('vòng 9: khối người nhận không danh xưng / địa chỉ nước ngo
     ['The tariff classification of meat from Canada. Correction to Ruling Number N087749', 'The tariff classification of meat from Canada. Correction to Ruling Number N087749'],
     ['The status of tea from the United States; Article 509; Eligibility under 9801.00.1095', 'The status of tea from the United States; Article 509; Eligibility under 9801.00.1095'],
     ['Protest No. 3501-24-103378; Classification of a Paint Sprayer from China', 'Protest No. 3501-24-103378; Classification of a Paint Sprayer from China'],
+    ['The tariff classification of beef from Canada. Correction to Ruling Number N261729 dated February 24, 2015', 'The tariff classification of beef from Canada. Correction to Ruling Number N261729 dated February 24, 2015'],
     ['Ruling; Modification of NY 853255; Tariff Classification of Molybdenum Disulphide Powder', 'Ruling; Modification of NY 853255; Tariff Classification of Molybdenum Disulphide Powder'],
     ['The tariff classification of surfactants; Alkonat 1214 CH (CAS # 37762-41-8) from Brazil', 'The tariff classification of surfactants; Alkonat 1214 CH (CAS # 37762-41-8) from Brazil'],
   ];
