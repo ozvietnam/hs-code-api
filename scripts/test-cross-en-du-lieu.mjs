@@ -55,7 +55,7 @@ const MAU_LOT = {
   cauBenXin: /\b[Bb]ehalf\s+(?:of|on)\s+(?:(?:your|their|its)\s+clients?,?\s+)?(?!\[|U\.S\.|CBP\b|Customs\b|the\b)[A-Z][a-z]|\b(?:submitted|filed|amended|initiated)\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\s+(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|\[)[A-Z][a-z]|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/, // chỉ xét 2.500 ký tự đầu (phần mở thư)
   counselFor: /\b[Cc]ounsel\s+for\s+(?!\[|the\b|[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)[A-Z]/, // vòng 8
   yeuCauNgoac: /[A-Za-z][\w&'’.-]*\s*\(\s*[“"](?:Requestor|Protestant)[”"]/,
-  tenTruocThuTuc: /^(?:RE:\s*)?(?!Request\b|Internal\b|Application\b)[A-Z][^;:]{0,80}?:?\s(?:Request for Internal Advice|Internal Advice Request)\b/, // xét tiêu đề + dòng RE
+  tenTruocThuTuc: /^(?:RE:\s*)?(?!Request\b|Internal\b|Application\b)[A-Z][^;:]{0,80}?:?\s(?:Request for Internal Advice|Internal Advice Request)\b/m, // xét tiêu đề + dòng RE
   ccCuoi: /(?<![\d,.]\s?)\b(?:Cc|CC):\s+[A-Z]|\bSincerely,\s+[A-Z]/, // "1,500 cc: Other" (dung tích) không tính // khối chữ ký / gửi kèm cuối thư HQ
   hangLuat: /\b(?:LLP|L\.L\.P\.|PLLC)(?=[\s,.;)]|$)|,\s*P\.[CA]\.(?=[\s,.;)]|$)|\b[Ll]aw\s+[Oo]ffices?\s+of\s+(?!\[)[A-Z]|\blaw\s+firm\s+of\s+(?!\[)[A-Z]/,
   esqDear: /\bEsq\.?:|\bDear:?\s*\[tên\]/,
