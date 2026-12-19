@@ -1568,12 +1568,12 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Tìm ca tương tự trong kho phán quyết phân loại quốc tế (data/phan-quyet/ebti-en, lớp TIEN_LE) làm tín hiệu tham khảo cho bước nhận dạng nhóm và kiểm cuối. Chỉ là gợi ý, không tự chốt nhóm (L3). Hiện chưa nối vào đường khách; cờ khai trước để mọi chỗ nối sau đều đi qua cờ này.",
+      "mucDich": "Tìm ca tương tự trong kho phán quyết phân loại quốc tế (data/phan-quyet/ebti-en, lớp TIEN_LE). Khi bật: gather() của lib/engine-loop.js (đường /api/classify, động cơ loop) tìm theo product.nameEn vòng 1 đọc ra, thêm tối đa 3 nhóm có phần phiếu từ 0,15 vào cuối danh sách nhóm (nạp chú giải) và khối \"PHIẾU PHÁN QUYẾT EU — chỉ tham khảo\" vào gói vòng 2. Chỉ là gợi ý, không tự chốt nhóm (L3). Tắt: không chạm kho, gói và phản hồi như cũ.",
       "chungCu": {
         "tep": "lib/tri-thuc/ca-tuong-tu.js",
         "doan": "process.env.HS_CA_TUONG_TU"
       },
-      "dieuKienBat": "ĐANG TẮT mặc định (L1). Chỉ bật sau khi nối vào đường khách và đo bằng chuỗi mô hình prod trên bộ hội thoại chuẩn."
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên prod chỉ sau khi đo bằng chuỗi mô hình prod trên bộ hội thoại chuẩn (so mốc 235/531) và gọn bộ nhớ nạp kho."
     },
     {
       "ten": "HS_PN6_VAT_LIEU_TROI",
