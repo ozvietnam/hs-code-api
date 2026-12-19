@@ -361,7 +361,7 @@ function thayTrongVung(s, tu, den, re, thay) {
 // ngoặc; chỉ học tên từ mốc CHẮC là bên xin / người đại diện ("At the request of", "importer", "broker", "counsel", hãng luật) và từ 2 chữ
 // viết hoa trở lên. KHÔNG học tên công ty có hậu tố / sau "issued to" (thường trùng thương hiệu: "Rolls Royce A250 Engine", "the Shinola 705").
 const RE_HAU_TO_DUOI = new RegExp(String.raw`(?:${HAU_TO_CTY}).*$|,\s+(?:a|an)\s+(?:wholly|subsidiary|division|affiliate).*$|\s*,?\s*\(.*$`);
-const RE_VAI_TRO = /^(?:[Cc]ounsel|[Rr]equester|[Pp]rotestants|[Rr]equestor|[Pp]etitioner|[Ii]mporter|[Aa]pplicant|[Cc]ompany|[Cc]lient|[Ss]urety|AFR|IA|SOM|HTSUS|CBP|NY|HQ|CIT|CAFC|GRI|ENs?|USA|US)$/;
+const RE_VAI_TRO = /^(?:[Cc]ounsel|[Rr]equester|[Pp]rotestants?|[Rr]equestor|[Pp]etitioner|[Ii]mporter|[Aa]pplicant|[Cc]ompany|[Cc]lient|[Ss]urety|AFR|IA|SOM|HTSUS|CBP|NY|HQ|CIT|CAFC|GRI|ENs?|USA|US)$/;
 const RE_TEN_TAT = /\(\s*(?:hereinafter,?\s*)?(?:[“"]([A-Z][^”"]{1,29})[”"]|([A-Z][\w&'’.-]{1,29})\s*\))/g; // "(“Coway”)", "(Coway)"
 // "counsel for <Tên>" / "<Tên> (“Requestor”)" chắc chắn là bên xin: nhận cả tên 1 chữ (≥ 4 ký tự: "Overgaard", "Jammy"; hoặc 3 chữ hoa "ENS").
 function loiTen(x, motChu = false) {
