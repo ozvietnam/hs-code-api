@@ -309,7 +309,7 @@ function dauCau(s, den) {
 // Tên sản phẩm, hoá chất viết hoa giữ nguyên vì chỉ bắt tên ĐỨNG SAU MỐC hoặc CÓ HẬU TỐ công ty. "on behalf of" trong lập luận phía sau giữ nguyên.
 const VUNG_MO = 2500;
 const TU_DUNG = String.raw`(?:See|Cf|Accord|Also|The|This|That|These|Those|In|On|For|By|From|To|At|As|Of|And|Or|A|An|We|You|Your|Our|It|Its|Per|With|Since|When|Please|Pursuant|Customs|CBP|U\.S|United|National|Harmonized)\b(?![&'’-])`;
-const TU_HOA = String.raw`(?!(?:Inc|INC|Ltd|LTD|Corp|CORP|Co|CO|LLC|LLP|NY|HQ|GMBH|GmbH)\b|[A-Z]{1,2}\d{4,}\b)[A-Z][\w&'’/-]*(?:\.[A-Z][\w&'’/-]*)*(?:(?<=\b[A-Z]|\b(?:Mfg|Ag|Intl|Intrl|Bros|Int|Mfrs|Assn|Inds?|Mach|Eng|Elec|Prods?|Labs?))\.(?=\s+(?:[A-Z]|and\b|&)|,))?`; // "J.M.", "R." (tên viết tắt), "U.S., Inc."
+const TU_HOA = String.raw`(?!(?:Inc|INC|Ltd|LTD|Corp|CORP|Co|CO|LLC|LLP|GMBH|GmbH)\b|(?:NY|HQ)\s+[A-Z]?\d|[A-Z]{1,2}\d{4,}\b)(?:[A-Z]|[a-z]{1,3}(?=[A-Z]))[\w&'’/-]*(?:\.[A-Z][\w&'’/-]*)*(?:(?<=\b[A-Z]|\b(?:Mfg|Ag|Intl|Intrl|Bros|Int|Mfrs|Assn|Inds?|Mach|Eng|Elec|Prods?|Labs?))\.(?=\s+(?:[A-Z]|and\b|&)|,))?`; // "J.M.", "R." (tên viết tắt), "U.S., Inc."
 const TEN_CTY = String.raw`(?<![\w&'’-])(?!${TU_DUNG})${TU_HOA}(?:\s+(?:(?:of|and|de|du|la|y|&)\s+)?(?!(?:The|This|In|We|You|Your|It|A|An|CBP)\b|Customs\s+and\s+Border)${TU_HOA}){0,8}`; // "counsel for Briggs and CBP" không nuốt "and CBP"; "Zisser Customs Law Group" vẫn là tên
 const HAU_TO_CTY = String.raw`(?:,?\s+(?:&\s+)?(?:Inc|INC|LLC|L\.L\.C|LLP|L\.L\.P|PLLC|Ltd|LTD|Corp|CORP|Co|CO|GmbH|GMBH|S\.A\.S|S\.A|S\.p\.A|B\.V|N\.V|P\.C|P\.A|PA|PC|AG|SA|SAS|Srl|S\.r\.l|KG|Pty|Pte|s\.r\.o|a\.s|Limited|LIMITED|Company|Corporation|Incorporated)\b\.?){1,3}`; // "Co., Inc.", "Co. Ltd.", "& Co., Inc."
 const HAU_TO_HEP = String.raw`(?:,?\s+(?:&\s+)?Co\.?)?(?:,?\s+(?:Inc|INC|LLC|L\.L\.C|Ltd|LTD|Corp|CORP|GmbH|GMBH|S\.A\.S|S\.p\.A|B\.V|N\.V|Pte|Pty|Limited|LIMITED|Corporation|Incorporated)\b\.?){1,2}`; // không có Co/Company (dễ trùng tên hàng)
@@ -334,8 +334,8 @@ function noiDongVi(s, den) {
 }
 const RE_CAU_MOI_GIOI = /\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/gi; // "Samples were submitted by <Tên> of <Công ty>, customs broker."
 // "<động từ> (on <ngày>,) by|to <Tên>" → giữ động từ + ngày. "classification/binding ruling for <Tên có hậu tố>" → "… ruling".
-const KHONG_PHAI_TEN = String.raw`(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|National\b|this\b|our\b|us\b|mail\b|email\b|e-mail\b|fax\b|Headquarters\b|Regulations\b)`;
-const RE_TEN_SAU_MOC = new RegExp(String.raw`\b((?:submitted|filed|amended|initiated|requested|prepared|sent|provided|forwarded|represented)(?:\s+(?:on\s+)?[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?)?)\s+by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:[Tt]he\s+(?=[A-Z]))?${KHONG_PHAI_TEN}${CUM_TEN}`
+const KHONG_PHAI_TEN = String.raw`(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|National\b|this\b|our\b|us\b|mail\b|email\b|e-mail\b|fax\b|Headquarters\b|Regulations\b|(?:Protestant|Importer|Requestor|Petitioner|Applicant|Legal|Part|Sample|Model|Note|Section|Chapter|Heading|Subheading|Explanatory|General|Government|President|Presidential|Executive|Public|Pub|Congress|Office|Department|Commission|Court|Federal|State|Act)\b)`;
+const RE_TEN_SAU_MOC = new RegExp(String.raw`\b((?:submitted|filed|amended|initiated|requested)(?:\s+(?:on\s+)?[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?)?)\s+by\s+(?:the\s+(?:law\s+)?firm\s+of\s+)?(?:(?<!amended\b[^.]{0,30})[Tt]he\s+(?=[A-Z]))?${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b(issued)\s+to\s+${KHONG_PHAI_TEN}${CUM_TEN}`
   + String.raw`|\b((?:classification|binding)\s+ruling)\s+for\s+(?:your\s+(?:company|customer|client),?\s+${MOT_TEN}|${TEN_CTY}${HAU_TO_CTY}${CTY_ME}${NGOAC})`, 'g');
 const RE_DAI_DIEN = new RegExp(String.raw`\b((?:the\s+)?law\s+firm(?:\s+of)?|[Ll]aw\s+[Oo]ffices?\s+of|[Cc]ounsel\s+(?:for|to)(?!\s+(?:the\s+)?(?:[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)\b)|counsel(?:\s+of\s+record)?|[Cc]ustoms\s+broker|freight\s+forwarder|(?:prospective\s+)?importer(?:\s+of\s+record)?|[Aa]t\s+the\s+request\s+of)(,?\s+|\s*\()(?!you\b|the\b|U\.S\.)(?:${TEN_CTY}(?:,\s*${TU_HOA}){0,6}(?:,?\s*(?:&|and)\s+${TEN_CTY})?(?:${HAU_TO_CTY})?)(\)?)`, 'g');
@@ -345,7 +345,7 @@ const RE_NGOAC_LUAT = /\(([^()]{2,80}?),?\s+(?:LLP|L\.L\.P\.|P\.C\.|P\.A\.|PLLC|
 const RE_DINH_NOI_O = /(?<=[\w\]]\.)[A-Z][^.]{0,80}?,\s+located\s+(?:in|at)\s+[^.]{0,80}\.\s*/g; // "ruling.Gumi…, located in -Si, South Korea."
 // "C.H. Robinson International Inc. filed Protest …" (cả thư): công ty có hậu tố ngay trước động từ nộp đơn là bên xin / đại diện.
 const RE_CTY_HANH_DONG = new RegExp(String.raw`${TEN_CTY}${HAU_TO_HEP}(?=\s+(?:filed|submitted|requested|protested)\b)`, 'g');
-const RE_HAU_TO_MO_COI = /(?<=[.!?\u2063]\s*)(?:Inc|LLC|Ltd|Corp)\.?\s*(?:\([^()]{1,40}\)\s*)?(?=[A-Za-z])/g; // "…2017. Inc. The ruling…", "<RE>⁣ Inc. (“Droplette”) requesting…"
+const RE_HAU_TO_MO_COI = /(?<=[.!?\u2063]\s*)(?:Inc|LLC|Ltd|Corp)\b\.?\s*(?:\([^()]{1,40}\)\s*)?(?=[A-Za-z])/g; // "…2017. Inc. The ruling…", "<RE>⁣ Inc. (“Droplette”) requesting…"
 // Giữ dấu chấm hết câu khi phần bị thay kết thúc bằng "." và câu sau viết hoa.
 function giuCham(x, sau) { return /\.$/.test(x) && (!sau.trim() || /^\s+[A-Z]/.test(sau)); }
 function thayTrongVung(s, tu, den, re, thay) {
