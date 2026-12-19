@@ -277,10 +277,13 @@ ca('vòng 11: đuôi tên / địa chỉ sau bên xin (Chr., GmbH & Co. KG, Co.,
 ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / customs broker / c/o); giữ dòng RE và câu sự kiện; viết tắt cuối tên không nuốt câu sau', () => {
   const cs = [
     ['RE: The tariff classification of a pump from Germany In your letter dated May 1, 2020, on behalf of your client Acme Inc. Widgets Ltd., importer, David P. Reichwein, dba – DPR, Inc., you requested a tariff classification ruling. The pump is made of steel. Samples were submitted by Sandi Siegel of M.E. Dey & Co., customs broker. The pump weighs 2 kg.',
-      'RE: The tariff classification of a pump from Germany The pump is made of steel. The pump weighs 2 kg.'],
+      'RE: The tariff classification of a pump from Germany In your letter dated May 1, 2020, you requested a tariff classification ruling. The pump is made of steel. The pump weighs 2 kg.'],
     ['RE: Protest 123; Classification of a pump This is in response to the Application for Further Review of Protest No. 1 filed by Smith & Jones LLP on behalf of Acme Corp. The pump is steel. FACTS: The item is a pump.',
-      'RE: Protest 123; Classification of a pump The pump is steel. FACTS: The item is a pump.'],
-    ['RE: x In your letter, on behalf of [bên xin] subsidiary, GENEWIZ, c/o Newell Rubbermaid, you requested a ruling. The item is a cup.', 'RE: x The item is a cup.'],
+      'RE: Protest 123; Classification of a pump This is in response to the Application for Further Review of Protest No. 1. The pump is steel. FACTS: The item is a pump.'],
+    ['RE: x In your letter, on behalf of [bên xin] subsidiary, GENEWIZ, c/o Newell Rubbermaid, you requested a ruling. The item is a cup.', 'RE: x In your letter, you requested a ruling. The item is a cup.'],
+    ['RE: x In your letter dated 2018, you requested a ruling, on behalf of your client Acme Inc., on tariff classification and status under NAFTA for two products, A Skin Mimicking Material and B Gel. The item is a pad.',
+      'RE: x In your letter dated 2018, you requested a ruling, on tariff classification and status under NAFTA for two products, A Skin Mimicking Material and B Gel. The item is a pad.'],
+    ['RE: x A tank fitting package is comprised of 1 tank tee c/o TW and 1 nipple c/o CN. The item is a kit.', 'RE: x A tank fitting package is comprised of 1 tank tee c/o TW and 1 nipple c/o CN. The item is a kit.'],
     ['RE: The tariff classification of a lamp from China Your client states that the lamp is used indoors. The lamp is brass.', 'RE: The tariff classification of a lamp from China Your client states that the lamp is used indoors. The lamp is brass.'],
   ];
   for (const [vao, mong] of cs) { const r = boCauBenXin(vao).ra; can(r === mong, r); }

@@ -284,14 +284,27 @@ function dauCau(s, den) {
   RE_MO_THU.lastIndex = 0; while ((x = RE_MO_THU.exec(vung))) mo = Math.max(0, den - 400) + x.index;
   return Math.max(dau, mo);
 }
-// Chỉ xét PHẦN MỞ ĐẦU thư (1.500 ký tự đầu): câu nhận diện bên xin luôn ở đó; "on behalf of" trong lập luận pháp lý phía sau
-// ("…imported on behalf of religious institutions…") giữ nguyên. Không xoá dòng "RE: <tiêu đề>" (giuDau ký tự đầu).
+// Chỉ xét PHẦN MỞ ĐẦU thư (2.500 ký tự đầu): cụm nhận diện bên xin luôn ở đó; "on behalf of" trong lập luận pháp lý phía sau giữ nguyên.
+// Bỏ MỆNH ĐỀ chứ không bỏ cả câu: từ ", on behalf of …" / "filed by …" tới chỗ câu chuyển ý (", you requested", ", requesting",
+// " contesting", ", in which", ", on tariff…", ", for two products…", " regarding"…) hoặc hết câu — giữ phần còn lại của câu (tên sản phẩm).
+// "…, customs broker." (câu giới thiệu người nộp mẫu) thì bỏ cả câu. Không xoá dòng "RE: <tiêu đề>" (giuDau ký tự đầu).
+const RE_MOC_MENH_DE = /,?\s*\b(?:(?:on\s+the\s+|on\s+|of\s+)?behalf\s+(?:of|on)|filed\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by|for\s+your\s+clients?)\b/gi;
+const RE_HET_MENH_DE = /,?\s+(?:you\b|requesting\b|requested\b|contesting\b|in\s+which\b|on\s+(?:the\s+)?(?:tariff|classification|country|status|eligibility)\b|for\s+(?:the\s+)?(?:tariff|classification|two|three|four|five|several|a|an|its|their)\b|regarding\b|concerning\b|seeking\b|which\b|who\b|asking\b|to\s+(?:request|determine|obtain)\b)/g;
+const RE_CAU_MOI_GIOI = /\bcustoms\s+broker\b/gi;
 export function boCauBenXin(van, giuDau = 0) {
-  let s = String(van || ''); let dem = 0; let tuViTri = 0;
+  let s = String(van || ''); let dem = 0; let tu = 0;
   for (let vong = 0; vong < 200; vong += 1) {
-    RE_MOC_CAU_BEN_XIN.lastIndex = tuViTri; const m = RE_MOC_CAU_BEN_XIN.exec(s); if (!m || m.index > 1500) break;
+    RE_MOC_MENH_DE.lastIndex = Math.max(tu, giuDau); const m = RE_MOC_MENH_DE.exec(s); if (!m || m.index > 2500) break;
+    const ketC = ketCau(s, m.index + m[0].length);
+    RE_HET_MENH_DE.lastIndex = m.index + m[0].length; const h = RE_HET_MENH_DE.exec(s);
+    let den = h && h.index < ketC ? h.index : ketC - 1; // giữ dấu chấm hết câu
+    if (h && h.index < ketC && /^,/.test(h[0]) === false && /^,/.test(m[0])) den = h.index; // ", on behalf of X regarding" → ", regarding" thành " regarding"
+    s = `${s.slice(0, m.index)}${s.slice(den)}`.replace(/\s{2,}/g, ' '); dem += 1; tu = m.index + 1;
+  }
+  for (let vong = 0; vong < 50; vong += 1) {
+    RE_CAU_MOI_GIOI.lastIndex = giuDau; const m = RE_CAU_MOI_GIOI.exec(s); if (!m || m.index > 2500) break;
     const a = Math.max(dauCau(s, m.index), Math.min(giuDau, m.index)); const b = ketCau(s, m.index + m[0].length);
-    if (a >= m.index) { tuViTri = m.index + m[0].length; continue; } // không tìm được đầu câu an toàn: bỏ qua
+    if (a >= m.index) break;
     s = `${s.slice(0, a).trimEnd()} ${s.slice(b).trimStart()}`.trim(); dem += 1;
   }
   return { ra: s, dem };
