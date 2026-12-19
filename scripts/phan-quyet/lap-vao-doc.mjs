@@ -89,7 +89,7 @@ export function lamSachCross(text, { giuMoc = false } = {}) {
     t = t.slice(chao.index + chao[0].length);
   }
   t = boKhoiNguoiNhan(t);
-  t = t.replace(/Dear:\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*/g, ''); // mọi lời chào (bản đính chính lặp lại thư) // bỏ lời chào có tên người ("Dear Mr. X:", "Dear Mr. X,", "Dear X, Esq.:", "Dear: X")
+  t = t.replace(/Dear:\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*|Dear\s+(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s+(?=[A-Z])/g, ''); // thêm: "Dear Ms. X" không dấu câu (N015757) // mọi lời chào (bản đính chính lặp lại thư) // bỏ lời chào có tên người ("Dear Mr. X:", "Dear Mr. X,", "Dear X, Esq.:", "Dear: X")
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
   t = t.slice(0, cuoi);

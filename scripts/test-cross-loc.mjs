@@ -8,6 +8,7 @@ import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cheNguoi, cheBenXin, cacMaPhanLoai, locMot, locThuMuc, lamTieuDe, boCauBenXin } from './phan-quyet/cross-loc.mjs';
+import { lamSachCross } from './phan-quyet/lap-vao-doc.mjs';
 
 const GOC = path.dirname(fileURLToPath(import.meta.url));
 let dat = 0; let truot = 0;
@@ -291,6 +292,9 @@ ca('vòng 12: bỏ nguyên câu nhận diện bên xin (behalf of / filed by / c
   can(!/Esq|Jane|Beta|behalf/.test(b.van) && b.van.startsWith('RE: The tariff classification of a pump from Germany'), b.van.slice(0, 160));
   { const r = boCauBenXin('RE: x The importer, Hornady, through their customs broker, TLR, alleges the item is a cabinet. The item is wood.').ra; can(/customs broker, TLR, alleges/.test(r), r); } // câu lập luận có "customs broker" giữ nguyên
   { const r = boCauBenXin('RE: x In your letter on behalf of your client [bên xin] merchandise subject to this ruling is referred to as the Ts2 system that provides communications for the utility and is used for communication to and from meters in the field over long distances. The item is a radio.').ra; can(/merchandise subject to this ruling is referred to as the Ts2 system/.test(r) && !/behalf/.test(r), r); } // không thấy chỗ chuyển ý: chỉ bỏ tới hết chỗ che
+  { const b = locMot({ rulingNumber: 'N999004', rulingDate: '2020-01-01', collection: 'ny', subject: 'x', tariffs: '6201.93.3511', text: `RE: The tariff classification of a men’s jacket from Sri Lanka\r\rDear Ms. Schaefer\r\r\tThis letter replaces NY J89811. ${'The jacket is made of woven polyester fabric with a full front zipper. '.repeat(4)}` }).banGhi;
+    can(!/Dear|Schaefer|\[tên\]/.test(b.van) && /Sri Lanka This letter replaces/.test(b.van), b.van.slice(0, 160)); } // lời chào không dấu câu (N015757)
+  { const t0 = Date.now(); lamSachCross(`RE: x ${'Dear Mr. Aaa '.repeat(40000)}`); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
   const t0 = Date.now(); boCauBenXin('on behalf of Acme Inc. '.repeat(5000)); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
 });
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
