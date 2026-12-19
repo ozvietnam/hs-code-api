@@ -32,7 +32,7 @@ const NUOC_NHIEU_CHU = ['Hong Kong', 'South Korea', 'North Korea', 'United State
 const RE_FROM_NUOC = new RegExp(`\\bfrom\\s+(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+)(?:\\s*(?:,|and|or)\\s*(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+))*`, 'g');
 const RE_DAU_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty|ATTN|Room\s+\d|Building\s+[A-Z0-9]|Suite\s+\d|Floor|Street|Road|Avenue|Ave\.|Blvd|Drive|Province|District|P\.\s?O\.\s?Box)\b|(?<![A-Za-z.\d-])(?!(?:19|20)\d\d(?![.\d-]))\d{4,}(?![.\d-])|,\s*[A-Z]{2}\.?\s+\d{5}|D\.\s?C\.,?\s+\d{5}/;
 const RE_HAU_TO_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty)(?![A-Za-z])/;
-const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
+const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]+(?=[^;]{0,150}?(?:\bInc\b|\bLLC\b|\bLLP\b|\bLtd\b|\bCorp|\bCo\.|Street|Road|Avenue|Suite|Blvd|Drive|\d{5}))|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
 export function catKhoiNguoiNhan(chu) {
   let s = String(chu || '').replace(/\s+/g, ' ').trim();
   const chac = RE_CAT_CHAC.exec(s); if (chac) s = s.slice(0, chac.index);
