@@ -324,6 +324,7 @@ ca('vòng 13 (mac-agy vòng 7): bỏ ĐÚNG cụm tên, giữ mô tả hàng; h�
     ['RE: x you requested a ruling on behalf of your client [bên xin].Gumihinhwarecision, located in -Si, South Korea.The item is an assembly.', 'RE: x you requested a ruling.The item is an assembly.'],
     ['RE: x which was received on July 26, 2017. Inc. The ruling was requested on caps.', 'RE: x which was received on July 26, 2017. The ruling was requested on caps.'],
     ['RE: x Protest No. 1, timely filed on October 6, 2020, by The Obert Law Group, P.C., regarding X.', 'RE: x Protest No. 1, timely filed on October 6, 2020, regarding X.'],
+    ['RE: x At the request of Health Green, we met. Varieties which Health Green markets as Mallwa. It is the Shinola 705 movement. Health Green Inc. v. United States, 1 CIT 2.', 'RE: x At the request of [bên xin], we met. Varieties which [bên xin] markets as Mallwa. It is the Shinola 705 movement. Health Green Inc. v. United States, 1 CIT 2.'], // tên học ở phần mở che lại chỗ nhắc sau (H334131)
     ['RE: x you requested a ruling on behalf of [bên xin]. Samples were submitted by Sandi Siegel of M.E. Dey & Co., [tên] customs broker. [tên] shoes are said to be adapted for people with diabetes.', 'RE: x you requested a ruling. [tên] shoes are said to be adapted for people with diabetes.'], // N113676
   ];
   for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }

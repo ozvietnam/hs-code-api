@@ -347,17 +347,32 @@ function thayTrongVung(s, tu, den, re, thay) {
   const giua = s.slice(tu, den).replace(re, (...a) => { const r = thay(...a); if (r !== a[0]) dem += 1; return r; });
   return { ra: s.slice(0, tu) + giua + s.slice(den), dem };
 }
+// Lõi tên để che lại chỗ nhắc sau trong thân thư ("At the request of Health Green, …" … "which Health Green markets as …"): bỏ hậu tố,
+// ngoặc, công ty mẹ; chỉ nhận tên từ 2 chữ viết hoa trở lên (tên 1 chữ thường trùng tên thương hiệu / sản phẩm: "the Shinola 705 movement").
+const RE_HAU_TO_DUOI = new RegExp(String.raw`(?:${HAU_TO_CTY}).*$|,\s+(?:a|an)\s+(?:wholly|subsidiary|division|affiliate).*$|\s*,?\s*\(.*$`);
+function loiTen(x) {
+  const t = String(x || '').replace(/^(?:the\s+(?:law\s+)?firm\s+of\s+|The\s+|(?:your|their|its|the)\s+(?:clients?|customers?|company|principal),?\s+)/, '').replace(RE_HAU_TO_DUOI, '').replace(/[\s,.;:]+$/, '').trim();
+  if (/\[/.test(t) || t.length < 6) return '';
+  const tu = t.split(/\s+/).filter((w) => /^[A-Z&]/.test(w));
+  return tu.length >= 2 ? t : '';
+}
 export function boTenSauMoc(van, giuDau = 0) {
-  let s = String(van || ''); let dem = 0;
+  let s = String(van || ''); let dem = 0; const ten = new Set();
   const vung = () => Math.min(s.length, giuDau + VUNG_MO);
   const buoc = (tu, den, re, thay) => { const r = thayTrongVung(s, tu, den, re, thay); s = r.ra; dem += r.dem; };
-  buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`);
-  buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong) => `${moc}${noi}[bên xin]${dong}`);
+  const hoc = (x) => { const l = loiTen(x); if (l) ten.add(l); };
+  buoc(giuDau, vung(), RE_TEN_SAU_MOC, (x, a, b, c, o, toan) => { hoc(x.slice((a || b || c).length).replace(/^\s*(?:by|to|for)\s+/, '')); return `${a || b || c}${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
+  buoc(giuDau, s.length, RE_DAI_DIEN, (x, moc, noi, dong) => { hoc(x.slice(moc.length + noi.length, x.length - dong.length)); return `${moc}${noi}[bên xin]${dong}`; });
   buoc(giuDau, s.length, RE_NGOAC_LUAT, () => '([bên xin])');
-  buoc(giuDau, s.length, RE_HANG_LUAT, (x, o, toan) => `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`);
-  buoc(giuDau, vung(), RE_CTY_HAU_TO, (x, o, toan) => `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`);
+  buoc(giuDau, s.length, RE_HANG_LUAT, (x, o, toan) => { hoc(x); return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
+  buoc(giuDau, vung(), RE_CTY_HAU_TO, (x, o, toan) => { hoc(x); return `[bên xin]${giuCham(x, toan.slice(o + x.length)) ? '.' : ''}`; });
   buoc(giuDau, vung(), RE_DINH_NOI_O, () => '');
   buoc(giuDau, vung(), RE_HAU_TO_MO_COI, () => '');
+  // Che lại chỗ nhắc tên đã học ở cả thân thư (không đụng tên án lệ "<Tên> v. United States").
+  for (const t of [...ten].sort((p, q) => q.length - p.length)) {
+    const re = new RegExp(String.raw`(?<![\w-])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\w-])(?!(?:,?\s+(?:Inc|LLC|Ltd|Corp|Co)\b\.?)?,?\s*v\.\s)`, 'g');
+    buoc(giuDau, s.length, re, () => '[bên xin]');
+  }
   return { ra: s, dem };
 }
 export function boCauBenXin(van, giuDau = 0) {
