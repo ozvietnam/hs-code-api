@@ -323,13 +323,15 @@ ca('vòng 13 (mac-agy vòng 7): bỏ ĐÚNG cụm tên, giữ mô tả hàng; h�
     ['RE: x you requested a ruling. Shinola/Detroit, LLC, an affiliate of Bedrock, will import watches.', 'RE: x you requested a ruling. [bên xin], will import watches.'],
     ['RE: x you requested a ruling on behalf of your client [bên xin].Gumihinhwarecision, located in -Si, South Korea.The item is an assembly.', 'RE: x you requested a ruling.The item is an assembly.'],
     ['RE: x which was received on July 26, 2017. Inc. The ruling was requested on caps.', 'RE: x which was received on July 26, 2017. The ruling was requested on caps.'],
+    ['RE: x Protest No. 1, timely filed on October 6, 2020, by The Obert Law Group, P.C., regarding X.', 'RE: x Protest No. 1, timely filed on October 6, 2020, regarding X.'],
   ];
   for (const [vao, ra] of cs) { const r = boCauBenXin(vao, 6).ra; can(r === ra, `\n  vào: ${vao}\n  ra : ${r}\n  cần: ${ra}`); }
   // giữ nguyên: lập luận, tên sản phẩm viết hoa, "submitted by you", "initiated by U.S. Customs"
-  for (const x of ['RE: x The importer acting on behalf of the seller paid the duty.', 'RE: x you requested a tariff classification ruling for Lipobead Green-T, a chemical mixture.', 'RE: x The sample was submitted by you. A request initiated by U.S. Customs and Border Protection.']) { const r = boCauBenXin(x, 6).ra; can(r === x, r); }
+  for (const x of ['RE: x The importer acting on behalf of the seller paid the duty.', 'RE: x you requested a tariff classification ruling for Lipobead Green-T, a chemical mixture.', 'RE: x The sample was submitted by you. A request initiated by U.S. Customs and Border Protection.', 'RE: x See Texas Instruments Inc. v. United States, 681 F.2d 778 (C.C.P.A. 1982). U.S. v. Gibson-Thomsen Co., Inc., 27 C.C.P.A. 267.']) { const r = boCauBenXin(x, 6).ra; can(r === x, r); }
   // Cc: + chữ ký cuối thư HQ; "Dear …" trong ngoặc là chữ in trên hàng
   const thu = `RE: The tariff classification of books Dear Ms. Smith: In your letter you requested a ruling. The books are entitled “Dear Mom, You’re the Best,” and “Dear Dad, You’re the Best.” ${'The books are printed on paper and bound in hardcover. '.repeat(12)}Sincerely, Yuliya A. Gulis, Director Commercial and Trade Facilitation Division Cc: Bruce H. Chiu, Esq. Cohen & Grigsby, P.C. 625 Liberty Avenue Pittsburgh, PA 15222`;
   const t = lamSachCross(thu);
+  { const dc = lamSachCross(`RE: x In your letter you requested a ruling. ${'The engine is new. '.repeat(30)}Of a cylinder capacity exceeding 1,500 cc: Other: New. The rate is 2.5 percent.`); can(/1,500 cc: Other: New\. The rate is 2\.5 percent\.$/.test(dc), dc.slice(-90)); } // "cc:" dung tích không phải Cc:
   can(/“Dear Mom, You’re the Best,” and “Dear Dad, You’re the Best\.”/.test(t) && !/Smith|Sincerely|Gulis|Cc:|Chiu|Grigsby|Liberty/.test(t), t.slice(0, 200) + ' … ' + t.slice(-120));
   { const t0 = Date.now(); for (const k of ['Aa, ', 'Aa and ', 'on behalf of Aa ', 'law firm of Aa, ', 'J.M. ', 'Aa.Bb ', 'issued to NY N123456 and ']) boCauBenXin(`RE: x ${k.repeat(40000)}`, 4); for (const k of ['Dear Mom, ', 'Sincerely, ', 'Cc: ']) lamSachCross(`RE: x ${k.repeat(40000)}`); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`); }
 });

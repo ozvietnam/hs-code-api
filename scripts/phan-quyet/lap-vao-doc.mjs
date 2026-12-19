@@ -97,8 +97,12 @@ export function lamSachCross(text, { giuMoc = false } = {}) {
   t = t.slice(0, 600).replace(RE_CHAO_NGOAI_NGOAC, '') + t.slice(600).replace(RE_CHAO_DANH_XUNG, '');
   let cuoi = t.length;
   for (const m of MOC_CUOI) { const i = t.indexOf(m); if (i > 0 && i < cuoi) cuoi = i; }
-  // Chữ ký + danh sách gửi kèm cuối thư HQ ("Sincerely, <Tên>, Director …  Cc: <Luật sư>, <Hãng>, <địa chỉ>"): cắt ở nửa sau văn bản.
-  for (const re of [/\bSincerely,?\s/g, /(?:^|\s)[Cc]c:\s/g]) { let m; let cuoiCung = -1; while ((m = re.exec(t))) cuoiCung = m.index; if (cuoiCung > t.length / 2 && cuoiCung < cuoi) cuoi = cuoiCung; }
+  // Chữ ký + danh sách gửi kèm cuối thư HQ ("Sincerely, <Tên>, Director …  Cc: <Luật sư>, <Hãng>, <địa chỉ>"): "Sincerely," ở nửa sau,
+  // "Cc:" ở 20 phần trăm cuối và KHÔNG đứng sau số ("1,500 cc: Other" là dung tích xi-lanh trong lời văn biểu thuế).
+  for (const [re, nguong] of [[/\bSincerely,?\s/g, 0.5], [/(?<![\d,.]\s?)\b(?:Cc|CC|cc):\s+(?=[A-Z])/g, 0.8]]) {
+    let m; let cuoiCung = -1; while ((m = re.exec(t))) cuoiCung = m.index;
+    if (cuoiCung > t.length * nguong && cuoiCung < cuoi) cuoi = cuoiCung;
+  }
   t = t.slice(0, cuoi);
   t = xoaThuDienTu(t).trim();
   return giuMoc ? t : t.split(MOC_HET_TIEU_DE).join('');
