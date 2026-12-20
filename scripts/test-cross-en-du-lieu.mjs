@@ -88,7 +88,7 @@ const MAU_TIEU_DE = {
   danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
   thuMo: /\bDear\b|In your (?:letter|request)/,
   tenCuoi: /\[(?:tên|bên xin)\]\s*$|[a-z]RE\s+The tariff/,
-  khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd|Ltd|LTD)\b|ATTN\b|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/, // "Pets International LTD" (H046775), "setsATTN" (H179479)
+  khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd|Ltd|LTD)\b|ATTN\b|(?<=[a-z])Attn(?![a-z])|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/, // "Pets International LTD" (H046775), "setsATTN" (H179479)
   diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
 };
 ca('tiêu đề: 0 khối người nhận (danh xưng, tên đã che, Dear / In your letter, địa chỉ mã bang + ZIP)', () => {

@@ -513,6 +513,11 @@ ca('vòng 22 (mac-agy soát #3200): "[Tên tắt]" ngoặc vuông, tiêu đề A
   { const v = thuH('H999606', 'This letter is in response to a request from your office for internal advice, concerning importations made by Tecumseh Products Company (TPC). FACTS: Tecumseh describes its product as a unit. In NY N034669, we described it: [Sartomer Company, Inc.] submitted a test report.', 'Request for Internal Advice; Tariff Classification of Condensing Units').van;
     can(!/Tecumseh|TPC|Sartomer|\[\[|\(\[bên xin\]\)/.test(v) && /importations made by \[bên xin\]\. FACTS: \[bên xin\] describes/.test(v) && /it: \[bên xin\] submitted/.test(v), v.slice(0, 500)); }
 });
+ca('vòng 23 (mac-agy soát #3200 lần 2): "TouchAttnLori" ở tiêu đề, tên thương mại sau "doing business as"', () => {
+  const r = locMot({ rulingNumber: 'H999701', subject: 'Internal Advice Request 09/031; classification of Apple’s iPod TouchAttnLori Becquet, SISKathleen Maguire, SIS', tariffs: '8471.30.0100', text: `RE: Internal Advice Request 09/031; classification of Apple’s iPod Touch This is in response to your memorandum, forwarding a request on behalf of Caudill Seed Company, Inc. (“Caudill”). Numerous invoices issued by Caudill, doing business as Caudill Sprouting, document sales. The website of Caudill Sprouting lists seeds. ${'The device is a machine. '.repeat(10)}` }).banGhi;
+  can(r.tieuDe === 'Internal Advice Request 09/031; classification of Apple’s iPod Touch', r.tieuDe);
+  can(!/Caudill|Sprouting|doing business/.test(r.van), r.van.slice(0, 400));
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -540,7 +545,7 @@ ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', ()
     const t0 = Date.now(); boCauBenXin(s, 6); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
   // vòng 21: các mẫu mới chạy qua cả locMot (catKhoiNguoiNhan của tiêu đề / dòng RE, tên công ty tiêu đề AFR)
-  for (const m of ['Brian G. Pearce ', 'Port Director ', 'Port DirectorU.S. ', 'classification of Jayson Industries, Inc. ', 'issued Samuel Shapiro & Company ', 'a ruling request by Jammers Apparel ', 'United [bên xin] ', 'filed on April 6, 2015, ', 'Tim Parsons Parsons Trading 5 ', 'setsATTN ', 'Dear. Ms. ', 'importations made by Tecumseh Products Company ']) {
+  for (const m of ['Brian G. Pearce ', 'Port Director ', 'Port DirectorU.S. ', 'classification of Jayson Industries, Inc. ', 'issued Samuel Shapiro & Company ', 'a ruling request by Jammers Apparel ', 'United [bên xin] ', 'filed on April 6, 2015, ', 'Tim Parsons Parsons Trading 5 ', 'setsATTN ', 'Dear. Ms. ', 'importations made by Tecumseh Products Company ', 'TouchAttnLori ', '[bên xin], doing business as Caudill Sprouting ']) {
     const s = m.repeat(Math.ceil(40000 / m.split(' ').length));
     const t0 = Date.now(); locMot({ rulingNumber: 'H999599', subject: s.slice(0, 3000), tariffs: '8708.99.8180', text: `RE: x ${s}` }); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }

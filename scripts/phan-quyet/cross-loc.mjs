@@ -525,7 +525,9 @@ export function boCauBenXin(van, giuDau = 0, tenBenXin = []) {
   { const r = cheTenDaHoc(s, giuDau, tenCum, chuTheCum); s = r.ra; dem += r.dem; }
   for (const d of soHuuCum) { const r = thayTrongVung(s, giuDau, s.length, new RegExp(String.raw`(?<![\w-])(?<![“"]\s?)${d.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=['’]s\b)`, 'g'), () => '[bên xin]'); s = r.ra; dem += r.dem; }
   // "[bên xin] (d/b/a …)", "[bên xin] dba Robix", "[bên xin], d/b/a Trux Accessories of Laval, Quebec (“Trux”)" — ngoặc tên tắt để bước sau xử lý
-  s = s.replace(/\[bên xin\],?\s*\(?(?:d\/b\/a|dba|DBA)\s+[A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|&|of|and))*(?:,\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?(?=\s*\(|[,.;]))?\)?/g, '[bên xin]');
+  { const tm = new Set(); // tên thương mại sau "doing business as" từ 2 chữ: che cả chỗ nhắc lại ("issued by Caudill Sprouting", H261313)
+    s = s.replace(/\[bên xin\],?\s*\(?(?:d\/b\/a|dba|DBA|(doing\s+business\s+as))\s+([A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|&|of|and))*)(?:,\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?(?=\s*\(|[,.;]))?\)?/g, (x, dba, t) => { if (dba && /\s[A-Z]/.test(t)) tm.add(t.replace(/\s+(?:of|and|&)$/, '')); return '[bên xin]'; });
+    for (const t of tm) { const r = thayTrongVung(s, giuDau, s.length, new RegExp(String.raw`(?<![\w-])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\w-])`, 'g'), () => '[bên xin]'); s = r.ra; dem += r.dem; } }
   // "representatives of Oriental motors, [bên xin], Angelo Cabanban and John Wong" (N049638): tên công ty viết thường lẫn và người đi kèm
   s = s.replace(/(\brepresentatives?\s+of\s+)(?:(?:\[bên xin\]|[A-Z][\w&'’-]*)(?:\s+[\w&'’-]+){0,3},?\s+)?\[bên xin\](?:,\s+[A-Z][a-z'’-]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z'’-]+(?:(?:,\s*|,?\s+and\s+)[A-Z][a-z'’-]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z'’-]+){0,4}(?=[,.;]))?/g, '$1[bên xin]');
   // Tên gọi tắt của bên xin đặt trong ngoặc ngay sau chỗ che ("[bên xin] (“B&K”)", "(“Coway”)"): bỏ ngoặc, che mọi chỗ nhắc tên tắt (trừ vai trò).
@@ -610,6 +612,11 @@ export function locMot(j0) {
   { const im = bc.ra.indexOf(MOC_HET_TIEU_DE); if (im >= 0) bc.ra = cheCtyMotChu(tenNhieuChu.length ? cheNhacLaiTieuDe(bc.ra.slice(0, im), tenNhieuChu) : bc.ra.slice(0, im)) + bc.ra.slice(im); }
   sach.ra = traAnLe(boTenTruocThuTuc(boHauToBenXin(bc.ra.split(MOC_HET_TIEU_DE).join(''))), anLe.kho); sach.boCau = bc.dem;
   sach.ra = sach.ra.replace(/\[\[bên xin\]\]/g, '[bên xin]'); // "[Sartomer Company, Inc.] submitted" → "[[bên xin]]" (H286021)
+  { // tên thương mại của bên xin: "[bên xin], doing business as Caudill Sprouting, documenting …" → bỏ cụm, che mọi chỗ nhắc lại nguyên tên (H261313)
+    const tm = new Set();
+    sach.ra = sach.ra.replace(/\[bên xin\],?\s*\(?(?:d\/b\/a|dba|DBA|doing\s+business\s+as)\s+([A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|&|of|and)){1,4})\)?/g, (x, t) => { tm.add(t.replace(/\s+(?:of|and|&)$/, '')); return '[bên xin]'; });
+    for (const t of tm) sach.ra = sach.ra.split(t).join('[bên xin]');
+  }
   if (sach.ra.length < 200) return { bo: 'van-ngan' };
   const tieuDe = cheNguoi(j.subject); // chỉ để đếm; chữ tiêu đề lấy từ lamTieuDe
   const thuHoi = [j.revokedBy, j.modifiedBy].flat().filter(Boolean).map(String);
