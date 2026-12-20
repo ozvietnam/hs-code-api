@@ -477,6 +477,25 @@ ca('vòng 20 (đuôi tồn dư sau #3191): "CO., LTD." viết hoa, ngoặc công
   { const v = thuR('H999403', 'This is in response to your request. ' + 'The meal is feather meal. '.repeat(10) + 'Tyson’s Animal Nutrition Group states that the meal is feed. CBP’s National Commodity Specialist Division states that it agrees.').van;
     can(!/Tyson/.test(v) && /CBP’s National Commodity Specialist Division states/.test(v), v.slice(-300)); }
 });
+ca('vòng 21 (thư HQ 2007-2015 của bộ đầy đủ): khối Port Director / người nhận, tên công ty ở tiêu đề AFR, "request by", "issued X New York Ruling", chữ đầu chung trước chỗ che', () => {
+  const thuH = (id, text, subject) => locMot({ rulingNumber: id, subject, tariffs: '8708.99.8180', text: `HQ ${id} CLA-2 Port Director Port of Baltimore 40 South Gay Street Baltimore, MD 21202 RE: ${subject} ${text} ${'The item is a part of a machine. '.repeat(8)}` }).banGhi;
+  { const r = thuH('H999501', 'This letter is in reply to your request for internal advice of March 1, 2013, initiated by United Phosphorus, Inc. (“requestor”), pertaining to tires.', 'Internal Advice; Classification of tires from China Port Director U.S. Customs and Border Protection 301 E. Ocean Blvd., Suite 1400 Long Beach, CA 90802 ATTN: John Doe, Sr. Import Specialist');
+    can(r.tieuDe === 'Internal Advice; Classification of tires from China', r.tieuDe);
+    can(!/Port Director|Ocean Blvd|90802|John Doe|United|Phosphorus/.test(r.van) && /^RE: Internal Advice; Classification of tires from China This letter is in reply/.test(r.van), r.van.slice(0, 300)); }
+  { const r = thuH('H999502', 'This is in reference to New York Ruling Letter (NY) N153980, dated April 7, 2011, issued to you.', 'Revocation of NY N153980; Classification of Ceramic Cups Brian G. Pearce Barthco International Division of OHL 2200 Broening Hwy, Suite 200 Baltimore, MD 21224');
+    can(!/Pearce|Barthco|Broening|21224/.test(r.van + r.tieuDe) && /Classification of Ceramic Cups This is in reference/.test(r.van), r.van.slice(0, 300)); }
+  { const r = thuH('H999503', 'This letter is in reply to your memorandum regarding the AFR of Protest Number 1303-07-100060 filed by Jayson Industries, Inc. Jayson Industries states that the rollers are parts. Jayson’s rollers are forged.', 'Tariff classification of Jayson Industries, Inc. Steel Rollers; Application for Further Review of Protest Number 1303-07-100060.');
+    can(r.tieuDe.startsWith('Tariff classification of Steel Rollers; Application'), r.tieuDe);
+    can(!/Jayson/.test(r.van) && /^RE: Tariff classification of Steel Rollers;/.test(r.van), r.van.slice(0, 400)); }
+  { const v = thuH('H999504', 'This is in response to your correspondence, dated September 16, 2008, forwarding a ruling request by Jammers Apparel Group, requesting a ruling on girls’ apparel. On March 10, 2015, CBP issued Samuel Shapiro & Company New York Ruling Letter (“NY”) N262339. The protest was timely filed on April 6, 2015, by General Electric Kelman (Protestant). General Note 3 applies.', 'Internal Advice Request 8/21; Tariff classification of girls’ knitwear').van;
+    can(!/Jammers|Shapiro|Electric|Kelman/.test(v) && /CBP issued New York Ruling Letter/.test(v) && /timely filed on April 6, 2015\. General Note 3 applies/.test(v), v.slice(0, 600)); }
+  { const v = thuH('H999505', 'This is in reference to the AFR of Protest No. 3801-17-100738, timely filed on July 5, 2017, by Sandler & Travis Trade Advisory Services (“Protestant”), on behalf of Yanfeng U.S. Automotive Interior Systems I (“Yanfeng”), concerning the classification. A second protest was timely filed on September 3, 2019, by Mr. Kevin J. Horgan of deKieffer & Horgan, on behalf of Pernod Ricard USA, LLC (“Protestant” or “Pernod Ricard”), contesting the classification. Pernod Ricard states that it is a spirit.', 'Application for Further Review of Protest No. 3801-17-100738; Classification of fabric').van;
+    can(!/Sandler|Automotive Interior|Horgan|Kieffer|Pernod|Ricard/.test(v) && /timely filed on July 5, 2017, concerning the classification/.test(v), v.slice(0, 700)); }
+  { const v = thuH('H999507', 'This letter is in response to your request for internal advice, initiated by counsel on June 18, 2020, on behalf of Ikko International Trading, LLC (“Ikko International” or “Importer”), and supplemented by your office on September 2, 2021. A ruling dated June 30, 2014, was filed on behalf of Ortho Clinical Diagnostics, Inc. (“requestor” or “OCD”). You request a ruling. Protest No. 2704-11-102716 was timely filed on November 21, 2011, on behalf of Poly-Ag Corporation (“Poly-Ag” or “Protestant” regarding the tariff classification of greenhouse nets under the HTSUS.', 'Tariff classification of sushi ginger').van;
+    can(!/Ikko|Ortho|Poly-Ag/.test(v) && /June 18, 2020, and supplemented by your office/.test(v) && /was filed\. You request a ruling/.test(v) && /regarding the tariff classification of greenhouse nets/.test(v), v.slice(0, 700)); }
+  { const v = thuH('H999506', 'This is in response to a January 7, 2016 request by the Center of Excellence and Expertise for Machinery (“CEE”) for internal advice. The CEE states that the silica is treated.', 'Internal Advice Request; Classification of treated fumed silicas').van;
+    can(/request by the Center of Excellence and Expertise for Machinery \(“CEE”\)/.test(v) && /The CEE states/.test(v), v.slice(0, 400)); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -502,6 +521,11 @@ ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', ()
   for (const m of ['for A.B.C. ', 'for M.Z. Berger & Co. ', 'representatives of Acme Corp, John Smith and ', 'at the bequest of Alston & Bird ', 'Distributed by Acme Foods Inc ', 'Acme Manufacturing Company’s (“Acme”) ', '[bên xin], d/b/a Trux Accessories of Laval, ', 'on behalf of Beads by the Dozen ', 'NIS 361 Margaret ', 'Import Specialists Linda M. Hackett and ', '[bên xin] 433 Hackensack Ave, Hackensack, ', 'referred to as “GGH” ', 'on behalf of your client, Onem Gida Sanayi ve Ticaret ', 'on behalf of U.S. Weights Inc. (“U.S. ', 'Vecoplan website ', 'Tyson’s Animal Nutrition Group ', 'Pentair Technical Solutions (a division of ']) {
     const s = `RE: x ${m.repeat(Math.ceil(40000 / m.split(' ').length))}`;
     const t0 = Date.now(); boCauBenXin(s, 6); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
+  }
+  // vòng 21: các mẫu mới chạy qua cả locMot (catKhoiNguoiNhan của tiêu đề / dòng RE, tên công ty tiêu đề AFR)
+  for (const m of ['Brian G. Pearce ', 'Port Director ', 'Port DirectorU.S. ', 'classification of Jayson Industries, Inc. ', 'issued Samuel Shapiro & Company ', 'a ruling request by Jammers Apparel ', 'United [bên xin] ', 'filed on April 6, 2015, ']) {
+    const s = m.repeat(Math.ceil(40000 / m.split(' ').length));
+    const t0 = Date.now(); locMot({ rulingNumber: 'H999599', subject: s.slice(0, 3000), tariffs: '8708.99.8180', text: `RE: x ${s}` }); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
 });
 console.log(`test-cross-loc: ${dat} passed, ${truot} failed`);

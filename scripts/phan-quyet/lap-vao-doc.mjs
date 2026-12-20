@@ -18,7 +18,7 @@ const MOC_CUOI = ['The duties cited above', 'This ruling does not address', 'The
 // Địa chỉ Mỹ: "Elgin, IL 60123" (mã bang thật) hoặc ", Illinois 60123" (tên bang sau dấu phẩy). Không nhận "model AB 12345".
 const MA_BANG = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY';
 const RE_ZIP = new RegExp(`(?:\\b(?:${MA_BANG})|,\\s*[A-Z][a-z]+(?: [A-Z][a-z]+)?),? \\d{5}(?:-\\d{4})?\\b`);
-const RE_MO_THAN = /Dear\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|is in response)|Your (?:letter|request)/;
+const RE_MO_THAN = /Dear\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|(?:letter |ruling |memorandum )?is in (?:response|reply|regard|reference))|Your (?:letter|request)/; // thư HQ cũ: "This letter is in reply to", "This is in regard to" (H242098, H265027)
 const RE_DANH_XUNG = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z]/;
 
 // Cắt khối người nhận (tên, chức danh, công ty, địa chỉ — Mỹ hay nước ngoài) dính sau tiêu đề "The tariff classification of … from <Nước>".
@@ -32,7 +32,7 @@ const NUOC_NHIEU_CHU = ['Hong Kong', 'South Korea', 'North Korea', 'United State
 const RE_FROM_NUOC = new RegExp(`\\bfrom\\s+(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+)(?:\\s*(?:,|and|or)\\s*(?:${NUOC_NHIEU_CHU.map((x) => x.replace(/ /g, '\\s+')).join('|')}|[A-Z][a-z]+))*`, 'g');
 const RE_DAU_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty|ATTN|Room\s+\d|Building\s+[A-Z0-9]|Suite\s+\d|Floor|Street|Road|Avenue|Ave\.|Blvd|Drive|Province|District|P\.\s?O\.\s?Box|B\.\s?V\.|Calle|Esq)\b|\b\d{4}\s?[A-Z]{2}\b|(?<![A-Za-z.\d-])(?!(?:19|20)\d\d(?![.\d-]))\d{4,}(?![.\d-])|,\s*[A-Z]{2}\.?\s+\d{5}|D\.\s?C\.,?\s+\d{5}/;
 const RE_HAU_TO_KHOI = /\b(?:Co\.,?\s*Ltd|Ltd\.|LLC|L\.L\.C|LLP|L\.P\.|Inc\.|Inc\b|Corporation|Corp\.|GmbH|B\.V\.|S\.A\.|Pty)(?![A-Za-z])/;
-const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]+(?=[^;]{0,150}?(?:\bInc\b|\bLLC\b|\bLLP\b|\bLtd\b|\bCorp|\bCo\.|Street|Road|Avenue|Suite|Blvd|Drive|Floor|B\.\s?V\.|Esq|\d{5}|\b\d{4}\s?[A-Z]{2}\b))|\bATTN\b|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
+const RE_CAT_CHAC = /(?<=[A-Za-z0-9.)])(?:Mr|Ms|Mrs|Miss|Dr)\.\s+[A-Z]|\s(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]+(?=[^;]{0,150}?(?:\bInc\b|\bLLC\b|\bLLP\b|\bLtd\b|\bCorp|\bCo\.|Street|Road|Avenue|Suite|Blvd|Drive|Floor|B\.\s?V\.|Esq|\d{5}|\b\d{4}\s?[A-Z]{2}\b))|\b(?:ATTN|Attn)\b|(?:\s|(?<=[a-z]))(?=Port\s?Director(?![a-z]))|\s(?=[A-Z][a-z]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+\s[^;]{0,150}?(?:,\s*[A-Z]{2}\.?\s+\d{5}|\bSuite\b|\bStreet\b|\bRoad\b|\bAvenue\b|\bBlvd\b|\bHwy\b|\bDrive\b))|(?<=Article 509)\s?(?=[A-Z])|(?:^|\s)(?:In your (?:letter|request|e-mail|email|electronic|submission)|Dear\s)/;
 export function catKhoiNguoiNhan(chu) {
   let s = String(chu || '').replace(/\s+/g, ' ').trim();
   const reDinh = /(?<=[a-z])R[Ee]:?\s+(?=The tariff|Tariff|Classification|The classification)/.exec(s); // "…El SalvadorRE The tariff…"
