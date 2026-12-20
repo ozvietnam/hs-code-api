@@ -18,7 +18,7 @@ const MOC_CUOI = ['The duties cited above', 'This ruling does not address', 'The
 // Địa chỉ Mỹ: "Elgin, IL 60123" (mã bang thật) hoặc ", Illinois 60123" (tên bang sau dấu phẩy). Không nhận "model AB 12345".
 const MA_BANG = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY';
 const RE_ZIP = new RegExp(`(?:\\b(?:${MA_BANG})|,\\s*[A-Z][a-z]+(?: [A-Z][a-z]+)?),? \\d{5}(?:-\\d{4})?\\b`);
-const RE_MO_THAN = /Dear[.:]?\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|(?:letter |ruling |memorandum )?is (?:in (?:response|reply|regard|reference)|to inform you))|Your (?:letter|request)/; // thư HQ cũ: "This letter is in reply to", "This is in regard to" (H242098, H265027)
+const RE_MO_THAN = /Dear\.?\s|In your (?:electronic |undated |e-mail |email )?(?:letter|submission|request|ruling request)|This (?:replaces|(?:letter |ruling |memorandum )?is (?:in (?:response|reply|regard|reference)|to inform you))|Your (?:letter|request)/; // thư HQ cũ: "This letter is in reply to", "This is in regard to" (H242098, H265027)
 const RE_DANH_XUNG = /\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z]/;
 
 // Cắt khối người nhận (tên, chức danh, công ty, địa chỉ — Mỹ hay nước ngoài) dính sau tiêu đề "The tariff classification of … from <Nước>".
@@ -91,8 +91,8 @@ export function lamSachCross(text, { giuMoc = false } = {}) {
   t = boKhoiNguoiNhan(t);
   // Lời chào chỉ bỏ ở PHẦN MỞ (600 ký tự đầu, sau khối người nhận); phía sau chỉ bỏ lời chào có danh xưng ("Dear Mr. X:" của bản đính chính
   // lặp lại thư) — không đụng chữ in trên hàng ("Dear Mom,", "Dear Santa …," trên thiệp, vỏ gối).
-  const RE_CHAO = /Dear[:.]\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*|Dear\s+(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s+(?=[A-Z])/g;
-  const RE_CHAO_DANH_XUNG = /Dear[:.]?\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’-]*)?\s*[:,]\s*|Dear:?\s*\[tên\]\s*[:,]?\s*/g;
+  const RE_CHAO = /Dear[:.]\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s*[:,]?\s*|Dear:?\s*[^:\n]{1,80}?(?:,\s*Esq\.?)?:\s*|Dear\s+[^:,\n]{1,80}[:,]\s*|Dear\s+(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s+(?=[A-Z])/g;
+  const RE_CHAO_DANH_XUNG = /Dear[:.]?\s*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s+[A-Z][\w'’.-]*(?:\s+(?!(?:This|The|In|We|Your|Thank|Our|On|As|Pursuant|Reference|Please|It)\b)[A-Z][\w'’-]*)?\s*[:,]\s*|Dear:?\s*\[tên\]\s*[:,]?\s*/g;
   const RE_CHAO_NGOAI_NGOAC = new RegExp(`(?<![“"‘'])(?:${RE_CHAO.source})`, 'g'); // "“Dear Mom, …”" là chữ trên hàng
   // "Dear" trơ trọi trước câu mở thư (tên đã bị cắt): "… from France. Dear In your letter …"
   t = t.slice(0, 600).replace(/\bDear[.:,]?(?=\s*\u2063?\s*(?:In|This|Your|We|Thank|Reference|Pursuant|On|Please)\b)\s*/g, '').replace(RE_CHAO_NGOAI_NGOAC, '') + t.slice(600).replace(RE_CHAO_DANH_XUNG, '');
