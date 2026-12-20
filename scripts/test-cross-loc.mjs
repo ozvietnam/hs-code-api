@@ -496,6 +496,21 @@ ca('vòng 21 (thư HQ 2007-2015 của bộ đầy đủ): khối Port Director /
   { const v = thuH('H999506', 'This is in response to a January 7, 2016 request by the Center of Excellence and Expertise for Machinery (“CEE”) for internal advice. The CEE states that the silica is treated.', 'Internal Advice Request; Classification of treated fumed silicas').van;
     can(/request by the Center of Excellence and Expertise for Machinery \(“CEE”\)/.test(v) && /The CEE states/.test(v), v.slice(0, 400)); }
 });
+ca('vòng 22 (mac-agy soát #3200): "[Tên tắt]" ngoặc vuông, tiêu đề AFR hàng viết thường, "setsATTN", người nhận "Tên Họ <Công ty> <số nhà> <đường>", "Dear.", "importations made by"', () => {
+  const thuH = (id, text, subject) => locMot({ rulingNumber: id, subject, tariffs: '9503.00.0090', text: `HQ ${id} CLA-2 Port Director Port of Chicago RE: ${subject} ${text} ${'The item is a part of a machine. '.repeat(8)}` }).banGhi;
+  { const r = thuH('H999601', 'This is in reference to the AFR of Protest No. 2809-19-101151, timely filed on September 3, 2019, by Mr. Kevin J. Horgan of deKieffer & Horgan, on behalf of Pernod Ricard USA, LLC (“Protestant” or “Pernod Ricard”), contesting the classification. The label states that [Pernod Ricard] has been using traditional methods. Protest No. 2704-15-100262 was filed February 13, 2015, by Acme Trading, LLC. The Protest is against CBP.', 'Application for Further Review of Protest No. 2809-19-101151; Classification of Spirits Drink');
+    can(!/Pernod|Ricard|Acme/.test(r.van) && /methods that \[bên xin\] has been using|label states that \[bên xin\] has been/.test(r.van) && /filed February 13, 2015\. The Protest/.test(r.van), r.van.slice(0, 700)); }
+  { const r = thuH('H999602', 'This letter is in reply to protest 3901-08-100747.', 'Tariff classification of Pets International LTD pet water bottle; Application for Further Review Protest Number 3901-08-100747');
+    can(r.tieuDe.startsWith('Tariff classification of pet water bottle;') && !/Pets International|LTD/.test(r.tieuDe + r.van), r.tieuDe); }
+  { const r = thuH('H999603', 'This is in reply to the AFR of Protest No. 1703-2010-100568.', 'Application for Further Review of Protest No. 1703-2010-100568; classification of LED Christmas tree light setsATTN Jason Todd, Import Specialist');
+    can(r.tieuDe === 'Application for Further Review of Protest No. 1703-2010-100568; classification of LED Christmas tree light sets', r.tieuDe); }
+  { const r = locMot({ rulingNumber: 'H999604', subject: 'Tariff classification of soft gun-case liners; Reconsideration NY I89555', tariffs: '4202.92.9026', text: `HQ H999604 RE: Tariff classification of soft gun-case liners; Reconsideration NY I89555 Tim Parsons Parsons Trading 5 Thunderbird Drive Novato, California 94949-5883 Dear Mr. Parsons: This letter is to inform you that CBP has reconsidered NY I89555. ${'The liner is textile. '.repeat(10)}` }).banGhi;
+    can(!/Parsons|Thunderbird|Novato|94949/.test(r.van) && /^RE: Tariff classification of soft gun-case liners; Reconsideration NY I89555 This letter is to inform you/.test(r.van), r.van.slice(0, 300)); }
+  { const r = locMot({ rulingNumber: 'H999605', subject: 'Ruling Request: Tariff classification of a Go-Cart', tariffs: '9503.00.0090', text: `HQ H999605 Ms. Ann Shih Razor USA LLC 12723 E. 166th Street Cerritos, CA 90703 RE: Ruling Request: Tariff classification of a Go-Cart Dear. Ms. Shih: This letter is in response to your request, dated March 4, 2015. ${'The cart is a toy. '.repeat(10)}` }).banGhi;
+    can(!/Dear|Shih|\[tên\]/.test(r.van.slice(0, 120)) && /Go-Cart This letter is in response/.test(r.van), r.van.slice(0, 200)); }
+  { const v = thuH('H999606', 'This letter is in response to a request from your office for internal advice, concerning importations made by Tecumseh Products Company (TPC). FACTS: Tecumseh describes its product as a unit. In NY N034669, we described it: [Sartomer Company, Inc.] submitted a test report.', 'Request for Internal Advice; Tariff Classification of Condensing Units').van;
+    can(!/Tecumseh|TPC|Sartomer|\[\[|\(\[bên xin\]\)/.test(v) && /importations made by \[bên xin\]\. FACTS: \[bên xin\] describes/.test(v) && /it: \[bên xin\] submitted/.test(v), v.slice(0, 500)); }
+});
 ca('không che nhầm: số đo, số hiệu sản phẩm, chữ "Dr" giữa câu thường', () => {
   const { ra } = cheNguoi('It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.');
   can(ra === 'It measures 11.5 x 9 inches, model 1234567890, and is a Drill Driver with 3 speeds.', ra);
@@ -523,7 +538,7 @@ ca('ReDoS: che tên/điện thoại trên 40.000 từ lặp dưới 2 giây', ()
     const t0 = Date.now(); boCauBenXin(s, 6); cheNguoi(s); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
   // vòng 21: các mẫu mới chạy qua cả locMot (catKhoiNguoiNhan của tiêu đề / dòng RE, tên công ty tiêu đề AFR)
-  for (const m of ['Brian G. Pearce ', 'Port Director ', 'Port DirectorU.S. ', 'classification of Jayson Industries, Inc. ', 'issued Samuel Shapiro & Company ', 'a ruling request by Jammers Apparel ', 'United [bên xin] ', 'filed on April 6, 2015, ']) {
+  for (const m of ['Brian G. Pearce ', 'Port Director ', 'Port DirectorU.S. ', 'classification of Jayson Industries, Inc. ', 'issued Samuel Shapiro & Company ', 'a ruling request by Jammers Apparel ', 'United [bên xin] ', 'filed on April 6, 2015, ', 'Tim Parsons Parsons Trading 5 ', 'setsATTN ', 'Dear. Ms. ', 'importations made by Tecumseh Products Company ']) {
     const s = m.repeat(Math.ceil(40000 / m.split(' ').length));
     const t0 = Date.now(); locMot({ rulingNumber: 'H999599', subject: s.slice(0, 3000), tariffs: '8708.99.8180', text: `RE: x ${s}` }); can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms: ${m}`);
   }
