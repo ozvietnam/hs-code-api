@@ -13,6 +13,7 @@ import {
   NHAN_TO_KHAI,
   chayCliDanNhan,
   danNhanLoToKhaiOz,
+  docThamSoDanNhan,
   kiemMauThuanDieuKienSo,
   rutMau50PhanTang,
   xayBangBieuTheoNam,
@@ -23,7 +24,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const GOC = path.resolve(__dirname, '..');
 const require = createRequire(import.meta.url);
-const { nuaCuaSo } = require(path.join(GOC, 'lib/tri-thuc/chia-doi-tb-tchq.js'));
+const { nuaCuaSo, chuanSoThongBao } = require(path.join(GOC, 'lib/tri-thuc/chia-doi-tb-tchq.js'));
 
 const KY_TU_CAM = String.fromCharCode(37);
 let dat = 0;
@@ -72,11 +73,21 @@ try {
   const precedentsGia = {
     '39269099': [
       { tbTchqNumber: soDuc, productName: 'Sản phẩm nhựa giả định DUC mã 3926', hsCode: '39269099', sourceType: 'TB-TCHQ', country: 'VN' },
+      { tbTchqNumber: soDuc, productName: 'Sản phẩm nhựa giả định DUC thứ hai', hsCode: '39269091', sourceType: 'TB-TCHQ', country: 'VN' },
       { tbTchqNumber: soThu, productName: 'Sản phẩm nhựa giả định THU không được dùng', hsCode: '39269099', sourceType: 'TB-TCHQ', country: 'VN' },
     ],
   };
   const chiMucDuc = xayChiMucTienLeDuc(precedentsGia);
-  check('DN.03 Chỉ mục TB-TCHQ giữ nửa DUC và gạt bỏ nửa THU', chiMucDuc.theoSoTb.size === 1 && !chiMucDuc.theoSoTb.has(soThu));
+  const tapSoDuc = chiMucDuc.theoSoTb.get(chuanSoThongBao(soDuc));
+  check(
+    'DN.03 Chỉ mục TB-TCHQ giữ Set đa mã nửa DUC và gạt bỏ nửa THU',
+    chiMucDuc.theoSoTb.size === 1
+      && tapSoDuc instanceof Set
+      && tapSoDuc.size === 2
+      && tapSoDuc.has('39269099')
+      && tapSoDuc.has('39269091')
+      && !chiMucDuc.theoSoTb.has(chuanSoThongBao(soThu)),
+  );
 
   // 4. Kiểm đủ 4 nhãn + nguồn bằng chứng tách riêng + stripping PII
   const taxTest = { '39269099': {}, '85011029': {}, '84149988': {}, '73181490': {}, '84812090': {}, '94054990': {} };
@@ -211,6 +222,59 @@ try {
 
   const realDk = kiemMauThuanDieuKienSo('85011022', 'Động cơ bước điện một chiều công suất 500W', { dungCho: 'máy tự động' });
   check('DN.10 Kiểm điều kiện số thật với doiChieuDong8 bắt mâu thuẫn 500W vs <= 5W', realDk.mauThuan === true && realDk.chiTiet === 'MAU_THUAN');
+
+  // 7. DN.11: Tín hiệu phủ định thắng tín hiệu dương của máy (chỉ chuyên gia DUNG mới ghi đè)
+  const dsXungDot = [
+    // khopTbTchqDuc + kqDk.mauThuan -> NGHI_SAI
+    { stt: 101, namKhai: 2026, soToKhai: 'TK-X1', ten: 'Sản phẩm nhựa giả định DUC mã 3926 mau thuan so', maDaKhai: '39269099', soTb: soDuc },
+    // khopTbTchqDuc + kqHk.o === 'LECH' -> NGHI_SAI
+    { stt: 102, namKhai: 2026, soToKhai: 'TK-X2', ten: 'Sản phẩm nhựa giả định DUC mã 3926 lech ma', maDaKhai: '39269099', soTb: soDuc },
+    // CHUOI_KHOP_BLIND + nhieuMaKhac4So -> NGHI_SAI
+    { stt: 103, namKhai: 2026, soToKhai: 'TK-X3', ten: 'Hang khop chuan hai ma khac 4 so', maDaKhai: '39269099' },
+    { stt: 104, namKhai: 2026, soToKhai: 'TK-X4', ten: 'Hang khop chuan hai ma khac 4 so', maDaKhai: '84812090' },
+    // chuyenGiaXacNhan === 'DUNG' + kqDk.mauThuan -> vẫn DUNG_CHAC
+    { stt: 105, namKhai: 2026, soToKhai: 'TK-X5', ten: 'Hang mau thuan so nhung chuyen gia duyet', maDaKhai: '85011029', chuyenGiaXacNhan: 'DUNG' },
+  ];
+  const { ketQua: kqXungDot } = await danNhanLoToKhaiOz(dsXungDot, {
+    bieuLichSu: bieuLichSuMau,
+    bieuRows: [],
+    taxMap: taxTest,
+    precedents: precedentsGia,
+    hauKiemDong: hauKiemGia,
+    kiemDieuKienSoFn: kiemDkGia,
+  });
+  const xdMap = new Map(kqXungDot.map((r) => [r.stt, r]));
+  check(
+    'DN.11 Tín hiệu phủ định chặn DUNG_CHAC của máy nhưng nhường chuyên gia DUNG',
+    xdMap.get(101)?.nhan === NHAN_TO_KHAI.NGHI_SAI
+      && xdMap.get(101)?.duocDungDeDay === 'HANG_DOI_CHUYEN_GIA'
+      && xdMap.get(102)?.nhan === NHAN_TO_KHAI.NGHI_SAI
+      && xdMap.get(103)?.nhan === NHAN_TO_KHAI.NGHI_SAI
+      && xdMap.get(104)?.nhan === NHAN_TO_KHAI.NGHI_SAI
+      && xdMap.get(105)?.nhan === NHAN_TO_KHAI.DUNG_CHAC
+      && xdMap.get(105)?.duocDungDeDay === 'DAP_AN',
+    JSON.stringify(kqXungDot.map((r) => [r.stt, r.nhan])),
+  );
+
+  // 8. DN.12: Biểu lịch sử ưu tiên mô tả gốc năm khai + docThamSoDanNhan xử lý --seed 0 / invalid
+  const taxOverlap = xayBangBieuTheoNam(2020, {
+    bieuLichSu: [{ hsCode: '84149988', hieuLuc: { tu: '2018-01-01', den: '2022-12-31' }, tenVi: 'Mô tả lịch sử 2020' }],
+    bieuRows: [],
+    taxMap: { '84149988': { hs8: '84149988', descriptionVi: 'Mô tả năm 2026' } },
+  });
+  const tsZero = docThamSoDanNhan(['--seed', '0', '--nam', '2020']);
+  const tsInvalid = docThamSoDanNhan(['--seed', 'abc', '--nam', '0']);
+  const tsEmptySeed = docThamSoDanNhan(['--seed=']);
+  check(
+    'DN.12 Ưu tiên mô tả biểu lịch sử và giữ đúng --seed 0 / fallback 3099',
+    taxOverlap['84149988']?.descriptionVi === 'Mô tả lịch sử 2020'
+      && tsZero.seed === 0
+      && tsZero.namMacDinh === 2020
+      && tsInvalid.seed === 3099
+      && tsInvalid.namMacDinh === 2026
+      && tsEmptySeed.seed === 3099,
+    JSON.stringify({ desc: taxOverlap['84149988']?.descriptionVi, tsZero, tsInvalid, tsEmptySeed }),
+  );
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

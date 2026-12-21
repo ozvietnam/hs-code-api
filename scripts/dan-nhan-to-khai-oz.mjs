@@ -95,7 +95,10 @@ export function xayBangBieuTheoNam(namKhai, tuyChon = {}) {
       ? r.nam.map(Number).includes(nam)
       : (r.nam != null ? Number(r.nam) === nam : laNamHopLe(nam, r.hieuLuc));
     if (khopNam && !out[ma8]) {
-      out[ma8] = gocTax[ma8] || { hs8: ma8, descriptionVi: sachChu(r.tenVi || r.nguyenVan || '') };
+      const moTaLichSu = sachChu(r.tenVi || r.nguyenVan || '');
+      out[ma8] = moTaLichSu
+        ? { hs8: ma8, descriptionVi: moTaLichSu }
+        : (gocTax[ma8] || { hs8: ma8, descriptionVi: '' });
     }
   }
   return out;
@@ -114,7 +117,10 @@ export function xayChiMucTienLeDuc(nguonPrecedents = null) {
       const ma8 = chuanMa8DaKhai(r.hsCode || r.maHs || keyHs);
       if (!ma8) continue;
       const so = chuanSoThongBao(r.tbTchqNumber);
-      if (so && !theoSoTb.has(so)) theoSoTb.set(so, ma8);
+      if (so) {
+        if (!theoSoTb.has(so)) theoSoTb.set(so, new Set());
+        theoSoTb.get(so).add(ma8);
+      }
       const tenChuan = khongDau(r.productName || '');
       if (tenChuan) {
         if (!theoMoTa.has(tenChuan)) theoMoTa.set(tenChuan, new Set());
@@ -259,7 +265,7 @@ export async function danNhanLoToKhaiOz(dsDong = [], tuyChon = {}) {
 
     // Tín hiệu TB-TCHQ công khai nửa DUC
     const soTb = chuanSoThongBao(d.soTb ?? d.tbTchqNumber ?? '');
-    const khopTheoSo = Boolean(soTb && item.ma8 && chiMucDuc.theoSoTb.get(soTb) === item.ma8);
+    const khopTheoSo = Boolean(soTb && item.ma8 && chiMucDuc.theoSoTb.get(soTb)?.has(item.ma8));
     const khopTheoMoTa = Boolean(item.ma8 && chiMucDuc.theoMoTa.get(item.cumKey)?.has(item.ma8));
     const khopTbTchqDuc = khopTheoSo || khopTheoMoTa;
 
@@ -285,18 +291,22 @@ export async function danNhanLoToKhaiOz(dsDong = [], tuyChon = {}) {
     if (kqDk.mauThuan) nguon.push(NGUON_BANG_CHUNG.MAU_THUAN_DIEU_KIEN_SO);
     if (nhatQuanMotMa8) nguon.push(NGUON_BANG_CHUNG.NHAT_QUAN_OZ);
 
+    const coTinHieuNghiSai = kqHk.o === 'LECH' || nhieuMaKhac4So || kqDk.mauThuan;
     let nhan = NHAN_TO_KHAI.CHUA_DU_CAN_CU;
     let duocDungDeDay = 'KHONG';
     if (biAnDinh || chuyenGia === 'SAI') {
       nhan = NHAN_TO_KHAI.SAI;
       duocDungDeDay = maSauAnDinh ? 'AM_TINH_CO_CAP_DUNG_SAI' : 'AM_TINH';
-    } else if (nguon.includes(NGUON_BANG_CHUNG.CHUOI_KHOP_BLIND) || khopTbTchqDuc || chuyenGia === 'DUNG') {
+    } else if (chuyenGia === 'DUNG') {
       nhan = NHAN_TO_KHAI.DUNG_CHAC;
       duocDungDeDay = 'DAP_AN';
-    } else if (kqHk.o === 'LECH' || nhieuMaKhac4So || kqDk.mauThuan) {
+    } else if (coTinHieuNghiSai) {
       nhan = NHAN_TO_KHAI.NGHI_SAI;
       duocDungDeDay = 'HANG_DOI_CHUYEN_GIA';
-    } else if (kqHk.o === 'THIEU_DU_KIEN' && maTonTai && !kqDk.mauThuan && nhatQuanMotMa8) {
+    } else if (nguon.includes(NGUON_BANG_CHUNG.CHUOI_KHOP_BLIND) || khopTbTchqDuc) {
+      nhan = NHAN_TO_KHAI.DUNG_CHAC;
+      duocDungDeDay = 'DAP_AN';
+    } else if (kqHk.o === 'THIEU_DU_KIEN' && maTonTai && nhatQuanMotMa8) {
       nhan = NHAN_TO_KHAI.CO_THE_DUNG;
       duocDungDeDay = 'DOT_SAU_TRONG_SO_THAP';
     }
@@ -413,7 +423,16 @@ export function docThamSoDanNhan(argv = []) {
     const key = map[eq >= 0 ? tok.slice(0, eq) : tok];
     if (!key) continue;
     const val = eq >= 0 ? tok.slice(eq + 1) : argv[++i];
-    kq[key] = (key === 'namMacDinh' || key === 'seed') ? (Number(val) || 2026) : String(val || '');
+    if (key === 'namMacDinh') {
+      const n = Number(String(val ?? '').trim());
+      kq[key] = Number.isFinite(n) && n > 0 ? n : 2026;
+    } else if (key === 'seed') {
+      const s = String(val ?? '').trim();
+      const n = Number(s);
+      kq[key] = s !== '' && Number.isFinite(n) ? n : 3099;
+    } else {
+      kq[key] = String(val || '');
+    }
   }
   return kq;
 }
