@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import { docJsonl, laTepChinh, soDuong, ganDungNgay } from './chung-doc.mjs';
 import { bocJson, diemCuoi, goiMoHinh } from './doc-phan-quyet.mjs';
 import { cauSangLuatVN, cauLuatVietNam, dongVietNam } from './cau-luat-vn.mjs';
+import { hauKiem } from './hau-kiem.mjs';
 
 export const PHIEN_BAN_LOI_NHAC_2 = 'doc-phan-quyet@2';
 // Khung trường: theo data/attribute-frames.json (truongBuoc12) + trường khai báo TT 39.
@@ -46,6 +47,8 @@ Rules: answer "co"/"khong" only when a fact supports it and list those fact numb
 
 const mang = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : [x]);
 const chuoi = (x) => (typeof x === 'string' ? x : x == null ? '' : String(x));
+// Lời nhắc ghi "Vietnamese: …" để chỉ ngôn ngữ; mô hình đôi khi chép luôn tiền tố vào câu trả lời (lô 1 GPU): bỏ tiền tố đó.
+const boTienToNgonNgu = (x) => chuoi(x).replace(/^\s*(?:Vietnamese|Tiếng Việt|Vietnamese language)\s*[:：]\s*/i, '');
 /** Ghép các dòng theo thứ tự tới ngân sách ký tự; đụng trần thì DỪNG (không nhảy cóc), ghi số dòng còn lại. */
 export function catKhoi(dong, ngan) {
   const ra = []; let dai = 0; let i = 0;
@@ -125,8 +128,8 @@ export function chuanDocB(b) {
   const ra = {
     traLoi: mang(b.traLoi).filter((t) => t && typeof t === 'object').map((t) => ({ ma: chuoi(t.ma), cauHoi: chuoi(t.cauHoi), traLoi: chuoi(t.traLoi), duKien: mang(t.duKien).map(Number).filter(Number.isInteger) })),
     maVN: chuoi(b.maVN).replace(/\D/g, ''),
-    thieuDuKien: mang(b.thieuDuKien).map(chuoi).filter(Boolean),
-    nhomDeNham: mang(b.nhomDeNham).filter((n) => n && typeof n === 'object').map((n) => ({ cauLuatId: chuoi(n.cauLuatId), viSao: chuoi(n.viSao) })),
+    thieuDuKien: mang(b.thieuDuKien).map(boTienToNgonNgu).filter(Boolean),
+    nhomDeNham: mang(b.nhomDeNham).filter((n) => n && typeof n === 'object').map((n) => ({ cauLuatId: chuoi(n.cauLuatId), viSao: boTienToNgonNgu(n.viSao) })),
   };
   if (ra.maVN && ra.thieuDuKien.length) ra.canSoat = 'maVN-va-thieuDuKien';
   return ra;
@@ -164,10 +167,12 @@ if (laTepChinh(import.meta.url)) {
         const cau = lapCau(d.hs6, docA, dongTruoc);
         const coDong8 = cau.dongVN.some((x) => x.ma);
         // Không có dòng 8 số VN dưới HS6 (mã nước ngoài không có trong biểu VN): không gọi lượt B, ghi rõ để soát tay.
-        const rB = coDong8 ? await goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) }) : { chu: JSON.stringify({ traLoi: [], maVN: '', thieuDuKien: ['HS6 không có dòng 8 số trong biểu Việt Nam'], nhomDeNham: [] }) };
-        const docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null);
+        const goiB = () => goiMoHinh(d, { url, model, key, than: thanB(model, docA, cau, tc) });
+        let rB = coDong8 ? await goiB() : { chu: JSON.stringify({ traLoi: [], maVN: '', thieuDuKien: ['HS6 không có dòng 8 số trong biểu Việt Nam'], nhomDeNham: [] }) };
+        let docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null);
+        if (!docB && coDong8) { rB = await goiB(); docB = chuanDocB(rB.chu ? bocJson(rB.chu) : null); } // JSON hỏng: gọi lại lượt B đúng một lần
         dongRa = docB
-          ? { banGhi: { ...docA, ...docB, cau: { dongVN: cau.dongVN.filter((x) => x.ma).map((x) => x.ma), cauLuat: cau.cauLuat.map((c) => ({ id: c.id, nhom: c.nhom, khac: c.khac })) } } }
+          ? { banGhi: hauKiem({ ...docA, ...docB, cau: { dongVN: cau.dongVN.filter((x) => x.ma).map((x) => x.ma), cauLuat: cau.cauLuat.map((c) => ({ id: c.id, nhom: c.nhom, khac: c.khac })) } }) }
           : { loi: rB.loi || 'B:khong-boc-duoc-json', docA, tho: String(rB.chu || '').slice(0, 300) };
       }
       fs.writeSync(fd, JSON.stringify({ id: d.id, nguon: d.nguon, so: d.so, hs6: d.hs6, mo: model, loiNhac: PHIEN_BAN_LOI_NHAC_2, ms: Date.now() - bd, ...dongRa }) + '\n');
