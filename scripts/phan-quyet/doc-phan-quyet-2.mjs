@@ -47,6 +47,8 @@ Rules: answer "co"/"khong" only when a fact supports it and list those fact numb
 
 const mang = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : [x]);
 const chuoi = (x) => (typeof x === 'string' ? x : x == null ? '' : String(x));
+// Lời nhắc ghi "Vietnamese: …" để chỉ ngôn ngữ; mô hình đôi khi chép luôn tiền tố vào câu trả lời (lô 1 GPU): bỏ tiền tố đó.
+const boTienToNgonNgu = (x) => chuoi(x).replace(/^\s*(?:Vietnamese|Tiếng Việt|Vietnamese language)\s*[:：]\s*/i, '');
 /** Ghép các dòng theo thứ tự tới ngân sách ký tự; đụng trần thì DỪNG (không nhảy cóc), ghi số dòng còn lại. */
 export function catKhoi(dong, ngan) {
   const ra = []; let dai = 0; let i = 0;
@@ -126,8 +128,8 @@ export function chuanDocB(b) {
   const ra = {
     traLoi: mang(b.traLoi).filter((t) => t && typeof t === 'object').map((t) => ({ ma: chuoi(t.ma), cauHoi: chuoi(t.cauHoi), traLoi: chuoi(t.traLoi), duKien: mang(t.duKien).map(Number).filter(Number.isInteger) })),
     maVN: chuoi(b.maVN).replace(/\D/g, ''),
-    thieuDuKien: mang(b.thieuDuKien).map(chuoi).filter(Boolean),
-    nhomDeNham: mang(b.nhomDeNham).filter((n) => n && typeof n === 'object').map((n) => ({ cauLuatId: chuoi(n.cauLuatId), viSao: chuoi(n.viSao) })),
+    thieuDuKien: mang(b.thieuDuKien).map(boTienToNgonNgu).filter(Boolean),
+    nhomDeNham: mang(b.nhomDeNham).filter((n) => n && typeof n === 'object').map((n) => ({ cauLuatId: chuoi(n.cauLuatId), viSao: boTienToNgonNgu(n.viSao) })),
   };
   if (ra.maVN && ra.thieuDuKien.length) ra.canSoat = 'maVN-va-thieuDuKien';
   return ra;
