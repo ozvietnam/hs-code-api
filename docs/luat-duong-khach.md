@@ -47,7 +47,7 @@ flowchart TD
         EngineInit --> EngineLoop["lib/engine-loop.js (L3: Động cơ duy nhất)"]
         EngineLoop --> ReadSoTay["data/so-tay/ (Sổ tay nhóm 4 số - Lõi tất định)"]
         EngineLoop --> ReadPn6["data/ho-so/ranh-gioi/ (Sổ ranh giới phân nhóm 6 số (đã DUYET))"]
-        EngineLoop --> ReadTienLe["data/precedents.json (Tiền lệ (TB-TCHQ, tờ khai Oz, tiền lệ Trung Quốc))"]
+        EngineLoop --> ReadTienLe["data/precedents.json (Tiền lệ (TB-TCHQ, tờ khai Oz, tiền lệ Trung Quốc, phán quyết EBTI của EU))"]
         EngineLoop --> ReadChuGiai["data/explanatory-notes.json (Chú giải chương / nhóm đưa vào lập luận)"]
     end
 

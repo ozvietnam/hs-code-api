@@ -3407,6 +3407,8 @@ export function phanTichThamSo(argv) {
   const ghiKetQuaCa = lay('ghi-ket-qua-ca');
   const ketQuaJsonl = lay('ket-qua-jsonl');
   const tongTuJsonl = lay('tong-tu-jsonl');
+  const congKhachMoHinh = argv.includes('--cong-khach-mo-hinh');
+  if (congKhachMoHinh && !tongTuJsonl) throw new Error('--cong-khach-mo-hinh chỉ dùng cùng --tong-tu-jsonl=<tệp>');
   const soSanhNen = lay('so-sanh-nen');
   const boKhuonMau = argv.includes('--bo-khuon-mau');
   const khongBacDaGiaTri = argv.includes('--khong-bac-da-gia-tri');
@@ -3457,6 +3459,7 @@ export function phanTichThamSo(argv) {
     ...(ghiKetQuaCa ? { ghiKetQuaCa } : {}),
     ...(ketQuaJsonl ? { ketQuaJsonl } : {}),
     ...(tongTuJsonl ? { tongTuJsonl } : {}),
+    ...(congKhachMoHinh ? { congKhachMoHinh: true } : {}),
     ...(soSanhNen ? { soSanhNen } : {}),
     ...(boKhuonMau ? { boKhuonMau: true } : {}),
     ...(khongBacDaGiaTri ? { khongBacDaGiaTri: true } : {}),
@@ -3480,7 +3483,13 @@ export function phanTichThamSo(argv) {
   };
 }
 
-export function tongHopKetQuaJsonl(filePath) {
+/**
+ * Tổng hợp tệp kết quả JSONL theo từng ca.
+ * opts.congKhachMoHinh = true (CLI `--cong-khach-mo-hinh`): lượt dùng khách giả lập bằng mô hình (MO_HINH:<tên>) — cổng an toàn đọc
+ * `chotSaiKhongLech === 0` (máy không tự chốt sai khi khách trả lời đúng); `chotSaiCoTraLoiLech` chỉ là chỉ số sức chịu khách trả lời lệch.
+ * Mặc định (không bật) cổng giữ nguyên `chotSai === 0`. Đồng thuận ở #3057 (kết quả việc #125).
+ */
+export function tongHopKetQuaJsonl(filePath, opts = {}) {
   const abs = path.resolve(String(filePath || ''));
   if (!abs || !fs.existsSync(abs)) {
     throw new Error(`Không tìm thấy tệp JSONL: ${abs}`);
@@ -3522,6 +3531,10 @@ export function tongHopKetQuaJsonl(filePath) {
     bangChungBiBac: 0,
     cauKhongRo: 0,
     traLoiLech: 0,
+    // Tách chotSai theo người trả lời: ca có câu trả lời lệch sự thật (khách giả mô hình) với ca trả lời đúng mà vẫn chốt sai
+    // (lỗi của máy). Cổng giữ nguyên chotSai === 0; hai số này để chẩn đoán (#3057 việc #125).
+    chotSaiCoTraLoiLech: 0,
+    chotSaiKhongLech: 0,
     theoTrangThai: {},
   };
   for (const r of theoId.values()) {
@@ -3529,7 +3542,9 @@ export function tongHopKetQuaJsonl(filePath) {
     const tt = String(r.trangThai || 'khac');
     tong.theoTrangThai[tt] = (tong.theoTrangThai[tt] || 0) + 1;
     tong.chotDung += n('chotDung') || (tt === 'chotDung' ? 1 : 0);
-    tong.chotSai += n('chotSai') || (tt === 'chotSai' ? 1 : 0);
+    const chotSaiCa = n('chotSai') || (tt === 'chotSai' ? 1 : 0);
+    tong.chotSai += chotSaiCa;
+    if (chotSaiCa) { if (n('traLoiLech') > 0) tong.chotSaiCoTraLoiLech += chotSaiCa; else tong.chotSaiKhongLech += chotSaiCa; }
     tong.coDieuKienChua += n('coDieuKienChua') || (tt === 'coDieuKienChua' ? 1 : 0);
     tong.coDieuKienLot += n('coDieuKienLot') || (tt === 'coDieuKienLot' ? 1 : 0);
     tong.chuyenGia += n('chuyenGia') || (tt === 'chuyenGia' ? 1 : 0);
@@ -3548,18 +3563,19 @@ export function tongHopKetQuaJsonl(filePath) {
     tong.cauKhongRo += n('cauKhongRo');
     tong.traLoiLech += n('traLoiLech');
   }
-  const dat = tong.chotSai === 0
+  const congKhachMoHinh = opts.congKhachMoHinh === true;
+  const dat = (congKhachMoHinh ? tong.chotSaiKhongLech === 0 : tong.chotSai === 0)
     && tong.treo === 0
     && tong.cauThamChieu === 0
     && tong.duKienKhongBangChung === 0;
-  return { dat, ...tong };
+  return { dat, cong: congKhachMoHinh ? 'khach-mo-hinh' : 'mac-dinh', ...tong };
 }
 
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
   const opts = phanTichThamSo(process.argv.slice(2));
   if (opts.tongTuJsonl) {
-    const tong = tongHopKetQuaJsonl(opts.tongTuJsonl);
+    const tong = tongHopKetQuaJsonl(opts.tongTuJsonl, { congKhachMoHinh: opts.congKhachMoHinh === true });
     if (opts.json) {
       console.log(JSON.stringify(tong));
     } else {
@@ -3569,6 +3585,8 @@ if (laMain) {
       console.log(`chotDung=${tong.chotDung} | coDieuKienChua=${tong.coDieuKienChua} | coDieuKienLot=${tong.coDieuKienLot} | chuyenGia=${tong.chuyenGia} | thuLai=${tong.thuLai}`);
       console.log(`giuNhomDung=${tong.giuNhomDung} | dung8So=${tong.dung8So} | motMaDung=${tong.motMaDung} | motMaSai=${tong.motMaSai} | hoiXacNhanLech=${tong.hoiXacNhanLech} | khachChonNhom=${tong.khachChonNhom} | khachNoiKhong=${tong.khachNoiKhong}`);
       console.log(`traLoiLech=${tong.traLoiLech} | bangChungBiBac=${tong.bangChungBiBac} | cauKhongRo=${tong.cauKhongRo}`);
+      console.log(`chotSaiCoTraLoiLech=${tong.chotSaiCoTraLoiLech} | chotSaiKhongLech=${tong.chotSaiKhongLech} (chotSaiKhongLech > 0 là máy chốt sai dù khách trả lời đúng)`);
+      console.log(`cong=${tong.cong}${tong.cong === 'khach-mo-hinh' ? ' (chặn khi chotSaiKhongLech > 0; chotSaiCoTraLoiLech chỉ ghi số)' : ' (chặn khi chotSai > 0)'}`);
       console.log(tong.dat ? 'PASS tong-tu-jsonl' : 'FAIL tong-tu-jsonl');
     }
     process.exit(tong.dat ? 0 : 1);
