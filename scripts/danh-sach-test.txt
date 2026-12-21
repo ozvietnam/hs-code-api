@@ -148,6 +148,7 @@ node scripts/test-engine-loop-gon.mjs
 node scripts/test-mic-lookup.mjs
 node scripts/test-mic-hs-map.mjs
 node scripts/test-mic-signal-guard.mjs
+node scripts/test-ten-en-dong8.mjs
 node scripts/test-ml-log-signal-mic.mjs
 node scripts/test-llm-step-profile.mjs
 node scripts/test-llm-timeout-theo-buoc.mjs
@@ -188,6 +189,7 @@ node scripts/bench-may-nghi.mjs
 node scripts/test-hs-tree.mjs
 node scripts/test-hs-tree-tang.mjs
 node scripts/test-hs-tree-trong-suot.mjs
+node scripts/test-ca-tuong-tu.mjs
 node scripts/test-hs-tree-sources.mjs
 node scripts/test-nguon-loai.mjs
 node scripts/test-bieu-thue.mjs
@@ -228,6 +230,7 @@ node scripts/test-phai-doc.mjs
 node scripts/test-chu-giai-goc.mjs
 node scripts/test-chapter-declaration-fields.mjs
 node scripts/test-declaration-group-853650.mjs
+node scripts/test-engine-loop-ca-tuong-tu.mjs
 node scripts/test-b1b-web.mjs
 node scripts/test-a3-early-exit-loa-coc.mjs
 node scripts/test-a3-early-exit-led-e27.mjs
@@ -248,6 +251,7 @@ node scripts/test-classify-cache.mjs
 node scripts/test-classify-cache-chat.mjs
 node scripts/test-hop-dong-ket-qua.mjs
 node scripts/test-kho-dinh-danh.mjs
+node scripts/test-cross-do.mjs
 node scripts/test-llm-cost.mjs
 node scripts/test-cong-ranh-gioi.mjs
 node scripts/test-bo-phan-khong-anh-em.mjs
@@ -318,9 +322,11 @@ node scripts/luat-goc/phan-test.mjs
 node scripts/luat-goc/cau-test.mjs
 node scripts/luat-goc/tom-tat-test.mjs
 node scripts/luat-goc/tom-tat.mjs --kiem
+node scripts/test-hau-kiem-doc-phan-quyet.mjs
 node scripts/luat-goc/nghia-test.mjs
 node scripts/luat-goc/nghia.mjs --kiem
 node scripts/test-ho-so-ma.mjs
+node scripts/test-cross-en-du-lieu.mjs
 node scripts/test-ho-so-ma-goi-duyet.mjs
 node scripts/test-tach-ho-so-ma.mjs
 node scripts/test-ho-so-ma-tra.mjs
@@ -357,6 +363,7 @@ node scripts/test-cau-hoi-cho-khach.mjs
 node scripts/test-cuon-chieu-v1.mjs
 node scripts/test-import-customs-danh-muc.mjs
 node scripts/test-kho-dap-an.mjs
+node scripts/test-chon-lo-mau-trinh.mjs
 node scripts/test-loai-tru-nhom.mjs
 node scripts/test-phan-biet-vat-lieu-t2.mjs
 node scripts/test-gd2-toc-do-parity.mjs
@@ -397,6 +404,7 @@ node scripts/test-pha0-mui-gio-cache.mjs
 node scripts/test-hs-pack-v2.mjs
 node scripts/test-2700-cau-hoi-bam-san-pham.mjs
 node scripts/test-2701-bo-qua-cache-ncc.mjs
+node scripts/test-cross-loc.mjs
 node scripts/test-2713-health-minimax-429.mjs
 node scripts/test-cong-van-tay-so-tay.mjs
 node scripts/test-tri-thuc-ngu-dem.mjs
@@ -419,6 +427,7 @@ node scripts/kiem-hop-dong-s8-cua-hop-nhat-cau-hoi.mjs
 node scripts/test-cua-cau-hoi.mjs
 node scripts/kiem-hop-dong-s9-ghep-chuoi.mjs
 node scripts/test-ghep-chuoi.mjs
+node scripts/test-ghep-chuoi-g14.mjs
 node scripts/test-noi-ghep-chuoi.mjs
 node scripts/kiem-thuc-thi-s6-bao-ve-ecus-ktstq.mjs
 node scripts/test-bong-tri-thuc-e-a.mjs
@@ -497,3 +506,9 @@ node scripts/test-3114-khuon-mau-soi-truc.mjs
 node scripts/test-3116-chang-cuoi.mjs
 node scripts/test-3145-ecus-khong-bia-xuat-xu.mjs
 node scripts/test-3144-bang-trang-thai-phan-loai.mjs
+node scripts/test-do-hoi-thoai-mo-hinh.mjs
+node scripts/test-ebti-loc.mjs
+node scripts/test-doc-phan-quyet.mjs
+node scripts/test-cau-luat-vn.mjs
+node scripts/test-doc-phan-quyet-2.mjs
+node scripts/test-comtrade-thu-vien.mjs

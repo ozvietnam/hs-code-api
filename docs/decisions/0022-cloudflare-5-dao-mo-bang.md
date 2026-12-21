@@ -32,3 +32,15 @@
 
 - Trạm `.131` nạp và triển khai sống theo phiếu 09/12, từ gói đóng mới trên `main`, dừng ở `BONG_5_DAO`.
 - #3122 sửa đích: chặng 3 vào Đạo 4 thay vì Đạo 6, theo ba bước (a), (b), (c) ở mục 3; việc nhiều tuần.
+
+## Cập nhật 16/12/2026: não giữ ở nhà lâu dài (CEO quyết)
+
+Số đo khi làm mục 3 (#3153, #3154, #3155, #3156, #3160):
+
+- Phễu, chữ luật, hồ sơ chữ và tám mô-đun đọc tệp trong lượt chạy được từ gói 5 Đạo, kết quả trùng nhà trên `1.692` ca.
+- CPU một lượt não ở Cửa: trung vị `47` đến `54` ms, lượt đầu của isolate lạnh `6` đến `7` giây (#3156): cần gói trả phí.
+- **Bộ nhớ riêng của não khoảng `420` MB** khi chạy đường khách thật (#3160, `kiem-nao-khong-dia.mjs --cho-dia`), trong khi trần Worker là `128` MB ở cả gói miễn phí lẫn trả phí. Chặn `data/` thì não không nạp được (dừng ở `data-cache.js` đọc `tax.json`). Phần lớn: kho luật `ghim-toa-do` khoảng `49` MB, từ điển Bước 0 khoảng `60` MB, nạp mô-đun (biểu thuế, chú giải, tiền lệ) khoảng `59` MB, sổ tay và bản đồ nhóm.
+
+**Quyết định của CEO (16/12):** não (chặng 3: đi bậc, câu hỏi, luật dừng) **ở máy nhà `.120` lâu dài**. Cloudflare làm cửa đón khách và chạy 5 Đạo (Bước 0, chỉ mục, đồ thị, chữ luật, thuế); lượt hội thoại đi qua Cửa về `.120` như bảng định tuyến hiện có. Không làm phần thu nhỏ não để nhét vào Worker. Mục 3(c) và mục 4 thôi áp dụng: **không mua gói Workers trả phí** cho việc này. Nếu sau này cần trả phí vì lý do khác thì mua trên tài khoản Cloudflare chính của CEO (CEO chốt 16/12), không trên các tài khoản của 5 Đạo.
+
+Các phần đã làm vẫn giữ giá trị: `lib/kho-tep.js` và các gói `d2_chi_muc` (`hs:`), `d4_goi` (`tep:`) dùng được cho 5 Đạo và cho đo đạc; `kiem-nao-khong-dia.mjs` là cổng đo nếu có ngày xét lại.
