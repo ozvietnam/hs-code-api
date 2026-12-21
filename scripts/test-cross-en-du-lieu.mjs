@@ -64,7 +64,9 @@ const MAU_LOT = {
   tenTruocChucCanBo: /\b[A-Z][a-z'’-]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+,\s+(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist/,
 };
 // Có dấu phẩy trước mã bang ("Melville, NY 11747"); không bắt số model "MT 10026" (N004780).
-const RE_ZIP = new RegExp(`,\\s*(?:${MA_BANG})\\.?,? \\d{5}(?:-\\d{4})?\\b`);
+const TEN_BANG = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Puerto Rico';
+// mac-agy soát #3200: bang viết đủ + ZIP ("Novato, California 94949-5883", H047256) cũng là địa chỉ.
+const RE_ZIP = new RegExp(`,\\s*(?:${MA_BANG}|${TEN_BANG})\\.?,? \\d{5}(?:-\\d{4})?\\b`);
 
 ca('0 mẫu lọt: thư điện tử, danh xưng + tên, điện thoại, tên cán bộ, tên bên xin sau "behalf of" / "your client"', () => {
   const dem = {}; const vd = {};
@@ -86,7 +88,7 @@ const MAU_TIEU_DE = {
   danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
   thuMo: /\bDear\b|In your (?:letter|request)/,
   tenCuoi: /\[(?:tên|bên xin)\]\s*$|[a-z]RE\s+The tariff/,
-  khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd)\b|\bATTN\b|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/,
+  khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd|Ltd|LTD)\b|ATTN\b|(?<=[a-z])Attn(?![a-z])|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/, // "Pets International LTD" (H046775), "setsATTN" (H179479)
   diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
 };
 ca('tiêu đề: 0 khối người nhận (danh xưng, tên đã che, Dear / In your letter, địa chỉ mã bang + ZIP)', () => {
