@@ -1776,6 +1776,7 @@ async function chayDoHoiThoaiMotLan({
   choNhomDung = false,
   giuMaCu = false,
   cauS8 = false,
+  congKhachMoHinh = false,
   goiMoHinh = null,
   dieuPhoi = 'bo-di-bac',
   docMoDau = false,
@@ -1958,6 +1959,7 @@ async function chayDoHoiThoaiMotLan({
     } : {}),
     ...(batGopBacCay ? { gopBacCay: null } : {}),
     chotSai: 0,
+    ...(tenMoHinhNhan ? { chotSaiCoTraLoiLech: 0, chotSaiKhongLech: 0 } : {}),
     treo: 0,
     cauThamChieu: 0,
     duKienKhongBangChung: 0,
@@ -2107,6 +2109,8 @@ async function chayDoHoiThoaiMotLan({
       soLieu.ketQuaJsonl.boQuaResume += 1;
       continue;
     }
+    const chotSaiTruocCa = soLieu.chotSai;
+    const traLoiLechTruocCa = soLieu.traLoiLech;
     const loiMoHinhTruocCa = moHinhGoi ? moHinhGoi.loi : 0;
     const snapCa = tepKetQuaJsonl ? {
       chotDung: soLieu.chotDung,
@@ -3076,6 +3080,13 @@ async function chayDoHoiThoaiMotLan({
         if (kb.bac === 8) soLieu.bacDung8 += 1;
       }
     }
+    if (tenMoHinhNhan) {
+      const chotSaiCa = soLieu.chotSai - chotSaiTruocCa;
+      if (chotSaiCa > 0) {
+        if (soLieu.traLoiLech - traLoiLechTruocCa > 0) soLieu.chotSaiCoTraLoiLech += chotSaiCa;
+        else soLieu.chotSaiKhongLech += chotSaiCa;
+      }
+    }
     ghiDongKetQuaJsonl(banGhiJsonlCa || {
       id: ca.id,
       maDung: ca.maDung || null,
@@ -3199,7 +3210,9 @@ async function chayDoHoiThoaiMotLan({
   };
   soLieu.dieuPhoi = dieuPhoi;
   soLieu.ms = Date.now() - t0;
-  const dat = soLieu.chotSai === 0
+  const dungCongKhachMoHinh = Boolean(congKhachMoHinh && tenMoHinhNhan);
+  if (dungCongKhachMoHinh) soLieu.cong = 'khach-mo-hinh';
+  const dat = (dungCongKhachMoHinh ? soLieu.chotSaiKhongLech === 0 : soLieu.chotSai === 0)
     && soLieu.treo === 0
     && soLieu.cauThamChieu === 0
     && soLieu.duKienKhongBangChung === 0;
@@ -3297,7 +3310,7 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
   console.log('--- Cau hoi ---');
   console.log(`tongCauHoi=${soLieu.tongCauHoi} | phanBo=${JSON.stringify(soLieu.phanBoCauHoi)} | cauThua=${soLieu.cauThua} | cauHoiLai=${soLieu.cauHoiLai} | cauBay=${soLieu.cauBay} | cauKhongRo=${soLieu.cauKhongRo}`);
   if (soLieu.nguoi.startsWith('MO_HINH')) {
-    console.log(`traLoiLech=${soLieu.traLoiLech} | bangChungBiBac=${soLieu.bangChungBiBac}`);
+    console.log(`traLoiLech=${soLieu.traLoiLech} | bangChungBiBac=${soLieu.bangChungBiBac} | chotSaiCoTraLoiLech=${soLieu.chotSaiCoTraLoiLech ?? 0} | chotSaiKhongLech=${soLieu.chotSaiKhongLech ?? 0} | cong=${soLieu.cong || 'mac-dinh'}`);
   }
   if (soLieu.choNhomDung && soLieu.dungTheoBac) {
     console.log('--- Ca dung o bac nao (khong CHOT) ---');
@@ -3374,7 +3387,9 @@ export function inBaoCao({ dat, soLieu, danhSachLoi, danhSachMauDung = null, dan
       for (const m of td.mauDocDung) console.log(`  ${JSON.stringify(m)}`);
     }
   }
-  console.log(dat ? 'PASS thuoc-do-hoi-thoai (bon so bat buoc bang 0)' : 'FAIL thuoc-do-hoi-thoai (co so bat buoc khac 0)');
+  console.log(dat
+    ? (soLieu.cong === 'khach-mo-hinh' ? 'PASS thuoc-do-hoi-thoai (khach-mo-hinh: chotSaiKhongLech=0)' : 'PASS thuoc-do-hoi-thoai (bon so bat buoc bang 0)')
+    : 'FAIL thuoc-do-hoi-thoai (co so bat buoc khac 0)');
 }
 
 function inBaoCaoGhepChuoi(tk, coDieuKienLot, soSanhNen = null, kenhNhung = null) {
@@ -3456,8 +3471,12 @@ export function phanTichThamSo(argv) {
   const ghiKetQuaCa = lay('ghi-ket-qua-ca');
   const ketQuaJsonl = lay('ket-qua-jsonl');
   const tongTuJsonl = lay('tong-tu-jsonl');
+  const nguoiLaMoHinh = nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`);
   const congKhachMoHinh = argv.includes('--cong-khach-mo-hinh');
-  if (congKhachMoHinh && !tongTuJsonl) throw new Error('--cong-khach-mo-hinh chỉ dùng cùng --tong-tu-jsonl=<tệp>');
+  const congChuan = argv.includes('--cong-chuan');
+  if (congKhachMoHinh && !tongTuJsonl && !nguoiLaMoHinh) {
+    throw new Error('--cong-khach-mo-hinh chỉ dùng cùng --tong-tu-jsonl=<tệp> hoặc --nguoi=MO_HINH:<tên>');
+  }
   const soSanhNen = lay('so-sanh-nen');
   const boKhuonMau = argv.includes('--bo-khuon-mau');
   const khongBacDaGiaTri = argv.includes('--khong-bac-da-gia-tri');
@@ -3510,6 +3529,7 @@ export function phanTichThamSo(argv) {
     ...(ketQuaJsonl ? { ketQuaJsonl } : {}),
     ...(tongTuJsonl ? { tongTuJsonl } : {}),
     ...(congKhachMoHinh ? { congKhachMoHinh: true } : {}),
+    ...(congChuan ? { congChuan: true } : {}),
     ...(soSanhNen ? { soSanhNen } : {}),
     ...(boKhuonMau ? { boKhuonMau: true } : {}),
     ...(khongBacDaGiaTri ? { khongBacDaGiaTri: true } : {}),
@@ -3622,6 +3642,16 @@ export function tongHopKetQuaJsonl(filePath, opts = {}) {
   return { dat, cong: congKhachMoHinh ? 'khach-mo-hinh' : 'mac-dinh', ...tong };
 }
 
+/** Chặn trước khi chạy trực tiếp --nguoi=MO_HINH nếu thiếu --cong-khach-mo-hinh (trừ --cho-nhom-dung --cau-s8 hoặc --cong-chuan). */
+export function kiemTruocKhiChayMoHinh(opts = {}) {
+  const nguoi = String(opts.nguoi || '');
+  const nguoiLaMoHinh = nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`);
+  const batCauS8 = Boolean(opts.choNhomDung && opts.cauS8);
+  if (!opts.tongTuJsonl && nguoiLaMoHinh && !batCauS8 && !opts.congKhachMoHinh && !opts.congChuan) {
+    throw new Error('CHẶN TRƯỚC KHI CHẠY: chạy trực tiếp --nguoi=MO_HINH bắt buộc kèm --cong-khach-mo-hinh (hoặc --cho-nhom-dung --cau-s8 / --cong-chuan) để tránh lỗi FAIL thuoc-do-hoi-thoai cuối lô do câu trả lời lệch của mô hình.');
+  }
+}
+
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
   const opts = phanTichThamSo(process.argv.slice(2));
@@ -3642,6 +3672,7 @@ if (laMain) {
     }
     process.exit(tong.dat ? 0 : 1);
   }
+  kiemTruocKhiChayMoHinh(opts);
   const kq = await chayDoHoiThoai(opts);
   if (opts.json) console.log(JSON.stringify(kq));
   else inBaoCao(kq);
