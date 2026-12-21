@@ -306,11 +306,58 @@ function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
   };
 }
 
+const RE_MO_TA_CAT_KHUC = /^-\s*(?:Thành phần|Cơ chế|Công dụng)/iu;
+
+function chuanSoTb(v) {
+  return String(v || '').trim().replace(/\s+/g, '').toUpperCase();
+}
+
+function diemBanGhiTienLe(it) {
+  const ten = String(it?.productName || '').trim();
+  let diem = 0;
+  if (ten && !RE_MO_TA_CAT_KHUC.test(ten)) diem += 1000;
+  if (it?.girRule) diem += 100;
+  if (it?.issuedDate) diem += 10;
+  diem += Math.min(9, Math.floor((ten.length + String(it?.technicalSpec || '').length) / 200));
+  return diem;
+}
+
+/**
+ * #2791 Mục 3c: Khử trùng bản ghi tiền lệ có cùng số hiệu `tbTchqNumber` khi trả qua endpoint `/api/precedents`,
+ * ưu tiên giữ bản ghi có mô tả đầy đủ hơn (tránh giữ đoạn cắt khúc `- Thành phần...`) mà không biến đổi kho gốc.
+ */
+function khuTrungTienLeTheoSoHieu(list, { theoTuMa = false } = {}) {
+  const arr = Array.isArray(list) ? list : [];
+  if (arr.length <= 1) return arr;
+  const viTriTheoKhoa = new Map();
+  const kq = [];
+  for (const it of arr) {
+    const tbNorm = chuanSoTb(it?.tbTchqNumber);
+    if (!tbNorm) {
+      kq.push(it);
+      continue;
+    }
+    const key = theoTuMa ? `${String(it?.tuMa || '').replace(/\D/g, '')}|${tbNorm}` : tbNorm;
+    const diemMoi = diemBanGhiTienLe(it);
+    if (!viTriTheoKhoa.has(key)) {
+      viTriTheoKhoa.set(key, { idx: kq.length, diem: diemMoi });
+      kq.push(it);
+    } else {
+      const cu = viTriTheoKhoa.get(key);
+      if (diemMoi > cu.diem) {
+        kq[cu.idx] = it;
+        cu.diem = diemMoi;
+      }
+    }
+  }
+  return kq;
+}
+
 /**
  * #2794 Mục 3: Cảnh báo phân tán tiền lệ khác mã 8 số trong cùng phân nhóm 6 số.
  */
 function tomTatMaTienLe8So(hs8) {
-  const ds = Array.isArray(precedentsData[hs8]) ? precedentsData[hs8] : [];
+  const ds = khuTrungTienLeTheoSoHieu(Array.isArray(precedentsData[hs8]) ? precedentsData[hs8] : []);
   return {
     hsCode: hs8,
     tenVi: taxData[hs8]?.vn || null,
@@ -605,7 +652,10 @@ module.exports = async function handler(req, res) {
             ...(hsRaw.length === 6 ? { coTienLeKhacMaCungPhanNhom: false } : {}),
           });
         }
-        const items = matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k })));
+        const items = khuTrungTienLeTheoSoHieu(
+          matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k }))),
+          { theoTuMa: true },
+        );
         return res.status(200).json({
           found: true,
           hsCode: hsRaw,
@@ -620,7 +670,7 @@ module.exports = async function handler(req, res) {
         });
       }
       const hsCode = normalizeHs(hs);
-      const items = precedentsData[hsCode] || [];
+      const items = khuTrungTienLeTheoSoHieu(precedentsData[hsCode] || []);
       const laMa8So = hsRaw.length === 8;
       const khacMa8 = laMa8So ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
       if (items.length === 0) {

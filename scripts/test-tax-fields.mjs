@@ -636,6 +636,46 @@ try {
         && !(rTaxNew._j?.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18'),
       rTaxNew._j?.usedMachineryPolicy,
     );
+
+    const { suyDienTinhTrangMayQuaSuDungTuTen } = require('../lib/policy-procedures.js');
+    check(
+      '#3067 mục 5 / fb-3067-05 suyDienTinhTrangMayQuaSuDungTuTen: bắt cụm đã qua sử dụng / second-hand và chặn bẫy phủ định',
+      suyDienTinhTrangMayQuaSuDungTuTen('trạm nghiền đá di động trên rơ moóc đã qua sử dụng') === 'used'
+        && suyDienTinhTrangMayQuaSuDungTuTen('may nghien da qua su dung') === 'used'
+        && suyDienTinhTrangMayQuaSuDungTuTen('Hydraulic press second-hand') === 'used'
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền đá mới chưa qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền không phải đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('củ sạc điện thoại 5V') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('dụng cụ cầm tay bằng thép') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('đá qua xử lý nhiệt') === null,
+    );
+
+    const rFb3067 = buildTaxLookup('84742019', {
+      origin: 'CN',
+      name: 'trạm nghiền đá di động trên rơ moóc đã qua sử dụng',
+    });
+    const rCh73Used = buildTaxLookup('73079910', {
+      origin: 'CN',
+      name: 'ống thép đã qua sử dụng',
+    });
+    const rCh73Plain = buildTaxLookup('73079910', { origin: 'CN' });
+    const rExplicitNewWins = buildTaxLookup('84742019', {
+      origin: 'CN',
+      condition: 'new',
+      name: 'trạm nghiền đá đã qua sử dụng',
+    });
+    check(
+      '#3067 mục 5 (fb-3067-05): buildTaxLookup tự bắt "đã qua sử dụng" trong name Chương 84, giữ nguyên Chương 73 và ưu tiên condition=new tường minh',
+      rFb3067.usedMachineryPolicy?.applicable === true
+        && (rFb3067.vanBanQuanLy || []).includes('18/2019/QĐ-TTg')
+        && (rFb3067.vanBanQuanLy || []).includes('02/2026/QĐ-TTg')
+        && (rFb3067.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18')
+        && JSON.stringify(rCh73Used.policyLines || []) === JSON.stringify(rCh73Plain.policyLines || [])
+        && rCh73Used.usedMachineryPolicy === undefined
+        && rExplicitNewWins.usedMachineryPolicy?.condition === 'new'
+        && rExplicitNewWins.usedMachineryPolicy?.applicable === false,
+      { fbPolicyLevel: rFb3067.policyLevel, fbDocs: rFb3067.vanBanQuanLy, ch73: rCh73Used.usedMachineryPolicy },
+    );
   }
 } finally {
   llmTier.callLLMJson = origCallLLMJson;

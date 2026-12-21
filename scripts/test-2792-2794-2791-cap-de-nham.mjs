@@ -466,5 +466,30 @@ check('Pillar 1 đối chiếu đại diện 30064010 đã chuyển 39069090 san
   conflicts['30064010']?.confusedWith?.includes('39069099') && !conflicts['30064010']?.confusedWith?.includes('39069090'),
   JSON.stringify(conflicts['30064010']?.confusedWith));
 
+// 11. #2791 (Mục 3c / fb-2791-05): /api/precedents?hs=84123100 khử trùng số hiệu 504/TB-TCHQ, ưu tiên bản mô tả đầy đủ và giữ kho gốc nguyên vẹn
+{
+  const { precedentsData } = require(path.join(ROOT, 'lib', 'data.js'));
+  const r8412 = await callDataset({ resource: 'precedents', hs: '84123100' });
+  const items8412 = Array.isArray(r8412.body.items) ? r8412.body.items : [];
+  const tbs8412 = items8412.map((x) => String(x.tbTchqNumber || '').trim().toUpperCase()).filter(Boolean);
+  const ban504 = items8412.find((x) => String(x.tbTchqNumber || '').toUpperCase() === '504/TB-TCHQ');
+  check('#2791 (fb-2791-05): /api/precedents?hs=84123100 không lặp 504/TB-TCHQ, giữ đủ 504 & 757, ưu tiên bản mô tả Air cylinder và không mutate kho gốc',
+    r8412.status === 200
+      && r8412.body.found === true
+      && items8412.length === 2
+      && r8412.body.total === 2
+      && new Set(tbs8412).size === tbs8412.length
+      && Boolean(ban504 && /Air cylinder/i.test(ban504.productName || ''))
+      && Array.isArray(precedentsData['84123100'])
+      && precedentsData['84123100'].length === 3,
+    JSON.stringify({ total: r8412.body.total, tbs8412, ban504Name: ban504?.productName?.slice(0, 60), rawLen: precedentsData['84123100']?.length }));
+
+  const r84126 = await callDataset({ resource: 'precedents', hs: '841231' });
+  const tbs84126 = (r84126.body.items || []).map((x) => `${x.tuMa}|${String(x.tbTchqNumber || '').trim().toUpperCase()}`);
+  check('#2791 (fb-2791-05): tiền tố 6 số /api/precedents?hs=841231 cũng khử trùng cùng tuMa + số hiệu TB',
+    r84126.status === 200 && r84126.body.found === true && new Set(tbs84126).size === tbs84126.length,
+    JSON.stringify(tbs84126));
+}
+
 console.log(`\ntest-2792-2794-2791-cap-de-nham: ${passed}/${passed + failed} ca dat`);
 if (failed > 0) process.exit(1);
