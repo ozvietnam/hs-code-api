@@ -171,6 +171,15 @@ assert(
   'trang chủ có link rel=alternate tới llms.txt',
   /rel="alternate"[^>]+href="\/llms\.txt"/i.test(homepage) || /href="\/llms\.txt"[^>]+rel="alternate"/i.test(homepage),
 );
+assert(
+  'trang chủ .table-wrap có overflow-x: auto và max-width: 100% chống tràn ngang di động (#HSCODE-CA123-P2-01)',
+  /\.table-wrap\s*\{[^}]*overflow-x:\s*auto[^}]*max-width:\s*100%/i.test(homepage)
+    || /\.table-wrap\s*\{[^}]*max-width:\s*100%[^}]*overflow-x:\s*auto/i.test(homepage),
+);
+assert(
+  'các lưới trang chủ chặn phình min-width: 0 cho phần tử con',
+  /\.bench-grid\s*>\s*\*,\s*\.lk-grid\s*>\s*\*,\s*\.fb-grid\s*>\s*\*\s*\{\s*min-width:\s*0;?\s*\}/i.test(homepage),
+);
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
