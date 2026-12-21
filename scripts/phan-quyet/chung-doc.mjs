@@ -57,3 +57,17 @@ export function ganDungNgay(fd, demDangDo = () => 0) {
   process.once('SIGTERM', () => xinDung('SIGTERM'));
   process.once('SIGINT', () => xinDung('SIGINT'));
 }
+
+/** Phân tích cờ CLI `--khoa[=giaTri]` (mặc định `true` khi chỉ truyền `--khoa`). */
+export function docCoCli(argv = process.argv.slice(2)) {
+  const ra = {};
+  for (const a of argv) {
+    const m = /^--([^=]+)(?:=(.*))?$/.exec(a);
+    if (m) ra[m[1]] = m[2] ?? true;
+    else ra[a] = true;
+  }
+  return ra;
+}
+
+/** Đọc giá trị boolean từ cờ CLI (`--bin`, `--bin=true`, `--bin=1` -> true; `--bin=false`, `--bin=0` -> false). */
+export const laCoBat = (v) => v === true || v === '1' || String(v).toLowerCase() === 'true';
