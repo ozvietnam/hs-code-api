@@ -12,7 +12,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { chayDoHoiThoai, docCauHinhMoHinh9Router, inBaoCao, phanTichThamSo, taoGoiMoHinhMacDinh, tongHopKetQuaJsonl } from './do-hoi-thoai.mjs';
+import { chayDoHoiThoai, congTraLoiLechMoHinh, docCauHinhMoHinh9Router, inBaoCao, phanTichThamSo, taoGoiMoHinhMacDinh, tongHopKetQuaJsonl } from './do-hoi-thoai.mjs';
 
 const ENV_KEYS = [
   'OZ_GPU_URL', 'OZ_GPU_MODEL', 'OZ_GPU_KEY', 'OZ_GPU_API_KEY',
@@ -383,6 +383,111 @@ await test('9. tong-tu-jsonl tach chotSai: ca co tra loi lech (khach gia mo hinh
   }
 });
 
+await test('9b. Chan truoc khi chay --nguoi=MO_HINH thieu --cong-khach-mo-hinh va ho tro --cong-khach-mo-hinh chay truc tiep', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { kiemTruocKhiChayMoHinh } = await import('./do-hoi-thoai.mjs');
+  const saved = luuEnv();
+  let calls = 0;
+  const srv = http.createServer((req, res) => {
+    calls += 1;
+    res.writeHead(500);
+    res.end('{}');
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  try {
+    const { port } = srv.address();
+    assert.throws(
+      () => kiemTruocKhiChayMoHinh(phanTichThamSo(['--nguoi=MO_HINH:qwen3.5:9b', '--bo=thu-sach-hai-phan'])),
+      /CHẶN TRƯỚC KHI CHẠY/,
+    );
+    assert.throws(
+      () => kiemTruocKhiChayMoHinh(phanTichThamSo(['--nguoi=MO_HINH:qwen3.5:9b', '--cau-s8'])),
+      /CHẶN TRƯỚC KHI CHẠY/,
+      '--cau-s8 thieu --cho-nhom-dung khong co tac dung nen van phai bi chan',
+    );
+    assert.equal(phanTichThamSo(['--nguoi=MO_HINH:qwen3.5:9b', '--cong-khach-mo-hinh']).congKhachMoHinh, true);
+    assert.equal(phanTichThamSo(['--nguoi=MO_HINH:qwen3.5:9b', '--cong-chuan']).congChuan, true);
+    assert.doesNotThrow(() => kiemTruocKhiChayMoHinh(phanTichThamSo(['--nguoi=MO_HINH:qwen3.5:9b', '--cho-nhom-dung', '--cau-s8'])));
+    assert.throws(
+      () => phanTichThamSo(['--nguoi=IM_LANG', '--cong-khach-mo-hinh']),
+      /chỉ dùng cùng --tong-tu-jsonl/,
+    );
+
+    xoaEnv();
+    process.env.OZ_GPU_URL = `http://127.0.0.1:${port}`;
+    process.env.OZ_GPU_MODEL = 'qwen3.5:9b';
+    let exit1ThieuCong = false;
+    try {
+      execFileSync(process.execPath, ['scripts/do-hoi-thoai.mjs', '--nguoi=MO_HINH:qwen3.5:9b', '--gioi-han=1'], {
+        encoding: 'utf8',
+        stdio: 'pipe',
+      });
+    } catch (e) {
+      exit1ThieuCong = e.status === 1 && String(e.stderr || '').includes('CHẶN TRƯỚC KHI CHẠY');
+    }
+    assert.equal(exit1ThieuCong, true, 'CLI MO_HINH thieu --cong-khach-mo-hinh phai thoat ma 1 ngay truoc khi goi mo hinh');
+    assert.equal(calls, 0, 'tuyet doi khong duoc goi HTTP toi mo hinh khi bi chan truoc khi chay');
+
+    const goiChonNhanhDau = async (msgs) => {
+      const u = JSON.parse(msgs.find((x) => x.role === 'user').content);
+      const q = (u.cauHoi || [])[0];
+      const opt = q?.luaChon?.find((o) => o.value !== 'KHONG_RO');
+      return JSON.stringify({
+        traLoi: q && opt ? [{ khoa: q.khoa, giaTri: opt.value, trich: (u.hoSoThat || '').slice(0, 12) }] : [],
+      });
+    };
+
+    const kMacDinh = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      buoc: 1,
+      gioiHan: 1,
+      choNhomDung: true,
+      cauS8: true,
+      nguoi: 'MO_HINH:mock',
+      goiMoHinh: goiChonNhanhDau,
+    });
+    assert.equal(kMacDinh.soLieu.chotSai, 1);
+    assert.equal(kMacDinh.soLieu.chotSaiCoTraLoiLech, 1);
+    assert.equal(kMacDinh.soLieu.chotSaiKhongLech, 0);
+    assert.equal(kMacDinh.dat, false, 'khong bat --cong-khach-mo-hinh: chotSai=1 lam dat=false');
+
+    const kCongKhach = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      buoc: 1,
+      gioiHan: 1,
+      choNhomDung: true,
+      cauS8: true,
+      nguoi: 'MO_HINH:mock',
+      congKhachMoHinh: true,
+      goiMoHinh: goiChonNhanhDau,
+    });
+    assert.equal(kCongKhach.soLieu.chotSai, 1);
+    assert.equal(kCongKhach.soLieu.chotSaiCoTraLoiLech, 1);
+    assert.equal(kCongKhach.soLieu.chotSaiKhongLech, 0);
+    assert.equal(kCongKhach.soLieu.cong, 'khach-mo-hinh');
+    assert.equal(kCongKhach.dat, true, '--cong-khach-mo-hinh voi chotSaiKhongLech=0 phai dat=true');
+
+    const dongIn = [];
+    const origLog = console.log;
+    console.log = (...a) => dongIn.push(a.join(' '));
+    try { inBaoCao(kCongKhach); } finally { console.log = origLog; }
+    assert.ok(dongIn.some((l) => l.includes('chotSaiCoTraLoiLech=1') && l.includes('cong=khach-mo-hinh')));
+    assert.ok(dongIn.some((l) => l.startsWith('PASS thuoc-do-hoi-thoai')));
+
+    const kImLang = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      buoc: 1,
+      gioiHan: 1,
+      nguoi: 'IM_LANG',
+      congKhachMoHinh: true,
+    });
+    assert.equal(kImLang.soLieu.cong, undefined, 'IM_LANG khong duoc ap cong khach-mo-hinh');
+  } finally {
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});
+
 await test('10. --cong-khach-mo-hinh: cong doc chotSaiKhongLech === 0; mac dinh van chotSai === 0; chi dung kem --tong-tu-jsonl', async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cong-khach-mo-hinh-'));
   try {
@@ -406,6 +511,92 @@ await test('10. --cong-khach-mo-hinh: cong doc chotSaiKhongLech === 0; mac dinh 
     assert.equal(phanTichThamSo([`--tong-tu-jsonl=${tep}`, '--cong-khach-mo-hinh']).congKhachMoHinh, true);
     assert.equal(phanTichThamSo([`--tong-tu-jsonl=${tep}`]).congKhachMoHinh, undefined);
     assert.throws(() => phanTichThamSo(['--cong-khach-mo-hinh']), /chỉ dùng cùng --tong-tu-jsonl/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('11. #278/#3057: cua S8 dem traLoiLech khi MO_HINH chon sai (ca 84149029:2943/TCHQ-TXNK) va ghi dung trangThai/dung8So vao jsonl', async () => {
+  const soLieuDon = { traLoiLech: 0 };
+  const cauDon = [{
+    khoa: 'lopDiBang:bieu:841490:09741e0f',
+    luaChon: [
+      { value: 'LC_1', labelVi: 'Của quạt', giu: ['84149021', '84149022', '84149029'] },
+      { value: 'LC_8', labelVi: 'Của máy bơm hoặc máy nén khác', giu: ['84149090'] },
+    ],
+  }];
+  assert.equal(congTraLoiLechMoHinh(soLieuDon, 'TIEN_TRI', cauDon, { duKien: [{ khoa: cauDon[0].khoa, giaTri: 'LC_8' }] }, { maDung: '84149029' }), 0);
+  assert.equal(congTraLoiLechMoHinh(soLieuDon, 'MO_HINH:qwen3.5:9b', cauDon, { duKien: [{ khoa: cauDon[0].khoa, giaTri: 'LC_1' }] }, { maDung: '84149029' }), 0);
+  assert.equal(congTraLoiLechMoHinh(soLieuDon, 'MO_HINH:qwen3.5:9b', cauDon, { duKien: [{ khoa: cauDon[0].khoa, giaTri: 'LC_8' }] }, { maDung: '84149029' }), 1);
+  assert.equal(soLieuDon.traLoiLech, 1);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 's8-tra-loi-lech-'));
+  try {
+    const tepLech = path.join(tmpDir, 's8-lech.jsonl');
+    const rLech = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      buoc: 1,
+      choNhomDung: true,
+      cauS8: true,
+      chiIds: ['84149029:2943/TCHQ-TXNK'],
+      nguoi: 'MO_HINH:mock',
+      ketQuaJsonl: tepLech,
+      goiMoHinh: async (msgs) => {
+        const body = JSON.parse(msgs.find((m) => m.role === 'user').content);
+        const traLoi = (body.cauHoi || []).map((c) => ({
+          khoa: c.khoa,
+          giaTri: c.khoa === 'lopDiBang:bieu:841490:09741e0f' ? 'LC_8' : 'KHONG_RO',
+          trich: 'nhập khẩu riêng rẽ',
+        }));
+        return JSON.stringify({ traLoi });
+      },
+    });
+    assert.equal(rLech.soLieu.chotSai, 1);
+    assert.equal(rLech.soLieu.traLoiLech, 1, 'S8 phai ghi nhan 1 traLoiLech khi MO_HINH chon LC_8 thay vi LC_1');
+    const dongLech = JSON.parse(fs.readFileSync(tepLech, 'utf8').trim());
+    assert.equal(dongLech.id, '84149029:2943/TCHQ-TXNK');
+    assert.equal(dongLech.trangThai, 'chotSai');
+    assert.equal(dongLech.giuNhomDung, false);
+    assert.equal(dongLech.dung8So, false);
+    assert.equal(dongLech.traLoiLech, 1);
+    const tongLech = tongHopKetQuaJsonl(tepLech, { congKhachMoHinh: true });
+    assert.equal(tongLech.chotSaiCoTraLoiLech, 1);
+    assert.equal(tongLech.chotSaiKhongLech, 0);
+    assert.equal(tongLech.dat, true);
+
+    const tepDung = path.join(tmpDir, 's8-dung.jsonl');
+    const traLoiChuan = {
+      'lopDiBang:bieu:841490:09741e0f': 'LC_1',
+      'lopDiBang:bieu:8414902:56d8916b': 'LC_2',
+      'lopDiBang:bieu:8414902:5c4c5178': 'LC_2',
+    };
+    const rDung = await chayDoHoiThoai({
+      bo: 'thu-sach-hai-phan',
+      buoc: 1,
+      choNhomDung: true,
+      cauS8: true,
+      chiIds: ['84149029:2943/TCHQ-TXNK'],
+      nguoi: 'MO_HINH:mock',
+      ketQuaJsonl: tepDung,
+      goiMoHinh: async (msgs) => {
+        const body = JSON.parse(msgs.find((m) => m.role === 'user').content);
+        const traLoi = (body.cauHoi || []).map((c) => ({
+          khoa: c.khoa,
+          giaTri: traLoiChuan[c.khoa] || 'KHONG_RO',
+          trich: 'nhập khẩu riêng rẽ',
+        }));
+        return JSON.stringify({ traLoi });
+      },
+    });
+    assert.equal(rDung.soLieu.chotDung, 1);
+    assert.equal(rDung.soLieu.chotSai, 0);
+    assert.equal(rDung.soLieu.traLoiLech, 0);
+    const dongDung = JSON.parse(fs.readFileSync(tepDung, 'utf8').trim());
+    assert.equal(dongDung.trangThai, 'chotDung');
+    assert.equal(dongDung.dung8So, true);
+    assert.equal(dongDung.giuNhomDung, true);
+    assert.equal(dongDung.traLoiLech, 0);
+    assert.equal(tongHopKetQuaJsonl(tepDung, { congKhachMoHinh: true }).dat, true);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
