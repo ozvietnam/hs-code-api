@@ -361,3 +361,52 @@ await test('8. ADR-0043: ca bi loi mo hinh khong bi ghi nham vao ketQuaJsonl va 
     khoiPhucEnv(saved);
   }
 });
+
+await test('9. tong-tu-jsonl tach chotSai: ca co tra loi lech (khach gia mo hinh) va ca khong lech (loi may); cong van chotSai === 0', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tach-chot-sai-'));
+  try {
+    const tep = path.join(tmpDir, 'ket-qua.jsonl');
+    const dong = [
+      { id: 'a', trangThai: 'chotSai', chotSai: 1, traLoiLech: 2 },
+      { id: 'b', trangThai: 'chotSai', chotSai: 1, traLoiLech: 0 },
+      { id: 'c', trangThai: 'chotDung', chotDung: 1, traLoiLech: 3 },
+      { id: 'd', trangThai: 'chotSai', traLoiLech: 1 },
+    ];
+    fs.writeFileSync(tep, dong.map((x) => JSON.stringify(x)).join('\n') + '\n');
+    const tong = tongHopKetQuaJsonl(tep);
+    assert.equal(tong.chotSai, 3);
+    assert.equal(tong.chotSaiCoTraLoiLech, 2);
+    assert.equal(tong.chotSaiKhongLech, 1);
+    assert.equal(tong.dat, false, 'cong giu nguyen: con chotSai la truot');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('10. --cong-khach-mo-hinh: cong doc chotSaiKhongLech === 0; mac dinh van chotSai === 0; chi dung kem --tong-tu-jsonl', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cong-khach-mo-hinh-'));
+  try {
+    const tep = path.join(tmpDir, 'ket-qua.jsonl');
+    const chiLech = [
+      { id: 'a', trangThai: 'chotSai', chotSai: 1, traLoiLech: 2 },
+      { id: 'c', trangThai: 'chotDung', chotDung: 1, traLoiLech: 3 },
+    ];
+    fs.writeFileSync(tep, chiLech.map((x) => JSON.stringify(x)).join('\n') + '\n');
+    const macDinh = tongHopKetQuaJsonl(tep);
+    assert.equal(macDinh.cong, 'mac-dinh');
+    assert.equal(macDinh.dat, false, 'mac dinh: con chotSai la truot');
+    const khach = tongHopKetQuaJsonl(tep, { congKhachMoHinh: true });
+    assert.equal(khach.cong, 'khach-mo-hinh');
+    assert.equal(khach.chotSaiCoTraLoiLech, 1);
+    assert.equal(khach.dat, true, 'chi chot sai do khach tra loi lech: dat cong khach mo hinh');
+    fs.appendFileSync(tep, JSON.stringify({ id: 'b', trangThai: 'chotSai', chotSai: 1, traLoiLech: 0 }) + '\n');
+    assert.equal(tongHopKetQuaJsonl(tep, { congKhachMoHinh: true }).dat, false, 'may tu chot sai khi khach tra loi dung: truot');
+    fs.writeFileSync(tep, JSON.stringify({ id: 'x', trangThai: 'chotSai', chotSai: 1, traLoiLech: 1, treo: 1 }) + '\n');
+    assert.equal(tongHopKetQuaJsonl(tep, { congKhachMoHinh: true }).dat, false, 'treo van chan');
+    assert.equal(phanTichThamSo([`--tong-tu-jsonl=${tep}`, '--cong-khach-mo-hinh']).congKhachMoHinh, true);
+    assert.equal(phanTichThamSo([`--tong-tu-jsonl=${tep}`]).congKhachMoHinh, undefined);
+    assert.throws(() => phanTichThamSo(['--cong-khach-mo-hinh']), /chỉ dùng cùng --tong-tu-jsonl/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
