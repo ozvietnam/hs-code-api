@@ -124,8 +124,11 @@ Mỗi lượt chạy in thêm `20` ca đầu của từng loại lỗi kèm mô 
 node scripts/do-hoi-thoai.mjs --nguoi=IM_LANG --buoc=1
 node scripts/do-hoi-thoai.mjs --nguoi=TIEN_TRI --buoc=1
 node scripts/do-hoi-thoai.mjs --nguoi=MO_HINH:<tên> --buoc=10    (chạy ba lần: MiniMax, Gemini Flash bản miễn phí, mô hình tại nhà)
+node scripts/do-hoi-thoai.mjs --nguoi=MO_HINH:<tên> --cong-khach-mo-hinh --buoc=10
 node scripts/do-hoi-thoai.mjs --bo=4so-phan-van --nguoi=IM_LANG
 ```
+
+Khi chạy `--nguoi=MO_HINH:<tên>` trực tiếp từ dòng lệnh (ngoài `--cho-nhom-dung --cau-s8` và `--tong-tu-jsonl`), kịch bản **bắt buộc** truyền `--cong-khach-mo-hinh` (`kiemTruocKhiChayMoHinh` chặn ngay trước khi gọi mô hình) để dùng cổng `chotSaiKhongLech === 0` thay cho `chotSai === 0`, tránh thất bại giả ở mã thoát `1` cuối lô khi mô hình khách trả lời lệch (vẫn đếm đủ `chotSai`, `traLoiLech`, `chotSaiCoTraLoiLech`; truyền `--cong-chuan` chỉ khi muốn giữ cổng `chotSai === 0` nghiêm ngặt).
 
 Với `--dieu-phoi=ghep-chuoi`: thêm `--loi-thoat-cay-bieu` để bật lựa chọn lối thoát ở câu cây biểu đầu tiên dưới nhóm khách nhận dạng (quy tắc G13; mặc định tắt), và `--tran-luot-rieng=<dau>:<cay>` (ví dụ `2:3`) để đo ngân sách lượt tách riêng chặng đầu và cây biểu (chỉ dùng cho thước đo).
 
