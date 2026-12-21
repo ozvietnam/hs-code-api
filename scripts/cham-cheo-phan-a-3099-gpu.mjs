@@ -129,20 +129,26 @@ export function layHoSoNhomDich(nhom4, taiNguyen) {
 
 export function docTrangThaiResumeChamCheo(raPath) {
   const idDaCo = new Set();
-  if (!raPath || !fs.existsSync(raPath)) return { idDaCo };
+  const loiTheoId = new Map();
+  if (!raPath || !fs.existsSync(raPath)) return { idDaCo, loiTheoId };
   for (const raw of fs.readFileSync(raPath, 'utf8').split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
     try {
       const obj = JSON.parse(line);
       if (obj && typeof obj.id === 'string' && obj.id.trim()) {
-        idDaCo.add(obj.id.trim());
+        const id = obj.id.trim();
+        idDaCo.add(id);
+        if (typeof obj.loi === 'string') {
+          const loiSach = lamSachChuoi(obj.loi);
+          if (loiSach) loiTheoId.set(id, loiSach);
+        }
       }
     } catch {
       // Bo qua dong cuoi bi cat do khi ngat giua chung.
     }
   }
-  return { idDaCo };
+  return { idDaCo, loiTheoId };
 }
 
 function damBaoXuongDongCuoi(filePath) {
@@ -167,9 +173,11 @@ export function docDongVaoVaSapXep(vaoPath, { gioiHan = 0, chiLoai = null } = {}
     let obj;
     try { obj = JSON.parse(line); } catch { continue; }
     if (!obj || typeof obj.id !== 'string' || !obj.id.trim()) continue;
+    if (typeof obj.loi !== 'string' || !lamSachChuoi(obj.loi)) continue;
     if (!/^\d{4}$/.test(String(obj.nhom4 || ''))) continue;
     if (chiLoai && obj.loai !== chiLoai) continue;
-    if (!theoId.has(obj.id)) theoId.set(obj.id, obj);
+    const id = obj.id.trim();
+    if (!theoId.has(id)) theoId.set(id, id === obj.id ? obj : { ...obj, id });
   }
   const rows = [...theoId.values()];
   // Uu tien DE_NHAM truoc de QT som thay ket qua phan luong 1.499 dong de nham.
@@ -328,7 +336,6 @@ export async function goiCongGpuJsonChamCheo(messages, {
     temperature,
     max_tokens: maxTokens,
     ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
-    ...(/^qwen3\.5(?:$|[:/-])/i.test(String(model || '').trim()) ? { repeat_penalty: 1.1 } : {}),
     response_format: { type: 'json_object' },
   };
   while (true) {
@@ -389,34 +396,76 @@ export async function goiCongGpuJsonChamCheo(messages, {
   return parsed;
 }
 
+const DO_CHAT_KET_LUAN = Object.freeze({
+  DAT: 1,
+  KHONG_HOP_LE: 2,
+  MO_HO: 3,
+  SAI: 4,
+});
+
 export function chuanHoaKetLuanBatch(batchRows, parsed, { model = 'qwen4:35b-a3b' } = {}) {
   const ds = Array.isArray(parsed?.danhGia)
     ? parsed.danhGia
     : (Array.isArray(parsed?.ketQua) ? parsed.ketQua : []);
   const theoId = new Map();
+  let trungIdTrongPhanHoi = 0;
   for (const x of ds) {
     if (!x || typeof x.id !== 'string') continue;
     const id = x.id.trim();
+    if (!id) continue;
     const klRaw = String(x.ketLuan || '').trim().toUpperCase();
-    const ketLuan = KET_LUAN_HOP_LE.has(klRaw) ? klRaw : null;
-    if (!id || !ketLuan) continue;
+    const hopLe = KET_LUAN_HOP_LE.has(klRaw);
     const lyDo = lamSachChuoi(x.lyDo || '').slice(0, 320);
     const nhomRaw = String(x.nhomDeNghi || '').trim();
     const nhomDeNghi = /^\d{4}$/.test(nhomRaw) && nhomRaw !== '' ? nhomRaw : '';
-    theoId.set(id, { ketLuan, lyDo, nhomDeNghi });
+    const prev = theoId.get(id);
+    if (!prev) {
+      if (hopLe) theoId.set(id, { ketLuan: klRaw, lyDo, nhomDeNghi, hopLe: true });
+      else theoId.set(id, { ketLuan: 'MO_HO', lyDo: lyDo || `ketLuan khong hop le (${klRaw || 'RONG'})`, nhomDeNghi, hopLe: false });
+      continue;
+    }
+    trungIdTrongPhanHoi += 1;
+    const rankPrev = prev.hopLe ? DO_CHAT_KET_LUAN[prev.ketLuan] : DO_CHAT_KET_LUAN.KHONG_HOP_LE;
+    const rankMoi = hopLe ? DO_CHAT_KET_LUAN[klRaw] : DO_CHAT_KET_LUAN.KHONG_HOP_LE;
+    const ketLuanMoi = hopLe ? klRaw : 'MO_HO';
+    const nhanPrev = prev.hopLe ? prev.ketLuan : 'KHONG_HOP_LE';
+    const nhanMoi = hopLe ? klRaw : 'KHONG_HOP_LE';
+    const coHopLe = prev.hopLe || hopLe;
+    const mauThuan = nhanPrev !== nhanMoi;
+    const chonMoi = rankMoi > rankPrev;
+    const base = chonMoi
+      ? { ketLuan: ketLuanMoi, lyDo: lyDo || prev.lyDo, nhomDeNghi: nhomDeNghi || prev.nhomDeNghi, hopLe: coHopLe }
+      : { ...prev, lyDo: prev.lyDo || lyDo, nhomDeNghi: prev.nhomDeNghi || nhomDeNghi, hopLe: coHopLe };
+    if (!coHopLe) {
+      theoId.set(id, base);
+    } else if (mauThuan) {
+      const tienTo = `[mau thuan id trung: ${nhanPrev}/${nhanMoi}]`;
+      const lyDoGhep = base.lyDo && base.lyDo.startsWith('[mau thuan id trung:')
+        ? base.lyDo
+        : lamSachChuoi(`${tienTo} ${base.lyDo}`).slice(0, 320);
+      theoId.set(id, {
+        ketLuan: base.ketLuan === 'DAT' ? 'MO_HO' : base.ketLuan,
+        lyDo: lyDoGhep,
+        nhomDeNghi: base.nhomDeNghi,
+        hopLe: true,
+      });
+    } else {
+      theoId.set(id, base);
+    }
   }
 
   const daCham = [];
   const thieu = [];
   const lucCham = new Date().toISOString();
   for (const row of batchRows) {
-    const v = theoId.get(row.id);
-    if (!v) {
+    const id = String(row.id || '').trim();
+    const v = theoId.get(id);
+    if (!v || !v.hopLe) {
       thieu.push(row);
       continue;
     }
     daCham.push({
-      id: row.id,
+      id,
       nhom4: row.nhom4,
       loai: row.loai,
       ngonNgu: row.ngonNgu || 'vi',
@@ -428,7 +477,7 @@ export function chuanHoaKetLuanBatch(batchRows, parsed, { model = 'qwen4:35b-a3b
       lucCham,
     });
   }
-  return { daCham, thieu };
+  return { daCham, thieu, trungIdTrongPhanHoi };
 }
 
 export async function chayChamCheoPhanAGpu({
@@ -455,7 +504,16 @@ export async function chayChamCheoPhanAGpu({
 
   const cfg = docCauHinhGpuChamCheo();
   const rows = docDongVaoVaSapXep(vao, { gioiHan, chiLoai });
-  const { idDaCo } = docTrangThaiResumeChamCheo(raAbs);
+  const { idDaCo, loiTheoId } = docTrangThaiResumeChamCheo(raAbs);
+  for (const row of rows) {
+    const id = String(row.id || '').trim();
+    if (!idDaCo.has(id)) continue;
+    const loiCu = loiTheoId.get(id);
+    const loiMoi = lamSachChuoi(row.loi);
+    if (loiCu && loiMoi && loiCu !== loiMoi) {
+      throw new Error(`Tep --ra da co ban cham cu trung id (${id}) nhung lech loi voi --vao; hay dung tep --ra moi de tranh tron ket qua cu`);
+    }
+  }
   const { lo, boQuaResume } = chiaLoTheoNhom(rows, idDaCo, coLo);
   const taiNguyen = napTaiNguyenPhapLy();
   const goi = goiLlm || ((msgs, opts) => goiCongGpuJsonChamCheo(msgs, { ...cfg, debugLoiPath, ...opts }));
@@ -464,6 +522,10 @@ export async function chayChamCheoPhanAGpu({
   let soDat = 0;
   let soSai = 0;
   let soMoHo = 0;
+  let conThieuSauThuLai = 0;
+  let loLoiBoQua = 0;
+  let dongBoQuaDoLoi = 0;
+  let trungIdTrongPhanHoi = 0;
   let loiLienTiep = 0;
 
   for (const itemLo of lo) {
@@ -471,6 +533,7 @@ export async function chayChamCheoPhanAGpu({
     if (!chuaCham.length) continue;
 
     let ketQuaLo = [];
+    let conThieuLo = [];
     try {
       const goiMotLan = async (dsMuc, maxTokens = 4096) => {
         const usr = taoYeuCauChamCheo(itemLo.nhom4, itemLo.loai, dsMuc, taiNguyen);
@@ -493,16 +556,23 @@ export async function chayChamCheoPhanAGpu({
 
       const r1 = await goiMotLan(chuaCham, 4096);
       ketQuaLo.push(...r1.daCham);
+      trungIdTrongPhanHoi += r1.trungIdTrongPhanHoi || 0;
+      conThieuLo = r1.thieu;
       if (r1.thieu.length > 0 && r1.thieu.length < chuaCham.length) {
         const r2 = await goiMotLan(r1.thieu, 4096);
         ketQuaLo.push(...r2.daCham);
+        trungIdTrongPhanHoi += r2.trungIdTrongPhanHoi || 0;
+        conThieuLo = r2.thieu;
       }
       if (ketQuaLo.length === 0) {
         throw new Error(`Mo hinh khong tra ve ket luan hop le cho nhom ${itemLo.nhom4}`);
       }
+      conThieuSauThuLai += conThieuLo.length;
       loiLienTiep = 0;
     } catch (err) {
       loiLienTiep += 1;
+      loLoiBoQua += 1;
+      dongBoQuaDoLoi += chuaCham.length;
       console.error(`Loi cham cheo nhom ${itemLo.nhom4} (${loiLienTiep}): ${err?.message || err}`);
       if (loiLienTiep >= 5) {
         throw new Error(`Dung vi cong GPU cham cheo loi lien tiep ${loiLienTiep} lo: ${err?.message || err}`);
@@ -540,6 +610,10 @@ export async function chayChamCheoPhanAGpu({
     soDat,
     soSai,
     soMoHo,
+    conThieuSauThuLai,
+    loLoiBoQua,
+    dongBoQuaDoLoi,
+    trungIdTrongPhanHoi,
     tongDaChamHienCo: idDaCo.size,
     ...(ketQuaTuCham ? { tuCham: ketQuaTuCham } : {}),
   };
@@ -547,13 +621,34 @@ export async function chayChamCheoPhanAGpu({
 
 export function phanTichThamSo(argv) {
   const lay = (cacTen) => {
-    for (const ten of cacTen) {
-      const eq = argv.find((a) => a.startsWith(`--${ten}=`));
-      if (eq) return eq.slice(ten.length + 3);
-      const idx = argv.indexOf(`--${ten}`);
-      if (idx >= 0 && idx + 1 < argv.length) return argv[idx + 1];
+    let ketQua = null;
+    for (let i = 0; i < argv.length; i += 1) {
+      const a = String(argv[i] ?? '');
+      for (const ten of cacTen) {
+        if (a.startsWith(`--${ten}=`)) {
+          const val = a.slice(ten.length + 3);
+          if (!val.trim()) {
+            const err = new Error(`Thieu gia tri cho --${ten}`);
+            err.exitCode = 2;
+            throw err;
+          }
+          ketQua = val;
+          break;
+        }
+        if (a === `--${ten}`) {
+          const next = i + 1 < argv.length ? String(argv[i + 1] ?? '') : '';
+          if (!next.trim() || next.startsWith('--')) {
+            const err = new Error(`Thieu gia tri cho --${ten}`);
+            err.exitCode = 2;
+            throw err;
+          }
+          ketQua = next;
+          i += 1;
+          break;
+        }
+      }
     }
-    return null;
+    return ketQua;
   };
   return {
     vao: lay(['vao']),
@@ -570,13 +665,18 @@ export function phanTichThamSo(argv) {
 
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
-  const opts = phanTichThamSo(process.argv.slice(2));
-  if (opts.tuChamChi) {
-    const kqCham = tuChamKetQuaChamCheo(opts.tuChamChi);
-    console.log(JSON.stringify(kqCham));
-    process.exit(kqCham.dat ? 0 : 1);
+  try {
+    const opts = phanTichThamSo(process.argv.slice(2));
+    if (opts.tuChamChi) {
+      const kqCham = tuChamKetQuaChamCheo(opts.tuChamChi);
+      console.log(JSON.stringify(kqCham));
+      process.exit(kqCham.dat ? 0 : 1);
+    }
+    const kq = await chayChamCheoPhanAGpu(opts);
+    if (opts.json) console.log(JSON.stringify(kq));
+    else console.log(`cham-cheo-phan-a-3099-gpu | moHinh=${kq.moHinh} | tongVao=${kq.tongVao} | boQuaResume=${kq.boQuaResume} | daGhiMoi=${kq.daGhiMoi} (DAT=${kq.soDat}, SAI=${kq.soSai}, MO_HO=${kq.soMoHo}, conThieuSauThuLai=${kq.conThieuSauThuLai}) | tongDaChamHienCo=${kq.tongDaChamHienCo}${kq.tuCham ? ` | tuCham=${kq.tuCham.dat ? 'DAT' : 'KHONG_DAT'}` : ''}`);
+  } catch (err) {
+    console.error(err?.message || String(err));
+    process.exit(err?.exitCode || 1);
   }
-  const kq = await chayChamCheoPhanAGpu(opts);
-  if (opts.json) console.log(JSON.stringify(kq));
-  else console.log(`cham-cheo-phan-a-3099-gpu | moHinh=${kq.moHinh} | tongVao=${kq.tongVao} | boQuaResume=${kq.boQuaResume} | daGhiMoi=${kq.daGhiMoi} (DAT=${kq.soDat}, SAI=${kq.soSai}, MO_HO=${kq.soMoHo}) | tongDaChamHienCo=${kq.tongDaChamHienCo}${kq.tuCham ? ` | tuCham=${kq.tuCham.dat ? 'DAT' : 'KHONG_DAT'}` : ''}`);
 }

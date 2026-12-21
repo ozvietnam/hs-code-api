@@ -484,7 +484,27 @@ export function rapViDuDayTuPhanA({
   return { outDir, cacBanGhi, manifest };
 }
 
-/** Đọc tệp JSONL kết quả chấm chéo khác họ (bỏ qua dòng cuối bị cắt dở; giữ kết luận mới nhất mỗi id). */
+/** Chuẩn hoá văn bản `loi` để đối chiếu nhất quán giữa đầu vào Phần A và bản chấm chéo. */
+export function chuanHoaLoiChamCheo(s) {
+  return String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+
+const DO_CHAT_KET_LUAN_DOC = Object.freeze({
+  SAI: 4,
+  MO_HO: 3,
+  KHAC: 2,
+  DAT: 1,
+});
+
+function xepHangKetLuanDoc(obj) {
+  const kl = String(obj?.ketLuan || '').trim().toUpperCase();
+  if (kl === 'SAI') return DO_CHAT_KET_LUAN_DOC.SAI;
+  if (kl === 'MO_HO') return DO_CHAT_KET_LUAN_DOC.MO_HO;
+  if (kl === 'DAT') return DO_CHAT_KET_LUAN_DOC.DAT;
+  return DO_CHAT_KET_LUAN_DOC.KHAC;
+}
+
+/** Đọc tệp JSONL kết quả chấm chéo khác họ (bỏ qua dòng cuối bị cắt dở; trùng id giữ mức chặt hơn). */
 export function docBanDoChamCheo(chamCheoPath) {
   const abs = path.resolve(String(chamCheoPath || ''));
   if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
@@ -494,22 +514,39 @@ export function docBanDoChamCheo(chamCheoPath) {
   }
   const map = new Map();
   let soDongCatDo = 0;
+  let soDongTrungId = 0;
   for (const raw of fs.readFileSync(abs, 'utf8').split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
     try {
       const obj = JSON.parse(line);
       if (obj && typeof obj.id === 'string' && obj.id.trim()) {
-        map.set(obj.id.trim(), obj);
+        const id = obj.id.trim();
+        const prev = map.get(id);
+        if (!prev) {
+          map.set(id, obj);
+        } else {
+          soDongTrungId += 1;
+          const loiPrev = chuanHoaLoiChamCheo(prev.loi);
+          const loiMoi = chuanHoaLoiChamCheo(obj.loi);
+          if (loiPrev && loiMoi && loiPrev !== loiMoi) {
+            // Trùng id nhưng lệch nội dung `loi` trong cùng tệp chấm → đánh dấu mâu thuẫn để không lọt DAT.
+            map.set(id, { ...obj, ketLuan: 'MAU_THUAN_TRUNG_ID', loi: '' });
+          } else if (xepHangKetLuanDoc(obj) > xepHangKetLuanDoc(prev)) {
+            map.set(id, loiMoi ? obj : { ...obj, loi: prev.loi });
+          } else if (!loiPrev && loiMoi && String(prev.ketLuan || '').trim().toUpperCase() !== 'DAT') {
+            map.set(id, { ...prev, loi: obj.loi });
+          }
+        }
       }
     } catch {
       soDongCatDo += 1;
     }
   }
-  return { abs, map, soDongCatDo };
+  return { abs, map, soDongCatDo, soDongTrungId };
 }
 
-/** Chỉ giữ các dòng có ketLuan === 'DAT' từ giám khảo khác họ trước khi ráp R3 (#3099). */
+/** Chỉ giữ các dòng có ketLuan === 'DAT' và khớp `loi` đã chuẩn hoá từ giám khảo khác họ trước khi ráp R3 (#3099). */
 export function locTheoChamCheo(rowsDatCong, mapChamCheo) {
   const dongGiu = [];
   const thongKe = {
@@ -518,6 +555,8 @@ export function locTheoChamCheo(rowsDatCong, mapChamCheo) {
     soSai: 0,
     soMoHo: 0,
     chuaCham: 0,
+    lechLoi: 0,
+    ketLuanLa: 0,
     theoLoai: {
       DIEN_HINH: { dat: 0, sai: 0, moHo: 0, chuaCham: 0 },
       DE_NHAM: { dat: 0, sai: 0, moHo: 0, chuaCham: 0 },
@@ -527,13 +566,35 @@ export function locTheoChamCheo(rowsDatCong, mapChamCheo) {
   for (const row of rowsDatCong) {
     const kLoai = row.loai === 'DE_NHAM' ? 'DE_NHAM' : 'DIEN_HINH';
     const oLoai = thongKe.theoLoai[kLoai];
-    const cc = mapChamCheo.get(row.id);
+    const idKey = typeof row.id === 'string' ? row.id.trim() : '';
+    const cc = idKey ? mapChamCheo.get(idKey) : null;
     if (!cc) {
       thongKe.chuaCham += 1;
       oLoai.chuaCham += 1;
       continue;
     }
-    const kl = String(cc.ketLuan || '').toUpperCase();
+    const loiHienTai = chuanHoaLoiChamCheo(row.loi);
+    const loiDaCham = typeof cc.loi === 'string' ? chuanHoaLoiChamCheo(cc.loi) : '';
+    const nhomLoi = Boolean(cc.nhom4) && String(cc.nhom4).trim() !== String(row.nhom4 || '').trim();
+    if (!loiDaCham || loiDaCham !== loiHienTai || nhomLoi) {
+      thongKe.chuaCham += 1;
+      thongKe.lechLoi += 1;
+      oLoai.chuaCham += 1;
+      if (thongKe.mauBiLoai.length < 20) {
+        thongKe.mauBiLoai.push({
+          id: row.id,
+          nhom4: row.nhom4,
+          loai: row.loai,
+          ketLuan: nhomLoi ? 'LECH_NHOM' : 'LECH_LOI',
+          nhomDeNghi: cc.nhomDeNghi || '',
+          lyDo: nhomLoi
+            ? `nhom4 đã chấm (${cc.nhom4}) khác hiện tại (${row.nhom4})`
+            : 'nội dung loi đã thay đổi hoặc thiếu loi trong tệp chấm chéo',
+        });
+      }
+      continue;
+    }
+    const kl = String(cc.ketLuan || '').trim().toUpperCase();
     if (kl === 'DAT') {
       thongKe.soDat += 1;
       oLoai.dat += 1;
@@ -543,6 +604,7 @@ export function locTheoChamCheo(rowsDatCong, mapChamCheo) {
         thongKe.soSai += 1;
         oLoai.sai += 1;
       } else {
+        if (kl !== 'MO_HO') thongKe.ketLuanLa += 1;
         thongKe.soMoHo += 1;
         oLoai.moHo += 1;
       }
@@ -561,24 +623,54 @@ export function locTheoChamCheo(rowsDatCong, mapChamCheo) {
   return { dongGiu, thongKe };
 }
 
-function phanTichThamSo(argv) {
+export function phanTichThamSo(argv) {
   const layGiaTri = (cacTen) => {
-    for (const ten of cacTen) {
-      const eq = argv.find((a) => a.startsWith(`--${ten}=`));
-      if (eq) return eq.slice(ten.length + 3);
-      const idx = argv.indexOf(`--${ten}`);
-      if (idx >= 0 && idx + 1 < argv.length) return argv[idx + 1];
+    let ketQua = null;
+    for (let i = 0; i < argv.length; i += 1) {
+      const a = String(argv[i] ?? '');
+      for (const ten of cacTen) {
+        if (a.startsWith(`--${ten}=`)) {
+          const val = a.slice(ten.length + 3);
+          if (!val.trim()) {
+            const err = new Error(`Thiếu giá trị cho --${ten}`);
+            err.exitCode = 2;
+            throw err;
+          }
+          ketQua = val;
+          break;
+        }
+        if (a === `--${ten}`) {
+          const next = i + 1 < argv.length ? String(argv[i + 1] ?? '') : '';
+          if (!next.trim() || next.startsWith('--')) {
+            const err = new Error(`Thiếu giá trị cho --${ten}`);
+            err.exitCode = 2;
+            throw err;
+          }
+          ketQua = next;
+          i += 1;
+          break;
+        }
+      }
     }
-    return null;
+    return ketQua;
   };
   const vao = layGiaTri(['vao', 'tu-phan-a']);
   const tepChamCheo = layGiaTri(['tep-cham-cheo', 'cham-cheo']);
   const nguongRaw = layGiaTri(['nguong-giong']);
+  let nguongGiong = 0.70;
+  if (nguongRaw != null) {
+    nguongGiong = Number(nguongRaw);
+    if (!Number.isFinite(nguongGiong) || nguongGiong <= 0 || nguongGiong > 1) {
+      const err = new Error(`Giá trị --nguong-giong không hợp lệ (phải trong khoảng (0, 1]): ${nguongRaw}`);
+      err.exitCode = 2;
+      throw err;
+    }
+  }
   const xuatDay = layGiaTri(['xuat-day']);
   return {
     vao,
     tepChamCheo,
-    nguongGiong: nguongRaw != null ? Number(nguongRaw) : 0.70,
+    nguongGiong,
     xuatDay,
     json: argv.includes('--json'),
   };
@@ -586,12 +678,12 @@ function phanTichThamSo(argv) {
 
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
-  const opts = phanTichThamSo(process.argv.slice(2));
-  if (!opts.vao) {
-    console.error('Thiếu --vao <duong-dan.jsonl> (hoặc --tu-phan-a <duong-dan.jsonl>)');
-    process.exit(2);
-  }
   try {
+    const opts = phanTichThamSo(process.argv.slice(2));
+    if (!opts.vao) {
+      console.error('Thiếu --vao <duong-dan.jsonl> (hoặc --tu-phan-a <duong-dan.jsonl>)');
+      process.exit(2);
+    }
     if (opts.xuatDay != null) {
       const ktra = kiemTraDuongDanRaAnToan(opts.xuatDay);
       if (!ktra.ok) {
@@ -607,10 +699,13 @@ if (laMain) {
     let rowsChoRap = kqKiem.dongDat;
     let chamCheoThongKe = null;
     if (opts.tepChamCheo) {
-      const { map, soDongCatDo } = docBanDoChamCheo(opts.tepChamCheo);
+      const { map, soDongCatDo, soDongTrungId } = docBanDoChamCheo(opts.tepChamCheo);
+      if (map.size === 0) {
+        console.error(`[cảnh báo] Tệp chấm chéo rỗng (0 bản ghi hợp lệ): ${opts.tepChamCheo}`);
+      }
       const kqLoc = locTheoChamCheo(kqKiem.dongDat, map);
       rowsChoRap = kqLoc.dongGiu;
-      chamCheoThongKe = { ...kqLoc.thongKe, soDongCatDo };
+      chamCheoThongKe = { ...kqLoc.thongKe, soDongCatDo, soDongTrungId };
     }
     const kqThuHang = await doPhanBoThuHang(rowsChoRap);
     const kqRap = rapViDuDayTuPhanA({
@@ -653,7 +748,7 @@ if (laMain) {
         console.log(
           `  chamCheo: truoc=${chamCheoThongKe.tongTruocLoc} -> giuDAT=${chamCheoThongKe.soDat} ` +
           `(SAI=${chamCheoThongKe.soSai}, MO_HO=${chamCheoThongKe.soMoHo}, chuaCham=${chamCheoThongKe.chuaCham}, ` +
-          `DE_NHAM=${JSON.stringify(chamCheoThongKe.theoLoai.DE_NHAM)})`,
+          `lechLoi=${chamCheoThongKe.lechLoi}, DE_NHAM=${JSON.stringify(chamCheoThongKe.theoLoai.DE_NHAM)})`,
         );
       }
       console.log(`  demLyDo=${JSON.stringify(baoCao.demLyDo)}`);
