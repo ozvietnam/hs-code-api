@@ -110,6 +110,7 @@ Never trust `=== ALL TESTS PASSED ===` in isolation (it prints mid-suite) and ne
 
 node scripts/dem-ca-test.mjs /tmp/oz-gates.log
 ```
+When invoking `scripts/do-hoi-thoai.mjs --nguoi=MO_HINH:<model>` directly on CLI (or via `.131` GPU jobs), always include `--cong-khach-mo-hinh` (unless passing `--cho-nhom-dung --cau-s8` or `--cong-chuan`); `kiemTruocKhiChayMoHinh` fails fast before execution to prevent `FAIL thuoc-do-hoi-thoai` exit code `1` on model answer drift.
 Get the full-suite count from GitHub Actions CI (`test-all.yml`) and verify its `head_sha` matches the PR's latest commit. When dry-run merging a PR locally, use named refs (`git fetch origin pull/<N>/head:refs/pr<N>-head --force` — never `FETCH_HEAD`) and verify `git diff --stat origin/main HEAD`.
 
 ## 6. PR Body Checklist (`.github/pull_request_template.md`)
