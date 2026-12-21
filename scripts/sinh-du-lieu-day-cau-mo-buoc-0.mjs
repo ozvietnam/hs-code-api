@@ -26,41 +26,86 @@ const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi');
 const VAI_TRO_HOP_LE_MO = new Set(['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK']);
 const HINH_THUC_HOP_LE_MO = new Set(['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'NHAP_THONG_SO_SO', 'TAI_MSDS_CATALOG']);
 
-// Pha trộn lời mở đầu Phương án B (<3 từ có nghĩa) và các lời mở đầu thiếu chất liệu/công dụng để phủ đa dạng câu hỏi Bước 0
-const MO_DAU_THIEU_DU_KIEN = [
+// Pha trộn lời mở đầu Phương án B (<3 từ có nghĩa), tách biệt ngữ cảnh chung và linh kiện/công nghiệp
+const MO_DAU_CHUNG = [
   'Hàng mẫu',
-  'Linh kiện',
-  'Phụ tùng',
   'Sản phẩm mới',
   'Mặt hàng mới',
   'Hàng hóa nhập khẩu',
-  'Vật tư công nghiệp',
   'Sản phẩm chưa rõ chất liệu và công dụng',
+];
+
+const MO_DAU_CONG_NGHIEP = [
+  ...MO_DAU_CHUNG,
+  'Linh kiện',
+  'Phụ tùng',
+  'Vật tư công nghiệp',
 ];
 
 const uBoundary = (inner) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${inner})(?![\\p{L}\\p{N}])`, 'iu');
 
 const RE_LOI_CHUA_TACH = /(?:chưa tách được mô tả|không có (?:data|dữ liệu|thông tin) mô tả|hàng hóa theo thông báo)/iu;
-const RE_TIEN_TO_THU_TUC = /^(?:theo hồ sơ xác định trước mã số[^:\n]{0,80}:\s*|thông tin mặt hàng như sau\s*:\s*|\d+\.\s*tóm tắt mô tả(?:\s+hàng hóa)?[^:\n]{0,80}:\s*|tóm tắt mô tả(?:\s+hàng hóa)?[^:\n]{0,80}:\s*|tờ khai hải quan\s*:\s*|[-–—]\s*thành phần,?\s*cấu tạo\s*:\s*|[-–—]\s*công dụng\s*:\s*)/iu;
-const RE_MO_DAU_THU_TUC_HOAC_CUT = /^(?:theo hồ sơ|\d+\.\s*tóm tắt|thông tin mặt hàng|hàng hóa theo thông báo|tờ khai hải quan)/iu;
-const RE_DUOI_CUT = /(?:gồm(?:\s+có)?|như\s+sau|cấu\s+tạo\s+gồm|bằng|gắn|dùng\s+cho|của|từ|với|theo|hoặc|và)$/iu;
-const RE_DUOI_CUT_MO_AM = /(?:gồm(?:\s+có)?|như\s+sau|cấu\s+tạo\s+gồm|bằng|gắn|dùng\s+cho|của|từ|với|theo|hoặc|và|cho|bảo|làm|dùng|có|không|để|về|trên|dưới|trong|ngoài|đã|chưa)$/iu;
-const RE_DAU_PHU_THUOC_MO_AM = /^(?:của|từ|bằng|với|theo|để|cho|được|đã|chưa|không|có|dạng|loại|phù\s*hợp|thích\s*hợp|tăng\s*cường)\b/iu;
+const RE_TIEN_TO_THU_TUC = /^(?:theo hồ sơ(?:\s+đề nghị)?\s+xác định trước mã số[^:\n]{0,80}:\s*|thông tin mặt hàng như sau\s*:\s*|\d+\.\s*tóm tắt mô tả(?:\s+hàng hóa)?[^:\n]{0,80}:\s*|tóm tắt mô tả(?:\s+hàng hóa)?[^:\n]{0,80}:\s*|tờ khai hải quan\s*:\s*|[-–—]\s*thành phần,?\s*cấu tạo\s*:\s*|[-–—]\s*công dụng\s*:\s*)/iu;
+const RE_MO_DAU_THU_TUC_HOAC_CUT = /^(?:theo hồ(?:\s|$)|theo hồ sơ|\d+\.\s*tóm tắt|thông tin mặt hàng|hàng hóa theo thông báo|tờ khai hải quan)/iu;
+const RE_DUOI_CUT = /(?<![\p{L}\p{N}])(?:gồm(?:\s+có)?|như\s+sau|cấu\s+tạo\s+gồm|bằng|gắn|dùng\s+cho|của|từ|với|theo|hoặc|và|là)$/iu;
+const RE_DUOI_CUT_MO_AM = /(?<![\p{L}\p{N}])(?:gồm(?:\s+có)?|như\s+sau|cấu\s+tạo\s+gồm|bằng|gắn|dùng\s+cho|của|từ|với|theo|hoặc|và|là|cho|bảo|làm|dùng|có|không|để|về|trên|dưới|trong|ngoài|đã|chưa|tự|bịt|đánh|ra|vào|vệ|bao|ngâm|tái|hợp|đồng|tinh|xi|phù|thích|tăng|loại|khác|lắp|đóng|mở|cố|định|phụ)$/iu;
+const RE_DAU_PHU_THUOC_MO_AM = /^(?:của|từ(?!\s+điển)|bằng|với|theo|để|cho|được|đã|chưa|không|có|dạng|loại|hình\s+(?:tròn|vuông|chữ\s*nhật|tam\s*giác|vương\s*miện|lục\s*giác|thang|ống)|kiểu|(?:bộ\s*phận|phụ\s*tùng|linh\s*kiện|sản\s*phẩm)(?!\s*$)(?!\s+(?:mới|chưa\s+rõ))|phù\s*hợp|thích\s*hợp|tăng\s*cường|hoạt\s*động|sử\s*dụng|dùng|trừ|kể\s*cả|bao\s*gồm|gồm|các|những|khối\s*lượng|trọng\s*lượng|công\s*suất|hàm\s*lượng|dung\s*tích|kích\s*thước|tốc\s*độ|điện\s*áp|tần\s*số|nhiệt\s*độ|chiều|đường\s*kính|dệt\s*kim|điều\s*khiển|ở|thu|làm|đóng|định\s*lượng|hàn|hợp\s*chất)(?![\p{L}\p{N}])/iu;
 
 const RE_HAS_HS_AM = uBoundary('(?:nhóm|phân\\s*nhóm|chương|mục)\\s*\\d|\\d{2,4}\\.\\d{2}(?:\\.\\d{2})?|\\d{4,8}');
 const RE_MAT_BROAD_AM = uBoundary(
-  'nhựa|cao\\s*su|thép|inox|sắt|gang|đồng|nhôm|kẽm|chì|thiếc|niken|titan|kim\\s*loại|hợp\\s*kim|gỗ|tre|nứa|giấy|carton|bìa|vải|bông|len|lụa|sợi|da|thủy\\s*tinh|pha\\s*lê|gốm|sứ|đá|xi\\s*măng|cát|đất\\s*sét|xenlophan|vật\\s*liệu|chất\\s*dẻo|bitum|sáp|dầu|mỡ|axit|acid|muối|nước|bột\\s*giấy|tinh\\s*thể|kính|plastic|poly[a-z0-9]{0,24}|copolymer|silicone|acrylic|nylon|metal|steel|iron|copper|brass|aluminum|aluminium|rubber|wood|glass|ceramic|paper|leather|fabric|cotton|polyester|epoxy|graphite|than\\s*chì|cao\\s*lanh|thạch\\s*anh|amiăng|mica|bê\\s*tông|vàng|bạc|platin|bạch\\s*kim',
+  'nhựa|cao\\s*su|thép|inox|sắt|gang|đồng|nhôm|kẽm|chì|thiếc|niken|titan|kim\\s*loại|hợp\\s*kim|gỗ|ván|cây|tre|nứa|giấy|carton|bìa|vải|bông|len|lụa|sợi|da|thủy\\s*tinh|pha\\s*lê|gốm|sứ|đá|xi\\s*măng|cát|đất\\s*sét|xenlophan|vật\\s*liệu|chất\\s*dẻo|bitum|sáp|dầu|mỡ|axit|acid|muối|nước|bột\\s*giấy|tinh\\s*thể|kính|plastic|poly[a-z0-9]{0,24}|copolymer|silicone|acrylic|nylon|metal|steel|iron|copper|brass|aluminum|aluminium|rubber|wood|glass|ceramic|paper|leather|fabric|cotton|polyester|epoxy|graphite|than\\s*chì|cao\\s*lanh|thạch\\s*anh|amiăng|mica|bê\\s*tông|vàng|bạc|platin|bạch\\s*kim|protein|lá\\s*kim|rơm\\s*rạ|xơ|tơ|carbon|cacbon|silicon|phospho|monofilament|abaca|lông|gốm\\s*kim\\s*loại|lie|crếp|rss|nitroxenlulo|amiang|fomica|phíp|bakelit|than\\s*gáo|kim\\s*cương|ngọc\\s*bích|đá\\s*quý|dệt\\s*(?:may|kim|thoi)|phoi|phôi|vảy\\s*cán|gạch|ngói|sổ\\s*đăng\\s*ký|xenlulo|melamin|song\\s*mây|aramit|viscose|rayon|thực\\s*vật|đậu\\s*tương|cam\\s*thảo|hoa\\s*bia|cọ\\s*sago|gan\\s*động\\s*vật|cá\\s*ngừ|cam\\s*quýt|thóc\\s*gạo|sắn|dừa|mầm\\s*ngô|natri|kali|canxi|magie|clorua|sunfat|sulphat|nitrat|cacbonat|carbonat|silic|este|tinh\\s*bột|đường',
 );
 const RE_USE_BROAD_AM = uBoundary(
-  'dùng\\s*(?:để|cho|làm|trong)|sử\\s*dụng|phục\\s*vụ|chuyên\\s*dùng|làm\\s*(?:thức\\s*ăn|dược\\s*phẩm|giống|nguyên\\s*liệu|bánh|kẹo|sơn|mực|keo|giấy|đồ|nến|thuốc)|gieo\\s*trồng|bảo\\s*vệ|chiếu\\s*sáng|tẩy\\s*rửa|bôi\\s*trơn|đóng\\s*gói|cách\\s*nhiệt|cách\\s*điện|làm\\s*kín|bịt\\s*kín|lọc|bơm|nén|hút|đo|cắt|khoan|hàn|nướng|sưởi|làm\\s*mát|giặt|sấy|in|vận\\s*tải|chở\\s*(?:hàng|người)|lắp\\s*(?:cho|trên|trong)|sản\\s*xuất|chế\\s*biến|nấu|đựng|chứa|giữ|tránh\\s*thai|chắn\\s*ánh\\s*sáng|lấy\\s*dấu|tắm|cầu\\s*nguyện|đánh\\s*lửa|khử\\s*mùi|điều\\s*chỉnh|trang\\s*trí',
+  'dùng\\s*(?:để|cho|làm|trong)|sử\\s*dụng|phục\\s*vụ|chuyên\\s*dùng|để\\s+(?:làm|đúc|đắp|ghép|buộc|đóng|vẽ|tạo|chứa|đựng|giữ|bọc|bảo\\s*vệ|cắt|khoan|hàn|nướng|sưởi|lọc|bơm|nén|hút|đo|chống|bắt|phóng|phát|nhân\\s*giống|chở|kéo|nâng|mang|gieo\\s*trồng)|làm\\s+[\\p{L}]{2,20}|vệ\\s*sinh|nhiên\\s*liệu|cốt\\s*bê\\s*tông|chuyển\\s*nhiệt|dán\\s*tường|vàng\\s*mã|điện\\s*tâm\\s*đồ|thuốc\\s*(?:lá|thú\\s*y|trừ|nhuộm)|bảo\\s*vệ|chiếu\\s*sáng|tẩy\\s*rửa|bôi\\s*trơn|đóng\\s*gói|cách\\s*nhiệt|cách\\s*điện|bịt\\s*kín|bịt\\s*nút|lọc|bơm|nén|hút|đo|cắt|khoan|hàn|nướng|sưởi|giặt|sấy|in|vận\\s*tải|chở\\s*(?:hàng|người)|lắp\\s*(?:cho|trên|trong)|sản\\s*xuất|chế\\s*biến|nấu|đựng|chứa|giữ|tránh\\s*thai|chắn\\s*ánh\\s*sáng|lấy\\s*dấu|tắm|cầu\\s*nguyện|đánh\\s*lửa|khử\\s*mùi|điều\\s*chỉnh|trang\\s*trí|an\\s*toàn|xịt\\s*tóc|đánh\\s*cá|nhạc\\s*cụ|câu\\s*cá|thể\\s*thao|bowling|cảnh\\s*sát|văn\\s*phòng|gia\\s*dụng|công\\s*nghiệp|điện\\s*ảnh|điện\\s*thoại|viễn\\s*thông|tàu\\s*thủy|khai\\s*thác\\s*mỏ|ô\\s*tô|xe\\s*đạp|yên\\s*cương|y\\s*tế|phẫu\\s*thuật|nội\\s*thất|xây\\s*dựng|truyền\\s*hình|vô\\s*tuyến|phát\\s*sóng|máy\\s*nghiền|bật\\s*lửa|bảo\\s*quản|giải\\s*phẫu|thí\\s*nghiệm|đánh\\s*dấu|tạo\\s*vân|đổi\\s*tiền|mực\\s*dấu|sàn\\s*khảm|chịu\\s*áp\\s*lực|cần\\s*trục|máy\\s*rèn|máy\\s*đúc|máy\\s*thanh\\s*toán|ống\\s*nhòm|ống\\s*xì|ống\\s*huỳnh\\s*quang|ống\\s*camera|ống\\s*phát|khối\\s*phổ\\s*kế|rơ\\s*le|cuộn\\s*cảm|tụ\\s*(?:giấy|gốm)|bút\\s*(?:chì|phớt)|giá\\s*đỡ|khung\\s*giá|khung\\s*ray|khung\\s*ô|ống\\s*xả|giảm\\s*thanh|thùng\\s*xe|túi\\s*khí|thanh\\s*chống|tấm\\s*hướng|nắp\\s*cống|bao\\s*ngón|lưới\\s*bao|đồng\\s*hồ|chỉ\\s*huy|múa|đồ\\s*chơi|trò\\s*chơi|hái\\s*bông|vẽ|viết|trang\\s*điểm|ruột\\s*chì|thiết\\s*bị\\s*ghi|rãnh\\s*tiếng|cơ\\s*điện',
 );
 const RE_GIA_CONG_AM = uBoundary(
-  'đã\\s*(?:bào|chà\\s*nhám|nối|đánh\\s*bóng|gia\\s*công|tinh\\s*chế|hóa\\s*dẻo|epoxy\\s*hóa|khử|tái\\s*sinh|pha\\s*trộn|làm\\s*khô|cắt|nghiền|xay|nung|thiêu\\s*kết|cán|kéo|rèn|đúc|dập|ép|hàn|sơn|phủ|mạ|tráng|nhuộm|tẩy|in)|chưa\\s*gia\\s*công|không\\s*dệt|dệt\\s*thoi|dệt\\s*kim|lưu\\s*hóa|huyền\\s*phù|nhũ\\s*tương',
+  '(?:đã|được|chưa|không|còn|có|hóa|ngâm|tái|chế|tinh|lưu|tráng|phủ|mạ|sấy|nướng|nung|luộc|rang|xay|nghiền|cán|kéo|rèn|đúc|dập|ép|hàn|sơn|nhuộm|tẩy|cắt|bào|chà|đánh|giặt|làm|rập|đục|chải|pha|trộn|lắp|dát|ghép|xếp|chiết|cô\\s*đặc|thiêu\\s*kết|bóc|uốn|xe|bện|dệt|móc|đan|luyện|chưng\\s*cất|xử\\s*lý|điều\\s*chế|tổng\\s*hợp|biến\\s*tính|tăng\\s*cường)?\\s*(?:làm\\s*(?:chun|nhăn|khô|cứng|mát|sạch|kín|mỏng|dày)|rập\\s*nổi|đục\\s*lỗ|tráng\\s*(?:cao\\s*su|thiếc|men|nhựa|kẽm|bạc|vàng|phủ)|mạ\\s*(?:vàng|bạc|kẽm|thiếc|crom|niken)|dát\\s*phủ|pha\\s*trộn|ngâm\\s*tẩm|tái\\s*(?:sinh|chế|este)|tẩy\\s*trắng|chải\\s*(?:thô|kỹ)|chưa\\s*gia\\s*công|đã\\s*gia\\s*công|gia\\s*công|hóa\\s*dẻo|tinh\\s*chế|tinh\\s*luyện|lưu\\s*hóa|lắp\\s*ráp|dệt\\s*(?:kim|thoi|vân)|không\\s*dệt|cán\\s*(?:nóng|nguội)|ép\\s*đùn|thiêu\\s*kết|bảo\\s*quản|làm\\s*khô|xử\\s*lý|điều\\s*chế|chiết|chưng\\s*cất|cô\\s*đặc|tổng\\s*hợp|biến\\s*tính|tăng\\s*cường|đánh\\s*bóng|bào|chà\\s*nhám|nối\\s*đầu|cắt\\s*sẵn|xi\\s*măng\\s*hóa|kết\\s*tủa|ghép\\s*(?:nhiều|từng)|tráng|phủ|mạ|nhuộm|bện|xe|dệt|nén|phóng\\s*điện|khử\\s*protein|epoxy\\s*hóa|bóng\\s*mờ|tự\\s*nhân\\s*bản|tạo\\s*ngọt|bổ\\s*sung)',
 );
-const RE_DEP_TAX_AM = /^(?:của|từ|loại\s+(?:có|dùng|sử\s+dụng|khác|chưa|đã|không|phù\s+hợp|thích\s+hợp|ăn\s+được)|có\s+(?:chỉ\s+số|lực\s+đẩy|dung\s+tích|công\s+suất|chiều|đường\s+kính|hàm\s+lượng|khối\s+lượng|trọng\s+lượng|độ|tốc\s+độ|tần\s+số|điện\s+áp)|đã\s+(?:tinh\s+chế|hóa\s+dẻo|chế\s+biến|tái|bóc|làm|sấy|cắt|gia\s+công|nấu|luộc|rang|nghiền|xay|trộn|lọc|đóng|phủ|mạ)|chưa\s+(?:có|bóc|hóa\s+dẻo|tinh\s+chế|gia\s+công|lắp|làm|được)|không\s+(?:hoạt\s+động|có|quá|chứa)|hoạt\s+động\s+bằng|phù\s+hợp|thích\s+hợp|công\s+suất|bộ\s+phận|phụ\s+tùng|linh\s+kiện|dạng\s+(?:phân\s+tán|hạt|lỏng|bột|mảnh|tấm|ống|viên|nhão|khối|khác)|hình\s+(?:vuông|tròn|chữ\s+nhật)|tăng\s+cường)\b/iu;
-const RE_VI_SP_AM = uBoundary('bánh|kẹo|rượu|cà\\s*phê|trà|si\\s*rô|nước\\s*xốt|thạch|mỳ|bột|chất|dầu|mỡ|miến|dán|đèn|máy|tủ|xe|quặng|xỉ|sợi|vải|gạch|đá|gương|lọ|đĩa|thanh|băng|vòng|ghế|thẻ|cảm\\s*biến');
-const RE_EN_SP_AM = uBoundary('coffee|fiber|case|speaker|blower|tailgate|wire|card|sensor|soap|flavour|oil|terminal|light|mask|masque|deck|film|lace|warmer|membrane|optics');
-const RE_CHEM_OR_CODE_KNOWN = /(?:#&|\b(?:CAS|Ferro|oxide|salicylate|Bentonit|Platinum|Chế phẩm hóa học)\b)/iu;
+const RE_FORM_AM = uBoundary(
+  'dạng\\s*(?:tờ|tấm|hạt|lỏng|bột|mảnh|ống|viên|nhão|khối|sợi|thanh|cuộn|phân\\s*tán|hòa\\s*tan|keo|vân|tranh|xirô|cốm|lượn\\s*sóng)|hình\\s*(?:tròn|vuông|chữ\\s*nhật|tam\\s*giác|vương\\s*miện|lục\\s*giác|làn\\s*sóng)|nhiều\\s*lớp|một\\s*lớp|vân\\s*(?:điểm|chéo)|khổ\\s*(?:mở|đóng)|đặc\\s*không\\s*xốp|chưa\\s*bóc\\s*vỏ|đã\\s*bóc\\s*vỏ|làn\\s*sóng|cô\\s*đặc|lượn\\s*sóng',
+);
+const RE_DEP_TAX_AM = /^(?:của|từ(?!\s+điển)|loại\s+(?:có|dùng|sử\s+dụng|khác|chưa|đã|không|phù\s+hợp|thích\s+hợp|ăn\s+được|tươi|sống|đông\s+lạnh)|có\s+(?:chỉ\s+số|lực\s+đẩy|dung\s+tích|công\s+suất|chiều|đường\s+kính|hàm\s+lượng|khối\s+lượng|trọng\s+lượng|độ|tốc\s+độ|tần\s+số|điện\s+áp)|đã\s+(?:tinh\s+chế|hóa\s+dẻo|chế\s+biến|tái|bóc|tách|làm|sấy|cắt|gia\s+công|nấu|luộc|rang|nghiền|xay|trộn|lọc|đóng|phủ|mạ|thuộc)|chưa\s+(?:có|bóc|tách|hóa\s+dẻo|tinh\s+chế|gia\s+công|lắp|làm|được)|không\s+(?:hoạt\s+động|có|quá|chứa)|hoạt\s+động\s+bằng|phù\s+hợp|thích\s+hợp|công\s+suất|bộ\s+phận|phụ\s+tùng|linh\s+kiện|dạng\s+(?:phân\s+tán|hạt|lỏng|bột|mảnh|tấm|ống|viên|nhão|khối|khác)|hình\s+(?:vuông|tròn|chữ\s+nhật)|tăng\s+cường)(?![\p{L}\p{N}])/iu;
+const RE_VI_SP_AM = uBoundary('bánh|kẹo|rượu|cà\\s*phê|trà|si\\s*rô|nước\\s*xốt|thạch|mỳ|bột|chất|dầu|mỡ|miến|dán|đèn|máy|tủ|xe|quặng|xỉ|sợi|vải|gạch|đá|gương|lọ|đĩa|thanh|băng|vòng|ghế|thẻ|cảm\\s*biến|mặt\\s*nạ|hỗn\\s*hợp|dung\\s*dịch|chế\\s*phẩm|phụ\\s*gia|thực\\s*phẩm|dụng\\s*cụ|thiết\\s*bị|hóa\\s*chất');
+const RE_EN_SP_AM = uBoundary('coffee|fiber|case|speaker|blower|tailgate|wire|card|sensor|soap|flavour|oil|terminal|light|mask|masque|deck|film|lace|warmer|membrane|optics|fluid|aromatics|patch|controller|spaghetti|cell|sterols|kindle|electric|car');
+const RE_CHEM_OR_CODE_KNOWN = uBoundary('#&|CAS|Ferro|oxide|salicylate|Bentonit|Platinum|Solution|Chế phẩm hóa học');
+const RE_RANH_GIOI_CUM_AM = /(?:\s*[,;(]\s*|\s+(?:của|dùng|sử\s+dụng|cho|để|và|hoặc|kể\s+cả|lắp|trừ|bằng|với|ở|trên|trong|có|không|đã|chưa|bảo\s+hộ|cách\s+điện|chống\s+cháy|xe\s+đạp|xe\s+máy|lao\s+động|quần\s+áo|giày|khác)\s*|\s+khác$)/iu;
+const RE_KY_TU_NGOAC_NHAY_MO = /[()[\]"'\u201c\u201d]/;
+
+function coNgoacVaNhayCanBang(text) {
+  const s = String(text || '');
+  let dTron = 0;
+  let dVuong = 0;
+  for (const ch of s) {
+    if (ch === '(') dTron += 1;
+    else if (ch === ')') { if (dTron === 0) return false; dTron -= 1; }
+    else if (ch === '[') dVuong += 1;
+    else if (ch === ']') { if (dVuong === 0) return false; dVuong -= 1; }
+  }
+  if (dTron !== 0 || dVuong !== 0) return false;
+  // Bo ky hieu inch sau chu so (vd 58"), kiem tra dau nhay doi con lai phai chan
+  const boInch = s.replace(/\d+(?:[.,]\d+)?\s*"/g, '');
+  if (((boInch.match(/"/g) || []).length & 1) !== 0) return false;
+  let dCurly = 0;
+  for (const ch of s) {
+    if (ch === '\u201c') dCurly += 1;
+    else if (ch === '\u201d') { if (dCurly === 0) return false; dCurly -= 1; }
+  }
+  return dCurly === 0;
+}
+
+function trichCumMoDauSach(vn) {
+  const s = String(vn || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+  const idx = s.search(RE_RANH_GIOI_CUM_AM);
+  if (idx <= 0) return '';
+  const cum = s.slice(0, idx).replace(/[,;:\-–—]+$/, '').trim();
+  const words = cum.split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > 4) return '';
+  if (cum.length < 5 || cum.length > 32) return '';
+  if (s.length < cum.length + 4) return '';
+  if (RE_KY_TU_NGOAC_NHAY_MO.test(cum) || cum.includes(',')) return '';
+  if (RE_DAU_PHU_THUOC_MO_AM.test(cum) || RE_DUOI_CUT_MO_AM.test(cum) || RE_MO_DAU_THU_TUC_HOAC_CUT.test(cum)) return '';
+  return coNgoacVaNhayCanBang(cum) ? cum : '';
+}
 
 function mod(a, b) {
   if (!b || b <= 0) return 0;
@@ -197,6 +242,24 @@ function catGonRanhGioiAnToan(text, maxLen) {
     return stack.length > 0 ? stack[0] : -1;
   };
 
+  const layViTriNhayMoThua = (str) => {
+    const cStack = [];
+    const qPositions = [];
+    for (let i = 0; i < str.length; i += 1) {
+      const ch = str[i];
+      if (ch === '\u201c') cStack.push(i);
+      else if (ch === '\u201d') {
+        if (cStack.length === 0) return -2;
+        cStack.pop();
+      } else if (ch === '"') {
+        const truoc = str.slice(0, i);
+        if (!/\d\s*$/.test(truoc)) qPositions.push(i);
+      }
+    }
+    if (cStack.length > 0) return cStack[0];
+    return (qPositions.length & 1) !== 0 ? qPositions[qPositions.length - 1] : -1;
+  };
+
   let ket = s;
   if (s.length > maxLen) {
     const cat = s.slice(0, maxLen);
@@ -227,8 +290,16 @@ function catGonRanhGioiAnToan(text, maxLen) {
     return '';
   }
 
+  const nhayThua = layViTriNhayMoThua(ket);
+  if (nhayThua === -2) return '';
+  if (nhayThua >= 15) {
+    ket = ket.slice(0, nhayThua);
+  } else if (nhayThua >= 0) {
+    return '';
+  }
+
   ket = ket.replace(/[,;:\-–—\s]+$/, '').trim();
-  return layViTriNgoacMoThua(ket) === -1 ? ket : '';
+  return (layViTriNgoacMoThua(ket) === -1 && coNgoacVaNhayCanBang(ket)) ? ket : '';
 }
 
 function chonTrichNguyenVan(hoSoThat, moDau) {
@@ -420,7 +491,7 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
   const ungVien = [];
   const daThayKd = new Set();
 
-  const themUngVien = (nguonId, moTa, loaiThieu, moDauRieng = null) => {
+  const themUngVien = (nguonId, moTa, loaiThieu, moDauRieng = null, chNum = 0) => {
     const kd = khongDau(moTa);
     if (!kd || tapSplitKeyDung.has(kd) || daThayKd.has(kd)) return;
     if (kiemBanGhiLotBoThu({ id: nguonId, nguonId, moTa }, chiMucBoThu)) return;
@@ -431,6 +502,7 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
       kd,
       loaiThieu,
       moDauRieng,
+      chNum,
       sortKey: sha256Hex(`${nguonId}|${kd}`),
     });
   };
@@ -442,6 +514,7 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
   for (const maKhoa of khoaList) {
     const arr = precedentsRaw[maKhoa];
     if (!Array.isArray(arr)) continue;
+    const chNum = Number(maKhoa.slice(0, 2)) || 0;
     for (const o of arr) {
       if (!o) continue;
       const so = chuanSoThongBao(o.tbTchqNumber);
@@ -450,29 +523,32 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
       if (!name || /^CBP CROSS/i.test(name)) continue;
       const nguonId = `tb:${so}`;
       const hong = lyDoBanGhiHong(o);
-      if (hong) {
-        if (hong === 'KHONG_MO_TA' && !RE_LOI_CHUA_TACH.test(name) && !RE_HAS_HS_AM.test(name) && name.length >= 10) {
-          themUngVien(nguonId, name, 'thieu_chung');
-        }
-        continue;
-      }
       const laMoHo = (s) => (
         !RE_HAS_HS_AM.test(s)
         && !RE_LOI_CHUA_TACH.test(s)
         && !RE_MAT_BROAD_AM.test(s)
         && !RE_USE_BROAD_AM.test(s)
+        && !RE_GIA_CONG_AM.test(s)
+        && !RE_FORM_AM.test(s)
         && !RE_VI_SP_AM.test(s)
         && !RE_EN_SP_AM.test(s)
         && !RE_CHEM_OR_CODE_KNOWN.test(s)
+        && !/#&/.test(s)
       );
-      if (name.length < 35 && laMoHo(name)) {
-        themUngVien(nguonId, name, 'thieu_chung');
+      if (hong) {
+        if (hong === 'KHONG_MO_TA' && name.length >= 10 && laMoHo(name)) {
+          themUngVien(nguonId, name, 'thieu_chung', null, chNum);
+        }
+        continue;
+      }
+      if (name.length >= 6 && name.length < 35 && laMoHo(name) && coNgoacVaNhayCanBang(name)) {
+        themUngVien(nguonId, name, 'thieu_chung', null, chNum);
       }
       const idxDash = name.indexOf(' — ');
       if (idxDash > 0) {
         const tr = name.slice(0, idxDash).trim();
-        if (tr.length >= 6 && tr.length <= 35 && laMoHo(tr)) {
-          themUngVien(nguonId, tr, 'thieu_chung');
+        if (tr.length >= 6 && tr.length <= 35 && laMoHo(tr) && coNgoacVaNhayCanBang(tr)) {
+          themUngVien(nguonId, tr, 'thieu_chung', null, chNum);
         }
       }
     }
@@ -485,12 +561,12 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
       if (pat?.id !== 'marketing-only' && pat?.id !== 'origin-missing') continue;
       const ex = String(pat.example || '').normalize('NFC').replace(/\s+/g, ' ').trim();
       if (ex.length >= 6 && !RE_HAS_HS_AM.test(ex)) {
-        themUngVien(`anti_pattern:${pat.id}`, ex, 'thieu_chung');
+        themUngVien(`anti_pattern:${pat.id}`, ex, 'thieu_chung', null, 0);
       }
     }
   } catch { /* bỏ qua nếu thiếu tệp tùy chọn */ }
 
-  // 3. Biểu thuế công khai thật (data/tax.json): dòng phụ thuộc thiếu tên hàng/chất liệu/công dụng hoặc thiếu chính thuộc tính được hỏi
+  // 3. Biểu thuế công khai thật (data/tax.json): dòng phụ thuộc thiếu tên hàng hoặc cặp (cụm mở đầu sạch, mô tả thật còn thiếu chính chiều đang hỏi)
   const taxRaw = JSON.parse(fs.readFileSync(path.join(GOC, 'data/tax.json'), 'utf8'));
   for (const ma of Object.keys(taxRaw || {}).sort()) {
     const x = taxRaw[ma];
@@ -504,39 +580,43 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
       .replace(/\s+/g, ' ')
       .trim();
     if (vn.length < 10) continue;
-    if (/^(?:loại khác|các loại khác|khác)$/iu.test(vn) || /\(\*\)/.test(vn)) continue;
+    if (/^(?:loại khác|các loại khác|khác)$/iu.test(vn) || /\(\*\)/.test(vn) || /\(\d+\)/.test(vn)) continue;
     if (RE_HAS_HS_AM.test(vn)) continue;
 
     const nguonId = `tax:${hs}`;
     const coMatChu = RE_MAT_BROAD_AM.test(vn);
     const coUseChu = RE_USE_BROAD_AM.test(vn);
     const coGiaCongChu = RE_GIA_CONG_AM.test(vn);
+    const coFormChu = RE_FORM_AM.test(vn);
 
-    if (RE_DEP_TAX_AM.test(vn) && !coMatChu && !coUseChu) {
-      themUngVien(nguonId, vn, 'thieu_chung');
+    if (RE_DEP_TAX_AM.test(vn)) {
+      if (!coMatChu && !coUseChu && !coGiaCongChu && !coFormChu) {
+        themUngVien(nguonId, vn, 'thieu_chung', null, chNum);
+      }
       continue;
     }
 
-    const tuDau = vn.split(/\s+/).slice(0, 2).join(' ').replace(/[,;:\-–—]+$/, '').trim();
-    if (
-      tuDau.length < 3
-      || tuDau.length >= 24
-      || tuDau.includes(',')
-      || RE_DUOI_CUT_MO_AM.test(tuDau)
-      || RE_DAU_PHU_THUOC_MO_AM.test(tuDau)
-      || RE_MO_DAU_THU_TUC_HOAC_CUT.test(tuDau)
-    ) {
-      continue;
-    }
-    const cauMoTuDau = layCauMoCached(tuDau);
+    const cumMoDau = trichCumMoDauSach(vn);
+    if (!cumMoDau) continue;
+    const cauMoTuDau = layCauMoCached(cumMoDau);
     if (!cauMoTuDau) continue;
     const qNoiDung = String(cauMoTuDau.noiDung || '');
-    if (chNum >= 39 && !coMatChu && (qNoiDung.includes('chất liệu cấu thành chính') || qNoiDung.includes('làm từ chất liệu chính nào'))) {
-      themUngVien(nguonId, vn, 'thieu_chat_lieu', tuDau);
-    } else if (chNum >= 39 && !coMatChu && qNoiDung.includes('chất liệu gì và tồn tại ở dạng')) {
-      themUngVien(nguonId, vn, 'thieu_chat_lieu_hinh_thai', tuDau);
-    } else if (chNum >= 28 && !coUseChu && !coGiaCongChu && qNoiDung.includes('dùng cho công dụng gì')) {
-      themUngVien(nguonId, vn, 'thieu_cong_dung', tuDau);
+    const laNhomVatLieu = ((chNum >= 39 && chNum <= 83) || (chNum >= 94 && chNum <= 96)) && chNum !== 49;
+    if (
+      laNhomVatLieu
+      && !coMatChu
+      && (qNoiDung.includes('chất liệu cấu thành chính') || qNoiDung.includes('làm từ chất liệu chính nào'))
+    ) {
+      themUngVien(nguonId, vn, 'thieu_chat_lieu', cumMoDau, chNum);
+    } else if (
+      chNum >= 44
+      && !/^(?:axit|muối|máy)(?![\p{L}\p{N}])/iu.test(vn)
+      && !coUseChu
+      && !coGiaCongChu
+      && !coFormChu
+      && qNoiDung.includes('dùng cho công dụng gì')
+    ) {
+      themUngVien(nguonId, vn, 'thieu_cong_dung', cumMoDau, chNum);
     }
   }
 
@@ -556,23 +636,32 @@ function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienB
     const net0 = b0Am?.bonNetHinhDung || {};
     const net1 = s1bAm?.bonNetHinhDung || {};
     const hasMat = Boolean(net0.chatLieu || net1.chatLieu || RE_MAT_BROAD_AM.test(uv.moTa));
-    const hasForm = Boolean(net0.dangTonTaiKichThuoc || net1.dangTonTaiKichThuoc);
-    const hasUse = Boolean(net0.congDung || net1.congDung || net0.cachLamViec || net1.cachLamViec || RE_USE_BROAD_AM.test(uv.moTa));
+    const hasForm = Boolean(net0.dangTonTaiKichThuoc || net1.dangTonTaiKichThuoc || RE_FORM_AM.test(uv.moTa));
+    const hasUse = Boolean(
+      net0.congDung || net1.congDung || net0.cachLamViec || net1.cachLamViec
+      || RE_USE_BROAD_AM.test(uv.moTa) || RE_GIA_CONG_AM.test(uv.moTa),
+    );
 
     if (uv.loaiThieu === 'thieu_chung') {
       if (b0Am?.veDuocSanPham || hasMat || hasForm || hasUse) continue;
     } else if (uv.loaiThieu === 'thieu_chat_lieu') {
       if (hasMat) continue;
-    } else if (uv.loaiThieu === 'thieu_chat_lieu_hinh_thai') {
-      if (hasMat || hasForm) continue;
     } else if (uv.loaiThieu === 'thieu_cong_dung') {
-      if (hasUse || RE_GIA_CONG_AM.test(uv.moTa)) continue;
+      if (hasUse || hasForm) continue;
+    } else {
+      continue;
     }
 
+    const laNhomCongNghiep = uv.chNum >= 72
+      || /(?:bộ\s*phận|phụ\s*tùng|linh\s*kiện|máy|động\s*cơ|thiết\s*bị|xe|tàu)/iu.test(uv.moTa);
+    const nguonMoDauChung = laNhomCongNghiep ? MO_DAU_CONG_NGHIEP : MO_DAU_CHUNG;
     const moDauAm = uv.moDauRieng
-      || MO_DAU_THIEU_DU_KIEN[chiSoBam(`${uv.nguonId}|${uv.kd}:moAm`, MO_DAU_THIEU_DU_KIEN.length)];
+      || nguonMoDauChung[chiSoBam(`${uv.nguonId}|${uv.kd}:moAm`, nguonMoDauChung.length)];
     const cauAm = layCauMoCached(moDauAm);
     if (!cauAm) continue;
+    // Khớp chéo lần cuối giữa cặp (moTa, noiDung) bảo đảm 0 câu hỏi mở bị trả lời sẵn trong moTa
+    if (cauAm.noiDung.includes('chất liệu') && hasMat) continue;
+    if (cauAm.noiDung.includes('công dụng') && hasUse) continue;
 
     tapSplitKeyDung.add(uv.kd);
     const hashAm = sha256Hex(`${uv.nguonId}:${uv.kd}:${moDauAm}`).slice(0, 16);
@@ -650,6 +739,7 @@ export function sinhDuLieuCauMoBuoc0(tuyChon = {}) {
       const sau = lamSachVanBanMoTa(capTach.sau);
       if (
         truoc.length >= 3
+        && coNgoacVaNhayCanBang(truoc)
         && !RE_MO_DAU_THU_TUC_HOAC_CUT.test(truoc)
         && !RE_DUOI_CUT.test(truoc)
         && sau.length >= 18
@@ -689,10 +779,17 @@ export function sinhDuLieuCauMoBuoc0(tuyChon = {}) {
     const b0Full = hieuHangBuoc0({ moTaKhach: uv.productName });
     const tuDau = uv.productName.split(/\s+/).slice(0, 2).join(' ').replace(/[,;:\-–—]+$/, '').trim();
     const ungVienMoDau = [];
-    if (tuDau.length >= 3 && tuDau.length < 24 && !RE_DUOI_CUT.test(tuDau) && !RE_MO_DAU_THU_TUC_HOAC_CUT.test(tuDau)) {
+    if (
+      tuDau.length >= 3
+      && tuDau.length < 24
+      && coNgoacVaNhayCanBang(tuDau)
+      && !RE_DUOI_CUT_MO_AM.test(tuDau)
+      && !RE_DAU_PHU_THUOC_MO_AM.test(tuDau)
+      && !RE_MO_DAU_THU_TUC_HOAC_CUT.test(tuDau)
+    ) {
       ungVienMoDau.push(tuDau);
     }
-    ungVienMoDau.push(MO_DAU_THIEU_DU_KIEN[chiSoBam(`${uv.canonicalKey}:mo`, MO_DAU_THIEU_DU_KIEN.length)]);
+    ungVienMoDau.push(MO_DAU_CONG_NGHIEP[chiSoBam(`${uv.canonicalKey}:mo`, MO_DAU_CONG_NGHIEP.length)]);
     const moDauChon = ungVienMoDau[chiSoBam(`${uv.canonicalKey}:chon_mo`, ungVienMoDau.length)];
 
     const cauDayDu = layCauHoiMoTuB0(moDauChon);

@@ -25,6 +25,61 @@ const DIR_1 = path.join(os.tmpdir(), `hs-cau-mo-t1-${STAMP}`);
 const DIR_2 = path.join(os.tmpdir(), `hs-cau-mo-t2-${STAMP}`);
 const DIR_CAM = path.join(GOC, `tmp-cam-cau-mo-${STAMP}`);
 const DIR_LEAK = path.join(os.tmpdir(), `hs-cau-mo-leak-${STAMP}`);
+const DIR_FULL = path.join(os.tmpdir(), `hs-cau-mo-full-${STAMP}`);
+
+const RE_DAU_PHU_THUOC_KIEM = /^(?:của|từ(?!\s+điển)|bằng|với|theo|để|cho|được|đã|chưa|không|có|dạng|loại|hình\s+(?:tròn|vuông|chữ\s*nhật|tam\s*giác|vương\s*miện|lục\s*giác|thang|ống)|kiểu|(?:bộ\s*phận|phụ\s*tùng|linh\s*kiện|sản\s*phẩm)(?!\s*$)(?!\s+(?:mới|chưa\s+rõ))|phù\s*hợp|thích\s*hợp|tăng\s*cường|hoạt\s*động|sử\s*dụng|dùng|trừ|kể\s*cả|bao\s*gồm|gồm|các|những|khối\s*lượng|trọng\s*lượng|công\s*suất|hàm\s*lượng|dung\s*tích|kích\s*thước|tốc\s*độ|điện\s*áp|tần\s*số|nhiệt\s*độ|chiều|đường\s*kính|dệt\s*kim|điều\s*khiển|ở|thu|làm|đóng|định\s*lượng|hàn|hợp\s*chất)(?![\p{L}\p{N}])/iu;
+const MA_AM_CAM_HOI_QUY = new Set([
+  'tax:59022020',
+  'tax:44219120',
+  'tax:48181000',
+  'tax:48084000',
+  'tax:40012910',
+  'tax:39172923',
+  'tax:44011100',
+  'tax:44011200',
+]);
+const RE_AM_TRA_LOI_CONG_DUNG = /(?<![\p{L}\p{N}])(?:vệ\s*sinh|làm\s*mép\s*lốp|để\s*làm\s*diêm|đã\s*làm\s*chun|làm\s*nhăn|rập\s*nổi|đục\s*lỗ|tráng\s*cao\s*su|đã\s*được\s*làm\s*cứng|được\s*làm\s*khô)(?![\p{L}\p{N}])/iu;
+const RE_AM_TRA_LOI_CHAT_LIEU = /(?<![\p{L}\p{N}])(?:từ\s*cây|từ\s*nhựa|từ\s*protein|lá\s*kim|cao\s*su|nhựa\s*amino)(?![\p{L}\p{N}])/iu;
+
+function ngoacVaNhayCanBang(str) {
+  const s = String(str || '');
+  let dTron = 0;
+  let dVuong = 0;
+  let dCurly = 0;
+  for (const ch of s) {
+    if (ch === '(') dTron += 1;
+    else if (ch === ')') { if (dTron === 0) return false; dTron -= 1; }
+    else if (ch === '[') dVuong += 1;
+    else if (ch === ']') { if (dVuong === 0) return false; dVuong -= 1; }
+    else if (ch === '\u201c') dCurly += 1;
+    else if (ch === '\u201d') { if (dCurly === 0) return false; dCurly -= 1; }
+  }
+  if (dTron !== 0 || dVuong !== 0 || dCurly !== 0) return false;
+  const boInch = s.replace(/\d+(?:[.,]\d+)?\s*"/g, '');
+  return ((boInch.match(/"/g) || []).length & 1) === 0;
+}
+
+function demCapRoJaccardCheoPhan(dsBanGhi, nguong = 0.65) {
+  const tokTap = (s) => new Set(khongDau(s).split(/[^a-z0-9]+/).filter((x) => x.length >= 3));
+  const tokRows = dsBanGhi.map((r) => ({ phan: r.phan, laDapAnAm: r.laDapAnAm, toks: tokTap(r.moTa) }));
+  let soRoJaccard = 0;
+  let soRoJaccardAm = 0;
+  for (let i = 0; i < tokRows.length; i += 1) {
+    const a = tokRows[i];
+    for (let j = i + 1; j < tokRows.length; j += 1) {
+      const b = tokRows[j];
+      if (a.phan === b.phan) continue;
+      let inter = 0;
+      for (const w of a.toks) if (b.toks.has(w)) inter += 1;
+      const u = a.toks.size + b.toks.size - inter;
+      if (u > 0 && inter / u >= nguong) {
+        soRoJaccard += 1;
+        if (a.laDapAnAm || b.laDapAnAm) soRoJaccardAm += 1;
+      }
+    }
+  }
+  return { soRoJaccard, soRoJaccardAm };
+}
 
 let daPass = 0;
 let daFail = 0;
@@ -285,27 +340,44 @@ try {
     `soTienToToKhai=${soTienToToKhai} soTrichGachDai=${soTrichGachDai}`);
 
   // Kiểm không rò Jaccard >= 0.65 giữa MỌI cặp chéo phần (train / val / holdout) cho CẢ mẫu dương và mẫu âm
-  const tokTap = (s) => new Set(khongDau(s).split(/[^a-z0-9]+/).filter((x) => x.length >= 3));
-  const tokRows = rows.map((r) => ({ phan: r.phan, laDapAnAm: r.laDapAnAm, toks: tokTap(r.moTa) }));
-  let soRoJaccard = 0;
-  let soRoJaccardAm = 0;
-  for (let i = 0; i < tokRows.length; i += 1) {
-    const a = tokRows[i];
-    for (let j = i + 1; j < tokRows.length; j += 1) {
-      const b = tokRows[j];
-      if (a.phan === b.phan) continue;
-      let inter = 0;
-      for (const w of a.toks) if (b.toks.has(w)) inter += 1;
-      const u = a.toks.size + b.toks.size - inter;
-      if (u > 0 && inter / u >= 0.65) {
-        soRoJaccard += 1;
-        if (a.laDapAnAm || b.laDapAnAm) soRoJaccardAm += 1;
-      }
-    }
-  }
+  const { soRoJaccard, soRoJaccardAm } = demCapRoJaccardCheoPhan(rows, 0.65);
   kiem('không rò tương đồng Jaccard >= 0.65 chéo phần cho cả mẫu dương và mẫu âm',
     soRoJaccard === 0 && soRoJaccardAm === 0,
     `soRoJaccard=${soRoJaccard} soRoJaccardAm=${soRoJaccardAm}`);
+
+  // 4b. Chạy sinh FULL (không giới hạn --gioi-han-tien-le hay --so-mau-am) và kiểm hồi quy trên toàn bộ tập sinh đầy đủ
+  const rFull = chayNode(['scripts/sinh-du-lieu-day-cau-mo-buoc-0.mjs', '--json', `--ra=${DIR_FULL}`]);
+  kiem('sinh FULL toàn tập thoát 0', rFull.exit === 0, `exit=${rFull.exit} ${rFull.stderr}`);
+  const fullRows = fs.readFileSync(path.join(DIR_FULL, 'all.jsonl'), 'utf8')
+    .split('\n')
+    .filter((d) => d.trim())
+    .map((d) => JSON.parse(d));
+  const fullAm = fullRows.filter((r) => r.laDapAnAm);
+  const fullSoDauPhuThuoc = fullRows.filter(
+    (r) => (r.laDapAnAm || r.nguonDuLieu === 'tien_le_day_du') && RE_DAU_PHU_THUOC_KIEM.test(r.moDauKhach),
+  );
+  const fullSoNgoacNhayLoi = fullRows.filter((r) => !ngoacVaNhayCanBang(r.moDauKhach) || !ngoacVaNhayCanBang(r.dapAn) || !ngoacVaNhayCanBang(r.trich));
+  const fullSoAmHoiQuySai = fullAm.filter((r) => (
+    MA_AM_CAM_HOI_QUY.has(r.nguonId)
+    || ['Từ tre', 'Để đúc', 'Có dải', 'Vải "vòng', 'Metanol (rượu', 'Malonylurea (axit'].includes(r.moDauKhach)
+    || (r.noiDung.includes('công dụng') && RE_AM_TRA_LOI_CONG_DUNG.test(r.moTa))
+    || (r.noiDung.includes('chất liệu') && RE_AM_TRA_LOI_CHAT_LIEU.test(r.moTa))
+  ));
+  const fullJaccard = demCapRoJaccardCheoPhan(fullRows, 0.65);
+  const fullToKhai = fullRows.filter((r) => /^tờ khai hải quan(?![\p{L}\p{N}])/iu.test(r.moDauKhach) || /^tờ khai hải quan(?![\p{L}\p{N}])/iu.test(r.dapAn));
+  const fullTrichDash = fullRows.filter((r) => !r.laDapAnAm && /[,;:\-–—]\s*$/u.test(r.trich));
+  kiem('tập FULL có 0 moDauKhach cụt phụ thuộc, 0 ngoặc/nháy lẻ, 0 ca âm hồi quy sai và 0 rò Jaccard >= 0.65',
+    fullAm.length >= 100
+    && fullSoDauPhuThuoc.length === 0
+    && fullSoNgoacNhayLoi.length === 0
+    && fullSoAmHoiQuySai.length === 0
+    && fullToKhai.length === 0
+    && fullTrichDash.length === 0
+    && fullJaccard.soRoJaccard === 0
+    && fullJaccard.soRoJaccardAm === 0,
+    `fullAm=${fullAm.length} dauPhu=${fullSoDauPhuThuoc.length} ngoac=${fullSoNgoacNhayLoi.length} `
+    + `amSai=${fullSoAmHoiQuySai.map((x) => `${x.nguonId}:${x.moDauKhach}`).join(',')} `
+    + `toKhai=${fullToKhai.length} dash=${fullTrichDash.length} jacc=${JSON.stringify(fullJaccard)}`);
 
   // 5. Kiểm chống lọt bộ thử 1.815 ca phải đạt tongTrung === 0 + gài ca ngược bắt lọt EXIT=1
   const rKiem = chayNode(['scripts/kiem-lot-bo-thu-3099.mjs', `--du-lieu=${DIR_1}`, '--json']);
@@ -330,6 +402,7 @@ try {
   fs.rmSync(DIR_2, { recursive: true, force: true });
   fs.rmSync(DIR_CAM, { recursive: true, force: true });
   fs.rmSync(DIR_LEAK, { recursive: true, force: true });
+  fs.rmSync(DIR_FULL, { recursive: true, force: true });
 }
 
 console.log(`=== ALL ${daPass} TESTS PASSED ===`);
