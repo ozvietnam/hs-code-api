@@ -2,7 +2,7 @@
 
 - **Nguồn:** rulings.cbp.gov (Customs Rulings Online Search System, U.S. Customs and Border Protection). Lấy từng phán quyết qua đường tra công khai `GET /api/ruling/<số>` bằng `scripts/phan-quyet/cross-do.mjs` (không dùng tìm kiếm có captcha, không vượt).
 - **Giấy phép:** tài liệu của chính phủ liên bang Mỹ — miền công cộng (17 U.S.C. §105; data.gov ghi usa.gov/government-works). CEO cho công khai bản đã lọc (17/12/2026).
-- **Phạm vi bản này:** dãy số `N` mới nhất trở xuống (máy dò vẫn đang chạy tiếp dãy `N` cũ hơn và dãy `H`); `tong-ket.json` ghi số đã đọc, đã giữ, đã bỏ theo lý do, số chỗ đã che, theo chương.
+- **Phạm vi bản này:** toàn bộ dãy `N` và `H` máy dò đọc được tới 20/12/2026 (85.379 phán quyết: 69.620 `N`, 15.759 `H`; máy dò đã chạy xong, 0 lỗi). `tong-ket.json` ghi số đã đọc, đã giữ, đã bỏ theo lý do (phần lớn phán quyết `H` không có mã phân loại hàng), số chỗ đã che, theo chương.
 - **Đã thay đổi so với nguồn** (`scripts/phan-quyet/cross-loc.mjs`, dùng lại `lamSachCross` của `lap-vao-doc.mjs`):
   - bỏ đầu thư (cơ quan, số hồ sơ, **tên và địa chỉ người xin**), lời chào có tên, khuôn mẫu cuối thư (thuế bổ sung, điều khoản, tên và thư điện tử cán bộ);
   - che: danh xưng + tên người (`[tên]`), tên cán bộ sau "NIS" / "Import Specialist", bên xin sau "on behalf of" (`[bên xin]`), số điện thoại (`[điện thoại]`), thư điện tử;
