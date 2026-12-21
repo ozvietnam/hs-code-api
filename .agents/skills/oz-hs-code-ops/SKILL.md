@@ -87,12 +87,13 @@ node scripts/bench-soat.mjs --ghi
 node scripts/test-doc-counts.mjs
 node scripts/test-bang-co.mjs
 node scripts/test-dau-noi.mjs
+node scripts/test-lop-kho.mjs
 node scripts/test-so-do-mermaid.mjs
 node scripts/test-cong-cu-vong-3.mjs
 node scripts/test-cau-hoi-co-can-cu.mjs
 node scripts/test-kiem-pr-l1.mjs
 ```
-If `data/luat/dau-noi.json` changed, regenerate the Mermaid diagram first with `npm run gen:diagrams`.
+If `data/luat/dau-noi.json` changed, regenerate the Mermaid diagram first with `npm run gen:diagrams`. If any file under `data/` was added, moved, or removed, declare/update its layer in `data/lop-kho.json` first so `node scripts/test-lop-kho.mjs` passes.
 
 ### Test Log Proof (`dem-ca-test.mjs`)
 Never trust `=== ALL TESTS PASSED ===` in isolation (it prints mid-suite) and never claim "green" without counting real cases + `EXIT=0`:
@@ -101,6 +102,7 @@ Never trust `=== ALL TESTS PASSED ===` in isolation (it prints mid-suite) and ne
   node scripts/test-doc-counts.mjs &&
   node scripts/test-bang-co.mjs &&
   node scripts/test-dau-noi.mjs &&
+  node scripts/test-lop-kho.mjs &&
   node scripts/test-so-do-mermaid.mjs &&
   node scripts/test-cong-cu-vong-3.mjs &&
   node scripts/test-cau-hoi-co-can-cu.mjs &&
