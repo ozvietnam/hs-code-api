@@ -1,3 +1,4 @@
+import './test-isolate-data.mjs';
 // scripts/test-sinh-du-lieu-day-cau-mo-buoc-0.mjs — Kiểm thử tất định sinh dữ liệu câu mở Bước 0 hoiMoBuoc0 và chống lọt 1.815 ca (#3099).
 
 import assert from 'node:assert/strict';
@@ -127,6 +128,12 @@ try {
   const phanTheoMoTa = new Map();
   const phanTheoDapAn = new Map();
   const phanTheoTrich = new Map();
+  const moDauAmSet = new Set();
+  const cauAmSet = new Set();
+  const phanAmSet = new Set();
+  let soStubGia = 0;
+  let soTienToToKhai = 0;
+  let soTrichGachDai = 0;
   let cauTrucOk = true;
   let chiTietLoi = '';
 
@@ -167,6 +174,12 @@ try {
     }
     phanTheoMoTa.set(mk, row.phan);
     if (!row.laDapAnAm) {
+      if (/^tờ khai hải quan\b/iu.test(row.moDauKhach) || /^tờ khai hải quan\b/iu.test(row.dapAn)) {
+        soTienToToKhai += 1;
+      }
+      if (/[,;:\-–—]\s*$/u.test(row.trich)) {
+        soTrichGachDai += 1;
+      }
       if (phanTheoDapAn.has(dk) && phanTheoDapAn.get(dk) !== row.phan) {
         cauTrucOk = false;
         chiTietLoi = `rò dapAn giữa các phần ở ${row.id}`;
@@ -196,6 +209,13 @@ try {
         chiTietLoi = `cắt đứt số thập phân trong trich ở ${row.id}: ${row.trich}`;
         break;
       }
+    } else {
+      if (String(row.nguonId || '').startsWith('stub:') || /^(?:Mục hàng mã SP-|Lô đối chiếu ĐC-)/.test(row.moTa)) {
+        soStubGia += 1;
+      }
+      moDauAmSet.add(row.moDauKhach);
+      cauAmSet.add(row.noiDung);
+      phanAmSet.add(row.phan);
     }
 
     // Kiểm tra tương thích với traLoiMoHinh -> nhanTraLoi -> kiemBangChung -> chuCuaKhach
@@ -257,22 +277,35 @@ try {
     }
   }
   kiem('mọi bản ghi khớp hợp đồng traLoiMoHinh, kiemBangChung, chuCuaKhach và không rò split', cauTrucOk, chiTietLoi);
+  kiem('không còn mẫu âm bịa từ khuôn stub: và mẫu âm dùng nhiều câu mở / nhiều câu hỏi',
+    soStubGia === 0 && moDauAmSet.size >= 4 && cauAmSet.size >= 2 && phanAmSet.size >= 2,
+    `soStubGia=${soStubGia} moDauAm=${moDauAmSet.size} cauAm=${cauAmSet.size} phanAm=${phanAmSet.size}`);
+  kiem('không còn tiền tố tờ khai hải quan và không còn trich kết thúc bằng dấu gạch/chấm câu treo',
+    soTienToToKhai === 0 && soTrichGachDai === 0,
+    `soTienToToKhai=${soTienToToKhai} soTrichGachDai=${soTrichGachDai}`);
 
-  // Kiểm không rò Jaccard >= 0.7 giữa val/holdout với train trên toàn bộ tập sinh thử
+  // Kiểm không rò Jaccard >= 0.65 giữa MỌI cặp chéo phần (train / val / holdout) cho CẢ mẫu dương và mẫu âm
   const tokTap = (s) => new Set(khongDau(s).split(/[^a-z0-9]+/).filter((x) => x.length >= 3));
-  const trainToks = rows.filter((r) => r.phan === 'train' && !r.laDapAnAm).map((r) => tokTap(r.moTa));
+  const tokRows = rows.map((r) => ({ phan: r.phan, laDapAnAm: r.laDapAnAm, toks: tokTap(r.moTa) }));
   let soRoJaccard = 0;
-  for (const r of rows) {
-    if (r.phan === 'train' || r.laDapAnAm) continue;
-    const s = tokTap(r.moTa);
-    for (const ts of trainToks) {
+  let soRoJaccardAm = 0;
+  for (let i = 0; i < tokRows.length; i += 1) {
+    const a = tokRows[i];
+    for (let j = i + 1; j < tokRows.length; j += 1) {
+      const b = tokRows[j];
+      if (a.phan === b.phan) continue;
       let inter = 0;
-      for (const w of s) if (ts.has(w)) inter += 1;
-      const u = s.size + ts.size - inter;
-      if (u > 0 && inter / u >= 0.7) { soRoJaccard += 1; break; }
+      for (const w of a.toks) if (b.toks.has(w)) inter += 1;
+      const u = a.toks.size + b.toks.size - inter;
+      if (u > 0 && inter / u >= 0.65) {
+        soRoJaccard += 1;
+        if (a.laDapAnAm || b.laDapAnAm) soRoJaccardAm += 1;
+      }
     }
   }
-  kiem('không rò tương đồng Jaccard >= 0.7 giữa val/holdout và train', soRoJaccard === 0, `soRoJaccard=${soRoJaccard}`);
+  kiem('không rò tương đồng Jaccard >= 0.65 chéo phần cho cả mẫu dương và mẫu âm',
+    soRoJaccard === 0 && soRoJaccardAm === 0,
+    `soRoJaccard=${soRoJaccard} soRoJaccardAm=${soRoJaccardAm}`);
 
   // 5. Kiểm chống lọt bộ thử 1.815 ca phải đạt tongTrung === 0 + gài ca ngược bắt lọt EXIT=1
   const rKiem = chayNode(['scripts/kiem-lot-bo-thu-3099.mjs', `--du-lieu=${DIR_1}`, '--json']);

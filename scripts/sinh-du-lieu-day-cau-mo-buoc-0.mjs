@@ -19,6 +19,7 @@ const GOC = path.resolve(__dirname, '..');
 
 const { nuaCuaSo, lyDoBanGhiHong, chuanSoThongBao } = require('../lib/tri-thuc/chia-doi-tb-tchq');
 const { hieuHangBuoc0 } = require('../lib/tri-thuc/buoc-0-hieu-hang');
+const { danhGiaDuBanChatB0 } = require('../lib/tri-thuc/cong-ban-chat-b0');
 const { KHOA_HOI_MO_BUOC_0, NGUON_HOI_MO_BUOC_0, laMoDauKhongNghia } = require('../lib/tri-thuc/ghep-chuoi');
 const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi');
 
@@ -37,17 +38,29 @@ const MO_DAU_THIEU_DU_KIEN = [
   'Sản phẩm chưa rõ chất liệu và công dụng',
 ];
 
-const KHUON_STUB_THIEU_THONG_TIN = [
-  (k, n) => `Mục hàng mã SP-${k} số lượng ${n} đơn vị, chưa rõ đặc tính.`,
-  (k, n) => `Ký hiệu tham chiếu M-${k} ghi nhận ${n} khoản, chưa có mô tả chi tiết.`,
-  (k, n) => `Số hiệu chứng từ CT-${k} gồm ${n} mục kê khai, chờ bổ sung thông tin.`,
-  (k, n) => `Lô đối chiếu ĐC-${k} có ${n} dòng dữ liệu, hiện chưa nêu chủng loại.`,
-];
+const uBoundary = (inner) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${inner})(?![\\p{L}\\p{N}])`, 'iu');
 
 const RE_LOI_CHUA_TACH = /(?:chưa tách được mô tả|không có (?:data|dữ liệu|thông tin) mô tả|hàng hóa theo thông báo)/iu;
-const RE_TIEN_TO_THU_TUC = /^(?:theo hồ sơ xác định trước mã số[^:]*:\s*|thông tin mặt hàng như sau\s*:\s*|\d+\.\s*tóm tắt mô tả(?:\s+hàng hóa)?[^:]*:\s*|tóm tắt mô tả(?:\s+hàng hóa)?[^:]*:\s*|[-–—]\s*thành phần,?\s*cấu tạo\s*:\s*|[-–—]\s*công dụng\s*:\s*)+/iu;
-const RE_MO_DAU_THU_TUC_HOAC_CUT = /^(?:theo hồ sơ|\d+\.\s*tóm tắt|thông tin mặt hàng|hàng hóa theo thông báo)/iu;
+const RE_TIEN_TO_THU_TUC = /^(?:theo hồ sơ xác định trước mã số[^:\n]{0,80}:\s*|thông tin mặt hàng như sau\s*:\s*|\d+\.\s*tóm tắt mô tả(?:\s+hàng hóa)?[^:\n]{0,80}:\s*|tóm tắt mô tả(?:\s+hàng hóa)?[^:\n]{0,80}:\s*|tờ khai hải quan\s*:\s*|[-–—]\s*thành phần,?\s*cấu tạo\s*:\s*|[-–—]\s*công dụng\s*:\s*)/iu;
+const RE_MO_DAU_THU_TUC_HOAC_CUT = /^(?:theo hồ sơ|\d+\.\s*tóm tắt|thông tin mặt hàng|hàng hóa theo thông báo|tờ khai hải quan)/iu;
 const RE_DUOI_CUT = /(?:gồm(?:\s+có)?|như\s+sau|cấu\s+tạo\s+gồm|bằng|gắn|dùng\s+cho|của|từ|với|theo|hoặc|và)$/iu;
+const RE_DUOI_CUT_MO_AM = /(?:gồm(?:\s+có)?|như\s+sau|cấu\s+tạo\s+gồm|bằng|gắn|dùng\s+cho|của|từ|với|theo|hoặc|và|cho|bảo|làm|dùng|có|không|để|về|trên|dưới|trong|ngoài|đã|chưa)$/iu;
+const RE_DAU_PHU_THUOC_MO_AM = /^(?:của|từ|bằng|với|theo|để|cho|được|đã|chưa|không|có|dạng|loại|phù\s*hợp|thích\s*hợp|tăng\s*cường)\b/iu;
+
+const RE_HAS_HS_AM = uBoundary('(?:nhóm|phân\\s*nhóm|chương|mục)\\s*\\d|\\d{2,4}\\.\\d{2}(?:\\.\\d{2})?|\\d{4,8}');
+const RE_MAT_BROAD_AM = uBoundary(
+  'nhựa|cao\\s*su|thép|inox|sắt|gang|đồng|nhôm|kẽm|chì|thiếc|niken|titan|kim\\s*loại|hợp\\s*kim|gỗ|tre|nứa|giấy|carton|bìa|vải|bông|len|lụa|sợi|da|thủy\\s*tinh|pha\\s*lê|gốm|sứ|đá|xi\\s*măng|cát|đất\\s*sét|xenlophan|vật\\s*liệu|chất\\s*dẻo|bitum|sáp|dầu|mỡ|axit|acid|muối|nước|bột\\s*giấy|tinh\\s*thể|kính|plastic|poly[a-z0-9]{0,24}|copolymer|silicone|acrylic|nylon|metal|steel|iron|copper|brass|aluminum|aluminium|rubber|wood|glass|ceramic|paper|leather|fabric|cotton|polyester|epoxy|graphite|than\\s*chì|cao\\s*lanh|thạch\\s*anh|amiăng|mica|bê\\s*tông|vàng|bạc|platin|bạch\\s*kim',
+);
+const RE_USE_BROAD_AM = uBoundary(
+  'dùng\\s*(?:để|cho|làm|trong)|sử\\s*dụng|phục\\s*vụ|chuyên\\s*dùng|làm\\s*(?:thức\\s*ăn|dược\\s*phẩm|giống|nguyên\\s*liệu|bánh|kẹo|sơn|mực|keo|giấy|đồ|nến|thuốc)|gieo\\s*trồng|bảo\\s*vệ|chiếu\\s*sáng|tẩy\\s*rửa|bôi\\s*trơn|đóng\\s*gói|cách\\s*nhiệt|cách\\s*điện|làm\\s*kín|bịt\\s*kín|lọc|bơm|nén|hút|đo|cắt|khoan|hàn|nướng|sưởi|làm\\s*mát|giặt|sấy|in|vận\\s*tải|chở\\s*(?:hàng|người)|lắp\\s*(?:cho|trên|trong)|sản\\s*xuất|chế\\s*biến|nấu|đựng|chứa|giữ|tránh\\s*thai|chắn\\s*ánh\\s*sáng|lấy\\s*dấu|tắm|cầu\\s*nguyện|đánh\\s*lửa|khử\\s*mùi|điều\\s*chỉnh|trang\\s*trí',
+);
+const RE_GIA_CONG_AM = uBoundary(
+  'đã\\s*(?:bào|chà\\s*nhám|nối|đánh\\s*bóng|gia\\s*công|tinh\\s*chế|hóa\\s*dẻo|epoxy\\s*hóa|khử|tái\\s*sinh|pha\\s*trộn|làm\\s*khô|cắt|nghiền|xay|nung|thiêu\\s*kết|cán|kéo|rèn|đúc|dập|ép|hàn|sơn|phủ|mạ|tráng|nhuộm|tẩy|in)|chưa\\s*gia\\s*công|không\\s*dệt|dệt\\s*thoi|dệt\\s*kim|lưu\\s*hóa|huyền\\s*phù|nhũ\\s*tương',
+);
+const RE_DEP_TAX_AM = /^(?:của|từ|loại\s+(?:có|dùng|sử\s+dụng|khác|chưa|đã|không|phù\s+hợp|thích\s+hợp|ăn\s+được)|có\s+(?:chỉ\s+số|lực\s+đẩy|dung\s+tích|công\s+suất|chiều|đường\s+kính|hàm\s+lượng|khối\s+lượng|trọng\s+lượng|độ|tốc\s+độ|tần\s+số|điện\s+áp)|đã\s+(?:tinh\s+chế|hóa\s+dẻo|chế\s+biến|tái|bóc|làm|sấy|cắt|gia\s+công|nấu|luộc|rang|nghiền|xay|trộn|lọc|đóng|phủ|mạ)|chưa\s+(?:có|bóc|hóa\s+dẻo|tinh\s+chế|gia\s+công|lắp|làm|được)|không\s+(?:hoạt\s+động|có|quá|chứa)|hoạt\s+động\s+bằng|phù\s+hợp|thích\s+hợp|công\s+suất|bộ\s+phận|phụ\s+tùng|linh\s+kiện|dạng\s+(?:phân\s+tán|hạt|lỏng|bột|mảnh|tấm|ống|viên|nhão|khối|khác)|hình\s+(?:vuông|tròn|chữ\s+nhật)|tăng\s+cường)\b/iu;
+const RE_VI_SP_AM = uBoundary('bánh|kẹo|rượu|cà\\s*phê|trà|si\\s*rô|nước\\s*xốt|thạch|mỳ|bột|chất|dầu|mỡ|miến|dán|đèn|máy|tủ|xe|quặng|xỉ|sợi|vải|gạch|đá|gương|lọ|đĩa|thanh|băng|vòng|ghế|thẻ|cảm\\s*biến');
+const RE_EN_SP_AM = uBoundary('coffee|fiber|case|speaker|blower|tailgate|wire|card|sensor|soap|flavour|oil|terminal|light|mask|masque|deck|film|lace|warmer|membrane|optics');
+const RE_CHEM_OR_CODE_KNOWN = /(?:#&|\b(?:CAS|Ferro|oxide|salicylate|Bentonit|Platinum|Chế phẩm hóa học)\b)/iu;
 
 function mod(a, b) {
   if (!b || b <= 0) return 0;
@@ -83,7 +96,7 @@ function lamSachVanBanMoTa(text) {
   let truoc = '';
   while (s !== truoc) {
     truoc = s;
-    s = s.replace(RE_TIEN_TO_THU_TUC, '').replace(/^[-\s•]+/, '').trim();
+    s = s.replace(RE_TIEN_TO_THU_TUC, '').replace(/^[-–—\s•]+/, '').trim();
   }
   return s;
 }
@@ -137,11 +150,11 @@ function tachMenhDeAnToan(text) {
       const truoc = s.slice(batDau, i).trim();
       if (/(?:^|\s)\d{1,3}$/.test(truoc)) continue; // Tránh tách số thứ tự "2. Tóm tắt"
     }
-    const doan = s.slice(batDau, i).replace(/^[-\s]+/, '').trim();
+    const doan = s.slice(batDau, i).replace(/^[-–—\s]+/, '').trim();
     if (doan) ketQua.push(doan);
     batDau = i + 1;
   }
-  const cuoi = s.slice(batDau).replace(/^[-\s]+/, '').trim();
+  const cuoi = s.slice(batDau).replace(/^[-–—\s]+/, '').trim();
   if (cuoi) ketQua.push(cuoi);
   return ketQua;
 }
@@ -214,7 +227,7 @@ function catGonRanhGioiAnToan(text, maxLen) {
     return '';
   }
 
-  ket = ket.replace(/[,;:\-\s]+$/, '').trim();
+  ket = ket.replace(/[,;:\-–—\s]+$/, '').trim();
   return layViTriNgoacMoThua(ket) === -1 ? ket : '';
 }
 
@@ -234,7 +247,7 @@ function chonTrichNguyenVan(hoSoThat, moDau) {
       return sach;
     }
   }
-  const cat = catGonRanhGioiAnToan(s.replace(/^[-\s]+/, ''), 120);
+  const cat = catGonRanhGioiAnToan(s.replace(/^[-–—\s]+/, ''), 120);
   if (cat.length >= 15 && s.includes(cat) && demTuMoi(cat, moDau) >= 1 && !RE_TIEN_TO_THU_TUC.test(cat)) {
     return cat;
   }
@@ -305,9 +318,9 @@ function thuThapTienLeDuc(precedentsRaw, chiMucBoThu, gioiHan = 0) {
   return gioiHan > 0 ? ds.slice(0, gioiHan) : ds;
 }
 
-/** Gom cụm chống rò giữa train/val/holdout theo nguonId, tiền tố 48 ký tự đầu, dapAn/trich trùng và Jaccard moTa >= 0.65. */
-function ganPhanTheoCum(banGhiDuong) {
-  const n = banGhiDuong.length;
+/** Gom cụm chống rò giữa train/val/holdout theo nguonId, tiền tố 48 ký tự đầu, dapAn/trich trùng (chỉ mẫu dương) và Jaccard moTa >= 0.65 (cả mẫu dương và âm). */
+function ganPhanTheoCum(banGhi) {
+  const n = banGhi.length;
   const cha = Array.from({ length: n }, (_, i) => i);
   const tim = (x) => {
     let r = x;
@@ -332,15 +345,17 @@ function ganPhanTheoCum(banGhiDuong) {
   const tokenSets = [];
   const nguocToken = new Map();
   for (let i = 0; i < n; i += 1) {
-    const r = banGhiDuong[i];
+    const r = banGhi[i];
     const mk = khongDau(r.moTa);
     noiKhoa(`id:${r.nguonId}`, i);
     noiKhoa(`mk:${mk}`, i);
     if (mk.length >= 24) noiKhoa(`p48:${mk.slice(0, 48)}`, i);
-    const dk = khongDau(r.dapAn);
-    if (dk) noiKhoa(`dap:${dk}`, i);
-    const tk = khongDau(r.trich);
-    if (tk) noiKhoa(`tr:${tk}`, i);
+    if (!r.laDapAnAm) {
+      const dk = khongDau(r.dapAn);
+      if (dk) noiKhoa(`dap:${dk}`, i);
+      const tk = khongDau(r.trich);
+      if (tk) noiKhoa(`tr:${tk}`, i);
+    }
 
     const tokens = new Set(mk.split(/[^a-z0-9]+/).filter((t) => t.length >= 3));
     tokenSets.push(tokens);
@@ -353,22 +368,30 @@ function ganPhanTheoCum(banGhiDuong) {
   for (let i = 0; i < n; i += 1) {
     const sA = tokenSets[i];
     if (sA.size === 0) continue;
-    const minOverlap = Math.ceil((0.65 / 1.65) * sA.size);
-    const demChung = new Map();
-    // Chỉ cần quét từ ít gặp nhất cho tới đủ điều kiện (nguyên lý pigeonhole hoặc quét hết trừ từ quá phổ biến > 0.35*n)
-    const nguongTanSuat = Math.max(400, Math.floor(n * 0.4));
-    for (const t of sA) {
-      const dsIdx = nguocToken.get(t);
-      if (!dsIdx || dsIdx.length > nguongTanSuat) continue;
+    // Bất kỳ tập B nào có Jaccard(A, B) >= 0.65 đều có giao |A ∩ B| >= ceil(0.65 * |A|).
+    // Theo nguyên lý chuồng bồ câu, B buộc phải chứa ít nhất 1 trong (|A| - minOverlap + 1) từ hiếm nhất của A.
+    const minOverlap = Math.ceil(0.65 * sA.size);
+    const soTuQuet = sA.size - minOverlap + 1;
+    const sapXepTu = [...sA].sort(
+      (a, b) => (nguocToken.get(a)?.length || 0) - (nguocToken.get(b)?.length || 0),
+    );
+    const ungVien = new Set();
+    for (let k = 0; k < soTuQuet; k += 1) {
+      const dsIdx = nguocToken.get(sapXepTu[k]);
+      if (!dsIdx) continue;
       for (const j of dsIdx) {
-        if (j > i) demChung.set(j, (demChung.get(j) || 0) + 1);
+        if (j > i) ungVien.add(j);
       }
     }
-    for (const [j, chung] of demChung.entries()) {
-      if (chung < minOverlap || tim(i) === tim(j)) continue;
+    for (const j of ungVien) {
+      if (tim(i) === tim(j)) continue;
       const sB = tokenSets[j];
       let exactInter = 0;
-      for (const t of sA) if (sB.has(t)) exactInter += 1;
+      if (sA.size <= sB.size) {
+        for (const t of sA) if (sB.has(t)) exactInter += 1;
+      } else {
+        for (const t of sB) if (sA.has(t)) exactInter += 1;
+      }
       const hopTap = sA.size + sB.size - exactInter;
       if (hopTap > 0 && exactInter / hopTap >= 0.65) hop(i, j);
     }
@@ -377,12 +400,200 @@ function ganPhanTheoCum(banGhiDuong) {
   const gocCum = new Map();
   for (let i = 0; i < n; i += 1) {
     const r = tim(i);
-    const nid = banGhiDuong[i].nguonId;
+    const nid = banGhi[i].nguonId;
     if (!gocCum.has(r) || nid < gocCum.get(r)) gocCum.set(r, nid);
   }
   for (let i = 0; i < n; i += 1) {
-    banGhiDuong[i].phan = chonPhanTheoBam(`cum:${gocCum.get(tim(i))}`);
+    banGhi[i].phan = chonPhanTheoBam(`cum:${gocCum.get(tim(i))}`);
   }
+}
+
+function thuThapMauAmTuKho({ precedentsRaw, chiMucBoThu, tapSplitKeyDung, phienBanDuLieu, soMauAm }) {
+  if (!soMauAm || soMauAm <= 0) return [];
+
+  const cauMoCache = new Map();
+  const layCauMoCached = (moDau) => {
+    if (!cauMoCache.has(moDau)) cauMoCache.set(moDau, layCauHoiMoTuB0(moDau));
+    return cauMoCache.get(moDau);
+  };
+
+  const ungVien = [];
+  const daThayKd = new Set();
+
+  const themUngVien = (nguonId, moTa, loaiThieu, moDauRieng = null) => {
+    const kd = khongDau(moTa);
+    if (!kd || tapSplitKeyDung.has(kd) || daThayKd.has(kd)) return;
+    if (kiemBanGhiLotBoThu({ id: nguonId, nguonId, moTa }, chiMucBoThu)) return;
+    daThayKd.add(kd);
+    ungVien.push({
+      nguonId,
+      moTa,
+      kd,
+      loaiThieu,
+      moDauRieng,
+      sortKey: sha256Hex(`${nguonId}|${kd}`),
+    });
+  };
+
+  // 1. Tiền lệ nửa DUC công khai thật nhưng thiếu dữ kiện (chỉ có tên thương mại/mã hiệu hoặc thiếu phụ lục đính kèm)
+  const khoaList = Object.keys(precedentsRaw || {})
+    .filter((k) => !k.startsWith('98'))
+    .sort((a, b) => ((b.length === 8 ? 1 : 0) - (a.length === 8 ? 1 : 0)) || a.localeCompare(b));
+  for (const maKhoa of khoaList) {
+    const arr = precedentsRaw[maKhoa];
+    if (!Array.isArray(arr)) continue;
+    for (const o of arr) {
+      if (!o) continue;
+      const so = chuanSoThongBao(o.tbTchqNumber);
+      if (!so || nuaCuaSo(so) !== 'DUC') continue;
+      const name = String(o.productName || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+      if (!name || /^CBP CROSS/i.test(name)) continue;
+      const nguonId = `tb:${so}`;
+      const hong = lyDoBanGhiHong(o);
+      if (hong) {
+        if (hong === 'KHONG_MO_TA' && !RE_LOI_CHUA_TACH.test(name) && !RE_HAS_HS_AM.test(name) && name.length >= 10) {
+          themUngVien(nguonId, name, 'thieu_chung');
+        }
+        continue;
+      }
+      const laMoHo = (s) => (
+        !RE_HAS_HS_AM.test(s)
+        && !RE_LOI_CHUA_TACH.test(s)
+        && !RE_MAT_BROAD_AM.test(s)
+        && !RE_USE_BROAD_AM.test(s)
+        && !RE_VI_SP_AM.test(s)
+        && !RE_EN_SP_AM.test(s)
+        && !RE_CHEM_OR_CODE_KNOWN.test(s)
+      );
+      if (name.length < 35 && laMoHo(name)) {
+        themUngVien(nguonId, name, 'thieu_chung');
+      }
+      const idxDash = name.indexOf(' — ');
+      if (idxDash > 0) {
+        const tr = name.slice(0, idxDash).trim();
+        if (tr.length >= 6 && tr.length <= 35 && laMoHo(tr)) {
+          themUngVien(nguonId, tr, 'thieu_chung');
+        }
+      }
+    }
+  }
+
+  // 2. Mẫu mô tả mơ hồ công khai trong data/anti-patterns.json
+  try {
+    const apRaw = JSON.parse(fs.readFileSync(path.join(GOC, 'data/anti-patterns.json'), 'utf8'));
+    for (const pat of (apRaw?.patterns || [])) {
+      if (pat?.id !== 'marketing-only' && pat?.id !== 'origin-missing') continue;
+      const ex = String(pat.example || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+      if (ex.length >= 6 && !RE_HAS_HS_AM.test(ex)) {
+        themUngVien(`anti_pattern:${pat.id}`, ex, 'thieu_chung');
+      }
+    }
+  } catch { /* bỏ qua nếu thiếu tệp tùy chọn */ }
+
+  // 3. Biểu thuế công khai thật (data/tax.json): dòng phụ thuộc thiếu tên hàng/chất liệu/công dụng hoặc thiếu chính thuộc tính được hỏi
+  const taxRaw = JSON.parse(fs.readFileSync(path.join(GOC, 'data/tax.json'), 'utf8'));
+  for (const ma of Object.keys(taxRaw || {}).sort()) {
+    const x = taxRaw[ma];
+    if (!x || !x.vn || String(x.hs || ma).startsWith('98')) continue;
+    const hs = String(x.hs || ma);
+    const chNum = Number(hs.slice(0, 2));
+    const vn = String(x.vn)
+      .normalize('NFC')
+      .replace(/^[-–—\s]+/, '')
+      .replace(/\s*\((?:SEN|\d+)\)\s*$/giu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (vn.length < 10) continue;
+    if (/^(?:loại khác|các loại khác|khác)$/iu.test(vn) || /\(\*\)/.test(vn)) continue;
+    if (RE_HAS_HS_AM.test(vn)) continue;
+
+    const nguonId = `tax:${hs}`;
+    const coMatChu = RE_MAT_BROAD_AM.test(vn);
+    const coUseChu = RE_USE_BROAD_AM.test(vn);
+    const coGiaCongChu = RE_GIA_CONG_AM.test(vn);
+
+    if (RE_DEP_TAX_AM.test(vn) && !coMatChu && !coUseChu) {
+      themUngVien(nguonId, vn, 'thieu_chung');
+      continue;
+    }
+
+    const tuDau = vn.split(/\s+/).slice(0, 2).join(' ').replace(/[,;:\-–—]+$/, '').trim();
+    if (
+      tuDau.length < 3
+      || tuDau.length >= 24
+      || tuDau.includes(',')
+      || RE_DUOI_CUT_MO_AM.test(tuDau)
+      || RE_DAU_PHU_THUOC_MO_AM.test(tuDau)
+      || RE_MO_DAU_THU_TUC_HOAC_CUT.test(tuDau)
+    ) {
+      continue;
+    }
+    const cauMoTuDau = layCauMoCached(tuDau);
+    if (!cauMoTuDau) continue;
+    const qNoiDung = String(cauMoTuDau.noiDung || '');
+    if (chNum >= 39 && !coMatChu && (qNoiDung.includes('chất liệu cấu thành chính') || qNoiDung.includes('làm từ chất liệu chính nào'))) {
+      themUngVien(nguonId, vn, 'thieu_chat_lieu', tuDau);
+    } else if (chNum >= 39 && !coMatChu && qNoiDung.includes('chất liệu gì và tồn tại ở dạng')) {
+      themUngVien(nguonId, vn, 'thieu_chat_lieu_hinh_thai', tuDau);
+    } else if (chNum >= 28 && !coUseChu && !coGiaCongChu && qNoiDung.includes('dùng cho công dụng gì')) {
+      themUngVien(nguonId, vn, 'thieu_cong_dung', tuDau);
+    }
+  }
+
+  ungVien.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.nguonId.localeCompare(b.nguonId));
+
+  const ketQua = [];
+  for (const uv of ungVien) {
+    if (ketQua.length >= soMauAm) break;
+    let b0Am = null;
+    let s1bAm = null;
+    try {
+      b0Am = hieuHangBuoc0({ moTaKhach: uv.moTa });
+      s1bAm = danhGiaDuBanChatB0({ moTaKhach: uv.moTa });
+    } catch {
+      continue;
+    }
+    const net0 = b0Am?.bonNetHinhDung || {};
+    const net1 = s1bAm?.bonNetHinhDung || {};
+    const hasMat = Boolean(net0.chatLieu || net1.chatLieu || RE_MAT_BROAD_AM.test(uv.moTa));
+    const hasForm = Boolean(net0.dangTonTaiKichThuoc || net1.dangTonTaiKichThuoc);
+    const hasUse = Boolean(net0.congDung || net1.congDung || net0.cachLamViec || net1.cachLamViec || RE_USE_BROAD_AM.test(uv.moTa));
+
+    if (uv.loaiThieu === 'thieu_chung') {
+      if (b0Am?.veDuocSanPham || hasMat || hasForm || hasUse) continue;
+    } else if (uv.loaiThieu === 'thieu_chat_lieu') {
+      if (hasMat) continue;
+    } else if (uv.loaiThieu === 'thieu_chat_lieu_hinh_thai') {
+      if (hasMat || hasForm) continue;
+    } else if (uv.loaiThieu === 'thieu_cong_dung') {
+      if (hasUse || RE_GIA_CONG_AM.test(uv.moTa)) continue;
+    }
+
+    const moDauAm = uv.moDauRieng
+      || MO_DAU_THIEU_DU_KIEN[chiSoBam(`${uv.nguonId}|${uv.kd}:moAm`, MO_DAU_THIEU_DU_KIEN.length)];
+    const cauAm = layCauMoCached(moDauAm);
+    if (!cauAm) continue;
+
+    tapSplitKeyDung.add(uv.kd);
+    const hashAm = sha256Hex(`${uv.nguonId}:${uv.kd}:${moDauAm}`).slice(0, 16);
+    ketQua.push(taoBanGhi({
+      id: `mau_am_thieu_thong_tin:${hashAm}:am`,
+      nguonDuLieu: 'mau_am_thieu_thong_tin',
+      nguonId: uv.nguonId,
+      phienBanDuLieu,
+      moTa: uv.moTa,
+      moDauKhach: moDauAm,
+      maDung: null,
+      nhomDung: null,
+      cauHoi: cauAm,
+      dapAn: 'KHONG_RO',
+      trich: '',
+      laDapAnAm: true,
+      phan: 'train',
+    }));
+  }
+
+  return ketQua;
 }
 
 function taoBanGhi({ id, nguonDuLieu, nguonId, phienBanDuLieu, moTa, moDauKhach, maDung, nhomDung, cauHoi, dapAn, trich, laDapAnAm, phan }) {
@@ -476,9 +687,11 @@ export function sinhDuLieuCauMoBuoc0(tuyChon = {}) {
 
     // 2. Trường hợp lời mở đầu ngắn/mơ hồ (phương án B <3 từ hoặc thiếu chất liệu/công dụng) trên tiền lệ nửa DUC
     const b0Full = hieuHangBuoc0({ moTaKhach: uv.productName });
-    const tuDau = uv.productName.split(/\s+/).slice(0, 2).join(' ').replace(/[,;:\-]+$/, '').trim();
+    const tuDau = uv.productName.split(/\s+/).slice(0, 2).join(' ').replace(/[,;:\-–—]+$/, '').trim();
     const ungVienMoDau = [];
-    if (tuDau.length >= 3 && tuDau.length < 24 && !RE_DUOI_CUT.test(tuDau)) ungVienMoDau.push(tuDau);
+    if (tuDau.length >= 3 && tuDau.length < 24 && !RE_DUOI_CUT.test(tuDau) && !RE_MO_DAU_THU_TUC_HOAC_CUT.test(tuDau)) {
+      ungVienMoDau.push(tuDau);
+    }
     ungVienMoDau.push(MO_DAU_THIEU_DU_KIEN[chiSoBam(`${uv.canonicalKey}:mo`, MO_DAU_THIEU_DU_KIEN.length)]);
     const moDauChon = ungVienMoDau[chiSoBam(`${uv.canonicalKey}:chon_mo`, ungVienMoDau.length)];
 
@@ -507,54 +720,19 @@ export function sinhDuLieuCauMoBuoc0(tuyChon = {}) {
     }
   }
 
-  // Gom cụm trực tiếp trên tập các mẫu dương sau khi rút gọn để bảo đảm 0 rò nguonId/tiền tố/dapAn/trich/Jaccard >= 0.65
-  ganPhanTheoCum(banGhiDuong);
-  const banGhi = [...banGhiDuong];
+  // 3. Mẫu âm KHONG_RO lấy từ bản ghi công khai thật trong kho thực sự thiếu dữ kiện (không dùng khuôn bịa)
+  const banGhiAm = thuThapMauAmTuKho({
+    precedentsRaw,
+    chiMucBoThu,
+    tapSplitKeyDung,
+    phienBanDuLieu,
+    soMauAm,
+  });
+  for (const r of banGhiAm) tapNoiDungCau.add(r.noiDung);
 
-  // 3. Mẫu âm KHONG_RO (chỉ khi hoSoThat thực sự không có thông tin mặt hàng, chất liệu, công dụng)
-  let demAm = 0;
-  let thuIndex = 0;
-  while (demAm < soMauAm && thuIndex < soMauAm * 6) {
-    thuIndex += 1;
-    const maSo = String(1000 + thuIndex).padStart(4, '0');
-    const soLuong = String(2 + mod(thuIndex * 7, 48));
-    const khuonFn = KHUON_STUB_THIEU_THONG_TIN[mod(thuIndex, KHUON_STUB_THIEU_THONG_TIN.length)];
-    const hoSoAm = khuonFn(maSo, soLuong);
-    const keyAm = khongDau(hoSoAm);
-    if (!keyAm || tapSplitKeyDung.has(keyAm)) continue;
-    if (kiemBanGhiLotBoThu({ id: `stub:${maSo}`, nguonId: `stub:${maSo}`, moTa: hoSoAm }, chiMucBoThu)) continue;
-
-    const b0Am = hieuHangBuoc0({ moTaKhach: hoSoAm });
-    const netAm = b0Am?.bonNetHinhDung || {};
-    if (b0Am?.veDuocSanPham || netAm.chatLieu || netAm.dangTonTaiKichThuoc || netAm.congDung || netAm.cachLamViec) {
-      continue;
-    }
-
-    const moDauAm = MO_DAU_THIEU_DU_KIEN[mod(thuIndex, MO_DAU_THIEU_DU_KIEN.length)];
-    const cauAm = layCauHoiMoTuB0(moDauAm);
-    if (!cauAm) continue;
-
-    tapSplitKeyDung.add(keyAm);
-    tapNoiDungCau.add(cauAm.noiDung);
-    const phan = chonPhanTheoBam(keyAm);
-    const hashAm = sha256Hex(`stub:${maSo}:${keyAm}`).slice(0, 16);
-    banGhi.push(taoBanGhi({
-      id: `mau_am_thieu_thong_tin:${hashAm}:am`,
-      nguonDuLieu: 'mau_am_thieu_thong_tin',
-      nguonId: `stub:${maSo}`,
-      phienBanDuLieu,
-      moTa: hoSoAm,
-      moDauKhach: moDauAm,
-      maDung: null,
-      nhomDung: null,
-      cauHoi: cauAm,
-      dapAn: 'KHONG_RO',
-      trich: '',
-      laDapAnAm: true,
-      phan,
-    }));
-    demAm += 1;
-  }
+  const banGhi = [...banGhiDuong, ...banGhiAm];
+  // Gom cụm đồng thời trên cả mẫu dương và mẫu âm để bảo đảm 0 rò nguonId/tiền tố/dapAn/trich/Jaccard >= 0.65
+  ganPhanTheoCum(banGhi);
 
   banGhi.sort((a, b) => a.id.localeCompare(b.id));
 
