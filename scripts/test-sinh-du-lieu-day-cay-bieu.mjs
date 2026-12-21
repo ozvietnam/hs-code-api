@@ -1,3 +1,4 @@
+import './test-isolate-data.mjs';
 // scripts/test-sinh-du-lieu-day-cay-bieu.mjs — Kiểm thử tất định sinh dữ liệu CAY_BIEU và chống lọt bộ thử 1.815 ca (#3099).
 
 import assert from 'node:assert/strict';
@@ -8,7 +9,13 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { khongDau } from './kiem-lot-bo-thu-3099.mjs';
+import { khongDau, xayChiMucBoThu3099 } from './kiem-lot-bo-thu-3099.mjs';
+import {
+  RE_LOI_CHUA_TACH,
+  lamSachMoTaTienLe,
+  thuThapUngVienTienLe,
+  ganPhanTheoCumNhom,
+} from './sinh-du-lieu-day-cay-bieu.mjs';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -114,16 +121,29 @@ try {
     (manifest.theoBacNut['4'] || 0) > 0 && ((manifest.theoBacNut['6'] || 0) + (manifest.theoBacNut['7'] || 0)) > 0,
     JSON.stringify(manifest.theoBacNut));
   kiem('tổng manifest khớp số dòng all.jsonl và tổng 3 phần',
-    manifest.tongViDu === rows.length
-    && manifest.theoPhan.train + manifest.theoPhan.val + manifest.theoPhan.holdout === rows.length);
+    manifest.chiaPhanTheo === 'cum_nhomDung'
+    && manifest.tongViDu === rows.length
+    && manifest.theoPhan.train + manifest.theoPhan.val + manifest.theoPhan.holdout === rows.length
+    && manifest.theoPhan.train > 0
+    && manifest.theoPhan.val > 0
+    && manifest.theoPhan.holdout > 0,
+    JSON.stringify({ chiaPhanTheo: manifest.chiaPhanTheo, theoPhan: manifest.theoPhan }));
 
   const phanTheoMoTa = new Map();
+  const phanTheoNhomDung = new Map();
   const dapAnTheoCapMoTaNut = new Map();
+  const nutDapAnTrain = new Set();
+  const moTaTrainTheoNhom = new Map();
+  const moTaHoldoutTheoNhom = new Map();
   let cauTrucOk = true;
   let chiTietLoi = '';
   let soKhopTienTri = 0;
+  let soGiuChoLot = 0;
+  let soTienToToKhaiLot = 0;
 
   for (const row of rows) {
+    if (RE_LOI_CHUA_TACH.test(row.moTa)) soGiuChoLot += 1;
+    if (/^[-\s•–—]*tờ khai hải quan\s*:/iu.test(row.moTa)) soTienToToKhaiLot += 1;
     if (row.loaiCau !== 'CAY_BIEU' || !/^\d{8}$/.test(row.maDung) || row.maDung.startsWith('98')) {
       cauTrucOk = false;
       chiTietLoi = `maDung/loaiCau không hợp lệ ở ${row.id}`;
@@ -139,6 +159,12 @@ try {
       chiTietLoi = `phan không hợp lệ ở ${row.id}`;
       break;
     }
+    if (phanTheoNhomDung.has(row.nhomDung) && phanTheoNhomDung.get(row.nhomDung) !== row.phan) {
+      cauTrucOk = false;
+      chiTietLoi = `rò nhomDung ${row.nhomDung} giữa các phần ở ${row.id}`;
+      break;
+    }
+    phanTheoNhomDung.set(row.nhomDung, row.phan);
     const mk = khongDau(row.moTa);
     if (phanTheoMoTa.has(mk) && phanTheoMoTa.get(mk) !== row.phan) {
       cauTrucOk = false;
@@ -146,6 +172,16 @@ try {
       break;
     }
     phanTheoMoTa.set(mk, row.phan);
+    if (!row.laDapAnAm && row.phan === 'train') {
+      nutDapAnTrain.add(`${row.nut}|${row.dapAn}`);
+    }
+    if (row.phan === 'train') {
+      if (!moTaTrainTheoNhom.has(row.nhomDung)) moTaTrainTheoNhom.set(row.nhomDung, new Set());
+      moTaTrainTheoNhom.get(row.nhomDung).add(mk);
+    } else if (row.phan === 'holdout') {
+      if (!moTaHoldoutTheoNhom.has(row.nhomDung)) moTaHoldoutTheoNhom.set(row.nhomDung, new Set());
+      moTaHoldoutTheoNhom.get(row.nhomDung).add(mk);
+    }
     const capKey = `${mk}|${row.nut}`;
     if (dapAnTheoCapMoTaNut.has(capKey) && dapAnTheoCapMoTaNut.get(capKey) !== row.dapAn) {
       cauTrucOk = false;
@@ -214,7 +250,64 @@ try {
   }
   kiem('mọi bản ghi khớp hợp đồng CAY_BIEU, D2, không rò split và khớp traLoiTienTri', cauTrucOk, chiTietLoi);
 
-  // 5. Kiểm chống lọt bộ thử 1.815 ca phải đạt tongTrung === 0
+  // 5. Độc lập theo cụm nhóm giữa train/val/holdout và sạch mô tả giữ chỗ / tiền tố tờ khai
+  const soCapNutDapAnTrung = rows.filter(
+    (r) => r.phan === 'holdout' && !r.laDapAnAm && nutDapAnTrain.has(`${r.nut}|${r.dapAn}`),
+  ).length;
+  let soCumNhomTrungTrainHold = 0;
+  for (const h4 of moTaHoldoutTheoNhom.keys()) {
+    if (moTaTrainTheoNhom.has(h4)) soCumNhomTrungTrainHold += 1;
+  }
+  kiem('độc lập theo cụm nhomDung: 0 nhóm đụng giữa các phần và 0 cặp dương (nut, dapAn) trùng train vs holdout',
+    soCumNhomTrungTrainHold === 0 && soCapNutDapAnTrung === 0,
+    `soCumNhomTrungTrainHold=${soCumNhomTrungTrainHold} soCapNutDapAnTrung=${soCapNutDapAnTrung}`);
+  kiem('không lọt mô tả giữ chỗ RE_LOI_CHUA_TACH và không còn tiền tố tờ khai hải quan',
+    soGiuChoLot === 0 && soTienToToKhaiLot === 0,
+    `soGiuChoLot=${soGiuChoLot} soTienToToKhaiLot=${soTienToToKhaiLot}`);
+
+  // 6. Ca âm đơn vị: thuThapUngVienTienLe loại bỏ mô tả giữ chỗ và làm sạch tiền tố tờ khai hải quan
+  const chiMucBoThu = xayChiMucBoThu3099();
+  const taxGia = { 39032090: { hs: '39032090' } };
+  const tienLeGia = {
+    39032090: [
+      {
+        tbTchqNumber: '1651/TB-TCHQ',
+        sourceType: 'TB-TCHQ',
+        country: 'VN',
+        productName: 'Hàng hóa theo Thông báo 1651/TB-TCHQ — chưa tách được mô tả chi tiết từ văn bản',
+      },
+      {
+        tbTchqNumber: '1651/TB-TCHQ',
+        sourceType: 'TB-TCHQ',
+        country: 'VN',
+        productName: 'Mẫu thử chưa có dữ liệu mô tả chi tiết kèm phụ lục',
+      },
+      {
+        tbTchqNumber: '1651/TB-TCHQ',
+        sourceType: 'TB-TCHQ',
+        country: 'VN',
+        productName: '- tờ khai hải quan: Hạt nhựa đồng trùng hợp styren-acrylonitril dạng nguyên sinh',
+      },
+    ],
+  };
+  const uvTestTienLe = thuThapUngVienTienLe(taxGia, tienLeGia, chiMucBoThu);
+  kiem('thuThapUngVienTienLe loại mô tả giữ chỗ (ca âm) và làm sạch tiền tố tờ khai hải quan',
+    uvTestTienLe.length === 1
+    && uvTestTienLe[0].moTa === 'Hạt nhựa đồng trùng hợp styren-acrylonitril dạng nguyên sinh'
+    && lamSachMoTaTienLe('tờ khai hải quan: Vải dệt thoi từ sợi bông') === 'Vải dệt thoi từ sợi bông',
+    JSON.stringify(uvTestTienLe));
+
+  const phanCum = ganPhanTheoCumNhom([
+    { nhomDung: '8413', canonicalKey: 'may bom ly tam loai a' },
+    { nhomDung: '8413', canonicalKey: 'may bom ly tam loai b khac han' },
+    { nhomDung: '8414', canonicalKey: 'may bom ly tam loai b khac han' },
+    { nhomDung: '8504', canonicalKey: 'bien ap kho cong suat lon' },
+  ]);
+  kiem('ganPhanTheoCumNhom gom cùng phần các mã chung nhomDung và các dòng chung canonicalKey',
+    phanCum.get(0) === phanCum.get(1) && phanCum.get(1) === phanCum.get(2) && phanCum.size === 4,
+    JSON.stringify([...phanCum.entries()]));
+
+  // 7. Kiểm chống lọt bộ thử 1.815 ca phải đạt tongTrung === 0
   const rKiem = chayNode(['scripts/kiem-lot-bo-thu-3099.mjs', `--du-lieu=${DIR_1}`, '--json']);
   const kqKiem = JSON.parse(rKiem.stdout || '{}');
   kiem('kiem-lot-bo-thu-3099 trả tongBoThu=1815, tongTrung=0, EXIT=0',

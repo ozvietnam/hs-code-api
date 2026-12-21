@@ -184,21 +184,39 @@ function thuThapUngVienBieuThue(taxMap, chiMucBoThu, gioiHan = 0) {
   return ds;
 }
 
-function thuThapUngVienTienLe(taxMap, precedentsRaw, chiMucBoThu, gioiHan = 0) {
+export const RE_LOI_CHUA_TACH = /(?:chưa tách được mô tả|(?:không|chưa) có (?:data|dữ liệu|thông tin) mô tả|hàng hóa theo thông báo)/iu;
+
+export function lamSachMoTaTienLe(raw) {
+  return String(raw == null ? '' : raw)
+    .normalize('NFC')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[-\s•–—]+/, '')
+    .replace(/^tờ khai hải quan[ \t]*:[ \t]*/iu, '')
+    .replace(/^[-\s•–—]+/, '')
+    .trim();
+}
+
+export function thuThapUngVienTienLe(taxMap, precedentsRaw, chiMucBoThu, gioiHan = 0) {
   const theoMoTa = new Map();
-  for (const [maDung, arr] of Object.entries(precedentsRaw || {})) {
+  const maList = Object.keys(precedentsRaw || {}).sort();
+  for (const maDung of maList) {
+    const arr = precedentsRaw[maDung];
     if (!/^\d{8}$/.test(maDung) || maDung.startsWith('98') || !taxMap[maDung]) continue;
     if (chu(`bieu:${maDung}`) == null || !Array.isArray(arr)) continue;
     for (const o of arr) {
       if (!o || lyDoBanGhiHong(o)) continue;
       const so = chuanSoThongBao(o.tbTchqNumber);
       if (!so || nuaCuaSo(so) !== 'DUC') continue;
-      const moTa = String(o.productName || '').normalize('NFC').replace(/\s+/g, ' ').trim();
-      if (moTa.length < 12) continue;
+      const moTaTho = String(o.productName || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+      if (RE_LOI_CHUA_TACH.test(moTaTho)) continue;
+      const moTa = lamSachMoTaTienLe(moTaTho);
+      if (moTa.length < 12 || RE_LOI_CHUA_TACH.test(moTa)) continue;
       const canonicalKey = khongDau(moTa);
       if (!canonicalKey) continue;
       const nguonId = `tb:${so}`;
       if (kiemBanGhiLotBoThu({ id: nguonId, nguonId, moTa }, chiMucBoThu)) continue;
+      if (moTaTho !== moTa && kiemBanGhiLotBoThu({ id: nguonId, nguonId, moTa: moTaTho }, chiMucBoThu)) continue;
       if (!theoMoTa.has(canonicalKey)) {
         theoMoTa.set(canonicalKey, { maSet: new Set(), ds: [] });
       }
@@ -354,6 +372,59 @@ function taoBanGhi({ uv, tag, phienBanDuLieu, nut, q, dapAn, laDapAnAm, loaiMauA
   };
 }
 
+/** Gom cụm chia train/val/holdout theo nhóm 4 số (`nhomDung`) hợp nhất với `canonicalKey`, tránh rò mã anh em và rò mô tả chéo phần. */
+export function ganPhanTheoCumNhom(ungVienList) {
+  const n = ungVienList.length;
+  const phanTheoChiSo = new Map();
+  if (n === 0) return phanTheoChiSo;
+
+  const cha = Array.from({ length: n }, (_, i) => i);
+  const tim = (x) => {
+    let r = x;
+    while (cha[r] !== r) r = cha[r];
+    let cur = x;
+    while (cur !== r) {
+      const nx = cha[cur];
+      cha[cur] = r;
+      cur = nx;
+    }
+    return r;
+  };
+  const hop = (a, b) => {
+    const ra = tim(a);
+    const rb = tim(b);
+    if (ra !== rb) cha[rb] = ra;
+  };
+
+  const theoKhoa = new Map();
+  const noiKhoa = (k, idx) => {
+    if (!k) return;
+    if (theoKhoa.has(k)) hop(theoKhoa.get(k), idx);
+    else theoKhoa.set(k, idx);
+  };
+
+  for (let i = 0; i < n; i += 1) {
+    const uv = ungVienList[i];
+    noiKhoa(`nhom:${uv.nhomDung}`, i);
+    noiKhoa(`mk:${uv.canonicalKey}`, i);
+  }
+
+  const nhomNhoNhatTheoGoc = new Map();
+  for (let i = 0; i < n; i += 1) {
+    const r = tim(i);
+    const h4 = ungVienList[i].nhomDung;
+    if (!nhomNhoNhatTheoGoc.has(r) || h4 < nhomNhoNhatTheoGoc.get(r)) {
+      nhomNhoNhatTheoGoc.set(r, h4);
+    }
+  }
+
+  for (let i = 0; i < n; i += 1) {
+    const nhomGoc = nhomNhoNhatTheoGoc.get(tim(i));
+    phanTheoChiSo.set(i, chonPhanTheoBam(`cum:${nhomGoc}`));
+  }
+  return phanTheoChiSo;
+}
+
 export function sinhDuLieuCayBieu(tuyChon = {}) {
   const kqRa = kiemTraDuongDanRaAnToan(tuyChon.ra || '');
   if (!kqRa.ok) throw new Error(kqRa.lyDo || 'Duong dan --ra khong hop le');
@@ -376,15 +447,12 @@ export function sinhDuLieuCayBieu(tuyChon = {}) {
   const tatCaUngVien = [...uvBieu, ...uvTienLe];
 
   const banGhiRaw = [];
-  const phanTheoKhoaChuan = new Map();
+  const phanTheoChiSo = ganPhanTheoCumNhom(tatCaUngVien);
   let soDuongBoQuaKhongCoNhanh = 0;
 
-  for (const uv of tatCaUngVien) {
-    let phan = phanTheoKhoaChuan.get(uv.canonicalKey);
-    if (!phan) {
-      phan = chonPhanTheoBam(uv.canonicalKey);
-      phanTheoKhoaChuan.set(uv.canonicalKey, phan);
-    }
+  for (let idxUv = 0; idxUv < tatCaUngVien.length; idxUv += 1) {
+    const uv = tatCaUngVien[idxUv];
+    const phan = phanTheoChiSo.get(idxUv);
 
     const chuoi = chuoiNutTuBac4(uv.maDung);
     const daDungNut = new Set();
@@ -480,6 +548,7 @@ export function sinhDuLieuCayBieu(tuyChon = {}) {
   const manifest = {
     phienBanKichBan: 'sinh-du-lieu-day-cay-bieu@1',
     phienBanDuLieu,
+    chiaPhanTheo: 'cum_nhomDung',
     cauHinh: {
       gopBacCay,
       loiThoatCayBieu: true,
