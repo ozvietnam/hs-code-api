@@ -1324,24 +1324,27 @@ function docIdsDaXongJsonl(filePath) {
   return ids;
 }
 
+function lamSachGiaTriEnv(v) {
+  return v == null ? '' : String(v).trim().replace(/^["']|["']$/g, '').trim();
+}
+
 export function docCauHinhMoHinh9Router() {
-  const clean = (v) => (v == null ? '' : String(v).trim().replace(/^["']|["']$/g, ''));
-  const envFile = clean(process.env.OZ_9ROUTER_ENV_FILE) || path.join(os.homedir(), '.config', 'oz', '9router.env');
+  const envFile = lamSachGiaTriEnv(process.env.OZ_9ROUTER_ENV_FILE) || path.join(os.homedir(), '.config', 'oz', '9router.env');
   const fileEnv = docTepEnvDonGian(envFile);
-  const gpuUrlRaw = clean(process.env.OZ_GPU_URL).replace(/\/+$/, '');
-  const gpuModel = clean(process.env.OZ_GPU_MODEL);
+  const gpuUrlRaw = lamSachGiaTriEnv(process.env.OZ_GPU_URL).replace(/\/+$/, '');
+  const gpuModel = lamSachGiaTriEnv(process.env.OZ_GPU_MODEL);
   const dungGpuUrl = Boolean(gpuUrlRaw);
   if (dungGpuUrl) {
     // Khi gui ve cong GPU noi bo (.131), CHI dung OZ_GPU_KEY / OZ_GPU_API_KEY hoac gia tri gia — cam gui khoa that 9Router/Hermes/OpenAI.
     const baseUrl = gpuUrlRaw.endsWith('/v1') ? gpuUrlRaw : `${gpuUrlRaw}/v1`;
-    const apiKey = clean(process.env.OZ_GPU_KEY) || clean(process.env.OZ_GPU_API_KEY) || 'oz-gpu-local';
+    const apiKey = lamSachGiaTriEnv(process.env.OZ_GPU_KEY) || lamSachGiaTriEnv(process.env.OZ_GPU_API_KEY) || 'oz-gpu-local';
     return { baseUrl, apiKey, envFile, gpuModel, dungGpuUrl };
   }
   const cacCap = [
-    [clean(process.env.OZ_9ROUTER_BASE_URL), clean(process.env.OZ_9ROUTER_API_KEY)],
-    [clean(process.env.HERMES_BASE_URL), clean(process.env.HERMES_API_KEY)],
-    [clean(process.env.OPENAI_BASE_URL), clean(process.env.OPENAI_API_KEY)],
-    [clean(fileEnv.OZ_9ROUTER_BASE_URL), clean(fileEnv.OZ_9ROUTER_API_KEY)],
+    [lamSachGiaTriEnv(process.env.OZ_9ROUTER_BASE_URL), lamSachGiaTriEnv(process.env.OZ_9ROUTER_API_KEY)],
+    [lamSachGiaTriEnv(process.env.HERMES_BASE_URL), lamSachGiaTriEnv(process.env.HERMES_API_KEY)],
+    [lamSachGiaTriEnv(process.env.OPENAI_BASE_URL), lamSachGiaTriEnv(process.env.OPENAI_API_KEY)],
+    [lamSachGiaTriEnv(fileEnv.OZ_9ROUTER_BASE_URL), lamSachGiaTriEnv(fileEnv.OZ_9ROUTER_API_KEY)],
   ];
   for (const [rawUrl, key] of cacCap) {
     const baseUrl = rawUrl.replace(/\/+$/, '');
@@ -1389,7 +1392,7 @@ export async function taoGoiMoHinhMacDinh(tenMoHinh, thongKe = null, tuyChon = {
     if (repeatPenaltyGui != null && !dungApiChat) {
       throw new Error('--chong-lap (repeat_penalty) chi co hieu luc khi dung --cong-gpu-api-chat (/api/chat); /v1/chat/completions bo qua tham so nay');
     }
-    const rawGpuUrl = String(process.env.OZ_GPU_URL || '').trim().replace(/\/+$/, '');
+    const rawGpuUrl = lamSachGiaTriEnv(process.env.OZ_GPU_URL).replace(/\/+$/, '');
     const gpuRootUrl = rawGpuUrl.replace(/(?:\/api\/chat|\/v1\/chat\/completions|\/chat\/completions|\/v1)$/i, '');
     const target = dungApiChat
       ? xacDinhEndpointGpu(gpuRootUrl)

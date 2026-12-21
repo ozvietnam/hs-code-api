@@ -737,3 +737,41 @@ await test('11. #278/#3057: cua S8 dem traLoiLech khi MO_HINH chon sai (ca 84149
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+await test('13. ADR-0043: OZ_GPU_URL co cap nhay bao ngoai van goi duoc --cong-gpu-api-chat (/api/chat)', async () => {
+  const saved = luuEnv();
+  const seen = [];
+  const srv = http.createServer((req, res) => {
+    let raw = '';
+    req.on('data', (c) => { raw += c; });
+    req.on('end', () => {
+      seen.push({ url: req.url, body: JSON.parse(raw || '{}') });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ message: { content: JSON.stringify({ traLoi: [] }) } }));
+    });
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  try {
+    const { port } = srv.address();
+    for (const rawUrl of [`"http://127.0.0.1:${port}"`, `'http://127.0.0.1:${port}/v1/'`]) {
+      xoaEnv();
+      process.env.OZ_GPU_URL = rawUrl;
+      process.env.OZ_GPU_MODEL = 'qwen3.5:9b';
+      const tk = {};
+      const goi = await taoGoiMoHinhMacDinh('OZ_GPU_MODEL', tk, {
+        congGpuApiChat: true,
+        repeatPenalty: 1.0,
+      });
+      const out = await goi([{ role: 'user', content: 'hi' }]);
+      assert.equal(out, '{"traLoi":[]}');
+      const last = seen[seen.length - 1];
+      assert.equal(last.url, '/api/chat');
+      assert.equal(last.body.options.repeat_penalty, 1.0);
+      assert.equal(tk.thamSoGui.endpoint, '/api/chat');
+      assert.equal(tk.thamSoGui.repeatPenalty, 1.0);
+    }
+  } finally {
+    await new Promise((r) => srv.close(r));
+    khoiPhucEnv(saved);
+  }
+});

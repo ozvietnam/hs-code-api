@@ -43,7 +43,7 @@ const MAU_CAM_BO_THI_MAT = [
 ];
 
 const MAU_CAM_CONG_THO = /(?:127\.0\.0\.1|localhost|0\.0\.0\.0|\[::1\]|192\.168\.[0-9.]+):(?:11434|11436|1234)\b/i;
-const MAU_BUOC_TU_CHAM = /(?:tu[-_]?cham|cham[-_]?(?:diem|[a-z0-9-]+)|kiem[-_]|tong[-_]tu[-_]jsonl|--min-pass-rate|--tong-tu-jsonl|--kiem(?:\s|=|$))/i;
+const MAU_BUOC_TU_CHAM = /(?:tu[-_]?cham|cham[-_]?(?:diem|doc[-_]phan[-_]quyet|bo[-_]de[-_]bay|kho[-_]dap[-_]an)\b|(?:^|[/\s])cham\.(?:mjs|py|js|sh)\b|kiem[-_]|(?:^|[/\s])kiem\.(?:mjs|py|js|sh)\b|tong[-_]tu[-_]jsonl|--min-pass-rate|--tong-tu-jsonl|--kiem(?:\s|=|$))/i;
 
 export function laMoHinhGemma4(model) {
   return /^gemma4(?:$|[:/-])/i.test(String(model || '').trim());
@@ -249,11 +249,36 @@ export function kiemPhieuDangKyGpu(phieu = {}, { kiemTraTepVao = false } = {}) {
       loi.push('--lenh bat buoc kem cong tu cham cuoi lenh (vd && node scripts/tu-cham.mjs ...)');
     }
     if (/do-hoi-thoai\.mjs\b/i.test(lenh)) {
-      const mLap = /--chong-lap[=\s]+([0-9.]+)/i.exec(lenh);
-      if (mLap && Number(mLap[1]) > 1.0) {
-        loi.push('do-hoi-thoai.mjs cam dung --chong-lap > 1.0 (#122: repeat_penalty=1.1 phat token prompt lam tut dung8So 59->16/424; dat <= 1.0)');
+      const dsBuocDoHoiThoai = lenh
+        .split(/(?:&&|;|\|\|)/)
+        .map((s) => s.trim())
+        .filter((s) => /do-hoi-thoai\.mjs\b/i.test(s));
+      for (const buocHoiThoai of dsBuocDoHoiThoai) {
+        const dsLap = [...buocHoiThoai.matchAll(/(?:^|\s)--chong-lap(?:=|\s+)(?:"([^"]*)"|'([^']*)'|([^\s"'&|;]+))/gi)];
+        const coCongApiChat = /(?:^|\s)--cong-gpu-api-chat(?:\s|$)/i.test(buocHoiThoai);
+        const coCoChongLap = /(?:^|\s)--chong-lap(?:\s|=|$)/i.test(buocHoiThoai);
+        let coChongLapHopLe = false;
+        for (const mLap of dsLap) {
+          const rawVal = (mLap[1] ?? mLap[2] ?? mLap[3] ?? '').trim();
+          const numVal = Number(rawVal);
+          if (!rawVal || !Number.isFinite(numVal) || numVal <= 0) {
+            loi.push(`do-hoi-thoai.mjs gia tri --chong-lap khong hop le: "${rawVal}" (phai la so > 0 va <= 1.0, vi du --chong-lap=1.0)`);
+          } else if (numVal > 1.0) {
+            loi.push('do-hoi-thoai.mjs cam dung --chong-lap > 1.0 (#122: repeat_penalty=1.1 phat token prompt lam tut dung8So 59->16/424; dat <= 1.0)');
+          } else {
+            coChongLapHopLe = true;
+          }
+        }
+        if (coCoChongLap && !dsLap.length) {
+          loi.push('do-hoi-thoai.mjs thieu gia tri sau --chong-lap (dat --chong-lap=1.0)');
+        }
+        if (coCongApiChat && !coCoChongLap) {
+          loi.push('do-hoi-thoai.mjs khi dung --cong-gpu-api-chat bat buoc truyen --chong-lap=1.0 (tranh Ollama ap repeat_penalty mac dinh > 1.0)');
+        } else if (coCongApiChat && dsLap.length && !coChongLapHopLe) {
+          // Loi cu the da duoc ghi nhan o tren.
+        }
       }
-      if (/1692|lo-[123]/i.test(`${ten} ${vao}`) && !/--buoc[=\s]+1\b/i.test(lenh) && !/--cho-nhom-dung\b/i.test(lenh)) {
+      if (/1692|lo-[123]/i.test(`${ten} ${vao}`) && !/--buoc(?:=|\s+)["']?1["']?\b/i.test(lenh) && !/--cho-nhom-dung\b/i.test(lenh)) {
         loi.push('do-hoi-thoai.mjs lo day du (1.692 ca) bat buoc ghi --buoc=1 --bo-ma-cu (mac dinh buoc=4 chi chay 454 ca)');
       }
     }

@@ -12,6 +12,7 @@ import {
   xacDinhEndpointGpu,
   thamSoMoHinhGpuChuan,
   taoThanYeuCauGpu,
+  kiemCongTuChamTrongLenh,
   kiemPhieuDangKyGpu,
   taoLenhDangKyGpu,
 } from './chuan-viec-gpu-131.mjs';
@@ -197,4 +198,89 @@ await test('5. Endpoint va tham so chuan cho gemma4 (>=4096) & qwen3.5 (repeat_p
     chonJsonNgan: true,
   });
   assert.equal(bodyChonJsonNgan.options.repeat_penalty, 1.0);
+});
+
+await test('6. Bat --chong-lap co nhay, thieu --chong-lap khi bat --cong-gpu-api-chat, va thu hep MAU_BUOC_TU_CHAM khong nhan nham cham-cheo-*', () => {
+  for (const coChongLapHopLe of [
+    '--chong-lap=1.0',
+    '--chong-lap 1.0',
+    '--chong-lap="1.0"',
+    "--chong-lap='1.0'",
+    '--chong-lap "1.0"',
+    "--chong-lap '1.0'",
+  ]) {
+    const kq = kiemPhieuDangKyGpu({
+      ...PHIEU_CHUAN,
+      moHinh: 'qwen3.5:9b',
+      chiDem: false,
+      lenh: `cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --cong-gpu-api-chat ${coChongLapHopLe} --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"`,
+    });
+    assert.equal(kq.dat, true, `Phai cho qua ${coChongLapHopLe}: ${kq.loi.join('; ')}`);
+  }
+
+  for (const coChongLapSai of [
+    '--chong-lap=1.1',
+    '--chong-lap 1.1',
+    '--chong-lap="1.1"',
+    "--chong-lap='1.1'",
+    '--chong-lap "1.1"',
+    "--chong-lap '1.1'",
+    '--chong-lap=0',
+    '--chong-lap=""',
+    '--chong-lap=abc',
+  ]) {
+    const kq = kiemPhieuDangKyGpu({
+      ...PHIEU_CHUAN,
+      moHinh: 'qwen3.5:9b',
+      chiDem: false,
+      lenh: `cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --cong-gpu-api-chat ${coChongLapSai} --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"`,
+    });
+    assert.equal(kq.dat, false, `Phai chan ${coChongLapSai}`);
+    assert.ok(kq.loi.some((x) => x.includes('--chong-lap')), `Thieu bao loi --chong-lap cho ${coChongLapSai}`);
+  }
+
+  // Khong bat --cong-gpu-api-chat nhung co --chong-lap co nhay > 1.0 van phai bi chan.
+  const kqNgoaiApiChat = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: `cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --chong-lap '1.1' --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"`,
+  });
+  assert.equal(kqNgoaiApiChat.dat, false);
+  assert.ok(kqNgoaiApiChat.loi.some((x) => x.includes('--chong-lap')));
+
+  // Bat --cong-gpu-api-chat nhung thieu --chong-lap du da co --buoc=1 -> bat buoc chan!
+  const kqThieuChongLap = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --cong-gpu-api-chat --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA"',
+  });
+  assert.equal(kqThieuChongLap.dat, false);
+  assert.ok(kqThieuChongLap.loi.some((x) => x.includes('--chong-lap')));
+
+  // Ca nguoc MAU_BUOC_TU_CHAM: cham-cheo-* va cham-bat-ky khong phai tu cham -> khong duoc nhan lam cong tu cham.
+  for (const scriptKhongTuCham of [
+    'node scripts/cham-cheo-phan-a-3099-gpu.mjs "$OZ_GPU_KET_QUA"',
+    'node scripts/cham-cheo-ban-do-4so-gemma.mjs',
+    'node scripts/cham-bai-gpu.mjs "$OZ_GPU_KET_QUA"',
+  ]) {
+    const lenh = `cd repo && node scripts/viec.mjs --ket-qua-jsonl="$OZ_GPU_KET_QUA" && ${scriptKhongTuCham}`;
+    assert.equal(kiemCongTuChamTrongLenh(lenh), false, `Khong duoc nhan nham: ${scriptKhongTuCham}`);
+    const kq = kiemPhieuDangKyGpu({ ...PHIEU_CHUAN, lenh });
+    assert.equal(kq.dat, false, `Phieu dung ${scriptKhongTuCham} phai bi chan`);
+    assert.ok(kq.loi.some((x) => x.includes('cong tu cham')));
+  }
+
+  for (const scriptTuCham of [
+    'node scripts/tu-cham.mjs "$OZ_GPU_KET_QUA"',
+    'node scripts/phan-quyet/cham-doc-phan-quyet.mjs --vao="../vao.jsonl"',
+    'node scripts/cham-diem.mjs "$OZ_GPU_KET_QUA"',
+    'node scripts/cham-bo-de-bay.mjs --tra-loi=x.csv',
+    'node scripts/bieu-thue/kiem.mjs',
+    'python3 scripts/tang-4so/cham.py ca-sai.json "$OZ_GPU_KET_QUA"',
+  ]) {
+    const lenh = `cd repo && node scripts/viec.mjs --ket-qua-jsonl="$OZ_GPU_KET_QUA" && ${scriptTuCham}`;
+    assert.equal(kiemCongTuChamTrongLenh(lenh), true, `Phai nhan cong tu cham: ${scriptTuCham}`);
+  }
 });
