@@ -1602,6 +1602,20 @@
         "doan": "process.env.HS_PN6_ANH_EM_CHOT_DONG || '').trim());"
       },
       "dieuKienBat": "Đang TẮT mặc định (L1). Đo tĩnh hai chiều ngày 16/12/2026 trên kiemPhanNhomEarlyHoi (OFF vs ON, 16.231 câu hàng thật từ oz-gold-final và precedents, 15.678 câu thuộc nhóm >=2 phân nhóm 6 số): 0/15.678 ca đổi lệch khỏi phân nhóm đúng (0 tranh chấp), 82 ca được cứu đúng phân nhóm khi đặt giả thuyết anh em khác; cứu ca nồi cơm điện 851680->851660->85166010 và giữ nguyên các ca ngược linh kiện dùng cho nồi cơm điện. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật qua Cổng thật rồi mới quyết bật HS_PN6_ANH_EM_CHOT_DONG=on."
+    },
+    {
+      "ten": "HS_LOC_OZ_CHOT_SOM",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "mac-agy",
+      "mucDich": "#3148 mục 2: khi bật (on/1/true), tinHieuTraiNhom (cổng chặn bốn nhánh chốt sớm HS_CHOT_SOM_CO_KIEM) lọc bỏ tờ khai Oz khác chương và khác bản chất (laTienLeOzTuongThich, ví dụ máy hút chân không 8422 khi xét túi màng nhựa 3923 hoặc nồi inox 7323 khi xét bếp từ 8516) trước khi tính tienLeOzDanDau. Mặc định tắt = tinHieuTraiNhom giữ nguyên 100 phần trăm hành vi origin/main ngay cả khi máy thật đang bật HS_CHOT_SOM_CO_KIEM=on và HS_TIM_TRUOC=on; phần lọc ở cờ review.reasons và declarationOptions luôn chạy (không đổi mã).",
+      "chungCu": {
+        "tep": "lib/chot-som-co-kiem.js",
+        "doan": "process.env.HS_LOC_OZ_CHOT_SOM || '').trim());"
+      },
+      "dieuKienBat": "Đang TẮT mặc định (L1). Khi tắt khớp SHA-256 đầu ra chọn mã với origin/main ngay cả dưới bộ cờ máy thật (HS_CHOT_SOM_CO_KIEM=on, HS_TIM_TRUOC=on, HS_SO_TAY=full, HS_CLASSIFY_ENGINE=loop). Sau khi gộp, QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên ca #3148 (túi màng nhựa PE 3923 vs 8422, bếp từ 8516 vs nồi inox 7323) trước khi bật HS_LOC_OZ_CHOT_SOM=on."
     }
   ]
 }

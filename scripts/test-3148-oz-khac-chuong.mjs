@@ -8,6 +8,7 @@ import './test-isolate-data.mjs';
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chayBoHoiQuy, docBoCa } from './do-hoi-quy-phan-hoi.mjs';
@@ -19,9 +20,11 @@ process.env.MIC_OFF = '1';
 process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
 process.env.HS_CLASSIFY_CROSSCHECK = '0';
 process.env.HS_ACCESS_LOG = '0';
-for (const k of ['HS_TIM_TRUOC', 'HS_CHOT_SOM_CO_KIEM', 'HS_SO_TAY', 'HS_CLASSIFY_FAST_FIRST', 'HS_CHOT_SOM_TU_DIEN', 'HS_GHEP_CHUOI']) {
+for (const k of ['HS_TIM_TRUOC', 'HS_CHOT_SOM_CO_KIEM', 'HS_LOC_OZ_CHOT_SOM', 'HS_SO_TAY', 'HS_CLASSIFY_FAST_FIRST', 'HS_CHOT_SOM_TU_DIEN', 'HS_GHEP_CHUOI']) {
   delete process.env[k];
 }
+
+const sha256 = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
 
 const cs = require('../lib/chot-som-co-kiem.js');
 const { buildDeclarationOptions } = require('../lib/declaration-options.js');
@@ -85,6 +88,38 @@ function check(name, cond, detail) {
     { topHs: '85166090', product: { nameVi: 'Bếp từ đơn 2000W', mechanism: 'điện', form: 'hoàn chỉnh' } },
   );
   check('Chặn nồi inox 7323 "dùng cho bếp từ" kéo vào bếp từ 8516', chanNoiBepTu === false, chanNoiBepTu);
+
+  // Cổng cờ L1 HS_LOC_OZ_CHOT_SOM cho tinHieuTraiNhom: mặc định TẮT giữ hành vi main, bật mới lọc
+  delete process.env.HS_LOC_OZ_CHOT_SOM;
+  check('HS_LOC_OZ_CHOT_SOM mặc định TẮT', cs.locOzChotSomBat() === false);
+  const gBag = { headings: ['3923', '8422'], ozPrecedents: ozMay, mic: null, tradeHints: null };
+  const sigOff = cs.tinHieuTraiNhom({
+    hs: '39232199',
+    gathered: gBag,
+    r1: { product: bagCtx.product },
+    raw: { tenHang: 'Túi màng nhựa đa lớp Grainpak' },
+    productName: 'Túi màng nhựa đa lớp Grainpak',
+  });
+  check('tinHieuTraiNhom khi HS_LOC_OZ_CHOT_SOM TẮT: giữ nguyên tien-le-oz:8422 như origin/main',
+    sigOff.some((s) => s.ma === 'tien-le-oz' && s.nhom === '8422'), sigOff);
+  process.env.HS_LOC_OZ_CHOT_SOM = 'on';
+  const sigOn = cs.tinHieuTraiNhom({
+    hs: '39232199',
+    gathered: gBag,
+    r1: { product: bagCtx.product },
+    raw: { tenHang: 'Túi màng nhựa đa lớp Grainpak' },
+    productName: 'Túi màng nhựa đa lớp Grainpak',
+  });
+  const sigPartOn = cs.tinHieuTraiNhom({
+    hs: '87082999',
+    gathered: { headings: ['8708', '7616'], ozPrecedents: [{ hs: '76169990', name: 'Tấm ốp gầm nhôm cho xe', oz: 4, cov: 80 }], mic: null, tradeHints: null },
+    r1: { product: { nameVi: 'Tấm bảo vệ gầm xe', mechanism: 'không áp dụng', form: 'bộ phận' } },
+    raw: { tenHang: 'Tấm bảo vệ gầm xe' },
+    productName: 'Tấm bảo vệ gầm xe',
+  });
+  delete process.env.HS_LOC_OZ_CHOT_SOM;
+  check('tinHieuTraiNhom khi HS_LOC_OZ_CHOT_SOM=on: lọc bỏ máy 8422 trên túi 3923 và vẫn giữ bộ phận 7616 cho xe 8708',
+    sigOn.length === 0 && sigPartOn.some((s) => s.ma === 'tien-le-oz' && s.nhom === '7616'), { sigOn, sigPartOn });
 }
 
 // 2. buildDeclarationOptions: không đưa 84224000 (BLOCKING 08/2023/TT-BCT) vào phương án của túi 3923
@@ -170,6 +205,95 @@ function check(name, cond, detail) {
     });
     const tlBep = await tienLeUngHo('Bếp từ đơn 2000W', '85166090');
     check('tienLeUngHo: ozDanDau không kéo nồi 7323 dùng cho bếp từ vào bếp từ 8516', tlBep.ozDanDau === null, tlBep.ozDanDau);
+
+    // 3b. Chứng minh L1 dưới BỘ CỜ MÁY THẬT (HS_CHOT_SOM_CO_KIEM=on, HS_TIM_TRUOC=on, HS_SO_TAY=full, HS_CLASSIFY_ENGINE=loop):
+    // khi HS_LOC_OZ_CHOT_SOM TẮT (mặc định / 'off'), nhánh dừng sớm bị chặn y hệt main (không tự chốt sớm); bật 'on' mới lọc máy 8422.
+    const savedProdEnv = {
+      HS_CLASSIFY_ENGINE: process.env.HS_CLASSIFY_ENGINE,
+      HS_SO_TAY: process.env.HS_SO_TAY,
+      HS_CHOT_SOM_CO_KIEM: process.env.HS_CHOT_SOM_CO_KIEM,
+      HS_TIM_TRUOC: process.env.HS_TIM_TRUOC,
+      HS_TIM_TRUOC_NAP: process.env.HS_TIM_TRUOC_NAP,
+      HS_LOC_OZ_CHOT_SOM: process.env.HS_LOC_OZ_CHOT_SOM,
+    };
+    const restoreProdEnv = () => {
+      for (const [k, v] of Object.entries(savedProdEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    };
+    const runEarlyExitProd = async (locFlag) => {
+      process.env.HS_CLASSIFY_ENGINE = 'loop';
+      process.env.HS_SO_TAY = 'full';
+      process.env.HS_CHOT_SOM_CO_KIEM = 'on';
+      process.env.HS_TIM_TRUOC = 'on';
+      process.env.HS_TIM_TRUOC_NAP = '0';
+      if (locFlag === undefined) delete process.env.HS_LOC_OZ_CHOT_SOM;
+      else process.env.HS_LOC_OZ_CHOT_SOM = locFlag;
+      ozSearch.searchOzByKeyword = async () => ({
+        items: [{ hsCode: '84224000', tenHang: 'Máy hút chân không đóng gói thực phẩm', ozCount: 5, matchCoverage: 85 }],
+      });
+      const r1Early = {
+        product: {
+          nameVi: 'Túi màng nhựa đa lớp Grainpak dùng đóng gói bảo quản',
+          nameEn: 'Multi-layer plastic packaging bag',
+          purpose: 'đóng gói bảo quản',
+          mechanism: 'không áp dụng',
+          material: 'PE 70 phần trăm / PA 20 / EVOH 10',
+          form: 'hoàn chỉnh',
+          evidence: { material: 'PE 70 phần trăm / PA 20 / EVOH 10' },
+        },
+        hypotheses: [{ chapter: '39', heading4: '3923', subheading6: '392321', why: 'túi màng nhựa polyme etylen trội', confidence: 90 }],
+        verify: { searchVi: ['túi màng nhựa đóng gói bảo quản'], notesChapters: ['39'], codes8: ['39232100'], unknowns: ['Kích thước miệng túi'] },
+      };
+      const q = [r1Early, r2Bag, r2Bag];
+      llmTier.callLLMJson = async () => ({ json: JSON.parse(JSON.stringify(q.shift())), provider: 'stub', model: 'stub' });
+      const res = await classifyLoop({
+        tenHang: 'Túi màng nhựa đa lớp Grainpak, 1300 x 750 mm, dày 0.08 mm',
+        chatLieu: 'PE 70 phần trăm / PA 20 / EVOH 10',
+        congDung: 'dùng đóng gói bảo quản',
+      }, {});
+      const gatesNoTime = (res.engine?.gates || []).map((g) => {
+        const c = { ...g };
+        delete c.ms;
+        return c;
+      });
+      return {
+        status: res.status,
+        hsCode: res.hsCode,
+        rounds: res.engine?.rounds,
+        results: res.results?.map((r) => ({ hs: r.hs, decision: r.decision, score: r.score })),
+        reviewReasons: res.review?.reasons || [],
+        optHs: (res.dossier?.declarationOptions || []).map((o) => o.hs),
+        gates: gatesNoTime,
+        decision: res.dossier?.decision,
+      };
+    };
+    try {
+      const prodDefault = await runEarlyExitProd(undefined);
+      const prodExplicitOff = await runEarlyExitProd('off');
+      const prodOn = await runEarlyExitProd('on');
+      const chanDefault = prodDefault.gates.some((g) => g.earlyExitHoi === false && Array.isArray(g.nhomTrai) && g.nhomTrai.includes('8422'));
+      const eeOn = prodOn.gates.some((g) => g.earlyExitHoi === true);
+      check(
+        'Dưới bộ cờ máy thật (HS_CHOT_SOM_CO_KIEM=on, HS_TIM_TRUOC=on): tắt HS_LOC_OZ_CHOT_SOM khớp nhau SHA-256 và giữ chặn 8422 trong tinHieuTraiNhom; bật mới cho earlyExitHoi',
+        sha256(prodDefault) === sha256(prodExplicitOff)
+          && chanDefault
+          && prodDefault.rounds > prodOn.rounds
+          && eeOn
+          && !prodDefault.reviewReasons.some((r) => /8422/.test(r))
+          && !prodDefault.optHs.some((c) => c.startsWith('8422')),
+        {
+          shaMatch: sha256(prodDefault) === sha256(prodExplicitOff),
+          roundsOff: prodDefault.rounds,
+          roundsOn: prodOn.rounds,
+          gatesOff: prodDefault.gates,
+          gatesOn: prodOn.gates,
+        },
+      );
+    } finally {
+      restoreProdEnv();
+    }
   } finally {
     llmTier.callLLMJson = origCall;
     ozSearch.searchOzByKeyword = origOz;
