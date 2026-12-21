@@ -118,11 +118,20 @@ minimaxMode = 'rate';
 process.env.GEMINI_FREE_KEYS = 'free-day,free-ok';
 minimaxMode = 'down';
 reset();
+const tTruocC = Date.now();
 r = await callLLMJson('sys', 'user', { containsCustomerData: true });
+const tSauC = Date.now();
 check('(c) xoay khoá trong cùng lượt: free-day 429 → free-ok trả lời', r.provider === 'gemini-free' && r.json.who === 'free-ok'
   && calls.includes('gemini:free-day') && calls.includes('gemini:free-ok'), JSON.stringify({ r, calls }));
 const until = _internal.cooldown.get('free-day');
-check('(c) khoá hết lượt ngày nghỉ tới nửa đêm Thái Bình Dương (>1 phút, ≤24h)', until > Date.now() + 60 * 1000 && until <= Date.now() + 24 * 3600 * 1000, String(until - Date.now()));
+// So với nửa đêm Thái Bình Dương tính tại hai mốc trước/sau lời gọi (cắt phần ms như test-llm-tier #3195):
+// không còn đỏ giả khi CI chạy sát 23:59 PST (07:59Z), lúc chỉ còn vài giây tới nửa đêm.
+const boMs = (x) => Math.floor(x / 1000) * 1000;
+const nuaDemTruocC = boMs(_internal.nextPacificMidnight(tTruocC));
+const nuaDemSauC = boMs(_internal.nextPacificMidnight(tSauC));
+check('(c) khoá hết lượt ngày nghỉ đúng tới nửa đêm Thái Bình Dương (≤24h)',
+  boMs(until) >= nuaDemTruocC && boMs(until) <= nuaDemSauC && until <= tSauC + 24 * 3600 * 1000,
+  `until=${until} [${nuaDemTruocC}..${nuaDemSauC}]`);
 
 // (c-bis) CẢ CỤM hết lượt ⇒ NO_PRIVATE_LLM nói rõ tình trạng cụm khoá, attempted đếm đủ
 process.env.GEMINI_FREE_KEYS = 'free-day,free-min';
