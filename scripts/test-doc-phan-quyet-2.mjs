@@ -121,6 +121,11 @@ await ca('lượt B: mâu thuẫn L6 (có maVN mà vẫn thiếu dữ kiện) b�
   const kq = cham2(VAO, [{ id: VAO[0].id, banGhi: b }]);
   can(kq.mauThuan === 1 && !kq.dat.khongMauThuan && !kq.datHet, JSON.stringify(kq.dat));
 });
+await ca('lượt B: bỏ tiền tố "Vietnamese:" mô hình chép từ lời nhắc; không đụng chữ "Vietnamese" giữa câu', () => {
+  const bb = chuanDocB({ traLoi: [], maVN: '', thieuDuKien: ['Vietnamese: Lưu lượng của bơm (m³/h)', 'vietnamese : Tổng dung tích', 'Dòng Vietnamese standard TCVN'], nhomDeNham: [{ cauLuatId: 'x', viSao: 'Vietnamese: hàng không phải máy bơm' }] });
+  can(bb.thieuDuKien[0] === 'Lưu lượng của bơm (m³/h)' && bb.thieuDuKien[1] === 'Tổng dung tích' && bb.thieuDuKien[2] === 'Dòng Vietnamese standard TCVN', JSON.stringify(bb.thieuDuKien));
+  can(bb.nhomDeNham[0].viSao === 'hàng không phải máy bơm', bb.nhomDeNham[0].viSao);
+});
 await ca('cham2: thiếu khoá / sai kiểu bị đếm, không ném; maTax loại mã không có trong biểu thuế', () => {
   const goc = docJsonl(raTep)[0].banGhi;
   const kq = cham2(VAO, [{ id: VAO[0].id, banGhi: { ...goc, duKien: 'không phải mảng', cau: undefined } }]);

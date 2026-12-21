@@ -49,30 +49,63 @@ const MAU_LOT = {
   danhXungTen: /\b(?:Mr|Ms|Mrs|Miss)\.?\s+[A-Z][a-z]/,
   dienThoai: /\(?(?<!\d)\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/,
   canBoTen: /\b(?:NIS|Import Specialist)\s+[A-Z][a-z]/,
-  benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]/,
+  benXinTho: /\bbehalf of (?:your client,? )?(?!\[)[A-Z][a-z]|\bclient\.\s+[A-Z][^.;,]{1,80},\s*you\s+request/,
   khachCuaTho: /\byour client,? (?!\[)[A-Z][a-z]/,
+  // Vòng 7: chỉ bỏ ĐÚNG cụm tên, nên "on behalf of the importer" (lập luận) còn lại là đúng; lọt = sau mốc còn tên viết hoa chưa che.
+  cauBenXin: /\b[Bb]ehalf\s+(?:of|on)\s+(?:(?:your|their|its)\s+clients?,?\s+)?(?!\[|U\.S\.|CBP\b|Customs\b|the\b)[A-Z][a-z]|\b(?:submitted|filed|amended|initiated)\s+(?:on\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4},?\s+)?by\s+(?!you\b|the\b|U\.S\.|CBP\b|Customs\b|\[|(?:Section|President|Presidential|Public|Pub|Executive|Congress|Protestant|Importer|Requestor|Petitioner|Applicant|Legal|Note|Chapter|Government|Office|Department|Commission|Court|Federal|State|Act)\b)[A-Z][a-z]|\bsubmitted\s+by\b[^;]{0,120}?\bcustoms\s+broker\b/, // chỉ xét 2.500 ký tự đầu (phần mở thư)
+  counselFor: /\b[Cc]ounsel\s+for\s+(?!\[|the\b|[Pp]rotestant|[Ii]mporter|[Rr]equestor|[Pp]etitioner|[Pp]laintiff|[Aa]pplicant)[A-Z]/, // vòng 8
+  yeuCauNgoac: /[A-Za-z][\w&'’.-]*\s*\(\s*[“"](?:Requestor|Protestant)[”"]/,
+  tenTruocThuTuc: /^(?:R[Ee]:\s*)?(?!R[Ee]:|Request\b|Internal\b|Application\b)[A-Z][^;:]{0,80}?:?\s(?:Request for Internal Advice|Internal Advice Request)\b/m, // xét tiêu đề + dòng RE
+  ccCuoi: /(?<![\d,.]\s?)\b(?:Cc|CC):\s+[A-Z]|\bSincerely,\s+[A-Z]/, // "1,500 cc: Other" (dung tích) không tính // khối chữ ký / gửi kèm cuối thư HQ
+  hangLuat: /\b(?:LLP|L\.L\.P\.|PLLC)(?=[\s,.;)]|$)|,\s*P\.[CA]\.(?=[\s,.;)]|$)|\b[Ll]aw\s+[Oo]ffices?\s+of\s+(?!\[)[A-Z]|\blaw\s+firm\s+of\s+(?!\[)[A-Z]/,
+  esqDear: /\bEsq\.?:|\bDear:?\s*\[tên\]/,
+  attnTen: /\bATTN:?\s+(?!\[)[A-Z][a-z]/,
+  duoiBenXin: /\[bên xin\][.,]?\s+(?:[A-Z][\w&'’./-]*,?\s+){1,6}(?:[A-Z]{2}|[A-Z][a-z]+),\s*you\s+request|\[bên xin\]\s+located\s+(?:on|in|at)\s+[A-Z][^.;]{0,60}\.\s+The\b/,
+  tenTruocChucCanBo: /\b[A-Z][a-z'’-]+\s+[A-Z]\.\s+[A-Z][a-z'’-]+,\s+(?:(?:Supervisory|Senior|National|Acting)\s+)*Import Specialist/,
 };
-const RE_ZIP = new RegExp(`\\b(?:${MA_BANG}),? \\d{5}(?:-\\d{4})?\\b`);
+// Có dấu phẩy trước mã bang ("Melville, NY 11747"); không bắt số model "MT 10026" (N004780).
+const TEN_BANG = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Puerto Rico';
+// mac-agy soát #3200: bang viết đủ + ZIP ("Novato, California 94949-5883", H047256) cũng là địa chỉ.
+const RE_ZIP = new RegExp(`,\\s*(?:${MA_BANG}|${TEN_BANG})\\.?,? \\d{5}(?:-\\d{4})?\\b`);
 
 ca('0 mẫu lọt: thư điện tử, danh xưng + tên, điện thoại, tên cán bộ, tên bên xin sau "behalf of" / "your client"', () => {
   const dem = {}; const vd = {};
   for (const { r } of banGhi) {
     for (const [k, re] of Object.entries(MAU_LOT)) {
-      if (re.test(r.van)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
+      if (re.test(k === 'cauBenXin' ? r.van.slice(0, 2500) : k === 'tenTruocThuTuc' ? `${r.tieuDe}\n${r.van}` : r.van)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
     }
   }
   can(Object.keys(dem).length === 0, `lọt ${JSON.stringify(dem)} vd ${JSON.stringify(vd)}`);
 });
 
 ca('0 địa chỉ Mỹ (mã bang + ZIP) trong 600 ký tự đầu văn bản', () => {
-  const lot = banGhi.filter(({ r }) => RE_ZIP.test(r.van.slice(0, 600))).map(({ r }) => r.so);
+  const lot = banGhi.filter(({ r }) => { const m = RE_ZIP.exec(r.van.slice(0, 640)); return m && m.index < 600; }).map(({ r }) => r.so); // cắt 640 để không bắt nhầm số phán quyết bị cụt "NY 81004|4"
   can(lot.length === 0, `${lot.length} bản ghi, vd ${lot.slice(0, 5).join(', ')}`);
+});
+
+// Tiêu đề không được mang khối người nhận: danh xưng (kể cả dính liền "ChinaMr."), tên đã che, "Dear", "In your letter", địa chỉ.
+const MAU_TIEU_DE = {
+  danhXung: /(?:Mr|Ms|Mrs|Miss)\.\s+[A-Z]/,
+  thuMo: /\bDear\b|In your (?:letter|request)/,
+  tenCuoi: /\[(?:tên|bên xin)\]\s*$|[a-z]RE\s+The tariff/,
+  khoiCongTy: /\b(?:LLC|LLP|Co\.,?\s*Ltd|Ltd|LTD)\b|ATTN\b|(?<=[a-z])Attn(?![a-z])|\bRoom\s+\d|\bBuilding\s+[A-Z]\d/, // "Pets International LTD" (H046775), "setsATTN" (H179479)
+  diaChi: new RegExp(`(?:,\\s*|(?<=[a-z]))(?:${MA_BANG})\\.?,?\\s+\\d{5}\\b|D\\.\\s?C\\.,?\\s+\\d{5}\\b`),
+};
+ca('tiêu đề: 0 khối người nhận (danh xưng, tên đã che, Dear / In your letter, địa chỉ mã bang + ZIP)', () => {
+  const dem = {}; const vd = {};
+  for (const { r } of banGhi) {
+    if (typeof r.tieuDe !== 'string') { dem.kieu = (dem.kieu || 0) + 1; continue; }
+    for (const [k, re] of Object.entries(MAU_TIEU_DE)) {
+      if (re.test(r.tieuDe)) { dem[k] = (dem[k] || 0) + 1; (vd[k] ||= []).length < 3 && vd[k].push(r.so); }
+    }
+  }
+  can(Object.keys(dem).length === 0, `lọt ${JSON.stringify(dem)} vd ${JSON.stringify(vd)}`);
 });
 
 ca('ReDoS: các mẫu kiểm trên 40.000 từ lặp dưới 2 giây', () => {
   for (const s of ['behalf of '.repeat(40000), 'your client, '.repeat(40000), '123 456 '.repeat(40000), 'Mr. '.repeat(40000)]) {
     const t0 = Date.now();
-    for (const re of [...Object.values(MAU_LOT), RE_ZIP]) re.test(s);
+    for (const re of [...Object.values(MAU_LOT), ...Object.values(MAU_TIEU_DE), RE_ZIP]) re.test(s);
     can(Date.now() - t0 < 2000, `chậm ${Date.now() - t0}ms`);
   }
 });
