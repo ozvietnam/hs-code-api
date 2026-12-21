@@ -489,6 +489,20 @@ check('Pillar 1 đối chiếu đại diện 30064010 đã chuyển 39069090 san
   check('#2791 (fb-2791-05): tiền tố 6 số /api/precedents?hs=841231 cũng khử trùng cùng tuMa + số hiệu TB',
     r84126.status === 200 && r84126.body.found === true && new Set(tbs84126).size === tbs84126.length,
     JSON.stringify(tbs84126));
+
+  // Phản chứng khác năm ban hành: số hiệu TB-TCHQ đánh lại mỗi năm — 38249999 có 1981/TB-TCHQ năm 2019 và 2020 (mỗi năm 2 bản cào trùng)
+  const r3824 = await callDataset({ resource: 'precedents', hs: '38249999' });
+  const raw3824_1981 = (precedentsData['38249999'] || []).filter((x) => String(x.tbTchqNumber || '').toUpperCase() === '1981/TB-TCHQ');
+  const dedup3824_1981 = (r3824.body.items || []).filter((x) => String(x.tbTchqNumber || '').toUpperCase() === '1981/TB-TCHQ');
+  const nam1981 = dedup3824_1981.map((x) => String(x.issuedDate || x.year || '').slice(0, 4)).sort();
+  check('#2791 (phản chứng khác năm): 38249999 giữ đủ 2 văn bản 1981/TB-TCHQ khác năm (2019 & 2020) từ 4 bản thô',
+    r3824.status === 200
+      && r3824.body.found === true
+      && raw3824_1981.length === 4
+      && dedup3824_1981.length === 2
+      && nam1981[0] === '2019'
+      && nam1981[1] === '2020',
+    JSON.stringify({ rawLen: raw3824_1981.length, dedupLen: dedup3824_1981.length, nam1981 }));
 }
 
 console.log(`\ntest-2792-2794-2791-cap-de-nham: ${passed}/${passed + failed} ca dat`);

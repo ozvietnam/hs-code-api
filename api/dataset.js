@@ -322,32 +322,63 @@ function diemBanGhiTienLe(it) {
   return diem;
 }
 
+function namBanHanhTienLe(it) {
+  const m = String(it?.issuedDate || '').trim().match(/^(\d{4})/);
+  if (m) return m[1];
+  const y = Number(it?.year);
+  return Number.isInteger(y) && y >= 1990 && y <= 2100 ? String(y) : '';
+}
+
 /**
- * #2791 Mục 3c: Khử trùng bản ghi tiền lệ có cùng số hiệu `tbTchqNumber` khi trả qua endpoint `/api/precedents`,
- * ưu tiên giữ bản ghi có mô tả đầy đủ hơn (tránh giữ đoạn cắt khúc `- Thành phần...`) mà không biến đổi kho gốc.
+ * #2791 Mục 3c: Khử trùng bản ghi tiền lệ có cùng số hiệu `tbTchqNumber` và cùng năm ban hành
+ * (`issuedDate` / `year`) khi trả qua endpoint `/api/precedents`, vì số hiệu TB-TCHQ đánh lại mỗi năm
+ * (ví dụ `38249999` có hai văn bản `1981/TB-TCHQ` khác nhau năm 2019 và 2020). Ưu tiên giữ bản ghi
+ * có mô tả đầy đủ hơn (tránh giữ đoạn cắt khúc `- Thành phần...`) mà không biến đổi kho gốc.
  */
 function khuTrungTienLeTheoSoHieu(list, { theoTuMa = false } = {}) {
   const arr = Array.isArray(list) ? list : [];
   if (arr.length <= 1) return arr;
   const viTriTheoKhoa = new Map();
+  const viTriKhongNam = new Map();
+  const viTriMacDinhTheoBase = new Map();
   const kq = [];
+  const capNhat = (cu, it, diemMoi) => {
+    if (diemMoi > cu.diem) {
+      kq[cu.idx] = it;
+      cu.diem = diemMoi;
+    }
+  };
   for (const it of arr) {
     const tbNorm = chuanSoTb(it?.tbTchqNumber);
     if (!tbNorm) {
       kq.push(it);
       continue;
     }
-    const key = theoTuMa ? `${String(it?.tuMa || '').replace(/\D/g, '')}|${tbNorm}` : tbNorm;
+    const baseKey = theoTuMa ? `${String(it?.tuMa || '').replace(/\D/g, '')}|${tbNorm}` : tbNorm;
+    const nam = namBanHanhTienLe(it);
     const diemMoi = diemBanGhiTienLe(it);
-    if (!viTriTheoKhoa.has(key)) {
-      viTriTheoKhoa.set(key, { idx: kq.length, diem: diemMoi });
-      kq.push(it);
-    } else {
-      const cu = viTriTheoKhoa.get(key);
-      if (diemMoi > cu.diem) {
-        kq[cu.idx] = it;
-        cu.diem = diemMoi;
+    if (nam) {
+      const key = `${baseKey}|${nam}`;
+      if (viTriTheoKhoa.has(key)) {
+        capNhat(viTriTheoKhoa.get(key), it, diemMoi);
+      } else if (viTriKhongNam.has(baseKey)) {
+        const cu = viTriKhongNam.get(baseKey);
+        viTriKhongNam.delete(baseKey);
+        viTriTheoKhoa.set(key, cu);
+        capNhat(cu, it, diemMoi);
+      } else {
+        const entry = { idx: kq.length, diem: diemMoi };
+        viTriTheoKhoa.set(key, entry);
+        if (!viTriMacDinhTheoBase.has(baseKey)) viTriMacDinhTheoBase.set(baseKey, entry);
+        kq.push(it);
       }
+    } else if (viTriMacDinhTheoBase.has(baseKey)) {
+      capNhat(viTriMacDinhTheoBase.get(baseKey), it, diemMoi);
+    } else {
+      const entry = { idx: kq.length, diem: diemMoi };
+      viTriKhongNam.set(baseKey, entry);
+      viTriMacDinhTheoBase.set(baseKey, entry);
+      kq.push(it);
     }
   }
   return kq;
@@ -640,6 +671,7 @@ module.exports = async function handler(req, res) {
       // tiền tố, không đụng normalizeHs dùng chung. found:false trả 200 (thống nhất đường q=;
       // gateway đọc body qua trangThaiHopLe nên 404 cũ cũng chỉ là found:false).
       const hsRaw = String(hs).replace(/\D/g, '');
+      const giuBanTho = /^(1|true)$/i.test(String(req.query?.raw || '').trim());
       if (hsRaw.length === 4 || hsRaw.length === 6) {
         const matchedKeys = Object.keys(precedentsData).filter((k) => k.startsWith(hsRaw)).sort();
         const khacMa6 = hsRaw.length === 6 ? tongHopTienLeKhacMaCungPhanNhom(hsRaw, null) : null;
@@ -652,10 +684,8 @@ module.exports = async function handler(req, res) {
             ...(hsRaw.length === 6 ? { coTienLeKhacMaCungPhanNhom: false } : {}),
           });
         }
-        const items = khuTrungTienLeTheoSoHieu(
-          matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k }))),
-          { theoTuMa: true },
-        );
+        const itemsRaw = matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k })));
+        const items = giuBanTho ? itemsRaw : khuTrungTienLeTheoSoHieu(itemsRaw, { theoTuMa: true });
         return res.status(200).json({
           found: true,
           hsCode: hsRaw,
@@ -670,7 +700,8 @@ module.exports = async function handler(req, res) {
         });
       }
       const hsCode = normalizeHs(hs);
-      const items = khuTrungTienLeTheoSoHieu(precedentsData[hsCode] || []);
+      const itemsRaw8 = precedentsData[hsCode] || [];
+      const items = giuBanTho ? itemsRaw8 : khuTrungTienLeTheoSoHieu(itemsRaw8);
       const laMa8So = hsRaw.length === 8;
       const khacMa8 = laMa8So ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
       if (items.length === 0) {
