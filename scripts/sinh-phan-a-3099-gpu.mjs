@@ -198,7 +198,7 @@ export function taoYeuCauNhom(tl, { soLuongDienHinh = 10, boQuaLoaiTru = false }
     ...(tl.enBieu ? { moTaTiengAnh: tl.enBieu } : {}),
     ...(tl.phamVi ? { phamViSoTay: tl.phamVi } : {}),
     ...(tl.dongCon.length ? { dongConTrongBieu: tl.dongCon } : {}),
-    ...(tl.ghiChuChuong ? { chuGiaiChuong: tl.ghiChuong } : {}),
+    ...(tl.ghiChuChuong ? { chuGiaiChuong: tl.ghiChuChuong } : {}),
     yeuCauDienHinh: {
       soLuong: slots.length,
       quyTac: 'Viet dung so luong cac mat hang khac nhau cua nhom nay theo tung slot (ngonNgu + mucChiTiet). Khong nhac bat ky ma so 4..8 chu so nao va khong dung ky tu phan tram.',
@@ -283,7 +283,7 @@ export async function goiCongGpuJson(messages, {
       const rawRetry = res.headers?.get?.('retry-after');
       const parsed = rawRetry != null && rawRetry !== '' ? Number(rawRetry) : NaN;
       const giay = Number.isFinite(parsed) && parsed > 0 ? parsed : 20;
-      const waitMs = giay * 1000;
+      const waitMs = Math.min(giay * 1000, maxRetryWaitMs - choCongMs);
       choCongMs += waitMs;
       await sleep(waitMs, signal);
       continue;
@@ -307,8 +307,15 @@ export async function goiCongGpuJson(messages, {
   return parsed;
 }
 
-function lamSachLoiKhach(raw) {
-  let s = String(raw || '').normalize('NFC').replace(/^[-\u2022\s"']+|[-\u2022\s"']+$/g, '').replace(/\s+/g, ' ').trim();
+const LA_KY_TU_CAT_DAU = /^[-\u2022\s"']$/;
+
+export function lamSachLoiKhach(raw) {
+  const nfc = String(raw || '').normalize('NFC');
+  let dau = 0;
+  let cuoi = nfc.length;
+  while (dau < cuoi && LA_KY_TU_CAT_DAU.test(nfc[dau])) dau += 1;
+  while (cuoi > dau && LA_KY_TU_CAT_DAU.test(nfc[cuoi - 1])) cuoi -= 1;
+  let s = nfc.slice(dau, cuoi).replace(/\s+/g, ' ').trim();
   if (s.includes(KY_TU_PHAN_TRAM)) {
     s = s.split(KY_TU_PHAN_TRAM).join(' phan tram').replace(/\s+/g, ' ').trim();
   }

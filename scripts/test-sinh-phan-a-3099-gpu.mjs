@@ -17,9 +17,11 @@ import {
   chuanUrlCongGpu,
   docTrangThaiResume,
   goiCongGpuJson,
+  lamSachLoiKhach,
   napTaiNguyenCongKhai,
   phanTichThamSo,
   taoTaiLieuCongKhaiNhom,
+  taoYeuCauNhom,
   tuChamLoPhanA,
 } from './sinh-phan-a-3099-gpu.mjs';
 import { kiemLoPhanA3099 } from './kiem-va-rap-phan-a-3099.mjs';
@@ -350,4 +352,124 @@ await test('7. CLI xu ly SIGTERM tuc thi (ca khi dang fetch hoac cho 429) va TU_
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+await test('8. taoYeuCauNhom va chaySinhPhanAGpu bat buoc gui chuGiaiChuong khong rong khi nguonCo co chuong:', async () => {
+  const tn = napTaiNguyenCongKhai();
+  let soCoChuong = 0;
+  for (const nhom4 of NHOM_795_DOT_2.slice(0, 50)) {
+    const tl = taoTaiLieuCongKhaiNhom(nhom4, tn);
+    assert.ok(tl);
+    if (tl.nguonCo.some((ng) => ng.startsWith('chuong:'))) {
+      soCoChuong += 1;
+      assert.equal(typeof tl.ghiChuChuong, 'string');
+      assert.ok(tl.ghiChuChuong.length > 0, `${nhom4} thieu ghiChuChuong`);
+      const req = JSON.parse(taoYeuCauNhom(tl));
+      assert.equal(typeof req.chuGiaiChuong, 'string', `${nhom4} thieu chuGiaiChuong trong payload`);
+      assert.ok(req.chuGiaiChuong.length > 0, `${nhom4} chuGiaiChuong rong trong payload`);
+      assert.equal(req.chuGiaiChuong, tl.ghiChuChuong);
+    }
+  }
+  assert.ok(soCoChuong >= 40, `ky vong nhieu nhom co chuong:, thu duoc ${soCoChuong}`);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oz-3099-chugiai-'));
+  const tepVao = path.join(tmpDir, 'vao.jsonl');
+  const tepRa = path.join(tmpDir, 'ket-qua.jsonl');
+  fs.writeFileSync(tepVao, '{"nhom4":"0101"}\n', 'utf8');
+  const tl0101 = taoTaiLieuCongKhaiNhom('0101', tn);
+  assert.ok(tl0101.nguonCo.includes('chuong:01'));
+
+  const seenPayloads = [];
+  try {
+    await chaySinhPhanAGpu({
+      ra: tepRa,
+      vao: tepVao,
+      gioiHan: 1,
+      goiLlm: async (msgs) => {
+        seenPayloads.push(JSON.parse(msgs[1].content));
+        return {
+          dienHinh: [
+            { slot: 1, ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'Ngua dua nhap khau dong vat song thuoc trang trai' },
+            { slot: 2, ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'Ngua giong truong thanh phuc vu huan luyen' },
+            { slot: 3, ngonNgu: 'vi', mucChiTiet: 'TEN', loi: 'La keo tho van chuyen trong trang trai mien nui' },
+            { slot: 4, ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua pony lun nuoi canh khu du lich sinh thai' },
+            { slot: 5, ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua thien tap cuoi cau lac bo the thao ngoai troi' },
+            { slot: 6, ngonNgu: 'vi', mucChiTiet: 'TEN_CHAT_LIEU_CONG_DUNG', loi: 'Ngua non giong Arab nuoi sinh san tai trang trai' },
+          ],
+          deNham: [],
+        };
+      },
+    });
+    assert.equal(seenPayloads.length, 1);
+    assert.equal(seenPayloads[0].chuGiaiChuong, tl0101.ghiChuChuong);
+    assert.ok(seenPayloads[0].chuGiaiChuong.length > 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('9. goiCongGpuJson kep moi lan cho Retry-After: 86400 khong vuot tran maxRetryWaitMs', async () => {
+  const waitsA = [];
+  const srvA = http.createServer((_req, res) => {
+    res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '86400' });
+    res.end('{"error":"busy"}');
+  });
+  await new Promise((r) => srvA.listen(0, '127.0.0.1', r));
+  try {
+    await assert.rejects(
+      () => goiCongGpuJson([{ role: 'user', content: 'test' }], {
+        baseUrl: chuanUrlCongGpu(`http://127.0.0.1:${srvA.address().port}`),
+        sleep: async (ms) => { waitsA.push(ms); },
+      }),
+      /HTTP 429/,
+    );
+    assert.deepEqual(waitsA, [1800000]);
+  } finally {
+    await new Promise((r) => srvA.close(r));
+  }
+
+  let luotB = 0;
+  const waitsB = [];
+  const srvB = http.createServer((_req, res) => {
+    luotB += 1;
+    if (luotB === 1) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '5' });
+      res.end('{"error":"busy-1"}');
+      return;
+    }
+    if (luotB === 2) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '86400' });
+      res.end('{"error":"busy-2"}');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ dienHinh: [], deNham: [] }) } }] }));
+  });
+  await new Promise((r) => srvB.listen(0, '127.0.0.1', r));
+  try {
+    const outB = await goiCongGpuJson([{ role: 'user', content: 'test' }], {
+      baseUrl: chuanUrlCongGpu(`http://127.0.0.1:${srvB.address().port}`),
+      maxRetryWaitMs: 10000,
+      sleep: async (ms) => { waitsB.push(ms); },
+    });
+    assert.deepEqual(waitsB, [5000, 5000]);
+    assert.equal(waitsB.reduce((a, b) => a + b, 0), 10000);
+    assert.ok(Array.isArray(outB.dienHinh));
+  } finally {
+    await new Promise((r) => srvB.close(r));
+  }
+});
+
+await test('10. lamSachLoiKhach cat hai dau tuyen tinh O(N), giu nghia va chay nhanh tren 80000 khoang trang', () => {
+  assert.equal(lamSachLoiKhach('  --  \u2022 "  May bom nuoc  " \u2022 --  '), 'May bom nuoc');
+  assert.equal(lamSachLoiKhach('--- \u2022   \'\' '), '');
+  assert.equal(lamSachLoiKhach(`  "50${String.fromCharCode(37)} cotton"  `), '50 phan tram cotton');
+  assert.equal(lamSachLoiKhach('Van bi - inox 304'), 'Van bi - inox 304');
+
+  const t0 = Date.now();
+  assert.equal(lamSachLoiKhach(' '.repeat(80000)), '');
+  assert.equal(lamSachLoiKhach('- '.repeat(40000)), '');
+  assert.equal(lamSachLoiKhach(`a${' '.repeat(80000)}b`), 'a b');
+  const elapsed = Date.now() - t0;
+  assert.ok(elapsed < 500, `lamSachLoiKhach qua cham: ${elapsed}ms`);
 });
