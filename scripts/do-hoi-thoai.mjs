@@ -1749,11 +1749,28 @@ function thongKeCpu(d) {
   };
 }
 
+/** Cộng số câu mô hình giả lập trả lời lệch so với TIEN_TRI (dùng chung vòng chính và cửa S8). */
+export function congTraLoiLechMoHinh(soLieu, nguoi, cauHoi, phanHoi, ca) {
+  if (!soLieu || !phanHoi || !Array.isArray(cauHoi) || !cauHoi.length) return 0;
+  if (nguoi !== NGUOI_GIA_LAP.MO_HINH && !String(nguoi || '').startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`)) {
+    return 0;
+  }
+  const chuanTt = traLoiTienTri(cauHoi, { maDung: ca?.maDung, moTaDayDu: ca?.ten ?? '' });
+  let them = 0;
+  for (const d of phanHoi.duKien || []) {
+    const tt = (chuanTt.duKien || []).find((x) => x.khoa === d.khoa);
+    if (tt && tt.giaTri !== d.giaTri) them += 1;
+  }
+  soLieu.traLoiLech += them;
+  return them;
+}
+
 async function chayDoHoiThoaiMotLan({
   bo = 'thu-sach-hai-phan',
   nguoi = NGUOI_GIA_LAP.IM_LANG,
   buoc = 4,
   gioiHan = 0,
+  chiIds = null,
   moDauDayDu = false,
   tatKiemBangChung = false,
   choNhomDung = false,
@@ -1819,6 +1836,10 @@ async function chayDoHoiThoaiMotLan({
   } else {
     ds.push(...dsGoc);
   }
+  const tapChiIds = chiIds instanceof Set
+    ? chiIds
+    : (Array.isArray(chiIds) && chiIds.length ? new Set(chiIds.map(String)) : null);
+  if (tapChiIds) ds.splice(0, ds.length, ...ds.filter((ca) => tapChiIds.has(String(ca.id))));
 
   const tenMoHinhNhan = nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`);
   let hamMoHinh = goiMoHinh;
@@ -2459,13 +2480,7 @@ async function chayDoHoiThoaiMotLan({
         ghiMau('cauBay', { id: ca.id, khoa: kb, maDung: ca.maDung, ten: ca.loiMoDau }, bacHienTai);
       }
 
-      if (nguoi === NGUOI_GIA_LAP.MO_HINH || nguoi.startsWith(`${NGUOI_GIA_LAP.MO_HINH}:`)) {
-        const chuanTt = traLoiTienTri(cauHoi, { maDung: ca.maDung, moTaDayDu: ca?.ten ?? '' });
-        for (const d of phanHoi.duKien || []) {
-          const tt = (chuanTt.duKien || []).find((x) => x.khoa === d.khoa);
-          if (tt && tt.giaTri !== d.giaTri) soLieu.traLoiLech += 1;
-        }
-      }
+      congTraLoiLechMoHinh(soLieu, nguoi, cauHoi, phanHoi, ca);
 
       let duKienGui = phanHoi.duKien || [];
       const daHoiTruocLuot = Number(soCa?.luotHoi?.daHoi) || 0;
@@ -2583,6 +2598,10 @@ async function chayDoHoiThoaiMotLan({
       ? phanLoaiNguyenNhanDung(soCa, daKetThuc, loiRaCuoi, kqBoDiBacCuoi)
       : null;
 
+    let ketCucCa = null;
+    let trangThaiCa = 'khac';
+    let dung8SoCa = false;
+    let laCoDieuKienLotCa = false;
     let daChayCauS8 = false;
     if (batCauS8 && loiRaCuoi.loai !== 'CHOT' && nguyenNhanDung === 'hetCauDeHoi' && (bacDungCuoi === 4 || bacDungCuoi === 6)) {
       daChayCauS8 = true;
@@ -2637,6 +2656,7 @@ async function chayDoHoiThoaiMotLan({
         }
 
         const phanHoi = await traLoiFn([c], ca);
+        congTraLoiLechMoHinh(soLieu, nguoi, [c], phanHoi, ca);
         if (Array.isArray(phanHoi.cauBay) && phanHoi.cauBay.length) {
           const trongPhamVi = Boolean(ca.maDung && khopMaTrongGiu(ca.maDung, c.ungVienPhanBiet));
           for (const kb of phanHoi.cauBay) {
@@ -2756,18 +2776,28 @@ async function chayDoHoiThoaiMotLan({
         if (toiDung8So) {
           soLieu.chotDung += 1;
           if (oChuong) oChuong.chotDung += 1;
+          trangThaiCa = 'chotDung';
+          ketCucCa = 'giuDuoc';
+          dung8SoCa = true;
         } else {
           soLieu.chotSai += 1;
           if (oChuong) oChuong.chotSai += 1;
           ghiMau('chotSai', { id: ca.id, maDung: ca.maDung, maChot: conSongLa8[0], ten: ca.ten, quaCauS8: true }, bacDungTruocS8);
+          trangThaiCa = 'chotSai';
+          ketCucCa = 'roi';
         }
       } else if (conMaDungSauS8) {
         soLieu.coDieuKienChua += 1;
         if (oChuong) oChuong.coDieuKienChua += 1;
+        trangThaiCa = 'coDieuKienChua';
+        ketCucCa = 'giuDuoc';
       } else {
         soLieu.coDieuKienLot += 1;
         if (oChuong) oChuong.coDieuKienLot += 1;
         ghiMau('coDieuKienLot', { id: ca.id, maDung: ca.maDung, maDau: conSongLa8.slice(0, 5), ten: ca.loiMoDau, quaCauS8: true }, bacDungTruocS8);
+        trangThaiCa = 'coDieuKienLot';
+        ketCucCa = 'roi';
+        laCoDieuKienLotCa = true;
       }
     }
 
@@ -2777,10 +2807,6 @@ async function chayDoHoiThoaiMotLan({
     else if (soCauCa === 3) soLieu.phanBoCauHoi['3'] += 1;
     else soLieu.phanBoCauHoi['4+'] += 1;
 
-    let ketCucCa = null;
-    let trangThaiCa = 'khac';
-    let dung8SoCa = false;
-    let laCoDieuKienLotCa = false;
     if (batNhanDangNhom) {
       for (const d of soCa.duKien || []) {
         if (!d || d.hopLe !== true || !String(d.khoa).startsWith('nhanDangNhom:')) continue;
@@ -2864,8 +2890,8 @@ async function chayDoHoiThoaiMotLan({
         ketCucCa = 'chuyenGia';
         trangThaiCa = 'thuLai';
       }
-    } else if (loiRaCuoi) {
-      ketCucCa = soLieu.chotDung || soLieu.coDieuKienChua ? 'giuDuoc' : 'roi';
+    } else if (ketCucCa == null && loiRaCuoi) {
+      ketCucCa = 'roi';
     }
 
     if (batTuTraLoiThongSo && soLieu.tuTraLoiThongSo) {
