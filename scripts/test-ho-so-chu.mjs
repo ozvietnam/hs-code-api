@@ -192,12 +192,16 @@ await test('13. #3228: câu đem chấm bỏ số đo; chữ Hán chấm bằng 
   for (const [vao, ra] of [['IC 芯片', 'IC'], ['PE 塑料袋', 'PE'], ['USB-C 转接头', 'USB-C'], ['X-ray 工业检测机', 'X-ray'], ['TV 55 寸', 'TV'], ['PVC 胶带 48mm*50m', 'PVC']]) {
     assert.equal(H.cauChamHoSo(vao, vao.toLowerCase()), ra, vao);
   }
+  for (const [vao, ra] of [['Phim cách nhiệt ô tô 3M品牌', 'Phim cách nhiệt ô tô'], ['Vải không dệt PP SMS品牌', 'Vải không dệt PP'], ['LED spotlight Philips品牌', 'LED spotlight'], ['Bơm nước công nghiệp OEM品牌', 'Bơm nước công nghiệp'],
+    ['Áo sơ mi nam 100\u0025 cotton Zara品牌', 'Áo sơ mi nam 100\u0025 cotton'], ['PVC牌', 'PVC'], ['Apple牌 手机', ''], ['pH 试纸', 'pH']]) {
+    assert.equal(H.cauChamHoSo(vao, vao.toLowerCase()).trim(), ra, `chỉ bỏ tên riêng ngay trước chữ nhãn hiệu: ${vao}`);
+  }
   assert.equal(H.cauChamHoSo('鼠标垫 90*40cm', '鼠标垫 90*40cm'), '');
   assert.equal(H.cauChamHoSo('Thép không gỉ 304 (进口)', 'thép không gỉ 304 (进口)'), 'Thép không gỉ 304 ( )', 'tên tiếng Việt kèm chú thích chữ Hán vẫn chấm phần tiếng Việt');
   assert.equal(H.cauChamHoSo(`Bơm nước ${'công nghiệp '.repeat(12)}进口`, `bơm nước ${'công nghiệp '.repeat(12)}`.slice(0, 120)).startsWith('Bơm nước'), true, 'chữ Hán nằm sau chỗ cắt 120 ký tự');
   assert.equal(H.cauChamHoSo('30 x 40 cm'), '30 x 40 cm', 'bỏ hết chữ thì giữ nguyên câu');
   for (const w of ['30 x 40 cm ', '1', '1.', '1 x ', '5 kg ', 'LCC ', 'a-', 'A1 ', 'LCC牌']) {
-    const chuoi = `汉${w.repeat(40000)}`; const t0 = Date.now(); boSoDo(chuoi); H.cauChamHoSo(chuoi);
+    const chuoi = `汉${w.repeat(40000)}品牌`; const t0 = Date.now(); boSoDo(chuoi); H.cauChamHoSo(chuoi);
     assert.ok(Date.now() - t0 < 2000, `chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
 });
