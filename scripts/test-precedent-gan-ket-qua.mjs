@@ -110,5 +110,26 @@ assert('#3146 CA NGƯỢC khớp đúng tên: glove box vẫn trả TCO 1679759 
     && gloveMatches.some((m) => /M82907/.test(String(m.precedent?.precedentId || '')) && m.similarity <= 0.45 + 1e-9),
   JSON.stringify(gloveMatches.map((m) => [m.precedent?.precedentId, +m.similarity.toFixed(4), m.biChanTran])));
 
+// ── 5. #3146 khóa hợp đồng #359: BOOST_CUNG_NHOM chỉ nâng thứ hạng, không sinh match ảo dưới ngưỡng 0,55 ──
+const vanMatches = searchPrecedents('van điện từ khí nén 5/2', { topK: 5, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: '84122100' });
+assert('#3146 BOOST_CUNG_NHOM không kéo 757/TB-TCHQ (84123100, điểm gốc 0,5105 < 0,55) vượt ngưỡng 0,55',
+  vanMatches.every((m) => !m.finalHsCode.startsWith('8412'))
+    && vanMatches.some((m) => m.finalHsCode.startsWith('8481')),
+  JSON.stringify(vanMatches.map((m) => [m.finalHsCode, m.precedent?.tbTchqNumber, +m.similarity.toFixed(4)])));
+
+const { tienLeUngHo } = require('../lib/do-thi/tien-le-ung-ho.js');
+const tlVan8412 = await tienLeUngHo('van điện từ khí nén 5/2', '84122100');
+assert('#3146 tienLeUngHo van khí nén chốt 84122100 giữ cungNhom === 0 và ungHo === false',
+  tlVan8412.cungNhom === 0 && tlVan8412.ungHo === false,
+  JSON.stringify(tlVan8412));
+
+const coiStrict = searchPrecedents('Còi điện dùng cho xe ô tô, đã lắp ráp hoàn chỉnh', { topK: 6, minSimilarity: NGUONG_KHOP_TIEN_LE, maHs: '85371019' });
+assert('#3146 CA NGƯỢC maHs: 1159/TB-TCHQ (85371019, điểm gốc 0,5684 >= 0,55) vẫn được đẩy lên đầu với ~0,6284',
+  coiStrict.length > 0
+    && coiStrict[0].finalHsCode === '85371019'
+    && coiStrict[0].similarity > 0.62
+    && coiStrict.some((m) => m.finalHsCode.startsWith('8512')),
+  JSON.stringify(coiStrict.map((m) => [m.finalHsCode, +m.similarity.toFixed(4)])));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
