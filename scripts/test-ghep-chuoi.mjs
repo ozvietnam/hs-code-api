@@ -81,6 +81,13 @@ kiem('CA NGƯỢC: bộ ghép chuỗi không tự chốt; chưa có vết tới 
   let soLanGoi = 0;
   await luot(mo('bộ đổi nguồn điện'), ['8504'], { hieuHangBuoc0: (d) => { soLanGoi += 1; return require('../lib/tri-thuc/buoc-0-hieu-hang.js').hieuHangBuoc0(d); } });
   kiem('CA NGƯỢC: tên tiếng Việt bộ đi bậc đã đọc được thì không hỏi lại Bước 0', soLanGoi === 0);
+  // Đo giờ CPU sau khi kho dữ liệu đã nạp: lượt đầu của tiến trình mất nhiều giây để nạp, với câu nào cũng vậy, không phải do độ dài câu.
+  await G.chayMotLuotGhepChuoi(mo('ống thép'));
+  const c0 = process.cpuUsage();
+  const lap = await G.chayMotLuotGhepChuoi(mo('电源适配器 '.repeat(40000)));
+  const lapT2 = await luot(mo('电源适配器 '.repeat(40000)), ['8504']);
+  const c1 = process.cpuUsage(c0);
+  kiem('tên tiếng Trung lặp 40.000 lần: cả đường tìm nhóm lẫn chặng 6 và 8 số dưới 2 giây', (c1.user + c1.system) / 1000 < 2000 && Boolean(lap.loiRa && lapT2.loiRa));
 }
 
 // ── Không có ứng viên từ thứ tự đọc ──
