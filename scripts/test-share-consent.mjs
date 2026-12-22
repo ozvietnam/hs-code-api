@@ -4,6 +4,7 @@ import { createRequire } from 'module';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { doiTuRequest, runWithConsent, isChiaSe, maLuotHienTai, mlLogDuocPhep, cheUrl } = require('../lib/share-consent.js');
 
@@ -55,7 +56,7 @@ check('error-log: đồng ý → giữ mô tả + maLuot', dongY.description ===
 const cu = new Date(Date.now() - 200 * 86400000).toISOString();
 appendFileSync(EL, `${JSON.stringify({ ts: cu, message: 'x', description: 'quá hạn' })}\n${JSON.stringify({ ts: new Date().toISOString(), message: 'x', description: 'dòng cũ chưa che' })}\n`);
 writeFileSync(join(WRITE_DIR, 'bong-tri-thuc-e-a.jsonl'), `${JSON.stringify({ ts: cu })}\n${JSON.stringify({ ts: new Date().toISOString() })}\n`);
-execFileSync(process.execPath, [new URL('./prune-runtime-logs.mjs', import.meta.url).pathname], { env: { ...process.env, HS_DATA_DIR: WRITE_DIR } });
+execFileSync(process.execPath, [fileURLToPath(new URL('./prune-runtime-logs.mjs', import.meta.url))], { env: { ...process.env, HS_DATA_DIR: WRITE_DIR } });
 const sauDon = docLoi();
 check('dọn: error-log bỏ dòng quá hạn, che dòng cũ không mã lượt, giữ dòng đã đồng ý', sauDon.length === 3 && !JSON.stringify(sauDon).includes('dòng cũ chưa che') && sauDon.some((r) => r.description === 'mẫu đồng ý'), JSON.stringify(sauDon));
 check('dọn: tệp chạy bóng cũng theo hạn', readFileSync(join(WRITE_DIR, 'bong-tri-thuc-e-a.jsonl'), 'utf8').trim().split('\n').length === 1);
