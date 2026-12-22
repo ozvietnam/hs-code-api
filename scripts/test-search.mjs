@@ -451,5 +451,37 @@ for (const tc of cases) {
   );
 }
 
+// /api/search xếp lại theo hồ sơ chữ của nhóm (lib/tim-theo-ho-so.js)
+{
+  const { xepTheoHoSo } = require('./lib/tim-theo-ho-so');
+  const { filterLowConfidence } = require('./lib/search-low-confidence');
+  const cu = (q) => searchCandidates(q, { topCandidates: 20 });
+  const nhomCua = (ds) => [...new Set(filterLowConfidence(ds).results.map((c) => c.hsCode.slice(0, 4)))];
+  const moi = (q) => nhomCua(xepTheoHoSo(q, cu(q), { gioiHan: 20 }));
+  for (const [q, dung, trong] of [['bép hàn', ['8468', '8515'], 2], ['sữa rửa mặt', ['3401'], 1], ['thực phẩm chức năng', ['2106'], 1], ['màng co PE', ['3920'], 1], ['bạt che', ['6306'], 3],
+    ['máy tính xách tay', ['8471'], 1], ['ghế văn phòng', ['9401'], 1], ['giày thể thao', ['6404'], 1], ['bàn nâng thủy lực', ['8428'], 1]]) {
+    const n = moi(q);
+    check(`ho-so-chu ${q}`, dung.every((x) => n.indexOf(x) >= 0 && n.indexOf(x) < Math.max(trong, dung.length)), n.slice(0, 4).join(' '), `${n.slice(0, 6).join(' ')} (cần ${dung.join(', ')} trong ${trong} nhóm đầu)`);
+  }
+  for (const q of ['hàng tốt giá rẻ', 'giay the thao', '8509', '电磁阀', 'chạc ba ren sắt khí nén']) {
+    const a = cu(q);
+    check(`ho-so-chu CA NGƯỢC ${q}`, xepTheoHoSo(q, a, { gioiHan: 20 }) === a, 'giữ nguyên kết quả cũ', 'câu này không được xếp lại');
+  }
+  // Thông báo phân loại nửa THU không được nạp vào hồ sơ, nên là đề chưa từng thấy.
+  const { nuaCuaSo } = require('./lib/tri-thuc/chia-doi-tb-tchq');
+  const kho = require('./data/precedents.json');
+  const de = [];
+  for (const hs of Object.keys(kho).sort()) {
+    if (!/^\d{8}$/.test(hs) || !Array.isArray(kho[hs])) continue;
+    for (const p of kho[hs]) {
+      const ten = String(p.productName || '').split(/[;.—]| - /)[0].trim();
+      if (nuaCuaSo(p.tbTchqNumber) === 'THU' && ten.length > 5 && ten.length < 160 && !/SKIP/.test(ten)) de.push([ten, hs.slice(0, 4)]);
+    }
+  }
+  let truoc = 0; let sau = 0; let n = 0;
+  for (let i = 0; i < de.length; i += 5) { n += 1; if (nhomCua(cu(de[i][0]))[0] === de[i][1]) truoc += 1; if (moi(de[i][0])[0] === de[i][1]) sau += 1; }
+  check('ho-so-chu thông báo chưa từng nạp', sau >= n * 0.3 && sau >= truoc * 2, `nhóm đứng đầu đúng ${truoc} lên ${sau} trên ${n}`, `nhóm đứng đầu đúng ${truoc} lên ${sau} trên ${n}`);
+}
+
 console.log(`\n${passed}/${total} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
