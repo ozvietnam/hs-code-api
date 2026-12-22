@@ -161,6 +161,20 @@
       "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
     },
     {
+      "ten": "HS_CHE_DO_EARLY_EXIT_HOI",
+      "macDinh": "tắt (mac-dinh = giữ nguyên origin/main; tat = tắt riêng bước dừng sớm earlyExitHoiTuR1; tach-ung-vien = chỉ dừng sớm khi có từ 2 ứng viên và unknown thật sự tách tiêu chí)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "mac-agy",
+      "mucDich": "#3222 B0 + B1: mặc định TẮT (mac-dinh, SHA-256 giống hệt origin/main). Khi đặt 'tat' (B0): bỏ riêng bước earlyExitHoiTuR1 (giữ HS_GON_DAU_RA, earlyExitChotTuConflict và maDuKien) để đi thẳng vòng 2. Khi đặt 'tach-ung-vien' (B1): chỉ cho phép dừng sớm vòng 1 khi r1.hypotheses có từ 2 nhóm hoặc phân nhóm hợp lệ khác nhau, loại bỏ unknown thuộc trường khai (model, hãng, kích thước...), và giữ lại unknown thật sự khớp tiêu chí phân biệt giữa các ứng viên; mọi ca còn lại đi vòng 2.",
+      "chungCu": {
+        "tep": "lib/loc-dung-som-hoi.js",
+        "doan": "process.env.HS_CHE_DO_EARLY_EXIT_HOI ?? '').trim().toLowerCase();"
+      },
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Khi tắt khớp SHA-256 đầu ra với origin/main. Sau khi gộp, QT đo trên 1.484 dòng ERP bằng chuỗi mô hình thật qua Cổng thật với HS_CHE_DO_EARLY_EXIT_HOI=tat (B0) rồi so với HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien (B1) theo mục tiêu #3222."
+    },
+    {
       "ten": "HS_CLASSIFY_CACHE",
       "macDinh": "bật",
       "macDinhBat": true,
