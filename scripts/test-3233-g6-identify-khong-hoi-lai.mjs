@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Test #3233 / #3231 muc 2 (G6): /api/identify loc truong da co, doi chieu chuong phap ly tu bieu thue,
-// khong doi power/voltage/frequency cho bo phan co khi thu dong, va gan whereToFind theo chuong.
+// Test #3233 / #3231 muc 2 (G6): /api/identify loc truong da co, giu nguyen chuong LLM (khong lat chuong L3),
+// siet laBoPhanThuDong, sua loc truong (phu dinh, so+don vi, Viet Nam, in), chan ReDoS 40.000 chu so,
+// va gan whereToFind theo chuong.
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -74,6 +75,85 @@ async function run(input, llm) {
     s3.has('modelNumber') && s3.has('power') && s3.has('voltage'),
     JSON.stringify([...s3]),
   );
+
+  // 3 loi loc mat cau can hoi (gd-hs-code-api #3254)
+  const sChuaRo = daCoTruongTrongMoTa(
+    ['power', 'voltage', 'frequency'],
+    { tenHang: 'Bếp hồng ngoại đôi, chưa rõ công suất, chưa rõ điện áp' },
+  );
+  check(
+    'loi A: "Bep hong ngoai doi, chua ro cong suat, chua ro dien ap" -> giu ca power va voltage',
+    !sChuaRo.has('power') && !sChuaRo.has('voltage'),
+    JSON.stringify([...sChuaRo]),
+  );
+
+  const sChuaRoGiay = daCoTruongTrongMoTa(
+    ['upperMaterial', 'soleMaterial'],
+    { tenHang: 'Giày thể thao, chưa rõ mũ giày, đế cao su' },
+  );
+  check(
+    'loi A (phi so): "Giay the thao, chua ro mu giay, de cao su" -> giu upperMaterial, loc soleMaterial',
+    !sChuaRoGiay.has('upperMaterial') && sChuaRoGiay.has('soleMaterial'),
+    JSON.stringify([...sChuaRoGiay]),
+  );
+
+  const sChuTran = daCoTruongTrongMoTa(
+    ['power', 'voltage', 'frequency', 'flowRate', 'pressureRating', 'rpm'],
+    { tenHang: 'Bếp điện, công suất lớn, điện áp cao, tần số ổn định, lưu lượng mạnh, áp suất cao, vòng/phút cao' },
+  );
+  check(
+    'loi B: dai luong vat ly chi co chu tran (khong co so+don vi) -> KHONG danh dau da co',
+    sChuTran.size === 0,
+    JSON.stringify([...sChuTran]),
+  );
+
+  const sVietNam = daCoTruongTrongMoTa(
+    ['targetGroup', 'fiberContent'],
+    { tenHang: 'Áo thun cotton, may tại Việt Nam' },
+  );
+  check(
+    'loi C1: "Ao thun cotton, may tai Viet Nam" -> van hoi targetGroup',
+    !sVietNam.has('targetGroup'),
+    JSON.stringify([...sVietNam]),
+  );
+
+  const sAoNamVietNam = daCoTruongTrongMoTa(
+    ['targetGroup'],
+    { tenHang: 'Áo thun nam cotton, may tại Việt Nam' },
+  );
+  check(
+    'loi C1 (nguoc): "Ao thun nam cotton, may tai Viet Nam" -> van nhan dien targetGroup',
+    sAoNamVietNam.has('targetGroup'),
+    JSON.stringify([...sAoNamVietNam]),
+  );
+
+  const sInSai = daCoTruongTrongMoTa(
+    ['machineFunction'],
+    { tenHang: 'Linh kiện bình tính' },
+  );
+  const sInDung = daCoTruongTrongMoTa(
+    ['machineFunction'],
+    { tenHang: 'Máy in laser' },
+  );
+  check(
+    'loi C2: "Linh kien binh tinh" KHONG dinh "in" cua machineFunction; "May in laser" van khop',
+    !sInSai.has('machineFunction') && sInDung.has('machineFunction'),
+    JSON.stringify({ sInSai: [...sInSai], sInDung: [...sInDung] }),
+  );
+
+  // Chan cham / ReDoS 40.000 chu so lien nhau
+  const t0 = Date.now();
+  const s40k = daCoTruongTrongMoTa(
+    ['power', 'voltage', 'frequency', 'machineFunction', 'modelNumber', 'dimensions', 'screenSize'],
+    { tenHang: 'Máy đóng gói', moTa: '9'.repeat(40000) },
+  );
+  const dt40k = Date.now() - t0;
+  console.log(`INFO daCoTruongTrongMoTa 40000 digits: ${dt40k} ms`);
+  check(
+    'hieu nang ReDoS: moTa 40000 chu so chay < 100 ms (khong dinh power/voltage/screenSize)',
+    dt40k < 100 && !s40k.has('power') && !s40k.has('voltage') && !s40k.has('screenSize'),
+    `${dt40k} ms ${JSON.stringify([...s40k])}`,
+  );
 }
 
 // 2. Giay du 3 du kien -> chuong 64, 0 cau hoi, thieuTruong rong
@@ -110,45 +190,96 @@ async function run(input, llm) {
   check('giay thieu: khong ro ma hs/hsCode', !RE_FORBIDDEN_HS.test(JSON.stringify(r)));
 }
 
-// 4. Bep han MIG (LLM tra nham chuong 84) -> hieu chinh ve chuong 85 tu data/tax.json, khong doi power/voltage/frequency
+// 4. Khong tu lat chuong (bo han hieuChinhChuongPhapLy / chiMucPhapLy)
 {
-  const r = await run(
-    { tenHang: 'Bép hàn bằng đồng đỏ dùng cho súng hàn MIG/MAG (bộ phận của máy hàn hồ quang kim loại trong môi trường khí bảo vệ)' },
-    {
-      chuong: '84',
-      truong: {
-        machineFunction: 'bép hàn cho súng hàn MIG/MAG',
-        nguyenLyHoatDong: 'dẫn điện và định hướng dây hàn',
-        chucNangChinh: 'dẫn dòng hàn vào dây hàn',
-      },
-      nguon: [],
-    },
-  );
-  check(
-    'bep han MIG: LLM tra nham 84 -> hieu chinh tat dinh ve chuong 85',
-    r.frame?.chuong === '85',
-    JSON.stringify([r.frame?.chuong, r.questions]),
-  );
-  check(
-    'bep han MIG: khong hoi power/voltage/frequency cho bo phan co khi thu dong',
-    !r.questions.some((q) => ['power', 'voltage', 'frequency'].includes(q.key)) &&
-      !r.thieuTruong.some((k) => ['power', 'voltage', 'frequency'].includes(k)),
-    JSON.stringify([r.questions, r.thieuTruong]),
-  );
-  check('bep han MIG: khong ro ma hs/hsCode', !RE_FORBIDDEN_HS.test(JSON.stringify(r)));
+  const caGiuChuong = [
+    ['Cầu chì ống thủy tinh', '85'],
+    ['Bộ vi xử lý máy tính', '85'],
+    ['Cáp ắc quy xe cơ giới', '85'],
+    ['Phụ tùng máy chế biến gỗ/nhựa cứng', '84'],
+  ];
+  for (const [tenHang, ch] of caGiuChuong) {
+    const r = await run({ tenHang }, { chuong: ch, truong: {}, nguon: [] });
+    check(
+      `khong lat chuong: "${tenHang}" giu nguyen chuong ${ch}`,
+      r.frame?.chuong === ch && !RE_FORBIDDEN_HS.test(JSON.stringify(r)),
+      JSON.stringify(r.frame?.chuong),
+    );
+  }
+}
 
-  // Bo phan thu dong khi con thieu nguyenLyHoatDong -> whereToFind chi dan catalogue phu tung (khong nameplate)
+// 4b. Bo phan thu dong that (tenHang mo dau bang "Bo phan" / "Phu tung" / "Chi tiet", khong so dien)
+{
   const rPart = await run(
-    { tenHang: 'Bép hàn bằng đồng đỏ dùng cho súng hàn MIG/MAG (bộ phận của máy hàn hồ quang kim loại trong môi trường khí bảo vệ)' },
-    { chuong: '84', truong: {}, nguon: [] },
+    { tenHang: 'Bộ phận máy hàn hồ quang MIG/MAG' },
+    { chuong: '85', truong: {}, nguon: [] },
   );
   check(
-    'bep han MIG thieu truong dinh danh: whereToFind la catalogue phu tung, KHONG co nameplate/tem nhan thiet bi',
+    'bo phan that: "Bo phan may han ho quang MIG/MAG" -> bo power/voltage/frequency va whereToFind la catalogue phu tung',
     rPart.frame?.chuong === '85' &&
       rPart.questions.length > 0 &&
       !rPart.questions.some((q) => ['power', 'voltage', 'frequency'].includes(q.key)) &&
+      !rPart.thieuTruong.some((k) => ['power', 'voltage', 'frequency'].includes(k)) &&
       rPart.questions.every((q) => /catalogue phụ tùng|bản vẽ kỹ thuật/i.test(q.whereToFind || '') && !RE_NAMEPLATE.test(q.whereToFind || '')),
-    JSON.stringify(rPart.questions),
+    JSON.stringify([rPart.questions, rPart.thieuTruong]),
+  );
+
+  // Ca nguoc cua bo phan: tenHang mo dau "Bo phan" nhung moTa co 24VDC -> khong coi la thu dong
+  const rPartDien = await run(
+    { tenHang: 'Bộ phận cấp nguồn cho máy hàn MIG/MAG', moTa: 'nguồn phụ 24VDC' },
+    { chuong: '85', truong: { nguyenLyHoatDong: 'biến đổi điện', chucNangChinh: 'cấp nguồn phụ' }, nguon: [] },
+  );
+  check(
+    'bo phan co dai luong dien (24VDC) trong moTa -> khong coi la thu dong, van hoi power',
+    rPartDien.questions.some((q) => q.key === 'power'),
+    JSON.stringify(rPartDien.questions),
+  );
+}
+
+// 4c. 4 ca gd-hs-code-api cho laBoPhanThuDong: deu PHAI giu nguyen cau hoi power/voltage
+{
+  const caPhaiHoi = [
+    { tenHang: 'Bộ sạc dùng cho máy tính xách tay' },
+    { tenHang: 'Pin sạc dùng cho máy khoan cầm tay' },
+    { tenHang: 'Aptomat dùng cho máy bơm nước' },
+    { tenHang: 'Ấm đun nước siêu tốc', moTa: 'Xem chi tiết thông số ở ảnh' },
+  ];
+  for (const input of caPhaiHoi) {
+    const r = await run(
+      input,
+      { chuong: '85', truong: { nguyenLyHoatDong: 'hoạt động bằng điện', chucNangChinh: 'thiết bị điện' }, nguon: [] },
+    );
+    const qKeys = r.questions.map((q) => q.key);
+    check(
+      `gd-hs-code-api laBoPhanThuDong: "${input.tenHang}" van giu power va voltage`,
+      r.frame?.chuong === '85' && qKeys.includes('power') && qKeys.includes('voltage'),
+      JSON.stringify(r.questions),
+    );
+  }
+}
+
+// 4d. Kiem qua identify() cho 2 ca daCoTruongTrongMoTa: bep hong ngoai chua ro & ao thun Viet Nam
+{
+  const rBep = await run(
+    { tenHang: 'Bếp hồng ngoại đôi, chưa rõ công suất, chưa rõ điện áp' },
+    { chuong: '85', truong: { nguyenLyHoatDong: 'gia nhiệt hồng ngoại', chucNangChinh: 'đun nấu' }, nguon: [] },
+  );
+  const qBep = rBep.questions.map((q) => q.key);
+  check(
+    'identify() loi A: "Bep hong ngoai doi, chua ro cong suat, chua ro dien ap" giu ca power va voltage',
+    qBep.includes('power') && qBep.includes('voltage'),
+    JSON.stringify(rBep.questions),
+  );
+
+  const rAo = await run(
+    { tenHang: 'Áo thun cotton, may tại Việt Nam' },
+    { chuong: '61', truong: {}, nguon: [] },
+  );
+  const qAo = rAo.questions.map((q) => q.key);
+  check(
+    'identify() loi C1: "Ao thun cotton, may tai Viet Nam" van giu targetGroup',
+    qAo.includes('targetGroup'),
+    JSON.stringify(rAo.questions),
   );
 }
 
