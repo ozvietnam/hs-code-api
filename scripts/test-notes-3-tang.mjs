@@ -455,21 +455,39 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     soTayNhom.length >= 1269 && thieuLoaiTru === 0 && catCauChu === 0 && loiBoMucLink === 0 && vuotTranKhongPhaiLoaiTru === 0,
     { soTayNhom: soTayNhom.length, thieuLoaiTru, catCauChu, loiBoMucLink, vuotTranDoLoaiTru, vuotTranKhongPhaiLoaiTru, maxGonSoTay });
 
-  // Quét toàn bộ 97 chương (?chapter=NN&gon=1): <= 5.800, 0 cắt chữ giữa câu
+  // Quét toàn bộ 97 chương (?chapter=NN&gon=1) + ?chapter=NN&capDo=day_du&gon=1 + ?hs=<ma>&level=SECTION&gon=1: không rỗng chain, không giả chuaCoSoTay, không link 404
   const chList = [...khoToanBieu.chuongNodes.keys()].sort();
   let vuotGonChuong = 0;
   let maxGonChuong = 0;
   let catChuChuong = 0;
+  let rongChainDayDu = 0;
+  let loiLinkDayDu = 0;
+  let giaChuaSoTay = 0;
+  let rongLevelSection = 0;
   for (const ch of chList) {
     const g = (await get({ chapter: ch, gon: '1' }))._j;
     const raw = JSON.stringify(g);
     if (raw.length > maxGonChuong) maxGonChuong = raw.length;
     if (raw.length > 5800) vuotGonChuong += 1;
     if (raw.includes('rút gọn gon=1')) catChuChuong += 1;
+
+    const gDayDu = (await get({ chapter: ch, capDo: 'day_du', gon: '1' }))._j;
+    if (gDayDu?.chuaCoSoTay) giaChuaSoTay += 1;
+    if (!Array.isArray(gDayDu?.chain) || gDayDu.chain.length === 0 || JSON.stringify(gDayDu).length > 5800) rongChainDayDu += 1;
+    for (const u of [gDayDu?.dayDu, ...(gDayDu?.boMuc || []).map((b) => b.cachLay)].filter(Boolean)) {
+      const f = await get(Object.fromEntries(new URL(`https://local${u}`).searchParams.entries()));
+      if (f._s !== 200 || !f._j?.found) loiLinkDayDu += 1;
+    }
+
+    const maMau = dsNhom4.find((h) => h.startsWith(ch.padStart(2, '0')));
+    if (maMau && ch !== '98') {
+      const gSec = (await get({ hs: maMau, level: 'SECTION', gon: '1' }))._j;
+      if (!Array.isArray(gSec?.chain) || gSec.chain.length === 0 || JSON.stringify(gSec).length > 5800) rongLevelSection += 1;
+    }
   }
-  check(`#3226 quét ${chList.length} chương (?chapter=NN&gon=1): 0 vượt 5.800 (max=${maxGonChuong}), 0 cắt chữ`,
-    vuotGonChuong === 0 && catChuChuong === 0,
-    { vuotGonChuong, maxGonChuong, catChuChuong });
+  check(`#3226 quét ${chList.length} chương (?chapter=NN, ?capDo=day_du, ?level=SECTION với ?gon=1): 0 vượt 5.800 (max=${maxGonChuong}), 0 rỗng chain, 0 chuaCoSoTay giả, 0 link 404, 0 cắt chữ`,
+    vuotGonChuong === 0 && catChuChuong === 0 && rongChainDayDu === 0 && giaChuaSoTay === 0 && loiLinkDayDu === 0 && rongLevelSection === 0,
+    { vuotGonChuong, maxGonChuong, catChuChuong, rongChainDayDu, giaChuaSoTay, loiLinkDayDu, rongLevelSection });
 
   // Ca ngược: nhóm chưa có sổ tay -> trả nguyên chú giải nhóm (KHÔNG cắt) + chuaCoSoTay: true
   const full8536 = (await get({ hs: '85365099', full: '1' }))._j;
