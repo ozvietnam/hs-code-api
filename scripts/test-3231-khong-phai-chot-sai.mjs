@@ -207,6 +207,16 @@ check('5f. P2: dinh chinh nut 7 so tu KHONG sang CO xoa tuNutCha khoi traLoiDong
   assert.equal(res.khoaDaTraLoi.has('la_85159029'), false);
   assert.equal(res.khoaDaTraLoi.has('laDong:85159021'), false);
   assert.equal(res.khoaDaTraLoi.has('laDong:85159029'), false);
+  const res2 = DTL.docTraLoiBoSung({
+    tenHang: 'Bép hàn | Bổ sung: Không phải bộ phận máy hàn linh kiện trên tấm mạch in. Không phải máy hàn sóng. | Bổ sung: Là bộ phận máy hàn linh kiện trên tấm mạch in.',
+    top6: '851590',
+  });
+  assert.equal(res2.traLoiDong.get('8515902')?.ketQua, 'CO', JSON.stringify([...res2.traLoiDong.entries()]));
+  assert.equal(res2.traLoiDong.get('85159021')?.ketQua, 'KHONG', JSON.stringify([...res2.traLoiDong.entries()]));
+  assert.equal(res2.traLoiDong.get('85159021')?.tuNutCha, undefined);
+  assert.equal(res2.khoaDaTraLoi.has('la_85159021'), true);
+  assert.equal(res2.traLoiDong.has('85159029'), false);
+  assert.equal(res2.khoaDaTraLoi.has('la_85159029'), false);
 });
 
 check('6. ReDoS: 40.000 token lap chay < 500 ms', () => {
