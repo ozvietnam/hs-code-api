@@ -25,5 +25,6 @@ jobs:
         run: |
           TITLE="Nhu cầu từ hàng thật (tự động)"
           gh label create "nhu-cau-hang-that" --color FBCA04 --description "Tự động từ /api/demand" 2>/dev/null || true
-          NUM=$(gh issue list --state open --label "nhu-cau-hang-that" --json number --jq '.[0].number')
+          # Khớp ĐÚNG tên: 22/12/2026 thẻ khác (#3207) mang cùng nhãn bị ghi đè thân vì lấy thẻ mới nhất.
+          NUM=$(gh issue list --state open --label "nhu-cau-hang-that" --limit 100 --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
           if [ -n "$NUM" ]; then gh issue edit "$NUM" --body-file demand.md; else gh issue create --title "$TITLE" --label "nhu-cau-hang-that" --body-file demand.md; fi
