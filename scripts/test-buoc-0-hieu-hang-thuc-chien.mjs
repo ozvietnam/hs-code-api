@@ -667,28 +667,44 @@ async function main() {
   passed += 1;
 
   // 7h. Danh từ chính (#3228): cụm từ điển ở vế bổ ngữ thì không được nhận là món hàng.
-  for (const t of ['硫酸泵', '丙酮桶', '甲苯检测仪', '电源适配器外壳', '蓝牙耳机保护套', 'Hộp đựng tai nghe bluetooth', 'Vỏ bọc củ sạc điện thoại']) {
+  const PT = '\u0025';
+  for (const t of ['硫酸泵', '硫酸 泵', '丙酮桶', '甲苯检测仪', '电源适配器外壳', '电源适配器 外壳', '蓝牙耳机 保护壳', '原木浆板外壳', '车用尿素原料外壳', '电脑桌垫',
+    'Hộp đựng tai nghe bluetooth', 'Vỏ bọc củ sạc điện thoại', 'Vỏ nhôm bộ đổi nguồn', 'Bơm H3PO4', 'H3PO4 dosing pump', `Chất tẩy bề mặt kim loại, thành phần: H3PO4 20${PT}`]) {
     assert.equal(timMucTuDienBuoc0(t), null, `7h: "${t}" là món khác, không được nhận theo cụm bổ ngữ`);
   }
-  for (const t of ['电磁流量计 管道式', '蓝牙耳机套装', '硫酸 桶装', 'Dây cáp sạc điện thoại']) {
+  for (const t of ['电磁流量计 管道式', '蓝牙耳机套装', '硫酸 桶装', 'Dây cáp sạc điện thoại', 'H3PO4 nguyên chất', 'H3PO4 đóng can 25kg', 'đóng can 25kg H3PO4', `H3PO4 - 85${PT}`,
+    `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`]) {
     assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
   }
   // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
+  const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in'] };
+  const LOI_TA = { han: ['', ' 厂家直销', ' 新款'], latin: ['', ' hàng mới', ' Trung Quốc', ' loại tốt đóng thùng 25kg'] };
   const dem = { am: [0, 0], duong: [0, 0] };
   for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
     for (const d of fs.readFileSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien', f), 'utf8').split('\n').filter(Boolean)) {
       const muc = JSON.parse(d);
+      const donChat = (muc.nhom4DoiChieu || []).some((h) => /^(?:28|29)/.test(h));
       for (const cum of muc.cumGoc || []) {
-        const han = /\p{Script=Han}/u.test(cum);
-        for (const [loai, ds] of [['am', han ? [`${cum}外壳`, `${cum}收纳盒`] : [`Vỏ ${cum}`, `Hộp đựng ${cum}`]], ['duong', han ? [cum, `2026新款${cum}批发`] : [cum, `${cum} hàng mới`]]]) {
+        const chu = /\p{Script=Han}/u.test(cum) ? 'han' : 'latin';
+        const am = MON_KHAC[chu].map((x) => (chu === 'han' ? cum + x : `${x} ${cum}`));
+        const duong = LOI_TA[chu].map((x) => cum + x);
+        if (donChat && chu === 'latin') { // tên chất hay đứng trong danh sách thành phần, và hay kèm phẩm cấp, bao bì, xuất xứ
+          am.push(`Bánh ${cum}`, `Xà phòng ${cum}`, `${cum} soap`, `Chế phẩm làm sạch, thành phần gồm nước, ${cum}`);
+          duong.push(`${cum} nguyên chất`, `${cum} HPLC grade 99.8${PT}`, `Hoá chất công nghiệp ${cum} phuy 200kg`, `đóng can 25kg ${cum}`);
+        }
+        for (const [loai, ds] of [['am', am], ['duong', duong]]) {
           for (const t of ds) { dem[loai][0] += 1; if (timMucTuDienBuoc0(t)?.muc.id === muc.id) dem[loai][1] += 1; }
         }
       }
     }
   }
   console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}`);
-  assert.ok(dem.am[1] / dem.am[0] <= 0.03, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 3 phần trăm');
+  assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
   assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
+  for (const w of ['硫酸泵', 'bơm H3PO4 ', '原木浆板外壳']) {
+    const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
+    assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
+  }
   passed += 1;
 
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;
