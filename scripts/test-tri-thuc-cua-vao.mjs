@@ -65,11 +65,13 @@ ca('M87: "Móng tay giả" (trùng tên) vẫn có ketLuan 39269099 như cũ, kh
   m2.ketLuan && m2.ketLuan.ma === '39269099' && m2.thucThe[0] && m2.thucThe[0].kieuKhop === undefined);
 // Lời rao quanh tên (#3228): bỏ rồi trùng y tên một mục thì kết luận như khi khách gõ y tên; chữ nói về bản chất hàng thì không bỏ.
 for (const q of ['Móng tay giả bằng nhựa màu hồng', 'Móng tay giả, hàng mới 100\u0025', 'Cần nhập móng tay giả', 'Móng tay giả hiệu Kiss, model KX-120',
-  '100 hộp móng tay giả, xuất xứ Trung Quốc', 'em muốn tra mã hs của móng tay giả']) {
+  '100 cái móng tay giả, xuất xứ Trung Quốc', 'em muốn tra mã hs của móng tay giả']) {
   const r = await timTriThuc(q);
   ca(`Lời rao: "${q}" → ketLuan 39269099 như gõ y tên`, r.ketLuan?.ma === '39269099', r.ketLuan);
 }
-for (const q of ['Móng tay giả đã qua sử dụng', 'Móng tay giả bằng sứ', 'Hộp đựng móng tay giả, hàng mới']) {
+for (const q of ['Móng tay giả đã qua sử dụng', 'Móng tay giả bằng sứ', 'Hộp đựng móng tay giả, hàng mới', 'Móng tay giả hiệu Kiss đã qua sử dụng', 'Móng tay giả hiệu Kiss bằng sứ',
+  'Móng tay giả model KX-120 bằng sứ', 'Móng tay giả hiệu Kiss loại chạy pin', 'Hạt dao bào hiệu Mitsubishi đã qua sử dụng', 'Hạt dao bào model X100 bằng gốm',
+  'Mực in màu đen', 'Vải dệt thoi màu đỏ', 'Bút chì màu đỏ', '100 hộp móng tay giả', 'Giấy bìa carton kraft phế liệu tái chế màu trắng']) {
   const r = await timTriThuc(q);
   ca(`Lời rao NGUOC: "${q}" KHÔNG có ketLuan`, !r.ketLuan, r.ketLuan);
 }
@@ -77,6 +79,12 @@ for (const q of ['Móng tay giả đã qua sử dụng', 'Móng tay giả bằng
   const { boLoiRao, mauDoiMa } = require('../lib/tri-thuc/thuc-the.js');
   ca('boLoiRao: không cắt chữ của chính tên hàng ("Khẩu trang", "Cáp tín hiệu", "Hàng rào")',
     boLoiRao('Cần nhập Khẩu trang vải').cau === 'Khẩu trang vải' && ['Cáp tín hiệu RS485', 'Hàng rào thép', 'Máy nhập liệu', 'Lốp xe tải đã qua sử dụng'].every((t) => boLoiRao(t) === null));
+  ca('boLoiRao: "báo hiệu", "ký hiệu" không phải nhãn hiệu; "hộp", "cuộn", "tấm" còn là tên hàng nên chỉ bỏ con số',
+    ['Đèn báo hiệu A12', 'Biển ký hiệu WC', 'Bảng số hiệu B7'].every((t) => boLoiRao(t) === null)
+    && boLoiRao('1 cuộn phanh điện từ').cau === 'cuộn phanh điện từ' && boLoiRao('2 hộp mực in').cau === 'hộp mực in' && boLoiRao('3 cái móng tay giả').cau === 'móng tay giả');
+  ca('boLoiRao: hiệu và model nhiều chữ đi trọn, hàng cũ không bao giờ bị gỡ',
+    boLoiRao('Hạt dao bào hãng Sumitomo Electric model ABC 123').cau === 'Hạt dao bào' && boLoiRao('Bàn chải cũ, hàng mới').cau === 'Bàn chải cũ');
+  ca('mauDoiMa: nhóm có dòng biểu thuế nói tới màu ("chưa tẩy trắng", "Loại màu") cũng không bỏ màu', ['47071000', '85284910', '96091010'].every(mauDoiMa));
   ca('mauDoiMa: vải, sợi, giấy, chất màu thì màu có thể đổi mã nên không bỏ màu để kết luận', ['54075200', '48201000', '32061110'].every(mauDoiMa) && !mauDoiMa('39269099'));
 }
 for (const q of ['dũa móng tay giả', 'sơn móng tay nhân tạo', 'khay đựng móng tay giả và tạp dề']) {
