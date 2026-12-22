@@ -76,7 +76,145 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "động cơ phương tiện bay",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "động cơ phương tiện bay",
+      "donVi": null,
+      "tuKhoa": [
+        "động cơ phương tiện bay"
+      ],
+      "nguon": "tax.84091000",
+      "trich": "84091000 - Dùng cho động cơ phương tiện bay",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "Trục quay (trục khuỷu) và trục cam; bugi đánh lửa hoặc làm nóng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Trục quay (trục khuỷu) và trục cam",
+        "bugi đánh lửa hoặc làm nóng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục quay (trục khuỷu) và trục cam",
+        "bugi đánh lửa hoặc làm nóng"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "khởi động hoặc mồi",
+      "fact": "congDung",
+      "op": "CONG_DUNG",
+      "value": "khởi động hoặc mồi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dùng khởi động hoặc mồi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "Chỉ dùng hoặc chủ yếu dùng",
+      "fact": "chiHoacChuYeu",
+      "op": "CO",
+      "donVi": null,
+      "tienLe": [
+        {
+          "so": "26/TB-CHQ",
+          "ma": "84099139"
+        },
+        {
+          "so": "123/TB-TCHQ",
+          "ma": "84099149"
+        }
+      ],
+      "nguon": "tieuDe.840991",
+      "trich": "840991 Chỉ dùng hoặc chủ yếu dùng cho động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "đốt cháy bằng tia lửa điện",
+      "fact": "kieuDotChay",
+      "op": "TRONG",
+      "value": [
+        "TIA_LUA_DIEN"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "tia lửa điện"
+      ],
+      "nguon": "tieuDe.840991",
+      "trich": "840991 Chỉ dùng hoặc chủ yếu dùng cho động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "khởi động hoặc mồi",
+      "fact": "congDung",
+      "op": "CONG_DUNG",
+      "value": "khởi động hoặc mồi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dùng khởi động hoặc mồi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "Bơm phun; Trục quay (trục khuỷu) và trục cam; hộp số; bugi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Bơm phun",
+        "Trục quay (trục khuỷu) và trục cam",
+        "hộp số",
+        "bugi"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm phun các loại",
+        "trục quay (trục khuỷu) và trục cam",
+        "hộp số (nhóm 84.83)",
+        "bugi đánh lửa hoặc làm nóng"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tieuDe.840999",
+      "trich": "840999 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "84091000",
@@ -4293,6 +4431,7 @@
     "tax.84099977",
     "tax.84099978",
     "tax.84099979",
+    "tieuDe.840991",
     "tieuDe.8409911",
     "tieuDe.8409912",
     "tieuDe.8409913",
@@ -4301,6 +4440,7 @@
     "tieuDe.8409916",
     "tieuDe.8409917",
     "tieuDe.840991~r12982",
+    "tieuDe.840999",
     "tieuDe.8409991",
     "tieuDe.8409992",
     "tieuDe.8409993",
@@ -4320,8 +4460,8 @@
     "ms": 45
   },
   "kiemTra": {
-    "tong": 132,
-    "dat": 132,
+    "tong": 140,
+    "dat": 140,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -4332,6 +4472,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 8,
+      "soPhanNhom": 3,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "dieuKienNut": [

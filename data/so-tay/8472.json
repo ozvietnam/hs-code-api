@@ -174,23 +174,88 @@
   ],
   "tieuChi6": [
     {
-      "nguon": "nhom8472.nhom",
-      "trich": "(1) Máy nhân bản loại in bản viết (ví dụ nhân bản dùng gelatin hoặc rượu), và máy nhân bản giấy sáp hoạt động bằng giấy nến có lớp sáp được cắt trước bằng một bút trâm hoặc trong một máy chữ.",
       "hs6": "847210",
-      "fact": "loai_may_van_phong",
-      "op": "in",
-      "value": "máy nhân bản",
+      "thuTu": 1,
+      "dieuKien": "Máy nhân bản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nhân bản",
       "donVi": null,
+      "tuKhoa": [
+        "máy nhân bản"
+      ],
+      "nguon": "tax.84721000",
+      "trich": "84721000 - Máy nhân bản",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "nhom8472.nhom",
-      "trich": "(12) Máy gấp thư … (13) Máy mở thư và máy đóng thư hoặc đóng dấu thư. … (14) Máy đóng dấu hủy tem. … (15) Máy phân loại thư được dùng trong các trạm bưu điện",
-      "hs6": "847230",
-      "fact": "loai_may_van_phong",
-      "op": "in",
-      "value": "máy gấp thư|máy mở thư|máy đóng thư|máy đóng dấu hủy tem|máy phân loại thư",
+      "hs6": "847210",
+      "thuTu": 1,
+      "dieuKien": "dập nổi; phô tô copy; sao chụp nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "dập nổi",
+        "phô tô copy",
+        "sao chụp nhiệt"
+      ],
       "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập nổi",
+        "phô tô copy",
+        "sao chụp nhiệt"
+      ],
+      "nguon": "nhom8472.nhom",
+      "trich": "nhóm này không bao gồm những máy in nhỏ (ví dụ, máy in nổi, in litô hoặc máy in off-set) ngay cả khi ý định dùng cho văn phòng, và máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847210",
+      "thuTu": 1,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện của máy thuộc nhóm này"
+      ],
+      "nguon": "nhom8472.nhom",
+      "trich": "các bộ phận và phụ kiện của máy thuộc nhóm này được phân loại vào nhóm 84.73",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847230",
+      "thuTu": 2,
+      "dieuKien": "Máy phân loại hoặc gấp thư; thư vào phong bì hoặc băng giấy; gấp hoặc gắn kín; máy đóng dán tem; hủy tem bưu chính",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy phân loại hoặc gấp thư",
+        "thư vào phong bì hoặc băng giấy",
+        "gấp hoặc gắn kín",
+        "máy đóng dán tem",
+        "hủy tem bưu chính"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "máy phân loại hoặc gấp thư",
+        "thư vào phong bì",
+        "máy đóng dán tem",
+        "hủy tem bưu chính"
+      ],
+      "nguon": "tax.84723000",
+      "trich": "84723000 - Máy phân loại hoặc gấp thư hoặc cho thư vào phong bì hoặc băng giấy, máy mở, gấp hoặc gắn kín và máy đóng dán tem hoặc hủy tem bưu chính",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847290",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tieuDe.847290",
+      "trich": "847290 Loại khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -483,6 +548,7 @@
     "tax.84729050",
     "tax.84729060",
     "tax.84729090",
+    "tieuDe.847290",
     "tieuDe.8472904"
   ],
   "phienBan": "HS2022",
@@ -493,10 +559,16 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 35,
-    "dat": 35,
+    "tong": 38,
+    "dat": 38,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 5,
+      "soPhanNhom": 3,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

@@ -190,7 +190,414 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "842810",
+      "thuTu": 1,
+      "dieuKien": "Thang máy; tời nâng kiểu gầu nâng; trục tải thùng kíp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Thang máy",
+        "tời nâng kiểu gầu nâng",
+        "trục tải thùng kíp"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "thang máy",
+        "tời nâng kiểu gầu nâng",
+        "trục tải thùng kíp"
+      ],
+      "nguon": "tieuDe.842810",
+      "trich": "842810 Thang máy (lift) và tời nâng kiểu gầu nâng (trục tải thùng kíp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842810",
+      "thuTu": 1,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận của các máy móc"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "các bộ phận của các máy móc hoặc thiết bị thuộc nhóm này được xếp trong nhóm 84.31",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842820",
+      "thuTu": 2,
+      "dieuKien": "Máy nâng hạ; băng tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy nâng hạ",
+        "băng tải"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "băng tải dùng khí nén",
+        "máy nâng hạ và băng tải"
+      ],
+      "nguon": "tieuDe.842820",
+      "trich": "842820 Máy nâng hạ và băng tải dùng khí nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842820",
+      "thuTu": 2,
+      "dieuKien": "dùng khí nén",
+      "fact": "nguonDongLuc",
+      "op": "TRONG",
+      "value": [
+        "KHI_NEN"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "khí nén"
+      ],
+      "nguon": "tieuDe.842820",
+      "trich": "842820 Máy nâng hạ và băng tải dùng khí nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842820",
+      "thuTu": 2,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận của các máy móc"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "các bộ phận của các máy móc hoặc thiết bị thuộc nhóm này được xếp trong nhóm 84.31",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842831",
+      "thuTu": 3,
+      "dieuKien": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "donVi": null,
+      "tuKhoa": [
+        "băng tải hoạt động liên tục",
+        "máy nâng hạ và băng tải"
+      ],
+      "nguon": "tieuDe.84283",
+      "trich": "84283 Máy nâng hạ và băng tải hoạt động liên tục khác, để vận tải hàng hóa hoặc vật liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842831",
+      "thuTu": 3,
+      "dieuKien": "Thiết kế chuyên sử dụng dưới lòng đất",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "Thiết kế chuyên sử dụng dưới lòng đất",
+      "donVi": null,
+      "tuKhoa": [
+        "dưới lòng đất"
+      ],
+      "nguon": "tax.84283100",
+      "trich": "84283100 - - Thiết kế chuyên sử dụng dưới lòng đất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842832",
+      "thuTu": 4,
+      "dieuKien": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "donVi": null,
+      "tuKhoa": [
+        "băng tải hoạt động liên tục",
+        "máy nâng hạ và băng tải"
+      ],
+      "nguon": "tieuDe.84283",
+      "trich": "84283 Máy nâng hạ và băng tải hoạt động liên tục khác, để vận tải hàng hóa hoặc vật liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842832",
+      "thuTu": 4,
+      "chuaSoHoa": "Thiếu khoá dạng của máy nâng hạ, băng tải (dạng gàu)",
+      "nguon": "tieuDe.842832",
+      "trich": "842832 Loại khác, dạng gàu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842832",
+      "thuTu": 4,
+      "phanConLai": true,
+      "nguon": "tieuDe.842832",
+      "trich": "842832 Loại khác, dạng gàu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842833",
+      "thuTu": 5,
+      "dieuKien": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "donVi": null,
+      "tuKhoa": [
+        "băng tải hoạt động liên tục",
+        "máy nâng hạ và băng tải"
+      ],
+      "nguon": "tieuDe.84283",
+      "trich": "84283 Máy nâng hạ và băng tải hoạt động liên tục khác, để vận tải hàng hóa hoặc vật liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842833",
+      "thuTu": 5,
+      "dieuKien": "băng tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "băng tải",
+      "donVi": null,
+      "tuKhoa": [
+        "dạng băng tải"
+      ],
+      "nguon": "tieuDe.842833",
+      "trich": "842833 Loại khác, dạng băng tải",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842833",
+      "thuTu": 5,
+      "phanConLai": true,
+      "nguon": "tieuDe.842833",
+      "trich": "842833 Loại khác, dạng băng tải",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842839",
+      "thuTu": 6,
+      "dieuKien": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nâng hạ và băng tải hoạt động liên tục",
+      "donVi": null,
+      "tuKhoa": [
+        "băng tải hoạt động liên tục",
+        "máy nâng hạ và băng tải"
+      ],
+      "nguon": "tieuDe.84283",
+      "trich": "84283 Máy nâng hạ và băng tải hoạt động liên tục khác, để vận tải hàng hóa hoặc vật liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842839",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.842839",
+      "trich": "842839 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842840",
+      "thuTu": 7,
+      "dieuKien": "Thang cuốn; băng tải tự động dùng cho người đi bộ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Thang cuốn",
+        "băng tải tự động dùng cho người đi bộ"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "thang cuốn",
+        "băng tải tự động",
+        "người đi bộ"
+      ],
+      "nguon": "tax.84284000",
+      "trich": "84284000 - Thang cuốn và băng tải tự động dùng cho người đi bộ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842840",
+      "thuTu": 7,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận của các máy móc"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "các bộ phận của các máy móc hoặc thiết bị thuộc nhóm này được xếp trong nhóm 84.31",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842860",
+      "thuTu": 8,
+      "dieuKien": "Thùng cáp treo; ghế treo; cơ cấu kéo người trượt tuyết lên cao",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Thùng cáp treo",
+        "ghế treo",
+        "cơ cấu kéo người trượt tuyết lên cao"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "cáp treo",
+        "ghế treo",
+        "trượt tuyết",
+        "đường sắt leo núi"
+      ],
+      "nguon": "tax.84286000",
+      "trich": "84286000 - Thùng cáp treo, ghế treo, cơ cấu kéo người trượt tuyết lên cao dùng trong môn trượt tuyết; cơ cấu kéo dùng cho đường sắt leo núi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842860",
+      "thuTu": 8,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận của các máy móc"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "các bộ phận của các máy móc hoặc thiết bị thuộc nhóm này được xếp trong nhóm 84.31",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842870",
+      "thuTu": 9,
+      "dieuKien": "Rô bốt công nghiệp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Rô bốt công nghiệp",
+      "donVi": null,
+      "tuKhoa": [
+        "rô bốt công nghiệp"
+      ],
+      "tienLe": [
+        {
+          "so": "1538/TB-TCHQ",
+          "ma": "84287000"
+        }
+      ],
+      "nguon": "tax.84287000",
+      "trich": "84287000 - Rô bốt công nghiệp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842870",
+      "thuTu": 9,
+      "dieuKien": "bán dẫn; mạch điện tử tích hợp; màn hình dẹt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bán dẫn",
+        "mạch điện tử tích hợp",
+        "màn hình dẹt"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bán dẫn",
+        "mạch điện tử tích hợp",
+        "màn hình dẹt"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "Máy móc và thiết bị chỉ dùng hoặc chủ yếu dùng cho nâng hạ, giữ, xếp hoặc dỡ các khối, tấm, thiết bị bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842870",
+      "thuTu": 9,
+      "dieuKien": "bán dẫn; mạch điện tử tích hợp; màn hình dẹt",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": [
+        "bán dẫn",
+        "mạch điện tử tích hợp",
+        "màn hình dẹt"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bán dẫn",
+        "mạch điện tử tích hợp",
+        "màn hình dẹt"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "Máy móc và thiết bị chỉ dùng hoặc chủ yếu dùng cho nâng hạ, giữ, xếp hoặc dỡ các khối, tấm, thiết bị bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842870",
+      "thuTu": 9,
+      "dieuKien": "bán dẫn; mạch điện tử tích hợp; màn hình dẹt",
+      "fact": "congDung",
+      "op": "CONG_DUNG",
+      "value": [
+        "bán dẫn",
+        "mạch điện tử tích hợp",
+        "màn hình dẹt"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bán dẫn",
+        "mạch điện tử tích hợp",
+        "màn hình dẹt"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "Máy móc và thiết bị chỉ dùng hoặc chủ yếu dùng cho nâng hạ, giữ, xếp hoặc dỡ các khối, tấm, thiết bị bán dẫn, mạch điện tử tích hợp hoặc màn hình dẹt (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842870",
+      "thuTu": 9,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận của các máy móc"
+      ],
+      "nguon": "nhom8428.nhom",
+      "trich": "các bộ phận của các máy móc hoặc thiết bị thuộc nhóm này được xếp trong nhóm 84.31",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842890",
+      "thuTu": 10,
+      "phanConLai": true,
+      "tienLe": [
+        {
+          "so": "2909/TCHQ-TXNK",
+          "ma": "84289090"
+        }
+      ],
+      "nguon": "tieuDe.842890",
+      "trich": "842890 Máy khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "84281031",
@@ -789,7 +1196,14 @@
     "tax.84289020",
     "tax.84289030",
     "tax.84289090",
-    "tieuDe.8428103"
+    "tieuDe.842810",
+    "tieuDe.8428103",
+    "tieuDe.842820",
+    "tieuDe.84283",
+    "tieuDe.842832",
+    "tieuDe.842833",
+    "tieuDe.842839",
+    "tieuDe.842890"
   ],
   "phienBan": "HS2022",
   "bangQuyetDinh": "data/decision-tables/8428.json — ưu tiên tuyệt đối, sổ tay không ghi đè",
@@ -800,8 +1214,8 @@
     "ms": 11
   },
   "kiemTra": {
-    "tong": 45,
-    "dat": 45,
+    "tong": 70,
+    "dat": 70,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -812,6 +1226,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 25,
+      "soPhanNhom": 10,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "dieuKienNut": [

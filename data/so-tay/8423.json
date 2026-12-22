@@ -85,132 +85,212 @@
   "tieuChi6": [
     {
       "hs6": "842310",
-      "fact": "loai_can",
-      "op": "in",
-      "value": "cân người (kể cả cân trẻ em)|cân gia đình",
+      "thuTu": 1,
+      "dieuKien": "Cân người; cân trẻ em; cân sử dụng trong gia đình",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Cân người",
+        "cân trẻ em",
+        "cân sử dụng trong gia đình"
+      ],
       "donVi": null,
-      "nguon": "wco.842310",
-      "trich": "842310 Weighing machines; personal (including baby scales) and household scales",
+      "tuKhoa": [
+        "cân người",
+        "cân trẻ em",
+        "cân sử dụng trong gia đình"
+      ],
+      "tienLe": [
+        {
+          "so": "5922/TB-TCHQ",
+          "ma": "84231010"
+        }
+      ],
+      "nguon": "tieuDe.842310",
+      "trich": "842310 Cân người, kể cả cân trẻ em; cân sử dụng trong gia đình",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842320",
-      "fact": "can_hang_hoa_lien_tuc_tren_bang_tai",
-      "op": "=",
-      "value": true,
+      "thuTu": 2,
+      "dieuKien": "Cân băng tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân băng tải",
       "donVi": null,
-      "nguon": "wco.842320",
-      "trich": "842320 Weighing machines; scales for continuous weighing of goods on conveyors",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "842320",
-      "fact": "can_hang_hoa_lien_tuc_tren_bang_tai",
-      "op": "=",
-      "value": true,
-      "donVi": null,
-      "nguon": "nhom8423.nhom",
-      "trich": "Phân nhóm 8423.20 Các loại cân dùng để cân hàng hóa liên tục trên băng tải thuộc phân nhóm này",
+      "tuKhoa": [
+        "cân băng tải"
+      ],
+      "nguon": "tieuDe.842320",
+      "trich": "842320 Cân băng tải",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842330",
-      "fact": "loai_can",
-      "op": "in",
-      "value": "cân có trọng lượng cân cố định|cân để xả một trọng lượng xác định trước của vật liệu vào bao túi hoặc đồ chứa (kể cả cân phễu)",
+      "thuTu": 3,
+      "dieuKien": "Cân trọng lượng cố định; cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Cân trọng lượng cố định",
+        "cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa"
+      ],
       "donVi": null,
-      "nguon": "wco.842330",
-      "trich": "842330 Weighing machines; constant weight scales and scales for discharging a predetermined weight of material into a bag or container, including hopper scales",
+      "tuKhoa": [
+        "cân trọng lượng cố định",
+        "trọng lượng xác định trước",
+        "cân phễu"
+      ],
+      "nguon": "tieuDe.842330",
+      "trich": "842330 Cân trọng lượng cố định và cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa, kể cả cân phễu",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842381",
-      "fact": "la_can_nguoi_can_bang_tai_hoac_can_trong_luong_co_dinh",
-      "op": "=",
-      "value": false,
+      "thuTu": 4,
+      "dieuKien": "Cân trọng lượng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân trọng lượng",
       "donVi": null,
-      "nguon": "wco.842381",
-      "trich": "842381 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity not exceeding 30kg",
+      "tuKhoa": [
+        "cân trọng lượng"
+      ],
+      "nguon": "tieuDe.84238",
+      "trich": "84238 Cân trọng lượng khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842381",
-      "fact": "khoi_luong_can_toi_da",
+      "thuTu": 4,
+      "dieuKien": "khả năng cân tối đa không quá 30 kg",
+      "fact": "mucCanToiDa",
       "op": "<=",
       "value": 30,
       "donVi": "kg",
-      "nguon": "wco.842381",
-      "trich": "842381 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity not exceeding 30kg",
+      "nguon": "tieuDe.842381",
+      "trich": "842381 Có khả năng cân tối đa không quá 30 kg",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842381",
-      "fact": "do_nhay_5cg_hoac_tot_hon",
-      "op": "=",
-      "value": false,
+      "thuTu": 4,
+      "dieuKien": "cân thủy tĩnh; trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cân thủy tĩnh",
+        "trọng lượng riêng"
+      ],
       "donVi": null,
-      "nguon": "wco.842381",
-      "trich": "having a maximum weighing capacity not exceeding 30kg (excluding balances of a sensitivity of 5cg or better)",
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh",
+        "trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842382",
-      "fact": "la_can_nguoi_can_bang_tai_hoac_can_trong_luong_co_dinh",
-      "op": "=",
-      "value": false,
+      "thuTu": 5,
+      "dieuKien": "Cân trọng lượng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân trọng lượng",
       "donVi": null,
-      "nguon": "wco.842382",
-      "trich": "842382 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity exceeding 30kg but not exceeding 5000kg",
+      "tuKhoa": [
+        "cân trọng lượng"
+      ],
+      "nguon": "tieuDe.84238",
+      "trich": "84238 Cân trọng lượng khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842382",
-      "fact": "khoi_luong_can_toi_da",
+      "thuTu": 5,
+      "dieuKien": "khả năng cân tối đa trên 30 kg",
+      "fact": "mucCanToiDa",
       "op": ">",
       "value": 30,
       "donVi": "kg",
-      "nguon": "wco.842382",
-      "trich": "having a maximum weighing capacity exceeding 30kg but not exceeding 5000kg",
+      "nguon": "tieuDe.842382",
+      "trich": "842382 Có khả năng cân tối đa trên 30 kg nhưng không quá 5.000 kg",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842382",
-      "fact": "khoi_luong_can_toi_da",
+      "thuTu": 5,
+      "dieuKien": "khả năng cân tối đa không quá 5.000 kg",
+      "fact": "mucCanToiDa",
       "op": "<=",
       "value": 5000,
       "donVi": "kg",
-      "nguon": "wco.842382",
-      "trich": "having a maximum weighing capacity exceeding 30kg but not exceeding 5000kg",
+      "nguon": "tieuDe.842382",
+      "trich": "842382 Có khả năng cân tối đa trên 30 kg nhưng không quá 5.000 kg",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "cân thủy tĩnh; trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cân thủy tĩnh",
+        "trọng lượng riêng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh",
+        "trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842389",
-      "fact": "la_can_nguoi_can_bang_tai_hoac_can_trong_luong_co_dinh",
-      "op": "=",
-      "value": false,
+      "thuTu": 6,
+      "dieuKien": "Cân trọng lượng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân trọng lượng",
       "donVi": null,
-      "nguon": "wco.842389",
-      "trich": "842389 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity exceeding 5000kg",
+      "tuKhoa": [
+        "cân trọng lượng"
+      ],
+      "nguon": "tieuDe.84238",
+      "trich": "84238 Cân trọng lượng khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842389",
-      "fact": "khoi_luong_can_toi_da",
-      "op": ">",
-      "value": 5000,
-      "donVi": "kg",
-      "nguon": "wco.842389",
-      "trich": "having a maximum weighing capacity exceeding 5000kg",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.842389",
+      "trich": "842389 Loại khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842390",
-      "fact": "loai_hang",
-      "op": "in",
-      "value": "quả cân các loại|bộ phận của máy cân",
+      "thuTu": 7,
+      "dieuKien": "Quả cân; bộ phận của cân",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Quả cân",
+        "bộ phận của cân"
+      ],
       "donVi": null,
-      "nguon": "wco.842390",
-      "trich": "842390 Weighing machines; weights of all kinds, parts of weighing machinery",
+      "tuKhoa": [
+        "quả cân",
+        "các bộ phận của cân"
+      ],
+      "nguon": "tieuDe.842390",
+      "trich": "842390 Quả cân của các loại cân; các bộ phận của cân",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -1009,6 +1089,14 @@
     "tax.84238910",
     "tax.84238990",
     "tax.84239010",
+    "tieuDe.842310",
+    "tieuDe.842320",
+    "tieuDe.842330",
+    "tieuDe.84238",
+    "tieuDe.842381",
+    "tieuDe.842382",
+    "tieuDe.842389",
+    "tieuDe.842390",
     "wco.842310",
     "wco.842320",
     "wco.842330",
@@ -1025,10 +1113,16 @@
     "ms": 93
   },
   "kiemTra": {
-    "tong": 44,
-    "dat": 44,
+    "tong": 46,
+    "dat": 46,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 13,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

@@ -111,63 +111,231 @@
   "phanBiet": [],
   "tieuChi6": [
     {
-      "nguon": "wco.847410",
-      "trich": "847410 Machines; for sorting, screening, separating or washing earth, stone, ores or other mineral substances",
       "hs6": "847410",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "sorting, screening, separating or washing machines",
+      "thuTu": 1,
+      "dieuKien": "Máy phân loại, sàng lọc; phân tách; rửa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy phân loại, sàng lọc",
+        "phân tách",
+        "rửa"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy phân loại",
+        "sàng lọc",
+        "phân tách"
+      ],
+      "nguon": "tieuDe.847410",
+      "trich": "847410 Máy phân loại, sàng lọc, phân tách hoặc rửa",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "wco.847420",
-      "trich": "847420 Machines; for crushing or grinding earth, stone, ores or other mineral substances",
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847420",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "crushing or grinding machines",
+      "thuTu": 2,
+      "dieuKien": "Máy nghiền; xay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy nghiền",
+        "xay"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy nghiền"
+      ],
+      "nguon": "tieuDe.847420",
+      "trich": "847420 Máy nghiền hoặc xay",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "xay bột gỗ; nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "xay bột gỗ",
+        "nghiền xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xay bột gỗ",
+        "nghiền xương"
+      ],
       "nguon": "nhom8474.nhom",
-      "trich": "(1) Máy trộn bê tông hoặc vữa.",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847431",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "máy trộn bê tông hoặc vữa",
+      "thuTu": 3,
+      "dieuKien": "Máy trộn; nhào",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn",
+        "nhào"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy trộn"
+      ],
+      "nguon": "tieuDe.84743",
+      "trich": "84743 Máy trộn hoặc nhào",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "Máy trộn bê tông; nhào vữa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn bê tông",
+        "nhào vữa"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "máy trộn bê tông",
+        "nhào vữa"
+      ],
+      "nguon": "tieuDe.847431",
+      "trich": "847431 Máy trộn bê tông hoặc nhào vữa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng",
+        "khung gầm xe tải"
+      ],
       "nguon": "nhom8474.nhom",
-      "trich": "(2) Máy móc dùng để trộn những chất khoáng (đá, sỏi, đá vôi,v.v.. đã vỡ hoặc nghiền) với nhựa đường, để làm ra vật liệu trải mặt đường.",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "xe goòng; khung gầm xe tải",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": [
+        "xe goòng",
+        "khung gầm xe tải"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng",
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847432",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "máy dùng để trộn những chất khoáng với nhựa đường, để làm ra vật liệu trải mặt đường",
+      "thuTu": 4,
+      "dieuKien": "Máy trộn; nhào",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn",
+        "nhào"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy trộn"
+      ],
+      "nguon": "tieuDe.84743",
+      "trich": "84743 Máy trộn hoặc nhào",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "wco.847439",
-      "trich": "847439 Machines; for mixing or kneading mineral substances, excluding concrete mixers and machines for mixing mineral substances with bitumen",
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "Máy trộn khoáng vật với bi-tum",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy trộn khoáng vật với bi-tum",
+      "donVi": null,
+      "tuKhoa": [
+        "khoáng vật với bi-tum",
+        "bi-tum"
+      ],
+      "nguon": "tieuDe.847432",
+      "trich": "847432 Máy trộn khoáng vật với bi-tum",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847439",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "mixing or kneading mineral substances, excluding concrete mixers and machines for mixing mineral substances with bitumen",
+      "thuTu": 5,
+      "dieuKien": "Máy trộn; nhào",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn",
+        "nhào"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy trộn hoặc nhào"
+      ],
+      "nguon": "tieuDe.84743",
+      "trich": "84743 Máy trộn hoặc nhào",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "wco.847480",
-      "trich": "847480 Machines; for agglomerating, shaping or moulding solid mineral fuels, ceramic paste, unhardened cements, plastering materials in powder or paste form, machines for forming foundry moulds of sand",
-      "hs6": "847480",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "agglomerating, shaping or moulding|forming foundry moulds of sand",
+      "hs6": "847439",
+      "thuTu": 5,
+      "phanConLai": true,
+      "nguon": "tieuDe.847439",
+      "trich": "847439 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
       "donVi": null,
+      "nguon": "tax.84749000",
+      "trich": "84749000 - Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "phanConLai": true,
+      "nguon": "tieuDe.847480",
+      "trich": "847480 Máy khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -821,10 +989,17 @@
     "tax.84748010",
     "tax.84748020",
     "tax.84749000",
+    "tieuDe.847410",
+    "tieuDe.847420",
     "tieuDe.8474201",
     "tieuDe.8474202",
+    "tieuDe.84743",
+    "tieuDe.847431",
+    "tieuDe.847432",
     "tieuDe.8474321",
     "tieuDe.8474322",
+    "tieuDe.847439",
+    "tieuDe.847480",
     "wco.847410",
     "wco.847420",
     "wco.847439",
@@ -838,10 +1013,16 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 45,
-    "dat": 45,
+    "tong": 53,
+    "dat": 53,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 14,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

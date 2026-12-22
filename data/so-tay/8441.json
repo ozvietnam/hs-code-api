@@ -167,62 +167,110 @@
   "tieuChi6": [
     {
       "hs6": "844110",
-      "fact": "la_may_cat_xen_cac_loai_cho_bot_giay_giay_hoac_bia",
-      "op": "=",
-      "value": true,
+      "thuTu": 1,
+      "dieuKien": "Máy cắt xén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cắt xén",
       "donVi": null,
-      "nguon": "wco.844110",
-      "trich": "844110 Machines; cutting, of all kinds, for making up paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "máy cắt xén"
+      ],
+      "nguon": "tieuDe.844110",
+      "trich": "844110 Máy cắt xén các loại",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844120",
-      "fact": "la_may_lam_tui_bao_hoac_phong_bi",
-      "op": "=",
-      "value": true,
+      "thuTu": 2,
+      "dieuKien": "Máy làm túi; bao hoặc phong bì",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy làm túi",
+        "bao hoặc phong bì"
+      ],
       "donVi": null,
-      "nguon": "wco.844120",
-      "trich": "844120 Machines; for making bags, sacks or envelopes of paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "máy làm túi",
+        "bao hoặc phong bì"
+      ],
+      "nguon": "tax.84412000",
+      "trich": "84412000 - Máy làm túi, bao hoặc phong bì",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844130",
-      "fact": "la_may_lam_thung_hoi_hoac_do_chua_khong_phai_bang_phuong_phap_duc_khuon",
-      "op": "=",
-      "value": true,
+      "thuTu": 3,
+      "dieuKien": "Máy làm thùng bìa; Máy làm thùng bìa, hộp, hòm; thùng hình ống; hình trống",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy làm thùng bìa",
+        "Máy làm thùng bìa, hộp, hòm",
+        "thùng hình ống",
+        "hình trống"
+      ],
       "donVi": null,
-      "nguon": "wco.844130",
-      "trich": "844130 Machines; for making cartons, boxes, cases, tubes, drums or similar containers (other than by moulding), of paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "máy làm thùng bìa",
+        "thùng hình ống"
+      ],
+      "dieuKienTru": [
+        "phương pháp đúc khuôn"
+      ],
+      "nguon": "tax.84413000",
+      "trich": "84413000 - Máy làm thùng bìa, hộp, hòm, thùng hình ống, hình trống hoặc đồ chứa tương tự, trừ loại máy sử dụng phương pháp đúc khuôn",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844140",
-      "fact": "la_may_duc_khuon_san_pham_tu_bot_giay_giay_hoac_bia",
-      "op": "=",
-      "value": true,
+      "thuTu": 4,
+      "dieuKien": "Máy làm các sản phẩm từ bột giấy bằng phương pháp đúc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy làm các sản phẩm từ bột giấy bằng phương pháp đúc khuôn",
       "donVi": null,
-      "nguon": "wco.844140",
-      "trich": "844140 Machines; for moulding articles, in paper pulp, paper or paperboard",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "844180",
-      "fact": "la_may_khac_khong_duoc_nom_dinh_rieng_trong_nhom_8441",
-      "op": "=",
-      "value": true,
-      "donVi": null,
-      "nguon": "wco.844180",
-      "trich": "844180 Machinery; n.e.c. in heading no. 8441, for making up paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "phương pháp đúc khuôn"
+      ],
+      "nguon": "tax.84414000",
+      "trich": "Máy làm các sản phẩm từ bột giấy … bằng phương pháp đúc khuôn",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844190",
-      "fact": "la_bo_phan_cua_may_che_biet_bot_giay_giay_hoac_bia",
-      "op": "=",
-      "value": true,
+      "thuTu": 5,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
       "donVi": null,
-      "nguon": "wco.844190",
-      "trich": "844190 Machinery; parts of machinery for making up paper pulp, paper or paperboard, including cutting machines of all kinds",
+      "nguon": "tax.84419000",
+      "trich": "84419000 - Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.844180",
+      "trich": "844180 Máy khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -463,6 +511,9 @@
     "tax.84414000",
     "tax.84418010",
     "tax.84418020",
+    "tax.84419000",
+    "tieuDe.844110",
+    "tieuDe.844180",
     "wco.844110",
     "wco.844120",
     "wco.844130",
@@ -478,9 +529,15 @@
     "ms": 3
   },
   "kiemTra": {
-    "tong": 36,
-    "dat": 36,
+    "tong": 37,
+    "dat": 37,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 7,
+      "soPhanNhom": 6,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   }
 }

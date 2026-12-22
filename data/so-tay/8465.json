@@ -157,92 +157,499 @@
   "tieuChi6": [
     {
       "hs6": "846510",
-      "fact": "thuc_hien_cac_nguyen_cong_khac_nhau_khong_can_thay_dung_cu",
-      "op": "=",
-      "value": true,
+      "thuTu": 1,
+      "dieuKien": "Máy có thể thực hiện các nguyên công gia công cơ khác nhau mà không cần thay dụng cụ giữa các nguyên công",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy có thể thực hiện các nguyên công gia công cơ khác nhau mà không cần thay dụng cụ giữa các nguyên công",
       "donVi": null,
-      "nguon": "wco.846510",
-      "trich": "846510 Machine-tools; which can carry out different types of machining operations without tool change between such operations, for working wood, cork, bone, hard rubber, hard plastics or similar",
+      "tuKhoa": [
+        "không cần thay dụng cụ giữa các nguyên công"
+      ],
+      "nguon": "tax.84651000",
+      "trich": "84651000 - Máy có thể thực hiện các nguyên công gia công cơ khác nhau mà không cần thay dụng cụ giữa các nguyên công",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846520",
-      "fact": "thay_dao_tu_tu_dong_tu_ho_khay_dung_theo_chuong_trinh_gia_cong",
-      "op": "=",
-      "value": true,
+      "thuTu": 2,
+      "dieuKien": "Trung tâm gia công",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Trung tâm gia công",
       "donVi": null,
+      "tuKhoa": [
+        "trung tâm gia công"
+      ],
+      "nguon": "tax.84652000",
+      "trich": "84652000 - Trung tâm gia công",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "gia công kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công kim loại"
+      ],
       "nguon": "ch84.chuong",
-      "trich": "Theo mục đích của phân nhóm 8465.20, khái niệm \"trung tâm gia công\" chỉ áp dụng cho máy công cụ để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự, có thể thực hiện các kiểu hoạt động nguyên công khác nhau bằng việc thay đổi dao cụ tự động từ hộp/khay đựng hoặc loại tương tự theo đúng chương trình gia công.",
+      "trich": "Nhóm 84.57 chỉ áp dụng cho máy công cụ để gia công kim loại",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846591",
-      "fact": "la_may_cua",
-      "op": "=",
-      "value": true,
+      "thuTu": 3,
+      "dieuKien": "Máy cưa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cưa",
       "donVi": null,
-      "nguon": "wco.846591",
-      "trich": "846591 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; sawing machines",
+      "tuKhoa": [
+        "máy cưa"
+      ],
+      "nguon": "tieuDe.846591",
+      "trich": "846591 Máy cưa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma và các loại máy công cụ khác thuộc nhóm 84.56. (c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846592",
-      "fact": "la_may_bao_phay_phay_hoac_lam_khuon_bang_cach_cat",
-      "op": "=",
-      "value": true,
+      "thuTu": 4,
+      "dieuKien": "Máy bào; máy phay; máy tạo khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy bào",
+        "máy phay",
+        "máy tạo khuôn"
+      ],
       "donVi": null,
-      "nguon": "wco.846592",
-      "trich": "846592 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; planing, milling or moulding (by cutting) machines",
+      "tuKhoa": [
+        "máy phay",
+        "máy tạo khuôn"
+      ],
+      "nguon": "tieuDe.846592",
+      "trich": "846592 Máy bào, máy phay hoặc máy tạo khuôn (bằng phương pháp cắt)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma và các loại máy công cụ khác thuộc nhóm 84.56. (c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846593",
-      "fact": "la_may_mai_chanh_nham_hoac_danh_bong",
-      "op": "=",
-      "value": true,
+      "thuTu": 5,
+      "dieuKien": "Máy mài; máy chà nhám; máy đánh bóng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy mài",
+        "máy chà nhám",
+        "máy đánh bóng"
+      ],
       "donVi": null,
-      "nguon": "wco.846593",
-      "trich": "846593 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; grinding, sanding or polishing machines",
+      "tuKhoa": [
+        "máy mài",
+        "máy chà nhám",
+        "máy đánh bóng"
+      ],
+      "nguon": "tieuDe.846593",
+      "trich": "846593 Máy mài, máy chà nhám hoặc máy đánh bóng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma và các loại máy công cụ khác thuộc nhóm 84.56. (c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846594",
-      "fact": "la_may_uon_hoac_lap_rap",
-      "op": "=",
-      "value": true,
+      "thuTu": 6,
+      "dieuKien": "Máy uốn; máy lắp ráp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy uốn",
+        "máy lắp ráp"
+      ],
       "donVi": null,
-      "nguon": "wco.846594",
-      "trich": "846594 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; bending or assembling machines",
+      "tuKhoa": [
+        "máy uốn",
+        "máy lắp ráp"
+      ],
+      "nguon": "tax.84659400",
+      "trich": "84659400 - - Máy uốn hoặc máy lắp ráp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma và các loại máy công cụ khác thuộc nhóm 84.56. (c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846595",
-      "fact": "la_may_khoan_hoac_duc_mong",
-      "op": "=",
-      "value": true,
+      "thuTu": 7,
+      "dieuKien": "Máy khoan; đục mộng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy khoan",
+        "đục mộng"
+      ],
       "donVi": null,
-      "nguon": "wco.846595",
-      "trich": "846595 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; drilling or morticing machines",
+      "tuKhoa": [
+        "máy khoan",
+        "đục mộng"
+      ],
+      "nguon": "tieuDe.846595",
+      "trich": "846595 Máy khoan hoặc đục mộng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma và các loại máy công cụ khác thuộc nhóm 84.56. (c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846596",
-      "fact": "la_may_xe_lang_hoac_boc_tach",
-      "op": "=",
-      "value": true,
+      "thuTu": 8,
+      "dieuKien": "Máy xẻ; lạng; máy bóc tách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy xẻ",
+        "lạng",
+        "máy bóc tách"
+      ],
       "donVi": null,
-      "nguon": "wco.846596",
-      "trich": "846596 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; splitting, slicing or paring machines",
+      "tuKhoa": [
+        "máy xẻ",
+        "máy bóc tách"
+      ],
+      "nguon": "tax.84659600",
+      "trich": "84659600 - - Máy xẻ, lạng hoặc máy bóc tách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "cưa xẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cưa xẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cưa xẻ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "Máy cưa với dụng cụ có chuyển động xoay. Nhóm máy này có phạm vi rộng lớn bao gồm tất cả những máy cắt bằng một hoặc hơn một lưỡi có răng cưa chuyển động theo một cung tròn. Ví dụ, bao gồm cưa lắc, cưa cắt phôi với hành trình chuyển động thẳng, cưa quay tròn, cưa xẻ với đường cắt dài",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "hồ quang plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma và các loại máy công cụ khác thuộc nhóm 84.56. (c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846599",
-      "fact": "may_cong_cu_khac_trong_nhom_8465",
-      "op": "=",
-      "value": true,
-      "donVi": null,
-      "nguon": "wco.846599",
-      "trich": "846599 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; n.e.c. in heading no. 8465",
+      "thuTu": 9,
+      "phanConLai": true,
+      "nguon": "tieuDe.846599",
+      "trich": "846599 Loại khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -941,6 +1348,11 @@
     "tax.84659950",
     "tax.84659960",
     "tax.84659990",
+    "tieuDe.846591",
+    "tieuDe.846592",
+    "tieuDe.846593",
+    "tieuDe.846595",
+    "tieuDe.846599",
     "wco.846510",
     "wco.846591",
     "wco.846592",
@@ -958,9 +1370,15 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 46,
-    "dat": 46,
+    "tong": 61,
+    "dat": 61,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 24,
+      "soPhanNhom": 9,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   }
 }

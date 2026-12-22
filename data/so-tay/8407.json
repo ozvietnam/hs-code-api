@@ -56,43 +56,330 @@
   ],
   "tieuChi6": [
     {
+      "hs6": "840710",
+      "thuTu": 1,
+      "dieuKien": "Động cơ phương tiện bay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ phương tiện bay",
+      "donVi": null,
+      "tuKhoa": [
+        "động cơ phương tiện bay"
+      ],
+      "nguon": "tax.84071000",
+      "trich": "84071000 - Động cơ phương tiện bay",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840710",
+      "thuTu": 1,
+      "dieuKien": "bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận của các động cơ thuộc nhóm này"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "bộ phận của các động cơ thuộc nhóm này được phân loại vào nhóm 84.09",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840721",
+      "thuTu": 2,
+      "dieuKien": "Động cơ máy thủy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ máy thủy",
+      "donVi": null,
+      "tuKhoa": [
+        "động cơ máy thủy"
+      ],
+      "nguon": "tieuDe.84072",
+      "trich": "84072 Động cơ máy thủy",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840721",
+      "thuTu": 2,
+      "dieuKien": "Động cơ gắn ngoài",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ gắn ngoài",
+      "donVi": null,
+      "tuKhoa": [
+        "động cơ gắn ngoài"
+      ],
+      "nguon": "tieuDe.840721",
+      "trich": "840721 Động cơ gắn ngoài",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840729",
+      "thuTu": 3,
+      "dieuKien": "Động cơ máy thủy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ máy thủy",
+      "donVi": null,
+      "tuKhoa": [
+        "động cơ máy thủy"
+      ],
+      "nguon": "tieuDe.84072",
+      "trich": "84072 Động cơ máy thủy",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840729",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tieuDe.840729",
+      "trich": "840729 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "840731",
-      "fact": "dung_tich_xi_lanh_khong_qua_50cc",
+      "thuTu": 4,
+      "dieuKien": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "donVi": null,
+      "tuKhoa": [
+        "piston chuyển động tịnh tiến"
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840731",
+      "thuTu": 4,
+      "dieuKien": "dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "tạo động lực cho các loại xe thuộc Chương 87",
+      "donVi": null,
+      "tuKhoa": [
+        "các loại xe thuộc chương 87"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Dung tích phần xi lanh được quét bởi piston, nhân với số lượng xi lanh, là bao nhiêu?",
+          "nguon": "nhom8407.nhom",
+          "trich": "dung tích xi lanh được tính bằng dung tích phần xi lanh, được quét bởi piston giữa điểm chết bên dưới và điểm chết bên trên, được nhân với số lượng xi lanh"
+        }
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840731",
+      "thuTu": 4,
+      "dieuKien": "Dung tích xi lanh không quá 50 cc",
+      "fact": "dungTichXiLanh",
       "op": "<=",
       "value": 50,
       "donVi": "cc",
-      "nguon": "wco.840731",
-      "trich": "of a cylinder capacity not exceeding 50cc",
+      "nguon": "tax.84073100",
+      "trich": "84073100 - - Dung tích xi lanh không quá 50 cc",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "840732",
-      "fact": "dung_tich_xi_lanh_tren_50cc_den_250cc",
+      "thuTu": 5,
+      "dieuKien": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "donVi": null,
+      "tuKhoa": [
+        "piston chuyển động tịnh tiến"
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "tạo động lực cho các loại xe thuộc Chương 87",
+      "donVi": null,
+      "tuKhoa": [
+        "các loại xe thuộc chương 87"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Dung tích phần xi lanh được quét bởi piston, nhân với số lượng xi lanh, là bao nhiêu?",
+          "nguon": "nhom8407.nhom",
+          "trich": "dung tích xi lanh được tính bằng dung tích phần xi lanh, được quét bởi piston giữa điểm chết bên dưới và điểm chết bên trên, được nhân với số lượng xi lanh"
+        }
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "Dung tích xi lanh trên 50 cc",
+      "fact": "dungTichXiLanh",
+      "op": ">",
+      "value": 50,
+      "donVi": "cc",
+      "nguon": "tieuDe.840732",
+      "trich": "840732 Dung tích xi lanh trên 50 cc nhưng không quá 250 cc",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "không quá 250 cc",
+      "fact": "dungTichXiLanh",
       "op": "<=",
       "value": 250,
       "donVi": "cc",
-      "nguon": "wco.840732",
-      "trich": "of a cylinder capacity exceeding 50cc but not exceeding 250cc",
+      "nguon": "tieuDe.840732",
+      "trich": "840732 Dung tích xi lanh trên 50 cc nhưng không quá 250 cc",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "840733",
-      "fact": "dung_tich_xi_lanh_tren_250cc_den_1000cc",
+      "thuTu": 6,
+      "dieuKien": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "donVi": null,
+      "tuKhoa": [
+        "piston chuyển động tịnh tiến"
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "tạo động lực cho các loại xe thuộc Chương 87",
+      "donVi": null,
+      "tuKhoa": [
+        "các loại xe thuộc chương 87"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Dung tích phần xi lanh được quét bởi piston, nhân với số lượng xi lanh, là bao nhiêu?",
+          "nguon": "nhom8407.nhom",
+          "trich": "dung tích xi lanh được tính bằng dung tích phần xi lanh, được quét bởi piston giữa điểm chết bên dưới và điểm chết bên trên, được nhân với số lượng xi lanh"
+        }
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "Dung tích xi lanh trên 250 cc",
+      "fact": "dungTichXiLanh",
+      "op": ">",
+      "value": 250,
+      "donVi": "cc",
+      "nguon": "tieuDe.840733",
+      "trich": "840733 Dung tích xi lanh trên 250 cc nhưng không quá 1.000 cc",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "không quá 1.000 cc",
+      "fact": "dungTichXiLanh",
       "op": "<=",
       "value": 1000,
       "donVi": "cc",
-      "nguon": "wco.840733",
-      "trich": "of a cylinder capacity exceeding 250cc but not exceeding 1000cc",
+      "nguon": "tieuDe.840733",
+      "trich": "840733 Dung tích xi lanh trên 250 cc nhưng không quá 1.000 cc",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "840734",
-      "fact": "dung_tich_xi_lanh_tren_1000cc",
+      "thuTu": 7,
+      "dieuKien": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ đốt trong kiểu piston chuyển động tịnh tiến",
+      "donVi": null,
+      "tuKhoa": [
+        "piston chuyển động tịnh tiến"
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840734",
+      "thuTu": 7,
+      "dieuKien": "dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "tạo động lực cho các loại xe thuộc Chương 87",
+      "donVi": null,
+      "tuKhoa": [
+        "các loại xe thuộc chương 87"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Dung tích phần xi lanh được quét bởi piston, nhân với số lượng xi lanh, là bao nhiêu?",
+          "nguon": "nhom8407.nhom",
+          "trich": "dung tích xi lanh được tính bằng dung tích phần xi lanh, được quét bởi piston giữa điểm chết bên dưới và điểm chết bên trên, được nhân với số lượng xi lanh"
+        }
+      ],
+      "nguon": "tieuDe.84073",
+      "trich": "84073 Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng để tạo động lực cho các loại xe thuộc Chương 87",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840734",
+      "thuTu": 7,
+      "dieuKien": "Dung tích xi lanh trên 1.000 cc",
+      "fact": "dungTichXiLanh",
       "op": ">",
       "value": 1000,
       "donVi": "cc",
-      "nguon": "wco.840734",
-      "trich": "of a cylinder capacity exceeding 1000cc",
+      "nguon": "tieuDe.840734",
+      "trich": "840734 Dung tích xi lanh trên 1.000 cc",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "dieuKien": "Động cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Động cơ",
+      "donVi": null,
+      "tuKhoa": [
+        "động cơ khác"
+      ],
+      "nguon": "tieuDe.840790",
+      "trich": "840790 Động cơ khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "phanConLai": true,
+      "nguon": "tieuDe.840790",
+      "trich": "840790 Động cơ khác",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -1157,6 +1444,14 @@
     "tax.84079010",
     "tax.84079020",
     "tax.84079090",
+    "tieuDe.84072",
+    "tieuDe.840721",
+    "tieuDe.840729",
+    "tieuDe.84073",
+    "tieuDe.840732",
+    "tieuDe.840733",
+    "tieuDe.840734",
+    "tieuDe.840790",
     "wco.840731",
     "wco.840732",
     "wco.840733",
@@ -1170,10 +1465,16 @@
     "ms": 19
   },
   "kiemTra": {
-    "tong": 40,
-    "dat": 39,
-    "loai": 1,
-    "nguonBiCat": []
+    "tong": 60,
+    "dat": 60,
+    "loai": 0,
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 22,
+      "soPhanNhom": 8,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {
