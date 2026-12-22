@@ -6115,6 +6115,49 @@
    "gir": "GIR 1 + Chú giải 1(v) Chương 39",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế XNK 2026 mã 9616.20.00 (Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm — Powder puffs and pads) và Chú giải chi tiết HS 2022 nhóm 96.16 mục (4): gồm miếng và tấm dùng cho mỹ phẩm làm bằng mọi chất liệu (mút cao su, xốp plastic, nhung, bông, lông...)."
+  },
+  {
+   "id": "phu-kien-mo-sung-han",
+   "titleVi": "Bép hàn / đầu bép hàn / bép cắt / chụp khí / mỏ hàn, súng hàn (bộ phận thiết bị hàn)",
+   "terms": [
+    "bép hàn",
+    "đầu bép hàn",
+    "bép cắt",
+    "chụp khí hàn",
+    "chụp khí mỏ hàn",
+    "súng hàn mig",
+    "súng hàn tig",
+    "mỏ hàn mig",
+    "mỏ hàn tig",
+    "contact tip",
+    "welding nozzle",
+    "welding torch tip"
+   ],
+   "candidates": [
+    {
+     "hs": "85159090",
+     "whenVi": "Bộ phận của máy và thiết bị hàn điện (hồ quang MIG/MAG/TIG, plasma, laser hoặc khí ga nung nóng bằng điện) trừ máy hàn hồ quang điện xoay chiều kiểu biến thế (8515.90.10) và máy hàn sóng (8515.90.21) — bép hàn, đầu tiếp xúc, chụp khí, mỏ/súng hàn.",
+     "confidence": "medium"
+    },
+    {
+     "hs": "84689090",
+     "whenVi": "Bộ phận của thiết bị và dụng cụ hàn/cắt dùng khí ga (oxy-axetylen, oxy-LPG, ống xì cầm tay...) trừ các loại thuộc nhóm 85.15 và trừ dụng cụ thuộc phân nhóm 8468.20.10 (8468.90.20).",
+     "confidence": "medium"
+    }
+   ],
+   "avoid": [
+    {
+     "prefix": "7419",
+     "whyVi": "Nhóm 74.19 là các sản phẩm khác bằng đồng chưa được chi tiết ở các nhóm khác. Theo Chú giải 2(b) Phần XVI, bộ phận chỉ dùng hoặc chủ yếu dùng cho máy/thiết bị hàn (bép hàn, đầu tiếp xúc, chụp khí, mỏ/súng hàn) xếp theo máy ở phân nhóm 8515.90 (máy hàn điện/MIG/TIG/plasma/laser) hoặc 8468.90 (thiết bị hàn/cắt khí ga), không xếp theo vật liệu đồng vào 74.19."
+    }
+   ],
+   "askVi": [
+    "Phụ kiện dùng cho máy hàn điện/hồ quang (MIG/MAG/TIG, plasma, laser, hoặc khí ga nung nóng bằng điện → nhóm 85.15, thường gặp 8515.90.90) hay dùng cho đèn/mỏ hàn cắt bằng khí ga (oxy-axetylen, oxy-LPG không dùng điện → nhóm 84.68, thường gặp 8468.90.90)?",
+    "Nếu thuộc nhóm 85.15: có phải bộ phận của máy hàn hồ quang điện xoay chiều kiểu biến thế (8515.90.10) hoặc máy hàn sóng (8515.90.21) không? Nếu thuộc nhóm 84.68: có phải bộ phận của dụng cụ hàn/cắt khí ga điều khiển bằng tay loại không cầm tay 8468.20.10 (8468.90.20) không?"
+   ],
+   "gir": "GIR 1, GIR 6",
+   "basis": "RULE_TABLE",
+   "sourceVi": "Biểu thuế XNK 2026 & Chú giải 2(b) Phần XVI: phân nhóm 8515.90 ('Bộ phận' của nhóm 85.15 — 'Máy và thiết bị hàn các loại dùng điện (kể cả khí ga nung nóng bằng điện), dùng chùm tia laser hoặc chùm tia sáng khác hoặc chùm phô-tông...', CGCT 85.15 mục BỘ PHẬN nêu rõ gồm mỏ hàn, đầu kẹp hàn, giá đỡ điện cực và các điện cực tiếp xúc bằng kim loại) với mã 8515.90.90 ('Loại khác'); phân nhóm 8468.90 ('Bộ phận' của nhóm 84.68 — 'Thiết bị và dụng cụ dùng để hàn thiếc, hàn đồng hoặc hàn khác, có hoặc không có khả năng cắt, trừ các loại thuộc nhóm 85.15; máy và thiết bị dùng để tôi bề mặt sử dụng khí ga.') với mã 8468.90.90 ('Loại khác'). Loại trừ nhóm 74.19 ('Các sản phẩm khác bằng đồng (+)') vì bộ phận chuyên dụng cho máy hàn xếp theo Chú giải 2(b) Phần XVI."
   }
  ],
  "updatedAt": "2026-12-13T02:00:00Z"
