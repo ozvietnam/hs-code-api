@@ -10080,18 +10080,18 @@
         "8479.89",
         "8501"
       ],
-      "essenceTestVi": "Phân định 3 nhánh: (1) nhà xưởng/kho cảng khép kín có cơ cấu nâng/băng tải tự động → 8428.70.00; (2) robot giao hàng hoặc xe điện chở hàng thùng/sàn (≤5 tấn) tại khuôn viên, sân golf, công viên, trường học, nơi công cộng → 8704.60.29; (3) works truck nhà xưởng không nâng → 8709.11/19.",
+      "essenceTestVi": "Phân định 3 nhánh: (1) nhà xưởng/kho cảng có cơ cấu nâng/băng tải tự động → 8428.70.00; (2) robot giao hàng hoặc xe điện chở hàng thùng/sàn (≤5 tấn) tại khuôn viên, công viên, trường học, sân golf, nơi công cộng → 8704.60.29; (3) works truck nhà xưởng không nâng → 8709.11/19.",
       "rules": [
         {
-          "ifVi": "AGV/AMR có cơ cấu nâng hạ, băng tải, xếp dỡ hoặc nhận/trả hàng tự động nối dây chuyền trong nhà máy (1538/TB-TCHQ)",
+          "ifVi": "AGV/AMR có cơ cấu nâng hạ, băng tải, xếp dỡ tự động trên dây chuyền nhà máy (1538/TB-TCHQ)",
           "hs": "8428.70.00"
         },
         {
-          "ifVi": "Robot giao hàng tự hành hoặc xe điện chở hàng dạng thùng/sàn không quá 5 tấn chạy phạm vi hẹp tại sân golf, khu nghỉ dưỡng, công viên, trường học, nhà máy, nơi công cộng không tham gia giao thông (19554/CHQ-NVTHQ, 23956/TB-CHQ thay 4967/TB-TCHQ, 22499/TB-CHQ, 25123/TB-CHQ, 25124/TB-CHQ)",
+          "ifVi": "Robot giao hàng tự hành hoặc xe điện chở hàng thùng/sàn không quá 5 tấn phạm vi hẹp tại khuôn viên, công viên, trường học, nhà máy, nơi công cộng (19554/CHQ-NVTHQ, 23956/TB-CHQ thay 4967/TB-TCHQ; xem thêm PT-09)",
           "hs": "8704.60.29"
         },
         {
-          "ifVi": "Xe công nghiệp tự hành (works truck) không có cơ cấu nâng hạ hay cặp giữ, thiết kế chuyên biệt dùng nội bộ trong nhà máy, kho hàng, bến cảng hoặc sân bay khép kín",
+          "ifVi": "Xe công xưởng (works truck) không có cơ cấu nâng hạ hay cặp giữ, thiết kế chuyên biệt nội bộ nhà máy, kho hàng, bến cảng, sân bay",
           "hs": null,
           "hsOptions": [
             "8709.11.00",
@@ -10099,59 +10099,35 @@
           ]
         },
         {
-          "ifVi": "CHỈ áp nhóm 84.79 khi tích hợp máy gia công hoặc lắp ráp có chức năng riêng chưa được chi tiết nơi khác — KHÔNG áp 84.79 cho xe chở hàng hay robot giao hàng thuần túy",
+          "ifVi": "Chỉ áp 84.79 khi tích hợp chức năng gia công/lắp ráp riêng — không áp cho xe chở hàng hay robot giao hàng thuần túy",
           "hs": "8479"
         }
       ],
-      "whyMisdeclaredVi": "Catalogue ghi 'AGV / AMR / Mobile Robot / Utility Vehicle' khiến doanh nghiệp dễ khai 8709.11.00 (nhầm works truck thuần nhà xưởng hoặc dẫn 4967/TB-TCHQ năm 2024 đã bị 23956/TB-CHQ năm 2025 thay sang 8704.60.29) hoặc khai 8479.50/8479.89 (robot công nghiệp chung).",
+      "whyMisdeclaredVi": "Catalogue ghi 'AGV / AMR / Mobile Robot' khiến doanh nghiệp hay khai 8709.11.00 (hoặc dẫn 4967/TB-TCHQ đã bị 23956/TB-CHQ thay sang 8704.60.29) hoặc 8479.50/8479.89.",
       "deliberateVi": null,
-      "girRule": "GIR 1 + GIR 6 (Chú giải nhóm 84.28, 87.04, 87.09; GIR 3(b) chỉ khi tích hợp chức năng gia công / lắp ráp riêng)",
-      "legalBasisVi": "Chú giải chi tiết HS nhóm 84.28 (rô bốt công nghiệp xếp dỡ), nhóm 87.04 (xe có động cơ chở hàng chạy điện không quá 5 tấn), nhóm 87.09 (xe công xưởng không gắn thiết bị nâng hạ); Công văn 19554/CHQ-NVTHQ (2025-08-14), Thông báo 22499/TB-CHQ (2025-09-05), 23956/TB-CHQ (2025-09-12, thay thế 4967/TB-TCHQ ngày 2024-10-14), 25123/TB-CHQ & 25124/TB-CHQ (2025-09-18), và 1538/TB-TCHQ (2023-04-05).",
+      "girRule": "GIR 1 + GIR 6 (Chú giải 84.28, 87.04, 87.09; GIR 3(b) chỉ khi có chức năng gia công riêng)",
+      "legalBasisVi": "CGCT nhóm 84.28, 87.04, 87.09; Công văn 19554/CHQ-NVTHQ (2025-08-14), Thông báo 23956/TB-CHQ (2025-09-12, thay 4967/TB-TCHQ), 1538/TB-TCHQ (2023-04-05). Các thông báo xe điện sân golf xem thêm PT-09.",
       "sourceRefs": [
         {
           "type": "CV-CHQ",
           "reference": "19554/CHQ-NVTHQ",
           "date": "2025-08-14",
-          "noteVi": "Robot giao hàng tự hành Go Futher AI JUEDI3000 chở hàng phạm vi hẹp (công viên, trường học, nhà máy, nơi công cộng) → 8704.60.29, không áp 8709"
+          "noteVi": "Robot giao hàng tự hành Go Futher AI JUEDI3000 chở hàng phạm vi hẹp → 8704.60.29, không áp 8709"
         },
         {
           "type": "TB-CHQ",
           "reference": "23956/TB-CHQ",
           "date": "2025-09-12",
-          "noteVi": "CARRYALL 500 chạy điện không cơ cấu nâng → 8704.60.29 (sửa đổi, thay thế 4967/TB-TCHQ ngày 2024-10-14)"
-        },
-        {
-          "type": "TB-CHQ",
-          "reference": "22499/TB-CHQ",
-          "date": "2025-09-05",
-          "noteVi": "VENDING CART LEROAD chạy điện phục vụ nội bộ sân golf → 8704.60.29"
-        },
-        {
-          "type": "TB-CHQ",
-          "reference": "25123/TB-CHQ",
-          "date": "2025-09-18",
-          "noteVi": "SHUTTLE 2 WITH VAN BOX LEROAD chạy điện chở hành lý nội khu → 8704.60.29"
-        },
-        {
-          "type": "TB-CHQ",
-          "reference": "25124/TB-CHQ",
-          "date": "2025-09-18",
-          "noteVi": "SHUTTLE 2 WITH CARGO BED LEROAD chạy điện chở hàng phạm vi hẹp → 8704.60.29"
+          "noteVi": "CARRYALL 500 chạy điện không cơ cấu nâng → 8704.60.29 (thay thế 4967/TB-TCHQ ngày 2024-10-14)"
         },
         {
           "type": "TB-TCHQ",
           "reference": "1538/TB-TCHQ",
           "date": "2023-04-05",
-          "noteVi": "Robot tự hành AGV LGD-TRAY-AGV-5F có băng tải tự động nhận/trả hàng trên dây chuyền nhà máy → 8428.70.00"
-        },
-        {
-          "type": "TB-TCHQ",
-          "reference": "4967/TB-TCHQ",
-          "date": "2024-10-14",
-          "noteVi": "ĐÃ BỊ THAY THẾ bởi 23956/TB-CHQ ngày 2025-09-12 (từ 8709.11.00 sang 8704.60.29) — không dùng làm căn cứ ủng hộ 8709.11.00"
+          "noteVi": "Robot tự hành AGV LGD-TRAY-AGV-5F có băng tải tự động nhận/trả hàng trong nhà máy → 8428.70.00"
         }
       ],
-      "warningVi": "Khai 8709.11.00 hoặc 8479.50/8479.89 cho AGV / robot giao hàng tự hành có rủi ro bị ấn định sang 8428.70.00 (nếu có cơ cấu nâng/xếp dỡ theo 1538/TB-TCHQ) hoặc 8704.60.29 (theo chuỗi thông báo 2025 gồm 19554/CHQ-NVTHQ, 23956/TB-CHQ thay 4967/TB-TCHQ, 22499, 25123, 25124/TB-CHQ).",
+      "warningVi": "Khai 8709.11.00 hoặc 8479.50/8479.89 cho AGV / robot giao hàng dễ bị ấn định sang 8428.70.00 (1538/TB-TCHQ) hoặc 8704.60.29 (19554/CHQ-NVTHQ, 23956/TB-CHQ thay 4967/TB-TCHQ).",
       "relatedIds": [
         "PT-09",
         "MT-021",

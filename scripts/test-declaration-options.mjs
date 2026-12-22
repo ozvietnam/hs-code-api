@@ -584,6 +584,22 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
     JSON.stringify({ ktcVending: ktcVending.deXuat, ktcRobotGh: ktcRobotGh.deXuat }),
   );
 
+  const ktcCamBienNhiet = ktc.kiemTruocChot({
+    topHs: '90251919',
+    hang: { tenHang: 'Cảm biến nhiệt độ', moTa: 'Cảm biến nhiệt độ dùng đo nhiệt độ môi trường' },
+    ungVien: ['90251919'],
+  });
+  const ktcDayDien = ktc.kiemTruocChot({
+    topHs: '85444294',
+    hang: { tenHang: 'Dây điện nối bảng mạch', moTa: 'Dây điện nối bảng mạch có đầu cắm bằng đồng' },
+    ungVien: ['85444294'],
+  });
+  check(
+    '#3143 Tầng 1 CA ÂM TÍNH báo oan hàng phổ thông: Cảm biến nhiệt độ (90251919) và Dây điện nối bảng mạch (85444294) không bật coCo sang 9027/8536',
+    ktcCamBienNhiet.coCo === false && ktcDayDien.coCo === false,
+    JSON.stringify({ ktcCamBienNhiet, ktcDayDien }),
+  );
+
   // 15d. Tầng 2 AGV CXS-35kg: timTienLeTraiChieuNhomCanhTranh + buildDeclarationOptions chặn ruiRo THAP và đưa 87046029 lên đầu nhóm KHAC
   const hangAgv = {
     tenHang: 'Xe tự hành AGV dùng pin, dạng thùng, dùng trong nhà xưởng, không có cơ cấu nâng hàng, không có buồng lái và chỗ ngồi, tốc độ tối đa 2.4 km/h, model CXS-35kg',
@@ -592,21 +608,32 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   const ctAgv = ktc.timTienLeTraiChieuNhomCanhTranh('87091100', hangAgv, ['87091100', '84287000', '87168090']);
   const tb8704 = (ctAgv.nhomCanhTranh?.[0]?.tienLe || []).map((t) => t.soHieu);
   check(
-    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 với đủ 5 thông báo 2025, loaiTruSoTay=true (8709->8704) và dẫn 4967 bị 23956 thay',
+    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 với đúng 19554/CHQ-NVTHQ + 23956/TB-CHQ (thay 4967), không gom oan xe sân golf (22499/25123/25124) hay 1538 cũ hơn 2024',
     ctAgv.coTraiChieu === true
       && ctAgv.nhomCanhTranh?.[0]?.hs === '87046029'
       && ctAgv.nhomCanhTranh?.[0]?.loaiTruSoTay === true
       && ctAgv.nhomCanhTranh?.[0]?.cungNhom === false
-      && ['19554/CHQ-NVTHQ', '23956/TB-CHQ', '22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ'].every((n) => tb8704.includes(n))
+      && ['19554/CHQ-NVTHQ', '23956/TB-CHQ'].every((n) => tb8704.includes(n))
+      && !['22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ'].some((n) => tb8704.includes(n))
+      && !ctAgv.nhomCanhTranh.some((x) => x.hs === '84287000')
       && ctAgv.tienLeBiThay.some((b) => b.soHieuCu === '4967/TB-TCHQ' && b.soHieuMoi === '23956/TB-CHQ'),
     JSON.stringify({ ctAgv }),
   );
   const hs0402 = lastOf('0402');
-  const moRong0402 = ktc.moRongMaCanhTranh(hs0402, { tenHang: 'sữa bột công thức', moTa: 'sữa bột công thức' });
+  const moRong0402Khop = ktc.moRongMaCanhTranh(hs0402, {
+    tenHang: 'Sản phẩm từ sữa thay thế thành phần tự nhiên chất béo butyric bằng chất béo oleic',
+    moTa: 'Sản phẩm thu được từ sữa bằng cách thay thế thành phần tự nhiên của sữa bởi chất béo oleic thay cho chất béo butyric',
+  });
+  const moRong0402KhongKhop = ktc.moRongMaCanhTranh(hs0402, { tenHang: 'sữa bột nguyên kem', moTa: 'sữa bột nguyên kem đóng lon' });
   check(
-    '#3143 [P1-1] đọc sổ tay loaiTru qua loadSoTay và tách đa nhóm sangNhom (0402 -> 1901|2106): mở rộng đủ cả 1901 lẫn 2106',
-    moRong0402.some((c) => c.startsWith('1901')) && moRong0402.some((c) => c.startsWith('2106')),
-    JSON.stringify([...new Set(moRong0402.map((c) => c.slice(0, 4)))].sort()),
+    '#3143 [P1-1] đọc sổ tay loaiTru qua loadSoTay và chỉ mở rộng đa nhóm sangNhom (0402 -> 1901|2106) khi dieuKien khớp chặt hàng, không mở oan sữa bột nguyên kem',
+    moRong0402Khop.some((c) => c.startsWith('1901'))
+      && moRong0402Khop.some((c) => c.startsWith('2106'))
+      && moRong0402KhongKhop.length === 0,
+    JSON.stringify({
+      khop: [...new Set(moRong0402Khop.map((c) => c.slice(0, 4)))].sort(),
+      khongKhop: [...new Set(moRong0402KhongKhop.map((c) => c.slice(0, 4)))].sort(),
+    }),
   );
 
   const optsAgv = buildDeclarationOptions({
@@ -632,6 +659,7 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
       && opt8704.kind === 'KHAC'
       && /19554\/CHQ-NVTHQ/.test(opt8704.canCuVi || '')
       && /23956\/TB-CHQ/.test(opt8704.canCuVi || '')
+      && /chưa duyệt/i.test(opt8704.dieuKienVi || '')
       && /nhà xưởng/.test(opt8704.dieuKienVi || '')
       && /sân golf|công cộng/.test(opt8704.dieuKienVi || ''),
     JSON.stringify({ o0: optsAgv[0], opt8704, all: kinds(optsAgv) }),

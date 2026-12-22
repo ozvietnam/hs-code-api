@@ -289,7 +289,11 @@ await test('6b. Thước đo không nhìn đáp án: bộ lọc nua-duc mặc đ
     CP.datBoLocCapDeNham((e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx).length === 0);
     TS.datBoLocTuDienThuongMai((e) => Boolean(e && e.verified === true) || timDanNuaThu(JSON.stringify(e), ctx).length === 0);
     DT.datBoLocLuatQuyetDinh((r) => Boolean(r && r.verified === true) || timDanNuaThu(JSON.stringify(r), ctx).length === 0);
-    assert.equal(tongCpGoc - CP.stats().total, 82, 'confusion-pairs phải bỏ đúng 82 mục nửa THU');
+    const rawCp = JSON.parse(fs.readFileSync(path.join(GOC, 'data/confusion-pairs.json'), 'utf8'));
+    const dsCpGoc = Array.isArray(rawCp && rawCp.entries) ? rawCp.entries : (Array.isArray(rawCp) ? rawCp : []);
+    const soBoCpKyVong = dsCpGoc.filter((e) => !Boolean(e && e.verified === true) && timDanNuaThu(JSON.stringify(e), ctx).length > 0).length;
+    assert.ok(soBoCpKyVong > 0, 'phải có ít nhất 1 mục confusion-pairs thuộc nửa THU để kiểm bộ lọc');
+    assert.equal(tongCpGoc - CP.stats().total, soBoCpKyVong, 'confusion-pairs phải bỏ đúng số mục nửa THU đếm từ dữ liệu');
     assert.equal(tongTsGoc - TS.tradeTermStats().entries, 9, 'trade-synonyms phải bỏ đúng 9 mục nửa THU');
     assert.equal(luat8536Goc - DT.loadTable('8536').rules.length, 3, '8536 phải bỏ đúng 3 luật nửa THU');
     assert.equal(luat8708Goc - DT.loadTable('8708').rules.length, 7, '8708 phải bỏ đúng 7 luật nửa THU');

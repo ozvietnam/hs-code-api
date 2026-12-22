@@ -749,10 +749,13 @@ check(
 );
 const mt013Refs = (mt013?.sourceRefs || []).map((r) => String(r.reference || '').replace(/\s+/g, '').toUpperCase());
 check(
-  'MT-013 đủ correctHs (8428.70.00, 8704.60.29), declaredHs (8709.11.00, 8709.19.00, 8479.50.00, 8479.89, 8501) và đủ 5 thông báo 2025 + 1538 + ghi chú 4967',
+  'MT-013 đủ correctHs (8428.70.00, 8704.60.29), declaredHs (8709.11.00, 8709.19.00, 8479.50.00, 8479.89, 8501) và đủ 3 nguồn cốt lõi AGV/AMR (19554, 23956 thay 4967, 1538), không lặp nguồn xe sân golf của PT-09',
   JSON.stringify(mt013?.correctHs) === JSON.stringify(['8428.70.00', '8704.60.29'])
     && JSON.stringify(mt013?.declaredHs) === JSON.stringify(['8709.11.00', '8709.19.00', '8479.50.00', '8479.89', '8501'])
-    && ['19554/CHQ-NVTHQ', '23956/TB-CHQ', '22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ', '1538/TB-TCHQ', '4967/TB-TCHQ'].every((ref) => mt013Refs.includes(ref))
+    && ['19554/CHQ-NVTHQ', '23956/TB-CHQ', '1538/TB-TCHQ'].every((ref) => mt013Refs.includes(ref))
+    && !mt013Refs.includes('22499/TB-CHQ')
+    && !mt013Refs.includes('25123/TB-CHQ')
+    && !mt013Refs.includes('25124/TB-CHQ')
     && (mt013?.rules || []).length >= 4,
   JSON.stringify({ correctHs: mt013?.correctHs, declaredHs: mt013?.declaredHs, refs: mt013Refs })
 );
@@ -785,16 +788,33 @@ const lkQuangMauThuan = cp.lookupByText('cảm biến quang');
 const mt10MauThuan = lkQuangMauThuan.find((e) => e.id === 'MT-010');
 const mt31MauThuan = lkQuangMauThuan.find((e) => e.id === 'MT-031');
 const lkHsMauThuan = cp.lookupByHs('90262010');
+const lkVanXiLanh = cp.lookupByHs('84818099');
+const mt042Van = lkVanXiLanh.find((e) => e.id === 'MT-042');
+const mt049XiLanh = lkVanXiLanh.find((e) => e.id === 'MT-049');
+const lk8704Dedup = cp.lookupByHs('87046029');
+const allPrecKeys8704 = lk8704Dedup.flatMap((e) => (e.precedents || []).map((p) => `${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}`));
 check(
-  'cơ chế phát hiện mâu thuẫn đảo chiều gắn mauThuanVoi + canhBaoMauThuanVi ở cả lookupByText (MT-010 <-> MT-031) lẫn lookupByHs (90262010)',
+  'cơ chế phát hiện mâu thuẫn đảo chiều chỉ gắn khi CÙNG mặt hàng: bắt MT-010 <-> MT-031 (cảm biến quang) và 90262010, KHÔNG gắn oan cặp khác hàng (MT-042 van vs MT-049 xi lanh tại 84818099)',
   Array.isArray(mt10MauThuan?.mauThuanVoi) && mt10MauThuan.mauThuanVoi.includes('MT-031')
     && typeof mt10MauThuan.canhBaoMauThuanVi === 'string' && mt10MauThuan.canhBaoMauThuanVi.includes('MT-031')
     && Array.isArray(mt31MauThuan?.mauThuanVoi) && mt31MauThuan.mauThuanVoi.includes('MT-010')
-    && lkHsMauThuan.some((e) => Array.isArray(e.mauThuanVoi) && e.mauThuanVoi.length > 0 && typeof e.canhBaoMauThuanVi === 'string'),
+    && lkHsMauThuan.some((e) => Array.isArray(e.mauThuanVoi) && e.mauThuanVoi.length > 0 && typeof e.canhBaoMauThuanVi === 'string')
+    && Boolean(mt042Van && mt049XiLanh)
+    && !(mt042Van.mauThuanVoi || []).includes('MT-049')
+    && !(mt049XiLanh.mauThuanVoi || []).includes('MT-042'),
   JSON.stringify({
     quang: lkQuangMauThuan.map((e) => [e.id, e.mauThuanVoi]),
     hs902620: lkHsMauThuan.map((e) => [e.id, e.mauThuanVoi]),
+    vanXiLanh: { mt042: mt042Van?.mauThuanVoi, mt049: mt049XiLanh?.mauThuanVoi },
   })
+);
+check(
+  'lookupByHs(87046029) không lặp lại tiền lệ giữa MT-013 và PT-09 và gọn dưới 7.600 ký tự (giảm từ 9.639 ký tự trước khi bỏ nguồn lặp)',
+  lk8704Dedup.some((e) => e.id === 'MT-013')
+    && lk8704Dedup.some((e) => e.id === 'PT-09')
+    && new Set(allPrecKeys8704).size === allPrecKeys8704.length
+    && JSON.stringify(lk8704Dedup).length < 7600,
+  JSON.stringify({ len: JSON.stringify(lk8704Dedup).length, allPrecKeys8704 })
 );
 
 if (failed) {
