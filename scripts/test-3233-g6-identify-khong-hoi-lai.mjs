@@ -184,6 +184,36 @@ async function run(input, llm) {
     rCamBien.frame?.chuong === '85' && rCamBien.questions.some((q) => q.key === 'power'),
     JSON.stringify(rCamBien.questions),
   );
+
+  const rMayAo = await run(
+    { tenHang: 'Máy dập nút áo sơ mi quần jeans' },
+    { chuong: '84', truong: { machineFunction: 'máy dập nút', nguyenLyHoatDong: 'ép cơ khí', chucNangChinh: 'gắn nút áo' }, nguon: [] },
+  );
+  check(
+    'ca nguoc P1: May dap nut ao so mi quan jeans giu nguyen chuong 84 (khong lat sang 62)',
+    rMayAo.frame?.chuong === '84' && rMayAo.questions.some((q) => q.key === 'power'),
+    JSON.stringify([rMayAo.frame?.chuong, rMayAo.questions]),
+  );
+
+  const rNguon24 = await run(
+    { tenHang: 'Nguồn xung 24VDC dùng cho máy in' },
+    { chuong: '85', truong: { nguyenLyHoatDong: 'chỉnh lưu xung', chucNangChinh: 'cấp nguồn DC' }, nguon: [] },
+  );
+  check(
+    'ca nguoc P1: Nguon xung 24VDC dung cho may in van hoi power (khong coi la bo phan thu dong)',
+    rNguon24.frame?.chuong === '85' && rNguon24.questions.some((q) => q.key === 'power') && !rNguon24.questions.some((q) => q.key === 'voltage'),
+    JSON.stringify(rNguon24.questions),
+  );
+
+  const rNguonKhongSo = await run(
+    { tenHang: 'Nguồn xung dùng cho đầu đọc thẻ' },
+    { chuong: '85', truong: { nguyenLyHoatDong: 'chỉnh lưu xung', chucNangChinh: 'cấp nguồn DC' }, nguon: [] },
+  );
+  check(
+    'ca nguoc P1: Nguon xung dung cho dau doc the van hoi ca power va voltage',
+    rNguonKhongSo.frame?.chuong === '85' && rNguonKhongSo.questions.some((q) => q.key === 'power') && rNguonKhongSo.questions.some((q) => q.key === 'voltage'),
+    JSON.stringify(rNguonKhongSo.questions),
+  );
 }
 
 // 6. whereToFind cho cac nhom chuong phi thiet bi (det may, hoa chat/nhua, kim loai/noi that)
