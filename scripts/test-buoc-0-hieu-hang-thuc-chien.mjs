@@ -28,7 +28,7 @@ const {
 } = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
 const {
   hieuHangBuoc0,
-  timMucTuDienBuoc0,
+  timMucTuDienBuoc0, ruaNhieuTmdt,
   datLaiBoNhoDemBuoc0,
   TRANG_THAI_BAN_CHAT_B0,
 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
@@ -629,8 +629,15 @@ async function main() {
     `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`, 'Hóa chất H3PO4', 'Hoá chất H3PO4', 'Hóa chất xử lý nước H3PO4', 'H3PO4 battery grade']) {
     assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
   }
+  // Món đi kèm: hàng là thứ đứng trước chữ "kèm", "配", "with". Chữ "kèm", "tặng" của lời mua bán thì không đổi món hàng.
+  for (const [t, dung] of [['Máy ép thuỷ lực kèm dây cáp sạc điện thoại', false], ['Máy ép thuỷ lực tặng kèm 2 dây cáp sạc điện thoại', false], ['液压机配蓝牙耳机', false],
+    ['Dây cáp sạc điện thoại kèm hộp sạc', true], ['Dây cáp sạc điện thoại, tặng túi đựng', true], ['蓝牙耳机 送收纳袋', true], ['em muốn mua kèm dây cáp sạc điện thoại', true],
+    ['mua 1 tặng 1 dây cáp sạc điện thoại', true], ['Tặng quà | Dây cáp sạc điện thoại', true], ['输送蓝牙耳机', true]]) {
+    assert.equal(/tai nghe|cáp/i.test(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach)?.muc.tenBanChatVi || ''), dung, `7h: "${t}"`);
+  }
   // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
   const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in'] };
+  const DI_KEM = { han: ['液压机配', '液压机 送2个', '液压机带'], latin: ['Máy ép thuỷ lực kèm 2', 'Máy ép thuỷ lực kèm dây và', 'Máy ép thuỷ lực tặng', 'Hydraulic press with'] };
   const LOI_TA = { han: ['', ' 厂家直销', ' 新款'], latin: ['', ' hàng mới', ' Trung Quốc', ' loại tốt đóng thùng 25kg'] };
   const dem = { am: [0, 0], duong: [0, 0] };
   for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
@@ -639,7 +646,7 @@ async function main() {
       const donChat = (muc.nhom4DoiChieu || []).some((h) => /^(?:28|29)/.test(h));
       for (const cum of muc.cumGoc || []) {
         const chu = /\p{Script=Han}/u.test(cum) ? 'han' : 'latin';
-        const am = MON_KHAC[chu].map((x) => (chu === 'han' ? cum + x : `${x} ${cum}`));
+        const am = MON_KHAC[chu].map((x) => (chu === 'han' ? cum + x : `${x} ${cum}`)).concat(DI_KEM[chu].map((x) => (chu === 'han' ? x + cum : `${x} ${cum}`)));
         const duong = LOI_TA[chu].map((x) => cum + x);
         if (donChat && chu === 'latin') { // tên chất hay đứng trong danh sách thành phần, và hay kèm phẩm cấp, bao bì, xuất xứ
           am.push(`Bánh ${cum}`, `Xà phòng ${cum}`, `${cum} soap`, `Chế phẩm làm sạch, thành phần gồm nước, ${cum}`);
@@ -654,7 +661,7 @@ async function main() {
   console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}`);
   assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
   assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
-  for (const w of ['硫酸泵', 'bơm H3PO4 ', '原木浆板外壳']) {
+  for (const w of ['硫酸泵', 'bơm H3PO4 ', '原木浆板外壳', '液压机配蓝牙耳机', 'máy ép kèm dây cáp sạc điện thoại ']) {
     const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
     assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
