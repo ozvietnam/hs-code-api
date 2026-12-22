@@ -188,13 +188,16 @@ await test('13. #3228: câu đem chấm bỏ số đo; chữ Hán chấm bằng 
   ]) assert.equal(boSoDo(vao), ra, vao);
   assert.equal(hieuHangBuoc0({ moTaKhach: 'kệ sắt 80x30x120 cm nặng 5 kg' }).cauTruyVanCuaA, 'kệ sắt nặng', 'kích thước bị nhận là mã hiệu vẫn không để sót "cm"');
   assert.equal(H.cauChamHoSo('新款塑料扎带 0.07*28cm', 'khóa móc chốt bằng plastic'), 'khóa móc chốt bằng plastic');
-  assert.equal(H.cauChamHoSo('LCC VN品牌 LED摇头灯7R版 230W LCC-B2307R', 'lcc vn品牌 led摇头灯7r版 230w lcc-b2307r'), 'LCC LED', 'tên tiếng Trung chưa hiểu: chỉ giữ từ Latinh trọn chữ, bỏ mảnh vụn');
+  assert.equal(H.cauChamHoSo('LCC VN品牌 LED摇头灯7R版 230W LCC-B2307R', 'lcc vn品牌 led摇头灯7r版 230w lcc-b2307r'), 'LED', 'tên tiếng Trung chưa hiểu: chỉ giữ từ Latinh tả hàng, bỏ nhãn hiệu, mã hiệu và mảnh vụn');
+  for (const [vao, ra] of [['IC 芯片', 'IC'], ['PE 塑料袋', 'PE'], ['USB-C 转接头', 'USB-C'], ['X-ray 工业检测机', 'X-ray'], ['TV 55 寸', 'TV'], ['PVC 胶带 48mm*50m', 'PVC']]) {
+    assert.equal(H.cauChamHoSo(vao, vao.toLowerCase()), ra, vao);
+  }
   assert.equal(H.cauChamHoSo('鼠标垫 90*40cm', '鼠标垫 90*40cm'), '');
   assert.equal(H.cauChamHoSo('Thép không gỉ 304 (进口)', 'thép không gỉ 304 (进口)'), 'Thép không gỉ 304 ( )', 'tên tiếng Việt kèm chú thích chữ Hán vẫn chấm phần tiếng Việt');
   assert.equal(H.cauChamHoSo(`Bơm nước ${'công nghiệp '.repeat(12)}进口`, `bơm nước ${'công nghiệp '.repeat(12)}`.slice(0, 120)).startsWith('Bơm nước'), true, 'chữ Hán nằm sau chỗ cắt 120 ký tự');
   assert.equal(H.cauChamHoSo('30 x 40 cm'), '30 x 40 cm', 'bỏ hết chữ thì giữ nguyên câu');
-  for (const w of ['30 x 40 cm ', '1', '1.', '1 x ', '5 kg ']) {
-    const chuoi = w.repeat(40000); const t0 = Date.now(); boSoDo(chuoi);
+  for (const w of ['30 x 40 cm ', '1', '1.', '1 x ', '5 kg ', 'LCC ', 'a-', 'A1 ', 'LCC牌']) {
+    const chuoi = `汉${w.repeat(40000)}`; const t0 = Date.now(); boSoDo(chuoi); H.cauChamHoSo(chuoi);
     assert.ok(Date.now() - t0 < 2000, `chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
 });
@@ -213,6 +216,7 @@ await test('14. #3228: thêm số đo vào tên hàng không đổi nhóm đứn
   assert.deepEqual(await thuTu('鼠标垫 90*40cm'), [], 'tên tiếng Trung chưa hiểu, không còn chữ nào chấm được thì không đưa nhóm nào, để hỏi khách hàng là gì');
   assert.equal((await thuTu('LCC VN品牌 LED摇头灯7R版 230W舞台灯光摇头染色灯LCC-B2307R'))[0], '9405');
   assert.ok((await thuTu('LED 灯管')).slice(0, 3).includes('8539'));
+  for (const [t, n] of [['IC 芯片', '8542'], ['USB-C 转接头', '8544'], ['X-ray 工业检测机', '9022'], ['Wi-Fi 路由器', '8517']]) assert.equal((await thuTu(t))[0], n, t);
   assert.ok((await thuTu('Thép không gỉ 304 (进口)')).slice(0, 10).includes('7220'));
 });
 
