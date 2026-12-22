@@ -238,6 +238,17 @@ function warmUpHandlers() {
   return loaded;
 }
 
+/**
+ * Lượt định danh hàng đầu tiên (/api/search?che_do=truong_hop, cửa MCP dùng) phải dựng chỉ mục hồ sơ chữ, từ điển, đồ thị dẫn chiếu: khoá
+ * tiến trình khoảng 8 giây, dài hơn hai nhịp kiểm sức khoẻ 3 giây của container. Chạy một lượt trước khi mở cổng để khách không gặp.
+ * Lỗi hoặc quá hạn thì vẫn mở cổng.
+ */
+function lamNongTruongHop(hanMs = 30000) {
+  let hen;
+  const luot = Promise.resolve().then(() => require('./lib/tri-thuc/cac-truong-hop').lapCacTruongHop('thép không gỉ')).then(() => true, (e) => { console.warn('[lam-nong] định danh hàng:', e.message); return false; });
+  return Promise.race([luot, new Promise((r) => { hen = setTimeout(() => r(false), hanMs); })]).finally(() => clearTimeout(hen));
+}
+
 function applyStaticHeaders(res, pathname) {
   for (const h of HEADERS) if (h.re.test(pathname)) for (const { key, value } of h.headers) res.setHeader(key, value);
 }
@@ -384,15 +395,18 @@ async function gracefulShutdown(server, opts = {}) {
   return { conLai: r.conLai, choMs: tongMs, dangBanDau, drainMaxMs, signal: sig };
 }
 
-module.exports = { createServer, applyRewrite, warmUpHandlers, gracefulShutdown, DEFAULT_DRAIN_MS, TIMEOUT_MS };
+module.exports = { createServer, applyRewrite, warmUpHandlers, lamNongTruongHop, gracefulShutdown, DEFAULT_DRAIN_MS, TIMEOUT_MS };
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   const host = process.env.HOST || '0.0.0.0';
   warmUpHandlers();
   const server = createServer();
-  server.listen(port, host, () => {
-    console.log(`hs-code-api listening on http://${host}:${port} (data write dir: ${process.env.HS_DATA_DIR || 'data/'})`);
+  lamNongTruongHop().then(() => {
+    if (dangDung) return;
+    server.listen(port, host, () => {
+      console.log(`hs-code-api listening on http://${host}:${port} (data write dir: ${process.env.HS_DATA_DIR || 'data/'})`);
+    });
   });
   let dangDung = false;
   const stop = (sig) => {
