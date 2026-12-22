@@ -5,10 +5,10 @@
  * Chứng minh:
  *   1) Công tắc HS_TIM_CGCT mặc định TẮT; bật chỉ bằng "on" / "1" / "true".
  *   2) Khi TẮT: timTruoc chạy y như cũ (top 5, không nạp tim-cgct, không trường tomTat.cgct, đầu ra trùng từng byte).
- *   3) Khi BẬT: tìm thêm trong tên nhóm, CGCT, Explanatory Notes, biểu thuế Việt/Anh & đồ thị phân biệt;
+ *   3) Khi BẬT: tìm thêm trong tên nhóm, CGCT, biểu thuế Việt/Anh & đồ thị phân biệt;
  *      nâng trần ứng viên lên TOP_NHOM_CGCT = 10, giữ tổng khối <= TRAN_KY_TU = 1500, tách chuẩn ' / ' mà vẫn
  *      giữ nguyên dạng phân số như "5/2", hoạt động cả với luồng tiền xử lý + có ca ngược.
- *   4) Nếu bộ chuẩn data/bo-chuan/4so-v1.jsonl có mặt trên đĩa thì đo recall BẬT đạt 100%.
+ *   4) Nếu bộ chuẩn data/bo-chuan/4so-v1.jsonl có mặt trên đĩa thì đo recall BẬT đạt ít nhất 99/100.
  */
 import './test-isolate-data.mjs';
 import assert from 'node:assert/strict';
@@ -151,7 +151,9 @@ if (fs.existsSync(boChuanPath)) {
     const targets = row.ketQua === 'PHAN_VAN' ? row.nhom : [row.nhom[0]];
     if (targets.every((h) => set.has(h))) hit += 1;
   }
-  check(`Bộ chuẩn 4so-v1.jsonl trên đĩa: recall CGCT BẬT đạt 100% (${hit}/${rows.length})`, hit === rows.length, `${hit}/${rows.length}`);
+  // #3228: bỏ kho explanatory-notes.json (AI chưa kiểm) thì ca "Bộ xử lý hình ảnh cho màn hình LED" có 8543 rơi từ hạng 10 xuống 11.
+  // Bộ kiểm 4so-v2 giữ nguyên 88/100, nên không chỉnh trọng số để ép lại ca này.
+  check(`Bộ chuẩn 4so-v1.jsonl trên đĩa: recall CGCT BẬT đạt ít nhất 99/100 (${hit}/${rows.length})`, rows.length >= 100 && hit >= rows.length - 1, `${hit}/${rows.length}`);
 } else {
   console.log('INFO  data/bo-chuan/4so-v1.jsonl chưa gộp từ #1644 — bỏ qua bước chấm 100 ca trong CI.');
 }

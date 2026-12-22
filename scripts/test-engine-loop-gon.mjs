@@ -199,6 +199,7 @@ function chenTruongSau(obj, afterKey, newKey, newVal) {
 function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   if (!aOutIn) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
+  delete aOut.explanatoryNote; // #3228: trường đã bỏ khỏi phản hồi cùng kho explanatory-notes.json
   // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
   if (!Array.isArray(aOut.results) || aOut.engine?.error) {
     const qdErr = quyDoiTrangThaiPhanLoai({

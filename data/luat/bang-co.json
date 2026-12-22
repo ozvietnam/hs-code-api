@@ -1120,7 +1120,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "QT",
-      "mucDich": "Mở rộng tìm trước sang tên nhóm, chú giải chi tiết (chu-giai-heading.json, explanatory-notes.json), dòng biểu thuế Việt/Anh và đồ thị phân biệt qua lib/tim-cgct.js; tăng trần ứng viên TOP_NHOM từ 5 lên 10 khi bật. Chỉ ảnh hưởng khi HS_TIM_TRUOC bật. Chỉ on / 1 / true mới bật (lib/tim-truoc.js).",
+      "mucDich": "Mở rộng tìm trước sang tên nhóm, chú giải chi tiết (chu-giai-heading.json), dòng biểu thuế Việt/Anh và đồ thị phân biệt qua lib/tim-cgct.js; tăng trần ứng viên TOP_NHOM từ 5 lên 10 khi bật. Chỉ ảnh hưởng khi HS_TIM_TRUOC bật. Chỉ on / 1 / true mới bật (lib/tim-truoc.js).",
       "chungCu": {
         "tep": "lib/tim-truoc.js",
         "doan": "process.env.HS_TIM_CGCT || '').trim());"

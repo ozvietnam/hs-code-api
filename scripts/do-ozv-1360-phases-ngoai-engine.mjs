@@ -92,8 +92,6 @@ wrapSync(taxLookup, 'buildTaxLookup', 'buildTaxLookup');
 const describeEcus = require('../lib/describe-ecus.js');
 wrapSync(describeEcus, 'buildEcus', 'buildEcus');
 
-const explNotes = require('../lib/explanatory-notes-index.js');
-wrapSync(explNotes, 'getNoteSummaryForHs', 'getNoteSummaryForHs');
 
 const declOpts = require('../lib/declaration-options.js');
 wrapSync(declOpts, 'buildDeclarationOptions', 'buildDeclarationOptions');

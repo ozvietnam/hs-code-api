@@ -18,8 +18,7 @@ const { removeDiacritics } = require('../lib/search-utils');
 const { searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { applyHistoricalSignals } = require('../lib/suggest-confidence');
 const { appendSuggestLog } = require('../lib/ml-log');
-// B4: shared knowledge layer — cùng conflicts/explanatory-notes với /api/classify
-const { getNoteSummaryForHs } = require('../lib/explanatory-notes-index');
+// B4: shared knowledge layer — cùng conflicts với /api/classify
 const { getProducts, getGeneratedProducts, isLoaiKhac } = require('../lib/loai-khac-products');
 const { captureError } = require('../lib/error-monitor');
 // Nguồn chân lý duy nhất cho trích dẫn GIR — mọi nhãn phải có căn cứ + bằng chứng.

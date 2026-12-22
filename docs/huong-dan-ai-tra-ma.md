@@ -33,7 +33,7 @@ Mỗi lượt tốn chi phí mô hình thật: gọi có chủ đích một lư�
 | Chính sách đã bóc tách | `data/tax-enriched.json` |
 | Chú giải chương (87) | `data/notes.json` |
 | Chú giải nhóm 4 số (1.269 — phủ 100%) | `data/chu-giai-heading.json` |
-| Chú giải chi tiết WCO | `data/explanatory-notes.json` |
+| Sổ tay nhóm (tiêu chí, loại trừ, trích nguyên văn) | `data/so-tay/<nhóm>.json` |
 | Tiền lệ TB-TCHQ (1.103 mã trong biểu hiện hành) | `data/precedents.json` ([hướng dẫn trích](huong-dan-trich-tb-tchq.md)) |
 | Cảnh báo mã dễ nhầm (92) | `data/conflicts.json` |
 | Bảng quyết định phân giải | `data/conflict-tables.json` |

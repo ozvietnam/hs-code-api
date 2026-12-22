@@ -48,7 +48,7 @@ flowchart TD
         EngineLoop --> ReadSoTay["data/so-tay/ (Sổ tay nhóm 4 số - Lõi tất định)"]
         EngineLoop --> ReadPn6["data/ho-so/ranh-gioi/ (Sổ ranh giới phân nhóm 6 số (đã DUYET))"]
         EngineLoop --> ReadTienLe["data/precedents.json (Tiền lệ (TB-TCHQ, tờ khai Oz, tiền lệ Trung Quốc, phán quyết EBTI của EU))"]
-        EngineLoop --> ReadChuGiai["data/explanatory-notes.json (Chú giải chương / nhóm đưa vào lập luận)"]
+        EngineLoop --> ReadChuGiai["data/luat-goc/ (Chú giải chương / nhóm đưa vào lập luận)"]
     end
 
     subgraph SG3 ["Trạm 3: Phân loại & Chốt mã"]
