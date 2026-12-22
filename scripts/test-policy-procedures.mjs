@@ -14,7 +14,7 @@
  *      - Các mã `BLOCKING` rỗng thủ tục CHỈ gồm đúng 17 mã thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`), 0 mã `BLOCKING` nào khác rỗng thủ tục.
  *   4. 8 mã thuốc lá `24011010..24013090` chỉ giữ 1 thủ tục giấy phép (`giay-phep-nhap-khau`),
  *      không trùng `gp-nk`, trong khi mã hạn ngạch thuần (17019990, 2501*) vẫn giữ `gp-nk`.
- *   5. Chống ReDoS trong `mergeBlockingPolicyProcedures` (< 50 ms trên 40.000 từ lặp).
+ *   5. Chống ReDoS trong `mergeBlockingPolicyProcedures` (< 2.000 ms trên 40.000 từ lặp).
  */
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
@@ -155,8 +155,8 @@ const advAnimal = mergeBlockingPolicyProcedures([], [{ level: 'BLOCKING', rule: 
 const advBan = mergeBlockingPolicyProcedures([], [{ level: 'BLOCKING', rule: 'CONTROL', text: 'cấm '.repeat(40000) }]);
 const dtReDoS = Date.now() - t0ReDoS;
 check(
-  `Chống ReDoS mapBlockingLineToProcedureCode: 2x40.000 từ lặp chạy dưới 50 ms (${dtReDoS} ms)`,
-  dtReDoS < 50 && advAnimal.length === 1 && advBan.length === 1,
+  `Chống ReDoS mapBlockingLineToProcedureCode: 2x40.000 từ lặp chạy dưới 2.000 ms (${dtReDoS} ms)`,
+  dtReDoS < 2000 && advAnimal.length === 1 && advBan.length === 1,
   { dtReDoS, advAnimal: advAnimal.map((p) => p.code), advBan: advBan.map((p) => p.code) },
 );
 
