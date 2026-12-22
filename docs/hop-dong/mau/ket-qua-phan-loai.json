@@ -1027,7 +1027,7 @@
   },
   {
    "ten": "review-tach-truong-khai-va-tu-tra-loi-dong8",
-   "nguon": "sinh bằng động cơ loop (#3221, ca bép hàn MIG) với 3 cờ HS_LOC_UNKNOWNS_EARLY_HOI, HS_TU_TRA_LOI_DONG8, HS_TACH_TRUONG_KHAI_HOI bật",
+   "nguon": "sinh bằng động cơ loop (#3221, ca bép hàn MIG một chiều) với 3 cờ HS_LOC_UNKNOWNS_EARLY_HOI, HS_TU_TRA_LOI_DONG8, HS_TACH_TRUONG_KHAI_HOI bật",
    "phanHoi": {
     "status": "REVIEW",
     "trangThaiPhanLoai": "CAN_XAC_NHAN",
@@ -1086,59 +1086,28 @@
         "khoa": "la_8515902",
         "dong": "8515902",
         "traLoi": "Không",
-        "bangChung": "dùng cho máy hàn MIG",
+        "bangChung": "dùng cho máy hàn MIG một chiều",
         "nguon": "tieuDe.8515902",
         "trich": "8515902 Các bộ phận của máy và thiết bị để hàn các linh kiện trên tấm mạch in/tấm dây in"
        },
        {
-        "khoa": "la_85159010",
+        "khoa": "laDong:85159010",
         "dong": "85159010",
         "traLoi": "Không",
-        "bangChung": "dùng cho máy hàn MIG",
+        "bangChung": "dùng cho máy hàn MIG một chiều",
         "nguon": "tax.85159010",
         "trich": "85159010 - - Của máy hàn hồ quang điện xoay chiều, kiểu biến thế"
        },
        {
-        "khoa": "la_85159021",
+        "khoa": "laDong:85159021",
         "dong": "85159021",
         "traLoi": "Không",
-        "bangChung": "dùng cho máy hàn MIG",
+        "bangChung": "dùng cho máy hàn MIG một chiều",
         "nguon": "tax.85159021",
         "trich": "85159021 - - - Của máy hàn sóng"
        }
       ]
      }
-    },
-    "hoiTheoSoTay": {
-     "nhom": "8515",
-     "ma": "85159090",
-     "soCau": 0,
-     "cauTuTraLoi": [
-      {
-       "khoa": "la_8515902",
-       "dong": "8515902",
-       "traLoi": "Không",
-       "bangChung": "dùng cho máy hàn MIG",
-       "nguon": "tieuDe.8515902",
-       "trich": "8515902 Các bộ phận của máy và thiết bị để hàn các linh kiện trên tấm mạch in/tấm dây in"
-      },
-      {
-       "khoa": "la_85159010",
-       "dong": "85159010",
-       "traLoi": "Không",
-       "bangChung": "dùng cho máy hàn MIG",
-       "nguon": "tax.85159010",
-       "trich": "85159010 - - Của máy hàn hồ quang điện xoay chiều, kiểu biến thế"
-      },
-      {
-       "khoa": "la_85159021",
-       "dong": "85159021",
-       "traLoi": "Không",
-       "bangChung": "dùng cho máy hàn MIG",
-       "nguon": "tax.85159021",
-       "trich": "85159021 - - - Của máy hàn sóng"
-      }
-     ]
     },
     "canCuPhapLy": {
      "trangThai": "CHUA_CHOT_CAN_XAC_NHAN"

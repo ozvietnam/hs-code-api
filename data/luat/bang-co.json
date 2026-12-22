@@ -530,7 +530,7 @@
       "doiQuyetDinhLLM": true,
       "chu": "hitachi-agy",
       "the": "#3221",
-      "mucDich": "Lọc tất định r1.verify.unknowns chỉ dựa trên văn bản gốc có căn cứ (groundingSourceOf) và loại trừ câu metadata không quyết định mã trước khi cho dừng sớm earlyExitHoi; đồng thời chặn earlyExitHoi và chặn mã 8534 khi bo mạch đã gắn linh kiện chủ động (Chú giải 8 Chương 85) và buộc leo vòng 2 đọc Chú giải 6(A) Chương 84 (#3221 mục 3a).",
+      "mucDich": "Lọc tất định r1.verify.unknowns trước earlyExitHoi theo cơ chế chung: chỉ bỏ câu không quyết định mã (metadata/chứng nhận/tự ghi gộp chung/làm mát khi sổ tay không tách) hoặc câu mà MỌI vế đều có bằng chứng nguyên văn trong văn bản gốc có căn cứ (groundingSourceOf + imageTexts + evidence đạt verifyQuote) hoặc đã đủ máy đích theo Chú giải 2(b) Phần XVI (không dùng bảng từ khoá theo từng mặt hàng; phần bo mạch/8534 tách sang #3222).",
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_LOC_UNKNOWNS_EARLY_HOI ?? '').trim().toLowerCase());"

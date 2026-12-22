@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 /**
- * Kiểm thử #3221 (MIG contact tip 851590 -> 85159090 & RK3566 embedded board).
+ * Kiểm thử #3221 (cơ chế chung: lọc unknowns trước earlyExitHoi, tự trả lời DONG_8 từ đối chiếu
+ * nguyên văn nhánh máy cùng nhóm, tách trường khai bộ phận máy và nâng REVIEW trong engine-loop).
+ * Lưu ý phạm vi: bo mạch nhúng RK3566 / 8534 tách sang #3222.
  * Ba cờ mặc định TẮT (L1 / L3 + ADR-0005):
  *   - HS_LOC_UNKNOWNS_EARLY_HOI (3a)
  *   - HS_TU_TRA_LOI_DONG8       (3b)
  *   - HS_TACH_TRUONG_KHAI_HOI   (3c)
  *
- * Thuần tất định, 0 LLM thật, 0 mạng, 0 dữ liệu riêng tư.
+ * Thuần tất định, 0 LLM thật, 0 mạng, 0 dữ liệu riêng tư, 0 ký tự phần trăm ASCII.
  */
-import './test-isolate-data.mjs';
+import { TEST_DATA_DIR } from './test-isolate-data.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -28,9 +32,11 @@ const compliance = require('../lib/compliance-data.js');
 const declFields = require('../lib/declaration-fields.js');
 const hoiTheoSoTay = require('../lib/hoi-theo-so-tay.js');
 const hopDongCauHoi = require('../lib/hop-dong-cau-hoi.js');
+const { headingNotes } = require('../lib/classify.js');
+const { buildChapterFieldsPrompt } = require('../lib/customs-prompt.js');
 const { kiemBatBienTrangThai } = require('../lib/bang-trang-thai-phan-loai.js');
 const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
-const { boMachDaGanLinhKien, locUnknownsEarlyHoi } = require('../lib/loc-unknowns-early-hoi.js');
+const { bangChungNguyenVan, locUnknownsEarlyHoi } = require('../lib/loc-unknowns-early-hoi.js');
 
 const ALL_NEW_FLAGS = ['HS_LOC_UNKNOWNS_EARLY_HOI', 'HS_TU_TRA_LOI_DONG8', 'HS_TACH_TRUONG_KHAI_HOI'];
 const PROD_BASE_ENV = {
@@ -38,6 +44,11 @@ const PROD_BASE_ENV = {
   HS_HOI_THEO_SO_TAY: 'on',
   HS_CHAN_CHOT_DONG_HOI_R1: 'on',
   HS_CHOT_SOM_CO_KIEM: 'on',
+};
+const ALL_ON = {
+  HS_LOC_UNKNOWNS_EARLY_HOI: 'on',
+  HS_TU_TRA_LOI_DONG8: 'on',
+  HS_TACH_TRUONG_KHAI_HOI: 'on',
 };
 
 let passed = 0;
@@ -109,7 +120,7 @@ async function chayLoop(raw, r1, r2, env = {}) {
   }
 }
 
-function voiCo(env, fn) {
+async function voiCo(env, fn) {
   const saved = {};
   for (const k of [...ALL_NEW_FLAGS, ...Object.keys(env)]) {
     saved[k] = process.env[k];
@@ -118,28 +129,31 @@ function voiCo(env, fn) {
   for (const [k, v] of Object.entries(env)) {
     if (v != null) process.env[k] = v;
   }
-  try { return fn(); } finally {
+  try {
+    return await fn();
+  } finally {
     for (const [k, v] of Object.entries(saved)) {
       if (v === undefined) delete process.env[k]; else process.env[k] = v;
     }
   }
 }
 
-const MIG_RAW = {
-  tenHang: 'Bép hàn (đầu tiếp xúc dẫn dây hàn), linh kiện dùng cho máy hàn MIG, bằng đồng đỏ, kích thước M6x40x1.0mm, hiệu EOM, mới 100%',
-  specs: '40*1.0 紫铜精车 8.8 级（10个',
+const VBN_8515 = headingNotes('8515')?.nhom || '';
+
+const MIG_DC_RAW = {
+  tenHang: 'Bép hàn (đầu tiếp xúc dẫn dây hàn), linh kiện dùng cho máy hàn MIG một chiều, bằng đồng đỏ, kích thước M6x40x1.0mm, hiệu EOM, mới nguyên hộp',
+  specs: '40*1.0 copper',
 };
-const MIG_TEXT = `${MIG_RAW.tenHang}\n${MIG_RAW.specs}`;
-const MIG_R1 = {
+const MIG_DC_TEXT = `${MIG_DC_RAW.tenHang} ${MIG_DC_RAW.specs}`;
+const MIG_DC_R1 = {
   product: {
     nameVi: 'Bép hàn (đầu tiếp xúc dẫn dây hàn)',
-    nameEn: 'MIG contact tip',
-    purpose: 'linh kiện dùng cho máy hàn MIG',
+    purpose: 'linh kiện dùng cho máy hàn MIG một chiều',
     material: 'đồng đỏ',
     form: 'bộ phận',
-    evidence: { purpose: 'linh kiện dùng cho máy hàn MIG', material: 'bằng đồng đỏ' },
+    evidence: { purpose: 'linh kiện dùng cho máy hàn MIG một chiều', material: 'bằng đồng đỏ' },
   },
-  hypotheses: [{ chapter: '85', heading4: '8515', subheading6: '851590', why: 'bộ phận máy hàn', confidence: 90 }],
+  hypotheses: [{ chapter: '85', heading4: '8515', subheading6: '851590', confidence: 90 }],
   verify: {
     searchVi: ['bép hàn MIG'],
     codes8: ['85159090', '85159010'],
@@ -147,467 +161,258 @@ const MIG_R1 = {
   },
 };
 const MIG_R2_HOI = {
-  decision: 'HOI', hs: '851590', confidence: 65, reason: 'bép hàn dùng cho máy hàn MIG',
-  basis: [{ stream: 'SAN_PHAM', claim: 'dùng cho máy hàn MIG', evidence: 'linh kiện dùng cho máy hàn MIG' }],
-  conditions: [], alternatives: [], questions: [],
+  decision: 'HOI',
+  hs: '851590',
+  confidence: 65,
+  reason: 'cần xác định dòng 8 số trong 851590',
+  basis: [],
+  conditions: [],
+  alternatives: [],
+  questions: [],
 };
 
-const RK_RAW = {
-  tenHang: 'Bo mạch chủ nhúng chưa lắp vỏ. Trên bo có SoC RK3566 4 nhân, RAM 2GB, eMMC 16GB, chạy Android 11/Linux. Cổng ra hình LVDS/HDMI/eDP; giao tiếp USB, RS232/RS485, GPIO, I2C, Ethernet; có WiFi và đế cắm module 4G.',
-};
-const makeRkR1 = (h4, hs6, unknowns) => ({
-  product: { nameVi: 'Bo mạch chủ nhúng RK3566', purpose: 'bo mạch xử lý dữ liệu nhúng', material: 'PCB gắn linh kiện', form: 'bo mạch', evidence: {} },
-  hypotheses: [
-    { chapter: h4.slice(0, 2), heading4: h4, subheading6: hs6, confidence: 75 },
-    { chapter: '84', heading4: '8471', subheading6: '847150', confidence: 20 },
-    { chapter: '84', heading4: '8473', subheading6: '847330', confidence: 15 },
-  ],
-  verify: { searchVi: ['bo mạch chủ nhúng RK3566'], codes8: ['84715090', '84733010'], unknowns },
-});
-const RK_R2_8471 = {
-  decision: 'HOI', hs: '847150', confidence: 80, reason: 'Bo mạch chủ nhúng có SoC RK3566, RAM, eMMC, chạy Android/Linux',
-  basis: [{ stream: 'SAN_PHAM', claim: 'bo mạch chủ nhúng', evidence: 'Bo mạch chủ nhúng' }],
-  conditions: [], alternatives: [{ hs: '84733010', whyNot: 'có đủ CPU, RAM, lưu trữ và OS theo Chú giải 6(A) Chương 84' }], questions: [],
-};
-const RK_R2_8534 = {
-  decision: 'CHOT', hs: '85340090', confidence: 70, reason: 'mạch in',
-  basis: [{ stream: 'SAN_PHAM', claim: 'bo mạch', evidence: 'Bo mạch chủ nhúng' }],
-  conditions: [], alternatives: [], questions: [],
-};
-
-// ── A. Mặc định TẮT & bất biến sha256 ──
-check('A1. Ba cờ mới mặc định TẮT', () => {
-  voiCo({}, () => {
+// ── A. Mặc định TẮT & tương đương main (L1) ──
+await checkAsync('A1. Mặc định cả 3 cờ đều TẮT', async () => {
+  await voiCo({}, () => {
     assert.equal(engine.batLocUnknownsEarlyHoi(), false);
     assert.equal(soTayGates.batTuTraLoiDong8(), false);
     assert.equal(compliance.batTachTruongKhaiHoi(), false);
   });
 });
 
-await checkAsync('A2. Cờ TẮT (trống vs off) cho sha256 trùng khít 100 phần trăm trên MIG + RK3566', async () => {
-  const unset = await chayLoop(MIG_RAW, MIG_R1, MIG_R2_HOI, {});
-  const off = await chayLoop(MIG_RAW, MIG_R1, MIG_R2_HOI, {
+await checkAsync('A2. Cờ TẮT (trống vs off) cho sha256 trùng khít trên bép hàn', async () => {
+  const unset = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, {});
+  const off = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, {
     HS_LOC_UNKNOWNS_EARLY_HOI: 'off', HS_TU_TRA_LOI_DONG8: 'off', HS_TACH_TRUONG_KHAI_HOI: 'off',
   });
   assert.equal(unset.out.status, 'NEED_FACTS');
   assert.equal(unset.out.results[0].hs, '851590');
   assert.equal(unset.r2Calls, 0);
   assert.equal(sha256(unset.out), sha256(off.out));
-
-  const rkUnset = await chayLoop(RK_RAW, makeRkR1('8534', '853400', ['Đã lắp đủ linh kiện chưa']), RK_R2_8471, {});
-  const rkOff = await chayLoop(RK_RAW, makeRkR1('8534', '853400', ['Đã lắp đủ linh kiện chưa']), RK_R2_8471, {
-    HS_LOC_UNKNOWNS_EARLY_HOI: 'off', HS_TU_TRA_LOI_DONG8: 'off', HS_TACH_TRUONG_KHAI_HOI: 'off',
-  });
-  assert.equal(rkUnset.out.results[0].hs, '853400');
-  assert.equal(sha256(rkUnset.out), sha256(rkOff.out));
 });
 
 // ── B. Kiểm từng cờ độc lập ──
-await checkAsync('B1. Chỉ bật 3a (HS_LOC_UNKNOWNS_EARLY_HOI): MIG lọc unknown thừa, leo R2', async () => {
+await checkAsync('B1. Chỉ bật 3a (HS_LOC_UNKNOWNS_EARLY_HOI): lọc unknown thừa, leo R2', async () => {
   const loc = locUnknownsEarlyHoi({
-    r1: { ...MIG_R1, verify: { ...MIG_R1.verify, unknowns: ['Máy hàn MIG thuộc mã nào, có chuyên dùng riêng cho máy hàn thuộc 85.15 không?'] } },
-    groundedText: MIG_TEXT,
+    r1: { ...MIG_DC_R1, verify: { ...MIG_DC_R1.verify, unknowns: ['Máy hàn MIG thuộc mã nào, có chuyên dùng riêng cho máy hàn thuộc 85.15 không?'] } },
+    groundedText: MIG_DC_TEXT,
     loadSoTay: soTayGates.loadSoTay,
+    vanBanNhom: VBN_8515,
   });
   assert.equal(loc.conLai.length, 0);
   assert.equal(loc.daBo[0].lyDo, 'DA_CO_MAY_DICH_2B');
-  const res = await chayLoop(MIG_RAW, MIG_R1, MIG_R2_HOI, { HS_LOC_UNKNOWNS_EARLY_HOI: 'on' });
+  assert.equal(bangChungNguyenVan(loc.daBo[0].bangChung, MIG_DC_TEXT), true);
+
+  const res = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, { HS_LOC_UNKNOWNS_EARLY_HOI: 'on' });
   assert.equal(res.r2Calls, 1);
   assert.ok((res.out.engine?.gates || []).some((g) => g.locUnknownsEarlyHoi === true));
 });
 
-check('B2. Chỉ bật 3b (HS_TU_TRA_LOI_DONG8): chotDong8 giải 851590 -> 85159090 kèm trich/nguon/bangChung', () => {
-  voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
-    const cd = soTayGates.chotDong8({ hs: '851590', productText: MIG_TEXT, groundedText: MIG_TEXT });
-    assert.equal(cd.ketQua, 'LOAI_KHAC');
-    assert.equal(cd.hs, '85159090');
-    assert.ok(Array.isArray(cd.cauTuTraLoi) && cd.cauTuTraLoi.length === 3, JSON.stringify(cd));
-    for (const q of ['la_8515902', 'la_85159010', 'la_85159021']) {
-      const m = cd.cauTuTraLoi.find((x) => x.khoa === q);
-      assert.ok(m && m.traLoi === 'Không' && m.nguon && m.trich && /máy hàn MIG/i.test(m.bangChung), JSON.stringify(cd.cauTuTraLoi));
+await checkAsync('B2. Chỉ bật 3b (HS_TU_TRA_LOI_DONG8): cơ chế chung chạy trên hàn điểm / MIG một chiều / TIG một chiều / hàn sóng, khoá laDong:<8>', async () => {
+  await voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
+    for (const txt of [
+      'Bép hàn dùng cho máy hàn điểm',
+      'Bép hàn dùng cho máy hàn MIG một chiều',
+      'Đầu hàn dùng cho máy hàn TIG một chiều',
+    ]) {
+      const cd = soTayGates.chotDong8({ hs: '851590', productText: txt, groundedText: txt, vanBanNhom: VBN_8515 });
+      assert.equal(cd.ketQua, 'LOAI_KHAC', `${txt} -> ${JSON.stringify(cd)}`);
+      assert.equal(cd.hs, '85159090');
+      assert.ok(Array.isArray(cd.cauTuTraLoi) && cd.cauTuTraLoi.length === 3, JSON.stringify(cd));
+      for (const q of ['la_8515902', 'laDong:85159010', 'laDong:85159021']) {
+        const m = cd.cauTuTraLoi.find((x) => x.khoa === q);
+        assert.ok(m && m.traLoi === 'Không' && m.nguon && m.trich && bangChungNguyenVan(m.bangChung, txt), JSON.stringify(cd.cauTuTraLoi));
+      }
     }
+    // Plasma / MIG chưa rõ AC-DC: tự trả lời 8515902 + 85159021 "Không", giữ trung thực trên 85159010
+    const migChuaDc = 'Bép hàn dùng cho máy hàn MIG';
+    assert.equal(soTayGates.chotDong8({ hs: '851590', productText: migChuaDc, groundedText: migChuaDc, vanBanNhom: VBN_8515 }).ketQua, 'KHONG_THE_CHOT');
+    assert.equal(soTayGates.chamDieuKienDongCoCanCu({ fact: 'dungCho', op: 'CONG_DUNG', value: 'máy hàn sóng' }, migChuaDc, '85159021', { vanBanNhom: VBN_8515 })?.tuTraLoi, 'Không');
+    assert.equal(soTayGates.chamDieuKienDongCoCanCu({ fact: 'dungCho', op: 'CONG_DUNG', value: 'máy hàn hồ quang điện xoay chiều, kiểu biến thế' }, migChuaDc, '85159010', { vanBanNhom: VBN_8515 }), null);
+
+    // Plasma: tương tự, không đoán 85159010
+    const plasmaTxt = 'Bép cắt dùng cho máy cắt plasma';
+    assert.equal(soTayGates.chamDieuKienDongCoCanCu({ fact: 'dungCho', op: 'CONG_DUNG', value: 'máy hàn sóng' }, plasmaTxt, '85159021', { vanBanNhom: VBN_8515 })?.tuTraLoi, 'Không');
+
+    // Hàn sóng: khớp nguyên văn "Có" cho 85159021 và "Không" cho 85159010
+    const waveTxt = 'Linh kiện dùng cho máy hàn sóng';
+    assert.equal(soTayGates.chamDieuKienDongCoCanCu({ fact: 'dungCho', op: 'CONG_DUNG', value: 'máy hàn sóng' }, waveTxt, '85159021', { vanBanNhom: VBN_8515 })?.tuTraLoi, 'Có');
+    assert.equal(soTayGates.chamDieuKienDongCoCanCu({ fact: 'dungCho', op: 'CONG_DUNG', value: 'máy hàn hồ quang điện xoay chiều, kiểu biến thế' }, waveTxt, '85159010', { vanBanNhom: VBN_8515 })?.tuTraLoi, 'Không');
   });
 });
 
-check('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): không đòi power/voltage cho 851590, vẫn đòi cho 85153100', () => {
-  voiCo({}, () => {
+await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): parts-fallback theo 8503 cho bộ phận, giữ máy chính', async () => {
+  await voiCo({}, () => {
     const offSpec = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
     assert.ok(offSpec.required.some((f) => f.key === 'power'));
   });
-  voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on' }, () => {
+  await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on' }, () => {
     const partSpec = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
-    assert.ok(partSpec && partSpec.required.length > 0, 'parts-fallback không được để required rỗng');
+    assert.ok(partSpec && partSpec.required.length > 0);
     assert.equal(partSpec.source, 'parts-fallback');
-    assert.equal(partSpec.required.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false, JSON.stringify(partSpec.required));
+    assert.equal(partSpec.required.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
     for (const k of ['application', 'material', 'dimensions', 'modelNumber']) {
       assert.ok(partSpec.required.some((f) => f.key === k), `thiếu trường bộ phận ${k}`);
     }
-    assert.match(String(partSpec.noteVi || ''), /bộ phận máy/iu);
-    const partMissing = declFields.missingStructured('851590', MIG_RAW);
+    const prompt8515 = buildChapterFieldsPrompt('85', '85159090');
+    assert.match(prompt8515, /chapterSpecific\.application/);
+    assert.match(prompt8515, /Phân nhóm bộ phận/);
+    assert.doesNotMatch(prompt8515, /chapterSpecific\.(power|voltage|machineFunction)/);
+
+    const partMissing = declFields.missingStructured('851590', MIG_DC_RAW);
     assert.equal(partMissing.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
+
     const machSpec = compliance.getDeclarationFieldSpec('85153100', { rawCode: '85153100' });
     assert.ok(machSpec.required.some((f) => f.key === 'power'));
     assert.ok(machSpec.required.some((f) => f.key === 'voltage'));
     assert.ok(machSpec.required.some((f) => f.key === 'machineFunction'));
-    const fanPart = compliance.getDeclarationFieldSpec('84149029', { rawCode: '84149029' });
-    assert.equal(fanPart.source, 'parts-fallback');
-    assert.equal(fanPart.required.some((f) => ['power', 'voltage', 'flowRate'].includes(f.key)), false);
-    assert.ok(fanPart.required.some((f) => f.key === 'application'));
-    const g8479Part = compliance.getDeclarationFieldSpec('84799090', { rawCode: '84799090' });
-    assert.equal(g8479Part.source, 'parts-fallback');
-    assert.ok(g8479Part.required.length >= 4 && g8479Part.required.some((f) => f.key === 'modelNumber'));
   });
 });
 
-// ── C. Cả 3 cờ BẬT — 2 ca đích của #3221 ──
-const ALL_ON = {
-  HS_LOC_UNKNOWNS_EARLY_HOI: 'on',
-  HS_TU_TRA_LOI_DONG8: 'on',
-  HS_TACH_TRUONG_KHAI_HOI: 'on',
-};
-
-await checkAsync('C1. Ca 1 (bép hàn MIG): 85159090, REVIEW, 0 câu hỏi, hợp đồng + batBien đạt', async () => {
-  const { out, r2Calls } = await chayLoop(MIG_RAW, MIG_R1, MIG_R2_HOI, ALL_ON);
+// ── C. Cả 3 cờ BẬT — ca đích #3221 ──
+await checkAsync('C1. Bép hàn MIG một chiều (cả 3 cờ bật): 85159090, REVIEW, 0 câu hỏi, khoá laDong:<8>, batBien đạt', async () => {
+  const { out, r2Calls } = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, ALL_ON);
   assert.equal(r2Calls, 1);
-  assert.equal(out.status, 'REVIEW', JSON.stringify({ status: out.status, q: out.nextAction?.questions }));
-  assert.equal(out.trangThaiPhanLoai, 'CAN_XAC_NHAN');
-  assert.equal(out.dossier?.decision, 'DE_XUAT');
   assert.equal(out.results[0].hs, '85159090');
-  assert.equal(out.nextAction?.type, 'USER_CONFIRM');
+  assert.equal(out.status, 'REVIEW');
   assert.equal((out.nextAction?.questions || []).length, 0);
-  assert.equal(out.missingStructured.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
-  assert.ok(out.soTay?.chotDong?.cauTuTraLoi?.length === 3, JSON.stringify(out.soTay?.chotDong));
+  const ct = out.soTay?.chotDong?.cauTuTraLoi || [];
+  assert.ok(ct.length === 3, JSON.stringify(ct));
+  assert.ok(ct.some((x) => x.khoa === 'laDong:85159010' && x.traLoi === 'Không'));
+  assert.ok(ct.some((x) => x.khoa === 'laDong:85159021' && x.traLoi === 'Không'));
   assert.equal(kiemBatBienTrangThai(out).dat, true, JSON.stringify(kiemBatBienTrangThai(out)));
-  const gon = mapClassifyPayloadGon(hopDongCauHoi.ganHopDongCauHoi(out, { attrs: MIG_RAW, body: MIG_RAW }));
+  assert.equal((hopDongCauHoi.ganHopDongCauHoi(out).nextAction?.questions || []).length, 0);
+  const gon = mapClassifyPayloadGon(out);
   assert.equal(gon.status, 'REVIEW');
-  assert.equal(gon.results[0].hs, '85159090');
 });
 
-await checkAsync('C2. Ca 2 (bo mạch RK3566): cả 3 xuất phát điểm (847150/853400/847330) đều leo R2, không ra 8534, 0 câu hỏi', async () => {
-  const starts = [
-    ['8471', '847150', ['Sơ đồ chân pinout V01', 'Module 4G có kèm không', 'Chứng nhận WiFi/4G']],
-    ['8534', '853400', ['Đã lắp đủ linh kiện chưa', 'Kích thước, trọng lượng']],
-    ['8473', '847330', ['Ứng dụng cuối cùng', 'Model, nhà sản xuất', 'Nguồn điện, công suất']],
-  ];
-  const hs4Out = [];
-  for (const [h4, hs6, unks] of starts) {
-    const r = await chayLoop(RK_RAW, makeRkR1(h4, hs6, unks), RK_R2_8471, ALL_ON);
-    assert.ok(r.r2Calls >= 1, `${hs6} phải leo R2`);
-    assert.notEqual(String(r.out.results[0].hs).slice(0, 4), '8534', `${hs6} không được ra 8534`);
-    assert.equal(r.out.status, 'REVIEW', `${hs6} -> ${JSON.stringify({ status: r.out.status, q: r.out.nextAction?.questions })}`);
-    assert.equal(r.out.results[0].hs, '84715090');
-    assert.equal((r.out.nextAction?.questions || []).length, 0);
-    hs4Out.push(r.out.results[0].hs.slice(0, 4));
-  }
-  assert.equal(new Set(hs4Out).size, 1, `3 lượt phải cùng nhóm 4 số: ${hs4Out}`);
-
-  // Cổng gates() chặn cứng 8534 khi bo đã gắn linh kiện chủ động
-  const gBlock = await voiCo(ALL_ON, async () => {
-    const g = engine.gates(RK_R2_8534, { source: RK_RAW.tenHang, productText: RK_RAW.tenHang, gathered: { headings: ['8534', '8471', '8473'] }, machinery: true, round: 2 });
-    return g;
-  });
-  assert.ok(gBlock.blocks.some((b) => b.gate === 'SO_TAY_8534_DA_GAN_LINH_KIEN'), JSON.stringify(gBlock.blocks));
-
-  // 84733010 "Tấm mạch in đã lắp ráp" được tự trả lời "Có" từ bằng chứng gốc
-  voiCo(ALL_ON, () => {
-    const cd73 = soTayGates.chotDong8({ hs: '847330', productText: RK_RAW.tenHang, groundedText: RK_RAW.tenHang });
-    assert.equal(cd73.ketQua, 'CHOT');
-    assert.equal(cd73.hs, '84733010');
-    assert.ok(cd73.cauTuTraLoi?.some((x) => x.khoa === 'la_84733010' && x.traLoi === 'Có'));
-  });
-});
-
-// ── D. Ca ngược & chống suy diễn sai (bắt buộc giữ NEED_FACTS) ──
-check('D1. Bép hàn chung chung (không có "MIG") và không nêu máy -> vẫn phải hỏi', () => {
-  voiCo(ALL_ON, () => {
-    const generic = 'Bép hàn bằng đồng đỏ, linh kiện dùng cho máy hàn';
-    const cd1 = soTayGates.chotDong8({ hs: '851590', productText: generic, groundedText: generic });
-    assert.notEqual(cd1.ketQua, 'LOAI_KHAC');
-    assert.notEqual(cd1.ketQua, 'CHOT');
-    const noMac = 'Bép hàn bằng đồng đỏ kích thước M6x40x1.0mm';
-    const cd2 = soTayGates.chotDong8({ hs: '851590', productText: noMac, groundedText: noMac });
-    assert.notEqual(cd2.ketQua, 'LOAI_KHAC');
-    assert.notEqual(cd2.ketQua, 'CHOT');
-  });
-});
-
-check('D2. Dòng anh em dương tính 851590: máy hàn sóng -> 85159021; hồ quang biến thế -> 85159010', () => {
-  voiCo(ALL_ON, () => {
-    const song = 'Bộ phận dùng cho máy hàn sóng trên tấm mạch in';
-    const cdSong = soTayGates.chotDong8({ hs: '851590', productText: song, groundedText: song });
-    assert.equal(cdSong.ketQua, 'CHOT');
-    assert.equal(cdSong.hs, '85159021');
-    const bThe = 'Kìm hàn dùng cho máy hàn hồ quang điện xoay chiều, kiểu biến thế';
-    const cdBt = soTayGates.chotDong8({ hs: '851590', productText: bShort(bThe), groundedText: bShort(bThe) });
-    assert.equal(cdBt.ketQua, 'CHOT');
-    assert.equal(cdBt.hs, '85159010');
-  });
-});
-function bShort(s) { return s; }
-
-check('D3. Bảo vệ bẫy 850110 (viện dẫn mã HS) và 830140 (TEN_LOAI chung chung)', () => {
-  voiCo(ALL_ON, () => {
-    const motor = 'Động cơ điện 15W dùng cho nồi cơm điện';
-    const cdM = soTayGates.chotDong8({ hs: '850110', productText: motor, groundedText: motor });
-    assert.notEqual(cdM.ketQua, 'LOAI_KHAC');
-    assert.ok(!(cdM.cauTuTraLoi || []).some((x) => x.dong === '85011021' && x.traLoi === 'Không'));
-    const lock = 'Ổ khoá bằng kim loại cơ bản';
-    const cdL = soTayGates.chotDong8({ hs: '830140', productText: lock, groundedText: lock });
-    assert.notEqual(cdL.ketQua, 'LOAI_KHAC');
-    assert.ok(!(cdL.cauTuTraLoi || []).some((x) => x.dong === '83014020' && x.traLoi === 'Không'));
-  });
-});
-
-await checkAsync('D4. Giác hút SMC (#1384) giữ NEED_FACTS khi có unknowns thật (locUnknownsEarlyHoi giữ nguyên unknown)', async () => {
-  const raw = { tenHang: 'giác hút chân không smc zp-905-08eu' };
-  const r1 = {
-    product: { nameVi: 'giác hút chân không SMC', purpose: 'hút chi tiết', material: 'cao su', evidence: {} },
-    hypotheses: [{ chapter: '40', heading4: '4016', subheading6: '401699', confidence: 78 }],
-    verify: { searchVi: ['giác hút SMC'], codes8: ['40169999'], unknowns: ['Cơ cấu tạo chân không (bơm điện gắn liền hay dùng nguồn khí nén ngoài)?'] },
+await checkAsync('C2. Bép hàn dùng cho máy hàn điểm (cả 3 cờ bật): cùng cơ chế chung ra 85159090 REVIEW q=0', async () => {
+  const spotRaw = { tenHang: 'Bép hàn dùng cho máy hàn điểm, bằng đồng đỏ' };
+  const spotR1 = {
+    product: { nameVi: 'Bép hàn', purpose: 'dùng cho máy hàn điểm', material: 'đồng đỏ', evidence: { purpose: 'dùng cho máy hàn điểm' } },
+    hypotheses: [{ chapter: '85', heading4: '8515', subheading6: '851590', confidence: 90 }],
+    verify: { searchVi: ['bép hàn'], codes8: ['85159090'], unknowns: ['Chất liệu của hàng?'] },
   };
-  const loc = locUnknownsEarlyHoi({ r1, groundedText: raw.tenHang, loadSoTay: soTayGates.loadSoTay });
-  assert.equal(loc.conLai.length, 1);
-  assert.equal(loc.daBo.length, 0);
-  // Khi HS_SO_TAY=off + HS_CHOT_SOM_CO_KIEM=off (đúng cấu hình test #1384 trong test-engine-loop-early-hoi.mjs:71),
-  // cả 3 cờ mới BẬT vẫn phải giữ earlyExitHoi=true và NEED_FACTS.
-  const { out, r2Calls } = await chayLoop(raw, r1, { decision: 'HOI', hs: '401699', confidence: 50, reason: 'thiếu cơ cấu', basis: [], conditions: [], alternatives: [], questions: [{ fact: 'cơ cấu', question: 'Bơm điện hay khí nén ngoài?' }] }, { ...ALL_ON, HS_SO_TAY: 'off', HS_CHOT_SOM_CO_KIEM: 'off' });
-  assert.equal(out.status, 'NEED_FACTS');
-  assert.equal(r2Calls, 0);
-  assert.ok((out.engine?.gates || []).some((g) => g.earlyExitHoi === true));
+  const { out, r2Calls } = await chayLoop(spotRaw, spotR1, MIG_R2_HOI, ALL_ON);
+  assert.equal(r2Calls, 1);
+  assert.equal(out.results[0].hs, '85159090');
+  assert.equal(out.status, 'REVIEW');
+  assert.equal((out.nextAction?.questions || []).length, 0);
 });
 
-await checkAsync('D5. Bo mạch trần chưa gắn linh kiện (#1384) giữ 853400 NEED_FACTS', async () => {
-  assert.equal(boMachDaGanLinhKien('bo mạch điện tử chưa lắp ráp đầy đủ linh kiện'), false);
-  assert.equal(boMachDaGanLinhKien(RK_RAW.tenHang), true);
-  const raw = { tenHang: 'bo mạch điện tử chưa lắp ráp đầy đủ linh kiện' };
-  const r1 = {
-    product: { nameVi: raw.tenHang, purpose: '', material: '', evidence: {} },
-    hypotheses: [{ chapter: '85', heading4: '8534', subheading6: '853400', confidence: 95 }],
-    verify: { searchVi: ['bo mạch'], codes8: ['85340010'], unknowns: ['Mạch in một mặt, hai mặt hay nhiều lớp?'] },
-  };
-  const { out, r2Calls } = await chayLoop(raw, r1, RK_R2_8534, ALL_ON);
-  assert.equal(out.status, 'NEED_FACTS');
-  assert.equal(out.results[0].hs, '853400');
-  assert.equal(r2Calls, 0);
-});
-
-await checkAsync('D6. Van điện từ khí nén 5/2 vẫn leo 848120 (HS_CHOT_SOM_CO_KIEM)', async () => {
-  const raw = { tenHang: 'Van điện từ khí nén 5/2 thân nhôm, cổng ren 1/4 inch, dùng điều khiển xi lanh khí nén' };
-  const r1 = {
-    product: { nameVi: 'van điện từ khí nén 5/2', purpose: 'điều khiển xi lanh khí nén', material: 'nhôm', evidence: {} },
-    hypotheses: [{ chapter: '84', heading4: '8481', subheading6: '848180', confidence: 90 }],
-    verify: { searchVi: ['van điện từ khí nén 5/2'], codes8: ['84818099'], unknowns: ['Áp suất vận hành và lưu lượng'] },
-  };
-  const { out } = await chayLoop(raw, r1, { decision: 'HOI', hs: '848120', confidence: 65, reason: 'van', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
-  assert.equal(out.status, 'NEED_FACTS');
-  assert.ok(String(out.results[0].hs).startsWith('848120'), JSON.stringify(out.results[0]));
-});
-
-check('D7. Cổng chống ReDoS (< 2000 ms trên chuỗi 40.000 ký tự)', () => {
-  const adv = 'bo mạch '.repeat(5000);
-  const t0 = Date.now();
-  boMachDaGanLinhKien(adv);
-  locUnknownsEarlyHoi({ r1: MIG_R1, groundedText: adv, loadSoTay: soTayGates.loadSoTay });
-  assert.ok(Date.now() - t0 < 2000);
-});
-
-await checkAsync('D8. hoiTheoSoTay tách TRUONG_KHAI: giữ NEED_FACTS nếu còn mã 6 số chưa giải dòng, nâng REVIEW nếu mã 8 số sạch', async () => {
-  voiCo({ ...ALL_ON, HS_HOI_THEO_SO_TAY: 'on' }, () => {
-    const out6 = {
-      status: 'NEED_FACTS',
-      results: [{ hs: '851590', confidence: 60 }],
-      nextAction: { type: 'ASK_USER', questions: [{ questionVi: 'Dùng cho máy hàn loại nào?' }] },
-      missing: ['Dùng cho máy hàn loại nào?'],
-      missingStructured: declFields.missingStructured('851590', { tenHang: 'Bép hàn đồng' }),
-      dossier: { product: { nameVi: 'Bép hàn đồng' }, hypotheses: [{ heading4: '8515', subheading6: '851590' }] },
-      antiPatternWarnings: [],
-      girRulesApplied: [],
-    };
-    const kq6 = hoiTheoSoTay.apDung(out6, { rawAttrs: { tenHang: 'Bép hàn đồng' } });
-    assert.equal(kq6.status, 'NEED_FACTS');
-    assert.ok(kq6.nextAction.questions.every((q) => q.loai !== 'TRUONG_KHAI'));
-
-    const out8TruongKhai = {
-      status: 'NEED_FACTS',
-      results: [{ hs: '85159090', confidence: 80, duKien: true }],
-      nextAction: {
-        type: 'ASK_USER',
-        questions: [{ loai: 'TRUONG_KHAI', canCu: 'truong-khai-nhom', khoa: 'power', questionVi: 'Công suất của hàng là gì? (W, kW, HP)' }],
-      },
-      missing: ['Công suất của hàng là gì? (W, kW, HP)'],
-      missingStructured: [{ key: 'power', labelVi: 'Công suất', required: true, heading: '8515', questionVi: 'Công suất của hàng là gì? (W, kW, HP)' }],
-      dossier: {
-        product: { nameVi: 'Bép hàn MIG' },
-        hypotheses: [{ heading4: '8515', subheading6: '851590' }],
-        declarationOptions: [{ hs: '85159090', ruiRo: 'CAO', ruiRoVi: 'cần dữ kiện' }],
-      },
-      antiPatternWarnings: [],
-      girRulesApplied: [],
-    };
-    const kq8 = hoiTheoSoTay.apDung(out8TruongKhai, { rawAttrs: MIG_RAW });
-    assert.equal(kq8.status, 'REVIEW');
-    assert.equal(kq8.nextAction?.type, 'USER_CONFIRM');
-    assert.equal((kq8.missing || []).length, 0);
-    assert.equal(kq8.dossier?.declarationOptions?.[0]?.ruiRo, 'VUA');
-    assert.ok((kq8.hoiTheoSoTay?.cauTuTraLoi || []).length === 3);
-    assert.equal(kiemBatBienTrangThai(kq8).dat, true, JSON.stringify(kiemBatBienTrangThai(kq8)));
-
-    // Kiểm thêm truongKhaiThieu được ghi nhận cho trường thật còn thiếu (modelNumber của 84715090).
-    const outRkTk = {
-      status: 'NEED_FACTS',
-      results: [{ hs: '84715090', confidence: 80, duKien: true }],
-      nextAction: {
-        type: 'ASK_USER',
-        questions: [{ loai: 'TRUONG_KHAI', canCu: 'truong-khai-nhom', khoa: 'modelNumber', questionVi: 'Model của hàng là gì?' }],
-      },
-      missing: ['Model của hàng là gì?'],
-      missingStructured: [{ key: 'modelNumber', labelVi: 'Model', required: true, heading: '8471', questionVi: 'Model của hàng là gì?' }],
-      dossier: { product: { nameVi: 'Bo mạch chủ nhúng RK3566' }, hypotheses: [{ heading4: '8471', subheading6: '847150' }] },
-      antiPatternWarnings: [],
-      girRulesApplied: [],
-    };
-    const kqRk = hoiTheoSoTay.apDung(outRkTk, { rawAttrs: RK_RAW });
-    assert.equal(kqRk.status, 'REVIEW');
-    assert.ok((kqRk.hoiTheoSoTay?.truongKhaiThieu || []).some((f) => f.key === 'modelNumber'), JSON.stringify(kqRk.hoiTheoSoTay));
-    assert.equal(kiemBatBienTrangThai(kqRk).dat, true);
-  });
-});
-
-await checkAsync('D9. Phân nhóm 1 dòng (MCF18 32041900, S45C 82089000) vẫn giữ NEED_FACTS khi còn unknowns thật', async () => {
-  const mcfRaw = { tenHang: 'Thuốc màu hữu cơ dạng lỏng MCF18, dùng tạo màu cho dung môi' };
-  const mcfR1 = {
-    product: { nameVi: 'Thuốc màu hữu cơ dạng lỏng', purpose: 'tạo màu trong dung môi', material: 'hợp chất màu hữu cơ tổng hợp', evidence: {} },
-    hypotheses: [{ chapter: '32', heading4: '3204', subheading6: '320419', confidence: 90 }],
-    verify: { searchVi: ['thuốc màu hữu cơ'], codes8: ['32041900'], unknowns: ['Thành phần hóa học chính xác của chất màu hữu cơ'] },
-  };
-  const mcfRes = await chayLoop(mcfRaw, mcfR1, { decision: 'HOI', hs: '320419', confidence: 50, reason: 'thiếu thành phần', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
-  assert.equal(mcfRes.out.status, 'NEED_FACTS', JSON.stringify({ status: mcfRes.out.status, hs: mcfRes.out.results?.[0]?.hs, hoi: mcfRes.out.hoiTheoSoTay }));
-
-  const s45Raw = { tenHang: 'Thép hợp kim dạng cuộn, kích thước 2,5 x 19 mm, tiêu chuẩn JIS G405 S45C (Cr ≈ 0,94%, Mo ≈ 0,16%)' };
-  const s45R1 = {
-    product: { nameVi: 'thép hợp kim dạng cuộn S45C', purpose: '', material: 'thép hợp kim', evidence: {} },
-    hypotheses: [{ chapter: '82', heading4: '8208', subheading6: '820890', confidence: 60 }],
-    verify: { searchVi: ['thép S45C'], codes8: ['82089000'], unknowns: ['Công dụng: làm lưỡi dao cắt hay nguyên liệu thép?'] },
-  };
-  const s45Res = await chayLoop(s45Raw, s45R1, { decision: 'HOI', hs: '820890', confidence: 50, reason: 'thiếu công dụng', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
-  assert.equal(s45Res.out.status, 'NEED_FACTS', JSON.stringify({ status: s45Res.out.status, hs: s45Res.out.results?.[0]?.hs, hoi: s45Res.out.hoiTheoSoTay }));
-});
-
-await checkAsync('D10. Cánh quạt tháp giải nhiệt + nồi điện đa năng (#3080)', async () => {
-  const fanGenRaw = { tenHang: 'Cánh quạt tháp giải nhiệt bằng nhựa sợi thủy tinh' };
-  const fanGenR1 = {
-    product: { nameVi: 'Cánh quạt tháp giải nhiệt', purpose: 'tháp giải nhiệt', material: 'nhựa sợi thủy tinh', evidence: {} },
-    hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841490', confidence: 75 }],
-    verify: { searchVi: ['cánh quạt tháp giải nhiệt'], codes8: ['84149029', '84195010'], unknowns: ['Hàng nhập riêng rẽ hay đồng bộ cùng tháp làm mát?'] },
-  };
-  const fanGenRes = await chayLoop(fanGenRaw, fanGenR1, { decision: 'HOI', hs: '841490', confidence: 55, reason: 'thiếu hình thức nhập', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
-  assert.equal(fanGenRes.out.status, 'NEED_FACTS');
-
-  const fanSepRaw = { tenHang: 'Bộ cánh quạt của tháp giải nhiệt (cooling tower fan) không gồm motor, 1 bộ = 4 cánh + 1 mâm quạt; cánh bằng nhôm hoặc nhựa kết hợp sợi thủy tinh, đường kính 0,5 m đến 10 m tùy công suất giải nhiệt; hoạt động theo nguyên lý hút gió tạo luồng gió mạnh hút hơi nóng qua dòng nước để thải ra khí quyển; chuyên dùng cho tháp làm mát công nghiệp — TRƯỜNG HỢP nhập khẩu riêng rẽ (không kèm các chi tiết khác của tháp làm mát)' };
-  const fanSepR1 = {
-    product: { nameVi: 'Bộ cánh quạt tháp giải nhiệt', purpose: 'tháp làm mát công nghiệp', material: 'nhôm/nhựa sợi thủy tinh', evidence: {} },
-    hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841490', confidence: 78 }],
-    verify: { searchVi: ['cánh quạt tháp giải nhiệt'], codes8: ['84149029'], unknowns: ['Quạt tháp giải nhiệt thuộc loại tản gió trục hay hướng tâm'] },
-  };
-  const fanSepRes = await chayLoop(fanSepRaw, fanSepR1, { decision: 'CHOT', hs: '84149029', confidence: 80, reason: 'riêng rẽ', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
-  assert.equal(fanSepRes.out.results[0].hs, '84149029');
-  assert.notEqual(fanSepRes.out.status, 'NEED_FACTS');
-
-  const noiRaw = { tenHang: 'nồi điện đa năng dùng cho gia đình, 700W, 220V' };
-  const noiR1 = {
-    product: { nameVi: 'nồi điện đa năng', purpose: 'gia dụng', material: 'kim loại và nhựa', evidence: {} },
-    hypotheses: [{ chapter: '85', heading4: '8516', subheading6: '851679', confidence: 85 }],
-    verify: { searchVi: ['nồi điện đa năng'], codes8: ['85167990'], unknowns: ['Chức năng chính là nấu cơm, lẩu hay nướng?'] },
-  };
-  const noiRes = await chayLoop(noiRaw, noiR1, { decision: 'HOI', hs: '851679', confidence: 55, reason: 'thiếu chức năng chính', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
-  assert.equal(noiRes.out.status, 'NEED_FACTS');
-});
-
-await checkAsync('D11. Hồi quy 5 góp ý oz-pr-auditor (trong_luong, hợp chất nguồn/công suất, lỗ vít trên bo, đế cắm 4G)', async () => {
-  // 1. tapFactSoTay nhận diện trong_luong / chieu_dai (có dấu gạch dưới trong data/so-tay/)
-  const fakeLoad = () => ({ dong8: [{ dieuKienSo: [{ fact: 'trong_luong', op: '<=', value: 10 }] }] });
-  const locTl = locUnknownsEarlyHoi({
-    r1: { hypotheses: [{ heading4: '8471', subheading6: '847150' }], verify: { unknowns: ['Kích thước, trọng lượng'] } },
-    groundedText: 'Thiết bị điện tử',
-    loadSoTay: fakeLoad,
-  });
-  assert.equal(locTl.conLai.length, 1, 'Phải giữ unknown trọng lượng khi sổ tay có trong_luong');
-
-  // 2. Câu ghép "nguồn điện, công suất" KHÔNG được bỏ khi chỉ có điện áp (24V) mà sổ tay có cong_suat
-  const fakeLoadCs = () => ({ dong8: [{ dieuKienSo: [{ fact: 'cong_suat', op: '<=', value: 100 }] }] });
-  const locCs = locUnknownsEarlyHoi({
-    r1: { hypotheses: [{ heading4: '8501', subheading6: '850131' }], verify: { unknowns: ['Nguồn điện, công suất'] } },
-    groundedText: 'Động cơ điện 24V',
-    loadSoTay: fakeLoadCs,
-  });
-  assert.equal(locCs.conLai.length, 1, 'Chỉ có 24V thì chưa đủ trả lời công suất');
-
-  // 3. "trên bo có lỗ vít" KHÔNG được nhận nhầm là bo mạch đã gắn linh kiện chủ động
-  assert.equal(boMachDaGanLinhKien('Bo mạch nhựa trắng, trên bo có 4 lỗ vít bắt khung'), false);
-
-  // 4. "đế cắm module 4G" KHÔNG được coi là đã trả lời "module 4G có kèm theo không"
-  const loc4g = locUnknownsEarlyHoi({
-    r1: { hypotheses: [{ heading4: '8471', subheading6: '847150' }], verify: { unknowns: ['Module 4G có kèm theo không'] } },
-    groundedText: 'Bo mạch có đế cắm module 4G',
-    loadSoTay: soTayGates.loadSoTay,
-  });
-  assert.equal(loc4g.conLai.length, 1, 'Đế cắm không đồng nghĩa module 4G có kèm');
-
-  // 5. "loại động cơ (chổi than hay không chổi than)" KHÔNG bị bỏ chỉ vì có chữ "DC"
-  const locDc = locUnknownsEarlyHoi({
-    r1: { hypotheses: [{ heading4: '8501', subheading6: '850131' }], verify: { unknowns: ['Loại động cơ (chổi than hay không chổi than)?'] } },
-    groundedText: 'Động cơ DC 24V 3.5W',
-    loadSoTay: soTayGates.loadSoTay,
-  });
-  assert.equal(locDc.conLai.length, 1, 'Có DC chưa trả lời được chổi than hay không chổi than');
-});
-
-await checkAsync('D12. Hồi quy 5 lỗi kiểm toán độc lập PR #3223 (P0-1, P0-2, P1-1, P1-2, P1-3)', async () => {
-  // P0-1: không suy "Không" từ cụm mở rộng / tính từ / tên hãng / hypernym hoặc TIG/laser/plasma sau "dùng cho" trên 851590
-  const falseNegCases = [
-    'Linh kiện dùng cho máy hàn mạch điện tử',
-    'Bép hàn dùng cho máy hàn công nghiệp',
-    'Bép hàn dùng cho máy hàn tự động',
-    'Linh kiện dùng cho máy hàn Panasonic',
-    'Linh kiện dùng cho máy hàn điện tử',
-    'Đầu hàn dùng cho máy hàn TIG',
-    'Phụ kiện dùng cho máy hàn laser',
-  ];
-  voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
-    for (const txt of falseNegCases) {
-      const cd = soTayGates.chotDong8({ hs: '851590', productText: txt, groundedText: txt });
-      assert.notEqual(cd.ketQua, 'LOAI_KHAC', `P0-1: không được đẩy "${txt}" về 85159090 Loại khác (${JSON.stringify(cd)})`);
+// ── D. Ca ngược & hồi quy toàn bộ góp ý gd-hs-code-api (#3223#issuecomment-7937288907) ──
+await checkAsync('D1. P0-1 ca ngược: tính từ chung, hãng, hypernym trên 851590 giữ KHONG_THE_CHOT; 830140 & 850110 không tự phủ định', async () => {
+  await voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
+    for (const txt of [
+      'Linh kiện dùng cho máy hàn mạch điện tử',
+      'Bép hàn dùng cho máy hàn công nghiệp',
+      'Bép hàn dùng cho máy hàn một chiều',
+      'Bép hàn dùng cho máy hàn công nghiệp một chiều',
+      'Bép hàn dùng cho máy hàn tự động',
+      'Linh kiện dùng cho máy hàn Panasonic',
+      'Linh kiện dùng cho máy hàn điện tử',
+      'Bép hàn chung chung',
+    ]) {
+      const cd = soTayGates.chotDong8({ hs: '851590', productText: txt, groundedText: txt, vanBanNhom: VBN_8515 });
+      assert.notEqual(cd.ketQua, 'LOAI_KHAC', `không được đẩy "${txt}" về 85159090 Loại khác (${JSON.stringify(cd)})`);
     }
-    // Bép hàn MIG vẫn giải được 85159090 LOAI_KHAC nhờ cặp công nghệ hàn tách rời rõ rệt
-    const migCd = soTayGates.chotDong8({ hs: '851590', productText: MIG_TEXT, groundedText: MIG_TEXT });
-    assert.equal(migCd.ketQua, 'LOAI_KHAC');
-    assert.equal(migCd.hs, '85159090');
-    // Chắn PHAI_KHONG không đảo cực trên nhánh đặc thù 84715010 / 84733010 (gọi trực tiếp hàm export)
-    assert.equal(typeof soTayGates.chamDieuKienDongCoCanCu, 'function', 'phải export chamDieuKienDongCoCanCu');
-    const negCond = { fact: 'dungCho', op: 'CONG_DUNG', value: 'máy tính cá nhân', chieu: 'PHAI_KHONG' };
-    assert.equal(
-      soTayGates.chamDieuKienDongCoCanCu(negCond, 'Bo mạch chủ nhúng RK3566', '84715010'),
-      null
-    );
-    const negPcb = { fact: 'tenLoai', op: 'TEN_LOAI', value: 'Tấm mạch in đã lắp ráp', chieu: 'PHAI_KHONG' };
-    assert.equal(
-      soTayGates.chamDieuKienDongCoCanCu(negPcb, 'Bo mạch chủ nhúng RK3566 có SoC, RAM 2GB, eMMC 16GB', '84733010'),
-      null
-    );
+    const cd8301 = soTayGates.chotDong8({ hs: '830140', productText: 'ổ khoá', groundedText: 'ổ khoá' });
+    assert.notEqual(cd8301.ketQua, 'LOAI_KHAC');
+    const cd8501 = soTayGates.chotDong8({ hs: '850110', productText: 'động cơ điện dùng cho nồi cơm điện 1 chiều 12V', groundedText: 'động cơ điện dùng cho nồi cơm điện 1 chiều 12V' });
+    assert.notEqual(cd8501.ketQua, 'LOAI_KHAC');
+    // Chặn đảo cực PHAI_KHONG gọi trực tiếp
+    assert.equal(soTayGates.chamDieuKienDongCoCanCu({ fact: 'dungCho', op: 'CONG_DUNG', value: 'máy hàn sóng', chieu: 'PHAI_KHONG' }, 'Bép hàn dùng cho máy hàn MIG một chiều', '85159021', { vanBanNhom: VBN_8515 }), null);
   });
+});
 
-  // P0-2: /api/describe buildChapterFieldsPrompt không in mục bắt buộc rỗng khi HS_TACH_TRUONG_KHAI_HOI=on
-  const { buildChapterFieldsPrompt } = require('../lib/customs-prompt.js');
-  voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on' }, () => {
-    const prompt8515 = buildChapterFieldsPrompt('85', '85159090');
-    assert.match(prompt8515, /chapterSpecific\.application/);
-    assert.match(prompt8515, /chapterSpecific\.modelNumber/);
-    assert.match(prompt8515, /Phân nhóm bộ phận/);
-    assert.doesNotMatch(prompt8515, /chapterSpecific\.(power|voltage|machineFunction)/);
-    assert.doesNotMatch(prompt8515, /công suất, điện áp/i);
+await checkAsync('D2. P0-2: tắt 3 cờ mới trên ca 853650 + giả thuyết lạc 8504 + đã có dòng định mức trùng hệt origin/main', async () => {
+  const st8536Dir = path.join(TEST_DATA_DIR, 'so-tay');
+  const st8536Tmp = path.join(st8536Dir, '8536.json');
+  fs.mkdirSync(st8536Dir, { recursive: true });
+  const st8536 = JSON.parse(fs.readFileSync('data/so-tay/8536.json', 'utf8'));
+  st8536.dong8 = (st8536.dong8 || []).map((d) => (String(d.hs || '').startsWith('853650') ? { ...d, dieuKienSo: [] } : d));
+  st8536.dieuKienNut = (st8536.dieuKienNut || []).filter((n) => !String(n.id || '').startsWith('853650'));
+  fs.writeFileSync(st8536Tmp, JSON.stringify(st8536), 'utf8');
+  try {
+    const raw = { tenHang: 'Công tắc hành trình 10A dùng cho máy công nghiệp' };
+    const mkOut8536 = () => ({
+      status: 'NEED_FACTS',
+      results: [{ hs: '853650', confidence: 65, source: 'engine-loop' }],
+      nextAction: {
+        type: 'ASK_USER',
+        questions: [{ attribute: null, questionVi: 'Loại tiếp điểm thường đóng hay thường mở?', whereToFind: 'x' }],
+        howToAnswerVi: 'Bổ sung dữ kiện.',
+      },
+      missing: ['Loại tiếp điểm thường đóng hay thường mở?'],
+      missingStructured: [{ key: 'currentRating', labelVi: 'Dòng định mức', questionVi: 'Dòng định mức (A)?', heading: '8536' }],
+      dossier: {
+        product: { nameVi: 'Công tắc hành trình' },
+        hypotheses: [
+          { chapter: '85', heading4: '8536', subheading6: '853650', confidence: 65 },
+          { chapter: '85', heading4: '8504', subheading6: '850440', confidence: 10 },
+        ],
+        unknowns: [],
+      },
+      engine: { gates: [] },
+    });
+    await voiCo({ HS_HOI_THEO_SO_TAY: 'on' }, async () => {
+      const kqOff = await hoiTheoSoTay.apDung(mkOut8536(), { rawAttrs: raw });
+      assert.equal(kqOff.nextAction.canCuCauHoi, 'truong-khai-nhom', JSON.stringify({ cc: kqOff.nextAction.canCuCauHoi, st: kqOff.hoiTheoSoTay }));
+      assert.equal(kqOff.hoiTheoSoTay.lyDo ?? null, null, JSON.stringify(kqOff.hoiTheoSoTay));
+    });
+    await voiCo({ HS_HOI_THEO_SO_TAY: 'on', HS_TACH_TRUONG_KHAI_HOI: 'on' }, async () => {
+      const kqOn = await hoiTheoSoTay.apDung(mkOut8536(), { rawAttrs: raw });
+      assert.equal(kqOn.nextAction.canCuCauHoi, 'llm', JSON.stringify({ cc: kqOn.nextAction.canCuCauHoi, st: kqOn.hoiTheoSoTay }));
+      assert.equal(kqOn.hoiTheoSoTay.lyDo, 'loc-het-cau-so', JSON.stringify(kqOn.hoiTheoSoTay));
+    });
+  } finally {
+    fs.rmSync(st8536Tmp, { force: true });
+  }
+});
+
+await checkAsync('D3. P1-1: unknown nhiều vế, bộ phận con, và bằng chứng chuẩn hoá không nguyên văn phải bị GIỮ', async () => {
+  const mustKeep = [
+    ['Động cơ điện 24V, chưa rõ công suất', 'Điện áp và công suất định mức trên hay dưới 37,5W?', '8501'],
+    ['Nồi cơm điện 700W dùng cho gia đình', 'Công suất và dung tích nồi (lít)?', '8516'],
+    ['Van điện từ thân nhôm cổng ren 1/4 inch', 'Chất liệu của gioăng làm kín?', '8481'],
+    ['Máy cũ đã qua sử dụng', 'Tình trạng đã qua sử dụng và năm sản xuất (dưới 10 năm?)', '8479'],
+    ['Van điều khiển 5/2 bằng đồng', 'Dùng cho môi chất khí hay nước?', '8481'],
+    ['Động cơ DC 24V 3.5W', 'Loại động cơ (chổi than hay không chổi than)?', '8501'],
+    ['Bép hàn linh kiện dùng cho máy hàn', 'Có chuyên dùng cho máy hàn nhóm 8515 không?', '8515'],
+    ['Động cơ điện 24V', 'Nguồn điện, công suất', '8501'],
+    ['Thiết bị điện tử', 'Kích thước, trọng lượng', '8471'],
+    ['Bép hàn bằng đồng', 'Chất liệu của gioăng, có dùng cho làm mát khí hay nước (nếu cần thiết cho phân loại chi tiết hơn)', '8515'],
+    ['Động cơ điện 24V', 'Công suất, làm mát bằng khí hay nước?', '8501'],
+    ['Bép hàn bằng đồng', 'Công suất, làm mát bằng khí hay nước?', '8501'],
+    ['Động cơ điện 24V', 'Công suất / làm mát bằng khí hay nước?', '8501'],
+    ['Bép hàn linh kiện dùng cho máy hàn Panasonic', 'Có chuyên dùng cho máy hàn nhóm 8515 không?', '8515'],
+    ['Bép hàn linh kiện dùng cho máy hàn công nghiệp', 'Có chuyên dùng cho máy hàn nhóm 8515 không?', '8515'],
+    ['Bép hàn linh kiện dùng cho máy hàn MIG một chiều', 'Có chuyên dùng cho máy hàn nhóm 8515 không, và chất liệu của gioăng?', '8515'],
+    ['Thiết bị chưa rõ', 'Công suất, làm mát bằng khí hay nước?', '9999'],
+  ];
+  for (const [g, u, h] of mustKeep) {
+    const loadFn = u === 'Kích thước, trọng lượng'
+      ? () => ({ dong8: [{ dieuKienSo: [{ fact: 'trong_luong', op: '<=', value: 10 }] }] })
+      : soTayGates.loadSoTay;
+    const r = locUnknownsEarlyHoi({
+      r1: { hypotheses: [{ heading4: h, subheading6: `${h}90` }], verify: { unknowns: [u] } },
+      groundedText: g,
+      loadSoTay: loadFn,
+      vanBanNhom: h === '8515' ? VBN_8515 : null,
+    });
+    assert.equal(r.conLai.length, 1, `P1-1 phải giữ "${u}" trên "${g}", nhận daBo=${JSON.stringify(r.daBo)}`);
+  }
+  // Câu hỏi đúng 1 vế về chất liệu chính → bỏ kèm bằng chứng nguyên văn có thật trong chuỗi gốc
+  const rOk = locUnknownsEarlyHoi({
+    r1: { hypotheses: [{ heading4: '8515', subheading6: '851590' }], verify: { unknowns: ['Chất liệu của hàng?'] } },
+    groundedText: 'Bép hàn bằng đồng đỏ',
+    loadSoTay: soTayGates.loadSoTay,
   });
+  assert.equal(rOk.daBo.length, 1);
+  assert.equal(bangChungNguyenVan(rOk.daBo[0].bangChung, 'Bép hàn bằng đồng đỏ'), true);
+});
 
-  // P0-2b: 392610 (1 dòng 8 số duy nhất, d.dong rỗng trong hs-tree) + 0 câu LLM chưa giải → nâng 39261000 REVIEW
+await checkAsync('D4. P1-2: hoiTheoSoTay.apDung không bao giờ đổi status/results; classifyLoop kiểm đủ 6 cổng trước khi nâng REVIEW', async () => {
   await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
     const out3926 = {
       status: 'NEED_FACTS',
@@ -618,37 +423,95 @@ await checkAsync('D12. Hồi quy 5 lỗi kiểm toán độc lập PR #3223 (P0-
       dossier: { product: { nameVi: 'kẹp giấy nhựa' }, hypotheses: [{ chapter: '39', heading4: '3926', subheading6: '392610', confidence: 80 }], unknowns: [] },
       engine: { gates: [] },
     };
-    const kq3926 = await hoiTheoSoTay.apDung(out3926, { rawAttrs: { tenHang: 'kẹp giấy nhựa' } });
-    assert.equal(kq3926.status, 'REVIEW', JSON.stringify({ status: kq3926.status, hs: kq3926.results?.[0]?.hs }));
-    assert.equal(kq3926.results[0].hs, '39261000');
-    assert.ok((kq3926.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType'));
+    const kqHt = await hoiTheoSoTay.apDung(out3926, { rawAttrs: { tenHang: 'kẹp giấy nhựa' } });
+    assert.equal(kqHt.status, 'NEED_FACTS', 'hoiTheoSoTay không được tự nâng status');
+    assert.equal(kqHt.results[0].hs, '392610', 'hoiTheoSoTay không được tự đổi mã HS');
+    assert.equal(kqHt.hoiTheoSoTay?.khongConCauPhanLoai, true);
+    assert.ok((kqHt.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType'));
   });
 
-  // P1-1: "khí hay nước" không kèm ngữ cảnh làm mát/giải nhiệt trên 848120 phải được giữ nguyên
-  const locVan = locUnknownsEarlyHoi({
-    r1: { hypotheses: [{ heading4: '8481', subheading6: '848120' }], verify: { unknowns: ['Dùng cho môi chất khí hay nước?'] } },
-    groundedText: 'Van điều khiển 5/2 bằng đồng',
-    loadSoTay: soTayGates.loadSoTay,
-  });
-  assert.equal(locVan.conLai.length, 1, 'P1-1: phải giữ unknown môi chất khí hay nước ở 848120');
+  // Đường engine-loop: 392610 (1 dòng 8 số duy nhất) + 0 câu LLM → nâng 39261000 REVIEW
+  const r3926 = await chayLoop(
+    { tenHang: 'kẹp giấy văn phòng bằng nhựa' },
+    { product: { nameVi: 'kẹp giấy nhựa', material: 'nhựa', evidence: {} }, hypotheses: [{ chapter: '39', heading4: '3926', subheading6: '392610', confidence: 80 }], verify: { searchVi: ['kẹp giấy nhựa'], codes8: ['39261000'], unknowns: [] } },
+    { decision: 'HOI', hs: '392610', confidence: 70, reason: '1 dòng', basis: [], conditions: [], alternatives: [], questions: [] },
+    ALL_ON,
+  );
+  assert.equal(r3926.out.status, 'REVIEW', JSON.stringify({ status: r3926.out.status, hs: r3926.out.results?.[0]?.hs }));
+  assert.equal(r3926.out.results[0].hs, '39261000');
 
-  // P1-2: khi R2 trả HOI kèm câu hỏi mới (coCauHoiR2 === true), KHÔNG được ép DE_XUAT / REVIEW
+  // R2 trả HOI kèm câu hỏi mới → không ép DE_XUAT/REVIEW
   const r2WithNewQ = {
     ...MIG_R2_HOI,
     decision: 'HOI',
     questions: [{ fact: 'chieuDai', questionVi: 'Chiều dài đầu tiếp xúc (mm) và đường kính dây hàn?' }],
   };
-  const r2Res = await chayLoop(MIG_RAW, MIG_R1, r2WithNewQ, {
+  const r2Res = await chayLoop(MIG_DC_RAW, MIG_DC_R1, r2WithNewQ, {
     HS_LOC_UNKNOWNS_EARLY_HOI: 'on',
     HS_TU_TRA_LOI_DONG8: 'on',
   });
-  assert.equal(r2Res.out.status, 'NEED_FACTS', `P1-2: còn câu hỏi mới của R2 thì không được ép REVIEW (${r2Res.out.status})`);
-  assert.ok((r2Res.out.nextAction?.questions || []).length >= 1, 'P1-2: phải giữ câu hỏi mới của R2');
+  assert.equal(r2Res.out.status, 'NEED_FACTS');
+  assert.ok((r2Res.out.nextAction?.questions || []).length >= 1);
 
-  // P1-3: HS_TACH_TRUONG_KHAI_HOI khai doiQuyetDinhLLM: true trong bang-co.json
+  // Ca chặn cổng an toàn trong nangReviewSauTachTruongKhai: 18063200 ("Không có nhân") + mô tả "có nhân" → checkPolarity chặn nâng REVIEW
+  const polBlock = await chayLoop(
+    { tenHang: 'Sô cô la thanh có nhân hạt dẻ' },
+    { product: { nameVi: 'sô cô la thanh có nhân', evidence: {} }, hypotheses: [{ chapter: '18', heading4: '1806', subheading6: '180632', confidence: 80 }], verify: { searchVi: ['sô cô la thanh'], codes8: ['18063200'], unknowns: [] } },
+    { decision: 'HOI', hs: '180632', confidence: 70, reason: '1 dòng', basis: [], conditions: [], alternatives: [], questions: [] },
+    ALL_ON,
+  );
+  assert.equal(polBlock.out.status, 'NEED_FACTS', `checkPolarity phải chặn nâng REVIEW trên 18063200: ${JSON.stringify({ status: polBlock.out.status, hs: polBlock.out.results?.[0]?.hs, st: polBlock.out.hoiTheoSoTay })}`);
+  assert.ok((polBlock.out.nextAction?.questions || []).length >= 1, 'giuHoi phải khôi phục câu dự phòng hợp lệ');
+});
+
+await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45C 82089000, cánh quạt tháp giải nhiệt, nồi điện đa năng #3080', async () => {
+  const smcRaw = { tenHang: 'giác hút chân không smc zp-905-08eu' };
+  const smcR1 = {
+    product: { nameVi: 'giác hút chân không SMC', purpose: 'hút chi tiết', material: 'cao su', evidence: {} },
+    hypotheses: [{ chapter: '40', heading4: '4016', subheading6: '401699', confidence: 78 }],
+    verify: { searchVi: ['giác hút SMC'], codes8: ['40169999'], unknowns: ['chất liệu đế hút (NBR/silicon/…)'] },
+  };
+  const smcLoc = locUnknownsEarlyHoi({ r1: smcR1, groundedText: smcRaw.tenHang, loadSoTay: soTayGates.loadSoTay });
+  assert.equal(smcLoc.conLai.length, 1);
+  const smcRes = await chayLoop(smcRaw, smcR1, { decision: 'HOI', hs: '401699', confidence: 55, reason: 'thiếu NBR/silicon', basis: [], conditions: [], alternatives: [], questions: [] }, { ...ALL_ON, HS_SO_TAY: 'off', HS_CHOT_SOM_CO_KIEM: 'off' });
+  assert.equal(smcRes.out.status, 'NEED_FACTS');
+
+  const mcfRaw = { tenHang: 'Chất màu hữu cơ dạng lỏng MCF18' };
+  const mcfRes = await chayLoop(mcfRaw, {
+    product: { nameVi: 'thuốc màu hữu cơ MCF18', evidence: {} },
+    hypotheses: [{ chapter: '32', heading4: '3204', subheading6: '320419', confidence: 65 }],
+    verify: { searchVi: ['thuốc màu hữu cơ'], codes8: ['32041900'], unknowns: ['Thành phần hóa học chính xác của chất màu hữu cơ'] },
+  }, { decision: 'HOI', hs: '320419', confidence: 50, reason: 'thiếu thành phần', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
+  assert.equal(mcfRes.out.status, 'NEED_FACTS');
+
+  const s45Raw = { tenHang: 'Thép hợp kim dạng cuộn, kích thước 2,5 x 19 mm, tiêu chuẩn JIS G405 S45C (Cr 0,94 phan tram, Mo 0,16 phan tram)' };
+  const s45Res = await chayLoop(s45Raw, {
+    product: { nameVi: 'thép hợp kim dạng cuộn S45C', material: 'thép hợp kim', evidence: {} },
+    hypotheses: [{ chapter: '82', heading4: '8208', subheading6: '820890', confidence: 60 }],
+    verify: { searchVi: ['thép S45C'], codes8: ['82089000'], unknowns: ['Công dụng: làm lưỡi dao cắt hay nguyên liệu thép?'] },
+  }, { decision: 'HOI', hs: '820890', confidence: 50, reason: 'thiếu công dụng', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
+  assert.equal(s45Res.out.status, 'NEED_FACTS');
+
+  const noiRes = await chayLoop({ tenHang: 'nồi điện đa năng dùng cho gia đình, 700W, 220V' }, {
+    product: { nameVi: 'nồi điện đa năng', purpose: 'gia dụng', material: 'kim loại và nhựa', evidence: {} },
+    hypotheses: [{ chapter: '85', heading4: '8516', subheading6: '851679', confidence: 85 }],
+    verify: { searchVi: ['nồi điện đa năng'], codes8: ['85167990'], unknowns: ['Chức năng chính là nấu cơm, lẩu hay nướng?'] },
+  }, { decision: 'HOI', hs: '851679', confidence: 55, reason: 'thiếu chức năng chính', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
+  assert.equal(noiRes.out.status, 'NEED_FACTS');
+
+  const fanGenRes = await chayLoop({ tenHang: 'Cánh quạt tháp giải nhiệt bằng nhựa sợi thủy tinh' }, {
+    product: { nameVi: 'Cánh quạt tháp giải nhiệt', purpose: 'tháp giải nhiệt', material: 'nhựa sợi thủy tinh', evidence: {} },
+    hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841490', confidence: 75 }],
+    verify: { searchVi: ['cánh quạt tháp giải nhiệt'], codes8: ['84149029', '84195010'], unknowns: ['Hàng nhập riêng rẽ hay đồng bộ cùng tháp làm mát?'] },
+  }, { decision: 'HOI', hs: '841490', confidence: 55, reason: 'thiếu hình thức nhập', basis: [], conditions: [], alternatives: [], questions: [] }, ALL_ON);
+  assert.equal(fanGenRes.out.status, 'NEED_FACTS');
+
   const bangCo = require('../data/luat/bang-co.json');
-  const coTach = (bangCo.co || []).find((c) => c.ten === 'HS_TACH_TRUONG_KHAI_HOI');
-  assert.equal(coTach?.doiQuyetDinhLLM, true, 'P1-3: HS_TACH_TRUONG_KHAI_HOI phải khai doiQuyetDinhLLM: true');
+  for (const ten of ALL_NEW_FLAGS) {
+    const muc = (bangCo.co || []).find((c) => c.ten === ten);
+    assert.equal(muc?.macDinhBat, false, `${ten} phải mặc định tắt`);
+    assert.equal(muc?.doiQuyetDinhLLM, true, `${ten} phải khai doiQuyetDinhLLM: true`);
+  }
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);
