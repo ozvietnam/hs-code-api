@@ -536,4 +536,172 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
     JSON.stringify({ qDang, locDang, biLocTheoLyDo: rCungDang.thongKe?.biLocTheoLyDo }));
 }
 
+// ── #3228: Khoá LIET_KE đưa đủ giá trị được nhắc trong câu hỏi & KHAC không loại oan khi còn giá trị chưa đưa ra ──
+{
+  const { giaTriNhacTrongCau, dungLuaChonLietKe } = require('../lib/tri-thuc/dau-doc-cau-hoi/ranh-gioi-pn6.js');
+  const TV = require('../lib/tu-vung.js');
+  const { loadSoTay } = require('../lib/so-tay-gates.js');
+  const pn6Cua = (h4) => [...new Set((loadSoTay(h4)?.tieuChi6 || []).map((c) => String(c.hs6 || '').replace(/\D/g, '').slice(0, 6)).filter((m) => m.length === 6))].sort();
+
+  // 1) soTayTieuChi6:8506:loaiPin — đủ 10 giá trị + KHAC; KIEM/KEM_CACBON giữ 850610 & loại 850630..850660; KHAC giữ đủ pb
+  const uv8506 = pn6Cua('8506');
+  const rPin = C.hopNhatCauHoi({ ungVien: uv8506, moTa: 'Pin kiềm khô AA 1,5V', nguon: ['SO_TAY_BAC_SAU'] });
+  const qPin = rPin.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:8506:loaiPin');
+  const valsPin = qPin ? qPin.luaChon.map((o) => o.value) : [];
+  const duPin = ['DIOXIT_MANGAN', 'KEM_CACBON', 'KIEM', 'OXIT_THUY_NGAN', 'OXIT_BAC', 'LITI', 'KEM_KHI', 'AXIT_CHI', 'NIKEN_CADIMI', 'ION_LITI', 'KHAC'];
+  kiem('#3228 soTayTieuChi6:8506:loaiPin: có đủ 10 lựa chọn (gồm KIEM, KEM_CACBON, ION_LITI, AXIT_CHI, NIKEN_CADIMI) và KHAC',
+    Boolean(qPin) && duPin.every((v) => valsPin.includes(v)) && valsPin.length === duPin.length,
+    JSON.stringify(valsPin));
+  const apKiem = C.apDungTraLoi(uv8506, qPin, 'KIEM');
+  const apKemC = C.apDungTraLoi(uv8506, qPin, 'KEM_CACBON');
+  const apKhacPin = C.apDungTraLoi(uv8506, qPin, 'KHAC');
+  const apLiti = C.apDungTraLoi(uv8506, qPin, 'LITI');
+  kiem('#3228 8506:loaiPin: chọn KIEM giữ 850610 và loại 850630..850660',
+    apKiem.conSong.includes('850610') && ['850630', '850640', '850650', '850660'].every((m) => !apKiem.conSong.includes(m)),
+    JSON.stringify(apKiem.conSong));
+  kiem('#3228 8506:loaiPin: chọn KEM_CACBON giữ 850610 và loại 850630..850660',
+    apKemC.conSong.includes('850610') && ['850630', '850640', '850650', '850660'].every((m) => !apKemC.conSong.includes(m)),
+    JSON.stringify(apKemC.conSong));
+  kiem('#3228 8506:loaiPin: chọn KHAC giữ đủ pb gồm 850610 (còn NIKEN_HYDRUA_KIM_LOAI, SAT_NIKEN chưa đưa ra)',
+    JSON.stringify(apKhacPin.conSong) === JSON.stringify(uv8506) && apKhacPin.biLoai.length === 0,
+    JSON.stringify(apKhacPin.conSong));
+  kiem('#3228 8506:loaiPin (đối chứng): chọn LITI giữ 850650 và loại 850610/30/40/60',
+    apLiti.conSong.includes('850650') && ['850610', '850630', '850640', '850660'].every((m) => !apLiti.conSong.includes(m)));
+
+  // 2) Các khoá LIET_KE khác ở bậc 6 số: nhánh conGiaTriChuaDuaRa === false (đủ hết giaTriHopLe → KHAC dùng NGOAI_LIET_KE)
+  {
+    const uv9405 = pn6Cua('9405');
+    const r9405 = C.hopNhatCauHoi({ ungVien: uv9405, moTa: 'Đèn chiếu sáng', nguon: ['SO_TAY_BAC_SAU'] });
+    const qSang = r9405.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:9405:nguonSang');
+    const qNang = r9405.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:9405:nguonNangLuong');
+    kiem('#3228 9405:nguonSang (conGiaTriChuaDuaRa=false): đủ LED/HUYNH_QUANG/HALOGEN/SOI_DOT + KHAC, chọn HUYNH_QUANG/KHAC đều loại nhánh chỉ LED (940511)',
+      Boolean(qSang)
+      && ['LED', 'HUYNH_QUANG', 'HALOGEN', 'SOI_DOT', 'KHAC'].every((v) => qSang.luaChon.some((o) => o.value === v))
+      && !C.apDungTraLoi(uv9405, qSang, 'HUYNH_QUANG').conSong.includes('940511')
+      && C.apDungTraLoi(uv9405, qSang, 'HUYNH_QUANG').conSong.includes('940519')
+      && !C.apDungTraLoi(uv9405, qSang, 'KHAC').conSong.includes('940511'));
+    kiem('#3228 9405:nguonNangLuong (conGiaTriChuaDuaRa=false): đủ PIN_AC_QUY/DIEN_LUOI/QUANG_DIEN + KHAC, chọn DIEN_LUOI loại 940541',
+      Boolean(qNang)
+      && ['PIN_AC_QUY', 'DIEN_LUOI', 'QUANG_DIEN', 'KHAC'].every((v) => qNang.luaChon.some((o) => o.value === v))
+      && !C.apDungTraLoi(uv9405, qNang, 'DIEN_LUOI').conSong.includes('940541')
+      && !C.apDungTraLoi(uv9405, qNang, 'KHAC').conSong.includes('940541'));
+
+    const uv8419 = pn6Cua('8419');
+    const r8419 = C.hopNhatCauHoi({ ungVien: uv8419, moTa: 'Bình đun nước nóng', nguon: ['SO_TAY_BAC_SAU'] });
+    const qNl = r8419.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:8419:nhienLieu');
+    kiem('#3228 8419:nhienLieu (conGiaTriChuaDuaRa=false): đủ GA/DIEN/DAU/LONG_HOAC_KHI_HOA_LONG + KHAC, chọn DIEN/DAU loại 841911',
+      Boolean(qNl)
+      && ['GA', 'DIEN', 'DAU', 'LONG_HOAC_KHI_HOA_LONG', 'KHAC'].every((v) => qNl.luaChon.some((o) => o.value === v))
+      && !C.apDungTraLoi(uv8419, qNl, 'DIEN').conSong.includes('841911')
+      && !C.apDungTraLoi(uv8419, qNl, 'DAU').conSong.includes('841911'));
+
+    const uv8467 = pn6Cua('8467');
+    const r8467 = C.hopNhatCauHoi({ ungVien: uv8467, moTa: 'Dụng cụ cầm tay', nguon: ['SO_TAY_BAC_SAU'] });
+    const qDl = r8467.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:8467:nguonDongLuc');
+    kiem('#3228 8467:nguonDongLuc (conGiaTriChuaDuaRa=false): đủ THUY_LUC/KHI_NEN + KHAC, chọn THUY_LUC loại 846711/846719',
+      Boolean(qDl)
+      && ['THUY_LUC', 'KHI_NEN', 'KHAC'].every((v) => qDl.luaChon.some((o) => o.value === v))
+      && !C.apDungTraLoi(uv8467, qDl, 'THUY_LUC').conSong.includes('846711')
+      && C.apDungTraLoi(uv8467, qDl, 'THUY_LUC').conSong.includes('846789'));
+
+    const uv3920 = pn6Cua('3920');
+    const r3920 = C.hopNhatCauHoi({ ungVien: uv3920, moTa: 'Tấm nhựa', nguon: ['SO_TAY_BAC_SAU'] });
+    const q3920 = r3920.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:3920:loaiNhuaPolyme');
+    kiem('#3228 3920:loaiNhuaPolyme (conGiaTriChuaDuaRa=false + giaTriCha): có đủ 17 giá trị + KHAC, PMMA giữ 392051, PET giữ 392062, KHAC chỉ giữ 392099',
+      Boolean(q3920) && q3920.luaChon.length === 18
+      && C.apDungTraLoi(uv3920, q3920, 'PMMA').conSong.includes('392051')
+      && C.apDungTraLoi(uv3920, q3920, 'PET').conSong.includes('392062')
+      && C.apDungTraLoi(uv3920, q3920, 'KHAC').conSong.join() === '392099');
+  }
+
+  // 3) Các khoá LIET_KE khác ở bậc 6 số: nhánh conGiaTriChuaDuaRa === true (KHAC phải giữ đủ pb)
+  {
+    const uv6109 = pn6Cua('6109');
+    const r6109 = C.hopNhatCauHoi({ ungVien: uv6109, moTa: 'Áo thun', nguon: ['SO_TAY_BAC_SAU'] });
+    const qSoi = r6109.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:6109:loaiSoiDet');
+    kiem('#3228 6109:loaiSoiDet (conGiaTriChuaDuaRa=true): đủ 6 loại được nhắc, chọn SOI_TONG_HOP/SOI_TAI_TAO giữ 610990, chọn KHAC giữ đủ 610910/610990',
+      Boolean(qSoi)
+      && ['BONG', 'SOI_THUC_VAT_KHAC', 'LEN_LONG_DONG_VAT_MIN', 'TO_TAM', 'SOI_TONG_HOP', 'SOI_TAI_TAO', 'KHAC'].every((v) => qSoi.luaChon.some((o) => o.value === v))
+      && C.apDungTraLoi(uv6109, qSoi, 'SOI_TONG_HOP').conSong.join() === '610990'
+      && C.apDungTraLoi(uv6109, qSoi, 'SOI_TAI_TAO').conSong.join() === '610990'
+      && JSON.stringify(C.apDungTraLoi(uv6109, qSoi, 'KHAC').conSong) === JSON.stringify(uv6109));
+
+    const uv9401 = pn6Cua('9401');
+    const r9401 = C.hopNhatCauHoi({ ungVien: uv9401, moTa: 'Ghế ngồi', nguon: ['SO_TAY_BAC_SAU'] });
+    const qVl = r9401.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:9401:vatLieuKhac');
+    kiem('#3228 9401:vatLieuKhac (conGiaTriChuaDuaRa=true): đủ 10 vật liệu được nhắc + TRE/LIEU_GAI, chọn KHAC giữ đủ pb',
+      Boolean(qVl)
+      && ['TITAN', 'SONG_MAY', 'XI_MANG_BE_TONG_DA_NHAN_TAO', 'GIAY_XENLULO', 'TRE', 'LIEU_GAI', 'KHAC'].every((v) => qVl.luaChon.some((o) => o.value === v))
+      && JSON.stringify(C.apDungTraLoi(uv9401, qVl, 'KHAC').conSong) === JSON.stringify(uv9401));
+
+    const uv3917 = pn6Cua('3917');
+    const r3917 = C.hopNhatCauHoi({ ungVien: uv3917, moTa: 'Ống nhựa', nguon: ['SO_TAY_BAC_SAU'] });
+    const qPoly = r3917.cauCoTheHoi.find((c) => c.khoa === 'soTayTieuChi6:3917:loaiNhuaPolyme');
+    kiem('#3228 3917:loaiNhuaPolyme (conGiaTriChuaDuaRa=true): đủ 14 polyme được nhắc + KHAC giữ đủ pb',
+      Boolean(qPoly)
+      && ['ETYLEN', 'PROPYLEN', 'STYREN', 'VINYL_CLORUA', 'ACRYLIC', 'PET', 'PMMA', 'NHUA_PHENOLIC', 'KHAC'].every((v) => qPoly.luaChon.some((o) => o.value === v))
+      && JSON.stringify(C.apDungTraLoi(uv3917, qPoly, 'KHAC').conSong) === JSON.stringify(uv3917));
+  }
+
+  // 4) Bậc 8 số (RANH_GIOI_PN6 và SO_TAY_BAC_SAU dong8) cho cả 2 nhánh conGiaTriChuaDuaRa
+  {
+    const uv621010 = ['62101011', '62101019', '62101090'];
+    const r621010 = C.hopNhatCauHoi({ ungVien: uv621010, moTa: 'Quần áo bảo hộ chống cháy', nguon: ['RANH_GIOI_PN6'] });
+    const qBh = r621010.cauCoTheHoi.find((c) => c.khoa === 'ranhGioiPn6:621010:tinhNangBaoHo');
+    kiem('#3228 ranhGioiPn6:621010:tinhNangBaoHo (conGiaTriChuaDuaRa=false): đủ 4 giá trị + KHAC, chọn CHONG_CHAY giữ 62101011 & loại 62101019, chọn KHAC loại 62101011',
+      Boolean(qBh)
+      && ['CHONG_CHAY', 'CHONG_HOA_CHAT_PHONG_XA', 'CHONG_NO', 'HOA_CHAT_PHONG_XA_CHONG_CHAY', 'KHAC'].every((v) => qBh.luaChon.some((o) => o.value === v))
+      && C.apDungTraLoi(uv621010, qBh, 'CHONG_CHAY').conSong.includes('62101011')
+      && !C.apDungTraLoi(uv621010, qBh, 'CHONG_CHAY').conSong.includes('62101019')
+      && !C.apDungTraLoi(uv621010, qBh, 'KHAC').conSong.includes('62101011'));
+
+    const uv140120 = ['14012010', '14012021', '14012029', '14012030', '14012090'];
+    const r140120 = C.hopNhatCauHoi({ ungVien: uv140120, moTa: 'Song mây', nguon: ['SO_TAY_BAC_SAU'] });
+    const q1401 = r140120.cauCoTheHoi.find((c) => c.khoa === 'soTayDong8:140120:vatLieuKhac');
+    kiem('#3228 soTayDong8:140120:vatLieuKhac (conGiaTriChuaDuaRa=true): có đủ 10 vật liệu được nhắc và KHAC giữ đủ pb gồm 14012030',
+      Boolean(q1401)
+      && ['TITAN', 'SONG_MAY', 'XI_MANG_BE_TONG_DA_NHAN_TAO', 'GIAY_XENLULO', 'KHAC'].every((v) => q1401.luaChon.some((o) => o.value === v))
+      && JSON.stringify(C.apDungTraLoi(uv140120, q1401, 'KHAC').conSong) === JSON.stringify(uv140120));
+  }
+
+  // 5) Kiểm đơn vị giaTriNhacTrongCau, dungLuaChonLietKe và chịu tải ReDoS (40.000 từ lặp < 2000 ms)
+  {
+    const nhacMc = giaTriNhacTrongCau(TV.layKhoa('hinhDangMatCatNgang'), TV.cauHoiCho('hinhDangMatCatNgang', 'vi'));
+    kiem('#3228 giaTriNhacTrongCau: hinhDangMatCatNgang khớp TRON, VUONG_HOAC_CHU_NHAT ("vuông/chữ nhật"), HINH_THANG và bỏ qua KHAC_TRON',
+      nhacMc.has('TRON') && nhacMc.has('VUONG_HOAC_CHU_NHAT') && nhacMc.has('HINH_THANG') && !nhacMc.has('KHAC_TRON'),
+      [...nhacMc]);
+    const nhacSoi = giaTriNhacTrongCau(TV.layKhoa('loaiSoiDet'), TV.cauHoiCho('loaiSoiDet', 'vi'));
+    kiem('#3228 giaTriNhacTrongCau: loaiSoiDet không nhận nhầm chú thích meta (trừ ramie / chương 54–55)',
+      nhacSoi.has('BONG') && nhacSoi.has('SOI_TONG_HOP') && !nhacSoi.has('RAMIE') && !nhacSoi.has('NHAN_TAO'),
+      [...nhacSoi]);
+    kiem('#3228 giaTriNhacTrongCau: đầu vào null/rỗng không ném lỗi',
+      giaTriNhacTrongCau(null, 'x').size === 0 && giaTriNhacTrongCau(TV.layKhoa('loaiPin'), '').size === 0);
+
+    const kGia = {
+      khoa: 'giaTest',
+      kieu: 'LIET_KE',
+      giaTriHopLe: ['A', 'B'],
+      moTaGiaTri: { A: { nhanVi: 'loại A', cachDoc: { vi: ['loại\\s+a'], en: [], zh: [] } }, B: { nhanVi: 'loại B', cachDoc: { vi: ['loại\\s+b'], en: [], zh: [] } } },
+    };
+    const lcDu = dungLuaChonLietKe({ k: kGia, noiDung: 'Chọn loại A hay loại B?', conds: [{ value: ['A'] }], pb: ['111111', '222222'], tinhGiu: (v) => (v === 'A' ? ['111111'] : ['222222']) });
+    const lcThieu = dungLuaChonLietKe({ k: kGia, noiDung: 'Chọn loại nào?', conds: [{ value: ['A'] }], pb: ['111111', '222222'], tinhGiu: (v) => (v === 'A' ? ['111111'] : ['222222']) });
+    kiem('#3228 dungLuaChonLietKe: đủ giaTriHopLe → KHAC dùng NGOAI_LIET_KE; thiếu → KHAC giữ đủ pb',
+      lcDu.find((o) => o.value === 'KHAC').giu.join() === '222222'
+      && lcThieu.find((o) => o.value === 'KHAC').giu.join() === '111111,222222');
+
+    const mauRedos = [
+      ['40.000 từ pin lặp', 'kiềm kẽm-cacbon song/mây polyme '.repeat(10000)],
+      ['40.000 ngoặc mở lặp', '(trừ nhóm '.repeat(20000)],
+    ];
+    for (const [ten, chuDai] of mauRedos) {
+      const t0 = Date.now();
+      for (const fk of ['loaiPin', 'vatLieuKhac', 'loaiNhuaPolyme', 'hinhDangMatCatNgang', 'loaiSoiDet']) {
+        giaTriNhacTrongCau(TV.layKhoa(fk), chuDai);
+      }
+      const ms = Date.now() - t0;
+      kiem(`#3228 chịu tải ReDoS giaTriNhacTrongCau (${ten}): dưới 2 giây`, ms < 2000, `${ms} ms`);
+    }
+  }
+}
+
 xong();

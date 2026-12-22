@@ -2037,5 +2037,55 @@ check('vietCum đơn vị @1 KHÔNG đổi ("CS: 75000W" — không cách)', T.v
     && T.docGiaTri('khoiLuongToanBo', 'gvw not exceeding 5 tonnes').giaTri === 5000);
 }
 
+// ── #3228: giaTriCha cho loaiPin (DIOXIT_MANGAN ⊃ KEM_CACBON, KIEM) và các khoá LIET_KE có quan hệ cha-con ──
+{
+  const kPin = T.layKhoa('loaiPin');
+  check('#3228 loaiPin.giaTriCha: DIOXIT_MANGAN chứa đúng [KEM_CACBON, KIEM]',
+    JSON.stringify(kPin.giaTriCha?.DIOXIT_MANGAN) === JSON.stringify(['KEM_CACBON', 'KIEM']), kPin.giaTriCha);
+
+  const dk850610 = { fact: 'loaiPin', op: 'TRONG', value: ['DIOXIT_MANGAN'] };
+  const dkKiem = { fact: 'loaiPin', op: 'TRONG', value: ['KIEM'] };
+  const dk850650 = { fact: 'loaiPin', op: 'TRONG', value: ['LITI'] };
+  check('#3228 DK.danhGiaDieuKien 850610 (DIOXIT_MANGAN): KIEM và KEM_CACBON ⇒ THOA; LITI ⇒ TRAI',
+    DK.danhGiaDieuKien(dk850610, { fact: 'loaiPin', giaTri: 'KIEM' }).trangThai === 'THOA'
+    && DK.danhGiaDieuKien(dk850610, { fact: 'loaiPin', giaTri: 'KEM_CACBON' }).trangThai === 'THOA'
+    && DK.danhGiaDieuKien(dk850610, { fact: 'loaiPin', giaTri: 'LITI' }).trangThai === 'TRAI');
+  check('#3228 DK.danhGiaDieuKien (chiều ngược): dữ kiện cha DIOXIT_MANGAN so với điều kiện con KIEM ⇒ CHUA_BIET (gia-tri-chung-hon)',
+    DK.danhGiaDieuKien(dkKiem, { fact: 'loaiPin', giaTri: 'DIOXIT_MANGAN' }).trangThai === 'CHUA_BIET'
+    && DK.danhGiaDieuKien(dkKiem, { fact: 'loaiPin', giaTri: 'DIOXIT_MANGAN' }).lyDo === 'gia-tri-chung-hon');
+
+  for (const [moTa, gt] of [
+    ['Pin kiềm khô cỡ AA 1,5V', 'KIEM'],
+    ['Alkaline battery AAA 1.5V', 'KIEM'],
+    ['Pin kẽm-cacbon R6 1,5V', 'KEM_CACBON'],
+  ]) {
+    const r = T.docGiaTri('loaiPin', moTa);
+    check(`#3228 nhận thẳng "${moTa}" ⇒ ${gt} và thoả 850610 / trái 850650`,
+      r.trangThai === 'DA_CO' && r.giaTri === gt
+      && DK.danhGiaDieuKien(dk850610, { fact: 'loaiPin', giaTri: r.giaTri }).trangThai === 'THOA'
+      && DK.danhGiaDieuKien(dk850650, { fact: 'loaiPin', giaTri: r.giaTri }).trangThai === 'TRAI', r);
+  }
+
+  // Các khoá LIET_KE @2 khác được bổ sung giaTriCha (cả chiều con->cha THOA lẫn chiều cha->con CHUA_BIET)
+  for (const [fk, cha, con, khac] of [
+    ['loaiNhuaPolyme', 'ACRYLIC', 'PMMA', 'ETYLEN'],
+    ['loaiNhuaPolyme', 'POLYESTE', 'PET', 'STYREN'],
+    ['loaiNhuaPolyme', 'POLYESTE', 'POLYESTE_CHUA_NO', 'STYREN'],
+    ['loaiNhuaPolyme', 'XENLULO', 'XENLULO_TAI_SINH', 'ETYLEN'],
+    ['loaiNhuaPolyme', 'XENLULO', 'XENLULO_AXETAT', 'ETYLEN'],
+    ['tinhNangBaoHo', 'HOA_CHAT_PHONG_XA_CHONG_CHAY', 'CHONG_CHAY', 'CHONG_NO'],
+    ['dangBaoCheThuoc', 'UONG_HOAC_MO', 'DANG_UONG', 'DANG_TIEM'],
+    ['dangDaiDaiTamPhoDung', 'DAI_DAI_HOAC_PHO_DUNG', 'DAI_VA_DAI', 'DANG_CAN_PHANG_KHAC'],
+    ['soNguyenToCauThanhPhanBon', 'HAI_HOAC_BA', 'BA', null],
+  ]) {
+    const rThoa = DK.danhGiaDieuKien({ fact: fk, op: 'TRONG', value: [cha] }, { fact: fk, giaTri: con });
+    const rChung = DK.danhGiaDieuKien({ fact: fk, op: 'TRONG', value: [con] }, { fact: fk, giaTri: cha });
+    const rTrai = khac ? DK.danhGiaDieuKien({ fact: fk, op: 'TRONG', value: [cha] }, { fact: fk, giaTri: khac }) : { trangThai: 'TRAI' };
+    check(`#3228 giaTriCha ${fk}: ${cha} ⊃ ${con} (THOA / CHUA_BIET / TRAI)`,
+      rThoa.trangThai === 'THOA' && rChung.trangThai === 'CHUA_BIET' && rTrai.trangThai === 'TRAI',
+      { rThoa, rChung, rTrai });
+  }
+}
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
