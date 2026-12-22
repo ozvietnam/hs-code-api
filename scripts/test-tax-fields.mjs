@@ -780,15 +780,19 @@ try {
     );
 
     const { taxData: allTaxRows } = require('../lib/data.js');
-    const allHs8 = Object.keys(allTaxRows);
+    const allHs8 = Object.keys(allTaxRows).sort();
+    const M15_M23_ONLY_17 = [
+      '26202100', '26206000', '26209100', '28521090', '29038100', '29038200',
+      '29081100', '29081900', '29104000', '29105000', '29189100', '29201100',
+      '29241210', '29241220', '29252100', '29308000', '29372900',
+    ].sort();
     let totalBlockingScan = 0;
-    let emptyLookupScan = 0;
-    let emptyHelperScan = 0;
+    const emptyLookupList = [];
+    const emptyHelperList = [];
     let tobaccoDuocScan = 0;
     let ch49DupScan = 0;
     let leaf6Total = 0;
     let leaf6Mismatch = 0;
-    const emptyLookupEx = [];
     for (const hs8 of allHs8) {
       const lk = buildTaxLookup(hs8, { origin: 'CN' });
       const procs = lk.policyProcedures || [];
@@ -812,11 +816,10 @@ try {
       if (lk.policyLevel !== 'BLOCKING') continue;
       totalBlockingScan += 1;
       if (!Array.isArray(lk.policyProcedures) || lk.policyProcedures.length === 0) {
-        emptyLookupScan += 1;
-        if (emptyLookupEx.length < 5) emptyLookupEx.push(hs8);
+        emptyLookupList.push(hs8);
       }
       if (getProceduresForHs(hs8).length === 0) {
-        emptyHelperScan += 1;
+        emptyHelperList.push(hs8);
       }
     }
     const lk2401 = buildTaxLookup('24011010', { origin: 'CN' });
@@ -843,9 +846,12 @@ try {
       { tobaccoDuocScan, codes2401, codes8422, ch49DupScan, codes4901, codes8443, leaf6Total, leaf6Mismatch },
     );
     check(
-      `#3233 (G4) quét toàn biểu ${allHs8.length} mã: 0 / ${totalBlockingScan} mã BLOCKING rỗng thủ tục trên cả buildTaxLookup và getProceduresForHs`,
-      allHs8.length === 11871 && totalBlockingScan > 0 && emptyLookupScan === 0 && emptyHelperScan === 0,
-      { totalHs: allHs8.length, totalBlockingScan, emptyLookupScan, emptyHelperScan, emptyLookupEx },
+      `#3233 (G4) quét toàn biểu ${allHs8.length} mã: chỉ đúng 17 mã thuần M15/M23 (cấm sử dụng chất) rỗng thủ tục, 0 / ${totalBlockingScan - 17} mã BLOCKING còn lại bị rỗng`,
+      allHs8.length === 11871
+        && totalBlockingScan === 3764
+        && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17)
+        && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17),
+      { totalHs: allHs8.length, totalBlockingScan, emptyLookupList, emptyHelperList },
     );
   }
 

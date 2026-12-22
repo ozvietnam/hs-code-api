@@ -4,16 +4,17 @@
  *
  * Khoá:
  *   1. Một nguồn duy nhất `data/policy-procedures.json` (17 thủ tục chuẩn qua loadDb()/listProcedures()).
- *   2. Không gắn nhầm `cam-nhap-khau` cho:
- *      - `09/2024/TT-BYT-DM5` (29031300, 29414000, 30042071, 30042079, 30042091) -> phải ra `duoc`.
- *      - `01/2024/TT-BNNPTNT M15` (23091010..23099090, 29372900) -> không ra `cam-nhap-khau`, 2309* không dính `hoa-chat`.
- *      - `01/2024/TT-BNNPTNT M23` (26202100, 28049000, 29081100...) -> không ra `cam-nhap-khau` hay `duoc` từ M23.
+ *   2. Không gắn nhầm `cam-nhap-khau` hoặc `giay-phep-nhap-khau` không căn cứ:
+ *      - `09/2024/TT-BYT-DM5` (29031300, 29414000, 30042071, 30042079, 30042091) -> phải ra `duoc`, không `cam-nhap-khau`.
+ *      - `01/2024/TT-BNNPTNT M15` (23091010..23099090, 29372900) -> không gắn `cam-nhap-khau`, `giay-phep-nhap-khau` hay `hoa-chat`.
+ *      - `01/2024/TT-BNNPTNT M23` (26202100, 28049000, 29081100...) -> không gắn `cam-nhap-khau`, `giay-phep-nhap-khau` hay `duoc` từ M23.
  *   3. Toàn biểu 11.871 mã HS8:
- *      - Mọi mã trả `cam-nhap-khau` đều có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`,
+ *      - Mọi mã trả `cam-nhap-khau` (61 mã) đều có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`,
  *        `LISTING_CAM_NHAP_KHAU`, hoặc chữ cấm nhập khẩu rõ ràng (`cấm nhập khẩu` / `cấm NK` / `cấm XK, NK` / `cấm ĐTKD`).
- *      - Số mã `BLOCKING` bị rỗng thủ tục giữ nguyên `0 / 3.764`.
+ *      - Các mã `BLOCKING` rỗng thủ tục CHỈ gồm đúng 17 mã thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`), 0 mã `BLOCKING` nào khác rỗng thủ tục.
  *   4. 8 mã thuốc lá `24011010..24013090` chỉ giữ 1 thủ tục giấy phép (`giay-phep-nhap-khau`),
  *      không trùng `gp-nk`, trong khi mã hạn ngạch thuần (17019990, 2501*) vẫn giữ `gp-nk`.
+ *   5. Chống ReDoS trong `mergeBlockingPolicyProcedures` (< 50 ms trên 40.000 từ lặp).
  */
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
@@ -31,6 +32,7 @@ const {
   listProcedures,
   getProcedureByCode,
   getProceduresForHs,
+  mergeBlockingPolicyProcedures,
 } = require('../lib/policy-procedures.js');
 
 let pass = 0;
@@ -44,6 +46,12 @@ function check(name, cond, detail) {
     console.log(`FAIL ${name}`, detail === undefined ? '' : JSON.stringify(detail).slice(0, 400));
   }
 }
+
+const M15_M23_ONLY_17 = [
+  '26202100', '26206000', '26209100', '28521090', '29038100', '29038200',
+  '29081100', '29081900', '29104000', '29105000', '29189100', '29201100',
+  '29241210', '29241220', '29252100', '29308000', '29372900',
+].sort();
 
 const jsonDb = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'policy-procedures.json'), 'utf8'));
 const listedCodes = listProcedures().map((p) => p.code);
@@ -74,30 +82,49 @@ for (const hs of ['29031300', '29414000', '30042071', '30042079', '30042091']) {
   );
 }
 
-// ── 2. M15 (01/2024/TT-BNNPTNT M15) -> KHÔNG cam-nhap-khau, 2309* không dính hoa-chat ──────────
+// ── 2. M15 (01/2024/TT-BNNPTNT M15) -> KHÔNG gắn cam-nhap-khau, giay-phep-nhap-khau hay hoa-chat ─
 const M15_FEED = ['23091010', '23091090', '23099011', '23099012', '23099013', '23099014', '23099019', '23099020', '23099090'];
 for (const hs of M15_FEED) {
   const c1 = codesOf(hs);
   check(
-    `M15 TACN ${hs}: KHÔNG gắn cam-nhap-khau hay hoa-chat`,
-    !c1.includes('cam-nhap-khau') && !c1.includes('hoa-chat') && c1.length > 0,
+    `M15 TACN ${hs}: KHÔNG gắn cam-nhap-khau, giay-phep-nhap-khau hay hoa-chat`,
+    !c1.includes('cam-nhap-khau') && !c1.includes('giay-phep-nhap-khau') && !c1.includes('hoa-chat') && c1.includes('kiem-dich-dong-vat'),
     { c1 },
   );
 }
-const c2937 = codesOf('29372900');
 check(
-  'M15 29372900: KHÔNG gắn cam-nhap-khau và giữ >= 1 thủ tục hợp lệ',
-  !c2937.includes('cam-nhap-khau') && c2937.length > 0 && JSON.stringify(c2937) === JSON.stringify(lookupCodesOf('29372900')),
-  { c2937 },
+  '23091010 (#3207 + G4): chỉ ra kiem-dich-dong-vat + chat-luong, KHÔNG dính kiem-dich-thuc-vat / giay-phep-nhap-khau / cam-nhap-khau',
+  !codesOf('23091010').includes('kiem-dich-thuc-vat')
+    && codesOf('23091010').includes('kiem-dich-dong-vat')
+    && codesOf('23091010').includes('chat-luong'),
+  codesOf('23091010'),
 );
 
-// ── 3. M23 (01/2024/TT-BNNPTNT M23) -> KHÔNG cam-nhap-khau, KHÔNG nhầm sang duoc ────────────────
-for (const hs of ['26202100', '28049000', '29081100']) {
+const lk2937 = buildTaxLookup('29372900', { origin: 'CN' });
+check(
+  'M15 29372900: KHÔNG gắn cam-nhap-khau hay giay-phep-nhap-khau, câu M15 vẫn nằm trong policyLines',
+  codesOf('29372900').length === 0
+    && (lk2937.policyProcedures || []).length === 0
+    && (lk2937.policyLines || []).some((l) => l.level === 'BLOCKING' && /01\/2024\/TT-BNNPTNT M15/i.test(l.text)),
+  { c: codesOf('29372900'), lines: lk2937.policyLines?.map((l) => l.text) },
+);
+
+// ── 3. M23 (01/2024/TT-BNNPTNT M23) -> KHÔNG gắn cam-nhap-khau, giay-phep-nhap-khau hay duoc ────
+const c2804 = codesOf('28049000');
+check(
+  'M23 28049000 (Selen): chỉ giữ chat-luong, KHÔNG gắn cam-nhap-khau, giay-phep-nhap-khau hay duoc',
+  c2804.includes('chat-luong') && !c2804.includes('cam-nhap-khau') && !c2804.includes('giay-phep-nhap-khau') && !c2804.includes('duoc'),
+  { c2804 },
+);
+for (const hs of ['26202100', '29081100']) {
+  const lk = buildTaxLookup(hs, { origin: 'CN' });
   const c = codesOf(hs);
   check(
-    `M23 ${hs}: KHÔNG gắn cam-nhap-khau hay duoc và giữ >= 1 thủ tục hợp lệ`,
-    !c.includes('cam-nhap-khau') && !c.includes('duoc') && c.length > 0,
-    { c },
+    `M23 ${hs}: KHÔNG gắn cam-nhap-khau, giay-phep-nhap-khau hay duoc và giữ nguyên câu M23 ở policyLines`,
+    c.length === 0
+      && (lk.policyProcedures || []).length === 0
+      && (lk.policyLines || []).some((l) => l.level === 'BLOCKING' && /01\/2024\/TT-BNNPTNT M23/i.test(l.text)),
+    { c, lines: lk.policyLines?.map((l) => l.text) },
   );
 }
 
@@ -122,12 +149,23 @@ for (const hs of ['17019990', '25010010', '25010050', '25010099']) {
   check(`mã hạn ngạch thuần ${hs}: vẫn giữ gp-nk`, c.includes('gp-nk'), { c });
 }
 
-// ── 6. Quét toàn biểu 11.871 mã HS8 ─────────────────────────────────────────────────────────────
+// ── 6. Chống ReDoS tuyến tính trên mergeBlockingPolicyProcedures ───────────────────────────────
+const t0ReDoS = Date.now();
+const advAnimal = mergeBlockingPolicyProcedures([], [{ level: 'BLOCKING', rule: 'CONTROL', text: 'động vật '.repeat(40000) }]);
+const advBan = mergeBlockingPolicyProcedures([], [{ level: 'BLOCKING', rule: 'CONTROL', text: 'cấm '.repeat(40000) }]);
+const dtReDoS = Date.now() - t0ReDoS;
+check(
+  `Chống ReDoS mapBlockingLineToProcedureCode: 2x40.000 từ lặp chạy dưới 50 ms (${dtReDoS} ms)`,
+  dtReDoS < 50 && advAnimal.length === 1 && advBan.length === 1,
+  { dtReDoS, advAnimal: advAnimal.map((p) => p.code), advBan: advBan.map((p) => p.code) },
+);
+
+// ── 7. Quét toàn biểu 11.871 mã HS8 ─────────────────────────────────────────────────────────────
 const EXPLICIT_BAN_RE = /cấm\s*(?:nhập\s*khẩu|nk|xk,\s*nk|đtkd|đầu\s*tư\s*kinh\s*doanh)|173\/2018\/tt-bqp/i;
 const allHs8 = Object.keys(taxData).sort();
 let blockingTotal = 0;
-let blockingEmptyHelper = 0;
-let blockingEmptyLookup = 0;
+const emptyHelperList = [];
+const emptyLookupList = [];
 let camTotal = 0;
 const badCam = [];
 const bothGpAndGiayPhep = [];
@@ -158,20 +196,22 @@ for (const hs8 of allHs8) {
 
   if (lk.policyLevel === 'BLOCKING') {
     blockingTotal += 1;
-    if (procs.length === 0) blockingEmptyHelper += 1;
-    if (lkCodes.length === 0) blockingEmptyLookup += 1;
+    if (procs.length === 0) emptyHelperList.push(hs8);
+    if (lkCodes.length === 0) emptyLookupList.push(hs8);
   }
 }
 
 check(
   `quét toàn biểu ${allHs8.length} mã: mọi mã cam-nhap-khau (${camTotal}) đều có căn cứ cấm nhập/cấm ĐTKD tường minh, 0 mã nhầm`,
-  allHs8.length === 11871 && camTotal > 0 && badCam.length === 0,
+  allHs8.length === 11871 && camTotal === 61 && badCam.length === 0,
   { camTotal, badCam },
 );
 check(
-  `quét toàn biểu ${allHs8.length} mã: 0 / ${blockingTotal} mã BLOCKING rỗng thủ tục`,
-  blockingTotal > 0 && blockingEmptyHelper === 0 && blockingEmptyLookup === 0,
-  { blockingTotal, blockingEmptyHelper, blockingEmptyLookup },
+  `quét toàn biểu ${allHs8.length} mã: mã BLOCKING rỗng thủ tục chỉ gồm đúng 17 mã thuần M15/M23 (0/${blockingTotal - 17} mã BLOCKING khác bị rỗng)`,
+  blockingTotal === 3764
+    && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17)
+    && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17),
+  { blockingTotal, emptyHelperList, emptyLookupList },
 );
 check(
   'quét toàn biểu 11.871 mã: 0 mã trùng đồng thời gp-nk và giay-phep-nhap-khau',
