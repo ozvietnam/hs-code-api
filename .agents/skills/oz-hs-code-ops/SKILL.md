@@ -50,7 +50,7 @@ Before changing code or data, read in order:
 
 | Law | Rule | Verification |
 |---|---|---|
-| **L1** | Customer-path LLM changes behind default-OFF `HS_*` flag (`doiQuyetDinhLLM: true`), sha256 `OFF == origin/main`, measured on real Gateway model chain | `test-bang-co.mjs` + `test-kiem-pr-l1.mjs` + reviewer |
+| **L1** | Customer-path LLM changes behind default-OFF `HS_*` flag (`doiQuyetDinhLLM: true`), sha256 `OFF == origin/main` under prod-active flags (`HS_CLASSIFY_ENGINE=loop`, `HS_SO_TAY=full`, `HS_CHOT_SOM_CO_KIEM=on`, `HS_TIM_TRUOC=on`, `HS_TIM_TRUOC_NAP=0`), measured on real Gateway model chain | `test-bang-co.mjs` + `test-kiem-pr-l1.mjs` + reviewer |
 | **L2** | Single question core (`lib/so-tay-cau-hoi.js` / `lib/hoi-theo-so-tay.js`); every customer question has `canCu` + `nguon` | `test-cau-hoi-co-can-cu.mjs` |
 | **L3** | Only classify engine (`lib/engine-loop.js` / `lib/classify.js`) picks heading/subheading; tests prove mechanism + negative case | Reviewer |
 | **L4** | `data/luat/dau-noi.json` updated in same PR as route/store wiring changes | `test-dau-noi.mjs` |
@@ -61,6 +61,8 @@ Before changing code or data, read in order:
 | **L9** | Web-search benchmarks in dev run at most 1 pass (shared IP with prod) | Reviewer |
 | **L10** | Stacked PRs declare `Gộp sau #N` or `Gộp trước #N` on line 1 | Reviewer |
 | **L11** | Optimization/early-exit branches check deterministic counter-signals, log `CHUA_CHAY`, declare `nhanhBoQua`, and report heading accuracy | `test-dau-noi.mjs` + reviewer |
+
+> **L1 Prod-Flag Parity Trap (`#3194`):** When proving `OFF == origin/main` SHA-256 on early-exit, routing, or shared helper paths (such as `lib/chot-som-co-kiem.js`), NEVER measure only under bare `data/luat/bang-co.json` defaults — always set prod-active flags (`HS_CLASSIFY_ENGINE=loop`, `HS_SO_TAY=full`, `HS_CHOT_SOM_CO_KIEM=on`, `HS_TIM_TRUOC=on`, `HS_TIM_TRUOC_NAP=0`).
 
 ## 5. Exact Verification Commands
 

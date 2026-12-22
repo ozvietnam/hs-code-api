@@ -77,7 +77,7 @@ function handleMatch(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed', hint: 'Use POST /api/match' });
   }
-  if (requireAuthOrPublicLlm(req, res, { publicRoute: true })) return;
+  if (requireAuthOrPublicLlm(req, res)) return;
   // Lượt công khai / HS_API_TOKEN: đếm (L0j, #547 — chỉ đếm, không chặn). Khoá dịch vụ không đếm ở đây.
   if (serviceCaller(req) === null) return demLuotCongKhai('match', () => runMatch(req, res), { req });
   return runMatch(req, res);

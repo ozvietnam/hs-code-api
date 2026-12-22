@@ -7,6 +7,7 @@ const { chuanMaNotes, buildNoteChain, buildChapterNote } = require('../lib/gir-n
 const { notesCoverage } = require('../lib/notes-coverage');
 const { senFor } = require('../lib/sen');
 const { napKho, docNutTheoId, nutLuatCho } = require('../lib/chu-giai-goc');
+const { phanGiaiMucGon, taoPhanHoiNotesGon } = require('../lib/notes-gon');
 
 const NUT_GON_CAP = 15000;
 const SIZE_CAP = 29500;
@@ -88,7 +89,7 @@ function senChoMaNotes(ma) {
   return muc.length ? { ...goc, muc } : null;
 }
 
-function urlFullTheoThamSo({ hsCode, heading, chapNum, level }) {
+function urlCoBanTheoThamSo({ hsCode, heading, chapNum, level, capDo } = {}) {
   const thamSo = hsCode
     ? `hs=${hsCode}`
     : heading
@@ -96,7 +97,12 @@ function urlFullTheoThamSo({ hsCode, heading, chapNum, level }) {
       : chapNum && chapNum !== 'NaN'
         ? `chapter=${chapNum}`
         : 'hs=';
-  return `/api/notes?${thamSo}${level ? `&level=${level}` : ''}&full=1`;
+  const loc = capDo ? `&capDo=${capDo}` : level ? `&level=${level}` : '';
+  return `/api/notes?${thamSo}${loc}`;
+}
+
+function urlFullTheoThamSo(thamSo) {
+  return `${urlCoBanTheoThamSo(thamSo)}&full=1`;
 }
 
 function chonNutUuTien(gocNut) {
@@ -256,6 +262,26 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum, level } = {}) {
   return payload;
 }
 
+function apDungGioiHan(payload, { muonFull, batGon, hsCode, maMucTieu, heading, chapNum, level, capDo, mucLoc } = {}) {
+  if (batGon) {
+    return taoPhanHoiNotesGon({
+      payloadGoc: payload,
+      maMucTieu: maMucTieu || hsCode,
+      chapNum,
+      capDoKhoa: capDo,
+      levelFilter: level,
+      mucLoc,
+      fullUrl: urlFullTheoThamSo({ hsCode, heading, chapNum, level, capDo }),
+      urlMucBase: urlCoBanTheoThamSo({ hsCode, heading, chapNum }),
+      headingFullUrl: urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'HEADING' }),
+      chapterFullUrl: urlFullTheoThamSo({ hsCode, heading, chapNum, level: 'CHAPTER' }),
+      coverageGoc: payload?.coverage || null,
+    });
+  }
+  if (!muonFull) return gioiHanKichThuoc(payload, { hsCode, heading, chapNum, level });
+  return payload;
+}
+
 function danhSachChuongCoSan() {
   const kho = napKho();
   const s = new Set();
@@ -275,7 +301,7 @@ module.exports = function handler(req, res) {
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'notes' })) return;
 
-  const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat, gon, compact } = req.query;
+  const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat, gon, compact, muc } = req.query;
   const capDoParsed = phanGiaiCapDo(capDo);
   if (capDoParsed && !capDoParsed.hopLe) {
     return res.status(400).json({
@@ -283,10 +309,18 @@ module.exports = function handler(req, res) {
       message: `Giá trị capDo "${capDoParsed.khoa}" không hợp lệ. Hỗ trợ: nhom, phan_nhom, nhom_va_phan_nhom, chuong, phan, day_du.`,
     });
   }
+  const mucParsed = phanGiaiMucGon(muc);
+  if (mucParsed && !mucParsed.hopLe) {
+    return res.status(400).json({
+      error: 'INVALID_MUC',
+      message: `Giá trị muc (${mucParsed.khongHopLe.join(', ')}) không hợp lệ. Hỗ trợ: loaiTru, phamVi, dieuKienVao, tieuChi6, dong8, chuGiaiChuongPhan.`,
+    });
+  }
   const levelFilter = String(level || '').trim() || null;
   const muonFull = xinFull(full);
   const batGon = muonGonNotes({ gon, compact, nutLuatParam, kemNutLuat, muonFull });
   const tatNutLuat = muonTatNutLuat(nutLuatParam, kemNutLuat) || batGon;
+  const mucLoc = batGon && mucParsed ? mucParsed.ds : null;
 
   // Hỗ trợ tra trực tiếp 1 nút gốc theo ?id=<nutId>
   if (id && !chapter && !heading && !hs) {
@@ -377,8 +411,7 @@ module.exports = function handler(req, res) {
       ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
       source: 'GIR 5-level chain (kho luật gốc: phan, chuong, nhom, phan-nhom, sen, bieu)',
     };
-    if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode: maMucTieu, heading: headingCode || heading, chapNum });
-    return res.status(200).json(payload);
+    return res.status(200).json(apDungGioiHan(payload, { muonFull, batGon, hsCode: maMucTieu, maMucTieu, heading: headingCode || heading, chapNum, capDo: capDoParsed.khoa, mucLoc }));
   }
 
   const maChoChain = (capDoParsed && capDoParsed.tang === 'all')
@@ -414,15 +447,16 @@ module.exports = function handler(req, res) {
       ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
       source: 'GIR 5-level chain (kho luật gốc: phan, chuong, nhom, phan-nhom, sen, bieu)',
     };
-    if (!muonFull) {
-      payload = gioiHanKichThuoc(payload, {
-        hsCode: maChoChain,
-        heading: headingCode || heading,
-        chapNum,
-        level: levelFilter && levelFilter !== 'all' ? levelFilter : undefined,
-      });
-    }
-    return res.status(200).json(payload);
+    return res.status(200).json(apDungGioiHan(payload, {
+      muonFull,
+      batGon,
+      hsCode: maChoChain,
+      maMucTieu,
+      heading: headingCode || heading,
+      chapNum,
+      level: levelFilter && levelFilter !== 'all' ? levelFilter : undefined,
+      mucLoc,
+    }));
   }
 
   const chapEntry = chapNum ? buildChapterNote(chapNum, { hsCode: maMucTieu, full: muonFull }) : null;
@@ -462,6 +496,5 @@ module.exports = function handler(req, res) {
     ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
     source: chapEntry.sourceDocument || 'Kho luật gốc HS 2022 (chuong.jsonl)',
   };
-  if (!muonFull) payload = gioiHanKichThuoc(payload, { hsCode: maMucTieu, heading: headingCode || heading, chapNum });
-  return res.status(200).json(payload);
+  return res.status(200).json(apDungGioiHan(payload, { muonFull, batGon, hsCode: maMucTieu, maMucTieu, heading: headingCode || heading, chapNum, mucLoc }));
 };
