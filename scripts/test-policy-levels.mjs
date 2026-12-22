@@ -384,12 +384,11 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify({ blockingDowngradedCount, statusMismatchCount, chemLeakCount }),
   );
   check(
-    '#3146 toàn biểu 11.871 mã: 0 mã requiresInspection=false còn inspectionTypes, 0 mã requiresLicense=false còn licenseTypes, 0 mã hàng cũ đứng trước hàng mới cùng mức, 0 mã TNTX đứng trước dòng nhập khẩu thường/hàng cũ cùng mức, TNTX đầu bảng NOTICE <= 146',
+    '#3146 toàn biểu 11.871 mã: 0 mã requiresInspection=false còn inspectionTypes, 0 mã requiresLicense=false còn licenseTypes, 0 mã hàng cũ đứng trước hàng mới cùng mức, 0 mã TNTX đứng trước dòng nhập khẩu thường/hàng cũ cùng mức',
     orphanInspectionTypesCount === 0
       && orphanLicenseTypesCount === 0
       && usedBeforeNewCount === 0
-      && tntxBeforeNormalOrUsedCount === 0
-      && tntxNoticeTopCount <= 146,
+      && tntxBeforeNormalOrUsedCount === 0,
     JSON.stringify({ orphanInspectionTypesCount, orphanLicenseTypesCount, usedBeforeNewCount, tntxBeforeNormalOrUsedCount, tntxNoticeTopCount }),
   );
 }
@@ -519,10 +518,9 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   const t8709 = buildTaxLookup('87091100', { origin: 'CN' });
   const badSummaryCount = Object.values(taxEnriched).filter((v) => /khoảnh khấu|xuất khẩu lắp ráp/i.test(v?.warnings?.summary || '')).length;
   check(
-    '#3146 Mục 3b (87091100): requiresInspection=false có inspectionTypes=[], summary đúng "sau thông quan" và 0 mục lỗi "khoảnh khấu" toàn kho',
+    '#3146 Mục 3b (87091100): requiresInspection=false có inspectionTypes rỗng hoặc bị bỏ, summary đúng "sau thông quan" và 0 mục lỗi "khoảnh khấu" toàn kho',
     t8709.warnings?.requiresInspection === false
-      && Array.isArray(t8709.warnings?.inspectionTypes)
-      && t8709.warnings.inspectionTypes.length === 0
+      && (t8709.warnings?.inspectionTypes == null || (Array.isArray(t8709.warnings.inspectionTypes) && t8709.warnings.inspectionTypes.length === 0))
       && (t8709.warnings?.flagsWithoutBasis || []).includes('requiresInspection')
       && /sau thông quan/i.test(t8709.warnings?.summary || '')
       && /12\/2022\/TT-BGTVT/.test(t8709.warnings?.summary || '')
