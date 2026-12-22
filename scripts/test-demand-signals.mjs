@@ -113,6 +113,11 @@ const md = renderIssue(agg);
 check('issue có nhãn hiệu + ô thiếu + nhãn Trung + trỏ KTCN sang oz-wiki', md.includes('Marc Lichte') && md.includes('8536') && md.includes('插孔间距') && md.includes('oz-wiki-plhq'));
 check('issue không lộ số lượng', !/\b5 lần\b|count/i.test(md));
 
+// Bot chỉ được ghi đè thẻ mang ĐÚNG tên tự động, không phải mọi thẻ có nhãn (#3207 mất thân ngày 22/12/2026).
+const wf = fs.readFileSync(new URL('../.github/workflows/demand-issue.yml', import.meta.url), 'utf8');
+const dongTimThe = wf.split('\n').find((l) => l.includes('NUM=$(gh issue list')) || '';
+check('bot tìm thẻ theo đúng tên, không lấy thẻ mới nhất có nhãn', dongTimThe.includes('select(.title ==') && dongTimThe.includes('$TITLE'), dongTimThe);
+
 fs.rmSync(dataPath('demand-signals.jsonl'), { force: true });
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

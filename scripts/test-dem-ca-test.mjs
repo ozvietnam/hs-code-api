@@ -3,7 +3,10 @@
 // Mỗi ca dựng một log GIẢ rồi đòi bộ đếm kết luận đúng; không chạy npm test thật, không ghi data/.
 import './test-isolate-data.mjs';
 
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
 import { demCaTest, chamLog, dongDanPR } from './dem-ca-test.mjs';
 
 let xanh = 0;
@@ -194,6 +197,55 @@ function ca(ten, dieuKien) {
   const khongTrung = new Set(dsLenh).size === dsLenh.length;
   ca('package.json scripts.test trỏ tới node scripts/chay-danh-sach-test.mjs', chuoiTest === 'node scripts/chay-danh-sach-test.mjs');
   ca('scripts/danh-sach-test.txt: >= 230 lệnh, không gộp `&&`, không trùng dòng', dsLenh.length >= 230 && khongNoi && khongTrung);
+}
+
+// 16) #3217: log gộp nhiều bộ có `EXIT!=0` ở giữa → `--nhieu-bo` PHẢI bắt ĐỎ; giữ hành vi một lệnh (log nối lần chạy cũ).
+{
+  const logNhieuBoLoiGiua = [
+    'PASS a',
+    '',
+    '1 passed, 0 failed',
+    'EXIT=1',
+    'PASS b',
+    '',
+    '1 passed, 0 failed',
+    'EXIT=0',
+  ].join('\n');
+  const soNhieuBoLoi = demCaTest(logNhieuBoLoiGiua);
+  const chamMacDinh = chamLog(soNhieuBoLoi);
+  const chamNhieuBo = chamLog(soNhieuBoLoi, { nhieuBo: true });
+  ca('ca ngược (log một lệnh nối lại lần chạy cũ EXIT=1 rồi EXIT=0): mặc định vẫn XANH', chamMacDinh.xanh === true && soNhieuBoLoi.exit === 0);
+  ca('--nhieu-bo: phát hiện EXIT=1 ở giữa log nhiều bộ và chấm ĐỎ', chamNhieuBo.xanh === false);
+  ca('--nhieu-bo: dongDanPR không in sai EXIT=0 khi có khối EXIT=1', !/\bEXIT=0\b/.test(dongDanPR(soNhieuBoLoi, { nhieuBo: true })));
+
+  const logNhieuBoXanh = ['PASS a', '1 passed, 0 failed', 'EXIT=0', 'PASS b', '1 passed, 0 failed', 'EXIT=0'].join('\n');
+  ca('--nhieu-bo: nhiều khối đều EXIT=0 thì chấm XANH', chamLog(demCaTest(logNhieuBoXanh), { nhieuBo: true }).xanh === true);
+
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'test-dem-ca-'));
+  try {
+    const tepLoiGiua = path.join(tmpDir, 'nhieu-bo-loi.log');
+    writeFileSync(tepLoiGiua, `${logNhieuBoLoiGiua}\n`, 'utf8');
+    let cliExit = 0;
+    let cliOut = '';
+    try {
+      cliOut = execFileSync(process.execPath, ['scripts/dem-ca-test.mjs', tepLoiGiua, '--nhieu-bo'], {
+        cwd: new URL('..', import.meta.url),
+        encoding: 'utf8',
+      });
+    } catch (e) {
+      cliExit = typeof e.status === 'number' ? e.status : 1;
+      cliOut = `${e.stdout || ''}${e.stderr || ''}`;
+    }
+    ca('CLI --nhieu-bo: thoát 1 (ĐỎ) trên log tái hiện #3217', cliExit === 1 && /ĐỎ/.test(cliOut));
+
+    const cliMacDinhOut = execFileSync(process.execPath, ['scripts/dem-ca-test.mjs', tepLoiGiua], {
+      cwd: new URL('..', import.meta.url),
+      encoding: 'utf8',
+    });
+    ca('CLI mặc định: giữ exit 0 cho log nối 1 lệnh và in cảnh báo --nhieu-bo', /XANH/.test(cliMacDinhOut) && /--nhieu-bo/.test(cliMacDinhOut));
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 console.log(`\n${xanh} passed, ${do_} failed`);

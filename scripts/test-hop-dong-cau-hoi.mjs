@@ -614,5 +614,63 @@ check('thongSoKhach: bỏ tenHangZh khỏi chuỗi thông số và hiển thị 
   check('chịu tải ReDoS: 40.000 từ lặp chạy dưới 2 giây', ms < 2000 && k1 === null && k2 === null, `${ms} ms, k1=${k1}, k2=${k2}`);
 }
 
+// ── #2956 M1 (ca f33a7da8): tách kích thước gộp A x B [x C] mm/cm/m → lọc chieuRong/chieuDai/chieuCao & missingStructured.dimensions ──
+{
+  const outTui = {
+    results: [{ hs: '39232910', duKien: true }],
+    status: 'NEED_FACTS',
+    missingStructured: [
+      { key: 'polymerType', labelVi: 'Loại polyme' },
+      { key: 'dimensions', labelVi: 'Kích thước' },
+    ],
+    dossier: { product: { nameVi: 'Túi đa lớp', dimensions: '' } },
+    nextAction: {
+      type: 'ASK_USER',
+      questions: [
+        { attribute: null, loai: 'DONG_8', khoa: 'chieuRong', phanNhom: ['392329'], questionVi: 'Chiều rộng túi có từ 315 mm trở lên không?', canCu: 'so-tay', nguon: 'nhom3923.nhom', trich: 'Chiều rộng từ 315 mm trở lên' },
+        { attribute: null, loai: 'DONG_8', khoa: 'chieuDai', phanNhom: ['392329'], questionVi: 'Chiều dài túi có từ 410 mm trở lên không?', canCu: 'so-tay', nguon: 'nhom3923.nhom', trich: 'Chiều dài từ 410 mm trở lên' },
+        { attribute: null, loai: 'DONG_8', khoa: 'napDemKin', phanNhom: ['392329'], questionVi: 'Túi có gắn nắp đệm kín không?', canCu: 'so-tay', nguon: 'nhom3923.nhom', trich: 'Gắn với nắp đệm kín' },
+      ],
+    },
+  };
+  const r2956 = ganHopDongCauHoi(outTui, { body: { tenHang: 'Túi đa lớp', thongSo: { kichThuoc: '1300 x 750 mm' } } });
+  check('#2956 M1 dương tính 2 chiều: thongSo.kichThuoc="1300 x 750 mm" lọc sạch chieuRong & chieuDai + gỡ dimensions khỏi missingStructured, giữ napDemKin',
+    r2956.nextAction.questions.length === 1
+    && r2956.nextAction.questions[0].khoa === 'napDemKin'
+    && !r2956.missingStructured.some((m) => m.key === 'dimensions')
+    && r2956.dossier.product.dimensions === '1300 x 750 mm',
+    { qs: r2956.nextAction.questions.map((q) => q.khoa), ms: r2956.missingStructured, dim: r2956.dossier.product.dimensions });
+
+  const out3D = {
+    results: [{ hs: '39232910', duKien: true }],
+    status: 'NEED_FACTS',
+    nextAction: {
+      type: 'ASK_USER',
+      questions: [
+        { attribute: null, loai: 'DONG_8', khoa: 'chieuDai', phanNhom: ['392329'], questionVi: 'Chiều dài?', canCu: 'so-tay', nguon: 'x', trich: 'y' },
+        { attribute: null, loai: 'DONG_8', khoa: 'chieuRong', phanNhom: ['392329'], questionVi: 'Chiều rộng?', canCu: 'so-tay', nguon: 'x', trich: 'y' },
+        { attribute: null, loai: 'DONG_8', khoa: 'chieuCao', phanNhom: ['392329'], questionVi: 'Chiều cao?', canCu: 'so-tay', nguon: 'x', trich: 'y' },
+        { attribute: null, loai: 'DONG_8', khoa: 'chieuDay', phanNhom: ['392329'], questionVi: 'Chiều dày?', canCu: 'so-tay', nguon: 'x', trich: 'y' },
+        { attribute: null, loai: 'DONG_8', khoa: 'napDemKin', phanNhom: ['392329'], questionVi: 'Nắp đệm kín?', canCu: 'so-tay', nguon: 'x', trich: 'y' },
+      ],
+    },
+  };
+  const r3D = ganHopDongCauHoi(out3D, { attrs: { kichThuoc: '120 x 80 x 50 cm' } });
+  check('#2956 M1 dương tính 3 chiều: "120 x 80 x 50 cm" lọc cả chieuDai/chieuRong/chieuCao/chieuDay, giữ napDemKin',
+    r3D.nextAction.questions.length === 1 && r3D.nextAction.questions[0].khoa === 'napDemKin',
+    r3D.nextAction.questions.map((q) => q.khoa));
+
+  const rThieu = ganHopDongCauHoi(outTui, { attrs: { tenHang: 'Túi đa lớp', kichThuoc: 'chưa rõ' } });
+  check('#2956 M1 ca ngược: thiếu kích thước hoặc "chưa rõ" vẫn hỏi đủ chieuRong/chieuDai và giữ missingStructured.dimensions',
+    rThieu.nextAction.questions.length === 3 && rThieu.missingStructured.some((m) => m.key === 'dimensions'),
+    { qs: rThieu.nextAction.questions.map((q) => q.khoa), ms: rThieu.missingStructured });
+
+  const outRongQ = { ...outTui, nextAction: { type: 'ASK_USER', questions: [] } };
+  const rRongQ = ganHopDongCauHoi(outRongQ, { body: { tenHang: 'Túi đa lớp', thongSo: { kichThuoc: '1300 x 750 mm' } } });
+  check('#2956 M1 questions rỗng: vẫn gỡ dimensions khỏi missingStructured khi thongSo.kichThuoc hợp lệ',
+    !rRongQ.missingStructured.some((m) => m.key === 'dimensions') && rRongQ.missingStructured.some((m) => m.key === 'polymerType'),
+    rRongQ.missingStructured);
+}
+
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
