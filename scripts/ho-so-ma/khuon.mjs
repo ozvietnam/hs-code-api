@@ -788,6 +788,24 @@ export function kiemTepDocMotLan(tuongDoi, noiDung) {
   return { loi: [`${norm}: tệp lạ trong ${THU_MUC_DOC_MOT_LAN}/${chuong}/ (chỉ chuong.json, <nhóm>.json, diem-mo-ho.jsonl, dieu-kien.jsonl, bang-anh-em.jsonl, ten-khac.jsonl)`], soBanGhi: 0 };
 }
 
+/**
+ * Kiểm một tệp trên đĩa, nhớ kết quả trong tiến trình. Cổng chạy theo từng chương nhưng lần nào cũng kiểm cả kho, nên một lượt test kiểm lại
+ * hơn nghìn tệp gần trăm lần. Khoá nhớ gồm số hiệu tệp, giờ sửa tới nano giây và cỡ: tệp bị ghi lại là kiểm lại.
+ */
+const NHO_TEP = new Map(); // hàm kiểm → (đường dẫn → kết quả)
+export function kiemCoNho(duong, tuongDoi, kiem) {
+  if (!NHO_TEP.has(kiem)) NHO_TEP.set(kiem, new Map());
+  const nho = NHO_TEP.get(kiem);
+  const st = fs.statSync(duong, { bigint: true });
+  const khoa = `${st.ino}|${st.mtimeNs}|${st.ctimeNs}|${st.size}|${tuongDoi}`;
+  const cu = nho.get(duong);
+  if (cu && cu.khoa === khoa) return cu.kq;
+  const kq = kiem(tuongDoi, fs.readFileSync(duong, 'utf8'));
+  for (const x of [...(kq.banGhi || []), ...(kq.bangAnhEm || [])]) for (const v of Object.values(x)) if (v && typeof v === 'object') Object.freeze(v);
+  nho.set(duong, { khoa, kq });
+  return kq;
+}
+
 /** Kiểm toàn bộ thư mục data/ho-so-ma/doc-mot-lan/ (M-82, ADR-0011). Không bỏ qua im lặng. */
 export function kiemThuMucDocMotLan(gocDocMotLan) {
   const loi = []; let soTep = 0; let soBanGhiDocMotLan = 0;
@@ -805,7 +823,7 @@ export function kiemThuMucDocMotLan(gocDocMotLan) {
         continue;
       }
       soTep += 1;
-      const r = kiemTepDocMotLan(tuongDoi, fs.readFileSync(path.join(tmCh, f.name), 'utf8'));
+      const r = kiemCoNho(path.join(tmCh, f.name), tuongDoi, kiemTepDocMotLan);
       loi.push(...r.loi);
       soBanGhiDocMotLan += r.soBanGhi;
     }
@@ -915,8 +933,11 @@ export function kiemKhoHoSo(goc = G.HO_SO_MAC_DINH) {
     }
     for (const f of fs.readdirSync(path.join(goc, tm)).sort()) {
       soTep += 1;
-      const r = kiemTep(`${tm}/${f}`, fs.readFileSync(path.join(goc, tm, f), 'utf8'));
-      loi.push(...r.loi); banGhi.push(...r.banGhi); bangAnhEm.push(...r.bangAnhEm);
+      const r = kiemCoNho(path.join(goc, tm, f), `${tm}/${f}`, kiemTep);
+      loi.push(...r.loi);
+      // Bên gọi gắn thêm trường (_hong…) vào bản ghi, nên mỗi lượt trả bản sao, không trả bản đang nhớ.
+      for (const x of r.banGhi) banGhi.push({ ...x });
+      for (const x of r.bangAnhEm) bangAnhEm.push({ ...x });
     }
   }
   const daThay = new Map();
