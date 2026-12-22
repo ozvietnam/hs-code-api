@@ -121,6 +121,10 @@
       "descriptionVi": "Nhật ký lỗi",
       "builtBy": "lib/error-monitor.js"
     },
+    "explanatory-notes.json": {
+      "kind": "DERIVED",
+      "descriptionVi": "Một đoạn chữ 'bao gồm' tiếng Việt cho mỗi nhóm 4 số (815 nhóm), rút từ bao_gom_index.json của kho cũ; bản trước nhân đoạn này ra 8.203 mã 8 số. AI chưa kiểm: chỉ lib/tim-cgct.js dùng để xếp hạng nhóm ứng viên, không trả ra phản hồi (#3228)"
+    },
     "feedback.jsonl": {
       "kind": "RUNTIME_LOG",
       "descriptionVi": "Feedback giám đốc (trống — production chưa có kho lưu bền)",

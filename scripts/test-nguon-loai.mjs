@@ -10,14 +10,14 @@ let passed = 0; let failed = 0;
 const assert = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ` ${JSON.stringify(extra).slice(0, 300)}`}`); if (ok) passed += 1; else failed += 1; };
 
 assert('5 nhãn mục + nhãn gộp DA_KIEM có mô tả', ['NGUYEN_VAN', 'MAY_SUY', 'AI_DA_KIEM', 'NGUOI_DUYET', 'AI_CHUA_KIEM', 'DA_KIEM'].every((k) => typeof N.NHAN[k] === 'string'));
-assert('loai-khac-index + hs-context + tax-enriched → AI_CHUA_KIEM', ['loai-khac-index.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
+assert('explanatory-notes + loai-khac-index + hs-context + tax-enriched → AI_CHUA_KIEM', ['explanatory-notes.json', 'loai-khac-index.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
 assert('nguyên văn: tax, chú giải, SEN, TB-TCHQ, WCO; đã kiểm: so-tay/*, conflicts, decision-tables; tệp lạ → null (không đoán)',
   ['tax.json', 'chu-giai-heading.json', 'sen-2022.json', 'precedents.json', 'wco-op/opinions.json'].every((f) => N.nhanCuaTep(f) === 'NGUYEN_VAN')
   && N.nhanCuaTep('data/so-tay/8504.json') === 'DA_KIEM' && N.nhanCuaTep('conflicts.json') === 'DA_KIEM' && N.nhanCuaTep('decision-tables/8504.json') === 'DA_KIEM' && N.nhanCuaTep('gi-do.json') === null);
 assert('duocTrich: chỉ AI_CHUA_KIEM bị cấm; thiếu nhãn (mục cũ đã qua máy kiểm) được', N.duocTrich('AI_CHUA_KIEM') === false && N.duocTrich(undefined) === true && N.duocTrich('AI_DA_KIEM') === true && N.duocTrich('MAY_SUY') === true);
 
 // Mọi nơi tệp AI lộ ra phản hồi đều mang nhãn
-// #3228: explanatory-notes.json (91,7 phần trăm trùng lặp, 128 mã sai chữ) đã xoá; ba đường phân loại không được trả lại trường explanatoryNote.
+// #3228: explanatory-notes.json thu còn một đoạn mỗi nhóm, chỉ giúp xếp hạng tìm nhóm; ba đường phân loại không được trả lại trường explanatoryNote.
 assert('không còn explanatoryNote ở classify/suggest/engine-loop', ['lib/classify.js', 'lib/suggest-core.js', 'lib/engine-loop.js'].every((f) => !/explanatoryNote|explanatory-notes/.test(require('node:fs').readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))));
 const chain = require('../lib/gir-notes.js').buildNoteChain('85044090');
 const nat = chain.find((n) => n.level === 'NATIONAL');

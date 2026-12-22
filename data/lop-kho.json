@@ -255,6 +255,12 @@
       "moTa": "Nhật ký lỗi runtime hệ thống."
     },
     {
+      "duongDan": "data/explanatory-notes.json",
+      "lop": "BO_TRO",
+      "aiDoc": ["lib/tim-cgct.js", "lib/nguon-loai.js"],
+      "moTa": "Một đoạn chữ cho mỗi nhóm 4 số (câu cụt, AI chưa kiểm); chỉ góp hạng khi tìm nhóm ứng viên, không trả ra phản hồi."
+    },
+    {
       "duongDan": "data/feedback.jsonl",
       "lop": "THUC_TE",
       "aiDoc": ["lib/admin-overview.js", "lib/feedback-store.js", "lib/learned-corrections.js", "lib/ml-log.js"],
