@@ -19,6 +19,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dungChiMucE5 } from './dung-chi-muc-e5.mjs';
+import { buVet, TEP_SOAT } from './soat-loai-tru.mjs';
 
 const require = createRequire(import.meta.url);
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -787,6 +788,12 @@ for (const tt of thiTruong) {
 // ---------- 8. hiệu lực, dấu nạp, sắp xếp, ghi ----------
 const lucCacNguon = [...GPU.values(), ...KQ.values()].map((o) => luocLuc(o.luc)).filter(Boolean).sort();
 const LUC = LUC_EP || lucCacNguon[lucCacNguon.length - 1] || null;
+// Mục hai mô hình đã đọc hết câu loại trừ và dòng anh em, không thấy câu nào chặn (scripts/tri-thuc/soat-loai-tru.mjs): bù vết cho đủ bậc.
+const SOAT = new Map(fs.existsSync(TEP_SOAT) ? fs.readFileSync(TEP_SOAT, 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d)).map((x) => [x.id, x]) : []);
+const chotDaSoat = (tt) => {
+  const s = tt.chot && SOAT.get(tt.id);
+  return s && s.ma === tt.chot.ma ? { ...tt.chot, vet: buVet(tt.chot, s), soat: { soCau: s.soCau, soAnhEm: s.soAnhEm, boi: s.boi } } : tt.chot;
+};
 const banGhi = tatCa.map((tt) => {
   const nutDung = new Set([tt.nguon, ...tt.thuoc.map((t) => t.nut), ...[...tt.dinhNghia, ...tt.thuoc.map((t) => t.cau)].map((c) => K.cau.get(c)?.nut)].filter(Boolean));
   const nguonSha = crypto.createHash('sha256').update(JSON.stringify([...nutDung].sort().map((n) => [n, K.van.get(n) ?? null]))).digest('hex').slice(0, 16);
@@ -794,7 +801,7 @@ const banGhi = tatCa.map((tt) => {
   const r = {
     id: tt.id, ten: tt.ten, ngon: tt.ngon, nguon: tt.nguon, quyTacTen: tt.quyTacTen,
     dinhNghia: tt.dinhNghia, thuoc: tt.thuoc, tenKhac: tt.tenKhac,
-    chot: tt.chot,
+    chot: chotDaSoat(tt),
   };
   if (tt.chotBiLoai) r.chotBiLoai = tt.chotBiLoai;
   if (tt.lechCungMuc) r.lechCungMuc = tt.lechCungMuc;
