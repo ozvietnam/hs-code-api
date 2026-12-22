@@ -112,8 +112,24 @@ check('4b. Khoa hoi quy 85198179 (doi xung OZV-1592) va ca cai thien 96011090', 
   assert.equal(r9601.ketQua, 'LOAI_KHAC', JSON.stringify(r9601));
   assert.equal(r9601.hs, '96011090', JSON.stringify(r9601));
 
+  const p4408 = 'Tấm gỗ để làm lớp mặt (kể cả những tấm thu được bằng cách lạng gỗ ghép), để làm gỗ dán hoặc để làm gỗ ghép tương tự khác và gỗ khác, đã được xẻ dọc, lạng hoặc bóc tách, đã hoặc chưa bào, chà nhám, ghép hoặc nối đầu, có độ dày không quá 6 mm. - Loại khác, không dùng trong Làm lớp mặt, không dùng trong face veneer sheets';
+  const r4408 = st.chotDong8({ hs: '440890', productText: p4408 });
+  assert.equal(r4408.ketQua, 'LOAI_KHAC', JSON.stringify(r4408));
+  assert.equal(r4408.hs, '44089090', JSON.stringify(r4408));
+
   // Phu dinh sat truc tiep van thang khang dinh cu (vd khach tu dinh chinh "noi com dien, khong phai noi com dien")
   assert.equal(DK.khopCumTrongChu('nồi cơm điện, không phải nồi cơm điện', 'nồi cơm điện')?.trangThai, 'PHU_DINH');
+});
+
+check('4c. Khoa P1 RE_PHU_TRUC_TIEP: khong tran tu ghep ("khong gi", "khong khi", "khong day")', () => {
+  const res = DTL.docTraLoiBoSung({
+    tenHang: 'Bép hàn | Bổ sung: Bộ phận bằng thép không gỉ của máy hàn sóng.',
+    top6: '851590',
+  });
+  assert.equal(res.traLoiDong.get('85159021')?.ketQua, 'CO', JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(DTL.khopMenhDe('máy lọc không khí dùng cho máy hàn linh kiện trên tấm mạch in', 'tấm mạch in'), 'KHANG_DINH');
+  assert.equal(DTL.khopMenhDe('bộ phận loại không dây dùng cho máy hàn sóng', 'máy hàn sóng'), 'KHANG_DINH');
+  assert.equal(DTL.khopMenhDe('đã hoặc chưa gia công tấm mạch in', 'tấm mạch in'), 'KHANG_DINH');
 });
 
 check('5a. docTraLoiBoSung doc khoa 7 so la_8515902 tu cau tra loi dai va lan truyen xuong 85159021/85159029', () => {
@@ -177,6 +193,20 @@ check('5e. dongConLaiCuaPn6 ton trong loai tru nut 7 so tu Map truc tiep', () =>
   });
   assert.equal(r.conSong.some((d) => d.hs === '85159021'), false);
   assert.equal(r.conSong.some((d) => d.hs === '85159010'), true);
+});
+
+check('5f. P2: dinh chinh nut 7 so tu KHONG sang CO xoa tuNutCha khoi traLoiDong va khoaDaTraLoi', () => {
+  const res = DTL.docTraLoiBoSung({
+    tenHang: 'Bép hàn | Bổ sung: Không phải bộ phận máy hàn linh kiện trên tấm mạch in. | Bổ sung: Là bộ phận máy hàn linh kiện trên tấm mạch in.',
+    top6: '851590',
+  });
+  assert.equal(res.traLoiDong.get('8515902')?.ketQua, 'CO', JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(res.traLoiDong.has('85159021'), false, JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(res.traLoiDong.has('85159029'), false, JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(res.khoaDaTraLoi.has('la_85159021'), false);
+  assert.equal(res.khoaDaTraLoi.has('la_85159029'), false);
+  assert.equal(res.khoaDaTraLoi.has('laDong:85159021'), false);
+  assert.equal(res.khoaDaTraLoi.has('laDong:85159029'), false);
 });
 
 check('6. ReDoS: 40.000 token lap chay < 500 ms', () => {
