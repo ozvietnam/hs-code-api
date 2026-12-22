@@ -274,5 +274,15 @@ check('không file nào trong thư mục data tạm chứa mô tả hàng của 
   check('#475-3 khử trùng theo squash', src.includes('#475-3') && src.includes('squash'));
 }
 
+// #3233: mô hình viết thêm "Kính gửi" trong thân bài thì công văn vẫn chỉ có một nơi nhận.
+{
+  const { khungVanBan } = dd._internal;
+  const than = 'Kính gửi: Chi cục Hải quan cửa khẩu\n\nĐơn vị xin giải trình như sau.\n**Kính gửi:** Quý cơ quan\nMặt hàng là giày thể thao.';
+  const vb = khungVanBan('Giải trình', than, { maKhai: '64041190' });
+  check('#3233 văn bản chỉ còn một dòng "Kính gửi", giữ đủ nội dung', (vb.match(/Kính gửi/g) || []).length === 1 && vb.includes('Đơn vị xin giải trình') && vb.includes('Mặt hàng là giày thể thao.'), vb);
+  const giua = khungVanBan('Giải trình', 'Công văn ngày 01/12 có dòng kính gửi Chi cục, nay bổ sung.', { maKhai: '64041190' });
+  check('#3233 CA NGƯỢC: "kính gửi" nằm giữa câu thì giữ nguyên câu', giua.includes('có dòng kính gửi Chi cục, nay bổ sung.'), giua);
+}
+
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);

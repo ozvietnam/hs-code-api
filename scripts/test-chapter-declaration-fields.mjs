@@ -341,5 +341,23 @@ assert('chương 64: nhãn upperMaterial là "mũ giày (phần trên)", không 
   );
 }
 
+// #3233: chữ khớp chỉ là nhãn thì phải lấy giá trị đứng sau nhãn.
+{
+  const { createRequire: taoRequire } = await import('node:module');
+  const req = taoRequire(import.meta.url);
+  const { phatHienTruong, nguonChu } = req('../lib/truong-dac-thu.js');
+  const { getDeclarationFieldSpec } = req('../lib/compliance-data.js');
+  const doc = (hs, tenHang) => {
+    const s = getDeclarationFieldSpec(hs); const d = { tenHang }; const c = nguonChu(d, {});
+    return Object.fromEntries([...s.required, ...s.recommended].map((f) => [f.key, phatHienTruong(f, d, {}, c)]).filter(([, r]) => r.co).map(([k, r]) => [k, r.giaTri]));
+  };
+  const a = doc('64041190', 'Giày thể thao nam, mũ giày bằng vải dệt, đế ngoài bằng cao su');
+  assert('#3233 giày: đọc "vải dệt", "cao su", không đọc "mũ giày", "đế"', a.upperMaterial === 'vải dệt' && a.soleMaterial === 'cao su', JSON.stringify(a));
+  const b = doc('64035990', 'Giày da nữ, mũ giày da bò đế cao su, cỡ 38');
+  assert('#3233 giày viết liền không dấu phẩy: "da bò", "cao su", "cỡ 38"', b.upperMaterial === 'da bò' && b.soleMaterial === 'cao su' && /38/.test(b.size || ''), JSON.stringify(b));
+  const c = doc('64041190', 'Giày nam có đế, có lót');
+  assert('#3233 CA NGƯỢC: chữ "có" không phải cỡ giày; đế không ghi chất liệu thì không bịa giá trị', !('size' in c) && !c.soleMaterial, JSON.stringify(c));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -912,5 +912,21 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     `${bench4kMs} ms`);
 }
 
+// #3233 S7, S8: thông số nói lại một vế của thành phần không chiếm chỗ của công dụng; gửi sai tên trường thì báo rõ.
+{
+  const { createRequire: taoRequire } = await import('node:module');
+  const req = taoRequire(import.meta.url);
+  const { composeWithMeta } = req('../lib/describe-compose.js');
+  const phanTram = String.fromCharCode(37);
+  const giay = { tenHang: 'Giày thể thao nam mũ vải dệt đế cao su', xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: `Mới 100${phanTram}`, thanhPhanCauTao: 'Mũ giày vải dệt, đế ngoài cao su', congDung: 'Đi chạy bộ, tập thể thao' };
+  const r = composeWithMeta({ ...giay, thongSoKyThuat: ['mũ giày bằng vải dệt', 'đế ngoài bằng cao su'] });
+  check('#3233 mô tả giày: còn công dụng, không lặp chất liệu, trong 200 ký tự', r.text.includes('chạy bộ') && !r.text.includes('thông số') && r.length <= 200 && r.dropped.length === 0, r.text);
+  const r2 = composeWithMeta({ ...giay, thongSoKyThuat: ['đế ngoài bằng cao su dày 3 cm', 'mũ giày không bằng vải dệt'] });
+  check('#3233 CA NGƯỢC: thông số có số hoặc có phủ định thì giữ', r2.fullText.includes('dày 3 cm') && r2.fullText.includes('không bằng vải dệt'), r2.fullText);
+  const { describeProductCu } = req('../lib/describe-core.js');
+  const sai = await describeProductCu({ hsCode: '64041190', description: 'Giày thể thao nam' });
+  check('#3233 S8: chỉ gửi trường lạ thì 400 và nêu đúng tên trường', sai.status === 400 && sai.json.error === 'SAI_TEN_TRUONG' && sai.json.truongKhongNhan[0] === 'description' && sai.json.chiTiet[0].includes('productName'), JSON.stringify(sai.json));
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
