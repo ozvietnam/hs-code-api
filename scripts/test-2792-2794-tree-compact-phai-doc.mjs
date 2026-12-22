@@ -499,4 +499,57 @@ kiem(
   cgc8709.muc.length > 0 && cgc8709.muc.every((m) => m.nguon === undefined),
 );
 
+// ── 8. Issue #3146 (chặn gộp): quét đủ mọi nút bieu 4/6/8 số — thêm nguon không bao giờ làm rơi oan sang gomKhaiQuat ──
+const sumMucTrinhTu = (p) => p.trinhTu.reduce((s, b) => s + b.muc.length, 0);
+const coGomKhaiQuat = (p) => p.trinhTu.some((b) => b.muc.some((m) => Array.isArray(m.gom)));
+for (const [ma, expectedMuc] of [['3917', 272], ['5001', 337], ['8708', 268]]) {
+  const p = phaiDoc(ma);
+  const bytes = Buffer.byteLength(JSON.stringify(p), 'utf8');
+  kiem(
+    `#3146 phaiDoc(${ma}) lùi về dạng cũ không gộp khi thêm nguon vượt trần: giữ đủ ${expectedMuc} mục (${sumMucTrinhTu(p)}), không gomKhaiQuat, <= TRAN_BYTES (${bytes} B)`,
+    p.cheDo === 'TOM_GON'
+      && !coGomKhaiQuat(p)
+      && sumMucTrinhTu(p) === expectedMuc
+      && bytes <= TRAN_BYTES,
+  );
+}
+
+const bieuAllIds = fs.readFileSync(path.resolve('data/luat-goc/bieu.jsonl'), 'utf8')
+  .trim()
+  .split('\n')
+  .map((line) => JSON.parse(line).id)
+  .filter((id) => /^bieu:\d{4,8}$/.test(id));
+const giuIdsCh39 = new Set(['chuong:39:kq:6', 'chuong:39:kq:7', 'chuong:39:kq:8', 'chuong:39:kq:9']);
+let soNutGomOanDoNguon = 0;
+let soNutMatMuc = 0;
+let soNutCoNguon = 0;
+const mauLoi = [];
+for (const id of bieuAllIds) {
+  const p = phaiDoc(id);
+  const coNguonKhacTen = p.trinhTu.some((b) => b.buoc !== 'TEN' && (b.nguonMacDinh || b.muc.some((m) => m.nguon !== undefined)));
+  if (coNguonKhacTen) soNutCoNguon += 1;
+  if (coGomKhaiQuat(p)) {
+    // Mọi nút bị gomKhaiQuat phải đã không còn nguon bổ sung VÀ bản boNguon tự nó đã vượt TRAN_BYTES
+    if (coNguonKhacTen) {
+      soNutGomOanDoNguon += 1;
+      if (mauLoi.length < 5) mauLoi.push({ id, lyDo: 'gomKhaiQuat-con-nguon' });
+    } else {
+      const pDayDu = phaiDoc(id, { dayDu: true });
+      const giuIds = pDayDu.chuong === '39' && p.trinhTu.some((b) => b.muc.some((m) => m.giuNguyenVanQuyetDinh))
+        ? giuIdsCh39
+        : new Set();
+      const banCu = phaiDocMod.apDungCheDoTomGon(pDayDu, 120, giuIds, { boNguon: true });
+      if (Buffer.byteLength(JSON.stringify(banCu), 'utf8') <= TRAN_BYTES) {
+        soNutMatMuc += 1;
+        if (mauLoi.length < 5) mauLoi.push({ id, lyDo: 'boNguon-van-duoi-tran' });
+      }
+    }
+  }
+}
+kiem(
+  `#3146 quét đủ toàn đồ thị (${bieuAllIds.length} nút bieu 4/6/8 số): 0 nút rơi gomKhaiQuat oan do nguon, 0 nút ít mục hơn dạng cũ (${soNutCoNguon} nút giữ được nguon)`,
+  bieuAllIds.length >= 13000 && soNutGomOanDoNguon === 0 && soNutMatMuc === 0 && soNutCoNguon > 0,
+  JSON.stringify({ total: bieuAllIds.length, soNutGomOanDoNguon, soNutMatMuc, soNutCoNguon, mauLoi }),
+);
+
 xong();
