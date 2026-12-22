@@ -25,7 +25,7 @@ assert('/api/notes chuỗi chú giải (M-21): toàn bộ 5 tầng từ kho lu�
 const lb = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: '85044090' }).cacBuoc[1].taiLieu[0];
 assert('canCuPhapLy 6.1.a dựa nguyên văn chú giải nhóm (chu-giai-heading#nhom), nêu nhóm + toàn văn', lb.id === '6.1.a' && lb.trangThai === 'CO_NOI_DUNG' && lb.nhom === '8504' && lb.toanVan === true, lb);
 const lb9 = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: '98010000' }).cacBuoc[1].taiLieu[0];
-assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU_LIEU_CHO_MA_NAY', lb9.trangThai === 'KHONG_CO_DU_LIEU_CHO_MA_NAY', lb9);
+assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU_LIEU_CHO_MA_NAY dù explanatory-notes có thể có chữ', lb9.trangThai === 'KHONG_CO_DU_LIEU_CHO_MA_NAY', lb9);
 // #560: scopeVi/excludesVi của breadcrumb lấy từ hs-context (AI_CHUA_KIEM) → /api/tax và /api/search phải kèm nhãn.
 {
   const kiemNhan = (b, ten) => {
