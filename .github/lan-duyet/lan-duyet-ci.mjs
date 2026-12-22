@@ -7,13 +7,10 @@
  * mọi thao tác ghi bình luận PR đi qua stdin (--input -) và xử lý chuỗi chạy tuyến tính O(N) chống ReDoS.
  */
 import fs from 'node:fs';
-import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { phanLan } from '../../scripts/lan-duyet.mjs';
 
-const THU_MUC = path.dirname(fileURLToPath(import.meta.url));
-const GOC = path.resolve(THU_MUC, '../..');
 const TEP_BANG_CO = 'data/luat/bang-co.json';
 
 export const NGU_CANH = 'lan-duyet';
@@ -306,15 +303,22 @@ const gh = (args, input) => execFileSync('gh', args, {
 const dsJson = (duongDan, jq, ghFn = gh) => ghFn(['api', '--paginate', duongDan, '--jq', `.[] | ${jq} | @json`])
   .split('\n').filter(Boolean).map((x) => JSON.parse(x));
 
-function docBangCoTrenMain() {
+/** Tìm commit gốc chung (merge-base) giữa nhánh đích và commit đầu nhánh PR; trả undefined nếu lỗi để fail-closed. */
+export function docMergeBaseSha(repo, baseRef, sha, ghFn = gh) {
+  const head = String(sha || '').trim();
+  const base = String(baseRef || '').trim();
+  if (base !== 'main' || !/^[0-9a-f]{40}$/i.test(head)) return undefined;
   try {
-    return JSON.parse(fs.readFileSync(path.join(GOC, TEP_BANG_CO), 'utf8'));
+    const out = ghFn(['api', `repos/${repo}/compare/${base}...${head}?per_page=1`, '--jq', '.merge_base_commit.sha']);
+    const mergeBase = String(out || '').trim();
+    return /^[0-9a-f]{40}$/i.test(mergeBase) ? mergeBase : undefined;
   } catch {
     return undefined;
   }
 }
 
 function docBangCoTrenPr(repo, sha, ghFn = gh) {
+  if (!/^[0-9a-f]{40}$/i.test(String(sha || '').trim())) return undefined;
   try {
     const base64 = ghFn(['api', `repos/${repo}/contents/${TEP_BANG_CO}?ref=${sha}`, '--jq', '.content']);
     return JSON.parse(Buffer.from(base64.replace(/\s+/g, ''), 'base64').toString('utf8'));
@@ -324,7 +328,7 @@ function docBangCoTrenPr(repo, sha, ghFn = gh) {
 }
 
 export function xuLyPr(repo, so, tuyChon = {}) {
-  const { ghFn = gh, docBangCoMainFn = docBangCoTrenMain } = tuyChon;
+  const { ghFn = gh, docBangCoGocFn, docBangCoMainFn } = tuyChon;
   const pr = JSON.parse(ghFn(['api', `repos/${repo}/pulls/${so}`, '--jq', '{state, base: .base.ref, sha: .head.sha, soTep: .changed_files, body: .body}']));
   if (pr.state !== 'open' || pr.base !== 'main') return null;
 
@@ -335,7 +339,14 @@ export function xuLyPr(repo, so, tuyChon = {}) {
   let bangCoTruoc;
   let bangCoSau;
   if (Array.isArray(tep) && tep.includes(TEP_BANG_CO)) {
-    bangCoTruoc = docBangCoMainFn();
+    if (typeof docBangCoGocFn === 'function') {
+      bangCoTruoc = docBangCoGocFn(repo, pr.base, pr.sha, ghFn);
+    } else if (typeof docBangCoMainFn === 'function') {
+      bangCoTruoc = docBangCoMainFn();
+    } else {
+      const mergeBaseSha = docMergeBaseSha(repo, pr.base, pr.sha, ghFn);
+      bangCoTruoc = mergeBaseSha ? docBangCoTrenPr(repo, mergeBaseSha, ghFn) : undefined;
+    }
     bangCoSau = docBangCoTrenPr(repo, pr.sha, ghFn);
   }
 

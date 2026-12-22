@@ -2,7 +2,8 @@
 // Không mạng, không ghi data/ thật: Postgres chạy TRONG TIẾN TRÌNH bằng PGlite (như test-classify-cache.mjs).
 // Kiểm: (1) tách khoa_dap_an / khoa_du_kien; (2) luật cấm ghi / cấm trúng đáp án; (3) bộ lọc riêng tư;
 // (4) bóng bắt mâu thuẫn + trần 150 ms; (5) scripts/thong-ke-kho-dap-an.mjs --json chạy xanh; (6) migration idempotent;
-// (7) HS_KHO_DAP_AN=on + seed DUYET ca LED → traTuKho hit; bản NHAP không hit.
+// (7) HS_KHO_DAP_AN=on + seed DUYET ca LED → traTuKho hit; bản NHAP không hit; (8) T3: migration 0005 nới phien_ban_bieu,
+// tên phiên bản thật ghi nguyên vẹn, DUYET theo phiên bản hiện hành trả được (PGlite; Postgres thật khi có HS_TEST_DATABASE_URL).
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 import { spawnSync } from 'child_process';
@@ -266,5 +267,129 @@ try { dryOut = JSON.parse(dry.stdout); } catch { /* check báo */ }
 check('seed-kho-dap-an.mjs dry-run thoát 0 + ok đủ bản ghi', dry.status === 0 && dryOut && dryOut.write === false && dryOut.ok === dryOut.tong, dry.stderr || dry.stdout.slice(0, 400));
 
 await pgl.close();
+
+// ── 8. T3: cột phien_ban_bieu đủ dài cho tên phiên bản biểu thật (migration 0005) ──────────────────────────────
+// Lỗi cũ: 0003 khai varchar(20), mã cắt phiên bản còn 20 ký tự ⇒ bản DUYET lưu "v6-2026-12-14-sua-co" lệch
+// phienBanDuLieu() "v6-2026-12-14-sua-co-so" ⇒ duocTraDapAn() false ⇒ kho không bao giờ trả.
+const { phienBanDuLieu } = require('../lib/classify-cache');
+const TEN_0005 = '0005_kho_dap_an_phien_ban_dai.sql';
+const sql0005 = fs.readFileSync(path.join(migDir, TEN_0005), 'utf8');
+const sql0005Ma = sql0005.replace(/--.*$/gm, '');
+check('0005: chỉ nới cột (không DROP/DELETE/TRUNCATE), độ dài khai bằng PHIEN_BAN_TOI_DA của mã',
+  !/\b(DROP|DELETE|TRUNCATE)\b/i.test(sql0005Ma)
+  && new RegExp(`ALTER\\s+TABLE\\s+kho_dap_an\\s+ALTER\\s+COLUMN\\s+phien_ban_bieu\\s+TYPE\\s+varchar\\(${kho.PHIEN_BAN_TOI_DA}\\)`, 'i').test(sql0005Ma),
+  sql0005Ma.trim());
+check('0005: migration đủ thư mục đã chạy 0005', r1.daChay.includes(TEN_0005), JSON.stringify(r1.daChay));
+const idxPb = loadJson(dataReadPath('versions', 'index.json')) || {};
+const tenPb = [...new Set([...(idxPb.versions || []).map((v) => v.id), idxPb.current, phienBanDuLieu(), 'khong-co-phien-ban'])].filter(Boolean);
+const pbDaiNhat = tenPb.reduce((a, b) => (b.length > a.length ? b : a), '');
+check(`phiên bản thật: ${tenPb.length} tên, dài nhất ${pbDaiNhat.length} ký tự (${pbDaiNhat}) không vượt ${kho.PHIEN_BAN_TOI_DA}`,
+  tenPb.length >= 2 && tenPb.every((t) => t.length <= kho.PHIEN_BAN_TOI_DA), JSON.stringify(tenPb));
+check('phiên bản thật: có tên dài hơn 20 ký tự (lý do của 0005 vẫn còn)', pbDaiNhat.length > 20, pbDaiNhat);
+
+async function kiemPhienBanDai(nhan, client) {
+  const doDaiCot = async () => Number((await client.query(
+    "SELECT character_maximum_length AS n FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'kho_dap_an' AND column_name = 'phien_ban_bieu'"
+  )).rows[0]?.n);
+  const dongTheoKhoa = async (k) => (await client.query('SELECT * FROM kho_dap_an WHERE khoa_dap_an = $1', [k])).rows[0];
+  // Nâng cấp như máy thật: DB đang dừng ở 0001–0004 (cột varchar(20)) và đã có dòng cũ.
+  const thuMucCu = fs.mkdtempSync(path.join(os.tmpdir(), 'kho-dap-an-mig-cu-'));
+  for (const f of fs.readdirSync(migDir).filter((t) => /^000[1-4]_[a-z0-9_]+\.sql$/.test(t))) fs.copyFileSync(path.join(migDir, f), path.join(thuMucCu, f));
+  await chayMigration(client, { thuMuc: thuMucCu });
+  fs.rmSync(thuMucCu, { recursive: true, force: true });
+  check(`${nhan}: trước 0005 cột phien_ban_bieu là varchar(20)`, (await doDaiCot()) === 20);
+  const sCu = kho.locRiengTuKhoDapAn({ tenHang: 'bơm ly tâm dòng cũ T3' });
+  const gCu = await kho.ghiKhoDapAn(sCu, kqTot, { tier: 'standard', phienBan: 'v5-2026-12-05-pvtm' }, { db: client });
+  const gTruoc = await kho.ghiKhoDapAn(kho.locRiengTuKhoDapAn({ tenHang: 'bơm ly tâm trước 0005 T3' }), kqTot, { tier: 'standard', phienBan: pbDaiNhat }, { db: client });
+  check(`${nhan}: trước 0005, phiên bản ${pbDaiNhat.length} ký tự ⇒ DB từ chối (LOI_DB), mã không cắt lặng lẽ`,
+    gCu.ghi === 'NHAP' && gTruoc.ghi === null && gTruoc.lyDo === 'LOI_DB', JSON.stringify({ gCu, gTruoc }));
+
+  const rNang = await chayMigration(client, { thuMuc: migDir });
+  check(`${nhan}: nâng cấp ⇒ chỉ chạy 0005`, JSON.stringify(rNang.daChay) === JSON.stringify([TEN_0005]), JSON.stringify(rNang.daChay));
+  check(`${nhan}: sau 0005 cột là varchar(${kho.PHIEN_BAN_TOI_DA})`, (await doDaiCot()) === kho.PHIEN_BAN_TOI_DA);
+  const dCu = await dongTheoKhoa(kho.khoaDapAn(sCu));
+  check(`${nhan}: dòng cũ giữ nguyên phiên bản + mã + trạng thái sau khi nới cột`,
+    dCu && dCu.phien_ban_bieu === 'v5-2026-12-05-pvtm' && dCu.ma_hs === MA_A && dCu.trang_thai === 'NHAP', JSON.stringify(dCu));
+  await client.query(sql0005);
+  const rLai = await chayMigration(client, { thuMuc: migDir });
+  check(`${nhan}: chạy tay 0005 lần nữa không lỗi, chạy migration lần nữa không chạy gì`, rLai.daChay.length === 0 && (await doDaiCot()) === kho.PHIEN_BAN_TOI_DA);
+
+  // Bản DUYET nạp theo phiên bản hiện hành (không truyền phienBan ⇒ phienBanDuLieu()) ⇒ lưu nguyên vẹn ⇒ trả được.
+  const pbThat = phienBanDuLieu();
+  const hangGau = { tenHang: 'đèn led cắm tường hình gấu T3' };
+  const nap = await kho.napSeedDuyet(hangGau, kqLed, { tier: 'standard', moHinhCham: 'test-t3' }, { db: client });
+  const dGau = nap.khoa ? await dongTheoKhoa(nap.khoa) : null;
+  check(`${nhan}: napSeedDuyet ⇒ DUYET lưu đúng phienBanDuLieu() "${pbThat}" (${pbThat.length} ký tự), không cắt`,
+    nap.ok === true && dGau && dGau.trang_thai === 'DUYET' && dGau.phien_ban_bieu === pbThat, JSON.stringify({ nap, pb: dGau?.phien_ban_bieu }));
+  const tra = await kho.traTuKho(hangGau, { tier: 'standard', phienBan: pbThat }, { db: client });
+  check(`${nhan}: bản DUYET phiên bản hiện hành ⇒ traTuKho hit (leRaTra true)`,
+    tra.hit === true && tra.leRaTra === true && tra.maHs === MA_LED, JSON.stringify({ hit: tra.hit, ketQua: tra.ketQua, leRaTra: tra.leRaTra }));
+
+  // Dòng DUYET đã nạp lúc mã còn cắt 20 ký tự ("v6-2026-12-14-sua-co") ⇒ không trả; nạp lại phải cập nhật phiên bản.
+  const hangTho = { tenHang: 'đèn led cắm tường hình thỏ T3' };
+  const napCat = await kho.napSeedDuyet(hangTho, kqLed, { tier: 'standard', phienBan: 'v6-2026-12-14-sua-co', moHinhCham: 'test-t3' }, { db: client });
+  const traCat = await kho.traTuKho(hangTho, { tier: 'standard', phienBan: pbThat }, { db: client });
+  const napLai = await kho.napSeedDuyet(hangTho, kqLed, { tier: 'standard', moHinhCham: 'test-t3' }, { db: client });
+  const dTho = napLai.khoa ? await dongTheoKhoa(napLai.khoa) : null;
+  const traLai = await kho.traTuKho(hangTho, { tier: 'standard', phienBan: pbThat }, { db: client });
+  check(`${nhan}: DUYET mang phiên bản bị cắt không trả; nạp lại ⇒ phien_ban_bieu cập nhật, trả được`,
+    napCat.ok === true && traCat.hit === false && napLai.ok === true && dTho && dTho.phien_ban_bieu === pbThat
+      && Number(dTho.so_lan_gap) === 2 && traLai.hit === true,
+    JSON.stringify({ traCat: traCat.hit, pb: dTho?.phien_ban_bieu, gap: dTho?.so_lan_gap, traLai: traLai.hit }));
+
+  // Mọi tên phiên bản thật trong repo ghi được nguyên vẹn.
+  const lech = [];
+  for (const [i, pb] of tenPb.entries()) {
+    const s = kho.locRiengTuKhoDapAn({ tenHang: `máy nén khí T3 mẫu ${'abcdefghij'[i] || 'z'}` });
+    const g = await kho.ghiKhoDapAn(s, kqTot, { tier: 'standard', phienBan: pb }, { db: client });
+    const d = await dongTheoKhoa(kho.khoaDapAn(s));
+    if (g.ghi !== 'NHAP' || !d || d.phien_ban_bieu !== pb) lech.push({ pb, g, luu: d?.phien_ban_bieu });
+  }
+  check(`${nhan}: cả ${tenPb.length} tên phiên bản thật ghi nguyên vẹn`, lech.length === 0, JSON.stringify(lech));
+
+  // Dài hơn trần ⇒ không ghi, không cắt (cắt là tái tạo lỗi cũ).
+  const quaDai = `v9-${'x'.repeat(kho.PHIEN_BAN_TOI_DA)}`;
+  const sQD = kho.locRiengTuKhoDapAn({ tenHang: 'bơm ly tâm quá dài T3' });
+  const gQD = await kho.ghiKhoDapAn(sQD, kqTot, { tier: 'standard', phienBan: quaDai }, { db: client });
+  const nQD = await kho.napSeedDuyet({ tenHang: 'đèn led quá dài T3' }, kqLed, { tier: 'standard', phienBan: quaDai }, { db: client });
+  check(`${nhan}: phiên bản dài hơn ${kho.PHIEN_BAN_TOI_DA} ⇒ PHIEN_BAN_QUA_DAI, không ghi dòng nào`,
+    gQD.ghi === null && gQD.lyDo === 'PHIEN_BAN_QUA_DAI' && nQD.ok === false && nQD.lyDo === 'PHIEN_BAN_QUA_DAI' && !(await dongTheoKhoa(kho.khoaDapAn(sQD))),
+    JSON.stringify({ gQD, nQD }));
+}
+
+{
+  const pgl2 = new PGlite();
+  const client = {
+    async query(sql, params) {
+      if (params && params.length) return pgl2.query(sql, params);
+      const rs = await pgl2.exec(sql);
+      return rs[rs.length - 1] || { rows: [] };
+    },
+  };
+  await kiemPhienBanDai('PGlite', client);
+  await pgl2.close();
+}
+
+if (process.env.HS_TEST_DATABASE_URL) {
+  const dbLib = require('../lib/db.js');
+  process.env.HS_DATABASE_URL = process.env.HS_TEST_DATABASE_URL;
+  const pool = dbLib.layPool();
+  // Schema tạm để không đụng bảng thật của DB thử.
+  const schema = `t3_kho_dap_an_${process.pid}`;
+  await pool.query(`CREATE SCHEMA ${schema}`);
+  const c = await pool.connect();
+  try {
+    await c.query(`SET search_path TO ${schema}`);
+    await kiemPhienBanDai('Postgres thật', c);
+  } finally {
+    await c.query('RESET search_path').catch(() => {});
+    c.release();
+    await pool.query(`DROP SCHEMA ${schema} CASCADE`);
+    await dbLib.dongPool();
+    delete process.env.HS_DATABASE_URL;
+  }
+} else {
+  console.log('SKIP Postgres thật: không có HS_TEST_DATABASE_URL (mục 8 đã chạy trên PGlite ở trên)');
+}
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 if (fail) process.exit(1);
