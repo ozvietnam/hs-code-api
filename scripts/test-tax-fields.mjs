@@ -779,9 +779,31 @@ try {
     let totalBlockingScan = 0;
     let emptyLookupScan = 0;
     let emptyHelperScan = 0;
+    let tobaccoDuocScan = 0;
+    let ch49DupScan = 0;
+    let leaf6Total = 0;
+    let leaf6Mismatch = 0;
     const emptyLookupEx = [];
     for (const hs8 of allHs8) {
       const lk = buildTaxLookup(hs8, { origin: 'CN' });
+      const procs = lk.policyProcedures || [];
+      const codes = procs.map((p) => p.code);
+      if (procs.some((p) => p.code === 'duoc' && /thuốc\s*l[áà](?![\p{L}\p{N}])/iu.test(String(p.matchedRaw || '')))) {
+        tobaccoDuocScan += 1;
+      }
+      if (hs8.startsWith('49') && codes.includes('giay-phep-nhap-khau') && codes.includes('giai-tri')) {
+        ch49DupScan += 1;
+      }
+      if (hs8.endsWith('00')) {
+        const hs6 = hs8.slice(0, 6);
+        const lk6 = buildTaxLookup(hs6, { origin: 'CN' });
+        if (lk6.found) {
+          leaf6Total += 1;
+          const a = (lk6.policyProcedures || []).map((p) => p.code);
+          const b = getProceduresForHs(hs6).map((p) => p.code);
+          if (JSON.stringify(a) !== JSON.stringify(b)) leaf6Mismatch += 1;
+        }
+      }
       if (lk.policyLevel !== 'BLOCKING') continue;
       totalBlockingScan += 1;
       if (!Array.isArray(lk.policyProcedures) || lk.policyProcedures.length === 0) {
@@ -792,6 +814,29 @@ try {
         emptyHelperScan += 1;
       }
     }
+    const lk2401 = buildTaxLookup('24011010', { origin: 'CN' });
+    const lk8422 = buildTaxLookup('84224000', { origin: 'CN' });
+    const lk4901 = buildTaxLookup('49019100', { origin: 'CN' });
+    const lk8443 = buildTaxLookup('84431100', { origin: 'CN' });
+    const codes2401 = (lk2401.policyProcedures || []).map((p) => p.code);
+    const codes8422 = (lk8422.policyProcedures || []).map((p) => p.code);
+    const codes4901 = (lk4901.policyProcedures || []).map((p) => p.code);
+    const codes8443 = (lk8443.policyProcedures || []).map((p) => p.code);
+    const l6_100119 = buildTaxLookup('100119', { origin: 'CN' });
+    const l6_490300 = buildTaxLookup('490300', { origin: 'CN' });
+    check(
+      '#3233 (G4) thuốc lá không nhầm duoc (0/41), Ch.49 PL2 22/2018/TT-BTTTT không trùng giay-phep-nhap-khau (0), lá 6 số khớp buildTaxLookup (100119/490300 + toàn biểu)',
+      tobaccoDuocScan === 0
+        && codes2401.includes('giay-phep-nhap-khau') && !codes2401.includes('duoc')
+        && codes8422.includes('giay-phep-nhap-khau') && !codes8422.includes('duoc')
+        && ch49DupScan === 0
+        && codes4901.includes('giai-tri') && !codes4901.includes('giay-phep-nhap-khau')
+        && codes8443.includes('giay-phep-nhap-khau') && !codes8443.includes('giai-tri')
+        && leaf6Total > 0 && leaf6Mismatch === 0
+        && JSON.stringify((l6_100119.policyProcedures || []).map((p) => p.code)) === JSON.stringify(getProceduresForHs('100119').map((p) => p.code))
+        && JSON.stringify((l6_490300.policyProcedures || []).map((p) => p.code)) === JSON.stringify(getProceduresForHs('490300').map((p) => p.code)),
+      { tobaccoDuocScan, codes2401, codes8422, ch49DupScan, codes4901, codes8443, leaf6Total, leaf6Mismatch },
+    );
     check(
       `#3233 (G4) quét toàn biểu ${allHs8.length} mã: 0 / ${totalBlockingScan} mã BLOCKING rỗng thủ tục trên cả buildTaxLookup và getProceduresForHs`,
       allHs8.length === 11871 && totalBlockingScan > 0 && emptyLookupScan === 0 && emptyHelperScan === 0,
