@@ -226,7 +226,7 @@ check('B1 âm tính: cha+con 8481 & 848120 gộp còn 1 ứng viên -> KHÔNG d�
   return rutUngVien(r1, taxData).ungVien.length === 1 && locDungSomHoi({ r1 }).duocDungSom === false;
 })());
 
-check('B1 âm tính chống giả dương P1-2: chặn toàn bộ 11 câu rác/thông số chung', (() => {
+check('B1 âm tính chống giả dương P1-2: chặn toàn bộ 16 câu rác/thông số chung/lặp tên hàng', (() => {
   const caAm = [
     [['848120', '848180'], ['Điện áp cuộn dây solenoid là 24V hay 220V?']],
     [['841451', '841459'], ['Điện áp sử dụng (V)?']],
@@ -239,6 +239,11 @@ check('B1 âm tính chống giả dương P1-2: chặn toàn bộ 11 câu rác/t
     [['848180', '841239'], ['Áp suất vận hành và lưu lượng?']],
     [['848120', '848180'], ['Vật liệu thân van là đồng, gang hay thép không gỉ?']],
     [['853650', '853690'], ['Điện áp làm việc tối đa của sản phẩm?']],
+    [['903149', '853650'], ['Cảm biến quang có vỏ nhựa hay kim loại?']],
+    [['903149', '853650'], ['Cảm biến quang có chuẩn chống nước IP67 không?']],
+    [['903149', '853650'], ['Cảm biến quang dùng nguồn 24VDC hay 220VAC?']],
+    [['848120', '841231'], ['Van điều khiển có màu xanh hay đỏ?']],
+    [['851590', '741999'], ['Bép hàn bằng đồng đỏ hay đồng thau?']],
   ];
   const thatBai = [];
   for (const [pair, unks] of caAm) {
