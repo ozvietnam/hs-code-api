@@ -12,6 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
 const { resolveTemplateId, resolvePartTemplateId, TEMPLATES } = require('./lib/declaration-field-templates.js');
 const { duongDanNguyenVan } = require('./lib/hs-breadcrumb.js');
+const { traChinh } = require('./lib/bieu-thue-2026.js');
 const { sxTho } = require('./lib/sx-tat-dinh.js');
 
 const tax = JSON.parse(readFileSync(join(root, 'data', 'tax.json'), 'utf8'));
@@ -41,7 +42,7 @@ for (const [hs, row] of Object.entries(tax)) {
   }
   headingMeta[heading].subcodeCount += 1;
   const khuonNhom = resolveTemplateId(heading);
-  const khuonBoPhan = khuonNhom && resolvePartTemplateId(khuonNhom, ch, duongDanNguyenVan(hs)?.en);
+  const khuonBoPhan = khuonNhom && resolvePartTemplateId(khuonNhom, ch, [...(duongDanNguyenVan(hs)?.en || []), traChinh(hs)?.moTaEn || '']);
   if (khuonBoPhan) ((headingMeta[heading].boPhan ??= {})[khuonBoPhan] ??= []).push(hs);
 }
 

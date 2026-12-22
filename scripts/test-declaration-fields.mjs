@@ -443,16 +443,18 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
 // #3233 S7: dòng nằm dưới nút "Bộ phận" của nhóm máy khai theo khuôn bộ phận, không đòi công suất, SIM, môi chất lạnh như cả cái máy.
 {
   const { duongDanNguyenVan } = require('../lib/hs-breadcrumb.js');
+  const { traChinh } = require('../lib/bieu-thue-2026.js');
   const khoa = (hs) => getDeclarationFieldSpec(hs).required.map((f) => f.key).join();
-  for (const [hs, ten] of [['85159029', 'Bép hàn MIG bằng đồng'], ['85177929', 'Khung điện thoại bằng nhôm'], ['84159019', 'Khay hứng nước của máy điều hòa bằng nhựa'], ['94059190', 'Chao đèn bằng thủy tinh'], ['85389019', 'Vỏ tủ điện bằng thép']]) {
+  for (const [hs, ten] of [['85159029', 'Bép hàn MIG bằng đồng'], ['85177929', 'Khung điện thoại bằng nhôm'], ['84159019', 'Khay hứng nước của máy điều hòa bằng nhựa'], ['94059190', 'Chao đèn bằng thủy tinh'], ['85389019', 'Vỏ tủ điện bằng thép'],
+    ['84349000', 'Bộ phận máy vắt sữa, nút nằm ngay ở dòng lá'], ['84529011', 'Chân máy khâu'], ['84559000', 'Bộ phận khác của máy cán kim loại'], ['84799000', 'mã 6 số 847990 đệm đuôi 00']]) {
     check(`#3233 bộ phận ${hs} (${ten}): khuôn bộ phận`, khoa(hs) === 'application,material,dimensions,modelNumber', khoa(hs));
   }
-  check('#3233 bo mạch đã lắp ráp (85177932, 85299055): không đòi vật liệu', ['85177932', '85299055'].every((hs) => khoa(hs) === 'application,modelNumber'), khoa('85299055'));
+  check('#3233 bo mạch đã lắp ráp (85177932, 85299055, 85049020, 85229020): không đòi vật liệu', ['85177932', '85299055', '85049020', '85229020', '85229030'].every((hs) => khoa(hs) === 'application,modelNumber'), khoa('85299055'));
   check('#3233 CA NGƯỢC: cả cái máy giữ khuôn cũ', khoa('85151100') === 'machineFunction,power,voltage' && /hasSim/.test(khoa('85171300')) && /coolingCapacity/.test(khoa('84151020')), khoa('85171300'));
   check('#3233 CA NGƯỢC: "Bộ phận trao đổi nhiệt" (84195091) là thiết bị, "bộ phận nhân tạo của cơ thể" (90213100) là hàng y tế', /machineFunction/.test(khoa('84195091')) && /bodyContact/.test(khoa('90213100')), khoa('84195091'));
   const CUA_CA_MAY = ['power', 'voltage', 'hasSim', 'refrigerant', 'flowRate', 'machineFunction', 'screenSize'];
   const sai = Object.keys(require('../data/tax.json')).filter((hs) => /^(?:84|85|90|9405)/.test(hs) && !['84314300'].includes(hs)
-    && (duongDanNguyenVan(hs)?.en || []).some((x) => /^[\s-]*Parts\b/i.test(x)) && getDeclarationFieldSpec(hs).required.some((f) => CUA_CA_MAY.includes(f.key)));
+    && [...(duongDanNguyenVan(hs)?.en || []), traChinh(hs)?.moTaEn || ''].some((x) => /^[\s-]*(?:Other )?Parts\b/i.test(x)) && getDeclarationFieldSpec(hs).required.some((f) => CUA_CA_MAY.includes(f.key)));
   check('#3233 quét cả biểu: không dòng "Bộ phận" nào của máy, đèn còn đòi thông số của cả cái máy', sai.length === 0, sai.slice(0, 8).join());
 }
 
