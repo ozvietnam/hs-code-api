@@ -9,7 +9,10 @@ import { createRequire } from 'module';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
-const { getDocByCode, listDocs, enrichLegalCitations, aliasKeys } = require('./lib/legal-docs.js');
+const {
+  getDocByCode, findDocsByCode, listDocs, enrichLegalCitations,
+  aliasKeys, parseDocCode, extractDocCodesFromText, vanBanQuanLyFromText,
+} = require('./lib/legal-docs.js');
 const { khoa, trichSoHieu } = require('./lib/plhq-registry.js');
 
 let passed = 0;
@@ -78,9 +81,75 @@ assert('getDocByCode tra được 45/2023/TT-BCT và 45/2023/TT-BCT-PL2 đã ver
   && !idx.documents['45/2024/TT-BCT']
   && !idx.documents['45/2024/TT-BCT-PL2']);
 
+// ── Chặn khớp bí danh lệch năm (#3233 / I9) ───────────────────────────────────
+
+assert('getDocByCode/findDocsByCode chặn lệch năm 33/2026/TT-BCT (không trả 33/2025/TT-BCT)',
+  getDocByCode('33/2026/TT-BCT') === null
+  && findDocsByCode('33/2026/TT-BCT').length === 0
+  && getDocByCode('33/2025/TT-BCT')?.code === '33/2025/TT-BCT',
+  JSON.stringify({ q2026: findDocsByCode('33/2026/TT-BCT').map((d) => d.code), q2025: getDocByCode('33/2025/TT-BCT')?.code }));
+
+assert('getDocByCode truy vấn không năm (1182/QĐ-BCT) vẫn hoạt động',
+  getDocByCode('1182/QĐ-BCT')?.code === '1182/QD-BCT',
+  JSON.stringify(getDocByCode('1182/QĐ-BCT')?.code));
+
+assert('cùng số khác năm (11/2024 vs 11/2018 TT-BTTTT) và khớp chính xác (10/2022/TT-BTTTT) được ưu tiên đúng',
+  getDocByCode('11/2024/TT-BTTTT')?.code === '11/2024/TT-BTTTT'
+  && findDocsByCode('11/2024/TT-BTTTT').length === 1
+  && getDocByCode('11/2018/TT-BTTTT')?.code === '11/2018/TT-BTTTT'
+  && findDocsByCode('11/2018/TT-BTTTT').length === 1
+  && getDocByCode('10/2022/TT-BTTTT')?.code === '10/2022/TT-BTTTT'
+  && getDocByCode('10.2022/TT-BTTT')?.code === '10.2022/TT-BTTT',
+  JSON.stringify({
+    d11_2024: findDocsByCode('11/2024/TT-BTTTT').map((d) => d.code),
+    d11_2018: findDocsByCode('11/2018/TT-BTTTT').map((d) => d.code),
+    d10_4t: findDocsByCode('10/2022/TT-BTTTT').map((d) => d.code),
+    d10_3t: findDocsByCode('10.2022/TT-BTTT').map((d) => d.code),
+  }));
+
 // ── Đối chiếu chéo 113 văn bản data/legal-docs.json với sổ Nguồn A data/plhq-registry.json (#105, #1475) ──
 
 const plhqRaw = JSON.parse(readFileSync(join(root, 'data', 'plhq-registry.json'), 'utf8'));
+
+// Quét toàn bộ mã có năm trong legal-docs.json + plhq-registry.json + tax.json (cs)
+{
+  const datedCodes = new Set();
+  const addDated = (c) => {
+    if (c && parseDocCode(c).year) datedCodes.add(c);
+  };
+  for (const [k, d] of Object.entries(idx.documents || {})) {
+    addDated(k);
+    addDated(d?.code);
+    for (const a of d?.aliases || []) addDated(a);
+  }
+  const walkPlhq = (node) => {
+    if (!node) return;
+    if (typeof node === 'string') {
+      for (const c of extractDocCodesFromText(node)) addDated(c);
+      return;
+    }
+    if (Array.isArray(node)) { for (const x of node) walkPlhq(x); return; }
+    if (typeof node === 'object') { for (const v of Object.values(node)) walkPlhq(v); }
+  };
+  walkPlhq(plhqRaw);
+  const taxData = JSON.parse(readFileSync(join(root, 'data', 'tax.json'), 'utf8'));
+  for (const row of Object.values(taxData)) {
+    if (row?.cs) {
+      for (const c of vanBanQuanLyFromText(row.cs)) addDated(c);
+    }
+  }
+  const lechNam = [];
+  for (const code of datedCodes) {
+    const qYear = parseDocCode(code).year;
+    for (const hit of findDocsByCode(code)) {
+      const hYear = hit.year ? String(hit.year) : parseDocCode(hit.code).year;
+      if (hYear && hYear !== qYear) lechNam.push({ query: code, qYear, got: hit.code, gotYear: hYear });
+    }
+  }
+  assert('quét toàn sổ (legal-docs + plhq-registry + tax.json cs): 0 ca findDocsByCode/getDocByCode lệch năm',
+    datedCodes.size >= 800 && lechNam.length === 0,
+    JSON.stringify({ totalDated: datedCodes.size, lechNam: lechNam.slice(0, 10) }));
+}
 const plhqNguonA = new Map();
 const plhqTatCa = new Map();
 for (const d of plhqRaw.documents || []) {
