@@ -1215,12 +1215,17 @@ module.exports = async function handler(req, res) {
     if (resource === 'policy_procedures') {
       const { code, hs } = req.query;
       const rawCondition = req.query.condition ?? req.query.tinhTrang;
+      const { laThamSoGon, mapPolicyProceduresPayloadGon } = require('../lib/tax-mapper');
+      const gon = laThamSoGon(req.query.compact, req.query.gon);
+      const traLoiThuTuc = (payload, fullUrl) => res.status(200).json(
+        gon ? mapPolicyProceduresPayloadGon(payload, { fullUrl }) : payload,
+      );
       // ?code=attp → 1 procedure detail
       if (code) {
         const proc = getProcedureByCode(String(code));
         if (!proc) return res.status(404).json({ found: false, code });
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
-        return res.status(200).json({ found: true, ...proc });
+        return traLoiThuTuc({ found: true, ...proc }, `/api/policy-procedures/${encodeURIComponent(String(code))}`);
       }
       // ?hs=10011100 → procedures applicable to this HS code (kèm ?condition=used|new cho Chương 84/85 theo QĐ 18/2019/QĐ-TTg)
       if (hs) {
@@ -1229,36 +1234,38 @@ module.exports = async function handler(req, res) {
         let procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
         const evalUsed = danhGiaMayMocQuaSuDung(hsClean, rawCondition);
         const hasCondition = rawCondition !== undefined && String(rawCondition).trim() !== '';
+        const condQuery = hasCondition ? `&condition=${encodeURIComponent(String(rawCondition).trim())}` : '';
+        const fullUrl = `/api/policy-procedures?hs=${hsClean}${condQuery}`;
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         if (!evalUsed.inScope) {
           if (!hasCondition) {
-            return res.status(200).json({ hsCode: hsClean, total: procedures.length, procedures });
+            return traLoiThuTuc({ hsCode: hsClean, total: procedures.length, procedures }, fullUrl);
           }
-          return res.status(200).json({
+          return traLoiThuTuc({
             hsCode: hsClean,
             condition: evalUsed.condition,
             applicable: false,
             usedMachineryPolicy: evalUsed,
             total: procedures.length,
             procedures,
-          });
+          }, fullUrl);
         }
         if (evalUsed.condition === 'new') {
           procedures = procedures.filter((p) => p.code !== 'may-moc-da-qua-su-dung');
-          return res.status(200).json({
+          return traLoiThuTuc({
             hsCode: hsClean,
             condition: 'new',
             applicable: false,
             usedMachineryPolicy: evalUsed,
             total: procedures.length,
             procedures,
-          });
+          }, fullUrl);
         }
         if (evalUsed.condition === 'used') {
           if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
             procedures = [...procedures, { ...evalUsed.procedure, matchedRaw: 'QĐ 18/2019/QĐ-TTg (đã qua sử dụng)' }];
           }
-          return res.status(200).json({
+          return traLoiThuTuc({
             hsCode: hsClean,
             condition: 'used',
             applicable: true,
@@ -1266,12 +1273,12 @@ module.exports = async function handler(req, res) {
             usedMachineryPolicy: evalUsed,
             total: procedures.length,
             procedures,
-          });
+          }, fullUrl);
         }
         if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
           procedures = [...procedures, { ...evalUsed.procedure, conditional: true, matchedRaw: 'QĐ 18/2019/QĐ-TTg (tùy tình trạng mới hoặc đã qua sử dụng)' }];
         }
-        return res.status(200).json({
+        return traLoiThuTuc({
           hsCode: hsClean,
           condition: null,
           conditional: true,
@@ -1281,12 +1288,12 @@ module.exports = async function handler(req, res) {
           usedMachineryPolicy: evalUsed,
           total: procedures.length,
           procedures,
-        });
+        }, fullUrl);
       }
       // No params → list all procedure types
       const all = listProcedures();
       datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
-      return res.status(200).json({ total: all.length, procedures: all });
+      return traLoiThuTuc({ total: all.length, procedures: all }, '/api/policy-procedures');
     }
 
     if (resource === 'products') {
