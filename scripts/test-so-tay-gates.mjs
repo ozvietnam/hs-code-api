@@ -1832,5 +1832,76 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     JSON.stringify(cd6406Nhua));
 }
 
+// ── #3233 G5: HS_SO_TAY_GIU_LOAI_TRU — giữ trọn mục LOẠI TRỪ và ghép từng dòng/ý thay vì continue bỏ cả mục ──
+{
+  const prev = process.env.HS_SO_TAY_GIU_LOAI_TRU;
+  const clipLocal = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n)}…` : t; };
+  const dottedLocal = (h4) => `${h4.slice(0, 2)}.${h4.slice(2)}`;
+  const ALL_11 = ['1901', '2106', '3206', '3824', '3926', '4811', '6307', '8419', '8424', '8479', '9503'];
+  const soTayDir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'so-tay');
+  const allH4 = fs.readdirSync(soTayDir).filter((f) => /^\d{4}\.json$/.test(f)).map((f) => f.slice(0, 4)).sort();
+  try {
+    // 1. Cờ TẮT (mặc định): giữ nguyên hành vi cũ
+    delete process.env.HS_SO_TAY_GIU_LOAI_TRU;
+    const lostOff = ALL_11.filter((h) => !/LOẠI TRỪ/.test(soTayBlock(h) || ''));
+    check('[#3233 G5 cờ TẮT] giữ nguyên hành vi origin/main trên 11 nhóm chạm trần', lostOff.length === 11, JSON.stringify(lostOff));
+
+    // 2. Cờ BẬT: 0/1.099 nhóm mất LOẠI TRỪ, 0/5.683 mục loại trừ bị rơi
+    process.env.HS_SO_TAY_GIU_LOAI_TRU = 'on';
+    let withLT = 0;
+    let lostOn = [];
+    let totalEntries = 0;
+    let droppedEntries = 0;
+    let clip140Mismatch = 0;
+    for (const h4 of allH4) {
+      const s = loadSoTay(h4);
+      if (!s || !(s.loaiTru || []).length) continue;
+      withLT += 1;
+      const blk = soTayBlock(h4) || '';
+      if (!/LOẠI TRỪ \(sang nhóm khác\):/.test(blk)) {
+        lostOn.push(h4);
+        droppedEntries += s.loaiTru.length;
+        continue;
+      }
+      const ltLine = blk.split('\n').find((l) => l.startsWith('  LOẠI TRỪ (sang nhóm khác):')) || '';
+      for (const x of s.loaiTru) {
+        totalEntries += 1;
+        const dest = String(x.sangNhom).split('|').map((c) => (c.length === 4 ? dottedLocal(c) : c)).join('/');
+        const expected = `${clipLocal(x.dieuKien, 140)} → ${dest}`;
+        if (!ltLine.includes(expected)) {
+          droppedEntries += 1;
+          if (String(x.dieuKien || '').replace(/\s+/g, ' ').trim().length > 55) clip140Mismatch += 1;
+        }
+      }
+    }
+    check(`[#3233 G5 cờ BẬT] quét đủ ${withLT} nhóm có loaiTru: 0 nhóm mất LOẠI TRỪ`, withLT === 1099 && lostOn.length === 0, `withLT=${withLT} lost=${JSON.stringify(lostOn)}`);
+    check(`[#3233 G5 cờ BẬT] 0/${totalEntries} mục loại trừ bị rơi (clip 140 giữ đủ đích + nguồn)`, droppedEntries === 0 && clip140Mismatch === 0, `dropped=${droppedEntries} mismatch=${clip140Mismatch}`);
+    check('[#3233 G5 cờ BẬT] cả 11 nhóm trước đây mất LOẠI TRỪ nay đều có đủ', ALL_11.every((h) => /LOẠI TRỪ \(sang nhóm khác\):/.test(soTayBlock(h) || '')));
+
+    // 3. Cắt từng dòng thay vì continue bỏ cả mục
+    const s8509 = loadSoTay('8509');
+    const firstD8 = s8509.dong8[0];
+    const baseNoD8 = soTayBlock('8509', { lines: ['00000000'], maxChars: 1800 });
+    const d8Hdr = '  Điều kiện dòng 8 số:';
+    const d8Line0 = `    ${String(firstD8.hs).replace(/\D/g, '')}: ${clipLocal(firstD8.dieuKien, 90)}${firstD8.loaiKhac ? ' (dòng Loại khác)' : ''}`;
+    const tightMax = baseNoD8.length + 1 + d8Hdr.length + 1 + d8Line0.length;
+    const tightBlk = soTayBlock('8509', { lines: null, maxChars: tightMax });
+    check('[#3233 G5 ghép từng dòng] trần sát 1 dòng dong8 → giữ dòng đầu thay vì bỏ cả mục',
+      tightBlk.includes(d8Hdr) && tightBlk.includes(d8Line0) && tightBlk.length <= tightMax,
+      `len=${tightBlk.length} max=${tightMax}`);
+    check('[#3233 G5 giá trị bật] chấp nhận "1" và "true"',
+      (() => {
+        process.env.HS_SO_TAY_GIU_LOAI_TRU = '1';
+        const ok1 = /LOẠI TRỪ/.test(soTayBlock('8419') || '');
+        process.env.HS_SO_TAY_GIU_LOAI_TRU = 'true';
+        const okT = /LOẠI TRỪ/.test(soTayBlock('8419') || '');
+        return ok1 && okT;
+      })());
+  } finally {
+    if (prev === undefined) delete process.env.HS_SO_TAY_GIU_LOAI_TRU;
+    else process.env.HS_SO_TAY_GIU_LOAI_TRU = prev;
+  }
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

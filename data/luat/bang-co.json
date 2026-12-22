@@ -832,19 +832,6 @@
       }
     },
     {
-      "ten": "HS_MATCH_PUBLIC",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": false,
-      "chu": "QT (quản trị server)",
-      "mucDich": "Hành vi cũ: mở riêng /api/match không cần khoá.",
-      "chungCu": {
-        "tep": "lib/auth.js",
-        "doan": "process.env.HS_MATCH_PUBLIC === 'true') {"
-      }
-    },
-    {
       "ten": "HS_MAX_VONG_SUA",
       "macDinh": "1",
       "macDinhBat": true,
@@ -1085,6 +1072,19 @@
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_SO_TAY_DONG || '') === 'on' && finalHs.length >= 6 && !bl"
+      }
+    },
+    {
+      "ten": "HS_SO_TAY_GIU_LOAI_TRU",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "mac-agy",
+      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5).",
+      "chungCu": {
+        "tep": "lib/so-tay-gates.js",
+        "doan": "String(process.env.HS_SO_TAY_GIU_LOAI_TRU || 'off')"
       }
     },
     {
