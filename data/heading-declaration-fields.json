@@ -1,11 +1,38 @@
 {
-  "version": "2026-12-13",
+  "version": "2026-12-22",
   "generatedBy": "scripts/build-heading-declaration-fields.mjs",
   "stats": {
     "headings": 351,
     "mappedTemplates": 351,
     "chapterFallback": 0,
     "hsOverrides": 141
+  },
+  "khuonBoPhan": {
+    "machinePart": {
+      "required": [
+        "application",
+        "material",
+        "dimensions",
+        "modelNumber"
+      ],
+      "recommended": [
+        "form"
+      ],
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
+      "template": "machinePart"
+    },
+    "officeMachinePart": {
+      "required": [
+        "application",
+        "modelNumber"
+      ],
+      "recommended": [
+        "dimensions",
+        "voltage"
+      ],
+      "noteVi": "Bộ phận/phụ kiện chủ yếu là bo mạch đã lắp ráp, mô-đun, card — lắp cho máy gì, model/mã part; không đòi vật liệu",
+      "template": "officeMachinePart"
+    }
   },
   "headings": {
     "3301": {
@@ -2880,7 +2907,10 @@
       ],
       "noteVi": "Máy/thiết bị không chạy điện lưới (nồi hơi, tua-bin, bình chữa cháy, lọc) — chức năng, model; thông số kèm nếu có",
       "subcodeCount": 14,
-      "sampleHs": "84021110"
+      "sampleHs": "84021110",
+      "boPhan": {
+        "machinePart": "84029010 84029090"
+      }
     },
     "8403": {
       "chapter": "84",
@@ -2899,7 +2929,10 @@
       ],
       "noteVi": "Máy/thiết bị không chạy điện lưới (nồi hơi, tua-bin, bình chữa cháy, lọc) — chức năng, model; thông số kèm nếu có",
       "subcodeCount": 3,
-      "sampleHs": "84031000"
+      "sampleHs": "84031000",
+      "boPhan": {
+        "machinePart": "84039010 84039090"
+      }
     },
     "8404": {
       "chapter": "84",
@@ -2918,7 +2951,10 @@
       ],
       "noteVi": "Máy/thiết bị không chạy điện lưới (nồi hơi, tua-bin, bình chữa cháy, lọc) — chức năng, model; thông số kèm nếu có",
       "subcodeCount": 9,
-      "sampleHs": "84041011"
+      "sampleHs": "84041011",
+      "boPhan": {
+        "machinePart": "84049011 84049019 84049021 84049029 84049090"
+      }
     },
     "8405": {
       "chapter": "84",
@@ -3045,7 +3081,10 @@
       ],
       "noteVi": "Máy/thiết bị không chạy điện lưới (nồi hơi, tua-bin, bình chữa cháy, lọc) — chức năng, model; thông số kèm nếu có",
       "subcodeCount": 8,
-      "sampleHs": "84111100"
+      "sampleHs": "84111100",
+      "boPhan": {
+        "machinePart": "84119100 84119900"
+      }
     },
     "8412": {
       "chapter": "84",
@@ -3062,7 +3101,10 @@
       ],
       "noteVi": "Xi lanh khí — đường kính xy lanh, hành trình, áp suất làm việc",
       "subcodeCount": 9,
-      "sampleHs": "84121000"
+      "sampleHs": "84121000",
+      "boPhan": {
+        "machinePart": "84129010 84129020 84129090"
+      }
     },
     "8413": {
       "chapter": "84",
@@ -3080,7 +3122,10 @@
       ],
       "noteVi": "Bơm — công suất, điện áp, lưu lượng (m³/h hoặc L/min), loại bơm",
       "subcodeCount": 43,
-      "sampleHs": "84131100"
+      "sampleHs": "84131100",
+      "boPhan": {
+        "machinePart": "84139110 84139120 84139130 84139140 84139190 84139200"
+      }
     },
     "8414": {
       "chapter": "84",
@@ -3097,7 +3142,10 @@
       ],
       "noteVi": "Máy nén — công suất, điện áp, lưu lượng khí, áp suất làm việc",
       "subcodeCount": 49,
-      "sampleHs": "84141000"
+      "sampleHs": "84141000",
+      "boPhan": {
+        "machinePart": "84149021 84149022 84149029 84149031 84149032 84149041 84149042 84149050 84149060 84149070 84149080 84149090"
+      }
     },
     "8415": {
       "chapter": "84",
@@ -3114,7 +3162,10 @@
       ],
       "noteVi": "Máy lạnh/tủ lạnh — công suất lạnh (BTU/HP), điện áp, môi chất lạnh",
       "subcodeCount": 49,
-      "sampleHs": "84151020"
+      "sampleHs": "84151020",
+      "boPhan": {
+        "machinePart": "84159013 84159014 84159015 84159019 84159024 84159025 84159026 84159029 84159034 84159035 84159036 84159039 84159044 84159045 84159046 84159049"
+      }
     },
     "8416": {
       "chapter": "84",
@@ -3169,7 +3220,10 @@
       ],
       "noteVi": "Máy lạnh/tủ lạnh — công suất lạnh (BTU/HP), điện áp, môi chất lạnh",
       "subcodeCount": 28,
-      "sampleHs": "84181031"
+      "sampleHs": "84181031",
+      "boPhan": {
+        "machinePart": "84189100 84189910 84189940 84189990"
+      }
     },
     "8419": {
       "chapter": "84",
@@ -3186,7 +3240,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 32,
-      "sampleHs": "84191110"
+      "sampleHs": "84191110",
+      "boPhan": {
+        "machinePart": "84199012 84199013 84199019 84199022 84199029"
+      }
     },
     "8420": {
       "chapter": "84",
@@ -3203,7 +3260,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 7,
-      "sampleHs": "84201010"
+      "sampleHs": "84201010",
+      "boPhan": {
+        "machinePart": "84209110 84209190 84209910 84209990"
+      }
     },
     "8421": {
       "chapter": "84",
@@ -3222,7 +3282,10 @@
       ],
       "noteVi": "Máy/thiết bị không chạy điện lưới (nồi hơi, tua-bin, bình chữa cháy, lọc) — chức năng, model; thông số kèm nếu có",
       "subcodeCount": 45,
-      "sampleHs": "84211100"
+      "sampleHs": "84211100",
+      "boPhan": {
+        "machinePart": "84219110 84219120 84219190 84219921 84219929 84219930 84219940 84219950 84219960 84219970 84219991 84219994 84219996 84219997 84219999"
+      }
     },
     "8422": {
       "chapter": "84",
@@ -3239,7 +3302,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 7,
-      "sampleHs": "84221100"
+      "sampleHs": "84221100",
+      "boPhan": {
+        "machinePart": "84229010 84229090"
+      }
     },
     "8423": {
       "chapter": "84",
@@ -3275,7 +3341,10 @@
       ],
       "noteVi": "Máy/thiết bị không chạy điện lưới (nồi hơi, tua-bin, bình chữa cháy, lọc) — chức năng, model; thông số kèm nếu có",
       "subcodeCount": 31,
-      "sampleHs": "84241010"
+      "sampleHs": "84241010",
+      "boPhan": {
+        "machinePart": "84249010 84249021 84249023 84249024 84249029 84249030 84249093 84249094 84249095 84249096 84249099"
+      }
     },
     "8425": {
       "chapter": "84",
@@ -3411,7 +3480,10 @@
       ],
       "noteVi": "Máy nông nghiệp — công suất, chiều rộng làm việc, chức năng (cày/gặt)",
       "subcodeCount": 13,
-      "sampleHs": "84321000"
+      "sampleHs": "84321000",
+      "boPhan": {
+        "machinePart": "84329010 84329020 84329090"
+      }
     },
     "8433": {
       "chapter": "84",
@@ -3428,7 +3500,10 @@
       ],
       "noteVi": "Máy nông nghiệp — công suất, chiều rộng làm việc, chức năng (cày/gặt)",
       "subcodeCount": 17,
-      "sampleHs": "84331100"
+      "sampleHs": "84331100",
+      "boPhan": {
+        "machinePart": "84339010 84339020 84339030 84339090"
+      }
     },
     "8434": {
       "chapter": "84",
@@ -3462,7 +3537,10 @@
       ],
       "noteVi": "Máy nông nghiệp — công suất, chiều rộng làm việc, chức năng (cày/gặt)",
       "subcodeCount": 4,
-      "sampleHs": "84351010"
+      "sampleHs": "84351010",
+      "boPhan": {
+        "machinePart": "84359010 84359020"
+      }
     },
     "8436": {
       "chapter": "84",
@@ -3479,7 +3557,10 @@
       ],
       "noteVi": "Máy nông nghiệp — công suất, chiều rộng làm việc, chức năng (cày/gặt)",
       "subcodeCount": 15,
-      "sampleHs": "84361010"
+      "sampleHs": "84361010",
+      "boPhan": {
+        "machinePart": "84369100 84369911 84369919 84369921 84369929"
+      }
     },
     "8437": {
       "chapter": "84",
@@ -3496,7 +3577,10 @@
       ],
       "noteVi": "Máy nông nghiệp — công suất, chiều rộng làm việc, chức năng (cày/gặt)",
       "subcodeCount": 16,
-      "sampleHs": "84371010"
+      "sampleHs": "84371010",
+      "boPhan": {
+        "machinePart": "84379011 84379019 84379021 84379029"
+      }
     },
     "8438": {
       "chapter": "84",
@@ -3513,7 +3597,10 @@
       ],
       "noteVi": "Máy nông nghiệp — công suất, chiều rộng làm việc, chức năng (cày/gặt)",
       "subcodeCount": 20,
-      "sampleHs": "84381000"
+      "sampleHs": "84381000",
+      "boPhan": {
+        "machinePart": "84389011 84389012 84389019 84389021 84389022 84389029"
+      }
     },
     "8439": {
       "chapter": "84",
@@ -3530,7 +3617,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 5,
-      "sampleHs": "84391000"
+      "sampleHs": "84391000",
+      "boPhan": {
+        "machinePart": "84399100 84399900"
+      }
     },
     "8440": {
       "chapter": "84",
@@ -3597,7 +3687,10 @@
       ],
       "noteVi": "Máy in — công nghệ (laser/phun/offset), model, điện áp",
       "subcodeCount": 36,
-      "sampleHs": "84431100"
+      "sampleHs": "84431100",
+      "boPhan": {
+        "machinePart": "84439100 84439910 84439920 84439930 84439990"
+      }
     },
     "8444": {
       "chapter": "84",
@@ -3682,7 +3775,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 15,
-      "sampleHs": "84481110"
+      "sampleHs": "84481110",
+      "boPhan": {
+        "machinePart": "84483100 84483200 84483300 84483900 84484200 84484911 84484912 84484990 84485100 84485900"
+      }
     },
     "8449": {
       "chapter": "84",
@@ -3716,7 +3812,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 11,
-      "sampleHs": "84501110"
+      "sampleHs": "84501110",
+      "boPhan": {
+        "machinePart": "84509010 84509020"
+      }
     },
     "8451": {
       "chapter": "84",
@@ -3733,7 +3832,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 10,
-      "sampleHs": "84511000"
+      "sampleHs": "84511000",
+      "boPhan": {
+        "machinePart": "84519010 84519090"
+      }
     },
     "8452": {
       "chapter": "84",
@@ -3975,18 +4077,18 @@
     },
     "8466": {
       "chapter": "84",
-      "titleVi": "Máy gia công",
-      "template": "machineTool",
+      "titleVi": "Bộ phận máy",
+      "template": "machinePart",
       "required": [
-        "spindlePower",
-        "controlType",
-        "voltage"
+        "application",
+        "material",
+        "dimensions",
+        "modelNumber"
       ],
       "recommended": [
-        "modelNumber",
-        "tableSize"
+        "form"
       ],
-      "noteVi": "Máy gia công — công suất trục chính, CNC/thủ công, điện áp",
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
       "subcodeCount": 11,
       "sampleHs": "84661010"
     },
@@ -4005,7 +4107,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 12,
-      "sampleHs": "84671100"
+      "sampleHs": "84671100",
+      "boPhan": {
+        "machinePart": "84679110 84679190 84679200 84679910 84679990"
+      }
     },
     "8468": {
       "chapter": "84",
@@ -4022,7 +4127,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 6,
-      "sampleHs": "84681000"
+      "sampleHs": "84681000",
+      "boPhan": {
+        "machinePart": "84689020 84689090"
+      }
     },
     "8470": {
       "chapter": "84",
@@ -4080,7 +4188,7 @@
     },
     "8473": {
       "chapter": "84",
-      "titleVi": "Bộ phận/phụ kiện máy văn phòng, máy xử lý dữ liệu (bo mạch đã lắp ráp, mô-đun, card…)",
+      "titleVi": "Bộ phận/phụ kiện chủ yếu là bo mạch đã lắp ráp, mô-đun, card",
       "template": "officeMachinePart",
       "required": [
         "application",
@@ -4090,7 +4198,7 @@
         "dimensions",
         "voltage"
       ],
-      "noteVi": "Bộ phận/phụ kiện máy văn phòng, máy xử lý dữ liệu (bo mạch đã lắp ráp, mô-đun, card…) — lắp cho máy gì, model/mã part; không đòi vật liệu",
+      "noteVi": "Bộ phận/phụ kiện chủ yếu là bo mạch đã lắp ráp, mô-đun, card — lắp cho máy gì, model/mã part; không đòi vật liệu",
       "subcodeCount": 7,
       "sampleHs": "84732100"
     },
@@ -4126,7 +4234,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 5,
-      "sampleHs": "84751000"
+      "sampleHs": "84751000",
+      "boPhan": {
+        "machinePart": "84759030 84759090"
+      }
     },
     "8476": {
       "chapter": "84",
@@ -4143,7 +4254,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 7,
-      "sampleHs": "84762100"
+      "sampleHs": "84762100",
+      "boPhan": {
+        "machinePart": "84769010 84769090"
+      }
     },
     "8477": {
       "chapter": "84",
@@ -4160,7 +4274,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 21,
-      "sampleHs": "84771010"
+      "sampleHs": "84771010",
+      "boPhan": {
+        "machinePart": "84779010 84779020 84779032 84779039 84779040"
+      }
     },
     "8478": {
       "chapter": "84",
@@ -4194,7 +4311,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 24,
-      "sampleHs": "84791010"
+      "sampleHs": "84791010",
+      "boPhan": {
+        "machinePart": "84799010 84799050 84799090"
+      }
     },
     "8480": {
       "chapter": "84",
@@ -4229,7 +4349,10 @@
       ],
       "noteVi": "Van — loại van, vật liệu, áp suất, kích thước danh nghĩa",
       "subcodeCount": 63,
-      "sampleHs": "84811011"
+      "sampleHs": "84811011",
+      "boPhan": {
+        "machinePart": "84819010 84819021 84819022 84819023 84819029 84819031 84819039 84819041 84819049 84819090"
+      }
     },
     "8482": {
       "chapter": "84",
@@ -4296,7 +4419,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 7,
-      "sampleHs": "84851000"
+      "sampleHs": "84851000",
+      "boPhan": {
+        "machinePart": "84859010 84859090"
+      }
     },
     "8486": {
       "chapter": "84",
@@ -4313,7 +4439,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 71,
-      "sampleHs": "84861010"
+      "sampleHs": "84861010",
+      "boPhan": {
+        "machinePart": "84869011 84869012 84869013 84869014 84869015 84869016 84869017 84869019 84869021 84869022 84869023 84869024 84869025 84869026 84869027 84869028 84869029 84869031 84869032 84869033 84869034 84869035 84869036 84869039 84869041 84869042 84869043 84869044 84869045 84869046 84869049"
+      }
     },
     "8487": {
       "chapter": "84",
@@ -4400,7 +4529,10 @@
       ],
       "noteVi": "Máy biến áp — công suất kVA, điện áp đầu vào/ra, tần số",
       "subcodeCount": 72,
-      "sampleHs": "85041000"
+      "sampleHs": "85041000",
+      "boPhan": {
+        "machinePart": "85049010 85049020 85049031 85049039 85049041 85049049 85049090"
+      }
     },
     "8505": {
       "chapter": "85",
@@ -4449,7 +4581,10 @@
       ],
       "noteVi": "Pin/ắc quy — điện áp, dung lượng Ah, loại (Li-ion/ắc quy chì)",
       "subcodeCount": 36,
-      "sampleHs": "85071010"
+      "sampleHs": "85071010",
+      "boPhan": {
+        "machinePart": "85079011 85079012 85079019 85079091 85079092 85079093 85079099"
+      }
     },
     "8508": {
       "chapter": "85",
@@ -4466,7 +4601,10 @@
       ],
       "noteVi": "Thiết bị gia dụng điện — công suất, điện áp, chức năng",
       "subcodeCount": 6,
-      "sampleHs": "85081100"
+      "sampleHs": "85081100",
+      "boPhan": {
+        "machinePart": "85087010 85087090"
+      }
     },
     "8509": {
       "chapter": "85",
@@ -4483,7 +4621,10 @@
       ],
       "noteVi": "Thiết bị gia dụng điện — công suất, điện áp, chức năng",
       "subcodeCount": 6,
-      "sampleHs": "85094000"
+      "sampleHs": "85094000",
+      "boPhan": {
+        "machinePart": "85099010 85099090"
+      }
     },
     "8510": {
       "chapter": "85",
@@ -4517,7 +4658,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 35,
-      "sampleHs": "85111010"
+      "sampleHs": "85111010",
+      "boPhan": {
+        "machinePart": "85119010 85119020 85119090"
+      }
     },
     "8512": {
       "chapter": "85",
@@ -4535,7 +4679,10 @@
       ],
       "noteVi": "Đèn — công suất, điện áp, loại LED/compact, công dụng",
       "subcodeCount": 11,
-      "sampleHs": "85121000"
+      "sampleHs": "85121000",
+      "boPhan": {
+        "machinePart": "85129010 85129020"
+      }
     },
     "8513": {
       "chapter": "85",
@@ -4553,7 +4700,10 @@
       ],
       "noteVi": "Đèn — công suất, điện áp, loại LED/compact, công dụng",
       "subcodeCount": 5,
-      "sampleHs": "85131030"
+      "sampleHs": "85131030",
+      "boPhan": {
+        "machinePart": "85139010 85139030 85139090"
+      }
     },
     "8514": {
       "chapter": "85",
@@ -4570,7 +4720,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 13,
-      "sampleHs": "85141100"
+      "sampleHs": "85141100",
+      "boPhan": {
+        "machinePart": "85149020 85149090"
+      }
     },
     "8515": {
       "chapter": "85",
@@ -4587,7 +4740,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 15,
-      "sampleHs": "85151100"
+      "sampleHs": "85151100",
+      "boPhan": {
+        "machinePart": "85159010 85159021 85159029 85159090"
+      }
     },
     "8516": {
       "chapter": "85",
@@ -4604,7 +4760,10 @@
       ],
       "noteVi": "Thiết bị gia dụng điện — công suất, điện áp, chức năng",
       "subcodeCount": 25,
-      "sampleHs": "85161011"
+      "sampleHs": "85161011",
+      "boPhan": {
+        "machinePart": "85169021 85169029 85169030 85169040 85169090"
+      }
     },
     "8517": {
       "chapter": "85",
@@ -4622,7 +4781,11 @@
       ],
       "noteVi": "Điện thoại/thiết bị viễn thông — model, SIM, bộ nhớ, 4G/5G",
       "subcodeCount": 31,
-      "sampleHs": "85171100"
+      "sampleHs": "85171100",
+      "boPhan": {
+        "machinePart": "85177100 85177910 85177921 85177929 85177991 85177992 85177999",
+        "officeMachinePart": "85177931 85177932 85177939"
+      }
     },
     "8518": {
       "chapter": "85",
@@ -4638,7 +4801,10 @@
       ],
       "noteVi": "Thiết bị âm thanh — model, công suất, điện áp",
       "subcodeCount": 27,
-      "sampleHs": "85181011"
+      "sampleHs": "85181011",
+      "boPhan": {
+        "machinePart": "85189010 85189020 85189030 85189040 85189090"
+      }
     },
     "8519": {
       "chapter": "85",
@@ -4674,17 +4840,18 @@
     },
     "8522": {
       "chapter": "85",
-      "titleVi": "Thiết bị âm thanh",
-      "template": "audioVideo",
+      "titleVi": "Bộ phận máy",
+      "template": "machinePart",
       "required": [
-        "modelNumber",
-        "power",
-        "voltage"
+        "application",
+        "material",
+        "dimensions",
+        "modelNumber"
       ],
       "recommended": [
-        "connectivity"
+        "form"
       ],
-      "noteVi": "Thiết bị âm thanh — model, công suất, điện áp",
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
       "subcodeCount": 9,
       "sampleHs": "85221000"
     },
@@ -4791,20 +4958,23 @@
     },
     "8529": {
       "chapter": "85",
-      "titleVi": "Màn hình/TV",
-      "template": "display",
+      "titleVi": "Bộ phận máy",
+      "template": "machinePart",
       "required": [
-        "screenSize",
-        "resolution",
-        "modelNumber",
-        "voltage"
+        "application",
+        "material",
+        "dimensions",
+        "modelNumber"
       ],
       "recommended": [
-        "panelType"
+        "form"
       ],
-      "noteVi": "Màn hình/TV — kích thước inch, độ phân giải, model",
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
       "subcodeCount": 19,
-      "sampleHs": "85291021"
+      "sampleHs": "85291021",
+      "boPhan": {
+        "officeMachinePart": "85299051 85299052 85299053 85299054 85299055 85299059"
+      }
     },
     "8530": {
       "chapter": "85",
@@ -4838,7 +5008,10 @@
       ],
       "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
       "subcodeCount": 14,
-      "sampleHs": "85311010"
+      "sampleHs": "85311010",
+      "boPhan": {
+        "machinePart": "85319010 85319020 85319030 85319090"
+      }
     },
     "8532": {
       "chapter": "85",
@@ -4939,18 +5112,18 @@
     },
     "8538": {
       "chapter": "85",
-      "titleVi": "Tủ/bảng điện",
-      "template": "controlPanel",
+      "titleVi": "Bộ phận máy",
+      "template": "machinePart",
       "required": [
-        "voltage",
-        "currentRating",
-        "machineFunction",
+        "application",
+        "material",
+        "dimensions",
         "modelNumber"
       ],
       "recommended": [
-        "dimensions"
+        "form"
       ],
-      "noteVi": "Tủ/bảng điện — điện áp, dòng, chức năng điều khiển, model",
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
       "subcodeCount": 11,
       "sampleHs": "85381011"
     },
@@ -4970,7 +5143,10 @@
       ],
       "noteVi": "Đèn — công suất, điện áp, loại LED/compact, công dụng",
       "subcodeCount": 40,
-      "sampleHs": "85391010"
+      "sampleHs": "85391010",
+      "boPhan": {
+        "machinePart": "85399010 85399020 85399030 85399090"
+      }
     },
     "8540": {
       "chapter": "85",
@@ -4986,7 +5162,10 @@
       ],
       "noteVi": "Linh kiện bán dẫn — mã part, chức năng, kiểu đóng gói",
       "subcodeCount": 12,
-      "sampleHs": "85401100"
+      "sampleHs": "85401100",
+      "boPhan": {
+        "machinePart": "85409100 85409900"
+      }
     },
     "8541": {
       "chapter": "85",
@@ -5035,7 +5214,10 @@
       ],
       "noteVi": "Nguồn/sạc — công suất, điện áp vào/ra, model",
       "subcodeCount": 19,
-      "sampleHs": "85431000"
+      "sampleHs": "85431000",
+      "boPhan": {
+        "machinePart": "85439010 85439020 85439030 85439040 85439090"
+      }
     },
     "8544": {
       "chapter": "85",
@@ -5107,17 +5289,17 @@
     "8548": {
       "chapter": "85",
       "titleVi": "Các bộ phận điện của máy móc hoặc thiết bị, chưa được chi tiết hoặc ghi ở nơi khác trong Chương này",
-      "template": "machineryGeneric",
+      "template": "machinePart",
       "required": [
-        "machineFunction",
-        "power",
-        "voltage"
+        "application",
+        "material",
+        "dimensions",
+        "modelNumber"
       ],
       "recommended": [
-        "modelNumber",
-        "frequency"
+        "form"
       ],
-      "noteVi": "Máy móc chung — chức năng chính, công suất, điện áp",
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
       "subcodeCount": 1,
       "sampleHs": "85480000"
     },
@@ -5243,7 +5425,10 @@
       ],
       "noteVi": "Ống nhòm/kính hiển vi — công dụng, độ phóng đại, model; nguồn điện nếu có",
       "subcodeCount": 5,
-      "sampleHs": "90051000"
+      "sampleHs": "90051000",
+      "boPhan": {
+        "machinePart": "90059010 90059090"
+      }
     },
     "9006": {
       "chapter": "90",
@@ -5385,7 +5570,10 @@
       ],
       "noteVi": "Dụng cụ đo tay/la bàn/cân — đại lượng đo, model; nguyên lý, nguồn điện tuỳ chọn",
       "subcodeCount": 7,
-      "sampleHs": "90141000"
+      "sampleHs": "90141000",
+      "boPhan": {
+        "machinePart": "90149010 90149090"
+      }
     },
     "9015": {
       "chapter": "90",
@@ -5438,7 +5626,10 @@
       ],
       "noteVi": "Dụng cụ đo tay/la bàn/cân — đại lượng đo, model; nguyên lý, nguồn điện tuỳ chọn",
       "subcodeCount": 11,
-      "sampleHs": "90171010"
+      "sampleHs": "90171010",
+      "boPhan": {
+        "machinePart": "90179030 90179040 90179090"
+      }
     },
     "9018": {
       "chapter": "90",
@@ -5634,7 +5825,10 @@
       ],
       "noteVi": "Thiết bị đo/cảm biến — đại lượng đo, nguyên lý, model, điện áp",
       "subcodeCount": 8,
-      "sampleHs": "90281010"
+      "sampleHs": "90281010",
+      "boPhan": {
+        "machinePart": "90289010 90289090"
+      }
     },
     "9029": {
       "chapter": "90",
@@ -5651,7 +5845,10 @@
       ],
       "noteVi": "Thiết bị đo/cảm biến — đại lượng đo, nguyên lý, model, điện áp",
       "subcodeCount": 7,
-      "sampleHs": "90291020"
+      "sampleHs": "90291020",
+      "boPhan": {
+        "machinePart": "90299010 90299020"
+      }
     },
     "9030": {
       "chapter": "90",
@@ -5668,7 +5865,10 @@
       ],
       "noteVi": "Thiết bị đo/cảm biến — đại lượng đo, nguyên lý, model, điện áp",
       "subcodeCount": 21,
-      "sampleHs": "90301000"
+      "sampleHs": "90301000",
+      "boPhan": {
+        "machinePart": "90309010 90309030 90309040 90309090"
+      }
     },
     "9031": {
       "chapter": "90",
@@ -5685,7 +5885,10 @@
       ],
       "noteVi": "Thiết bị đo/cảm biến — đại lượng đo, nguyên lý, model, điện áp",
       "subcodeCount": 13,
-      "sampleHs": "90311000"
+      "sampleHs": "90311000",
+      "boPhan": {
+        "machinePart": "90319030 90319040 90319050 90319090"
+      }
     },
     "9032": {
       "chapter": "90",
@@ -5702,22 +5905,25 @@
       ],
       "noteVi": "Thiết bị đo/cảm biến — đại lượng đo, nguyên lý, model, điện áp",
       "subcodeCount": 11,
-      "sampleHs": "90321000"
+      "sampleHs": "90321000",
+      "boPhan": {
+        "machinePart": "90329010 90329020 90329090"
+      }
     },
     "9033": {
       "chapter": "90",
       "titleVi": "Bộ phận và phụ kiện (chưa được chi tiết hoặc ghi ở các nhóm khác thuộc Chương này) dùng cho máy, thiết bị, dụng cụ hoặc đồ dùng thuộc Chương 90",
-      "template": "sensorInstrument",
+      "template": "machinePart",
       "required": [
-        "measurementType",
-        "principle",
-        "modelNumber",
-        "voltage"
+        "application",
+        "material",
+        "dimensions",
+        "modelNumber"
       ],
       "recommended": [
-        "dimensions"
+        "form"
       ],
-      "noteVi": "Thiết bị đo/cảm biến — đại lượng đo, nguyên lý, model, điện áp",
+      "noteVi": "Bộ phận máy — lắp cho máy gì, vật liệu, kích thước, mã part",
       "subcodeCount": 1,
       "sampleHs": "90330000"
     },
@@ -5843,7 +6049,10 @@
       ],
       "noteVi": "Đèn — công suất, điện áp, loại LED/compact, công dụng",
       "subcodeCount": 56,
-      "sampleHs": "94051110"
+      "sampleHs": "94051110",
+      "boPhan": {
+        "machinePart": "94059110 94059120 94059140 94059150 94059190 94059210 94059220 94059230 94059290 94059910 94059920 94059930 94059940 94059950 94059990"
+      }
     },
     "9406": {
       "chapter": "94",

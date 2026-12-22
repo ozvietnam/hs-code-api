@@ -3,7 +3,7 @@
 // (84791020, 84792020, 84794020, 84798120, 84798220, 84798970) gỡ power + voltage khỏi
 // required ở tầng hs-declaration-overrides.json, thêm modelNumber + dimensions vào recommended.
 // Ca ngược: các dòng "Hoạt động bằng điện" cùng phân nhóm (8479xx10, 84798969) và khuôn nhóm
-// 4 số 8479 / 84799090 (tương thích ch84-generic-fallback) vẫn giữ required [machineFunction, power, voltage].
+// 4 số 8479 vẫn giữ required [machineFunction, power, voltage].
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 
@@ -118,7 +118,7 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   );
 }
 
-// 4. Ca ngược: nhóm 4 số 8479 và mã 84799090 (dùng ở ch84-generic-fallback) giữ nguyên tầng heading.
+// 4. Ca ngược: nhóm 4 số 8479 giữ nguyên tầng heading. 84799090 là dòng "Bộ phận" nên khai theo khuôn bộ phận (#3233).
 {
   const df4 = declarationFields('8479');
   const req4 = (df4?.fields || []).filter((f) => f.required).map((f) => f.key);
@@ -132,9 +132,8 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   const spec9090 = getDeclarationFieldSpec('84799090');
   const req9090 = (spec9090?.required || []).map((f) => f.key);
   check(
-    'ca ngược 84799090 (ch84-generic-fallback): giữ source=heading và required [machineFunction, power, voltage]',
-    spec9090?.source === 'heading' &&
-      ['machineFunction', 'power', 'voltage'].every((k) => req9090.includes(k)),
+    '84799090 (dòng "Bộ phận" của 8479): source=heading, khuôn bộ phận, không đòi công suất và điện áp',
+    spec9090?.source === 'heading' && req9090.join() === 'application,material,dimensions,modelNumber',
     JSON.stringify({ source: spec9090?.source, req9090 })
   );
 }
@@ -439,6 +438,22 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
     msThieu.some((m) => m.key === 'dimensions') && msChuaRo.some((m) => m.key === 'dimensions'),
     JSON.stringify({ msThieu: msThieu.map((m) => m.key), msChuaRo: msChuaRo.map((m) => m.key) })
   );
+}
+
+// #3233 S7: dòng nằm dưới nút "Bộ phận" của nhóm máy khai theo khuôn bộ phận, không đòi công suất, SIM, môi chất lạnh như cả cái máy.
+{
+  const { duongDanNguyenVan } = require('../lib/hs-breadcrumb.js');
+  const khoa = (hs) => getDeclarationFieldSpec(hs).required.map((f) => f.key).join();
+  for (const [hs, ten] of [['85159029', 'Bép hàn MIG bằng đồng'], ['85177929', 'Khung điện thoại bằng nhôm'], ['84159019', 'Khay hứng nước của máy điều hòa bằng nhựa'], ['94059190', 'Chao đèn bằng thủy tinh'], ['85389019', 'Vỏ tủ điện bằng thép']]) {
+    check(`#3233 bộ phận ${hs} (${ten}): khuôn bộ phận`, khoa(hs) === 'application,material,dimensions,modelNumber', khoa(hs));
+  }
+  check('#3233 bo mạch đã lắp ráp (85177932, 85299055): không đòi vật liệu', ['85177932', '85299055'].every((hs) => khoa(hs) === 'application,modelNumber'), khoa('85299055'));
+  check('#3233 CA NGƯỢC: cả cái máy giữ khuôn cũ', khoa('85151100') === 'machineFunction,power,voltage' && /hasSim/.test(khoa('85171300')) && /coolingCapacity/.test(khoa('84151020')), khoa('85171300'));
+  check('#3233 CA NGƯỢC: "Bộ phận trao đổi nhiệt" (84195091) là thiết bị, "bộ phận nhân tạo của cơ thể" (90213100) là hàng y tế', /machineFunction/.test(khoa('84195091')) && /bodyContact/.test(khoa('90213100')), khoa('84195091'));
+  const CUA_CA_MAY = ['power', 'voltage', 'hasSim', 'refrigerant', 'flowRate', 'machineFunction', 'screenSize'];
+  const sai = Object.keys(require('../data/tax.json')).filter((hs) => /^(?:84|85|90|9405)/.test(hs) && !['84314300'].includes(hs)
+    && (duongDanNguyenVan(hs)?.en || []).some((x) => /^[\s-]*Parts\b/i.test(x)) && getDeclarationFieldSpec(hs).required.some((f) => CUA_CA_MAY.includes(f.key)));
+  check('#3233 quét cả biểu: không dòng "Bộ phận" nào của máy, đèn còn đòi thông số của cả cái máy', sai.length === 0, sai.slice(0, 8).join());
 }
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
