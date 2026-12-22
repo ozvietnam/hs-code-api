@@ -77,7 +77,24 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "852110",
+      "thuTu": 1,
+      "chuaSoHoa": "Thiếu khoá môi trường ghi (loại dùng băng từ)",
+      "nguon": "tieuDe.852110",
+      "trich": "852110 Loại dùng băng từ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "852190",
+      "thuTu": 2,
+      "phanConLai": true,
+      "nguon": "tieuDe.852190",
+      "trich": "852190 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85211010",
@@ -334,6 +351,8 @@
     "tax.85211090",
     "tax.85219019",
     "tax.85219099",
+    "tieuDe.852110",
+    "tieuDe.852190",
     "wco-op.852190.1"
   ],
   "phienBan": "HS2022+SEN2022",
@@ -345,8 +364,8 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 18,
-    "dat": 18,
+    "tong": 20,
+    "dat": 20,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -357,6 +376,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 2,
+      "soPhanNhom": 2,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false,
