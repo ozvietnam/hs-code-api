@@ -262,51 +262,22 @@ const TAX_RESPONSE = {
     policyByHs: nullable(str('Chính sách quản lý nguyên văn')),
     policyStatus: { type: 'string', enum: ['RECORDED', 'NOT_RECORDED'], description: 'NOT_RECORDED ≠ không có chính sách — đọc policyNoteVi' },
     policyNoteVi: str('Cảnh báo khi dữ liệu chính sách trống'),
-    policyBasisReview: {
-      type: 'object',
-      description: 'Chỉ có khi ô chính sách còn dẫn danh mục đã/đang bị thay theo khung KTCN 2026 (NĐ 37/2026). KHÔNG đổi policyByHs — báo để đối chiếu. Xem /api/ktcn-regime.',
-      properties: {
-        status: { type: 'string', enum: ['OUTDATED_BASIS', 'NEEDS_REVIEW'] },
-        items: { type: 'array', items: { type: 'object', properties: {
-          id: str('Mã quy tắc (plhq:<số hiệu> khi lấy từ sổ cộng đồng)'), labelVi: str('Căn cứ cũ'),
-          source: { type: 'string', enum: ['hs-code-api', 'oz-wiki-plhq'], description: 'hs-code-api = quy tắc KTCN 2026; oz-wiki-plhq = sổ đăng ký văn bản cộng đồng' },
-          relation: { type: 'string', enum: ['REPLACED', 'LIKELY_REPLACED', 'REVIEW', 'UPCOMING', 'EXPIRED', 'SUSPENDED'] },
-          url: str('Trang văn bản trong sổ cộng đồng (nếu có)'),
-          confidence: { type: 'string', enum: ['HIGH', 'MEDIUM', 'LOW'] },
-          effectiveFrom: str('Ngày văn bản mới có hiệu lực'),
-          replacedBy: { type: 'array', items: { type: 'object' } },
-          noteVi: str('Hướng dẫn đối chiếu'),
-        } } },
-        noteVi: str('Tóm tắt cho người khai'), asOf: str('Ngày đánh giá'), dataVersion: str('Phiên bản data/ktcn-regime-2026.json'),
-        registryVersion: str('Phiên bản sổ đăng ký cộng đồng oz-wiki-plhq'),
-      },
-    },
-    legalBasisRegistry: {
-      type: 'object',
-      description: 'Hiệu lực từng văn bản mà cột chính sách dẫn, theo sổ đăng ký cộng đồng oz-wiki-plhq (CC BY 4.0). hieuLucDaDoiChieu=false: chưa đối chiếu nguồn A — hiển thị như cảnh báo.',
-      properties: {
-        citations: { type: 'array', items: { type: 'object', properties: {
-          cited: str('Số hiệu như viết trong cột chính sách'), found: { type: 'boolean' }, soHieu: str('Số hiệu chuẩn'), ten: str('Tên văn bản'),
-          tinhTrang: { type: 'string', enum: ['CON_HIEU_LUC', 'HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC', 'CHUA_CO_HIEU_LUC', 'CHUA_XAC_MINH'] },
-          hetHieuLucTu: str('Ngày hết hiệu lực'), biThayTheBoi: { type: 'array', items: { type: 'string' } },
-          hieuLucDaDoiChieu: { type: 'boolean' }, url: str('Trang văn bản trong sổ cộng đồng'),
-        } } },
-        counts: { type: 'object' }, registryVersion: str('Phiên bản sổ'), syncedAt: str('Ngày đồng bộ'),
-      },
+    policyBasisStatus: {
+      type: 'string',
+      enum: ['OUTDATED_BASIS', 'NEEDS_REVIEW'],
+      description: 'Trạng thái rà hiệu lực căn cứ theo khung KTCN 2026 (NĐ 37/2026). Chỉ có khi ô chính sách dẫn danh mục đã/đang bị thay. Chi tiết xem /api/ktcn-regime.',
     },
     hsListings: {
       type: 'array',
-      description: 'Văn bản danh mục (phụ lục có mã HS) chứa mã này, theo bảng trích nguyên văn của sổ cộng đồng oz-wiki-plhq (docs/luoc-do-danh-muc-hs.md). Độc lập với cột chính sách cũ của biểu thuế. Chỉ có khi mã nằm trong ít nhất một bảng. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien. active=false: văn bản hết/chưa có hiệu lực hoặc chưa xác minh — không dùng để kết luận.',
+      description: 'Văn bản danh mục (phụ lục có mã HS) đang áp dụng chứa mã này, đã khử trùng theo soHieu/phuLuc/loaiTacDong/flag (theo sổ cộng đồng oz-wiki-plhq). Chỉ có khi mã nằm trong ít nhất một bảng đang hiệu lực. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien.',
       items: { type: 'object', properties: {
-        soHieu: str('Số hiệu văn bản danh mục'), ten: str('Tên văn bản'),
-        tinhTrang: { type: 'string', enum: ['CON_HIEU_LUC', 'HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC', 'CHUA_CO_HIEU_LUC', 'CHUA_XAC_MINH'] },
-        active: { type: 'boolean', description: 'Đang áp dụng tại hôm nay (giờ VN)' },
+        soHieu: str('Số hiệu văn bản danh mục'),
         match: { type: 'object', properties: { level: { type: 'string', enum: ['HS8', 'HS6', 'HS4'] }, code: str('Mã như ghi trong phụ lục') } },
-        moTa: str('Mô tả hàng nguyên văn trong phụ lục (dòng đầu tiên của nhóm)'), moTaMau: { type: 'array', items: { type: 'string' }, description: 'Tối đa 3 mô tả mẫu của các dòng đã gộp' }, soDong: { type: 'integer', description: 'Số dòng phụ lục gộp vào mục này (cùng văn bản, phụ lục, loại tác động, mức rủi ro, điều kiện)' }, phuLuc: str('Phụ lục'), nhom: str('Nhóm/STT trong phụ lục'),
+        phuLuc: str('Phụ lục'),
         loaiTacDong: { type: 'string', enum: ['KIEM_TRA_ATTP', 'KIEM_TRA_CHAT_LUONG', 'KIEM_DICH_DONG_VAT', 'KIEM_DICH_THUC_VAT', 'GIAY_PHEP', 'CAM_NHAP_KHAU', 'CAM_XUAT_KHAU', 'CONG_BO_HOP_QUY', 'DANG_KY_LUU_HANH', 'PHONG_VE_THUONG_MAI', 'CAT_GIAM_KIEM_TRA', 'KHAC'] },
-        mucRuiRo: { type: 'string', enum: ['CAO', 'TRUNG_BINH', 'THAP'] }, dieuKien: str('Giới hạn phạm vi in kèm dòng (nếu có)'),
-        trang: { type: 'integer' }, effectiveFrom: str('Ngày hiệu lực'), effectiveTo: str('Ngày hết hiệu lực'),
-        hieuLucDaDoiChieu: { type: 'boolean' }, table: { type: 'object' }, url: str('Bảng trong sổ cộng đồng'),
+        flag: str('Cờ thủ tục tương ứng (nếu có)'),
+        dieuKien: str('Giới hạn phạm vi rút gọn <= 120 ký tự (nếu có)'),
+        table: { type: 'object', description: 'Chỉ có { verified: false } khi bảng trích chưa xác minh bản gốc' },
       } },
     },
     reviewByName: { type: 'boolean', description: 'true = có ít nhất một dòng chính sách khớp THEO TÊN (policyByName) — mức NOTICE, hasActionablePolicy=true, ERP hiện "chuyên viên kiểm" chứ không phải cờ đỏ.' },
@@ -325,7 +296,7 @@ const TAX_RESPONSE = {
     tariff: { type: 'object', description: 'effectiveDate, lastCheckedAt, freshness (OK/DUE/...), noteVi' },
     breadcrumb: {
       type: 'object',
-      description: 'Chuỗi phân cấp theo chữ số của mã (phần → chương → nhóm → phân nhóm → tiêu đề quốc gia → dòng): trail, levels[], isResidual; với dòng "Loại khác" có thêm scopeVi/excludesVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi, excludesVi: "AI_CHUA_KIEM"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo). Trường `tree` cùng phản hồi cho siblingHsCodes (anh em cùng cha thật theo chữ số), parentCode, parentSuyRa (cha là tiêu đề bị lược khi nhập biểu thuế, tên chưa có), treePath.',
+      description: 'Đường dẫn phân cấp nguyên văn tiếng Việt (duongDanNguyenVan.vi, hoặc trail/levels khi khuyết) và isResidual; với dòng "Loại khác" có thêm scopeVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi: "AI_CHUA_KIEM"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo).',
     },
   },
 };
@@ -456,8 +427,7 @@ const paths = {
         'tờ khai đã thông quan, kèm mức tập trung), `tradeTerm` (mục từ điển tên thương mại ' +
         'đã khớp — ĐỌC `appliesWhenVi` trước khi dùng, vì mã đúng thường phụ thuộc khổ, dạng ' +
         'hoặc thành phần), `breadcrumb` (Phần → Chương → Nhóm → Phân nhóm; với mã tên là ' +
-        '"Loại khác" thì `scopeVi` là phạm vi và `excludesVi` là các mã anh em bị loại ' +
-        'trừ — chữ AI chưa kiểm, kèm `nguonLoaiTruong` = AI_CHUA_KIEM + `ghiChuNguonLoai`, chỉ gợi ý, không làm căn cứ), và `vatReduction` (`eligible: false` nghĩa là KHÔNG được giảm VAT theo ' +
+        '"Loại khác" thì `scopeVi` là phạm vi (chữ AI chưa kiểm, kèm `nguonLoaiTruong` = AI_CHUA_KIEM + `ghiChuNguonLoai`, chỉ gợi ý, không làm căn cứ), và `vatReduction` (`eligible: false` nghĩa là KHÔNG được giảm VAT theo ' +
         'NĐ 174/2025 — khai 8% sẽ bị truy thu). ' +
         'Cấp response còn có `avoidedCodes` (mã đã bị loại khỏi kết quả vì là bẫy nhầm lẫn, ' +
         'kèm lý do), `clarifyingQuestionsVi` (dữ kiện còn thiếu để chốt mã), `formWarning` ' +

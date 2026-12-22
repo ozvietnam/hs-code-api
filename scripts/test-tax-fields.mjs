@@ -244,14 +244,14 @@ try {
     check('gon=1 giữ trường Lễ tân in cho khách: canCuChiTiet (ngày hiệu lực), siblingHsCodes, policyBasisStatus, tableVerified=false',
       JSON.stringify(gj.canCuChiTiet) === JSON.stringify(rDef._j.canCuChiTiet) && Boolean(gj.canCuChiTiet?.mfn?.hieuLuc)
       && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
-      && gj.policyBasisStatus === rDef._j.policyBasisReview?.status && gj.policyBasisStatus === 'OUTDATED_BASIS'
+      && gj.policyBasisStatus === rDef._j.policyBasisStatus && gj.policyBasisStatus === 'OUTDATED_BASIS'
       && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
       && (gj.hsListings || []).some((l) => l.tableVerified === false),
       { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus });
     // CA NGƯỢC: mã không có anh em / không có rà căn cứ → bản gọn không bịa trường rỗng.
     const maKhongAnhEm = Object.values(taxData).map((r) => r.hs).find((hs) => {
       const d = buildTaxLookup(hs, { origin: 'CN' });
-      return d?.found && !(d.siblingHsCodes || []).length && !d.policyBasisReview?.status && !(d.hsListings || []).some((l) => l.table?.verified === false);
+      return d?.found && !(d.siblingHsCodes || []).length && !d.policyBasisStatus && !(d.hsListings || []).some((l) => l.table?.verified === false);
     });
     const gKhong = maKhongAnhEm ? buildTaxLookup(maKhongAnhEm, { origin: 'CN', gon: true }) : null;
     check('CA NGƯỢC gon=1: mã không có anh em / rà căn cứ / bảng chưa đối chiếu thì không sinh siblingHsCodes, policyBasisStatus, tableVerified',
@@ -260,7 +260,7 @@ try {
 
     // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
     const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
-    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
+    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && !('legalBasisRegistry' in fullAfter));
     const snapTax = JSON.stringify(fullAfter);
     mapTaxPayloadGon(fullAfter);
     check('#3086 mapTaxPayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(fullAfter) === snapTax);
@@ -642,7 +642,6 @@ try {
       '#3067 mục 5 /api/tax?hs=84742019&condition=used: bật usedMachineryPolicy, may-moc-da-qua-su-dung, QĐ 18/2019 + 02/2026 và giữ được ở gon=1',
       rTaxUsed._s === 200
         && rTaxUsed._j?.usedMachineryPolicy?.applicable === true
-        && (rTaxUsed._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
         && (rTaxUsed._j?.vanBanQuanLy || []).includes('18/2019/QĐ-TTg')
         && (rTaxUsed._j?.vanBanQuanLy || []).includes('02/2026/QĐ-TTg')
         && (rTaxUsed._j?.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18' && /18\/2019\/QĐ-TTg/.test(l.text) && /02\/2026\/QĐ-TTg/.test(l.text))

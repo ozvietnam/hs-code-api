@@ -56,29 +56,28 @@ try {
     rOff.code === 200 && dOff.found === true && dOff.policyLevel === 'BLOCKING',
     { code: rOff.code, policyLevel: dOff.policyLevel });
 
-  kiem('Mục 5.1 (38249999): warnings.summary và warnings.rawText không còn in 82/2022/NĐ-CP hay 113/2017/NĐ-CP làm nghĩa vụ hiện hành',
-    !/(?:82\/2022|113\/2017)\/N[ĐD]-CP/i.test(dOff.warnings?.rawText || '')
+  kiem('Mục 5.1 (38249999): warnings.summary không còn in 82/2022/NĐ-CP hay 113/2017/NĐ-CP làm nghĩa vụ hiện hành (bỏ rawText/rawSummaryBeforeGate/rawTextBeforeGate)',
+    !('rawText' in (dOff.warnings || {}))
+    && !('rawSummaryBeforeGate' in (dOff.warnings || {}))
+    && !('rawTextBeforeGate' in (dOff.warnings || {}))
     && !/hóa chất hạn chế sxkd,\s*phải khai báo hóa chất/i.test(dOff.warnings?.summary || '')
     && /26\/2026\/N[ĐD]-CP/i.test(dOff.warnings?.summary || '')
     && Array.isArray(dOff.warnings?.staleEnrichmentDocs)
     && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '82/2022/NĐ-CP')
-    && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '113/2017/NĐ-CP')
-    && Boolean(dOff.warnings?.rawSummaryBeforeGate)
-    && Boolean(dOff.warnings?.rawTextBeforeGate),
+    && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '113/2017/NĐ-CP'),
     dOff.warnings);
 
-  kiem('Mục 5.1 (38249999): bỏ nhãn Hạn chế SXKD oan từ 82/2022/NĐ-CP khỏi licenseTypes',
-    Array.isArray(dOff.warnings?.licenseTypes) && !dOff.warnings.licenseTypes.includes('Hạn chế SXKD'),
+  kiem('Mục 5.1 (38249999): warnings gọn bỏ licenseTypes (không còn nhãn Hạn chế SXKD oan)',
+    !('licenseTypes' in (dOff.warnings || {})),
     dOff.warnings?.licenseTypes);
 
   const dong102024 = (dOff.policyLines || []).find((l) => l.rule === 'CS_VB_HET_HIEU_LUC');
-  const cite102024 = (dOff.warnings?.legalCitations || []).find((c) => c.code === '10/2024/TT-BXD');
-  kiem('Mục 5.2 (38249999): policyLines & legalCitations ghi rõ 10/2024/TT-BXD bị thay bởi 41/2026/TT-BXD',
+  kiem('Mục 5.2 (38249999): policyLines & policyByHsHienHanh ghi rõ 10/2024/TT-BXD bị thay bởi 41/2026/TT-BXD (bỏ legalCitations trùng lặp)',
     Boolean(dong102024 && /41\/2026\/TT-BXD/.test(dong102024.text))
-    && Boolean(cite102024 && Array.isArray(cite102024.replacedBy) && cite102024.replacedBy.includes('41/2026/TT-BXD'))
+    && !('legalCitations' in (dOff.warnings || {}))
     && /41\/2026\/TT-BXD/.test(dOff.policyByHsHienHanh || '')
     && dOff.policyByHs === taxData['38249999']?.cs,
-    { dong102024, cite102024, policyByHsHienHanh: dOff.policyByHsHienHanh });
+    { dong102024, policyByHsHienHanh: dOff.policyByHsHienHanh });
 
   // Quét toàn biểu 11.871 mã: 80 mã dẫn 10/2024/TT-BXD và toàn bộ mã hasPolicy còn stale enriched
   let tong10Bxd = 0;

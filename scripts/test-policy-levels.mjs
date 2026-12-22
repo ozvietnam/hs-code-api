@@ -152,31 +152,31 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify([m2905.policyStatus, m2905.policyLevel, m2905.hasActionablePolicy]),
   );
   check(
-    '#1830 29051100: policyBasisReview=OUTDATED_BASIS và legalBasisRegistry.counts.expired === 2',
-    m2905.policyBasisReview?.status === 'OUTDATED_BASIS'
-      && m2905.legalBasisRegistry?.counts?.total === 2
-      && m2905.legalBasisRegistry?.counts?.expired === 2,
-    JSON.stringify([m2905.policyBasisReview?.status, m2905.legalBasisRegistry?.counts]),
+    '#1830 29051100: policyBasisStatus=OUTDATED_BASIS và bỏ legalBasisRegistry/policyBasisReview trùng lặp',
+    m2905.policyBasisStatus === 'OUTDATED_BASIS'
+      && !('legalBasisRegistry' in m2905)
+      && !('policyBasisReview' in m2905),
+    JSON.stringify([m2905.policyBasisStatus, 'legalBasisRegistry' in m2905, 'policyBasisReview' in m2905]),
   );
   check(
-    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, legalCitations đủ 2 văn bản hết hiệu lực',
+    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, bỏ legalCitations/legalDocs/rawText/ministries trùng lặp',
     m2905.warnings?.severity === 'LOW'
       && m2905.warnings?.rawSeverityBeforeGate === 'HIGH'
       && m2905.warnings?.orphanedFromTariffCs === true
       && m2905.warnings?.enrichmentStatus === 'AI_CHUA_KIEM_COT_CS_TRONG'
-      && m2905.warnings?.legalCitations?.length === 2
-      && m2905.warnings.legalCitations.every((c) => c.registryStatus === 'HET_HIEU_LUC' && c.expiredFrom === '2026-01-17' && (c.replacedBy || []).includes('26/2026/NĐ-CP'))
-      && (m2905.warnings?.legalDocs || []).every((d) => d.registryStatus === 'HET_HIEU_LUC' && d.expiredFrom === '2026-01-17' && (d.replacedBy || []).includes('26/2026/NĐ-CP')),
+      && !('legalCitations' in m2905.warnings)
+      && !('legalDocs' in m2905.warnings)
+      && !('rawText' in m2905.warnings)
+      && !('ministries' in m2905.warnings),
     JSON.stringify({
       sev: m2905.warnings?.severity,
       rawSev: m2905.warnings?.rawSeverityBeforeGate,
       orph: m2905.warnings?.orphanedFromTariffCs,
-      cites: m2905.warnings?.legalCitations?.length,
     }),
   );
   check(
-    '#1830 29051100: warnings.summary đã thay bằng câu chuẩn dẫn 26/2026/NĐ-CP và lưu rawSummaryBeforeGate',
-    Boolean(m2905.warnings?.rawSummaryBeforeGate)
+    '#1830 29051100: warnings.summary đã thay bằng câu chuẩn dẫn 26/2026/NĐ-CP và bỏ rawSummaryBeforeGate',
+    !('rawSummaryBeforeGate' in (m2905.warnings || {}))
       && /26\/2026\/NĐ-CP/.test(m2905.warnings?.summary || '')
       && /hết hiệu lực/.test(m2905.warnings?.summary || '')
       && /mã CAS/.test(m2905.warnings?.summary || ''),
@@ -233,7 +233,7 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
       rp.policyStatus === 'NOT_RECORDED'
         && rp.policyLevel === 'BLOCKING'
         && rp.hasActionablePolicy === true
-        && rp.policyBasisReview?.status === 'OUTDATED_BASIS'
+        && rp.policyBasisStatus === 'OUTDATED_BASIS'
         && rp.warnings?.orphanedFromTariffCs === true
         && rp.warnings?.severity === 'MEDIUM'
         && rp.nghiaVuHoaChatTheoMa?.trangThai === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS'
@@ -290,7 +290,7 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     const rawText = enr?.warnings?.rawText;
     if (!hasCs && rawText && String(rawText).trim()) {
       orphanCount += 1;
-      if (mapped.policyBasisReview?.status !== 'OUTDATED_BASIS') orphanBadBasis += 1;
+      if (mapped.policyBasisStatus !== 'OUTDATED_BASIS') orphanBadBasis += 1;
       if (mapped.warnings?.orphanedFromTariffCs !== true || mapped.warnings?.enrichmentStatus !== 'AI_CHUA_KIEM_COT_CS_TRONG') {
         orphanBadFlag += 1;
       }

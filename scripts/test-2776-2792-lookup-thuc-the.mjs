@@ -60,8 +60,8 @@ try {
   );
   const off7224 = buildTaxLookup('72249000', { name: 'Thép hợp kim dạng thanh' });
   check(
-    'TaxLookup (cờ TẮT) 72249000 giữ nguyên BLOCKING và policyProcedures như main',
-    off7224.policyLevel === 'BLOCKING' && (off7224.vanBanQuanLy || []).includes('07/2023/TT-NHNN') && Array.isArray(off7224.policyProcedures) && off7224.policyProcedures.length > 0,
+    'TaxLookup (cờ TẮT) 72249000 giữ nguyên BLOCKING và vanBanQuanLy có 07/2023/TT-NHNN (bỏ policyProcedures khỏi /api/tax)',
+    off7224.policyLevel === 'BLOCKING' && (off7224.vanBanQuanLy || []).includes('07/2023/TT-NHNN') && off7224.policyProcedures === undefined,
     { lvl: off7224.policyLevel, vb: off7224.vanBanQuanLy, proc: off7224.policyProcedures?.length },
   );
 

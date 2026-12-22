@@ -29,8 +29,8 @@ const check = (name, cond, extra = '') => {
 
 // 1. Bánh mè 19059090 — ví dụ trong bài: KT ATTP theo QĐ 1182 → nay TT 28/2026/TT-BCT
 const cake = mapTaxLookup('19059090');
-const r1 = cake.policyBasisReview;
-check('19059090: căn cứ cũ, đã bị thay', r1?.status === 'OUTDATED_BASIS' && r1.items[0].id === 'bct-attp-1182', JSON.stringify(r1));
+const r1 = policyBasisReview(cake.policyByHs);
+check('19059090: căn cứ cũ, đã bị thay (policyBasisStatus=OUTDATED_BASIS)', cake.policyBasisStatus === 'OUTDATED_BASIS' && !('policyBasisReview' in cake) && r1?.status === 'OUTDATED_BASIS' && r1.items[0].id === 'bct-attp-1182', JSON.stringify(r1));
 check('19059090: văn bản thay là TT 28/2026/TT-BCT, hiệu lực 17/7/2026',
   r1?.items[0].replacedBy[0].code === '28/2026/TT-BCT' && r1.items[0].effectiveFrom === '2026-07-17' && r1.items[0].confidence === 'HIGH');
 check('19059090: KHÔNG đổi policyByHs', /1182\/QĐ-BCT-PL2-2021/.test(cake.policyByHs || ''));
@@ -106,11 +106,13 @@ check('bkhcn-29-2025 tách REPLACED/HIGH (29/2025 -> 36/2026); 2711 giữ LIKELY
   && lk84145199.policyLevel === 'NOTICE',
   JSON.stringify({ pb292025: pb292025?.items?.[0], pb2711: pb2711?.items?.[0], level84145199: lk84145199.policyLevel }));
 
-// 5. Trích dẫn pháp luật trong warnings gắn trạng thái khung 2026
+// 5. Trích dẫn pháp luật qua regimeStatusForCode gắn trạng thái khung 2026; warnings gọn không lặp legalCitations/legalDocs
 const car = mapTaxLookup('84281031');
-const cites = [...(car.warnings?.legalCitations || []), ...(car.warnings?.legalDocs || [])];
-check('legalCitations/legalDocs có regime2026 cho TT 12/2022/TT-BGTVT',
-  cites.some((c) => /12\/2022\/TT-BGTVT/.test(c.code || '') && c.regime2026?.replacedBy?.includes('49/2026/TT-BXD')), JSON.stringify(cites.map((c) => c.code)));
+const reg122022 = regimeStatusForCode('12/2022/TT-BGTVT', { csText: car.policyByHs });
+check('regimeStatusForCode có replacedBy 49/2026/TT-BXD cho TT 12/2022/TT-BGTVT và warnings không lặp legalCitations/legalDocs',
+  Boolean(reg122022?.replacedBy?.includes('49/2026/TT-BXD'))
+  && !('legalCitations' in (car.warnings || {}))
+  && !('legalDocs' in (car.warnings || {})), JSON.stringify(reg122022));
 check('regimeStatusForCode: số hiệu lạ → null', regimeStatusForCode('42/2019/TT-BCT') === null);
 
 // 6. Toàn vẹn dữ liệu
@@ -124,8 +126,8 @@ const dead = regime.superseded.filter((s) => !rows.some((r) => s.patterns.some((
 check('mọi quy tắc khớp ít nhất một dòng biểu thuế (không có quy tắc chết)', dead.length === 0, dead.map((d) => d.id).join());
 const allItems = rows.flatMap((r) => (r.cs ? policyBasisReview(r.cs)?.items || [] : []));
 check('toàn biểu thuế: mọi mục REPLACED (kể cả từ sổ cộng đồng) đều HIGH', allItems.every((i) => i.relation !== 'REPLACED' || i.confidence === 'HIGH'), JSON.stringify(allItems.filter((i) => i.relation === 'REPLACED' && i.confidence !== 'HIGH').slice(0, 3)));
-const cakeDocs = [...(cake.warnings?.legalCitations || []), ...(cake.warnings?.legalDocs || [])].filter((c) => /1182/.test(c.code || ''));
-check('19059090: trích dẫn 1182 trong warnings có regime2026 khớp quy tắc ATTP', cakeDocs.length > 0 && cakeDocs.every((c) => c.regime2026?.ruleId === 'bct-attp-1182'), JSON.stringify(cakeDocs.map((c) => [c.code, c.regime2026])));
+const reg1182 = regimeStatusForCode('1182/QĐ-BCT', { csText: cake.policyByHs });
+check('19059090: regimeStatusForCode cho 1182 khớp quy tắc ATTP (không lặp trong warnings)', reg1182?.ruleId === 'bct-attp-1182' && !('legalCitations' in (cake.warnings || {})), JSON.stringify(reg1182));
 check('regimeSummary không lộ regex', !JSON.stringify(regimeSummary()).includes('patterns'));
 
 // 7. Bảng thủ tục đã theo khung mới
