@@ -673,7 +673,7 @@ async function main() {
     assert.equal(timMucTuDienBuoc0(t), null, `7h: "${t}" là món khác, không được nhận theo cụm bổ ngữ`);
   }
   for (const t of ['电磁流量计 管道式', '蓝牙耳机套装', '硫酸 桶装', 'Dây cáp sạc điện thoại', 'H3PO4 nguyên chất', 'H3PO4 đóng can 25kg', 'đóng can 25kg H3PO4', `H3PO4 - 85${PT}`,
-    `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`]) {
+    `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`, 'Hóa chất H3PO4', 'Hoá chất H3PO4', 'Hóa chất xử lý nước H3PO4', 'H3PO4 battery grade']) {
     assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
   }
   // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
