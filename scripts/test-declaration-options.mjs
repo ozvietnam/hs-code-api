@@ -521,6 +521,7 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   };
   try {
     const r8709 = await callPrec('87091100');
+    const r3817 = await callPrec('38170000');
     const rClean = await callPrec('85013170');
     check(
       '#3143 GET /api/precedents?hs=87091100: lọc bỏ 4967/TB-TCHQ, gắn coTienLeTraiChieu=true + tienLeBiThayThe + canhBaoThayTheVi',
@@ -532,6 +533,17 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
         && /4967\/TB-TCHQ/.test(r8709.body?.canhBaoThayTheVi || '')
         && /23956\/TB-CHQ/.test(r8709.body?.canhBaoThayTheVi || ''),
       JSON.stringify(r8709.body),
+    );
+    check(
+      '#3143 [P1-3] GET /api/precedents?hs=38170000 (3349 -> 3408 giữ nguyên mã 38170000): trả tienLeBiThayThe + canhBaoThayTheVi gọn sạch, KHÔNG đặt coTienLeTraiChieu=true',
+      r3817.statusCode === 200
+        && r3817.body?.found === true
+        && r3817.body?.coTienLeTraiChieu === undefined
+        && (r3817.body?.tienLeBiThayThe || []).some((x) => x.soHieuCu === '3349/TB-TCHQ' && x.soHieuMoi === '3408/TB-TCHQ' && x.maMoi === '38170000')
+        && /giữ nguyên mã 38170000/.test(r3817.body?.canhBaoThayTheVi || '')
+        && !/tại mã 38170000.*sang mã 38170000/.test(r3817.body?.canhBaoThayTheVi || '')
+        && !/sang mã null/.test(r3817.body?.canhBaoThayTheVi || ''),
+      JSON.stringify({ co: r3817.body?.coTienLeTraiChieu, cb: r3817.body?.canhBaoThayTheVi, ds: r3817.body?.tienLeBiThayThe }),
     );
     check(
       '#3143 ca âm tính GET /api/precedents?hs=85013170: không gắn tienLeBiThayThe hay coTienLeTraiChieu',
@@ -580,12 +592,21 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   const ctAgv = ktc.timTienLeTraiChieuNhomCanhTranh('87091100', hangAgv, ['87091100', '84287000', '87168090']);
   const tb8704 = (ctAgv.nhomCanhTranh?.[0]?.tienLe || []).map((t) => t.soHieu);
   check(
-    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 với đủ 5 thông báo 2025 và dẫn 4967 bị 23956 thay',
+    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 với đủ 5 thông báo 2025, loaiTruSoTay=true (8709->8704) và dẫn 4967 bị 23956 thay',
     ctAgv.coTraiChieu === true
       && ctAgv.nhomCanhTranh?.[0]?.hs === '87046029'
+      && ctAgv.nhomCanhTranh?.[0]?.loaiTruSoTay === true
+      && ctAgv.nhomCanhTranh?.[0]?.cungNhom === false
       && ['19554/CHQ-NVTHQ', '23956/TB-CHQ', '22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ'].every((n) => tb8704.includes(n))
       && ctAgv.tienLeBiThay.some((b) => b.soHieuCu === '4967/TB-TCHQ' && b.soHieuMoi === '23956/TB-CHQ'),
     JSON.stringify({ ctAgv }),
+  );
+  const hs0402 = lastOf('0402');
+  const moRong0402 = ktc.moRongMaCanhTranh(hs0402, { tenHang: 'sữa bột công thức', moTa: 'sữa bột công thức' });
+  check(
+    '#3143 [P1-1] đọc sổ tay loaiTru qua loadSoTay và tách đa nhóm sangNhom (0402 -> 1901|2106): mở rộng đủ cả 1901 lẫn 2106',
+    moRong0402.some((c) => c.startsWith('1901')) && moRong0402.some((c) => c.startsWith('2106')),
+    JSON.stringify([...new Set(moRong0402.map((c) => c.slice(0, 4)))].sort()),
   );
 
   const optsAgv = buildDeclarationOptions({
@@ -646,6 +667,57 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
       && ct8517LacDe.coTraiChieu === false
       && ctKepGiay.coTraiChieu === false,
     JSON.stringify({ ctAgvDaDung, ct8517LacDe, ctKepGiay }),
+  );
+  // 15g. [P1-2] Mã thay thế CÙNG nhóm 4 số (85177999 -> 85177921, 18172 -> 19758): kind=CUNG_NHOM, đứng đầu sameGroup, không in "nhóm 8517 với nhóm 8517"
+  const hangKhung8517 = 'Khung điện thoại bằng nhôm hợp kim dùng cho điện thoại di động';
+  const optsKhung8517 = buildDeclarationOptions({
+    top: { hs: '85177999', confidence: 88, reason: 'Bộ phận khác của thiết bị điện thoại' },
+    results: [
+      { hs: '85177999', confidence: 88, reason: 'Bộ phận khác của thiết bị điện thoại' },
+      { hs: '85177991', confidence: null, reason: 'Dòng cùng nhóm khác AI cân nhắc trước', source: 'engine-loop:alt' },
+      { hs: '85177921', confidence: null, reason: 'AI loại nhầm dòng cùng nhóm', source: 'engine-loop:alt' },
+    ],
+    dossier: { product: { nameVi: hangKhung8517, form: 'bộ phận' }, decision: 'CHOT', alternatives: [] },
+    review: { needed: false, reasons: [] },
+    ruiRoOverride: 'THAP',
+  });
+  const opt21 = optsKhung8517.find((x) => x.hs === '85177921');
+  check(
+    '#3143 [P1-2] cặp thay thế cùng nhóm 85177999 -> 85177921: kind=CUNG_NHOM, đứng đầu sameGroup, giữ 19758 thay 18172, không lặp "nhóm 8517 với nhóm 8517" hay "nhóm cạnh tranh"',
+    optsKhung8517[0]?.hs === '85177999'
+      && optsKhung8517[0].ruiRo === 'VUA'
+      && /19758\/TB-CHQ/.test(optsKhung8517[0].ruiRoVi || '')
+      && !/nhóm cạnh tranh/.test(optsKhung8517[0].ruiRoVi || '')
+      && optsKhung8517[1]?.hs === '85177921'
+      && opt21?.kind === 'CUNG_NHOM'
+      && /19758\/TB-CHQ \(thay 18172\/TB-CHQ\)/.test(opt21.canCuVi || '')
+      && !/nhóm 8517 với nhóm 8517/.test(opt21.dieuKienVi || '')
+      && !/nhóm cạnh tranh/.test(`${opt21.canCuVi || ''} ${opt21.ruiRoVi || ''}`),
+    JSON.stringify({ o0: optsKhung8517[0], opt21, all: kinds(optsKhung8517) }),
+  );
+
+  // 15h. [P2-1] Nhiều TB cũ cùng trỏ về 1 maMoi (19053220 -> 18069090: 3682..3675 -> 2090..2094): giữ đủ ánh xạ (thay ...) cho từng TB
+  const hangKeo = 'Kẹo sô cô la có nhân Ferrero Rocher dạng khối cầu gồm lớp bánh xốp ở giữa và lớp kem sô cô la';
+  const optsKeo = buildDeclarationOptions({
+    top: { hs: '19053220', confidence: 85, reason: 'Bánh xốp phủ sô cô la' },
+    results: [{ hs: '19053220', confidence: 85, reason: 'Bánh xốp phủ sô cô la' }],
+    dossier: { product: { nameVi: hangKeo, form: 'hoàn chỉnh' }, decision: 'CHOT', alternatives: [] },
+    review: { needed: false, reasons: [] },
+  });
+  const opt1806 = optsKeo.find((x) => x.hs === '18069090');
+  const capKeo = [
+    ['2090/TB-TCHQ', '3682/TB-TCHQ'],
+    ['2091/TB-TCHQ', '3678/TB-TCHQ'],
+    ['2092/TB-TCHQ', '3677/TB-TCHQ'],
+    ['2093/TB-TCHQ', '3676/TB-TCHQ'],
+    ['2094/TB-TCHQ', '3675/TB-TCHQ'],
+  ];
+  check(
+    '#3143 [P2-1] nhiều TB cũ trỏ về cùng maMoi (19053220 -> 18069090): giữ đủ cả 5 cặp (thay 3682..3675) trên ruiRoVi và canCuVi',
+    optsKeo[0]?.ruiRo === 'VUA'
+      && Boolean(opt1806)
+      && capKeo.every(([moi, cu]) => (optsKeo[0].ruiRoVi || '').includes(`${moi} (thay ${cu})`) && (opt1806.canCuVi || '').includes(`${moi} (thay ${cu})`)),
+    JSON.stringify({ ruiRoVi: optsKeo[0]?.ruiRoVi, canCuVi: opt1806?.canCuVi }),
   );
 }
 

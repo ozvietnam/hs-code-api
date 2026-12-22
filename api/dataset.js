@@ -606,12 +606,23 @@ module.exports = async function handler(req, res) {
           maMoi: m.moi.ma,
           canCu: m.canCu,
         }));
+        const coTraiChieu = tienLeBiThayThe.some((x) => Boolean(x.maMoi) && x.maMoi !== x.maCu);
         const moTa = tienLeBiThayThe
-          .map((x) => `${x.soHieuCu}${x.ngayCu ? ` (${x.ngayCu})` : ''} tại mã ${x.maCu} đã bị thay thế bởi ${x.soHieuMoi}${x.ngayMoi ? ` (${x.ngayMoi})` : ''} sang mã ${x.maMoi}`)
+          .map((x) => {
+            const cuLabel = `${x.soHieuCu}${x.ngayCu ? ` (${x.ngayCu})` : ''}`;
+            const moiLabel = `${x.soHieuMoi}${x.ngayMoi ? ` (${x.ngayMoi})` : ''}`;
+            if (x.maMoi && x.maMoi !== x.maCu) {
+              return `${cuLabel} tại mã ${x.maCu} đã bị thay thế bởi ${moiLabel} sang mã ${x.maMoi}`;
+            }
+            if (x.maMoi && x.maMoi === x.maCu) {
+              return `${cuLabel} đã bị sửa đổi, thay thế bởi ${moiLabel} (giữ nguyên mã ${x.maMoi})`;
+            }
+            return `${cuLabel} đã bị thay thế bởi ${moiLabel}`;
+          })
           .join('; ');
         return {
           tienLeBiThayThe,
-          coTienLeTraiChieu: true,
+          ...(coTraiChieu ? { coTienLeTraiChieu: true } : {}),
           canhBaoThayTheVi: `Cảnh báo tiền lệ đã bị Hải quan sửa đổi/thay thế: ${moTa}. Không dùng văn bản cũ làm căn cứ ủng hộ.`,
         };
       };
