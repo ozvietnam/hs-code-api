@@ -1317,7 +1317,7 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
   const MON = [
     ['8428', 'Thang máy chở khách', '842810'], ['8428', 'Bộ thang máy gia đình', '842810'], ['8428', 'Hệ thống thang máy 2 tốc độ', '842810'], ['8477', 'Máy đùn nhựa', '847720'], ['8477', 'Dây chuyền máy đùn nhựa', '847720'],
     ['8441', 'Máy cắt xén giấy', '844110'], ['8461', '1 bộ máy cưa vòng', '846150'], ['8482', 'Ổ bi', '848210'], ['8482', 'Ổ đũa côn model ABC-123', '848220'], ['8516', 'Lò vi sóng', '851650'],
-    ['8536', 'Khối cầu chì, loại sử dụng cho xe có động cơ', '853610'], ['8518', 'bo micro khong day', '851810'], ['3208', 'Sơn polyme acrylic', '320820'],
+    ['8536', 'Khối cầu chì, loại sử dụng cho xe có động cơ', '853610'], ['8518', 'bo micro khong day', '851810'], ['8518', 'Combo micro karaoke', '851810'], ['3208', 'Sơn polyme acrylic', '320820'],
     ['3208', 'Từ polyme acrylic hoặc polyme vinyl', '320820'], ['8708', 'Các bộ phận và phụ kiện khác Vô lăng, trụ lái dùng cho xe thuộc nhóm 87.03', '870894'],
     ['8542', 'Mạch điện tử tích hợp Bộ nhớ', '854232'], ['9404', 'Khung đệm', '940410'], ['8522', 'Cụm đầu đọc - ghi', '852210'],
   ];
