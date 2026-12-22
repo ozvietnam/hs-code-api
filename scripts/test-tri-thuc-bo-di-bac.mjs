@@ -207,6 +207,24 @@ await test('6. T1 một lượt Móng tay giả -> 39269099 đạt kiemVet 4 b�
   assert.equal(kq.bacDaChungMinh, 6);
 });
 
+await test('6b. T1 một lượt không phễu: dấu "đã kiểm vết" theo vết của chính mục từ điển, không theo vết máy dựng lại', async () => {
+  // Vết của mục đạt kiemVet: ghi dấu đã kiểm.
+  const dat = await diBacPhanLoai({ tenHang: 'Hạt dao bào' }, { kemRuiRo: false });
+  assert.equal(dat.maChot, '82082000');
+  assert.equal(dat.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
+  assert.equal(JSON.stringify(dat.hopDongKetQua.review.reasons).includes('chưa đạt kiểm vết'), false);
+  // Ca ngược: vết của mục chưa đạt. Mã giữ nguyên, nhưng ghi rõ chưa đạt và không tự chốt, kể cả mục không có giả định nào.
+  for (const [tenHang, ma] of [['Móng tay giả', '39269099'], ['Pallet nhựa chống tĩnh điện', '39239090']]) {
+    const kq = await diBacPhanLoai({ tenHang }, { kemRuiRo: false });
+    assert.equal(kq.trangThai, TRANG_THAI_H4.CHOT, tenHang);
+    assert.equal(kq.maChot, ma);
+    assert.equal(kq.nguonQuyetDinh, 'CUA_A_MOT_LUOT_CHUA_DAT_KIEM_VET');
+    assert.equal(kq.daChot, false);
+    assert.equal(kq.hopDongKetQua.status, 'REVIEW');
+    assert.ok(kq.hopDongKetQua.review.reasons.some((x) => x.includes('chưa đạt kiểm vết')));
+  }
+});
+
 await test('7. T1 mâu thuẫn giả định (Móng tay giả bằng kim loại mạ vàng, không dùng nhựa) -> không chốt mù 39269099, dừng hỏi', async () => {
   const kq = await diBacPhanLoai({
     tenHang: 'Móng tay giả',
@@ -817,7 +835,7 @@ await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua 
       }),
     },
   );
-  assert.notEqual(kqBiThuThach.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
+  assert.ok(!/^CUA_A_MOT_LUOT/.test(kqBiThuThach.nguonQuyetDinh || ''));
   assert.equal(kqBiThuThach.trangThai, TRANG_THAI_H4.DUNG_HOI);
   assert.equal(kqBiThuThach.daChot, false);
   assert.ok(kqBiThuThach.nhatKyGoi.some((b) => b.bac === '4 số'), 'phải đi vào bước 4–5 đấu bậc 4');
@@ -840,7 +858,7 @@ await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua 
       }),
     },
   );
-  assert.equal(kqMotNhom.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
+  assert.equal(kqMotNhom.nguonQuyetDinh, 'CUA_A_MOT_LUOT_CHUA_DAT_KIEM_VET');
   assert.equal(kqMotNhom.trangThai, TRANG_THAI_H4.CHOT);
   assert.equal(kqMotNhom.maChot, '39269099');
 });
