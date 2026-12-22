@@ -61,6 +61,22 @@ Nhãn đã được đẩy về **bước cuối cùng** (OZV-272). Dù vậy, �
    (không đếm được ca nào, thiếu `EXIT=`, `EXIT≠0`, có ca đỏ, hoặc có dòng trượt vì thiếu gói).
    Nó chỉ **đọc** log, không chạy test, không ghi `data/`.
 
+   **Chạy nhiều bộ test lẻ chung một log (`--nhieu-bo`):** Mặc định (log một lệnh, dùng `>` ghi đè mỗi lần
+   chạy lại), `dem-ca-test.mjs` lấy dòng `EXIT=` cuối cùng để khỏi dính `EXIT=` của lần chạy cũ ghi nối.
+   Khi chạy vòng lặp nhiều bộ test cùng đổ vào một tệp log (mỗi bộ tự in `; echo "EXIT=$?"`), **bắt buộc**
+   truyền `--nhieu-bo` (hoặc giữ một `EXIT=` tổng cuối chuỗi bằng `rc=0; ... || rc=1; echo "EXIT=$rc"`),
+   nếu không một bộ `EXIT=1` ở giữa sẽ bị `EXIT=0` cuối log che khuất:
+
+   ```bash
+   # Cách A: vẫn ghi từng EXIT=$? sau mỗi bộ → chấm bằng --nhieu-bo (mọi EXIT phải bằng 0)
+   for t in scripts/test-a.mjs scripts/test-b.mjs; do node "$t"; echo "EXIT=$?"; done > /tmp/hs-multi.log 2>&1
+   node scripts/dem-ca-test.mjs /tmp/hs-multi.log --nhieu-bo
+
+   # Cách B: gộp nhiều bộ với biến tích luỹ rc, chỉ in một EXIT= cuối
+   rc=0; for t in scripts/test-a.mjs scripts/test-b.mjs; do node "$t" || rc=1; done > /tmp/hs-multi.log 2>&1; echo "EXIT=$rc" >> /tmp/hs-multi.log
+   node scripts/dem-ca-test.mjs /tmp/hs-multi.log
+   ```
+
 3. **Bình luận soát trên PR phải dán TỔNG SỐ CA TEST CHẠY THẬT**, không chỉ ghi chữ "xanh".
    Dán nguyên dòng mà `dem-ca-test.mjs` in ra, ví dụ:
 
