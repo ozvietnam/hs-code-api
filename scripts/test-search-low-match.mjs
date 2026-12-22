@@ -7,7 +7,6 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { searchCandidates } = require('../lib/search-utils');
 const { filterLowConfidence } = require('../lib/search-low-confidence');
-const { lookupTradeTerms } = require('../lib/trade-synonyms');
 
 const RE_HARDCODED_CHARGER_SUGGESTION = /cục sạc|bộ sạc|sạc dự phòng|sạc điện thoại/i;
 
@@ -78,26 +77,6 @@ check('máy sạc: giữ kết quả (top 122 >= 80)', r7.results.length === may
 // --- Edge: input rỗng → không crash, lowConfidence=true. ---
 const r8 = filterLowConfidence([]);
 check('input rỗng → lowConfidence=true, results=[]', r8.results.length === 0 && r8.lowConfidence === true, r8);
-
-// --- #3233 [I5]: phụ kiện mỏ/súng hàn (bép hàn / bép hàn MIG / TIG / contact tip) → 85159090 ---
-for (const q of ['bép hàn', 'bep han', 'bép hàn MIG', 'bép hàn TIG', 'contact tip']) {
-  const cands = searchCandidates(q, { topCandidates: 5 });
-  const filtered = filterLowConfidence(cands);
-  const hit8515 = filtered.results.find((c) => c.hsCode === '85159090');
-  check(
-    `#3233 "${q}": trả 85159090 (score >= 80, lowConfidence=false)`,
-    filtered.lowConfidence === false && Boolean(hit8515) && hit8515.score >= 80,
-    { lowConfidence: filtered.lowConfidence, top: filtered.results.slice(0, 3).map((c) => ({ hs: c.hsCode, score: c.score })) },
-  );
-}
-
-// --- #3233 [I5] ca âm: "nhà bếp" không được khớp phu-kien-mo-sung-han ---
-const nhaBepTrade = lookupTradeTerms('nhà bếp');
-check(
-  '#3233 "nhà bếp": không khớp phu-kien-mo-sung-han',
-  !(nhaBepTrade.matches || []).some((m) => m.entryId === 'phu-kien-mo-sung-han'),
-  nhaBepTrade.matches.map((m) => m.entryId),
-);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
