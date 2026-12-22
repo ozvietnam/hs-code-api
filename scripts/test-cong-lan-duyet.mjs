@@ -23,6 +23,7 @@ import {
   coDuyetLan2,
   quyetLanDuyet,
   taoNhanGhiChu,
+  docMergeBaseSha,
   xuLyPr,
 } from '../.github/lan-duyet/lan-duyet-ci.mjs';
 
@@ -281,6 +282,79 @@ kiem('tep === null -> failure', quyetLanDuyet({ sha: SHA_1, tep: null, thanPr: P
       && goiPatch.length === 1 && goiPatch[0].args.includes('repos/ozvietnam/hs-code-api/issues/comments/802')
       && goiPostComment.length === 0
       && Boolean(goiStatus && goiStatus.args.includes('state=success')));
+  }
+
+  // Kịch bản 3-6: So bang-co.json theo merge-base thật của PR (tránh báo đỏ oan khi main vừa gộp cờ khác)
+  {
+    const SHA_BASE = '0'.repeat(40);
+    const enc = (obj) => Buffer.from(JSON.stringify(obj), 'utf8').toString('base64');
+    const co1 = (ten, o = {}) => ({ ten, macDinhBat: false, doiQuyetDinhLLM: true, ...o });
+    const taoGhBangCo = ({ mergeBaseOut = SHA_BASE, bangBase, bangHead, compareThrows = false }) => (args) => {
+      if (args[0] === 'api' && args[1] === 'repos/ozvietnam/hs-code-api/pulls/4001') {
+        return JSON.stringify({ state: 'open', base: 'main', sha: SHA_1, soTep: 1, body: '## Phiếu làn 2\nkhông áp dụng' });
+      }
+      if (args[0] === 'api' && args[1] === '--paginate' && args[2] === 'repos/ozvietnam/hs-code-api/pulls/4001/files?per_page=100') {
+        return JSON.stringify(['data/luat/bang-co.json', null]);
+      }
+      if (args[0] === 'api' && args[1] === '--paginate' && args[2] === 'repos/ozvietnam/hs-code-api/issues/4001/comments?per_page=100') {
+        return '';
+      }
+      if (args[0] === 'api' && args[1] === `repos/ozvietnam/hs-code-api/compare/main...${SHA_1}?per_page=1`) {
+        if (compareThrows) throw new Error('compare unavailable');
+        return `${mergeBaseOut}\n`;
+      }
+      if (args[0] === 'api' && args[1] === `repos/ozvietnam/hs-code-api/contents/data/luat/bang-co.json?ref=${SHA_BASE}`) {
+        return enc(bangBase);
+      }
+      if (args[0] === 'api' && args[1] === `repos/ozvietnam/hs-code-api/contents/data/luat/bang-co.json?ref=${SHA_1}`) {
+        return enc(bangHead);
+      }
+      return '';
+    };
+
+    const k3 = xuLyPr('ozvietnam/hs-code-api', 4001, {
+      ghFn: taoGhBangCo({
+        bangBase: { co: [co1('CO_CU')] },
+        bangHead: { co: [co1('CO_CU'), co1('CO_MOI_TAT')] },
+      }),
+    });
+    kiem('xuLyPr kịch bản 3 (main có cờ mới khác sau merge-base, PR chỉ thêm cờ TẮT): Làn 1 success không báo GO_CO',
+      k3?.state === 'success' && k3?.lan === 1);
+
+    const k4 = xuLyPr('ozvietnam/hs-code-api', 4001, {
+      ghFn: taoGhBangCo({
+        bangBase: { co: [co1('CO_CU'), co1('CO_BI_GO')] },
+        bangHead: { co: [co1('CO_CU')] },
+      }),
+    });
+    kiem('xuLyPr kịch bản 4 (PR tự gỡ cờ doiQuyetDinhLLM có ở merge-base): Làn 2 failure GO_CO_DOI_QUYET_DINH_LLM',
+      k4?.state === 'failure' && k4?.lan === 2 && k4?.lyDo?.some((l) => l.luat === 'GO_CO_DOI_QUYET_DINH_LLM' && l.co === 'CO_BI_GO'));
+
+    const k5 = xuLyPr('ozvietnam/hs-code-api', 4001, {
+      ghFn: taoGhBangCo({
+        bangBase: { co: [co1('CO_CU')] },
+        bangHead: { co: [co1('CO_CU'), co1('CO_BAT_SAN', { macDinhBat: true })] },
+      }),
+    });
+    kiem('xuLyPr kịch bản 5 (PR bật sẵn cờ mới so với merge-base): Làn 2 failure BAT_SAN_CO_DOI_QUYET_DINH_LLM',
+      k5?.state === 'failure' && k5?.lan === 2 && k5?.lyDo?.some((l) => l.luat === 'BAT_SAN_CO_DOI_QUYET_DINH_LLM' && l.co === 'CO_BAT_SAN'));
+
+    const k6a = xuLyPr('ozvietnam/hs-code-api', 4001, {
+      ghFn: taoGhBangCo({ compareThrows: true, bangBase: { co: [] }, bangHead: { co: [] } }),
+    });
+    const k6b = xuLyPr('ozvietnam/hs-code-api', 4001, {
+      ghFn: taoGhBangCo({ mergeBaseOut: 'khong-hop-le', bangBase: { co: [] }, bangHead: { co: [] } }),
+    });
+    const k6c = xuLyPr('ozvietnam/hs-code-api', 4001, {
+      ghFn: (args) => (args[1] === `repos/ozvietnam/hs-code-api/contents/data/luat/bang-co.json?ref=${SHA_BASE}`
+        ? 'khong-phai-json-base64'
+        : taoGhBangCo({ bangBase: { co: [] }, bangHead: { co: [] } })(args)),
+    });
+    kiem('xuLyPr kịch bản 6 (compare lỗi, merge-base SHA sai hoặc đọc bang-co tại merge-base lỗi -> fail-closed chuaSoBangCo)',
+      k6a?.state === 'failure' && k6a?.chuaSoBangCo === true
+      && k6b?.state === 'failure' && k6b?.chuaSoBangCo === true
+      && k6c?.state === 'failure' && k6c?.chuaSoBangCo === true
+      && docMergeBaseSha('ozvietnam/hs-code-api', 'other', SHA_1, () => SHA_BASE) === undefined);
   }
 }
 
