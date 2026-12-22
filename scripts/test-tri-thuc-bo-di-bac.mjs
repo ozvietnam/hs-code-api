@@ -1,3 +1,4 @@
+import './test-isolate-data.mjs';
 // scripts/test-tri-thuc-bo-di-bac.mjs — Cổng kiểm định đầy đủ Chặng Đ1 Trục chính H4 (lib/tri-thuc/bo-di-bac.js).
 // Kiểm khẳng định & phủ định (21 ca): phủ từ điển chương, B0 (S1), hàng phức hợp & đệ quy máy chủ S2 (kể cả suy luận không cần ma8),
 // :tdN & hàng rào Chương 98 (S3 + chống LLM/SUA_VET lách rào), vòng lặp MiniMax + 1 lượt tự sửa kiemVet + hạ cấp bắt buộc,
@@ -842,6 +843,27 @@ await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua 
   assert.equal(kqMotNhom.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
   assert.equal(kqMotNhom.trangThai, TRANG_THAI_H4.CHOT);
   assert.equal(kqMotNhom.maChot, '39269099');
+});
+
+await test('27b. Phễu có nhóm khác và trần Bước 0 dưới 8: chỉ giữ kết luận từ điển khi trùng y tên mục đã đạt kiemVet và không trái giả định', async () => {
+  const chay = (dauVao) => diBacPhanLoai(dauVao, {
+    dungPheu7Kenh: true,
+    kemRuiRo: false,
+    hieuHangBuoc0: () => ({ tranBacChoPhep: 2, choPhepTimUngVien: true, cauTruyVanCuaA: 'hạt dao bào', cauHoiMoCua4So: [], thuocTinhDaXacMinh: dauVao.chatLieu ? { material: dauVao.chatLieu } : {} }),
+    hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '8208' }, { ma4: '8209' }, { ma4: '8205' }] }),
+  });
+  const giu = await chay({ tenHang: 'Hạt dao bào' });
+  assert.equal(giu.trangThai, TRANG_THAI_H4.CHOT);
+  assert.equal(giu.maChot, '82082000');
+  assert.equal(giu.kiemVet.dat, true);
+  assert.equal(giu.daChot, false, 'mục còn giả định thì chỉ là mã dự kiến, chờ người khai xác nhận');
+  assert.equal(giu.hopDongKetQua.status, 'REVIEW');
+  // Ca ngược: thêm chữ vào tên, hoặc chất liệu trái giả định, thì theo phễu như trước.
+  for (const dauVao of [{ tenHang: 'Hạt dao bào', moTa: 'lắp trên máy tiện' }, { tenHang: 'Hạt dao bào gỗ' }, { tenHang: 'Hạt dao bào', chatLieu: 'nhựa' }]) {
+    const kq = await chay(dauVao);
+    assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI, JSON.stringify(dauVao));
+    assert.equal(kq.maChot, null);
+  }
 });
 
 await test('25. Bất biến chuKyKetQuaH4 khi tắt cờ (dungPheu7Kenh=false, dauBangBac4=false) giữ nguyên hành vi cũ', async () => {

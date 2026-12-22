@@ -341,6 +341,26 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     && !JSON.stringify(rMtgB0).includes(KHOA_CAU_HOI_CU)
     && rMtgB0.kichThuoc <= TRAN);
 
+  // Trùng y tên một mục từ điển đã đạt kiemVet: trần Bước 0 và nhóm cạnh tranh của phễu không xoá kết luận.
+  const caPheu = { kiemCongB0: true, kemPheu7Kenh: true, tuyChonTraWebB0: { cheDo: 'off' } };
+  const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', caPheu);
+  ca('phễu: "Hạt dao bào" trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
+    rDao.ketLuan?.ma === '82082000' && rDao.ketLuan.daKiemVet === true && rDao.congBanChatB0?.tranBacChoPhep < 8
+    && rDao.ungVienPheu7Kenh?.dsMaNhom4.length > 1 && !rDao.ketLuanBiPheuThuThach && !/giới hạn ở trần bậc/.test(rDao.huongDan) && rDao.kichThuoc <= TRAN);
+  const rDaoPhan = await timTriThucKemCongVaPheu('Hạt dao bào gỗ', caPheu);
+  ca('phễu NGUOC: "Hạt dao bào gỗ" chỉ trùng một phần tên -> không kết luận', !rDaoPhan.ketLuan);
+  const rDaoNhua = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'nhựa' } });
+  ca('phễu NGUOC: "Hạt dao bào" kèm chất liệu nhựa trái giả định thép của mục -> không kết luận', !rDaoNhua.ketLuan);
+  for (const q of ['Dây Curoa', 'móng tay giả']) {
+    ca(`phễu NGUOC: "${q}" trùng y tên nhưng vết của mục chưa đạt kiemVet -> vẫn theo phễu`, !(await timTriThucKemCongVaPheu(q, caPheu)).ketLuan);
+  }
+  {
+    const { giuKetLuanTrungTen } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet.js');
+    const t0 = Date.now();
+    const giu = giuKetLuanTrungTen('hạt dao bào bằng nhựa '.repeat(8000), rDao.ketLuan, { material: 'thép '.repeat(8000) });
+    ca('giuKetLuanTrungTen: 40.000 từ lặp dưới 2 giây và không giữ', giu === false && Date.now() - t0 < 2000);
+  }
+
   // kemCanhLoaiTru: trả cạnh LOAI_SANG có thật trong luat-goc và giữ <= TRAN
   const rTuongLT = await timTriThucKemCongVaPheu('tượng nhỏ', { kemCanhLoaiTru: true });
   const rBangLT = await timTriThucKemCongVaPheu('băng tự dính bằng plastic', { kemCanhLoaiTru: true });
