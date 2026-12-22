@@ -582,7 +582,7 @@ await test('23. Trần 2 của cổng S1b KHÔNG dừng trước bậc 4: vào b
   const ro = (kq.ketQuaPheu?.ungVien4So || []).map((u) => (typeof u === 'string' ? u : u?.ma4));
   assert.ok(ro.length >= 2 && ro.includes('3402'), 'rổ phễu 7 kênh phải có 3402');
   assert.ok(Array.isArray(kq.ungVienConSong) && kq.ungVienConSong.includes('3402'), 'nhóm 3402 phải còn sống sau bảng đấu bậc 4');
-  assert.ok(kq.cauHoi.length >= 1 && typeof kq.cauHoi[0].noiDung === 'string' && kq.cauHoi[0].noiDung.includes('3402'), 'câu hỏi dừng phải nêu các nhóm 4 số còn sống');
+  assert.ok(kq.cauHoi.length >= 1 && typeof kq.cauHoi[0].noiDung === 'string' && kq.cauHoi[0].luaChon.some((l) => l.value === 'bieu:3402' && l.labelVi === chu('bieu:3402')), 'câu hỏi dừng phải cho chọn các nhóm 4 số còn sống, đủ chữ của nhóm');
   assert.equal(Object.hasOwn(kq.cauHoi[0], 'questionVi'), false);
   assert.equal(JSON.stringify(kq).includes('questionVi'), false, 'kết quả không được lọt trường questionVi');
   assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
@@ -1688,11 +1688,11 @@ await test('Đo không nhìn đáp án: bộ lọc kho tiền lệ của phép �
 await test('Câu hỏi chọn nhánh: khách đọc được, không lộ id nội bộ, không có hai lựa chọn giống hệt nhau (quét mọi nút của biểu thuế)', async () => {
   const { dungCauHoiTuGoi } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet.js');
   const { conTrucTiepBieu } = require('../lib/tri-thuc/bac-bieu');
+  const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi');
   const goiCua = (id) => ({ nut: id, luaChon: conTrucTiepBieu(id).filter((x) => chu(x) != null).map((x) => ({ id: x, chu: chu(x) })) });
   const hoi = (goi, gop = 0) => dungCauHoiTuGoi(goi, '', null, { gopBacCay: gop }).at(0);
 
-  assert.equal(hoi(goiCua('bieu:7210')).noiDung, 'Hàng thuộc loại nào dưới đây (trong nhóm 72.10)?');
-  assert.equal(hoi(goiCua('bieu:848180')).noiDung, 'Hàng thuộc loại nào dưới đây (trong phân nhóm 8481.80)?');
+  assert.equal(hoi(goiCua('bieu:7210')).noiDung, 'Hàng thuộc loại nào dưới đây?');
 
   const hangDoi = [];
   for (let c = 1; c <= 97; c += 1) for (let n = 1; n <= 99; n += 1) hangDoi.push(`bieu:${String(c).padStart(2, '0')}${String(n).padStart(2, '0')}`);
@@ -1708,7 +1708,7 @@ await test('Câu hỏi chọn nhánh: khách đọc được, không lộ id n�
     for (const gop of [0, 6]) {
       const q = hoi(goi, gop);
       const nhan = q.luaChon.map((l) => l.labelVi);
-      if (/bieu:|:td/.test(q.noiDung)) loi.push(`${id} lộ id: ${q.noiDung}`);
+      if (/\d|bieu:/.test(q.noiDung) || phanLoaiCau(q.noiDung) !== 'DU_KIEN') loi.push(`${id} câu nhắc số nhóm hoặc id: ${q.noiDung}`);
       if (nhan.some((x) => !x || /^[-\s]|:\s*$|…$/.test(x))) loi.push(`${id} nhãn còn gạch, hai chấm hoặc bị cắt`);
       if (new Set(nhan).size !== nhan.length) loi.push(`${id} có hai lựa chọn trùng chữ`);
     }
