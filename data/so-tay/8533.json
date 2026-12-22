@@ -93,7 +93,201 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "853310",
+      "thuTu": 1,
+      "dieuKien": "Điện trở than cố định",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Điện trở than cố định",
+      "donVi": null,
+      "tuKhoa": [
+        "điện trở than"
+      ],
+      "nguon": "tieuDe.853310",
+      "trich": "853310 Điện trở than cố định, dạng kết hợp hoặc dạng màng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853321",
+      "thuTu": 2,
+      "dieuKien": "Điện trở cố định",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Điện trở cố định",
+      "donVi": null,
+      "tuKhoa": [
+        "điện trở cố định"
+      ],
+      "nguon": "tieuDe.85332",
+      "trich": "85332 Điện trở cố định khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853321",
+      "thuTu": 2,
+      "dieuKien": "Có công suất danh định không quá 20 W",
+      "fact": "congSuat",
+      "op": "<=",
+      "value": 20,
+      "donVi": "W",
+      "nguon": "tax.85332100",
+      "trich": "85332100 - - Có công suất danh định không quá 20 W",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853329",
+      "thuTu": 3,
+      "dieuKien": "Điện trở cố định",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Điện trở cố định",
+      "donVi": null,
+      "tuKhoa": [
+        "điện trở cố định"
+      ],
+      "nguon": "tieuDe.85332",
+      "trich": "85332 Điện trở cố định khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853329",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tax.85332900",
+      "trich": "85332900 - - Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853331",
+      "thuTu": 4,
+      "dieuKien": "Điện trở biến đổi, kể cả biến trở và chiết áp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Điện trở biến đổi",
+        "biến trở",
+        "chiết áp"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "điện trở biến đổi",
+        "biến trở",
+        "chiết áp"
+      ],
+      "nguon": "tieuDe.85333",
+      "trich": "85333 Điện trở biến đổi kiểu dây quấn, kể cả biến trở và chiết áp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853331",
+      "thuTu": 4,
+      "chuaSoHoa": "Thiếu khoá kiểu cấu tạo (kiểu dây quấn)",
+      "nguon": "tieuDe.85333",
+      "trich": "85333 Điện trở biến đổi kiểu dây quấn, kể cả biến trở và chiết áp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853331",
+      "thuTu": 4,
+      "dieuKien": "Có công suất danh định không quá 20 W",
+      "fact": "congSuat",
+      "op": "<=",
+      "value": 20,
+      "donVi": "W",
+      "nguon": "tax.85333100",
+      "trich": "85333100 - - Có công suất danh định không quá 20 W",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853339",
+      "thuTu": 5,
+      "dieuKien": "Điện trở biến đổi, kể cả biến trở và chiết áp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Điện trở biến đổi",
+        "biến trở",
+        "chiết áp"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "điện trở biến đổi",
+        "biến trở",
+        "chiết áp"
+      ],
+      "nguon": "tieuDe.85333",
+      "trich": "85333 Điện trở biến đổi kiểu dây quấn, kể cả biến trở và chiết áp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853339",
+      "thuTu": 5,
+      "chuaSoHoa": "Thiếu khoá kiểu cấu tạo (kiểu dây quấn)",
+      "nguon": "tieuDe.85333",
+      "trich": "85333 Điện trở biến đổi kiểu dây quấn, kể cả biến trở và chiết áp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853339",
+      "thuTu": 5,
+      "phanConLai": true,
+      "nguon": "tax.85333900",
+      "trich": "85333900 - - Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853340",
+      "thuTu": 6,
+      "dieuKien": "Điện trở biến đổi, kể cả biến trở và chiết áp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Điện trở biến đổi",
+        "biến trở",
+        "chiết áp"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "điện trở biến đổi",
+        "biến trở",
+        "chiết áp"
+      ],
+      "tienLe": [
+        {
+          "so": "878/TB-TCHQ",
+          "ma": "85334000"
+        },
+        {
+          "so": "879/TB-TCHQ",
+          "ma": "85334000"
+        }
+      ],
+      "nguon": "tax.85334000",
+      "trich": "85334000 - Điện trở biến đổi khác, kể cả biến trở và chiết áp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853340",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tax.85334000",
+      "trich": "85334000 - Điện trở biến đổi khác, kể cả biến trở và chiết áp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853390",
+      "thuTu": 7,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
+      "donVi": null,
+      "nguon": "tax.85339000",
+      "trich": "85339000 - Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85331010",
@@ -337,6 +531,9 @@
     "tax.85333900",
     "tax.85334000",
     "tax.85339000",
+    "tieuDe.853310",
+    "tieuDe.85332",
+    "tieuDe.85333",
     "wco-op.853329.1"
   ],
   "phienBan": "HS2022",
@@ -348,8 +545,8 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 22,
-    "dat": 22,
+    "tong": 35,
+    "dat": 35,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -360,6 +557,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 14,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false
