@@ -595,9 +595,9 @@ try {
 
     const baseProcs = listProcedures();
     check(
-      '#3067 mục 5 /api/policy-procedures: danh sách mặc định giữ nguyên 14 mục byte-identical, ?code tìm được may-moc-da-qua-su-dung',
+      '#3067 mục 5 /api/policy-procedures: danh sách mặc định giữ đúng 17 mục trong data/policy-procedures.json, ?code tìm được may-moc-da-qua-su-dung',
       rProcList._s === 200
-        && rProcList._j?.total === 14
+        && rProcList._j?.total === 17
         && JSON.stringify(rProcList._j) === JSON.stringify({ total: baseProcs.length, procedures: baseProcs })
         && rProcCode._s === 200
         && rProcCode._j?.code === 'may-moc-da-qua-su-dung'
@@ -712,7 +712,7 @@ try {
         && /132\/2008\/NĐ-CP/.test(String(rProcChatLuong._j?.legalBasis || ''))
         && rProcListGon._s === 200
         && rProcListGon._j?.gon === true
-        && rProcListGon._j?.total === 14
+        && rProcListGon._j?.total === 17
         && lenListGon <= 4500,
       { len8414Full, len8414Gon, clLegalLen: cl8414?.legalBasis?.length, clExemptions: cl8414?.exemptions?.length, codeLen: JSON.stringify(rProcCodeGon._j).length, lenListGon },
     );
@@ -721,9 +721,14 @@ try {
     const gpChuyenNganh = getProcedureByCode('giay-phep-nhap-khau');
     const gpLuuHanh = getProcedureByCode('giay-phep-luu-hanh');
     const camNk = getProcedureByCode('cam-nhap-khau');
+    const listCodes = listProcedures().map((p) => p.code);
     check(
-      '#3233 (G4) 3 mẫu thủ tục bổ sung: truy cập qua getProcedureByCode, không thêm vào listProcedures (14), đúng labelShort/severity và sạch ghi chú hạn ngạch',
-      listProcedures().length === 14
+      '#3233 (G4) 3 mẫu thủ tục bổ sung: nằm trong data/policy-procedures.json (17 mục), truy cập qua getProcedureByCode & listProcedures, đúng labelShort/severity và sạch ghi chú hạn ngạch',
+      listProcedures().length === 17
+        && listCodes.includes('giay-phep-nhap-khau')
+        && listCodes.includes('giay-phep-luu-hanh')
+        && listCodes.includes('cam-nhap-khau')
+        && !listCodes.includes('may-moc-da-qua-su-dung')
         && gpChuyenNganh?.code === 'giay-phep-nhap-khau'
         && gpChuyenNganh?.labelShort === 'GP'
         && gpChuyenNganh?.severity === 'HIGH'
