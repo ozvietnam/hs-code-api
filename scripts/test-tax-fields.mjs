@@ -285,11 +285,13 @@ try {
       r8408.legalDocs,
     );
     const r2823 = buildTaxLookup('28230000', { origin: 'CN' });
-    const moTa2823 = (r2823.hsListings || []).filter((l) => l.soHieu === '41/2019/TT-BCT').map((l) => l.moTa || '').join(' | ');
+    const listings41 = (r2823.hsListings || []).filter((l) => l.soHieu === '41/2019/TT-BCT');
+    const moTa2823 = listings41.flatMap((l) => [l.moTa, ...(l.moTaMau || [])]).filter(Boolean).join(' | ');
     check(
-      'tax 28230000 giữ đủ 4 mô tả khoáng sản phân biệt gắn cùng điều kiện tương ứng',
-      ['Ilmenite', 'Xỉ titan loại 1', 'Xỉ titan loại 2', 'Rutile'].every((k) => moTa2823.includes(k)),
-      moTa2823,
+      'tax 28230000 giữ đủ 4 nhóm mô tả khoáng sản phân biệt (kèm moTaMau Rutil nhân tạo) gắn cùng điều kiện tương ứng',
+      listings41.length === 4
+        && ['Ilmenite', 'Xỉ titan loại 1', 'Xỉ titan loại 2', 'Tinh quặng rutil', 'Rutil nhân tạo'].every((k) => moTa2823.includes(k)),
+      { count: listings41.length, moTa2823 },
     );
     const r2844 = buildTaxLookup('28444300', { origin: 'CN' });
     check(
