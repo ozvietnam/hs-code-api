@@ -72,7 +72,7 @@ node --no-warnings scripts/tri-thuc/chay-dem-vong-hoc.mjs --tep-ca-da-soat <ca-d
 - **Điều kiện của mục:** mỗi bước rẽ trên cây biểu là một điều kiện. `nguonDuKien: MO_TA` là lời mô tả gốc đã nói; `TRA_LOI` là chỉ có nhờ hỏi thêm, nên lần sau khách chưa nói thì vẫn hỏi. Khi gộp vào `data/thuc-the/`, điều kiện mà tên ngắn chưa nói thành giả định phải nói rõ với khách.
 - **Tên ngắn:** danh từ hàng do Bước 0 rút ra, phải nằm nguyên văn trong lời mô tả gốc. Trùng món khác mã trong kho hoặc trong cùng mẻ thì không gắn.
 - **Cổng trước khi ghi:** đã có cùng tên cùng mã thì bỏ qua (`DA_CO`); kho có món khác mã mà tên lồng nhau thì bỏ (`VA_MUC_KHAC`); thông báo khác gọi cùng tên mà ra mã khác thì bỏ (`THONG_BAO_KHAC_MA`); ca tụt trên bộ thử thì không ghi gì.
-- **Đo 22/12/2026, 46 ca từ thông báo công khai thuộc nửa được đúc:** trước khi sửa vào 46, đúc 0. Sau khi sửa đúc 46, gộp vào kho 40, đã có sẵn 1, cổng chặn 5. Tra lại bằng tên ngắn: 1 lên 41, đều đúng mã. Nửa để đo không đổi: 2.129 câu, 6 câu có kết luận, 5 đúng, 1 sai. 3.149 mục cũ không đổi kết luận nào.
+- **Đo 22/12/2026, 46 ca từ thông báo công khai thuộc nửa được đúc:** trước khi sửa vào 46, đúc 0. Sau khi sửa đúc 46, gộp vào kho 39, đã có sẵn 1, cổng chặn 5, người soát bỏ 1 (robot AGV: mã 84287000 chỉ đúng khi xe gắn băng tải). Tra lại bằng tên ngắn: 1 lên 41, đều đúng mã. Nửa để đo không đổi: 2.129 câu, 6 câu có kết luận, 5 đúng, 1 sai. 3.149 mục cũ không đổi kết luận nào.
 
 ## Đã đo (13/12/2026, chạy thử ngoại tuyến không LLM)
 
