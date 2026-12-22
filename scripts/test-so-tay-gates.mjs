@@ -2,6 +2,7 @@
 import './test-isolate-data.mjs';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 import { TEST_DATA_DIR } from './test-isolate-data.mjs';
 import { nhomChuaCoSoTay } from './nhom-chua-co-so-tay.mjs';
@@ -1832,53 +1833,116 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
     JSON.stringify(cd6406Nhua));
 }
 
-// ── #3233 G5: HS_SO_TAY_GIU_LOAI_TRU — giữ trọn mục LOẠI TRỪ và ghép từng dòng/ý thay vì continue bỏ cả mục ──
+// ── #3233 G5: HS_SO_TAY_GIU_LOAI_TRU — giữ trần 1.800, ưu tiên Phạm vi/Điều kiện vào trước, không cắt giữa câu LOẠI TRỪ ──
 {
   const prev = process.env.HS_SO_TAY_GIU_LOAI_TRU;
   const clipLocal = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n)}…` : t; };
+  const cleanLocal = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const dottedLocal = (h4) => `${h4.slice(0, 2)}.${h4.slice(2)}`;
-  const ALL_11 = ['1901', '2106', '3206', '3824', '3926', '4811', '6307', '8419', '8424', '8479', '9503'];
-  const soTayDir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'so-tay');
+  const soTayDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'so-tay');
   const allH4 = fs.readdirSync(soTayDir).filter((f) => /^\d{4}\.json$/.test(f)).map((f) => f.slice(0, 4)).sort();
   try {
-    // 1. Cờ TẮT (mặc định): giữ nguyên hành vi cũ
+    // 1. Cờ TẮT (mặc định): đo nền OFF trên đủ các nhóm để làm chuẩn không tụt lùi
     delete process.env.HS_SO_TAY_GIU_LOAI_TRU;
-    const lostOff = ALL_11.filter((h) => !/LOẠI TRỪ/.test(soTayBlock(h) || ''));
-    check('[#3233 G5 cờ TẮT] giữ nguyên hành vi origin/main trên 11 nhóm chạm trần', lostOff.length === 11, JSON.stringify(lostOff));
-
-    // 2. Cờ BẬT: 0/1.099 nhóm mất LOẠI TRỪ, 0/5.683 mục loại trừ bị rơi
-    process.env.HS_SO_TAY_GIU_LOAI_TRU = 'on';
-    let withLT = 0;
-    let lostOn = [];
-    let totalEntries = 0;
-    let droppedEntries = 0;
-    let clip140Mismatch = 0;
+    let offOver1800 = 0;
+    let offMismatch = 0;
+    let offLostPB = 0;
+    let offLostBP = 0;
+    let offLostD8 = 0;
+    const offBlks = new Map();
     for (const h4 of allH4) {
       const s = loadSoTay(h4);
-      if (!s || !(s.loaiTru || []).length) continue;
-      withLT += 1;
       const blk = soTayBlock(h4) || '';
-      if (!/LOẠI TRỪ \(sang nhóm khác\):/.test(blk)) {
-        lostOn.push(h4);
-        droppedEntries += s.loaiTru.length;
-        continue;
-      }
-      const ltLine = blk.split('\n').find((l) => l.startsWith('  LOẠI TRỪ (sang nhóm khác):')) || '';
-      for (const x of s.loaiTru) {
-        totalEntries += 1;
-        const dest = String(x.sangNhom).split('|').map((c) => (c.length === 4 ? dottedLocal(c) : c)).join('/');
-        const expected = `${clipLocal(x.dieuKien, 140)} → ${dest}`;
-        if (!ltLine.includes(expected)) {
-          droppedEntries += 1;
-          if (String(x.dieuKien || '').replace(/\s+/g, ' ').trim().length > 55) clip140Mismatch += 1;
-        }
+      offBlks.set(h4, blk);
+      if (blk.length > 1800) offOver1800 += 1;
+      if ((s?.phanBiet || []).length && !/Câu hỏi phân biệt:/.test(blk)) offLostPB += 1;
+      if (s?.boPhan?.tomTat && !/Bộ phận:/.test(blk)) offLostBP += 1;
+      if ((s?.dong8 || []).length && !/Điều kiện dòng 8 số:/.test(blk)) offLostD8 += 1;
+    }
+    process.env.HS_SO_TAY_GIU_LOAI_TRU = 'off';
+    for (const h4 of allH4) {
+      if ((soTayBlock(h4) || '') !== offBlks.get(h4)) offMismatch += 1;
+    }
+    check('[#3233 G5 cờ TẮT] không nhóm nào vượt maxChars=1800 và giá trị "off" trùng mặc định',
+      offOver1800 === 0 && offMismatch === 0, `over=${offOver1800} mismatch=${offMismatch}`);
+
+    // 2. Cờ BẬT: giữ trần <= 1800, 0 nhóm mất Phạm vi / Điều kiện vào / LOẠI TRỪ, 0 cắt giữa câu, không xấu hơn main
+    process.env.HS_SO_TAY_GIU_LOAI_TRU = 'on';
+    let withLT = 0;
+    let over1800 = 0;
+    let lostPV = 0;
+    let lostDK = 0;
+    let lostLT = 0;
+    let lostPB = 0;
+    let lostBP = 0;
+    let lostD8 = 0;
+    let brokenLtItems = [];
+    for (const h4 of allH4) {
+      const s = loadSoTay(h4);
+      if (!s) continue;
+      const blk = soTayBlock(h4) || '';
+      if (blk.length > 1800) over1800 += 1;
+      if (s.phamVi?.text && !/Phạm vi:/.test(blk)) lostPV += 1;
+      if ((s.dieuKienVao || []).length && !/Điều kiện vào nhóm:/.test(blk)) lostDK += 1;
+      if ((s.phanBiet || []).length && !/Câu hỏi phân biệt:/.test(blk)) lostPB += 1;
+      if (s.boPhan?.tomTat && !/Bộ phận:/.test(blk)) lostBP += 1;
+      if ((s.dong8 || []).length && !/Điều kiện dòng 8 số:/.test(blk)) lostD8 += 1;
+      if (!(s.loaiTru || []).length) continue;
+
+      withLT += 1;
+      const ltLine = blk.split('\n').find((l) => l.startsWith('  LOẠI TRỪ (sang nhóm khác): ')) || '';
+      if (!ltLine) { lostLT += 1; continue; }
+      const body = ltLine.slice('  LOẠI TRỪ (sang nhóm khác): '.length).replace(/\s+\[[^\]]+\]$/, '');
+      const items = s.loaiTru.map((x) => {
+        const targets = String(x.sangNhom || '').split('|').map((c) => c.trim()).filter(Boolean).map((c) => (c.length === 4 ? dottedLocal(c) : c));
+        return { text: `${cleanLocal(x.dieuKien)} → ${targets.join('/')}`, targets };
+      });
+      const sumMatch = /^(?:(.*);\s+)?… và (\d+) mục loại trừ khác → ([^\n]+)$/.exec(body);
+      if (sumMatch) {
+        const printedPart = sumMatch[1] || '';
+        const omittedCount = Number(sumMatch[2]);
+        const sumTargets = sumMatch[3].split('/');
+        const expectedCount = items.length - omittedCount;
+        const expectedPrefix = items.slice(0, expectedCount).map((x) => x.text).join('; ');
+        const missingTarget = items.slice(expectedCount).some((x) => x.targets.some((t) => !sumTargets.includes(t)));
+        if (expectedCount < 0 || printedPart !== expectedPrefix || missingTarget) brokenLtItems.push(h4);
+      } else {
+        const expectedFull = items.map((x) => x.text).join('; ');
+        if (body !== expectedFull) brokenLtItems.push(h4);
       }
     }
-    check(`[#3233 G5 cờ BẬT] quét đủ ${withLT} nhóm có loaiTru: 0 nhóm mất LOẠI TRỪ`, withLT === 1099 && lostOn.length === 0, `withLT=${withLT} lost=${JSON.stringify(lostOn)}`);
-    check(`[#3233 G5 cờ BẬT] 0/${totalEntries} mục loại trừ bị rơi (clip 140 giữ đủ đích + nguồn)`, droppedEntries === 0 && clip140Mismatch === 0, `dropped=${droppedEntries} mismatch=${clip140Mismatch}`);
-    check('[#3233 G5 cờ BẬT] cả 11 nhóm trước đây mất LOẠI TRỪ nay đều có đủ', ALL_11.every((h) => /LOẠI TRỪ \(sang nhóm khác\):/.test(soTayBlock(h) || '')));
+    check(`[#3233 G5 cờ BẬT] quét đủ ${allH4.length} nhóm: 0 nhóm vượt trần maxChars=1800`, over1800 === 0, `over1800=${over1800}`);
+    check('[#3233 G5 cờ BẬT] 0 nhóm có dữ liệu mất Phạm vi hoặc Điều kiện vào nhóm', lostPV === 0 && lostDK === 0, `lostPV=${lostPV} lostDK=${lostDK}`);
+    check(`[#3233 G5 cờ BẬT] 0/${withLT} nhóm có loaiTru mất LOẠI TRỪ`, withLT > 0 && lostLT === 0, `withLT=${withLT} lostLT=${lostLT}`);
+    check('[#3233 G5 cờ BẬT] 0 mục LOẠI TRỪ bị cắt giữa câu (mục in ra nguyên văn; phần dư có dòng gom đủ đích)',
+      brokenLtItems.length === 0, `broken=${JSON.stringify(brokenLtItems.slice(0, 10))}`);
+    check(`[#3233 G5 cờ BẬT] Câu hỏi phân biệt (${lostPB} <= ${offLostPB}), Bộ phận (${lostBP} <= ${offLostBP}) và dòng 8 số (${lostD8} <= ${offLostD8}) không xấu hơn OFF`,
+      lostPB <= offLostPB && lostBP <= offLostBP && lostD8 <= offLostD8,
+      `pb=${lostPB}/${offLostPB} bp=${lostBP}/${offLostBP} d8=${lostD8}/${offLostD8}`);
 
-    // 3. Cắt từng dòng thay vì continue bỏ cả mục
+    // 3. Trần hẹp: dòng gom "… và N mục loại trừ khác →" khi chạm ngưỡng trước lúc hết LOẠI TRỪ
+    const tightLtBlk = soTayBlock('8419', { maxChars: 1100 }) || '';
+    check('[#3233 G5 trần hẹp] 8419 ở maxChars=1100 giữ Phạm vi + Điều kiện vào + dòng gom LOẠI TRỪ và không vượt trần',
+      tightLtBlk.length <= 1100
+      && /Phạm vi:/.test(tightLtBlk)
+      && /Điều kiện vào nhóm:/.test(tightLtBlk)
+      && /LOẠI TRỪ \(sang nhóm khác\): .+; … và \d+ mục loại trừ khác → /.test(tightLtBlk),
+      `len=${tightLtBlk.length}`);
+
+    const s8419 = loadSoTay('8419');
+    const hdr8419 = `  SỔ TAY nhóm ${s8419.nhom} (${s8419.phienBan || 'HS2022'}; mỗi ý kèm [nguồn]):`;
+    const pv8419 = `  Phạm vi: ${clipLocal(s8419.phamVi.text, 220)} [${s8419.phamVi.nguon}]`;
+    const dk8419 = `  Điều kiện vào nhóm: ${(s8419.dieuKienVao || []).slice(0, 5).map((d) => `${d.fact} ${d.op} ${d.value}${d.donVi ? ` ${d.donVi}` : ''}${d.ngoaiTru?.length ? ` (trừ: ${clipLocal(d.ngoaiTru.join('; '), 80)})` : ''} [${d.nguon}]`).join(' · ')}`;
+    const allTargets8419 = [...new Set(s8419.loaiTru.flatMap((x) => String(x.sangNhom).split('|').map((c) => (c.length === 4 ? dottedLocal(c) : c))))];
+    const sumOnlyLine = `  LOẠI TRỪ (sang nhóm khác): … và ${s8419.loaiTru.length} mục loại trừ khác → ${allTargets8419.join('/')} [${[...new Set(s8419.loaiTru.map((x) => x.nguon))].join(', ')}]`;
+    const sumOnlyMax = hdr8419.length + 1 + pv8419.length + 1 + dk8419.length + 1 + sumOnlyLine.length;
+    const sumOnlyBlk = soTayBlock('8419', { maxChars: sumOnlyMax }) || '';
+    check('[#3233 G5 trần cực hẹp] không vừa dù 1 mục LOẠI TRỪ vẫn xuất dòng gom đủ đích trong trần',
+      sumOnlyBlk.length <= sumOnlyMax
+      && sumOnlyBlk.includes(`  LOẠI TRỪ (sang nhóm khác): … và ${s8419.loaiTru.length} mục loại trừ khác → `),
+      `len=${sumOnlyBlk.length} max=${sumOnlyMax}`);
+
+    // 4. Cắt từng dòng dong8 thay vì bỏ cả mục
     const s8509 = loadSoTay('8509');
     const firstD8 = s8509.dong8[0];
     const baseNoD8 = soTayBlock('8509', { lines: ['00000000'], maxChars: 1800 });
