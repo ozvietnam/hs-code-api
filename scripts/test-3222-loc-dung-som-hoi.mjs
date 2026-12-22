@@ -94,10 +94,11 @@ check('laUnknownTruongKhai KHÔNG chặn tiêu chí hàng hóa / công suất / 
   'Đây là động cơ gắn trên máy sản xuất hoàn chỉnh hay mạch in trần?',
 ].every((u) => !laUnknownTruongKhai(u)));
 
-// ── 2. Kiểm định B1: Dương tính thật (P1-1, P1-3) ─────────────────────────────────────────────────────────────────
-check('B1 dương tính: 903149 vs 853650 + quang học/bán dẫn -> ĐƯỢC giữ câu tách, BỎ điện áp & model', (() => {
+// ── 2. Kiểm định B1: Dương tính thật kèm r1.product thực tế (P1-1, P1-3, Round 3 P1-2) ─────────────────────────
+check('B1 dương tính: 903149 vs 853650 + product "cảm biến quang" -> giữ câu quang học/bán dẫn, bỏ điện áp & model', (() => {
   const kq = locDungSomHoi({
     r1: {
+      product: { nameVi: 'cảm biến quang' },
       hypotheses: [
         { heading4: '9031', subheading6: '903149', confidence: 70 },
         { heading4: '8536', subheading6: '853650', confidence: 65 },
@@ -116,9 +117,10 @@ check('B1 dương tính: 903149 vs 853650 + quang học/bán dẫn -> ĐƯỢC g
     && /quang học|công tắc|bán dẫn/iu.test(kq.unknownsGiu[0]);
 })());
 
-check('B1 dương tính: 853400 vs 847150 + mạch in/linh kiện chủ động -> ĐƯỢC dừng sớm', (() => {
+check('B1 dương tính: 853400 vs 847150 + product "bo mạch" + mạch in/linh kiện chủ động -> ĐƯỢC dừng sớm', (() => {
   const kq = locDungSomHoi({
     r1: {
+      product: { nameVi: 'bo mạch điều khiển' },
       hypotheses: [
         { heading4: '8534', subheading6: '853400', confidence: 75 },
         { heading4: '8471', subheading6: '847150', confidence: 60 },
@@ -129,14 +131,43 @@ check('B1 dương tính: 853400 vs 847150 + mạch in/linh kiện chủ động 
   return kq.duocDungSom === true;
 })());
 
-check('B1 dương tính: 730419 vs 730619 + đúc liền không mối nối hay hàn -> ĐƯỢC dừng sớm', (() => {
+check('B1 dương tính: 730419 vs 730619 + product "ống thép không hàn" -> ĐƯỢC dừng sớm', (() => {
   const kq = locDungSomHoi({
     r1: {
+      product: { nameVi: 'ống thép không hàn' },
       hypotheses: [
         { heading4: '7304', subheading6: '730419', confidence: 70 },
         { heading4: '7306', subheading6: '730619', confidence: 65 },
       ],
-      verify: { unknowns: ['Ống thép chế tạo theo phương pháp đúc liền không mối nối hay hàn?'] },
+      verify: { unknowns: ['Ống thép này là ống đúc không hàn hay ống thép hàn?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
+
+check('B1 dương tính: 851590 vs 741999 + product "bép hàn bằng đồng" + máy hàn vs đồng thông dụng -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      product: { nameVi: 'bép hàn bằng đồng' },
+      hypotheses: [
+        { heading4: '8515', subheading6: '851590', confidence: 75 },
+        { heading4: '7419', subheading6: '741999', confidence: 60 },
+      ],
+      verify: { unknowns: ['Bép hàn dùng cho máy hàn hay chi tiết đồng thông dụng?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
+
+check('B1 dương tính: 853650 vs 853690 + product "thiết bị đóng ngắt" + công tắc vs đầu nối -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      product: { nameVi: 'thiết bị đóng ngắt' },
+      hypotheses: [
+        { heading4: '8536', subheading6: '853650', confidence: 72 },
+        { heading4: '8536', subheading6: '853690', confidence: 68 },
+      ],
+      verify: { unknowns: ['Là công tắc đóng ngắt mạch điện hay chỉ là đầu nối tiếp xúc không có cơ cấu ngắt?'] },
     },
   });
   return kq.duocDungSom === true;
@@ -226,7 +257,7 @@ check('B1 âm tính: cha+con 8481 & 848120 gộp còn 1 ứng viên -> KHÔNG d�
   return rutUngVien(r1, taxData).ungVien.length === 1 && locDungSomHoi({ r1 }).duocDungSom === false;
 })());
 
-check('B1 âm tính chống giả dương P1-2: chặn toàn bộ 16 câu rác/thông số chung/lặp tên hàng', (() => {
+check('B1 âm tính chống giả dương P1-2 & Round 3: chặn toàn bộ 21 câu rác/thông số chung/lặp tên hàng', (() => {
   const caAm = [
     [['848120', '848180'], ['Điện áp cuộn dây solenoid là 24V hay 220V?']],
     [['841451', '841459'], ['Điện áp sử dụng (V)?']],
@@ -241,9 +272,14 @@ check('B1 âm tính chống giả dương P1-2: chặn toàn bộ 16 câu rác/t
     [['853650', '853690'], ['Điện áp làm việc tối đa của sản phẩm?']],
     [['903149', '853650'], ['Cảm biến quang có vỏ nhựa hay kim loại?']],
     [['903149', '853650'], ['Cảm biến quang có chuẩn chống nước IP67 không?']],
+    [['903149', '853650'], ['Cấp bảo vệ IP67 hay IP68?']],
     [['903149', '853650'], ['Cảm biến quang dùng nguồn 24VDC hay 220VAC?']],
     [['848120', '841231'], ['Van điều khiển có màu xanh hay đỏ?']],
+    [['848120', '841231'], ['Van điều khiển là loại gắn ống hay mặt bích?']],
     [['851590', '741999'], ['Bép hàn bằng đồng đỏ hay đồng thau?']],
+    [['851590', '741999'], ['Bép hàn là đồng đỏ hay đồng thau?']],
+    [['851590', '741999'], ['Vật liệu bép hàn là đồng đỏ hay đồng thau?']],
+    [['851590', '741999'], ['Chi tiết hàn là đồng thau hay đồng đỏ?']],
   ];
   const thatBai = [];
   for (const [pair, unks] of caAm) {
