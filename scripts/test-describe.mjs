@@ -8,6 +8,7 @@ import { createRequire } from 'module';
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(rootDir, 'package.json'));
 const { validateDeclaration, normalizeDeclaration } = require('./lib/declaration-validator');
+const { batTachTruongKhaiHoi } = require('./lib/compliance-data');
 const { composeCustomsDescription, composeWithMeta, ECUS_MAX_LENGTH } = require('./lib/describe-compose');
 
 const cases = JSON.parse(readFileSync(join(rootDir, 'tests', 'describe-cases.json'), 'utf8'));
@@ -181,16 +182,21 @@ for (const tc of chapterFieldCases) {
   let ok = true;
   const reasons = [];
 
-  if (tc.expectSource && compliance.chapterFields?.source !== tc.expectSource) {
+  const laPartsFallbackOn = tc.id === 'ch84-generic-fallback' && batTachTruongKhaiHoi();
+  const expectSource = laPartsFallbackOn ? 'parts-fallback' : tc.expectSource;
+  const expectPresent = laPartsFallbackOn ? ['material'] : (tc.expectChapterPresent || []);
+  const expectMissing = laPartsFallbackOn ? ['application', 'dimensions', 'modelNumber'] : (tc.expectChapterMissing || []);
+
+  if (expectSource && compliance.chapterFields?.source !== expectSource) {
     ok = false;
-    reasons.push(`expected source ${tc.expectSource}, got ${compliance.chapterFields?.source}`);
+    reasons.push(`expected source ${expectSource}, got ${compliance.chapterFields?.source}`);
   }
   if (tc.expectHeading && compliance.chapterFields?.heading !== tc.expectHeading) {
     ok = false;
     reasons.push(`expected heading ${tc.expectHeading}`);
   }
 
-  for (const key of tc.expectChapterPresent || []) {
+  for (const key of expectPresent) {
     chapterFieldAssertions += 1;
     const inPresent = present.includes(key);
     const inMissingRequired = compliance.missingRequired.includes(`chapterSpecific.${key}`);
@@ -203,7 +209,7 @@ for (const tc of chapterFieldCases) {
     }
   }
 
-  for (const key of tc.expectChapterMissing || []) {
+  for (const key of expectMissing) {
     chapterFieldAssertions += 1;
     const inMissing = missing.includes(key);
     const inMissingRequired = compliance.missingRequired.includes(`chapterSpecific.${key}`);

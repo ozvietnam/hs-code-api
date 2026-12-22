@@ -542,10 +542,10 @@
       "macDinh": "tắt",
       "macDinhBat": false,
       "loai": "cong-tac",
-      "doiQuyetDinhLLM": false,
+      "doiQuyetDinhLLM": true,
       "chu": "hitachi-agy",
       "the": "#3221",
-      "mucDich": "Không áp trường vận hành của nhóm máy (power, voltage, machineFunction...) làm bắt buộc lên phân nhóm bộ phận khi không có ghi đè hs6/hs8 (cũng tác động /api/describe qua buildChapterFieldsPrompt), và tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) khỏi nextAction.questions[]/NEED_FACTS sang hoiTheoSoTay.truongKhaiThieu (giữ missingStructured/ecus); nâng lên REVIEW khi đã có mã 8 số sạch và 0 câu phân loại còn lại (#3221 mục 3c).",
+      "mucDich": "Thay trường vận hành của nhóm máy (power, voltage, machineFunction...) trên phân nhóm bộ phận (khi không có ghi đè hs6/hs8) bằng khuôn bộ phận máy theo nhóm 8503 (application, material, dimensions, modelNumber / form; cũng tác động systemPrompt của /api/describe qua buildChapterFieldsPrompt), và tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) khỏi nextAction.questions[]/NEED_FACTS sang hoiTheoSoTay.truongKhaiThieu (giữ missingStructured/ecus); nâng lên REVIEW khi đã có mã 8 số sạch và 0 câu phân loại còn lại (#3221 mục 3c).",
       "chungCu": {
         "tep": "lib/compliance-data.js",
         "doan": "process.env.HS_TACH_TRUONG_KHAI_HOI ?? '').trim().toLowerCase());"

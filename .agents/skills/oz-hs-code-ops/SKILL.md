@@ -132,3 +132,11 @@ When a static data PR (such as adding `data/thuc-the/<ch>.jsonl`) breaks an exis
 1. **Never flip an expectation from actionable guidance (`hoiKhach` or `ketLuan`) to a silent dead-end (`!ketLuan && !hoiKhach`)** just because current ranking code in `lib/` lets a newly added guidance entity outrank the question — that hides a real customer regression (leaving the user unguided on missing material/attributes).
 2. **Keep the original customer-facing expectation intact** and record the temporary ranking/engine blind spot under `KHOANG TRONG DA BIET` (matching the `4b-4` pattern in `scripts/test-tri-thuc-thuc-the.mjs`) with the exact root cause in `lib/`, so the `lib/` fix goes in its own `qt-duyet` PR.
 3. Both author and `oz-pr-auditor` must verify **customer-behavior direction** on every modified assertion — not merely assertion count (`N -> N+1`).
+
+## 8. Mandatory Flag-ON Contract Sweep for Default-OFF L1 Flags (`#3223`)
+
+When a PR introduces default-OFF feature flags that alter classification, unknown filtering, question routing, or declaration field resolution:
+1. Run all affected contract and regression tests **twice**: once in default `OFF` mode (verifying `sha256 OFF == origin/main` across the benchmark set) and once with **every new flag turned `ON`** (both individually and together).
+2. Never strip fields down to empty arrays or `null` when a fallback schema exists; substitute the matching domain template so prompts and validators never contradict `noteVi`, and mark `doiQuyetDinhLLM: true` whenever any LLM `systemPrompt` (including `/api/describe`) changes.
+3. Never negate free-text conditions (`CONG_DUNG` / `TEN_LOAI`) using generic phrase-difference checks (`coCumPhanBiet`); guard polarity (`PHAI_KHONG`), verify explicit counter-signals (`!coCauHoiR2`), and test brand names, adjectives, and hypernyms as non-negating reverse cases.
+4. Keep contract sample fixtures synchronized directly with real runtime output (never hand-edited guesses), and include `**Thứ tự gộp (L10):**`, exact `OFF` vs `origin/main` SHA-256 checksums, and all **L2–L11** checkboxes in the PR body.

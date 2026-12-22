@@ -236,7 +236,13 @@ check('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): không đòi power/voltage 
   });
   voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on' }, () => {
     const partSpec = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
+    assert.ok(partSpec && partSpec.required.length > 0, 'parts-fallback không được để required rỗng');
+    assert.equal(partSpec.source, 'parts-fallback');
     assert.equal(partSpec.required.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false, JSON.stringify(partSpec.required));
+    for (const k of ['application', 'material', 'dimensions', 'modelNumber']) {
+      assert.ok(partSpec.required.some((f) => f.key === k), `thiếu trường bộ phận ${k}`);
+    }
+    assert.match(String(partSpec.noteVi || ''), /bộ phận máy/iu);
     const partMissing = declFields.missingStructured('851590', MIG_RAW);
     assert.equal(partMissing.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
     const machSpec = compliance.getDeclarationFieldSpec('85153100', { rawCode: '85153100' });
@@ -244,7 +250,12 @@ check('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): không đòi power/voltage 
     assert.ok(machSpec.required.some((f) => f.key === 'voltage'));
     assert.ok(machSpec.required.some((f) => f.key === 'machineFunction'));
     const fanPart = compliance.getDeclarationFieldSpec('84149029', { rawCode: '84149029' });
+    assert.equal(fanPart.source, 'parts-fallback');
     assert.equal(fanPart.required.some((f) => ['power', 'voltage', 'flowRate'].includes(f.key)), false);
+    assert.ok(fanPart.required.some((f) => f.key === 'application'));
+    const g8479Part = compliance.getDeclarationFieldSpec('84799090', { rawCode: '84799090' });
+    assert.equal(g8479Part.source, 'parts-fallback');
+    assert.ok(g8479Part.required.length >= 4 && g8479Part.required.some((f) => f.key === 'modelNumber'));
   });
 });
 
@@ -549,6 +560,95 @@ await checkAsync('D11. Hồi quy 5 góp ý oz-pr-auditor (trong_luong, hợp ch�
     loadSoTay: soTayGates.loadSoTay,
   });
   assert.equal(locDc.conLai.length, 1, 'Có DC chưa trả lời được chổi than hay không chổi than');
+});
+
+await checkAsync('D12. Hồi quy 5 lỗi kiểm toán độc lập PR #3223 (P0-1, P0-2, P1-1, P1-2, P1-3)', async () => {
+  // P0-1: không suy "Không" từ cụm mở rộng / tính từ / tên hãng / hypernym hoặc TIG/laser/plasma sau "dùng cho" trên 851590
+  const falseNegCases = [
+    'Linh kiện dùng cho máy hàn mạch điện tử',
+    'Bép hàn dùng cho máy hàn công nghiệp',
+    'Bép hàn dùng cho máy hàn tự động',
+    'Linh kiện dùng cho máy hàn Panasonic',
+    'Linh kiện dùng cho máy hàn điện tử',
+    'Đầu hàn dùng cho máy hàn TIG',
+    'Phụ kiện dùng cho máy hàn laser',
+  ];
+  voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
+    for (const txt of falseNegCases) {
+      const cd = soTayGates.chotDong8({ hs: '851590', productText: txt, groundedText: txt });
+      assert.notEqual(cd.ketQua, 'LOAI_KHAC', `P0-1: không được đẩy "${txt}" về 85159090 Loại khác (${JSON.stringify(cd)})`);
+    }
+    // Bép hàn MIG vẫn giải được 85159090 LOAI_KHAC nhờ cặp công nghệ hàn tách rời rõ rệt
+    const migCd = soTayGates.chotDong8({ hs: '851590', productText: MIG_TEXT, groundedText: MIG_TEXT });
+    assert.equal(migCd.ketQua, 'LOAI_KHAC');
+    assert.equal(migCd.hs, '85159090');
+    // Chắn PHAI_KHONG không đảo cực trên nhánh đặc thù 84715010 / 84733010 (gọi trực tiếp hàm export)
+    assert.equal(typeof soTayGates.chamDieuKienDongCoCanCu, 'function', 'phải export chamDieuKienDongCoCanCu');
+    const negCond = { fact: 'dungCho', op: 'CONG_DUNG', value: 'máy tính cá nhân', chieu: 'PHAI_KHONG' };
+    assert.equal(
+      soTayGates.chamDieuKienDongCoCanCu(negCond, 'Bo mạch chủ nhúng RK3566', '84715010'),
+      null
+    );
+    const negPcb = { fact: 'tenLoai', op: 'TEN_LOAI', value: 'Tấm mạch in đã lắp ráp', chieu: 'PHAI_KHONG' };
+    assert.equal(
+      soTayGates.chamDieuKienDongCoCanCu(negPcb, 'Bo mạch chủ nhúng RK3566 có SoC, RAM 2GB, eMMC 16GB', '84733010'),
+      null
+    );
+  });
+
+  // P0-2: /api/describe buildChapterFieldsPrompt không in mục bắt buộc rỗng khi HS_TACH_TRUONG_KHAI_HOI=on
+  const { buildChapterFieldsPrompt } = require('../lib/customs-prompt.js');
+  voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on' }, () => {
+    const prompt8515 = buildChapterFieldsPrompt('85', '85159090');
+    assert.match(prompt8515, /chapterSpecific\.application/);
+    assert.match(prompt8515, /chapterSpecific\.modelNumber/);
+    assert.match(prompt8515, /Phân nhóm bộ phận/);
+    assert.doesNotMatch(prompt8515, /chapterSpecific\.(power|voltage|machineFunction)/);
+    assert.doesNotMatch(prompt8515, /công suất, điện áp/i);
+  });
+
+  // P0-2b: 392610 (1 dòng 8 số duy nhất, d.dong rỗng trong hs-tree) + 0 câu LLM chưa giải → nâng 39261000 REVIEW
+  await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
+    const out3926 = {
+      status: 'NEED_FACTS',
+      results: [{ hs: '392610', confidence: 80, source: 'engine-loop' }],
+      nextAction: { type: 'ASK_USER', questions: [], howToAnswerVi: 'Bổ sung dữ kiện.' },
+      missing: [],
+      missingStructured: [{ key: 'polymerType', labelVi: 'Loại nhựa', questionVi: 'Loại nhựa là gì?', heading: '3926' }],
+      dossier: { product: { nameVi: 'kẹp giấy nhựa' }, hypotheses: [{ chapter: '39', heading4: '3926', subheading6: '392610', confidence: 80 }], unknowns: [] },
+      engine: { gates: [] },
+    };
+    const kq3926 = await hoiTheoSoTay.apDung(out3926, { rawAttrs: { tenHang: 'kẹp giấy nhựa' } });
+    assert.equal(kq3926.status, 'REVIEW', JSON.stringify({ status: kq3926.status, hs: kq3926.results?.[0]?.hs }));
+    assert.equal(kq3926.results[0].hs, '39261000');
+    assert.ok((kq3926.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType'));
+  });
+
+  // P1-1: "khí hay nước" không kèm ngữ cảnh làm mát/giải nhiệt trên 848120 phải được giữ nguyên
+  const locVan = locUnknownsEarlyHoi({
+    r1: { hypotheses: [{ heading4: '8481', subheading6: '848120' }], verify: { unknowns: ['Dùng cho môi chất khí hay nước?'] } },
+    groundedText: 'Van điều khiển 5/2 bằng đồng',
+    loadSoTay: soTayGates.loadSoTay,
+  });
+  assert.equal(locVan.conLai.length, 1, 'P1-1: phải giữ unknown môi chất khí hay nước ở 848120');
+
+  // P1-2: khi R2 trả HOI kèm câu hỏi mới (coCauHoiR2 === true), KHÔNG được ép DE_XUAT / REVIEW
+  const r2WithNewQ = {
+    ...MIG_R2_HOI,
+    decision: 'HOI',
+    questions: [{ fact: 'chieuDai', questionVi: 'Chiều dài đầu tiếp xúc (mm) và đường kính dây hàn?' }],
+  };
+  const r2Res = await chayLoop(MIG_RAW, MIG_R1, r2WithNewQ, {
+    HS_LOC_UNKNOWNS_EARLY_HOI: 'on',
+    HS_TU_TRA_LOI_DONG8: 'on',
+  });
+  assert.equal(r2Res.out.status, 'NEED_FACTS', `P1-2: còn câu hỏi mới của R2 thì không được ép REVIEW (${r2Res.out.status})`);
+  assert.ok((r2Res.out.nextAction?.questions || []).length >= 1, 'P1-2: phải giữ câu hỏi mới của R2');
+
+  // P1-3: HS_TACH_TRUONG_KHAI_HOI khai doiQuyetDinhLLM: true trong bang-co.json
+  const bangCo = require('../data/luat/bang-co.json');
+  const coTach = (bangCo.co || []).find((c) => c.ten === 'HS_TACH_TRUONG_KHAI_HOI');
+  assert.equal(coTach?.doiQuyetDinhLLM, true, 'P1-3: HS_TACH_TRUONG_KHAI_HOI phải khai doiQuyetDinhLLM: true');
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

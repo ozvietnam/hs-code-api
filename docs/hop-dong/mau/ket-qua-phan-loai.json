@@ -1043,12 +1043,14 @@
       "hsLevel": 8,
       "confidence": 85,
       "source": "engine-loop",
-      "reason": "bép hàn dùng cho máy hàn MIG — chốt dòng 85159090 theo điều kiện ranh giới phân nhóm 851590"
+      "reason": "cần xác định dòng 8 số trong 851590 — chốt dòng 85159090 theo điều kiện số sổ tay ()"
      }
     ],
     "review": {
-     "needed": false,
-     "reasons": []
+     "needed": true,
+     "reasons": [
+      "Tranh luận phân loại: cần xác định dòng 8 số trong 851590"
+     ]
     },
     "dossier": {
      "decision": "DE_XUAT",
@@ -1057,11 +1059,26 @@
      }
     },
     "missing": [],
-    "missingStructured": [],
+    "missingStructured": [
+     {
+      "key": "dimensions",
+      "labelVi": "Kích thước",
+      "required": true,
+      "questionVi": "Kích thước của hàng là gì? (DxRxC mm/m)",
+      "heading": "8515"
+     },
+     {
+      "key": "modelNumber",
+      "labelVi": "Model",
+      "required": true,
+      "questionVi": "Model của hàng là gì? (mã sản phẩm)",
+      "heading": "8515"
+     }
+    ],
     "soTay": {
      "chotDong": {
       "ketQua": "LOAI_KHAC",
-      "tu": "851590",
+      "tu": null,
       "den": "85159090",
       "lyDo": "moi-anh-em-co-dieu-kien-va-deu-trai",
       "cauTuTraLoi": [

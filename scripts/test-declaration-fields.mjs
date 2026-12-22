@@ -9,7 +9,7 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const { declarationFields, missingStructured } = require('../lib/declaration-fields.js');
-const { getDeclarationFieldSpec } = require('../lib/compliance-data.js');
+const { getDeclarationFieldSpec, batTachTruongKhaiHoi } = require('../lib/compliance-data.js');
 
 let passed = 0;
 let failed = 0;
@@ -131,12 +131,22 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
 
   const spec9090 = getDeclarationFieldSpec('84799090');
   const req9090 = (spec9090?.required || []).map((f) => f.key);
-  check(
-    'ca ngược 84799090 (ch84-generic-fallback): giữ source=heading và required [machineFunction, power, voltage]',
-    spec9090?.source === 'heading' &&
-      ['machineFunction', 'power', 'voltage'].every((k) => req9090.includes(k)),
-    JSON.stringify({ source: spec9090?.source, req9090 })
-  );
+  if (batTachTruongKhaiHoi()) {
+    check(
+      'ca 84799090 khi HS_TACH_TRUONG_KHAI_HOI=on: áp khuôn bộ phận máy parts-fallback [application, material, dimensions, modelNumber]',
+      spec9090?.source === 'parts-fallback' &&
+        ['application', 'material', 'dimensions', 'modelNumber'].every((k) => req9090.includes(k)) &&
+        ['machineFunction', 'power', 'voltage'].every((k) => !req9090.includes(k)),
+      JSON.stringify({ source: spec9090?.source, req9090 })
+    );
+  } else {
+    check(
+      'ca ngược 84799090 (ch84-generic-fallback): giữ source=heading và required [machineFunction, power, voltage]',
+      spec9090?.source === 'heading' &&
+        ['machineFunction', 'power', 'voltage'].every((k) => req9090.includes(k)),
+      JSON.stringify({ source: spec9090?.source, req9090 })
+    );
+  }
 }
 
 // 5. #141: đủ 12 nhóm 4 số bổ sung từ nhu cầu hàng thật (ngoài PRIORITY_CHAPTERS).
