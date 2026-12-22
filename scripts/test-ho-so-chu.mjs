@@ -174,5 +174,38 @@ await test('12. Nạp chú giải Phần (phan.jsonl) theo BANG_PHAN_CHUONG: và
   fs.rmSync(thuMuc, { recursive: true, force: true });
 });
 
+await test('13. #3228: câu đem chấm bỏ số đo; chữ Hán chấm bằng câu Bước 0 đã hiểu, chưa hiểu thì không chấm', () => {
+  const { boSoDo } = require('../lib/tri-thuc/bo-khuon-mau');
+  const { hieuHangBuoc0 } = require('../lib/tri-thuc/buoc-0-hieu-hang');
+  for (const [vao, ra] of [
+    ['thớt gỗ 30 x 40 cm', 'thớt gỗ'], ['kệ sắt 80x30x120 cm nặng 5 kg', 'kệ sắt nặng'], ['bóng đèn 12W 220V', 'bóng đèn'],
+    ['thép cuộn 1.250mm x 2,0 mm', 'thép cuộn'], ['ống φ21mm', 'ống'], ['sữa 2l', 'sữa'],
+    // không phải số đo: giữ nguyên
+    ['2 một', '2 một'], ['20 màu', '20 màu'], ['5 cái áo', '5 cái áo'], ['máy in 3D', 'máy in 3D'], ['ren 1/2 inch', 'ren 1/2 inch'], ['lọc G4', 'lọc G4'],
+  ]) assert.equal(boSoDo(vao), ra, vao);
+  assert.equal(hieuHangBuoc0({ moTaKhach: 'kệ sắt 80x30x120 cm nặng 5 kg' }).cauTruyVanCuaA, 'kệ sắt nặng', 'kích thước bị nhận là mã hiệu vẫn không để sót "cm"');
+  assert.equal(H.cauChamHoSo('新款塑料扎带 0.07*28cm', 'khóa móc chốt bằng plastic'), 'khóa móc chốt bằng plastic');
+  assert.equal(H.cauChamHoSo('LCC VN品牌 LED摇头灯 230W', 'lcc vn品牌 led摇头灯 230w'), '', 'chữ Latinh sót lại trong tên tiếng Trung không được kéo ra nhóm');
+  assert.equal(H.cauChamHoSo('30 x 40 cm'), '30 x 40 cm', 'bỏ hết chữ thì giữ nguyên câu');
+  for (const w of ['30 x 40 cm ', '1', '1.', '1 x ', '5 kg ']) {
+    const chuoi = w.repeat(40000); const t0 = Date.now(); boSoDo(chuoi);
+    assert.ok(Date.now() - t0 < 2000, `chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
+  }
+});
+
+await test('14. #3228: thêm số đo vào tên hàng không đổi nhóm đứng đầu thứ tự đọc', async () => {
+  const { lapCacTruongHop } = require('../lib/tri-thuc/cac-truong-hop');
+  const dau = async (t) => (await lapCacTruongHop(t, { boKenh: ['K_TIEN_LE'] })).thuTuDoc[0];
+  const lech = [];
+  for (const t of ['thớt gỗ', 'kệ sắt', 'dây thép', 'ống nhựa', 'gương treo tường', 'giỏ mây']) {
+    const goc = await dau(t);
+    for (const v of [' 30 x 40 cm', ' 5 kg', ' 1.2m', ' 220V 50W']) { const m = await dau(t + v); if (m !== goc) lech.push(`${t}${v}: ${goc} → ${m}`); }
+  }
+  assert.deepEqual(lech, []);
+  assert.equal(await dau('thớt gỗ 30 x 40 cm'), '4419');
+  const thuTu = (await lapCacTruongHop('LCC VN品牌 LED摇头灯7R版 230W舞台灯光摇头染色灯LCC-B2307R', { boKenh: ['K_TIEN_LE'] })).thuTuDoc;
+  assert.deepEqual(thuTu, [], 'tên tiếng Trung chưa hiểu thì không đưa nhóm nào, để hỏi khách hàng là gì');
+});
+
 console.log(`test-ho-so-chu: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
