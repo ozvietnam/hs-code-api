@@ -462,6 +462,45 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   const t8516Notice = (t8516Def.policyLines || []).filter((l) => l.level === 'NOTICE');
   const t8516Used = buildTaxLookup('85166090', { origin: 'CN', condition: 'đã qua sử dụng' });
   const t8516UsedNotice = (t8516Used.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const t8516Dash = buildTaxLookup('85166090', { origin: 'CN', condition: 'da-qua-su-dung' });
+  const t8516MayCu = buildTaxLookup('85166090', { origin: 'CN', condition: 'may_cu' });
+  const t8704MayCu = buildTaxLookup('87046029', { origin: 'CN', condition: 'may_cu' });
+  const t8704MayMoi = buildTaxLookup('87046029', { origin: 'CN', condition: 'may-moi' });
+  const noticeTopRule = (res) => (res.policyLines || []).filter((l) => l.level === 'NOTICE')[0]?.rule;
+  check(
+    '#3146 Mục 3a (đồng bộ normalizeCondition): da-qua-su-dung và may_cu nhất quán với usedMachineryPolicy.condition=used; may-moi trả 49/2026/TT-BXD lên đầu',
+    t8516Dash.usedMachineryPolicy?.condition === 'used'
+      && noticeTopRule(t8516Dash) === 'LISTING_CAM_NHAP_KHAU'
+      && t8516MayCu.usedMachineryPolicy?.condition === 'used'
+      && noticeTopRule(t8516MayCu) === 'LISTING_CAM_NHAP_KHAU'
+      && noticeTop(t8704MayCu) === '48/2026/TT-BCT'
+      && noticeTop(t8704MayMoi) === '49/2026/TT-BXD',
+    JSON.stringify({
+      dashCond: t8516Dash.usedMachineryPolicy?.condition,
+      dashTop: noticeTopRule(t8516Dash),
+      mayCuCond: t8516MayCu.usedMachineryPolicy?.condition,
+      mayCuTop: noticeTopRule(t8516MayCu),
+      m8704Cu: noticeTop(t8704MayCu),
+      m8704Moi: noticeTop(t8704MayMoi),
+    }),
+  );
+
+  // Kiểm đối xứng comparator khi importPurpose=TNTX: bất kể thứ tự đầu vào, thủ tục chính (LISTING_KIEM_TRA_CHAT_LUONG) đứng trước TEMP_IMPORT_REEXPORT và dòng hàng cũ xếp sau cùng
+  const { sapXepPolicyLinesTheoTinhTrang } = require('../lib/policy-levels');
+  const mTntx = { level: 'NOTICE', rule: 'TEMP_IMPORT_REEXPORT', text: 'Tạm ngừng KD TNTX' };
+  const mChinh = { level: 'NOTICE', rule: 'LISTING_KIEM_TRA_CHAT_LUONG', text: 'Kiểm tra chất lượng' };
+  const mCu = { level: 'NOTICE', rule: 'USED_GOODS_ONLY', text: 'Cấm nhập hàng đã qua sử dụng' };
+  const s1 = sapXepPolicyLinesTheoTinhTrang([mTntx, mChinh, mCu], '', { importPurpose: 'TNTX' });
+  const s2 = sapXepPolicyLinesTheoTinhTrang([mCu, mChinh, mTntx], '', { importPurpose: 'TNTX' });
+  const s3 = sapXepPolicyLinesTheoTinhTrang([mTntx, mCu, mChinh], '', { importPurpose: 'TNTX' });
+  check(
+    '#3146 Mục 3a (đối xứng comparator TNTX): mọi hoán vị đều cho thứ tự nhất quán LISTING_KIEM_TRA_CHAT_LUONG -> TEMP_IMPORT_REEXPORT -> USED_GOODS_ONLY',
+    s1.map((x) => x.rule).join(',') === 'LISTING_KIEM_TRA_CHAT_LUONG,TEMP_IMPORT_REEXPORT,USED_GOODS_ONLY'
+      && s2.map((x) => x.rule).join(',') === 'LISTING_KIEM_TRA_CHAT_LUONG,TEMP_IMPORT_REEXPORT,USED_GOODS_ONLY'
+      && s3.map((x) => x.rule).join(',') === 'LISTING_KIEM_TRA_CHAT_LUONG,TEMP_IMPORT_REEXPORT,USED_GOODS_ONLY',
+    JSON.stringify({ s1: s1.map((x) => x.rule), s2: s2.map((x) => x.rule), s3: s3.map((x) => x.rule) }),
+  );
+
   check(
     '#3146 Mục 3a (TNTX xếp sau): 96170010 và 85166090 đẩy TEMP_IMPORT_REEXPORT xuống cuối mức NOTICE; 85166090 condition=đã qua sử dụng đưa hàng cũ lên đầu',
     t9617Notice[t9617Notice.length - 1]?.rule === 'TEMP_IMPORT_REEXPORT'
