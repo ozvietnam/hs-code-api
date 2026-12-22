@@ -7,6 +7,9 @@ import { boKiem } from './lib-luat.mjs';
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('test-noi-ghep-chuoi');
 const N = require('../lib/tri-thuc/noi-ghep-chuoi.js');
+const { dungCauHoiTuGoi } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet.js');
+const { conTrucTiepBieu } = require('../lib/tri-thuc/bac-bieu.js');
+const { chu } = require('../lib/tri-thuc/ghim-toa-do.js');
 
 const BAT = { HS_GHEP_CHUOI: 'on' };
 const THEP = ['7210', '7212', '7208', '7209'];
@@ -61,6 +64,36 @@ kiem('CA NGƯỢC: "không có" là không, không bị đọc thành có', N.do
 kiem('CA NGƯỢC: chữ không mở đầu bằng có / không thì không đoán', N.docTraLoi(cauCoKhong, 'em nghĩ là có thể') === null && N.docTraLoi(cauCoKhong, 'cotton') === null);
 kiem('CA NGƯỢC: có / không không được dùng cho câu trạng thái hay câu khoảng số', N.docTraLoi(cauTrangThai, 'có') === null && N.docTraLoi(cauRong, 'có') === null);
 kiem('đầu vào rỗng hoặc câu hỏng không ném lỗi', N.docTraLoi(null, 'có') === null && N.docTraLoi(cauCoKhong, '') === null && N.docTraLoi({ luaChon: [{}] }, 'x') === null);
+{
+  // Nhãn là nguyên văn dòng biểu thuế: có nhãn 2 ký tự ("Dê"), có nhãn trên 700 ký tự (42.02), có nhãn nằm lọt trong nhãn anh em.
+  const cauBieu = (cha) => dungCauHoiTuGoi({ nut: cha, luaChon: conTrucTiepBieu(cha).filter((x) => chu(x) != null).map((x) => ({ id: x, chu: chu(x) })) })[0];
+  const cau4So = (ds) => dungCauHoiTuGoi({ nut: null, luaChon: ds.map((x) => ({ id: `bieu:${x}`, chu: chu(`bieu:${x}`) })) })[0];
+  const nhanCua = (c, v) => c.luaChon.find((o) => o.value === v).labelVi;
+  const khoaHoa = (c, giaTri) => N.duKienTuTraLoiCoKhoa(c, N.docTraLoiCoKhoa([{ factKey: c.khoa, giaTri, chu: 'khách chọn dòng này' }]).get(c.khoa)).giaTri;
+  const dsCha = [];
+  for (let c = 1; c <= 97; c += 1) for (let n = 1; n <= 99; n += 1) dsCha.push(`bieu:${String(c).padStart(2, '0')}${String(n).padStart(2, '0')}`);
+  let soLc = 0; const truot = [];
+  while (dsCha.length) {
+    const cha = dsCha.pop();
+    if (chu(cha) == null) continue;
+    const con = conTrucTiepBieu(cha).filter((x) => chu(x) != null);
+    dsCha.push(...con);
+    if (con.length < 2) continue;
+    const c = cauBieu(cha);
+    for (const o of c.luaChon) {
+      soLc += 1;
+      if (N.docTraLoi(c, o.labelVi)?.giaTri !== o.value || khoaHoa(c, o.labelVi) !== o.value || khoaHoa(c, o.labelVi.slice(0, 300)) !== o.value) truot.push(o.value);
+    }
+  }
+  kiem('khách gửi lại đúng nhãn của mọi nhánh biểu thuế (chữ tự do, có khoá, có khoá bị cắt ở 300 ký tự) đều đọc ra đúng nhánh đó', soLc > 15000 && truot.length === 0, `${truot.length} trượt trên ${soLc}: ${truot.slice(0, 5)}`);
+  const c2601 = cauBieu('bieu:2601');
+  kiem('nhãn dài chứa nhãn anh em thì nhãn dài thắng, kể cả khi nằm trong câu nói', c2601.luaChon.every((o) => N.docTraLoi(c2601, `hàng này là ${o.labelVi.toLowerCase()} ạ`)?.giaTri === o.value));
+  const c4 = cau4So(['4202', '8535', '8536']);
+  kiem('nhãn nhóm 4 số trên 300 ký tự (42.02) gửi lại có khoá vẫn khớp', nhanCua(c4, 'bieu:4202').length > 300 && khoaHoa(c4, nhanCua(c4, 'bieu:4202')) === 'bieu:4202');
+  kiem('CA NGƯỢC: nhãn bị cắt tới mức khớp hai nhánh (85.35 và 85.36 trùng 90 ký tự đầu) thì không đoán', khoaHoa(c4, nhanCua(c4, 'bieu:8535').slice(0, 90)) === 'KHONG_RO');
+  const cVan = { khoa: 'v', luaChon: [{ value: 'A', labelVi: 'Phosphat' }, { value: 'B', labelVi: 'Van giảm áp' }] };
+  kiem('CA NGƯỢC: nhãn nằm lọt giữa một từ khác hoặc đứng sau chữ phủ định thì không đọc', N.docTraLoi(cVan, 'polyphosphat') === null && N.docTraLoi(cVan, 'không phải van giảm áp') === null && N.docTraLoi(cVan, 'loại trừ van giảm áp') === null && N.docTraLoi(cVan, 'là van giảm áp')?.giaTri === 'B');
+}
 {
   const t0 = Date.now();
   for (const chu of ['có '.repeat(40000), '500 mm '.repeat(40000), 'dưới 600 mm '.repeat(40000), ' '.repeat(200000)]) { N.docTraLoi(cauRong, chu); N.docTraLoi(cauCoKhong, chu); N.tachBoSung(`${chu} | Bổ sung: ${chu}`); }
@@ -262,7 +295,7 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
 
   // Dạng sai và giới hạn.
   kiem('trường sai dạng hoặc mục sai dạng: bỏ qua, không ném lỗi', N.docTraLoiCoKhoa(null).size === 0 && N.docTraLoiCoKhoa({ a: 1 }).size === 0 && N.docTraLoiCoKhoa([null, 1, 'x', { factKey: 1, giaTri: 'a' }, { factKey: 'a' }, { factKey: ' ', giaTri: 'b' }, { factKey: 'ok', giaTri: 'Có', chu: 5 }]).size === 1);
-  kiem('quá 10 mục chỉ nhận 10 mục đầu; khoá và giá trị bị cắt ở trần', N.docTraLoiCoKhoa(Array.from({ length: 30 }, (_, i) => ({ factKey: `k${i}`, giaTri: 'Có' }))).size === 10 && [...N.docTraLoiCoKhoa([{ factKey: 'k'.repeat(500), giaTri: 'g'.repeat(900) }]).entries()].every(([k, v]) => k.length === 120 && v.giaTri.length === 300));
+  kiem('quá 10 mục chỉ nhận 10 mục đầu; khoá và giá trị bị cắt ở trần', N.docTraLoiCoKhoa(Array.from({ length: 30 }, (_, i) => ({ factKey: `k${i}`, giaTri: 'Có' }))).size === 10 && [...N.docTraLoiCoKhoa([{ factKey: 'k'.repeat(500), giaTri: 'g'.repeat(5000) }]).entries()].every(([k, v]) => k.length === 120 && v.giaTri.length === 1200));
   const saiDang = await goiK(TEN, { factKey: q1.factKey, giaTri: q1.options[0] });
   kiem('traLoiGhepChuoi không phải mảng: đầu nối chạy như không có trường này', saiDang.hoiNgay === true && saiDang.than.nextAction.questions[0].khoa === q1.khoa);
   {
