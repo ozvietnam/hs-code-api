@@ -466,7 +466,6 @@ Thông tin policy được parse sẵn trong response tax:
     "requiresInspection": true,
     "requiresQuarantine": false,
     "dualUseControl": false,
-    "usedGoodsImportBan": false,
     "ministries": ["BKHCN"],
     "legalDocs": [
       { "code": "32/2023/TT-BKHCN", "type": "Thông tư", "year": 2023, "issuer": "BKHCN" }
@@ -476,7 +475,7 @@ Thông tin policy được parse sẵn trong response tax:
   }
 }
 ```
-> Thủ tục chuẩn hoá nằm ở `policyProcedures[]` (hoặc `/api/policy-procedures?hs=`), và toàn bộ siêu dữ liệu văn bản khử trùng nằm ở bảng cấp cao nhất `legalDocs[]`.
+> Thủ tục chuẩn hoá nằm ở `policyProcedures[]` (hoặc `/api/policy-procedures?hs=`), `usedGoodsImportBan: true` chỉ gắn khi thuộc diện cấm nhập khẩu hàng đã qua sử dụng, và toàn bộ siêu dữ liệu văn bản khử trùng nằm ở bảng cấp cao nhất `legalDocs[]`.
 
 **Mapping severity → UX:**
 | severity | Màu | Hành động ERP |

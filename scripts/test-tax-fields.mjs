@@ -277,6 +277,26 @@ try {
       (r4411.hsListings || []).some((l) => l.soHieu === '121/QĐ-BCT' && /2,59%–39,88%/.test(l.dieuKien || '') && /19\/01\/2031/.test(l.dieuKien || '')),
       r4411.hsListings,
     );
+    const r8408 = buildTaxLookup('84081090', { origin: 'CN' });
+    check(
+      'tax 84081090 giữ văn bản sắp hiệu lực 88/2026/TT-BXD (2027-02-01) ở legalDocs & hsListings (active=false)',
+      (r8408.legalDocs || []).some((d) => d.code === '88/2026/TT-BXD' && d.status === 'CHUA_CO_HIEU_LUC' && d.effectiveFrom === '2027-02-01')
+        && (r8408.hsListings || []).some((l) => l.soHieu === '88/2026/TT-BXD' && l.active === false && Boolean(l.dieuKien)),
+      r8408.legalDocs,
+    );
+    const r2823 = buildTaxLookup('28230000', { origin: 'CN' });
+    const moTa2823 = (r2823.hsListings || []).filter((l) => l.soHieu === '41/2019/TT-BCT').map((l) => l.moTa || '').join(' | ');
+    check(
+      'tax 28230000 giữ đủ 4 mô tả khoáng sản phân biệt gắn cùng điều kiện tương ứng',
+      ['Ilmenite', 'Xỉ titan loại 1', 'Xỉ titan loại 2', 'Rutile'].every((k) => moTa2823.includes(k)),
+      moTa2823,
+    );
+    const r2844 = buildTaxLookup('28444300', { origin: 'CN' });
+    check(
+      'tax 28444300 bỏ nameZh cụt (không trả "...及混合")',
+      !('nameZh' in r2844),
+      r2844.nameZh,
+    );
     for (const hsB of ['84713020', '17011200']) {
       const lenGon = JSON.stringify(buildTaxLookup(hsB, { origin: 'CN', gon: true })).length;
       check(

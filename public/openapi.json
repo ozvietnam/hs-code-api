@@ -930,13 +930,17 @@
                     },
                     "hsListings": {
                       "type": "array",
-                      "description": "Văn bản danh mục (phụ lục có mã HS) đang áp dụng chứa mã này, đã khử trùng theo số hiệu/phụ lục/nhóm/loại tác động/mức rủi ro/cờ và hợp nhất điều kiện nguyên văn; siêu dữ liệu từng văn bản tra tại legalDocs[]. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien.",
+                      "description": "Văn bản danh mục (phụ lục có mã HS) đang áp dụng hoặc sắp có hiệu lực (active: false, CHUA_CO_HIEU_LUC) chứa mã này, đã khử trùng theo số hiệu/phụ lục/nhóm/loại tác động/mức rủi ro/cờ/điều kiện và hợp nhất điều kiện nguyên văn; siêu dữ liệu từng văn bản tra tại legalDocs[]. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien.",
                       "items": {
                         "type": "object",
                         "properties": {
                           "soHieu": {
                             "type": "string",
                             "description": "Số hiệu văn bản danh mục (khớp legalDocs[].code)"
+                          },
+                          "active": {
+                            "type": "boolean",
+                            "description": "Chỉ có active: false khi văn bản danh mục chưa tới ngày hiệu lực (CHUA_CO_HIEU_LUC)"
                           },
                           "match": {
                             "type": "object",
