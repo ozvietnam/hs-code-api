@@ -105,7 +105,127 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "853510",
+      "thuTu": 1,
+      "dieuKien": "Cầu chì",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cầu chì",
+      "donVi": null,
+      "tuKhoa": [
+        "cầu chì"
+      ],
+      "nguon": "tax.85351000",
+      "trich": "85351000 - Cầu chì",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853521",
+      "thuTu": 2,
+      "dieuKien": "Bộ ngắt mạch tự động",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ ngắt mạch tự động",
+      "donVi": null,
+      "tuKhoa": [
+        "ngắt mạch tự động"
+      ],
+      "nguon": "tieuDe.85352",
+      "trich": "85352 Bộ ngắt mạch tự động",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853521",
+      "thuTu": 2,
+      "dieuKien": "Có điện áp dưới 72,5 kV",
+      "fact": "dienAp",
+      "op": "<",
+      "value": 72.5,
+      "donVi": "kV",
+      "nguon": "tieuDe.853521",
+      "trich": "853521 Có điện áp dưới 72,5 kV",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853529",
+      "thuTu": 3,
+      "dieuKien": "Bộ ngắt mạch tự động",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ ngắt mạch tự động",
+      "donVi": null,
+      "tuKhoa": [
+        "ngắt mạch tự động"
+      ],
+      "nguon": "tieuDe.85352",
+      "trich": "85352 Bộ ngắt mạch tự động",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853529",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tieuDe.853529",
+      "trich": "853529 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853530",
+      "thuTu": 4,
+      "dieuKien": "Cầu dao cách ly và thiết bị đóng - ngắt điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Cầu dao cách ly",
+        "thiết bị đóng - ngắt điện"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "cầu dao cách ly",
+        "đóng - ngắt điện"
+      ],
+      "tienLe": [
+        {
+          "so": "15493/TB-TCHQ",
+          "ma": "85353020"
+        }
+      ],
+      "nguon": "tieuDe.853530",
+      "trich": "853530 Cầu dao cách ly và thiết bị đóng - ngắt điện",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853540",
+      "thuTu": 5,
+      "dieuKien": "Bộ chống sét, bộ khống chế điện áp và bộ triệt xung điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Bộ chống sét",
+        "bộ khống chế điện áp",
+        "bộ triệt xung điện"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "chống sét",
+        "khống chế điện áp",
+        "triệt xung"
+      ],
+      "nguon": "tax.85354000",
+      "trich": "85354000 - Bộ chống sét, bộ khống chế điện áp và bộ triệt xung điện",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "853590",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.853590",
+      "trich": "853590 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85351000",
@@ -613,6 +733,11 @@
     "tax.85354000",
     "tax.85359020",
     "tax.85359090",
+    "tieuDe.85352",
+    "tieuDe.853521",
+    "tieuDe.853529",
+    "tieuDe.853530",
+    "tieuDe.853590",
     "wco-op.853590.1"
   ],
   "phienBan": "HS2022+SEN2022",
@@ -624,8 +749,8 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 29,
-    "dat": 29,
+    "tong": 37,
+    "dat": 37,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -636,6 +761,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 8,
+      "soPhanNhom": 6,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false,
