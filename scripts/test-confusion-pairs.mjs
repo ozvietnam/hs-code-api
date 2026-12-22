@@ -784,9 +784,12 @@ check(
     && !lk8709.some((e) => e.id === 'RB-05'),
   JSON.stringify(lk8709.map((e) => [e.id, e.side, e.mauThuanVoi]))
 );
-const lkQuangMauThuan = cp.lookupByText('cảm biến quang');
-const mt10MauThuan = lkQuangMauThuan.find((e) => e.id === 'MT-010');
-const mt31MauThuan = lkQuangMauThuan.find((e) => e.id === 'MT-031');
+const lkApSuatMauThuan = cp.lookupByText('công tắc áp suất');
+const mt07MauThuan = lkApSuatMauThuan.find((e) => e.id === 'MT-007');
+const cb02MauThuan = lkApSuatMauThuan.find((e) => e.id === 'CB-02');
+const lkQuangChungDung = cp.lookupByText('cảm biến quang');
+const mt10Quang = lkQuangChungDung.find((e) => e.id === 'MT-010');
+const mt31Quang = lkQuangChungDung.find((e) => e.id === 'MT-031');
 const lkHsMauThuan = cp.lookupByHs('90262010');
 const lkVanXiLanh = cp.lookupByHs('84818099');
 const mt042Van = lkVanXiLanh.find((e) => e.id === 'MT-042');
@@ -794,16 +797,20 @@ const mt049XiLanh = lkVanXiLanh.find((e) => e.id === 'MT-049');
 const lk8704Dedup = cp.lookupByHs('87046029');
 const allPrecKeys8704 = lk8704Dedup.flatMap((e) => (e.precedents || []).map((p) => `${p.hsCode}|${String(p.tbTchqNumber || '').replace(/\s+/g, '').toUpperCase()}`));
 check(
-  'cơ chế phát hiện mâu thuẫn đảo chiều chỉ gắn khi CÙNG mặt hàng: bắt MT-010 <-> MT-031 (cảm biến quang) và 90262010, KHÔNG gắn oan cặp khác hàng (MT-042 van vs MT-049 xi lanh tại 84818099)',
-  Array.isArray(mt10MauThuan?.mauThuanVoi) && mt10MauThuan.mauThuanVoi.includes('MT-031')
-    && typeof mt10MauThuan.canhBaoMauThuanVi === 'string' && mt10MauThuan.canhBaoMauThuanVi.includes('MT-031')
-    && Array.isArray(mt31MauThuan?.mauThuanVoi) && mt31MauThuan.mauThuanVoi.includes('MT-010')
-    && lkHsMauThuan.some((e) => Array.isArray(e.mauThuanVoi) && e.mauThuanVoi.length > 0 && typeof e.canhBaoMauThuanVi === 'string')
+  'cơ chế phát hiện mâu thuẫn đảo chiều chỉ gắn khi CÙNG mặt hàng và KHÔNG chung mã đúng: bắt MT-007 <-> CB-02 (90262010), KHÔNG gắn oan cặp chung mã đúng (MT-010 vs MT-031) hay khác hàng (MT-042 vs MT-049)',
+  Array.isArray(mt07MauThuan?.mauThuanVoi) && mt07MauThuan.mauThuanVoi.includes('CB-02')
+    && typeof mt07MauThuan.canhBaoMauThuanVi === 'string' && mt07MauThuan.canhBaoMauThuanVi.includes('CB-02')
+    && Array.isArray(cb02MauThuan?.mauThuanVoi) && cb02MauThuan.mauThuanVoi.includes('MT-007')
+    && lkHsMauThuan.some((e) => e.id === 'MT-007' && (e.mauThuanVoi || []).includes('CB-02'))
+    && Boolean(mt10Quang && mt31Quang)
+    && !(mt10Quang.mauThuanVoi || []).includes('MT-031')
+    && !(mt31Quang.mauThuanVoi || []).includes('MT-010')
     && Boolean(mt042Van && mt049XiLanh)
     && !(mt042Van.mauThuanVoi || []).includes('MT-049')
     && !(mt049XiLanh.mauThuanVoi || []).includes('MT-042'),
   JSON.stringify({
-    quang: lkQuangMauThuan.map((e) => [e.id, e.mauThuanVoi]),
+    apSuat: lkApSuatMauThuan.map((e) => [e.id, e.mauThuanVoi]),
+    quangChungDung: lkQuangChungDung.map((e) => [e.id, e.mauThuanVoi]),
     hs902620: lkHsMauThuan.map((e) => [e.id, e.mauThuanVoi]),
     vanXiLanh: { mt042: mt042Van?.mauThuanVoi, mt049: mt049XiLanh?.mauThuanVoi },
   })

@@ -607,17 +607,28 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   };
   const ctAgv = ktc.timTienLeTraiChieuNhomCanhTranh('87091100', hangAgv, ['87091100', '84287000', '87168090']);
   const tb8704 = (ctAgv.nhomCanhTranh?.[0]?.tienLe || []).map((t) => t.soHieu);
+  const ctRobotGh = ktc.timTienLeTraiChieuNhomCanhTranh(
+    '87091100',
+    {
+      tenHang: 'Robot giao hàng tự hành Go Futher AI JUEDI3000 vận chuyển hàng hóa trong phạm vi hẹp',
+      moTa: 'Robot giao hàng tự hành Go Futher AI JUEDI3000 vận chuyển hàng hóa trong phạm vi hẹp công viên trường học nhà máy',
+    },
+    ['87091100'],
+  );
+  const tbRobot8704 = (ctRobotGh.nhomCanhTranh?.[0]?.tienLe || []).map((t) => t.soHieu);
   check(
-    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 với đúng 19554/CHQ-NVTHQ + 23956/TB-CHQ (thay 4967), không gom oan xe sân golf (22499/25123/25124) hay 1538 cũ hơn 2024',
+    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 qua 23956/TB-CHQ (thay 4967), không kéo 19554/xe sân golf khi tên không khớp; riêng Robot giao hàng tự hành vẫn khớp 19554/CHQ-NVTHQ',
     ctAgv.coTraiChieu === true
       && ctAgv.nhomCanhTranh?.[0]?.hs === '87046029'
       && ctAgv.nhomCanhTranh?.[0]?.loaiTruSoTay === true
       && ctAgv.nhomCanhTranh?.[0]?.cungNhom === false
-      && ['19554/CHQ-NVTHQ', '23956/TB-CHQ'].every((n) => tb8704.includes(n))
+      && tb8704.includes('23956/TB-CHQ')
+      && !tb8704.includes('19554/CHQ-NVTHQ')
       && !['22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ'].some((n) => tb8704.includes(n))
       && !ctAgv.nhomCanhTranh.some((x) => x.hs === '84287000')
-      && ctAgv.tienLeBiThay.some((b) => b.soHieuCu === '4967/TB-TCHQ' && b.soHieuMoi === '23956/TB-CHQ'),
-    JSON.stringify({ ctAgv }),
+      && ctAgv.tienLeBiThay.some((b) => b.soHieuCu === '4967/TB-TCHQ' && b.soHieuMoi === '23956/TB-CHQ')
+      && tbRobot8704.includes('19554/CHQ-NVTHQ'),
+    JSON.stringify({ ctAgv, tbRobot8704 }),
   );
   const hs0402 = lastOf('0402');
   const moRong0402Khop = ktc.moRongMaCanhTranh(hs0402, {
@@ -649,15 +660,13 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   });
   const opt8704 = optsAgv.find((x) => x.hs === '87046029');
   check(
-    '#3143 buildDeclarationOptions(AGV CXS-35kg): khóa ruiRo !== THAP (kể cả khi ruiRoOverride=THAP), nêu 19554 + 23956 thay 4967, và giữ 87046029 trong MAX_OPTIONS=4',
+    '#3143 buildDeclarationOptions(AGV CXS-35kg): khóa ruiRo !== THAP (kể cả khi ruiRoOverride=THAP), nêu 23956 thay 4967, giữ tiêu chí MT-013 chưa duyệt và giữ 87046029 trong MAX_OPTIONS=4',
     optsAgv[0]?.hs === '87091100'
       && optsAgv[0].ruiRo === 'VUA'
-      && /19554\/CHQ-NVTHQ/.test(optsAgv[0].ruiRoVi || '')
       && /23956\/TB-CHQ/.test(optsAgv[0].ruiRoVi || '')
       && /4967\/TB-TCHQ/.test(optsAgv[0].ruiRoVi || '')
       && Boolean(opt8704)
       && opt8704.kind === 'KHAC'
-      && /19554\/CHQ-NVTHQ/.test(opt8704.canCuVi || '')
       && /23956\/TB-CHQ/.test(opt8704.canCuVi || '')
       && /chưa duyệt/i.test(opt8704.dieuKienVi || '')
       && /8428\.70\.00/.test(opt8704.dieuKienVi || '')
@@ -688,7 +697,7 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
     JSON.stringify({ o0: optsAltCt[0], oAltCt }),
   );
 
-  // 15f. Ca âm tính: không báo oan khi đã chọn 87046029, hoặc hàng không liên quan trong mã 85177999, hoặc kẹp giấy 83059010
+  // 15f. Ca âm tính: không báo oan khi đã chọn 87046029, hàng lạc đề 85177999, kẹp giấy 83059010, và 4 ca ngược IC 7961135222
   const ctAgvDaDung = ktc.timTienLeTraiChieuNhomCanhTranh('87046029', hangAgv, ['87046029', '87091100']);
   const ct8517LacDe = ktc.timTienLeTraiChieuNhomCanhTranh('85177999', { tenHang: 'Vỏ hộp chia tín hiệu ăng ten trạm gốc', moTa: 'Vỏ hộp chia tín hiệu ăng ten trạm gốc mạng di động' }, ['85177999']);
   const ctKepGiay = ktc.timTienLeTraiChieuNhomCanhTranh('83059010', { tenHang: 'Kẹp giấy văn phòng bằng thép', moTa: 'Kẹp giấy văn phòng bằng thép dài 28mm' }, ['83059010']);
@@ -698,6 +707,33 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
       && ct8517LacDe.coTraiChieu === false
       && ctKepGiay.coTraiChieu === false,
     JSON.stringify({ ctAgvDaDung, ct8517LacDe, ctKepGiay }),
+  );
+  const caNguocTang2 = [
+    { ten: 'Ống dẫn dầu khí không nối', hs: '73041900', maNhieu: '73063099' },
+    { ten: 'Tấm xi măng sợi xenlulo', hs: '68118220', maNhieu: '68159900' },
+    { ten: 'Cáp dự ứng lực', hs: '73121091', maNhieu: '72171039' },
+    { ten: 'Màng BOPP', hs: '39202010', maNhieu: '39199092' },
+  ];
+  const ketQuaNguocTang2 = caNguocTang2.map(({ ten, hs, maNhieu }) => {
+    const ct = ktc.timTienLeTraiChieuNhomCanhTranh(hs, { tenHang: ten, moTa: ten }, [hs]);
+    const opts = buildDeclarationOptions({
+      top: { hs, confidence: 90, reason: ten },
+      results: [{ hs, confidence: 90, reason: ten }],
+      dossier: { product: { nameVi: ten, form: 'hoàn chỉnh' }, decision: 'CHOT', alternatives: [] },
+      review: { needed: false, reasons: [] },
+    });
+    return {
+      ten,
+      hs,
+      coTraiChieu: ct.coTraiChieu,
+      hasMaNhieu: opts.some((o) => o.hs === maNhieu),
+      optCodes: opts.map((o) => o.hs),
+    };
+  });
+  check(
+    '#3143 4 ca ngược IC 7961135222 (73041900, 68118220, 73121091, 39202010): không gọi thông báo khác hàng là trái chiều và không thêm mã nhiễu',
+    ketQuaNguocTang2.every((r) => r.coTraiChieu === false && r.hasMaNhieu === false),
+    JSON.stringify(ketQuaNguocTang2),
   );
   // 15g. [P1-2] Mã thay thế CÙNG nhóm 4 số (85177999 -> 85177921, 18172 -> 19758): kind=CUNG_NHOM, đứng đầu sameGroup, không in "nhóm 8517 với nhóm 8517"
   const hangKhung8517 = 'Khung điện thoại bằng nhôm hợp kim dùng cho điện thoại di động';
