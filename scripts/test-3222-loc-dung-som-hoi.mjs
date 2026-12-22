@@ -26,6 +26,7 @@ console.warn = () => {};
 
 const { classifyLoop } = require('../lib/engine-loop.js');
 const { cheDoEarlyExitHoi, laUnknownTruongKhai, rutUngVien, locDungSomHoi } = require('../lib/loc-dung-som-hoi.js');
+const { taxData } = require('../lib/data.js');
 
 let pass = 0;
 let fail = 0;
@@ -63,19 +64,19 @@ async function chay(raw, r1, r2, env = {}) {
 }
 
 // ── 1. Kiểm tra đọc cờ & phân loại trường khai ────────────────────────────────────────────────────────────────────
-check('cờ mặc định (unset/off/mac-dinh) → mac-dinh', (() => {
-  delete process.env.HS_CHE_DO_EARLY_EXIT_HOI;
-  const a = cheDoEarlyExitHoi();
-  process.env.HS_CHE_DO_EARLY_EXIT_HOI = 'off';
-  const b = cheDoEarlyExitHoi();
-  process.env.HS_CHE_DO_EARLY_EXIT_HOI = 'mac-dinh';
-  const c = cheDoEarlyExitHoi();
+check('cờ mặc định (unset/off/0/false/mac-dinh) → mac-dinh; tat → tat; tach-ung-vien → tach-ung-vien', (() => {
+  const vals = [undefined, '', 'off', '0', 'false', 'mac-dinh'];
+  const allOff = vals.every((v) => {
+    if (v === undefined) delete process.env.HS_CHE_DO_EARLY_EXIT_HOI;
+    else process.env.HS_CHE_DO_EARLY_EXIT_HOI = v;
+    return cheDoEarlyExitHoi() === 'mac-dinh';
+  });
   process.env.HS_CHE_DO_EARLY_EXIT_HOI = 'tat';
   const d = cheDoEarlyExitHoi();
   process.env.HS_CHE_DO_EARLY_EXIT_HOI = 'tach-ung-vien';
   const e = cheDoEarlyExitHoi();
   delete process.env.HS_CHE_DO_EARLY_EXIT_HOI;
-  return a === 'mac-dinh' && b === 'mac-dinh' && c === 'mac-dinh' && d === 'tat' && e === 'tach-ung-vien';
+  return allOff && d === 'tat' && e === 'tach-ung-vien';
 })());
 
 check('laUnknownTruongKhai nhận đúng model, hãng, kích thước, xuất xứ', [
@@ -86,101 +87,206 @@ check('laUnknownTruongKhai nhận đúng model, hãng, kích thước, xuất x�
   'Catalogue và hình ảnh sản phẩm?',
 ].every((u) => laUnknownTruongKhai(u)));
 
-check('laUnknownTruongKhai KHÔNG chặn tiêu chí hàng hóa / công suất / chất liệu / tên hàng', [
+check('laUnknownTruongKhai KHÔNG chặn tiêu chí hàng hóa / công suất / chất liệu', [
   'Chất liệu là nhựa hay cao su?',
   'Có dùng cho truyền động khí nén hay thủy lực không?',
   'Công suất định mức nhỏ hơn hay lớn hơn 37,5 W?',
   'Đây là động cơ gắn trên máy sản xuất hoàn chỉnh hay mạch in trần?',
 ].every((u) => !laUnknownTruongKhai(u)));
 
-// ── 2. Kiểm định B1 (locDungSomHoi) ───────────────────────────────────────────────────────────────────────────────
-// (a) Ca chỉ có 1 giả thuyết (bo mạch RK3566 / bép hàn MIG) -> KHÔNG được dừng sớm
-const r1MotNhanh = {
-  hypotheses: [{ chapter: '85', heading4: '8534', subheading6: '853400', why: 'mạch in', confidence: 90 }],
-  verify: { unknowns: ['Bo mạch đã gắn linh kiện chưa hay mạch in trần?'] },
-};
-const kq1 = locDungSomHoi({ r1: r1MotNhanh });
-check('B1: 1 giả thuyết (853400) -> KHÔNG dừng sớm (KHONG_DU_2_UNG_VIEN)',
-  kq1.duocDungSom === false && kq1.lyDo === 'KHONG_DU_2_UNG_VIEN', JSON.stringify(kq1));
+// ── 2. Kiểm định B1: Dương tính thật (P1-1, P1-3) ─────────────────────────────────────────────────────────────────
+check('B1 dương tính: 903149 vs 853650 + quang học/bán dẫn -> ĐƯỢC giữ câu tách, BỎ điện áp & model', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '9031', subheading6: '903149', confidence: 70 },
+        { heading4: '8536', subheading6: '853650', confidence: 65 },
+      ],
+      verify: {
+        unknowns: [
+          'Model cảm biến là gì?',
+          'Điện áp hoạt động (V)?',
+          'Là thiết bị đo/kiểm tra quang học hay công tắc bán dẫn đóng ngắt mạch?',
+        ],
+      },
+    },
+  });
+  return kq.duocDungSom === true
+    && kq.unknownsGiu.length === 1
+    && /quang học|công tắc|bán dẫn/iu.test(kq.unknownsGiu[0]);
+})());
 
-// (b) 2 giả thuyết cùng 1 nhóm/phân nhóm hoặc 8481 + 848120 (cha + con) -> gộp còn 1 ứng viên -> KHÔNG dừng sớm
-const r1ChaCon = {
-  hypotheses: [
-    { heading4: '8481', subheading6: '', confidence: 70 },
-    { heading4: '8481', subheading6: '848120', confidence: 65 },
-  ],
-  verify: { unknowns: ['Dùng cho truyền động khí nén hay thủy lực?'] },
-};
-check('B1: rutUngVien gộp cha 8481 và con 848120 thành 1 ứng viên', rutUngVien(r1ChaCon, require('../lib/data.js').taxData).ungVien.length === 1);
-check('B1: cha+con 8481 & 848120 -> KHÔNG dừng sớm', locDungSomHoi({ r1: r1ChaCon }).duocDungSom === false);
+check('B1 dương tính: 853400 vs 847150 + mạch in/linh kiện chủ động -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '8534', subheading6: '853400', confidence: 75 },
+        { heading4: '8471', subheading6: '847150', confidence: 60 },
+      ],
+      verify: { unknowns: ['Bo mạch đã gắn linh kiện chủ động chưa hay chỉ là mạch in trần?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
 
-// (c) >= 2 giả thuyết khác nhóm/phân nhóm nhưng toàn unknown trường khai -> KHÔNG dừng sớm
-const r1ToanTruongKhai = {
-  hypotheses: [
-    { heading4: '8481', subheading6: '848120', confidence: 70 },
-    { heading4: '8481', subheading6: '848180', confidence: 65 },
-  ],
-  verify: { unknowns: ['Model và hãng sản xuất là gì?', 'Kích thước đường kính ren?'] },
-};
-const kqTk = locDungSomHoi({ r1: r1ToanTruongKhai });
-check('B1: toàn unknown trường khai (model/hãng/kích thước) -> KHÔNG dừng sớm',
-  kqTk.duocDungSom === false && kqTk.lyDo === 'TOAN_UNKNOWN_TRUONG_KHAI', JSON.stringify(kqTk));
+check('B1 dương tính: 730419 vs 730619 + đúc liền không mối nối hay hàn -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '7304', subheading6: '730419', confidence: 70 },
+        { heading4: '7306', subheading6: '730619', confidence: 65 },
+      ],
+      verify: { unknowns: ['Ống thép chế tạo theo phương pháp đúc liền không mối nối hay hàn?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
 
-// (d) >= 2 giả thuyết nhưng unknown chung chung không tách tiêu chí phân nhóm/nhóm -> KHÔNG dừng sớm
-const r1KhongTach = {
-  hypotheses: [
-    { heading4: '8536', subheading6: '853650', confidence: 70 },
-    { heading4: '8536', subheading6: '853690', confidence: 60 },
-  ],
-  verify: { unknowns: ['Điện áp làm việc tối đa của sản phẩm?'] },
-};
-const kqKt = locDungSomHoi({ r1: r1KhongTach });
-check('B1: unknown điện áp không tách giữa 853650 và 853690 -> KHÔNG dừng sớm',
-  kqKt.duocDungSom === false && kqKt.lyDo === 'UNKNOWN_KHONG_TACH_UNG_VIEN', JSON.stringify(kqKt));
+check('B1 dương tính ngưỡng biên P1-3: 7305 vs 7306 + trên hay dưới 406,4 mm -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '7305', subheading6: '730511', confidence: 70 },
+        { heading4: '7306', subheading6: '730619', confidence: 65 },
+      ],
+      verify: { unknowns: ['Đường kính ngoài của ống thép là trên hay dưới 406,4 mm?'] },
+    },
+  });
+  return kq.duocDungSom === true && kq.chiTiet.some((c) => c.startsWith('nguong:406.4mm'));
+})());
 
-// (e) >= 2 giả thuyết và unknown thật sự tách tiêu chí phân biệt -> ĐƯỢC dừng sớm & gọt bỏ unknown trường khai thừa
-const r1TachPn6 = {
-  hypotheses: [
-    { heading4: '8481', subheading6: '848120', confidence: 75 },
-    { heading4: '8481', subheading6: '848180', confidence: 70 },
-  ],
-  verify: { unknowns: ['Model sản phẩm là gì?', 'Có dùng cho truyền động khí nén hoặc thủy lực không?'] },
-};
-const kqTach6 = locDungSomHoi({ r1: r1TachPn6 });
-check('B1: 848120 vs 848180 + unknown khí nén/thủy lực -> ĐƯỢC dừng sớm & lọc bỏ câu model',
-  kqTach6.duocDungSom === true && kqTach6.unknownsGiu.length === 1 && /khí nén|thủy lực/iu.test(kqTach6.unknownsGiu[0]),
-  JSON.stringify(kqTach6));
+check('B1 dương tính đóng gói P1-3: 300390 vs 300490 + đóng gói liều lượng/bán lẻ -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '3003', subheading6: '300390', confidence: 70 },
+        { heading4: '3004', subheading6: '300490', confidence: 65 },
+      ],
+      verify: { unknowns: ['Thuốc đã được đóng gói thành dạng liều hoặc đóng gói để bán lẻ chưa?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
 
-const r1TachNhuaCaoSu = {
-  hypotheses: [
-    { heading4: '3926', subheading6: '392690', confidence: 75 },
-    { heading4: '4016', subheading6: '401699', confidence: 70 },
-  ],
-  verify: { unknowns: ['Chất liệu chính làm bằng nhựa hay cao su?'] },
-};
-const kqTach2Nhom = locDungSomHoi({ r1: r1TachNhuaCaoSu });
-check('B1: 392690 vs 401699 + unknown nhựa hay cao su -> ĐƯỢC dừng sớm',
-  kqTach2Nhom.duocDungSom === true && kqTach2Nhom.unknownsGiu.length === 1, JSON.stringify(kqTach2Nhom));
+check('B1 dương tính: 848120 vs 848180 + khí nén/thủy lực -> ĐƯỢC dừng sớm & bỏ model', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '8481', subheading6: '848120', confidence: 75 },
+        { heading4: '8481', subheading6: '848180', confidence: 70 },
+      ],
+      verify: { unknowns: ['Model sản phẩm là gì?', 'Có dùng cho truyền động khí nén hoặc thủy lực không?'] },
+    },
+  });
+  return kq.duocDungSom === true && kq.unknownsGiu.length === 1 && /khí nén|thủy lực/iu.test(kq.unknownsGiu[0]);
+})());
 
-const r1TachNguong = {
-  hypotheses: [
-    { heading4: '8501', subheading6: '850110', confidence: 72 },
-    { heading4: '8501', subheading6: '850131', confidence: 68 },
-  ],
-  verify: { unknowns: ['Công suất định mức nhỏ hơn hay lớn hơn 37,5 W?'] },
-};
-const kqNguong = locDungSomHoi({ r1: r1TachNguong });
-check('B1: 850110 vs 850131 + unknown ngưỡng 37,5 W -> ĐƯỢC dừng sớm',
-  kqNguong.duocDungSom === true, JSON.stringify(kqNguong));
+check('B1 dương tính: 392690 vs 401699 + nhựa hay cao su -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '3926', subheading6: '392690', confidence: 75 },
+        { heading4: '4016', subheading6: '401699', confidence: 70 },
+      ],
+      verify: { unknowns: ['Chất liệu chính làm bằng nhựa hay cao su?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
 
-// (f) Chống ReDoS trên 5.000 token lặp
+check('B1 dương tính: 850110 vs 850131 + ngưỡng 37,5 W -> ĐƯỢC dừng sớm', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '8501', subheading6: '850110', confidence: 72 },
+        { heading4: '8501', subheading6: '850131', confidence: 68 },
+      ],
+      verify: { unknowns: ['Công suất định mức nhỏ hơn hay lớn hơn 37,5 W?'] },
+    },
+  });
+  return kq.duocDungSom === true;
+})());
+
+// ── 3. Kiểm định B1: Âm tính / Chống giả dương (P1-2, dấu tiếng Việt, đơn vị MW vs mW, cha+con) ────────────────
+check('B1 âm tính: 1 giả thuyết (853400) -> KHÔNG_DU_2_UNG_VIEN', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [{ heading4: '8534', subheading6: '853400', confidence: 90 }],
+      verify: { unknowns: ['Bo mạch đã gắn linh kiện chưa?'] },
+    },
+  });
+  return kq.duocDungSom === false && kq.lyDo === 'KHONG_DU_2_UNG_VIEN';
+})());
+
+check('B1 âm tính: cha+con 8481 & 848120 gộp còn 1 ứng viên -> KHÔNG dừng sớm', (() => {
+  const r1 = {
+    hypotheses: [{ heading4: '8481', subheading6: '', confidence: 70 }, { heading4: '8481', subheading6: '848120', confidence: 65 }],
+    verify: { unknowns: ['Dùng cho truyền động khí nén hay thủy lực?'] },
+  };
+  return rutUngVien(r1, taxData).ungVien.length === 1 && locDungSomHoi({ r1 }).duocDungSom === false;
+})());
+
+check('B1 âm tính chống giả dương P1-2: chặn toàn bộ 11 câu rác/thông số chung', (() => {
+  const caAm = [
+    [['848120', '848180'], ['Điện áp cuộn dây solenoid là 24V hay 220V?']],
+    [['841451', '841459'], ['Điện áp sử dụng (V)?']],
+    [['841451', '841459'], ['Công suất hoạt động của sản phẩm?']],
+    [['850440', '853710'], ['Điện áp định mức là bao nhiêu V?']],
+    [['850440', '853710'], ['Công suất định mức là bao nhiêu W?']],
+    [['853400', '847150'], ['Điện áp cấp cho bo mạch là bao nhiêu?']],
+    [['853400', '847150'], ['Chất liệu lớp phủ và trọng lượng là bao nhiêu?']],
+    [['392690', '732690'], ['Ứng dụng cụ thể dùng cho máy móc nào?']],
+    [['848180', '841239'], ['Áp suất vận hành và lưu lượng?']],
+    [['848120', '848180'], ['Vật liệu thân van là đồng, gang hay thép không gỉ?']],
+    [['853650', '853690'], ['Điện áp làm việc tối đa của sản phẩm?']],
+  ];
+  const thatBai = [];
+  for (const [pair, unks] of caAm) {
+    const kq = locDungSomHoi({
+      r1: {
+        hypotheses: pair.map((hs6, idx) => ({ heading4: hs6.slice(0, 4), subheading6: hs6, confidence: 75 - idx * 5 })),
+        verify: { unknowns: unks },
+      },
+    });
+    if (kq.duocDungSom) thatBai.push({ pair, unks, kq });
+  }
+  return thatBai;
+})().length === 0);
+
+check('B1 giữ phân biệt dấu tiếng Việt: "tự động" không đụng "tủ đông" (841810 vs 847989)', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '8418', subheading6: '841810', confidence: 70 },
+        { heading4: '8479', subheading6: '847989', confidence: 65 },
+      ],
+      verify: { unknowns: ['Thiết bị này có tự động điều khiển bằng PLC hay không?'] },
+    },
+  });
+  return kq.duocDungSom === false;
+})());
+
+check('B1 phân biệt MW vs mW (không lộn 50 mW thành 50 MW trên 8501)', (() => {
+  const kq = locDungSomHoi({
+    r1: {
+      hypotheses: [
+        { heading4: '8501', subheading6: '850110', confidence: 70 },
+        { heading4: '8501', subheading6: '850152', confidence: 65 },
+      ],
+      verify: { unknowns: ['Động cơ dùng công suất 50 mW hay 50 MW là loại nào?'] },
+    },
+  });
+  return !kq.chiTiet?.includes('nguong:50000w') || kq.duocDungSom === false;
+})());
+
+// (ReDoS 40.000 token lặp theo CLAUDE.md quy tắc 6b < 2.000 ms)
 const t0 = Date.now();
-const longU = 'kích thước '.repeat(5000);
+const longU = 'kích thước '.repeat(40000);
 laUnknownTruongKhai(longU);
 const msRedos = Date.now() - t0;
-check(`chống ReDoS 5.000 token lặp (< 200 ms, thực tế ${msRedos} ms)`, msRedos < 200);
+check(`chống ReDoS 40.000 token lặp (< 2.000 ms, thực tế ${msRedos} ms)`, msRedos < 2000);
 
-// ── 3. Chạy vòng lặp thật với LLM giả: OFF/mac-dinh == origin/main, tat (B0), tach-ung-vien (B1) ───────────────
+// ── 4. Chạy vòng lặp thật với LLM giả: OFF/mac-dinh == origin/main, tat (B0), tach-ung-vien (B1) ───────────────
 const HANG_MIG = { tenHang: 'bép hàn dùng cho máy hàn MIG' };
 const R1_MIG = {
   product: { nameVi: 'bép hàn MIG', nameEn: 'MIG contact tip', purpose: 'dùng cho máy hàn MIG', material: 'đồng', evidence: {} },
@@ -195,7 +301,7 @@ const R2_MIG_CHOT = {
 
 const macDinh = await chay(HANG_MIG, R1_MIG, R2_MIG_CHOT, {});
 const coOff = await chay(HANG_MIG, R1_MIG, R2_MIG_CHOT, { HS_CHE_DO_EARLY_EXIT_HOI: 'off' });
-check('L1: cờ OFF/unset trùng SHA-256 với behavior origin/main (earlyExitHoi=true, rounds=1)',
+check('L1: cờ OFF/unset trùng SHA-256 hành vi mặc định (earlyExitHoi=true, rounds=1)',
   macDinh.girCalls === 0
   && macDinh.gates.some((g) => g.earlyExitHoi === true)
   && sha256(macDinh.out) === sha256(coOff.out),
@@ -220,6 +326,31 @@ check('B1 (tach-ung-vien): MIG 1 giả thuyết -> đi R2 ra 85159090',
   && b1Mig.out.results?.[0]?.hs === '85159090',
   JSON.stringify({ gir: b1Mig.girCalls, hs: b1Mig.out.results?.[0]?.hs, gates: b1Mig.gates.filter((g) => g.round) }));
 
+// B1 (tach-ung-vien): ca gộp P1-1 + P1-2 (903149 vs 853650 + câu rác Điện áp + câu tách Quang học/Bán dẫn) -> chỉ giữ 1 câu tách
+const b1CamBien = await chay(
+  { tenHang: 'cảm biến quang công nghiệp' },
+  {
+    product: { nameVi: 'cảm biến quang', purpose: '', material: '', evidence: {} },
+    hypotheses: [
+      { heading4: '9031', subheading6: '903149', confidence: 70 },
+      { heading4: '8536', subheading6: '853650', confidence: 65 },
+    ],
+    verify: {
+      codes8: ['90314990', '85365099'],
+      unknowns: ['Model cảm biến là gì?', 'Điện áp hoạt động (V)?', 'Là thiết bị đo/kiểm tra quang học hay công tắc bán dẫn đóng ngắt mạch?'],
+    },
+  },
+  { decision: 'CHOT', hs: '90314990', confidence: 85, reason: 'quang', basis: [{ stream: 'SAN_PHAM', claim: 'quang', evidence: 'quang' }], conditions: [], alternatives: [], questions: [] },
+  { HS_CHE_DO_EARLY_EXIT_HOI: 'tach-ung-vien' },
+);
+check('B1 kết hợp (903149 vs 853650): lọc đúng Model & Điện áp, chỉ giữ câu quang học/bán dẫn (log.unknowns=1)',
+  b1CamBien.girCalls === 0
+  && b1CamBien.out.status === 'NEED_FACTS'
+  && b1CamBien.gates.some((g) => g.earlyExitHoi === true && g.unknowns === 1)
+  && (b1CamBien.out.nextAction?.questions || []).length === 1
+  && /quang học|bán dẫn/iu.test(b1CamBien.out.nextAction?.questions?.[0]?.questionVi || ''),
+  JSON.stringify({ gir: b1CamBien.girCalls, qs: b1CamBien.out.nextAction?.questions, gates: b1CamBien.gates.filter((g) => g.round) }));
+
 // B1 (tach-ung-vien): >= 2 giả thuyết nhưng toàn trường khai (kích thước/model) -> đi R2
 const HANG_VAN = { tenHang: 'van điều khiển' };
 const R1_VAN_TK = {
@@ -240,19 +371,19 @@ check('B1: 2 giả thuyết 848120/848180 + unknown trường khai -> đi R2 (TO
   b1VanTk.girCalls === 1 && b1VanTk.gates.some((g) => g.earlyExitHoi === false && g.lyDo === 'TOAN_UNKNOWN_TRUONG_KHAI'),
   JSON.stringify({ gir: b1VanTk.girCalls, gates: b1VanTk.gates.filter((g) => g.round) }));
 
-// B1 (tach-ung-vien): >= 2 giả thuyết + unknown tách thật (khí nén/thủy lực) -> được dừng sớm, bỏ R2, loại bỏ câu model
+// B1 (tach-ung-vien): >= 2 giả thuyết + unknown tách thật (khí nén/thủy lực) -> dừng sớm, bỏ R2, log unknowns = 1
 const R1_VAN_TACH = {
   ...R1_VAN_TK,
   verify: {
     codes8: ['84812011', '84818099'],
-    unknowns: ['Model van là gì?', 'Có dùng cho truyền động khí nén hoặc thủy lực không?'],
+    unknowns: ['Model van là gì?', 'Xuất xứ nước nào?', 'Có dùng cho truyền động khí nén hoặc thủy lực không?'],
   },
 };
 const b1VanTach = await chay(HANG_VAN, R1_VAN_TACH, R2_VAN, { HS_CHE_DO_EARLY_EXIT_HOI: 'tach-ung-vien' });
-check('B1: 848120 vs 848180 + unknown khí nén/thủy lực -> dừng sớm NEED_FACTS, girCalls=0, chỉ giữ câu tách',
+check('B1: 848120 vs 848180 + unknown khí nén/thủy lực -> dừng sớm NEED_FACTS, girCalls=0, log unknowns=1',
   b1VanTach.girCalls === 0
   && b1VanTach.out.status === 'NEED_FACTS'
-  && b1VanTach.gates.some((g) => g.earlyExitHoi === true)
+  && b1VanTach.gates.some((g) => g.earlyExitHoi === true && g.unknowns === 1)
   && (b1VanTach.out.nextAction?.questions || []).length === 1
   && /khí nén|thủy lực/iu.test(b1VanTach.out.nextAction?.questions?.[0]?.questionVi || ''),
   JSON.stringify({ gir: b1VanTach.girCalls, status: b1VanTach.out.status, qs: b1VanTach.out.nextAction?.questions }));
