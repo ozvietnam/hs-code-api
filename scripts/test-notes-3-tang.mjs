@@ -363,6 +363,103 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     && rCh85Phan._j.nutLuat.length > 0
     && rCh85Phan._j.nutLuat.every((n) => n.tang === 'SECTION'),
     { nutCount: rCh85Phan._j?.nutLuat?.length });
+
+  // #3226: /api/notes?gon=1 phải gọn <= 5.800 ký tự trên ca lớn (84145199, heading=8414, chapter=84) và toàn bộ 1.269 nhóm + 97 chương
+  const r8414DefRaw = JSON.stringify((await get({ hs: '84145199' }))._j);
+  const r8414Gon0Raw = JSON.stringify((await get({ hs: '84145199', gon: '0' }))._j);
+  const r8414Gon1 = await get({ hs: '84145199', gon: '1' });
+  const r8414GonLen = JSON.stringify(r8414Gon1._j).length;
+  check(`#3226 ?hs=84145199&gon=1 gọn <= 5.800 (${r8414GonLen}), giữ HEADING/SUBHEADING/NATIONAL, và gon=0 khớp từng byte mặc định (${r8414DefRaw.length})`,
+    r8414Gon0Raw === r8414DefRaw
+    && r8414Gon1._s === 200
+    && r8414Gon1._j?.gon === true
+    && r8414GonLen <= 5800
+    && Array.isArray(r8414Gon1._j?.chain)
+    && r8414Gon1._j.chain.some((c) => c.level === 'HEADING' && typeof c.noteVi === 'string' && c.noteVi.length > 100)
+    && r8414Gon1._j.chain.some((c) => c.level === 'SUBHEADING' && typeof c.noteVi === 'string' && c.noteVi.length > 0)
+    && r8414Gon1._j.chain.some((c) => c.level === 'NATIONAL' && typeof c.noteVi === 'string' && c.noteVi.length > 0)
+    && typeof r8414Gon1._j?.dayDu === 'string'
+    && r8414Gon1._j.dayDu.includes('full=1'),
+    { r8414GonLen, defLen: r8414DefRaw.length });
+
+  for (const [nhan, q] of [
+    ['heading=8414&gon=1', { heading: '8414', gon: '1' }],
+    ['chapter=84&gon=1', { chapter: '84', gon: '1' }],
+    ['hs=84145199&level=all&gon=1', { hs: '84145199', level: 'all', gon: '1' }],
+    ['hs=84145199&capDo=nhom_va_phan_nhom&gon=1', { hs: '84145199', capDo: 'nhom_va_phan_nhom', gon: '1' }],
+  ]) {
+    const r = await get(q);
+    const len = JSON.stringify(r._j).length;
+    check(`#3226 ${nhan}: <= 5.800 ký tự (${len})`, r._s === 200 && r._j?.gon === true && len <= 5800, { status: r._s, len });
+  }
+
+  let vuotGonNhom = 0;
+  let maxGonNhom = 0;
+  let matHeadingNhom = 0;
+  let thieuGapNhom = 0;
+  let gap30kCu = 0;
+  for (const h4 of dsNhom4) {
+    const g = (await get({ hs: h4, gon: '1' }))._j;
+    const len = JSON.stringify(g).length;
+    if (len > maxGonNhom) maxGonNhom = len;
+    if (len > 5800) vuotGonNhom += 1;
+    const hEnt = (g?.chain || []).find((e) => e.level === 'HEADING');
+    if (hEnt && hEnt.noteVi === null) matHeadingNhom += 1;
+    const coCat = (g?.chain || []).some((e) => e.biCatChoVua) || Boolean(g?.contentBiCatChoVua) || Boolean(g?.sen?.biRut);
+    if (coCat && g?.coverage?.complete !== false) thieuGapNhom += 1;
+    if ((g?.coverage?.gaps || []).some((x) => /30\.000 ký tự/.test(String(x?.description || '')))) gap30kCu += 1;
+  }
+  const chList = [...khoToanBieu.chuongNodes.keys()].sort();
+  let vuotGonChuong = 0;
+  let maxGonChuong = 0;
+  for (const ch of chList) {
+    const len = JSON.stringify((await get({ chapter: ch, gon: '1' }))._j).length;
+    if (len > maxGonChuong) maxGonChuong = len;
+    if (len > 5800) vuotGonChuong += 1;
+  }
+  check(`#3226 quét ${dsNhom4.length} nhóm + ${chList.length} chương với ?gon=1: 0 vượt 5.800, 0 xoá trắng HEADING, 0 sót coverage.gaps, 0 dòng ~30.000 cũ`,
+    vuotGonNhom === 0 && vuotGonChuong === 0 && matHeadingNhom === 0 && thieuGapNhom === 0 && gap30kCu === 0,
+    { vuotGonNhom, maxGonNhom, vuotGonChuong, maxGonChuong, matHeadingNhom, thieuGapNhom, gap30kCu });
+
+  // Ca hồi quy phát hiện từ kiểm toán: 98041500 (HEADING 36 ký tự không bị xoá), 85437050, 29221100 (capDo=phan_nhom), 27101211 (sen.biRut)
+  const r9804Gon = (await get({ hs: '98041500', gon: '1' }))._j;
+  const h9804 = (r9804Gon?.chain || []).find((e) => e.level === 'HEADING');
+  const r8543Gon = (await get({ hs: '85437050', gon: '1' }))._j;
+  const h8543 = (r8543Gon?.chain || []).find((e) => e.level === 'HEADING');
+  const r2922Sub = (await get({ hs: '29221100', capDo: 'phan_nhom', gon: '1' }))._j;
+  const r2710Sen = (await get({ hs: '27101211', capDo: 'phan_nhom', gon: '1' }))._j;
+  check('#3226 ca hồi quy 98041500/85437050/29221100/27101211 với ?gon=1: giữ HEADING.noteVi và đủ coverage.complete=false khi cắt SUBHEADING/SEN/SECTION',
+    typeof h9804?.noteVi === 'string' && h9804.noteVi.length > 20 && !h9804.biCatChoVua
+    && typeof h8543?.noteVi === 'string' && h8543.noteVi.length > 100
+    && JSON.stringify(r8543Gon).length <= 5800
+    && r2922Sub?.coverage?.complete === false && (r2922Sub?.coverage?.gaps || []).length > 0
+    && (r2710Sen?.sen?.biRut ? r2710Sen?.coverage?.complete === false && (r2710Sen?.coverage?.gaps || []).some((x) => x.tang === 'SEN') : true),
+    { h9804Len: h9804?.noteVi?.length, h8543Len: h8543?.noteVi?.length, r2922Complete: r2922Sub?.coverage?.complete, r2710Gaps: r2710Sen?.coverage?.gaps });
+
+  // Ca hồi quy liên kết dayDu / sen.dayDu / gaps trên nhánh capDo phải trả HTTP 200 (không phát sinh &level=<capDo> gây 404)
+  for (const [nhan, q] of [
+    ['hs=84145199&capDo=nhom_va_phan_nhom&gon=1', { hs: '84145199', capDo: 'nhom_va_phan_nhom', gon: '1' }],
+    ['hs=29221100&capDo=phan_nhom&gon=1', { hs: '29221100', capDo: 'phan_nhom', gon: '1' }],
+    ['hs=27101211&capDo=phan_nhom&gon=1', { hs: '27101211', capDo: 'phan_nhom', gon: '1' }],
+    ['chapter=85&capDo=phan&gon=1', { chapter: '85', capDo: 'phan', gon: '1' }],
+  ]) {
+    const r = (await get(q))._j;
+    const links = [
+      r?.dayDu,
+      r?.sen?.dayDu,
+      ...(r?.coverage?.gaps || []).flatMap((g) => String(g?.description || '').match(/\/api\/notes\?[^\s.]+/g) || []),
+    ].filter(Boolean);
+    let loiLink = null;
+    for (const u of links) {
+      const qs = Object.fromEntries(new URL(`https://local${u}`).searchParams.entries());
+      const f = await get(qs);
+      if (f._s !== 200 || f._j?.found !== true || ('level' in qs && qs.level === q.capDo)) {
+        loiLink = { u, status: f._s, found: f._j?.found };
+        break;
+      }
+    }
+    check(`#3226 liên kết dayDu/gaps của ${nhan} đều mở được HTTP 200 (${links.length} link)`, !loiLink && links.length > 0, loiLink || { links });
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
