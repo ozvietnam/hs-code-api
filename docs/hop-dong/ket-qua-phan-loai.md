@@ -110,6 +110,15 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 
 Khối này **chỉ để giải thích và đo**. Nó không phải mã đã chốt và không đổi quy tắc "mã chắc" ở mục 1: bên nhận vẫn chỉ coi là chốt khi `status` là `RESOLVED_BY_TABLE`.
 
+### 5.2. Tách trường khai TT 39 khỏi câu hỏi chặn mã & vết tự trả lời dòng 8 số (#3221)
+
+Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bật các cờ mặc định tắt tương ứng:
+
+| Cờ | Trường / hành vi | Bên nhận đọc thế nào |
+|---|---|---|
+| `HS_TACH_TRUONG_KHAI_HOI` | Câu `TRUONG_KHAI` (`canCu: 'truong-khai-nhom'`, `batBuoc: false`) không đi vào `nextAction.questions[]` và không giữ `status: 'NEED_FACTS'`; vẫn giữ trong `missingStructured[]` và ghi bản tóm tắt ở `hoiTheoSoTay.truongKhaiThieu[]`. Với phân nhóm bộ phận nằm trong nhóm máy (không có ghi đè `hs6`/`hs8`), các trường vận hành máy (`power`, `voltage`, `machineFunction`…) không còn là `required`. Khi `0` câu phân loại còn lại và có mã 8 số sạch (cùng `0` câu LLM chưa giải), kết quả nâng lên `status: 'REVIEW'`, `nextAction.type: 'USER_CONFIRM'`, `missing: []`. | Vẫn coi `REVIEW` là `DE_XUAT` (mục 1), không coi là `MA_DA_CHOT`; đọc `missingStructured[]` / `hoiTheoSoTay.truongKhaiThieu[]` khi soạn tờ khai ECUS. |
+| `HS_TU_TRA_LOI_DONG8` | Khi máy tự trả lời câu `DONG_8` từ trích nguyên văn hồ sơ gốc đối chiếu điều kiện dòng biểu thuế, lưu vết ở `soTay.chotDong.cauTuTraLoi[]` và `hoiTheoSoTay.cauTuTraLoi[]`: `{ khoa, dong, traLoi: 'Có' | 'Không', bangChung, nguon, trich }`. | Hiển thị kiểm toán căn cứ đã tự trả lời; không suy từ `tacDongThue.chenh = 0`. |
+
 ## 6. Bên tiêu thụ hiện đọc thế nào (06/12/2026)
 
 | Bên | Đọc | Khớp hợp đồng? |
