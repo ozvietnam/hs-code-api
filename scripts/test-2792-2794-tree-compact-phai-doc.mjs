@@ -464,4 +464,39 @@ kiem(
     && !JSON.stringify(r85044090Gon.body).includes('AI_CHUA_KIEM'),
 );
 
+// ── 7. Issue #3146 (mục 3c): phaiDoc('8709') giữ nhãn nguồn rút gọn khi bước lẫn nhiều hệ trang ──
+const p8709 = phaiDoc('8709');
+const p8709Full = phaiDoc('8709', { dayDu: true });
+const bytes8709 = Buffer.byteLength(JSON.stringify(p8709), 'utf8');
+const cgp8709 = buocCua(p8709, 'CHU_GIAI_PHAN');
+const cgp8709Full = buocCua(p8709Full, 'CHU_GIAI_PHAN');
+const cgc8709 = buocCua(p8709, 'CHU_GIAI_CHUONG');
+const timPhan8709 = (id) => cgp8709.muc.find((m) => m.id === id);
+const tt31Ids = ['phan:XVII:cg:2:b', 'phan:XVII:cg:2:e', 'phan:XVII:cg:2:l', 'phan:XVII:cg:3', 'phan:XVII:cg:5:ket'];
+
+kiem(
+  `#3146 phaiDoc(8709) TOM_GON <= TRAN_BYTES (${bytes8709} B), giữ đủ ${cgp8709Full.muc.length} mục CHU_GIAI_PHAN và gắn nguồn cho mọi mục có trang`,
+  p8709.cheDo === 'TOM_GON'
+    && bytes8709 <= TRAN_BYTES
+    && cgp8709.muc.length === cgp8709Full.muc.length
+    && cgp8709.muc.every((m) => m.trang == null || (typeof m.nguon === 'string' && m.nguon.length > 0)),
+);
+
+kiem(
+  '#3146 phaiDoc(8709) CHU_GIAI_PHAN phân biệt rõ TT 31/2022/TT-BTC (trang 96-98) với CV 1810/TCHQ-TXNK 2024 (trang 2095-2096)',
+  tt31Ids.every((id) => {
+    const m = timPhan8709(id);
+    return Boolean(m && m.nguon === 'TT 31/2022/TT-BTC' && m.trang >= 96 && m.trang <= 98);
+  })
+    && timPhan8709('phan:XVII:cg:1')?.nguon === 'CV 1810/TCHQ-TXNK 2024'
+    && timPhan8709('phan:XVII:cg:1')?.trang === 2095
+    && timPhan8709('phan:XVII:kq:1')?.nguon === 'CV 1810/TCHQ-TXNK 2024'
+    && timPhan8709('phan:XVII:kq:1')?.trang === 2096,
+);
+
+kiem(
+  '#3146 CA NGƯỢC: bước đơn nguồn (CHU_GIAI_CHUONG của 8709) không lặp trường nguon thừa trong TOM_GON',
+  cgc8709.muc.length > 0 && cgc8709.muc.every((m) => m.nguon === undefined),
+);
+
 xong();

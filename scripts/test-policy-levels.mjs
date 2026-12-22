@@ -6,9 +6,12 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { classifyPolicy, levelOfLine } = require('../lib/policy-levels');
 const { mapTaxLookup, mapTaxRecord } = require('../lib/tax-mapper');
+const { buildTaxLookup } = require('../lib/tax-lookup');
+const { buildDeclarationOptions } = require('../lib/declaration-options');
 const { getEnrichedForHs } = require('../lib/enriched-data');
 const { theoMaHs } = require('../lib/substance-duties');
 const tax = require('../data/tax.json');
+const taxEnriched = require('../data/tax-enriched.json');
 
 let pass = 0;
 let fail = 0;
@@ -278,6 +281,10 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   let blockingDowngradedCount = 0;
   let statusMismatchCount = 0;
   let chemLeakCount = 0;
+  let orphanInspectionTypesCount = 0;
+  let orphanLicenseTypesCount = 0;
+  let usedBeforeNewCount = 0;
+  const USED_CHECK_RE = /(?<![\p{L}\p{N}])(?:đã\s+qua\s+sử\s+dụng|qua\s+sử\s+dụng|hàng\s+cũ|qsd|dqsd)(?![\p{L}\p{N}])/iu;
 
   for (const r of Object.values(tax)) {
     allCount += 1;
@@ -285,6 +292,25 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     const hasCs = Boolean(String(r.cs || '').trim());
     const expectedStatus = hasCs ? 'RECORDED' : 'NOT_RECORDED';
     if (mapped.policyStatus !== expectedStatus) statusMismatchCount += 1;
+    if (mapped.warnings?.requiresInspection === false && Array.isArray(mapped.warnings?.inspectionTypes) && mapped.warnings.inspectionTypes.length > 0) {
+      orphanInspectionTypesCount += 1;
+    }
+    if (mapped.warnings?.requiresLicense === false && Array.isArray(mapped.warnings?.licenseTypes) && mapped.warnings.licenseTypes.length > 0) {
+      orphanLicenseTypesCount += 1;
+    }
+    for (const lv of ['BLOCKING', 'NOTICE', 'INFO']) {
+      const sub = (mapped.policyLines || []).filter((l) => l.level === lv);
+      let seenUsed = false;
+      let inv = false;
+      for (const l of sub) {
+        const isUsedOnly = l.rule === 'USED_GOODS_ONLY'
+          || (USED_CHECK_RE.test(l.text || '') && !/mới/iu.test(l.text || ''))
+          || /Điều\s+kiện:[^.]*(?:qua\s+sử\s+dụng|hàng\s+cũ|qsd)/iu.test(l.reasonVi || '');
+        if (isUsedOnly) seenUsed = true;
+        else if (seenUsed) { inv = true; break; }
+      }
+      if (inv) { usedBeforeNewCount += 1; break; }
+    }
 
     const enr = getEnrichedForHs(r.hs);
     const rawText = enr?.warnings?.rawText;
@@ -343,6 +369,66 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     '#1830 toàn biểu 11.871 mã: 0 mã BLOCKING bị hạ severity, 0 lệch policyStatus, 0 gắn oan nghiaVuHoaChatTheoMa',
     blockingDowngradedCount === 0 && statusMismatchCount === 0 && chemLeakCount === 0,
     JSON.stringify({ blockingDowngradedCount, statusMismatchCount, chemLeakCount }),
+  );
+  check(
+    '#3146 toàn biểu 11.871 mã: 0 mã requiresInspection=false còn inspectionTypes, 0 mã requiresLicense=false còn licenseTypes, 0 mã dòng hàng đã qua sử dụng đứng trước dòng hàng mới cùng mức',
+    orphanInspectionTypesCount === 0 && orphanLicenseTypesCount === 0 && usedBeforeNewCount === 0,
+    JSON.stringify({ orphanInspectionTypesCount, orphanLicenseTypesCount, usedBeforeNewCount }),
+  );
+}
+
+// #3146 Mục 3a & 3b: thứ tự policyLines hàng mới vs hàng đã qua sử dụng (87046029) & xóa inspectionTypes mồ côi + summary sai (87091100)
+{
+  const new8704 = buildTaxLookup('87046029', { origin: 'CN', name: 'Xe tự hành AGV dùng pin, mới 100 phần trăm' });
+  const newNotice = (new8704.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const declNew8704 = buildDeclarationOptions({
+    top: { hs: '87046029', confidence: 80, reason: 'Xe tự hành AGV chạy điện' },
+    origin: 'CN',
+    dossier: { product: { nameVi: 'Xe tự hành AGV dùng pin, mới 100 phần trăm' }, decision: 'CHOT' },
+  });
+  check(
+    '#3146 Mục 3a (87046029 hàng mới): 49/2026/TT-BXD đứng trước 48/2026/TT-BCT và declarationOptions chọn 49/2026/TT-BXD',
+    newNotice[0]?.soHieu === '49/2026/TT-BXD'
+      && newNotice[1]?.soHieu === '48/2026/TT-BCT'
+      && /49\/2026\/TT-BXD/.test(declNew8704[0]?.coChinhSach?.lineVi || ''),
+    JSON.stringify({ top2: newNotice.slice(0, 2).map((x) => x.soHieu), lineVi: declNew8704[0]?.coChinhSach?.lineVi }),
+  );
+
+  const def8704 = buildTaxLookup('87046029', { origin: 'CN' });
+  const defNotice = (def8704.policyLines || []).filter((l) => l.level === 'NOTICE');
+  check(
+    '#3146 Mục 3a (87046029 mặc định không nêu hàng cũ): 49/2026/TT-BXD đứng trước 48/2026/TT-BCT',
+    defNotice[0]?.soHieu === '49/2026/TT-BXD' && defNotice[1]?.soHieu === '48/2026/TT-BCT',
+    JSON.stringify(defNotice.slice(0, 2).map((x) => x.soHieu)),
+  );
+
+  const used8704 = buildTaxLookup('87046029', { origin: 'CN', name: 'xe tải điện đã qua sử dụng' });
+  const usedNotice = (used8704.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const declUsed8704 = buildDeclarationOptions({
+    top: { hs: '87046029', confidence: 80, reason: 'Xe tải điện đã qua sử dụng' },
+    origin: 'CN',
+    dossier: { product: { nameVi: 'xe tải điện đã qua sử dụng' }, decision: 'CHOT' },
+  });
+  check(
+    '#3146 Mục 3a CA NGƯỢC (87046029 hàng đã qua sử dụng): 48/2026/TT-BCT giữ vị trí ưu tiên đầu và declarationOptions chọn 48/2026/TT-BCT',
+    usedNotice[0]?.soHieu === '48/2026/TT-BCT'
+      && /48\/2026\/TT-BCT/.test(declUsed8704[0]?.coChinhSach?.lineVi || ''),
+    JSON.stringify({ top2: usedNotice.slice(0, 2).map((x) => x.soHieu), lineVi: declUsed8704[0]?.coChinhSach?.lineVi }),
+  );
+
+  const t8709 = buildTaxLookup('87091100', { origin: 'CN' });
+  const badSummaryCount = Object.values(taxEnriched).filter((v) => /khoảnh khấu|xuất khẩu lắp ráp/i.test(v?.warnings?.summary || '')).length;
+  check(
+    '#3146 Mục 3b (87091100): requiresInspection=false có inspectionTypes=[], summary đúng "sau thông quan" và 0 mục lỗi "khoảnh khấu" toàn kho',
+    t8709.warnings?.requiresInspection === false
+      && Array.isArray(t8709.warnings?.inspectionTypes)
+      && t8709.warnings.inspectionTypes.length === 0
+      && (t8709.warnings?.flagsWithoutBasis || []).includes('requiresInspection')
+      && /sau thông quan/i.test(t8709.warnings?.summary || '')
+      && /12\/2022\/TT-BGTVT/.test(t8709.warnings?.summary || '')
+      && !/khoảnh khấu|xuất khẩu lắp ráp/i.test(t8709.warnings?.summary || '')
+      && badSummaryCount === 0,
+    JSON.stringify({ insp: t8709.warnings?.inspectionTypes, summary: t8709.warnings?.summary, badSummaryCount }),
   );
 }
 

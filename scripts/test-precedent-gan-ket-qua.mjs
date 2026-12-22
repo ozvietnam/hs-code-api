@@ -83,5 +83,32 @@ assert('số hiệu quốc tế TCO 1679759 → tra được', r4.length === 1 &
 assert('số hiệu không tồn tại → rỗng (không bịa)', findBySoHieu('9999/TB-TCHQ').length === 0);
 assert('rỗng → rỗng, không nổ', findBySoHieu('').length === 0 && findBySoHieu('///').length === 0);
 
+// ── 4. #3146 Mục 2: biChanTran không bao giờ vượt trần 0,45 hay lọt vào matches >= 0,55 ──
+const Q_AGV = 'Robot giao hàng tự hành, xe tự hành AGV vận chuyển hàng';
+const agvMatches = searchPrecedents(Q_AGV, { topK: 15, minSimilarity: NGUONG_KHOP_TIEN_LE });
+assert('#3146 AGV minSimilarity=0,55: còn khớp trực tiếp và 0 hit mang cờ biChanTran',
+  agvMatches.length > 0 && agvMatches.every((m) => m.biChanTran === false),
+  JSON.stringify(agvMatches.map((m) => [m.precedent?.precedentId, +m.similarity.toFixed(4), m.biChanTran])));
+assert('#3146 AGV minSimilarity=0,55: không lọt TCO 1679759 hay CBP M82907 qua cầu nối',
+  !agvMatches.some((m) => /1679759|M82907/.test(String(m.precedent?.precedentId || ''))),
+  JSON.stringify(agvMatches.map((m) => m.precedent?.precedentId)));
+
+const agvAll = searchPrecedents(Q_AGV, { topK: 15, minSimilarity: 0 });
+const agvChan = agvAll.filter((m) => m.biChanTran === true);
+assert('#3146 AGV minSimilarity=0: mọi hit biChanTran=true (kể cả cầu nối) đều có similarity <= 0,45',
+  agvChan.length > 0 && agvChan.every((m) => m.similarity <= 0.45 + 1e-9),
+  JSON.stringify(agvChan.map((m) => [m.precedent?.precedentId, +m.similarity.toFixed(4)])));
+
+const agvBoostSameHs = searchPrecedents(Q_AGV, { topK: 15, minSimilarity: 0, maHs: '84213900' });
+assert('#3146 AGV có maHs cùng nhóm 8421: hit biChanTran vẫn bị kẹp <= 0,45',
+  agvBoostSameHs.filter((m) => m.biChanTran === true).every((m) => m.similarity <= 0.45 + 1e-9),
+  JSON.stringify(agvBoostSameHs.filter((m) => m.biChanTran === true).map((m) => [m.precedent?.precedentId, +m.similarity.toFixed(4)])));
+
+const gloveMatches = searchPrecedents('glove box gas purification', { topK: 5 });
+assert('#3146 CA NGƯỢC khớp đúng tên: glove box vẫn trả TCO 1679759 (biChanTran=false) và CBP M82907 (<= 0,45)',
+  gloveMatches.some((m) => /1679759/.test(String(m.precedent?.precedentId || '')) && m.biChanTran === false)
+    && gloveMatches.some((m) => /M82907/.test(String(m.precedent?.precedentId || '')) && m.similarity <= 0.45 + 1e-9),
+  JSON.stringify(gloveMatches.map((m) => [m.precedent?.precedentId, +m.similarity.toFixed(4), m.biChanTran])));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
