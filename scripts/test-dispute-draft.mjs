@@ -280,6 +280,15 @@ check('không file nào trong thư mục data tạm chứa mô tả hàng của 
   const than = 'Kính gửi: Chi cục Hải quan cửa khẩu\n\nĐơn vị xin giải trình như sau.\n**Kính gửi:** Quý cơ quan\nMặt hàng là giày thể thao.';
   const vb = khungVanBan('Giải trình', than, { maKhai: '64041190' });
   check('#3233 văn bản chỉ còn một dòng "Kính gửi", giữ đủ nội dung', (vb.match(/Kính gửi/g) || []).length === 1 && vb.includes('Đơn vị xin giải trình') && vb.includes('Mặt hàng là giày thể thao.'), vb);
+  const soNoiNhan = (x) => (x.match(/Kính gửi/g) || []).length;
+  const hai = khungVanBan('Giải trình', 'Kính gửi: Chi cục Hải quan\n   Kính gửi: Phòng nghiệp vụ\nĐơn vị xin giải trình.', { maKhai: '64041190' });
+  check('#3233 hai dòng nơi nhận liền nhau, dòng sau thụt đầu dòng: bỏ cả hai', soNoiNhan(hai) === 1 && !hai.includes('Phòng nghiệp vụ') && hai.includes('Đơn vị xin giải trình.'), hai);
+  const cungDong = khungVanBan('Giải trình', 'Kính gửi: Chi cục Hải quan TP. Hải Phòng. Doanh nghiệp xin giải trình như sau.', { maKhai: '64041190' });
+  check('#3233 nơi nhận và câu văn cùng một dòng: chỉ bỏ nơi nhận, giữ câu văn', soNoiNhan(cungDong) === 1 && !cungDong.includes('Hải Phòng') && cungDong.includes('Doanh nghiệp xin giải trình như sau.'), cungDong);
+  const loiVan = khungVanBan('Giải trình', 'Hàng là giày thể thao.\nKính gửi Cục Hải quan xem xét chấp nhận mã khai.', { maKhai: '64041190' });
+  check('#3233 CA NGƯỢC: "Kính gửi … xem xét chấp nhận mã khai." là lời văn, giữ nguyên', loiVan.includes('Kính gửi Cục Hải quan xem xét chấp nhận mã khai.'), loiVan);
+  const tDai = Date.now(); khungVanBan('Giải trình', 'Kính gửi: ' + 'TP. '.repeat(40000), { maKhai: '64041190' });
+  check('#3233 nơi nhận 40.000 từ lặp dưới 2 giây', Date.now() - tDai < 2000, String(Date.now() - tDai));
   const giua = khungVanBan('Giải trình', 'Công văn ngày 01/12 có dòng kính gửi Chi cục, nay bổ sung.', { maKhai: '64041190' });
   check('#3233 CA NGƯỢC: "kính gửi" nằm giữa câu thì giữ nguyên câu', giua.includes('có dòng kính gửi Chi cục, nay bổ sung.'), giua);
 }

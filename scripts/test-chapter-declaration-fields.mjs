@@ -357,6 +357,16 @@ assert('chương 64: nhãn upperMaterial là "mũ giày (phần trên)", không 
   assert('#3233 giày viết liền không dấu phẩy: "da bò", "cao su", "cỡ 38"', b.upperMaterial === 'da bò' && b.soleMaterial === 'cao su' && /38/.test(b.size || ''), JSON.stringify(b));
   const c = doc('64041190', 'Giày nam có đế, có lót');
   assert('#3233 CA NGƯỢC: chữ "có" không phải cỡ giày; đế không ghi chất liệu thì không bịa giá trị', !('size' in c) && !c.soleMaterial, JSON.stringify(c));
+  const thieuTruong = (x) => req('../lib/declaration-validator.js').collectChapterFieldRequirements({ productName: x, chapterSpecific: {} }, '64041190', { customerDescription: x }).missing.map((m) => m.key);
+  assert('#3233 "có đế, có lót" vẫn bị báo thiếu chất liệu đế', thieuTruong('Giày nam có đế, có lót').includes('soleMaterial'));
+  const d = doc('64041190', 'Giày nam có đế, mũ giày vải, đế ngoài cao su');
+  assert('#3233 nhãn đứng trơ ở trước không che chất liệu ghi ở sau', d.soleMaterial === 'cao su' && d.upperMaterial === 'vải', JSON.stringify(d));
+  const e = doc('64041190', 'Giày nam mũ vải, đế bằng màu trắng');
+  assert('#3233 CA NGƯỢC: màu không phải chất liệu', !e.soleMaterial, JSON.stringify(e));
+  const g = doc('90041000', 'Kính râm, gọng không rõ, tròng, tròng kính nhựa PC');
+  assert('#3233 kính: "gọng không rõ" không phải chất liệu; tròng đọc ở chỗ có giá trị', !g.frameMaterial && g.lensMaterial === 'nhựa PC', JSON.stringify(g));
+  assert('#3233 CA NGƯỢC: "đế giày màu đen" không cho ra chất liệu đế', !doc('64041190', 'Giày nam mũ vải, đế giày màu đen').soleMaterial);
+  assert('#3233 áo "cỡ L" đọc được cỡ', /L$/.test(doc('61091010', 'Áo thun cotton cỡ L').size || ''));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
