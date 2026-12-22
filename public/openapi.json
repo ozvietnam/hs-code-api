@@ -699,23 +699,244 @@
                       "type": "string",
                       "description": "Cảnh báo khi dữ liệu chính sách trống"
                     },
+                    "policyBasisReview": {
+                      "type": "object",
+                      "description": "Chỉ có khi ô chính sách còn dẫn danh mục đã/đang bị thay theo khung KTCN 2026 (NĐ 37/2026). KHÔNG đổi policyByHs — báo để đối chiếu. Xem /api/ktcn-regime.",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "OUTDATED_BASIS",
+                            "NEEDS_REVIEW"
+                          ]
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Mã quy tắc (plhq:<số hiệu> khi lấy từ sổ cộng đồng)"
+                              },
+                              "labelVi": {
+                                "type": "string",
+                                "description": "Căn cứ cũ"
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "hs-code-api",
+                                  "oz-wiki-plhq"
+                                ],
+                                "description": "hs-code-api = quy tắc KTCN 2026; oz-wiki-plhq = sổ đăng ký văn bản cộng đồng"
+                              },
+                              "relation": {
+                                "type": "string",
+                                "enum": [
+                                  "REPLACED",
+                                  "LIKELY_REPLACED",
+                                  "REVIEW",
+                                  "UPCOMING",
+                                  "EXPIRED",
+                                  "SUSPENDED"
+                                ]
+                              },
+                              "url": {
+                                "type": "string",
+                                "description": "Trang văn bản trong sổ cộng đồng (nếu có)"
+                              },
+                              "confidence": {
+                                "type": "string",
+                                "enum": [
+                                  "HIGH",
+                                  "MEDIUM",
+                                  "LOW"
+                                ]
+                              },
+                              "effectiveFrom": {
+                                "type": "string",
+                                "description": "Ngày văn bản mới có hiệu lực"
+                              },
+                              "replacedBy": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object"
+                                }
+                              },
+                              "noteVi": {
+                                "type": "string",
+                                "description": "Hướng dẫn đối chiếu"
+                              }
+                            }
+                          }
+                        },
+                        "noteVi": {
+                          "type": "string",
+                          "description": "Tóm tắt cho người khai"
+                        },
+                        "asOf": {
+                          "type": "string",
+                          "description": "Ngày đánh giá"
+                        },
+                        "dataVersion": {
+                          "type": "string",
+                          "description": "Phiên bản data/ktcn-regime-2026.json"
+                        },
+                        "registryVersion": {
+                          "type": "string",
+                          "description": "Phiên bản sổ đăng ký cộng đồng oz-wiki-plhq"
+                        }
+                      }
+                    },
                     "policyBasisStatus": {
                       "type": "string",
                       "enum": [
                         "OUTDATED_BASIS",
                         "NEEDS_REVIEW"
                       ],
-                      "description": "Trạng thái rà hiệu lực căn cứ theo khung KTCN 2026 (NĐ 37/2026). Chỉ có khi ô chính sách dẫn danh mục đã/đang bị thay. Chi tiết xem /api/ktcn-regime."
+                      "description": "Trạng thái rà hiệu lực căn cứ theo khung KTCN 2026 (cùng giá trị với policyBasisReview.status). Chi tiết xem /api/ktcn-regime."
+                    },
+                    "legalBasisRegistry": {
+                      "type": "object",
+                      "description": "Hiệu lực từng văn bản mà cột chính sách dẫn, theo sổ đăng ký cộng đồng oz-wiki-plhq (CC BY 4.0). hieuLucDaDoiChieu=false: chưa đối chiếu nguồn A — hiển thị như cảnh báo.",
+                      "properties": {
+                        "citations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "cited": {
+                                "type": "string",
+                                "description": "Số hiệu như viết trong cột chính sách"
+                              },
+                              "found": {
+                                "type": "boolean"
+                              },
+                              "soHieu": {
+                                "type": "string",
+                                "description": "Số hiệu chuẩn"
+                              },
+                              "ten": {
+                                "type": "string",
+                                "description": "Tên văn bản"
+                              },
+                              "tinhTrang": {
+                                "type": "string",
+                                "enum": [
+                                  "CON_HIEU_LUC",
+                                  "HET_HIEU_LUC",
+                                  "HET_HIEU_LUC_MOT_PHAN",
+                                  "TAM_NGUNG_HIEU_LUC",
+                                  "CHUA_CO_HIEU_LUC",
+                                  "CHUA_XAC_MINH"
+                                ]
+                              },
+                              "hetHieuLucTu": {
+                                "type": "string",
+                                "description": "Ngày hết hiệu lực"
+                              },
+                              "biThayTheBoi": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "hieuLucDaDoiChieu": {
+                                "type": "boolean"
+                              },
+                              "url": {
+                                "type": "string",
+                                "description": "Trang văn bản trong sổ cộng đồng"
+                              }
+                            }
+                          }
+                        },
+                        "counts": {
+                          "type": "object"
+                        },
+                        "registryVersion": {
+                          "type": "string",
+                          "description": "Phiên bản sổ"
+                        },
+                        "syncedAt": {
+                          "type": "string",
+                          "description": "Ngày đồng bộ"
+                        }
+                      }
+                    },
+                    "legalDocs": {
+                      "type": "array",
+                      "description": "Bảng văn bản pháp luật liên quan đã khử trùng mỗi văn bản một dòng (tên, hiệu lực, văn bản thay thế, bãi bỏ một phần, bộ quản lý, đường dẫn tra cứu).",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "description": "Số hiệu văn bản chuẩn"
+                          },
+                          "titleVi": {
+                            "type": "string",
+                            "description": "Tên văn bản"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "CON_HIEU_LUC",
+                              "HET_HIEU_LUC",
+                              "HET_HIEU_LUC_MOT_PHAN",
+                              "TAM_NGUNG_HIEU_LUC",
+                              "CHUA_CO_HIEU_LUC",
+                              "CHUA_XAC_MINH"
+                            ]
+                          },
+                          "effectiveFrom": {
+                            "type": "string",
+                            "description": "Ngày có hiệu lực"
+                          },
+                          "expiredFrom": {
+                            "type": "string",
+                            "description": "Ngày hết hiệu lực"
+                          },
+                          "replacedBy": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "partialRepeals": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          },
+                          "ministryCode": {
+                            "type": "string",
+                            "description": "Mã bộ/cơ quan ban hành"
+                          },
+                          "url": {
+                            "type": "string",
+                            "description": "Đường dẫn tra cứu"
+                          }
+                        }
+                      }
+                    },
+                    "policyProcedures": {
+                      "type": "array",
+                      "description": "Danh sách thủ tục KTCN/giấy phép cần chuẩn bị tương ứng mã HS.",
+                      "items": {
+                        "type": "object"
+                      }
                     },
                     "hsListings": {
                       "type": "array",
-                      "description": "Văn bản danh mục (phụ lục có mã HS) đang áp dụng chứa mã này, đã khử trùng theo soHieu/phuLuc/loaiTacDong/flag (theo sổ cộng đồng oz-wiki-plhq). Chỉ có khi mã nằm trong ít nhất một bảng đang hiệu lực. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien.",
+                      "description": "Văn bản danh mục (phụ lục có mã HS) đang áp dụng chứa mã này, đã khử trùng theo số hiệu/phụ lục/nhóm/loại tác động/mức rủi ro/cờ và hợp nhất điều kiện nguyên văn; siêu dữ liệu từng văn bản tra tại legalDocs[]. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien.",
                       "items": {
                         "type": "object",
                         "properties": {
                           "soHieu": {
                             "type": "string",
-                            "description": "Số hiệu văn bản danh mục"
+                            "description": "Số hiệu văn bản danh mục (khớp legalDocs[].code)"
                           },
                           "match": {
                             "type": "object",
@@ -738,6 +959,10 @@
                             "type": "string",
                             "description": "Phụ lục"
                           },
+                          "nhom": {
+                            "type": "string",
+                            "description": "Nhóm/STT trong phụ lục"
+                          },
                           "loaiTacDong": {
                             "type": "string",
                             "enum": [
@@ -755,13 +980,37 @@
                               "KHAC"
                             ]
                           },
+                          "mucRuiRo": {
+                            "type": "string",
+                            "enum": [
+                              "CAO",
+                              "TRUNG_BINH",
+                              "THAP"
+                            ]
+                          },
                           "flag": {
                             "type": "string",
                             "description": "Cờ thủ tục tương ứng (nếu có)"
                           },
+                          "moTa": {
+                            "type": "string",
+                            "description": "Mô tả hàng trong phụ lục khi khác tiêu đề dòng"
+                          },
+                          "moTaMau": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "soDong": {
+                            "type": "integer"
+                          },
                           "dieuKien": {
                             "type": "string",
-                            "description": "Giới hạn phạm vi rút gọn <= 120 ký tự (nếu có)"
+                            "description": "Giới hạn phạm vi nguyên văn in kèm dòng (không cắt cụt)"
+                          },
+                          "trang": {
+                            "type": "integer"
                           },
                           "table": {
                             "type": "object",
@@ -848,7 +1097,7 @@
                     },
                     "breadcrumb": {
                       "type": "object",
-                      "description": "Đường dẫn phân cấp nguyên văn tiếng Việt (duongDanNguyenVan.vi, hoặc trail/levels khi khuyết) và isResidual; với dòng \"Loại khác\" có thêm scopeVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi: \"AI_CHUA_KIEM\"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo)."
+                      "description": "Đường dẫn phân cấp nguyên văn tiếng Việt (duongDanNguyenVan.vi, trail, levels[]), và isResidual; với dòng \"Loại khác\" có thêm scopeVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi: \"AI_CHUA_KIEM\"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo)."
                     }
                   }
                 }

@@ -9,8 +9,6 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { kdtvSoatBang } = require('../lib/kdtv-010124.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
-const { getEnrichedForHs } = require('../lib/enriched-data.js');
-const { getProcedures } = require('../lib/policy-procedures.js');
 
 let pass = 0, fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${x}`); } };
@@ -46,12 +44,8 @@ check('cs không nhắc kiểm dịch → không sửa', kdtvSoatBang('20083090'
 const r30 = buildTaxLookup('20083090', {});
 check('20083090: requiresQuarantine tắt', r30.warnings?.requiresQuarantine === false);
 check('20083090: kèm khối kdtvSoatBang dẫn chứng', r30.warnings?.kdtvSoatBang?.thuocDien === false);
-check('20083090: không còn policyProcedures trên /api/tax (chỉ ở /api/policy-procedures)', r30.policyProcedures === undefined);
-const enr30 = getEnrichedForHs('20083090');
-const proc30 = (enr30?.warnings ? getProcedures(enr30.warnings) : [])
-  .filter((p) => !(r30.warnings?.kdtvSoatBang?.thuocDien === false && (p.code === 'kiem-dich-thuc-vat' || p.code === 'kiem-dich-dong-vat')))
-  .map((p) => p.code);
-check('20083090: thủ tục kiểm dịch bị loại khi soát kdtvSoatBang', !proc30.includes('kiem-dich-thuc-vat'), JSON.stringify(proc30));
+const proc30 = (r30.policyProcedures || []).map((p) => p.code);
+check('20083090: policyProcedures KHÔNG còn kiem-dich-thuc-vat', !proc30.includes('kiem-dich-thuc-vat'), JSON.stringify(proc30));
 const csLine30 = (r30.policyLines || []).find((l) => /Kiểm dịch thực vật \(01\/2024\/TT-BNNPTNT M9\)/.test(l.text));
 check('20083090: dòng cs kiểm dịch hạ xuống INFO kèm lý do', csLine30?.level === 'INFO' && /2008/.test(csLine30?.reasonVi || ''));
 const lsLine30 = (r30.policyLines || []).filter((l) => l.source === 'oz-wiki-plhq' && /kiểm dịch/.test(l.text));
@@ -64,9 +58,8 @@ check('20083090: ATTP BCT (khớp 8 số) vẫn BLOCKING', attp30?.level === 'BL
 const r08 = buildTaxLookup('08140000', {});
 check('08140000: requiresQuarantine giữ true', r08.warnings?.requiresQuarantine === true);
 check('08140000: không có khối sửa kdtvSoatBang', r08.warnings?.kdtvSoatBang === undefined);
-const enr08 = getEnrichedForHs('08140000');
-const proc08 = (enr08?.warnings ? getProcedures(enr08.warnings) : []).map((p) => p.code);
-check('08140000: thủ tục vẫn có kiem-dich-thuc-vat', proc08.includes('kiem-dich-thuc-vat'));
+const proc08 = (r08.policyProcedures || []).map((p) => p.code);
+check('08140000: policyProcedures vẫn có kiem-dich-thuc-vat', proc08.includes('kiem-dich-thuc-vat'));
 const kdtv08 = (r08.policyLines || []).find((l) => /kiểm dịch thực vật/.test(l.text) && l.level === 'BLOCKING');
 check('08140000: dòng KDTV bảng danh mục vẫn BLOCKING', Boolean(kdtv08));
 

@@ -67,17 +67,18 @@ try {
     && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '113/2017/NĐ-CP'),
     dOff.warnings);
 
-  kiem('Mục 5.1 (38249999): warnings gọn bỏ licenseTypes (không còn nhãn Hạn chế SXKD oan)',
-    !('licenseTypes' in (dOff.warnings || {})),
+  kiem('Mục 5.1 (38249999): bỏ nhãn Hạn chế SXKD oan từ 82/2022/NĐ-CP khỏi licenseTypes',
+    Array.isArray(dOff.warnings?.licenseTypes) && !dOff.warnings.licenseTypes.includes('Hạn chế SXKD'),
     dOff.warnings?.licenseTypes);
 
   const dong102024 = (dOff.policyLines || []).find((l) => l.rule === 'CS_VB_HET_HIEU_LUC');
-  kiem('Mục 5.2 (38249999): policyLines & policyByHsHienHanh ghi rõ 10/2024/TT-BXD bị thay bởi 41/2026/TT-BXD (bỏ legalCitations trùng lặp)',
+  const cite102024 = (dOff.warnings?.legalCitations || []).find((c) => c.code === '10/2024/TT-BXD');
+  kiem('Mục 5.2 (38249999): policyLines & legalCitations ghi rõ 10/2024/TT-BXD bị thay bởi 41/2026/TT-BXD',
     Boolean(dong102024 && /41\/2026\/TT-BXD/.test(dong102024.text))
-    && !('legalCitations' in (dOff.warnings || {}))
+    && Boolean(cite102024 && Array.isArray(cite102024.replacedBy) && cite102024.replacedBy.includes('41/2026/TT-BXD'))
     && /41\/2026\/TT-BXD/.test(dOff.policyByHsHienHanh || '')
     && dOff.policyByHs === taxData['38249999']?.cs,
-    { dong102024, policyByHsHienHanh: dOff.policyByHsHienHanh });
+    { dong102024, cite102024, policyByHsHienHanh: dOff.policyByHsHienHanh });
 
   // Quét toàn biểu 11.871 mã: 80 mã dẫn 10/2024/TT-BXD và toàn bộ mã hasPolicy còn stale enriched
   let tong10Bxd = 0;

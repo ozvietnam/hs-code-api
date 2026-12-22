@@ -13,7 +13,7 @@ Dự án cộng đồng, mã nguồn MIT và dữ liệu CC BY-SA 4.0. Dùng l�
 - **25,7% mã trong biểu thuế có tên đúng bằng ba chữ "Loại khác"** (3.050/11.871;
   28,5% có chứa cụm đó). Tên dòng đó không mang thông tin nào về hàng — nghĩa
   thật nằm ở vị trí của mã trong cây (`breadcrumb.trail`, `breadcrumb.levels`)
-  mà `/api/search` và `/api/tax` trả kèm. `breadcrumb.scopeVi`/`excludesVi` là chữ AI
+  mà `/api/search` và `/api/tax` trả kèm. `breadcrumb.scopeVi` là chữ AI
   chưa kiểm (`nguonLoaiTruong` = `AI_CHUA_KIEM`) — chỉ gợi ý, không làm căn cứ.
   Đọc mỗi `nameVi` rồi kết luận là đọc thiếu.
 - **Khi kết quả có `avoidedCodes` hoặc `clarifyingQuestionsVi`, hãy nói lại cho
@@ -46,7 +46,7 @@ Dự án cộng đồng, mã nguồn MIT và dữ liệu CC BY-SA 4.0. Dùng l�
 ## API — không cần token
 
 - [Đặc tả OpenAPI 3.1](https://hs-kb.uythacnhapkhau.com/openapi.json): toàn bộ endpoint, tham số, mức phân quyền
-- [Tra thuế theo mã HS](https://hs-kb.uythacnhapkhau.com/api/tax?hs=84137090): thuế NK/ACFTA/VAT + cảnh báo chính sách + link văn bản
+- [Tra thuế theo mã HS](https://hs-kb.uythacnhapkhau.com/api/tax?hs=84137090): thuế NK/ACFTA/VAT + cảnh báo chính sách + `legalDocs` khử trùng (thêm `&gon=1` cho bản rút gọn <= 6.000 ký tự)
 - [Tìm mã theo từ khoá](https://hs-kb.uythacnhapkhau.com/api/search?q=máy%20bơm): tra nhanh không cần AI. Hiểu được cả tên hàng theo cách người đi khai gọi — thử [`tấm thép làm khuôn nhựa`](https://hs-kb.uythacnhapkhau.com/api/search?q=t%E1%BA%A5m%20th%C3%A9p%20l%C3%A0m%20khu%C3%B4n%20nh%E1%BB%B1a) hoặc [`quạt điều hòa hơi nước`](https://hs-kb.uythacnhapkhau.com/api/search?q=qu%E1%BA%A1t%20%C4%91i%E1%BB%81u%20h%C3%B2a%20h%C6%A1i%20n%C6%B0%E1%BB%9Bc)
 - [Chú giải chương](https://hs-kb.uythacnhapkhau.com/api/notes?chapter=84): căn cứ áp dụng GIR 1
 - [Tiền lệ phân loại TB-TCHQ](https://hs-kb.uythacnhapkhau.com/api/precedents?hs=84137090): cách Hải quan đã từng phân loại
@@ -72,8 +72,8 @@ mức đó cho người dùng, đừng gộp chung**:
    công hoặc thành phần. `confidence: "low"` là bảng tự thừa nhận chưa chắc —
    khi đó `askVi` mới là việc cần làm, không phải chốt mã.
 3. **`breadcrumb`** — vị trí trong biểu thuế, và với mã dư thì `scopeVi` gợi ý phạm
-   vi, `excludesVi` gợi ý các mã anh em bị loại trừ — chữ AI chưa kiểm, kèm
-   `nguonLoaiTruong` (`AI_CHUA_KIEM`) + `ghiChuNguonLoai`; không làm căn cứ.
+   vi — chữ AI chưa kiểm, kèm `nguonLoaiTruong` (`AI_CHUA_KIEM`) +
+   `ghiChuNguonLoai`; không làm căn cứ.
 
 Ba lớp có thể mâu thuẫn nhau, và **đó là thông tin, không phải lỗi**. Ví dụ thật:
 với `biến tần`, bảng soạn tay đề xuất `85044090` nhưng 6/6 tờ khai thực tế lại

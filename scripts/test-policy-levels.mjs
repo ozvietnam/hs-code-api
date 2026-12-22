@@ -152,26 +152,27 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify([m2905.policyStatus, m2905.policyLevel, m2905.hasActionablePolicy]),
   );
   check(
-    '#1830 29051100: policyBasisStatus=OUTDATED_BASIS và bỏ legalBasisRegistry/policyBasisReview trùng lặp',
-    m2905.policyBasisStatus === 'OUTDATED_BASIS'
-      && !('legalBasisRegistry' in m2905)
-      && !('policyBasisReview' in m2905),
-    JSON.stringify([m2905.policyBasisStatus, 'legalBasisRegistry' in m2905, 'policyBasisReview' in m2905]),
+    '#1830 29051100: policyBasisReview=OUTDATED_BASIS và legalBasisRegistry.counts.expired === 2',
+    m2905.policyBasisReview?.status === 'OUTDATED_BASIS'
+      && m2905.legalBasisRegistry?.counts?.total === 2
+      && m2905.legalBasisRegistry?.counts?.expired === 2,
+    JSON.stringify([m2905.policyBasisReview?.status, m2905.legalBasisRegistry?.counts]),
   );
   check(
-    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, bỏ legalCitations/legalDocs/rawText/ministries trùng lặp',
+    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, legalCitations & legalDocs đủ 2 văn bản hết hiệu lực',
     m2905.warnings?.severity === 'LOW'
       && m2905.warnings?.rawSeverityBeforeGate === 'HIGH'
       && m2905.warnings?.orphanedFromTariffCs === true
       && m2905.warnings?.enrichmentStatus === 'AI_CHUA_KIEM_COT_CS_TRONG'
-      && !('legalCitations' in m2905.warnings)
-      && !('legalDocs' in m2905.warnings)
-      && !('rawText' in m2905.warnings)
-      && !('ministries' in m2905.warnings),
+      && m2905.warnings?.legalCitations?.length === 2
+      && m2905.warnings.legalCitations.every((c) => c.registryStatus === 'HET_HIEU_LUC' && c.expiredFrom === '2026-01-17' && (c.replacedBy || []).includes('26/2026/NĐ-CP'))
+      && (m2905.warnings?.legalDocs || []).every((d) => d.registryStatus === 'HET_HIEU_LUC' && d.expiredFrom === '2026-01-17' && (d.replacedBy || []).includes('26/2026/NĐ-CP'))
+      && !('rawText' in m2905.warnings),
     JSON.stringify({
       sev: m2905.warnings?.severity,
       rawSev: m2905.warnings?.rawSeverityBeforeGate,
       orph: m2905.warnings?.orphanedFromTariffCs,
+      cites: m2905.warnings?.legalCitations?.length,
     }),
   );
   check(

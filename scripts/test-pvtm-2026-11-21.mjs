@@ -60,8 +60,8 @@ for (const [so, { ma: ds, cu }] of Object.entries(CON_AP)) {
     const lk = buildTaxLookup(ma, { origin: "CN" });
     const dong = (lk.policyLines || []).find((l) => l.rule === "TRADE_REMEDY_OR_QUOTA");
     check(`${ma}: /api/tax còn dòng CBPG mức NOTICE dẫn ${so}`, dong?.level === "NOTICE" && dong.text.includes(so), dong);
-    check(`${ma}: warnings gọn không còn legalDocs/rawText và không nhắc số cũ`, !('legalDocs' in (lk.warnings || {})) && !('rawText' in (lk.warnings || {})) && !cu.test(String(lk.warnings?.summary || '')), lk.warnings?.summary);
-    const hetHan = (policyBasisReview(cs)?.items || []).filter((i) => /QĐ-BCT/.test(i.id));
+    check(`${ma}: warnings.legalDocs dẫn ${so}, không còn số cũ`, (lk.warnings?.legalDocs || []).some((d) => d.code === so) && !cu.test(JSON.stringify([lk.warnings?.legalDocs, lk.warnings?.summary])), lk.warnings?.legalDocs);
+    const hetHan = (lk.policyBasisReview?.items || []).filter((i) => /QĐ-BCT/.test(i.id));
     check(`${ma}: policyBasisReview không còn báo quyết định PVTM hết hiệu lực`, hetHan.length === 0, hetHan);
   }
 }

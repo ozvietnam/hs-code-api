@@ -260,7 +260,31 @@ try {
 
     // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
     const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
-    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && !('legalBasisRegistry' in fullAfter));
+    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
+
+    // Hồi quy PR #3238: default buildTaxLookup giữ breadcrumb.levels, legalDocs khử trùng, không cắt dieuKien CBPG; gon=1 <= 6.000 ký tự trên 84713020 & 17011200
+    for (const hsC of ['84713020', '17011200', '01012100', '68132010', '85365099']) {
+      const dC = buildTaxLookup(hsC, { origin: 'CN' });
+      check(
+        `tax ${hsC} mặc định giữ breadcrumb.levels + legalDocs`,
+        (!dC.breadcrumb || Array.isArray(dC.breadcrumb.levels)) && Array.isArray(dC.legalDocs),
+        dC.breadcrumb ? Object.keys(dC.breadcrumb) : null,
+      );
+    }
+    const r4411 = buildTaxLookup('44111300', { origin: 'CN' });
+    check(
+      'tax 44111300 giữ nguyên mức thuế CBPG Trung Quốc (2,59%–39,88%) và hạn 19/01/2031 trong hsListings.dieuKien',
+      (r4411.hsListings || []).some((l) => l.soHieu === '121/QĐ-BCT' && /2,59%–39,88%/.test(l.dieuKien || '') && /19\/01\/2031/.test(l.dieuKien || '')),
+      r4411.hsListings,
+    );
+    for (const hsB of ['84713020', '17011200']) {
+      const lenGon = JSON.stringify(buildTaxLookup(hsB, { origin: 'CN', gon: true })).length;
+      check(
+        `tax ${hsB} gon=1 <= 6.000 ký tự`,
+        lenGon <= 6000,
+        { lenGon },
+      );
+    }
     const snapTax = JSON.stringify(fullAfter);
     mapTaxPayloadGon(fullAfter);
     check('#3086 mapTaxPayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(fullAfter) === snapTax);
@@ -642,6 +666,7 @@ try {
       '#3067 mục 5 /api/tax?hs=84742019&condition=used: bật usedMachineryPolicy, may-moc-da-qua-su-dung, QĐ 18/2019 + 02/2026 và giữ được ở gon=1',
       rTaxUsed._s === 200
         && rTaxUsed._j?.usedMachineryPolicy?.applicable === true
+        && (rTaxUsed._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
         && (rTaxUsed._j?.vanBanQuanLy || []).includes('18/2019/QĐ-TTg')
         && (rTaxUsed._j?.vanBanQuanLy || []).includes('02/2026/QĐ-TTg')
         && (rTaxUsed._j?.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18' && /18\/2019\/QĐ-TTg/.test(l.text) && /02\/2026\/QĐ-TTg/.test(l.text))

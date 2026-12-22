@@ -24,8 +24,12 @@ check('mã chương 98 → null (TQ không có)', tenZhOf('980415') == null);
 // -- 2. /api/tax: nameZh/nameZhCha theo hs6 của mã 8 số VN --
 const r = mapTaxLookup('85044011'); // VN chia 8 số khác TQ — tên Zh phải theo 6 số đầu
 check('tax 85044011 nameZh = 静止式变流器', r.found && r.nameZh === '静止式变流器', JSON.stringify(r.nameZh));
-check('tax 01012100 nameZh = 改良种用 và đã bỏ nameZhCha',
-  mapTaxLookup('01012100').nameZh === '改良种用' && !('nameZhCha' in mapTaxLookup('01012100')));
+check('tax 01012100 nameZh = 改良种用 + nameZhCha = 马',
+  mapTaxLookup('01012100').nameZh === '改良种用' && mapTaxLookup('01012100').nameZhCha === '马');
+check('tax 64041190 & 87032363 bỏ nameZh bị cắt cụt (không trả chữ sai)',
+  !('nameZh' in mapTaxLookup('64041190')) && !('nameZh' in mapTaxLookup('87032363')));
+check('tax mã "其他" (01012900) giữ nameZhCha',
+  mapTaxLookup('01012900').nameZh === '其他' && mapTaxLookup('01012900').nameZhCha === '马');
 check('tax 98041500 (chương 98) nameZh = null', mapTaxLookup('98041500').nameZh == null);
 const r98 = mapTaxLookup('98041500');
 check('tax 98 mappedHs.nameZh theo mã tương ứng', r98.mappedHs?.nameZh === tenZhOf(String(r98.mappedHs?.hsCode).slice(0, 6)) && r98.mappedHs?.nameZh != null,

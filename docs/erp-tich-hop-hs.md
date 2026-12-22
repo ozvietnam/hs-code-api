@@ -152,14 +152,15 @@ trả thêm `policyBasisReview`:
   `registry.statusConflict: true` ERP hiện "tình trạng hiệu lực đang được đối chiếu", không khẳng định còn hiệu lực.
 - Sổ được đồng bộ tự động mỗi ngày (workflow `plhq-sync`); thay đổi lớn mở PR cho người duyệt.
 - `hsListings` (từ 10/2026): văn bản **danh mục** có phụ lục liệt kê mã này — trích nguyên văn bảng mã HS
-  của từng thông tư (danh mục KTCN 2026, cấm, giấy phép…), không phụ thuộc cột chính sách cũ. Mỗi mục có
-  `loaiTacDong` (KIEM_TRA_ATTP, KIEM_TRA_CHAT_LUONG…), `mucRuiRo`, `active` (đang áp dụng hôm nay) và
-  `match.level`: `HS8` khớp đúng mã; `HS4`/`HS6` khớp theo nhóm → **phải hiện `dieuKien`** cho nhân viên
-  (phụ lục có thể chỉ áp cho một phần nhóm). Chỉ dùng mục `active: true` để báo "mã này thuộc danh mục…";
-  không có `hsListings` **không** có nghĩa là không phải kiểm tra — bảng của nhiều thông tư chưa được trích.
-  Dòng phụ lục giống nhau về nghĩa vụ được **gộp** thành một mục (`soDong`, `moTaMau` ≤ 3 mô tả mẫu).
+  của từng thông tư (danh mục KTCN 2026, cấm, giấy phép…), không phụ thuộc cột chính sách cũ. Mỗi mục chỉ
+  giữ `soHieu` (tham chiếu sang bảng `legalDocs[]` cấp cao nhất để đọc tên/hiệu lực/văn bản thay thế),
+  `loaiTacDong` (KIEM_TRA_ATTP, KIEM_TRA_CHAT_LUONG…), `mucRuiRo`, `match.level` (`HS8` khớp đúng mã;
+  `HS4`/`HS6` khớp theo nhóm → **phải hiện `dieuKien`** nguyên văn cho nhân viên). Không có `hsListings`
+  **không** có nghĩa là không phải kiểm tra — bảng của nhiều thông tư chưa được trích.
+  Dòng phụ lục giống nhau về nghĩa vụ và điều kiện được **gộp** (`soDong`, `moTaMau`).
   `loaiTacDong: CAT_GIAM_KIEM_TRA` là danh mục hàng **đã được bỏ** kiểm tra (vd 765/QĐ-BCT) — **không** hiện như
   nghĩa vụ; danh mục cấm "đã qua sử dụng" luôn kèm `dieuKien`, ERP phải hiện điều kiện, không báo cấm cho hàng mới.
+- `policyBasisStatus`: bí danh phẳng của `policyBasisReview.status` (`OUTDATED_BASIS` | `NEEDS_REVIEW`). Thêm `?gon=1` để nhận bản rút gọn <= 6.000 ký tự.
 
 ## 4. Gửi lại mã đã sửa — `/api/feedback`
 

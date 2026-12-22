@@ -131,7 +131,7 @@ Không có trong catalog → `404`:
 
 ## 4) Trích dẫn nhúng trong `/api/tax`
 
-Khi tra thuế 1 mã HS, `/api/tax?hs=...` tự đính kèm văn bản liên quan ở `warnings.legalCitations` (shape gọn, lấy từ index — nên văn bản đã verify sẽ có `titleVi` + `url` thật):
+Khi tra thuế 1 mã HS, `/api/tax?hs=...` trả bảng `legalDocs[]` đã khử trùng mỗi văn bản một dòng (kèm trạng thái hiệu lực, ngày hiệu lực/hết hiệu lực, `replacedBy`, `partialRepeals`), đồng thời giữ tương thích `warnings.legalCitations` (shape gọn, lấy từ index — nên văn bản đã verify sẽ có `titleVi` + `url` thật):
 
 ```json
 {
