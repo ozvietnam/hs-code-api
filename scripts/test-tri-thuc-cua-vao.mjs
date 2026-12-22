@@ -53,16 +53,32 @@ ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
 // M-87 — cửa vào khớp cụm hai chiều. Đích sai phải = 0: tên NẰM TRONG câu không bao giờ sinh ketLuan.
 // "Móng tay giả bằng nhựa" nay là tên thị trường hai mô hình đồng thuận (trùng hẳn tên → kết luận, ca cuối tệp); ca chiều
 // ngược dùng câu dài hơn không có trong từ điển.
-const m1 = await timTriThuc('Móng tay giả bằng nhựa màu hồng');
+const m1 = await timTriThuc('Móng tay giả bằng nhựa đính đá thủ công');
 const m1e = m1.thucThe.find((x) => x.ten === 'Móng tay nhân tạo');
-ca('M87: "Móng tay giả bằng nhựa màu hồng" → Móng tay nhân tạo, kieuKhop NAM_TRONG_CAU, tenKhop "Móng tay giả", vẫn trả chot + dieuKien',
+ca('M87: "Móng tay giả bằng nhựa đính đá thủ công" → Móng tay nhân tạo, kieuKhop NAM_TRONG_CAU, tenKhop "Móng tay giả", vẫn trả chot + dieuKien',
   m1e && m1e.ten === 'Móng tay nhân tạo' && m1e.kieuKhop === 'NAM_TRONG_CAU' && /móng tay giả/i.test(m1e.tenKhop)
   && m1e.chot && m1e.chot.ma === '39269099' && m1e.thuoc.some((t) => t.dieuKien === 'bằng plastic'));
-ca('M87 NGUOC: "Móng tay giả bằng nhựa màu hồng" KHÔNG có ketLuan (mọi thực thể chỉ NAM_TRONG_CAU), hướng dẫn nói rõ NAM_TRONG_CAU chưa chắc là hàng đó',
+ca('M87 NGUOC: "Móng tay giả bằng nhựa đính đá thủ công" KHÔNG có ketLuan (mọi thực thể chỉ NAM_TRONG_CAU), hướng dẫn nói rõ NAM_TRONG_CAU chưa chắc là hàng đó',
   !m1.ketLuan && /NAM_TRONG_CAU/.test(m1.huongDan) && !/Không cần gọi thêm công cụ/.test(m1.huongDan) && m1.kichThuoc <= TRAN);
 const m2 = await timTriThuc('Móng tay giả');
 ca('M87: "Móng tay giả" (trùng tên) vẫn có ketLuan 39269099 như cũ, không gắn kieuKhop',
   m2.ketLuan && m2.ketLuan.ma === '39269099' && m2.thucThe[0] && m2.thucThe[0].kieuKhop === undefined);
+// Lời rao quanh tên (#3228): bỏ rồi trùng y tên một mục thì kết luận như khi khách gõ y tên; chữ nói về bản chất hàng thì không bỏ.
+for (const q of ['Móng tay giả bằng nhựa màu hồng', 'Móng tay giả, hàng mới 100\u0025', 'Cần nhập móng tay giả', 'Móng tay giả hiệu Kiss, model KX-120',
+  '100 hộp móng tay giả, xuất xứ Trung Quốc', 'em muốn tra mã hs của móng tay giả']) {
+  const r = await timTriThuc(q);
+  ca(`Lời rao: "${q}" → ketLuan 39269099 như gõ y tên`, r.ketLuan?.ma === '39269099', r.ketLuan);
+}
+for (const q of ['Móng tay giả đã qua sử dụng', 'Móng tay giả bằng sứ', 'Hộp đựng móng tay giả, hàng mới']) {
+  const r = await timTriThuc(q);
+  ca(`Lời rao NGUOC: "${q}" KHÔNG có ketLuan`, !r.ketLuan, r.ketLuan);
+}
+{
+  const { boLoiRao, mauDoiMa } = require('../lib/tri-thuc/thuc-the.js');
+  ca('boLoiRao: không cắt chữ của chính tên hàng ("Khẩu trang", "Cáp tín hiệu", "Hàng rào")',
+    boLoiRao('Cần nhập Khẩu trang vải').cau === 'Khẩu trang vải' && ['Cáp tín hiệu RS485', 'Hàng rào thép', 'Máy nhập liệu', 'Lốp xe tải đã qua sử dụng'].every((t) => boLoiRao(t) === null));
+  ca('mauDoiMa: vải, sợi, giấy, chất màu thì màu có thể đổi mã nên không bỏ màu để kết luận', ['54075200', '48201000', '32061110'].every(mauDoiMa) && !mauDoiMa('39269099'));
+}
 for (const q of ['dũa móng tay giả', 'sơn móng tay nhân tạo', 'khay đựng móng tay giả và tạp dề']) {
   const r = await timTriThuc(q);
   ca(`M87 NGUOC: "${q}" có thực thể móng tay (NAM_TRONG_CAU) nhưng KHÔNG có ketLuan`,
