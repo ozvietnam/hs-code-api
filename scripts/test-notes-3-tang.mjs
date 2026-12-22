@@ -291,17 +291,15 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     const r = await get(q);
     const j = r._j || {};
     const len = JSON.stringify(j).length;
-    check(`#2956 ${nhan}: bật gon=true, ẩn nutLuat, giữ nutLuatDayDu và < 6.500 ký tự (${len})`,
+    check(`#2956/#3226 ${nhan}: bật gon=true, trả lát sổ tay (loaiTru), giữ link dayDu và <= 5.800 ký tự (${len})`,
       r._s === 200
       && j.found === true
       && j.gon === true
-      && Array.isArray(j.nutLuat)
-      && j.nutLuat.length === 0
-      && j.nutLuatAn === true
-      && typeof j.nutLuatDayDu === 'string'
-      && j.nutLuatDayDu.includes('full=1')
-      && len < 6500,
-      { status: r._s, len, gon: j.gon, nutLen: j.nutLuat?.length, nutLuatAn: j.nutLuatAn });
+      && Array.isArray(j.loaiTru)
+      && typeof j.dayDu === 'string'
+      && j.dayDu.includes('full=1')
+      && len <= 5800,
+      { status: r._s, len, gon: j.gon, keys: Object.keys(j) });
   }
 
   const r9616DefRaw = JSON.stringify((await get({ hs: '9616' }))._j);
@@ -364,23 +362,42 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     && rCh85Phan._j.nutLuat.every((n) => n.tang === 'SECTION'),
     { nutCount: rCh85Phan._j?.nutLuat?.length });
 
-  // #3226: /api/notes?gon=1 phải gọn <= 5.800 ký tự trên ca lớn (84145199, heading=8414, chapter=84) và toàn bộ 1.269 nhóm + 97 chương
+  // #3226: /api/notes?gon=1 trả lát sổ tay (không cắt giữa câu), giữ trọn vẹn loaiTru trên toàn bộ sổ tay, có boMuc và ca ngược chuaCoSoTay
+  const { loadSoTay } = require('../lib/so-tay-gates.js');
+  const { taoPhanHoiNotesGon } = require('../lib/notes-gon.js');
+  const fs = require('node:fs');
+
   const r8414DefRaw = JSON.stringify((await get({ hs: '84145199' }))._j);
   const r8414Gon0Raw = JSON.stringify((await get({ hs: '84145199', gon: '0' }))._j);
   const r8414Gon1 = await get({ hs: '84145199', gon: '1' });
   const r8414GonLen = JSON.stringify(r8414Gon1._j).length;
-  check(`#3226 ?hs=84145199&gon=1 gọn <= 5.800 (${r8414GonLen}), giữ HEADING/SUBHEADING/NATIONAL, và gon=0 khớp từng byte mặc định (${r8414DefRaw.length})`,
+  check(`#3226 ?hs=84145199&gon=1 lát sổ tay <= 5.800 (${r8414GonLen}), đủ loaiTru/phamVi/tieuChi6/dong8, không cắt câu, gon=0 khớp mặc định`,
     r8414Gon0Raw === r8414DefRaw
     && r8414Gon1._s === 200
     && r8414Gon1._j?.gon === true
     && r8414GonLen <= 5800
-    && Array.isArray(r8414Gon1._j?.chain)
-    && r8414Gon1._j.chain.some((c) => c.level === 'HEADING' && typeof c.noteVi === 'string' && c.noteVi.length > 100)
-    && r8414Gon1._j.chain.some((c) => c.level === 'SUBHEADING' && typeof c.noteVi === 'string' && c.noteVi.length > 0)
-    && r8414Gon1._j.chain.some((c) => c.level === 'NATIONAL' && typeof c.noteVi === 'string' && c.noteVi.length > 0)
-    && typeof r8414Gon1._j?.dayDu === 'string'
-    && r8414Gon1._j.dayDu.includes('full=1'),
-    { r8414GonLen, defLen: r8414DefRaw.length });
+    && Array.isArray(r8414Gon1._j?.loaiTru)
+    && r8414Gon1._j.loaiTru.length === (loadSoTay('8414')?.loaiTru?.length || 0)
+    && Boolean(r8414Gon1._j?.phamVi?.trich)
+    && Array.isArray(r8414Gon1._j?.tieuChi6) && r8414Gon1._j.tieuChi6.length > 0
+    && Array.isArray(r8414Gon1._j?.dong8) && r8414Gon1._j.dong8.length > 0
+    && !JSON.stringify(r8414Gon1._j).includes('rút gọn gon=1')
+    && typeof r8414Gon1._j?.dayDu === 'string' && r8414Gon1._j.dayDu.includes('full=1'),
+    { r8414GonLen, keys: Object.keys(r8414Gon1._j || {}) });
+
+  // Quét 6 mã hồi quy mà bản cắt chữ cũ làm rơi mệnh đề loại trừ (GD audit): phải giữ trọn vẹn loaiTru + không cắt câu
+  for (const ma of ['84145199', '85365099', '85159090', '73181510', '85166010', '94052190']) {
+    const st = loadSoTay(ma.slice(0, 4));
+    const res = (await get({ hs: ma, gon: '1' }))._j;
+    const raw = JSON.stringify(res);
+    const giuDuLt = Array.isArray(res?.loaiTru)
+      && res.loaiTru.length === (st?.loaiTru?.length || 0)
+      && (st?.loaiTru || []).every((e, i) => res.loaiTru[i]?.sangNhom === e.sangNhom && res.loaiTru[i]?.trich === e.trich);
+    const boKhongChuaLt = !(res?.boMuc || []).some((b) => b.loai === 'loaiTru');
+    check(`#3226 ca hồi quy ${ma}?gon=1 giữ đủ ${st?.loaiTru?.length || 0}/${st?.loaiTru?.length || 0} loaiTru nguyên văn (${raw.length} ký tự)`,
+      res?.gon === true && giuDuLt && boKhongChuaLt && !raw.includes('rút gọn gon=1'),
+      { len: raw.length, lt: res?.loaiTru?.length, stLt: st?.loaiTru?.length, boMuc: res?.boMuc });
+  }
 
   for (const [nhan, q] of [
     ['heading=8414&gon=1', { heading: '8414', gon: '1' }],
@@ -390,53 +407,105 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
   ]) {
     const r = await get(q);
     const len = JSON.stringify(r._j).length;
-    check(`#3226 ${nhan}: <= 5.800 ký tự (${len})`, r._s === 200 && r._j?.gon === true && len <= 5800, { status: r._s, len });
+    check(`#3226 ${nhan}: <= 5.800 ký tự (${len}) và không cắt chữ`,
+      r._s === 200 && r._j?.gon === true && len <= 5800 && !JSON.stringify(r._j).includes('rút gọn gon=1'),
+      { status: r._s, len });
   }
 
-  let vuotGonNhom = 0;
-  let maxGonNhom = 0;
-  let matHeadingNhom = 0;
-  let thieuGapNhom = 0;
-  let gap30kCu = 0;
-  for (const h4 of dsNhom4) {
+  // Quét toàn bộ nhóm sổ tay có trên đĩa + toàn bộ nhóm trong biểu thuế (1.269 nhóm)
+  const soTayNhom = fs.readdirSync('data/so-tay')
+    .map((f) => /^(\d{4})\.json$/.exec(f)?.[1])
+    .filter(Boolean)
+    .sort();
+  let thieuLoaiTru = 0;
+  let catCauChu = 0;
+  let loiBoMucLink = 0;
+  let maxGonSoTay = 0;
+  let vuotTranDoLoaiTru = 0;
+  let vuotTranKhongPhaiLoaiTru = 0;
+  for (const h4 of soTayNhom) {
+    const st = loadSoTay(h4);
     const g = (await get({ hs: h4, gon: '1' }))._j;
-    const len = JSON.stringify(g).length;
-    if (len > maxGonNhom) maxGonNhom = len;
-    if (len > 5800) vuotGonNhom += 1;
-    const hEnt = (g?.chain || []).find((e) => e.level === 'HEADING');
-    if (hEnt && hEnt.noteVi === null) matHeadingNhom += 1;
-    const coCat = (g?.chain || []).some((e) => e.biCatChoVua) || Boolean(g?.contentBiCatChoVua) || Boolean(g?.sen?.biRut);
-    if (coCat && g?.coverage?.complete !== false) thieuGapNhom += 1;
-    if ((g?.coverage?.gaps || []).some((x) => /30\.000 ký tự/.test(String(x?.description || '')))) gap30kCu += 1;
+    const raw = JSON.stringify(g);
+    if (raw.length > maxGonSoTay) maxGonSoTay = raw.length;
+    if (raw.includes('rút gọn gon=1')) catCauChu += 1;
+    const stLt = st?.loaiTru || [];
+    const okLt = Array.isArray(g?.loaiTru)
+      && g.loaiTru.length === stLt.length
+      && stLt.every((e, idx) => (!e.sangNhom || g.loaiTru[idx]?.sangNhom === e.sangNhom)
+        && (!e.trich || g.loaiTru[idx]?.trich === e.trich));
+    if (!okLt) thieuLoaiTru += 1;
+    if (raw.length > 5800) {
+      if ((g?.boMuc || []).some((b) => ['phamVi', 'dieuKienVao', 'tieuChi6', 'dong8', 'chuGiaiChuongPhan'].includes(b.loai))
+        && !g?.phamVi && !g?.dieuKienVao && !g?.tieuChi6 && !g?.dong8 && !g?.chuGiaiChuongPhan) {
+        vuotTranDoLoaiTru += 1;
+      } else {
+        vuotTranKhongPhaiLoaiTru += 1;
+      }
+    }
+    for (const b of g?.boMuc || []) {
+      if (b.cachLay) {
+        const qs = Object.fromEntries(new URL(`https://local${b.cachLay}`).searchParams.entries());
+        const f = await get(qs);
+        if (f._s !== 200 || f._j?.found !== true) loiBoMucLink += 1;
+      }
+    }
   }
+  check(`#3226 quét TOÀN BỘ ${soTayNhom.length} nhóm sổ tay với ?gon=1: 0 rơi/cắt loaiTru, 0 cắt chữ, 0 link boMuc hỏng, 0 vượt trần ngoài trường hợp riêng loaiTru (${vuotTranDoLoaiTru} nhóm chỉ giữ trọn loaiTru, max=${maxGonSoTay})`,
+    soTayNhom.length >= 1269 && thieuLoaiTru === 0 && catCauChu === 0 && loiBoMucLink === 0 && vuotTranKhongPhaiLoaiTru === 0,
+    { soTayNhom: soTayNhom.length, thieuLoaiTru, catCauChu, loiBoMucLink, vuotTranDoLoaiTru, vuotTranKhongPhaiLoaiTru, maxGonSoTay });
+
+  // Quét toàn bộ 97 chương (?chapter=NN&gon=1): <= 5.800, 0 cắt chữ giữa câu
   const chList = [...khoToanBieu.chuongNodes.keys()].sort();
   let vuotGonChuong = 0;
   let maxGonChuong = 0;
+  let catChuChuong = 0;
   for (const ch of chList) {
-    const len = JSON.stringify((await get({ chapter: ch, gon: '1' }))._j).length;
-    if (len > maxGonChuong) maxGonChuong = len;
-    if (len > 5800) vuotGonChuong += 1;
+    const g = (await get({ chapter: ch, gon: '1' }))._j;
+    const raw = JSON.stringify(g);
+    if (raw.length > maxGonChuong) maxGonChuong = raw.length;
+    if (raw.length > 5800) vuotGonChuong += 1;
+    if (raw.includes('rút gọn gon=1')) catChuChuong += 1;
   }
-  check(`#3226 quét ${dsNhom4.length} nhóm + ${chList.length} chương với ?gon=1: 0 vượt 5.800, 0 xoá trắng HEADING, 0 sót coverage.gaps, 0 dòng ~30.000 cũ`,
-    vuotGonNhom === 0 && vuotGonChuong === 0 && matHeadingNhom === 0 && thieuGapNhom === 0 && gap30kCu === 0,
-    { vuotGonNhom, maxGonNhom, vuotGonChuong, maxGonChuong, matHeadingNhom, thieuGapNhom, gap30kCu });
+  check(`#3226 quét ${chList.length} chương (?chapter=NN&gon=1): 0 vượt 5.800 (max=${maxGonChuong}), 0 cắt chữ`,
+    vuotGonChuong === 0 && catChuChuong === 0,
+    { vuotGonChuong, maxGonChuong, catChuChuong });
 
-  // Ca hồi quy phát hiện từ kiểm toán: 98041500 (HEADING 36 ký tự không bị xoá), 85437050, 29221100 (capDo=phan_nhom), 27101211 (sen.biRut)
-  const r9804Gon = (await get({ hs: '98041500', gon: '1' }))._j;
-  const h9804 = (r9804Gon?.chain || []).find((e) => e.level === 'HEADING');
-  const r8543Gon = (await get({ hs: '85437050', gon: '1' }))._j;
-  const h8543 = (r8543Gon?.chain || []).find((e) => e.level === 'HEADING');
-  const r2922Sub = (await get({ hs: '29221100', capDo: 'phan_nhom', gon: '1' }))._j;
-  const r2710Sen = (await get({ hs: '27101211', capDo: 'phan_nhom', gon: '1' }))._j;
-  check('#3226 ca hồi quy 98041500/85437050/29221100/27101211 với ?gon=1: giữ HEADING.noteVi và đủ coverage.complete=false khi cắt SUBHEADING/SEN/SECTION',
-    typeof h9804?.noteVi === 'string' && h9804.noteVi.length > 20 && !h9804.biCatChoVua
-    && typeof h8543?.noteVi === 'string' && h8543.noteVi.length > 100
-    && JSON.stringify(r8543Gon).length <= 5800
-    && r2922Sub?.coverage?.complete === false && (r2922Sub?.coverage?.gaps || []).length > 0
-    && (r2710Sen?.sen?.biRut ? r2710Sen?.coverage?.complete === false && (r2710Sen?.coverage?.gaps || []).some((x) => x.tang === 'SEN') : true),
-    { h9804Len: h9804?.noteVi?.length, h8543Len: h8543?.noteVi?.length, r2922Complete: r2922Sub?.coverage?.complete, r2710Gaps: r2710Sen?.coverage?.gaps });
+  // Ca ngược: nhóm chưa có sổ tay -> trả nguyên chú giải nhóm (KHÔNG cắt) + chuaCoSoTay: true
+  const full8536 = (await get({ hs: '85365099', full: '1' }))._j;
+  const fullH8536 = (full8536?.chain || []).find((e) => e.level === 'HEADING');
+  const chuaCo8536 = taoPhanHoiNotesGon({
+    payloadGoc: full8536,
+    maMucTieu: '85365099',
+    chapNum: '85',
+    fullUrl: '/api/notes?hs=85365099&full=1',
+    urlMucBase: '/api/notes?hs=85365099',
+    headingFullUrl: '/api/notes?hs=85365099&level=HEADING&full=1',
+    chapterFullUrl: '/api/notes?hs=85365099&level=CHAPTER&full=1',
+    coverageGoc: full8536?.coverage || null,
+    taiSoTay: () => null,
+  });
+  const gotH8536 = (chuaCo8536?.chain || []).find((e) => e.level === 'HEADING');
+  check('#3226 ca ngược nhóm chưa có sổ tay (85365099): bật chuaCoSoTay=true, giữ nguyên toàn văn chú giải nhóm không cắt và đưa Chương/Phần vào boMuc',
+    chuaCo8536?.gon === true
+    && chuaCo8536?.chuaCoSoTay === true
+    && Boolean(gotH8536?.noteVi) && gotH8536.noteVi === fullH8536?.noteVi && !gotH8536?.biCatChoVua
+    && (chuaCo8536?.boMuc || []).some((b) => b.loai === 'chuGiaiChuong')
+    && chuaCo8536?.coverage?.complete === false,
+    { chuaCoSoTay: chuaCo8536?.chuaCoSoTay, hMatch: gotH8536?.noteVi === fullH8536?.noteVi, boMuc: chuaCo8536?.boMuc });
 
-  // Ca hồi quy liên kết dayDu / sen.dayDu / gaps trên nhánh capDo phải trả HTTP 200 (không phát sinh &level=<capDo> gây 404)
+  // Kiểm gọi lại đúng mục trong boMuc qua ?gon=1&muc=... và ?muc lạ trả 400
+  const r8536MucDong8 = await get({ hs: '85365099', gon: '1', muc: 'dong8' });
+  const rMucLa = await get({ hs: '85365099', gon: '1', muc: 'khongTonTai' });
+  check('#3226 ?hs=85365099&gon=1&muc=dong8 trả đúng 12 dòng phân nhóm và ?muc lạ trả 400',
+    r8536MucDong8._s === 200
+    && r8536MucDong8._j?.gon === true
+    && Array.isArray(r8536MucDong8._j?.dong8) && r8536MucDong8._j.dong8.length === 12
+    && !('loaiTru' in r8536MucDong8._j)
+    && rMucLa._s === 400 && rMucLa._j?.error === 'INVALID_MUC',
+    { dong8Len: r8536MucDong8._j?.dong8?.length, errStatus: rMucLa._s });
+
+  // Các trường hợp capDo + ?gon=1 khác + liên kết HTTP 200
   for (const [nhan, q] of [
     ['hs=84145199&capDo=nhom_va_phan_nhom&gon=1', { hs: '84145199', capDo: 'nhom_va_phan_nhom', gon: '1' }],
     ['hs=29221100&capDo=phan_nhom&gon=1', { hs: '29221100', capDo: 'phan_nhom', gon: '1' }],
@@ -446,7 +515,7 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     const r = (await get(q))._j;
     const links = [
       r?.dayDu,
-      r?.sen?.dayDu,
+      ...(r?.boMuc || []).map((b) => b.cachLay),
       ...(r?.coverage?.gaps || []).flatMap((g) => String(g?.description || '').match(/\/api\/notes\?[^\s.]+/g) || []),
     ].filter(Boolean);
     let loiLink = null;
@@ -458,7 +527,9 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
         break;
       }
     }
-    check(`#3226 liên kết dayDu/gaps của ${nhan} đều mở được HTTP 200 (${links.length} link)`, !loiLink && links.length > 0, loiLink || { links });
+    check(`#3226 liên kết dayDu/boMuc của ${nhan} đều mở được HTTP 200 (${links.length} link) và <= 5.800`,
+      !loiLink && links.length > 0 && JSON.stringify(r).length <= 5800,
+      loiLink || { len: JSON.stringify(r).length, links });
   }
 }
 

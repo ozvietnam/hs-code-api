@@ -677,11 +677,15 @@ try {
     const rProcListGon = mkRes();
     await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', gon: '1' }, headers: {} }, rProcListGon);
 
+    const rProcChatLuong = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', code: 'chat-luong', gon: '1' }, headers: {} }, rProcChatLuong);
+
     const len8414Full = JSON.stringify(rProc8414Full._j).length;
     const len8414Gon = JSON.stringify(rProc8414Gon1._j).length;
     const lenListGon = JSON.stringify(rProcListGon._j).length;
+    const cl8414 = (rProc8414Gon1._j?.procedures || []).find((p) => p.code === 'chat-luong');
     check(
-      `#3226 /api/policy-procedures?hs=84145199&gon=1: rút gọn (${len8414Full} -> ${len8414Gon} <= 4.000), giữ conditional/legalBasis/procedures và ?compact=0&gon=1 khớp từng byte mặc định`,
+      `#3226 /api/policy-procedures?hs=84145199&gon=1: rút gọn (${len8414Full} -> ${len8414Gon} <= 5.200), giữ exemptions + legalBasis đầy đủ + notes và ?compact=0&gon=1 khớp từng byte mặc định`,
       rProc8414Full._s === 200
         && JSON.stringify(rProc8414Gon0._j) === JSON.stringify(rProc8414Full._j)
         && rProc8414Gon1._s === 200
@@ -689,17 +693,27 @@ try {
         && rProc8414Gon1._j?.conditional === true
         && Array.isArray(rProc8414Gon1._j?.legalBasis)
         && rProc8414Gon1._j.legalBasis.length > 0
-        && len8414Gon <= 4000
+        && Array.isArray(cl8414?.exemptions) && cl8414.exemptions.length === 3
+        && cl8414.exemptions.some((e) => e.includes('Rủi ro thấp'))
+        && cl8414.exemptions.some((e) => e.includes('Rủi ro trung bình'))
+        && /TT 125\/2026\/TT-BCA/.test(String(cl8414?.legalBasis || ''))
+        && /132\/2008\/NĐ-CP/.test(String(cl8414?.legalBasis || ''))
+        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(cl8414?.notes || ''))
+        && len8414Gon <= 5200
         && typeof rProc8414Gon1._j?.chiTietDayDu === 'string'
         && rProc8414Gon1._j.chiTietDayDu.includes('hs=84145199')
         && rProcCodeGon._s === 200
         && rProcCodeGon._j?.gon === true
         && JSON.stringify(rProcCodeGon._j).length <= 3000
+        && rProcChatLuong._s === 200
+        && Array.isArray(rProcChatLuong._j?.exemptions) && rProcChatLuong._j.exemptions.length === 3
+        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(rProcChatLuong._j?.notes || ''))
+        && /132\/2008\/NĐ-CP/.test(String(rProcChatLuong._j?.legalBasis || ''))
         && rProcListGon._s === 200
         && rProcListGon._j?.gon === true
         && rProcListGon._j?.total === 14
         && lenListGon <= 4500,
-      { len8414Full, len8414Gon, codeLen: JSON.stringify(rProcCodeGon._j).length, lenListGon },
+      { len8414Full, len8414Gon, clLegalLen: cl8414?.legalBasis?.length, clExemptions: cl8414?.exemptions?.length, codeLen: JSON.stringify(rProcCodeGon._j).length, lenListGon },
     );
   }
 } finally {
