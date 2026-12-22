@@ -1,7 +1,8 @@
 // lib/share-consent.js + các chỗ ghi log tôn trọng cờ chia sẻ (#261). Test đơn vị + tích hợp stdout.
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
-import { readFileSync, existsSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 const { doiTuRequest, runWithConsent, isChiaSe, maLuotHienTai, mlLogDuocPhep, cheUrl } = require('../lib/share-consent.js');
@@ -39,6 +40,25 @@ const no = rows.find((r) => !('querySnippet' in r) && r.route === '/api/search' 
 const yes = rows.find((r) => r.ms === 9);
 check('access-log: từ chối → bỏ querySnippet, vẫn giữ hsCode/route', !!no && no.hsCode === '42023290' && !('querySnippet' in no), JSON.stringify(no || {}));
 check('access-log: đồng ý → giữ snippet + maLuot', yes?.querySnippet === 'túi zip giữ nhiệt' && yes?.maLuot === 'L-3', JSON.stringify(yes || {}));
+
+// ── error-log: chữ của khách chỉ giữ khi đồng ý; dòng cũ bị che lúc dọn ──
+const { captureError } = require('../lib/error-monitor.js');
+const EL = join(WRITE_DIR, 'error-log.jsonl');
+const luuLoi = console.error; console.error = () => {};
+runWithConsent({ chiaSe: false }, () => captureError(new Error('hỏng'), { endpoint: 'suggest', description: 'mô tả bí mật của khách' }));
+runWithConsent({ chiaSe: true, maLuot: 'L-5' }, () => captureError(new Error('hỏng'), { endpoint: 'suggest', description: 'mẫu đồng ý' }));
+console.error = luuLoi;
+const docLoi = () => readFileSync(EL, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const [tuChoi, dongY] = docLoi();
+check('error-log: từ chối → chỉ còn độ dài, vẫn giữ endpoint', tuChoi.description === 'độ dài 22' && tuChoi.endpoint === 'suggest', JSON.stringify(tuChoi));
+check('error-log: đồng ý → giữ mô tả + maLuot', dongY.description === 'mẫu đồng ý' && dongY.maLuot === 'L-5', JSON.stringify(dongY));
+const cu = new Date(Date.now() - 200 * 86400000).toISOString();
+appendFileSync(EL, `${JSON.stringify({ ts: cu, message: 'x', description: 'quá hạn' })}\n${JSON.stringify({ ts: new Date().toISOString(), message: 'x', description: 'dòng cũ chưa che' })}\n`);
+writeFileSync(join(WRITE_DIR, 'bong-tri-thuc-e-a.jsonl'), `${JSON.stringify({ ts: cu })}\n${JSON.stringify({ ts: new Date().toISOString() })}\n`);
+execFileSync(process.execPath, [new URL('./prune-runtime-logs.mjs', import.meta.url).pathname], { env: { ...process.env, HS_DATA_DIR: WRITE_DIR } });
+const sauDon = docLoi();
+check('dọn: error-log bỏ dòng quá hạn, che dòng cũ không mã lượt, giữ dòng đã đồng ý', sauDon.length === 3 && !JSON.stringify(sauDon).includes('dòng cũ chưa che') && sauDon.some((r) => r.description === 'mẫu đồng ý'), JSON.stringify(sauDon));
+check('dọn: tệp chạy bóng cũng theo hạn', readFileSync(join(WRITE_DIR, 'bong-tri-thuc-e-a.jsonl'), 'utf8').trim().split('\n').length === 1);
 
 // ── tích hợp stdout: server.js log URL đã che khi không đồng ý ──
 process.env.HS_API_TOKEN = 'consent-test-token';
