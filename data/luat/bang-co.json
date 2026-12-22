@@ -419,31 +419,6 @@
       }
     },
     {
-      "ten": "HS_EMBED_INDEX",
-      "macDinh": "(trống) = data/gd0/index-e5-small.json",
-      "loai": "duong-dan",
-      "doiQuyetDinhLLM": false,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Tệp chỉ mục embedding.",
-      "chungCu": {
-        "tep": "lib/embed-pool.js",
-        "doan": "process.env.HS_EMBED_INDEX || dataReadPath('gd0/index-e5-small.json');"
-      }
-    },
-    {
-      "ten": "HS_EMBED_POOL",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Thêm ứng viên từ tìm kiếm embedding vào gói vòng 2. Chỉ \"on\" mới bật.",
-      "chungCu": {
-        "tep": "lib/embed-pool.js",
-        "doan": "process.env.HS_EMBED_POOL !== 'on') return null;"
-      }
-    },
-    {
       "ten": "HS_EVAL_EXCLUDE_HOLDOUT",
       "macDinh": "tắt",
       "macDinhBat": false,
