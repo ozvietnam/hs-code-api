@@ -6,6 +6,7 @@ const { buildAdminOverview } = require('../lib/admin-overview');
 const { getDocByCode, listDocs } = require('../lib/legal-docs');
 const { legalDocsInfo } = require('../lib/data-freshness');
 const { searchPrecedents, findBySoHieu, NGUONG_KHOP_TIEN_LE } = require('../lib/precedent-search');
+const { timTienLeBiThayTheoMa } = require('../lib/tien-le-thay-the');
 const { searchOzByHs, searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { listMinistries, getMinistriesByChapter } = require('../lib/ministries');
 const { detectMaterials, listTaxonomySummary } = require('../lib/material-taxonomy');
@@ -593,9 +594,31 @@ module.exports = async function handler(req, res) {
       // tiền tố, không đụng normalizeHs dùng chung. found:false trả 200 (thống nhất đường q=;
       // gateway đọc body qua trangThaiHopLe nên 404 cũ cũng chỉ là found:false).
       const hsRaw = String(hs).replace(/\D/g, '');
+      const khoiThayThe = (maTra) => {
+        const dsThay = timTienLeBiThayTheoMa(maTra);
+        if (!dsThay.length) return {};
+        const tienLeBiThayThe = dsThay.map((m) => ({
+          soHieuCu: m.cu.soHieu,
+          ngayCu: m.cu.ngay,
+          maCu: m.cu.ma,
+          soHieuMoi: m.moi.soHieu,
+          ngayMoi: m.moi.ngay,
+          maMoi: m.moi.ma,
+          canCu: m.canCu,
+        }));
+        const moTa = tienLeBiThayThe
+          .map((x) => `${x.soHieuCu}${x.ngayCu ? ` (${x.ngayCu})` : ''} tại mã ${x.maCu} đã bị thay thế bởi ${x.soHieuMoi}${x.ngayMoi ? ` (${x.ngayMoi})` : ''} sang mã ${x.maMoi}`)
+          .join('; ');
+        return {
+          tienLeBiThayThe,
+          coTienLeTraiChieu: true,
+          canhBaoThayTheVi: `Cảnh báo tiền lệ đã bị Hải quan sửa đổi/thay thế: ${moTa}. Không dùng văn bản cũ làm căn cứ ủng hộ.`,
+        };
+      };
       if (hsRaw.length === 4 || hsRaw.length === 6) {
         const matchedKeys = Object.keys(precedentsData).filter((k) => k.startsWith(hsRaw)).sort();
         const khacMa6 = hsRaw.length === 6 ? tongHopTienLeKhacMaCungPhanNhom(hsRaw, null) : null;
+        const thayThePfx = khoiThayThe(hsRaw);
         if (matchedKeys.length === 0) {
           return res.status(200).json({
             found: false,
@@ -603,6 +626,7 @@ module.exports = async function handler(req, res) {
             prefix: true,
             message: `No precedents under ${hsRaw}`,
             ...(hsRaw.length === 6 ? { coTienLeKhacMaCungPhanNhom: false } : {}),
+            ...thayThePfx,
           });
         }
         const items = matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k })));
@@ -617,12 +641,14 @@ module.exports = async function handler(req, res) {
             coTienLeKhacMaCungPhanNhom: Boolean(khacMa6),
             ...(khacMa6 ? { tienLeKhacMaCungPhanNhom: khacMa6 } : {}),
           } : {}),
+          ...thayThePfx,
         });
       }
       const hsCode = normalizeHs(hs);
       const items = precedentsData[hsCode] || [];
       const laMa8So = hsRaw.length === 8;
       const khacMa8 = laMa8So ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
+      const thayThe8 = laMa8So ? khoiThayThe(hsCode) : {};
       if (items.length === 0) {
         const tienLeAnhEm = laMa8So ? timTienLeAnhEmCungTieuDe(hsCode) : null;
         return res.status(200).json({
@@ -635,6 +661,7 @@ module.exports = async function handler(req, res) {
             coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
             ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
           } : {}),
+          ...thayThe8,
         });
       }
       return res.status(200).json({
@@ -646,6 +673,7 @@ module.exports = async function handler(req, res) {
           coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
           ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
         } : {}),
+        ...thayThe8,
       });
     }
 

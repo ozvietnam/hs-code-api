@@ -734,6 +734,69 @@ check(
   `${getAllMs.toFixed(1)} ms >= ${NGUONG_GET_ALL_MS} ms`
 );
 
+console.log('\n== Hợp nhất MT-013, xóa RB-05 và phát hiện cặp mâu thuẫn đảo chiều (#3146 Mục 1) ==');
+const mt013 = cp.getEntry('MT-013');
+const rb05 = cp.getEntry('RB-05');
+check(
+  'MT-013 tồn tại (verified=false), RB-05 đã xóa hẳn khỏi kho và 0 relatedIds còn trỏ RB-05',
+  Boolean(mt013)
+    && mt013.verified === false
+    && rb05 === null
+    && !doc.entries.some((e) => e.id === 'RB-05')
+    && !doc.entries.some((e) => (e.relatedIds || []).includes('RB-05'))
+    && ['PT-09', 'RB-12', 'RB-13'].every((id) => (cp.getEntry(id)?.relatedIds || []).includes('MT-013')),
+  JSON.stringify({ hasMt013: Boolean(mt013), rb05, refs: doc.entries.filter((e) => (e.relatedIds || []).includes('RB-05')).map((e) => e.id) })
+);
+const mt013Refs = (mt013?.sourceRefs || []).map((r) => String(r.reference || '').replace(/\s+/g, '').toUpperCase());
+check(
+  'MT-013 đủ correctHs (8428.70.00, 8704.60.29), declaredHs (8709.11.00, 8709.19.00, 8479.50.00, 8479.89, 8501) và đủ 5 thông báo 2025 + 1538 + ghi chú 4967',
+  JSON.stringify(mt013?.correctHs) === JSON.stringify(['8428.70.00', '8704.60.29'])
+    && JSON.stringify(mt013?.declaredHs) === JSON.stringify(['8709.11.00', '8709.19.00', '8479.50.00', '8479.89', '8501'])
+    && ['19554/CHQ-NVTHQ', '23956/TB-CHQ', '22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ', '1538/TB-TCHQ', '4967/TB-TCHQ'].every((ref) => mt013Refs.includes(ref))
+    && (mt013?.rules || []).length >= 4,
+  JSON.stringify({ correctHs: mt013?.correctHs, declaredHs: mt013?.declaredHs, refs: mt013Refs })
+);
+const qAgv3146 = 'Xe tự hành AGV dùng pin, dạng thùng, trong nhà xưởng, không có cơ cấu nâng';
+const lkTextAgv = cp.lookupByText(qAgv3146);
+const lkTextRobotGh = cp.lookupByText('Robot giao hàng tự hành dùng pin trong công viên');
+const lkTextRb05Alias = cp.lookupByText('xe dẫn đường tự động trong kho');
+const alertsAgv3146 = cp.confusionAlertsFor(qAgv3146, ['87091100', '84287000']);
+check(
+  'lookupByText(AGV) chỉ trả duy nhất MT-013 (0 mâu thuẫn), gom đủ alias RB-05 + robot giao hàng tự hành, confusionAlertsFor trả MT-013 mức HIGH',
+  lkTextAgv.length === 1
+    && lkTextAgv[0].id === 'MT-013'
+    && !lkTextAgv[0].mauThuanVoi
+    && lkTextRobotGh.some((e) => e.id === 'MT-013')
+    && lkTextRb05Alias.some((e) => e.id === 'MT-013')
+    && alertsAgv3146[0]?.id === 'MT-013'
+    && alertsAgv3146[0]?.severity === 'HIGH'
+    && !alertsAgv3146.some((a) => a.id === 'RB-05'),
+  JSON.stringify({ lkTextAgv: lkTextAgv.map((e) => e.id), alerts: alertsAgv3146.map((a) => [a.id, a.severity]) })
+);
+const lk8709 = cp.lookupByHs('87091100');
+check(
+  'lookupByHs(87091100) trả MT-013 và PT-09 cùng phía declared (không còn RB-05 đảo chiều, không gắn mauThuanVoi oan)',
+  lk8709.some((e) => e.id === 'MT-013' && e.side === 'declared' && !e.mauThuanVoi)
+    && lk8709.some((e) => e.id === 'PT-09' && e.side === 'declared' && !e.mauThuanVoi)
+    && !lk8709.some((e) => e.id === 'RB-05'),
+  JSON.stringify(lk8709.map((e) => [e.id, e.side, e.mauThuanVoi]))
+);
+const lkQuangMauThuan = cp.lookupByText('cảm biến quang');
+const mt10MauThuan = lkQuangMauThuan.find((e) => e.id === 'MT-010');
+const mt31MauThuan = lkQuangMauThuan.find((e) => e.id === 'MT-031');
+const lkHsMauThuan = cp.lookupByHs('90262010');
+check(
+  'cơ chế phát hiện mâu thuẫn đảo chiều gắn mauThuanVoi + canhBaoMauThuanVi ở cả lookupByText (MT-010 <-> MT-031) lẫn lookupByHs (90262010)',
+  Array.isArray(mt10MauThuan?.mauThuanVoi) && mt10MauThuan.mauThuanVoi.includes('MT-031')
+    && typeof mt10MauThuan.canhBaoMauThuanVi === 'string' && mt10MauThuan.canhBaoMauThuanVi.includes('MT-031')
+    && Array.isArray(mt31MauThuan?.mauThuanVoi) && mt31MauThuan.mauThuanVoi.includes('MT-010')
+    && lkHsMauThuan.some((e) => Array.isArray(e.mauThuanVoi) && e.mauThuanVoi.length > 0 && typeof e.canhBaoMauThuanVi === 'string'),
+  JSON.stringify({
+    quang: lkQuangMauThuan.map((e) => [e.id, e.mauThuanVoi]),
+    hs902620: lkHsMauThuan.map((e) => [e.id, e.mauThuanVoi]),
+  })
+);
+
 if (failed) {
   console.log(`\n❌ ${failed} kiểm tra thất bại`);
   process.exit(1);

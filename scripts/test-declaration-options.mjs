@@ -478,5 +478,176 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   );
 }
 
+// 15. #3143: quan hệ thay thế TB-TCHQ/TB-CHQ (4967 -> 23956), tiền lệ nhóm cạnh tranh trái chiều và chặn ruiRo THAP
+{
+  const tltt = require('../lib/tien-le-thay-the.js');
+  const ktc = require('../lib/kiem-truoc-chot.js');
+  const datasetHandler = require('../api/dataset.js');
+
+  // 15a. lib/tien-le-thay-the.js: timTienLeBiThayTheoMa + thayTheCua theo year + maKey khi thiếu issuedDate
+  const biThay8709 = tltt.timTienLeBiThayTheoMa('87091100');
+  const biThayPfx = tltt.timTienLeBiThayTheoMa('8709');
+  check(
+    '#3143 timTienLeBiThayTheoMa(87091100 & 8709): tìm đúng 4967/TB-TCHQ (2024-10-14) bị 23956/TB-CHQ (2025-09-12) thay sang 87046029',
+    biThay8709.length === 1
+      && biThay8709[0].cu.soHieu === '4967/TB-TCHQ'
+      && biThay8709[0].moi.soHieu === '23956/TB-CHQ'
+      && biThay8709[0].moi.ma === '87046029'
+      && biThayPfx.some((x) => x.cu.soHieu === '4967/TB-TCHQ'),
+    JSON.stringify({ biThay8709, biThayPfx }),
+  );
+  check(
+    '#3143 thayTheCua thiếu issuedDate: khớp khi đủ year+maKey (4967/2024/87091100), không bắt nhầm 6449/2024/19011020 hay bản thiếu năm',
+    Boolean(tltt.thayTheCua({ tbTchqNumber: '4967/TB-TCHQ', year: 2024 }, tltt.danhSach(), '87091100'))
+      && !tltt.thayTheCua({ tbTchqNumber: '6449/TB-TCHQ', year: 2024 }, tltt.danhSach(), '19011020')
+      && !tltt.thayTheCua({ tbTchqNumber: '4967/TB-TCHQ' }, tltt.danhSach(), '87091100'),
+  );
+
+  // 15b. GET /api/precedents?hs=87091100 báo 4967 bị 23956 thay sang 87046029; mã sạch không bị gắn cờ
+  const prevPublic = process.env.HS_PUBLIC_READ;
+  process.env.HS_PUBLIC_READ = 'true';
+  const callPrec = async (hs) => {
+    const res = {
+      statusCode: 0,
+      body: null,
+      setHeader() { return this; },
+      getHeader() { return undefined; },
+      removeHeader() {},
+      status(c) { this.statusCode = c; return this; },
+      json(b) { this.body = b; return this; },
+    };
+    await datasetHandler({ method: 'GET', url: `/api/precedents?hs=${hs}`, query: { resource: 'precedents', hs }, headers: {} }, res);
+    return res;
+  };
+  try {
+    const r8709 = await callPrec('87091100');
+    const rClean = await callPrec('85013170');
+    check(
+      '#3143 GET /api/precedents?hs=87091100: lọc bỏ 4967/TB-TCHQ, gắn coTienLeTraiChieu=true + tienLeBiThayThe + canhBaoThayTheVi',
+      r8709.statusCode === 200
+        && r8709.body?.found === false
+        && Array.isArray(r8709.body?.items) && r8709.body.items.length === 0
+        && r8709.body?.coTienLeTraiChieu === true
+        && (r8709.body?.tienLeBiThayThe || []).some((x) => x.soHieuCu === '4967/TB-TCHQ' && x.soHieuMoi === '23956/TB-CHQ' && x.maMoi === '87046029')
+        && /4967\/TB-TCHQ/.test(r8709.body?.canhBaoThayTheVi || '')
+        && /23956\/TB-CHQ/.test(r8709.body?.canhBaoThayTheVi || ''),
+      JSON.stringify(r8709.body),
+    );
+    check(
+      '#3143 ca âm tính GET /api/precedents?hs=85013170: không gắn tienLeBiThayThe hay coTienLeTraiChieu',
+      rClean.statusCode === 200
+        && rClean.body?.found === true
+        && !('tienLeBiThayThe' in (rClean.body || {}))
+        && !('coTienLeTraiChieu' in (rClean.body || {})),
+      JSON.stringify(rClean.body && Object.keys(rClean.body)),
+    );
+  } finally {
+    if (prevPublic === undefined) delete process.env.HS_PUBLIC_READ;
+    else process.env.HS_PUBLIC_READ = prevPublic;
+  }
+
+  // 15c. Tầng 1 kiemTruocChot: mở rộng nhóm cạnh tranh bắt Vending Cart / Robot giao hàng khi AI bỏ sót 8704, không tự đôn mã khác nhóm
+  const ktcVending = ktc.kiemTruocChot({
+    topHs: '87091100',
+    hang: {
+      tenHang: 'Xe vận chuyển phục vụ giải khát trong sân gôn loại chạy điện VENDING CART hiệu LEROAD 4 bánh',
+      moTa: 'Xe vận chuyển phục vụ giải khát trong sân gôn loại chạy điện VENDING CART hiệu LEROAD 4 bánh 48V',
+    },
+    ungVien: ['87091100'],
+  });
+  const ktcRobotGh = ktc.kiemTruocChot({
+    topHs: '87091100',
+    hang: {
+      tenHang: 'Robot giao hàng tự hành Go Futher AI JUEDI3000 vận chuyển hàng hóa trong phạm vi hẹp',
+      moTa: 'Robot giao hàng tự hành Go Futher AI JUEDI3000 vận chuyển hàng hóa trong phạm vi hẹp công viên trường học nhà máy',
+    },
+    ungVien: ['87091100'],
+  });
+  check(
+    '#3143 Tầng 1 kiemTruocChot: Vending Cart và Robot giao hàng (chốt 87091100, bỏ sót 8704) bắt đúng 87046029 (22499 & 19554) và giữ chacChan=false',
+    ktcVending.coCo === true
+      && ktcVending.deXuat.some((d) => d.hs === '87046029' && d.chacChan === false && /22499\/TB-CHQ/.test(d.reason))
+      && ktcRobotGh.coCo === true
+      && ktcRobotGh.deXuat.some((d) => d.hs === '87046029' && d.chacChan === false && /19554\/CHQ-NVTHQ/.test(d.reason)),
+    JSON.stringify({ ktcVending: ktcVending.deXuat, ktcRobotGh: ktcRobotGh.deXuat }),
+  );
+
+  // 15d. Tầng 2 AGV CXS-35kg: timTienLeTraiChieuNhomCanhTranh + buildDeclarationOptions chặn ruiRo THAP và đưa 87046029 lên đầu nhóm KHAC
+  const hangAgv = {
+    tenHang: 'Xe tự hành AGV dùng pin, dạng thùng, dùng trong nhà xưởng, không có cơ cấu nâng hàng, không có buồng lái và chỗ ngồi, tốc độ tối đa 2.4 km/h, model CXS-35kg',
+    moTa: 'Xe tự hành AGV dùng pin, dạng thùng, dùng trong nhà xưởng, không có cơ cấu nâng hàng, không có buồng lái và chỗ ngồi, tốc độ tối đa 2.4 km/h, model CXS-35kg',
+  };
+  const ctAgv = ktc.timTienLeTraiChieuNhomCanhTranh('87091100', hangAgv, ['87091100', '84287000', '87168090']);
+  const tb8704 = (ctAgv.nhomCanhTranh?.[0]?.tienLe || []).map((t) => t.soHieu);
+  check(
+    '#3143 Tầng 2 timTienLeTraiChieuNhomCanhTranh(AGV CXS-35kg, 87091100): bắt 87046029 với đủ 5 thông báo 2025 và dẫn 4967 bị 23956 thay',
+    ctAgv.coTraiChieu === true
+      && ctAgv.nhomCanhTranh?.[0]?.hs === '87046029'
+      && ['19554/CHQ-NVTHQ', '23956/TB-CHQ', '22499/TB-CHQ', '25123/TB-CHQ', '25124/TB-CHQ'].every((n) => tb8704.includes(n))
+      && ctAgv.tienLeBiThay.some((b) => b.soHieuCu === '4967/TB-TCHQ' && b.soHieuMoi === '23956/TB-CHQ'),
+    JSON.stringify({ ctAgv }),
+  );
+
+  const optsAgv = buildDeclarationOptions({
+    top: { hs: '87091100', confidence: 88, reason: 'Xe vận chuyển tự hành trong nhà xưởng không lắp cơ cấu nâng' },
+    results: [
+      { hs: '87091100', confidence: 88, reason: 'Xe vận chuyển tự hành trong nhà xưởng' },
+      { hs: '87091900', confidence: null, reason: 'Loại không chạy điện cùng nhóm', source: 'engine-loop:alt' },
+      { hs: '84287000', confidence: null, reason: 'Robot xếp dỡ nhóm 8428', source: 'engine-loop:alt' },
+    ],
+    dossier: { product: { nameVi: hangAgv.tenHang, form: 'hoàn chỉnh' }, decision: 'CHOT', alternatives: [] },
+    review: { needed: false, reasons: [] },
+    ruiRoOverride: 'THAP',
+  });
+  const opt8704 = optsAgv.find((x) => x.hs === '87046029');
+  check(
+    '#3143 buildDeclarationOptions(AGV CXS-35kg): khóa ruiRo !== THAP (kể cả khi ruiRoOverride=THAP), nêu 19554 + 23956 thay 4967, và giữ 87046029 trong MAX_OPTIONS=4',
+    optsAgv[0]?.hs === '87091100'
+      && optsAgv[0].ruiRo === 'VUA'
+      && /19554\/CHQ-NVTHQ/.test(optsAgv[0].ruiRoVi || '')
+      && /23956\/TB-CHQ/.test(optsAgv[0].ruiRoVi || '')
+      && /4967\/TB-TCHQ/.test(optsAgv[0].ruiRoVi || '')
+      && Boolean(opt8704)
+      && opt8704.kind === 'KHAC'
+      && /19554\/CHQ-NVTHQ/.test(opt8704.canCuVi || '')
+      && /23956\/TB-CHQ/.test(opt8704.canCuVi || '')
+      && /nhà xưởng/.test(opt8704.dieuKienVi || '')
+      && /sân golf|công cộng/.test(opt8704.dieuKienVi || ''),
+    JSON.stringify({ o0: optsAgv[0], opt8704, all: kinds(optsAgv) }),
+  );
+
+  // 15e. alternativeOptions nhận diện kiem-truoc-chot:tien-le-canh-tranh + antiPatternWarnings khóa ruiRo !== THAP
+  const optsAltCt = buildDeclarationOptions({
+    top: { hs: '83059010', confidence: 90, reason: 'Kẹp giấy văn phòng' },
+    results: [
+      { hs: '83059010', confidence: 90, reason: 'Kẹp giấy văn phòng' },
+      { hs: '73269099', reason: 'Tiền lệ nhóm cạnh tranh giả lập', source: 'kiem-truoc-chot:tien-le-canh-tranh', tieuChiPhanBietVi: 'Tiêu chí phân biệt riêng từ tiền lệ cạnh tranh.' },
+    ],
+    dossier: { product: { nameVi: 'Kẹp giấy văn phòng bằng thép', form: 'hoàn chỉnh' }, decision: 'CHOT', alternatives: [] },
+    antiPatternWarnings: [{ id: 'TIEN_LE_NHOM_CANH_TRANH_TRAI_CHIEU', description: 'Có tiền lệ trái chiều' }],
+  });
+  const oAltCt = optsAltCt.find((x) => x.hs === '73269099');
+  check(
+    '#3143 alternativeOptions + antiPatternWarnings: nhận nhãn tiền lệ nhóm cạnh tranh trái chiều, truyền tieuChiPhanBietVi và chặn ruiRo THAP',
+    optsAltCt[0]?.ruiRo === 'VUA'
+      && Boolean(oAltCt)
+      && /tiền lệ nhóm cạnh tranh trái chiều/.test(oAltCt.canCuVi || '')
+      && oAltCt.dieuKienVi === 'Tiêu chí phân biệt riêng từ tiền lệ cạnh tranh.',
+    JSON.stringify({ o0: optsAltCt[0], oAltCt }),
+  );
+
+  // 15f. Ca âm tính: không báo oan khi đã chọn 87046029, hoặc hàng không liên quan trong mã 85177999, hoặc kẹp giấy 83059010
+  const ctAgvDaDung = ktc.timTienLeTraiChieuNhomCanhTranh('87046029', hangAgv, ['87046029', '87091100']);
+  const ct8517LacDe = ktc.timTienLeTraiChieuNhomCanhTranh('85177999', { tenHang: 'Vỏ hộp chia tín hiệu ăng ten trạm gốc', moTa: 'Vỏ hộp chia tín hiệu ăng ten trạm gốc mạng di động' }, ['85177999']);
+  const ctKepGiay = ktc.timTienLeTraiChieuNhomCanhTranh('83059010', { tenHang: 'Kẹp giấy văn phòng bằng thép', moTa: 'Kẹp giấy văn phòng bằng thép dài 28mm' }, ['83059010']);
+  check(
+    '#3143 ca âm tính chống báo oan: đã chọn 87046029, hàng lạc đề dưới 85177999 (có TB thay thế khung điện thoại), và kẹp giấy 83059010 đều trả coTraiChieu=false',
+    ctAgvDaDung.coTraiChieu === false
+      && ct8517LacDe.coTraiChieu === false
+      && ctKepGiay.coTraiChieu === false,
+    JSON.stringify({ ctAgvDaDung, ct8517LacDe, ctKepGiay }),
+  );
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);
