@@ -9,6 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { createRequire } from 'node:module';
@@ -27,6 +28,7 @@ const {
 } = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
 const {
   hieuHangBuoc0,
+  timMucTuDienBuoc0,
   datLaiBoNhoDemBuoc0,
   TRANG_THAI_BAN_CHAT_B0,
 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
@@ -662,6 +664,31 @@ async function main() {
     false,
     '7g-5: ANH_XA_KHOA_EVIDENCE không được tra nhầm khóa Object.prototype'
   );
+  passed += 1;
+
+  // 7h. Danh từ chính (#3228): cụm từ điển ở vế bổ ngữ thì không được nhận là món hàng.
+  for (const t of ['硫酸泵', '丙酮桶', '甲苯检测仪', '电源适配器外壳', '蓝牙耳机保护套', 'Hộp đựng tai nghe bluetooth', 'Vỏ bọc củ sạc điện thoại']) {
+    assert.equal(timMucTuDienBuoc0(t), null, `7h: "${t}" là món khác, không được nhận theo cụm bổ ngữ`);
+  }
+  for (const t of ['电磁流量计 管道式', '蓝牙耳机套装', '硫酸 桶装', 'Dây cáp sạc điện thoại']) {
+    assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
+  }
+  // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
+  const dem = { am: [0, 0], duong: [0, 0] };
+  for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
+    for (const d of fs.readFileSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien', f), 'utf8').split('\n').filter(Boolean)) {
+      const muc = JSON.parse(d);
+      for (const cum of muc.cumGoc || []) {
+        const han = /\p{Script=Han}/u.test(cum);
+        for (const [loai, ds] of [['am', han ? [`${cum}外壳`, `${cum}收纳盒`] : [`Vỏ ${cum}`, `Hộp đựng ${cum}`]], ['duong', han ? [cum, `2026新款${cum}批发`] : [cum, `${cum} hàng mới`]]]) {
+          for (const t of ds) { dem[loai][0] += 1; if (timMucTuDienBuoc0(t)?.muc.id === muc.id) dem[loai][1] += 1; }
+        }
+      }
+    }
+  }
+  console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}`);
+  assert.ok(dem.am[1] / dem.am[0] <= 0.03, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 3 phần trăm');
+  assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
   passed += 1;
 
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;
