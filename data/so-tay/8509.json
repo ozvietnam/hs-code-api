@@ -214,7 +214,67 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "850940",
+      "thuTu": 1,
+      "dieuKien": "Máy nghiền và trộn thức ăn; máy ép quả hoặc rau",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy nghiền và trộn thức ăn",
+        "máy ép quả hoặc rau"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "máy nghiền",
+        "trộn thức ăn",
+        "máy ép quả"
+      ],
+      "tienLe": [
+        {
+          "so": "5676/TCHQ-TXNK",
+          "ma": "85094000"
+        }
+      ],
+      "nguon": "tax.85094000",
+      "trich": "85094000 - Máy nghiền và trộn thức ăn; máy ép quả hoặc rau",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850990",
+      "thuTu": 2,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
+      "donVi": null,
+      "nguon": "tieuDe.850990",
+      "trich": "850990 Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850980",
+      "thuTu": 3,
+      "phanConLai": true,
+      "tienLe": [
+        {
+          "so": "1713/TCHQ-TXNK",
+          "ma": "85098090"
+        },
+        {
+          "so": "372/TB-TCHQ",
+          "ma": "85098090"
+        },
+        {
+          "so": "4198/TCHQ-TXNK",
+          "ma": "85098090"
+        }
+      ],
+      "nguon": "tieuDe.850980",
+      "trich": "850980 Thiết bị khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85094000",
@@ -438,6 +498,8 @@
     "tax.85098090",
     "tax.85099010",
     "tax.85099090",
+    "tieuDe.850980",
+    "tieuDe.850990",
     "wco-op.850980.1"
   ],
   "phienBan": "HS2022",
@@ -449,8 +511,8 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 34,
-    "dat": 34,
+    "tong": 37,
+    "dat": 37,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -461,6 +523,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 3,
+      "soPhanNhom": 3,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false
