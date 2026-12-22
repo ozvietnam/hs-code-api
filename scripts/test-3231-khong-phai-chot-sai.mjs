@@ -132,6 +132,14 @@ check('4c. Khoa P1 RE_PHU_TRUC_TIEP: khong tran tu ghep ("khong gi", "khong khi"
   assert.equal(DTL.khopMenhDe('đã hoặc chưa gia công tấm mạch in', 'tấm mạch in'), 'KHANG_DINH');
 });
 
+check('4d. Tach phu dinh danh tinh (14 tu) va thuoc tinh (3 tu): khong co X dung cho/bang Y -> KHANG_DINH', () => {
+  assert.equal(DK.khopCumTrongChu('Xe đẩy bằng thép không có bánh xe dùng cho nhà hàng', 'nhà hàng')?.trangThai, 'KHANG_DINH');
+  assert.equal(DK.khopCumTrongChu('Máy bơm không có động cơ dùng cho tàu thuỷ', 'tàu thuỷ')?.trangThai, 'KHANG_DINH');
+  assert.equal(DK.khopCumTrongChu('Hộp nhựa không có nắp dùng để đựng thực phẩm', 'thực phẩm')?.trangThai, 'KHANG_DINH');
+  assert.equal(DK.khopCumTrongChu('Ghế không có tay vịn khung bằng gỗ', 'gỗ')?.trangThai, 'KHANG_DINH');
+  assert.equal(DK.khopCumTrongChu('Túi không có khoá kéo mặt ngoài bằng da thuộc', 'da thuộc')?.trangThai, 'KHANG_DINH');
+});
+
 check('5a. docTraLoiBoSung doc khoa 7 so la_8515902 tu cau tra loi dai va lan truyen xuong 85159021/85159029', () => {
   const tenHang = 'Bép hàn bằng đồng đỏ | Bổ sung: Không phải bộ phận máy hàn linh kiện trên tấm mạch in.';
   const res = DTL.docTraLoiBoSung({ tenHang, top6: '851590' });
