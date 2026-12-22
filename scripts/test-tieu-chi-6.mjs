@@ -1298,6 +1298,7 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
     8441: [ten('844110', ['Máy cắt xén'], 'Máy cắt xén các loại')],
     8461: [ten('846150', ['Máy cưa', 'máy cắt đứt'], 'Máy cưa hoặc máy cắt đứt')],
     8477: [ten('847720', ['Máy đùn'], 'Máy đùn')],
+    8522: [ten('852210', ['Cụm đầu đọc - ghi'], 'Cụm đầu đọc-ghi')],
   };
   const dx = (h4, t) => (DS[h4] ? G6.diXuong6(h4, DS[h4], t) : (() => { const x = di(h4, t); return { hs6: x.chot, ungVien: x.ungVien, loai: x.loai.map((l) => l.hs6) }; })());
 
@@ -1308,7 +1309,7 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
     ['8412', 'Cánh động cơ phản lực', '841210'], ['8414', 'Phớt bơm chân không', '841410'], ['8424', 'Vòi bình dập lửa', '842410'], ['8424', 'Cò súng phun', '842420'],
     ['8471', 'Quạt bộ xử lý máy tính', '847150'], ['8482', 'Vỏ ổ bi', '848210'], ['8482', '[1#&]Phớt ổ bi 3 pha', '848210'], ['8483', 'Cao su khớp nối trục', '848360'],
     ['8513', 'Kính đèn pin', '851310'], ['8516', 'Cửa lò vi sóng', '851650'], ['8516', 'Bộ hẹn giờ lò vi sóng', '851650'], ['8518', 'Dây micro', '851810'],
-    ['8536', 'Vỏ cầu chì', '853610'], ['8536', 'Vỏ cầu chì 2 cực, hàng mới', '853610'], ['8544', 'Kẹp cáp đồng trục', '854420'],
+    ['8536', 'Vỏ cầu chì', '853610'], ['8536', 'Vỏ cầu chì 2 cực, hàng mới', '853610'], ['8544', 'Kẹp cáp đồng trục', '854420'], ['8522', 'Vỏ cụm đầu đọc - ghi', '852210'],
   ];
   const chotNham = BO_PHAN.map(([h4, t, mon]) => [h4, t, mon, dx(h4, t)]).filter(([, , mon, r]) => r.hs6 || !r.ungVien.includes(mon) || (r.loai || []).includes(mon));
   kiem(`#3228 ${BO_PHAN.length} tên bộ phận không có chữ "của": hỏi thêm, không chốt thành món, không loại món`, chotNham.length === 0, JSON.stringify(chotNham.map((x) => [x[1], x[3].hs6])));
@@ -1318,7 +1319,7 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
     ['8441', 'Máy cắt xén giấy', '844110'], ['8461', '1 bộ máy cưa vòng', '846150'], ['8482', 'Ổ bi', '848210'], ['8482', 'Ổ đũa côn model ABC-123', '848220'], ['8516', 'Lò vi sóng', '851650'],
     ['8536', 'Khối cầu chì, loại sử dụng cho xe có động cơ', '853610'], ['8518', 'bo micro khong day', '851810'], ['3208', 'Sơn polyme acrylic', '320820'],
     ['3208', 'Từ polyme acrylic hoặc polyme vinyl', '320820'], ['8708', 'Các bộ phận và phụ kiện khác Vô lăng, trụ lái dùng cho xe thuộc nhóm 87.03', '870894'],
-    ['8542', 'Mạch điện tử tích hợp Bộ nhớ', '854232'], ['9404', 'Khung đệm', '940410'],
+    ['8542', 'Mạch điện tử tích hợp Bộ nhớ', '854232'], ['9404', 'Khung đệm', '940410'], ['8522', 'Cụm đầu đọc - ghi', '852210'],
   ];
   const mat = MON.map(([h4, t, dung]) => [t, dung, dx(h4, t).hs6]).filter(([, dung, co]) => co !== dung);
   kiem(`#3228 ${MON.length} tên đúng món (có chữ dẫn, có đuôi, có vật liệu đứng sau): vẫn chốt như trước`, mat.length === 0, JSON.stringify(mat));
