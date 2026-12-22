@@ -299,6 +299,47 @@ try {
       !('nameZh' in r2844),
       r2844.nameZh,
     );
+    const r0407Def = buildTaxLookup('04072100', { origin: 'CN' });
+    const r0407Gon = buildTaxLookup('04072100', { origin: 'CN', gon: true });
+    const ac0407Def = (r0407Def.fta?.danhSach || []).find((f) => f.fta === 'acfta');
+    const ac0407Gon = (r0407Gon.fta?.danhSach || []).find((f) => f.fta === 'acfta');
+    check(
+      'tax 04072100 giữ tenVi, canCu, higherThanMfn=true và noteVi ở cả fta.totNhat và fta.danhSach (mặc định + gon=1)',
+      Boolean(r0407Def.fta?.totNhat?.tenVi)
+        && Boolean(r0407Def.fta?.totNhat?.canCu?.vanBan)
+        && r0407Def.fta?.totNhat?.higherThanMfn === true
+        && typeof r0407Def.fta?.totNhat?.noteVi === 'string'
+        && r0407Def.fta.totNhat.noteVi.includes('CAO HƠN MFN')
+        && ac0407Def?.higherThanMfn === true
+        && typeof ac0407Def?.noteVi === 'string'
+        && ac0407Def.noteVi.includes('CAO HƠN MFN')
+        && r0407Gon.fta?.totNhat?.higherThanMfn === true
+        && typeof r0407Gon.fta?.totNhat?.noteVi === 'string'
+        && ac0407Gon?.higherThanMfn === true
+        && typeof ac0407Gon?.noteVi === 'string',
+      { totDef: r0407Def.fta?.totNhat, totGon: r0407Gon.fta?.totNhat, acDef: ac0407Def, acGon: ac0407Gon },
+    );
+    const r0307Def = buildTaxLookup('03072940', { origin: 'CN' });
+    const r0307Gon = buildTaxLookup('03072940', { origin: 'CN', gon: true });
+    const rcep0307Def = (r0307Def.fta?.danhSach || []).find((f) => f.needsReview === true);
+    const rcep0307Gon = (r0307Gon.fta?.danhSach || []).find((f) => f.needsReview === true);
+    check(
+      'tax 03072940 giữ needsReview=true và noteVi trong fta.danhSach (mặc định + gon=1)',
+      Boolean(rcep0307Def) && typeof rcep0307Def.noteVi === 'string' && Boolean(rcep0307Gon) && typeof rcep0307Gon.noteVi === 'string',
+      { rcep0307Def, rcep0307Gon },
+    );
+    const r8504Def = buildTaxLookup('85044011', { origin: 'CN' });
+    const r8504Gon = buildTaxLookup('85044011', { origin: 'CN', gon: true });
+    check(
+      'tax 85044011 dòng FTA thường vẫn bỏ noteVi (tránh phình payload)',
+      r8504Def.fta?.totNhat?.noteVi === undefined
+        && Boolean(r8504Def.fta?.totNhat?.tenVi)
+        && Boolean(r8504Def.fta?.totNhat?.canCu?.vanBan)
+        && (r8504Def.fta?.danhSach || []).every((f) => !f.higherThanMfn && !f.needsReview ? f.noteVi === undefined : true)
+        && r8504Gon.fta?.totNhat?.noteVi === undefined
+        && (r8504Gon.fta?.danhSach || []).every((f) => !f.higherThanMfn && !f.needsReview ? f.noteVi === undefined : true),
+      { totDef: r8504Def.fta?.totNhat, dsDef: r8504Def.fta?.danhSach },
+    );
     for (const hsB of ['84713020', '17011200']) {
       const lenGon = JSON.stringify(buildTaxLookup(hsB, { origin: 'CN', gon: true })).length;
       check(

@@ -22,7 +22,7 @@
       "when": "Đã có mã HS 8 số — ERP cần điền thuế suất, đơn vị tính, và biết hàng có cần giấy phép/kiểm tra chuyên ngành không.",
       "request": "curl \"https://hs-kb.uythacnhapkhau.com/api/tax?hs=84137090\"",
       "response": "{\n  \"found\": true,\n  \"hsCode\": \"84137090\",\n  \"nameVi\": \"Bơm chất lỏng khác, loại khác\",\n  \"unitVi\": \"cái\",\n  \"taxNkMfn\": 10,\n  \"taxNkAcfta\": 0,\n  \"taxVat\": 10,\n  \"hasPolicyWarning\": true,\n  \"warnings\": [\"Cần chứng nhận hợp quy trước khi thông quan\"]\n}",
-      "tip": "Không cần token. `taxVat` dạng \"A/B\": A là mức ĐANG áp dụng. `vatReduction.eligible === false` nghĩa là mã thuộc phụ lục loại trừ NĐ 174/2025 — vẫn phải khai mức cao, khai 8% sẽ bị truy thu. Trả kèm `legalDocs[]` khử trùng theo số hiệu; thêm `?gon=1` cho bản rút gọn <= 6.000 ký tự."
+      "tip": "Không cần token. `taxVat` dạng \"A/B\": A là mức ĐANG áp dụng. `vatReduction.eligible === false` nghĩa là mã thuộc phụ lục loại trừ NĐ 174/2025 — vẫn phải khai mức cao, khai 8% sẽ bị truy thu. Trả kèm `legalDocs[]` khử trùng theo số hiệu; thêm `?gon=1` cho bản rút gọn thường khoảng 4.000 ký tự."
     },
     {
       "id": "search",

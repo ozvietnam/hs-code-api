@@ -888,7 +888,8 @@
                               "TAM_NGUNG_HIEU_LUC",
                               "CHUA_CO_HIEU_LUC",
                               "CHUA_XAC_MINH"
-                            ]
+                            ],
+                            "description": "Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC)."
                           },
                           "effectiveFrom": {
                             "type": "string",

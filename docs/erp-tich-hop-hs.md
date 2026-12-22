@@ -160,7 +160,7 @@ trả thêm `policyBasisReview`:
   Dòng phụ lục giống nhau về nghĩa vụ và điều kiện được **gộp** (`soDong`, `moTaMau`).
   `loaiTacDong: CAT_GIAM_KIEM_TRA` là danh mục hàng **đã được bỏ** kiểm tra (vd 765/QĐ-BCT) — **không** hiện như
   nghĩa vụ; danh mục cấm "đã qua sử dụng" luôn kèm `dieuKien`, ERP phải hiện điều kiện, không báo cấm cho hàng mới.
-- `policyBasisStatus`: bí danh phẳng của `policyBasisReview.status` (`OUTDATED_BASIS` | `NEEDS_REVIEW`). Thêm `?gon=1` để nhận bản rút gọn <= 6.000 ký tự.
+- `policyBasisStatus`: bí danh phẳng của `policyBasisReview.status` (`OUTDATED_BASIS` | `NEEDS_REVIEW`). Thêm `?gon=1` để nhận bản rút gọn thường khoảng 4.000 ký tự; ở `?gon=1`, khi một mã có trên 8 văn bản (`legalDocs.length > 8`) thì dòng không có `status` nghĩa là còn hiệu lực (`CON_HIEU_LUC`).
 
 ## 4. Gửi lại mã đã sửa — `/api/feedback`
 

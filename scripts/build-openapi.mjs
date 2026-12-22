@@ -304,7 +304,11 @@ const TAX_RESPONSE = {
       description: 'Bảng văn bản pháp luật liên quan đã khử trùng mỗi văn bản một dòng (tên, hiệu lực, văn bản thay thế, bãi bỏ một phần, bộ quản lý, đường dẫn tra cứu).',
       items: { type: 'object', properties: {
         code: str('Số hiệu văn bản chuẩn'), titleVi: str('Tên văn bản'),
-        status: { type: 'string', enum: ['CON_HIEU_LUC', 'HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC', 'CHUA_CO_HIEU_LUC', 'CHUA_XAC_MINH'] },
+        status: {
+          type: 'string',
+          enum: ['CON_HIEU_LUC', 'HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC', 'CHUA_CO_HIEU_LUC', 'CHUA_XAC_MINH'],
+          description: 'Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC).',
+        },
         effectiveFrom: str('Ngày có hiệu lực'), expiredFrom: str('Ngày hết hiệu lực'),
         replacedBy: { type: 'array', items: { type: 'string' } },
         partialRepeals: { type: 'array', items: { type: 'object' } },
