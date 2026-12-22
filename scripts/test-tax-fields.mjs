@@ -239,6 +239,25 @@ try {
     const docKeys = (rGon._j.legalDocs || []).map((d) => normalizeDocCode(d.code) || d.code.toUpperCase());
     check('#3086 tax 85365099 gon=1: legalDocs khử trùng đúng 1 lần theo số hiệu chuẩn hóa và giữ đủ trường thuế/chính sách Lễ tân', docKeys.length > 0 && new Set(docKeys).size === docKeys.length && rGon._j.taxNkPreferential === rDef._j.taxNkPreferential && rGon._j.acfta?.forOrigin?.eligible === rDef._j.acfta?.forOrigin?.eligible && rGon._j.fta?.totNhat?.rate === rDef._j.fta?.totNhat?.rate && Boolean(rGon._j.canCu?.mfn) && (rGon._j.policyLines || []).every((l, i) => l.text === rDef._j.policyLines[i].text));
 
+    // Lễ tân (zalo-bot packs/hs/can-cu.js, ma-tham-khao.js, render.js) đọc 4 trường này ở bản đầy đủ: bản gọn phải giữ.
+    const gj = rGon._j;
+    check('gon=1 giữ trường Lễ tân in cho khách: canCuChiTiet (ngày hiệu lực), siblingHsCodes, policyBasisStatus, tableVerified=false',
+      JSON.stringify(gj.canCuChiTiet) === JSON.stringify(rDef._j.canCuChiTiet) && Boolean(gj.canCuChiTiet?.mfn?.hieuLuc)
+      && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
+      && gj.policyBasisStatus === rDef._j.policyBasisReview?.status && gj.policyBasisStatus === 'OUTDATED_BASIS'
+      && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
+      && (gj.hsListings || []).some((l) => l.tableVerified === false),
+      { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus });
+    // CA NGƯỢC: mã không có anh em / không có rà căn cứ → bản gọn không bịa trường rỗng.
+    const maKhongAnhEm = Object.values(taxData).map((r) => r.hs).find((hs) => {
+      const d = buildTaxLookup(hs, { origin: 'CN' });
+      return d?.found && !(d.siblingHsCodes || []).length && !d.policyBasisReview?.status && !(d.hsListings || []).some((l) => l.table?.verified === false);
+    });
+    const gKhong = maKhongAnhEm ? buildTaxLookup(maKhongAnhEm, { origin: 'CN', gon: true }) : null;
+    check('CA NGƯỢC gon=1: mã không có anh em / rà căn cứ / bảng chưa đối chiếu thì không sinh siblingHsCodes, policyBasisStatus, tableVerified',
+      Boolean(gKhong) && gKhong.siblingHsCodes === undefined && gKhong.policyBasisStatus === undefined && !(gKhong.hsListings || []).some((l) => 'tableVerified' in l),
+      { maKhongAnhEm });
+
     // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
     const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
     check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
@@ -439,6 +458,15 @@ try {
       return okChac && okStatus && okNext && okAi;
     });
     check(`#3086 classify hợp đồng laMaChac khớp trên tất cả ${mauList.length} mẫu docs/hop-dong/mau/ket-qua-phan-loai.json`, mauList.length >= 10 && allMatch);
+
+    // Lễ tân đọc candidates.headings + candidates.precedentCodes[{hs, ozCount}] để nêu "mã tham khảo" khi chưa chốt.
+    const giaCandidates = { status: 'REVIEW', results: [], candidates: { headings: ['6404', { code4: '6402', tenVi: 'x' }], precedentCodes: [{ hs: '64041990', ozCount: 12, tenHang: 'giày', moTaKhac: 'y' }, { tenHang: 'không mã' }] } };
+    const gCand = mapClassifyPayloadGon(giaCandidates);
+    check('gon classify giữ candidates cho Lễ tân: headings là chuỗi, precedentCodes chỉ còn { hs, ozCount }',
+      JSON.stringify(gCand.candidates) === JSON.stringify({ headings: ['6404', '6402'], precedentCodes: [{ hs: '64041990', ozCount: 12 }] }), gCand.candidates);
+    check('CA NGƯỢC gon classify: candidates rỗng thì không sinh khối candidates',
+      mapClassifyPayloadGon({ status: 'NEED_FACTS', candidates: { headings: [], precedentCodes: [] } }).candidates === undefined
+      && mapClassifyPayloadGon({ status: 'NEED_FACTS' }).candidates === undefined);
 
     // Lượt công khai classify gon=1 KHÔNG có usage; query ?compact= rỗng fallback sang body.compact=true
     const rClsPubGon = mkRes();
