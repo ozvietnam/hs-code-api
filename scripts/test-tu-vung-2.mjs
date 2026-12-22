@@ -2015,5 +2015,27 @@ check('vietCum đơn vị @1 KHÔNG đổi ("CS: 75000W" — không cách)', T.v
   }
 }
 
+// ── Đệm reDonVi theo (tv, heDonVi): không rò giữa bản tv khác nhau, giữ nguyên ngữ nghĩa và nhanh ──────────
+{
+  const tv1 = T.taiTuVung();
+  const kCongSuat = T.layKhoa('congSuat');
+  const p1 = T.reDonVi(kCongSuat, tv1);
+  const p2 = T.reDonVi(kCongSuat, tv1);
+  check('reDonVi trả chuỗi giống hệt giữa các lần gọi cùng tv', p1 === p2 && p1.length > 0);
+  const tv2 = { ...tv1, bietDanhDonVi: { ...tv1.bietDanhDonVi, megawattCustom: 'W' } };
+  const pTv2 = T.reDonVi(kCongSuat, tv2);
+  check('reDonVi không nhiễm đệm chéo giữa hai đối tượng tv khác nhau', pTv2.includes('megawattCustom') && !p1.includes('megawattCustom'));
+  const tCache0 = process.hrtime.bigint();
+  for (let i = 0; i < 10000; i++) T.reDonVi(kCongSuat, tv1);
+  const msCache = Number(process.hrtime.bigint() - tCache0) / 1e6;
+  check(`10.000 lượt reDonVi(congSuat) từ đệm < 50 ms (${msCache.toFixed(2)} ms)`, msCache < 50, msCache);
+  check('docGiaTri giữ nguyên với W/l/tonnes/bars và chặn 5 MW',
+    T.docGiaTri('congSuat', 'động cơ 500 W').chuan === undefined
+    && T.docGiaTri('congSuat', 'động cơ 500 W').giaTri === 500
+    && T.docGiaTri('congSuat', 'máy phát 5 MW').trangThai === 'CHUA_BIET'
+    && T.docGiaTri('dungTich', 'capacity exceeding 300l').giaTri === 300
+    && T.docGiaTri('khoiLuongToanBo', 'gvw not exceeding 5 tonnes').giaTri === 5000);
+}
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

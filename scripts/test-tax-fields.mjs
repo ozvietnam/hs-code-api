@@ -664,6 +664,159 @@ try {
         && !(rTaxNew._j?.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18'),
       rTaxNew._j?.usedMachineryPolicy,
     );
+
+    // #3226: /api/policy-procedures hỗ trợ ?gon=1|compact=1 và bảo toàn byte-identical khi tắt
+    const rProc8414Full = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84145199' }, headers: {} }, rProc8414Full);
+    const rProc8414Gon0 = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84145199', compact: '0', gon: '1' }, headers: {} }, rProc8414Gon0);
+    const rProc8414Gon1 = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84145199', gon: '1' }, headers: {} }, rProc8414Gon1);
+    const rProcCodeGon = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', code: 'may-moc-da-qua-su-dung', compact: '1' }, headers: {} }, rProcCodeGon);
+    const rProcListGon = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', gon: '1' }, headers: {} }, rProcListGon);
+
+    const rProcChatLuong = mkRes();
+    await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', code: 'chat-luong', gon: '1' }, headers: {} }, rProcChatLuong);
+
+    const len8414Full = JSON.stringify(rProc8414Full._j).length;
+    const len8414Gon = JSON.stringify(rProc8414Gon1._j).length;
+    const lenListGon = JSON.stringify(rProcListGon._j).length;
+    const cl8414 = (rProc8414Gon1._j?.procedures || []).find((p) => p.code === 'chat-luong');
+    check(
+      `#3226 /api/policy-procedures?hs=84145199&gon=1: rút gọn (${len8414Full} -> ${len8414Gon} <= 5.200), giữ exemptions + legalBasis đầy đủ + notes và ?compact=0&gon=1 khớp từng byte mặc định`,
+      rProc8414Full._s === 200
+        && JSON.stringify(rProc8414Gon0._j) === JSON.stringify(rProc8414Full._j)
+        && rProc8414Gon1._s === 200
+        && rProc8414Gon1._j?.gon === true
+        && rProc8414Gon1._j?.conditional === true
+        && Array.isArray(rProc8414Gon1._j?.legalBasis)
+        && rProc8414Gon1._j.legalBasis.length > 0
+        && Array.isArray(cl8414?.exemptions) && cl8414.exemptions.length === 3
+        && cl8414.exemptions.some((e) => e.includes('Rủi ro thấp'))
+        && cl8414.exemptions.some((e) => e.includes('Rủi ro trung bình'))
+        && /TT 125\/2026\/TT-BCA/.test(String(cl8414?.legalBasis || ''))
+        && /132\/2008\/NĐ-CP/.test(String(cl8414?.legalBasis || ''))
+        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(cl8414?.notes || ''))
+        && len8414Gon <= 5200
+        && typeof rProc8414Gon1._j?.chiTietDayDu === 'string'
+        && rProc8414Gon1._j.chiTietDayDu.includes('hs=84145199')
+        && rProcCodeGon._s === 200
+        && rProcCodeGon._j?.gon === true
+        && JSON.stringify(rProcCodeGon._j).length <= 3000
+        && rProcChatLuong._s === 200
+        && Array.isArray(rProcChatLuong._j?.exemptions) && rProcChatLuong._j.exemptions.length === 3
+        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(rProcChatLuong._j?.notes || ''))
+        && /132\/2008\/NĐ-CP/.test(String(rProcChatLuong._j?.legalBasis || ''))
+        && rProcListGon._s === 200
+        && rProcListGon._j?.gon === true
+        && rProcListGon._j?.total === 14
+        && lenListGon <= 4500,
+      { len8414Full, len8414Gon, clLegalLen: cl8414?.legalBasis?.length, clExemptions: cl8414?.exemptions?.length, codeLen: JSON.stringify(rProcCodeGon._j).length, lenListGon },
+    );
+  }
+
+  // ── 7. #3219: bản gọn giữ warningVi cặp nhầm, tách docCodesThayThe + partialRepeals, gắn chuaDoiChieu (L6) ──
+  {
+    const gSearchConf = mapSearchPayloadGon({
+      keyword: 'pcb trong',
+      total: 1,
+      results: [{ hsCode: '85340010', nameVi: 'Mạch in', relatedHsCodes: [] }],
+      confusionAlerts: [
+        {
+          id: 'BM-01',
+          nameVi: 'PCB trống vs PCBA',
+          correctHs: ['85340010'],
+          declaredHs: ['85423100'],
+          essenceTestVi: 'Mạch in CHƯA GẮN linh kiện (8534) hay mạch tích hợp (8542)',
+          warningVi: 'Khai 8542 hoặc 8537 cho PCB trống → rủi ro ấn định mã 8534',
+        },
+        {
+          id: 'BM-DUP',
+          nameVi: 'Trung cảnh báo',
+          essenceTestVi: 'Cùng nội dung phân biệt',
+          warningVi: 'Cùng nội dung phân biệt',
+        },
+        {
+          id: 'BM-NO-ESS',
+          nameVi: 'Chỉ warningVi',
+          warningVi: 'X'.repeat(210),
+        },
+      ],
+    });
+    const a0 = gSearchConf.confusionAlerts[0];
+    const a1 = gSearchConf.confusionAlerts[1];
+    const a2 = gSearchConf.confusionAlerts[2];
+    check(
+      '#3219 mapSearchPayloadGon: giữ warningVi khi có essenceTestVi, bỏ nếu trùng nguyên văn, giữ nguyên khi không có essenceTestVi',
+      Boolean(a0?.essenceTestVi)
+        && a0?.warningVi === 'Khai 8542 hoặc 8537 cho PCB trống → rủi ro ấn định mã 8534'
+        && a1?.essenceTestVi === 'Cùng nội dung phân biệt'
+        && a1?.warningVi === undefined
+        && a2?.warningVi === 'X'.repeat(210),
+      gSearchConf.confusionAlerts,
+    );
+
+    const g6404 = buildTaxLookup('64041990', { origin: 'CN', gon: true });
+    const pl012021 = (g6404.policyLines || []).find((l) => l.rule === 'CS_VB_HET_HIEU_LUC');
+    const doc012021 = (g6404.legalDocs || []).find((d) => d.code === '01/2021/TT-BLĐTBXH');
+    check(
+      '#3219 policyLines 64041990: tách docCodes=[01/2021/TT-BLĐTBXH] và docCodesThayThe=[16/2026/TT-BNV]; legalDocs bản hết toàn bộ vẫn giữ replacedBy',
+      Boolean(pl012021)
+        && Array.isArray(pl012021.docCodes)
+        && pl012021.docCodes.includes('01/2021/TT-BLĐTBXH')
+        && !pl012021.docCodes.includes('16/2026/TT-BNV')
+        && JSON.stringify(pl012021.docCodesThayThe) === JSON.stringify(['16/2026/TT-BNV'])
+        && JSON.stringify(doc012021?.replacedBy) === JSON.stringify(['16/2026/TT-BNV'])
+        && doc012021?.partialRepeals === undefined,
+      { pl012021, doc012021 },
+    );
+
+    const g8536 = buildTaxLookup('85365099', { origin: 'CN', gon: true });
+    const plThay = (g8536.policyLines || []).find((l) => l.rule === 'CS_CAN_CU_DA_THAY');
+    const plBorder = (g8536.policyLines || []).find((l) => l.rule === 'BORDER_RESIDENT_LIST');
+    const doc1182 = (g8536.legalDocs || []).find((d) => d.code === '1182/QĐ-BCT');
+    const doc33 = (g8536.legalDocs || []).find((d) => d.code === '33/2026/TT-BCT');
+    check(
+      '#3219 policyLines & legalDocs 85365099: tách docCodes=[1182/QĐ-BCT] khỏi docCodesThayThe=[33/2026/TT-BCT]; 1182/QĐ-BCT tách partialRepeals và không gắn sai replacedBy toàn bộ',
+      Boolean(plThay)
+        && (plThay.docCodes || []).includes('1182/QĐ-BCT')
+        && !(plThay.docCodes || []).includes('33/2026/TT-BCT')
+        && JSON.stringify(plThay.docCodesThayThe) === JSON.stringify(['33/2026/TT-BCT'])
+        && plBorder?.docCodesThayThe === undefined
+        && doc1182?.status === 'HET_HIEU_LUC_MOT_PHAN'
+        && doc1182?.replacedBy === undefined
+        && Array.isArray(doc1182?.partialRepeals)
+        && doc1182.partialRepeals.some((p) => p.code === '28/2026/TT-BCT' && p.relation === 'bai_bo' && /Phụ lục 2/i.test(p.scopeVi || ''))
+        && doc1182.partialRepeals.some((p) => p.code === '1725/QĐ-BCT' && p.relation === 'thay_the' && /Phụ lục II/i.test(p.scopeVi || ''))
+        && doc33?.partialRepeals === undefined,
+      { plThay, doc1182 },
+    );
+
+    const g8415 = buildTaxLookup('84151090', { origin: 'CN', gon: true });
+    const pl31 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('31/2026/QĐ-TTg'));
+    const pl48 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('48/2026/TT-BCT'));
+    const plUsed = (g6404.policyLines || []).find((l) => l.rule === 'USED_GOODS_ONLY');
+    check(
+      '#3219 policyLines 84151090 (L6): gắn chuaDoiChieu=true khi table.verified=false (31/2026/QĐ-TTg), không gắn khi đã xác minh (48/2026/TT-BCT) hay dòng cs thường',
+      pl31?.chuaDoiChieu === true && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
+      { pl31, pl48, plUsed },
+    );
+
+    // Kiểm tải ReDoS (~40.000 từ lặp trong text chính sách) < 2000ms
+    const t0 = Date.now();
+    const gReDoS = mapTaxPayloadGon({
+      found: true,
+      hsCode: '85365099',
+      policyLines: [{ text: `${'01/2021/TT-BLĐTBXH đã hết hiệu lực, '.repeat(2000)} thay bởi ${'16/2026/TT-BNV '.repeat(2000)}`, level: 'INFO', rule: 'CS_VB_HET_HIEU_LUC' }],
+    });
+    const redosMs = Date.now() - t0;
+    check(
+      `#3219 ReDoS: mapTaxPayloadGon trên ~40.000 từ xong dưới 2.000 ms (đo ${redosMs}ms)`,
+      redosMs < 2000 && gReDoS?.gon === true && (gReDoS.policyLines?.[0]?.docCodesThayThe || []).includes('16/2026/TT-BNV'),
+      { redosMs, line: gReDoS?.policyLines?.[0] },
+    );
   }
 } finally {
   llmTier.callLLMJson = origCallLLMJson;

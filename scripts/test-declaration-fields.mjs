@@ -418,5 +418,28 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   );
 }
 
+// 6. #2956 M1: missingStructured không đòi dimensions khi đã có attrs.kichThuoc / thongSo.kichThuoc / dimensions hợp lệ; vẫn đòi khi thiếu hoặc "chưa rõ".
+{
+  const msKichThuoc = missingStructured('39232910', { tenHang: 'Túi đa lớp', kichThuoc: '1300 x 750 mm' });
+  const msThongSo = missingStructured('39232910', { tenHang: 'Túi đa lớp', thongSo: { dimensions: '', kichThuoc: '1300 x 750 mm' } });
+  const msDims = missingStructured('39232910', { tenHang: 'Túi đa lớp', dimensions: '1300 x 750 mm' });
+  const msThieu = missingStructured('39232910', { tenHang: 'Túi đa lớp' });
+  const msChuaRo = missingStructured('39232910', { tenHang: 'Túi đa lớp', kichThuoc: 'chưa rõ', dimensions: '' });
+
+  check(
+    '#2956 M1 missingStructured: có attrs.kichThuoc / thongSo.kichThuoc / dimensions hợp lệ ⇒ không đòi dimensions',
+    !msKichThuoc.some((m) => m.key === 'dimensions') &&
+      !msThongSo.some((m) => m.key === 'dimensions') &&
+      !msDims.some((m) => m.key === 'dimensions'),
+    JSON.stringify({ msKichThuoc: msKichThuoc.map((m) => m.key), msThongSo: msThongSo.map((m) => m.key), msDims: msDims.map((m) => m.key) })
+  );
+
+  check(
+    '#2956 M1 missingStructured ca ngược: thiếu kích thước hoặc "chưa rõ" ⇒ vẫn đòi dimensions bình thường',
+    msThieu.some((m) => m.key === 'dimensions') && msChuaRo.some((m) => m.key === 'dimensions'),
+    JSON.stringify({ msThieu: msThieu.map((m) => m.key), msChuaRo: msChuaRo.map((m) => m.key) })
+  );
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
