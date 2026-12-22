@@ -2619,6 +2619,26 @@
                   "orderCode": {
                     "type": "string",
                     "description": "Mã đơn"
+                  },
+                  "agrees": {
+                    "type": "boolean",
+                    "description": "true = nhân viên xác nhận mã AI đã gợi ý (hsCodeAtTime) là đúng"
+                  },
+                  "chosenBy": {
+                    "type": "string",
+                    "description": "Người chốt mã (mã nội bộ, không gửi tên khách)"
+                  },
+                  "canCuCau": {
+                    "type": "array",
+                    "maxItems": 60,
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Câu luật làm căn cứ: [{idCau, trich}], trich nguyên văn, tối đa 4000 ký tự một câu"
+                  },
+                  "vetKiemTra": {
+                    "type": "object",
+                    "description": "Vết đi bậc 4, 6, 8 số: {vet: [{bac, chon, trich: [{id, cau}]}], laBoPhan?}, tối đa 16 bước. Đủ canCuCau và vetKiemTra thì ca vào vòng học đêm để đúc từ điển"
                   }
                 }
               }
@@ -2641,6 +2661,14 @@
                     },
                     "persisted": {
                       "type": "boolean"
+                    },
+                    "canCuLuat": {
+                      "type": "string",
+                      "enum": [
+                        "DA_NHAN",
+                        "THIEU_HOAC_SAI_KHUON"
+                      ],
+                      "description": "Chỉ có khi thân gửi canCuCau hoặc vetKiemTra"
                     }
                   }
                 }
@@ -3668,7 +3696,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-12-08",
+    "at": "2026-12-22",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }
