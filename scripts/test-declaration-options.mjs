@@ -660,6 +660,9 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
       && /19554\/CHQ-NVTHQ/.test(opt8704.canCuVi || '')
       && /23956\/TB-CHQ/.test(opt8704.canCuVi || '')
       && /chưa duyệt/i.test(opt8704.dieuKienVi || '')
+      && /8428\.70\.00/.test(opt8704.dieuKienVi || '')
+      && /8704\.60\.29/.test(opt8704.dieuKienVi || '')
+      && /8709\.11\/19/.test(opt8704.dieuKienVi || '')
       && /nhà xưởng/.test(opt8704.dieuKienVi || '')
       && /sân golf|công cộng/.test(opt8704.dieuKienVi || ''),
     JSON.stringify({ o0: optsAgv[0], opt8704, all: kinds(optsAgv) }),
