@@ -87,222 +87,1810 @@
   "tieuChi6": [
     {
       "hs6": "841810",
-      "fact": "tu_lanh_ket_hop_tu_ket_dong_co_cac_cua_ngoai_rieng_biet",
-      "op": "=",
-      "value": true,
+      "thuTu": 1,
+      "dieuKien": "Tủ kết đông lạnh liên hợp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Tủ kết đông lạnh liên hợp",
       "donVi": null,
-      "nguon": "wco.841810",
-      "trich": "841810 Refrigerators and freezers; combined refrigerator-freezers, fitted with separate external doors, electric or other",
+      "tuKhoa": [
+        "tủ kết đông lạnh liên hợp"
+      ],
+      "nguon": "tieuDe.841810",
+      "trich": "Tủ kết đông lạnh … liên hợp (dạng thiết bị có buồng làm đá và làm lạnh riêng biệt), có các cửa mở riêng biệt hoặc ngăn kéo ngoài riêng biệt, hoặc dạng kết hợp của chúng",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841821",
-      "fact": "tu_lanh_dung_trong_gia_dinh",
-      "op": "=",
-      "value": true,
-      "donVi": null,
-      "nguon": "wco.841821",
-      "trich": "841821 Refrigerators; for household use, compression-type, electric or other",
+      "hs6": "841810",
+      "thuTu": 1,
+      "chuaSoHoa": "Thiếu khoá có cửa mở hoặc ngăn kéo ngoài riêng biệt cho từng buồng",
+      "nguon": "tieuDe.841810",
+      "trich": "841810 Tủ kết đông lạnh (1) liên hợp (dạng thiết bị có buồng làm đá và làm lạnh riêng biệt), có các cửa mở riêng biệt hoặc ngăn kéo ngoài riêng biệt, hoặc dạng kết hợp của chúng",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841821",
-      "fact": "kieu_nen",
-      "op": "=",
-      "value": true,
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
       "donVi": null,
-      "nguon": "wco.841821",
-      "trich": "Refrigerators; for household use, compression-type, electric or other",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "841821",
-      "fact": "co_bo_phan_nen_bo_phan_ngung_tu_va_bo_phan_lam_bay_hoi",
-      "op": "=",
-      "value": true,
-      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
       "nguon": "nhom8418.nhom",
-      "trich": "(A) MÁY LÀM LẠNH KIỂU NÉN Các chi tiết chính của loại máy này là: (1) Bộ phận nén tiếp nhận khí giãn nở từ bộ phận làm bay hơi và chuyển khí thu được bởi lực nén tới (2) Bộ phận ngưng tụ hoặc bộ phận hóa lỏng, tại đó khí được làm mát và hóa lỏng, và (3) Bộ phận làm bay hơi",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841810",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "Tủ lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Tủ lạnh",
+      "donVi": null,
+      "tuKhoa": [
+        "tủ lạnh"
+      ],
+      "nguon": "tieuDe.84182",
+      "trich": "84182 Tủ lạnh , loại sử dụng trong gia đình",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "loại sử dụng trong gia đình",
+      "fact": "phamViSuDung",
+      "op": "TRONG",
+      "value": [
+        "GIA_DINH"
+      ],
+      "donVi": null,
+      "kiemChung": [
+        {
+          "hoi": "Máy làm lạnh của tủ có gồm bộ phận nén, bộ phận ngưng tụ và bộ phận làm bay hơi không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "MÁY LÀM LẠNH KIỂU NÉN Các chi tiết chính của loại máy này là: (1) Bộ phận nén tiếp nhận khí giãn nở từ bộ phận làm bay hơi và chuyển khí thu được bởi lực nén tới (2) Bộ phận ngưng tụ hoặc bộ phận hóa lỏng, tại đó khí được làm mát và hóa lỏng, và (3) Bộ phận làm bay hơi, là bộ phận làm lạnh chủ động, bao gồm một hệ thống ống dẫn chất làm lạnh đã được ngưng tụ"
+        }
+      ],
+      "nguon": "tieuDe.84182",
+      "trich": "84182 Tủ lạnh , loại sử dụng trong gia đình",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "chuaSoHoa": "Thiếu khoá kiểu làm lạnh (sử dụng máy nén, hay kiểu hấp thụ)",
+      "nguon": "tieuDe.841821",
+      "trich": "841821 Loại sử dụng máy nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841821",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841829",
-      "fact": "tu_lanh_dung_trong_gia_dinh",
-      "op": "=",
-      "value": true,
+      "thuTu": 3,
+      "dieuKien": "Tủ lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Tủ lạnh",
       "donVi": null,
-      "nguon": "wco.841829",
-      "trich": "841829 Refrigerators; household, electric or not, other than compression-type",
+      "tuKhoa": [
+        "tủ lạnh"
+      ],
+      "nguon": "tieuDe.84182",
+      "trich": "84182 Tủ lạnh , loại sử dụng trong gia đình",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841829",
-      "fact": "kieu_nen",
-      "op": "=",
-      "value": false,
+      "thuTu": 3,
+      "dieuKien": "loại sử dụng trong gia đình",
+      "fact": "phamViSuDung",
+      "op": "TRONG",
+      "value": [
+        "GIA_DINH"
+      ],
       "donVi": null,
-      "nguon": "wco.841829",
-      "trich": "Refrigerators; household, electric or not, other than compression-type",
+      "kiemChung": [
+        {
+          "hoi": "Bộ phận nén có được thay bằng thiết bị tạo chứa dung dịch amôniắc dạng nước đặc được làm nóng không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "MÁY LÀM LẠNH KIỂU HẤP THỤ Đối với loại máy này, bộ phận nén được thay thế bởi một “thiết bị tạo”, trong đó một dung dịch amôniắc dạng nước đặc được làm nóng (bằng khí ga, dầu hoặc thiết bị điện)"
+        }
+      ],
+      "nguon": "tieuDe.84182",
+      "trich": "84182 Tủ lạnh , loại sử dụng trong gia đình",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tax.84182900",
+      "trich": "84182900 - - Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841829",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841830",
-      "fact": "tu_ket_dong_kieu_tu_nam",
-      "op": "=",
-      "value": true,
+      "thuTu": 4,
+      "dieuKien": "Tủ kết đông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Tủ kết đông",
       "donVi": null,
-      "nguon": "wco.841830",
-      "trich": "841830 Freezers; of the chest type, not exceeding 800l capacity",
+      "tuKhoa": [
+        "tủ kết đông"
+      ],
+      "tienLe": [
+        {
+          "so": "298/TCHQ-TXNK",
+          "ma": "84183090"
+        }
+      ],
+      "nguon": "tieuDe.841830",
+      "trich": "841830 Tủ kết đông (1), loại cửa trên, dung tích không quá 800 lít",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841830",
-      "fact": "dung_tich",
+      "thuTu": 4,
+      "chuaSoHoa": "Thiếu khoá vị trí cửa của tủ (cửa trên, cửa trước)",
+      "nguon": "tieuDe.841830",
+      "trich": "841830 Tủ kết đông (1), loại cửa trên, dung tích không quá 800 lít",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "dung tích không quá 800 lít",
+      "fact": "dungTich",
       "op": "<=",
       "value": 800,
       "donVi": "lít",
-      "nguon": "wco.841830",
-      "trich": "Freezers; of the chest type, not exceeding 800l capacity",
+      "nguon": "tieuDe.841830",
+      "trich": "841830 Tủ kết đông (1), loại cửa trên, dung tích không quá 800 lít",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841840",
-      "fact": "tu_ket_dong_kieu_dung",
-      "op": "=",
-      "value": true,
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
       "donVi": null,
-      "nguon": "wco.841840",
-      "trich": "841840 Freezers; of the upright type, not exceeding 900l capacity",
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841830",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841840",
-      "fact": "dung_tich",
+      "thuTu": 5,
+      "dieuKien": "Tủ kết đông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Tủ kết đông",
+      "donVi": null,
+      "tuKhoa": [
+        "tủ kết đông"
+      ],
+      "tienLe": [
+        {
+          "so": "5039/TCHQ-TXNK",
+          "ma": "84184090"
+        }
+      ],
+      "nguon": "tieuDe.841840",
+      "trich": "841840 Tủ kết đông (1), loại cửa trước, dung tích không quá 900 lít",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "chuaSoHoa": "Thiếu khoá vị trí cửa của tủ (cửa trên, cửa trước)",
+      "nguon": "tieuDe.841840",
+      "trich": "841840 Tủ kết đông (1), loại cửa trước, dung tích không quá 900 lít",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "dung tích không quá 900 lít",
+      "fact": "dungTich",
       "op": "<=",
       "value": 900,
       "donVi": "lít",
-      "nguon": "wco.841840",
-      "trich": "Freezers; of the upright type, not exceeding 900l capacity",
+      "nguon": "tieuDe.841840",
+      "trich": "841840 Tủ kết đông (1), loại cửa trước, dung tích không quá 900 lít",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841850",
-      "fact": "do_noi_that_co_lap_thiet_bi_lam_lanh_hoac_ket_dong",
-      "op": "=",
-      "value": true,
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
       "donVi": null,
-      "nguon": "wco.841850",
-      "trich": "841850 Furniture incorporating refrigerating or freezing equipment; for storage and display, n.e.c. in item no. 8418.1, 8418.2, 8418.3 or 8418.4 (chests, cabinets, display counters, show-cases and the like)",
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841840",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841850",
-      "fact": "cong_dung",
-      "op": "=",
+      "thuTu": 6,
+      "dieuKien": "để bảo quản và trưng bày",
+      "fact": "congDung",
+      "op": "CONG_DUNG",
       "value": "bảo quản và trưng bày",
       "donVi": null,
-      "nguon": "wco.841850",
-      "trich": "Furniture incorporating refrigerating or freezing equipment; for storage and display, n.e.c. in item no. 8418.1, 8418.2, 8418.3 or 8418.4 (chests, cabinets, display counters, show-cases and the like)",
+      "tuKhoa": [
+        "bảo quản và trưng bày"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Tủ, quầy hoặc kệ có gắn thiết bị làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi của thiết bị làm lạnh không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "Tủ các loại hoặc đồ nội thất, các thiết bị, có gắn với một thiết bị làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi của một thiết bị làm lạnh"
+        }
+      ],
+      "nguon": "tieuDe.841850",
+      "trich": "841850 Loại có kiểu dáng nội thất khác (tủ, tủ ngăn, quầy hàng, tủ bày hàng và loại tương tự) để bảo quản và trưng bày, có lắp thiết bị làm lạnh hoặc kết đông",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841861",
-      "fact": "la_bom_nhiet",
-      "op": "=",
-      "value": true,
-      "donVi": null,
-      "nguon": "wco.841861",
-      "trich": "841861 Heat pumps; other than air conditioning machines of heading no. 8415",
+      "hs6": "841850",
+      "thuTu": 6,
+      "chuaSoHoa": "Thiếu khoá kiểu dáng nội thất có lắp thiết bị làm lạnh hoặc kết đông (tủ, tủ ngăn, quầy hàng, tủ bày hàng)",
+      "nguon": "tieuDe.841850",
+      "trich": "841850 Loại có kiểu dáng nội thất khác (tủ, tủ ngăn, quầy hàng, tủ bày hàng và loại tương tự) để bảo quản và trưng bày, có lắp thiết bị làm lạnh hoặc kết đông",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841861",
-      "fact": "la_may_dieu_hoa_khong_khi_nhom_8415",
-      "op": "=",
-      "value": false,
-      "donVi": null,
-      "nguon": "wco.841861",
-      "trich": "Heat pumps; other than air conditioning machines of heading no. 8415",
+      "hs6": "841850",
+      "thuTu": 6,
+      "phanConLai": true,
+      "tienLe": [
+        {
+          "so": "5039/TCHQ-TXNK",
+          "ma": "84185091"
+        }
+      ],
+      "nguon": "tieuDe.841850",
+      "trich": "841850 Loại có kiểu dáng nội thất khác (tủ, tủ ngăn, quầy hàng, tủ bày hàng và loại tương tự) để bảo quản và trưng bày, có lắp thiết bị làm lạnh hoặc kết đông",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841861",
-      "fact": "lay_nhiet_nang_tu_nguon_nhiet_va_chuyen_hoa_thanh_nguon_nhiet_cao_hon",
-      "op": "=",
-      "value": true,
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
       "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
       "nguon": "nhom8418.nhom",
-      "trich": "Bơm nhiệt là một thiết bị lấy nhiệt năng từ một nguồn nhiệt thích hợp (chủ yếu từ nước ngầm hoặc nước bề mặt, từ đất hoặc không khí) và chuyển hoá thành một nguồn nhiệt cao hơn với sự hỗ trợ của một nguồn năng lượng bổ sung (ví dụ: khí ga, điện).",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841850",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841861",
-      "fact": "kieu_bom_nhiet",
-      "op": "in",
-      "value": "loại nén|loại hấp thụ",
+      "thuTu": 7,
+      "dieuKien": "Thiết bị làm lạnh; kết đông; bơm nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Thiết bị làm lạnh",
+        "kết đông",
+        "bơm nhiệt"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "thiết bị làm lạnh",
+        "bơm nhiệt"
+      ],
+      "nguon": "tieuDe.84186",
+      "trich": "84186 Thiết bị làm lạnh hoặc kết đông khác; bơm nhiệt",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "Bơm nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bơm nhiệt",
+      "donVi": null,
+      "tuKhoa": [
+        "bơm nhiệt"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Thiết bị có lấy nhiệt năng từ nước, đất hoặc không khí rồi chuyển thành nguồn nhiệt cao hơn, theo loại nén hoặc loại hấp thụ không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "Bơm nhiệt là một thiết bị lấy nhiệt năng từ một nguồn nhiệt thích hợp (chủ yếu từ nước ngầm hoặc nước bề mặt, từ đất hoặc không khí) và chuyển hoá thành một nguồn nhiệt cao hơn với sự hỗ trợ của một nguồn năng lượng bổ sung (ví dụ: khí ga, điện) … Bơm nhiệt gồm 2 loại: loại nén và loại hấp thụ"
+        }
+      ],
+      "nguon": "tax.84186100",
+      "trich": "84186100 - - Bơm nhiệt trừ loại máy điều hòa không khí của nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "máy điều hòa không khí của nhóm 84.15",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điều hòa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hòa không khí của nhóm 84.15"
+      ],
+      "nguon": "tax.84186100",
+      "trich": "84186100 - - Bơm nhiệt trừ loại máy điều hòa không khí của nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
       "nguon": "nhom8418.nhom",
-      "trich": "Bơm nhiệt gồm 2 loại: loại nén và loại hấp thụ.",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841861",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841869",
-      "fact": "thiet_bi_lam_lanh_hoac_ket_dong_chua_duoc_chi_tiet_o_phan_nhom_khac_cua_8418",
-      "op": "=",
-      "value": true,
+      "thuTu": 8,
+      "dieuKien": "Thiết bị làm lạnh; kết đông; bơm nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Thiết bị làm lạnh",
+        "kết đông",
+        "bơm nhiệt"
+      ],
       "donVi": null,
-      "nguon": "wco.841869",
-      "trich": "841869 Refrigerating or freezing equipment; n.e.c. in heading no. 8418",
+      "tuKhoa": [
+        "thiết bị làm lạnh",
+        "bơm nhiệt"
+      ],
+      "nguon": "tieuDe.84186",
+      "trich": "84186 Thiết bị làm lạnh hoặc kết đông khác; bơm nhiệt",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "phanConLai": true,
+      "nguon": "tieuDe.841869",
+      "trich": "841869 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841891",
-      "fact": "do_noi_that_duoc_thiet_ke_de_lap_thiet_bi_lam_lanh_hoac_ket_dong",
-      "op": "=",
-      "value": true,
+      "thuTu": 9,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
       "donVi": null,
-      "nguon": "wco.841891",
-      "trich": "841891 Refrigerating or freezing equipment; parts, furniture designed to receive refrigerating or freezing equipment",
+      "kiemChung": [
+        {
+          "hoi": "Tủ, quầy bày hàng đã được lắp thêm bộ phận làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi chưa?",
+          "nguon": "nhom8418.nhom",
+          "trich": "tủ, quầy bày hàng và các thiết bị làm lạnh được thiết kế kiểu dáng nội thất khác đã nêu trong đoạn (2) ở trên mà chưa được lắp thêm bộ phận làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi nhưng về mặt thiết kế rõ ràng là để lắp các bộ phận đó"
+        }
+      ],
+      "nguon": "tieuDe.84189",
+      "trich": "84189 Bộ phận",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "841891",
-      "fact": "chua_lap_bo_phan_lam_lanh_nhung_thiet_ke_ro_rang_de_lap",
-      "op": "=",
-      "value": true,
+      "thuTu": 9,
+      "chuaSoHoa": "Thiếu khoá kiểu dáng nội thất được thiết kế để lắp đặt thiết bị làm lạnh hoặc kết đông",
+      "nguon": "tax.84189100",
+      "trich": "84189100 - - Có kiểu dáng nội thất được thiết kế để lắp đặt thiết bị làm lạnh hoặc kết đông",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
       "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
       "nguon": "nhom8418.nhom",
-      "trich": "tủ, quầy bày hàng và các thiết bị làm lạnh được thiết kế kiểu dáng nội thất khác đã nêu trong đoạn (2) ở trên mà chưa được lắp thêm bộ phận làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi nhưng về mặt thiết kế rõ ràng là để lắp các bộ phận đó.",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "841899",
-      "fact": "la_bo_phan_cua_thiet_bi_lam_lanh_hoac_ket_dong",
-      "op": "=",
-      "value": true,
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
       "donVi": null,
-      "nguon": "wco.841899",
-      "trich": "841899 Refrigerating or freezing equipment; parts thereof, other than furniture",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "841899",
-      "fact": "la_do_noi_that",
-      "op": "=",
-      "value": false,
-      "donVi": null,
-      "nguon": "wco.841899",
-      "trich": "Refrigerating or freezing equipment; parts thereof, other than furniture",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "841899",
-      "fact": "la_bo_phan_nen",
-      "op": "=",
-      "value": false,
-      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
       "nguon": "nhom8418.nhom",
-      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh.",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
+      "donVi": null,
+      "nguon": "tieuDe.84189",
+      "trich": "84189 Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "phanConLai": true,
+      "nguon": "tieuDe.841899",
+      "trich": "841899 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: kết đông dùng muối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết đông dùng muối",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết đông dùng muối"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy kết đông loại dùng muối để kết đông (nhóm 82.10 hoặc 84.19) … kết đông … dùng muối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: trao đổi nhiệt đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trao đổi nhiệt đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trao đổi nhiệt đơn giản"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Thiết bị làm lạnh nước thuộc loại trao đổi nhiệt đơn giản (xem phần chú giải nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: Thùng đựng đá lạnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thùng đựng đá lạnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thùng đựng đá lạnh"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(c) Thùng đựng đá lạnh, tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: tủ cách nhiệt",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tủ cách nhiệt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tủ cách nhiệt"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "tủ cách nhiệt,... không được thiết kế để gắn thiết bị làm lạnh (thường thuộc nhóm 94.03)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: bơm nhiệt đảo chiều",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bơm nhiệt đảo chiều",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm nhiệt đảo chiều"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: máy điều hoà không khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy điều hoà không khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: máy hoá lỏng khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy hoá lỏng khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hoá lỏng khí"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "(b) Máy hoá lỏng khí (như máy Linde) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: máy Linde",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy Linde",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy linde"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "máy Linde) (nhóm 84.19)",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -1438,9 +3026,19 @@
     "tax.84189910",
     "tax.84189940",
     "tax.84189990",
+    "tieuDe.841810",
     "tieuDe.8418103",
+    "tieuDe.84182",
+    "tieuDe.841821",
+    "tieuDe.841830",
+    "tieuDe.841840",
+    "tieuDe.841850",
     "tieuDe.8418501",
+    "tieuDe.84186",
+    "tieuDe.841869",
     "tieuDe.8418694",
+    "tieuDe.84189",
+    "tieuDe.841899",
     "wco.841810",
     "wco.841821",
     "wco.841829",
@@ -1460,10 +3058,16 @@
     "ms": 18
   },
   "kiemTra": {
-    "tong": 65,
-    "dat": 65,
+    "tong": 159,
+    "dat": 159,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 116,
+      "soPhanNhom": 10,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

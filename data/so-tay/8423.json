@@ -85,132 +85,1524 @@
   "tieuChi6": [
     {
       "hs6": "842310",
-      "fact": "loai_can",
-      "op": "in",
-      "value": "cân người (kể cả cân trẻ em)|cân gia đình",
+      "thuTu": 1,
+      "dieuKien": "Cân người; cân trẻ em; cân sử dụng trong gia đình",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Cân người",
+        "cân trẻ em",
+        "cân sử dụng trong gia đình"
+      ],
       "donVi": null,
-      "nguon": "wco.842310",
-      "trich": "842310 Weighing machines; personal (including baby scales) and household scales",
+      "tuKhoa": [
+        "cân người",
+        "cân trẻ em",
+        "cân sử dụng trong gia đình"
+      ],
+      "tienLe": [
+        {
+          "so": "5922/TB-TCHQ",
+          "ma": "84231010"
+        }
+      ],
+      "nguon": "tieuDe.842310",
+      "trich": "842310 Cân người, kể cả cân trẻ em; cân sử dụng trong gia đình",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "842320",
-      "fact": "can_hang_hoa_lien_tuc_tren_bang_tai",
-      "op": "=",
-      "value": true,
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
       "donVi": null,
-      "nguon": "wco.842320",
-      "trich": "842320 Weighing machines; scales for continuous weighing of goods on conveyors",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "842320",
-      "fact": "can_hang_hoa_lien_tuc_tren_bang_tai",
-      "op": "=",
-      "value": true,
-      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
       "nguon": "nhom8423.nhom",
-      "trich": "Phân nhóm 8423.20 Các loại cân dùng để cân hàng hóa liên tục trên băng tải thuộc phân nhóm này",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842310",
+      "thuTu": 1,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "Cân băng tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân băng tải",
+      "donVi": null,
+      "tuKhoa": [
+        "cân băng tải"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Cân có cân hàng hóa liên tục trên băng tải, xác định và ghi lại trọng lượng của vật liệu được chuyển trên dây chuyền không?",
+          "nguon": "nhom8423.nhom",
+          "trich": "Các loại cân dùng để cân hàng hóa liên tục trên băng tải thuộc phân nhóm này có thể thuộc một hệ thống tổng hoặc là loại tích hợp, cho phép xác định và ghi lại trọng lượng của vật liệu được chuyển trên dây chuyền, thùng chứa hoặc tương tự"
+        }
+      ],
+      "nguon": "tieuDe.842320",
+      "trich": "842320 Cân băng tải",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842320",
+      "thuTu": 2,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842330",
-      "fact": "loai_can",
-      "op": "in",
-      "value": "cân có trọng lượng cân cố định|cân để xả một trọng lượng xác định trước của vật liệu vào bao túi hoặc đồ chứa (kể cả cân phễu)",
+      "thuTu": 3,
+      "dieuKien": "Cân trọng lượng cố định; cân phễu; cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Cân trọng lượng cố định",
+        "cân phễu",
+        "cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa"
+      ],
       "donVi": null,
-      "nguon": "wco.842330",
-      "trich": "842330 Weighing machines; constant weight scales and scales for discharging a predetermined weight of material into a bag or container, including hopper scales",
+      "tuKhoa": [
+        "cân trọng lượng cố định",
+        "trọng lượng xác định trước",
+        "cân phễu"
+      ],
+      "nguon": "tieuDe.842330",
+      "trich": "Cân trọng lượng cố định … cân phễu … cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa, kể cả cân phễu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842330",
+      "thuTu": 3,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842381",
-      "fact": "la_can_nguoi_can_bang_tai_hoac_can_trong_luong_co_dinh",
-      "op": "=",
-      "value": false,
+      "thuTu": 4,
+      "dieuKien": "Cân trọng lượng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân trọng lượng",
       "donVi": null,
-      "nguon": "wco.842381",
-      "trich": "842381 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity not exceeding 30kg",
+      "tuKhoa": [
+        "cân trọng lượng"
+      ],
+      "nguon": "tieuDe.84238",
+      "trich": "84238 Cân trọng lượng khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842381",
-      "fact": "khoi_luong_can_toi_da",
+      "thuTu": 4,
+      "dieuKien": "khả năng cân tối đa không quá 30 kg",
+      "fact": "mucCanToiDa",
       "op": "<=",
       "value": 30,
       "donVi": "kg",
-      "nguon": "wco.842381",
-      "trich": "842381 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity not exceeding 30kg",
+      "nguon": "tieuDe.842381",
+      "trich": "842381 Có khả năng cân tối đa không quá 30 kg",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842381",
-      "fact": "do_nhay_5cg_hoac_tot_hon",
-      "op": "=",
-      "value": false,
+      "thuTu": 4,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
       "donVi": null,
-      "nguon": "wco.842381",
-      "trich": "having a maximum weighing capacity not exceeding 30kg (excluding balances of a sensitivity of 5cg or better)",
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842382",
-      "fact": "la_can_nguoi_can_bang_tai_hoac_can_trong_luong_co_dinh",
-      "op": "=",
-      "value": false,
+      "thuTu": 5,
+      "dieuKien": "Cân trọng lượng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân trọng lượng",
       "donVi": null,
-      "nguon": "wco.842382",
-      "trich": "842382 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity exceeding 30kg but not exceeding 5000kg",
+      "tuKhoa": [
+        "cân trọng lượng"
+      ],
+      "nguon": "tieuDe.84238",
+      "trich": "84238 Cân trọng lượng khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842382",
-      "fact": "khoi_luong_can_toi_da",
+      "thuTu": 5,
+      "dieuKien": "khả năng cân tối đa trên 30 kg",
+      "fact": "mucCanToiDa",
       "op": ">",
       "value": 30,
       "donVi": "kg",
-      "nguon": "wco.842382",
-      "trich": "having a maximum weighing capacity exceeding 30kg but not exceeding 5000kg",
+      "nguon": "tieuDe.842382",
+      "trich": "842382 Có khả năng cân tối đa trên 30 kg nhưng không quá 5.000 kg",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842382",
-      "fact": "khoi_luong_can_toi_da",
+      "thuTu": 5,
+      "dieuKien": "khả năng cân tối đa không quá 5.000 kg",
+      "fact": "mucCanToiDa",
       "op": "<=",
       "value": 5000,
       "donVi": "kg",
-      "nguon": "wco.842382",
-      "trich": "having a maximum weighing capacity exceeding 30kg but not exceeding 5000kg",
+      "nguon": "tieuDe.842382",
+      "trich": "842382 Có khả năng cân tối đa trên 30 kg nhưng không quá 5.000 kg",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842389",
-      "fact": "la_can_nguoi_can_bang_tai_hoac_can_trong_luong_co_dinh",
-      "op": "=",
-      "value": false,
+      "thuTu": 6,
+      "dieuKien": "Cân trọng lượng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân trọng lượng",
       "donVi": null,
-      "nguon": "wco.842389",
-      "trich": "842389 Weighing machines; other than personal, conveyor or constant weight scales, having a maximum weighing capacity exceeding 5000kg",
+      "tuKhoa": [
+        "cân trọng lượng"
+      ],
+      "nguon": "tieuDe.84238",
+      "trich": "84238 Cân trọng lượng khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842389",
-      "fact": "khoi_luong_can_toi_da",
-      "op": ">",
-      "value": 5000,
-      "donVi": "kg",
-      "nguon": "wco.842389",
-      "trich": "having a maximum weighing capacity exceeding 5000kg",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.842389",
+      "trich": "842389 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "842390",
-      "fact": "loai_hang",
-      "op": "in",
-      "value": "quả cân các loại|bộ phận của máy cân",
+      "thuTu": 7,
+      "dieuKien": "Quả cân; bộ phận của cân",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Quả cân",
+        "bộ phận của cân"
+      ],
       "donVi": null,
-      "nguon": "wco.842390",
-      "trich": "842390 Weighing machines; weights of all kinds, parts of weighing machinery",
+      "tuKhoa": [
+        "quả cân",
+        "các bộ phận của cân"
+      ],
+      "nguon": "tieuDe.842390",
+      "trich": "842390 Quả cân của các loại cân; các bộ phận của cân",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: Cân thủy tĩnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cân thủy tĩnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: cân trọng lượng riêng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cân trọng lượng riêng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân trọng lượng riêng"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "cân trọng lượng riêng) (nhóm 90.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy cân linh kiện cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cân linh kiện cơ khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cân linh kiện cơ khí"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(b) Máy cân linh kiện cơ khí (nhóm 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lực kế",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "(c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: dùng để đo sức kéo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức kéo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức kéo"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: dùng để đo sức nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đo sức nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đo sức nén"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31) … đo … sức nén",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: cân có độ nhạy 5cg hoặc nhạy hơn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy cân kèm chức năng đóng gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kèm chức năng đóng gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kèm chức năng đóng gói"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy kèm chức năng đóng gói, bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy bao gói hàng hóa để bán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bao gói hàng hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bao gói hàng hóa"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ các loại máy … bao gói hàng hóa để phân phối và bán trên thị trường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá mã não",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá mã não",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá mã não"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá quý",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842390",
+      "thuTu": 7,
+      "dieuKien": "không phải: loại làm hoàn toàn bằng đá bán quý",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "làm hoàn toàn bằng đá bán quý",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "làm hoàn toàn bằng đá bán quý"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "trừ loại làm hoàn toàn bằng đá mã não hoặc bằng các loại đá quý hoặc đá bán quý khác (thuộc nhóm 71.16) … làm hoàn toàn bằng … đá bán quý",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -1009,6 +2401,14 @@
     "tax.84238910",
     "tax.84238990",
     "tax.84239010",
+    "tieuDe.842310",
+    "tieuDe.842320",
+    "tieuDe.842330",
+    "tieuDe.84238",
+    "tieuDe.842381",
+    "tieuDe.842382",
+    "tieuDe.842389",
+    "tieuDe.842390",
     "wco.842310",
     "wco.842320",
     "wco.842330",
@@ -1025,10 +2425,16 @@
     "ms": 93
   },
   "kiemTra": {
-    "tong": 44,
-    "dat": 44,
+    "tong": 128,
+    "dat": 128,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 95,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

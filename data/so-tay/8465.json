@@ -157,92 +157,5136 @@
   "tieuChi6": [
     {
       "hs6": "846510",
-      "fact": "thuc_hien_cac_nguyen_cong_khac_nhau_khong_can_thay_dung_cu",
-      "op": "=",
-      "value": true,
+      "thuTu": 1,
+      "dieuKien": "Máy có thể thực hiện các nguyên công gia công cơ khác nhau mà không cần thay dụng cụ giữa các nguyên công",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy có thể thực hiện các nguyên công gia công cơ khác nhau mà không cần thay dụng cụ giữa các nguyên công",
       "donVi": null,
-      "nguon": "wco.846510",
-      "trich": "846510 Machine-tools; which can carry out different types of machining operations without tool change between such operations, for working wood, cork, bone, hard rubber, hard plastics or similar",
+      "tuKhoa": [
+        "không cần thay dụng cụ giữa các nguyên công"
+      ],
+      "nguon": "tax.84651000",
+      "trich": "84651000 - Máy có thể thực hiện các nguyên công gia công cơ khác nhau mà không cần thay dụng cụ giữa các nguyên công",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846510",
+      "thuTu": 1,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846520",
-      "fact": "thay_dao_tu_tu_dong_tu_ho_khay_dung_theo_chuong_trinh_gia_cong",
-      "op": "=",
-      "value": true,
+      "thuTu": 2,
+      "dieuKien": "Trung tâm gia công",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Trung tâm gia công",
       "donVi": null,
+      "tuKhoa": [
+        "trung tâm gia công"
+      ],
+      "nguon": "tax.84652000",
+      "trich": "84652000 - Trung tâm gia công",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "thực hiện các kiểu hoạt động nguyên công khác nhau bằng việc thay đổi dao cụ tự động từ hộp/khay đựng theo đúng chương trình gia công",
+      "fact": "congDung",
+      "op": "CONG_DUNG",
+      "value": "thay đổi dao cụ tự động",
+      "donVi": null,
+      "tuKhoa": [
+        "thay đổi dao cụ tự động"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Máy có hộp hoặc khay đựng dao và thay đổi dao cụ tự động theo chương trình gia công không?",
+          "nguon": "ch84.chuong",
+          "trich": "khái niệm \"trung tâm gia công\" chỉ áp dụng cho máy công cụ để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự, có thể thực hiện các kiểu hoạt động nguyên công khác nhau bằng việc thay đổi dao cụ tự động từ hộp/khay đựng hoặc loại tương tự theo đúng chương trình gia công"
+        }
+      ],
       "nguon": "ch84.chuong",
-      "trich": "Theo mục đích của phân nhóm 8465.20, khái niệm \"trung tâm gia công\" chỉ áp dụng cho máy công cụ để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự, có thể thực hiện các kiểu hoạt động nguyên công khác nhau bằng việc thay đổi dao cụ tự động từ hộp/khay đựng hoặc loại tương tự theo đúng chương trình gia công.",
+      "trich": "khái niệm \"trung tâm gia công\" chỉ áp dụng cho máy công cụ để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự, có thể thực hiện các kiểu hoạt động nguyên công khác nhau bằng việc thay đổi dao cụ tự động từ hộp/khay đựng hoặc loại tương tự theo đúng chương trình gia công",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846520",
+      "thuTu": 2,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846591",
-      "fact": "la_may_cua",
-      "op": "=",
-      "value": true,
+      "thuTu": 3,
+      "dieuKien": "Máy cưa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cưa",
       "donVi": null,
-      "nguon": "wco.846591",
-      "trich": "846591 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; sawing machines",
+      "tuKhoa": [
+        "máy cưa"
+      ],
+      "nguon": "tieuDe.846591",
+      "trich": "846591 Máy cưa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846591",
+      "thuTu": 3,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846592",
-      "fact": "la_may_bao_phay_phay_hoac_lam_khuon_bang_cach_cat",
-      "op": "=",
-      "value": true,
+      "thuTu": 4,
+      "dieuKien": "Máy bào, máy phay hoặc máy tạo khuôn (bằng phương pháp cắt)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy bào",
+        "máy phay",
+        "máy tạo khuôn"
+      ],
       "donVi": null,
-      "nguon": "wco.846592",
-      "trich": "846592 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; planing, milling or moulding (by cutting) machines",
+      "tuKhoa": [
+        "máy bào",
+        "máy phay",
+        "máy tạo khuôn"
+      ],
+      "nguon": "tieuDe.846592",
+      "trich": "846592 Máy bào, máy phay hoặc máy tạo khuôn (bằng phương pháp cắt)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846592",
+      "thuTu": 4,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846593",
-      "fact": "la_may_mai_chanh_nham_hoac_danh_bong",
-      "op": "=",
-      "value": true,
+      "thuTu": 5,
+      "dieuKien": "Máy mài; máy chà nhám; máy đánh bóng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy mài",
+        "máy chà nhám",
+        "máy đánh bóng"
+      ],
       "donVi": null,
-      "nguon": "wco.846593",
-      "trich": "846593 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; grinding, sanding or polishing machines",
+      "tuKhoa": [
+        "máy mài",
+        "máy chà nhám",
+        "máy đánh bóng"
+      ],
+      "nguon": "tieuDe.846593",
+      "trich": "846593 Máy mài, máy chà nhám hoặc máy đánh bóng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846593",
+      "thuTu": 5,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846594",
-      "fact": "la_may_uon_hoac_lap_rap",
-      "op": "=",
-      "value": true,
+      "thuTu": 6,
+      "dieuKien": "Máy uốn; máy lắp ráp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy uốn",
+        "máy lắp ráp"
+      ],
       "donVi": null,
-      "nguon": "wco.846594",
-      "trich": "846594 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; bending or assembling machines",
+      "tuKhoa": [
+        "máy uốn",
+        "máy lắp ráp"
+      ],
+      "nguon": "tax.84659400",
+      "trich": "84659400 - - Máy uốn hoặc máy lắp ráp",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846594",
+      "thuTu": 6,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846595",
-      "fact": "la_may_khoan_hoac_duc_mong",
-      "op": "=",
-      "value": true,
+      "thuTu": 7,
+      "dieuKien": "Máy khoan; đục mộng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy khoan",
+        "đục mộng"
+      ],
       "donVi": null,
-      "nguon": "wco.846595",
-      "trich": "846595 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; drilling or morticing machines",
+      "tuKhoa": [
+        "máy khoan",
+        "đục mộng"
+      ],
+      "nguon": "tieuDe.846595",
+      "trich": "846595 Máy khoan hoặc đục mộng",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846595",
+      "thuTu": 7,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846596",
-      "fact": "la_may_xe_lang_hoac_boc_tach",
-      "op": "=",
-      "value": true,
+      "thuTu": 8,
+      "dieuKien": "Máy xẻ; lạng; máy bóc tách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy xẻ",
+        "lạng",
+        "máy bóc tách"
+      ],
       "donVi": null,
-      "nguon": "wco.846596",
-      "trich": "846596 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; splitting, slicing or paring machines",
+      "tuKhoa": [
+        "máy xẻ",
+        "máy bóc tách"
+      ],
+      "nguon": "tax.84659600",
+      "trich": "84659600 - - Máy xẻ, lạng hoặc máy bóc tách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846596",
+      "thuTu": 8,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846599",
-      "fact": "may_cong_cu_khac_trong_nhom_8465",
-      "op": "=",
-      "value": true,
+      "thuTu": 9,
+      "phanConLai": true,
+      "nguon": "tieuDe.846599",
+      "trich": "846599 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy để cắt, cắt lát nhựa dễ uốn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa dễ uốn",
       "donVi": null,
-      "nguon": "wco.846599",
-      "trich": "846599 Machine-tools; for working wood, cork, bone, hard rubber, hard plastics or similar hard materials; n.e.c. in heading no. 8465",
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa dễ uốn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy để cắt, cắt lát cao su không cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cao su không cứng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cao su không cứng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để cắt, cắt lát nhựa dễ uốn hoặc cao su không cứng không thuộc nhóm này (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm những máy móc để làm những sản phẩm từ những các hạt nhỏ hoặc bột, như những máy đúc khuôn nhựa (nhóm 84.77)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy kết tụ các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy kết tụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy kết tụ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để kết tụ hoặc đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79) … máy … kết tụ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy đúc các tấm hoặc sợi từ gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đúc các tấm hoặc sợi từ gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đúc các tấm hoặc sợi từ gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy để … đúc các tấm hoặc sợi từ gỗ hoặc các vật liệu từ gỗ khác (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy sấy khô gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy sấy khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy khô"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … sấy khô",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy làm già hoá bằng việc sấy khô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy làm già hoá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy làm già hoá"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để sấy khô gỗ hoặc làm già hoá bằng việc sấy khô (nhóm 84.19) … máy … làm già hoá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy làm nở nắp chai (lie)",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nở nắp chai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nở nắp chai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để làm nở nắp chai (lie) (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy ép gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ép … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy ngâm tẩm gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ngâm tẩm gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ngâm tẩm gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "những máy dùng để ép, kết tụ hoặc ngâm tẩm gỗ (nhóm 84.79) … máy … ngâm tẩm gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy nghiền xơ để sản xuất bột giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền xơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xơ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm máy nghiền xơ dùng để sản xuất bột giấy, loại máy này được xếp vào nhóm 84.39",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy bóc vỏ bằng tia nước phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia nước",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia nước"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ máy bóc vỏ bằng tia nước phun thuộc nhóm 84.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: trống bóc vỏ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trống bóc vỏ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trống bóc vỏ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trống bóc vỏ thuộc nhóm 84.79",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: thiết bị làm bay hơi của ván cong và thùng ton nô",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị làm bay hơi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị làm bay hơi"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "nhóm này không bao gồm thiết bị làm bay hơi của ván cong và thùng ton nô (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy để sản xuất những vật đan lát",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đan lát",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đan lát"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất những vật đan lát (như rổ, giỏ, thúng...) và đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy để sản xuất đồ đan từ liễu gai",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đồ đan từ liễu gai",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đồ đan từ liễu gai"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "trừ những máy để sản xuất … đồ đan từ liễu gai (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy nghiền tre",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền tre",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền tre"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(a) Máy nghiền tre, máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy cắt miếng gỗ mỏng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cắt miếng gỗ mỏng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cắt miếng gỗ mỏng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy cắt miếng gỗ mỏng và máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy nghiền khúc gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nghiền khúc gỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền khúc gỗ"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "máy nghiền khúc gỗ được dùng trong sản xuất bột gỗ (nhóm 84.39)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: tia lade",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "lade",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lade"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: tia sáng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia sáng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia sáng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … quy trình công nghệ tia lade hoặc tia sáng khác … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: chùm phô-tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "chùm phô-tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "chùm phô-tông"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: siêu âm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "siêu âm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "siêu âm"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: phóng điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phóng điện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phóng điện"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: điện hóa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "điện hóa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "điện hóa"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … chùm phô-tông, siêu âm, phóng điện, điện hóa … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: tia điện tử",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia điện tử",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia điện tử"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: tia ion",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "tia ion",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "tia ion"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: plasma",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "plasma",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "plasma"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(b) Máy công cụ dùng để gia công bất kỳ loại vật liệu bằng cách tách, loại bỏ một phần vật liệu … tia điện tử, tia ion hoặc hồ quang plasma … các loại máy công cụ khác thuộc nhóm 84.56",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: dụng cụ cầm tay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cầm tay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(c) Dụng cụ cầm tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: máy làm nguội dùng để làm sạch khối bán dẫn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khối bán dẫn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khối bán dẫn"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "(d) Máy làm nguội dùng để làm sạch và loại bỏ tạp chất từ đầu kim loại trong khối bán dẫn (nhóm 84.86)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ tùng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phụ tùng (trừ các dụng cụ thuộc chương 82"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "phụ tùng (trừ các dụng cụ thuộc Chương 82 ) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "không phải: phụ kiện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phụ kiện",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện theo như những quy định chung"
+      ],
+      "nguon": "nhom8465.nhom",
+      "trich": "CÁC BỘ PHẬN VÀ PHỤ KIỆN Theo như những quy định chung … các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846599",
+      "thuTu": 9,
+      "dieuKien": "dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": [
+        "gỗ",
+        "cao su",
+        "plastic"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "gỗ",
+        "lie",
+        "xương",
+        "cao su cứng",
+        "plastic cứng"
+      ],
+      "nguon": "tieuDe.8465",
+      "trich": "8465 Máy công cụ (kể cả máy đóng đinh, đóng ghim, dán hoặc lắp ráp bằng cách khác) dùng để gia công gỗ, lie, xương, cao su cứng, plastic cứng hoặc các vật liệu cứng tương tự.",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -941,6 +5985,12 @@
     "tax.84659950",
     "tax.84659960",
     "tax.84659990",
+    "tieuDe.8465",
+    "tieuDe.846591",
+    "tieuDe.846592",
+    "tieuDe.846593",
+    "tieuDe.846595",
+    "tieuDe.846599",
     "wco.846510",
     "wco.846591",
     "wco.846592",
@@ -958,9 +6008,15 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 46,
-    "dat": 46,
+    "tong": 353,
+    "dat": 353,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 316,
+      "soPhanNhom": 9,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   }
 }
