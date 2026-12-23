@@ -662,6 +662,18 @@ async function main() {
     const k = timMucTuDienBuoc0(t);
     assert.ok(!k || k.muc.laBoPhan || !(k.muc.nhom4DoiChieu || []).includes(nhomSai), `7h: "${t}" không phải "${k?.cum}"`);
   }
+  // Vòng 2: chữ viết tắt, chữ Anh đứng trước tên tiếng Anh không phải tiếng Việt; món thật đứng đầu thì không được xoá như từ chỉ loại.
+  for (const t of ['AC solenoid valve', 'AC power adapter 12V 2A', 'Non return check valve for water pump', 'PE plastic storage box', 'CAT hydraulic jack', 'top quality stainless steel ball valve', 'oem stainless steel ball valve',
+    'non contact solenoid valve', 'in stock stainless steel ball valve', 'thép không gỉ 304 van điện từ', 'siêu thị tai nghe bluetooth không dây', 'Centrifugal water pump machine', 'Vacuum pump machine', 'set of 3 stainless steel ball valve',
+    'for home use centrifugal water pump', 'solenoid valve for filling machine', 'OEM van điện từ', 'Cụm máy bơm chân không', 'tra mã hs van điện từ', 'em cần kiểm tra thuế van điện từ', '2 cuộn dây cáp sạc điện thoại']) {
+    assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
+  }
+  for (const t of ['Thùng đựng khay inox xưởng cơ khí', 'Bao đựng hộp nhựa đựng đồ có nắp', 'Máy kiểm tra van điện từ', 'Máy cuộn dây cáp sạc điện thoại', 'Thiết bị cuộn dây cáp sạc điện thoại', 'Dây nguồn máy tính', 'Dây sạc dự phòng',
+    'Dây đồng hồ thông minh', 'Chi tiết van an toàn', 'Linh kiện (bơm chân không)', 'Spare parts: centrifugal water pump', 'solenoid valve testing machine', 'Pin máy tính xách tay', 'Ron máy bơm chân không', 'Bo mạch máy tính xách tay',
+    'Van cho máy bơm màng', 'Xe đẩy hộp nhựa đựng đồ có nắp', 'solenoid valve assembly testing line', 'Backpack made of nylon with digital camera']) {
+    assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác`);
+  }
+  assert.ok((timMucTuDienBuoc0('Stainless steel bolt for heavy duty high pressure industrial centrifugal water pump')?.muc.nhom4DoiChieu || []).includes('7318'), '7h: bu lông cho máy bơm là bu lông');
   for (const [t, nhom] of [['solenoid valve with 24V coil', '8481'], ['van điện từ dẫn hướng kèm cuộn coil 24V', '8481'], ['Miếng Dán Kính Cường Lực Màn Hình Điện Thoại', '7007'], ['Dây cáp sạc điện thoại', '8544'], ['Đi ốt cầu chỉnh lưu', '8504']]) {
     assert.ok((timMucTuDienBuoc0(t)?.muc.nhom4DoiChieu || []).includes(nhom), `7h: "${t}" phải nhận ra ${nhom}, nay ${timMucTuDienBuoc0(t)?.muc.nhom4DoiChieu}`);
   }
@@ -715,7 +727,7 @@ async function main() {
   assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
   assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
   assert.ok(dem.ghep[1] / dem.ghep[0] >= 0.99, `7h: chữ 配, 送, 带 trong từ ghép làm rớt tên hàng: còn ${dem.ghep[1]} trên ${dem.ghep[0]}`);
-  for (const w of ['硫酸泵', '硫酸铁', '硫酸铁 ', '硫酸 ', '硫酸 【', '硫酸(', '硫酸粉末工业级', '聚硫酸', '硫酸（', 'bơm H3PO4 ', '原木浆板外壳', '液压机配蓝牙耳机', 'máy ép kèm dây cáp sạc điện thoại ', 'lót giày ', 'sole for sneakers ']) {
+  for (const w of ['硫酸泵', '硫酸铁', '硫酸铁 ', '硫酸 ', '硫酸 【', '硫酸(', '硫酸粉末工业级', '聚硫酸', '硫酸（', 'bơm H3PO4 ', '原木浆板外壳', '液压机配蓝牙耳机', 'máy ép kèm dây cáp sạc điện thoại ', 'lót giày ', 'sole for sneakers ', 'for heavy duty ', 'linh kiện: ', 'máy ']) {
     const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
     assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
