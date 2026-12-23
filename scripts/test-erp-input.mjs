@@ -67,6 +67,13 @@ for (const [ma, ten, dung, vi] of [
   ['12122911', 'Rong biển khô nấu chè', '12122919', '"Loại khác" trần trước "Loại khác, đông lạnh"'],
   ['84798910', 'Máy dán nhãn tự động', '84798969', '"Loại khác" trần trước "Loại khác, không hoạt động bằng điện"'],
   ['70109010', 'Chai thủy tinh', '70109099', '"Chai, lọ … đựng thuốc": một chữ đầu danh sách chưa đủ'],
+  ['19059010', 'Bánh bột nhào nhân đậu đỏ', '19059040', '"Các loại bánh không bột" là vế phủ định, không khớp hàng có bột'],
+  ['19059010', 'Bánh quy ngọt vị bơ 190g', '19059090', '"Bánh quy không ngọt khác" không khớp bánh quy ngọt'],
+  ['84729010', 'Máy đục lỗ giấy văn phòng không hoạt động bằng điện', '84729090', 'khách nói không dùng điện'],
+  ['84798910', 'Máy dán nhãn tự động hoạt động bằng điện', '84798969', 'dòng "không hoạt động bằng điện" trái lời khách'],
+  ['64041120', 'Giày thể thao không gắn đinh, mũ vải', '64041190', 'khách nói không gắn đinh'],
+  ['21069092', 'Bột ngũ cốc pha sẵn', '21069099', '"Nước cốt dừa, đã hoặc chưa làm thành bột": phần tuỳ chọn không phải điều kiện'],
+  ['96019012', 'Bình trang trí bằng xương', '96019099', 'không ghép tên qua dấu chấm phẩy'],
   ['21069092', 'Thạch rau câu vị sữa', '21069099', '"Kem không sữa": chữ nằm trong vế phủ định không tính'],
 ]) {
   const r = checkSubheading(ma, ten);

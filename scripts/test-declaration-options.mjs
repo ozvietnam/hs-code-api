@@ -397,7 +397,7 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   );
 
   // Máy thật 23/12/2026: giày có "đế ngoài cao su" bị gợi ý thêm 63079090 (hàng dệt đã hoàn thiện khác). Hàng CÓ cái đế khác hàng LÀ cái đế.
-  const phuongAn = (hs, nameVi, material) => buildDeclarationOptions({ top: { hs, confidence: 84, reason: 'x' }, results: [], dossier: { product: { form: 'hoàn chịnh', nameVi, material }, decision: 'DE_XUAT' } });
+  const phuongAn = (hs, nameVi, material) => buildDeclarationOptions({ top: { hs, confidence: 84, reason: 'x' }, results: [], dossier: { product: { form: 'hoàn chỉnh', nameVi, material }, decision: 'DE_XUAT' } });
   for (const [hs, ten, vl] of [['64041120', 'Giày chạy bộ nam mũ vải dệt polyester đế ngoài cao su size 42', 'Mũ vải dệt polyester; đế ngoài cao su'], ['42022100', 'Túi xách nữ da thật, nắp gập, khung kim loại', 'da thật'], ['96170010', 'Bình giữ nhiệt vỏ inox nắp nhựa 500ml', 'inox']]) {
     const o = phuongAn(hs, ten, vl);
     check(`hàng có đế, nắp, khung, vỏ không phải bộ phận: ${ten.slice(0, 28)}`, !o.some((x) => x.kind === 'THEO_VAT_LIEU'), kinds(o));
