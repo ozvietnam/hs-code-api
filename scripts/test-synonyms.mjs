@@ -2,9 +2,8 @@
 /**
  * Máy kiểm `data/synonyms.json` tier 1 (#309) — LUẬT SẮT: 0 cụm LLM tự chế.
  *
- * Mọi cụm EN trong tier 1 phải XUẤT HIỆN NGUYÊN VĂN trong 1 trong 4 mỏ nguồn
- * (wco-hs-international.csv / sen-2022.json / explanatory-notes.json /
- * wco-op/opinions.json). Chuỗi bằng chứng 3 nấc, máy tự đối chiếu:
+ * Mọi cụm EN trong tier 1 phải XUẤT HIỆN NGUYÊN VĂN trong 1 trong 3 mỏ nguồn
+ * (wco-hs-international.csv / sen-2022.json / wco-op/opinions.json). Chuỗi bằng chứng 3 nấc, máy tự đối chiếu:
  *
  *   cụm `en`  ⊆  đoạn trích `nguon.trich`  ⊆  trường `nguon.truong` của nguồn thật
  *
@@ -45,7 +44,6 @@ const ws = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const NGUON_HOP_LE = new Set([
   'data/wco-hs-international.csv',
   'data/sen-2022.json',
-  'data/explanatory-notes.json',
   'data/wco-op/opinions.json',
 ]);
 
@@ -84,12 +82,8 @@ function loadSen() {
   try { return JSON.parse(fs.readFileSync(path.join(DATA, 'sen-2022.json'), 'utf8')); } catch { return null; }
 }
 
-function loadExplNotes() {
-  try { return JSON.parse(fs.readFileSync(path.join(DATA, 'explanatory-notes.json'), 'utf8')); } catch { return null; }
-}
-
 /** Lấy giá trị trường nguồn thật cho 1 cụm — nấc 3 của chuỗi bằng chứng. */
-function sourceText(cum, csvRows, opinions, sen, enNotes) {
+function sourceText(cum, csvRows, opinions, sen) {
   const { tap, truong } = cum.nguon;
   if (tap === 'data/wco-hs-international.csv') {
     // tra đúng dòng csv theo mã + level ghi trong nguon
@@ -107,12 +101,6 @@ function sourceText(cum, csvRows, opinions, sen, enNotes) {
     const m = (sen.muc || []).find((x) => (x.ma || []).includes(cum.nguon.ma));
     if (!m) return null;
     return truong === 'tieuDe' ? m.tieuDe : truong === 'noiDung' ? m.noiDung : null;
-  }
-  if (tap === 'data/explanatory-notes.json') {
-    if (!enNotes) return null;
-    const e = enNotes[cum.nguon.ma];
-    if (!e) return null;
-    return ['noteVi', 'noteEn', 'note'].includes(truong) ? (e[truong] ?? null) : null;
   }
   return null;
 }
@@ -136,7 +124,6 @@ try {
 const csvRows = parseWcoCsv();
 const opinions = loadOpinions();
 const sen = loadSen();
-const enNotes = loadExplNotes();
 
 // ---------------------------------------------------------------- meta
 console.log('\n-- meta --');
@@ -186,7 +173,7 @@ for (const ma of codes) {
       if (seen.has(key)) loiz.push('trùng cụm trong cùng mã');
       seen.add(key);
       // nấc 2: en ⊆ trich — nấc 3: trich ⊆ trường nguồn thật (parse độc lập)
-      const src = sourceText(cum, csvRows, opinions, sen, enNotes);
+      const src = sourceText(cum, csvRows, opinions, sen);
       if (src == null) loiz.push(`không tìm thấy nguồn thật (${ng.tap} ${ng.id || ng.ma || ''})`);
       else {
         if (!ws(ng.trich) || !ws(src).includes(ws(ng.trich))) loiz.push('trich KHÔNG nguyên văn trong nguồn');
