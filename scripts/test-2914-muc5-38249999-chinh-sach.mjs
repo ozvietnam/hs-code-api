@@ -56,15 +56,15 @@ try {
     rOff.code === 200 && dOff.found === true && dOff.policyLevel === 'BLOCKING',
     { code: rOff.code, policyLevel: dOff.policyLevel });
 
-  kiem('Mục 5.1 (38249999): warnings.summary và warnings.rawText không còn in 82/2022/NĐ-CP hay 113/2017/NĐ-CP làm nghĩa vụ hiện hành',
-    !/(?:82\/2022|113\/2017)\/N[ĐD]-CP/i.test(dOff.warnings?.rawText || '')
+  kiem('Mục 5.1 (38249999): warnings.summary không còn in 82/2022/NĐ-CP hay 113/2017/NĐ-CP làm nghĩa vụ hiện hành (bỏ rawText/rawSummaryBeforeGate/rawTextBeforeGate)',
+    !('rawText' in (dOff.warnings || {}))
+    && !('rawSummaryBeforeGate' in (dOff.warnings || {}))
+    && !('rawTextBeforeGate' in (dOff.warnings || {}))
     && !/hóa chất hạn chế sxkd,\s*phải khai báo hóa chất/i.test(dOff.warnings?.summary || '')
     && /26\/2026\/N[ĐD]-CP/i.test(dOff.warnings?.summary || '')
     && Array.isArray(dOff.warnings?.staleEnrichmentDocs)
     && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '82/2022/NĐ-CP')
-    && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '113/2017/NĐ-CP')
-    && Boolean(dOff.warnings?.rawSummaryBeforeGate)
-    && Boolean(dOff.warnings?.rawTextBeforeGate),
+    && dOff.warnings.staleEnrichmentDocs.some((x) => x.code === '113/2017/NĐ-CP'),
     dOff.warnings);
 
   kiem('Mục 5.1 (38249999): bỏ nhãn Hạn chế SXKD oan từ 82/2022/NĐ-CP khỏi licenseTypes',
