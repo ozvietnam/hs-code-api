@@ -156,7 +156,7 @@ check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?
     { out: resChuoi?.dossier?.verify, goc: verifyChuoiGoc.codes8 },
   );
 
-  // #3067 mục 3: lọc nhiễu candidates.precedentCodes (giữ 84742011/84742019/84742021 + off-heading >=85, bỏ ngoài biểu + cov<60 + off-heading <85)
+  // #3067 mục 3: lọc nhiễu candidates.precedentCodes (giữ 84742011/84742019/84742021; bỏ ngoài biểu, khớp dưới 60, khác nhóm mà khớp dưới 85, và tờ khai của món hàng khác)
   const ozMod = require('../lib/oz-precedent-search.js');
   const { locPrecedentCodes } = require('../lib/engine-loop.js');
   const savedOz = ozMod.searchOzByKeyword;
@@ -184,10 +184,9 @@ check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?
     const pc = resMuc3?.candidates?.precedentCodes || [];
     const hsList = pc.map((x) => x.hs);
     check(
-      '#3067 mục 3: giữ đúng tiền lệ thật 84742011/84742019/84742021 (+ off-heading >= 85) theo thứ tự cov/ozCount',
+      '#3067 mục 3: giữ đúng tiền lệ thật 84742011/84742019/84742021 theo thứ tự cov/ozCount, bỏ rơ moóc (không cùng món hàng dù khớp 88)',
       JSON.stringify(pc) === JSON.stringify([
         { hs: '84742011', ozCount: 4 },
-        { hs: '87168010', ozCount: 2 },
         { hs: '84742019', ozCount: 2 },
         { hs: '84742021', ozCount: 1 },
       ]),
@@ -215,7 +214,6 @@ check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?
       calls.length === 2
         && JSON.stringify(resMuc3V2?.candidates?.precedentCodes) === JSON.stringify([
           { hs: '84742011', ozCount: 4 },
-          { hs: '87168010', ozCount: 2 },
           { hs: '84742019', ozCount: 2 },
           { hs: '84742021', ozCount: 1 },
         ]),
