@@ -22,6 +22,11 @@ for (const [ma, cau, sang] of [
   ['84212122', 'Bình lọc nước ko dùng điện', '84212123'],
   ['26011290', 'Quặng sắt không phải loại đã nung kết', '26011190'],
   ['94029013', 'Bàn mổ chạy điện 220V', '94029012'],
+  ['94029013', 'Bàn mổ chạy bằng điện', '94029012'],
+  ['26011290', 'Quặng sắt. Nung kết: không', '26011190'],
+  ['26011190', 'Quặng sắt. Nung kết: có', '26011290'],
+  ['26011290', 'Quặng sắt đã nghiền chưa nung kết', '26011190'],
+  ['69072123', 'Gạch chưa qua tráng men', '69072121'],
 ]) {
   const k = dongNguocLoiKhach(ma, cau);
   check(`dòng ngược lời khách: ${ma} "${cau.slice(0, 40)}" → ${sang}`, k?.sang === sang, JSON.stringify(k));
@@ -46,6 +51,25 @@ for (const [ma, cau, vi] of [
   ['18063200', 'Sô cô la có hạnh nhân', '"hạnh nhân" không phải "nhân"'],
   ['29012100', 'Khí ethylene có model no 123', '"no" là số hiệu'],
   ['70099100', 'Kính gương chưa có khung', '"chưa có" là phủ định'],
+  // Chữ phủ định của điều KHÁC đứng trước (mac-agy vòng 2): chỉ chữ đứng liền cụm mới nói về cụm đó.
+  ['19053120', 'Bánh quy không đường chứa ca cao', '"không đường" không phải "không ca cao"'],
+  ['19012020', 'Bột làm bánh không đường chứa ca cao', '"không đường" không phải "không ca cao"'],
+  ['69072123', 'Gạch gốm không thấm nước tráng men', '"không thấm nước" không phải "không tráng men"'],
+  ['08013200', 'Hạt điều không muối bóc vỏ', '"không muối" không phải "chưa bóc vỏ"'],
+  ['52052100', 'Sợi bông đơn không nhuộm làm từ xơ chải kỹ', '"không nhuộm" không phải "không chải kỹ"'],
+  ['40081110', 'Tấm đệm không chứa amiăng từ cao su xốp', '"không chứa amiăng" không phải "không xốp"'],
+  ['73239200', 'Chảo gang thép không rỉ tráng men', '"không rỉ" không phải phủ định'],
+  ['26011290', 'Hàng không phải hàng mẫu đã nung kết', '"không phải" nói về hàng mẫu'],
+  ['52082100', 'Vải dệt thoi không phải dệt kim đã tẩy trắng', '"không phải" nói về dệt kim'],
+  ['84149041', 'Cánh gạt cacbon (không dùng điện) dùng cho bơm chân không', 'phụ tùng không dùng điện, máy chủ thì chưa rõ'],
+  ['84379019', 'Bánh răng thép không dùng điện của máy xát gạo', 'phụ tùng không dùng điện, máy chủ thì chưa rõ'],
+  ['26011290', 'Quặng sắt chưa tuyển đã hoặc chưa đóng bao, nung kết', 'cụm để ngỏ không làm dính hai vế'],
+  ['69072123', 'Gạch chưa mài cạnh có hoặc không vát mép, tráng men', 'cụm để ngỏ không làm dính hai vế'],
+  ['29012100', 'Khí ethylene có no 123', '"no" đứng trước số là số hiệu'],
+  ['26011290', 'Quặng sắt đã nung kết chưa', 'câu hỏi'],
+  ['26011190', 'Quặng sắt dùng để nung kết', 'việc sẽ làm, chưa làm'],
+  ['26011190', 'Quặng sắt trước khi nung kết', 'việc sẽ làm, chưa làm'],
+  ['69072121', 'Gạch không có lớp tráng men', 'chữ phủ định đứng xa cụm thì coi là chưa rõ'],
 ]) check(`dòng ngược lời khách, im lặng khi ${vi}`, dongNguocLoiKhach(ma, cau) === null, JSON.stringify(dongNguocLoiKhach(ma, cau)));
 // Hai thuộc tính ghép trong một nhóm: không được đổi sang mã trái thuộc tính còn lại.
 for (const [ma, cau, sai] of [
@@ -70,7 +94,7 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     .flatMap(([ma, cau]) => (cungNhom[ma.slice(0, 4)] || []).filter((m) => m !== ma).map((m) => dongNguocLoiKhach(m, cau))).filter(Boolean);
   check(`dòng ngược lời khách: gán mã sai cùng nhóm thì bắt được ${sai.length} lượt, ${sai.filter((k) => k.sang).length} lượt có dòng thay`, sai.length > 500);
 }
-for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ']) {
+for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ', 'nung kết: không ', 'a: ']) {
   const t0 = Date.now(); dongNguocLoiKhach('26011290', w.repeat(40000)); dongNguocLoiKhach('84212122', w.repeat(40000));
   check(`dòng ngược lời khách: 40.000 cụm "${w}" dưới 2 giây`, Date.now() - t0 < 2000);
 }

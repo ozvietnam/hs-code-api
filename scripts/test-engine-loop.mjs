@@ -370,11 +370,24 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   // Thông số gửi dạng mảng cũng là lời khách.
   const rm = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs: ['chưa qua nung kết', 'cỡ hạt dưới 15 cm'] }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
   check('dòng ngược lời khách: thông số dạng mảng cũng được đọc', rm.results[0]?.hs === '26011190', JSON.stringify([rm.status, rm.results.map((x) => x.hs)]));
+  const ro = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs: [{ ten: 'Nung kết', giaTri: 'không' }] }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
+  check('dòng ngược lời khách: thông số dạng tên và giá trị cũng được đọc', ro.results[0]?.hs === '26011190', JSON.stringify([ro.status, ro.results.map((x) => x.hs)]));
+  // AI hỏi "có dùng điện hay quay tay" trong khi khách đã ghi quay tay: đổi dòng, không hỏi lại, tin cậy vẫn không quá 60 sau mọi bước cộng điểm.
+  const LOC = { tenHang: 'Bình lọc nước gia đình 1.000 lít/giờ quay tay' };
+  const R1_LOC = { product: { nameVi: 'bình lọc nước', nameEn: 'water filter', nameZh: '', purpose: 'lọc nước', mechanism: 'lọc', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8421', subheading6: '842121', why: 'máy lọc nước', confidence: 90 }], verify: { searchVi: ['bình lọc nước'], codes8: ['84212122'], micQuery: null, unknowns: [] } };
+  const R2_LOC = { decision: 'HOI', hs: '84212122', confidence: 92, reason: 'lọc nước 84.21', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'bình lọc nước', evidence: 'Bình lọc nước' }, { stream: 'CHU_GIAI', claim: 'nhóm 84.21', ref: '8421' }], conditions: [], alternatives: [], questions: [{ question: 'Bình lọc nước có dùng điện hay quay tay?', fact: 'nguồn năng lượng' }] };
+  const rl = await run(LOC, [R1_LOC, R2_LOC, R2_LOC, R2_LOC]);
+  check('dòng ngược lời khách: khách ghi quay tay thì không hỏi lại điện hay quay tay, tin cậy không quá 60', rl.results[0]?.hs === '84212123' && rl.results[0].confidence <= 60 && !(rl.nextAction?.questions || []).some((q) => /quay tay/.test(q.questionVi)) && rl.review?.needed === true, JSON.stringify([rl.status, rl.results.map((x) => [x.hs, x.confidence]), rl.nextAction?.questions, rl.review]));
   // Không có dòng đối ứng duy nhất: giữ mã, nhưng nói rõ và cần người xem.
   const HUT = { tenHang: 'Máy hút mùi nhà bếp chưa lắp bộ phận lọc' };
   const R1_HUT = { product: { nameVi: 'máy hút mùi', nameEn: 'cooker hood', nameZh: '', purpose: 'hút mùi bếp', mechanism: 'quạt hút', material: 'thép', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841460', why: 'nắp chụp hút có quạt', confidence: 90 }], verify: { searchVi: ['máy hút mùi'], codes8: ['84146011'], micQuery: null, unknowns: [] } };
   const R2_HUT = { decision: 'CHOT', hs: '84146011', confidence: 92, reason: 'nắp chụp hút 84.14', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'máy hút mùi', evidence: 'Máy hút mùi nhà bếp' }, { stream: 'CHU_GIAI', claim: 'nhóm 84.14', ref: '8414' }], conditions: [], alternatives: [], questions: [] };
   const rh = await run(HUT, [R1_HUT, R2_HUT, R2_HUT, R2_HUT]);
+  const coCu = process.env.HS_CHAN_CHOT_DONG_HOI_R1; process.env.HS_CHAN_CHOT_DONG_HOI_R1 = 'on';
+  const HUT_HOI = { ...R2_HUT, decision: 'HOI', questions: [{ question: 'Chiều ngang tối đa bao nhiêu cm?', fact: 'chiều ngang' }] };
+  const rh2 = await run(HUT, [R1_HUT, HUT_HOI, HUT_HOI, HUT_HOI]);
+  if (coCu === undefined) delete process.env.HS_CHAN_CHOT_DONG_HOI_R1; else process.env.HS_CHAN_CHOT_DONG_HOI_R1 = coCu;
+  check('dòng ngược lời khách, không có dòng thay mà đang hỏi thêm: vẫn báo người xem', rh2.results[0]?.hs !== '84146011' || (rh2.review?.needed === true && rh2.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach')), JSON.stringify([rh2.status, rh2.results.map((x) => [x.hs, x.confidence]), rh2.review]));
   check('dòng ngược lời khách, không có dòng thay: cần người xem, có lý do và cảnh báo, tin cậy không quá 60', rh.results[0]?.hs !== '84146011' || (rh.review?.needed === true && /Khách nói rõ/.test(rh.review.reasons.join(' ')) && rh.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach') && rh.results[0].confidence <= 60), JSON.stringify([rh.status, rh.results.map((x) => [x.hs, x.confidence]), rh.review, rh.antiPatternWarnings]));
 
   // Chống lệch: prompt in nhãn từ CHÍNH bảng verifyQuote dùng, và MỌI dòng có nội dung của khối "HỒ SƠ GỐC" chép nguyên văn
