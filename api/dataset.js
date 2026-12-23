@@ -1,4 +1,5 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData, precedentsData, conflictsData, normalizeHs } = require('../lib/data');
 const confusionPairs = require('../lib/confusion-pairs');
@@ -591,6 +592,7 @@ module.exports = async function handler(req, res) {
     }
 
     if (resource === 'precedents') {
+      locDauRaKhach(req, res);
       const { hs, q, description } = req.query;
       // #443 — tra THẲNG theo số hiệu văn bản ("3609" / "3609/TB-TCHQ"): khách/broker
       // thường CÓ SẴN số TB trong tay, cần đường xác minh/trích dẫn không qua chấm điểm
