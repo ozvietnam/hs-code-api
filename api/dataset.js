@@ -1428,12 +1428,12 @@ module.exports = async function handler(req, res) {
       // Product corpus is static between deploys (nhưng nếu có Authorization vẫn giữ private, no-store; khuyết danh kẹp nửa đêm VN)
       datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
 
-      // Batch mode: ?hs=84021219,85044090
+      // Batch mode: ?hs=39269099,84833090
       const hsCodes = String(hs || '').split(',').map(s => s.trim().replace(/\D/g, '')).filter(s => s.length === 8);
       if (hsCodes.length === 0) {
         return res.status(400).json({
           error: 'hs parameter required (8-digit code or comma-separated list)',
-          examples: ['/api/products?hs=84021219', '/api/products?hs=84021219,87032290', '/api/products?stats=1'],
+          examples: ['/api/products?hs=39269099', '/api/products?hs=39269099,84833090', '/api/products?stats=1'],
         });
       }
 

@@ -42,7 +42,7 @@ curl -X POST https://.../api/suggest \
       "nameVi": "Bơm chất lỏng khác, loại khác",
       "confidence": 88,
       "reasoning": "Máy bơm ly tâm dân dụng, không phải bơm nhiên liệu hay bơm bê tông",
-      "productExamples": ["Máy bơm nước ly tâm 1HP đầu gang", "Bơm tưới tiêu 2HP inox"],
+      "productExamples": [],
       "learnedPenalty": null
     }
   ],

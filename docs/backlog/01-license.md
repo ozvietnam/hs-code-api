@@ -96,7 +96,7 @@ test kiểm tra trường này tồn tại.
 ### L-4 · Rà soát quyền phát hành của corpus "Loại khác" — P0 · ~4h
 
 `data/loai-khac-products.jsonl` (968 tên hàng thật; phần máy sinh đã xoá 23/12/2026; `loai-khac-corpus.jsonl` đã gỡ 22/12/2026 vì không nơi nào đọc)
-chứa **tên sản phẩm thu thập từ Shopee/Taobao**. Cần xác nhận trước khi mặc nhiên
+chứa **tên hàng lấy từ tờ khai**. Cần xác nhận trước khi mặc nhiên
 phát hành theo CC BY-SA:
 
 - Tên sản phẩm đơn lẻ thường quá ngắn để được bảo hộ quyền tác giả — rủi ro thấp.
