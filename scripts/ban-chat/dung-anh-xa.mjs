@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { GOC, docJson } from '../lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
@@ -75,7 +76,7 @@ export function chuoiTep(tep) {
   return `${JSON.stringify(dau, null, 1).replace(/\n}$/, '')},\n "anhXa": {\n${than}\n }\n}\n`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const kq = dungAnhXa();
   console.log(`sổ tay: ${kq.soNhom} nhóm · điều kiện có tên dữ kiện: ${kq.soLuot} lượt · tên khác nhau: ${kq.soTen}`);
   for (const [k, v] of Object.entries(kq.dem).sort((a, b) => b[1].luot - a[1].luot)) {
