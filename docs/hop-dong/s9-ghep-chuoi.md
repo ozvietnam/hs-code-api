@@ -50,7 +50,7 @@ Mỗi lượt là **hàm thuần của sổ ca**: tính lại từ đầu từ c
 |---|---|---|
 | `BO_DI_BAC_CHOT` | bước 0 chốt được | trả nguyên kết quả của cầu nối S7 |
 | `BAC_4` | còn từ hai nhóm | dựng lại câu hỏi trên các nhóm còn sống, đặt `ungVien` và `cauCoTheHoi` vào sổ ca, gọi `quyetLoiRa` của S7: hỏi tiếp hoặc trả lời có điều kiện |
-| `BAC_6_8` | còn đúng một nhóm | gọi cầu nối S7 với `nhom4DauVao` là nhóm đó (đường T2 của bộ đi bậc, phễu của bộ đi bậc không chạy lại); giữ các nhóm đã loại ở bậc 4 trong `ungVien.biLoai`; gọi `quyetLoiRa` |
+| `BAC_6_8` | còn đúng một nhóm | gọi cầu nối S7 với `nhom4DauVao` là nhóm đó (đường T2 của bộ đi bậc, phễu của bộ đi bậc không chạy lại; câu mà `chuanHoaB0` không đọc được, ví dụ tên tiếng Trung, thì dùng lại điều `hieuHangBuoc0` đã hiểu ở bước 1); giữ các nhóm đã loại ở bậc 4 trong `ungVien.biLoai`; gọi `quyetLoiRa` |
 | `HET_UNG_VIEN` | mọi cửa sổ đều bị dữ kiện bác và thứ tự đọc đã hết | không còn nhóm sống; `quyetLoiRa` chuyển chuyên gia với lý do hết ứng viên |
 | `BO_DI_BAC_TU_DAU` | thứ tự đọc rỗng hoặc bậc 4 lỗi | giữ kết quả của bước 0; lỗi được ghi ở `ghepChuoi.loiBac4`, không nuốt |
 
