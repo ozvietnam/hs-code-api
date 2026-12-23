@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { napLuatCong, chayCong, danhGiaChuoi468, chuanSo, vanTay } from './cong.mjs';
 import { napBieuMeta, laLoaiKhacThuan, taoBangChoCha } from './bang-anh-em.mjs';
-import { kiemBanGhi, kiemBangAnhEm, kiemTenKhacDocMotLan, LOAI_DIEU_KIEN, THU_MUC_DIEU_KIEN, tepCuaNutKhuon } from './khuon.mjs';
+import { kiemBanGhi, kiemBangAnhEm, kiemCoNho, kiemTenKhacDocMotLan, LOAI_DIEU_KIEN, THU_MUC_DIEU_KIEN, tepCuaNutKhuon } from './khuon.mjs';
 import { chuanChuong2, dungGoiChuong } from './goi-chuong.mjs';
 import { dungGoiNhom, lietKeNhom4, thuThapCayNhom } from './goi-nhom.mjs';
 import { LY_DO_CHUA_CHOT_M82, danhGiaNhanChuanChoMa } from './nhan-ket-qua-m82.mjs';
@@ -421,7 +421,7 @@ export function kiemKhoDocMotLan(hoSo = G.HO_SO_MAC_DINH) {
         continue;
       }
       soTep += 1;
-      const r = kiemTepDocMotLan(tuongDoi, fs.readFileSync(path.join(tmCh, f.name), 'utf8'));
+      const r = kiemCoNho(path.join(tmCh, f.name), tuongDoi, kiemTepDocMotLan);
       loi.push(...r.loi);
       soBanGhiDocMotLan += r.soBanGhi;
     }

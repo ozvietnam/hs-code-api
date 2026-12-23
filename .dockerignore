@@ -13,3 +13,16 @@ docs
 .env
 .env.*
 data/private
+
+# Kho chỉ dùng khi dựng dữ liệu trên bản checkout, máy chủ API không mở (đo 22/12/2026, kể cả khi mọi cờ HS_ bật).
+# doc-mot-lan: API đọc chuong.json, dieu-kien.jsonl, diem-mo-ho.jsonl (lib/tri-thuc/ho-so-doc.js, bac-chuong-luat.js) nên GIỮ ba tệp đó.
+data/ho-so-ma/doc-mot-lan/[0-9][0-9]/[0-9][0-9][0-9][0-9].json
+data/ho-so-ma/doc-mot-lan/[0-9][0-9]/bang-anh-em.jsonl
+data/ho-so-ma/doc-mot-lan/[0-9][0-9]/ten-khac.jsonl
+data/ho-so-ma/bang-anh-em
+# phan-quyet: API đọc ebti-en (lib/tri-thuc/ca-tuong-tu.js) nên GIỮ ebti-en.
+data/phan-quyet/cross-en
+data/phan-quyet/thu-doc
+data/loai-khac-enriched.json
+data/do-thi/soat-studio
+data/luat-goc/doi-chieu-tt31

@@ -22,7 +22,6 @@ import { GOC, doc, boKiem, co, napTrucTiep, tepMa } from './lib-luat.mjs';
 
 const { kiem, xong } = boKiem('test-nhan-dien-module');
 const TU = 'scripts/test-nhan-dien-module.mjs';
-const RE_ONE_SHOT = /^scripts\/apply-review-lo[^/]*\.mjs$/;
 
 const KHUON = [
   ['duong-dan-tu-URL', /new URL\((?:[^)]*,\s*)?import\.meta\.url\)\.pathname/],
@@ -77,10 +76,10 @@ export function timKhuonXau(danhSach) {
 
 /**
  * Mọi công cụ .js/.mjs còn sống trong scripts/ (đệ quy cả thư mục con như scripts/luat-goc/),
- * loại trừ các tệp one-shot scripts/apply-review-lo*.mjs và chính cổng này.
+ * chỉ loại trừ chính cổng này.
  */
 export function congCuSongScripts() {
-  return tepMa('scripts').filter((f) => f !== TU && !RE_ONE_SHOT.test(f));
+  return tepMa('scripts').filter((f) => f !== TU);
 }
 
 const cay = baoDongCayTest();
@@ -120,7 +119,7 @@ kiem('không tệp nào trong bao đóng dùng khuôn đường dẫn chỉ ch�
   xau.length === 0,
   xau.slice(0, 8).map((x) => `${x.tep}:${x.khuon}`).join(' '));
 kiem(`toàn bộ công cụ sống trong scripts/ quét được (${congCuScripts.length} tệp, gồm cả thư mục con)`,
-  congCuScripts.length > 500 && congCuScripts.some((f) => f.startsWith('scripts/luat-goc/')) && !congCuScripts.includes(TU) && !congCuScripts.some((f) => RE_ONE_SHOT.test(f)),
+  congCuScripts.length > 500 && congCuScripts.some((f) => f.startsWith('scripts/luat-goc/')) && !congCuScripts.includes(TU),
   `chỉ ${congCuScripts.length} tệp`);
 kiem('không công cụ sống nào trong scripts/ dùng khuôn đường dẫn chỉ chạy trên Linux',
   xauScripts.length === 0,
