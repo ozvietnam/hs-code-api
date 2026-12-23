@@ -359,6 +359,24 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   const rq = await run(QUANG, [R1_QUANG, R2_QUANG, R2_QUANG, R2_QUANG]);
   check('dòng ngược lời khách: "chưa qua nung kết" → 26011190, bỏ 26011290, vẫn 2 lượt AI', calls.length === 2 && rq.results[0]?.hs === '26011190' && !rq.results.some((x) => x.hs === '26011290') && /Chưa nung kết/.test(rq.results[0]?.reason || ''), JSON.stringify([calls.length, rq.status, rq.results.map((x) => [x.hs, x.reason])]));
 
+  check('dòng ngược lời khách: đổi dòng thì tin cậy không quá 60 và cần người xem', rq.results[0]?.confidence <= 60 && rq.review?.needed === true, JSON.stringify([rq.results[0]?.confidence, rq.review]));
+  // AI hỏi lại đúng điều khách đã nói: đổi dòng rồi thì bỏ câu đó, giữ câu khác.
+  const cauNung = { question: 'Quặng đã nung kết hay chưa?', fact: 'nung kết' }; const cauHat = { question: 'Cỡ hạt bao nhiêu mm?', fact: 'cỡ hạt' };
+  for (const [ten, cauHoi, conLai] of [['chỉ hỏi nung kết', [cauNung], 0], ['hỏi cả cỡ hạt', [cauNung, cauHat], 1]]) {
+    const kq = await run(QUANG, [R1_QUANG, { ...R2_QUANG, decision: 'HOI', questions: cauHoi }, { ...R2_QUANG, decision: 'HOI', questions: cauHoi }, { ...R2_QUANG, decision: 'HOI', questions: cauHoi }]);
+    const hoi = kq.nextAction?.questions || [];
+    check(`dòng ngược lời khách, ${ten}: → 26011190, không hỏi lại điều khách đã nói`, kq.results[0]?.hs === '26011190' && hoi.length === conLai && !hoi.some((q) => /nung kết/.test(q.questionVi)), JSON.stringify([kq.status, kq.results.map((x) => x.hs), hoi]));
+  }
+  // Thông số gửi dạng mảng cũng là lời khách.
+  const rm = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs: ['chưa qua nung kết', 'cỡ hạt dưới 15 cm'] }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
+  check('dòng ngược lời khách: thông số dạng mảng cũng được đọc', rm.results[0]?.hs === '26011190', JSON.stringify([rm.status, rm.results.map((x) => x.hs)]));
+  // Không có dòng đối ứng duy nhất: giữ mã, nhưng nói rõ và cần người xem.
+  const HUT = { tenHang: 'Máy hút mùi nhà bếp chưa lắp bộ phận lọc' };
+  const R1_HUT = { product: { nameVi: 'máy hút mùi', nameEn: 'cooker hood', nameZh: '', purpose: 'hút mùi bếp', mechanism: 'quạt hút', material: 'thép', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841460', why: 'nắp chụp hút có quạt', confidence: 90 }], verify: { searchVi: ['máy hút mùi'], codes8: ['84146011'], micQuery: null, unknowns: [] } };
+  const R2_HUT = { decision: 'CHOT', hs: '84146011', confidence: 92, reason: 'nắp chụp hút 84.14', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'máy hút mùi', evidence: 'Máy hút mùi nhà bếp' }, { stream: 'CHU_GIAI', claim: 'nhóm 84.14', ref: '8414' }], conditions: [], alternatives: [], questions: [] };
+  const rh = await run(HUT, [R1_HUT, R2_HUT, R2_HUT, R2_HUT]);
+  check('dòng ngược lời khách, không có dòng thay: cần người xem, có lý do và cảnh báo, tin cậy không quá 60', rh.results[0]?.hs !== '84146011' || (rh.review?.needed === true && /Khách nói rõ/.test(rh.review.reasons.join(' ')) && rh.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach') && rh.results[0].confidence <= 60), JSON.stringify([rh.status, rh.results.map((x) => [x.hs, x.confidence]), rh.review, rh.antiPatternWarnings]));
+
   // Chống lệch: prompt in nhãn từ CHÍNH bảng verifyQuote dùng, và MỌI dòng có nội dung của khối "HỒ SƠ GỐC" chép nguyên văn
   // (kèm nhãn) đều kiểm được với nguồn căn cứ classifyLoop dựng. Thêm dòng/nhãn mới vào round1Input mà quên bảng hoặc quên
   // nguồn căn cứ → đỏ ở đây.

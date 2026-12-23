@@ -20,6 +20,8 @@ for (const [ma, cau, sang] of [
   ['26011190', 'Quặng sắt đã nung kết dạng viên', '26011290'],
   ['84212122', 'Bình lọc nước 1.000 lít/giờ quay tay', '84212123'],
   ['84212122', 'Bình lọc nước ko dùng điện', '84212123'],
+  ['26011290', 'Quặng sắt không phải loại đã nung kết', '26011190'],
+  ['94029013', 'Bàn mổ chạy điện 220V', '94029012'],
 ]) {
   const k = dongNguocLoiKhach(ma, cau);
   check(`dòng ngược lời khách: ${ma} "${cau.slice(0, 40)}" → ${sang}`, k?.sang === sang, JSON.stringify(k));
@@ -33,7 +35,25 @@ for (const [ma, cau, vi] of [
   ['84149041', 'Cánh gạt cacbon của máy bơm hút chân không hoạt động bằng điện', '"chân không" không phải phủ định'],
   ['73239110', 'Chảo bằng gang đúc chưa tráng men', 'chữ "chưa" nằm giữa cụm'],
   ['', 'gì đó', 'mã rỗng'],
+  ['84212123', 'Đèn LED không dùng pin', '"không dùng pin" là phủ định'],
+  ['84212123', 'Bình lọc nước không có động cơ điện', '"không có động cơ điện" là phủ định'],
+  ['84212123', 'Bình lọc nước không motor, vận hành cơ học', '"không motor" là phủ định'],
+  ['84212122', 'Bình lọc nước loại điện phân không có motor', 'không có motor chưa phải là không dùng điện'],
+  ['84212122', 'Bình lọc nước dùng điện, van xả vận hành bằng tay', 'khách nói cả điện lẫn tay'],
+  ['84212122', 'Bình lọc nước có hoặc không hoạt động bằng điện', 'khách để ngỏ "có hoặc không"'],
+  ['26011290', 'Quặng sắt đã hoặc chưa nung kết', 'khách để ngỏ "đã hoặc chưa"'],
+  ['26011290', 'Quặng sắt chưa tuyển đã nung kết', 'chữ "đã" đứng gần cụm hơn chữ "chưa"'],
+  ['18063200', 'Sô cô la có hạnh nhân', '"hạnh nhân" không phải "nhân"'],
+  ['29012100', 'Khí ethylene có model no 123', '"no" là số hiệu'],
+  ['70099100', 'Kính gương chưa có khung', '"chưa có" là phủ định'],
 ]) check(`dòng ngược lời khách, im lặng khi ${vi}`, dongNguocLoiKhach(ma, cau) === null, JSON.stringify(dongNguocLoiKhach(ma, cau)));
+// Hai thuộc tính ghép trong một nhóm: không được đổi sang mã trái thuộc tính còn lại.
+for (const [ma, cau, sai] of [
+  ['09011290', 'Cà phê đã rang, đã khử chất caffeine', '09012119'],
+  ['40094190', 'ống cao su chưa gia cố hoặc kết hợp với vật liệu, không kèm phụ kiện', '40091290'],
+  ['57024190', 'thảm từ lông cừu có cấu tạo nổi vòng chưa hoàn thiện', '57023990'],
+]) check(`dòng ngược lời khách: "${cau.slice(0, 40)}" không đổi sang ${sai}`, dongNguocLoiKhach(ma, cau)?.sang !== sai, JSON.stringify(dongNguocLoiKhach(ma, cau)));
+check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiện không bị nói là "có nổi vòng, chưa hoàn thiện"', !/có cấu tạo nổi vòng, chưa hoàn thiện/.test(dongNguocLoiKhach('57024110', 'Thảm không có cấu tạo nổi vòng đã hoàn thiện')?.reasonVi || ''));
 {
   const tb = readFileSync(new URL('../data/precedents.json', import.meta.url), 'utf8');
   const ds = Object.values(JSON.parse(tb)).flat().filter((r) => r && r.outcome).map((r) => [String(r.outcome).replace(/\D/g, ''), `${r.productName || ''} ; ${r.productDescription || r.description || ''}`])
@@ -43,6 +63,12 @@ for (const [ma, cau, vi] of [
   const bat = ds.filter(([ma, cau]) => dongNguocLoiKhach(ma, cau)); const oan = bat.filter(([ma]) => !KHAI_SAI.has(ma));
   check('dòng ngược lời khách: bắt đúng ba tờ khai tự khai ngược', bat.length === 3 && new Set(bat.map(([ma]) => ma)).size === 3, JSON.stringify(bat.map(([ma]) => ma)));
   check(`dòng ngược lời khách: ${ds.length} mô tả có mã đúng, không ca nào bị bắt oan (${oan.length})`, ds.length > 9000 && oan.length === 0, JSON.stringify(oan.slice(0, 9)));
+  // Chiều ngược lại: gán mọi mã sai cùng nhóm cho từng mô tả, đếm xem phép kiểm bắt được bao nhiêu và có dòng thay bao nhiêu.
+  const cungNhom = {};
+  for (const ma of Object.keys(JSON.parse(readFileSync(new URL('../data/tax.json', import.meta.url), 'utf8')))) if (ma.length === 8) (cungNhom[ma.slice(0, 4)] ||= []).push(ma);
+  const sai = [...new Set(ds.map((d) => d.join('|')))].map((x) => [x.slice(0, 8), x.slice(9)]).filter(([ma]) => ma.length === 8)
+    .flatMap(([ma, cau]) => (cungNhom[ma.slice(0, 4)] || []).filter((m) => m !== ma).map((m) => dongNguocLoiKhach(m, cau))).filter(Boolean);
+  check(`dòng ngược lời khách: gán mã sai cùng nhóm thì bắt được ${sai.length} lượt, ${sai.filter((k) => k.sang).length} lượt có dòng thay`, sai.length > 500);
 }
 for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ']) {
   const t0 = Date.now(); dongNguocLoiKhach('26011290', w.repeat(40000)); dongNguocLoiKhach('84212122', w.repeat(40000));
