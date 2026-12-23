@@ -277,6 +277,14 @@ export function kiemPhieuDangKyGpu(phieu = {}, { kiemTraTepVao = false } = {}) {
         } else if (coCongApiChat && dsLap.length && !coChongLapHopLe) {
           // Loi cu the da duoc ghi nhan o tren.
         }
+        const coNguoiMoHinh = /(?:^|\s)--nguoi(?:=|\s+)["']?MO_HINH(?::|["'\s]|$)/i.test(buocHoiThoai);
+        const coTongTuJsonl = /(?:^|\s)--tong-tu-jsonl(?:\s|=|$)/i.test(buocHoiThoai);
+        const coChoNhomDungS8 = /(?:^|\s)--cho-nhom-dung(?:\s|$)/i.test(buocHoiThoai) && /(?:^|\s)--cau-s8(?:\s|$)/i.test(buocHoiThoai);
+        const coCongKhachMoHinh = /(?:^|\s)--cong-khach-mo-hinh(?:\s|$)/i.test(buocHoiThoai);
+        const coCongChuan = /(?:^|\s)--cong-chuan(?:\s|$)/i.test(buocHoiThoai);
+        if (coNguoiMoHinh && !coTongTuJsonl && !coChoNhomDungS8 && !coCongKhachMoHinh && !coCongChuan) {
+          loi.push('do-hoi-thoai.mjs khi dung --nguoi=MO_HINH o buoc chay chinh bat buoc kem --cong-khach-mo-hinh (tru --cho-nhom-dung --cau-s8 hoac --cong-chuan)');
+        }
       }
       if (/1692|lo-[123]/i.test(`${ten} ${vao}`) && !/--buoc(?:=|\s+)["']?1["']?\b/i.test(lenh) && !/--cho-nhom-dung\b/i.test(lenh)) {
         loi.push('do-hoi-thoai.mjs lo day du (1.692 ca) bat buoc ghi --buoc=1 --bo-ma-cu (mac dinh buoc=4 chi chay 454 ca)');
