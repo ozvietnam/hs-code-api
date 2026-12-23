@@ -29,6 +29,14 @@ check('câu trích đặc tính kiểm với hồ sơ GỐC → verified', r.res
 check('vòng 2 nhận chú giải + dòng biểu thuế nhóm 8201', /NHÓM 8201/.test(calls[1].user) && /82019000/.test(calls[1].user));
 check('có ECUS, dossier 3 thứ tiếng', r.ecus && r.dossier.product.nameEn === 'telescopic pole fruit picker knife');
 
+// 1b. Thông báo phân loại chỉ trùng chất liệu ("vải lưới polyester") không được kéo giày sang nhóm vải: đo máy thật 23/12/2026 ra 5903.90.90.
+{
+  const R1_GIAY = { product: { nameVi: 'Giày chạy bộ nam', nameEn: "Men's running shoes", purpose: 'chạy bộ, đi hàng ngày', material: 'mũ vải lưới polyester, đế ngoài cao su' }, hypotheses: [{ heading4: '6404', subheading6: '640411', confidence: 90, why: 'giày mũ vải, đế cao su' }], verify: { headings: ['6404'], codes8: ['64041190', '64041990'], unknowns: [] } };
+  const HOI = { decision: 'HOI', hs: '640411', confidence: 88, reason: 'chưa rõ đế có gắn đinh không', basis: [], conditions: [], alternatives: [{ hs: '64041190', whyNot: '' }], questions: [{ question: 'Đế giày có gắn đinh không?', fact: 'đế gắn đinh' }] };
+  const g = await run({ tenHang: 'Giày chạy bộ nam', chatLieu: 'mũ vải lưới polyester, đế ngoài cao su', congDung: 'chạy bộ, đi hàng ngày' }, [R1_GIAY, HOI, HOI, HOI]);
+  check('giày có mũ vải lưới polyester không bị thông báo về vải lưới kéo sang nhóm 59.03', (g.results || []).length > 0 && g.results.every((x) => x.hs.startsWith('64')), JSON.stringify([(g.results || []).map((x) => x.hs), g.status]));
+}
+
 // 0b. Đo ms từng pha (backlog 09 bước 0): phases có r1Ms/gatherMs/llmMs hợp lệ, tổng khớp engine.ms.
 {
   const ph = r.engine.phases || {};
