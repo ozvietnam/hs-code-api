@@ -352,6 +352,21 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('nhãn hồ sơ: cả luồng ca prod → 83059010 sau 2 lượt AI, không NEEDS_EXPERT/GATE_BLOCKED', calls.length === 2 && rc.results[0]?.hs === '83059010' && rc.status !== 'NEEDS_EXPERT' && rc.nextAction?.reasonCode !== 'GATE_BLOCKED' && !(rc.engine.gates[0].blocks || []).length, JSON.stringify([calls.length, rc.status, rc.nextAction?.reasonCode, rc.engine.gates]));
   check('nhãn hồ sơ: không còn "Cần xác nhận: Vật liệu… / Hàng dùng…" cho điều kiện đã có câu trích', !rc.missing.some((m) => /Cần xác nhận: (Vật liệu|Hàng dùng)/.test(m)), JSON.stringify(rc.missing));
 
+  // Chống lệch: prompt in nhãn từ CHÍNH bảng verifyQuote dùng, và MỌI dòng có nội dung của khối "HỒ SƠ GỐC" chép nguyên văn
+  // (kèm nhãn) đều kiểm được với nguồn căn cứ classifyLoop dựng. Thêm dòng/nhãn mới vào round1Input mà quên bảng hoặc quên
+  // nguồn căn cứ → đỏ ở đây.
+  const RICH = { nameZh: '回形针 镀镍 28mm 100枚/盒', tenHang: 'Kẹp giấy văn phòng bằng thép mạ niken', specs: 'Chiều dài: 28 mm\nSố lượng: 100 chiếc/hộp', chatLieu: 'thép mạ niken', congDung: 'kẹp giữ giấy tờ văn phòng', chucNang: 'kẹp giấy', customerDescription: 'kẹp giấy loại tròn', model: 'KG-28', brand: 'Deli', facts: [{ key: 'material', labelVi: 'Chất liệu', valueVi: 'thép mạ niken', evidence: '材质：镀镍钢' }], imageTexts: ['材质 镀镍钢\n规格 28mm', { url: 'x', text: '100枚/盒' }] };
+  const prompt = round1Input(RICH);
+  const srcRich = [groundingSourceOf(RICH), RICH.imageTexts.map((t) => (typeof t === 'string' ? t : t.text)).join('\n')].join('\n');
+  const lines = prompt.split('\n').map((l) => l.trim()).filter(Boolean);
+  const content = lines.filter((l) => !l.endsWith(':'));
+  const headers = lines.filter((l) => l.endsWith(':'));
+  check('nhãn hồ sơ: round1Input in nhãn từ bảng dùng chung DOSSIER_LABELS', [DOSSIER_LABELS.tieuDe, DOSSIER_LABELS.tenKhac, DOSSIER_LABELS.thongSo, DOSSIER_LABELS.duKien, DOSSIER_LABELS.chuAnh, ...DOSSIER_LABELS.truong].every((l) => prompt.includes(`${l}:`)) && prompt.includes(`[${DOSSIER_LABELS.goc}: `) && prompt.includes(`[${DOSSIER_LABELS.anh} 1] `), prompt);
+  const lech = content.filter((l) => verifyQuote(l, srcRich) !== 'ok');
+  check('nhãn hồ sơ: mọi dòng có nội dung của HỒ SƠ GỐC chép nguyên văn kèm nhãn → kiểm được', content.length === 12 && !lech.length, JSON.stringify([content.length, lech]));
+  check('nhãn hồ sơ: dòng tiêu đề mục (chỉ có nhãn) không phải câu trích', headers.length === 3 && headers.every((l) => verifyQuote(l, srcRich) === 'bad'), JSON.stringify(headers));
+}
+
   // Máy thật 23/12/2026: khách ghi "chưa qua nung kết", AI chọn dòng dưới "Đã nung kết". Máy đổi sang dòng đối ứng, không gọi thêm AI.
   const QUANG = { tenHang: 'Quặng sắt chưa qua nung kết, khoáng Goethite, hàm lượng sắt 64,3 phần trăm' };
   const R1_QUANG = { product: { nameVi: 'quặng sắt', nameEn: 'iron ore', nameZh: '', purpose: 'luyện gang', mechanism: 'không áp dụng', material: 'quặng', form: 'nguyên liệu', evidence: { material: 'Quặng sắt' } }, hypotheses: [{ chapter: '26', heading4: '2601', subheading6: '260112', why: 'quặng sắt', confidence: 90 }], verify: { searchVi: ['quặng sắt'], codes8: ['26011290'], micQuery: null, unknowns: [] } };
@@ -389,21 +404,6 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   if (coCu === undefined) delete process.env.HS_CHAN_CHOT_DONG_HOI_R1; else process.env.HS_CHAN_CHOT_DONG_HOI_R1 = coCu;
   check('dòng ngược lời khách, không có dòng thay mà đang hỏi thêm: vẫn báo người xem', rh2.results[0]?.hs !== '84146011' || (rh2.review?.needed === true && rh2.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach')), JSON.stringify([rh2.status, rh2.results.map((x) => [x.hs, x.confidence]), rh2.review]));
   check('dòng ngược lời khách, không có dòng thay: cần người xem, có lý do và cảnh báo, tin cậy không quá 60', rh.results[0]?.hs !== '84146011' || (rh.review?.needed === true && /Khách nói rõ/.test(rh.review.reasons.join(' ')) && rh.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach') && rh.results[0].confidence <= 60), JSON.stringify([rh.status, rh.results.map((x) => [x.hs, x.confidence]), rh.review, rh.antiPatternWarnings]));
-
-  // Chống lệch: prompt in nhãn từ CHÍNH bảng verifyQuote dùng, và MỌI dòng có nội dung của khối "HỒ SƠ GỐC" chép nguyên văn
-  // (kèm nhãn) đều kiểm được với nguồn căn cứ classifyLoop dựng. Thêm dòng/nhãn mới vào round1Input mà quên bảng hoặc quên
-  // nguồn căn cứ → đỏ ở đây.
-  const RICH = { nameZh: '回形针 镀镍 28mm 100枚/盒', tenHang: 'Kẹp giấy văn phòng bằng thép mạ niken', specs: 'Chiều dài: 28 mm\nSố lượng: 100 chiếc/hộp', chatLieu: 'thép mạ niken', congDung: 'kẹp giữ giấy tờ văn phòng', chucNang: 'kẹp giấy', customerDescription: 'kẹp giấy loại tròn', model: 'KG-28', brand: 'Deli', facts: [{ key: 'material', labelVi: 'Chất liệu', valueVi: 'thép mạ niken', evidence: '材质：镀镍钢' }], imageTexts: ['材质 镀镍钢\n规格 28mm', { url: 'x', text: '100枚/盒' }] };
-  const prompt = round1Input(RICH);
-  const srcRich = [groundingSourceOf(RICH), RICH.imageTexts.map((t) => (typeof t === 'string' ? t : t.text)).join('\n')].join('\n');
-  const lines = prompt.split('\n').map((l) => l.trim()).filter(Boolean);
-  const content = lines.filter((l) => !l.endsWith(':'));
-  const headers = lines.filter((l) => l.endsWith(':'));
-  check('nhãn hồ sơ: round1Input in nhãn từ bảng dùng chung DOSSIER_LABELS', [DOSSIER_LABELS.tieuDe, DOSSIER_LABELS.tenKhac, DOSSIER_LABELS.thongSo, DOSSIER_LABELS.duKien, DOSSIER_LABELS.chuAnh, ...DOSSIER_LABELS.truong].every((l) => prompt.includes(`${l}:`)) && prompt.includes(`[${DOSSIER_LABELS.goc}: `) && prompt.includes(`[${DOSSIER_LABELS.anh} 1] `), prompt);
-  const lech = content.filter((l) => verifyQuote(l, srcRich) !== 'ok');
-  check('nhãn hồ sơ: mọi dòng có nội dung của HỒ SƠ GỐC chép nguyên văn kèm nhãn → kiểm được', content.length === 12 && !lech.length, JSON.stringify([content.length, lech]));
-  check('nhãn hồ sơ: dòng tiêu đề mục (chỉ có nhãn) không phải câu trích', headers.length === 3 && headers.every((l) => verifyQuote(l, srcRich) === 'bad'), JSON.stringify(headers));
-}
 
 // ── OZV-398: dàn mục chú giải noteOutline trong headingBlock (thay clip 450 làm 203/235 nhóm mất mục con) ──
 {
