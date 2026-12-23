@@ -510,13 +510,14 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc ≤ 8 KB, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1.
+  // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1. Bậc gốc và bậc Chương
+  // đưa trọn theo kho luật (không trần cỡ); trần 8 KB chỉ áp lên phần tuỳ chọn của bậc 4 số trở xuống.
   // CHỈ GET, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
   if (resource === 'goi_bac') {
-    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?goc=1 (mọi Chương) → ?ungVienChuong=33,34,38&q=<mô tả> → ?nut=38 (các nhóm của Chương) → ?ungVien=3401,3808&q=<mô tả> → ?nut=<mã 4–8 số>; thêm &du=1 để lấy đủ nguyên văn' });
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?goc=1 (mọi Chương) → ?nut=38&du=1 (trọn chú giải Phần, Chương và mọi nhóm của Chương) → ?ungVien=3401,3808&q=<mô tả>&du=1 (tối đa 5 nhóm) → ?nut=<mã 4–8 số>&du=1' });
+    const saiDauVao = (cau) => res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: [cau] });
     const nutQ = String(req.query.nut || '').trim();
     const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
-    const ungVienChuong = String(req.query.ungVienChuong || '').split(',').map((x) => x.trim()).filter(Boolean);
     const gocQ = /^(1|on|true)$/i.test(String(req.query.goc ?? '').trim());
     const qQ = String(req.query.q || '').slice(0, 300);
     const duRaw = req.query.du !== undefined ? String(req.query.du).trim() : '';
@@ -524,11 +525,13 @@ module.exports = async function handler(req, res) {
     if (duRaw !== '') {
       if (/^(1|on|true)$/i.test(duRaw)) duQ = true;
       else if (/^(0|off|false)$/i.test(duRaw)) duQ = false;
-      else return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Tham số du chỉ nhận 1/on/true hoặc 0/off/false.'] });
+      else return saiDauVao('Tham số du chỉ nhận 1/on/true hoặc 0/off/false.');
     }
-    if (!nutQ && !ungVien.length && !ungVienChuong.length && !gocQ) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?goc=1, ?ungVienChuong=<chương 2 số, cách nhau dấu phẩy>, ?nut=<chương 2 số, mã HS 4–8 số hoặc nút :tdN> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
+    if (!nutQ && !ungVien.length && !gocQ) return saiDauVao('Cần ?goc=1, ?nut=<chương 2 số, mã HS 4–8 số hoặc nút bieu:…> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.');
+    // Bậc gốc không đi chung với bộ chọn khác: gọi lẫn thì báo sai, không tự chọn hộ.
+    if (gocQ && (nutQ || ungVien.length)) return saiDauVao('Mỗi lần gọi chỉ dùng MỘT bộ chọn: goc, ungVien hoặc nut.');
     try {
-      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, ...(!nutQ && !ungVien.length && ungVienChuong.length ? { ungVienChuong } : {}), ...(!nutQ && !ungVien.length && !ungVienChuong.length ? { goc: gocQ } : {}), q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}) });
+      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, ...(gocQ ? { goc: true } : {}), q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}) });
       if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);

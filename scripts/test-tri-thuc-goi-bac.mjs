@@ -1,7 +1,10 @@
 // scripts/test-tri-thuc-goi-bac.mjs — Móng v2 khâu 2 (M-87): gói luật theo bậc ≤ 8 KB. Ca thuận (móng tay giả đi trọn 4 bậc) và ca ngược.
 import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { goiBac, TRAN, datLaiGoiBac } = require('../lib/tri-thuc/goi-bac.js');
+const { chu, nap, datNguonChu } = require('../lib/tri-thuc/ghim-toa-do.js');
 
 let dat = 0; let sai = 0;
 const ca = (ten, fn) => { try { fn(); dat++; } catch (e) { sai++; console.log('SAI', ten, '—', e.message); } };
@@ -81,17 +84,24 @@ ca('cua-api', () => {
   can(bac4.code === 200 && bac4.json?.phanBiet?.length >= 1, `${bac4.code}`);
   can(goi({}, { nut: '392690' }).code === 401, 'khong khoa phai 401');
   can(goi({ authorization: 'Bearer khoa-thu' }, {}).code === 400, 'thieu tham so phai 400');
-  // Ba lối vào từ trên cùng: bậc gốc, gói bậc 2 số theo danh sách Chương, các nhóm của một Chương.
+  // Lối vào từ trên cùng: bậc gốc và bậc Chương (trọn chú giải khi du=1).
   const k = { authorization: 'Bearer khoa-thu' };
   const goc = goi(k, { goc: '1' });
-  can(goc.code === 200 && goc.json?.bac === 'gốc' && goc.json.luaChon.length === 21, `goc ${goc.code}`);
-  const b2 = goi(k, { ungVienChuong: '33, 34,38', q: Q, du: '1' });
-  can(b2.code === 200 && b2.json?.bac === '2 số' && b2.json.luaChon.map((x) => x.ma).join() === '33,34,38', `bac 2 ${b2.code}`);
+  can(goc.code === 200 && goc.json?.bac === 'gốc' && goc.json.luaChon.length === 21 && goc.json.chuongNgoaiPhan.length === 1, `goc ${goc.code}`);
   const ch = goi(k, { nut: '38' });
-  can(ch.code === 200 && ch.json?.bac === 'nhóm trong chương' && ch.json.luaChon.length === 27, `chuong ${ch.code}`);
-  can(goi(k, { nut: '77' }).code === 400 && goi(k, { ungVienChuong: 'ab' }).code === 400 && goi(k, { goc: '0' }).code === 400, 'dau vao sai phai 400');
-  can(goi(k, { goc: '1', nut: '392690', q: Q }).json?.bac !== 'gốc', 'co nut thi nut thang');
-  can(goi({}, { goc: '1' }).code === 401, 'bac goc cung kin nhu cac bac khac');
+  can(ch.code === 200 && ch.json?.bac === 'nhóm trong chương' && ch.json.luaChon.length === 27 && ch.json.chuGiaiConLai.chuong > 0 && !ch.json.chuGiaiChuong, `chuong ${ch.code}`);
+  const chDu = goi(k, { nut: 'bieu:38', du: '1' });
+  can(chDu.code === 200 && chDu.json.chuGiaiChuong.length === ch.json.chuGiaiConLai.chuong && chDu.json.chuGiaiPhan.length === ch.json.chuGiaiConLai.phan, `chuong du ${chDu.code}`);
+  const loi = (query) => { const r = goi(k, query); return r.code === 400 ? String(r.json?.chiTiet?.[0] || '') : `KHONG_400:${r.code}`; };
+  can(goi(k, { nut: '77' }).code === 400 && /^Cần \?goc=1/.test(loi({ goc: '0' })), `chuong khong co va goc=0 phai 400: ${loi({ goc: '0' })}`);
+  // Gói bậc 2 số (bản rút từ hồ sơ đọc một lần) KHÔNG mở ra cổng: gửi ungVienChuong một mình thì vẫn là thiếu bộ chọn.
+  can(/^Cần \?goc=1/.test(loi({ ungVienChuong: '33,34,38' })), loi({ ungVienChuong: '33,34,38' }));
+  can(goi(k, { goc: '1', ungVienChuong: '33,34,38' }).json?.bac === 'gốc', 'ungVienChuong gui kem goc cung khong mo goi bac 2 so');
+  // Bậc gốc không đi chung với bộ chọn khác; lối gọi cũ nut + ungVien giữ nguyên (nut thắng).
+  for (const lan of [{ goc: '1', nut: '392690' }, { goc: '1', ungVien: '3926' }, { goc: '1', nut: '38', du: '1' }]) can(/MỘT bộ chọn/.test(loi(lan)), `${JSON.stringify(lan)}: ${loi(lan)}`);
+  const cu = goi(k, { nut: '392690', ungVien: '3304', q: Q });
+  can(cu.code === 200 && cu.json.nut === tot.json.nut && cu.json.luaChon.length === 8, 'nut + ungVien nhu cu');
+  can(goi({}, { goc: '1' }).code === 401 && goi({}, { nut: '38', du: '1' }).code === 401, 'bac goc va bac Chuong cung kin nhu cac bac khac');
 });
 
 
@@ -431,44 +441,110 @@ ca('toc-do-am-bo-dem-an-toan-ci', () => {
   can(msGb < tranGb, `goiBac bac4 am 20 luot qua cham: ${msGb.toFixed(2)} ms (>= ${tranGb} ms)`);
 });
 
-// ── Đi luật từ trên cùng: bậc gốc → gói bậc 2 số → các nhóm của Chương → gói bậc 4 số → các bậc dưới. ──
+// ── Đi luật từ trên cùng: bậc gốc → bậc Chương (trọn chú giải Phần, Chương) → gói bậc 4 số → các bậc dưới. ──
 // Ca thật 23/12/2026: găng lau tẩm dung dịch sát khuẩn. Phễu theo chữ trả 18 nhóm toàn găng tay, không có 38.08; đi từ gốc thì
-// 38.08 luôn nằm trong lựa chọn, vì bậc gốc và bậc "nhóm trong Chương" liệt kê đủ, không lọc.
-ca('goc-du-phan-va-chuong', () => {
+// 38.08 luôn nằm trong lựa chọn, vì bậc gốc và bậc Chương liệt kê đủ theo Biểu, không lọc theo tên hàng.
+// Đối chiếu bằng nguồn ĐỘC LẬP với lib: đọc thẳng tệp kho luật gốc, và bảng Phần của Danh mục HS chép tay dưới đây.
+const docKho = (tep) => fs.readFileSync(fileURLToPath(new URL(`../data/luat-goc/${tep}`, import.meta.url)), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const KHO_BIEU = docKho('bieu.jsonl');
+const KHO_PHAN = docKho('phan.jsonl');
+const KHO_CHUONG = docKho('chuong.jsonl');
+const VAN = new Map([...KHO_BIEU, ...KHO_PHAN, ...KHO_CHUONG].map((x) => [x.id, String(x.nguyenVan).normalize('NFC')]));
+const CHUONG_BIEU = KHO_BIEU.filter((x) => /^bieu:\d{2}$/.test(x.id)).map((x) => x.id.slice(5));
+const NHOM_BIEU = KHO_BIEU.filter((x) => /^bieu:\d{4}$/.test(x.id)).map((x) => x.id.slice(5));
+const PHAN_HS = [['I', 1, 5], ['II', 6, 14], ['III', 15, 15], ['IV', 16, 24], ['V', 25, 27], ['VI', 28, 38], ['VII', 39, 40], ['VIII', 41, 43], ['IX', 44, 46], ['X', 47, 49], ['XI', 50, 63], ['XII', 64, 67], ['XIII', 68, 70], ['XIV', 71, 71], ['XV', 72, 83], ['XVI', 84, 85], ['XVII', 86, 89], ['XVIII', 90, 92], ['XIX', 93, 93], ['XX', 94, 96], ['XXI', 97, 97]];
+const phanCua = (cc) => (PHAN_HS.find(([, tu, den]) => Number(cc) >= tu && Number(cc) <= den) || [])[0] || null;
+const nutKho = (kho, goc, dk) => kho.filter((x) => String(x.id).startsWith(`${goc}:`) && dk(x)).map((x) => x.id);
+const laLuat = (loai) => (x) => x.lop === 'LUAT' && x.loai === loai;
+const giong = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const dungChu = (ds) => ds.every((x) => x.chu && x.chu === VAN.get(x.id));
+
+ca('goc-du-moi-chuong-cua-bieu', () => {
   const g = goiBac({ goc: true });
   can(g.bac === 'gốc' && g.luaChon.length === 21, `${g.bac} ${g.luaChon.length}`);
-  const ch = g.luaChon.flatMap((p) => p.chuong);
-  can(ch.length === 96 && new Set(ch.map((c) => c.id)).size === 96, `so chuong ${ch.length}`);
-  can(ch.every((c) => /^chuong:\d{2}$/.test(c.id) && c.id === `chuong:${c.ma}` && c.chu), 'chuong thieu ten');
-  can(!ch.some((c) => c.ma === '77'), 'Chuong 77 de danh, khong co trong Bieu');
-  can(g.luaChon.find((p) => p.id === 'phan:VI').chuong.some((c) => c.ma === '38'), 'Chuong 38 phai nam duoi Phan VI');
-  can(g.luaChon.every((p) => /^PHẦN [IVX]+:/.test(p.chu)), 'ten Phan phai la nguyen van');
+  can(giong(g.luaChon.map((p) => p.id), PHAN_HS.map(([p]) => `phan:${p}`)) && dungChu(g.luaChon), 'thieu Phan hoac ten Phan khong nguyen van');
+  for (const p of g.luaChon) for (const c of p.chuong) can(`phan:${phanCua(c.ma)}` === p.id, `Chuong ${c.ma} xep sai Phan ${p.id}`);
+  const tatCa = [...g.luaChon.flatMap((p) => p.chuong), ...g.chuongNgoaiPhan];
+  can(giong(tatCa.map((c) => c.ma).sort(), [...CHUONG_BIEU].sort()), `goc lech Bieu: ${tatCa.length} so voi ${CHUONG_BIEU.length}`);
+  can(CHUONG_BIEU.length === 97 && tatCa.every((c) => c.id === `chuong:${c.ma}` && c.chu && c.chu === (VAN.get(c.id) || VAN.get(`bieu:${c.ma}`))), 'ten Chuong khong nguyen van');
+  can(giong(g.chuongNgoaiPhan.map((c) => c.ma), CHUONG_BIEU.filter((cc) => !phanCua(cc))), 'Chuong ngoai 21 Phan phai nam o chuongNgoaiPhan');
+  can(g.chuongNgoaiPhan.some((c) => c.ma === '98') && !tatCa.some((c) => c.ma === '77'), 'Chuong 98 phai co, Chuong 77 de danh thi khong');
+  can(g.kichThuoc === Buffer.byteLength(JSON.stringify(g)), 'kichThuoc phai dung so byte');
 });
-ca('goc-khong-lam-doi-cac-loi-goi-cu', () => {
+ca('goc-thieu-ten-thi-bao-loi-va-khong-luu-dem', () => {
+  const thuMuc = nap().thuMuc;
+  try {
+    datLaiGoiBac();
+    datNguonChu((id) => (id === 'chuong:38' || id === 'bieu:38' ? null : chu(id, thuMuc)));
+    const hong = goiBac({ goc: true });
+    can(hong.loi && /38/.test(hong.loi[0]), `nguon thieu ten Chuong 38 phai bao loi: ${JSON.stringify(hong).slice(0, 120)}`);
+  } finally { datNguonChu(null); }
+  const lanh = goiBac({ goc: true });
+  can(!lanh.loi && lanh.luaChon.find((p) => p.id === 'phan:VI').chuong.some((c) => c.ma === '38'), 'nguon lanh lai thi goc phai du, khong giu ban hong');
+});
+ca('thu-tu-bo-chon', () => {
   can(goiBac({}).loi && goiBac({ goc: false }).loi && goiBac({ goc: 'true' }).loi, 'chi goc === true moi mo bac goc');
   can(goiBac({ goc: true, nut: '3926', q: Q }).bac !== 'gốc', 'co nut thi nut thang');
+  can(goiBac({ goc: true, ungVien: ['3926', '3304'] }).bac !== 'gốc' && goiBac({ goc: true, ungVienChuong: ['38', '39'] }).bac === '2 số', 'co bo chon khac thi khong mo bac goc');
 });
-ca('nhom-trong-chuong', () => {
-  const a = goiBac({ nut: '38' }); const b = goiBac({ nut: 'chuong:38' });
-  can(JSON.stringify(a) === JSON.stringify(b), 'hai cach ghi chuong phai cho mot ket qua');
-  can(a.bac === 'nhóm trong chương' && a.nut === 'chuong:38' && a.luaChon.length === 27, `${a.bac} ${a.luaChon.length}`);
-  can(a.luaChon.every((x) => /^bieu:38\d{2}$/.test(x.id) && x.ma === x.id.slice(5) && x.chu), 'nhom phai thuoc Chuong 38 va co ten');
-  can(a.duongDan.map((x) => x.id).join() === 'phan:VI,chuong:38', a.duongDan.map((x) => x.id).join());
-  can(/thuốc khử trùng/.test(a.luaChon.find((x) => x.ma === '3808').chu), 'ten 38.08 phai nguyen van');
+// Phủ dữ liệu: MỌI Chương của Biểu. Gói bậc Chương phải đủ nhóm theo Biểu và đủ chú giải lớp LUẬT theo kho, đúng thứ tự, đúng chữ.
+ca('bac-chuong-du-nhom-va-chu-giai-cua-moi-chuong', () => {
+  const nhomDaThay = []; const luatDaThay = new Set();
+  for (const cc of CHUONG_BIEU) {
+    const p = phanCua(cc);
+    const g = goiBac({ nut: cc, du: true }); const gon = goiBac({ nut: cc, du: false });
+    can(!g.loi && g.bac === 'nhóm trong chương' && g.nut === `chuong:${cc}`, `${cc}: ${JSON.stringify(g).slice(0, 80)}`);
+    can(giong(g.duongDan, p ? [`phan:${p}`, `chuong:${cc}`] : [`chuong:${cc}`]), `${cc}: duongDan ${g.duongDan.join()}`);
+    can(p ? g.phan.id === `phan:${p}` && g.phan.chu === VAN.get(`phan:${p}`) : !g.phan, `${cc}: sai Phan`);
+    can(g.chuong.chu === (VAN.get(`chuong:${cc}`) || VAN.get(`bieu:${cc}`)), `${cc}: ten Chuong`);
+    can(giong(g.luaChon.map((x) => x.ma), NHOM_BIEU.filter((m) => m.startsWith(cc))), `${cc}: nhom lech Bieu`);
+    can(g.luaChon.every((x) => x.id === `bieu:${x.ma}`) && dungChu(g.luaChon), `${cc}: ten nhom khong nguyen van`);
+    const canPhan = p ? nutKho(KHO_PHAN, `phan:${p}`, laLuat('CHU_GIAI')) : [];
+    const canChuong = nutKho(KHO_CHUONG, `chuong:${cc}`, laLuat('CHU_GIAI'));
+    const canPn = [...(p ? nutKho(KHO_PHAN, `phan:${p}`, laLuat('CHU_GIAI_PHAN_NHOM')) : []), ...nutKho(KHO_CHUONG, `chuong:${cc}`, laLuat('CHU_GIAI_PHAN_NHOM'))];
+    const canPc = nutKho(KHO_CHUONG, `chuong:${cc}`, laLuat('TEN'));
+    can(giong(g.chuGiaiPhan.map((x) => x.id), canPhan) && dungChu(g.chuGiaiPhan), `${cc}: chu giai Phan ${g.chuGiaiPhan.length}/${canPhan.length}`);
+    can(giong(g.chuGiaiChuong.map((x) => x.id), canChuong) && dungChu(g.chuGiaiChuong), `${cc}: chu giai Chuong ${g.chuGiaiChuong.length}/${canChuong.length}`);
+    can(giong(g.chuGiaiPhanNhom.map((x) => x.id), canPn) && dungChu(g.chuGiaiPhanNhom), `${cc}: chu giai phan nhom ${g.chuGiaiPhanNhom.length}/${canPn.length}`);
+    can(giong((g.phanChuong || []).map((x) => x.id), canPc) && dungChu(g.phanChuong || []), `${cc}: phan chuong ${(g.phanChuong || []).length}/${canPc.length}`);
+    const kqPhan = p ? nutKho(KHO_PHAN, `phan:${p}`, (x) => x.lop !== 'LUAT').length : 0;
+    const kqChuong = nutKho(KHO_CHUONG, `chuong:${cc}`, (x) => x.lop !== 'LUAT').length;
+    can(g.khaiQuatConLai.phan === kqPhan && g.khaiQuatConLai.chuong === kqChuong, `${cc}: khaiQuatConLai ${JSON.stringify(g.khaiQuatConLai)}`);
+    can(g.kichThuoc === Buffer.byteLength(JSON.stringify(g)) && !g.chuGiaiConLai && !g.layDu, `${cc}: goi du khong duoc con no`);
+    // Bản không du: cùng danh sách nhóm, không kèm chú giải nhưng ghi đúng số còn nợ.
+    can(giong(gon.luaChon.map((x) => x.ma), g.luaChon.map((x) => x.ma)) && !gon.chuGiaiPhan && !gon.chuGiaiChuong && !gon.chuGiaiPhanNhom && !gon.phanChuong && gon.layDu, `${cc}: ban gon`);
+    can(JSON.stringify(gon.chuGiaiConLai) === JSON.stringify({ phan: canPhan.length, chuong: canChuong.length, phanNhom: canPn.length, phanChuong: canPc.length }), `${cc}: chuGiaiConLai ${JSON.stringify(gon.chuGiaiConLai)}`);
+    nhomDaThay.push(...g.luaChon.map((x) => x.ma));
+    for (const x of [...g.chuGiaiPhan, ...g.chuGiaiChuong, ...g.chuGiaiPhanNhom, ...(g.phanChuong || [])]) luatDaThay.add(x.id);
+  }
+  can(giong(nhomDaThay, NHOM_BIEU) && NHOM_BIEU.length === 1269, `moi nhom cua Bieu phai toi duoc dung mot lan: ${nhomDaThay.length}/${NHOM_BIEU.length}`);
+  const luatKho = [...KHO_PHAN, ...KHO_CHUONG].filter((x) => x.lop === 'LUAT' && /^(phan:[IVX]+|chuong:\d{2}):/.test(x.id)).map((x) => x.id);
+  const sot = luatKho.filter((id) => !luatDaThay.has(id));
+  can(luatKho.length > 1500 && !sot.length, `nut LUAT cua kho khong vao goi nao: ${sot.length} (${sot.slice(0, 5).join()})`);
 });
-ca('nhom-trong-chuong-ca-nguoc', () => {
+ca('bac-chuong-cach-ghi-va-ca-nguoc', () => {
+  const a = JSON.stringify(goiBac({ nut: '38', du: true }));
+  for (const nut of ['chuong:38', 'bieu:38', ' 38 ']) can(JSON.stringify(goiBac({ nut, du: true })) === a, `${nut} phai cho cung ket qua voi 38`);
+  can(a !== JSON.stringify(goiBac({ nut: '39', du: true })), 'hai Chuong khac nhau phai cho hai goi khac nhau');
   for (const nut of ['77', '00', '99', 'chuong:77']) can(goiBac({ nut }).loi, `${nut} phai bao loi`);
   for (const nut of ['3', '380', 'chuong:3808', 'phan:VI']) can(goiBac({ nut }).loi, `${nut} khong phai chuong`);
   can(goiBac({ nut: '3808', q: Q }).bac !== 'nhóm trong chương', 'ma 4 so van la bac duoi nhom');
+  const sua = goiBac({ nut: '38', du: true }); sua.luaChon.length = 0; sua.chuGiaiChuong.length = 0;
+  can(JSON.stringify(goiBac({ nut: '38', du: true })) === a, 'nguoi goi sua goi khong duoc lam hong lan goi sau');
+  datLaiGoiBac(); // lần dựng đầu cũng phải trả bản sao, không trả bản lưu
+  const g1 = goiBac({ goc: true }); g1.luaChon.length = 0;
+  can(goiBac({ goc: true }).luaChon.length === 21, 'nguoi goi sua goi goc khong duoc lam hong ban luu');
 });
 ca('di-tu-goc-toi-dong-8-so', () => {
   const q = 'găng lau người tẩm sẵn dung dịch sát khuẩn';
   const goc = goiBac({ goc: true });
   const chon = ['33', '34', '38'];
   can(chon.every((c) => goc.luaChon.some((p) => p.chuong.some((x) => x.ma === c))), 'goc thieu chuong');
-  const b2 = goiBac({ ungVienChuong: chon, q, du: true });
-  can(b2.bac === '2 số' && /30\.04, 30\.05/.test(JSON.stringify(b2)), 'goi bac 2 phai co chu giai 2 cua Phan VI');
-  const nhom = chon.flatMap((c) => goiBac({ nut: c }).luaChon.map((x) => x.ma));
+  const goiChuong = chon.map((c) => goiBac({ nut: c, du: true }));
+  // Luật quyết định ca này nằm ngay ở bậc Chương: Chú giải 2 Phần VI (hàng đóng gói bán lẻ) và Chú giải 1(a)(2) Chương 38.
+  can(goiChuong.every((g) => g.chuGiaiPhan.some((x) => x.id === 'phan:VI:cg:2' && /38\.08/.test(x.chu))), 'ca ba Chuong phai mang Chu giai 2 Phan VI');
+  can(goiChuong[2].chuGiaiChuong.some((x) => x.id === 'chuong:38:cg:1:a:2' && /38\.08/.test(x.chu)), 'Chuong 38 phai mang Chu giai 1(a)(2)');
+  const nhom = goiChuong.flatMap((g) => g.luaChon.map((x) => x.ma));
   can(['3307', '3401', '3808'].every((m) => nhom.includes(m)), 'ba nhom tranh chap phai co trong lua chon');
   const b4 = goiBac({ ungVien: ['3401', '3307', '3808'], q, du: true });
   can(ids(b4).join() === 'bieu:3401,bieu:3307,bieu:3808', ids(b4).join());
