@@ -45,6 +45,7 @@ for (const [vao, mau] of [['Máy điện ảnh phóng to thu nhỏ thuộc nhóm
   for (const ma of T.tree().codes) { const o = chuKhach(`Hàng có phải là "${String(T.nodeOf(ma)?.tenVi || '').replace(/^[-\s–]+/, '')}" không?`); if (RE.test(o)) dinh.push(o); }
   ca(`dấu chú thích của biểu thuế không ra khách (${lua} lựa chọn, ${T.tree().codes.length} tên dòng)`, lua > 15000 && !dinh.length, dinh.slice(0, 5));
   ca('đánh số các ý "(1) … (2) …" và chú giải "1(b)" thì giữ', /\(1\) dao, \(2\) kéo/.test(chuKhach('Bộ gồm (1) dao, (2) kéo')));
+  ca('số của điều khoản "Phần (I)(B)(4)", "đoạn (A) (2)" thì giữ; dấu chú thích sau tên thì bỏ', /Phần \(I\)\(B\)\(4\)/.test(chuKhach('Sợi tả ở Phần (I)(B)(4) hay sợi thường?')) && /đoạn \(A\) \(2\)/.test(chuKhach('Vải tả ở đoạn (A) (2) hay vải thường?')) && !/\(1\)/.test(chuKhach('Súp lơ (SEN) (1) hay bông cải?')));
 }
 ca('CA NGƯỢC: cổng lạ hoặc khuôn câu lạ → giữ nguyên câu cũ',
   cauHoiChoKhach(ch('CONG_LA', 'Câu lạ?')) === 'Câu lạ?' && cauHoiChoKhach(ch('SO_TAY_LOAI_TRU', 'Khuôn khác?')) === 'Khuôn khác?');
