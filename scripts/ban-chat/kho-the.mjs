@@ -11,7 +11,12 @@ const RE_TEP_NHOM = /^\d{4}\.json$/;
 const THU_MUC = path.join(GOC, "data", "so-tay");
 const docJsonl = (tep) => fs.readFileSync(path.join(GOC, tep), "utf8").split("\n").filter((x) => x.trim()).map((l) => JSON.parse(l));
 
-let _ten = null; let _tb = null;
+let _ten = null; let _tb = null; let _xn = null;
+// Lời người soát xác nhận "nhóm không dùng nét này" (data/ban-chat/ghi-de-tay.json, hiện rỗng).
+export function xacNhanKhongDung() {
+  if (!_xn) _xn = JSON.parse(fs.readFileSync(path.join(GOC, "data/ban-chat/ghi-de-tay.json"), "utf8")).xacNhanKhongDung || {};
+  return _xn;
+}
 function tenNhom() {
   if (_ten) return _ten;
   _ten = new Map();
@@ -39,5 +44,5 @@ export const cacNhom = () => fs.readdirSync(THU_MUC).filter((t) => RE_TEP_NHOM.t
 export function dungTheChoNhom(nhom) {
   const tep = path.join(THU_MUC, `${nhom}.json`);
   if (!fs.existsSync(tep)) return null;
-  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null });
+  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null, xacNhanKhongDung: xacNhanKhongDung()[nhom] || {} });
 }

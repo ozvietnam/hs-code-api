@@ -14,7 +14,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { GOC, doc, docJson, co, boKiem, coTrongDoan } from './lib-luat.mjs';
 import { dungAnhXa, gomTenDuKien } from './ban-chat/dung-anh-xa.mjs';
-import { cacNhom, dungTheChoNhom } from './ban-chat/kho-the.mjs';
+import { cacNhom, dungTheChoNhom, xacNhanKhongDung } from './ban-chat/kho-the.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('kiem-hop-dong-s10-the-ban-chat');
@@ -22,7 +22,7 @@ const { deXuatTruc } = require('../lib/ban-chat/luat-xep-truc.js');
 const { trucCuaDuKien, CHUA_XEP } = require('../lib/ban-chat/bang-truc.js');
 const { tangCanCu } = require('../lib/ban-chat/tang-can-cu.js');
 const { timNetTrongLoiVan } = require('../lib/ban-chat/net-trong-loi-van.js');
-const { veTheNguoiDoc } = require('../lib/ban-chat/the-ban-chat.js');
+const { veTheNguoiDoc, dungThe, TRANG_THAI_NET, CHU_CHUA_THAY } = require('../lib/ban-chat/the-ban-chat.js');
 
 // Trần số TÊN dữ kiện chưa xếp được về trục (đo 24/12/2026 trên main aefb4ed62). Chỉ được hạ, không được nâng.
 const TRAN_TEN_CHUA_XEP = 436;
@@ -128,17 +128,43 @@ for (const ca of mau.the) {
     const thay = the.net[net].trongLoiVanNhom.flatMap((v) => v.cum);
     kiem(`Chặng 3: thẻ ${ca.nhom} — không bắt nhầm "${cacCum.join('", "')}" vào nét ${net}`, cacCum.every((c) => !thay.includes(c)), `thấy: ${thay.join(', ')}`);
   }
-  for (const net of ca.netKhongDung || []) kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} ghi rõ không dùng`, the.net[net].dung === false);
+  for (const net of ca.netChuaThay || []) {
+    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} ghi máy chưa thấy, không ghi là không dùng`, the.net[net].trangThai === 'CHUA_THAY' && the.netChuaThay.includes(net));
+  }
+  // Ca ngược của người soát: chữ luật có nét này, máy không nhận ra. Thẻ được phép ghi CO hoặc CHUA_THAY, cấm ghi KHONG_DUNG.
+  for (const net of ca.netKhongDuocGhiKhongDung || []) {
+    const dongNet = veTheNguoiDoc(the).split('\n').find((d) => d.startsWith(`| ${bang.net.find((n) => n.id === net).so}. `)) || '';
+    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} không bị ghi là không dùng (mặt máy và mặt người)`,
+      the.net[net].trangThai !== 'KHONG_DUNG' && !/không dùng/i.test(dongNet), `${the.net[net].trangThai} / ${dongNet.slice(0, 120)}`);
+  }
   for (const t of ca.trucCoDieuKien || []) {
     kiem(`Chặng 3: thẻ ${ca.nhom} — có điều kiện trên trục ${t}`, the.net[t.split('.')[0]].truc.some((x) => x.id === t && x.soDieuKien > 0));
   }
   const chu = veTheNguoiDoc(the);
   kiem(`Chặng 3: thẻ ${ca.nhom} — mặt người đọc nêu đủ 5 nét và ô chứng từ chưa kiểm`,
     bang.net.every((n) => chu.includes(`${n.so}. ${n.ten}`)) && chu.includes('Chưa kiểm'));
+  kiem(`Chặng 3: thẻ ${ca.nhom} — mặt người đọc không có câu "Không dùng để phân biệt", nét máy chưa thấy thì ghi "${CHU_CHUA_THAY}"`,
+    !chu.includes('Không dùng để phân biệt') && (the.netChuaThay.length === 0 || chu.includes(CHU_CHUA_THAY)));
+}
+
+// Ba trạng thái của một nét: KHONG_DUNG chỉ có khi người soát ký tên; máy thấy thì lời xác nhận ngược không thắng.
+{
+  const soTay0303 = JSON.parse(fs.readFileSync(path.join(GOC, 'data/so-tay/0303.json'), 'utf8'));
+  const dung = (xn) => dungThe('0303', soTay0303, { xacNhanKhongDung: xn, tenNhom: { idNut: 'bieu:0303', nguyenVan: 'Cá, đông lạnh, trừ phi-lê cá' } });
+  const coTen = dung({ lamViec: { nguoiSoat: 'Người soát mẫu', ngay: '2026-12-24' } });
+  kiem('Chặng 3: có tên người soát và ngày thì nét mới được ghi KHONG_DUNG, kèm lời xác nhận',
+    coTen.net.lamViec.trangThai === 'KHONG_DUNG' && coTen.net.lamViec.xacNhan.nguoiSoat === 'Người soát mẫu' && !coTen.netChuaThay.includes('lamViec'));
+  kiem('Chặng 3: mặt người đọc nêu tên người soát khi ghi không dùng', veTheNguoiDoc(coTen).includes('Không dùng (người soát Người soát mẫu xác nhận ngày 2026-12-24)'));
+  const thieu = [{ lamViec: { ngay: '2026-12-24' } }, { lamViec: { nguoiSoat: '  ', ngay: '2026-12-24' } }, { lamViec: { nguoiSoat: 'A' } }, { lamViec: { nguoiSoat: 'A', ngay: 'hôm qua' } }, { lamViec: true }, {}];
+  kiem('Chặng 3: lời xác nhận thiếu tên người soát hoặc thiếu ngày thì nét vẫn là CHUA_THAY', thieu.every((xn) => dung(xn).net.lamViec.trangThai === 'CHUA_THAY'));
+  const netCo = Object.keys(dung({}).net).find((id) => dung({}).net[id].trangThai === 'CO');
+  kiem('Chặng 3: nét máy đã thấy thì lời xác nhận không dùng không thắng', Boolean(netCo) && dung({ [netCo]: { nguoiSoat: 'A', ngay: '2026-12-24' } }).net[netCo].trangThai === 'CO');
 }
 
 // ---------- Chặng 4 ----------
-let soThe = 0; let saiDem = 0; let chuaKhai = 0; let coChungTuBia = 0;
+let soThe = 0; let saiDem = 0; let chuaKhai = 0; let coChungTuBia = 0; let saiTrangThai = 0; let soKhongDung = 0; let khongDungThieuTen = 0; let conTruongCu = 0;
+const xacNhanToanKho = xacNhanKhongDung();
+const soLoiXacNhan = Object.values(xacNhanToanKho).reduce((s, x) => s + Object.keys(x || {}).length, 0);
 for (const nhom of cacNhom()) {
   const the = dungTheChoNhom(nhom);
   soThe += 1;
@@ -148,11 +174,19 @@ for (const nhom of cacNhom()) {
   chuaKhai += the.duKienChuaKhai.length;
   // L6: ô chứng từ chỉ được có dữ liệu khi có nguồn dẫn; hiện chưa ai dẫn nên phải là CHUA_KIEM và rỗng.
   if (Object.values(the.net).some((n) => n.chungTu.trangThai !== 'CHUA_KIEM' || n.chungTu.danhSach.length)) coChungTuBia += 1;
+  for (const n of Object.values(the.net)) {
+    if (!TRANG_THAI_NET.includes(n.trangThai)) saiTrangThai += 1;
+    if ('dung' in n) conTruongCu += 1;
+    if (n.trangThai === 'KHONG_DUNG') { soKhongDung += 1; if (!(n.xacNhan && n.xacNhan.nguoiSoat && n.xacNhan.ngay)) khongDungThieuTen += 1; }
+  }
 }
 kiem(`Chặng 4: dựng được thẻ cho cả ${soThe} nhóm`, soThe === cacNhom().length && soThe > 1200);
 kiem('Chặng 4: ở mọi thẻ, số điều kiện bằng tổng theo trục, ngoài thước và chưa xếp', saiDem === 0, `${saiDem} thẻ lệch`);
 kiem('Chặng 4: không thẻ nào gặp tên dữ kiện chưa khai', chuaKhai === 0, `${chuaKhai} tên`);
 kiem('Chặng 4: không thẻ nào tự điền chứng từ khi chưa có nguồn dẫn (L6: chưa kiểm khác không có)', coChungTuBia === 0);
+kiem('Chặng 4: mọi nét của mọi thẻ mang đúng một trong ba trạng thái CO, CHUA_THAY, KHONG_DUNG; không còn trường dung cũ', saiTrangThai === 0 && conTruongCu === 0, `${saiTrangThai} sai, ${conTruongCu} còn trường cũ`);
+kiem('Chặng 4: nét ghi KHONG_DUNG đều có tên người soát và ngày (L6: máy không tự kết luận không dùng)', khongDungThieuTen === 0, `${khongDungThieuTen} nét`);
+kiem('Chặng 4: số nét KHONG_DUNG không vượt số lời xác nhận của người soát trong tệp ghi đè tay', soKhongDung <= soLoiXacNhan, `${soKhongDung} nét, ${soLoiXacNhan} lời`);
 
 const dai = Array.from({ length: 40000 }, () => 'da_tay_trang').join('_');
 let t0 = Date.now(); deXuatTruc(dai, ['=']);

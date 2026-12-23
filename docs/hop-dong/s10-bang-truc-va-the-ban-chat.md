@@ -72,16 +72,26 @@ Số đo: trong 17.566 điều kiện đã xếp, 14.272 có căn cứ lớp `LU
 ## 5. Thẻ bản chất — `lib/ban-chat/the-ban-chat.js`
 
 ```js
-dungThe(nhom, soTay, { thongBao, tenNhom }) -> The      // mặt máy đọc, thuần
+dungThe(nhom, soTay, { thongBao, tenNhom, xacNhanKhongDung }) -> The   // mặt máy đọc, thuần
 veTheNguoiDoc(the) -> string                            // mặt người đọc (Markdown), sinh từ mặt máy
 ```
 
-Mặt máy ghi cho từng nét: `dung` (nhóm có dùng nét này để phân biệt không), `bacSomNhat` (4, 6 hoặc 8), `trongLoiVanNhom` (cụm chữ trong tên nhóm tự nêu nét đó), `truc` (mỗi trục: số điều kiện, chia theo bậc, chia theo lớp căn cứ, tên dữ kiện, một ví dụ kèm mã và câu trích), `chungTu`.
+Mặt máy ghi cho từng nét: `trangThai` (xem bảng dưới), `bacSomNhat` (4, 6 hoặc 8: bậc sớm nhất **máy nhận ra**, không phải bậc sớm nhất theo chữ luật), `trongLoiVanNhom` (cụm chữ trong tên nhóm tự nêu nét đó), `truc` (mỗi trục: số điều kiện, chia theo bậc, chia theo lớp căn cứ, tên dữ kiện, một ví dụ kèm mã và câu trích), `chungTu`.
+
+Ba trạng thái của một nét (thẻ `the-ban-chat@2`). Bản `@1` chỉ có `dung: true/false` và in "Không dùng để phân biệt" cho mọi nét máy không nhận ra; như vậy gộp "chưa kiểm" với "không có", trái L6, và sai với chữ luật ở ít nhất hai nhóm mà người soát độc lập chỉ ra (25.23: tên nhóm có "đã hoặc chưa pha màu"; 44.07: biểu chia theo loại cây).
+
+| `trangThai` | Nghĩa | Mặt người đọc in |
+|---|---|---|
+| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu | Có |
+| `CHUA_THAY` | Máy chưa thấy và chưa ai kiểm. **Không** có nghĩa là nhóm không dùng nét này | Máy chưa thấy, chưa kiểm |
+| `KHONG_DUNG` | Người soát đã xác nhận nhóm không dùng nét này. Chỉ có khi `data/ban-chat/ghi-de-tay.json`, khoá `xacNhanKhongDung`, có tên người soát và ngày soát | Không dùng (người soát … xác nhận ngày …) |
+
+Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Hiện chưa có lời xác nhận nào: 0 ô `KHONG_DUNG`, 3.976 trên 6.345 ô nét là `CHUA_THAY` (1.259 trên 1.269 thẻ có ít nhất một ô như vậy; 231 thẻ trong đó còn điều kiện chưa xếp trục). Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
 
 Bất biến mà cổng máy kiểm trên cả 1.269 thẻ:
 
 1. Số điều kiện bằng tổng theo trục cộng ngoài thước cộng chưa xếp.
-2. Nét không dùng được ghi rõ `dung: false`, không bỏ trống.
+2. Mọi nét mang đúng một trong ba trạng thái, không bỏ trống. Nét `KHONG_DUNG` phải có tên người soát và ngày; số nét `KHONG_DUNG` không vượt số lời xác nhận trong tệp ghi đè tay.
 3. Ô `chungTu` luôn là `CHUA_KIEM` với danh sách rỗng cho tới khi có nguồn dẫn. Máy không tự nghĩ ra chứng từ.
 4. Phần tiền lệ chỉ đếm thông báo và chia theo mốc 01/12/2022; không tóm tắt nội dung thông báo.
 
@@ -89,15 +99,15 @@ Bất biến mà cổng máy kiểm trên cả 1.269 thẻ:
 
 Số đo toàn kho:
 
-| Nét | Số nhóm dùng | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm |
-|---|---|---|---|---|
-| 1. Chất liệu | 548 | 383 | 337 | 165 |
-| 2. Dạng tồn tại và kích thước | 613 | 425 | 359 | 188 |
-| 3. Công dụng | 533 | 415 | 238 | 118 |
-| 4. Cách làm việc | 160 | 125 | 62 | 35 |
-| 5. Quy trình sản xuất, mức độ chế biến | 515 | 290 | 416 | 225 |
+| Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm |
+|---|---|---|---|---|---|---|
+| 1. Chất liệu | 548 | 721 | 0 | 383 | 337 | 165 |
+| 2. Dạng tồn tại và kích thước | 613 | 656 | 0 | 425 | 359 | 188 |
+| 3. Công dụng | 533 | 736 | 0 | 415 | 238 | 118 |
+| 4. Cách làm việc | 160 | 1.109 | 0 | 125 | 62 | 35 |
+| 5. Quy trình sản xuất, mức độ chế biến | 515 | 754 | 0 | 290 | 416 | 225 |
 
-Phát hiện đáng làm tiếp: ở 225 nhóm, tên nhóm nêu nét thứ năm nhưng sổ tay chưa có điều kiện nào trên nét đó. Danh sách: `node scripts/ban-chat/bao-cao.mjs --thieu`. Có 166 nhóm không dùng nét nào (chỉ hỏi tên loại hàng).
+Phát hiện đáng làm tiếp: ở 225 nhóm, tên nhóm nêu nét thứ năm nhưng sổ tay chưa có điều kiện nào trên nét đó. Danh sách: `node scripts/ban-chat/bao-cao.mjs --thieu`. Có 166 nhóm máy chưa thấy dùng nét nào (sổ tay chỉ hỏi tên loại hàng). Bộ cụm nhận nét trong tên nhóm còn sót (ví dụ "pha màu", "cưa hoặc xẻ"); mở rộng bộ cụm là việc làm dần, ba trạng thái là chỗ giữ cho thẻ không nói sai khi cụm còn sót.
 
 ## 6. Lệnh
 
