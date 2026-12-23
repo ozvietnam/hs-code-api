@@ -436,6 +436,7 @@ async function callSearch(query) {
   whenMaterialBoost(longChac, longNeg);
   const matMs = performance.now() - t2;
 
+  require('../lib/tri-thuc/ho-so-chu').hoSoChu(); // chỉ mục dựng một lần lúc khởi động, không tính vào phép đo biểu thức
   const t3 = performance.now();
   await callSearch({ q: longChac, limit: '15' });
   const apiMs = performance.now() - t3;
