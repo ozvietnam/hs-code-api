@@ -436,12 +436,14 @@ kiem('KICH_THUOC_MAT_CAT chặn đơn vị diện tích/thể tích (mm2/mm²/mm
     'Sợi monofilament mặt cắt ngang 0,5 mm và mặt cắt ngang 1,5 mm',
   ].every((m) => !('KICH_THUOC_MAT_CAT' in dk(m).thongSo) && bac(['3916', '5404'], m) === ''));
 
-const rLacDe1 = await lapCacTruongHop('Hạt thủy tinh, kích thước từ 0.045mm đến 0.3 mm.', { boKenh: ['K_TIEN_LE'] });
-const top5LacDe1 = rLacDe1.thuTuDoc.slice(0, 5);
+const rLacDe1 = await lapCacTruongHop('qwzxk', { timRo: async () => ['3926', '7326', '8483', '5208', '6005'], timThucThe: async () => ({ thucThe: [] }) });
 kiem('lapCacTruongHop chặn câu hỏi trục lạc đề khi cặp nhóm chỉ đứng hạng 4–5 ngoài top-2',
-  top5LacDe1.includes('7208') && top5LacDe1.includes('7209') && !top5LacDe1.slice(0, 2).includes('7208') && !top5LacDe1.slice(0, 2).includes('7209')
-  && !rLacDe1.cauHoiTruc.some((c) => c.truc === 'CACH_CAN'),
-  `top5=${JSON.stringify(top5LacDe1)} | cauHoi=${JSON.stringify(rLacDe1.cauHoiTruc)}`);
+  rLacDe1.thuTuDoc.indexOf('5208') === 3 && rLacDe1.thuTuDoc.indexOf('6005') === 4 && !rLacDe1.cauHoiTruc.some((c) => c.truc === 'KIEU_DET'),
+  `top5=${JSON.stringify(rLacDe1.thuTuDoc.slice(0, 5))} | cauHoi=${JSON.stringify(rLacDe1.cauHoiTruc)}`);
+const rHatKinh = await lapCacTruongHop('Hạt thủy tinh, kích thước từ 0.045mm đến 0.3 mm.', { boKenh: ['K_TIEN_LE'] });
+kiem('#3228 kích thước "mm" không kéo thép tấm 72.08, 72.09 vào năm nhóm đầu của hạt thủy tinh; nhóm đúng 70.18 có mặt',
+  rHatKinh.thuTuDoc.slice(0, 5).includes('7018') && !rHatKinh.thuTuDoc.slice(0, 5).some((m) => m.startsWith('72')),
+  `top5=${JSON.stringify(rHatKinh.thuTuDoc.slice(0, 5))}`);
 const rSoiBong = await lapCacTruongHop('Sợi bông chưa đóng gói để bán lẻ', { boKenh: ['K_TIEN_LE'] });
 kiem('lapCacTruongHop giữ câu hỏi TY_TRONG_BONG khi 52.05/52.06 chạm top-2 cùng Chương 52',
   rSoiBong.cauHoiTruc.some((c) => c.truc === 'TY_TRONG_BONG' && c.nhom.some((n) => n.ma4 === '5205') && c.nhom.some((n) => n.ma4 === '5206')),
