@@ -1509,9 +1509,61 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
   kiem(`#3274 P1-2: ${dsTru.length} tên hàng bị chú giải loại trừ (84.56, 84.57, 84.67, 84.79, 84.86…): không ca nào bị chốt`, chotNham.length === 0, JSON.stringify(chotNham));
   const loaiHet = [['8472', 'Máy phô tô copy'], ['8472', 'Máy sao chụp nhiệt'], ['8472', 'Thiết bị vi phim'], ['8472', 'Máy in litô'], ['8409', 'Trục cam động cơ xe máy'], ['8428', 'Bàn quay xe lửa nhóm 86.08'], ['8428', 'Máy rửa đất đá quặng'],
     ['8418', 'Máy hoá lỏng khí'], ['8465', 'Máy làm nguội khối bán dẫn'], ['8474', 'Hộp khuôn đúc kim loại'], ['8474', 'Máy sàng lọc ly tâm quặng'], ['8463', 'Máy ép rèn dập kim loại'], ['8441', 'Máy đóng sách gấp trang'],
-    ['8461', 'Phụ kiện máy bào ngang'], ['8472', 'Phụ kiện máy nhân bản'], ['8465', 'Phụ kiện máy cưa gỗ']].filter(([h, t]) => biLoai(h, t).length !== PN[h].length || tuKhoaRa(h, t)).map(([h, t]) => `${h} ${t}`);
-  kiem('#3274 hàng của nhóm khác bị loại ở MỌI phân nhóm, từ khoá cũng không chỉ phân nhóm nào', loaiHet.length === 0, JSON.stringify(loaiHet));
+    ['8461', 'Phụ kiện máy bào ngang'], ['8472', 'Phụ kiện máy nhân bản'], ['8465', 'Phụ kiện máy cưa gỗ']].filter(([h, t]) => { const k = x6(h, t); return !(k.biTru || []).length || k.chot || k.ungVien.length === 0 || tuKhoaRa(h, t); }).map(([h, t]) => `${h} ${t}`);
+  kiem('#3274 hàng bị chú giải nhóm loại trừ: báo ra biTru, không chốt, vẫn còn phân nhóm để hỏi, từ khoá không chỉ phân nhóm nào', loaiHet.length === 0, JSON.stringify(loaiHet));
   kiem('#3274 CA NGƯỢC: "Máy dập nổi tấm địa chỉ" (hàng của 8472.90) không bị loại ở 8472.90', !biLoai('8472', 'Máy dập nổi tấm địa chỉ').includes('847290'));
+
+  // Bất biến 1 (soát vòng ba): câu loại trừ của cả nhóm KHÔNG BAO GIỜ làm mất phân nhóm nào. Bỏ hẳn các câu đó đi thì danh sách phân nhóm bị loại phải y hệt.
+  // Chữ luật nằm rời nhau trong tên hàng ("Máy cưa ván ép gỗ" với "máy ép gỗ") thì không tính.
+  const { boMucCaNhom } = require('../lib/mon-bi-tru.js');
+  const cung = (h4, ds, t) => G6.diXuong6(h4, ds, t).chiTiet.filter((q) => q.traiCung).map((q) => q.hs6).join();
+  const matPn = []; const roiMaTinh = []; let soThu = 0;
+  for (const { h4, tieuChi6 } of nhom8485) {
+    const conRieng = boMucCaNhom(tieuChi6); const tap = new Set(conRieng);
+    const tru = [...new Map(tieuChi6.filter((x) => cuaChuGiai(x) && !tap.has(x)).map((x) => [JSON.stringify(x.value), x])).values()];
+    const tenPn = [...new Set(tieuChi6.filter((x) => x.fact === 'tenLoai' && x.chieu !== 'PHAI_KHONG' && x.value).flatMap((x) => [x.value].flat()))].slice(0, 4);
+    for (const x of tru) for (const v of [x.value].flat()) {
+      for (const t of [v, ...tenPn.map((n) => `${n} ${v}`), ...tenPn.slice(0, 1).map((n) => `${n} dùng cho ${v}`)]) { soThu += 1; if (cung(h4, tieuChi6, t) !== cung(h4, conRieng, t)) matPn.push(`${h4} ${t}`); }
+      if (/\s/.test(v) && G6.diXuong6(h4, [...conRieng, ...tieuChi6.filter((y) => cuaChuGiai(y) && JSON.stringify(y.value) === JSON.stringify(x.value)).map((y) => ({ ...y, tuKhoa: undefined }))], `Hàng ${v.split(/\s+/).join(' zz ')}`).biTru?.length) roiMaTinh.push(`${h4} ${v}`);
+    }
+  }
+  kiem(`#3274 bất biến: câu loại trừ cả nhóm không làm mất phân nhóm nào (${nhom8485.length} nhóm Chương 84, 85; ${soThu} tên thử)`, soThu >= 1000 && matPn.length === 0, JSON.stringify(matPn.slice(0, 6)));
+  kiem('#3274 bất biến: món bị trừ chỉ trùng các chữ rời nhau với tên hàng thì không tính', roiMaTinh.length === 0, JSON.stringify(roiMaTinh.slice(0, 6)));
+  const OAN = [['8465', 'Máy cưa ván ép gỗ', '846591'], ['8465', 'Máy bào ván ép gỗ', '846592'], ['8441', 'Máy cắt giấy sấy nhiệt', null]];
+  kiem('#3274 "Máy cưa ván ép gỗ", "Máy bào ván ép gỗ", "Máy cắt giấy sấy nhiệt": không bị trừ, còn đủ phân nhóm', OAN.every(([h, t, m]) => { const k = x6(h, t); return !(k.biTru || []).length && !k.loai.length && k.chot === m; }), JSON.stringify(OAN.map(([h, t]) => [t, x6(h, t)])));
+
+  // Bất biến 2: "Loại khác" chỉ được chốt khi MỌI anh em đứng trước đã bị loại bằng dữ kiện khách nói (trái cứng). Quét mọi nhóm khuôn g6@1, cả tên phân nhóm lẫn
+  // các ca người soát nêu.
+  const DU_NHAM = [['8407', 'Động cơ xăng xe máy 110 cc'], ['8407', 'Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng cho xe máy 110 cc'], ['8407', 'Động cơ đốt trong kiểu piston chuyển động tịnh tiến dùng cho xe ô tô 1500 cm3'],
+    ['8427', 'Xe nâng hàng chạy điện 2 tấn'], ['8427', 'Xe nâng hàng chạy dầu diesel 3 tấn'], ['8428', 'Gầu tải nâng hạt ngũ cốc liên tục'], ['8428', 'Cần trục tháp'], ['8474', 'Máy trộn đá với nhựa đường'], ['8474', 'Máy trộn vữa xi măng có phụ gia nhựa'],
+    ['8465', 'Máy gia công gỗ đa năng không cần thay dao'], ['8461', 'Máy phay răng bánh răng kim loại'], ['8463', 'Máy uốn lưới thép'], ['8463', 'Máy dập nguội tạo hình kim loại'], ['8472', 'Máy phát hành vé có bộ phận tính toán']];
+  const nhamDu = DU_NHAM.filter(([h, t]) => chotCa(h, t).length).map(([h, t]) => `${h} ${t} → ${chotCa(h, t).join('/')}`);
+  kiem(`#3274 ${DU_NHAM.length} ca người soát nêu: chưa rõ thì hỏi, không chốt "Loại khác"`, nhamDu.length === 0, JSON.stringify(nhamDu));
+  kiem('#3274 8407 dung tích 110 cc: vẫn giữ 8407.32, chỉ loại các phân nhóm trái dung tích', x6('8407', 'Động cơ xăng xe máy 110 cc').ungVien.includes('840732') && biLoai('8407', 'Động cơ xăng xe máy 110 cc').join() === '840731,840733,840734');
+  const duVoi = []; let soDu = 0;
+  const dongBieu = new Map(); for (const d of Object.values(doc('data/tax.json'))) { const m = String(d.hs || d.hsCode || d.code || '').replace(/\D/g, ''); if (m.length === 8) { const h = m.slice(0, 4); if (!dongBieu.has(h)) dongBieu.set(h, []); dongBieu.get(h).push(String(d.vn || '').replace(/^[-\s–]+/, '')); } }
+  const DU_THAT = [['8414', 'Quạt đứng công nghiệp 75cm 250W', '841459'], ['8433', 'Máy cắt cỏ dùng cho các bãi cỏ, công viên hoặc sân chơi thể thao, không dùng động cơ', '843319']];
+  for (const { h4, tieuChi6 } of daCo) {
+    const pn = G6.phanNhomCuaNhom(h4); const thuTu = new Map(tieuChi6.map((x) => [x.hs6, x.thuTu]));
+    const cacTen = new Set([...pn.flatMap((p) => [p.ten, `${p.tenTang || ''} ${p.ten}`.trim()]), ...(dongBieu.get(h4) || []), ...DU_THAT.filter(([h]) => h === h4).map(([, t]) => t)]);
+    for (const t of cacTen) {
+      if (!t) continue;
+      const d = G6.diXuong6(h4, tieuChi6, t); if (d.trangThai !== 'DUNG_CHOT') continue;
+      const w = d.chiTiet.find((q) => q.hs6 === d.hs6); if (!w.phanConLai) continue;
+      soDu += 1; const tangW = pn.find((q) => q.hs6 === d.hs6)?.tang;
+      const conMem = d.chiTiet.filter((q) => thuTu.get(q.hs6) < w.thuTu && (tangW === h4 || pn.find((z) => z.hs6 === q.hs6)?.tang === tangW) && !q.traiCung);
+      if (conMem.length) duVoi.push(`${h4} ${t.slice(0, 50)} → ${d.hs6}, còn ${conMem.map((q) => q.hs6)}`);
+    }
+  }
+  kiem(`#3274 bất biến: trên ${daCo.length} nhóm khuôn g6@1, "Loại khác" chỉ chốt khi mọi anh em trước đã trái cứng (${soDu} lần chốt "Loại khác", đều đạt)`, soDu >= DU_THAT.length && duVoi.length === 0, JSON.stringify(duVoi.slice(0, 5)));
+  kiem('#3274 CA NGƯỢC: khách nói đủ dữ kiện loại hết anh em thì "Loại khác" vẫn chốt được (quạt 250 W, máy cắt cỏ không dùng động cơ)', DU_THAT.every(([h, t, m]) => { const d = G6.diXuong6(h, loadSoTay(h).tieuChi6, t); return d.hs6 === m; }), JSON.stringify(DU_THAT.map(([h, t]) => G6.diXuong6(h, loadSoTay(h).tieuChi6, t).hs6)));
+  const DU_DUNG = x6('8501', 'Động cơ điện một chiều 24V 500W');
+  kiem('#3274 CA NGƯỢC: số đo khách nói đủ loại anh em thì phân nhóm đúng vẫn chốt (8501.31)', DU_DUNG.chot === '850131', JSON.stringify(DU_DUNG));
+
+  // P1 vòng ba: cận số và bộ phận.
+  const CAN = [['Cân trọng lượng khả năng cân tối đa 20 kg', '842381'], ['Cân trọng lượng khả năng cân tối đa 40 kg', '842382'], ['Cân trọng lượng khả năng cân tối đa không quá 20 kg', '842381'], ['Cân trọng lượng khả năng cân tối đa không quá 40 kg', null]];
+  kiem('#3274 cận số: "tối đa 20 kg" chốt 8423.81, "tối đa 40 kg" chốt 8423.82; "không quá 40 kg" chưa đủ để chọn thì hỏi', CAN.every(([t, m]) => x6('8423', t).chot === m), JSON.stringify(CAN.map(([t]) => [t, x6('8423', t).chot])));
+  kiem('#3274 "Tủ … chưa lắp bộ phận làm lạnh" (hàng của 8418.91): không phân nhóm nào bị loại', biLoai('8418', 'Tủ vỏ tủ lạnh chưa lắp bộ phận làm lạnh').length === 0);
 
   // Vật liệu gia công trong TÊN NHÓM (8465 gỗ, lie, xương, cao su cứng, plastic cứng; 8461, 8463 kim loại; 8477 cao su, plastic; 8441 giấy; 8420 trừ kim loại, thủy tinh) là điều kiện của cả nhóm.
   const VL_SAI = [['8465', 'Máy cưa kim loại'], ['8465', 'Máy khoan kim loại'], ['8465', 'Máy phay thép tấm'], ['8465', 'Trung tâm gia công kim loại thay đổi dao cụ tự động'], ['8461', 'Máy cưa gỗ'], ['8461', 'Máy cắt đứt nhựa'], ['8463', 'Máy kéo dây nhựa'], ['8477', 'Máy đùn nhôm'], ['8441', 'Máy làm túi nylon'], ['8420', 'Máy cán thép'], ['8420', 'Máy cán thủy tinh']];
@@ -1524,13 +1576,12 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
   kiem('#3274 chính tả y / i: "ly tâm" = "li tâm", "kỹ" = "kĩ", "quý" = "quí"; "may", "máy", "quay" giữ nguyên', chuanChinhTa('ly tâm kỹ quý') === chuanChinhTa('li tâm kĩ quí') && chuanChinhTa('may máy quay tay') === 'may máy quay tay');
   kiem('#3274 từ mượn khách viết khác chú giải ("offset", "photocopy", "laser" thay cho "tia lade"): hàng bị trừ vẫn không chốt', [['8472', 'Máy in offset văn phòng'], ['8472', 'Máy photocopy'], ['8465', 'Máy cưa laser'], ['8465', 'Máy khắc lazer trên gỗ'], ['8461', 'Máy cắt đứt laser']].every(([h, t]) => chotCa(h, t).length === 0));
   const NHAC = [['8409', 'Hộp trục khuỷu động cơ xe máy'], ['8428', 'Thiết bị lật toa'], ['8433', 'Máy cắt cỏ lưỡi cắt quay'], ['8418', 'Tủ lạnh gia đình dùng bộ phận nén'], ['8465', 'Máy cưa gỗ và phụ kiện'], ['8477', 'Máy đúc khuôn thổi']];
-  kiem('#3274 CA NGƯỢC: chỉ nhắc tới món bị trừ thì không phân nhóm nào bị loại', NHAC.every(([h, t]) => biLoai(h, t).length === 0), JSON.stringify(NHAC.map(([h, t]) => [t, biLoai(h, t).length])));
+  kiem('#3274 CA NGƯỢC: chỉ nhắc tới món bị trừ thì không tính là bị trừ', NHAC.every(([h, t]) => !(x6(h, t).biTru || []).length && biLoai(h, t).length === 0), JSON.stringify(NHAC.map(([h, t]) => [t, (x6(h, t).biTru || []).map((b) => b.mon)])));
   kiem('#3274 "Máy cắt cỏ có chi tiết cắt quay": chi tiết của máy, không chốt "Bộ phận" 8433.90', chotCa('8433', 'Máy cắt cỏ có chi tiết cắt quay').length === 0 && x6('8433', 'Chi tiết máy gặt').chot !== null);
-  const { boMucCaNhom } = require('../lib/mon-bi-tru.js');
   const con8472 = boMucCaNhom(SO['8472']);
   kiem('#3274 bên đọc để phân biệt phân nhóm không nhận câu loại trừ của cả nhóm; điều kiện riêng còn đủ', con8472.length < 12 && ['847210', '847230', '847290'].every((m) => con8472.some((x) => x.hs6 === m)) && !con8472.some(cuaChuGiai));
 
-  kiem('#3274 P1-2: hàng bị trừ không dồn vào phân nhóm còn lại (8461.90, 8465.99, 8472.90 cũng bị loại)', biLoai('8461', 'Máy chuốt cầm tay').includes('846190') && biLoai('8465', 'Máy tiện gỗ cầm tay').includes('846599') && biLoai('8472', 'Máy kế toán').includes('847290'));
+  kiem('#3274 P1-2: hàng bị trừ không dồn vào phân nhóm còn lại (8461.90, 8465.99, 8472.90 cũng không chốt)', [['8461', 'Máy chuốt cầm tay'], ['8465', 'Máy tiện gỗ cầm tay'], ['8472', 'Máy kế toán']].every(([h, t]) => (x6(h, t).biTru || []).length > 0 && chotCa(h, t).length === 0));
 
   // Bộ chạy: cụm bị trừ nằm sau "bằng / dùng …" thì không nằm trong tên đọc được → hỏi, không chốt, không loại cứng.
   const PLASMA = x6('8461', 'Máy cắt đứt bằng hồ quang plasma');

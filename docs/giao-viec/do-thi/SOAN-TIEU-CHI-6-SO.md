@@ -121,11 +121,13 @@ Ví dụ lấy từ hai bản mẫu đã qua cổng: [`mau/8481.json`](mau/8481.
 - Câu loại trừ của chú giải nhóm ("Nhóm này không bao gồm: (a) …", "… (nhóm 84.79)", "trừ máy … thuộc nhóm 84.40"): `trich` là câu LOẠI TRỪ có nêu nhóm
   chuyển sang, không phải câu mô tả phạm vi của một phân nhóm khác. Đặt cho MỌI phân nhóm, kể cả `DU` (xem L6), và MỖI MÓN MỘT MỤC: "(b) Trục quay
   (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83)" là bốn mục. Đặt hẹp là sai: hàng bị trừ sẽ dồn vào "Loại khác".
+  Câu này nói hàng có thuộc NHÓM 4 số không, nên máy không dùng nó để loại phân nhóm nào: vướng thì không chốt, báo ra `biTru` và vẫn hỏi.
 - Chỉ đặt hẹp khi câu luật nói về PHÂN NHÓM ("Phân nhóm này loại trừ camera ảnh nhiệt (thường thuộc phân nhóm 8525.89)") hoặc tả hàng của một phân nhóm
   khác trong cùng nhóm (8474.31 không nhận máy trộn với nhựa đường, hàng của 8474.32).
-- Món bị trừ là một VẬT có tên riêng ("Bàn quay", "trục cam", "hộp số") thì `trich` mở đầu ngay bằng tên vật ("trục cam (nhóm 84.83)"): máy chỉ loại khi chính
-  món khách khai mang tên đó, không loại "Hộp trục khuỷu" hay "Thiết bị lật toa". Món bị trừ là TÍNH CHẤT ("cầm tay", "tia lade") thì `trich` giữ chữ đứng trước nó.
-- Muốn loại hẳn chỉ khi đủ chữ, còn gần giống thì hỏi: `value` là cụm đủ chữ, `tuKhoa` là cụm ngắn ("cầm tay cắt cỏ" loại, "cầm tay" hỏi).
+- Máy chỉ tính khi cụm trong `value` hoặc `tuKhoa` nằm LIỀN nhau trong chữ khách ("Máy cưa ván ép gỗ" không vướng "máy ép gỗ"). Vì vậy `value` ghi đủ cả chữ
+  đứng đầu món ("Lò sấy", "máy sàng", "máy ép gỗ"), không ghi một chữ trơ trọi ("sấy", "sàng"): chữ đơn gặp ở đâu cũng vướng.
+- Món bị trừ là một VẬT có tên riêng ("Bàn quay", "trục cam", "hộp số") thì `trich` mở đầu ngay bằng tên vật ("trục cam (nhóm 84.83)"): máy chỉ tính khi chính
+  món khách khai mang tên đó, không tính "Hộp trục khuỷu" hay "Thiết bị lật toa". Món bị trừ là TÍNH CHẤT ("cầm tay", "tia lade") thì `trich` giữ chữ đứng trước nó.
 
 **L12. `tuKhoa` phải riêng.** Cụm mà tiêu đề của phân nhóm khác cũng có, hoặc chữ chung hàng nào cũng mang ("thiết bị", "phụ kiện", "sản phẩm", "đồ dùng"), không phải dấu hiệu nhận ra phân nhóm này. Hai phân nhóm không được có bộ điều kiện giống nhau.
 - ĐÚNG: 841221 = "thủy lực" + "xi lanh"; 841231 = "khí nén" + "xi lanh" (hai mục, cả hai cùng phải khớp).
