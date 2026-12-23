@@ -167,62 +167,1932 @@
   "tieuChi6": [
     {
       "hs6": "844110",
-      "fact": "la_may_cat_xen_cac_loai_cho_bot_giay_giay_hoac_bia",
-      "op": "=",
-      "value": true,
+      "thuTu": 1,
+      "dieuKien": "Máy cắt xén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cắt xén",
       "donVi": null,
-      "nguon": "wco.844110",
-      "trich": "844110 Machines; cutting, of all kinds, for making up paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "máy cắt xén"
+      ],
+      "nguon": "tieuDe.844110",
+      "trich": "844110 Máy cắt xén các loại",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đóng gáy sách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đóng gáy sách",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đóng gáy sách"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy đóng gáy sách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy và thiết bị cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy và thiết bị cắt phim được sử dụng trong phòng điện ảnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phòng điện ảnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phòng điện ảnh"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy dập dây kim loại đơn giản để đóng sách hoặc làm hộp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập đây kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập đây kim loại"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy dập đây kim loại đơn giản có thể được sử dụng để đóng sách hoặc để làm hộp (nhóm 84.40)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy gấp trang",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gấp trang",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gấp trang"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy gấp trang thuộc nhóm 84.40",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy ép thủy lực",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép thủy lực",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy lực"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy ép cơ khí đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép cơ khí đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cơ khí đơn giản"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79) … máy ép … cơ khí đơn giản",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: lò sấy sản phẩm bằng bìa cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò sấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(a) Lò sấy để sấy các sản phẩm bằng bìa cứng đã được làm (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy gói",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gói"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(b) Máy gói (ví dụ, để gói sô cô la) cũng để làm và in hộp đựng bằng giấy bìa (hộp bìa cứng,...) (nhóm 84.22)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy kết các dải giấy thành sợi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết các dải giấy thành sợi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết các dải giấy thành sợi"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(c) Máy kết các dải giấy thành sợi (nhóm 84.45)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: Máy khâu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy khâu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy khâu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(d) Máy khâu dùng để sản xuất túi giấy (nhóm 84.52)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đột lỗ thẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ thẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ thẻ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đột lỗ tài liệu bằng giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … đột lỗ … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cắt vụn giấy văn phòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt vụn giấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt vụn giấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để hủy tài liệu mật",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hủy tài liệu mật",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hủy tài liệu mật"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … hủy … tài liệu mật",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để hủy tài liệu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy hủy tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hủy tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … máy … hủy … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đục khung lỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đục khung lỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đục khung lỗ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(f) Máy đục khung lỗ và máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy để làm tách và hộp đựng bằng giấy sáp bằng phương pháp nhúng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp nhúng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phương pháp nhúng"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844110",
+      "thuTu": 1,
+      "dieuKien": "dùng để sản xuất bột giấy, giấy hoặc bìa",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "giấy",
+      "donVi": null,
+      "tuKhoa": [
+        "bột giấy",
+        "giấy",
+        "bìa"
+      ],
+      "nguon": "tieuDe.8441",
+      "trich": "8441 Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844120",
-      "fact": "la_may_lam_tui_bao_hoac_phong_bi",
-      "op": "=",
-      "value": true,
+      "thuTu": 2,
+      "dieuKien": "Máy làm túi, bao hoặc phong bì",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy làm túi",
+        "Máy làm bao",
+        "Máy làm phong bì"
+      ],
       "donVi": null,
-      "nguon": "wco.844120",
-      "trich": "844120 Machines; for making bags, sacks or envelopes of paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "máy làm túi",
+        "máy làm bao",
+        "máy làm phong bì"
+      ],
+      "nguon": "tax.84412000",
+      "trich": "Máy làm túi, bao hoặc phong bì … Máy làm … bao … Máy làm … phong bì",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đóng gáy sách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đóng gáy sách",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đóng gáy sách"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy đóng gáy sách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy và thiết bị cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy và thiết bị cắt phim được sử dụng trong phòng điện ảnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phòng điện ảnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phòng điện ảnh"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy dập dây kim loại đơn giản để đóng sách hoặc làm hộp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập đây kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập đây kim loại"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy dập đây kim loại đơn giản có thể được sử dụng để đóng sách hoặc để làm hộp (nhóm 84.40)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy gấp trang",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gấp trang",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gấp trang"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy gấp trang thuộc nhóm 84.40",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy ép thủy lực",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép thủy lực",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy lực"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy ép cơ khí đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép cơ khí đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cơ khí đơn giản"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79) … máy ép … cơ khí đơn giản",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: lò sấy sản phẩm bằng bìa cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò sấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(a) Lò sấy để sấy các sản phẩm bằng bìa cứng đã được làm (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy gói",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gói"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(b) Máy gói (ví dụ, để gói sô cô la) cũng để làm và in hộp đựng bằng giấy bìa (hộp bìa cứng,...) (nhóm 84.22)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy kết các dải giấy thành sợi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết các dải giấy thành sợi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết các dải giấy thành sợi"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(c) Máy kết các dải giấy thành sợi (nhóm 84.45)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: Máy khâu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy khâu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy khâu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(d) Máy khâu dùng để sản xuất túi giấy (nhóm 84.52)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đột lỗ thẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ thẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ thẻ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đột lỗ tài liệu bằng giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … đột lỗ … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cắt vụn giấy văn phòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt vụn giấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt vụn giấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để hủy tài liệu mật",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hủy tài liệu mật",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hủy tài liệu mật"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … hủy … tài liệu mật",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để hủy tài liệu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy hủy tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hủy tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … máy … hủy … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đục khung lỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đục khung lỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đục khung lỗ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(f) Máy đục khung lỗ và máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy để làm tách và hộp đựng bằng giấy sáp bằng phương pháp nhúng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp nhúng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phương pháp nhúng"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844120",
+      "thuTu": 2,
+      "dieuKien": "dùng để sản xuất bột giấy, giấy hoặc bìa",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "giấy",
+      "donVi": null,
+      "tuKhoa": [
+        "bột giấy",
+        "giấy",
+        "bìa"
+      ],
+      "nguon": "tieuDe.8441",
+      "trich": "8441 Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844130",
-      "fact": "la_may_lam_thung_hoi_hoac_do_chua_khong_phai_bang_phuong_phap_duc_khuon",
-      "op": "=",
-      "value": true,
+      "thuTu": 3,
+      "dieuKien": "Máy làm thùng bìa, hộp, hòm, thùng hình ống, hình trống hoặc đồ chứa tương tự",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy làm thùng bìa",
+        "Máy làm hộp",
+        "Máy làm hòm",
+        "thùng hình ống",
+        "hình trống",
+        "Máy làm đồ chứa"
+      ],
       "donVi": null,
-      "nguon": "wco.844130",
-      "trich": "844130 Machines; for making cartons, boxes, cases, tubes, drums or similar containers (other than by moulding), of paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "máy làm thùng bìa",
+        "máy làm hộp",
+        "máy làm hòm",
+        "thùng hình ống",
+        "hình trống",
+        "máy làm đồ chứa"
+      ],
+      "dieuKienTru": [
+        "phương pháp đúc khuôn"
+      ],
+      "nguon": "tax.84413000",
+      "trich": "Máy làm … hộp … Máy làm … hòm … Máy làm … đồ chứa … Máy làm thùng bìa, hộp, hòm, thùng hình ống, hình trống hoặc đồ chứa tương tự, trừ loại máy sử dụng phương pháp đúc khuôn",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đóng gáy sách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đóng gáy sách",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đóng gáy sách"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy đóng gáy sách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy và thiết bị cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy và thiết bị cắt phim được sử dụng trong phòng điện ảnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phòng điện ảnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phòng điện ảnh"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy dập dây kim loại đơn giản để đóng sách hoặc làm hộp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập đây kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập đây kim loại"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy dập đây kim loại đơn giản có thể được sử dụng để đóng sách hoặc để làm hộp (nhóm 84.40)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy gấp trang",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gấp trang",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gấp trang"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy gấp trang thuộc nhóm 84.40",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy ép thủy lực",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép thủy lực",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy lực"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy ép cơ khí đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép cơ khí đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cơ khí đơn giản"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79) … máy ép … cơ khí đơn giản",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: lò sấy sản phẩm bằng bìa cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò sấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(a) Lò sấy để sấy các sản phẩm bằng bìa cứng đã được làm (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy gói",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gói"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(b) Máy gói (ví dụ, để gói sô cô la) cũng để làm và in hộp đựng bằng giấy bìa (hộp bìa cứng,...) (nhóm 84.22)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy kết các dải giấy thành sợi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết các dải giấy thành sợi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết các dải giấy thành sợi"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(c) Máy kết các dải giấy thành sợi (nhóm 84.45)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: Máy khâu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy khâu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy khâu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(d) Máy khâu dùng để sản xuất túi giấy (nhóm 84.52)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đột lỗ thẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ thẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ thẻ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đột lỗ tài liệu bằng giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … đột lỗ … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cắt vụn giấy văn phòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt vụn giấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt vụn giấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để hủy tài liệu mật",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hủy tài liệu mật",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hủy tài liệu mật"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … hủy … tài liệu mật",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để hủy tài liệu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy hủy tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hủy tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … máy … hủy … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đục khung lỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đục khung lỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đục khung lỗ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(f) Máy đục khung lỗ và máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy để làm tách và hộp đựng bằng giấy sáp bằng phương pháp nhúng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp nhúng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phương pháp nhúng"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844130",
+      "thuTu": 3,
+      "dieuKien": "dùng để sản xuất bột giấy, giấy hoặc bìa",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "giấy",
+      "donVi": null,
+      "tuKhoa": [
+        "bột giấy",
+        "giấy",
+        "bìa"
+      ],
+      "nguon": "tieuDe.8441",
+      "trich": "8441 Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844140",
-      "fact": "la_may_duc_khuon_san_pham_tu_bot_giay_giay_hoac_bia",
-      "op": "=",
-      "value": true,
+      "thuTu": 4,
+      "dieuKien": "Máy làm các sản phẩm từ bột giấy, giấy hoặc bìa bằng phương pháp đúc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp đúc khuôn",
       "donVi": null,
-      "nguon": "wco.844140",
-      "trich": "844140 Machines; for moulding articles, in paper pulp, paper or paperboard",
+      "tuKhoa": [
+        "phương pháp đúc khuôn"
+      ],
+      "nguon": "tax.84414000",
+      "trich": "84414000 - Máy làm các sản phẩm từ bột giấy, giấy hoặc bìa bằng phương pháp đúc khuôn",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "844180",
-      "fact": "la_may_khac_khong_duoc_nom_dinh_rieng_trong_nhom_8441",
-      "op": "=",
-      "value": true,
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đóng gáy sách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đóng gáy sách",
       "donVi": null,
-      "nguon": "wco.844180",
-      "trich": "844180 Machinery; n.e.c. in heading no. 8441, for making up paper pulp, paper or paperboard",
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đóng gáy sách"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy đóng gáy sách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy và thiết bị cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy và thiết bị cắt phim được sử dụng trong phòng điện ảnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phòng điện ảnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phòng điện ảnh"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy dập dây kim loại đơn giản để đóng sách hoặc làm hộp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập đây kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập đây kim loại"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy dập đây kim loại đơn giản có thể được sử dụng để đóng sách hoặc để làm hộp (nhóm 84.40)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy gấp trang",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gấp trang",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gấp trang"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy gấp trang thuộc nhóm 84.40",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy ép thủy lực",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép thủy lực",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy lực"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy ép cơ khí đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép cơ khí đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cơ khí đơn giản"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79) … máy ép … cơ khí đơn giản",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: lò sấy sản phẩm bằng bìa cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò sấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(a) Lò sấy để sấy các sản phẩm bằng bìa cứng đã được làm (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy gói",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gói"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(b) Máy gói (ví dụ, để gói sô cô la) cũng để làm và in hộp đựng bằng giấy bìa (hộp bìa cứng,...) (nhóm 84.22)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy kết các dải giấy thành sợi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết các dải giấy thành sợi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết các dải giấy thành sợi"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(c) Máy kết các dải giấy thành sợi (nhóm 84.45)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: Máy khâu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy khâu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy khâu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(d) Máy khâu dùng để sản xuất túi giấy (nhóm 84.52)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đột lỗ thẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ thẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ thẻ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đột lỗ tài liệu bằng giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … đột lỗ … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy cắt vụn giấy văn phòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt vụn giấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt vụn giấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để hủy tài liệu mật",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hủy tài liệu mật",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hủy tài liệu mật"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … hủy … tài liệu mật",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để hủy tài liệu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy hủy tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hủy tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … máy … hủy … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đục khung lỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đục khung lỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đục khung lỗ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(f) Máy đục khung lỗ và máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy để làm tách và hộp đựng bằng giấy sáp bằng phương pháp nhúng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp nhúng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phương pháp nhúng"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844140",
+      "thuTu": 4,
+      "dieuKien": "dùng để sản xuất bột giấy, giấy hoặc bìa",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "giấy",
+      "donVi": null,
+      "tuKhoa": [
+        "bột giấy",
+        "giấy",
+        "bìa"
+      ],
+      "nguon": "tieuDe.8441",
+      "trich": "8441 Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "844190",
-      "fact": "la_bo_phan_cua_may_che_biet_bot_giay_giay_hoac_bia",
-      "op": "=",
-      "value": true,
+      "thuTu": 5,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
       "donVi": null,
-      "nguon": "wco.844190",
-      "trich": "844190 Machinery; parts of machinery for making up paper pulp, paper or paperboard, including cutting machines of all kinds",
+      "nguon": "tax.84419000",
+      "trich": "84419000 - Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đóng gáy sách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đóng gáy sách",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đóng gáy sách"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy đóng gáy sách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy và thiết bị cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy và thiết bị cắt phim được sử dụng trong phòng điện ảnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phòng điện ảnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phòng điện ảnh"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy dập dây kim loại đơn giản để đóng sách hoặc làm hộp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập đây kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập đây kim loại"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy dập đây kim loại đơn giản có thể được sử dụng để đóng sách hoặc để làm hộp (nhóm 84.40)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy gấp trang",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gấp trang",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gấp trang"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy gấp trang thuộc nhóm 84.40",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy ép thủy lực",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép thủy lực",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy lực"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy ép cơ khí đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép cơ khí đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cơ khí đơn giản"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79) … máy ép … cơ khí đơn giản",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: lò sấy sản phẩm bằng bìa cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò sấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(a) Lò sấy để sấy các sản phẩm bằng bìa cứng đã được làm (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy gói",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gói"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(b) Máy gói (ví dụ, để gói sô cô la) cũng để làm và in hộp đựng bằng giấy bìa (hộp bìa cứng,...) (nhóm 84.22)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy kết các dải giấy thành sợi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết các dải giấy thành sợi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết các dải giấy thành sợi"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(c) Máy kết các dải giấy thành sợi (nhóm 84.45)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: Máy khâu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy khâu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy khâu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(d) Máy khâu dùng để sản xuất túi giấy (nhóm 84.52)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đột lỗ thẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ thẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ thẻ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đột lỗ tài liệu bằng giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … đột lỗ … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy cắt vụn giấy văn phòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt vụn giấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt vụn giấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để hủy tài liệu mật",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hủy tài liệu mật",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hủy tài liệu mật"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … hủy … tài liệu mật",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để hủy tài liệu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy hủy tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hủy tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … máy … hủy … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đục khung lỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đục khung lỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đục khung lỗ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(f) Máy đục khung lỗ và máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy để làm tách và hộp đựng bằng giấy sáp bằng phương pháp nhúng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp nhúng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phương pháp nhúng"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844190",
+      "thuTu": 5,
+      "dieuKien": "dùng để sản xuất bột giấy, giấy hoặc bìa",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "giấy",
+      "donVi": null,
+      "tuKhoa": [
+        "bột giấy",
+        "giấy",
+        "bìa"
+      ],
+      "nguon": "tieuDe.8441",
+      "trich": "8441 Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại.",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.844180",
+      "trich": "844180 Máy khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đóng gáy sách",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đóng gáy sách",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đóng gáy sách"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy đóng gáy sách",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy và thiết bị cắt phim",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt phim",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt phim"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy và thiết bị cắt phim được sử dụng trong phòng điện ảnh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phòng điện ảnh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phòng điện ảnh"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy và thiết bị cắt phim thuộc loại được sử dụng trong các phòng làm ảnh hoặc phòng điện ảnh (nhóm 90.10)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy dập dây kim loại đơn giản để đóng sách hoặc làm hộp",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập đây kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập đây kim loại"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy dập đây kim loại đơn giản có thể được sử dụng để đóng sách hoặc để làm hộp (nhóm 84.40)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy gấp trang",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gấp trang",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gấp trang"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "trừ máy gấp trang thuộc nhóm 84.40",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy ép thủy lực",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép thủy lực",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy lực"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy ép cơ khí đơn giản",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy ép cơ khí đơn giản",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cơ khí đơn giản"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "nhóm này không bao gồm máy ép thủy lực hoặc cơ khí đơn giản là những máy mà thường được sử dụng vì mục đích này (nhóm 84.79) … máy ép … cơ khí đơn giản",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: lò sấy sản phẩm bằng bìa cứng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò sấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(a) Lò sấy để sấy các sản phẩm bằng bìa cứng đã được làm (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy gói",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gói",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gói"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(b) Máy gói (ví dụ, để gói sô cô la) cũng để làm và in hộp đựng bằng giấy bìa (hộp bìa cứng,...) (nhóm 84.22)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy kết các dải giấy thành sợi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "kết các dải giấy thành sợi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kết các dải giấy thành sợi"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(c) Máy kết các dải giấy thành sợi (nhóm 84.45)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: Máy khâu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy khâu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy khâu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(d) Máy khâu dùng để sản xuất túi giấy (nhóm 84.52)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đột lỗ thẻ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ thẻ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ thẻ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đột lỗ tài liệu bằng giấy",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đột lỗ tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đột lỗ tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(e) Máy đột lỗ được sử dụng để đột lỗ thẻ hoặc tài liệu bằng giấy và máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … đột lỗ … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy cắt vụn giấy văn phòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cắt vụn giấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cắt vụn giấy"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để hủy tài liệu mật",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hủy tài liệu mật",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hủy tài liệu mật"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … hủy … tài liệu mật",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để hủy tài liệu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy hủy tài liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy hủy tài liệu"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy cắt vụn giấy thuộc loại được sử dụng trong các văn phòng để hủy các tài liệu mật (nhóm 84.72) … máy … hủy … tài liệu",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đục khung lỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "đục khung lỗ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đục khung lỗ"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "(f) Máy đục khung lỗ và máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy để làm tách và hộp đựng bằng giấy sáp bằng phương pháp nhúng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phương pháp nhúng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phương pháp nhúng"
+      ],
+      "nguon": "nhom8441.nhom",
+      "trich": "máy để làm tách và hộp đựng bằng giấy sáp.... bằng phương pháp nhúng (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "844180",
+      "thuTu": 6,
+      "dieuKien": "dùng để sản xuất bột giấy, giấy hoặc bìa",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "giấy",
+      "donVi": null,
+      "tuKhoa": [
+        "bột giấy",
+        "giấy",
+        "bìa"
+      ],
+      "nguon": "tieuDe.8441",
+      "trich": "8441 Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại.",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -463,6 +2333,10 @@
     "tax.84414000",
     "tax.84418010",
     "tax.84418020",
+    "tax.84419000",
+    "tieuDe.8441",
+    "tieuDe.844110",
+    "tieuDe.844180",
     "wco.844110",
     "wco.844120",
     "wco.844130",
@@ -478,9 +2352,15 @@
     "ms": 3
   },
   "kiemTra": {
-    "tong": 36,
-    "dat": 36,
+    "tong": 150,
+    "dat": 150,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 120,
+      "soPhanNhom": 6,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   }
 }
