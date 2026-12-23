@@ -486,6 +486,28 @@ await checkAsync('D4. P1-2: hoiTheoSoTay.apDung không bao giờ đổi status/r
   );
   assert.equal(polBlock.out.status, 'NEED_FACTS', `checkPolarity phải chặn nâng REVIEW trên 18063200: ${JSON.stringify({ status: polBlock.out.status, hs: polBlock.out.results?.[0]?.hs, st: polBlock.out.hoiTheoSoTay })}`);
   assert.ok((polBlock.out.nextAction?.questions || []).length >= 1, 'giuHoi phải khôi phục câu dự phòng hợp lệ');
+  assert.equal(polBlock.out.hoiTheoSoTay?.khongConCauPhanLoai, false, JSON.stringify(polBlock.out.hoiTheoSoTay));
+  assert.equal(polBlock.out.hoiTheoSoTay?.soCau, polBlock.out.nextAction.questions.length, JSON.stringify(polBlock.out.hoiTheoSoTay));
+});
+
+await checkAsync('D4b. P1-1 tái hiện chan-chot-dong-hoi-r1: loc-unknowns TẮT + R1 còn unknown thật + R2 HOI rỗng phải giữ NEED_FACTS 851590', async () => {
+  const unkText = 'Chiều dài đầu tiếp xúc có vượt chuẩn đặc biệt không?';
+  const r1Unk = {
+    ...MIG_DC_R1,
+    verify: { ...MIG_DC_R1.verify, unknowns: [unkText] },
+  };
+  const res = await chayLoop(MIG_DC_RAW, r1Unk, MIG_R2_HOI, {
+    HS_CHAN_CHOT_DONG_HOI_R1: 'on',
+    HS_CHE_DO_GIAM_HOI_THUA: 'tu-tra-loi-dong8,tach-truong-khai',
+    HS_CHE_DO_EARLY_EXIT_HOI: 'tat',
+  });
+  assert.equal(res.out.status, 'NEED_FACTS', JSON.stringify({ status: res.out.status, hs: res.out.results?.[0]?.hs, st: res.out.hoiTheoSoTay }));
+  assert.equal(res.out.results[0].hs, '851590', JSON.stringify(res.out.results[0]));
+  assert.ok((res.out.nextAction?.questions || []).length >= 1, JSON.stringify(res.out.nextAction));
+  assert.ok(res.out.nextAction.questions.some((q) => String(q?.questionVi || '').includes(unkText)), JSON.stringify(res.out.nextAction.questions));
+  assert.ok((res.out.missing || []).some((m) => String(m || '').includes(unkText)), JSON.stringify(res.out.missing));
+  assert.notEqual(res.out.hoiTheoSoTay?.khongConCauPhanLoai, true, JSON.stringify(res.out.hoiTheoSoTay));
+  assert.equal(kiemBatBienTrangThai(res.out).dat, true, JSON.stringify(kiemBatBienTrangThai(res.out)));
 });
 
 await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45C 82089000, cánh quạt tháp giải nhiệt, nồi điện đa năng #3080', async () => {
