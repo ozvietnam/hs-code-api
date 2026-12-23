@@ -38,8 +38,10 @@ assert('lời khách: dưới ngưỡng 0,55 → rỗng (giữ nguyên hành vi 
 
 const gan = searchPrecedents(LOI_KHACH, { topK: 3, minSimilarity: 0 });
 assert('ganKetQua không rỗng', gan.length > 0);
-assert('ganKetQua top-1 là ĐÚNG 3609/TB-TCHQ (nghiệm thu issue)',
-  gan[0]?.precedent?.precedentId === 'tb-3609-TB-TCHQ',
+// #3306: kho thêm 132 tiền lệ TB-CHQ 2025–2026 ⇒ 94/TB-CHQ (0,389) chen trên 3609/TB-TCHQ (0,385; trước là 0,381 và đứng hạng 1).
+// Nghiệm thu issue là "3609/TB-TCHQ trong ganKetQua[]" ⇒ ghim hạng ≤ 2 (không nới tới hạng 3).
+assert('ganKetQua giữ ĐÚNG 3609/TB-TCHQ trong 2 mục đầu (nghiệm thu issue)',
+  gan.slice(0, 2).some((m) => m?.precedent?.precedentId === 'tb-3609-TB-TCHQ'),
   JSON.stringify(gan.map((m) => [m.precedent?.precedentId, +m.similarity.toFixed(3)])));
 assert('ganKetQua mỗi kết quả có similarity', gan.every((m) => typeof m.similarity === 'number'));
 
