@@ -1,5 +1,6 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
 const { setCors, handleOptions } = require('../lib/cors');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { listTypes, getTypeByCode, recommendCustomsType } = require('../lib/customs-types');
 
 function parsePath(req) {
@@ -18,6 +19,7 @@ module.exports = async function handler(req, res) {
   const { action, code } = parsePath(req);
 
   if (req.method === 'POST' && (action === 'recommend' || code === 'RECOMMEND')) {
+    locDauRaKhach(req, res);
     let body = req.body;
     if (typeof body === 'string') {
       try {

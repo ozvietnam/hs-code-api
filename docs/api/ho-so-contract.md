@@ -87,7 +87,8 @@ vắng / lượt công khai ⇒ bỏ qua, chạy như cũ. `HS_HO_SO=off|shadow`
 ## 2. `POST /api/describe` khi `on` + mã áp dụng
 
 **Giữ** mọi trường cũ: `declaration`, `customsDescription`, `descriptionMeta`, `compliance{score, level, warnings[]}`,
-`trademarkRisk`, `llmModel`, `degraded`, `llmError`, `contextUsed`, `attributesUsed`, `ms` (… y như cũ).
+`trademarkRisk`, `degraded`, `llmError`, `contextUsed`, `attributesUsed` (… y như cũ). `llmModel` và mọi trường `ms` chỉ tới khoá
+quản trị và khoá nội bộ, không tới khách (`lib/dau-ra-khach.js`, #3233).
 
 **Thêm, ở cấp trên cùng của phản hồi:**
 
