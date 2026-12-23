@@ -161,6 +161,20 @@
       "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
     },
     {
+      "ten": "HS_CHE_DO_EARLY_EXIT_HOI",
+      "macDinh": "tắt (mac-dinh = giữ nguyên origin/main; tat = tắt riêng bước dừng sớm earlyExitHoiTuR1; tach-ung-vien = chỉ dừng sớm khi có từ 2 ứng viên và unknown thật sự tách tiêu chí)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "mac-agy",
+      "mucDich": "#3222 B0 + B1: mặc định TẮT (mac-dinh, SHA-256 giống hệt origin/main). Khi đặt 'tat' (B0): bỏ riêng bước earlyExitHoiTuR1 (giữ HS_GON_DAU_RA, earlyExitChotTuConflict và maDuKien) để đi thẳng vòng 2. Khi đặt 'tach-ung-vien' (B1): chỉ cho phép dừng sớm vòng 1 khi r1.hypotheses có từ 2 nhóm hoặc phân nhóm hợp lệ khác nhau, loại bỏ unknown thuộc trường khai (model, hãng, kích thước...), và giữ lại unknown thật sự khớp tiêu chí phân biệt giữa các ứng viên; mọi ca còn lại đi vòng 2.",
+      "chungCu": {
+        "tep": "lib/loc-dung-som-hoi.js",
+        "doan": "process.env.HS_CHE_DO_EARLY_EXIT_HOI ?? '').trim().toLowerCase();"
+      },
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Khi tắt khớp SHA-256 đầu ra với origin/main. Sau khi gộp, QT đo trên 1.484 dòng ERP bằng chuỗi mô hình thật qua Cổng thật với HS_CHE_DO_EARLY_EXIT_HOI=tat (B0) rồi so với HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien (B1) theo mục tiêu #3222."
+    },
+    {
       "ten": "HS_CLASSIFY_CACHE",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -818,19 +832,6 @@
       }
     },
     {
-      "ten": "HS_MATCH_PUBLIC",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": false,
-      "chu": "QT (quản trị server)",
-      "mucDich": "Hành vi cũ: mở riêng /api/match không cần khoá.",
-      "chungCu": {
-        "tep": "lib/auth.js",
-        "doan": "process.env.HS_MATCH_PUBLIC === 'true') {"
-      }
-    },
-    {
       "ten": "HS_MAX_VONG_SUA",
       "macDinh": "1",
       "macDinhBat": true,
@@ -1071,6 +1072,19 @@
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_SO_TAY_DONG || '') === 'on' && finalHs.length >= 6 && !bl"
+      }
+    },
+    {
+      "ten": "HS_SO_TAY_GIU_LOAI_TRU",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
+      "chu": "mac-agy",
+      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5).",
+      "chungCu": {
+        "tep": "lib/so-tay-gates.js",
+        "doan": "String(process.env.HS_SO_TAY_GIU_LOAI_TRU || 'off')"
       }
     },
     {
@@ -1342,7 +1356,7 @@
         "doan": "process.env.HS_BONG_TRI_THUC_E_A || 'off').trim().toLowerCase()"
       },
       "bong": {
-        "dangChayMayThat": true,
+        "dangChayMayThat": false,
         "chu": "5060-agy",
         "ngayXet": "2026-12-22",
         "the": "OZV-2779",
@@ -1356,7 +1370,7 @@
             "lyDo": "Gia hạn đồng bộ mốc 2026-12-22 theo lộ trình #2962 trong khi máy thật .120 vẫn bật shadow từ 08/12, chờ quản trị server đối chiếu số đo thật và quyết tắt khi chuyển sang đường Cloudflare 5 đạo."
           }
         ],
-        "ghiChu": "H3 (#2779, #1830, #2962): QT đã bật HS_BONG_TRI_THUC_E_A=shadow trên máy thật .120 từ 08:09 ngày 08/12/2026 (bản 81ca1547); gia hạn lần 1 từ 2026-12-14 sang 2026-12-22 đồng bộ mốc xét với HS_BUOC_0_TRA_WEB và HS_HOI_DAP_PHAN_VAI."
+        "ghiChu": "Chủ cờ 5060-agy quyết TẮT chạy bóng ngày 22/12/2026 (#3230) theo tieuChiTat: tới ngày xét 2026-12-22 sau khi đường không LLM Bước 0 và bộ đi bậc H4/H5 (#2962, #2975) cùng 5 Đạo Cloudflare (#3132) đã hợp nhất, đồng bộ dangChayMayThat=false với 3 cờ bóng anh em (HS_BONG_PHEU_7_KENH, HS_BUOC_0_TRA_WEB, HS_HOI_DAP_PHAN_VAI). Số đo: máy thật .120 ghi nhận 43 lượt chạy, 0 lỗi (phiếu 2026-12-09); bộ mẫu công khai bao-cao-bong-e-a.mjs --do-mau ngày 22/12/2026 đạt 20/20 lượt chạy, 0 bỏ qua, Cửa A giữ nhóm 4 số đúng 15/20 (thực thể 13/20, rỗng 7), tự kết luận 1 lượt 1/1 đúng 8 số (0 sai), 0 gói vượt 8.192 byte. Đề nghị QT gỡ HS_BONG_TRI_THUC_E_A=shadow khỏi hs.env trên .120 ở đợt triển khai kế tiếp."
       }
     },
     {

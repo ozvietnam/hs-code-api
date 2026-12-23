@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/seed-kho-dap-an.mjs — Nạp bản DUYET từ data/kho-dap-an/seed-*.json vào Postgres (OZV-1211).
-// Chỉ chạy local/ops khi đã có HS_DATABASE_URL + migration 0003. Mặc định dry-run (--write để ghi).
+// Chỉ chạy local/ops khi đã có HS_DATABASE_URL + migration 0003 và 0005 (cột phien_ban_bieu đủ dài). Mặc định dry-run (--write để ghi).
 // Không ghi data/ thật ngoài seed JSON; không bật HS_KHO_DAP_AN.
 import fs from 'fs';
 import path from 'path';

@@ -9,6 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { createRequire } from 'node:module';
@@ -27,6 +28,7 @@ const {
 } = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
 const {
   hieuHangBuoc0,
+  timMucTuDienBuoc0,
   datLaiBoNhoDemBuoc0,
   TRANG_THAI_BAN_CHAT_B0,
 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
@@ -617,6 +619,47 @@ async function main() {
   assert.equal(JSON.stringify(kqUrlMaHoa).includes(KY_TU_PHAN_TRAM), false, 'LOW-3: URL fallback trong nguonChungCo không lọt ký tự phần trăm');
   passed += 1;
 
+  // 7h. Danh từ chính (#3228): cụm từ điển ở vế bổ ngữ thì không được nhận là món hàng.
+  const PT = '\u0025';
+  for (const t of ['硫酸泵', '硫酸 泵', '丙酮桶', '甲苯检测仪', '电源适配器外壳', '电源适配器 外壳', '蓝牙耳机 保护壳', '原木浆板外壳', '车用尿素原料外壳', '电脑桌垫',
+    'Hộp đựng tai nghe bluetooth', 'Vỏ bọc củ sạc điện thoại', 'Vỏ nhôm bộ đổi nguồn', 'Bơm H3PO4', 'H3PO4 dosing pump', `Chất tẩy bề mặt kim loại, thành phần: H3PO4 20${PT}`]) {
+    assert.equal(timMucTuDienBuoc0(t), null, `7h: "${t}" là món khác, không được nhận theo cụm bổ ngữ`);
+  }
+  for (const t of ['电磁流量计 管道式', '蓝牙耳机套装', '硫酸 桶装', 'Dây cáp sạc điện thoại', 'H3PO4 nguyên chất', 'H3PO4 đóng can 25kg', 'đóng can 25kg H3PO4', `H3PO4 - 85${PT}`,
+    `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`, 'Hóa chất H3PO4', 'Hoá chất H3PO4', 'Hóa chất xử lý nước H3PO4', 'H3PO4 battery grade']) {
+    assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
+  }
+  // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
+  const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in'] };
+  const LOI_TA = { han: ['', ' 厂家直销', ' 新款'], latin: ['', ' hàng mới', ' Trung Quốc', ' loại tốt đóng thùng 25kg'] };
+  const dem = { am: [0, 0], duong: [0, 0] };
+  for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
+    for (const d of fs.readFileSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien', f), 'utf8').split('\n').filter(Boolean)) {
+      const muc = JSON.parse(d);
+      const donChat = (muc.nhom4DoiChieu || []).some((h) => /^(?:28|29)/.test(h));
+      for (const cum of muc.cumGoc || []) {
+        const chu = /\p{Script=Han}/u.test(cum) ? 'han' : 'latin';
+        const am = MON_KHAC[chu].map((x) => (chu === 'han' ? cum + x : `${x} ${cum}`));
+        const duong = LOI_TA[chu].map((x) => cum + x);
+        if (donChat && chu === 'latin') { // tên chất hay đứng trong danh sách thành phần, và hay kèm phẩm cấp, bao bì, xuất xứ
+          am.push(`Bánh ${cum}`, `Xà phòng ${cum}`, `${cum} soap`, `Chế phẩm làm sạch, thành phần gồm nước, ${cum}`);
+          duong.push(`${cum} nguyên chất`, `${cum} HPLC grade 99.8${PT}`, `Hoá chất công nghiệp ${cum} phuy 200kg`, `đóng can 25kg ${cum}`);
+        }
+        for (const [loai, ds] of [['am', am], ['duong', duong]]) {
+          for (const t of ds) { dem[loai][0] += 1; if (timMucTuDienBuoc0(t)?.muc.id === muc.id) dem[loai][1] += 1; }
+        }
+      }
+    }
+  }
+  console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}`);
+  assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
+  assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
+  for (const w of ['硫酸泵', 'bơm H3PO4 ', '原木浆板外壳']) {
+    const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
+    assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
+  }
+  passed += 1;
+
   // 7g. Hồi quy nhãn OCR, thông số trần và an toàn prototype trên attributes.evidence
   const kqNhanOcr1 = chuanHoaB0({
     moTaKhach: '',
@@ -662,6 +705,32 @@ async function main() {
     false,
     '7g-5: ANH_XA_KHOA_EVIDENCE không được tra nhầm khóa Object.prototype'
   );
+  passed += 1;
+
+  // 8) Rút đơn vị đo theo ranh giới từ Unicode: không cắt chữ cái đầu của từ tiếng Việt đứng sau con số.
+  for (const [cau, giu] of [
+    ['kệ 0,25 m2 một tầng để hàng', 'một'], ['hộp số 2 và trục dẫn', 'và'], ['bàn 4 gỗ thông ghép', 'gỗ'], ['vải 3 lớp tráng phủ', 'lớp'],
+    ['cụm 12 máy sấy tóc', 'máy'], ['nhãn mã hàng bằng giấy', 'bằng'],
+  ]) {
+    const s1 = chuanHoaB0({ moTaKhach: cau });
+    const tu = `${s1.tenBanChatVi} ${s1.cauTruyVanCuaA}`.split(' ');
+    assert.ok(tu.includes(giu), `8: "${cau}" phải còn nguyên từ "${giu}", đang là "${s1.tenBanChatVi}"`);
+    const vao = new Set(cau.toLowerCase().split(/[ ,]+/));
+    assert.deepEqual(tu.filter((x) => !vao.has(x)), [], `8: "${cau}" sinh ra mảnh từ`);
+  }
+  assert.equal(chuanHoaB0({ moTaKhach: 'kệ 0,25 m2 một tầng để hàng' }).thuocTinhDaXacMinh.modelNumber, undefined, '8: "m2" là đơn vị, không phải mã hiệu');
+  // Ca ngược: đơn vị thật vẫn được gỡ, kể cả khi chữ Hán đứng sát sau đơn vị.
+  assert.equal(chuanHoaB0({ moTaKhach: 'quạt thông gió 220V 5 A' }).tenBanChatVi, 'quạt thông gió', '8: thông số thật vẫn được gỡ');
+  assert.equal(/ 220V$/.test(hieuHangBuoc0({ moTaKhach: '220V电磁阀' }).tenBanChatVi), true, '8: "220V" đứng sát chữ Hán vẫn đọc được');
+  // Tên có sẵn trong từ điển thì tra bằng chính tên đó, không gỡ thông số nằm trong tên; thêm chữ vào thì lại gỡ như thường.
+  assert.equal(chuanHoaB0({ moTaKhach: 'Cút hàn giáp mối bằng thép cacbon đường kính trong 80mm' }).cauTruyVanCuaA, 'cút hàn giáp mối bằng thép cacbon đường kính trong 80mm', '8: tên trùng mục giữ nguyên');
+  assert.equal(/80mm/.test(chuanHoaB0({ moTaKhach: 'Cút hàn giáp mối bằng thép cacbon đường kính trong 80mm loại tốt' }).cauTruyVanCuaA), false, '8: tên không trùng mục thì vẫn gỡ thông số');
+  {
+    const c0 = process.cpuUsage();
+    hieuHangBuoc0({ moTaKhach: '25 m2 một '.repeat(14000) });
+    const c1 = process.cpuUsage(c0);
+    assert.ok((c1.user + c1.system) / 1000 < 2000, '8: 40.000 từ lặp dưới 2 giây');
+  }
   passed += 1;
 
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;

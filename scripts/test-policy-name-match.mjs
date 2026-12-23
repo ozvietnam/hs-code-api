@@ -93,7 +93,7 @@ check(
   JSON.stringify(xeNangKep8428.policyByName),
 );
 const xeNang8427 = buildTaxLookup('84279000', { name: 'Xe nâng người 22 m' });
-const dongBnv8427 = (xeNang8427.policyLines || []).filter((l) => l.soHieu === '16/2026/TT-BNV' || String(l.text || '').includes('16/2026/TT-BNV'));
+const dongBnv8427 = (xeNang8427.policyLines || []).filter((l) => l.rule !== 'CS_VB_HET_HIEU_LUC' && (l.soHieu === '16/2026/TT-BNV' || String(l.text || '').includes('16/2026/TT-BNV')));
 check(
   '#243 84279000 "Xe nâng người 22 m" đã có dòng HS8 16/2026/TT-BNV → không nhân đôi trong policyLines',
   xeNang8427.hsListings?.some((l) => l.active !== false && l.match?.level === 'HS8' && l.soHieu === '16/2026/TT-BNV')

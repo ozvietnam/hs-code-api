@@ -3,6 +3,7 @@
 // Chỉ ghi vào thư mục tạm ngoài repo rồi dọn sạch. Không dùng ký tự phần trăm ASCII.
 import './test-isolate-data.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -22,11 +23,12 @@ const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chu } = require('../lib/tri-thuc/ghim-toa-do');
 
-const DIR_1 = '/tmp/test-3099-ds-1';
-const DIR_2 = '/tmp/test-3099-ds-2';
-const DIR_LEAK = '/tmp/test-3099-ds-leak';
-const FILE_PA_IN = '/tmp/test-3099-phan-a.jsonl';
-const DIR_PA_OUT = '/tmp/test-3099-phan-a-out';
+const TMP_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'test-3099-ds-'));
+const DIR_1 = path.join(TMP_ROOT, 'ds-1');
+const DIR_2 = path.join(TMP_ROOT, 'ds-2');
+const DIR_LEAK = path.join(TMP_ROOT, 'ds-leak');
+const FILE_PA_IN = path.join(TMP_ROOT, 'phan-a.jsonl');
+const DIR_PA_OUT = path.join(TMP_ROOT, 'phan-a-out');
 
 let dat = 0;
 let hong = 0;
@@ -62,14 +64,18 @@ function sha256File(p) {
   return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 }
 
-function donSach() {
+function donSach(xoaGoc = true) {
+  if (xoaGoc) {
+    try { fs.rmSync(TMP_ROOT, { recursive: true, force: true }); } catch { /* bỏ qua */ }
+    return;
+  }
   for (const d of [DIR_1, DIR_2, DIR_LEAK, FILE_PA_IN, DIR_PA_OUT]) {
     try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* bỏ qua */ }
   }
 }
 
 try {
-  donSach();
+  donSach(false);
 
   // 1. Từ chối --ra trong repo với mã thoát 2
   const rThieu = chayNode(['scripts/sinh-du-lieu-day-nhan-dang-nhom.mjs']);

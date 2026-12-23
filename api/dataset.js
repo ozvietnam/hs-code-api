@@ -6,6 +6,7 @@ const { buildAdminOverview } = require('../lib/admin-overview');
 const { getDocByCode, listDocs } = require('../lib/legal-docs');
 const { legalDocsInfo } = require('../lib/data-freshness');
 const { searchPrecedents, findBySoHieu, NGUONG_KHOP_TIEN_LE } = require('../lib/precedent-search');
+const { timTienLeBiThayTheoMa } = require('../lib/tien-le-thay-the');
 const { searchOzByHs, searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { listMinistries, getMinistriesByChapter } = require('../lib/ministries');
 const { detectMaterials, listTaxonomySummary } = require('../lib/material-taxonomy');
@@ -16,10 +17,9 @@ const { buildKpiDashboard } = require('../lib/ml-log');
 const { getProducts, getGeneratedProducts, isLoaiKhac, getCodeStats, getStatsSummary } = require('../lib/loai-khac-products');
 const { getAccuracyStats } = require('../lib/learned-corrections');
 const { readErrorLog } = require('../lib/error-monitor');
-const { getProcedureByCode, listProcedures, getProcedures, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
+const { getProcedureByCode, listProcedures, getProceduresForHs, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
 const { detectRepeatedPatterns } = require('../lib/feedback-store');
 const { listPromptVersions } = require('../lib/prompt-version');
-const { getEnrichedForHs } = require('../lib/enriched-data');
 const { searchWatchlist, watchlistStats, checkTrademarkRisk } = require('../lib/trademark-watch');
 const { declarationFields, chapterDeclarationFields } = require('../lib/declaration-fields');
 const { dictionary: zhSpecDictionary } = require('../lib/zh-specs');
@@ -672,9 +672,42 @@ module.exports = async function handler(req, res) {
       // gateway đọc body qua trangThaiHopLe nên 404 cũ cũng chỉ là found:false).
       const hsRaw = String(hs).replace(/\D/g, '');
       const giuBanTho = /^(1|true)$/i.test(String(req.query?.raw || '').trim());
+      const khoiThayThe = (maTra) => {
+        const dsThay = timTienLeBiThayTheoMa(maTra);
+        if (!dsThay.length) return {};
+        const tienLeBiThayThe = dsThay.map((m) => ({
+          soHieuCu: m.cu.soHieu,
+          ngayCu: m.cu.ngay,
+          maCu: m.cu.ma,
+          soHieuMoi: m.moi.soHieu,
+          ngayMoi: m.moi.ngay,
+          maMoi: m.moi.ma,
+          canCu: m.canCu,
+        }));
+        const coTraiChieu = tienLeBiThayThe.some((x) => Boolean(x.maMoi) && x.maMoi !== x.maCu);
+        const moTa = tienLeBiThayThe
+          .map((x) => {
+            const cuLabel = `${x.soHieuCu}${x.ngayCu ? ` (${x.ngayCu})` : ''}`;
+            const moiLabel = `${x.soHieuMoi}${x.ngayMoi ? ` (${x.ngayMoi})` : ''}`;
+            if (x.maMoi && x.maMoi !== x.maCu) {
+              return `${cuLabel} tại mã ${x.maCu} đã bị thay thế bởi ${moiLabel} sang mã ${x.maMoi}`;
+            }
+            if (x.maMoi && x.maMoi === x.maCu) {
+              return `${cuLabel} đã bị sửa đổi, thay thế bởi ${moiLabel} (giữ nguyên mã ${x.maMoi})`;
+            }
+            return `${cuLabel} đã bị thay thế bởi ${moiLabel}`;
+          })
+          .join('; ');
+        return {
+          tienLeBiThayThe,
+          ...(coTraiChieu ? { coTienLeTraiChieu: true } : {}),
+          canhBaoThayTheVi: `Cảnh báo tiền lệ đã bị Hải quan sửa đổi/thay thế: ${moTa}. Không dùng văn bản cũ làm căn cứ ủng hộ.`,
+        };
+      };
       if (hsRaw.length === 4 || hsRaw.length === 6) {
         const matchedKeys = Object.keys(precedentsData).filter((k) => k.startsWith(hsRaw)).sort();
         const khacMa6 = hsRaw.length === 6 ? tongHopTienLeKhacMaCungPhanNhom(hsRaw, null) : null;
+        const thayThePfx = khoiThayThe(hsRaw);
         if (matchedKeys.length === 0) {
           return res.status(200).json({
             found: false,
@@ -682,6 +715,7 @@ module.exports = async function handler(req, res) {
             prefix: true,
             message: `No precedents under ${hsRaw}`,
             ...(hsRaw.length === 6 ? { coTienLeKhacMaCungPhanNhom: false } : {}),
+            ...thayThePfx,
           });
         }
         const itemsRaw = matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k })));
@@ -697,6 +731,7 @@ module.exports = async function handler(req, res) {
             coTienLeKhacMaCungPhanNhom: Boolean(khacMa6),
             ...(khacMa6 ? { tienLeKhacMaCungPhanNhom: khacMa6 } : {}),
           } : {}),
+          ...thayThePfx,
         });
       }
       const hsCode = normalizeHs(hs);
@@ -704,6 +739,7 @@ module.exports = async function handler(req, res) {
       const items = giuBanTho ? itemsRaw8 : khuTrungTienLeTheoSoHieu(itemsRaw8);
       const laMa8So = hsRaw.length === 8;
       const khacMa8 = laMa8So ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
+      const thayThe8 = laMa8So ? khoiThayThe(hsCode) : {};
       if (items.length === 0) {
         const tienLeAnhEm = laMa8So ? timTienLeAnhEmCungTieuDe(hsCode) : null;
         return res.status(200).json({
@@ -716,6 +752,7 @@ module.exports = async function handler(req, res) {
             coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
             ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
           } : {}),
+          ...thayThe8,
         });
       }
       return res.status(200).json({
@@ -727,6 +764,7 @@ module.exports = async function handler(req, res) {
           coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
           ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
         } : {}),
+        ...thayThe8,
       });
     }
 
@@ -1296,50 +1334,56 @@ module.exports = async function handler(req, res) {
     if (resource === 'policy_procedures') {
       const { code, hs } = req.query;
       const rawCondition = req.query.condition ?? req.query.tinhTrang;
+      const { laThamSoGon, mapPolicyProceduresPayloadGon } = require('../lib/tax-mapper');
+      const gon = laThamSoGon(req.query.compact, req.query.gon);
+      const traLoiThuTuc = (payload, fullUrl) => res.status(200).json(
+        gon ? mapPolicyProceduresPayloadGon(payload, { fullUrl }) : payload,
+      );
       // ?code=attp → 1 procedure detail
       if (code) {
         const proc = getProcedureByCode(String(code));
         if (!proc) return res.status(404).json({ found: false, code });
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
-        return res.status(200).json({ found: true, ...proc });
+        return traLoiThuTuc({ found: true, ...proc }, `/api/policy-procedures/${encodeURIComponent(String(code))}`);
       }
       // ?hs=10011100 → procedures applicable to this HS code (kèm ?condition=used|new cho Chương 84/85 theo QĐ 18/2019/QĐ-TTg)
       if (hs) {
         const hsClean = String(hs).replace(/\D/g, '').slice(0, 8);
-        const enriched = getEnrichedForHs(hs);
-        let procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
+        let procedures = getProceduresForHs(hs);
         const evalUsed = danhGiaMayMocQuaSuDung(hsClean, rawCondition);
         const hasCondition = rawCondition !== undefined && String(rawCondition).trim() !== '';
+        const condQuery = hasCondition ? `&condition=${encodeURIComponent(String(rawCondition).trim())}` : '';
+        const fullUrl = `/api/policy-procedures?hs=${hsClean}${condQuery}`;
         datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
         if (!evalUsed.inScope) {
           if (!hasCondition) {
-            return res.status(200).json({ hsCode: hsClean, total: procedures.length, procedures });
+            return traLoiThuTuc({ hsCode: hsClean, total: procedures.length, procedures }, fullUrl);
           }
-          return res.status(200).json({
+          return traLoiThuTuc({
             hsCode: hsClean,
             condition: evalUsed.condition,
             applicable: false,
             usedMachineryPolicy: evalUsed,
             total: procedures.length,
             procedures,
-          });
+          }, fullUrl);
         }
         if (evalUsed.condition === 'new') {
           procedures = procedures.filter((p) => p.code !== 'may-moc-da-qua-su-dung');
-          return res.status(200).json({
+          return traLoiThuTuc({
             hsCode: hsClean,
             condition: 'new',
             applicable: false,
             usedMachineryPolicy: evalUsed,
             total: procedures.length,
             procedures,
-          });
+          }, fullUrl);
         }
         if (evalUsed.condition === 'used') {
           if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
             procedures = [...procedures, { ...evalUsed.procedure, matchedRaw: 'QĐ 18/2019/QĐ-TTg (đã qua sử dụng)' }];
           }
-          return res.status(200).json({
+          return traLoiThuTuc({
             hsCode: hsClean,
             condition: 'used',
             applicable: true,
@@ -1347,12 +1391,12 @@ module.exports = async function handler(req, res) {
             usedMachineryPolicy: evalUsed,
             total: procedures.length,
             procedures,
-          });
+          }, fullUrl);
         }
         if (!procedures.some((p) => p.code === 'may-moc-da-qua-su-dung')) {
           procedures = [...procedures, { ...evalUsed.procedure, conditional: true, matchedRaw: 'QĐ 18/2019/QĐ-TTg (tùy tình trạng mới hoặc đã qua sử dụng)' }];
         }
-        return res.status(200).json({
+        return traLoiThuTuc({
           hsCode: hsClean,
           condition: null,
           conditional: true,
@@ -1362,12 +1406,12 @@ module.exports = async function handler(req, res) {
           usedMachineryPolicy: evalUsed,
           total: procedures.length,
           procedures,
-        });
+        }, fullUrl);
       }
       // No params → list all procedure types
       const all = listProcedures();
       datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 0));
-      return res.status(200).json({ total: all.length, procedures: all });
+      return traLoiThuTuc({ total: all.length, procedures: all }, '/api/policy-procedures');
     }
 
     if (resource === 'products') {
