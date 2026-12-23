@@ -352,6 +352,13 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('nhãn hồ sơ: cả luồng ca prod → 83059010 sau 2 lượt AI, không NEEDS_EXPERT/GATE_BLOCKED', calls.length === 2 && rc.results[0]?.hs === '83059010' && rc.status !== 'NEEDS_EXPERT' && rc.nextAction?.reasonCode !== 'GATE_BLOCKED' && !(rc.engine.gates[0].blocks || []).length, JSON.stringify([calls.length, rc.status, rc.nextAction?.reasonCode, rc.engine.gates]));
   check('nhãn hồ sơ: không còn "Cần xác nhận: Vật liệu… / Hàng dùng…" cho điều kiện đã có câu trích', !rc.missing.some((m) => /Cần xác nhận: (Vật liệu|Hàng dùng)/.test(m)), JSON.stringify(rc.missing));
 
+  // Máy thật 23/12/2026: khách ghi "chưa qua nung kết", AI chọn dòng dưới "Đã nung kết". Máy đổi sang dòng đối ứng, không gọi thêm AI.
+  const QUANG = { tenHang: 'Quặng sắt chưa qua nung kết, khoáng Goethite, hàm lượng sắt 64,3 phần trăm' };
+  const R1_QUANG = { product: { nameVi: 'quặng sắt', nameEn: 'iron ore', nameZh: '', purpose: 'luyện gang', mechanism: 'không áp dụng', material: 'quặng', form: 'nguyên liệu', evidence: { material: 'Quặng sắt' } }, hypotheses: [{ chapter: '26', heading4: '2601', subheading6: '260112', why: 'quặng sắt', confidence: 90 }], verify: { searchVi: ['quặng sắt'], codes8: ['26011290'], micQuery: null, unknowns: [] } };
+  const R2_QUANG = { decision: 'CHOT', hs: '26011290', confidence: 92, reason: 'quặng sắt nhóm 26.01', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt chưa qua nung kết' }, { stream: 'CHU_GIAI', claim: 'nhóm 26.01', ref: '2601' }], conditions: [], alternatives: [{ hs: '26011190', whyNot: 'không nung kết' }], questions: [] };
+  const rq = await run(QUANG, [R1_QUANG, R2_QUANG, R2_QUANG, R2_QUANG]);
+  check('dòng ngược lời khách: "chưa qua nung kết" → 26011190, bỏ 26011290, vẫn 2 lượt AI', calls.length === 2 && rq.results[0]?.hs === '26011190' && !rq.results.some((x) => x.hs === '26011290') && /Chưa nung kết/.test(rq.results[0]?.reason || ''), JSON.stringify([calls.length, rq.status, rq.results.map((x) => [x.hs, x.reason])]));
+
   // Chống lệch: prompt in nhãn từ CHÍNH bảng verifyQuote dùng, và MỌI dòng có nội dung của khối "HỒ SƠ GỐC" chép nguyên văn
   // (kèm nhãn) đều kiểm được với nguồn căn cứ classifyLoop dựng. Thêm dòng/nhãn mới vào round1Input mà quên bảng hoặc quên
   // nguồn căn cứ → đỏ ở đây.
