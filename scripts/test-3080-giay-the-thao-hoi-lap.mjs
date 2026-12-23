@@ -58,6 +58,7 @@ for (const [k, v] of Object.entries(ENV_ON)) {
 }
 
 const llmTier = require(path.join(GOC, 'lib', 'llm-tier.js'));
+const { batTachTruongKhaiHoi } = require(path.join(GOC, 'lib', 'compliance-data.js'));
 let docTraLoiMod = null;
 try { docTraLoiMod = require(path.join(GOC, 'lib', 'doc-tra-loi-bo-sung.js')); } catch { docTraLoiMod = null; }
 const handler = require(path.join(GOC, 'api', 'classify.js'));
@@ -141,13 +142,21 @@ try {
   const t1Text = 'giày thể thao đế cao su mũ vải';
   const r1 = await goiClassify(t1Text);
   const qKeys1 = (r1.body?.nextAction?.questions || []).map((q) => q.factKey || q.khoa);
-  check('1a. Ca 1 Lượt 1 -> 640411 NEED_FACTS, hỏi [laDong:64041120, targetGroup]',
+  const tachTruongKhai1a = batTachTruongKhaiHoi();
+  const targetGroupDung1a = tachTruongKhai1a
+    ? !qKeys1.includes('targetGroup') && (r1.body?.gon === true || (r1.body?.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'targetGroup'))
+    : qKeys1.includes('targetGroup');
+  check(
+    tachTruongKhai1a
+      ? '1a. Ca 1 Lượt 1 (tach-truong-khai ON) -> 640411 NEED_FACTS, hỏi [laDong:64041120] và tách targetGroup'
+      : '1a. Ca 1 Lượt 1 -> 640411 NEED_FACTS, hỏi [laDong:64041120, targetGroup]',
     r1.code === 200
     && r1.body?.status === 'NEED_FACTS'
     && r1.body?.results?.[0]?.hs === '640411'
     && qKeys1.includes('laDong:64041120')
-    && qKeys1.includes('targetGroup'),
-    { status: r1.body?.status, hs: r1.body?.results?.[0]?.hs, qKeys1 });
+    && targetGroupDung1a,
+    { status: r1.body?.status, hs: r1.body?.results?.[0]?.hs, qKeys1, tachTruongKhai1a, truongKhaiThieu: r1.body?.hoiTheoSoTay?.truongKhaiThieu },
+  );
 
   const t2Text = `${t1Text} | Bổ sung: Giày dành cho nam, không phải giày đấu vật`;
   const r2 = await goiClassify(t2Text);

@@ -21,7 +21,7 @@
  *      từ lib/wco-op.js, ghi vào meta.
  *
  * Mỏ BỎ (toàn tiếng Việt — không có EN nguyên văn để bóc, KHÔNG dịch máy,
- * theo brief #309): data/sen-2022.json, data/explanatory-notes.json
+ * theo brief #309): data/sen-2022.json
  * (0 kết quả pattern "also known as"/"commonly known as" trong cả hai).
  */
 import fs from 'fs';
@@ -226,7 +226,6 @@ const out = {
     nguon: [TAP_CSV, TAP_OP],
     nguonBoQua: [
       { tap: 'data/sen-2022.json', lyDo: 'SEN AHTN 2022 phần tiếng Việt (nguon trong tệp ghi rõ) — không có EN nguyên văn để bóc; theo brief #309: BỎ, không dịch máy.' },
-      { tap: 'data/explanatory-notes.json', lyDo: 'noteVi toàn tiếng Việt, 0 pattern "also known as"/"commonly known as" EN — BỎ, không dịch máy.' },
     ],
     banQuyenWco: BAN_QUYEN,
     congWcoOp: 'Chỉ ý kiến không headingSuspect (cổng mã/thứ tự của lib/wco-op.js) được trích; nguyên văn là bản OCR có thể sai chữ.',
