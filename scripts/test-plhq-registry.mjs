@@ -46,6 +46,12 @@ const fixture = {
     { soHieu: '105/TB-TCHQ/2025', loai: 'THONG_BAO', soHieuKhac: [], ten: 'V/v kế hoạch KSTQ năm 2025', tinhTrang: 'CON_HIEU_LUC', quanHeNguoc: {}, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '105-tb-tchq-2025' },
     { soHieu: '11/2017/TT-BCT', loai: 'THONG_TU', soHieuKhac: [], ten: 'Quy định về hoạt động tạm nhập, tái xuất; tạm xuất, tái nhập và chuyển khẩu', tinhTrang: 'CON_HIEU_LUC', quanHeNguoc: {}, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '11-2017-tt-bct' },
     { soHieu: '106/TB-TCHQ/2025', loai: 'THONG_BAO', soHieuKhac: [], ten: 'V/v hàng TNTX quá hạn', tinhTrang: 'CON_HIEU_LUC', quanHeNguoc: {}, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '106-tb-tchq-2025' },
+    // Ngày hết rơi cuối tháng: 901 không ai thay; 902 ngày không đọc được (tháng 13); 903 chỉ có văn bản hướng dẫn ghi cùng ngày; 904 bị bãi bỏ từ chính ngày đó.
+    { soHieu: '901/2026/TT-BTC', loai: 'THONG_TU', soHieuKhac: [], ten: 'Mốc cuối tháng A', tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2026-01-01', hetHieuLucTu: '2026-12-31', quanHeNguoc: {}, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '901-2026-tt-btc' },
+    { soHieu: '902/2026/TT-BTC', loai: 'THONG_TU', soHieuKhac: [], ten: 'Mốc cuối tháng B', tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2026-01-01', hetHieuLucTu: '2026-13-01', quanHeNguoc: {}, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '902-2026-tt-btc' },
+    { soHieu: '903/2026/TT-BTC', loai: 'THONG_TU', soHieuKhac: [], ten: 'Mốc cuối tháng C', tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2026-01-01', hetHieuLucTu: '2026-12-31', quanHeNguoc: { duoc_huong_dan_boi: [{ tu: '905/2026/TT-BTC', tu_ngay: '2026-12-31' }] }, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '903-2026-tt-btc' },
+    { soHieu: '904/2026/TT-BTC', loai: 'THONG_TU', soHieuKhac: [], ten: 'Mốc cuối tháng D', tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2026-01-01', hetHieuLucTu: '2026-12-31', quanHeNguoc: { bi_bai_bo_boi: [{ tu: '905/2026/TT-BTC', tu_ngay: '2026-12-31' }] }, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '904-2026-tt-btc' },
+    { soHieu: '905/2026/TT-BTC', loai: 'THONG_TU', soHieuKhac: [], ten: 'Mốc cuối tháng E', tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2026-12-31', quanHeNguoc: {}, xacMinh: { muc: 'NGUON_A', hieuLucDaDoiChieu: true }, slug: '905-2026-tt-btc' },
   ],
 };
 mkdirSync(dataPath(), { recursive: true });
@@ -66,6 +72,10 @@ writeFileSync(dataPath('plhq-hs-index.json'), JSON.stringify({ registryVersion: 
   { soHieu: '1182/QĐ-BCT', ten: 'Danh mục cũ', tinhTrang: 'HET_HIEU_LUC', hieuLucTu: '2021-01-01', hetHieuLucTu: '2026-07-17', hieuLucDaDoiChieu: true,
     table: { file: 'danh-muc/1182-qd-bct-2021.csv', source: null, verified: true }, slug: '1182-qd-bct-2021',
     rows: [{ hs: '190590', moTa: 'Bánh các loại', loaiTacDong: 'KIEM_TRA_ATTP' }] },
+  // Bảng mã chép ngày hết thô của văn bản, không kèm quan hệ thay thế: 901 và 904 có trong sổ (theo ngày đã quy của sổ), 907 thì không (tự quy).
+  ...[['901/2026/TT-BTC', '36010000'], ['904/2026/TT-BTC', '36020000'], ['907/2026/TT-BTC', '36049090']].map(([soHieu, hs]) => ({
+    soHieu, ten: `Danh mục cấm nhập ${soHieu}`, tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2026-01-01', hetHieuLucTu: '2026-12-31', hieuLucDaDoiChieu: true,
+    table: { file: 'danh-muc/x.csv', source: null, verified: true }, slug: 'x', rows: [{ hs, moTa: 'Hàng cấm nhập khẩu', phuLuc: 'Phụ lục', loaiTacDong: 'CAM_NHAP_KHAU' }] })),
 ] }));
 
 const { registryReview, lookup, khoa, trichSoHieu, docRegistry, libraryConflicts, hsListings, searchByTen, VIET_TAT_TEN } = require('../lib/plhq-registry.js');
@@ -142,6 +152,18 @@ t('hsListings: gộp dòng cùng văn bản + phụ lục + loại + điều ki�
   && g[0].soDong === 4 && g[0].moTa === 'Bia đóng chai' && g[0].moTaMau.length === 3 && g[1].soDong === 1 && g[1].dieuKien === 'chỉ loại dưới 0,5% cồn', JSON.stringify(g.map((x) => [x.soDong, x.dieuKien])));
 t('hsListings: khớp đúng 8 số, không khớp mã khác', hsListings('22030091')[0].match.level === 'HS8' && hsListings('22030099').length === 0);
 t('hsListings: dòng dẫn chiếu (không mã) không khớp mã nào; đầu vào sai → []', hsListings('1905').length === 0 && !hsListings('19059090').some((x) => x.danChieu));
+// Ngày hết hiệu lực rơi cuối tháng: sổ quy về "hết từ ngày kế tiếp", trừ khi bị thay thế / bãi bỏ từ chính ngày đó; bảng mã theo đúng ngày của sổ.
+const hetTu = (so) => lookup(so)?.hetHieuLucTu;
+t('ngày hết cuối tháng, không văn bản nào thay → hết từ ngày kế tiếp', hetTu('901/2026/TT-BTC') === '2027-01-01', hetTu('901/2026/TT-BTC'));
+t('ngày hết không đọc được (tháng 13) → giữ nguyên, sổ không vì thế mà rỗng', hetTu('902/2026/TT-BTC') === '2026-13-01' && lookup('2174/QĐ-BCT')?.tinhTrang === 'CON_HIEU_LUC', String(hetTu('902/2026/TT-BTC')));
+t('văn bản hướng dẫn ghi cùng ngày không phải là thay thế → vẫn hết từ ngày kế tiếp', hetTu('903/2026/TT-BTC') === '2027-01-01', hetTu('903/2026/TT-BTC'));
+t('bị bãi bỏ từ chính ngày cuối tháng → hết từ chính ngày đó', hetTu('904/2026/TT-BTC') === '2026-12-31', hetTu('904/2026/TT-BTC'));
+const dongBang = (hs, ngay) => hsListings(hs, { asOf: ngay })[0];
+t('hsListings: bảng mã còn áp dụng trọn ngày cuối hiệu lực, hết từ ngày kế tiếp (ngày đã quy của sổ)',
+  dongBang('36010000', '2026-12-31').active === true && dongBang('36010000', '2027-01-01').active === false && dongBang('36010000', '2026-12-31').effectiveTo === '2027-01-01', JSON.stringify(dongBang('36010000', '2026-12-31')));
+t('hsListings: văn bản bị bãi bỏ từ chính ngày đó → bảng mã cũng hết từ ngày đó (bảng mã không có quan hệ, phải theo sổ)',
+  dongBang('36020000', '2026-12-30').active === true && dongBang('36020000', '2026-12-31').active === false, JSON.stringify(dongBang('36020000', '2026-12-31')));
+t('hsListings: văn bản chưa có trong sổ → bảng mã tự quy ngày cuối tháng', dongBang('36049090', '2026-12-31').active === true && dongBang('36049090', '2027-01-01').active === false, JSON.stringify(dongBang('36049090', '2026-12-31')));
 const { mapTaxRecord } = require('../lib/tax-mapper.js');
 const mapped = mapTaxRecord({ hs: '22030091', vn: '- - Bia', cs: '' });
 t('/api/tax: mã trong danh mục có hsListings; mã không có thì không có trường', mapped.hsListings?.[0]?.soHieu === '28/2026/TT-BCT' && !('hsListings' in mapTaxRecord({ hs: '01012100', vn: 'x', cs: '' })));
