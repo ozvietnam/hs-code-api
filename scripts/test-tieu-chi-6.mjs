@@ -1285,5 +1285,63 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
     else process.env.HS_GIU_CONG_SUAT_VA_LOC_DC = cuDc;
   }
 }
+
+// ── 11. #3228: danh từ chính ở ĐẦU tên hàng — tên bộ phận chỉ NHẮC tới món thì không chốt thành món ─────────────────────────
+{
+  const { loadSoTay } = require('../lib/so-tay-gates.js');
+  const { xuong6 } = require('../lib/do-thi/duong-do-thi.js');
+  const di = (h4, t) => xuong6(h4, t, loadSoTay);
+  // Tiêu chí tên tối giản cho nhóm chưa có khuôn g6@1 trên main, để ca kiểm không phụ thuộc dữ liệu soạn sau.
+  const ten = (hs6, value, trich) => ({ hs6, thuTu: 1, dieuKien: value[0], fact: 'tenLoai', op: 'TEN_LOAI', value, tuKhoa: value, nguon: `tieuDe.${hs6}`, trich: `${hs6} ${trich}` });
+  const DS = {
+    8428: [ten('842810', ['Thang máy', 'tời nâng kiểu gầu nâng'], 'Thang máy và tời nâng kiểu gầu nâng')],
+    8441: [ten('844110', ['Máy cắt xén'], 'Máy cắt xén các loại')],
+    8461: [ten('846150', ['Máy cưa', 'máy cắt đứt'], 'Máy cưa hoặc máy cắt đứt')],
+    8477: [ten('847720', ['Máy đùn'], 'Máy đùn')],
+    8522: [ten('852210', ['Cụm đầu đọc - ghi'], 'Cụm đầu đọc-ghi')],
+  };
+  const dx = (h4, t) => (DS[h4] ? G6.diXuong6(h4, DS[h4], t) : (() => { const x = di(h4, t); return { hs6: x.chot, ungVien: x.ungVien, loai: x.loai.map((l) => l.hs6) }; })());
+
+  const BO_PHAN = [
+    ['8428', 'Cửa thang máy', '842810'], ['8428', 'Cáp thép thang máy', '842810'], ['8428', 'Bộ điều khiển thang máy', '842810'], ['8428', 'Phụ kiện thang máy', '842810'],
+    ['8477', 'Trục vít máy đùn nhựa', '847720'], ['8477', 'Trục vít máy đùn 2 tốc độ', '847720'], ['8441', 'Dao máy cắt xén giấy', '844110'],
+    ['8461', 'Phụ kiện máy cưa', '846150'], ['8461', 'Lưỡi máy cưa vòng', '846150'], ['8461', 'Máy mài lưỡi máy cưa vòng', '846150'],
+    ['8412', 'Cánh động cơ phản lực', '841210'], ['8414', 'Phớt bơm chân không', '841410'], ['8424', 'Vòi bình dập lửa', '842410'], ['8424', 'Cò súng phun', '842420'],
+    ['8471', 'Quạt bộ xử lý máy tính', '847150'], ['8482', 'Vỏ ổ bi', '848210'], ['8482', '[1#&]Phớt ổ bi 3 pha', '848210'], ['8483', 'Cao su khớp nối trục', '848360'],
+    ['8513', 'Kính đèn pin', '851310'], ['8516', 'Cửa lò vi sóng', '851650'], ['8516', 'Bộ hẹn giờ lò vi sóng', '851650'], ['8518', 'Dây micro', '851810'],
+    ['8536', 'Vỏ cầu chì', '853610'], ['8536', 'Vỏ cầu chì 2 cực, hàng mới', '853610'], ['8544', 'Kẹp cáp đồng trục', '854420'], ['8522', 'Vỏ cụm đầu đọc - ghi', '852210'],
+  ];
+  const chotNham = BO_PHAN.map(([h4, t, mon]) => [h4, t, mon, dx(h4, t)]).filter(([, , mon, r]) => r.hs6 || !r.ungVien.includes(mon) || (r.loai || []).includes(mon));
+  kiem(`#3228 ${BO_PHAN.length} tên bộ phận không có chữ "của": hỏi thêm, không chốt thành món, không loại món`, chotNham.length === 0, JSON.stringify(chotNham.map((x) => [x[1], x[3].hs6])));
+
+  const MON = [
+    ['8428', 'Thang máy chở khách', '842810'], ['8428', 'Bộ thang máy gia đình', '842810'], ['8428', 'Hệ thống thang máy 2 tốc độ', '842810'], ['8477', 'Máy đùn nhựa', '847720'], ['8477', 'Dây chuyền máy đùn nhựa', '847720'],
+    ['8441', 'Máy cắt xén giấy', '844110'], ['8461', '1 bộ máy cưa vòng', '846150'], ['8482', 'Ổ bi', '848210'], ['8482', 'Ổ đũa côn model ABC-123', '848220'], ['8516', 'Lò vi sóng', '851650'],
+    ['8536', 'Khối cầu chì, loại sử dụng cho xe có động cơ', '853610'], ['8518', 'bo micro khong day', '851810'], ['8518', 'Combo micro karaoke', '851810'], ['3208', 'Sơn polyme acrylic', '320820'],
+    ['3208', 'Từ polyme acrylic hoặc polyme vinyl', '320820'], ['8708', 'Các bộ phận và phụ kiện khác Vô lăng, trụ lái dùng cho xe thuộc nhóm 87.03', '870894'],
+    ['8542', 'Mạch điện tử tích hợp Bộ nhớ', '854232'], ['9404', 'Khung đệm', '940410'], ['8522', 'Cụm đầu đọc - ghi', '852210'],
+  ];
+  const mat = MON.map(([h4, t, dung]) => [t, dung, dx(h4, t).hs6]).filter(([, dung, co]) => co !== dung);
+  kiem(`#3228 ${MON.length} tên đúng món (có chữ dẫn, có đuôi, có vật liệu đứng sau): vẫn chốt như trước`, mat.length === 0, JSON.stringify(mat));
+
+  // Ghép máy trên mọi nhóm khuôn g6@1: "<bộ phận> <giá trị tên>". Dữ liệu soạn sau cũng được canh.
+  const tenPn = new Map(); let tong = 0; const nham = [];
+  for (const { h4, tieuChi6 } of daCo) {
+    for (const p of G6.phanNhomCuaNhom(h4)) tenPn.set(p.hs6, String(p.ten || ''));
+    const gt = new Set(tieuChi6.filter((x) => x.fact === 'tenLoai' && x.op === 'TEN_LOAI' && x.chieu !== 'PHAI_KHONG').flatMap((x) => [].concat(x.value || [])));
+    for (const v of gt) for (const dau of ['Vỏ', 'Lưỡi', 'Cánh', 'Đế', 'Phụ kiện']) {
+      const t = `${dau} ${v[0].toLowerCase()}${v.slice(1)}`; tong += 1;
+      const c = di(h4, t).chot;
+      if (c && !/bộ phận|phụ kiện/i.test(tenPn.get(c) || '')) nham.push(`${t} → ${c}`);
+    }
+  }
+  kiem(`#3228 ghép bộ phận × mọi giá trị TEN_LOAI (${tong} tên): chốt nhầm thành món dưới 1 phần trăm (thực tế ${nham.length})`, nham.length * 100 < tong, JSON.stringify(nham.slice(0, 8)));
+
+  for (const [h4, w] of [['8482', 'vỏ ổ bi 1. '], ['8518', 'vỏ loa micro 5 '], ['8518', 'bộ máy '], ['8536', 'vỏ cầu chì ']]) {
+    const chuoi = w.repeat(Math.ceil(40000 / w.trim().split(/\s+/).length)); const t0 = process.hrtime.bigint(); di(h4, chuoi);
+    const ms = Number(process.hrtime.bigint() - t0) / 1e6;
+    kiem(`#3228 chuỗi lặp 40.000 từ "${w.trim()}" dưới 2 giây (${ms.toFixed(0)} ms)`, ms < 2000);
+  }
+}
 void os;
 xong();

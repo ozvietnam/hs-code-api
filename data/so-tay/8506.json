@@ -107,7 +107,144 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "850610",
+      "thuTu": 1,
+      "dieuKien": "Bằng dioxit mangan",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "DIOXIT_MANGAN"
+      ],
+      "donVi": null,
+      "tienLe": [
+        {
+          "so": "5211/TB-TCHQ",
+          "ma": "85061010"
+        },
+        {
+          "so": "5213/TB-TCHQ",
+          "ma": "85061010"
+        },
+        {
+          "so": "5215/TB-TCHQ",
+          "ma": "85061010"
+        }
+      ],
+      "nguon": "tieuDe.850610",
+      "trich": "850610 Bằng dioxit mangan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850610",
+      "thuTu": 1,
+      "dieuKien": "a-nốt là liti",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "LITI"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "liti"
+      ],
+      "nguon": "nhom8506.nhom",
+      "trich": "pin với ca-tốt bằng đioxit mangan và a-nốt là liti được xếp vào phân nhóm 8506.50 như là pin liti",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850630",
+      "thuTu": 2,
+      "dieuKien": "Bằng oxit thủy ngân",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "OXIT_THUY_NGAN"
+      ],
+      "donVi": null,
+      "nguon": "tax.85063000",
+      "trich": "85063000 - Bằng oxit thủy ngân",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850640",
+      "thuTu": 3,
+      "dieuKien": "Bằng oxit bạc",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "OXIT_BAC"
+      ],
+      "donVi": null,
+      "nguon": "tax.85064000",
+      "trich": "85064000 - Bằng oxit bạc",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850650",
+      "thuTu": 4,
+      "dieuKien": "Bằng liti",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "LITI"
+      ],
+      "donVi": null,
+      "nguon": "tax.85065000",
+      "trich": "85065000 - Bằng liti",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850660",
+      "thuTu": 5,
+      "dieuKien": "Bằng kẽm-khí",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "KEM_KHI"
+      ],
+      "donVi": null,
+      "nguon": "tieuDe.850660",
+      "trich": "850660 Bằng kẽm-khí",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850680",
+      "thuTu": 6,
+      "dieuKien": "Pin và bộ pin",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Pin và bộ pin",
+      "donVi": null,
+      "tuKhoa": [
+        "pin và bộ pin khác"
+      ],
+      "nguon": "tieuDe.850680",
+      "trich": "850680 Pin và bộ pin khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850680",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.850680",
+      "trich": "850680 Pin và bộ pin khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850690",
+      "thuTu": 7,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
+      "donVi": null,
+      "nguon": "tax.85069000",
+      "trich": "85069000 - Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85061011",
@@ -519,7 +656,10 @@
     "tax.85068030",
     "tax.85068090",
     "tax.85069000",
-    "tieuDe.8506101"
+    "tieuDe.850610",
+    "tieuDe.8506101",
+    "tieuDe.850660",
+    "tieuDe.850680"
   ],
   "phienBan": "HS2022",
   "taoBoi": {
@@ -529,9 +669,9 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 28,
-    "dat": 28,
-    "loai": 1,
+    "tong": 37,
+    "dat": 37,
+    "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
       "luc": "2026-10-11",
@@ -541,6 +681,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 9,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "dieuKienNut": [

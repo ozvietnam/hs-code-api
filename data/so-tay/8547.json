@@ -94,7 +94,76 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "854710",
+      "thuTu": 1,
+      "dieuKien": "Phụ kiện cách điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Phụ kiện cách điện",
+      "donVi": null,
+      "tuKhoa": [
+        "phụ kiện cách điện"
+      ],
+      "nguon": "tax.85471000",
+      "trich": "85471000 - Phụ kiện cách điện bằng gốm sứ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "854710",
+      "thuTu": 1,
+      "dieuKien": "bằng gốm sứ",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "gốm sứ",
+      "donVi": null,
+      "tuKhoa": [
+        "gốm sứ"
+      ],
+      "nguon": "tax.85471000",
+      "trich": "85471000 - Phụ kiện cách điện bằng gốm sứ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "854720",
+      "thuTu": 2,
+      "dieuKien": "Phụ kiện cách điện",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Phụ kiện cách điện",
+      "donVi": null,
+      "tuKhoa": [
+        "phụ kiện cách điện"
+      ],
+      "nguon": "tax.85472000",
+      "trich": "85472000 - Phụ kiện cách điện bằng plastic",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "854720",
+      "thuTu": 2,
+      "dieuKien": "bằng plastic",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "plastic",
+      "donVi": null,
+      "tuKhoa": [
+        "plastic"
+      ],
+      "nguon": "tax.85472000",
+      "trich": "85472000 - Phụ kiện cách điện bằng plastic",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "854790",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tieuDe.854790",
+      "trich": "854790 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85471000",
@@ -226,7 +295,8 @@
     "tax.85471000",
     "tax.85472000",
     "tax.85479010",
-    "tax.85479090"
+    "tax.85479090",
+    "tieuDe.854790"
   ],
   "phienBan": "HS2022",
   "taoBoi": {
@@ -236,9 +306,15 @@
     "ms": 6
   },
   "kiemTra": {
-    "tong": 15,
-    "dat": 15,
+    "tong": 20,
+    "dat": 20,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 5,
+      "soPhanNhom": 3,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   }
 }

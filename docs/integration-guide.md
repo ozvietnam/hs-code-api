@@ -437,10 +437,8 @@ Số gạch trong tên dòng chỉ là tầng hiển thị. Trước đó anh em
 
 | Nơi | Trường | Ý nghĩa |
 |---|---|---|
-| `GET /api/tax` (trường cấp cao nhất) | `siblingHsCodes[]` | Dòng 8 số **cùng cha thật** (vd 85044090 → 85044020, 85044030, 85044040; không còn 85041000) |
-| | `parentCode`, `parentSuyRa` | Cha thật theo chữ số; `parentSuyRa: true` = tiêu đề bị lược khi nhập biểu thuế (vd `8504211`), tên chưa có |
-| | `siblingGroupCodes[]`, `treePath[]` | Anh em là nhóm con (tiêu đề); đường từ phần tới cha |
-| | `parentSubheadingCode`, `indentationLevel`, `treeLevel` | Giữ như cũ |
+| `GET /api/tax` (trường cấp cao nhất) | `siblingHsCodes[]` | Dòng 8 số **cùng cha thật** (vd 85044090 → 85044020, 85044030, 85044040; không còn 85041000). Đầy đủ cây xem `GET /api/tree?hs=` |
+| | `legalDocs[]` | Bảng văn bản pháp luật đã khử trùng mỗi văn bản một dòng (`code`, `titleVi`, `status`, `effectiveFrom`, `expiredFrom`, `replacedBy`, `partialRepeals`, `ministryCode`, `url`) |
 | `POST /api/suggest`, `/api/classify` → `soTay` | `viTri` | Vị trí mã đã chọn: `nut`, `duongDan[]`, `cha {id, ten, suyRa}`, `anhEm[]`. Có cả khi nhóm chưa có sổ tay. Nút bị lược mà sổ tay đã điền tên (kèm trích, máy kiểm) có thêm `tenSoTay {tenVi, nguon, trich, nguonLoai}` và `duongDan[]` ghi "tên theo sổ tay: …" |
 | | `loaiKhac` (chỉ khi mã đã chọn là dòng "Loại khác") | `toTienCoTen` trừ mọi nút có tên ở MỌI tầng giữa mã và tổ tiên đó: `truTheoTang[]` (`{nut, ten, tru:[{id, ten, laTieuDe?}]}`, luôn đủ) và `anhEmCoTen[]` (dòng lá có tên, đủ mọi tầng, tầng gần trước, mỗi mục có `tang`; quá 30 dòng thì cắt và ghi `anhEmCoTenBiCat`). Trước 29/10/2026 `anhEmCoTen` chỉ có tầng gần nhất (vd 39269099 thiếu 7 nút của tầng 392690). Mỗi dòng kèm `dieuKien` + `nguon` + `trich` từ sổ tay (đã máy kiểm) nếu có. **Cố vấn**: không đổi mã; là danh sách người khai phải chứng minh hàng KHÔNG rơi vào |
 | | `canGiaiTrinh[].loai` | `LOAI_TRU_SANG_NHOM` (sổ tay loại trừ sang nhóm đang là ứng viên) hoặc **`ANH_EM_CO_TEN_KHOP`** (mã chọn là "Loại khác" trần mà mô tả hàng khớp dòng anh em có tên: `hs`, `tenVi`, `doKhop`, `nguon`, `trich`). Cả hai là máy **nghi**, chưa đo tỉ lệ báo oan — Cổng/ERP hiển thị để người khai giải trình hoặc xem lại mã, **không** tự đổi mã |
@@ -449,8 +447,8 @@ Số gạch trong tên dòng chỉ là tầng hiển thị. Trước đó anh em
 | `GET /api/notes` → `chain[]` | `nguonLoai` | Cấp `NATIONAL` (từ `explanatory-notes.json`) mang `nguonLoai: AI_CHUA_KIEM` + `ghiChu`; các cấp phần/chương/nhóm/phân nhóm là nguyên văn |
 | `GET /api/tax`, `GET /api/search` → `breadcrumb` | `levels[]`, `trail` | Nay có tên tiếng Việt chương/nhóm (từ chú giải) và cả tiêu đề bị lược ("Tiêu đề 8504211 (tên bị lược)") |
 | | `path[]`, `parentId`, `siblingHsCodes[]`, `anhEmCoTen[]`, `truDayDu[]`, `toTienCoTen` | Mới. Với dòng "Loại khác": phạm vi = `toTienCoTen` trừ `truDayDu` (mọi nút có tên ở mọi tầng). `anhEmCoTen` chỉ là tầng gần nhất (anh em cùng cha), giữ cho tương thích — đừng dùng một mình để mô tả phạm vi |
-| | `isResidual`, `scopeVi`, `excludesVi` | Giữ như cũ; `scopeVi`/`excludesVi` là chữ AI (chưa kiểm), chỉ gợi ý |
-| | `nguonLoaiTruong`, `ghiChuNguonLoai` | Mới (#560). Có mặt khi có `scopeVi`/`excludesVi`: `nguonLoaiTruong` = `{ scopeVi: "AI_CHUA_KIEM", excludesVi: "AI_CHUA_KIEM" }` (chỉ khoá đang có), `ghiChuNguonLoai` là ghi chú chuẩn của `lib/nguon-loai.js`. `trail`/`levels` không mang nhãn này |
+| | `isResidual`, `scopeVi` | `scopeVi` là chữ AI (chưa kiểm), chỉ gợi ý (`excludesVi` đã bỏ) |
+| | `nguonLoaiTruong`, `ghiChuNguonLoai` | Mới (#560). Có mặt khi có `scopeVi`: `nguonLoaiTruong` = `{ scopeVi: "AI_CHUA_KIEM" }`, `ghiChuNguonLoai` là ghi chú chuẩn của `lib/nguon-loai.js`. `trail`/`levels` không mang nhãn này |
 | `GET /api/kg_chapter?chapter=85&tree=1` | nút `level` | Thêm hai loại nút ảo: `ONE_DASH_GROUP` (nhóm một gạch, vd `85042`) và `NATIONAL_HEADER` (tiêu đề quốc gia, vd `8504211`), đều `suyRa: true`, `name` có thể `null`. `SUBHEADING` có `nameEn` WCO. Dòng lá giữ nguyên trường cũ. Tên nhóm lấy từ chú giải nhóm thay vì dòng lá đầu |
 
 Nút ảo không bịa tên. **Từ 12/10/2026** tên tiếng Việt của nhóm một gạch, tiêu đề quốc gia và phân nhóm 6 số lấy **nguyên văn từ biểu thuế XNK của Tổng cục** (`data/bieu-thue/<phiên bản>/ten-nut.json`, nhãn `NGUYEN_VAN`, `tenNguon: "bieu-thue@2026.04.05"`): 2.160/2.194 nút ảo và 1.046/2.035 phân nhóm 6 số đã có tên — `viTri`, `breadcrumb`, `/api/tree`, `/api/kg_chapter?tree=1` tự có tên. 34 nút còn lại vẫn `name: null` / "tên bị lược" cho tới khi sổ tay điền kèm trích dẫn.
@@ -466,7 +464,6 @@ Thông tin policy được parse sẵn trong response tax:
   "warnings": {
     "requiresLicense": false,
     "requiresInspection": true,
-    "inspectionTypes": ["chat-luong"],
     "requiresQuarantine": false,
     "dualUseControl": false,
     "ministries": ["BKHCN"],
@@ -478,6 +475,7 @@ Thông tin policy được parse sẵn trong response tax:
   }
 }
 ```
+> Thủ tục chuẩn hoá nằm ở `policyProcedures[]` (hoặc `/api/policy-procedures?hs=`), `usedGoodsImportBan: true` chỉ gắn khi thuộc diện cấm nhập khẩu hàng đã qua sử dụng, và toàn bộ siêu dữ liệu văn bản khử trùng nằm ở bảng cấp cao nhất `legalDocs[]`.
 
 **Mapping severity → UX:**
 | severity | Màu | Hành động ERP |

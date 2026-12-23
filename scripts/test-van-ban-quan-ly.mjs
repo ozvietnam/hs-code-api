@@ -340,12 +340,15 @@ check(
   check('#3233 64041190: có 33/2026/TT-BCT mức chặn', giay.vanBanQuanLy.includes('33/2026/TT-BCT'), giay.vanBanQuanLy);
   const noiHoi = buildTaxLookup('84029010');
   check(
-    '#3233 84029010: văn bản hết hiệu lực chưa có dòng báo (01/2021/TT-BLĐTBXH) vẫn giữ, không suy văn bản thay thế',
-    noiHoi.vanBanQuanLy.includes('01/2021/TT-BLĐTBXH') && !noiHoi.vanBanQuanLy.includes('16/2026/TT-BNV'),
-    noiHoi.vanBanQuanLy,
+    '#3233 84029010: dòng 01/2021/TT-BLĐTBXH (INFO) đã có CS_VB_HET_HIEU_LUC nên bị bỏ khỏi vanBanQuanLy, vẫn không suy 16/2026/TT-BNV',
+    !noiHoi.vanBanQuanLy.includes('01/2021/TT-BLĐTBXH')
+      && !noiHoi.vanBanQuanLy.includes('16/2026/TT-BNV')
+      && (noiHoi.policyLines || []).some((l) => l.rule === 'CS_VB_HET_HIEU_LUC' && /01\/2021\/TT-BLĐTBXH/.test(l.text || '')),
+    { vanBanQuanLy: noiHoi.vanBanQuanLy, rules: (noiHoi.policyLines || []).map((l) => [l.level, l.rule]) },
   );
   const k = (c) => normalizeDocCode(c) || String(c).toUpperCase();
-  let thieuDanhMuc = 0; let conHetHieuLuc = 0; let n = 0;
+  const vbHetMucTieu = new Set(['23/2019/QĐ-TTg', '01/2021/TT-BLĐTBXH', '04/2021/TT-BXD', '69/2018/NĐ-CP'].map(k));
+  let thieuDanhMuc = 0; let conHetHieuLuc = 0; let con4VbHet = 0; let n = 0;
   for (const hs of Object.keys(taxData).filter((c) => /^\d{8}$/.test(c))) {
     n += 1;
     const r8 = buildTaxLookup(hs);
@@ -356,8 +359,23 @@ check(
       if (/^CS_(VB_HET_HIEU_LUC|CAN_CU_DA_THAY)$/.test(l.rule || '')) for (const m of vanBanQuanLyFromText(`${l.text || ''} ${l.reasonVi || ''}`)) daBao.add(k(m));
     }
     if ((r8.vanBanQuanLy || []).some((c) => { const d = getDocByCode(c); return d && k(d.code) === k(c) && d.status === 'EXPIRED' && daBao.has(k(c)); })) conHetHieuLuc += 1;
+    if ((r8.vanBanQuanLy || []).some((c) => vbHetMucTieu.has(k(c)))) con4VbHet += 1;
   }
   check(`#3233 toàn biểu ${n} mã: 0 mã thiếu văn bản dòng danh mục mức chặn, 0 mã còn ghi văn bản hết hiệu lực đã có dòng báo`, n > 11000 && thieuDanhMuc === 0 && conHetHieuLuc === 0, { thieuDanhMuc, conHetHieuLuc });
+  check(
+    `#3233 toàn biểu ${n} mã: 0 mã còn 23/2019/QĐ-TTg, 01/2021/TT-BLĐTBXH, 04/2021/TT-BXD, 69/2018/NĐ-CP trong vanBanQuanLy`,
+    n === 11871 && con4VbHet === 0,
+    { n, con4VbHet },
+  );
+  check(
+    '#3233 unit vanBanQuanLyHienHanh: văn bản EXPIRED chưa có dòng CS_VB_HET_HIEU_LUC vẫn được giữ lại',
+    JSON.stringify(vanBanQuanLyHienHanh(['01/2021/TT-BLĐTBXH'], [
+      { text: 'SPHH không phải KTNN về CL khi NK (01/2021/TT-BLĐTBXH)', level: 'INFO', rule: 'CONTROL_REDUCED' },
+    ])) === JSON.stringify(['01/2021/TT-BLĐTBXH'])
+      && JSON.stringify(vanBanQuanLyHienHanh(['01/2021/TT-BLĐTBXH'], [
+        { text: 'SPHH không phải KTNN về CL khi NK (01/2021/TT-BLĐTBXH) — 01/2021/TT-BLĐTBXH đã hết hiệu lực, thay bởi 16/2026/TT-BNV', level: 'INFO', rule: 'CS_VB_HET_HIEU_LUC' },
+      ])) === JSON.stringify([]),
+  );
   check(
     '#3233 unit vanBanQuanLyHienHanh: chỉ thêm dòng danh mục mức chặn, đứng trước, khử trùng với cs',
     JSON.stringify(vanBanQuanLyHienHanh(['08/2023/TT-BCT'], [

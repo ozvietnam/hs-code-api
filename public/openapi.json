@@ -789,6 +789,14 @@
                         }
                       }
                     },
+                    "policyBasisStatus": {
+                      "type": "string",
+                      "enum": [
+                        "OUTDATED_BASIS",
+                        "NEEDS_REVIEW"
+                      ],
+                      "description": "Trạng thái rà hiệu lực căn cứ theo khung KTCN 2026 (cùng giá trị với policyBasisReview.status). Chi tiết xem /api/ktcn-regime."
+                    },
                     "legalBasisRegistry": {
                       "type": "object",
                       "description": "Hiệu lực từng văn bản mà cột chính sách dẫn, theo sổ đăng ký cộng đồng oz-wiki-plhq (CC BY 4.0). hieuLucDaDoiChieu=false: chưa đối chiếu nguồn A — hiển thị như cảnh báo.",
@@ -857,21 +865,21 @@
                         }
                       }
                     },
-                    "hsListings": {
+                    "legalDocs": {
                       "type": "array",
-                      "description": "Văn bản danh mục (phụ lục có mã HS) chứa mã này, theo bảng trích nguyên văn của sổ cộng đồng oz-wiki-plhq (docs/luoc-do-danh-muc-hs.md). Độc lập với cột chính sách cũ của biểu thuế. Chỉ có khi mã nằm trong ít nhất một bảng. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien. active=false: văn bản hết/chưa có hiệu lực hoặc chưa xác minh — không dùng để kết luận.",
+                      "description": "Bảng văn bản pháp luật liên quan đã khử trùng mỗi văn bản một dòng (tên, hiệu lực, văn bản thay thế, bãi bỏ một phần, bộ quản lý, đường dẫn tra cứu).",
                       "items": {
                         "type": "object",
                         "properties": {
-                          "soHieu": {
+                          "code": {
                             "type": "string",
-                            "description": "Số hiệu văn bản danh mục"
+                            "description": "Số hiệu văn bản chuẩn"
                           },
-                          "ten": {
+                          "titleVi": {
                             "type": "string",
                             "description": "Tên văn bản"
                           },
-                          "tinhTrang": {
+                          "status": {
                             "type": "string",
                             "enum": [
                               "CON_HIEU_LUC",
@@ -880,11 +888,60 @@
                               "TAM_NGUNG_HIEU_LUC",
                               "CHUA_CO_HIEU_LUC",
                               "CHUA_XAC_MINH"
-                            ]
+                            ],
+                            "description": "Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC)."
+                          },
+                          "effectiveFrom": {
+                            "type": "string",
+                            "description": "Ngày có hiệu lực"
+                          },
+                          "expiredFrom": {
+                            "type": "string",
+                            "description": "Ngày hết hiệu lực"
+                          },
+                          "replacedBy": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "partialRepeals": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          },
+                          "ministryCode": {
+                            "type": "string",
+                            "description": "Mã bộ/cơ quan ban hành"
+                          },
+                          "url": {
+                            "type": "string",
+                            "description": "Đường dẫn tra cứu"
+                          }
+                        }
+                      }
+                    },
+                    "policyProcedures": {
+                      "type": "array",
+                      "description": "Danh sách thủ tục KTCN/giấy phép cần chuẩn bị tương ứng mã HS.",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "hsListings": {
+                      "type": "array",
+                      "description": "Văn bản danh mục (phụ lục có mã HS) đang áp dụng hoặc sắp có hiệu lực (active: false, CHUA_CO_HIEU_LUC) chứa mã này, đã khử trùng theo số hiệu/phụ lục/nhóm/loại tác động/mức rủi ro/cờ/điều kiện và hợp nhất điều kiện nguyên văn; siêu dữ liệu từng văn bản tra tại legalDocs[]. match.level HS4/HS6 = khớp theo nhóm — đọc dieuKien.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "soHieu": {
+                            "type": "string",
+                            "description": "Số hiệu văn bản danh mục (khớp legalDocs[].code)"
                           },
                           "active": {
                             "type": "boolean",
-                            "description": "Đang áp dụng tại hôm nay (giờ VN)"
+                            "description": "Chỉ có active: false khi văn bản danh mục chưa tới ngày hiệu lực (CHUA_CO_HIEU_LUC)"
                           },
                           "match": {
                             "type": "object",
@@ -902,21 +959,6 @@
                                 "description": "Mã như ghi trong phụ lục"
                               }
                             }
-                          },
-                          "moTa": {
-                            "type": "string",
-                            "description": "Mô tả hàng nguyên văn trong phụ lục (dòng đầu tiên của nhóm)"
-                          },
-                          "moTaMau": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "description": "Tối đa 3 mô tả mẫu của các dòng đã gộp"
-                          },
-                          "soDong": {
-                            "type": "integer",
-                            "description": "Số dòng phụ lục gộp vào mục này (cùng văn bản, phụ lục, loại tác động, mức rủi ro, điều kiện)"
                           },
                           "phuLuc": {
                             "type": "string",
@@ -951,30 +993,33 @@
                               "THAP"
                             ]
                           },
+                          "flag": {
+                            "type": "string",
+                            "description": "Cờ thủ tục tương ứng (nếu có)"
+                          },
+                          "moTa": {
+                            "type": "string",
+                            "description": "Mô tả hàng trong phụ lục khi khác tiêu đề dòng"
+                          },
+                          "moTaMau": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "soDong": {
+                            "type": "integer"
+                          },
                           "dieuKien": {
                             "type": "string",
-                            "description": "Giới hạn phạm vi in kèm dòng (nếu có)"
+                            "description": "Giới hạn phạm vi nguyên văn in kèm dòng (không cắt cụt)"
                           },
                           "trang": {
                             "type": "integer"
                           },
-                          "effectiveFrom": {
-                            "type": "string",
-                            "description": "Ngày hiệu lực"
-                          },
-                          "effectiveTo": {
-                            "type": "string",
-                            "description": "Ngày hết hiệu lực"
-                          },
-                          "hieuLucDaDoiChieu": {
-                            "type": "boolean"
-                          },
                           "table": {
-                            "type": "object"
-                          },
-                          "url": {
-                            "type": "string",
-                            "description": "Bảng trong sổ cộng đồng"
+                            "type": "object",
+                            "description": "Chỉ có { verified: false } khi bảng trích chưa xác minh bản gốc"
                           }
                         }
                       }
@@ -1057,7 +1102,7 @@
                     },
                     "breadcrumb": {
                       "type": "object",
-                      "description": "Chuỗi phân cấp theo chữ số của mã (phần → chương → nhóm → phân nhóm → tiêu đề quốc gia → dòng): trail, levels[], isResidual; với dòng \"Loại khác\" có thêm scopeVi/excludesVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi, excludesVi: \"AI_CHUA_KIEM\"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo). Trường `tree` cùng phản hồi cho siblingHsCodes (anh em cùng cha thật theo chữ số), parentCode, parentSuyRa (cha là tiêu đề bị lược khi nhập biểu thuế, tên chưa có), treePath."
+                      "description": "Đường dẫn phân cấp nguyên văn tiếng Việt (duongDanNguyenVan.vi, trail, levels[]), và isResidual; với dòng \"Loại khác\" có thêm scopeVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi: \"AI_CHUA_KIEM\"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo)."
                     }
                   }
                 }
@@ -1101,7 +1146,7 @@
       "get": {
         "operationId": "search",
         "summary": "Tìm mã HS theo từ khoá hoặc mã một phần",
-        "description": "Tra được cả tên hàng theo cách người đi khai gọi, không chỉ lời văn biểu thuế. Mỗi kết quả có thể kèm: `precedent` (cụm từ này đã được khai bao nhiêu lần trong tờ khai đã thông quan, kèm mức tập trung), `tradeTerm` (mục từ điển tên thương mại đã khớp — ĐỌC `appliesWhenVi` trước khi dùng, vì mã đúng thường phụ thuộc khổ, dạng hoặc thành phần), `breadcrumb` (Phần → Chương → Nhóm → Phân nhóm; với mã tên là \"Loại khác\" thì `scopeVi` là phạm vi và `excludesVi` là các mã anh em bị loại trừ — chữ AI chưa kiểm, kèm `nguonLoaiTruong` = AI_CHUA_KIEM + `ghiChuNguonLoai`, chỉ gợi ý, không làm căn cứ), và `vatReduction` (`eligible: false` nghĩa là KHÔNG được giảm VAT theo NĐ 174/2025 — khai 8% sẽ bị truy thu). Cấp response còn có `avoidedCodes` (mã đã bị loại khỏi kết quả vì là bẫy nhầm lẫn, kèm lý do), `clarifyingQuestionsVi` (dữ kiện còn thiếu để chốt mã), `formWarning` (hỏi nguyên liệu nhưng tiền lệ là thành phẩm) và `tradeTermNotApplied`. Khi có `avoidedCodes` hoặc `clarifyingQuestionsVi`, hãy nói lại cho người dùng thay vì nuốt đi. Tên gọi chỉ đưa tới nhóm 4 số; lá 8 số do BẢNG QUYẾT ĐỊNH theo thuộc tính chốt: `decisions[]` (mỗi nhóm có bảng: `status` RESOLVED/INSUFFICIENT, `hsCode` + `ruleId` + `reasonVi` + `source` khi chốt được, `missingFacts[]` là thuộc tính còn thiếu kèm `questionVi`, `basis` RULE_TABLE chỉ khi bảng đã verified). Kết quả do bảng chốt có `decision` và đứng đầu. Trả lời câu hỏi bằng `facts` để chốt.",
+        "description": "Tra được cả tên hàng theo cách người đi khai gọi, không chỉ lời văn biểu thuế. Mỗi kết quả có thể kèm: `precedent` (cụm từ này đã được khai bao nhiêu lần trong tờ khai đã thông quan, kèm mức tập trung), `tradeTerm` (mục từ điển tên thương mại đã khớp — ĐỌC `appliesWhenVi` trước khi dùng, vì mã đúng thường phụ thuộc khổ, dạng hoặc thành phần), `breadcrumb` (Phần → Chương → Nhóm → Phân nhóm; với mã tên là \"Loại khác\" thì `scopeVi` là phạm vi (chữ AI chưa kiểm, kèm `nguonLoaiTruong` = AI_CHUA_KIEM + `ghiChuNguonLoai`, chỉ gợi ý, không làm căn cứ), và `vatReduction` (`eligible: false` nghĩa là KHÔNG được giảm VAT theo NĐ 174/2025 — khai 8% sẽ bị truy thu). Cấp response còn có `avoidedCodes` (mã đã bị loại khỏi kết quả vì là bẫy nhầm lẫn, kèm lý do), `clarifyingQuestionsVi` (dữ kiện còn thiếu để chốt mã), `formWarning` (hỏi nguyên liệu nhưng tiền lệ là thành phẩm) và `tradeTermNotApplied`. Khi có `avoidedCodes` hoặc `clarifyingQuestionsVi`, hãy nói lại cho người dùng thay vì nuốt đi. Tên gọi chỉ đưa tới nhóm 4 số; lá 8 số do BẢNG QUYẾT ĐỊNH theo thuộc tính chốt: `decisions[]` (mỗi nhóm có bảng: `status` RESOLVED/INSUFFICIENT, `hsCode` + `ruleId` + `reasonVi` + `source` khi chốt được, `missingFacts[]` là thuộc tính còn thiếu kèm `questionVi`, `basis` RULE_TABLE chỉ khi bảng đã verified). Kết quả do bảng chốt có `decision` và đứng đầu. Trả lời câu hỏi bằng `facts` để chốt.",
         "tags": [
           "Tra cứu"
         ],
@@ -2619,6 +2664,26 @@
                   "orderCode": {
                     "type": "string",
                     "description": "Mã đơn"
+                  },
+                  "agrees": {
+                    "type": "boolean",
+                    "description": "true = nhân viên xác nhận mã AI đã gợi ý (hsCodeAtTime) là đúng"
+                  },
+                  "chosenBy": {
+                    "type": "string",
+                    "description": "Người chốt mã (mã nội bộ, không gửi tên khách)"
+                  },
+                  "canCuCau": {
+                    "type": "array",
+                    "maxItems": 60,
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Câu luật làm căn cứ: [{idCau, trich}], trich nguyên văn, tối đa 4000 ký tự một câu"
+                  },
+                  "vetKiemTra": {
+                    "type": "object",
+                    "description": "Vết đi bậc 4, 6, 8 số: {vet: [{bac, chon, trich: [{id, cau}]}], laBoPhan?}, tối đa 16 bước. Đủ canCuCau và vetKiemTra thì ca vào vòng học đêm để đúc từ điển"
                   }
                 }
               }
@@ -2641,6 +2706,14 @@
                     },
                     "persisted": {
                       "type": "boolean"
+                    },
+                    "canCuLuat": {
+                      "type": "string",
+                      "enum": [
+                        "DA_NHAN",
+                        "THIEU_HOAC_SAI_KHUON"
+                      ],
+                      "description": "Chỉ có khi thân gửi canCuCau hoặc vetKiemTra"
                     }
                   }
                 }
@@ -3668,7 +3741,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-12-08",
+    "at": "2026-12-22",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }

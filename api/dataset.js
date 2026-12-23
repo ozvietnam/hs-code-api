@@ -16,10 +16,9 @@ const { buildKpiDashboard } = require('../lib/ml-log');
 const { getProducts, getGeneratedProducts, isLoaiKhac, getCodeStats, getStatsSummary } = require('../lib/loai-khac-products');
 const { getAccuracyStats } = require('../lib/learned-corrections');
 const { readErrorLog } = require('../lib/error-monitor');
-const { getProcedureByCode, listProcedures, getProcedures, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
+const { getProcedureByCode, listProcedures, getProceduresForHs, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
 const { detectRepeatedPatterns } = require('../lib/feedback-store');
 const { listPromptVersions } = require('../lib/prompt-version');
-const { getEnrichedForHs } = require('../lib/enriched-data');
 const { searchWatchlist, watchlistStats, checkTrademarkRisk } = require('../lib/trademark-watch');
 const { declarationFields, chapterDeclarationFields } = require('../lib/declaration-fields');
 const { dictionary: zhSpecDictionary } = require('../lib/zh-specs');
@@ -1230,8 +1229,7 @@ module.exports = async function handler(req, res) {
       // ?hs=10011100 → procedures applicable to this HS code (kèm ?condition=used|new cho Chương 84/85 theo QĐ 18/2019/QĐ-TTg)
       if (hs) {
         const hsClean = String(hs).replace(/\D/g, '').slice(0, 8);
-        const enriched = getEnrichedForHs(hs);
-        let procedures = enriched?.warnings ? getProcedures(enriched.warnings) : [];
+        let procedures = getProceduresForHs(hs);
         const evalUsed = danhGiaMayMocQuaSuDung(hsClean, rawCondition);
         const hasCondition = rawCondition !== undefined && String(rawCondition).trim() !== '';
         const condQuery = hasCondition ? `&condition=${encodeURIComponent(String(rawCondition).trim())}` : '';
