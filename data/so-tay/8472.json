@@ -246,18 +246,37 @@
     {
       "hs6": "847210",
       "thuTu": 1,
-      "dieuKien": "không phải: máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi",
+      "dieuKien": "không phải: máy nhân bản dùng những tấm kim loại dập nổi",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "máy nhân bản dập nổi",
+      "value": [
+        "tấm kim loại dập nổi",
+        "nhân bản dập nổi"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "nhựa dập nổi",
-        "nhân bản dùng những tấm kim loại"
+        "tấm kim loại dập nổi",
+        "nhân bản dập nổi"
       ],
       "nguon": "nhom8472.nhom",
-      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … máy nhân bản … dập nổi",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … tấm kim loại … dập nổi … nhân bản … dập nổi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847210",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nhân bản dùng những tấm nhựa dập nổi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "những tấm nhựa dập nổi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "những tấm nhựa dập nổi"
+      ],
+      "nguon": "nhom8472.nhom",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … những tấm … nhựa dập nổi",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -266,14 +285,18 @@
       "dieuKien": "không phải: thiết bị phô tô copy",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "phô tô copy",
+      "value": [
+        "thiết bị phô tô copy",
+        "máy phô tô copy"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "phô tô copy"
+        "thiết bị phô tô copy",
+        "máy phô tô copy"
       ],
       "nguon": "nhom8472.nhom",
-      "trich": "thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … máy … phô tô copy",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -286,7 +309,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "sao chụp"
+        "sao chụp nhiệt"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
@@ -314,7 +337,7 @@
       "dieuKien": "không phải: máy phát hành vé kết hợp một thiết bị tính toán",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "kết hợp một thiết bị tính toán",
+      "value": "thiết bị tính toán",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -330,11 +353,11 @@
       "dieuKien": "không phải: máy phát hành vé hoạt động khi bỏ tiền xu vào",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "hoạt động khi bỏ tiền xu vào",
+      "value": "bỏ tiền xu",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "bỏ tiền xu vào"
+        "bỏ tiền xu"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "Máy phát hành vé (trừ những máy … hoạt động khi bỏ tiền xu vào (nhóm 84.76)",
@@ -346,7 +369,7 @@
       "dieuKien": "không phải: máy đếm tiền xu hoạt động bằng cân",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "đếm tiền xu hoạt động bằng cân",
+      "value": "hoạt động bằng cân",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -366,7 +389,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "không có hoạt động cơ khí"
+        "gọt bút chì không có hoạt động cơ khí"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "Nhóm này không bao gồm những cái gọt bút chì không có hoạt động cơ khí",
@@ -378,7 +401,7 @@
       "dieuKien": "không phải: máy để đục hàng lỗ nhỏ",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "đục hàng lỗ nhỏ",
+      "value": "đục hàng lỗ",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -430,7 +453,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "đóng sách"
+        "dập ghim đóng sách"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(b) Máy dập ghim loại dùng để đóng sách (nhóm 84.40) … dập ghim … đóng sách",
@@ -442,11 +465,11 @@
       "dieuKien": "không phải: máy dập ghim dùng trong sản xuất hộp cát tông",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "hộp cát tông",
+      "value": "sản xuất hộp cát tông",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "hộp cát tông"
+        "sản xuất hộp cát tông"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(c) Máy dập ghim loại dùng trong việc sản xuất hộp cát tông (nhóm 84.41)",
@@ -474,7 +497,7 @@
       "dieuKien": "không phải: máy kế toán",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "kế toán",
+      "value": "Máy kế toán",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -490,11 +513,11 @@
       "dieuKien": "không phải: máy xử lý dữ liệu tự động",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "xử lý dữ liệu tự động",
+      "value": "Máy xử lý dữ liệu tự động",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "xử lý dữ liệu tự động"
+        "máy xử lý dữ liệu tự động"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(c) Máy xử lý dữ liệu tự động (nhóm 84.71)",
@@ -506,11 +529,11 @@
       "dieuKien": "không phải: máy điện báo",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "điện báo",
+      "value": "Máy điện báo",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "điện báo"
+        "máy điện báo"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(d) Máy điện báo (nhóm 85.17)",
@@ -574,8 +597,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "tia x-quang",
-        "x-quang"
+        "tia x-quang"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(f) Thiết bị sử dụng tia X-quang để kiểm tra tiền giấy và các tài liệu khác (nhóm 90.22)",
@@ -639,7 +661,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "dấu niêm phong"
+        "con dấu niêm phong"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "con dấu niêm phong và các loại tương tự thực hiện bằng tay (nhóm 96.11)",
@@ -759,18 +781,37 @@
     {
       "hs6": "847230",
       "thuTu": 2,
-      "dieuKien": "không phải: máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi",
+      "dieuKien": "không phải: máy nhân bản dùng những tấm kim loại dập nổi",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "máy nhân bản dập nổi",
+      "value": [
+        "tấm kim loại dập nổi",
+        "nhân bản dập nổi"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "nhựa dập nổi",
-        "nhân bản dùng những tấm kim loại"
+        "tấm kim loại dập nổi",
+        "nhân bản dập nổi"
       ],
       "nguon": "nhom8472.nhom",
-      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … máy nhân bản … dập nổi",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … tấm kim loại … dập nổi … nhân bản … dập nổi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847230",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nhân bản dùng những tấm nhựa dập nổi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "những tấm nhựa dập nổi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "những tấm nhựa dập nổi"
+      ],
+      "nguon": "nhom8472.nhom",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … những tấm … nhựa dập nổi",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -779,14 +820,18 @@
       "dieuKien": "không phải: thiết bị phô tô copy",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "phô tô copy",
+      "value": [
+        "thiết bị phô tô copy",
+        "máy phô tô copy"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "phô tô copy"
+        "thiết bị phô tô copy",
+        "máy phô tô copy"
       ],
       "nguon": "nhom8472.nhom",
-      "trich": "thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … máy … phô tô copy",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -799,7 +844,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "sao chụp"
+        "sao chụp nhiệt"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
@@ -827,7 +872,7 @@
       "dieuKien": "không phải: máy phát hành vé kết hợp một thiết bị tính toán",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "kết hợp một thiết bị tính toán",
+      "value": "thiết bị tính toán",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -843,11 +888,11 @@
       "dieuKien": "không phải: máy phát hành vé hoạt động khi bỏ tiền xu vào",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "hoạt động khi bỏ tiền xu vào",
+      "value": "bỏ tiền xu",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "bỏ tiền xu vào"
+        "bỏ tiền xu"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "Máy phát hành vé (trừ những máy … hoạt động khi bỏ tiền xu vào (nhóm 84.76)",
@@ -859,7 +904,7 @@
       "dieuKien": "không phải: máy đếm tiền xu hoạt động bằng cân",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "đếm tiền xu hoạt động bằng cân",
+      "value": "hoạt động bằng cân",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -879,7 +924,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "không có hoạt động cơ khí"
+        "gọt bút chì không có hoạt động cơ khí"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "Nhóm này không bao gồm những cái gọt bút chì không có hoạt động cơ khí",
@@ -891,7 +936,7 @@
       "dieuKien": "không phải: máy để đục hàng lỗ nhỏ",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "đục hàng lỗ nhỏ",
+      "value": "đục hàng lỗ",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -943,7 +988,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "đóng sách"
+        "dập ghim đóng sách"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(b) Máy dập ghim loại dùng để đóng sách (nhóm 84.40) … dập ghim … đóng sách",
@@ -955,11 +1000,11 @@
       "dieuKien": "không phải: máy dập ghim dùng trong sản xuất hộp cát tông",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "hộp cát tông",
+      "value": "sản xuất hộp cát tông",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "hộp cát tông"
+        "sản xuất hộp cát tông"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(c) Máy dập ghim loại dùng trong việc sản xuất hộp cát tông (nhóm 84.41)",
@@ -987,7 +1032,7 @@
       "dieuKien": "không phải: máy kế toán",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "kế toán",
+      "value": "Máy kế toán",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -1003,11 +1048,11 @@
       "dieuKien": "không phải: máy xử lý dữ liệu tự động",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "xử lý dữ liệu tự động",
+      "value": "Máy xử lý dữ liệu tự động",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "xử lý dữ liệu tự động"
+        "máy xử lý dữ liệu tự động"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(c) Máy xử lý dữ liệu tự động (nhóm 84.71)",
@@ -1019,11 +1064,11 @@
       "dieuKien": "không phải: máy điện báo",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "điện báo",
+      "value": "Máy điện báo",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "điện báo"
+        "máy điện báo"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(d) Máy điện báo (nhóm 85.17)",
@@ -1087,8 +1132,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "tia x-quang",
-        "x-quang"
+        "tia x-quang"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(f) Thiết bị sử dụng tia X-quang để kiểm tra tiền giấy và các tài liệu khác (nhóm 90.22)",
@@ -1152,7 +1196,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "dấu niêm phong"
+        "con dấu niêm phong"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "con dấu niêm phong và các loại tương tự thực hiện bằng tay (nhóm 96.11)",
@@ -1249,18 +1293,37 @@
     {
       "hs6": "847290",
       "thuTu": 3,
-      "dieuKien": "không phải: máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi",
+      "dieuKien": "không phải: máy nhân bản dùng những tấm kim loại dập nổi",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "máy nhân bản dập nổi",
+      "value": [
+        "tấm kim loại dập nổi",
+        "nhân bản dập nổi"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "nhựa dập nổi",
-        "nhân bản dùng những tấm kim loại"
+        "tấm kim loại dập nổi",
+        "nhân bản dập nổi"
       ],
       "nguon": "nhom8472.nhom",
-      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … máy nhân bản … dập nổi",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … tấm kim loại … dập nổi … nhân bản … dập nổi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847290",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nhân bản dùng những tấm nhựa dập nổi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "những tấm nhựa dập nổi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "những tấm nhựa dập nổi"
+      ],
+      "nguon": "nhom8472.nhom",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … những tấm … nhựa dập nổi",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -1269,14 +1332,18 @@
       "dieuKien": "không phải: thiết bị phô tô copy",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "phô tô copy",
+      "value": [
+        "thiết bị phô tô copy",
+        "máy phô tô copy"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "phô tô copy"
+        "thiết bị phô tô copy",
+        "máy phô tô copy"
       ],
       "nguon": "nhom8472.nhom",
-      "trich": "thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
+      "trich": "máy nhân bản dùng những tấm kim loại hoặc nhựa dập nổi (kể cả những máy đó có thể hoạt động với giấy nến), và thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43) … máy … phô tô copy",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -1289,7 +1356,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "sao chụp"
+        "sao chụp nhiệt"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "thiết bị phô tô copy hoặc sao chụp nhiệt (nhóm 84.43)",
@@ -1317,7 +1384,7 @@
       "dieuKien": "không phải: máy phát hành vé kết hợp một thiết bị tính toán",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "kết hợp một thiết bị tính toán",
+      "value": "thiết bị tính toán",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -1333,11 +1400,11 @@
       "dieuKien": "không phải: máy phát hành vé hoạt động khi bỏ tiền xu vào",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "hoạt động khi bỏ tiền xu vào",
+      "value": "bỏ tiền xu",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "bỏ tiền xu vào"
+        "bỏ tiền xu"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "Máy phát hành vé (trừ những máy … hoạt động khi bỏ tiền xu vào (nhóm 84.76)",
@@ -1349,7 +1416,7 @@
       "dieuKien": "không phải: máy đếm tiền xu hoạt động bằng cân",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "đếm tiền xu hoạt động bằng cân",
+      "value": "hoạt động bằng cân",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -1369,7 +1436,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "không có hoạt động cơ khí"
+        "gọt bút chì không có hoạt động cơ khí"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "Nhóm này không bao gồm những cái gọt bút chì không có hoạt động cơ khí",
@@ -1381,7 +1448,7 @@
       "dieuKien": "không phải: máy để đục hàng lỗ nhỏ",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "đục hàng lỗ nhỏ",
+      "value": "đục hàng lỗ",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -1433,7 +1500,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "đóng sách"
+        "dập ghim đóng sách"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(b) Máy dập ghim loại dùng để đóng sách (nhóm 84.40) … dập ghim … đóng sách",
@@ -1445,11 +1512,11 @@
       "dieuKien": "không phải: máy dập ghim dùng trong sản xuất hộp cát tông",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "hộp cát tông",
+      "value": "sản xuất hộp cát tông",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "hộp cát tông"
+        "sản xuất hộp cát tông"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(c) Máy dập ghim loại dùng trong việc sản xuất hộp cát tông (nhóm 84.41)",
@@ -1477,7 +1544,7 @@
       "dieuKien": "không phải: máy kế toán",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "kế toán",
+      "value": "Máy kế toán",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
@@ -1493,11 +1560,11 @@
       "dieuKien": "không phải: máy xử lý dữ liệu tự động",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "xử lý dữ liệu tự động",
+      "value": "Máy xử lý dữ liệu tự động",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "xử lý dữ liệu tự động"
+        "máy xử lý dữ liệu tự động"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(c) Máy xử lý dữ liệu tự động (nhóm 84.71)",
@@ -1509,11 +1576,11 @@
       "dieuKien": "không phải: máy điện báo",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "điện báo",
+      "value": "Máy điện báo",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "điện báo"
+        "máy điện báo"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(d) Máy điện báo (nhóm 85.17)",
@@ -1577,8 +1644,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "tia x-quang",
-        "x-quang"
+        "tia x-quang"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "(f) Thiết bị sử dụng tia X-quang để kiểm tra tiền giấy và các tài liệu khác (nhóm 90.22)",
@@ -1642,7 +1708,7 @@
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "dấu niêm phong"
+        "con dấu niêm phong"
       ],
       "nguon": "nhom8472.nhom",
       "trich": "con dấu niêm phong và các loại tương tự thực hiện bằng tay (nhóm 96.11)",
@@ -1981,13 +2047,13 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 126,
-    "dat": 126,
+    "tong": 129,
+    "dat": 129,
     "loai": 0,
     "nguonBiCat": [],
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 93,
+      "soMuc": 96,
       "soPhanNhom": 3,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }

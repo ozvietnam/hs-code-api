@@ -124,10 +124,14 @@ Ví dụ lấy từ hai bản mẫu đã qua cổng: [`mau/8481.json`](mau/8481.
   Câu này nói hàng có thuộc NHÓM 4 số không, nên máy không dùng nó để loại phân nhóm nào: vướng thì không chốt, báo ra `biTru` và vẫn hỏi.
 - Chỉ đặt hẹp khi câu luật nói về PHÂN NHÓM ("Phân nhóm này loại trừ camera ảnh nhiệt (thường thuộc phân nhóm 8525.89)") hoặc tả hàng của một phân nhóm
   khác trong cùng nhóm (8474.31 không nhận máy trộn với nhựa đường, hàng của 8474.32).
-- Máy chỉ tính khi cụm trong `value` hoặc `tuKhoa` nằm LIỀN nhau trong chữ khách ("Máy cưa ván ép gỗ" không vướng "máy ép gỗ"). Vì vậy `value` ghi đủ cả chữ
-  đứng đầu món ("Lò sấy", "máy sàng", "máy ép gỗ"), không ghi một chữ trơ trọi ("sấy", "sàng"): chữ đơn gặp ở đâu cũng vướng.
-- Món bị trừ là một VẬT có tên riêng ("Bàn quay", "trục cam", "hộp số") thì `trich` mở đầu ngay bằng tên vật ("trục cam (nhóm 84.83)"): máy chỉ tính khi chính
-  món khách khai mang tên đó, không tính "Hộp trục khuỷu" hay "Thiết bị lật toa". Món bị trừ là TÍNH CHẤT ("cầm tay", "tia lade") thì `trich` giữ chữ đứng trước nó.
+- Máy chỉ so chữ trong `value` (KHÔNG so `tuKhoa`) và chỉ tính khi cụm nằm LIỀN nhau trong chữ khách ("Máy cưa ván ép gỗ" không vướng "máy ép gỗ"). `value`
+  ghi đủ cả chữ đứng đầu món và vật nó xử lý ("Lò sấy", "máy ép gỗ", "máy trộn hóa chất", "phân loại li tâm"), không ghi một chữ trơ trọi ("sấy", "gỗ", "hóa chất",
+  "xương", "li tâm"): chữ đơn gặp ở đâu cũng vướng, kể cả hàng chính chú giải đó nhận ("máy đúc khuôn li tâm để đúc ống" thuộc 84.74).
+- Món bị trừ là một MÓN có tên ("Bàn quay", "trục cam", "máy điều hoà không khí") thì `value` là tên đủ chữ, hoặc `trich` mở đầu ngay bằng tên món ("trục cam (nhóm
+  84.83)"): máy chỉ tính khi tên hàng khách khai MỞ ĐẦU bằng nó, không tính "Hộp trục khuỷu", "Thiết bị lật toa", "Dùng cho máy điều hòa không khí".
+- Món bị trừ là TÍNH CHẤT ("cầm tay", "tia lade") thì `trich` giữ chữ đứng trước nó. Máy không tính nơi dùng ("cho nhà máy bán dẫn") và thứ gắn thêm lên máy ("có tia
+  laser dẫn hướng", "kèm điều khiển cầm tay"), trừ khi chính lời luật nói về thứ gắn thêm ("xe công xưởng gắn với cần cẩu").
+- Soạn xong một nhóm thì thử tên từng dòng 8 số của nhóm: `biTru` phải rỗng (`scripts/test-tieu-chi-6.mjs` quét cả biểu).
 
 **L12. `tuKhoa` phải riêng.** Cụm mà tiêu đề của phân nhóm khác cũng có, hoặc chữ chung hàng nào cũng mang ("thiết bị", "phụ kiện", "sản phẩm", "đồ dùng"), không phải dấu hiệu nhận ra phân nhóm này. Hai phân nhóm không được có bộ điều kiện giống nhau.
 - ĐÚNG: 841221 = "thủy lực" + "xi lanh"; 841231 = "khí nén" + "xi lanh" (hai mục, cả hai cùng phải khớp).
