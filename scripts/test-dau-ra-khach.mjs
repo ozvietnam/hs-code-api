@@ -66,6 +66,37 @@ function roRi(x, duong = '') {
   });
 }
 
+/**
+ * MẪU ĐẦU RA (thẻ t1): trường cấp ngoài khách được nhận ở từng cổng, chung cho bản gọn và bản đầy đủ. Thêm trường mới cho khách
+ * thì thêm ở đây kèm lý do bên nhận cần; trường chỉ để đo thì thêm vào KHOA_NOI_BO của lib/dau-ra-khach.js.
+ */
+const tach = (s) => new Set(s.trim().split(/\s+/));
+const MAU = {
+  classify: tach(`status trangThaiPhanLoai nextAction results missing missingStructured review ecus attrs gon usage
+    canCuPhapLy girRulesApplied girDisclaimer resolver decisionAdvisory confusionWarning antiPatternWarnings soTay hoiTheoSoTay ghepChuoi
+    candidates dossier rankingSignals engine llmError degraded cached khoDapAn phienBanDuLieu engineVersion onDinh onDinhCanCu`),
+  dossier: tach('product mic decision supplier declarationOptions'),
+  suggest: tach(`status nextAction suggestions evidence evidenceTrace girRulesApplied girDisclaimer canCuPhapLy chapterGuidance
+    precedentMatches rankingSignals antiPatternWarnings confusionWarning notesCoverage explanatoryNote sen soTay originAssessment
+    queryUnderstanding glossaryTranslation brandHint engine degraded llmError usage results total truncated`),
+  describe: tach(`declaration customsDescription descriptionMeta compliance trademarkRisk policyByHs hsCode attributesUsed contextUsed
+    degraded llmError gon usage`),
+  identify: tach(`frame xacMinh thieuTruong loi questions canCuCauHoi anh anhBoVi goiYChuong xacMinhKetQua hoSo degraded llmError usage`),
+};
+/** Chữ ≥ 60 ký tự nằm ở HAI trường khác nhau của một phản hồi. Cặp được phép ghi kèm bên đọc cả hai chỗ. */
+const LAP_CHO_PHEP = new Set([
+  'dossier.declarationOptions[].canCuVi = results[].reason', // ERP: bảng phương án khai và danh sách mã là hai màn khác nhau
+]);
+function khoiLap(x) {
+  const cho = new Map();
+  const di = (v, d) => {
+    if (typeof v === 'string') { if (v.length >= 60) cho.set(v, (cho.get(v) || new Set()).add(d)); return; }
+    if (v && typeof v === 'object') for (const [k, c] of Object.entries(v)) if (k !== 'usage') di(c, Array.isArray(v) ? `${d}[]` : (d ? `${d}.${k}` : k));
+  };
+  di(x, '');
+  return [...cho.values()].filter((s) => s.size > 1).map((s) => [...s].sort().join(' = ')).filter((c) => !LAP_CHO_PHEP.has(c));
+}
+
 // ---------- 1. Hàm lọc ----------
 const goc = {
   results: [{ hs: '42022100', reason: 'Túi xách nhãn Hermes, mặt ngoài bằng da' }], ms: 9, phases: { r1Ms: 1 },
@@ -119,6 +150,10 @@ for (const [cong, ten, vao] of CA) {
     const { s, j } = await goi(cong, { ...vao, khoa });
     const ro = roRi(j);
     check(`${cong} (${ten}, ${ai}): có thân trả về, không rò nội bộ`, s < 500 && j && typeof j === 'object' && ro.length === 0, { s, ro: ro.slice(0, 6) });
+    if (!MAU[cong]) continue;
+    const la = [...Object.keys(j).filter((k) => !MAU[cong].has(k)), ...(cong === 'classify' ? Object.keys(j.dossier || {}).filter((k) => !MAU.dossier.has(k)) : [])];
+    check(`${cong} (${ten}, ${ai}): đúng mẫu, không trường thừa`, la.length === 0, la);
+    if (cong !== 'suggest') check(`${cong} (${ten}, ${ai}): không khối chép lại`, khoiLap(j).length === 0, khoiLap(j));
   }
 }
 
@@ -133,6 +168,9 @@ for (const k of ['status', 'trangThaiPhanLoai', 'nextAction', 'canCuPhapLy', 'gi
   check(`khách nhận ${k} y như bản đủ`, JSON.stringify(cong[k]) === JSON.stringify(chinh[k]), [cong[k], chinh[k]]);
 }
 const loi = (d) => JSON.stringify(d.results.map((r) => [r.hs, r.confidence, r.reason, r.gir, r.conditions, r.basis.map((b) => [b.stream, b.claim, b.evidence])]));
+const hoi = boNoiBo({ status: 'NEED_FACTS', results: [], canCuPhapLy: { trangThai: 'THIEU_DU_KIEN', cacBuoc: [{ buoc: 1, canCu: ['6.1'] }], dieuKhoan: { 6.1: { trich: 'x' } } } });
+check('lượt đang hỏi: căn cứ chỉ còn trạng thái, không chép lại các bước và điều khoản', JSON.stringify(hoi.canCuPhapLy) === '{"trangThai":"THIEU_DU_KIEN"}', hoi);
+check('đã có mã: giữ nguyên văn điều khoản', Boolean(cong.canCuPhapLy.dieuKhoan) === Boolean(chinh.canCuPhapLy.dieuKhoan) && Object.keys(cong.canCuPhapLy.dieuKhoan).length > 0);
 check('khách nhận mã, lý do, căn cứ y như bản đủ', cong.results.length > 0 && loi(cong) === loi(chinh), [cong.results, chinh.results]);
 check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.usage), Object.keys(cong));
 
