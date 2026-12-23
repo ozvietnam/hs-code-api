@@ -94,6 +94,13 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
     ['nhóm chỉ gom theo vật liệu, khách đã nói', 'Phụ kiện nhựa lắp vào đồ nội thất', '39263000', [], false],
     ['khách nói đúng vật liệu của dòng cùng cấp: nhựa là plastic', 'Khung ghế plastic', '94019999', [], true],
     ['khách nói đúng vật liệu của dòng cùng cấp: nhựa', 'Khung ghế nhựa', '94019999', [], true],
+    ['nhóm chỉ gom theo vật liệu, chữ "khác" đứng sau vật liệu (44.21)', 'Kệ đứng', '44219999', [], true],
+    ['nhóm chỉ gom theo vật liệu, chữ "khác" đứng sau vật liệu (69.14)', 'Cái chén', '69149000', [], true],
+    ['công dụng khách nói trùng trọn dòng cùng cấp', 'Ghế nhựa dùng cho xe có động cơ', '94018000', [], true],
+    ['khách nói ngược điều kiện: chưa lắp ráp', 'Còi xe máy điện, chưa lắp ráp', '85123010', [], true],
+    ['khách nói ngược điều kiện: có ren', 'Chốt sắt có ren', '73182400', [], true],
+    ['dòng kể nhiều món, khách gọi đúng một món', 'Bàn chải đánh răng trẻ em', '96032100', [], false],
+    ['polycarbonat là plastic', 'Tấm nhựa PC (polycarbonate) dày 3mm trong suốt', '39206110', [], false],
   ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
   // Điều không hỏi thì phải nói ra: mọi dòng cùng cấp mà mã ngầm loại đều nằm trong lời hướng dẫn, không điều nào bị bỏ qua im lặng.
   const { giaDinhTuBieu } = require('../lib/tri-thuc/du-kien-lo.js');
@@ -103,6 +110,27 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
   }
   for (const [cau, ma, mau] of [['Còi xe máy điện', '85123010', /hàng là loại "[^"]*lắp ráp/], ['Lốp xe đạp', '40115000', /hàng là loại "[^"]*cao su/]]) {
     const noi = giaDinhTuBieu(cau, ma); ca(`nói rõ điều biểu thuế đòi mà khách chưa nói: "${cau}"`, noi.some((x) => mau.test(x)), JSON.stringify(noi));
+  }
+  // Giả định nêu ra phải đúng với chính mã đó: vật liệu ở chỗ khác trong tên nhóm, cụm tuỳ chọn, tên dòng cha đều không phải giả định.
+  for (const [cau, ma] of [['Giấy nhám chà gỗ nền giấy kraft phủ hạt mài silic cacbua', '68052000'], ['Bộ bài (cards) trading card Pokemon', '95044000'], ['Bàn phím máy tính có dây', '84716030'], ['Chuột máy tính có dây', '84716040'], ['Thú nhồi bông', '95030060'], ['Dây nhôm tròn tráng men', '85441900'], ['Dây thừng xoắn polypropylen chịu lực kéo neo tàu', '56074900'], ['Đũa tre', '44191200'], ['Cây hoa hồng', '06024000']]) {
+    const noi = giaDinhTuBieu(cau, ma); ca(`không bịa giả định "hàng là loại": "${cau}"`, !noi.some((x) => /^hàng là loại/.test(x)), JSON.stringify(noi));
+  }
+  for (const [cau, ma, dong] of [['Đầu vít 4 cạnh', '82079000', /Dụng cụ để khoan đá/], ['Phụ tùng ô tô', '87089980', /./], ['Bộ phận kính hiển vi', '90314990', /./]]) {
+    const noi = giaDinhTuBieu(cau, ma); ca(`dòng gom "Các … khác" cũng phải nói rõ dòng đã ngầm loại: "${cau}"`, noi.some((x) => /^hàng không phải "/.test(x) && dong.test(x)) || duKienChuaNoi(cau, { ma }).length > 0, JSON.stringify(noi));
+  }
+  // Trên toàn biểu: khách nói ngược điều kiện của bất kỳ dòng nào trên đường tới mã thì phải hỏi, không được dùng mã.
+  {
+    const { conTrucTiepBieu } = require('../lib/tri-thuc/bac-bieu.js'); const { chu } = require('../lib/tri-thuc/ghim-toa-do.js'); let n = 0; const sot = [];
+    const di = (nut, duong) => { for (const c of conTrucTiepBieu(nut)) {
+      const d = [...duong, chu(c).normalize('NFC').replace(/^[\s-]+|[:\s]+$/gu, '')]; const ma = c.replace('bieu:', '');
+      if (/^\d{8}$/.test(ma)) for (const v of d.flatMap((x) => x.split(/[,;]/))) {
+        const m = /^\s*(?:loại\s+)?(đã|chưa|không có|có|không)\s+(?:được\s+)?(?!hoặc)(\p{L}+(?: \p{L}+)?)\s*$/iu.exec(v);
+        if (m) { n += 1; const cau = `hàng mẫu ${/^(?:chưa|không)/iu.test(m[1]) ? 'đã được' : 'chưa'} ${m[2]}`; if (!duKienChuaNoi(cau, { ma }).length) sot.push(`${ma} ${cau}`); }
+      }
+      di(c, d);
+    } };
+    for (let i = 101; i < 9800; i += 1) di(`bieu:${String(i).padStart(4, '0')}`, []);
+    ca('khách nói ngược điều kiện của biểu thì luôn phải hỏi (toàn biểu)', n > 500 && sot.length === 0, `${n} câu, sót ${sot.slice(0, 5).join(' | ')}`);
   }
   ca('khách nói đúng vật liệu của dòng cùng cấp thì không nói "hàng không phải" dòng đó', !giaDinhTuBieu('Khung ghế plastic', '94019999').some((x) => /không phải[^;]*bằng plastic/iu.test(x)), JSON.stringify(giaDinhTuBieu('Khung ghế plastic', '94019999')));
   const cauHoi = [['Mũ nida đội đầu', '65050010', ['làm từ vải dệt kim, nỉ (không tết ghép từ dải nhóm 65.04 (sợi), không bằng da nhóm 65.06) và sử dụng cho mục đích tôn giáo']], ['Vòng đệm thép', '62042300', ['vải dệt thoi không thuộc nhóm 59.03, 59.06 hoặc 59.07']], ['Gầu tải nhựa', '84313990', []]]
