@@ -484,7 +484,12 @@ for (const tc of cases) {
   check('bo-duoi-lac giày thể thao chỉ còn chương 64', chuongCua('giày thể thao') === '64', '64', chuongCua('giày thể thao'));
   check('bo-duoi-lac loa bluetooth không còn lưu huỳnh, gỗ, sợi', !/25|44|56|58|73/.test(chuongCua('loa bluetooth')) && /85/.test(chuongCua('loa bluetooth')), chuongCua('loa bluetooth'), chuongCua('loa bluetooth'));
   const gia = (ds) => boDuoiLac(ds.map(([hsCode, score, them]) => ({ hsCode, score, ...them }))).results.map((c) => c.hsCode.slice(0, 2)).join();
-  check('bo-duoi-lac máy chưa chắc thì giữ rộng', gia([['39249090', 300], ['73239310', 120], ['25030000', 53]]) === '39,73', 'chỉ bỏ dòng dưới 80', gia([['39249090', 300], ['73239310', 120], ['25030000', 53]]));
+  const chuaChac = [['39249090', 300], ...Array.from({ length: 9 }, (_, i) => [`732393${i}0`, 60]), ['25030000', 53], ['85167990', 90]];
+  check('bo-duoi-lac máy chưa chắc: mười dòng đầu ở lại dù điểm thấp, đuôi sau đó chỉ bỏ dòng dưới 80', [...new Set(gia(chuaChac).split(','))].join() === '39,73,85', '39,73,85', gia(chuaChac));
+  for (const [q, dung] of [['bạt che', '6306'], ['bép hàn', '8515']]) {
+    const con = [...new Set(boDuoiLac(timTheoHoSo(q, { gioiHan: 20 })).results.map((c) => c.hsCode.slice(0, 4)))];
+    check(`bo-duoi-lac nhóm đúng nằm trong mười dòng đầu mà điểm thấp: "${q}" vẫn còn nhóm ${dung}`, con.includes(dung), dung, con.join());
+  }
 const dauDS = [['64041190', 441], ['64032000', 260], ['64029990', 250], ['64011000', 245], ['64061090', 240], ['64052000', 239], ['64041910', 238], ['64035990', 237], ['64039990', 236], ['64019200', 235]];
   check('bo-duoi-lac máy đã chắc thì đuôi sau mười dòng chỉ giữ từ nửa điểm, dòng cùng chương, cùng nhóm với mười dòng đầu', gia([...dauDS, ['42022100', 230], ['85232983', 179], ['64062010', 90]]) === [...dauDS.map(() => '64'), '42', '64'].join(), 'bỏ 8523', gia([...dauDS, ['42022100', 230], ['85232983', 179], ['64062010', 90]]));
   for (const [q, dung] of [['Thạch rau câu vị đào U', '2106'], ['Bộ hãm điện (brake) cẩu điện 2 tấn', '8431'], ['găng tay bảo hộ nitrile', '4015'], ['Thuốc kê đơn SIVKORT Sterile Suspension Injection', '3004']]) {
