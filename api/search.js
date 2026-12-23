@@ -6,7 +6,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 const { taxData } = require('../lib/data');
 const { mapSearchResult, laThamSoGon, mapSearchPayloadGon } = require('../lib/tax-mapper');
 const { detectQueryMaterials } = require('../lib/search-utils');
-const { filterLowConfidence, filterTradeAnchoredTail } = require('../lib/search-low-confidence');
+const { filterLowConfidence, boDuoiLac } = require('../lib/search-low-confidence');
 const { timTheoHoSo } = require('../lib/tim-theo-ho-so');
 const { lookupAliases } = require('../lib/hs-aliases');
 const { lookupTradeTerms } = require('../lib/trade-synonyms');
@@ -208,7 +208,7 @@ module.exports = async function handler(req, res) {
   // #326: điểm khớp quá thấp → sai miền (vd "trạm sạc" → chất tẩy rửa). Lọc sớm
   // trước mọi nhánh phụ (chapter98, alias, trade) — các lớp đó cũng có thể bơm
   // vào kết quả dù top đã thấp, gây nhiễu cờ lowConfidence.
-  const lowConf = filterLowConfidence(rawCandidates);
+  const lowConf = filterLowConfidence(rawCandidates, q);
   if (lowConf.lowConfidence) {
     appendAccess({
       route: '/api/search',
@@ -227,14 +227,12 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(gon ? mapSearchPayloadGon(lowPayload) : lowPayload);
   }
   const tatLocDuoiNhieu = req.query.tatLocDuoiNhieu === '1' || req.query.tatLocDuoiNhieu === 'true';
+  // Bỏ Chương 98 trước, kẻo điểm của dòng sắp bị bỏ lại quyết định dòng nào là đuôi.
+  const ch98 = filterChapter98(lowConf.results, { query: q, include: giuChuong98 });
   const tailFiltered = tatLocDuoiNhieu
-    ? { results: lowConf.results, removed: 0 }
-    : filterTradeAnchoredTail(lowConf.results, { tradeMatches: rawCandidates.tradeTermMatches || [] });
-  const ch98 = filterChapter98(tailFiltered.results, {
-    query: q,
-    include: giuChuong98,
-  });
-  const candidates = ch98.items;
+    ? { results: ch98.items, removed: 0 }
+    : boDuoiLac(ch98.items, { tradeMatches: rawCandidates.tradeTermMatches || [] });
+  const candidates = tailFiltered.results;
   appendAccess({
     route: '/api/search',
     ms: Date.now() - started,
@@ -416,7 +414,7 @@ module.exports = async function handler(req, res) {
       ? {
           lowScoreTailFiltered: {
             removed: tailFiltered.removed,
-            hint: 'Thêm &tatLocDuoiNhieu=1 để xem cả kết quả đuôi điểm thấp ngoài chương từ điển.',
+            hint: 'Thêm &tatLocDuoiNhieu=1 để xem cả các dòng điểm thấp khác chương.',
           },
         }
       : {}),
