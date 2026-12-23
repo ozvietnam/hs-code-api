@@ -59,6 +59,7 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
 // Từng loại dữ kiện quyết mã, và ca ngược: khách đã nói, hoặc giả định chỉ là điều thường thấy, thì không hỏi.
 {
   const { duKienChuaNoi } = require('../lib/tri-thuc/du-kien-lo.js');
+  const { chu: chuBieu } = require('../lib/tri-thuc/ghim-toa-do.js');
   for (const [ten, cau, ma, giaDinh, hoi] of [
     ['chất liệu, tên chỉ nói lớp chung', 'Màng nhựa chống dính', '39206299', ['chất liệu: Nhựa PET'], true],
     ['chất liệu gồm toàn chữ chung', 'Cài áo', '71171920', ['chất liệu: Hợp kim kim loại'], true],
@@ -100,8 +101,15 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
     ['khách nói ngược điều kiện: chưa lắp ráp', 'Còi xe máy điện, chưa lắp ráp', '85123010', [], true],
     ['khách nói ngược điều kiện: có ren', 'Chốt sắt có ren', '73182400', [], true],
     ['dòng kể nhiều món, khách gọi đúng một món', 'Bàn chải đánh răng trẻ em', '96032100', [], false],
+    ['giả định là chữ dòng cha của chính đường tới mã', 'Bàn chải đánh răng trẻ em', '96032100', [chuBieu('bieu:96032')], false],
+    ['khách nói ngược vế đứng sau chữ "và"', 'Ống khoan bằng thép không gỉ, có ren ở đầu ống', '73042210', [], true],
+    ['khách nói ngược vế đứng sau ngoặc tuỳ chọn', 'Hợp chất đã ngưng tụ thêm', '29342000', [], true],
+    ['nhóm kể nhiều vật liệu trong ngoặc: xơ carbon', 'Sợi carbon', '68151100', [], false],
     ['polycarbonat là plastic', 'Tấm nhựa PC (polycarbonate) dày 3mm trong suốt', '39206110', [], false],
   ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
+  // Đi trọn đường thật, không chỉ gọi hàm lẻ: giả định do cửa vào tự đưa có thể là chữ của dòng cha.
+  { const { diBacPhanLoai } = require('../lib/tri-thuc/bo-di-bac.js'); const b = await diBacPhanLoai({ tenHang: 'Bàn chải đánh răng trẻ em' }, { kemRuiRo: false });
+    ca('đường thật: "Bàn chải đánh răng trẻ em" chốt 96032100, không hỏi máy chủ', b.trangThai === 'CHOT' && b.maChot === '96032100', JSON.stringify([b.trangThai, b.maChot, b.cauHoi])); }
   // Điều không hỏi thì phải nói ra: mọi dòng cùng cấp mà mã ngầm loại đều nằm trong lời hướng dẫn, không điều nào bị bỏ qua im lặng.
   const { giaDinhTuBieu } = require('../lib/tri-thuc/du-kien-lo.js');
   for (const [cau, ma, dong] of [['Khay giấy đựng thực phẩm', '48236900', /Từ tre/], ['Ghế nhựa', '94018000', /Ghế dùng cho phương tiện bay/], ['Micro không dây', '85181019', /dải tần số/], ['Đèn LED chiếu sáng ngoài trời dạng dây', '94054260', /Đèn pha/], ['Cánh quạt ly tâm lồng sóc', '84149029', /máy thổi khí/i], ['Thẻ nhớ microSD 128GB Class10 UHS-I', '85235119', /máy vi tính/]]) {
