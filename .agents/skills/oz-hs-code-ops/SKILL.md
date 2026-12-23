@@ -134,9 +134,3 @@ When a static data PR (such as adding `data/thuc-the/<ch>.jsonl`) breaks an exis
 1. **Never flip an expectation from actionable guidance (`hoiKhach` or `ketLuan`) to a silent dead-end (`!ketLuan && !hoiKhach`)** just because current ranking code in `lib/` lets a newly added guidance entity outrank the question — that hides a real customer regression (leaving the user unguided on missing material/attributes).
 2. **Keep the original customer-facing expectation intact** and record the temporary ranking/engine blind spot under `KHOANG TRONG DA BIET` (matching the `4b-4` pattern in `scripts/test-tri-thuc-thuc-the.mjs`) with the exact root cause in `lib/`, so the `lib/` fix goes in its own `qt-duyet` PR.
 3. Both author and `oz-pr-auditor` must verify **customer-behavior direction** on every modified assertion — not merely assertion count (`N -> N+1`).
-
-## 8. Precedents Endpoint Regression Gate
-
-Whenever modifying the `resource=precedents` branch in `api/dataset.js` or `lib/precedent-*.js`:
-1. Run the full precedent regression set locally before pushing: `node scripts/test-precedent-tien-to.mjs`, `node scripts/test-precedent-cross-source.mjs`, `node scripts/test-precedent-gan-ket-qua.mjs`, `node scripts/test-precedent-nguong.mjs`, and `node scripts/test-precedent-search.mjs`.
-2. When deduplicating `TB-TCHQ` records by notice number (`tbTchqNumber`), **always include the issuance year (`issuedDate` / `year`) in the dedupe key** because Vietnam Customs resets notice numbering each calendar year (for example, `38249999` has distinct `1981/TB-TCHQ` rulings in `2019` and `2020`). Preserve a `?raw=1` opt-out for raw-store auditing.

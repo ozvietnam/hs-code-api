@@ -761,6 +761,12 @@ try {
         && suyDienTinhTrangMayQuaSuDungTuTen('Hydraulic press second-hand') === 'used'
         && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền đá mới chưa qua sử dụng') === null
         && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền không phải đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy mới hoàn toàn thay máy đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy mới 100\u0025 thay thế máy đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy mới 100') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('may moi 100 thay may da qua su dung') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền hàng mới nguyên kiện') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('may nghien hang moi da qua su dung') === null
         && suyDienTinhTrangMayQuaSuDungTuTen('củ sạc điện thoại 5V') === null
         && suyDienTinhTrangMayQuaSuDungTuTen('dụng cụ cầm tay bằng thép') === null
         && suyDienTinhTrangMayQuaSuDungTuTen('đá qua xử lý nhiệt') === null,
@@ -791,6 +797,55 @@ try {
         && rExplicitNewWins.usedMachineryPolicy?.condition === 'new'
         && rExplicitNewWins.usedMachineryPolicy?.applicable === false,
       { fbPolicyLevel: rFb3067.policyLevel, fbDocs: rFb3067.vanBanQuanLy, ch73: rCh73Used.usedMachineryPolicy },
+    );
+
+    const r8414ByName = buildTaxLookup('84145199', { name: 'quat cong nghiep da qua su dung' });
+    const r8414ByCond = buildTaxLookup('84145199', { condition: 'used' });
+    const r8501ByName = buildTaxLookup('85013170', { name: 'may nghien da qua su dung' });
+    const r8501ByCond = buildTaxLookup('85013170', { condition: 'used' });
+    const r8414RulesName = (r8414ByName.policyLines || []).map((l) => l.rule);
+    const r8414RulesCond = (r8414ByCond.policyLines || []).map((l) => l.rule);
+    const r8501RulesName = (r8501ByName.policyLines || []).map((l) => l.rule);
+    const r8501RulesCond = (r8501ByCond.policyLines || []).map((l) => l.rule);
+    check(
+      '#3067 mục 5 (P1): 84145199 và 85013170 suy diễn từ name không dấu giữ đúng thứ tự policyLines như condition=used',
+      JSON.stringify(r8414RulesName) === JSON.stringify(r8414RulesCond)
+        && JSON.stringify(r8501RulesName) === JSON.stringify(r8501RulesCond)
+        && r8414ByName.policyLevel === r8414ByCond.policyLevel
+        && r8501ByName.policyLevel === r8501ByCond.policyLevel,
+      { r8414RulesName, r8414RulesCond, r8501RulesName, r8501RulesCond },
+    );
+
+    const { taxData: allTaxFor8485 } = require('../lib/data.js');
+    const codes8485 = Object.keys(allTaxFor8485).filter((k) => /^(84|85)/.test(k)).sort();
+    const orderMismatch8485 = [];
+    for (const hs of codes8485) {
+      const byName = buildTaxLookup(hs, { name: 'da qua su dung' });
+      const byCond = buildTaxLookup(hs, { condition: 'used' });
+      const aRules = (byName.policyLines || []).map((l) => l.rule);
+      const bRules = (byCond.policyLines || []).map((l) => l.rule);
+      if (JSON.stringify(aRules) !== JSON.stringify(bRules)) {
+        orderMismatch8485.push({ hs, aRules, bRules });
+      }
+    }
+    check(
+      `#3067 mục 5 (P1): quét ${codes8485.length} mã Ch.84/85 — 0 sai lệch thứ tự policyLines giữa name "da qua su dung" và condition=used`,
+      codes8485.length === 2212 && orderMismatch8485.length === 0,
+      { total: codes8485.length, mismatch: orderMismatch8485.length, sample: orderMismatch8485.slice(0, 3) },
+    );
+
+    const rCh84SubPlain = buildTaxLookup('847420', { origin: 'CN' });
+    const rCh84SubUsed = buildTaxLookup('847420', { origin: 'CN', name: 'may nghien da qua su dung' });
+    const rCh84SubCond = buildTaxLookup('847420', { origin: 'CN', condition: 'used' });
+    const rCh01Plain = buildTaxLookup('01012100', { origin: 'CN' });
+    const rCh01Used = buildTaxLookup('01012100', { origin: 'CN', name: 'da qua su dung' });
+    check(
+      '#3067 mục 5: phân nhóm 6 số Ch.84 đồng bộ dòng con khi suy diễn máy cũ, và mã ngoài Ch.84/85 giữ nguyên byte-exact',
+      rCh84SubPlain.usedMachineryPolicy === undefined
+        && rCh84SubUsed.usedMachineryPolicy?.applicable === true
+        && JSON.stringify(rCh84SubUsed.relatedHsCodes?.map((r) => [r.hsCode, r.policyLevel])) === JSON.stringify(rCh84SubCond.relatedHsCodes?.map((r) => [r.hsCode, r.policyLevel]))
+        && JSON.stringify(rCh01Used) === JSON.stringify(rCh01Plain),
+      { subUsed: rCh84SubUsed.usedMachineryPolicy?.applicable },
     );
 
     // #3226: /api/policy-procedures hỗ trợ ?gon=1|compact=1 và bảo toàn byte-identical khi tắt
