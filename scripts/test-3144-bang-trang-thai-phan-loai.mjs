@@ -92,6 +92,26 @@ const llmTier = require('../lib/llm-tier.js');
     && quy({ top: { hs: '64041190', conditions: [{ fact: 'mũ bằng vải dệt', status: 'MET' }] } }) === true);
   check('1g3. Chuyên viên xem, lượt thiếu AI, động cơ hỏng: không gắn duDuKien',
     [{ nextAction: { type: 'HUMAN_REVIEW' } }, { degraded: true }, { engineError: true }].every((t) => quy(t) === undefined));
+  check('1g4. Bảng đã chốt mà chuyển chuyên viên: cũng không gắn duDuKien',
+    !('duDuKien' in quyDoiTrangThaiPhanLoai({ status: 'RESOLVED_BY_TABLE', top: { hs: '64041190', confidence: 90 }, nextAction: { type: 'HUMAN_REVIEW' } })));
+  {
+    // Cờ xem lại bật SAU khi trạng thái đã đóng gói (cửa đối chiếu ra mã khác, mã nhà cung cấp khác nhóm, tự soát): phải kéo ô "đủ" xuống theo.
+    const { mergeSecondOpinion } = require('../lib/classify.js');
+    const goc = (hs) => ({ status: 'REVIEW', results: [{ hs, hsLevel: 8, confidence: 90, reason: 'x', source: 'classify' }], missing: [], review: { needed: false, reasons: [] }, nextAction: { type: 'USER_CONFIRM', optionsHs: [hs], duDuKien: true } });
+    const hai = (hs) => ({ suggestions: [{ hs, hsCode: hs, confidence: 75, reason: 'y' }] });
+    for (const [a, b, ten] of [['22021030', '21069090', 'khác nhóm'], ['22021090', '22021030', 'cùng nhóm']]) {
+      const g = goc(a);
+      const r = mergeSecondOpinion(g, hai(b), 'nước ngọt');
+      check(`1g5. Cửa đối chiếu ra mã ${ten}: đã xem lại thì không báo đủ`, r.review?.needed === true && r.nextAction.duDuKien === false && g.nextAction.duDuKien === true, { review: r.review, nextAction: r.nextAction });
+    }
+    const { batCoXemLai } = require('../lib/bang-trang-thai-phan-loai.js');
+    const r = batCoXemLai({ ...goc('22021030'), review: { needed: false, reasons: ['lý do trước'] } }, ['lý do sau']);
+    check('1g6. Bật cờ xem lại giữ lý do cũ, không bịa ô "đủ" khi chưa có', r.review.reasons.join('|') === 'lý do trước|lý do sau' && r.nextAction.duDuKien === false && !('duDuKien' in batCoXemLai({ nextAction: { type: 'ASK_USER' } }, ['x']).nextAction), r);
+    const { locCauHoi } = require('../lib/facts-khach.js');
+    const loc = (review) => locCauHoi({ ...goc('22021030'), review, missing: [{ key: 'coGa', questionVi: 'Có ga không?' }], nextAction: { type: 'USER_CONFIRM', duDuKien: false } }, { facts: [{ key: 'coGa', labelVi: 'Có ga', valueVi: 'có' }] });
+    check('1g7. Khách đã trả lời hết câu còn thiếu: tính lại thành đủ; còn cờ xem lại thì vẫn chưa đủ',
+      loc({ needed: false, reasons: [] }).missing.length === 0 && loc({ needed: false, reasons: [] }).nextAction.duDuKien === true && loc({ needed: true, reasons: ['x'] }).nextAction.duDuKien === false, loc({ needed: false, reasons: [] }));
+  }
   check('1h. Ca đang HỎI, chuyên gia, không ra mã: không gắn duDuKien',
     ['NEED_FACTS', 'NEEDS_EXPERT', 'NO_CANDIDATES'].every((s) => !('duDuKien' in goi(quyDoiTrangThaiPhanLoai({ status: s }), s).nextAction)));
   const gonRa = mapClassifyPayloadGon({ ...goi(giay, 'REVIEW'), results: [], missing: ['Cần xác nhận: x'] });
