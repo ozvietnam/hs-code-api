@@ -37,11 +37,13 @@
     { "nguon": "khong-co-kieu-nay", "trich": "", "lop": "KHONG_RO", "suyTu": null }
   ],
   "the": [
-    { "nhom": "0303", "netCoTrongLoiVan": { "cheBien": ["đông lạnh"], "dang": ["phi-lê"] }, "bacSomNhat": { "cheBien": 4 }, "netKhongDung": ["congDung", "lamViec"] },
+    { "nhom": "0303", "netCoTrongLoiVan": { "cheBien": ["đông lạnh"], "dang": ["phi-lê"] }, "bacSomNhat": { "cheBien": 4 }, "netChuaThay": ["congDung", "lamViec"] },
     { "nhom": "7208", "netCoTrongLoiVan": { "cheBien": ["cán nóng"], "chatLieu": ["không hợp kim"] }, "bacSomNhat": { "cheBien": 4, "dang": 4 }, "trucCoDieuKien": ["dang.kichThuoc", "chatLieu.thanhPhanHamLuong"] },
-    { "nhom": "8517", "trucCoDieuKien": ["congDung.dungCho"], "netKhongDung": ["cheBien"] },
+    { "nhom": "8517", "trucCoDieuKien": ["congDung.dungCho"], "netChuaThay": ["cheBien"] },
     { "nhom": "8419", "netKhongCoCum": { "cheBien": ["làm khô", "thanh trùng", "chưng cất"] }, "viSao": "máy làm khô: chữ làm khô tả việc máy làm, không tả món hàng" },
     { "nhom": "2304", "netKhongCoCum": { "cheBien": ["khô"] }, "viSao": "khô dầu là tên hàng, không phải hàng đã làm khô" },
-    { "nhom": "3004", "netCoTrongLoiVan": { "dang": ["đóng gói để bán lẻ"], "congDung": ["phòng bệnh"] } }
+    { "nhom": "3004", "netCoTrongLoiVan": { "dang": ["đóng gói để bán lẻ"], "congDung": ["phòng bệnh"] } },
+    { "nhom": "2523", "netKhongDuocGhiKhongDung": ["cheBien"], "viSao": "ca ngược: tên nhóm có chữ đã hoặc chưa pha màu nhưng máy chưa nhận ra cụm đó; thẻ không được ghi nét chế biến là không dùng" },
+    { "nhom": "4407", "netKhongDuocGhiKhongDung": ["chatLieu"], "viSao": "ca ngược: biểu chia phân nhóm theo loại cây (44071200 linh sam, vân sam; 44071400 Độc cần) nhưng sổ tay hỏi bằng tên loại; thẻ không được ghi nét chất liệu là không dùng" }
   ]
 }
