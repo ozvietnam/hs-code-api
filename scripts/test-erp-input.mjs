@@ -180,5 +180,15 @@ check('suggest: mâu thuẫn có/không → NEEDS_EXPERT/FEATURE_CONFLICT', r8.s
 check('suggest: có cảnh báo feature-polarity-conflict', (r8.antiPatternWarnings || []).some((w) => w.id === 'feature-polarity-conflict'));
 check('suggest: kết quả mâu thuẫn không bị cache', !(await suggest(polDesc)).cached);
 
+// Dòng ngược lời khách (#3228): khách khẳng định thì chỉ báo người xem, giữ nguyên thứ tự mã; khách phủ định rõ mới đưa đúng mã đối ứng lên đầu.
+for (const [cau, vao, ra] of [
+  ['Bình lọc nước gia đình hoạt động bằng điện 220V', ['84212123', '84212122'], ['84212123', '84212122']],
+  ['Bộ lọc nước máy và thiết bị lọc nước gia đình không hoạt động bằng điện, hoạt động bằng áp lực nước', ['84212122', '84212123'], ['84212123', '84212122']],
+]) {
+  rerankReply = { suggestions: vao.map((hsCode, i) => ({ hsCode, confidence: 85 - 30 * i, reasoning: 'Theo mô tả.', gir: null })) };
+  const r = await suggest(cau); const ma = (r.suggestions || []).map((s) => s.hsCode);
+  check(`suggest: "${cau}" ra thứ tự ${ra.join(', ')} và có cảnh báo`, ma.join() === ra.join() && r.status === 'NEEDS_EXPERT' && (r.antiPatternWarnings || []).some((w) => w.id === 'feature-polarity-conflict'), JSON.stringify([ma, r.status]));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
