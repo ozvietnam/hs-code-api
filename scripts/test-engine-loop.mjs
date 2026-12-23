@@ -389,6 +389,12 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
     const ro = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
     check(`dòng ngược lời khách: thông số dạng ${JSON.stringify(specs)} cũng được đọc`, ro.results[0]?.hs === '26011190', JSON.stringify([ro.status, ro.results.map((x) => x.hs)]));
   }
+  // Mã AI chọn đang ĐÚNG và khách ghi đúng như vậy ở thông số: không được lật.
+  for (const them of [{ specs: [{ ten: 'Nung kết', giaTri: false }] }, { specs: { 'Nung kết': false } }, { specs: ['Nung kết: không rõ'] }, { facts: [{ attribute: 'sintered', labelVi: 'Nung kết', valueVi: 'không' }] }]) {
+    const R2_DUNG = { ...R2_QUANG, hs: '26011190', basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]], alternatives: [] };
+    const rg = await run({ tenHang: 'Quặng sắt, khoáng Goethite', ...them }, [R1_QUANG, R2_DUNG, R2_DUNG, R2_DUNG]);
+    check(`dòng ngược lời khách: mã đúng 26011190 giữ nguyên với ${JSON.stringify(them)}`, rg.results[0]?.hs === '26011190', JSON.stringify([rg.status, rg.results.map((x) => x.hs)]));
+  }
   // AI hỏi "có dùng điện hay quay tay" trong khi khách đã ghi quay tay: đổi dòng, không hỏi lại, tin cậy vẫn không quá 60 sau mọi bước cộng điểm.
   const LOC = { tenHang: 'Bình lọc nước gia đình 1.000 lít/giờ quay tay' };
   const R1_LOC = { product: { nameVi: 'bình lọc nước', nameEn: 'water filter', nameZh: '', purpose: 'lọc nước', mechanism: 'lọc', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8421', subheading6: '842121', why: 'máy lọc nước', confidence: 90 }], verify: { searchVi: ['bình lọc nước'], codes8: ['84212122'], micQuery: null, unknowns: [] } };

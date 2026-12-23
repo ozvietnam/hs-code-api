@@ -17,14 +17,13 @@ check(`tờ khai thật: mã ĐÚNG không bị "trừ X" bắt nhầm (${fp.len
 const { dongNguocLoiKhach } = require('../lib/dong-nguoc-loi-khach');
 for (const [ma, cau, sang] of [
   ['26011290', 'Quặng sắt chưa qua nung kết có thành phần chính là khoáng Goethite, cỡ hạt không quá 15 cm', '26011190'],
-  ['26011190', 'Quặng sắt đã nung kết dạng viên', '26011290'],
+  ['26011290', 'Quặng sắt chưa nung kết - có phải kiểm dịch không?', '26011190'],
+  ['26011290', 'Chưa nung kết (chứng từ từ TQ?)', '26011190'],
+  ['26011290', 'Quặng sắt chưa tuyển chưa nung kết, giao 1.000 tấn', '26011190'],
   ['84212122', 'Bình lọc nước 1.000 lít/giờ quay tay', '84212123'],
   ['84212122', 'Bình lọc nước ko dùng điện', '84212123'],
   ['26011290', 'Quặng sắt không phải loại đã nung kết', '26011190'],
-  ['94029013', 'Bàn mổ chạy điện 220V', '94029012'],
-  ['94029013', 'Bàn mổ chạy bằng điện', '94029012'],
   ['26011290', 'Quặng sắt. Nung kết: không', '26011190'],
-  ['26011190', 'Quặng sắt. Nung kết: có', '26011290'],
   ['26011290', 'Quặng sắt đã nghiền chưa nung kết', '26011190'],
   ['69072123', 'Gạch chưa qua tráng men', '69072121'],
 ]) {
@@ -80,6 +79,25 @@ for (const [ma, cau, vi] of [
   ['26011190', 'Quặng sắt không hẳn đã nung kết', 'không hẳn'],
   ['26011190', 'Quặng sắt thay vì đã nung kết', 'thay vì'],
 ]) check(`dòng ngược lời khách, im lặng khi ${vi}`, dongNguocLoiKhach(ma, cau) === null, JSON.stringify(dongNguocLoiKhach(ma, cau)));
+// Khách KHẲNG ĐỊNH điều trái với dòng: báo người xem, không tự đổi mã (đổi nhầm một mã đang đúng nặng hơn bỏ sót).
+for (const [ma, cau] of [['26011190', 'Quặng sắt đã nung kết dạng viên'], ['26011190', 'Quặng sắt. Nung kết: có'], ['94029013', 'Bàn mổ chạy điện 220V'], ['94029013', 'Bàn mổ chạy bằng điện']]) {
+  const k = dongNguocLoiKhach(ma, cau); check(`dòng ngược lời khách, khách khẳng định "${cau}": báo, không đổi mã`, k && k.sang === null && /Khách nói rõ/.test(k.reasonVi), JSON.stringify(k));
+}
+// Còn ngờ, còn điều kiện, hỏi đuôi, tên trường đứng trơ: im lặng (mac-agy vòng 4).
+for (const [ma, ds] of [['26011190', ['Quặng sắt chưa chắc chắn đã nung kết', 'Quặng sắt không rõ đã nung kết', 'Quặng sắt không biết đã nung kết', 'Quặng sắt có vẻ đã nung kết', 'Quặng sắt nghi ngờ đã nung kết', 'Quặng sắt có lẽ đã nung kết',
+  'Quặng sắt nếu đã nung kết', 'Quặng sắt khi đã nung kết', 'Quặng sắt đã nung kết, đúng không?', 'Nung kết: không rõ', 'Nung kết: ?', 'Quặng sắt nung kết']],
+['26011290', ['Quặng sắt có thể chưa nung kết', 'Quặng sắt nếu chưa nung kết', 'Quặng sắt không phải chưa nung kết', 'Quặng sắt chưa nung kết, đúng không?', 'Hình như chưa nung kết']],
+['84249023', ['Đầu vòi phun bằng nhựa (không hoạt động bằng điện) dùng cho súng phun sơn chạy điện 220V']]]) for (const cau of ds) check(`dòng ngược lời khách, im lặng khi chưa chắc: "${cau}"`, dongNguocLoiKhach(ma, cau) === null, JSON.stringify(dongNguocLoiKhach(ma, cau)));
+check('"Bộ phận trao đổi nhiệt" là cả thiết bị, không phải dòng phụ tùng', dongNguocLoiKhach('84195091', 'Bộ trao đổi nhiệt, không dùng điện')?.sang === '84195092');
+{
+  // Thông số gửi kiểu nào cũng phải giữ được chữ "không": rơi mất là hiểu ngược.
+  const { loiKhachTrongHoSo } = require('../lib/dong-nguoc-loi-khach');
+  for (const them of [{ specs: [{ ten: 'Nung kết', giaTri: false }] }, { specs: { 'Nung kết': false } }, { specs: [{ id: '7', stt: '1', ten: 'Nung kết', giaTri: 'không' }] }, { specs: [{ label: 'Nung kết', note: 'mẫu mới', value: 'không' }] },
+    { specs: [{ loai: 'kỹ thuật', ten: 'Nung kết', giaTri: 'không' }] }, { specs: [{ ten: 'Nung kết', giaTri: 'không', ghiChu: null }] }, { facts: [{ attribute: 'sintered', labelVi: 'Nung kết', valueVi: 'không' }] }, { specs: ['Nung kết: không'] }]) {
+    const chu = loiKhachTrongHoSo({ tenHang: 'Quặng sắt', ...them });
+    check(`thông số ${JSON.stringify(them)}: mã đúng giữ nguyên, mã ngược đổi đúng`, dongNguocLoiKhach('26011190', chu) === null && dongNguocLoiKhach('26011290', chu)?.sang === '26011190', chu);
+  }
+}
 // Hai thuộc tính ghép trong một nhóm: không được đổi sang mã trái thuộc tính còn lại.
 for (const [ma, cau, sai] of [
   ['09011290', 'Cà phê đã rang, đã khử chất caffeine', '09012119'],
@@ -107,6 +125,7 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
   const { cungChuyen } = require('../lib/dong-nguoc-loi-khach'); const DIEN = ['hoạt', 'động', 'bằng', 'điện'];
   for (const cau of ['Nguồn cấp điện của máy là gì?', 'Máy có dùng điện hay quay tay?', 'Máy chạy bằng điện hay bằng tay?']) check(`câu hỏi cùng chuyện dùng điện: "${cau}"`, cungChuyen(DIEN, cau));
   for (const cau of ['Điện trở cách điện bao nhiêu?', 'Dung tích bao nhiêu lít?']) check(`câu hỏi chuyện khác: "${cau}"`, !cungChuyen(DIEN, cau));
+  for (const [loi, cau, mong] of [[['no'], 'Hàm lượng ethanol bao nhiêu?', false], [['no'], 'Vỏ bằng thép inox không?', false], [['ren'], 'Chất liệu styrene hay polypropylene?', false], [['nhân'], 'Có chứa hạnh nhân không?', false], [['phủ'], 'Lớp phủ màu gì?', false], [['ren'], 'Bu lông có ren không?', true]]) check(`câu hỏi "${cau}" ${mong ? 'cùng' : 'khác'} chuyện "${loi}"`, cungChuyen(loi, cau) === mong);
 }
 for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ', 'nung kết: không ', 'a: ', 'nung kết? ']) {
   const t0 = Date.now(); dongNguocLoiKhach('26011290', w.repeat(40000)); dongNguocLoiKhach('84212122', w.repeat(40000));
