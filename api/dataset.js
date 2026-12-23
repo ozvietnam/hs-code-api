@@ -6,6 +6,7 @@ const { buildAdminOverview } = require('../lib/admin-overview');
 const { getDocByCode, listDocs } = require('../lib/legal-docs');
 const { legalDocsInfo } = require('../lib/data-freshness');
 const { searchPrecedents, findBySoHieu, NGUONG_KHOP_TIEN_LE } = require('../lib/precedent-search');
+const { timTienLeBiThayTheoMa } = require('../lib/tien-le-thay-the');
 const { searchOzByHs, searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { listMinistries, getMinistriesByChapter } = require('../lib/ministries');
 const { detectMaterials, listTaxonomySummary } = require('../lib/material-taxonomy');
@@ -305,11 +306,89 @@ function timTienLeTheoMoTaMoRong(searchText, { hs = null } = {}) {
   };
 }
 
+const RE_MO_TA_CAT_KHUC = /^-\s*(?:Thành phần|Cơ chế|Công dụng)/iu;
+
+function chuanSoTb(v) {
+  return String(v || '').trim().replace(/\s+/g, '').toUpperCase();
+}
+
+function diemBanGhiTienLe(it) {
+  const ten = String(it?.productName || '').trim();
+  let diem = 0;
+  if (ten && !RE_MO_TA_CAT_KHUC.test(ten)) diem += 1000;
+  if (it?.girRule) diem += 100;
+  if (it?.issuedDate) diem += 10;
+  diem += Math.min(9, Math.floor((ten.length + String(it?.technicalSpec || '').length) / 200));
+  return diem;
+}
+
+function namBanHanhTienLe(it) {
+  const m = String(it?.issuedDate || '').trim().match(/^(\d{4})/);
+  if (m) return m[1];
+  const y = Number(it?.year);
+  return Number.isInteger(y) && y >= 1990 && y <= 2100 ? String(y) : '';
+}
+
+/**
+ * #2791 Mục 3c: Khử trùng bản ghi tiền lệ có cùng số hiệu `tbTchqNumber` và cùng năm ban hành
+ * (`issuedDate` / `year`) khi trả qua endpoint `/api/precedents`, vì số hiệu TB-TCHQ đánh lại mỗi năm
+ * (ví dụ `38249999` có hai văn bản `1981/TB-TCHQ` khác nhau năm 2019 và 2020). Ưu tiên giữ bản ghi
+ * có mô tả đầy đủ hơn (tránh giữ đoạn cắt khúc `- Thành phần...`) mà không biến đổi kho gốc.
+ */
+function khuTrungTienLeTheoSoHieu(list, { theoTuMa = false } = {}) {
+  const arr = Array.isArray(list) ? list : [];
+  if (arr.length <= 1) return arr;
+  const viTriTheoKhoa = new Map();
+  const viTriKhongNam = new Map();
+  const viTriMacDinhTheoBase = new Map();
+  const kq = [];
+  const capNhat = (cu, it, diemMoi) => {
+    if (diemMoi > cu.diem) {
+      kq[cu.idx] = it;
+      cu.diem = diemMoi;
+    }
+  };
+  for (const it of arr) {
+    const tbNorm = chuanSoTb(it?.tbTchqNumber);
+    if (!tbNorm) {
+      kq.push(it);
+      continue;
+    }
+    const baseKey = theoTuMa ? `${String(it?.tuMa || '').replace(/\D/g, '')}|${tbNorm}` : tbNorm;
+    const nam = namBanHanhTienLe(it);
+    const diemMoi = diemBanGhiTienLe(it);
+    if (nam) {
+      const key = `${baseKey}|${nam}`;
+      if (viTriTheoKhoa.has(key)) {
+        capNhat(viTriTheoKhoa.get(key), it, diemMoi);
+      } else if (viTriKhongNam.has(baseKey)) {
+        const cu = viTriKhongNam.get(baseKey);
+        viTriKhongNam.delete(baseKey);
+        viTriTheoKhoa.set(key, cu);
+        capNhat(cu, it, diemMoi);
+      } else {
+        const entry = { idx: kq.length, diem: diemMoi };
+        viTriTheoKhoa.set(key, entry);
+        if (!viTriMacDinhTheoBase.has(baseKey)) viTriMacDinhTheoBase.set(baseKey, entry);
+        kq.push(it);
+      }
+    } else if (viTriMacDinhTheoBase.has(baseKey)) {
+      capNhat(viTriMacDinhTheoBase.get(baseKey), it, diemMoi);
+    } else {
+      const entry = { idx: kq.length, diem: diemMoi };
+      viTriKhongNam.set(baseKey, entry);
+      viTriMacDinhTheoBase.set(baseKey, entry);
+      kq.push(it);
+    }
+  }
+  return kq;
+}
+
 /**
  * #2794 Mục 3: Cảnh báo phân tán tiền lệ khác mã 8 số trong cùng phân nhóm 6 số.
  */
 function tomTatMaTienLe8So(hs8) {
-  const ds = Array.isArray(precedentsData[hs8]) ? precedentsData[hs8] : [];
+  const ds = khuTrungTienLeTheoSoHieu(Array.isArray(precedentsData[hs8]) ? precedentsData[hs8] : []);
   return {
     hsCode: hs8,
     tenVi: taxData[hs8]?.vn || null,
@@ -592,9 +671,43 @@ module.exports = async function handler(req, res) {
       // tiền tố, không đụng normalizeHs dùng chung. found:false trả 200 (thống nhất đường q=;
       // gateway đọc body qua trangThaiHopLe nên 404 cũ cũng chỉ là found:false).
       const hsRaw = String(hs).replace(/\D/g, '');
+      const giuBanTho = /^(1|true)$/i.test(String(req.query?.raw || '').trim());
+      const khoiThayThe = (maTra) => {
+        const dsThay = timTienLeBiThayTheoMa(maTra);
+        if (!dsThay.length) return {};
+        const tienLeBiThayThe = dsThay.map((m) => ({
+          soHieuCu: m.cu.soHieu,
+          ngayCu: m.cu.ngay,
+          maCu: m.cu.ma,
+          soHieuMoi: m.moi.soHieu,
+          ngayMoi: m.moi.ngay,
+          maMoi: m.moi.ma,
+          canCu: m.canCu,
+        }));
+        const coTraiChieu = tienLeBiThayThe.some((x) => Boolean(x.maMoi) && x.maMoi !== x.maCu);
+        const moTa = tienLeBiThayThe
+          .map((x) => {
+            const cuLabel = `${x.soHieuCu}${x.ngayCu ? ` (${x.ngayCu})` : ''}`;
+            const moiLabel = `${x.soHieuMoi}${x.ngayMoi ? ` (${x.ngayMoi})` : ''}`;
+            if (x.maMoi && x.maMoi !== x.maCu) {
+              return `${cuLabel} tại mã ${x.maCu} đã bị thay thế bởi ${moiLabel} sang mã ${x.maMoi}`;
+            }
+            if (x.maMoi && x.maMoi === x.maCu) {
+              return `${cuLabel} đã bị sửa đổi, thay thế bởi ${moiLabel} (giữ nguyên mã ${x.maMoi})`;
+            }
+            return `${cuLabel} đã bị thay thế bởi ${moiLabel}`;
+          })
+          .join('; ');
+        return {
+          tienLeBiThayThe,
+          ...(coTraiChieu ? { coTienLeTraiChieu: true } : {}),
+          canhBaoThayTheVi: `Cảnh báo tiền lệ đã bị Hải quan sửa đổi/thay thế: ${moTa}. Không dùng văn bản cũ làm căn cứ ủng hộ.`,
+        };
+      };
       if (hsRaw.length === 4 || hsRaw.length === 6) {
         const matchedKeys = Object.keys(precedentsData).filter((k) => k.startsWith(hsRaw)).sort();
         const khacMa6 = hsRaw.length === 6 ? tongHopTienLeKhacMaCungPhanNhom(hsRaw, null) : null;
+        const thayThePfx = khoiThayThe(hsRaw);
         if (matchedKeys.length === 0) {
           return res.status(200).json({
             found: false,
@@ -602,9 +715,11 @@ module.exports = async function handler(req, res) {
             prefix: true,
             message: `No precedents under ${hsRaw}`,
             ...(hsRaw.length === 6 ? { coTienLeKhacMaCungPhanNhom: false } : {}),
+            ...thayThePfx,
           });
         }
-        const items = matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k })));
+        const itemsRaw = matchedKeys.flatMap((k) => precedentsData[k].map((it) => ({ ...it, tuMa: k })));
+        const items = giuBanTho ? itemsRaw : khuTrungTienLeTheoSoHieu(itemsRaw, { theoTuMa: true });
         return res.status(200).json({
           found: true,
           hsCode: hsRaw,
@@ -616,12 +731,15 @@ module.exports = async function handler(req, res) {
             coTienLeKhacMaCungPhanNhom: Boolean(khacMa6),
             ...(khacMa6 ? { tienLeKhacMaCungPhanNhom: khacMa6 } : {}),
           } : {}),
+          ...thayThePfx,
         });
       }
       const hsCode = normalizeHs(hs);
-      const items = precedentsData[hsCode] || [];
+      const itemsRaw8 = precedentsData[hsCode] || [];
+      const items = giuBanTho ? itemsRaw8 : khuTrungTienLeTheoSoHieu(itemsRaw8);
       const laMa8So = hsRaw.length === 8;
       const khacMa8 = laMa8So ? tongHopTienLeKhacMaCungPhanNhom(hsCode.slice(0, 6), hsCode) : null;
+      const thayThe8 = laMa8So ? khoiThayThe(hsCode) : {};
       if (items.length === 0) {
         const tienLeAnhEm = laMa8So ? timTienLeAnhEmCungTieuDe(hsCode) : null;
         return res.status(200).json({
@@ -634,6 +752,7 @@ module.exports = async function handler(req, res) {
             coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
             ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
           } : {}),
+          ...thayThe8,
         });
       }
       return res.status(200).json({
@@ -645,6 +764,7 @@ module.exports = async function handler(req, res) {
           coTienLeKhacMaCungPhanNhom: Boolean(khacMa8),
           ...(khacMa8 ? { tienLeKhacMaCungPhanNhom: khacMa8 } : {}),
         } : {}),
+        ...thayThe8,
       });
     }
 

@@ -311,7 +311,9 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
     antiPatternWarnings: baseWarnings,
     confusionHighAlert,
     altPrecedentUncontrasted,
+    missing: aOut.missing,
   });
+  if (qd.duDuKien !== undefined) aOut.nextAction = { ...aOut.nextAction, duDuKien: qd.duDuKien }; // #3233 S6: trường THÊM duy nhất
 
   if (aOut.dossier) {
     const dGoc = aOut.dossier;
