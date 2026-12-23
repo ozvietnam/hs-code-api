@@ -392,8 +392,8 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2067 (thuận · dừng 903033): sinh 2 câu PHAN_BIET_NHOM (90.30↔85.36 từ ch90.chuong và 90.30↔90.32 từ nhom9032.nhom) + câu CHON_DONG_8 (bieu-thue) có đủ canCu/nguon/trich (không rò DONG_8 lạc sản phẩm từ 90303320)',
       kq9030.nextAction?.canCuCauHoi === 'so-tay'
       && pb9030.length === 2
-      && pb9030.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch90.chuong' && /85\.36/.test(q.questionVi))
-      && pb9030.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom9032.nhom' && /90\.32/.test(q.questionVi))
+      && pb9030.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch90.chuong' && /8536/.test(q.key || q.khoa))
+      && pb9030.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom9032.nhom' && /9032/.test(q.key || q.khoa))
       && qs9030.some((q) => q.loai === 'CHON_DONG_8' && q.canCu === 'bieu-thue' && q.khoa === 'chon_dong_903033' && /tax\.90303310/.test(q.nguon || '') && Boolean(q.trich))
       && !qs9030.some((q) => q.loai === 'DONG_8'),
       JSON.stringify(qs9030));
@@ -415,8 +415,8 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2067 (thuận · dừng 853630): sinh 2 câu PHAN_BIET_NHOM (85.36↔90.30 từ phan85.phan và 85.36↔90.32 từ nhom9032.nhom)',
       kq8536.nextAction?.canCuCauHoi === 'so-tay'
       && pb8536.length === 2
-      && pb8536.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan85.phan' && /90\.30/.test(q.questionVi))
-      && pb8536.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom9032.nhom' && /90\.32/.test(q.questionVi)),
+      && pb8536.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan85.phan' && /9030/.test(q.key || q.khoa))
+      && pb8536.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom9032.nhom' && /9032/.test(q.key || q.khoa)),
       JSON.stringify(pb8536));
 
     const pbNguoc9030 = H.cauPhanBietNhom('9030', ['9030', '8536', '9032'], 'máy hiện sóng kỹ thuật số 100MHz 2 kênh');
@@ -463,7 +463,7 @@ for (const b of CA_BIEN_NGUON) {
       && pb8516.length === 1
       && pb8516[0].canCu === 'so-tay'
       && pb8516[0].nguon === 'nhom8516.nhom'
-      && /85\.33/.test(pb8516[0].questionVi)
+      && (pb8516[0].key || pb8516[0].khoa).includes('8533')
       && qs8516.some((q) => q.loai === 'DONG_8' && q.canCu === 'ranh-gioi-pn6'),
       JSON.stringify(qs8516));
 
@@ -486,7 +486,7 @@ for (const b of CA_BIEN_NGUON) {
       && pb8533.length === 1
       && pb8533[0].canCu === 'so-tay'
       && pb8533[0].nguon === 'nhom8533.nhom'
-      && /85\.16/.test(pb8533[0].questionVi)
+      && (pb8533[0].key || pb8533[0].khoa).includes('8516')
       && pbThanhNhiet.length === 1
       && pbThanhNhiet[0].nguon === 'nhom8533.nhom',
       JSON.stringify({ pb8533, pbThanhNhiet }));
@@ -535,7 +535,7 @@ for (const b of CA_BIEN_NGUON) {
       && pb8210.length === 1
       && pb8210[0].canCu === 'so-tay'
       && pb8210[0].nguon === 'nhom8210.nhom'
-      && /73\.23/.test(pb8210[0].questionVi),
+      && (pb8210[0].key || pb8210[0].khoa).includes('7323'),
       JSON.stringify(qs8210));
 
     const out7323 = {
@@ -556,7 +556,7 @@ for (const b of CA_BIEN_NGUON) {
       && pb7323.length === 1
       && pb7323[0].canCu === 'so-tay'
       && pb7323[0].nguon === 'nhom7323.nhom'
-      && /82\.10/.test(pb7323[0].questionVi),
+      && (pb7323[0].key || pb7323[0].khoa).includes('8210'),
       JSON.stringify(pb7323));
 
     const pbNguoc8210 = H.cauPhanBietNhom('8210', ['8210', '7323'], 'máy xay cà phê bằng tay có tay quay nặng 2 kg');
@@ -601,7 +601,7 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2122 (thuận · dừng 250840): sinh câu PHAN_BIET_NHOM (25.08↔38.24 từ ch25.chuong) có đủ canCu/nguon/trich',
       kq2508.nextAction?.canCuCauHoi === 'so-tay'
       && pb2508.length >= 1
-      && pb2508.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch25.chuong' && /38\.24/.test(q.questionVi)),
+      && pb2508.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch25.chuong' && /3824/.test(q.key || q.khoa)),
       JSON.stringify(qs2508));
 
     const out3824 = {
@@ -620,7 +620,7 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2122 (thuận · dừng 382499): sinh câu PHAN_BIET_NHOM (38.24↔25.08 từ ch38.chuong) có đủ canCu/nguon/trich',
       kq3824.nextAction?.canCuCauHoi === 'so-tay'
       && pb3824.length >= 1
-      && pb3824.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch38.chuong' && /25\.08/.test(q.questionVi)),
+      && pb3824.some((q) => q.canCu === 'so-tay' && q.nguon === 'ch38.chuong' && /2508/.test(q.key || q.khoa)),
       JSON.stringify(pb3824));
 
     const pbNguoc2508 = H.cauPhanBietNhom('2508', ['2508', '3824'], 'Bentonite nghiền dùng lọc dầu và tẩy dầu mỡ');
@@ -667,7 +667,7 @@ for (const b of CA_BIEN_NGUON) {
       && pb8518.length === 1
       && pb8518[0].canCu === 'so-tay'
       && pb8518[0].nguon === 'nhom8518.nhom'
-      && /85\.31/.test(pb8518[0].questionVi),
+      && (pb8518[0].key || pb8518[0].khoa).includes('8531'),
       JSON.stringify(qs8518));
 
     const out8531 = {
@@ -688,10 +688,10 @@ for (const b of CA_BIEN_NGUON) {
       kq8531.nextAction?.canCuCauHoi === 'so-tay'
       && pb8531.length === 1
       && pb8531[0].canCu === 'so-tay'
-      && (/85\.31/.test(pb8531[0].questionVi) || /85\.18/.test(pb8531[0].questionVi))
+      && ((pb8531[0].key || pb8531[0].khoa).includes('8531') || (pb8531[0].key || pb8531[0].khoa).includes('8518'))
       && pbLoa.length === 1
       && pbLoa[0].nguon === 'nhom8531.nhom'
-      && /85\.18/.test(pbLoa[0].questionVi),
+      && /8518/.test(pbLoa[0].key || pbLoa[0].khoa),
       JSON.stringify({ pb8531, pbLoa }));
 
     const ht = phanTichHoiTruoc4So({ moTa, ungVien: ['8531', '8518'] });
@@ -746,7 +746,7 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2132 (thuận · dừng 761699): sinh câu PHAN_BIET_NHOM (76.16↔84.66 từ phan76.phan) có đủ canCu/nguon/trich',
       kq7616.nextAction?.canCuCauHoi === 'so-tay'
       && pb7616.length >= 1
-      && pb7616.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan76.phan' && /84\.66/.test(q.questionVi)),
+      && pb7616.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan76.phan' && /8466/.test(q.key || q.khoa)),
       JSON.stringify(qs7616));
 
     const out8466 = {
@@ -765,7 +765,7 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2132 (thuận · dừng 846620): sinh câu PHAN_BIET_NHOM (84.66↔76.16 từ nhom8466.nhom) có đủ canCu/nguon/trich',
       kq8466.nextAction?.canCuCauHoi === 'so-tay'
       && pb8466.length >= 1
-      && pb8466.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom8466.nhom' && /76\.16/.test(q.questionVi)),
+      && pb8466.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom8466.nhom' && /7616/.test(q.key || q.khoa)),
       JSON.stringify(pb8466));
 
     const pbNguoc7616 = H.cauPhanBietNhom('7616', ['7616', '8466'], 'Đinh tán bằng nhôm dùng trong cơ khí');
@@ -811,7 +811,7 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2147 (thuận · dừng 560750): sinh câu PHAN_BIET_NHOM (56.07↔56.01 từ nhom5607.nhom) có đủ canCu/nguon/trich',
       kq5607.nextAction?.canCuCauHoi === 'so-tay'
       && pb5607.length >= 1
-      && pb5607.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom5607.nhom' && /56\.01/.test(q.questionVi)),
+      && pb5607.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom5607.nhom' && /5601/.test(q.key || q.khoa)),
       JSON.stringify(qs5607));
 
     const out5601 = {
@@ -830,7 +830,7 @@ for (const b of CA_BIEN_NGUON) {
     check('OZV-2147 (thuận · dừng 560122): sinh câu PHAN_BIET_NHOM (56.01↔56.07 từ nhom5601.nhom) có đủ canCu/nguon/trich',
       kq5601.nextAction?.canCuCauHoi === 'so-tay'
       && pb5601.length >= 1
-      && pb5601.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom5601.nhom' && /56\.07/.test(q.questionVi)),
+      && pb5601.some((q) => q.canCu === 'so-tay' && q.nguon === 'nhom5601.nhom' && /5607/.test(q.key || q.khoa)),
       JSON.stringify(pb5601));
 
     const ht = phanTichHoiTruoc4So({ moTa, ungVien: ['5607', '5601'] });

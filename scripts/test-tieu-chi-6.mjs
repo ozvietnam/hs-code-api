@@ -252,7 +252,7 @@ kiem('cạnh C10 khuôn cũ (fact tự do) không mang khoá dữ kiện C13 —
 // phân nhóm "… khác". Nên ca van 5/2 xét ở hai thế còn được hỏi: động cơ dừng ở 4 số, hoặc ra 848180 mà còn giữ 848120.
 const H = require('../lib/hoi-theo-so-tay.js');
 const VAN = 'Van điện từ khí nén 5/2 thân nhôm, cổng ren 1/4 inch, cuộn coil 24VDC';
-const dungCanCu = (q) => Boolean(q) && /^8481\.20/.test(q.options[0]) && q.canCu === 'so-tay' && q.nguon === 'ch84.chuong' && /khái niệm "van dùng trong truyền động dầu thủy lực hoặc truyền động khí nén"/.test(q.trich);
+const dungCanCu = (q) => Boolean(q) && /^Van dùng trong truyền động/.test(q.options[0]) && q.canCu === 'so-tay' && q.nguon === 'ch84.chuong' && /khái niệm "van dùng trong truyền động dầu thủy lực hoặc truyền động khí nén"/.test(q.trich);
 const q4 = H.cauPhanNhom6({ h4: '8481', top: '8481', ungVien6: [], text: VAN });
 kiem('ca van 5/2 động cơ dừng ở 4 số: câu phân nhóm đưa 8481.20 lên đầu, căn cứ là Chú giải phân nhóm 3 Chương 84 (nguyên văn)', dungCanCu(q4), JSON.stringify(q4 || null).slice(0, 400));
 const q = H.cauPhanNhom6({ h4: '8481', top: '848180', ungVien6: ['848120'], text: VAN });

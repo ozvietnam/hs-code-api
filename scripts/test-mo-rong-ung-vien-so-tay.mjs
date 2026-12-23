@@ -108,14 +108,14 @@ function check(name, cond, detail = '') {
       && pb8714[0].loai === 'PHAN_BIET_NHOM'
       && pb8714[0].canCu === 'so-tay'
       && pb8714[0].nguon === 'nhom8714.nhom'
-      && /39\.26/.test(pb8714[0].questionVi)
-      && /87\.14/.test(pb8714[0].questionVi)
+      && /3926/.test(pb8714[0].key || pb8714[0].khoa)
+      && /8714/.test(pb8714[0].key || pb8714[0].khoa)
       && pb3926.length === 1
       && pb3926[0].loai === 'PHAN_BIET_NHOM'
       && pb3926[0].canCu === 'so-tay'
       && pb3926[0].nguon === 'ch39.chuong'
-      && /87\.14/.test(pb3926[0].questionVi)
-      && /39\.26/.test(pb3926[0].questionVi),
+      && /8714/.test(pb3926[0].key || pb3926[0].khoa)
+      && /3926/.test(pb3926[0].key || pb3926[0].khoa),
     { pb8714, pb3926 },
   );
 

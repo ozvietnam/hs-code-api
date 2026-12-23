@@ -156,13 +156,13 @@ check('0b spec: không nguonLoai/trangThai/duyet, mọi chongLanTruc phanXu null
   const pb8481 = H.cauPhanBietNhom('8481', ['8481', '8421'], moTa);
   check('7b chiều thuận 8481 đứng đầu với [8481, 8421]: sinh câu PHAN_BIET_NHOM từ nhom8481.nhom trỏ sang 84.21',
     pb8481.length === 1 && pb8481[0].loai === 'PHAN_BIET_NHOM' && pb8481[0].canCu === 'so-tay'
-    && pb8481[0].nguon === 'nhom8481.nhom' && /84\.21/.test(pb8481[0].questionVi) && /84\.81/.test(pb8481[0].questionVi),
+    && pb8481[0].nguon === 'nhom8481.nhom' && /8421/.test(pb8481[0].key || pb8481[0].khoa) && /8481/.test(pb8481[0].key || pb8481[0].khoa),
     pb8481);
 
   const pb8421 = H.cauPhanBietNhom('8421', ['8421', '8481'], moTa);
   check('7c chiều thuận 8421 đứng đầu với [8421, 8481]: sinh câu PHAN_BIET_NHOM từ nhom8421.nhom trỏ sang 84.81',
     pb8421.length === 1 && pb8421[0].loai === 'PHAN_BIET_NHOM' && pb8421[0].canCu === 'so-tay'
-    && pb8421[0].nguon === 'nhom8421.nhom' && /84\.81/.test(pb8421[0].questionVi) && /84\.21/.test(pb8421[0].questionVi),
+    && pb8421[0].nguon === 'nhom8421.nhom' && /8481/.test(pb8421[0].key || pb8421[0].khoa) && /8421/.test(pb8421[0].key || pb8421[0].khoa),
     pb8421);
 
   const nguocLyTam8421 = H.cauPhanBietNhom('8421', ['8421', '8481'], 'máy vắt ly tâm quần áo');
@@ -203,8 +203,8 @@ check('0b spec: không nguonLoai/trangThai/duyet, mọi chongLanTruc phanXu null
   const pb8481 = H.cauPhanBietNhom('8481', ['8481', '3924'], moTa);
   check('8c (thuận) cauPhanBietNhom 2 chiều khớp ca 26 bát sen nhựa ABS',
     pb3924.length >= 1 && pb8481.length >= 1
-    && pb3924.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /39\.24|84\.81/.test(q.questionVi))
-    && pb8481.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /39\.24|84\.81/.test(q.questionVi)),
+    && pb3924.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /3924|8481/.test(q.key || q.khoa))
+    && pb8481.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /3924|8481/.test(q.key || q.khoa)),
     { pb3924, pb8481 });
 
   const pbNguoc3924 = H.cauPhanBietNhom('3924', ['3924', '8481'], 'cốc nhựa không quai dùng bàn ăn');
@@ -243,8 +243,8 @@ check('0b spec: không nguonLoai/trangThai/duyet, mọi chongLanTruc phanXu null
   const pb5406 = H.cauPhanBietNhom('5406', ['5406', '5401'], moTa);
   check('9c (thuận) cauPhanBietNhom 2 chiều khớp ca 156 chỉ thêu filament tổng hợp',
     pb5401.length >= 1 && pb5406.length >= 1
-    && pb5401.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /54\.01|54\.06/.test(q.questionVi))
-    && pb5406.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /54\.01|54\.06/.test(q.questionVi)),
+    && pb5401.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /5401|5406/.test(q.key || q.khoa))
+    && pb5406.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /5401|5406/.test(q.key || q.khoa)),
     { pb5401, pb5406 });
 
   const pbNguoc5401 = H.cauPhanBietNhom('5401', ['5401', '5406'], 'vải cotton trắng dùng may áo');

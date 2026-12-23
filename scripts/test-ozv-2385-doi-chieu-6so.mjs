@@ -80,7 +80,7 @@ for (const q of ['vòng đeo tay nhận diện 254x32', 'vòng đeo tay nhận d
   const blob = qs.join('\n');
   check(`«${q}» canCu so-tay`, r.nextAction?.canCuCauHoi === 'so-tay', r.nextAction?.canCuCauHoi);
   check(`«${q}» có PHAN_BIET vòng đeo / 8523`, qs.some((t) => /vòng đeo tay nhận diện/i.test(t) && /85\.23|8523|thẻ|tag/i.test(t)), qs.slice(0, 3));
-  check(`«${q}» neuCo/neuKhong là nhóm 4 số (không tách nhầm 90.99/59.10)`, qs.some((t) => /vòng đeo tay nhận diện/i.test(t) && /39\.26/.test(t) && /85\.23/.test(t) && !/90\.99|59\.10/.test(t)), qs.slice(0, 1));
+  check(`«${q}» neuCo/neuKhong là nhóm 4 số (không tách nhầm 90.99/59.10)`, (r.nextAction?.questions || []).some((x) => /vòng đeo tay nhận diện/i.test(x.questionVi) && /3926/.test(x.khoa) && /8523/.test(x.khoa) && !/9099|5910/.test(x.khoa)), qs.slice(0, 1));
   check(`«${q}» KHÔNG hỏi van/điều khiển lạc đề`, !/van\s*\/\s*thiết bị được điều khiển|điều khiển thế nào/i.test(blob), qs);
 }
 

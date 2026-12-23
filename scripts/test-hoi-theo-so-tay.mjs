@@ -110,7 +110,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('van 5/2: không sửa đối tượng đầu vào (bản trong bộ nhớ đệm an toàn)', JSON.stringify(out) === truoc && kq !== out);
   check('van 5/2: canCuCauHoi = "so-tay"', kq.nextAction.canCuCauHoi === 'so-tay', kq.nextAction);
   check('van 5/2: tối đa 4 câu, ít nhất 2', qs.length <= 4 && qs.length >= 2, qs.length);
-  check('van 5/2: câu ĐẦU là phân biệt phân nhóm 6 số, nêu cả 8481.20 và 8481.80', qs[0].loai === 'PHAN_NHOM_6' && /8481\.20/.test(qs[0].questionVi) && /8481\.80/.test(qs[0].questionVi) && /truyền động dầu thủy lực hoặc khí nén/.test(qs[0].questionVi), qs[0]);
+  check('van 5/2: câu ĐẦU là phân biệt phân nhóm 6 số, đủ các loại van, không nêu số mã', qs[0].loai === 'PHAN_NHOM_6' && qs[0].ungVienPhanBiet.includes('848120') && qs[0].ungVienPhanBiet.includes('848180') && !/\d{2}\.\d{2}/.test(qs[0].questionVi) && /truyền động dầu thủy lực hoặc khí nén/.test(qs[0].questionVi), qs[0]);
   check('van 5/2: câu phân nhóm ghi nhận mô tả khớp chữ "khí nén" của 8481.20', (qs[0].phanNhomKhopMoTa || []).some((p) => p.hs6 === '848120' && p.cum === 'khí nén'), qs[0].phanNhomKhopMoTa);
   const iPn = qs.findIndex((q) => q.loai === 'PHAN_NHOM_6');
   const iDong = qs.findIndex((q) => q.loai === 'DONG_8');
@@ -172,7 +172,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   out2.dossier.hypotheses.push({ chapter: '90', heading4: '9026', subheading6: '902620', confidence: 30 });
   const kq2 = await voi('on', () => H.apDung(out2, { rawAttrs: rawDo }));
   const q0 = kq2.nextAction.questions[0];
-  check('ca ngược: mô tả "thiết bị kết hợp van với đồng hồ đo… gắn trực tiếp" → câu đầu là phân biệt nhóm theo phanBiet[] của sổ tay 8481 (→ 90.26)', q0.loai === 'PHAN_BIET_NHOM' && q0.canCu === 'so-tay' && /90\.26/.test(q0.questionVi) && q0.nguon && q0.trich, q0);
+  check('ca ngược: mô tả "thiết bị kết hợp van với đồng hồ đo… gắn trực tiếp" → câu đầu là phân biệt nhóm theo phanBiet[] của sổ tay 8481 (→ 90.26)', q0.loai === 'PHAN_BIET_NHOM' && q0.canCu === 'so-tay' && q0.doiNhom.includes('9026') && !/90\.26/.test(q0.questionVi) && q0.nguon && q0.trich, q0);
   check('ca ngược: một cặp nhóm một câu; phân nhóm 6 số đứng thứ hai; tổng ≤ 4', kq2.nextAction.questions.length <= 4 && kq2.nextAction.questions.filter((q) => q.loai === 'PHAN_BIET_NHOM').length === 1 && kq2.nextAction.questions.findIndex((q) => q.loai === 'PHAN_NHOM_6') === 1, kq2.nextAction.questions.map((q) => q.loai));
   const khong = await voi('on', () => H.apDung(ketQuaSong(), { rawAttrs: VAN }));
   check('không có nhóm ứng viên khác → KHÔNG hỏi phanBiet (không hỏi "đầu phun sprinkler" cho cái van)', !khong.nextAction.questions.some((q) => q.loai === 'PHAN_BIET_NHOM'));
@@ -185,7 +185,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const H120 = { chapter: '84', heading4: '8481', subheading6: '848120', confidence: 80 };
   const H180 = { chapter: '84', heading4: '8481', subheading6: '848180', confidence: 30 };
   const H8412 = { chapter: '84', heading4: '8412', subheading6: '841221', confidence: 15 };
-  const coPn = (k) => k.nextAction.questions.some((q) => q.loai === 'PHAN_NHOM_6' || /phân nhóm nào của nhóm 84\.81/.test(q.questionVi));
+  const coPn = (k) => k.nextAction.questions.some((q) => q.loai === 'PHAN_NHOM_6');
   const coVanTruot = (k) => k.nextAction.questions.some((q) => /Van trượt cho động cơ hơi nước/.test(q.questionVi));
   const coDuongKinh = (k) => k.nextAction.questions.some((q) => q.loai === 'DONG_8' && /[Đđ]ường kính trong/.test(q.questionVi));
   for (const [ten, hyp] of [['giả thuyết chỉ 8481/848120', [H120]], ['giả thuyết vòng 1 còn ghi 848180 + 8412 (dựng lại đúng lượt thật)', [H120, H180, H8412]]]) {
@@ -263,7 +263,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   // (2) dữ kiện TÊN LOẠI chỉ ở MỘT dòng vẫn hỏi được: Có → dòng đó, Không → phần còn lại
   const khoa = await chay('830140', 'ổ khoá');
   const qKhoa = khoa.nextAction.questions.filter((q) => q.loai === 'DONG_8');
-  check('8301.40 (sổ DUYET, tên loại mỗi dòng một kiểu): hỏi "Hàng có phải là …" cho Còng/xích tay và Khóa cửa', khoa.nextAction.canCuCauHoi === 'so-tay' && qKhoa.length === 2 && /Còng, xích tay/.test(qKhoa[0].questionVi) && /8301\.40\.10/.test(qKhoa[0].questionVi) && /Khóa cửa/.test(qKhoa[1].questionVi) && qKhoa.every((q) => q.canCu === 'ranh-gioi-pn6' && /^tax\.830140/.test(q.nguon) && q.options.includes('Chưa rõ') && /Không → các dòng còn lại/.test(q.questionVi)), khoa.nextAction.questions);
+  check('8301.40 (sổ DUYET, tên loại mỗi dòng một kiểu): hỏi "Hàng có phải là …" cho Còng/xích tay và Khóa cửa', khoa.nextAction.canCuCauHoi === 'so-tay' && qKhoa.length === 2 && /Còng, xích tay/.test(qKhoa[0].questionVi) && qKhoa[0].khoa === 'la_83014010' && /Khóa cửa/.test(qKhoa[1].questionVi) && qKhoa.every((q) => q.canCu === 'ranh-gioi-pn6' && /^tax\.830140/.test(q.nguon) && q.options.includes('Chưa rõ') && /không\?$/.test(q.questionVi)), khoa.nextAction.questions);
   const cua = await chay('830140', 'Khóa cửa tay gạt bằng hợp kim kẽm');
   check('8301.40: mô tả đã ghi "Khóa cửa" → máy tự chốt dòng, không hỏi lại "có phải khóa cửa"', !cua.nextAction.questions.some((q) => /có phải là "Khóa cửa"/.test(q.questionVi)), { cc: cua.nextAction.canCuCauHoi, st: cua.hoiTheoSoTay, qs: cua.nextAction.questions.map((q) => q.questionVi) });
   // (3) đường lùi: sổ ranh giới chưa DUYET, phân nhóm phẳng ≤ 6 dòng → MỘT câu chọn dòng theo chữ biểu thuế
@@ -289,10 +289,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   if (ap) {
     const qAp = ap.nextAction.questions[0];
     const dong = H.dong8Cua(pnLui).dong;
-    const cham = (hs) => `${hs.slice(0, 4)}.${hs.slice(4, 6)}.${hs.slice(6)}`;
-    const lk = dong.find((x) => laLoaiKhacTran(x.tenVi));
     check(`${pnLui} (sổ chưa DUYET, ${dong.length} dòng phẳng): một câu chọn dòng, canCu "bieu-thue", nguồn + trích đủ mọi dòng của biểu thuế`, qAp.canCu === 'bieu-thue' && ap.nextAction.questions.filter((q) => q.loai === 'CHON_DONG_8').length === 1 && qAp.nguon.split('|').sort().join('|') === dong.map((x) => `tax.${x.hs}`).sort().join('|') && dong.every((x) => qAp.trich.includes(`${x.hs} ${x.tenVi}`)), qAp);
-    check(`${pnLui}: "Loại khác" đặt CUỐI, ghi "không thuộc các loại trên"; có lựa chọn "Chưa rõ"`, qAp.options.length === dong.length + 1 && qAp.options.at(-2) === `${cham(lk.hs)} – Loại khác (không thuộc các loại trên)` && qAp.options.at(-1) === 'Chưa rõ' && ap.nextAction.questions.length <= 4, qAp.options);
+    check(`${pnLui}: "Loại khác" đặt CUỐI, ghi "không thuộc các loại trên"; có lựa chọn "Chưa rõ"`, qAp.options.length === dong.length + 1 && qAp.options.at(-2) === 'Loại khác (không thuộc các loại trên)' && qAp.options.at(-1) === 'Chưa rõ' && ap.nextAction.questions.length <= 4, qAp.options);
   }
   const mach = await chay('853400', 'bo mạch');
   check('8534.00 (≥ 3 dòng tên loại, phẳng 4 dòng): một câu chọn dòng thay cho ba câu có/không', mach.nextAction.questions.filter((q) => q.loai === 'CHON_DONG_8').length === 1 && !mach.nextAction.questions.some((q) => q.loai === 'DONG_8') && /Loại khác \(không thuộc các loại trên\)$/.test(mach.nextAction.questions[0].options.at(-2)), mach.nextAction.questions.map((q) => [q.loai, q.options]));
@@ -355,8 +353,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('OZV-2037 (thuận): bộ tản nhiệt 65k-50l dừng 870891 → có 2 câu PHAN_BIET_NHOM (87.08↔84.19 và 76.04↔87.08) + 1 câu DONG_8 có đủ canCu/nguon/trich',
     kq65k.nextAction?.canCuCauHoi === 'so-tay'
     && pb65k.length === 2
-    && pb65k.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan87.phan' && /84\.19/.test(q.questionVi))
-    && pb65k.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan76.phan' && /76\.04/.test(q.questionVi))
+    && pb65k.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan87.phan' && q.khoa.includes('8419'))
+    && pb65k.some((q) => q.canCu === 'so-tay' && q.nguon === 'phan76.phan' && q.khoa.includes('7604'))
     && qs65k.some((q) => q.loai === 'DONG_8' && q.canCu === 'ranh-gioi-pn6' && q.nguon === 'tieuDe.870891'),
     qs65k);
 
@@ -392,8 +390,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     && pb9030[0].loai === 'PHAN_BIET_NHOM'
     && pb9030[0].canCu === 'so-tay'
     && pb9030[0].nguon === 'nhom9030.nhom'
-    && /90\.26/.test(pb9030[0].questionVi)
-    && /90\.30/.test(pb9030[0].questionVi)
+    && pb9030[0].key.includes('9026')
+    && pb9030[0].key.includes('9030')
     && Boolean(pb9030[0].trich),
     pb9030);
 
@@ -403,8 +401,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     && pb9026[0].loai === 'PHAN_BIET_NHOM'
     && pb9026[0].canCu === 'so-tay'
     && pb9026[0].nguon === 'nhom9026.nhom'
-    && /90\.30/.test(pb9026[0].questionVi)
-    && /90\.26/.test(pb9026[0].questionVi)
+    && pb9026[0].key.includes('9030')
+    && pb9026[0].key.includes('9026')
     && Boolean(pb9026[0].trich),
     pb9026);
 
@@ -426,8 +424,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     && pb8477[0].loai === 'PHAN_BIET_NHOM'
     && pb8477[0].canCu === 'so-tay'
     && pb8477[0].nguon === 'nhom8477.nhom'
-    && /84\.22/.test(pb8477[0].questionVi)
-    && /84\.77/.test(pb8477[0].questionVi)
+    && pb8477[0].key.includes('8422')
+    && pb8477[0].key.includes('8477')
     && Boolean(pb8477[0].trich),
     pb8477);
 
@@ -437,8 +435,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     && pb8422[0].loai === 'PHAN_BIET_NHOM'
     && pb8422[0].canCu === 'so-tay'
     && pb8422[0].nguon === 'nhom8422.nhom'
-    && /84\.77/.test(pb8422[0].questionVi)
-    && /84\.22/.test(pb8422[0].questionVi)
+    && pb8422[0].key.includes('8477')
+    && pb8422[0].key.includes('8422')
     && Boolean(pb8422[0].trich),
     pb8422);
 
@@ -498,8 +496,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     && pb7318[0].loai === 'PHAN_BIET_NHOM'
     && pb7318[0].canCu === 'so-tay'
     && pb7318[0].nguon === 'phan73.phan'
-    && /83\.02/.test(pb7318[0].questionVi)
-    && /73\.18/.test(pb7318[0].questionVi),
+    && pb7318[0].key.includes('8302')
+    && pb7318[0].key.includes('7318'),
     pb7318);
 
   const pb8302 = H.cauPhanBietNhom('8302', ['8302', '7318'], qOc);
@@ -508,8 +506,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     && pb8302[0].loai === 'PHAN_BIET_NHOM'
     && pb8302[0].canCu === 'so-tay'
     && pb8302[0].nguon === 'ch83.chuong'
-    && /73\.18/.test(pb8302[0].questionVi)
-    && /83\.02/.test(pb8302[0].questionVi),
+    && pb8302[0].key.includes('7318')
+    && pb8302[0].key.includes('8302'),
     pb8302);
 
   const dcBanLe7318 = H.cauPhanBietNhom('7318', ['7318', '8302'], 'Bản lề cửa gỗ bằng thép');
@@ -590,8 +588,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6103[0].loai === 'PHAN_BIET_NHOM' &&
       pb6103[0].canCu === 'so-tay' &&
       pb6103[0].nguon === 'ch61.chuong' &&
-      /61\.11/.test(pb6103[0].questionVi) &&
-      /61\.03/.test(pb6103[0].questionVi),
+      pb6103[0].key.includes('6111') &&
+      pb6103[0].key.includes('6103'),
     pb6103);
 
   const pb6111 = H.cauPhanBietNhom('6111', ['6111', '6103'], q176);
@@ -600,8 +598,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6111[0].loai === 'PHAN_BIET_NHOM' &&
       pb6111[0].canCu === 'so-tay' &&
       pb6111[0].nguon === 'nhom6111.nhom' &&
-      /61\.03/.test(pb6111[0].questionVi) &&
-      /61\.11/.test(pb6111[0].questionVi),
+      pb6111[0].key.includes('6103') &&
+      pb6111[0].key.includes('6111'),
     pb6111);
 
   const dcQuanDai6103 = H.cauPhanBietNhom('6103', ['6103', '6111'], 'Quần dài nam dệt kim từ bông');
@@ -678,8 +676,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6307[0].loai === 'PHAN_BIET_NHOM' &&
       pb6307[0].canCu === 'so-tay' &&
       pb6307[0].nguon === 'nhom6307.nhom' &&
-      /58\.02/.test(pb6307[0].questionVi) &&
-      /63\.07/.test(pb6307[0].questionVi),
+      pb6307[0].key.includes('5802') &&
+      pb6307[0].key.includes('6307'),
     pb6307);
 
   const pb5802 = H.cauPhanBietNhom('5802', ['5802', '6307'], q134);
@@ -688,8 +686,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5802[0].loai === 'PHAN_BIET_NHOM' &&
       pb5802[0].canCu === 'so-tay' &&
       pb5802[0].nguon === 'nhom5802.nhom' &&
-      /63\.07/.test(pb5802[0].questionVi) &&
-      /58\.02/.test(pb5802[0].questionVi),
+      pb5802[0].key.includes('6307') &&
+      pb5802[0].key.includes('5802'),
     pb5802);
 
   const dcAoCuu6307 = H.cauPhanBietNhom('6307', ['6307', '5802'], 'Áo cứu sinh và đai cứu sinh bằng vật liệu dệt');
@@ -785,8 +783,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5909[0].loai === 'PHAN_BIET_NHOM' &&
       pb5909[0].canCu === 'so-tay' &&
       pb5909[0].nguon === 'ch59.chuong' &&
-      /59\.11/.test(pb5909[0].questionVi) &&
-      /59\.09/.test(pb5909[0].questionVi),
+      pb5909[0].key.includes('5911') &&
+      pb5909[0].key.includes('5909'),
     pb5909);
 
   const pb5911 = H.cauPhanBietNhom('5911', ['5911', '5909'], q195);
@@ -795,8 +793,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5911[0].loai === 'PHAN_BIET_NHOM' &&
       pb5911[0].canCu === 'so-tay' &&
       pb5911[0].nguon === 'nhom5911.nhom' &&
-      /59\.09/.test(pb5911[0].questionVi) &&
-      /59\.11/.test(pb5911[0].questionVi),
+      pb5911[0].key.includes('5909') &&
+      pb5911[0].key.includes('5911'),
     pb5911);
 
   const g5909 = soTayGates({ hs: '59090090', productText: q195, productName: q195, pool: [{ h4: '5911', from: 'test' }] });
@@ -907,8 +905,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5911[0].loai === 'PHAN_BIET_NHOM' &&
       pb5911[0].canCu === 'so-tay' &&
       pb5911[0].nguon === 'ch59.chuong' &&
-      /63\.07/.test(pb5911[0].questionVi) &&
-      /59\.11/.test(pb5911[0].questionVi),
+      pb5911[0].key.includes('6307') &&
+      pb5911[0].key.includes('5911'),
     pb5911);
 
   const pb6307 = H.cauPhanBietNhom('6307', ['6307', '5911'], q195);
@@ -917,8 +915,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6307[0].loai === 'PHAN_BIET_NHOM' &&
       pb6307[0].canCu === 'so-tay' &&
       pb6307[0].nguon === 'ch63.chuong' &&
-      /59\.11/.test(pb6307[0].questionVi) &&
-      /63\.07/.test(pb6307[0].questionVi),
+      pb6307[0].key.includes('5911') &&
+      pb6307[0].key.includes('6307'),
     pb6307);
 
   const g5911 = soTayGates({ hs: '59119090', productText: q195, productName: q195, pool: [{ h4: '6307', from: 'test' }] });
@@ -1034,8 +1032,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5909[0].loai === 'PHAN_BIET_NHOM' &&
       pb5909[0].canCu === 'so-tay' &&
       pb5909[0].nguon === 'nhom5909.nhom' &&
-      /63\.07/.test(pb5909[0].questionVi) &&
-      /59\.09/.test(pb5909[0].questionVi),
+      pb5909[0].key.includes('6307') &&
+      pb5909[0].key.includes('5909'),
     pb5909);
 
   const pb6307 = H.cauPhanBietNhom('6307', ['6307', '5909'], q195);
@@ -1044,8 +1042,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6307[0].loai === 'PHAN_BIET_NHOM' &&
       pb6307[0].canCu === 'so-tay' &&
       pb6307[0].nguon === 'ch63.chuong' &&
-      /59\.09/.test(pb6307[0].questionVi) &&
-      /63\.07/.test(pb6307[0].questionVi),
+      pb6307[0].key.includes('5909') &&
+      pb6307[0].key.includes('6307'),
     pb6307);
 
   const g5909 = soTayGates({ hs: '59090090', productText: q195, productName: q195, pool: [{ h4: '6307', from: 'test' }] });
@@ -1163,10 +1161,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5907[0].loai === 'PHAN_BIET_NHOM' &&
       pb5907[0].canCu === 'so-tay' &&
       pb5907[0].nguon === 'nhom5907.nhom' &&
-      /59\.09/.test(pb5907[0].questionVi) &&
-      /59\.07/.test(pb5907[0].questionVi) &&
+      pb5907[0].key.includes('5909') &&
+      pb5907[0].key.includes('5907') &&
       pb5907Pvc.length === 1 &&
-      /59\.09/.test(pb5907Pvc[0].questionVi),
+      pb5907Pvc[0].key.includes('5909'),
     { pb5907, pb5907Pvc });
 
   const pb5909 = H.cauPhanBietNhom('5909', ['5909', '5907'], q195);
@@ -1176,10 +1174,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5909[0].loai === 'PHAN_BIET_NHOM' &&
       pb5909[0].canCu === 'so-tay' &&
       pb5909[0].nguon === 'nhom5909.nhom' &&
-      /59\.07/.test(pb5909[0].questionVi) &&
-      /59\.09/.test(pb5909[0].questionVi) &&
+      pb5909[0].key.includes('5907') &&
+      pb5909[0].key.includes('5909') &&
       pb5909Pvc.length === 1 &&
-      /59\.07/.test(pb5909Pvc[0].questionVi),
+      pb5909Pvc[0].key.includes('5907'),
     { pb5909, pb5909Pvc });
 
   const g5907 = soTayGates({ hs: '59070090', productText: q195, productName: q195, pool: [{ h4: '5909', from: 'test' }] });
@@ -1302,10 +1300,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6004Gio[0].loai === 'PHAN_BIET_NHOM' &&
       pb6004Gio[0].canCu === 'so-tay' &&
       pb6004Gio[0].nguon === 'nhom6004.nhom' &&
-      /60\.06/.test(pb6004Gio[0].questionVi) &&
-      /60\.04/.test(pb6004Gio[0].questionVi) &&
+      pb6004Gio[0].key.includes('6006') &&
+      pb6004Gio[0].key.includes('6004') &&
       pb6004Long.length === 1 &&
-      /60\.06/.test(pb6004Long[0].questionVi),
+      pb6004Long[0].key.includes('6006'),
     { pb6004Gio, pb6004Long });
 
   const pb6006Gio = H.cauPhanBietNhom('6006', ['6006', '6004'], q124Gio);
@@ -1315,10 +1313,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6006Gio[0].loai === 'PHAN_BIET_NHOM' &&
       pb6006Gio[0].canCu === 'so-tay' &&
       pb6006Gio[0].nguon === 'nhom6006.nhom' &&
-      /60\.04/.test(pb6006Gio[0].questionVi) &&
-      /60\.06/.test(pb6006Gio[0].questionVi) &&
+      pb6006Gio[0].key.includes('6004') &&
+      pb6006Gio[0].key.includes('6006') &&
       pb6006Long.length === 1 &&
-      /60\.04/.test(pb6006Long[0].questionVi),
+      pb6006Long[0].key.includes('6004'),
     { pb6006Gio, pb6006Long });
 
   const g6004Gio = soTayGates({ hs: '60041010', productText: q124Gio, productName: q124Gio, pool: [{ h4: '6006', from: 'test' }] });
@@ -1473,10 +1471,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6001Gio[0].loai === 'PHAN_BIET_NHOM' &&
       pb6001Gio[0].canCu === 'so-tay' &&
       pb6001Gio[0].nguon === 'nhom6001.nhom' &&
-      /60\.04/.test(pb6001Gio[0].questionVi) &&
-      /60\.01/.test(pb6001Gio[0].questionVi) &&
+      pb6001Gio[0].key.includes('6004') &&
+      pb6001Gio[0].key.includes('6001') &&
       pb6001Long.length === 1 &&
-      /60\.04/.test(pb6001Long[0].questionVi),
+      pb6001Long[0].key.includes('6004'),
     { pb6001Gio, pb6001Long });
 
   const pb6004Gio = H.cauPhanBietNhom('6004', ['6004', '6001'], q124Gio);
@@ -1486,10 +1484,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb6004Gio[0].loai === 'PHAN_BIET_NHOM' &&
       pb6004Gio[0].canCu === 'so-tay' &&
       pb6004Gio[0].nguon === 'nhom6004.nhom' &&
-      /60\.01/.test(pb6004Gio[0].questionVi) &&
-      /60\.04/.test(pb6004Gio[0].questionVi) &&
+      pb6004Gio[0].key.includes('6001') &&
+      pb6004Gio[0].key.includes('6004') &&
       pb6004Long.length === 1 &&
-      /60\.01/.test(pb6004Long[0].questionVi),
+      pb6004Long[0].key.includes('6001'),
     { pb6004Gio, pb6004Long });
 
   const g6001Gio = soTayGates({ hs: '60019290', productText: q124Gio, productName: q124Gio, pool: [{ h4: '6004', from: 'test' }] });
@@ -1639,8 +1637,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb5402[0].loai === 'PHAN_BIET_NHOM' &&
       pb5402[0].canCu === 'so-tay' &&
       pb5402[0].nguon === 'nhom5402.nhom' &&
-      /39\.16/.test(pb5402[0].questionVi) &&
-      /54\.02/.test(pb5402[0].questionVi),
+      pb5402[0].key.includes('3916') &&
+      pb5402[0].key.includes('5402'),
     { pb5402 });
 
   const pb3916 = H.cauPhanBietNhom('3916', ['3916', '5402'], q196);
@@ -1649,8 +1647,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb3916[0].loai === 'PHAN_BIET_NHOM' &&
       pb3916[0].canCu === 'so-tay' &&
       pb3916[0].nguon === 'ch39.chuong' &&
-      /54\.02/.test(pb3916[0].questionVi) &&
-      /39\.16/.test(pb3916[0].questionVi),
+      pb3916[0].key.includes('5402') &&
+      pb3916[0].key.includes('3916'),
     { pb3916 });
 
   const g5402 = soTayGates({ hs: '54024500', productText: q196, productName: q196, pool: [{ h4: '3916', from: 'test' }] });
@@ -1785,10 +1783,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb8714[0].loai === 'PHAN_BIET_NHOM' &&
       pb8714[0].canCu === 'so-tay' &&
       pb8714[0].nguon === 'phan87.phan' &&
-      /94\.05/.test(pb8714[0].questionVi) &&
-      /87\.14/.test(pb8714[0].questionVi) &&
+      pb8714[0].key.includes('9405') &&
+      pb8714[0].key.includes('8714') &&
       pb8714Full.length === 1 &&
-      /94\.05/.test(pb8714Full[0].questionVi),
+      pb8714Full[0].key.includes('9405'),
     { pb8714, pb8714Full });
 
   const pb9405 = H.cauPhanBietNhom('9405', ['9405', '8714'], q148);
@@ -1798,10 +1796,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       pb9405[0].loai === 'PHAN_BIET_NHOM' &&
       pb9405[0].canCu === 'so-tay' &&
       pb9405[0].nguon === 'nhom9405.nhom' &&
-      /87\.14/.test(pb9405[0].questionVi) &&
-      /94\.05/.test(pb9405[0].questionVi) &&
+      pb9405[0].key.includes('8714') &&
+      pb9405[0].key.includes('9405') &&
       pb9405Full.length === 1 &&
-      /87\.14/.test(pb9405Full[0].questionVi),
+      pb9405Full[0].key.includes('8714'),
     { pb9405, pb9405Full });
 
   const g8714 = soTayGates({ hs: '87141090', productText: q148, productName: q148, pool: [{ h4: '9405', from: 'test' }] });
@@ -1977,8 +1975,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     kq1.nextAction.questions[0]?.loai === 'PHAN_BIET_NHOM'
       && kq1.nextAction.questions[0]?.nguon === 'nhom8716.nhom'
       && /đặc tính cơ bản của máy/.test(kq1.nextAction.questions[0]?.questionVi || '')
-      && /84\.74/.test(kq1.nextAction.questions[0]?.questionVi || '')
-      && /87\.16/.test(kq1.nextAction.questions[0]?.questionVi || '')
+      && (kq1.nextAction.questions[0]?.khoa || "").includes("8474")
+      && (kq1.nextAction.questions[0]?.khoa || "").includes("8716")
       && !kq1.nextAction.questions.some((q) => laCauBayBeTong(q.questionVi))
       && kq1Dao.nextAction.questions[0]?.loai === 'PHAN_BIET_NHOM'
       && /đặc tính cơ bản của máy/.test(kq1Dao.nextAction.questions[0]?.questionVi || '')
@@ -2030,6 +2028,51 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
       && JSON.stringify(tlKhongRo.conSong) === JSON.stringify(['8474', '8716']),
     { cauCoTheHoi: c3067.cauCoTheHoi, tlCo, tlKhong, tlKhongRo },
   );
+}
+
+// ───────── Câu "hàng thuộc loại nào": một khuôn, hỏi đúng một tầng, không nêu số mã (ca máy thật 23/12: "Túi xách nữ") ─────────
+{
+  const { cauChonCon, cauChonPhanNhom, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
+  const { taxData } = require('../lib/data.js');
+  const tree = require('../lib/hs-tree.js');
+  const { docTraLoiBoSung, chotDong8TuTraLoi } = require('../lib/doc-tra-loi-bo-sung.js');
+  const TUI = { tenHang: 'Túi xách nữ' };
+  const kq = await voi('on', () => H.apDung(ketQuaGia('420222', TUI, {}, ['420221']), { rawAttrs: TUI }));
+  const q = kq.nextAction.questions.find((x) => x.loai === 'PHAN_NHOM_6');
+  check('túi xách nữ: hỏi mặt ngoài làm bằng gì, không bắt chọn lại vali hay túi, không nêu số mã', q && JSON.stringify(q.options) === JSON.stringify(['Mặt ngoài bằng da thuộc hoặc da thuộc tổng hợp', 'Mặt ngoài bằng tấm plastic hoặc vật liệu dệt', NHAN_CON_LAI, 'Chưa rõ']) && /^Trong "Túi xách tay/.test(q.questionVi) && !/\d{4}/.test(q.questionVi) && JSON.stringify(q.ungVienPhanBiet) === JSON.stringify(['420221', '420222', '420229']), q);
+  const TUI2 = { tenHang: 'Túi xách nữ | Bổ sung: Mặt ngoài bằng tấm plastic hoặc vật liệu dệt' };
+  const kq2 = await voi('on', () => H.apDung(ketQuaGia('420222', TUI2, {}, ['420221']), { rawAttrs: TUI2 }));
+  check('khách đã chọn một lựa chọn của câu phân nhóm: không hỏi lại câu đó', !kq2.nextAction.questions.some((x) => x.loai === 'PHAN_NHOM_6'), kq2.nextAction.questions);
+
+  // Khách chọn "Loại khác" ở câu chọn dòng: biết chắc câu đã hỏi thì chốt dòng Loại khác, không biết thì không đoán.
+  const tl = (lichSuLuot) => docTraLoiBoSung({ tenHang: `bo mạch | Bổ sung: ${NHAN_CON_LAI}`, top6: '853400', lichSuLuot });
+  const co = tl([{ questions: [{ khoa: 'chon_dong_853400' }] }]);
+  check('chọn "Loại khác" ở câu chọn dòng 853400: mọi dòng có tên là KHÔNG, chốt 85340090', chotDong8TuTraLoi({ pn6: '853400', productText: 'bo mạch', traLoiDong: co.traLoiDong })?.hs === '85340090' && co.khoaDaTraLoi.has('chon_dong_853400'), [...co.traLoiDong]);
+  check('ca ngược: không biết câu nào đã hỏi thì "Loại khác" không chốt dòng', tl([]).traLoiDong.size === 0);
+
+  // Quét cả biểu: không lựa chọn trùng chữ, không quá 8 lựa chọn, không số mã nào ngoài số nằm trong chính chữ biểu thuế.
+  const ma8 = Object.keys(taxData).filter((k) => k.length === 8);
+  const pn6 = [...new Set(ma8.map((k) => k.slice(0, 6)))];
+  const RE_SO = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6}(?:\d{2})?\b/g;
+  let chuBieu = '';
+  for (const n of tree.tree().nodes.values()) chuBieu += `${n.tenVi || ''} ${n.tenEn || ''}\n`;
+  const soTrongBieu = new Set(chuBieu.match(RE_SO));
+  const loi = []; let dem = 0;
+  const xem = (ten, c, phaiPhu) => {
+    if (!c) return;
+    dem += 1;
+    const o = c.options.slice(0, -1);
+    if (new Set(o.map((x) => x.toLowerCase())).size !== o.length) loi.push([ten, 'trùng']);
+    if (o.length > 8 || o.some((x) => x.length > 251)) loi.push([ten, 'dài']);
+    if ((c.questionVi.match(RE_SO) || []).some((x) => !soTrongBieu.has(x))) loi.push([ten, 'số mã']);
+    if (!phaiPhu.every((m) => c.ungVienPhanBiet.some((u) => u.startsWith(m)))) loi.push([ten, 'thiếu mã đang phân vân']);
+  };
+  for (let i = 0; i + 1 < pn6.length; i += 1) {
+    const [a, b] = [pn6[i], pn6[i + 1]];
+    if (a.slice(0, 4) === b.slice(0, 4)) { xem(`${a}|${b}`, cauChonPhanNhom(a.slice(0, 4), { dau: a, khac: [b] }), [a, b]); xem(`chi ${a}|${b}`, cauChonPhanNhom(a.slice(0, 4), { khac: [a, b], chi: [a, b] }), [a, b]); }
+    xem(a, cauChonCon(a), []);
+  }
+  check(`quét cả biểu ${dem} câu: 0 lựa chọn trùng, 0 câu quá 8 lựa chọn, 0 số mã do máy chèn, đủ mã đang phân vân`, dem > 9000 && !loi.length, { dem, loi: loi.slice(0, 8) });
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
