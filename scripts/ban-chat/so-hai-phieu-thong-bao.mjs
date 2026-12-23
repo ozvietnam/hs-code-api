@@ -3,8 +3,8 @@
  * scripts/ban-chat/so-hai-phieu-thong-bao.mjs — so hai phiếu đọc thông báo độc lập (ADR-0007 mục 5, ADR-0023 mục 6).
  * Tất định, 0 LLM, không mạng. Hai phiếu do hai mô hình khác họ đọc cùng một đầu vào (doc-thong-bao-gpu.mjs).
  *
- *   node scripts/ban-chat/so-hai-phieu-thong-bao.mjs [--vao=<vao.jsonl>] --phieu-1=<a.jsonl> --phieu-2=<b.jsonl>
- *        (không có --vao thì dựng đầu vào từ kho, để báo cáo tái lập được)
+ *   node scripts/ban-chat/so-hai-phieu-thong-bao.mjs --vao=<vao.jsonl> | --vao-nen=<vao.json> --phieu-1=<a.jsonl> --phieu-2=<b.jsonl>
+ *   node scripts/ban-chat/so-hai-phieu-thong-bao.mjs --ghi-vao-nen=<vao.json>   (lưu đầu vào của lượt, dạng nén, từ kho hiện tại)
  *        [--ra=<ket-qua.json>] [--bao-cao=<bao-cao.md>] [--ghi-chu=<một câu chép vào đầu báo cáo>]
  *
  * Luật so, theo từng điều kiện:
@@ -169,22 +169,53 @@ export function veBaoCao(kq, ghiChu = '') {
 }
 
 /**
- * So hai phiếu trên đầu vào dựng lại từ kho (tất định), để báo cáo lưu trong kho tái lập được bằng một lệnh.
- * Câu ghi chú đầu báo cáo do máy viết từ chính số đếm lúc dựng đầu vào.
+ * Nén đầu vào của một lượt đo để lưu vào kho: bỏ chữ thông báo (lấy lại được từ kho luật gốc theo số hiệu), gom mệnh đề
+ * dùng chung vào một từ điển. Nhờ đó báo cáo của lượt tái lập được dù sau này kho có thêm thông báo hay sổ tay được sửa.
  */
-export async function soTuKho(tepPhieu1, tepPhieu2) {
-  const { taoVao, NHOM_THU } = await import('./doc-thong-bao-gpu.mjs');
-  const { dong, boQua } = taoVao();
+export function nenVao(dong, them = {}) {
+  const dieuKien = {}; const thongBao = [];
+  for (const d of dong.filter((x) => x.soTb)) {
+    for (const x of d.dieuKien) {
+      if (dieuKien[x.dk] && JSON.stringify(dieuKien[x.dk]) !== JSON.stringify(x)) throw new Error(`mệnh đề ${x.dk} có hai nội dung khác nhau, không nén được`);
+      dieuKien[x.dk] = x;
+    }
+    thongBao.push({ id: d.id, soTb: d.soTb, ngay: d.ngay, nhom: d.nhom, ma: d.ma, dk: d.dieuKien.map((x) => x.dk) });
+  }
+  return { khuon: 'vao-hai-phieu@1', ...them, dieuKien, thongBao };
+}
+
+/** Mở đầu vào đã nén: ghép lại mệnh đề và lấy chữ thông báo từ kho luật gốc. Thiếu chữ của thông báo nào thì dừng hẳn. */
+export async function moVao(nen) {
+  const { chuThongBao } = await import('./doc-thong-bao-gpu.mjs');
+  return nen.thongBao.map((t) => {
+    const chu = chuThongBao(t.soTb, t.ma);
+    if (!chu) throw new Error(`không còn thấy chữ của ${t.soTb} (${t.ma}) trong kho luật gốc`);
+    return { id: t.id, soTb: t.soTb, ngay: t.ngay, nhom: t.nhom, ma: t.ma, chu, dieuKien: t.dk.map((k) => nen.dieuKien[k]) };
+  });
+}
+
+/** So hai phiếu trên đầu vào đã lưu của lượt (tất định), để báo cáo trong kho tái lập được bằng một lệnh. */
+export async function soTuLuot(tepVaoNen, tepPhieu1, tepPhieu2) {
+  const nen = JSON.parse(fs.readFileSync(tepVaoNen, 'utf8'));
+  const dong = await moVao(nen);
   const kq = soHaiPhieu(dong, docJsonl(tepPhieu1), docJsonl(tepPhieu2));
-  const ghiChu = `Đầu vào: thông báo ban hành từ ngày Danh mục đang áp dụng có hiệu lực, thuộc nửa dùng để đúc, còn hiệu lực, của ${NHOM_THU.length} nhóm thử ${NHOM_THU.join(', ')}. Đã loại ${boQua.nuaThu} thông báo nửa thử (chỉ để đo, không để đúc) và ${boQua.daBiThayThe} thông báo đã bị thay thế.`;
-  return { kq, ghiChu, baoCao: veBaoCao(kq, ghiChu) };
+  const nhom = [...new Set(dong.map((d) => d.nhom))].sort();
+  const ghiChu = `Đầu vào của lượt: ${dong.length} thông báo ban hành từ ngày Danh mục đang áp dụng có hiệu lực, thuộc nửa dùng để đúc, còn hiệu lực lúc chạy phiếu, của ${nhom.length} nhóm ${nhom.join(', ')}. Thông báo nửa thử và thông báo đã bị thay thế không vào đây.`;
+  return { kq, dong, ghiChu, baoCao: veBaoCao(kq, ghiChu) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const lay = (ten) => { const a = process.argv.find((x) => x.startsWith(`--${ten}=`)); return a ? a.slice(ten.length + 3) : null; };
   const vao = lay('vao'); const p1 = lay('phieu-1'); const p2 = lay('phieu-2');
-  if (!p1 || !p2) { console.error('Cần --phieu-1= --phieu-2= (và --vao= nếu không dựng đầu vào từ kho)'); process.exit(2); }
-  const tuKho = vao ? null : await soTuKho(p1, p2);
+  if (lay('ghi-vao-nen')) {
+    const { taoVao } = await import('./doc-thong-bao-gpu.mjs');
+    const nen = nenVao(taoVao().dong);
+    fs.writeFileSync(lay('ghi-vao-nen'), JSON.stringify(nen, null, 1) + '\n');
+    console.log(`đã ghi đầu vào nén: ${nen.thongBao.length} thông báo, ${Object.keys(nen.dieuKien).length} mệnh đề`);
+    process.exit(0);
+  }
+  if (!p1 || !p2 || (!vao && !lay('vao-nen'))) { console.error('Cần --phieu-1= --phieu-2= và một trong hai: --vao=<vao.jsonl> hoặc --vao-nen=<vao.json>'); process.exit(2); }
+  const tuKho = vao ? null : await soTuLuot(lay('vao-nen'), p1, p2);
   const kq = tuKho ? tuKho.kq : soHaiPhieu(docJsonl(vao), docJsonl(p1), docJsonl(p2));
   if (lay('ra')) fs.writeFileSync(lay('ra'), JSON.stringify(kq, null, 2) + '\n');
   if (lay('bao-cao')) fs.writeFileSync(lay('bao-cao'), tuKho ? tuKho.baoCao : veBaoCao(kq, lay('ghi-chu') || ''));

@@ -10,7 +10,7 @@ import { boKiem, doc, docJson, GOC } from './lib-luat.mjs';
 import { taoVao, dieuKienTrenDuong, docTraLoi, doiTraLoi, taoLoiNhac, CA_BAY, NHOM_THU, TRA_LOI, thongBaoNuaDucConHieuLuc, TRAN_MENH_DE_MOT_LAN } from './ban-chat/doc-thong-bao-gpu.mjs';
 import * as caThu from './ban-chat/ca-thu-cong-10-tu-thong-bao.mjs';
 import { chamPhieu, trichNamTrongChu, chuanSoNguyenVan } from './ban-chat/tu-cham-phieu-doc-thong-bao.mjs';
-import { soMotDieuKien, soMotThongBao, soHaiPhieu, veBaoCao, KET_LUAN_TB, soTuKho } from './ban-chat/so-hai-phieu-thong-bao.mjs';
+import { soMotDieuKien, soMotThongBao, soHaiPhieu, veBaoCao, KET_LUAN_TB, soTuLuot, nenVao, moVao } from './ban-chat/so-hai-phieu-thong-bao.mjs';
 import { soanPhieu, vePhieu, NHOM_THU as NHOM_PHIEU } from './ban-chat/phieu-xac-nhan-net.mjs';
 import { docToKhai, chayLai } from './ban-chat/chay-lai-to-khai.mjs';
 import { dungTheChoNhom } from './ban-chat/kho-the.mjs';
@@ -167,14 +167,22 @@ const mdGop = veBaoCao(kqGop, 'Câu ghi chú thử.');
 kiem('gộp theo điều kiện: báo cáo có bảng điều kiện và chép câu ghi chú lên đầu', mdGop.includes('## Điều kiện hai phiếu hay lệch nhau hoặc bị thông báo nói ngược') && mdGop.includes('`3926#4.9`') && mdGop.includes('Câu ghi chú thử.'));
 kiem('gộp theo điều kiện: không ghi chú thì báo cáo không có dòng thừa', !veBaoCao(kqGop).includes('Câu ghi chú thử.'));
 
-// ---------- 10b. Báo cáo lưu trong kho tái lập được từ hai phiếu đã lưu ----------
+// ---------- 10b. Báo cáo lưu trong kho tái lập được từ đầu vào và hai phiếu đã lưu của lượt ----------
+// Đầu vào của lượt được lưu dạng nén ngay trong thư mục kết quả, nên kho có thêm thông báo hay sổ tay được sửa về sau
+// cũng không làm đổi báo cáo của lượt này.
 const THU_MUC_LUOT_1 = 'docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1';
-const tuKho = await soTuKho(path.join(GOC, THU_MUC_LUOT_1, 'so-tay-phieu-1.jsonl'), path.join(GOC, THU_MUC_LUOT_1, 'so-tay-phieu-2.jsonl'));
-kiem('báo cáo sổ tay: tệp trong kho trùng từng chữ với bản máy dựng lại từ hai phiếu đã lưu', tuKho.baoCao === doc(`${THU_MUC_LUOT_1}/so-tay-bao-cao.md`));
-kiem('báo cáo sổ tay: hai phiếu do hai mô hình khác nhau đọc', tuKho.kq.moHinh.length === 2 && tuKho.kq.moHinh[0] && tuKho.kq.moHinh[1] && tuKho.kq.moHinh[0] !== tuKho.kq.moHinh[1], tuKho.kq.moHinh.join(' / '));
-kiem('báo cáo sổ tay: phủ đủ mọi thông báo của đầu vào, không thiếu phiếu nào', tuKho.kq.soThongBao === that.length && tuKho.kq.tong.THIEU_PHIEU === 0 && KET_LUAN_TB.reduce((t, k) => t + tuKho.kq.tong[k], 0) === that.length);
-kiem('báo cáo sổ tay: câu ghi chú nêu số thông báo nửa thử và số đã bị thay thế bị loại', tuKho.ghiChu.includes(`${boQua.nuaThu} thông báo nửa thử`) && tuKho.ghiChu.includes(`${boQua.daBiThayThe} thông báo đã bị thay thế`));
-kiem('báo cáo sổ tay: mọi điều kiện trái được nhận đều kèm hai câu trích nguyên văn', tuKho.kq.thongBao.flatMap((t) => t.dieuKien.filter((x) => x.chot === 'TRAI').map((x) => [t, x])).every(([t, x]) => x.trich.length === 2 && x.trich.every((c) => trichNamTrongChu(c, that.find((d) => d.id === t.id).chu))));
+const tepLuot = (ten) => path.join(GOC, THU_MUC_LUOT_1, ten);
+const nenHienTai = nenVao(dong);
+kiem('nén đầu vào: nén rồi mở lại ra đúng đầu vào ban đầu, kể cả chữ thông báo lấy lại từ kho', giong(await moVao(nenHienTai), that));
+kiem('nén đầu vào: tệp nén không chứa chữ thông báo', !JSON.stringify(nenHienTai).includes(that[0].chu.slice(0, 60)) && nenHienTai.thongBao.every((t) => t.chu === undefined && Array.isArray(t.dk)));
+kiem('nén đầu vào: hai nội dung khác nhau cho cùng một mã mệnh đề thì dừng hẳn', (() => { try { nenVao([{ ...that[0], dieuKien: [{ dk: 'k', menhDe: 'a' }] }, { ...that[1], dieuKien: [{ dk: 'k', menhDe: 'b' }] }]); return false; } catch (e) { return /không nén được/.test(e.message); } })());
+kiem('nén đầu vào: thông báo không còn trong kho luật gốc thì dừng hẳn, không dựng báo cáo thiếu', await moVao({ dieuKien: {}, thongBao: [{ id: 'x', soTb: '0/TB-KHONG-CO', ma: '00000000', dk: [] }] }).then(() => false, (e) => /không còn thấy chữ/.test(e.message)));
+const luotSoTay = await soTuLuot(tepLuot('so-tay-vao.json'), tepLuot('so-tay-phieu-1.jsonl'), tepLuot('so-tay-phieu-2.jsonl'));
+kiem('báo cáo sổ tay: tệp trong kho trùng từng chữ với bản máy dựng lại từ đầu vào và hai phiếu đã lưu', luotSoTay.baoCao === doc(`${THU_MUC_LUOT_1}/so-tay-bao-cao.md`));
+kiem('báo cáo sổ tay: hai phiếu do hai mô hình khác nhau đọc', luotSoTay.kq.moHinh.length === 2 && luotSoTay.kq.moHinh[0] && luotSoTay.kq.moHinh[1] && luotSoTay.kq.moHinh[0] !== luotSoTay.kq.moHinh[1], luotSoTay.kq.moHinh.join(' / '));
+kiem('báo cáo sổ tay: phủ đủ mọi thông báo của lượt, không thiếu phiếu nào', luotSoTay.kq.soThongBao === luotSoTay.dong.length && luotSoTay.dong.length > 0 && luotSoTay.kq.tong.THIEU_PHIEU === 0 && KET_LUAN_TB.reduce((t, k) => t + luotSoTay.kq.tong[k], 0) === luotSoTay.dong.length, `${luotSoTay.dong.length}`);
+kiem('báo cáo sổ tay: lượt chỉ dùng thông báo nửa đúc của các nhóm thử', luotSoTay.dong.every((d) => nuaCuaSo(d.soTb) !== 'THU' && NHOM_THU.includes(d.nhom)));
+kiem('báo cáo sổ tay: mọi điều kiện trái được nhận đều kèm hai câu trích nguyên văn', luotSoTay.kq.thongBao.flatMap((t) => t.dieuKien.filter((x) => x.chot === 'TRAI').map((x) => [t, x])).every(([t, x]) => x.trich.length === 2 && x.trich.every((c) => trichNamTrongChu(c, luotSoTay.dong.find((d) => d.id === t.id).chu))));
 
 // ---------- 11. Ca thử cổng 10 DÒ dựng từ thông báo ----------
 const coBang = caThu.nhomCoBang();
@@ -197,23 +205,29 @@ kiem('ca thử cổng 10: thiếu một phiếu thì đánh dấu thiếu phiế
 kiem('ca thử cổng 10: đọc dòng lỗi rẽ nhánh thành thiếu dữ kiện kèm danh sách điều kiện', giong(caThu.docLoiCong10('ví dụ "tb:x" → kỳ vọng bieu:39269099, bảng trả RE_NHANH (hs:bieu:392610:8101, hs:bieu:3926:8101)'), { ketQua: 'THIEU_DU_KIEN', thieu: ['hs:bieu:392610:8101', 'hs:bieu:3926:8101'] }));
 kiem('ca thử cổng 10: đọc dòng lỗi tới mã khác thành lệch đích', giong(caThu.docLoiCong10('ví dụ "tb:x" → kỳ vọng bieu:39269099, bảng trả DICH (bieu:39262010)'), { ketQua: 'LECH_DICH', bangTra: 'bieu:39262010' }));
 kiem('ca thử cổng 10: dòng lỗi lạ không bị đoán thành đạt', caThu.docLoiCong10('câu gì đó khác').ketQua === 'KHAC' && caThu.docLoiCong10('bảng trả CHONG_LAP (a, b)').ketQua === 'CHONG_LAP');
-// Một lần gọi bảng cho cả ca thật (dựng lại từ hai phiếu đã lưu trong kho) lẫn hai ca dựng tay, vì nạp bảng tốn thời gian.
-const kho10 = caThu.caThuTuKho(path.join(GOC, THU_MUC_LUOT_1, 'cong-10-phieu-1.jsonl'), path.join(GOC, THU_MUC_LUOT_1, 'cong-10-phieu-2.jsonl'));
+// Báo cáo của lượt dựng từ đầu vào, hai phiếu và kết quả dò bảng đã lưu: bảng anh em sau này được sửa cũng không làm đổi nó.
+const luot10 = await caThu.caThuTuLuot(tepLuot('cong-10-vao.json'), tepLuot('cong-10-phieu-1.jsonl'), tepLuot('cong-10-phieu-2.jsonl'));
+const ketQuaLuu = docJson(`${THU_MUC_LUOT_1}/cong-10-ket-qua.json`);
+const doLuu = caThu.ghepKetQua(luot10.caThu, ketQuaLuu);
+kiem('báo cáo cổng 10: phủ đủ mọi thông báo của lượt, hai mô hình khác nhau, không thiếu phiếu', doLuu.length > 0 && luot10.moHinh[0] !== luot10.moHinh[1] && doLuu.every((x) => x.ketQua !== 'THIEU_PHIEU' && caThu.KET_QUA_DO.includes(x.ketQua)), `${doLuu.length}`);
+kiem('báo cáo cổng 10: tệp trong kho trùng từng chữ với bản máy dựng lại từ các tệp đã lưu của lượt', caThu.veBaoCao(doLuu, luot10.moHinh, luot10.boQua, luot10.hoi) === doc(`${THU_MUC_LUOT_1}/cong-10-bao-cao.md`));
+kiem('báo cáo cổng 10: kết quả dò bảng nén lại trùng tệp đã lưu; danh sách lệch thì dừng hẳn', giong(caThu.nenKetQua(doLuu), ketQuaLuu) && (() => { try { caThu.ghepKetQua(luot10.caThu.slice(1), ketQuaLuu); return false; } catch (e) { return /không khớp danh sách/.test(e.message); } })());
+const viDuKho = caThu.viDuDat(doLuu);
+const tepViDu = fs.readdirSync(path.join(GOC, THU_MUC_LUOT_1, 'vi-du')).sort();
+kiem('báo cáo cổng 10: thư mục ca thử đạt trong kho trùng bản máy dựng lại, không thừa không thiếu tệp', tepViDu.length > 0 && giong(tepViDu, Object.keys(viDuKho).sort().map((n) => `${n}.jsonl`)) && tepViDu.every((t) => doc(`${THU_MUC_LUOT_1}/vi-du/${t}`) === viDuKho[t.replace('.jsonl', '')]), tepViDu.join(','));
+const caDat = doLuu.filter((x) => x.ketQua === 'DUNG_DICH');
+kiem('báo cáo cổng 10: mỗi ca thử đạt chỉ mang câu trả lời mà cả hai phiếu cùng trích nguyên văn', caDat.length > 0 && caDat.every((x) => x.soDaGan === Object.keys(x.viDu.ganDieuKien).length && x.soDaGan > 0));
+kiem('báo cáo cổng 10: ca bảng đẩy ra ngoài nhóm được nêu kèm tên thông báo', doLuu.filter((x) => x.ketQua === 'NGOAI_PHAM_VI').every((x) => doc(`${THU_MUC_LUOT_1}/cong-10-bao-cao.md`).includes(`**${x.soTb}**`)));
+// Một lần gọi bảng đang có trong kho cho các ca thử đạt đã lưu và hai ca dựng tay (nạp bảng tốn thời gian).
 const tay = [{ ...ca10, id: 'tay-rong', soTb: 'TAY-1', viDu: { ...ca10.viDu, trich: 'tb:tay-rong', ganDieuKien: {} } }, { ...ca10, id: 'tay-thieu', soTb: 'TAY-2', thieuPhieu: true, viDu: { ...ca10.viDu, trich: 'tb:tay-thieu' } }];
-const doTatCa = await caThu.doQuaBang([...kho10.caThu, ...tay]);
-const do10 = doTatCa.filter((x) => String(x.id).startsWith('tay-'));
-const doThat = doTatCa.filter((x) => !String(x.id).startsWith('tay-'));
+const doSong = await caThu.doQuaBang([...caDat.map((x) => ({ id: x.id, soTb: x.soTb, nhom: x.nhom, ma: x.ma, thieuPhieu: false, viDu: x.viDu })), ...tay]);
+const do10 = doSong.filter((x) => String(x.id).startsWith('tay-'));
+const hong = doSong.filter((x) => !String(x.id).startsWith('tay-') && x.ketQua !== 'DUNG_DICH');
+kiem(`ca thử cổng 10 đã lưu vẫn tới đúng mã trên bảng anh em hiện tại (hỏng thì sửa bảng hoặc chạy lại lượt, xem ${THU_MUC_LUOT_1}/README.md)`, hong.length === 0, hong.map((x) => `${x.soTb}:${x.ketQua}`).join(', '));
 kiem('ca thử cổng 10: ca không gán dữ kiện nào thì bảng dừng lại hỏi, không tự đi tới mã', do10[0].ketQua === 'THIEU_DU_KIEN' && Array.isArray(do10[0].thieu) && do10[0].thieu.length > 0, do10[0].ketQua);
 kiem('ca thử cổng 10: ca thiếu phiếu không được cho chạy qua bảng', do10[1].ketQua === 'THIEU_PHIEU');
 kiem('ca thử cổng 10: hai ca trùng trich thì dừng hẳn, không ghép bừa với dòng lỗi', await caThu.doQuaBang([tay[0], { ...tay[0], id: 'tay-trung' }]).then(() => false, (e) => /trùng trich/.test(e.message)));
 kiem('ca thử cổng 10: báo cáo nêu nhóm chưa có bảng là chưa làm được', caThu.veBaoCao(do10, ['a', 'b'], { nhomChuaCoBang: ['2106'] }).includes('CHƯA làm được') && caThu.KET_QUA_DO.includes('DUNG_DICH'));
-kiem('báo cáo cổng 10: phủ đủ mọi thông báo của đầu vào, hai mô hình khác nhau, không thiếu phiếu', doThat.length === that10.length && kho10.moHinh[0] !== kho10.moHinh[1] && doThat.every((x) => x.ketQua !== 'THIEU_PHIEU' && caThu.KET_QUA_DO.includes(x.ketQua)));
-kiem('báo cáo cổng 10: tệp trong kho trùng từng chữ với bản máy dựng lại từ hai phiếu đã lưu', caThu.veBaoCao(doThat, kho10.moHinh, kho10.boQua, kho10.hoi) === doc(`${THU_MUC_LUOT_1}/cong-10-bao-cao.md`));
-const viDuKho = caThu.viDuDat(doThat);
-const tepViDu = fs.readdirSync(path.join(GOC, THU_MUC_LUOT_1, 'vi-du')).sort();
-kiem('báo cáo cổng 10: thư mục ca thử đạt trong kho trùng bản máy dựng lại, không thừa không thiếu tệp', giong(tepViDu, Object.keys(viDuKho).sort().map((n) => `${n}.jsonl`)) && tepViDu.every((t) => doc(`${THU_MUC_LUOT_1}/vi-du/${t}`) === viDuKho[t.replace('.jsonl', '')]), tepViDu.join(','));
-kiem('báo cáo cổng 10: mỗi ca thử đạt chỉ mang câu trả lời mà cả hai phiếu cùng trích nguyên văn', doThat.filter((x) => x.ketQua === 'DUNG_DICH').length > 0 && doThat.filter((x) => x.ketQua === 'DUNG_DICH').every((x) => x.soDaGan === Object.keys(x.viDu.ganDieuKien).length && x.soDaGan > 0));
-kiem('báo cáo cổng 10: ca bảng đẩy ra ngoài nhóm được nêu kèm câu hỏi cấp nhóm mà hai phiếu cùng trả lời', doThat.filter((x) => x.ketQua === 'NGOAI_PHAM_VI').every((x) => doc(`${THU_MUC_LUOT_1}/cong-10-bao-cao.md`).includes(`**${x.soTb}**`)));
 kiem('scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs: không có ký tự phần trăm', !doc('scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs').includes(PT));
 
 xong();

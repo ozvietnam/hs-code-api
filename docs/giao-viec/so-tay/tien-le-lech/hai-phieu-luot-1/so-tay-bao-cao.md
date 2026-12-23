@@ -3,7 +3,7 @@
 Hai phiếu độc lập: `gemma4:31b` và `qwen4:35b-a3b` (mô hình chạy tại chỗ, không tốn phí). Phép so tất định, 0 LLM.
 Một điều kiện chỉ được nhận là thoả hoặc trái khi cả hai phiếu cùng nhãn và mỗi phiếu có câu trích nằm nguyên văn trong chữ thông báo.
 
-Đầu vào: thông báo ban hành từ ngày Danh mục đang áp dụng có hiệu lực, thuộc nửa dùng để đúc, còn hiệu lực, của 5 nhóm thử 3004, 2106, 3926, 8517, 3824. Đã loại 70 thông báo nửa thử (chỉ để đo, không để đúc) và 2 thông báo đã bị thay thế.
+Đầu vào của lượt: 90 thông báo ban hành từ ngày Danh mục đang áp dụng có hiệu lực, thuộc nửa dùng để đúc, còn hiệu lực lúc chạy phiếu, của 5 nhóm 2106, 3004, 3824, 3926, 8517. Thông báo nửa thử và thông báo đã bị thay thế không vào đây.
 
 Thông báo: 90. Điều kiện trên đường tới mã kết luận: 396.
 

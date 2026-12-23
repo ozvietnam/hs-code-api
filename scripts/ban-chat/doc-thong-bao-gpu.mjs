@@ -104,6 +104,13 @@ export function thongBaoNuaDucConHieuLuc(nhom) {
   return { ds, boQua };
 }
 
+/** Chữ của một thông báo theo số hiệu và mã kết luận, cắt đúng như lúc dựng đầu vào. Không thấy thì trả null. */
+export function chuThongBao(so, ma) {
+  if (!_thongBaoTuMoc) _thongBaoTuMoc = docJsonl(path.join(GOC, 'data/luat-goc/thong-bao.jsonl')).filter((t) => t.ngay && t.ngay >= MOC_DANH_MUC);
+  const t = _thongBaoTuMoc.find((x) => x.so === so && String(x.maLucBanHanh || '').replace(/\D/g, '') === ma);
+  return t ? gon(t.nguyenVan).slice(0, TRAN_CHU_THONG_BAO) : null;
+}
+
 export function taoVao(cacNhom = NHOM_THU) {
   const dong = []; const boQua = { nuaThu: 0, khongCoDieuKien: 0, maKhong8So: 0, daBiThayThe: 0 };
   for (const nhom of cacNhom) {

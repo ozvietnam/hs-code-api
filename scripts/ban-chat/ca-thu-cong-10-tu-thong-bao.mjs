@@ -7,8 +7,11 @@
  *        Dựng đầu vào cho hai phiếu đọc: mỗi thông báo kèm câu hỏi (cauHoi) của mọi điều kiện nằm trong các bảng anh em trên
  *        đường từ nhóm 4 số tới mã thông báo kết luận. Chỉ nhóm đã có bảng anh em (data/ho-so-ma/bang-anh-em/).
  *        Chạy phiếu bằng scripts/ban-chat/doc-thong-bao-gpu.mjs --vao=... như phiếu đọc theo sổ tay.
- *   --phieu-1=<a.jsonl> --phieu-2=<b.jsonl> [--ra=<kq.json>] [--bao-cao=<md>] [--ra-vi-du=<thư mục>]
- *        Đầu vào dựng lại từ kho (tất định) để báo cáo tái lập được. So hai phiếu: câu trả lời chỉ được nhận khi hai phiếu cùng nhãn và cùng có câu trích nguyên văn. Câu được nhận thành
+ *   --ghi-vao-nen=<vao.json> [nhóm ...]
+ *        Lưu đầu vào của lượt, dạng nén (không kèm chữ thông báo), để báo cáo của lượt tái lập được về sau.
+ *   --vao-nen=<vao.json> --phieu-1=<a.jsonl> --phieu-2=<b.jsonl> [--ghi-ket-qua=<json>] [--ket-qua-da-luu=<json>]
+ *        [--ra=<kq.json>] [--bao-cao=<md>] [--ra-vi-du=<thư mục>]
+ *        So hai phiếu: câu trả lời chỉ được nhận khi hai phiếu cùng nhãn và cùng có câu trích nguyên văn. Câu được nhận thành
  *        ganDieuKien (có = true, không = false); câu còn lại để trống. Rồi cho từng ca chạy qua bảng bằng chính cổng 10
  *        (scripts/ho-so-ma/cong.mjs). Ca tới đúng mã thông báo kết luận là ca thử đạt; ca lệch đích là việc cho người soát bảng.
  *
@@ -20,7 +23,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { GOC } from '../lib-luat.mjs';
 import { thongBaoNuaDucConHieuLuc, CA_BAY, NHOM_THU } from './doc-thong-bao-gpu.mjs';
-import { soMotDieuKien } from './so-hai-phieu-thong-bao.mjs';
+import { soMotDieuKien, nenVao, moVao } from './so-hai-phieu-thong-bao.mjs';
 
 const THU_MUC = path.join(GOC, 'data/ho-so-ma');
 const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l));
@@ -127,13 +130,26 @@ export async function doQuaBang(caThu) {
   return ra;
 }
 
-/** Dựng ca thử từ kho và hai tệp phiếu đã lưu (tất định, chưa chạy qua bảng). */
-export function caThuTuKho(tepPhieu1, tepPhieu2) {
-  const { dong, boQua } = taoVao();
+/** Dựng ca thử từ đầu vào đã lưu của lượt và hai tệp phiếu (tất định, chưa chạy qua bảng). */
+export async function caThuTuLuot(tepVaoNen, tepPhieu1, tepPhieu2) {
+  const nen = JSON.parse(fs.readFileSync(tepVaoNen, 'utf8'));
+  const dong = await moVao(nen);
   const ph1 = docJsonl(tepPhieu1); const ph2 = docJsonl(tepPhieu2);
   const hoi = {};
-  for (const d of dong) for (const x of d.dieuKien || []) if (x.dk && x.dk.startsWith('hs:')) hoi[x.dk] = { cauHoi: x.menhDe.replace(/^Câu trả lời là CÓ cho câu hỏi sau về hàng: /, ''), ma: x.ma, phu: x.phu === true };
-  return { caThu: dungCaThu(dong, ph1, ph2), boQua, hoi, moHinh: [ph1[0] && ph1[0].moHinh, ph2[0] && ph2[0].moHinh] };
+  for (const x of Object.values(nen.dieuKien)) hoi[x.dk] = { cauHoi: x.menhDe.replace(/^Câu trả lời là CÓ cho câu hỏi sau về hàng: /, ''), ma: x.ma, phu: x.phu === true };
+  return { caThu: dungCaThu(dong, ph1, ph2), boQua: nen.boQua || null, hoi, moHinh: [ph1[0] && ph1[0].moHinh, ph2[0] && ph2[0].moHinh] };
+}
+
+const TRUONG_KET_QUA = ['ketQua', 'thieu', 'bangTra', 'ungVien', 'chiTiet'];
+/** Kết quả dò bảng của lượt, dạng gọn để lưu vào kho: bảng sau này được sửa thì báo cáo của lượt vẫn dựng lại được. */
+export function nenKetQua(kq) {
+  return { khuon: 'ket-qua-do-bang@1', ketQua: kq.map((x) => Object.fromEntries([['id', x.id], ...TRUONG_KET_QUA.filter((k) => x[k] !== undefined).map((k) => [k, x[k]])])) };
+}
+/** Ghép ca thử dựng lại với kết quả dò bảng đã lưu. Lệch danh sách thì dừng hẳn. */
+export function ghepKetQua(caThu, nen) {
+  const theo = new Map(nen.ketQua.map((x) => [x.id, x]));
+  if (theo.size !== caThu.length || caThu.some((c) => !theo.has(c.id))) throw new Error('kết quả dò bảng đã lưu không khớp danh sách ca thử của lượt');
+  return caThu.map((c) => ({ ...c, ...theo.get(c.id) }));
 }
 
 /** Các ca tới đúng đích, xếp theo nhóm, theo đúng khuôn tệp --vi-du của cổng 10. Nhóm chưa có ca đạt thì không có tệp. */
@@ -213,10 +229,19 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     const that = dong.filter((x) => x.soTb); const so = that.map((x) => x.dieuKien.length).sort((x, y) => x - y);
     console.log(`đã ghi ${dong.length} dòng (${that.length} thông báo, ${dong.length - that.length} ca bẫy); câu hỏi: ${so.reduce((t, x) => t + x, 0)} (ít nhất ${so[0]}, giữa ${so[so.length >> 1]}, nhiều nhất ${so[so.length - 1]}); bỏ qua: ${JSON.stringify(boQua)}`);
   } else {
-    const p1 = lay('phieu-1'); const p2 = lay('phieu-2');
-    if (!p1 || !p2) { console.error('Cần --tao-vao=, hoặc --phieu-1= --phieu-2= (đầu vào dựng lại từ kho)'); process.exit(2); }
-    const { caThu, boQua, hoi, moHinh } = caThuTuKho(p1, p2);
-    const kq = await doQuaBang(caThu);
+    if (lay('ghi-vao-nen')) {
+      const { dong, boQua } = taoVao(nhom.length ? nhom : NHOM_THU);
+      const nen = nenVao(dong, { boQua });
+      fs.writeFileSync(lay('ghi-vao-nen'), JSON.stringify(nen, null, 1) + '\n');
+      console.log(`đã ghi đầu vào nén: ${nen.thongBao.length} thông báo, ${Object.keys(nen.dieuKien).length} câu hỏi`);
+      process.exit(0);
+    }
+    const p1 = lay('phieu-1'); const p2 = lay('phieu-2'); const vaoNen = lay('vao-nen');
+    if (!p1 || !p2 || !vaoNen) { console.error('Cần --tao-vao=, --ghi-vao-nen=, hoặc --vao-nen= --phieu-1= --phieu-2='); process.exit(2); }
+    const { caThu, boQua, hoi, moHinh } = await caThuTuLuot(vaoNen, p1, p2);
+    // Có --ket-qua-da-luu thì dựng báo cáo từ kết quả dò bảng của lượt; không thì cho chạy qua bảng đang có trong kho.
+    const kq = lay('ket-qua-da-luu') ? ghepKetQua(caThu, JSON.parse(fs.readFileSync(lay('ket-qua-da-luu'), 'utf8'))) : await doQuaBang(caThu);
+    if (lay('ghi-ket-qua')) fs.writeFileSync(lay('ghi-ket-qua'), JSON.stringify(nenKetQua(kq), null, 1) + '\n');
     if (lay('ra')) fs.writeFileSync(lay('ra'), JSON.stringify({ moHinh, kq }, null, 1) + '\n');
     if (lay('bao-cao')) fs.writeFileSync(lay('bao-cao'), veBaoCao(kq, moHinh, boQua, hoi));
     if (lay('ra-vi-du')) {

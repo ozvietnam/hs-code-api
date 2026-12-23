@@ -38,7 +38,7 @@ Hai phép đo dùng chung cách làm trên, khác nhau ở bộ mệnh đề:
 | Bảng đẩy hàng ra ngoài nhóm mà thông báo đã xếp vào | 3 (đều là `85177921`) |
 | Bảng đi tới mã khác | 0 |
 
-8 ca tới đúng mã nằm ở [`vi-du/3926.jsonl`](vi-du/3926.jsonl), đúng khuôn tệp `--vi-du` của cổng 10: `node scripts/ho-so-ma/cong.mjs --pham-vi 3926 --cong 10 --vi-du docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/vi-du/3926.jsonl`.
+8 ca tới đúng mã nằm ở [`vi-du/3926.jsonl`](vi-du/3926.jsonl), đúng khuôn tệp `--vi-du` của cổng 10 (`node scripts/ho-so-ma/cong.mjs --pham-vi 3926 --cong 10 --vi-du <tệp>` trả 8 mục kiểm, 0 lỗi). Kiểm thử chung cho 8 ca này chạy lại qua bảng mỗi lần, nên từ nay chúng là ca thử thật của bảng nhóm 3926.
 
 ## Việc cho người soát (máy không tự sửa sổ tay, không tự sửa bảng)
 
@@ -57,10 +57,27 @@ Hai phép đo dùng chung cách làm trên, khác nhau ở bộ mệnh đề:
 
 ## Làm lại
 
+Thư mục này giữ đủ ba thứ của lượt đo: đầu vào (dạng nén, không kèm chữ thông báo; chữ lấy lại từ `data/luat-goc/thong-bao.jsonl` theo số hiệu), hai phiếu, và kết quả dò bảng. Nhờ đó hai báo cáo dựng lại được từng chữ dù sau này kho có thêm thông báo, sổ tay hay bảng anh em được sửa.
+
+| Tệp | Là gì |
+|---|---|
+| `so-tay-vao.json`, `cong-10-vao.json` | đầu vào của lượt: danh sách thông báo và mệnh đề đã hỏi |
+| `so-tay-phieu-*.jsonl`, `cong-10-phieu-*.jsonl` | câu trả lời của từng mô hình, kèm câu trích |
+| `cong-10-ket-qua.json` | kết quả từng ca khi đi qua bảng anh em ngày 24/12/2026 |
+| `vi-du/3926.jsonl` | ca thử đạt, đúng khuôn `--vi-du` của cổng 10 |
+
 ```bash
-node scripts/ban-chat/so-hai-phieu-thong-bao.mjs --phieu-1=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/so-tay-phieu-1.jsonl --phieu-2=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/so-tay-phieu-2.jsonl --bao-cao=/tmp/so-tay-bao-cao.md
-node scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs --phieu-1=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/cong-10-phieu-1.jsonl --phieu-2=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/cong-10-phieu-2.jsonl --bao-cao=/tmp/cong-10-bao-cao.md
+node scripts/ban-chat/so-hai-phieu-thong-bao.mjs --vao-nen=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/so-tay-vao.json --phieu-1=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/so-tay-phieu-1.jsonl --phieu-2=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/so-tay-phieu-2.jsonl --bao-cao=/tmp/so-tay-bao-cao.md
+```
+
+```bash
+node scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs --vao-nen=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/cong-10-vao.json --phieu-1=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/cong-10-phieu-1.jsonl --phieu-2=docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/cong-10-phieu-2.jsonl --bao-cao=/tmp/cong-10-bao-cao.md
+```
+
+```bash
 node scripts/test-ban-chat-hai-phieu-va-phieu-net.mjs
 ```
 
-Kiểm thử cuối cùng so hai báo cáo và thư mục `vi-du/` trong kho với bản máy dựng lại từ các tệp phiếu, từng chữ một. Muốn chạy phiếu mới (nhóm khác, mô hình khác): dựng đầu vào bằng `--tao-vao=` của `scripts/ban-chat/doc-thong-bao-gpu.mjs` hoặc `scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs`, đăng ký việc qua hàng đợi máy chủ theo [`docs/van-hanh/chuan-mau-viec-gpu-131.md`](../../../../van-hanh/chuan-mau-viec-gpu-131.md).
+Lệnh thứ hai cho các ca đi qua bảng anh em **đang có** trong kho, nên sau khi bảng được sửa nó cho thấy ngay ca nào đổi kết quả (thêm `--ket-qua-da-luu=.../cong-10-ket-qua.json` để dựng lại đúng báo cáo của ngày đo). Kiểm thử ở lệnh thứ ba so hai báo cáo và thư mục `vi-du/` với bản dựng lại từ các tệp đã lưu, và cho 8 ca thử đạt chạy lại qua bảng hiện tại: ca nào thôi tới đúng mã thì kiểm thử đỏ. Khi đó sửa bảng; chỉ chạy lại lượt đo (và thay các tệp ở đây) khi bảng đổi mã điều kiện.
+
+Muốn chạy lượt mới (nhóm khác, mô hình khác, hoặc sau khi sổ tay và bảng đã sửa): dựng đầu vào bằng `--tao-vao=` (của `scripts/ban-chat/doc-thong-bao-gpu.mjs` cho phép dò sổ tay, của `scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs` cho phép dò bảng) và lưu bản nén bằng `--ghi-vao-nen=` (của `scripts/ban-chat/so-hai-phieu-thong-bao.mjs` hoặc `scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs`); đăng ký việc qua hàng đợi máy chủ theo [`docs/van-hanh/chuan-mau-viec-gpu-131.md`](../../../../van-hanh/chuan-mau-viec-gpu-131.md); ghi kết quả vào một thư mục lượt mới, không ghi đè lượt này.
