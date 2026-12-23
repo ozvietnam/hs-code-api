@@ -413,7 +413,7 @@ console.log('\n== #2958 Phần 2: bảng 8504 (72/72 lá, ca ERP NDR-240-24 / MR
       && qFwd.factKey === qRev.factKey
       && qFwd.ungVienPhanBiet.includes('8504') && qFwd.ungVienPhanBiet.includes('8537')
       && qRev.ungVienPhanBiet.includes('8504') && qRev.ungVienPhanBiet.includes('8537')
-      && /85\.04/.test(qFwd.questionVi) && /85\.37/.test(qFwd.questionVi),
+      && /8504/.test(qFwd.key || qFwd.khoa) && /8537/.test(qFwd.key || qFwd.khoa),
     JSON.stringify({ fwd: qFwd?.factKey, rev: qRev?.factKey })
   );
 

@@ -293,7 +293,7 @@ const tHoi = dsTatCa.filter((x) => x.quyTacTen === 'TEN_THI_TRUONG_CAN_HOI');
 ca('ttt-7: mỗi tên trọng tài là một thực thể chốt đúng mã, kiemCheo {A bên thắng, B trọng tài, khop, cach TRONG_TAI}, vết đủ 4 → 6 → 8 ghim được',
   tTT.length === nguonTT.length && nguonTT.every((o) => tTT.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot?.ma === o.ma && x.chot.cap === 8
     && x.chot.kiemCheo.cach === 'TRONG_TAI' && x.chot.kiemCheo.khop === true && x.chot.kiemCheo.A === o.moHinhA && x.chot.kiemCheo.B === o.moHinhB
-    && x.chot.vet.map((b) => b.bac).join() === '4 số,6 số,8 số' && x.chot.vet.every((b) => b.trich.every((y) => g.ghim(y.id, y.cau).ok)))), `${tTT.length} thực thể`);
+    && x.chot.vet.map((b) => b.bac).filter((b) => /^[468] số$/.test(b)).join() === '4 số,6 số,8 số' && x.chot.vet.every((b) => b.trich.every((y) => g.ghim(y.id, y.cau).ok)))), `${tTT.length} thực thể`);
 ca('ttt-8: mỗi tên cần hỏi là một thực thể KHÔNG chốt, hoiKhach giữ nguyên câu hỏi và thiếu, bậc hỏi 4 (HOI_BAC_4) hoặc sau bậc đã chắc (DUNG_HOI)',
   tHoi.length === nguonHoi.length && nguonHoi.every((o) => tHoi.some((x) => x.nguon === `thi-truong:${o.id}` && x.chot === null
     && x.hoiKhach.ketQua === o.ketQua && x.hoiKhach.cauHoi.join('\n') === o.cauHoi.map((s) => String(s).normalize('NFC').trim()).join('\n')

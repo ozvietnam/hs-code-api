@@ -498,13 +498,6 @@
             },
             "description": "Tên hàng THẬT từ tờ khai (mã Loại khác)"
           },
-          "productExamplesGenerated": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Câu máy sinh, chưa kiểm chứng"
-          },
           "addedByResidualGuard": {
             "type": "boolean",
             "description": "Mã Loại khác do hệ thống chèn thêm để cân nhắc"
@@ -3282,7 +3275,7 @@
     "/api/products": {
       "get": {
         "operationId": "dataset_products",
-        "summary": "Corpus sản phẩm cho mã \"Loại khác\"",
+        "summary": "Tên hàng thật (từ tờ khai) cho mã \"Loại khác\"",
         "description": "Rewrite tới /api/dataset?resource=products",
         "tags": [
           "Tra cứu"
@@ -3741,7 +3734,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-12-22",
+    "at": "2026-12-23",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }

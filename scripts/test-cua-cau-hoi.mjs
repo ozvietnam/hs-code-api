@@ -740,7 +740,7 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
       JSON.stringify(biBomKhac));
   }
 
-  // 4) Kiểm bất biến toàn kho & traLoiTienTri trên đủ >= 1.060 câu LIET_KE (6.303 cặp + 13 phân nhóm kín)
+  // 4) Kiểm bất biến toàn kho & traLoiTienTri trên đủ >= 1.060 câu LIET_KE (6.326 cặp + 13 phân nhóm kín)
   {
     const PHAN_NHOM_KIN_SET = new Set([
       '020760', '030633', '030639', '030742', '030749', '030811',
@@ -875,7 +875,7 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
       tongCauLietKe >= 1060 && maxSoNut <= 20 && viPhamLa.length === 0 && viPhamCha.length === 0,
       JSON.stringify({ tongCauLietKe, maxSoNut, viPhamLa: viPhamLa.slice(0, 5), viPhamCha: viPhamCha.slice(0, 5) }));
     kiem(`#3228 traLoiTienTri toàn kho (${tongCap} cặp): đạt ok=${okTong} (>= 3805), bay=${bayTong} (= 0) và 13 phân nhóm kín đạt đúng ${kinOk}/${kinCap} (= 38/41)`,
-      tongCap === 6303 && okTong >= 3805 && bayTong === 0 && kinOk === 38 && kinCap === 41,
+      tongCap === 6326 && okTong >= 3805 && bayTong === 0 && kinOk === 38 && kinCap === 41,
       JSON.stringify({ tongCap, okTong, bayTong, kinOk, kinCap }));
   }
 

@@ -50,7 +50,7 @@ function goi(cong, { khoa = null, query = {}, body } = {}) {
 }
 
 const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc', 'embedPool',
-  'provider', 'providers', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens']);
+  'provider', 'providers', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor']);
 const RE_MOC_GIO = /^(?:ms|ms[A-Z]\w*|\w+Ms)$/;
 const RE_DUONG_DAN = /\b(?:lib|scripts|data|api|legacy)\/[\w./-]+\.(?:m?js|jsonl?|py|md)\b/;
 
@@ -185,6 +185,8 @@ const CA = [
   ['search', 'gọn', { query: { q: 'giày thể thao', gon: '1' } }],
   ['dataset', 'cây biểu thuế', { query: { resource: 'hs_tree', hs: '8471', gon: '1' } }],
   ['dataset', 'thủ tục', { query: { resource: 'policy_procedures', hs: '64041190', gon: '1' } }],
+  ['dataset', 'tiền lệ theo mã', { query: { resource: 'precedents', hs: '85423100' } }], ['dataset', 'tiền lệ theo nhóm', { query: { resource: 'precedents', hs: '8542' } }],
+  ['dataset', 'tiền lệ theo tên', { query: { resource: 'precedents', q: 'bộ vi xử lý máy tính' } }], ['dataset', 'tiền lệ theo số hiệu', { query: { resource: 'precedents', maTb: '11693' } }],
 ];
 for (const [cong, ten, vao] of CA) {
   for (const [ai, khoa] of [['Cổng OZ', 'khoa-cong-thu'], ['công khai', null]]) {
@@ -214,6 +216,10 @@ const hoi = boNoiBo({ status: 'NEED_FACTS', results: [], canCuPhapLy: { trangTha
 check('lượt đang hỏi: căn cứ chỉ còn trạng thái, không chép lại các bước và điều khoản', JSON.stringify(hoi.canCuPhapLy) === '{"trangThai":"THIEU_DU_KIEN"}', hoi);
 check('đã có mã: giữ nguyên văn điều khoản', Boolean(cong.canCuPhapLy.dieuKhoan) === Boolean(chinh.canCuPhapLy.dieuKhoan) && Object.keys(cong.canCuPhapLy.dieuKhoan).length > 0);
 check('khách nhận mã, lý do, căn cứ y như bản đủ', cong.results.length > 0 && loi(cong) === loi(chinh), [cong.results, chinh.results]);
+const TIEN_LE = { query: { resource: 'precedents', hs: '85423100' } };
+const [tlKhach, tlDu] = [(await goi('dataset', { ...TIEN_LE, khoa: 'khoa-cong-thu' })).j, (await goi('dataset', { ...TIEN_LE, khoa: 'khoa-quan-tri-thu' })).j];
+const boHai = (ds) => ds.map(({ sourceFile, contributor, ...giu }) => giu);
+check('tiền lệ: khách nhận đủ mọi trường khác, chỉ bớt tên tệp và tên máy nhập', tlKhach.items.length > 0 && tlDu.items.some((x) => x.sourceFile) && JSON.stringify(tlKhach.items) === JSON.stringify(boHai(tlDu.items)), [tlKhach.items, tlDu.items]);
 check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.usage), Object.keys(cong));
 
 console.log(`\n${pass} pass, ${fail} fail`);

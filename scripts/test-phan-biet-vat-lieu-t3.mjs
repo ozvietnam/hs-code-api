@@ -201,8 +201,8 @@ check(`ReDoS: 40.000 từ lặp (${REDOS_LAU.length} ký tự) chạy ${msRedos}
   const pb8201 = H.cauPhanBietNhom('8201', ['8201', '7019'], moTaCa38);
   const pb7019 = H.cauPhanBietNhom('7019', ['7019', '8201'], moTaCa38);
   check('OZV-2102 (thuận cauPhanBietNhom): sinh câu PHAN_BIET_NHOM 2 chiều 82.01 ↔ 70.19 cho ca 38',
-    pb8201.length === 1 && pb8201[0].nguon === 'nhom8201.nhom' && /70\.19/.test(pb8201[0].questionVi)
-    && pb7019.length === 1 && pb7019[0].nguon === 'nhom7019.nhom' && /82\.01/.test(pb7019[0].questionVi),
+    pb8201.length === 1 && pb8201[0].nguon === 'nhom8201.nhom' && /7019/.test(pb8201[0].key || pb8201[0].khoa)
+    && pb7019.length === 1 && pb7019[0].nguon === 'nhom7019.nhom' && /8201/.test(pb7019[0].key || pb7019[0].khoa),
     { pb8201, pb7019 });
 
   const pbDoi8201 = H.cauPhanBietNhom('8201', ['8201', '7019'], 'Mai và xẻng bằng thép dùng trong nông nghiệp');
@@ -291,8 +291,8 @@ check(`ReDoS: 40.000 từ lặp (${REDOS_LAU.length} ký tự) chạy ${msRedos}
   const pb8543 = H.cauPhanBietNhom('8543', ['8543', '8471'], moTaCa47);
   const pb8471 = H.cauPhanBietNhom('8471', ['8471', '8543'], moTaCa47);
   check('OZV-2112 (thuận cauPhanBietNhom): sinh câu PHAN_BIET_NHOM 2 chiều 85.43 ↔ 84.71 cho ca 47',
-    pb8543.length === 1 && pb8543[0].nguon === 'nhom8543.nhom' && /84\.71/.test(pb8543[0].questionVi)
-    && pb8471.length === 1 && pb8471[0].nguon === 'nhom8471.nhom' && /85\.43/.test(pb8471[0].questionVi),
+    pb8543.length === 1 && pb8543[0].nguon === 'nhom8543.nhom' && /8471/.test(pb8543[0].key || pb8543[0].khoa)
+    && pb8471.length === 1 && pb8471[0].nguon === 'nhom8471.nhom' && /8543/.test(pb8471[0].key || pb8471[0].khoa),
     { pb8543, pb8471 });
 
   const pbDoi8543 = H.cauPhanBietNhom('8543', ['8543', '8471'], 'Máy gia tốc hạt dùng trong phòng thí nghiệm');
@@ -381,8 +381,8 @@ check(`ReDoS: 40.000 từ lặp (${REDOS_LAU.length} ký tự) chạy ${msRedos}
   const pb8449 = H.cauPhanBietNhom('8449', ['8449', '8515'], moTaCa183);
   const pb8515 = H.cauPhanBietNhom('8515', ['8515', '8449'], moTaCa183);
   check('OZV-2119 (thuận cauPhanBietNhom): sinh câu PHAN_BIET_NHOM 2 chiều 84.49 ↔ 85.15 cho ca 183',
-    pb8449.length === 1 && pb8449[0].nguon === 'nhom8449.nhom' && /85\.15/.test(pb8449[0].questionVi)
-    && pb8515.length === 1 && pb8515[0].nguon === 'nhom8515.nhom' && /84\.49/.test(pb8515[0].questionVi),
+    pb8449.length === 1 && pb8449[0].nguon === 'nhom8449.nhom' && /8515/.test(pb8449[0].key || pb8449[0].khoa)
+    && pb8515.length === 1 && pb8515[0].nguon === 'nhom8515.nhom' && /8449/.test(pb8515[0].key || pb8515[0].khoa),
     { pb8449, pb8515 });
 
   const pbDoi8449 = H.cauPhanBietNhom('8449', ['8449', '8515'], 'Máy sản xuất nỉ phớt từ mạng sợi đã chải');
@@ -472,8 +472,8 @@ check(`ReDoS: 40.000 từ lặp (${REDOS_LAU.length} ký tự) chạy ${msRedos}
   const pb6108 = H.cauPhanBietNhom('6108', ['6108', '6208'], moTaCa157);
   const pb6208 = H.cauPhanBietNhom('6208', ['6208', '6108'], moTaCa157);
   check('OZV-2126 (thuận cauPhanBietNhom): sinh câu PHAN_BIET_NHOM 2 chiều 61.08 ↔ 62.08 cho ca 157',
-    pb6108.length === 1 && pb6108[0].nguon === 'nhom6108.nhom' && /62\.08/.test(pb6108[0].questionVi)
-    && pb6208.length === 1 && pb6208[0].nguon === 'nhom6208.nhom' && /61\.08/.test(pb6208[0].questionVi),
+    pb6108.length === 1 && pb6108[0].nguon === 'nhom6108.nhom' && /6208/.test(pb6108[0].key || pb6108[0].khoa)
+    && pb6208.length === 1 && pb6208[0].nguon === 'nhom6208.nhom' && /6108/.test(pb6208[0].key || pb6208[0].khoa),
     { pb6108, pb6208 });
 
   const pbDoi6108 = H.cauPhanBietNhom('6108', ['6108', '6208'], 'Váy lót phụ nữ bằng sợi nhân tạo dệt kim');
@@ -591,8 +591,8 @@ check(`ReDoS: 40.000 từ lặp (${REDOS_LAU.length} ký tự) chạy ${msRedos}
   const pb6913 = H.cauPhanBietNhom('6913', ['6913', '9403'], moTaCa143);
   const pb9403 = H.cauPhanBietNhom('9403', ['9403', '6913'], moTaCa143);
   check('OZV-2141 (thuận cauPhanBietNhom): sinh câu PHAN_BIET_NHOM 2 chiều 69.13 ↔ 94.03 cho ca 143',
-    pb6913.length === 1 && pb6913[0].nguon === 'nhom6913.nhom' && /94\.03/.test(pb6913[0].questionVi)
-    && pb9403.length === 1 && pb9403[0].nguon === 'nhom9403.nhom' && /69\.13/.test(pb9403[0].questionVi),
+    pb6913.length === 1 && pb6913[0].nguon === 'nhom6913.nhom' && /9403/.test(pb6913[0].key || pb6913[0].khoa)
+    && pb9403.length === 1 && pb9403[0].nguon === 'nhom9403.nhom' && /6913/.test(pb9403[0].key || pb9403[0].khoa),
     { pb6913, pb9403 });
 
   const pbDoi6913 = H.cauPhanBietNhom('6913', ['6913', '9403'], 'Tượng sứ trang trí nội thất nhỏ để bàn');
@@ -623,7 +623,7 @@ check(`ReDoS: 40.000 từ lặp (${REDOS_LAU.length} ký tự) chạy ${msRedos}
   const BEN = 'Đất bentonite cho chó mèo đi vệ sinh / Bentonite / Vệ sinh thú cưng'; const CAT = 'Cát oxit silic và cát thạch anh tự nhiên dùng trong ngành công nghiệp kính';
   check('OZV-2149: C5 25.05 → 25.08 còn đủ trích nguồn, chiều ngược không còn',
     D.canhTu('2505', 'C5', { toiDa: Infinity }).some((e) => e.toi === '2508' && e.nguon === 'nhom2505.nhom') && !D.canhTu('2508', 'C5', { toiDa: Infinity }).some((e) => e.toi === '2505'));
-  check('OZV-2149: bentonite đang ở 25.05 thì kéo và hỏi sang 25.08', D.moRongUngVien(['2505'], BEN, { toiDa: 10 }).some((x) => x.nhom === '2508') && H.cauPhanBietNhom('2505', ['2505', '2508'], BEN).some((x) => /25\.08/.test(x.questionVi)));
+  check('OZV-2149: bentonite đang ở 25.05 thì kéo và hỏi sang 25.08', D.moRongUngVien(['2505'], BEN, { toiDa: 10 }).some((x) => x.nhom === '2508') && H.cauPhanBietNhom('2505', ['2505', '2508'], BEN).some((x) => /2508/.test(x.key || x.khoa)));
   check('OZV-2149 (ca ngược): hàng cát không bị kéo sang 25.08, không câu nào hỏi bentonite có phải cát không', !D.moRongUngVien(['2505'], CAT).some((x) => x.nhom === '2508') && H.cauPhanBietNhom('2508', ['2508', '2505'], BEN).every((x) => !/cát/.test(x.questionVi)));
 }
 

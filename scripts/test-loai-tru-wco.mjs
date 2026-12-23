@@ -105,8 +105,8 @@ kiem('ca ngược: cổng công khai lib/wco-op.js#view vẫn chặn 392490/4 (h
   const pb3926 = H.cauPhanBietNhom('3926', ['3926', '4014'], moTa);
   kiem('OZV-2099 (thuận): cauPhanBietNhom 2 chiều khớp ca 82 gặm nướu / silicone',
     pb4014.length >= 1 && pb3926.length >= 1
-    && pb4014.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /39\.26|40\.14/.test(q.questionVi))
-    && pb3926.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /39\.26|40\.14/.test(q.questionVi)),
+    && pb4014.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /3926|4014/.test(q.key))
+    && pb3926.some((q) => q.loai === 'PHAN_BIET_NHOM' && q.canCu === 'so-tay' && /3926|4014/.test(q.key)),
     JSON.stringify({ pb4014, pb3926 }));
 
   const pbNguoc4014 = H.cauPhanBietNhom('4014', ['4014', '3926'], 'bao tránh thai bằng cao su lưu hoá');
@@ -163,8 +163,8 @@ kiem('ca ngược: cổng công khai lib/wco-op.js#view vẫn chặn 392490/4 (h
   const g8479 = soTayGates({ hs: '84798210', productText: moTa172, productName: 'Máy xay bột khô', candidateHeadings: ['8479', '8437'] });
   const ht172 = phanTichHoiTruoc4So({ moTa: moTa172, ungVien: ['8437', '8479'] });
   kiem('OZV-2116 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 172',
-    pb8437.length === 1 && pb8437[0].nguon === 'nhom8437.nhom' && /84\.79/.test(pb8437[0].questionVi)
-    && pb8479.length === 1 && pb8479[0].nguon === 'nhom8479.nhom' && /84\.37/.test(pb8479[0].questionVi)
+    pb8437.length === 1 && pb8437[0].nguon === 'nhom8437.nhom' && /8479/.test(pb8437[0].key || pb8437[0].khoa)
+    && pb8479.length === 1 && pb8479[0].nguon === 'nhom8479.nhom' && /8437/.test(pb8479[0].key || pb8479[0].khoa)
     && (g8437.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8479')
     && (g8479.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8437')
     && ht172.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -230,8 +230,8 @@ kiem('ca ngược: cổng công khai lib/wco-op.js#view vẫn chặn 392490/4 (h
   const g8479 = soTayGates({ hs: '84798210', productText: moTa189, productName: 'Máy nghiền trục đơn', candidateHeadings: ['8479', '8477'] });
   const ht189 = phanTichHoiTruoc4So({ moTa: moTa189, ungVien: ['8477', '8479'] });
   kiem('OZV-2125 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 189',
-    pb8477.length === 1 && pb8477[0].nguon === 'nhom8477.nhom' && /84\.79/.test(pb8477[0].questionVi)
-    && pb8479.length === 1 && pb8479[0].nguon === 'nhom8479.nhom' && /84\.77/.test(pb8479[0].questionVi)
+    pb8477.length === 1 && pb8477[0].nguon === 'nhom8477.nhom' && /8479/.test(pb8477[0].key || pb8477[0].khoa)
+    && pb8479.length === 1 && pb8479[0].nguon === 'nhom8479.nhom' && /8477/.test(pb8479[0].key || pb8479[0].khoa)
     && (g8477.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8479')
     && (g8479.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8477')
     && ht189.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -297,8 +297,8 @@ kiem('ca ngược: cổng công khai lib/wco-op.js#view vẫn chặn 392490/4 (h
   const g3926 = soTayGates({ hs: '39269099', productText: moTa113, productName: 'Dây buộc trang trí tóc', candidateHeadings: ['3926', '9615'] });
   const ht113 = phanTichHoiTruoc4So({ moTa: moTa113, ungVien: ['9615', '3926'] });
   kiem('OZV-2137 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 113',
-    pb9615.length === 1 && pb9615[0].nguon === 'nhom9615.nhom' && /39\.26/.test(pb9615[0].questionVi)
-    && pb3926.length === 1 && pb3926[0].nguon === 'ch39.chuong' && /96\.15/.test(pb3926[0].questionVi)
+    pb9615.length === 1 && pb9615[0].nguon === 'nhom9615.nhom' && /3926/.test(pb9615[0].key || pb9615[0].khoa)
+    && pb3926.length === 1 && pb3926[0].nguon === 'ch39.chuong' && /9615/.test(pb3926[0].key || pb3926[0].khoa)
     && (g9615.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3926')
     && (g3926.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9615')
     && ht113.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -366,8 +366,8 @@ kiem('ca ngược: cổng công khai lib/wco-op.js#view vẫn chặn 392490/4 (h
   const g9017 = soTayGates({ hs: '90172010', productText: moTa165, productName: 'Bút mực', candidateHeadings: ['9017', '9608'] });
   const ht165 = phanTichHoiTruoc4So({ moTa: moTa165, ungVien: ['9608', '9017'] });
   kiem('OZV-2148 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 165',
-    pb9608.length === 1 && pb9608[0].nguon === 'nhom9608.nhom' && /90\.17/.test(pb9608[0].questionVi)
-    && pb9017.length === 1 && pb9017[0].nguon === 'nhom9017.nhom' && /96\.08/.test(pb9017[0].questionVi)
+    pb9608.length === 1 && pb9608[0].nguon === 'nhom9608.nhom' && /9017/.test(pb9608[0].key || pb9608[0].khoa)
+    && pb9017.length === 1 && pb9017[0].nguon === 'nhom9017.nhom' && /9608/.test(pb9017[0].key || pb9017[0].khoa)
     && (g9608.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9017')
     && (g9017.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9608')
     && ht165.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC

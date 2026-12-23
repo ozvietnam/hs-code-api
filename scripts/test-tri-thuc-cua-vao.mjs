@@ -32,20 +32,136 @@ ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "b
   ca('vết chưa đạt: móng tay giả khai daKiemVet=false, hướng dẫn nói là mã gợi ý và phải đối chiếu, không nói đủ căn cứ',
     a.ketLuan && a.ketLuan.daKiemVet === false && /Mã gợi ý từ từ điển: 39269099/.test(a.huongDan) && /đối chiếu chú giải/.test(a.huongDan)
     && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(a.huongDan));
-  const datVet = await timTriThuc('Hạt dao bào');
-  ca('NGUOC vết đạt: "Hạt dao bào" khai daKiemVet=true, hướng dẫn nói đủ căn cứ và không cần gọi thêm công cụ',
-    datVet.ketLuan && datVet.ketLuan.ma === '82082000' && datVet.ketLuan.daKiemVet === true && /^Đủ căn cứ: dùng mã 82082000/.test(datVet.huongDan)
+  const datVet = await timTriThuc('Pallet thép');
+  const thieuThep = await timTriThuc('Hạt dao bào');
+  ca('vết đạt nhưng khách chưa nói chất liệu: "Hạt dao bào" phải hỏi (thép 82.08, gốm kim loại 82.09)', thieuThep.ketLuan?.ma === '82082000' && /chất liệu: thép/.test((thieuThep.ketLuan.khachChuaNoi || []).join()));
+  ca('NGUOC vết đạt: "Pallet thép" khai daKiemVet=true, hướng dẫn nói đủ căn cứ và không cần gọi thêm công cụ',
+    datVet.ketLuan && datVet.ketLuan.ma === '73269099' && datVet.ketLuan.daKiemVet === true && !datVet.ketLuan.khachChuaNoi && /^Đủ căn cứ: dùng mã 73269099/.test(datVet.huongDan)
     && /Không cần gọi thêm công cụ/.test(datVet.huongDan));
   const muc = ['39', '73', '82', '84', '90'].flatMap((ch) => napThucThe(ch)).filter((x) => x.chot && /^thi-truong:/.test(x.nguon || ''));
   const dem = { dat: 0, chuaDat: 0, sai: [] };
   for (let i = 0; i < muc.length; i += 5) {
     const kl = (await timTriThuc(muc[i].ten)).ketLuan;
     if (!kl || kl.thucThe !== muc[i].ten) continue;
-    const that = kiemVet({ vet: muc[i].chot.vet }).dat === true;
+    // Hai mục cùng tên, cùng mã (hai lô hàng): cửa vào dùng mục đã đủ vết nếu có.
+    const that = muc.some((x) => x.ten === muc[i].ten && x.chot.ma === muc[i].chot.ma && kiemVet({ vet: x.chot.vet }).dat === true);
     dem[that ? 'dat' : 'chuaDat'] += 1;
-    if (kl.daKiemVet !== that || /Đủ căn cứ/.test(kl.huongDan) !== that) dem.sai.push(muc[i].ten);
+    if (kl.daKiemVet !== that || /Đủ căn cứ/.test(kl.huongDan) !== (that && !kl.khachChuaNoi)) dem.sai.push(muc[i].ten);
   }
   ca(`daKiemVet khớp kiemVet của chính mục trên mẫu năm chương (đạt ${dem.dat}, chưa đạt ${dem.chuaDat})`, dem.sai.length === 0 && dem.dat > 0 && dem.chuaDat > 0, dem.sai.slice(0, 5).join(' | '));
+}
+// Mục đúc từ một lô hàng thật: mã chỉ đúng với chất liệu, công dụng của lô đó. Khách chưa nói thì phải hỏi, không được bảo dùng mã ngay.
+for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spandex/], ['Giày sục nữ', '64029990', /nhựa PU/], ['Túi xách du lịch', '42029290', /Nhựa kết hợp/]]) {
+  const k = await timTriThuc(cau);
+  ca(`khách chưa nói dữ kiện: "${cau}" còn mã ${ma} nhưng bảo hỏi khách, không nói đủ căn cứ`, k.ketLuan?.ma === ma && k.ketLuan.daKiemVet === true && thieu.test((k.ketLuan.khachChuaNoi || []).join())
+    && /hỏi khách trước/.test(k.huongDan) && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(k.huongDan), JSON.stringify(k.ketLuan || null).slice(0, 300));
+}
+// Từng loại dữ kiện quyết mã, và ca ngược: khách đã nói, hoặc giả định chỉ là điều thường thấy, thì không hỏi.
+{
+  const { duKienChuaNoi } = require('../lib/tri-thuc/du-kien-lo.js');
+  const { chu: chuBieu } = require('../lib/tri-thuc/ghim-toa-do.js');
+  for (const [ten, cau, ma, giaDinh, hoi] of [
+    ['chất liệu, tên chỉ nói lớp chung', 'Màng nhựa chống dính', '39206299', ['chất liệu: Nhựa PET'], true],
+    ['chất liệu gồm toàn chữ chung', 'Cài áo', '71171920', ['chất liệu: Hợp kim kim loại'], true],
+    ['chất liệu khách đã nói', 'Màng nhựa PET chống dính', '39206299', ['chất liệu: Nhựa PET'], false],
+    ['chất liệu không quyết mã ở nhóm này', 'Đồng hồ đo áp suất nước', '90262090', ['chất liệu: Kim loại ; công dụng: Đo áp suất đường ống nước'], false],
+    ['giả định viết thành câu có vật liệu', 'Dép guốc', '64029990', ['cả mũ dép và đế ngoài đều bằng plastic; không có mũi bảo vệ'], true],
+    ['bộ phận của máy chưa nêu', 'Vấu 3 cạnh', '84139190', ['bộ phận của máy bơm bùn loại piston tịnh tiến'], true],
+    ['mô hình tả món cụ thể hơn món khách nói', 'Trục cơ', '84831090', ['trục truyền động trạm bơm nhũ tương'], true],
+    ['con số khách đã nói', 'Động cơ xăng 100cc xe golf', '84073219', ['Dung tích xi lanh trên 50 cc nhưng không quá 110 cc'], false],
+    ['con số khách chưa nói', 'Động cơ xăng xe golf', '84073219', ['Dung tích xi lanh trên 50 cc nhưng không quá 110 cc'], true],
+    ['giả định thông thường', 'Giày lười vải đế cao su', '64041990', ['Giày lười thời trang không có mũi giày gắn bảo vệ.'], false],
+    ['điều kiện của biểu: đế ngoài bằng gì', 'Giày lười thời trang', '64041990', [], true],
+    ['điều kiện của biểu: không có ren', 'Chốt sắt', '73182400', [], true],
+    ['điều kiện của biểu: công suất', 'Quạt hút thông gió (ventilating fan) 30cm', '84145191', [], true],
+    ['điều kiện của biểu: công suất, khách đã nói', 'Quạt hút thông gió 30cm 45W có lưới bảo vệ', '84145191', [], false],
+    ['điều kiện của biểu: chạy điện', 'Đai massage', '90191010', [], true],
+    ['điều kiện của biểu: chạy điện, khách đã nói', 'Đai massage chạy pin', '90191010', [], false],
+    ['điều kiện của biểu: máy chủ', 'Gầu tải nhựa', '84313990', [], true],
+    ['điều kiện của biểu: trừ khoan đá', 'Mũi khoan chân lục giác', '82075000', [], true],
+    ['dòng cùng cấp chạm một phần lời khách', 'Đèn LED gắn gầm xe', '85122099', [], true],
+    ['dòng cùng cấp không chạm lời khách', 'Đồng hồ đo áp suất nước', '90262090', [], false],
+    ['phần tuỳ chọn không phải điều kiện', 'Bàn phím máy tính USB', '84716030', [], false],
+    ['điều kiện của biểu: từ nguyên liệu gì', 'Than hoạt tính lọc nước', '38021010', [], true],
+    ['điều kiện của biểu: dạng tấm rời', 'Tấm nhựa PVC trải sàn', '39181011', [], true],
+    ['điều kiện của biểu: loại điện tử', 'Thiết bị gây mê (anesthesia machine) 3 vaporizer', '90189031', [], true],
+    ['dòng cùng cấp đòi điện áp, khách chỉ nói dòng điện', 'Relay nhiệt (overload relay) 20-25A', '85364990', [], true],
+    ['dòng cùng cấp là chất liệu khác', 'Khay giấy đựng thực phẩm', '48236900', [], false],
+    ['chữ "cơ" không phải "động cơ"', 'Đồng hồ đo áp suất cơ', '90262090', [], false],
+    ['PET là poly(etylen terephtalat)', 'Màng PET trong 50 micron cuộn 1000m', '39206299', [], false],
+    ['thép không gỉ và inox là một', 'Chảo thép không gỉ nhà bếp', '73239310', ['chất liệu: Inox 430'], false],
+    ['không có giả định', 'Bàn phím máy tính có dây', '84716030', [], false],
+    ['nhóm chỉ gom theo vật liệu (39.26), khách chưa nói vật liệu', 'Phụ kiện lắp vào đồ nội thất, thân xe', '39263000', [], true],
+    ['nhóm chỉ gom theo vật liệu, khách đã nói', 'Phụ kiện nhựa lắp vào đồ nội thất', '39263000', [], false],
+    ['khách nói đúng vật liệu của dòng cùng cấp: nhựa là plastic', 'Khung ghế plastic', '94019999', [], true],
+    ['khách nói đúng vật liệu của dòng cùng cấp: nhựa', 'Khung ghế nhựa', '94019999', [], true],
+    ['nhóm chỉ gom theo vật liệu, chữ "khác" đứng sau vật liệu (44.21)', 'Kệ đứng', '44219999', [], true],
+    ['nhóm chỉ gom theo vật liệu, chữ "khác" đứng sau vật liệu (69.14)', 'Cái chén', '69149000', [], true],
+    ['công dụng khách nói trùng trọn dòng cùng cấp', 'Ghế nhựa dùng cho xe có động cơ', '94018000', [], true],
+    ['khách nói ngược điều kiện: chưa lắp ráp', 'Còi xe máy điện, chưa lắp ráp', '85123010', [], true],
+    ['khách nói ngược điều kiện: có ren', 'Chốt sắt có ren', '73182400', [], true],
+    ['dòng kể nhiều món, khách gọi đúng một món', 'Bàn chải đánh răng trẻ em', '96032100', [], false],
+    ['giả định là chữ dòng cha của chính đường tới mã', 'Bàn chải đánh răng trẻ em', '96032100', [chuBieu('bieu:96032')], false],
+    ['khách nói ngược vế đứng sau chữ "và"', 'Ống khoan bằng thép không gỉ, có ren ở đầu ống', '73042210', [], true],
+    ['khách nói ngược vế đứng sau ngoặc tuỳ chọn', 'Hợp chất đã ngưng tụ thêm', '29342000', [], true],
+    ['khách nói ngược khi dòng biểu còn chữ đứng sau', 'Lưới thép không hàn', '73143100', [], true],
+    ['khách nói ngược chính tên nhóm', 'Tấm phim chưa phơi sáng', '37040090', [], true],
+    ['khách nói ngược chính tên nhóm: lốp cũ', 'Lốp xe máy đã qua sử dụng', '40114000', [], true],
+    ['máy tính là máy xử lý dữ liệu tự động', 'Bộ phận máy tính', '84733010', [], false],
+    ['nhóm kể nhiều vật liệu trong ngoặc: xơ carbon', 'Sợi carbon', '68151100', [], false],
+    ['polycarbonat là plastic', 'Tấm nhựa PC (polycarbonate) dày 3mm trong suốt', '39206110', [], false],
+  ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
+  // Đi trọn đường thật, không chỉ gọi hàm lẻ: giả định do cửa vào tự đưa có thể là chữ của dòng cha.
+  { const { diBacPhanLoai } = require('../lib/tri-thuc/bo-di-bac.js'); const b = await diBacPhanLoai({ tenHang: 'Bàn chải đánh răng trẻ em' }, { kemRuiRo: false });
+    ca('đường thật: "Bàn chải đánh răng trẻ em" chốt 96032100, không hỏi máy chủ', b.trangThai === 'CHOT' && b.maChot === '96032100', JSON.stringify([b.trangThai, b.maChot, b.cauHoi])); }
+  // Điều không hỏi thì phải nói ra: mọi dòng cùng cấp mà mã ngầm loại đều nằm trong lời hướng dẫn, không điều nào bị bỏ qua im lặng.
+  const { giaDinhTuBieu } = require('../lib/tri-thuc/du-kien-lo.js');
+  for (const [cau, ma, dong] of [['Khay giấy đựng thực phẩm', '48236900', /Từ tre/], ['Ghế nhựa', '94018000', /Ghế dùng cho phương tiện bay/], ['Micro không dây', '85181019', /dải tần số/], ['Đèn LED chiếu sáng ngoài trời dạng dây', '94054260', /Đèn pha/], ['Cánh quạt ly tâm lồng sóc', '84149029', /máy thổi khí/i], ['Thẻ nhớ microSD 128GB Class10 UHS-I', '85235119', /máy vi tính/]]) {
+    const noi = giaDinhTuBieu(cau, ma); const k = (await timTriThuc(cau)).ketLuan;
+    ca(`nói rõ dòng cùng cấp đã ngầm loại: "${cau}"`, noi.some((x) => /^hàng không phải "/.test(x) && dong.test(x)) && (!/^Đủ căn cứ/.test(k?.huongDan || '') || (/hàng không phải "/.test(k.huongDan) && k.giaDinh.some((x) => /^hàng không phải "/.test(x)))), JSON.stringify([noi, k?.huongDan]));
+  }
+  for (const [cau, ma, mau] of [['Còi xe máy điện', '85123010', /hàng là loại "[^"]*lắp ráp/], ['Lốp xe đạp', '40115000', /hàng là loại "[^"]*cao su/]]) {
+    const noi = giaDinhTuBieu(cau, ma); ca(`nói rõ điều biểu thuế đòi mà khách chưa nói: "${cau}"`, noi.some((x) => mau.test(x)), JSON.stringify(noi));
+  }
+  // Giả định nêu ra phải đúng với chính mã đó: vật liệu ở chỗ khác trong tên nhóm, cụm tuỳ chọn, tên dòng cha đều không phải giả định.
+  for (const [cau, ma] of [['Giấy nhám chà gỗ nền giấy kraft phủ hạt mài silic cacbua', '68052000'], ['Bộ bài (cards) trading card Pokemon', '95044000'], ['Bàn phím máy tính có dây', '84716030'], ['Chuột máy tính có dây', '84716040'], ['Thú nhồi bông', '95030060'], ['Dây nhôm tròn tráng men', '85441900'], ['Dây thừng xoắn polypropylen chịu lực kéo neo tàu', '56074900'], ['Đũa tre', '44191200'], ['Cây hoa hồng', '06024000'],
+    ['Đinh bấm', '74151020'], ['Khăn vệ sinh', '48189000'], ['Túi đựng hàng', '48194000'], ['Đồ dùng một lần', '48239099'], ['Màng xenlulo tái sinh', '39207110'], ['Tấm xenlulo axetat', '39207300'], ['Thanh cao su', '40069090']]) {
+    const noi = giaDinhTuBieu(cau, ma); ca(`không bịa giả định "hàng là loại": "${cau}"`, !noi.some((x) => /^hàng là loại/.test(x)), JSON.stringify(noi));
+  }
+  // Quét mọi nhóm: câu vật liệu chép từ tên nhóm không được bỏ mất phần đi liền sau ("có đầu bịt đồng", "chưa lưu hóa", "tấm xenlulo").
+  {
+    const loi = []; let co = 0;
+    for (const ma of Object.keys(require('../lib/data').taxData).filter((k) => /^\d{8}$/.test(k) && k >= '3916' && k < '84')) {
+      const cau = /^hàng là loại "((?:mũ giày )?bằng [^"]+)"/.exec(giaDinhTuBieu('hàng mẫu', ma)[0] || '')?.[1]; if (!cau) continue; co += 1;
+      const ten = chuBieu(`bieu:${ma.slice(0, 4)}`).normalize('NFC').replace(/\s*\([^()]*\)/gu, '').replace(/\s+,/g, ','); const vt = ten.toLowerCase().indexOf(cau.toLowerCase());
+      if (vt >= 0 && (/^\s+(?:có|đã|chưa|thu được)(?!\p{L})/iu.test(ten.slice(vt + cau.length)) || /^[^;]*xenlulo/iu.test(ten.slice(vt + cau.length)))) loi.push(`${ma} ${cau}`);
+    }
+    ca(`câu vật liệu của ${co} mã không bỏ mất điều kiện đi liền sau`, co > 500 && loi.length === 0, loi.slice(0, 5).join('; '));
+  }
+  ca('tên chất "Poly (vinyl clorua)" giữ trọn', giaDinhTuBieu('Hạt nhựa nguyên sinh', '39041010').some((x) => x.includes('Poly (vinyl clorua), chưa pha trộn')), JSON.stringify(giaDinhTuBieu('Hạt nhựa nguyên sinh', '39041010')));
+  for (const [cau, ma, dong] of [['Đầu vít 4 cạnh', '82079000', /Dụng cụ để khoan đá/], ['Phụ tùng ô tô', '87089980', /./], ['Bộ phận kính hiển vi', '90314990', /./]]) {
+    const noi = giaDinhTuBieu(cau, ma); ca(`dòng gom "Các … khác" cũng phải nói rõ dòng đã ngầm loại: "${cau}"`, noi.some((x) => /^hàng không phải "/.test(x) && dong.test(x)) || duKienChuaNoi(cau, { ma }).length > 0, JSON.stringify(noi));
+  }
+  // Trên toàn biểu: khách nói ngược điều kiện của bất kỳ dòng nào trên đường tới mã thì phải hỏi, không được dùng mã.
+  {
+    const { conTrucTiepBieu } = require('../lib/tri-thuc/bac-bieu.js'); const { chu } = require('../lib/tri-thuc/ghim-toa-do.js'); let n = 0; const sot = [];
+    const di = (nut, duong) => { for (const c of conTrucTiepBieu(nut)) {
+      const d = [...duong, chu(c).normalize('NFC').replace(/^[\s-]+|[:\s]+$/gu, '')]; const ma = c.replace('bieu:', '');
+      if (/^\d{8}$/.test(ma)) for (const v of d.flatMap((x) => x.split(/[,;]/))) {
+        const m = /^\s*(?:loại\s+)?(đã|chưa|không có|có|không)\s+(?:được\s+)?(?!hoặc)(\p{L}+(?: \p{L}+)?)\s*$/iu.exec(v);
+        if (m) { n += 1; const cau = `hàng mẫu ${/^(?:chưa|không)/iu.test(m[1]) ? 'đã được' : 'chưa'} ${m[2]}`; if (!duKienChuaNoi(cau, { ma }).length) sot.push(`${ma} ${cau}`); }
+      }
+      di(c, d);
+    } };
+    for (let i = 101; i < 9800; i += 1) di(`bieu:${String(i).padStart(4, '0')}`, []);
+    ca('khách nói ngược điều kiện của biểu thì luôn phải hỏi (toàn biểu)', n > 500 && sot.length === 0, `${n} câu, sót ${sot.slice(0, 5).join(' | ')}`);
+  }
+  ca('khách nói đúng vật liệu của dòng cùng cấp thì không nói "hàng không phải" dòng đó', !giaDinhTuBieu('Khung ghế plastic', '94019999').some((x) => /không phải[^;]*bằng plastic/iu.test(x)), JSON.stringify(giaDinhTuBieu('Khung ghế plastic', '94019999')));
+  const cauHoi = [['Mũ nida đội đầu', '65050010', ['làm từ vải dệt kim, nỉ (không tết ghép từ dải nhóm 65.04 (sợi), không bằng da nhóm 65.06) và sử dụng cho mục đích tôn giáo']], ['Vòng đệm thép', '62042300', ['vải dệt thoi không thuộc nhóm 59.03, 59.06 hoặc 59.07']], ['Gầu tải nhựa', '84313990', []]]
+    .flatMap(([q, ma, giaDinh]) => duKienChuaNoi(q, { ma, giaDinh }));
+  ca('câu đem hỏi khách không nhắc số nhóm, không cụt, không lệch ngoặc', cauHoi.length >= 3 && cauHoi.every((c) => !/\d{2}\.\d{2}|nhóm \d/.test(c) && !/[,;:(]$|\)/.test(c)), cauHoi.join(' | '));
+  const t0 = Date.now(); duKienChuaNoi('dây da nhựa '.repeat(40000), { ma: '64029990', giaDinh: ['bộ phận của '.repeat(40000), 'chất liệu: nhựa '.repeat(40000), '100 mm '.repeat(40000)] });
+  ca('dữ kiện quyết mã: chuỗi lặp 40.000 lần dưới 2 giây', Date.now() - t0 < 2000, String(Date.now() - t0));
 }
 ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan || b.thucThe[0].ten === b.ketLuan.thucThe && !b.thucThe[0].vaCham);
 ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
@@ -253,9 +369,9 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
 // BO_QUA_BAC (Quy tắc 6): thực thể chốt 39269059 mà vết bỏ nút tiêu đề 3926905 → điều kiện của tiêu đề thành giả định, không im lặng.
 {
   const k = await timTriThuc('Chốt nhựa PP');
-  ca('BO_QUA_BAC: "Chốt nhựa PP" kết luận 39269059 kèm giả định "Các sản phẩm dùng cho công nghiệp" + boQuaBac', k.ketLuan && k.ketLuan.ma === '39269059'
-    && k.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp') && (k.ketLuan.boQuaBac || []).includes('bieu:3926905')
-    && /Các sản phẩm dùng cho công nghiệp/.test(k.ketLuan.huongDan));
+  // Lượt soát loại trừ đã thêm nút tiêu đề vào vết (không còn boQuaBac), nhưng điều kiện của nó vẫn là giả định, không được im lặng.
+  ca('BO_QUA_BAC: "Chốt nhựa PP" kết luận 39269059, vẫn kèm giả định "Các sản phẩm dùng cho công nghiệp"', k.ketLuan && k.ketLuan.ma === '39269059'
+    && k.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp') && !k.ketLuan.boQuaBac);
   const d = await timTriThuc('Dây thun TPU - T4024 (12000 sợi/kg, Chất liệu nhựa TPU, dùng để cột sản phẩm trong sản xuất,điện tử, NSX:Guangzhou Qianrui Rubber & Plastic Co., Ltd., mới 100%, mới 100%)');
   ca('BO_QUA_BAC: "Dây thun TPU…" 39269059 có giả định công nghiệp', d.ketLuan && d.ketLuan.ma === '39269059' && d.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp'));
   ca('BO_QUA_BAC: gói vẫn ≤ trần 8 KB', k.kichThuoc <= TRAN && d.kichThuoc <= TRAN);
@@ -367,10 +483,16 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
 
   // Trùng y tên một mục từ điển đã đạt kiemVet: trần Bước 0 và nhóm cạnh tranh của phễu không xoá kết luận.
   const caPheu = { kiemCongB0: true, kemPheu7Kenh: true, tuyChonTraWebB0: { cheDo: 'off' } };
-  const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', caPheu);
-  ca('phễu: "Hạt dao bào" trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
+  const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'thép', purpose: 'bào gỗ' } });
+  ca('phễu: "Hạt dao bào" bằng thép, trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
     rDao.ketLuan?.ma === '82082000' && rDao.ketLuan.daKiemVet === true && rDao.congBanChatB0?.tranBacChoPhep < 8
     && rDao.ungVienPheu7Kenh?.dsMaNhom4.length > 1 && !rDao.ketLuanBiPheuThuThach && !/giới hạn ở trần bậc/.test(rDao.huongDan) && rDao.kichThuoc <= TRAN);
+  ca('phễu: đã biết đủ dữ kiện thì kết luận không còn bảo hỏi khách', !rDao.ketLuan?.khachChuaNoi && /^Đủ căn cứ/.test(rDao.ketLuan?.huongDan || ''), rDao.ketLuan?.huongDan);
+  const rTen = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { ketQuaB0: { thuocTinhDaXacMinh: { material: 'thép', intendedUse: 'bào gỗ' } } } });
+  ca('phễu: dữ kiện đã xác minh ở Bước 0 dùng được dù tên trường là gì', rTen.ketLuan?.ma === '82082000' && !rTen.ketLuan.khachChuaNoi, JSON.stringify(rTen.ketLuan || null).slice(0, 300));
+  const rChot = await timTriThucKemCongVaPheu('Chốt nhựa PP', { ...caPheu, thongTinB0: { congDung: 'Hãm con lăn dùng trong công nghiệp' } });
+  ca('phễu: "Chốt nhựa PP" kèm công dụng công nghiệp -> giữ kết luận', rChot.ketLuan?.ma === '39269059' && !rChot.ketLuan.khachChuaNoi, JSON.stringify(rChot.ketLuan || null).slice(0, 300));
+  ca('phễu NGUOC: "Hạt dao bào" chưa nói chất liệu -> không giữ kết luận', !(await timTriThucKemCongVaPheu('Hạt dao bào', caPheu)).ketLuan);
   const rDaoPhan = await timTriThucKemCongVaPheu('Hạt dao bào gỗ', caPheu);
   ca('phễu NGUOC: "Hạt dao bào gỗ" chỉ trùng một phần tên -> không kết luận', !rDaoPhan.ketLuan);
   const rDaoNhua = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'nhựa' } });

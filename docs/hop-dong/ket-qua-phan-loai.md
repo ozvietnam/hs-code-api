@@ -56,9 +56,9 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 
 | Trường | Kiểu | Nghĩa | Bên nhận dùng thế nào |
 |---|---|---|---|
-| `factKey` | `string \| null` | Khoá dữ kiện ổn định: cùng một dữ kiện thì cùng khoá ở `/api/classify`, `/api/so-tay-questions`, `/api/declaration-sheet` và ở mọi lần chạy. Câu cấu trúc có dạng `phanBietNhom:3916\|3926:<băm8>`, `phanNhom6:3926`, `chonDong8:850131`, `laDong:85013170`, `congSoTay:<cổng>:<pn6>` | Lưu câu trả lời **theo `factKey`**, không theo chữ của câu hỏi; gửi lại trong `facts[{key: factKey, valueVi}]` |
+| `factKey` | `string \| null` | Khoá dữ kiện ổn định: cùng một dữ kiện thì cùng khoá ở `/api/classify`, `/api/so-tay-questions`, `/api/declaration-sheet` và ở mọi lần chạy. Câu cấu trúc có dạng `phanBietNhom:3916\|3926:<băm8>`, `phanNhom6:3926` (số sau dấu hai chấm là nút của biểu đang hỏi: 4 số ở tầng đầu, 5 số ở tầng dưới), `chonDong8:850131`, `laDong:85013170`, `congSoTay:<cổng>:<pn6>` | Lưu câu trả lời **theo `factKey`**, không theo chữ của câu hỏi; gửi lại trong `facts[{key: factKey, valueVi}]` |
 | `factKeyNguon` | `'tu-vung@2' \| 'truong-khai' \| 'cau-truc' \| 'llm'` | Nguồn của khoá. Với `llm`, khoá được dò theo chữ câu LLM và có thể là `null` | Khoá `llm` kém ổn định nhất; đừng dùng làm khoá chính khi đã có nguồn khác |
-| `ungVienPhanBiet` | `string[]` | Các mã mà câu trả lời phân định (nhóm 4 số, phân nhóm 6 số hoặc dòng 8 số) | Cho người khai thấy câu này chọn giữa mã nào |
+| `ungVienPhanBiet` | `string[]` | Các mã mà câu trả lời phân định (nhóm 4 số, phân nhóm 6 số hoặc dòng 8 số) | Cho người khai thấy câu này chọn giữa mã nào. Chữ câu hỏi và `options` không nêu số mã, nên muốn biết mã thì đọc trường này |
 | `tacDongThue` | `{mfnMin, mfnMax, chenh, theoMa?[], acftaKhac?, dong?[]}` | Chênh thuế MFN giữa các mã trong `ungVienPhanBiet`, khi tính được | Ưu tiên hỏi câu có chênh thuế lớn |
 | `uuTien` | `number` (1..n) | Hạng của câu: phân biệt nhóm > phân nhóm > dòng > cổng sổ tay > trường khai, cộng thêm theo chênh thuế. **Không sắp lại mảng** | Bên nhận tự sắp theo `uuTien` nếu cần |
 | `batBuoc` | `boolean` | `true` cho tối đa **3** câu PHÂN LOẠI đứng đầu theo `uuTien` (không tính trường khai TT 39 hay câu do LLM tự sinh) | Câu `batBuoc` phải được trả lời trước khi chốt mã |

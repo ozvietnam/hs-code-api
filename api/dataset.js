@@ -1,4 +1,5 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData, precedentsData, conflictsData, normalizeHs } = require('../lib/data');
 const confusionPairs = require('../lib/confusion-pairs');
@@ -14,7 +15,7 @@ const { buildChaptersIndex } = require('../lib/chapters-index');
 const { kgStatsPayload } = require('../lib/kg-stats');
 const { readAuditLog } = require('../lib/admin-update');
 const { buildKpiDashboard } = require('../lib/ml-log');
-const { getProducts, getGeneratedProducts, isLoaiKhac, getCodeStats, getStatsSummary } = require('../lib/loai-khac-products');
+const { getProducts, isLoaiKhac, getStatsSummary } = require('../lib/loai-khac-products');
 const { getAccuracyStats } = require('../lib/learned-corrections');
 const { readErrorLog } = require('../lib/error-monitor');
 const { getProcedureByCode, listProcedures, getProceduresForHs, danhGiaMayMocQuaSuDung } = require('../lib/policy-procedures');
@@ -591,6 +592,7 @@ module.exports = async function handler(req, res) {
     }
 
     if (resource === 'precedents') {
+      locDauRaKhach(req, res);
       const { hs, q, description } = req.query;
       // #443 — tra THẲNG theo số hiệu văn bản ("3609" / "3609/TB-TCHQ"): khách/broker
       // thường CÓ SẴN số TB trong tay, cần đường xác minh/trích dẫn không qua chấm điểm
@@ -1418,7 +1420,7 @@ module.exports = async function handler(req, res) {
       const { hs, limit: limitQ } = req.query;
       const limit = Math.min(Math.max(parseInt(limitQ, 10) || 8, 1), 20);
 
-      // Summary mode: ?stats=1 → tổng quan + queue ưu tiên đào (không cần hs)
+      // Summary mode: ?stats=1 → quy mô kho (không cần hs)
       if (String(req.query.stats || '') === '1' && !hs) {
         res.setHeader('Cache-Control', coAuth ? 'private, no-store' : 'private, max-age=3600');
         res?.removeHeader?.('Cache-Tag');
@@ -1428,46 +1430,21 @@ module.exports = async function handler(req, res) {
       // Product corpus is static between deploys (nhưng nếu có Authorization vẫn giữ private, no-store; khuyết danh kẹp nửa đêm VN)
       datCacheCongKhai(publicCacheHeaderDenNuaDemVN(86400, 3600));
 
-      // Batch mode: ?hs=84021219,85044090
+      // Batch mode: ?hs=39269099,84833090
       const hsCodes = String(hs || '').split(',').map(s => s.trim().replace(/\D/g, '')).filter(s => s.length === 8);
       if (hsCodes.length === 0) {
         return res.status(400).json({
           error: 'hs parameter required (8-digit code or comma-separated list)',
-          examples: ['/api/products?hs=84021219', '/api/products?hs=84021219,87032290', '/api/products?stats=1'],
+          examples: ['/api/products?hs=39269099', '/api/products?hs=39269099,84833090', '/api/products?stats=1'],
         });
       }
 
-      if (hsCodes.length === 1) {
-        const hsCode = hsCodes[0];
+      // products = tên hàng thật từ tờ khai; rỗng nghĩa là chưa có, không phải mã không có hàng.
+      const results = hsCodes.map((hsCode) => {
         const products = getProducts(hsCode, limit);
-        const stats = getCodeStats(hsCode);
-        return res.status(200).json({
-          found: products.length > 0,
-          hsCode,
-          isLoaiKhac: isLoaiKhac(hsCode),
-          productCount: stats?.productCount ?? products.length,
-          potential: stats?.potential ?? null,
-          canMine: stats?.canMine ?? null,
-          total: products.length,
-          // products = tên hàng thật từ tờ khai; generatedProducts = câu máy sinh, CHƯA kiểm chứng.
-          products,
-          generatedProducts: getGeneratedProducts(hsCode, limit),
-        });
-      }
-
-      // Multiple codes
-      const results = hsCodes.map(hsCode => {
-        const stats = getCodeStats(hsCode);
-        return {
-          hsCode,
-          isLoaiKhac: isLoaiKhac(hsCode),
-          productCount: stats?.productCount ?? 0,
-          potential: stats?.potential ?? null,
-          canMine: stats?.canMine ?? null,
-          products: getProducts(hsCode, limit),
-          generatedProducts: getGeneratedProducts(hsCode, limit),
-        };
+        return { found: products.length > 0, hsCode, isLoaiKhac: isLoaiKhac(hsCode), total: products.length, products };
       });
+      if (results.length === 1) return res.status(200).json(results[0]);
       return res.status(200).json({ total: results.length, results });
     }
 
