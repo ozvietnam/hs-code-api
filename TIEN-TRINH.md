@@ -2,6 +2,8 @@
 
 <!-- Mục mới nhất ở trên; các phiên sau bổ sung tiếp xuống dưới, đừng xoá phần của nhau. -->
 
+> Hồ sơ soát `review/*.json` và các script `scripts/apply-review-lo*.mjs` nhắc bên dưới đã gỡ khỏi cây ngày 22/12/2026 vì kết quả đã nằm trong `data/so-tay/`. Cần xem lại: `git show c9dc71feb:review/<nhom>.json`.
+
 ---
 
 # LÔ 090 — SOÁT ĐỘC LẬP (phiên `dev-soat-doc-lap-lo090`, 02/11/2026)

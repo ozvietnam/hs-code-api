@@ -67,7 +67,43 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "854610",
+      "thuTu": 1,
+      "dieuKien": "Bằng thuỷ tinh",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "thủy tinh",
+      "donVi": null,
+      "tuKhoa": [
+        "thuỷ tinh"
+      ],
+      "nguon": "tax.85461000",
+      "trich": "85461000 - Bằng thuỷ tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "854620",
+      "thuTu": 2,
+      "dieuKien": "Bằng gốm, sứ",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "gốm sứ",
+      "donVi": null,
+      "nguon": "tieuDe.854620",
+      "trich": "854620 Bằng gốm, sứ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "854690",
+      "thuTu": 3,
+      "phanConLai": true,
+      "nguon": "tax.85469000",
+      "trich": "85469000 - Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85461000",
@@ -237,7 +273,8 @@
     "tax.85461000",
     "tax.85462010",
     "tax.85462090",
-    "tax.85469000"
+    "tax.85469000",
+    "tieuDe.854620"
   ],
   "phienBan": "HS2022",
   "taoBoi": {
@@ -247,9 +284,15 @@
     "ms": 8
   },
   "kiemTra": {
-    "tong": 12,
-    "dat": 12,
+    "tong": 15,
+    "dat": 15,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 3,
+      "soPhanNhom": 3,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   }
 }

@@ -375,6 +375,29 @@ try {
     && gCaTrungSv.hangDaXacNhan.length === 1,
     JSON.stringify(gCaTrungSv.hangChoNguDem));
 
+  // Phản hồi "máy đúng" (agrees = true): không căn cứ thì chỉ là gợi ý; đủ căn cứ thì qua đúng cổng của ca đã soát và vào lò đúc.
+  const phDongY = (them) => ({ feedbackId: 'fb-1', agrees: true, hsCodeAtTime: '84818099', input: { nameVi: caS505.dauVao.tenHang, facts: [{ key: 'vatLieu', valueVi: 'đồng thau' }] }, status: 'pending', ...them });
+  const canCuDu = { canCuCau: caS505.dauVao.canCuCau, vetKiemTra: caS505.dauVao.vetKiemTra };
+  const gPh = (them) => gomSoVong([], { phanHoi: [phDongY(them)], ngay: '2026-12-13' });
+  const gTron = gPh({});
+  const gDu = gPh({ ...canCuDu, chosenBy: 'u1' });
+  const gKhongNguoi = gPh(canCuDu);
+  const gBacBo = gPh({ ...canCuDu, chosenBy: 'u1', status: 'rejected' });
+  const gKhongDongY = gPh({ agrees: false });
+  const gMa6 = gPh({ hsCodeAtTime: '848180' });
+  const gSua = gPh({ ...canCuDu, chosenBy: 'u1', correctedHsCode: '84818099', hsCodeAtTime: '73269099' });
+  kiem('gomSoVong agrees = true: vào hàng học với mã máy đã đưa; đủ canCuCau và vetKiemTra thì thành ca chờ đúc',
+    gTron.hangChoNguDem.length === 1 && gTron.hangChoNguDem[0].goiYChuyenGia === '84818099' && gTron.caChoDuc.length === 0
+    && gDu.caChoDuc.length === 1 && gDu.caChoDuc[0].maHsChot === '84818099' && gDu.caChoDuc[0].vaiTroNguoiChot === 'CHUYEN_VIEN_XNK'
+    && gDu.caChoDuc[0].nguon === 'phan-hoi:fb-1' && gDu.caChoDuc[0].duKien[0].giaTri === 'đồng thau' && !gDu.caChoDuc[0].duKienDayDu
+    && gSua.caChoDuc.length === 1 && gSua.caChoDuc[0].maHsChot === '84818099',
+    JSON.stringify({ gTron: gTron.hangChoNguDem, gDu: gDu.thongKe }).slice(0, 400));
+  kiem('NGUOC gomSoVong phản hồi: chưa ai chốt thì không có người chốt, bị bác thì bỏ, agrees = false hoặc mã 6 số thì không học',
+    gKhongNguoi.caChoDuc.length === 1 && gKhongNguoi.caChoDuc[0].vaiTroNguoiChot === null
+    && gBacBo.caChoDuc.length === 0
+    && gKhongDongY.hangChoNguDem.length === 0 && gMa6.hangChoNguDem.length === 0,
+    JSON.stringify({ bb: gBacBo.thongKe, kd: gKhongDongY.hangChoNguDem }).slice(0, 300));
+
   // ── 9. Mục 5 (#2988): nối sổ bóng 5 đạo Cloudflare + chạy thật CLI scripts/tri-thuc/gom-so-vong.mjs ──────────
   const bong5DaoMau = [
     {

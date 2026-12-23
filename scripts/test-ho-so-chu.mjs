@@ -31,6 +31,22 @@ await test('1. Chỉ mục: tài liệu chứa cụm hiếm của câu hỏi đ�
   assert.deepEqual(cm.cham('vải bông dệt thoi', 3), cm.cham('vải bông dệt thoi', 3), 'tất định');
 });
 
+await test('1b. Hai chỉ mục dùng chung từ điển cho kết quả như hai chỉ mục riêng', () => {
+  const nap = (cm, ds) => { for (const [ma, chu, he] of ds) cm.them(ma, chu, he); return cm; };
+  const X = [['01', 'ngựa sống để nhân giống', 3], ['01', 'ngựa đua', 1 / 3], ['02', 'thịt ngựa tươi', 1]];
+  const Y = [['0101', 'ngựa sống', 3], ['0205', 'thịt ngựa, lừa, la tươi ướp lạnh', 1], ['0205', 'thịt ngựa', 2], ['0101', 'thịt', 1]];
+  const chung = new Map();
+  const cap = [nap(H.taoChiMuc(chung), X), nap(H.taoChiMuc(chung), Y)];
+  const rieng = [nap(H.taoChiMuc(), X), nap(H.taoChiMuc(), Y)];
+  for (const k of [0, 1]) {
+    for (const t of ['thịt ngựa', 'ngựa sống nhân giống', 'ướp lạnh', 'la']) assert.deepEqual(cap[k].cham(t), rieng[k].cham(t), t);
+    const [a, b] = [cap[k].xuat(), rieng[k].xuat()];
+    assert.deepEqual([...a.cum], [...b.cum]);
+    assert.deepEqual([a.ma, a.dai, a.daiTb, cap[k].soCum()], [b.ma, b.dai, b.daiTb, rieng[k].soCum()]);
+  }
+  assert.deepEqual(cap[1].cham('đua'), [], 'cụm chỉ có ở chỉ mục kia');
+});
+
 await test('2. Cụm dài nhất hai âm tiết; chữ số và dấu câu không thành cụm', () => {
   assert.deepEqual(H.cacCum('Thép cán nóng 600mm'), ['thép', 'thép cán', 'cán', 'cán nóng', 'nóng', 'nóng mm', 'mm']);
   assert.deepEqual(H.cacCum('12 34, 56'), []);
@@ -172,6 +188,56 @@ await test('12. Nạp chú giải Phần (phan.jsonl) theo BANG_PHAN_CHUONG: và
   assert.deepEqual(nho.chamNhom('zzkqphan bo phan may', 5), [], 'chú giải phần chỉ vào hồ sơ chương, không vào nhóm');
   assert.deepEqual(nho.chamChuong('zzkq98', 5), [], 'không nạp chương 77/98');
   fs.rmSync(thuMuc, { recursive: true, force: true });
+});
+
+await test('13. #3228: câu đem chấm bỏ số đo; chữ Hán chấm bằng câu Bước 0 đã hiểu, chưa hiểu thì không chấm', () => {
+  const { boSoDo } = require('../lib/tri-thuc/bo-khuon-mau');
+  const { hieuHangBuoc0 } = require('../lib/tri-thuc/buoc-0-hieu-hang');
+  for (const [vao, ra] of [
+    ['thớt gỗ 30 x 40 cm', 'thớt gỗ'], ['kệ sắt 80x30x120 cm nặng 5 kg', 'kệ sắt nặng'], ['bóng đèn 12W 220V', 'bóng đèn'],
+    ['thép cuộn 1.250mm x 2,0 mm', 'thép cuộn'], ['ống φ21mm', 'ống'], ['sữa 2l', 'sữa'],
+    // không phải số đo: giữ nguyên
+    ['2 một', '2 một'], ['20 màu', '20 màu'], ['5 cái áo', '5 cái áo'], ['máy in 3D', 'máy in 3D'], ['ren 1/2 inch', 'ren 1/2 inch'], ['lọc G4', 'lọc G4'],
+    ['Cà phê 3 in 1', 'Cà phê 3 in 1'], ['Màn hình TV 4K', 'Màn hình TV 4K'], ['Áo ngực 36C', 'Áo ngực 36C'],
+    // đơn vị ghép và số mũ đi trọn, không để sót "mm2", "/m2"
+    ['Dây điện 2x1.5mm2', 'Dây điện'], ['Vải cotton 180 gsm 100g/m2', 'Vải cotton'], ['động cơ 7.5kW/380V/50Hz', 'động cơ'],
+  ]) assert.equal(boSoDo(vao), ra, vao);
+  assert.equal(hieuHangBuoc0({ moTaKhach: 'kệ sắt 80x30x120 cm nặng 5 kg' }).cauTruyVanCuaA, 'kệ sắt nặng', 'kích thước bị nhận là mã hiệu vẫn không để sót "cm"');
+  assert.equal(H.cauChamHoSo('新款塑料扎带 0.07*28cm', 'khóa móc chốt bằng plastic'), 'khóa móc chốt bằng plastic');
+  assert.equal(H.cauChamHoSo('LCC VN品牌 LED摇头灯7R版 230W LCC-B2307R', 'lcc vn品牌 led摇头灯7r版 230w lcc-b2307r'), 'LED', 'tên tiếng Trung chưa hiểu: chỉ giữ từ Latinh tả hàng, bỏ nhãn hiệu, mã hiệu và mảnh vụn');
+  for (const [vao, ra] of [['IC 芯片', 'IC'], ['PE 塑料袋', 'PE'], ['USB-C 转接头', 'USB-C'], ['X-ray 工业检测机', 'X-ray'], ['TV 55 寸', 'TV'], ['PVC 胶带 48mm*50m', 'PVC']]) {
+    assert.equal(H.cauChamHoSo(vao, vao.toLowerCase()), ra, vao);
+  }
+  for (const [vao, ra] of [['Phim cách nhiệt ô tô 3M品牌', 'Phim cách nhiệt ô tô'], ['Vải không dệt PP SMS品牌', 'Vải không dệt PP'], ['LED spotlight Philips品牌', 'LED spotlight'], ['Bơm nước công nghiệp OEM品牌', 'Bơm nước công nghiệp'],
+    ['Áo sơ mi nam 100\u0025 cotton Zara品牌', 'Áo sơ mi nam 100\u0025 cotton'], ['PVC牌', 'PVC'], ['Apple牌 手机', ''], ['pH 试纸', 'pH']]) {
+    assert.equal(H.cauChamHoSo(vao, vao.toLowerCase()).trim(), ra, `chỉ bỏ tên riêng ngay trước chữ nhãn hiệu: ${vao}`);
+  }
+  assert.equal(H.cauChamHoSo('鼠标垫 90*40cm', '鼠标垫 90*40cm'), '');
+  assert.equal(H.cauChamHoSo('Thép không gỉ 304 (进口)', 'thép không gỉ 304 (进口)'), 'Thép không gỉ 304 ( )', 'tên tiếng Việt kèm chú thích chữ Hán vẫn chấm phần tiếng Việt');
+  assert.equal(H.cauChamHoSo(`Bơm nước ${'công nghiệp '.repeat(12)}进口`, `bơm nước ${'công nghiệp '.repeat(12)}`.slice(0, 120)).startsWith('Bơm nước'), true, 'chữ Hán nằm sau chỗ cắt 120 ký tự');
+  assert.equal(H.cauChamHoSo('30 x 40 cm'), '30 x 40 cm', 'bỏ hết chữ thì giữ nguyên câu');
+  for (const w of ['30 x 40 cm ', '1', '1.', '1 x ', '5 kg ', 'LCC ', 'a-', 'A1 ', 'LCC牌']) {
+    const chuoi = `汉${w.repeat(40000)}品牌`; const t0 = Date.now(); boSoDo(chuoi); H.cauChamHoSo(chuoi);
+    assert.ok(Date.now() - t0 < 2000, `chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
+  }
+});
+
+await test('14. #3228: thêm số đo vào tên hàng không đổi nhóm đứng đầu thứ tự đọc', async () => {
+  const { lapCacTruongHop } = require('../lib/tri-thuc/cac-truong-hop');
+  const dau = async (t) => (await lapCacTruongHop(t, { boKenh: ['K_TIEN_LE'] })).thuTuDoc[0];
+  const lech = [];
+  for (const t of ['thớt gỗ', 'kệ sắt', 'dây thép', 'ống nhựa', 'gương treo tường', 'giỏ mây']) {
+    const goc = await dau(t);
+    for (const v of [' 30 x 40 cm', ' 5 kg', ' 1.2m', ' 220V 50W']) { const m = await dau(t + v); if (m !== goc) lech.push(`${t}${v}: ${goc} → ${m}`); }
+  }
+  assert.deepEqual(lech, []);
+  assert.equal(await dau('thớt gỗ 30 x 40 cm'), '4419');
+  const thuTu = async (t) => (await lapCacTruongHop(t, { boKenh: ['K_TIEN_LE'] })).thuTuDoc;
+  assert.deepEqual(await thuTu('鼠标垫 90*40cm'), [], 'tên tiếng Trung chưa hiểu, không còn chữ nào chấm được thì không đưa nhóm nào, để hỏi khách hàng là gì');
+  assert.equal((await thuTu('LCC VN品牌 LED摇头灯7R版 230W舞台灯光摇头染色灯LCC-B2307R'))[0], '9405');
+  assert.ok((await thuTu('LED 灯管')).slice(0, 3).includes('8539'));
+  for (const [t, n] of [['IC 芯片', '8542'], ['USB-C 转接头', '8544'], ['X-ray 工业检测机', '9022'], ['Wi-Fi 路由器', '8517']]) assert.equal((await thuTu(t))[0], n, t);
+  assert.ok((await thuTu('Thép không gỉ 304 (进口)')).slice(0, 10).includes('7220'));
 });
 
 console.log(`test-ho-so-chu: ${passed} passed, ${failed} failed`);

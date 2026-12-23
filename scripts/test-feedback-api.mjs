@@ -48,5 +48,35 @@ check('503 trả lại bản ghi để phía gọi tự giữ', ro._j.record?.co
   const last = JSON.parse(fs.readFileSync(FEEDBACK_PATH, 'utf8').trim().split('\n').pop());
   check('phản hồi ERP: lưu đầu vào thật + top3 + agrees', res._s === 200 && last.input?.titleZh === '3D打印钥匙扣手指枪' && last.systemTop3.join(',') === '95030040,95030099' && last.agrees === false && last.source === 'erp-staff' && last.correctedHsCode === '95030099', JSON.stringify(last).slice(0, 300));
 }
+
+// Căn cứ luật kèm phản hồi (canCuCau, vetKiemTra) phải đi qua được để cổng thuNhanCaDaSoat của vòng học đêm nhận ca.
+{
+  const docCuoi = () => JSON.parse(fs.readFileSync(FEEDBACK_PATH, 'utf8').trim().split('\n').pop());
+  const canCuCau = [{ idCau: 'bieu:3926', trich: 'Các sản phẩm khác bằng plastic', thua: 'x' }];
+  const vetKiemTra = { vet: [{ bac: '4 số', chon: 'bieu:3926', trich: [{ id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic', tu: 0 }] }], laBoPhan: false, khac: 1 };
+  const nen = { feedbackType: 'staff_choose', agrees: true, hsCodeAtTime: '39269099', chosenBy: 'u1', productName: 'móng tay giả' };
+  const r1 = await post({ ...nen, canCuCau, vetKiemTra });
+  const b1 = docCuoi();
+  check('phản hồi kèm căn cứ luật: lưu đủ hai khối, bỏ trường lạ, báo DA_NHAN', r1._s === 200 && r1._j.canCuLuat === 'DA_NHAN'
+    && JSON.stringify(b1.canCuCau) === JSON.stringify([{ idCau: 'bieu:3926', trich: 'Các sản phẩm khác bằng plastic' }])
+    && JSON.stringify(b1.vetKiemTra) === JSON.stringify({ vet: [{ bac: '4 số', chon: 'bieu:3926', trich: [{ id: 'bieu:3926', cau: 'Các sản phẩm khác bằng plastic' }] }], laBoPhan: false }), b1);
+
+  const xau = [
+    ['câu trích quá 4000 ký tự', { canCuCau: [{ idCau: 'bieu:3926', trich: 'x'.repeat(4001) }], vetKiemTra }],
+    ['quá 60 câu trích', { canCuCau: Array.from({ length: 61 }, () => canCuCau[0]), vetKiemTra }],
+    ['quá 16 bước vết', { canCuCau, vetKiemTra: { vet: Array.from({ length: 17 }, () => vetKiemTra.vet[0]) } }],
+    ['cả khối quá 60000 ký tự', { canCuCau: Array.from({ length: 20 }, () => ({ idCau: 'bieu:3926', trich: 'x'.repeat(3900) })), vetKiemTra }],
+    ['sai khuôn', { canCuCau: 'chuỗi', vetKiemTra: [1] }],
+  ];
+  const lot = [];
+  for (const [ten, them] of xau) {
+    const r = await post({ ...nen, ...them });
+    const b = docCuoi();
+    if (r._s !== 200 || r._j.canCuLuat !== 'THIEU_HOAC_SAI_KHUON' || (b.canCuCau && b.vetKiemTra) || JSON.stringify(b).length > 70000) lot.push(ten);
+  }
+  check('NGUOC căn cứ vượt trần hoặc sai khuôn: bỏ cả khối (không cắt câu luật), vẫn lưu phản hồi và nói rõ', lot.length === 0, lot);
+  const r3 = await post(nen);
+  check('phản hồi không gửi căn cứ: thân trả về như cũ', JSON.stringify(Object.keys(r3._j)) === JSON.stringify(['ok', 'feedbackId', 'persisted']), r3._j);
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
