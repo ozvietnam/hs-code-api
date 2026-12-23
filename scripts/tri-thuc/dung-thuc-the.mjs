@@ -802,7 +802,8 @@ for (const tt of thiTruong) {
 const lucCacNguon = [...GPU.values(), ...KQ.values()].map((o) => luocLuc(o.luc)).filter(Boolean).sort();
 const LUC = LUC_EP || lucCacNguon[lucCacNguon.length - 1] || null;
 // Mục hai mô hình đã đọc hết câu loại trừ và dòng anh em, không thấy câu nào chặn (scripts/tri-thuc/soat-loai-tru.mjs): bù vết cho đủ bậc.
-const SOAT = new Map(fs.existsSync(TEP_SOAT) ? fs.readFileSync(TEP_SOAT, 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d)).map((x) => [x.id, x]) : []);
+// Dòng có `loaiBo` là mục người đọc lại đã bác: giữ trong tệp nguồn để lần gom sau không nhận lại.
+const SOAT = new Map(fs.existsSync(TEP_SOAT) ? fs.readFileSync(TEP_SOAT, 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d)).filter((x) => !x.loaiBo).map((x) => [x.id, x]) : []);
 const chotDaSoat = (tt) => {
   const s = tt.chot && SOAT.get(tt.id);
   return s && s.ma === tt.chot.ma ? { ...tt.chot, vet: buVet(tt.chot, s), soat: { soCau: s.soCau, soAnhEm: s.soAnhEm, boi: s.boi } } : tt.chot;

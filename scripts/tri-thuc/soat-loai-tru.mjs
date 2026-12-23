@@ -168,6 +168,7 @@ function cham(tepVao, tepKq) {
 function gom(tepVao, tepKq) {
   if (tepKq.length !== 2) throw new Error('--gom cần đúng hai tệp kết quả của hai mô hình');
   const kq = tepKq.map((t) => new Map(docJsonl(t).filter((k) => !k.loi).map((k) => [k.id, k])));
+  const biBac = new Map(fs.existsSync(TEP_SOAT) ? docJsonl(TEP_SOAT).filter((x) => x.loaiBo).map((x) => [`${x.id} ${x.ma}`, x.loaiBo]) : []); // người đọc đã bác thì gom lại vẫn bác
   const ra = []; const dem = { sach: 0, nghi: 0, thieu: 0 };
   for (const x of docJsonl(tepVao)) {
     if (x.loai !== 'THAT') continue;
@@ -176,7 +177,7 @@ function gom(tepVao, tepKq) {
     if (ks.some(biNghi)) { dem.nghi += 1; continue; }
     if (ks[0].moHinh === ks[1].moHinh) throw new Error('Hai tệp kết quả cùng một mô hình');
     dem.sach += 1;
-    ra.push({ id: x.id, ma: x.ma, gan: ks[1].gan || ks[0].gan || x.lt[0] || null, soCau: x.lt.length, soAnhEm: x.ae.length, boi: ks.map((k) => k.moHinh) });
+    ra.push({ id: x.id, ma: x.ma, gan: ks[1].gan || ks[0].gan || x.lt[0] || null, soCau: x.lt.length, soAnhEm: x.ae.length, boi: ks.map((k) => k.moHinh), ...(biBac.has(`${x.id} ${x.ma}`) ? { loaiBo: biBac.get(`${x.id} ${x.ma}`) } : {}) });
   }
   ra.sort((a, b) => (a.id < b.id ? -1 : 1));
   fs.writeFileSync(TEP_SOAT, ra.map((x) => `${JSON.stringify(x)}\n`).join(''));

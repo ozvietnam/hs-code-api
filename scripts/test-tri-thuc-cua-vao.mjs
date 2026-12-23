@@ -56,6 +56,25 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
   ca(`khách chưa nói dữ kiện: "${cau}" còn mã ${ma} nhưng bảo hỏi khách, không nói đủ căn cứ`, k.ketLuan?.ma === ma && k.ketLuan.daKiemVet === true && thieu.test((k.ketLuan.khachChuaNoi || []).join())
     && /hỏi khách trước/.test(k.huongDan) && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(k.huongDan), JSON.stringify(k.ketLuan || null).slice(0, 300));
 }
+// Từng loại dữ kiện quyết mã, và ca ngược: khách đã nói, hoặc giả định chỉ là điều thường thấy, thì không hỏi.
+{
+  const { duKienChuaNoi } = require('../lib/tri-thuc/du-kien-lo.js');
+  for (const [ten, cau, ma, giaDinh, hoi] of [
+    ['chất liệu, tên chỉ nói lớp chung', 'Màng nhựa chống dính', '39206299', ['chất liệu: Nhựa PET'], true],
+    ['chất liệu gồm toàn chữ chung', 'Cài áo', '71171920', ['chất liệu: Hợp kim kim loại'], true],
+    ['chất liệu khách đã nói', 'Màng nhựa PET chống dính', '39206299', ['chất liệu: Nhựa PET'], false],
+    ['chất liệu không quyết mã ở nhóm này', 'Đồng hồ đo áp suất nước', '90262090', ['chất liệu: Kim loại ; công dụng: Đo áp suất đường ống nước'], false],
+    ['giả định viết thành câu có vật liệu', 'Dép guốc', '64029990', ['cả mũ dép và đế ngoài đều bằng plastic; không có mũi bảo vệ'], true],
+    ['bộ phận của máy chưa nêu', 'Vấu 3 cạnh', '84139190', ['bộ phận của máy bơm bùn loại piston tịnh tiến'], true],
+    ['mô hình tả món cụ thể hơn món khách nói', 'Trục cơ', '84831090', ['trục truyền động trạm bơm nhũ tương'], true],
+    ['con số khách đã nói', 'Động cơ xăng 100cc xe golf', '84073219', ['Dung tích xi lanh trên 50 cc nhưng không quá 110 cc'], false],
+    ['con số khách chưa nói', 'Động cơ xăng xe golf', '84073219', ['Dung tích xi lanh trên 50 cc nhưng không quá 110 cc'], true],
+    ['giả định thông thường', 'Giày lười thời trang', '64041990', ['Giày lười thời trang không có mũi giày gắn bảo vệ.'], false],
+    ['không có giả định', 'Bàn phím máy tính có dây', '84716030', [], false],
+  ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
+  const t0 = Date.now(); duKienChuaNoi('dây da nhựa '.repeat(40000), { ma: '64029990', giaDinh: ['bộ phận của '.repeat(40000), 'chất liệu: nhựa '.repeat(40000), '100 mm '.repeat(40000)] });
+  ca('dữ kiện quyết mã: chuỗi lặp 40.000 lần dưới 2 giây', Date.now() - t0 < 2000, String(Date.now() - t0));
+}
 ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan || b.thucThe[0].ten === b.ketLuan.thucThe && !b.thucThe[0].vaCham);
 ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
 
@@ -352,10 +371,11 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
 
   // Trùng y tên một mục từ điển đã đạt kiemVet: trần Bước 0 và nhóm cạnh tranh của phễu không xoá kết luận.
   const caPheu = { kiemCongB0: true, kemPheu7Kenh: true, tuyChonTraWebB0: { cheDo: 'off' } };
-  const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', caPheu);
-  ca('phễu: "Hạt dao bào" trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
+  const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'thép' } });
+  ca('phễu: "Hạt dao bào" bằng thép, trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
     rDao.ketLuan?.ma === '82082000' && rDao.ketLuan.daKiemVet === true && rDao.congBanChatB0?.tranBacChoPhep < 8
     && rDao.ungVienPheu7Kenh?.dsMaNhom4.length > 1 && !rDao.ketLuanBiPheuThuThach && !/giới hạn ở trần bậc/.test(rDao.huongDan) && rDao.kichThuoc <= TRAN);
+  ca('phễu NGUOC: "Hạt dao bào" chưa nói chất liệu -> không giữ kết luận', !(await timTriThucKemCongVaPheu('Hạt dao bào', caPheu)).ketLuan);
   const rDaoPhan = await timTriThucKemCongVaPheu('Hạt dao bào gỗ', caPheu);
   ca('phễu NGUOC: "Hạt dao bào gỗ" chỉ trùng một phần tên -> không kết luận', !rDaoPhan.ketLuan);
   const rDaoNhua = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'nhựa' } });
