@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/test-tim-luat.mjs — M-41 (#1917): cổng kiểm chế độ /api/search?che_do=luat.
 // Yêu cầu QT:
-// 1. Có chế độ mới che_do=luat ở api/search.js; không truyền thì chạy y như cũ TỪNG BYTE (bài kiểm so hai chế độ).
+// 1. Có chế độ mới che_do=luat ở api/search.js; không truyền thì chạy y như không có nhánh luật TỪNG BYTE (bài kiểm so hai chế độ).
 // 2. Tìm CHỮ trên câu luật (phan, chuong, nhom, phan-nhom, sen, bieu; không tb, không tờ khai, không từ điển tên thương mại). Chỗ cắm M-37.
 // 3. Kết quả: nút + câu nhắc + câu dẫn (dan) + lớp + chiều ('LOAI' dưới "không bao gồm:") + đường đi tiếp (id gọi phaiDoc). Không trả mã 8 số như kết luận.
 // 4. Không có câu nào nhắc thì trả rỗng và nói rỗng, không đoán.
@@ -11,7 +11,6 @@ import os from 'node:os';
 import path from 'node:path';
 import Module from 'node:module';
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { boKiem } from './lib-luat.mjs';
 import { tachKho } from './luat-goc/cau.mjs';
@@ -47,22 +46,10 @@ function goiHandler(handlerFn, query = {}) {
 }
 
 function bienDichHandlerCuKhongNhanhLuat() {
-  let srcCu = null;
-  try {
-    srcCu = execFileSync('git', ['show', 'origin/main:api/search.js'], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-  } catch {
-    srcCu = null;
-  }
-  if (!srcCu) {
-    const hienTai = fs.readFileSync(path.join(ROOT, 'api', 'search.js'), 'utf8');
-    srcCu = hienTai
-      .replace(/^const \{ timLuat \} = require\('\.\.\/lib\/tim-luat'\);\n/m, '')
-      .replace(/\s*const cheDo = String\(req\.query\.che_do \|\| ''\)\.trim\(\);\n\s*if \(cheDo === 'luat'\) \{[\s\S]*?\n\s*\}\n/m, '\n');
-  }
+  // So với chính tệp này sau khi bỏ nhánh luật: thêm chế độ không được đổi mặc định. Không so với origin/main, vì khi đó không ai sửa được bộ tìm nữa.
+  const srcCu = fs.readFileSync(path.join(ROOT, 'api', 'search.js'), 'utf8')
+    .replace(/^const \{ timLuat \} = require\('\.\.\/lib\/tim-luat'\);\n/m, '')
+    .replace(/\s*const cheDo = String\(req\.query\.che_do \|\| ''\)\.trim\(\);\n\s*if \(cheDo === 'luat'\) \{[\s\S]*?\n\s*\}\n/m, '\n');
   const searchPath = path.join(ROOT, 'api', 'search.js');
   const mod = new Module('search-cu-origin', null);
   mod.filename = searchPath;
@@ -82,7 +69,7 @@ for (const tc of [
   const cu = goiHandler(handlerCu, tc.query);
   const moi = goiHandler(searchHandler, tc.query);
   kiem(
-    `chế độ mặc định giống origin/main từng byte (${tc.label})`,
+    `chế độ mặc định giống bản không có nhánh luật từng byte (${tc.label})`,
     cu.statusCode === moi.statusCode && cu.rawJson === moi.rawJson,
     `cuLen=${cu.rawJson.length} moiLen=${moi.rawJson.length}`,
   );

@@ -257,13 +257,8 @@
     {
       "duongDan": "data/explanatory-notes.json",
       "lop": "BO_TRO",
-      "aiDoc": ["lib/data.js", "lib/explanatory-notes-index.js", "lib/hs-tree-sources.js", "lib/nguon-loai.js", "lib/tim-cgct.js"],
-      "moTa": "Chỉ mục chú giải theo mã 8 số (câu cụt, gán giả cấp 8 số, trộn HS 2017 — xuống BO_TRO).",
-      "truongLan": {
-        "noteVi": "BO_TRO",
-        "noteType": "KY_THUAT",
-        "sourceFile": "KY_THUAT"
-      }
+      "aiDoc": ["lib/tim-cgct.js", "lib/nguon-loai.js"],
+      "moTa": "Một đoạn chữ cho mỗi nhóm 4 số (câu cụt, AI chưa kiểm); chỉ góp hạng khi tìm nhóm ứng viên, không trả ra phản hồi."
     },
     {
       "duongDan": "data/feedback.jsonl",
@@ -354,23 +349,6 @@
       "lop": "RUT_TU_LUAT",
       "aiDoc": ["lib/legal-docs.js"],
       "moTa": "Chỉ mục văn bản pháp lý trích từ tax.json và tax-enriched.json."
-    },
-    {
-      "duongDan": "data/legal-notes-enriched.json",
-      "lop": "BO_TRO",
-      "aiDoc": ["lib/hs-tree-sources.js", "lib/nguon-loai.js"],
-      "moTa": "Kho chú giải làm giàu cũ — câu cụt, gán giả cấp 8 số, trộn HS 2017; trộn chú giải gốc (LUAT) với diễn giải AI (BO_TRO).",
-      "truongLan": {
-        "chu_giai_nhom": "LUAT",
-        "sen": "LUAT",
-        "bao_gom": "BO_TRO",
-        "khong_bao_gom": "BO_TRO",
-        "loai_tru": "BO_TRO",
-        "tinh_chat": "BO_TRO",
-        "phan_biet": "BO_TRO",
-        "nguon_phap_ly": "KY_THUAT",
-        "_src": "KY_THUAT"
-      }
     },
     {
       "duongDan": "data/legal-status-issues.json",

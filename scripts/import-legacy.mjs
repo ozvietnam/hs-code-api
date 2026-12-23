@@ -3,7 +3,6 @@
  * Import legacy HS knowledge from hs-knowledge-api into local data/*.json files.
  *
  * Output:
- * - data/explanatory-notes.json
  * - data/precedents.json
  * - data/conflicts.json
  */
@@ -17,7 +16,6 @@ const ROOT = path.join(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 
 const SOURCES = {
-  baoGom: 'https://raw.githubusercontent.com/ozvietnam/hs-knowledge-api/main/legacy/data/bao_gom_index.json',
   tbTchq: 'https://raw.githubusercontent.com/ozvietnam/hs-knowledge-api/main/legacy/data/tb_tchq_index.json',
   conflict: 'https://raw.githubusercontent.com/ozvietnam/hs-knowledge-api/main/legacy/data/conflict_index.json',
   kg: 'https://raw.githubusercontent.com/ozvietnam/hs-knowledge-api/main/legacy/data/kg_index.json',
@@ -56,29 +54,6 @@ function buildRiskMap(kgRows) {
     };
   }
   return map;
-}
-
-function transformExplanatory(baoRows) {
-  const out = {};
-  for (const row of toArray(baoRows)) {
-    const hs = normalizeHs(row?.hs);
-    if (!hs) continue;
-    const chapter = hs.slice(0, 2);
-    const heading = hs.slice(0, 4);
-    const subheading = hs.slice(0, 6);
-    out[hs] = {
-      hsCode: hs,
-      level: 'national',
-      code: hs,
-      parentCode: subheading,
-      headingCode: heading,
-      chapterCode: chapter,
-      noteVi: textOrNull(row?.t),
-      noteType: 'bao_gom',
-      sourceFile: 'bao_gom_index.json',
-    };
-  }
-  return out;
 }
 
 function transformPrecedents(tbRows) {
@@ -152,23 +127,19 @@ function writeJson(name, data) {
 
 async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  const [baoGom, tbTchq, conflictRows, kgRows] = await Promise.all([
-    fetchJson(SOURCES.baoGom),
+  const [tbTchq, conflictRows, kgRows] = await Promise.all([
     fetchJson(SOURCES.tbTchq),
     fetchJson(SOURCES.conflict),
     fetchJson(SOURCES.kg),
   ]);
 
   const riskByHs = buildRiskMap(kgRows);
-  const explanatory = transformExplanatory(baoGom);
   const precedents = transformPrecedents(tbTchq);
   const conflicts = transformConflicts(conflictRows, riskByHs);
 
-  const out1 = writeJson('explanatory-notes.json', explanatory);
   const out2 = writeJson('precedents.json', precedents);
   const out3 = writeJson('conflicts.json', conflicts);
 
-  console.log(`Wrote ${path.relative(ROOT, out1)} (${Object.keys(explanatory).length})`);
   console.log(`Wrote ${path.relative(ROOT, out2)} (${Object.keys(precedents).length})`);
   console.log(`Wrote ${path.relative(ROOT, out3)} (${Object.keys(conflicts).length})`);
 }
