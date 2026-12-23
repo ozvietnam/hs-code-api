@@ -1011,6 +1011,11 @@ ca('cua-api-huong-dan-chi-voi-chuong-va-503-khong-lo-duong-dan', () => {
   ];
   const LO = /[\\/]|oz user|hs code api|Program Files|oz hs|may-chu-tep-01|chia-se|luat-goc|permission denied|MAT-KHAU/;
   const nemLoi = (code, duong, { coPath = true, ten = null } = {}) => () => { const e = new Error(`${code}: permission denied, open '${duong}' MAT-KHAU-BI-MAT`); e.code = code; if (coPath) e.path = duong; if (ten) e.name = ten; throw e; };
+  // e.path trỏ vào một THƯ MỤC (ví dụ không liệt kê được thư mục kho) hoặc một tên không phải tệp dữ liệu: không nêu tên nào cả.
+  for (const duong of ['/srv/oz user/hs code api/data/luat-goc', 'C:\\Program Files\\oz hs\\data\\luat-goc\\', '/srv/app/data/luat-goc/chuong.jsonl.bak', '/srv/app/.env']) {
+    const thuMuc = voiTepHong('chuong.jsonl', nemLoi('EACCES', duong), () => goiCong({ chuong: '38', du: '1' }));
+    can(thuMuc.code === 503 && thuMuc.json.message === 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi EACCES).' && !LO.test(thuMuc.json.message), `503 voi e.path khong phai tep du lieu ${duong}: ${JSON.stringify(thuMuc.json)}`);
+  }
   for (const duong of DUONG_KIN) {
     const coDuong = voiTepHong('chuong.jsonl', nemLoi('EACCES', duong), () => goiCong({ chuong: '38', du: '1' }));
     can(coDuong.code === 503 && coDuong.json.error === 'GOI_BAC_LOI' && coDuong.json.message === 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi EACCES, tệp chuong.jsonl).', `503 voi e.path ${duong}: ${JSON.stringify(coDuong.json)}`);
@@ -1157,6 +1162,19 @@ ca('thieu-nhom-jsonl-thi-bao-loi-kho-con-khong-dia-thi-nhu-cu', () => {
     const khongDia = [JSON.stringify(goiBac({ goc: true })), JSON.stringify(goiBac({ chuong: '38', du: true })), JSON.stringify(goiBac({ chuong: '98', du: true }))];
     can(khongDia[0] === GOC_LANH && khongDia[1] === C38_LANH && !JSON.parse(khongDia[2]).loi, `khong dia, nguon lanh: khong duoc bao loi oan: ${khongDia[0].slice(0, 160)}`);
     datNguonChu(null); fs.readdirSync = lietKeGoc;
+    // 2a-bis. Não không đĩa mà thư mục kho vẫn còn trên đĩa, chỉ giữ gir.jsonl (lib/gir.js đọc đĩa): kho chữ nạp được nhưng không mang
+    //         chú giải nhóm nào, chữ lấy qua nguồn cắm. Vẫn là không đĩa: không soát chéo được, gói như cũ từng byte, không báo lỗi oan.
+    fs.readdirSync = function lietKeChiGir(p, ...a) { return LA_THU_MUC_KHO.test(String(p)) ? ['gir.jsonl'] : lietKeGoc.call(this, p, ...a); };
+    ghim.datLai(); datLaiGoiBac();
+    datNguonChu((id) => (VAN.has(id) ? VAN.get(id) : null));
+    can(![...nap().van.keys()].some((id) => id.startsWith('nhom:')), 'ca kiem phai dung duoc kho chu tren dia khong co chu giai nhom');
+    const laiDia = [JSON.stringify(goiBac({ goc: true })), JSON.stringify(goiBac({ chuong: '38', du: true })), JSON.stringify(goiBac({ chuong: '98', du: true }))];
+    can(laiDia[0] === GOC_LANH && laiDia[1] === C38_LANH && !JSON.parse(laiDia[2]).loi, `khong dia, thu muc kho chi con gir.jsonl: khong duoc bao loi oan: ${laiDia[0].slice(0, 160)}`);
+    // Cùng tình huống đĩa đó nhưng KHÔNG cắm nguồn chữ: không phải não không đĩa, là kho thiếu tệp. Phải báo lỗi, không trả gói.
+    datNguonChu(null); datLaiGoiBac();
+    const thieuThat = [nem(() => goiBac({ goc: true })), nem(() => goiBac({ chuong: '38', du: true }))].map((e, i) => e || (i === 0 ? goiBac({ goc: true }) : goiBac({ chuong: '38', du: true })));
+    can(thieuThat.every((x) => x instanceof Error || (x.loi && !x.luaChon)), `thu muc kho chi con gir.jsonl, khong cam nguon chu: phai la loi: ${JSON.stringify(thieuThat).slice(0, 200)}`);
+    fs.readdirSync = lietKeGoc;
     // 2b. Kho có trên đĩa, nhom.jsonl có nhưng rỗng: kho chữ nạp được mà không mang chú giải nhóm nào. Cũng là lỗi kho.
     fs.readFileSync = function docThu(p, ...a) { return LA_NHOM.test(String(p)) ? '' : docGoc.call(this, p, ...a); };
     ghim.datLai(); datLaiGoiBac();

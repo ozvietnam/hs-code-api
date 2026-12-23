@@ -546,7 +546,9 @@ module.exports = async function handler(req, res) {
     // tệp): chỉ ghép từ phần an toàn là một câu cố định, mã lỗi (e.code, không có thì e.name) và tên tệp trần của e.path nếu có.
     const thongDiepLoiNem = (e) => {
       const ma = [e && e.code, e && e.name].find((x) => typeof x === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(x)) || 'Error';
-      const tep = e && typeof e.path === 'string' && e.path ? path.win32.basename(e.path) : '';
+      // Chỉ nêu tên khi phần cuối của e.path là tên một tệp dữ liệu (đuôi .json, .jsonl, .gz); tên thư mục thì bỏ.
+      const cuoi = e && typeof e.path === 'string' && e.path ? path.win32.basename(e.path) : '';
+      const tep = /^[\w.-]{1,80}\.(?:jsonl?|gz)$/i.test(cuoi) ? cuoi : '';
       return `Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi ${ma}${tep ? `, tệp ${tep}` : ''}).`;
     };
     try {
@@ -558,6 +560,8 @@ module.exports = async function handler(req, res) {
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);
     } catch (e) {
+      // Lời lỗi gốc không ra phản hồi, nên ghi vào nhật ký máy chủ (cùng khuôn dòng 'handler error' của server.js) để người vận hành còn dò được.
+      console.error(new Date().toISOString(), 'goi-bac error', e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e);
       return res.status(503).json({ error: 'GOI_BAC_LOI', message: thongDiepLoiNem(e).slice(0, 200) });
     }
   }
