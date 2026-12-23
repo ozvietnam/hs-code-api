@@ -429,6 +429,18 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
     const rg = await run({ tenHang: 'Quặng sắt, khoáng Goethite', ...them }, [R1_QUANG, R2_DUNG, R2_DUNG, R2_DUNG]);
     check(`dòng ngược lời khách: mã đúng 26011190 giữ nguyên với ${JSON.stringify(them)}`, rg.results[0]?.hs === '26011190', JSON.stringify([rg.status, rg.results.map((x) => x.hs)]));
   }
+  // Khách bấm chọn "Chưa nung kết" ở câu máy hỏi, AI đọc nhầm: mã cuối vẫn phải theo lựa chọn của khách. Nhãn câu hỏi có cả hai lựa chọn nên không đọc được bằng chữ.
+  const HOI_QUANG = 'Trong "Quặng sắt và tinh quặng sắt, trừ pirit sắt đã nung", hàng thuộc loại nào? Chưa nung kết; Đã nung kết.';
+  const R2_CHON = { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] };
+  const luotTruoc = [{ status: 'NEED_FACTS', hs: '260112', questions: [{ khoa: 'phan_nhom_26011', factKey: 'phanNhom6:26011', options: ['Chưa nung kết', 'Đã nung kết', 'Chưa rõ'] }] }];
+  for (const [ten, hoSo, opts, r2, dung] of [
+    ['facts[]', { tenHang: 'Quặng sắt, khoáng Goethite', facts: [{ key: 'phanNhom6:26011', labelVi: HOI_QUANG, valueVi: 'Chưa nung kết' }] }, {}, R2_CHON, '26011190'],
+    ['"| Bổ sung: …"', { tenHang: 'Quặng sắt, khoáng Goethite | Bổ sung: Chưa nung kết' }, { lichSuLuot: luotTruoc }, R2_CHON, '26011190'],
+    ['"| Bổ sung: …", AI đã theo đúng khách', { tenHang: 'Quặng sắt, khoáng Goethite | Bổ sung: Chưa nung kết' }, { lichSuLuot: luotTruoc }, { ...R2_CHON, hs: '26011190', alternatives: [] }, '26011190'],
+  ]) {
+    script = [R1_QUANG, r2, r2, r2]; calls = []; const kq = await classify(hoSo, opts);
+    check(`khách đã chọn dòng (${ten}): → ${dung}, vẫn 2 lượt AI, không hỏi lại`, kq.results[0]?.hs === dung && calls.length === 2 && !(kq.nextAction?.questions || []).some((q) => /nung kết/i.test(q.questionVi || '')), JSON.stringify([kq.status, calls.length, kq.results.map((x) => [x.hs, x.confidence, x.reason]), kq.nextAction?.questions]));
+  }
   // AI hỏi "có dùng điện hay quay tay" trong khi khách đã ghi quay tay: đổi dòng, không hỏi lại, tin cậy vẫn không quá 60 sau mọi bước cộng điểm.
   const LOC = { tenHang: 'Bình lọc nước gia đình 1.000 lít/giờ quay tay' };
   const R1_LOC = { product: { nameVi: 'bình lọc nước', nameEn: 'water filter', nameZh: '', purpose: 'lọc nước', mechanism: 'lọc', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8421', subheading6: '842121', why: 'máy lọc nước', confidence: 90 }], verify: { searchVi: ['bình lọc nước'], codes8: ['84212122'], micQuery: null, unknowns: [] } };
