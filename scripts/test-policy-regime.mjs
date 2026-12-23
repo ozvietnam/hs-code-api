@@ -399,7 +399,7 @@ check('searchByTen asOf=2026-12-07 (CA NGƯỢC): 169/2026/NĐ-CP là CON_HIEU_L
   && ktstqHits2026[now128].asOf === '2026-12-07',
   JSON.stringify(ktstqHits2026.slice(0, 6).map((x) => ({ soHieu: x.soHieu, tinhTrang: x.tinhTrang, tinhTrangGoc: x.tinhTrangGoc, asOf: x.asOf }))));
 
-// 11. Đối chiếu toàn bộ 14 thủ tục trong data/policy-procedures.json với sổ Nguồn A data/plhq-registry.json (#105, #1475)
+// 11. Đối chiếu toàn bộ 17 thủ tục (14 nền + 3 thủ tục G4) trong data/policy-procedures.json với sổ Nguồn A data/plhq-registry.json (#105, #1475, #3233)
 const plhqRawDocs = JSON.parse(fs.readFileSync(path.join(repoRoot, 'data', 'plhq-registry.json'), 'utf8')).documents || [];
 const plhqNguonA = new Map();
 for (const d of plhqRawDocs) {
@@ -416,7 +416,15 @@ for (const d of plhqRawDocs) {
 const laConHieuLucNguonA = (soHieu) => plhqNguonA.get(khoa(soHieu))?.tinhTrang === 'CON_HIEU_LUC';
 const laDangApDungNguonA = (soHieu) => ['CON_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN'].includes(plhqNguonA.get(khoa(soHieu))?.tinhTrang);
 
-check('policy-procedures.json giữ đủ 14 thủ tục chuẩn', Object.keys(procedures).length === 14, `count=${Object.keys(procedures).length}`);
+const THU_TUC_CO_BAN_14 = [
+  'attp', 'kiem-dich-thuc-vat', 'kiem-dich-dong-vat', 'chat-luong', 'duoc', 'buc-xa',
+  'hoa-chat', 'cites', 'nang-luong', 'vat-lieu-xd', 'phe-lieu', 'giao-thong', 'giai-tri', 'gp-nk',
+];
+check('policy-procedures.json giữ đủ 14 thủ tục nền + 3 thủ tục G4 (17 mục)',
+  Object.keys(procedures).length === 17
+  && THU_TUC_CO_BAN_14.every((c) => Boolean(procedures[c]))
+  && ['giay-phep-nhap-khau', 'giay-phep-luu-hanh', 'cam-nhap-khau'].every((c) => Boolean(procedures[c])),
+  `count=${Object.keys(procedures).length}`);
 
 const hc = procedures['hoa-chat'];
 check('hoa-chat: dẫn 69/2025/QH15, 26/2026/NĐ-CP, 24/2026/NĐ-CP, 25/2026/NĐ-CP, 01/2026/TT-BCT, 02/2026/TT-BCT (CON_HIEU_LUC) + Đ6 NĐ 26 trên NSW',
@@ -508,10 +516,31 @@ for (const [code, item] of Object.entries(procedures)) {
     loiThuTucHetHieuLuc.push({ code, hetHieuLuc: kq.hetHieuLuc });
   }
 }
+const gpnkCn = procedures['giay-phep-nhap-khau'];
+check('giay-phep-nhap-khau: dẫn Luật 05/2017/QH14, NĐ 292/2026/NĐ-CP (CON_HIEU_LUC) thay NĐ 69/2018/NĐ-CP',
+  ['05/2017/QH14', '292/2026/NĐ-CP'].every((so) => gpnkCn.legalBasis.includes(so) && laConHieuLucNguonA(so))
+  && gpnkCn.basisReviewedAt === '2026-12-22',
+  JSON.stringify({ legalBasis: gpnkCn.legalBasis, basisReviewedAt: gpnkCn.basisReviewedAt }));
+
+const gplh = procedures['giay-phep-luu-hanh'];
+check('giay-phep-luu-hanh: dẫn TT 26/2026, 27/2026, 16/2024, 19/2024, 09/2024/TT-BYT (CON_HIEU_LUC)',
+  ['26/2026/TT-BYT', '27/2026/TT-BYT', '16/2024/TT-BYT', '19/2024/TT-BYT', '09/2024/TT-BYT']
+    .every((so) => gplh.legalBasis.includes(so) && laConHieuLucNguonA(so))
+  && gplh.basisReviewedAt === '2026-12-22',
+  JSON.stringify({ legalBasis: gplh.legalBasis, basisReviewedAt: gplh.basisReviewedAt }));
+
+const camNkProc = procedures['cam-nhap-khau'];
+check('cam-nhap-khau: dẫn Luật 05/2017/QH14, NĐ 292/2026, TT 173/2018/TT-BQP, NĐ 26/2026/NĐ-CP (CON_HIEU_LUC) và không dẫn M15/M23',
+  ['05/2017/QH14', '292/2026/NĐ-CP', '173/2018/TT-BQP', '26/2026/NĐ-CP']
+    .every((so) => camNkProc.legalBasis.includes(so) && laConHieuLucNguonA(so))
+  && !/01\/2024\/TT-BNNPTNT|M15|M23/i.test(camNkProc.legalBasis)
+  && camNkProc.basisReviewedAt === '2026-12-22',
+  JSON.stringify({ legalBasis: camNkProc.legalBasis, basisReviewedAt: camNkProc.basisReviewedAt }));
+
 const attpSach = tachPhanCanCuHienHanh(procedures.attp.legalBasis);
-check('quét tự động toàn bộ 14 thủ tục (sau tách mệnh đề thay/hết hiệu lực): 0 văn bản Nguồn A mang HET_HIEU_LUC và giữ nguyên NQ 09/2026, 15/2026 trên attp',
-  Object.keys(procedures).length === 14
-  && tongKhopNguonA >= 35
+check('quét tự động toàn bộ 17 thủ tục (sau tách mệnh đề thay/hết hiệu lực): 0 văn bản Nguồn A mang HET_HIEU_LUC và giữ nguyên NQ 09/2026, 15/2026 trên attp',
+  Object.keys(procedures).length === 17
+  && tongKhopNguonA >= 46
   && loiThuTucHetHieuLuc.length === 0
   && attpSach.includes('09/2026/NQ-CP')
   && attpSach.includes('15/2026/NQ-CP'),

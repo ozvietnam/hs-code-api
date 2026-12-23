@@ -8,10 +8,11 @@
 //   - chot chỉ nhận khi kết quả MiniMax là CHOT_* và MỌI câu trích trong vết ghim được (ghim-toa-do).
 //
 // Dùng:
-//   node scripts/tri-thuc/dung-thuc-the.mjs [--chuong 39] [--lam-moi-tu ~/tu-dien] [--luc 2026-11-30T00:00:00Z] [--khong-e5] [--thu-muc-ra <thư mục>]
+//   node scripts/tri-thuc/dung-thuc-the.mjs [--chuong 39] [--lam-moi-tu ~/tu-dien] [--luc 2026-11-30T00:00:00Z] [--khong-e5] [--thu-muc-nguon <thư mục>] [--thu-muc-ra <thư mục>]
 //     --lam-moi-tu: chép phần của chương từ ~/tu-dien/{ten-khac-gpu,ket-qua}.jsonl (dây chuyền .131) vào
 //                   data/thuc-the/nguon/<ch>.*.jsonl rồi mới dựng. Không có cờ này thì dựng từ bản chụp trong repo.
-//     --thu-muc-ra: ghi <ch>.jsonl và <ch>.e5.json ra thư mục chỉ định (luôn đọc nguồn từ data/thuc-the/nguon, không đụng tệp kho).
+//     --thu-muc-nguon: đọc nguồn ten-thi-truong-*.json, ten-tb-tchq-*.jsonl… từ thư mục chỉ định (mặc định data/thuc-the/nguon).
+//     --thu-muc-ra: ghi <ch>.jsonl và <ch>.e5.json ra thư mục chỉ định, không đụng tệp kho.
 // Ra: data/thuc-the/<ch>.jsonl (mỗi dòng một thực thể) + tóm tắt số đếm ra stdout. Cổng kiểm hỏng thì thoát mã 1.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,7 +59,8 @@ const THU_MUC_RA = docThuMucRa(process.argv);
 
 const LUAT = path.join(REPO, 'data', 'luat-goc');
 const KHO_THUC_THE_DIR = path.join(REPO, 'data', 'thuc-the');
-const NGUON_DIR = path.join(KHO_THUC_THE_DIR, 'nguon');
+// --thu-muc-nguon: đọc nguồn từ thư mục khác (bộ kiểm dựng kho nhỏ trong thư mục tạm). Mặc định là nguồn của kho.
+const NGUON_DIR = path.resolve(thamSo('--thu-muc-nguon', path.join(KHO_THUC_THE_DIR, 'nguon')));
 const RA_DIR = THU_MUC_RA ? path.resolve(THU_MUC_RA) : KHO_THUC_THE_DIR;
 const TEP_GPU = path.join(NGUON_DIR, `${CHUONG}.ten-khac-gpu.jsonl`);
 const TEP_KQ = path.join(NGUON_DIR, `${CHUONG}.ket-qua.jsonl`);
@@ -502,6 +504,8 @@ for (const [id, dong] of BIEU) {
 //   Ch.84/85 (M-88, QT 01/12): 6 tệp nguồn là bản chụp ~/khoan-8485/nguon-6c do xuat_tu_dien.py xuất (không có mã tờ khai);
 //   mục đồng thuận có "cach": "DONG_THUAN_TRONG_TAI_XAC_NHAN" (hai mô hình cùng chốt, khác tờ khai 4 số, trọng tài xác nhận mã đồng
 //   thuận) giữ cach trong chot.kiemCheo để người soát và LLM thấy mã đã qua mô hình thứ ba;
+//   mục "cach": "TB_TCHQ_XAC_NHAN" do scripts/tri-thuc/chay-dem-vong-hoc.mjs --ghi-thuc-the thêm: A là chuỗi đi bậc (Bước 0, phễu,
+//   4 -> 6 -> 8, kiemVet), B là thông báo phân loại công khai kết luận cùng mã;
 //   trọng tài xuất thêm đợt nào thì chép lại 6 tệp rồi dựng lại --chuong 84 và --chuong 85. Tên cần hỏi DUNG_HOI mà vet rỗng
 //   (hai mô hình cùng hỏi nhưng lệch nhóm ngay bậc 4) bị bỏ qua có lý do DUNG_HOI_KHONG_CO_VET: không có nút chung để ghim câu hỏi.
 // Mỗi mục là một thực thể quyTacTen TEN_THI_TRUONG_DONG_THUAN:
@@ -561,6 +565,11 @@ function ghimTrich(chuoi, uuTien, h4) { // một chuỗi trích -> {ghim: [kết
   }
   return { ghimDuoc, hong };
 }
+function ghimTrichCoId(ds) { // [{id, cau}] -> cùng khuôn trả về với ghimTrich
+  const ghimDuoc = []; const hong = [];
+  for (const t of ds) { const r = g.ghim(t.id, t.cau); if (r.ok) ghimDuoc.push(r); else hong.push(`[${t.id}] ${t.cau}`); }
+  return { ghimDuoc, hong };
+}
 // 6c mở rộng (phủ trọn 635 tên của chương):
 //   - TEN_THI_TRUONG_TRONG_TAI (ten-thi-truong-trong-tai-<CH>.json): hai mô hình lệch, mô hình thứ ba (giấu nhãn) tự đi bảng lại
 //     và trùng một bên -> 2/3 mô hình mạnh khớp. Nạp như tên đồng thuận; kiemCheo {A: bên thắng, B: trọng tài, cach TRONG_TAI}.
@@ -581,8 +590,11 @@ const demTtt = { muc: 0, thucThe: 0, trichGhim: 0, trichHong: 0, bacDungCauDong:
 function ghimBac(chon, cacTrich, duong, h4) {
   const uuTien = [chon, ...duong.filter((n) => n !== chon)];
   const trich = []; const trichGoc = []; const daCo = new Map();
+  let coToaDo = false;
   for (const [moHinh, chuoi] of cacTrich) {
-    const { ghimDuoc, hong } = ghimTrich(chuoi, uuTien, h4);
+    // Mục đúc từ chuỗi đi bậc (cach TB_TCHQ_XAC_NHAN) gửi trích kèm id câu luật: ghim thẳng vào id đó, không dò lại.
+    if (Array.isArray(chuoi)) coToaDo = true;
+    const { ghimDuoc, hong } = Array.isArray(chuoi) ? ghimTrichCoId(chuoi) : ghimTrich(chuoi, uuTien, h4);
     for (const r of ghimDuoc) {
       const k = `${r.nut}|${r.tu}|${r.den}`;
       if (daCo.has(k)) { daCo.get(k).moHinh = 'AB'; continue; }
@@ -594,7 +606,8 @@ function ghimBac(chon, cacTrich, duong, h4) {
   }
   const cauNut = cauCuaNut(chon)[0];
   if (!trich.length) demTtt.bacDungCauDong++;
-  const cauCanCu = [...new Set(trich.flatMap((t) => t._cau))];
+  // Trích có id gồm cả câu loại trừ và dòng anh em đã loại: chúng là bằng chứng của vết, không phải định nghĩa của món hàng.
+  const cauCanCu = [...new Set(trich.flatMap((t) => t._cau))].filter((c) => !coToaDo || K.cau.get(c)?.nut === chon);
   if (!trich.length && cauNut) cauCanCu.push(cauNut);
   return { trich: trich.map(({ _cau, ...t }) => t), trichGoc, cauThuoc: trich.length ? trich[0]._cau[0] : cauNut, cauCanCu };
 }

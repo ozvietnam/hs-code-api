@@ -10,7 +10,9 @@ import { createRequire } from 'module';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
-const { resolveTemplateId, TEMPLATES } = require('./lib/declaration-field-templates.js');
+const { resolveTemplateId, resolvePartTemplateId, TEMPLATES } = require('./lib/declaration-field-templates.js');
+const { duongDanNguyenVan } = require('./lib/hs-breadcrumb.js');
+const { traChinh } = require('./lib/bieu-thue-2026.js');
 const { sxTho } = require('./lib/sx-tat-dinh.js');
 
 const tax = JSON.parse(readFileSync(join(root, 'data', 'tax.json'), 'utf8'));
@@ -39,6 +41,9 @@ for (const [hs, row] of Object.entries(tax)) {
     };
   }
   headingMeta[heading].subcodeCount += 1;
+  const khuonNhom = resolveTemplateId(heading);
+  const khuonBoPhan = khuonNhom && resolvePartTemplateId(khuonNhom, ch, [...(duongDanNguyenVan(hs)?.en || []), traChinh(hs)?.moTaEn || '']);
+  if (khuonBoPhan) ((headingMeta[heading].boPhan ??= {})[khuonBoPhan] ??= []).push(hs);
 }
 
 const headings = {};
@@ -60,6 +65,8 @@ for (const [heading, meta] of Object.entries(headingMeta).sort(([a], [b]) => sxT
       noteVi: template.noteVi,
       subcodeCount: meta.subcodeCount,
       sampleHs: meta.sampleHs,
+      // Dòng 8 số nằm dưới nút "Bộ phận" của biểu thuế: khai theo khuôn bộ phận, không theo khuôn cả cái máy.
+      ...(meta.boPhan ? { boPhan: Object.fromEntries(Object.entries(meta.boPhan).sort(([a], [b]) => sxTho(a, b)).map(([id, hs]) => [id, hs.sort(sxTho).join(' ')])) } : {}),
     };
   } else {
     fallback += 1;
@@ -86,6 +93,7 @@ const out = {
     chapterFallback: fallback,
     hsOverrides: Object.keys(hsOverrides.hsCodes || {}).length,
   },
+  khuonBoPhan: Object.fromEntries(['machinePart', 'officeMachinePart'].map((id) => [id, { ...TEMPLATES[id], template: id }])),
   headings,
 };
 

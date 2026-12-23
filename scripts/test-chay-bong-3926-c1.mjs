@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './test-isolate-data.mjs';
 // scripts/test-chay-bong-3926-c1.mjs — Móng v2 C1: chạy bóng 39.26 qua 3 công cụ Cổng (tim_ma_hs -> goi_bac -> kiem_vet)
 // cho ca "móng tay giả", kiểm soát OZV-2524 (maKhac > top 5), Luật L5 (shadow không chặn await), và tắt cờ = bản cũ.
 import fs from 'node:fs';
@@ -52,10 +53,10 @@ const tt = rSearch.json;
 ca('C1.1 tim_ma_hs che_do=tri_thuc trả 200, cheDo=tri_thuc, gói <= 8 KB',
   rSearch.code === 200 && tt?.cheDo === 'tri_thuc' && tt.kichThuoc <= TRAN,
   `${tt?.kichThuoc} bytes`);
-ca('C1.2 "móng tay giả" chốt thẳng 39269099, 0 câu hỏi thừa, daKiemVet=true',
-  tt?.ketLuan?.ma === '39269099' && tt?.ketLuan?.daKiemVet === true
+ca('C1.2 "móng tay giả" gợi ý 39269099, 0 câu hỏi thừa, khai đúng là vết của mục chưa đạt kiemVet',
+  tt?.ketLuan?.ma === '39269099' && tt?.ketLuan?.daKiemVet === false
   && tt?.hoiKhach === undefined && tt?.dinhDanh === undefined
-  && /Không cần gọi thêm công cụ/.test(tt?.huongDan || ''),
+  && /Mã gợi ý từ từ điển/.test(tt?.huongDan || '') && !/Không cần gọi thêm công cụ/.test(tt?.huongDan || ''),
   `ma=${tt?.ketLuan?.ma}, hoiKhach=${tt?.hoiKhach ?? 'none'}`);
 ca('C1.3 không rò trường vet nội bộ ra Cổng và giữ giả định "bằng plastic" + boQuaBac',
   !JSON.stringify(tt).includes('"vet"')

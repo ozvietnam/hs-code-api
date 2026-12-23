@@ -95,7 +95,7 @@ test kiểm tra trường này tồn tại.
 
 ### L-4 · Rà soát quyền phát hành của corpus "Loại khác" — P0 · ~4h
 
-`data/loai-khac-products.jsonl` (11.072 sản phẩm) và `loai-khac-corpus.jsonl`
+`data/loai-khac-products.jsonl` (11.072 sản phẩm; `loai-khac-corpus.jsonl` đã gỡ 22/12/2026 vì không nơi nào đọc)
 chứa **tên sản phẩm thu thập từ Shopee/Taobao**. Cần xác nhận trước khi mặc nhiên
 phát hành theo CC BY-SA:
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './test-isolate-data.mjs';
 /**
  * scripts/test-tu-dien-chuan-dau-ra.mjs — Kiểm chứng vòng P2:
  * Đúc từ điển chuẩn ở cuối chuỗi (Tìm kiếm -> Đi bậc & Phản biện -> So sánh & kiemVet)
@@ -389,6 +390,48 @@ check(
     && kqDucVongTron.trangThai === TRANG_THAI_DUC.DA_DUC_CHUAN,
   `vongTron=${kqVetVongTron.trangThai}; bigInt=${kqVetBigInt.trangThai}; ham=${kqVetHam.trangThai}; symbol=${kqVetSymbol.trangThai}`,
 );
+
+// Điều kiện của mục dựng từ chính vết: mỗi bước rẽ một điều kiện, dữ kiện nào lời gốc không nói thì là TRA_LOI.
+{
+  const { dungDieuKienTuVet, rutTenNgan, loiKhachDaNoi, chuanKhoa } = require(path.join(GOC, 'lib/tri-thuc/tu-dien-chuan-dau-ra.js'));
+  const vet = ['bieu:8207', 'bieu:820730', 'bieu:82073000'].map((chon) => ({ chon, trich: [] }));
+  const moTa = 'Dụng cụ dập tạo lỗ tròn, lắp trong máy dập nguội';
+  const duKien = [
+    { khoa: 'chon_duoi_bieu_8207', giaTri: 'bieu:820730', bangChung: { loai: 'LOI_KHACH', trich: 'Dụng cụ dập' } },
+    { khoa: 'vatLieu', giaTri: 'thép gió' },
+    { khoa: 'cachLap', giaTri: 'lắp trong máy dập nguội' },
+    { khoa: 'congSuat', giaTri: 'KHONG_RO' },
+  ];
+  const tom = (ds) => ds.map((d) => `${d.khoa}=${d.nguonDuKien}`).join(' ');
+  const du = dungDieuKienTuVet({ vet, duKien, duKienDayDu: true, moTa });
+  const khongDu = dungDieuKienTuVet({ vet, duKien, moTa });
+  check('Điều kiện từ vết: bước không rẽ thì bỏ, lời gốc nói rồi thì MO_TA, dữ kiện thêm thì TRA_LOI; không cam đoan kê đủ thì bước trống cũng là TRA_LOI',
+    tom(du) === 'nhomHang4So=MO_TA chon_duoi_bieu_8207=MO_TA vatLieu=TRA_LOI'
+    && tom(khongDu) === 'nhomHang4So=TRA_LOI chon_duoi_bieu_8207=MO_TA vatLieu=TRA_LOI'
+    && du.every((d) => d.khoa === 'vatLieu' || /^bieu:/.test(d.idCau)),
+    `du: ${tom(du)}; khongDu: ${tom(khongDu)}`);
+
+  const muc = { khoaChuan: chuanKhoa(moTa) };
+  const dkMoTa = du[1];
+  check('Lời khách đã nói: nhắc đúng đoạn căn cứ hoặc cả câu gốc thì tính; nói ngược hoặc dữ kiện TRA_LOI thì không',
+    loiKhachDaNoi(dkMoTa, muc, chuanKhoa('dụng cụ dập lỗ')) === true
+    && loiKhachDaNoi(du[0], muc, chuanKhoa(moTa)) === true
+    && loiKhachDaNoi(du[0], muc, chuanKhoa('dụng cụ dập')) === false
+    && loiKhachDaNoi(dkMoTa, muc, chuanKhoa('không phải dụng cụ dập')) === false
+    && loiKhachDaNoi(du[2], muc, chuanKhoa(`${moTa} thép gió`)) === false);
+
+  const ten = rutTenNgan('Máy sưởi nhà tắm có chức năng thông gió, công suất 1500W, dùng trong gia đình');
+  check('Tên ngắn nằm nguyên văn trong lời gốc và ngắn hơn lời gốc; câu không ra tên thì null',
+    Boolean(ten) && chuanKhoa('Máy sưởi nhà tắm có chức năng thông gió, công suất 1500W').startsWith(ten) && rutTenNgan('') === null, `ten=${ten}`);
+
+  // Chữ khách dài và lặp không được làm chậm (rutTenNgan và loiKhachDaNoi chạy trên lời mô tả).
+  const dai = 'dụng cụ dập '.repeat(13500);
+  const t0 = Date.now();
+  loiKhachDaNoi(dkMoTa, muc, chuanKhoa(dai));
+  dungDieuKienTuVet({ vet, duKien, moTa: dai });
+  const ms = Date.now() - t0;
+  check('Lời mô tả khoảng 40000 từ lặp: dựng điều kiện và so lời khách dưới 2 giây', ms < 2000, `ms=${ms}`);
+}
 
 console.log(`test-tu-dien-chuan-dau-ra: ${dat} passed, ${sai} failed`);
 process.exit(sai === 0 ? 0 : 1);

@@ -6,9 +6,12 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { classifyPolicy, levelOfLine } = require('../lib/policy-levels');
 const { mapTaxLookup, mapTaxRecord } = require('../lib/tax-mapper');
+const { buildTaxLookup } = require('../lib/tax-lookup');
+const { buildDeclarationOptions } = require('../lib/declaration-options');
 const { getEnrichedForHs } = require('../lib/enriched-data');
 const { theoMaHs } = require('../lib/substance-duties');
 const tax = require('../data/tax.json');
+const taxEnriched = require('../data/tax-enriched.json');
 
 let pass = 0;
 let fail = 0;
@@ -159,14 +162,15 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify([m2905.policyBasisReview?.status, m2905.legalBasisRegistry?.counts]),
   );
   check(
-    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, legalCitations đủ 2 văn bản hết hiệu lực',
+    '#1830 29051100: warnings.severity=LOW (từ HIGH), orphanedFromTariffCs=true, legalCitations & legalDocs đủ 2 văn bản hết hiệu lực',
     m2905.warnings?.severity === 'LOW'
       && m2905.warnings?.rawSeverityBeforeGate === 'HIGH'
       && m2905.warnings?.orphanedFromTariffCs === true
       && m2905.warnings?.enrichmentStatus === 'AI_CHUA_KIEM_COT_CS_TRONG'
       && m2905.warnings?.legalCitations?.length === 2
       && m2905.warnings.legalCitations.every((c) => c.registryStatus === 'HET_HIEU_LUC' && c.expiredFrom === '2026-01-17' && (c.replacedBy || []).includes('26/2026/NĐ-CP'))
-      && (m2905.warnings?.legalDocs || []).every((d) => d.registryStatus === 'HET_HIEU_LUC' && d.expiredFrom === '2026-01-17' && (d.replacedBy || []).includes('26/2026/NĐ-CP')),
+      && (m2905.warnings?.legalDocs || []).every((d) => d.registryStatus === 'HET_HIEU_LUC' && d.expiredFrom === '2026-01-17' && (d.replacedBy || []).includes('26/2026/NĐ-CP'))
+      && !('rawText' in m2905.warnings),
     JSON.stringify({
       sev: m2905.warnings?.severity,
       rawSev: m2905.warnings?.rawSeverityBeforeGate,
@@ -175,8 +179,8 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     }),
   );
   check(
-    '#1830 29051100: warnings.summary đã thay bằng câu chuẩn dẫn 26/2026/NĐ-CP và lưu rawSummaryBeforeGate',
-    Boolean(m2905.warnings?.rawSummaryBeforeGate)
+    '#1830 29051100: warnings.summary đã thay bằng câu chuẩn dẫn 26/2026/NĐ-CP và bỏ rawSummaryBeforeGate',
+    !('rawSummaryBeforeGate' in (m2905.warnings || {}))
       && /26\/2026\/NĐ-CP/.test(m2905.warnings?.summary || '')
       && /hết hiệu lực/.test(m2905.warnings?.summary || '')
       && /mã CAS/.test(m2905.warnings?.summary || ''),
@@ -233,7 +237,7 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
       rp.policyStatus === 'NOT_RECORDED'
         && rp.policyLevel === 'BLOCKING'
         && rp.hasActionablePolicy === true
-        && rp.policyBasisReview?.status === 'OUTDATED_BASIS'
+        && rp.policyBasisStatus === 'OUTDATED_BASIS'
         && rp.warnings?.orphanedFromTariffCs === true
         && rp.warnings?.severity === 'MEDIUM'
         && rp.nghiaVuHoaChatTheoMa?.trangThai === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS'
@@ -278,6 +282,21 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   let blockingDowngradedCount = 0;
   let statusMismatchCount = 0;
   let chemLeakCount = 0;
+  let orphanInspectionTypesCount = 0;
+  let orphanLicenseTypesCount = 0;
+  let usedBeforeNewCount = 0;
+  let tntxBeforeNormalOrUsedCount = 0;
+  let tntxNoticeTopCount = 0;
+  const USED_CHECK_RE = /(?<![\p{L}\p{N}])(?:đã\s+qua\s+sử\s+dụng|qua\s+sử\s+dụng|hàng\s+cũ|qsd|dqsd)(?![\p{L}\p{N}])/iu;
+  const TNTX_CHECK_RE = /(?:tạm\s+ngừng|cấm)\s*(?:hoạt\s+động\s*)?(?:kd\s*|kinh\s+doanh\s*)?(?:tntx|tạm\s+nhập\s*[,–-]?\s*tái\s+xuất)/iu;
+  const isTntxLine = (l) => l.rule === 'TEMP_IMPORT_REEXPORT'
+    || TNTX_CHECK_RE.test(l.text || '')
+    || TNTX_CHECK_RE.test(l.reasonVi || '');
+  const isUsedOnlyLine = (l) => !isTntxLine(l) && (
+    l.rule === 'USED_GOODS_ONLY'
+    || (USED_CHECK_RE.test(l.text || '') && !/mới/iu.test(l.text || ''))
+    || /Điều\s+kiện:[^.]*(?:qua\s+sử\s+dụng|hàng\s+cũ|qsd)/iu.test(l.reasonVi || '')
+  );
 
   for (const r of Object.values(tax)) {
     allCount += 1;
@@ -285,12 +304,33 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     const hasCs = Boolean(String(r.cs || '').trim());
     const expectedStatus = hasCs ? 'RECORDED' : 'NOT_RECORDED';
     if (mapped.policyStatus !== expectedStatus) statusMismatchCount += 1;
+    if (mapped.warnings?.requiresInspection === false && Array.isArray(mapped.warnings?.inspectionTypes) && mapped.warnings.inspectionTypes.length > 0) {
+      orphanInspectionTypesCount += 1;
+    }
+    if (mapped.warnings?.requiresLicense === false && Array.isArray(mapped.warnings?.licenseTypes) && mapped.warnings.licenseTypes.length > 0) {
+      orphanLicenseTypesCount += 1;
+    }
+    const topLine = (mapped.policyLines || []).find((l) => l.level === mapped.policyLevel);
+    if (mapped.policyLevel === 'NOTICE' && topLine && isTntxLine(topLine)) tntxNoticeTopCount += 1;
+    for (const lv of ['BLOCKING', 'NOTICE', 'INFO']) {
+      const sub = (mapped.policyLines || []).filter((l) => l.level === lv);
+      let maxBac = -1;
+      for (const l of sub) {
+        const bac = isTntxLine(l) ? 2 : (isUsedOnlyLine(l) ? 1 : 0);
+        if (bac < maxBac) {
+          if (maxBac === 2) tntxBeforeNormalOrUsedCount += 1;
+          else usedBeforeNewCount += 1;
+          break;
+        }
+        maxBac = bac;
+      }
+    }
 
     const enr = getEnrichedForHs(r.hs);
     const rawText = enr?.warnings?.rawText;
     if (!hasCs && rawText && String(rawText).trim()) {
       orphanCount += 1;
-      if (mapped.policyBasisReview?.status !== 'OUTDATED_BASIS') orphanBadBasis += 1;
+      if (mapped.policyBasisStatus !== 'OUTDATED_BASIS') orphanBadBasis += 1;
       if (mapped.warnings?.orphanedFromTariffCs !== true || mapped.warnings?.enrichmentStatus !== 'AI_CHUA_KIEM_COT_CS_TRONG') {
         orphanBadFlag += 1;
       }
@@ -343,6 +383,151 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     '#1830 toàn biểu 11.871 mã: 0 mã BLOCKING bị hạ severity, 0 lệch policyStatus, 0 gắn oan nghiaVuHoaChatTheoMa',
     blockingDowngradedCount === 0 && statusMismatchCount === 0 && chemLeakCount === 0,
     JSON.stringify({ blockingDowngradedCount, statusMismatchCount, chemLeakCount }),
+  );
+  check(
+    '#3146 toàn biểu 11.871 mã: 0 mã requiresInspection=false còn inspectionTypes, 0 mã requiresLicense=false còn licenseTypes, 0 mã hàng cũ đứng trước hàng mới cùng mức, 0 mã TNTX đứng trước dòng nhập khẩu thường/hàng cũ cùng mức',
+    orphanInspectionTypesCount === 0
+      && orphanLicenseTypesCount === 0
+      && usedBeforeNewCount === 0
+      && tntxBeforeNormalOrUsedCount === 0,
+    JSON.stringify({ orphanInspectionTypesCount, orphanLicenseTypesCount, usedBeforeNewCount, tntxBeforeNormalOrUsedCount, tntxNoticeTopCount }),
+  );
+}
+
+// #3146 Mục 3a & 3b: thứ tự policyLines hàng mới vs hàng đã qua sử dụng (87046029) & xóa inspectionTypes mồ côi + summary sai (87091100)
+{
+  const new8704 = buildTaxLookup('87046029', { origin: 'CN', name: 'Xe tự hành AGV dùng pin, mới 100 phần trăm' });
+  const newNotice = (new8704.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const declNew8704 = buildDeclarationOptions({
+    top: { hs: '87046029', confidence: 80, reason: 'Xe tự hành AGV chạy điện' },
+    origin: 'CN',
+    dossier: { product: { nameVi: 'Xe tự hành AGV dùng pin, mới 100 phần trăm' }, decision: 'CHOT' },
+  });
+  check(
+    '#3146 Mục 3a (87046029 hàng mới): 49/2026/TT-BXD đứng trước 48/2026/TT-BCT và declarationOptions chọn 49/2026/TT-BXD',
+    newNotice[0]?.soHieu === '49/2026/TT-BXD'
+      && newNotice[1]?.soHieu === '48/2026/TT-BCT'
+      && /49\/2026\/TT-BXD/.test(declNew8704[0]?.coChinhSach?.lineVi || ''),
+    JSON.stringify({ top2: newNotice.slice(0, 2).map((x) => x.soHieu), lineVi: declNew8704[0]?.coChinhSach?.lineVi }),
+  );
+
+  const def8704 = buildTaxLookup('87046029', { origin: 'CN' });
+  const defNotice = (def8704.policyLines || []).filter((l) => l.level === 'NOTICE');
+  check(
+    '#3146 Mục 3a (87046029 mặc định không nêu hàng cũ): 49/2026/TT-BXD đứng trước 48/2026/TT-BCT',
+    defNotice[0]?.soHieu === '49/2026/TT-BXD' && defNotice[1]?.soHieu === '48/2026/TT-BCT',
+    JSON.stringify(defNotice.slice(0, 2).map((x) => x.soHieu)),
+  );
+
+  const used8704 = buildTaxLookup('87046029', { origin: 'CN', name: 'xe tải điện đã qua sử dụng' });
+  const usedNotice = (used8704.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const declUsed8704 = buildDeclarationOptions({
+    top: { hs: '87046029', confidence: 80, reason: 'Xe tải điện đã qua sử dụng' },
+    origin: 'CN',
+    dossier: { product: { nameVi: 'xe tải điện đã qua sử dụng' }, decision: 'CHOT' },
+  });
+  check(
+    '#3146 Mục 3a CA NGƯỢC (87046029 hàng đã qua sử dụng): 48/2026/TT-BCT giữ vị trí ưu tiên đầu và declarationOptions chọn 48/2026/TT-BCT',
+    usedNotice[0]?.soHieu === '48/2026/TT-BCT'
+      && /48\/2026\/TT-BCT/.test(declUsed8704[0]?.coChinhSach?.lineVi || ''),
+    JSON.stringify({ top2: usedNotice.slice(0, 2).map((x) => x.soHieu), lineVi: declUsed8704[0]?.coChinhSach?.lineVi }),
+  );
+
+  const condUsedVi8704 = buildTaxLookup('87046029', { origin: 'CN', condition: 'đã qua sử dụng' });
+  const condUsedEn8704 = buildTaxLookup('87046029', { origin: 'CN', condition: 'used' });
+  const tinhTrangCu8704 = buildTaxLookup('87046029', { origin: 'CN', tinhTrang: 'đã qua sử dụng' });
+  const condNewVi8704 = buildTaxLookup('87046029', { origin: 'CN', condition: 'mới' });
+  const condNewEn8704 = buildTaxLookup('87046029', { origin: 'CN', condition: 'new' });
+  const noticeTop = (res) => (res.policyLines || []).filter((l) => l.level === 'NOTICE')[0]?.soHieu;
+  check(
+    '#3146 Mục 3a (tham số condition / tinhTrang của /api/tax): condition=đã qua sử dụng / used / tinhTrang đưa 48/2026/TT-BCT lên đầu; condition=mới / new đưa 49/2026/TT-BXD lên đầu',
+    noticeTop(condUsedVi8704) === '48/2026/TT-BCT'
+      && noticeTop(condUsedEn8704) === '48/2026/TT-BCT'
+      && noticeTop(tinhTrangCu8704) === '48/2026/TT-BCT'
+      && noticeTop(condNewVi8704) === '49/2026/TT-BXD'
+      && noticeTop(condNewEn8704) === '49/2026/TT-BXD',
+    JSON.stringify({
+      vi: noticeTop(condUsedVi8704),
+      en: noticeTop(condUsedEn8704),
+      tt: noticeTop(tinhTrangCu8704),
+      newVi: noticeTop(condNewVi8704),
+      newEn: noticeTop(condNewEn8704),
+    }),
+  );
+
+  // Kiểm mẫu mã vừa có QSD vừa có TNTX (96170010, 85166090): TNTX luôn xếp sau cùng ở cả mặc định lẫn condition=đã qua sử dụng
+  const t9617Def = buildTaxLookup('96170010', { origin: 'CN' });
+  const t9617Notice = (t9617Def.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const t8516Def = buildTaxLookup('85166090', { origin: 'CN' });
+  const t8516Notice = (t8516Def.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const t8516Used = buildTaxLookup('85166090', { origin: 'CN', condition: 'đã qua sử dụng' });
+  const t8516UsedNotice = (t8516Used.policyLines || []).filter((l) => l.level === 'NOTICE');
+  const t8516Dash = buildTaxLookup('85166090', { origin: 'CN', condition: 'da-qua-su-dung' });
+  const t8516MayCu = buildTaxLookup('85166090', { origin: 'CN', condition: 'may_cu' });
+  const t8704MayCu = buildTaxLookup('87046029', { origin: 'CN', condition: 'may_cu' });
+  const t8704MayMoi = buildTaxLookup('87046029', { origin: 'CN', condition: 'may-moi' });
+  const noticeTopRule = (res) => (res.policyLines || []).filter((l) => l.level === 'NOTICE')[0]?.rule;
+  check(
+    '#3146 Mục 3a (đồng bộ normalizeCondition): da-qua-su-dung và may_cu nhất quán với usedMachineryPolicy.condition=used; may-moi trả 49/2026/TT-BXD lên đầu',
+    t8516Dash.usedMachineryPolicy?.condition === 'used'
+      && noticeTopRule(t8516Dash) === 'LISTING_CAM_NHAP_KHAU'
+      && t8516MayCu.usedMachineryPolicy?.condition === 'used'
+      && noticeTopRule(t8516MayCu) === 'LISTING_CAM_NHAP_KHAU'
+      && noticeTop(t8704MayCu) === '48/2026/TT-BCT'
+      && noticeTop(t8704MayMoi) === '49/2026/TT-BXD',
+    JSON.stringify({
+      dashCond: t8516Dash.usedMachineryPolicy?.condition,
+      dashTop: noticeTopRule(t8516Dash),
+      mayCuCond: t8516MayCu.usedMachineryPolicy?.condition,
+      mayCuTop: noticeTopRule(t8516MayCu),
+      m8704Cu: noticeTop(t8704MayCu),
+      m8704Moi: noticeTop(t8704MayMoi),
+    }),
+  );
+
+  // Kiểm đối xứng comparator khi importPurpose=TNTX: bất kể thứ tự đầu vào, thủ tục chính (LISTING_KIEM_TRA_CHAT_LUONG) đứng trước TEMP_IMPORT_REEXPORT và dòng hàng cũ xếp sau cùng
+  const { sapXepPolicyLinesTheoTinhTrang } = require('../lib/policy-levels');
+  const mTntx = { level: 'NOTICE', rule: 'TEMP_IMPORT_REEXPORT', text: 'Tạm ngừng KD TNTX' };
+  const mChinh = { level: 'NOTICE', rule: 'LISTING_KIEM_TRA_CHAT_LUONG', text: 'Kiểm tra chất lượng' };
+  const mCu = { level: 'NOTICE', rule: 'USED_GOODS_ONLY', text: 'Cấm nhập hàng đã qua sử dụng' };
+  const s1 = sapXepPolicyLinesTheoTinhTrang([mTntx, mChinh, mCu], '', { importPurpose: 'TNTX' });
+  const s2 = sapXepPolicyLinesTheoTinhTrang([mCu, mChinh, mTntx], '', { importPurpose: 'TNTX' });
+  const s3 = sapXepPolicyLinesTheoTinhTrang([mTntx, mCu, mChinh], '', { importPurpose: 'TNTX' });
+  check(
+    '#3146 Mục 3a (đối xứng comparator TNTX): mọi hoán vị đều cho thứ tự nhất quán LISTING_KIEM_TRA_CHAT_LUONG -> TEMP_IMPORT_REEXPORT -> USED_GOODS_ONLY',
+    s1.map((x) => x.rule).join(',') === 'LISTING_KIEM_TRA_CHAT_LUONG,TEMP_IMPORT_REEXPORT,USED_GOODS_ONLY'
+      && s2.map((x) => x.rule).join(',') === 'LISTING_KIEM_TRA_CHAT_LUONG,TEMP_IMPORT_REEXPORT,USED_GOODS_ONLY'
+      && s3.map((x) => x.rule).join(',') === 'LISTING_KIEM_TRA_CHAT_LUONG,TEMP_IMPORT_REEXPORT,USED_GOODS_ONLY',
+    JSON.stringify({ s1: s1.map((x) => x.rule), s2: s2.map((x) => x.rule), s3: s3.map((x) => x.rule) }),
+  );
+
+  check(
+    '#3146 Mục 3a (TNTX xếp sau): 96170010 và 85166090 đẩy TEMP_IMPORT_REEXPORT xuống cuối mức NOTICE; 85166090 condition=đã qua sử dụng đưa hàng cũ lên đầu',
+    t9617Notice[t9617Notice.length - 1]?.rule === 'TEMP_IMPORT_REEXPORT'
+      && t9617Notice[0]?.rule !== 'TEMP_IMPORT_REEXPORT'
+      && t8516Notice[t8516Notice.length - 1]?.rule === 'TEMP_IMPORT_REEXPORT'
+      && t8516Notice[0]?.rule === 'LISTING_KIEM_TRA_CHAT_LUONG'
+      && t8516UsedNotice[0]?.rule === 'LISTING_CAM_NHAP_KHAU'
+      && t8516UsedNotice[t8516UsedNotice.length - 1]?.rule === 'TEMP_IMPORT_REEXPORT',
+    JSON.stringify({
+      n9617: t9617Notice.map((x) => x.rule),
+      n8516: t8516Notice.map((x) => x.rule),
+      n8516Used: t8516UsedNotice.map((x) => x.rule),
+    }),
+  );
+
+  const t8709 = buildTaxLookup('87091100', { origin: 'CN' });
+  const badSummaryCount = Object.values(taxEnriched).filter((v) => /khoảnh khấu|xuất khẩu lắp ráp/i.test(v?.warnings?.summary || '')).length;
+  check(
+    '#3146 Mục 3b (87091100): requiresInspection=false có inspectionTypes rỗng hoặc bị bỏ, summary đúng "sau thông quan" và 0 mục lỗi "khoảnh khấu" toàn kho',
+    t8709.warnings?.requiresInspection === false
+      && (t8709.warnings?.inspectionTypes == null || (Array.isArray(t8709.warnings.inspectionTypes) && t8709.warnings.inspectionTypes.length === 0))
+      && (t8709.warnings?.flagsWithoutBasis || []).includes('requiresInspection')
+      && /sau thông quan/i.test(t8709.warnings?.summary || '')
+      && /12\/2022\/TT-BGTVT/.test(t8709.warnings?.summary || '')
+      && !/khoảnh khấu|xuất khẩu lắp ráp/i.test(t8709.warnings?.summary || '')
+      && badSummaryCount === 0,
+    JSON.stringify({ insp: t8709.warnings?.inspectionTypes, summary: t8709.warnings?.summary, badSummaryCount }),
   );
 }
 
