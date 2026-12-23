@@ -24,7 +24,6 @@ process.env.CLASSIFY_BUDGET_MS = '285000';
 
 const llmTier = require('../lib/llm-tier');
 const { parseJsonLoose } = require('../lib/parse-json');
-const { trungYCauDaCo } = require('../lib/so-tay-cau-hoi');
 // Nội dung thô của nhà cung cấp (để thử JSON cụt): đi qua ĐÚNG parseJsonLoose như lib/llm-tier.js callLLMJson.
 class Tho { constructor(c) { this.c = c; } }
 const UNDEF = (k, v) => (v === undefined ? '__undefined__' : v);
@@ -365,11 +364,6 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
       avoidPrefixes,
     });
   }
-  // Điều kiện để ngỏ trùng ý một câu đã hỏi thì không hỏi lần hai (đo máy thật 23/12/2026). Chiếu mốc cũ bằng chính luật đó.
-  if (Array.isArray(aOut.missing)) {
-    const daHoi = aOut.missing.filter((m) => !/^(?:Cần xác nhận|Chưa chốt được): /.test(m));
-    aOut.missing = aOut.missing.filter((m) => !/^Cần xác nhận: /.test(m) || !trungYCauDaCo(m.slice('Cần xác nhận: '.length), daHoi));
-  }
   return JSON.parse(JSON.stringify(chenTruongSau(aOut, 'nextAction', 'trangThaiPhanLoai', qd.trangThaiPhanLoai), UNDEF));
 }
 const luuPhanA = new Map();
@@ -381,12 +375,6 @@ for (const name of Object.keys(SC)) {
   const sa = JSON.stringify({ calls: a.calls, out: aOut, err: a.err, conLai: a.conLai });
   const sb = JSON.stringify({ calls: b.calls, out: b.out, err: b.err, conLai: b.conLai });
   check(`A tắt = origin/main từng byte: ${name} (${a.calls.length} lời gọi AI)`, sa === sb && !a.err && a.calls.length > 0, lechDau(sa, sb) || a.err);
-}
-// Kiểm chứng tường minh phần chiếu ở trên: mốc cũ hỏi hai lần cùng một ý, bản mới hỏi một lần, và CHỈ khác đúng câu đó.
-{
-  const khac = [...luuPhanA].filter(([, { a, b }]) => JSON.stringify(a.out?.missing) !== JSON.stringify(b.out?.missing)).map(([ten, { a, b }]) => [ten, (a.out?.missing || []).filter((m) => !(b.out?.missing || []).includes(m)), (b.out?.missing || []).filter((m) => !(a.out?.missing || []).includes(m))]);
-  check('A câu hỏi trùng ý: chỉ 2 kịch bản đổi, mỗi kịch bản bớt đúng câu "Cần xác nhận: là mô hình thu nhỏ theo tỷ lệ của vật thật", không thêm câu nào',
-    khac.length === 2 && khac.every(([, bot, them]) => !them.length && bot.length === 1 && bot[0] === 'Cần xác nhận: là mô hình thu nhỏ theo tỷ lệ của vật thật'), JSON.stringify(khac));
 }
 // Kiểm chứng tường minh #2957 mục 3 trên 2 kịch bản có >= 6 tiền lệ: GOC giữ thô (6 và 12), MOI cắt còn 5 + tbTchqTotal,
 // và canCuPhapLy mục 6.1.d giữ nguyên tổng số tiền lệ trong kho (6 và 12).
