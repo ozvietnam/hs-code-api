@@ -600,7 +600,7 @@ const paths = {
         '`DESCRIPTION_DEGRADED` — mô tả khi đó là bản dự phòng thô, không được coi là đạt chuẩn.',
       requestBody: DESCRIBE_REQUEST,
       response: DESCRIBE_RESPONSE,
-      errors: { 400: 'Thiếu hsCode', 404: 'Mã không có trong biểu thuế' },
+      errors: { 400: 'Thiếu hsCode; hoặc SAI_TEN_TRUONG: thông tin hàng gửi dưới tên trường không đọc được (kèm truongKhongNhan, truongNhan)', 404: 'Mã không có trong biểu thuế' },
     }),
   },
   '/api/classify': {
