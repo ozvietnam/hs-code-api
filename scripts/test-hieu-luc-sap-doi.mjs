@@ -35,7 +35,13 @@ const len = r1.body.items.filter((x) => x.suKien === 'LEN_HIEU_LUC');
 const het = r1.body.items.filter((x) => x.suKien === 'HET_HIEU_LUC');
 check('142/2026 đã CON → không còn LEN_HIEU_LUC', !len.some((x) => x.soHieu === '142/2026/TT-BTC'));
 check('có LEN_HIEU_LUC (TT 154/2026 01-01-2027)', len.some((x) => x.soHieu === '154/2026/TT-BTC' && x.ngay === '2027-01-01'));
-check('có HET_HIEU_LUC (NQ 43/2026 31-12-2026 — ưu đãi thuế xăng dầu)', het.some((x) => x.soHieu === '43/2026/NQ-CP' && x.ngay === '2026-12-31'));
+check('có HET_HIEU_LUC (NQ 43/2026 áp đến hết 31-12-2026, tức hết từ 01-01-2027)', het.some((x) => x.soHieu === '43/2026/NQ-CP' && x.ngay === '2027-01-01'));
+{
+  // Sổ ghi "đến hết 31/12/2026" cùng ô với "hết hiệu lực từ ngày…": cả ngày 31/12 vẫn còn hiệu lực. Có văn bản thay thế đúng ngày đó thì hết từ chính ngày đó.
+  const { evaluateStatusAt, lookup } = require('../lib/plhq-registry.js'); const o = (so, ngay) => evaluateStatusAt(lookup(so), { asOf: ngay }).tinhTrang;
+  for (const so of ['174/2025/NĐ-CP', '43/2026/NQ-CP', '11/2018/TT-BTTTT']) check(`${so}: còn hiệu lực trọn ngày 31-12-2026, hết từ 01-01-2027`, o(so, '2026-12-31') === 'CON_HIEU_LUC' && o(so, '2027-01-01') === 'HET_HIEU_LUC', [o(so, '2026-12-31'), o(so, '2027-01-01')].join());
+  check('02/2024/TT-BTTTT: bị thay từ 31-12-2025 thì hết từ chính ngày đó', o('02/2024/TT-BTTTT', '2025-12-31') === 'HET_HIEU_LUC' && lookup('02/2024/TT-BTTTT').hetHieuLucTu === '2025-12-31');
+}
 check('Luật 11/2026 lên 01-03-2027', len.some((x) => x.soHieu === '11/2026/QH16' && x.ngay === '2027-03-01'));
 check('sắp xếp theo ngày tăng dần', r1.body.items.every((x, i, a) => i === 0 || a[i - 1].ngay <= x.ngay));
 
