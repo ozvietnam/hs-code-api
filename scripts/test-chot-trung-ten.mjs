@@ -130,7 +130,7 @@ check('G2-pre 98182219 là dòng Loại khác trần duy nhất của 981822', B
 // mantoza, glucoza và fructoza…") chứ không từ mô tả hàng — hàng là *Đường sáp dừa*. Nếu G3 tính đó là "chữ khớp mà
 // máy chưa chắc" thì nó chặn oan cả hai ca này (đo 12/11: `chotDung` 6934 → 6932). Mã kỳ vọng phải chốt ĐÚNG.
 {
-  const LINEAGE = 'Đường khác, kể cả đường lactoza, mantoza, glucoza và fructoza, tinh khiết về mặt hoá học, ở thể rắn; xirô đường chưa pha thêm hương liệu hoặc chất màu; mật ong nhân tạo, đã hoặc chưa pha trộn với mật ong tự nhiên; đường caramen. - Loại khác, kể cả đường nghịch chuyển và đường khác và hỗn hợp xirô đường có chứa hàm lượng fructoza là 50% tính theo khối lượng ở thể khô';
+  const LINEAGE = `${T.nodeOf('1702').tenVi}. - ${T.nodeOf('170290').tenVi}`; // lấy từ cây như sinhCaNhom, không chép cứng
   const r1 = G.chotDong8({ hs: '170290', productText: `${LINEAGE}: Đường từ cây họ cọ (Palm sugar): Đường sáp dừa (Coconut sap sugar) (SEN)` });
   check('N4a 170290 DONG_CO_TEN 17029051 (Đường sáp dừa): vẫn CHOT 17029051 — "mantoza" trong lineage KHÔNG phải dữ kiện về hàng', r1.ketQua === 'CHOT' && r1.hs === '17029051', { ketQua: r1.ketQua, hs: r1.hs, lyDo: r1.lyDo, nutChan: r1.nutChan });
   const r2 = G.chotDong8({ hs: '170290', productText: `${LINEAGE}, không phải Đường sáp dừa, Đường từ cây họ cọ` });
