@@ -43,7 +43,7 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 
 | `type` | Đi với | Trường kèm | Việc bên nhận làm |
 |---|---|---|---|
-| `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]` | Người khai xác nhận hoặc chọn trong `optionsHs` |
+| `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]`, `duDuKien` | Người khai xác nhận hoặc chọn trong `optionsHs`. `duDuKien: true`: không câu nào còn thiếu, mọi điều kiện của mã đã được chứng minh, không cờ xem lại; chỉ chờ xác nhận. `duDuKien: false`: còn điều chưa rõ, xem `missing[]`, `review.reasons`, `results[0].conditions`, nên hỏi thêm trước khi mời xác nhận. Vắng trường (bản lưu cũ, lượt thiếu AI): chưa biết, đừng hiểu là đủ |
 | `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?, factKey?, factKeyNguon?, ungVienPhanBiet?, tacDongThue?, uuTien?, batBuoc?, daTraLoi?}` (nghĩa các trường: mục 3.1), `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi** |
 | `HUMAN_REVIEW` | NEEDS_EXPERT; REVIEW khi `reasonCode=PRIMARY_EMPTY` (động cơ cũ) | `reasonCode`, `reasonVi`, `optionsHs?` | Chuyên viên xem, không tự chốt |
 | `RETRY` | NEEDS_EXPERT | `reasonCode=ENGINE_TIMEOUT`, `reasonVi`, `optionsHeadings?` | Gọi lại sau. Đây là trạng thái tạm thời |
@@ -93,7 +93,7 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `attrs` | Mọi lượt 200 | Dữ kiện động cơ đã dùng |
 | `usage` | Khoá dịch vụ | Để tính phí và ghi mô hình đã chạy (`usage[].provider`, `usage[].model`). Không bao giờ tới khách (Cổng bỏ) |
 
-Số đo nội bộ (`ms`, `phases`, `llmModel`, `promptVersion`, `dossier.decisionLlmGoc`, `dossier.embedPool`, khối `engine` trừ `engine.error` khi động cơ hỏng, lời báo lỗi của nhà cung cấp AI) **không** gửi cho Cổng OZ và lượt công khai; chỉ khoá quản trị và khoá nội bộ (`HS_INTERNAL_CALLERS`) nhận, để đo. Đường dẫn tệp trong căn cứ được đổi thành tên nguồn. Phần chép lại cũng không gửi: `queryUnderstanding`, `explanatoryNote` (chữ AI chưa kiểm), `soTay.viTri`, và `hypotheses`, `verify`, `unknowns`, `conditions`, `alternatives` trong `dossier` (đọc ở `results[]` và `missing[]`). Khi chưa có mã (`NEED_FACTS`, `NO_CANDIDATES`, `NEEDS_EXPERT`), `canCuPhapLy` chỉ còn trạng thái, văn bản và lưu ý (không `cacBuoc`, `dieuKhoan`). Một chỗ làm việc này cho cả bốn cổng gọi AI: `lib/dau-ra-khach.js`; bài kiểm `scripts/test-dau-ra-khach.mjs` đỏ khi có cổng nào rò lại.
+Số đo nội bộ (`ms`, `phases`, `llmModel`, `promptVersion`, `dossier.decisionLlmGoc`, `dossier.embedPool`, khối `engine` trừ `engine.error` khi động cơ hỏng, lời báo lỗi của nhà cung cấp AI) **không** gửi cho Cổng OZ và lượt công khai; chỉ khoá quản trị và khoá nội bộ (`HS_INTERNAL_CALLERS`) nhận, để đo. Đường dẫn tệp trong căn cứ được đổi thành tên nguồn. Phần chép lại cũng không gửi: `queryUnderstanding`, `explanatoryNote` (chữ AI chưa kiểm), `soTay.viTri`, và `verify`, `unknowns`, `conditions` trong `dossier` (đọc ở `results[]` và `missing[]`). `dossier.hypotheses`, `dossier.alternatives` vẫn gửi: ERP dựng khung "Căn cứ từng bước 4, 6, 8 số" từ đó. Khi chưa có mã (`NEED_FACTS`, `NO_CANDIDATES`, `NEEDS_EXPERT`), `canCuPhapLy` chỉ còn trạng thái, văn bản và lưu ý (không `cacBuoc`, `dieuKhoan`). Một chỗ làm việc này cho cả bốn cổng gọi AI: `lib/dau-ra-khach.js`; bài kiểm `scripts/test-dau-ra-khach.mjs` đỏ khi có cổng nào rò lại.
 
 ### 5.1. Khối `ghepChuoi` (chỉ có khi cờ `HS_GHEP_CHUOI` bật và lượt gọi thuộc kênh chữ tự do của Cổng)
 

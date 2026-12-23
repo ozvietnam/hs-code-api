@@ -75,7 +75,7 @@ const MAU = {
   classify: tach(`status trangThaiPhanLoai nextAction results missing missingStructured review ecus attrs gon usage
     canCuPhapLy girRulesApplied girDisclaimer resolver decisionAdvisory confusionWarning antiPatternWarnings soTay hoiTheoSoTay ghepChuoi
     candidates dossier rankingSignals engine llmError degraded cached khoDapAn phienBanDuLieu engineVersion onDinh onDinhCanCu`),
-  dossier: tach('product mic decision supplier declarationOptions'),
+  dossier: tach('product mic decision supplier declarationOptions hypotheses alternatives'), // ERP đọc `hypotheses`, `alternatives` để dựng khung "Căn cứ từng bước 4, 6, 8 số"
   suggest: tach(`status nextAction suggestions evidence evidenceTrace girRulesApplied girDisclaimer canCuPhapLy chapterGuidance
     precedentMatches rankingSignals antiPatternWarnings confusionWarning notesCoverage explanatoryNote sen soTay originAssessment
     queryUnderstanding glossaryTranslation brandHint engine degraded llmError usage results total truncated`),
@@ -144,6 +144,12 @@ for (const tho of ['No parseable JSON: thiếu khoá bắt buộc của bước 
   check('lời lỗi 40.000 từ lặp: dưới 2 giây', Date.now() - t0 < 2000, Date.now() - t0);
 }
 check('usage và ngày giữ nguyên', loc.usage === goc.usage && JSON.stringify(loc.ngay) === JSON.stringify(goc.ngay));
+{
+  // QT soát #3271: màn "Căn cứ từng bước" của ERP mất 11 dòng lý do loại mã khác khi hai trường này bị cắt.
+  const alternatives = [{ hs: '85371019', whyNot: 'không phải bảng điều khiển' }]; const hypotheses = [{ heading4: '8537', why: 'tủ điện' }];
+  const ra = boNoiBo({ status: 'REVIEW', results: [{ hs: '85369099' }], dossier: { alternatives, hypotheses, verify: {}, unknowns: [], conditions: [] } });
+  check('dossier giữ nguyên alternatives, hypotheses cho ERP; bỏ verify, unknowns, conditions', JSON.stringify(ra.dossier) === JSON.stringify({ alternatives, hypotheses }), ra.dossier);
+}
 check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(loc)) === '["results","engine","dossier","llmError","usage","ngay"]'
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
 for (const [vao, ra] of [
