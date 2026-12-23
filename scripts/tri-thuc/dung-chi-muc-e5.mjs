@@ -24,13 +24,22 @@ export async function dungChiMucE5(banGhi, chuong, { tepRa, soLamTron = 1e6 } = 
   try {
     const pool = require(path.join(REPO, 'lib', 'embed-pool.js'));
     const ext = await pool.khoiTaoModel();
+    // Thực thể có tên không đổi thì giữ vector đã có: cùng mô hình, và máy khác nhau lệch vài chữ số cuối làm cả tệp đổi theo.
+    let cu = {};
+    try { const x = JSON.parse(fs.readFileSync(tep, 'utf8')); if (x.khoa === 'thuc-the-e5@1' && x.dtype === 'q8') cu = x.the || {}; } catch { cu = {}; }
     const chuoi = [];
     for (const r of banGhi) for (const s of [r.ten, ...(r.tenKhac || []).map((x) => x.ten)]) {
       if (typeof s === 'string' && s.trim()) chuoi.push({ id: r.id, ten: s.trim() });
     }
     const theo = new Map();
     let chieu = 0;
+    const tenTheoId = new Map();
+    for (const c of chuoi) { if (!tenTheoId.has(c.id)) tenTheoId.set(c.id, []); tenTheoId.get(c.id).push(c.ten); }
     for (const c of chuoi) {
+      const co = cu[c.id];
+      if (co && JSON.stringify(co.ten) === JSON.stringify(tenTheoId.get(c.id)) && co.vec?.length === co.ten.length) {
+        theo.set(c.id, co); chieu ||= co.vec[0].length; continue;
+      }
       if (!theo.has(c.id)) theo.set(c.id, { ten: [], vec: [] });
       const o = theo.get(c.id);
       o.ten.push(c.ten);

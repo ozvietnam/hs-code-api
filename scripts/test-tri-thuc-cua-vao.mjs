@@ -1,3 +1,4 @@
+import './test-isolate-data.mjs';
 // scripts/test-tri-thuc-cua-vao.mjs — M-87 khâu 1: ca tay móng tay giả + ca ngược (nhật ký khoan Ch.39).
 // M-88: timTriThuc() trở thành BẤT ĐỒNG BỘ (có thể nạp mô hình e5 khi cờ TRI_THUC_THEO_NGHIA bật) → các lời gọi ở đây await.
 import { createRequire } from 'node:module';
@@ -23,8 +24,29 @@ const rong = await timTriThuc('xyzqw không có hàng này');
 ca('NGUOC: chuỗi vô nghĩa trả rỗng, không bịa', rong.thucThe.length === 0);
 ca('NGUOC: không trả vết nội bộ (vet) ra Cổng', !JSON.stringify(a).includes('"vet"'));
 // Đường 1 lượt (CEO 30/11): trúng mã chốt thì có ketLuan ngay, kèm giả định từ điều kiện luật.
-ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "bằng plastic"', a.ketLuan && a.ketLuan.ma === '39269099' && a.ketLuan.canCu.length > 0 && a.ketLuan.giaDinh.includes('bằng plastic') && a.ketLuan.daKiemVet === true);
-ca('1 lượt: hướng dẫn nói rõ không cần gọi thêm công cụ', a.ketLuan && /Không cần gọi thêm công cụ/.test(a.huongDan));
+ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "bằng plastic"', a.ketLuan && a.ketLuan.ma === '39269099' && a.ketLuan.canCu.length > 0 && a.ketLuan.giaDinh.includes('bằng plastic'));
+// Khai "đã kiểm vết" phải là kết quả kiemVet thật trên vết của chính mục từ điển, không phải hằng số.
+{
+  const { kiemVet } = require('../lib/tri-thuc/kiem-vet.js');
+  const { napThucThe } = require('../lib/tri-thuc/thuc-the.js');
+  ca('vết chưa đạt: móng tay giả khai daKiemVet=false, hướng dẫn nói là mã gợi ý và phải đối chiếu, không nói đủ căn cứ',
+    a.ketLuan && a.ketLuan.daKiemVet === false && /Mã gợi ý từ từ điển: 39269099/.test(a.huongDan) && /đối chiếu chú giải/.test(a.huongDan)
+    && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(a.huongDan));
+  const datVet = await timTriThuc('Hạt dao bào');
+  ca('NGUOC vết đạt: "Hạt dao bào" khai daKiemVet=true, hướng dẫn nói đủ căn cứ và không cần gọi thêm công cụ',
+    datVet.ketLuan && datVet.ketLuan.ma === '82082000' && datVet.ketLuan.daKiemVet === true && /^Đủ căn cứ: dùng mã 82082000/.test(datVet.huongDan)
+    && /Không cần gọi thêm công cụ/.test(datVet.huongDan));
+  const muc = ['39', '73', '82', '84', '90'].flatMap((ch) => napThucThe(ch)).filter((x) => x.chot && /^thi-truong:/.test(x.nguon || ''));
+  const dem = { dat: 0, chuaDat: 0, sai: [] };
+  for (let i = 0; i < muc.length; i += 5) {
+    const kl = (await timTriThuc(muc[i].ten)).ketLuan;
+    if (!kl || kl.thucThe !== muc[i].ten) continue;
+    const that = kiemVet({ vet: muc[i].chot.vet }).dat === true;
+    dem[that ? 'dat' : 'chuaDat'] += 1;
+    if (kl.daKiemVet !== that || /Đủ căn cứ/.test(kl.huongDan) !== that) dem.sai.push(muc[i].ten);
+  }
+  ca(`daKiemVet khớp kiemVet của chính mục trên mẫu năm chương (đạt ${dem.dat}, chưa đạt ${dem.chuaDat})`, dem.sai.length === 0 && dem.dat > 0 && dem.chuaDat > 0, dem.sai.slice(0, 5).join(' | '));
+}
 ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan || b.thucThe[0].ten === b.ketLuan.thucThe && !b.thucThe[0].vaCham);
 ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
 
@@ -318,6 +340,26 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     && rMtgB0.ketLuan?.ma === '39269099'
     && !JSON.stringify(rMtgB0).includes(KHOA_CAU_HOI_CU)
     && rMtgB0.kichThuoc <= TRAN);
+
+  // Trùng y tên một mục từ điển đã đạt kiemVet: trần Bước 0 và nhóm cạnh tranh của phễu không xoá kết luận.
+  const caPheu = { kiemCongB0: true, kemPheu7Kenh: true, tuyChonTraWebB0: { cheDo: 'off' } };
+  const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', caPheu);
+  ca('phễu: "Hạt dao bào" trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
+    rDao.ketLuan?.ma === '82082000' && rDao.ketLuan.daKiemVet === true && rDao.congBanChatB0?.tranBacChoPhep < 8
+    && rDao.ungVienPheu7Kenh?.dsMaNhom4.length > 1 && !rDao.ketLuanBiPheuThuThach && !/giới hạn ở trần bậc/.test(rDao.huongDan) && rDao.kichThuoc <= TRAN);
+  const rDaoPhan = await timTriThucKemCongVaPheu('Hạt dao bào gỗ', caPheu);
+  ca('phễu NGUOC: "Hạt dao bào gỗ" chỉ trùng một phần tên -> không kết luận', !rDaoPhan.ketLuan);
+  const rDaoNhua = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'nhựa' } });
+  ca('phễu NGUOC: "Hạt dao bào" kèm chất liệu nhựa trái giả định thép của mục -> không kết luận', !rDaoNhua.ketLuan);
+  for (const q of ['Dây Curoa', 'móng tay giả']) {
+    ca(`phễu NGUOC: "${q}" trùng y tên nhưng vết của mục chưa đạt kiemVet -> vẫn theo phễu`, !(await timTriThucKemCongVaPheu(q, caPheu)).ketLuan);
+  }
+  {
+    const { giuKetLuanTrungTen } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet.js');
+    const t0 = Date.now();
+    const giu = giuKetLuanTrungTen('hạt dao bào bằng nhựa '.repeat(8000), rDao.ketLuan, { material: 'thép '.repeat(8000) });
+    ca('giuKetLuanTrungTen: 40.000 từ lặp dưới 2 giây và không giữ', giu === false && Date.now() - t0 < 2000);
+  }
 
   // kemCanhLoaiTru: trả cạnh LOAI_SANG có thật trong luat-goc và giữ <= TRAN
   const rTuongLT = await timTriThucKemCongVaPheu('tượng nhỏ', { kemCanhLoaiTru: true });

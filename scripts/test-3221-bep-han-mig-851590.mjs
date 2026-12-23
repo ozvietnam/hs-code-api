@@ -33,7 +33,6 @@ const declFields = require('../lib/declaration-fields.js');
 const hoiTheoSoTay = require('../lib/hoi-theo-so-tay.js');
 const hopDongCauHoi = require('../lib/hop-dong-cau-hoi.js');
 const { headingNotes } = require('../lib/classify.js');
-const { buildChapterFieldsPrompt } = require('../lib/customs-prompt.js');
 const { kiemBatBienTrangThai } = require('../lib/bang-trang-thai-phan-loai.js');
 const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
 const { bangChungNguyenVan, locUnknownsEarlyHoi } = require('../lib/loc-unknowns-early-hoi.js');
@@ -241,24 +240,29 @@ await checkAsync('B2. Chỉ bật 3b (HS_TU_TRA_LOI_DONG8): cơ chế chung ch�
   });
 });
 
-await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): parts-fallback theo 8503 cho bộ phận, giữ máy chính', async () => {
+await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): đồng bộ nền bộ phận #3261, giữ ca ngược 84195091 và tách TRUONG_KHAI khỏi nextAction.questions', async () => {
+  const { classifyStatus } = require('../lib/classify-guards.js');
   await voiCo({}, () => {
-    const offSpec = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
-    assert.ok(offSpec.required.some((f) => f.key === 'power'));
+    const partSpecOff = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
+    assert.equal(partSpecOff?.source, 'heading');
+    assert.equal(partSpecOff.required.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
+    const csOff = classifyStatus({
+      results: [{ hs: '851590', confidence: 70 }],
+      headings: ['8515'],
+      missing: ['Cần làm rõ điều kiện phân loại'],
+      missingStructured: [{ key: 'modelNumber', labelVi: 'Model', questionVi: 'Model của hàng?' }],
+    });
+    assert.equal(csOff.status, 'NEED_FACTS');
+    assert.equal(csOff.nextAction.questions[0].attribute, 'modelNumber');
   });
-  await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on' }, () => {
+  await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
     const partSpec = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
     assert.ok(partSpec && partSpec.required.length > 0);
-    assert.equal(partSpec.source, 'parts-fallback');
+    assert.equal(partSpec.source, 'heading');
     assert.equal(partSpec.required.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
     for (const k of ['application', 'material', 'dimensions', 'modelNumber']) {
       assert.ok(partSpec.required.some((f) => f.key === k), `thiếu trường bộ phận ${k}`);
     }
-    const prompt8515 = buildChapterFieldsPrompt('85', '85159090');
-    assert.match(prompt8515, /chapterSpecific\.application/);
-    assert.match(prompt8515, /Phân nhóm bộ phận/);
-    assert.doesNotMatch(prompt8515, /chapterSpecific\.(power|voltage|machineFunction)/);
-
     const partMissing = declFields.missingStructured('851590', MIG_DC_RAW);
     assert.equal(partMissing.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
 
@@ -266,6 +270,31 @@ await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): parts-fallback t
     assert.ok(machSpec.required.some((f) => f.key === 'power'));
     assert.ok(machSpec.required.some((f) => f.key === 'voltage'));
     assert.ok(machSpec.required.some((f) => f.key === 'machineFunction'));
+
+    // Ca ngược #3261: 84195091 ("Bộ phận trao đổi nhiệt" = thiết bị hoàn chỉnh) vẫn giữ machineFunction kể cả khi bật cờ 3c.
+    const hxSpec = compliance.getDeclarationFieldSpec('84195091', { rawCode: '84195091' });
+    assert.ok(hxSpec.required.some((f) => f.key === 'machineFunction'), JSON.stringify(hxSpec.required.map((f) => f.key)));
+
+    const csOn = classifyStatus({
+      results: [{ hs: '851590', confidence: 70 }],
+      headings: ['8515'],
+      missing: ['Cần làm rõ điều kiện phân loại'],
+      missingStructured: [{ key: 'modelNumber', labelVi: 'Model', questionVi: 'Model của hàng?' }],
+    });
+    assert.equal(csOn.status, 'NEED_FACTS');
+    assert.equal(csOn.nextAction.questions[0].attribute, null);
+
+    const kqHt = await hoiTheoSoTay.apDung({
+      status: 'NEED_FACTS',
+      results: [{ hs: '392610', confidence: 80, source: 'engine-loop' }],
+      nextAction: { type: 'ASK_USER', questions: [], howToAnswerVi: 'Bổ sung dữ kiện.' },
+      missing: [],
+      missingStructured: [{ key: 'polymerType', labelVi: 'Loại nhựa', questionVi: 'Loại nhựa là gì?', heading: '3926' }],
+      dossier: { product: { nameVi: 'kẹp giấy nhựa' }, hypotheses: [{ chapter: '39', heading4: '3926', subheading6: '392610', confidence: 80 }], unknowns: [] },
+      engine: { gates: [] },
+    }, { rawAttrs: { tenHang: 'kẹp giấy nhựa' } });
+    assert.ok((kqHt.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType'));
+    assert.equal((kqHt.nextAction?.questions || []).some((q) => q.canCu === 'truong-khai-nhom'), false);
   });
 });
 

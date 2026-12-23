@@ -28,6 +28,7 @@ const {
 } = require(path.join(GOC, 'lib/tri-thuc/ngu-dem.js'));
 const { chu } = require(path.join(GOC, 'lib/tri-thuc/ghim-toa-do.js'));
 const { thongTinNutBieu } = require(path.join(GOC, 'lib/tri-thuc/bac-bieu.js'));
+const { thuNhanCaDaSoat, dungCaTuSoCa, chayNguDemChoCaDaSoat } = require(path.join(GOC, 'lib/tri-thuc/thu-nhan-ca-chot.js'));
 
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const trichAnhEm = (id) => (thongTinNutBieu(id)?.phamViTru || []).map((sId) => ({ id: sId, cau: chu(sId) }));
@@ -493,6 +494,176 @@ const vetMongTayHopLe = [
       }
     }
     fs.rmSync(tmpGuard, { recursive: true, force: true });
+  }
+}
+
+// ── Vòng khép: ca đã chốt đúng -> cổng thuNhanCaDaSoat -> đúc thẳng -> gộp kho -> lần sau tra trúng ──
+const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+const caMongTay = (them = {}) => {
+  const canCu = new Map(vetMongTayHopLe.flatMap((b) => b.trich).map((t) => [t.id, t.cau]));
+  return {
+    id: 'khep-1',
+    tenHang: 'Móng tay giả bằng nhựa, dạng miếng dán sẵn keo',
+    maHsChot: '39269099',
+    canCuCau: [...canCu].map(([idCau, trich]) => ({ idCau, trich })),
+    vetKiemTra: { vet: vetMongTayHopLe },
+    vaiTroNguoiChot: 'CHUYEN_VIEN_XNK',
+    ...them,
+  };
+};
+
+// Ca 14: ca đã qua cổng thì đúc thẳng dù kho thực thể trống; dữ kiện chỉ có nhờ hỏi thêm phải hỏi lại ở lần sau
+{
+  const khoTrong = fs.mkdtempSync(path.join(os.tmpdir(), 'p2-khep-trong-'));
+  try {
+    const tuyChon = { thuMucThucThe: khoTrong, ducTuDienChuan: true, ngay: '2026-12-22', timTriThucFn: async () => ({ thucThe: [], cau: [], ketLuan: null }) };
+    const { ketQuaNguDem: kq } = await chayNguDemChoCaDaSoat([caMongTay({
+      duKienDayDu: true,
+      duKien: [
+        { khoa: 'nhanDangNhom:3926|3304', giaTri: 'NHOM_3926', trich: 'Móng tay giả bằng nhựa' },
+        { khoa: 'chon_duoi_bieu_3926', giaTri: 'bieu:392690', trich: 'khách chọn trên màn hình' },
+        { khoa: 'cachDung', giaTri: 'dùng một lần' },
+      ],
+    })], tuyChon);
+    const x = kq.tuDienChuan.daDuc[0];
+    const dk = new Map((x?.mucChuan.dieuKienBatBuoc || []).map((d) => [d.khoa, d.nguonDuKien]));
+    const lanSau = traCuaTatTuDienChuan({ moTaKhach: x?.mucChuan.tenHangGoc }, [x?.mucChuan].filter(Boolean));
+    const daTraLoi = traCuaTatTuDienChuan({ moTaKhach: x?.mucChuan.tenHangGoc, facts: { chon_duoi_bieu_3926: 'bieu:392690', cachDung: 'dùng một lần' } }, [x?.mucChuan].filter(Boolean));
+    ca('P2.14 ca đã qua cổng đúc thẳng khi kho chưa có tên này; dữ kiện từ câu trả lời thành điều kiện và lần sau vẫn hỏi',
+      kq.tomTat.soDucTuDienChuan === 1
+      && kq.hangCho.length === 0
+      && kq.batBien.hopLe === true
+      && dk.get('nhomHang4So') === 'MO_TA'
+      && dk.get('chon_duoi_bieu_3926') === 'TRA_LOI'
+      && dk.get('chon_duoi_bieu_392690') === 'MO_TA'
+      && dk.get('cachDung') === 'TRA_LOI'
+      && lanSau.trangThai === TRANG_THAI_TRA.CAN_HOI_NGAY_TU_TU_DIEN_CHUAN
+      && lanSau.thuocTinhThieu.join() === 'chon_duoi_bieu_3926,cachDung'
+      && daTraLoi.trangThai === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+      && daTraLoi.maHsChot === '39269099',
+      `lanSau=${lanSau.trangThai}:${lanSau.thuocTinhThieu} daTraLoi=${daTraLoi.trangThai} dk=${JSON.stringify([...dk])}`);
+
+    // Ca 15: NGUOC — thiếu người chốt, vết hỏng, tên ngắn trùng món khác mã
+    const thieuNguoi = await chayNguDemChoCaDaSoat([caMongTay({ vaiTroNguoiChot: null })], tuyChon);
+    const vetCut = await chayNguDemChoCaDaSoat([caMongTay({ vetKiemTra: { vet: vetMongTayHopLe.slice(0, 2) } })], tuyChon);
+    const mucDuc = thuNhanCaDaSoat(caMongTay({ duKienDayDu: true })).mucDuc;
+    const thucTheKhac = (ten, ma) => new Map([['kho:1', { id: 'kho:1', ten, tenKhac: [], chot: { ma } }]]);
+    const trungTenNgan = ducUngVienTuDienChuanTuNguDem({ caDaSoat: [{ ...mucDuc, tenNgan: 'Móng tay giả bằng nhựa' }], banDoThucThe: thucTheKhac('móng tay giả bằng nhựa', '33043000') });
+    const trungTenDay = ducUngVienTuDienChuanTuNguDem({ caDaSoat: [mucDuc], banDoThucThe: thucTheKhac(mucDuc.tenHang, '33043000') });
+    const cungMa = ducUngVienTuDienChuanTuNguDem({ caDaSoat: [{ ...mucDuc, tenNgan: 'Móng tay giả bằng nhựa' }], banDoThucThe: thucTheKhac('móng tay giả bằng nhựa', '39269099') });
+    ca('P2.15 NGUOC thiếu người chốt hoặc vết cụt thì không đúc; tên ngắn trùng món khác mã thì không gắn, tên đầy đủ trùng món khác mã thì từ chối',
+      thieuNguoi.ketQuaNguDem.tuDienChuan.tuChoi[0]?.lyDoTuChoi[0] === 'THIEU_NGUOI_CHOT'
+      && vetCut.daNhan.length === 0 && vetCut.biTuChoi.length === 1
+      && trungTenNgan.daDuc.length === 1
+      && trungTenNgan.daDuc[0].lyDoBoTenNgan === 'TRUNG_THUC_THE_KHAC:kho:1'
+      && trungTenNgan.daDuc[0].mucChuan.cumDinhDanh.every((c) => c.toLowerCase() !== 'móng tay giả bằng nhựa')
+      && trungTenDay.daDuc.length === 0 && trungTenDay.tuChoi[0].lyDoTuChoi[0] === 'TRAI_THUC_THE_DA_CO:kho:1'
+      && cungMa.daDuc[0]?.tenNgan === 'Móng tay giả bằng nhựa',
+      JSON.stringify({ a: thieuNguoi.ketQuaNguDem.tuDienChuan.tuChoi, b: trungTenNgan.daDuc[0]?.lyDoBoTenNgan, c: trungTenDay.tuChoi, d: cungMa.daDuc[0]?.lyDoBoTenNgan }).slice(0, 500));
+  } finally {
+    fs.rmSync(khoTrong, { recursive: true, force: true });
+  }
+}
+
+// Ca 16: đi TRỌN VÒNG bằng chuỗi thật trên thông báo công khai 3927/TB-TCHQ (nửa được đúc), kho tạm chưa có món này
+{
+  const { chayCli, gopMucDucVaoThucThe, napMucDucVaoKhoRieng, soThongBaoCongKhai } = await import('./tri-thuc/chay-dem-vong-hoc.mjs');
+  const { moSoCa, nhanTraLoi } = require(path.join(GOC, 'lib/tri-thuc/hoi-thoai.js'));
+  const { chayMotLuotGhepChuoi } = require(path.join(GOC, 'lib/tri-thuc/ghep-chuoi.js'));
+  const { timTriThuc } = require(path.join(GOC, 'lib/tri-thuc/cua-vao-cong.js'));
+  const { nuaCuaSo } = require(path.join(GOC, 'lib/tri-thuc/chia-doi-tb-tchq.js'));
+  const goc = fs.mkdtempSync(path.join(os.tmpdir(), 'p2-khep-tron-'));
+  try {
+    const TEN = 'Dụng cụ dập tạo lỗ tròn bên trong của sản phẩm bánh răng';
+    const LOI = `${TEN}, được lấp trong máy công cụ (máy dập nguội), dùng để tạo ra sản phẩm bánh răng bằng thép`;
+    // Người đọc thông báo: chỉ trả lời câu nào có đoạn nguyên văn trong lời thông báo, còn lại nói không rõ.
+    const doc = { NHOM_8207: 'máy công cụ (máy dập nguội)', 'bieu:820730': 'Dụng cụ dập tạo lỗ tròn' };
+    let soCa = moSoCa({ maLuot: 'tron-vong', kenh: 'CONG_MCP', nguoiTraLoi: 'LLM_CUA_KHACH', loiKhach: LOI });
+    let kq = null;
+    for (let i = 0; i < 8; i += 1) {
+      kq = await chayMotLuotGhepChuoi(soCa, { boKenh: ['K_TIEN_LE'], nhanDangNhom: true, hoiMoBuoc0: true });
+      if (kq.loiRa?.loai !== 'DUNG_HOI') break;
+      soCa = nhanTraLoi(kq.soCa, {
+        loiKhach: '(đọc thông báo)',
+        duKien: (kq.loiRa.cauHoi || []).map((c) => {
+          const chon = (c.luaChon || []).find((o) => doc[o.value]);
+          return chon
+            ? { khoa: c.khoa, giaTri: chon.value, bangChung: { loai: 'LOI_KHACH', trich: doc[chon.value] } }
+            : { khoa: c.khoa, giaTri: 'KHONG_RO', bangChung: {} };
+        }),
+      });
+    }
+    const caSoat = dungCaTuSoCa(kq.soCa, { maHsChot: '82073000', vaiTroNguoiChot: 'THONG_BAO_PHAN_LOAI', nguon: 'tb-tchq:3927/TB-TCHQ', id: 'tron-vong', tenNgan: TEN });
+    const caSaiMa = dungCaTuSoCa(kq.soCa, { maHsChot: '82079000', vaiTroNguoiChot: 'THONG_BAO_PHAN_LOAI' });
+
+    const dirTt = path.join(goc, 'thuc-the');
+    const dirNguon = path.join(dirTt, 'nguon');
+    fs.mkdirSync(dirNguon, { recursive: true });
+    for (const f of fs.readdirSync(path.join(GOC, 'data/thuc-the/nguon')).filter((x) => /82/.test(x))) fs.copyFileSync(path.join(GOC, 'data/thuc-the/nguon', f), path.join(dirNguon, f));
+    const tepNguon = path.join(dirNguon, 'ten-thi-truong-82.json');
+    const tep82 = path.join(dirTt, '82.jsonl');
+    const chuaCo = (e) => (e.cach || e.chot?.kiemCheo?.cach) !== 'TB_TCHQ_XAC_NHAN';
+    fs.writeFileSync(tepNguon, `${JSON.stringify(JSON.parse(fs.readFileSync(tepNguon, 'utf8')).filter(chuaCo), null, 1)}\n`, 'utf8');
+    fs.writeFileSync(tep82, docJsonl(path.join(GOC, 'data/thuc-the/82.jsonl')).filter(chuaCo).map((e) => `${JSON.stringify(e)}\n`).join(''), 'utf8');
+    const soDongTruoc = docJsonl(tep82).length;
+    const truoc = await timTriThuc(TEN, { thuMuc: dirTt });
+
+    const tepCa = path.join(goc, 'ca.jsonl');
+    fs.writeFileSync(tepCa, `${JSON.stringify(caSoat)}\n`, 'utf8');
+    const lenh = (them) => chayCli(['--thu-muc-so-vong', path.join(goc, 'rong'), '--tep-ca-da-soat', tepCa, '--thu-muc-thuc-the', dirTt, '--thu-muc-nguon', dirNguon,
+      '--duc-tu-dien-chuan', '--bo-qua-do-sach', '--ra', path.join(goc, 'ra'), ...them], { inKetQua: false });
+    const khoiDau = fs.readFileSync(tep82, 'utf8');
+    const kho = await lenh([]);
+    const khongDoi = fs.readFileSync(tep82, 'utf8') === khoiDau;
+    const ghi = await lenh(['--ghi-thuc-the']);
+    const sauGhi = [tep82, tepNguon].map((f) => fs.readFileSync(f, 'utf8'));
+    const lai = await lenh(['--ghi-thuc-the']);
+    const sauLai = [tep82, tepNguon].map((f) => fs.readFileSync(f, 'utf8'));
+    const sau = await timTriThuc(TEN, { thuMuc: dirTt });
+    const mucDuc = ghi.kq.tuDienChuan.daDuc[0];
+    const traGoc = traCuaTatTuDienChuan({ moTaKhach: LOI }, [mucDuc?.mucChuan].filter(Boolean));
+    const traNgan = traCuaTatTuDienChuan({ moTaKhach: TEN }, [mucDuc?.mucChuan].filter(Boolean));
+
+    ca('P2.16 trọn vòng trên 3927/TB-TCHQ: chuỗi tự tới 82073000 -> qua cổng -> đúc -> gộp kho -> tra lại trúng; chạy khô không ghi, chạy lại không sinh trùng',
+      caSoat?.maHsChot === '82073000' && caSaiMa === null
+      && !truoc.ketLuan
+      && kho.tomTatIn.gopThucThe.seGhi.length === 1 && khongDoi
+      && ghi.tomTatIn.gopThucThe.chuongDungLai.join() === '82'
+      && docJsonl(tep82).length === soDongTruoc + 1
+      && lai.tomTatIn.gopThucThe.seGhi.length === 0 && lai.tomTatIn.gopThucThe.daCo.length === 1
+      && sauGhi.every((x, i) => x === sauLai[i])
+      && sau.ketLuan?.ma === '82073000' && sau.ketLuan.daKiemVet === true
+      && sau.ketLuan.giaDinh.includes('máy công cụ (máy dập nguội)')
+      && traGoc.trangThai === TRANG_THAI_TRA.TRUNG_TU_DIEN_CHUAN
+      && traNgan.trangThai === TRANG_THAI_TRA.CAN_HOI_NGAY_TU_TU_DIEN_CHUAN,
+      `truoc=${truoc.ketLuan?.ma || 'chua co'} sau=${sau.ketLuan?.ma} goc=${traGoc.trangThai} ngan=${traNgan.trangThai} gop=${JSON.stringify(ghi.tomTatIn.gopThucThe).slice(0, 300)}`);
+
+    // Ca 17: NGUOC — ca khách không ra data/thuc-the, nửa đo không đúc, thông báo khác mã cùng tên thì không ghi
+    const soNuaDo = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((n) => `${n}/TB-TCHQ`).find((so) => nuaCuaSo(so) === 'THU');
+    const rieng = [{ ...mucDuc, nguon: 'phan-hoi:fb-1' }];
+    const daNap = [];
+    const nap = async (dauVao, dapAn) => { daNap.push({ dauVao, dapAn }); return { ok: true }; };
+    const gopRieng = gopMucDucVaoThucThe(rieng, { thuMucThucThe: dirTt });
+    const gopNuaDo = gopMucDucVaoThucThe([{ ...mucDuc, nguon: `tb-tchq:${soNuaDo}` }], { thuMucThucThe: dirTt });
+    const tepTb = path.join(goc, 'thong-bao.json');
+    fs.writeFileSync(tepTb, JSON.stringify({ 82074000: [{ tbTchqNumber: '3927/TB-TCHQ', productName: TEN, outcome: '82074000', technicalSpec: 'Dụng cụ dập' }] }), 'utf8');
+    fs.writeFileSync(tep82, khoiDau, 'utf8');
+    fs.writeFileSync(tepNguon, '[]\n', 'utf8');
+    require(path.join(GOC, 'lib/tri-thuc/thuc-the.js')).datLai();
+    const gopTrai = gopMucDucVaoThucThe([mucDuc], { thuMucThucThe: dirTt, tepThongBao: tepTb });
+    const napKho = await napMucDucVaoKhoRieng(rieng, { nap });
+    const napGhi = await napMucDucVaoKhoRieng(rieng, { ghi: true, nap });
+    const napCongKhai = await napMucDucVaoKhoRieng([mucDuc], { ghi: true, nap });
+    ca('P2.17 NGUOC ca của khách không vào data/thuc-the mà chỉ vào kho riêng khi có cờ; thông báo nửa đo không đúc; thông báo khác gọi cùng tên ra mã khác thì bỏ',
+      gopRieng.seGhi.length === 0 && gopRieng.boQua.length === 0
+      && soThongBaoCongKhai(`tb-tchq:${soNuaDo}`) === null && gopNuaDo.seGhi.length === 0
+      && gopTrai.seGhi.length === 0 && /^THONG_BAO_KHAC_MA:3927\/TB-TCHQ->82074000$/.test(gopTrai.boQua[0]?.lyDo || '')
+      && napKho.seNap === 1 && napKho.daNap === 0
+      && napGhi.daNap === 1 && daNap.length === 1 && daNap[0].dapAn.results[0].hs === '82073000'
+      && napCongKhai.seNap === 0,
+      JSON.stringify({ gopRieng, gopNuaDo, gopTrai, napKho, napGhi }).slice(0, 600));
+  } finally {
+    fs.rmSync(goc, { recursive: true, force: true });
   }
 }
 

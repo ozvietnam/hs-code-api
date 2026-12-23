@@ -75,7 +75,31 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "852210",
+      "thuTu": 1,
+      "dieuKien": "Cụm đầu đọc - ghi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Cụm đầu đọc - ghi",
+      "donVi": null,
+      "tuKhoa": [
+        "đầu đọc - ghi"
+      ],
+      "nguon": "tax.85221000",
+      "trich": "85221000 - Cụm đầu đọc - ghi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "852290",
+      "thuTu": 2,
+      "phanConLai": true,
+      "nguon": "tieuDe.852290",
+      "trich": "852290 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85221000",
@@ -532,6 +556,7 @@
     "tax.85229092",
     "tax.85229093",
     "tax.85229099",
+    "tieuDe.852290",
     "wco-op.852290.1"
   ],
   "phienBan": "HS2022",
@@ -543,8 +568,8 @@
     "ms": 5
   },
   "kiemTra": {
-    "tong": 20,
-    "dat": 20,
+    "tong": 22,
+    "dat": 22,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -555,6 +580,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 2,
+      "soPhanNhom": 2,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false

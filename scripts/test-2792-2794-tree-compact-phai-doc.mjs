@@ -464,4 +464,92 @@ kiem(
     && !JSON.stringify(r85044090Gon.body).includes('AI_CHUA_KIEM'),
 );
 
+// ── 7. Issue #3146 (mục 3c): phaiDoc('8709') giữ nhãn nguồn rút gọn khi bước lẫn nhiều hệ trang ──
+const p8709 = phaiDoc('8709');
+const p8709Full = phaiDoc('8709', { dayDu: true });
+const bytes8709 = Buffer.byteLength(JSON.stringify(p8709), 'utf8');
+const cgp8709 = buocCua(p8709, 'CHU_GIAI_PHAN');
+const cgp8709Full = buocCua(p8709Full, 'CHU_GIAI_PHAN');
+const cgc8709 = buocCua(p8709, 'CHU_GIAI_CHUONG');
+const timPhan8709 = (id) => cgp8709.muc.find((m) => m.id === id);
+const tt31Ids = ['phan:XVII:cg:2:b', 'phan:XVII:cg:2:e', 'phan:XVII:cg:2:l', 'phan:XVII:cg:3', 'phan:XVII:cg:5:ket'];
+
+kiem(
+  `#3146 phaiDoc(8709) TOM_GON <= TRAN_BYTES (${bytes8709} B), giữ đủ ${cgp8709Full.muc.length} mục CHU_GIAI_PHAN và gắn nguồn cho mọi mục có trang`,
+  p8709.cheDo === 'TOM_GON'
+    && bytes8709 <= TRAN_BYTES
+    && cgp8709.muc.length === cgp8709Full.muc.length
+    && cgp8709.muc.every((m) => m.trang == null || (typeof m.nguon === 'string' && m.nguon.length > 0)),
+);
+
+kiem(
+  '#3146 phaiDoc(8709) CHU_GIAI_PHAN phân biệt rõ TT 31/2022/TT-BTC (trang 96-98) với CV 1810/TCHQ-TXNK 2024 (trang 2095-2096)',
+  tt31Ids.every((id) => {
+    const m = timPhan8709(id);
+    return Boolean(m && m.nguon === 'TT 31/2022/TT-BTC' && m.trang >= 96 && m.trang <= 98);
+  })
+    && timPhan8709('phan:XVII:cg:1')?.nguon === 'CV 1810/TCHQ-TXNK 2024'
+    && timPhan8709('phan:XVII:cg:1')?.trang === 2095
+    && timPhan8709('phan:XVII:kq:1')?.nguon === 'CV 1810/TCHQ-TXNK 2024'
+    && timPhan8709('phan:XVII:kq:1')?.trang === 2096,
+);
+
+kiem(
+  '#3146 CA NGƯỢC: bước đơn nguồn (CHU_GIAI_CHUONG của 8709) không lặp trường nguon thừa trong TOM_GON',
+  cgc8709.muc.length > 0 && cgc8709.muc.every((m) => m.nguon === undefined),
+);
+
+// ── 8. Issue #3146 (chặn gộp): quét đủ mọi nút bieu 4/6/8 số — thêm nguon không bao giờ làm rơi oan sang gomKhaiQuat ──
+const sumMucTrinhTu = (p) => p.trinhTu.reduce((s, b) => s + b.muc.length, 0);
+const coGomKhaiQuat = (p) => p.trinhTu.some((b) => b.muc.some((m) => Array.isArray(m.gom)));
+for (const [ma, expectedMuc] of [['3917', 272], ['5001', 337], ['8708', 268]]) {
+  const p = phaiDoc(ma);
+  const bytes = Buffer.byteLength(JSON.stringify(p), 'utf8');
+  kiem(
+    `#3146 phaiDoc(${ma}) lùi về dạng cũ không gộp khi thêm nguon vượt trần: giữ đủ ${expectedMuc} mục (${sumMucTrinhTu(p)}), không gomKhaiQuat, <= TRAN_BYTES (${bytes} B)`,
+    p.cheDo === 'TOM_GON'
+      && !coGomKhaiQuat(p)
+      && sumMucTrinhTu(p) === expectedMuc
+      && bytes <= TRAN_BYTES,
+  );
+}
+
+const bieuAllIds = fs.readFileSync(path.resolve('data/luat-goc/bieu.jsonl'), 'utf8')
+  .trim()
+  .split('\n')
+  .map((line) => JSON.parse(line).id)
+  .filter((id) => /^bieu:\d{4,8}$/.test(id));
+const giuIdsCh39 = new Set(['chuong:39:kq:6', 'chuong:39:kq:7', 'chuong:39:kq:8', 'chuong:39:kq:9']);
+let soNutGomOanDoNguon = 0;
+let soNutMatMuc = 0;
+let soNutCoNguon = 0;
+const mauLoi = [];
+for (const id of bieuAllIds) {
+  const p = phaiDoc(id);
+  const coNguonKhacTen = p.trinhTu.some((b) => b.buoc !== 'TEN' && (b.nguonMacDinh || b.muc.some((m) => m.nguon !== undefined)));
+  if (coNguonKhacTen) soNutCoNguon += 1;
+  if (coGomKhaiQuat(p)) {
+    // Mọi nút bị gomKhaiQuat phải đã không còn nguon bổ sung VÀ bản boNguon tự nó đã vượt TRAN_BYTES
+    if (coNguonKhacTen) {
+      soNutGomOanDoNguon += 1;
+      if (mauLoi.length < 5) mauLoi.push({ id, lyDo: 'gomKhaiQuat-con-nguon' });
+    } else {
+      const pDayDu = phaiDoc(id, { dayDu: true });
+      const giuIds = pDayDu.chuong === '39' && p.trinhTu.some((b) => b.muc.some((m) => m.giuNguyenVanQuyetDinh))
+        ? giuIdsCh39
+        : new Set();
+      const banCu = phaiDocMod.apDungCheDoTomGon(pDayDu, 120, giuIds, { boNguon: true });
+      if (Buffer.byteLength(JSON.stringify(banCu), 'utf8') <= TRAN_BYTES) {
+        soNutMatMuc += 1;
+        if (mauLoi.length < 5) mauLoi.push({ id, lyDo: 'boNguon-van-duoi-tran' });
+      }
+    }
+  }
+}
+kiem(
+  `#3146 quét đủ toàn đồ thị (${bieuAllIds.length} nút bieu 4/6/8 số): 0 nút rơi gomKhaiQuat oan do nguon, 0 nút ít mục hơn dạng cũ (${soNutCoNguon} nút giữ được nguon)`,
+  bieuAllIds.length >= 13000 && soNutGomOanDoNguon === 0 && soNutMatMuc === 0 && soNutCoNguon > 0,
+  JSON.stringify({ total: bieuAllIds.length, soNutGomOanDoNguon, soNutMatMuc, soNutCoNguon, mauLoi }),
+);
+
 xong();
