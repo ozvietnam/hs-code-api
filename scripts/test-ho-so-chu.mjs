@@ -31,6 +31,22 @@ await test('1. Chỉ mục: tài liệu chứa cụm hiếm của câu hỏi đ�
   assert.deepEqual(cm.cham('vải bông dệt thoi', 3), cm.cham('vải bông dệt thoi', 3), 'tất định');
 });
 
+await test('1b. Hai chỉ mục dùng chung từ điển cho kết quả như hai chỉ mục riêng', () => {
+  const nap = (cm, ds) => { for (const [ma, chu, he] of ds) cm.them(ma, chu, he); return cm; };
+  const X = [['01', 'ngựa sống để nhân giống', 3], ['01', 'ngựa đua', 1 / 3], ['02', 'thịt ngựa tươi', 1]];
+  const Y = [['0101', 'ngựa sống', 3], ['0205', 'thịt ngựa, lừa, la tươi ướp lạnh', 1], ['0205', 'thịt ngựa', 2], ['0101', 'thịt', 1]];
+  const chung = new Map();
+  const cap = [nap(H.taoChiMuc(chung), X), nap(H.taoChiMuc(chung), Y)];
+  const rieng = [nap(H.taoChiMuc(), X), nap(H.taoChiMuc(), Y)];
+  for (const k of [0, 1]) {
+    for (const t of ['thịt ngựa', 'ngựa sống nhân giống', 'ướp lạnh', 'la']) assert.deepEqual(cap[k].cham(t), rieng[k].cham(t), t);
+    const [a, b] = [cap[k].xuat(), rieng[k].xuat()];
+    assert.deepEqual([...a.cum], [...b.cum]);
+    assert.deepEqual([a.ma, a.dai, a.daiTb, cap[k].soCum()], [b.ma, b.dai, b.daiTb, rieng[k].soCum()]);
+  }
+  assert.deepEqual(cap[1].cham('đua'), [], 'cụm chỉ có ở chỉ mục kia');
+});
+
 await test('2. Cụm dài nhất hai âm tiết; chữ số và dấu câu không thành cụm', () => {
   assert.deepEqual(H.cacCum('Thép cán nóng 600mm'), ['thép', 'thép cán', 'cán', 'cán nóng', 'nóng', 'nóng mm', 'mm']);
   assert.deepEqual(H.cacCum('12 34, 56'), []);

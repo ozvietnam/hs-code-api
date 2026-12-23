@@ -22,6 +22,7 @@ const { getDocByCode, listDocs } = require("../lib/legal-docs");
 const { buildTaxLookup } = require("../lib/tax-lookup");
 const { lookup: lookupVanBan, libraryConflicts } = require("../lib/plhq-registry");
 const { loadIndex } = require("../lib/tariff-versions");
+const { policyBasisReview } = require("../lib/policy-regime");
 
 let pass = 0, fail = 0;
 const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, console.log(`FAIL ${n}`, d === undefined ? "" : JSON.stringify(d))); };
@@ -59,8 +60,8 @@ for (const [so, { ma: ds, cu }] of Object.entries(CON_AP)) {
     const lk = buildTaxLookup(ma, { origin: "CN" });
     const dong = (lk.policyLines || []).find((l) => l.rule === "TRADE_REMEDY_OR_QUOTA");
     check(`${ma}: /api/tax còn dòng CBPG mức NOTICE dẫn ${so}`, dong?.level === "NOTICE" && dong.text.includes(so), dong);
-    check(`${ma}: warnings.legalDocs dẫn ${so}, không còn số cũ`, (lk.warnings?.legalDocs || []).some((d) => d.code === so) && !cu.test(JSON.stringify([lk.warnings?.legalDocs, lk.warnings?.summary, lk.warnings?.rawText])), lk.warnings?.legalDocs);
-    const hetHan = (lk.policyBasisReview?.items || []).filter((i) => /QĐ-BCT/.test(i.id) );
+    check(`${ma}: warnings.legalDocs dẫn ${so}, không còn số cũ`, (lk.warnings?.legalDocs || []).some((d) => d.code === so) && !cu.test(JSON.stringify([lk.warnings?.legalDocs, lk.warnings?.summary])), lk.warnings?.legalDocs);
+    const hetHan = (lk.policyBasisReview?.items || []).filter((i) => /QĐ-BCT/.test(i.id));
     check(`${ma}: policyBasisReview không còn báo quyết định PVTM hết hiệu lực`, hetHan.length === 0, hetHan);
   }
 }

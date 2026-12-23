@@ -24,8 +24,8 @@ check('canCuChiTiet có tt + vat + acfta', cc?.tt?.vanBan && cc?.vat?.vanBan && 
 
 // 4. API chain: buildTaxLookup có đầy đủ
 const r = buildTaxLookup('68132010', {});
-check('API: moTaEn trong response', !!r.moTaEn);
-check('API: dvtEn trong response', !!r.dvtEn);
+check('API: nameEn trong response (bỏ moTaEn trùng lặp)', !!r.nameEn && !('moTaEn' in r));
+check('API: dvtEn trong response hợp lệ (không phải số thụt dòng Excel)', !!r.dvtEn && !/^\d+$/.test(String(r.dvtEn)), String(r.dvtEn));
 check('API: canCuChiTiet trong response', !!r.canCuChiTiet?.mfn?.vanBan);
 
 // 5. ACFTA eligible → mauCO = E

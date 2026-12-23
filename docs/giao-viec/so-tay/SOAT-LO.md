@@ -6,7 +6,7 @@
 
 - CI xanh, `so-tay:check` xanh, tỷ lệ đạt của lô ≥ 95 %.
 - **Soát độc lập bắt buộc, TOÀN BỘ** `phamVi`, `boPhan`, `dieuKienVao`, `loaiTru`, `phanBiet` của lô (không chỉ mẫu): một người/agent KHÁC người soạn
-  đọc từng mục cùng nguồn, ghi `xoa`/`sua` theo `index` (cách làm ở vòng 2: tệp `review/<nhom>.json` rồi áp lên bản nháp trước khi nạp). Mục `sua` phải qua `check-so-tay --raw` lại. PR ghi số mục soát/xoá/sửa.
+  đọc từng mục cùng nguồn, ghi `xoa`/`sua` theo `index` (cách làm ở vòng 2: tệp `review/<nhom>.json` rồi áp lên bản nháp trước khi nạp; hồ sơ các lô đến 090 đã gỡ khỏi cây 22/12/2026, xem lại bằng `git show c9dc71feb:review/<nhom>.json`). Mục `sua` phải qua `check-so-tay --raw` lại. PR ghi số mục soát/xoá/sửa.
 
 ## Kiểu lỗi MÁY KHÔNG bắt được — người soát phải bắt
 
