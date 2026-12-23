@@ -34,7 +34,9 @@ const {
   quyDoiTrangThaiPhanLoai,
   kiemBatBienTrangThai,
   laGirChiLlmThap,
+  dongGoiTrangThai,
 } = require('../lib/bang-trang-thai-phan-loai.js');
+const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
 const llmTier = require('../lib/llm-tier.js');
 
 // ── 1. Unit tests bảng quy đổi duy nhất ──────────────────────────────────────────────────────────────
@@ -73,6 +75,20 @@ const llmTier = require('../lib/llm-tier.js');
     tableClean.trangThaiPhanLoai === 'DA_CHOT'
     && tableClean.decision === 'CHOT'
     && tableClean.ruiRoChon === 'THAP', tableClean);
+
+  // 1g (#3233 S6): hai ca cùng REVIEW / CAN_XAC_NHAN phải phân biệt được: giày đủ dữ kiện, bép hàn còn điều chưa rõ.
+  const giay = quyDoiTrangThaiPhanLoai({ status: 'REVIEW', top: { hs: '64041190', confidence: 90 }, missing: [] });
+  const bep = quyDoiTrangThaiPhanLoai({ status: 'REVIEW', top: { hs: '85159029', confidence: 70 }, missing: ['Cần xác nhận: dùng cho máy hàn MIG hay TIG'] });
+  const goi = (qd, st) => dongGoiTrangThai({ status: st, nextAction: { type: 'USER_CONFIRM', optionsHs: ['x'] } }, qd);
+  check('1g. REVIEW đủ dữ kiện → nextAction.duDuKien true; còn thiếu → false; trạng thái cũ giữ nguyên',
+    goi(giay, 'REVIEW').nextAction.duDuKien === true && goi(bep, 'REVIEW').nextAction.duDuKien === false
+    && giay.trangThaiPhanLoai === 'CAN_XAC_NHAN' && bep.trangThaiPhanLoai === 'CAN_XAC_NHAN'
+    && goi(giay, 'REVIEW').nextAction.optionsHs.length === 1, { giay, bep });
+  check('1h. Ca đang HỎI, chuyên gia, không ra mã: không gắn duDuKien',
+    ['NEED_FACTS', 'NEEDS_EXPERT', 'NO_CANDIDATES'].every((s) => !('duDuKien' in goi(quyDoiTrangThaiPhanLoai({ status: s }), s).nextAction)));
+  const gonRa = mapClassifyPayloadGon({ ...goi(giay, 'REVIEW'), results: [] });
+  check('1i. Bản gọn mang đủ trangThaiPhanLoai và nextAction.duDuKien',
+    gonRa.trangThaiPhanLoai === 'CAN_XAC_NHAN' && gonRa.nextAction.duDuKien === true, gonRa);
 
   const nf = quyDoiTrangThaiPhanLoai({ status: 'NEED_FACTS', rawDecision: 'CHOT' });
   const ne = quyDoiTrangThaiPhanLoai({ status: 'NEEDS_EXPERT', nextAction: { type: 'HUMAN_REVIEW' }, top: { hs: '85042199' } });

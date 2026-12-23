@@ -43,7 +43,7 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 
 | `type` | Đi với | Trường kèm | Việc bên nhận làm |
 |---|---|---|---|
-| `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]` | Người khai xác nhận hoặc chọn trong `optionsHs` |
+| `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]`, `duDuKien` | Người khai xác nhận hoặc chọn trong `optionsHs`. `duDuKien: true`: máy đã đủ dữ kiện, chỉ chờ xác nhận. `duDuKien: false`: còn dữ kiện chưa rõ, xem `missing[]`, nên hỏi thêm trước khi mời xác nhận. Vắng trường (bản lưu cũ): chưa biết, đừng hiểu là đủ |
 | `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?, factKey?, factKeyNguon?, ungVienPhanBiet?, tacDongThue?, uuTien?, batBuoc?, daTraLoi?}` (nghĩa các trường: mục 3.1), `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi** |
 | `HUMAN_REVIEW` | NEEDS_EXPERT; REVIEW khi `reasonCode=PRIMARY_EMPTY` (động cơ cũ) | `reasonCode`, `reasonVi`, `optionsHs?` | Chuyên viên xem, không tự chốt |
 | `RETRY` | NEEDS_EXPERT | `reasonCode=ENGINE_TIMEOUT`, `reasonVi`, `optionsHeadings?` | Gọi lại sau. Đây là trạng thái tạm thời |
