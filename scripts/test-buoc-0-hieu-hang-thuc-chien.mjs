@@ -665,13 +665,30 @@ async function main() {
   // Vòng 2: chữ viết tắt, chữ Anh đứng trước tên tiếng Anh không phải tiếng Việt; món thật đứng đầu thì không được xoá như từ chỉ loại.
   for (const t of ['AC solenoid valve', 'AC power adapter 12V 2A', 'Non return check valve for water pump', 'PE plastic storage box', 'CAT hydraulic jack', 'top quality stainless steel ball valve', 'oem stainless steel ball valve',
     'non contact solenoid valve', 'in stock stainless steel ball valve', 'thép không gỉ 304 van điện từ', 'siêu thị tai nghe bluetooth không dây', 'Centrifugal water pump machine', 'Vacuum pump machine', 'set of 3 stainless steel ball valve',
-    'for home use centrifugal water pump', 'solenoid valve for filling machine', 'OEM van điện từ', 'Cụm máy bơm chân không', 'tra mã hs van điện từ', 'em cần kiểm tra thuế van điện từ', '2 cuộn dây cáp sạc điện thoại']) {
+    'for home use centrifugal water pump', 'solenoid valve for filling machine', 'OEM van điện từ', 'Cụm máy bơm chân không', 'tra mã hs van điện từ', 'em cần kiểm tra thuế van điện từ', '2 cuộn dây cáp sạc điện thoại',
+    '100 units of solenoid valve', '100 kg of stainless steel ball valve', 'for automotive hydraulic jack', 'for automotive solenoid valve', 'for kitchen stainless steel faucet', 'for industrial centrifugal water pump',
+    'temperature controller machine', 'rotary encoder machine', 'pressure transmitter machine', 'inox 304 van điện từ', '2 sets of solenoid valve']) {
     assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
   }
   for (const t of ['Thùng đựng khay inox xưởng cơ khí', 'Bao đựng hộp nhựa đựng đồ có nắp', 'Máy kiểm tra van điện từ', 'Máy cuộn dây cáp sạc điện thoại', 'Thiết bị cuộn dây cáp sạc điện thoại', 'Dây nguồn máy tính', 'Dây sạc dự phòng',
     'Dây đồng hồ thông minh', 'Chi tiết van an toàn', 'Linh kiện (bơm chân không)', 'Spare parts: centrifugal water pump', 'solenoid valve testing machine', 'Pin máy tính xách tay', 'Ron máy bơm chân không', 'Bo mạch máy tính xách tay',
-    'Van cho máy bơm màng', 'Xe đẩy hộp nhựa đựng đồ có nắp', 'solenoid valve assembly testing line', 'Backpack made of nylon with digital camera']) {
+    'Van cho máy bơm màng', 'Xe đẩy hộp nhựa đựng đồ có nắp', 'solenoid valve assembly testing line', 'Backpack made of nylon with digital camera',
+    'Pin digital camera', 'Pin solenoid valve', 'Pin hydraulic jack', 'Pin plastic storage box', 'Bao plastic storage box', 'Khung digital camera', 'Ron vacuum pump', 'Khay plastic storage box', 'Phụ kiện (bơm chân không)',
+    'Phụ kiện (van an toàn)', 'Phụ kiện: solenoid valve', 'Van điện từ - phụ kiện', 'Van điện từ - accessories', 'Linh kiện (bộ bơm chân không)', 'Linh kiện: cụm bơm chân không', 'Linh kiện: máy van an toàn',
+    'Tấm inox 304 van điện từ', 'Tấm thép không gỉ 304 van điện từ', 'Dây thép không gỉ 304 van điện từ', 'Bộ dụng cụ van điện từ', 'Bộ dụng cụ bơm chân không', 'Seal kit of hydraulic jack', 'bag woven from digital camera cloth']) {
     assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác`);
+  }
+  // Ghép chữ người bán hay viết (phải còn nhận) và món khác (phải thôi nhận) vào một phần hai mươi mốt số cụm của từ điển.
+  {
+    const mau = { en: [], vi: [] }; let thu = 0;
+    for (const tep of fs.readdirSync(path.join(process.cwd(), 'data/buoc-0/tu-dien')).filter((x) => x.endsWith('.jsonl'))) for (const dong of fs.readFileSync(path.join(process.cwd(), 'data/buoc-0/tu-dien', tep), 'utf8').split('\n').filter(Boolean)) {
+      const m = JSON.parse(dong); for (const c of m.cumGoc || []) if (!/\p{Script=Han}/u.test(c) && (thu = thu === 20 ? 0 : thu + 1) === 0 && timMucTuDienBuoc0(c)?.muc.id === m.id) mau[/^[\x20-\x7e]+$/.test(c) ? 'en' : 'vi'].push([c, m.id]);
+    }
+    for (const [ngu, phaiNhan, khuon] of [['vi', true, ['bán sỉ X', 'tổng kho X', 'hàng xịn X', 'nhập khẩu X', 'em muốn nhập X về bán', 'cần mua X']], ['en', true, ['heavy duty X', 'OEM ODM X', 'made in china X', 'custom logo X', 'mini X', '100 units of X']],
+      ['vi', false, ['Hộp đựng X', 'Tem dán X', 'Bộ sửa chữa X', 'Máy sản xuất X', 'Phụ tùng X']], ['en', false, ['box for X', 'spare part of X', 'X cover', 'X testing machine', 'X mould', 'bracket for mounting X']]]) for (const k of khuon) {
+      const dung = mau[ngu].filter(([c, id]) => (timMucTuDienBuoc0(ruaNhieuTmdt(k.replace('X', c)).chuoiSach)?.muc.id === id) === phaiNhan).length;
+      assert.ok(mau[ngu].length > 50 && dung / mau[ngu].length >= 0.97, `7h: khuôn "${k}" chỉ đúng ${dung} trên ${mau[ngu].length} cụm`);
+    }
   }
   assert.ok((timMucTuDienBuoc0('Stainless steel bolt for heavy duty high pressure industrial centrifugal water pump')?.muc.nhom4DoiChieu || []).includes('7318'), '7h: bu lông cho máy bơm là bu lông');
   for (const [t, nhom] of [['solenoid valve with 24V coil', '8481'], ['van điện từ dẫn hướng kèm cuộn coil 24V', '8481'], ['Miếng Dán Kính Cường Lực Màn Hình Điện Thoại', '7007'], ['Dây cáp sạc điện thoại', '8544'], ['Đi ốt cầu chỉnh lưu', '8504']]) {
