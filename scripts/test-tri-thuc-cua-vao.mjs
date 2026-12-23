@@ -32,20 +32,29 @@ ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "b
   ca('vết chưa đạt: móng tay giả khai daKiemVet=false, hướng dẫn nói là mã gợi ý và phải đối chiếu, không nói đủ căn cứ',
     a.ketLuan && a.ketLuan.daKiemVet === false && /Mã gợi ý từ từ điển: 39269099/.test(a.huongDan) && /đối chiếu chú giải/.test(a.huongDan)
     && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(a.huongDan));
-  const datVet = await timTriThuc('Hạt dao bào');
-  ca('NGUOC vết đạt: "Hạt dao bào" khai daKiemVet=true, hướng dẫn nói đủ căn cứ và không cần gọi thêm công cụ',
-    datVet.ketLuan && datVet.ketLuan.ma === '82082000' && datVet.ketLuan.daKiemVet === true && /^Đủ căn cứ: dùng mã 82082000/.test(datVet.huongDan)
+  const datVet = await timTriThuc('Pallet thép');
+  const thieuThep = await timTriThuc('Hạt dao bào');
+  ca('vết đạt nhưng khách chưa nói chất liệu: "Hạt dao bào" phải hỏi (thép 82.08, gốm kim loại 82.09)', thieuThep.ketLuan?.ma === '82082000' && /chất liệu: thép/.test((thieuThep.ketLuan.khachChuaNoi || []).join()));
+  ca('NGUOC vết đạt: "Pallet thép" khai daKiemVet=true, hướng dẫn nói đủ căn cứ và không cần gọi thêm công cụ',
+    datVet.ketLuan && datVet.ketLuan.ma === '73269099' && datVet.ketLuan.daKiemVet === true && !datVet.ketLuan.khachChuaNoi && /^Đủ căn cứ: dùng mã 73269099/.test(datVet.huongDan)
     && /Không cần gọi thêm công cụ/.test(datVet.huongDan));
   const muc = ['39', '73', '82', '84', '90'].flatMap((ch) => napThucThe(ch)).filter((x) => x.chot && /^thi-truong:/.test(x.nguon || ''));
   const dem = { dat: 0, chuaDat: 0, sai: [] };
   for (let i = 0; i < muc.length; i += 5) {
     const kl = (await timTriThuc(muc[i].ten)).ketLuan;
     if (!kl || kl.thucThe !== muc[i].ten) continue;
-    const that = kiemVet({ vet: muc[i].chot.vet }).dat === true;
+    // Hai mục cùng tên, cùng mã (hai lô hàng): cửa vào dùng mục đã đủ vết nếu có.
+    const that = muc.some((x) => x.ten === muc[i].ten && x.chot.ma === muc[i].chot.ma && kiemVet({ vet: x.chot.vet }).dat === true);
     dem[that ? 'dat' : 'chuaDat'] += 1;
-    if (kl.daKiemVet !== that || /Đủ căn cứ/.test(kl.huongDan) !== that) dem.sai.push(muc[i].ten);
+    if (kl.daKiemVet !== that || /Đủ căn cứ/.test(kl.huongDan) !== (that && !kl.khachChuaNoi)) dem.sai.push(muc[i].ten);
   }
   ca(`daKiemVet khớp kiemVet của chính mục trên mẫu năm chương (đạt ${dem.dat}, chưa đạt ${dem.chuaDat})`, dem.sai.length === 0 && dem.dat > 0 && dem.chuaDat > 0, dem.sai.slice(0, 5).join(' | '));
+}
+// Mục đúc từ một lô hàng thật: mã chỉ đúng với chất liệu, công dụng của lô đó. Khách chưa nói thì phải hỏi, không được bảo dùng mã ngay.
+for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spandex/], ['Giày sục nữ', '64029990', /nhựa PU/], ['Túi xách du lịch', '42029290', /Nhựa kết hợp/]]) {
+  const k = await timTriThuc(cau);
+  ca(`khách chưa nói dữ kiện: "${cau}" còn mã ${ma} nhưng bảo hỏi khách, không nói đủ căn cứ`, k.ketLuan?.ma === ma && k.ketLuan.daKiemVet === true && thieu.test((k.ketLuan.khachChuaNoi || []).join())
+    && /hỏi khách trước/.test(k.huongDan) && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(k.huongDan), JSON.stringify(k.ketLuan || null).slice(0, 300));
 }
 ca('NGUOC 1 lượt: áo mưa (tên va chạm) không có ketLuan', !b.ketLuan || b.thucThe[0].ten === b.ketLuan.thucThe && !b.thucThe[0].vaCham);
 ca('NGUOC 1 lượt: chuỗi vô nghĩa không có ketLuan', !rong.ketLuan);
@@ -229,9 +238,9 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
 // BO_QUA_BAC (Quy tắc 6): thực thể chốt 39269059 mà vết bỏ nút tiêu đề 3926905 → điều kiện của tiêu đề thành giả định, không im lặng.
 {
   const k = await timTriThuc('Chốt nhựa PP');
-  ca('BO_QUA_BAC: "Chốt nhựa PP" kết luận 39269059 kèm giả định "Các sản phẩm dùng cho công nghiệp" + boQuaBac', k.ketLuan && k.ketLuan.ma === '39269059'
-    && k.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp') && (k.ketLuan.boQuaBac || []).includes('bieu:3926905')
-    && /Các sản phẩm dùng cho công nghiệp/.test(k.ketLuan.huongDan));
+  // Lượt soát loại trừ đã thêm nút tiêu đề vào vết (không còn boQuaBac), nhưng điều kiện của nó vẫn là giả định, không được im lặng.
+  ca('BO_QUA_BAC: "Chốt nhựa PP" kết luận 39269059, vẫn kèm giả định "Các sản phẩm dùng cho công nghiệp"', k.ketLuan && k.ketLuan.ma === '39269059'
+    && k.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp') && !k.ketLuan.boQuaBac);
   const d = await timTriThuc('Dây thun TPU - T4024 (12000 sợi/kg, Chất liệu nhựa TPU, dùng để cột sản phẩm trong sản xuất,điện tử, NSX:Guangzhou Qianrui Rubber & Plastic Co., Ltd., mới 100%, mới 100%)');
   ca('BO_QUA_BAC: "Dây thun TPU…" 39269059 có giả định công nghiệp', d.ketLuan && d.ketLuan.ma === '39269059' && d.ketLuan.giaDinh.includes('Các sản phẩm dùng cho công nghiệp'));
   ca('BO_QUA_BAC: gói vẫn ≤ trần 8 KB', k.kichThuoc <= TRAN && d.kichThuoc <= TRAN);

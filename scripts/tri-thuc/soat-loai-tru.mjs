@@ -38,15 +38,16 @@ const anhEmCua = (nut) => { const t = B.thongTinNutBieu(nut); return t?.loaiKhac
 
 /**
  * Bù vết của một mục đã soát: thêm nút trung gian, câu loại trừ đã soát, dòng anh em đã loại; mọi câu là nguyên văn luật.
- * `soat` = { gan, boi } từ tệp soát. Trả vết mới; vết cũ giữ nguyên câu trích đã có.
+ * `soat` = { gan, boi } từ tệp soát. Trả vết mới; vết cũ giữ nguyên câu trích đã có. Bước thêm vào mang `buThem`: hai mô hình chỉ thấy hàng KHÔNG TRÁI
+ * chữ của nút đó, chưa ai chứng minh hàng thoả, nên cửa vào vẫn phải nêu điều kiện của nút làm giả định.
  */
 export function buVet(chot, soat) {
   const cu = new Map(chot.vet.map((b) => [b.chon, b]));
   const trichNut = (id) => { const cau = chu(id); const r = ghim(id, cau); return { id, cau, nut: id, tu: r.tu, den: r.den, moHinh: soat.boi.join(' + ') }; };
   return duongDi(chot.ma).map((nut, i) => {
     const ma = nut.slice(5);
-    const b = cu.get(nut) || { bac: /:td\d+$/.test(ma) ? 'tiêu đề' : `${ma.length} số`, chon: nut, trich: [trichNut(nut)] };
-    const daCo = new Set(b.trich.map((t) => t.id));
+    const b = cu.get(nut) || { bac: /:td\d+$/.test(ma) ? 'tiêu đề' : `${ma.length} số`, chon: nut, buThem: true, trich: [trichNut(nut)] };
+    const daCo = new Set(b.trich.filter((t) => t.cau === chu(t.id)).map((t) => t.id)); // vết cũ trích một đoạn không phải câu loại trừ thì vẫn phải thêm trọn câu
     const them = [...(i === 0 && soat.gan ? [soat.gan] : []), ...(i > 0 ? anhEmCua(nut) : [])].filter((id) => !daCo.has(id));
     return them.length ? { ...b, trich: [...b.trich, ...them.map((id) => ({ ...trichNut(id), vai: 'DA_SOAT_KHONG_KHOP' }))] } : b;
   });
