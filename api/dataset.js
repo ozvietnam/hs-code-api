@@ -528,8 +528,9 @@ module.exports = async function handler(req, res) {
       else if (/^(0|off|false)$/i.test(duRaw)) duQ = false;
       else return saiDauVao('Tham số du chỉ nhận 1/on/true hoặc 0/off/false.');
     }
-    // Lớp hướng dẫn (chú giải tổng quát) của bậc Chương: chỉ kèm khi gọi rõ ?huongDan=1.
-    const huongDanRaw = req.query.huongDan !== undefined ? String(req.query.huongDan).trim() : '';
+    // Lớp hướng dẫn (chú giải tổng quát) của bậc Chương: chỉ kèm khi gọi rõ ?huongDan=1. Tham số này chỉ được xét khi có ?chuong=;
+    // lời gọi khác (nut, ungVien, goc) không đọc nó, nên một giá trị lạ không làm đổi kết quả của lời gọi cũ.
+    const huongDanRaw = chuongQ && req.query.huongDan !== undefined ? String(req.query.huongDan).trim() : '';
     let kemHuongDan = false;
     if (huongDanRaw !== '') {
       if (/^(1|on|true)$/i.test(huongDanRaw)) kemHuongDan = true;
@@ -538,15 +539,17 @@ module.exports = async function handler(req, res) {
     if (!nutQ && !ungVien.length && !gocQ && !chuongQ) return saiDauVao('Cần ?goc=1, ?chuong=<chương 2 số>, ?ungVien=<nhóm 4 số, cách nhau dấu phẩy> hoặc ?nut=<mã HS 4–8 số hoặc nút bieu:…>.');
     // Bậc gốc và bậc Chương không đi chung với bộ chọn khác (kể cả đi chung với nhau): gọi lẫn thì báo sai, không tự chọn hộ.
     if ((gocQ || chuongQ) && (nutQ || ungVien.length || (gocQ && chuongQ))) return saiDauVao('Mỗi lần gọi chỉ dùng MỘT bộ chọn: goc, chuong, ungVien hoặc nut.');
+    // Thông điệp lỗi 503 không mang đường dẫn tuyệt đối của máy chủ: đường dẫn nào cũng chỉ còn tên tệp.
+    const chiTenTep = (s) => String(s).replace(/(^|[\s'"(])(?:[A-Za-z]:)?(?:[\\/][^\\/\s'"]+)+/g, (m, truoc) => truoc + m.slice(Math.max(m.lastIndexOf('/'), m.lastIndexOf('\\')) + 1));
     try {
       const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, ...(chuongQ ? { chuong: chuongQ } : {}), ...(gocQ ? { goc: true } : {}), q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}), ...(kemHuongDan ? { kemHuongDan: true } : {}) });
       // Lỗi của kho (đọc không được, thiếu tệp, thiếu chữ) không phải lỗi đầu vào: trả 503 như mọi lỗi đọc khác.
-      if (kq.loi && kq.loiKho) return res.status(503).json({ error: 'GOI_BAC_LOI', message: kq.loi.join(' ').slice(0, 200) });
+      if (kq.loi && kq.loiKho) return res.status(503).json({ error: 'GOI_BAC_LOI', message: chiTenTep(kq.loi.join(' ')).slice(0, 200) });
       if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);
     } catch (e) {
-      return res.status(503).json({ error: 'GOI_BAC_LOI', message: String((e && e.message) || e).slice(0, 200) });
+      return res.status(503).json({ error: 'GOI_BAC_LOI', message: chiTenTep((e && e.message) || e).slice(0, 200) });
     }
   }
 
