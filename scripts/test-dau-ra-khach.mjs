@@ -119,8 +119,30 @@ for (const tho of ['HTTP 502 from http://10.0.0.9:1/v1: upstream sk-test-1', 'co
   const r = boNoiBo({ error: tho, detail: tho, chiTiet: tho, anhBoVi: [tho] });
   check(`lời lỗi thô không tới khách, trường vẫn còn: ${tho.slice(0, 40)}`, [r.error, r.detail, r.chiTiet, r.anhBoVi[0]].every((x) => x === 'Dịch vụ đang lỗi, thử lại sau ít phút.'), r);
 }
-check('câu của mình giữ nguyên', ['Invalid JSON body', 'Classify failed', 'description is required (min 3 chars)', 'Method not allowed — dùng POST', 'Cần ít nhất một trong: titleZh, specsZh'].every((c) => boNoiBo({ error: c }).error === c)
-  && boNoiBo({ anhBoVi: ['ảnh quá 3 MB'] }).anhBoVi[0] === 'ảnh quá 3 MB');
+check('lỗi đầu vào (4xx) giữ nguyên chữ chỉ cho người gọi sửa', ['Invalid JSON body', 'description is required (min 3 chars)', 'Cần ít nhất một trong: titleZh, specsZh', 'tenHang bắt buộc, tối thiểu 2 ký tự'].every((c) => boNoiBo({ error: c, chiTiet: [c] }, true).error === c && boNoiBo({ error: c, chiTiet: [c] }, true).chiTiet[0] === c));
+check('máy hỏng: câu thường và nhãn ngắn vẫn giữ', ['Classify failed', 'NO_PRIVATE_LLM', 'TRI_THUC_LOI', 'Hệ thống đang bận — gọi lại sau 2 phút.'].every((c) => boNoiBo({ error: c }).error === c)
+  && ['ảnh quá 3 MB', 'không có URL ảnh hợp lệ', 'tải ảnh lỗi HTTP 404'].every((c) => boNoiBo({ anhBoVi: [c] }).anhBoVi[0] === c));
+// Soát độc lập vòng 3 (#3271): lời ngoại lệ ghép vào câu tiếng Việt. Không kể tên từng dạng rò: câu có từ không phải từ thường thì thay cả câu.
+for (const tho of ['No parseable JSON: thiếu khoá bắt buộc của bước understand (nghi JSON cụt ở maxTokens 6000) [vertex, finish_reason=length]',
+  'Unexpected token [anthropic/sonnet-4, 512 ký tự, finish_reason=length: "{bad"]',
+  'NO_PRIVATE_LLM: không có nhà cung cấp LLM hợp lệ cho dữ liệu khách (danh sách trắng: vertex) — chuỗi chính: timeout sau 30000ms',
+  'Không tìm thấy tệp luật gốc GIR: /app/data/luat-goc/gir.jsonl', 'Lỗi kết nối máy chủ [fd00::58]:11439', 'Lỗi xác thực HS_ADMIN_TOKEN không khớp',
+  'Lỗi token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.abc hết hạn', 'Lỗi tại hàm run (C:\\Users\\oz\\lib\\engine-loop.js:42:10)', 'Lỗi kết nối máy chủ may-gpu-1:8080', 'Hỏng ở bước maxTokens']) {
+  const r = boNoiBo({ error: tho, detail: tho, chiTiet: [tho], message: tho, anhBoVi: [tho] });
+  check(`lời ngoại lệ ghép tiếng Việt không tới khách: ${tho.slice(0, 44)}`, [r.error, r.detail, r.chiTiet[0], r.message, r.anhBoVi[0]].every((x) => x === 'Dịch vụ đang lỗi, thử lại sau ít phút.'), r);
+}
+{
+  const r = boNoiBo({ ok: true, xacMinhKetQua: [{ url: 'https://a.vn', moDuoc: false, loi: 'connect ECONNREFUSED 127.0.0.1:443 (/app/lib/url-cong-khai.js:12)' }, { url: 'https://b.vn', moDuoc: false, loi: 'URL không hợp lệ hoặc bị chặn SSRF' }],
+    dongCo: { provider: 'minimax', model: 'MiniMax-M2.7-highspeed' }, phienBan: { dongCo: '85f896fcc754' }, chot: { ma: '64041190', kiemCheo: { A: 'gemini-4-neon-high', B: 'gemini-4-argon', khop: true, miniMax: false } } });
+  check('kết quả mở trang: lời lỗi thô thành "Không mở được trang."', r.xacMinhKetQua[0].loi === 'Không mở được trang.' && r.xacMinhKetQua[1].loi === 'URL không hợp lệ hoặc bị chặn SSRF', r.xacMinhKetQua);
+  check('bản nháp giải trình: bỏ khối động cơ {hãng, mô hình}, giữ phiên bản dạng chữ', !('dongCo' in r) && r.phienBan.dongCo === '85f896fcc754', r);
+  check('kiểm chéo: chỉ còn khớp hay không, không còn tên mô hình', JSON.stringify(r.chot.kiemCheo) === '{"khop":true}', r.chot);
+}
+{
+  const t0 = Date.now();
+  boNoiBo({ error: `Lỗi ${'a-'.repeat(40000)}`, detail: `Lỗi ${'từ '.repeat(40000)}`, anhBoVi: [`Lỗi ${'1.'.repeat(40000)}`] });
+  check('lời lỗi 40.000 từ lặp: dưới 2 giây', Date.now() - t0 < 2000, Date.now() - t0);
+}
 check('usage và ngày giữ nguyên', loc.usage === goc.usage && JSON.stringify(loc.ngay) === JSON.stringify(goc.ngay));
 check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(loc)) === '["results","engine","dossier","llmError","usage","ngay"]'
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
@@ -132,6 +154,7 @@ for (const [vao, ra] of [
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],
   ['Sách Node.js runtime, đĩa chứa file.csv và cau-hinh.json', 'Sách Node.js runtime, đĩa chứa file.csv và cau-hinh.json'],
   ['scripts/abc.mjs#1', 'Dữ liệu OZ'],
+  ['Xem data/tax.json.', 'Xem Biểu thuế xuất nhập khẩu.'],
   ['[data/tax.json#64041190]', '[Biểu thuế xuất nhập khẩu, mục 64041190]'],
 ]) check(`tên nguồn đọc được: ${vao}`, boNoiBo(vao) === ra, boNoiBo(vao));
 {
