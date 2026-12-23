@@ -1181,6 +1181,36 @@ kiem('TRANG_GIAY_VO_CO chặn sạch tranh chấp khai không tráng - giám đ�
     'Thép cuộn không tráng phủ, bọc giấy kraft chống ẩm',
   ].every((m) => !('TRANG_GIAY_VO_CO' in dk(m).trangThai) && bac(['4804', '4805', '4807', '4810', '4811'], m) === ''));
 
+/**
+ * Chịu tải 20.000 ký tự: xong trong 20 ms, hoặc chậm hơn thì phải dưới 100 ms VÀ chậm đều theo độ dài. Chuỗi dài gấp 4 mà lâu quá 6 lần
+ * là regex rã nhánh (bậc hai lâu gấp 16). Mốc 20 ms đơn độc từng làm CI đỏ oan (22 tới 29 ms) ở các PR không đụng tệp này, vì máy kiểm chậm.
+ */
+function kiemChiuTai20k(cacNhom, cacTruc, nhan, mau) {
+  const nhanhNhat = (dai, tran) => {
+    const chuoi = mau.repeat(Math.ceil(dai / mau.length)).slice(0, dai);
+    let ms = Infinity;
+    for (let lan = 0; lan < 5 && ms > tran; lan += 1) {
+      const t0 = performance.now();
+      for (const truc of cacTruc) {
+        if (typeof truc.moHo === 'function') truc.moHo(chuoi);
+        if (truc.khongRang) truc.khongRang.test(chuoi);
+        for (const tt of Object.values(truc.trangThai)) {
+          tt.hang.test(chuoi);
+          tt.luat.test(chuoi);
+          if (tt.luatBo) tt.luatBo.test(chuoi);
+        }
+      }
+      S.duKienCuaHang(chuoi);
+      S.soiTruc(cacNhom, chuoi);
+      ms = Math.min(ms, performance.now() - t0);
+    }
+    return ms;
+  };
+  const dai20k = nhanhNhat(20000, 20);
+  const dai5k = dai20k <= 20 ? null : nhanhNhat(5000, 0);
+  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms hoặc tăng đều`, dai5k === null || (dai20k < 100 && dai20k <= 6 * dai5k), `20.000: ${dai20k.toFixed(2)} ms; 5.000: ${dai5k?.toFixed(2)} ms`);
+}
+
 // ── 5k. Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DONG_GOI_THUOC và TRANG_GIAY_VO_CO (quy tắc 6b) ──────
 const uv3048 = uv('3003', '3004', '4804', '4805', '4807', '4810');
 const haiTrucMoi = S.TRUC_TRANG_THAI.filter((t) => t.ten === 'DONG_GOI_THUOC' || t.ten === 'TRANG_GIAY_VO_CO');
@@ -1199,23 +1229,7 @@ for (const [nhan, mau] of [
   ['coated/uncoated lặp', 'uncoated non-coated paperboard coated or '],
   ['nguyên liệu thuốc lặp', 'nguyên liệu sản xuất thuốc viên nén không phải dạng thuốc '],
   ['phủ định tráng vô cơ lặp', 'giấy kraft không có lớp tráng phủ chất vô cơ not kaolin-coated '],
-]) {
-  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
-  const t0 = performance.now();
-  for (const truc of haiTrucMoi) {
-    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
-    if (truc.khongRang) truc.khongRang.test(chuoi20k);
-    for (const ttMoi of Object.values(truc.trangThai)) {
-      ttMoi.hang.test(chuoi20k);
-      ttMoi.luat.test(chuoi20k);
-      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
-    }
-  }
-  S.duKienCuaHang(chuoi20k);
-  S.soiTruc(uv3048, chuoi20k);
-  const ms = performance.now() - t0;
-  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
-}
+]) kiemChiuTai20k(uv3048, haiTrucMoi, nhan, mau);
 
 // ── 5l. Mở rộng LUU_HOA_CAO_SU (Ch.40) và THUOC_DA (Ch.41) (#2989) ─────────────────────────────────────────────
 const KY_VONG_CHUA_LUU_HOA = ['4005', '4006'];
@@ -1873,23 +1887,7 @@ for (const [nhan, mau] of [
   ['da thuộc nhóm lặp', 'da thuộc nhóm 41.14 da thuộc họ trâu bò da thuộc phụ lục '],
   ['phủ định thuộc da lặp', 'không phải dạng tấm da bò tươi đã được thuộc trừ da cừu sống '],
   ['tanned leather lặp', 'other than raw wet-salted bovine hides not made of patent leather '],
-]) {
-  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
-  const t0 = performance.now();
-  for (const truc of haiTruc4041) {
-    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
-    if (truc.khongRang) truc.khongRang.test(chuoi20k);
-    for (const ttMoi of Object.values(truc.trangThai)) {
-      ttMoi.hang.test(chuoi20k);
-      ttMoi.luat.test(chuoi20k);
-      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
-    }
-  }
-  S.duKienCuaHang(chuoi20k);
-  S.soiTruc(uv4041, chuoi20k);
-  const ms = performance.now() - t0;
-  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
-}
+]) kiemChiuTai20k(uv4041, haiTruc4041, nhan, mau);
 
 // Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DANG_NHUA_CH39 và CACH_DIEN_DAY_CAP (quy tắc 6b)
 const uv39Cap = uv('3901', '3907', '3915', '3917', '3919', '3920', '3921', '3926', '7312', '7413', '7614', '8544');
@@ -1906,24 +1904,7 @@ for (const [nhan, mau] of [
   ['dây cáp chưa cách điện lặp', 'dây bện tao cáp đồng nhôm thép chưa được cách điện '],
   ['vật liệu cách điện bẫy lặp', 'vecni sơn dầu băng keo ống luồn dây điện cách điện '],
   ['insulated cable tiếng Anh lặp', 'other than insulated copper electric cable or uninsulated wire '],
-]) {
-  const chuoi20k = mau.repeat(Math.ceil(20000 / mau.length)).slice(0, 20000);
-  S.duKienCuaHang(mau);
-  const t0 = performance.now();
-  for (const truc of haiTruc39Cap) {
-    if (typeof truc.moHo === 'function') truc.moHo(chuoi20k);
-    if (truc.khongRang) truc.khongRang.test(chuoi20k);
-    for (const ttMoi of Object.values(truc.trangThai)) {
-      ttMoi.hang.test(chuoi20k);
-      ttMoi.luat.test(chuoi20k);
-      if (ttMoi.luatBo) ttMoi.luatBo.test(chuoi20k);
-    }
-  }
-  S.duKienCuaHang(chuoi20k);
-  S.soiTruc(uv39Cap, chuoi20k);
-  const ms = performance.now() - t0;
-  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms`, ms <= 20, `${ms.toFixed(2)} ms`);
-}
+]) kiemChiuTai20k(uv39Cap, haiTruc39Cap, nhan, mau);
 
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
 for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt '], ['gần giống lưu hóa cao su', 'cao su hỗn hợp không xốp chưa được lưu hóa '], ['gần giống thuộc da', 'da bò chưa qua quá trình thuộc da nhóm 41 '], ['gần giống dạng nhựa Ch39', 'hạt nhựa polypropylen dạng nguyên sinh tấm nhựa pvc '], ['gần giống dây cáp cách điện', 'dây cáp điện lõi đồng đã bọc lớp cách điện ']]) {
