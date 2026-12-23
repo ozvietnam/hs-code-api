@@ -638,7 +638,8 @@ async function main() {
   }
   for (const t of ['Dây cáp sạc điện thoại kèm hộp', 'Dây cáp sạc điện thoại, tặng túi đựng', 'mua 1 tặng 1 dây cáp sạc điện thoại', 'Tặng quà | Dây cáp sạc điện thoại',
     'hàng nhập khẩu chính hãng kèm adapter sạc pin', 'hàng mới 100 phần trăm kèm cáp sạc điện thoại', 'bên em cần báo giá kèm cáp sạc điện thoại', 'chào shop, mình hỏi mã HS kèm thuế của dây cáp sạc điện thoại',
-    'chi tiết hàng hoá: kèm adapter sạc pin', 'hàng nhập khẩu từ Trung Quốc kèm dây cáp sạc điện thoại', 'không kèm hộp đựng, dây cáp sạc điện thoại', 'mua 1 cái tặng 1 dây cáp sạc điện thoại', '汽车配件电磁阀', '充电宝带蓝牙耳机',
+    'chi tiết hàng hoá: kèm adapter sạc pin', 'hàng nhập khẩu từ Trung Quốc kèm dây cáp sạc điện thoại', 'không kèm hộp đựng, dây cáp sạc điện thoại', 'mua 1 cái tặng 1 dây cáp sạc điện thoại',
+    'mua 1 cái tặng kèm 1 dây cáp sạc điện thoại', 'mua 1 cái, tặng 1 dây cáp sạc điện thoại', 'không đi kèm hộp đựng, dây cáp sạc điện thoại', 'số lượng 10 cái kèm adapter sạc pin', 'mô tả: kèm adapter sạc pin', '汽车配件电磁阀', '充电宝带蓝牙耳机',
     '蓝牙耳机 送收纳袋', '免费赠送蓝牙耳机', '设备配套电源适配器', '空压机配套电磁阀', '高压配电源适配器', '光纤宽带电源适配器', '自动送电源适配器', '工业灯带电源适配器', '橡胶履带电源适配器']) {
     assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
   }
@@ -646,7 +647,7 @@ async function main() {
   const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in'] };
   const DI_KEM = { han: ['液压机配', '液压机 送2个', '液压机带'], latin: ['Máy ép thuỷ lực, kèm 2', 'Máy ép thuỷ lực (kèm dây và', 'Máy ép thuỷ lực tặng 2 sợi', 'Hydraulic press with'] };
   const LOI_TA = { han: ['', ' 厂家直销', ' 新款'], latin: ['', ' hàng mới', ' Trung Quốc', ' loại tốt đóng thùng 25kg'] };
-  const TU_GHEP_HAN = ['汽车配件', '仪器附件', '设备配套', '自动送', '光纤宽带', '高压配', '免费赠送', '传送带']; // 配, 送, 带 nằm trong từ ghép, không phải "kèm"
+  const TU_GHEP_HAN = ['汽车配件', '仪器附件', '设备配套', '自动送', '光纤宽带', '高压配', '免费赠送', '传送带', '手表带', '运动鞋带']; // 配, 送, 带 nằm trong từ ghép, không phải "kèm"
   const dem = { am: [0, 0], duong: [0, 0], ghep: [0, 0] };
   for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
     for (const d of fs.readFileSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien', f), 'utf8').split('\n').filter(Boolean)) {
