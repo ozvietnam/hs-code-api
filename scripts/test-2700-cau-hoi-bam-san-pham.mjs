@@ -11,6 +11,7 @@ const require = createRequire(import.meta.url);
 console.error = () => {};
 console.warn = () => {};
 const H = require('../lib/hoi-theo-so-tay.js');
+const { batTachTruongKhaiHoi } = require('../lib/compliance-data.js');
 const { missingStructured } = require('../lib/declaration-fields');
 
 let pass = 0; let fail = 0;
@@ -59,7 +60,12 @@ for (const hs of ['39269099', '392690']) {
 }
 {
   const kq = chay('39269099', KHONG_VAT_LIEU);
-  check('ca ngược: mô tả KHÔNG nêu vật liệu ⇒ vẫn hỏi loại nhựa', coCau(kq, /loại nhựa/i), cauCua(kq));
+  if (batTachTruongKhaiHoi()) {
+    const coTruongKhai = (kq.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType');
+    check('ca ngược (tach-truong-khai ON): mô tả KHÔNG nêu vật liệu ⇒ chuyển polymerType sang truongKhaiThieu', !coCau(kq, /loại nhựa/i) && coTruongKhai, { cau: cauCua(kq), truongKhaiThieu: kq.hoiTheoSoTay?.truongKhaiThieu });
+  } else {
+    check('ca ngược: mô tả KHÔNG nêu vật liệu ⇒ vẫn hỏi loại nhựa', coCau(kq, /loại nhựa/i), cauCua(kq));
+  }
 }
 
 // 3) Động cơ DC 2,2 W (#2695 mục 2): không hỏi lại công suất, không hỏi số pha.
