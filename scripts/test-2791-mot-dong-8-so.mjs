@@ -186,7 +186,7 @@ console.log('2b. Kiểm cauHoiTuDieuKien');
     ['Đóng 12 chiếc một hộp', '', [], GIU],
     ['Thép mạ 10 micron', '', [], GIU],
     ['Nhóm hàng 8501: công suất đầu ra trên 750W', '', [], 'công suất đầu ra trên 750W'],
-    ['Lốp có phải loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30?', '', [], 'Lốp có phải loại dùng cho xe kéo, máy?'],
+    ['Lốp có phải loại dùng cho xe kéo, máy thuộc nhóm 84.29 hoặc 84.30?', '', [], 'Lốp có phải loại dùng cho xe kéo, máy ủi đất lưỡi thẳng, máy ủi đất lưỡi nghiêng, máy san đất, máy cạp đất, máy xúc, máy đào… hoặc các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công…?'],
     ['Hàng thuộc nhóm 2601 có hàm lượng mangan dưới 20\u0025', '', [], 'Hàng có hàm lượng mangan dưới 20\u0025'],
     ['Thuộc phần còn lại của phân nhóm 3212 sau khi loại các dòng chuyên biệt.', '', [], null],
     ['Hàng thuộc loại cụ thể “Từ đậu tương” của phân nhóm 1208.10.', '', [], null],
@@ -198,18 +198,42 @@ console.log('2b. Kiểm cauHoiTuDieuKien');
     ['Hàng chưa phủ lớp nhạy sáng.', 'Tấm bản in CTP phủ lớp nhạy sáng', [], GIU],
     ['Kích thước 1030 x 900 mm.', 'kích thước 1030 x 800 mm', [], GIU],
     ['Khối lượng máy không quá 20 kg.', 'Máy tăm nước có bình chứa và động cơ điện', [], GIU],
-    ['Hàng được đóng gói để bán lẻ với khối lượng tịnh không quá 1kg.', '', ['Hàng được đóng gói riêng để bán lẻ hay đóng trong bao/thùng lớn? Khối lượng tịnh của từng đơn vị đóng gói là bao nhiêu?'], null],
-    ['Hàng dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04.', '', [], null],
+    ['Hàng được đóng gói để bán lẻ với khối lượng tịnh không quá 1kg.', '', ['Hàng được đóng gói riêng để bán lẻ hay đóng trong bao/thùng lớn? Khối lượng tịnh của từng đơn vị đóng gói là bao nhiêu?'], GIU],
+    ['Hàng dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04.', '', [], 'Hàng dùng cho xe có động cơ chở 10 người trở lên hoặc xe có động cơ dùng để chở hàng.'],
     ['Hàng thuộc nhóm 3102 vì là phân khoáng hoặc phân hoá học chứa nitơ.', '', [], null],
     ['Hàng thuộc nhóm 2601: hàm lượng mangan dưới 20\u0025 tính theo trọng lượng khô.', '', [], 'hàm lượng mangan dưới 20\u0025 tính theo trọng lượng khô.'],
     ['Hàng là urê ở trong dung dịch nước, thuộc dòng cụ thể 31021000.', '', [], 'Hàng là urê ở trong dung dịch nước.'],
     ['Hồ sơ có đủ tiêu chí phân biệt 460192 với 460199.', '', [], null],
+    ['Hàng đã phủ lớp nhạy sáng', 'Tấm nhôm này không phải là loại đã phủ lớp nhạy sáng', [], GIU],
+    ['Hàng đã phủ lớp nhạy sáng', 'Tấm nhôm đã phủ lớp nhạy sáng hay chưa', [], GIU],
+    ['Cá không đông lạnh', 'Cá không xương đông lạnh', [], GIU],
+    ['Quạt không chạy điện', 'Quạt không cánh chạy điện', [], GIU],
+    ['Chất liệu khác với thép', 'Sản phẩm chất liệu thép', [], GIU],
+    ['hai đầu có đường kính khác nhau', 'ống hai đầu có đường kính bằng nhau', [], GIU],
+    ['nắp bằng nhựa, thân bằng thép', '', ['Nắp bằng thép, thân bằng nhựa phải không?'], GIU],
+    ['Chiều dài 50 mm', '', ['Chiều rộng là bao nhiêu mm, chiều dài có vượt quá mức chuẩn?'], GIU],
+    ['Khối lượng dưới 20 kg', '', ['Kích thước bao nhiêu mm và khối lượng tịnh?'], GIU],
+    ['Dung tích 500 ml', '', ['Dung tích là bao nhiêu?'], null],
+    ['Công suất động cơ không quá 37,5 W', '', ['Công suất của động cơ là bao nhiêu W?'], null],
+    ['Thuộc phân nhóm 8543-70', '', [], null],
+    ['Dùng cho máy thuộc nhóm 84.29 - 84.30', '', [], 'Dùng cho máy ủi đất lưỡi thẳng, máy ủi đất lưỡi nghiêng, máy san đất, máy cạp đất, máy xúc, máy đào… hoặc các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công…'],
+    ['Dùng cho xe thuộc nhóm 87.02 hoặc 87.03 hay 87.04', '', [], 'Dùng cho xe có động cơ chở 10 người trở lên hoặc ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người hoặc xe có động cơ dùng để chở hàng'],
+    ['Là phụ tùng của máy thuộc nhóm 84.29', '', [], 'Là phụ tùng của máy ủi đất lưỡi thẳng, máy ủi đất lưỡi nghiêng, máy san đất, máy cạp đất, máy xúc, máy đào…'],
+    ['Động cơ điện (nhóm 8501) công suất 1kW', '', [], 'Động cơ điện công suất 1kW'],
+    ['Hàng thuộc mã 3102 vì là phân khoáng chứa nitơ', '', [], null],
+    ['Máy in dòng 2020 tự động', '', [], GIU],
+    ['Hàng thuộc nhóm 2601 có hàm lượng mangan dưới 20 phần trăm', '', [], 'Hàng có hàm lượng mangan dưới 20 phần trăm'],
+    ['Hàng không chứa cồn.', '', ['Nhãn có xác nhận sản phẩm không chứa cồn, không có ga không?'], null],
+    ['Hàng không có ga.', '', ['Nhãn có xác nhận sản phẩm không chứa cồn, không có ga không?'], null],
+    ['Kích thước 1030 x 800 mm', 'tấm nhôm, kích thước 1030 x 800 mm', [], null],
+    ['Đóng 1200 chiếc một thùng', '', [], GIU],
+    ['Mã lực 1500', '', [], GIU],
     ['', 'Vỏ điện thoại', [], null],
   ]) {
     const kq = cauHoiTuDieuKien(dk, khach, daHoi);
     check(`cauHoiTuDieuKien: "${dk.slice(0, 60)}" → ${mong === null ? 'không hỏi' : mong === GIU ? 'vẫn hỏi' : 'hỏi, bỏ số nhóm'}`, kq === (mong === GIU ? dk : mong), kq);
   }
-  for (const w of ['thuộc nhóm 84.29 hoặc ', 'nhóm 8429, ', 'phủ lớp ', 'không phủ lớp, ', ' ']) {
+  for (const w of ['thuộc nhóm 84.29 hoặc ', 'nhóm 8429, ', 'phủ lớp ', 'không phủ lớp, ', '(nhóm 8501 ', 'máy thuộc nhóm 84.29 ', ' ']) {
     const t0 = Date.now(); cauHoiTuDieuKien(w.repeat(40000), w.repeat(40000), [w.repeat(40000)]);
     check(`cauHoiTuDieuKien: chuỗi lặp 40.000 lần "${w}" dưới 2 giây`, Date.now() - t0 < 2000);
   }
