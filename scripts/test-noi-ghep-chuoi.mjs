@@ -72,7 +72,7 @@ kiem('đầu vào rỗng hoặc câu hỏng không ném lỗi', N.docTraLoi(null
   const khoaHoa = (c, giaTri) => N.duKienTuTraLoiCoKhoa(c, N.docTraLoiCoKhoa([{ factKey: c.khoa, giaTri, chu: 'khách chọn dòng này' }]).get(c.khoa)).giaTri;
   const dsCha = [];
   for (let c = 1; c <= 97; c += 1) for (let n = 1; n <= 99; n += 1) dsCha.push(`bieu:${String(c).padStart(2, '0')}${String(n).padStart(2, '0')}`);
-  let soLc = 0; const truot = [];
+  let soLc = 0; const truot = []; const nhamNhanCu = [];
   while (dsCha.length) {
     const cha = dsCha.pop();
     if (chu(cha) == null) continue;
@@ -83,16 +83,25 @@ kiem('đầu vào rỗng hoặc câu hỏng không ném lỗi', N.docTraLoi(null
     for (const o of c.luaChon) {
       soLc += 1;
       if (N.docTraLoi(c, o.labelVi)?.giaTri !== o.value || khoaHoa(c, o.labelVi) !== o.value || khoaHoa(c, o.labelVi.slice(0, 300)) !== o.value) truot.push(o.value);
+      const cu = khoaHoa(c, chu(o.value).slice(0, 90)); // nhãn đời cũ: còn gạch đầu dòng, cắt ở 90 ký tự
+      if (cu !== o.value && cu !== 'KHONG_RO') nhamNhanCu.push(`${o.value} thành ${cu}`);
     }
   }
   kiem('khách gửi lại đúng nhãn của mọi nhánh biểu thuế (chữ tự do, có khoá, có khoá bị cắt ở 300 ký tự) đều đọc ra đúng nhánh đó', soLc > 15000 && truot.length === 0, `${truot.length} trượt trên ${soLc}: ${truot.slice(0, 5)}`);
+  kiem('CA NGƯỢC: bên gọi gửi lại nhãn đời cũ (gạch đầu dòng, cắt 90 ký tự) thì đúng nhánh hoặc không rõ, không nhảy sang nhánh anh em', nhamNhanCu.length === 0, nhamNhanCu.slice(0, 5).join('; '));
   const c2601 = cauBieu('bieu:2601');
   kiem('nhãn dài chứa nhãn anh em thì nhãn dài thắng, kể cả khi nằm trong câu nói', c2601.luaChon.every((o) => N.docTraLoi(c2601, `hàng này là ${o.labelVi.toLowerCase()} ạ`)?.giaTri === o.value));
   const c4 = cau4So(['4202', '8535', '8536']);
   kiem('nhãn nhóm 4 số trên 300 ký tự (42.02) gửi lại có khoá vẫn khớp', nhanCua(c4, 'bieu:4202').length > 300 && khoaHoa(c4, nhanCua(c4, 'bieu:4202')) === 'bieu:4202');
   kiem('CA NGƯỢC: nhãn bị cắt tới mức khớp hai nhánh (85.35 và 85.36 trùng 90 ký tự đầu) thì không đoán', khoaHoa(c4, nhanCua(c4, 'bieu:8535').slice(0, 90)) === 'KHONG_RO');
   const cVan = { khoa: 'v', luaChon: [{ value: 'A', labelVi: 'Phosphat' }, { value: 'B', labelVi: 'Van giảm áp' }] };
-  kiem('CA NGƯỢC: nhãn nằm lọt giữa một từ khác hoặc đứng sau chữ phủ định thì không đọc', N.docTraLoi(cVan, 'polyphosphat') === null && N.docTraLoi(cVan, 'không phải van giảm áp') === null && N.docTraLoi(cVan, 'loại trừ van giảm áp') === null && N.docTraLoi(cVan, 'là van giảm áp')?.giaTri === 'B');
+  const doc = (c, t) => N.docTraLoi(c, t)?.giaTri ?? null;
+  const cDang = { khoa: 'd', luaChon: [{ value: 'A', labelVi: 'Dạng cuộn' }, { value: 'B', labelVi: 'Dạng tấm' }] };
+  const phuDinh = ['polyphosphat', 'không phải van giảm áp', 'không phải là van giảm áp', 'không phải loại van giảm áp', 'chưa phải van giảm áp', 'ngoài van giảm áp', 'không có van giảm áp', 'không thuộc van giảm áp',
+    'khác với van giảm áp', 'loại trừ van giảm áp', 'van giảm áp thì không phải', 'van giảm áp?', 'em chưa chắc, chắc là van giảm áp'].filter((t) => doc(cVan, t) !== null)
+    .concat(['dạng cuộn hoặc gì đó', 'dạng cuộn hay dạng tấm', 'dạng cuộn/tấm'].filter((t) => doc(cDang, t) !== null));
+  kiem('CA NGƯỢC: nhãn nằm lọt giữa một từ khác, bị phủ định hoặc khách còn phân vân thì không đọc', phuDinh.length === 0, phuDinh.join('; '));
+  kiem('chữ "không" thuộc về món hàng hay về lựa chọn kia thì vẫn đọc được', doc(cVan, 'là van giảm áp') === 'B' && doc(cDang, 'thép không gỉ dạng cuộn') === 'A' && doc(cDang, 'dạng tấm chứ không phải dạng cuộn') === 'B' && doc(cDang, 'hàng dạng cuộn ạ') === 'A');
 }
 {
   const t0 = Date.now();
