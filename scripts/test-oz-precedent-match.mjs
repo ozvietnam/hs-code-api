@@ -53,7 +53,8 @@ check('HS_OZ_MATCH=legacy còn chạy (đối chứng)', legacy.length > 0);
   for (const [ten, cu, mong] of [
     [['Quặng sắt'], 'Bộ hơi động cơ xe máy', false], [['Túi màng nhựa đa lớp Grainpak'], 'Máy hút chân không đóng gói thực phẩm', false], [['Bếp từ đơn 2000W'], 'Nồi inox 3 đáy dùng cho bếp từ', false],
     [['Túi màng nhựa đa lớp Grainpak'], 'Túi giấy kraft đóng gói bảo quản', true], [['Tấm bảo vệ gầm xe'], 'Tấm ốp gầm nhôm cho xe', true], [['铁矿石', 'Quặng sắt'], 'Quặng sắt chưa nung kết', true],
-    [['Đèn chùm LED gắn trần'], 'Bóng đèn LED chiếu sáng 12W', true], [[null, ''], 'Bộ hơi động cơ xe máy', false],
+    [['Đèn chùm LED gắn trần'], 'Bóng đèn LED chiếu sáng 12W', true], [[null, ''], 'Bộ hơi động cơ xe máy', false], [['kinh cuong luc dien thoai'], 'Kính cường lực điện thoại', true],
+    [['quang sat'], 'Bộ hơi động cơ xe máy', false],
   ]) check(`cùng món hàng: "${ten.filter(Boolean).join(' / ')}" với "${cu}" → ${mong}`, cungMonHang(ten, cu) === mong);
   // Phương án "tiền lệ Oz" khác nhóm: tờ khai khớp từ 75, dẫn đầu, từ 3 lần khai. Đo trên tên hàng công khai của thông báo phân loại và trên tờ khai giữ riêng.
   const dan = async (t, loc) => { const m = new Map(); for (const o of await top(t.split(/[,;:(–-]/)[0])) if (o.matchCoverage >= 75 && (!loc || cungMonHang([t], o.tenHang))) m.set(nz(o.hsCode), (m.get(nz(o.hsCode)) || 0) + (o.ozCount || 1)); return m; };
@@ -62,13 +63,17 @@ check('HS_OZ_MATCH=legacy còn chạy (đối chứng)', legacy.length > 0);
   const lac = [0, 0]; for (const [t, h] of ds) for (const loc of [0, 1]) if (nhat(await dan(t, loc), h)) lac[loc] += 1;
   check(`${ds.length} tên hàng công khai: phương án khác nhóm từ tờ khai cũ ${lac[0]} → ${lac[1]}`, ds.length > 900 && lac[1] < lac[0] * 0.6, JSON.stringify(lac));
   process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
-  const giu = doc('oz-gold-final.jsonl').trim().split('\n').map((l) => JSON.parse(l)).filter((g) => g.tenHang && isHeldOut(g)); const kq = [{ dung: 0, sai: 0 }, { dung: 0, sai: 0 }];
-  for (const g of giu) {
-    const it = (await top(g.tenHang)).map((o) => ({ hs: nz(o.hsCode), name: o.tenHang, oz: o.ozCount, cov: o.matchCoverage }));
-    for (const loc of [0, 1]) { const l = tienLeOzDanDau(it.filter((o) => !loc || cungMonHang([g.tenHang], o.name))); if (l) kq[loc][nz(g.hsCode).startsWith(l.nhom) ? 'dung' : 'sai'] += 1; }
+  // Nhóm dẫn đầu để gắn cờ soát: tỷ trọng tính trên mọi tờ khai khớp rồi mới đòi cùng món, nên không được sinh cờ mà cách cũ không có
+  // (lọc trước rồi tính tỷ trọng thì "Miến Hàn Quốc" bị gắn cờ theo 26 tờ khai đinh hàn).
+  const giu = doc('oz-gold-final.jsonl').trim().split('\n').map((l) => JSON.parse(l)).filter((g) => g.tenHang && isHeldOut(g)).map((g) => [g.tenHang, nz(g.hsCode)]); const kq = [{ dung: 0, sai: 0 }, { dung: 0, sai: 0 }]; const coMoi = [];
+  for (const [t, hs] of [...giu, ...ds.map(([x]) => [x.split(/[,;:(–-]/)[0], null]), ['MIẾN HÀN QUỐC', null], ['Nhựa epoxit', null], ['Van hút chân không', null], ['Dầu Maca', null]]) {
+    const it = (await top(t)).map((o) => ({ hs: nz(o.hsCode), name: o.tenHang, oz: o.ozCount, cov: o.matchCoverage }));
+    const dau = [tienLeOzDanDau(it), tienLeOzDanDau(it, (o) => cungMonHang([t], o.name))]; if (dau[1] && dau[1].nhom !== dau[0]?.nhom) coMoi.push(t);
+    if (hs) dau.forEach((l, i) => { if (l) kq[i][hs.startsWith(l.nhom) ? 'dung' : 'sai'] += 1; });
   }
   delete process.env.HS_EVAL_EXCLUDE_HOLDOUT;
-  check(`${giu.length} tờ khai giữ riêng: nhóm dẫn đầu đúng ${kq[0].dung} → ${kq[1].dung}, sai ${kq[0].sai} → ${kq[1].sai}`, giu.length > 800 && kq[1].dung >= kq[0].dung && kq[1].sai < kq[0].sai, JSON.stringify(kq));
+  check(`${giu.length} tờ khai giữ riêng: nhóm dẫn đầu đúng ${kq[0].dung} → ${kq[1].dung}, sai ${kq[0].sai} → ${kq[1].sai}`, giu.length > 800 && kq[1].dung >= kq[0].dung - 3 && kq[1].sai < kq[0].sai - 5, JSON.stringify(kq));
+  check('không sinh cờ soát mà cách cũ không có', coMoi.length === 0, coMoi.slice(0, 5).join(' | '));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
