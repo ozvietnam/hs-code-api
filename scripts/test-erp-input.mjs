@@ -55,6 +55,15 @@ async function suggest(description) {
 // 1. Kiểm cấp 8 số
 const s1 = checkSubheading('22021020', 'nước ngọt có ga vị cola đóng chai thủy tinh');
 check('subheading: nước tăng lực không có dấu hiệu → cờ', s1.ok === false && s1.alternative === '22021030', JSON.stringify(s1));
+// Máy thật 23/12/2026: giày chạy bộ bị chọn dòng giày đấu vật, lời cảnh báo lại chỉ sang dòng giày gắn đinh vì trùng chữ rời "đế".
+const sGiay = checkSubheading('64041120', 'Giày chạy bộ nam mũ vải dệt polyester đế ngoài cao su size 42');
+check('subheading: giày chạy bộ ở dòng đấu vật → cờ, chỉ sang "Loại khác" 64041190', sGiay.ok === false && sGiay.alternative === '64041190', JSON.stringify(sGiay));
+check('subheading: mô tả gọi đủ tên một vế của dòng anh em → chỉ đúng dòng đó', checkSubheading('64041120', 'Dép thể thao có gắn đinh, mũ vải').alternative === '64041110');
+{
+  const t0 = Date.now();
+  checkSubheading('64041120', 'giày đế '.repeat(40000));
+  check('subheading: mô tả 80.000 từ lặp dưới 2 giây', Date.now() - t0 < 2000, String(Date.now() - t0));
+}
 check('subheading: có chữ "tăng lực" → qua', checkSubheading('22021020', 'Nước tăng lực Red Bull lon 250ml').ok);
 // Dòng có điều kiện số trong sổ tay: ký hiệu ren M8x30 là đường kính → không cảnh báo "đòi đường kính, thân" (prod 25/10/2026);
 // M20 trái ngưỡng ≤ 16 mm → vẫn cảnh báo, nêu đúng số và chỉ dòng .90. Chỉ khi công tắc sổ tay HS_SO_TAY bật (Dockerfile: full);
