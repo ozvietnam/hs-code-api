@@ -265,7 +265,7 @@ async function handleBatch(req, res, body, started) {
       return ganHoiDapPhanVai(result, { kenh: 'suggest' });
     } catch (err) {
       captureError(err, { endpoint: 'suggest/batch', itemId: item.id, description: item.description.slice(0, 80) });
-      return { id: item.id, error: err.message, suggestions: [], ms: Date.now() - itemStart };
+      return { id: item.id, error: 'SUGGEST_FAILED', suggestions: [], ms: Date.now() - itemStart }; // lời lỗi thô đã ghi ở captureError
     }
   }));
 

@@ -111,6 +111,9 @@ check('giữ chữ mô tả hàng có nhãn hiệu trùng tên mô hình', loc.r
 check('engine hỏng: còn đúng mã lỗi', JSON.stringify(loc.engine) === '{"error":"LLM_FAILED"}', loc.engine);
 check('engine chạy êm: bỏ cả khối', !('engine' in boNoiBo({ engine: { provider: 'gemini', tier: 'standard', ms: 3 } })));
 check('llmError còn mã, bỏ lời nhà cung cấp', JSON.stringify(loc.llmError) === '{"code":"LLM_TIMEOUT"}', loc.llmError);
+const nguy = 'HTTP 502 from http://10.0.0.9:1/v1: 9router upstream sk-test-1';
+check('mã lỗi mang tên hãng, lời lỗi thô thành LLM_FAILED; retryable giữ cho Cổng', JSON.stringify(boNoiBo({ llmError: { code: 'GEMINI_ERROR', message: 'x', retryable: true }, engine: { error: nguy } })) === '{"llmError":{"code":"LLM_FAILED","retryable":true},"engine":{"error":"LLM_FAILED"}}');
+check('error, detail mang địa chỉ hoặc khoá: thay bằng câu chung, vẫn còn trường', ['error', 'detail'].every((k) => /^Dịch vụ AI đang lỗi/.test(boNoiBo({ [k]: nguy })[k])) && boNoiBo({ error: 'Invalid JSON body' }).error === 'Invalid JSON body');
 check('usage và ngày giữ nguyên', loc.usage === goc.usage && JSON.stringify(loc.ngay) === JSON.stringify(goc.ngay));
 check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(loc)) === '["results","engine","dossier","llmError","usage","ngay"]'
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
@@ -120,6 +123,8 @@ for (const [vao, ra] of [
   ['Khớp (data/so-tay/6404.json), xem thêm', 'Khớp (Sổ tay chú giải HS 2022), xem thêm'],
   ['lib/soat-luat-re.js#nghiBoMachKhai8542', 'Dữ liệu OZ'],
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],
+  ['Sách Node.js runtime, đĩa chứa file.csv và cau-hinh.json', 'Sách Node.js runtime, đĩa chứa file.csv và cau-hinh.json'],
+  ['scripts/abc.mjs#1', 'Dữ liệu OZ'],
 ]) check(`tên nguồn đọc được: ${vao}`, boNoiBo(vao) === ra, boNoiBo(vao));
 {
   const t0 = Date.now(); boNoiBo('a.js#'.repeat(40000)); boNoiBo('x.json '.repeat(40000)); boNoiBo('data/'.repeat(40000) + '.js');
