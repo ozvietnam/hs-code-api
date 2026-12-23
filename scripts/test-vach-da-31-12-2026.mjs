@@ -4,13 +4,14 @@ import './test-isolate-data.mjs';
  * Cổng kiểm vách đá chuyển giao 31/12/2026 → 01/01/2027 (+07:00) — Chặng Đ3.
  *
  * Bảo vệ ranh giới 00:00:00+07:00 (tức 17:00:00Z ngày 31/12/2026 — UTC vẫn là năm 2026!)
- * xuyên suốt 6 tầng sản phẩm:
+ * xuyên suốt 7 tầng sản phẩm:
  *   1) Giảm GTGT 174/2025/NĐ-CP (lib/vat-reduction.js): 8/10, 5/8/10, 10/8 loại trừ, quét 11.871 dòng
  *   2) MFN tạm thời 43/2026/NQ-CP (lib/thue-tam-thoi.js): toàn bộ 18 mã xăng dầu với Date, ISO string, epoch ms
  *   3) Xuyên lib/tax-mapper.js & lib/fta.js: chứng minh vá lỗi rò tham số `now` + đảo trạng thái higherThanMfn
  *   4) Khiên đệm biên (lib/cache-ttl-vn.js): kẹp max-age/SWR và no-store sát giao thừa VN
  *   5) Độ mới dữ liệu (lib/data-freshness.js): vatReduction & mfnTemporaryFuel chuyển EXPIRING → EXPIRED
  *   6) Tương thích Móng v2 S4 & S6 (trong-so-rui-ro.js, goi-bao-ve-to-khai.js) dưới đồng hồ giả lập
+ *   7) Sổ văn bản & bảng mã theo văn bản (lib/plhq-registry.js): trọn ngày 31/12 còn hiệu lực, lật đúng 0 giờ Việt Nam
  *
  * Thuần tất định, ngoại tuyến: 0 LLM, 0 mạng, 0 dữ liệu khách hàng thật.
  */
@@ -694,6 +695,53 @@ const mfnNenXangSo = Number(recXang?.mfn);
       truoc: s6NgoaiTruoc.hoSoKtstq?.thueTaiNgayKhai,
       sau: s6NgoaiSau.hoSoKtstq?.thueTaiNgayKhai,
     },
+  );
+}
+
+// ── Tầng 7: Sổ văn bản & bảng mã theo văn bản (lib/plhq-registry.js) ───────────────────────────────
+// Sổ và bảng mã so ngày theo lịch Việt Nam. Văn bản "áp dụng đến hết 31/12/2026" còn hiệu lực trọn ngày đó: sổ không được báo hết sớm một ngày,
+// bảng mã không được bỏ dòng cấm nhập / giấy phép sớm một ngày, và cả hai không được lật trễ 7 giờ theo ngày UTC.
+{
+  const { lookup, hsListings } = require('../lib/plhq-registry');
+  const { VAN_BAN_THUE_GTGT } = require('../lib/legal-basis');
+  const ndGiam = VAN_BAN_THUE_GTGT.nghiDinhGiamGtgt.soHieu;
+  const soTruoc = await withFakeNow(T_TRUOC, () => lookup(ndGiam)?.tinhTrang);
+  const soSau = await withFakeNow(T_SAU, () => lookup(ndGiam)?.tinhTrang);
+  check(
+    `Tầng 7: sổ văn bản báo ${ndGiam} còn hiệu lực tại 16:59:59Z (23:59:59 ngày 31/12 giờ Việt Nam), hết hiệu lực đúng 17:00:00Z`,
+    soTruoc === 'CON_HIEU_LUC' && soSau === 'HET_HIEU_LUC',
+    { soTruoc, soSau },
+  );
+
+  // Với 08/2023/TT-BCT chỉ ghim trọn ngày 31/12: sổ ghi ngày hết ở cấp văn bản, chưa tách theo phụ lục, nên trạng thái từ 01/01/2027 không ghim ở đây.
+  const conApDung = (hs, soHieu, tuyChon) => hsListings(hs, tuyChon).find((l) => l.soHieu === soHieu)?.active;
+  for (const [hs, soHieu, ghimSau] of [['36010000', '173/2018/TT-BQP', true], ['24031911', '08/2023/TT-BCT', false], ['84433119', '11/2018/TT-BTTTT', true]]) {
+    const theoNgay = ['2026-12-30', '2026-12-31', '2027-01-01'].map((asOf) => conApDung(hs, soHieu, { asOf }));
+    const dongHoTruoc = await withFakeNow(T_TRUOC, () => conApDung(hs, soHieu));
+    const dongHoSau = await withFakeNow(T_SAU, () => conApDung(hs, soHieu));
+    check(
+      `Tầng 7 (${hs} — bảng mã của ${soHieu}): dòng bảng còn áp dụng trọn ngày 31/12/2026${ghimSau ? ', hết từ 01/01/2027' : ''} (theo asOf và theo đồng hồ giả 16:59:59Z${ghimSau ? ' vs 17:00:00Z' : ''})`,
+      theoNgay[0] === true && theoNgay[1] === true && dongHoTruoc === true && (!ghimSau || (theoNgay[2] === false && dongHoSau === false)),
+      { theoNgay, dongHoTruoc, dongHoSau },
+    );
+  }
+
+  // Dòng có mức đứng đầu "*" (không chịu thuế): không có mức bằng số để so trước và sau mốc nên S4 không gắn cờ chuyển tiếp, không ra câu "VAT mức ?".
+  const s4Sao = await withFakeNow(T_TRUOC, () =>
+    tinhTrongSoRuiRo({
+      maChinh: '10011900',
+      xuatXu: 'CN',
+      thongTinHang: { tenHang: 'Lúa mì mẫu thử tổng hợp không dữ liệu khách', moTa: 'Ngũ cốc' },
+    }),
+  );
+  check(
+    'Tầng 7 (S4 — 10011900, dòng "*/5/8/10"): không gắn cờ CHUYEN_TIEP_HIEU_LUC_THUE, lời khuyên không có câu "VAT mức ?"',
+    taxData['10011900']?.vat === '*/5/8/10' &&
+      s4Sao.lop1Thue?.vat?.rate === '*' &&
+      s4Sao.lop1Thue?.nhayCamChuyenTiep?.coNhayCam === false &&
+      !s4Sao.coRuiRo.includes(CO_RUI_RO.CHUYEN_TIEP_HIEU_LUC_THUE) &&
+      !JSON.stringify(s4Sao).includes('VAT mức ?'),
+    { vat: s4Sao.lop1Thue?.vat, coRuiRo: s4Sao.coRuiRo, loiKhuyen: s4Sao.loiKhuyenNghiepVu },
   );
 }
 
