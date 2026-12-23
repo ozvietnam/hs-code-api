@@ -112,12 +112,13 @@ Khối này **chỉ để giải thích và đo**. Nó không phải mã đã ch
 
 ### 5.2. Tách trường khai TT 39 khỏi câu hỏi chặn mã & vết tự trả lời dòng 8 số (#3221)
 
-Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bật các cờ mặc định tắt tương ứng:
+Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Toàn bộ 3 cơ chế được gộp dưới một công tắc chế độ mặc định tắt `HS_CHE_DO_GIAM_HOI_THUA` (`on` bật cả 3; hoặc bật bậc thang từng phần ngăn bởi dấu phẩy):
 
-| Cờ | Trường / hành vi | Bên nhận đọc thế nào |
+| Chế độ (`HS_CHE_DO_GIAM_HOI_THUA`) | Trường / hành vi | Bên nhận đọc thế nào |
 |---|---|---|
-| `HS_TACH_TRUONG_KHAI_HOI` | Câu `TRUONG_KHAI` (`canCu: 'truong-khai-nhom'`, `batBuoc: false`) không đi vào `nextAction.questions[]` và không giữ `status: 'NEED_FACTS'`; vẫn giữ trong `missingStructured[]` và ghi bản tóm tắt ở `hoiTheoSoTay.truongKhaiThieu[]`. Khuôn bộ phận máy đã có sẵn ở tầng dữ liệu `data/heading-declaration-fields.json` (`#3261`). Khi `0` câu phân loại và `0` câu LLM chưa giải còn lại, `lib/engine-loop.js` kiểm đủ 6 cổng an toàn (`taxData` và `!coChan`, `soTay.outcome`, `!tienLeChacChanKhac`, `!biCamTrade`, `checkPolarity` và `checkSubheading`, `!kiemTruocChot`) rồi mới nâng lên `status: 'REVIEW'`, `nextAction.type: 'USER_CONFIRM'`, `missing: []`. | Vẫn coi `REVIEW` là `DE_XUAT` (mục 1), không coi là `MA_DA_CHOT`; đọc `missingStructured[]` / `hoiTheoSoTay.truongKhaiThieu[]` khi soạn tờ khai ECUS. |
-| `HS_TU_TRA_LOI_DONG8` | Khi máy tự trả lời câu `DONG_8` từ trích nguyên văn hồ sơ gốc đối chiếu điều kiện dòng biểu thuế và các nhánh máy cùng nhóm, lưu vết ở `soTay.chotDong.cauTuTraLoi[]` và `hoiTheoSoTay.cauTuTraLoi[]`: `{ khoa, dong, traLoi: 'Có' | 'Không', bangChung, nguon, trich }` (dòng 8 số dùng khoá `laDong:<ma>`, nút 7 số dùng `la_<ma>`). | Hiển thị kiểm toán căn cứ đã tự trả lời; không suy từ `tacDongThue.chenh = 0`. |
+| `loc-unknowns` | Lọc tất định `r1.verify.unknowns` trước `earlyExitHoi` khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI. | Không đổi cấu trúc JSON phản hồi. |
+| `tach-truong-khai` | Câu `TRUONG_KHAI` (`canCu: 'truong-khai-nhom'`, `batBuoc: false`) không đi vào `nextAction.questions[]` và không giữ `status: 'NEED_FACTS'`; vẫn giữ trong `missingStructured[]` và ghi bản tóm tắt ở `hoiTheoSoTay.truongKhaiThieu[]`. Khuôn bộ phận máy đã có sẵn ở tầng dữ liệu `data/heading-declaration-fields.json` (`#3261`). Khi `0` câu phân loại và `0` câu LLM chưa giải còn lại, `lib/engine-loop.js` kiểm đủ 6 cổng an toàn (`taxData` và `!coChan`, `soTay.outcome`, `!tienLeChacChanKhac`, `!biCamTrade`, `checkPolarity` và `checkSubheading`, `!kiemTruocChot`) rồi mới nâng lên `status: 'REVIEW'`, `nextAction.type: 'USER_CONFIRM'`, `missing: []`. | Vẫn coi `REVIEW` là `DE_XUAT` (mục 1), không coi là `MA_DA_CHOT`; đọc `missingStructured[]` / `hoiTheoSoTay.truongKhaiThieu[]` khi soạn tờ khai ECUS. |
+| `tu-tra-loi-dong8` | Khi máy tự trả lời câu `DONG_8` từ trích nguyên văn hồ sơ gốc đối chiếu điều kiện dòng biểu thuế và các nhánh máy cùng nhóm, lưu vết ở `soTay.chotDong.cauTuTraLoi[]` và `hoiTheoSoTay.cauTuTraLoi[]`: `{ khoa, dong, traLoi: 'Có' | 'Không', bangChung, nguon, trich }` (dòng 8 số dùng khoá `laDong:<ma>`, nút 7 số dùng `la_<ma>`). | Hiển thị kiểm toán căn cứ đã tự trả lời; không suy từ `tacDongThue.chenh = 0`. |
 
 ## 6. Bên tiêu thụ hiện đọc thế nào (06/12/2026)
 

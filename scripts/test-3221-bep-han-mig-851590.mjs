@@ -3,10 +3,8 @@
  * Kiểm thử #3221 (cơ chế chung: lọc unknowns trước earlyExitHoi, tự trả lời DONG_8 từ đối chiếu
  * nguyên văn nhánh máy cùng nhóm, tách trường khai bộ phận máy và nâng REVIEW trong engine-loop).
  * Lưu ý phạm vi: bo mạch nhúng RK3566 / 8534 tách sang #3222.
- * Ba cờ mặc định TẮT (L1 / L3 + ADR-0005):
- *   - HS_LOC_UNKNOWNS_EARLY_HOI (3a)
- *   - HS_TU_TRA_LOI_DONG8       (3b)
- *   - HS_TACH_TRUONG_KHAI_HOI   (3c)
+ * Một công tắc chế độ mặc định TẮT (L1 / L3 + ADR-0005), giữ nguyên 113 cờ (gỡ bù HS_BUOC_0_CHO_PHEP_GLM):
+ *   - HS_CHE_DO_GIAM_HOI_THUA = loc-unknowns (3a) | tu-tra-loi-dong8 (3b) | tach-truong-khai (3c) | on (cả 3)
  *
  * Thuần tất định, 0 LLM thật, 0 mạng, 0 dữ liệu riêng tư, 0 ký tự phần trăm ASCII.
  */
@@ -37,7 +35,7 @@ const { kiemBatBienTrangThai } = require('../lib/bang-trang-thai-phan-loai.js');
 const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
 const { bangChungNguyenVan, locUnknownsEarlyHoi } = require('../lib/loc-unknowns-early-hoi.js');
 
-const ALL_NEW_FLAGS = ['HS_LOC_UNKNOWNS_EARLY_HOI', 'HS_TU_TRA_LOI_DONG8', 'HS_TACH_TRUONG_KHAI_HOI'];
+const ALL_NEW_FLAGS = ['HS_CHE_DO_GIAM_HOI_THUA'];
 const PROD_BASE_ENV = {
   HS_SO_TAY: 'full',
   HS_HOI_THEO_SO_TAY: 'on',
@@ -45,9 +43,7 @@ const PROD_BASE_ENV = {
   HS_CHOT_SOM_CO_KIEM: 'on',
 };
 const ALL_ON = {
-  HS_LOC_UNKNOWNS_EARLY_HOI: 'on',
-  HS_TU_TRA_LOI_DONG8: 'on',
-  HS_TACH_TRUONG_KHAI_HOI: 'on',
+  HS_CHE_DO_GIAM_HOI_THUA: 'on',
 };
 
 let passed = 0;
@@ -182,7 +178,7 @@ await checkAsync('A1. Mặc định cả 3 cờ đều TẮT', async () => {
 await checkAsync('A2. Cờ TẮT (trống vs off) cho sha256 trùng khít trên bép hàn', async () => {
   const unset = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, {});
   const off = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, {
-    HS_LOC_UNKNOWNS_EARLY_HOI: 'off', HS_TU_TRA_LOI_DONG8: 'off', HS_TACH_TRUONG_KHAI_HOI: 'off',
+    HS_CHE_DO_GIAM_HOI_THUA: 'off',
   });
   assert.equal(unset.out.status, 'NEED_FACTS');
   assert.equal(unset.out.results[0].hs, '851590');
@@ -191,7 +187,12 @@ await checkAsync('A2. Cờ TẮT (trống vs off) cho sha256 trùng khít trên 
 });
 
 // ── B. Kiểm từng cờ độc lập ──
-await checkAsync('B1. Chỉ bật 3a (HS_LOC_UNKNOWNS_EARLY_HOI): lọc unknown thừa, leo R2', async () => {
+await checkAsync('B1. Chỉ bật 3a (HS_CHE_DO_GIAM_HOI_THUA=loc-unknowns): lọc unknown thừa, leo R2, 2 cơ chế kia vẫn tắt', async () => {
+  await voiCo({ HS_CHE_DO_GIAM_HOI_THUA: 'loc-unknowns' }, () => {
+    assert.equal(engine.batLocUnknownsEarlyHoi(), true);
+    assert.equal(soTayGates.batTuTraLoiDong8(), false);
+    assert.equal(compliance.batTachTruongKhaiHoi(), false);
+  });
   const loc = locUnknownsEarlyHoi({
     r1: { ...MIG_DC_R1, verify: { ...MIG_DC_R1.verify, unknowns: ['Máy hàn MIG thuộc mã nào, có chuyên dùng riêng cho máy hàn thuộc 85.15 không?'] } },
     groundedText: MIG_DC_TEXT,
@@ -202,13 +203,16 @@ await checkAsync('B1. Chỉ bật 3a (HS_LOC_UNKNOWNS_EARLY_HOI): lọc unknown 
   assert.equal(loc.daBo[0].lyDo, 'DA_CO_MAY_DICH_2B');
   assert.equal(bangChungNguyenVan(loc.daBo[0].bangChung, MIG_DC_TEXT), true);
 
-  const res = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, { HS_LOC_UNKNOWNS_EARLY_HOI: 'on' });
+  const res = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, { HS_CHE_DO_GIAM_HOI_THUA: 'loc-unknowns' });
   assert.equal(res.r2Calls, 1);
   assert.ok((res.out.engine?.gates || []).some((g) => g.locUnknownsEarlyHoi === true));
 });
 
-await checkAsync('B2. Chỉ bật 3b (HS_TU_TRA_LOI_DONG8): cơ chế chung chạy trên hàn điểm / MIG một chiều / TIG một chiều / hàn sóng, khoá laDong:<8>', async () => {
-  await voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
+await checkAsync('B2. Chỉ bật 3b (HS_CHE_DO_GIAM_HOI_THUA=tu-tra-loi-dong8): cơ chế chung chạy trên hàn điểm / MIG một chiều / TIG một chiều / hàn sóng, khoá laDong:<8>', async () => {
+  await voiCo({ HS_CHE_DO_GIAM_HOI_THUA: 'tu-tra-loi-dong8' }, () => {
+    assert.equal(engine.batLocUnknownsEarlyHoi(), false);
+    assert.equal(soTayGates.batTuTraLoiDong8(), true);
+    assert.equal(compliance.batTachTruongKhaiHoi(), false);
     for (const txt of [
       'Bép hàn dùng cho máy hàn điểm',
       'Bép hàn dùng cho máy hàn MIG một chiều',
@@ -240,22 +244,11 @@ await checkAsync('B2. Chỉ bật 3b (HS_TU_TRA_LOI_DONG8): cơ chế chung ch�
   });
 });
 
-await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): đồng bộ nền bộ phận #3261, giữ ca ngược 84195091 và tách TRUONG_KHAI khỏi nextAction.questions', async () => {
-  const { classifyStatus } = require('../lib/classify-guards.js');
-  await voiCo({}, () => {
-    const partSpecOff = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
-    assert.equal(partSpecOff?.source, 'heading');
-    assert.equal(partSpecOff.required.some((f) => ['power', 'voltage', 'machineFunction'].includes(f.key)), false);
-    const csOff = classifyStatus({
-      results: [{ hs: '851590', confidence: 70 }],
-      headings: ['8515'],
-      missing: ['Cần làm rõ điều kiện phân loại'],
-      missingStructured: [{ key: 'modelNumber', labelVi: 'Model', questionVi: 'Model của hàng?' }],
-    });
-    assert.equal(csOff.status, 'NEED_FACTS');
-    assert.equal(csOff.nextAction.questions[0].attribute, 'modelNumber');
-  });
-  await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
+await checkAsync('B3. Chỉ bật 3c (HS_CHE_DO_GIAM_HOI_THUA=tach-truong-khai): đồng bộ nền bộ phận #3261, giữ ca ngược 84195091 và tách TRUONG_KHAI (giữ nguyên lib/classify-guards.js)', async () => {
+  await voiCo({ HS_CHE_DO_GIAM_HOI_THUA: 'tach-truong-khai', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
+    assert.equal(engine.batLocUnknownsEarlyHoi(), false);
+    assert.equal(soTayGates.batTuTraLoiDong8(), false);
+    assert.equal(compliance.batTachTruongKhaiHoi(), true);
     const partSpec = compliance.getDeclarationFieldSpec('85159090', { rawCode: '85159090' });
     assert.ok(partSpec && partSpec.required.length > 0);
     assert.equal(partSpec.source, 'heading');
@@ -271,18 +264,9 @@ await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): đồng bộ n�
     assert.ok(machSpec.required.some((f) => f.key === 'voltage'));
     assert.ok(machSpec.required.some((f) => f.key === 'machineFunction'));
 
-    // Ca ngược #3261: 84195091 ("Bộ phận trao đổi nhiệt" = thiết bị hoàn chỉnh) vẫn giữ machineFunction kể cả khi bật cờ 3c.
+    // Ca ngược #3261: 84195091 ("Bộ phận trao đổi nhiệt" = thiết bị hoàn chỉnh) vẫn giữ machineFunction kể cả khi bật chế độ 3c.
     const hxSpec = compliance.getDeclarationFieldSpec('84195091', { rawCode: '84195091' });
     assert.ok(hxSpec.required.some((f) => f.key === 'machineFunction'), JSON.stringify(hxSpec.required.map((f) => f.key)));
-
-    const csOn = classifyStatus({
-      results: [{ hs: '851590', confidence: 70 }],
-      headings: ['8515'],
-      missing: ['Cần làm rõ điều kiện phân loại'],
-      missingStructured: [{ key: 'modelNumber', labelVi: 'Model', questionVi: 'Model của hàng?' }],
-    });
-    assert.equal(csOn.status, 'NEED_FACTS');
-    assert.equal(csOn.nextAction.questions[0].attribute, null);
 
     const kqHt = await hoiTheoSoTay.apDung({
       status: 'NEED_FACTS',
@@ -296,6 +280,17 @@ await checkAsync('B3. Chỉ bật 3c (HS_TACH_TRUONG_KHAI_HOI): đồng bộ n�
     assert.ok((kqHt.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType'));
     assert.equal((kqHt.nextAction?.questions || []).some((q) => q.canCu === 'truong-khai-nhom'), false);
   });
+});
+
+await checkAsync('B4. Kết hợp #3224 (HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien) cùng HS_CHE_DO_GIAM_HOI_THUA=on trên bép hàn MIG một chiều', async () => {
+  const { out, r2Calls } = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, {
+    HS_CHE_DO_EARLY_EXIT_HOI: 'tach-ung-vien',
+    HS_CHE_DO_GIAM_HOI_THUA: 'on',
+  });
+  assert.equal(r2Calls, 1);
+  assert.equal(out.results[0].hs, '85159090');
+  assert.equal(out.status, 'REVIEW');
+  assert.equal((out.nextAction?.questions || []).length, 0);
 });
 
 // ── C. Cả 3 cờ BẬT — ca đích #3221 ──
@@ -331,7 +326,7 @@ await checkAsync('C2. Bép hàn dùng cho máy hàn điểm (cả 3 cờ bật):
 
 // ── D. Ca ngược & hồi quy toàn bộ góp ý gd-hs-code-api (#3223#issuecomment-7937288907) ──
 await checkAsync('D1. P0-1 ca ngược: tính từ chung, hãng, hypernym trên 851590 giữ KHONG_THE_CHOT; 830140 & 850110 không tự phủ định', async () => {
-  await voiCo({ HS_TU_TRA_LOI_DONG8: 'on' }, () => {
+  await voiCo({ HS_CHE_DO_GIAM_HOI_THUA: 'tu-tra-loi-dong8' }, () => {
     for (const txt of [
       'Linh kiện dùng cho máy hàn mạch điện tử',
       'Bép hàn dùng cho máy hàn công nghiệp',
@@ -389,7 +384,7 @@ await checkAsync('D2. P0-2: tắt 3 cờ mới trên ca 853650 + giả thuyết 
       assert.equal(kqOff.nextAction.canCuCauHoi, 'truong-khai-nhom', JSON.stringify({ cc: kqOff.nextAction.canCuCauHoi, st: kqOff.hoiTheoSoTay }));
       assert.equal(kqOff.hoiTheoSoTay.lyDo ?? null, null, JSON.stringify(kqOff.hoiTheoSoTay));
     });
-    await voiCo({ HS_HOI_THEO_SO_TAY: 'on', HS_TACH_TRUONG_KHAI_HOI: 'on' }, async () => {
+    await voiCo({ HS_HOI_THEO_SO_TAY: 'on', HS_CHE_DO_GIAM_HOI_THUA: 'tach-truong-khai' }, async () => {
       const kqOn = await hoiTheoSoTay.apDung(mkOut8536(), { rawAttrs: raw });
       assert.equal(kqOn.nextAction.canCuCauHoi, 'llm', JSON.stringify({ cc: kqOn.nextAction.canCuCauHoi, st: kqOn.hoiTheoSoTay }));
       assert.equal(kqOn.hoiTheoSoTay.lyDo, 'loc-het-cau-so', JSON.stringify(kqOn.hoiTheoSoTay));
@@ -418,6 +413,7 @@ await checkAsync('D3. P1-1: unknown nhiều vế, bộ phận con, và bằng ch
     ['Bép hàn linh kiện dùng cho máy hàn công nghiệp', 'Có chuyên dùng cho máy hàn nhóm 8515 không?', '8515'],
     ['Bép hàn linh kiện dùng cho máy hàn MIG một chiều', 'Có chuyên dùng cho máy hàn nhóm 8515 không, và chất liệu của gioăng?', '8515'],
     ['Thiết bị chưa rõ', 'Công suất, làm mát bằng khí hay nước?', '9999'],
+    ['Bép hàn bằng đồng', 'Xác định công suất hàn (nếu cần thiết cho phân loại chi tiết hơn)', '8515'],
   ];
   for (const [g, u, h] of mustKeep) {
     const loadFn = u === 'Kích thước, trọng lượng'
@@ -442,7 +438,7 @@ await checkAsync('D3. P1-1: unknown nhiều vế, bộ phận con, và bằng ch
 });
 
 await checkAsync('D4. P1-2: hoiTheoSoTay.apDung không bao giờ đổi status/results; classifyLoop kiểm đủ 6 cổng trước khi nâng REVIEW', async () => {
-  await voiCo({ HS_TACH_TRUONG_KHAI_HOI: 'on', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
+  await voiCo({ HS_CHE_DO_GIAM_HOI_THUA: 'tach-truong-khai', HS_HOI_THEO_SO_TAY: 'on' }, async () => {
     const out3926 = {
       status: 'NEED_FACTS',
       results: [{ hs: '392610', confidence: 80, source: 'engine-loop' }],
@@ -476,8 +472,7 @@ await checkAsync('D4. P1-2: hoiTheoSoTay.apDung không bao giờ đổi status/r
     questions: [{ fact: 'chieuDai', questionVi: 'Chiều dài đầu tiếp xúc (mm) và đường kính dây hàn?' }],
   };
   const r2Res = await chayLoop(MIG_DC_RAW, MIG_DC_R1, r2WithNewQ, {
-    HS_LOC_UNKNOWNS_EARLY_HOI: 'on',
-    HS_TU_TRA_LOI_DONG8: 'on',
+    HS_CHE_DO_GIAM_HOI_THUA: 'loc-unknowns,tu-tra-loi-dong8',
   });
   assert.equal(r2Res.out.status, 'NEED_FACTS');
   assert.ok((r2Res.out.nextAction?.questions || []).length >= 1);
@@ -536,6 +531,7 @@ await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45
   assert.equal(fanGenRes.out.status, 'NEED_FACTS');
 
   const bangCo = require('../data/luat/bang-co.json');
+  assert.equal(bangCo.co.length, 113, `tổng số cờ phải giữ 113 (không tăng ròng), nhận ${bangCo.co.length}`);
   for (const ten of ALL_NEW_FLAGS) {
     const muc = (bangCo.co || []).find((c) => c.ten === ten);
     assert.equal(muc?.macDinhBat, false, `${ten} phải mặc định tắt`);

@@ -175,6 +175,21 @@
       "dieuKienBat": "ĐANG TẮT mặc định (L1). Khi tắt khớp SHA-256 đầu ra với origin/main. Sau khi gộp, QT đo trên 1.484 dòng ERP bằng chuỗi mô hình thật qua Cổng thật với HS_CHE_DO_EARLY_EXIT_HOI=tat (B0) rồi so với HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien (B1) theo mục tiêu #3222."
     },
     {
+      "ten": "HS_CHE_DO_GIAM_HOI_THUA",
+      "macDinh": "tắt (trống/off/tat = giữ nguyên origin/main; loc-unknowns, tu-tra-loi-dong8, tach-truong-khai bật bậc thang từng phần; on/day-du bật cả 3)",
+      "macDinhBat": false,
+      "loai": "che-do",
+      "doiQuyetDinhLLM": true,
+      "chu": "hitachi-agy",
+      "the": "#3221",
+      "mucDich": "Công tắc chế độ gộp 3 cơ chế giảm hỏi thừa (#3221, B2 của #3222): (1) loc-unknowns: lọc tất định r1.verify.unknowns trước earlyExitHoi khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI; (2) tu-tra-loi-dong8: tự trả lời tất định câu DONG_8 từ trích nguyên văn đối chiếu điều kiện dòng biểu thuế và nhánh máy cùng nhóm (vết laDong:<8> / la_<id>); (3) tach-truong-khai: tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) sang hoiTheoSoTay.truongKhaiThieu và nâng NEED_FACTS -> REVIEW qua đủ 6 cổng an toàn trong lib/engine-loop.js.",
+      "chungCu": {
+        "tep": "lib/compliance-data.js",
+        "doan": "const raw = String(process.env.HS_CHE_DO_GIAM_HOI_THUA ?? '').trim().toLowerCase();"
+      },
+      "dieuKienBat": "ĐANG TẮT mặc định (L1). Sau khi gộp, QT bật đo bậc thang trên .120 qua Cổng thật (loc-unknowns -> loc-unknowns,tu-tra-loi-dong8 -> on) trước khi chốt mặc định (#3221)."
+    },
+    {
       "ten": "HS_CLASSIFY_CACHE",
       "macDinh": "bật",
       "macDinhBat": true,
@@ -535,36 +550,6 @@
         "doan": "process.env.HS_CHOT_SOM_CO_KIEM || '').trim());"
       },
       "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo. QT bật sau khi gộp và đo ngay qua Cổng thật (chuỗi MiniMax): ca van khí nén 5/2 chạy 5 lượt, bộ van khí nén, 50 ca TB-TCHQ — ghi tỉ lệ lượt có chanChotSom, nhóm 4 số đứng đầu trước/sau, engine.rounds và thời gian trước/sau. Số đúng nhóm xấu hơn thì tắt trước, sửa sau (L1)."
-    },
-    {
-      "ten": "HS_LOC_UNKNOWNS_EARLY_HOI",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "hitachi-agy",
-      "the": "#3221",
-      "mucDich": "Lọc tất định r1.verify.unknowns trước earlyExitHoi theo cơ chế chung: chỉ bỏ câu không quyết định mã (metadata/chứng nhận/tự ghi gộp chung/làm mát khi sổ tay không tách) hoặc câu mà MỌI vế đều có bằng chứng nguyên văn trong văn bản gốc có căn cứ (groundingSourceOf + imageTexts + evidence đạt verifyQuote) hoặc đã đủ máy đích theo Chú giải 2(b) Phần XVI (không dùng bảng từ khoá theo từng mặt hàng; phần bo mạch/8534 tách sang #3222).",
-      "chungCu": {
-        "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_LOC_UNKNOWNS_EARLY_HOI ?? '').trim().toLowerCase());"
-      },
-      "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên máy thật sau khi QT duyệt báo cáo đo trên chuỗi mô hình thật qua Cổng (#3221)."
-    },
-    {
-      "ten": "HS_TACH_TRUONG_KHAI_HOI",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "hitachi-agy",
-      "the": "#3221",
-      "mucDich": "Tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) khỏi nextAction.questions[]/NEED_FACTS sang hoiTheoSoTay.truongKhaiThieu (giữ missingStructured/ecus); nâng lên REVIEW khi đã có mã 8 số sạch và 0 câu phân loại còn lại qua đủ 6 cổng an toàn trong lib/engine-loop.js. Khuôn bộ phận máy đã có sẵn ở tầng dữ liệu (#3261) (#3221 mục 3c).",
-      "chungCu": {
-        "tep": "lib/compliance-data.js",
-        "doan": "process.env.HS_TACH_TRUONG_KHAI_HOI ?? '').trim().toLowerCase());"
-      },
-      "dieuKienBat": "ĐANG TẮT mặc định. Bật sau khi QT và Cổng/ERP/zalo-bot xác nhận khế ước phản hồi (#3221)."
     },
     {
       "ten": "HS_TIM_TRUOC",
@@ -1196,21 +1181,6 @@
       }
     },
     {
-      "ten": "HS_TU_TRA_LOI_DONG8",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "hitachi-agy",
-      "the": "#3221",
-      "mucDich": "Tự trả lời tất định câu hỏi DONG_8 (ranh-gioi-pn6 / so-tay) chỉ từ dữ kiện có trích nguyên văn trong hồ sơ gốc đối chiếu điều kiện nguyên văn của dòng biểu thuế (kèm ghi trich + nguon + bangChung). Chỉ về Loại khác khi mọi dòng/nút anh em đều có lời Không có căn cứ, không suy từ chenh=0 (#3221 mục 3b).",
-      "chungCu": {
-        "tep": "lib/so-tay-gates.js",
-        "doan": "process.env.HS_TU_TRA_LOI_DONG8 ?? '').trim().toLowerCase());"
-      },
-      "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên máy thật sau khi QT duyệt báo cáo đo trên chuỗi mô hình thật qua Cổng (#3221)."
-    },
-    {
       "ten": "HS_UNDERSTAND_FAILFAST_MS",
       "macDinh": "(trống) = theo LLM_TIMEOUT_MS_UNDERSTAND hoặc hằng trong mã",
       "loai": "so",
@@ -1526,7 +1496,7 @@
       ],
       "doiQuyetDinhLLM": false,
       "chu": "mac-agy",
-      "mucDich": "#1830: phát đồng loạt từ t0 máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và đầu nối MiniMax Coding Plan Search (lib/tim-web-minimax.js) dưới trần chung 2500ms (HS_BUOC_0_TRA_WEB_MS kẹp 500–12000ms) ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. Nếu SearXNG đủ 2 bản chất thì trả sớm ngay không chờ MiniMax; ngược lại mới hợp nhất các URL chưa xác minh từ MiniMax (bảo toàn toàn bộ nét SearXNG nếu MiniMax quá giờ/lỗi). GLM (lib/web-facts.js) ngừng gọi mặc định trừ khi tiêm deps.goiZai hoặc bật HS_BUOC_0_CHO_PHEP_GLM=on. Chặn nguồn tiền lệ Hải quan / TB-TCHQ (ADR-0004), tẩy nhãn mã HS Anh/Việt/Trung khỏi trích web, ghi URL + đoạn trích xác minh qua lib/xac-minh-nguon.js và gắn nhãn WEB_SIGNAL; câu tìm 0 PII. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
+      "mucDich": "#1830: phát đồng loạt từ t0 máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và đầu nối MiniMax Coding Plan Search (lib/tim-web-minimax.js) dưới trần chung 2500ms (HS_BUOC_0_TRA_WEB_MS kẹp 500–12000ms) ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. Nếu SearXNG đủ 2 bản chất thì trả sớm ngay không chờ MiniMax; ngược lại mới hợp nhất các URL chưa xác minh từ MiniMax (bảo toàn toàn bộ nét SearXNG nếu MiniMax quá giờ/lỗi). GLM (lib/web-facts.js) ngừng gọi mặc định trừ khi tiêm deps.goiZai hoặc bật tiêm deps.goiZai trong kiểm thử=on. Chặn nguồn tiền lệ Hải quan / TB-TCHQ (ADR-0004), tẩy nhãn mã HS Anh/Việt/Trung khỏi trích web, ghi URL + đoạn trích xác minh qua lib/xac-minh-nguon.js và gắn nhãn WEB_SIGNAL; câu tìm 0 PII. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
       "chungCu": {
         "tep": "lib/tri-thuc/tra-web-buoc-0.js",
         "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
@@ -1551,19 +1521,6 @@
       "chungCu": {
         "tep": "lib/tri-thuc/tra-web-buoc-0.js",
         "doan": "const raw = tuyChon.hanMs !== undefined ? tuyChon.hanMs : env?.['HS_BUOC_0_TRA_WEB_MS'];"
-      }
-    },
-    {
-      "ten": "HS_BUOC_0_CHO_PHEP_GLM",
-      "macDinh": "off",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": false,
-      "chu": "mac-agy",
-      "mucDich": "#1830: công tắc bật tường minh chặng dự phòng GLM (lib/web-facts.js) trong Bước 0 tra web; mặc định TẮT vì ZAI_SEARCH_KEY đã dừng gói (vẫn hỗ trợ tiêm deps.goiZai trong kiểm thử).",
-      "chungCu": {
-        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
-        "doan": "const choPhepGlm = Boolean(deps.goiZai) || String(env?.['HS_BUOC_0_CHO_PHEP_GLM'] || '').trim().toLowerCase() === 'on';"
       }
     },
     {

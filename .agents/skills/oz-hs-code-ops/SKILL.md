@@ -134,13 +134,3 @@ When a static data PR (such as adding `data/thuc-the/<ch>.jsonl`) breaks an exis
 1. **Never flip an expectation from actionable guidance (`hoiKhach` or `ketLuan`) to a silent dead-end (`!ketLuan && !hoiKhach`)** just because current ranking code in `lib/` lets a newly added guidance entity outrank the question — that hides a real customer regression (leaving the user unguided on missing material/attributes).
 2. **Keep the original customer-facing expectation intact** and record the temporary ranking/engine blind spot under `KHOANG TRONG DA BIET` (matching the `4b-4` pattern in `scripts/test-tri-thuc-thuc-the.mjs`) with the exact root cause in `lib/`, so the `lib/` fix goes in its own `qt-duyet` PR.
 3. Both author and `oz-pr-auditor` must verify **customer-behavior direction** on every modified assertion — not merely assertion count (`N -> N+1`).
-
-## 8. Mandatory Flag-ON Contract Sweep & General Mechanism Rules (`#3223`)
-
-When a PR introduces default-OFF feature flags that alter classification, unknown filtering, question routing, or declaration field resolution:
-1. Run all affected contract and regression tests **twice**: once in default `OFF` mode (verifying `sha256 OFF == origin/main` across the benchmark set, including fallback branches like `locHet` / empty `TRUONG_KHAI`) and once with **every new flag turned `ON`** (individually and together). Every new branch (including fallback label assignments) **must** sit strictly behind its flag.
-2. Never add per-product keyword rules, hardcoded HS codes, or cross-issue scope (ADR-0005 section 5, L3). Resolve sibling rules using general mechanisms backed by verbatim tariff/note text and typed `dieuKienSo`, never `coCumPhanBiet` negation.
-3. For unknown filters, drop an unknown **only** when **every** sub-clause is answered or non-tariff metadata, and assert every `bangChung` span is a verbatim substring of `groundedText` (never normalized labels or body material for sub-components).
-4. Never mutate `status` or `results[0].hs` inside `lib/hoi-theo-so-tay.js`; perform any `NEED_FACTS -> REVIEW` promotion inside `lib/engine-loop.js` behind all safety checks (`tienLeChacChanKhac`, `biCamTrade`, `checkPolarity`, `checkSubheading`, `kiemTruocChot`).
-5. Never strip fields down to empty arrays or `null` when a domain template fallback exists; mark `doiQuyetDinhLLM: true` whenever any LLM `systemPrompt` (including `/api/describe`) changes.
-6. Keep contract sample fixtures synced directly with real runtime output, use `laDong:<8>` keys consistently for 8-digit trace entries, and include `**Thứ tự gộp (L10):**`, exact `OFF` vs `origin/main` SHA-256 checksums, and all **L2–L11** checkboxes in the PR body.
