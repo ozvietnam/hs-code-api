@@ -111,8 +111,8 @@ check('OZV-2387 cụm 1 «lưới leo dùng cho khu vui chơi»: anh em 950699/5
   const r = cauHoiTuSoTay(q1, '950699', ['9506', '5608', '9508', '9503']);
   const qs = r.nextAction?.questions || [];
   assert.equal(r.nextAction?.canCuCauHoi, 'so-tay');
-  assert.ok(qs.some((x) => x.loai === 'PHAN_BIET_NHOM' && /56\.08/.test(x.questionVi) && /95\.06/.test(x.questionVi)));
-  assert.ok(qs.some((x) => x.loai === 'PHAN_BIET_NHOM' && /95\.08/.test(x.questionVi) && /95\.06/.test(x.questionVi)));
+  assert.ok(qs.some((x) => x.loai === 'PHAN_BIET_NHOM' && /5608/.test(x.key || x.khoa) && /9506/.test(x.key || x.khoa)));
+  assert.ok(qs.some((x) => x.loai === 'PHAN_BIET_NHOM' && /9508/.test(x.key || x.khoa) && /9506/.test(x.key || x.khoa)));
 });
 
 check('OZV-2387 cụm 2 «chạc chia 3 hơi khí nén zonye ren 1/4»: anh em 741220/730799 và hỏi PHAN_BIET_NHOM 74.12↔73.07 đứng đầu', () => {
@@ -131,7 +131,7 @@ check('OZV-2387 cụm 2 «chạc chia 3 hơi khí nén zonye ren 1/4»: anh em 7
   }
   const rVan = cauHoiTuSoTay(q2, '741220', ['7412', '7307', '8481']);
   const qsVan = rVan.nextAction?.questions || [];
-  assert.ok(qsVan.some((x) => x.loai === 'PHAN_BIET_NHOM' && /84\.81/.test(x.questionVi)), JSON.stringify(qsVan));
+  assert.ok(qsVan.some((x) => x.loai === 'PHAN_BIET_NHOM' && /8481/.test(x.key || x.khoa)), JSON.stringify(qsVan));
   // Ca ngược: bu lông không kích câu hỏi chạc chia 74.12↔73.07
   const pbNguoc = hoi.cauPhanBietNhom('7412', ['7412', '7307'], 'bu lông đồng M8 lắp ống');
   assert.equal(pbNguoc.length, 0, `ca ngược bu lông không được khớp chạc chia: ${JSON.stringify(pbNguoc)}`);
@@ -150,7 +150,7 @@ check('OZV-2387 cụm 3 «lọc nguồn 20a loại 1 pha cw4e-20a-s»: anh em 85
     const qs = r.nextAction?.questions || [];
     assert.equal(r.nextAction?.canCuCauHoi, 'so-tay');
     assert.equal(qs[0]?.loai, 'PHAN_BIET_NHOM', `top=${top6} câu đầu phải là PHAN_BIET_NHOM: ${JSON.stringify(qs)}`);
-    assert.ok(qs.some((x) => x.loai === 'PHAN_BIET_NHOM' && /85\.04|84\.21/.test(x.questionVi) && /85\.43/.test(x.questionVi)));
+    assert.ok(qs.some((x) => x.loai === 'PHAN_BIET_NHOM' && /8504|8421/.test(x.key || x.khoa) && /8543/.test(x.key || x.khoa)));
   }
   const g8543 = soTayGates({ hs: '85437090', productText: MO_TA, productName: MO_TA });
   assert.equal(

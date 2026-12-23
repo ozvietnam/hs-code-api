@@ -14,7 +14,9 @@ import './test-isolate-data.mjs';
  */
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { parseVatField, vatReductionOf } = require('../lib/vat-reduction');
+const { parseVatField, vatReductionOf, vatWarningTextOf } = require('../lib/vat-reduction');
+const { buildTaxLookup } = require('../lib/tax-lookup');
+const { mapTaxPayloadGon } = require('../lib/tax-mapper');
 const { freshnessReport, evaluateSource, docDataFreshnessTuHealth, demNguonDueTuHealth } = require('../lib/data-freshness');
 const taxData = require('../data/tax.json');
 
@@ -92,6 +94,10 @@ withFakeClock('2026-11-15', () => {
     r5810 && r5810.rate === '5' && r5810.reduced === true && r5810.eligible === true,
     r5810,
   );
+  check('Câu gửi khách: dòng "5/8/10" không gọi mức 5 là mức được nghị định giảm; dòng "8/10" vẫn nói mức 8',
+    !/Mức giảm 5/.test(r5810.noteVi) && /^Biểu ghi nhiều mức: 5\u0025, 8\u0025, 10\u0025, tuỳ mặt hàng cụ thể; mức 8\u0025 \(giảm từ 10\u0025\)/.test(r5810.noteVi) && /Mức giảm 8/.test(vatReductionOf({ vat: '8/10', giam_vat: '' }).noteVi), r5810.noteVi);
+  const gon = (hs) => mapTaxPayloadGon(buildTaxLookup(hs, { origin: 'CN' })).vatReduction;
+  check('Bản gọn: dòng nhiều mức kèm câu giải thích (rate chỉ là mức đứng đầu), dòng một mức 8 thì không lặp', /nhiều mức/.test(gon('12141000')?.noteVi) && /không chịu thuế/.test(gon('10011100')?.noteVi) && !gon('11010011')?.noteVi, [gon('12141000'), gon('10011100'), gon('11010011')]);
 });
 
 withFakeClock('2027-01-02', () => {
@@ -122,12 +128,18 @@ withFakeClock('2027-01-02', () => {
     r5810,
   );
 
+  check('Câu gửi khách sau khi hết hạn không mang đường dẫn tệp nội bộ', [r810, r5810].every((r) => !/data\/|\.json|validUntil/.test(r.noteVi)), r810?.noteVi);
+
   const rStar = vatReductionOf({ vat: '*/5/8/10', giam_vat: '' });
   check(
     'Fake clock 2027-01-02: dòng "*" ("*/5/8/10") không đổi, giữ rate="*"',
     rStar && rStar.rate === '*' && rStar.reduced === null && rStar.eligible === null,
     rStar,
   );
+  check('Dòng "*/5/8/10" sau hạn: nói rõ các mức còn lại, đọc được dấu * là không chịu thuế', /^Còn các mức không chịu thuế, 5\u0025, 10\u0025/.test(rStar.noteVi) && /hết hạn/.test(rStar.noteVi), rStar);
+  const loaiTru = { vat: '10/8', giam_vat: 'Không được giảm VAT theo 174/2025/NĐ-CP - PL1' };
+  check('Hàng bị loại khỏi diện giảm, sau hạn: 10, không còn viện nghị định đã hết hiệu lực', vatReductionOf(loaiTru).rate === '10' && vatReductionOf(loaiTru).noteVi === null && vatReductionOf(loaiTru).legalBasis === null && vatWarningTextOf(loaiTru) === null, vatReductionOf(loaiTru));
+  check('Sau hạn, mức áp dụng đứng đầu câu và nằm trọn trong 110 ký tự của bản gọn', /^Áp 10\u0025: /.test(r810.noteVi) && r810.noteVi.length <= 110, [r810.noteVi, r810.noteVi.length]);
 
   // Quét toàn bộ 11.871 dòng data/tax.json thật ở fake clock 2027-01-02
   const rows = Object.values(taxData);

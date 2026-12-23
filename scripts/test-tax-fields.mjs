@@ -1030,7 +1030,7 @@ try {
     check(
       `#3233 (G4) quét toàn biểu ${allHs8.length} mã: chỉ đúng 17 mã thuần M15/M23 (cấm sử dụng chất) rỗng thủ tục, 0 / ${totalBlockingScan - 17} mã BLOCKING còn lại bị rỗng`,
       allHs8.length === 11871
-        && totalBlockingScan === 3764
+        && totalBlockingScan === 3765 // thêm 61081990: tên nhóm 61.08 hết cụt thì khớp trọn mô tả của 33/2026/TT-BCT như 13 mã anh em
         && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17)
         && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17),
       { totalHs: allHs8.length, totalBlockingScan, emptyLookupList, emptyHelperList },

@@ -128,7 +128,7 @@ for (const [qMba, cumKhop] of [
 if (prevSoTay === undefined) delete process.env.HS_SO_TAY;
 else process.env.HS_SO_TAY = prevSoTay;
 
-console.log('4. Bước 4→6 số (diXuong6 trên 8414): loại 841451 và chốt/giữ đúng phân nhóm 841459');
+console.log('4. Bước 4→6 số (diXuong6 trên 8414): không khớp 841451 và giữ đúng phân nhóm 841459');
 {
   const st8414 = G.loadSoTay('8414');
   for (const q of [
@@ -138,7 +138,9 @@ console.log('4. Bước 4→6 số (diXuong6 trên 8414): loại 841451 và ch�
   ]) {
     const kq6 = TC6.diXuong6('8414', st8414.tieuChi6, q);
     const ct841451 = (kq6.chiTiet || []).find((c) => c.hs6 === '841451');
-    check(`«${q}» diXuong6(8414) loại 841451 (TRAI) và chốt 841459`, kq6.trangThai === 'DUNG_CHOT' && kq6.hs6 === '841459' && ct841451?.trangThai === 'TRAI', kq6);
+    // #3274: 8414.59 là "Loại khác". 8414.51 mới chỉ không khớp tên (trái mềm) nên bộ chạy giữ 8414.59 trong ứng viên chứ không tự chốt; đường khách
+    // (xuong6) vốn đã hỏi ở đây từ trước.
+    check(`«${q}» diXuong6(8414) không khớp 841451 (TRAI), giữ 841459, không chốt phân nhóm khác`, (kq6.hs6 === null || kq6.hs6 === '841459') && (kq6.hs6 === '841459' || (kq6.ungVien || []).includes('841459')) && ct841451?.trangThai === 'TRAI', kq6);
   }
   const kqLamMat = TC6.diXuong6('8414', st8414.tieuChi6, 'quạt làm mát máy biến áp');
   check(

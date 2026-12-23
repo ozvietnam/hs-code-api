@@ -61,7 +61,7 @@ check('câu phân biệt có tacDongThue chênh MFN giữa các ứng viên', pb
 // ── Ứng viên cùng nhóm, khác phân nhóm (ca "Dây thun ESD" bị hỏi 3926.20 hàng may mặc): câu chọn phân nhóm theo tên biểu thuế
 const r2 = await goi({ hs: '39269099', productText: 'Dây thun ESD - PV12034', ungVien: ['39269099', '39262090'] });
 const p6 = (r2._j.questions || []).find((q) => q.loai === 'PHAN_BIET' && q.factKey === 'phanNhom6:3926');
-check('cùng nhóm khác phân nhóm: có câu chọn phân nhóm 3926.20 / 3926.90 căn cứ biểu thuế', p6 && p6.canCu === 'bieu-thue' && JSON.stringify(p6.ungVienPhanBiet) === JSON.stringify(['392690', '392620']) && /3926\.20/.test(p6.questionVi) && /tieuDe\.392690/.test(p6.nguon), p6);
+check('cùng nhóm khác phân nhóm: có câu chọn phân nhóm 3926.20 / 3926.90 căn cứ biểu thuế', p6 && p6.canCu === 'bieu-thue' && JSON.stringify(p6.ungVienPhanBiet) === JSON.stringify(['392620', '392690']) && /Hàng may mặc/.test(p6.questionVi) && !/3926/.test(p6.questionVi) && /tieuDe\.392690/.test(p6.nguon), p6);
 
 // ── H-8: uuTien + batBuoc ≤ 3, câu phân biệt đứng đầu, trường khai TT39 không bắt buộc
 const qs1 = r1._j.questions;
@@ -85,7 +85,7 @@ const out = {
     type: 'ASK_USER',
     questions: [
       { attribute: null, questionVi: 'Hàng có phải là ... không?', loai: 'PHAN_BIET_NHOM', khoa: 'loai_tru_8501_8414_0', canCu: 'so-tay', nguon: 'nhom8501.nhom', trich: 'abc', doiNhom: ['8414'] },
-      { attribute: null, questionVi: 'Hàng thuộc phân nhóm nào…', loai: 'PHAN_NHOM_6', khoa: 'phan_nhom_8501', options: ['8501.10 – Động cơ có công suất không quá 37,5 W', '8501.31 – Công suất không quá 750 W'], canCu: 'so-tay', nguon: 'x', trich: 'y' },
+      { attribute: null, questionVi: 'Hàng thuộc loại nào…', loai: 'PHAN_NHOM_6', khoa: 'phan_nhom_8501', options: ['Động cơ có công suất không quá 37,5 W', 'Công suất không quá 750 W'], ungVienPhanBiet: ['850110', '850131'], canCu: 'so-tay', nguon: 'x', trich: 'y' },
       { attribute: null, questionVi: 'Công suất của hàng là bao nhiêu W?', loai: 'DONG_8', khoa: 'congSuat', phanNhom: ['850131'], canCu: 'so-tay', nguon: 'x', trich: 'y' },
       { attribute: null, questionVi: 'Công suất của hàng là gì?', loai: 'TRUONG_KHAI', khoa: 'power', canCu: 'truong-khai-nhom', nguon: 'x', trich: 'y' },
       { attribute: null, questionVi: 'Số vòng quay?', loai: 'TRUONG_KHAI', khoa: 'rpm', canCu: 'truong-khai-nhom', nguon: 'x', trich: 'y' },
@@ -96,7 +96,7 @@ const out = {
 const g = ganHopDongCauHoi(out);
 const gq = g.nextAction.questions;
 check('classify: không sửa đầu vào (bộ nhớ đệm giữ bản cũ)', out.nextAction.questions[0].factKey === undefined && g !== out);
-check('classify: giữ nguyên thứ tự + mọi trường cũ', JSON.stringify(gq.map(boMoi).map((q) => { const o = { ...q }; delete o.tacDongThue; return o; })) === JSON.stringify(out.nextAction.questions));
+check('classify: giữ nguyên thứ tự + mọi trường cũ', JSON.stringify(gq.map(boMoi).map((q) => { const o = { ...q }; delete o.tacDongThue; return o; })) === JSON.stringify(out.nextAction.questions.map(boMoi)));
 check('classify: câu dòng 8 số "congSuat" và trường khai "power" CÙNG factKey congSuat', gq[2].factKey === 'congSuat' && gq[3].factKey === 'congSuat');
 check('classify: câu LLM "điện áp" dò được factKey dienAp, nguồn llm', gq[5].factKey === 'dienAp' && gq[5].factKeyNguon === 'llm', gq[5]);
 check('classify: câu phân biệt nhóm có ungVienPhanBiet [8414, 8501] + tacDongThue', JSON.stringify(gq[0].ungVienPhanBiet) === JSON.stringify(['8414', '8501']) && gq[0].tacDongThue);
@@ -283,8 +283,8 @@ const outCauTruc = {
     type: 'ASK_USER',
     questions: [
       { loai: 'PHAN_BIET_NHOM', khoa: 'loai_tru_8501_8414_0', doiNhom: ['8414'], nguon: 'nhom8501.nhom', trich: 'abc', questionVi: 'Hàng có phải quạt nhóm 84.14?' },
-      { loai: 'PHAN_NHOM_6', khoa: 'phan_nhom_8501', options: ['8501.10 – Động cơ nhỏ', '8501.31 – Công suất <= 750W'], nguon: 'x', trich: 'y', questionVi: 'Thuộc phân nhóm nào?' },
-      { loai: 'CHON_DONG_8', khoa: 'chon_dong_850131', options: ['8501.31.10 – A', '8501.31.20 – B'], phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Chọn dòng 8 số?' },
+      { loai: 'PHAN_NHOM_6', khoa: 'phan_nhom_8501', options: ['Động cơ nhỏ', 'Công suất <= 750W'], ungVienPhanBiet: ['850110', '850131'], nguon: 'x', trich: 'y', questionVi: 'Thuộc phân nhóm nào?' },
+      { loai: 'CHON_DONG_8', khoa: 'chon_dong_850131', options: ['A', 'B'], ungVienPhanBiet: ['85013110', '85013120'], phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Chọn dòng 8 số?' },
       { loai: 'CONG_SO_TAY', khoa: 'cong_850131', phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Xác nhận cổng sổ tay?' },
       { loai: 'DONG_8', khoa: 'la_85013170', phanNhom: ['850131'], nguon: 'x', trich: 'y', questionVi: 'Có thuộc dòng 8501.31.70?' },
     ],

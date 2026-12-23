@@ -110,8 +110,8 @@ for (const c of fixture.ca) {
       pb8708[0].loai === 'PHAN_BIET_NHOM' &&
       pb8708[0].canCu === 'so-tay' &&
       pb8708[0].nguon === 'nhom8708.nhom' &&
-      /83\.08/.test(pb8708[0].questionVi) &&
-      /87\.08/.test(pb8708[0].questionVi),
+      /8308/.test(pb8708[0].key || pb8708[0].khoa) &&
+      /8708/.test(pb8708[0].key || pb8708[0].khoa),
     { pb8708 }
   );
 
@@ -122,8 +122,8 @@ for (const c of fixture.ca) {
       pb8308[0].loai === 'PHAN_BIET_NHOM' &&
       pb8308[0].canCu === 'so-tay' &&
       pb8308[0].nguon === 'nhom8308.nhom' &&
-      /87\.08/.test(pb8308[0].questionVi) &&
-      /83\.08/.test(pb8308[0].questionVi),
+      /8708/.test(pb8308[0].key || pb8308[0].khoa) &&
+      /8308/.test(pb8308[0].key || pb8308[0].khoa),
     { pb8308 }
   );
 
@@ -195,8 +195,8 @@ for (const c of fixture.ca) {
       pb8526[0].loai === 'PHAN_BIET_NHOM' &&
       pb8526[0].canCu === 'so-tay' &&
       pb8526[0].nguon === 'nhom8526.nhom' &&
-      /85\.37/.test(pb8526[0].questionVi) &&
-      /85\.26/.test(pb8526[0].questionVi),
+      /8537/.test(pb8526[0].key || pb8526[0].khoa) &&
+      /8526/.test(pb8526[0].key || pb8526[0].khoa),
     { pb8526 }
   );
 
@@ -207,8 +207,8 @@ for (const c of fixture.ca) {
       pb8537[0].loai === 'PHAN_BIET_NHOM' &&
       pb8537[0].canCu === 'so-tay' &&
       pb8537[0].nguon === 'nhom8537.nhom' &&
-      /85\.26/.test(pb8537[0].questionVi) &&
-      /85\.37/.test(pb8537[0].questionVi),
+      /8526/.test(pb8537[0].key || pb8537[0].khoa) &&
+      /8537/.test(pb8537[0].key || pb8537[0].khoa),
     { pb8537 }
   );
 
@@ -280,8 +280,8 @@ for (const c of fixture.ca) {
       pb6913[0].loai === 'PHAN_BIET_NHOM' &&
       pb6913[0].canCu === 'so-tay' &&
       pb6913[0].nguon === 'nhom6913.nhom' &&
-      /69\.14/.test(pb6913[0].questionVi) &&
-      /69\.13/.test(pb6913[0].questionVi),
+      /6914/.test(pb6913[0].key || pb6913[0].khoa) &&
+      /6913/.test(pb6913[0].key || pb6913[0].khoa),
     { pb6913 }
   );
 
@@ -292,8 +292,8 @@ for (const c of fixture.ca) {
       pb6914[0].loai === 'PHAN_BIET_NHOM' &&
       pb6914[0].canCu === 'so-tay' &&
       pb6914[0].nguon === 'nhom6914.nhom' &&
-      /69\.13/.test(pb6914[0].questionVi) &&
-      /69\.14/.test(pb6914[0].questionVi),
+      /6913/.test(pb6914[0].key || pb6914[0].khoa) &&
+      /6914/.test(pb6914[0].key || pb6914[0].khoa),
     { pb6914 }
   );
 
@@ -365,8 +365,8 @@ for (const c of fixture.ca) {
       pb8714[0].loai === 'PHAN_BIET_NHOM' &&
       pb8714[0].canCu === 'so-tay' &&
       pb8714[0].nguon === 'nhom8714.nhom' &&
-      /87\.08/.test(pb8714[0].questionVi) &&
-      /87\.14/.test(pb8714[0].questionVi),
+      /8708/.test(pb8714[0].key || pb8714[0].khoa) &&
+      /8714/.test(pb8714[0].key || pb8714[0].khoa),
     { pb8714 }
   );
 
@@ -377,8 +377,8 @@ for (const c of fixture.ca) {
       pb8708[0].loai === 'PHAN_BIET_NHOM' &&
       pb8708[0].canCu === 'so-tay' &&
       pb8708[0].nguon === 'nhom8708.nhom' &&
-      /87\.14/.test(pb8708[0].questionVi) &&
-      /87\.08/.test(pb8708[0].questionVi),
+      /8714/.test(pb8708[0].key || pb8708[0].khoa) &&
+      /8708/.test(pb8708[0].key || pb8708[0].khoa),
     { pb8708 }
   );
 
@@ -457,8 +457,8 @@ for (const c of fixture.ca) {
       pb8526[0].loai === 'PHAN_BIET_NHOM' &&
       pb8526[0].canCu === 'so-tay' &&
       pb8526[0].nguon === 'nhom8526.nhom' &&
-      /85\.43/.test(pb8526[0].questionVi) &&
-      /85\.26/.test(pb8526[0].questionVi),
+      /8543/.test(pb8526[0].key || pb8526[0].khoa) &&
+      /8526/.test(pb8526[0].key || pb8526[0].khoa),
     { pb8526 }
   );
 
@@ -469,8 +469,8 @@ for (const c of fixture.ca) {
       pb8543[0].loai === 'PHAN_BIET_NHOM' &&
       pb8543[0].canCu === 'so-tay' &&
       pb8543[0].nguon === 'nhom8543.nhom' &&
-      /85\.26/.test(pb8543[0].questionVi) &&
-      /85\.43/.test(pb8543[0].questionVi),
+      /8526/.test(pb8543[0].key || pb8543[0].khoa) &&
+      /8543/.test(pb8543[0].key || pb8543[0].khoa),
     { pb8543 }
   );
 
@@ -615,8 +615,8 @@ for (const c of fixture.ca) {
       pb6004[0].loai === 'PHAN_BIET_NHOM' &&
       pb6004[0].canCu === 'so-tay' &&
       pb6004[0].nguon === 'nhom6004.nhom' &&
-      /60\.05/.test(pb6004[0].questionVi) &&
-      /60\.04/.test(pb6004[0].questionVi),
+      /6005/.test(pb6004[0].key || pb6004[0].khoa) &&
+      /6004/.test(pb6004[0].key || pb6004[0].khoa),
     { pb6004 }
   );
 
@@ -627,8 +627,8 @@ for (const c of fixture.ca) {
       pb6005[0].loai === 'PHAN_BIET_NHOM' &&
       pb6005[0].canCu === 'so-tay' &&
       pb6005[0].nguon === 'nhom6005.nhom' &&
-      /60\.04/.test(pb6005[0].questionVi) &&
-      /60\.05/.test(pb6005[0].questionVi),
+      /6004/.test(pb6005[0].key || pb6005[0].khoa) &&
+      /6005/.test(pb6005[0].key || pb6005[0].khoa),
     { pb6005 }
   );
 
@@ -769,8 +769,8 @@ for (const c of fixture.ca) {
       pb5402[0].loai === 'PHAN_BIET_NHOM' &&
       pb5402[0].canCu === 'so-tay' &&
       pb5402[0].nguon === 'nhom5402.nhom' &&
-      /54\.04/.test(pb5402[0].questionVi) &&
-      /54\.02/.test(pb5402[0].questionVi),
+      /5404/.test(pb5402[0].key || pb5402[0].khoa) &&
+      /5402/.test(pb5402[0].key || pb5402[0].khoa),
     { pb5402 }
   );
 
@@ -781,8 +781,8 @@ for (const c of fixture.ca) {
       pb5404[0].loai === 'PHAN_BIET_NHOM' &&
       pb5404[0].canCu === 'so-tay' &&
       pb5404[0].nguon === 'nhom5404.nhom' &&
-      /54\.02/.test(pb5404[0].questionVi) &&
-      /54\.04/.test(pb5404[0].questionVi),
+      /5402/.test(pb5404[0].key || pb5404[0].khoa) &&
+      /5404/.test(pb5404[0].key || pb5404[0].khoa),
     { pb5404 }
   );
 
@@ -923,8 +923,8 @@ for (const c of fixture.ca) {
       pb3920[0].loai === 'PHAN_BIET_NHOM' &&
       pb3920[0].canCu === 'so-tay' &&
       pb3920[0].nguon === 'nhom3920.nhom' &&
-      /39\.21/.test(pb3920[0].questionVi) &&
-      /39\.20/.test(pb3920[0].questionVi),
+      /3921/.test(pb3920[0].key || pb3920[0].khoa) &&
+      /3920/.test(pb3920[0].key || pb3920[0].khoa),
     { pb3920 }
   );
 
@@ -935,8 +935,8 @@ for (const c of fixture.ca) {
       pb3921[0].loai === 'PHAN_BIET_NHOM' &&
       pb3921[0].canCu === 'so-tay' &&
       pb3921[0].nguon === 'nhom3921.nhom' &&
-      /39\.20/.test(pb3921[0].questionVi) &&
-      /39\.21/.test(pb3921[0].questionVi),
+      /3920/.test(pb3921[0].key || pb3921[0].khoa) &&
+      /3921/.test(pb3921[0].key || pb3921[0].khoa),
     { pb3921 }
   );
 
@@ -1077,8 +1077,8 @@ for (const c of fixture.ca) {
       pb8535[0].loai === 'PHAN_BIET_NHOM' &&
       pb8535[0].canCu === 'so-tay' &&
       pb8535[0].nguon === 'nhom8535.nhom' &&
-      /85\.36/.test(pb8535[0].questionVi) &&
-      /85\.35/.test(pb8535[0].questionVi),
+      /8536/.test(pb8535[0].key || pb8535[0].khoa) &&
+      /8535/.test(pb8535[0].key || pb8535[0].khoa),
     { pb8535 }
   );
 
@@ -1089,8 +1089,8 @@ for (const c of fixture.ca) {
       pb8536[0].loai === 'PHAN_BIET_NHOM' &&
       pb8536[0].canCu === 'so-tay' &&
       pb8536[0].nguon === 'nhom8536.nhom' &&
-      /85\.35/.test(pb8536[0].questionVi) &&
-      /85\.36/.test(pb8536[0].questionVi),
+      /8535/.test(pb8536[0].key || pb8536[0].khoa) &&
+      /8536/.test(pb8536[0].key || pb8536[0].khoa),
     { pb8536 }
   );
 

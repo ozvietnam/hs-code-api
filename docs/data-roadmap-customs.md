@@ -30,7 +30,7 @@
 | 3 | Thuế NK/VAT/FTA đúng? | `/api/tax` | Tốt số — thiếu điều kiện hưởng ưu đãi |
 | 4 | KT chuyên ngành / GP? | tax-enriched warnings | Có text — thiếu quy trình từng bước |
 | 5 | Rủi ro SHTT? | — | **Thiếu** |
-| 6 | Mã Loại khác — hàng thuộc phạm vi? | loai-khac corpus | Tốt |
+| 6 | Mã Loại khác — hàng thuộc phạm vi? | 968 tên hàng thật cho 458 trên 3.383 mã | Mỏng |
 | 7 | Hồ sơ chuẩn bị trước khi hàng về? | legal-docs | Có VB — chưa gắn checklist theo mã |
 
 ---
@@ -82,7 +82,6 @@ Map mỗi mã HS → `procedureId[]`, bước có `who` / `when` / severity `BLO
 ## Giai đoạn 4 — Phân loại sâu (liên tục)
 
 - Suggest exact-8: 25% → 45%+
-- Loại khác mining: 2.347 mã `canMine`
 - Precedent Oz (đã làm sạch)
 
 ---

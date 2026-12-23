@@ -67,9 +67,9 @@ openssl rand -hex 32
 | `/api/admin/overview` | GET | Yes | Admin KPI JSON (rewrite → `/api/dataset?resource=admin_overview`) |
 | `/api/oz-precedents?hs=` | GET | Yes | Oz historical declarations by HS code |
 | `/api/oz-precedents?q=` | GET | Yes | Oz precedents semantic search (needs GEMINI_API_KEY) |
-| `/api/products?hs=` | GET | No (open) | Sản phẩm ví dụ (Shopee/Taobao) cho mã HS Loại khác — 11,072 sản phẩm / 3,383 mã |
+| `/api/products?hs=` | GET | No (open) | Tên hàng thật từ tờ khai cho mã HS Loại khác — 968 tên / 458 mã; mã chưa có tên thì trả danh sách rỗng |
 | `/api/products?hs=A,B` | GET | No (open) | Batch tra nhiều mã cùng lúc |
-| `/api/products?stats=1` | GET | No (open) | Tổng quan corpus + priority queue đào sâu |
+| `/api/products?stats=1` | GET | No (open) | Quy mô kho tên hàng (số tên, số mã) |
 | `/api/data-quality` | GET | No (open) | Data quality report — anomaly tax.json + enriched (`?category=missingVat` lọc 1 nhóm; regen: `npm run data:quality-report`) |
 | `/api/trademark?q=` | GET | Yes | Trademark Watch — cảnh báo nhãn hiệu (VN nhập + TQ xuất); `&origin=CN` bật trục GACC (rewrite → `/api/dataset?resource=trademark`) |
 

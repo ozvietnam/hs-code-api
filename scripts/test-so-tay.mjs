@@ -259,8 +259,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht195 = phanTichHoiTruoc4So({ moTa: moTa195, ungVien: ['5911', '5907'] });
   assert(
     'OZV-2145 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 59.11 <-> 59.07 cho ca 195',
-    pb5911.length === 1 && pb5911[0].canCu === 'so-tay' && pb5911[0].nguon === 'nhom5911.nhom' && /59\.07/.test(pb5911[0].questionVi)
-      && pb5907.length === 1 && pb5907[0].canCu === 'so-tay' && pb5907[0].nguon === 'nhom5907.nhom' && /59\.11/.test(pb5907[0].questionVi)
+    pb5911.length === 1 && pb5911[0].canCu === 'so-tay' && pb5911[0].nguon === 'nhom5911.nhom' && /5907/.test(pb5911[0].key || pb5911[0].khoa)
+      && pb5907.length === 1 && pb5907[0].canCu === 'so-tay' && pb5907[0].nguon === 'nhom5907.nhom' && /5911/.test(pb5907[0].key || pb5907[0].khoa)
       && (g5911.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '5907')
       && (g5907.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '5911')
       && ht195.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -343,8 +343,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht187 = phanTichHoiTruoc4So({ moTa: moTa187, ungVien: ['3926', '9404'] });
   assert(
     'OZV-2155 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 39.26 <-> 94.04 cho ca 187',
-    pb3926.length === 1 && pb3926[0].canCu === 'so-tay' && pb3926[0].nguon === 'ch39.chuong' && /94\.04/.test(pb3926[0].questionVi)
-      && pb9404.length === 1 && pb9404[0].canCu === 'so-tay' && pb9404[0].nguon === 'nhom9404.nhom' && /39\.26/.test(pb9404[0].questionVi)
+    pb3926.length === 1 && pb3926[0].canCu === 'so-tay' && pb3926[0].nguon === 'ch39.chuong' && /9404/.test(pb3926[0].key || pb3926[0].khoa)
+      && pb9404.length === 1 && pb9404[0].canCu === 'so-tay' && pb9404[0].nguon === 'nhom9404.nhom' && /3926/.test(pb9404[0].key || pb9404[0].khoa)
       && (g3926.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9404')
       && (g9404.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3926')
       && ht187.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -434,8 +434,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht99 = phanTichHoiTruoc4So({ moTa: moTa99, ungVien: ['6104', '6111'] });
   assert(
     'OZV-2165 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 61.04 <-> 61.11 cho ca 176 (và ca 99)',
-    pb6104.length === 1 && pb6104[0].canCu === 'so-tay' && pb6104[0].nguon === 'ch61.chuong' && /61\.11/.test(pb6104[0].questionVi)
-      && pb6111.length === 1 && pb6111[0].canCu === 'so-tay' && pb6111[0].nguon === 'nhom6111.nhom' && /61\.04/.test(pb6111[0].questionVi)
+    pb6104.length === 1 && pb6104[0].canCu === 'so-tay' && pb6104[0].nguon === 'ch61.chuong' && /6111/.test(pb6104[0].key || pb6104[0].khoa)
+      && pb6111.length === 1 && pb6111[0].canCu === 'so-tay' && pb6111[0].nguon === 'nhom6111.nhom' && /6104/.test(pb6111[0].key || pb6111[0].khoa)
       && (g6104.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '6111')
       && (g6111.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '6104')
       && ht176.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -523,8 +523,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht124 = phanTichHoiTruoc4So({ moTa: moTa124, ungVien: ['6005', '6006'] });
   assert(
     'OZV-2173 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 60.05 <-> 60.06 cho ca 124',
-    pb6005.length === 1 && pb6005[0].canCu === 'so-tay' && pb6005[0].nguon === 'nhom6005.nhom' && /60\.06/.test(pb6005[0].questionVi)
-      && pb6006.length === 1 && pb6006[0].canCu === 'so-tay' && pb6006[0].nguon === 'nhom6006.nhom' && /60\.05/.test(pb6006[0].questionVi)
+    pb6005.length === 1 && pb6005[0].canCu === 'so-tay' && pb6005[0].nguon === 'nhom6005.nhom' && /6006/.test(pb6005[0].key || pb6005[0].khoa)
+      && pb6006.length === 1 && pb6006[0].canCu === 'so-tay' && pb6006[0].nguon === 'nhom6006.nhom' && /6005/.test(pb6006[0].key || pb6006[0].khoa)
       && (g6005.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '6006')
       && (g6006.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '6005')
       && ht124.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -617,10 +617,10 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht124 = phanTichHoiTruoc4So({ moTa: moTa124, ungVien: ['5903', '6004'] });
   assert(
     'OZV-2180 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 59.03 <-> 60.04 cho ca 124',
-    pb5903.length === 1 && pb5903[0].canCu === 'so-tay' && pb5903[0].nguon === 'nhom5903.nhom' && /60\.04/.test(pb5903[0].questionVi)
-      && pb6004.length === 1 && pb6004[0].canCu === 'so-tay' && pb6004[0].nguon === 'ch60.chuong' && /59\.03/.test(pb6004[0].questionVi)
-      && pbGio5903.length === 1 && /60\.04/.test(pbGio5903[0].questionVi)
-      && pbGio6004.length === 1 && /59\.03/.test(pbGio6004[0].questionVi)
+    pb5903.length === 1 && pb5903[0].canCu === 'so-tay' && pb5903[0].nguon === 'nhom5903.nhom' && /6004/.test(pb5903[0].key || pb5903[0].khoa)
+      && pb6004.length === 1 && pb6004[0].canCu === 'so-tay' && pb6004[0].nguon === 'ch60.chuong' && /5903/.test(pb6004[0].key || pb6004[0].khoa)
+      && pbGio5903.length === 1 && /6004/.test(pbGio5903[0].key || pbGio5903[0].khoa)
+      && pbGio6004.length === 1 && /5903/.test(pbGio6004[0].key || pbGio6004[0].khoa)
       && (g5903.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '6004')
       && (g6004.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '5903')
       && ht124.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -706,8 +706,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht195 = phanTichHoiTruoc4So({ moTa: moTa195, ungVien: ['5907', '6307'] });
   assert(
     'OZV-2187 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 59.07 <-> 63.07 cho ca 195',
-    pb5907.length === 1 && pb5907[0].canCu === 'so-tay' && pb5907[0].nguon === 'nhom5907.nhom' && /63\.07/.test(pb5907[0].questionVi)
-      && pb6307.length === 1 && pb6307[0].canCu === 'so-tay' && pb6307[0].nguon === 'ch63.chuong' && /59\.07/.test(pb6307[0].questionVi)
+    pb5907.length === 1 && pb5907[0].canCu === 'so-tay' && pb5907[0].nguon === 'nhom5907.nhom' && /6307/.test(pb5907[0].key || pb5907[0].khoa)
+      && pb6307.length === 1 && pb6307[0].canCu === 'so-tay' && pb6307[0].nguon === 'ch63.chuong' && /5907/.test(pb6307[0].key || pb6307[0].khoa)
       && (g5907.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '6307')
       && (g6307.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '5907')
       && ht195.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -794,8 +794,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht3 = phanTichHoiTruoc4So({ moTa: moTa162, ungVien: ['9013', '8541', '8543'] });
   assert(
     'OZV-2194 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 90.13 <-> 85.43 (và cụm [9013, 8541, 8543]) cho ca 162',
-    pb9013.length === 1 && pb9013[0].canCu === 'so-tay' && pb9013[0].nguon === 'nhom9013.nhom' && /85\.43/.test(pb9013[0].questionVi)
-      && pb8543.length === 1 && pb8543[0].canCu === 'so-tay' && pb8543[0].nguon === 'nhom8543.nhom' && /90\.13/.test(pb8543[0].questionVi)
+    pb9013.length === 1 && pb9013[0].canCu === 'so-tay' && pb9013[0].nguon === 'nhom9013.nhom' && /8543/.test(pb9013[0].key || pb9013[0].khoa)
+      && pb8543.length === 1 && pb8543[0].canCu === 'so-tay' && pb8543[0].nguon === 'nhom8543.nhom' && /9013/.test(pb8543[0].key || pb8543[0].khoa)
       && (g9013.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8543')
       && (g8543.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9013')
       && ht2.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -886,8 +886,8 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const ht4 = phanTichHoiTruoc4So({ moTa: moTa162, ungVien: ['9013', '8541', '8543', '8539'] });
   assert(
     'OZV-2197 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 90.13 <-> 85.39 (và cụm [9013, 8541, 8543, 8539]) cho ca 162',
-    pb9013.length === 1 && pb9013[0].canCu === 'so-tay' && pb9013[0].nguon === 'nhom9013.nhom' && /85\.39/.test(pb9013[0].questionVi)
-      && pb8539.length === 1 && pb8539[0].canCu === 'so-tay' && pb8539[0].nguon === 'nhom8539.nhom' && /90\.13/.test(pb8539[0].questionVi)
+    pb9013.length === 1 && pb9013[0].canCu === 'so-tay' && pb9013[0].nguon === 'nhom9013.nhom' && /8539/.test(pb9013[0].key || pb9013[0].khoa)
+      && pb8539.length === 1 && pb8539[0].canCu === 'so-tay' && pb8539[0].nguon === 'nhom8539.nhom' && /9013/.test(pb8539[0].key || pb8539[0].khoa)
       && (g9013.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8539')
       && (g8539.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9013')
       && ht2.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -994,10 +994,10 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const htPpf2 = phanTichHoiTruoc4So({ moTa: moTa104Ppf, ungVien: ['3919', '3926'] });
   assert(
     'OZV-2202 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 39.19 <-> 39.26 (và cụm [3919, 3926, 7007]) cho ca 104',
-    pb3919.length === 1 && pb3919[0].canCu === 'so-tay' && pb3919[0].nguon === 'nhom3919.nhom' && /39\.26/.test(pb3919[0].questionVi)
-      && pb3926.length === 1 && pb3926[0].canCu === 'so-tay' && pb3926[0].nguon === 'ch39.chuong' && /39\.19/.test(pb3926[0].questionVi)
-      && pbPpf3919.length === 1 && /39\.26/.test(pbPpf3919[0].questionVi)
-      && pbPpf3926.length === 1 && /39\.19/.test(pbPpf3926[0].questionVi)
+    pb3919.length === 1 && pb3919[0].canCu === 'so-tay' && pb3919[0].nguon === 'nhom3919.nhom' && /3926/.test(pb3919[0].key || pb3919[0].khoa)
+      && pb3926.length === 1 && pb3926[0].canCu === 'so-tay' && pb3926[0].nguon === 'ch39.chuong' && /3919/.test(pb3926[0].key || pb3926[0].khoa)
+      && pbPpf3919.length === 1 && /3926/.test(pbPpf3919[0].key || pbPpf3919[0].khoa)
+      && pbPpf3926.length === 1 && /3919/.test(pbPpf3926[0].key || pbPpf3926[0].khoa)
       && (g3919.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3926')
       && (g3926.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3919')
       && (gPpf3919.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3926')
@@ -1102,10 +1102,10 @@ assert('loaiTru mà câu nguồn chỉ nói "thường thuộc nhóm" bị loạ
   const htPpf2 = phanTichHoiTruoc4So({ moTa: moTa104Ppf, ungVien: ['7007', '3919'] });
   assert(
     'OZV-2208 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều 70.07 <-> 39.19 (và cụm [7007, 3919, 3926]) cho ca 104',
-    pb7007.length === 1 && pb7007[0].canCu === 'so-tay' && pb7007[0].nguon === 'nhom7007.nhom' && /39\.19/.test(pb7007[0].questionVi)
-      && pb3919.length === 1 && pb3919[0].canCu === 'so-tay' && pb3919[0].nguon === 'nhom3919.nhom' && /70\.07/.test(pb3919[0].questionVi)
-      && pbPpf7007.length === 1 && /39\.19/.test(pbPpf7007[0].questionVi)
-      && pbPpf3919.length === 1 && /70\.07/.test(pbPpf3919[0].questionVi)
+    pb7007.length === 1 && pb7007[0].canCu === 'so-tay' && pb7007[0].nguon === 'nhom7007.nhom' && /3919/.test(pb7007[0].key || pb7007[0].khoa)
+      && pb3919.length === 1 && pb3919[0].canCu === 'so-tay' && pb3919[0].nguon === 'nhom3919.nhom' && /7007/.test(pb3919[0].key || pb3919[0].khoa)
+      && pbPpf7007.length === 1 && /3919/.test(pbPpf7007[0].key || pbPpf7007[0].khoa)
+      && pbPpf3919.length === 1 && /7007/.test(pbPpf3919[0].key || pbPpf3919[0].khoa)
       && (g7007.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3919')
       && (g3919.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '7007')
       && (gPpf7007.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '3919')

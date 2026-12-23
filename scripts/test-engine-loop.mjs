@@ -29,6 +29,19 @@ check('câu trích đặc tính kiểm với hồ sơ GỐC → verified', r.res
 check('vòng 2 nhận chú giải + dòng biểu thuế nhóm 8201', /NHÓM 8201/.test(calls[1].user) && /82019000/.test(calls[1].user));
 check('có ECUS, dossier 3 thứ tiếng', r.ecus && r.dossier.product.nameEn === 'telescopic pole fruit picker knife');
 
+// 1b. Thông báo phân loại chỉ trùng chất liệu ("vải lưới polyester") không được kéo giày sang nhóm vải: đo máy thật 23/12/2026 ra 5903.90.90.
+{
+  const R1_GIAY = { product: { nameVi: 'Giày chạy bộ nam', nameEn: "Men's running shoes", purpose: 'chạy bộ, đi hàng ngày', material: 'mũ vải lưới polyester, đế ngoài cao su' }, hypotheses: [{ heading4: '6404', subheading6: '640411', confidence: 90, why: 'giày mũ vải, đế cao su' }], verify: { headings: ['6404'], codes8: ['64041190', '64041990'], unknowns: [] } };
+  const HOI = { decision: 'HOI', hs: '640411', confidence: 88, reason: 'chưa rõ đế có gắn đinh không', basis: [], conditions: [], alternatives: [{ hs: '64041190', whyNot: '' }], questions: [{ question: 'Đế giày có gắn đinh không?', fact: 'đế gắn đinh' }] };
+  const g = await run({ tenHang: 'Giày chạy bộ nam', chatLieu: 'mũ vải lưới polyester, đế ngoài cao su', congDung: 'chạy bộ, đi hàng ngày' }, [R1_GIAY, HOI, HOI, HOI]);
+  check('giày có mũ vải lưới polyester không bị thông báo về vải lưới kéo sang nhóm 59.03', (g.results || []).length > 0 && g.results.every((x) => x.hs.startsWith('64')), JSON.stringify([(g.results || []).map((x) => x.hs), g.status]));
+  // Ca thuận: thông báo TB-TCHQ về đúng loại hàng đó vẫn chốt được, kể cả khi AI đang đứng ở nhóm khác.
+  const R1_CPU = { product: { nameVi: 'Bộ vi xử lý trung tâm máy tính', nameEn: 'computer central processing unit', purpose: '', material: '' }, hypotheses: [{ heading4: '8473', subheading6: '847330', confidence: 80, why: 'bộ phận máy tính' }], verify: { headings: ['8473'], codes8: ['84733010', '84733090'], unknowns: [] } };
+  const HOI2 = { decision: 'HOI', hs: '847330', confidence: 80, reason: 'chưa rõ dạng tấm mạch', basis: [], conditions: [], alternatives: [{ hs: '84733010', whyNot: '' }], questions: [{ question: 'Hàng có phải tấm mạch in đã lắp ráp không?', fact: 'tấm mạch' }] };
+  const m = await run({ tenHang: 'Bộ vi xử lý trung tâm máy tính' }, [R1_CPU, HOI2, HOI2, HOI2]);
+  check('ca thuận: thông báo cùng loại hàng (vi xử lý) vẫn chốt 85423100', m.results?.[0]?.hs === '85423100' && m.status === 'REVIEW', JSON.stringify([(m.results || []).map((x) => x.hs), m.status]));
+}
+
 // 0b. Đo ms từng pha (backlog 09 bước 0): phases có r1Ms/gatherMs/llmMs hợp lệ, tổng khớp engine.ms.
 {
   const ph = r.engine.phases || {};
@@ -139,6 +152,20 @@ check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_
 r = await run(KNIFE, [R1_KNIFE, { decision: 'CHOT', hs: '82019000', confidence: 85, reason: 'x', basis: [{ stream: 'SAN_PHAM', claim: 'hái cau', evidence: '用于摘取槟榔' }], conditions: [{ fact: 'Hàng KHÔNG phải kéo cắt cành có vòng xỏ ngón tay', status: 'UNKNOWN', evidence: '' }, { fact: 'Vận hành bằng tay, không có động cơ', status: 'UNKNOWN', evidence: '' }, { fact: 'Chiều dài cán', status: 'UNKNOWN', evidence: '' }], alternatives: [], questions: [] }]);
 check('điều kiện phủ định không thành câu hỏi; điều kiện khẳng định (kể cả có chữ "không" bên trong) thì có', r.missing.some((m) => /Chiều dài cán/.test(m)) && r.missing.some((m) => /Vận hành bằng tay/.test(m)) && !r.missing.some((m) => /KHÔNG phải kéo/.test(m)), JSON.stringify(r.missing));
 
+// Khách chỉ gửi tên Việt, vòng 1 chép tên đó vào nameZh: ô tên tiếng Trung trả ra phải trống (máy thật 23/12/2026). Có chữ Hán thì giữ.
+for (const [zh, mong] of [['Dao hái cau cán dài 12 m', ''], ['摘割槟榔刀伸缩杆', '摘割槟榔刀伸缩杆']]) {
+  const kq = await run(KNIFE, [{ ...R1_KNIFE, product: { ...R1_KNIFE.product, nameZh: zh } }, { decision: 'CHOT', hs: '82019000', confidence: 88, reason: 'dụng cụ cầm tay', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'dùng hái cau', evidence: '用于摘取槟榔' }], conditions: [], alternatives: [], questions: [] }]);
+  check(`tên tiếng Trung trả ra: "${zh}" → "${mong}"`, kq.dossier?.product?.nameZh === mong && kq.dossier.product.nameVi === 'dao hái cau cán dài', JSON.stringify(kq.dossier?.product));
+  const loi = await run(KNIFE, [{ ...R1_KNIFE, product: { ...R1_KNIFE.product, nameZh: zh } }, new Error('hết giờ'), new Error('hết giờ')]);
+  check(`tên tiếng Trung trả ra khi vòng 2 hỏng: "${zh}" → "${mong}"`, loi.dossier?.product?.nameZh === mong && !loi.results.length, JSON.stringify(loi.dossier?.product));
+}
+// Tờ khai cũ của món hàng khác không được lọt ra ngoài (máy thật 23/12/2026: "Quặng sắt" bị gợi ý 84099139 "Bộ hơi động cơ xe máy", kèm lý do soát và mười mã lạc).
+{
+  const QUANG = { decision: 'CHOT', hs: '26011190', confidence: 90, reason: 'quặng sắt chưa nung kết', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, { stream: 'CHU_GIAI', claim: 'nhóm 26.01', ref: '2601' }], conditions: [], alternatives: [], questions: [] };
+  const kq = await run({ tenHang: 'Quặng sắt chưa nung kết' }, [{ product: { nameVi: 'quặng sắt', nameEn: 'iron ore', nameZh: '', purpose: 'luyện gang', mechanism: 'không áp dụng', material: 'quặng', form: 'nguyên liệu', evidence: {} }, hypotheses: [{ chapter: '26', heading4: '2601', subheading6: '260111', why: 'quặng sắt', confidence: 90 }], verify: { searchVi: ['quặng sắt'], codes8: ['26011190'], micQuery: null, unknowns: [] } }, QUANG, QUANG, QUANG]);
+  const pa = (kq.dossier?.declarationOptions || []).map((o) => o.hs);
+  check('tờ khai cũ của món hàng khác không ra phương án, lý do soát, precedentCodes', kq.results[0]?.hs === '26011190' && pa[0] === '26011190' && !pa.some((h) => !h.startsWith('26')) && !(kq.review?.reasons || []).some((x) => /Tiền lệ Oz/.test(x)) && !kq.candidates.precedentCodes.some((x) => !x.hs.startsWith('26')), JSON.stringify([kq.results[0]?.hs, pa, kq.review, kq.candidates.precedentCodes]));
+}
 // 6a. Tiền lệ Oz khớp cao nhưng khác nhóm → cờ xem lại (không chặn, không đổi mã)
 const ozMod = require('../lib/oz-precedent-search');
 const origOz = ozMod.searchOzByKeyword;
@@ -229,6 +256,11 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   gth = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: true });
   check('trang lạc bị bỏ khỏi pages, giữ cùng chương, đồng thuận 8536, queryKind name', gth.mic?.pages.length === 2 && gth.mic.droppedOffChapter === 1 && gth.mic.consensus.heading4 === '8536' && gth.mic.queryKind === 'name' && !/Fishing Rod/.test(gth.pack), JSON.stringify(gth.mic));
   micMod.micLookup = savedMic;
+  // 8c2. Khối chính sách luôn ghi "không có yêu cầu quản lý bắt buộc" kể cả mã phải xin phép: bật HS_GOI_BO_CHINH_SACH thì bỏ hẳn, phần khác của gói giữ nguyên.
+  const doi = async (co) => { const cu = process.env.HS_GOI_BO_CHINH_SACH; if (co) process.env.HS_GOI_BO_CHINH_SACH = co; else delete process.env.HS_GOI_BO_CHINH_SACH; const { pack } = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: false }); if (cu === undefined) delete process.env.HS_GOI_BO_CHINH_SACH; else process.env.HS_GOI_BO_CHINH_SACH = cu; return pack; };
+  const [tat, bat] = [await doi(''), await doi('on')];
+  check('bật HS_GOI_BO_CHINH_SACH: gói vòng 2 không còn câu sai về chính sách', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat), bat.slice(0, 200));
+  check('bật HS_GOI_BO_CHINH_SACH: các khối khác của gói còn đủ', ['HỒ SƠ GỐC', 'GIẢ THUYẾT VÒNG 1', 'CHÚ GIẢI', 'TIỀN LỆ OZ'].every((k) => bat.includes(k)));
 }
 
 // 8d. Backlog 09 bước 2: 3 truy vấn made-in-china bắn ĐỒNG THỜI (không xếp hàng chờ nhau) nhưng vẫn
@@ -382,6 +414,52 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('nhãn hồ sơ: mọi dòng có nội dung của HỒ SƠ GỐC chép nguyên văn kèm nhãn → kiểm được', content.length === 12 && !lech.length, JSON.stringify([content.length, lech]));
   check('nhãn hồ sơ: dòng tiêu đề mục (chỉ có nhãn) không phải câu trích', headers.length === 3 && headers.every((l) => verifyQuote(l, srcRich) === 'bad'), JSON.stringify(headers));
 }
+
+  // Máy thật 23/12/2026: khách ghi "chưa qua nung kết", AI chọn dòng dưới "Đã nung kết". Máy đổi sang dòng đối ứng, không gọi thêm AI.
+  const QUANG = { tenHang: 'Quặng sắt chưa qua nung kết, khoáng Goethite, hàm lượng sắt 64,3 phần trăm' };
+  const R1_QUANG = { product: { nameVi: 'quặng sắt', nameEn: 'iron ore', nameZh: '', purpose: 'luyện gang', mechanism: 'không áp dụng', material: 'quặng', form: 'nguyên liệu', evidence: { material: 'Quặng sắt' } }, hypotheses: [{ chapter: '26', heading4: '2601', subheading6: '260112', why: 'quặng sắt', confidence: 90 }], verify: { searchVi: ['quặng sắt'], codes8: ['26011290'], micQuery: null, unknowns: [] } };
+  const R2_QUANG = { decision: 'CHOT', hs: '26011290', confidence: 92, reason: 'quặng sắt nhóm 26.01', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt chưa qua nung kết' }, { stream: 'CHU_GIAI', claim: 'nhóm 26.01', ref: '2601' }], conditions: [], alternatives: [{ hs: '26011190', whyNot: 'không nung kết' }], questions: [] };
+  const rq = await run(QUANG, [R1_QUANG, R2_QUANG, R2_QUANG, R2_QUANG]);
+  check('dòng ngược lời khách: "chưa qua nung kết" → 26011190, bỏ 26011290, vẫn 2 lượt AI', calls.length === 2 && rq.results[0]?.hs === '26011190' && !rq.results.some((x) => x.hs === '26011290') && /Chưa nung kết/.test(rq.results[0]?.reason || ''), JSON.stringify([calls.length, rq.status, rq.results.map((x) => [x.hs, x.reason])]));
+
+  check('dòng ngược lời khách: đổi dòng thì tin cậy không quá 60 và cần người xem', rq.results[0]?.confidence <= 60 && rq.review?.needed === true, JSON.stringify([rq.results[0]?.confidence, rq.review]));
+  // AI hỏi lại đúng điều khách đã nói: đổi dòng rồi thì bỏ câu đó, giữ câu khác.
+  const cauNung = { question: 'Quặng đã nung kết hay chưa?', fact: 'nung kết' }; const cauHat = { question: 'Cỡ hạt bao nhiêu mm?', fact: 'cỡ hạt' };
+  for (const [ten, cauHoi, conLai] of [['chỉ hỏi nung kết', [cauNung], 0], ['hỏi cả cỡ hạt', [cauNung, cauHat], 1]]) {
+    const kq = await run(QUANG, [R1_QUANG, { ...R2_QUANG, decision: 'HOI', questions: cauHoi }, { ...R2_QUANG, decision: 'HOI', questions: cauHoi }, { ...R2_QUANG, decision: 'HOI', questions: cauHoi }]);
+    const hoi = kq.nextAction?.questions || [];
+    check(`dòng ngược lời khách, ${ten}: → 26011190, không hỏi lại điều khách đã nói`, kq.results[0]?.hs === '26011190' && hoi.length === conLai && !hoi.some((q) => /nung kết/.test(q.questionVi)), JSON.stringify([kq.status, kq.results.map((x) => x.hs), hoi]));
+  }
+  // Thông số gửi dạng mảng cũng là lời khách.
+  const rm = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs: ['chưa qua nung kết', 'cỡ hạt dưới 15 cm'] }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
+  check('dòng ngược lời khách: thông số dạng mảng cũng được đọc', rm.results[0]?.hs === '26011190', JSON.stringify([rm.status, rm.results.map((x) => x.hs)]));
+  for (const specs of [[{ ten: 'Nung kết', giaTri: 'không' }], [{ id: '7', ten: 'Nung kết', giaTri: 'không', donVi: 'lần' }], { 'Cỡ hạt': 'dưới 15 cm', 'Nung kết': 'không' }]) {
+    const ro = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
+    check(`dòng ngược lời khách: thông số dạng ${JSON.stringify(specs)} cũng được đọc`, ro.results[0]?.hs === '26011190', JSON.stringify([ro.status, ro.results.map((x) => x.hs)]));
+  }
+  // Mã AI chọn đang ĐÚNG và khách ghi đúng như vậy ở thông số: không được lật.
+  for (const them of [{ specs: [{ ten: 'Nung kết', giaTri: false }] }, { specs: { 'Nung kết': false } }, { specs: ['Nung kết: không rõ'] }, { facts: [{ attribute: 'sintered', labelVi: 'Nung kết', valueVi: 'không' }] }]) {
+    const R2_DUNG = { ...R2_QUANG, hs: '26011190', basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]], alternatives: [] };
+    const rg = await run({ tenHang: 'Quặng sắt, khoáng Goethite', ...them }, [R1_QUANG, R2_DUNG, R2_DUNG, R2_DUNG]);
+    check(`dòng ngược lời khách: mã đúng 26011190 giữ nguyên với ${JSON.stringify(them)}`, rg.results[0]?.hs === '26011190', JSON.stringify([rg.status, rg.results.map((x) => x.hs)]));
+  }
+  // AI hỏi "có dùng điện hay quay tay" trong khi khách đã ghi quay tay: đổi dòng, không hỏi lại, tin cậy vẫn không quá 60 sau mọi bước cộng điểm.
+  const LOC = { tenHang: 'Bình lọc nước gia đình 1.000 lít/giờ quay tay' };
+  const R1_LOC = { product: { nameVi: 'bình lọc nước', nameEn: 'water filter', nameZh: '', purpose: 'lọc nước', mechanism: 'lọc', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8421', subheading6: '842121', why: 'máy lọc nước', confidence: 90 }], verify: { searchVi: ['bình lọc nước'], codes8: ['84212122'], micQuery: null, unknowns: [] } };
+  const R2_LOC = { decision: 'HOI', hs: '84212122', confidence: 92, reason: 'lọc nước 84.21', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'bình lọc nước', evidence: 'Bình lọc nước' }, { stream: 'CHU_GIAI', claim: 'nhóm 84.21', ref: '8421' }], conditions: [], alternatives: [], questions: [{ question: 'Bình lọc nước có dùng điện hay quay tay?', fact: 'nguồn năng lượng' }] };
+  const rl = await run(LOC, [R1_LOC, R2_LOC, R2_LOC, R2_LOC]);
+  check('dòng ngược lời khách: khách ghi quay tay thì không hỏi lại điện hay quay tay, tin cậy không quá 60', rl.results[0]?.hs === '84212123' && rl.results[0].confidence <= 60 && !(rl.nextAction?.questions || []).some((q) => /quay tay/.test(q.questionVi)) && rl.review?.needed === true, JSON.stringify([rl.status, rl.results.map((x) => [x.hs, x.confidence]), rl.nextAction?.questions, rl.review]));
+  // Không có dòng đối ứng duy nhất: giữ mã, nhưng nói rõ và cần người xem.
+  const HUT = { tenHang: 'Máy hút mùi nhà bếp chưa lắp bộ phận lọc' };
+  const R1_HUT = { product: { nameVi: 'máy hút mùi', nameEn: 'cooker hood', nameZh: '', purpose: 'hút mùi bếp', mechanism: 'quạt hút', material: 'thép', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841460', why: 'nắp chụp hút có quạt', confidence: 90 }], verify: { searchVi: ['máy hút mùi'], codes8: ['84146011'], micQuery: null, unknowns: [] } };
+  const R2_HUT = { decision: 'CHOT', hs: '84146011', confidence: 92, reason: 'nắp chụp hút 84.14', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'máy hút mùi', evidence: 'Máy hút mùi nhà bếp' }, { stream: 'CHU_GIAI', claim: 'nhóm 84.14', ref: '8414' }], conditions: [], alternatives: [], questions: [] };
+  const rh = await run(HUT, [R1_HUT, R2_HUT, R2_HUT, R2_HUT]);
+  const coCu = process.env.HS_CHAN_CHOT_DONG_HOI_R1; process.env.HS_CHAN_CHOT_DONG_HOI_R1 = 'on';
+  const HUT_HOI = { ...R2_HUT, decision: 'HOI', questions: [{ question: 'Chiều ngang tối đa bao nhiêu cm?', fact: 'chiều ngang' }] };
+  const rh2 = await run(HUT, [R1_HUT, HUT_HOI, HUT_HOI, HUT_HOI]);
+  if (coCu === undefined) delete process.env.HS_CHAN_CHOT_DONG_HOI_R1; else process.env.HS_CHAN_CHOT_DONG_HOI_R1 = coCu;
+  check('dòng ngược lời khách, không có dòng thay mà đang hỏi thêm: vẫn báo người xem', rh2.results[0]?.hs !== '84146011' || (rh2.review?.needed === true && rh2.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach')), JSON.stringify([rh2.status, rh2.results.map((x) => [x.hs, x.confidence]), rh2.review]));
+  check('dòng ngược lời khách, không có dòng thay: cần người xem, có lý do và cảnh báo, tin cậy không quá 60', rh.results[0]?.hs !== '84146011' || (rh.review?.needed === true && /Khách nói rõ/.test(rh.review.reasons.join(' ')) && rh.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach') && rh.results[0].confidence <= 60), JSON.stringify([rh.status, rh.results.map((x) => [x.hs, x.confidence]), rh.review, rh.antiPatternWarnings]));
 
 // ── OZV-398: dàn mục chú giải noteOutline trong headingBlock (thay clip 450 làm 203/235 nhóm mất mục con) ──
 {
