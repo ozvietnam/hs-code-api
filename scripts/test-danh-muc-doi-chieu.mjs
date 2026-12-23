@@ -1,6 +1,6 @@
 import './test-isolate-data.mjs';
 // Văn bản chỉ là danh mục ĐỐI CHIẾU mã, "tự nó không phải giấy phép" (09/2024/TT-BYT, 17/2023/TT-BNNPTNT): có mã trong bảng chưa phải là bị chặn.
-// Trước đây 136 mã bị báo chặn vì vậy; nhận bản sổ 23/12/2026 mà không sửa thì thêm 200 mã nữa, trong đó có quặng sắt ("Dược liệu làm thuốc": Tử thạch).
+// Trước đây 80 mã có dòng báo chặn vì vậy; nhận thẳng bản sổ 23/12/2026 thì 173 mã nữa nhảy lên chặn, trong đó có quặng sắt ("Dược liệu làm thuốc": Tử thạch).
 import { createRequire } from 'node:module';
 import { boKiem } from './lib-luat.mjs';
 
@@ -19,7 +19,8 @@ for (const [ma, ten, re, dk] of [
   const l = dong(ma, re).filter(CS);
   kiem(`${ma} ${ten}: nhắc kèm điều kiện, không báo chặn`, l.length > 0 && l.every((x) => x.level === 'NOTICE' && dk.test(x.text) && /chỉ khi hàng là/.test(x.text)), JSON.stringify(l));
 }
-for (const [ma, ten] of [['30049049', 'thuốc'], ['33049100', 'mỹ phẩm'], ['29391190', 'dược chất gây nghiện']]) {
+for (const [ma, ten] of [['30049049', 'thuốc'], ['33049100', 'mỹ phẩm'], ['29391190', 'dược chất gây nghiện'], ['29371200', 'insulin'], ['29411011', 'amoxicillin'], ['29182200', 'aspirin'],
+  ['29349100', 'chất hướng thần nêu tên INN'], ['29397900', 'alkaloit độc']]) {
   const l = dong(ma, /09\/2024\/TT-BYT/).filter(CS);
   kiem(`CA NGƯỢC ${ma} ${ten}: vẫn báo chặn`, l.some((x) => x.level === 'BLOCKING'), JSON.stringify(l));
 }
@@ -30,9 +31,21 @@ for (const [ma, ten] of [['30049049', 'thuốc'], ['33049100', 'mỹ phẩm'], [
   const xet = (hangText) => classifyPolicy(cites, {}, bang('94016100', '17/2023/TT-BNNPTNT', 'Bảng đối chiếu mã HS Mục II'), [], { hs: '94016100', hangText }).policyLines.find((l) => l.text.startsWith(cites));
   kiem('ghế gỗ trắc thuộc Phụ lục CITES: báo chặn; ghế gỗ thông: nhắc kèm điều kiện', xet('Ghế gỗ trắc thuộc phụ lục II CITES')?.level === 'BLOCKING' && xet('Ghế gỗ thông nhồi đệm')?.level === 'NOTICE', JSON.stringify([xet('Ghế gỗ trắc thuộc phụ lục II CITES'), xet('Ghế gỗ thông nhồi đệm')]));
 }
+{
+  // Động vật sống thuộc loài CITES giữ mức chặn; cafein còn là phụ gia đồ uống nên chỉ lưu ý. Tên hàng không nói tới thì "chưa kiểm", không phải "đã kiểm, không thuộc".
+  const cs = (ma, ten) => (buildTaxLookup(ma, { origin: 'CN', name: ten }).policyLines || []).find((l) => !l.soHieu && /09\/2024\/TT-BYT|17\/2023\/TT-BNNPTNT/.test(l.text)) || {};
+  for (const [ma, ten] of [['01061100', 'Khỉ đuôi dài sống'], ['01062000', 'Trăn sống Python molurus']]) kiem(`CA NGƯỢC ${ma} ${ten}: diện CITES vẫn báo chặn`, cs(ma, ten).level === 'BLOCKING', JSON.stringify(cs(ma, ten)));
+  for (const [ma, ten, muc, doiChieu] of [
+    ['28012000', 'Iod nguyên liệu dược', 'BLOCKING', 'DA_KIEM_KHOP'], ['28012000', 'iod nguyen lieu lam thuoc', 'BLOCKING', 'DA_KIEM_KHOP'], ['29054400', 'Sorbitol USP', 'BLOCKING', 'DA_KIEM_KHOP'],
+    ['28012000', 'Iod công nghiệp', 'NOTICE', 'CHUA_KIEM'], ['28012000', 'Iod không dùng làm thuốc', 'NOTICE', 'CHUA_KIEM'], ['28332500', 'Đồng sulfat làm thuốc trừ nấm', 'NOTICE', 'CHUA_KIEM'], ['29393000', 'Cafein pha đồ uống', 'NOTICE', 'CHUA_KIEM'],
+    ['94016100', 'Ghế gỗ không thuộc phụ lục CITES', 'NOTICE', 'CHUA_KIEM'],
+  ]) { const l = cs(ma, ten); kiem(`${ma} "${ten}": ${muc}, ${doiChieu}`, l.level === muc && l.doiChieuTenHang === doiChieu, JSON.stringify(l)); }
+  const t0 = Date.now(); for (const x of ['khong lam thuoc ', 'khong ', 'thuoc tru ', 'nguyen lieu ']) cs('28012000', x.repeat(40000)); kiem('tên hàng 40.000 cụm lặp dưới 2 giây mỗi mẫu', Date.now() - t0 < 8000, Date.now() - t0);
+}
 kiem('cát, cao lanh nhập khẩu: 11/2026/TT-BXD chỉ áp khi xuất khẩu, không đòi giấy phép nhập', ['25051000', '25070000'].every((ma) => { const l = dong(ma, /^Danh mục liên quan — 11\/2026\/TT-BXD|giấy phép nhập khẩu/); return l.length && l.every((x) => x.level === 'INFO' && /chỉ áp khi XUẤT KHẨU/.test(x.text)); }), JSON.stringify(dong('25051000', /11\/2026/)));
 {
   const mo = Object.keys(taxData).filter((m) => /^\d{7}[05]$/.test(m)).flatMap((m) => dong(m, /^Danh mục liên quan/)); const coY = mo.filter((l) => /: \S/.test(l.text));
   kiem(`dòng "Danh mục liên quan" nói rõ liên quan chuyện gì (${coY.length}/${mo.length})`, coY.length > mo.length * 0.8 && !mo.some((l) => /\($|: (?:cột|trừ|bản gốc)/i.test(l.text)));
+  kiem('dòng CITES giữ số phụ lục', mo.filter((l) => /17\/2023.*Mục I{1,2} /.test(l.text)).every((l) => /thuộc I{1,3}[AB]?\b/.test(l.text)));
 }
 xong();
