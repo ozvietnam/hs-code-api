@@ -209,10 +209,12 @@ await test('6. T1 một lượt Móng tay giả -> 39269099 đạt kiemVet 4 b�
 
 await test('6b. T1 một lượt không phễu: dấu "đã kiểm vết" theo vết của chính mục từ điển, không theo vết máy dựng lại', async () => {
   // Vết của mục đạt kiemVet: ghi dấu đã kiểm.
-  const dat = await diBacPhanLoai({ tenHang: 'Hạt dao bào', chatLieu: 'thép' }, { kemRuiRo: false });
+  const dat = await diBacPhanLoai({ tenHang: 'Hạt dao bào', chatLieu: 'thép', congDung: 'bào gỗ' }, { kemRuiRo: false });
   assert.equal(dat.maChot, '82082000');
   assert.equal(dat.nguonQuyetDinh, 'CUA_A_MOT_LUOT_DA_KIEM_VET');
   assert.equal(JSON.stringify(dat.hopDongKetQua.review.reasons).includes('chưa đạt kiểm vết'), false);
+  const thieuCongDung = await diBacPhanLoai({ tenHang: 'Hạt dao bào', chatLieu: 'thép' }, { kemRuiRo: false });
+  assert.ok(!/^CUA_A_MOT_LUOT/.test(thieuCongDung.nguonQuyetDinh || ''), 'dao gia công gỗ và dao gia công kim loại là hai dòng khác nhau của 82.08');
   // Ca ngược: vết đạt nhưng khách chưa nói dữ kiện quyết mã (hạt dao thép là 82.08, gốm kim loại là 82.09; giày, túi, thắt lưng theo chất liệu) → không chốt một lượt.
   for (const tenHang of ['Hạt dao bào', 'Giày sục nữ', 'Túi xách du lịch', 'Vải dệt kim sợi ngang', 'Cài áo', 'Màng nhựa chống dính', 'Giày thời trang độn đế', 'Thắt lưng da', 'Vấu 3 cạnh']) {
     const kq = await diBacPhanLoai({ tenHang }, { kemRuiRo: false });
@@ -875,14 +877,14 @@ await test('27b. Phễu có nhóm khác và trần Bước 0 dưới 8: chỉ gi
     hieuHangBuoc0: () => ({ tranBacChoPhep: 2, choPhepTimUngVien: true, cauTruyVanCuaA: 'hạt dao bào', cauHoiMoCua4So: [], thuocTinhDaXacMinh: dauVao.chatLieu ? { material: dauVao.chatLieu } : {} }),
     hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '8208' }, { ma4: '8209' }, { ma4: '8205' }] }),
   });
-  const giu = await chay({ tenHang: 'Hạt dao bào', chatLieu: 'thép' });
+  const giu = await chay({ tenHang: 'Hạt dao bào', chatLieu: 'thép', congDung: 'bào gỗ' });
   assert.equal(giu.trangThai, TRANG_THAI_H4.CHOT);
   assert.equal(giu.maChot, '82082000');
   assert.equal(giu.kiemVet.dat, true);
   assert.equal(giu.daChot, false, 'mục còn giả định thì chỉ là mã dự kiến, chờ người khai xác nhận');
   assert.equal(giu.hopDongKetQua.status, 'REVIEW');
   // Ca ngược: khách chưa nói chất liệu, thêm chữ vào tên, hoặc chất liệu trái giả định, thì theo phễu như trước.
-  for (const dauVao of [{ tenHang: 'Hạt dao bào' }, { tenHang: 'Hạt dao bào', moTa: 'lắp trên máy tiện' }, { tenHang: 'Hạt dao bào gỗ' }, { tenHang: 'Hạt dao bào', chatLieu: 'nhựa' }]) {
+  for (const dauVao of [{ tenHang: 'Hạt dao bào' }, { tenHang: 'Hạt dao bào', chatLieu: 'thép' }, { tenHang: 'Hạt dao bào', moTa: 'lắp trên máy tiện' }, { tenHang: 'Hạt dao bào gỗ' }, { tenHang: 'Hạt dao bào', chatLieu: 'nhựa' }]) {
     const kq = await chay(dauVao);
     assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI, JSON.stringify(dauVao));
     assert.equal(kq.maChot, null);
