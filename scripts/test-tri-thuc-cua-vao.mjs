@@ -90,13 +90,21 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
     ['PET là poly(etylen terephtalat)', 'Màng PET trong 50 micron cuộn 1000m', '39206299', [], false],
     ['thép không gỉ và inox là một', 'Chảo thép không gỉ nhà bếp', '73239310', ['chất liệu: Inox 430'], false],
     ['không có giả định', 'Bàn phím máy tính có dây', '84716030', [], false],
+    ['nhóm chỉ gom theo vật liệu (39.26), khách chưa nói vật liệu', 'Phụ kiện lắp vào đồ nội thất, thân xe', '39263000', [], true],
+    ['nhóm chỉ gom theo vật liệu, khách đã nói', 'Phụ kiện nhựa lắp vào đồ nội thất', '39263000', [], false],
+    ['khách nói đúng vật liệu của dòng cùng cấp: nhựa là plastic', 'Khung ghế plastic', '94019999', [], true],
+    ['khách nói đúng vật liệu của dòng cùng cấp: nhựa', 'Khung ghế nhựa', '94019999', [], true],
   ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
   // Điều không hỏi thì phải nói ra: mọi dòng cùng cấp mà mã ngầm loại đều nằm trong lời hướng dẫn, không điều nào bị bỏ qua im lặng.
   const { giaDinhTuBieu } = require('../lib/tri-thuc/du-kien-lo.js');
   for (const [cau, ma, dong] of [['Khay giấy đựng thực phẩm', '48236900', /Từ tre/], ['Ghế nhựa', '94018000', /Ghế dùng cho phương tiện bay/], ['Micro không dây', '85181019', /dải tần số/], ['Đèn LED chiếu sáng ngoài trời dạng dây', '94054260', /Đèn pha/], ['Cánh quạt ly tâm lồng sóc', '84149029', /máy thổi khí/i], ['Thẻ nhớ microSD 128GB Class10 UHS-I', '85235119', /máy vi tính/]]) {
-    const { khongPhai } = giaDinhTuBieu(cau, ma); const k = (await timTriThuc(cau)).ketLuan;
-    ca(`nói rõ dòng cùng cấp đã ngầm loại: "${cau}"`, khongPhai.some((x) => dong.test(x)) && (!/^Đủ căn cứ/.test(k?.huongDan || '') || /hàng không phải "/.test(k.huongDan)), JSON.stringify([khongPhai.slice(0, 3), k?.huongDan]));
+    const noi = giaDinhTuBieu(cau, ma); const k = (await timTriThuc(cau)).ketLuan;
+    ca(`nói rõ dòng cùng cấp đã ngầm loại: "${cau}"`, noi.some((x) => /^hàng không phải "/.test(x) && dong.test(x)) && (!/^Đủ căn cứ/.test(k?.huongDan || '') || (/hàng không phải "/.test(k.huongDan) && k.giaDinh.some((x) => /^hàng không phải "/.test(x)))), JSON.stringify([noi, k?.huongDan]));
   }
+  for (const [cau, ma, mau] of [['Còi xe máy điện', '85123010', /hàng là loại "[^"]*lắp ráp/], ['Lốp xe đạp', '40115000', /hàng là loại "[^"]*cao su/]]) {
+    const noi = giaDinhTuBieu(cau, ma); ca(`nói rõ điều biểu thuế đòi mà khách chưa nói: "${cau}"`, noi.some((x) => mau.test(x)), JSON.stringify(noi));
+  }
+  ca('khách nói đúng vật liệu của dòng cùng cấp thì không nói "hàng không phải" dòng đó', !giaDinhTuBieu('Khung ghế plastic', '94019999').some((x) => /không phải[^;]*bằng plastic/iu.test(x)), JSON.stringify(giaDinhTuBieu('Khung ghế plastic', '94019999')));
   const cauHoi = [['Mũ nida đội đầu', '65050010', ['làm từ vải dệt kim, nỉ (không tết ghép từ dải nhóm 65.04 (sợi), không bằng da nhóm 65.06) và sử dụng cho mục đích tôn giáo']], ['Vòng đệm thép', '62042300', ['vải dệt thoi không thuộc nhóm 59.03, 59.06 hoặc 59.07']], ['Gầu tải nhựa', '84313990', []]]
     .flatMap(([q, ma, giaDinh]) => duKienChuaNoi(q, { ma, giaDinh }));
   ca('câu đem hỏi khách không nhắc số nhóm, không cụt, không lệch ngoặc', cauHoi.length >= 3 && cauHoi.every((c) => !/\d{2}\.\d{2}|nhóm \d/.test(c) && !/[,;:(]$|\)/.test(c)), cauHoi.join(' | '));
