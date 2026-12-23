@@ -189,8 +189,8 @@ const that = chayCaDoiChungVatLieu(['8546', '8547']);
   const g9031 = soTayGates({ hs: '90318090', productText: moTa138, productName: 'Module cảm biến chuyển động', candidateHeadings: ['9031', '8543'] });
   const ht138 = phanTichHoiTruoc4So({ moTa: moTa138, ungVien: ['8543', '9031'] });
   check('H4 OZV-2134 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 138',
-    pb8543.length === 1 && pb8543[0].nguon === 'nhom8543.nhom' && /90\.31/.test(pb8543[0].questionVi)
-    && pb9031.length === 1 && pb9031[0].nguon === 'nhom9031.nhom' && /85\.43/.test(pb9031[0].questionVi)
+    pb8543.length === 1 && pb8543[0].nguon === 'nhom8543.nhom' && pb8543[0].key.includes('9031')
+    && pb9031.length === 1 && pb9031[0].nguon === 'nhom9031.nhom' && pb9031[0].key.includes('8543')
     && (g8543.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '9031')
     && (g9031.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8543')
     && ht138.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -263,9 +263,9 @@ const that = chayCaDoiChungVatLieu(['8546', '8547']);
   const gOng8421 = soTayGates({ hs: '84219900', productText: moTaOngThongDung, productName: moTaOngThongDung, candidateHeadings: ['8421', '7304'] });
   const ht140 = phanTichHoiTruoc4So({ moTa: moTa140, ungVien: ['8421', '7304'] });
   check('I4 OZV-2143 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 140',
-    pb8421.length === 1 && /84\.21/.test(pb8421[0].questionVi) && /73\.04/.test(pb8421[0].questionVi)
-    && pb7304.length === 1 && pb7304[0].nguon === 'nhom7304.nhom' && /84\.21/.test(pb7304[0].questionVi)
-    && pbOng8421.length === 1 && pbOng8421[0].nguon === 'nhom8421.nhom' && /73\.04/.test(pbOng8421[0].questionVi)
+    pb8421.length === 1 && pb8421[0].key.includes('8421') && pb8421[0].key.includes('7304')
+    && pb7304.length === 1 && pb7304[0].nguon === 'nhom7304.nhom' && pb7304[0].key.includes('8421')
+    && pbOng8421.length === 1 && pbOng8421[0].nguon === 'nhom8421.nhom' && pbOng8421[0].key.includes('7304')
     && (gVoLoi7304.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8421')
     && (gOng8421.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '7304')
     && ht140.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC
@@ -338,8 +338,8 @@ const that = chayCaDoiChungVatLieu(['8546', '8547']);
   const g8215 = soTayGates({ hs: '82152000', productText: moTa174, productName: 'Bộ dao gọt', candidateHeadings: ['8215', '8211'] });
   const ht174 = phanTichHoiTruoc4So({ moTa: moTa174, ungVien: ['8211', '8215'] });
   check('J4 OZV-2154 (thuận): cauPhanBietNhom, soTayGates và phanTichHoiTruoc4So hoạt động đúng 2 chiều cho ca 174',
-    pb8211.length === 1 && pb8211[0].nguon === 'nhom8211.nhom' && /82\.15/.test(pb8211[0].questionVi)
-    && pb8215.length === 1 && pb8215[0].nguon === 'nhom8215.nhom' && /82\.11/.test(pb8215[0].questionVi)
+    pb8211.length === 1 && pb8211[0].nguon === 'nhom8211.nhom' && pb8211[0].key.includes('8215')
+    && pb8215.length === 1 && pb8215[0].nguon === 'nhom8215.nhom' && pb8215[0].key.includes('8211')
     && (g8211.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8215')
     && (g8215.challenges || []).some((x) => x.gate === 'SO_TAY_LOAI_TRU' && x.target === '8211')
     && ht174.trangThai === TRANG_THAI_4SO.CHUA_CHOT_NHOM_HOI_TRUOC

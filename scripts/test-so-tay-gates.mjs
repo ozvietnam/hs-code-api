@@ -957,11 +957,11 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pb8479 = cauPhanBietNhom('8479', ['8479', '7616'], moTaKhop132);
   check('[OZV-2163 cauPhanBietNhom] 7616 đứng đầu sinh câu phân biệt 76.16↔84.79 từ phan76.phan',
     pb7616.length >= 1 && pb7616[0].loai === 'PHAN_BIET_NHOM' && pb7616[0].canCu === 'so-tay'
-    && pb7616[0].nguon === 'phan76.phan' && /84\.79/.test(pb7616[0].questionVi) && /76\.16/.test(pb7616[0].questionVi),
+    && pb7616[0].nguon === 'phan76.phan' && /8479/.test(pb7616[0].key || pb7616[0].khoa) && /7616/.test(pb7616[0].key || pb7616[0].khoa),
     JSON.stringify(pb7616));
   check('[OZV-2163 cauPhanBietNhom] 8479 đứng đầu sinh câu phân biệt 84.79↔76.16 (2 chiều)',
     pb8479.length >= 1 && pb8479[0].loai === 'PHAN_BIET_NHOM' && pb8479[0].canCu === 'so-tay'
-    && /84\.79/.test(pb8479[0].questionVi) && /76\.16/.test(pb8479[0].questionVi),
+    && /8479/.test(pb8479[0].key || pb8479[0].khoa) && /7616/.test(pb8479[0].key || pb8479[0].khoa),
     JSON.stringify(pb8479));
 
   // 5. soTayGates 2 chiều
@@ -1073,11 +1073,11 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pb6001 = cauPhanBietNhom('6001', ['6001', '5903'], moTa124);
   check('[OZV-2174 cauPhanBietNhom] 5903 đứng đầu sinh câu phân biệt 59.03↔60.01 từ ch59.chuong',
     pb5903.length >= 1 && pb5903[0].loai === 'PHAN_BIET_NHOM' && pb5903[0].canCu === 'so-tay'
-    && pb5903[0].nguon === 'ch59.chuong' && /60\.01/.test(pb5903[0].questionVi) && /59\.03/.test(pb5903[0].questionVi),
+    && pb5903[0].nguon === 'ch59.chuong' && /6001/.test(pb5903[0].key || pb5903[0].khoa) && /5903/.test(pb5903[0].key || pb5903[0].khoa),
     JSON.stringify(pb5903));
   check('[OZV-2174 cauPhanBietNhom] 6001 đứng đầu sinh câu phân biệt 60.01↔59.03 từ ch60.chuong',
     pb6001.length >= 1 && pb6001[0].loai === 'PHAN_BIET_NHOM' && pb6001[0].canCu === 'so-tay'
-    && pb6001[0].nguon === 'ch60.chuong' && /59\.03/.test(pb6001[0].questionVi) && /60\.01/.test(pb6001[0].questionVi),
+    && pb6001[0].nguon === 'ch60.chuong' && /5903/.test(pb6001[0].key || pb6001[0].khoa) && /6001/.test(pb6001[0].key || pb6001[0].khoa),
     JSON.stringify(pb6001));
 
   const g5903 = soTayGates({
@@ -1221,13 +1221,13 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pbCl8483 = cauPhanBietNhom('8483', ['8483', '7616'], q132ConLan);
   check('[OZV-2191 thuận cauPhanBietNhom] sinh câu hỏi phân biệt 2 chiều 76.16 <-> 84.83 cho ca 132 Bộ bàn trượt bằng tay và Con lăn đỡ trục cán',
     pbBt7616.length === 1 && pbBt7616[0].loai === 'PHAN_BIET_NHOM' && pbBt7616[0].canCu === 'so-tay'
-    && pbBt7616[0].nguon === 'phan76.phan' && /84\.83/.test(pbBt7616[0].questionVi) && /76\.16/.test(pbBt7616[0].questionVi)
+    && pbBt7616[0].nguon === 'phan76.phan' && /8483/.test(pbBt7616[0].key || pbBt7616[0].khoa) && /7616/.test(pbBt7616[0].key || pbBt7616[0].khoa)
     && pbBt8483.length === 1 && pbBt8483[0].loai === 'PHAN_BIET_NHOM' && pbBt8483[0].canCu === 'so-tay'
-    && pbBt8483[0].nguon === 'nhom8483.nhom' && /76\.16/.test(pbBt8483[0].questionVi) && /84\.83/.test(pbBt8483[0].questionVi)
+    && pbBt8483[0].nguon === 'nhom8483.nhom' && /7616/.test(pbBt8483[0].key || pbBt8483[0].khoa) && /8483/.test(pbBt8483[0].key || pbBt8483[0].khoa)
     && pbCl7616.length === 1 && pbCl7616[0].loai === 'PHAN_BIET_NHOM' && pbCl7616[0].canCu === 'so-tay'
-    && pbCl7616[0].nguon === 'phan76.phan' && /84\.83/.test(pbCl7616[0].questionVi) && /76\.16/.test(pbCl7616[0].questionVi)
+    && pbCl7616[0].nguon === 'phan76.phan' && /8483/.test(pbCl7616[0].key || pbCl7616[0].khoa) && /7616/.test(pbCl7616[0].key || pbCl7616[0].khoa)
     && pbCl8483.length === 1 && pbCl8483[0].loai === 'PHAN_BIET_NHOM' && pbCl8483[0].canCu === 'so-tay'
-    && pbCl8483[0].nguon === 'nhom8483.nhom' && /76\.16/.test(pbCl8483[0].questionVi) && /84\.83/.test(pbCl8483[0].questionVi),
+    && pbCl8483[0].nguon === 'nhom8483.nhom' && /7616/.test(pbCl8483[0].key || pbCl8483[0].khoa) && /8483/.test(pbCl8483[0].key || pbCl8483[0].khoa),
     JSON.stringify({ pbBt7616, pbBt8483, pbCl7616, pbCl8483 }));
 
   // 6. Thuận soTayGates 2 chiều
@@ -1339,9 +1339,9 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pb5907 = cauPhanBietNhom('5907', ['5907', '6005'], moTa124);
   check('[OZV-2199 thuận cauPhanBietNhom] sinh câu hỏi phân biệt 2 chiều 60.05 <-> 59.07 cho ca 124 Vải gió dệt kim',
     pb6005.length === 1 && pb6005[0].loai === 'PHAN_BIET_NHOM' && pb6005[0].canCu === 'so-tay'
-    && pb6005[0].nguon === 'ch60.chuong' && /59\.07/.test(pb6005[0].questionVi) && /60\.05/.test(pb6005[0].questionVi)
+    && pb6005[0].nguon === 'ch60.chuong' && /5907/.test(pb6005[0].key || pb6005[0].khoa) && /6005/.test(pb6005[0].key || pb6005[0].khoa)
     && pb5907.length === 1 && pb5907[0].loai === 'PHAN_BIET_NHOM' && pb5907[0].canCu === 'so-tay'
-    && pb5907[0].nguon === 'nhom5907.nhom' && /60\.05/.test(pb5907[0].questionVi) && /59\.07/.test(pb5907[0].questionVi),
+    && pb5907[0].nguon === 'nhom5907.nhom' && /6005/.test(pb5907[0].key || pb5907[0].khoa) && /5907/.test(pb5907[0].key || pb5907[0].khoa),
     JSON.stringify({ pb6005, pb5907 }));
 
   // 5. Thuận soTayGates 2 chiều
@@ -1460,11 +1460,11 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pb5902 = cauPhanBietNhom('5902', ['5902', '5903'], moTa124);
   check('[OZV-2205 cauPhanBietNhom] 5903 đứng đầu sinh câu phân biệt 59.03↔59.02 từ nhom5903.nhom',
     pb5903.length >= 1 && pb5903[0].loai === 'PHAN_BIET_NHOM' && pb5903[0].canCu === 'so-tay'
-    && pb5903[0].nguon === 'nhom5903.nhom' && /59\.02/.test(pb5903[0].questionVi) && /59\.03/.test(pb5903[0].questionVi),
+    && pb5903[0].nguon === 'nhom5903.nhom' && /5902/.test(pb5903[0].key || pb5903[0].khoa) && /5903/.test(pb5903[0].key || pb5903[0].khoa),
     JSON.stringify(pb5903));
   check('[OZV-2205 cauPhanBietNhom] 5902 đứng đầu sinh câu phân biệt 59.02↔59.03 từ nhom5902.nhom',
     pb5902.length >= 1 && pb5902[0].loai === 'PHAN_BIET_NHOM' && pb5902[0].canCu === 'so-tay'
-    && pb5902[0].nguon === 'nhom5902.nhom' && /59\.03/.test(pb5902[0].questionVi) && /59\.02/.test(pb5902[0].questionVi),
+    && pb5902[0].nguon === 'nhom5902.nhom' && /5903/.test(pb5902[0].key || pb5902[0].khoa) && /5902/.test(pb5902[0].key || pb5902[0].khoa),
     JSON.stringify(pb5902));
 
   const g5903 = soTayGates({
@@ -1569,9 +1569,9 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pb9032 = cauPhanBietNhom('9032', ['9032', '9031'], moTaCamBien);
   check('[OZV-2212 thuận cauPhanBietNhom] sinh câu hỏi phân biệt 2 chiều 90.31 <-> 90.32 cho ca cảm biến quang nhận biết vật',
     pb9031.length === 1 && pb9031[0].loai === 'PHAN_BIET_NHOM' && pb9031[0].canCu === 'so-tay'
-    && pb9031[0].nguon === 'nhom9031.nhom' && /90\.32/.test(pb9031[0].questionVi) && /90\.31/.test(pb9031[0].questionVi)
+    && pb9031[0].nguon === 'nhom9031.nhom' && /9032/.test(pb9031[0].key || pb9031[0].khoa) && /9031/.test(pb9031[0].key || pb9031[0].khoa)
     && pb9032.length === 1 && pb9032[0].loai === 'PHAN_BIET_NHOM' && pb9032[0].canCu === 'so-tay'
-    && pb9032[0].nguon === 'ch90.chuong' && /90\.31/.test(pb9032[0].questionVi) && /90\.32/.test(pb9032[0].questionVi),
+    && pb9032[0].nguon === 'ch90.chuong' && /9031/.test(pb9032[0].key || pb9032[0].khoa) && /9032/.test(pb9032[0].key || pb9032[0].khoa),
     JSON.stringify({ pb9031, pb9032 }));
 
   const g9031To9032 = soTayGates({
@@ -1673,9 +1673,9 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   const pb8536 = cauPhanBietNhom('8536', ['8536', '9031'], moTaCamBien);
   check('[OZV-2213 thuận cauPhanBietNhom] sinh câu hỏi phân biệt 2 chiều 90.31 <-> 85.36 cho ca cảm biến quang nhận biết vật',
     pb9031.length === 1 && pb9031[0].loai === 'PHAN_BIET_NHOM' && pb9031[0].canCu === 'so-tay'
-    && pb9031[0].nguon === 'nhom9031.nhom' && /85\.36/.test(pb9031[0].questionVi) && /90\.31/.test(pb9031[0].questionVi)
+    && pb9031[0].nguon === 'nhom9031.nhom' && /8536/.test(pb9031[0].key || pb9031[0].khoa) && /9031/.test(pb9031[0].key || pb9031[0].khoa)
     && pb8536.length === 1 && pb8536[0].loai === 'PHAN_BIET_NHOM' && pb8536[0].canCu === 'so-tay'
-    && pb8536[0].nguon === 'nhom8536.nhom' && /90\.31/.test(pb8536[0].questionVi) && /85\.36/.test(pb8536[0].questionVi),
+    && pb8536[0].nguon === 'nhom8536.nhom' && /9031/.test(pb8536[0].key || pb8536[0].khoa) && /8536/.test(pb8536[0].key || pb8536[0].khoa),
     JSON.stringify({ pb9031, pb8536 }));
 
   const g9031To8536 = soTayGates({

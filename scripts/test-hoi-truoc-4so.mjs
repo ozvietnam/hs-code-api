@@ -203,14 +203,14 @@ for (const tc of MAU_PHAN_VAN) {
       && pb8539[0].loai === 'PHAN_BIET_NHOM'
       && pb8539[0].canCu === 'so-tay'
       && pb8539[0].nguon === 'nhom8539.nhom'
-      && /94\.05/.test(pb8539[0].questionVi)
-      && /85\.39/.test(pb8539[0].questionVi)
+      && /9405/.test(pb8539[0].key || pb8539[0].khoa)
+      && /8539/.test(pb8539[0].key || pb8539[0].khoa)
       && pb9405.length === 1
       && pb9405[0].loai === 'PHAN_BIET_NHOM'
       && pb9405[0].canCu === 'so-tay'
       && pb9405[0].nguon === 'nhom9405.nhom'
-      && /85\.39/.test(pb9405[0].questionVi)
-      && /94\.05/.test(pb9405[0].questionVi),
+      && /8539/.test(pb9405[0].key || pb9405[0].khoa)
+      && /9405/.test(pb9405[0].key || pb9405[0].khoa),
     JSON.stringify({ pb8539, pb9405 }),
   );
 
@@ -342,14 +342,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb3917[0].loai === 'PHAN_BIET_NHOM'
       && pb3917[0].canCu === 'so-tay'
       && pb3917[0].nguon === 'ch39.chuong'
-      && /59\.09/.test(pb3917[0].questionVi)
-      && /39\.17/.test(pb3917[0].questionVi)
+      && /5909/.test(pb3917[0].key || pb3917[0].khoa)
+      && /3917/.test(pb3917[0].key || pb3917[0].khoa)
       && pb5909.length === 1
       && pb5909[0].loai === 'PHAN_BIET_NHOM'
       && pb5909[0].canCu === 'so-tay'
       && pb5909[0].nguon === 'nhom5909.nhom'
-      && /39\.17/.test(pb5909[0].questionVi)
-      && /59\.09/.test(pb5909[0].questionVi),
+      && /3917/.test(pb5909[0].key || pb5909[0].khoa)
+      && /5909/.test(pb5909[0].key || pb5909[0].khoa),
     JSON.stringify({ pb3917, pb5909 }),
   );
 
@@ -474,14 +474,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb3919[0].loai === 'PHAN_BIET_NHOM'
       && pb3919[0].canCu === 'so-tay'
       && pb3919[0].nguon === 'nhom3919.nhom'
-      && /39\.20/.test(pb3919[0].questionVi)
-      && /39\.19/.test(pb3919[0].questionVi)
+      && /3920/.test(pb3919[0].key || pb3919[0].khoa)
+      && /3919/.test(pb3919[0].key || pb3919[0].khoa)
       && pb3920.length === 1
       && pb3920[0].loai === 'PHAN_BIET_NHOM'
       && pb3920[0].canCu === 'so-tay'
       && pb3920[0].nguon === 'nhom3920.nhom'
-      && /39\.19/.test(pb3920[0].questionVi)
-      && /39\.20/.test(pb3920[0].questionVi),
+      && /3919/.test(pb3920[0].key || pb3920[0].khoa)
+      && /3920/.test(pb3920[0].key || pb3920[0].khoa),
     JSON.stringify({ pb3919, pb3920 }),
   );
 
@@ -606,14 +606,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb9013[0].loai === 'PHAN_BIET_NHOM'
       && pb9013[0].canCu === 'so-tay'
       && pb9013[0].nguon === 'nhom9013.nhom'
-      && /85\.41/.test(pb9013[0].questionVi)
-      && /90\.13/.test(pb9013[0].questionVi)
+      && /8541/.test(pb9013[0].key || pb9013[0].khoa)
+      && /9013/.test(pb9013[0].key || pb9013[0].khoa)
       && pb8541.length === 1
       && pb8541[0].loai === 'PHAN_BIET_NHOM'
       && pb8541[0].canCu === 'so-tay'
       && pb8541[0].nguon === 'nhom8541.nhom'
-      && /90\.13/.test(pb8541[0].questionVi)
-      && /85\.41/.test(pb8541[0].questionVi),
+      && /9013/.test(pb8541[0].key || pb8541[0].khoa)
+      && /8541/.test(pb8541[0].key || pb8541[0].khoa),
     JSON.stringify({ pb9013, pb8541 }),
   );
 
@@ -743,14 +743,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb8466[0].loai === 'PHAN_BIET_NHOM'
       && pb8466[0].canCu === 'so-tay'
       && pb8466[0].nguon === 'nhom8466.nhom'
-      && /84\.79/.test(pb8466[0].questionVi)
-      && /84\.66/.test(pb8466[0].questionVi)
+      && /8479/.test(pb8466[0].key || pb8466[0].khoa)
+      && /8466/.test(pb8466[0].key || pb8466[0].khoa)
       && pb8479.length === 1
       && pb8479[0].loai === 'PHAN_BIET_NHOM'
       && pb8479[0].canCu === 'so-tay'
       && pb8479[0].nguon === 'nhom8479.nhom'
-      && /84\.66/.test(pb8479[0].questionVi)
-      && /84\.79/.test(pb8479[0].questionVi),
+      && /8466/.test(pb8479[0].key || pb8479[0].khoa)
+      && /8479/.test(pb8479[0].key || pb8479[0].khoa),
     JSON.stringify({ pb8466, pb8479 }),
   );
 
@@ -881,14 +881,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb3919[0].loai === 'PHAN_BIET_NHOM'
       && pb3919[0].canCu === 'so-tay'
       && pb3919[0].nguon === 'nhom3919.nhom'
-      && /39\.21/.test(pb3919[0].questionVi)
-      && /39\.19/.test(pb3919[0].questionVi)
+      && /3921/.test(pb3919[0].key || pb3919[0].khoa)
+      && /3919/.test(pb3919[0].key || pb3919[0].khoa)
       && pb3921.length === 1
       && pb3921[0].loai === 'PHAN_BIET_NHOM'
       && pb3921[0].canCu === 'so-tay'
       && pb3921[0].nguon === 'nhom3921.nhom'
-      && /39\.19/.test(pb3921[0].questionVi)
-      && /39\.21/.test(pb3921[0].questionVi),
+      && /3919/.test(pb3921[0].key || pb3921[0].khoa)
+      && /3921/.test(pb3921[0].key || pb3921[0].khoa),
     JSON.stringify({ pb3919, pb3921 }),
   );
 
@@ -1052,26 +1052,26 @@ if (fs.existsSync(boChuanPath)) {
       && pbBt8466[0].loai === 'PHAN_BIET_NHOM'
       && pbBt8466[0].canCu === 'so-tay'
       && pbBt8466[0].nguon === 'nhom8466.nhom'
-      && /84\.83/.test(pbBt8466[0].questionVi)
-      && /84\.66/.test(pbBt8466[0].questionVi)
+      && /8483/.test(pbBt8466[0].key || pbBt8466[0].khoa)
+      && /8466/.test(pbBt8466[0].key || pbBt8466[0].khoa)
       && pbBt8483.length === 1
       && pbBt8483[0].loai === 'PHAN_BIET_NHOM'
       && pbBt8483[0].canCu === 'so-tay'
       && pbBt8483[0].nguon === 'nhom8483.nhom'
-      && /84\.66/.test(pbBt8483[0].questionVi)
-      && /84\.83/.test(pbBt8483[0].questionVi)
+      && /8466/.test(pbBt8483[0].key || pbBt8483[0].khoa)
+      && /8483/.test(pbBt8483[0].key || pbBt8483[0].khoa)
       && pbCl8466.length === 1
       && pbCl8466[0].loai === 'PHAN_BIET_NHOM'
       && pbCl8466[0].canCu === 'so-tay'
       && pbCl8466[0].nguon === 'nhom8466.nhom'
-      && /84\.83/.test(pbCl8466[0].questionVi)
-      && /84\.66/.test(pbCl8466[0].questionVi)
+      && /8483/.test(pbCl8466[0].key || pbCl8466[0].khoa)
+      && /8466/.test(pbCl8466[0].key || pbCl8466[0].khoa)
       && pbCl8483.length === 1
       && pbCl8483[0].loai === 'PHAN_BIET_NHOM'
       && pbCl8483[0].canCu === 'so-tay'
       && pbCl8483[0].nguon === 'nhom8483.nhom'
-      && /84\.66/.test(pbCl8483[0].questionVi)
-      && /84\.83/.test(pbCl8483[0].questionVi),
+      && /8466/.test(pbCl8483[0].key || pbCl8483[0].khoa)
+      && /8483/.test(pbCl8483[0].key || pbCl8483[0].khoa),
     JSON.stringify({ pbBt8466, pbBt8483, pbCl8466, pbCl8483 }),
   );
 
@@ -1217,14 +1217,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb5404[0].loai === 'PHAN_BIET_NHOM'
       && pb5404[0].canCu === 'so-tay'
       && pb5404[0].nguon === 'nhom5404.nhom'
-      && /39\.16/.test(pb5404[0].questionVi)
-      && /54\.04/.test(pb5404[0].questionVi)
+      && /3916/.test(pb5404[0].key || pb5404[0].khoa)
+      && /5404/.test(pb5404[0].key || pb5404[0].khoa)
       && pb3916.length === 1
       && pb3916[0].loai === 'PHAN_BIET_NHOM'
       && pb3916[0].canCu === 'so-tay'
       && pb3916[0].nguon === 'ch39.chuong'
-      && /54\.04/.test(pb3916[0].questionVi)
-      && /39\.16/.test(pb3916[0].questionVi),
+      && /5404/.test(pb3916[0].key || pb3916[0].khoa)
+      && /3916/.test(pb3916[0].key || pb3916[0].khoa),
     JSON.stringify({ pb5404, pb3916 }),
   );
 
@@ -1357,14 +1357,14 @@ if (fs.existsSync(boChuanPath)) {
       && pb6006[0].loai === 'PHAN_BIET_NHOM'
       && pb6006[0].canCu === 'so-tay'
       && pb6006[0].nguon === 'nhom6006.nhom'
-      && /60\.02/.test(pb6006[0].questionVi)
-      && /60\.06/.test(pb6006[0].questionVi)
+      && /6002/.test(pb6006[0].key || pb6006[0].khoa)
+      && /6006/.test(pb6006[0].key || pb6006[0].khoa)
       && pb6002.length === 1
       && pb6002[0].loai === 'PHAN_BIET_NHOM'
       && pb6002[0].canCu === 'so-tay'
       && pb6002[0].nguon === 'nhom6002.nhom'
-      && /60\.06/.test(pb6002[0].questionVi)
-      && /60\.02/.test(pb6002[0].questionVi),
+      && /6006/.test(pb6002[0].key || pb6002[0].khoa)
+      && /6002/.test(pb6002[0].key || pb6002[0].khoa),
     JSON.stringify({ pb6006, pb6002 }),
   );
 

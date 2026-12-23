@@ -56,9 +56,9 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 
 | Trường | Kiểu | Nghĩa | Bên nhận dùng thế nào |
 |---|---|---|---|
-| `factKey` | `string \| null` | Khoá dữ kiện ổn định: cùng một dữ kiện thì cùng khoá ở `/api/classify`, `/api/so-tay-questions`, `/api/declaration-sheet` và ở mọi lần chạy. Câu cấu trúc có dạng `phanBietNhom:3916\|3926:<băm8>`, `phanNhom6:3926`, `chonDong8:850131`, `laDong:85013170`, `congSoTay:<cổng>:<pn6>` | Lưu câu trả lời **theo `factKey`**, không theo chữ của câu hỏi; gửi lại trong `facts[{key: factKey, valueVi}]` |
+| `factKey` | `string \| null` | Khoá dữ kiện ổn định: cùng một dữ kiện thì cùng khoá ở `/api/classify`, `/api/so-tay-questions`, `/api/declaration-sheet` và ở mọi lần chạy. Câu cấu trúc có dạng `phanBietNhom:3916\|3926:<băm8>`, `phanNhom6:3926` (số sau dấu hai chấm là nút của biểu đang hỏi: 4 số ở tầng đầu, 5 số ở tầng dưới), `chonDong8:850131`, `laDong:85013170`, `congSoTay:<cổng>:<pn6>` | Lưu câu trả lời **theo `factKey`**, không theo chữ của câu hỏi; gửi lại trong `facts[{key: factKey, valueVi}]` |
 | `factKeyNguon` | `'tu-vung@2' \| 'truong-khai' \| 'cau-truc' \| 'llm'` | Nguồn của khoá. Với `llm`, khoá được dò theo chữ câu LLM và có thể là `null` | Khoá `llm` kém ổn định nhất; đừng dùng làm khoá chính khi đã có nguồn khác |
-| `ungVienPhanBiet` | `string[]` | Các mã mà câu trả lời phân định (nhóm 4 số, phân nhóm 6 số hoặc dòng 8 số) | Cho người khai thấy câu này chọn giữa mã nào |
+| `ungVienPhanBiet` | `string[]` | Các mã mà câu trả lời phân định (nhóm 4 số, phân nhóm 6 số hoặc dòng 8 số) | Cho người khai thấy câu này chọn giữa mã nào. Chữ câu hỏi và `options` không nêu số mã, nên muốn biết mã thì đọc trường này |
 | `tacDongThue` | `{mfnMin, mfnMax, chenh, theoMa?[], acftaKhac?, dong?[]}` | Chênh thuế MFN giữa các mã trong `ungVienPhanBiet`, khi tính được | Ưu tiên hỏi câu có chênh thuế lớn |
 | `uuTien` | `number` (1..n) | Hạng của câu: phân biệt nhóm > phân nhóm > dòng > cổng sổ tay > trường khai, cộng thêm theo chênh thuế. **Không sắp lại mảng** | Bên nhận tự sắp theo `uuTien` nếu cần |
 | `batBuoc` | `boolean` | `true` cho tối đa **3** câu PHÂN LOẠI đứng đầu theo `uuTien` (không tính trường khai TT 39 hay câu do LLM tự sinh) | Câu `batBuoc` phải được trả lời trước khi chốt mã |
@@ -106,7 +106,7 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 | `ghepChuoi.nhomDaLoai[]` | `{ ma, duKien[], trich }`: nhóm bị loại, khoá dữ kiện đã loại nó và lời trích căn cứ |
 | `ghepChuoi.traLoiKhongKhop[]` | khoá của các câu trả lời có khoá (`traLoiGhepChuoi`) không khớp câu nào đã hỏi; không dùng để loại nhóm |
 | `ghepChuoi.cauBoQua[]` | `{ khoa, lyDo }`: câu tách được nhưng không hỏi (cùng chữ với câu đã hỏi, đã nhận diện nhóm, quá dài, hoặc là câu nhận diện không gửi khách: `CAU_NHAN_DIEN_DE_DONG_CO`, `CAU_HOI_SANG_NHOM_KHAC`, `CAU_MOT_CHIEU` (câu một chiều của sổ tay, kênh khách không hỏi)); tối đa 10 mục |
-| `ghepChuoi.dapAnDieuKien[]`, `goiYTiepTheo` | bảng rẽ nhánh và gợi ý hỏi chuyên gia OZ khi lối ra là trả lời có điều kiện |
+| `ghepChuoi.dapAnDieuKien[]`, `goiYTiepTheo` | bảng rẽ nhánh và gợi ý hỏi chuyên gia OZ khi lối ra là trả lời có điều kiện. Nhóm chưa có câu phân biệt không có dòng ở bảng, chỉ có ở `nhomConLai[]` |
 | `ghepChuoi.duKienTuMoDau[]` | `{ khoa, giaTri, trich }`: các dữ kiện đã đọc sẵn từ chữ khách mở đầu, chất liệu hoặc công dụng trước khi hỏi (#3072) |
 | `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
 

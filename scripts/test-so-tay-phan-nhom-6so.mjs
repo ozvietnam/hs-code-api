@@ -109,8 +109,8 @@ const moTaKhop194 =
       pb4203[0].loai === 'PHAN_BIET_NHOM' &&
       pb4203[0].canCu === 'so-tay' &&
       pb4203[0].nguon === 'nhom4203.nhom' &&
-      /61\.16/.test(pb4203[0].questionVi) &&
-      /42\.03/.test(pb4203[0].questionVi),
+      /6116/.test(pb4203[0].key || pb4203[0].khoa) &&
+      /4203/.test(pb4203[0].key || pb4203[0].khoa),
     { pb4203 }
   );
 
@@ -121,8 +121,8 @@ const moTaKhop194 =
       pb6116[0].loai === 'PHAN_BIET_NHOM' &&
       pb6116[0].canCu === 'so-tay' &&
       pb6116[0].nguon === 'ch61.chuong' &&
-      /42\.03/.test(pb6116[0].questionVi) &&
-      /61\.16/.test(pb6116[0].questionVi),
+      /4203/.test(pb6116[0].key || pb6116[0].khoa) &&
+      /6116/.test(pb6116[0].key || pb6116[0].khoa),
     { pb6116 }
   );
 

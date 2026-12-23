@@ -289,11 +289,11 @@ assert('dữ liệu thật: không có trường nguyên văn nào lọt ra (ch�
   const pb8504 = cauPhanBietNhom('8504', ['8504', '8536'], moTa103);
   assert('[OZV-2210 cauPhanBietNhom] 8536 đứng đầu sinh câu phân biệt 85.36↔85.04 từ nhom8536.nhom',
     pb8536.length >= 1 && pb8536[0].loai === 'PHAN_BIET_NHOM' && pb8536[0].canCu === 'so-tay'
-    && pb8536[0].nguon === 'nhom8536.nhom' && /85\.04/.test(pb8536[0].questionVi) && /85\.36/.test(pb8536[0].questionVi),
+    && pb8536[0].nguon === 'nhom8536.nhom' && /8504/.test(pb8536[0].key || pb8536[0].khoa) && /8536/.test(pb8536[0].key || pb8536[0].khoa),
     JSON.stringify(pb8536));
   assert('[OZV-2210 cauPhanBietNhom] 8504 đứng đầu sinh câu phân biệt 85.04↔85.36 từ nhom8504.nhom',
     pb8504.length >= 1 && pb8504[0].loai === 'PHAN_BIET_NHOM' && pb8504[0].canCu === 'so-tay'
-    && pb8504[0].nguon === 'nhom8504.nhom' && /85\.36/.test(pb8504[0].questionVi) && /85\.04/.test(pb8504[0].questionVi),
+    && pb8504[0].nguon === 'nhom8504.nhom' && /8536/.test(pb8504[0].key || pb8504[0].khoa) && /8504/.test(pb8504[0].key || pb8504[0].khoa),
     JSON.stringify(pb8504));
 
   const g8536 = soTayGates({
