@@ -109,6 +109,16 @@ Theo nét (mẫu số là số thông báo thuộc nhóm có dùng nét đó): c
 
 **C. Bộ 50 ca thông báo.** `node scripts/test-benchmark-50-ca-tb-tchq.mjs`: 26 trên 26 đạt cả khi tắt lẫn khi bật `HS_TB_MOI_BAT_SOAT`, cùng danh sách kết quả. Số đúng mã qua Cổng thật (ảnh chụp 05/12/2026 trong bộ đề: 47 trên 50) **chưa đo lại**: hai công tắc không đổi mã, và phép đo đó gọi LLM trên Cổng thật.
 
+**D. Tắt công tắc thì đầu ra như trước.** Chạy `traDoiChieuTienLeCuoi` trên 4.837 mô tả của kho tiền lệ (mỗi mô tả đi với mã của chính nó) và `danhGiaDuBanChatB0` trên 1.210 mô tả, rồi băm SHA-256 toàn bộ đầu ra:
+
+| Cây mã | Công tắc | Ca có thông báo lệch mã | 16 ký tự đầu mã băm đối chiếu tiền lệ | 16 ký tự đầu mã băm cổng Bước 0 |
+|---|---|---|---|---|
+| Trước đơn vị này (`e57af6c31`) | không có | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
+| Nhánh này | tắt cả hai | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
+| Nhánh này | bật cả hai | 83 | `2b288d33ecb1883a` | `36cad49e172532aa` |
+
+Tắt công tắc: trùng từng byte. Bật công tắc: số ca lệch mã không đổi (83), tức không ca nào được bớt cần người soát.
+
 ## 6. Giới hạn đã biết
 
 - Phép so "cùng mặt hàng" chỉ nhận cụm tiếng Việt có dấu. Khách khai không dấu, tiếng Anh hoặc tiếng Trung thì ra `CHUA_XAC_DINH`, tức mức cảnh báo.
@@ -116,11 +126,11 @@ Theo nét (mẫu số là số thông báo thuộc nhóm có dùng nét đó): c
 - Bộ trích con số sẵn có bỏ qua con số đi sau dấu so sánh (lớn hơn, nhỏ hơn), nên hàm lượng dạng khoảng thường không đọc ra.
 - Kho tiền lệ có mục trùng số hiệu với mô tả hơi khác nhau; danh sách lệch có thể nêu một số hiệu hai lần.
 - **Phát hiện ngoài phạm vi:** phép đối chiếu tiền lệ của bộ đi bậc đọc thẳng `data/precedents.json`, chưa qua bộ lọc thông báo đã bị thay thế (`locHieuLuc` của `lib/tien-le-thay-the.js`) như `lib/data.js`. Khi tắt công tắc, thông báo đã bị thay thế vẫn được tính là tiền lệ khớp hoặc lệch. Đơn vị này không sửa hành vi đó; khi bật công tắc nó chỉ gắn nhãn.
-- Bảng đấu nối (`data/luat/dau-noi.json`) chưa có mục kho cho `data/ban-chat/`; cổng `scripts/test-dau-noi.mjs` vẫn xanh vì đường đi bậc chưa được khai theo kho ở bảng đó.
+- Bảng đấu nối (`data/luat/dau-noi.json`): hai đường `/api/classify` và `/api/suggest` đã khai cờ `HS_TB_MOI_BAT_SOAT` ở kho sổ tay nhóm và ghi chú ở kho tiền lệ. `data/ban-chat/` chưa là một kho riêng trong bảng đó; nó được khai lớp `BO_TRO` ở `data/lop-kho.json`.
 
 ## 7. Việc tiếp theo (ngoài phạm vi đơn vị này)
 
 1. Gán điều kiện của sổ tay theo chữ thông báo cho 92 thông báo nửa đúc của 5 nhóm thử, bằng công cụ hai phiếu sẵn có (`scripts/ho-so-ma/so-phieu-dieu-kien.mjs`), mô hình miễn phí, chỉ gửi chữ thông báo công khai. Ca khớp thành ca thử của cổng 10 DÒ; ca lệch vào `docs/giao-viec/so-tay/tien-le-lech/`. Thông báo nửa thử chỉ để đo.
 2. Cho bộ đi bậc lọc thông báo đã bị thay thế bằng `locHieuLuc` (đổi hành vi đường khách: cần PR riêng và người duyệt độc lập).
 3. Chạy bóng `HS_TB_MOI_BAT_SOAT` và `HS_THE_BAN_CHAT` trên lưu lượng thật trước khi đề nghị bật.
-4. Khi đường đi bậc đã có trong bảng đấu nối: khai kho `data/ban-chat/` vào bảng.
+4. Khi thẻ bản chất được dùng để hỏi khách: khai `data/ban-chat/` thành một kho riêng trong bảng đấu nối.
