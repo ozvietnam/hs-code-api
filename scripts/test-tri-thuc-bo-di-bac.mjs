@@ -608,7 +608,7 @@ await test('23. Trần 2 của cổng S1b KHÔNG dừng trước bậc 4: vào b
   const ro = (kq.ketQuaPheu?.ungVien4So || []).map((u) => (typeof u === 'string' ? u : u?.ma4));
   assert.ok(ro.length >= 2 && ro.includes('3402'), 'rổ phễu 7 kênh phải có 3402');
   assert.ok(Array.isArray(kq.ungVienConSong) && kq.ungVienConSong.includes('3402'), 'nhóm 3402 phải còn sống sau bảng đấu bậc 4');
-  assert.ok(kq.cauHoi.length >= 1 && typeof kq.cauHoi[0].noiDung === 'string' && kq.cauHoi[0].noiDung.includes('3402'), 'câu hỏi dừng phải nêu các nhóm 4 số còn sống');
+  assert.ok(kq.cauHoi.length >= 1 && typeof kq.cauHoi[0].noiDung === 'string' && kq.cauHoi[0].luaChon.some((l) => l.value === 'bieu:3402' && l.labelVi === chu('bieu:3402')), 'câu hỏi dừng phải cho chọn các nhóm 4 số còn sống, đủ chữ của nhóm');
   assert.equal(Object.hasOwn(kq.cauHoi[0], 'questionVi'), false);
   assert.equal(JSON.stringify(kq).includes('questionVi'), false, 'kết quả không được lọt trường questionVi');
   assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kq)), false);
@@ -1730,6 +1730,43 @@ await test('Đo không nhìn đáp án: bộ lọc kho tiền lệ của phép �
     TL.datBoLocKhoTienLe(null);
   }
   assert.equal(TL.napKhoTienLe().length, du, 'gỡ bộ lọc thì đường khách lại thấy đủ kho');
+});
+
+await test('Câu hỏi chọn nhánh: khách đọc được, không lộ id nội bộ, không có hai lựa chọn giống hệt nhau (quét mọi nút của biểu thuế)', async () => {
+  const { dungCauHoiTuGoi } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet.js');
+  const { conTrucTiepBieu } = require('../lib/tri-thuc/bac-bieu');
+  const { phanLoaiCau } = require('../lib/tri-thuc/cua-cau-hoi');
+  const goiCua = (id) => ({ nut: id, luaChon: conTrucTiepBieu(id).filter((x) => chu(x) != null).map((x) => ({ id: x, chu: chu(x) })) });
+  const hoi = (goi, gop = 0) => dungCauHoiTuGoi(goi, '', null, { gopBacCay: gop }).at(0);
+
+  assert.equal(hoi(goiCua('bieu:7210')).noiDung, 'Hàng thuộc loại nào dưới đây?');
+
+  const hangDoi = [];
+  for (let c = 1; c <= 97; c += 1) for (let n = 1; n <= 99; n += 1) hangDoi.push(`bieu:${String(c).padStart(2, '0')}${String(n).padStart(2, '0')}`);
+  const loi = [];
+  let soNut = 0;
+  while (hangDoi.length) {
+    const id = hangDoi.pop();
+    if (chu(id) == null) continue;
+    const goi = goiCua(id);
+    goi.luaChon.forEach((l) => hangDoi.push(l.id));
+    if (goi.luaChon.length < 2) continue;
+    soNut += 1;
+    for (const gop of [0, 6]) {
+      const q = hoi(goi, gop);
+      const nhan = q.luaChon.map((l) => l.labelVi);
+      if (/\d|bieu:/.test(q.noiDung) || phanLoaiCau(q.noiDung) !== 'DU_KIEN') loi.push(`${id} câu nhắc số nhóm hoặc id: ${q.noiDung}`);
+      if (nhan.some((x) => !x || /^[-\s]|:\s*$|…$/.test(x))) loi.push(`${id} nhãn còn gạch, hai chấm hoặc bị cắt`);
+      if (new Set(nhan).size !== nhan.length) loi.push(`${id} có hai lựa chọn trùng chữ`);
+    }
+  }
+  assert.ok(soNut > 5000, `phải quét được trên 5.000 nút, mới có ${soNut}`);
+  assert.deepEqual(loi.slice(0, 5), []);
+
+  // 85.35 và 85.36 trùng nhau 90 ký tự đầu (khác nhau ở "điện áp trên / không quá 1.000 V" cuối dòng): cắt ngắn là khách không chọn được.
+  const bon = hoi({ nut: null, luaChon: ['bieu:8535', 'bieu:8536'].map((x) => ({ id: x, chu: chu(x) })) });
+  assert.equal(chu('bieu:8535').slice(0, 90), chu('bieu:8536').slice(0, 90));
+  assert.notEqual(bon.luaChon[0].labelVi, bon.luaChon[1].labelVi);
 });
 
 console.log(`test-tri-thuc-bo-di-bac: ${passed} passed, ${failed} failed`);

@@ -29,6 +29,7 @@ for (const k of ['ZAI_WEB_FACTS', 'HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'HS_SO_TAY
 process.env.CLASSIFY_BUDGET_MS = '285000';
 
 const llmTier = require('../lib/llm-tier');
+const { batTachTruongKhaiHoi } = require('../lib/compliance-data');
 let script = [];
 let llmCalls = 0;
 llmTier.callLLMJson = async () => {
@@ -128,7 +129,11 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('van 5/2: câu LLM không khớp sổ nằm ở ghiChuThem', kq.nextAction.ghiChuThem.includes(CAU_LLM[0]) && kq.nextAction.ghiChuThem.includes(CAU_LLM[4]) && kq.nextAction.ghiChuThem.length >= 3, kq.nextAction.ghiChuThem);
   check('van 5/2: mô tả đã nêu "thân nhôm" → không hỏi lại vật liệu', !/vật liệu|chất liệu/i.test(chu), chu);
   const ap = qs.find((q) => q.canCu === 'truong-khai-nhom');
-  check('van 5/2: trường khai theo nhóm (áp suất làm việc) đứng SAU câu của sổ, gộp câu "áp suất vận hành" của LLM', Boolean(ap) && /[Áá]p suất/.test(ap.questionVi) && ap.llmCungHoi === true && qs.indexOf(ap) > iDong && !kq.nextAction.ghiChuThem.includes(CAU_LLM[1]), ap);
+  if (batTachTruongKhaiHoi()) {
+    check('van 5/2 (HS_CHE_DO_GIAM_HOI_THUA=tach-truong-khai): tách trường khai áp suất sang hoiTheoSoTay.truongKhaiThieu', !ap && qs.every((q) => q.canCu !== 'truong-khai-nhom') && (kq.hoiTheoSoTay.truongKhaiThieu || []).some((t) => /[Áá]p suất/.test(t.questionVi)), { qs, tk: kq.hoiTheoSoTay.truongKhaiThieu });
+  } else {
+    check('van 5/2: trường khai theo nhóm (áp suất làm việc) đứng SAU câu của sổ, gộp câu "áp suất vận hành" của LLM', Boolean(ap) && /[Áá]p suất/.test(ap.questionVi) && ap.llmCungHoi === true && qs.indexOf(ap) > iDong && !kq.nextAction.ghiChuThem.includes(CAU_LLM[1]), ap);
+  }
   check('van 5/2: mọi câu có canCu hợp lệ + nguon + trich', qs.every((q) => ['so-tay', 'ranh-gioi-pn6', 'truong-khai-nhom'].includes(q.canCu) && q.nguon && q.trich), qs);
   check('van 5/2: tương thích ngược — mỗi câu vẫn có {attribute, questionVi, whereToFind}', qs.every((q) => 'attribute' in q && q.attribute === null && typeof q.questionVi === 'string' && q.questionVi && typeof q.whereToFind === 'string'), qs);
   check('van 5/2: KHÔNG đổi status / mã / độ tự tin / soTay / dossier / engine', kq.status === out.status && JSON.stringify(kq.results) === JSON.stringify(out.results) && JSON.stringify(kq.soTay) === JSON.stringify(out.soTay) && JSON.stringify(kq.dossier) === JSON.stringify(out.dossier) && JSON.stringify(kq.engine) === JSON.stringify(out.engine) && kq.nextAction.type === 'ASK_USER' && kq.nextAction.howToAnswerVi === out.nextAction.howToAnswerVi);
@@ -213,7 +218,11 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const o0 = ketQuaGia('853650', raw);
   const kq0 = await voi('on', () => H.apDung(o0, { rawAttrs: raw }));
   check('tiền đề: 853650 (lồng nhiều cấp) không ứng viên khác → nhãn "llm"', kq0.nextAction.canCuCauHoi === 'llm', kq0.hoiTheoSoTay);
-  check('8536.50 + ứng viên 8504 lạc đề ("Máy biến áp"): câu bị lọc, còn trường khai → nhãn "truong-khai-nhom", không giữ câu LLM', kq.nextAction.canCuCauHoi === 'truong-khai-nhom' && kq.hoiTheoSoTay.lyDo === 'loc-het-cau-so' && kq.hoiTheoSoTay.boLoc.lacDe >= 1 && kq.nextAction.questions.length > 0 && kq.nextAction.questions.every((q) => q.canCu === 'truong-khai-nhom') && kq.nextAction.ghiChuThem.includes(CAU_LLM[0]), { cc: kq.nextAction.canCuCauHoi, st: kq.hoiTheoSoTay, qs: kq.nextAction.questions.map((q) => q.questionVi) });
+  if (batTachTruongKhaiHoi()) {
+    check('8536.50 + ứng viên 8504 lạc đề (HS_CHE_DO_GIAM_HOI_THUA=tach-truong-khai): tách trường khai currentRating sang truongKhaiThieu, nhãn "llm" khi giữ câu LLM', kq.nextAction.canCuCauHoi === 'llm' && kq.hoiTheoSoTay.lyDo === 'loc-het-cau-so' && kq.hoiTheoSoTay.boLoc.lacDe >= 1 && kq.hoiTheoSoTay.giuCauLlm === true && (kq.hoiTheoSoTay.truongKhaiThieu || []).some((t) => t.key === 'currentRating') && kq.nextAction.questions.every((q) => q.canCu !== 'truong-khai-nhom'), { cc: kq.nextAction.canCuCauHoi, st: kq.hoiTheoSoTay });
+  } else {
+    check('8536.50 + ứng viên 8504 lạc đề ("Máy biến áp"): câu bị lọc, còn trường khai → nhãn "truong-khai-nhom", không giữ câu LLM', kq.nextAction.canCuCauHoi === 'truong-khai-nhom' && kq.hoiTheoSoTay.lyDo === 'loc-het-cau-so' && kq.hoiTheoSoTay.boLoc.lacDe >= 1 && kq.nextAction.questions.length > 0 && kq.nextAction.questions.every((q) => q.canCu === 'truong-khai-nhom') && kq.nextAction.ghiChuThem.includes(CAU_LLM[0]), { cc: kq.nextAction.canCuCauHoi, st: kq.hoiTheoSoTay, qs: kq.nextAction.questions.map((q) => q.questionVi) });
+  }
 }
 
 // 5) Động cơ mới dừng ở NHÓM 4 số → vẫn hỏi phân nhóm 6 số trước.
@@ -243,7 +252,11 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   // (1) phân nhóm chỉ có MỘT dòng 8 số (3926.10.00), không có câu phân nhóm để hỏi → không phải "rơi về LLM"
   check('tiền đề: 392610 chỉ có 1 dòng 8 số; 830140 phẳng 3 dòng; 853650 lồng nhiều cấp', H.dong8Cua('392610').n8 === 1 && H.dong8Cua('830140').n8 === 3 && H.dong8Cua('830140').phang && !H.dong8Cua('853650').phang, [H.dong8Cua('392610'), H.dong8Cua('830140').n8, H.dong8Cua('853650').phang]);
   const mot = await chay('392610', 'kẹp giấy nhựa');
-  check('1 dòng 8 số: canCuCauHoi "khong-can-hoi-dong" (lyDo mot-dong), không còn câu LLM trong câu hỏi', mot.nextAction.canCuCauHoi === 'khong-can-hoi-dong' && mot.hoiTheoSoTay.lyDo === 'mot-dong' && mot.nextAction.questions.length >= 1 && mot.nextAction.questions.every((q) => q.canCu === 'truong-khai-nhom') && mot.nextAction.ghiChuThem.includes('Điện áp cuộn dây?'), { na: mot.nextAction, st: mot.hoiTheoSoTay });
+  if (batTachTruongKhaiHoi()) {
+    check('1 dòng 8 số (HS_CHE_DO_GIAM_HOI_THUA=tach-truong-khai): canCuCauHoi "khong-can-hoi-dong" (lyDo mot-dong), giữ câu LLM và tách trường khai polymerType sang truongKhaiThieu', mot.nextAction.canCuCauHoi === 'khong-can-hoi-dong' && mot.hoiTheoSoTay.lyDo === 'mot-dong' && mot.hoiTheoSoTay.giuCauLlm === true && (mot.hoiTheoSoTay.truongKhaiThieu || []).some((t) => t.key === 'polymerType'), { na: mot.nextAction, st: mot.hoiTheoSoTay });
+  } else {
+    check('1 dòng 8 số: canCuCauHoi "khong-can-hoi-dong" (lyDo mot-dong), không còn câu LLM trong câu hỏi', mot.nextAction.canCuCauHoi === 'khong-can-hoi-dong' && mot.hoiTheoSoTay.lyDo === 'mot-dong' && mot.nextAction.questions.length >= 1 && mot.nextAction.questions.every((q) => q.canCu === 'truong-khai-nhom') && mot.nextAction.ghiChuThem.includes('Điện áp cuộn dây?'), { na: mot.nextAction, st: mot.hoiTheoSoTay });
+  }
   const motRong = gia('392610', 'kẹp giấy nhựa'); motRong.missingStructured = [];
   const kqRong = await voi('on', () => H.apDung(motRong, { rawAttrs: { tenHang: 'kẹp giấy nhựa' } }));
   check('1 dòng 8 số + không thiếu trường khai nào: KHÔNG trả ASK_USER rỗng — giữ câu LLM, nhãn vẫn "khong-can-hoi-dong"', kqRong.nextAction.canCuCauHoi === 'khong-can-hoi-dong' && kqRong.hoiTheoSoTay.giuCauLlm === true && JSON.stringify(kqRong.nextAction.questions) === JSON.stringify(motRong.nextAction.questions), kqRong.nextAction);
