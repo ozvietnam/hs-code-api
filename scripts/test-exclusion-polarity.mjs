@@ -93,11 +93,16 @@ check('"Bộ phận trao đổi nhiệt" là cả thiết bị, không phải d�
   // Thông số gửi kiểu nào cũng phải giữ được chữ "không": rơi mất là hiểu ngược.
   const { loiKhachTrongHoSo } = require('../lib/dong-nguoc-loi-khach');
   for (const them of [{ specs: [{ ten: 'Nung kết', giaTri: false }] }, { specs: { 'Nung kết': false } }, { specs: [{ id: '7', stt: '1', ten: 'Nung kết', giaTri: 'không' }] }, { specs: [{ label: 'Nung kết', note: 'mẫu mới', value: 'không' }] },
-    { specs: [{ loai: 'kỹ thuật', ten: 'Nung kết', giaTri: 'không' }] }, { specs: [{ ten: 'Nung kết', giaTri: 'không', ghiChu: null }] }, { facts: [{ attribute: 'sintered', labelVi: 'Nung kết', valueVi: 'không' }] }, { specs: ['Nung kết: không'] }]) {
+    { specs: [{ loai: 'kỹ thuật', ten: 'Nung kết', giaTri: 'không' }] }, { specs: [{ ten: 'Nung kết', giaTri: 'không', ghiChu: null }] }, { facts: [{ attribute: 'sintered', labelVi: 'Nung kết', valueVi: 'không' }] }, { specs: [{ ten: 'Nung kết', giaTri: { value: 'không' } }] }, { specs: { 'Nung kết': [{ value: 'không' }] } }, { specs: [{ ten: 'Nung kết', giaTri: null, value: 'không' }] }, { specs: { 'Nung kết': { giaTri: 'không' } } },
+    { specs: { 'Kỹ thuật': { 'Nung kết': 'không' } } }, { specs: [{ attributeName: 'Nung kết', attributeValue: 'không' }] }, { specs: { ten: 'Nung kết', values: ['không'] } }, { specs: ['Nung kết: không'] }]) {
     const chu = loiKhachTrongHoSo({ tenHang: 'Quặng sắt', ...them });
     check(`thông số ${JSON.stringify(them)}: mã đúng giữ nguyên, mã ngược đổi đúng`, dongNguocLoiKhach('26011190', chu) === null && dongNguocLoiKhach('26011290', chu)?.sang === '26011190', chu);
   }
 }
+// Lời ngờ, dấu hỏi, giá trị bỏ trống đứng SAU điều vừa nói cũng làm điều đó thành chưa rõ; cụm chép đúng tên dòng biểu thuế không phải lời khẳng định.
+for (const [ma, ds] of [['84212123', ['Hoạt động bằng điện', 'Hoạt động bằng điện: không rõ', 'Hoạt động bằng điện: ?', 'Hoạt động bằng điện: chưa chắc', 'Hoạt động bằng điện: không?']], ['84212122', ['Bình lọc nước không hoạt động bằng điện: ?', 'Bình lọc nước (không hoạt động bằng điện: không rõ)']],
+  ['26011290', ['Quặng sắt chưa nung kết: ?', 'Quặng sắt chưa nung kết: không?', 'Quặng sắt. Chưa nung kết: không rõ', 'Quặng sắt chưa nung kết (không rõ)', 'Quặng sắt chưa nung kết - ?', 'Quặng sắt chưa nung kết (?)', 'Quặng sắt chưa nung kết, chưa chắc', 'Có thể: chưa nung kết', 'Nung kết: chưa xác định', 'Nung kết: có thể không', 'Nung kết: n/a', 'Nung kết:', 'Nung kết: không / có', 'Nung kết: không, đúng không?']]]) for (const cau of ds) check(`dòng ngược lời khách: "${cau}" là chưa nói rõ, im lặng`, dongNguocLoiKhach(ma, cau) === null, JSON.stringify(dongNguocLoiKhach(ma, cau)));
+for (const cau of ['Nung kết: không', 'Quặng sắt. Nung kết: chưa', 'Mô tả: quặng sắt chưa nung kết', 'Tên hàng: quặng sắt; trạng thái: chưa nung kết; xuất xứ: ?', 'Quặng sắt chưa nung kết (hàng rời)', 'Quặng sắt chưa nung kết - hàng mới', 'Quặng sắt chưa nung kết. Giá bao nhiêu?']) check(`dòng ngược lời khách: "${cau}" là phủ định rõ`, dongNguocLoiKhach('26011290', cau)?.sang === '26011190');
 // Hai thuộc tính ghép trong một nhóm: không được đổi sang mã trái thuộc tính còn lại.
 for (const [ma, cau, sai] of [
   ['09011290', 'Cà phê đã rang, đã khử chất caffeine', '09012119'],
