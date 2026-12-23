@@ -33,8 +33,6 @@ class ChiMuc:
                 for k, t in v.items():
                     if isinstance(t, str):
                         for p in re.split(r"\n\s*\n", t): add(n[:4], "cgn", p)
-        for v in json.load(open(f"{repo}/data/explanatory-notes.json")).values():
-            add((v.get("headingCode") or "")[:4], "cgn", v.get("noteVi", ""))
         for v in json.load(open(f"{repo}/data/wco-op/vi.json")).values():
             add((v.get("hs") or "")[:4], "wco", v.get("vi", ""))
         for ch, v in json.load(open(f"{repo}/data/chu-giai-chuong.json")).items():

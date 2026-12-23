@@ -753,6 +753,101 @@ try {
       rTaxNew._j?.usedMachineryPolicy,
     );
 
+    const { suyDienTinhTrangMayQuaSuDungTuTen } = require('../lib/policy-procedures.js');
+    check(
+      '#3067 mục 5 / fb-3067-05 suyDienTinhTrangMayQuaSuDungTuTen: bắt cụm đã qua sử dụng / second-hand và chặn bẫy phủ định',
+      suyDienTinhTrangMayQuaSuDungTuTen('trạm nghiền đá di động trên rơ moóc đã qua sử dụng') === 'used'
+        && suyDienTinhTrangMayQuaSuDungTuTen('may nghien da qua su dung') === 'used'
+        && suyDienTinhTrangMayQuaSuDungTuTen('Hydraulic press second-hand') === 'used'
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền đá mới chưa qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền không phải đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy mới hoàn toàn thay máy đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy mới 100\u0025 thay thế máy đã qua sử dụng') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy mới 100') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('may moi 100 thay may da qua su dung') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('máy nghiền hàng mới nguyên kiện') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('may nghien hang moi da qua su dung') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('củ sạc điện thoại 5V') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('dụng cụ cầm tay bằng thép') === null
+        && suyDienTinhTrangMayQuaSuDungTuTen('đá qua xử lý nhiệt') === null,
+    );
+
+    const rFb3067 = buildTaxLookup('84742019', {
+      origin: 'CN',
+      name: 'trạm nghiền đá di động trên rơ moóc đã qua sử dụng',
+    });
+    const rCh73Used = buildTaxLookup('73079910', {
+      origin: 'CN',
+      name: 'ống thép đã qua sử dụng',
+    });
+    const rCh73Plain = buildTaxLookup('73079910', { origin: 'CN' });
+    const rExplicitNewWins = buildTaxLookup('84742019', {
+      origin: 'CN',
+      condition: 'new',
+      name: 'trạm nghiền đá đã qua sử dụng',
+    });
+    check(
+      '#3067 mục 5 (fb-3067-05): buildTaxLookup tự bắt "đã qua sử dụng" trong name Chương 84, giữ nguyên Chương 73 và ưu tiên condition=new tường minh',
+      rFb3067.usedMachineryPolicy?.applicable === true
+        && (rFb3067.vanBanQuanLy || []).includes('18/2019/QĐ-TTg')
+        && (rFb3067.vanBanQuanLy || []).includes('02/2026/QĐ-TTg')
+        && (rFb3067.policyLines || []).some((l) => l.rule === 'USED_MACHINERY_QD18')
+        && JSON.stringify(rCh73Used.policyLines || []) === JSON.stringify(rCh73Plain.policyLines || [])
+        && rCh73Used.usedMachineryPolicy === undefined
+        && rExplicitNewWins.usedMachineryPolicy?.condition === 'new'
+        && rExplicitNewWins.usedMachineryPolicy?.applicable === false,
+      { fbPolicyLevel: rFb3067.policyLevel, fbDocs: rFb3067.vanBanQuanLy, ch73: rCh73Used.usedMachineryPolicy },
+    );
+
+    const r8414ByName = buildTaxLookup('84145199', { name: 'quat cong nghiep da qua su dung' });
+    const r8414ByCond = buildTaxLookup('84145199', { condition: 'used' });
+    const r8501ByName = buildTaxLookup('85013170', { name: 'may nghien da qua su dung' });
+    const r8501ByCond = buildTaxLookup('85013170', { condition: 'used' });
+    const r8414RulesName = (r8414ByName.policyLines || []).map((l) => l.rule);
+    const r8414RulesCond = (r8414ByCond.policyLines || []).map((l) => l.rule);
+    const r8501RulesName = (r8501ByName.policyLines || []).map((l) => l.rule);
+    const r8501RulesCond = (r8501ByCond.policyLines || []).map((l) => l.rule);
+    check(
+      '#3067 mục 5 (P1): 84145199 và 85013170 suy diễn từ name không dấu giữ đúng thứ tự policyLines như condition=used',
+      JSON.stringify(r8414RulesName) === JSON.stringify(r8414RulesCond)
+        && JSON.stringify(r8501RulesName) === JSON.stringify(r8501RulesCond)
+        && r8414ByName.policyLevel === r8414ByCond.policyLevel
+        && r8501ByName.policyLevel === r8501ByCond.policyLevel,
+      { r8414RulesName, r8414RulesCond, r8501RulesName, r8501RulesCond },
+    );
+
+    const { taxData: allTaxFor8485 } = require('../lib/data.js');
+    const codes8485 = Object.keys(allTaxFor8485).filter((k) => /^(84|85)/.test(k)).sort();
+    const orderMismatch8485 = [];
+    for (const hs of codes8485) {
+      const byName = buildTaxLookup(hs, { name: 'da qua su dung' });
+      const byCond = buildTaxLookup(hs, { condition: 'used' });
+      const aRules = (byName.policyLines || []).map((l) => l.rule);
+      const bRules = (byCond.policyLines || []).map((l) => l.rule);
+      if (JSON.stringify(aRules) !== JSON.stringify(bRules)) {
+        orderMismatch8485.push({ hs, aRules, bRules });
+      }
+    }
+    check(
+      `#3067 mục 5 (P1): quét ${codes8485.length} mã Ch.84/85 — 0 sai lệch thứ tự policyLines giữa name "da qua su dung" và condition=used`,
+      codes8485.length === 2212 && orderMismatch8485.length === 0,
+      { total: codes8485.length, mismatch: orderMismatch8485.length, sample: orderMismatch8485.slice(0, 3) },
+    );
+
+    const rCh84SubPlain = buildTaxLookup('847420', { origin: 'CN' });
+    const rCh84SubUsed = buildTaxLookup('847420', { origin: 'CN', name: 'may nghien da qua su dung' });
+    const rCh84SubCond = buildTaxLookup('847420', { origin: 'CN', condition: 'used' });
+    const rCh01Plain = buildTaxLookup('01012100', { origin: 'CN' });
+    const rCh01Used = buildTaxLookup('01012100', { origin: 'CN', name: 'da qua su dung' });
+    check(
+      '#3067 mục 5: phân nhóm 6 số Ch.84 đồng bộ dòng con khi suy diễn máy cũ, và mã ngoài Ch.84/85 giữ nguyên byte-exact',
+      rCh84SubPlain.usedMachineryPolicy === undefined
+        && rCh84SubUsed.usedMachineryPolicy?.applicable === true
+        && JSON.stringify(rCh84SubUsed.relatedHsCodes?.map((r) => [r.hsCode, r.policyLevel])) === JSON.stringify(rCh84SubCond.relatedHsCodes?.map((r) => [r.hsCode, r.policyLevel]))
+        && JSON.stringify(rCh01Used) === JSON.stringify(rCh01Plain),
+      { subUsed: rCh84SubUsed.usedMachineryPolicy?.applicable },
+    );
+
     // #3226: /api/policy-procedures hỗ trợ ?gon=1|compact=1 và bảo toàn byte-identical khi tắt
     const rProc8414Full = mkRes();
     await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '84145199' }, headers: {} }, rProc8414Full);

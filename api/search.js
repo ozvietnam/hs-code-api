@@ -5,8 +5,9 @@ const { requireAuthUnlessPublic } = require('../lib/public-access');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData } = require('../lib/data');
 const { mapSearchResult, laThamSoGon, mapSearchPayloadGon } = require('../lib/tax-mapper');
-const { searchCandidates, detectQueryMaterials } = require('../lib/search-utils');
+const { detectQueryMaterials } = require('../lib/search-utils');
 const { filterLowConfidence, filterTradeAnchoredTail } = require('../lib/search-low-confidence');
+const { timTheoHoSo } = require('../lib/tim-theo-ho-so');
 const { lookupAliases } = require('../lib/hs-aliases');
 const { lookupTradeTerms } = require('../lib/trade-synonyms');
 const { breadcrumbOf, nguCanhCoNhan } = require('../lib/hs-breadcrumb');
@@ -200,7 +201,8 @@ module.exports = async function handler(req, res) {
     }
   }
   const started = Date.now();
-  const rawCandidates = searchCandidates(q, { topCandidates: limitNum, csOnly: onlyCS, facts });
+  const giuChuong98 = req.query.includeChapter98 === '1' || req.query.includeChapter98 === 'true';
+  const rawCandidates = timTheoHoSo(q, { gioiHan: limitNum, csOnly: onlyCS, facts, giuChuong98 });
   // #326: điểm khớp quá thấp → sai miền (vd "trạm sạc" → chất tẩy rửa). Lọc sớm
   // trước mọi nhánh phụ (chapter98, alias, trade) — các lớp đó cũng có thể bơm
   // vào kết quả dù top đã thấp, gây nhiễu cờ lowConfidence.
@@ -228,7 +230,7 @@ module.exports = async function handler(req, res) {
     : filterTradeAnchoredTail(lowConf.results, { tradeMatches: rawCandidates.tradeTermMatches || [] });
   const ch98 = filterChapter98(tailFiltered.results, {
     query: q,
-    include: req.query.includeChapter98 === '1' || req.query.includeChapter98 === 'true',
+    include: giuChuong98,
   });
   const candidates = ch98.items;
   appendAccess({

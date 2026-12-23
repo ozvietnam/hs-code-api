@@ -48,7 +48,7 @@ flowchart TD
         EngineLoop --> ReadSoTay["data/so-tay/ (${soTayTen} - Lõi tất định)"]
         EngineLoop --> ReadPn6["data/ho-so/ranh-gioi/ (${soPn6Ten})"]
         EngineLoop --> ReadTienLe["data/precedents.json (${tienLeTen})"]
-        EngineLoop --> ReadChuGiai["data/explanatory-notes.json (${chuGiaiTen})"]
+        EngineLoop --> ReadChuGiai["data/luat-goc/ (${chuGiaiTen})"]
     end
 
     subgraph SG3 ["Trạm 3: Phân loại & Chốt mã"]

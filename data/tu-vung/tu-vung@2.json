@@ -7567,7 +7567,13 @@
       },
       "ghiChu": "Chữ biểu 3004.10.16 \"dạng uống (*)\", 3004.20.32 \"Dạng mỡ\", 3004.90.91 \"dạng truyền\", 3004.90.10 \"Miếng thẩm thấu qua da\". (3004.49.80 gộp \"dùng để tiêm; … dạng uống\" hai giá trị — không đọc được, đúng ý.) + giá trị UONG_HOAC_MO, DAU_XOA_BOP (3004.90.55 \"dạng dầu xoa bóp\", 3004.x \"dạng uống hoặc dạng mỡ\"; cumDaiThang) — Studio lô 15. + XIRO (06/11): chữ biểu 3004.50.10 \"Loại phù hợp cho trẻ em, dạng xirô\" (EN \"in syrup form\"). Chỉ đọc \"dạng xirô\" (dạng bào chế), không đọc \"xirô đường/xirô glucoza\" (hàng là xirô, không phải dạng bào chế thuốc). + DANG_TIEM đọc thêm \"hoặc tiêm\" (chữ biểu 3004.49.11 \"Dạng uống (*) hoặc tiêm\"; không đọc \"hoặc tiêm truyền\") và \"dung dịch tiêm\" — Claude 07/11/2026, #1109.",
       "nguonLoai": "AI_DA_KIEM",
-      "cumDaiThang": true
+      "cumDaiThang": true,
+      "giaTriCha": {
+        "UONG_HOAC_MO": [
+          "DANG_UONG",
+          "DANG_MO"
+        ]
+      }
     },
     {
       "khoa": "mucDoTinhCheDau",
@@ -8440,7 +8446,13 @@
       },
       "ghiChu": "Chữ biểu 6113.00.30 \"Quần áo chống cháy\", 6210.20.30 \"Quần áo chống các chất hóa học hoặc phóng xạ\", 6211.43.30 \"Bộ quần áo bảo hộ chống nổ\". + giá trị gộp HOA_CHAT_PHONG_XA_CHONG_CHAY (6211.33.30 \"Quần áo chống các chất hóa học, phóng xạ hoặc chống cháy\"; cumDaiThang) — Studio lô 16.",
       "nguonLoai": "AI_DA_KIEM",
-      "cumDaiThang": true
+      "cumDaiThang": true,
+      "giaTriCha": {
+        "HOA_CHAT_PHONG_XA_CHONG_CHAY": [
+          "CHONG_CHAY",
+          "CHONG_HOA_CHAT_PHONG_XA"
+        ]
+      }
     },
     {
       "khoa": "daTrangPhuEpLop",
@@ -13168,7 +13180,13 @@
       },
       "ghiChu": "Trục phân loại hình dạng sản phẩm cán phẳng hẹp tại nhóm 7211 và 7212: 7211.13.13 'Dạng đai và dải(SEN)', 7211.13.14 'Tấm phổ dụng (SEN)', 7211.19.13 'Dạng đai và dải; tấm phổ dụng(SEN)', 7212.40.12 'Dạng đai và dải khác(SEN)', 7212.50.24 'Dạng đai và dải khác; tấm phổ dụng(SEN)', 7212.60.11 'Dạng đai và dải(SEN)'.",
       "nguonLoai": "AI_DA_KIEM",
-      "cumDaiThang": true
+      "cumDaiThang": true,
+      "giaTriCha": {
+        "DAI_DAI_HOAC_PHO_DUNG": [
+          "DAI_VA_DAI",
+          "TAM_PHO_DUNG"
+        ]
+      }
     },
     {
       "khoa": "dangLuonSong",
@@ -15813,7 +15831,13 @@
       "cachViet": {
         "vi": "{giaTri}"
       },
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "giaTriCha": {
+        "DIOXIT_MANGAN": [
+          "KEM_CACBON",
+          "KIEM"
+        ]
+      }
     },
     {
       "kieu": "LIET_KE",
@@ -18261,7 +18285,13 @@
       "cachViet": {
         "vi": "{giaTri}"
       },
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "giaTriCha": {
+        "HAI_HOAC_BA": [
+          "BA",
+          "HAI_PHOSPHO_KALI"
+        ]
+      }
     },
     {
       "kieu": "SO",
@@ -26909,7 +26939,7 @@
           "cachViet": "từ các polyeste chưa no"
         },
         "POLYESTE": {
-          "nhanVi": "polyeste (no)",
+          "nhanVi": "polyeste (nói chung / khác)",
           "nhanEn": "polyesters",
           "nhanZh": "聚酯",
           "cachDoc": {
@@ -27071,7 +27101,20 @@
         "zh": "该塑料板、膜、袋由哪种具体聚合物塑料制成（乙烯、丙烯、苯乙烯、氯乙烯、丙烯酸、聚碳酸酯、PET、PMMA、聚酯、纤维素、PVB、聚酰胺、氨基树脂还是酚醛树脂）？"
       },
       "ghiChu": "T-5 Top-93: Phân nhóm 39.20 và 39.23 phân biệt các loại nhựa polyme cụ thể mà chatLieu (chỉ plastic chung) và nhomPolyme (chỉ 2 nhóm trùng hợp / trùng ngưng) không phân tách đủ.",
-      "nguonLoai": "AI_DA_KIEM"
+      "nguonLoai": "AI_DA_KIEM",
+      "giaTriCha": {
+        "ACRYLIC": [
+          "PMMA"
+        ],
+        "POLYESTE": [
+          "PET",
+          "POLYESTE_CHUA_NO"
+        ],
+        "XENLULO": [
+          "XENLULO_TAI_SINH",
+          "XENLULO_AXETAT"
+        ]
+      }
     },
     {
       "khoa": "coKemPhuKien",

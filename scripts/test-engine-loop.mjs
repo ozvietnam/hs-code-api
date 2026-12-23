@@ -352,6 +352,22 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('nhãn hồ sơ: cả luồng ca prod → 83059010 sau 2 lượt AI, không NEEDS_EXPERT/GATE_BLOCKED', calls.length === 2 && rc.results[0]?.hs === '83059010' && rc.status !== 'NEEDS_EXPERT' && rc.nextAction?.reasonCode !== 'GATE_BLOCKED' && !(rc.engine.gates[0].blocks || []).length, JSON.stringify([calls.length, rc.status, rc.nextAction?.reasonCode, rc.engine.gates]));
   check('nhãn hồ sơ: không còn "Cần xác nhận: Vật liệu… / Hàng dùng…" cho điều kiện đã có câu trích', !rc.missing.some((m) => /Cần xác nhận: (Vật liệu|Hàng dùng)/.test(m)), JSON.stringify(rc.missing));
 
+  // Máy thật 23/12/2026: AI ghi ĐẠT nhưng câu trích diễn đạt lại nên bị hạ CHƯA RÕ, rồi máy đem hỏi khách đúng điều khách đã nói; kèm câu về
+  // cấu trúc biểu thuế. Chỉ điều khách chưa nói mới được hỏi.
+  const R2_DE_NGO = { ...R2_CLIP, conditions: [
+    { fact: 'Hàng dùng để kẹp giữ giấy tờ văn phòng', status: 'MET', evidence: 'dùng kẹp các tờ giấy trong văn phòng' },
+    { fact: 'Thuộc phần còn lại của phân nhóm 8305.90', status: 'UNKNOWN', evidence: '' },
+    { fact: 'Kẹp có lò xo', status: 'UNKNOWN', evidence: '' }] };
+  const rn = await run(CLIP, [R1_CLIP, R2_DE_NGO, R2_DE_NGO, R2_DE_NGO]);
+  check('điều kiện để ngỏ: chỉ hỏi điều khách chưa nói, không hỏi lại công dụng, không hỏi chuyện phân nhóm', rn.results[0]?.hs === '83059010' && JSON.stringify(rn.missing) === JSON.stringify(['Cần xác nhận: Kẹp có lò xo']), JSON.stringify([rn.results[0]?.hs, rn.missing]));
+  // Bị cổng chặn mà điều kiện để ngỏ toàn chuyện biểu thuế: khách phải nhận câu hỏi trả lời được, không nhận lý do chặn làm câu hỏi duy nhất.
+  const DO_CHOI = { tenHang: 'Đồ chơi lắp ráp bằng nhựa ABS', chatLieu: 'nhựa ABS' };
+  const R1_DO_CHOI = { product: { nameVi: 'đồ chơi lắp ráp', nameEn: 'building toy', nameZh: '', purpose: 'chơi', mechanism: 'không áp dụng', material: 'nhựa ABS', form: 'hoàn chỉnh', evidence: { material: 'nhựa ABS' } }, hypotheses: [{ chapter: '95', heading4: '9503', subheading6: '950300', why: 'đồ chơi', confidence: 80 }], verify: { searchVi: ['đồ chơi lắp ráp'], codes8: ['95030050'], micQuery: null, unknowns: [] } };
+  const R2_DO_CHOI = { decision: 'HOI', hs: '95030050', confidence: 60, reason: 'đồ chơi', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'nhựa', evidence: 'nhựa ABS' }, { stream: 'CHU_GIAI', claim: 'nhóm 95.03', ref: '9503' }], conditions: [{ fact: 'Thuộc phần còn lại của phân nhóm 9503.00', status: 'UNKNOWN', evidence: '' }], alternatives: [], questions: [] };
+  const rd = await run(DO_CHOI, [R1_DO_CHOI, R2_DO_CHOI, R2_DO_CHOI, R2_DO_CHOI]);
+  const cauHoi = (rd.nextAction?.questions || []).map((q) => q.questionVi);
+  check('bị chặn mà chỉ còn chuyện biểu thuế: vẫn có câu hỏi khách trả lời được, không nhắc số nhóm', rd.status !== 'NEED_FACTS' || (cauHoi.length > 0 && cauHoi.every((c) => !/^Chưa chốt được|phần còn lại|\d{4}\.\d{2}/.test(c))), JSON.stringify([rd.status, cauHoi, rd.missing]));
+
   // Chống lệch: prompt in nhãn từ CHÍNH bảng verifyQuote dùng, và MỌI dòng có nội dung của khối "HỒ SƠ GỐC" chép nguyên văn
   // (kèm nhãn) đều kiểm được với nguồn căn cứ classifyLoop dựng. Thêm dòng/nhãn mới vào round1Input mà quên bảng hoặc quên
   // nguồn căn cứ → đỏ ở đây.

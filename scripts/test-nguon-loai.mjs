@@ -10,21 +10,20 @@ let passed = 0; let failed = 0;
 const assert = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ` ${JSON.stringify(extra).slice(0, 300)}`}`); if (ok) passed += 1; else failed += 1; };
 
 assert('5 nhãn mục + nhãn gộp DA_KIEM có mô tả', ['NGUYEN_VAN', 'MAY_SUY', 'AI_DA_KIEM', 'NGUOI_DUYET', 'AI_CHUA_KIEM', 'DA_KIEM'].every((k) => typeof N.NHAN[k] === 'string'));
-assert('ba tệp AI cũ + hs-context + tax-enriched → AI_CHUA_KIEM', ['explanatory-notes.json', 'legal-notes-enriched.json', 'loai-khac-index.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
+assert('explanatory-notes + loai-khac-index + hs-context + tax-enriched → AI_CHUA_KIEM', ['explanatory-notes.json', 'loai-khac-index.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
 assert('nguyên văn: tax, chú giải, SEN, TB-TCHQ, WCO; đã kiểm: so-tay/*, conflicts, decision-tables; tệp lạ → null (không đoán)',
   ['tax.json', 'chu-giai-heading.json', 'sen-2022.json', 'precedents.json', 'wco-op/opinions.json'].every((f) => N.nhanCuaTep(f) === 'NGUYEN_VAN')
   && N.nhanCuaTep('data/so-tay/8504.json') === 'DA_KIEM' && N.nhanCuaTep('conflicts.json') === 'DA_KIEM' && N.nhanCuaTep('decision-tables/8504.json') === 'DA_KIEM' && N.nhanCuaTep('gi-do.json') === null);
 assert('duocTrich: chỉ AI_CHUA_KIEM bị cấm; thiếu nhãn (mục cũ đã qua máy kiểm) được', N.duocTrich('AI_CHUA_KIEM') === false && N.duocTrich(undefined) === true && N.duocTrich('AI_DA_KIEM') === true && N.duocTrich('MAY_SUY') === true);
 
 // Mọi nơi tệp AI lộ ra phản hồi đều mang nhãn
-const EN = require('../lib/explanatory-notes-index.js');
-const sum = EN.getNoteSummaryForHs('85044090');
-assert('explanatoryNote (classify/suggest/engine-loop) mang nguonLoai AI_CHUA_KIEM + ghiChu', sum && sum.nguonLoai === 'AI_CHUA_KIEM' && /chưa kiểm/.test(sum.ghiChu) && EN.NGUON_LOAI === 'AI_CHUA_KIEM', sum);
+// #3228: explanatory-notes.json thu còn một đoạn mỗi nhóm, chỉ giúp xếp hạng tìm nhóm; ba đường phân loại không được trả lại trường explanatoryNote.
+assert('không còn explanatoryNote ở classify/suggest/engine-loop', ['lib/classify.js', 'lib/suggest-core.js', 'lib/engine-loop.js'].every((f) => !/explanatoryNote|explanatory-notes/.test(require('node:fs').readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))));
 const chain = require('../lib/gir-notes.js').buildNoteChain('85044090');
 const nat = chain.find((n) => n.level === 'NATIONAL');
 assert('/api/notes chuỗi chú giải (M-21): toàn bộ 5 tầng từ kho luật gốc, không còn AI_CHUA_KIEM hay boTro ở bất kỳ tầng nào', Boolean(nat && /bieu\.jsonl/.test(nat.sourceDocument || '')) && chain.every((n) => !n.nguonLoai && !n.boTro && !/explanatory-notes/i.test(n.sourceDocument || '')), chain.map((n) => ({ level: n.level, nguonLoai: n.nguonLoai, src: n.sourceDocument })));
 const lb = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: '85044090' }).cacBuoc[1].taiLieu[0];
-assert('canCuPhapLy 6.1.a dựa nguyên văn chú giải nhóm (chu-giai-heading#nhom), nêu nhóm + toàn văn, ghi rõ explanatoryNote là AI chưa kiểm', lb.id === '6.1.a' && lb.trangThai === 'CO_NOI_DUNG' && lb.nhom === '8504' && lb.toanVan === true && /AI_CHUA_KIEM/.test(lb.ghiChu) && !/explanatoryNote\)/.test(lb.nguon), lb);
+assert('canCuPhapLy 6.1.a dựa nguyên văn chú giải nhóm (chu-giai-heading#nhom), nêu nhóm + toàn văn', lb.id === '6.1.a' && lb.trangThai === 'CO_NOI_DUNG' && lb.nhom === '8504' && lb.toanVan === true, lb);
 const lb9 = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: '98010000' }).cacBuoc[1].taiLieu[0];
 assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU_LIEU_CHO_MA_NAY dù explanatory-notes có thể có chữ', lb9.trangThai === 'KHONG_CO_DU_LIEU_CHO_MA_NAY', lb9);
 // #560 + #3233 (I6): excludesVi đã bỏ khỏi phản hồi API; scopeVi của breadcrumb lấy từ hs-context (AI_CHUA_KIEM) → /api/tax và /api/search phải kèm nhãn.
@@ -50,7 +49,7 @@ assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU
 }
 
 const S = require('../lib/hs-tree-sources.js').sourcesOf('85044090');
-assert('hs-tree-sources dùng chung bảng nhãn: explanatoryNotes/loaiKhacIndex AI_CHUA_KIEM, soTay DA_KIEM', S.nguon.explanatoryNotes?.nhan === 'AI_CHUA_KIEM' && (!S.nguon.loaiKhacIndex || S.nguon.loaiKhacIndex.nhan === 'AI_CHUA_KIEM') && S.nguon.soTay?.nhan === 'DA_KIEM', S.nguon);
+assert('hs-tree-sources dùng chung bảng nhãn: loaiKhacIndex AI_CHUA_KIEM, soTay DA_KIEM', (!S.nguon.loaiKhacIndex || S.nguon.loaiKhacIndex.nhan === 'AI_CHUA_KIEM') && S.nguon.soTay?.nhan === 'DA_KIEM', S.nguon);
 // Dữ liệu thật đã nâng cấp: mọi mục sổ tay có nhãn, không mục nào AI_CHUA_KIEM
 const fs = require('node:fs');
 let thieu = 0; let cam = 0; let coCay = 0; let n = 0;
