@@ -82,7 +82,7 @@ Năm nhóm có nhiều thông báo nhất tính từ `01/12/2022`: `3004` (`38` 
 ## Việc kéo theo
 
 - **`hs-code-api`:** khế ước, bộ mẫu và cổng máy cho bảng trục và thẻ bản chất (làm theo cách khế ước trước của ADR-0014); sửa khế ước `docs/hop-dong/s1b-cong-du-ban-chat-buoc-0.md` sang 5 nét; cập nhật `docs/roadmap.md` và `docs/activeContext.md` khi PR này gộp.
-- **`oz-wiki-plhq`:**
-  - Tệp `data/dieu-khoan-day-du/85-2026-tt-btc.dieu.jsonl` đang cụt: Điều 6 dừng ở điểm c khoản 1, Điều 12 chỉ có khoản 1.
+- **`oz-wiki-plhq`** (đã mở ozvietnam/oz-wiki-plhq#1327):
+  - Tệp `data/dieu-khoan-day-du/85-2026-tt-btc.dieu.jsonl` đang cụt ở chỗ văn bản sang trang: Điều 6 dừng ở điểm c khoản 1, Điều 11 dừng giữa khoản 3, Điều 12 chỉ có khoản 1.
   - Quy trình kèm QĐ `117/QĐ-CHQ` chưa tách thành từng điều (tệp điều khoản chỉ có 3 điều của quyết định), nên chưa dẫn được bằng mã.
   - Trang `wiki/concepts/phan-loai-ma-hs.md` ghi Điều 16 NĐ `08/2015/NĐ-CP` được sửa bởi khoản 15 Điều 1 NĐ `167/2025/NĐ-CP`, trong khi TT `85/2026/TT-BTC` Điều 3 dẫn khoản đó cho khoản 5 Điều 29. Cần đối chiếu nguyên văn.
