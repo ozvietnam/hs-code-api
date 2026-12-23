@@ -34,7 +34,7 @@
     "plyRating": { "key": "plyRating", "labelVi": "Số lớp bố", "ecusHint": "PR hoặc lớp", "examples": ["4PR"], "patterns": ["\\bpr\\b", "lớp bố", "lop bo"] },
     "application": { "key": "application", "labelVi": "Công dụng", "ecusHint": "gioăng, ống…", "examples": ["gioăng kỹ thuật"], "patterns": ["công dụng", "cong dung", "gioăng", "gasket", "ống"] },
     "garmentType": { "key": "garmentType", "labelVi": "Loại trang phục", "ecusHint": "áo, quần, váy…", "examples": ["áo phông"], "patterns": ["áo phông", "ao phong", "váy", "quần", "bộ com", "áo khoác", "áo sơ mi"] },
-    "size": { "key": "size", "labelVi": "Cỡ/size", "ecusHint": "S, M, L, 42…", "examples": ["size L"], "patterns": ["\\bsize\\b", "\\bcỡ\\b", "\\bco\\b", "\\bXL\\b", "\\bM\\b", "\\bL\\b"] },
+    "size": { "key": "size", "labelVi": "Cỡ/size", "ecusHint": "S, M, L, 42…", "examples": ["size L"], "patterns": ["\\bsize\\b", "\\bco\\s*\\d+(?:[.,]\\d+)?\\b", "\\bco\\s+(?:xs|s|m|l|xl|xxl|xxxl)\\b", "\\bXL\\b", "\\bM\\b", "\\bL\\b"] },
     "articleType": { "key": "articleType", "labelVi": "Loại hàng vải", "ecusHint": "chăn, rèm, túi…", "examples": ["chăn"], "patterns": ["chăn", "rèm", "túi", "bạt", "thảm", "khăn"] },
     "engineDisplacement": { "key": "engineDisplacement", "labelVi": "Dung tích xi lanh", "ecusHint": "cc hoặc L", "examples": ["1998cc"], "patterns": ["\\d+\\s*cc", "dung tích xi lanh", "xi lanh"] },
     "cylinderCount": { "key": "cylinderCount", "labelVi": "Số xy lanh", "ecusHint": "4 cyl…", "examples": ["4 xy lanh"], "patterns": ["xy lanh", "cylinder", "\\d+\\s*cyl"] },
