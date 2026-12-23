@@ -208,7 +208,7 @@ check(
 );
 check(
   `quét toàn biểu ${allHs8.length} mã: mã BLOCKING rỗng thủ tục chỉ gồm đúng 17 mã thuần M15/M23 (0/${blockingTotal - 17} mã BLOCKING khác bị rỗng)`,
-  blockingTotal === 3764
+  blockingTotal === 3708
     && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17)
     && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17),
   { blockingTotal, emptyHelperList, emptyLookupList },

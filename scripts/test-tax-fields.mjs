@@ -231,6 +231,7 @@ try {
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN', gon: '0' }, headers: {} }, rOff);
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN' }, headers: {}, body: { gon: true } }, rBodyGonIgnored);
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN', gon: '1' }, headers: {} }, rGon);
+    const rDuong = mkRes(); taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '17011200', origin: 'CN', gon: '1' }, headers: {} }, rDuong);
     const sDef = JSON.stringify(rDef._j);
     const sGon = JSON.stringify(rGon._j);
     check('#3086 tax 85365099: mặc định trùng từng byte với gon=0 và bỏ qua body.gon (an toàn khóa đệm URL CDN)', sDef === JSON.stringify(rOff._j) && sDef === JSON.stringify(rBodyGonIgnored._j));
@@ -246,7 +247,7 @@ try {
       && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
       && gj.policyBasisStatus === rDef._j.policyBasisStatus && gj.policyBasisStatus === 'OUTDATED_BASIS'
       && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
-      && (gj.hsListings || []).some((l) => l.tableVerified === false),
+      && (rDuong._j.hsListings || []).some((l) => l.tableVerified === false), // 01/2024/TT-BNNPTNT là bảng duy nhất chưa đối chiếu bản gốc
       { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus });
     // CA NGƯỢC: mã không có anh em / không có rà căn cứ → bản gọn không bịa trường rỗng.
     const maKhongAnhEm = Object.values(taxData).map((r) => r.hs).find((hs) => {
@@ -1030,7 +1031,7 @@ try {
     check(
       `#3233 (G4) quét toàn biểu ${allHs8.length} mã: chỉ đúng 17 mã thuần M15/M23 (cấm sử dụng chất) rỗng thủ tục, 0 / ${totalBlockingScan - 17} mã BLOCKING còn lại bị rỗng`,
       allHs8.length === 11871
-        && totalBlockingScan === 3764
+        && totalBlockingScan === 3708
         && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17)
         && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17),
       { totalHs: allHs8.length, totalBlockingScan, emptyLookupList, emptyHelperList },
@@ -1116,12 +1117,13 @@ try {
 
     const g8415 = buildTaxLookup('84151090', { origin: 'CN', gon: true });
     const pl31 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('31/2026/QĐ-TTg'));
+    const pl01 = (buildTaxLookup('17011200', { origin: 'CN', gon: true }).policyLines || []).find((l) => (l.docCodes || []).includes('01/2024/TT-BNNPTNT'));
     const pl48 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('48/2026/TT-BCT'));
     const plUsed = (g6404.policyLines || []).find((l) => l.rule === 'USED_GOODS_ONLY');
     check(
-      '#3219 policyLines 84151090 (L6): gắn chuaDoiChieu=true khi table.verified=false (31/2026/QĐ-TTg), không gắn khi đã xác minh (48/2026/TT-BCT) hay dòng cs thường',
-      pl31?.chuaDoiChieu === true && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
-      { pl31, pl48, plUsed },
+      '#3219 policyLines (L6): gắn chuaDoiChieu=true khi table.verified=false (01/2024/TT-BNNPTNT), không gắn khi đã xác minh (31/2026/QĐ-TTg, 48/2026/TT-BCT) hay dòng cs thường',
+      pl01?.chuaDoiChieu === true && pl31 && pl31.chuaDoiChieu === undefined && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
+      { pl01, pl31, pl48, plUsed },
     );
 
     // Kiểm tải ReDoS (~40.000 từ lặp trong text chính sách) < 2000ms

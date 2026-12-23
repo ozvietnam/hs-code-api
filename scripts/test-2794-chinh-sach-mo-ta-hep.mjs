@@ -195,9 +195,9 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
     l36Cb?.dieuKienMoTa);
 
   const r010619 = buildTaxLookup('01061900', { origin: 'CN' });
-  const l17Kd = (r010619.policyLines || []).find((l) => l.soHieu === '17/2023/TT-BNNPTNT' && l.loaiTacDong === 'KIEM_DICH_DONG_VAT');
-  check('không cắt cụt dieuKienMoTa trên 01061900 (17/2023/TT-BNNPTNT tổng 200 dòng gồm soDong): ghi rõ (+197 mô tả/dòng khác trong bảng)',
-    l17Kd?.level === 'BLOCKING' && /\(\+197 mô tả\/dòng khác trong bảng\)$/.test(l17Kd?.dieuKienMoTa || ''), l17Kd?.dieuKienMoTa);
+  const l17Kd = (r010619.policyLines || []).find((l) => l.soHieu === '17/2023/TT-BNNPTNT' && l.loaiTacDong === 'KHAC'); // bảng đối chiếu mã CITES; kiểm dịch là việc của 01/2024/TT-BNNPTNT
+  check('không cắt cụt dieuKienMoTa trên 01061900 (17/2023/TT-BNNPTNT): ghi rõ (+N mô tả/dòng khác trong bảng)',
+    l17Kd?.level === 'INFO' && /\(\+\d+ mô tả\/dòng khác trong bảng\)$/.test(l17Kd?.dieuKienMoTa || ''), l17Kd?.dieuKienMoTa);
 
   const r283529 = buildTaxLookup('28352990', { origin: 'CN' });
   const l15Byt = (r283529.policyLines || []).find((l) => l.soHieu === '15/2024/TT-BYT' && l.loaiTacDong === 'KIEM_TRA_ATTP');
