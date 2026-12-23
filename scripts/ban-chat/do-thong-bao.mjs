@@ -42,7 +42,7 @@ for (const nhom of cacNhom) {
   if (!the) { console.log(`| ${nhom} | chưa có sổ tay | | | | | | |`); continue; }
   const soTay = JSON.parse(fs.readFileSync(path.join(GOC, 'data', 'so-tay', `${nhom}.json`), 'utf8'));
   const maTrongSoTay = new Set((soTay.dong8 || []).map((d) => String(d.hs || '')));
-  const netDung = CAC_NET.filter((n) => the.net[n].dung);
+  const netDung = CAC_NET.filter((n) => the.net[n].trangThai === 'CO');
   const trucDung = trucNhomDung(the);
   const ds = thongBao.filter((t) => String(t.maLucBanHanh || '').startsWith(nhom));
   let duc = 0; let thu = 0; let muc = 0; let duNet = 0; let duTruc = 0; let coDong = 0;

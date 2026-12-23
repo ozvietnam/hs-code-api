@@ -6,17 +6,15 @@ import { GOC } from "../lib-luat.mjs";
 
 const require = createRequire(import.meta.url);
 const { dungThe } = require("../../lib/ban-chat/the-ban-chat.js");
+const { napXacNhanKhongDung } = require("../../lib/ban-chat/bang-truc.js");
 
 const RE_TEP_NHOM = /^\d{4}\.json$/;
 const THU_MUC = path.join(GOC, "data", "so-tay");
 const docJsonl = (tep) => fs.readFileSync(path.join(GOC, tep), "utf8").split("\n").filter((x) => x.trim()).map((l) => JSON.parse(l));
 
-let _ten = null; let _tb = null; let _xn = null;
+let _ten = null; let _tb = null;
 // Lời người soát xác nhận "nhóm không dùng nét này" (data/ban-chat/ghi-de-tay.json, hiện rỗng).
-export function xacNhanKhongDung() {
-  if (!_xn) _xn = JSON.parse(fs.readFileSync(path.join(GOC, "data/ban-chat/ghi-de-tay.json"), "utf8")).xacNhanKhongDung || {};
-  return _xn;
-}
+export const xacNhanKhongDung = () => napXacNhanKhongDung();
 function tenNhom() {
   if (_ten) return _ten;
   _ten = new Map();

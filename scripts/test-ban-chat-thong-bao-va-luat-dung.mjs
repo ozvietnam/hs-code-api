@@ -51,8 +51,21 @@ kiem('độ mới: không ngày, sai khuôn là KHONG_RO_NGAY (không đoán)', 
 
 // ---------- 4. Cùng mặt hàng ----------
 const TRUC_0303 = ['cheBien.baoQuan', 'dang.hinhThai'];
-const so = (a, b, truc = TRUC_0303) => L.soSanhMatHang({ trucDung: truc, moTaKhach: a, moTaThongBao: b, chuong: '03' });
-kiem('cùng mặt hàng: trùng giá trị trên mọi trục nhóm dùng', so('Cá nục đông lạnh nguyên con', 'Cá nục (Decapterus) nguyên con, đông lạnh').ketLuan === 'CUNG');
+// dayDu: thẻ của nhóm đầy đủ (không còn nét máy chưa thấy). Mặc định của mô-đun là false.
+const so = (a, b, truc = TRUC_0303, dayDu = true) => L.soSanhMatHang({ trucDung: truc, theDayDu: dayDu, moTaKhach: a, moTaThongBao: b, chuong: '03' });
+kiem('cùng mặt hàng: thẻ đầy đủ và trùng giá trị trên mọi trục nhóm dùng là CUNG', so('Cá nục đông lạnh nguyên con', 'Cá nục (Decapterus) nguyên con, đông lạnh').ketLuan === 'CUNG');
+const chuaDu = so('Cá nục đông lạnh nguyên con', 'Cá nục (Decapterus) nguyên con, đông lạnh', TRUC_0303, false);
+kiem('cùng mặt hàng: thẻ còn nét máy chưa thấy thì trùng mọi trục máy thấy vẫn là CHUA_XAC_DINH', chuaDu.ketLuan === 'CHUA_XAC_DINH' && chuaDu.lyDo === 'THE_CON_NET_CHUA_THAY');
+kiem('cùng mặt hàng: không nói gì về thẻ thì coi như chưa đầy đủ (mặc định an toàn)',
+  L.soSanhMatHang({ trucDung: TRUC_0303, moTaKhach: 'Cá nục đông lạnh nguyên con', moTaThongBao: 'Cá nục (Decapterus) nguyên con, đông lạnh', chuong: '03' }).ketLuan === 'CHUA_XAC_DINH'
+  && L.soSanhMatHang({ trucDung: TRUC_0303, theDayDu: 'co', moTaKhach: 'Cá nục đông lạnh nguyên con', moTaThongBao: 'Cá nục (Decapterus) nguyên con, đông lạnh', chuong: '03' }).ketLuan === 'CHUA_XAC_DINH');
+kiem('cùng mặt hàng: thẻ chưa đầy đủ vẫn kết luận được KHAC khi khác giá trị trên một trục máy thấy', so('Cá nục tươi nguyên con', 'Cá nục đông lạnh nguyên con', TRUC_0303, false).ketLuan === 'KHAC');
+kiem('cùng mặt hàng: thẻ chưa đầy đủ, hai mô tả trùng nguyên văn vẫn là CUNG', so('Cá nục loại A', 'cá  nục loại a', TRUC_0303, false).ketLuan === 'CUNG');
+kiem('thẻ đầy đủ: còn nét máy chưa thấy hoặc còn điều kiện chưa xếp trục thì chưa đầy đủ',
+  L.theDayDu({ netChuaThay: [], chuaXep: 0 }) === true && L.theDayDu({ netChuaThay: ['lamViec'], chuaXep: 0 }) === false
+  && L.theDayDu({ netChuaThay: [], chuaXep: 2 }) === false && L.theDayDu(null) === false && L.theDayDu({}) === false);
+const tt0303 = L.thongTinNhom('0303');
+kiem('thẻ đầy đủ: nhóm 03.03 (đọc sổ tay thật) còn nét máy chưa thấy nên chưa đầy đủ', tt0303.theDayDu === false && tt0303.netChuaThay.includes('lamViec') && giong(tt0303.trucDung, TRUC_0303));
 kiem('cùng mặt hàng: khác giá trị trên một trục là KHAC', so('Cá nục tươi nguyên con', 'Cá nục đông lạnh nguyên con').ketLuan === 'KHAC');
 kiem('cùng mặt hàng: thiếu giá trị ở một trục là CHUA_XAC_DINH', so('Cá nục đông lạnh', 'Cá nục đông lạnh nguyên con').ketLuan === 'CHUA_XAC_DINH');
 kiem('cùng mặt hàng: trùng một phần là CHUA_XAC_DINH', so('Cá nục tươi nguyên con', 'Cá nục tươi, ướp lạnh nguyên con').ketLuan === 'CHUA_XAC_DINH');
@@ -61,8 +74,10 @@ kiem('cùng mặt hàng: không có thẻ nhóm là CHUA_XAC_DINH', so('Cá nụ
 kiem('cùng mặt hàng: nhóm không dùng trục nào thì không tự coi là cùng', so('Cá nục đông lạnh', 'Cá thu đông lạnh', []).ketLuan === 'CHUA_XAC_DINH');
 kiem('cùng mặt hàng: hai bên cùng có cụm báo hiệu "dùng cho" không đủ để coi là trùng',
   L.soSanhMatHang({ trucDung: ['congDung.dungCho'], moTaKhach: 'nắp dùng cho xe hơi', moTaThongBao: 'nắp dùng cho tủ lạnh', chuong: '39' }).ketLuan === 'CHUA_XAC_DINH');
-const pl = (ngay, a, b) => L.phanLoaiThongBaoLech({ ngay, trucDung: TRUC_0303, moTaKhach: a, moTaThongBao: b, chuong: '03' }).muc;
+const pl = (ngay, a, b, dayDu = true) => L.phanLoaiThongBaoLech({ ngay, trucDung: TRUC_0303, theDayDu: dayDu, moTaKhach: a, moTaThongBao: b, chuong: '03' }).muc;
 kiem('luật dừng: thông báo mới và cùng mặt hàng → BAT_SOAT_TB_MOI', pl('2024-05-06', 'Cá nục đông lạnh nguyên con', 'Cá nục nguyên con đông lạnh') === 'BAT_SOAT_TB_MOI');
+kiem('luật dừng: thông báo mới, trùng trục nhưng thẻ chưa đầy đủ → CANH_BAO', pl('2024-05-06', 'Cá nục đông lạnh nguyên con', 'Cá nục nguyên con đông lạnh', false) === 'CANH_BAO');
+kiem('luật dừng: thông báo mới, trùng nguyên văn → BAT_SOAT_TB_MOI dù thẻ chưa đầy đủ', pl('2024-05-06', 'Cá nục đông lạnh nguyên con', 'cá nục đông lạnh  nguyên con', false) === 'BAT_SOAT_TB_MOI');
 kiem('luật dừng: thông báo trước mốc → CANH_BAO', pl('2019-05-06', 'Cá nục đông lạnh nguyên con', 'Cá nục nguyên con đông lạnh') === 'CANH_BAO');
 kiem('luật dừng: không rõ ngày → CANH_BAO', pl(null, 'Cá nục đông lạnh nguyên con', 'Cá nục nguyên con đông lạnh') === 'CANH_BAO');
 kiem('luật dừng: thông báo mới nhưng chưa xác định cùng mặt hàng → CANH_BAO', pl('2024-05-06', 'Cá nục đông lạnh', 'Cá nục nguyên con đông lạnh') === 'CANH_BAO');
@@ -83,10 +98,22 @@ kiem('nối · tắt công tắc: chữ cảnh báo đúng nguyên văn cũ',
 for (const v of ['off', '0', 'false', '', 'tat', 'no', 'net-thu-nam']) { datCo(v); kiem(`nối · giá trị "${v}" coi như tắt`, giong(TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') }), tat)); }
 
 datCo('tb-moi-bat-soat');
-const bat = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') });
-kiem('nối · bật, thông báo mới cùng mặt hàng: mức BAT_SOAT_TB_MOI', bat.theoDoMoi?.mucCaoNhat === 'BAT_SOAT_TB_MOI' && bat.theoDoMoi.danhSach[0].matHang === 'CUNG');
+// Cùng mặt hàng qua đường nối: hiện chỉ đạt được bằng trùng nguyên văn, vì thẻ nhóm 03.03 còn nét máy chưa thấy.
+const bat = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06', KHACH.tenHang) });
+kiem('nối · bật, thông báo mới trùng nguyên văn mô tả: mức BAT_SOAT_TB_MOI',
+  bat.theoDoMoi?.mucCaoNhat === 'BAT_SOAT_TB_MOI' && bat.theoDoMoi.danhSach[0].matHang === 'CUNG' && bat.theoDoMoi.danhSach[0].lyDoMatHang === 'MO_TA_TRUNG_NGUYEN_VAN');
+const batTrucTrung = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') });
+kiem('nối · bật, thông báo mới trùng mọi trục máy thấy nhưng thẻ còn nét chưa thấy: CANH_BAO, không nói "cùng mặt hàng"',
+  batTrucTrung.theoDoMoi.mucCaoNhat === 'CANH_BAO' && batTrucTrung.theoDoMoi.danhSach[0].lyDoMatHang === 'THE_CON_NET_CHUA_THAY'
+  && batTrucTrung.reviewNeeded === true && !batTrucTrung.canhBao.includes('cho cùng mặt hàng') && batTrucTrung.canhBao.includes('thẻ nhóm còn nét máy chưa thấy'));
+kiem('nối · bật: vẫn cần người soát, mã của thông báo và mã đi theo luật không bị đổi', bat.reviewNeeded === true && bat.tienLeKhac.length === 1 && bat.tienLeKhac[0].ma === '03038919' && giong(Object.keys(bat.tienLeKhac[0]), Object.keys(tat.tienLeKhac[0]))
+  && giong(batTrucTrung.tienLeKhac, tat.tienLeKhac));
+// Ca ngược của người soát độc lập (PR 3310): nhóm 02.03 máy chỉ nhận ra trục bảo quản, sót "chân giò còn xương".
+const thitLon = TL.traDoiChieuTienLeCuoi('02032900', { tenHang: 'Thịt lợn đông lạnh' }, { tienLeGia: [{ ma: '02032200', soTb: '888/TB-TCHQ', ngay: '2024-05-01', tenHang: 'Thịt lợn đông lạnh, chân giò còn xương' }] });
+kiem('nối · bật, ca thịt lợn: có thông báo lệch mã, vẫn cần người soát', thitLon.khop === false && thitLon.reviewNeeded === true && thitLon.theoDoMoi?.danhSach.length === 1);
+kiem('nối · bật, ca thịt lợn: không lên mức bắt soát, không ghi "cho cùng mặt hàng"',
+  thitLon.theoDoMoi?.mucCaoNhat === 'CANH_BAO' && thitLon.theoDoMoi.danhSach[0].matHang === 'CHUA_XAC_DINH' && !thitLon.canhBao.includes('cho cùng mặt hàng'));
 kiem('nối · bật: lý do nêu số hiệu, ngày thông báo và nói rõ máy giữ nguyên mã', ['999/TB-TCHQ', '2024-05-06', 'cần người soát', 'giữ nguyên mã 03035500'].every((c) => bat.canhBao.includes(c)));
-kiem('nối · bật: vẫn cần người soát, mã của thông báo và mã đi theo luật không bị đổi', bat.reviewNeeded === true && bat.tienLeKhac[0].ma === '03038919' && giong(bat.tienLeKhac, tat.tienLeKhac));
 const batCu = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2019-05-06') });
 kiem('nối · bật, thông báo trước mốc: mức CANH_BAO nhưng vẫn hạ trạng thái tự chốt (không giảm an toàn so với main)',
   batCu.theoDoMoi.mucCaoNhat === 'CANH_BAO' && batCu.reviewNeeded === true && batCu.canhBao.startsWith(tat.canhBao) && batCu.canhBao.includes('ban hành trước ngày Danh mục'));
@@ -150,9 +177,9 @@ kiem('bảng trục: chỉ nét thứ năm mang cờ không chặn Bước 0', g
 const the0303 = dungTheChoNhom('0303'); const the8517 = dungTheChoNhom('8517');
 kiem('hỏi theo bậc: nhóm 03.03 được hỏi nét thứ năm ở bậc 4 số vì chính tên nhóm nêu "đông lạnh"', netDuocHoiTaiBac(the0303, 'cheBien', 4) === true);
 const the4407 = dungTheChoNhom('4407');
-kiem('hỏi theo bậc: nhóm 44.07 chỉ được hỏi nét thứ năm ở bậc 8 số, nơi sổ tay có điều kiện',
+kiem('hỏi theo bậc: nhóm 44.07 máy chỉ thấy nét thứ năm ở bậc 8 số, nơi sổ tay có điều kiện (tên nhóm có "cưa hoặc xẻ" nhưng máy chưa nhận ra cụm đó)',
   netDuocHoiTaiBac(the4407, 'cheBien', 8) === true && netDuocHoiTaiBac(the4407, 'cheBien', 4) === false && netDuocHoiTaiBac(the4407, 'cheBien', 6) === false);
-kiem('hỏi theo bậc: nhóm 85.17 không bao giờ hỏi nét thứ năm', [4, 6, 8].every((b) => netDuocHoiTaiBac(the8517, 'cheBien', b) === false));
+kiem('hỏi theo bậc: nhóm 85.17 máy chưa thấy dùng nét thứ năm ở bậc nào', [4, 6, 8].every((b) => netDuocHoiTaiBac(the8517, 'cheBien', b) === false));
 kiem('hỏi theo bậc: thẻ rỗng, nét lạ trả false', netDuocHoiTaiBac(null, 'cheBien', 4) === false && netDuocHoiTaiBac(the0303, 'khongCo', 4) === false);
 kiem('cờ: không còn cờ riêng HS_TB_MOI_BAT_SOAT (đã gộp vào công tắc chế độ)', !docJson('data/luat/bang-co.json').co.some((c) => c.ten === 'HS_TB_MOI_BAT_SOAT'));
 

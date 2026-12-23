@@ -2,7 +2,7 @@
 
 Tài liệu này chốt khế ước kỹ thuật cho phần thi công mục 6 và 7 của [ADR-0023](../decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md), dựng trên [khế ước S10](s10-bang-truc-va-the-ban-chat.md). Tất định, 0 gọi LLM, 0 gọi mạng.
 
-- **Test:** [`scripts/test-ban-chat-thong-bao-va-luat-dung.mjs`](../../scripts/test-ban-chat-thong-bao-va-luat-dung.mjs) (76 phép kiểm).
+- **Test:** [`scripts/test-ban-chat-thong-bao-va-luat-dung.mjs`](../../scripts/test-ban-chat-thong-bao-va-luat-dung.mjs) (87 phép kiểm).
 - **Thước đo:** [`scripts/ban-chat/do-thong-bao.mjs`](../../scripts/ban-chat/do-thong-bao.mjs).
 - **Cờ:** một công tắc chế độ `HS_THE_BAN_CHAT`, mặc định TẮT, đã khai ở `data/luat/bang-co.json`, không đổi quyết định LLM. Hai chế độ bật riêng được: `tb-moi-bat-soat` (luật dừng) và `net-thu-nam` (nét thứ năm ở Bước 0, xem [khế ước S1b mục 2.3](s1b-cong-du-ban-chat-buoc-0.md)); `on` bật cả hai. ADR-0023 mục 8 dự kiến hai cờ; gộp một cờ vì repo không cho tăng ròng số cờ `HS_*` (ADR-0002). Đọc cờ ở `lib/ban-chat/che-do.js`.
 
@@ -56,6 +56,7 @@ phanLoaiThongBaoLech({ ngay, trucDung, moTaKhach, moTaThongBao, chuong, biThayTh
 | `KHONG_RO_NGAY` | bất kỳ | `CANH_BAO` |
 
 - "Cùng mặt hàng": trùng giá trị trên **mọi** trục mà thẻ bản chất của nhóm ghi là có dùng. Thiếu giá trị ở một trục, hoặc chỉ trùng một phần, là `CHUA_XAC_DINH`. Khác hẳn giá trị ở một trục là `KHAC`.
+- **Thẻ phải đầy đủ thì phép so trục mới được kết luận `CUNG`.** Máy chỉ biết các trục nó nhận ra. Thẻ còn nét ở trạng thái `CHUA_THAY` (khế ước S10 mục 5), hoặc sổ tay còn điều kiện chưa xếp trục, thì có thể còn một trục quyết định mà máy không thấy; khi đó trùng mọi trục máy thấy chỉ ra `CHUA_XAC_DINH`, lý do `THE_CON_NET_CHUA_THAY`. Ca người soát độc lập chỉ ra: khách "Thịt lợn đông lạnh" mã `02032900`, thông báo "Thịt lợn đông lạnh, chân giò còn xương" mã `02032200`; nhóm 02.03 máy chỉ nhận ra trục bảo quản nên bản trước đã ghi nhầm "cho cùng mặt hàng". Thẻ đầy đủ là thẻ mà mọi nét đều `CO` hoặc được người soát xác nhận `KHONG_DUNG`, và không còn điều kiện chưa xếp. Tham số `theDayDu` mặc định `false`. Ở đường nối, thẻ của cả nhóm đi theo luật lẫn nhóm của thông báo đều phải đầy đủ. Kết luận `KHAC` vẫn rút được khi thẻ chưa đầy đủ.
 - Cụm chỉ báo hiệu ("dùng cho", "hàm lượng", "chiều rộng") không tính là giá trị: hai mô tả cùng có chữ "dùng cho" chưa chắc dùng cho cùng một việc.
 - **Mở rộng duy nhất so với chữ của ADR-0023:** hai mô tả trùng nguyên văn (sau khi bỏ dấu và khoảng trắng thừa) được coi là cùng mặt hàng.
 - Không rõ ngày ban hành thì ghi `KHONG_RO_NGAY`, không đoán.
@@ -113,7 +114,7 @@ Theo nét (mẫu số là số thông báo thuộc nhóm có dùng nét đó): c
 
 | Cây mã | Công tắc | Ca có thông báo lệch mã | 16 ký tự đầu mã băm đối chiếu tiền lệ | 16 ký tự đầu mã băm cổng Bước 0 |
 |---|---|---|---|---|
-| Trước đơn vị này (`a705d9007`, là `main` cộng khế ước S10) | không có | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
+| Trước đơn vị này (`a54b7628d`, là `main` cộng khế ước S10) | không có | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
 | Nhánh này | tắt | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
 | Nhánh này | `on` (cả hai chế độ) | 83 | `2b288d33ecb1883a` | `36cad49e172532aa` |
 | Nhánh này | `tb-moi-bat-soat` | 83 | `2b288d33ecb1883a` | `30c1bcca3e1fc7cf` |
@@ -124,7 +125,7 @@ Tắt công tắc: trùng từng byte. Bật từng chế độ chỉ đổi đ�
 ## 6. Giới hạn đã biết
 
 - Phép so "cùng mặt hàng" chỉ nhận cụm tiếng Việt có dấu. Khách khai không dấu, tiếng Anh hoặc tiếng Trung thì ra `CHUA_XAC_DINH`, tức mức cảnh báo.
-- Định nghĩa chặt của ADR (đủ giá trị trên mọi trục) cộng với phép so cụm cố định khiến mức bắt soát hiện chỉ bật khi hai mô tả trùng nguyên văn hoặc nhóm dùng ít trục. Muốn luật bắt được nhiều hơn phải có giá trị trên trục của từng thông báo (việc ở mục 7).
+- Hiện 1.259 trên 1.269 thẻ còn ít nhất một nét `CHUA_THAY` và chưa có lời xác nhận nào của người soát, nên trên thực tế mức bắt soát chỉ bật khi hai mô tả **trùng nguyên văn**. Đo lại trên kho thật sau khi siết: vẫn 11 mục có thông báo trùng mô tả khác mã, 4 mục lên mức bắt soát (cả 4 đều do trùng nguyên văn), 7 mục cảnh báo; mã băm đầu ra khi bật công tắc không đổi so với trước khi siết. Muốn luật bắt được nhiều hơn phải có người soát xác nhận thẻ từng nhóm và có giá trị trên trục của từng thông báo (việc ở mục 7).
 - Bộ trích con số sẵn có bỏ qua con số đi sau dấu so sánh (lớn hơn, nhỏ hơn), nên hàm lượng dạng khoảng thường không đọc ra.
 - Kho tiền lệ có mục trùng số hiệu với mô tả hơi khác nhau; danh sách lệch có thể nêu một số hiệu hai lần.
 - **Phát hiện ngoài phạm vi:** phép đối chiếu tiền lệ của bộ đi bậc đọc thẳng `data/precedents.json`, chưa qua bộ lọc thông báo đã bị thay thế (`locHieuLuc` của `lib/tien-le-thay-the.js`) như `lib/data.js`. Khi tắt công tắc, thông báo đã bị thay thế vẫn được tính là tiền lệ khớp hoặc lệch. Đơn vị này không sửa hành vi đó; khi bật công tắc nó chỉ gắn nhãn.
@@ -136,3 +137,4 @@ Tắt công tắc: trùng từng byte. Bật từng chế độ chỉ đổi đ�
 2. Cho bộ đi bậc lọc thông báo đã bị thay thế bằng `locHieuLuc` (đổi hành vi đường khách: cần PR riêng và người duyệt độc lập).
 3. Chạy bóng từng chế độ của `HS_THE_BAN_CHAT` trên lưu lượng thật trước khi đề nghị bật.
 4. Khi thẻ bản chất được dùng để hỏi khách: khai `data/ban-chat/` thành một kho riêng trong bảng đấu nối.
+5. Người soát đọc thẻ từng nhóm và ghi lời xác nhận nét nào nhóm không dùng vào `data/ban-chat/ghi-de-tay.json` (khoá `xacNhanKhongDung`, kèm tên và ngày), bắt đầu từ 5 nhóm thử. Chỉ khi thẻ đầy đủ thì phép so trục mới được kết luận cùng mặt hàng.
