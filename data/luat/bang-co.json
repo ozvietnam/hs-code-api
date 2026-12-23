@@ -1103,15 +1103,16 @@
       }
     },
     {
-      "ten": "HS_SO_TAY_LOAI_TRU",
-      "macDinh": "phrase",
-      "loai": "che-do",
-      "doiQuyetDinhLLM": false,
+      "ten": "HS_GOI_BO_CHINH_SACH",
+      "macDinh": "tắt",
+      "macDinhBat": false,
+      "loai": "cong-tac",
+      "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Mức đòi hỏi của cổng loại trừ sổ tay.",
+      "mucDich": "Bỏ khối 'CHÍNH SÁCH THEO MÃ' khỏi gói vòng 2: khối này luôn ghi 'không có yêu cầu quản lý bắt buộc' kể cả với mã phải xin phép, và chính sách không phải căn cứ chọn mã (#3229, #3272).",
       "chungCu": {
-        "tep": "lib/so-tay-gates.js",
-        "doan": "process.env.HS_SO_TAY_LOAI_TRU || 'phrase', dong8: true };"
+        "tep": "lib/engine-loop.js",
+        "doan": "process.env.HS_GOI_BO_CHINH_SACH || ''"
       }
     },
     {

@@ -242,6 +242,11 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   gth = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: true });
   check('trang lạc bị bỏ khỏi pages, giữ cùng chương, đồng thuận 8536, queryKind name', gth.mic?.pages.length === 2 && gth.mic.droppedOffChapter === 1 && gth.mic.consensus.heading4 === '8536' && gth.mic.queryKind === 'name' && !/Fishing Rod/.test(gth.pack), JSON.stringify(gth.mic));
   micMod.micLookup = savedMic;
+  // 8c2. Khối chính sách luôn ghi "không có yêu cầu quản lý bắt buộc" kể cả mã phải xin phép: bật HS_GOI_BO_CHINH_SACH thì bỏ hẳn, phần khác của gói giữ nguyên.
+  const doi = async (co) => { const cu = process.env.HS_GOI_BO_CHINH_SACH; if (co) process.env.HS_GOI_BO_CHINH_SACH = co; else delete process.env.HS_GOI_BO_CHINH_SACH; const { pack } = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: false }); if (cu === undefined) delete process.env.HS_GOI_BO_CHINH_SACH; else process.env.HS_GOI_BO_CHINH_SACH = cu; return pack; };
+  const [tat, bat] = [await doi(''), await doi('on')];
+  check('bật HS_GOI_BO_CHINH_SACH: gói vòng 2 không còn câu sai về chính sách', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat), bat.slice(0, 200));
+  check('bật HS_GOI_BO_CHINH_SACH: các khối khác của gói còn đủ', ['HỒ SƠ GỐC', 'GIẢ THUYẾT VÒNG 1', 'CHÚ GIẢI', 'TIỀN LỆ OZ'].every((k) => bat.includes(k)));
 }
 
 // 8d. Backlog 09 bước 2: 3 truy vấn made-in-china bắn ĐỒNG THỜI (không xếp hàng chờ nhau) nhưng vẫn

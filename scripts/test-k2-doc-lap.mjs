@@ -17,7 +17,7 @@ import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
-for (const k of ['HS_HO_SO', 'HS_HO_SO_THU_CALLERS', 'HS_K2_LOI', 'HS_SO_TAY', 'HS_SO_TAY_LOAI_TRU', 'HS_DATABASE_URL', 'HS_K2_DOC_LAP']) delete process.env[k];
+for (const k of ['HS_HO_SO', 'HS_HO_SO_THU_CALLERS', 'HS_K2_LOI', 'HS_SO_TAY', 'HS_DATABASE_URL', 'HS_K2_DOC_LAP']) delete process.env[k];
 process.env.HS_ACCESS_LOG = '0';
 console.error = () => {}; console.warn = () => {};
 let fetchCalls = 0; let llmCalls = 0; let clsCalls = 0;
