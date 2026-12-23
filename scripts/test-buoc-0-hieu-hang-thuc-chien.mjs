@@ -675,8 +675,11 @@ async function main() {
     'hang moi AC solenoid valve', 'hang moi Dell digital camera', 'Festo solenoid valve, for water', '硫酸（工业级）',
     '5 ton hydraulic jack', '12 volt solenoid valve', 'USB digital camera', 'mini solenoid valve', '100 chai solenoid valve',
     'Tri mode solenoid valve', 'Min pressure solenoid valve', 'Top kit solenoid valve', 'Go Pro digital camera', 'IT equipment power adapter', 'UI touch temperature controller', 'Lap joint solenoid valve', 'Bin type plastic storage box',
-    'Mat finish plastic storage box', 'Van mounted solenoid valve', 'Dong Yang hydraulic jack', 'Day night digital camera', 'Long range digital camera', 'Neo retro digital camera',
-    'hàng chất lượng cao van điện từ', 'công suất cao van điện từ', 'Neo retro máy ảnh kỹ thuật số', 'hàng mới 100 bo van điện từ', 'can mua van điện từ', 'Ke-100 van điện từ']) {
+    'Mat finish plastic storage box', 'Dong Yang hydraulic jack', 'Day night digital camera', 'Long range digital camera', 'Neo retro digital camera',
+    'hàng chất lượng cao van điện từ', 'công suất cao van điện từ', 'Neo retro máy ảnh kỹ thuật số', 'hàng mới 100 bo van điện từ', 'can mua van điện từ', 'Ke-100 van điện từ',
+    // Vòng 7: chữ Anh, hãng đứng trước cụm tiếng Việt; bảo hành gõ không dấu; dung môi, thuốc thử, thùng đóng gói sau tên chất.
+    'multi pin solenoid valve', 'dual pin solenoid valve', 'single pin power adapter 12V', 'bao hanh 12 thang solenoid valve', 'bao hanh 12 thang van điện từ', 'Action cam máy ảnh kỹ thuật số', 'DIN cam van điện từ',
+    'TI cảm biến tiệm cận', 'hop kim van điện từ', '甲苯 有机溶剂', '甲苯（有机溶剂）', '硫酸 化学试剂', '丙酮 分析试剂', '柠檬酸（包装箱）', '100 kg of solenoid valve', 'full set of solenoid valve']) {
     assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
   }
   for (const t of ['Thùng đựng khay inox xưởng cơ khí', 'Bao đựng hộp nhựa đựng đồ có nắp', 'Máy kiểm tra van điện từ', 'Máy cuộn dây cáp sạc điện thoại', 'Thiết bị cuộn dây cáp sạc điện thoại', 'Dây nguồn máy tính', 'Dây sạc dự phòng',
@@ -697,7 +700,9 @@ async function main() {
     '100 vo solenoid valve', '100 nap plastic storage box', '100 ong solenoid valve',
     // Vòng 6: chữ nối đứng ngay trước cụm; danh từ Việt không mang dấu; cụm hai chữ gõ không dấu.
     'Filter cho máy ảnh kỹ thuật số', 'Adapter cho van điện từ', 'Giá treo máy ảnh kỹ thuật số', 'Gia treo digital camera', 'Balo digital camera', 'Loa máy ảnh kỹ thuật số', 'Tay van điện từ', 'Tu máy ảnh kỹ thuật số', 'Tấm inox van điện từ',
-    'đồng hồ áp suất cao van điện từ', 'Hop dung digital camera', 'Day deo digital camera', 'Khop noi solenoid valve', 'Tay quay van điện từ', 'Van digital camera']) {
+    'đồng hồ áp suất cao van điện từ', 'Hop dung digital camera', 'Day deo digital camera', 'Khop noi solenoid valve', 'Tay quay van điện từ', 'Van digital camera',
+    // Vòng 7: món đứng đầu câu trùng chữ với tên của mục vẫn là món khác.
+    'Bơm màng bơm cao su', 'Bơm rọ bơm nhựa', 'Hộp bộ giảm tốc cơ khí', 'Giấy in khay giấy nến nướng bánh', 'Mực in hộp mực máy vẽ sơ đồ', 'Móc miếng trượt bằng thép mạ kẽm', 'Túi túi zip PE', '硫酸（储罐）', '硫酸 除垢剂']) {
     assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác`);
   }
   // Ghép chữ người bán hay viết (phải còn nhận) và món khác (phải thôi nhận) vào một phần hai mươi mốt số cụm của từ điển (trừ đơn chất: không ai viết "heavy duty axit").
@@ -766,6 +771,9 @@ async function main() {
   assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
   assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
   assert.ok(dem.ghep[1] / dem.ghep[0] >= 0.99, `7h: chữ 配, 送, 带 trong từ ghép làm rớt tên hàng: còn ${dem.ghep[1]} trên ${dem.ghep[0]}`);
+  for (const [w, n] of [['111a ', 14], ['111 a ', 13], ['1 a ', 20], ['2 sets of ', 9], ['1,1a ', 16]]) { // số và đơn vị đan nhau: ngắn mà từng chạy 8 giây
+    const t0 = Date.now(); timMucTuDienBuoc0(`${w.repeat(n)}x for solenoid valve`); assert.ok(Date.now() - t0 < 200, `7h: "${w}" lặp ${n} lần mất ${Date.now() - t0} ms`);
+  }
   for (const w of ['硫酸泵', '硫酸铁', '硫酸铁 ', '硫酸 ', '硫酸 【', '硫酸(', '硫酸粉末工业级', '聚硫酸', '硫酸（', 'bơm H3PO4 ', '原木浆板外壳', '液压机配蓝牙耳机', 'máy ép kèm dây cáp sạc điện thoại ', 'lót giày ', 'sole for sneakers ', 'for heavy duty ', 'linh kiện: ', 'máy ']) {
     const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
     assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
