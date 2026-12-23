@@ -398,6 +398,20 @@ const mfnNenXangSo = Number(recXang?.mfn);
     loiSweepT3,
   );
 
+  // Hàng bị loại trừ khỏi diện giảm GTGT: câu dẫn nghị định giảm thuế chỉ phát khi nghị định còn hiệu lực; hết hạn thì khoá còn, giá trị null.
+  const recLoaiTru = taxData['87021010'];
+  const ltTruoc = mapTaxRecord(recLoaiTru, { now: dTruoc });
+  const ltSau = mapTaxRecord(recLoaiTru, { now: dSau });
+  const soLoaiTruConCau = Object.values(taxData).filter((r) => r && r.giam_vat && mapTaxRecord(r, { now: dSau }).taxVatReduction != null).length;
+  check(
+    'Tầng 3: taxVatReduction của hàng bị loại trừ (87021010) còn câu tới giây cuối 31/12, sang 0 giờ 01/01 là null, bộ khoá không đổi; không mã nào còn dẫn nghị định đã hết hạn',
+    ltTruoc.taxVatReduction === recLoaiTru.giam_vat && /174\/2025/.test(ltTruoc.taxVatReduction)
+      && 'taxVatReduction' in ltSau && ltSau.taxVatReduction === null
+      && JSON.stringify(Object.keys(ltTruoc)) === JSON.stringify(Object.keys(ltSau))
+      && soLoaiTruConCau === 0,
+    `truoc=${String(ltTruoc.taxVatReduction).slice(0, 40)} sau=${ltSau.taxVatReduction} conCau=${soLoaiTruConCau}`,
+  );
+
   // Tương thích ngược: gọi không có `now` vẫn hoạt động bình thường
   const mtDefault = mapTaxRecord(recXang);
   const msDefault = mapSearchResult(searchItem, recXang);
