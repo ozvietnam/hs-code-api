@@ -45,6 +45,40 @@ function danhGiaDuBanChatB0(dauVao) -> KetQuaCongBanChatB0
 
 ---
 
+### 2.3 Nét thứ năm: quy trình sản xuất, mức độ chế biến (ADR-0023)
+
+[ADR-0023](../decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md) mục 1 và 2 nâng thước lên `5` nét. Bốn nét ở mục 2.1 giữ nguyên tên và nguyên cách chấm; `bonNetHinhDung` vẫn chỉ có bốn khóa đó.
+
+| Nét (bảng trục `data/ban-chat/bang-truc.json`) | Tên ở Bước 0 (`tenBuoc0`) | Chặn Bước 0 |
+|---|---|---|
+| `chatLieu` | `chatLieu` | theo mục 2.2 |
+| `dang` | `dangTonTaiKichThuoc` | theo mục 2.2 |
+| `congDung` | `congDung` | theo mục 2.2 |
+| `lamViec` | `cachLamViec` | theo mục 2.2 |
+| `cheBien` | `quyTrinhSanXuatMucDoCheBien` | **không bao giờ** |
+
+Quy tắc của nét thứ năm:
+
+1. **Không chặn Bước 0.** Nó không tham gia tính `trangThaiBanChat`, `tranBacChoPhep`, `veDuocSanPham`, `choPhepTimUngVien`. Trần bậc `0 / 2 / 4 / 8` và "hai bản chất sống còn" ở mục 2.2 không đổi.
+2. **Bước 0 chỉ ghi nhận, không hỏi.** Khi bật công tắc `HS_THE_BAN_CHAT` (mặc định TẮT, đã khai ở `data/luat/bang-co.json`), đầu ra có thêm trường:
+
+   ```ts
+   netThuNam?: {
+     ten: 'quyTrinhSanXuatMucDoCheBien';
+     coChu: boolean;      // mô tả của khách có cụm chữ về nét này
+     chanBuoc0: false;    // luôn false
+     truc: Array<{ truc: string; cum: string[] }>; // ví dụ { truc: 'cheBien.baoQuan', cum: ['đông lạnh'] }
+   };
+   ```
+
+   Tắt công tắc thì đầu ra giữ nguyên từng trường như trước khi có ADR-0023.
+3. **Chỉ được hỏi ở bậc sổ tay có dùng.** Câu hỏi về nét thứ năm chỉ được sinh tại bậc (`4`, `6`, `8` số) mà sổ tay của nhóm đang xét có điều kiện trên trục `cheBien.*`; riêng bậc `4` số còn được hỏi khi chính tên nhóm nêu nét đó. Phép kiểm: `netDuocHoiTaiBac(the, 'cheBien', bac)` của `lib/ban-chat/the-ban-chat.js` ([khế ước S10](s10-bang-truc-va-the-ban-chat.md)). Ví dụ: nhóm `03.03` được hỏi ở bậc `4` số vì tên nhóm là cá đông lạnh; nhóm `44.07` chỉ được hỏi ở bậc `8` số; nhóm `85.17` không bao giờ hỏi.
+4. `coChu: false` nghĩa là chưa thấy cụm chữ nhận ra được, không có nghĩa là hàng chưa qua chế biến (Luật `L6`).
+
+Test: [`scripts/test-ban-chat-thong-bao-va-luat-dung.mjs`](../../scripts/test-ban-chat-thong-bao-va-luat-dung.mjs) mục 7.
+
+---
+
 ## 3. Cấu trúc đầu ra bắt buộc `KetQuaCongBanChatB0`
 
 ```ts
