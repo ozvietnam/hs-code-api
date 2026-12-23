@@ -70,6 +70,15 @@ for (const [ma, cau, vi] of [
   ['26011190', 'Quặng sắt dùng để nung kết', 'việc sẽ làm, chưa làm'],
   ['26011190', 'Quặng sắt trước khi nung kết', 'việc sẽ làm, chưa làm'],
   ['69072121', 'Gạch không có lớp tráng men', 'chữ phủ định đứng xa cụm thì coi là chưa rõ'],
+  ['84249023', 'Cần nối dài bằng inox không dùng điện dùng cho máy phun rửa áp lực cao', 'phụ tùng của máy phun, máy chủ thì chưa rõ'],
+  ['84249023', 'Đầu vòi phun bằng nhựa (không dùng điện) dùng cho bình phun thuốc trừ sâu đeo vai', 'phụ tùng của máy phun, máy chủ thì chưa rõ'],
+  ['84249021', 'Vòi phun không dùng điện của súng phun sơn', 'phụ tùng của súng phun, máy chủ thì chưa rõ'],
+  ['26011190', 'Quặng sắt đã nung kết ở lò chưa?', 'câu hỏi có chữ chen giữa'],
+  ['26011190', 'Quặng sắt đã nung kết ở lò quay?', 'câu hỏi'],
+  ['84212123', 'Bình lọc nước, máy có dùng điện không?', 'câu hỏi về điện'],
+  ['26011190', 'Quặng sắt chưa chắc đã nung kết', 'chưa chắc'],
+  ['26011190', 'Quặng sắt không hẳn đã nung kết', 'không hẳn'],
+  ['26011190', 'Quặng sắt thay vì đã nung kết', 'thay vì'],
 ]) check(`dòng ngược lời khách, im lặng khi ${vi}`, dongNguocLoiKhach(ma, cau) === null, JSON.stringify(dongNguocLoiKhach(ma, cau)));
 // Hai thuộc tính ghép trong một nhóm: không được đổi sang mã trái thuộc tính còn lại.
 for (const [ma, cau, sai] of [
@@ -94,7 +103,12 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     .flatMap(([ma, cau]) => (cungNhom[ma.slice(0, 4)] || []).filter((m) => m !== ma).map((m) => dongNguocLoiKhach(m, cau))).filter(Boolean);
   check(`dòng ngược lời khách: gán mã sai cùng nhóm thì bắt được ${sai.length} lượt, ${sai.filter((k) => k.sang).length} lượt có dòng thay`, sai.length > 500);
 }
-for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ', 'nung kết: không ', 'a: ']) {
+{
+  const { cungChuyen } = require('../lib/dong-nguoc-loi-khach'); const DIEN = ['hoạt', 'động', 'bằng', 'điện'];
+  for (const cau of ['Nguồn cấp điện của máy là gì?', 'Máy có dùng điện hay quay tay?', 'Máy chạy bằng điện hay bằng tay?']) check(`câu hỏi cùng chuyện dùng điện: "${cau}"`, cungChuyen(DIEN, cau));
+  for (const cau of ['Điện trở cách điện bao nhiêu?', 'Dung tích bao nhiêu lít?']) check(`câu hỏi chuyện khác: "${cau}"`, !cungChuyen(DIEN, cau));
+}
+for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ', 'nung kết: không ', 'a: ', 'nung kết? ']) {
   const t0 = Date.now(); dongNguocLoiKhach('26011290', w.repeat(40000)); dongNguocLoiKhach('84212122', w.repeat(40000));
   check(`dòng ngược lời khách: 40.000 cụm "${w}" dưới 2 giây`, Date.now() - t0 < 2000);
 }

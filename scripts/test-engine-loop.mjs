@@ -385,8 +385,10 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   // Thông số gửi dạng mảng cũng là lời khách.
   const rm = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs: ['chưa qua nung kết', 'cỡ hạt dưới 15 cm'] }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
   check('dòng ngược lời khách: thông số dạng mảng cũng được đọc', rm.results[0]?.hs === '26011190', JSON.stringify([rm.status, rm.results.map((x) => x.hs)]));
-  const ro = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs: [{ ten: 'Nung kết', giaTri: 'không' }] }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
-  check('dòng ngược lời khách: thông số dạng tên và giá trị cũng được đọc', ro.results[0]?.hs === '26011190', JSON.stringify([ro.status, ro.results.map((x) => x.hs)]));
+  for (const specs of [[{ ten: 'Nung kết', giaTri: 'không' }], [{ id: '7', ten: 'Nung kết', giaTri: 'không', donVi: 'lần' }], { 'Cỡ hạt': 'dưới 15 cm', 'Nung kết': 'không' }]) {
+    const ro = await run({ tenHang: 'Quặng sắt, khoáng Goethite', specs }, [R1_QUANG, { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] }, R2_QUANG, R2_QUANG]);
+    check(`dòng ngược lời khách: thông số dạng ${JSON.stringify(specs)} cũng được đọc`, ro.results[0]?.hs === '26011190', JSON.stringify([ro.status, ro.results.map((x) => x.hs)]));
+  }
   // AI hỏi "có dùng điện hay quay tay" trong khi khách đã ghi quay tay: đổi dòng, không hỏi lại, tin cậy vẫn không quá 60 sau mọi bước cộng điểm.
   const LOC = { tenHang: 'Bình lọc nước gia đình 1.000 lít/giờ quay tay' };
   const R1_LOC = { product: { nameVi: 'bình lọc nước', nameEn: 'water filter', nameZh: '', purpose: 'lọc nước', mechanism: 'lọc', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8421', subheading6: '842121', why: 'máy lọc nước', confidence: 90 }], verify: { searchVi: ['bình lọc nước'], codes8: ['84212122'], micQuery: null, unknowns: [] } };
