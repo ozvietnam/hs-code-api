@@ -124,7 +124,8 @@ if (process.env.CAP_NHAT_ANH_CHUP === '1') {
   console.log(`đã ghi ${path.relative(ROOT, ANH_CHUP)}`);
   process.exit(0);
 }
-const ANH = JSON.parse(fs.readFileSync(ANH_CHUP, 'utf8'));
+// Ảnh chụp ghi đường dẫn tệp thô; phản hồi cho Cổng đã đổi thành tên nguồn (#3233 d2) nên so sau cùng một phép đổi.
+const ANH = require('../lib/dau-ra-khach').boNoiBo(JSON.parse(fs.readFileSync(ANH_CHUP, 'utf8')));
 
 // ── Nguồn ngoài của động cơ hồ sơ (cùng điểm tiêm với describe/classify) ──────────────────────────────────────
 let API = null; let SOAT = null;
