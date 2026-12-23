@@ -58,7 +58,20 @@ check('subheading: nước tăng lực không có dấu hiệu → cờ', s1.ok 
 // Máy thật 23/12/2026: giày chạy bộ bị chọn dòng giày đấu vật, lời cảnh báo lại chỉ sang dòng giày gắn đinh vì trùng chữ rời "đế".
 const sGiay = checkSubheading('64041120', 'Giày chạy bộ nam mũ vải dệt polyester đế ngoài cao su size 42');
 check('subheading: giày chạy bộ ở dòng đấu vật → cờ, chỉ sang "Loại khác" 64041190', sGiay.ok === false && sGiay.alternative === '64041190', JSON.stringify(sGiay));
-check('subheading: mô tả gọi đủ tên một vế của dòng anh em → chỉ đúng dòng đó', checkSubheading('64041120', 'Dép thể thao có gắn đinh, mũ vải').alternative === '64041110');
+for (const [ma, ten, dung, vi] of [
+  ['64041120', 'Dép thể thao có gắn đinh, mũ vải', '64041110', 'gọi đủ tên một vế'],
+  ['64041120', 'Giày thể thao có gắn đinh, mũ vải', '64041110', '"Giày, dép có gắn đinh": điều kiện chung cho cả hai tên'],
+  ['64062010', 'Đế giày bằng nhựa plastic', '64062020', 'tên dòng chỉ có một chữ riêng'],
+  ['28273920', 'Bột coban clorua', '28273910', 'tên dòng chỉ có một chữ riêng'],
+  ['29242920', 'Chất tạo ngọt tổng hợp aspartame', '29242910', 'tên dòng chỉ có một chữ riêng'],
+  ['12122911', 'Rong biển khô nấu chè', '12122919', '"Loại khác" trần trước "Loại khác, đông lạnh"'],
+  ['84798910', 'Máy dán nhãn tự động', '84798969', '"Loại khác" trần trước "Loại khác, không hoạt động bằng điện"'],
+  ['70109010', 'Chai thủy tinh', '70109099', '"Chai, lọ … đựng thuốc": một chữ đầu danh sách chưa đủ'],
+  ['21069092', 'Thạch rau câu vị sữa', '21069099', '"Kem không sữa": chữ nằm trong vế phủ định không tính'],
+]) {
+  const r = checkSubheading(ma, ten);
+  check(`subheading: "${ten}" ở ${ma} → chỉ sang ${dung} (${vi})`, r.ok === false && r.alternative === dung, JSON.stringify(r.alternative));
+}
 {
   const t0 = Date.now();
   checkSubheading('64041120', 'giày đế '.repeat(40000));
