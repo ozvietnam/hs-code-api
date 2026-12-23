@@ -190,11 +190,6 @@
       "descriptionVi": "Chỉ mục văn bản pháp luật trích từ cột chính sách của tax.json (108 mục, 70 đã verify tiêu đề)",
       "builtBy": "scripts/extract-legal-refs.mjs"
     },
-    "loai-khac-corpus.jsonl": {
-      "kind": "DERIVED",
-      "descriptionVi": "Corpus mô tả mã Loại khác",
-      "builtBy": "scripts/gen-loai-khac-corpus.mjs"
-    },
     "loai-khac-enriched.json": {
       "kind": "DERIVED",
       "descriptionVi": "Chú thích mã Loại khác sinh bằng LLM",
@@ -231,10 +226,6 @@
     "ministries-vn.json": {
       "kind": "CURATED",
       "descriptionVi": "Bộ ngành quản lý chuyên ngành — đã cập nhật sáp nhập 01/03/2025 (NQ 176/2025/QH15)"
-    },
-    "mixture-rules.json": {
-      "kind": "STUB",
-      "descriptionVi": "Quy tắc hỗn hợp cho GIR 2(b) — CHƯA có dữ liệu"
     },
     "nice-hs-map.json": {
       "kind": "CURATED",
