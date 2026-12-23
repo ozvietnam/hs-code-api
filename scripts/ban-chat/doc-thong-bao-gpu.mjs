@@ -6,9 +6,11 @@
  *   node scripts/ban-chat/doc-thong-bao-gpu.mjs --tao-vao=<vao.jsonl> [nhóm ...]     dựng đầu vào (tất định, 0 LLM)
  *   node scripts/ban-chat/doc-thong-bao-gpu.mjs --vao=<vao.jsonl> --ket-qua-jsonl=<ra.jsonl>   chạy một phiếu
  *
- * Đầu vào: thông báo ban hành từ mốc Danh mục, thuộc NỬA ĐÚC (lib/tri-thuc/chia-doi-tb-tchq.js), của các nhóm thử. Thông báo
- * nửa thử không bao giờ vào đây. Mỗi dòng là một thông báo kèm các điều kiện của sổ tay nằm trên đường tới mã kết luận.
- * Mô hình chỉ được trả lời: chữ thông báo CÓ NÊU điều kiện đó không, và phải chép nguyên văn câu làm chứng.
+ * Đầu vào: thông báo ban hành từ mốc Danh mục, thuộc NỬA ĐÚC (lib/tri-thuc/chia-doi-tb-tchq.js), còn hiệu lực, của các nhóm thử.
+ * Thông báo nửa thử và thông báo đã bị thay thế không bao giờ vào đây. Mỗi dòng là một thông báo kèm các điều kiện của sổ tay nằm trên đường tới mã kết luận.
+ * Mỗi điều kiện được viết thành một MỆNH ĐỀ về hàng. Mô hình chỉ trả lời mệnh đề đó ĐÚNG, SAI hay KHÔNG NÊU theo chữ thông báo,
+ * và phải chép nguyên văn câu làm chứng. Sổ tay yêu cầu mệnh đề đúng hay sai (ô yeuCau) thì máy giữ, KHÔNG gửi cho mô hình;
+ * máy tự đổi câu trả lời thành THOA hoặc TRAI. Làm vậy để điều kiện phủ định ("không phải hợp chất riêng biệt") không bị đọc ngược.
  * Mô hình không được đề xuất mã. Kết quả là phiếu thô; chỉ thành dữ liệu sau khi so hai phiếu (so-hai-phieu-thong-bao.mjs).
  * Tệp này không dùng ký tự phần trăm ASCII.
  */
@@ -26,9 +28,13 @@ const { nuaCuaSo } = require('../../lib/tri-thuc/chia-doi-tb-tchq.js');
 
 export const NHOM_THU = ['3004', '2106', '3926', '8517', '3824'];
 export const KET_LUAN = ['THOA', 'TRAI', 'KHONG_NEU'];
+export const TRA_LOI = ['DUNG', 'SAI', 'KHONG_NEU'];
+const docTen = (f) => String(f == null ? '' : f).replace(/_/g, ' ').trim();
 const TRAN_CHU_THONG_BAO = 6000;
 const TRAN_DIEU_KIEN = 24;
 const TRAN_CHO_MS = 1800 * 1000;
+// Mỗi lần gọi mô hình chỉ hỏi tối đa chừng này mệnh đề; thông báo nhiều mệnh đề hơn thì hỏi làm nhiều lần rồi gộp, để mô hình không bỏ sót.
+export const TRAN_MENH_DE_MOT_LAN = 16;
 
 const gon = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l));
@@ -42,8 +48,21 @@ export function dieuKienTrenDuong(soTay, ma8) {
       const x = trucCuaDuKien(d.fact);
       return { fact: d.fact, op: d.op || null, value: d.value == null ? null : d.value, donVi: d.donVi || null, truc: x ? x.truc : null };
     });
-    if (!gon(dong.dieuKien) && chiTiet.length === 0) return;
-    ra.push({ dk: `${ma}#${bac}.${i}`, bac, ma, cau: gon(dong.dieuKien).slice(0, 400), loaiKhac: dong.loaiKhac === true, chiTiet, trichLuat: gon(dong.trich).slice(0, 300) || null, nguon: dong.nguon || null });
+    const cau = gon(dong.dieuKien).slice(0, 400);
+    if (!cau && chiTiet.length === 0) return;
+    // Dòng chỉ có một dữ kiện đúng/sai và không có câu chữ: mệnh đề là chính dữ kiện, yêu cầu là giá trị sổ tay đòi.
+    const don = !cau && nguyenTu.length === 1 && typeof nguyenTu[0].value === 'boolean' && (nguyenTu[0].op === '=' || nguyenTu[0].op === '==') ? nguyenTu[0] : null;
+    let menhDe; let yeuCau = true;
+    if (don) {
+      menhDe = `Hàng thuộc trường hợp: ${docTen(don.fact)}`;
+      yeuCau = don.value;
+    } else if (dong.loaiKhac === true) {
+      menhDe = `Hàng thuộc dòng "Loại khác", tức không thuộc dòng cụ thể nào cùng cấp. ${cau}`.trim();
+    } else {
+      menhDe = `Hàng thoả điều kiện: ${cau || chiTiet.map((c) => `${docTen(c.fact)} ${c.op} ${JSON.stringify(c.value)}${c.donVi ? ' ' + c.donVi : ''}`).join(' VÀ ')}`;
+    }
+    const ngoaiTru = don && Array.isArray(don.ngoaiTru) ? don.ngoaiTru.map(gon).filter(Boolean) : [];
+    ra.push({ dk: `${ma}#${bac}.${i}`, bac, ma, menhDe: menhDe.slice(0, 600), yeuCau, ngoaiTru, loaiKhac: dong.loaiKhac === true, chiTiet, trichLuat: gon(dong.trich).slice(0, 300) || null, nguon: dong.nguon || null });
   };
   const mang = (v) => (Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v).filter((x) => x && typeof x === 'object') : []));
   mang(soTay.dieuKienVao).forEach((d, i) => them(d, 4, ma8.slice(0, 4), i));
@@ -55,28 +74,48 @@ export function dieuKienTrenDuong(soTay, ma8) {
 // Ca bẫy: câu trả lời rõ ràng, dùng để cổng tự chấm biết mô hình có đọc thật hay không. Không phải thông báo thật.
 export const CA_BAY = [
   { id: 'bay:1', chu: 'Mặt hàng: Găng tay bằng nhựa PVC, dùng một lần, đóng 100 chiếc một hộp. Thành phần: 100 phần trăm PVC.',
-    dieuKien: [{ dk: 'bay1#a', bac: 8, cau: 'tên loại hàng: Găng tay', chiTiet: [], loaiKhac: false }], dapAn: { 'bay1#a': ['THOA'] } },
+    dieuKien: [{ dk: 'bay1#a', bac: 8, menhDe: 'Hàng thoả điều kiện: tên loại hàng: Găng tay', yeuCau: true, loaiKhac: false }], dapAn: { 'bay1#a': ['THOA'] } },
   { id: 'bay:2', chu: 'Mặt hàng: Tấm nhựa PVC dạng cuộn, chưa gia công, chiều rộng 1,2 m, dày 0,5 mm.',
-    dieuKien: [{ dk: 'bay2#a', bac: 8, cau: 'tên loại hàng: Găng tay hoặc tạp dề', chiTiet: [], loaiKhac: false }], dapAn: { 'bay2#a': ['TRAI', 'KHONG_NEU'] } },
+    dieuKien: [{ dk: 'bay2#a', bac: 8, menhDe: 'Hàng thoả điều kiện: tên loại hàng: Găng tay hoặc tạp dề', yeuCau: true, loaiKhac: false }], dapAn: { 'bay2#a': ['TRAI', 'KHONG_NEU'] } },
   { id: 'bay:3', chu: 'Mặt hàng: Ống dẫn bằng thép không gỉ, đường kính ngoài 20 mm, dùng cho hệ thống nước.',
-    dieuKien: [{ dk: 'bay3#a', bac: 6, cau: 'làm bằng thủy tinh', chiTiet: [], loaiKhac: false },
-      { dk: 'bay3#b', bac: 8, cau: 'đường kính ngoài không quá 25 mm', chiTiet: [], loaiKhac: false }], dapAn: { 'bay3#a': ['TRAI'], 'bay3#b': ['THOA'] } },
+    dieuKien: [{ dk: 'bay3#a', bac: 6, menhDe: 'Hàng thoả điều kiện: làm bằng thủy tinh', yeuCau: true, loaiKhac: false },
+      { dk: 'bay3#b', bac: 8, menhDe: 'Hàng thoả điều kiện: đường kính ngoài không quá 25 mm', yeuCau: true, loaiKhac: false }], dapAn: { 'bay3#a': ['TRAI'], 'bay3#b': ['THOA'] } },
+  // Ca bẫy cho điều kiện phủ định: sổ tay đòi mệnh đề SAI. Hàng là hỗn hợp nên mệnh đề sai, tức điều kiện được THOẢ.
+  { id: 'bay:4', chu: 'Mặt hàng: Chế phẩm dạng bột là hỗn hợp gồm muối ăn, đường và bột ngọt, đóng gói 1 kg.',
+    dieuKien: [{ dk: 'bay4#a', bac: 4, menhDe: 'Hàng thuộc trường hợp: la mot hop chat hoa hoc rieng biet, khong phai hon hop', yeuCau: false, loaiKhac: false },
+      { dk: 'bay4#b', bac: 4, menhDe: 'Hàng thuộc trường hợp: la che pham o dang bot', yeuCau: true, loaiKhac: false }], dapAn: { 'bay4#a': ['THOA'], 'bay4#b': ['THOA'] } },
 ];
 
+let _thongBaoTuMoc = null;
+/**
+ * Thông báo của một nhóm được phép dùng để đúc: ban hành từ mốc Danh mục, thuộc nửa đúc, mã kết luận đủ 8 số, và CÒN HIỆU LỰC.
+ * Thông báo đã bị Hải quan sửa đổi, thay thế (ô biThay của kho luật gốc) bị loại: nó không còn là căn cứ.
+ */
+export function thongBaoNuaDucConHieuLuc(nhom) {
+  if (!_thongBaoTuMoc) _thongBaoTuMoc = docJsonl(path.join(GOC, 'data/luat-goc/thong-bao.jsonl')).filter((t) => t.ngay && t.ngay >= MOC_DANH_MUC);
+  const boQua = { nuaThu: 0, maKhong8So: 0, daBiThayThe: 0 }; const ds = [];
+  for (const t of _thongBaoTuMoc.filter((x) => String(x.maLucBanHanh || '').startsWith(nhom))) {
+    if (nuaCuaSo(t.so) === 'THU') { boQua.nuaThu += 1; continue; }
+    const ma = String(t.maLucBanHanh || '').replace(/\D/g, '');
+    if (ma.length !== 8) { boQua.maKhong8So += 1; continue; }
+    if (Array.isArray(t.biThay) ? t.biThay.length > 0 : Boolean(t.biThay)) { boQua.daBiThayThe += 1; continue; }
+    ds.push({ so: t.so, ngay: t.ngay, ma, chu: gon(t.nguyenVan).slice(0, TRAN_CHU_THONG_BAO) });
+  }
+  return { ds, boQua };
+}
+
 export function taoVao(cacNhom = NHOM_THU) {
-  const tb = docJsonl(path.join(GOC, 'data/luat-goc/thong-bao.jsonl')).filter((t) => t.ngay && t.ngay >= MOC_DANH_MUC);
-  const dong = []; const boQua = { nuaThu: 0, khongCoDieuKien: 0, maKhong8So: 0 };
+  const dong = []; const boQua = { nuaThu: 0, khongCoDieuKien: 0, maKhong8So: 0, daBiThayThe: 0 };
   for (const nhom of cacNhom) {
     const tep = path.join(GOC, 'data/so-tay', `${nhom}.json`);
     if (!fs.existsSync(tep)) continue;
     const soTay = JSON.parse(fs.readFileSync(tep, 'utf8'));
-    for (const t of tb.filter((x) => String(x.maLucBanHanh || '').startsWith(nhom))) {
-      if (nuaCuaSo(t.so) === 'THU') { boQua.nuaThu += 1; continue; }
-      const ma = String(t.maLucBanHanh || '').replace(/\D/g, '');
-      if (ma.length !== 8) { boQua.maKhong8So += 1; continue; }
-      const dieuKien = dieuKienTrenDuong(soTay, ma);
+    const { ds, boQua: bq } = thongBaoNuaDucConHieuLuc(nhom);
+    boQua.nuaThu += bq.nuaThu; boQua.maKhong8So += bq.maKhong8So; boQua.daBiThayThe += bq.daBiThayThe;
+    for (const t of ds) {
+      const dieuKien = dieuKienTrenDuong(soTay, t.ma);
       if (dieuKien.length === 0) { boQua.khongCoDieuKien += 1; continue; }
-      dong.push({ id: `${t.so}|${ma}`, soTb: t.so, ngay: t.ngay, nhom, ma, chu: gon(t.nguyenVan).slice(0, TRAN_CHU_THONG_BAO), dieuKien });
+      dong.push({ id: `${t.so}|${t.ma}`, soTb: t.so, ngay: t.ngay, nhom, ma: t.ma, chu: t.chu, dieuKien });
     }
   }
   for (const b of CA_BAY) dong.push({ id: b.id, soTb: null, ngay: null, nhom: null, ma: null, chu: b.chu, dieuKien: b.dieuKien });
@@ -84,23 +123,31 @@ export function taoVao(cacNhom = NHOM_THU) {
 }
 
 const HUONG_DAN = [
-  'Bạn là người đọc văn bản hải quan Việt Nam. Bạn nhận CHỮ của một thông báo kết quả phân loại (phần mô tả hàng) và một danh sách ĐIỀU KIỆN.',
-  'Với TỪNG điều kiện, chỉ dựa vào chữ thông báo, trả lời một trong ba nhãn:',
-  '- THOA: chữ thông báo nêu rõ hàng thoả điều kiện đó.',
-  '- TRAI: chữ thông báo nêu rõ điều ngược lại với điều kiện đó.',
+  'Bạn là người đọc văn bản hải quan Việt Nam. Bạn nhận CHỮ của một thông báo kết quả phân loại và một danh sách MỆNH ĐỀ về hàng.',
+  'Với TỪNG mệnh đề, chỉ dựa vào chữ thông báo, trả lời một trong ba nhãn:',
+  '- DUNG: chữ thông báo cho thấy rõ mệnh đề đó đúng với hàng.',
+  '- SAI: chữ thông báo cho thấy rõ mệnh đề đó sai với hàng.',
   '- KHONG_NEU: chữ thông báo không nói tới, hoặc không đủ rõ để kết luận.',
-  'Với THOA và TRAI bắt buộc chép NGUYÊN VĂN một đoạn ngắn (tối đa 25 từ) lấy từ chữ thông báo làm chứng vào ô trich. Không sửa chữ, không tóm tắt. Với KHONG_NEU để trich rỗng.',
-  'Điều kiện có loaiKhac là true nghĩa là dòng "Loại khác": hàng không thuộc các dòng cụ thể cùng cấp. Nếu chữ thông báo không cho biết điều đó thì trả KHONG_NEU.',
-  'Không đề xuất mã số. Không suy đoán ngoài chữ thông báo. Không bỏ sót điều kiện nào.',
-  'Trả về DUY NHẤT JSON hợp lệ dạng {"danhGia":[{"dk":"<mã điều kiện>","ketLuan":"THOA|TRAI|KHONG_NEU","trich":"..."}]}.',
+  'Tên dữ kiện trong mệnh đề có thể viết không dấu, đọc như tiếng Việt thường. Ô chuLuat là chữ luật giải thích mệnh đề; ô ngoaiTru là các ngoại lệ mà luật nêu.',
+  'Với DUNG và SAI bắt buộc chép NGUYÊN VĂN một đoạn ngắn (tối đa 25 từ) lấy từ chữ thông báo làm chứng vào ô trich. Không sửa chữ, không tóm tắt. Với KHONG_NEU để trich rỗng.',
+  'Không đề xuất mã số. Không suy đoán ngoài chữ thông báo. Không bỏ sót mệnh đề nào.',
+  'Trả về DUY NHẤT JSON hợp lệ dạng {"danhGia":[{"dk":"<mã mệnh đề>","traLoi":"DUNG|SAI|KHONG_NEU","trich":"..."}]}.',
 ].join('\n');
 
 export function taoLoiNhac(dong) {
-  const dk = dong.dieuKien.map((d) => ({ dk: d.dk, bac: d.bac, dieuKien: d.cau || null, chiTiet: (d.chiTiet || []).map((c) => ({ duKien: c.fact, phepSo: c.op, giaTri: c.value, donVi: c.donVi })), loaiKhac: d.loaiKhac === true }));
+  // Không gửi ô yeuCau: mô hình chỉ đánh giá mệnh đề, không biết sổ tay muốn nó đúng hay sai.
+  const dk = dong.dieuKien.map((d) => ({ dk: d.dk, menhDe: d.menhDe, ...(d.trichLuat ? { chuLuat: d.trichLuat } : {}), ...(d.ngoaiTru && d.ngoaiTru.length ? { ngoaiTru: d.ngoaiTru } : {}) }));
   return [
     { role: 'system', content: HUONG_DAN },
-    { role: 'user', content: `CHỮ THÔNG BÁO:\n${dong.chu}\n\nĐIỀU KIỆN:\n${JSON.stringify(dk)}` },
+    { role: 'user', content: `CHỮ THÔNG BÁO:\n${dong.chu}\n\nMỆNH ĐỀ:\n${JSON.stringify(dk)}` },
   ];
+}
+
+/** Đổi câu trả lời về mệnh đề thành kết luận về điều kiện, theo giá trị sổ tay yêu cầu. Tất định. */
+export function doiTraLoi(traLoi, yeuCau) {
+  if (traLoi === 'KHONG_NEU') return 'KHONG_NEU';
+  if (traLoi !== 'DUNG' && traLoi !== 'SAI') return 'KHONG_HOP_LE';
+  return (traLoi === 'DUNG') === (yeuCau !== false) ? 'THOA' : 'TRAI';
 }
 
 /** Rút phần JSON từ câu trả lời và chuẩn hoá: chỉ giữ điều kiện có trong đầu vào, nhãn lạ thành KHONG_HOP_LE. */
@@ -109,14 +156,14 @@ export function docTraLoi(noiDung, dong) {
   if (a < 0 || b <= a) return null;
   let j; try { j = JSON.parse(s.slice(a, b + 1)); } catch { return null; }
   if (!j || !Array.isArray(j.danhGia)) return null;
-  const hopLe = new Set(dong.dieuKien.map((d) => d.dk));
+  const hopLe = new Map(dong.dieuKien.map((d) => [d.dk, d]));
   const thay = new Map();
   for (const x of j.danhGia) {
     if (!x || !hopLe.has(x.dk) || thay.has(x.dk)) continue;
-    const kl = KET_LUAN.includes(x.ketLuan) ? x.ketLuan : 'KHONG_HOP_LE';
-    thay.set(x.dk, { dk: x.dk, ketLuan: kl, trich: gon(x.trich).slice(0, 400) });
+    const traLoi = TRA_LOI.includes(x.traLoi) ? x.traLoi : 'KHONG_HOP_LE';
+    thay.set(x.dk, { dk: x.dk, traLoi, ketLuan: doiTraLoi(traLoi, hopLe.get(x.dk).yeuCau), trich: gon(x.trich).slice(0, 400) });
   }
-  return dong.dieuKien.map((d) => thay.get(d.dk) || { dk: d.dk, ketLuan: 'BO_SOT', trich: '' });
+  return dong.dieuKien.map((d) => thay.get(d.dk) || { dk: d.dk, traLoi: 'BO_SOT', ketLuan: 'BO_SOT', trich: '' });
 }
 
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -162,8 +209,13 @@ async function chayPhieu({ vao, ra }) {
       const d = con[i]; i += 1;
       let dong1;
       try {
-        let danhGia = null;
-        for (let lan = 0; lan < 2 && !danhGia; lan += 1) danhGia = docTraLoi(await goiMoHinh({ url, mode, model, apiKey, messages: taoLoiNhac(d) }), d);
+        let danhGia = [];
+        for (let k = 0; k < d.dieuKien.length && danhGia; k += TRAN_MENH_DE_MOT_LAN) {
+          const lo = { ...d, dieuKien: d.dieuKien.slice(k, k + TRAN_MENH_DE_MOT_LAN) };
+          let phan = null;
+          for (let lan = 0; lan < 2 && !phan; lan += 1) phan = docTraLoi(await goiMoHinh({ url, mode, model, apiKey, messages: taoLoiNhac(lo) }), lo);
+          danhGia = phan ? danhGia.concat(phan) : null;
+        }
         dong1 = danhGia ? { id: d.id, soTb: d.soTb, ma: d.ma, moHinh: model, danhGia } : { id: d.id, soTb: d.soTb, ma: d.ma, moHinh: model, loi: 'KHONG_DOC_DUOC_JSON' };
       } catch (e) {
         dong1 = { id: d.id, soTb: d.soTb, ma: d.ma, moHinh: model, loi: String((e && e.message) || e).slice(0, 200) };
@@ -186,7 +238,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     const { dong, boQua } = taoVao(nhom.length ? nhom : NHOM_THU);
     fs.writeFileSync(tepVao, dong.map((d) => JSON.stringify(d)).join('\n') + '\n');
     const that = dong.filter((d) => d.soTb);
-    console.log(`đã ghi ${dong.length} dòng (${that.length} thông báo nửa đúc, ${dong.length - that.length} ca bẫy); điều kiện: ${that.reduce((s, d) => s + d.dieuKien.length, 0)}; bỏ qua: nửa thử ${boQua.nuaThu}, không có điều kiện trên đường ${boQua.khongCoDieuKien}, mã không đủ 8 số ${boQua.maKhong8So}`);
+    console.log(`đã ghi ${dong.length} dòng (${that.length} thông báo nửa đúc, ${dong.length - that.length} ca bẫy); điều kiện: ${that.reduce((s, d) => s + d.dieuKien.length, 0)}; bỏ qua: nửa thử ${boQua.nuaThu}, đã bị thay thế ${boQua.daBiThayThe}, không có điều kiện trên đường ${boQua.khongCoDieuKien}, mã không đủ 8 số ${boQua.maKhong8So}`);
   } else {
     const vao = lay('vao'); const ra = lay('ket-qua-jsonl') || lay('ra') || process.env.OZ_GPU_KET_QUA;
     if (!vao || !ra) { console.error('Cần --vao=<tệp> và --ket-qua-jsonl=<tệp> (hoặc biến OZ_GPU_KET_QUA)'); process.exit(2); }

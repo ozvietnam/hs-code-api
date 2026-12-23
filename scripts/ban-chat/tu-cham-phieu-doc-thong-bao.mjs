@@ -17,17 +17,20 @@ import { CA_BAY } from './doc-thong-bao-gpu.mjs';
 
 const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l));
 
-/** Chuẩn hoá để so nguyên văn: NFC, chữ thường, gộp khoảng trắng, bỏ dấu câu và dấu ngoặc ở hai đầu. */
+/**
+ * Chuẩn hoá để so nguyên văn: NFC, chữ thường, chỉ giữ chữ cái và chữ số, mọi thứ khác (dấu câu, kiểu ngoặc, gạch, khoảng trắng)
+ * gộp thành một dấu cách. "Nguyên văn" ở đây là đúng từng chữ, từng số, đúng thứ tự, liền nhau; không xét dấu câu.
+ * Lý do: mô hình hay đổi ngoặc kép cong thành ngoặc thẳng khi chép, chữ thì vẫn đúng.
+ */
 export function chuanSoNguyenVan(s) {
-  return String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim()
-    .replace(/^[\s"'“”‘’.,;:…()[\]-]+/, '').replace(/[\s"'“”‘’.,;:…()[\]-]+$/, '');
+  return String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
-/** Câu trích có nằm nguyên văn trong chữ thông báo không. Câu trích dưới 4 ký tự không được tính là chứng. */
+/** Câu trích có nằm nguyên văn trong chữ thông báo không. Câu trích dưới 6 ký tự (sau chuẩn hoá) không được tính là chứng. */
 export function trichNamTrongChu(trich, chu) {
   const t = chuanSoNguyenVan(trich);
-  if (t.length < 4) return false;
-  return chuanSoNguyenVan(chu).includes(t);
+  if (t.length < 6) return false;
+  return ` ${chuanSoNguyenVan(chu)} `.includes(` ${t} `);
 }
 
 export function chamPhieu(vao, ketQua) {

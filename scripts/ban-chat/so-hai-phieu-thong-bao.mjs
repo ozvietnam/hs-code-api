@@ -3,8 +3,9 @@
  * scripts/ban-chat/so-hai-phieu-thong-bao.mjs — so hai phiếu đọc thông báo độc lập (ADR-0007 mục 5, ADR-0023 mục 6).
  * Tất định, 0 LLM, không mạng. Hai phiếu do hai mô hình khác họ đọc cùng một đầu vào (doc-thong-bao-gpu.mjs).
  *
- *   node scripts/ban-chat/so-hai-phieu-thong-bao.mjs --vao=<vao.jsonl> --phieu-1=<a.jsonl> --phieu-2=<b.jsonl>
- *        [--ra=<ket-qua.json>] [--bao-cao=<bao-cao.md>]
+ *   node scripts/ban-chat/so-hai-phieu-thong-bao.mjs [--vao=<vao.jsonl>] --phieu-1=<a.jsonl> --phieu-2=<b.jsonl>
+ *        (không có --vao thì dựng đầu vào từ kho, để báo cáo tái lập được)
+ *        [--ra=<ket-qua.json>] [--bao-cao=<bao-cao.md>] [--ghi-chu=<một câu chép vào đầu báo cáo>]
  *
  * Luật so, theo từng điều kiện:
  *   - THOA hoặc TRAI chỉ được nhận khi CẢ HAI phiếu cùng nhãn VÀ mỗi phiếu có câu trích nằm nguyên văn trong chữ thông báo.
@@ -13,8 +14,10 @@
  * Theo từng thông báo:
  *   - LECH_SO_TAY: có ít nhất một điều kiện TRAI được nhận. Chữ thông báo nói ngược điều kiện sổ tay đặt trên đường tới
  *     chính mã mà thông báo kết luận. Đây là việc cho người soát sổ tay, máy không tự sửa sổ tay.
+ *   - MOT_PHIEU_NOI_TRAI: chưa có điều kiện TRAI nào được nhận, nhưng có ít nhất một phiếu đọc thấy điều ngược sổ tay.
+ *     Chưa phải kết luận lệch; là danh sách người soát nên đọc trước.
  *   - KHOP_DU: mọi điều kiện đều THOA. KHOP_MOT_PHAN: có THOA, phần còn lại KHONG_NEU, không TRAI, không lệch phiếu.
- *   - KHONG_NEU: thông báo không nói tới điều kiện nào. CHUA_KET_LUAN: còn điều kiện lệch phiếu và không có TRAI được nhận.
+ *   - KHONG_NEU: thông báo không nói tới điều kiện nào. CHUA_KET_LUAN: còn điều kiện lệch phiếu, không phiếu nào nói trái.
  * Kết quả chỉ là số đo và danh sách việc cho người; không ghi vào sổ tay, không đổi mã. Không dùng ký tự phần trăm ASCII.
  */
 import fs from 'node:fs';
@@ -22,17 +25,23 @@ import { pathToFileURL } from 'node:url';
 import { trichNamTrongChu } from './tu-cham-phieu-doc-thong-bao.mjs';
 
 const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l));
-export const KET_LUAN_TB = ['LECH_SO_TAY', 'KHOP_DU', 'KHOP_MOT_PHAN', 'KHONG_NEU', 'CHUA_KET_LUAN', 'THIEU_PHIEU'];
+const RE_CAU_KET_LUAN = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|mã số|phân nhóm|thuộc nhóm/i;
+export const KET_LUAN_TB = ['LECH_SO_TAY', 'MOT_PHIEU_NOI_TRAI', 'KHOP_DU', 'KHOP_MOT_PHAN', 'KHONG_NEU', 'CHUA_KET_LUAN', 'THIEU_PHIEU'];
 
 export function soMotDieuKien(dk, chu, a, b) {
   if (!a || !b) return { dk: dk.dk, chot: 'LECH_PHIEU', lyDo: 'THIEU_PHIEU', phieu: [a ? a.ketLuan : null, b ? b.ketLuan : null] };
-  const ra = { dk: dk.dk, bac: dk.bac, cau: dk.cau || null, loaiKhac: dk.loaiKhac === true, phieu: [a.ketLuan, b.ketLuan] };
-  if (a.ketLuan !== b.ketLuan) return { ...ra, chot: 'LECH_PHIEU', lyDo: 'HAI_PHIEU_KHAC_NHAN' };
+  const ra = { dk: dk.dk, bac: dk.bac, menhDe: dk.menhDe || null, yeuCau: dk.yeuCau !== false, loaiKhac: dk.loaiKhac === true, phieu: [a.ketLuan, b.ketLuan] };
+  // Hai phiếu khác nhãn: giữ lại câu trích của từng phiếu, và đánh dấu riêng khi có một phiếu đọc thấy điều NGƯỢC sổ tay.
+  // Cặp (không nêu, thoả) không thể dẫn tới lệch sổ tay; cặp có một phiếu nói trái là chỗ người phải đọc trước.
+  if (a.ketLuan !== b.ketLuan) return { ...ra, chot: 'LECH_PHIEU', lyDo: 'HAI_PHIEU_KHAC_NHAN', coPhieuNoiTrai: a.ketLuan === 'TRAI' || b.ketLuan === 'TRAI', trich: [a.trich || '', b.trich || ''] };
   if (a.ketLuan === 'KHONG_NEU') return { ...ra, chot: 'KHONG_NEU' };
   if (a.ketLuan !== 'THOA' && a.ketLuan !== 'TRAI') return { ...ra, chot: 'LECH_PHIEU', lyDo: 'NHAN_KHONG_HOP_LE' };
   const va = trichNamTrongChu(a.trich, chu); const vb = trichNamTrongChu(b.trich, chu);
   if (!va || !vb) return { ...ra, chot: 'LECH_PHIEU', lyDo: 'TRICH_KHONG_NGUYEN_VAN', trich: [a.trich || '', b.trich || ''] };
-  return { ...ra, chot: a.ketLuan, trich: [a.trich, b.trich] };
+  // Câu trích lấy từ chính câu kết luận của thông báo (có mã số hoặc tên phân nhóm) là chứng yếu: nó chỉ lặp lại kết luận,
+  // không nói gì thêm về hàng. Vẫn nhận, nhưng đánh dấu để báo cáo đếm riêng.
+  const chungLaCauKetLuan = [a.trich, b.trich].every((t) => RE_CAU_KET_LUAN.test(String(t)));
+  return { ...ra, chot: a.ketLuan, trich: [a.trich, b.trich], chungLaCauKetLuan };
 }
 
 export function soMotThongBao(dong, p1, p2) {
@@ -43,6 +52,7 @@ export function soMotThongBao(dong, p1, p2) {
   const dem = (c) => dieuKien.filter((x) => x.chot === c).length;
   let ketLuan;
   if (dem('TRAI') > 0) ketLuan = 'LECH_SO_TAY';
+  else if (dieuKien.some((x) => x.chot === 'LECH_PHIEU' && x.coPhieuNoiTrai)) ketLuan = 'MOT_PHIEU_NOI_TRAI';
   else if (dem('LECH_PHIEU') > 0) ketLuan = 'CHUA_KET_LUAN';
   else if (dem('THOA') === dieuKien.length) ketLuan = 'KHOP_DU';
   else if (dem('THOA') > 0) ketLuan = 'KHOP_MOT_PHAN';
@@ -58,27 +68,37 @@ export function soHaiPhieu(vao, phieu1, phieu2) {
   const dk = thongBao.flatMap((t) => t.dieuKien);
   const demDk = { THOA: 0, TRAI: 0, KHONG_NEU: 0, LECH_PHIEU: 0 };
   for (const x of dk) demDk[x.chot] += 1;
+  const thoaTuMoTaHang = dk.filter((x) => x.chot === 'THOA' && !x.chungLaCauKetLuan).length;
+  const thoaTuCauKetLuan = dk.filter((x) => x.chot === 'THOA' && x.chungLaCauKetLuan).length;
   const lyDoLech = {};
   for (const x of dk.filter((y) => y.chot === 'LECH_PHIEU')) lyDoLech[x.lyDo] = (lyDoLech[x.lyDo] || 0) + 1;
   const theoNhom = {};
   for (const t of thongBao) { const n = (theoNhom[t.nhom] = theoNhom[t.nhom] || Object.fromEntries(KET_LUAN_TB.map((k) => [k, 0]))); n[t.ketLuan] += 1; }
   const theoBac = {};
   for (const x of dk) { const n = (theoBac[x.bac] = theoBac[x.bac] || { THOA: 0, TRAI: 0, KHONG_NEU: 0, LECH_PHIEU: 0 }); n[x.chot] += 1; }
-  return { moHinh: [phieu1[0] && phieu1[0].moHinh, phieu2[0] && phieu2[0].moHinh], soThongBao: that.length, tong, soDieuKien: dk.length, demDk, lyDoLech, theoNhom, theoBac, thongBao };
+  // Gộp theo từng điều kiện của sổ tay: một điều kiện bậc 4 số lặp lại ở mọi thông báo của nhóm, nên bảng này cho thấy
+  // điều kiện nào hai phiếu hay lệch nhau (thường là điều kiện viết khó đọc) và điều kiện nào bị thông báo nói ngược.
+  const theoDieuKien = {};
+  for (const t of thongBao) for (const x of t.dieuKien) {
+    const n = (theoDieuKien[x.dk] = theoDieuKien[x.dk] || { dk: x.dk, nhom: t.nhom, bac: x.bac, menhDe: x.menhDe || null, yeuCau: x.yeuCau !== false, THOA: 0, TRAI: 0, KHONG_NEU: 0, LECH_PHIEU: 0 });
+    n[x.chot] += 1;
+  }
+  return { moHinh: [phieu1[0] && phieu1[0].moHinh, phieu2[0] && phieu2[0].moHinh], soThongBao: that.length, theoDieuKien: Object.values(theoDieuKien), tong, soDieuKien: dk.length, demDk, thoaTuMoTaHang, thoaTuCauKetLuan, lyDoLech, theoNhom, theoBac, thongBao };
 }
 
-export function veBaoCao(kq) {
+export function veBaoCao(kq, ghiChu = '') {
   const d = [];
   d.push('# Hai phiếu đọc thông báo nửa đúc theo điều kiện sổ tay');
   d.push('');
   d.push(`Hai phiếu độc lập: \`${kq.moHinh[0]}\` và \`${kq.moHinh[1]}\` (mô hình chạy tại chỗ, không tốn phí). Phép so tất định, 0 LLM.`);
   d.push('Một điều kiện chỉ được nhận là thoả hoặc trái khi cả hai phiếu cùng nhãn và mỗi phiếu có câu trích nằm nguyên văn trong chữ thông báo.');
   d.push('');
+  if (ghiChu) { d.push(ghiChu); d.push(''); }
   d.push(`Thông báo: ${kq.soThongBao}. Điều kiện trên đường tới mã kết luận: ${kq.soDieuKien}.`);
   d.push('');
   d.push('| Kết luận theo thông báo | Số thông báo |');
   d.push('|---|---|');
-  const TEN = { LECH_SO_TAY: 'Chữ thông báo nói ngược ít nhất một điều kiện sổ tay', KHOP_DU: 'Mọi điều kiện đều được chữ thông báo xác nhận', KHOP_MOT_PHAN: 'Có điều kiện được xác nhận, phần còn lại thông báo không nêu', KHONG_NEU: 'Thông báo không nêu điều kiện nào', CHUA_KET_LUAN: 'Hai phiếu còn lệch nhau, chưa kết luận', THIEU_PHIEU: 'Thiếu một trong hai phiếu' };
+  const TEN = { MOT_PHIEU_NOI_TRAI: 'Một trong hai phiếu đọc thấy điều ngược sổ tay, phiếu kia không; chưa kết luận, người đọc trước', LECH_SO_TAY: 'Chữ thông báo nói ngược ít nhất một điều kiện sổ tay', KHOP_DU: 'Mọi điều kiện đều được chữ thông báo xác nhận', KHOP_MOT_PHAN: 'Có điều kiện được xác nhận, phần còn lại thông báo không nêu', KHONG_NEU: 'Thông báo không nêu điều kiện nào', CHUA_KET_LUAN: 'Hai phiếu còn lệch nhau, chưa kết luận', THIEU_PHIEU: 'Thiếu một trong hai phiếu' };
   for (const k of KET_LUAN_TB) d.push(`| ${TEN[k]} (\`${k}\`) | ${kq.tong[k]} |`);
   d.push('');
   d.push('| Theo điều kiện | Thoả | Trái | Không nêu | Hai phiếu lệch |');
@@ -86,11 +106,17 @@ export function veBaoCao(kq) {
   d.push(`| Cả ${kq.soDieuKien} điều kiện | ${kq.demDk.THOA} | ${kq.demDk.TRAI} | ${kq.demDk.KHONG_NEU} | ${kq.demDk.LECH_PHIEU} |`);
   for (const b of Object.keys(kq.theoBac).sort()) { const x = kq.theoBac[b]; d.push(`| Bậc ${b} số | ${x.THOA} | ${x.TRAI} | ${x.KHONG_NEU} | ${x.LECH_PHIEU} |`); }
   d.push('');
+  d.push(`Trong ${kq.demDk.THOA} điều kiện thoả: ${kq.thoaTuMoTaHang} có chứng lấy từ phần mô tả hàng, ${kq.thoaTuCauKetLuan} có chứng chỉ là câu kết luận của chính thông báo (chứng yếu, chỉ lặp lại kết luận).`);
+  d.push('');
   d.push(`Lý do hai phiếu lệch: ${Object.entries(kq.lyDoLech).map(([k, v]) => `\`${k}\` ${v}`).join(', ') || 'không có'}.`);
   d.push('');
-  d.push('| Nhóm | Lệch sổ tay | Khớp đủ | Khớp một phần | Không nêu | Chưa kết luận | Thiếu phiếu |');
-  d.push('|---|---|---|---|---|---|---|');
-  for (const n of Object.keys(kq.theoNhom).sort()) { const x = kq.theoNhom[n]; d.push(`| ${n} | ${x.LECH_SO_TAY} | ${x.KHOP_DU} | ${x.KHOP_MOT_PHAN} | ${x.KHONG_NEU} | ${x.CHUA_KET_LUAN} | ${x.THIEU_PHIEU} |`); }
+  const lechNhe = kq.thongBao.flatMap((t) => t.dieuKien).filter((x) => x.chot === 'LECH_PHIEU' && x.lyDo === 'HAI_PHIEU_KHAC_NHAN' && !x.coPhieuNoiTrai).length;
+  const lechNang = kq.thongBao.flatMap((t) => t.dieuKien).filter((x) => x.chot === 'LECH_PHIEU' && x.coPhieuNoiTrai).length;
+  d.push(`Trong các chỗ hai phiếu khác nhãn: ${lechNang} chỗ có một phiếu đọc thấy điều ngược sổ tay, ${lechNhe} chỗ chỉ là một phiếu thấy thoả còn phiếu kia nói thông báo không nêu (không thể dẫn tới lệch sổ tay).`);
+  d.push('');
+  d.push('| Nhóm | Lệch sổ tay | Một phiếu nói trái | Khớp đủ | Khớp một phần | Không nêu | Chưa kết luận | Thiếu phiếu |');
+  d.push('|---|---|---|---|---|---|---|---|');
+  for (const n of Object.keys(kq.theoNhom).sort()) { const x = kq.theoNhom[n]; d.push(`| ${n} | ${x.LECH_SO_TAY} | ${x.MOT_PHIEU_NOI_TRAI} | ${x.KHOP_DU} | ${x.KHOP_MOT_PHAN} | ${x.KHONG_NEU} | ${x.CHUA_KET_LUAN} | ${x.THIEU_PHIEU} |`); }
   d.push('');
   d.push('## Thông báo có chữ nói ngược điều kiện sổ tay (việc cho người soát sổ tay)');
   d.push('');
@@ -100,21 +126,67 @@ export function veBaoCao(kq) {
     d.push(`### ${t.soTb} (${t.ngay}), mã kết luận ${t.ma}, sổ tay nhóm ${t.nhom}`);
     d.push('');
     for (const x of t.dieuKien.filter((y) => y.chot === 'TRAI')) {
-      d.push(`- Điều kiện \`${x.dk}\` (bậc ${x.bac} số${x.loaiKhac ? ', dòng "Loại khác"' : ''}): ${x.cau || '(điều kiện dạng dữ kiện, xem sổ tay)'}`);
+      d.push(`- Điều kiện \`${x.dk}\` (bậc ${x.bac} số${x.loaiKhac ? ', dòng "Loại khác"' : ''}): sổ tay đòi mệnh đề sau phải ${x.yeuCau ? 'ĐÚNG' : 'SAI'}, hai phiếu cùng đọc thấy điều ngược lại. Mệnh đề: ${x.menhDe}`);
       d.push(`  - Phiếu 1 trích: "${x.trich[0]}"`);
       d.push(`  - Phiếu 2 trích: "${x.trich[1]}"`);
     }
     d.push('');
   }
+  d.push('## Thông báo có một phiếu đọc thấy điều ngược sổ tay (người soát đọc trước)');
+  d.push('');
+  d.push('Chưa phải kết luận lệch: hai phiếu không thống nhất nên máy không nhận. Mỗi dòng ghi nhãn và câu trích của từng phiếu để người soát đọc nhanh.');
+  d.push('');
+  const TEN_NHAN = { THOA: 'khớp sổ tay', TRAI: 'ngược sổ tay', KHONG_NEU: 'thông báo không nêu' };
+  const motPhieu = kq.thongBao.filter((t) => t.ketLuan === 'MOT_PHIEU_NOI_TRAI');
+  if (motPhieu.length === 0) d.push('Không có.');
+  for (const t of motPhieu) {
+    d.push(`- **${t.soTb}** (${t.ngay}), mã kết luận ${t.ma}, sổ tay nhóm ${t.nhom}:`);
+    for (const x of t.dieuKien.filter((y) => y.chot === 'LECH_PHIEU' && y.coPhieuNoiTrai)) {
+      d.push(`  - \`${x.dk}\` (sổ tay đòi mệnh đề ${x.yeuCau ? 'đúng' : 'sai'}): ${String(x.menhDe || '').replace(/\s+/g, ' ').slice(0, 200)}`);
+      for (const i of [0, 1]) d.push(`    - Phiếu ${i + 1}: ${TEN_NHAN[x.phieu[i]] || x.phieu[i]}${x.trich && x.trich[i] ? `, trích "${String(x.trich[i]).replace(/\s+/g, ' ').slice(0, 220)}"` : ''}`);
+    }
+  }
+  d.push('');
+  d.push('## Thông báo khớp đủ mọi điều kiện (ứng viên ca mẫu của sổ tay)');
+  d.push('');
+  d.push('Thông báo vẫn là văn bản cá biệt: ca mẫu chỉ để dò sổ tay, không bao giờ là điều kiện đóng.');
+  d.push('');
+  for (const n of Object.keys(kq.theoNhom).sort()) {
+    const ds = kq.thongBao.filter((t) => t.nhom === n && t.ketLuan === 'KHOP_DU');
+    d.push(`- Nhóm ${n} (${ds.length}): ${ds.map((t) => `${t.soTb} → ${t.ma}`).join('; ') || 'chưa có'}`);
+  }
+  d.push('');
+  d.push('## Điều kiện hai phiếu hay lệch nhau hoặc bị thông báo nói ngược');
+  d.push('');
+  d.push('Chỉ nêu điều kiện có ít nhất một lần trái hoặc ít nhất hai lần lệch phiếu. Điều kiện lệch phiếu nhiều lần thường là điều kiện viết khó đọc, nên xem lại câu chữ trong sổ tay trước khi kết luận gì về thông báo.');
+  d.push('');
+  d.push('| Điều kiện | Nhóm | Bậc | Sổ tay đòi mệnh đề | Thoả | Trái | Không nêu | Lệch phiếu | Mệnh đề |');
+  d.push('|---|---|---|---|---|---|---|---|---|');
+  for (const x of (kq.theoDieuKien || []).filter((y) => y.TRAI > 0 || y.LECH_PHIEU >= 2).sort((a, b) => (b.TRAI - a.TRAI) || (b.LECH_PHIEU - a.LECH_PHIEU))) {
+    d.push(`| \`${x.dk}\` | ${x.nhom} | ${x.bac} | ${x.yeuCau ? 'đúng' : 'sai'} | ${x.THOA} | ${x.TRAI} | ${x.KHONG_NEU} | ${x.LECH_PHIEU} | ${String(x.menhDe || '').replace(/\|/g, '/').slice(0, 160)} |`);
+  }
   return d.join('\n') + '\n';
+}
+
+/**
+ * So hai phiếu trên đầu vào dựng lại từ kho (tất định), để báo cáo lưu trong kho tái lập được bằng một lệnh.
+ * Câu ghi chú đầu báo cáo do máy viết từ chính số đếm lúc dựng đầu vào.
+ */
+export async function soTuKho(tepPhieu1, tepPhieu2) {
+  const { taoVao, NHOM_THU } = await import('./doc-thong-bao-gpu.mjs');
+  const { dong, boQua } = taoVao();
+  const kq = soHaiPhieu(dong, docJsonl(tepPhieu1), docJsonl(tepPhieu2));
+  const ghiChu = `Đầu vào: thông báo ban hành từ ngày Danh mục đang áp dụng có hiệu lực, thuộc nửa dùng để đúc, còn hiệu lực, của ${NHOM_THU.length} nhóm thử ${NHOM_THU.join(', ')}. Đã loại ${boQua.nuaThu} thông báo nửa thử (chỉ để đo, không để đúc) và ${boQua.daBiThayThe} thông báo đã bị thay thế.`;
+  return { kq, ghiChu, baoCao: veBaoCao(kq, ghiChu) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const lay = (ten) => { const a = process.argv.find((x) => x.startsWith(`--${ten}=`)); return a ? a.slice(ten.length + 3) : null; };
   const vao = lay('vao'); const p1 = lay('phieu-1'); const p2 = lay('phieu-2');
-  if (!vao || !p1 || !p2) { console.error('Cần --vao= --phieu-1= --phieu-2='); process.exit(2); }
-  const kq = soHaiPhieu(docJsonl(vao), docJsonl(p1), docJsonl(p2));
+  if (!p1 || !p2) { console.error('Cần --phieu-1= --phieu-2= (và --vao= nếu không dựng đầu vào từ kho)'); process.exit(2); }
+  const tuKho = vao ? null : await soTuKho(p1, p2);
+  const kq = tuKho ? tuKho.kq : soHaiPhieu(docJsonl(vao), docJsonl(p1), docJsonl(p2));
   if (lay('ra')) fs.writeFileSync(lay('ra'), JSON.stringify(kq, null, 2) + '\n');
-  if (lay('bao-cao')) fs.writeFileSync(lay('bao-cao'), veBaoCao(kq));
+  if (lay('bao-cao')) fs.writeFileSync(lay('bao-cao'), tuKho ? tuKho.baoCao : veBaoCao(kq, lay('ghi-chu') || ''));
   console.log(JSON.stringify({ moHinh: kq.moHinh, soThongBao: kq.soThongBao, tong: kq.tong, soDieuKien: kq.soDieuKien, demDk: kq.demDk, lyDoLech: kq.lyDoLech }));
 }
