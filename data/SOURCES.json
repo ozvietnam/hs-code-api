@@ -205,15 +205,9 @@
       "descriptionVi": "Chỉ mục điều kiện anh em cho mã Loại khác",
       "builtBy": "scripts/merge-loai-khac.mjs"
     },
-    "loai-khac-products-stats.json": {
-      "kind": "REPORT",
-      "descriptionVi": "Thống kê độ phủ ví dụ Loại khác",
-      "builtBy": "scripts/loai-khac-products-stats.mjs"
-    },
     "loai-khac-products.jsonl": {
-      "kind": "MIXED",
-      "descriptionVi": "Ví dụ hàng cho mã Loại khác: oz-gold (thật) + rule/rule-fallback (máy sinh)",
-      "builtBy": "scripts/gen-loai-khac-products-rule.mjs"
+      "kind": "CURATED",
+      "descriptionVi": "Tên hàng thật (oz-gold, từ tờ khai) cho mã Loại khác"
     },
     "material-fallback-headings.json": {
       "kind": "CURATED",

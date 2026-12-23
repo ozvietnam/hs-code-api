@@ -397,16 +397,10 @@
       "moTa": "Chỉ mục dòng residual — xếp BO_TRO trừ khi chứng minh từng mục có trích nguyên văn."
     },
     {
-      "duongDan": "data/loai-khac-products-stats.json",
-      "lop": "KY_THUAT",
-      "aiDoc": ["lib/loai-khac-products.js"],
-      "moTa": "Thống kê phân bố sản phẩm dòng Loại khác."
-    },
-    {
       "duongDan": "data/loai-khac-products.jsonl",
       "lop": "BO_TRO",
       "aiDoc": ["lib/loai-khac-products.js"],
-      "moTa": "Danh sách mặt hàng thuộc dòng Loại khác — xếp BO_TRO trừ khi chứng minh từng mục có trích nguyên văn."
+      "moTa": "Tên hàng thật (từ tờ khai) thuộc dòng Loại khác."
     },
     {
       "duongDan": "data/lop-kho.json",
@@ -946,12 +940,6 @@
       "lop": "KY_THUAT",
       "aiDoc": ["lib/legacy-hs-mapping.js", "lib/nguon-loai.js", "lib/tien-le-thay-the.js"],
       "moTa": "Bảng chuyển đổi mã HS cũ 8 số sang biểu hiện hành."
-    },
-    {
-      "duongDan": "data/loai-khac-products/**",
-      "lop": "BO_TRO",
-      "aiDoc": [],
-      "moTa": "Sản phẩm phân rã cho các dòng Loại khác theo Chương (xếp BO_TRO trừ khi chứng minh từng mục có trích nguyên văn)."
     },
     {
       "duongDan": "data/luat/bang-co.json",

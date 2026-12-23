@@ -98,11 +98,11 @@
       "endpoint": "/api/products?hs=",
       "method": "GET",
       "auth": "none",
-      "summary": "Sản phẩm ví dụ cho mã \"Loại khác\"",
-      "when": "Mã HS kết thúc nhóm residual (\"loại khác\") — show ví dụ tên hàng thực tế để NV xác nhận đúng phạm vi trước khi khai.",
-      "request": "curl \"https://hs-kb.uythacnhapkhau.com/api/products?hs=84021219&limit=5\"",
-      "response": "{\n  \"found\": true,\n  \"hsCode\": \"84021219\",\n  \"isLoaiKhac\": true,\n  \"productCount\": 12,\n  \"potential\": \"saturated\",\n  \"products\": [\n    \"Nồi hơi ống nước 1t/h đốt dầu DO áp suất 8 bar\",\n    \"Nồi hơi ống nước 2t/h đốt gas tự nhiên\"\n  ]\n}",
-      "tip": "Batch: ?hs=84021219,39269099. Corpus 3.383 mã / 11.072 sản phẩm — xem section Loại khác trên trang này."
+      "summary": "Tên hàng thật cho mã \"Loại khác\"",
+      "when": "Mã HS thuộc dòng \"loại khác\": xem những tên hàng đã khai thật cho mã đó. Rỗng nghĩa là chưa có tờ khai nào trong kho.",
+      "request": "curl \"https://hs-kb.uythacnhapkhau.com/api/products?hs=39269099&limit=5\"",
+      "response": "{\n  \"found\": true,\n  \"hsCode\": \"39269099\",\n  \"isLoaiKhac\": true,\n  \"total\": 3,\n  \"products\": [\n    \"Vỏ ốp lưng điện thoại\",\n    \"Vỏ ốp điện thoại\",\n    \"Ốp lưng điện thoại di động\"\n  ]\n}",
+      "tip": "Batch: ?hs=39269099,84833090. Kho có 968 tên cho 458 mã."
     },
     {
       "id": "customs-types",

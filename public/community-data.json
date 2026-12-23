@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T10:38:24.278Z",
+  "generatedAt": "2026-12-23T06:54:29.121Z",
   "stats": {
     "hsCodes": 11871,
     "policiesEnriched": 7915,
@@ -10,7 +10,7 @@
     "conflicts": 102,
     "ministries": 16,
     "loaiKhacCodes": 3383,
-    "loaiKhacProducts": 11322
+    "loaiKhacProducts": 968
   },
   "benchmark": {
     "updatedAt": "2026-07-07T10:07:03.363Z",
@@ -48,58 +48,35 @@
     "interpret": "Mã HS 8 số rất khó khớp tuyệt đối vì mô tả hàng thực tế thường thiếu thuộc tính. Chương/nhóm đúng cao (73–65%) đủ để định hướng khai đúng dòng thuế; con người chốt 2 số cuối."
   },
   "loaiKhac": {
-    "updatedAt": "2026-11-26T05:56:24.981Z",
     "totals": {
       "codes": 3383,
-      "products": 11322,
-      "avgPerCode": 3.35,
-      "canMine": 2323,
-      "done": 1060
+      "codesWithProducts": 458,
+      "products": 968
     },
-    "byPotential": {
-      "saturated": 730,
-      "high": 1826,
-      "medium": 120,
-      "low": 707
-    },
-    "indexCodes": 3383,
-    "explain": "Mã HS 8 số \"Loại khác\" (residual): hàng thuộc nhóm cha nhưng không khớp mã con cụ thể. Corpus gồm tên sản phẩm ví dụ giúp ERP tra cứu và AI gợi ý đúng phạm vi.",
-    "pipeline": "tax.json (h6En qualifier) + loai-khac-index (sibling/oz-gold) → domain template (H6EN_DOMAINS) → gen-loai-khac-products-rule.mjs → loai-khac-products.jsonl",
+    "explain": "Mã HS 8 số \"Loại khác\": hàng thuộc nhóm cha nhưng không khớp dòng nào có tên. Kho chỉ gồm tên hàng thật đã khai trên tờ khai; mã chưa có thì để trống, không sinh ví dụ.",
     "showcase": [
       {
-        "hsCode": "84021219",
-        "h6En": "watertube boilers with a steam production not exceeding 45t per hour",
-        "productCount": 12,
-        "potential": "saturated",
-        "products": [
-          "Nồi hơi ống nước 1t/h đốt dầu DO áp suất 8 bar, nhà máy thực phẩm",
-          "Nồi hơi ống nước 1t/h đốt dầu FO áp suất 10 bar, nhà máy dệt nhuộm",
-          "Nồi hơi ống nước 1t/h đốt gas tự nhiên áp suất 12.7 bar, xưởng sản xuất",
-          "Nồi hơi ống nước 1t/h đốt gas LPG áp suất 13 bar, nhà máy gỗ"
-        ]
-      },
-      {
         "hsCode": "39269099",
-        "h6En": null,
-        "productCount": 12,
-        "potential": "saturated",
         "products": [
           "Vỏ ốp lưng điện thoại",
           "Vỏ ốp điện thoại",
-          "Ốp lưng điện thoại di động",
-          "Thùng nhựa HDPE 60L có nắp dùng thực phẩm"
+          "Ốp lưng điện thoại di động"
         ]
       },
       {
-        "hsCode": "87032290",
-        "h6En": "with only spark-ignition internal combustion piston engine, cylinder c",
-        "productCount": 10,
-        "potential": "saturated",
+        "hsCode": "84833090",
         "products": [
-          "Xe ô tô 5 chỗ sedan 1.5L xăng",
-          "Xe ô tô 5 chỗ hatchback 1.4L xăng turbo",
-          "Xe SUV 7 chỗ 1.5L xăng turbo",
-          "Xe MPV 7 chỗ 2.0L xăng"
+          "Bạc đồng 6 rãnh (bạc đồng nhỏ)",
+          "Bích đỡ trục khuấy",
+          "Gối đỡ bi"
+        ]
+      },
+      {
+        "hsCode": "32151190",
+        "products": [
+          "Hộp mực in phun",
+          "Mực in",
+          "Hộp mực in sơ đồ"
         ]
       }
     ]

@@ -635,38 +635,27 @@ Ai dùng:
 - **oz-wiki-plhq** — `tools/nhu-cau.mjs` kéo `ktcn2026` vào báo cáo điểm mù → việc trích bảng mã HS / hợp quy.
 - **hs-code-api** — workflow `demand-issue` hằng ngày cập nhật issue "Nhu cầu từ hàng thật (tự động)" (nhãn hiệu, từ điển, template).
 
-## 6. Tra sản phẩm ví dụ cho mã Loại khác
+## 6. Tra tên hàng thật của mã Loại khác
 
 ### `GET /api/products?hs=<code>`
 
-Khi user không chắc mã "Loại khác" có đúng không — show ví dụ thực tế.
+Trả tên hàng đã khai trên tờ khai cho mã "Loại khác". Mã chưa có thì `products` rỗng. Chi tiết: [`docs/api-products.md`](api-products.md).
 
 ```bash
-curl -H "Authorization: Bearer $TOKEN" \
-  "https://.../api/products?hs=84137090&limit=5"
+curl "https://.../api/products?hs=39269099&limit=5"
 ```
 
-**Response:**
 ```json
 {
   "found": true,
-  "hsCode": "84137090",
+  "hsCode": "39269099",
   "isLoaiKhac": true,
-  "productCount": 10,
-  "potential": "saturated",
-  "products": [
-    "Máy bơm ly tâm đầu gang 1HP",
-    "Bơm tưới tiêu trục đứng 2HP inox",
-    "Máy bơm nước giếng khoan 0.5HP",
-    "Bơm tuần hoàn nước nóng Grundfos UP20-14"
-  ]
+  "total": 3,
+  "products": ["Vỏ ốp lưng điện thoại", "Vỏ ốp điện thoại", "Ốp lưng điện thoại di động"]
 }
 ```
 
-**Batch:**
-```bash
-GET /api/products?hs=84137090,84136090,84138190
-```
+Nhiều mã: `GET /api/products?hs=39269099,84833090`
 
 ---
 
