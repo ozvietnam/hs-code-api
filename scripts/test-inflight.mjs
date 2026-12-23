@@ -87,6 +87,14 @@ try {
   try { server2.close(); } catch {}
 }
 
+// 6b. Dựng sẵn đường định danh hàng trước khi mở cổng: lượt của khách không phải chờ dựng chỉ mục
+{
+  const xong = await serverMod.lamNongTruongHop();
+  const t0 = Date.now();
+  await (await import('../lib/tri-thuc/cac-truong-hop.js')).default.lapCacTruongHop('giày thể thao nam đế cao su');
+  check('lamNongTruongHop() dựng xong; lượt định danh ngay sau đó dưới 2 giây', xong === true && Date.now() - t0 < 2000, { xong, ms: Date.now() - t0 });
+}
+
 // 7. OZV-505: Dockerfile cấu hình HEALTHCHECK nhanh (interval=10s, timeout=3s, start-period=10s, retries=2)
 const dockerfile = fs.readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
 check('OZV-505: Dockerfile HEALTHCHECK rút xuống interval=10s timeout=3s start-period=10s retries=2',
