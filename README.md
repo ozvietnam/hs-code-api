@@ -204,7 +204,7 @@ GEMINI_API_KEY=... npm run data:enrich-policies -- --batch=5 --concurrency=2
 npm run data:merge-legacy
 ```
 
-When `tax-enriched.json` contains entries keyed by HS, `/api/tax` returns those `warnings` with `enrichmentSource: "gemini"`. Until then the API uses heuristic regex (`enrichmentSource: "heuristic"`).
+When `tax-enriched.json` contains entries keyed by HS, `/api/tax` returns those `warnings` with `enrichmentSource: "ai"` (or `"manual"` once a person has verified the row). Until then the API uses heuristic regex (`enrichmentSource: "heuristic"`).
 
 ## Giấy phép
 

@@ -63,6 +63,7 @@ llmTier.callLLMJson = stub;
 
 const { buildEvidencePack } = require('../lib/evidence-pack.js');
 const dd = require('../lib/dispute-draft.js');
+const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const handler = require('../api/describe.js');
 
 const call = async ({ method = 'POST', body, headers = {} } = {}) => {
@@ -142,7 +143,7 @@ const girTrongKetQua = JSON.stringify({ d: o1.danYLapLuan, s: o1.soSanh, b: o1.b
 check('mọi nhãn GIR còn trong kết quả đều do lib/gir.js trả cho ca này (spy)', girTrongKetQua.every((g) => girKeys.has(gir.normalizeRuleKey(g))), girTrongKetQua);
 
 // ═══ 2. goiCanCu nguyên văn từ buildEvidencePack (dùng lại H1, không dựng lại) ═══
-check('goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack', JSON.stringify(o1.goiCanCu?.maKhai) === JSON.stringify(fullPack.goiCanCu[0]) && JSON.stringify(o1.goiCanCu?.maHaiQuan) === JSON.stringify(fullPack.goiCanCu[1]));
+check('goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack (đường dẫn tệp đổi thành tên nguồn)', JSON.stringify(o1.goiCanCu?.maKhai) === JSON.stringify(boNoiBo(fullPack.goiCanCu[0])) && JSON.stringify(o1.goiCanCu?.maHaiQuan) === JSON.stringify(boNoiBo(fullPack.goiCanCu[1])));
 check('ghi phiên bản gói căn cứ + biểu thuế + bộ soạn', o1.phienBanGoiCanCu === fullPack.phienBanGoiCanCu && 'phienBanBieuThue' in o1 && typeof o1.phienBanBoSoan === 'string');
 
 // ═══ 3. lyDoHaiQuan là DỮ LIỆU: không vào lời nhắc hệ thống, nằm trong khối có rào ═══

@@ -80,7 +80,6 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `missing[]`, `missingStructured[]` | Câu chữ thiếu dữ kiện, ô tờ khai thiếu | Bổ trợ cho `nextAction.questions`, không thay |
 | `ecus` | Mô tả khai ECUS cho mã 8 số đầu (không có khi `duKien` hay bị chặn) | Có `ecus` **không** có nghĩa là đã chốt |
 | `degraded`, `crossCheck.secondDegraded` | Lượt chạy thiếu AI (chỉ đường động cơ cũ) | Không bao giờ là mã chắc |
-| `engine.provider`, `engine.providers[]` | Nhà cung cấp AI của vòng cuối | Rơi khỏi `gemini` (minimax, deepseek, openrouter `:free`, gemini-free) thì đây là mô hình dự phòng. Hiện chưa có cờ riêng, chỉ có tên nhà cung cấp |
 | `engine.error`, `llmError` | Động cơ không chạy xong | Đi với RETRY / không có mã |
 
 ## 5. Trường do lớp vỏ `api/classify.js` gắn (không phải của động cơ)
@@ -91,7 +90,10 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `khoDapAn: true` | Trả từ kho đáp án đã duyệt (`HS_KHO_DAP_AN=on`, máy thật đang tắt) | — |
 | `engineVersion` | Mọi phản hồi có `results[]` | `dc:<commit>;dl:<dữ liệu>;st:<sổ tay>;rg:<ranh giới>`. Máy thật hiện ra `dc:khong-ro` vì container không có `SOURCE_COMMIT`. Lượt `cached` được gắn phiên bản **của lúc trả**, không phải của lúc tính |
 | `onDinh`, `onDinhCanCu` | Mọi phản hồi có `results[]` | `true` chỉ vì lấy từ đệm/kho, **không** có nghĩa là mã đúng hay đã chốt |
-| `attrs`, `usage`, `ms`, `phases` | Mọi lượt 200 | `usage` không bao giờ tới khách (Cổng bỏ) |
+| `attrs` | Mọi lượt 200 | Dữ kiện động cơ đã dùng |
+| `usage` | Khoá dịch vụ | Để tính phí và ghi mô hình đã chạy (`usage[].provider`, `usage[].model`). Không bao giờ tới khách (Cổng bỏ) |
+
+Số đo nội bộ (`ms`, `phases`, `llmModel`, `promptVersion`, `dossier.decisionLlmGoc`, `dossier.embedPool`, khối `engine` trừ `engine.error` khi động cơ hỏng, lời báo lỗi của nhà cung cấp AI) **không** gửi cho Cổng OZ và lượt công khai; chỉ khoá quản trị và khoá nội bộ (`HS_INTERNAL_CALLERS`) nhận, để đo. Đường dẫn tệp trong căn cứ được đổi thành tên nguồn. Một chỗ làm việc này cho cả bốn cổng gọi AI: `lib/dau-ra-khach.js`; bài kiểm `scripts/test-dau-ra-khach.mjs` đỏ khi có cổng nào rò lại.
 
 ### 5.1. Khối `ghepChuoi` (chỉ có khi cờ `HS_GHEP_CHUOI` bật và lượt gọi thuộc kênh chữ tự do của Cổng)
 

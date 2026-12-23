@@ -5,6 +5,7 @@ const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { withEvalHoldout, wantsEvalHoldout } = require('../lib/holdout');
 const { setCors, handleOptions } = require('../lib/cors');
 const { suggestCore, FALLBACK_PROMPT } = require('../lib/suggest-core');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { getCandidateEvidence } = require('../lib/suggest-candidates');
 const { callLLMJson } = require('../lib/llm-tier');
 const { buildEvidenceTrace } = require('../lib/suggest-evidence');
@@ -67,6 +68,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthOrPublicLlm(req, res)) return;
+  locDauRaKhach(req, res);
   // Khoá dịch vụ (Cổng OZ, ERP) = dữ liệu khách (#237 J1): mọi lượt LLM bên trong không qua tầng miễn phí.
   const run = wantsEvalHoldout(req) ? (fn) => withEvalHoldout(fn) : (fn) => fn(); // bench chống rò: bỏ tập giữ riêng
   // OZV-754: thông tin hàng (tên hàng, mô tả, thông số) không còn riêng tư khi QT bật HS_KHACH_MO_CHUOI_AI — đủ chuỗi dự phòng.
