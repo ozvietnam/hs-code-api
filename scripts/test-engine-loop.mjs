@@ -139,6 +139,13 @@ check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_
 r = await run(KNIFE, [R1_KNIFE, { decision: 'CHOT', hs: '82019000', confidence: 85, reason: 'x', basis: [{ stream: 'SAN_PHAM', claim: 'hái cau', evidence: '用于摘取槟榔' }], conditions: [{ fact: 'Hàng KHÔNG phải kéo cắt cành có vòng xỏ ngón tay', status: 'UNKNOWN', evidence: '' }, { fact: 'Vận hành bằng tay, không có động cơ', status: 'UNKNOWN', evidence: '' }, { fact: 'Chiều dài cán', status: 'UNKNOWN', evidence: '' }], alternatives: [], questions: [] }]);
 check('điều kiện phủ định không thành câu hỏi; điều kiện khẳng định (kể cả có chữ "không" bên trong) thì có', r.missing.some((m) => /Chiều dài cán/.test(m)) && r.missing.some((m) => /Vận hành bằng tay/.test(m)) && !r.missing.some((m) => /KHÔNG phải kéo/.test(m)), JSON.stringify(r.missing));
 
+// Tờ khai cũ của món hàng khác không được lọt ra ngoài (máy thật 23/12/2026: "Quặng sắt" bị gợi ý 84099139 "Bộ hơi động cơ xe máy", kèm lý do soát và mười mã lạc).
+{
+  const QUANG = { decision: 'CHOT', hs: '26011190', confidence: 90, reason: 'quặng sắt chưa nung kết', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, { stream: 'CHU_GIAI', claim: 'nhóm 26.01', ref: '2601' }], conditions: [], alternatives: [], questions: [] };
+  const kq = await run({ tenHang: 'Quặng sắt chưa nung kết' }, [{ product: { nameVi: 'quặng sắt', nameEn: 'iron ore', nameZh: '', purpose: 'luyện gang', mechanism: 'không áp dụng', material: 'quặng', form: 'nguyên liệu', evidence: {} }, hypotheses: [{ chapter: '26', heading4: '2601', subheading6: '260111', why: 'quặng sắt', confidence: 90 }], verify: { searchVi: ['quặng sắt'], codes8: ['26011190'], micQuery: null, unknowns: [] } }, QUANG, QUANG, QUANG]);
+  const pa = (kq.dossier?.declarationOptions || []).map((o) => o.hs);
+  check('tờ khai cũ của món hàng khác không ra phương án, lý do soát, precedentCodes', kq.results[0]?.hs === '26011190' && pa[0] === '26011190' && !pa.some((h) => !h.startsWith('26')) && !(kq.review?.reasons || []).some((x) => /Tiền lệ Oz/.test(x)) && !kq.candidates.precedentCodes.some((x) => !x.hs.startsWith('26')), JSON.stringify([kq.results[0]?.hs, pa, kq.review, kq.candidates.precedentCodes]));
+}
 // 6a. Tiền lệ Oz khớp cao nhưng khác nhóm → cờ xem lại (không chặn, không đổi mã)
 const ozMod = require('../lib/oz-precedent-search');
 const origOz = ozMod.searchOzByKeyword;
