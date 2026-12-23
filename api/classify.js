@@ -27,6 +27,7 @@ const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
 const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
 const { hoiTruocBangGhepChuoi, boCauDaHoi } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
 const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
@@ -132,6 +133,7 @@ async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed — dùng POST' });
   }
+  locDauRaKhach(req, res); // d2 (#3233): khách không nhận số đo và tên mô hình; bọc TRƯỚC lớp gọn/phiên bản bên dưới
   // POST /api/declaration-check (rewrite → ?mode=check, #338): soát tờ khai. KÍN — chỉ khoá dịch vụ / HS_API_TOKEN,
   // KHÔNG theo chế độ mở công khai của classify (dữ liệu tờ khai của khách).
   if (String(req.query?.mode || '') === 'check') return declarationCheck(req, res);

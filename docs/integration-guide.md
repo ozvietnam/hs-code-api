@@ -240,7 +240,7 @@ báo lấy từ `error`).
   diemYeu[], banNhap: { tieuDe, noiDung, choTrong[] }, hoSoKemTheo[], mucKho: "THONG_THUONG"|"KHO"|"RAT_KHO",
   goiYChuyenGia: { nen, lyDo[] }, trichDanBiLoai[], canhBao[],
   rutGonChoLlm: { kichThuocGoc, kichThuocGuiLlm, tran, soPhanTuDaLuoc, cach[] },
-  phienBanBoSoan, phienBanGoiCanCu, phienBanBieuThue, dongCo: { provider, model }, disclaimer, usage? }
+  phienBanBoSoan, phienBanGoiCanCu, phienBanBieuThue, dongCo: { provider, model } (chỉ khoá nội bộ thấy), disclaimer, usage? }
 ```
 
 `NguonTrichDan` = `{ backend: "hs-code-api", duongDan, phienBan, maThamChieu, … }` — luôn trỏ một phần tử của `goiCanCu`
