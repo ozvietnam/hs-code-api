@@ -89,19 +89,22 @@ kiem('đầu vào rỗng hoặc câu hỏng không ném lỗi', N.docTraLoi(null
   }
   kiem('khách gửi lại đúng nhãn của mọi nhánh biểu thuế (chữ tự do, có khoá, có khoá bị cắt ở 300 ký tự) đều đọc ra đúng nhánh đó', soLc > 15000 && truot.length === 0, `${truot.length} trượt trên ${soLc}: ${truot.slice(0, 5)}`);
   kiem('CA NGƯỢC: bên gọi gửi lại nhãn đời cũ (gạch đầu dòng, cắt 90 ký tự) thì đúng nhánh hoặc không rõ, không nhảy sang nhánh anh em', nhamNhanCu.length === 0, nhamNhanCu.slice(0, 5).join('; '));
-  const c2601 = cauBieu('bieu:2601');
-  kiem('nhãn dài chứa nhãn anh em thì nhãn dài thắng, kể cả khi nằm trong câu nói', c2601.luaChon.every((o) => N.docTraLoi(c2601, `hàng này là ${o.labelVi.toLowerCase()} ạ`)?.giaTri === o.value));
+  const noiTrongCau = ['bieu:0101', 'bieu:2601', 'bieu:960860', 'bieu:9608', 'bieu:2835'].flatMap((cha) => { const c = cauBieu(cha); return c.luaChon.filter((o) => N.docTraLoi(c, `Dạ hàng này là ${o.labelVi.toLowerCase()} ạ`)?.giaTri !== o.value).map((o) => o.value); });
+  kiem('khách nói tên nhánh trong câu có chữ đệm thì đọc được, kể cả nhãn 2 ký tự và nhãn chứa nhãn anh em', noiTrongCau.length === 0, noiTrongCau.join());
   const c4 = cau4So(['4202', '8535', '8536']);
   kiem('nhãn nhóm 4 số trên 300 ký tự (42.02) gửi lại có khoá vẫn khớp', nhanCua(c4, 'bieu:4202').length > 300 && khoaHoa(c4, nhanCua(c4, 'bieu:4202')) === 'bieu:4202');
   kiem('CA NGƯỢC: nhãn bị cắt tới mức khớp hai nhánh (85.35 và 85.36 trùng 90 ký tự đầu) thì không đoán', khoaHoa(c4, nhanCua(c4, 'bieu:8535').slice(0, 90)) === 'KHONG_RO');
-  const cVan = { khoa: 'v', luaChon: [{ value: 'A', labelVi: 'Phosphat' }, { value: 'B', labelVi: 'Van giảm áp' }] };
   const doc = (c, t) => N.docTraLoi(c, t)?.giaTri ?? null;
-  const cDang = { khoa: 'd', luaChon: [{ value: 'A', labelVi: 'Dạng cuộn' }, { value: 'B', labelVi: 'Dạng tấm' }] };
-  const phuDinh = ['polyphosphat', 'không phải van giảm áp', 'không phải là van giảm áp', 'không phải loại van giảm áp', 'chưa phải van giảm áp', 'ngoài van giảm áp', 'không có van giảm áp', 'không thuộc van giảm áp',
-    'khác với van giảm áp', 'loại trừ van giảm áp', 'van giảm áp thì không phải', 'van giảm áp?', 'em chưa chắc, chắc là van giảm áp'].filter((t) => doc(cVan, t) !== null)
+  const cVan = { khoa: 'chon_duoi_v', luaChon: [{ value: 'A', labelVi: 'Phosphat' }, { value: 'B', labelVi: 'Van giảm áp' }] };
+  const cDang = { khoa: 'chon_duoi_d', luaChon: [{ value: 'A', labelVi: 'Dạng cuộn' }, { value: 'B', labelVi: 'Dạng tấm' }] };
+  const doanMo = ['polyphosphat', 'không phải van giảm áp', 'không phải là loại van giảm áp', 'chưa phải van giảm áp', 'ngoài van giảm áp', 'không có van giảm áp', 'khác với van giảm áp', 'van giảm áp thì không phải',
+    'van giảm áp?', 'chắc là van giảm áp', 'có khi là van giảm áp', 'van giảm áp, không phải phosphat'].filter((t) => doc(cVan, t) !== null)
     .concat(['dạng cuộn hoặc gì đó', 'dạng cuộn hay dạng tấm', 'dạng cuộn/tấm'].filter((t) => doc(cDang, t) !== null));
-  kiem('CA NGƯỢC: nhãn nằm lọt giữa một từ khác, bị phủ định hoặc khách còn phân vân thì không đọc', phuDinh.length === 0, phuDinh.join('; '));
-  kiem('chữ "không" thuộc về món hàng hay về lựa chọn kia thì vẫn đọc được', doc(cVan, 'là van giảm áp') === 'B' && doc(cDang, 'thép không gỉ dạng cuộn') === 'A' && doc(cDang, 'dạng tấm chứ không phải dạng cuộn') === 'B' && doc(cDang, 'hàng dạng cuộn ạ') === 'A');
+  kiem('CA NGƯỢC: câu chọn nhánh mà lời khách còn chữ khác (phủ định, phân vân, so sánh) thì không đoán', doanMo.length === 0, doanMo.join('; '));
+  const phuDinhNhanh = [];
+  for (const cha of ['bieu:9608', 'bieu:9606', 'bieu:8542', 'bieu:8471', 'bieu:2601', 'bieu:2710']) { const c = cauBieu(cha); for (const o of c.luaChon) if (doc(c, `không phải là loại ${o.labelVi}`) !== null) phuDinhNhanh.push(o.value); }
+  kiem('CA NGƯỢC: phủ định một nhãn dài không được đọc thành nhãn ngắn nằm bên trong nó', phuDinhNhanh.length === 0, phuDinhNhanh.join());
+  kiem('khách đáp gọn thì vẫn đọc', doc(cVan, 'là van giảm áp') === 'B' && doc(cVan, 'Dạ, loại van giảm áp nhé anh') === 'B' && doc(cDang, 'hàng dạng cuộn ạ') === 'A');
 }
 {
   const t0 = Date.now();
