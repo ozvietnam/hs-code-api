@@ -485,7 +485,13 @@ for (const tc of cases) {
   check('bo-duoi-lac loa bluetooth không còn lưu huỳnh, gỗ, sợi', !/25|44|56|58|73/.test(chuongCua('loa bluetooth')) && /85/.test(chuongCua('loa bluetooth')), chuongCua('loa bluetooth'), chuongCua('loa bluetooth'));
   const gia = (ds) => boDuoiLac(ds.map(([hsCode, score, them]) => ({ hsCode, score, ...them }))).results.map((c) => c.hsCode.slice(0, 2)).join();
   check('bo-duoi-lac máy chưa chắc thì giữ rộng', gia([['39249090', 300], ['73239310', 120], ['25030000', 53]]) === '39,73', 'chỉ bỏ dòng dưới 80', gia([['39249090', 300], ['73239310', 120], ['25030000', 53]]));
-  check('bo-duoi-lac máy đã chắc thì chỉ giữ từ nửa điểm và dòng cùng chương', gia([['64041190', 441], ['64032000', 90], ['85232983', 179], ['42022100', 230]]) === '64,64,42', 'bỏ 8523', gia([['64041190', 441], ['64032000', 90], ['85232983', 179], ['42022100', 230]]));
+const dauDS = [['64041190', 441], ['64032000', 260], ['64029990', 250], ['64011000', 245], ['64061090', 240], ['64052000', 239], ['64041910', 238], ['64035990', 237], ['64039990', 236], ['64019200', 235]];
+  check('bo-duoi-lac máy đã chắc thì đuôi sau mười dòng chỉ giữ từ nửa điểm, dòng cùng chương, cùng nhóm với mười dòng đầu', gia([...dauDS, ['42022100', 230], ['85232983', 179], ['64062010', 90]]) === [...dauDS.map(() => '64'), '42', '64'].join(), 'bỏ 8523', gia([...dauDS, ['42022100', 230], ['85232983', 179], ['64062010', 90]]));
+  for (const [q, dung] of [['Thạch rau câu vị đào U', '2106'], ['Bộ hãm điện (brake) cẩu điện 2 tấn', '8431'], ['găng tay bảo hộ nitrile', '4015'], ['Thuốc kê đơn SIVKORT Sterile Suspension Injection', '3004']]) {
+    const con = [...new Set(boDuoiLac(timTheoHoSo(q, { gioiHan: 20 })).results.map((c) => c.hsCode.slice(0, 4)))];
+    check(`bo-duoi-lac dòng đầu sai mà điểm cao: "${q}" vẫn còn nhóm ${dung}`, con.includes(dung), dung, con.join());
+  }
+  check('câu lẫn số hiệu nhóm và chữ Trung không bị báo thiếu tên tiếng Trung', !/tiếng Trung/.test(filterLowConfidence([], '8504 静止式变流器').suggestionVi), 'lời gợi ý chung', filterLowConfidence([], '8504 静止式变流器').suggestionVi);
   check('bo-duoi-lac không bỏ tiền lệ khai, từ điển tên thương mại, bảng quyết định', gia([['64041190', 441], ['85232983', 60, { aliasMatch: {} }], ['39249090', 60, { tradeMatch: {} }], ['73239310', 60, { decision: {} }]]) === '64,85,39,73', 'giữ đủ', 'mất dòng có căn cứ');
   const han = filterLowConfidence(timTheoHoSo('电水壶', { gioiHan: 20 }), '电水壶');
   check('tim tieng Trung khong ra thi chi cach tim lai', han.lowConfidence && /tiếng Việt/.test(han.suggestionVi) && !/tiếng Trung/.test(filterLowConfidence([], 'xyz').suggestionVi), han.suggestionVi, JSON.stringify(han).slice(0, 200));

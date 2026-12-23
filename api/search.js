@@ -225,14 +225,12 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(gon ? mapSearchPayloadGon(lowPayload) : lowPayload);
   }
   const tatLocDuoiNhieu = req.query.tatLocDuoiNhieu === '1' || req.query.tatLocDuoiNhieu === 'true';
+  // Bỏ Chương 98 trước, kẻo điểm của dòng sắp bị bỏ lại quyết định dòng nào là đuôi.
+  const ch98 = filterChapter98(lowConf.results, { query: q, include: giuChuong98 });
   const tailFiltered = tatLocDuoiNhieu
-    ? { results: lowConf.results, removed: 0 }
-    : boDuoiLac(lowConf.results, { tradeMatches: rawCandidates.tradeTermMatches || [] });
-  const ch98 = filterChapter98(tailFiltered.results, {
-    query: q,
-    include: giuChuong98,
-  });
-  const candidates = ch98.items;
+    ? { results: ch98.items, removed: 0 }
+    : boDuoiLac(ch98.items, { tradeMatches: rawCandidates.tradeTermMatches || [] });
+  const candidates = tailFiltered.results;
   appendAccess({
     route: '/api/search',
     ms: Date.now() - started,
