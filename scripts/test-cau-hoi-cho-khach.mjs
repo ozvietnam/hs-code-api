@@ -37,6 +37,15 @@ for (const [vao, mau] of [['Máy điện ảnh phóng to thu nhỏ thuộc nhóm
   ca(`quét ${tong} câu sổ tay: ${truoc} câu dẫn số nhóm, chú giải, sau khi lược còn ${con.length}`, truoc > 1500 && con.length <= 20, con.slice(0, 5));
   const t0 = Date.now(); for (const x of ['thuộc nhóm 84.15, ', '(nhóm 84.15 ', 'Chú giải 1 ', 'của nhóm 40.01 với ']) chuKhach(x.repeat(40000)); ca('chuỗi lặp 40.000 lần dưới 2 giây mỗi mẫu', Date.now() - t0 < 8000, Date.now() - t0);
 }
+{
+  // Dấu chú thích của biểu thuế không ra khách: "Súp lơ (1) và súp lơ xanh", "Để nhân giống (SEN), trừ gà chọi". Trước đây 298 lựa chọn và 1.097 tên dòng còn dính.
+  const T = require('../lib/hs-tree.js'); const { cauChonCon } = require('../lib/so-tay-cau-hoi.js'); const RE = /\((?:SEN|\*+|\d)\)/iu; const dinh = []; let lua = 0;
+  const di = (id) => { const n = T.nodeOf(id); if (!n) return; if (/^\d{4,7}$/.test(String(id)) && n.children?.length > 1) for (const o of cauChonCon(id)?.options || []) { lua += 1; if (RE.test(o)) dinh.push(o); } (n.children || []).forEach(di); };
+  for (let c = 1; c <= 97; c += 1) di(String(c).padStart(2, '0'));
+  for (const ma of T.tree().codes) { const o = chuKhach(`Hàng có phải là "${String(T.nodeOf(ma)?.tenVi || '').replace(/^[-\s–]+/, '')}" không?`); if (RE.test(o)) dinh.push(o); }
+  ca(`dấu chú thích của biểu thuế không ra khách (${lua} lựa chọn, ${T.tree().codes.length} tên dòng)`, lua > 15000 && !dinh.length, dinh.slice(0, 5));
+  ca('đánh số các ý "(1) … (2) …" và chú giải "1(b)" thì giữ', /\(1\) dao, \(2\) kéo/.test(chuKhach('Bộ gồm (1) dao, (2) kéo')));
+}
 ca('CA NGƯỢC: cổng lạ hoặc khuôn câu lạ → giữ nguyên câu cũ',
   cauHoiChoKhach(ch('CONG_LA', 'Câu lạ?')) === 'Câu lạ?' && cauHoiChoKhach(ch('SO_TAY_LOAI_TRU', 'Khuôn khác?')) === 'Khuôn khác?');
 
