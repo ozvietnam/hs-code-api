@@ -35,6 +35,11 @@ check('có ECUS, dossier 3 thứ tiếng', r.ecus && r.dossier.product.nameEn ==
   const HOI = { decision: 'HOI', hs: '640411', confidence: 88, reason: 'chưa rõ đế có gắn đinh không', basis: [], conditions: [], alternatives: [{ hs: '64041190', whyNot: '' }], questions: [{ question: 'Đế giày có gắn đinh không?', fact: 'đế gắn đinh' }] };
   const g = await run({ tenHang: 'Giày chạy bộ nam', chatLieu: 'mũ vải lưới polyester, đế ngoài cao su', congDung: 'chạy bộ, đi hàng ngày' }, [R1_GIAY, HOI, HOI, HOI]);
   check('giày có mũ vải lưới polyester không bị thông báo về vải lưới kéo sang nhóm 59.03', (g.results || []).length > 0 && g.results.every((x) => x.hs.startsWith('64')), JSON.stringify([(g.results || []).map((x) => x.hs), g.status]));
+  // Ca thuận: thông báo TB-TCHQ về đúng loại hàng đó vẫn chốt được, kể cả khi AI đang đứng ở nhóm khác.
+  const R1_CPU = { product: { nameVi: 'Bộ vi xử lý trung tâm máy tính', nameEn: 'computer central processing unit', purpose: '', material: '' }, hypotheses: [{ heading4: '8473', subheading6: '847330', confidence: 80, why: 'bộ phận máy tính' }], verify: { headings: ['8473'], codes8: ['84733010', '84733090'], unknowns: [] } };
+  const HOI2 = { decision: 'HOI', hs: '847330', confidence: 80, reason: 'chưa rõ dạng tấm mạch', basis: [], conditions: [], alternatives: [{ hs: '84733010', whyNot: '' }], questions: [{ question: 'Hàng có phải tấm mạch in đã lắp ráp không?', fact: 'tấm mạch' }] };
+  const m = await run({ tenHang: 'Bộ vi xử lý trung tâm máy tính' }, [R1_CPU, HOI2, HOI2, HOI2]);
+  check('ca thuận: thông báo cùng loại hàng (vi xử lý) vẫn chốt 85423100', m.results?.[0]?.hs === '85423100' && m.status === 'REVIEW', JSON.stringify([(m.results || []).map((x) => x.hs), m.status]));
 }
 
 // 0b. Đo ms từng pha (backlog 09 bước 0): phases có r1Ms/gatherMs/llmMs hợp lệ, tổng khớp engine.ms.
