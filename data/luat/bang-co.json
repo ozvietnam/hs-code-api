@@ -1096,7 +1096,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "mac-agy",
-      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5).",
+      "mucDich": "Gói vòng 2 không nói thiếu, không nói sai với AI: giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5); bỏ khối chính sách luôn ghi 'không có yêu cầu quản lý bắt buộc' (#3229).",
       "chungCu": {
         "tep": "lib/so-tay-gates.js",
         "doan": "String(process.env.HS_SO_TAY_GIU_LOAI_TRU || 'off')"
