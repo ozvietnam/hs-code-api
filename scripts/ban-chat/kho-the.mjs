@@ -1,0 +1,48 @@
+// scripts/ban-chat/kho-the.mjs — đọc tệp cho bộ dựng thẻ bản chất: sổ tay, tên nhóm (kho biểu), thông báo (kho tiền lệ).
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { GOC } from "../lib-luat.mjs";
+
+const require = createRequire(import.meta.url);
+const { dungThe } = require("../../lib/ban-chat/the-ban-chat.js");
+
+const RE_TEP_NHOM = /^\d{4}\.json$/;
+const THU_MUC = path.join(GOC, "data", "so-tay");
+const docJsonl = (tep) => fs.readFileSync(path.join(GOC, tep), "utf8").split("\n").filter((x) => x.trim()).map((l) => JSON.parse(l));
+
+let _ten = null; let _tb = null; let _xn = null;
+// Lời người soát xác nhận "nhóm không dùng nét này" (data/ban-chat/ghi-de-tay.json, hiện rỗng).
+export function xacNhanKhongDung() {
+  if (!_xn) _xn = JSON.parse(fs.readFileSync(path.join(GOC, "data/ban-chat/ghi-de-tay.json"), "utf8")).xacNhanKhongDung || {};
+  return _xn;
+}
+function tenNhom() {
+  if (_ten) return _ten;
+  _ten = new Map();
+  for (const n of docJsonl("data/luat-goc/bieu.jsonl")) {
+    const m = /^bieu:(\d{4})$/.exec(n.id);
+    if (m && n.loai === "TEN" && n.lop === "LUAT") _ten.set(m[1], { idNut: n.id, nguyenVan: n.nguyenVan });
+  }
+  return _ten;
+}
+function thongBao() {
+  if (_tb) return _tb;
+  _tb = new Map();
+  for (const t of docJsonl("data/luat-goc/thong-bao.jsonl")) {
+    const ma = String(t.maLucBanHanh || "").replace(/\D/g, "");
+    if (ma.length < 4 || !t.ngay) continue;
+    const nhom = ma.slice(0, 4);
+    if (!_tb.has(nhom)) _tb.set(nhom, []);
+    _tb.get(nhom).push({ so: t.so, ngay: t.ngay, ma });
+  }
+  return _tb;
+}
+
+export const cacNhom = () => fs.readdirSync(THU_MUC).filter((t) => RE_TEP_NHOM.test(t)).sort().map((t) => t.slice(0, 4));
+
+export function dungTheChoNhom(nhom) {
+  const tep = path.join(THU_MUC, `${nhom}.json`);
+  if (!fs.existsSync(tep)) return null;
+  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null, xacNhanKhongDung: xacNhanKhongDung()[nhom] || {} });
+}
