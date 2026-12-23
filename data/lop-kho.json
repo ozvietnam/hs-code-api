@@ -294,7 +294,7 @@
       "duongDan": "data/hs-context.json",
       "lop": "BO_TRO",
       "aiDoc": ["lib/hs-breadcrumb.js", "lib/nguon-loai.js"],
-      "moTa": "Ngữ cảnh rút gọn cây HS từ loai-khac-index.json (chưa chứng minh từng mục có trích nguyên văn luật — xếp BO_TRO)."
+      "moTa": "Câu phân biệt do AI viết cho dòng Loại khác (chưa chứng minh từng mục có trích nguyên văn luật — xếp BO_TRO)."
     },
     {
       "duongDan": "data/hs-declaration-mine-queue.json",
@@ -361,18 +361,6 @@
       "lop": "KY_THUAT",
       "aiDoc": ["api/dataset.js"],
       "moTa": "Nhật ký văn bản thiếu trạng thái hiệu lực phục vụ thống kê dataset."
-    },
-    {
-      "duongDan": "data/loai-khac-enriched.json",
-      "lop": "BO_TRO",
-      "aiDoc": ["lib/nguon-loai.js"],
-      "moTa": "Ví dụ minh họa làm giàu cho các dòng Loại khác theo Chương."
-    },
-    {
-      "duongDan": "data/loai-khac-index.json",
-      "lop": "BO_TRO",
-      "aiDoc": ["lib/hs-tree-sources.js", "lib/loai-khac-classifier.js", "lib/nguon-loai.js"],
-      "moTa": "Chỉ mục dòng residual — xếp BO_TRO trừ khi chứng minh từng mục có trích nguyên văn."
     },
     {
       "duongDan": "data/loai-khac-products.jsonl",

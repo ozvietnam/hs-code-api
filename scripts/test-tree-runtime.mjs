@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Runtime đọc cây HS mới (#236 bước 1): tree-metadata (tax-mapper, kg_chapter, build-static), hs-breadcrumb
- * (search, tax-lookup, declaration-options), loai-khac-classifier. Giữ trường cũ, giá trị đúng theo chữ số của mã.
+ * (search, tax-lookup, declaration-options). Giữ trường cũ, giá trị đúng theo chữ số của mã.
  */
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
@@ -9,7 +9,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { getTreeMeta, buildChapterTree, buildChapterMeta } = require('../lib/tree-metadata.js');
 const { breadcrumbOf, contextOf } = require('../lib/hs-breadcrumb.js');
-const { reasonLoaiKhac, namedSiblingLeaves } = require('../lib/loai-khac-classifier.js');
+const { namedSiblingLeaves } = require('../lib/hs-tree.js');
 const { taxData } = require('../lib/data.js');
 
 let pass = 0; let fail = 0;
@@ -56,16 +56,12 @@ const check = (name, cond, extra = '') => { if (cond) { pass += 1; console.log(`
   check('breadcrumb: mã có tên mô tả → không residual, vẫn có trail', n.isResidual === false && Boolean(n.trail));
 }
 
-// ── loai-khac-classifier ──
+// ── Anh em có tên của dòng "Loại khác" ──
 {
   const sibs = namedSiblingLeaves('85044090');
-  check('classifier: anh em có tên của 85044090 theo cây (lá dưới tiêu đề 8504401 + 3 dòng cùng cha), không có 85041000, không có LK trần 85044019', sibs.join() === '85044011,85044020,85044030,85044040', JSON.stringify(sibs));
-  check('classifier: anh em có tên của 85044019 chỉ là 85044011 (cùng tiêu đề 8504401)', namedSiblingLeaves('85044019').join() === '85044011', JSON.stringify(namedSiblingLeaves('85044019')));
-  const r = reasonLoaiKhac({ tenHang: 'Bộ nghịch lưu năng lượng mặt trời', chatLieu: 'nhôm', congDung: 'đổi điện DC sang AC' }, '85044090');
-  check('classifier: hai ứng viên LK trong 850440, kết quả có cha + cờ anhEmTheoCay', r.allCandidates === 2 && ['850440', '8504401'].includes(r.result.cha) && r.result.anhEmTheoCay === true, JSON.stringify({ n: r.allCandidates, cha: r.result.cha }));
-  const r2 = reasonLoaiKhac({ tenHang: 'Máy biến đổi đo lường 5 kVA 110 kV', chatLieu: 'thép', congDung: 'đo lường' }, '85042119');
-  check('classifier: 85042119 chỉ có một anh em 85042111 (theo cây), không lẫn 8504219x', r2.result.steps.map((s) => s.siblingHs).join() === '85042111', JSON.stringify(r2.result.steps.map((s) => s.siblingHs)));
-  check('classifier: không có mã → ok:false', reasonLoaiKhac({ tenHang: 'x' }, '99999999').ok === false);
+  check('anh em có tên của 85044090 theo cây (lá dưới tiêu đề 8504401 + 3 dòng cùng cha), không có 85041000, không có LK trần 85044019', sibs.join() === '85044011,85044020,85044030,85044040', JSON.stringify(sibs));
+  check('anh em có tên của 85044019 chỉ là 85044011 (cùng tiêu đề 8504401)', namedSiblingLeaves('85044019').join() === '85044011', JSON.stringify(namedSiblingLeaves('85044019')));
+  check('anh em có tên của 85042119 chỉ là 85042111 (theo cây), không lẫn 8504219x', namedSiblingLeaves('85042119').join() === '85042111', JSON.stringify(namedSiblingLeaves('85042119')));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
