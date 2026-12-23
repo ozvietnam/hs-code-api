@@ -134,13 +134,16 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
 }
 // Khách đã chọn một dòng khi trả lời câu hỏi của máy: mã cuối phải nằm dưới dòng đó (máy thật 23/12/2026: chọn "Chưa nung kết", máy trả 2601.12.90, tin cậy 95).
 {
-  const { cauChonPhanNhom } = require('../lib/so-tay-cau-hoi'); const { giuPhanNhomLuotTruoc, luaChonCuaKhach, traiLuaChon } = require('../lib/doc-tra-loi-bo-sung');
+  const { cauChonPhanNhom, cauChonCon } = require('../lib/so-tay-cau-hoi'); const { giuPhanNhomLuotTruoc, luaChonCuaKhach, traiLuaChon } = require('../lib/doc-tra-loi-bo-sung');
   const cau = cauChonPhanNhom('2601', { dau: '260111', khac: ['260112'] }); const khoa = `phanNhom6:${cau.nut}`;
   const luot = [{ status: 'NEED_FACTS', hs: '260112', questions: [{ khoa: `phan_nhom_${cau.nut}`, factKey: khoa, options: cau.options }] }];
   const doc = (facts, bs = [], ls = []) => luaChonCuaKhach({ facts }, bs, ls); const f = (key, valueVi) => ({ key, labelVi: cau.questionVi, valueVi });
+  const moiCau = (h, ma) => [{ questions: [h, ma.slice(0, 5), ma.slice(0, 6)].flatMap((id) => ['phanNhom6', 'chonDong8'].map((k) => ({ factKey: `${k}:${id}`, options: cauChonCon(id)?.options }))) }];
   for (const [ten, lc, ma, sang] of [
     ['chọn "Chưa nung kết", hai nhánh chia dòng giống nhau', doc([f(khoa, 'Chưa nung kết')]), '26011290', '26011190'],
-    ['trả lời bằng câu thường sau "Bổ sung"', doc([], ['Quặng chưa nung kết, là quặng magnetite'], luot), '26011290', '26011190'],
+    ['trả lời sau "Bổ sung" đúng bằng lựa chọn', doc([], ['Dạ chưa nung kết ạ.'], luot), '26011290', '26011190'],
+    ['trả lời hai câu trong một lượt', doc([], ['1. Hàm lượng sắt 62; 2. Chưa nung kết'], luot), '26011290', '26011190'],
+    ['chọn "Loại khác" và máy còn nhớ những dòng đã nêu', doc([f('chonDong8:260111', 'Loại khác (không thuộc các loại trên)')], [], moiCau('2601', '260111')), '26011110', '26011190'],
     ['chọn "Chưa nung kết", máy mới có mã 6 số', doc([f(khoa, 'Chưa nung kết')]), '260112', '260111'],
     ['trả lời "Không" cho một dòng, còn đúng một dòng', doc([f('laDong:26011110', 'Không')]), '26011110', '26011190'],
     ['trả lời "Không" cho một dòng, còn nhiều dòng', doc([f('laDong:64041120', 'Không')]), '64041120', '640411'],
@@ -149,6 +152,13 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     ['mã đúng dòng đã chọn', doc([f(khoa, 'Chưa nung kết')]), '26011110'], ['"Chưa rõ"', doc([f(khoa, 'Chưa rõ')]), '26011290'],
     ['mã ở nhóm khác', doc([f(khoa, 'Chưa nung kết')]), '72031000'], ['hai lần trả lời khác nhau', doc([f(khoa, 'Chưa nung kết'), f(khoa, 'Đã nung kết')]), '26011290'],
     ['"không phải đã nung kết" không phải là chọn "Đã nung kết"', doc([], ['không phải đã nung kết'], luot), '26011190'],
+    // Câu kể tự do có chữ của một lựa chọn mà không phải là chọn; khách nói lại ở lượt sau.
+    ...[['2918', '29181590', 'Muối natri của axit citric'], ['2918', '29181590', 'trinatri citrat, muối của axit citric'], ['2601', '26011190', 'Đã nung kết: không'], ['2601', '26011190', 'Đã nung kết thì không phải ạ'],
+      ['2601', '26011190', 'Đã nung kết hay chưa thì mình chưa biết'], ['7318', '73181590', 'Không phải vít đầu vuông, đai ốc'], ['7318', '73181590', 'Không phải: vít đầu vuông; đai ốc'], ['6815', '68151200', 'vải dệt thoi từ xơ carbon'],
+    ].map(([h, ma, loi]) => { const cq = moiCau(h, ma); return [`khách kể "${loi}"`, doc([], [loi], cq), ma]; }),
+    ['lượt sau khách nói lại', doc([], ['Đã nung kết', 'Xin lỗi tôi nhầm, hàng chưa nung kết'], [...luot, { questions: [] }]), '26011190'],
+    ['lượt sau khách kể khác, không nói "nhầm"', doc([], ['Đã nung kết', 'Quặng này chưa nung kết, magnetite'], [...luot, { questions: [] }]), '26011190'],
+    ['chọn qua facts rồi nói lại', doc([f(khoa, 'Đã nung kết')], ['Tôi nhầm, chưa nung kết'], luot), '26011190'],
     ['"Loại khác" mà không biết đã nêu những dòng nào', doc([f('chonDong8:260111', 'Loại khác (không thuộc các loại trên)')]), '26011110'],
   ]) check(`khách đã chọn dòng, im lặng khi ${ten}`, traiLuaChon(ma, lc) === null, JSON.stringify([lc, traiLuaChon(ma, lc)]));
   // Quét câu chọn phân nhóm của 150 nhóm rải đều: không báo oan mã đúng, mã đổi sang luôn nằm trong dòng khách chọn, và bước "giữ phân nhóm lượt trước"
