@@ -46,7 +46,7 @@ console.warn = () => {};
 
 const { classifyLoop, chot6SoMotDong8Bat } = require(join(ROOT, 'lib/engine-loop.js'));
 const hoi = require(join(ROOT, 'lib/hoi-theo-so-tay.js'));
-const { laCauHoiHeThong8So, kiemRanhGioiMotDong8 } = require(join(ROOT, 'lib/so-tay-cau-hoi.js'));
+const { laCauHoiHeThong8So, boDauNoiVeNhom, laDieuKienKhongHoiKhach, trungYCauDaCo, kiemRanhGioiMotDong8 } = require(join(ROOT, 'lib/so-tay-cau-hoi.js'));
 const kiemTruocChotMod = require(join(ROOT, 'lib/kiem-truoc-chot.js'));
 const { xuong6 } = require(join(ROOT, 'lib/do-thi/duong-do-thi.js'));
 const { taxData } = require(join(ROOT, 'lib/data.js'));
@@ -160,6 +160,41 @@ console.log('2. Kiểm laCauHoiHeThong8So (dương tính, âm tính bảo vệ, 
   const rLong = laCauHoiHeThong8So(longBad);
   const msLong = Number(process.hrtime.bigint() - t0) / 1e6;
   check(`ReDoS O(N) chuỗi 200.000 ký tự lặp < 200 ms (${msLong.toFixed(1)} ms)`, rLong === false && msLong < 200, { rLong, msLong });
+}
+
+// ── 2b. Điều kiện AI để ngỏ mà không được đem hỏi khách. Câu và lời khách lấy từ 50 lượt đo máy thật 23/12/2026. ──
+console.log('2b. Kiểm laDieuKienKhongHoiKhach');
+{
+  const BAN_CTP = 'Tấm bản in CTP bằng nhôm dạng phẳng, đã phủ lớp nhạy sáng, chưa phơi sáng, kích thước 1030 x 800 mm';
+  for (const [dk, khach, bo, vi] of [
+    ['Thuộc phần còn lại của phân nhóm 3212 sau khi loại các dòng chuyên biệt.', 'Thuốc màu từ kẽm ferrit', true, 'chuyện của biểu thuế'],
+    ['Hàng thuộc loại cụ thể “Từ đậu tương” của phân nhóm 1208.10.', 'Bột đậu nành', true, 'chuyện của biểu thuế'],
+    ['Hàng thuộc loại khác trong phân loại 4202.91.', 'Vỏ điện thoại', true, 'chuyện của biểu thuế'],
+    ['Hàng thuộc loại khác của nhóm 8708.29.', 'Nắp thùng xe bán tải', true, 'chuyện của biểu thuế'],
+    ['Loại hàng khớp chính xác dòng kính hiển vi soi nổi trong nhóm 9011.', 'Kính hiển vi soi nổi', true, 'chuyện của biểu thuế'],
+    ['Hàng được trình bày hoàn chỉnh, không tháo rời theo GIR 2(a).', 'Giàn phơi quần áo', true, 'chuyện của quy tắc'],
+    ['Hàng đã phủ lớp nhạy sáng và chưa phơi sáng.', BAN_CTP, true, 'khách đã nói'],
+    ['Hàng chưa phủ lớp nhạy sáng.', 'Tấm bản in CTP phủ lớp nhạy sáng', false, 'khách không nói "chưa"'],
+    ['Kích thước 1030 x 900 mm.', BAN_CTP, false, 'con số khác lời khách'],
+    ['Khối lượng máy không quá 20 kg.', 'Máy tăm nước có bình chứa và động cơ điện', false, 'dữ kiện thật còn thiếu'],
+    ['Hàng được trình bày riêng hay đã lắp sẵn vào một bếp hoàn chỉnh.', 'Mặt kính bếp ga cường lực', false, 'dữ kiện thật còn thiếu'],
+    ['Cao su trong thanh là loại xốp hay đặc', 'Thanh cao su lưu hóa', false, 'dữ kiện thật còn thiếu'],
+    ['', 'Vỏ điện thoại', true, 'rỗng'],
+  ]) check(`laDieuKienKhongHoiKhach: "${dk.slice(0, 60)}" → ${bo ? 'không hỏi' : 'vẫn hỏi'} (${vi})`, laDieuKienKhongHoiKhach(dk, khach) === bo);
+  for (const [dk, cau, trung] of [
+    ['Hàng được đóng gói để bán lẻ với khối lượng tịnh không quá 1kg.', 'Hàng được đóng gói riêng để bán lẻ hay đóng trong bao/thùng lớn? Khối lượng tịnh của từng đơn vị đóng gói là bao nhiêu?', true],
+    ['Hàng có đường viền ở cả hai đường biên.', 'Băng có đường viền dệt hoặc mép hoàn chỉnh ở cả hai cạnh không?', true],
+    ['Khối lượng máy không quá 20 kg.', 'Máy dùng điện áp bao nhiêu?', false],
+    ['Hàng không chứa cồn.', 'Hàng có được đóng trong bao bì kín khí để bán lẻ không?', false],
+  ]) check(`trungYCauDaCo: "${dk.slice(0, 50)}" ${trung ? 'trùng ý' : 'khác ý'}`, trungYCauDaCo(dk, ['Màu gì?', cau]) === trung);
+  for (const [dk, con] of [
+    ['Hàng thuộc nhóm 2601: hàm lượng mangan dưới 20 phần trăm tính theo trọng lượng khô.', 'hàm lượng mangan dưới 20 phần trăm tính theo trọng lượng khô.'],
+    ['Thuộc dòng residual 81089000 sau các dòng 81082000 và 81083000.', 'Thuộc dòng residual 81089000 sau các dòng 81082000 và 81083000.'],
+    ['Chất liệu: nhôm', 'Chất liệu: nhôm'],
+  ]) check(`boDauNoiVeNhom: "${dk.slice(0, 50)}"`, boDauNoiVeNhom(dk) === con, boDauNoiVeNhom(dk));
+  const t0 = Date.now(); boDauNoiVeNhom('nhóm 1 '.repeat(40000));
+  laDieuKienKhongHoiKhach('phân nhóm hàng '.repeat(40000), 'phủ lớp '.repeat(40000)); laDieuKienKhongHoiKhach('phủ lớp '.repeat(40000), 'phủ lớp '.repeat(40000));
+  check('laDieuKienKhongHoiKhach: chuỗi lặp 40.000 lần dưới 2 giây', Date.now() - t0 < 2000);
 }
 
 // ── 3. Tái hiện nguyên văn ca CUS #2791 + Chứng minh OFF == origin/main bằng SHA-256 ──
