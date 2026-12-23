@@ -17,15 +17,12 @@ const taxShared = loadJson(dataReadPath('tax.json'));
 assert('data.js taxData === loadJson(tax.json)', data.taxData === taxShared);
 assert('loadJson(tax.json) ổn định (cùng ===)', loadJson(dataReadPath('tax.json')) === taxShared);
 
-// explanatory-notes: data.js === bản dùng chung
-assert('data.js explanatoryNotesData === loadJson(explanatory-notes)', data.explanatoryNotesData === loadJson(dataReadPath('explanatory-notes.json'), {}));
-
 // chu-giai-heading: loadJson ổn định (classify/so-tay/notes-coverage/declaration-options cùng ô)
 const headShared = loadJson(dataReadPath('chu-giai-heading.json'), {});
 assert('loadJson(chu-giai-heading) ổn định (cùng ===)', loadJson(dataReadPath('chu-giai-heading.json'), {}) === headShared);
 
 // smoke: mọi module vừa sửa load được (bắt circular/require lỗi)
-for (const m of ['../lib/classify.js', '../lib/so-tay.js', '../lib/notes-coverage.js', '../lib/declaration-options.js', '../lib/explanatory-notes-index.js']) {
+for (const m of ['../lib/classify.js', '../lib/so-tay.js', '../lib/notes-coverage.js', '../lib/declaration-options.js']) {
   try { require(m); assert(`require ${m} OK`, true); } catch (e) { assert(`require ${m} OK`, false, e.message); }
 }
 

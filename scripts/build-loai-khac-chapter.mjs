@@ -5,7 +5,7 @@
  * Xây dựng chú giải sâu cho tất cả mã "Loại khác" trong một chương HS.
  * Kết hợp 3 lớp:
  *   1. Cấu trúc  — siblings cùng nhóm 6 số + chênh lệch thuế
- *   2. Chú giải  — chu-giai-chuong, chu-giai-heading, explanatory-notes
+ *   2. Chú giải  — chu-giai-chuong, chu-giai-heading
  *   3. AI tổng hợp — Gemini sinh exclusionNote + auditRisk
  *
  * Usage:
@@ -162,7 +162,7 @@ async function runPool(tasks, concurrency, fn) {
 // Build structural data for one "Loại khác" code
 // --------------------------------------------------------------------------
 
-function buildStructural(hs, tax, expNotes, chuongNotes, headingNotes) {
+function buildStructural(hs, tax, chuongNotes, headingNotes) {
   const rec = tax[hs];
   const chapter = hs.slice(0, 2);
   const heading4 = hs.slice(0, 4);
@@ -180,7 +180,6 @@ function buildStructural(hs, tax, expNotes, chuongNotes, headingNotes) {
       vn: s.vn,
       tt: s.tt || '0',
       mfn: s.mfn || s.tt || '0',
-      baoGom: expNotes[s.hs]?.noteVi || null,
     }));
 
   // Duty gap: max sibling duty - this code's duty
@@ -219,7 +218,6 @@ async function main() {
 
   // Load data
   const tax       = load(path.join(DATA, 'tax.json'));
-  const expNotes  = load(path.join(DATA, 'explanatory-notes.json'));
   const chuong    = load(path.join(DATA, 'chu-giai-chuong.json'));
   const heading   = load(path.join(DATA, 'chu-giai-heading.json'));
 
@@ -288,7 +286,7 @@ async function main() {
 
   await runPool(todo, CONCURRENCY, async (hs, taskIdx) => {
     // Build structural record
-    const struct = buildStructural(hs, tax, expNotes, chuong, heading);
+    const struct = buildStructural(hs, tax, chuong, heading);
 
     if (!opts.noAi) {
       try {

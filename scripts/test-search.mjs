@@ -451,5 +451,48 @@ for (const tc of cases) {
   );
 }
 
+// /api/search xếp lại theo hồ sơ chữ của nhóm (lib/tim-theo-ho-so.js)
+{
+  const { timTheoHoSo } = require('./lib/tim-theo-ho-so');
+  const { filterLowConfidence } = require('./lib/search-low-confidence');
+  const cu = (q) => searchCandidates(q, { topCandidates: 20 });
+  const nhomCua = (ds) => [...new Set(filterLowConfidence(ds).results.map((c) => c.hsCode.slice(0, 4)))];
+  const moi = (q) => nhomCua(timTheoHoSo(q, { gioiHan: 20 }));
+  for (const [q, dung, trong] of [['bép hàn', ['8468', '8515'], 2], ['sữa rửa mặt', ['3401'], 1], ['thực phẩm chức năng', ['2106'], 1], ['màng co PE', ['3920'], 2], ['bạt che', ['6306'], 3],
+    ['trạm sạc ô tô', ['8504'], 1], ['Thuốc không kê đơn', ['3004'], 1], ['máy tính xách tay', ['8471'], 1], ['ghế văn phòng', ['9401'], 1], ['giày thể thao', ['6404'], 1],
+    ['bàn nâng thủy lực', ['8428'], 1], ['bếp từ', ['8516'], 1], ['quạt điện', ['8414'], 1], ['đồng hồ đeo tay', ['9102'], 1]]) {
+    const n = moi(q);
+    check(`ho-so-chu ${q}`, dung.every((x) => n.indexOf(x) >= 0 && n.indexOf(x) < Math.max(trong, dung.length)), n.slice(0, 4).join(' '), `${n.slice(0, 6).join(' ')} (cần ${dung.join(', ')} trong ${trong} nhóm đầu)`);
+  }
+  const ma = (ds) => ds.map((c) => `${c.hsCode}:${c.score}`).join();
+  for (const q of ['hàng tốt giá rẻ', 'trạm sạc', 'giay the thao', '8509', '电磁阀', 'chạc ba ren sắt khí nén']) {
+    check(`ho-so-chu CA NGƯỢC ${q}`, ma(timTheoHoSo(q, { gioiHan: 20 })) === ma(cu(q)), 'giữ nguyên kết quả cũ', 'câu này không được xếp lại');
+  }
+  const lechLimit = ['đồng hồ đeo tay', 'kem đánh răng', 'dao nhà bếp', 'dầu thủy lực', 'đệm cao su'].filter((q) => {
+    const du = timTheoHoSo(q, { gioiHan: 20 }).map((c) => c.hsCode);
+    return [1, 3].some((n) => timTheoHoSo(q, { gioiHan: n }).map((c) => c.hsCode).join() !== du.slice(0, n).join());
+  });
+  check('ho-so-chu limit nhỏ không đổi thứ tự', lechLimit.length === 0, 'limit 1 và 3 trùng phần đầu của 20', lechLimit.join(', '));
+  check('ho-so-chu Chương 98 không chiếm chỗ khi limit nhỏ', !timTheoHoSo('đệm cao su', { gioiHan: 1 })[0].hsCode.startsWith('98')
+    && timTheoHoSo('đệm cao su', { gioiHan: 1, giuChuong98: true })[0].hsCode.startsWith('98'), 'đệm cao su ra mã thật; xin Chương 98 thì vẫn có', 'sai thứ tự Chương 98');
+  const thuoc = timTheoHoSo('Thuốc không kê đơn', { gioiHan: 20 });
+  check('ho-so-chu bảng quyết định của nhóm khác không theo sang', !thuoc.decisions && thuoc.every((c) => !c.decision), 'không còn câu hỏi về chip cho thuốc', JSON.stringify(thuoc.decisions || []).slice(0, 200));
+  check('ho-so-chu dòng đưa thêm có tên tiếng Trung', thuoc[0].source === 'ho-so-chu' && Boolean(thuoc[0].nameZh), String(thuoc[0].nameZh), JSON.stringify(thuoc[0]).slice(0, 200));
+  // Thông báo phân loại nửa THU không được nạp vào hồ sơ, nên là đề chưa từng thấy.
+  const { nuaCuaSo } = require('./lib/tri-thuc/chia-doi-tb-tchq');
+  const kho = require('./data/precedents.json');
+  const de = [];
+  for (const hs of Object.keys(kho).sort()) {
+    if (!/^\d{8}$/.test(hs) || !Array.isArray(kho[hs])) continue;
+    for (const p of kho[hs]) {
+      const ten = String(p.productName || '').split(/[;.—]| - /)[0].trim();
+      if (nuaCuaSo(p.tbTchqNumber) === 'THU' && ten.length > 5 && ten.length < 160 && !/SKIP/.test(ten)) de.push([ten, hs.slice(0, 4)]);
+    }
+  }
+  let truoc = 0; let sau = 0; let n = 0;
+  for (let i = 0; i < de.length; i += 5) { n += 1; if (nhomCua(cu(de[i][0]))[0] === de[i][1]) truoc += 1; if (moi(de[i][0])[0] === de[i][1]) sau += 1; }
+  check('ho-so-chu thông báo chưa từng nạp', sau >= n * 0.3 && sau >= truoc * 2, `nhóm đứng đầu đúng ${truoc} lên ${sau} trên ${n}`, `nhóm đứng đầu đúng ${truoc} lên ${sau} trên ${n}`);
+}
+
 console.log(`\n${passed}/${total} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

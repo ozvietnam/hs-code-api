@@ -43,7 +43,7 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 
 | `type` | Đi với | Trường kèm | Việc bên nhận làm |
 |---|---|---|---|
-| `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]` | Người khai xác nhận hoặc chọn trong `optionsHs` |
+| `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]`, `duDuKien` | Người khai xác nhận hoặc chọn trong `optionsHs`. `duDuKien: true`: không câu nào còn thiếu, mọi điều kiện của mã đã được chứng minh, không cờ xem lại; chỉ chờ xác nhận. `duDuKien: false`: còn điều chưa rõ, xem `missing[]`, `review.reasons`, `results[0].conditions`, nên hỏi thêm trước khi mời xác nhận. Vắng trường (bản lưu cũ, lượt thiếu AI): chưa biết, đừng hiểu là đủ |
 | `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?, factKey?, factKeyNguon?, ungVienPhanBiet?, tacDongThue?, uuTien?, batBuoc?, daTraLoi?}` (nghĩa các trường: mục 3.1), `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi** |
 | `HUMAN_REVIEW` | NEEDS_EXPERT; REVIEW khi `reasonCode=PRIMARY_EMPTY` (động cơ cũ) | `reasonCode`, `reasonVi`, `optionsHs?` | Chuyên viên xem, không tự chốt |
 | `RETRY` | NEEDS_EXPERT | `reasonCode=ENGINE_TIMEOUT`, `reasonVi`, `optionsHeadings?` | Gọi lại sau. Đây là trạng thái tạm thời |
@@ -109,6 +109,16 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 | `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
 
 Khối này **chỉ để giải thích và đo**. Nó không phải mã đã chốt và không đổi quy tắc "mã chắc" ở mục 1: bên nhận vẫn chỉ coi là chốt khi `status` là `RESOLVED_BY_TABLE`.
+
+### 5.2. Tách trường khai TT 39 khỏi câu hỏi chặn mã & vết tự trả lời dòng 8 số (#3221)
+
+Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Toàn bộ 3 cơ chế được gộp dưới một công tắc chế độ mặc định tắt `HS_CHE_DO_GIAM_HOI_THUA` (`on` bật cả 3; hoặc bật bậc thang từng phần ngăn bởi dấu phẩy):
+
+| Chế độ (`HS_CHE_DO_GIAM_HOI_THUA`) | Trường / hành vi | Bên nhận đọc thế nào |
+|---|---|---|
+| `loc-unknowns` | Lọc tất định `r1.verify.unknowns` trước `earlyExitHoi` khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI. | Không đổi cấu trúc JSON phản hồi. |
+| `tach-truong-khai` | Câu `TRUONG_KHAI` (`canCu: 'truong-khai-nhom'`, `batBuoc: false`) không đi vào `nextAction.questions[]` và không giữ `status: 'NEED_FACTS'`; vẫn giữ trong `missingStructured[]` và ghi bản tóm tắt ở `hoiTheoSoTay.truongKhaiThieu[]`. Khuôn bộ phận máy đã có sẵn ở tầng dữ liệu `data/heading-declaration-fields.json` (`#3261`). Khi `0` câu phân loại và `0` câu LLM chưa giải còn lại, `lib/engine-loop.js` kiểm đủ 6 cổng an toàn (`taxData` và `!coChan`, `soTay.outcome`, `!tienLeChacChanKhac`, `!biCamTrade`, `checkPolarity` và `checkSubheading`, `!kiemTruocChot`) rồi mới nâng lên `status: 'REVIEW'`, `nextAction.type: 'USER_CONFIRM'`, `missing: []`. | Vẫn coi `REVIEW` là `DE_XUAT` (mục 1), không coi là `MA_DA_CHOT`; đọc `missingStructured[]` / `hoiTheoSoTay.truongKhaiThieu[]` khi soạn tờ khai ECUS. |
+| `tu-tra-loi-dong8` | Khi máy tự trả lời câu `DONG_8` từ trích nguyên văn hồ sơ gốc đối chiếu điều kiện dòng biểu thuế và các nhánh máy cùng nhóm, lưu vết ở `soTay.chotDong.cauTuTraLoi[]` và `hoiTheoSoTay.cauTuTraLoi[]`: `{ khoa, dong, traLoi: 'Có' | 'Không', bangChung, nguon, trich }` (dòng 8 số dùng khoá `laDong:<ma>`, nút 7 số dùng `la_<ma>`). | Hiển thị kiểm toán căn cứ đã tự trả lời; không suy từ `tacDongThue.chenh = 0`. |
 
 ## 6. Bên tiêu thụ hiện đọc thế nào (06/12/2026)
 

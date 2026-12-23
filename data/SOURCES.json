@@ -122,9 +122,8 @@
       "builtBy": "lib/error-monitor.js"
     },
     "explanatory-notes.json": {
-      "kind": "MASTER",
-      "descriptionVi": "Chỉ mục 'bao gồm' TIẾNG VIỆT theo mã 8 số (8.203 mục) — nhập từ legacy/data/bao_gom_index.json của repo ozvietnam/hs-knowledge-api (URL trong scripts/import-legacy.mjs). Mỗi mục: noteVi + noteType='bao_gom' + level='national' + sourceFile='bao_gom_index.json'; 8.203/8.203 mục đúng khuôn này, KHÔNG có mục noteEn nào — nhãn cũ 'Chú giải chi tiết (EN)' là sai (đo 25/11/2026). Chạy lại builtBy cần mạng vì script fetch JSON từ raw.githubusercontent.com.",
-      "builtBy": "scripts/import-legacy.mjs"
+      "kind": "DERIVED",
+      "descriptionVi": "Một đoạn chữ 'bao gồm' tiếng Việt cho mỗi nhóm 4 số (815 nhóm), rút từ bao_gom_index.json của kho cũ; bản trước nhân đoạn này ra 8.203 mã 8 số. AI chưa kiểm: chỉ lib/tim-cgct.js dùng để xếp hạng nhóm ứng viên, không trả ra phản hồi (#3228)"
     },
     "feedback.jsonl": {
       "kind": "RUNTIME_LOG",
@@ -190,10 +189,6 @@
       "kind": "DERIVED",
       "descriptionVi": "Chỉ mục văn bản pháp luật trích từ cột chính sách của tax.json (108 mục, 70 đã verify tiêu đề)",
       "builtBy": "scripts/extract-legal-refs.mjs"
-    },
-    "legal-notes-enriched.json": {
-      "kind": "DERIVED",
-      "descriptionVi": "Chú giải pháp lý đã làm giàu — CHƯA GHI NHẬN — cần bổ sung nguồn gốc"
     },
     "loai-khac-enriched.json": {
       "kind": "DERIVED",

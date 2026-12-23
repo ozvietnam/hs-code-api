@@ -1024,6 +1024,105 @@
     "coMaUngVien": false,
     "cong": null
    }
+  },
+  {
+   "ten": "review-tach-truong-khai-va-tu-tra-loi-dong8",
+   "nguon": "sinh bằng động cơ loop (#3221, ca bép hàn MIG một chiều) với công tắc HS_CHE_DO_GIAM_HOI_THUA=on",
+   "phanHoi": {
+    "status": "REVIEW",
+    "trangThaiPhanLoai": "CAN_XAC_NHAN",
+    "nextAction": {
+     "type": "USER_CONFIRM",
+     "optionsHs": [
+      "85159090"
+     ]
+    },
+    "results": [
+     {
+      "hs": "85159090",
+      "hsLevel": 8,
+      "confidence": 85,
+      "source": "engine-loop",
+      "reason": "cần xác định dòng 8 số trong 851590 — chốt dòng 85159090 theo điều kiện số sổ tay ()"
+     }
+    ],
+    "review": {
+     "needed": true,
+     "reasons": [
+      "Tranh luận phân loại: cần xác định dòng 8 số trong 851590"
+     ]
+    },
+    "dossier": {
+     "decision": "DE_XUAT",
+     "product": {
+      "nameVi": "Bép hàn (đầu tiếp xúc dẫn dây hàn)"
+     }
+    },
+    "missing": [],
+    "missingStructured": [
+     {
+      "key": "modelNumber",
+      "labelVi": "Model",
+      "required": true,
+      "questionVi": "Model của hàng là gì? (mã sản phẩm)",
+      "heading": "8515"
+     }
+    ],
+    "soTay": {
+     "chotDong": {
+      "ketQua": "LOAI_KHAC",
+      "tu": null,
+      "den": "85159090",
+      "lyDo": "moi-anh-em-co-dieu-kien-va-deu-trai",
+      "cauTuTraLoi": [
+       {
+        "khoa": "la_8515902",
+        "dong": "8515902",
+        "traLoi": "Không",
+        "bangChung": "dùng cho máy hàn MIG một chiều",
+        "nguon": "tieuDe.8515902",
+        "trich": "8515902 Các bộ phận của máy và thiết bị để hàn các linh kiện trên tấm mạch in/tấm dây in"
+       },
+       {
+        "khoa": "laDong:85159010",
+        "dong": "85159010",
+        "traLoi": "Không",
+        "bangChung": "dùng cho máy hàn MIG một chiều",
+        "nguon": "tax.85159010",
+        "trich": "85159010 - - Của máy hàn hồ quang điện xoay chiều, kiểu biến thế"
+       },
+       {
+        "khoa": "laDong:85159021",
+        "dong": "85159021",
+        "traLoi": "Không",
+        "bangChung": "dùng cho máy hàn MIG một chiều",
+        "nguon": "tax.85159021",
+        "trich": "85159021 - - - Của máy hàn sóng"
+       }
+      ]
+     }
+    },
+    "canCuPhapLy": {
+     "trangThai": "CHUA_CHOT_CAN_XAC_NHAN"
+    },
+    "engine": {
+     "provider": "stub-r2",
+     "tier": "standard"
+    }
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "CHUA_CHOT_CAN_XAC_NHAN",
+    "hienThi": "DE_XUAT",
+    "hoiKhach": false,
+    "goiLai": false,
+    "coMaUngVien": true,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_XAC_NHAN",
+     "trangThaiCu": "XONG",
+     "trangThaiMoi": "XONG"
+    }
+   }
   }
  ]
 }
