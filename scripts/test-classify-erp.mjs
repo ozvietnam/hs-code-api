@@ -26,6 +26,7 @@ llmTier.callLLMJson = async (system, user) => {
   }
   if (system.includes('mã HS 4 số')) {
     if (/SSD|lưu trữ/.test(user)) return { json: { headings: ['8471', '8523'] }, provider: 'stub', model: 'stub' };
+    if (/quặng sắt/iu.test(user)) return { json: { headings: ['2601', '7201'] }, provider: 'stub', model: 'stub' };
     return { json: { headings: ['2202', '2201'] }, provider: 'stub', model: 'stub' };
   }
   return { json: girReply, provider: 'stub', model: 'stub' };
@@ -56,6 +57,17 @@ check('classify: mã "không có ga" xuống cuối, 2202.10.30 lên đầu', co
 check('classify: status NEEDS_EXPERT / FEATURE_CONFLICT', r1.status === 'NEEDS_EXPERT' && r1.nextAction?.reasonCode === 'FEATURE_CONFLICT', JSON.stringify({ s: r1.status, n: r1.nextAction }));
 check('classify: cảnh báo feature-polarity-conflict', (r1.antiPatternWarnings || []).some((w) => w.id === 'feature-polarity-conflict'));
 check('classify: xuất xứ MX, không áp C/O mẫu E', r1.originAssessment?.detectedOrigin === 'MX' && r1.originAssessment?.acftaApplicable === false, JSON.stringify(r1.originAssessment));
+
+// 1b. Dòng ngược lời khách (#3228): khách khẳng định thì chỉ báo, không đổi thứ tự; khách phủ định rõ mới đưa đúng mã đối ứng lên đầu.
+for (const [cau, vao, ra] of [
+  ['Quặng sắt đã nung kết', ['26011190', '72011000'], ['26011190', '72011000']],
+  ['Quặng sắt đã nung kết', ['26011190', '26011110'], ['26011190', '26011110']],
+  ['Quặng sắt chưa nung kết', ['26011290', '72011000'], ['26011190', '72011000', '26011290']],
+]) {
+  girReply = { results: vao.map((hs, i) => ({ hs, confidence: 90 - 50 * i, reason: 'Theo mô tả.', gir: null })), missing: [] };
+  const r = await classify({ tenHang: cau }); const ma = (r.results || []).map((x) => x.hs);
+  check(`classify: "${cau}" ra thứ tự ${ra.join(', ')} và có cảnh báo`, ma.join() === ra.join() && (r.antiPatternWarnings || []).some((w) => w.id === 'feature-polarity-conflict'), JSON.stringify([ma, r.status]));
+}
 
 // 2. Độ tin thấp → NEEDS_EXPERT / LOW_CONFIDENCE
 girReply = { results: [{ hs: '22021090', confidence: 20, reason: 'Không chắc.', gir: null }], missing: [] };

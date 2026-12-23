@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { lookupTradeTerms } = require(path.join(ROOT, 'lib', 'trade-synonyms.js'));
 const { searchCandidates, detectQueryMaterials, whenMaterialBoost, TRADE_WHEN_MATERIAL_BOOST } = require(path.join(ROOT, 'lib', 'search-utils.js'));
-const { filterTradeAnchoredTail } = require(path.join(ROOT, 'lib', 'search-low-confidence.js'));
+const { boDuoiLac } = require(path.join(ROOT, 'lib', 'search-low-confidence.js'));
 const { breadcrumbOf } = require(path.join(ROOT, 'lib', 'hs-breadcrumb.js'));
 const searchHandler = require(path.join(ROOT, 'api', 'search.js'));
 const cp = require(path.join(ROOT, 'lib', 'confusion-pairs.js'));
@@ -265,9 +265,9 @@ async function callSearch(query) {
       && whenMaterialBoost('chạc ba ren đồng khí nén', 'Bằng hợp kim đồng / đồng thau') === TRADE_WHEN_MATERIAL_BOOST,
   );
   check(
-    '4c. filterTradeAnchoredTail không cắt khi rỗng/thiếu tradeMatches, cắt đúng đuôi điểm thấp ngoài chương neo',
-    filterTradeAnchoredTail([{ hsCode: '03055400', score: 73 }], { tradeMatches: [] }).removed === 0
-      && filterTradeAnchoredTail(
+    '4c. boDuoiLac không cắt khi rỗng/thiếu tradeMatches, cắt đúng đuôi điểm thấp ngoài chương neo',
+    boDuoiLac([{ hsCode: '03055400', score: 73 }], { tradeMatches: [] }).removed === 0
+      && boDuoiLac(
         [
           { hsCode: '73079990', score: 355, tradeMatch: { entryId: 'x' } },
           { hsCode: '73071100', score: 50 },

@@ -20,7 +20,7 @@ const { searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { applyHistoricalSignals } = require('../lib/suggest-confidence');
 const { appendSuggestLog } = require('../lib/ml-log');
 // B4: shared knowledge layer — cùng conflicts với /api/classify
-const { getProducts, getGeneratedProducts, isLoaiKhac } = require('../lib/loai-khac-products');
+const { getProducts, isLoaiKhac } = require('../lib/loai-khac-products');
 const { captureError } = require('../lib/error-monitor');
 // Nguồn chân lý duy nhất cho trích dẫn GIR — mọi nhãn phải có căn cứ + bằng chứng.
 const { determineGir, DISCLAIMER_VI } = require('../lib/gir');
@@ -39,19 +39,8 @@ const { ganLyDoThayThe } = require('../lib/ma-thay-the');
 const bongPheuH4 = require('../lib/tri-thuc/bong-pheu-h4');
 const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap');
 
-/**
- * productExamples = tên hàng THẬT từ tờ khai; productExamplesGenerated = câu máy
- * sinh, chưa kiểm chứng (chỉ gửi khi không có hàng thật).
- */
-function withExamples(s, limit) {
-  const real = getProducts(s.hsCode, limit);
-  const generated = real.length ? [] : getGeneratedProducts(s.hsCode, limit);
-  return {
-    ...s,
-    productExamples: real,
-    ...(generated.length ? { productExamplesGenerated: generated } : {}),
-  };
-}
+/** productExamples = tên hàng thật từ tờ khai; chưa có thì mảng rỗng. */
+const withExamples = (s, limit) => ({ ...s, productExamples: getProducts(s.hsCode, limit) });
 const { confusionAlertsFor } = require('../lib/confusion-pairs');
 
 function conflictsDb() {

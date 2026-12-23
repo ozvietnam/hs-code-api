@@ -10,7 +10,8 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 
-const { citeChiTieu } = createRequire(import.meta.url)('../lib/legal-basis.js'); // căn cứ một cửa (luật 7a, #559)
+const require = createRequire(import.meta.url);
+const { citeChiTieu } = require('../lib/legal-basis.js'); // căn cứ một cửa (luật 7a, #559)
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
@@ -33,40 +34,13 @@ const ministries = read('ministries-vn.json');
 let benchmark = null;
 try { benchmark = read('accuracy-latest.json'); } catch { /* chưa có thì bỏ qua */ }
 
-// Corpus sản phẩm mã "Loại khác" — chỉ số tổng hợp + vài ví dụ công khai (tên sinh từ template, không phải tờ khai khách).
-let loaiKhac = null;
-try {
-  const lkStats = read('loai-khac-products-stats.json');
-  const showcaseHs = ['84021219', '39269099', '87032290'];
-  const productsByHs = {};
-  const jsonlPath = join(dataDir, 'loai-khac-products.jsonl');
-  try {
-    for (const line of readFileSync(jsonlPath, 'utf8').split('\n')) {
-      if (!line.trim()) continue;
-      try {
-        const { hs, tenHang } = JSON.parse(line);
-        if (!showcaseHs.includes(hs)) continue;
-        if (!productsByHs[hs]) productsByHs[hs] = [];
-        if (productsByHs[hs].length < 4) productsByHs[hs].push(tenHang);
-      } catch { /* skip bad line */ }
-    }
-  } catch { /* jsonl missing */ }
-  loaiKhac = {
-    updatedAt: lkStats.generatedAt || null,
-    totals: lkStats.totals,
-    byPotential: lkStats.byPotential,
-    indexCodes: count(read('loai-khac-index.json')),
-    explain: 'Mã HS 8 số "Loại khác" (residual): hàng thuộc nhóm cha nhưng không khớp mã con cụ thể. Corpus gồm tên sản phẩm ví dụ giúp ERP tra cứu và AI gợi ý đúng phạm vi.',
-    pipeline: 'tax.json (h6En qualifier) + loai-khac-index (sibling/oz-gold) → domain template (H6EN_DOMAINS) → gen-loai-khac-products-rule.mjs → loai-khac-products.jsonl',
-    showcase: showcaseHs.map((hs) => ({
-      hsCode: hs,
-      h6En: lkStats.codes?.[hs]?.signals?.h6En || null,
-      productCount: lkStats.codes?.[hs]?.productCount || 0,
-      potential: lkStats.codes?.[hs]?.potential || null,
-      products: productsByHs[hs] || [],
-    })),
-  };
-} catch { /* chưa có corpus thì bỏ qua */ }
+// Mã "Loại khác": chỉ số tổng hợp + vài tên hàng thật từ tờ khai.
+const { getProducts, getStatsSummary } = require('../lib/loai-khac-products');
+const loaiKhac = {
+  totals: getStatsSummary().totals,
+  explain: 'Mã HS 8 số "Loại khác": hàng thuộc nhóm cha nhưng không khớp dòng nào có tên. Kho chỉ gồm tên hàng thật đã khai trên tờ khai; mã chưa có thì để trống, không sinh ví dụ.',
+  showcase: ['39269099', '84833090', '32151190'].map((hs) => ({ hsCode: hs, products: getProducts(hs, 4) })),
+};
 
 // Mô tả khai báo ECUS (public-safe: ví dụ tĩnh từ test fixture, không cần gọi AI).
 const describe = {
@@ -113,8 +87,8 @@ const stats = {
   precedents: count(precedents),
   conflicts: count(conflicts),
   ministries: count(ministries),
-  loaiKhacCodes: loaiKhac?.totals?.codes || 0,
-  loaiKhacProducts: loaiKhac?.totals?.products || 0,
+  loaiKhacCodes: loaiKhac.totals.codes,
+  loaiKhacProducts: loaiKhac.totals.products,
 };
 
 // ── Danh sách văn bản pháp luật (chỉ field an toàn, public) ──────────────────
