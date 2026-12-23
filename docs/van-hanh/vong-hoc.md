@@ -10,6 +10,7 @@ từ điển và chỉ ra dữ liệu còn thiếu. Tài liệu này ghi cái đ
 | 1. Ghi | Mỗi vòng trả lời ghi một dòng sổ vòng (cả đường tìm kiếm và đường hỏi-đáp S5 `HOI_DAP_S5`) | `lib/tri-thuc/so-vong.js`, gọi từ `api/search.js` (`che_do=truong_hop`) và `lib/tri-thuc/noi-s5-hoi-dap.js` (cửa ra `/api/classify`, `/api/suggest`) | Chạy được, sau cờ `HS_SO_VONG` (mặc định tắt) |
 | 2. Gom | Gộp sổ vòng, phản hồi sửa mã (nối ưu tiên theo `maLuot` từ `api/feedback.js`), ca đã soát tay (`thuNhanCaDaSoat`) và sổ bóng 5 đạo Cloudflare thành đầu vào Ngủ đêm, bản ghi bổ trợ đã xác nhận và bảng lỗ hổng | `lib/tri-thuc/gom-so-vong.js`, `scripts/tri-thuc/gom-so-vong.mjs` | Chạy được, chạy tay |
 | 3. Đúc và soát | Lò Ngủ đêm đúc tên bổ trợ có căn cứ, còn lại vào hàng chờ soát | `scripts/tri-thuc/ngu-dem.mjs` (có từ trước) | Chạy được, chạy tay; chưa tự mở PR |
+| 3b. Đúc thẳng ca đã chốt | Ca đã qua cổng `thuNhanCaDaSoat` đi thẳng tới `ducMucTuDienChuan`, không đòi tên có sẵn trong từ điển; mục công khai gộp vào `data/thuc-the/`, mục của khách vào `kho_dap_an` | `scripts/tri-thuc/chay-dem-vong-hoc.mjs` (`--duc-tu-dien-chuan`, `--ghi-thuc-the`, `--nap-kho-rieng`) | Chạy được, chạy tay; mặc định chạy khô |
 | 4. Đo lại | Đo trên bộ thử sạch sau mỗi lần gộp dữ liệu | `scripts/do-cac-truong-hop.mjs`, `scripts/do-tu-chung-minh.mjs` | Chạy được, chạy tay |
 
 ## Một dòng sổ vòng có gì
@@ -38,6 +39,7 @@ Tín hiệu thiếu do máy tự gắn, không cần biết đáp án:
 - Nhịp gom che lại một lần nữa (kể cả phản hồi, ca đã soát và sổ bóng 5 đạo Cloudflare) và không đưa mô tả không đồng ý vào bất kỳ tệp nào.
 - Hạn lưu 90 ngày, cắt bằng `npm run logs:prune` (`docs/retention-log.md`).
 - Phản hồi sửa mã (kể cả khi nối theo `maLuot` từ `api/feedback.js`) không có vết kiểm chứng luật chỉ đi kèm làm `goiYChuyenGia` cho lò Ngủ đêm, không vào `da-xac-nhan-bo-tro.jsonl`. Chỉ ca vượt qua cổng `thuNhanCaDaSoat` (`lib/tri-thuc/thu-nhan-ca-chot.js`) mới thành bản ghi bổ trợ lớp `BO_TRO` (0 ghi đè kết luận M-82).
+- Ca của khách và phản hồi nhân viên không bao giờ ra `data/thuc-the/`: đường ghi chỉ nhận ca có `nguon` dạng `tb-tchq:<số>` mà số đó thuộc nửa được đúc (`lib/tri-thuc/chia-doi-tb-tchq.js`). Phần còn lại chỉ vào `kho_dap_an` qua `napSeedDuyet` khi có cờ `--nap-kho-rieng`.
 
 ## Cách chạy một đêm
 
@@ -56,6 +58,21 @@ Kết quả đầu ra:
 - `vao-ngu-dem.jsonl`: đầu vào chuẩn cho lò Ngủ đêm gồm mục từ sổ vòng (`sv-`), phản hồi (`ph-`), ca đã soát (`cds-`) và sổ bóng 5 đạo Cloudflare (`cf-`).
 - `da-xac-nhan-bo-tro.jsonl` (chỉ tạo khi có ca đạt): các bản ghi lớp `BO_TRO` (0 ghi đè M-82) đã qua `thuNhanCaDaSoat`, vẫn nằm ngoài `data/thuc-the/`.
 - Chạy tiếp lò Ngủ đêm ra `bo-sung-ngu-dem.jsonl` và `hang-cho-ngu-dem.jsonl`.
+
+## Đúc ca đã chốt vào từ điển
+
+```
+node --no-warnings scripts/tri-thuc/chay-dem-vong-hoc.mjs --tep-ca-da-soat <ca-da-soat.jsonl> \
+  --duc-tu-dien-chuan --ra <thư mục ngoài repo>            # chạy khô: in gopThucThe.seGhi, daCo, boQua
+  ... --ghi-thuc-the                                       # ghi mục công khai rồi mở PR như mọi thay đổi dữ liệu
+  ... --nap-kho-rieng                                      # nạp mục của khách vào kho_dap_an
+```
+
+- **Đầu vào của ca:** `dungCaTuSoCa` dựng ca từ sổ ca hội thoại đã đi tới mã 8 số, kèm người chốt. `/api/feedback` cũng thành ca khi gửi đủ `canCuCau`, `vetKiemTra` và có người chốt (`chosenBy`, hoặc phản hồi đã được duyệt); `agrees: true` lấy mã máy đã đưa (`hsCodeAtTime`) làm mã được xác nhận. Thiếu căn cứ thì vẫn chỉ là gợi ý cho hàng chờ.
+- **Điều kiện của mục:** mỗi bước rẽ trên cây biểu là một điều kiện. `nguonDuKien: MO_TA` là lời mô tả gốc đã nói; `TRA_LOI` là chỉ có nhờ hỏi thêm, nên lần sau khách chưa nói thì vẫn hỏi. Khi gộp vào `data/thuc-the/`, điều kiện mà tên ngắn chưa nói thành giả định phải nói rõ với khách.
+- **Tên ngắn:** danh từ hàng do Bước 0 rút ra, phải nằm nguyên văn trong lời mô tả gốc. Trùng món khác mã trong kho hoặc trong cùng mẻ thì không gắn.
+- **Cổng trước khi ghi:** đã có cùng tên cùng mã thì bỏ qua (`DA_CO`); kho có món khác mã mà tên lồng nhau thì bỏ (`VA_MUC_KHAC`); thông báo khác gọi cùng tên mà ra mã khác thì bỏ (`THONG_BAO_KHAC_MA`); ca tụt trên bộ thử thì không ghi gì.
+- **Đo 22/12/2026, 46 ca từ thông báo công khai thuộc nửa được đúc:** trước khi sửa vào 46, đúc 0. Sau khi sửa đúc 46, gộp vào kho 39, đã có sẵn 1, cổng chặn 5, người soát bỏ 1 (robot AGV: mã 84287000 chỉ đúng khi xe gắn băng tải). Tra lại bằng tên ngắn: 1 lên 41, đều đúng mã. Nửa để đo không đổi: 2.129 câu, 6 câu có kết luận, 5 đúng, 1 sai. 3.149 mục cũ không đổi kết luận nào.
 
 ## Đã đo (13/12/2026, chạy thử ngoại tuyến không LLM)
 

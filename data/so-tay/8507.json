@@ -44,7 +44,153 @@
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
-  "tieuChi6": [],
+  "tieuChi6": [
+    {
+      "hs6": "850710",
+      "thuTu": 1,
+      "dieuKien": "Bằng axit - chì",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "AXIT_CHI"
+      ],
+      "donVi": null,
+      "nguon": "tieuDe.850710",
+      "trich": "850710 Bằng axit - chì, loại dùng để khởi động động cơ piston",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850710",
+      "thuTu": 1,
+      "dieuKien": "loại dùng để khởi động động cơ piston",
+      "fact": "dungCho",
+      "op": "CONG_DUNG",
+      "value": "khởi động động cơ piston",
+      "donVi": null,
+      "tuKhoa": [
+        "khởi động động cơ piston"
+      ],
+      "nguon": "tieuDe.850710",
+      "trich": "850710 Bằng axit - chì, loại dùng để khởi động động cơ piston",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850720",
+      "thuTu": 2,
+      "dieuKien": "Ắc qui axit - chì",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "AXIT_CHI"
+      ],
+      "donVi": null,
+      "tienLe": [
+        {
+          "so": "918/TB-TCHQ",
+          "ma": "85072094"
+        }
+      ],
+      "nguon": "tieuDe.850720",
+      "trich": "850720 Ắc qui axit - chì khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850720",
+      "thuTu": 2,
+      "phanConLai": true,
+      "nguon": "tieuDe.850720",
+      "trich": "850720 Ắc qui axit - chì khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850730",
+      "thuTu": 3,
+      "dieuKien": "Bằng niken-cađimi",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "NIKEN_CADIMI"
+      ],
+      "donVi": null,
+      "nguon": "tieuDe.850730",
+      "trich": "850730 Bằng niken-cađimi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850750",
+      "thuTu": 4,
+      "dieuKien": "Bằng niken - hydrua kim loại",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "NIKEN_HYDRUA_KIM_LOAI"
+      ],
+      "donVi": null,
+      "nguon": "tieuDe.850750",
+      "trich": "850750 Bằng niken - hydrua kim loại",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850760",
+      "thuTu": 5,
+      "dieuKien": "Bằng ion liti",
+      "fact": "loaiPin",
+      "op": "TRONG",
+      "value": [
+        "ION_LITI"
+      ],
+      "donVi": null,
+      "tienLe": [
+        {
+          "so": "4031/TB-TCHQ",
+          "ma": "85076039"
+        }
+      ],
+      "nguon": "tieuDe.850760",
+      "trich": "850760 Bằng ion liti",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850780",
+      "thuTu": 6,
+      "dieuKien": "Ắc qui",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Ắc qui",
+      "donVi": null,
+      "tuKhoa": [
+        "ắc qui"
+      ],
+      "nguon": "tieuDe.850780",
+      "trich": "850780 Ắc qui khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850780",
+      "thuTu": 6,
+      "phanConLai": true,
+      "nguon": "tieuDe.850780",
+      "trich": "850780 Ắc qui khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "850790",
+      "thuTu": 7,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
+      "donVi": null,
+      "tienLe": [
+        {
+          "so": "4143/TB-TCHQ",
+          "ma": "85079099"
+        }
+      ],
+      "nguon": "tieuDe.850790",
+      "trich": "850790 Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    }
+  ],
   "dong8": [
     {
       "hs": "85071010",
@@ -1394,6 +1540,13 @@
     "tax.85079092",
     "tax.85079093",
     "tax.85079099",
+    "tieuDe.850710",
+    "tieuDe.850720",
+    "tieuDe.850730",
+    "tieuDe.850750",
+    "tieuDe.850760",
+    "tieuDe.850780",
+    "tieuDe.850790",
     "wco-op.850730.1"
   ],
   "phienBan": "HS2022",
@@ -1404,8 +1557,8 @@
     "ms": 11
   },
   "kiemTra": {
-    "tong": 44,
-    "dat": 44,
+    "tong": 58,
+    "dat": 58,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -1416,6 +1569,12 @@
         "tieuChi6",
         "phamViLoaiKhac"
       ]
+    },
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 10,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
   },
   "yKienWcoDayDu": false,
