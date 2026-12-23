@@ -1,0 +1,49 @@
+{
+  "phienBan": "s10-bang-truc-va-the-ban-chat@1",
+  "moTa": "Bộ mẫu đối chứng cho khế ước S10 (ADR-0023): xếp tên dữ kiện về trục, suy lớp căn cứ từ ô nguon, và thẻ bản chất của bốn nhóm.",
+  "quyUoc": "Mọi ca lấy từ dữ liệu thật trên main aefb4ed62. Cổng scripts/kiem-hop-dong-s10-the-ban-chat.mjs chạy thật từng ca.",
+  "xepTruc": [
+    { "ten": "chatLieu", "truc": "chatLieu.vatLieu" },
+    { "ten": "chat_lieu", "truc": "chatLieu.vatLieu" },
+    { "ten": "dungCho", "truc": "congDung.dungCho" },
+    { "ten": "congDung", "truc": "congDung.dungCho" },
+    { "ten": "tenLoai", "truc": "ten.loaiHang" },
+    { "ten": "phuongPhapBaoQuan", "truc": "cheBien.baoQuan" },
+    { "ten": "tuoi_uop_lanh_hoac_dong_lanh", "truc": "cheBien.baoQuan" },
+    { "ten": "mucDoTinhCheDau", "truc": "cheBien.mucDoGiaCong" },
+    { "ten": "det_kim_hoac_moc", "truc": "cheBien.phuongPhapCheTao" },
+    { "ten": "la_may_ren_khuon_kin", "truc": "ten.loaiHang", "viSao": "máy gọi tên theo việc nó làm, không phải hàng đã rèn" },
+    { "ten": "la_phe_lieu_va_manh_vun_nhom", "truc": "cheBien.nguyenSinhTaiSinh" },
+    { "ten": "daLapRap", "truc": "dang.hoanChinhBoPhan" },
+    { "ten": "laBoPhan", "truc": "dang.hoanChinhBoPhan" },
+    { "ten": "dongGoiBanLe", "truc": "dang.dongGoi" },
+    { "ten": "dangNguyenSinh", "truc": "dang.hinhThai" },
+    { "ten": "chieuRong", "truc": "dang.kichThuoc" },
+    { "ten": "ty_trong_bong", "truc": "chatLieu.thanhPhanHamLuong" },
+    { "ten": "hamLuongCarbon", "truc": "chatLieu.thanhPhanHamLuong" },
+    { "ten": "hoatDongBangDien", "truc": "lamViec.nguonNangLuong" },
+    { "ten": "dungTichXiLanh", "truc": "lamViec.thongSoVanHanh" },
+    { "ten": "dieu_khien_so", "truc": "lamViec.nguyenLy" },
+    { "ten": "la_gan_beo", "truc": "ten.loaiHang", "viSao": "gan là lá gan, không phải gắn" },
+    { "ten": "tuLanh", "truc": "ten.loaiHang", "viSao": "tủ lạnh, không phải từ một vật liệu" },
+    { "ten": "la_tau_thuyen_chua_duoc_chi_tiet_o_nhom_khac", "truc": "ngoai.viTriTrongDanhMuc" }
+  ],
+  "tangCanCu": [
+    { "nguon": "tax.72082500", "trich": "72082500 - - Chiều dày từ 4,75 mm trở lên", "lop": "LUAT", "suyTu": "BANG_DOI_MA" },
+    { "nguon": "wco-op.040299.1", "trich": "", "lop": "HUONG_DAN", "suyTu": "TIEN_TO" },
+    { "nguon": "wco.010129", "trich": "010129 Horses; live, other than pure-bred breeding animals", "lop": "LUAT", "suyTu": "TIEN_TO" },
+    { "nguon": "nhom0101.phan_biet", "trich": "", "lop": "AI_GIAI_THICH", "suyTu": "TIEN_TO" },
+    { "nguon": "vb.tt08-2021-bnnptnt.d1", "trich": "", "lop": "VAN_BAN_CHUYEN_NGANH", "suyTu": "TIEN_TO" },
+    { "nguon": "khong-co-kieu-nay", "trich": "", "lop": "KHONG_RO", "suyTu": null }
+  ],
+  "the": [
+    { "nhom": "0303", "netCoTrongLoiVan": { "cheBien": ["đông lạnh"], "dang": ["phi-lê"] }, "bacSomNhat": { "cheBien": 4 }, "netChuaThay": ["congDung", "lamViec"] },
+    { "nhom": "7208", "netCoTrongLoiVan": { "cheBien": ["cán nóng"], "chatLieu": ["không hợp kim"] }, "bacSomNhat": { "cheBien": 4, "dang": 4 }, "trucCoDieuKien": ["dang.kichThuoc", "chatLieu.thanhPhanHamLuong"] },
+    { "nhom": "8517", "trucCoDieuKien": ["congDung.dungCho"], "netChuaThay": ["cheBien"] },
+    { "nhom": "8419", "netKhongCoCum": { "cheBien": ["làm khô", "thanh trùng", "chưng cất"] }, "viSao": "máy làm khô: chữ làm khô tả việc máy làm, không tả món hàng" },
+    { "nhom": "2304", "netKhongCoCum": { "cheBien": ["khô"] }, "viSao": "khô dầu là tên hàng, không phải hàng đã làm khô" },
+    { "nhom": "3004", "netCoTrongLoiVan": { "dang": ["đóng gói để bán lẻ"], "congDung": ["phòng bệnh"] } },
+    { "nhom": "2523", "netKhongDuocGhiKhongDung": ["cheBien"], "viSao": "ca ngược: tên nhóm có chữ đã hoặc chưa pha màu nhưng máy chưa nhận ra cụm đó; thẻ không được ghi nét chế biến là không dùng" },
+    { "nhom": "4407", "netKhongDuocGhiKhongDung": ["chatLieu"], "viSao": "ca ngược: biểu chia phân nhóm theo loại cây (44071200 linh sam, vân sam; 44071400 Độc cần) nhưng sổ tay hỏi bằng tên loại; thẻ không được ghi nét chất liệu là không dùng" }
+  ]
+}

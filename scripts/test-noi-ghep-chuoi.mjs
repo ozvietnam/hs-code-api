@@ -410,4 +410,12 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   }
 }
 
+// ── Bảng rẽ nhánh gửi ra ngoài chỉ có nhánh nói được điều kiện (máy thật 23/12/2026: túi nhựa trả năm dòng "chưa có câu hỏi phân biệt mã này…", có cả nhóm kính 70.07) ──
+{
+  const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
+  const r = await goiMacDinh('Túi màng nhựa đa lớp hút chân không', ['3919', '3920', '7007', '3923', '3926']);
+  const gon = mapClassifyPayloadGon({ status: 'REVIEW', results: [{ hs: '39232119' }], ghepChuoi: r.khoi });
+  kiem('nhánh chưa có câu phân biệt không ra ngoài; nhóm vẫn có ở nhomConLai, còn gợi ý hỏi chuyên gia', r.hoiNgay === false && r.khoi.loiRa === 'CO_DIEU_KIEN' && r.khoi.dapAnDieuKien.length === 0 && r.khoi.nhomConLai.includes('3923') && r.khoi.goiYTiepTheo && !JSON.stringify(gon).includes('chưa có câu hỏi phân biệt'), JSON.stringify(r.khoi).slice(0, 400));
+}
+
 xong();
