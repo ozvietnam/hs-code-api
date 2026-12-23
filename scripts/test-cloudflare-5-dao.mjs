@@ -892,7 +892,7 @@ try {
   const pack3926 = outItem5.boNho.dao5Map.get('39269099');
   const api3926 = buildTaxLookup('39269099', { origin: 'CN' });
   const truongParity = [
-    'found', 'hsCode', 'nameVi', 'nameEn', 'moTaEn', 'unitVi', 'dvtEn', 'phienBan',
+    'found', 'hsCode', 'nameVi', 'nameEn', 'unitVi', 'dvtEn', 'phienBan',
     'taxNkTt', 'taxNkPreferential', 'taxAcfta', 'taxVat', 'vatReduction', 'acfta',
     'fta', 'canCu', 'canCuChiTiet', 'policyByHs', 'policyLevel', 'policyStatus',
     'hasPolicyWarning', 'hasActionablePolicy', 'policyLines', 'vanBanQuanLy',

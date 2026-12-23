@@ -484,7 +484,7 @@
             "lib/do-thi/dan-chieu.js"
           ],
           "co": [],
-          "ghiChu": "Chỉ khi gọi che_do=truong_hop: cac-truong-hop.js hỏi phễu hợp nhất (hop-nhat-ung-vien.js), kênh liên tưởng (lien-tuong.js) rút cạnh dẫn chiếu NHAC từ kho luật gốc qua dan-chieu.js để thêm ứng viên nhóm 4 số. Chỉ đọc, không ra mã, không tờ khai, không LLM."
+          "ghiChu": "Hai cách gọi. che_do=truong_hop: cac-truong-hop.js hỏi phễu hợp nhất (hop-nhat-ung-vien.js), kênh liên tưởng (lien-tuong.js) rút cạnh dẫn chiếu NHAC từ kho luật gốc qua dan-chieu.js để thêm ứng viên nhóm 4 số. Chỉ đọc, không ra mã, không tờ khai, không LLM. che_do=tri_thuc: khi có kết luận từ từ điển, cua-vao-cong.js chạy kiem-vet.js trên vết của chính mục đó để khai daKiemVet đúng thật; kiem-vet.js đọc cạnh loại trừ qua loai-tru.js và dan-chieu.js."
         }
       }
     },
