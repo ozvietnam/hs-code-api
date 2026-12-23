@@ -497,6 +497,32 @@ async function run(input, llm) {
     const r = await run({ tenHang: ten }, { chuong: '85', truong: { nguyenLyHoatDong: 'x' }, thuongHieu: hieu });
     check(`${ten}: khong gan hieu ${hieu}`, !('thuongHieu' in r.frame), JSON.stringify(r.frame));
   }
+  // Vong soat hai: hang thuong co chu "1A", "2W"; may khong ghi cong suat; hieu ben goi; hieu Han co duoi phap nhan.
+  for (const ten of ['Áo thun nam loại 1A cotton', 'Cốc giữ nhiệt loại 2W màu trắng', 'Giày thể thao 2025A']) {
+    const r = await run({ tenHang: ten }, { chuong: '84', truong: { power: '0 W', tenDongNghia: ten } });
+    check(`${ten}: hang, co hang "1A", "2W" khong phai dai luong dien`, r.frame.chuong === null && r.questions.length === 0, JSON.stringify([r.frame, r.questions]));
+  }
+  for (const [ten, cn] of [['Bộ trao đổi nhiệt dạng tấm Alfa Laval M6', 'Trao đổi nhiệt giữa hai dòng chất lỏng'], ['Xe nâng Toyota 2.5 tấn', 'Nâng hạ hàng hoá trong kho']]) {
+    const r = await run({ tenHang: ten }, { chuong: '84', truong: { machineFunction: cn } });
+    check(`${ten}: chua chac la may thi khong hoi, nhung chuc nang da doc duoc khong mat`, r.frame.chuong === null && r.frame.truong.chucNangChinh === cn && !('machineFunction' in r.frame.truong), JSON.stringify(r.frame));
+  }
+  const thayThe = await run({ tenHang: 'Khởi động từ 32A', thuongHieu: 'Mitsubishi', moTa: 'Thay thế loại tương đương Schneider' }, { chuong: '85', truong: {}, thuongHieu: 'Schneider' });
+  check('mo ta nhac hang khac: hieu ben goi khong bi the cho', thayThe.frame.thuongHieu === 'Mitsubishi', JSON.stringify(thayThe.frame));
+  for (const [ten, hieu] of [['Xi lanh Festo DSBC', 'Festo SE & Co. KG'], ['Xe nâng Toyota 2.5 tấn', 'Toyota Motor Corporation'], ['施耐德断路器 A9F', 'Schneider'], ['施耐德断路器 A9F', 'Schneider Electric']]) {
+    const r = await run({ tenHang: ten }, { chuong: '85', truong: { nguyenLyHoatDong: 'x' }, thuongHieu: hieu });
+    check(`${ten}: giu hieu ${hieu}`, r.frame.thuongHieu === hieu, JSON.stringify(r.frame));
+  }
+  for (const [ten, hieu] of [['Sạc dự phòng 5V', '5V'], ['Cáp điện dài 3M lõi đồng', '3M']]) {
+    const r = await run({ tenHang: ten }, { chuong: '85', truong: { nguyenLyHoatDong: 'x' }, thuongHieu: hieu });
+    check(`${ten}: so do khong phai hieu ${hieu}`, !('thuongHieu' in r.frame), JSON.stringify(r.frame));
+  }
+  const roLe = await run({ tenHang: 'Rơ-le nhiệt cho khởi động từ' }, { chuong: '85', truong: { nguyenLyHoatDong: 'x', chucNangChinh: 'Bộ phận bảo vệ quá tải' } });
+  check('ro-le: ten goi thang mon dien thi van hoi dien', roLe.questions.some((q) => ['power', 'voltage'].includes(q.key)), JSON.stringify(roLe.questions));
+  const { danhGiaDuBanChatB0 } = require('../lib/tri-thuc/cong-ban-chat-b0.js');
+  const quaCong = (chuong) => danhGiaDuBanChatB0({ moTaKhach: 'AB12 mới', dinhDanhSan: { frame: { chuong, model: 'AB12', truong: {} },
+    xacMinh: { muc: 'CORROBORATED', nguon: [{ loai: 'phu', url: 'https://a.vn/p', trich: 'catalog AB12 series' }] } } });
+  check('cong ban chat Buoc 0: chua biet chuong khong lam model da xac minh mat gia tri', quaCong(null).tranBacChoPhep === 4 && quaCong('84').tranBacChoPhep === 4, JSON.stringify([quaCong(null).tranBacChoPhep, quaCong('84').tranBacChoPhep]));
+
   const khac = await run({ tenHang: 'Khởi động từ 32A', thuongHieu: 'Mitsubishi' }, { chuong: '85', truong: {}, thuongHieu: 'Schneider' });
   check('AI ghi hieu khac hieu ben goi da ghi: giu hieu ben goi', khac.frame.thuongHieu === 'Mitsubishi', JSON.stringify(khac.frame));
 
