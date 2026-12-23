@@ -622,10 +622,12 @@ async function main() {
   // 7h. Danh từ chính (#3228): cụm từ điển ở vế bổ ngữ thì không được nhận là món hàng.
   const PT = '\u0025';
   for (const t of ['硫酸泵', '硫酸 泵', '丙酮桶', '甲苯检测仪', '电源适配器外壳', '电源适配器 外壳', '蓝牙耳机 保护壳', '原木浆板外壳', '车用尿素原料外壳', '电脑桌垫',
-    'Hộp đựng tai nghe bluetooth', 'Vỏ bọc củ sạc điện thoại', 'Vỏ nhôm bộ đổi nguồn', 'Bơm H3PO4', 'H3PO4 dosing pump', `Chất tẩy bề mặt kim loại, thành phần: H3PO4 20${PT}`]) {
+    'Hộp đựng tai nghe bluetooth', 'Vỏ bọc củ sạc điện thoại', 'Vỏ nhôm bộ đổi nguồn', 'Bơm H3PO4', 'H3PO4 dosing pump',
+    '盐酸储罐', '甲苯胶水', '双氧水消毒液', '氧化锌软膏', '磷酸铁锂电池', '硫酸钡', '盐酸左氧氟沙星', '过硫酸钠', '醋酸纤维布', `Chất tẩy bề mặt kim loại, thành phần: H3PO4 20${PT}`]) {
     assert.equal(timMucTuDienBuoc0(t), null, `7h: "${t}" là món khác, không được nhận theo cụm bổ ngữ`);
   }
   for (const t of ['电磁流量计 管道式', '蓝牙耳机套装', '硫酸 桶装', 'Dây cáp sạc điện thoại', 'H3PO4 nguyên chất', 'H3PO4 đóng can 25kg', 'đóng can 25kg H3PO4', `H3PO4 - 85${PT}`,
+    '柠檬酸粉末工业级', '片碱氢氧化钠工业级', '纳米氧化锌 高纯', '纯碱 山东海化 40kg', '供应国标硝酸现货', '硫酸，工业级',
     `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`, 'Hóa chất H3PO4', 'Hoá chất H3PO4', 'Hóa chất xử lý nước H3PO4', 'H3PO4 battery grade']) {
     assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
   }
@@ -645,6 +647,10 @@ async function main() {
           am.push(`Bánh ${cum}`, `Xà phòng ${cum}`, `${cum} soap`, `Chế phẩm làm sạch, thành phần gồm nước, ${cum}`);
           duong.push(`${cum} nguyên chất`, `${cum} HPLC grade 99.8${PT}`, `Hoá chất công nghiệp ${cum} phuy 200kg`, `đóng can 25kg ${cum}`);
         }
+        if (donChat && chu === 'han') { // chữ dính ngay sau: món hàng khác, hoặc cấp và dạng của chính chất đó
+          am.push(`${cum}储罐`, `${cum}胶水`, `${cum}母粒`, `${cum}软膏`);
+          duong.push(`${cum}工业级`, `${cum}粉末厂家直销`, `${cum}桶装25公斤`);
+        }
         for (const [loai, ds] of [['am', am], ['duong', duong]]) {
           for (const t of ds) { dem[loai][0] += 1; if (timMucTuDienBuoc0(t)?.muc.id === muc.id) dem[loai][1] += 1; }
         }
@@ -654,7 +660,7 @@ async function main() {
   console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}`);
   assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
   assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
-  for (const w of ['硫酸泵', 'bơm H3PO4 ', '原木浆板外壳']) {
+  for (const w of ['硫酸泵', '硫酸 ', '硫酸粉末工业级', 'bơm H3PO4 ', '原木浆板外壳']) {
     const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
     assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
