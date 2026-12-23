@@ -17,6 +17,8 @@
 | 2d. Bậc 8 | `goi_luat_theo_bac` (`nut: "3926909"`) | `GET /api/goi-bac` | **8.080 byte** | Gồm `bieu:39269099` (`- - - Loại khác`), **0 câu hỏi thừa** |
 | 3. Kiểm vết | `kiem_trich_luat` (`vet: 4→6→7→8`) | `POST /api/kiem-vet` (`dataset?resource=kiem_vet`) | **1.070 byte** | `dat = true`, `sai = 0`, `tong = 8` trích khớp nguyên văn, `soatLoaiTru.ok = true` |
 
+> **Đính chính 22/12/2026:** `daKiemVet = true` ở khâu 1 là hằng số viết sẵn trong `cua-vao-cong.js`, không phải kết quả kiểm. Chạy `kiemVet` trên vết của chính mục "Móng tay giả" thì **chưa đạt** (bỏ qua bậc, thiếu trích câu loại trừ, thiếu dòng anh em của "Loại khác"); `dat = true` ở khâu 3 là của vết đi tay 4 → 6 → 7 → 8, không phải của mục từ điển. Nay cửa vào trả `daKiemVet = false` cho ca này và `huongDan` nói đây là mã gợi ý, phải đối chiếu chú giải.
+
 ### Ba căn cứ quyết định ghim khớp toạ độ (`lib/tri-thuc/ghim-toa-do.js`)
 
 | STT | Id câu luật | Đoạn trích nguyên văn | Toạ độ tuyệt đối (`tu..den`) |

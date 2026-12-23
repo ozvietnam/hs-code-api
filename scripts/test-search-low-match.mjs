@@ -8,6 +8,8 @@ const require = createRequire(import.meta.url);
 const { searchCandidates } = require('../lib/search-utils');
 const { filterLowConfidence } = require('../lib/search-low-confidence');
 
+const RE_HARDCODED_CHARGER_SUGGESTION = /cục sạc|bộ sạc|sạc dự phòng|sạc điện thoại/i;
+
 let pass = 0, fail = 0;
 const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, console.log(`FAIL ${n}`, d === undefined ? '' : JSON.stringify(d))); };
 
@@ -15,8 +17,12 @@ const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, c
 const tramSac = searchCandidates('trạm sạc', { topCandidates: 5 });
 const r1 = filterLowConfidence(tramSac);
 check(
-  'trạm sạc: filter trả về mảng rỗng + lowConfidence=true + suggestion',
-  r1.results.length === 0 && r1.lowConfidence === true && typeof r1.suggestionVi === 'string' && r1.suggestionVi.length > 0,
+  'trạm sạc: filter trả về mảng rỗng + lowConfidence=true + suggestion trung lập',
+  r1.results.length === 0
+    && r1.lowConfidence === true
+    && typeof r1.suggestionVi === 'string'
+    && r1.suggestionVi.length > 0
+    && !RE_HARDCODED_CHARGER_SUGGESTION.test(r1.suggestionVi),
   r1,
 );
 
@@ -24,15 +30,25 @@ check(
 const tramSacXe = searchCandidates('trạm sạc xe', { topCandidates: 5 });
 const r2 = filterLowConfidence(tramSacXe);
 check(
-  'trạm sạc xe: filter trả 0 + gợi ý',
-  r2.results.length === 0 && r2.lowConfidence === true,
+  'trạm sạc xe: filter trả 0 + gợi ý trung lập',
+  r2.results.length === 0
+    && r2.lowConfidence === true
+    && typeof r2.suggestionVi === 'string'
+    && !RE_HARDCODED_CHARGER_SUGGESTION.test(r2.suggestionVi),
   r2,
 );
 
 // --- Ca âm: "trạm sạc ô tô" — top 53. ---
 const tramSacOto = searchCandidates('trạm sạc ô tô', { topCandidates: 5 });
 const r3 = filterLowConfidence(tramSacOto);
-check('trạm sạc ô tô: filter trả 0 + gợi ý', r3.results.length === 0 && r3.lowConfidence === true, r3);
+check(
+  'trạm sạc ô tô: filter trả 0 + gợi ý trung lập',
+  r3.results.length === 0
+    && r3.lowConfidence === true
+    && typeof r3.suggestionVi === 'string'
+    && !RE_HARDCODED_CHARGER_SUGGESTION.test(r3.suggestionVi),
+  r3,
+);
 
 // --- Ca dương: "sạc dự phòng" (top 173). ---
 const sacDuPhong = searchCandidates('sạc dự phòng', { topCandidates: 5 });

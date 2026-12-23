@@ -387,5 +387,95 @@
     "severity": "MEDIUM",
     "onFail": "Không được thông quan khi thiếu giấy phép.",
     "basisReviewedAt": "2026-12-14"
+  },
+
+  "giay-phep-nhap-khau": {
+    "code": "giay-phep-nhap-khau",
+    "label": "Giấy phép nhập khẩu chuyên ngành",
+    "labelShort": "GP",
+    "ministry": "BCT / BXD / BNNMT / BYT / NHNN / BKHCN",
+    "ministryLabel": "Bộ quản lý chuyên ngành theo văn bản dẫn chiếu của từng dòng mã HS",
+    "trigger": "Hàng hóa thuộc diện phải có giấy phép nhập khẩu hoặc đáp ứng điều kiện quản lý chuyên ngành trước khi thông quan theo văn bản dẫn chiếu của mã HS",
+    "matchPatterns": ["giấy phép nhập khẩu chuyên ngành", "phải có giấy phép nhập khẩu"],
+    "documents": [
+      "Giấy phép nhập khẩu chuyên ngành còn hiệu lực do bộ quản lý có thẩm quyền cấp (hoặc văn bản xác nhận đủ điều kiện theo quy định)",
+      "Đơn đề nghị cấp phép và hồ sơ kỹ thuật / chứng minh điều kiện theo văn bản chuyên ngành được dẫn chiếu",
+      "Hợp đồng thương mại, Commercial Invoice, Packing List, Vận đơn (B/L hoặc Airway Bill)"
+    ],
+    "estimatedDays": {
+      "min": 5,
+      "max": 30,
+      "note": "Thời gian cấp phép tùy thuộc bộ quản lý chuyên ngành và loại hàng hóa; cần xin trước khi hàng về cửa khẩu."
+    },
+    "estimatedCost": "Theo mức phí, lệ phí thẩm định và cấp phép của từng bộ quản lý chuyên ngành (nếu có)",
+    "agency": "Cơ quan cấp phép thuộc bộ quản lý chuyên ngành theo văn bản pháp lý được dẫn chiếu tại mã HS",
+    "legalBasis": "Luật Quản lý ngoại thương 05/2017/QH14; Nghị định 292/2026/NĐ-CP (hiệu lực 05/9/2026, thay Nghị định 69/2018/NĐ-CP); đối chiếu văn bản chuyên ngành ghi tại matchedRaw / policyLines của từng mã HS.",
+    "exemptions": [
+      "Đối chiếu phạm vi loại trừ, trường hợp phi thương mại hoặc điều kiện áp dụng cụ thể tại văn bản chuyên ngành dẫn chiếu trong từng dòng chính sách"
+    ],
+    "notes": "Thủ tục khái quát cho các mã có nghĩa vụ giấy phép hoặc điều kiện quản lý chuyên ngành. Luôn đối chiếu đúng văn bản pháp lý dẫn chiếu tại matchedRaw và policyLines để xác định bộ cấp phép, loại giấy tờ và điều kiện cụ thể.",
+    "severity": "HIGH",
+    "onFail": "Không được thông quan khi thiếu giấy phép hoặc chưa đáp ứng điều kiện quản lý chuyên ngành; có thể bị buộc tái xuất hoặc xử phạt vi phạm hành chính.",
+    "basisReviewedAt": "2026-12-22"
+  },
+
+  "giay-phep-luu-hanh": {
+    "code": "giay-phep-luu-hanh",
+    "label": "Số lưu hành / Giấy phép nhập khẩu chuyên ngành Y tế",
+    "labelShort": "GP",
+    "ministry": "BYT",
+    "ministryLabel": "Bộ Y tế",
+    "trigger": "Hàng hóa thuộc diện phải có số đăng ký lưu hành, phiếu tiếp nhận công bố hoặc giấy phép nhập khẩu chuyên ngành Y tế (mỹ phẩm, thiết bị y tế, chế phẩm diệt côn trùng/diệt khuẩn dùng trong gia dụng và y tế, sản phẩm dinh dưỡng theo danh mục Bộ Y tế)",
+    "matchPatterns": ["đăng ký lưu hành", "số lưu hành", "giấy phép lưu hành", "mỹ phẩm", "diệt côn trùng", "diệt khuẩn"],
+    "documents": [
+      "Giấy chứng nhận đăng ký lưu hành / Số tiếp nhận phiếu công bố sản phẩm hoặc Giấy phép nhập khẩu do Bộ Y tế (hoặc cơ quan được phân cấp) cấp",
+      "Hồ sơ kỹ thuật, catalogue, nhãn sản phẩm và bảng thành phần (nếu có)",
+      "Commercial Invoice, Packing List, Vận đơn và hợp đồng thương mại",
+      "Giấy ủy quyền của chủ sở hữu sản phẩm / nhà sản xuất và CFS (nếu văn bản chuyên ngành yêu cầu)"
+    ],
+    "estimatedDays": {
+      "min": 7,
+      "max": 60,
+      "note": "Thời gian tùy nhóm hàng (công bố sản phẩm / tiếp nhận nhanh hơn đăng ký lưu hành hoặc cấp phép nhập khẩu mới); cần hoàn tất trước khi hàng về."
+    },
+    "estimatedCost": "Theo biểu phí, lệ phí của Bộ Y tế và chi phí thử nghiệm/hồ sơ (nếu có)",
+    "agency": "Bộ Y tế (Cục Quản lý Dược / Cục Hạ tầng và Thiết bị y tế / Cục Quản lý Môi trường y tế / cơ quan chuyên môn được phân cấp tùy nhóm hàng)",
+    "legalBasis": "Đối chiếu văn bản chuyên ngành Bộ Y tế được dẫn chiếu tại matchedRaw / policyLines của từng mã HS (ví dụ: TT 26/2026/TT-BYT, TT 27/2026/TT-BYT, TT 16/2024/TT-BYT, TT 19/2024/TT-BYT, TT 09/2024/TT-BYT).",
+    "exemptions": [
+      "Đối chiếu các trường hợp miễn trừ, hàng mẫu thử nghiệm hoặc nghiên cứu theo đúng văn bản chuyên ngành Bộ Y tế được dẫn chiếu"
+    ],
+    "notes": "Số lưu hành / phiếu tiếp nhận công bố / giấy phép nhập khẩu phải phù hợp đúng chủng loại hàng hóa thực nhập. Kiểm tra nguyên văn điều kiện áp dụng tại matchedRaw và policyLines.",
+    "severity": "HIGH",
+    "onFail": "Không được thông quan nhập khẩu; có thể bị buộc tái xuất, tiêu hủy hoặc xử phạt vi phạm hành chính.",
+    "basisReviewedAt": "2026-12-22"
+  },
+
+  "cam-nhap-khau": {
+    "code": "cam-nhap-khau",
+    "label": "Hàng hóa thuộc diện cấm nhập khẩu / cấm đầu tư kinh doanh",
+    "labelShort": "Cấm NK",
+    "ministry": "BQP / BCT",
+    "ministryLabel": "Bộ quản lý chuyên ngành theo văn bản cấm nhập khẩu / cấm đầu tư kinh doanh được dẫn chiếu",
+    "trigger": "Hàng hóa nằm trong danh mục cấm xuất khẩu, cấm nhập khẩu hoặc hóa chất cấm đầu tư kinh doanh theo quy định pháp luật hiện hành",
+    "matchPatterns": ["cấm nhập khẩu", "cấm nk", "cấm xk, nk", "cấm đtkd", "cấm đầu tư kinh doanh"],
+    "documents": [
+      "Đối chiếu chính xác tên hàng, thành phần/mã CAS, thông số kỹ thuật và công dụng thực tế với danh mục cấm tại văn bản gốc trước khi ký hợp đồng hoặc xếp hàng",
+      "Văn bản chấp thuận / giấy phép đặc biệt của cơ quan nhà nước có thẩm quyền (chỉ áp dụng khi pháp luật quy định ngoại lệ riêng cho an ninh, quốc phòng, nghiên cứu...)"
+    ],
+    "estimatedDays": {
+      "min": 0,
+      "max": 0,
+      "note": "Không được nhập khẩu thông thường; trường hợp ngoại lệ (nếu luật cho phép) phụ thuộc thẩm định của cơ quan có thẩm quyền."
+    },
+    "estimatedCost": "Không áp dụng nhập khẩu thương mại thông thường",
+    "agency": "Cơ quan Hải quan và Bộ quản lý chuyên ngành (Bộ Quốc phòng / Bộ Công Thương tùy danh mục)",
+    "legalBasis": "Luật Đầu tư; Luật Quản lý ngoại thương 05/2017/QH14; Nghị định 292/2026/NĐ-CP (hiệu lực 05/9/2026, thay Nghị định 69/2018/NĐ-CP); đối chiếu văn bản chuyên ngành ghi tại matchedRaw / policyLines (ví dụ: TT 173/2018/TT-BQP, NĐ 26/2026/NĐ-CP).",
+    "exemptions": [
+      "Chỉ xem xét ngoại lệ khi có quy định rõ tại luật/nghị định chuyên ngành (ví dụ: phục vụ an ninh, quốc phòng, nghiên cứu khoa học có văn bản cho phép)"
+    ],
+    "notes": "Dừng giao dịch hoặc vận chuyển cho tới khi đối chiếu chắc chắn tên hàng, thông số kỹ thuật, thành phần hóa học/mã CAS với nguyên văn danh mục cấm.",
+    "severity": "CRITICAL",
+    "onFail": "Bị từ chối thông quan, buộc tái xuất hoặc tịch thu/tiêu hủy; có thể bị xử phạt nặng hoặc truy cứu trách nhiệm hình sự.",
+    "basisReviewedAt": "2026-12-22"
   }
 }

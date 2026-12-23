@@ -284,3 +284,30 @@ await test('6. Bat --chong-lap co nhay, thieu --chong-lap khi bat --cong-gpu-api
     assert.equal(kiemCongTuChamTrongLenh(lenh), true, `Phai nhan cong tu cham: ${scriptTuCham}`);
   }
 });
+
+await test('7. Chan --nguoi=MO_HINH o buoc chay chinh khi thieu --cong-khach-mo-hinh (#465/#466)', () => {
+  const kqThieu = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --nguoi=MO_HINH:OZ_GPU_MODEL --cong-gpu-api-chat --chong-lap=1.0 --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA" --cong-khach-mo-hinh',
+  });
+  assert.equal(kqThieu.dat, false);
+  assert.ok(kqThieu.loi.some((x) => x.includes('--cong-khach-mo-hinh')));
+
+  const kqDu = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --nguoi=MO_HINH:OZ_GPU_MODEL --cong-gpu-api-chat --cong-khach-mo-hinh --chong-lap=1.0 --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA" --cong-khach-mo-hinh',
+  });
+  assert.equal(kqDu.dat, true, kqDu.loi.join('; '));
+
+  const kqS8 = kiemPhieuDangKyGpu({
+    ...PHIEU_CHUAN,
+    moHinh: 'qwen3.5:9b',
+    chiDem: false,
+    lenh: 'cd repo && node scripts/do-hoi-thoai.mjs --buoc=1 --bo-ma-cu --cho-nhom-dung --cau-s8 --nguoi=MO_HINH:OZ_GPU_MODEL --cong-gpu-api-chat --chong-lap=1.0 --ket-qua-jsonl="$OZ_GPU_KET_QUA" && node scripts/do-hoi-thoai.mjs --tong-tu-jsonl="$OZ_GPU_KET_QUA" --cong-khach-mo-hinh',
+  });
+  assert.equal(kqS8.dat, true, kqS8.loi.join('; '));
+});

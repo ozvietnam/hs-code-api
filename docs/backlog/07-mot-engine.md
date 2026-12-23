@@ -29,7 +29,7 @@ Bản đồ tri thức → luồng (kiểm kê 06/10/2026):
 | Sửa của nhân viên (`learned-corrections`) | **qua cửa đối chiếu** | có | |
 | Bộ máy GIR (`gir-engine`, `gir.js`) | một phần | có | G-5 |
 | 728 mệnh đề loại trừ có cấu trúc (`legal-notes-enriched.json`) | **không** | **không** | G-2 — chưa ai nối |
-| Quy tắc hàng hỗn hợp (`mixture-rules.json`), `loai-khac-classifier` | không | không | E-4 |
+| Quy tắc hàng hỗn hợp (chưa có dữ liệu; tệp mẫu `mixture-rules.json` đã gỡ 22/12/2026), `loai-khac-classifier` | không | không | E-4 |
 
 ## Đo sạch (D-4) — 80 tờ khai GIỮ RIÊNG + 33 món Taobao thật
 
@@ -88,7 +88,7 @@ sách thời gian theo tầng, provider dự phòng, và đo tỉ lệ `PRIMARY_
 ### E-4 · Nối từng bộ tri thức vào ĐÚNG tầng, đo sau mỗi lần — P1
 Thứ tự: (a) `residual-guard` + `subheading-check` vào tầng 8 số của luồng chính (bỏ phụ
 thuộc cửa đối chiếu); (b) G-2 mệnh đề loại trừ `legal-notes-enriched` vào tầng chọn nhóm;
-(c) D-3 định tuyến 6 số; (d) `mixture-rules` (GIR 3b). Tri thức tra cứu cục bộ chạy cố định
+(c) D-3 định tuyến 6 số; (d) quy tắc hàng hỗn hợp (GIR 3b, phải soạn dữ liệu mới). Tri thức tra cứu cục bộ chạy cố định
 mọi lượt — KHÔNG để AI tự quyết khi nào gọi (HSCodeComp: agent "chốt vội", bỏ công cụ).
 
 ### E-5 · Gộp `handleBatch` vào `suggestCore` — P2 · ~4h
