@@ -2085,6 +2085,10 @@ check('vietCum đơn vị @1 KHÔNG đổi ("CS: 75000W" — không cách)', T.v
       rThoa.trangThai === 'THOA' && rChung.trangThai === 'CHUA_BIET' && rTrai.trangThai === 'TRAI',
       { rThoa, rChung, rTrai });
   }
+  const kPoly = T.layKhoa('loaiNhuaPolyme');
+  check('#3228 (P1-3) loaiNhuaPolyme.POLYESTE.nhanVi nhất quán với giaTriCha.POLYESTE (không ghi "(no)")',
+    kPoly.moTaGiaTri?.POLYESTE?.nhanVi === 'polyeste (nói chung / khác)',
+    kPoly.moTaGiaTri?.POLYESTE?.nhanVi);
 }
 
 console.log(`\n${pass} pass, ${fail} fail`);
