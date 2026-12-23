@@ -81,9 +81,22 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
     ['dòng cùng cấp chạm một phần lời khách', 'Đèn LED gắn gầm xe', '85122099', [], true],
     ['dòng cùng cấp không chạm lời khách', 'Đồng hồ đo áp suất nước', '90262090', [], false],
     ['phần tuỳ chọn không phải điều kiện', 'Bàn phím máy tính USB', '84716030', [], false],
+    ['điều kiện của biểu: từ nguyên liệu gì', 'Than hoạt tính lọc nước', '38021010', [], true],
+    ['điều kiện của biểu: dạng tấm rời', 'Tấm nhựa PVC trải sàn', '39181011', [], true],
+    ['điều kiện của biểu: loại điện tử', 'Thiết bị gây mê (anesthesia machine) 3 vaporizer', '90189031', [], true],
+    ['dòng cùng cấp đòi điện áp, khách chỉ nói dòng điện', 'Relay nhiệt (overload relay) 20-25A', '85364990', [], true],
+    ['dòng cùng cấp là chất liệu khác', 'Khay giấy đựng thực phẩm', '48236900', [], false],
+    ['chữ "cơ" không phải "động cơ"', 'Đồng hồ đo áp suất cơ', '90262090', [], false],
+    ['PET là poly(etylen terephtalat)', 'Màng PET trong 50 micron cuộn 1000m', '39206299', [], false],
     ['thép không gỉ và inox là một', 'Chảo thép không gỉ nhà bếp', '73239310', ['chất liệu: Inox 430'], false],
     ['không có giả định', 'Bàn phím máy tính có dây', '84716030', [], false],
   ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
+  // Điều không hỏi thì phải nói ra: mọi dòng cùng cấp mà mã ngầm loại đều nằm trong lời hướng dẫn, không điều nào bị bỏ qua im lặng.
+  const { giaDinhTuBieu } = require('../lib/tri-thuc/du-kien-lo.js');
+  for (const [cau, ma, dong] of [['Khay giấy đựng thực phẩm', '48236900', /Từ tre/], ['Ghế nhựa', '94018000', /Ghế dùng cho phương tiện bay/], ['Micro không dây', '85181019', /dải tần số/], ['Đèn LED chiếu sáng ngoài trời dạng dây', '94054260', /Đèn pha/], ['Cánh quạt ly tâm lồng sóc', '84149029', /máy thổi khí/i], ['Thẻ nhớ microSD 128GB Class10 UHS-I', '85235119', /máy vi tính/]]) {
+    const { khongPhai } = giaDinhTuBieu(cau, ma); const k = (await timTriThuc(cau)).ketLuan;
+    ca(`nói rõ dòng cùng cấp đã ngầm loại: "${cau}"`, khongPhai.some((x) => dong.test(x)) && (!/^Đủ căn cứ/.test(k?.huongDan || '') || /hàng không phải "/.test(k.huongDan)), JSON.stringify([khongPhai.slice(0, 3), k?.huongDan]));
+  }
   const cauHoi = [['Mũ nida đội đầu', '65050010', ['làm từ vải dệt kim, nỉ (không tết ghép từ dải nhóm 65.04 (sợi), không bằng da nhóm 65.06) và sử dụng cho mục đích tôn giáo']], ['Vòng đệm thép', '62042300', ['vải dệt thoi không thuộc nhóm 59.03, 59.06 hoặc 59.07']], ['Gầu tải nhựa', '84313990', []]]
     .flatMap(([q, ma, giaDinh]) => duKienChuaNoi(q, { ma, giaDinh }));
   ca('câu đem hỏi khách không nhắc số nhóm, không cụt, không lệch ngoặc', cauHoi.length >= 3 && cauHoi.every((c) => !/\d{2}\.\d{2}|nhóm \d/.test(c) && !/[,;:(]$|\)/.test(c)), cauHoi.join(' | '));
@@ -391,6 +404,8 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     rDao.ketLuan?.ma === '82082000' && rDao.ketLuan.daKiemVet === true && rDao.congBanChatB0?.tranBacChoPhep < 8
     && rDao.ungVienPheu7Kenh?.dsMaNhom4.length > 1 && !rDao.ketLuanBiPheuThuThach && !/giới hạn ở trần bậc/.test(rDao.huongDan) && rDao.kichThuoc <= TRAN);
   ca('phễu: đã biết đủ dữ kiện thì kết luận không còn bảo hỏi khách', !rDao.ketLuan?.khachChuaNoi && /^Đủ căn cứ/.test(rDao.ketLuan?.huongDan || ''), rDao.ketLuan?.huongDan);
+  const rTen = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { ketQuaB0: { thuocTinhDaXacMinh: { material: 'thép', intendedUse: 'bào gỗ' } } } });
+  ca('phễu: dữ kiện đã xác minh ở Bước 0 dùng được dù tên trường là gì', rTen.ketLuan?.ma === '82082000' && !rTen.ketLuan.khachChuaNoi, JSON.stringify(rTen.ketLuan || null).slice(0, 300));
   const rChot = await timTriThucKemCongVaPheu('Chốt nhựa PP', { ...caPheu, thongTinB0: { congDung: 'Hãm con lăn dùng trong công nghiệp' } });
   ca('phễu: "Chốt nhựa PP" kèm công dụng công nghiệp -> giữ kết luận', rChot.ketLuan?.ma === '39269059' && !rChot.ketLuan.khachChuaNoi, JSON.stringify(rChot.ketLuan || null).slice(0, 300));
   ca('phễu NGUOC: "Hạt dao bào" chưa nói chất liệu -> không giữ kết luận', !(await timTriThucKemCongVaPheu('Hạt dao bào', caPheu)).ketLuan);
