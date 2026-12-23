@@ -20,7 +20,7 @@ for (const [ma, ten, re, dk] of [
   kiem(`${ma} ${ten}: nhắc kèm điều kiện, không báo chặn`, l.length > 0 && l.every((x) => x.level === 'NOTICE' && dk.test(x.text) && /chỉ khi hàng là/.test(x.text)), JSON.stringify(l));
 }
 for (const [ma, ten] of [['30049049', 'thuốc'], ['33049100', 'mỹ phẩm'], ['29391190', 'dược chất gây nghiện'], ['29371200', 'insulin'], ['29411011', 'amoxicillin'], ['29182200', 'aspirin'],
-  ['29349100', 'chất hướng thần nêu tên INN'], ['29397900', 'alkaloit độc']]) {
+  ['29349100', 'chất hướng thần nêu tên INN'], ['29397900', 'alkaloit độc'], ['29349990', 'mã gom hơn một trăm hoạt chất'], ['29341000', 'famotidin, meloxicam']]) {
   const l = dong(ma, /09\/2024\/TT-BYT/).filter(CS);
   kiem(`CA NGƯỢC ${ma} ${ten}: vẫn báo chặn`, l.some((x) => x.level === 'BLOCKING'), JSON.stringify(l));
 }
@@ -38,7 +38,11 @@ for (const [ma, ten] of [['30049049', 'thuốc'], ['33049100', 'mỹ phẩm'], [
   for (const [ma, ten, muc, doiChieu] of [
     ['28012000', 'Iod nguyên liệu dược', 'BLOCKING', 'DA_KIEM_KHOP'], ['28012000', 'iod nguyen lieu lam thuoc', 'BLOCKING', 'DA_KIEM_KHOP'], ['29054400', 'Sorbitol USP', 'BLOCKING', 'DA_KIEM_KHOP'],
     ['28012000', 'Iod công nghiệp', 'NOTICE', 'CHUA_KIEM'], ['28012000', 'Iod không dùng làm thuốc', 'NOTICE', 'CHUA_KIEM'], ['28332500', 'Đồng sulfat làm thuốc trừ nấm', 'NOTICE', 'CHUA_KIEM'], ['29393000', 'Cafein pha đồ uống', 'NOTICE', 'CHUA_KIEM'],
-    ['94016100', 'Ghế gỗ không thuộc phụ lục CITES', 'NOTICE', 'CHUA_KIEM'],
+    ['94016100', 'Ghế gỗ không thuộc phụ lục CITES', 'NOTICE', 'CHUA_KIEM'], ['01012900', 'Ngựa đua', 'NOTICE', 'CHUA_KIEM'],
+    // Bỏ dấu rồi mới so thì "được dùng" thành "dược dụng", "thuộc" thành "thuốc".
+    ['28182000', 'Nhôm oxit được dùng làm hạt mài', 'NOTICE', 'CHUA_KIEM'], ['28100020', 'Axit boric thuộc loại kỹ thuật cho gốm', 'NOTICE', 'CHUA_KIEM'], ['39039030', 'Polystyren để ép phun', 'NOTICE', 'CHUA_KIEM'],
+    ['38021010', 'Than hoạt tính dạng viên nén lọc nước', 'NOTICE', 'CHUA_KIEM'], ['34024100', 'Hoạt chất bề mặt cation cho dệt nhuộm', 'NOTICE', 'CHUA_KIEM'], ['28100020', 'axit boric duoc dung lam gom', 'NOTICE', 'CHUA_KIEM'],
+    ['29182100', 'Axit salicylic không được tiệt trùng dùng làm thuốc', 'BLOCKING', 'DA_KIEM_KHOP'],
   ]) { const l = cs(ma, ten); kiem(`${ma} "${ten}": ${muc}, ${doiChieu}`, l.level === muc && l.doiChieuTenHang === doiChieu, JSON.stringify(l)); }
   const t0 = Date.now(); for (const x of ['khong lam thuoc ', 'khong ', 'thuoc tru ', 'nguyen lieu ']) cs('28012000', x.repeat(40000)); kiem('tên hàng 40.000 cụm lặp dưới 2 giây mỗi mẫu', Date.now() - t0 < 8000, Date.now() - t0);
 }
