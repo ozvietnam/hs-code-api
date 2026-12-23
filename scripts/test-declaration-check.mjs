@@ -372,7 +372,7 @@ if (kq12?.dong) {
   const diesel = (nk, ngay) => ({ ngayDuKienDangKy: ngay, dongHang: [{ stt: 1, maHs: '27101971', moTa: 'Nhiên liệu diesel cho ô tô, DO 0,05S', xuatXu: 'SG', donViTinh: 'lít', thueSuatKhai: { nk, loai: 'MFN' } }] });
   resetServiceRate();
   const a = await call(diesel('0', '2026-11-20'));
-  check('K3 MFN tạm thời: diesel khai 0% ngày 20/11/2026 (NQ 43/2026) → DAT, nguồn có data/thue-tam-thoi.json', items(a._j, 1, 'K3').some((m) => m.trangThai === 'DAT' && (m.nguon || []).some((n) => /thue-tam-thoi/.test(n.duongDan))), items(a._j, 1, 'K3'));
+  check('K3 MFN tạm thời: diesel khai 0% ngày 20/11/2026 (NQ 43/2026) → DAT, nguồn ghi mức MFN tạm thời', items(a._j, 1, 'K3').some((m) => m.trangThai === 'DAT' && (m.nguon || []).some((n) => /MFN tạm thời/.test(n.duongDan))), items(a._j, 1, 'K3'));
   resetServiceRate();
   const b = await call(diesel('7', '2026-11-20'));
   check('K3 MFN tạm thời: diesel khai mức nền 7% khi đang áp 0% → lệch biểu', items(b._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU'), items(b._j, 1, 'K3'));
