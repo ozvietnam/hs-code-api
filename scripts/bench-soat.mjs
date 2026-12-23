@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-for (const k of ['HS_HO_SO', 'HS_HO_SO_THU_CALLERS', 'HS_K2_LOI', 'HS_SO_TAY', 'HS_SO_TAY_LOAI_TRU', 'HS_DATABASE_URL', 'HS_K2_DOC_LAP']) delete process.env[k];
+for (const k of ['HS_HO_SO', 'HS_HO_SO_THU_CALLERS', 'HS_K2_LOI', 'HS_SO_TAY', 'HS_DATABASE_URL', 'HS_K2_DOC_LAP']) delete process.env[k];
 process.env.HS_ACCESS_LOG = '0';
 globalThis.fetch = async () => { throw new Error('bench-soat: không được gọi mạng'); };
 const loiGoc = console.error; console.error = () => {}; console.warn = () => {};

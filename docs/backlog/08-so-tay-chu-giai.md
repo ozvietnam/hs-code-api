@@ -162,8 +162,8 @@ vừa là bộ phận. Giới hạn của số đo: mã của luồng không AI 
 câu hỏi + đúng đoạn luật có nguồn (≤ 1.500 ký tự), máy bổ sung chú giải + dòng biểu thuế của nhóm đích. AI đổi mã
 → `CHANGED`; giữ mã và mọi mục có câu trích **có thật trong hồ sơ gốc** → `EXPLAINED` (lưu `soTay.giaiTrinh[]` — hồ sơ
 giải trình); không → `UNRESOLVED` + cờ `review` "Sổ tay chú giải: …"; hết giờ → `NO_TIME` + cờ. Không hỏi lần hai.
-`HS_SO_TAY=full` thêm: nhóm đã có sổ tay thì gói vòng 2 dùng sổ tay thay chú giải thô bị cắt. `HS_SO_TAY_LOAI_TRU=
-pool+phrase` đổi cổng loại trừ sang chế độ chặt hơn. Phản hồi có khối `soTay {mode, outcome, challenges[], giaiTrinh[]}`.
+`HS_SO_TAY=full` thêm: nhóm đã có sổ tay thì gói vòng 2 dùng sổ tay thay chú giải thô bị cắt. Tham số
+`loaiTruRequire: 'pool+phrase'` của `soTayGates` đổi cổng loại trừ sang chế độ chặt hơn. Phản hồi có khối `soTay {mode, outcome, challenges[], giaiTrinh[]}`.
 
 Sửa kèm: nhóm máy chủ bổ sung (chốt chặn "nhóm chưa kiểm", nhóm đích sổ tay) không còn bị cắt khỏi trần 4 nhóm của gói.
 
