@@ -223,8 +223,6 @@ kiem('tổng số tệp theo 6 lớp khớp tổng số tệp thật', Object.va
 const tepLanTrongYeu = [
   'data/chu-giai-heading.json',
   'data/chu-giai-chuong.json',
-  'data/explanatory-notes.json',
-  'data/legal-notes-enriched.json',
   'data/notes.json',
   'data/so-tay/[0-9][0-9][0-9][0-9].json',
   'data/tax-enriched.json',

@@ -33,7 +33,7 @@ kiem('sơ đồ có cụm Cổng máy kiểm định tự động', doanSoDo.inc
 kiem('sơ đồ có kho Sổ tay nhóm 4 số', doanSoDo.includes('data/so-tay/'));
 kiem('sơ đồ có kho Sổ ranh giới PN6', doanSoDo.includes(['data', 'ho-so', 'ranh-gioi', ''].join('/')));
 kiem('sơ đồ có kho Tiền lệ', doanSoDo.includes('data/precedents.json'));
-kiem('sơ đồ có kho Chú giải', doanSoDo.includes('data/explanatory-notes.json'));
+kiem('sơ đồ có kho Chú giải', doanSoDo.includes('data/luat-goc/'));
 
 // ── 3. Kiểm định không lệch (Zero Drift) với hàm sinh từ máy ──────────────────────────────────────
 const mermaidChuan = sinhSoDoMermaid(dauNoi);
