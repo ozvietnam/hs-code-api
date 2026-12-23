@@ -111,9 +111,16 @@ check('giữ chữ mô tả hàng có nhãn hiệu trùng tên mô hình', loc.r
 check('engine hỏng: còn đúng mã lỗi', JSON.stringify(loc.engine) === '{"error":"LLM_FAILED"}', loc.engine);
 check('engine chạy êm: bỏ cả khối', !('engine' in boNoiBo({ engine: { provider: 'gemini', tier: 'standard', ms: 3 } })));
 check('llmError còn mã, bỏ lời nhà cung cấp', JSON.stringify(loc.llmError) === '{"code":"LLM_TIMEOUT"}', loc.llmError);
-const nguy = 'HTTP 502 from http://10.0.0.9:1/v1: 9router upstream sk-test-1';
-check('mã lỗi mang tên hãng, lời lỗi thô thành LLM_FAILED; retryable giữ cho Cổng', JSON.stringify(boNoiBo({ llmError: { code: 'GEMINI_ERROR', message: 'x', retryable: true }, engine: { error: nguy } })) === '{"llmError":{"code":"LLM_FAILED","retryable":true},"engine":{"error":"LLM_FAILED"}}');
-check('error, detail mang địa chỉ hoặc khoá: thay bằng câu chung, vẫn còn trường', ['error', 'detail'].every((k) => /^Dịch vụ AI đang lỗi/.test(boNoiBo({ [k]: nguy })[k])) && boNoiBo({ error: 'Invalid JSON body' }).error === 'Invalid JSON body');
+const MA_HANG = ['GEMINI_ERROR', 'GLM_ERROR', 'ZAI_TIMEOUT', 'lỗi thô', null];
+check('mã lỗi mang tên hãng hoặc lời thô thành LLM_FAILED; retryable giữ cho Cổng', MA_HANG.every((code) => JSON.stringify(boNoiBo({ llmError: { code, message: 'x', retryable: true } })) === '{"llmError":{"code":"LLM_FAILED","retryable":true}}')
+  && boNoiBo({ engine: { error: 'HTTP 502 9router' } }).engine.error === 'LLM_FAILED' && boNoiBo({ llmError: { code: 'NO_PRIVATE_LLM' } }).llmError.code === 'NO_PRIVATE_LLM');
+for (const tho of ['HTTP 502 from http://10.0.0.9:1/v1: upstream sk-test-1', 'connect ECONNREFUSED [::1]:11439', 'connect ECONNREFUSED localhost:11439', '401 Bearer eyJ.abc', 'ZAI_API_KEY missing',
+  'Error at run (/app/lib/llm-tier.js:123:12)', 'TypeError at loop (lib/engine-loop.js:123:45)', 'fetch failed: socket hang up', 'Không gọi được nhà cung cấp: minimax 529']) {
+  const r = boNoiBo({ error: tho, detail: tho, chiTiet: tho, anhBoVi: [tho] });
+  check(`lời lỗi thô không tới khách, trường vẫn còn: ${tho.slice(0, 40)}`, [r.error, r.detail, r.chiTiet, r.anhBoVi[0]].every((x) => x === 'Dịch vụ đang lỗi, thử lại sau ít phút.'), r);
+}
+check('câu của mình giữ nguyên', ['Invalid JSON body', 'Classify failed', 'description is required (min 3 chars)', 'Method not allowed — dùng POST', 'Cần ít nhất một trong: titleZh, specsZh'].every((c) => boNoiBo({ error: c }).error === c)
+  && boNoiBo({ anhBoVi: ['ảnh quá 3 MB'] }).anhBoVi[0] === 'ảnh quá 3 MB');
 check('usage và ngày giữ nguyên', loc.usage === goc.usage && JSON.stringify(loc.ngay) === JSON.stringify(goc.ngay));
 check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(loc)) === '["results","engine","dossier","llmError","usage","ngay"]'
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
@@ -125,6 +132,7 @@ for (const [vao, ra] of [
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],
   ['Sách Node.js runtime, đĩa chứa file.csv và cau-hinh.json', 'Sách Node.js runtime, đĩa chứa file.csv và cau-hinh.json'],
   ['scripts/abc.mjs#1', 'Dữ liệu OZ'],
+  ['[data/tax.json#64041190]', '[Biểu thuế xuất nhập khẩu, mục 64041190]'],
 ]) check(`tên nguồn đọc được: ${vao}`, boNoiBo(vao) === ra, boNoiBo(vao));
 {
   const t0 = Date.now(); boNoiBo('a.js#'.repeat(40000)); boNoiBo('x.json '.repeat(40000)); boNoiBo('data/'.repeat(40000) + '.js');
