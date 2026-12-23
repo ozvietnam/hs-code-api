@@ -540,9 +540,18 @@ ca('goc-thieu-chu-thi-bao-loi-va-khong-luu-dem', () => {
     can(hong.loi && hong.loiKho === true && mau.test(hong.loi[0]) && !hong.luaChon, `nguon thieu ${thieu.join()} phai bao loi: ${JSON.stringify(hong).slice(0, 120)}`);
     can(JSON.stringify(goiBac({ goc: true })) === GOC_LANH, `nguon lanh lai sau ${thieu.join()} thi goc phai du`);
   }
-  // Tên trong tệp chú giải thiếu thì gói vẫn dựng được bằng chữ Biểu, chỉ không kèm tenTheoChuGiai.
-  const thieuCg = voiNguonChu((id, that) => (id === 'chuong:76' ? null : that()), () => goiBac({ goc: true }));
-  can(!thieuCg.loi && !('tenTheoChuGiai' in thieuCg.luaChon.find((p) => p.id === 'phan:XV').chuong.find((c) => c.ma === '76')), 'thieu ten chu giai khong phai loi');
+  // Tên Chương trong tệp chú giải (bản ghi gốc chuong:<cc>) thiếu hay rỗng là lỗi kho ở bậc gốc và ở bậc Chương đó: không trả gói thiếu
+  // tenTheoChuGiai (Chương 51 chỉ có trọn tên ở khoá này). Chương khác không dùng tên ấy thì không bị ảnh hưởng.
+  for (const cc of ['76', '51', '98']) {
+    for (const rong of [null, '', '  \n']) {
+      const r = voiNguonChu((id, that) => (id === `chuong:${cc}` ? rong : that()), () => [goiBac({ goc: true }), goiBac({ chuong: cc, du: true }), goiBac({ chuong: cc }), JSON.stringify(goiBac({ chuong: '38', du: true }))]);
+      can(r.slice(0, 3).every((x) => laLoiKho(x, new RegExp(`^Nguồn chữ thiếu nguyên văn của 1 nút: chuong:${cc}\\.$`))), `thieu ten goc chuong:${cc} (${JSON.stringify(rong)}): ${JSON.stringify(r[0]).slice(0, 140)} | ${JSON.stringify(r[1]).slice(0, 140)}`);
+      can(r[3] === C38_LANH, `thieu ten goc chuong:${cc}: Chuong 38 khong duoc hong`);
+    }
+  }
+  const thieuNhieuTen = voiNguonChu((id, that) => (/^chuong:\d{2}$/.test(id) ? null : that()), () => goiBac({ goc: true }));
+  can(laLoiKho(thieuNhieuTen, /^Nguồn chữ thiếu nguyên văn của 97 nút: chuong:01, chuong:02, chuong:03, chuong:04, chuong:05, …\.$/), `thieu moi ten goc: ${JSON.stringify(thieuNhieuTen).slice(0, 160)}`);
+  can(JSON.stringify(goiBac({ goc: true })) === GOC_LANH && goiBac({ goc: true }).luaChon.find((p) => p.id === 'phan:XI').chuong.find((c) => c.ma === '51').tenTheoChuGiai === VAN.get('chuong:51'), 'go nguon thieu ten goc ra thi goc phai lanh, Chuong 51 co tenTheoChuGiai');
   // Không lưu đệm: nguồn chữ khác đi thì gói khác đi, gỡ ra thì về chữ kho ngay ở lần gọi kế.
   const ngoai = voiNguonChu((id) => `NGUON NGOAI ${id}`, () => goiBac({ goc: true }));
   can(ngoai.luaChon[0].chu === 'NGUON NGOAI phan:I', 'cam nguon ngoai thi goc phai lay chu nguon ngoai');
@@ -993,12 +1002,168 @@ ca('cua-api-huong-dan-chi-voi-chuong-va-503-khong-lo-duong-dan', () => {
   }
   can(goiCong({ chuong: '38', huongDan: 'co' }).code === 400 && goiCong({ huongDan: 'co' }).code === 400, 'co chuong thi huongDan la van la 400; khong co bo chon van la 400');
   can(JSON.stringify(goiCong({ chuong: '38', du: '1', huongDan: '0' }).json) === C38_LANH && JSON.stringify(goiCong({ chuong: '38', du: '1' }).json) === C38_LANH, 'du=1 khong duoc keo theo lop huong dan');
-  const eacces = () => { const e = new Error("EACCES: permission denied, open '/srv/app/hs-code-api/data/luat-goc/chuong.jsonl'"); e.code = 'EACCES'; throw e; };
-  const c503 = voiTepHong('chuong.jsonl', eacces, () => goiCong({ chuong: '38', du: '1' }));
-  can(c503.code === 503 && c503.json.error === 'GOI_BAC_LOI' && /EACCES/.test(c503.json.message) && /'chuong\.jsonl'/.test(c503.json.message) && !/[\\/]/.test(c503.json.message), `503 lo duong dan: ${JSON.stringify(c503.json)}`);
+  // Thông điệp 503 của lỗi bị ném chỉ ghép từ câu cố định, mã lỗi và tên tệp trần của e.path: không chép lời lỗi gốc, nên không có dấu
+  // phân cách đường dẫn, không có tên thư mục của máy chủ, không có chữ của tệp. Thử đường dẫn có dấu cách, kiểu Windows, kiểu UNC.
+  const DUONG_KIN = [
+    '/srv/oz user/hs code api/data/luat-goc/chuong.jsonl',
+    'C:\\Program Files\\oz hs\\data\\luat-goc\\chuong.jsonl',
+    '\\\\may-chu-tep-01\\chia-se\\hs\\data\\luat-goc\\chuong.jsonl',
+  ];
+  const LO = /[\\/]|oz user|hs code api|Program Files|oz hs|may-chu-tep-01|chia-se|luat-goc|permission denied|MAT-KHAU/;
+  const nemLoi = (code, duong, { coPath = true, ten = null } = {}) => () => { const e = new Error(`${code}: permission denied, open '${duong}' MAT-KHAU-BI-MAT`); e.code = code; if (coPath) e.path = duong; if (ten) e.name = ten; throw e; };
+  for (const duong of DUONG_KIN) {
+    const coDuong = voiTepHong('chuong.jsonl', nemLoi('EACCES', duong), () => goiCong({ chuong: '38', du: '1' }));
+    can(coDuong.code === 503 && coDuong.json.error === 'GOI_BAC_LOI' && coDuong.json.message === 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi EACCES, tệp chuong.jsonl).', `503 voi e.path ${duong}: ${JSON.stringify(coDuong.json)}`);
+    const khongPath = voiTepHong('chuong.jsonl', nemLoi('EACCES', duong, { coPath: false }), () => goiCong({ goc: '1' }));
+    can(khongPath.code === 503 && khongPath.json.message === 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi EACCES).', `503 khong e.path ${duong}: ${JSON.stringify(khongPath.json)}`);
+    // Thiếu tệp (ENOENT) đi đường lỗi kho: câu do lib soạn, cũng chỉ còn tên tệp trần, dù đường dẫn nằm ở e.path hay trong lời lỗi.
+    for (const coPath of [true, false]) {
+      const enoent = voiTepHong('chuong.jsonl', nemLoi('ENOENT', duong, { coPath }), () => [goiCong({ chuong: '38', du: '1' }), goiBac({ goc: true })]);
+      can(enoent[0].code === 503 && enoent[0].json.message === 'Kho luật gốc thiếu tệp chuong.jsonl.' && laLoiKho(enoent[1], /^Kho luật gốc thiếu tệp chuong\.jsonl\.$/), `ENOENT ${duong} coPath=${coPath}: ${JSON.stringify(enoent[0].json)}`);
+    }
+    // Lỗi thiếu tệp chỉ mang e.path (lời lỗi không trích đường dẫn): tên tệp lấy từ e.path. Không có cả hai thì không nêu tên tệp.
+    const chiPath = voiTepHong('chuong.jsonl', () => { const e = new Error('ENOENT: no such file or directory'); e.code = 'ENOENT'; e.path = duong; throw e; }, () => goiBac({ chuong: '38' }));
+    can(laLoiKho(chiPath, /^Kho luật gốc thiếu tệp chuong\.jsonl\.$/), `ENOENT chi co e.path ${duong}: ${JSON.stringify(chiPath)}`);
+    for (const r of [coDuong, khongPath]) can(!LO.test(r.json.message), `503 lo duong dan hoac loi goc: ${JSON.stringify(r.json)}`);
+  }
+  const khongTen = voiTepHong('chuong.jsonl', () => { const e = new Error('ENOENT'); e.code = 'ENOENT'; throw e; }, () => goiBac({ chuong: '38' }));
+  can(laLoiKho(khongTen, /^Kho luật gốc thiếu tệp\.$/), `ENOENT khong co duong dan: ${JSON.stringify(khongTen)}`);
+  // Mã lỗi lạ (không phải chữ, số, gạch dưới) không được chép: lùi về e.name, e.name cũng lạ thì ghi "Error".
+  const maLa = voiTepHong('chuong.jsonl', nemLoi('/srv/oz user/x', DUONG_KIN[0], { coPath: false }), () => goiCong({ chuong: '38' }));
+  can(maLa.code === 503 && maLa.json.message === 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi Error).' && !LO.test(maLa.json.message), `ma loi la: ${JSON.stringify(maLa.json)}`);
+  const tenLa = voiTepHong('chuong.jsonl', nemLoi('C:\\oz hs', DUONG_KIN[1], { coPath: false, ten: 'Lỗi ở /srv/oz user' }), () => goiCong({ chuong: '38' }));
+  can(tenLa.code === 503 && tenLa.json.message === 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi Error).', `ten loi la: ${JSON.stringify(tenLa.json)}`);
+  // Dòng sai cú pháp JSON: lời lỗi của JSON.parse có thể trích chữ của tệp (tuỳ bản Node); thông điệp 503 chỉ ghi tên loại lỗi.
+  const LOI_CU_PHAP = 'Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi SyntaxError).';
+  const dongSai = `${docTepKho('chuong.jsonl')}MAT-KHAU-BI-MAT{"id":"chuong:38:cg:99","lop":"LUAT"}\n`;
+  can(nem(() => voiTepHong('chuong.jsonl', () => dongSai, () => goiBac({ chuong: '38' }))) instanceof SyntaxError, 'dong sai cu phap van la loi doc (nem SyntaxError)');
+  const c503cp = voiTepHong('chuong.jsonl', () => dongSai, () => goiCong({ chuong: '38', du: '1' }));
+  can(c503cp.code === 503 && c503cp.json.message === LOI_CU_PHAP, `503 loi cu phap: ${JSON.stringify(c503cp.json)}`);
+  const trichChu = () => { throw new SyntaxError('Unexpected token \'M\', "MAT-KHAU-BI-MAT{"id""... is not valid JSON'); };
+  const c503tc = voiTepHong('phan.jsonl', trichChu, () => goiCong({ goc: '1' }));
+  can(c503tc.code === 503 && c503tc.json.message === LOI_CU_PHAP && !LO.test(c503tc.json.message), `503 loi goc trich chu cua tep: ${JSON.stringify(c503tc.json)}`);
   const thieuTep = voiTepHong('chuong.jsonl', () => null, () => goiBac({ chuong: '38' }));
   can(laLoiKho(thieuTep, /thiếu tệp chuong\.jsonl\./) && !/[\\/]/.test(thieuTep.loi[0]), `loi thieu tep chi neu ten tep: ${JSON.stringify(thieuTep)}`);
   can(goiCong({ chuong: '38', du: '1' }).code === 200, 'go nguon hong ra thi cong phai lanh');
+});
+// Bản ghi của phan.jsonl, chuong.jsonl phải hợp lệ: là đối tượng, id là chuỗi đúng dạng của kho, lop đúng là LUAT hoặc HUONG_DAN. Dòng đọc
+// được mà không hợp lệ thì không biết nó là chú giải của Phần, Chương nào và thuộc lớp nào: bậc gốc và MỌI gói bậc Chương báo lỗi kho,
+// nêu tên tệp và số bản ghi hỏng; không lặng lẽ bỏ bản ghi, không xếp nhầm một chú giải pháp lý sang lớp hướng dẫn.
+ca('ban-ghi-phan-chuong-khong-hop-le-thi-bao-loi-kho', () => {
+  const thayDong = (tep, id, f) => docTepKho(tep).split('\n').map((l) => (l && JSON.parse(l).id === id ? f(JSON.parse(l)) : l)).join('\n');
+  const boKhoa = (khoa) => (o) => { const b = { ...o }; delete b[khoa]; return JSON.stringify(b); };
+  const doi = (them) => (o) => JSON.stringify({ ...o, ...them });
+  const NUT = 'chuong:38:cg:1:a:2';
+  const bonGoi = () => [goiBac({ goc: true }), goiBac({ chuong: '38', du: true }), goiBac({ chuong: '38' }), goiBac({ chuong: '98', du: true })];
+  const tom = (ds) => JSON.stringify(ds.map((r) => r.loi || r.bac)).slice(0, 260);
+  const MAU_CHUONG = /^chuong\.jsonl hỏng: 1 bản ghi không hợp lệ \(không phải bản ghi, id không đúng dạng của kho, hoặc lop không phải LUAT, HUONG_DAN\)\.$/;
+  can(KHO_CHUONG.some((x) => x.id === NUT && x.lop === 'LUAT') && goiBac({ chuong: '38', du: true }).chuGiaiChuong.some((x) => x.id === NUT), 'nut thu phai la chu giai lop LUAT co trong goi lanh');
+  for (const [ten, f] of [
+    ['doi tuong rong', () => '{}'], ['null', () => 'null'], ['mang', () => '[]'], ['chuoi', () => `"${NUT}"`], ['so', () => '38'], ['true', () => 'true'],
+    ['khong co id', boKhoa('id')], ['id la so', doi({ id: 38 })], ['id rong', doi({ id: '' })], ['id sai dang', doi({ id: 'chuong:3B:cg:1:a:2' })],
+    ['id thieu mot so', doi({ id: 'chuong:3:cg:1:a:2' })], ['id cua tep khac', doi({ id: 'nhom:3808:ct:1' })], ['id co khoang trang dau', doi({ id: ` ${NUT}` })],
+    ['khong co lop', boKhoa('lop')], ['lop LUẬT', doi({ lop: 'LUẬT' })], ['lop luat', doi({ lop: 'luat' })], ['lop null', doi({ lop: null })], ['lop co khoang trang', doi({ lop: 'LUAT ' })], ['lop la mang', doi({ lop: ['LUAT'] })],
+  ]) {
+    const r = voiTepHong('chuong.jsonl', () => thayDong('chuong.jsonl', NUT, f), bonGoi);
+    can(r.every((x) => laLoiKho(x, MAU_CHUONG)), `chuong.jsonl, ${ten}: ${tom(r)}`);
+  }
+  // Bản ghi gốc của Chương hỏng: câu lỗi là "bản ghi không hợp lệ", không phải "thiếu bản ghi gốc" (tệp không cụt, tệp có bản ghi hỏng).
+  const gocHong = voiTepHong('chuong.jsonl', () => thayDong('chuong.jsonl', 'chuong:38', boKhoa('lop')), bonGoi);
+  can(gocHong.every((x) => laLoiKho(x, MAU_CHUONG)), `ban ghi goc chuong:38 hong: ${tom(gocHong)}`);
+  // phan.jsonl: một chú giải Phần VI bị mất lop thì mọi Chương của Phần VI (28 đến 38), Chương ngoài Phần và bậc gốc đều báo lỗi kho.
+  const MAU_PHAN = /^phan\.jsonl hỏng: 1 bản ghi không hợp lệ \(/;
+  const phanHong = voiTepHong('phan.jsonl', () => thayDong('phan.jsonl', 'phan:VI:cg:2', boKhoa('lop')), () => [goiBac({ goc: true }), goiBac({ chuong: '98', du: true }), ...CHUONG_BIEU.filter((cc) => phanCua(cc) === 'VI').flatMap((cc) => [goiBac({ chuong: cc, du: true }), goiBac({ chuong: cc })])]);
+  can(phanHong.length === 24 && phanHong.every((x) => laLoiKho(x, MAU_PHAN)), `phan.jsonl mat lop: ${tom(phanHong)}`);
+  // Hỏng ở cả hai tệp: nêu từng tệp với số đếm riêng, theo thứ tự đọc.
+  const haiTep = voiNhieuTep({
+    'phan.jsonl': `${thayDong('phan.jsonl', 'phan:VI:cg:2', () => '{}')}\nnull\n`,
+    'chuong.jsonl': `${thayDong('chuong.jsonl', NUT, boKhoa('id'))}\n[]\n{"id":"chuong:38:cg:99"}\n`,
+  }, bonGoi);
+  can(haiTep.every((x) => laLoiKho(x, /^phan\.jsonl hỏng: 2 bản ghi không hợp lệ; chuong\.jsonl hỏng: 3 bản ghi không hợp lệ \(/)), `hong o ca hai tep: ${tom(haiTep)}`);
+  // Chương mất hết nhóm trong Biểu mà bản ghi gốc của nó nằm trong số bản ghi hỏng: vẫn là lỗi kho, không thành "Chương không có trong Biểu".
+  const dongBieu = docTepKho('bieu.jsonl').split('\n').filter(Boolean);
+  const bieuMat38 = dongBieu.filter((l, i) => KHO_BIEU[i].id === 'bieu:38' || !KHO_BIEU[i].id.startsWith('bieu:38')).join('\n');
+  const matCaHai = voiNhieuTep({ 'bieu.jsonl': bieuMat38, 'chuong.jsonl': thayDong('chuong.jsonl', 'chuong:38', doi({ id: 'chuong:3B' })) }, () => [goiBac({ chuong: '38', du: true }), goiBac({ chuong: '38' })]);
+  can(matCaHai.every((x) => laLoiKho(x, MAU_CHUONG)), `Bieu mat nhom Chuong 38 va ban ghi goc hong: ${tom(matCaHai)}`);
+  // Cổng: 503, không phải 200 hay 400.
+  const cong = voiTepHong('chuong.jsonl', () => thayDong('chuong.jsonl', NUT, boKhoa('lop')), () => [goiCong({ goc: '1' }), goiCong({ chuong: '38', du: '1' }), goiCong({ chuong: '29' })]);
+  can(cong.every((c) => c.code === 503 && c.json.error === 'GOI_BAC_LOI' && /^chuong\.jsonl hỏng: 1 bản ghi không hợp lệ/.test(c.json.message)), `cong, ban ghi hong: ${JSON.stringify(cong).slice(0, 240)}`);
+  // Không báo oan: dòng trắng, dòng chỉ có khoảng trắng và cuối dòng kiểu Windows không phải bản ghi hỏng; bản ghi có thêm khoá lạ vẫn hợp lệ.
+  for (const tep of ['phan.jsonl', 'chuong.jsonl']) {
+    const van = docTepKho(tep);
+    for (const [ten, noiDung] of [['dong trang', `\n  \n${van}\n\t\n   \n`], ['cuoi dong Windows', van.split('\n').join('\r\n')], ['them khoa la', van.split('\n').map((l) => (l ? JSON.stringify({ ...JSON.parse(l), khoaLa: 1 }) : l)).join('\n')]]) {
+      const r = voiTepHong(tep, () => noiDung, () => [JSON.stringify(goiBac({ goc: true })), JSON.stringify(goiBac({ chuong: '38', du: true })), JSON.stringify(goiBac({ chuong: '29', du: true }))]);
+      can(r[0] === GOC_LANH && r[1] === C38_LANH && r[2] === C29_LANH, `${tep}, ${ten}: khong duoc bao loi oan hay doi goi`);
+    }
+  }
+  // Dòng sai cú pháp JSON vẫn là lỗi đọc như trước (ném SyntaxError), không phải bản ghi hỏng.
+  can(nem(() => voiTepHong('chuong.jsonl', () => thayDong('chuong.jsonl', NUT, (o) => JSON.stringify(o).slice(0, 40)), () => goiBac({ goc: true }))) instanceof SyntaxError, 'dong sai cu phap phai nem SyntaxError');
+  // Bậc 4 số trở xuống không đọc hai tệp này qua đường mới: không đổi.
+  const duoi = JSON.stringify(goiBac({ nut: '392690' }));
+  can(JSON.stringify(voiTepHong('chuong.jsonl', () => thayDong('chuong.jsonl', NUT, boKhoa('lop')), () => goiBac({ nut: '392690' }))) === duoi, 'bac duoi van nhu cu khi chuong.jsonl co ban ghi hong');
+  can(JSON.stringify(goiBac({ goc: true })) === GOC_LANH && JSON.stringify(goiBac({ chuong: '38', du: true })) === C38_LANH && JSON.stringify(goiBac({ chuong: '77' })) === LOI_DAU_VAO_CHUONG, 'go nguon hong ra thi goi phai lanh, Chuong 77 van la loi dau vao');
+});
+// Chương 98 không có chú giải chi tiết để đối chiếu nhóm, nên các phép soát còn lại phải phủ cả Chương này: Biểu mất trọn Chương 98,
+// Biểu còn dòng Chương 98 mà mất hết nhóm, hay chuong.jsonl mất bản ghi gốc của Chương 98 đều là lỗi kho, không phải gói thiếu Chương
+// hay lỗi đầu vào "Chương không có trong Biểu".
+ca('chuong-98-mat-trong-bieu-hay-trong-chuong-jsonl-thi-bao-loi-kho', () => {
+  const dongBieu = docTepKho('bieu.jsonl').split('\n').filter(Boolean);
+  const chiGiu = (dk) => dongBieu.filter((l, i) => dk(KHO_BIEU[i].id.slice(5))).join('\n');
+  const tom = (ds) => JSON.stringify(ds.map((r) => r.loi || r.bac || r.code)).slice(0, 300);
+  // 1. Biểu mất trọn Chương 98 (dòng Chương và mọi dòng dưới): gốc không được trả 96 Chương; bậc Chương 98 là lỗi kho.
+  const matTron = chiGiu((ma) => !ma.startsWith('98'));
+  can(!/"id":\s*"bieu:98/.test(matTron) && /"id":\s*"bieu:9706"/.test(matTron), 'ban thu phai mat tron Chuong 98 va con Chuong 97');
+  const r1 = voiTepHong('bieu.jsonl', () => matTron, () => [goiBac({ goc: true }), goiBac({ chuong: '98', du: true }), goiBac({ chuong: '98' })]);
+  can(laLoiKho(r1[0], /^Kho luật lệch danh sách Chương: Biểu thiếu Chương 98 \(/) && laLoiKho(r1[1], /^Biểu không có nhóm nào của Chương 98 /) && laLoiKho(r1[2], /^Biểu không có nhóm nào của Chương 98 /), `Bieu mat tron Chuong 98: ${tom(r1)}`);
+  // 2. Biểu còn dòng Chương 98 nhưng mất mọi nhóm của Chương 98 (tệp cụt đúng ranh giới giữa Chương 97 và 98): bậc Chương 98 là lỗi kho.
+  const matNhom = chiGiu((ma) => ma === '98' || !ma.startsWith('98'));
+  can(/"id":\s*"bieu:98"/.test(matNhom) && !/"id":\s*"bieu:98\d/.test(matNhom), 'ban thu phai con dong Chuong 98 va mat moi nhom cua no');
+  const r2 = voiTepHong('bieu.jsonl', () => matNhom, () => [goiBac({ chuong: '98', du: true }), goiBac({ chuong: '98' }), goiCong({ chuong: '98', du: '1' })]);
+  can(laLoiKho(r2[0], /^Biểu không có nhóm nào của Chương 98 dù chuong\.jsonl có Chương này/) && laLoiKho(r2[1], /^Biểu không có nhóm nào của Chương 98 /) && r2[2].code === 503 && /Chương 98/.test(r2[2].json.message), `Bieu mat nhom Chuong 98: ${tom(r2)} ${JSON.stringify(r2[2].json)}`);
+  // 3. chuong.jsonl mất riêng bản ghi gốc của Chương 98 (chú giải còn nguyên): gốc và bậc Chương 98 lỗi; Chương 97 không bị ảnh hưởng.
+  const boGoc98 = docTepKho('chuong.jsonl').split('\n').filter((l) => !l || JSON.parse(l).id !== 'chuong:98').join('\n');
+  can(/"chuong:98:cg:2:1"/.test(boGoc98) && !/"id":\s*"chuong:98"/.test(boGoc98), 'ban thu phai con chu giai va mat ban ghi goc Chuong 98');
+  const r3 = voiTepHong('chuong.jsonl', () => boGoc98, () => [goiBac({ goc: true }), goiBac({ chuong: '98', du: true }), goiBac({ chuong: '98' }), goiBac({ chuong: '97', du: true })]);
+  can(laLoiKho(r3[0], /chuong\.jsonl thiếu bản ghi gốc của Chương 98\.$/) && laLoiKho(r3[1], /^Kho luật thiếu bản ghi gốc chuong:98 /) && laLoiKho(r3[2], /chuong:98/) && !r3[3].loi, `chuong.jsonl mat ban ghi goc Chuong 98: ${tom(r3)}`);
+  can(JSON.stringify(goiBac({ goc: true })) === GOC_LANH && !goiBac({ chuong: '98', du: true }).loi, 'go nguon hong ra thi goi phai lanh');
+});
+// Phép soát "Biểu đủ nhóm" dựa vào chú giải nhóm của nhom.jsonl. Kho có trên đĩa mà nhom.jsonl không có (hoặc không có chú giải nhóm nào)
+// thì phép soát không chạy được: bậc gốc và mọi bậc Chương báo lỗi kho nêu tên tệp, không lặng lẽ bỏ soát. Chế độ không đĩa (cả thư mục
+// kho không có trên đĩa, chữ lấy qua nguồn cắm) thì giữ như cũ: không soát chéo được, không báo lỗi oan.
+ca('thieu-nhom-jsonl-thi-bao-loi-kho-con-khong-dia-thi-nhu-cu', () => {
+  const ghim = require('../lib/tri-thuc/ghim-toa-do.js');
+  const bonGoi = () => [goiBac({ goc: true }), goiBac({ chuong: '38', du: true }), goiBac({ chuong: '38' }), goiBac({ chuong: '98', du: true })];
+  const tom = (ds) => JSON.stringify(ds.map((r) => r.loi || r.bac)).slice(0, 260);
+  const MAU = /^Kho luật gốc thiếu tệp nhom\.jsonl hoặc tệp không có chú giải nhóm nào: không soát được Biểu có đủ nhóm 4 số hay không\.$/;
+  // 1. Nguồn cắm báo nhom.jsonl không có (kho chữ đã nạp vẫn lành): lỗi kho ở cả hai bậc; gỡ nguồn ra, KHÔNG đặt lại bộ đệm, gói lành ngay.
+  const khongCo = { doc: () => undefined, co: (rel) => (rel === 'luat-goc/nhom.jsonl' ? false : undefined) };
+  const r1 = voiNguonTep(khongCo, bonGoi, { datLaiSau: false });
+  can(r1.every((x) => laLoiKho(x, MAU)), `nguon bao khong co nhom.jsonl: ${tom(r1)}`);
+  can(JSON.stringify(goiBac({ goc: true })) === GOC_LANH && JSON.stringify(goiBac({ chuong: '38', du: true })) === C38_LANH, 'nhom.jsonl co lai thi goi phai lanh ma khong can dat lai bo dem');
+  const cong = voiNguonTep(khongCo, () => [goiCong({ goc: '1' }), goiCong({ chuong: '38', du: '1' })]);
+  can(cong.every((c) => c.code === 503 && c.json.error === 'GOI_BAC_LOI' && MAU.test(c.json.message)), `cong, thieu nhom.jsonl: ${JSON.stringify(cong).slice(0, 240)}`);
+  const duoi = JSON.stringify(goiBac({ nut: '392690' }));
+  can(JSON.stringify(voiNguonTep(khongCo, () => goiBac({ nut: '392690' }))) === duoi, 'bac duoi van nhu cu khi thieu nhom.jsonl');
+  // 2. Ở mức đĩa. Kho chữ (ghim-toa-do) đọc thẳng đĩa, nên dựng tình huống bằng cách thay hàm đọc đĩa rồi nạp lại kho chữ.
+  const docGoc = fs.readFileSync; const lietKeGoc = fs.readdirSync;
+  const LA_NHOM = /[\\/]luat-goc[\\/]nhom\.jsonl$/; const LA_THU_MUC_KHO = /[\\/]luat-goc[\\/]?$/;
+  try {
+    // 2a. Không đĩa: thư mục kho không có trên đĩa (nạp kho chữ ném ENOENT), chữ lấy qua nguồn cắm. Không soát chéo được, gói như cũ từng byte.
+    fs.readdirSync = function lietKeThu(p, ...a) { if (LA_THU_MUC_KHO.test(String(p))) { const e = new Error(`ENOENT: no such file or directory, scandir '${p}'`); e.code = 'ENOENT'; throw e; } return lietKeGoc.call(this, p, ...a); };
+    ghim.datLai(); datLaiGoiBac();
+    datNguonChu((id) => (VAN.has(id) ? VAN.get(id) : null));
+    const loiNap = nem(() => nap());
+    can(loiNap && loiNap.code === 'ENOENT', 'ca kiem phai dung duoc che do khong dia (nap kho chu nem ENOENT)');
+    const khongDia = [JSON.stringify(goiBac({ goc: true })), JSON.stringify(goiBac({ chuong: '38', du: true })), JSON.stringify(goiBac({ chuong: '98', du: true }))];
+    can(khongDia[0] === GOC_LANH && khongDia[1] === C38_LANH && !JSON.parse(khongDia[2]).loi, `khong dia, nguon lanh: khong duoc bao loi oan: ${khongDia[0].slice(0, 160)}`);
+    datNguonChu(null); fs.readdirSync = lietKeGoc;
+    // 2b. Kho có trên đĩa, nhom.jsonl có nhưng rỗng: kho chữ nạp được mà không mang chú giải nhóm nào. Cũng là lỗi kho.
+    fs.readFileSync = function docThu(p, ...a) { return LA_NHOM.test(String(p)) ? '' : docGoc.call(this, p, ...a); };
+    ghim.datLai(); datLaiGoiBac();
+    const r2 = bonGoi();
+    can(r2.every((x) => laLoiKho(x, MAU)), `nhom.jsonl rong tren dia: ${tom(r2)}`);
+  } finally { fs.readFileSync = docGoc; fs.readdirSync = lietKeGoc; datNguonChu(null); ghim.datLai(); datLaiGoiBac(); }
+  can(JSON.stringify(goiBac({ goc: true })) === GOC_LANH && JSON.stringify(goiBac({ chuong: '38', du: true })) === C38_LANH && JSON.stringify(goiBac({ chuong: '29', du: true })) === C29_LANH, 'tra dia ve nguyen trang va nap lai kho chu thi goi phai lanh');
 });
 ca('di-tu-goc-toi-dong-8-so', () => {
   const q = 'găng lau người tẩm sẵn dung dịch sát khuẩn';

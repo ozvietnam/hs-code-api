@@ -542,17 +542,23 @@ module.exports = async function handler(req, res) {
     if (!nutQ && !ungVien.length && !gocQ && !chuongQ) return saiDauVao('Cần ?goc=1, ?chuong=<chương 2 số>, ?ungVien=<nhóm 4 số, cách nhau dấu phẩy> hoặc ?nut=<mã HS 4–8 số hoặc nút bieu:…>.');
     // Bậc gốc và bậc Chương không đi chung với bộ chọn khác (kể cả đi chung với nhau): gọi lẫn thì báo sai, không tự chọn hộ.
     if ((gocQ || chuongQ) && (nutQ || ungVien.length || (gocQ && chuongQ))) return saiDauVao('Mỗi lần gọi chỉ dùng MỘT bộ chọn: goc, chuong, ungVien hoặc nut.');
-    // Thông điệp lỗi 503 không mang đường dẫn tuyệt đối của máy chủ: đường dẫn nào cũng chỉ còn tên tệp.
-    const chiTenTep = (s) => String(s).replace(/(^|[\s'"(])(?:[A-Za-z]:)?(?:[\\/][^\\/\s'"]+)+/g, (m, truoc) => truoc + m.slice(Math.max(m.lastIndexOf('/'), m.lastIndexOf('\\')) + 1));
+    // Thông điệp 503 của một lỗi bị ném không chép lời lỗi gốc (lời lỗi của hệ thống mang đường dẫn máy chủ, lời lỗi JSON mang chữ của
+    // tệp): chỉ ghép từ phần an toàn là một câu cố định, mã lỗi (e.code, không có thì e.name) và tên tệp trần của e.path nếu có.
+    const thongDiepLoiNem = (e) => {
+      const ma = [e && e.code, e && e.name].find((x) => typeof x === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(x)) || 'Error';
+      const tep = e && typeof e.path === 'string' && e.path ? path.win32.basename(e.path) : '';
+      return `Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi ${ma}${tep ? `, tệp ${tep}` : ''}).`;
+    };
     try {
       const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, ...(chuongQ ? { chuong: chuongQ } : {}), ...(gocQ ? { goc: true } : {}), q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}), ...(kemHuongDan ? { kemHuongDan: true } : {}) });
-      // Lỗi của kho (đọc không được, thiếu tệp, thiếu chữ) không phải lỗi đầu vào: trả 503 như mọi lỗi đọc khác.
-      if (kq.loi && kq.loiKho) return res.status(503).json({ error: 'GOI_BAC_LOI', message: chiTenTep(kq.loi.join(' ')).slice(0, 200) });
+      // Lỗi của kho (đọc không được, thiếu tệp, thiếu chữ) không phải lỗi đầu vào: trả 503 như mọi lỗi đọc khác. Câu lỗi kho do
+      // lib/tri-thuc/goi-bac.js tự soạn (tên tệp trần, id nút, số đếm), không mang lời lỗi gốc hay đường dẫn của máy chủ.
+      if (kq.loi && kq.loiKho) return res.status(503).json({ error: 'GOI_BAC_LOI', message: kq.loi.join(' ').slice(0, 200) });
       if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);
     } catch (e) {
-      return res.status(503).json({ error: 'GOI_BAC_LOI', message: chiTenTep((e && e.message) || e).slice(0, 200) });
+      return res.status(503).json({ error: 'GOI_BAC_LOI', message: thongDiepLoiNem(e).slice(0, 200) });
     }
   }
 
