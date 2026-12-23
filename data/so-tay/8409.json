@@ -102,41 +102,129 @@
     {
       "hs6": "840910",
       "thuTu": 1,
-      "dieuKien": "không phải: Bơm phun; Trục quay (trục khuỷu) và trục cam; hộp số; bugi",
+      "dieuKien": "không phải: Bơm phun",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": [
-        "Bơm phun",
-        "Trục quay (trục khuỷu) và trục cam",
-        "hộp số",
-        "bugi"
-      ],
+      "value": "Bơm phun",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "bơm phun các loại",
-        "trục quay (trục khuỷu) và trục cam",
-        "hộp số (nhóm 84.83)",
-        "bugi đánh lửa hoặc làm nóng"
+        "bơm phun"
       ],
       "nguon": "nhom8409.nhom",
-      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "trich": "(a) Bơm phun các loại (nhóm 84.13)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "840910",
       "thuTu": 1,
-      "dieuKien": "không phải: khởi động hoặc mồi",
-      "fact": "congDung",
-      "op": "CONG_DUNG",
-      "value": "khởi động hoặc mồi",
+      "dieuKien": "không phải: Trục quay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Trục quay",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "dùng khởi động hoặc mồi"
+        "trục quay"
       ],
       "nguon": "nhom8409.nhom",
-      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "trich": "(b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "không phải: trục khuỷu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trục khuỷu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục khuỷu"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "trục khuỷu) và trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "không phải: trục cam",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trục cam",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục cam"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "không phải: hộp số",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hộp số",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp số"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "hộp số (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "không phải: thiết bị điện dùng khởi động",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thiết bị điện dùng khởi động",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị điện dùng khởi động"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "không phải: thiết bị điện dùng để mồi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thiết bị điện mồi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khởi động hoặc mồi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11) … Thiết bị điện … mồi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840910",
+      "thuTu": 1,
+      "dieuKien": "không phải: bugi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bugi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bugi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -180,81 +268,129 @@
     {
       "hs6": "840991",
       "thuTu": 2,
-      "dieuKien": "không phải: Bơm phun; Trục quay (trục khuỷu) và trục cam; hộp số; bugi",
+      "dieuKien": "không phải: Bơm phun",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": [
-        "Bơm phun",
-        "Trục quay (trục khuỷu) và trục cam",
-        "hộp số",
-        "bugi"
-      ],
+      "value": "Bơm phun",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "bơm phun các loại",
-        "trục quay (trục khuỷu) và trục cam",
-        "hộp số (nhóm 84.83)",
-        "bugi đánh lửa hoặc làm nóng"
+        "bơm phun"
       ],
       "nguon": "nhom8409.nhom",
-      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "trich": "(a) Bơm phun các loại (nhóm 84.13)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "840991",
       "thuTu": 2,
-      "dieuKien": "không phải: khởi động hoặc mồi",
-      "fact": "congDung",
-      "op": "CONG_DUNG",
-      "value": "khởi động hoặc mồi",
-      "donVi": null,
-      "chieu": "PHAI_KHONG",
-      "tuKhoa": [
-        "dùng khởi động hoặc mồi"
-      ],
-      "nguon": "nhom8409.nhom",
-      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "840999",
-      "thuTu": 3,
-      "dieuKien": "không phải: Bơm phun; Trục quay (trục khuỷu) và trục cam; hộp số; bugi",
+      "dieuKien": "không phải: Trục quay",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": [
-        "Bơm phun",
-        "Trục quay (trục khuỷu) và trục cam",
-        "hộp số",
-        "bugi"
-      ],
+      "value": "Trục quay",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "bơm phun các loại",
-        "trục quay (trục khuỷu) và trục cam",
-        "hộp số (nhóm 84.83)",
-        "bugi đánh lửa hoặc làm nóng"
+        "trục quay"
       ],
       "nguon": "nhom8409.nhom",
-      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "trich": "(b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840999",
-      "thuTu": 3,
-      "dieuKien": "không phải: khởi động hoặc mồi",
-      "fact": "congDung",
-      "op": "CONG_DUNG",
-      "value": "khởi động hoặc mồi",
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "không phải: trục khuỷu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trục khuỷu",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "dùng khởi động hoặc mồi"
+        "trục khuỷu"
       ],
       "nguon": "nhom8409.nhom",
-      "trich": "nhóm này không bao gồm: (a) Bơm phun các loại (nhóm 84.13). (b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83); hộp số (nhóm 84.83). (c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "trich": "trục khuỷu) và trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "không phải: trục cam",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trục cam",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục cam"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "không phải: hộp số",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hộp số",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp số"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "hộp số (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "không phải: thiết bị điện dùng khởi động",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thiết bị điện dùng khởi động",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị điện dùng khởi động"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "không phải: thiết bị điện dùng để mồi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thiết bị điện mồi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khởi động hoặc mồi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11) … Thiết bị điện … mồi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840991",
+      "thuTu": 2,
+      "dieuKien": "không phải: bugi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bugi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bugi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -263,6 +399,134 @@
       "phanConLai": true,
       "nguon": "tieuDe.840999",
       "trich": "840999 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: Bơm phun",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bơm phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bơm phun"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(a) Bơm phun các loại (nhóm 84.13)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: Trục quay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Trục quay",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục quay"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(b) Trục quay (trục khuỷu) và trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: trục khuỷu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trục khuỷu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục khuỷu"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "trục khuỷu) và trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: trục cam",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trục cam",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trục cam"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "trục cam (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: hộp số",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "hộp số",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp số"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "hộp số (nhóm 84.83)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: thiết bị điện dùng khởi động",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thiết bị điện dùng khởi động",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị điện dùng khởi động"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: thiết bị điện dùng để mồi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Thiết bị điện mồi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khởi động hoặc mồi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "(c) Thiết bị điện dùng khởi động hoặc mồi, (kể cả bugi đánh lửa hoặc làm nóng) (nhóm 85.11) … Thiết bị điện … mồi",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840999",
+      "thuTu": 3,
+      "dieuKien": "không phải: bugi",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bugi",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bugi"
+      ],
+      "nguon": "nhom8409.nhom",
+      "trich": "bugi đánh lửa hoặc làm nóng) (nhóm 85.11)",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -4511,8 +4775,8 @@
     "ms": 45
   },
   "kiemTra": {
-    "tong": 142,
-    "dat": 142,
+    "tong": 160,
+    "dat": 160,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -4526,7 +4790,7 @@
     },
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 10,
+      "soMuc": 28,
       "soPhanNhom": 3,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }

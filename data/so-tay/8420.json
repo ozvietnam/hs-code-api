@@ -169,79 +169,234 @@
     {
       "hs6": "842010",
       "thuTu": 1,
-      "dieuKien": "không phải: Máy sấy kiểu trục lăn; Dụng cụ nén nho; Máy nghiền kiểu con lăn; Máy nghiền kiểu trụ; Máy vắt quần áo; cán kim loại; dát phẳng kim loại; dập nổi trên tấm kim loại; sản xuất thủy tinh dạng tấm phẳng bằng cách cán; cán dùng để gia công thủy tinh",
-      "fact": "tenLoai",
-      "op": "TEN_LOAI",
-      "value": [
-        "Máy sấy kiểu trục lăn",
-        "Dụng cụ nén nho",
-        "Máy nghiền kiểu con lăn",
-        "Máy nghiền kiểu trụ",
-        "Máy vắt quần áo",
-        "cán kim loại",
-        "dát phẳng kim loại",
-        "dập nổi trên tấm kim loại",
-        "sản xuất thủy tinh dạng tấm phẳng bằng cách cán",
-        "cán dùng để gia công thủy tinh"
-      ],
-      "donVi": null,
-      "chieu": "PHAI_KHONG",
-      "tuKhoa": [
-        "máy sấy",
-        "nén nho",
-        "máy nghiền",
-        "vắt quần áo",
-        "cán kim loại",
-        "dát phẳng kim loại",
-        "dập nổi trên tấm kim loại",
-        "sản xuất thủy tinh",
-        "gia công thủy tinh"
-      ],
-      "nguon": "nhom8420.nhom",
-      "trich": "(a) Máy sấy kiểu trục lăn cho vải, giấy,... (nhóm 84.19 hoặc 84.51). (b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35). (c) Máy nghiền kiểu con lăn (nhóm 84.36, 84.74 hoặc 84.79). (d) Máy nghiền kiểu trụ dùng trong nghiền bột (nhóm 84.37). (e) Máy vắt quần áo (nhóm 84.51). (f) Máy cán kim loại (nhóm 84.55). (g) Máy dát phẳng kim loại (nhóm 84.62) và các máy dập nổi trên tấm kim loại (nhóm 84.63). (h) Máy dùng để sản xuất thủy tinh dạng tấm phẳng bằng cách cán, và máy cán dùng để gia công thủy tinh (nhóm 84.75)",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "842010",
-      "thuTu": 1,
       "phanConLai": true,
       "nguon": "tieuDe.842010",
       "trich": "842010 Máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "842091",
-      "thuTu": 2,
-      "dieuKien": "không phải: Máy sấy kiểu trục lăn; Dụng cụ nén nho; Máy nghiền kiểu con lăn; Máy nghiền kiểu trụ; Máy vắt quần áo; cán kim loại; dát phẳng kim loại; dập nổi trên tấm kim loại; sản xuất thủy tinh dạng tấm phẳng bằng cách cán; cán dùng để gia công thủy tinh",
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy sấy kiểu trục lăn",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": [
-        "Máy sấy kiểu trục lăn",
-        "Dụng cụ nén nho",
-        "Máy nghiền kiểu con lăn",
-        "Máy nghiền kiểu trụ",
-        "Máy vắt quần áo",
-        "cán kim loại",
-        "dát phẳng kim loại",
-        "dập nổi trên tấm kim loại",
-        "sản xuất thủy tinh dạng tấm phẳng bằng cách cán",
-        "cán dùng để gia công thủy tinh"
-      ],
+      "value": "Máy sấy",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "máy sấy",
-        "nén nho",
-        "máy nghiền",
-        "vắt quần áo",
-        "cán kim loại",
-        "dát phẳng kim loại",
-        "dập nổi trên tấm kim loại",
-        "sản xuất thủy tinh",
+        "máy sấy"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(a) Máy sấy kiểu trục lăn cho vải, giấy,... (nhóm 84.19 hoặc 84.51)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: dụng cụ nén nho để làm rượu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nén nho",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nén nho"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: dụng cụ nén hoa quả để làm rượu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nén hoa quả",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hoa quả để làm rượu",
+        "nén hoa quả"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35) … nén … hoa quả",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền kiểu con lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(c) Máy nghiền kiểu con lăn (nhóm 84.36, 84.74 hoặc 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền kiểu trụ dùng trong nghiền bột",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nghiền kiểu trụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nghiền kiểu trụ"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(d) Máy nghiền kiểu trụ dùng trong nghiền bột (nhóm 84.37)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy vắt quần áo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "vắt quần áo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "vắt quần áo"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(e) Máy vắt quần áo (nhóm 84.51)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cán kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cán kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cán kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(f) Máy cán kim loại (nhóm 84.55)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy dát phẳng kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dát phẳng kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dát phẳng kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(g) Máy dát phẳng kim loại (nhóm 84.62)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy dập nổi trên tấm kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập nổi trên tấm kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập nổi trên tấm kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "các máy dập nổi trên tấm kim loại (nhóm 84.63)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy sản xuất thủy tinh dạng tấm phẳng bằng cách cán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "sản xuất thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "sản xuất thủy tinh"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(h) Máy dùng để sản xuất thủy tinh dạng tấm phẳng bằng cách cán, và máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cán dùng để gia công thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
         "gia công thủy tinh"
       ],
       "nguon": "nhom8420.nhom",
-      "trich": "(a) Máy sấy kiểu trục lăn cho vải, giấy,... (nhóm 84.19 hoặc 84.51). (b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35). (c) Máy nghiền kiểu con lăn (nhóm 84.36, 84.74 hoặc 84.79). (d) Máy nghiền kiểu trụ dùng trong nghiền bột (nhóm 84.37). (e) Máy vắt quần áo (nhóm 84.51). (f) Máy cán kim loại (nhóm 84.55). (g) Máy dát phẳng kim loại (nhóm 84.62) và các máy dập nổi trên tấm kim loại (nhóm 84.63). (h) Máy dùng để sản xuất thủy tinh dạng tấm phẳng bằng cách cán, và máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "trich": "máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cán ép và gia công kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "Trừ các loại máy dùng để cán ép và gia công kim loại thuộc nhóm 84.55, 84.62 hoặc 84.63",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy dùng để cán, ép kim loại",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kim loại"
+      ],
+      "nguon": "tieuDe.8420",
+      "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng.",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842010",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy dùng để cán, ép thủy tinh",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thủy tinh"
+      ],
+      "nguon": "tieuDe.8420",
+      "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -271,38 +426,228 @@
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "842099",
-      "thuTu": 3,
-      "dieuKien": "không phải: Máy sấy kiểu trục lăn; Dụng cụ nén nho; Máy nghiền kiểu con lăn; Máy nghiền kiểu trụ; Máy vắt quần áo; cán kim loại; dát phẳng kim loại; dập nổi trên tấm kim loại; sản xuất thủy tinh dạng tấm phẳng bằng cách cán; cán dùng để gia công thủy tinh",
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy sấy kiểu trục lăn",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": [
-        "Máy sấy kiểu trục lăn",
-        "Dụng cụ nén nho",
-        "Máy nghiền kiểu con lăn",
-        "Máy nghiền kiểu trụ",
-        "Máy vắt quần áo",
-        "cán kim loại",
-        "dát phẳng kim loại",
-        "dập nổi trên tấm kim loại",
-        "sản xuất thủy tinh dạng tấm phẳng bằng cách cán",
-        "cán dùng để gia công thủy tinh"
-      ],
+      "value": "Máy sấy",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "máy sấy",
-        "nén nho",
-        "máy nghiền",
-        "vắt quần áo",
-        "cán kim loại",
-        "dát phẳng kim loại",
-        "dập nổi trên tấm kim loại",
-        "sản xuất thủy tinh",
+        "máy sấy"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(a) Máy sấy kiểu trục lăn cho vải, giấy,... (nhóm 84.19 hoặc 84.51)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: dụng cụ nén nho để làm rượu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nén nho",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nén nho"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: dụng cụ nén hoa quả để làm rượu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nén hoa quả",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hoa quả để làm rượu",
+        "nén hoa quả"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35) … nén … hoa quả",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền kiểu con lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(c) Máy nghiền kiểu con lăn (nhóm 84.36, 84.74 hoặc 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền kiểu trụ dùng trong nghiền bột",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nghiền kiểu trụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nghiền kiểu trụ"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(d) Máy nghiền kiểu trụ dùng trong nghiền bột (nhóm 84.37)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy vắt quần áo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "vắt quần áo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "vắt quần áo"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(e) Máy vắt quần áo (nhóm 84.51)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cán kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cán kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cán kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(f) Máy cán kim loại (nhóm 84.55)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy dát phẳng kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dát phẳng kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dát phẳng kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(g) Máy dát phẳng kim loại (nhóm 84.62)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy dập nổi trên tấm kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập nổi trên tấm kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập nổi trên tấm kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "các máy dập nổi trên tấm kim loại (nhóm 84.63)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy sản xuất thủy tinh dạng tấm phẳng bằng cách cán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "sản xuất thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "sản xuất thủy tinh"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(h) Máy dùng để sản xuất thủy tinh dạng tấm phẳng bằng cách cán, và máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cán dùng để gia công thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
         "gia công thủy tinh"
       ],
       "nguon": "nhom8420.nhom",
-      "trich": "(a) Máy sấy kiểu trục lăn cho vải, giấy,... (nhóm 84.19 hoặc 84.51). (b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35). (c) Máy nghiền kiểu con lăn (nhóm 84.36, 84.74 hoặc 84.79). (d) Máy nghiền kiểu trụ dùng trong nghiền bột (nhóm 84.37). (e) Máy vắt quần áo (nhóm 84.51). (f) Máy cán kim loại (nhóm 84.55). (g) Máy dát phẳng kim loại (nhóm 84.62) và các máy dập nổi trên tấm kim loại (nhóm 84.63). (h) Máy dùng để sản xuất thủy tinh dạng tấm phẳng bằng cách cán, và máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "trich": "máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cán ép và gia công kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "Trừ các loại máy dùng để cán ép và gia công kim loại thuộc nhóm 84.55, 84.62 hoặc 84.63",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy dùng để cán, ép kim loại",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kim loại"
+      ],
+      "nguon": "tieuDe.8420",
+      "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng.",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842091",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy dùng để cán, ép thủy tinh",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thủy tinh"
+      ],
+      "nguon": "tieuDe.8420",
+      "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng.",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -322,6 +667,231 @@
       "phanConLai": true,
       "nguon": "tieuDe.842099",
       "trich": "842099 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy sấy kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy sấy",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy sấy"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(a) Máy sấy kiểu trục lăn cho vải, giấy,... (nhóm 84.19 hoặc 84.51)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: dụng cụ nén nho để làm rượu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nén nho",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nén nho"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: dụng cụ nén hoa quả để làm rượu",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nén hoa quả",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hoa quả để làm rượu",
+        "nén hoa quả"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(b) Dụng cụ nén nho, hoa quả để làm rượu (nhóm 84.35) … nén … hoa quả",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền kiểu con lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nghiền",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(c) Máy nghiền kiểu con lăn (nhóm 84.36, 84.74 hoặc 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền kiểu trụ dùng trong nghiền bột",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nghiền kiểu trụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nghiền kiểu trụ"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(d) Máy nghiền kiểu trụ dùng trong nghiền bột (nhóm 84.37)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy vắt quần áo",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "vắt quần áo",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "vắt quần áo"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(e) Máy vắt quần áo (nhóm 84.51)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cán kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cán kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cán kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(f) Máy cán kim loại (nhóm 84.55)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy dát phẳng kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dát phẳng kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dát phẳng kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(g) Máy dát phẳng kim loại (nhóm 84.62)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy dập nổi trên tấm kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "dập nổi trên tấm kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "dập nổi trên tấm kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "các máy dập nổi trên tấm kim loại (nhóm 84.63)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy sản xuất thủy tinh dạng tấm phẳng bằng cách cán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "sản xuất thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "sản xuất thủy tinh"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "(h) Máy dùng để sản xuất thủy tinh dạng tấm phẳng bằng cách cán, và máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cán dùng để gia công thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "máy cán dùng để gia công thủy tinh (nhóm 84.75)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cán ép và gia công kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công kim loại"
+      ],
+      "nguon": "nhom8420.nhom",
+      "trich": "Trừ các loại máy dùng để cán ép và gia công kim loại thuộc nhóm 84.55, 84.62 hoặc 84.63",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy dùng để cán, ép kim loại",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "kim loại",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "kim loại"
+      ],
+      "nguon": "tieuDe.8420",
+      "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng.",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842099",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy dùng để cán, ép thủy tinh",
+      "fact": "chatLieu",
+      "op": "LA",
+      "value": "thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thủy tinh"
+      ],
+      "nguon": "tieuDe.8420",
+      "trich": "8420 Các loại máy cán là hoặc máy cán ép phẳng kiểu trục lăn khác, trừ các loại máy dùng để cán, ép kim loại hoặc thủy tinh, và các loại trục cán của chúng.",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -622,6 +1192,7 @@
     "tax.84209190",
     "tax.84209910",
     "tax.84209990",
+    "tieuDe.8420",
     "tieuDe.842010",
     "tieuDe.84209",
     "tieuDe.842091",
@@ -636,8 +1207,8 @@
     "ms": 5
   },
   "kiemTra": {
-    "tong": 34,
-    "dat": 34,
+    "tong": 73,
+    "dat": 73,
     "loai": 0,
     "nguonBiCat": [],
     "nangCap": {
@@ -651,7 +1222,7 @@
     },
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 9,
+      "soMuc": 48,
       "soPhanNhom": 3,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }

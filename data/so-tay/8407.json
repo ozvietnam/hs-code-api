@@ -73,7 +73,39 @@
     {
       "hs6": "840710",
       "thuTu": 1,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840710",
+      "thuTu": 1,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840710",
+      "thuTu": 1,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -81,6 +113,22 @@
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
         "trị số ốc-tan"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840710",
+      "thuTu": 1,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
       ],
       "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
@@ -89,38 +137,6 @@
     {
       "hs6": "840710",
       "thuTu": 1,
-      "dieuKien": "không phải: bộ phận",
-      "fact": "tenLoai",
-      "op": "TEN_LOAI",
-      "value": "bộ phận",
-      "donVi": null,
-      "chieu": "PHAI_KHONG",
-      "tuKhoa": [
-        "bộ phận của các động cơ thuộc nhóm này"
-      ],
-      "nguon": "nhom8407.nhom",
-      "trich": "bộ phận của các động cơ thuộc nhóm này được phân loại vào nhóm 84.09",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "840721",
-      "thuTu": 2,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
-      "fact": "tenLoai",
-      "op": "TEN_LOAI",
-      "value": "trị số ốc-tan",
-      "donVi": null,
-      "chieu": "PHAI_KHONG",
-      "tuKhoa": [
-        "trị số ốc-tan"
-      ],
-      "nguon": "nhom8407.nhom",
-      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "840721",
-      "thuTu": 2,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -158,16 +174,48 @@
       "value": "Động cơ gắn ngoài",
       "donVi": null,
       "tuKhoa": [
-        "động cơ gắn ngoài"
+        "gắn ngoài"
       ],
       "nguon": "tieuDe.840721",
       "trich": "840721 Động cơ gắn ngoài",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840729",
-      "thuTu": 3,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "hs6": "840721",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840721",
+      "thuTu": 2,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840721",
+      "thuTu": 2,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -177,12 +225,28 @@
         "trị số ốc-tan"
       ],
       "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840721",
+      "thuTu": 2,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840729",
-      "thuTu": 3,
+      "hs6": "840721",
+      "thuTu": 2,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -220,9 +284,41 @@
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840731",
-      "thuTu": 4,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "hs6": "840729",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840729",
+      "thuTu": 3,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840729",
+      "thuTu": 3,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -232,12 +328,28 @@
         "trị số ốc-tan"
       ],
       "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840729",
+      "thuTu": 3,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840731",
-      "thuTu": 4,
+      "hs6": "840729",
+      "thuTu": 3,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -301,9 +413,41 @@
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840732",
-      "thuTu": 5,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "hs6": "840731",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840731",
+      "thuTu": 4,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840731",
+      "thuTu": 4,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -313,12 +457,28 @@
         "trị số ốc-tan"
       ],
       "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840731",
+      "thuTu": 4,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840732",
-      "thuTu": 5,
+      "hs6": "840731",
+      "thuTu": 4,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -394,9 +554,41 @@
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840733",
-      "thuTu": 6,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -406,12 +598,28 @@
         "trị số ốc-tan"
       ],
       "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840732",
+      "thuTu": 5,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840733",
-      "thuTu": 6,
+      "hs6": "840732",
+      "thuTu": 5,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -487,9 +695,41 @@
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840734",
-      "thuTu": 7,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -499,12 +739,28 @@
         "trị số ốc-tan"
       ],
       "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840733",
+      "thuTu": 6,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840734",
-      "thuTu": 7,
+      "hs6": "840733",
+      "thuTu": 6,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -568,9 +824,41 @@
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840790",
-      "thuTu": 8,
-      "dieuKien": "không phải: động cơ xác định trị số ốc-tan, xê-tan của các loại nhiên liệu",
+      "hs6": "840734",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840734",
+      "thuTu": 7,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840734",
+      "thuTu": 7,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "trị số ốc-tan",
@@ -580,12 +868,28 @@
         "trị số ốc-tan"
       ],
       "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840734",
+      "thuTu": 7,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
       "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "840790",
-      "thuTu": 8,
+      "hs6": "840734",
+      "thuTu": 7,
       "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
@@ -620,6 +924,86 @@
       "phanConLai": true,
       "nguon": "tieuDe.840790",
       "trich": "840790 Động cơ khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "dieuKien": "không phải: máy tạo khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy tạo khí",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy tạo khí"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "dieuKien": "không phải: thiết bị tạo khí ga",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "thiết bị tạo khí ga",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "thiết bị tạo khí ga"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "thiết bị tạo khí ga nằm ngoài động cơ, và trong trường hợp này, máy tạo khí luôn luôn được phân loại thuộc nhóm 84.05",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "dieuKien": "không phải: động cơ để xác định trị số ốc-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "trị số ốc-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trị số ốc-tan"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "dieuKien": "không phải: động cơ xác định trị số xê-tan",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xê-tan",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xê-tan"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "Nhóm này loại trừ các loại động cơ nén có piston, đánh lửa bằng tia lửa điện, được thiết kế chủ yếu để xác định trị số ốc-tan, xê-tan của các loại nhiên liệu động cơ (Chương 90)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "840790",
+      "thuTu": 8,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận của các động cơ thuộc nhóm này"
+      ],
+      "nguon": "nhom8407.nhom",
+      "trich": "bộ phận của các động cơ thuộc nhóm này được phân loại vào nhóm 84.09",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -1705,13 +2089,13 @@
     "ms": 19
   },
   "kiemTra": {
-    "tong": 75,
-    "dat": 75,
+    "tong": 99,
+    "dat": 99,
     "loai": 0,
     "nguonBiCat": [],
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 37,
+      "soMuc": 61,
       "soPhanNhom": 8,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
