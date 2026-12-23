@@ -1,0 +1,62 @@
+{
+  "phienBan": "bang-truc@1",
+  "ngay": "2026-12-24",
+  "canCu": "docs/decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md",
+  "ghiChu": [
+    "Thước bản chất 5 nét (ADR-0023 mục 1). Mỗi trục nằm dưới đúng một nét; mỗi tên dữ kiện của sổ tay quy về đúng một trục qua data/ban-chat/anh-xa-du-kien.json.",
+    "Chữ luật khung không chép vào đây: ô canCu chỉ ghi số hiệu, điều, khoản và tệp điều khoản trong kho oz-wiki-plhq (đọc tại ed75f672, 23/12/2026).",
+    "Không đặt mã vb. mới cho luật khung: tiền tố vb. của sổ tay đang trỏ vào data/van-ban-chuyen-nganh/van-ban.json."
+  ],
+  "net": [
+    {
+      "id": "chatLieu", "tenBuoc0": "chatLieu", "so": 1, "ten": "Chất liệu", "cauHoi": "Hàng làm bằng gì, gồm những gì, bao nhiêu?",
+      "chuLuat": ["thành phần", "chất liệu", "hàm lượng"]
+    },
+    {
+      "id": "dang", "tenBuoc0": "dangTonTaiKichThuoc", "so": 2, "ten": "Dạng tồn tại và kích thước", "cauHoi": "Hàng ở dạng nào, cấu tạo ra sao, to nhỏ thế nào, đã hoàn chỉnh chưa?",
+      "chuLuat": ["cấu tạo", "tính chất lý, hóa", "quy cách"]
+    },
+    {
+      "id": "congDung", "tenBuoc0": "congDung", "so": 3, "ten": "Công dụng", "cauHoi": "Hàng dùng để làm gì, cho ai, cho máy nào?",
+      "chuLuat": ["công dụng", "tính năng"]
+    },
+    {
+      "id": "lamViec", "tenBuoc0": "cachLamViec", "so": 4, "ten": "Cách làm việc", "cauHoi": "Hàng chạy bằng gì, theo nguyên lý nào, thông số vận hành bao nhiêu?",
+      "chuLuat": ["cơ chế hoạt động", "thông số kĩ thuật"]
+    },
+    {
+      "id": "cheBien", "tenBuoc0": "quyTrinhSanXuatMucDoCheBien", "so": 5, "ten": "Quy trình sản xuất / mức độ chế biến", "cauHoi": "Hàng đã qua công đoạn nào?",
+      "chuLuat": ["quy trình sản xuất"], "khongChanBuoc0": true
+    }
+  ],
+  "canCuLuat": [
+    { "vanBan": "08/2015/NĐ-CP", "dieu": "16", "khoan": "2", "tepPlhq": "data/dieu-khoan-day-du/08-2015-nd-cp.dieu.jsonl", "bac": "A", "chuDung": ["thành phần", "tính chất lý, hóa", "tính năng", "công dụng"] },
+    { "vanBan": "85/2026/TT-BTC", "dieu": "3", "khoan": "3", "tepPlhq": "data/dieu-khoan-day-du/85-2026-tt-btc.dieu.jsonl", "bac": "A", "chuDung": ["thành phần", "tính chất lý, hóa", "tính năng", "công dụng"] },
+    { "vanBan": "85/2026/TT-BTC", "mau": "04/TBKQPTPL/2026", "muc": "3", "tepPlhq": "wiki/sources/85-2026-tt-btc.md", "bac": "A", "chuDung": ["công dụng", "quy trình sản xuất"] },
+    { "vanBan": "121/2025/TT-BTC", "chiTieu": "1.78", "tepPlhq": "wiki/concepts/mo-ta-hang-hoa-khai-bao.md", "bac": "A", "chuDung": ["thành phần", "hàm lượng", "tính chất lý hóa", "cấu tạo", "thông số kĩ thuật", "công dụng", "quy cách"] },
+    { "vanBan": "117/QĐ-CHQ", "phan": "Quy trình kèm theo, hồ sơ báo cáo vướng mắc phân loại", "tepPlhq": "raw/ocr/117-qd-chq-2026.ocr.txt", "bac": "B", "chuDung": ["thành phần", "cấu tạo", "chất liệu", "tính chất lý, hóa", "tính năng", "công dụng", "cơ chế hoạt động"] }
+  ],
+  "truc": [
+    { "id": "chatLieu.vatLieu", "net": "chatLieu", "ten": "Vật liệu, nguồn gốc vật chất", "moTa": "Hàng làm bằng gì, từ gì: kim loại, nhựa, gỗ, loại sợi, nguồn gốc động vật hay thực vật, tự nhiên hay tổng hợp." },
+    { "id": "chatLieu.thanhPhanHamLuong", "net": "chatLieu", "ten": "Thành phần, hàm lượng", "moTa": "Hàng chứa chất gì, tỉ lệ hay nồng độ bao nhiêu." },
+    { "id": "dang.hinhThai", "net": "dang", "ten": "Hình thái", "moTa": "Rắn, lỏng, bột, hạt, tấm, cuộn, thanh; nguyên con hay phần cắt; dạng nguyên sinh của plastic." },
+    { "id": "dang.kichThuoc", "net": "dang", "ten": "Kích thước, khối lượng, sức chứa", "moTa": "Chiều rộng, đường kính, độ dày, khối lượng, định lượng, dung tích chứa, cỡ hạt." },
+    { "id": "dang.tinhChatLyHoa", "net": "dang", "ten": "Tính chất lý, hóa", "moTa": "Tỷ trọng, độ nhớt, điểm chớp cháy, giới hạn chảy, độ bền, cứng hay mềm, chịu nhiệt." },
+    { "id": "dang.cauTao", "net": "dang", "ten": "Cấu tạo, kết cấu", "moTa": "Kiểu, số lớp, có hay không có một bộ phận hay đặc điểm, cách ghép." },
+    { "id": "dang.hoanChinhBoPhan", "net": "dang", "ten": "Hoàn chỉnh hay bộ phận, đã lắp hay tháo rời", "moTa": "Hàng nguyên chiếc, chưa hoàn chỉnh, bộ phận, phụ kiện; đã lắp ráp hay tháo rời (Quy tắc 2a)." },
+    { "id": "dang.dongGoi", "net": "dang", "ten": "Đóng gói", "moTa": "Đóng gói để bán lẻ hay chưa, bao bì kín khí, dạng liều, bình xịt." },
+    { "id": "congDung.dungCho", "net": "congDung", "ten": "Dùng để làm gì, dùng cho gì", "moTa": "Mục đích, chức năng, đối tượng dùng, máy hay xe mà hàng dùng cho." },
+    { "id": "lamViec.nguonNangLuong", "net": "lamViec", "ten": "Nguồn năng lượng", "moTa": "Chạy điện hay không, loại động cơ, loại pin, nhiên liệu, số pha." },
+    { "id": "lamViec.nguyenLy", "net": "lamViec", "ten": "Nguyên lý, cách điều khiển", "moTa": "Cơ chế hoạt động, kiểu bơm, kiểu đốt, điều khiển số, tự động hay không, công nghệ in." },
+    { "id": "lamViec.thongSoVanHanh", "net": "lamViec", "ten": "Thông số vận hành", "moTa": "Công suất, điện áp, dòng điện, dung tích xi lanh, lưu lượng, áp suất, tần số, tốc độ." },
+    { "id": "cheBien.baoQuan", "net": "cheBien", "ten": "Cách bảo quản, làm chín", "moTa": "Tươi, ướp lạnh, đông lạnh, sấy khô, hun khói, muối, đã rang, đã làm chín, lên men." },
+    { "id": "cheBien.mucDoGiaCong", "net": "cheBien", "ten": "Mức độ gia công", "moTa": "Thô hay tinh chế; đã tẩy trắng, nhuộm, in, mạ, phủ, tráng; đã bóc vỏ, xay xát, cắt; đã xử lý bề mặt." },
+    { "id": "cheBien.phuongPhapCheTao", "net": "cheBien", "ten": "Phương pháp chế tạo", "moTa": "Dệt kim hay dệt thoi, cán nóng hay cán nguội, đúc, rèn, hàn, phương pháp in, thủ công." },
+    { "id": "cheBien.nguyenSinhTaiSinh", "net": "cheBien", "ten": "Nguyên sinh hay tái sinh, mới hay đã dùng", "moTa": "Phế liệu, mảnh vụn, tái chế, đã qua sử dụng, lốp đắp lại." }
+  ],
+  "ngoaiThuoc": [
+    { "id": "ten.loaiHang", "ten": "Tên loại hàng", "moTa": "Điều kiện trả lời câu hỏi hàng là gì bằng một cái tên (cá hồi đỏ, máy tiện, hạt điều). Không phải một nét của thước; là điểm mà cả 5 nét cùng mô tả." },
+    { "id": "ngoai.viTriTrongDanhMuc", "ten": "Vị trí trong Danh mục", "moTa": "Mệnh đề còn lại: loại khác, chưa được chi tiết ở nơi khác, mã HS tương ứng. Không mô tả hàng." }
+  ],
+  "chuaXep": { "id": "CHUA_XEP", "ten": "Chưa xếp được", "moTa": "Tên dữ kiện máy chưa quy được về trục nào và chưa có người xếp tay. Trần số lượng do cổng scripts/ban-chat/kiem-bang-truc.mjs giữ, chỉ được giảm." }
+}
