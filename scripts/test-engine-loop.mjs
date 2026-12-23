@@ -143,6 +143,8 @@ check('điều kiện phủ định không thành câu hỏi; điều kiện kh�
 for (const [zh, mong] of [['Dao hái cau cán dài 12 m', ''], ['摘割槟榔刀伸缩杆', '摘割槟榔刀伸缩杆']]) {
   const kq = await run(KNIFE, [{ ...R1_KNIFE, product: { ...R1_KNIFE.product, nameZh: zh } }, { decision: 'CHOT', hs: '82019000', confidence: 88, reason: 'dụng cụ cầm tay', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'dùng hái cau', evidence: '用于摘取槟榔' }], conditions: [], alternatives: [], questions: [] }]);
   check(`tên tiếng Trung trả ra: "${zh}" → "${mong}"`, kq.dossier?.product?.nameZh === mong && kq.dossier.product.nameVi === 'dao hái cau cán dài', JSON.stringify(kq.dossier?.product));
+  const loi = await run(KNIFE, [{ ...R1_KNIFE, product: { ...R1_KNIFE.product, nameZh: zh } }, new Error('hết giờ'), new Error('hết giờ')]);
+  check(`tên tiếng Trung trả ra khi vòng 2 hỏng: "${zh}" → "${mong}"`, loi.dossier?.product?.nameZh === mong && !loi.results.length, JSON.stringify(loi.dossier?.product));
 }
 // 6a. Tiền lệ Oz khớp cao nhưng khác nhóm → cờ xem lại (không chặn, không đổi mã)
 const ozMod = require('../lib/oz-precedent-search');
