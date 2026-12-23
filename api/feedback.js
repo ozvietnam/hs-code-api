@@ -26,6 +26,46 @@ function parseBody(req) {
   return body && typeof body === 'object' ? body : null;
 }
 
+// Căn cứ luật kèm phản hồi (canCuCau, vetKiemTra): cổng thuNhanCaDaSoat của vòng học đêm cần đủ hai khối này mới nhận ca.
+// Trần khớp với kiemVet (60 câu trích). Vượt trần thì bỏ cả khối, không cắt: câu luật bị cắt là hết ghim được.
+const TRAN_BUOC_VET = 16;
+const TRAN_TRICH = 60;
+const TRAN_CHU_TRICH = 4000;
+const TRAN_CHU_KHOI = 60000;
+
+const chuNgan = (v, tran) => { const s = v == null ? '' : String(v); return s.length <= tran ? s : null; };
+
+function docTrich(ds, khoaId, khoaCau) {
+  if (!Array.isArray(ds) || ds.length > TRAN_TRICH) return null;
+  const ra = [];
+  for (const t of ds) {
+    const id = chuNgan(t?.[khoaId] ?? t?.id, 120);
+    const cau = chuNgan(t?.[khoaCau] ?? t?.cau, TRAN_CHU_TRICH);
+    if (!id || cau === null) return null;
+    ra.push({ [khoaId]: id, [khoaCau]: cau });
+  }
+  return ra;
+}
+
+function docCanCuCau(v) {
+  const ra = docTrich(v, 'idCau', 'trich');
+  return ra && ra.length && JSON.stringify(ra).length <= TRAN_CHU_KHOI ? ra : null;
+}
+
+function docVetKiemTra(v) {
+  const vet = v && typeof v === 'object' && Array.isArray(v.vet) ? v.vet : null;
+  if (!vet || !vet.length || vet.length > TRAN_BUOC_VET) return null;
+  const ra = [];
+  for (const b of vet) {
+    const chon = chuNgan(b?.chon, 120);
+    const trich = docTrich(b?.trich || [], 'id', 'cau');
+    if (!chon || !trich) return null;
+    ra.push({ bac: chuNgan(b.bac, 20), chon, trich });
+  }
+  const kq = { vet: ra, ...(typeof v.laBoPhan === 'boolean' ? { laBoPhan: v.laBoPhan } : {}) };
+  return JSON.stringify(kq).length <= TRAN_CHU_KHOI ? kq : null;
+}
+
 module.exports = function handler(req, res) {
   setCors(res, req);
   if (handleOptions(req, res)) return;
@@ -161,6 +201,8 @@ module.exports = function handler(req, res) {
     systemTop3: Array.isArray(body?.systemTop3) ? body.systemTop3.map((h) => String(h).replace(/\D/g, '')).filter(Boolean).slice(0, 3) : [],
     agrees: typeof body?.agrees === 'boolean' ? body.agrees : null,
     chosenBy: body?.chosenBy ? String(body.chosenBy).slice(0, 80) : null,
+    canCuCau: docCanCuCau(body?.canCuCau),
+    vetKiemTra: docVetKiemTra(body?.vetKiemTra),
     status: 'pending',
     createdAt: body?.createdAt || new Date().toISOString(),
     receivedAt: new Date().toISOString(),
@@ -188,9 +230,12 @@ module.exports = function handler(req, res) {
     });
   }
 
+  // Phía gọi có gửi căn cứ luật thì nói rõ có nhận không: im lặng bỏ là ca không bao giờ vào được vòng học.
+  const guiCanCu = body?.canCuCau != null || body?.vetKiemTra != null;
   return res.status(200).json({
     ok: true,
     feedbackId,
     persisted,
+    ...(guiCanCu ? { canCuLuat: record.canCuCau && record.vetKiemTra ? 'DA_NHAN' : 'THIEU_HOAC_SAI_KHUON' } : {}),
   });
 };
