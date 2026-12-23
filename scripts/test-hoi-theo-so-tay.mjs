@@ -2046,9 +2046,31 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
 
   // Khách chọn "Loại khác" ở câu chọn dòng: biết chắc câu đã hỏi thì chốt dòng Loại khác, không biết thì không đoán.
   const tl = (lichSuLuot) => docTraLoiBoSung({ tenHang: `bo mạch | Bổ sung: ${NHAN_CON_LAI}`, top6: '853400', lichSuLuot });
-  const co = tl([{ questions: [{ khoa: 'chon_dong_853400' }] }]);
+  const co = tl([{ questions: [{ khoa: 'chon_dong_853400', options: H.cauChonDong('853400').options }] }]);
   check('chọn "Loại khác" ở câu chọn dòng 853400: mọi dòng có tên là KHÔNG, chốt 85340090', chotDong8TuTraLoi({ pn6: '853400', productText: 'bo mạch', traLoiDong: co.traLoiDong })?.hs === '85340090' && co.khoaDaTraLoi.has('chon_dong_853400'), [...co.traLoiDong]);
   check('ca ngược: không biết câu nào đã hỏi thì "Loại khác" không chốt dòng', tl([]).traLoiDong.size === 0);
+
+  // Danh sách bị cắt bớt (19.05 có 9 dòng): lựa chọn cuối gồm cả dòng có tên chưa nêu, nên không bao giờ chốt "Loại khác".
+  const banh = cauChonCon('190590');
+  check('190590 quá 8 lựa chọn: lựa chọn cuối là "chưa nêu ở trên", đủ mã của cả 9 dòng', banh.options.at(-2) === 'Loại khác, chưa nêu ở trên' && banh.ungVienPhanBiet.length === 9 && banh.ungVienPhanBiet.includes('19059080'), banh);
+  const tlBanh = docTraLoiBoSung({ tenHang: `bánh | Bổ sung: ${NHAN_CON_LAI}`, top6: '190590', lichSuLuot: [{ questions: [{ khoa: 'chon_dong_190590', options: banh.options }] }] });
+  check('câu 190590 không có lựa chọn "Loại khác" trần thì không loại dòng nào', tlBanh.traLoiDong.size === 0, [...tlBanh.traLoiDong]);
+
+  // Câu phân nhóm hai tầng của cùng một nhóm: khoá khác nhau, trả lời tầng trên không xoá câu tầng dưới.
+  const tang1 = H.cauPhanNhom6({ h4: '4202', top: '4202', ungVien6: [], text: '' }); const tang2 = H.cauPhanNhom6({ h4: '4202', top: '420291', ungVien6: ['420292'], text: '' });
+  check('khoá câu phân nhóm theo nút đang hỏi: phan_nhom_4202 và phan_nhom_42029', tang1.key === 'phan_nhom_4202' && tang2.key === 'phan_nhom_42029', [tang1.key, tang2.key]);
+  const HOP = { tenHang: `Hộp đựng kính | Bổ sung: ${NHAN_CON_LAI}` };
+  const kqHop = await voi('on', () => H.apDung(ketQuaGia('420291', HOP, {}, ['420292']), { rawAttrs: HOP, lichSuLuot: [{ questions: [{ khoa: 'phan_nhom_4202', options: tang1.options }] }] }));
+  check('đã chọn "Loại khác" ở tầng trên thì vẫn hỏi chất liệu mặt ngoài ở tầng dưới', kqHop.nextAction.questions.some((x) => x.khoa === 'phan_nhom_42029'), kqHop.nextAction.questions.map((x) => x.khoa));
+  const den = cauChonPhanNhom('8539', { dau: '853951', khac: ['853952', '853921'] });
+  check('mã đang phân vân nằm đều ở hai nhánh thì hỏi ở tầng trên, không bỏ sót mã nào', ['853951', '853952', '853921'].every((m) => den.ungVienPhanBiet.includes(m)), den);
+  const nho = cauChonPhanNhom('8523', { khac: ['852359', '852380'], chi: ['852359', '852380'] });
+  check('hai dòng "Loại khác" ở hai tầng khác nhau không bị gộp', nho && nho.options.length === 3 && new Set(nho.options).size === 3, nho);
+
+  // Mọi nơi gửi câu dự phòng đều đủ khoá và mã, không ra khoá rỗng "chonDong8:".
+  const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi.js'); const { cauGui } = require('../lib/so-tay-cau-hoi.js');
+  const duPhong = ganHopDongCauHoi({ results: [{ hs: '19059000' }], nextAction: { questions: H.cauDuPhongSauLoc({ hs: '19059000' }).map(cauGui) } }).nextAction.questions[0];
+  check('câu dự phòng qua hợp đồng câu hỏi: factKey chonDong8:190590, có mã và chênh thuế', duPhong.factKey === 'chonDong8:190590' && duPhong.ungVienPhanBiet.length === 9 && Boolean(duPhong.tacDongThue), duPhong);
 
   // Quét cả biểu: không lựa chọn trùng chữ, không quá 8 lựa chọn, không số mã nào ngoài số nằm trong chính chữ biểu thuế.
   const ma8 = Object.keys(taxData).filter((k) => k.length === 8);
@@ -2069,8 +2091,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   };
   for (let i = 0; i + 1 < pn6.length; i += 1) {
     const [a, b] = [pn6[i], pn6[i + 1]];
-    if (a.slice(0, 4) === b.slice(0, 4)) { xem(`${a}|${b}`, cauChonPhanNhom(a.slice(0, 4), { dau: a, khac: [b] }), [a, b]); xem(`chi ${a}|${b}`, cauChonPhanNhom(a.slice(0, 4), { khac: [a, b], chi: [a, b] }), [a, b]); }
-    xem(a, cauChonCon(a), []);
+    if (a.slice(0, 4) === b.slice(0, 4)) { xem(`${a}|${b}`, cauChonPhanNhom(a.slice(0, 4), { dau: a, khac: [b] }), [a, b]); xem(`nhom ${a.slice(0, 4)}`, cauChonPhanNhom(a.slice(0, 4)), pn6.filter((k) => k.startsWith(a.slice(0, 4)))); xem(`chi ${a}|${b}`, cauChonPhanNhom(a.slice(0, 4), { khac: [a, b], chi: [a, b] }), [a, b]); }
+    xem(a, cauChonCon(a), ma8.filter((k) => k.startsWith(a)));
   }
   check(`quét cả biểu ${dem} câu: 0 lựa chọn trùng, 0 câu quá 8 lựa chọn, 0 số mã do máy chèn, đủ mã đang phân vân`, dem > 9000 && !loi.length, { dem, loi: loi.slice(0, 8) });
 }

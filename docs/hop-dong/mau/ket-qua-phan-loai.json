@@ -4,7 +4,7 @@
  "mau": [
   {
    "ten": "need-facts-chot-khong-review",
-   "nguon": "classify_cache máy thật, tạo 2026-11-28",
+   "nguon": "classify_cache máy thật, tạo 2026-11-28; chữ hai câu hỏi dựng lại theo dạng không nêu số mã (#3294)",
    "phanHoi": {
     "status": "NEED_FACTS",
     "nextAction": {
@@ -22,7 +22,7 @@
         "Chưa rõ"
        ],
        "attribute": null,
-       "questionVi": "Hàng có phải là \"Đèn LED dải (đèn LED dạng dải), dây đèn trang trí hoặc bộ đèn (luminaire) hoàn chỉnh có trang bị công tắc, dây điện, phích cắm, máy biến áp hoặc điều khiển để chiếu sáng trang trí phòng\" không? (phải → nhóm 94.05, không thuộc nhóm 85.39)",
+       "questionVi": "Hàng có phải là \"Đèn LED dải (đèn LED dạng dải), dây đèn trang trí hoặc bộ đèn (luminaire) hoàn chỉnh có trang bị công tắc, dây điện, phích cắm, máy biến áp hoặc điều khiển để chiếu sáng trang trí phòng\" không?",
        "whereToFind": "Catalogue / thông số kỹ thuật: công dụng, cấu tạo của hàng."
       },
       {
@@ -32,16 +32,31 @@
        "nguon": "wco.853922",
        "trich": "853922 Lamps; filament, (excluding ultra-violet or infra-red), of a power not exceeding 200W and for a voltage exceeding 100 volts, other than tungsten halogen | of a power not exceeding 200W and for a voltage exceeding 100 volts, other than tungsten halogen | of a power not exceeding 200W and for a voltage exceeding 100 volts, other than tungsten halogen | 853910 Lamps; sealed beam units | Bộ Đèn…",
        "options": [
-        "8539.10 – Đèn pha gắn kín (sealed beam lamp units)",
-        "8539.51 – Nguồn sáng đi-ốt phát quang (LED) › Mô-đun đi-ốt phát quang (LED)",
-        "8539.52 – Nguồn sáng đi-ốt phát quang (LED) › Bóng đèn đi-ốt phát quang (LED)",
-        "8539.21 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…",
-        "8539.22 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…",
-        "8539.29 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…"
+        "Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng ngoại",
+        "Nguồn sáng đi-ốt phát quang (LED)",
+        "Đèn pha gắn kín (sealed beam lamp units)",
+        "Bóng đèn phóng, trừ đèn tia cực tím",
+        "Bóng đèn tia cực tím hoặc bóng đèn tia hồng ngoại; bóng đèn hồ quang",
+        "Bộ phận",
+        "Chưa rõ"
        ],
        "attribute": null,
-       "questionVi": "Hàng thuộc phân nhóm nào của nhóm 85.39? 8539.10 – Đèn pha gắn kín (sealed beam lamp units); 8539.51 – Nguồn sáng đi-ốt phát quang (LED) › Mô-đun đi-ốt phát quang (LED); 8539.52 – Nguồn sáng đi-ốt phát quang (LED) › Bóng đèn đi-ốt phát quang (LED) (máy đang tạm xếp); 8539.21 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…; 8539.22 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…; 8539.29 – Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng…; … (còn 6 phân nhóm khác).",
-       "whereToFind": "Catalogue / thông số kỹ thuật của nhà sản xuất: công dụng và nguyên lý làm việc của hàng."
+       "questionVi": "Hàng thuộc loại nào? Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng ngoại; Nguồn sáng đi-ốt phát quang (LED); Đèn pha gắn kín (sealed beam lamp units); Bóng đèn phóng, trừ đèn tia cực tím; Bóng đèn tia cực tím hoặc bóng đèn tia hồng ngoại; bóng đèn hồ quang; Bộ phận.",
+       "whereToFind": "Catalogue / thông số kỹ thuật của nhà sản xuất: công dụng và nguyên lý làm việc của hàng.",
+       "ungVienPhanBiet": [
+        "853921",
+        "853922",
+        "853929",
+        "853951",
+        "853952",
+        "853910",
+        "853931",
+        "853932",
+        "853939",
+        "853941",
+        "853949",
+        "853990"
+       ]
       }
      ],
      "ghiChuThem": [
@@ -88,7 +103,7 @@
     },
     "missing": [
      "Hàng có phải là \"Đèn LED dải (đèn LED dạng dải), dây đèn trang trí hoặc bộ đèn (luminaire) hoàn chỉnh có trang bị công tắc, dây điện, phích cắm, máy biến áp hoặc điều khiển để chiếu sáng trang trí phò",
-     "Hàng thuộc phân nhóm nào của nhóm 85.39? 8539.10 – Đèn pha gắn kín (sealed beam lamp units); 8539.51 – Nguồn sáng đi-ốt phát quang (LED) › Mô-đun đi-ốt phát quang (LED); 8539.52 – Nguồn sáng đi-ốt phá",
+     "Hàng thuộc loại nào? Các loại bóng đèn dây tóc khác, trừ bóng đèn tia cực tím hoặc tia hồng ngoại; Nguồn sáng đi-ốt phát quang (LED); Đèn pha gắn kín (sealed beam lamp units); Bóng đèn phóng, trừ đèn ",
      "Công suất của hàng là gì? (W, kW, HP)"
     ],
     "canCuPhapLy": {
