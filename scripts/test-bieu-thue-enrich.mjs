@@ -39,15 +39,28 @@ check('mã lạ → null an toàn', enrichTax('99999999') === null);
 //    Ngày không có thật chỉ được là những lỗi gõ đã biết của nguồn (ghi ở đây kèm số dòng); bản trích mới có thêm lỗi thì đỏ.
 const { laNgayHopLe, canCuDuaRa, docJsonlGz } = require('../lib/bieu-thue.js');
 const { dataReadPath } = require('../lib/data-paths.js');
-const LOI_GO_CUA_NGUON = { '30/06/20025': 1561 }; // ô "ngày hiệu lực" của căn cứ thuế GTGT, bản 2026.04.05
-const dongBieu = docJsonlGz(dataReadPath('bieu-thue/2026.04.05/bieu-chinh.jsonl.gz'));
-let soONgay = 0; const ngaySai = {};
-for (const d of dongBieu) for (const cc of Object.values(d.canCu || {})) {
-  if (!cc || typeof cc !== 'object') continue;
-  for (const o of ['hieuLuc', 'ngayVanBan']) if (o in cc) { soONgay++; if (!laNgayHopLe(cc[o])) ngaySai[cc[o]] = (ngaySai[cc[o]] || 0) + 1; }
+//    Quét MỌI bản trích có trong data/bieu-thue (bản mới thêm vào là được quét ngay, không cần sửa bài kiểm), và mọi khoá của ô căn cứ:
+//    khoá ngoài ba khoá bộ trích đang sinh (vanBan, hieuLuc, ngayVanBan) thì đỏ, để người thêm khoá phải mở rộng luật canCuDuaRa.
+const fsBt = require('node:fs'); const pathBt = require('node:path');
+const LOI_GO_CUA_NGUON = { '2026.04.05': { '30/06/20025': 1561 } }; // ô "ngày hiệu lực" của căn cứ thuế GTGT
+const KHOA_CAN_CU = new Set(['vanBan', 'hieuLuc', 'ngayVanBan']);
+const gocBieu = pathBt.dirname(pathBt.dirname(dataReadPath('bieu-thue/2026.04.05/bieu-chinh.jsonl.gz')));
+const cacBan = fsBt.readdirSync(gocBieu).filter((t) => fsBt.existsSync(pathBt.join(gocBieu, t, 'bieu-chinh.jsonl.gz'))).sort();
+check('quét cả tệp: thấy bản trích 2026.04.05 mà lib/bieu-thue-enrich.js đang đọc', cacBan.includes('2026.04.05'), cacBan.join(','));
+let dongBieu = null;
+for (const ban of cacBan) {
+  const dong = docJsonlGz(pathBt.join(gocBieu, ban, 'bieu-chinh.jsonl.gz'));
+  if (ban === '2026.04.05') dongBieu = dong;
+  let soONgay = 0; const ngaySai = {}; const khoaLa = new Set();
+  for (const d of dong) for (const cc of Object.values(d.canCu || {})) {
+    if (!cc || typeof cc !== 'object') continue;
+    for (const k of Object.keys(cc)) if (!KHOA_CAN_CU.has(k)) khoaLa.add(k);
+    for (const o of ['hieuLuc', 'ngayVanBan']) if (o in cc) { soONgay++; if (!laNgayHopLe(cc[o])) ngaySai[cc[o]] = (ngaySai[cc[o]] || 0) + 1; }
+  }
+  check(`quét bản ${ban}: có ô ngày để quét`, soONgay > 200000, String(soONgay));
+  check(`quét bản ${ban}: ô căn cứ chỉ có ba khoá đã biết`, khoaLa.size === 0, [...khoaLa].join(','));
+  check(`quét bản ${ban}: ngày không có thật chỉ gồm lỗi gõ đã biết của nguồn`, JSON.stringify(ngaySai) === JSON.stringify(LOI_GO_CUA_NGUON[ban] || {}), JSON.stringify(ngaySai).slice(0, 300));
 }
-check('quét cả tệp: có ô ngày để quét', soONgay > 200000, String(soONgay));
-check('quét cả tệp: ngày không có thật chỉ gồm lỗi gõ đã biết của nguồn', JSON.stringify(ngaySai) === JSON.stringify(LOI_GO_CUA_NGUON), JSON.stringify(ngaySai).slice(0, 300));
 
 // 8. Ngày không có thật không được ra ngoài: mọi mã 8 số, cả căn cứ từng mức lẫn danh sách FTA.
 const NGAY_TRONG_CHU = /\d{1,2}\/\d{1,2}\/\d{3,}/g;
@@ -68,7 +81,8 @@ check('87021010: phản hồi tra thuế (đủ và gọn) không còn chuỗi 2
 
 // 9. Luật ngày hợp lệ: đúng dạng dd/mm/yyyy, có thật trên lịch, năm trong khoảng hợp lý.
 for (const [s, mong] of [['30/06/2025', true], ['1/7/2025', true], ['29/02/2024', true], ['29/02/2025', false], ['31/04/2025', false], ['00/01/2025', false], ['15/13/2025', false],
-  ['30/06/20025', false], ['30/06/205', false], ['30/06/1989', false], ['30/06/2205', false], ['2025-07-01', false], ['', false], [null, false], [undefined, false], [45838, false]]) {
+  ['30/06/20025', false], ['30/06/205', false], ['30/06/1989', false], ['30/06/2205', false], ['2025-07-01', false], ['', false], [null, false], [undefined, false], [45838, false],
+  [' 30/06/2025 ', true], ['01/01/1995', true], [`31/12/${new Date().getUTCFullYear() + 1}`, true], ['30-06-2025', false], ['30.06.2025', false], ['x30/06/2025', false], ['30/06/2025x', false], [['30/06/2025'], false]]) {
   check(`laNgayHopLe(${JSON.stringify(s)}) = ${mong}`, laNgayHopLe(s) === mong);
 }
 const ccThu = { vanBan: '174/2025/NĐ-CP', hieuLuc: '30/06/20025', ngayVanBan: '30/06/2025', khac: 'x' };
@@ -77,6 +91,11 @@ check('canCuDuaRa: ô ngayVanBan sai cũng bỏ', JSON.stringify(canCuDuaRa({ va
 const [khoaFta, dnFta] = Object.entries(FTA_DEFS)[0];
 const mucSai = mucFta(khoaFta, dnFta, '0', { vanBan: '118/2022/NĐ-CP', hieuLuc: '30/06/20025' }, 'CN');
 const mucDung = mucFta(khoaFta, dnFta, '0', { vanBan: '118/2022/NĐ-CP', hieuLuc: '30/12/2022' }, 'CN');
+// Mọi nhánh trả về của mucFta đều đi qua luật ngày: nhánh không có ưu đãi ("*") và nhánh nước không phải thành viên.
+const ccSaiFta = { vanBan: '118/2022/NĐ-CP', hieuLuc: '30/06/20025' };
+const mucSao = mucFta(khoaFta, dnFta, '*', ccSaiFta, 'CN');
+const mucNgoai = mucFta(khoaFta, dnFta, '0', ccSaiFta, 'ZZ');
+check('mucFta: nhánh "*" và nhánh nước ngoài hiệp định cũng bỏ ngày gõ sai', [mucSao, mucNgoai].every((m) => m && m.eligible === false && JSON.stringify(m.canCu) === '{"vanBan":"118/2022/NĐ-CP"}'), `${JSON.stringify(mucSao)} ${JSON.stringify(mucNgoai)}`.slice(0, 300));
 check('mucFta: căn cứ có ngày gõ sai thì chỉ còn số văn bản; ngày có thật thì giữ', JSON.stringify(mucSai?.canCu) === '{"vanBan":"118/2022/NĐ-CP"}' && mucDung?.canCu?.hieuLuc === '30/12/2022', `${JSON.stringify(mucSai?.canCu)} ${JSON.stringify(mucDung?.canCu)}`);
 const t0 = Date.now(); laNgayHopLe('1/'.repeat(40000)); laNgayHopLe('9'.repeat(40000)); laNgayHopLe(' '.repeat(40000) + '1/1/2025');
 check('laNgayHopLe trên chuỗi 40.000 ký tự lặp: dưới 2 giây', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
