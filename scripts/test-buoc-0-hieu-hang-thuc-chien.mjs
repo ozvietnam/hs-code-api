@@ -28,7 +28,7 @@ const {
 } = require(path.join(GOC, 'lib/tri-thuc/dinh-danh-b0.js'));
 const {
   hieuHangBuoc0,
-  timMucTuDienBuoc0,
+  timMucTuDienBuoc0, ruaNhieuTmdt,
   datLaiBoNhoDemBuoc0,
   TRANG_THAI_BAN_CHAT_B0,
 } = require(path.join(GOC, 'lib/tri-thuc/buoc-0-hieu-hang.js'));
@@ -631,6 +631,40 @@ async function main() {
     `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`, 'Hóa chất H3PO4', 'Hoá chất H3PO4', 'Hóa chất xử lý nước H3PO4', 'H3PO4 battery grade']) {
     assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
   }
+  // Món đi kèm: hàng là thứ đứng trước chữ "kèm", kể cả khi có dấu câu chen giữa. Lời dẫn đứng trước "kèm" thì không phải tên hàng.
+  for (const t of ['Máy ép thuỷ lực kèm dây cáp sạc điện thoại', 'Máy ép thuỷ lực, kèm adapter sạc pin', 'Máy ép thuỷ lực (kèm adapter sạc pin)', 'Máy ép thuỷ lực - kèm adapter sạc pin',
+    'Máy ép thuỷ lực tặng 2 sợi cáp sạc điện thoại', 'Máy ép thuỷ lực tặng dây cáp sạc và củ sạc điện thoại', 'Laptop, including power adapter', 'Laptop (with power adapter)',
+    '液压机配电源适配器', '液压机 附带2个电源适配器', 'Máy ép thuỷ lực: kèm adapter sạc pin', 'Thân máy CR2032 kèm adapter sạc pin', '液压机附赠电源适配器', '二保焊枪标配电源适配器', '液压机配原装电源适配器', '液压机配两套蓝牙耳机',
+    `Máy ép thuỷ lực ${'100kg 200kg 300kg 400kg 500kg '.repeat(3)}hàng mới chính hãng, kèm adapter sạc pin`]) {
+    assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác, chữ đứng sau chỉ là món đi kèm`);
+  }
+  for (const t of ['Dây cáp sạc điện thoại kèm hộp', 'Dây cáp sạc điện thoại, tặng túi đựng', 'mua 1 tặng 1 dây cáp sạc điện thoại', 'Tặng quà | Dây cáp sạc điện thoại',
+    'hàng nhập khẩu chính hãng kèm adapter sạc pin', 'hàng mới 100 phần trăm kèm cáp sạc điện thoại', 'bên em cần báo giá kèm cáp sạc điện thoại', 'chào shop, mình hỏi mã HS kèm thuế của dây cáp sạc điện thoại',
+    'chi tiết hàng hoá: kèm adapter sạc pin', 'hàng nhập khẩu từ Trung Quốc kèm dây cáp sạc điện thoại', 'không kèm hộp đựng, dây cáp sạc điện thoại', 'mua 1 cái tặng 1 dây cáp sạc điện thoại',
+    'mua 1 cái tặng kèm 1 dây cáp sạc điện thoại', 'mua 1 cái, tặng 1 dây cáp sạc điện thoại', 'không đi kèm hộp đựng, dây cáp sạc điện thoại', 'số lượng 10 cái kèm adapter sạc pin', 'mô tả: kèm adapter sạc pin', 'hàng mới 50Hz kèm adapter sạc pin', 'hàng mới 1000mAh kèm adapter sạc pin', 'hàng mới 1.5kW kèm adapter sạc pin', 'số lượng 50 mét kèm dây cáp sạc điện thoại',
+    'mô tả: hàng mới kèm adapter sạc pin', 'quy cách: 1 bộ kèm adapter sạc pin', 'ghi chú: hàng mới kèm adapter sạc pin', 'thông tin: sản phẩm kèm adapter sạc pin', '汽车配件电磁阀', '充电宝带蓝牙耳机',
+    '蓝牙耳机 送收纳袋', '免费赠送蓝牙耳机', '设备配套电源适配器', '空压机配套电磁阀', '高压配电源适配器', '光纤宽带电源适配器', '自动送电源适配器', '工业灯带电源适配器', '橡胶履带电源适配器']) {
+    assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
+  }
+  // Tiếng Việt để món hàng ở đầu tên, tiếng Anh để ở trước "for" và ở cuối: chữ khác đứng ở chỗ đó thì chữ đó mới là món hàng.
+  for (const t of ['Đầu bơm nước ly tâm', 'Đầu lắc xi lanh khí nén', 'Lót chân bàn phím máy tính', 'Dây cột cáp sạc điện thoại', 'Khuôn làm con lăn nhựa', 'Digital camera parts', 'Digital camera bag', 'strap for digital camera',
+    'Filter for centrifugal water pump', 'centrifugal water pump gasket', 'Hộp gỗ đựng tai nghe bluetooth', 'Tất đi kèm giày, quai đeo máy tính xách tay']) {
+    assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác`);
+  }
+  for (const t of ['Máy biến áp cách ly', 'Set quần lót nữ', 'Industrial centrifugal water pump', 'LS programmable logic controller', 'Bộ dây cáp sạc điện thoại', 'Samsung dây cáp sạc điện thoại', 'Tấm kính cường lực bảo vệ màn hình điện thoại',
+    'Night vision digital camera', 'Các loại cáp sạc điện thoại', 'cần mua 2 cái máy tính xách tay Dell']) {
+    assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
+  }
+  // Danh từ chính tiếng Việt đứng đầu, tiếng Anh đứng cuối và trước "for" (các tên mac-agy nêu khi soát #3268, #3278, #3282).
+  for (const [t, nhomSai] of [['Coil for solenoid valve', '8481'], ['Electric vacuum pump part', '8414'], ['Spare part for vacuum pump', '8414'], ['Accessory for butterfly valve', '8481'], ['Component of hydraulic jack', '8425'],
+    ['Manual hoist, winch and hydraulic jack parts', '8425'], ['impeller for gear pump', '8413'], ['valve body for butterfly valve', '8481'], ['heating wire for plastic bag sealer', '8422'], ['van an toàn - phụ tùng', '8481'],
+    ['bơm chân không - phụ tùng thay thế', '8414'], ['chi tiết thay thế con đội thủy lực', '8425'], ['Đầu lắc xi lanh khí nén', '8412'], ['Đầu bơm nước ly tâm', '8413'], ['Bộ vỏ bọc củ sạc và cáp sạc điện thoại', '8544']]) {
+    const k = timMucTuDienBuoc0(t);
+    assert.ok(!k || k.muc.laBoPhan || !(k.muc.nhom4DoiChieu || []).includes(nhomSai), `7h: "${t}" không phải "${k?.cum}"`);
+  }
+  for (const [t, nhom] of [['solenoid valve with 24V coil', '8481'], ['van điện từ dẫn hướng kèm cuộn coil 24V', '8481'], ['Miếng Dán Kính Cường Lực Màn Hình Điện Thoại', '7007'], ['Dây cáp sạc điện thoại', '8544'], ['Đi ốt cầu chỉnh lưu', '8504']]) {
+    assert.ok((timMucTuDienBuoc0(t)?.muc.nhom4DoiChieu || []).includes(nhom), `7h: "${t}" phải nhận ra ${nhom}, nay ${timMucTuDienBuoc0(t)?.muc.nhom4DoiChieu}`);
+  }
   // Đơn chất trong tên tiếng Trung ghép (lib/tri-thuc/don-chat-zh.js). Tên bên bán hay ghi kèm hãng, địa danh, cấp, dạng, bao gói thì vẫn là chất đó.
   const laDonChat2829 = (t) => (timMucTuDienBuoc0(t)?.muc.nhom4DoiChieu || []).some((h) => /^2[89]/.test(h));
   for (const t of ['柠檬酸一水合物','柠檬酸二水合物','氯化钙二水合物','无氯烧碱','低氯纯碱','柠檬酸 25kg 纸箱装','氧化锌 化妆品级','磷酸 85'+PT+' 电池级','硫酸 98'+PT+' 工业级 25公斤/桶','柠檬酸高纯度','异丙醇高纯度','硫酸高纯度','盐酸吨桶装','硫酸大桶装','烧碱小桶装','高纯度甲苯','硫酸浓硫酸','氧化锌纳米级99.7'+PT,'二氧化钛锐钛型','二氧化钛金红石型R996','纯碱重质工业级','柠檬酸工业用','磷酸热法工业级','磷酸电池级','柠檬酸二水','柠檬酸水合物','山东海化纯碱','浙江巨化烧碱','中石化甲苯','中化甲醇','镇海炼化乙酸乙酯','阿拉丁 丙酮','阿拉丁柠檬酸','阿拉丁盐酸','钝化硝酸','纯化双氧水','液化氨水','车间氨水','第一柠檬酸','硫酸','硫酸 98'+PT+' 25公斤','食品级柠檬酸25kg/袋','柠檬酸粉末工业级','工业级甲醇99.9','甲醇溶液','丙酮分析纯500ml','纯碱 山东海化 40kg','活性氧化锌','氧化锌粉末','钛白粉厂家直销','片碱氢氧化钠工业级','双氧水 50'+PT+' 桶装','氯化钙颗粒','盐酸 31'+PT+' 吨桶','炭黑 N330','供应国标硝酸现货','硫酸，工业级，98'+PT,'【厂家直销】优质甲苯溶剂','磷酸85'+PT+'食品级35公斤桶装','乙酸乙酯','硫酸（工业级）','双氧水50'+PT+'工业级']) {
@@ -647,16 +681,21 @@ async function main() {
     assert.notEqual(timMucTuDienBuoc0(t)?.cum, nham, `7h: "${t}" không phải "${nham}"`);
   }
   // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
-  const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in'] };
+  const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in', 'Lót', 'Dây cột', 'Khuôn làm'] };
   const LOI_TA = { han: ['', ' 厂家直销', ' 新款'], latin: ['', ' hàng mới', ' Trung Quốc', ' loại tốt đóng thùng 25kg'] };
-  const dem = { am: [0, 0], duong: [0, 0] };
+  const DI_KEM = { han: ['液压机配', '液压机 送2个', '液压机附带'], latin: ['Máy ép thuỷ lực, kèm 2', 'Máy ép thuỷ lực (kèm dây và', 'Máy ép thuỷ lực tặng 2 sợi', 'Hydraulic press with'] };
+  const TU_GHEP_HAN = ['汽车配件', '仪器附件', '设备配套', '自动送', '光纤宽带', '高压配', '免费赠送', '传送带', '手表带', '运动鞋带', '刹车带', '锯带', '相机带', '自行车带', '工具带']; // 配, 送, 带 nằm trong từ ghép, không phải "kèm"
+  const dem = { am: [0, 0], duong: [0, 0], ghep: [0, 0] };
   for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
     for (const d of fs.readFileSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien', f), 'utf8').split('\n').filter(Boolean)) {
       const muc = JSON.parse(d);
       const donChat = (muc.nhom4DoiChieu || []).some((h) => /^(?:28|29)/.test(h));
       for (const cum of muc.cumGoc || []) {
         const chu = /\p{Script=Han}/u.test(cum) ? 'han' : 'latin';
-        const am = MON_KHAC[chu].map((x) => (chu === 'han' ? cum + x : `${x} ${cum}`));
+        const am = MON_KHAC[chu].map((x) => (chu === 'han' ? cum + x : `${x} ${cum}`)).concat(DI_KEM[chu].map((x) => (chu === 'han' ? x + cum : `${x} ${cum}`)))
+          .filter((t) => chu === 'han' || !String(muc.tenBanChatVi || '').toLowerCase().normalize('NFC').startsWith(t.toLowerCase().split(' ')[0])); // "Bơm bơm nước" vẫn là bơm nước
+        if (chu === 'latin' && !muc.laBoPhan && !/^(?:bộ phận|phụ tùng|linh kiện|chi tiết)/iu.test(muc.tenBanChatVi || '')) am.push(`${cum} - phụ tùng thay thế`, ...(/^[\x20-\x7e]+$/.test(cum) ? [`spare part for ${cum}`, `${cum} connector`, `${cum} cover`] : []));
+        if (chu === 'han') for (const x of TU_GHEP_HAN) { dem.ghep[0] += 1; if (timMucTuDienBuoc0(x + cum)) dem.ghep[1] += 1; }
         const duong = LOI_TA[chu].map((x) => cum + x);
         if (donChat && chu === 'latin') { // tên chất hay đứng trong danh sách thành phần, và hay kèm phẩm cấp, bao bì, xuất xứ
           am.push(`Bánh ${cum}`, `Xà phòng ${cum}`, `${cum} soap`, `Chế phẩm làm sạch, thành phần gồm nước, ${cum}`);
@@ -672,10 +711,11 @@ async function main() {
       }
     }
   }
-  console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}`);
+  console.log(`Danh từ chính: bổ ngữ nhận nhầm ${dem.am[1]}/${dem.am[0]}, đứng một mình nhận đúng ${dem.duong[1]}/${dem.duong[0]}, sau từ ghép 配件, 宽带 còn nhận ${dem.ghep[1]}/${dem.ghep[0]}`);
   assert.ok(dem.am[1] / dem.am[0] <= 0.002, '7h: cụm ở vế bổ ngữ bị nhận nhầm quá 0,2 phần trăm');
   assert.ok(dem.duong[1] / dem.duong[0] >= 0.985, '7h: cụm đứng một mình nhận đúng dưới 98,5 phần trăm');
-  for (const w of ['硫酸泵', '硫酸铁', '硫酸铁 ', '硫酸 ', '硫酸 【', '硫酸(', '硫酸粉末工业级', '聚硫酸', '硫酸（', 'bơm H3PO4 ', '原木浆板外壳']) {
+  assert.ok(dem.ghep[1] / dem.ghep[0] >= 0.99, `7h: chữ 配, 送, 带 trong từ ghép làm rớt tên hàng: còn ${dem.ghep[1]} trên ${dem.ghep[0]}`);
+  for (const w of ['硫酸泵', '硫酸铁', '硫酸铁 ', '硫酸 ', '硫酸 【', '硫酸(', '硫酸粉末工业级', '聚硫酸', '硫酸（', 'bơm H3PO4 ', '原木浆板外壳', '液压机配蓝牙耳机', 'máy ép kèm dây cáp sạc điện thoại ', 'lót giày ', 'sole for sneakers ']) {
     const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
     assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
