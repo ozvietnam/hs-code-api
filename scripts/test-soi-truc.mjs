@@ -1180,8 +1180,8 @@ kiem('TRANG_GIAY_VO_CO chặn sạch tranh chấp khai không tráng - giám đ�
   ].every((m) => !('TRANG_GIAY_VO_CO' in dk(m).trangThai) && bac(['4804', '4805', '4807', '4810', '4811'], m) === ''));
 
 /**
- * Chịu tải 20.000 ký tự: xong trong 20 ms, hoặc chậm hơn thì phải chậm ĐỀU theo độ dài. Chuỗi dài gấp 4 mà lâu quá 8 lần là regex rã
- * nhánh (bậc hai lâu gấp 16). Mốc 20 ms đơn độc từng làm CI đỏ oan (22 tới 29 ms) ở các PR không đụng tệp này, vì máy kiểm chậm.
+ * Chịu tải 20.000 ký tự: xong trong 20 ms, hoặc chậm hơn thì phải dưới 100 ms VÀ chậm đều theo độ dài. Chuỗi dài gấp 4 mà lâu quá 6 lần
+ * là regex rã nhánh (bậc hai lâu gấp 16). Mốc 20 ms đơn độc từng làm CI đỏ oan (22 tới 29 ms) ở các PR không đụng tệp này, vì máy kiểm chậm.
  */
 function kiemChiuTai20k(cacNhom, cacTruc, nhan, mau) {
   const nhanhNhat = (dai, tran) => {
@@ -1206,7 +1206,7 @@ function kiemChiuTai20k(cacNhom, cacTruc, nhan, mau) {
   };
   const dai20k = nhanhNhat(20000, 20);
   const dai5k = dai20k <= 20 ? null : nhanhNhat(5000, 0);
-  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms hoặc tăng đều`, dai5k === null || dai20k <= 8 * dai5k, `20.000: ${dai20k.toFixed(2)} ms; 5.000: ${dai5k?.toFixed(2)} ms`);
+  kiem(`stress ReDoS 20.000 ký tự (${nhan}) <= 20 ms hoặc tăng đều`, dai5k === null || (dai20k < 100 && dai20k <= 6 * dai5k), `20.000: ${dai20k.toFixed(2)} ms; 5.000: ${dai5k?.toFixed(2)} ms`);
 }
 
 // ── 5k. Kiểm stress ReDoS 20.000 ký tự <= 20 ms riêng cho DONG_GOI_THUOC và TRANG_GIAY_VO_CO (quy tắc 6b) ──────
