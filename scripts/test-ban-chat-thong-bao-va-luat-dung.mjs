@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Test đơn vị S11 (ADR-0023 mục 6, 7): tách thông báo theo nét, phép so "cùng mặt hàng", luật dừng theo độ mới của thông báo,
- * và chỗ nối vào phép đối chiếu tiền lệ cuối đường đi bậc sau công tắc HS_TB_MOI_BAT_SOAT. Tất định, 0 LLM, không mạng.
+ * và chỗ nối vào phép đối chiếu tiền lệ cuối đường đi bậc sau công tắc chế độ HS_THE_BAN_CHAT. Tất định, 0 LLM, không mạng.
  */
 import { createRequire } from 'node:module';
 import { boKiem, doc, docJson } from './lib-luat.mjs';
@@ -13,7 +13,7 @@ const { timGiaTriTrenTruc, timNetTrongLoiVan } = require('../lib/ban-chat/net-tr
 const L = require('../lib/ban-chat/luat-dung-thong-bao.js');
 const TL = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
 
-const CO = 'HS_TB_MOI_BAT_SOAT';
+const CO = 'HS_THE_BAN_CHAT';
 const datCo = (v) => { if (v == null) delete process.env[CO]; else process.env[CO] = v; };
 const giong = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -80,9 +80,9 @@ kiem('nối · tắt công tắc: đầu ra đúng 6 trường cũ, không có t
   giong(Object.keys(tat), ['daDoiChieu', 'khop', 'reviewNeeded', 'canhBao', 'tienLeKhop', 'tienLeKhac']) && giong(Object.keys(tat.tienLeKhac[0]), ['ma', 'soTb', 'tenHang']));
 kiem('nối · tắt công tắc: chữ cảnh báo đúng nguyên văn cũ',
   tat.canhBao === 'Phát hiện 1 tiền lệ TB-TCHQ có mô tả trùng khớp nhưng mang mã khác (03038919); giữ nguyên mã theo luật 03035500 và yêu cầu soát lại.');
-for (const v of ['off', '0', 'false', '', 'tat']) { datCo(v); kiem(`nối · giá trị "${v}" coi như tắt`, giong(TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') }), tat)); }
+for (const v of ['off', '0', 'false', '', 'tat', 'no', 'net-thu-nam']) { datCo(v); kiem(`nối · giá trị "${v}" coi như tắt`, giong(TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') }), tat)); }
 
-datCo('on');
+datCo('tb-moi-bat-soat');
 const bat = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') });
 kiem('nối · bật, thông báo mới cùng mặt hàng: mức BAT_SOAT_TB_MOI', bat.theoDoMoi?.mucCaoNhat === 'BAT_SOAT_TB_MOI' && bat.theoDoMoi.danhSach[0].matHang === 'CUNG');
 kiem('nối · bật: lý do nêu số hiệu, ngày thông báo và nói rõ máy giữ nguyên mã', ['999/TB-TCHQ', '2024-05-06', 'cần người soát', 'giữ nguyên mã 03035500'].every((c) => bat.canhBao.includes(c)));
@@ -96,18 +96,28 @@ kiem('nối · bật, thông báo mới nhưng khách chưa nêu đủ trục: C
 const batKhongNgay = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe(null) });
 kiem('nối · bật, không rõ ngày: CANH_BAO, ghi "không rõ ngày ban hành" (L6)', batKhongNgay.theoDoMoi.danhSach[0].doMoi === 'KHONG_RO_NGAY' && batKhongNgay.canhBao.includes('không rõ ngày ban hành'));
 const khongLech = (co) => { datCo(co); return TL.traDoiChieuTienLeCuoi('03038919', KHACH, { tienLeGia: tienLe('2024-05-06') }); };
-kiem('nối · không có thông báo lệch mã: bật hay tắt cho cùng đầu ra', giong(khongLech('on'), khongLech(null)) && khongLech('on').reviewNeeded === false);
-datCo('on');
+kiem('nối · không có thông báo lệch mã: bật hay tắt cho cùng đầu ra', giong(khongLech('tb-moi-bat-soat'), khongLech(null)) && khongLech('tb-moi-bat-soat').reviewNeeded === false);
+datCo('tb-moi-bat-soat');
 const that = TL.traDoiChieuTienLeCuoi('84812090', { tenHang: 'van điện từ khí nén' });
 kiem('nối · bật, chạy trên kho tiền lệ thật không lỗi', that.daDoiChieu === true && (that.khop === true || Array.isArray(that.theoDoMoi?.danhSach)));
 datCo(null);
 
+// Một công tắc, hai chế độ bật riêng được.
+const { batCheDo, CHE_DO } = require('../lib/ban-chat/che-do.js');
+const cheDo = (v) => { datCo(v); const r = CHE_DO.map((c) => batCheDo(c)); datCo(null); return r; };
+kiem('chế độ: mặc định và các giá trị tắt đều tắt cả hai', [null, '', 'off', 'tat', '0', 'false', 'no', 'linh-tinh'].every((v) => giong(cheDo(v), [false, false])));
+kiem('chế độ: on, day-du, 1, true, yes bật cả hai', ['on', 'ON', 'day-du', '1', 'true', 'yes'].every((v) => giong(cheDo(v), [true, true])));
+kiem('chế độ: bật từng phần đúng phần đó', giong(cheDo('net-thu-nam'), [true, false]) && giong(cheDo('tb-moi-bat-soat'), [false, true]) && giong(cheDo('net-thu-nam, tb-moi-bat-soat'), [true, true]));
+datCo('tb-moi-bat-soat');
+kiem('chế độ: chỉ bật tb-moi-bat-soat thì cổng Bước 0 không thêm netThuNam', !('netThuNam' in require('../lib/tri-thuc/cong-ban-chat-b0.js').danhGiaDuBanChatB0({ tenHang: 'Cá nục đông lạnh', moTaKhach: 'Cá nục đông lạnh' })));
+datCo(null);
+
 // ---------- 6. Bảng cờ và giới hạn mã ----------
 const co = docJson('data/luat/bang-co.json').co.find((c) => c.ten === CO);
-kiem('cờ: đã khai trong bảng cờ, mặc định tắt, không đổi quyết định LLM', co && co.macDinhBat === false && co.doiQuyetDinhLLM === false);
+kiem('cờ: đã khai trong bảng cờ là công tắc chế độ, mặc định tắt, không đổi quyết định LLM', co && co.loai === 'che-do' && co.macDinhBat === false && co.doiQuyetDinhLLM === false);
 kiem('cờ: đoạn chứng cứ có thật trong tệp', doc(co.chungCu.tep).includes(co.chungCu.doan));
 const P = String.fromCharCode(37);
-for (const tep of ['lib/ban-chat/tach-thong-bao.js', 'lib/ban-chat/luat-dung-thong-bao.js']) {
+for (const tep of ['lib/ban-chat/tach-thong-bao.js', 'lib/ban-chat/luat-dung-thong-bao.js', 'lib/ban-chat/che-do.js']) {
   const s = doc(tep);
   kiem(`${tep}: không ký tự phần trăm, không gọi mạng`, !s.includes(P) && !/\bfetch\s*\(|require\('(?:node:)?https?'\)/.test(s));
 }
@@ -122,7 +132,7 @@ const DAU_VAO_B0 = { tenHang: 'Cá nục đông lạnh nguyên con', moTaKhach: 
 datCoThe(null);
 const b0Tat = B0.danhGiaDuBanChatB0(DAU_VAO_B0);
 kiem('Bước 0 · tắt công tắc: không có trường netThuNam', !('netThuNam' in b0Tat));
-datCoThe('on');
+datCoThe('net-thu-nam');
 const b0Bat = B0.danhGiaDuBanChatB0(DAU_VAO_B0);
 const { netThuNam, ...b0BatBoNet } = b0Bat;
 kiem('Bước 0 · bật: mọi trường cũ giữ nguyên (trạng thái, trần bậc, bốn nét)', giong(b0BatBoNet, b0Tat));
@@ -144,14 +154,13 @@ kiem('hỏi theo bậc: nhóm 44.07 chỉ được hỏi nét thứ năm ở b�
   netDuocHoiTaiBac(the4407, 'cheBien', 8) === true && netDuocHoiTaiBac(the4407, 'cheBien', 4) === false && netDuocHoiTaiBac(the4407, 'cheBien', 6) === false);
 kiem('hỏi theo bậc: nhóm 85.17 không bao giờ hỏi nét thứ năm', [4, 6, 8].every((b) => netDuocHoiTaiBac(the8517, 'cheBien', b) === false));
 kiem('hỏi theo bậc: thẻ rỗng, nét lạ trả false', netDuocHoiTaiBac(null, 'cheBien', 4) === false && netDuocHoiTaiBac(the0303, 'khongCo', 4) === false);
-const coThe = docJson('data/luat/bang-co.json').co.find((c) => c.ten === CO_THE);
-kiem('cờ HS_THE_BAN_CHAT: đã khai, mặc định tắt, đoạn chứng cứ có thật', coThe && coThe.macDinhBat === false && coThe.doiQuyetDinhLLM === false && doc(coThe.chungCu.tep).includes(coThe.chungCu.doan));
+kiem('cờ: không còn cờ riêng HS_TB_MOI_BAT_SOAT (đã gộp vào công tắc chế độ)', !docJson('data/luat/bang-co.json').co.some((c) => c.ten === 'HS_TB_MOI_BAT_SOAT'));
 
 // ---------- 8. Thông báo đã bị sửa đổi, thay thế (bảng data/tien-le-thay-the.json) ----------
 const bangThay = docJson('data/tien-le-thay-the.json').muc.find((m) => m.cu?.soHieu && m.cu?.ngay >= '2022-12-01' && m.moi?.soHieu && m.moi?.ngay && m.moi?.ma);
 kiem('thay thế: bảng có ít nhất một cặp ban hành từ mốc để thử', Boolean(bangThay));
 const TEN_THAY = 'Cá nục đông lạnh nguyên con';
-datCo('on');
+datCo('tb-moi-bat-soat');
 const lechBiThay = TL.traDoiChieuTienLeCuoi('03035500', { tenHang: TEN_THAY }, { tienLeGia: [{ ma: '03038919', soTb: bangThay.cu.soHieu, ngay: bangThay.cu.ngay, tenHang: TEN_THAY }] });
 kiem('thay thế: thông báo lệch mã đã bị thay thế không được xếp mức bắt soát dù mới và trùng nguyên văn',
   lechBiThay.theoDoMoi.mucCaoNhat === 'CANH_BAO' && lechBiThay.theoDoMoi.danhSach[0].thayBoi?.soTb === bangThay.moi.soHieu);

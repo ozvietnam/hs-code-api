@@ -1621,29 +1621,16 @@
       "dieuKienBat": "Đang TẮT mặc định (L1). Đo tĩnh hai chiều ngày 16/12/2026 trên kiemPhanNhomEarlyHoi (OFF vs ON, 16.231 câu hàng thật từ oz-gold-final và precedents, 15.678 câu thuộc nhóm >=2 phân nhóm 6 số): 0/15.678 ca đổi lệch khỏi phân nhóm đúng (0 tranh chấp), 82 ca được cứu đúng phân nhóm khi đặt giả thuyết anh em khác; cứu ca nồi cơm điện 851680->851660->85166010 và giữ nguyên các ca ngược linh kiện dùng cho nồi cơm điện. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật qua Cổng thật rồi mới quyết bật HS_PN6_ANH_EM_CHOT_DONG=on."
     },
     {
-      "ten": "HS_TB_MOI_BAT_SOAT",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": false,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "ADR-0023 mục 7: khi bật (on/1/true/yes), phép đối chiếu tiền lệ cuối đường đi bậc xếp từng thông báo lệch mã vào mức BAT_SOAT_TB_MOI (ban hành từ 01/12/2022 và xác định được là cùng mặt hàng) hoặc CANH_BAO, nêu số hiệu và ngày thông báo trong lý do. Không đổi mã, không hạ cờ cần người soát; tắt thì đầu ra giữ nguyên từng trường.",
-      "chungCu": {
-        "tep": "lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js",
-        "doan": "process.env.HS_TB_MOI_BAT_SOAT"
-      }
-    },
-    {
       "ten": "HS_THE_BAN_CHAT",
-      "macDinh": "tắt",
+      "macDinh": "tắt (trống/off/tat/0/false/no = giữ nguyên origin/main; net-thu-nam, tb-moi-bat-soat bật từng phần, ngăn bằng dấu phẩy; on/day-du bật cả 2)",
       "macDinhBat": false,
-      "loai": "cong-tac",
+      "loai": "che-do",
       "doiQuyetDinhLLM": false,
       "chu": "GĐ hs-code-api",
-      "mucDich": "ADR-0023 mục 1, 2: khi bật (on/1/true/yes), cổng đủ bản chất Bước 0 trả thêm trường netThuNam ghi nhận cụm chữ về quy trình sản xuất, mức độ chế biến trong mô tả của khách. Chỉ ghi nhận: không đổi trạng thái bản chất, không đổi trần bậc, không chặn Bước 0; tắt thì đầu ra giữ nguyên từng trường.",
+      "mucDich": "Công tắc chế độ gộp 2 cơ chế của ADR-0023 (thước bản chất 5 nét): (1) net-thu-nam: cổng đủ bản chất Bước 0 trả thêm trường netThuNam ghi nhận cụm chữ về quy trình sản xuất, mức độ chế biến trong mô tả của khách; chỉ ghi nhận, không đổi trạng thái bản chất, không đổi trần bậc. (2) tb-moi-bat-soat: phép đối chiếu tiền lệ cuối đường đi bậc xếp từng thông báo lệch mã vào mức BAT_SOAT_TB_MOI (ban hành từ 01/12/2022, xác định được là cùng mặt hàng, chưa bị thay thế) hoặc CANH_BAO, nêu số hiệu, ngày và quan hệ thay thế trong lý do; không đổi mã, không hạ cờ cần người soát. Gộp một cờ để không tăng ròng thêm số cờ HS_* (ADR-0002).",
       "chungCu": {
-        "tep": "lib/tri-thuc/cong-ban-chat-b0.js",
-        "doan": "process.env.HS_THE_BAN_CHAT"
+        "tep": "lib/ban-chat/che-do.js",
+        "doan": "const raw = String(process.env.HS_THE_BAN_CHAT ?? '').trim().toLowerCase();"
       }
     }
   ]

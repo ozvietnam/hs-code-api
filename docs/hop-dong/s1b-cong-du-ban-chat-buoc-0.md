@@ -60,7 +60,7 @@ function danhGiaDuBanChatB0(dauVao) -> KetQuaCongBanChatB0
 Quy tắc của nét thứ năm:
 
 1. **Không chặn Bước 0.** Nó không tham gia tính `trangThaiBanChat`, `tranBacChoPhep`, `veDuocSanPham`, `choPhepTimUngVien`. Trần bậc `0 / 2 / 4 / 8` và "hai bản chất sống còn" ở mục 2.2 không đổi.
-2. **Bước 0 chỉ ghi nhận, không hỏi.** Khi bật công tắc `HS_THE_BAN_CHAT` (mặc định TẮT, đã khai ở `data/luat/bang-co.json`), đầu ra có thêm trường:
+2. **Bước 0 chỉ ghi nhận, không hỏi.** Khi công tắc chế độ `HS_THE_BAN_CHAT` bật chế độ `net-thu-nam` (mặc định TẮT, đã khai ở `data/luat/bang-co.json`), đầu ra có thêm trường:
 
    ```ts
    netThuNam?: {

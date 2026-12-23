@@ -66,7 +66,7 @@ console.log('');
 console.log('Khớp hay lệch sổ tay: CHƯA ĐO. Muốn biết phải gán từng điều kiện của sổ tay theo chữ thông báo (hai phiếu đọc, ADR-0007 mục 5).');
 
 // ---------- Phần B ----------
-process.env.HS_TB_MOI_BAT_SOAT = 'on';
+process.env.HS_THE_BAN_CHAT = 'tb-moi-bat-soat';
 const kho = JSON.parse(fs.readFileSync(path.join(GOC, 'data', 'precedents.json'), 'utf8'));
 const muc = [];
 for (const [k, arr] of Object.entries(kho)) {

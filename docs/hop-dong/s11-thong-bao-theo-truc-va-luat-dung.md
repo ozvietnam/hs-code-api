@@ -2,9 +2,9 @@
 
 Tài liệu này chốt khế ước kỹ thuật cho phần thi công mục 6 và 7 của [ADR-0023](../decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md), dựng trên [khế ước S10](s10-bang-truc-va-the-ban-chat.md). Tất định, 0 gọi LLM, 0 gọi mạng.
 
-- **Test:** [`scripts/test-ban-chat-thong-bao-va-luat-dung.mjs`](../../scripts/test-ban-chat-thong-bao-va-luat-dung.mjs) (69 phép kiểm).
+- **Test:** [`scripts/test-ban-chat-thong-bao-va-luat-dung.mjs`](../../scripts/test-ban-chat-thong-bao-va-luat-dung.mjs) (76 phép kiểm).
 - **Thước đo:** [`scripts/ban-chat/do-thong-bao.mjs`](../../scripts/ban-chat/do-thong-bao.mjs).
-- **Cờ:** `HS_TB_MOI_BAT_SOAT` (luật dừng) và `HS_THE_BAN_CHAT` (nét thứ năm ở Bước 0, xem [khế ước S1b mục 2.3](s1b-cong-du-ban-chat-buoc-0.md)). Cả hai mặc định TẮT, đã khai ở `data/luat/bang-co.json`, không đổi quyết định LLM.
+- **Cờ:** một công tắc chế độ `HS_THE_BAN_CHAT`, mặc định TẮT, đã khai ở `data/luat/bang-co.json`, không đổi quyết định LLM. Hai chế độ bật riêng được: `tb-moi-bat-soat` (luật dừng) và `net-thu-nam` (nét thứ năm ở Bước 0, xem [khế ước S1b mục 2.3](s1b-cong-du-ban-chat-buoc-0.md)); `on` bật cả hai. ADR-0023 mục 8 dự kiến hai cờ; gộp một cờ vì repo không cho tăng ròng số cờ `HS_*` (ADR-0002). Đọc cờ ở `lib/ban-chat/che-do.js`.
 
 ---
 
@@ -63,7 +63,7 @@ phanLoaiThongBaoLech({ ngay, trucDung, moTaKhach, moTaThongBao, chuong, biThayTh
 
 ## 4. Chỗ nối vào đường đi bậc (sau công tắc)
 
-`traDoiChieuTienLeCuoi` đang bật cần người soát cho **mọi** thông báo trùng mô tả mà khác mã, không phân biệt cũ mới. Khi bật `HS_TB_MOI_BAT_SOAT`:
+`traDoiChieuTienLeCuoi` đang bật cần người soát cho **mọi** thông báo trùng mô tả mà khác mã, không phân biệt cũ mới. Khi `HS_THE_BAN_CHAT` bật chế độ `tb-moi-bat-soat`:
 
 | | Tắt (như `main`) | Bật |
 |---|---|---|
@@ -107,17 +107,19 @@ Theo nét (mẫu số là số thông báo thuộc nhóm có dùng nét đó): c
 - 1 cặp mới, chưa có trong 42 ca đã phân tích: hai thông báo cùng ngày 10/07/2024 về hạt nhựa PET tái sinh, hai mã khác nhau. Xem [phiếu lượt 1](../giao-viec/so-tay/tien-le-lech/luat-dung-tb-moi-luot-1.md).
 - 2 cặp có một bên là thông báo trước mốc: chỉ cảnh báo.
 
-**C. Bộ 50 ca thông báo.** `node scripts/test-benchmark-50-ca-tb-tchq.mjs`: 26 trên 26 đạt cả khi tắt lẫn khi bật `HS_TB_MOI_BAT_SOAT`, cùng danh sách kết quả. Số đúng mã qua Cổng thật (ảnh chụp 05/12/2026 trong bộ đề: 47 trên 50) **chưa đo lại**: hai công tắc không đổi mã, và phép đo đó gọi LLM trên Cổng thật.
+**C. Bộ 50 ca thông báo.** `node scripts/test-benchmark-50-ca-tb-tchq.mjs`: 26 trên 26 đạt cả khi tắt lẫn khi bật chế độ `tb-moi-bat-soat`, cùng danh sách kết quả. Số đúng mã qua Cổng thật (ảnh chụp 05/12/2026 trong bộ đề: 47 trên 50) **chưa đo lại**: công tắc không đổi mã, và phép đo đó gọi LLM trên Cổng thật.
 
 **D. Tắt công tắc thì đầu ra như trước.** Chạy `traDoiChieuTienLeCuoi` trên 4.837 mô tả của kho tiền lệ (mỗi mô tả đi với mã của chính nó) và `danhGiaDuBanChatB0` trên 1.210 mô tả, rồi băm SHA-256 toàn bộ đầu ra:
 
 | Cây mã | Công tắc | Ca có thông báo lệch mã | 16 ký tự đầu mã băm đối chiếu tiền lệ | 16 ký tự đầu mã băm cổng Bước 0 |
 |---|---|---|---|---|
-| Trước đơn vị này (`e57af6c31`) | không có | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
-| Nhánh này | tắt cả hai | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
-| Nhánh này | bật cả hai | 83 | `2b288d33ecb1883a` | `36cad49e172532aa` |
+| Trước đơn vị này (`a705d9007`, là `main` cộng khế ước S10) | không có | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
+| Nhánh này | tắt | 83 | `17e9f563c2cbd1ec` | `30c1bcca3e1fc7cf` |
+| Nhánh này | `on` (cả hai chế độ) | 83 | `2b288d33ecb1883a` | `36cad49e172532aa` |
+| Nhánh này | `tb-moi-bat-soat` | 83 | `2b288d33ecb1883a` | `30c1bcca3e1fc7cf` |
+| Nhánh này | `net-thu-nam` | 83 | `17e9f563c2cbd1ec` | `36cad49e172532aa` |
 
-Tắt công tắc: trùng từng byte. Bật công tắc: số ca lệch mã không đổi (83), tức không ca nào được bớt cần người soát.
+Tắt công tắc: trùng từng byte. Bật từng chế độ chỉ đổi đúng phần của chế độ đó. Bật công tắc: số ca lệch mã không đổi (83), tức không ca nào được bớt cần người soát.
 
 ## 6. Giới hạn đã biết
 
@@ -126,11 +128,11 @@ Tắt công tắc: trùng từng byte. Bật công tắc: số ca lệch mã kh�
 - Bộ trích con số sẵn có bỏ qua con số đi sau dấu so sánh (lớn hơn, nhỏ hơn), nên hàm lượng dạng khoảng thường không đọc ra.
 - Kho tiền lệ có mục trùng số hiệu với mô tả hơi khác nhau; danh sách lệch có thể nêu một số hiệu hai lần.
 - **Phát hiện ngoài phạm vi:** phép đối chiếu tiền lệ của bộ đi bậc đọc thẳng `data/precedents.json`, chưa qua bộ lọc thông báo đã bị thay thế (`locHieuLuc` của `lib/tien-le-thay-the.js`) như `lib/data.js`. Khi tắt công tắc, thông báo đã bị thay thế vẫn được tính là tiền lệ khớp hoặc lệch. Đơn vị này không sửa hành vi đó; khi bật công tắc nó chỉ gắn nhãn.
-- Bảng đấu nối (`data/luat/dau-noi.json`): hai đường `/api/classify` và `/api/suggest` đã khai cờ `HS_TB_MOI_BAT_SOAT` ở kho sổ tay nhóm và ghi chú ở kho tiền lệ. `data/ban-chat/` chưa là một kho riêng trong bảng đó; nó được khai lớp `BO_TRO` ở `data/lop-kho.json`.
+- Bảng đấu nối (`data/luat/dau-noi.json`): hai đường `/api/classify` và `/api/suggest` đã khai cờ `HS_THE_BAN_CHAT` ở kho sổ tay nhóm và ghi chú ở kho tiền lệ. `data/ban-chat/` chưa là một kho riêng trong bảng đó; nó được khai lớp `BO_TRO` ở `data/lop-kho.json`.
 
 ## 7. Việc tiếp theo (ngoài phạm vi đơn vị này)
 
 1. Gán điều kiện của sổ tay theo chữ thông báo cho 92 thông báo nửa đúc của 5 nhóm thử, bằng công cụ hai phiếu sẵn có (`scripts/ho-so-ma/so-phieu-dieu-kien.mjs`), mô hình miễn phí, chỉ gửi chữ thông báo công khai. Ca khớp thành ca thử của cổng 10 DÒ; ca lệch vào `docs/giao-viec/so-tay/tien-le-lech/`. Thông báo nửa thử chỉ để đo.
 2. Cho bộ đi bậc lọc thông báo đã bị thay thế bằng `locHieuLuc` (đổi hành vi đường khách: cần PR riêng và người duyệt độc lập).
-3. Chạy bóng `HS_TB_MOI_BAT_SOAT` và `HS_THE_BAN_CHAT` trên lưu lượng thật trước khi đề nghị bật.
+3. Chạy bóng từng chế độ của `HS_THE_BAN_CHAT` trên lưu lượng thật trước khi đề nghị bật.
 4. Khi thẻ bản chất được dùng để hỏi khách: khai `data/ban-chat/` thành một kho riêng trong bảng đấu nối.
