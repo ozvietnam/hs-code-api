@@ -457,5 +457,57 @@ async function run(input, llm) {
   check('ca nguoc, khach noi hieu: giu hieu', nhan.frame.thuongHieu === 'ELLY');
 }
 
+// Soat doc lap cua mac-agy 23/12/2026 (#3276): may that ma ten khong trung tu khoa nao; hieu chuan hoa, khong dau, chu Han; so do giong hieu.
+{
+  const MAY_KHONG_TU_KHOA = [
+    ['Quạt hút ly tâm công nghiệp YWF4E-400S', { power: '380 W' }],
+    ['Lò hơi ống lửa công nghiệp 2 tấn/giờ', { power: '1500 kW' }],
+    ['Trung tâm gia công CNC 3 trục Fanuc', { power: '11 kW' }],
+    ['Industrial water chiller 10HP', { power: '7.5 kW' }],
+  ];
+  for (const [ten, truong] of MAY_KHONG_TU_KHOA) {
+    const r = await run({ tenHang: ten }, { chuong: '84', truong });
+    check(`${ten}: co cong suat thi van la may, giu cong suat va van hoi nguyen ly`, r.frame.chuong === '84' && r.frame.truong.power === truong.power && r.questions.length > 0, JSON.stringify([r.frame, r.questions.map((q) => q.key)]));
+  }
+  const { chuanDinhDanh } = require('../lib/ho-so/dinh-danh-san.js');
+  const chuaBiet = await run({ tenHang: 'Túi xách nữ da thật' }, { chuong: '84', truong: { tenDongNghia: 'Túi xách nữ' } });
+  const san = chuanDinhDanh(chuaBiet);
+  check('chua biet chuong: chang sau van dung duoc dinh danh, khong goi AI lan hai', san !== null && san.frame.chuong === null && san.frame.truong.tenDongNghia === 'Túi xách nữ', JSON.stringify(san));
+  check('chuong sai hinh van bi tu choi', chuanDinhDanh({ frame: { chuong: 'abc', truong: {} }, xacMinh: { muc: 'KHONG_NGUON', nguon: [] } }) === null && chuanDinhDanh({ frame: { truong: {} }, xacMinh: { muc: 'KHONG_NGUON', nguon: [] } }) === null);
+
+  const GIU_HIEU = [
+    [{ tenHang: 'Khởi động từ Siemens 3RT2' }, 'Siemens AG'],
+    [{ tenHang: 'Khởi động từ 32A', thuongHieu: 'Mitsubishi' }, 'Mitsubishi Electric'],
+    [{ tenHang: '正泰小型断路器 NXB63' }, 'CHINT'],
+    [{ tenHang: 'Ong nhua PVC Binh Minh phi 90' }, 'Bình Minh'],
+    [{ tenHang: 'Biến tần ＡＢＢ' }, 'ABB'],
+    [{ tenHang: 'Băng keo 3M hai mặt' }, '3M'],
+    [{ tenHang: 'tivi lg 55 inch' }, 'LG'],
+    [{ tenHang: 'Máy in HP LaserJet' }, 'HP'],
+  ];
+  for (const [vao, hieu] of GIU_HIEU) {
+    const r = await run(vao, { chuong: '85', truong: { nguyenLyHoatDong: 'x' }, thuongHieu: hieu });
+    check(`${vao.tenHang}: giu hieu ${hieu}`, r.frame.thuongHieu === hieu, JSON.stringify(r.frame));
+  }
+  const BO_HIEU = [
+    ['Cáp điện dài 3m lõi đồng', '3M'], ['Bơm chìm nước thải 2HP', 'HP'], ['Bơm chìm nước thải 2 HP', 'HP'], ['Bu lông thép M8x30', 'M8'],
+    ['Ống nhựa PVC phi 90', 'Nhựa Tiền Phong'], ['女士真皮手袋', 'CHINT'], ['Quạt điện', 'Điện Quang'],
+  ];
+  for (const [ten, hieu] of BO_HIEU) {
+    const r = await run({ tenHang: ten }, { chuong: '85', truong: { nguyenLyHoatDong: 'x' }, thuongHieu: hieu });
+    check(`${ten}: khong gan hieu ${hieu}`, !('thuongHieu' in r.frame), JSON.stringify(r.frame));
+  }
+  const khac = await run({ tenHang: 'Khởi động từ 32A', thuongHieu: 'Mitsubishi' }, { chuong: '85', truong: {}, thuongHieu: 'Schneider' });
+  check('AI ghi hieu khac hieu ben goi da ghi: giu hieu ben goi', khac.frame.thuongHieu === 'Mitsubishi', JSON.stringify(khac.frame));
+
+  const moTo = await run({ tenHang: 'Mô tơ bước 2 pha cho CNC' }, { chuong: '85', truong: { nguyenLyHoatDong: 'x', chucNangChinh: 'Bộ phận truyền động của máy CNC' } });
+  check('mo to viet tieng Viet: van hoi cong suat', moTo.questions.some((q) => q.key === 'power'), JSON.stringify(moTo.questions));
+
+  const t0 = Date.now();
+  await run({ tenHang: `Hàng ${'a '.repeat(40000)}` }, { chuong: '84', truong: { power: `${'1 '.repeat(200)}` }, thuongHieu: 'a a a a b' });
+  check('ten 40.000 tu lap: duoi 2 giay', Date.now() - t0 < 2000, String(Date.now() - t0));
+}
+
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
