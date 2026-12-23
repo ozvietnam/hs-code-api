@@ -460,11 +460,7 @@ for (const tc of cases) {
   const moi = (q) => nhomCua(timTheoHoSo(q, { gioiHan: 20 }));
   for (const [q, dung, trong] of [['bép hàn', ['8468', '8515'], 2], ['sữa rửa mặt', ['3401'], 1], ['thực phẩm chức năng', ['2106'], 1], ['màng co PE', ['3920'], 2], ['bạt che', ['6306'], 3],
     ['trạm sạc ô tô', ['8504'], 1], ['Thuốc không kê đơn', ['3004'], 1], ['máy tính xách tay', ['8471'], 1], ['ghế văn phòng', ['9401'], 1], ['giày thể thao', ['6404'], 1],
-    ['bàn nâng thủy lực', ['8428'], 1], ['bếp từ', ['8516'], 1], ['quạt điện', ['8414'], 1],
-    // #3306 — NỢ ĐÃ BIẾT: "đồng hồ đeo tay" vốn sát mép (9102 = 593,84 điểm; 9111 = 593,80). Kho thêm 132 tiền lệ TB-CHQ
-    // 2025–2026 (không bản ghi nào thuộc Chương 91) làm hồ sơ chữ trôi +0,08 cho 9111 ⇒ 9111 (593,88) vượt 9102 0,04 điểm.
-    // Ghim đúng trạng thái đo được: 9102 trong 2 nhóm đầu. Khi có cách phá thế hoà cho nhóm hàng hoàn chỉnh thì trả về 1.
-    ['đồng hồ đeo tay', ['9102'], 2]]) {
+    ['bàn nâng thủy lực', ['8428'], 1], ['bếp từ', ['8516'], 1], ['quạt điện', ['8414'], 1], ['đồng hồ đeo tay', ['9102'], 1]]) {
     const n = moi(q);
     check(`ho-so-chu ${q}`, dung.every((x) => n.indexOf(x) >= 0 && n.indexOf(x) < Math.max(trong, dung.length)), n.slice(0, 4).join(' '), `${n.slice(0, 6).join(' ')} (cần ${dung.join(', ')} trong ${trong} nhóm đầu)`);
   }
