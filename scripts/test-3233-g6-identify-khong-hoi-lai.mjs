@@ -418,5 +418,44 @@ async function run(input, llm) {
   );
 }
 
+// Do tren may that 23/12/2026 qua cong cu dinh_danh_hang: loi ra cua LLM chep lai nguyen van. Khong tu khoa nao goi ra chuong nen
+// may dua khung moi 84, 85; LLM giu nguyen khung do cho giay, tui, bu long, kem; va lay hieu cua san pham khac tren mang.
+{
+  const KHONG_PHAI_MAY = [
+    ['Giày thể thao nam, mũ vải polyester, đế cao su', { chuong: '84', truong: { chucNangChinh: 'Giày thể thao dành cho nam', tenDongNghia: 'Giày thể thao nam', cauThanhModule: 'Mũ vải polyester và đế cao su' }, model: 'Không xác định từ hồ sơ', thuongHieu: 'Không xác định từ hồ sơ' }],
+    ['Túi xách nữ da thật', { chuong: '84', truong: { tenDongNghia: 'Túi xách nữ cao cấp da thật' }, model: 'ET129', thuongHieu: 'ELLY' }],
+    ['Bu lông lục giác thép M8x30 mạ kẽm', { chuong: '84', truong: { machineFunction: 'Lắp ráp nhẹ trong gia dụng và đồ gỗ công nghiệp', nguyenLyHoatDong: 'Vặn siết kết nối các bộ phận bằng ren', chucNangChinh: 'Dùng để lắp ráp và liên kết các bộ phận' }, model: 'M8x30' }],
+    ['Kem chống nắng SPF50 tuýp 50ml', { chuong: '84', truong: {}, model: 'Valentine SPF 50', thuongHieu: 'Valentine' }],
+    ['Cốc giữ nhiệt inox 304 500ml', { chuong: '84', truong: { machineFunction: 'Dùng để giữ nhiệt cho đồ uống', power: '0 W', nguyenLyHoatDong: 'Công nghệ hút chân không tạo khoảng chân không', chucNangChinh: 'Giữ nóng hoặc giữ lạnh đồ uống' }, model: 'EL0918', thuongHieu: 'Elmich' }],
+  ];
+  for (const [ten, llm] of KHONG_PHAI_MAY) {
+    const r = await run({ tenHang: ten }, llm);
+    check(`${ten}: khong ghi chuong may, khong hoi cau cua may`, r.frame.chuong === null && r.questions.length === 0 && !('power' in r.frame.truong) && !('machineFunction' in r.frame.truong), JSON.stringify([r.frame, r.questions]));
+    check(`${ten}: khong gan hieu khach khong noi`, !('thuongHieu' in r.frame), JSON.stringify(r.frame));
+  }
+  const buLong = await run({ tenHang: 'Bu lông lục giác thép M8x30 mạ kẽm' }, KHONG_PHAI_MAY[2][1]);
+  check('model co trong ten hang thi giu (M8x30)', buLong.frame.model === 'M8x30');
+
+  const LA_MAY = [
+    ['Robot hút bụi lau nhà', { chuong: '85', truong: { nguyenLyHoatDong: 'Sử dụng hệ thống cảm biến thông minh để tự động di chuyển', chucNangChinh: 'Tự động hút bụi và lau sàn nhà' } }],
+    ['Loa bluetooth di động', { chuong: '85', truong: { nguyenLyHoatDong: 'chuyển tín hiệu điện thành âm thanh qua hệ thống loa', chucNangChinh: 'Phát nhạc không dây' } }],
+  ];
+  for (const [ten, llm] of LA_MAY) {
+    const r = await run({ tenHang: ten }, llm);
+    check(`ca nguoc, ${ten}: van chuong 85 va van hoi cong suat`, r.frame.chuong === '85' && r.questions.some((q) => q.key === 'power'), JSON.stringify([r.frame.chuong, r.thieuTruong]));
+  }
+
+  const BEP = { chuong: '85', truong: { nguyenLyHoatDong: 'Dẫn dây hàn và khí bảo vệ qua bếp hàn', chucNangChinh: 'Bộ phận dùng cho máy hàn MIG để hàn kim loại.' }, model: 'PANA 1.6' };
+  const bep = await run({ tenHang: 'Bép hàn đồng cho mỏ hàn MIG' }, BEP);
+  check('bep han: la bo phan theo chuc nang da dinh danh, khong hoi cong suat, dien ap', bep.questions.length === 0 && !('model' in bep.frame), JSON.stringify([bep.questions, bep.frame]));
+  const motor = await run({ tenHang: 'Motor giảm tốc cho băng tải' }, { chuong: '85', truong: { nguyenLyHoatDong: 'Biến điện năng thành cơ năng', chucNangChinh: 'Bộ phận truyền động của băng tải' } });
+  check('ca nguoc, motor: ten goi thang mon dien thi van hoi cong suat', motor.questions.some((q) => q.key === 'power'), JSON.stringify(motor.questions));
+
+  const festo = await run({ tenHang: 'Xi lanh khí nén DSBC-32-100-PPVA-N3' }, { chuong: '84', truong: { nguyenLyHoatDong: 'Khí nén đẩy pít tông' }, model: 'DSBC-32-100-PPVA-N3', thuongHieu: 'Festo' });
+  check('ca nguoc, khach cho model dai: hieu tra tu model do duoc giu', festo.frame.model === 'DSBC-32-100-PPVA-N3' && festo.frame.thuongHieu === 'Festo', JSON.stringify(festo.frame));
+  const nhan = await run({ tenHang: 'Túi xách nữ', thuongHieu: 'Elly' }, { chuong: '84', truong: {}, thuongHieu: 'ELLY' });
+  check('ca nguoc, khach noi hieu: giu hieu', nhan.frame.thuongHieu === 'ELLY');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
