@@ -673,7 +673,9 @@ async function main() {
     // Vòng 4: chữ Anh, tên hãng, địa danh trông giống tiếng Việt không dấu.
     'Hi-tech digital camera', 'Main tap solenoid valve', 'Cu-Ni solenoid valve', 'DIN cam solenoid valve', 'Coin op power adapter', 'Hong Kong tai nghe bluetooth không dây', 'Bürkert solenoid valve', 'inox solenoid valve',
     'hang moi AC solenoid valve', 'hang moi Dell digital camera', 'Festo solenoid valve, for water', '硫酸（工业级）',
-    '5 ton hydraulic jack', '12 volt solenoid valve', 'USB digital camera', 'mini solenoid valve', '100 chai solenoid valve']) {
+    '5 ton hydraulic jack', '12 volt solenoid valve', 'USB digital camera', 'mini solenoid valve', '100 chai solenoid valve',
+    'Tri mode solenoid valve', 'Min pressure solenoid valve', 'Top kit solenoid valve', 'Go Pro digital camera', 'IT equipment power adapter', 'UI touch temperature controller', 'Lap joint solenoid valve', 'Bin type plastic storage box',
+    'Mat finish plastic storage box', 'Van mounted solenoid valve', 'Dong Yang hydraulic jack', 'Day night digital camera', 'Long range digital camera', 'Neo retro digital camera', 'can mua solenoid valve']) {
     assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
   }
   for (const t of ['Thùng đựng khay inox xưởng cơ khí', 'Bao đựng hộp nhựa đựng đồ có nắp', 'Máy kiểm tra van điện từ', 'Máy cuộn dây cáp sạc điện thoại', 'Thiết bị cuộn dây cáp sạc điện thoại', 'Dây nguồn máy tính', 'Dây sạc dự phòng',
@@ -684,23 +686,26 @@ async function main() {
     'Tấm inox 304 van điện từ', 'Tấm thép không gỉ 304 van điện từ', 'Dây thép không gỉ 304 van điện từ', 'Bộ dụng cụ van điện từ', 'Bộ dụng cụ bơm chân không', 'Seal kit of hydraulic jack', 'bag woven from digital camera cloth',
     // Vòng 3: tên món gõ không dấu đứng trước tên tiếng Anh, món đứng trước "for", "of".
     'Ong nhua solenoid valve', 'Mach dieu khien solenoid valve', 'Dau bom centrifugal water pump', 'Loi loc centrifugal water pump', 'Ong vacuum pump', 'Luoi loc vacuum pump', 'Vong dem vacuum pump', 'Kinh digital camera', 'Chan de digital camera', 'Thung dung plastic storage box', 'Chot hydraulic jack', 'Oc vit hydraulic jack', 'Day sac power adapter', 'Bo mach solenoid valve', 'Cu sac digital camera', 'Tu dung plastic storage box', 'Filter for industrial use centrifugal water pump', 'Bracket for automotive use solenoid valve', '2 sets of filter for centrifugal water pump', '100 pcs of gasket for vacuum pump', '2 cartons of gasket for hydraulic jack', '100 units of cover of solenoid valve', 'Tấm inox 304 solenoid valve', 'Cuộn inox 304 solenoid valve', 'Bag made from nylon for digital camera',
-    // Vòng 4: chữ Việt không dấu nhận theo kho chữ của biểu thuế; "used in", "made from"; dấu phẩy, ngoặc trước "for"; nhãn "Bộ phận:", "Spare parts:" luôn là món rời.
+    // Vòng 4: chữ Việt không dấu; "used in", "made from"; dấu phẩy, ngoặc trước "for"; nhãn "Bộ phận:", "Spare parts:" luôn là món rời.
     'Linh kien solenoid valve', 'Bo phan solenoid valve', 'Cuon day solenoid valve', 'Phu kien digital camera', 'Bộ kit digital camera', 'Cam bien vacuum pump', 'Day dien power adapter', 'Tam nhua plastic storage box',
     'Can nhua plastic storage box', 'Tấm inox solenoid valve', '2 sets of filter used on centrifugal water pump', '100 pcs of O-ring used in vacuum pump', '2 sets of sensor made from stainless steel solenoid valve',
     'Filter, for centrifugal water pump', 'Filter (for centrifugal water pump)', 'Cover, used in vacuum pump', 'Bộ phận: máy biến áp cách ly', 'Spare parts: digital camera', 'Spare parts: temperature controller',
-    '硫酸 除垢剂', '丙酮 稀释剂', '硫酸（储罐）', 'Gia do digital camera', 'Ong dan solenoid valve', 'Bo sac digital camera']) {
+    '硫酸 除垢剂', '丙酮 稀释剂', '硫酸（储罐）', 'Gia do digital camera', 'Ong dan solenoid valve', 'Bo sac digital camera',
+    // Vòng 5: danh sách đóng các tên bộ phận, vỏ hộp viết không dấu; chữ đứng sau con số cũng tính.
+    'Vo solenoid valve', 'Hop solenoid valve', 'Tu plastic storage box', 'De cao su solenoid valve', 'Nut cao su solenoid valve', 'Tam aluminum solenoid valve', 'Bo sensor temperature controller',
+    '100 vo solenoid valve', '100 nap plastic storage box', '100 ong solenoid valve', '100 kinh digital camera', '100 chot hydraulic jack', '100 hop plastic storage box']) {
     assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác`);
   }
-  // Ghép chữ người bán hay viết (phải còn nhận) và món khác (phải thôi nhận) vào một phần hai mươi mốt số cụm của từ điển.
+  // Ghép chữ người bán hay viết (phải còn nhận) và món khác (phải thôi nhận) vào một phần hai mươi mốt số cụm của từ điển (trừ đơn chất: không ai viết "heavy duty axit").
   {
     const mau = { en: [], vi: [] }; let thu = 0;
     for (const tep of fs.readdirSync(path.join(process.cwd(), 'data/buoc-0/tu-dien')).filter((x) => x.endsWith('.jsonl'))) for (const dong of fs.readFileSync(path.join(process.cwd(), 'data/buoc-0/tu-dien', tep), 'utf8').split('\n').filter(Boolean)) {
-      const m = JSON.parse(dong); for (const c of m.cumGoc || []) if (!/\p{Script=Han}/u.test(c) && (thu = thu === 20 ? 0 : thu + 1) === 0 && timMucTuDienBuoc0(c)?.muc.id === m.id) mau[/^[\x20-\x7e]+$/.test(c) ? 'en' : 'vi'].push([c, m.id]);
+      const m = JSON.parse(dong); for (const c of m.cumGoc || []) if (!/\p{Script=Han}/u.test(c) && (thu = thu === 20 ? 0 : thu + 1) === 0 && timMucTuDienBuoc0(c)?.muc.id === m.id && !(m.nhom4DoiChieu || []).some((h) => /^(?:28|29)/.test(h))) mau[/^[\x20-\x7e]+$/.test(c) ? 'en' : 'vi'].push([c, m.id]);
     }
     for (const [ngu, phaiNhan, khuon] of [['vi', true, ['bán sỉ X', 'tổng kho X', 'hàng xịn X', 'nhập khẩu X', 'em muốn nhập X về bán', 'cần mua X']], ['en', true, ['heavy duty X', 'OEM ODM X', 'made in china X', 'custom logo X', 'mini X', '100 units of X']],
       ['vi', false, ['Hộp đựng X', 'Tem dán X', 'Bộ sửa chữa X', 'Máy sản xuất X', 'Phụ tùng X']], ['en', false, ['box for X', 'spare part of X', 'X cover', 'X testing machine', 'X mould', 'bracket for mounting X']]]) for (const k of khuon) {
       const dung = mau[ngu].filter(([c, id]) => (timMucTuDienBuoc0(ruaNhieuTmdt(k.replace('X', c)).chuoiSach)?.muc.id === id) === phaiNhan).length;
-      assert.ok(mau[ngu].length > 50 && dung / mau[ngu].length >= 0.97, `7h: khuôn "${k}" chỉ đúng ${dung} trên ${mau[ngu].length} cụm`);
+      assert.ok(mau[ngu].length > 40 && dung / mau[ngu].length >= 0.97, `7h: khuôn "${k}" chỉ đúng ${dung} trên ${mau[ngu].length} cụm`);
     }
   }
   assert.ok((timMucTuDienBuoc0('Stainless steel bolt for heavy duty high pressure industrial centrifugal water pump')?.muc.nhom4DoiChieu || []).includes('7318'), '7h: bu lông cho máy bơm là bu lông');
