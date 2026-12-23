@@ -726,6 +726,32 @@ async function main() {
   );
   passed += 1;
 
+  // 8) Rút đơn vị đo theo ranh giới từ Unicode: không cắt chữ cái đầu của từ tiếng Việt đứng sau con số.
+  for (const [cau, giu] of [
+    ['kệ 0,25 m2 một tầng để hàng', 'một'], ['hộp số 2 và trục dẫn', 'và'], ['bàn 4 gỗ thông ghép', 'gỗ'], ['vải 3 lớp tráng phủ', 'lớp'],
+    ['cụm 12 máy sấy tóc', 'máy'], ['nhãn mã hàng bằng giấy', 'bằng'],
+  ]) {
+    const s1 = chuanHoaB0({ moTaKhach: cau });
+    const tu = `${s1.tenBanChatVi} ${s1.cauTruyVanCuaA}`.split(' ');
+    assert.ok(tu.includes(giu), `8: "${cau}" phải còn nguyên từ "${giu}", đang là "${s1.tenBanChatVi}"`);
+    const vao = new Set(cau.toLowerCase().split(/[ ,]+/));
+    assert.deepEqual(tu.filter((x) => !vao.has(x)), [], `8: "${cau}" sinh ra mảnh từ`);
+  }
+  assert.equal(chuanHoaB0({ moTaKhach: 'kệ 0,25 m2 một tầng để hàng' }).thuocTinhDaXacMinh.modelNumber, undefined, '8: "m2" là đơn vị, không phải mã hiệu');
+  // Ca ngược: đơn vị thật vẫn được gỡ, kể cả khi chữ Hán đứng sát sau đơn vị.
+  assert.equal(chuanHoaB0({ moTaKhach: 'quạt thông gió 220V 5 A' }).tenBanChatVi, 'quạt thông gió', '8: thông số thật vẫn được gỡ');
+  assert.equal(/ 220V$/.test(hieuHangBuoc0({ moTaKhach: '220V电磁阀' }).tenBanChatVi), true, '8: "220V" đứng sát chữ Hán vẫn đọc được');
+  // Tên có sẵn trong từ điển thì tra bằng chính tên đó, không gỡ thông số nằm trong tên; thêm chữ vào thì lại gỡ như thường.
+  assert.equal(chuanHoaB0({ moTaKhach: 'Cút hàn giáp mối bằng thép cacbon đường kính trong 80mm' }).cauTruyVanCuaA, 'cút hàn giáp mối bằng thép cacbon đường kính trong 80mm', '8: tên trùng mục giữ nguyên');
+  assert.equal(/80mm/.test(chuanHoaB0({ moTaKhach: 'Cút hàn giáp mối bằng thép cacbon đường kính trong 80mm loại tốt' }).cauTruyVanCuaA), false, '8: tên không trùng mục thì vẫn gỡ thông số');
+  {
+    const c0 = process.cpuUsage();
+    hieuHangBuoc0({ moTaKhach: '25 m2 một '.repeat(14000) });
+    const c1 = process.cpuUsage(c0);
+    assert.ok((c1.user + c1.system) / 1000 < 2000, '8: 40.000 từ lặp dưới 2 giây');
+  }
+  passed += 1;
+
   const tongHopLe = CA_1688_VA_ERP.length + CA_MO_NUT_THAT_BAC.length;
   console.log(`=== SO DO BUOC 0 (THUC CHIEN 1688/ERP) ===`);
   console.log(`Truoc (S1 chuanHoaB0 don le): ${truocMoDuoc}/${tongHopLe} ca mo duoc Cua A`);
