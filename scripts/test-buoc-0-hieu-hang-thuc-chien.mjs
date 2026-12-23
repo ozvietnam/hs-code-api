@@ -629,15 +629,20 @@ async function main() {
     `H3PO4 nồng độ 85${PT}`, `H3PO4 Hàn Quốc 85${PT}`, 'Hóa chất H3PO4', 'Hoá chất H3PO4', 'Hóa chất xử lý nước H3PO4', 'H3PO4 battery grade']) {
     assert.ok(timMucTuDienBuoc0(t), `7h: "${t}" phải nhận ra món hàng`);
   }
-  // Món đi kèm: hàng là thứ đứng trước chữ "kèm", "配", "with". Chữ "kèm", "tặng" của lời mua bán thì không đổi món hàng.
-  for (const [t, dung] of [['Máy ép thuỷ lực kèm dây cáp sạc điện thoại', false], ['Máy ép thuỷ lực tặng kèm 2 dây cáp sạc điện thoại', false], ['液压机配蓝牙耳机', false],
-    ['Dây cáp sạc điện thoại kèm hộp sạc', true], ['Dây cáp sạc điện thoại, tặng túi đựng', true], ['蓝牙耳机 送收纳袋', true], ['em muốn mua kèm dây cáp sạc điện thoại', true],
-    ['mua 1 tặng 1 dây cáp sạc điện thoại', true], ['Tặng quà | Dây cáp sạc điện thoại', true], ['输送蓝牙耳机', true]]) {
-    assert.equal(/tai nghe|cáp/i.test(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach)?.muc.tenBanChatVi || ''), dung, `7h: "${t}"`);
+  // Món đi kèm: hàng là thứ đứng trước chữ "kèm", kể cả khi có dấu câu chen giữa. Lời dẫn đứng trước "kèm" thì không phải tên hàng.
+  for (const t of ['Máy ép thuỷ lực kèm dây cáp sạc điện thoại', 'Máy ép thuỷ lực, kèm adapter sạc pin', 'Máy ép thuỷ lực (kèm adapter sạc pin)', 'Máy ép thuỷ lực - kèm adapter sạc pin',
+    'Máy ép thuỷ lực tặng 2 sợi cáp sạc điện thoại', 'Máy ép thuỷ lực tặng dây cáp sạc và củ sạc điện thoại', 'Laptop, including power adapter', 'Laptop (with power adapter)',
+    '液压机配电源适配器', '液压机 带2个电源适配器', '液压机附赠电源适配器', '二保焊枪标配电源适配器']) {
+    assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác, chữ đứng sau chỉ là món đi kèm`);
+  }
+  for (const t of ['Dây cáp sạc điện thoại kèm hộp', 'Dây cáp sạc điện thoại, tặng túi đựng', 'mua 1 tặng 1 dây cáp sạc điện thoại', 'Tặng quà | Dây cáp sạc điện thoại',
+    'hàng nhập khẩu chính hãng kèm adapter sạc pin', 'hàng mới 100 phần trăm kèm cáp sạc điện thoại', 'bên em cần báo giá kèm cáp sạc điện thoại', 'chào shop, mình hỏi mã HS kèm thuế của dây cáp sạc điện thoại',
+    '蓝牙耳机 送收纳袋', '免费赠送蓝牙耳机', '设备配套电源适配器', '空压机配套电磁阀', '高压配电源适配器', '光纤宽带电源适配器', '自动送电源适配器', '工业灯带电源适配器', '橡胶履带电源适配器']) {
+    assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
   }
   // Quét mọi cụm của từ điển theo hai chiều, để mảnh từ điển thêm sau không đưa lỗi cũ trở lại.
   const MON_KHAC = { han: ['外壳', ' 外壳', '收纳盒', '泵', '垫'], latin: ['Vỏ', 'Vỏ nhôm', 'Hộp đựng', 'Bơm', 'Cảm biến', 'Dây cáp', 'Giấy in'] };
-  const DI_KEM = { han: ['液压机配', '液压机 送2个', '液压机带'], latin: ['Máy ép thuỷ lực kèm 2', 'Máy ép thuỷ lực kèm dây và', 'Máy ép thuỷ lực tặng', 'Hydraulic press with'] };
+  const DI_KEM = { han: ['液压机配', '液压机 送2个', '液压机带'], latin: ['Máy ép thuỷ lực, kèm 2', 'Máy ép thuỷ lực (kèm dây và', 'Máy ép thuỷ lực tặng 2 sợi', 'Hydraulic press with'] };
   const LOI_TA = { han: ['', ' 厂家直销', ' 新款'], latin: ['', ' hàng mới', ' Trung Quốc', ' loại tốt đóng thùng 25kg'] };
   const dem = { am: [0, 0], duong: [0, 0] };
   for (const f of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
