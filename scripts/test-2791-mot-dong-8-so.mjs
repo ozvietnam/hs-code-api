@@ -417,8 +417,8 @@ console.log('4. Các ca ngược / bẫy bắt buộc giữ NEED_FACTS (không c
     bay2.out.status === 'NEED_FACTS'
     && bay2.out.results?.[0]?.duKien === true
     && bay2.out.nextAction?.questions?.[0]?.loai === 'PHAN_NHOM_6'
-    && /8412\.21/.test(bay2.out.nextAction?.questions?.[0]?.questionVi || '')
-    && /8412\.31/.test(bay2.out.nextAction?.questions?.[0]?.questionVi || '')
+    && /thủy lực; .*khí nén/.test(bay2.out.nextAction?.questions?.[0]?.questionVi || '')
+    && ['841221', '841231'].every((m) => bay2.out.nextAction.questions[0].ungVienPhanBiet?.includes(m))
     && bay2.out.nextAction?.questions.every((q) => !laCauHoiHeThong8So(q.questionVi)),
     { status: bay2.out.status, q0: bay2.out.nextAction?.questions?.[0] });
 
@@ -601,13 +601,13 @@ console.log('4. Các ca ngược / bẫy bắt buộc giữ NEED_FACTS (không c
     { chapter: '11', heading4: '1101', subheading6: '110100', why: 'Bột mì thuộc phân nhóm 1101.00', confidence: 86 },
   ], ['Dòng biểu thuế 8 số cụ thể theo AHTN 2022']);
   const bay7d = await chayClassify(raw1101, r1101, null, { HS_CHOT_6SO_MOT_DONG_8: 'on' });
-  check('Bẫy 7d (Cấm ASK_USER rỗng — engine-loop 110100 nhiều dòng lồng cấp): sinh câu CHON_DONG_8 liệt kê 1101.00.11/19/20, 0 câu hệ thống',
+  check('Bẫy 7d (Cấm ASK_USER rỗng — engine-loop 110100 nhiều dòng lồng cấp): sinh câu CHON_DONG_8 bột mì / bột meslin, phủ 11010011/19/20, 0 câu hệ thống',
     bay7d.out.status === 'NEED_FACTS'
     && bay7d.out.nextAction?.type === 'ASK_USER'
     && (bay7d.out.nextAction?.questions || []).length >= 1
     && bay7d.out.nextAction.questions[0]?.loai === 'CHON_DONG_8'
-    && /1101\.00\.11/.test(bay7d.out.nextAction.questions[0]?.questionVi || '')
-    && /1101\.00\.20/.test(bay7d.out.nextAction.questions[0]?.questionVi || '')
+    && JSON.stringify(bay7d.out.nextAction.questions[0].options) === JSON.stringify(['Bột mì', 'Bột meslin', 'Chưa rõ'])
+    && ['11010011', '11010019', '11010020'].every((m) => bay7d.out.nextAction.questions[0].ungVienPhanBiet?.includes(m))
     && bay7d.out.nextAction.questions.every((q) => !laCauHoiHeThong8So(q.questionVi)),
     { status: bay7d.out.status, qs: bay7d.out.nextAction?.questions });
 

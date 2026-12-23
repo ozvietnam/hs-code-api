@@ -124,8 +124,8 @@ const dk8425Sang8412 = 'Xi lanh thủy lực hoặc khí nén';
       pb8412[0].loai === 'PHAN_BIET_NHOM' &&
       pb8412[0].canCu === 'so-tay' &&
       pb8412[0].nguon === 'ch84.chuong' &&
-      /84\.25/.test(pb8412[0].questionVi) &&
-      /84\.12/.test(pb8412[0].questionVi),
+      pb8412[0].key.includes('8425') &&
+      pb8412[0].key.includes('8412'),
     { pb8412 }
   );
 
@@ -136,8 +136,8 @@ const dk8425Sang8412 = 'Xi lanh thủy lực hoặc khí nén';
       pb8425[0].loai === 'PHAN_BIET_NHOM' &&
       pb8425[0].canCu === 'so-tay' &&
       pb8425[0].nguon === 'nhom8425.nhom' &&
-      /84\.12/.test(pb8425[0].questionVi) &&
-      /84\.25/.test(pb8425[0].questionVi),
+      pb8425[0].key.includes('8412') &&
+      pb8425[0].key.includes('8425'),
     { pb8425 }
   );
 

@@ -271,8 +271,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8536[0].loai === 'PHAN_BIET_NHOM' &&
       pb8536[0].canCu === 'so-tay' &&
       pb8536[0].nguon === 'ch85.chuong' &&
-      /85\.42/.test(pb8536[0].questionVi) &&
-      /85\.36/.test(pb8536[0].questionVi),
+      pb8536[0].key.includes('8542') &&
+      pb8536[0].key.includes('8536'),
     { pb8536 }
   );
 
@@ -283,8 +283,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8542[0].loai === 'PHAN_BIET_NHOM' &&
       pb8542[0].canCu === 'so-tay' &&
       pb8542[0].nguon === 'ch85.chuong' &&
-      /85\.36/.test(pb8542[0].questionVi) &&
-      /85\.42/.test(pb8542[0].questionVi),
+      pb8542[0].key.includes('8536') &&
+      pb8542[0].key.includes('8542'),
     { pb8542 }
   );
 
@@ -418,8 +418,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8536[0].loai === 'PHAN_BIET_NHOM' &&
       pb8536[0].canCu === 'so-tay' &&
       pb8536[0].nguon === 'nhom8536.nhom' &&
-      /85\.41/.test(pb8536[0].questionVi) &&
-      /85\.36/.test(pb8536[0].questionVi),
+      pb8536[0].key.includes('8541') &&
+      pb8536[0].key.includes('8536'),
     { pb8536 }
   );
 
@@ -430,8 +430,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8541[0].loai === 'PHAN_BIET_NHOM' &&
       pb8541[0].canCu === 'so-tay' &&
       pb8541[0].nguon === 'nhom8541.nhom' &&
-      /85\.36/.test(pb8541[0].questionVi) &&
-      /85\.41/.test(pb8541[0].questionVi),
+      pb8541[0].key.includes('8536') &&
+      pb8541[0].key.includes('8541'),
     { pb8541 }
   );
 
@@ -579,8 +579,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8512[0].loai === 'PHAN_BIET_NHOM' &&
       pb8512[0].canCu === 'so-tay' &&
       pb8512[0].nguon === 'nhom8512.nhom' &&
-      /85\.36/.test(pb8512[0].questionVi) &&
-      /85\.12/.test(pb8512[0].questionVi),
+      pb8512[0].key.includes('8536') &&
+      pb8512[0].key.includes('8512'),
     { pb8512 }
   );
 
@@ -591,8 +591,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8536[0].loai === 'PHAN_BIET_NHOM' &&
       pb8536[0].canCu === 'so-tay' &&
       pb8536[0].nguon === 'nhom8536.nhom' &&
-      /85\.12/.test(pb8536[0].questionVi) &&
-      /85\.36/.test(pb8536[0].questionVi),
+      pb8536[0].key.includes('8512') &&
+      pb8536[0].key.includes('8536'),
     { pb8536 }
   );
 
@@ -740,8 +740,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8449[0].loai === 'PHAN_BIET_NHOM' &&
       pb8449[0].canCu === 'so-tay' &&
       pb8449[0].nguon === 'nhom8449.nhom' &&
-      /84\.79/.test(pb8449[0].questionVi) &&
-      /84\.49/.test(pb8449[0].questionVi),
+      pb8449[0].key.includes('8479') &&
+      pb8449[0].key.includes('8449'),
     { pb8449 }
   );
 
@@ -752,8 +752,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8479[0].loai === 'PHAN_BIET_NHOM' &&
       pb8479[0].canCu === 'so-tay' &&
       pb8479[0].nguon === 'nhom8479.nhom' &&
-      /84\.49/.test(pb8479[0].questionVi) &&
-      /84\.79/.test(pb8479[0].questionVi),
+      pb8479[0].key.includes('8449') &&
+      pb8479[0].key.includes('8479'),
     { pb8479 }
   );
 
@@ -901,8 +901,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8479[0].loai === 'PHAN_BIET_NHOM' &&
       pb8479[0].canCu === 'so-tay' &&
       pb8479[0].nguon === 'nhom8479.nhom' &&
-      /84\.83/.test(pb8479[0].questionVi) &&
-      /84\.79/.test(pb8479[0].questionVi),
+      pb8479[0].key.includes('8483') &&
+      pb8479[0].key.includes('8479'),
     { pb8479 }
   );
 
@@ -913,8 +913,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8483[0].loai === 'PHAN_BIET_NHOM' &&
       pb8483[0].canCu === 'so-tay' &&
       pb8483[0].nguon === 'nhom8483.nhom' &&
-      /84\.79/.test(pb8483[0].questionVi) &&
-      /84\.83/.test(pb8483[0].questionVi),
+      pb8483[0].key.includes('8479') &&
+      pb8483[0].key.includes('8483'),
     { pb8483 }
   );
 
@@ -1062,8 +1062,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8479b[0].loai === 'PHAN_BIET_NHOM' &&
       pb8479b[0].canCu === 'so-tay' &&
       pb8479b[0].nguon === 'nhom8479.nhom' &&
-      /85\.15/.test(pb8479b[0].questionVi) &&
-      /84\.79/.test(pb8479b[0].questionVi),
+      pb8479b[0].key.includes('8515') &&
+      pb8479b[0].key.includes('8479'),
     { pb8479b }
   );
 
@@ -1074,8 +1074,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8515[0].loai === 'PHAN_BIET_NHOM' &&
       pb8515[0].canCu === 'so-tay' &&
       pb8515[0].nguon === 'nhom8515.nhom' &&
-      /84\.79/.test(pb8515[0].questionVi) &&
-      /85\.15/.test(pb8515[0].questionVi),
+      pb8515[0].key.includes('8479') &&
+      pb8515[0].key.includes('8515'),
     { pb8515 }
   );
 
@@ -1224,8 +1224,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb5903[0].loai === 'PHAN_BIET_NHOM' &&
       pb5903[0].canCu === 'so-tay' &&
       pb5903[0].nguon === 'nhom5903.nhom' &&
-      /59\.07/.test(pb5903[0].questionVi) &&
-      /59\.03/.test(pb5903[0].questionVi),
+      pb5903[0].key.includes('5907') &&
+      pb5903[0].key.includes('5903'),
     { pb5903 }
   );
 
@@ -1236,8 +1236,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb5907[0].loai === 'PHAN_BIET_NHOM' &&
       pb5907[0].canCu === 'so-tay' &&
       pb5907[0].nguon === 'nhom5907.nhom' &&
-      /59\.03/.test(pb5907[0].questionVi) &&
-      /59\.07/.test(pb5907[0].questionVi),
+      pb5907[0].key.includes('5903') &&
+      pb5907[0].key.includes('5907'),
     { pb5907 }
   );
 
@@ -1413,8 +1413,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8541[0].loai === 'PHAN_BIET_NHOM' &&
       pb8541[0].canCu === 'so-tay' &&
       pb8541[0].nguon === 'nhom8541.nhom' &&
-      /85\.43/.test(pb8541[0].questionVi) &&
-      /85\.41/.test(pb8541[0].questionVi),
+      pb8541[0].key.includes('8543') &&
+      pb8541[0].key.includes('8541'),
     { pb8541 }
   );
 
@@ -1425,8 +1425,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8543[0].loai === 'PHAN_BIET_NHOM' &&
       pb8543[0].canCu === 'so-tay' &&
       pb8543[0].nguon === 'nhom8543.nhom' &&
-      /85\.41/.test(pb8543[0].questionVi) &&
-      /85\.43/.test(pb8543[0].questionVi),
+      pb8543[0].key.includes('8541') &&
+      pb8543[0].key.includes('8543'),
     { pb8543 }
   );
 
@@ -1583,8 +1583,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8541b[0].loai === 'PHAN_BIET_NHOM' &&
       pb8541b[0].canCu === 'so-tay' &&
       pb8541b[0].nguon === 'nhom8541.nhom' &&
-      /85\.39/.test(pb8541b[0].questionVi) &&
-      /85\.41/.test(pb8541b[0].questionVi),
+      pb8541b[0].key.includes('8539') &&
+      pb8541b[0].key.includes('8541'),
     { pb8541b }
   );
 
@@ -1595,8 +1595,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8539b[0].loai === 'PHAN_BIET_NHOM' &&
       pb8539b[0].canCu === 'so-tay' &&
       pb8539b[0].nguon === 'nhom8539.nhom' &&
-      /85\.41/.test(pb8539b[0].questionVi) &&
-      /85\.39/.test(pb8539b[0].questionVi),
+      pb8539b[0].key.includes('8541') &&
+      pb8539b[0].key.includes('8539'),
     { pb8539b }
   );
 
@@ -1776,8 +1776,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8543c[0].loai === 'PHAN_BIET_NHOM' &&
       pb8543c[0].canCu === 'so-tay' &&
       pb8543c[0].nguon === 'nhom8543.nhom' &&
-      /85\.39/.test(pb8543c[0].questionVi) &&
-      /85\.43/.test(pb8543c[0].questionVi),
+      pb8543c[0].key.includes('8539') &&
+      pb8543c[0].key.includes('8543'),
     { pb8543c }
   );
 
@@ -1788,8 +1788,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8539c[0].loai === 'PHAN_BIET_NHOM' &&
       pb8539c[0].canCu === 'so-tay' &&
       pb8539c[0].nguon === 'nhom8539.nhom' &&
-      /85\.43/.test(pb8539c[0].questionVi) &&
-      /85\.39/.test(pb8539c[0].questionVi),
+      pb8539c[0].key.includes('8543') &&
+      pb8539c[0].key.includes('8539'),
     { pb8539c }
   );
 
@@ -1965,8 +1965,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb4016[0].loai === 'PHAN_BIET_NHOM' &&
       pb4016[0].canCu === 'so-tay' &&
       pb4016[0].nguon === 'ch40.chuong' &&
-      /84\.79/.test(pb4016[0].questionVi) &&
-      /40\.16/.test(pb4016[0].questionVi),
+      pb4016[0].key.includes('8479') &&
+      pb4016[0].key.includes('4016'),
     { pb4016 }
   );
 
@@ -1977,8 +1977,8 @@ assert('"mũ giày bằng vải lưới, đế EVA" → không hỏi upper/sole'
       pb8479[0].loai === 'PHAN_BIET_NHOM' &&
       pb8479[0].canCu === 'so-tay' &&
       pb8479[0].nguon === 'phan84.phan' &&
-      /40\.16/.test(pb8479[0].questionVi) &&
-      /84\.79/.test(pb8479[0].questionVi),
+      pb8479[0].key.includes('4016') &&
+      pb8479[0].key.includes('8479'),
     { pb8479 }
   );
 

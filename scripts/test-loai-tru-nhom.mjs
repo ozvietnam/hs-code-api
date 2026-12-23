@@ -125,8 +125,8 @@ const dk5902Sang5402 =
       pb5402[0].loai === 'PHAN_BIET_NHOM' &&
       pb5402[0].canCu === 'so-tay' &&
       pb5402[0].nguon === 'nhom5402.nhom' &&
-      /59\.02/.test(pb5402[0].questionVi) &&
-      /54\.02/.test(pb5402[0].questionVi),
+      /5902/.test(pb5402[0].key || pb5402[0].khoa) &&
+      /5402/.test(pb5402[0].key || pb5402[0].khoa),
     { pb5402 }
   );
 
@@ -137,8 +137,8 @@ const dk5902Sang5402 =
       pb5902[0].loai === 'PHAN_BIET_NHOM' &&
       pb5902[0].canCu === 'so-tay' &&
       pb5902[0].nguon === 'nhom5902.nhom' &&
-      /54\.02/.test(pb5902[0].questionVi) &&
-      /59\.02/.test(pb5902[0].questionVi),
+      /5402/.test(pb5902[0].key || pb5902[0].khoa) &&
+      /5902/.test(pb5902[0].key || pb5902[0].khoa),
     { pb5902 }
   );
 
