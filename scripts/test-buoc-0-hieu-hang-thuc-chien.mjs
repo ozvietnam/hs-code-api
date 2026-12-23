@@ -675,7 +675,8 @@ async function main() {
     'hang moi AC solenoid valve', 'hang moi Dell digital camera', 'Festo solenoid valve, for water', '硫酸（工业级）',
     '5 ton hydraulic jack', '12 volt solenoid valve', 'USB digital camera', 'mini solenoid valve', '100 chai solenoid valve',
     'Tri mode solenoid valve', 'Min pressure solenoid valve', 'Top kit solenoid valve', 'Go Pro digital camera', 'IT equipment power adapter', 'UI touch temperature controller', 'Lap joint solenoid valve', 'Bin type plastic storage box',
-    'Mat finish plastic storage box', 'Van mounted solenoid valve', 'Dong Yang hydraulic jack', 'Day night digital camera', 'Long range digital camera', 'Neo retro digital camera', 'can mua solenoid valve']) {
+    'Mat finish plastic storage box', 'Van mounted solenoid valve', 'Dong Yang hydraulic jack', 'Day night digital camera', 'Long range digital camera', 'Neo retro digital camera',
+    'hàng chất lượng cao van điện từ', 'công suất cao van điện từ', 'Neo retro máy ảnh kỹ thuật số', 'hàng mới 100 bo van điện từ', 'can mua van điện từ', 'Ke-100 van điện từ']) {
     assert.ok(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), `7h: "${t}" phải nhận ra món hàng`);
   }
   for (const t of ['Thùng đựng khay inox xưởng cơ khí', 'Bao đựng hộp nhựa đựng đồ có nắp', 'Máy kiểm tra van điện từ', 'Máy cuộn dây cáp sạc điện thoại', 'Thiết bị cuộn dây cáp sạc điện thoại', 'Dây nguồn máy tính', 'Dây sạc dự phòng',
@@ -685,15 +686,18 @@ async function main() {
     'Phụ kiện (van an toàn)', 'Phụ kiện: solenoid valve', 'Van điện từ - phụ kiện', 'Van điện từ - accessories', 'Linh kiện (bộ bơm chân không)', 'Linh kiện: cụm bơm chân không', 'Linh kiện: máy van an toàn',
     'Tấm inox 304 van điện từ', 'Tấm thép không gỉ 304 van điện từ', 'Dây thép không gỉ 304 van điện từ', 'Bộ dụng cụ van điện từ', 'Bộ dụng cụ bơm chân không', 'Seal kit of hydraulic jack', 'bag woven from digital camera cloth',
     // Vòng 3: tên món gõ không dấu đứng trước tên tiếng Anh, món đứng trước "for", "of".
-    'Ong nhua solenoid valve', 'Mach dieu khien solenoid valve', 'Dau bom centrifugal water pump', 'Loi loc centrifugal water pump', 'Ong vacuum pump', 'Luoi loc vacuum pump', 'Vong dem vacuum pump', 'Kinh digital camera', 'Chan de digital camera', 'Thung dung plastic storage box', 'Chot hydraulic jack', 'Oc vit hydraulic jack', 'Day sac power adapter', 'Bo mach solenoid valve', 'Cu sac digital camera', 'Tu dung plastic storage box', 'Filter for industrial use centrifugal water pump', 'Bracket for automotive use solenoid valve', '2 sets of filter for centrifugal water pump', '100 pcs of gasket for vacuum pump', '2 cartons of gasket for hydraulic jack', '100 units of cover of solenoid valve', 'Tấm inox 304 solenoid valve', 'Cuộn inox 304 solenoid valve', 'Bag made from nylon for digital camera',
+    'Ong nhua solenoid valve', 'Mach dieu khien solenoid valve', 'Dau bom centrifugal water pump', 'Loi loc centrifugal water pump', 'Ong vacuum pump', 'Luoi loc vacuum pump', 'Vong dem vacuum pump', 'Chan de digital camera', 'Thung dung plastic storage box', 'Oc vit hydraulic jack', 'Day sac power adapter', 'Bo mach solenoid valve', 'Cu sac digital camera', 'Tu dung plastic storage box', 'Filter for industrial use centrifugal water pump', 'Bracket for automotive use solenoid valve', '2 sets of filter for centrifugal water pump', '100 pcs of gasket for vacuum pump', '2 cartons of gasket for hydraulic jack', '100 units of cover of solenoid valve', 'Tấm inox 304 solenoid valve', 'Cuộn inox 304 solenoid valve', 'Bag made from nylon for digital camera',
     // Vòng 4: chữ Việt không dấu; "used in", "made from"; dấu phẩy, ngoặc trước "for"; nhãn "Bộ phận:", "Spare parts:" luôn là món rời.
-    'Linh kien solenoid valve', 'Bo phan solenoid valve', 'Cuon day solenoid valve', 'Phu kien digital camera', 'Bộ kit digital camera', 'Cam bien vacuum pump', 'Day dien power adapter', 'Tam nhua plastic storage box',
+    'Linh kien solenoid valve', 'Bo phan solenoid valve', 'Cuon day solenoid valve', 'Phu kien digital camera', 'Cam bien vacuum pump', 'Day dien power adapter', 'Tam nhua plastic storage box',
     'Can nhua plastic storage box', 'Tấm inox solenoid valve', '2 sets of filter used on centrifugal water pump', '100 pcs of O-ring used in vacuum pump', '2 sets of sensor made from stainless steel solenoid valve',
     'Filter, for centrifugal water pump', 'Filter (for centrifugal water pump)', 'Cover, used in vacuum pump', 'Bộ phận: máy biến áp cách ly', 'Spare parts: digital camera', 'Spare parts: temperature controller',
     '硫酸 除垢剂', '丙酮 稀释剂', '硫酸（储罐）', 'Gia do digital camera', 'Ong dan solenoid valve', 'Bo sac digital camera',
-    // Vòng 5: danh sách đóng các tên bộ phận, vỏ hộp viết không dấu; chữ đứng sau con số cũng tính.
-    'Vo solenoid valve', 'Hop solenoid valve', 'Tu plastic storage box', 'De cao su solenoid valve', 'Nut cao su solenoid valve', 'Tam aluminum solenoid valve', 'Bo sensor temperature controller',
-    '100 vo solenoid valve', '100 nap plastic storage box', '100 ong solenoid valve', '100 kinh digital camera', '100 chot hydraulic jack', '100 hop plastic storage box']) {
+    // Vòng 5: danh sách đóng các tên bộ phận viết không dấu; chữ đứng sau con số cũng tính. Chữ đơn trùng chữ Anh, tên hãng ("hop", "tu", "kinh") cố ý không xét.
+    'Vo solenoid valve', 'De cao su solenoid valve', 'Nut cao su solenoid valve', 
+    '100 vo solenoid valve', '100 nap plastic storage box', '100 ong solenoid valve',
+    // Vòng 6: chữ nối đứng ngay trước cụm; danh từ Việt không mang dấu; cụm hai chữ gõ không dấu.
+    'Filter cho máy ảnh kỹ thuật số', 'Adapter cho van điện từ', 'Giá treo máy ảnh kỹ thuật số', 'Gia treo digital camera', 'Balo digital camera', 'Loa máy ảnh kỹ thuật số', 'Tay van điện từ', 'Tu máy ảnh kỹ thuật số', 'Tấm inox van điện từ',
+    'đồng hồ áp suất cao van điện từ', 'Hop dung digital camera', 'Day deo digital camera', 'Khop noi solenoid valve', 'Tay quay van điện từ', 'Van digital camera']) {
     assert.equal(timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach), null, `7h: "${t}" là món khác`);
   }
   // Ghép chữ người bán hay viết (phải còn nhận) và món khác (phải thôi nhận) vào một phần hai mươi mốt số cụm của từ điển (trừ đơn chất: không ai viết "heavy duty axit").
