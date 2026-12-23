@@ -7,6 +7,7 @@
  *   - 3 ca gỡ nút thắt cổ chai trần bậc mở dần (ADR-0016)
  *   - 3 ca phanh an toàn bắt buộc (rỗng cả 2 bản chất hoặc mâu thuẫn tên với model -> tranBacChoPhep = 0)
  */
+import './test-isolate-data.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -777,6 +778,94 @@ async function main() {
   for (const w of ['硫酸泵', '硫酸铁', '硫酸铁 ', '硫酸 ', '硫酸 【', '硫酸(', '硫酸粉末工业级', '聚硫酸', '硫酸（', 'bơm H3PO4 ', '原木浆板外壳', '液压机配蓝牙耳机', 'máy ép kèm dây cáp sạc điện thoại ', 'lót giày ', 'sole for sneakers ', 'for heavy duty ', 'linh kiện: ', 'máy ']) {
     const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi);
     assert.ok(Date.now() - t0 < 2000, `7h: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
+  }
+  passed += 1;
+
+  // 7i. Vòng soát cuối của #3286 (#3228): máy làm ra món đó, bao bì mang tên hoá chất, số lượng và lời hỏi đứng trước tên, tên riêng viết hoa;
+  // kèm các ca giữ chân từng nhánh luật của 7h mà trước đây bỏ nhánh đi bài kiểm vẫn xanh.
+  const nhan4 = (t) => timMucTuDienBuoc0(ruaNhieuTmdt(t).chuoiSach)?.muc.nhom4DoiChieu || null;
+  // "Máy X" chỉ là X khi X tự nó là máy (Chương 84, 85, 90); còn lại là cái máy làm ra hoặc xử lý món đó.
+  for (const t of ['Máy túi zip PE', 'Máy nắp chai nhựa', 'Máy găng tay cao su NBR', 'Máy ống nhựa mềm PVC', 'Hàng mới máy dép lê nhựa', 'Máy thiết bị túi zip PE']) {
+    assert.equal(nhan4(t), null, `7i: "${t}" là cái máy, không phải món nó làm ra`);
+  }
+  for (const [t, nhom] of [['Máy bơm nước ly tâm', '8413'], ['Máy biến áp cách ly', '8504'], ['Cụm máy bơm chân không', '8414'], ['Máy bơm định lượng hóa chất', '8413'], ['Máy bơm màng khí nén', '8413']]) {
+    assert.ok((nhan4(t) || []).includes(nhom), `7i: "${t}" phải nhận ra ${nhom}`);
+  }
+  { // quét: "Máy" đặt trước mọi cụm chữ Latinh của mục không phải máy
+    let tong = 0; let nham = 0;
+    for (const tep of fs.readdirSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien')).filter((x) => x.endsWith('.jsonl'))) {
+      for (const dong of fs.readFileSync(path.join(GOC, 'data', 'buoc-0', 'tu-dien', tep), 'utf8').split('\n').filter(Boolean)) {
+        const m = JSON.parse(dong);
+        if ((m.nhom4DoiChieu || []).some((h) => /^(?:8[45]|90|28|29)/.test(h))) continue;
+        for (const c of m.cumGoc || []) if (!/\p{Script=Han}/u.test(c)) { tong += 1; if (timMucTuDienBuoc0(`Máy ${c}`)?.muc.id === m.id) nham += 1; }
+      }
+    }
+    assert.ok(tong > 1000 && nham === 0, `7i: "Máy" đứng trước cụm của mục không phải máy còn nhận nhầm ${nham} trên ${tong}`);
+  }
+  // Bao bì mang tên hoá chất viết liền ("硫酸包装桶") là cái thùng, cái chai; lời tả bao gói trong ngoặc ("柠檬酸（包装箱）", đã kiểm ở 7h) mới thuộc về chất đó.
+  for (const t of ['硫酸包装桶', '盐酸包装桶 25L', '甲醇包装瓶', '双氧水包装桶 HDPE 塑料', '硫酸包装罐', '柠檬酸包装']) {
+    assert.equal(laDonChat2829(t), false, `7i: "${t}" là bao bì, không phải ${timMucTuDienBuoc0(t)?.cum}`);
+  }
+  // Số lượng đứng trước tên: đơn vị tính đứng cạnh con số không phải món hàng. Chữ khác đứng sau con số, hay thông số đứng sau cái hộp, cái túi, thì chữ đó vẫn là món hàng.
+  for (const t of ['5 tấn thép cuộn cán nguội', '2 thùng van điện từ', '10 hộp vít tự khoan inox', '3 kiện cáp sạc điện thoại', 'Thùng 100 cái van điện từ', 'Hộp 100 con vít tự khoan inox',
+    '100 lít dung dịch xịt khử mùi giày dép']) {
+    assert.ok(nhan4(t), `7i: "${t}" phải nhận ra món hàng`);
+  }
+  for (const t of ['100 vỏ van điện từ', '2 thân van điện từ', 'Túi 15 inch máy tính xách tay', 'Hộp 12V power adapter', 'Hộp 2 ngăn máy tính xách tay', 'Khuôn 4 lòng nắp chai nhựa', 'Thùng đựng 100 cái van điện từ']) {
+    assert.equal(nhan4(t), null, `7i: "${t}" là món khác`);
+  }
+  // Tên riêng (hãng, địa danh) viết hoa từng chữ ở giữa vế câu trong khi tên hàng viết thường. Tên viết hoa đầu mọi chữ, hay chỉ một chữ hoa lẻ, thì không suy ra được gì.
+  for (const t of ['Hàng Quảng Châu van điện từ', 'Hãng Rạng Đông đèn led âm trần', 'Thương hiệu Điện Quang đèn led âm trần']) {
+    assert.ok(nhan4(t), `7i: "${t}" phải nhận ra món hàng`);
+  }
+  for (const t of ['Bộ Vỏ Hộp van điện từ', 'Bộ Thân máy ảnh kỹ thuật số', 'Bộ Miếng Lót Giày Vải Bạt Đế Cao Su', 'hàng lót giày vải bạt đế cao su', 'Thân Trục van điện từ']) {
+    assert.equal(nhan4(t), null, `7i: "${t}" là món khác`);
+  }
+  // Lời hỏi, lời chào hàng: tiếng Việt bỏ qua ở mọi chỗ trước tên, tiếng Anh bỏ qua khi mở đầu vế câu. Chữ lạ đứng trước "for", "of" vẫn là một món.
+  for (const t of ['Nhờ tư vấn van điện từ', 'Tôi định nhập van điện từ', 'Đang cần nhập van điện từ', 'Lô hàng gồm van điện từ', 'Ví dụ van điện từ', 'Hàng tồn kho van điện từ', 'Hàng xách tay máy ảnh kỹ thuật số',
+    'hs code for solenoid valve', 'import duty of digital camera', 'looking for power adapter', 'price of hydraulic jack', 'what is the hs code of digital camera', 'a batch of power adapter',
+    'quotation for 2 sets of solenoid valve']) {
+    assert.ok(nhan4(t), `7i: "${t}" phải nhận ra món hàng`);
+  }
+  // "Lô hàng gồm X" thì X là hàng; trước chữ "gồm" đã có một món thì cụm đứng sau chỉ là thành phần của món đó.
+  for (const t of ['Bộ vải bao gồm vải dệt thoi và chỉ', 'Bộ dụng cụ gồm van điện từ']) assert.equal(nhan4(t), null, `7i: "${t}" là một bộ, không phải thành phần của nó`);
+  for (const t of ['gasket price for solenoid valve', 'shipping box for digital camera', 'quotation for gasket of solenoid valve', 'need filter for centrifugal water pump', 'looking for cable for digital camera']) {
+    assert.equal(nhan4(t), null, `7i: "${t}" là món khác`);
+  }
+  // Từng chữ của các lớp từ đóng vừa thêm (đơn vị tính, từ chức năng, lời hỏi tiếng Anh): bỏ chữ nào thì ca đó đỏ.
+  for (const dv of ['tấn', 'tạ', 'yến', 'lạng', 'gam', 'lít', 'thùng', 'hộp', 'kiện', 'gói', 'chai', 'lọ', 'tá', 'vỉ', 'lốc', 'tờ']) assert.ok(nhan4(`3 ${dv} van điện từ`), `7i: "3 ${dv} van điện từ" phải nhận ra món hàng`);
+  for (const dv of ['thùng', 'hộp', 'kiện', 'gói', 'chai', 'lọ', 'vỉ', 'lốc', 'bao', 'can', 'túi']) assert.ok(nhan4(`${dv} 100 cái van điện từ`), `7i: "${dv} 100 cái van điện từ" phải nhận ra món hàng`);
+  for (const dv of ['cái', 'chiếc', 'con', 'viên', 'bộ', 'đôi', 'cặp', 'tờ', 'tấm', 'cuộn', 'gói', 'hộp', 'chai', 'lọ', 'kg', 'g', 'gam', 'ml', 'l', 'lít', 'm', 'mét']) {
+    assert.ok(nhan4(`Thùng 10 ${dv} van điện từ`), `7i: "Thùng 10 ${dv} van điện từ" phải nhận ra món hàng`);
+  }
+  for (const w of ['nhờ', 'đang', 'sẽ', 'đã', 'vừa', 'dự định', 'định', 'bao gồm', 'gồm', 'ví dụ', 'tồn kho', 'tồn', 'xách tay']) assert.ok(nhan4(`Hàng ${w} van điện từ`), `7i: "Hàng ${w} van điện từ" phải nhận ra món hàng`);
+  for (const w of ['a', 'an', 'the', 'what is', 'what are', 'which', 'how much', 'how many', 'i', 'we', 'you', 'my', 'our', 'me', 'us', 'can', 'could', 'please', 'pls', 'some', 'any', 'need', 'needs', 'needed', 'want', 'wants', 'wanted',
+    'looking', 'searching', 'asking', 'find', 'buy', 'buying', 'purchase', 'purchasing', 'import', 'imports', 'importing', 'imported', 'export', 'exports', 'exporting', 'exported', 'order', 'orders', 'ordering', 'hs', 'code', 'codes', 'duty', 'duties',
+    'tax', 'taxes', 'tariff', 'tariffs', 'rate', 'rates', 'customs', 'clearance', 'procedure', 'procedures', 'classification', 'price', 'prices', 'pricing', 'cost', 'costs', 'quote', 'quotes', 'quotation', 'quotations', 'inquiry', 'inquiries', 'enquiry',
+    'enquiries', 'rfq', 'offer', 'offers', 'supplier', 'suppliers', 'manufacturer', 'manufacturers', 'factory', 'wholesale', 'retail', 'shipping', 'delivery', 'stock', 'ready', 'free', 'new', 'arrival', 'best', 'good', 'cheap', 'bulk', 'information',
+    'info', 'details', 'advice']) {
+    assert.ok(nhan4(`${w} for solenoid valve`), `7i: "${w} for solenoid valve" phải nhận ra món hàng`);
+  }
+  for (const dv of ['container', 'containers', 'pallet', 'pallets', 'batch', 'batches', 'shipment', 'shipments', 'consignment', 'consignments', 'sample', 'samples', 'dozen', 'dozens']) assert.ok(nhan4(`${dv} of solenoid valve`), `7i: "${dv} of solenoid valve" phải nhận ra món hàng`);
+  // Giữ chân các nhánh của 7h.
+  // Danh từ chính của chính mục được đứng trước cụm của mục đó.
+  for (const [t, nhom] of [['Kích con đội thủy lực', '8425'], ['Vòng bạc đạn bi cầu', '8482']]) assert.ok((nhan4(t) || []).includes(nhom), `7i: "${t}" phải nhận ra ${nhom}`);
+  // Chữ đơn không dấu trùng chữ Anh hoặc tên hãng, đứng trước tên tiếng Anh, không được coi là món tiếng Việt (để như main).
+  for (const t of ['Day digital camera', 'Ren solenoid valve']) assert.ok(nhan4(t), `7i: "${t}" phải nhận ra món hàng`);
+  // Mục vốn là bộ phận thì "… - phụ tùng", "(linh kiện)" chỉ nói lại loại hàng.
+  for (const t of ['bánh răng trụ răng thẳng - phụ tùng thay thế', 'phớt chắn dầu cao su (linh kiện)']) assert.ok(nhan4(t), `7i: "${t}" phải nhận ra món hàng`);
+  // Bộ phận giày viết liền sau tên giày tiếng Trung là món rời; có dấu cách thì chỉ tả đôi giày.
+  for (const t of ['网面透气运动鞋鞋底', '运动跑步鞋鞋垫', '雨鞋鞋底', '男士真皮皮鞋鞋油']) assert.equal(timMucTuDienBuoc0(t), null, `7i: "${t}" là bộ phận giày, không phải đôi giày`);
+  for (const [t, nhom] of [['网面透气运动鞋 鞋底', '6404'], ['男士板鞋 鞋底防滑', '6404'], ['雨鞋', '6401']]) assert.ok((nhan4(t) || []).includes(nhom), `7i: "${t}" phải nhận ra ${nhom}`);
+  // Số lượng tiếng Anh chỉ tính khi "of" đứng gần tên hàng: món đứng trước "fits" ở cuối một tên dài vẫn là món bán.
+  assert.equal(nhan4('100 pcs of premium heavy duty oil resistant rubber NBR flat gasket fits solenoid valve'), null, '7i: gioăng lắp cho van điện từ là gioăng');
+  // Với đơn chất, lời dẫn có chứa chữ nối ("nước tẩy") không chặn tên chất.
+  assert.ok((nhan4('Nước tẩy natri hypoclorit') || []).includes('2828'), '7i: "Nước tẩy natri hypoclorit" phải nhận ra 2828');
+  // Mẫu tìm mới với chuỗi lặp 40.000 lần: mỗi chuỗi có sẵn tên hàng ở đầu để luật thật sự chạy.
+  for (const w of ['Hàng Quảng Châu van điện từ ', 'Aa Bb van điện từ ', 'hs code for solenoid valve ', 'a the a the of solenoid valve ', 'price of 2 sets of solenoid valve ', '2 thùng van điện từ ', 'thùng 100 cái van điện từ ',
+    'Máy túi zip PE ', '硫酸包装桶', 'Aa ', 'a ', '2 thùng ', 'thùng 100 ']) {
+    const chuoi = w.repeat(40000); const t0 = Date.now(); timMucTuDienBuoc0(chuoi); timMucTuDienBuoc0(`${chuoi.slice(0, 6000)} solenoid valve`); timMucTuDienBuoc0(`${chuoi.slice(0, 6000)} van điện từ`);
+    assert.ok(Date.now() - t0 < 2000, `7i: chuỗi lặp 40.000 lần "${w}" quá 2 giây`);
   }
   passed += 1;
 
