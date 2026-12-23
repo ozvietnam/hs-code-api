@@ -817,7 +817,7 @@ console.log('\n== Breadcrumb: mã "Loại khác" phải nói được mình là 
   check('có chuỗi phân cấp', Boolean(b?.trail));
   check('nhận ra đây là dòng dư', b?.isResidual === true);
   check('nêu phạm vi thật (khổ ≥ 600mm)', /600/.test(b?.scopeVi || ''));
-  check('liệt kê mã anh em bị loại trừ', (b?.excludesVi || []).length > 0);
+  check('liệt kê mã anh em thật từ cây (anhEmCoTen / truDayDu)', (b?.anhEmCoTen || b?.truDayDu || []).length > 0 && !('excludesVi' in (b || {})));
   check('có đủ các cấp phần/chương/nhóm', (b?.levels || []).length >= 4);
 
   const normal = breadcrumbOf('96170010');

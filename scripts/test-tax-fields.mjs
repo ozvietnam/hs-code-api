@@ -244,14 +244,14 @@ try {
     check('gon=1 giữ trường Lễ tân in cho khách: canCuChiTiet (ngày hiệu lực), siblingHsCodes, policyBasisStatus, tableVerified=false',
       JSON.stringify(gj.canCuChiTiet) === JSON.stringify(rDef._j.canCuChiTiet) && Boolean(gj.canCuChiTiet?.mfn?.hieuLuc)
       && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
-      && gj.policyBasisStatus === rDef._j.policyBasisReview?.status && gj.policyBasisStatus === 'OUTDATED_BASIS'
+      && gj.policyBasisStatus === rDef._j.policyBasisStatus && gj.policyBasisStatus === 'OUTDATED_BASIS'
       && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
       && (gj.hsListings || []).some((l) => l.tableVerified === false),
       { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus });
     // CA NGƯỢC: mã không có anh em / không có rà căn cứ → bản gọn không bịa trường rỗng.
     const maKhongAnhEm = Object.values(taxData).map((r) => r.hs).find((hs) => {
       const d = buildTaxLookup(hs, { origin: 'CN' });
-      return d?.found && !(d.siblingHsCodes || []).length && !d.policyBasisReview?.status && !(d.hsListings || []).some((l) => l.table?.verified === false);
+      return d?.found && !(d.siblingHsCodes || []).length && !d.policyBasisStatus && !(d.hsListings || []).some((l) => l.table?.verified === false);
     });
     const gKhong = maKhongAnhEm ? buildTaxLookup(maKhongAnhEm, { origin: 'CN', gon: true }) : null;
     check('CA NGƯỢC gon=1: mã không có anh em / rà căn cứ / bảng chưa đối chiếu thì không sinh siblingHsCodes, policyBasisStatus, tableVerified',
@@ -261,6 +261,93 @@ try {
     // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
     const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
     check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
+
+    // Hồi quy PR #3238: default buildTaxLookup giữ breadcrumb.levels, legalDocs khử trùng, không cắt dieuKien CBPG; gon=1 <= 6.000 ký tự trên 84713020 & 17011200
+    for (const hsC of ['84713020', '17011200', '01012100', '68132010', '85365099']) {
+      const dC = buildTaxLookup(hsC, { origin: 'CN' });
+      check(
+        `tax ${hsC} mặc định giữ breadcrumb.levels + legalDocs`,
+        (!dC.breadcrumb || Array.isArray(dC.breadcrumb.levels)) && Array.isArray(dC.legalDocs),
+        dC.breadcrumb ? Object.keys(dC.breadcrumb) : null,
+      );
+    }
+    const r4411 = buildTaxLookup('44111300', { origin: 'CN' });
+    check(
+      'tax 44111300 giữ nguyên mức thuế CBPG Trung Quốc (2,59%–39,88%) và hạn 19/01/2031 trong hsListings.dieuKien',
+      (r4411.hsListings || []).some((l) => l.soHieu === '121/QĐ-BCT' && /2,59%–39,88%/.test(l.dieuKien || '') && /19\/01\/2031/.test(l.dieuKien || '')),
+      r4411.hsListings,
+    );
+    const r8408 = buildTaxLookup('84081090', { origin: 'CN' });
+    check(
+      'tax 84081090 giữ văn bản sắp hiệu lực 88/2026/TT-BXD (2027-02-01) ở legalDocs & hsListings (active=false)',
+      (r8408.legalDocs || []).some((d) => d.code === '88/2026/TT-BXD' && d.status === 'CHUA_CO_HIEU_LUC' && d.effectiveFrom === '2027-02-01')
+        && (r8408.hsListings || []).some((l) => l.soHieu === '88/2026/TT-BXD' && l.active === false && Boolean(l.dieuKien)),
+      r8408.legalDocs,
+    );
+    const r2823 = buildTaxLookup('28230000', { origin: 'CN' });
+    const listings41 = (r2823.hsListings || []).filter((l) => l.soHieu === '41/2019/TT-BCT');
+    const moTa2823 = listings41.flatMap((l) => [l.moTa, ...(l.moTaMau || [])]).filter(Boolean).join(' | ');
+    check(
+      'tax 28230000 giữ đủ 4 nhóm mô tả khoáng sản phân biệt (kèm moTaMau Rutil nhân tạo) gắn cùng điều kiện tương ứng',
+      listings41.length === 4
+        && ['Ilmenite', 'Xỉ titan loại 1', 'Xỉ titan loại 2', 'Tinh quặng rutil', 'Rutil nhân tạo'].every((k) => moTa2823.includes(k)),
+      { count: listings41.length, moTa2823 },
+    );
+    const r2844 = buildTaxLookup('28444300', { origin: 'CN' });
+    check(
+      'tax 28444300 bỏ nameZh cụt (không trả "...及混合")',
+      !('nameZh' in r2844),
+      r2844.nameZh,
+    );
+    const r0407Def = buildTaxLookup('04072100', { origin: 'CN' });
+    const r0407Gon = buildTaxLookup('04072100', { origin: 'CN', gon: true });
+    const ac0407Def = (r0407Def.fta?.danhSach || []).find((f) => f.fta === 'acfta');
+    const ac0407Gon = (r0407Gon.fta?.danhSach || []).find((f) => f.fta === 'acfta');
+    check(
+      'tax 04072100 giữ tenVi, canCu, higherThanMfn=true và noteVi ở cả fta.totNhat và fta.danhSach (mặc định + gon=1)',
+      Boolean(r0407Def.fta?.totNhat?.tenVi)
+        && Boolean(r0407Def.fta?.totNhat?.canCu?.vanBan)
+        && r0407Def.fta?.totNhat?.higherThanMfn === true
+        && typeof r0407Def.fta?.totNhat?.noteVi === 'string'
+        && r0407Def.fta.totNhat.noteVi.includes('CAO HƠN MFN')
+        && ac0407Def?.higherThanMfn === true
+        && typeof ac0407Def?.noteVi === 'string'
+        && ac0407Def.noteVi.includes('CAO HƠN MFN')
+        && r0407Gon.fta?.totNhat?.higherThanMfn === true
+        && typeof r0407Gon.fta?.totNhat?.noteVi === 'string'
+        && ac0407Gon?.higherThanMfn === true
+        && typeof ac0407Gon?.noteVi === 'string',
+      { totDef: r0407Def.fta?.totNhat, totGon: r0407Gon.fta?.totNhat, acDef: ac0407Def, acGon: ac0407Gon },
+    );
+    const r0307Def = buildTaxLookup('03072940', { origin: 'CN' });
+    const r0307Gon = buildTaxLookup('03072940', { origin: 'CN', gon: true });
+    const rcep0307Def = (r0307Def.fta?.danhSach || []).find((f) => f.needsReview === true);
+    const rcep0307Gon = (r0307Gon.fta?.danhSach || []).find((f) => f.needsReview === true);
+    check(
+      'tax 03072940 giữ needsReview=true và noteVi trong fta.danhSach (mặc định + gon=1)',
+      Boolean(rcep0307Def) && typeof rcep0307Def.noteVi === 'string' && Boolean(rcep0307Gon) && typeof rcep0307Gon.noteVi === 'string',
+      { rcep0307Def, rcep0307Gon },
+    );
+    const r8504Def = buildTaxLookup('85044011', { origin: 'CN' });
+    const r8504Gon = buildTaxLookup('85044011', { origin: 'CN', gon: true });
+    check(
+      'tax 85044011 dòng FTA thường vẫn bỏ noteVi (tránh phình payload)',
+      r8504Def.fta?.totNhat?.noteVi === undefined
+        && Boolean(r8504Def.fta?.totNhat?.tenVi)
+        && Boolean(r8504Def.fta?.totNhat?.canCu?.vanBan)
+        && (r8504Def.fta?.danhSach || []).every((f) => !f.higherThanMfn && !f.needsReview ? f.noteVi === undefined : true)
+        && r8504Gon.fta?.totNhat?.noteVi === undefined
+        && (r8504Gon.fta?.danhSach || []).every((f) => !f.higherThanMfn && !f.needsReview ? f.noteVi === undefined : true),
+      { totDef: r8504Def.fta?.totNhat, dsDef: r8504Def.fta?.danhSach },
+    );
+    for (const hsB of ['84713020', '17011200']) {
+      const lenGon = JSON.stringify(buildTaxLookup(hsB, { origin: 'CN', gon: true })).length;
+      check(
+        `tax ${hsB} gon=1 <= 6.000 ký tự`,
+        lenGon <= 6000,
+        { lenGon },
+      );
+    }
     const snapTax = JSON.stringify(fullAfter);
     mapTaxPayloadGon(fullAfter);
     check('#3086 mapTaxPayloadGon: hàm thuần, không mutate đầu vào', JSON.stringify(fullAfter) === snapTax);
