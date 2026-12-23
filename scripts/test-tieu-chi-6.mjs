@@ -1343,5 +1343,121 @@ kiem('#1586 (7009.91/92 & phân nhóm không phải DU): 7009 qua cổng với 0
     kiem(`#3228 chuỗi lặp 40.000 từ "${w.trim()}" dưới 2 giây (${ms.toFixed(0)} ms)`, ms < 2000);
   }
 }
+// ── PR #3274: mười lăm nhóm Chương 84 — bốn kiểu lỗi người soát tìm thấy, canh trên CẢ 15 nhóm ──────────────────────
+{
+  const NHOM_84 = ['8407', '8409', '8418', '8420', '8423', '8427', '8428', '8433', '8441', '8461', '8463', '8465', '8472', '8474', '8477'];
+  const { xuong6 } = require('../lib/do-thi/duong-do-thi.js');
+  const { loadSoTay } = require('../lib/so-tay-gates.js');
+  const { khongDau } = require('../lib/do-thi/tu-khoa.js');
+  const { kiemRanhGioiMotDong8 } = require('../lib/so-tay-cau-hoi.js');
+  const SO = Object.fromEntries(NHOM_84.map((h) => [h, doc(`data/so-tay/${h}.json`).tieuChi6]));
+  const PN = Object.fromEntries(NHOM_84.map((h) => [h, G6.phanNhomCuaNhom(h).map((p) => p.hs6)]));
+  const x6 = (h4, t) => xuong6(h4, t, loadSoTay);
+  const biLoai = (h4, t) => x6(h4, t).loai.map((o) => o.hs6);
+  const tuKhoaRa = (h4, t, che = 'tuKhoa') => G6.apTieuChi(SO[h4], t, { h4, che }).hs6;
+  const cuaChuGiai = (x) => x.chieu === 'PHAI_KHONG' && /^(?:nhom\d{4}\.nhom|ch\d{2}\.chuong)$/.test(x.nguon);
+
+  // P0-1: câu trích của mục loại trừ phải là câu loại trừ (hoặc câu chuyển hàng sang nhóm khác), không phải câu bao gồm.
+  const RE_CAU_TRU = /không bao gồm|loại trừ|(?<![\p{L}])trừ(?![\p{L}])|không được xếp|không mở rộng|không kể|không thuộc nhóm này/iu;
+  const nhomKhac = (x, h4) => [...String(x.trich).matchAll(/(\d\d)\.(\d\d)/g)].some((m) => m[1] + m[2] !== h4);
+  const cauBaoGom = NHOM_84.flatMap((h) => SO[h].filter((x) => cuaChuGiai(x) && !RE_CAU_TRU.test(x.trich) && !nhomKhac(x, h)).map((x) => `${x.hs6}: ${x.trich.slice(0, 60)}`));
+  kiem('#3274 P0-1: mọi mục PHAI_KHONG lấy từ chú giải trích câu loại trừ hoặc câu chỉ sang nhóm khác', cauBaoGom.length === 0, JSON.stringify(cauBaoGom));
+  const NEM = 'Máy cưa xẻ dọc khúc gỗ bằng lưỡi dao nêm';
+  kiem('#3274 P0-1: "Máy cưa xẻ … bằng lưỡi dao nêm" không loại 8465.96 và không chốt 8465.91', !biLoai('8465', NEM).includes('846596') && x6('8465', NEM).chot === null);
+  kiem('#3274 P0-1 CA NGƯỢC: "Máy xẻ gỗ" vẫn chốt 8465.96, "Máy cưa vòng" vẫn chốt 8465.91', x6('8465', 'Máy xẻ gỗ').chot === '846596' && x6('8465', 'Máy cưa vòng').chot === '846591');
+
+  // P0-2 và cùng kiểu: tiêu đề liệt kê nhiều tên thì gọi riêng từng tên vẫn phải nhận ra đúng phân nhóm.
+  const TEN_RIENG = [
+    ['8472', 'Máy mở thư văn phòng', '847230'], ['8472', 'Máy gấp thư văn phòng', '847230'], ['8472', 'Máy phân loại thư văn phòng', '847230'], ['8472', 'Máy hủy tem', '847230'], ['8472', 'Máy đóng dán tem', '847230'],
+    ['8441', 'Máy làm phong bì', '844120'], ['8441', 'Máy làm túi giấy', '844120'], ['8441', 'Máy làm hộp giấy', '844130'], ['8441', 'Máy làm hòm giấy', '844130'], ['8441', 'Máy làm thùng bìa carton', '844130'],
+    ['8461', 'Máy cắt đứt ống thép', '846150'], ['8461', 'Máy cưa vòng', '846150'], ['8461', 'Máy mài răng lần cuối', '846140'], ['8461', 'Máy chuốt lỗ', '846130'],
+    ['8463', 'Máy kéo dây đồng', '846310'], ['8463', 'Máy kéo ống thép', '846310'], ['8463', 'Máy kéo thanh', '846310'],
+    ['8433', 'Máy phân loại hoa quả', '843360'], ['8433', 'Máy chọn trứng', '843360'], ['8433', 'Máy làm sạch hoa quả', '843360'], ['8433', 'Máy đóng kiện rơm', '843340'], ['8433', 'Máy thu hoạch sản phẩm rễ', '843353'],
+    ['8423', 'Cân phễu định lượng', '842330'], ['8474', 'Máy sàng lọc cát', '847410'], ['8474', 'Máy rửa cát', '847410'], ['8428', 'Rô bốt công nghiệp 6 trục', '842870'], ['8477', 'Máy đùn bọc nhựa dây điện', '847720'],
+  ];
+  const rot = TEN_RIENG.filter(([h, t, m]) => { const c = x6(h, t); return biLoai(h, t).includes(m) || (c.chot ? c.chot !== m : tuKhoaRa(h, t) !== m); }).map(([h, t]) => `${h} ${t}`);
+  kiem(`#3274 P0-2: ${TEN_RIENG.length} tên gọi riêng của tiêu đề liệt kê đều ra đúng phân nhóm`, rot.length === 0, JSON.stringify(rot));
+  kiem('#3274 P0-2 CA NGƯỢC: "Máy phân loại tiền xu" không bị kéo vào 8472.30; "Máy phân phối bê tông", "Máy phân loại ly tâm" không chốt 8474.10',
+    x6('8472', 'Máy phân loại tiền xu').chot === null && tuKhoaRa('8472', 'Máy phân loại tiền xu') !== '847230' && x6('8474', 'Máy phân phối bê tông').chot === null && x6('8474', 'Máy phân loại ly tâm').chot === null);
+
+  // P0-3 và cùng kiểu: câu trích từ tiêu đề có dấu lược thì không được làm mất chữ nào của tiêu đề (trừ chữ nối "và").
+  const matChu = NHOM_84.flatMap((h) => { const src = G6.nguonChoPhep(h); const S6 = src.src || src; return SO[h].filter((x) => /^(?:tieuDe|tax)\./.test(x.nguon)).flatMap((x) => {
+    const co = new Set(khongDau(x.trich).split(' ')); const mat = khongDau(String(S6[x.nguon])).split(' ').slice(1).filter((w) => w !== 'va' && !/^\d+$/.test(w) && !co.has(w));
+    return mat.length ? [`${x.hs6}: ${mat.join(' ')}`] : []; }); });
+  kiem('#3274 P0-3: câu trích tiêu đề của 15 nhóm không lược mất vế nào', matChu.length === 0, JSON.stringify(matChu));
+  const DUC = ['bột giấy', 'giấy', 'bìa'].map((v) => `Máy làm các sản phẩm từ ${v} bằng phương pháp đúc khuôn`);
+  kiem('#3274 P0-3: sản phẩm từ bột giấy, từ giấy, từ bìa bằng phương pháp đúc khuôn đều khớp chữ điều kiện của 8441.40', DUC.every((t) => tuKhoaRa('8441', t, 'value') === '844140' && tuKhoaRa('8441', t) === '844140'));
+
+  // P1-1: điều kiện có ở bản khuôn cũ mà vẫn đúng thì phải còn (ở mục điều kiện, mục loại trừ, hoặc câu kiểm chứng), trích nguyên văn.
+  const CON = [
+    ['8418', '841821', /bộ phận nén tiếp nhận khí/i], ['8418', '841861', /lấy nhiệt năng từ một nguồn nhiệt/i], ['8418', '841891', /chưa được lắp thêm bộ phận làm lạnh hoàn chỉnh/i], ['8418', '841899', /Bộ phận nén.*nhóm 84\.14/i],
+    ['8423', '842320', /cân hàng hóa liên tục trên băng tải/i], ['8423', '842381', /độ nhạy 5cg hoặc nhạy hơn \(nhóm 90\.16\)/i],
+    ['8461', '846120', /vật được gia công được cố định trong suốt thời gian cắt/i], ['8461', '846130', /dao chuốt\) được kéo hoặc đẩy/i], ['8461', '846140', /tách bỏ kim loại khỏi phôi/i],
+    ['8465', '846520', /thay đổi dao cụ tự động từ hộp\/khay đựng/i], ['8472', '847210', /giấy nến có lớp sáp được cắt trước/i], ['8474', '847432', /với nhựa đường/i],
+  ];
+  const thieu = CON.filter(([h, m, re]) => !SO[h].some((x) => x.hs6 === m && [x.trich, ...(x.kiemChung || []).map((k) => k.trich)].some((t) => re.test(String(t || '').normalize('NFC'))))).map(([, m]) => m);
+  kiem(`#3274 P1-1: ${CON.length} điều kiện của khuôn cũ còn nguyên trong khuôn mới`, thieu.length === 0, JSON.stringify(thieu));
+  kiem('#3274 P1-1: chú giải phân nhóm định nghĩa "trung tâm gia công" là điều kiện thật của 8465.20', SO['8465'].some((x) => x.hs6 === '846520' && x.fact === 'congDung' && x.chieu !== 'PHAI_KHONG' && x.nguon === 'ch84.chuong'));
+
+  // P1-2: câu loại trừ của chú giải đặt cho MỌI phân nhóm của nhóm. Đặt hẹp thì phải có tên ở đây kèm lý do.
+  const HEP = {
+    '8418|điều hoà': ['841861', '841869'], // chỉ bơm nhiệt mới lẫn với máy điều hoà: trọn tầng 8418.6
+    '8418|Bộ phận nén': ['841891', '841899'], // trọn tầng bộ phận 8418.9
+    '8423|Cân thủy tĩnh': ['842381', '842382', '842389'], '8423|độ nhạy 5cg': ['842381', '842382', '842389'], // trọn tầng 8423.8; quả cân của cân độ nhạy cao vẫn ở 8423.90
+    '8433|cầm tay': ['843311', '843319', '843320', '843390'], // câu luật chỉ nói máy cắt cỏ
+    '8433|hạt giống': ['843360'], '8433|lưỡi của máy xén cỏ': ['843390'], // máy thu hoạch hạt giống vẫn ở 8433.5
+    '8465|gia công kim loại': ['846520'], '8472|máy in nổi': ['847210'], // máy dập nổi tấm địa chỉ vẫn ở 8472.90
+    '8474|li tâm': ['847410'], '8474|máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải': ['847431'], '8474|xe goòng': ['847431'], // máy đúc ống li tâm vẫn ở 8474.80
+  };
+  const lech = [];
+  for (const h of NHOM_84) {
+    const theo = new Map();
+    for (const x of SO[h].filter(cuaChuGiai)) { const k = JSON.stringify([x.fact, x.value, x.trich]); if (!theo.has(k)) theo.set(k, { v: [x.value].flat()[0], ds: new Set() }); theo.get(k).ds.add(x.hs6); }
+    for (const { v, ds } of theo.values()) { const can = HEP[`${h}|${v}`] || PN[h]; if ([...ds].sort().join() !== [...can].sort().join()) lech.push(`${h} "${v}": ${[...ds].join()}`); }
+  }
+  kiem('#3274 P1-2: câu loại trừ của chú giải nằm ở mọi phân nhóm, hoặc đúng phạm vi hẹp đã ghi lý do', lech.length === 0, JSON.stringify(lech));
+
+  const LOAI_TRU = {
+    '8461': ['Máy cắt đứt bằng hồ quang plasma', 'Máy cắt đứt plasma', 'Máy cưa tia lade', 'Máy chuốt phóng điện', 'Máy xọc siêu âm', 'Máy cắt bánh răng bằng tia lade', 'Trung tâm gia công chuyển dịch đa vị trí', 'Máy kết cấu nguyên khối', 'Máy thiết bị kiểm tra kim loại', 'Máy cưa cầm tay chạy pin', 'Máy xọc cầm tay', 'Bộ phận máy bào ngang'],
+    '8463': ['Máy kéo dây cầm tay', 'Máy bện dây thừng', 'Máy đóng nắp đồ hộp', 'Trung tâm gia công kim loại', 'Máy lăn ren thiết bị kiểm tra', 'Bộ phận máy kéo dây'],
+    '8465': ['Máy cưa tia lade', 'Máy bào gỗ bằng tia lade', 'Máy phay siêu âm', 'Máy khoan gỗ dùng chùm phô-tông', 'Máy tiện gỗ cầm tay', 'Máy sấy khô gỗ', 'Máy ngâm tẩm gỗ', 'Máy nghiền tre', 'Máy nghiền khúc gỗ', 'Trung tâm gia công kim loại thay đổi dao cụ tự động', 'Bộ phận máy tiện gỗ'],
+    '8472': ['Máy nhân bản in nổi', 'Máy in nổi', 'Máy in litô', 'Máy in off-set văn phòng', 'Thiết bị vi phim', 'Máy phô tô copy', 'Máy kế toán', 'Máy điện báo', 'Máy đọc chính tả', 'Máy ghi thời gian', 'Máy chữ đồ chơi', 'Con dấu ngày', 'Máy xử lý dữ liệu tự động', 'Máy gấp thư cầm tay'],
+    '8474': ['Máy phân loại li tâm quặng', 'Máy phân loại ly tâm', 'Máy sàng lọc mẩu gỗ', 'Máy nghiền xương, ngà', 'Máy trộn hóa chất', 'Máy xay bột gỗ', 'Máy nén lọc', 'Máy dàn bê tông', 'Máy phân phối bê tông', 'Đầm rung bê tông', 'Máy đúc khuôn nhựa', 'Máy ép thủy tinh', 'Máy công cụ để gia công đá', 'Máy trộn bê tông gắn cố định trên khung gầm xe tải', 'Xe trộn bê tông', 'Máy trộn bê tông nhựa nóng', 'Máy trộn bê tông nhựa đường', 'Máy cán ép phẳng kiểu trục lăn'],
+    '8477': ['Máy đùn bọc nhựa để lắp ráp thiết bị bán dẫn', 'Máy đúc phun dùng cho thiết bị bán dẫn', 'Máy đúc thổi bán dẫn'],
+    '8441': ['Máy cắt phim', 'Máy cắt xén phim dùng trong phòng điện ảnh', 'Lò sấy bìa cứng', 'Máy gói sô cô la làm hộp bìa', 'Máy khâu túi giấy', 'Máy cắt vụn giấy', 'Máy cắt xén giấy và cắt vụn giấy hủy tài liệu', 'Máy đột lỗ thẻ', 'Máy kết các dải giấy thành sợi', 'Máy làm hộp giấy sáp bằng phương pháp nhúng'],
+    '8433': ['Máy cắt cỏ cầm tay', 'Máy cắt cỏ cầm tay chạy pin dùng cho bãi cỏ', 'Máy phân loại hạt giống', 'Máy làm sạch đậu khô', 'Máy tỉa hạt bông', 'Máy nhổ rễ', 'Máy cắt rơm', 'Máy kiểm tra trứng', 'Máy tước cọng lá thuốc lá'],
+    '8428': ['Máy nâng chất lỏng dạng gầu', 'Cầu di chuyển hành khách', 'Băng tải tấm bán dẫn', 'Thang máy nâng tấm bán dẫn', 'Băng tải khí nén cho mạch điện tử tích hợp', 'Rô bốt công nghiệp dùng cho sản xuất màn hình dẹt', 'Xe tự đổ', 'Bộ phận băng tải khí nén'],
+    '8427': ['Xe công xưởng gắn với cần cẩu', 'Xe tự hành khung đỡ cột chống', 'Xe tự hành chạy bằng mô tơ điện gắn cần cẩu'],
+    '8423': ['Cân thủy tĩnh', 'Cân trọng lượng riêng', 'Máy cân linh kiện cơ khí', 'Lực kế', 'Cân trọng lượng độ nhạy 5cg, khả năng cân tối đa 2 kg', 'Cân trọng lượng khả năng cân tối đa 2 kg, độ nhạy 5cg'],
+    '8420': ['Máy sấy kiểu trục lăn cho giấy', 'Máy nghiền kiểu trụ', 'Máy cán kim loại', 'Trục cán của máy cán kim loại', 'Máy cán thủy tinh dạng tấm phẳng', 'Máy cán dùng để gia công thủy tinh'],
+    '8418': ['Bộ phận nén của máy làm lạnh', 'Bơm nhiệt đảo chiều có gắn quạt gió', 'Máy điều hoà không khí', 'Máy hoá lỏng khí'],
+    '8407': ['Động cơ xác định trị số ốc-tan', 'Bộ phận động cơ gắn ngoài'],
+    '8409': ['Bơm phun dùng cho động cơ phương tiện bay', 'Hộp số dùng cho động cơ phương tiện bay', 'Trục cam dùng cho động cơ phương tiện bay', 'Bugi dùng cho động cơ phương tiện bay'],
+  };
+  const dsTru = Object.entries(LOAI_TRU).flatMap(([h, ds]) => ds.map((t) => [h, t]));
+  const chotNham = dsTru.filter(([h, t]) => x6(h, t).chot).map(([h, t]) => `${h} ${t} → ${x6(h, t).chot}`);
+  kiem(`#3274 P1-2: ${dsTru.length} tên hàng bị chú giải loại trừ (84.56, 84.57, 84.67, 84.79, 84.86…): không ca nào bị chốt`, chotNham.length === 0, JSON.stringify(chotNham));
+  kiem('#3274 P1-2: hàng bị trừ không dồn vào phân nhóm còn lại (8461.90, 8465.99, 8472.90 cũng bị loại)', biLoai('8461', 'Máy chuốt cầm tay').includes('846190') && biLoai('8465', 'Máy tiện gỗ cầm tay').includes('846599') && biLoai('8472', 'Máy kế toán').includes('847290'));
+
+  // Bộ chạy: cụm bị trừ nằm sau "bằng / dùng …" thì không nằm trong tên đọc được → hỏi, không chốt, không loại cứng.
+  const PLASMA = x6('8461', 'Máy cắt đứt bằng hồ quang plasma');
+  kiem('#3274 cụm bị trừ nằm ngoài tên hàng ("Máy cắt đứt bằng hồ quang plasma"): hỏi thêm, không chốt, không loại cứng', PLASMA.chot === null && !PLASMA.loai.some((o) => o.hs6 === '846150'));
+  kiem('#3274 CA NGƯỢC: "Máy khoan gỗ để bàn, không phải loại cầm tay" vẫn chốt 8465.95', x6('8465', 'Máy khoan gỗ để bàn, không phải loại cầm tay').chot === '846595');
+
+  // Lưới dòng 8 số duy nhất của phân nhóm cũng không nhận hàng bị trừ.
+  const LUOI = [['84612000', 'Máy xọc cầm tay'], ['84614000', 'Máy cắt bánh răng bằng tia lade'], ['84721000', 'Máy nhân bản in nổi'], ['84271000', 'Xe tự hành chạy bằng mô tơ điện gắn cần cẩu']];
+  kiem('#3274 lưới một dòng 8 số không nhận hàng bị chú giải loại trừ', LUOI.every(([hs, t]) => !kiemRanhGioiMotDong8({ hs, productText: t, xuong6 }).duDuKien));
+
+  // Cổng: phần còn lại được mang câu loại trừ cả nhóm, CHỈ KHI mọi anh em có tên mang đúng mục đó.
+  const loiDu84 = (ds, m) => G6.kiemTieuChi6('8461', ds, { toKhai: false }).loi.filter((l) => l.ma === 'DU_MANG_DIEU_KIEN' && l.hs6 === m).length;
+  const laTay = (x) => cuaChuGiai(x) && [x.value].flat()[0] === 'cầm tay';
+  kiem('#3274 cổng: 8461.90 mang câu loại trừ giống mọi anh em → qua cổng', SO['8461'].some((x) => x.hs6 === '846190' && laTay(x)) && loiDu84(sao(SO['8461']), '846190') === 0);
+  kiem('#3274 cổng CA NGƯỢC: một anh em (8461.30) thiếu câu đó → 8461.90 bị chặn', loiDu84(sao(SO['8461']).filter((x) => !(x.hs6 === '846130' && laTay(x))), '846190') === 1);
+  const doiChieu = sao(SO['8461']); for (const x of doiChieu.filter(laTay)) delete x.chieu;
+  kiem('#3274 cổng CA NGƯỢC: cùng chữ đó mà là điều kiện khẳng định → 8461.90 bị chặn', loiDu84(doiChieu, '846190') >= 1);
+
+  const dai = 'máy cưa gỗ cầm tay '.repeat(8000); const t0 = process.hrtime.bigint(); x6('8465', dai); const ms = Number(process.hrtime.bigint() - t0) / 1e6;
+  kiem(`#3274 chuỗi lặp 40.000 từ trên nhóm nhiều câu loại trừ (8465) dưới 2 giây (${ms.toFixed(0)} ms)`, ms < 2000);
+}
 void os;
 xong();

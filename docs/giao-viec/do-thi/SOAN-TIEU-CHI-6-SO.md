@@ -85,6 +85,8 @@ Ví dụ lấy từ hai bản mẫu đã qua cổng: [`mau/8481.json`](mau/8481.
 **L6. Phân nhóm `DU` không có điều kiện.** Nhận đúng MỘT mục `"phanConLai": true`, `nguon` là `nguonTen` của nó, `trich` là tiêu đề của nó.
 - ĐÚNG: `{ "hs6": "848180", "phanConLai": true, "nguon": "tieuDe.848180", "trich": "848180 Thiết bị khác" }`.
 - SAI: cho 848180 `"fact": "tenLoai", "value": "Thiết bị khác"`; hoặc lấy tên tiếng Anh `wco.848180` làm điều kiện cho nó.
+- NGOẠI LỆ: câu loại trừ của chú giải nhóm / chương ("Nhóm này không bao gồm …") đúng cho cả phần còn lại. Khi mọi phân nhóm có tên cùng tầng
+  đã mang đúng mục `chieu: "PHAI_KHONG"` đó thì phân nhóm `DU` mang thêm chính mục đó (vd 8461.90 "cầm tay"). Thiếu một anh em là bị trả về.
 
 **L7. Phân nhóm nằm trong một tầng thì mang điều kiện của tầng.** Phân nhóm có ghi `thuocTang` thì phải có một mục điều kiện trích từ `tieuDe.<thuocTang>`. Phân nhóm `DU` trong tầng: mục của tầng + mục `phanConLai`. Phân nhóm không ghi `thuocTang` thì không viết mục nào cho tầng.
 - ĐÚNG: 841229 có mục `tieuDe.84122` "Động cơ và mô tơ thủy lực" và mục `phanConLai` trích `tax.84122900`.
@@ -105,10 +107,15 @@ Ví dụ lấy từ hai bản mẫu đã qua cổng: [`mau/8481.json`](mau/8481.
 **L10b. Mỗi phần tử một tên.** Tiêu đề liệt kê nhiều tên ("A, B và C", "A; B") thì `value` là mảng, mỗi phần tử một tên chép nguyên từ `trich`.
 - ĐÚNG: 848140 "Van an toàn hoặc van xả" → `"value": ["Van an toàn", "van xả"]`.
 - SAI: `"value": "Van an toàn, van xả, v.v.., có hoặc không đi kèm với một còi báo"` (cả câu trong một chuỗi).
+- Tên ghép chung một đuôi hoặc một đầu ("Máy phân loại hoặc gấp thư", "Máy kéo thanh, ống, hình, dây") thì trích ĐỦ tiêu đề rồi trích rút gọn từng tên bằng `…`
+  ("Máy kéo thanh, ống, hình, dây hoặc loại tương tự … Máy kéo … ống"), `value` mỗi phần tử một tên ("Máy kéo ống"). Lược mà làm mất một vế là sai.
 
 **L11. Vế loại trừ ("trừ …", "nhưng không bao gồm …", "không kể …") phải tách riêng.** Viết một mục `chieu: "PHAI_KHONG"` với `value` là thứ bị trừ, HOẶC gắn `dieuKienTru` trên mục khẳng định (khi không có khoá phủ định hẹp riêng — không dùng khoá rộng hơn chữ luật như `tinhDanHoi` để biểu diễn "nhưng không bao gồm sợi cao su"). Thứ bị trừ không bao giờ nằm trong `tuKhoa` hay `value` của mục khẳng định.
 - ĐÚNG: 841210 "Động cơ phản lực trừ tua bin phản lực" → mục `value: "Động cơ phản lực"` và mục `chieu: "PHAI_KHONG", value: "tua bin phản lực"`. 600410 "Có hàm lượng sợi đàn hồi chiếm từ 5% trở lên tính theo khối lượng nhưng không bao gồm sợi cao su" → mục `hamLuongSoiDanHoi >= 5%` kèm `"dieuKienTru": ["sợi cao su"]`.
 - SAI: bỏ vế loại trừ; dùng `tinhDanHoi` cho "nhưng không bao gồm sợi cao su"; hoặc mục khẳng định ghi `"tuKhoa": ["tua bin phản lực"]`.
+- Câu loại trừ của chú giải nhóm: `trich` phải là câu LOẠI TRỪ ("không bao gồm …", "… được phân loại vào nhóm 84.66"), không phải câu mô tả phạm vi của một
+  phân nhóm khác. Đặt cho MỌI phân nhóm (kể cả `DU`, xem L6). Chỉ đặt hẹp khi câu luật nói đúng một loại hàng, và cùng chữ đó còn dùng cho hàng ở lại trong nhóm
+  (8474.10 "phân loại li tâm": máy đúc ống li tâm vẫn ở 8474.80).
 
 **L12. `tuKhoa` phải riêng.** Cụm mà tiêu đề của phân nhóm khác cũng có, hoặc chữ chung hàng nào cũng mang ("thiết bị", "phụ kiện", "sản phẩm", "đồ dùng"), không phải dấu hiệu nhận ra phân nhóm này. Hai phân nhóm không được có bộ điều kiện giống nhau.
 - ĐÚNG: 841221 = "thủy lực" + "xi lanh"; 841231 = "khí nén" + "xi lanh" (hai mục, cả hai cùng phải khớp).

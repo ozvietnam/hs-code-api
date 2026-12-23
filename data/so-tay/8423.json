@@ -121,6 +121,13 @@
       "tuKhoa": [
         "cân băng tải"
       ],
+      "kiemChung": [
+        {
+          "hoi": "Cân có cân hàng hóa liên tục trên băng tải, xác định và ghi lại trọng lượng của vật liệu được chuyển trên dây chuyền không?",
+          "nguon": "nhom8423.nhom",
+          "trich": "Các loại cân dùng để cân hàng hóa liên tục trên băng tải thuộc phân nhóm này có thể thuộc một hệ thống tổng hoặc là loại tích hợp, cho phép xác định và ghi lại trọng lượng của vật liệu được chuyển trên dây chuyền, thùng chứa hoặc tương tự"
+        }
+      ],
       "nguon": "tieuDe.842320",
       "trich": "842320 Cân băng tải",
       "nguonLoai": "AI_DA_KIEM"
@@ -128,11 +135,12 @@
     {
       "hs6": "842330",
       "thuTu": 3,
-      "dieuKien": "Cân trọng lượng cố định; cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa",
+      "dieuKien": "Cân trọng lượng cố định; cân phễu; cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
         "Cân trọng lượng cố định",
+        "cân phễu",
         "cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa"
       ],
       "donVi": null,
@@ -142,7 +150,7 @@
         "cân phễu"
       ],
       "nguon": "tieuDe.842330",
-      "trich": "842330 Cân trọng lượng cố định và cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa, kể cả cân phễu",
+      "trich": "Cân trọng lượng cố định … cân phễu … cân dùng cho việc đóng gói vật liệu với trọng lượng xác định trước vào bao túi hoặc đồ chứa, kể cả cân phễu",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -175,21 +183,41 @@
     {
       "hs6": "842381",
       "thuTu": 4,
-      "dieuKien": "cân thủy tĩnh; trọng lượng riêng",
+      "dieuKien": "không phải: Cân thủy tĩnh; cân trọng lượng riêng; cân linh kiện cơ khí; lực kế",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
-        "cân thủy tĩnh",
-        "trọng lượng riêng"
+        "Cân thủy tĩnh",
+        "cân trọng lượng riêng",
+        "cân linh kiện cơ khí",
+        "lực kế"
       ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
         "cân thủy tĩnh",
-        "trọng lượng riêng"
+        "trọng lượng riêng",
+        "cân linh kiện cơ khí",
+        "lực kế"
       ],
       "nguon": "nhom8423.nhom",
-      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16). (b) Máy cân linh kiện cơ khí (nhóm 90.31). (c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842381",
+      "thuTu": 4,
+      "dieuKien": "không phải: độ nhạy 5cg",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -234,21 +262,41 @@
     {
       "hs6": "842382",
       "thuTu": 5,
-      "dieuKien": "cân thủy tĩnh; trọng lượng riêng",
+      "dieuKien": "không phải: Cân thủy tĩnh; cân trọng lượng riêng; cân linh kiện cơ khí; lực kế",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
-        "cân thủy tĩnh",
-        "trọng lượng riêng"
+        "Cân thủy tĩnh",
+        "cân trọng lượng riêng",
+        "cân linh kiện cơ khí",
+        "lực kế"
       ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
         "cân thủy tĩnh",
-        "trọng lượng riêng"
+        "trọng lượng riêng",
+        "cân linh kiện cơ khí",
+        "lực kế"
       ],
       "nguon": "nhom8423.nhom",
-      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16)",
+      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16). (b) Máy cân linh kiện cơ khí (nhóm 90.31). (c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842382",
+      "thuTu": 5,
+      "dieuKien": "không phải: độ nhạy 5cg",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -264,6 +312,46 @@
       ],
       "nguon": "tieuDe.84238",
       "trich": "84238 Cân trọng lượng khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: Cân thủy tĩnh; cân trọng lượng riêng; cân linh kiện cơ khí; lực kế",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Cân thủy tĩnh",
+        "cân trọng lượng riêng",
+        "cân linh kiện cơ khí",
+        "lực kế"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cân thủy tĩnh",
+        "trọng lượng riêng",
+        "cân linh kiện cơ khí",
+        "lực kế"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Nhóm này không bao gồm: (a) Cân thủy tĩnh (hoặc cân trọng lượng riêng) (nhóm 90.16). (b) Máy cân linh kiện cơ khí (nhóm 90.31). (c) Các dụng cụ như lực kế mà chức năng chính không phải là cân hàng hóa, người hoặc động vật... mà dùng để đo sức kéo, sức nén,... (nhóm 90.24 hoặc 90.31)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "842389",
+      "thuTu": 6,
+      "dieuKien": "không phải: độ nhạy 5cg",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "độ nhạy 5cg",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "độ nhạy 5cg"
+      ],
+      "nguon": "nhom8423.nhom",
+      "trich": "Trừ các loại cân có độ nhạy 5cg hoặc nhạy hơn (nhóm 90.16), nhóm này bao gồm",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -1113,13 +1201,13 @@
     "ms": 93
   },
   "kiemTra": {
-    "tong": 46,
-    "dat": 46,
+    "tong": 50,
+    "dat": 50,
     "loai": 0,
     "nguonBiCat": [],
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 13,
+      "soMuc": 17,
       "soPhanNhom": 7,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }

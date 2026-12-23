@@ -87,6 +87,13 @@
         "máy bào ngang",
         "máy xọc"
       ],
+      "kiemChung": [
+        {
+          "hoi": "Khi cắt, vật được gia công có được cố định còn dụng cụ chuyển động tịnh tiến lặp đi lặp lại không?",
+          "nguon": "nhom8461.nhom",
+          "trich": "Máy bào ngang là máy công cụ hoạt động theo nguyên lý bào tuy nhiên khác máy bào ở chỗ vật được gia công được cố định trong suốt thời gian cắt, trong khi dụng cụ chuyển động tịnh tiến lặp đi lặp lại"
+        }
+      ],
       "nguon": "tax.84612000",
       "trich": "84612000 - Máy bào ngang hoặc máy xọc",
       "nguonLoai": "AI_DA_KIEM"
@@ -94,39 +101,67 @@
     {
       "hs6": "846120",
       "thuTu": 1,
-      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma; tia nước",
+      "dieuKien": "không phải: cầm tay; tia lade; chùm phô-tông; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; plasma; tia nước",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
         "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
         "siêu âm",
         "phóng điện",
         "điện hóa",
         "tia điện tử",
         "tia ion",
-        "hồ quang plasma",
+        "plasma",
         "tia nước"
       ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
         "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
         "siêu âm",
         "phóng điện",
         "điện hóa",
         "tia điện tử",
         "tia ion",
-        "hồ quang plasma",
+        "plasma",
         "tia nước"
       ],
       "nguon": "nhom8461.nhom",
-      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56) … Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "trich": "(a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy công cụ để gia công mọi loại vật liệu bằng cách bóc tách vật liệu, bằng các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846120",
       "thuTu": 1,
-      "dieuKien": "bộ phận",
+      "dieuKien": "không phải: Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra nhóm 90.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846120",
+      "thuTu": 1,
+      "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "bộ phận",
@@ -150,21 +185,6 @@
       "tuKhoa": [
         "máy chuốt"
       ],
-      "nguon": "tax.84613000",
-      "trich": "84613000 - Máy chuốt",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "846130",
-      "thuTu": 2,
-      "dieuKien": "gia công bằng cách bóc tách kim loại",
-      "fact": "congDung",
-      "op": "CONG_DUNG",
-      "value": "gia công bằng cách bóc tách kim loại",
-      "donVi": null,
-      "tuKhoa": [
-        "bóc tách kim loại"
-      ],
       "kiemChung": [
         {
           "hoi": "Dụng cụ (dao chuốt) có được kéo hoặc đẩy qua vật hoặc qua một lỗ không?",
@@ -172,65 +192,178 @@
           "trich": "Dụng cụ (dao chuốt) được kéo hoặc đẩy qua vật hoặc ngang qua một lỗ, để gia công bề mặt"
         }
       ],
-      "nguon": "nhom8461.nhom",
-      "trich": "Nhóm này bao gồm máy công cụ dùng để gia công bằng cách bóc tách kim loại hoặc gốm kim loại chưa thuộc nhóm nào khác",
+      "nguon": "tax.84613000",
+      "trich": "84613000 - Máy chuốt",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "hs6": "846140",
-      "thuTu": 3,
-      "dieuKien": "Máy cắt bánh răng; mài hoặc gia công răng lần cuối",
-      "fact": "tenLoai",
-      "op": "TEN_LOAI",
-      "value": [
-        "Máy cắt bánh răng",
-        "mài hoặc gia công răng lần cuối"
-      ],
-      "donVi": null,
-      "tuKhoa": [
-        "cắt bánh răng",
-        "gia công răng lần cuối"
-      ],
-      "nguon": "tax.84614000",
-      "trich": "84614000 - Máy cắt bánh răng, mài hoặc gia công răng lần cuối",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "846140",
-      "thuTu": 3,
-      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma; tia nước",
+      "hs6": "846130",
+      "thuTu": 2,
+      "dieuKien": "không phải: cầm tay; tia lade; chùm phô-tông; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; plasma; tia nước",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
         "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
         "siêu âm",
         "phóng điện",
         "điện hóa",
         "tia điện tử",
         "tia ion",
-        "hồ quang plasma",
+        "plasma",
         "tia nước"
       ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
         "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
         "siêu âm",
         "phóng điện",
         "điện hóa",
         "tia điện tử",
         "tia ion",
-        "hồ quang plasma",
+        "plasma",
         "tia nước"
       ],
       "nguon": "nhom8461.nhom",
-      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56) … Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "trich": "(a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy công cụ để gia công mọi loại vật liệu bằng cách bóc tách vật liệu, bằng các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846130",
+      "thuTu": 2,
+      "dieuKien": "không phải: Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra nhóm 90.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846130",
+      "thuTu": 2,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện (trừ các loại dụng cụ thuộc chương 82)"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "các bộ phận và phụ kiện (trừ các loại dụng cụ thuộc Chương 82) của các loại máy công cụ của nhóm này được phân loại vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846140",
       "thuTu": 3,
-      "dieuKien": "bộ phận",
+      "dieuKien": "Máy cắt bánh răng, mài hoặc gia công răng lần cuối",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy cắt bánh răng",
+        "mài răng lần cuối",
+        "gia công răng lần cuối"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "cắt bánh răng",
+        "mài răng lần cuối",
+        "gia công răng lần cuối"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Máy có chế tạo bánh răng bằng cách tách bỏ kim loại khỏi phôi hình trụ hoặc hình côn không?",
+          "nguon": "nhom8461.nhom",
+          "trich": "Nhóm này bao gồm máy cắt bánh răng được thiết kế dành riêng cho việc chế tạo bánh răng bằng việc tách bỏ kim loại khỏi phôi hình trụ hoặc hình côn"
+        }
+      ],
+      "nguon": "tax.84614000",
+      "trich": "Máy cắt bánh răng, mài hoặc gia công răng lần cuối … mài … răng lần cuối",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846140",
+      "thuTu": 3,
+      "dieuKien": "không phải: cầm tay; tia lade; chùm phô-tông; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; plasma; tia nước",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "plasma",
+        "tia nước"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "plasma",
+        "tia nước"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy công cụ để gia công mọi loại vật liệu bằng cách bóc tách vật liệu, bằng các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846140",
+      "thuTu": 3,
+      "dieuKien": "không phải: Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra nhóm 90.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846140",
+      "thuTu": 3,
+      "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "bộ phận",
@@ -246,12 +379,12 @@
     {
       "hs6": "846150",
       "thuTu": 4,
-      "dieuKien": "Máy cưa; Máy cưa hoặc máy cắt đứt",
+      "dieuKien": "Máy cưa; máy cắt đứt",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
         "Máy cưa",
-        "Máy cưa hoặc máy cắt đứt"
+        "máy cắt đứt"
       ],
       "donVi": null,
       "tuKhoa": [
@@ -265,39 +398,143 @@
     {
       "hs6": "846150",
       "thuTu": 4,
-      "dieuKien": "cầm tay; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; hồ quang plasma; tia nước",
+      "dieuKien": "không phải: cầm tay; tia lade; chùm phô-tông; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; plasma; tia nước",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
         "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
         "siêu âm",
         "phóng điện",
         "điện hóa",
         "tia điện tử",
         "tia ion",
-        "hồ quang plasma",
+        "plasma",
         "tia nước"
       ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
         "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
         "siêu âm",
         "phóng điện",
         "điện hóa",
         "tia điện tử",
         "tia ion",
-        "hồ quang plasma",
+        "plasma",
         "tia nước"
       ],
       "nguon": "nhom8461.nhom",
-      "trich": "các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56) … Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67)",
+      "trich": "(a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy công cụ để gia công mọi loại vật liệu bằng cách bóc tách vật liệu, bằng các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846150",
       "thuTu": 4,
-      "dieuKien": "bộ phận",
+      "dieuKien": "không phải: Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra nhóm 90.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846150",
+      "thuTu": 4,
+      "dieuKien": "không phải: bộ phận",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bộ phận",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ kiện (trừ các loại dụng cụ thuộc chương 82)"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "các bộ phận và phụ kiện (trừ các loại dụng cụ thuộc Chương 82) của các loại máy công cụ của nhóm này được phân loại vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846190",
+      "thuTu": 5,
+      "dieuKien": "không phải: cầm tay; tia lade; chùm phô-tông; siêu âm; phóng điện; điện hóa; tia điện tử; tia ion; plasma; tia nước",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "plasma",
+        "tia nước"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "tia lade",
+        "chùm phô-tông",
+        "siêu âm",
+        "phóng điện",
+        "điện hóa",
+        "tia điện tử",
+        "tia ion",
+        "plasma",
+        "tia nước"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy công cụ để gia công mọi loại vật liệu bằng cách bóc tách vật liệu, bằng các quy trình công nghệ tia lade hoặc tia sáng khác hoặc chùm phô-tông, siêu âm, phóng điện, điện hóa, tia điện tử, tia ion hoặc hồ quang plasma; máy cắt bằng tia nước (nhóm 84.56)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846190",
+      "thuTu": 5,
+      "dieuKien": "không phải: Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8461.nhom",
+      "trich": "(c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ cầm tay hoạt động bằng khí nén, thuỷ lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra nhóm 90.24",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846190",
+      "thuTu": 5,
+      "dieuKien": "không phải: bộ phận",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": "bộ phận",
@@ -500,13 +737,13 @@
     "ms": 3
   },
   "kiemTra": {
-    "tong": 28,
-    "dat": 28,
+    "tong": 36,
+    "dat": 36,
     "loai": 0,
     "nguonBiCat": [],
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 12,
+      "soMuc": 20,
       "soPhanNhom": 5,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }

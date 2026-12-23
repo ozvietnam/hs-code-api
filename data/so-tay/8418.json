@@ -133,6 +133,13 @@
         "GIA_DINH"
       ],
       "donVi": null,
+      "kiemChung": [
+        {
+          "hoi": "Máy làm lạnh của tủ có gồm bộ phận nén, bộ phận ngưng tụ và bộ phận làm bay hơi không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "MÁY LÀM LẠNH KIỂU NÉN Các chi tiết chính của loại máy này là: (1) Bộ phận nén tiếp nhận khí giãn nở từ bộ phận làm bay hơi và chuyển khí thu được bởi lực nén tới (2) Bộ phận ngưng tụ hoặc bộ phận hóa lỏng, tại đó khí được làm mát và hóa lỏng, và (3) Bộ phận làm bay hơi, là bộ phận làm lạnh chủ động, bao gồm một hệ thống ống dẫn chất làm lạnh đã được ngưng tụ"
+        }
+      ],
       "nguon": "tieuDe.84182",
       "trich": "84182 Tủ lạnh , loại sử dụng trong gia đình",
       "nguonLoai": "AI_DA_KIEM"
@@ -170,6 +177,13 @@
         "GIA_DINH"
       ],
       "donVi": null,
+      "kiemChung": [
+        {
+          "hoi": "Bộ phận nén có được thay bằng thiết bị tạo chứa dung dịch amôniắc dạng nước đặc được làm nóng không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "MÁY LÀM LẠNH KIỂU HẤP THỤ Đối với loại máy này, bộ phận nén được thay thế bởi một “thiết bị tạo”, trong đó một dung dịch amôniắc dạng nước đặc được làm nóng (bằng khí ga, dầu hoặc thiết bị điện)"
+        }
+      ],
       "nguon": "tieuDe.84182",
       "trich": "84182 Tủ lạnh , loại sử dụng trong gia đình",
       "nguonLoai": "AI_DA_KIEM"
@@ -339,6 +353,13 @@
       "tuKhoa": [
         "bơm nhiệt"
       ],
+      "kiemChung": [
+        {
+          "hoi": "Thiết bị có lấy nhiệt năng từ nước, đất hoặc không khí rồi chuyển thành nguồn nhiệt cao hơn, theo loại nén hoặc loại hấp thụ không?",
+          "nguon": "nhom8418.nhom",
+          "trich": "Bơm nhiệt là một thiết bị lấy nhiệt năng từ một nguồn nhiệt thích hợp (chủ yếu từ nước ngầm hoặc nước bề mặt, từ đất hoặc không khí) và chuyển hoá thành một nguồn nhiệt cao hơn với sự hỗ trợ của một nguồn năng lượng bổ sung (ví dụ: khí ga, điện) … Bơm nhiệt gồm 2 loại: loại nén và loại hấp thụ"
+        }
+      ],
       "nguon": "tax.84186100",
       "trich": "84186100 - - Bơm nhiệt trừ loại máy điều hòa không khí của nhóm 84.15",
       "nguonLoai": "AI_DA_KIEM"
@@ -362,33 +383,21 @@
     {
       "hs6": "841861",
       "thuTu": 7,
-      "dieuKien": "điều hoà",
+      "dieuKien": "không phải: điều hoà; bơm nhiệt đảo chiều có gắn quạt gió",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "điều hoà",
-      "donVi": null,
-      "chieu": "PHAI_KHONG",
-      "tuKhoa": [
-        "máy điều hoà không khí, có gắn bộ phận làm lạnh"
+      "value": [
+        "điều hoà",
+        "bơm nhiệt đảo chiều có gắn quạt gió"
       ],
-      "nguon": "nhom8418.nhom",
-      "trich": "(a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
-      "nguonLoai": "AI_DA_KIEM"
-    },
-    {
-      "hs6": "841861",
-      "thuTu": 7,
-      "dieuKien": "bơm nhiệt đảo chiều có gắn quạt gió",
-      "fact": "tenLoai",
-      "op": "TEN_LOAI",
-      "value": "bơm nhiệt đảo chiều có gắn quạt gió",
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
+        "máy điều hoà không khí, có gắn bộ phận làm lạnh",
         "bơm nhiệt đảo chiều có gắn quạt gió"
       ],
       "nguon": "nhom8418.nhom",
-      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15 … Nhóm này cũng không bao gồm: (a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -414,6 +423,26 @@
     {
       "hs6": "841869",
       "thuTu": 8,
+      "dieuKien": "không phải: điều hoà; bơm nhiệt đảo chiều có gắn quạt gió",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "điều hoà",
+        "bơm nhiệt đảo chiều có gắn quạt gió"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy điều hoà không khí, có gắn bộ phận làm lạnh",
+        "bơm nhiệt đảo chiều có gắn quạt gió"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "nhóm này không bao gồm loại bơm nhiệt đảo chiều có gắn quạt gió chạy bằng mô-tơ và các chi tiết để thay đổi cả nhiệt độ và độ ẩm. Chúng được coi là máy điều hoà không khí thuộc nhóm 84.15 … Nhóm này cũng không bao gồm: (a) Máy điều hoà không khí, có gắn bộ phận làm lạnh hoặc bộ phận làm bay hơi của máy làm lạnh (nhóm 84.15)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841869",
+      "thuTu": 8,
       "phanConLai": true,
       "nguon": "tieuDe.841869",
       "trich": "841869 Loại khác",
@@ -426,8 +455,31 @@
       "fact": "laBoPhan",
       "op": "CO",
       "donVi": null,
+      "kiemChung": [
+        {
+          "hoi": "Tủ, quầy bày hàng đã được lắp thêm bộ phận làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi chưa?",
+          "nguon": "nhom8418.nhom",
+          "trich": "tủ, quầy bày hàng và các thiết bị làm lạnh được thiết kế kiểu dáng nội thất khác đã nêu trong đoạn (2) ở trên mà chưa được lắp thêm bộ phận làm lạnh hoàn chỉnh hoặc bộ phận làm bay hơi nhưng về mặt thiết kế rõ ràng là để lắp các bộ phận đó"
+        }
+      ],
       "nguon": "tieuDe.84189",
       "trich": "84189 Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841891",
+      "thuTu": 9,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -447,6 +499,22 @@
       "donVi": null,
       "nguon": "tieuDe.84189",
       "trich": "84189 Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "841899",
+      "thuTu": 10,
+      "dieuKien": "không phải: Bộ phận nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Bộ phận nén",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bộ phận nén"
+      ],
+      "nguon": "nhom8418.nhom",
+      "trich": "Bộ phận nén, như trình bày nêu trên, được xếp trong nhóm 84.14, dù chúng có được thiết kế đặc biệt để dùng trong máy làm lạnh",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -1622,13 +1690,13 @@
     "ms": 18
   },
   "kiemTra": {
-    "tong": 71,
-    "dat": 71,
+    "tong": 73,
+    "dat": 73,
     "loai": 0,
     "nguonBiCat": [],
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 28,
+      "soMuc": 30,
       "soPhanNhom": 10,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }

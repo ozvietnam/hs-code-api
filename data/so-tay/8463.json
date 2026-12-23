@@ -159,13 +159,92 @@
       "dieuKien": "Máy kéo thanh, ống, hình, dây",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "Máy kéo thanh, ống, hình, dây",
+      "value": [
+        "Máy kéo thanh",
+        "Máy kéo ống",
+        "Máy kéo hình",
+        "Máy kéo dây"
+      ],
       "donVi": null,
       "tuKhoa": [
-        "máy kéo thanh"
+        "máy kéo thanh",
+        "máy kéo ống",
+        "máy kéo hình",
+        "máy kéo dây"
       ],
       "nguon": "tieuDe.846310",
-      "trich": "846310 Máy kéo thanh, ống, hình, dây hoặc loại tương tự",
+      "trich": "Máy kéo thanh, ống, hình, dây hoặc loại tương tự … Máy kéo … ống … Máy kéo … hình … Máy kéo … dây",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846310",
+      "thuTu": 1,
+      "dieuKien": "không phải: bện dây thừng; dây thừng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bện dây thừng",
+        "dây thừng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bện dây thừng",
+        "dây thừng"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "Máy móc để bện dây thừng, cáp tao bằng dây kim loại hoặc sợi tổng hợp cũng không được xếp vào nhóm này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846310",
+      "thuTu": 1,
+      "dieuKien": "không phải: cầm tay; bó các kiện; đóng nắp đồ hộp; Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; Dụng cụ thao tác bằng tay; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "Dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "Nhóm này không bao gồm: (a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy bó dùng để bó các kiện lại với nhau, máy đóng nắp đồ hộp hoặc đồ chứa khác (nhóm 84.22). (c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ thao tác bằng tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra (nhóm 90.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846310",
+      "thuTu": 1,
+      "dieuKien": "không phải: bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng (trừ các dụng cụ thuộc chương 82)"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
@@ -186,23 +265,59 @@
     {
       "hs6": "846320",
       "thuTu": 2,
-      "dieuKien": "cầm tay",
+      "dieuKien": "không phải: bện dây thừng; dây thừng",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "cầm tay",
+      "value": [
+        "bện dây thừng",
+        "dây thừng"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "cầm tay"
+        "bện dây thừng",
+        "dây thừng"
       ],
       "nguon": "nhom8463.nhom",
-      "trich": "Nhóm này không bao gồm: (a) Dụng cụ cầm tay (nhóm 82.05)",
+      "trich": "Máy móc để bện dây thừng, cáp tao bằng dây kim loại hoặc sợi tổng hợp cũng không được xếp vào nhóm này (nhóm 84.79)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846320",
       "thuTu": 2,
-      "dieuKien": "bộ phận; phụ tùng",
+      "dieuKien": "không phải: cầm tay; bó các kiện; đóng nắp đồ hộp; Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; Dụng cụ thao tác bằng tay; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "Dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "Nhóm này không bao gồm: (a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy bó dùng để bó các kiện lại với nhau, máy đóng nắp đồ hộp hoặc đồ chứa khác (nhóm 84.22). (c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ thao tác bằng tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra (nhóm 90.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846320",
+      "thuTu": 2,
+      "dieuKien": "không phải: bộ phận; phụ tùng",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
@@ -236,7 +351,7 @@
     {
       "hs6": "846330",
       "thuTu": 3,
-      "dieuKien": "bện dây thừng; dây thừng",
+      "dieuKien": "không phải: bện dây thừng; dây thừng",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
@@ -256,23 +371,110 @@
     {
       "hs6": "846330",
       "thuTu": 3,
-      "dieuKien": "cầm tay",
+      "dieuKien": "không phải: cầm tay; bó các kiện; đóng nắp đồ hộp; Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; Dụng cụ thao tác bằng tay; thiết bị kiểm tra",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
-      "value": "cầm tay",
+      "value": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "Dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
       "donVi": null,
       "chieu": "PHAI_KHONG",
       "tuKhoa": [
-        "cầm tay"
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
       ],
       "nguon": "nhom8463.nhom",
-      "trich": "Nhóm này không bao gồm: (a) Dụng cụ cầm tay (nhóm 82.05)",
+      "trich": "Nhóm này không bao gồm: (a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy bó dùng để bó các kiện lại với nhau, máy đóng nắp đồ hộp hoặc đồ chứa khác (nhóm 84.22). (c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ thao tác bằng tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra (nhóm 90.24)",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
       "hs6": "846330",
       "thuTu": 3,
-      "dieuKien": "bộ phận; phụ tùng",
+      "dieuKien": "không phải: bộ phận; phụ tùng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bộ phận",
+        "phụ tùng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "các bộ phận và phụ tùng (trừ các dụng cụ thuộc chương 82)"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "các bộ phận và phụ tùng (trừ các dụng cụ thuộc Chương 82) của các loại máy công cụ thuộc nhóm này được xếp vào nhóm 84.66",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846390",
+      "thuTu": 4,
+      "dieuKien": "không phải: bện dây thừng; dây thừng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "bện dây thừng",
+        "dây thừng"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bện dây thừng",
+        "dây thừng"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "Máy móc để bện dây thừng, cáp tao bằng dây kim loại hoặc sợi tổng hợp cũng không được xếp vào nhóm này (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846390",
+      "thuTu": 4,
+      "dieuKien": "không phải: cầm tay; bó các kiện; đóng nắp đồ hộp; Trung tâm gia công; máy kết cấu nguyên khối; gia công chuyển dịch đa vị trí; Dụng cụ thao tác bằng tay; thiết bị kiểm tra",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "Trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "Dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cầm tay",
+        "bó các kiện",
+        "đóng nắp đồ hộp",
+        "trung tâm gia công",
+        "máy kết cấu nguyên khối",
+        "gia công chuyển dịch đa vị trí",
+        "dụng cụ thao tác bằng tay",
+        "thiết bị kiểm tra"
+      ],
+      "nguon": "nhom8463.nhom",
+      "trich": "Nhóm này không bao gồm: (a) Dụng cụ cầm tay (nhóm 82.05). (b) Máy bó dùng để bó các kiện lại với nhau, máy đóng nắp đồ hộp hoặc đồ chứa khác (nhóm 84.22). (c) Trung tâm gia công, máy kết cấu nguyên khối (một vị trí gia công) và máy gia công chuyển dịch đa vị trí, để gia công kim loại (nhóm 84.57). (d) Dụng cụ thao tác bằng tay hoạt động bằng khí nén, thủy lực hoặc gắn động cơ dùng hoặc không dùng điện (nhóm 84.67). (e) Máy móc và các thiết bị kiểm tra (nhóm 90.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "846390",
+      "thuTu": 4,
+      "dieuKien": "không phải: bộ phận; phụ tùng",
       "fact": "tenLoai",
       "op": "TEN_LOAI",
       "value": [
@@ -615,13 +817,13 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 36,
-    "dat": 36,
+    "tong": 43,
+    "dat": 43,
     "loai": 0,
     "nguonBiCat": [],
     "tieuChi6": {
       "khuon": "g6@1",
-      "soMuc": 9,
+      "soMuc": 16,
       "soPhanNhom": 4,
       "cong": "scripts/kiem-tieu-chi-6.mjs"
     }
