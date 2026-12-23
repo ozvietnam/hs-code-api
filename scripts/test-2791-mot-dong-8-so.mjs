@@ -216,6 +216,23 @@ console.log('2b. Kiểm cauHoiTuDieuKien');
     ['Dung tích 500 ml', '', ['Dung tích là bao nhiêu?'], null],
     ['Công suất động cơ không quá 37,5 W', '', ['Công suất của động cơ là bao nhiêu W?'], null],
     ['Thuộc phân nhóm 8543-70', '', [], null],
+    // Vòng 4 (mac-agy): số nhóm viết kiểu khác, tên nhóm còn số, "8543-70" giữa câu, cụm "có", "dùng cho" trúng phụ tùng.
+    ['Phân nhóm 8501.10: công suất động cơ không quá 37,5 W', '', [], 'công suất động cơ không quá 37,5 W'],
+    ['Công suất đầu ra trên 750W (phân nhóm 8501.31)', '', [], 'Công suất đầu ra trên 750W'],
+    ['Hàng là sản phẩm thuộc mã 3926.90.99, chất liệu silicon', '', [], 'Hàng là sản phẩm, chất liệu silicon'],
+    ['Dùng cho máy thuộc nhóm 84.66', '', [], 'Dùng cho bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy'],
+    ['Dùng cho máy thuộc nhóm 87.06', '', [], 'Dùng cho khung gầm đã lắp động cơ, dùng cho xe có động cơ'],
+    ['Dùng cho máy thuộc nhóm 09.05', '', [], 'Dùng cho vani'],
+    ['Thuộc phân nhóm 8543-70 dùng cho công nghiệp', '', [], 'dùng cho công nghiệp'],
+    ['Hàng thuộc phân nhóm 8543-70 có màn hình cảm ứng', '', [], 'Hàng có màn hình cảm ứng'],
+    ['Hàng có động cơ', 'Phụ tùng động cơ', [], GIU],
+    ['Hàng có động cơ', 'Phụ tùng xe có động cơ', [], GIU],
+    ['Có màn hình', 'Miếng dán bảo vệ màn hình', [], GIU],
+    ['Hàng thấm nước', 'Áo mưa chống thấm nước', [], GIU],
+    ['Dùng cho ô tô', 'Loại dùng cho xe máy hoặc dùng cho ô tô', [], GIU],
+    ['Dùng cho ô tô', 'Tấm lót sàn dùng cho ô tô', [], null],
+    ['Hàng dùng để kẹp giữ giấy tờ văn phòng', 'Kẹp giấy; kẹp giữ giấy tờ văn phòng', [], null],
+    ['Dùng để cắt kim loại', 'Dầu làm mát khi cắt kim loại', [], GIU],
     ['Dùng cho máy thuộc nhóm 84.29 - 84.30', '', [], 'Dùng cho máy ủi đất lưỡi thẳng, máy ủi đất lưỡi nghiêng, máy san đất, máy cạp đất, máy xúc, máy đào… hoặc các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công…'],
     ['Dùng cho xe thuộc nhóm 87.02 hoặc 87.03 hay 87.04', '', [], 'Dùng cho xe có động cơ chở 10 người trở lên hoặc ô tô và các loại xe khác có động cơ được thiết kế chủ yếu để chở người hoặc xe có động cơ dùng để chở hàng'],
     ['Là phụ tùng của máy thuộc nhóm 84.29', '', [], 'Là phụ tùng của máy ủi đất lưỡi thẳng, máy ủi đất lưỡi nghiêng, máy san đất, máy cạp đất, máy xúc, máy đào…'],
@@ -233,6 +250,10 @@ console.log('2b. Kiểm cauHoiTuDieuKien');
     const kq = cauHoiTuDieuKien(dk, khach, daHoi);
     check(`cauHoiTuDieuKien: "${dk.slice(0, 60)}" → ${mong === null ? 'không hỏi' : mong === GIU ? 'vẫn hỏi' : 'hỏi, bỏ số nhóm'}`, kq === (mong === GIU ? dk : mong), kq);
   }
+  // Chương 98 là mục ưu đãi riêng của Việt Nam, không phải nhóm hàng, nên cây không có tên.
+  const bon = [...new Set(Object.keys(require('../data/tax.json')).map((h) => h.slice(0, 4)))].filter((h) => /^\d{4}$/.test(h) && !h.startsWith('98'));
+  const lo = bon.filter((h) => /\d{2}\.\d{2}|\d{4}|máy đó(?!\p{L})|chú giải/iu.test(cauHoiTuDieuKien(`Dùng cho máy thuộc nhóm ${h.slice(0, 2)}.${h.slice(2)}`, '', []) || 'máy đó'));
+  check(`cauHoiTuDieuKien: ${bon.length} nhóm đều thay được bằng tên hàng, không lộ số`, bon.length > 1200 && lo.length === 0, JSON.stringify(lo.slice(0, 9)));
   for (const w of ['thuộc nhóm 84.29 hoặc ', 'nhóm 8429, ', 'phủ lớp ', 'không phủ lớp, ', '(nhóm 8501 ', 'máy thuộc nhóm 84.29 ', ' ']) {
     const t0 = Date.now(); cauHoiTuDieuKien(w.repeat(40000), w.repeat(40000), [w.repeat(40000)]);
     check(`cauHoiTuDieuKien: chuỗi lặp 40.000 lần "${w}" dưới 2 giây`, Date.now() - t0 < 2000);
