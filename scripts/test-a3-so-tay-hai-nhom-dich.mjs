@@ -70,6 +70,29 @@ check(
   JSON.stringify(d2Dich),
 );
 
+// Câu hỏi sớm lấy từ lõi làm sạch chung, không phải chữ thô của cổng: không số nhóm, không lời dặn cho mô hình ("Nếu có → nhóm …", "trích nguyên văn").
+const cauLoaiTru = (d) => (d?.questions || []).filter((q) => /^Hàng có phải là "/u.test(q.question));
+check(
+  'thuần: câu loại trừ gửi khách là câu có–không đã làm sạch (không số nhóm, không "Nếu có →", không "thuộc diện", không chữ nội bộ)',
+  cauLoaiTru(d2Dich).length === 2 && cauLoaiTru(d2Dich).every((q) => !/\d{2}\.\d{2}|Nếu có|thuộc diện|trích nguyên văn|Chú giải \d/u.test(q.question) && / không\?$/u.test(q.question)),
+  JSON.stringify(d2Dich?.questions),
+);
+// Bất biến d qua động cơ: sổ tay 38.08 loại trừ "Sơn chống hà cho vỏ tàu thuộc nhóm 32.08" và "… thuộc nhóm 32.09". Bỏ số thì hai câu trùng chữ,
+// khách không biết đang trả lời cho nhóm nào ⇒ hai câu phải khác nhau và mỗi câu còn nêu nhóm của mình.
+const ST_3808 = (nhom) => ({ ma: 'so-tay-loai-tru', nhom, chiTiet: `sổ tay nhóm 3808 loại trừ "Sơn chống hà cho vỏ tàu" sang nhóm ${nhom}` });
+const d3808 = hoiTheoGiaThuyetNhomDich(
+  { hypotheses: [{ chapter: '38', heading4: '3808', subheading6: '380899', confidence: 60 }, { chapter: '32', heading4: '3208', subheading6: '', confidence: 10 }, { chapter: '32', heading4: '3209', subheading6: '', confidence: 10 }], product: { nameVi: 'Sơn chống hà cho vỏ tàu' } },
+  { decision: 'HOI', hs: '380899', confidence: 55, reason: 'thiếu dữ kiện', questions: [] },
+  [ST_3808('3208'), ST_3808('3209')],
+  { productText: 'Sơn chống hà cho vỏ tàu', productName: 'Sơn chống hà cho vỏ tàu' },
+);
+check(
+  'thuần (3808 → {3208, 3209}): hai câu loại trừ khác đích không trùng chữ, mỗi câu nêu đúng nhóm của mình',
+  cauLoaiTru(d3808).some((q) => /32\.08/u.test(q.question) && !/32\.09/u.test(q.question)) && cauLoaiTru(d3808).some((q) => /32\.09/u.test(q.question) && !/32\.08/u.test(q.question))
+    && new Set(cauLoaiTru(d3808).map((q) => q.question)).size === cauLoaiTru(d3808).length,
+  JSON.stringify(d3808?.questions),
+);
+
 const d0850 = hoiTheoGiaThuyetNhomDich({ hypotheses: HYP_0850 }, EE_9031, [ST_9031('9032'), ST_9031('8536')]);
 check(
   'thuần (tái hiện log 08:50: R1 đứng đầu 903149, giả thuyết phụ ở 8541, sổ tay 90.31 rẽ "cảm biến quang" sang {9032, 8536}): trả HOI 903149 kèm câu hỏi cả 2 nhóm đích',

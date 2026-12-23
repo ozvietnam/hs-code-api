@@ -5,6 +5,7 @@
  * - Không khai phanBiet 8504↔8543 (không có đoạn trích đồng thời cả hai mã trong luật gốc)
  * - verifySoTay 8504 + 8543 sạch loai
  */
+import './test-isolate-data.mjs';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

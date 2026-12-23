@@ -2044,6 +2044,24 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const kq2 = await voi('on', () => H.apDung(ketQuaGia('420222', TUI2, {}, ['420221']), { rawAttrs: TUI2 }));
   check('khách đã chọn một lựa chọn của câu phân nhóm: không hỏi lại câu đó', !kq2.nextAction.questions.some((x) => x.loai === 'PHAN_NHOM_6'), kq2.nextAction.questions);
 
+  // Mất lịch sử lượt (máy khởi động lại, quá 30 phút): câu trả lời là TÊN DÒNG THẬT của biểu bắt đầu bằng "Loại khác, …" ("Loại khác, đông lạnh" của 02.06)
+  // vẫn đủ nghĩa nên không hỏi lại; nhãn "Loại khác" do máy sinh có ở nhiều câu nên chỉ tính khi biết chính câu này đã hỏi.
+  const hoiLai = async (h4, khoa, traLoi, lichSuLuot) => { const raw = { tenHang: `hàng thử | Bổ sung: ${traLoi}` }; const r = await voi('on', () => H.apDung(ketQuaGia(h4, raw), { rawAttrs: raw, lichSuLuot })); return r.nextAction.questions.some((x) => x.khoa === khoa); };
+  const cau0206 = H.cauPhanNhom6({ h4: '0206', top: '0206', ungVien6: [], text: '' }); const cau2008 = H.cauPhanNhom6({ h4: '2008', top: '2008', ungVien6: [], text: '' });
+  check('tên dòng thật "Loại khác, đông lạnh": mất lịch sử lượt cũng không hỏi lại; nhãn máy sinh "Loại khác, chưa nêu ở trên" thì hỏi lại, có lịch sử thì thôi',
+    cau0206.options.includes('Loại khác, đông lạnh') && cau2008.options.includes('Loại khác, chưa nêu ở trên')
+    && (await hoiLai('0206', cau0206.key, 'Loại khác, đông lạnh', [null])) === false && (await hoiLai('2008', cau2008.key, 'Loại khác, chưa nêu ở trên', [null])) === true
+    && (await hoiLai('2008', cau2008.key, 'Loại khác, chưa nêu ở trên', [{ questions: [{ khoa: cau2008.key, options: cau2008.options }] }])) === false, [cau0206.options, cau2008.options]);
+  // Câu trả lời khách chép từ lượt trước khi lựa chọn còn mang dấu chú thích của biểu ("Súp lơ (1) và súp lơ xanh"): vẫn nhận là đã trả lời.
+  const cau0704 = H.cauPhanNhom6({ h4: '0704', top: '0704', ungVien6: [], text: '' });
+  check('đáp án cũ còn dấu chú thích "(1)" của biểu vẫn được nhận, không hỏi lại', cau0704.options.includes('Súp lơ và súp lơ xanh') && (await hoiLai('0704', cau0704.key, 'Súp lơ (1) và súp lơ xanh', [null])) === false
+    && (await hoiLai('0704', cau0704.key, 'Súp lơ và súp lơ xanh', [null])) === false && (await hoiLai('0704', cau0704.key, 'rau cải khác chưa rõ loại', [null])) === true, cau0704.options);
+  // Câu cổng sổ tay đi qua cauDong8 mang đủ mã mà câu trả lời phân định (mã đang xét và nhóm, phân nhóm đích), không lẫn mẩu "0110" của "8501.10".
+  const congQuang = H.cauDong8({ h4: '9031', maXet: '903149', text: 'cảm biến quang e3sct11, điện áp 26v, nhận biết vật', ghiPn6: [] }).filter((x) => x.loai === 'CONG_SO_TAY');
+  const congDongCo = H.cauDong8({ h4: '8501', maXet: '85014019', text: 'Động cơ xoay chiều một pha 20 W', ghiPn6: [] }).filter((x) => x.loai === 'CONG_SO_TAY');
+  check('câu cổng qua cauDong8: đủ mã đích ở ungVienPhanBiet, câu không nêu số nhóm', JSON.stringify(congQuang.map((x) => x.ungVienPhanBiet)) === JSON.stringify([['903149', '9032'], ['903149', '8536']]) && congQuang.every((x) => !/\d{2}\.\d{2}/.test(x.questionVi))
+    && JSON.stringify(congDongCo.map((x) => x.ungVienPhanBiet)) === JSON.stringify([['85014019', '850110', '850140']]), [congQuang, congDongCo].map((ds) => ds.map((x) => [x.questionVi, x.ungVienPhanBiet])));
+
   // Khách chọn "Loại khác" ở câu chọn dòng: biết chắc câu đã hỏi thì chốt dòng Loại khác, không biết thì không đoán.
   const tl = (lichSuLuot) => docTraLoiBoSung({ tenHang: `bo mạch | Bổ sung: ${NHAN_CON_LAI}`, top6: '853400', lichSuLuot });
   const co = tl([{ questions: [{ khoa: 'chon_dong_853400', options: H.cauChonDong('853400').options }] }]);

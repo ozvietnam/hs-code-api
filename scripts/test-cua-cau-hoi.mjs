@@ -24,6 +24,14 @@ kiem('chữ "thành phần vi sinh" không bị nhận nhầm là câu gọi t�
 kiem('câu về số đo không bị nhận nhầm', C.phanLoaiCau('Chiều rộng của hàng là bao nhiêu mm?') === 'DU_KIEN');
 kiem('đầu vào rỗng hoặc không phải chuỗi không ném lỗi', C.phanLoaiCau(null) === 'DU_KIEN' && C.phanLoaiCau(undefined) === 'DU_KIEN' && C.phanLoaiCau(12) === 'DU_KIEN');
 
+// Đầu đọc sổ tay đưa cho phễu chữ GỐC của sổ tay (#3229): câu hỏi gửi khách đã bỏ số nhóm, nhưng phễu vẫn phải thấy câu dẫn số nhóm,
+// chú giải để lọc như trước. Sổ tay 38.08 hỏi "… sơn chống hà thuộc nhóm 32.08?".
+{
+  const ds = C.dauDocSoTay({ ungVien: ['3808', '3208'], moTa: '' }).cau;
+  kiem('đầu đọc sổ tay giữ chữ gốc cho phễu: câu dẫn số nhóm vẫn là câu tham chiếu', ds.length > 0 && ds.some((q) => /thuộc nhóm 32\.08/u.test(q.noiDung)) && ds.every((q) => !q.noiDung.includes('‘'))
+    && ds.filter((q) => /32\.08/u.test(q.noiDung)).every((q) => C.phanLoaiCau(q.noiDung) === 'THAM_CHIEU'), JSON.stringify(ds.map((q) => q.noiDung)));
+}
+
 // ── Tách được ứng viên ──
 kiem('câu hai nhánh giữ hai mã khác nhau thì tách được', C.cauTachDuoc(cau(), UV));
 kiem('mọi lựa chọn giữ cùng một tập thì không tách được', !C.cauTachDuoc(cau({ luaChon: [{ value: 'CO', giu: ['0401', '0403'] }, { value: 'KHONG', giu: ['0401', '0403'] }] }), UV));
