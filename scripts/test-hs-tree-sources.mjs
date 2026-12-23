@@ -22,7 +22,7 @@ const s = S.sourcesOf('85042119');
 check('lá 85042119: có chú giải chương + chú giải nhóm (NGUYEN_VAN)', s.nguon.chuGiaiChuong?.nhan === 'NGUYEN_VAN' && s.nguon.chuGiaiNhom?.co === true && s.nguon.chuGiaiNhom.nhan === 'NGUYEN_VAN');
 check('lá 85042119: SEN đếm được, nhãn NGUYEN_VAN', s.nguon.sen?.co >= 1 && s.nguon.sen.nhan === 'NGUYEN_VAN', JSON.stringify(s.nguon.sen));
 check('lá 85042119: sổ tay nhóm 8504 có, dong8 có mã này (DA_KIEM)', s.nguon.soTay?.co === true && s.nguon.soTay.dong8 === true && s.nguon.soTay.nhan === 'DA_KIEM', JSON.stringify(s.nguon.soTay));
-check('lá 85042119: explanatory-notes / tax-enriched gắn nhãn AI_CHUA_KIEM', s.nguon.explanatoryNotes?.nhan === 'AI_CHUA_KIEM' && s.nguon.chinhSach?.nhan === 'AI_CHUA_KIEM');
+check('lá 85042119: tax-enriched gắn nhãn AI_CHUA_KIEM, không còn trả explanatory-notes (#3228)', !('explanatoryNotes' in s.nguon) && !('legalNotesEnriched' in s.nguon) && s.nguon.chinhSach?.nhan === 'AI_CHUA_KIEM');
 check('lá 85042119: chỉ mục anh em cũ lệch cây (bằng chứng lỗi cũ)', s.nguon.loaiKhacIndex?.anhEmLechCay === true, JSON.stringify(s.nguon.loaiKhacIndex));
 
 const s6 = S.sourcesOf('100111');

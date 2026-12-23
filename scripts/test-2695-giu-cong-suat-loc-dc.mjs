@@ -58,6 +58,7 @@ const tv = require(path.join(GOC, 'lib', 'tu-vung.js'));
 const df = require(path.join(GOC, 'lib', 'declaration-fields.js'));
 const dv = require(path.join(GOC, 'lib', 'declaration-validator.js'));
 const hoi = require(path.join(GOC, 'lib', 'hoi-theo-so-tay.js'));
+const { batTachTruongKhaiHoi } = require(path.join(GOC, 'lib', 'compliance-data.js'));
 const { cauHoiSoTay } = require(path.join(GOC, 'lib', 'so-tay-cau-hoi.js'));
 const { buildEcus } = require(path.join(GOC, 'lib', 'describe-ecus.js'));
 const { cumKyThuatBiRoi } = require(path.join(GOC, 'lib', 'thong-so-khach.js'));
@@ -130,11 +131,21 @@ withFlag('1', () => {
   });
   const qKeys = hAfter.nextAction.questions.map((q) => q.khoa);
   check('2g. Khi BẬT: 0 câu loaiDongDien, 0 câu power, 0 câu phaseCount', !qKeys.includes('loaiDongDien') && !qKeys.includes('power') && !qKeys.includes('phaseCount'), qKeys);
-  check('2h. Khi BẬT: có đủ cả câu kieuDongCoDien và câu công dụng phân dòng 84.15..85.16 trước rpm',
-    qKeys[0] === 'kieuDongCoDien'
-    && qKeys.some((k) => k.startsWith('cong_dung_'))
-    && qKeys.indexOf(qKeys.find((k) => k.startsWith('cong_dung_'))) < qKeys.indexOf('rpm'),
-    qKeys);
+  if (batTachTruongKhaiHoi()) {
+    const tkRpm = (hAfter.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'rpm');
+    check('2h. Khi BẬT (tach-truong-khai ON): có đủ kieuDongCoDien và công dụng phân dòng 84.15..85.16, tách rpm sang truongKhaiThieu',
+      qKeys[0] === 'kieuDongCoDien'
+      && qKeys.some((k) => k.startsWith('cong_dung_'))
+      && !qKeys.includes('rpm')
+      && tkRpm,
+      { qKeys, truongKhaiThieu: hAfter.hoiTheoSoTay?.truongKhaiThieu });
+  } else {
+    check('2h. Khi BẬT: có đủ cả câu kieuDongCoDien và câu công dụng phân dòng 84.15..85.16 trước rpm',
+      qKeys[0] === 'kieuDongCoDien'
+      && qKeys.some((k) => k.startsWith('cong_dung_'))
+      && qKeys.indexOf(qKeys.find((k) => k.startsWith('cong_dung_'))) < qKeys.indexOf('rpm'),
+      qKeys);
+  }
 
   const ecusOut = buildEcus('85011049', ATTRS_DROPPED_SIM);
   check('2i. Khi BẬT: mô tả ECUS cho 85011049 giữ lại "2.2w" và không đòi power/phaseCount', /2\.2\s*w/i.test(ecusOut.description) && !ecusOut.missing.includes('power') && !ecusOut.missing.includes('phaseCount'), ecusOut);
@@ -280,16 +291,31 @@ check('6b. classifyLoop (ON): giữ 2.2W -> missingStructured không còn power 
   !onMissingKeys.includes('power') && !onMissingKeys.includes('phaseCount'),
   onMissingKeys,
 );
-check('6c. classifyLoop (ON): câu hỏi trả ra không còn loaiDongDien, power hay phaseCount và ưu tiên trục 8 số trước rpm',
-  kqOn.status === 'NEED_FACTS'
-  && !onQuestionKeys.includes('loaiDongDien')
-  && !onQuestionKeys.includes('power')
-  && !onQuestionKeys.includes('phaseCount')
-  && onQuestionKeys[0] === 'kieuDongCoDien'
-  && onQuestionKeys.some((k) => k.startsWith('cong_dung_'))
-  && onQuestionKeys.indexOf(onQuestionKeys.find((k) => k.startsWith('cong_dung_'))) < onQuestionKeys.indexOf('rpm'),
-  { status: kqOn.status, onQuestionKeys },
-);
+if (batTachTruongKhaiHoi()) {
+  const tkRpmOn = (kqOn.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'rpm');
+  check('6c. classifyLoop (ON, tach-truong-khai ON): không còn loaiDongDien/power/phaseCount, ưu tiên trục 8 số và tách rpm sang truongKhaiThieu',
+    kqOn.status === 'NEED_FACTS'
+    && !onQuestionKeys.includes('loaiDongDien')
+    && !onQuestionKeys.includes('power')
+    && !onQuestionKeys.includes('phaseCount')
+    && onQuestionKeys[0] === 'kieuDongCoDien'
+    && onQuestionKeys.some((k) => k.startsWith('cong_dung_'))
+    && !onQuestionKeys.includes('rpm')
+    && tkRpmOn,
+    { status: kqOn.status, onQuestionKeys, truongKhaiThieu: kqOn.hoiTheoSoTay?.truongKhaiThieu },
+  );
+} else {
+  check('6c. classifyLoop (ON): câu hỏi trả ra không còn loaiDongDien, power hay phaseCount và ưu tiên trục 8 số trước rpm',
+    kqOn.status === 'NEED_FACTS'
+    && !onQuestionKeys.includes('loaiDongDien')
+    && !onQuestionKeys.includes('power')
+    && !onQuestionKeys.includes('phaseCount')
+    && onQuestionKeys[0] === 'kieuDongCoDien'
+    && onQuestionKeys.some((k) => k.startsWith('cong_dung_'))
+    && onQuestionKeys.indexOf(onQuestionKeys.find((k) => k.startsWith('cong_dung_'))) < onQuestionKeys.indexOf('rpm'),
+    { status: kqOn.status, onQuestionKeys },
+  );
+}
 
 // ── 7. Vân tay 53 khoá tu-vung@1 (cả TẮT và BẬT) & kiểm ReDoS loaiDongDien ───
 const tuVungVang = JSON.parse(fs.readFileSync(path.join(GOC, TEP_VANG), 'utf8'));

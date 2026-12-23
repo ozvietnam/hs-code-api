@@ -27,6 +27,7 @@ for (const k of Object.keys(process.env)) if (/^(ZAI|Z_AI|GLM)_/i.test(k)) delet
 // ── LLM stub (mọi đường gọi qua lib/llm-tier) ─────────────────────────────────────────────────────────────────
 const { isPrivate } = require('../lib/llm-privacy');
 const llmTier = require('../lib/llm-tier');
+const { boNoiBo } = require('../lib/dau-ra-khach'); // khách không nhận llmModel, ms (#3233 d2)
 const goiLlm = [];
 let treViet = 0; let treDoc = 0;
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -171,7 +172,7 @@ check('/api/ho-so: LLM đọc dữ kiện được gọi và LUÔN trong withPri
 const MOI = { loaiToKhai: 'NHAP', manufacturer: 'Công ty Phích ABC', dimensions: '80x80x250 mm', packaging: '1 cái/hộp', hoSoId: '11111111-1111-4111-8111-111111111111', duKien: [{ fact: 'kichThuoc', giaTri: [80, 80, 250], nguon: 'KHACH' }] };
 process.env.HS_HO_SO = 'off';
 check('off: describe (token) bằng sâu ảnh chụp', bangSau(boMs((await goi(BODY_PHICH, { token: 'test-token' }))._j), anh.phichToken));
-check('off: describe (công khai) bằng sâu ảnh chụp', bangSau(boMs((await goi(BODY_PHICH))._j), anh.phichCongKhai));
+check('off: describe (công khai) bằng sâu ảnh chụp đã bỏ số đo nội bộ', bangSau(boMs((await goi(BODY_PHICH))._j), boNoiBo(anh.phichCongKhai)));
 check('off: trường mới bị bỏ qua êm (bằng sâu ảnh chụp)', bangSau(boMs((await goi({ ...BODY_PHICH, ...MOI }, { token: 'test-token' }))._j), anh.phichToken));
 check('off: loaiToKhai lạ không làm lỗi (bằng sâu ảnh chụp)', bangSau(boMs((await goi({ ...BODY_PHICH, loaiToKhai: 'zzz' }, { token: 'test-token' }))._j), anh.phichToken));
 
@@ -197,7 +198,7 @@ check('on + mã ngoài lát 1: bằng sâu ảnh chụp', bangSau(boMs((await go
 const rOn = await goi({ ...BODY_PHICH, ...MOI });
 const j = rOn._j || {};
 check('on: 200', rOn._s === 200, rOn._s);
-for (const k of Object.keys(anh.phichCongKhai)) check(`on: giữ trường cũ "${k}"`, k in j);
+for (const k of Object.keys(boNoiBo(anh.phichCongKhai))) check(`on: giữ trường cũ "${k}"`, k in j);
 check('on: compliance{score, level, warnings[]}', typeof j.compliance?.score === 'number' && typeof j.compliance?.level === 'string' && Array.isArray(j.compliance?.warnings));
 for (const k of ['moTaEcus', 'moTaDayDu', 'khaiTiepHys', 'ghiChu', 'bangGiaiTrinh', 'taiLieuKyThuatNenKem', 'hoSo']) check(`on: thêm "${k}"`, k in j);
 check('on: moTaEcus ≤ 200, không rỗng', typeof j.moTaEcus === 'string' && j.moTaEcus.length > 0 && j.moTaEcus.length <= 200, j.moTaEcus);

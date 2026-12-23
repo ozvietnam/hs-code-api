@@ -80,7 +80,6 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `missing[]`, `missingStructured[]` | Câu chữ thiếu dữ kiện, ô tờ khai thiếu | Bổ trợ cho `nextAction.questions`, không thay |
 | `ecus` | Mô tả khai ECUS cho mã 8 số đầu (không có khi `duKien` hay bị chặn) | Có `ecus` **không** có nghĩa là đã chốt |
 | `degraded`, `crossCheck.secondDegraded` | Lượt chạy thiếu AI (chỉ đường động cơ cũ) | Không bao giờ là mã chắc |
-| `engine.provider`, `engine.providers[]` | Nhà cung cấp AI của vòng cuối | Rơi khỏi `gemini` (minimax, deepseek, openrouter `:free`, gemini-free) thì đây là mô hình dự phòng. Hiện chưa có cờ riêng, chỉ có tên nhà cung cấp |
 | `engine.error`, `llmError` | Động cơ không chạy xong | Đi với RETRY / không có mã |
 
 ## 5. Trường do lớp vỏ `api/classify.js` gắn (không phải của động cơ)
@@ -91,7 +90,10 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `khoDapAn: true` | Trả từ kho đáp án đã duyệt (`HS_KHO_DAP_AN=on`, máy thật đang tắt) | — |
 | `engineVersion` | Mọi phản hồi có `results[]` | `dc:<commit>;dl:<dữ liệu>;st:<sổ tay>;rg:<ranh giới>`. Máy thật hiện ra `dc:khong-ro` vì container không có `SOURCE_COMMIT`. Lượt `cached` được gắn phiên bản **của lúc trả**, không phải của lúc tính |
 | `onDinh`, `onDinhCanCu` | Mọi phản hồi có `results[]` | `true` chỉ vì lấy từ đệm/kho, **không** có nghĩa là mã đúng hay đã chốt |
-| `attrs`, `usage`, `ms`, `phases` | Mọi lượt 200 | `usage` không bao giờ tới khách (Cổng bỏ) |
+| `attrs` | Mọi lượt 200 | Dữ kiện động cơ đã dùng |
+| `usage` | Khoá dịch vụ | Để tính phí và ghi mô hình đã chạy (`usage[].provider`, `usage[].model`). Không bao giờ tới khách (Cổng bỏ) |
+
+Số đo nội bộ (`ms`, `phases`, `llmModel`, `promptVersion`, `dossier.decisionLlmGoc`, `dossier.embedPool`, khối `engine` trừ `engine.error` khi động cơ hỏng, lời báo lỗi của nhà cung cấp AI) **không** gửi cho Cổng OZ và lượt công khai; chỉ khoá quản trị và khoá nội bộ (`HS_INTERNAL_CALLERS`) nhận, để đo. Đường dẫn tệp trong căn cứ được đổi thành tên nguồn. Phần chép lại cũng không gửi: `queryUnderstanding`, `explanatoryNote` (chữ AI chưa kiểm), `soTay.viTri`, và `verify`, `unknowns`, `conditions` trong `dossier` (đọc ở `results[]` và `missing[]`). `dossier.hypotheses`, `dossier.alternatives` vẫn gửi: ERP dựng khung "Căn cứ từng bước 4, 6, 8 số" từ đó. Khi chưa có mã (`NEED_FACTS`, `NO_CANDIDATES`, `NEEDS_EXPERT`), `canCuPhapLy` chỉ còn trạng thái, văn bản và lưu ý (không `cacBuoc`, `dieuKhoan`). Một chỗ làm việc này cho cả bốn cổng gọi AI: `lib/dau-ra-khach.js`; bài kiểm `scripts/test-dau-ra-khach.mjs` đỏ khi có cổng nào rò lại.
 
 ### 5.1. Khối `ghepChuoi` (chỉ có khi cờ `HS_GHEP_CHUOI` bật và lượt gọi thuộc kênh chữ tự do của Cổng)
 
@@ -109,6 +111,16 @@ Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Khi bộ ghép 
 | `ghepChuoi.soLuotDaDung`, `loi?` | số lần khách đã bổ sung; lỗi của đầu nối nếu có |
 
 Khối này **chỉ để giải thích và đo**. Nó không phải mã đã chốt và không đổi quy tắc "mã chắc" ở mục 1: bên nhận vẫn chỉ coi là chốt khi `status` là `RESOLVED_BY_TABLE`.
+
+### 5.2. Tách trường khai TT 39 khỏi câu hỏi chặn mã & vết tự trả lời dòng 8 số (#3221)
+
+Không thêm `status`, `nextAction.type` hay `reasonCode` mới. Toàn bộ 3 cơ chế được gộp dưới một công tắc chế độ mặc định tắt `HS_CHE_DO_GIAM_HOI_THUA` (`on` bật cả 3; hoặc bật bậc thang từng phần ngăn bởi dấu phẩy):
+
+| Chế độ (`HS_CHE_DO_GIAM_HOI_THUA`) | Trường / hành vi | Bên nhận đọc thế nào |
+|---|---|---|
+| `loc-unknowns` | Lọc tất định `r1.verify.unknowns` trước `earlyExitHoi` khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI. | Không đổi cấu trúc JSON phản hồi. |
+| `tach-truong-khai` | Câu `TRUONG_KHAI` (`canCu: 'truong-khai-nhom'`, `batBuoc: false`) không đi vào `nextAction.questions[]` và không giữ `status: 'NEED_FACTS'`; vẫn giữ trong `missingStructured[]` và ghi bản tóm tắt ở `hoiTheoSoTay.truongKhaiThieu[]`. Khuôn bộ phận máy đã có sẵn ở tầng dữ liệu `data/heading-declaration-fields.json` (`#3261`). Khi `0` câu phân loại và `0` câu LLM chưa giải còn lại, `lib/engine-loop.js` kiểm đủ 6 cổng an toàn (`taxData` và `!coChan`, `soTay.outcome`, `!tienLeChacChanKhac`, `!biCamTrade`, `checkPolarity` và `checkSubheading`, `!kiemTruocChot`) rồi mới nâng lên `status: 'REVIEW'`, `nextAction.type: 'USER_CONFIRM'`, `missing: []`. | Vẫn coi `REVIEW` là `DE_XUAT` (mục 1), không coi là `MA_DA_CHOT`; đọc `missingStructured[]` / `hoiTheoSoTay.truongKhaiThieu[]` khi soạn tờ khai ECUS. |
+| `tu-tra-loi-dong8` | Khi máy tự trả lời câu `DONG_8` từ trích nguyên văn hồ sơ gốc đối chiếu điều kiện dòng biểu thuế và các nhánh máy cùng nhóm, lưu vết ở `soTay.chotDong.cauTuTraLoi[]` và `hoiTheoSoTay.cauTuTraLoi[]`: `{ khoa, dong, traLoi: 'Có' | 'Không', bangChung, nguon, trich }` (dòng 8 số dùng khoá `laDong:<ma>`, nút 7 số dùng `la_<ma>`). | Hiển thị kiểm toán căn cứ đã tự trả lời; không suy từ `tacDongThue.chenh = 0`. |
 
 ## 6. Bên tiêu thụ hiện đọc thế nào (06/12/2026)
 

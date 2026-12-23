@@ -5,6 +5,7 @@ const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { withEvalHoldout, wantsEvalHoldout } = require('../lib/holdout');
 const { setCors, handleOptions } = require('../lib/cors');
 const { suggestCore, FALLBACK_PROMPT } = require('../lib/suggest-core');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { getCandidateEvidence } = require('../lib/suggest-candidates');
 const { callLLMJson } = require('../lib/llm-tier');
 const { buildEvidenceTrace } = require('../lib/suggest-evidence');
@@ -18,8 +19,7 @@ const { removeDiacritics } = require('../lib/search-utils');
 const { searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { applyHistoricalSignals } = require('../lib/suggest-confidence');
 const { appendSuggestLog } = require('../lib/ml-log');
-// B4: shared knowledge layer — cùng conflicts/explanatory-notes với /api/classify
-const { getNoteSummaryForHs } = require('../lib/explanatory-notes-index');
+// B4: shared knowledge layer — cùng conflicts với /api/classify
 const { getProducts, getGeneratedProducts, isLoaiKhac } = require('../lib/loai-khac-products');
 const { captureError } = require('../lib/error-monitor');
 // Nguồn chân lý duy nhất cho trích dẫn GIR — mọi nhãn phải có căn cứ + bằng chứng.
@@ -67,6 +67,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthOrPublicLlm(req, res)) return;
+  locDauRaKhach(req, res);
   // Khoá dịch vụ (Cổng OZ, ERP) = dữ liệu khách (#237 J1): mọi lượt LLM bên trong không qua tầng miễn phí.
   const run = wantsEvalHoldout(req) ? (fn) => withEvalHoldout(fn) : (fn) => fn(); // bench chống rò: bỏ tập giữ riêng
   // OZV-754: thông tin hàng (tên hàng, mô tả, thông số) không còn riêng tư khi QT bật HS_KHACH_MO_CHUOI_AI — đủ chuỗi dự phòng.
@@ -263,7 +264,7 @@ async function handleBatch(req, res, body, started) {
       return ganHoiDapPhanVai(result, { kenh: 'suggest' });
     } catch (err) {
       captureError(err, { endpoint: 'suggest/batch', itemId: item.id, description: item.description.slice(0, 80) });
-      return { id: item.id, error: err.message, suggestions: [], ms: Date.now() - itemStart };
+      return { id: item.id, error: 'SUGGEST_FAILED', suggestions: [], ms: Date.now() - itemStart }; // lời lỗi thô đã ghi ở captureError
     }
   }));
 

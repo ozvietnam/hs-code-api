@@ -136,7 +136,6 @@ Tax/search responses use camelCase fields expected by `erp-xnk` client:
 - `data/search.json` — search index
 - `data/notes.json` — chapter notes
 - `data/tax-enriched.json` — optional Gemini-enriched policy structure (see below)
-- `data/explanatory-notes.json` — Level 2 explanatory notes by HS (from legacy import)
 - `data/precedents.json` — TB-TCHQ precedents by HS: 4.908 records / 1.250 code keys (1.099 codes in current tariff) (legacy import + `data/community/tb-tchq/` merged via `npm run data:merge-community`; audit with `node scripts/audit-community-precedents.mjs`)
 - `data/conflicts.json` — Level 5 conflict/risk hints by HS (from legacy import)
 - `data/feedback.jsonl` — feedback events (append-only; runs on Oz's own `server.js`, Postgres optional)
@@ -204,7 +203,7 @@ GEMINI_API_KEY=... npm run data:enrich-policies -- --batch=5 --concurrency=2
 npm run data:merge-legacy
 ```
 
-When `tax-enriched.json` contains entries keyed by HS, `/api/tax` returns those `warnings` with `enrichmentSource: "gemini"`. Until then the API uses heuristic regex (`enrichmentSource: "heuristic"`).
+When `tax-enriched.json` contains entries keyed by HS, `/api/tax` returns those `warnings` with `enrichmentSource: "ai"` (or `"manual"` once a person has verified the row). Until then the API uses heuristic regex (`enrichmentSource: "heuristic"`).
 
 ## Giấy phép
 

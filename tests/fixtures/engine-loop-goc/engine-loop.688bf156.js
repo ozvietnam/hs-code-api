@@ -42,7 +42,7 @@ const ozSearch = require('../../../lib/oz-precedent-search.js'); // gọi qua mo
 const { searchPrecedents, countIndependentSources } = require('../../../lib/precedent-search.js');
 const { doGiongTenHang } = require('../../../lib/giong-ten-hang.js');
 const { buildEcus } = require('../../../lib/describe-ecus.js');
-const { getNoteSummaryForHs } = require('../../../lib/explanatory-notes-index.js');
+const getNoteSummaryForHs = () => null; // #3228: kho explanatory-notes đã xoá, trường này không còn trong phản hồi
 const { determineGir } = require('../../../lib/gir.js');
 const { canCuPhapLy } = require('../../../lib/legal-basis.js');
 const soTayRuntime = require('../../../lib/so-tay-runtime.js');

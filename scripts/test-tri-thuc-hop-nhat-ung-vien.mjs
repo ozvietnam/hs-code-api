@@ -268,7 +268,7 @@ check(
 check(
   'hoi quy thu tu laDichLoaiTruTu cua 3606 (ca 2) va 3926 (ca 17) khong doi va khong trung',
   Boolean(muc3606Ca2)
-    && JSON.stringify(muc3606Ca2.laDichLoaiTruTu) === JSON.stringify(['7604', '8208', '7309', '7611', '7308', '7311'])
+    && JSON.stringify(muc3606Ca2.laDichLoaiTruTu) === JSON.stringify(['7604', '7611', '7309', '7308'])
     && JSON.stringify(muc3926Ca17?.laDichLoaiTruTu) === JSON.stringify(['3304', '4201', '3921']),
   JSON.stringify({ ca2_3606: muc3606Ca2?.laDichLoaiTruTu, ca17_3926: muc3926Ca17?.laDichLoaiTruTu }),
 );
