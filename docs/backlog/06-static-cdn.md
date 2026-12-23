@@ -50,7 +50,7 @@ lại mua đúng rủi ro mất kết nối.
 
 ### Cố ý KHÔNG xuất
 
-`products` — corpus 11.072 tên sản phẩm Shopee/Taobao. Quyền phát hành chưa rà
+`products` — 968 tên hàng thật từ tờ khai. Quyền phát hành chưa rà
 (**L-4, P0**). Đưa lên CDN là phát tán rộng, không thu hồi được. Rà xong quyền
 rồi mới xuất; ghi rõ trong `index.json` mục `omitted`.
 

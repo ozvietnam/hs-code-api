@@ -111,63 +111,3501 @@
   "phanBiet": [],
   "tieuChi6": [
     {
-      "nguon": "wco.847410",
-      "trich": "847410 Machines; for sorting, screening, separating or washing earth, stone, ores or other mineral substances",
       "hs6": "847410",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "sorting, screening, separating or washing machines",
+      "thuTu": 1,
+      "dieuKien": "Máy phân loại, sàng lọc, phân tách hoặc rửa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy phân loại",
+        "sàng lọc",
+        "phân tách",
+        "rửa"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy phân loại",
+        "sàng lọc",
+        "phân tách"
+      ],
+      "nguon": "tieuDe.847410",
+      "trich": "847410 Máy phân loại, sàng lọc, phân tách hoặc rửa",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "wco.847420",
-      "trich": "847420 Machines; for crushing or grinding earth, stone, ores or other mineral substances",
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847410",
+      "thuTu": 1,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847420",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "crushing or grinding machines",
+      "thuTu": 2,
+      "dieuKien": "Máy nghiền; xay",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy nghiền",
+        "xay"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy nghiền"
+      ],
+      "nguon": "tieuDe.847420",
+      "trich": "847420 Máy nghiền hoặc xay",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
       "nguon": "nhom8474.nhom",
-      "trich": "(1) Máy trộn bê tông hoặc vữa.",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847420",
+      "thuTu": 2,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847431",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "máy trộn bê tông hoặc vữa",
+      "thuTu": 3,
+      "dieuKien": "Máy trộn; nhào",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn",
+        "nhào"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy trộn"
+      ],
+      "nguon": "tieuDe.84743",
+      "trich": "84743 Máy trộn hoặc nhào",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "Máy trộn bê tông; nhào vữa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn bê tông",
+        "nhào vữa"
+      ],
+      "donVi": null,
+      "tuKhoa": [
+        "máy trộn bê tông",
+        "nhào vữa"
+      ],
+      "nguon": "tieuDe.847431",
+      "trich": "847431 Máy trộn bê tông hoặc nhào vữa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy trộn những chất khoáng với nhựa đường",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "nhựa đường",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "nhựa đường",
+        "nhựa"
+      ],
       "nguon": "nhom8474.nhom",
-      "trich": "(2) Máy móc dùng để trộn những chất khoáng (đá, sỏi, đá vôi,v.v.. đã vỡ hoặc nghiền) với nhựa đường, để làm ra vật liệu trải mặt đường.",
+      "trich": "Máy móc dùng để trộn những chất khoáng (đá, sỏi, đá vôi,v.v.. đã vỡ hoặc nghiền) với nhựa đường, để làm ra vật liệu trải mặt đường",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847431",
+      "thuTu": 3,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847432",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "máy dùng để trộn những chất khoáng với nhựa đường, để làm ra vật liệu trải mặt đường",
+      "thuTu": 4,
+      "dieuKien": "Máy trộn; nhào",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn",
+        "nhào"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy trộn"
+      ],
+      "nguon": "tieuDe.84743",
+      "trich": "84743 Máy trộn hoặc nhào",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "wco.847439",
-      "trich": "847439 Machines; for mixing or kneading mineral substances, excluding concrete mixers and machines for mixing mineral substances with bitumen",
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "Máy trộn khoáng vật với bi-tum",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy trộn khoáng vật với bi-tum",
+      "donVi": null,
+      "tuKhoa": [
+        "khoáng vật với bi-tum",
+        "bi-tum"
+      ],
+      "kiemChung": [
+        {
+          "hoi": "Máy có trộn đá, sỏi, đá vôi đã vỡ hoặc nghiền với nhựa đường để làm ra vật liệu trải mặt đường không?",
+          "nguon": "nhom8474.nhom",
+          "trich": "Máy móc dùng để trộn những chất khoáng (đá, sỏi, đá vôi,v.v.. đã vỡ hoặc nghiền) với nhựa đường, để làm ra vật liệu trải mặt đường"
+        }
+      ],
+      "nguon": "tieuDe.847432",
+      "trich": "847432 Máy trộn khoáng vật với bi-tum",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847432",
+      "thuTu": 4,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
       "hs6": "847439",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "mixing or kneading mineral substances, excluding concrete mixers and machines for mixing mineral substances with bitumen",
+      "thuTu": 5,
+      "dieuKien": "Máy trộn; nhào",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "Máy trộn",
+        "nhào"
+      ],
       "donVi": null,
+      "tuKhoa": [
+        "máy trộn"
+      ],
+      "nguon": "tieuDe.84743",
+      "trich": "84743 Máy trộn hoặc nhào",
       "nguonLoai": "AI_DA_KIEM"
     },
     {
-      "nguon": "wco.847480",
-      "trich": "847480 Machines; for agglomerating, shaping or moulding solid mineral fuels, ceramic paste, unhardened cements, plastering materials in powder or paste form, machines for forming foundry moulds of sand",
-      "hs6": "847480",
-      "fact": "loai_may",
-      "op": "in",
-      "value": "agglomerating, shaping or moulding|forming foundry moulds of sand",
+      "hs6": "847439",
+      "thuTu": 5,
+      "phanConLai": true,
+      "nguon": "tieuDe.847439",
+      "trich": "847439 Loại khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
       "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847439",
+      "thuTu": 5,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "Bộ phận",
+      "fact": "laBoPhan",
+      "op": "CO",
+      "donVi": null,
+      "nguon": "tax.84749000",
+      "trich": "84749000 - Bộ phận",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847490",
+      "thuTu": 6,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "phanConLai": true,
+      "nguon": "tieuDe.847480",
+      "trich": "847480 Máy khác",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy phân loại hoặc sàng lọc mẩu gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy phân loại mẩu gỗ",
+        "máy sàng lọc mẩu gỗ",
+        "máy phân loại hoặc sàng lọc mẩu gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ … máy … phân loại … mẩu gỗ … máy … sàng lọc mẩu gỗ … máy … phân loại hoặc sàng lọc mẩu gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy xay bột gỗ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay bột gỗ",
+        "máy xay gỗ",
+        "máy nghiền gỗ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay bột gỗ … máy … xay … gỗ … máy … nghiền … gỗ",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy xay hoặc trộn hóa chất",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy xay hóa chất",
+        "máy trộn hóa chất",
+        "máy nghiền hóa chất"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … xay … hóa chất … máy … trộn hóa chất … máy … nghiền … hóa chất",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy xay hoặc trộn nguyên liệu màu hữu cơ",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "màu hữu cơ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "màu hữu cơ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nghiền xương",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền xương",
+        "máy xay xương"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền xương … máy … xay … xương",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nghiền ngà",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nghiền ngà",
+        "máy xay ngà"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc được thiết kế đặc biệt để thực hiện các hoạt động tương tự đối với các nguyên liệu phi khoáng (ví dụ, dùng để phân loại hoặc sàng lọc mẩu gỗ; để xay bột gỗ; để xay hoặc trộn hóa chất hoặc các nguyên liệu màu hữu cơ; dùng để nghiền xương, ngà, v.v.. để kết tụ hoặc tạo khuôn bột lie) … máy … nghiền … ngà … máy … xay … ngà",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy kết tụ hoặc tạo khuôn bột lie",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "bột lie",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "bột lie"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "nhóm này không mở rộng đến máy móc … để kết tụ hoặc tạo khuôn bột lie",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy phân loại li tâm",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "phân loại li tâm",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "phân loại li tâm"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Nhóm này không bao gồm máy phân loại li tâm, tức là những máy mà trong đó việc tách phụ thuộc hoàn toàn vào nguyên lý li tâm",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: xe goòng",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "xe goòng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "xe goòng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: khung gầm xe tải",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khung gầm xe tải",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khung gầm xe tải"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy trộn bê tông được gắn cố định … vào xe goòng hoặc trên khung gầm xe tải không được xếp vào nhóm này (nhóm 86.04 hoặc 87.05)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy phun cát bằng luồng khí nén",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "cát được phun",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "cát được phun"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "các máy trong đó cát được phun bằng một luồng khí nén không được xếp vào nhóm này (nhóm 84.24)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: lò làm khô lõi hoặc khuôn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Lò làm khô",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "lò làm khô"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "Lò làm khô lõi hoặc khuôn cũng không xếp vào nhóm này (nhóm 84.19)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: đầu đốt dùng nhiên liệu đã tán",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầu đốt",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầu đốt"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(a) Đầu đốt dùng nhiên liệu đã tán; máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nạp nhiên liệu cơ khí",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy nạp nhiên liệu",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nạp nhiên liệu"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy nạp nhiên liệu cơ khí, có gắn thiết bị nghiền hoặc thiết bị tán (nhóm 84.16)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy cán là",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy cán là",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán là"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(b) Máy cán là hoặc máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy cán ép phẳng kiểu trục lăn",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "máy cán ép phẳng",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy cán ép phẳng"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "máy cán ép phẳng kiểu trục lăn (nhóm 84.20)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy nén lọc",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy nén lọc",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy nén lọc"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(c) Máy nén lọc (nhóm 84.21)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy công cụ để gia công đá",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy gia công đá",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy gia công đá"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64) … Máy … gia công đá",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy công cụ để gia công các nguyên liệu khoáng khác",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy công cụ",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy công cụ"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(d) Máy công cụ để gia công đá hoặc các nguyên liệu khoáng khác, hoặc để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: để gia công thủy tinh nguội",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "gia công thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "gia công thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "để gia công thủy tinh nguội (nhóm 84.64)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: đầm rung bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Đầm rung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "đầm rung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(e) Đầm rung bê tông (nhóm 84.67 hoặc 84.79 tùy trường hợp)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy đúc khuôn thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … đúc khuôn … thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy ép thủy tinh",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép thủy tinh",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép thủy tinh"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(f) Máy dùng để đúc khuôn hoặc ép thủy tinh (nhóm 84.75) … Máy … ép thủy tinh",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy đúc khuôn nhựa",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy đúc khuôn nhựa",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy đúc khuôn nhựa"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(g) Máy dùng để đúc khuôn nhựa (nhóm 84.77) … Máy … đúc khuôn nhựa",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: Máy ép cho mục đích chung",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy ép cho mục đích chung",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy ép cho mục đích chung"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(h) Máy ép cho mục đích chung (nhóm 84.79)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: máy dàn bê tông",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Máy dàn bê tông",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "máy dàn bê tông"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(ij) Máy dàn bê tông (nhóm 84.79 hoặc Chương 87)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: hộp khuôn dùng đúc khuôn kim loại",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "Hộp khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "hộp khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "(k) Hộp khuôn dùng đúc khuôn kim loại; khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
+      "nguonLoai": "AI_DA_KIEM"
+    },
+    {
+      "hs6": "847480",
+      "thuTu": 7,
+      "dieuKien": "không phải: khuôn dùng cho các máy thuộc nhóm này",
+      "fact": "tenLoai",
+      "op": "TEN_LOAI",
+      "value": "khuôn",
+      "donVi": null,
+      "chieu": "PHAI_KHONG",
+      "tuKhoa": [
+        "khuôn"
+      ],
+      "nguon": "nhom8474.nhom",
+      "trich": "khuôn dùng cho các máy thuộc nhóm này (nhóm 84.80)",
       "nguonLoai": "AI_DA_KIEM"
     }
   ],
@@ -821,10 +4259,17 @@
     "tax.84748010",
     "tax.84748020",
     "tax.84749000",
+    "tieuDe.847410",
+    "tieuDe.847420",
     "tieuDe.8474201",
     "tieuDe.8474202",
+    "tieuDe.84743",
+    "tieuDe.847431",
+    "tieuDe.847432",
     "tieuDe.8474321",
     "tieuDe.8474322",
+    "tieuDe.847439",
+    "tieuDe.847480",
     "wco.847410",
     "wco.847420",
     "wco.847439",
@@ -838,10 +4283,16 @@
     "ms": 4
   },
   "kiemTra": {
-    "tong": 45,
-    "dat": 45,
+    "tong": 246,
+    "dat": 246,
     "loai": 0,
-    "nguonBiCat": []
+    "nguonBiCat": [],
+    "tieuChi6": {
+      "khuon": "g6@1",
+      "soMuc": 207,
+      "soPhanNhom": 7,
+      "cong": "scripts/kiem-tieu-chi-6.mjs"
+    }
   },
   "dieuKienNut": [
     {

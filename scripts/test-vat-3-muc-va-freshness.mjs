@@ -92,6 +92,8 @@ withFakeClock('2026-11-15', () => {
     r5810 && r5810.rate === '5' && r5810.reduced === true && r5810.eligible === true,
     r5810,
   );
+  check('Câu gửi khách: dòng "5/8/10" không gọi mức 5 là mức được nghị định giảm; dòng "8/10" vẫn nói mức 8',
+    !/Mức giảm 5/.test(r5810.noteVi) && /nhiều mức 5\/8\/10/.test(r5810.noteVi) && /Mức giảm 8/.test(vatReductionOf({ vat: '8/10', giam_vat: '' }).noteVi), r5810.noteVi);
 });
 
 withFakeClock('2027-01-02', () => {
@@ -121,6 +123,8 @@ withFakeClock('2027-01-02', () => {
       /hết hạn/.test(r5810.noteVi),
     r5810,
   );
+
+  check('Câu gửi khách sau khi hết hạn không mang đường dẫn tệp nội bộ', [r810, r5810].every((r) => !/data\/|\.json|validUntil/.test(r.noteVi)), r810?.noteVi);
 
   const rStar = vatReductionOf({ vat: '*/5/8/10', giam_vat: '' });
   check(
