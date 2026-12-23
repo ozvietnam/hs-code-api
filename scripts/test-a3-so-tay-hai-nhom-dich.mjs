@@ -54,6 +54,9 @@ const HYP_0850 = [
   { chapter: '85', heading4: '8541', subheading6: '854140', confidence: 12 },
   { chapter: '85', heading4: '8541', subheading6: '854149', confidence: 3 },
 ];
+// Câu gửi khách không nêu số nhóm: nhận ra câu của từng nhóm đích bằng chữ của điều kiện.
+const HOI_9032 = /điều chỉnh hoặc kiểm soát tự động/;
+const HOI_8536 = /rơ le quang điện/;
 const ST_9031 = (nhom) => ({ ma: 'so-tay-loai-tru', nhom, chiTiet: `sổ tay nhóm 9031 loại trừ "cảm biến quang" sang nhóm ${nhom}` });
 
 const d2Dich = hoiTheoGiaThuyetNhomDich({ hypotheses: HYP_2_DICH }, EE_9031, [ST_9031('9032'), ST_9031('8536')]);
@@ -62,8 +65,8 @@ check(
   d2Dich?.decision === 'HOI'
     && d2Dich?.hs === '903149'
     && Array.isArray(d2Dich?.questions)
-    && d2Dich.questions.some((q) => /90\.32/.test(q.question))
-    && d2Dich.questions.some((q) => /85\.36/.test(q.question)),
+    && d2Dich.questions.some((q) => HOI_9032.test(q.question))
+    && d2Dich.questions.some((q) => HOI_8536.test(q.question)),
   JSON.stringify(d2Dich),
 );
 
@@ -72,8 +75,8 @@ check(
   'thuần (tái hiện log 08:50: R1 đứng đầu 903149, giả thuyết phụ ở 8541, sổ tay 90.31 rẽ "cảm biến quang" sang {9032, 8536}): trả HOI 903149 kèm câu hỏi cả 2 nhóm đích',
   d0850?.decision === 'HOI'
     && d0850?.hs === '903149'
-    && d0850.questions.some((q) => /90\.32/.test(q.question))
-    && d0850.questions.some((q) => /85\.36/.test(q.question)),
+    && d0850.questions.some((q) => HOI_9032.test(q.question))
+    && d0850.questions.some((q) => HOI_8536.test(q.question)),
   JSON.stringify(d0850),
 );
 
@@ -173,7 +176,7 @@ check(
 );
 check(
   'BẬT (R1 có giả thuyết 9031/9032/8536): câu hỏi gửi khách chứa cả điều kiện loại trừ sang 90.32 và 85.36',
-  (a.out.missing || []).some((m) => /90\.32/.test(m)) && (a.out.missing || []).some((m) => /85\.36/.test(m)),
+  (a.out.missing || []).some((m) => HOI_9032.test(m)) && (a.out.missing || []).some((m) => HOI_8536.test(m)),
   tom(a),
 );
 const stA = a.out.soTay || {};
@@ -196,8 +199,8 @@ check(
   b0850.gir === 0
     && b0850.out.status === 'NEED_FACTS'
     && b0850.out.soTay?.nhanhToiUu?.ten === 'hoiTheoGiaThuyetNhomDich'
-    && (b0850.out.missing || []).some((m) => /90\.32/.test(m))
-    && (b0850.out.missing || []).some((m) => /85\.36/.test(m)),
+    && (b0850.out.missing || []).some((m) => HOI_9032.test(m))
+    && (b0850.out.missing || []).some((m) => HOI_8536.test(m)),
   tom(b0850),
 );
 
