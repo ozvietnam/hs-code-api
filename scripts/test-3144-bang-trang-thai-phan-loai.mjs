@@ -84,11 +84,19 @@ const llmTier = require('../lib/llm-tier.js');
     goi(giay, 'REVIEW').nextAction.duDuKien === true && goi(bep, 'REVIEW').nextAction.duDuKien === false
     && giay.trangThaiPhanLoai === 'CAN_XAC_NHAN' && bep.trangThaiPhanLoai === 'CAN_XAC_NHAN'
     && goi(giay, 'REVIEW').nextAction.optionsHs.length === 1, { giay, bep });
+  const quy = (them) => quyDoiTrangThaiPhanLoai({ status: 'REVIEW', top: { hs: '64041190', confidence: 90 }, missing: [], ...them }).duDuKien;
+  check('1g2. "Đủ" phải chặt: missing rỗng nhưng còn cờ xem lại hoặc điều kiện chưa MET → false; mọi điều kiện MET → true',
+    quy({ review: { needed: true, reasons: ['Sổ tay chú giải: chưa giải trình được'] } }) === false
+    && quy({ review: { needed: true, reasons: ['cần thuộc tính phân biệt để chốt dòng'] } }) === false
+    && quy({ top: { hs: '82019000', conditions: [{ fact: 'Hàng không phải kéo cắt cành', status: 'UNKNOWN' }] } }) === false
+    && quy({ top: { hs: '64041190', conditions: [{ fact: 'mũ bằng vải dệt', status: 'MET' }] } }) === true);
+  check('1g3. Chuyên viên xem, lượt thiếu AI, động cơ hỏng: không gắn duDuKien',
+    [{ nextAction: { type: 'HUMAN_REVIEW' } }, { degraded: true }, { engineError: true }].every((t) => quy(t) === undefined));
   check('1h. Ca đang HỎI, chuyên gia, không ra mã: không gắn duDuKien',
     ['NEED_FACTS', 'NEEDS_EXPERT', 'NO_CANDIDATES'].every((s) => !('duDuKien' in goi(quyDoiTrangThaiPhanLoai({ status: s }), s).nextAction)));
-  const gonRa = mapClassifyPayloadGon({ ...goi(giay, 'REVIEW'), results: [] });
+  const gonRa = mapClassifyPayloadGon({ ...goi(giay, 'REVIEW'), results: [], missing: ['Cần xác nhận: x'] });
   check('1i. Bản gọn mang đủ trangThaiPhanLoai và nextAction.duDuKien',
-    gonRa.trangThaiPhanLoai === 'CAN_XAC_NHAN' && gonRa.nextAction.duDuKien === true, gonRa);
+    gonRa.trangThaiPhanLoai === 'CAN_XAC_NHAN' && gonRa.nextAction.duDuKien === true && gonRa.missing.length === 1, gonRa);
 
   const nf = quyDoiTrangThaiPhanLoai({ status: 'NEED_FACTS', rawDecision: 'CHOT' });
   const ne = quyDoiTrangThaiPhanLoai({ status: 'NEEDS_EXPERT', nextAction: { type: 'HUMAN_REVIEW' }, top: { hs: '85042199' } });
