@@ -104,6 +104,10 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
     ['giả định là chữ dòng cha của chính đường tới mã', 'Bàn chải đánh răng trẻ em', '96032100', [chuBieu('bieu:96032')], false],
     ['khách nói ngược vế đứng sau chữ "và"', 'Ống khoan bằng thép không gỉ, có ren ở đầu ống', '73042210', [], true],
     ['khách nói ngược vế đứng sau ngoặc tuỳ chọn', 'Hợp chất đã ngưng tụ thêm', '29342000', [], true],
+    ['khách nói ngược khi dòng biểu còn chữ đứng sau', 'Lưới thép không hàn', '73143100', [], true],
+    ['khách nói ngược chính tên nhóm', 'Tấm phim chưa phơi sáng', '37040090', [], true],
+    ['khách nói ngược chính tên nhóm: lốp cũ', 'Lốp xe máy đã qua sử dụng', '40114000', [], true],
+    ['máy tính là máy xử lý dữ liệu tự động', 'Bộ phận máy tính', '84733010', [], false],
     ['nhóm kể nhiều vật liệu trong ngoặc: xơ carbon', 'Sợi carbon', '68151100', [], false],
     ['polycarbonat là plastic', 'Tấm nhựa PC (polycarbonate) dày 3mm trong suốt', '39206110', [], false],
   ]) ca(`dữ kiện quyết mã, ${ten}: "${cau}" ${hoi ? 'phải hỏi' : 'không hỏi'}`, (duKienChuaNoi(cau, { ma, giaDinh }).length > 0) === hoi, JSON.stringify(duKienChuaNoi(cau, { ma, giaDinh })));
@@ -120,9 +124,21 @@ for (const [cau, ma, thieu] of [['Vải dệt kim sợi ngang', '60041010', /Spa
     const noi = giaDinhTuBieu(cau, ma); ca(`nói rõ điều biểu thuế đòi mà khách chưa nói: "${cau}"`, noi.some((x) => mau.test(x)), JSON.stringify(noi));
   }
   // Giả định nêu ra phải đúng với chính mã đó: vật liệu ở chỗ khác trong tên nhóm, cụm tuỳ chọn, tên dòng cha đều không phải giả định.
-  for (const [cau, ma] of [['Giấy nhám chà gỗ nền giấy kraft phủ hạt mài silic cacbua', '68052000'], ['Bộ bài (cards) trading card Pokemon', '95044000'], ['Bàn phím máy tính có dây', '84716030'], ['Chuột máy tính có dây', '84716040'], ['Thú nhồi bông', '95030060'], ['Dây nhôm tròn tráng men', '85441900'], ['Dây thừng xoắn polypropylen chịu lực kéo neo tàu', '56074900'], ['Đũa tre', '44191200'], ['Cây hoa hồng', '06024000']]) {
+  for (const [cau, ma] of [['Giấy nhám chà gỗ nền giấy kraft phủ hạt mài silic cacbua', '68052000'], ['Bộ bài (cards) trading card Pokemon', '95044000'], ['Bàn phím máy tính có dây', '84716030'], ['Chuột máy tính có dây', '84716040'], ['Thú nhồi bông', '95030060'], ['Dây nhôm tròn tráng men', '85441900'], ['Dây thừng xoắn polypropylen chịu lực kéo neo tàu', '56074900'], ['Đũa tre', '44191200'], ['Cây hoa hồng', '06024000'],
+    ['Đinh bấm', '74151020'], ['Khăn vệ sinh', '48189000'], ['Túi đựng hàng', '48194000'], ['Đồ dùng một lần', '48239099'], ['Màng xenlulo tái sinh', '39207110'], ['Tấm xenlulo axetat', '39207300'], ['Thanh cao su', '40069090']]) {
     const noi = giaDinhTuBieu(cau, ma); ca(`không bịa giả định "hàng là loại": "${cau}"`, !noi.some((x) => /^hàng là loại/.test(x)), JSON.stringify(noi));
   }
+  // Quét mọi nhóm: câu vật liệu chép từ tên nhóm không được bỏ mất phần đi liền sau ("có đầu bịt đồng", "chưa lưu hóa", "tấm xenlulo").
+  {
+    const loi = []; let co = 0;
+    for (const ma of Object.keys(require('../lib/data').taxData).filter((k) => /^\d{8}$/.test(k) && k >= '3916' && k < '84')) {
+      const cau = /^hàng là loại "((?:mũ giày )?bằng [^"]+)"/.exec(giaDinhTuBieu('hàng mẫu', ma)[0] || '')?.[1]; if (!cau) continue; co += 1;
+      const ten = chuBieu(`bieu:${ma.slice(0, 4)}`).normalize('NFC').replace(/\s*\([^()]*\)/gu, '').replace(/\s+,/g, ','); const vt = ten.toLowerCase().indexOf(cau.toLowerCase());
+      if (vt >= 0 && (/^\s+(?:có|đã|chưa|thu được)(?!\p{L})/iu.test(ten.slice(vt + cau.length)) || /^[^;]*xenlulo/iu.test(ten.slice(vt + cau.length)))) loi.push(`${ma} ${cau}`);
+    }
+    ca(`câu vật liệu của ${co} mã không bỏ mất điều kiện đi liền sau`, co > 500 && loi.length === 0, loi.slice(0, 5).join('; '));
+  }
+  ca('tên chất "Poly (vinyl clorua)" giữ trọn', giaDinhTuBieu('Hạt nhựa nguyên sinh', '39041010').some((x) => x.includes('Poly (vinyl clorua), chưa pha trộn')), JSON.stringify(giaDinhTuBieu('Hạt nhựa nguyên sinh', '39041010')));
   for (const [cau, ma, dong] of [['Đầu vít 4 cạnh', '82079000', /Dụng cụ để khoan đá/], ['Phụ tùng ô tô', '87089980', /./], ['Bộ phận kính hiển vi', '90314990', /./]]) {
     const noi = giaDinhTuBieu(cau, ma); ca(`dòng gom "Các … khác" cũng phải nói rõ dòng đã ngầm loại: "${cau}"`, noi.some((x) => /^hàng không phải "/.test(x) && dong.test(x)) || duKienChuaNoi(cau, { ma }).length > 0, JSON.stringify(noi));
   }
