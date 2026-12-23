@@ -518,7 +518,10 @@ module.exports = async function handler(req, res) {
     const saiDauVao = (cau) => res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: [cau] });
     const nutQ = String(req.query.nut || '').trim();
     const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
-    const gocQ = /^(1|on|true)$/i.test(String(req.query.goc ?? '').trim());
+    // goc là bộ chọn: giá trị lạ thì báo sai, không lặng lẽ bỏ qua rồi chạy bộ chọn khác gửi kèm.
+    const gocRaw = req.query.goc !== undefined ? String(req.query.goc).trim() : '';
+    if (gocRaw !== '' && !/^(1|on|true|0|off|false)$/i.test(gocRaw)) return saiDauVao('Tham số goc chỉ nhận 1/on/true hoặc 0/off/false.');
+    const gocQ = /^(1|on|true)$/i.test(gocRaw);
     const chuongQ = String(req.query.chuong ?? '').trim();
     const qQ = String(req.query.q || '').slice(0, 300);
     const duRaw = req.query.du !== undefined ? String(req.query.du).trim() : '';
