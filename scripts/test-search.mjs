@@ -478,6 +478,17 @@ for (const tc of cases) {
   const thuoc = timTheoHoSo('Thuốc không kê đơn', { gioiHan: 20 });
   check('ho-so-chu bảng quyết định của nhóm khác không theo sang', !thuoc.decisions && thuoc.every((c) => !c.decision), 'không còn câu hỏi về chip cho thuốc', JSON.stringify(thuoc.decisions || []).slice(0, 200));
   check('ho-so-chu dòng đưa thêm có tên tiếng Trung', thuoc[0].source === 'ho-so-chu' && Boolean(thuoc[0].nameZh), String(thuoc[0].nameZh), JSON.stringify(thuoc[0]).slice(0, 200));
+  // Bỏ đuôi lạc (lib/search-low-confidence.js#boDuoiLac): đo máy thật 23/12/2026, sau các dòng đúng là đĩa từ, ô tô, lưu huỳnh, gỗ.
+  const { boDuoiLac } = require('./lib/search-low-confidence');
+  const chuongCua = (q) => [...new Set(boDuoiLac(timTheoHoSo(q, { gioiHan: 20 })).results.map((c) => c.hsCode.slice(0, 2)))].join();
+  check('bo-duoi-lac giày thể thao chỉ còn chương 64', chuongCua('giày thể thao') === '64', '64', chuongCua('giày thể thao'));
+  check('bo-duoi-lac loa bluetooth không còn lưu huỳnh, gỗ, sợi', !/25|44|56|58|73/.test(chuongCua('loa bluetooth')) && /85/.test(chuongCua('loa bluetooth')), chuongCua('loa bluetooth'), chuongCua('loa bluetooth'));
+  const gia = (ds) => boDuoiLac(ds.map(([hsCode, score, them]) => ({ hsCode, score, ...them }))).results.map((c) => c.hsCode.slice(0, 2)).join();
+  check('bo-duoi-lac máy chưa chắc thì giữ rộng', gia([['39249090', 300], ['73239310', 120], ['25030000', 53]]) === '39,73', 'chỉ bỏ dòng dưới 80', gia([['39249090', 300], ['73239310', 120], ['25030000', 53]]));
+  check('bo-duoi-lac máy đã chắc thì chỉ giữ từ nửa điểm và dòng cùng chương', gia([['64041190', 441], ['64032000', 90], ['85232983', 179], ['42022100', 230]]) === '64,64,42', 'bỏ 8523', gia([['64041190', 441], ['64032000', 90], ['85232983', 179], ['42022100', 230]]));
+  check('bo-duoi-lac không bỏ tiền lệ khai, từ điển tên thương mại, bảng quyết định', gia([['64041190', 441], ['85232983', 60, { aliasMatch: {} }], ['39249090', 60, { tradeMatch: {} }], ['73239310', 60, { decision: {} }]]) === '64,85,39,73', 'giữ đủ', 'mất dòng có căn cứ');
+  const han = filterLowConfidence(timTheoHoSo('电水壶', { gioiHan: 20 }), '电水壶');
+  check('tim tieng Trung khong ra thi chi cach tim lai', han.lowConfidence && /tiếng Việt/.test(han.suggestionVi) && !/tiếng Trung/.test(filterLowConfidence([], 'xyz').suggestionVi), han.suggestionVi, JSON.stringify(han).slice(0, 200));
   // Thông báo phân loại nửa THU không được nạp vào hồ sơ, nên là đề chưa từng thấy.
   const { nuaCuaSo } = require('./lib/tri-thuc/chia-doi-tb-tchq');
   const kho = require('./data/precedents.json');
