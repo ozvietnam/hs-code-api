@@ -76,6 +76,7 @@ for (const [ma, re, dk] of [['28012000', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['3802
     kiem(`${ma} ${dk}${ten ? ', có tên' : ''}: chặn, "chỉ khi hàng thuộc diện", CHUA_KIEM`, l.level === 'BLOCKING' && l.text.includes(`chỉ khi hàng thuộc diện: ${dk}`) && l.dieuKienMoTa && l.doiChieuTenHang === 'CHUA_KIEM' && l.canDoiChieuTenHang === true, JSON.stringify(l));
   }
 }
+kiem('28020000: điều kiện chỉ gắn vào dòng chặn, dòng tham khảo giữ chữ cũ', dong('28020000', /^Danh mục liên quan/).text === 'Danh mục liên quan — 09/2024/TT-BYT' && !dong('28020000', /^Danh mục liên quan/).doiChieuTenHang);
 kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa mục đích thì chặn không kèm điều kiện', dong('30049020', /DM8\)/).level === 'BLOCKING' && !dong('30049020', /DM8\)/).dieuKienMoTa);
 {
   const motDong = voiBang('28012000', (x) => x).policyLines.find((l) => /DM7\)/.test(l.text)); const ds = hsListings('28012000');
@@ -83,8 +84,20 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   kiem('28012000: chỉ nêu điều kiện khi MỌI dòng bảng của mã đều ghi điều kiện', motDong.dieuKienMoTa === DUOC && tron.level === 'BLOCKING' && !tron.dieuKienMoTa);
 }
 
-// ── 4. Sàn ở listingLines (nguồn của cờ giấy phép, kiểm tra) ─────────────────────────────────────────────────────────────────────
-kiem('listingLines: tên hàng không đổi chữ dòng chặn', MA.every((ma) => { const s = listingLines(hsListings(ma)).filter((l) => l.level === 'BLOCKING'); const c = listingLines(hsListings(ma), { hangText: 'thiết bị chữa cháy phòng nổ, thực phẩm, y tế' }); return s.every((x) => c.some((l) => isDeepStrictEqual(l, x))); }));
+// ── 4. Sàn: hai dòng cùng văn bản, tên hàng khớp dòng hẹp; dòng chặn sẵn có phải còn nguyên văn bên cạnh dòng vừa nâng ─────────────
+{
+  const hep = hsListings('85365099').find((x) => x.soHieu === '33/2026/TT-BCT'); const hs = '85365099'; const hangText = 'thiết bị khởi động mềm phòng nổ';
+  const ds = [hep, { ...hep, moTa: 'Loại khác', moTaMau: [], dieuKien: 'hàng đa mục đích chỉ áp luật dược khi làm thuốc/nguyên liệu làm thuốc' }];
+  for (const [ham, f] of [['listingLines', (t) => listingLines(ds, { hangText: t })], ['classifyPolicy', (t) => classifyPolicy('', null, ds, [], { hs, hangText: t }).policyLines]]) {
+    const [san, co] = [f(''), f(hangText)].map((x) => x.filter((l) => l.level === 'BLOCKING'));
+    kiem(`${ham}: tên hàng thêm một dòng chặn, không đổi chữ dòng cũ`, san.length === 1 && co.length === 2 && co.some((l) => isDeepStrictEqual(l, san[0])) && co.some((l) => l.doiChieuTenHang === 'DA_KIEM_KHOP'), JSON.stringify([san, co].map((x) => x.map((l) => l.text))));
+  }
+  const dao = [...ds].reverse(); const sanDao = listingLines(dao).find((l) => l.level === 'BLOCKING');
+  kiem('listingLines: hai dòng nhập làm một khi có tên thì dòng chặn vẫn nguyên mọi trường', listingLines(dao, { hangText }).some((l) => isDeepStrictEqual(l, sanDao)), JSON.stringify(listingLines(dao, { hangText })));
+  process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
+  kiem('HS_CHINH_SACH_MO_TA_HEP=off: chữ dòng bảng như cũ, không kèm điều kiện', dong('84714990', /10\/2022\/TT-BTTTT/).text === 'Phải có giấy phép nhập khẩu — 10/2022/TT-BTTTT', dong('84714990', /10\/2022\/TT-BTTTT/).text);
+  delete process.env.HS_CHINH_SACH_MO_TA_HEP;
+}
 
 // ── 5. Bản gọn ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 for (const ma of ['17011200', '84713020']) { const n = JSON.stringify(buildTaxLookup(ma, { origin: 'CN', gon: true })).length; kiem(`bản gọn ${ma}: ${n} ký tự, cách trần 6.000 từ 100 trở lên`, n <= 5900, n); }
