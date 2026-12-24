@@ -10,6 +10,7 @@ const N = require('../lib/tri-thuc/noi-ghep-chuoi.js');
 const { dungCauHoiTuGoi } = require('../lib/tri-thuc/bo-di-bac/cay-va-vet.js');
 const { conTrucTiepBieu } = require('../lib/tri-thuc/bac-bieu.js');
 const { chu } = require('../lib/tri-thuc/ghim-toa-do.js');
+const { docTraLoiBoSung, chotDong8TuTraLoi } = require('../lib/doc-tra-loi-bo-sung.js');
 
 const BAT = { HS_GHEP_CHUOI: 'on' };
 const THEP = ['7210', '7212', '7208', '7209'];
@@ -151,6 +152,63 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   kiem('khi để động cơ chạy: tên hàng cho động cơ ghi từng cặp câu hỏi và câu trả lời, không để câu trả lời cộc lốc', typeof r.tenHangChoDongCo === 'string' && r.tenHangChoDongCo.startsWith('Thép không hợp kim cán phẳng | Hỏi: ') && r.tenHangChoDongCo.includes('Trả lời: a b') && r.tenHangChoDongCo.length <= 1200);
   kiem('lượt đầu chưa có bổ sung: không đổi tên hàng của động cơ', (await goi('Động cơ và sách', ['8501', '4901'])).tenHangChoDongCo === undefined);
 }
+// ── Câu trục chỉ nói về các nhóm từ hạng 3 trở xuống của thứ tự đọc thì không hỏi (ca thật 24/12/2026) ──
+{
+  const lyDoCua = (r, khoa) => ((r.khoi || r.than.ghepChuoi).cauBoQua || []).find((x) => x.khoa === khoa)?.lyDo;
+  const khoaHoi = (r) => (r.hoiNgay ? r.than.nextAction.questions[0].factKey : null);
+  const kq = [];
+  for (const [ten, tt, khoa] of [
+    ['Automotive car seat heater', ['8708', '8511', '0304', '0302', '8539'], 'truc:BAO_QUAN'],
+    ['Vải dệt thoi từ bông', ['5208', '5209', '5407', '5512', '5516'], 'truc:FILAMENT_HAY_STAPLE'],
+    ['Ống thép hàn mạ kẽm', ['7306', '7305', '7210', '7212', '7217'], 'truc:CHIEU_RONG'],
+  ]) { const r = await goiMacDinh(ten, tt); kq.push([ten, r.hoiNgay, lyDoCua(r, khoa), r.khoi.nhomConLai.join() === tt.join()]); }
+  kiem('ghế sưởi ô tô, vải bông, ống thép: hai nhóm đứng đầu đều nằm ngoài câu trục (chọn ô, khoảng số) thì không hỏi, động cơ chạy ngay, đủ nhóm, có ghi lý do',
+    kq.every(([, hoi, lyDo, du]) => hoi === false && lyDo === 'CAU_NGOAI_HAI_NHOM_DAU' && du), JSON.stringify(kq));
+  const BONG = ['5210', '5203', '5202', '5201', '5206'];
+  const b1 = await goiMacDinh('bông xơ', BONG);
+  const b2 = await goiMacDinh('bông xơ | Bổ sung: Chưa chải thô hoặc chải kỹ', BONG);
+  kiem('CA NGƯỢC: bông xơ, nhóm đứng đầu 52.10 là nhóm sai và nằm ngoài câu nhưng 52.03 đứng nhì nằm trong: vẫn hỏi "chải thô chưa", đáp xong thì chốt 5201.00.00',
+    khoaHoi(b1) === 'truc:CHAI_XO' && b2.hoiNgay === false && b2.khoi.loiRa === 'CHOT' && b2.khoi.nhomConLai.join() === '52010000', JSON.stringify([khoaHoi(b1), b2.khoi]).slice(0, 300));
+  kiem('CA NGƯỢC: thịt trâu, nhóm đứng đầu 01.02 (trâu sống) nằm ngoài câu, 02.01 đứng nhì nằm trong: vẫn hỏi tươi hay đông lạnh', khoaHoi(await goiMacDinh('thịt trâu Ấn Độ', ['0102', '0201', '0202', '4301', '4101'])) === 'truc:BAO_QUAN');
+  // Thép: câu cán nóng / cán nguội chỉ tách 72.08 với 72.09 (hạng 3 và 4) nên chờ. 72.12 rồi 72.10 bị loại thì hai nhóm đó lên đầu và câu được hỏi.
+  const T = 'Thép không hợp kim cán phẳng';
+  const t1 = await goiMacDinh(T);
+  const t2 = await goiMacDinh(`${T} | Bổ sung: từ 600 mm trở lên | Bổ sung: chưa phủ, mạ hoặc tráng`);
+  kiem('câu bị hoãn chứ không mất: các nhóm đứng trước bị loại thì câu đó được đưa lên hỏi',
+    khoaHoi(t1) === 'truc:CHIEU_RONG' && lyDoCua(t1, 'truc:CACH_CAN') === 'CAU_NGOAI_HAI_NHOM_DAU' && t2.than.ghepChuoi.nhomConLai.join() === '7208,7209' && khoaHoi(t2) === 'truc:CACH_CAN', JSON.stringify([t1.than.ghepChuoi.cauBoQua, t2.khoi]).slice(0, 300));
+  kiem('CA NGƯỢC: bảng quyết định không thuộc luật này (sạc đèn pin 85.04: câu "lưu trữ hay chỉ biến đổi" loại được 85.07 đứng trước)',
+    khoaHoi(await goiMacDinh('Sạc đèn pin', ['8513', '8509', '8507', '8504', '8506'])) === 'bangQuyetDinh:CF-storage-vs-converter:energyFunction');
+}
+
+// ── Ô lối ra: ca thật 24/12/2026, túi nhựa (39.23) bị hỏi nhựa là hạt hay là màng, không ô nào đúng ──
+{
+  const TUI = ['3923', '3919', '3907', '3920', '3924'];
+  const TEN = 'Túi màng nhựa đựng thực phẩm, in chữ';
+  const NHAN = 'Không phải loại nào ở trên';
+  const thay = [];
+  const hoi = (tenHang, traLoiGhepChuoi, thuTuDoc = TUI) => N.hoiTruocBangGhepChuoi({ attrs: { tenHang }, kenhGoi: 'cong-oz', body: { tenHang, ...(traLoiGhepChuoi ? { traLoiGhepChuoi } : {}) }, env: BAT, tuyChon: { lapCacTruongHop: async (c) => { thay.push(String(c)); return { thuTuDoc }; } } });
+  const q = (await hoi(TEN)).than.nextAction.questions[0];
+  kiem('túi nhựa: câu gửi khách có ô lối ra trong chữ câu hỏi và trong options', q.factKey === 'truc:DANG_NHUA_CH39' && q.options.at(-1) === NHAN && q.questionVi.endsWith(`/ ${NHAN})`), q.questionVi);
+  const sau = [await hoi(`${TEN} | Bổ sung: ${NHAN}`), await hoi(`${TEN} | Bổ sung: dạ ${NHAN.toLowerCase()} ạ`), await hoi(TEN, [{ factKey: q.factKey, giaTri: NHAN, chu: 'là cái túi' }])];
+  kiem('khách chọn ô lối ra (bằng nhãn, bằng câu nói, bằng khoá): đủ năm nhóm còn sống, không hỏi lại câu đó, tới lượt động cơ, được ghi là đã trả lời chứ không phải không rõ',
+    sau.every((r) => r.hoiNgay === false && r.khoi.nhomConLai.join() === TUI.join() && r.khoi.nhomDaLoai.length === 0 && r.khoi.lyDo === 'KHONG_CON_CAU_HOI' && r.tenHangChoDongCo.includes('Trả lời: ')), JSON.stringify(sau.map((r) => [r.hoiNgay, r.khoi.nhomConLai, r.khoi.lyDo])));
+  const chonMang = await hoi(`${TEN} | Bổ sung: Thanh, ống, phụ kiện ống, tấm, màng, dải`);
+  kiem('CA NGƯỢC: khách chọn một ô thật thì chữ gửi động cơ vẫn là nguyên lời khách', chonMang.tenHangChoDongCo.endsWith('Trả lời: Thanh, ống, phụ kiện ống, tấm, màng, dải'));
+  kiem('chữ của ô lối ra không lọt vào chữ mà phễu tìm nhóm đọc', thay.length >= 4 && thay.every((c) => c === TEN), JSON.stringify([...new Set(thay)]));
+  const khongRo = await hoi(`${TEN} | Bổ sung: không rõ`);
+  kiem('khách không rõ: bảng trả lời có điều kiện chỉ có các ô dẫn tới mã, không có dòng "không phải loại nào thì là mã …"', khongRo.khoi.dapAnDieuKien.length === 3 && khongRo.khoi.dapAnDieuKien.every((n) => n.neu[0].giaTri !== '__KHAC__'), JSON.stringify(khongRo.khoi.dapAnDieuKien).slice(0, 300));
+  const cauCan = { khoa: 'truc:CACH_CAN', nguon: 'SOI_TRUC', luaChon: [{ value: 'CAN_NONG', labelVi: 'Cán nóng' }, { value: 'CAN_NGUOI', labelVi: 'Cán nguội (ép nguội)' }, { value: '__KHAC__', labelVi: NHAN }] };
+  kiem('bộ đọc lời mở đầu không tự chọn ô lối ra thay khách; CA NGƯỢC: có ô lối ra vẫn đọc được "cán nóng"',
+    N.docDuKienMoDau(cauCan, 'thép tấm, không phải loại nào ở trên') === null && N.docDuKienMoDau(cauCan, 'thép tấm cán nóng')?.giaTri === 'CAN_NONG');
+  const baO = await hoi('Khay cắm dao', null, ['3902', '3915', '3920', '3926']);
+  kiem('câu dạng nhựa ba ô (147 ký tự) thêm ô lối ra vẫn được hỏi, không rơi vì quá trần 160', baO.hoiNgay === true && baO.than.nextAction.questions[0].options.length === 4 && baO.than.nextAction.questions[0].questionVi.length > N.DAI_CAU_KENH);
+  // Động cơ đọc nguyên lời khách. Ghi lại tên các ô khách đã gạt thì bộ đọc câu trả lời hiểu ngược thành "khách xác nhận" ô đó.
+  const CHUOI = ['0803', '5305', '0304', '0305', '5311'];
+  const chuoi = await hoi(`chuối | Bổ sung: ${NHAN}, chuối sấy khô`, null, CHUOI);
+  const docNguoc = chotDong8TuTraLoi({ pn6: '080310', productText: chuoi.tenHangChoDongCo, traLoiDong: docTraLoiBoSung({ tenHang: chuoi.tenHangChoDongCo, top6: '080310' }).traLoiDong });
+  kiem('khách gạt cả "Đông lạnh" lẫn "Tươi": máy không được chốt dòng 8 số nào của hai ô đó', (await hoi('chuối', null, CHUOI)).than.nextAction.questions[0].options.join() === ['Đông lạnh', 'Tươi hoặc ướp lạnh', NHAN].join() && chuoi.tenHangChoDongCo.endsWith(`Trả lời: ${NHAN}, chuối sấy khô`) && !docNguoc, JSON.stringify([chuoi.tenHangChoDongCo, docNguoc && docNguoc.hs]));
+}
+
 // ── Kênh khách không hỏi câu nhận diện (thử chatbot thật trưa 14/12/2026: 9 cuộc hỏi) ──
 {
   const ck = (noiDung, luaChon = [{ value: 'CO' }, { value: 'KHONG' }]) => N.laCauNhanDien({ noiDung, luaChon });

@@ -3,6 +3,13 @@ name: Pham vi the mong
 on:
   pull_request_target:
     types: [opened, reopened, synchronize, edited, ready_for_review]
+  # Cầu plhq-sync kích cho PR auto/plhq-sync (#3311): sự kiện này không mang PR nên phải đưa số, tiêu đề + nhánh đọc qua API.
+  workflow_dispatch:
+    inputs:
+      so_pr:
+        description: Số PR có commit đầu nhánh chính là commit đang chạy
+        required: true
+        type: string
 permissions:
   contents: read
   pull-requests: read
@@ -21,10 +28,45 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: gh api --paginate "repos/$KHO/pulls/$SO/files" --jq '.[].filename' > /tmp/tep.txt && node scripts/kiem-pham-vi-the.mjs "$TIEU_DE" "$NHANH" < /tmp/tep.txt
+      - name: Kiểm phạm vi
+        run: |
+          if [ "$SU_KIEN" = workflow_dispatch ]; then
+            [[ "$SO" =~ ^[1-9][0-9]*$ ]] || { echo "::error::so_pr phải là số PR"; exit 1; }
+            gh api "repos/$KHO/pulls/$SO" > "$RUNNER_TEMP/pr.json"
+            # Dấu xanh gắn vào GITHUB_SHA, nên PR được kiểm phải đúng là PR của commit đó.
+            jq -e --arg sha "$GITHUB_SHA" --arg kho "$KHO" '.state == "open" and .head.sha == $sha and .head.repo.full_name == $kho' "$RUNNER_TEMP/pr.json" > /dev/null \
+              || { echo "::error::PR #$SO không mở, hoặc commit đầu nhánh không phải $GITHUB_SHA"; exit 1; }
+            TIEU_DE=$(jq -r .title "$RUNNER_TEMP/pr.json")
+            NHANH=$(jq -r .head.ref "$RUNNER_TEMP/pr.json")
+          fi
+          gh api --paginate "repos/$KHO/pulls/$SO/files" --jq '.[].filename' > "$RUNNER_TEMP/tep.txt"
+          node scripts/kiem-pham-vi-the.mjs "$TIEU_DE" "$NHANH" < "$RUNNER_TEMP/tep.txt"
+        env:
+          SU_KIEN: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          KHO: ${{ github.repository }}
+          SO: ${{ github.event.pull_request.number || inputs.so_pr }}
+          TIEU_DE: ${{ github.event.pull_request.title }}
+          NHANH: ${{ github.event.pull_request.head.ref }}
+
+  # PR đồng bộ do bot đẩy nên phải kích bằng workflow_dispatch, mà check của lượt dispatch KHÔNG được tính cho check bắt buộc của
+  # PR; ghi thêm commit status cùng tên theo hướng dẫn của GitHub (cách `qt-duyet` vẫn làm). Quyền ghi chỉ ở job này, job không
+  # checkout và không chạy mã nào của kho. https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
+  bao-pham-vi:
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/auto/plhq-sync' }}
+    needs: [pham-vi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Ghi trạng thái pham-vi lên commit đang chạy
         env:
           GH_TOKEN: ${{ github.token }}
           KHO: ${{ github.repository }}
-          SO: ${{ github.event.pull_request.number }}
-          TIEU_DE: ${{ github.event.pull_request.title }}
-          NHANH: ${{ github.event.pull_request.head.ref }}
+          KET_QUA: ${{ needs.pham-vi.result }}
+          LUOT: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TRANG_THAI=failure
+          if [ "$KET_QUA" = success ]; then TRANG_THAI=success; fi
+          gh api -X POST "repos/$KHO/statuses/$GITHUB_SHA" -f state="$TRANG_THAI" -f context=pham-vi -f description="Lượt workflow_dispatch của cầu plhq-sync: ${KET_QUA:-không rõ}" -f target_url="$LUOT"

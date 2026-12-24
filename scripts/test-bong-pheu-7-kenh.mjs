@@ -465,9 +465,10 @@ try {
 
   // ── 7. Kiểm chứng 4 điểm QT + chạy thật qua timTriThucKemCongVaPheu & diBacPhanLoai ─────────────────────
   BONG._datDeps({});
-  const rThuThach = await timTriThucKemCongVaPheu('móng tay giả', { kemPheu7Kenh: true });
+  // Dùng một mục người đọc đã bác: mục đã đạt kiểm vết thì phễu không thu hồi kết luận.
+  const rThuThach = await timTriThucKemCongVaPheu('Xô nhựa đựng chai rượu', { kemPheu7Kenh: true });
   check('QT Điểm 3: timTriThucKemCongVaPheu thu hồi ketLuan khi phễu có nhóm cạnh tranh và gắn ketLuanBiPheuThuThach',
-    !rThuThach.ketLuan && rThuThach.ketLuanBiPheuThuThach?.maCu === '39269099' && rThuThach.kichThuoc <= TRAN);
+    !rThuThach.ketLuan && rThuThach.ketLuanBiPheuThuThach?.maCu === '39249090' && rThuThach.kichThuoc <= TRAN);
 
   const rTran8 = giuTran8KB({
     cheDo: 'tri_thuc',
@@ -511,17 +512,17 @@ try {
       && kqDiem1.ungVienConSong.includes('8413'));
 
   const kqDiem2 = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Xô nhựa đựng chai rượu' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 4,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'móng tay giả',
+        cauTruyVanCuaA: 'xô nhựa đựng chai rượu',
         cauHoiBoSung: [{ khoa: 'chatLieu', noiDung: 'Chất liệu chính của sản phẩm là gì?' }],
       }),
-      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 90 }] }),
+      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3924', diemUuTien: 90 }] }),
     },
   );
   check('QT Điểm 2: tranBacChoPhep=4 dừng đúng bậc 4 (DUNG_TRAN_4_SO_BUOC_0, bacDaChungMinh=4)',

@@ -24,6 +24,7 @@ export const NGU_CANH = 'qt-duyet';
 export const VUNG_KHOA = [
   /^lib\//, /^api\//, /^server\.js$/, /^data\/luat\//, /^data\/prompts\//, /^\.github\//,
   /^Dockerfile/, /^package(-lock)?\.json$/,
+  /^data\/plhq-(registry|hs-index)\.json$/, // quyết định mã nào bị cảnh báo cấm / điều kiện; PR do cầu plhq-sync mở (#3311)
 ];
 export const thuocVungKhoa = (tep) => VUNG_KHOA.some((re) => re.test(String(tep || '')));
 
