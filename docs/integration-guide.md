@@ -52,11 +52,11 @@ curl -X POST https://.../api/suggest \
       "ruleKey": "6",
       "titleVi": "Phân loại ở cấp phân nhóm",
       "textVi": "Việc phân loại ở cấp phân nhóm được xác định theo nội dung của phân nhóm...",
-      "basis": "DETERMINISTIC",
-      "confidence": "high",
-      "reasonVi": "Kết quả được chọn ở cấp phân nhóm giữa nhiều phân nhóm cùng nhóm 4 số...",
-      "evidence": { "heading": "8413", "subheadingsCompared": ["84137090", "84138190"], "picked": "84137090" },
-      "source": "WCO General Interpretative Rules"
+      "basis": "LLM_ASSERTED",
+      "confidence": "low",
+      "reasonVi": "Mô hình tự khai đã áp dụng quy tắc này. Chưa được hệ thống kiểm chứng độc lập.",
+      "evidence": { "raw": "GIR 6" },
+      "source": "LLM output (unverified)"
     }
   ],
   "girDisclaimer": "Trích dẫn GIR là căn cứ tham khảo do hệ thống suy ra, KHÔNG phải phán quyết...",

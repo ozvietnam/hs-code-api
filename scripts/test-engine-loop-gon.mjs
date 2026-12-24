@@ -339,10 +339,6 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
           .filter(Boolean);
         let prefix = '';
         if (verifiedIds.length) prefix = `${verifiedIds.join('; ')}: `;
-        else if (aOut.girRulesApplied.length) {
-          const refIds = aOut.girRulesApplied.map((gg) => gg.rule || gg.ruleKey || gg.id).filter(Boolean);
-          prefix = refIds.length ? `GIR tham khảo (${refIds.join('; ')}, mô hình tự khai — chưa kiểm chứng): ` : '';
-        }
         canCuVi = clip(`${prefix}${top0.reason || 'mã máy chọn'}`, 300);
       }
       dMoi.declarationOptions[0] = {

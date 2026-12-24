@@ -42,11 +42,12 @@ trích dẫn GIR mà không kèm căn cứ và bằng chứng kiểm chứng đ�
 - **GIR 2(a), 2(b), 3(b), 4, 5 không suy từ chữ trong mô tả hay từ việc có tiền lệ** (#3229, 24/12/2026): chỉ có khi bảng quyết
   định nêu hoặc AI tự khai (`LLM_ASSERTED`). Riêng hồ sơ giải trình (`girOf` trong `lib/evidence-pack.js`) không đọc
   hai nguồn đó, nên công văn hiện không trích được năm quy tắc này.
-- **GIR 3(c) chỉ áp khi thật sự hoà điểm (<3 điểm) VÀ mã chọn đúng là mã có thứ
-  tự sau cùng** — trước đây gắn nhãn cả khi chọn nhầm mã đầu.
-- **GIR 6 chỉ áp khi có ≥2 phân nhóm cùng nhóm 4 số** được đem so.
-- LLM tự khai được ghi nhận nhưng đánh dấu `LLM_ASSERTED`, và **không nhân đôi**
-  nếu quy tắc đó đã có căn cứ mạnh hơn.
+- **GIR 3(c), 6 không suy từ danh sách ứng viên** (#3229, 24/12/2026): hai mã gần điểm nhau hay cùng nhóm 4 số không
+  chứng minh có ai đã xét quy tắc đó. Hai quy tắc này cũng chỉ có khi bảng quyết định nêu hoặc AI tự khai; riêng Quy tắc 6
+  còn có trong hồ sơ dựng từ ranh giới sổ tay đã duyệt (`girTuDuongDi`).
+- **Bảng chưa duyệt quyết ra mã khác mã khách nhận thì không trích**; bảng ghi hai quy tắc ("GIR 1+6") thì trích cả hai.
+- LLM tự khai bao nhiêu quy tắc thì ghi nhận bấy nhiêu, đánh dấu `LLM_ASSERTED`, và **không nhân đôi**
+  nếu quy tắc đó đã có căn cứ mạnh hơn. `declarationOptions[].canCuVi` chỉ nêu quy tắc đã kiểm chứng.
 
 **Tách bạch 3 trường trong response:**
 

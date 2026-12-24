@@ -222,8 +222,8 @@ async function handleBatch(req, res, body, started) {
       }));
 
       const batchGir = determineGir({
-        candidates: precedentRanked.suggestions,
         pickedHs: precedentRanked.suggestions?.[0]?.hsCode || null,
+        llmGir: precedentRanked.suggestions?.[0]?.gir || null,
       });
 
       const result = {
