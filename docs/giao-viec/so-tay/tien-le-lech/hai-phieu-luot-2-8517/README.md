@@ -28,7 +28,7 @@ Cả 14 ca dừng lại hỏi vì thông báo không nói thẳng các điều k
 
 ## Việc còn cho người soát
 
-1. Cùng khuôn lỗi (bảng cấp nhóm không có vế cho bộ phận) có thể có ở `8479`, `8543`, `9031`. Mới nhận thấy khi đọc bảng, chưa kiểm từng nhóm và chưa sửa.
+1. ~~Cùng khuôn lỗi ở `8479`, `8543`, `9031`~~ đã kiểm và đã sửa sau lượt này: cả ba bảng cấp nhóm đều thiếu vế cho bộ phận. `8479`, `8543` theo Chú giải 2 Phần XVI; `9031` theo Chú giải 2 Chương 90. Kiểm bằng ca dựng tay, chưa đo trên thông báo thật.
 2. Hai nguồn trong kho chép Chú giải 2(b) Phần XVI khác nhau một cụm: `data/chu-giai-chuong.json` ghi "chỉ sử dụng", `data/luat-goc/phan.jsonl` ghi "chủ yếu sử dụng". Bốn điều kiện mới trích theo `luat-goc`. Chưa đối chiếu bản gốc Thông tư 31/2022/TT-BTC để biết bản nào đúng chữ.
 
 ## Làm lại

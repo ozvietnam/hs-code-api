@@ -1096,7 +1096,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "mac-agy",
-      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5).",
+      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5); giữ chỗ cho dòng Bộ phận trước khi ghép LOẠI TRỪ.",
       "chungCu": {
         "tep": "lib/so-tay-gates.js",
         "doan": "String(process.env.HS_SO_TAY_GIU_LOAI_TRU || 'off')"
@@ -1464,7 +1464,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "mac-agy",
-      "mucDich": "#2794, #2914 & #3084: cơ chế chung đối chiếu mô tả dòng danh mục (LISTING_*) và điều kiện áp dụng dòng CONTROL từ cột cs so với cây biểu thuế và tên hàng/công dụng (hangText); khi mô tả danh mục hẹp hơn mã (hoặc văn bản chưa có bảng điều kiện) thì mặc định hạ về có điều kiện kèm nguyên văn mô tả (\"chỉ khi hàng là: …\" hoặc \"chưa đối chiếu điều kiện áp dụng\") và gắn trạng thái L6 doiChieuTenHang (CHUA_KIEM / DA_KIEM_KHONG_AP_DUNG / DA_KIEM_KHOP / CHUA_CO_BANG_DIEU_KIEN), chỉ giữ/nâng BLOCKING khi tên dòng/tổ tiên đã là hàng đó hoặc hangText khớp mô tả danh mục. Không gọi LLM; tắt quay lui bằng off/0/false/no.",
+      "mucDich": "#2794, #2914 & #3084: cơ chế chung đối chiếu mô tả dòng danh mục (LISTING_*) và điều kiện áp dụng dòng CONTROL từ cột cs so với cây biểu thuế và tên hàng/công dụng (hangText); khi mô tả danh mục hẹp hơn mã (hoặc văn bản chưa có bảng điều kiện) thì mặc định hạ về có điều kiện kèm nguyên văn mô tả (\"chỉ khi hàng là: …\" hoặc \"chưa đối chiếu điều kiện áp dụng\") và gắn trạng thái L6 doiChieuTenHang (CHUA_KIEM / DA_KIEM_KHOP / CHUA_CO_BANG_DIEU_KIEN; tên không khớp vẫn là CHUA_KIEM), giữ/nâng BLOCKING khi tên dòng/tổ tiên đã là hàng đó hoặc hangText khớp mô tả danh mục; dòng chặn tính từ dữ liệu là sàn, hangText chỉ thêm hoặc nâng (#3229). Không gọi LLM; tắt quay lui bằng off/0/false/no.",
       "chungCu": {
         "tep": "lib/policy-levels.js",
         "doan": "process.env.HS_CHINH_SACH_MO_TA_HEP || '').trim());"

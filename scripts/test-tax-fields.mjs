@@ -231,6 +231,7 @@ try {
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN', gon: '0' }, headers: {} }, rOff);
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN' }, headers: {}, body: { gon: true } }, rBodyGonIgnored);
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '85365099', origin: 'CN', gon: '1' }, headers: {} }, rGon);
+    const rDuong = mkRes(); taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '17011200', origin: 'CN', gon: '1' }, headers: {} }, rDuong);
     const sDef = JSON.stringify(rDef._j);
     const sGon = JSON.stringify(rGon._j);
     check('#3086 tax 85365099: mặc định trùng từng byte với gon=0 và bỏ qua body.gon (an toàn khóa đệm URL CDN)', sDef === JSON.stringify(rOff._j) && sDef === JSON.stringify(rBodyGonIgnored._j));
@@ -246,7 +247,7 @@ try {
       && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
       && gj.policyBasisStatus === rDef._j.policyBasisStatus && gj.policyBasisStatus === 'OUTDATED_BASIS'
       && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
-      && (gj.hsListings || []).some((l) => l.tableVerified === false),
+      && (rDuong._j.hsListings || []).some((l) => l.tableVerified === false), // 01/2024/TT-BNNPTNT là bảng duy nhất chưa đối chiếu bản gốc
       { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus });
     // CA NGƯỢC: mã không có anh em / không có rà căn cứ → bản gọn không bịa trường rỗng.
     const maKhongAnhEm = Object.values(taxData).map((r) => r.hs).find((hs) => {
@@ -277,7 +278,10 @@ try {
       (r4411.hsListings || []).some((l) => l.soHieu === '121/QĐ-BCT' && /2,59%–39,88%/.test(l.dieuKien || '') && /19\/01\/2031/.test(l.dieuKien || '')),
       r4411.hsListings,
     );
+    // Neo ngày: từ 01/02/2027 văn bản này có hiệu lực, không còn là "sắp".
+    const dongHo = Date.now; Date.now = () => Date.parse('2026-12-24T05:00:00Z');
     const r8408 = buildTaxLookup('84081090', { origin: 'CN' });
+    Date.now = dongHo;
     check(
       'tax 84081090 giữ văn bản sắp hiệu lực 88/2026/TT-BXD (2027-02-01) ở legalDocs & hsListings (active=false)',
       (r8408.legalDocs || []).some((d) => d.code === '88/2026/TT-BXD' && d.status === 'CHUA_CO_HIEU_LUC' && d.effectiveFrom === '2027-02-01')
@@ -389,7 +393,8 @@ try {
       { v1: gVatNull1.vatReduction, v2: gVatNull2.vatReduction },
     );
 
-    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', gon: true });
+    // Neo ngày: noteVi dẫn 174/2025/NĐ-CP, hết hiệu lực từ 01/01/2027.
+    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', now: '2026-12-24', gon: true });
     check(
       '#3086 L6 VAT loại trừ (22021020): eligible=false giữ nguyên noteVi giải thích loại trừ phụ lục',
       gVatExcl.vatReduction?.eligible === false
@@ -930,7 +935,10 @@ try {
     const rProc6404Gon = mkRes();
     await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '64041190', gon: '1' }, headers: {} }, rProc6404Gon);
     const lk6404 = buildTaxLookup('64041190', { origin: 'CN' });
+    // Neo ngày: dòng giấy phép của mã gạo lấy từ 08/2023/TT-BCT, hết hiệu lực từ 01/01/2027.
+    const dongHo1006 = Date.now; Date.now = () => Date.parse('2026-12-24T05:00:00Z');
     const lk1006 = buildTaxLookup('10063050', { origin: 'CN' });
+    Date.now = dongHo1006;
     const lk2811 = buildTaxLookup('28111200', { origin: 'CN' });
     const lk9301 = buildTaxLookup('93011000', { origin: 'CN' });
     const codes1006 = (lk1006.policyProcedures || []).map((p) => p.code);
@@ -963,10 +971,10 @@ try {
 
     const { taxData: allTaxRows } = require('../lib/data.js');
     const allHs8 = Object.keys(allTaxRows).sort();
-    const M15_M23_ONLY_17 = [
+    const M15_M23_ONLY_16 = [
       '26202100', '26206000', '26209100', '28521090', '29038100', '29038200',
       '29081100', '29081900', '29104000', '29105000', '29189100', '29201100',
-      '29241210', '29241220', '29252100', '29308000', '29372900',
+      '29241210', '29241220', '29252100', '29308000',
     ].sort();
     let totalBlockingScan = 0;
     const emptyLookupList = [];
@@ -1028,11 +1036,11 @@ try {
       { tobaccoDuocScan, codes2401, codes8422, ch49DupScan, codes4901, codes8443, leaf6Total, leaf6Mismatch },
     );
     check(
-      `#3233 (G4) quét toàn biểu ${allHs8.length} mã: chỉ đúng 17 mã thuần M15/M23 (cấm sử dụng chất) rỗng thủ tục, 0 / ${totalBlockingScan - 17} mã BLOCKING còn lại bị rỗng`,
+      `#3233 (G4) quét toàn biểu ${allHs8.length} mã: chỉ đúng 16 mã thuần M15/M23 (cấm sử dụng chất) rỗng thủ tục, 0 / ${totalBlockingScan - 16} mã BLOCKING còn lại bị rỗng`,
       allHs8.length === 11871
-        && totalBlockingScan === 3765 // thêm 61081990: tên nhóm 61.08 hết cụt thì khớp trọn mô tả của 33/2026/TT-BCT như 13 mã anh em
-        && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17)
-        && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17),
+        && totalBlockingScan > 0 // số mã chặn đổi theo mỗi lần đồng bộ sổ văn bản nên không ghim; từng luật có ca riêng ở test-danh-muc-doi-chieu
+        && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_16)
+        && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_16),
       { totalHs: allHs8.length, totalBlockingScan, emptyLookupList, emptyHelperList },
     );
   }
@@ -1116,12 +1124,13 @@ try {
 
     const g8415 = buildTaxLookup('84151090', { origin: 'CN', gon: true });
     const pl31 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('31/2026/QĐ-TTg'));
+    const pl01 = (buildTaxLookup('17011200', { origin: 'CN', gon: true }).policyLines || []).find((l) => (l.docCodes || []).includes('01/2024/TT-BNNPTNT'));
     const pl48 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('48/2026/TT-BCT'));
     const plUsed = (g6404.policyLines || []).find((l) => l.rule === 'USED_GOODS_ONLY');
     check(
-      '#3219 policyLines 84151090 (L6): gắn chuaDoiChieu=true khi table.verified=false (31/2026/QĐ-TTg), không gắn khi đã xác minh (48/2026/TT-BCT) hay dòng cs thường',
-      pl31?.chuaDoiChieu === true && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
-      { pl31, pl48, plUsed },
+      '#3219 policyLines (L6): gắn chuaDoiChieu=true khi table.verified=false (01/2024/TT-BNNPTNT), không gắn khi đã xác minh (31/2026/QĐ-TTg, 48/2026/TT-BCT) hay dòng cs thường',
+      pl01?.chuaDoiChieu === true && pl31 && pl31.chuaDoiChieu === undefined && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
+      { pl01, pl31, pl48, plUsed },
     );
 
     // Kiểm tải ReDoS (~40.000 từ lặp trong text chính sách) < 2000ms

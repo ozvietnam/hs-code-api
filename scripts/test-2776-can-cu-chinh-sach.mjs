@@ -16,7 +16,7 @@ const dong = (t, re) => (t.policyLines || []).filter((l) => re.test(l.text || ''
 // ── coBangMa: biết bảng mã của văn bản đã nạp / đã đối chiếu chưa ──────────────────────────────────────────────────
 check('coBangMa 36/2026/TT-BKHCN (bảng đã nạp)', P.coBangMa('36/2026/TT-BKHCN') === true);
 check('coBangMa văn bản không có ⇒ false', P.coBangMa('99/9999/TT-XYZ') === false);
-check('coBangMa daDoiChieu: bảng 33/2026/TT-BCT chưa đối chiếu bản gốc ⇒ false', P.coBangMa('33/2026/TT-BCT', { daDoiChieu: true }) === false);
+check('coBangMa daDoiChieu: bảng 01/2024/TT-BNNPTNT chưa đối chiếu bản gốc ⇒ false; 33/2026/TT-BCT đã đối chiếu 12/2026 ⇒ true', P.coBangMa('01/2024/TT-BNNPTNT') === true && P.coBangMa('01/2024/TT-BNNPTNT', { daDoiChieu: true }) === false && P.coBangMa('33/2026/TT-BCT', { daDoiChieu: true }) === true);
 
 // ── Cờ TẮT quay lui (tắt cả HS_CAN_CU_DA_THAY và HS_CHINH_SACH_MO_TA_HEP) ───────────────────────────────────────
 process.env.HS_CAN_CU_DA_THAY = 'off';

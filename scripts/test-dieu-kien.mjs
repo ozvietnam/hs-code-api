@@ -1936,22 +1936,29 @@ const KHO_CHUAN = ghiHoSoTam({
   const ids854370 = new Set((ae854370?.cauHoiToiThieu || []).map((c) => c.id));
   const ids903180 = new Set((ae903180?.cauHoiToiThieu || []).map((c) => c.id));
   const ids84798 = new Set((ae84798?.cauHoiToiThieu || []).map((c) => c.id));
+  const ID_VE_BO_PHAN = [
+    ...['8105', '8106', '8107', '8108'].map((k) => [ids854370, `hs:bieu:8543:${k}`]),
+    ...['8104', '8105', '8106', '8107'].map((k) => [ids84798, `hs:bieu:8479:${k}`]),
+    ...['8105', '8106'].map((k) => [ids903180, `hs:bieu:9031:${k}`]),
+  ];
 
   kiem('HỒI QUY 12 BẢNG VÀNG (laPhanBuCoTen & cauHoiToiThieu): nhận diện đúng nhánh "… khác" và gom đủ câu hỏi anh em đứng trước',
     nutPhanBuCoTen.every((id) => laPhanBuCoTen(id, L_VANG12, metaVang12) === true)
     && nutKhongPhaiPhanBuCoTen.every((id) => laPhanBuCoTen(id, L_VANG12, metaVang12) === false)
     && JSON.stringify(ae854370?.congThuc?.truAnhEm) === JSON.stringify(['bieu:854310', 'bieu:854320', 'bieu:854330', 'bieu:854340'])
     && ['hs:bieu:854310:8101', 'hs:bieu:854320:8101', 'hs:bieu:854330:8101', 'hs:bieu:854340:8101'].every((id) => ids854370.has(id))
-    && ae854370?.cauHoiToiThieu?.length === 12
-    && ae85437090?.cauHoiToiThieu?.length === 35
+    && ae854370?.cauHoiToiThieu?.length === 16
+    && ae85437090?.cauHoiToiThieu?.length === 39
     && JSON.stringify(ae903180?.congThuc?.truAnhEm) === JSON.stringify(['bieu:903110', 'bieu:903120', 'bieu:90314'])
     && ['hs:bieu:903110:8101', 'hs:bieu:903120:8101', 'hs:bieu:90314:8101'].every((id) => ids903180.has(id))
-    && ae903180?.cauHoiToiThieu?.length === 9
-    && ae90314990?.cauHoiToiThieu?.length === 17
+    && ae903180?.cauHoiToiThieu?.length === 11
+    && ae90314990?.cauHoiToiThieu?.length === 19
     && JSON.stringify(ae84798?.congThuc?.truAnhEm) === JSON.stringify(['bieu:847910', 'bieu:847920', 'bieu:847930', 'bieu:847940', 'bieu:847950', 'bieu:847960', 'bieu:84797'])
     && ['hs:bieu:847910:8101', 'hs:bieu:847920:8101', 'hs:bieu:84797:8101'].every((id) => ids84798.has(id))
-    && ae84798?.cauHoiToiThieu?.length === 18
-    && ae84798969?.cauHoiToiThieu?.length === 36,
+    && ae84798?.cauHoiToiThieu?.length === 22
+    && ae84798969?.cauHoiToiThieu?.length === 40
+    // Số tăng (+4, +4, +2) phải đúng vì vế bộ phận của bảng cấp nhóm (#3319), không vì lý do khác.
+    && ID_VE_BO_PHAN.every(([ids, id]) => ids.has(id)),
     {
       c854370: ae854370?.cauHoiToiThieu?.length,
       c85437090: ae85437090?.cauHoiToiThieu?.length,

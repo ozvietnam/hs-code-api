@@ -118,12 +118,18 @@ for (const nhom of NHOM_PHIEU) {
   const tep = path.join(GOC, 'docs/giao-viec/so-tay/xac-nhan-net', `${nhom}.md`);
   kiem(`phiếu nét ${nhom}: bản trong kho trùng bản máy soạn lại`, fs.existsSync(tep) && fs.readFileSync(tep, 'utf8') === chu);
   kiem(`phiếu nét ${nhom}: nói rõ máy không ký thay, có ba lựa chọn cho mỗi nét, chép tên nhóm nguyên văn`, chu.includes('Máy không ký thay') && chu.split('- [ ]').length - 1 === phieu.net.length * 3 && chu.includes(the.tenNhom.nguyenVan));
+  kiem(`phiếu nét ${nhom}: nét đã ký thì phiếu nêu tên người soát và ngày, không hỏi lại`, phieu.daXacNhan.every((n) => the.net[n.id].trangThai === 'KHONG_DUNG' && chu.includes(`Người soát ${n.nguoiSoat} xác nhận ngày ${n.ngay}`) && !phieu.net.some((x) => x.id === n.id)));
+  if (phieu.net.length === 0) { kiem(`phiếu nét ${nhom}: hết nét cần hỏi thì không in mẫu ghi`, !chu.includes('```json')); continue; }
   const mauJson = JSON.parse(chu.split('```json')[1].split('```')[0]);
   kiem(`phiếu nét ${nhom}: mẫu ghi là JSON hợp lệ, để trống tên và ngày cho người soát điền`, giong(Object.keys(mauJson[nhom]), the.netChuaThay) && Object.values(mauJson[nhom]).every((x) => x.nguoiSoat.startsWith('<') && x.ngay.startsWith('<')));
 }
 kiem('phiếu nét: nhóm chưa có sổ tay thì trả null', soanPhieu('0000') === null);
 const xacNhan = docJson('data/ban-chat/ghi-de-tay.json').xacNhanKhongDung;
-kiem('phiếu nét: kho chưa có lời xác nhận nào do máy ghi sẵn cho 5 nhóm thử', NHOM_PHIEU.every((n) => !xacNhan[n]));
+// Chốt danh sách đã ký: thêm, bớt hay đổi một lời xác nhận đều phải sửa dòng này, để không ai (nhất là máy) ghi thêm mà không bị nhìn thấy.
+const DA_KY = ['2106.lamViec', '3004.cheBien', '3004.lamViec', '3824.lamViec', '3926.cheBien', '8517.chatLieu', '8517.cheBien'];
+const trongKho = Object.entries(xacNhan).flatMap(([n, x]) => Object.keys(x).map((id) => `${n}.${id}`)).sort();
+kiem('phiếu nét: kho có đúng 7 lời "không dùng" CEO ký ngày 24/12/2026, không thêm lời nào', giong(trongKho, DA_KY) && Object.values(xacNhan).flatMap((x) => Object.values(x)).every((x) => x.nguoiSoat === 'CEO' && x.ngay === '2026-12-24'), trongKho.join(', '));
+kiem('phiếu nét: cả 7 lời đều có hiệu lực trên thẻ (không lời nào bị máy đã thấy "Có" gạt đi)', DA_KY.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 
 // ---------- 6. Chốt chặn tên máy trong lời xác nhận ----------
 const dungVoi = (nguoiSoat) => dungThe('3926', soTay3926, { tenNhom: { idNut: 'bieu:3926', nguyenVan: 'Các sản phẩm khác bằng plastic' }, xacNhanKhongDung: { cheBien: { nguoiSoat, ngay: '2026-12-24' } } }).net.cheBien.trangThai;
@@ -239,7 +245,24 @@ const phuNt = dk8517.filter((x) => x.ngoaiLeCua);
 kiem('ngoại lệ: điều kiện sổ tay có ngoại lệ thì kèm một mệnh đề hỏi riêng ngoại lệ, trỏ về điều kiện chính', phuNt.length > 0 && phuNt.every((x) => x.dk === `${x.ngoaiLeCua}~nt` && dk8517.some((y) => y.dk === x.ngoaiLeCua)));
 kiem('ngoại lệ: bộ phận của hàng nhóm 85.17 nằm trong mệnh đề ngoại lệ của điều kiện vào nhóm', phuNt.some((x) => x.bac === 4 && x.menhDe.includes('bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng')));
 const vaoL2 = docJson(`${THU_MUC_LUOT_2}/so-tay-vao.json`);
-kiem('ngoại lệ: mệnh đề dựng từ mục boPhan trùng từng chữ với mệnh đề đã hỏi hai mô hình ở lượt 2', phuNt.every((x) => giong(vaoL2.dieuKien[x.dk], x)) && dk8517.every((x) => giong(vaoL2.dieuKien[x.dk], x)));
+// Bỏ nhãn trục khi so: nhãn là chỗ xếp của kho hôm nay, không nằm trong câu đã hỏi mô hình, và được phép đổi khi có người xếp lại.
+const boNhanTruc = (x) => x && ({ ...x, chiTiet: (x.chiTiet || []).map(({ truc, ...con }) => con) });
+kiem('ngoại lệ: mệnh đề dựng từ mục boPhan trùng từng chữ với mệnh đề đã hỏi hai mô hình ở lượt 2', dk8517.every((x) => giong(boNhanTruc(vaoL2.dieuKien[x.dk]), boNhanTruc(x))));
+const daDu = NHOM_THU.filter((n) => { const t = dungTheChoNhom(n); return t.netChuaThay.length === 0 && t.chuaXep === 0; }).sort();
+kiem('thẻ đầy đủ: cả 5 nhóm thử đã đủ 5 nét và hết điều kiện chưa xếp', giong(daDu, [...NHOM_THU].sort()), daDu.join(', '));
+
+// ---------- Lời "có dùng, máy sót" ----------
+const coDungKho = docJson('data/ban-chat/ghi-de-tay.json').xacNhanCoDung;
+kiem('có dùng: kho có đúng 1 lời CEO ký, nét lamViec của 3926 ở dòng 39269020', giong(Object.entries(coDungKho).flatMap(([n, x]) => Object.keys(x).map((id) => `${n}.${id}`)), ['3926.lamViec']) && coDungKho['3926'].lamViec.nguoiSoat === 'CEO');
+const the3926 = dungTheChoNhom('3926');
+kiem('có dùng: thẻ 3926 ghi CO ở bậc 8, nêu trục và cụm từ, không cộng thêm điều kiện', the3926.net.lamViec.trangThai === 'CO' && the3926.net.lamViec.bacSomNhat === 8 && the3926.net.lamViec.soDieuKien === 0 && the3926.net.lamViec.nguoiSoatThay.trich === 'kéo bằng tay' && the3926.netDung.includes('lamViec'));
+const { netDuocHoiTaiBac } = require('../lib/ban-chat/the-ban-chat.js');
+const { trucNhomDung } = require('../lib/ban-chat/luat-dung-thong-bao.js');
+kiem('có dùng: nét chỉ được hỏi ở bậc 8, và trục vào danh sách trục nhóm dùng', netDuocHoiTaiBac(the3926, 'lamViec', 8) && !netDuocHoiTaiBac(the3926, 'lamViec', 4) && !netDuocHoiTaiBac(the3926, 'lamViec', 6) && trucNhomDung(the3926).includes('lamViec.nguonNangLuong'));
+const thuCo = (doi, khong) => dungThe('3926', soTay3926, { xacNhanCoDung: { lamViec: { ...coDungKho['3926'].lamViec, ...doi } }, xacNhanKhongDung: khong || {} }).net.lamViec.trangThai;
+for (const [ten, doi] of [['cụm từ không có trong ô trích', { trich: 'chạy bằng điện' }], ['trục thuộc nét khác', { truc: 'congDung.dungCho' }], ['trục không có thật', { truc: 'lamViec.xyz' }], ['mã ngoài nhóm', { ma: '84145110' }],
+  ['mã khác dòng có cụm từ', { ma: '39269010' }], ['tên máy ký', { nguoiSoat: 'Claude' }], ['thiếu ngày', { ngay: '' }], ['thiếu cụm từ', { trich: '' }]]) kiem(`có dùng: ${ten} thì lời không có giá trị`, thuCo(doi) === 'CHUA_THAY');
+kiem('có dùng: có chữ luật chỉ ra thì thắng lời "không dùng"', thuCo({}, { lamViec: { nguoiSoat: 'A', ngay: '2026-12-24' } }) === 'CO');
 kiem('ngoại lệ: sổ tay không nói bộ phận ở lại nhóm thì không tự thêm ngoại lệ', ngoaiLeBoPhan({ boPhan: { quyTac: 'Chú giải 2(b)', tomTat: 'Bộ phận được phân loại vào nhóm 84.73.' } }, '8471').length === 0 && ngoaiLeBoPhan({}, '8517').length === 0);
 // Ca QT nêu ở #3317: khối sổ tay gửi mô hình không được nói bộ phận bị trừ khỏi nhóm, và phải còn dòng Bộ phận.
 for (const [ten, lines] of [['không chọn dòng', null], ['ba dòng QT thử', ['85177921', '85177929', '85171300']]]) {
@@ -283,6 +306,28 @@ kiem('bảng 8517: ba thông báo bộ phận 85177921 không còn bị đẩy r
 kiem('bảng 8517: bộ phận điện thoại qua được cấp nhóm', kqSong['bp-dien-thoai'] === 'DUNG_DICH' || kqSong['bp-dien-thoai'] === 'THIEU_DU_KIEN', kqSong['bp-dien-thoai']);
 kiem('bảng 8517: loa điện thoại đã có nhóm riêng 85.18 nên không vào 85.17 (Chú giải 2(a) Phần XVI)', kqSong['bp-loa'] === 'NGOAI_PHAM_VI', kqSong['bp-loa']);
 kiem('bảng 8517: hàng không phải thiết bị cũng không phải bộ phận thì vẫn ngoài nhóm', kqSong['bp-hang-khac'] === 'NGOAI_PHAM_VI', kqSong['bp-hang-khac']);
+
+// ---------- Cùng khuôn lỗi ở 84.79, 85.43, 90.31: bảng cấp nhóm phải có vế cho bộ phận ----------
+const NHOM_BO_PHAN = {
+  8479: { dich: '84799090', may: ['8101', '8102'], loai: ['8103'], boPhan: '8104', rieng: ['8105', '8106', '8107'] },
+  8543: { dich: '85439090', may: ['8101', '8102', '8103'], loai: ['8104'], boPhan: '8105', rieng: ['8106', '8107', '8108'] },
+  9031: { dich: '90319090', may: ['8102', '8104'], loai: ['8101', '8103'], boPhan: '8105', rieng: ['8106'] },
+};
+const caNhom = [];
+for (const [n, c] of Object.entries(NHOM_BO_PHAN)) {
+  const gan = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [`${D}${n}:${k}`, v]));
+  const nen = gan(Object.fromEntries([...c.may, ...c.loai, ...c.rieng].map((k) => [k, false])));
+  const ca = (ten, them) => caNhom.push({ id: `${n}-${ten}`, soTb: `${n}-${ten}`, nhom: n, ma: c.dich, thieuPhieu: false, viDu: { trich: `tb:${n}-${ten}`, cha: `bieu:${n}`, ganDieuKien: { ...nen, ...gan(them) }, dich: `bieu:${c.dich}` } });
+  ca('bo-phan', { [c.boPhan]: true });
+  ca('co-nhom-rieng', { [c.boPhan]: true, [c.rieng[0]]: true });
+  ca('khong-phai', { [c.boPhan]: false });
+}
+const kqNhom = Object.fromEntries((await caThu.doQuaBang(caNhom)).map((x) => [x.soTb, x.ketQua]));
+for (const n of Object.keys(NHOM_BO_PHAN)) {
+  kiem(`bảng ${n}: bộ phận dùng cho máy của nhóm không bị đẩy ra ngoài nhóm`, ['DUNG_DICH', 'THIEU_DU_KIEN'].includes(kqNhom[`${n}-bo-phan`]), kqNhom[`${n}-bo-phan`]);
+  kiem(`bảng ${n}: bộ phận đã có nhóm riêng thì ra ngoài nhóm`, kqNhom[`${n}-co-nhom-rieng`] === 'NGOAI_PHAM_VI', kqNhom[`${n}-co-nhom-rieng`]);
+  kiem(`bảng ${n}: hàng không phải máy cũng không phải bộ phận thì ra ngoài nhóm`, kqNhom[`${n}-khong-phai`] === 'NGOAI_PHAM_VI', kqNhom[`${n}-khong-phai`]);
+}
 
 // ---------- Hai ca ngược người soát nêu ở #3308: máy không thấy nét thì không được nói "không dùng" ----------
 for (const [n, net] of [['2523', 'cheBien'], ['4407', 'chatLieu']]) {
