@@ -796,18 +796,20 @@ console.log('\n== Mục chưa chắc thì phải nói chưa chắc ==');
 
 console.log('\n== Cảnh báo VAT: NĐ 174/2025 có phụ lục loại trừ ==');
 {
-  const v = vatReductionOf(taxData['72254090']);
+  // Khối này kiểm lúc nghị định giảm thuế còn hiệu lực: ghim một thời điểm, không đọc đồng hồ thật (không thì từ 01/01/2027 bài tự đỏ).
+  const luc = new Date('2026-12-01T12:00:00+07:00');
+  const v = vatReductionOf(taxData['72254090'], luc);
   check('7225.40.90 KHÔNG được giảm VAT', v?.eligible === false);
   check('thuế suất đang áp là 10%', v?.rate === '10');
   check('dẫn đúng nghị định', v?.legalBasis === '174/2025/NĐ-CP');
   check('mức cảnh báo là warning', v?.severity === 'warning');
-  check('có câu cảnh báo đọc được', /KHÔNG được giảm/.test(vatWarningTextOf(taxData['72254090']) || ''));
+  check('có câu cảnh báo đọc được', /KHÔNG được giảm/.test(vatWarningTextOf(taxData['72254090'], luc) || ''));
 
-  const ok = vatReductionOf(taxData['96170010']);
+  const ok = vatReductionOf(taxData['96170010'], luc);
   check('9617.00.10 đang ở mức đã giảm 8%', ok?.reduced === true && ok?.rate === '8');
-  check('mã được giảm thì không cảnh báo', vatWarningTextOf(taxData['96170010']) === null);
+  check('mã được giảm thì không cảnh báo', vatWarningTextOf(taxData['96170010'], luc) === null);
 
-  const blocked = Object.values(taxData).filter((r) => vatReductionOf(r)?.eligible === false).length;
+  const blocked = Object.values(taxData).filter((r) => vatReductionOf(r, luc)?.eligible === false).length;
   check('quét được cả nghìn mã bị loại trừ', blocked > 1000, `hiện ${blocked}`);
 }
 
