@@ -135,6 +135,14 @@ ca(CHUNG, 'dòng có chữ chỉ mã thuế kèm dãy 4 chữ số bị thay c�
   const giu = 'Thép HSS 6542, HS-4500B bền 5000 giờ.\nNhãn HS loại A.'; assert.equal((await chay('Van HS-4500B', { lap: { tenHang: 'Van', maHang: ['HS-4500B'] }, tim: () => [trangTim('a', giu)] })).bangChungWeb[0].doanTrich, giu);
   assert.deepEqual((await chay('Van bi mã HS là gì', { lap: { tenHang: 'Van bi', cauTim: ['Van bi mã HS là gì'] } })).so.tim, ['Van bi']);
 });
+ca(CHUNG, 'nhãn mã thuế và số nằm hai dòng: dòng số bị thay; tên máy HS-200, chữ GHS, câu văn có chữ HS không làm mất dòng thông số đứng sau; dòng ngắn còn nguyên', async () => {
+  const qua = async (chu, khach = 'Van', maHang = []) => (await chay(khach, { lap: { tenHang: 'Van', maHang }, tim: () => [trangTim('a', chu)], doc: () => chu })).bangChungWeb[0].doanTrich; const B = '[bỏ dòng có mã thuế]';
+  for (const [vao, ra] of [['Van\nHS Code\n2924199090\nStorage Class\n1200 kg', `Van\nHS Code\n${B}\nStorage Class\n1200 kg`], ['Van\nMã HS:\n8481.80\nĐồng', `Van\nMã HS:\n${B}\nĐồng`], ['Van\n商品税号\n84818099', `Van\n商品税号\n${B}`],
+    ['Van | HS Code | Nặng\nA1 | 8481.80 | 1200 g\nA2 | - | 1300 g\nA3 | 84818099 | 5 g', `Van | HS Code | Nặng\n${B}\nA2 | - | 1300 g\n${B}`]]) assert.equal(await qua(vao), ra);
+  assert.ok(!(await qua('Van\nHS Code\n\n2924199090\n\nVan đồng')).includes('2924'));
+  for (const giu of ['Van\nHS-200\n2000 W\nHS 200 V\n1500 vòng', 'Van\nHarmonized System of Classification and Labelling (GHS)\nUN 2811', 'Van\nHỏi mã HS trước khi đặt hàng.\nCông suất 1500 W', 'Van\nHS Code\nđang cập nhật\nCông suất 1500 W', 'Van\nSPI-606\nGreen\n150~200 PS']) assert.equal(await qua(giu), giu);
+  assert.equal(await qua('Van\nHS\nKX-4500', 'Van KX-4500', ['KX-4500']), 'Van\nHS\nKX-4500');
+});
 ca(CHUNG, 'AI trỏ dòng có mã thuế thì máy che cả dòng: ở đoạn trích, tiêu đề, chỗ lệch, câu tìm vòng 2 và lần xem sau; trỏ sai chỗ thì ghi vết', async () => {
   const chu = 'Van đồng.\nTariff no. 8481.80 cho van.\nThân đồng thau.'; const kq = await chay('Van inox', { lap: { tenHang: 'Van' }, tim: (c) => [trangTim(c === 'Van' ? 'a' : 'b', c === 'Van' ? chu : 'Đồng thau là hợp kim.', c === 'Van' ? 'Van 8481' : 'Đồng')],
     xem: (k) => ({ trang: [{ so: 1, loai: 'HANG', dong: [1, 2], maThue: [2, 0, 2, 99] }], lech: [{ a: 'K1', b: '1.2' }], cauTim: [{ cau: 'Tariff 8481', dong: '1.2' }, { cau: 'đồng thau', dong: '1.3' }] }), xem2: troVao() });
@@ -224,6 +232,7 @@ const DOT_BIEN = [
   [KHONG, 'không lấy tiêu đề', 'if (laTieuDe(tren)) { ra.add(k); daCo = true; }', 'if (laTieuDe(tren)) { daCo = true; }'], [KHONG, 'chỉ lấy một tiêu đề', '{ ra.add(k); daCo = true; }', '{ ra.add(k); break; }'], [KHONG, 'dừng tìm tiêu đề ở đoạn đầu tiên phía trên', 'else if (daCo) break;', 'else break;'], [KHONG, 'lấy mọi tiêu đề tới đầu trang', 'else if (daCo) break;', ''],
   [KHONG, 'tiêu đề không kéo đoạn dưới', 'if (laTieuDe(goc)) {', 'if (false) {'], [KHONG, 'bảng mất dòng tên cột', ' || !oBang(k - 1)', ''], [KHONG, 'bảng mất ghi chú', ' || !oBang(k) || ', ' || '], [KHONG, 'không báo chỗ bỏ cách', 'return n ? `\\n[bỏ ${n} dòng]\\n`', "return n ? '\\n'"],
   [KHONG, 'cắt đoạn cho vừa mức', 'if (ra.length > tran) {', 'if (ra.length > tran) { giu = moi; chu = ra.slice(0, tran); } else if (false) {'], [KHONG, 'không đếm đoạn bị bỏ', 'boDoan += 1;', ''], [KHONG, 'dùng dòng cuối bị cắt dở', 'if (doc.length < chu.length) ds.pop();', ''],
+  [CHUNG, 'số nằm dưới nhãn mã thuế không bị che', 'if (!laThue && (o.length > 1', 'if (false && (o.length > 1'], [CHUNG, 'cột mã thuế của bảng không được che', 'o.findIndex((x) => RE_NHAN_THUE.test(boMa(x)))', '0'], [CHUNG, 'tên máy HS-200 bị coi là nhãn', '(?!\\\\P{L}*\\\\d)', ''], [CHUNG, 'câu văn có chữ HS bị coi là nhãn', '|| dangNhan(d))', '|| true)'], [CHUNG, 'nhãn che cả các dòng về sau', 'if (cho?.cot < 0) cho = null; ', ''],
 ];
 let song = 0;
 for (const [nhom, ten, cu, moi] of hong.length ? [] : DOT_BIEN) {
