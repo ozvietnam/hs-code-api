@@ -256,11 +256,38 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   gth = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: true });
   check('trang lạc bị bỏ khỏi pages, giữ cùng chương, đồng thuận 8536, queryKind name', gth.mic?.pages.length === 2 && gth.mic.droppedOffChapter === 1 && gth.mic.consensus.heading4 === '8536' && gth.mic.queryKind === 'name' && !/Fishing Rod/.test(gth.pack), JSON.stringify(gth.mic));
   micMod.micLookup = savedMic;
-  // 8c2. Khối chính sách luôn ghi "không có yêu cầu quản lý bắt buộc" kể cả mã phải xin phép: bật HS_GOI_BO_CHINH_SACH thì bỏ hẳn, phần khác của gói giữ nguyên.
-  const doi = async (co) => { const cu = process.env.HS_GOI_BO_CHINH_SACH; if (co) process.env.HS_GOI_BO_CHINH_SACH = co; else delete process.env.HS_GOI_BO_CHINH_SACH; const { pack } = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: false }); if (cu === undefined) delete process.env.HS_GOI_BO_CHINH_SACH; else process.env.HS_GOI_BO_CHINH_SACH = cu; return pack; };
-  const [tat, bat] = [await doi(''), await doi('on')];
-  check('bật HS_GOI_BO_CHINH_SACH: gói vòng 2 không còn câu sai về chính sách', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat), bat.slice(0, 200));
-  check('bật HS_GOI_BO_CHINH_SACH: các khối khác của gói còn đủ', ['HỒ SƠ GỐC', 'GIẢ THUYẾT VÒNG 1', 'CHÚ GIẢI', 'TIỀN LỆ OZ'].every((k) => bat.includes(k)));
+  // 8c2. HS_GOI_CAY_BIEU (mặc định TẮT): gói vòng 2 in trọn cây biểu đủ tiêu đề cha, bỏ khối chính sách luôn ghi sai; sổ tay, cổng và số lượt AI như cũ.
+  const { headingBlock } = require('../lib/engine-loop.js');
+  const { taxData } = require('../lib/data.js');
+  const voiCo = async (co, fn) => {
+    const cu = [process.env.HS_GOI_CAY_BIEU, process.env.HS_SO_TAY];
+    process.env.HS_SO_TAY = 'full'; if (co) process.env.HS_GOI_CAY_BIEU = 'on'; else delete process.env.HS_GOI_CAY_BIEU;
+    try { return await fn(); } finally { ['HS_GOI_CAY_BIEU', 'HS_SO_TAY'].forEach((k, i) => { if (cu[i] === undefined) delete process.env[k]; else process.env[k] = cu[i]; }); }
+  };
+  const goi = (co, r1, them = {}) => voiCo(co, async () => (await gather(r1, { tenHang: 'ổ cắm', ...them }, { micAllowed: false })).pack);
+  const khoi = (co, h4) => voiCo(co, () => headingBlock(h4, ''));
+  const cay = (k) => k.split(/\n {2}Cây biểu thuế nhóm .*:\n/)[1].split('\n');
+  const truocBieu = (k) => k.split(/\n {2}(?:Cây biểu thuế nhóm|Dòng biểu thuế \()/)[0];
+  const [tat, bat] = [await goi(false, R1_SOCKET), await goi(true, R1_SOCKET)];
+  check('bật HS_GOI_CAY_BIEU: không còn câu sai về chính sách; sổ tay y như khi tắt; tắt thì không có cây', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat) && !/Cây biểu thuế/.test(tat) && truocBieu(bat) === truocBieu(tat) && truocBieu(await khoi(true, '2304')) === truocBieu(await khoi(false, '2304')) && /TIỀN LỆ OZ/.test(bat));
+  // Các tiêu đề cha của một mã, đọc lại từ chính chữ AI nhận: dòng gần nhất phía trên thụt ít hơn. Trạm nghiền đá từng ra 847410; bép hàn #3231 ra 85159029;
+  // túi PE/PA/EVOH #3148 ra 39232119, vì danh sách cũ chỉ có tên dòng cuối. 98.08: dòng tiêu đề mang lại mã nhóm.
+  const chaCua = async (ma) => {
+    const L = cay(await khoi(true, ma.slice(0, 4))); const thut = (l) => /^ */.exec(l)[0].length; const cha = [];
+    let i = L.findIndex((l) => l.trim().startsWith(`${ma} `));
+    for (let g = i < 0 ? 0 : thut(L[i]); i > 0 && g > 0; i -= 1) if (thut(L[i - 1]) < g) { cha.unshift(L[i - 1].trim()); g = thut(L[i - 1]); }
+    return cha.join(' > ');
+  };
+  const CHA = { 84742011: /847420 Máy nghiền hoặc xay: > Hoạt động bằng điện:$/, 85159029: /tấm mạch in/, 85159090: /851590 Bộ phận:$/, 39232119: /392321 [^>]*etylen: > Túi vô trùng/, 39232199: /392321 [^>]*etylen: > Loại khác:$/, 98080090: /^9808 [^>]*> Loại khác:$/ };
+  const saiCha = []; for (const [ma, re] of Object.entries(CHA)) { const c = await chaCua(ma); if (!re.test(c)) saiCha.push([ma, c]); }
+  check('cây biểu: dòng 8 số cùng tên phân biệt được bằng tiêu đề cha', !saiCha.length, JSON.stringify(saiCha));
+  const thieu = []; for (const h4 of ['8703', '8704', '9849', '9811', '0501']) { const L = cay(await khoi(true, h4)); const ma = Object.keys(taxData).filter((k) => k.startsWith(h4)); if (ma.some((m) => L.filter((l) => l.trim().startsWith(`${m} `)).length !== 1)) thieu.push(h4); }
+  check('cây in trọn, mỗi dòng 8 số đúng một lần, kể cả nhóm dài và dòng lặp ở Chương 98; dòng cùng chữ ở 98.11 kèm mã hàng tương ứng', !thieu.length && (await khoi(true, '9811')).match(/^ 981100[19]0 .*mã hàng tương ứng: \d/gm)?.length === 2, JSON.stringify(thieu));
+  const R1_BIA = { ...R1_SOCKET, hypotheses: [{ chapter: '84', heading4: '8474', subheading6: '847412', why: 'x', confidence: 80 }, { chapter: '84', heading4: '8474', subheading6: '847420', why: 'y', confidence: 60 }] };
+  r = await voiCo(true, () => run({ tenHang: 'trạm nghiền đá' }, [R1_BIA, { decision: 'CHOT', hs: '84742011', confidence: 80, reason: 'x', basis: [], conditions: [], alternatives: [], questions: [] }]));
+  check('phân nhóm 6 số vòng 1 nêu mà biểu không có (847412) bị bỏ trống ở gói và ở hồ sơ trả ra, mã có thật giữ nguyên; tắt thì giữ cả hai', !/847412/.test(calls[1].user) && r.dossier.hypotheses.map((h) => h.subheading6).join() === ',847420' && /847412/.test(await goi(false, R1_BIA)));
+  const ncc = (p) => p.slice(p.indexOf('NHÀ CUNG CẤP KHAI HS'));
+  check('nhà cung cấp khai mã: nhóm đã có cây thì trỏ về cây, không in lại danh sách phẳng; tắt thì in như cũ', !/^ {4}\d{8} /m.test(ncc(await goi(true, R1_SOCKET, { supplierHs: '8703800099' }))) && /phân nhóm 870380: xem cây/.test(await goi(true, R1_SOCKET, { supplierHs: '8703800099' })) && /phân nhóm 870380:\n {4}87038011 /.test(await goi(false, R1_SOCKET, { supplierHs: '8703800099' })));
 }
 
 // 8d. Backlog 09 bước 2: 3 truy vấn made-in-china bắn ĐỒNG THỜI (không xếp hàng chờ nhau) nhưng vẫn
