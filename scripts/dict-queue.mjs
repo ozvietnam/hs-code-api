@@ -114,7 +114,6 @@ if (claim || done || release) {
 
 /* ---------- tín hiệu ---------- */
 const aliases = require(join(ROOT, 'data', 'hs-aliases.json')).aliases || [];
-const context = require(join(ROOT, 'data', 'hs-context.json')).context || {};
 const worklistPath = join(ROOT, 'data', 'conflict-worklist.json');
 const clusters = existsSync(worklistPath) ? JSON.parse(readFileSync(worklistPath, 'utf8')).clusters || [] : [];
 
@@ -141,7 +140,7 @@ function tierOf(h, sig) {
 const rows = [];
 for (const h of allHeadings(tax)) {
   const leaves = leavesOf(tax, h);
-  const residual = leaves.filter((k) => context[k]).length;
+  const residual = leaves.filter((k) => /loại khác/i.test(tax[k].vn)).length;
   const o = oz[h] || { count: 0, leaves: new Set() };
   const sig = {
     leaf: leaves.length,

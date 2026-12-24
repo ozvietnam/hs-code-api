@@ -5,7 +5,7 @@ thuế và người đi khai nói hai thứ tiếng khác nhau.**
 
 | Lớp | File | Nguồn | Phủ được gì |
 |---|---|---|---|
-| Ngữ cảnh dòng dư | `data/hs-context.json` | câu phân biệt do AI viết, đã rút gọn | 3.383 mã tên chứa "Loại khác" |
+| Ngữ cảnh dòng dư | `data/bieu-thue/2026.04.05/breadcrumb.json.gz` | tên các dòng tiêu đề cha, nguyên văn biểu thuế | 3.383 mã tên chứa "Loại khác" |
 | Từ điển tên thương mại | `data/trade-synonyms.json` | người soạn, đọc biểu thuế | ngành Oz chưa có tờ khai (chương 72–81…) |
 | Cảnh báo VAT | `lib/vat-reduction.js` | `giam_vat` sẵn có trong `tax.json` | 1.561 mã không được giảm theo NĐ 174/2025 |
 
@@ -32,16 +32,15 @@ tiêu đề nhóm đã bị lược bỏ khi dựng dữ liệu.
 đó gán "Chấn lưu dùng cho đèn phóng" (`85041000`) làm cha của `85044090` — hai
 mặt hàng không liên quan gì nhau.
 
-Thứ dùng được là câu "Lưu ý phân biệt" trong `data/hs-context.json`:
+Thứ dùng được là các dòng tiêu đề cha nguyên văn (`duongDanNguyenVan` trong `lib/hs-breadcrumb.js`):
 
 ```
-72254090 → "Thép hợp kim khác (không phải không gỉ), dạng cuộn dẹt, chiều rộng
-            ≥ 600mm. Phân biệt với 7208-7210 (không hợp kim), 7219 (không gỉ)
-            và 7226 (chiều rộng < 600mm)."
+72254090 → "Thép hợp kim khác được cán phẳng, có chiều rộng từ 600 mm trở lên
+            - Loại khác, chưa được gia công quá mức cán nóng, không ở dạng cuộn:"
 ```
 
-Tệp này 1,4 MB, đủ nhẹ để tầng tìm kiếm nạp (+12 ms cold start). Kho AI gốc 32 MB mà nó được cắt ra đã xoá
-(23/12/2026, còn trong lịch sử git); muốn sửa câu nào thì sửa thẳng ở đây, theo nguyên văn chú giải.
+Trước 24/12/2026 lớp này đọc `data/hs-context.json`, câu do AI viết. Kho đó đã xoá: ngay ở `72254090` nó
+ghi "dạng cuộn dẹt", ngược với biểu thuế.
 
 ### Cách tầng tìm kiếm dùng nó
 
@@ -51,8 +50,8 @@ quét thẳng chuỗi cho từng dòng trong 12.000 dòng và làm benchmark 763
 chạy quá 5 phút CPU — đừng quay lại cách đó.
 
 Cửa vào cho dòng dư đòi **cả hai**: ≥ 2 token khớp **và** tỉ lệ khớp ≥ 0,4. Chỉ
-đếm số lượng thì câu mô tả chung chung ("Là máy móc có chức năng cơ khí riêng
-biệt…") kéo 908 dòng dư vào mọi truy vấn dài.
+đếm số lượng thì tên nhóm dài kéo hàng trăm dòng dư vào mọi truy vấn dài. Dòng chưa qua cửa cũng không
+được cộng điểm.
 
 ---
 

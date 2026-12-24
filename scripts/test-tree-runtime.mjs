@@ -8,7 +8,7 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const { getTreeMeta, buildChapterTree, buildChapterMeta } = require('../lib/tree-metadata.js');
-const { breadcrumbOf, contextOf } = require('../lib/hs-breadcrumb.js');
+const { breadcrumbOf, contextPlainOf } = require('../lib/hs-breadcrumb.js');
 const { namedSiblingLeaves } = require('../lib/hs-tree.js');
 const { taxData } = require('../lib/data.js');
 
@@ -51,7 +51,7 @@ const check = (name, cond, extra = '') => { if (cond) { pass += 1; console.log(`
   check('breadcrumb 39269099: anhEmCoTen tầng gần (39269091–93) + truDayDu đủ cả tầng 392690', b3.anhEmCoTen.join() === '39269091,39269092,39269093' && b3.truDayDu.length === 10 && ['39269010', '3926903', '3926908'].every((h) => b3.truDayDu.includes(h)) && b3.toTienCoTen === '392690', JSON.stringify(b3.truDayDu));
   const b2 = breadcrumbOf('85042119');
   check('breadcrumb: tiêu đề bị lược hiện trong levels, parentSuyRa=true', b2.levels.some((l) => /Tiêu đề 8504211/.test(l)) && b2.parentSuyRa === true);
-  check('breadcrumb: mã cụt / không tồn tại → null; mã thường không có ngữ cảnh dư', breadcrumbOf('7225') === null && breadcrumbOf('99999999') === null && contextOf('96170010') === null);
+  check('breadcrumb: mã cụt / không tồn tại → null; mã thường không có ngữ cảnh dư', breadcrumbOf('7225') === null && breadcrumbOf('99999999') === null && contextPlainOf('96170010') === '');
   const n = breadcrumbOf('96170010');
   check('breadcrumb: mã có tên mô tả → không residual, vẫn có trail', n.isResidual === false && Boolean(n.trail));
 }

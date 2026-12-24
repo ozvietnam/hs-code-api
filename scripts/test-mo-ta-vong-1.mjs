@@ -18,13 +18,12 @@ test('anchorTenBieuThue: tên khách đã đúng tinh thần biểu thuế → g
   assert.equal(a, 'Máy tính xách tay Dell Latitude');
 });
 
-test('anchorTenBieuThue: dòng "Loại khác" → thay bằng scopeVi (phạm vi thật)', () => {
+test('anchorTenBieuThue: dòng "Loại khác" → thay bằng tên nhóm', () => {
   const a = anchorTenBieuThue({
     tenHangKhach: 'Bàn làm việc gỗ',
-    breadcrumb: { selfVi: 'Loại khác', scopeVi: 'Đồ gỗ khác: đồ dùng nội thất dùng trong phòng làm việc' },
+    breadcrumb: { selfVi: 'Loại khác', headingVi: 'Đồ nội thất khác và các bộ phận của chúng.' },
   });
-  assert.ok(a.includes('Đồ gỗ khác'));
-  assert.ok(!a.startsWith('Loại khác'));
+  assert.equal(a, 'Đồ nội thất khác và các bộ phận của chúng');
 });
 
 test('gopMoTaPhapLy: thứ tự neo biểu thuế → nhận diện → thông số bắt buộc → loại trừ → xuất xứ; không vượt 200', () => {

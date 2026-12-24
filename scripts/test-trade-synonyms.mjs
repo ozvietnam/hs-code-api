@@ -28,7 +28,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { lookupTradeTerms, tradeTermStats } = require(join(ROOT, 'lib', 'trade-synonyms.js'));
 const { searchCandidates } = require(join(ROOT, 'lib', 'search-utils.js'));
 const { tradeClassifyHints, biCamTrade, tradePreferredHs } = require(join(ROOT, 'lib', 'trade-classify-hints.js'));
-const { breadcrumbOf, contextOf } = require(join(ROOT, 'lib', 'hs-breadcrumb.js'));
+const { breadcrumbOf, contextPlainOf } = require(join(ROOT, 'lib', 'hs-breadcrumb.js'));
 const { vatReductionOf, vatWarningTextOf } = require(join(ROOT, 'lib', 'vat-reduction.js'));
 const taxData = require(join(ROOT, 'data', 'tax.json'));
 const thesaurus = require(join(ROOT, 'data', 'trade-synonyms.json'));
@@ -818,7 +818,8 @@ console.log('\n== Breadcrumb: mã "Loại khác" phải nói được mình là 
   const b = breadcrumbOf('72254090');
   check('có chuỗi phân cấp', Boolean(b?.trail));
   check('nhận ra đây là dòng dư', b?.isResidual === true);
-  check('nêu phạm vi thật (khổ ≥ 600mm)', /600/.test(b?.scopeVi || ''));
+  check('ngữ cảnh tìm kiếm là tên dòng tiêu đề trong biểu thuế (khổ từ 600 mm, không ở dạng cuộn)', /rong tu 600 mm tro len.*khong o dang cuon/.test(contextPlainOf('72254090')), contextPlainOf('72254090'));
+  check('không còn chữ AI trong breadcrumb', !('scopeVi' in (b || {})));
   check('liệt kê mã anh em thật từ cây (anhEmCoTen / truDayDu)', (b?.anhEmCoTen || b?.truDayDu || []).length > 0 && !('excludesVi' in (b || {})));
   check('có đủ các cấp phần/chương/nhóm', (b?.levels || []).length >= 4);
 
@@ -828,7 +829,20 @@ console.log('\n== Breadcrumb: mã "Loại khác" phải nói được mình là 
 
   check('mã không tồn tại trả null', breadcrumbOf('99999999') === null);
   check('mã cụt trả null', breadcrumbOf('7225') === null);
-  check('mã thường không có ngữ cảnh dư', contextOf('96170010') === null);
+  check('mã thường không có ngữ cảnh dư', contextPlainOf('96170010') === '');
+}
+
+console.log('\n== Tên dòng cha của dòng "Loại khác" giúp tìm kiếm, nhưng chỉ khi khớp đủ ==');
+{
+  const chay = (q, che) => {
+    process.env.HS_CONTEXT_SEARCH = che;
+    try { return searchCandidates(q, { topCandidates: 20 }).map((c) => `${c.hsCode}:${c.score}`); } finally { delete process.env.HS_CONTEXT_SEARCH; }
+  };
+  const ngan = 'thép hợp kim cán phẳng chiều rộng 600mm';
+  const hang = (che) => chay(ngan, che).findIndex((x) => x.startsWith('7225'));
+  check('khớp đủ tên dòng cha: nhóm 72.25 đứng cao hơn so với khi tắt lớp này', hang('on') >= 0 && hang('on') < hang('off'), `${hang('on')} so với ${hang('off')}`);
+  const dai = 'Hợp kim Ferro có lõi là Ca, dạng dây, thành phần lõi Ca trên 97 phần trăm, đường kính dây 9 mm, dùng để điều chỉnh thành phần hoá học của nước thép trong lò luyện, đóng cuộn trên giá gỗ';
+  check('mô tả dài chỉ trùng rời vài từ: không cộng điểm, kết quả như khi tắt', chay(dai, 'on').join() === chay(dai, 'off').join(), chay(dai, 'on').join(' '));
 }
 
 console.log('\n== Không phá luồng cũ ==');
