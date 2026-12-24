@@ -60,6 +60,9 @@ rồi nói hàng này hay bị kéo về đâu và câu hỏi nào phân định
 }
 ```
 
+`rules[].nguon` (tuỳ chọn): số hiệu thông báo trong `sourceRefs`, hoặc mã một câu chú giải trong `data/luat-goc/chuong.jsonl`, làm căn cứ cho riêng dòng đó. Bắt buộc ở mục có dẫn một thông báo đã bị
+thay thế; `scripts/test-confusion-pairs.mjs` kiểm từng dòng.
+
 Nhóm (`group`): `cam-bien-do-luong`, `motor-drive-servo`, `board-module-hmi`,
 `bom-van-may-nen`, `robot-agv`, `dien-cong-tac-nguon`, `may-cong-cu`,
 `thiet-bi-quang`, `may-in`, `thiet-bi-nhiet`, `may-dong-goi`, `khac`; đợt 5
