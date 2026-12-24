@@ -37,6 +37,13 @@ await test('1c. tên tiếng Trung: câu của từ điển không làm mất ph
   assert.ok(kq.includes('640'), 'cách đọc của từ điển vẫn có mặt');
 });
 
+await test('1d. năm nhóm đọc đầu (cửa sổ chọn câu hỏi cho khách) xếp theo lời khách; nhóm do từ điển đẩy lên đứng sau, không chiếm chỗ', async () => {
+  const td = (await lapCacTruongHop('Bàn chải giày da lộn', { soTraVe: 20 }));
+  assert.ok(td.vong.some((v) => v.cachDoc === 'TU_DIEN'), 'ca thử cần từ điển có khớp');
+  assert.ok(td.thuTuDoc.slice(0, 5).includes('9603'), `bàn chải phải còn trong năm nhóm đầu: ${td.thuTuDoc.slice(0, 8)}`);
+  assert.ok(!td.thuTuDoc.slice(0, 5).includes('6404') && td.thuTuDoc.includes('6404'), `giày do từ điển đưa lên đứng sau: ${td.thuTuDoc.slice(0, 8)}`);
+});
+
 await test('2. cacCachDoc mô tả thông báo phân loại: bản chất sau dấu gạch và tên khác trong ngoặc là hai cách đọc riêng', () => {
   const ds = cacCachDoc('Sáp thực vật (chiết xuất từ dầu cọ) — este của các axit béo với glycerol, dạng rắn');
   const theo = Object.fromEntries(ds.map((x) => [x.ten, x.cauTim]));
