@@ -555,12 +555,6 @@
       "moTa": "Quyết định áp dụng thuế phòng vệ thương mại / thuế tạm thời hiện hành."
     },
     {
-      "duongDan": "data/tien-le-thay-the.json",
-      "lop": "TIEN_LE",
-      "aiDoc": ["lib/nguon-loai.js", "lib/tien-le-thay-the.js"],
-      "moTa": "Bảng TB-TCHQ đã bị cơ quan Hải quan sửa đổi hoặc thay thế (thuộc lớp TIEN_LE)."
-    },
-    {
       "duongDan": "data/trade-synonyms.json",
       "lop": "BO_TRO",
       "aiDoc": ["lib/do-thi/dung-bang-canh.js"],
@@ -772,8 +766,8 @@
     {
       "duongDan": "data/gd0/**",
       "lop": "KY_THUAT",
-      "aiDoc": ["lib/embed-pool.js"],
-      "moTa": "Chỉ mục và kết quả đo giai đoạn 0 embedding e5-small."
+      "aiDoc": [],
+      "moTa": "Kết quả đo giai đoạn 0 embedding e5-small (số đo lịch sử)."
     },
     {
       "duongDan": "data/ho-so/hieu-chinh-tien-le.json",
@@ -1008,9 +1002,8 @@
     {
       "duongDan": "data/luat-goc/thong-bao.jsonl",
       "lop": "TIEN_LE",
-      "aiDoc": [],
-      "tuyChon": true,
-      "moTa": "Kho Thông báo kết quả phân loại làm sạch — lớp TIEN_LE riêng (chỉ bước kiểm cuối được nạp; M-19, chờ gộp)."
+      "aiDoc": ["lib/tien-le-thay-the.js"],
+      "moTa": "Kho Thông báo kết quả phân loại làm sạch — lớp TIEN_LE riêng (M-19). Máy chủ đọc lúc chạy hai trường `biThay`, `thayTheCanCu`: nơi ghi duy nhất thông báo nào đã bị thông báo khác thay; thiếu tệp này thì tiền lệ cũ không bị lọc. Nội dung thông báo chỉ bước kiểm cuối được nạp."
     },
     {
       "duongDan": "data/luat-goc/doi-ma.json",

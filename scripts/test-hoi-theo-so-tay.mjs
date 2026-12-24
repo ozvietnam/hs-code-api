@@ -2,7 +2,7 @@
 // HS_HOI_THEO_SO_TAY — câu hỏi gửi khách phải có căn cứ từ sổ tay nhóm 4 số / sổ ranh giới PN6 đã DUYET / trường khai
 // theo nhóm; câu LLM tự nghĩ không khớp sổ → ghiChuThem. Hậu xử lý TẤT ĐỊNH: không LLM, không đổi mã/độ tự tin/status.
 // Ca gốc (qua Cổng 21/11): "Van điện từ khí nén 5/2 thân nhôm, cổng ren 1/4 inch (13 mm), dùng điều khiển xi lanh khí nén"
-// → động cơ dừng 848180 (earlyExitHoi) và hỏi 6 câu LLM (điện áp cuộn dây, model, hãng…).
+// → động cơ dừng 848180 và hỏi 6 câu LLM (điện áp cuộn dây, model, hãng…).
 import './test-isolate-data.mjs';
 import { TEST_DATA_DIR } from './test-isolate-data.mjs';
 import { gieoNhap } from './fixtures/ho-so/nhap-dong-cung.mjs';
@@ -62,7 +62,7 @@ const voi = async (giaTri, fn) => {
   try { return await fn(); } finally { if (cu == null) delete process.env.HS_HOI_THEO_SO_TAY; else process.env.HS_HOI_THEO_SO_TAY = cu; }
 };
 
-// ───────── Ca van 5/2: kết quả động cơ GIẢ LẬP đúng hình dạng phản hồi thật (earlyExitHoi, dừng 848180) ─────────
+// ───────── Ca van 5/2: kết quả động cơ GIẢ LẬP đúng hình dạng phản hồi thật (dừng 848180) ─────────
 const VAN = { tenHang: 'Van điện từ khí nén 5/2 thân nhôm, cổng ren 1/4 inch (13 mm), dùng điều khiển xi lanh khí nén' };
 const CAU_LLM = [
   'Điện áp cuộn dây, dòng điện và công suất tiêu thụ',
@@ -84,7 +84,7 @@ const ketQuaGia = (hs = '848180', raw = VAN, them = {}, alt = []) => ({
     hypotheses: [{ chapter: '84', heading4: hs.slice(0, 4), subheading6: hs.slice(0, 6), confidence: 82 }],
     unknowns: [...CAU_LLM], decision: 'HOI', conditions: CAU_LLM.map((u) => ({ fact: u, status: 'UNKNOWN', evidence: '' })), alternatives: alt.map((h) => ({ hs: h, whyNot: 'còn cân nhắc' })),
   },
-  engine: { name: 'loop', provider: 'minimax', gates: [{ hs, round: 2, unknowns: 6, earlyExitHoi: true }] },
+  engine: { name: 'loop', provider: 'minimax', gates: [{ hs, round: 2, decision: 'HOI' }] },
   ...them,
 });
 // Ca sáng 21/11 nhưng vòng 2 CÒN GIỮ 848120 làm phương án (dossier.alternatives) ⇒ phân nhóm chưa chốt, được hỏi lại.
@@ -300,7 +300,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('mọi ca trên: tối đa 4 câu, status/mã không đổi', [mot, khoa, ap, mach, kqCt].filter(Boolean).every((k) => k.nextAction.questions.length <= 4 && k.status === 'NEED_FACTS' && k.results[0].confidence === 60));
 }
 
-// 7) Qua ĐỘNG CƠ thật (LLM giả): nhánh earlyExitHoi — bật/tắt công tắc cho CÙNG mã, cùng status, cùng số lời LLM.
+// 7) Qua ĐỘNG CƠ thật (LLM giả): vòng 2 trả HOI — bật/tắt công tắc cho CÙNG mã, cùng status, cùng số lời LLM.
 {
   const R1 = {
     product: { nameVi: 'van điện từ khí nén 5/2', nameEn: '5/2 pneumatic solenoid valve', purpose: 'điều khiển xi lanh khí nén', mechanism: 'điện từ', material: 'nhôm', form: 'hoàn chỉnh', evidence: {} },
@@ -315,7 +315,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   });
   const tat = await chay(null);
   const bat = await chay('on');
-  const gon = (o) => JSON.stringify({ s: o.status, r: (o.results || []).map((r) => [r.hs, r.confidence, r.hsLevel]), d: o.dossier?.decision, st: o.soTay?.outcome, ms: o.missingStructured, g: (o.engine?.gates || []).map((g) => [g.round, g.hs, g.earlyExitHoi, g.decision]) });
+  const gon = (o) => JSON.stringify({ s: o.status, r: (o.results || []).map((r) => [r.hs, r.confidence, r.hsLevel]), d: o.dossier?.decision, st: o.soTay?.outcome, ms: o.missingStructured, g: (o.engine?.gates || []).map((g) => [g.round, g.hs, g.decision]) });
   check('động cơ: lượt TẮT là NEED_FACTS/ASK_USER với câu của LLM, không có trường mới', tat.out.status === 'NEED_FACTS' && tat.out.nextAction?.type === 'ASK_USER' && !('canCuCauHoi' in tat.out.nextAction) && !('ghiChuThem' in tat.out.nextAction) && !('hoiTheoSoTay' in tat.out) && tat.out.nextAction.questions.some((q) => /Điện áp cuộn dây/.test(q.questionVi)), { s: tat.out.status, na: tat.out.nextAction });
   check('động cơ: BẬT không đổi status / mã / độ tự tin / quyết định / nhật ký cổng', gon(tat.out) === gon(bat.out), `${gon(tat.out)}\n${gon(bat.out)}`);
   check('động cơ: BẬT không thêm lượt LLM', tat.llm === bat.llm && bat.llm >= 1, { tat: tat.llm, bat: bat.llm });

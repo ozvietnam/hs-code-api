@@ -5,9 +5,10 @@
  *  2. Alias không được là từ chung (kẻo "cảm biến" bắn cảnh báo cho mọi câu).
  *  3. Nhận diện theo tên hàng phải bắt đúng mục, và KHÔNG lan sang câu không liên quan.
  *  4. Mức cảnh báo: gợi ý đầu rơi vào mã DN hay khai sai → HIGH; vào mã HQ ấn định → CHECK.
- *  5. Không nơi nào phát ra nhãn GIR như determination (chỉ girRuleVi hiển thị).
+ *  5. Không nơi nào phát ra nhãn GIR, kể cả girRule của nguồn do AI soạn.
  */
 import './test-isolate-data.mjs';
+import { readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
@@ -105,7 +106,7 @@ check('mục nguồn ghi đáng ngờ có needsReview + reviewNoteVi', review.le
 
 console.log('\n== GIR ==');
 const sample = cp.getEntry('MT-049');
-check('đầu ra không có trường girRulesApplied/basis tự gắn', sample && !('girRulesApplied' in sample) && !('basis' in sample) && typeof sample.girRuleVi !== 'undefined');
+check('đầu ra không có trường girRulesApplied/basis tự gắn', sample && !('girRulesApplied' in sample) && !('basis' in sample) && !('girRuleVi' in sample) && !('girRule' in sample) && Boolean(doc.entries.find((e) => e.id === 'MT-049')?.girRule));
 const withPrec = doc.entries.filter((e) => cp.getEntry(e.id).precedents.length).map((e) => e.id);
 console.log(`  (thông tin) ${withPrec.length} mục nối được tiền lệ TB-TCHQ trong kho: ${withPrec.join(' ')}`);
 
@@ -823,6 +824,46 @@ check(
     && JSON.stringify(lk8704Dedup).length < 7600,
   JSON.stringify({ len: JSON.stringify(lk8704Dedup).length, allPrecKeys8704 })
 );
+
+console.log('\n== Không dòng luật nào dựa trên thông báo đã bị Hải quan thay thế (#3146) ==');
+// Thông báo bị thay lấy từ danhSach() của lib/tien-le-thay-the.js, khớp số hiệu + năm.
+// Mục có dẫn một thông báo như vậy (để giải thích vì sao hay khai nhầm) thì TỪNG DÒNG luật phải ghi `nguon`: thông báo nằm trong sourceRefs của mục,
+// còn hiệu lực, và xếp đúng mã của dòng. Xét theo dòng nên một mã vẫn dùng được cho mặt hàng khác có thông báo còn hiệu lực (DM-04: 5407.20.00 cho vải dạng cuộn).
+const { khoaTb: soTb, danhSach } = require(join(ROOT, 'lib', 'tien-le-thay-the.js'));
+const chiSo = (x) => String(x || '').replace(/\D/g, '');
+const thongBao = readFileSync(join(ROOT, 'data', 'luat-goc', 'thong-bao.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const maCua = new Map(thongBao.map((t) => [soTb(t.so, t.nam), []]));
+for (const t of thongBao) maCua.get(soTb(t.so, t.nam)).push(t.maLucBanHanh);
+const biThay = new Map(danhSach().map((m) => [m.khoa, m.moi.soHieu]));
+// Dòng luật cũng được dựa thẳng vào một câu chú giải chương trong kho luật (ghi mã câu), miễn câu đó gọi đúng nhóm của dòng.
+const cauLuat = new Map(readFileSync(join(ROOT, 'data', 'luat-goc', 'chuong.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((c) => [c.id, c.nguyenVan || '']));
+const loiNguon = (e) => {
+  const khoa = new Map((e.sourceRefs || []).map((r) => [r.reference, soTb(r.reference, r.date || r.year)]));
+  if (![...khoa.values()].some((k) => biThay.has(k))) return [];
+  const loi = (e.rules || []).flatMap((r) => (r.nguon?.length ? r.nguon : [null]).map((n) => {
+    if (cauLuat.has(n)) return cauLuat.get(n).includes(String(r.hs).slice(0, 4).replace(/(..)(..)/, '$1.$2')) ? null : `dòng "${r.ifVi}" ghi ${r.hs}, câu ${n} không nói tới nhóm đó`;
+    const k = khoa.get(n);
+    if (!k) return `dòng "${r.ifVi}" không ghi nguồn có trong sourceRefs`;
+    if (biThay.has(k)) return `dòng "${r.ifVi}" theo ${n}, đã bị ${biThay.get(k)} thay`;
+    return (maCua.get(k) || []).includes(chiSo(r.hs)) ? null : `dòng "${r.ifVi}" ghi ${r.hs}, khác mã trong ${n}`;
+  })).filter(Boolean);
+  const maLuat = new Set((e.rules || []).map((r) => chiSo(r.hs)));
+  return loi.concat((e.correctHs || []).filter((hs) => !maLuat.has(chiSo(hs))).map((hs) => `correctHs ${hs} không có dòng luật nào`)).map((l) => `${e.id}: ${l}`);
+};
+const loiTatCa = doc.entries.flatMap(loiNguon);
+check('mọi dòng luật của mục có dẫn thông báo bị thay đều dựa trên thông báo còn hiệu lực', loiTatCa.length === 0, loiTatCa.join(' | '));
+const goc = (id) => structuredClone(doc.entries.find((e) => e.id === id));
+const them = (id, sua) => { const e = goc(id); sua(e); return loiNguon(e).length; };
+check('ca ngược: dòng theo thông báo bị thay, dòng không ghi nguồn, dòng lệch mã của nguồn, mã đúng không có dòng luật đều bị bắt',
+  them('DM-04', (e) => { e.rules[2] = { ifVi: 'thử', hs: '5407.20.00', nguon: ['1900/TB-TCHQ'] }; }) > 0
+    && them('PT-09', (e) => { e.rules.push({ ifVi: 'thử', hs: '8709.11.00' }); }) === 1
+    && them('DM-04', (e) => { e.rules[2].hs = '5407.20.00'; }) > 0
+    && them('DM-04', (e) => { e.sourceRefs.push({ reference: '606/TB-TCHQ', date: '2021-01-01' }); e.rules[2].nguon = ['606/TB-TCHQ']; }) > 0 // thông báo cũ không có bản ghi riêng trong kho
+    && them('GG-12', (e) => { e.correctHs.push('5603.92.00'); }) === 1 && them('GG-12', (e) => { e.rules[1].hs = '4805.40.00'; }) > 0);
+check('khai theo mã của thông báo bị thay vẫn được cảnh báo (PT-09, GG-12); DM-04 giữ 5407.20.00 cho vải dạng cuộn, 5911.90.90 cho ống đã may',
+  cp.lookupByHs('87091100').some((e) => e.id === 'PT-09' && e.side === 'declared')
+    && cp.confusionAlertsFor('Giấy lọc túi trà', ['56039100']).some((e) => e.id === 'GG-12' && e.severity === 'CHECK' && /thay thế/.test(e.warningVi) && e.rules.length === 2) // CHECK: 56.03 vẫn đúng khi sợi dệt nặng hơn xơ giấy
+    && ['54072000', '59119090'].every((hs) => cp.lookupByHs(hs).some((e) => e.id === 'DM-04' && e.side === 'correct')));
 
 if (failed) {
   console.log(`\n❌ ${failed} kiểm tra thất bại`);
