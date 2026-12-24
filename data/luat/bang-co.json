@@ -1506,10 +1506,17 @@
         "dangChayMayThat": false,
         "chu": "GĐ hs-code-api",
         "ngayXet": "2027-01-15",
-        "the": "#3228",
+        "the": "OZV-3228",
         "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đo 12 tên khó theo docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md trên máy thật: đúng nhóm 4 số khi bật nhiều hơn khi tắt, không tên nào đang đúng thành sai, không câu tìm nào mang chữ riêng của khách, không lượt nào quá hạn trả lời.",
-        "tieuChiTat": "Có câu tìm mang thông tin riêng của khách, có mã thuế từ trang web lọt vào lời nhắc, đúng nhóm giảm so với lúc tắt, hoặc lượt quá giờ tăng."
+        "tieuChiTat": "Có câu tìm mang thông tin riêng của khách, có mã thuế từ trang web lọt vào lời nhắc, đúng nhóm giảm so với lúc tắt, hoặc lượt quá giờ tăng.",
+        "giaHan": [
+          {
+            "tu": "2026-12-22",
+            "den": "2027-01-15",
+            "lyDo": "Đường tra web cũ bị xoá, thay bằng cuộc điều tra mới (#3228); số đo cũ không dùng được cho đường mới."
+          }
+        ]
       }
     },
     {
