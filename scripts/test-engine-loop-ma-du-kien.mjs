@@ -34,7 +34,6 @@ const check = (n, c, x = '') => {
   else { fail += 1; console.log(`FAIL ${n} ${String(x).slice(0, 500)}`); }
 };
 
-// R2 dự phòng nếu earlyExit không chạy (không được dùng tới ở các ca dưới — earlyExitHoi bỏ R2).
 const R2_HOI = (hs) => ({
   decision: 'HOI', hs, confidence: 50, reason: 'thiếu dữ kiện', basis: [], conditions: [], alternatives: [],
   questions: [{ fact: 'thành phần', question: 'Thành phần?', whereToFind: 'nhãn' }],
@@ -69,7 +68,7 @@ const R1_MCF18 = {
 };
 const mcf = await runCa(MCF18, R1_MCF18, R2_HOI('320419'));
 check('OZV-1388 ca 5: kết cục VẪN NEED_FACTS (không CHOT)', mcf.out.status === 'NEED_FACTS', tom(mcf));
-check('OZV-1388 ca 5: câu hỏi giữ nguyên (≥ 1 câu từ unknowns)', (mcf.out.nextAction?.questions || []).length >= 1, tom(mcf));
+check('OZV-1388 ca 5: câu hỏi của vòng 2 còn nguyên (≥ 1 câu)', (mcf.out.nextAction?.questions || []).length >= 1, tom(mcf));
 check('OZV-1388 ca 5: Cổng nhận mã 8 số dự kiến 32041900 ở results[0]', (mcf.out.results?.[0]?.hs || '') === '32041900', tom(mcf));
 check('OZV-1388 ca 5: results[0] gắn cờ duKien=true (chưa chốt, còn phụ thuộc câu trả lời)', mcf.out.results?.[0]?.duKien === true, tom(mcf));
 check('OZV-1388 ca 5: lý do nói rõ "dòng 8 số duy nhất của phân nhóm 320419"',
