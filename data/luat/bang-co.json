@@ -1495,33 +1495,21 @@
         "shadow",
         "on"
       ],
-      "doiQuyetDinhLLM": false,
-      "chu": "mac-agy",
-      "mucDich": "#1830: phát đồng loạt từ t0 máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và đầu nối MiniMax Coding Plan Search (lib/tim-web-minimax.js) dưới trần chung 2500ms (HS_BUOC_0_TRA_WEB_MS kẹp 500–12000ms) ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. Nếu SearXNG đủ 2 bản chất thì trả sớm ngay không chờ MiniMax; ngược lại mới hợp nhất các URL chưa xác minh từ MiniMax (bảo toàn toàn bộ nét SearXNG nếu MiniMax quá giờ/lỗi). GLM (lib/web-facts.js) ngừng gọi mặc định trừ khi tiêm deps.goiZai trong kiểm thử. Chặn nguồn tiền lệ Hải quan / TB-TCHQ (ADR-0004), tẩy nhãn mã HS Anh/Việt/Trung khỏi trích web, ghi URL + đoạn trích xác minh qua lib/xac-minh-nguon.js và gắn nhãn WEB_SIGNAL; câu tìm 0 PII. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. AI tách chữ chỉ hàng khỏi chữ riêng của khách và trỏ dòng nêu bản chất hàng, máy chép nguyên văn và chặn (lib/tri-thuc/dieu-tra-buoc-0.js). on: khối bằng chứng vào lời nhắc vòng 1 và vòng 2 của động cơ hai vòng, tối đa 25 giây, chừa 55 giây cho hai vòng. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi lượt tốn 2 tới 3 lượt AI. Lượt riêng tư không ra máy tìm.",
       "chungCu": {
-        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
+        "tep": "lib/tri-thuc/noi-dieu-tra.js",
         "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
       },
       "bong": {
         "dangChayMayThat": false,
-        "chu": "mac-agy",
-        "ngayXet": "2026-12-22",
-        "the": "OZV-1830",
-        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs (đối chứng 24 mẫu: node scripts/do-bong-buoc-0-tra-web.mjs; xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
-        "tieuChiBat": "Đo bóng trên tập tên hàng có model và lưu lượng thật trên .120: số ca tự đủ bản chất sống còn nhờ tra web tăng rõ rệt, các ca web không ra gì vẫn hỏi khách 100 phần trăm, số ca bịa nét không nguồn hoặc nét sai lọt qua bằng 0, không gợi mã HS ở Bước 0.",
-        "tieuChiTat": "Có bất kỳ ca nào bịa nét không có URL xác minh, gợi mã HS ở Bước 0, lọt thông tin riêng tư khách vào câu tìm, hoặc làm tăng độ trễ vượt ngân sách."
-      }
-    },
-    {
-      "ten": "HS_BUOC_0_TRA_WEB_MS",
-      "macDinh": "2500",
-      "loai": "so",
-      "doiQuyetDinhLLM": false,
-      "chu": "mac-agy",
-      "mucDich": "#1830: trần thời gian chung (ms, kẹp 500–12000) cho một lượt chạy đồng loạt SearXNG + MiniMax ở Bước 0 tra web (lib/tri-thuc/tra-web-buoc-0.js).",
-      "chungCu": {
-        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
-        "doan": "const raw = tuyChon.hanMs !== undefined ? tuyChon.hanMs : env?.['HS_BUOC_0_TRA_WEB_MS'];"
+        "chu": "GĐ hs-code-api",
+        "ngayXet": "2027-01-15",
+        "the": "#3228",
+        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
+        "tieuChiBat": "Đo 12 tên khó theo docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md trên máy thật: đúng nhóm 4 số khi bật nhiều hơn khi tắt, không tên nào đang đúng thành sai, không câu tìm nào mang chữ riêng của khách, không lượt nào quá hạn trả lời.",
+        "tieuChiTat": "Có câu tìm mang thông tin riêng của khách, có mã thuế từ trang web lọt vào lời nhắc, đúng nhóm giảm so với lúc tắt, hoặc lượt quá giờ tăng."
       }
     },
     {

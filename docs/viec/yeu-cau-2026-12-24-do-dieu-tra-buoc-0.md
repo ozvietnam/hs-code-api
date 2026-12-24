@@ -1,0 +1,48 @@
+# Yêu cầu: tắt chạy bóng tra web Bước 0, rồi đo 12 tên khó trên `.120` — gửi: quản trị server — từ: DA-HS (hs-code-api)
+
+**Mục đích:** biết Bước 0 mới (`HS_BUOC_0_TRA_WEB=on`, #3228) có làm máy phân loại đúng hơn không, bằng đúng chuỗi mô hình và web của máy thật (Luật L1).
+
+## Việc 1: trước khi triển khai bản có PR này
+
+Máy thật đang đặt `HS_BUOC_0_TRA_WEB=shadow`. Ở bản cũ, `shadow` không gọi AI. Ở bản mới, `shadow` gọi AI 2 tới 3 lần cho mỗi câu hỏi phân loại của khách.
+
+- Đổi `HS_BUOC_0_TRA_WEB=off` trong biến môi trường **trước** khi triển khai.
+- Gỡ các biến không còn ai đọc, nếu có: `HS_BUOC_0_TRA_WEB_MS`, `OZ_B0_TRA_URL`, `OZ_B0_TRA_KEY`, `OZ_B0_TRA_OFF`.
+- Bật lại `shadow` là tăng chi phí AI, cần người duyệt chi phí đồng ý trước.
+
+## Việc 2: đo 12 tên khó
+
+**Điều kiện trước:** bản đang chạy có `scripts/do-dieu-tra-buoc-0.mjs`; `/api/health` tốt; giờ ít khách; có tệp 12 tên do người giao phiếu gửi, mỗi dòng `{"maCa":"K1","tenHang":"…","nhomDung":"8421"}`.
+
+1. Chạy một container **riêng**, dùng một lần: cùng image, cùng biến môi trường, cùng mạng với `hs-code-api`; không mở cổng, không gắn route, ổ dữ liệu chỉ đọc, trần bộ nhớ 3 GB. Không dùng `docker exec` trong container của khách.
+2. Thử một tên trước (tệp chỉ có một dòng):
+
+   ```
+   node scripts/do-dieu-tra-buoc-0.mjs --ca=/tmp/mot-ten.jsonl --ra=/tmp/thu.jsonl
+   ```
+
+3. Thử ổn thì chạy đủ, tệp kết quả đặt ở thư mục còn lại sau khi container thoát:
+
+   ```
+   node scripts/do-dieu-tra-buoc-0.mjs --ca=<12-ten-kho.jsonl> --ra=<thư mục giữ lại>/dieu-tra-buoc-0.jsonl
+   ```
+
+4. Gửi lại tệp `.jsonl` và mấy dòng tổng kết cuối. Tệp có mã, lý do, câu hỏi lại, địa chỉ trang web và nguyên văn câu đã gửi ra máy tìm; không có khoá.
+
+**Tốn nhiều nhất bao nhiêu:** 24 lượt phân loại (12 tắt, 12 bật), chạy lần lượt, mỗi lượt không quá 85 giây, tổng không quá 40 phút. So với phân loại thường, 12 lượt bật tốn thêm:
+
+| Việc | Một tên | Cả 12 tên |
+|---|---|---|
+| Lượt AI của Bước 0 | 3, hoặc 6 nếu lượt nào cũng phải gọi lại | 36, hoặc 72 |
+| Câu tìm, mỗi máy tìm | 6 | 72 |
+| Trang web mở ra đọc | 8 | 96 |
+
+**Kiểm tra xong:**
+
+- [ ] Đủ 24 dòng, không dòng nào có `loi`.
+- [ ] Lượt bật có `traWeb.trangThai` khác `BO_QUA_RIENG_TU`. Công cụ tự dừng nếu gặp: khi đó máy chưa mở `HS_KHACH_MO_CHUOI_AI`, báo lại, không tự mở.
+- [ ] Không câu nào trong `cauTim` có tên người, số điện thoại, số đơn.
+- [ ] Trong lúc đo, dịch vụ của khách không tăng lượt lỗi hay quá giờ. Có thì dừng container đo.
+- [ ] Công tắc trên dịch vụ của khách vẫn là `off`. Đã xoá container đo.
+
+**Đường lùi:** dừng và xoá container đo. Dịch vụ của khách không bị đụng tới. Nếu sau này đã bật mà phải lùi: đặt `HS_BUOC_0_TRA_WEB=off` rồi khởi động lại, không cần đổi mã.

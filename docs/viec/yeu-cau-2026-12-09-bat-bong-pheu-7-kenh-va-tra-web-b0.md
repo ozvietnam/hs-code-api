@@ -1,5 +1,7 @@
 # Yêu cầu: Bật chạy bóng `HS_BONG_PHEU_7_KENH=shadow` và `HS_BUOC_0_TRA_WEB=shadow` trên `.120` — gửi: quản trị server — từ: DA-HS (hs-code-api)
 
+> **Cập nhật 24/12/2026 (#3228):** phần `HS_BUOC_0_TRA_WEB` của phiếu này không còn đúng. Đường tra web cũ đã bị xoá; ở bản mới, `shadow` có gọi AI. Trước khi triển khai phải đặt `HS_BUOC_0_TRA_WEB=off`: xem [yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md](yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md).
+
 - **Mục đích:** Thu thập số đo thật trên lưu lượng khách hàng và `ERP` để khép vòng tự đúc kết (`ngu-dem.js` + từ điển chuẩn cuối chuỗi), thay vì đúc tay tĩnh. Khi đặt `shadow`, hệ thống chạy ngầm và ghi log số đo ẩn danh, **giữ nguyên phản hồi cho khách như hiện tại**.
 - **Điều kiện trước:**
   - `PR #2843` (`77e0aaef6`, `HS_BONG_PHEU_7_KENH` trong `lib/tri-thuc/bong-pheu-h4.js`), `PR #2853` (`84e2f083d`, `HS_BUOC_0_TRA_WEB` trong `lib/tri-thuc/tra-web-buoc-0.js`), `PR #2893` (`4a76fcbe9`, cửa quản trị `GET /api/admin/bong-buoc-0-tra-web` + thống kê `failOpen`) và `PR #2895` (`71f4ca042`, bộ xét mốc 3 luồng `scripts/xet-moc-bong-p1a.mjs`) đã gộp lên `main` (`>= 4a76fcbe9`).

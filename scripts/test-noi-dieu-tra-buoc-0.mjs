@@ -15,7 +15,7 @@ Object.assign(process.env, { MIC_OFF: '1', HS_SO_TAY: 'full', HS_API_TOKEN: 'kho
 const llm = require('../lib/llm-tier.js'); const mayTim = require('../lib/tim-web.js'); const mayTim2 = require('../lib/tim-web-minimax.js'); const boDoc = require('../lib/doc-trang.js');
 const { classifyLoop, SYS_R1, SYS_R2 } = require('../lib/engine-loop.js'); const NOI = require('../lib/tri-thuc/noi-dieu-tra.js');
 const { withPrivateData } = require('../lib/llm-privacy.js'); const { khoaCache } = require('../lib/classify-cache.js'); const inflight = require('../lib/inflight.js'); const { dataPath } = require('../lib/data-paths.js');
-const handler = require('../api/classify.js');
+const { gheDongCo, motLuot } = await import('./do-dieu-tra-buoc-0.mjs'); const may = gheDongCo(); const handler = require('../api/classify.js');
 
 let dat = 0; let hong = 0; const giuSong = setInterval(() => {}, 1000);
 const ca = async (ten, viec) => { try { await viec(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { hong += 1; console.log(`FAIL ${ten}\n${e?.stack ?? e}`); } };
@@ -118,6 +118,10 @@ await ca('shadow, khoá dịch vụ: theo luật riêng tư của đường khá
   xoaSoDo(); await chay('shadow'); await goiCua('khoa-dich-vu'); await NOI.choNenXong(); assert.deepEqual(soDong().map((d) => [d.benGoi, d.boQua]), [['cong-oz', 'rieng-tu']]); assert.equal(cauTim.length, 0);
   process.env.HS_KHACH_MO_CHUOI_AI = 'on'; await goiCua('khoa-dich-vu'); await NOI.choNenXong(); delete process.env.HS_KHACH_MO_CHUOI_AI; assert.equal(soDong()[1].trangThai, 'CO_BANG_CHUNG');
 });
+await ca('shadow: lượt có debug không chạy bóng nhưng vẫn để lại một dòng', async () => {
+  xoaSoDo(); await chay('shadow'); await goiCua('khoa-thu', { debug: true }); await NOI.choNenXong(); assert.deepEqual(soDong().map((d) => d.boQua), ['debug-holdout']); assert.equal(cauTim.length, 0);
+  await chay('off'); await goiCua('khoa-thu', { debug: true }); assert.equal(soDong().length, 1);
+});
 await ca('shadow: một lượt một lúc; hàng đầy, máy đang tắt đều để lại dòng; lỗi không lọt ra ngoài', async () => {
   xoaSoDo(); let dang = 0; let dinh = 0; mayTim.timWeb = async () => []; await chay('shadow', { traLoi: { ...DU, b0_lap: async () => { dang += 1; dinh = Math.max(dinh, dang); await new Promise((r) => { setTimeout(r, 5); }); dang -= 1; return LAP; } } });
   const cho = Array.from({ length: 25 }, () => NOI.xepBongDieuTra(HANG)); assert.deepEqual([cho.filter(Boolean).length, cho.at(-1)], [21, false]); await NOI.choNenXong();
@@ -130,6 +134,10 @@ await ca('báo cáo: tách lượt bỏ qua, lượt máy lỗi, lượt có tra
   fs.writeFileSync(dataPath(NOI.TEP_SO_DO), [{ ts: '2026-12-01T00:00:00Z', trangThai: 'AI_LOI', ms: 5 }, { ts: '2026-12-02T00:00:00Z', boQua: 'qua-tai' }, { ts: '2026-12-02T01:00:00Z', boQua: null, trangThai: 'CO_BANG_CHUNG', soTrang: 2, soTrangCoMa: 1, soCauTim: 3, ms: 9, msKhau: { LAP: 4 }, chiPhiLlm: { soLuot: 2, tokenVao: 10, tokenRa: 3 } }].map((d) => JSON.stringify(d)).join('\n') + '\nhỏng{\n');
   const b = NOI.baoCaoDieuTra(); assert.deepEqual([b.soDong, b.soLuotChay, b.boQua, b.failOpen, b.soCaCoTrang, b.soCaCoTrangCoMa, b.soCauTim, b.ms.theoKhau.LAP.trungVi], [3, 2, { 'qua-tai': 1 }, { soCaFailOpen: 1, tyLeFailOpen: 0.5 }, 1, 1, 3, 4]); assert.deepEqual(b.chiPhiLlm, { soLuot: 2, tokenVao: 10, tokenRa: 3 });
   assert.equal(NOI.baoCaoDieuTra({ tu: '2026-12-02' }).soLuotChay, 1); assert.equal(NOI.baoCaoDieuTra({ den: '2026-12-01' }).soDong, 1);
+});
+await ca('công cụ đo 12 tên khó: tắt và bật chỉ khác ở Bước 0; ghi lại câu đã gửi ra máy tìm', async () => {
+  await chay('off'); process.env.HS_KHACH_MO_CHUOI_AI = 'on'; const goi = (bat) => motLuot({ handler, may, khoa: 'khoa-dich-vu', ca: { maCa: 'K1', tenHang: HANG.tenHang, nhomDung: '9031' }, bat });
+  const [t, b] = [await goi(false), await goi(true)]; delete process.env.HS_KHACH_MO_CHUOI_AI; assert.deepEqual([t.loi, t.dungNhom, t.traWeb, t.cauTim.length], [null, true, null, 0]); assert.deepEqual([b.loi, b.dungNhom, b.traWeb.trangThai], [null, true, 'CO_BANG_CHUNG']); assert.ok(b.cauTim.includes('KX-4500'));
 });
 await ca('bộ nhớ đệm: tắt thì khoá y như trước, bật thì khoá khác', async () => {
   const k = (them) => khoaCache({ tenHang: 'a' }, {}, { tier: 'standard', ...them }); assert.equal(k({}), k({ traWeb: false })); assert.notEqual(k({}), k({ traWeb: true }));

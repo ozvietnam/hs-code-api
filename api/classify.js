@@ -30,7 +30,7 @@ const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
-const { xepBongDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_TRA_WEB (mặc định off)
+const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_TRA_WEB (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
@@ -397,6 +397,7 @@ async function handler(req, res) {
           ghiBoQuaHoSo('classify', tra.phanHoi.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an');
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
+          ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an');
           return res.status(200).json(kemGhepChuoi(ganHoiDapPhanVai({
             ...ganHopDongCauHoi(tra.phanHoi, { attrs, body: bodyKhongGon }), attrs: attrsTraVe, usage: [], ms: Date.now() - started,
             khoDapAn: true, phienBanDuLieu: pb,
@@ -417,6 +418,7 @@ async function handler(req, res) {
           ghiBoQuaHoSo('classify', tram.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache');
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
+          ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache');
           // Trúng cache: không có lượt LLM nào ⇒ usage rỗng (không tính phí token cho lượt này).
           return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...ganHopDongCauHoi(tram, { attrs, body: bodyKhongGon }), attrs: attrsTraVe, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb }, { kenh: 'classify' }))));
         }
@@ -434,12 +436,14 @@ async function handler(req, res) {
       if (kq.quaGio) {
         ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio', null);
         ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio', null);
+        ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio');
         return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs: attrsTraVe, engine: chupSoDo(debug, tienTrinh) });
       }
       const { result, usage } = kq.v;
       if (debug || wantsEvalHoldout(req)) {
         ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout', result?.results?.[0]?.hs);
         ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout', result?.results?.[0]?.hs);
+        ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout');
       } else {
         xepBongTriThucEA(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
         xepBongPheuH4(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
@@ -453,11 +457,13 @@ async function handler(req, res) {
     if (kq.quaGio) {
       ghiBoQuaBongEA({ noiBo: false, caller: null }, 'qua-gio', null);
       ghiBoQuaBongPheuH4({ noiBo: false, caller: null }, 'qua-gio', null);
+      ghiBoQuaDieuTra({ noiBo: false, caller: null }, 'qua-gio');
       return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs: attrsTraVe, engine: chupSoDo(debug, tienTrinh) });
     }
     if (debug || wantsEvalHoldout(req)) {
       ghiBoQuaBongEA({ noiBo: false, caller: null }, 'debug-holdout', kq.v?.results?.[0]?.hs);
       ghiBoQuaBongPheuH4({ noiBo: false, caller: null }, 'debug-holdout', kq.v?.results?.[0]?.hs);
+      ghiBoQuaDieuTra({ noiBo: false, caller: null }, 'debug-holdout');
     } else {
       xepBongTriThucEA(attrs, kq.v, { noiBo: false, caller: null });
       xepBongPheuH4(attrs, kq.v, { noiBo: false, caller: null });
