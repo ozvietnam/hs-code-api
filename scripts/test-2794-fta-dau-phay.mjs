@@ -29,13 +29,13 @@ function check(name, cond, detail) {
   }
 }
 
-// 1. Ca khách báo #2794: 85371099 và 85371091 (RCEP nhóm B/C/D/E/F có "7,5" và "8,2")
+// 1. Ca khách báo #2794: 85371099 và 85371091 (RCEP nhóm A - F có "7,5" và "8,2")
 const rcepCases = [
   ['CN', 'rcepC', 7.5, 'acfta', 0],
-  ['JP', 'rcepB', 7.5, 'cptpp', 0],
-  ['AU', 'rcepD', 8.2, 'cptpp', 0],
+  ['JP', 'rcepD', 8.2, 'cptpp', 0],
+  ['AU', 'rcepB', 7.5, 'cptpp', 0],
   ['KR', 'rcepE', 7.5, 'akfta', 0],
-  ['TH', 'rcepF', 7.5, 'atiga', 0],
+  ['TH', 'rcepA', 7.5, 'atiga', 0],
 ];
 
 for (const hs of ['85371099', '85371091']) {
@@ -90,9 +90,9 @@ check(
   lookupEvfta?.fta?.totNhat,
 );
 
-const rcepDWin = ftaChoXuatXu('63090000', 'AU', { now: NGAY });
+const rcepDWin = ftaChoXuatXu('63090000', 'JP', { now: NGAY });
 check(
-  '63090000 (AU): RCEP-D 54,5% < MFN 100% thắng làm totNhat',
+  '63090000 (JP): RCEP-D 54,5 < MFN 100 thắng làm totNhat',
   rcepDWin?.mfn === 100
     && rcepDWin?.totNhat?.fta === 'rcepD'
     && rcepDWin?.totNhat?.rate === 54.5
@@ -146,7 +146,7 @@ check(
 
 // 4. Ca ngược an toàn: định dạng phức tạp / nhiều mức / ký hiệu đặc biệt vẫn needsReview=true, rate=null
 for (const sample of ['2,7; M: 5,4', '5/7,5', '*/0', 'Q']) {
-  const mf = mucFta('rcepD', FTA_DEFS.rcepD, sample, null, 'AU');
+  const mf = mucFta('rcepD', FTA_DEFS.rcepD, sample, null, 'JP');
   check(
     `mucFta("${sample}") an toàn: needsReview=true, rate=null`,
     mf?.needsReview === true && mf?.rate === null && mf?.eligible === null,

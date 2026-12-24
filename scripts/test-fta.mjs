@@ -14,7 +14,7 @@ const cn = ftaChoXuatXu('85044011', 'CN');
 check('CN: cả ACFTA + RCEP-C đều eligible', cn.ftaList.some(f => f.fta === 'acfta' && f.eligible) && cn.ftaList.some(f => f.fta === 'rcepC' && f.eligible));
 check('CN: có mức tốt nhất + MFN', cn.totNhat !== null && cn.mfn !== null);
 
-// 2. RCEP < ACFTA cho nhóm A (BN/KH/LA/MM) — 25232910: acfta=50, rcep@A=35
+// 2. RCEP < ACFTA cho nhóm A (ASEAN) — 25232910: acfta=50, rcep@A=35
 const bn = ftaChoXuatXu('25232910', 'BN');
 check('BN: RCEP-A 35% < ACFTA 50%', bn.ftaList.find(f => f.fta === 'rcepA')?.rate === 35 && bn.ftaList.find(f => f.fta === 'acfta')?.rate === 50);
 
@@ -67,8 +67,15 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   }
   check('số nghị định của 19 hiệp định trong bảng trùng biểu gốc ở mọi dòng', lech.size === 0 && Object.keys(FTA_DEFS).length === 19, [...lech].join('; '));
   const co = (nuoc) => ftaChoXuatXu('84158231', nuoc, { now: '2026-12-24' }).ftaList.filter((f) => f.eligible).map((f) => `${f.fta} ${f.co} ${f.rate}`);
-  check('84158231: hàng Hàn Quốc có VKFTA 25 (mẫu VK), hàng Chi Lê có VCFTA 21 (mẫu VC) và không có VKFTA, hàng Cuba không được gán VCFTA',
-    co('KR').includes('vkfta VK 25') && co('CL').includes('vcfta VC 21') && !co('CL').some((x) => /vkfta/.test(x)) && !co('CU').some((x) => /vcfta/.test(x)), JSON.stringify([co('KR'), co('CL'), co('CU')]));
+  check('84158231: hàng Hàn Quốc có VKFTA 25 (mẫu VK/KV), hàng Chi Lê có VCFTA 21 (mẫu VC) và không có VKFTA, hàng Cuba không được gán VCFTA',
+    co('KR').includes('vkfta VK/KV 25') && co('CL').includes('vcfta VC 21') && !co('CL').some((x) => /vkfta/.test(x)) && !co('CU').some((x) => /vcfta/.test(x)), JSON.stringify([co('KR'), co('CL'), co('CU')]));
+  // Sáu cột RCEP: A ASEAN, B Úc, C Trung Quốc, D Nhật Bản, E Hàn Quốc, F Niu Di-lân. Mỗi nước đúng một cột, mẫu C/O là RCEP.
+  const nhom = (nuoc) => ftaChoXuatXu('85371099', nuoc, { now: '2026-12-24' }).ftaList.filter((f) => f.fta.startsWith('rcep') && f.eligible).map((f) => `${f.fta} ${f.co} ${f.rate}`).join();
+  const saiNhom = Object.entries({ BN: 'A', KH: 'A', ID: 'A', LA: 'A', MM: 'A', MY: 'A', PH: 'A', SG: 'A', TH: 'A', AU: 'B', CN: 'C', JP: 'D', KR: 'E', NZ: 'F' }).filter(([n, x]) => nhom(n) !== `rcep${x} RCEP ${x === 'D' ? 8.2 : 7.5}`);
+  check('RCEP: 14 nước, mỗi nước đọc đúng cột phụ lục của mình', saiNhom.length === 0, JSON.stringify(saiNhom.map(([n]) => [n, nhom(n)])));
+  const tot = (ma, nuoc) => { const t = ftaChoXuatXu(ma, nuoc, { now: '2026-12-24' }).totNhat; return t && `${t.fta} ${t.rate}`; };
+  check('02071410 hàng Úc: RCEP 13.3 thấp hơn AANZFTA 20; 40112011 hàng Nhật: cột Nhật Bản không có ưu đãi, thôi lấy mức 25 của cột Úc', tot('02071410', 'AU') === 'rcepB 13.3' && tot('40112011', 'JP') === null, JSON.stringify([tot('02071410', 'AU'), tot('40112011', 'JP')]));
+  check('VN-EAEU: hàng Nga có mức như hàng Ca-dắc-xtan', tot('01012100', 'RU') === 'vn_eaeu 0' && tot('01012100', 'KZ') === 'vn_eaeu 0', tot('01012100', 'RU'));
 }
 
 // 12. Sang năm: biểu chỉ giữ một cột mức cho mỗi hiệp định. Qua ngày cuối của cột thì mức vẫn đưa ra nhưng phải nói rõ, không để đọc thành mức năm nay
