@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.MIC_OFF = '1';
 process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
-for (const k of ['HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'R1_MAX_TOKENS', 'GIR_MAX_TOKENS', 'HS_SO_TAY', 'HS_SO_TAY_DONG', 'HS_EMBED_POOL', 'LOOP_PROVIDER', 'ZAI_WEB_FACTS', 'ZAI_SEARCH_KEY']) delete process.env[k];
+for (const k of ['HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'R1_MAX_TOKENS', 'GIR_MAX_TOKENS', 'HS_SO_TAY', 'HS_SO_TAY_DONG', 'LOOP_PROVIDER', 'ZAI_WEB_FACTS', 'ZAI_SEARCH_KEY']) delete process.env[k];
 // OZV-1314: mặc định BUDGET_MS = 85 s (timeoutMs vòng 1 → 30 s). Golden master so byte vẫn gắn mốc cũ
 // (timeoutMs 100000 dưới ngân sách 285 s) — ghim env để phần A không đỏ vì đổi trần mềm.
 process.env.CLASSIFY_BUDGET_MS = '285000';
@@ -166,6 +166,7 @@ async function chay(mod, scName, env = {}) {
     o = JSON.parse(JSON.stringify(out, UNDEF));
     delete o.engine?.phases; // khối số đo phases (không khớp ms*) — vẫn bỏ trước so byte
     xoaTruongDoGio(o); // ms, msWeb, msTimWeb, gates[].ms…
+    delete o.dossier?.embedPool; // #3229: tầng ứng viên nhúng đã gỡ; mốc cũ luôn in null
   }
   return { calls: calls.map(({ system, user, opts }) => ({ system, user, opts })), out: o, err, conLai: script.length, raw: out, rawCalls: calls, ozLoCuoi };
 }
@@ -339,10 +340,6 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
           .filter(Boolean);
         let prefix = '';
         if (verifiedIds.length) prefix = `${verifiedIds.join('; ')}: `;
-        else if (aOut.girRulesApplied.length) {
-          const refIds = aOut.girRulesApplied.map((gg) => gg.rule || gg.ruleKey || gg.id).filter(Boolean);
-          prefix = refIds.length ? `GIR tham khảo (${refIds.join('; ')}, mô hình tự khai — chưa kiểm chứng): ` : '';
-        }
         canCuVi = clip(`${prefix}${top0.reason || 'mã máy chọn'}`, 300);
       }
       dMoi.declarationOptions[0] = {

@@ -46,19 +46,7 @@ curl -X POST https://.../api/suggest \
       "learnedPenalty": null
     }
   ],
-  "girRulesApplied": [
-    {
-      "rule": "GIR 6",
-      "ruleKey": "6",
-      "titleVi": "Phân loại ở cấp phân nhóm",
-      "textVi": "Việc phân loại ở cấp phân nhóm được xác định theo nội dung của phân nhóm...",
-      "basis": "DETERMINISTIC",
-      "confidence": "high",
-      "reasonVi": "Kết quả được chọn ở cấp phân nhóm giữa nhiều phân nhóm cùng nhóm 4 số...",
-      "evidence": { "heading": "8413", "subheadingsCompared": ["84137090", "84138190"], "picked": "84137090" },
-      "source": "WCO General Interpretative Rules"
-    }
-  ],
+  "girRulesApplied": [],
   "girDisclaimer": "Trích dẫn GIR là căn cứ tham khảo do hệ thống suy ra, KHÔNG phải phán quyết...",
   "canCuPhapLy": {
     "vanBan": { "soHieu": "85/2026/TT-BTC", "hieuLucTu": "2026-09-15", "congBao": "Công báo số 409 ngày 18-07-2026" },
@@ -208,7 +196,7 @@ Bất biến Cổng được dựa vào: **mỗi dòng luôn có đủ K1–K7**
 |---|---|---|
 | K1 | `validateDeclaration` trên **câu khách viết** (không gọi describe). `LOI` chỉ cho từ cấm CV 5189 và chữ Hán (`DETERMINISTIC`) | `TOO_GENERIC`, `CJK_IN_DECLARATION`, `UNIT_MISSING`, `THIEU_THONG_SO_THEO_NHOM`, `MO_TA_DAT_TT39` |
 | K2 | Không `kiemMa` → `CHUA_KIEM` (`CHUA_KIEM_MA`). `kiemMa: true` → đường `lib/classify.js` sẵn có, **mỗi dòng một lượt** (song song `HS_DECL_CHECK_K2_PARALLEL`, mặc định 3), trong `withPrivateData`; `girRulesApplied`, `canCuPhapLy` nguyên văn ở cấp dòng; gói căn cứ H1 cho "Loại khác"/tiền lệ. MVP: K2 tối đa `CANH_BAO` | `MA_KHOP`, `KHAC_NHOM`, `KHAC_PHAN_NHOM`, `KHAC_DONG_8_SO`, `LOAI_KHAC_KHOP_ANH_EM`, `TIEN_LE_MO_TA_TUONG_TU_MA_KHAC`, `NEED_FACTS`, `NO_PRIVATE_LLM` |
-| K3 | So `thueSuatKhai` với `data/tax.json` (MFN, thông thường, ACFTA theo xuất xứ). Ngày đăng ký khác năm của biểu → lệch chỉ `CANH_BAO`. ACFTA theo năm: chờ #336 (ghi trong `canhBao`) | `THUE_SUAT_KHOP_BIEU`, `THUE_SUAT_KHAI_LECH_BIEU`, `MA_KHONG_CO_TRONG_BIEU`, `KHONG_KHAI_THUE_SUAT` |
+| K3 | So `thueSuatKhai` với `data/tax.json` (MFN, thông thường, ACFTA theo xuất xứ). Ngày đăng ký khác năm của biểu mà trước ngày hiệu lực của biểu, hoặc vượt hạn đối chiếu biểu (`bieuThue.lastCheckedAt` + 30 ngày) → lệch chỉ `CANH_BAO`. ACFTA theo năm: chờ #336 (ghi trong `canhBao`) | `THUE_SUAT_KHOP_BIEU`, `THUE_SUAT_KHAI_LECH_BIEU`, `MA_KHONG_CO_TRONG_BIEU`, `KHONG_KHAI_THUE_SUAT` |
 | K4 | `lib/acfta.js` (loại trừ "(-CN)", `needsReview`, ACFTA > MFN); xung đột xuất xứ bằng từ khoá (`HEURISTIC`); chứng từ C/O → `CHUA_KIEM` | `ACFTA_LOAI_TRU_CN`, `XUAT_XU_KHONG_THUOC_ACFTA`, `KHAI_ACFTA_KHONG_CO_CO`, `CO_THE_HUONG_ACFTA`, `ORIGIN_CONFLICT`, `CHUNG_TU_CO` |
 | K5 | Chính sách theo mã (`/api/tax`) so với `giayPhepCo`; nhãn hiệu rủi ro cao/đã đăng ký giám sát; theo bản chất hàng → `CHUA_KIEM` (#243/#322). Tối đa `CANH_BAO` | `CAN_KTCN_GIAY_PHEP`, `NHAN_HIEU_DUOC_BAO_HO`, `THEO_BAN_CHAT_HANG` |
 | K6 | Tự suy: trị giá 0, thiếu điều kiện giao hàng, đơn giá bất thường; so giá tham chiếu → luôn `CHUA_KIEM` (Q5) | `TRI_GIA_BANG_0`, `THIEU_DIEU_KIEN_GIAO_HANG`, `SO_GIA_THAM_CHIEU` |
@@ -291,8 +279,26 @@ code. Nay đã tách bạch:
 |---|---|---|
 | `RULE_TABLE` | Bảng quyết định do người soạn, có dẫn văn bản gốc | ✅ Được |
 | `DETERMINISTIC` | Code suy ra từ tín hiệu chắc chắn | ✅ Được |
-| `HEURISTIC` | Dò từ khoá / điểm ước lượng | ⚠️ Cần người kiểm chứng |
-| `LLM_ASSERTED` | Mô hình tự khai, chưa kiểm chứng | ❌ Không |
+| `HEURISTIC` | Câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ Cần người kiểm chứng |
+
+Từ 24/12/2026 (#3229) `girRulesApplied` không còn quy tắc do AI tự khai (`LLM_ASSERTED`), `suggestions[]` không còn trường `gir`, và
+`confusionAlerts[]` không còn trường `girRuleVi`. Lời văn tự do của AI (`reason`, `reasoning`…) vẫn có thể nhắc tên quy tắc: đó không
+phải căn cứ. `girRulesApplied` **thường là mảng rỗng**; chỉ có mục khi bảng quyết định đã duyệt chốt mã. Rỗng nghĩa là lượt này không
+trích được quy tắc nào: không phải lỗi, và không có nghĩa là không quy tắc nào áp dụng. Một mục trông như sau:
+
+```json
+{
+  "rule": "GIR 6",
+  "ruleKey": "6",
+  "titleVi": "Phân loại ở cấp phân nhóm",
+  "textVi": "Việc phân loại ở cấp phân nhóm được xác định theo nội dung của phân nhóm...",
+  "basis": "RULE_TABLE",
+  "confidence": "high",
+  "reasonVi": "Đầu nối và các bộ phận dùng để nối cho dây dẫn và cáp (đầu cốt, đầu nối dây, giắc nối dây)...",
+  "evidence": { "group": "heading:8536", "decidedHs": "85369012", "ruleId": "r-conn-lt16", "girRaw": "GIR 6", "tableVerified": true },
+  "source": "Biểu thuế 2026 dòng 8536.90.12; TB 3055, 3205, 6200, 6201/TB-TCHQ"
+}
+```
 
 ERP nên hiển thị `basis` ngay cạnh mỗi trích dẫn — người khai phải biết chỗ nào
 chắc, chỗ nào cần tự xác minh trước khi ký tờ khai.
