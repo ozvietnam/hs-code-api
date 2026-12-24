@@ -56,7 +56,8 @@ export function soanPhieu(nhom) {
     return { id, so: n.so, ten: n.ten, cauHoi: n.cauHoi, chuLuat: n.chuLuat || [], soThongBaoCoChu: tach.filter((r) => r.net[id] && r.net[id].coChu).length };
   });
   const daXacNhan = bang.net.filter((n) => the.net[n.id].trangThai === 'KHONG_DUNG').map((n) => ({ id: n.id, so: n.so, ten: n.ten, ...the.net[n.id].xacNhan }));
-  return { nhom, tenNhom: the.tenNhom ? the.tenNhom.nguyenVan : null, netCo: the.netDung, net, daXacNhan, chuaXep: the.chuaXep, soDieuKien: the.soDieuKien, chuLuat, soThongBao: tb.length };
+  const daChiRa = bang.net.filter((n) => the.net[n.id].nguoiSoatThay).map((n) => ({ id: n.id, so: n.so, ten: n.ten, ...the.net[n.id].nguoiSoatThay }));
+  return { nhom, tenNhom: the.tenNhom ? the.tenNhom.nguyenVan : null, netCo: the.netDung.filter((id) => !the.net[id].nguoiSoatThay), net, daXacNhan, daChiRa, chuaXep: the.chuaXep, soDieuKien: the.soDieuKien, chuLuat, soThongBao: tb.length };
 }
 
 export function vePhieu(p) {
@@ -83,14 +84,15 @@ export function vePhieu(p) {
     d.push('Người soát chọn một:');
     d.push('');
     d.push(`- [ ] Nhóm ${ma} KHÔNG dùng nét này để phân biệt hàng ở bậc nào (4, 6, 8 số). Ghi vào \`xacNhanKhongDung\` theo mẫu ở mục 3.`);
-    d.push('- [ ] Nhóm CÓ dùng nét này, máy sót. Ghi rõ dòng nào ở mục 2 và cụm từ nào, để bổ sung bảng trục hoặc sổ tay. Không ghi vào `xacNhanKhongDung`.');
+    d.push('- [ ] Nhóm CÓ dùng nét này, máy sót. Ghi rõ dòng nào ở mục 2 và cụm từ nào vào khoá `xacNhanCoDung`. Không ghi vào `xacNhanKhongDung`.');
     d.push('- [ ] Chưa đủ căn cứ để kết luận. Để nguyên, thẻ giữ "Máy chưa thấy, chưa kiểm".');
     d.push('');
   }
-  if (p.daXacNhan.length) {
+  if (p.daXacNhan.length || p.daChiRa.length) {
     d.push('### Đã xác nhận');
     d.push('');
     for (const n of p.daXacNhan) d.push(`- [x] Nét ${n.so}. ${n.ten} (\`${n.id}\`): nhóm ${ma} KHÔNG dùng nét này để phân biệt hàng. Người soát ${n.nguoiSoat} xác nhận ngày ${n.ngay}.`);
+    for (const n of p.daChiRa) d.push(`- [x] Nét ${n.so}. ${n.ten} (\`${n.id}\`): nhóm ${ma} CÓ dùng nét này, máy sót: dòng ${n.ma}, cụm "${n.trich}". Người soát ${n.nguoiSoat} xác nhận ngày ${n.ngay}.`);
     d.push('');
   }
   d.push('## 2. Chữ luật của nhóm để đối chiếu');

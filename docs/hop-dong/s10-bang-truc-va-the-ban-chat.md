@@ -72,7 +72,7 @@ Số đo: trong 17.566 điều kiện đã xếp, 14.272 có căn cứ lớp `LU
 ## 5. Thẻ bản chất — `lib/ban-chat/the-ban-chat.js`
 
 ```js
-dungThe(nhom, soTay, { thongBao, tenNhom, xacNhanKhongDung }) -> The   // mặt máy đọc, thuần
+dungThe(nhom, soTay, { thongBao, tenNhom, xacNhanKhongDung, xacNhanCoDung }) -> The   // mặt máy đọc, thuần
 veTheNguoiDoc(the) -> string                            // mặt người đọc (Markdown), sinh từ mặt máy
 ```
 
@@ -82,11 +82,13 @@ Ba trạng thái của một nét (thẻ `the-ban-chat@2`). Bản `@1` chỉ có
 
 | `trangThai` | Nghĩa | Mặt người đọc in |
 |---|---|---|
-| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu | Có |
+| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu. Hoặc máy sót mà người soát chỉ ra đúng dòng và cụm từ (trường `nguoiSoatThay`) | Có; hoặc: Có (người soát … chỉ ra ngày …) |
 | `CHUA_THAY` | Máy chưa thấy và chưa ai kiểm. **Không** có nghĩa là nhóm không dùng nét này | Máy chưa thấy, chưa kiểm |
 | `KHONG_DUNG` | Người soát đã xác nhận nhóm không dùng nét này. Chỉ có khi `data/ban-chat/ghi-de-tay.json`, khoá `xacNhanKhongDung`, có tên người soát và ngày soát | Không dùng (người soát … xác nhận ngày …) |
 
-Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 5 ô `KHONG_DUNG`; còn 3.971 trên 6.345 ô nét là `CHUA_THAY` (1.256 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). 8 thẻ đã đầy đủ. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
+Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 7 ô `KHONG_DUNG` và chỉ ra 1 ô máy sót; còn 3.968 trên 6.345 ô nét là `CHUA_THAY` (1.254 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). 10 thẻ đã đầy đủ, trong đó có cả 5 nhóm thử. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
+
+Lời "có dùng, máy sót" nằm ở khoá `xacNhanCoDung` của cùng tệp, chỉ người soát được ghi. Phải đủ: trục thuộc đúng nét, mã 6 hoặc 8 số của nhóm, cụm từ có nguyên văn trong ô `trich` của mã đó trong sổ tay, tên người soát, ngày. Sai một điều thì lời không có giá trị, nét giữ trạng thái cũ. Có chữ luật chỉ ra thì "có dùng" thắng "không dùng". Lời này không cộng vào số điều kiện, và nét chỉ được hỏi ở đúng bậc của mã đã chỉ. Ca đầu tiên: `3926`, nét cách làm việc, dòng 39269020 "kéo bằng tay".
 
 Bất biến mà cổng máy kiểm trên cả 1.269 thẻ:
 
