@@ -185,15 +185,42 @@ await ca('đọc trang: giữ khối, danh sách, bảng và xuống dòng; bỏ
   assert.equal(chuTuHtml('<head><title>x</title></head><nav>Trang chủ</nav><h1>Hộp&nbsp;KX</h1><div><div>Vật liệu: <b>nhựa</b> PP</div><div>Không chứa<br>BPA</div></div><div>Cụm khác</div><ul><li><p>Lò vi sóng</p></li><li>Bếp từ</li></ul><p>&#8804; 5&deg;C a<5</p><script>var a="</p>"</script><footer>chân</footer>'), 'Hộp KX\n\nVật liệu: nhựa PP\nKhông chứa\nBPA\n\nCụm khác\n\nLò vi sóng\nBếp từ\n\n≤ 5°C a<5');
   assert.equal(chuTuHtml('<table><tr><th>Mã</th><th>Thân</th></tr><tr><td><p>KX-1</p><p>mới</p></td><td>thép</td></tr></table><dl><dt>Nặng</dt><dd>3 kg</dd><dt>Dài</dt><dd>1 m</dd></dl>'), 'Mã | Thân\nKX-1 mới | thép\n\nNặng | 3 kg\nDài | 1 m');
 });
-await ca('đọc trang: bảng mã cũ; chuyển tên miền thì trả địa chỉ cuối; PDF, không phải trang chữ, HTTP lỗi, địa chỉ nội bộ thì ném lỗi có mã lý do', async () => {
+await ca('đọc trang: bảng mã cũ; chuyển tên miền thì trả địa chỉ cuối; không phải trang chữ, HTTP lỗi, địa chỉ nội bộ thì ném lỗi có mã lý do', async () => {
   const lookup = (_h, _o, cb) => cb(null, [{ address: '93.184.216.34', family: 4 }]); const h = (o) => ({ get: (k) => o[k.toLowerCase()] ?? null });
   const mo = (url, tra) => docTrang(url, { timeoutMs: 500 }, { lookup, fetchImpl: async (u) => tra(String(u)) }).then((x) => x.chu); const trang = (buf, kieu = 'text/html') => ({ ok: true, status: 200, headers: h({ 'content-type': kieu }), arrayBuffer: async () => buf });
   assert.equal(await mo('https://a.example/', () => trang(Buffer.from([0x3c, 0x70, 0x3e, 0xb2, 0xe2, 0xca, 0xd4]), 'text/html; charset=gbk')), '测试');
   assert.deepEqual(await docTrang('https://a.example/', {}, { lookup, fetchImpl: async (u) => (String(u).includes('a.example') ? { ok: false, status: 302, headers: h({ location: 'https://b.example/y' }), arrayBuffer: async () => Buffer.alloc(0) } : trang(Buffer.from('<p>x</p>'))) }), { chu: 'x', url: 'https://b.example/y' }); // bên gọi kiểm lại tên miền cuối
-  for (const kieu of ['application/pdf', 'text/html']) await assert.rejects(mo('https://a.example/', () => trang(Buffer.from('%PDF-1.7'), kieu)), /^Error: PDF_CHUA_DOC$/); await assert.rejects(mo('https://a.example/', () => trang(Buffer.from('x'), 'image/png')), /KHONG_PHAI_TRANG_CHU/); await assert.rejects(mo('https://a.example/', () => ({ ok: false, status: 404, headers: h({}), arrayBuffer: async () => Buffer.alloc(0) })), /HTTP_404/);
+  await assert.rejects(mo('https://a.example/', () => trang(Buffer.from('x'), 'image/png')), /KHONG_PHAI_TRANG_CHU/); await assert.rejects(mo('https://a.example/', () => ({ ok: false, status: 404, headers: h({}), arrayBuffer: async () => Buffer.alloc(0) })), /HTTP_404/);
   assert.equal(await mo('https://a.example/', () => trang(Buffer.from(`<p>đầu trang</p>${'<p>thân trang dài</p>'.repeat(60000)}`))).then((x) => [x.startsWith('đầu trang\n\nthân'), x.trimEnd().endsWith('thân trang dài'), x.length > 500000].join()), 'true,true,true');
   await assert.rejects(mo('http://127.0.0.1/', () => trang(Buffer.from('x'))));
 });
+/** Một PDF một trang: noi là luồng nội dung, chữ đặt theo toạ độ như trong tờ thật. */
+const pdf = (noi, loc = '', duoi = '') => {
+  const vat = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 600 800]/Contents 4 0 R/Resources<</Font<</F 5 0 R>>>>>>', Buffer.concat([Buffer.from(`<</Length ${noi.length}${loc}>>stream\n`), noi, Buffer.from('\nendstream')]), '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>'];
+  let b = Buffer.from('%PDF-1.4\n'); const vt = []; vat.forEach((v, i) => { vt.push(b.length); b = Buffer.concat([b, Buffer.from(`${i + 1} 0 obj\n`), Buffer.from(v), Buffer.from('\nendobj\n')]); });
+  return Buffer.concat([b, Buffer.from(`xref\n0 6\n0000000000 65535 f \n${vt.map((v) => `${String(v).padStart(10, '0')} 00000 n \n`).join('')}trailer<</Size 6/Root 1 0 R${duoi}>>\nstartxref\n${b.length}\n%%EOF\n`)]);
+};
+const datChu = (ds) => Buffer.from(`BT /F 10 Tf ${ds.map(([x, y, c]) => `1 0 0 1 ${x} ${y} Tm (${c}) Tj`).join(' ')} ET`);
+const TO = pdf(datChu([[50, 750, 'SAFETY DATA SHEET'], [50, 700, 'Ingredient'], [250, 700, 'CAS No.'], [400, 700, 'Content'], [50, 686, 'Butyl glycidyl ether'], [250, 686, '2426-08-6'], [400, 686, '90 to 100'], [50, 640, 'Not for food contact. HS code 2910.90']]));
+const docPdf = (buf, kieu = 'application/pdf', url = 'https://a.example/to.pdf') => docTrang(url, { timeoutMs: 6000 }, { fetchImpl: async () => ({ ok: true, status: 200, headers: { get: (k) => (k === 'content-type' ? kieu : null) }, arrayBuffer: async () => buf }) }).then((x) => x.chu, (e) => e.message);
+await ca('đọc PDF, phần không cần pdftotext: máy không có lệnh đó, tệp bị cắt cụt, tệp quá lớn đều là lỗi có mã lý do, không phải chữ rác', async () => {
+  const { PATH } = process.env; process.env.PATH = '/khong-co'; const thieu = await docPdf(TO); process.env.PATH = PATH; assert.equal(thieu, 'PDF_CHUA_DOC'); assert.equal(await docPdf(TO.subarray(0, -6)), 'PDF_HONG'); assert.equal(await docPdf(Buffer.concat([TO, Buffer.alloc(8 * 1048576)])), 'PDF_QUA_LON');
+  assert.equal(await docPdf(Buffer.concat([TO, Buffer.alloc(1048576)]), 'application/pdf', 'https://a.example/tai?id=5'), 'PDF_QUA_LON'); assert.equal(await docPdf(Buffer.from('<p>không phải</p>')), 'KHONG_PHAI_TRANG_CHU'); // địa chỉ không có đuôi .pdf chỉ được tải tới mức của trang thường
+});
+if ((await import('node:child_process')).spawnSync('pdftotext', ['-v']).error) console.log('BỎ QUA hai ca đọc PDF thật: máy này không có pdftotext (gói poppler-utils). Phải chạy lại hai ca này ở máy có, trước khi tin là đọc được PDF.');
+else {
+  await ca('đọc PDF: giữ dòng và cột bảng theo khuôn chữ của trang; nhận bằng chữ ký đầu tệp, kiểu nội dung ghi sai cũng đọc; vào cuộc điều tra như trang thường, mã thuế trong PDF không tới AI', async () => {
+    const chu = 'SAFETY DATA SHEET\n\nIngredient | CAS No. | Content\nButyl glycidyl ether | 2426-08-6 | 90 to 100\n\nNot for food contact. HS code 2910.90'; for (const kieu of ['application/pdf', 'application/octet-stream', 'text/html', '']) assert.equal(await docPdf(TO, kieu), chu, kieu);
+    const khung = []; const tl = [{ veHang: ['Pha loãng 2426-08-6'], khongPhaiHang: [] }, { tim: ['x'] }, { mo: [1] }, { xong: { trang: [{ so: 1, loai: 'DUNG_MON', dong: [4, 6] }] } }]; const url = 'https://a.example/to.pdf';
+    const kq = await require('../lib/tri-thuc/dieu-tra-buoc-0.js').dieuTraBuoc0({ moTaKhach: 'Pha loãng 2426-08-6' }, { hoiAi: async (k) => { khung.push(k); return tl.shift(); }, tim: async () => [{ url }], docTrang: async () => ({ chu: await docPdf(TO), url }) });
+    assert.deepEqual([kq.trangThai, kq.bangChungWeb[0].coMaKhach, kq.bangChungWeb[0].nguonChu], ['DUNG_MON', true, 'TRANG']); assert.ok(kq.bangChungWeb[0].doanTrich.includes('CAS No. | Content\nButyl glycidyl ether | 2426-08-6')); assert.ok(!JSON.stringify([khung, kq]).includes('2910'));
+  });
+  await ca('đọc PDF: có mật khẩu, bản quét ảnh, tệp hỏng, bom nén 300 MB: mỗi loại một mã lý do, dừng trong hạn, vòng lặp chính không bị khoá', async () => {
+    const khoa = `/Encrypt<</Filter/Standard/V 1/R 2/O<${'41'.repeat(32)}>/U<${'42'.repeat(32)}>/P -4>>/ID[<${'01'.repeat(16)}><${'01'.repeat(16)}>]`; const bom = pdf(require('node:zlib').deflateSync(Buffer.alloc(3e8, 'q ')), '/Filter/FlateDecode');
+    assert.equal(await docPdf(pdf(datChu([[50, 700, 'x']]), '', khoa)), 'PDF_CO_MAT_KHAU'); assert.equal(await docPdf(pdf(Buffer.from('0 0 500 700 re f'))), 'PDF_KHONG_CO_CHU'); assert.equal(await docPdf(Buffer.from(`%PDF-1.4\n${'rác '.repeat(900)}%%EOF`)), 'PDF_HONG');
+    let nhip = 0; const h = setInterval(() => { nhip += 1; }, 20); const t0 = Date.now(); assert.equal(await docPdf(bom), 'PDF_HONG'); clearInterval(h); assert.ok(Date.now() - t0 < 4500 && nhip > 5, `${Date.now() - t0} ms, ${nhip} nhịp`); // PDF_QUA_LAU ở đây là trần bộ nhớ không còn tác dụng
+  });
+}
 await ca('đọc trang: dấu ">" trong thuộc tính không làm tràn chữ của thẻ; menu và danh mục liên kết bị bỏ, mục thông số "nhãn: giá trị" có liên kết, liên kết trong câu, thẻ giới thiệu, một hai liên kết thì giữ; có phần chính đủ dài thì chỉ lấy phần đó', () => {
   assert.equal(chuTuHtml(`<p title="a > b" data-x='{"wt":"c > d"}'>Van <a href=x title='>'>bi</a> đồng</p><p a=">">Hai</p>`), 'Van bi đồng\n\nHai'); const lk = (n) => Array.from({ length: n }, (_, i) => `<li><a href="/${i}">Mục ${i}</a></li>`).join('');
   assert.equal(chuTuHtml(`<p>Đầu</p><ul>${lk(3)}</ul><p>Giữa</p><ul>${lk(2)}</ul>`), 'Đầu\n\nGiữa\n\nMục 0\nMục 1'); assert.equal(chuTuHtml('<ul><li><a href="/a">材质:不锈钢</a></li><li><a href="/b">规格:70cm</a></li><li><a href="/c">重量：3kg</a></li></ul>'), '材质:不锈钢\n规格:70cm\n重量：3kg'); assert.equal(chuTuHtml('<a name="a">Một<br>Hai<br>Ba</a>'), 'Một\nHai\nBa');
