@@ -201,6 +201,8 @@ delete process.env.HS_SERVICE_TOKENS;
   // Từ khoá chứng từ nằm trong một chữ dài hơn ("Polystyrene", "inverter") không phải số chứng từ: tên hàng phải còn nguyên (trước đây "Polystyrene lumps" còn "lumps").
   const TEN_GIU = ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Áo polo nam', 'POE8842 resin', 'Investment casting', 'Contractor bag', 'Màng PP/OPP 20 micron', 'Pin LiFePO4 3.2V', 'Tụ gốm NPO 100pF', '聚丙烯 Polypropylene 板'];
   const matChu = TEN_GIU.map((t) => [t, locTenHang(t)]).filter(([t, x]) => t !== x);
+  const KEO_THEO = [['Màng BOPO 0912345678', 'Màng BOPO'], ['Điện thoại OPPO 3500000đ', 'Điện thoại OPPO'], ['Pin lipo 0987654321', 'Pin lipo']].filter(([c, m]) => locTenHang(c) !== m);
+  check('bước 0 · locTenHang: tên hàng kết thúc bằng "po" không kéo theo số điện thoại hay giá đứng sau', KEO_THEO.length === 0, JSON.stringify(KEO_THEO.map(([c]) => locTenHang(c))));
   check('bước 0 · locTenHang: chữ thường có po, inv, contract bên trong còn nguyên', matChu.length === 0, JSON.stringify(matChu));
 
   // Câu người soát độc lập dựng (tên, số tự đặt), kèm kết quả của khuôn trước khi sửa: chữ nào khuôn trước đã chặn thì nay vẫn chặn, trừ chữ có từ khoá dính liền (5 cặp cuối).
