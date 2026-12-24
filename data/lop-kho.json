@@ -1232,7 +1232,7 @@
     {
       "duongDan": "data/thuc-the/*.jsonl",
       "lop": "RUT_TU_LUAT",
-      "aiDoc": ["lib/tri-thuc/thuc-the.js", "scripts/tri-thuc/dung-thuc-the.mjs"],
+      "aiDoc": ["lib/tri-thuc/thuc-the.js", "lib/tri-thuc/dau-ten.js", "scripts/tri-thuc/dung-thuc-the.mjs"],
       "moTa": "Móng v2 (ADR-0013, M-86): thực thể hàng hoá theo chương. Tên, định nghĩa, thuộc nút là câu luật nguyên văn (trỏ id câu, ghim toạ độ); tên khác bổ trợ và mã chốt do mô hình đi bậc là trường lẫn.",
       "truongLan": {"ten": "RUT_TU_LUAT", "dinhNghia": "RUT_TU_LUAT", "thuoc": "RUT_TU_LUAT", "tenKhac": "BO_TRO", "chot": "BO_TRO", "hieuLuc": "KY_THUAT", "nap": "KY_THUAT"}
     },
@@ -1257,7 +1257,7 @@
     {
       "duongDan": "data/buoc-0/tu-dien/*.jsonl",
       "lop": "BO_TRO",
-      "aiDoc": ["lib/tri-thuc/buoc-0-hieu-hang.js", "scripts/kiem-tu-dien-buoc-0.mjs"],
+      "aiDoc": ["lib/tri-thuc/buoc-0-hieu-hang.js", "lib/tri-thuc/dau-ten.js", "scripts/kiem-tu-dien-buoc-0.mjs"],
       "moTa": "Bước 0 (Nhóm 0): các mảnh từ điển hiểu hàng hóa chia theo miền để đàn ong làm song song 0 xung đột."
     },
     {

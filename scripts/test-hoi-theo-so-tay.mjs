@@ -364,7 +364,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     pbNguoc);
 }
 
-// 9) OZV-2072: headingHints 8419/8708/7604 cho «bộ tản nhiệt» — đẩy 84195020 lên top-1 khi có «hợp kim nhôm»
+// 9) OZV-2072: headingHints 8419/8708/7604 cho «bộ tản nhiệt». Tên này có nhiều cách đọc; món thật 65K-50L là bộ phận máy ép mếch, nhóm 84.51
+// (data/thuc-the/84.jsonl), nên không ghim một mã đứng đầu: chỉ đòi các cách đọc cùng có mặt và nhôm lá 76.06 không chiếm chỗ đầu.
 {
   const { expandSearchQuery } = require('../lib/search-query-expand.js');
   const { searchCandidates } = require('../lib/search-utils.js');
@@ -374,10 +375,8 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     hints.includes('8419') && hints.includes('8708') && hints.includes('7604'),
     hints);
   const top10 = searchCandidates(moTaNhieu, { topCandidates: 10 }).map((c) => c.hsCode);
-  check('OZV-2072: searchCandidates top-1 = 84195020 và top-10 có cả nhóm 8419 lẫn 7604',
-    top10[0] === '84195020'
-    && top10.some((hs) => String(hs).startsWith('8419'))
-    && top10.some((hs) => String(hs).startsWith('7604')),
+  check('OZV-2072: searchCandidates top-10 có đủ 8708, 8451, 8419 và 76.06 không đứng đầu',
+    ['8708', '8451', '8419'].every((n) => top10.some((hs) => hs.startsWith(n))) && !top10[0].startsWith('7606'),
     top10);
 }
 

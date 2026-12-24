@@ -41,8 +41,7 @@ function check(name, cond, detail = '') {
 }
 
 // câu khách gõ → nhóm 4 số phải được gợi ý, và dòng đầu bảng kết quả phải thuộc nhóm đó
-// `top` = tiền tố mã dòng đầu bảng. Ca đối chứng chốt đúng mã NỀN đang chạy
-// (vd "máy sấy quần áo" nền ra 84211200 — máy làm khô ly tâm, không phải 8451),
+// `top` = tiền tố mã dòng đầu bảng. Ca đối chứng chốt đúng mã NỀN đang chạy,
 // để nếu mở rộng từ điển làm xê dịch thì đỏ ngay, chứ không chốt theo mã tôi đoán.
 const CA = [
   { q: 'máy sấy sinh tố 350w 220v', hint: '8419', top: '8419', chieu: 'bắt lỗi' },
@@ -52,7 +51,7 @@ const CA = [
   { q: 'máy sấy thực phẩm gia đình', hint: '8419', top: '8419', chieu: 'bắt lỗi' },
   { q: 'máy xay sinh tố', hint: '8509', top: '85094000', chieu: 'đối chứng' },
   { q: 'máy sấy tóc 1200w', hint: '8516', top: '85163100', chieu: 'đối chứng' },
-  { q: 'máy sấy quần áo', hint: '8451', top: '84211200', chieu: 'đối chứng' },
+  { q: 'máy sấy quần áo', hint: '8451', top: '8451', chieu: 'đối chứng' },
 ];
 
 for (const tc of CA) {

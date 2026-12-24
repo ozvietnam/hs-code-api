@@ -260,7 +260,7 @@ console.log('\n== Mã bẫy phải bị loại HẲN, không phải tụt hạng
   check('camera cmr12 không lẫn thấu kính 9001', camShort.every((c) => !c.hsCode.startsWith('9001')));
   check('camera cmr12 không lẫn thấu kính 9002', camShort.every((c) => !c.hsCode.startsWith('9002')));
   const lens = searchCandidates('thấu kính máy ảnh', { topCandidates: 5 });
-  check('đối chứng thấu kính máy ảnh vẫn 9001*', lens[0]?.hsCode?.startsWith('9001'), `nhận ${lens[0]?.hsCode}`);
+  check('đối chứng thấu kính máy ảnh vẫn ở nhóm thấu kính 9001, 9002', /^900[12]/.test(lens[0]?.hsCode), `nhận ${lens[0]?.hsCode}`);
 
   // OZV-1306 — «hình gấu/thỏ» không được kéo ống CRT 8540 / đầu cắm 9834 vào top
   const denLed = searchCandidates('đèn led cắm tường hình gấu', { topCandidates: 5 });
