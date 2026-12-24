@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Kiểm thử #3221 (cơ chế chung: lọc unknowns trước earlyExitHoi, tự trả lời DONG_8 từ đối chiếu
+ * Kiểm thử #3221 (cơ chế chung: lọc unknowns vòng 1, tự trả lời DONG_8 từ đối chiếu
  * nguyên văn nhánh máy cùng nhóm, tách trường khai bộ phận máy và nâng REVIEW trong engine-loop).
  * Lưu ý phạm vi: bo mạch nhúng RK3566 / 8534 tách sang #3222.
  * Một công tắc chế độ mặc định TẮT (L1 / L3 + ADR-0005), giữ nguyên 113 cờ (gỡ bù HS_BUOC_0_CHO_PHEP_GLM):
@@ -182,12 +182,12 @@ await checkAsync('A2. Cờ TẮT (trống vs off) cho sha256 trùng khít trên 
   });
   assert.equal(unset.out.status, 'NEED_FACTS');
   assert.equal(unset.out.results[0].hs, '851590');
-  assert.equal(unset.r2Calls, 0);
+  assert.equal(unset.r2Calls, 1);
   assert.equal(sha256(unset.out), sha256(off.out));
 });
 
 // ── B. Kiểm từng cờ độc lập ──
-await checkAsync('B1. Chỉ bật 3a (HS_CHE_DO_GIAM_HOI_THUA=loc-unknowns): lọc unknown thừa, leo R2, 2 cơ chế kia vẫn tắt', async () => {
+await checkAsync('B1. Chỉ bật 3a (HS_CHE_DO_GIAM_HOI_THUA=loc-unknowns): lọc unknown thừa, 2 cơ chế kia vẫn tắt', async () => {
   await voiCo({ HS_CHE_DO_GIAM_HOI_THUA: 'loc-unknowns' }, () => {
     assert.equal(engine.batLocUnknownsEarlyHoi(), true);
     assert.equal(soTayGates.batTuTraLoiDong8(), false);
@@ -280,17 +280,6 @@ await checkAsync('B3. Chỉ bật 3c (HS_CHE_DO_GIAM_HOI_THUA=tach-truong-khai):
     assert.ok((kqHt.hoiTheoSoTay?.truongKhaiThieu || []).some((t) => t.key === 'polymerType'));
     assert.equal((kqHt.nextAction?.questions || []).some((q) => q.canCu === 'truong-khai-nhom'), false);
   });
-});
-
-await checkAsync('B4. Kết hợp #3224 (HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien) cùng HS_CHE_DO_GIAM_HOI_THUA=on trên bép hàn MIG một chiều', async () => {
-  const { out, r2Calls } = await chayLoop(MIG_DC_RAW, MIG_DC_R1, MIG_R2_HOI, {
-    HS_CHE_DO_EARLY_EXIT_HOI: 'tach-ung-vien',
-    HS_CHE_DO_GIAM_HOI_THUA: 'on',
-  });
-  assert.equal(r2Calls, 1);
-  assert.equal(out.results[0].hs, '85159090');
-  assert.equal(out.status, 'REVIEW');
-  assert.equal((out.nextAction?.questions || []).length, 0);
 });
 
 // ── C. Cả 3 cờ BẬT — ca đích #3221 ──
@@ -499,7 +488,6 @@ await checkAsync('D4b. P1-1 tái hiện chan-chot-dong-hoi-r1: loc-unknowns TẮ
   const res = await chayLoop(MIG_DC_RAW, r1Unk, MIG_R2_HOI, {
     HS_CHAN_CHOT_DONG_HOI_R1: 'on',
     HS_CHE_DO_GIAM_HOI_THUA: 'tu-tra-loi-dong8,tach-truong-khai',
-    HS_CHE_DO_EARLY_EXIT_HOI: 'tat',
   });
   assert.equal(res.out.status, 'NEED_FACTS', JSON.stringify({ status: res.out.status, hs: res.out.results?.[0]?.hs, st: res.out.hoiTheoSoTay }));
   assert.equal(res.out.results[0].hs, '851590', JSON.stringify(res.out.results[0]));
@@ -520,7 +508,9 @@ await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45
   const smcLoc = locUnknownsEarlyHoi({ r1: smcR1, groundedText: smcRaw.tenHang, loadSoTay: soTayGates.loadSoTay });
   assert.equal(smcLoc.conLai.length, 1);
   const smcRes = await chayLoop(smcRaw, smcR1, { decision: 'HOI', hs: '401699', confidence: 55, reason: 'thiếu NBR/silicon', basis: [], conditions: [], alternatives: [], questions: [] }, { ...ALL_ON, HS_SO_TAY: 'off', HS_CHOT_SOM_CO_KIEM: 'off' });
-  assert.equal(smcRes.out.status, 'NEED_FACTS');
+  // Vòng 2 đã chạy: từ điển tên thương mại nâng cùng nhánh lên 8 số, vẫn chờ người xác nhận (REVIEW), không chốt.
+  assert.equal(smcRes.out.status, 'REVIEW');
+  assert.equal(smcRes.out.results[0].hs, '40169999');
 
   const mcfRaw = { tenHang: 'Chất màu hữu cơ dạng lỏng MCF18' };
   const mcfRes = await chayLoop(mcfRaw, {
@@ -553,8 +543,8 @@ await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45
   assert.equal(fanGenRes.out.status, 'NEED_FACTS');
 
   const bangCo = require('../data/luat/bang-co.json');
-  // 113 cờ lúc gộp #3221, cộng 1 công tắc chế độ HS_THE_BAN_CHAT của ADR-0023 mục 8 (hai cơ chế gộp một cờ).
-  assert.equal(bangCo.co.length, 114, `tổng số cờ phải giữ 114 (không tăng ròng thêm), nhận ${bangCo.co.length}`);
+  // 114 cờ sau ADR-0023, trừ 3 cờ chỉ phục vụ nhánh dừng ở vòng 1 đã gỡ (#3222).
+  assert.equal(bangCo.co.length, 111, `tổng số cờ phải giữ 111 (không tăng ròng thêm), nhận ${bangCo.co.length}`);
   for (const ten of ALL_NEW_FLAGS) {
     const muc = (bangCo.co || []).find((c) => c.ten === ten);
     assert.equal(muc?.macDinhBat, false, `${ten} phải mặc định tắt`);

@@ -153,26 +153,12 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Chặn OZV-590 tự ý đôn đáp án HOI dừng sớm vòng 1 (hoặc dòng vét/tên loại chung còn câu hỏi thiếu) thành CHOT 85 điểm, và nối tiêu chí phân nhóm 6 số (duong-do-thi.js#xuong6) vào kiemPhanNhomEarlyHoi để đổi phân nhóm hoặc leo vòng 2 khi phân nhóm 6 số vòng 1 bị loại cứng hay rơi nhánh '… khác' trong khi phân nhóm đứng trước đã thoả ngưỡng số (#2694).",
+      "mucDich": "Khi vòng 2 trả HOI: chặn bước chốt dòng 8 số tất định tự ý đôn thành CHOT 85 điểm nếu vòng 1 còn unknowns, hoặc dòng chốt được chỉ là dòng vét / tên loại chung mà vòng 2 còn câu hỏi (#2694).",
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_CHAN_CHOT_DONG_HOI_R1 ?? '').trim().toLowerCase());"
       },
-      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
-    },
-    {
-      "ten": "HS_CHE_DO_EARLY_EXIT_HOI",
-      "macDinh": "tắt (mac-dinh = giữ nguyên origin/main; tat = tắt riêng bước dừng sớm earlyExitHoiTuR1; tach-ung-vien = chỉ dừng sớm khi có từ 2 ứng viên và unknown thật sự tách tiêu chí)",
-      "macDinhBat": false,
-      "loai": "che-do",
-      "doiQuyetDinhLLM": true,
-      "chu": "mac-agy",
-      "mucDich": "#3222 B0 + B1: mặc định TẮT (mac-dinh, SHA-256 giống hệt origin/main). Khi đặt 'tat' (B0): bỏ riêng bước earlyExitHoiTuR1 (giữ HS_GON_DAU_RA, earlyExitChotTuConflict và maDuKien) để đi thẳng vòng 2. Khi đặt 'tach-ung-vien' (B1): chỉ cho phép dừng sớm vòng 1 khi r1.hypotheses có từ 2 nhóm hoặc phân nhóm hợp lệ khác nhau, loại bỏ unknown thuộc trường khai (model, hãng, kích thước...), và giữ lại unknown thật sự khớp tiêu chí phân biệt giữa các ứng viên; mọi ca còn lại đi vòng 2.",
-      "chungCu": {
-        "tep": "lib/loc-dung-som-hoi.js",
-        "doan": "process.env.HS_CHE_DO_EARLY_EXIT_HOI ?? '').trim().toLowerCase();"
-      },
-      "dieuKienBat": "ĐANG TẮT mặc định (L1). Khi tắt khớp SHA-256 đầu ra với origin/main. Sau khi gộp, QT đo trên 1.484 dòng ERP bằng chuỗi mô hình thật qua Cổng thật với HS_CHE_DO_EARLY_EXIT_HOI=tat (B0) rồi so với HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien (B1) theo mục tiêu #3222."
+      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên bộ mẫu có vòng 2 trả HOI (L1); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
     },
     {
       "ten": "HS_CHE_DO_GIAM_HOI_THUA",
@@ -182,7 +168,7 @@
       "doiQuyetDinhLLM": true,
       "chu": "hitachi-agy",
       "the": "#3221",
-      "mucDich": "Công tắc chế độ gộp 3 cơ chế giảm hỏi thừa (#3221, B2 của #3222): (1) loc-unknowns: lọc tất định r1.verify.unknowns trước earlyExitHoi khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI; (2) tu-tra-loi-dong8: tự trả lời tất định câu DONG_8 từ trích nguyên văn đối chiếu điều kiện dòng biểu thuế và nhánh máy cùng nhóm (vết laDong:<8> / la_<id>); (3) tach-truong-khai: tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) sang hoiTheoSoTay.truongKhaiThieu và nâng NEED_FACTS -> REVIEW qua đủ 6 cổng an toàn trong lib/engine-loop.js.",
+      "mucDich": "Công tắc chế độ gộp 3 cơ chế giảm hỏi thừa (#3221, B2 của #3222): (1) loc-unknowns: lọc tất định r1.verify.unknowns trước khi chốt dòng 8 số (một mình không đổi kết quả; chỉ có tác dụng cùng (2), (3) hoặc HS_CHAN_CHOT_DONG_HOI_R1) khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI; (2) tu-tra-loi-dong8: tự trả lời tất định câu DONG_8 từ trích nguyên văn đối chiếu điều kiện dòng biểu thuế và nhánh máy cùng nhóm (vết laDong:<8> / la_<id>); (3) tach-truong-khai: tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) sang hoiTheoSoTay.truongKhaiThieu và nâng NEED_FACTS -> REVIEW qua đủ 6 cổng an toàn trong lib/engine-loop.js.",
       "chungCu": {
         "tep": "lib/compliance-data.js",
         "doan": "const raw = String(process.env.HS_CHE_DO_GIAM_HOI_THUA ?? '').trim().toLowerCase();"
@@ -521,7 +507,7 @@
         "tep": "lib/hoi-theo-so-tay.js",
         "doan": "process.env.HS_HOI_THEO_SO_TAY || '').trim());"
       },
-      "dieuKienBat": "ĐANG TẮT trên máy thật. Trưa 21/11 QT bật thử rồi tắt: ca van khí nén 5/2 động cơ dừng sớm ở 8412.21, khách bị hỏi theo sổ nhóm 84.12. Chỉ bật lại sau khi nhánh dừng sớm sửa xong (OZV-1707), ca này ra đúng nhóm 84.81, và có số đúng nhóm 4 số của nhánh hỏi đo qua Cổng thật (L3 bổ sung, L11). Tối 21/11 18:27 bật lại (cùng HS_TIM_TRUOC): ca van ra đúng 848120 5/5 nhưng còn hỏi thừa phân nhóm 84.81 (4/5) và câu loại trừ lạc đề \"van trượt cho động cơ hơi nước\" (2/5) nên lại tắt; PR qt/hoi-theo-so-tay-loc sửa hai lỗi này, bật lại thì đo lại cùng bộ mẫu."
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Trưa 21/11 QT bật thử rồi tắt: ca van khí nén 5/2 động cơ dừng sớm ở 8412.21, khách bị hỏi theo sổ nhóm 84.12. Nhánh dừng sớm đã gỡ (#3222). Chỉ bật lại khi ca này ra đúng nhóm 84.81, và có số đúng nhóm 4 số của nhánh hỏi đo qua Cổng thật (L3 bổ sung, L11). Tối 21/11 18:27 bật lại (cùng HS_TIM_TRUOC): ca van ra đúng 848120 5/5 nhưng còn hỏi thừa phân nhóm 84.81 (4/5) và câu loại trừ lạc đề \"van trượt cho động cơ hơi nước\" (2/5) nên lại tắt; PR qt/hoi-theo-so-tay-loc sửa hai lỗi này, bật lại thì đo lại cùng bộ mẫu."
     },
     {
       "ten": "HS_6SO_DOI_ANH_EM",
@@ -544,7 +530,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "QT",
-      "mucDich": "Dừng sớm có kiểm (L11): trước khi CẢ BỐN nhánh dừng sớm (earlyExitHoiTuR1, earlyExitChotTuConflict, fastFirstUngVien, earlyExitChotTuTrade) bỏ vòng 2 (hoặc vòng 1+2 ở trade), xét tín hiệu tất định TRÁI NHÓM 4 SỐ với mã/giả thuyết dự kiến (tiền lệ Oz đạt ngưỡng cờ review, TB-TCHQ khớp tên hàng, ≥3 shop made-in-china, sổ tay loại trừ đích danh); có thì không dừng sớm, nạp nhóm trái chiều và đi tiếp đường thường. Không đổi prompt; đổi quyết định LLM gián tiếp vì không bỏ vòng 2. Khi bật còn xuất soTay.daTra + lyDoChuaTra và engine.gates[].chanChotSom. Chỉ on / 1 / true mới bật (PR #1528, OZV-1707).",
+      "mucDich": "Dừng sớm có kiểm (L11): trước khi ba nhánh chốt sớm (earlyExitChotTuConflict, fastFirstUngVien, earlyExitChotTuTrade) bỏ vòng 2 (hoặc vòng 1+2 ở trade), xét tín hiệu tất định TRÁI NHÓM 4 SỐ với mã/giả thuyết dự kiến (tiền lệ Oz đạt ngưỡng cờ review, TB-TCHQ khớp tên hàng, ≥3 shop made-in-china, sổ tay loại trừ đích danh); có thì không dừng sớm, nạp nhóm trái chiều và đi tiếp đường thường. Không đổi prompt; đổi quyết định LLM gián tiếp vì không bỏ vòng 2. Khi bật còn xuất soTay.daTra + lyDoChuaTra và engine.gates[].chanChotSom. Chỉ on / 1 / true mới bật (PR #1528, OZV-1707).",
       "chungCu": {
         "tep": "lib/chot-som-co-kiem.js",
         "doan": "process.env.HS_CHOT_SOM_CO_KIEM || '').trim());"
@@ -1416,20 +1402,6 @@
       }
     },
     {
-      "ten": "HS_PN6_KHAC_SO_CHA",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "#2776 (CUS 07/12, đèn để bàn LED: R1 chọn 940542 thay vì 9405.21): cổng kiemPhanNhomEarlyHoi (lib/engine-loop.js) — khi R1 chọn phân nhóm phần còn lại dưới nút một gạch \"… khác\", so thêm tên nút một gạch của anh em ĐỨNG TRƯỚC (cụm phân biệt, không có trong tên nút \"khác\" đã chọn; \"để bàn/để sàn/để giường\" gộp liền). Khớp ⇒ không dừng hỏi sớm, leo vòng 2 (đổi số lượt LLM ⇒ L1). Không tự đổi mã.",
-      "chungCu": {
-        "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_PN6_KHAC_SO_CHA || '').trim());"
-      },
-      "dieuKienBat": "QT/Quản trị đo qua Cổng thật trên chuỗi mô hình máy thật: ca #2776 (đèn để bàn LED pin sạc) + mẫu ca phân nhóm \"Loại khác\" (Ch.94, 16, 17, 20, 85) — so mã chốt / status / số lượt LLM trước-sau; đích sai = 0. Quét tất định: 0/2710 dòng tự mô tả bị báo nhầm, độ phủ 48 → 224/1478 cặp."
-    },
-    {
       "ten": "HS_NGUONG_PHAN_NHOM",
       "macDinh": "tắt",
       "macDinhBat": false,
@@ -1478,7 +1450,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "5060-agy",
-      "mucDich": "#2791 mục 1: khi bật (on/1/true/yes), lọc câu hỏi hệ thống về dòng biểu thuế 8 số mà LLM đẩy nhầm cho khách và cho phép nâng lượt HOI dừng ở phân nhóm 6 số có đúng một dòng 8 số duy nhất (Quy tắc 6) sang REVIEW (DE_XUAT) khi không phải phân nhóm phần còn lại và vượt qua đủ 6 cổng an toàn (cạnh tranh alternatives/giả thuyết vòng 1, sổ tay, polarity/subheading, tiền lệ/kiểm trước chốt, cặp dễ nhầm và tiêu chí 6 số). Mặc định tắt = giữ nguyên 100 phần trăm hành vi origin/main.",
+      "mucDich": "#2791 mục 1: khi bật (on/1/true/yes), lọc câu hỏi hệ thống về dòng biểu thuế 8 số mà LLM đẩy nhầm cho khách và cho phép nâng lượt HOI dừng ở phân nhóm 6 số có đúng một dòng 8 số duy nhất (Quy tắc 6) sang REVIEW (DE_XUAT) khi không phải phân nhóm phần còn lại và vượt qua đủ 5 cổng an toàn (cạnh tranh alternatives, sổ tay, polarity/subheading, tiền lệ/kiểm trước chốt, cặp dễ nhầm và tiêu chí 6 số). Mặc định tắt = giữ nguyên 100 phần trăm hành vi origin/main.",
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_CHOT_6SO_MOT_DONG_8 ?? '').trim().toLowerCase());"
@@ -1605,20 +1577,6 @@
         "doan": "process.env.HS_CA_TUONG_TU"
       },
       "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên prod chỉ sau khi đo bằng chuỗi mô hình prod trên bộ hội thoại chuẩn (so mốc 235/531) và gọn bộ nhớ nạp kho."
-    },
-    {
-      "ten": "HS_PN6_ANH_EM_CHOT_DONG",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Issue #3080 (ca nồi cơm điện): khi bật (on/1/true/yes), nếu phân nhóm 6 số vòng 1 chọn không chốt được dòng nào bằng chotDong8 mà đúng một phân nhóm anh em cùng nhóm 4 số thoả rào tiêu chí 6 số/nút cha và chốt duy nhất một dòng 8 số nhờ tên khác hoặc tên dòng, kiemPhanNhomEarlyHoi (lib/engine-loop.js) đổi sang phân nhóm anh em đó và ghi vết DOI_PHAN_NHOM; hai phân nhóm trở lên cùng chốt thì leo vòng 2 tranh chấp. Mặc định tắt bảo toàn 100 phan tram origin/main.",
-      "chungCu": {
-        "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_PN6_ANH_EM_CHOT_DONG || '').trim());"
-      },
-      "dieuKienBat": "Đang TẮT mặc định (L1). Đo tĩnh hai chiều ngày 16/12/2026 trên kiemPhanNhomEarlyHoi (OFF vs ON, 16.231 câu hàng thật từ oz-gold-final và precedents, 15.678 câu thuộc nhóm >=2 phân nhóm 6 số): 0/15.678 ca đổi lệch khỏi phân nhóm đúng (0 tranh chấp), 82 ca được cứu đúng phân nhóm khi đặt giả thuyết anh em khác; cứu ca nồi cơm điện 851680->851660->85166010 và giữ nguyên các ca ngược linh kiện dùng cho nồi cơm điện. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật qua Cổng thật rồi mới quyết bật HS_PN6_ANH_EM_CHOT_DONG=on."
     },
     {
       "ten": "HS_THE_BAN_CHAT",
