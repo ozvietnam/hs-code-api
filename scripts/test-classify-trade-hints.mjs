@@ -1599,7 +1599,7 @@ const R1_AR_SAI_8421 = {
 // ── #3221: từ điển không đè mã AI ──
 // Bo mạch chủ RK3566 ghi cổng "RS232/RS485" khớp mục "card chuyển đổi cổng" (84718010, loại hẳn 847330). AI nói đúng 84733010 thì mã đầu phải là 84733010.
 {
-  const chay = async (tenHang, hs, decision = 'CHOT') => {
+  const chay = async (tenHang, hs, decision = 'CHOT', alternatives = []) => {
     const saved = llmTier.callLLMJson;
     const queue = [
       {
@@ -1609,7 +1609,7 @@ const R1_AR_SAI_8421 = {
       },
     ];
     const r2 = {
-      decision, hs, confidence: 85, reason: 'stub', basis: [{ stream: 'SAN_PHAM', claim: 'tên hàng', evidence: tenHang }], conditions: [], alternatives: [], questions: [],
+      decision, hs, confidence: 85, reason: 'stub', basis: [{ stream: 'SAN_PHAM', claim: 'tên hàng', evidence: tenHang }], conditions: [], alternatives, questions: [],
     };
     llmTier.callLLMJson = async () => ({ json: queue.shift() || r2 });
     try {
@@ -1624,13 +1624,28 @@ const R1_AR_SAI_8421 = {
   check('#3221 bo mạch chủ có cổng RS232: giữ 84733010 của AI', ma(coCong)[0] === '84733010' && coCong.status === 'REVIEW', { status: coCong.status, ma: ma(coCong) });
   check(
     '#3221 bo mạch chủ: 84718010 chỉ là mã thay thế, ghi rõ theo từ điển',
-    ma(coCong)[1] === '84718010' && coCong.results[1].source === 'trade-synonyms' && /^Theo từ điển tên thương mại/.test(coCong.results[1].reason),
+    ma(coCong)[1] === '84718010' && coCong.results[1].source === 'trade-synonyms' && /^Theo từ điển tên thương mại: Card mở rộng/.test(coCong.results[1].reason),
     coCong.results?.[1],
   );
   const khongCong = await chay('Bo mạch chủ RK3566', '84733010');
   check('#3221 ca ngược, tên không có cụm của từ điển: 84733010, không có 84718010', ma(khongCong)[0] === '84733010' && !ma(khongCong).includes('84718010'), ma(khongCong));
+  check('#3221 cụm của từ điển không hạ, không nâng độ tin mã AI', coCong.results[0].confidence === khongCong.results[0].confidence && coCong.results[1].confidence === null, coCong.results.map((r) => r.confidence));
   const cardThat = await chay('Card PCI-E sang RS232', '84718010');
   check('#3221 ca ngược, đúng là card cổng và AI cùng ý từ điển: 84718010 đứng đầu, một lần', ma(cardThat)[0] === '84718010' && ma(cardThat).filter((h) => h === '84718010').length === 1, ma(cardThat));
+  const cardKhac = await chay('Card PCI-E sang RS232', '85176243');
+  check('#3221 ca ngược, mã AI khác mã ưu tiên nhưng không bị từ điển loại: không chèn mã từ điển', ma(cardKhac)[0] === '85176243' && !ma(cardKhac).includes('84718010'), ma(cardKhac));
+
+  const themMa = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010', 'CHOT', [{ hs: '84719090', whyNot: 'x' }]);
+  check('#3221 mã từ điển chèn thêm không xoá mã thay thế khác của AI', ma(themMa).join() === '84733010,84718010,84719090', ma(themMa));
+  const haiMuc = await chay('Tủ PLC có biến tần', '85371012');
+  check('#3221 hai mục từ điển loại mã của nhau: không chèn mã đang bị loại', ma(haiMuc).join() === '85371012', ma(haiMuc));
+
+  // AI đã tự nêu mã của từ điển và nói vì sao không chọn: giữ lời AI, mỗi mã một lần. Nhóm chưa kiểm (7326) không vào kết quả theo mã AI.
+  const lyDo = 'Bo mạch chủ là bộ phận máy tính, không phải card cắm khe mở rộng';
+  const aiNeu = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010', 'DE_XUAT', [{ hs: '84718010', whyNot: lyDo }, { hs: '73269099', whyNot: 'x' }]);
+  check('#3221 AI đã nêu 84718010: giữ lý do của AI, không chèn bản của từ điển', aiNeu.results[1]?.hs === '84718010' && aiNeu.results[1].reason.startsWith(lyDo) && aiNeu.dossier.alternatives.filter((a) => a.hs === '84718010').length === 1, aiNeu.results);
+  check('#3221 lý do soát không lặp mã', aiNeu.review.reasons.join(' ').split('84718010').length === 2, aiNeu.review);
+  check('#3221 mã AI nêu ở nhóm chưa kiểm không lọt vào kết quả', !ma(aiNeu).includes('73269099'), ma(aiNeu));
 
   // Từ điển loại cả nhóm 4 số thì nhóm đó không vào hồ sơ vòng 2. AI vẫn chọn nhóm đó thì mã AI phải tới tay khách kèm cờ chưa chốt, không biến mất.
   const camNhom = await chay('Switchgear copper busbar 630A', '85359090');
