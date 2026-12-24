@@ -1,8 +1,8 @@
-# Bộ ca đo cờ `HS_SO_TAY_GIU_LOAI_TRU` (`#3236`, `#3321`) trên Cổng thật
+# Bộ ca đo cờ `HS_SO_TAY_GIU_LOAI_TRU` (`#3236`, `#3321`) bằng chuỗi mô hình máy thật
 
-> **Mục tiêu:** QT bật cờ trên chuỗi mô hình máy thật và so với lúc tắt, trước khi xét bật mặc định (Luật L1, L7 ở [`docs/luat-duong-khach.md`](../luat-duong-khach.md)). Bộ ca công khai: tên hàng lấy từ thông báo Hải quan đã công bố hoặc từ chữ luật, không có dữ liệu khách.
+> **Mục tiêu:** so lúc bật với lúc tắt trong một **tiến trình riêng**, cùng mã và cùng chuỗi mô hình với máy thật, chỉ khác cờ này. **Không** bật cờ trên dịch vụ đang phục vụ khách để đo. Có số rồi mới xét bật mặc định (Luật L1, L7 ở [`docs/luat-duong-khach.md`](../luat-duong-khach.md)). Bộ ca công khai: tên hàng lấy từ thông báo Hải quan đã công bố hoặc từ chữ luật, không có dữ liệu khách.
 > **Nền:** `main` @ `27b56fbb7` (24/12/2026). Cờ đang **tắt**, chủ cờ mac-agy.
-> **Trạng thái:** mới soạn, **chưa chạy ca nào trên mô hình**.
+> **Trạng thái:** CEO đồng ý chạy 78 lượt ngày 24/12/2026. Công cụ đo đã có và đã thử bằng mô hình giả; **chưa chạy ca nào trên mô hình thật**. Phiếu cho quản trị server: [`yeu-cau-2026-12-24-do-co-giu-loai-tru.md`](../viec/yeu-cau-2026-12-24-do-co-giu-loai-tru.md).
 
 ## 1. Cờ đổi gì
 
@@ -21,7 +21,7 @@
 
 ## 2. Bộ ca
 
-Gửi `POST /api/classify` với `{"tenHang": "<mô tả>"}`. Cột "Nhóm đúng" chỉ chấm tới 4 số: mô tả ngắn thường chưa đủ dữ kiện cho 8 số, dừng hỏi ở bậc 6 hoặc 8 là chấp nhận được.
+Chạy bằng `node scripts/do-co-giu-loai-tru.mjs --ra=<tệp>` (13 ca × 2 trạng thái × 3 lượt, bộ ca ở `scripts/ca-do/co-giu-loai-tru-13.jsonl`). Công cụ gọi đúng hàm xử lý của `POST /api/classify` với `{"tenHang": "<mô tả>"}`, xen kẽ tắt và bật, không đọc hay ghi bộ nhớ đệm. Cột "Nhóm đúng" chỉ chấm tới 4 số: mô tả ngắn thường chưa đủ dữ kiện cho 8 số, dừng hỏi ở bậc 6 hoặc 8 là chấp nhận được.
 
 ### 2a. Bộ phận phải ở lại nhóm của máy
 
@@ -59,6 +59,18 @@ Theo ADR-0004, thông báo Hải quan chỉ để kiểm chứng. Kết quả l�
 - Mô hình trả lời không cố định. Chạy mỗi ca ít nhất 3 lượt ở mỗi trạng thái, ghi cả ba.
 - Với mỗi ca, ghi các nhóm có mặt trong gói vòng 2. Nhóm đúng không vào gói thì cờ này không có tác dụng: lỗi ở khâu tìm nhóm, không tính cho cờ.
 - Ghi: nhóm và mã trả về, `status`, có dừng hỏi không và hỏi gì, thời gian, số ký tự gói vòng 2.
+
+Bảng công cụ in ra, cột kết luận, tính theo đa số lượt hợp lệ:
+
+| Kết luận | Nghĩa |
+|---|---|
+| `HONG` | Lúc tắt đúng nhóm, lúc bật hết đúng và có lượt ra sai nhóm |
+| `MAT_MA` | Lúc tắt đúng nhóm, lúc bật dừng hỏi hoặc không ra mã. Người đọc câu hỏi rồi quyết |
+| `TOT_LEN` | Lúc tắt không đúng, lúc bật đúng nhóm |
+| `KHONG_DOI` | Hai bên như nhau theo đa số |
+| `CHUA_DU` | Thiếu lượt hợp lệ, chưa được kết luận gì |
+
+Cột "Cờ có đổi chữ gói" ghi "không" thì mọi khác biệt ở ca đó là do mô hình dao động, không phải do cờ. `BP-06` và `NG-03` cần người soát xác nhận nhãn trước khi tính vào kết luận.
 
 ## 4. Điều kiện để xét bật mặc định
 
