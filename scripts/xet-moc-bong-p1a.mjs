@@ -4,7 +4,7 @@
  *   H3 (HS_BONG_TRI_THUC_E_A) + H4 (HS_BONG_PHEU_7_KENH) + Bước 0 tra web (HS_BUOC_0_TRA_WEB).
  *
  * Dùng:
- *   node scripts/xet-moc-bong-p1a.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--ben-goi=erp,cong-oz] [--kenh-b0=searxng,minimax] [--kem-do-mau] [--json]
+ *   node scripts/xet-moc-bong-p1a.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--ben-goi=erp,cong-oz] [--kem-do-mau] [--json]
  *   node scripts/xet-moc-bong-p1a.mjs --url=https://hs-kb.uythacnhapkhau.com [--token-env=HS_ADMIN_TOKEN] [--tu=...] [--den=...] [--json]
  *
  * Bảo mật: từ chối truyền khóa trực tiếp qua --token= trên dòng lệnh (mã thoát 2); chỉ đọc biến môi trường HS_ADMIN_TOKEN hoặc HS_API_TOKEN.
@@ -84,7 +84,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const tu = lay('tu');
   const den = lay('den');
   const benGoi = lay('ben-goi');
-  const kenhB0 = lay('kenh-b0');
   const url = lay('url');
   const tokenEnv = lay('token-env') || 'HS_ADMIN_TOKEN';
   const gioiHanMauRaw = lay('gioi-han-mau');
@@ -126,7 +125,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       den,
       benGoi,
       endpointH4,
-      kenhB0,
       doMau,
     });
   } else {
@@ -135,7 +133,6 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       den,
       benGoi,
       endpointH4,
-      kenhB0,
       env,
       doMau,
     });
@@ -148,7 +145,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     console.log(`Xét mốc chạy bóng 3 luồng P1a (mốc=${kq.mocXet}, ngày=${kq.ngayDanhGia}, kết luận=${kq.ketLuanChung}):`);
     console.log(`  - H3 (${kq.luong.h3.trangThaiCo}): ${kq.luong.h3.ketLuan} · chạy=${kq.luong.h3.soLuotChay} · thiếu=${kq.luong.h3.conThieuLuotChay} · vượt 8KB=${kq.luong.h3.vuot8Kb} · vi phạm=${JSON.stringify(kq.luong.h3.viPham)}`);
     console.log(`  - H4 (${kq.luong.h4.trangThaiCo}): ${kq.luong.h4.ketLuan} · chạy=${kq.luong.h4.soLuotChay} · thiếu=${kq.luong.h4.conThieuLuotChay} · vượt 8KB=${kq.luong.h4.vuot8Kb}${h4Ep} · vi phạm=${JSON.stringify(kq.luong.h4.viPham)}`);
-    console.log(`  - Bước 0 tra web (${kq.luong.buoc0TraWeb.trangThaiCo}): ${kq.luong.buoc0TraWeb.ketLuan} · dòng=${kq.luong.buoc0TraWeb.soDong} · kênh=${kq.luong.buoc0TraWeb.soCaTraKenh} · failOpen=${kq.luong.buoc0TraWeb.tyLeFailOpen} · vi phạm=${JSON.stringify(kq.luong.buoc0TraWeb.viPham)}`);
+    console.log(`  - Bước 0 tra web (${kq.luong.buoc0TraWeb.trangThaiCo}): ${kq.luong.buoc0TraWeb.ketLuan} · dòng=${kq.luong.buoc0TraWeb.soDong} · có trang=${kq.luong.buoc0TraWeb.soCaCoTrang} · failOpen=${kq.luong.buoc0TraWeb.tyLeFailOpen} · vi phạm=${JSON.stringify(kq.luong.buoc0TraWeb.viPham)}`);
     console.log(`  - Checklist .120: ${JSON.stringify(kq.checklist120)}`);
     if (kq.doMau) {
       console.log(`  - Đo mẫu ngoại tuyến: H3 sai=${kq.doMau.h3.soKetLuanSai} (vượt 8KB=${kq.doMau.h3.vuot8Kb}) · H4 khớp phễu=${kq.doMau.h4.khopNhomPheu}/${kq.doMau.h4.mauSoCoMaDoiChung} (vượt 8KB=${kq.doMau.h4.vuot8Kb})`);

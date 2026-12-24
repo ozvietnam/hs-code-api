@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { dataPath } = require('../lib/data-paths');
+const { cheDoTraWebBuoc0: cheDoCoTraWebB0, TEP_SO_DO } = require('../lib/tri-thuc/noi-dieu-tra');
 const {
   MOC_XET_P1A,
   NGUONG_LUOT_CHAY_TOI_THIEU,
@@ -20,7 +21,6 @@ const {
   KET_LUAN_CHUNG,
   chuanHoaEndpointH4,
   cheDoCoH4,
-  cheDoCoTraWebB0,
   xetMocBongP1a,
   xetMocBongP1aCucBo,
   layVaXetMocBongTuMayChu,
@@ -75,11 +75,11 @@ function mauB0(ghiDe = {}) {
   return {
     daCoDuLieu: true,
     trangThaiCo: 'shadow',
-    soDong: 25,
-    theoKenh: { searxng: 25, minimax: 6, glm: 0, khong_kenh: 0 },
-    failOpen: { soCaFailOpen: 1, tyLeFailOpen: 0.04, theoLyDo: { SEARXNG_QUA_GIO: 1 } },
-    banChat: { tuDuNhoTraWeb: 9 },
-    ms: { trungVi: 420, p95: 1350, lonNhat: 1900 },
+    soDong: 27,
+    soLuotChay: 25,
+    soCaCoTrang: 18,
+    failOpen: { soCaFailOpen: 1, tyLeFailOpen: 0.04 },
+    ms: { trungVi: 14000, p95: 31000, lonNhat: 42000 },
     ...ghiDe,
   };
 }
@@ -100,7 +100,7 @@ await test('Ca 2: Ca 3 co da shadow nhung duoi nguong 67 luot tra DANG_THU_THAP 
   const kq = xetMocBongP1a({
     h3: mauH3({ soDong: 30, soLuotChay: 27 }),
     h4: mauH4({ soDong: 20, soLuotChay: 17 }),
-    b0: mauB0({ soDong: 10 }),
+    b0: mauB0({ soLuotChay: 10 }),
   });
   assert.equal(kq.ketLuanChung, KET_LUAN_CHUNG.DANG_THU_THAP);
   assert.equal(kq.luong.h3.ketLuan, KET_LUAN_LUONG.DANG_THU_THAP);
@@ -150,24 +150,15 @@ await test('Ca 4: Vi pham tieu chi tat tren H3/H4 (vuot 8KB, phat sinh chi phi L
   assert.ok(kqLoi.luong.h3.viPham.includes('TY_LE_LOI_VUOT_NGUONG'));
 });
 
-await test('Ca 5: Vi pham tieu chi tat tren Buoc 0 tra web (p95 vuot 2800ms hoac do mau lot net sai)', async () => {
+await test('Ca 5: Vi pham tieu chi tat tren Buoc 0 tra web (p95 vuot han chung cua cuoc dieu tra)', async () => {
   const kqCham = xetMocBongP1a({
     h3: mauH3(),
     h4: mauH4(),
-    b0: mauB0({ ms: { trungVi: 1200, p95: 3200, lonNhat: 4100 } }),
+    b0: mauB0({ ms: { trungVi: 30000, p95: 60020, lonNhat: 60100 } }),
   });
   assert.equal(kqCham.ketLuanChung, KET_LUAN_CHUNG.VI_PHAM_TIEU_CHI_TAT);
   assert.ok(kqCham.luong.buoc0TraWeb.viPham.includes('DO_TRE_P95_VUOT_NGAN_SACH'));
   assert.equal(kqCham.checklist120.b0CoCaTraWebVaFailOpenAnToan, false);
-
-  const kqLot = xetMocBongP1a({
-    h3: mauH3(),
-    h4: mauH4(),
-    b0: mauB0(),
-    doMau: { buoc0TraWeb: { webTraNetSaiLotQua: 1 } },
-  });
-  assert.equal(kqLot.ketLuanChung, KET_LUAN_CHUNG.VI_PHAM_TIEU_CHI_TAT);
-  assert.ok(kqLot.luong.buoc0TraWeb.viPham.includes('DO_MAU_LOT_NET_SAI'));
 });
 
 await test('Ca 6: Luat L6 — phan biet hoa thuong ten co cho H4 va Buoc 0 tra web', async () => {
@@ -178,7 +169,7 @@ await test('Ca 6: Luat L6 — phan biet hoa thuong ten co cho H4 va Buoc 0 tra w
   assert.equal(cheDoCoTraWebB0({ HS_BUOC_0_TRA_WEB: 'on' }), 'on');
 });
 
-await test('Ca 7: Doc dia cuc bo 3 tep JSONL (gom ca ban ghi B0 cu loiHoacQuaGio va moi failOpen) + loc ngay', async () => {
+await test('Ca 7: Doc dia cuc bo 3 tep JSONL (B0: tach luot bo qua, luot may loi, luot co trang) + loc ngay', async () => {
   const ghiJsonl = (tenTep, ds) => {
     const p = dataPath(tenTep);
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -192,10 +183,11 @@ await test('Ca 7: Doc dia cuc bo 3 tep JSONL (gom ca ban ghi B0 cu loiHoacQuaGio
   ghiJsonl('bong-pheu-7-kenh.jsonl', [
     { ts: '2026-12-09T10:05:00.000Z', benGoi: 'erp', ok: true, ms: 20, pheuKichThuoc: 2500, tranBacB0: 8, h4TrangThai: 'CHOT', h4KiemVetDat: true },
   ]);
-  ghiJsonl('bong-buoc-0-tra-web.jsonl', [
-    { thoiDiem: '2026-12-08T09:00:00.000Z', kenhDaDung: ['searxng'], loiHoacQuaGio: 'SEARXNG_QUA_GIO', ms: 610 },
-    { thoiDiem: '2026-12-09T09:15:00.000Z', kenhDaDung: ['searxng', 'minimax'], failOpen: true, lyDoFailOpen: 'MINIMAX_QUA_GIO', 'tuDuNhờTraWeb': true, ms: 850 },
-    { thoiDiem: '2026-12-09T09:20:00.000Z', kenhDaDung: ['searxng'], failOpen: false, lyDoFailOpen: null, tuDuNhoTraWeb: true, ms: 300 },
+  ghiJsonl(TEP_SO_DO, [
+    { ts: '2026-12-08T09:00:00.000Z', boQua: null, trangThai: 'MAY_TIM_LOI', soTrang: 0, ms: 9100 },
+    { ts: '2026-12-09T09:15:00.000Z', boQua: null, trangThai: 'AI_LOI', soTrang: 0, ms: 8500 },
+    { ts: '2026-12-09T09:20:00.000Z', boQua: null, trangThai: 'CO_BANG_CHUNG', soTrang: 3, soTrangCoMa: 1, ms: 13000 },
+    { ts: '2026-12-09T09:21:00.000Z', boQua: 'rieng-tu' },
   ]);
 
   const kq = xetMocBongP1aCucBo({
@@ -213,7 +205,8 @@ await test('Ca 7: Doc dia cuc bo 3 tep JSONL (gom ca ban ghi B0 cu loiHoacQuaGio
   assert.equal(kq.luong.buoc0TraWeb.soDong, 2);
   assert.equal(kq.luong.buoc0TraWeb.soCaFailOpen, 1);
   assert.equal(kq.luong.buoc0TraWeb.tyLeFailOpen, 0.5);
-  assert.equal(kq.luong.buoc0TraWeb.tuDuNhoTraWeb, 2);
+  assert.equal(kq.luong.buoc0TraWeb.soCaCoTrang, 1);
+  assert.deepEqual(kq.baoCaoGoc.buoc0TraWeb.boQua, { 'rieng-tu': 1 });
 
   const kqCa2Ngay = xetMocBongP1aCucBo({
     env: {
@@ -335,7 +328,7 @@ await test('Ca 11: Cac ca bien (< 20 dong, H3 >= 67 nhung thieu erp/cong-oz, 1/t
   const kqNho = xetMocBongP1a({
     h3: mauH3({ soDong: 19, soLuotChay: 10, soLuotLoi: 9 }),
     h4: mauH4({ soDong: 19, soLuotChay: 10, soLuotLoi: 9 }),
-    b0: mauB0({ soDong: 19, ms: { trungVi: 1500, p95: 4500, lonNhat: 5000 } }),
+    b0: mauB0({ soLuotChay: 19, ms: { trungVi: 50000, p95: 61000, lonNhat: 61000 } }),
   });
   assert.equal(kqNho.ketLuanChung, KET_LUAN_CHUNG.DANG_THU_THAP);
   assert.equal(kqNho.luong.h3.viPham.length, 0);
@@ -352,7 +345,7 @@ await test('Ca 11: Cac ca bien (< 20 dong, H3 >= 67 nhung thieu erp/cong-oz, 1/t
   assert.equal(kqKhongErp.luong.h3.ketLuan, KET_LUAN_LUONG.DANG_THU_THAP);
   assert.equal(kqKhongErp.ketLuanChung, KET_LUAN_CHUNG.DANG_THU_THAP);
 
-  // Dong bo parse co HS_BUOC_0_TRA_WEB voi tra-web-buoc-0.js
+  // Moi cach viet gia tri cua HS_BUOC_0_TRA_WEB
   for (const gt of ['on', '1', 'true', 'yes', 'TRUE']) {
     assert.equal(cheDoCoTraWebB0({ HS_BUOC_0_TRA_WEB: gt }), 'on');
   }
@@ -438,7 +431,7 @@ await test('Ca 13: Cua quan tri GET /api/dataset?resource=xet_moc_bong_p1a (401/
   delete process.env.HS_BONG_PHEU_7_KENH;
   delete process.env.HS_BUOC_0_TRA_WEB;
 
-  const dsTep = ['bong-tri-thuc-e-a.jsonl', 'bong-pheu-7-kenh.jsonl', 'bong-buoc-0-tra-web.jsonl'].map((f) => dataPath(f));
+  const dsTep = ['bong-tri-thuc-e-a.jsonl', 'bong-pheu-7-kenh.jsonl', TEP_SO_DO].map((f) => dataPath(f));
   const datasetHandler = require('../api/dataset.js');
   const goiDataset = async (query = {}, headers = {}) => {
     let code = 200;
@@ -466,7 +459,6 @@ await test('Ca 13: Cua quan tri GET /api/dataset?resource=xet_moc_bong_p1a (401/
     for (const qSai of [
       { resource: 'xet_moc_bong_p1a', tu: '09-12-2026' },
       { resource: 'xet_moc_bong_p1a', benGoi: 'erp;rm' },
-      { resource: 'xet_moc_bong_p1a', kenhB0: 'searxng;rm' },
       { resource: 'xet_moc_bong_p1a', endpointH4: 'khong_hop_le' },
       { resource: 'xet_moc_bong_p1a', endpointH4: 'classify,' },
       { resource: 'xet_moc_bong_p1a', endpointH4: '' },
@@ -501,8 +493,8 @@ await test('Ca 13: Cua quan tri GET /api/dataset?resource=xet_moc_bong_p1a (401/
       { ts: '2026-12-09T01:02:00.000Z', benGoi: 'erp', endpoint: 'suggest', ok: true, ms: 14, pheuKichThuoc: 2100, tranBacB0: 8, h4TrangThai: 'CHOT', h4KiemVetDat: true },
       { ts: '2026-12-09T01:03:00.000Z', benGoi: 'cong-oz', endpoint: 'suggest_batch', ok: true, ms: 18, pheuKichThuoc: 2200, tranBacB0: 4, h4TrangThai: 'HOI' },
     ]);
-    ghi('bong-buoc-0-tra-web.jsonl', [
-      { thoiDiem: '2026-12-09T01:04:00.000Z', kenhDaDung: ['searxng'], failOpen: false, lyDoFailOpen: null, tuDuNhoTraWeb: true, ms: 250 },
+    ghi(TEP_SO_DO, [
+      { ts: '2026-12-09T01:04:00.000Z', boQua: null, trangThai: 'CO_BANG_CHUNG', soTrang: 2, ms: 12000 },
     ]);
 
     const aDay = await goiDataset({ resource: 'xet_moc_bong_p1a', tu: '2026-12-09', den: '2026-12-09' }, auth);
@@ -571,7 +563,7 @@ await test('Ca 14: Tu xa layVaXetMocBongTuMayChu chi gui ?endpoint= cho H4, tach
       fetchImpl: async (url) => {
         if (url.includes('bong-tri-thuc-e-a')) return { ok: true, status: 200, json: async () => mauH3() };
         if (url.includes('bong-pheu-7-kenh')) return { ok: true, status: 200, json: async () => mauH4() };
-        return { ok: false, status: 400, json: async () => ({ error: 'DAU_VAO_SAI', chiTiet: ['kenh sai'] }) };
+        return { ok: false, status: 400, json: async () => ({ error: 'DAU_VAO_SAI', chiTiet: ['tu sai'] }) };
       },
     });
   } catch (e) { loi400 = e; }

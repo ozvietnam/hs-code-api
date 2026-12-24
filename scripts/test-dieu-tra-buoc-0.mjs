@@ -185,9 +185,9 @@ ca(CHUNG, 'một câu tìm treo không nuốt hết hạn: câu khác vẫn đư
   assert.deepEqual(kq.vet.cauTim.map((c) => [c.loai, c.trangThai, c.soKetQua]), [['TEN', 'HET_HAN', null], ['LOI_KHACH', 'CO_KET_QUA', 1], ['LOI_KHACH', 'KHONG_CO_KET_QUA', 0]]); assert.deepEqual([kq.trangThai, kq.hetHan, huy], ['CO_BANG_CHUNG', true, 1]);
   const truoc = JSON.stringify(kq); veMuon([trangTim('b', 'Van.')]); await new Promise((r) => { setImmediate(r); }); assert.equal(JSON.stringify(kq), truoc);
 });
-ca(CHUNG, 'hạn: câu tìm và lần đọc trang có hạn riêng ngắn, đồng hồ chạy lùi không làm mức hẹn quá nửa hạn chung, đồng hồ hỏng thì dừng; không truyền đồng hồ vẫn chạy', async () => {
+ca(CHUNG, 'hạn: câu tìm và lần đọc trang có hạn riêng ngắn, lượt XEM được dùng hết phần còn lại, đồng hồ chạy lùi không làm mức hẹn quá hạn chung, đồng hồ hỏng thì dừng; không truyền đồng hồ vẫn chạy', async () => {
   let huy = 0; let het; const muc = async (them) => { const ms = []; ({ hetHan: het } = await chay('Van', { lap: { tenHang: 'Van' }, tim: () => [trangTim('a', 'Van.')], doc: () => 'Van.', henGio: (_, h) => { ms.push(h); return () => { huy += 1; }; }, ...them })); return ms; }; let luc = 1e9;
-  assert.deepEqual(await muc({ dongHo: () => 0 }), [30000, 8000, 6000, 30000]); assert.deepEqual([huy, het], [4, false]); assert.deepEqual(await muc({ hanMs: 1000, dongHo: () => (luc -= 600000) }), [500, 500, 500, 500]); assert.deepEqual([await muc({ dongHo: () => NaN }), het], [[], true]);
+  assert.deepEqual(await muc({ dongHo: () => 0 }), [30000, 8000, 6000, 60000]); assert.deepEqual([huy, het], [4, false]); assert.deepEqual(await muc({ hanMs: 1000, dongHo: () => (luc -= 600000) }), [500, 500, 500, 1000]); assert.deepEqual([await muc({ dongHo: () => NaN }), het], [[], true]);
   assert.equal((await M.dieuTraBuoc0({ moTaKhach: 'Van' }, { hoiAi: async (k) => (k.buoc === 'LAP' ? { tenHang: 'Van', maHang: [], khongPhaiHang: [] } : troVao()(k)), tim: async () => [trangTim('a', 'Van.')] })).trangThai, 'CO_BANG_CHUNG');
 });
 ca(CHUNG, 'đầu vào to hay lặp 40.000 lần, 800 mã, AI trả chữ dài, trỏ dày: dưới 2 giây CPU mỗi lượt; tiêu đề quá dài thì bỏ, không cắt', async () => {

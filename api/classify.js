@@ -30,6 +30,7 @@ const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
+const { xepBongDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_TRA_WEB (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
@@ -406,7 +407,7 @@ async function handler(req, res) {
       // dù có hay không ⇒ dùng chung dòng cache (không làm rớt tỉ lệ trúng); 'on': vào khoá ⇒ hai kết quả không đè nhau.
       const dinhDanhVaoKhoa = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
       const khoa = dungCache
-        ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req) })
+        ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req), traWeb: cheDoTraWebBuoc0() === 'on' })
         : null;
       if (dungCache && !boQuaDoc) {
         const tram = await docCache(khoa, pb);
@@ -425,7 +426,7 @@ async function handler(req, res) {
       // để tiền đã tiêu không mất trắng: lượt sau cùng hồ sơ trúng cache, khỏi gọi LLM lại (OZV-507 việc 1).
       const chayCoCache = run(() => withHangHoa(() => withUsage(() => chay({ noiBo: laNoiBoOz(req), caller: serviceCaller(req) }))))
         .then((kq2) => {
-          if (dungCache) ghiCache(khoa, pb, kq2.result); // lỗi DB nuốt trong lib
+          if (dungCache && !chuaTraDuoc(kq2.result)) ghiCache(khoa, pb, kq2.result); // lỗi DB nuốt trong lib
           chayBong(kq2.result, Array.isArray(kq2.usage) ? kq2.usage.length : null);
           return kq2;
         });
@@ -442,6 +443,7 @@ async function handler(req, res) {
       } else {
         xepBongTriThucEA(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
         xepBongPheuH4(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
+        xepBongDieuTra(attrs, { quyen: { noiBo: laNoiBoOz(req), caller: kenhGoi }, tier, boc: withHangHoa });
       }
       return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result, { attrs, body: bodyKhongGon }), started, mocPhases), attrs: attrsTraVe, usage }, { kenh: 'classify' }))));
     }
@@ -459,6 +461,7 @@ async function handler(req, res) {
     } else {
       xepBongTriThucEA(attrs, kq.v, { noiBo: false, caller: null });
       xepBongPheuH4(attrs, kq.v, { noiBo: false, caller: null });
+      xepBongDieuTra(attrs, { quyen: { noiBo: false, caller: null }, tier });
     }
     return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v, { attrs, body: bodyKhongGon }), started, mocPhases), attrs: attrsTraVe }, { kenh: 'classify' }))));
   } catch (e) {

@@ -1,53 +1,24 @@
 #!/usr/bin/env node
 /**
- * scripts/bao-cao-bong-buoc-0-tra-web.mjs — Đọc báo cáo tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB).
- *
- * Dùng:
- *   node scripts/bao-cao-bong-buoc-0-tra-web.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--kenh=searxng,minimax] [--json]
+ * scripts/bao-cao-bong-buoc-0-tra-web.mjs — Báo cáo tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB=shadow).
+ * Dùng: node scripts/bao-cao-bong-buoc-0-tra-web.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--json]
  */
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
 
-const require = createRequire(import.meta.url);
-const { baoCaoBongTraWebBuoc0, NGAY_BAO_CAO } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0');
-
-function main() {
-  const args = process.argv.slice(2);
-  const lay = (k) => {
-    const eq = args.find((a) => a.startsWith(`--${k}=`));
-    if (eq) return eq.slice(k.length + 3).trim();
-    const idx = args.indexOf(`--${k}`);
-    if (idx >= 0 && args[idx + 1] && !args[idx + 1].startsWith('--')) return args[idx + 1].trim();
-    return null;
-  };
-  const laJson = args.includes('--json');
-  const tu = lay('tu');
-  const den = lay('den');
-  const kenh = lay('kenh');
-
-  if ((tu && !NGAY_BAO_CAO.test(tu)) || (den && !NGAY_BAO_CAO.test(den))) {
-    console.error('Lỗi: --tu và --den phải theo định dạng YYYY-MM-DD');
-    process.exit(2);
-  }
-  if (kenh && !/^[a-z0-9_,-]{1,100}$/.test(kenh)) {
-    console.error('Lỗi: --kenh phải là danh sách tên kênh hợp lệ cách nhau dấu phẩy');
-    process.exit(2);
-  }
-
-  const bc = baoCaoBongTraWebBuoc0({ tu, den, kenh });
-  if (laJson) {
-    console.log(JSON.stringify(bc, null, 2));
-    return;
-  }
-
-  console.log(`Báo cáo chạy bóng tra web Bước 0 (cờ=${bc.trangThaiCo}, daCoDuLieu=${bc.daCoDuLieu}):`);
-  console.log(`  - Tổng dòng: ${bc.soDong} · Theo kênh: ${JSON.stringify(bc.theoKenh)}`);
-  console.log(`  - Fail-open: ${bc.failOpen.soCaFailOpen}/${bc.soDong} (tỷ lệ: ${bc.failOpen.tyLeFailOpen}) · lý do: ${JSON.stringify(bc.failOpen.theoLyDo)}`);
-  console.log(`  - Bản chất: trước đủ 2 nét ${bc.banChat.truocDu2BanChat} -> sau đủ 2 nét ${bc.banChat.sauDu2BanChat} · tự đủ nhờ web: ${bc.banChat.tuDuNhoTraWeb} · vẫn phải hỏi khách: ${bc.banChat.vanPhaiHoiKhach}`);
-  console.log(`  - An toàn: nguồn xác minh ${bc.anToan.tongNguonXacMinh} (${bc.anToan.soCaCoNguonXacMinh} ca) · nét sai bị chặn: ${bc.anToan.netSaiBiChan} · tiền lệ bị chặn: ${bc.anToan.tongTienLeBiChan}`);
-  console.log(`  - Thời gian ms: ${JSON.stringify(bc.ms)}`);
+const { baoCaoDieuTra, NGAY_BAO_CAO } = createRequire(import.meta.url)('../lib/tri-thuc/noi-dieu-tra');
+const lay = (k) => process.argv.slice(2).find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3).trim() || null;
+const tu = lay('tu'); const den = lay('den');
+if ([tu, den].some((n) => n && !NGAY_BAO_CAO.test(n))) {
+  console.error('Lỗi: --tu và --den phải theo định dạng YYYY-MM-DD');
+  process.exit(2);
 }
-
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  main();
+const bc = baoCaoDieuTra({ tu, den });
+if (process.argv.includes('--json')) console.log(JSON.stringify(bc, null, 2));
+else {
+  console.log(`Báo cáo chạy bóng tra web Bước 0 (công tắc=${bc.trangThaiCo}, đã có dữ liệu=${bc.daCoDuLieu}):`);
+  console.log(`  - Dòng: ${bc.soDong} · chạy thật: ${bc.soLuotChay} · bỏ qua: ${JSON.stringify(bc.boQua)}`);
+  console.log(`  - Kết quả: ${JSON.stringify(bc.theoTrangThai)} · có trang: ${bc.soCaCoTrang} · có trang nhắc đúng mã khách: ${bc.soCaCoTrangCoMa} · hết giờ: ${bc.soCaHetHan}`);
+  console.log(`  - Chưa tra được vì máy lỗi: ${bc.failOpen.soCaFailOpen}/${bc.soLuotChay}`);
+  console.log(`  - Thời gian ms: ${JSON.stringify(bc.ms)}`);
+  console.log(`  - Chi phí: ${JSON.stringify(bc.chiPhiLlm)} · câu tìm: ${bc.soCauTim}`);
 }
