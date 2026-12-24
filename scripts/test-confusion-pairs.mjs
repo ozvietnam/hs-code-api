@@ -826,17 +826,15 @@ check(
 );
 
 console.log('\n== Không dòng luật nào dựa trên thông báo đã bị Hải quan thay thế (#3146) ==');
-// Thông báo bị thay lấy từ cả hai sổ: data/tien-le-thay-the.json và trường biThay của data/luat-goc/thong-bao.jsonl. Khớp số hiệu + năm.
+// Thông báo bị thay lấy từ danhSach() của lib/tien-le-thay-the.js, khớp số hiệu + năm.
 // Mục có dẫn một thông báo như vậy (để giải thích vì sao hay khai nhầm) thì TỪNG DÒNG luật phải ghi `nguon`: thông báo nằm trong sourceRefs của mục,
 // còn hiệu lực, và xếp đúng mã của dòng. Xét theo dòng nên một mã vẫn dùng được cho mặt hàng khác có thông báo còn hiệu lực (DM-04: 5407.20.00 cho vải dạng cuộn).
-const soTb = (so, nam) => `${String(so || '').replace(/\s+/g, '').toUpperCase()}|${String(nam || '').slice(0, 4)}`;
+const { khoaTb: soTb, danhSach } = require(join(ROOT, 'lib', 'tien-le-thay-the.js'));
 const chiSo = (x) => String(x || '').replace(/\D/g, '');
 const thongBao = readFileSync(join(ROOT, 'data', 'luat-goc', 'thong-bao.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const maCua = new Map(thongBao.map((t) => [soTb(t.so, t.nam), []]));
 for (const t of thongBao) maCua.get(soTb(t.so, t.nam)).push(t.maLucBanHanh);
-const biThay = new Map(thongBao.filter((t) => t.biThay?.length).map((t) => [soTb(t.so, t.nam), t.biThay[0].so]));
-for (const t of thongBao) for (const [, so, nam] of (t.thayThe || []).map((c) => String(c).match(/^(.+)\/(\d{4})$/) || [])) if (so) biThay.set(soTb(so, nam), t.so); // thông báo mới tự ghi nó thay thông báo nào
-for (const m of require(join(ROOT, 'data', 'tien-le-thay-the.json')).muc) biThay.set(soTb(m.cu.soHieu, m.cu.ngay), m.moi.soHieu);
+const biThay = new Map(danhSach().map((m) => [m.khoa, m.moi.soHieu]));
 // Dòng luật cũng được dựa thẳng vào một câu chú giải chương trong kho luật (ghi mã câu), miễn câu đó gọi đúng nhóm của dòng.
 const cauLuat = new Map(readFileSync(join(ROOT, 'data', 'luat-goc', 'chuong.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((c) => [c.id, c.nguyenVan || '']));
 const loiNguon = (e) => {
@@ -860,7 +858,7 @@ check('ca ngược: dòng theo thông báo bị thay, dòng không ghi nguồn, 
   them('DM-04', (e) => { e.rules[2] = { ifVi: 'thử', hs: '5407.20.00', nguon: ['1900/TB-TCHQ'] }; }) > 0
     && them('PT-09', (e) => { e.rules.push({ ifVi: 'thử', hs: '8709.11.00' }); }) === 1
     && them('DM-04', (e) => { e.rules[2].hs = '5407.20.00'; }) > 0
-    && them('DM-04', (e) => { e.sourceRefs.push({ reference: '606/TB-TCHQ', date: '2021-01-01' }); e.rules[2].nguon = ['606/TB-TCHQ']; }) > 0 // chỉ có ở trường thayThe của thông báo mới
+    && them('DM-04', (e) => { e.sourceRefs.push({ reference: '606/TB-TCHQ', date: '2021-01-01' }); e.rules[2].nguon = ['606/TB-TCHQ']; }) > 0 // thông báo cũ không có bản ghi riêng trong kho
     && them('GG-12', (e) => { e.correctHs.push('5603.92.00'); }) === 1 && them('GG-12', (e) => { e.rules[1].hs = '4805.40.00'; }) > 0);
 check('khai theo mã của thông báo bị thay vẫn được cảnh báo (PT-09, GG-12); DM-04 giữ 5407.20.00 cho vải dạng cuộn, 5911.90.90 cho ống đã may',
   cp.lookupByHs('87091100').some((e) => e.id === 'PT-09' && e.side === 'declared')

@@ -20,6 +20,8 @@ import { TEST_DATA_DIR } from './test-isolate-data.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ANH_CHUP = path.join(ROOT, 'tests', 'ho-so-soat-anh-chup.json');
+// Ảnh chụp chép cả dòng chính sách theo mã, trong đó 08/2023/TT-BCT có hạn tới hết 31/12/2026: bài chạy ở ngày đặt cố định, giờ vẫn trôi để đo mili giây.
+{ const goc = Date.now; const lech = Date.parse('2026-12-24T05:00:00Z') - goc(); Date.now = () => goc() + lech; }
 {
   fs.mkdirSync(path.join(TEST_DATA_DIR, 'so-tay'), { recursive: true });
   const st8481 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'so-tay', '8481.json'), 'utf8'));

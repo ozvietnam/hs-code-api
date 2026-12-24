@@ -157,7 +157,7 @@
           "co": [
             "HS_CA_TUONG_TU"
           ],
-          "ghiChu": "Mặc định: tiền lệ chỉ được tìm SAU vòng 1 (gather) và vào gói vòng 2; nhóm của TB-TCHQ chỉ được thêm khi độ giống ≥ 0,6 và tên hàng khớp, tờ khai Oz không thêm nhóm. Sau cờ HS_TIM_TRUOC (mặc định TẮT): lib/tim-truoc.js tìm TB-TCHQ + tờ khai Oz + biểu thuế + từ điển tên thương mại + cặp dễ nhầm theo mô tả TRƯỚC vòng 1, đưa top 5 nhóm kèm bằng chứng vào đầu vào vòng 1; chỉ khi HS_TIM_TRUOC_NAP > 0 (mặc định 0) mới nạp thêm các nhóm đó vào gather (không qua cổng 0,6). Sau cờ HS_TIEN_XU_LY (mặc định TẮT, #1596): lib/tien-xu-ly.js chuẩn hoá / mở viết tắt / sửa lỗi gõ / khôi phục dấu / bóc 5 trường cho các câu tìm trước + truy hồi theo nghĩa qua singleton lib/embed-pool.js (chỉ đọc data/tu-dien-tien-xu-ly.json, không chạm kho sổ tay/tiền lệ khác). Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-truoc.js gọi lib/tim-cgct.js tìm thêm theo tên nhóm, chú giải chi tiết (data/chu-giai-heading.json, data/explanatory-notes.json), biểu thuế Việt/Anh và đồ thị phân biệt, nâng trần ứng viên từ 5 lên tối đa 10 (không chạm data/so-tay/ hay lib/do-thi/). Tên hàng có chữ Hán thì bỏ qua (engine.timTruoc.trangThai ghi lý do). Sau cờ HS_CA_TUONG_TU (mặc định TẮT): gather() của lib/engine-loop.js gọi lib/tri-thuc/ca-tuong-tu.js tìm phán quyết EBTI của EU (data/phan-quyet/ebti-en, lớp TIEN_LE) theo product.nameEn vòng 1 đọc ra; tối đa 3 nhóm có phần phiếu từ 0,15 được thêm CUỐI danh sách nhóm (nạp chú giải) và khối \"PHIẾU PHÁN QUYẾT EU — chỉ tham khảo\" vào gói vòng 2; không tự chốt nhóm. Sau cờ HS_THE_BAN_CHAT chế độ tb-moi-bat-soat (mặc định TẮT): phép đối chiếu tiền lệ cuối đường đi bậc tra thêm bảng thông báo đã bị thay thế (lib/tien-le-thay-the.js) để gắn nhãn, không lọc. Đường đi bậc (lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js) bỏ thông báo đã bị sửa đổi, thay thế khi nạp kho, cùng bảng data/tien-le-thay-the.json với lib/data.js; tắt khẩn cấp bằng HS_LOC_TB_THAY_THE=false."
+          "ghiChu": "Mặc định: tiền lệ chỉ được tìm SAU vòng 1 (gather) và vào gói vòng 2; nhóm của TB-TCHQ chỉ được thêm khi độ giống ≥ 0,6 và tên hàng khớp, tờ khai Oz không thêm nhóm. Sau cờ HS_TIM_TRUOC (mặc định TẮT): lib/tim-truoc.js tìm TB-TCHQ + tờ khai Oz + biểu thuế + từ điển tên thương mại + cặp dễ nhầm theo mô tả TRƯỚC vòng 1, đưa top 5 nhóm kèm bằng chứng vào đầu vào vòng 1; chỉ khi HS_TIM_TRUOC_NAP > 0 (mặc định 0) mới nạp thêm các nhóm đó vào gather (không qua cổng 0,6). Sau cờ HS_TIEN_XU_LY (mặc định TẮT, #1596): lib/tien-xu-ly.js chuẩn hoá / mở viết tắt / sửa lỗi gõ / khôi phục dấu / bóc 5 trường cho các câu tìm trước + truy hồi theo nghĩa qua singleton lib/embed-pool.js (chỉ đọc data/tu-dien-tien-xu-ly.json, không chạm kho sổ tay/tiền lệ khác). Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-truoc.js gọi lib/tim-cgct.js tìm thêm theo tên nhóm, chú giải chi tiết (data/chu-giai-heading.json, data/explanatory-notes.json), biểu thuế Việt/Anh và đồ thị phân biệt, nâng trần ứng viên từ 5 lên tối đa 10 (không chạm data/so-tay/ hay lib/do-thi/). Tên hàng có chữ Hán thì bỏ qua (engine.timTruoc.trangThai ghi lý do). Sau cờ HS_CA_TUONG_TU (mặc định TẮT): gather() của lib/engine-loop.js gọi lib/tri-thuc/ca-tuong-tu.js tìm phán quyết EBTI của EU (data/phan-quyet/ebti-en, lớp TIEN_LE) theo product.nameEn vòng 1 đọc ra; tối đa 3 nhóm có phần phiếu từ 0,15 được thêm CUỐI danh sách nhóm (nạp chú giải) và khối \"PHIẾU PHÁN QUYẾT EU — chỉ tham khảo\" vào gói vòng 2; không tự chốt nhóm. Sau cờ HS_THE_BAN_CHAT chế độ tb-moi-bat-soat (mặc định TẮT): phép đối chiếu tiền lệ cuối đường đi bậc tra thêm bảng thông báo đã bị thay thế (lib/tien-le-thay-the.js) để gắn nhãn, không lọc. Đường đi bậc (lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js) bỏ thông báo đã bị sửa đổi, thay thế khi nạp kho, cùng danh sách lib/tien-le-thay-the.js với lib/data.js; tắt khẩn cấp bằng HS_LOC_TB_THAY_THE=false."
         },
         "chuGiai": {
           "trangThai": "co",
@@ -168,7 +168,7 @@
             "lib/tim-cgct.js"
           ],
           "co": [],
-          "ghiChu": "Mặc định: lib/notes-coverage.js (lib/chu-giai-goc.js) + lib/classify.js. Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-cgct.js tìm thêm ứng viên theo tên nhóm, chu-giai-heading.json, explanatory-notes.json và tax.json trước vòng 1 (cờ tắt thì không gọi)."
+          "ghiChu": "Mặc định: lib/notes-coverage.js (lib/chu-giai-goc.js) + lib/classify.js. Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-cgct.js tìm thêm ứng viên theo tên nhóm, chu-giai-heading.json, explanatory-notes.json và tax.json trước vòng 1 (cờ tắt thì không gọi). Sau cờ HS_GOI_CAY_BIEU (mặc định TẮT, #3229): gói vòng 2 của lib/engine-loop.js in cây biểu của nhóm đọc từ data/luat-goc/bieu.jsonl (dongBieuNhom), thay danh sách dòng 8 số lấy từ tax.json."
         },
         "bangCanh": {
           "trangThai": "co",
@@ -340,7 +340,7 @@
             "lib/oz-precedent-search.js"
           ],
           "co": [],
-          "ghiChu": " Sau cờ HS_THE_BAN_CHAT chế độ tb-moi-bat-soat (mặc định TẮT): phép đối chiếu tiền lệ cuối đường đi bậc tra thêm bảng thông báo đã bị thay thế (lib/tien-le-thay-the.js) để gắn nhãn, không lọc. Đường đi bậc (lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js) bỏ thông báo đã bị sửa đổi, thay thế khi nạp kho, cùng bảng data/tien-le-thay-the.json với lib/data.js; tắt khẩn cấp bằng HS_LOC_TB_THAY_THE=false."
+          "ghiChu": " Sau cờ HS_THE_BAN_CHAT chế độ tb-moi-bat-soat (mặc định TẮT): phép đối chiếu tiền lệ cuối đường đi bậc tra thêm bảng thông báo đã bị thay thế (lib/tien-le-thay-the.js) để gắn nhãn, không lọc. Đường đi bậc (lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js) bỏ thông báo đã bị sửa đổi, thay thế khi nạp kho, cùng danh sách lib/tien-le-thay-the.js với lib/data.js; tắt khẩn cấp bằng HS_LOC_TB_THAY_THE=false."
         },
         "chuGiai": {
           "trangThai": "co",
@@ -597,24 +597,6 @@
       "lyDo": "Sau HS_TIM_TRUOC=do-thi (mặc định TẮT): nhóm 4 số chốt bằng căn cứ trích nguyên văn (lượt hai), phân nhóm chốt bằng cạnh g6@1, dòng 8 số là dòng duy nhất hoặc chotDong8 chốt ⇒ bỏ lời AI vòng 2. Chỉ rẽ khi: không thuộc mã từ điển cấm, không có tín hiệu tất định trái nhóm (chot-som-co-kiem), tiền lệ không phản đối và không lệch (tienLeUngHo), qua đủ cổng G1–G8. Bị bỏ: lượt AI vòng 2 đọc gói sổ tay + chú giải. Số đúng/sai trên máy thật CHƯA đo."
     },
     {
-      "ten": "earlyExitHoiTuR1",
-      "duong": "/api/classify",
-      "tep": "lib/engine-loop.js",
-      "dauVet": "function earlyExitHoiTuR1(",
-      "boQua": [
-        "soTayNhom",
-        "soPn6"
-      ],
-      "the": "OZV-1707",
-      "phepKiemTienLe": {
-        "ham": "lib/do-thi/tien-le-ung-ho.js tienLeUngHo()",
-        "trangThai": "chua-noi",
-        "adr": "ADR-0002",
-        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho CẢ BỐN nhánh dừng sớm, không chỉ nhánh dừng sớm để hỏi. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
-      },
-      "lyDo": "Vòng 1 khai unknowns thì động cơ dừng, hỏi khách, bỏ vòng 2. Khối sổ tay của vòng 2 không được đọc dù HS_SO_TAY=full; câu hỏi là unknowns của LLM, trừ khi bật HS_HOI_THEO_SO_TAY (hậu xử lý dựng lại câu hỏi theo sổ, không đổi mã). Ca thật 21/11: van khí nén 5/2 có 2 TB-TCHQ trùng khít ra 848120, nhánh này dừng ở 848180 (sáng) rồi 8412.21 (trưa, khi bật HS_HOI_THEO_SO_TAY khách bị hỏi theo sổ nhóm 84.12 — QT tắt cờ). Phạm L11: bỏ bước đọc tri thức dù có tín hiệu tất định trái kết luận. soTay.outcome ở nhánh này còn nguyên giá trị khởi tạo 'NONE' — đọc là CHƯA TRA, không phải 'đã tra, không có' (L6). Từ PR #1528: sau cờ HS_CHOT_SOM_CO_KIEM (mặc định TẮT) nhánh này KHÔNG rẽ khi hồ sơ vụ việc có tín hiệu tất định trái nhóm 4 số (lib/chot-som-co-kiem.js: tien-le-oz, tb-tchq, made-in-china, so-tay-loai-tru) — đi vòng 2 như đường thường; còn rẽ thì kết quả ghi soTay.daTra:false + lyDoChuaTra 'dung-som-hoi'. Cờ tắt thì vẫn bỏ qua như cũ. Giới hạn: truy hồi TB-TCHQ theo mô tả chưa khớp chữ khách 'van điện từ' với tên thông báo 'van truyền động bằng khí nén … solenoid', nên tín hiệu tb-tchq chưa bắn cho chính ca van."
-    },
-    {
       "ten": "earlyExitChotTuConflict",
       "duong": "/api/classify",
       "tep": "lib/engine-loop.js",
@@ -628,7 +610,7 @@
         "ham": "lib/do-thi/tien-le-ung-ho.js tienLeUngHo()",
         "trangThai": "chua-noi",
         "adr": "ADR-0002",
-        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho CẢ BỐN nhánh dừng sớm, không chỉ nhánh dừng sớm để hỏi. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
+        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho cả ba nhánh chốt sớm. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
       },
       "lyDo": "Bảng xung đột đã duyệt chốt được từ văn bản thì động cơ CHOT tất định và bỏ vòng 2 (OZV-1317). Khối sổ tay của vòng 2 không được đọc; cổng máy G8 có chạy trên đáp án dựng sẵn. Sau cờ HS_CHOT_SOM_CO_KIEM (mặc định TẮT, L11): trước khi rẽ, kiểm tín hiệu tất định trái nhóm 4 số (lib/chot-som-co-kiem.js: tien-le-oz, tb-tchq, made-in-china, so-tay-loai-tru); có thì nạp nhóm trái chiều và đi vòng 2. Còn rẽ khi cờ bật thì kết quả ghi soTay.daTra:false + lyDoChuaTra 'dung-som-bang-xung-dot'. Cờ tắt thì giữ nguyên hành vi cũ."
     },
@@ -646,7 +628,7 @@
         "ham": "lib/do-thi/tien-le-ung-ho.js tienLeUngHo()",
         "trangThai": "chua-noi",
         "adr": "ADR-0002",
-        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho CẢ BỐN nhánh dừng sớm, không chỉ nhánh dừng sớm để hỏi. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
+        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho cả ba nhánh chốt sớm. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
       },
       "lyDo": "Fast-first (HS_CLASSIFY_FAST_FIRST, OZV-570): vòng 1 tắt suy nghĩ + một nguồn độc lập xác nhận thì dựng đáp án CHOT và bỏ lời GIR vòng 2. Khối sổ tay của vòng 2 không được đọc; cổng máy G8 có chạy. Sau cờ HS_CHOT_SOM_CO_KIEM (mặc định TẮT, L11): trước khi rẽ, kiểm tín hiệu tất định trái nhóm 4 số (lib/chot-som-co-kiem.js); có thì nạp nhóm trái chiều và đi vòng 2. Còn rẽ khi cờ bật thì kết quả ghi soTay.daTra:false + lyDoChuaTra 'fast-first'. Cờ tắt thì giữ nguyên hành vi cũ."
     },
@@ -666,21 +648,9 @@
         "ham": "lib/do-thi/tien-le-ung-ho.js tienLeUngHo()",
         "trangThai": "chua-noi",
         "adr": "ADR-0002",
-        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho CẢ BỐN nhánh dừng sớm, không chỉ nhánh dừng sớm để hỏi. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
+        "ghiChu": "Kế hoạch mục 4.5: phép kiểm tiền lệ (C14 ủng hộ + không bị cạnh bậc 1 hay thông báo phân loại phản đối — trường biPhanDoi) sẽ áp cho cả ba nhánh chốt sớm. Giai đoạn 1 mới có hàm, chưa nhánh nào gọi."
       },
       "lyDo": "Chốt sớm theo từ điển tên thương mại (mục high + chotSom, OZV-1356): bỏ cả vòng 1, gather đầy đủ và vòng 2 — không đọc sổ tay, không tra tiền lệ theo mô tả. Sau cờ HS_CHOT_SOM_CO_KIEM (mặc định TẮT, L11): trước khi rẽ, kiểm tín hiệu tất định trái nhóm 4 số có sẵn không cần mạng (tb-tchq khớp tên hàng, so-tay-loai-tru); có thì không chốt sớm, đi vòng 1 → gather → vòng 2. Còn rẽ khi cờ bật thì kết quả ghi soTay.daTra:false + lyDoChuaTra 'chot-som-tu-dien'. Cờ tắt thì giữ nguyên hành vi cũ."
-    },
-    {
-      "ten": "hoiTheoGiaThuyetNhomDich",
-      "duong": "/api/classify",
-      "tep": "lib/engine-loop.js",
-      "dauVet": "function hoiTheoGiaThuyetNhomDich(",
-      "boQua": [
-        "soTayNhom",
-        "chuGiai"
-      ],
-      "the": "OZV-2228",
-      "lyDo": "Sau cờ HS_CHOT_SOM_CO_KIEM: dừng sớm HOI bị chặn CHỈ vì sổ tay nhóm đứng đầu loại trừ tên hàng sang nhóm khác (mọi tín hiệu là so-tay-loai-tru, không có tiền lệ Oz / TB-TCHQ / shop trái chiều): (1) vòng 1 có đúng MỘT nhóm đích trong giả thuyết (OZV-2224) ⇒ máy đổi đáp án HOI sang giả thuyết đó; (2) sổ tay nhóm đứng đầu loại trừ cùng cụm tên hàng sang ≥ 2 nhóm đích (OZV-2228, vd 90.31 loại trừ 'cảm biến quang' sang 90.32 và 85.36) ⇒ giữ mã HOI tạm (không chọn nhóm thay khách), đưa câu hỏi từ questionVi của các mệnh đề loại trừ lên đầu để hỏi khách giữa các nhóm đích; cả hai đều chạy đủ cổng G1–G8 (cổng sổ tay G8 tất định ĐÃ chạy; thiếu chú giải nhóm thì nạp tất định qua napNhomTatDinh) và bỏ vòng 2. Bị bỏ: lượt AI vòng 2 đọc gói sổ tay + chú giải để lập luận, và lượt giải trình sổ tay. Tiền lệ theo mô tả và chú giải nhóm vòng 1 đã nạp ở gather() trước nhánh; sổ PN6 vòng 2 cũng không đọc nên không tính là bỏ. Kết quả ghi soTay.nhanhToiUu (congSoTayG8 DA_CHAY, aiDocSoTayVaChuGiai + giaiTrinhSoTay CHUA_CHAY) và soTay.lyDoChuaTra 'hoiTheoGiaThuyetNhomDich'. Ca thực địa 25/11 cảm biến quang e3sct11: bỏ 32–51 giây vòng 2 khi rơi 85.41 (OZV-2224) và 39,3 giây vòng 2 khi rơi 90.31 (OZV-2228)."
     }
   ],
   "noiDungCauHoi": {
@@ -745,7 +715,7 @@
       {
         "tep": "lib/engine-loop.js",
         "the": "OZV-1707",
-        "lyDo": "questions của vòng 2 và unknowns của vòng 1 (earlyExitHoiTuR1) do LLM viết, đổ thẳng vào nextAction.questions khi HS_HOI_THEO_SO_TAY tắt (mặc định) hoặc nhóm chưa có sổ. Gỡ khi cờ đã bật trên máy thật, đo đạt, và câu LLM chỉ còn ở ghi chú."
+        "lyDo": "questions của vòng 2 do LLM viết, đổ thẳng vào nextAction.questions khi HS_HOI_THEO_SO_TAY tắt (mặc định) hoặc nhóm chưa có sổ. Gỡ khi cờ đã bật trên máy thật, đo đạt, và câu LLM chỉ còn ở ghi chú."
       },
       {
         "tep": "lib/identify.js",

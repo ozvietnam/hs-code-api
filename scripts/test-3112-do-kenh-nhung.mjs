@@ -10,7 +10,6 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
-  kiemTraChiMucGd0HienCo,
   thuThapVanBanNhomSach,
   dungHoacTaiChiMucNhungNhomSach,
   goiYNhomNhungSach,
@@ -35,10 +34,7 @@ function check(ten, dk, chiTiet = '') {
   }
 }
 
-// 1. Kiem tra chi muc gd0 hien co va nguon sach
-const gd0Info = kiemTraChiMucGd0HienCo();
-check('gd0/index-e5-small co mo ta thuc te tu oz-gold va trung chuoi tien le', gd0Info.soNhom4 === 1269 && gd0Info.soNhomCoMoTaThucTe > 0 && gd0Info.sachChoDoThuocDo === false);
-
+// 1. Van ban nhom sach
 const { muc, maList, shaNguon } = thuThapVanBanNhomSach();
 check('thuThapVanBanNhomSach phu du nhom bieu thue khong chua chuong 77', maList.length >= 1227 && !maList.some((m) => m.startsWith('77')) && typeof shaNguon === 'string' && shaNguon.length === 64);
 const mau0203 = muc['0203'];

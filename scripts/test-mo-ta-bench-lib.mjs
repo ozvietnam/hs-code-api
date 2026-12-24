@@ -55,7 +55,7 @@ check('1e không có hoSo (đường cũ) ⇒ truyNguon.apDung = false, khoá c�
 // ── 2. Trích dẫn sai ──────────────────────────────────────────────────────────────────────────────────────────────
 const gir = require('../lib/gir.js');
 const lb = require('../lib/legal-basis.js');
-const that = gir.determineGir({ description: 'bộ linh kiện tháo rời của quạt điện', candidates: [{ hsCode: '84145110', confidence: 0.9 }], pickedHs: '84145110' }).determinations;
+const that = gir.determineGir({ candidates: [{ hsCode: '84145110', confidence: 90 }, { hsCode: '84145941', confidence: 40 }], pickedHs: '84145110' }).determinations;
 check('2a fixture: gir.js trả ít nhất một trích dẫn', that.length >= 1, that);
 check('2b girRulesApplied sinh từ gir.js ⇒ 0 trích sai', trichDanSai({ girRulesApplied: that }).sai === 0, trichDanSai({ girRulesApplied: that }));
 const thieuBasis = { ...that[0] }; delete thieuBasis.basis;

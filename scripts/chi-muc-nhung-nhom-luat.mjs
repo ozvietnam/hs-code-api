@@ -6,8 +6,7 @@
  *   - TUYET DOI KHONG doc `data/precedents.json`, `data/luat-goc/thong-bao.jsonl`, `data/oz-gold*`, hay `data/thuc-the/`.
  *   - CHI doc hai nguon luat goc: `data/luat-goc/bieu.jsonl` (ten nhom 4 so va ten phan nhom 6 so khong phai "Loai khac")
  *     va `data/chu-giai-heading.json` (`bao_gom` va `nhom`).
- *   - Dung chung singleton `khoiTaoModel()` cua `lib/embed-pool.js` (`Xenova/multilingual-e5-small` q8) ma KHONG bat `HS_EMBED_POOL`.
- *   - Ho tro tien ich kiem tra nguon goc `data/gd0/index-e5-small.json` de xac nhan co lan mo ta hang thuc te / tien le hay khong.
+ *   - Dung chung singleton `khoiTaoModel()` cua `lib/embed-pool.js` (`Xenova/multilingual-e5-small` q8).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -43,52 +42,6 @@ function chuanHoaVector(vec) {
   for (let i = 0; i < vec.length; i += 1) binhPhuong += vec[i] * vec[i];
   const chuan = Math.sqrt(binhPhuong) || 1;
   return Array.from(vec, (x) => Math.round((x / chuan) * 100000) / 100000);
-}
-
-/**
- * Kiem tra nguon goc `data/gd0/index-e5-small.json` hien co trong kho (#3112 muc 4).
- */
-export function kiemTraChiMucGd0HienCo({
-  gd0Path = dataReadPath('gd0/index-e5-small.json'),
-  precedentsPath = dataReadPath('precedents.json'),
-  scriptGd0Path = path.join(ROOT, 'scripts/gd0/j2-build-index.mjs'),
-} = {}) {
-  const index = JSON.parse(fs.readFileSync(gd0Path, 'utf8'));
-  const precedents = fs.existsSync(precedentsPath) ? JSON.parse(fs.readFileSync(precedentsPath, 'utf8')) : {};
-  const nhan4 = index.nhan4 || {};
-  const maList = Object.keys(nhan4);
-  let soNhomCoDauPhanCach = 0;
-  let soNhomChiTenBieu = 0;
-  for (const ma of maList) {
-    const val = String(nhan4[ma] || '');
-    if (val.includes('¶')) soNhomCoDauPhanCach += 1;
-    else soNhomChiTenBieu += 1;
-  }
-  let soTrungTienLe = 0;
-  const mauTrungTienLe = [];
-  for (const ds of Object.values(precedents)) {
-    for (const r of (Array.isArray(ds) ? ds : [])) {
-      const h4 = String(r?.outcome || '').replace(/\D/g, '').slice(0, 4);
-      const ten = String(r?.productName || '').trim().slice(0, 60);
-      if (h4 && ten.length >= 15 && String(nhan4[h4] || '').includes(ten)) {
-        soTrungTienLe += 1;
-        if (mauTrungTienLe.length < 5) mauTrungTienLe.push({ ma4: h4, doan: ten });
-      }
-    }
-  }
-  const nguonScript = fs.existsSync(scriptGd0Path) ? fs.readFileSync(scriptGd0Path, 'utf8') : '';
-  return {
-    meta: index.meta || null,
-    soNhom4: maList.length,
-    soPn6: Object.keys(index.vec6 || {}).length,
-    soNhomCoMoTaThucTe: soNhomCoDauPhanCach,
-    soNhomChiTenBieu,
-    soTrungChuoiTienLe: soTrungTienLe,
-    mauTrungTienLe,
-    coDocOzGoldTrongScript: nguonScript.includes('oz-gold-final.jsonl'),
-    coDocPrecedentsTrongScript: nguonScript.includes('precedents.json'),
-    sachChoDoThuocDo: soNhomCoDauPhanCach === 0 && soTrungTienLe === 0,
-  };
 }
 
 /**
@@ -396,13 +349,11 @@ export async function lamAmQueryNhung({ dsMoTa = [], cacheDir = os.tmpdir(), emb
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
   const argv = process.argv.slice(2);
-  if (argv.includes('--kiem-gd0')) {
-    console.log(JSON.stringify(kiemTraChiMucGd0HienCo(), null, 2));
-  } else if (argv.includes('--dung-sach')) {
+  if (argv.includes('--dung-sach')) {
     const t0 = Date.now();
     const idx = await dungHoacTaiChiMucNhungNhomSach({});
     console.log(JSON.stringify({ ...idx.meta, ms: Date.now() - t0 }, null, 2));
   } else {
-    console.log('Dung: --kiem-gd0 | --dung-sach');
+    console.log('Dung: --dung-sach');
   }
 }
