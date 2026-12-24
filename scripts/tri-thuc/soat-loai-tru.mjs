@@ -166,26 +166,28 @@ function cham(tepVao, tepKq) {
   return dat;
 }
 
-function gom(tepVao, tepKq) {
-  if (tepKq.length !== 2) throw new Error('--gom cần đúng hai tệp kết quả của hai mô hình');
-  const kq = tepKq.map((t) => new Map(docJsonl(t).filter((k) => !k.loi).map((k) => [k.id, k])));
-  const cu = fs.existsSync(TEP_SOAT) ? docJsonl(TEP_SOAT) : [];
-  const biBac = new Map(cu.filter((x) => x.loaiBo).map((x) => [`${x.id} ${x.ma}`, x.loaiBo])); // người đọc đã bác thì gom lại vẫn bác
-  const ra = []; const dem = { sach: 0, nghi: 0, thieu: 0 };
-  for (const x of docJsonl(tepVao)) {
-    if (x.loai !== 'THAT') continue;
+/** Gộp kết quả hai mô hình (`hai`) cho đề bài `vao` vào danh sách soát cũ `cu`. Trả { ra, dem }. */
+export function gopSoat(vao, hai, cu) {
+  if (hai.length !== 2) throw new Error('--gom cần đúng hai tệp kết quả của hai mô hình');
+  const kq = hai.map((ds) => new Map(ds.filter((k) => !k.loi).map((k) => [k.id, k])));
+  const de = new Map(vao.filter((x) => x.loai === 'THAT').map((x) => [x.id, x]));
+  // Dòng ngoài đề giữ nguyên. Trong đề, dòng cũ của mô hình nhường kết quả mới; chỉ dòng người đọc đã bác hoặc đã nhận (đúng mã) được giữ.
+  const giu = new Map(cu.filter((x) => !de.has(x.id) || (de.get(x.id).ma === x.ma && (x.loaiBo || x.boi.includes('nguoi-doc-thu-ba')))).map((x) => [x.id, x]));
+  const dem = { sach: 0, nghi: 0, thieu: 0 };
+  for (const x of de.values()) {
     const ks = kq.map((m) => m.get(x.id));
     if (ks.some((k) => !k || k.ma !== x.ma)) { dem.thieu += 1; continue; }
     if (ks.some(biNghi)) { dem.nghi += 1; continue; }
     if (ks[0].moHinh === ks[1].moHinh) throw new Error('Hai tệp kết quả cùng một mô hình');
     dem.sach += 1;
-    ra.push({ id: x.id, ma: x.ma, gan: ks[1].gan || ks[0].gan || x.lt[0] || null, soCau: x.lt.length, soAnhEm: x.ae.length, boi: ks.map((k) => k.moHinh), ...(biBac.has(`${x.id} ${x.ma}`) ? { loaiBo: biBac.get(`${x.id} ${x.ma}`) } : {}) });
+    const loaiBo = giu.get(x.id)?.loaiBo; // người đọc đã bác thì gom lại vẫn bác
+    giu.set(x.id, { id: x.id, ma: x.ma, gan: ks[1].gan || ks[0].gan || x.lt[0] || null, soCau: x.lt.length, soAnhEm: x.ae.length, boi: ks.map((k) => k.moHinh), ...(loaiBo ? { loaiBo } : {}) });
   }
-  // Dòng đọc tay không nằm trong số mục hai mô hình cùng thấy sạch: gom lại không được làm mất.
-  const daCo = new Set(ra.map((x) => x.id)); const may = new Set(kq.flatMap((m) => [...m.values()].map((k) => k.moHinh)));
-  const maVao = new Map(docJsonl(tepVao).filter((x) => x.loai === 'THAT').map((x) => [x.id, x.ma]));
-  ra.push(...cu.filter((x) => !daCo.has(x.id) && (!maVao.has(x.id) || maVao.get(x.id) === x.ma) && (x.loaiBo || x.boi.some((t) => !may.has(t)))));
-  ra.sort((a, b) => (a.id < b.id ? -1 : 1));
+  return { ra: [...giu.values()].sort((a, b) => (a.id < b.id ? -1 : 1)), dem };
+}
+
+function gom(tepVao, tepKq) {
+  const { ra, dem } = gopSoat(docJsonl(tepVao), tepKq.map(docJsonl), fs.existsSync(TEP_SOAT) ? docJsonl(TEP_SOAT) : []);
   fs.writeFileSync(TEP_SOAT, ra.map((x) => `${JSON.stringify(x)}\n`).join(''));
   console.log(JSON.stringify(dem));
 }

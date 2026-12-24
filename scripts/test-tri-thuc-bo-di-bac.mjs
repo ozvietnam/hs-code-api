@@ -221,7 +221,7 @@ await test('6b. T1 một lượt không phễu: dấu "đã kiểm vết" theo v
     assert.ok(!/^CUA_A_MOT_LUOT/.test(kq.nguonQuyetDinh || ''), tenHang);
   }
   // Ca ngược: vết của mục chưa đạt. Mã giữ nguyên, nhưng ghi rõ chưa đạt và không tự chốt, kể cả mục không có giả định nào.
-  for (const [tenHang, ma] of [['Xô nhựa đựng chai rượu', '39249090'], ['Dây định hình nhựa', '39253000']]) {
+  for (const [tenHang, ma] of [['Xô nhựa đựng chai rượu', '39249090'], ['Máy cắt thịt', '84385000']]) {
     const kq = await diBacPhanLoai({ tenHang }, { kemRuiRo: false });
     assert.equal(kq.trangThai, TRANG_THAI_H4.CHOT, tenHang);
     assert.equal(kq.maChot, ma);
