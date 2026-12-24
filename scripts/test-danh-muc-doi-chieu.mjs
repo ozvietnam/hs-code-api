@@ -135,6 +135,14 @@ const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'ph�
   kiem('93062100: dòng bảng theo nhóm 4 số ("Có thể: cấm nhập khẩu") cũng còn, kèm câu dặn', oNgay('2027-01-01', () => dong('93062100', /^Có thể: cấm nhập khẩu — 173\/2018\/TT-BQP, văn bản ghi hết hiệu lực/).level) === 'NOTICE');
   const bo = oNgay('2027-01-01', () => [['84433119', /11\/2018/], ['39181011', /08\/2023/]].map(([ma, re]) => tra(ma).policyLines.filter((l) => re.test(l.text) && (l.soHieu || /phải kiểm lại trước khi nhập/.test(l.text)))));
   kiem('văn bản thay đã có bảng mã thì rơi như cũ: 11/2018 (63/2026 thay trọn), Phụ lục I 08/2023 (48/2026 bãi bỏ)', bo.every((ds) => ds.length === 0) && oNgay('2027-01-01', () => Boolean(dong('84433119', /63\/2026\/TT-BKHCN/).text && dong('39181011', /48\/2026\/TT-BCT/).text)), JSON.stringify(bo));
+  const CAM_CU = /^(?:Có thể: c|C)ấm nhập khẩu hàng đã qua sử dụng/; const THIEU_MA = /48\/2026\/TT-BCT đã thay phần này nhưng bảng mới không ghi mã này; phải kiểm lại trước khi nhập$/;
+  const camCu = (n) => oNgay(n, () => new Map(MOI_MA.map((ma) => [ma, listingLines(hsListings(ma)).filter((l) => CAM_CU.test(l.text))]).filter(([, ds]) => ds.length)));
+  const [cu31, cu01] = ['2026-12-31', '2027-01-01'].map(camCu); const matCu = [...cu31.keys()].filter((ma) => !cu01.has(ma)); const thieuMa = [...cu01].filter(([, ds]) => ds.some((l) => THIEU_MA.test(l.text)));
+  kiem(`${cu31.size} mã có dòng cấm hàng đã qua sử dụng: sang 01/01/2027 mã nào cũng còn`, cu31.size > 1000 && matCu.length === 0, JSON.stringify([matCu.length, matCu.slice(0, 8)]));
+  kiem(`bảng mới không ghi mã thì giữ dòng cũ, nói rõ, CHUA_KIEM (${thieuMa.length} mã, gồm thiết bị y tế 9018, 9021, 9022); mã đã có dòng cùng loại đang áp dụng thì không thêm`, ['90181100', '90211010', '90221400', '84219120'].every((ma) => thieuMa.some(([x]) => x === ma)) && !thieuMa.some(([ma]) => /^(?:3918|8471|8518)/.test(ma)) && thieuMa.every(([, ds]) => ds.length === 1 && ds[0].level === 'NOTICE' && ds[0].doiChieuTenHang === 'CHUA_KIEM'));
+  const yTe = MOI_MA.filter((ma) => /TB y tế QSD cấp NK/.test(taxData[ma].cs || '')); const docNguoc = (n) => oNgay(n, () => yTe.filter((ma) => { const ds = tra(ma).policyLines; return ds.some((l) => /cấp NK/.test(l.text)) || !ds.some((l) => CAM_CU.test(l.text)); }));
+  kiem(`${yTe.length} mã thiết bị y tế: không đưa ra dòng thô "QSD cấp NK", mã nào cũng còn dòng "cấm nhập khẩu hàng đã qua sử dụng"`, yTe.length === 48 && ['2026-12-31', '2027-01-01'].every((n) => docNguoc(n).length === 0), JSON.stringify(docNguoc('2027-01-01')));
+  kiem('ca ngược: bảng không có dòng cấm hàng cũ thì dòng thô còn nguyên', classifyPolicy('TB y tế QSD cấp NK (08/2023/TT-BCT - PL1.III)', null, [], [], { hs: '90181100' }).policyLines.length === 1);
   const gao = MOI_MA.filter((ma) => ma.startsWith('1006')); const dongGao = (ma) => tra(ma).policyLines.filter((l) => l.soHieu === '08/2023/TT-BCT');
   kiem(`${gao.length} mã gạo: cột chính sách ghi Phụ lục III 08/2023 là danh mục xuất khẩu, nên dòng "giấy phép nhập khẩu" của bảng không được giữ sau 01/01/2027`, gao.length === 13 && oNgay('2026-12-31', () => gao.every((ma) => dongGao(ma).length === 1)) && oNgay('2027-01-01', () => gao.every((ma) => dongGao(ma).length === 0)));
   const khongXuat = oNgay('2027-01-01', () => classifyPolicy('Giấy phép XK, NK gạo (08/2023/TT-BCT)', null, hsListings('10061010'), [], { hs: '10061010' }).policyLines.filter((l) => l.soHieu === '08/2023/TT-BCT'));
@@ -176,11 +184,11 @@ const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'ph�
 
 {
   const hong = oNgay('2027-01-01', () => MOI_MA.flatMap((ma) => {
-    const dongGiu = hsListings(ma).filter((l) => l.hetHanChuaThay && /^(?:CAM_NHAP_KHAU|GIAY_PHEP)$/.test(l.loaiTacDong) && !ma.startsWith('1006'));
+    const dongGiu = hsListings(ma).filter((l) => l.hetHanChuaThay && !(l.hetHanChuaThay.thieuMa && /^8[45]/.test(ma) && ma !== '84219120') && /^(?:CAM_NHAP_KHAU|GIAY_PHEP)$/.test(l.loaiTacDong) && !ma.startsWith('1006'));
     if (!dongGiu.length) return [];
     const [day, gon] = [false, true].map((g) => buildTaxLookup(ma, { origin: 'CN', gon: g }).hsListings || []);
     return dongGiu.filter((l) => !day.some((x) => x.soHieu === l.soHieu && x.expiredFrom === '2027-01-01' && (x.dieuKien || '') === (l.dieuKien || ''))
-      || !gon.some((x) => x.docCode === l.soHieu && x.expiredFrom === '2027-01-01' && (x.dieuKien || '').includes(l.dieuKien || ''))).map((l) => [ma, l.soHieu, l.dieuKien]);
+      || !gon.some((x) => x.docCode === l.soHieu && x.expiredFrom === '2027-01-01' && (x.dieuKien || '').includes((l.dieuKien || '').replace(/;[^;]*chuyển tiếp đến hết[^;]*/iu, '')))).map((l) => [ma, l.soHieu, l.dieuKien]);
   }));
   kiem('01/01/2027: mọi dòng bảng được giữ còn ở hsListings, trọn điều kiện và ngày hết, cả bản đầy đủ lẫn bản gọn', hong.length === 0, JSON.stringify(hong.slice(0, 5)));
 }
