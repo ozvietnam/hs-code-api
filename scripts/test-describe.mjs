@@ -939,5 +939,96 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
   }
 }
 
+// #2956 mục 4: kích thước, nhà sản xuất, thuộc tính khách đưa vào câu khai nguyên văn; không gộp, không cắt giữa, không làm rơi phần khác.
+{
+  const llmTier = require('./lib/llm-tier');
+  const { describeProductCu } = require('./lib/describe-core');
+  const moi = `Mới 100${String.fromCharCode(37)}`;
+  const goc = llmTier.callLLMJson;
+  let loiNhac = null;
+  const soan = async (body, ai) => {
+    llmTier.callLLMJson = async (he, nguoi) => {
+      loiNhac = he + nguoi;
+      if (!ai) throw new Error('timeout');
+      return { json: { declaration: { xuatXu: 'CN', donViTinh: 'cái', tinhTrang: moi, nhanHieu: null, model: null, thongSoKyThuat: [], ...ai } }, model: 'gia' };
+    };
+    const j = (await describeProductCu({ origin: 'CN', condition: moi, ...body })).json;
+    return { ...j, cau: j.customsDescription, du: j.descriptionMeta.fullText || j.customsDescription, ma: j.compliance.warnings.map((w) => w.code) };
+  };
+  const lan = (cau, cum) => cau.split(cum).length - 1;
+  const mut = { hsCode: '96162000', productName: 'Bông mút trang điểm', brand: 'HIEUMAU', material: 'PU ưa nước', purpose: 'thoa mỹ phẩm' };
+  const aiMut = { tenHang: 'Bông mút trang điểm', nhanHieu: 'HIEUMAU', thanhPhanCauTao: 'PU ưa nước', congDung: 'thoa mỹ phẩm', thongSoKyThuat: ['nở to khi thấm nước'] };
+  const van = { hsCode: '84812011', productName: 'Van điện từ khí nén 5/2', material: 'thân nhôm', purpose: 'điều khiển xi lanh khí nén' };
+  const aiVan = { tenHang: 'Van điện từ khí nén 5/2', thanhPhanCauTao: 'thân nhôm', congDung: 'điều khiển xi lanh khí nén' };
+  const hop = { hsCode: '39241099', productName: 'Hộp đựng thực phẩm bằng nhựa có nắp khoá bốn cạnh', material: 'nhựa PP', purpose: 'đựng và bảo quản thực phẩm trong tủ lạnh' };
+  const aiHop = { tenHang: hop.productName, thanhPhanCauTao: 'nhựa PP', congDung: hop.purpose, thongSoKyThuat: ['không chứa BPA'] };
+  const hangDai = 'Cong ty TNHH San xuat Thiet bi Khi nen Mau Mot';
+  try {
+    const khong = await soan(mut, aiMut);
+    const nhacKhong = loiNhac;
+    const du = await soan({ ...mut, dimensions: '80x50x50mm', manufacturer: 'Cong ty Mau ABC' }, aiMut);
+    check('#2956 câu khai có kích thước, nhà sản xuất khách đưa, phần cũ còn nguyên',
+      ['Kích thước: 80x50x50mm', 'NSX: Cong ty Mau ABC', 'nhãn hiệu HIEUMAU', 'nở to khi thấm nước', 'thoa mỹ phẩm'].every((x) => du.cau.includes(x)) && du.cau.length <= 200 && du.declaration.chapterSpecific.dimensions === '80x50x50', du.cau);
+    check('#2956 lời nhắc AI giữ nguyên khi có thêm hai ô đó', loiNhac === nhacKhong, 'lời nhắc khác nhau');
+    check('#2956 CA NGƯỢC: khách không đưa thì không tự thêm', !/Kích thước|NSX/.test(khong.du), khong.du);
+    for (const [ten, kt] of [['80×50×50 mm', '80x50x50mm'], ['80x50x50mm', '80 * 50 * 50'], ['80,5x50x50mm', '80.5x50x50mm']]) {
+      const j = await soan({ ...mut, productName: `Bông mút trang điểm ${ten}`, dimensions: kt }, { ...aiMut, tenHang: `Bông mút trang điểm ${ten}` });
+      check(`#2956 CA NGƯỢC: tên đã có "${ten}" thì không ghép "${kt}" lần hai`, !j.du.includes('Kích thước'), j.du);
+    }
+    const uuTien = await soan({ ...van, dimensions: '120x60x40mm', manufacturer: hangDai, attributes: { dienAp: '24VDC', congSuat: '4.8W' } }, aiVan);
+    check('#2956 câu chật: nhà sản xuất nhường điện áp, công suất, kích thước; bản đầy đủ vẫn có',
+      ['120x60x40mm', '24VDC', '4.8W'].every((x) => uuTien.cau.includes(x)) && !uuTien.cau.includes('NSX') && uuTien.du.includes(`NSX: ${hangDai}`), uuTien.cau);
+    const coHang = await soan({ ...hop, manufacturer: hangDai }, aiHop);
+    check('#2956 nhà sản xuất không vừa chỗ thì câu giữ "không chứa BPA"', coHang.cau.includes('không chứa BPA') && !coHang.cau.includes('NSX') && coHang.du.includes('NSX'), coHang.cau);
+    const chiSo = 'Phi 12mm, dài 1250mm, bước ren 1.75mm, đường kính đầu lục giác ngoài 19mm, cao 7,5mm';
+    const so = await soan({ hsCode: '84812011', productName: 'Van khí nén', dimensions: chiSo }, { tenHang: 'Van khí nén' });
+    check('#2956 giá trị dài 85 ký tự vào nguyên vẹn, "7,5mm" không thành "7"', so.cau.includes(chiSo) && so.du.includes(chiSo), so.cau);
+    const quaDai = await soan({ ...mut, dimensions: `${chiSo}, ${chiSo}` }, aiMut);
+    check('#2956 giá trị quá 120 ký tự: bỏ cả mẩu và báo', !quaDai.du.includes('Phi 12') && quaDai.ma.includes('SPEC_DROPPED'), quaDai.du);
+    const van0 = await soan({ hsCode: '84812011', productName: 'Van khí nén' }, { tenHang: 'Van khí nén' });
+    const van3m = await soan({ hsCode: '84812011', productName: 'Van khí nén', manufacturer: '3M Viet Nam' }, { tenHang: 'Van khí nén' });
+    check('#2956 nhà sản xuất không tính là thông số kỹ thuật: điểm không đổi, còn MISSING_SPEC', van3m.du.includes('NSX: 3M') && van3m.compliance.score === van0.compliance.score && van3m.ma.includes('MISSING_SPEC') && !van3m.declaration.chapterSpecific.dimensions,
+      `${van0.compliance.score} ${van3m.compliance.score}`);
+    const chiKiem = await soan({ hsCode: '84812011', validateOnly: true, manufacturer: '3M Viet Nam', declaration: { ...aiVan, thongSoKyThuat: ['24VDC'] } }, aiVan);
+    check('#2956 CA NGƯỢC: chỉ kiểm bản khai có sẵn thì không ghép thêm', chiKiem.declaration.thongSoKyThuat.join() === '24VDC', JSON.stringify(chiKiem.declaration.thongSoKyThuat));
+    const sq = await soan({ ...van, technicalSpec: 'model: SQ1/2' }, { ...aiVan, model: 'SQ1/2' });
+    check('#2956 model khách ghi rõ nhãn giữ nguyên', sq.declaration.model === 'SQ1/2' && sq.cau.includes('model SQ1/2') && !/ren/i.test(sq.cau), sq.cau);
+    const nhan = await soan({ ...mut, dimensions: 'Kích thước: 80x50x50mm', manufacturer: 'Nhà sản xuất: Cong ty Mau ABC' }, aiMut);
+    check('#2956 khách đã ghi nhãn thì không thêm nhãn', lan(nhan.du, 'Kích thước') === 1 && nhan.du.includes('; Nhà sản xuất: Cong ty Mau ABC') && !nhan.du.includes('NSX'), nhan.du);
+    const rong = await soan({ ...mut, dimensions: { dai: 20 }, manufacturer: 'N/A', attributes: { soLuongNap: 24 } }, aiMut);
+    check('#2956 đối tượng, giá trị rỗng nghĩa, số trần không nhãn: không vào câu', rong.du === khong.du, rong.du);
+    const ong = await soan({ ...hop, productName: 'Ống nhựa đường kính trong 13mm', attributes: { duongKinhTrong: '13mm', duongKinhNgoai: '13mm' } }, { ...aiHop, tenHang: 'Ống nhựa đường kính trong 13mm' });
+    check('#2956 hai đường kính cùng số: cái chưa có trong câu vẫn được ghép', ong.du.includes('Đường kính ngoài: 13mm') && lan(ong.du.toLowerCase(), 'đường kính trong') === 1, ong.du);
+
+    const nhieu = Object.fromEntries(Array.from({ length: 240 }, (_, i) => [`thuộc tính ${i}`, `${i * 7 + 3} mm loại ${i}`]));
+    for (const ai of [null, aiVan]) {
+      const t = Date.now();
+      const j = await soan({ ...van, dimensions: '80x50x50mm', attributes: nhieu }, ai);
+      const ms = Date.now() - t;
+      check(`#2956 240 thuộc tính, ${ai ? 'AI chạy' : 'AI lỗi'}: dưới 500 ms, nhận 40, báo phần bỏ`, ms < 500 && lan(j.du, ' mm loại ') === 40 && j.ma.includes('SPEC_DROPPED') && j.cau.length <= 200, `${ms} ms, ${lan(j.du, ' mm loại ')}`);
+    }
+
+    // Bất biến: thêm một ô thì bản đầy đủ không mất mẩu nào; câu gửi hải quan không quá 200 ký tự, không mất hãng, model, thành phần, thông số vốn có.
+    const them = [{ dimensions: '120x60x40mm' }, { dimensions: chiSo }, ...['', ', dày 2,5mm', ', dày 2,5mm, bo góc 3mm'].map((x) => ({ dimensions: `dài 1250mm, rộng 300mm, cao 75mm${x}` })), { manufacturer: 'Cong ty Mau ABC' }, { manufacturer: hangDai }, { attributes: { dienAp: '24VDC', mauSac: 'xanh lá cây đậm viền trắng' } },
+      { dimensions: '120x60x40mm', manufacturer: hangDai, attributes: { congSuat: '4.8W', dongGoi: 'hai mươi cái trong một thùng giấy' } }];
+    const nen = [[mut, aiMut], [van, { ...aiVan, nhanHieu: 'HIEUMAU', model: 'KX-2410', quyCach: 'một cái trong một hộp giấy', thongSoKyThuat: ['công suất 3W', 'có đèn báo'] }],
+      [{ ...van, purpose: null }, { ...aiVan, congDung: null, nhanHieu: 'HIEUMAU', model: 'KX-2410', quyCach: 'hộp giấy', thongSoKyThuat: ['có đèn báo', 'áp suất 0.8MPa', 'công suất 3W'] }], [hop, aiHop], [mut, null], [hop, null]];
+    const hong = [];
+    for (const [body, ai] of nen) {
+      const truoc = await soan(body, ai);
+      for (const o of them) {
+        const sau = await soan({ ...body, ...o }, ai);
+        const mat = composeWithMeta(truoc.declaration).fullText.split('; ').filter((x) => !sau.du.includes(x.replace(/^thông số: /, '')));
+        const matCau = [truoc.declaration.nhanHieu, truoc.declaration.model, truoc.declaration.thanhPhanCauTao, 'công suất 3W', 'áp suất 0.8MPa'].filter((x) => x && truoc.cau.includes(x) && !sau.cau.includes(x));
+        const khach = Object.values({ ...o, ...o.attributes }).filter((v) => typeof v === 'string' && !sau.du.includes(v));
+        if (mat.length || matCau.length || khach.length || sau.cau.length > 200) hong.push({ o, mat, matCau, khach, cau: sau.cau });
+      }
+    }
+    check(`#2956 bất biến: thêm một ô không làm mất mẩu nào (${nen.length * them.length} cặp)`, hong.length === 0, JSON.stringify(hong.slice(0, 2)));
+  } finally {
+    llmTier.callLLMJson = goc;
+  }
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
