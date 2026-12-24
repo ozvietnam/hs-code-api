@@ -143,6 +143,20 @@ export function kiemTraLuat7810Muc(obj, file) {
   }
 }
 
+// Luật 11: quần áo dệt kim (Chương 61) và không dệt kim (Chương 62) nằm ở hai chương. Mục nào chỉ nhận một phía thì mọi cụm của mục phải tự nói
+// phía đó. Có cụm là tên chung ("女式短款半身裙", chân váy ngắn nữ) thì mục phải trỏ cả hai chương và không nói cách dệt. 62.12 nhận cả hai cách dệt.
+const RE_NOI_KIM = /(?<!không )dệt kim|针织|纬编|经编|\bknit/i;
+const RE_NOI_THOI = /dệt thoi|không dệt kim|梭织|机织|\bwoven/i;
+export function kiemTraLuat11Muc(obj, file) {
+  const nhom = obj.nhom4DoiChieu || [];
+  if (!/^6[12]/.test(nhom[0]) || nhom[0] === '6212') return;
+  const chu = `${obj.tenBanChatVi} ${obj.cauTruyVanCuaA}`;
+  const haiPhia = ['61', '62'].every((c) => nhom.some((h) => h.startsWith(c))) && RE_NOI_KIM.test(chu) === RE_NOI_THOI.test(chu);
+  const re = nhom[0].startsWith('61') ? RE_NOI_KIM : RE_NOI_THOI;
+  const chung = haiPhia ? [] : obj.cumGoc.filter((c) => !re.test(c));
+  assert.equal(chung.length, 0, `${file}:${obj.id || '?'} vi phạm Luật 11: mục chỉ nhận một cách dệt nhưng cụm không nói cách dệt: ${chung.slice(0, 5).join(', ')}`);
+}
+
 export function kiemBoCaNguocBatNham() {
   datLaiBoNhoDemBuoc0();
   for (const ca of CA_NGUOC_BAT_NHAM) {
@@ -275,6 +289,7 @@ async function main() {
       assert.ok(Array.isArray(obj.cumGoc) && obj.cumGoc.length >= 1, `${obj.id}: cumGoc phải là mảng >= 1 phần tử`);
       kiemTraLuat9Muc(obj, file);
       kiemTraLuat7810Muc(obj, file);
+      kiemTraLuat11Muc(obj, file);
 
       for (const cum of obj.cumGoc) {
         assert.equal(typeof cum, 'string');
@@ -328,8 +343,12 @@ async function main() {
   }
 
   kiemBoCaNguocBatNham();
+  const mucThu = { tenBanChatVi: 'Chân váy nữ', cauTruyVanCuaA: 'chân váy', cumGoc: ['女式短款半身裙', '女士针织半身裙'] };
+  assert.throws(() => kiemTraLuat11Muc({ ...mucThu, nhom4DoiChieu: ['6104'] }, 'thu'), /Luật 11.*: 女式短款半身裙(\n|$)/);
+  assert.throws(() => kiemTraLuat11Muc({ ...mucThu, cauTruyVanCuaA: 'chân váy dệt kim', nhom4DoiChieu: ['6104', '6204'] }, 'thu'), /Luật 11/);
+  kiemTraLuat11Muc({ ...mucThu, nhom4DoiChieu: ['6104', '6204'] }, 'thu');
 
-  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định) + Luật 7/8/9/10 + ${CA_NGUOC_BAT_NHAM.length} ca ngược bắt nhầm`);
+  console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định) + Luật 7/8/9/10/11 + ${CA_NGUOC_BAT_NHAM.length} ca ngược bắt nhầm`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
