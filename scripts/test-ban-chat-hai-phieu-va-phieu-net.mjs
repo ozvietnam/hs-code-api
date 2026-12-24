@@ -245,7 +245,11 @@ const phuNt = dk8517.filter((x) => x.ngoaiLeCua);
 kiem('ngoại lệ: điều kiện sổ tay có ngoại lệ thì kèm một mệnh đề hỏi riêng ngoại lệ, trỏ về điều kiện chính', phuNt.length > 0 && phuNt.every((x) => x.dk === `${x.ngoaiLeCua}~nt` && dk8517.some((y) => y.dk === x.ngoaiLeCua)));
 kiem('ngoại lệ: bộ phận của hàng nhóm 85.17 nằm trong mệnh đề ngoại lệ của điều kiện vào nhóm', phuNt.some((x) => x.bac === 4 && x.menhDe.includes('bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng')));
 const vaoL2 = docJson(`${THU_MUC_LUOT_2}/so-tay-vao.json`);
-kiem('ngoại lệ: mệnh đề dựng từ mục boPhan trùng từng chữ với mệnh đề đã hỏi hai mô hình ở lượt 2', phuNt.every((x) => giong(vaoL2.dieuKien[x.dk], x)) && dk8517.every((x) => giong(vaoL2.dieuKien[x.dk], x)));
+// Bỏ nhãn trục khi so: nhãn là chỗ xếp của kho hôm nay, không nằm trong câu đã hỏi mô hình, và được phép đổi khi có người xếp lại.
+const boNhanTruc = (x) => x && ({ ...x, chiTiet: (x.chiTiet || []).map(({ truc, ...con }) => con) });
+kiem('ngoại lệ: mệnh đề dựng từ mục boPhan trùng từng chữ với mệnh đề đã hỏi hai mô hình ở lượt 2', dk8517.every((x) => giong(boNhanTruc(vaoL2.dieuKien[x.dk]), boNhanTruc(x))));
+const daDu = NHOM_THU.filter((n) => { const t = dungTheChoNhom(n); return t.netChuaThay.length === 0 && t.chuaXep === 0; }).sort();
+kiem('thẻ đầy đủ: 2106, 3824, 8517 đã đủ 5 nét và hết điều kiện chưa xếp; 3004, 3926 còn nét chưa kiểm nên chưa đủ', giong(daDu, ['2106', '3824', '8517']), daDu.join(', '));
 kiem('ngoại lệ: sổ tay không nói bộ phận ở lại nhóm thì không tự thêm ngoại lệ', ngoaiLeBoPhan({ boPhan: { quyTac: 'Chú giải 2(b)', tomTat: 'Bộ phận được phân loại vào nhóm 84.73.' } }, '8471').length === 0 && ngoaiLeBoPhan({}, '8517').length === 0);
 // Ca QT nêu ở #3317: khối sổ tay gửi mô hình không được nói bộ phận bị trừ khỏi nhóm, và phải còn dòng Bộ phận.
 for (const [ten, lines] of [['không chọn dòng', null], ['ba dòng QT thử', ['85177921', '85177929', '85171300']]]) {
