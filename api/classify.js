@@ -317,7 +317,7 @@ async function handler(req, res) {
         if (!snap && kenhGoi !== null && cacheBat() && !debug && !wantsEvalHoldout(req) && body?.boQuaCache !== true) {
           try {
             const dinhDanhVaoKhoaTam = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
-            const kCache = khoaCache({ ...attrs, tenHang: tichLuy }, { ...attrsHoSo, tenHang: tichLuy, dinhDanh: dinhDanhVaoKhoaTam }, { tier, kenhGoi, noiBo: laNoiBoOz(req) });
+            const kCache = khoaCache({ ...attrs, tenHang: tichLuy }, { ...attrsHoSo, tenHang: tichLuy, dinhDanh: dinhDanhVaoKhoaTam }, { tier, kenhGoi, noiBo: laNoiBoOz(req), traWeb: cheDoTraWebBuoc0() === 'on' });
             const tramTruoc = await docCache(kCache, phienBanDuLieu());
             if (tramTruoc) snap = tomTatPhanHoiLuot(ganHopDongCauHoi(tramTruoc, { attrs: { ...attrs, tenHang: tichLuy }, body: bodyKhongGon }));
           } catch { /* giữ null */ }
@@ -330,6 +330,7 @@ async function handler(req, res) {
     // (0 lượt LLM). Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay; không thì động cơ chạy như cũ và phản hồi mang thêm khối
     // `ghepChuoi`. Tắt hoặc lượt ngoài kênh: `gc` là null, mọi dòng dưới đây cho đầu ra y như trước.
     const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body: bodyKhongGon, debug, holdout: wantsEvalHoldout(req) });
+    if (gc && gc.hoiNgay) ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'ghep-chuoi');
     if (gc && gc.hoiNgay) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
     const kemGhepChuoi = (than) => (gc && gc.khoi ? { ...boCauDaHoi(than, gc.cauDaHoi), ghepChuoi: gc.khoi } : than);
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.

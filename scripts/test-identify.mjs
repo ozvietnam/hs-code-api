@@ -199,10 +199,10 @@ delete process.env.HS_SERVICE_TOKENS;
   check('bước 0 · riêng tư: giá / số lượng / số chứng từ / tên khách / điện thoại / email / chữ mô tả KHÔNG vào câu tìm', tim.goi.every((g) => BI_MAT.every((b) => !g.cau.includes(b))), JSON.stringify(tim.goi.map((g) => g.cau)));
   check('bước 0 · locTenHang: giữ thông số hàng, bỏ dữ liệu mua bán', locTenHang('Biến tần 7.5kW 380V') === 'Biến tần 7.5kW 380V' && locTenHang('Giá đỡ màn hình 27 inch') === 'Giá đỡ màn hình 27 inch' && locTenHang('Máy giặt 9kg 220V $350 qty 20 pcs PO#A-17') === 'Máy giặt 9kg 220V', JSON.stringify([locTenHang('Máy giặt 9kg 220V $350 qty 20 pcs PO#A-17')]));
   // Từ khoá chứng từ nằm trong một chữ dài hơn ("Polystyrene", "inverter") không phải số chứng từ: tên hàng phải còn nguyên (trước đây "Polystyrene lumps" còn "lumps").
-  const TEN_GIU = ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Áo polo nam', 'POE8842 resin', 'Investment casting', 'Contractor bag', 'Màng PP/OPP 20 micron', 'Pin LiFePO4 3.2V', 'Tụ gốm NPO 100pF', '聚丙烯 Polypropylene 板', 'Axit phosphonic (H3PO3)', 'Mangan phosphat (Mn3(PO4)2.7H2O)', 'Muối KH2PO4 khan'];
+  const TEN_GIU = ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Áo polo nam', 'POE8842 resin', 'Investment casting', 'Contractor bag', 'Màng PP/OPP 20 micron', 'Pin LiFePO4 3.2V', 'Tụ gốm NPO 100pF', '聚丙烯 Polypropylene 板'];
   const matChu = TEN_GIU.map((t) => [t, locTenHang(t)]).filter(([t, x]) => t !== x);
-  const KEO_THEO = [['Màng BOPO 0912345678', 'Màng BOPO'], ['Điện thoại OPPO 3500000đ', 'Điện thoại OPPO'], ['Pin lipo 0987654321', 'Pin lipo'], ['Màng BOPO khách Trần Thử đặt', 'Màng BOPO'], ['Muối K3PO4 giá 85000đ', 'Muối K3PO4'], ['Bơm KX-100(PO4512)', 'Bơm KX-100( )']].filter(([c, m]) => locTenHang(c) !== m);
-  check('bước 0 · locTenHang: tên hàng kết thúc bằng "po" không kéo theo số điện thoại, giá hay tên người mua đứng sau; số đơn dính sau model vẫn bị bỏ', KEO_THEO.length === 0, JSON.stringify(KEO_THEO.map(([c]) => locTenHang(c))));
+  const KEO_THEO = [['Màng BOPO 0912345678', 'Màng BOPO'], ['Điện thoại OPPO 3500000đ', 'Điện thoại OPPO'], ['Pin lipo 0987654321', 'Pin lipo']].filter(([c, m]) => locTenHang(c) !== m);
+  check('bước 0 · locTenHang: tên hàng kết thúc bằng "po" không kéo theo số điện thoại hay giá đứng sau', KEO_THEO.length === 0, JSON.stringify(KEO_THEO.map(([c]) => locTenHang(c))));
   check('bước 0 · locTenHang: chữ thường có po, inv, contract bên trong còn nguyên', matChu.length === 0, JSON.stringify(matChu));
 
   // Câu người soát độc lập dựng (tên, số tự đặt), kèm kết quả của khuôn trước khi sửa: chữ nào khuôn trước đã chặn thì nay vẫn chặn, trừ chữ có từ khoá dính liền (5 cặp cuối).

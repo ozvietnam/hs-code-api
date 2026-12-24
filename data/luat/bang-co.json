@@ -1376,7 +1376,7 @@
         "chu": "5060-agy",
         "ngayXet": "2026-12-22",
         "the": "OZV-2779",
-        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
+        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs (xét 2 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đủ dữ liệu chạy bóng trên 67 ca ERP và lượt khách thật (erp, cong-oz): đếm rõ số dòng Cửa A có nhóm 4 số đúng, đầy đủ lý do bỏ qua, kích thước gói <= 8192 byte và kết luận 1 lượt sai = 0 trước khi mở sang bước H4/H5.",
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
         "giaHan": [
@@ -1410,7 +1410,7 @@
         "chu": "mac-agy",
         "ngayXet": "2026-12-15",
         "the": "OZV-2779",
-        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
+        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs (xét 2 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đủ dữ liệu chạy bóng Phễu 7 kênh + H4 trên lượt khách thật và bộ mẫu đối chứng: tỷ lệ khớp nhóm phễu, số ca thách thức kết luận 1 kênh, số chốt 8 số đạt kiemVet, 0 gói vượt 8192 byte và 0 lộ riêng tư trước khi trình bật bước kế tiếp.",
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bước H5."
       }
@@ -1497,7 +1497,7 @@
       ],
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. AI tách chữ chỉ hàng khỏi chữ riêng của khách và trỏ dòng nêu bản chất hàng, máy chép nguyên văn và chặn (lib/tri-thuc/dieu-tra-buoc-0.js). on: khối bằng chứng vào lời nhắc vòng 1 và vòng 2 của động cơ hai vòng, tối đa 25 giây, chừa 55 giây cho hai vòng. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi lượt tốn 2 tới 3 lượt AI. Lượt riêng tư không ra máy tìm.",
+      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. AI tách chữ chỉ hàng khỏi chữ riêng của khách và trỏ dòng nêu bản chất hàng, máy chép nguyên văn và chặn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi lượt tốn 2 tới 3 lượt AI. Lượt riêng tư không ra máy tìm.",
       "chungCu": {
         "tep": "lib/tri-thuc/noi-dieu-tra.js",
         "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
@@ -1507,7 +1507,7 @@
         "chu": "GĐ hs-code-api",
         "ngayXet": "2027-01-15",
         "the": "OZV-3228",
-        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
+        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs",
         "tieuChiBat": "Đo 12 tên khó theo docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md trên máy thật: đúng nhóm 4 số khi bật nhiều hơn khi tắt, không tên nào đang đúng thành sai, không câu tìm nào mang chữ riêng của khách, không lượt nào quá hạn trả lời.",
         "tieuChiTat": "Có câu tìm mang thông tin riêng của khách, có mã thuế từ trang web lọt vào lời nhắc, đúng nhóm giảm so với lúc tắt, hoặc lượt quá giờ tăng.",
         "giaHan": [

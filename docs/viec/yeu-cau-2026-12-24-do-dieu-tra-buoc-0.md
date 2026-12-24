@@ -12,6 +12,8 @@ Máy thật đang đặt `HS_BUOC_0_TRA_WEB=shadow`. Ở bản cũ, `shadow` kh�
 
 ## Việc 2: đo 12 tên khó
 
+Công cụ gửi yêu cầu y như khách gõ tên hàng qua Cổng OZ. Bộ nhớ đệm, kho đáp án, hồ sơ và các luồng chạy bóng khác bị tắt trong riêng tiến trình đo. Tệp nhận tới 14 tên.
+
 **Điều kiện trước:** bản đang chạy có `scripts/do-dieu-tra-buoc-0.mjs`; `/api/health` tốt; giờ ít khách; có tệp 12 tên do người giao phiếu gửi, mỗi dòng `{"maCa":"K1","tenHang":"…","nhomDung":"8421"}`.
 
 1. Chạy một container **riêng**, dùng một lần: cùng image, cùng biến môi trường, cùng mạng với `hs-code-api`; không mở cổng, không gắn route, ổ dữ liệu chỉ đọc, trần bộ nhớ 3 GB. Không dùng `docker exec` trong container của khách.
@@ -34,12 +36,14 @@ Máy thật đang đặt `HS_BUOC_0_TRA_WEB=shadow`. Ở bản cũ, `shadow` kh�
 | Việc | Một tên | Cả 12 tên |
 |---|---|---|
 | Lượt AI của Bước 0 | 3, hoặc 6 nếu lượt nào cũng phải gọi lại | 36, hoặc 72 |
+| Vòng 1 hỏi thêm một lượt kèm chữ web | 1, hoặc 2 | 12, hoặc 24 |
 | Câu tìm, mỗi máy tìm | 7 | 84 |
 | Lần mở trang web, kể cả trang hỏng | 16 | 192 |
 
 **Kiểm tra xong:**
 
-- [ ] Đủ 24 dòng, không dòng nào có `loi`.
+- [ ] Đủ 24 dòng, không dòng nào có `loi`. Công cụ tự dừng với mã thoát 3 khi AI hay máy tìm chết: khi đó số đo bỏ đi, chạy lại sau.
+- [ ] Dòng ghi `KHONG_CHAY` là tên mà ghép chuỗi hỏi khách ngay, hoặc từ điển trả lời luôn: Bước 0 không chạy, không dùng để so.
 - [ ] Lượt bật có `traWeb.trangThai` khác `BO_QUA_RIENG_TU`. Công cụ tự dừng nếu gặp: khi đó máy chưa mở `HS_KHACH_MO_CHUOI_AI`, báo lại, không tự mở.
 - [ ] Lượt bật có `TEN_QUA_CHUNG` hay `NHIEU_NGHIA` là đúng thiết kế (tên khách ghi chưa đủ để biết là món nào), không phải lỗi.
 - [ ] Không câu nào trong `cauTim` có tên người, số điện thoại, số đơn.

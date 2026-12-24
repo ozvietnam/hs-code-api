@@ -15,7 +15,7 @@ Object.assign(process.env, { MIC_OFF: '1', HS_SO_TAY: 'full', HS_API_TOKEN: 'kho
 const llm = require('../lib/llm-tier.js'); const mayTim = require('../lib/tim-web.js'); const mayTim2 = require('../lib/tim-web-minimax.js'); const boDoc = require('../lib/doc-trang.js');
 const { classifyLoop, SYS_R1, SYS_R2 } = require('../lib/engine-loop.js'); const NOI = require('../lib/tri-thuc/noi-dieu-tra.js');
 const { withPrivateData } = require('../lib/llm-privacy.js'); const { khoaCache } = require('../lib/classify-cache.js'); const inflight = require('../lib/inflight.js'); const { dataPath } = require('../lib/data-paths.js');
-const { gheDongCo, motLuot } = await import('./do-dieu-tra-buoc-0.mjs'); const may = gheDongCo(); const handler = require('../api/classify.js');
+const { gheDongCo, motLuot, TAT_KHI_DO } = await import('./do-dieu-tra-buoc-0.mjs'); const may = gheDongCo(); const handler = require('../api/classify.js');
 
 let dat = 0; let hong = 0; const giuSong = setInterval(() => {}, 1000);
 const ca = async (ten, viec) => { try { await viec(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { hong += 1; console.log(`FAIL ${ten}\n${e?.stack ?? e}`); } };
@@ -27,7 +27,7 @@ const R1 = { product: { nameVi: 'Máy đo độ rung', purpose: 'đo', material:
 const R2 = { decision: 'CHOT', hs: '90318090', confidence: 80, reason: 'máy đo', basis: [], conditions: [], alternatives: [], questions: [] };
 const LAP = { tenHang: 'Máy đo độ rung', maHang: ['KX-4500'], khongPhaiHang: ['chị Hoa Mơ', '0912345678'], dich: [], cauTim: [] };
 const xem = (u) => ({ trang: JSON.parse(u).trang.map((t) => ({ so: t.so, loai: 'HANG', nghia: 1, dong: t.dong.filter((d) => /^\d/.test(d)).map((d) => Number(d.split(':')[0])), maThue: [] })), lech: [{ a: 'K1', b: '1.3' }], cauTim: [] });
-const DU = { b0_lap: LAP, b0_xem: xem, understand: R1, gir: R2 };
+const DU = { b0_lap: LAP, b0_xem: xem, b0_vong1: R1, understand: R1, gir: R2 };
 const mayTimThuong = () => { mayTim.timWeb = async (cau) => { cauTim.push(cau); return [{ url: 'https://hang.example/kx', tieuDe: 'KX-4500', doanTrich: 'đầu dò' }]; }; mayTim2.timWebMiniMax = async () => null; boDoc.docTrang = async () => TRANG; };
 const cauTim = [];
 /** Chạy động cơ hai vòng với AI giả; trả đầu ra và mọi lời nhắc đã gửi. */
@@ -54,24 +54,24 @@ await ca('off và shadow trong động cơ: không lượt Bước 0, không câ
   assert.ok(!('traWeb' in TAT.out.engine) && !('traWebMs' in TAT.out.engine.phases));
   for (const che of ['off', 'shadow']) { const kq = await chay(che); assert.equal(chuoi(kq), chuoi(TAT)); assert.deepEqual(boGio(kq.out), boGio(TAT.out)); assert.equal(cauTim.length, 0); }
 });
-await ca('on: điều tra xong mới tới vòng 1; hai vòng cùng nhận khối bằng chứng và lời dặn; lời nhắc gốc giữ nguyên ở đầu', async () => {
-  const kq = await chay('on'); assert.deepEqual(kq.buoc.slice(0, 3), ['b0_lap', 'b0_xem', 'understand']); assert.ok(kq.buoc.includes('gir')); assert.ok(cauTim.includes('KX-4500 Máy đo độ rung'));
-  const [v1] = kq.nhac('understand'); const [v2] = kq.nhac('gir');
+await ca('on: vòng 1 như lúc tắt chạy ngay, không chờ Bước 0; có bằng chứng thì hỏi vòng 1 thêm một lượt kèm khối, hai vòng cùng nhận khối và lời dặn; lời nhắc gốc giữ nguyên ở đầu', async () => {
+  const kq = await chay('on'); assert.deepEqual([...kq.buoc.slice(0, 5)].sort(), ['b0_lap', 'b0_vong1', 'b0_xem', 'gir', 'understand']); assert.ok(kq.buoc.indexOf('understand') < kq.buoc.indexOf('b0_xem')); assert.ok(cauTim.includes('KX-4500 Máy đo độ rung'));
+  const [v1] = kq.nhac('b0_vong1'); const [v2] = kq.nhac('gir'); assert.deepEqual([kq.nhac('understand')[0].s, kq.nhac('understand')[0].u], [TAT.nhac('understand')[0].s, TAT.nhac('understand')[0].u]); assert.equal(kq.out.engine.traWeb.vong1CoWeb, true);
   assert.equal(v1.s, TAT.nhac('understand')[0].s + NOI.LOI_DAN); assert.equal(v2.s, TAT.nhac('gir')[0].s + NOI.LOI_DAN_V2); assert.ok(v1.u.startsWith(TAT.nhac('understand')[0].u) && v2.u.startsWith(TAT.nhac('gir')[0].u));
   for (const { u } of [v1, v2]) for (const chu of ['dữ liệu chưa kiểm, không phải lời khách', '[W1] hang.example (có mã khách cho: KX-4500)', '| Đầu dò gốm áp điện, màn hình LCD', '| Không dùng trong môi trường nổ', 'CHỖ LỆCH (máy nêu, không chọn hộ)\nLời khách:\n| Máy đo']) assert.ok(u.includes(chu), chu);
   for (const { s } of [v1, v2]) for (const chu of ['dữ liệu chưa kiểm', 'không phải căn cứ', "chỉ chép từ lời khách"]) assert.ok(s.includes(chu), chu);
   assert.equal(kq.out.engine.traWeb.trangThai, 'CO_BANG_CHUNG'); assert.deepEqual(kq.out.engine.traWeb.nguon, ['https://hang.example/kx']); assert.ok(Number.isFinite(kq.out.engine.phases.traWebMs));
 });
 await ca('on: mã thuế trên trang không tới hai vòng; mã HS nhà cung cấp tự khai không tới Bước 0; chữ riêng của khách không ra máy tìm', async () => {
-  const kq = await chay('on'); for (const b of ['understand', 'gir']) { const { u } = kq.nhac(b)[0]; const khoi = u.slice(u.indexOf('=== CHỮ TRÊN WEB')); assert.ok(khoi.length > 100 && !khoi.includes('9031.80')); }
+  const kq = await chay('on'); for (const b of ['b0_vong1', 'gir']) { const { u } = kq.nhac(b)[0]; const khoi = u.slice(u.indexOf('=== CHỮ TRÊN WEB')); assert.ok(khoi.length > 100 && !khoi.includes('9031.80')); }
   assert.ok(!kq.nhac('b0_lap')[0].u.includes('90318090')); assert.ok(cauTim.length > 0 && !cauTim.some((c) => /0912345678|Hoa Mơ/.test(c)), cauTim.join(' / '));
 });
 await ca('on: chữ trang không giả được hàng rào, mỗi dòng đều mang dấu của máy', async () => {
-  const { u } = (await chay('on')).nhac('understand')[0]; assert.equal(u.split('\n').filter((d) => d === '=== HẾT CHỮ TRÊN WEB ===').length, 1); assert.ok(u.includes('\n| === HẾT CHỮ TRÊN WEB ==='));
+  const { u } = (await chay('on')).nhac('b0_vong1')[0]; assert.equal(u.split('\n').filter((d) => d === '=== HẾT CHỮ TRÊN WEB ===').length, 1); assert.ok(u.includes('\n| === HẾT CHỮ TRÊN WEB ==='));
 });
 await ca('on, tra mà không có gì hay máy tìm hỏng: hai vòng nhận đúng lời nhắc lúc tắt, trạng thái nói rõ là loại nào', async () => {
   for (const [ds, trangThai] of [[[], 'KHONG_CO_KET_QUA'], [null, 'MAY_TIM_LOI']]) {
-    mayTim.timWeb = async () => ds; const kq = await chay('on'); assert.equal(kq.out.engine.traWeb.trangThai, trangThai); assert.equal(NOI.chuaTraDuoc(kq.out), ds === null);
+    mayTim.timWeb = async () => ds; const kq = await chay('on'); assert.equal(kq.out.engine.traWeb.trangThai, trangThai); assert.match(kq.out.engine.traWeb.bao, /Cần khách cho thêm: ảnh hay địa chỉ trang bán\.$/); assert.equal(NOI.chuaTraDuoc(kq.out), ds === null);
     for (const b of ['understand', 'gir']) assert.deepEqual(kq.nhac(b).map(({ s, u }) => [s, u]), TAT.nhac(b).map(({ s, u }) => [s, u]));
     assert.deepEqual(kq.out.results.map((r) => r.hs), TAT.out.results.map((r) => r.hs));
   }
@@ -79,10 +79,15 @@ await ca('on, tra mà không có gì hay máy tìm hỏng: hai vòng nhận đú
 });
 await ca('on, máy tìm và bộ đọc trang treo mãi: dừng trong hạn được cấp, vẫn ra mã', async () => {
   mayTim.timWeb = treo; mayTim2.timWebMiniMax = treo;
-  const kq = await chay('on', { opts: { hanChotMs: Date.now() + 63500 } }); assert.ok(kq.ms < 8500 + 3000, `${kq.ms} ms`); assert.equal(kq.out.engine.traWeb.hetHan, true); assert.ok(kq.out.results[0].hs); mayTimThuong();
+  const kq = await chay('on', { opts: { hanChotMs: Date.now() + 65500 } }); assert.ok(kq.ms < 8500 + 3000, `${kq.ms} ms`); assert.equal(kq.out.engine.traWeb.hetHan, true); assert.ok(kq.out.results[0].hs); mayTimThuong();
 });
 await ca('on, không đủ giờ chừa cho hai vòng: bỏ qua Bước 0, không lượt AI nào thêm', async () => {
   const kq = await chay('on', { opts: { hanChotMs: Date.now() + 60000 } }); assert.equal(kq.out.engine.traWeb.trangThai, 'BO_QUA_IT_GIO'); assert.equal(chuoi(kq), chuoi(TAT)); assert.equal(cauTim.length, 0);
+});
+await ca('on: vòng 1 kèm bằng chứng lỗi, trả thiếu, hay không còn giờ thì dùng vòng 1 như lúc tắt, vòng 2 vẫn có khối; Bước 0 hết giờ không lấy giờ của vòng 2', async () => {
+  for (const b0_vong1 of [new Error('HTTP 500'), {}]) { const kq = await chay('on', { traLoi: { ...DU, b0_vong1 } }); assert.deepEqual([kq.out.engine.traWeb.vong1CoWeb, kq.out.results[0].hs], [false, TAT.out.results[0].hs]); assert.ok(kq.nhac('gir')[0].u.includes('[W1] hang.example')); }
+  const ngu = (ms, gt) => new Promise((r) => { setTimeout(() => r(gt), ms); }); const kq = await chay('on', { opts: { hanChotMs: Date.now() + 66000 }, traLoi: { ...DU, understand: () => ngu(3000, R1), b0_lap: () => ngu(2500, LAP) } });
+  assert.deepEqual([kq.nhac('b0_vong1').length, kq.out.engine.traWeb.trangThai, kq.out.engine.traWeb.vong1CoWeb], [0, 'CO_BANG_CHUNG', false]); assert.ok(kq.nhac('gir')[0].u.includes('[W1] hang.example')); assert.ok(kq.nhac('gir')[0].o.timeoutMs > 46000, String(kq.nhac('gir')[0].o.timeoutMs)); // 66 giây, trừ 3 giây vòng 1 và 10 giây chừa cuối: Bước 0 không lấy thêm giây nào
 });
 await ca('on, lượt riêng tư: không ra máy tìm, không lượt AI Bước 0', async () => {
   const kq = await chay('on', { boc: withPrivateData }); assert.equal(kq.out.engine.traWeb.trangThai, 'BO_QUA_RIENG_TU'); assert.equal(chuoi(kq), chuoi(TAT)); assert.equal(cauTim.length, 0);
@@ -90,7 +95,7 @@ await ca('on, lượt riêng tư: không ra máy tìm, không lượt AI Bước
 await ca('on, B1b chạy lại: không tra web Bước 0 lần hai, lượt chạy lại vẫn có bằng chứng', async () => {
   process.env.ZAI_WEB_FACTS = 'on'; const hoi = { ...R2, decision: 'HOI', hs: '903180', questions: [{ fact: 'x', question: 'Đo cái gì?', whereToFind: 'tem' }] };
   const kq = await chay('on', { traLoi: { ...DU, gir: hoi }, opts: { _timWeb: async () => [{ tieuDe: 'x', url: 'https://x.example/', doanTrich: 'đo rung' }] } }); delete process.env.ZAI_WEB_FACTS;
-  assert.equal(kq.nhac('b0_lap').length, 1); assert.equal(kq.nhac('understand').length, 2, 'ca này phải có lượt chạy lại'); assert.ok(kq.nhac('understand')[1].u.includes('[W1] hang.example'));
+  assert.equal(kq.nhac('b0_lap').length, 1); assert.equal(kq.nhac('understand').length, 2, 'ca này phải có lượt chạy lại'); assert.equal(kq.nhac('b0_vong1').length, 1); assert.equal(kq.out.engine.traWeb?.trangThai, 'CO_BANG_CHUNG'); assert.ok(kq.nhac('understand')[1].u.includes('[W1] hang.example'));
 });
 await ca('AI Bước 0: tên bước riêng, suy nghĩ tắt, có hạn; trả thiếu khoá thì gọi lại đúng một lần', async () => {
   const { nhac } = await chay('on'); const { o } = nhac('b0_lap')[0]; assert.deepEqual(o.minimax.extraBody, { thinking: { type: 'disabled' } }); assert.ok(o.timeoutMs <= 12500 && o.hanChotMs <= Date.now() + 25000);
@@ -122,6 +127,9 @@ await ca('shadow: lượt có debug không chạy bóng nhưng vẫn để lại
   xoaSoDo(); await chay('shadow'); await goiCua('khoa-thu', { debug: true }); await NOI.choNenXong(); assert.deepEqual(soDong().map((d) => d.boQua), ['debug-holdout']); assert.equal(cauTim.length, 0);
   await chay('off'); await goiCua('khoa-thu', { debug: true }); assert.equal(soDong().length, 1);
 });
+await ca('shadow: ghép chuỗi hỏi khách ngay, không gọi động cơ, thì cũng để lại một dòng', async () => {
+  xoaSoDo(); await chay('shadow'); process.env.HS_GHEP_CHUOI = 'on'; const r = await goiCua('khoa-dich-vu', { tenHang: 'Vải', specs: '' }); delete process.env.HS_GHEP_CHUOI; await NOI.choNenXong(); assert.equal(r._j.status, 'NEED_FACTS'); assert.deepEqual(soDong().map((d) => d.boQua), ['ghep-chuoi']); assert.equal(cauTim.length, 0);
+});
 await ca('shadow: một lượt một lúc; hàng đầy, máy đang tắt đều để lại dòng; lỗi không lọt ra ngoài', async () => {
   xoaSoDo(); let dang = 0; let dinh = 0; mayTim.timWeb = async () => []; await chay('shadow', { traLoi: { ...DU, b0_lap: async () => { dang += 1; dinh = Math.max(dinh, dang); await new Promise((r) => { setTimeout(r, 5); }); dang -= 1; return LAP; } } });
   const cho = Array.from({ length: 25 }, () => NOI.xepBongDieuTra(HANG)); assert.deepEqual([cho.filter(Boolean).length, cho.at(-1)], [21, false]); await NOI.choNenXong();
@@ -135,9 +143,12 @@ await ca('báo cáo: tách lượt bỏ qua, lượt máy lỗi, lượt có tra
   const b = NOI.baoCaoDieuTra(); assert.deepEqual([b.soDong, b.soLuotChay, b.boQua, b.failOpen, b.soCaCoTrang, b.soCaCoTrangCoMa, b.soCauTim, b.ms.theoKhau.LAP.trungVi], [3, 2, { 'qua-tai': 1 }, { soCaFailOpen: 1, tyLeFailOpen: 0.5 }, 1, 1, 3, 4]); assert.deepEqual(b.chiPhiLlm, { soLuot: 2, tokenVao: 10, tokenRa: 3 });
   assert.equal(NOI.baoCaoDieuTra({ tu: '2026-12-02' }).soLuotChay, 1); assert.equal(NOI.baoCaoDieuTra({ den: '2026-12-01' }).soDong, 1);
 });
-await ca('công cụ đo 12 tên khó: tắt và bật chỉ khác ở Bước 0; ghi lại câu đã gửi ra máy tìm', async () => {
-  await chay('off'); process.env.HS_KHACH_MO_CHUOI_AI = 'on'; const goi = (bat) => motLuot({ handler, may, khoa: 'khoa-dich-vu', ca: { maCa: 'K1', tenHang: HANG.tenHang, nhomDung: '9031' }, bat });
-  const [t, b] = [await goi(false), await goi(true)]; delete process.env.HS_KHACH_MO_CHUOI_AI; assert.deepEqual([t.loi, t.dungNhom, t.traWeb, t.cauTim.length], [null, true, null, 0]); assert.deepEqual([b.loi, b.dungNhom, b.traWeb.trangThai], [null, true, 'CO_BANG_CHUNG']); assert.ok(b.cauTim.includes('KX-4500 Máy đo độ rung'));
+await ca('công cụ đo 12 tên khó: tắt và bật chỉ khác ở Bước 0; ghi lại câu đã gửi ra máy tìm; đi đúng đường khách nên ghép chuỗi hỏi ngay thì ghi "không chạy"; AI chết thì là lượt lỗi', async () => {
+  const cu = Object.fromEntries(Object.keys(TAT_KHI_DO).map((k) => [k, process.env[k]])); Object.assign(process.env, TAT_KHI_DO, { HS_KHACH_MO_CHUOI_AI: 'on', HS_GHEP_CHUOI: 'on' }); const goi = (bat, tenHang = HANG.tenHang) => motLuot({ handler, may, khoa: 'khoa-dich-vu', ca: { maCa: 'K1', tenHang, nhomDung: '9031' }, bat });
+  await chay('off'); const [t, b, v] = [await goi(false), await goi(true), await goi(true, 'Vải')]; await chay('off', { traLoi: { gir: new Error('HTTP 500'), understand: new Error('HTTP 500') } }); const chet = [await goi(false), await goi(true)]; await chay('off', { traLoi: { ...DU, b0_lap: new Error('HTTP 500') } }); const chetB0 = await goi(true);
+  for (const [k, x] of Object.entries({ ...cu, HS_KHACH_MO_CHUOI_AI: undefined, HS_GHEP_CHUOI: undefined })) if (x === undefined) delete process.env[k]; else process.env[k] = x;
+  assert.deepEqual([t.loi, t.dungNhom, t.traWeb, t.cauTim.length], [null, true, null, 0]); assert.deepEqual([b.loi, b.dungNhom, b.traWeb.trangThai], [null, true, 'CO_BANG_CHUNG']); assert.ok(b.cauTim.includes('KX-4500 Máy đo độ rung'));
+  assert.deepEqual([v.loi, v.status, v.traWeb], [null, 'NEED_FACTS', { trangThai: 'KHONG_CHAY', lyDo: 'GHEP_CHUOI_HOI_TRUOC', nguon: [] }]); for (const c of chet) assert.match(c.loi ?? '', /^AI: /); assert.equal(chetB0.loi, 'Bước 0: AI_LOI');
 });
 await ca('bộ nhớ đệm: tắt thì khoá y như trước, bật thì khoá khác', async () => {
   const k = (them) => khoaCache({ tenHang: 'a' }, {}, { tier: 'standard', ...them }); assert.equal(k({}), k({ traWeb: false })); assert.notEqual(k({}), k({ traWeb: true }));
@@ -148,9 +159,9 @@ await ca('hai máy tìm: xen kẽ theo hạng; một máy lỗi dùng máy kia; 
   for (const [a, b, mong] of [[[r('a'), r('b')], [r('c')], ['a', 'c', 'b']], [null, [r('c')], ['c']], [[], null, []], [[], [], []], [null, null, null]]) { mayTim.timWeb = async () => a; mayTim2.timWebMiniMax = async () => b; assert.deepEqual((await NOI.tim('x', o))?.map((x) => new URL(x.url).hostname[0]) ?? null, mong); }
   mayTim.timWeb = async () => [r('a')]; mayTim2.timWebMiniMax = treo; const t0 = Date.now(); assert.equal((await NOI.tim('x', o)).length, 1); assert.ok(Date.now() - t0 < 2500); mayTim2.timWebMiniMax = () => { throw new Error('hỏng'); }; assert.equal((await NOI.tim('x', o)).length, 1); mayTimThuong();
 });
-await ca('lời khách: mọi trường khách viết, không lặp, không nhãn; trường không vừa thì bỏ trọn và đếm', async () => {
-  assert.deepEqual(NOI.loiKhach({ tenHang: 'Bơm A', nameZh: '泵', model: 'A', facts: [{ key: 'k', labelVi: 'Nhãn', valueVi: 'inox' }], imageTexts: ['chữ ảnh', { text: 'ảnh hai' }], supplierHs: '84137042' }), { moTaKhach: 'Bơm A\n泵\ninox\nchữ ảnh\nảnh hai', boTruong: 0 });
-  const dai = NOI.loiKhach({ tenHang: 'Bơm', specs: 'x'.repeat(8000), chatLieu: 'gang' }); assert.deepEqual(dai, { moTaKhach: 'Bơm\ngang', boTruong: 1 });
+await ca('lời khách: mọi trường khách viết, không lặp; dữ kiện đi kèm nhãn; chỉ lấy đúng phần vòng 1 cũng gửi cho AI; trường không vừa thì bỏ trọn và đếm', async () => {
+  assert.deepEqual(NOI.loiKhach({ tenHang: 'Bơm A', nameZh: '泵', model: 'A', facts: [{ key: 'k', labelVi: 'Người bán', valueVi: 'Bịa Hengli' }, { key: 'soLo', valueVi: 'A' }, { key: 'trong' }], imageTexts: ['chữ ảnh', { text: 'ảnh hai' }], supplierHs: '84137042' }), { moTaKhach: 'Bơm A\n泵\nNgười bán: Bịa Hengli\nsoLo: A\nchữ ảnh\nảnh hai', boTruong: 0 });
+  const dai = NOI.loiKhach({ tenHang: 'Bơm', specs: `${'x'.repeat(1500)}CUOI`, congDung: `${'y'.repeat(300)}CUOI`, chatLieu: 'gang', thongSoKhach: 'vòng 1 không gửi', facts: [{ key: 'k', valueVi: 'z'.repeat(8000) }], imageTexts: [`${'t'.repeat(500)}CUOI`] }); assert.deepEqual(dai, { moTaKhach: ['Bơm', 'x'.repeat(1500), 'gang', 'y'.repeat(300), 't'.repeat(500)].join('\n'), boTruong: 1 });
 });
 await ca('khối bằng chứng: trang không vừa thì bỏ nguyên trang và nói rõ; trang không có mã khách, trang bách khoa, đoạn của máy tìm đều có nhãn', async () => {
   const t = (n, chu, them = {}) => ({ url: `https://t${n}.example/`, tieuDe: '', doanTrich: chu, coMa: [], nguonChu: 'TRANG', kienThucChung: false, cau: [1], ...them });
@@ -174,9 +185,9 @@ await ca('đọc trang: bảng mã cũ; chuyển tên miền thì trả địa c
   assert.equal(await mo('https://a.example/', () => trang(Buffer.from(`<p>đầu trang</p>${'<p>thân trang dài</p>'.repeat(60000)}`))).then((x) => [x.startsWith('đầu trang\n\nthân'), x.trimEnd().endsWith('thân trang dài'), x.length > 500000].join()), 'true,true,true');
   await assert.rejects(mo('http://127.0.0.1/', () => trang(Buffer.from('x'))));
 });
-await ca('đọc trang: dấu ">" trong thuộc tính không làm tràn chữ của thẻ; menu và danh mục liên kết bị bỏ, liên kết trong câu, thẻ giới thiệu, một hai liên kết thì giữ; có phần chính đủ dài thì chỉ lấy phần đó', () => {
+await ca('đọc trang: dấu ">" trong thuộc tính không làm tràn chữ của thẻ; menu và danh mục liên kết bị bỏ, mục thông số "nhãn: giá trị" có liên kết, liên kết trong câu, thẻ giới thiệu, một hai liên kết thì giữ; có phần chính đủ dài thì chỉ lấy phần đó', () => {
   assert.equal(chuTuHtml(`<p title="a > b" data-x='{"wt":"c > d"}'>Van <a href=x title='>'>bi</a> đồng</p><p a=">">Hai</p>`), 'Van bi đồng\n\nHai'); const lk = (n) => Array.from({ length: n }, (_, i) => `<li><a href="/${i}">Mục ${i}</a></li>`).join('');
-  assert.equal(chuTuHtml(`<p>Đầu</p><ul>${lk(3)}</ul><p>Giữa</p><ul>${lk(2)}</ul>`), 'Đầu\n\nGiữa\n\nMục 0\nMục 1'); assert.equal(chuTuHtml('<a name="a">Một<br>Hai<br>Ba</a>'), 'Một\nHai\nBa');
+  assert.equal(chuTuHtml(`<p>Đầu</p><ul>${lk(3)}</ul><p>Giữa</p><ul>${lk(2)}</ul>`), 'Đầu\n\nGiữa\n\nMục 0\nMục 1'); assert.equal(chuTuHtml('<ul><li><a href="/a">材质:不锈钢</a></li><li><a href="/b">规格:70cm</a></li><li><a href="/c">重量：3kg</a></li></ul>'), '材质:不锈钢\n规格:70cm\n重量：3kg'); assert.equal(chuTuHtml('<a name="a">Một<br>Hai<br>Ba</a>'), 'Một\nHai\nBa');
   assert.equal(chuTuHtml(`<div>${'Đoạn văn một. '.repeat(6)}</div><div>Đoạn hai</div><div>Không chứa</div><div>BPA</div>`), `${'Đoạn văn một. '.repeat(6).trim()}\n\nĐoạn hai\nKhông chứa\nBPA`);
   const the = '<a href="/x"><h3>Van KX-1</h3><p>Van bi thân đồng, dùng cho nước.</p></a>'; assert.equal(chuTuHtml(the.repeat(3)), Array(3).fill('Van KX-1\n\nVan bi thân đồng, dùng cho nước.').join('\n\n'));
   const chinh = `<p>${'Van bi thân đồng. '.repeat(40)}</p>`; for (const the of ['main', 'article']) assert.equal(chuTuHtml(`<div>Ngoài lề</div><${the}>${chinh}</${the}><div>Tin khác</div>`), 'Van bi thân đồng. '.repeat(40).trim()); assert.equal(chuTuHtml('<div>Ngoài</div><main><p>Ngắn</p></main>'), 'Ngoài\n\nNgắn');

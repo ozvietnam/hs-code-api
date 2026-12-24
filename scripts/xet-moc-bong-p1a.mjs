@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * scripts/xet-moc-bong-p1a.mjs — Công cụ dòng lệnh xét mốc chạy bóng 3 luồng P1a (2026-12-14):
- *   H3 (HS_BONG_TRI_THUC_E_A) + H4 (HS_BONG_PHEU_7_KENH) + Bước 0 tra web (HS_BUOC_0_TRA_WEB).
+ * scripts/xet-moc-bong-p1a.mjs — Công cụ dòng lệnh xét mốc chạy bóng 2 luồng P1a (2026-12-14):
+ *   H3 (HS_BONG_TRI_THUC_E_A) + H4 (HS_BONG_PHEU_7_KENH).
  *
  * Dùng:
  *   node scripts/xet-moc-bong-p1a.mjs [--tu=YYYY-MM-DD] [--den=YYYY-MM-DD] [--ben-goi=erp,cong-oz] [--kem-do-mau] [--json]
@@ -142,10 +142,9 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     console.log(JSON.stringify(kq, null, 2));
   } else {
     const h4Ep = kq.luong.h4.theoEndpoint ? ` · theoEndpoint=${JSON.stringify(kq.luong.h4.theoEndpoint)}` : '';
-    console.log(`Xét mốc chạy bóng 3 luồng P1a (mốc=${kq.mocXet}, ngày=${kq.ngayDanhGia}, kết luận=${kq.ketLuanChung}):`);
+    console.log(`Xét mốc chạy bóng 2 luồng P1a (mốc=${kq.mocXet}, ngày=${kq.ngayDanhGia}, kết luận=${kq.ketLuanChung}):`);
     console.log(`  - H3 (${kq.luong.h3.trangThaiCo}): ${kq.luong.h3.ketLuan} · chạy=${kq.luong.h3.soLuotChay} · thiếu=${kq.luong.h3.conThieuLuotChay} · vượt 8KB=${kq.luong.h3.vuot8Kb} · vi phạm=${JSON.stringify(kq.luong.h3.viPham)}`);
     console.log(`  - H4 (${kq.luong.h4.trangThaiCo}): ${kq.luong.h4.ketLuan} · chạy=${kq.luong.h4.soLuotChay} · thiếu=${kq.luong.h4.conThieuLuotChay} · vượt 8KB=${kq.luong.h4.vuot8Kb}${h4Ep} · vi phạm=${JSON.stringify(kq.luong.h4.viPham)}`);
-    console.log(`  - Bước 0 tra web (${kq.luong.buoc0TraWeb.trangThaiCo}): ${kq.luong.buoc0TraWeb.ketLuan} · dòng=${kq.luong.buoc0TraWeb.soDong} · có trang=${kq.luong.buoc0TraWeb.soCaCoTrang} · failOpen=${kq.luong.buoc0TraWeb.tyLeFailOpen} · vi phạm=${JSON.stringify(kq.luong.buoc0TraWeb.viPham)}`);
     console.log(`  - Checklist .120: ${JSON.stringify(kq.checklist120)}`);
     if (kq.doMau) {
       console.log(`  - Đo mẫu ngoại tuyến: H3 sai=${kq.doMau.h3.soKetLuanSai} (vượt 8KB=${kq.doMau.h3.vuot8Kb}) · H4 khớp phễu=${kq.doMau.h4.khopNhomPheu}/${kq.doMau.h4.mauSoCoMaDoiChung} (vượt 8KB=${kq.doMau.h4.vuot8Kb})`);

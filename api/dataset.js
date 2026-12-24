@@ -1290,7 +1290,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
     }
 
-    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 3 luồng P1a (H3 + H4 + Bước 0 tra web) cho mốc 2026-12-14.
+    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 2 luồng P1a (H3 + H4) cho mốc 2026-12-14.
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'xet_moc_bong_p1a') {
       const {
