@@ -40,7 +40,8 @@ trích dẫn GIR mà không kèm căn cứ và bằng chứng kiểm chứng đ�
 - Mỗi trích dẫn kèm `evidence` cụ thể: mã đã so sánh, khoảng cách
   điểm, trích đoạn chú giải loại trừ, `ruleId` của bảng quyết định.
 - **GIR 2(a), 2(b), 3(b), 4, 5 không suy từ chữ trong mô tả hay từ việc có tiền lệ** (#3229, 24/12/2026): chỉ có khi bảng quyết
-  định nêu hoặc AI tự khai (`LLM_ASSERTED`).
+  định nêu hoặc AI tự khai (`LLM_ASSERTED`). Riêng hồ sơ giải trình (`girOf` trong `lib/evidence-pack.js`) không đọc
+  hai nguồn đó, nên công văn hiện không trích được năm quy tắc này.
 - **GIR 3(c) chỉ áp khi thật sự hoà điểm (<3 điểm) VÀ mã chọn đúng là mã có thứ
   tự sau cùng** — trước đây gắn nhãn cả khi chọn nhầm mã đầu.
 - **GIR 6 chỉ áp khi có ≥2 phân nhóm cùng nhóm 4 số** được đem so.
