@@ -293,6 +293,19 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('nhóm 8704: đủ mọi phân nhóm 6 số, nhánh có 870431 in đủ, số dòng gấp cộng dòng in = cả nhóm; danh sách cũ thì rơi phân nhóm', pn.every((p) => new RegExp(`^ +${p}(?:\\d\\d)? -`, 'm').test(c8704)) && ma8704.filter((k) => /^87043/.test(k)).every((k) => inDu.includes(k)) && daGap > 0 && daGap + inDu.length === ma8704.length && !pn.every((p) => new RegExp(`^ +${p}`, 'm').test(cu8704)), JSON.stringify([pn.length, inDu.length, daGap, ma8704.length]));
   const R1_BIA = { ...R1_SOCKET, hypotheses: [{ chapter: '84', heading4: '8474', subheading6: '847412', why: 'x', confidence: 80 }, { chapter: '84', heading4: '8474', subheading6: '847420', why: 'y', confidence: 60 }] };
   check('phân nhóm 6 số vòng 1 nêu mà biểu không có (847412) bị bỏ trống khỏi gói, mã có thật giữ nguyên', /8474\/847412/.test(await goi(false, R1_BIA)) && !/847412/.test(await goi(true, R1_BIA)) && /8474\/847420/.test(await goi(true, R1_BIA)));
+  // Nhóm đang tranh đọc luật nguyên văn: sổ tay 90.18 không nhắc máy đo huyết áp nên hàng từng ra 90.26. Nhóm xa, chú giải dài vẫn đọc sổ tay.
+  const { layNhom } = require('../lib/chu-giai-goc.js');
+  const nguyenVan = (h) => layNhom(h).vanBan.replace(/\n{2,}/g, '\n');
+  const R1_HA = { ...R1_SOCKET, hypotheses: ['9026', '9018', '9027'].map((h, i) => ({ chapter: '90', heading4: h, subheading6: '', why: 'x', confidence: 70 - i })) };
+  const [haBat, haTat] = [await goi(true, R1_HA), await goi(false, R1_HA)];
+  check('hai nhóm đứng đầu gói đọc trọn luật nguyên văn (90.18 có máy đo huyết áp), nhóm thứ ba chú giải dài vẫn đọc sổ tay', ['9026', '9018'].every((h) => haBat.includes(nguyenVan(h))) && /Máy đo áp lực động mạch/.test(haBat) && !haBat.includes(nguyenVan('9027')) && /■ NHÓM 9027 \[sổ tay/.test(haBat), haBat.length);
+  check('tắt công tắc: hai nhóm đứng đầu vẫn là khối sổ tay như cũ', /■ NHÓM 9018 \[sổ tay/.test(haTat) && !/luật nguyên văn/.test(haTat));
+  const ngan = Object.keys(taxData).map((k) => k.slice(0, 4)).find((h) => layNhom(h)?.coChuGiai && nguyenVan(h).length <= 1500);
+  check(`nhóm có chú giải ngắn (${ngan}) đọc nguyên văn dù không đứng đầu`, (await khoi(true, ngan)).includes(nguyenVan(ngan)));
+  // Chú giải chi tiết của nhóm không chép lại chú giải Chương; câu loại trừ của Chương mà sổ tay dẫn phải còn, nguyên văn.
+  const tuChuong = require('../lib/so-tay-gates.js').loadSoTay('6506').loaiTru.filter((x) => /^ch\d/.test(x.nguon) && x.trich);
+  const k6506 = await voiCo(true, () => headingBlock('6506', '', [], true));
+  check(`câu loại trừ lấy từ Chú giải Chương (65.06, ${tuChuong.length} câu) vẫn có mặt, nguyên văn`, tuChuong.every((x) => k6506.includes(x.trich)) && k6506.includes(nguyenVan('6506')));
   const { codes } = codesForPrompt('8474', '', 22);
   check('tắt HS_GOI_CAY_BIEU: khối nhóm giữ nguyên danh sách phẳng cũ', (await khoi(false, '8474')).endsWith(`\n  Dòng biểu thuế (${codes.length}):\n${codes.map((c) => `    ${c.hs} ${c.vn.trim()}`).join('\n')}`) && !/Cây biểu thuế/.test(tat));
 }
