@@ -1096,7 +1096,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "mac-agy",
-      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5).",
+      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5); giữ chỗ cho dòng Bộ phận trước khi ghép LOẠI TRỪ.",
       "chungCu": {
         "tep": "lib/so-tay-gates.js",
         "doan": "String(process.env.HS_SO_TAY_GIU_LOAI_TRU || 'off')"
