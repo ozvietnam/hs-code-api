@@ -149,9 +149,8 @@
       "builtBy": "scripts/build-hs-aliases.mjs"
     },
     "hs-context.json": {
-      "kind": "DERIVED",
-      "descriptionVi": "Ngữ cảnh mã HS cho tìm kiếm",
-      "builtBy": "scripts/build-hs-context.mjs"
+      "kind": "CURATED",
+      "descriptionVi": "Câu phân biệt do AI viết cho mã Loại khác; chỉ là tín hiệu tìm kiếm, sửa tay theo chú giải"
     },
     "hs-declaration-mine-queue.json": {
       "kind": "WORKLIST",
@@ -189,16 +188,6 @@
       "kind": "DERIVED",
       "descriptionVi": "Chỉ mục văn bản pháp luật trích từ cột chính sách của tax.json (108 mục, 70 đã verify tiêu đề)",
       "builtBy": "scripts/extract-legal-refs.mjs"
-    },
-    "loai-khac-enriched.json": {
-      "kind": "DERIVED",
-      "descriptionVi": "Chú thích mã Loại khác sinh bằng LLM",
-      "builtBy": "scripts/generate-loai-khac-notes.mjs"
-    },
-    "loai-khac-index.json": {
-      "kind": "DERIVED",
-      "descriptionVi": "Chỉ mục điều kiện anh em cho mã Loại khác",
-      "builtBy": "scripts/merge-loai-khac.mjs"
     },
     "loai-khac-products.jsonl": {
       "kind": "CURATED",

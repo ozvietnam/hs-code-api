@@ -134,7 +134,6 @@ const LENH_CU_265 = [
   "node scripts/test-access-log.mjs",
   "node scripts/test-admin-update.mjs",
   "node scripts/test-augment-english.mjs",
-  "node scripts/test-loai-khac-classifier.mjs",
   "node scripts/test-suggest-classify-parity.mjs",
   "node scripts/test-classify-resolver-integration.mjs",
   "node scripts/test-describe.mjs",

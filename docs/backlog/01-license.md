@@ -114,7 +114,7 @@ sau này.
 ### L-5 · Ghi rõ giấy phép cho dữ liệu do AI sinh — P2 · ~1h
 
 `tax-enriched.json`, `chu-giai-heading.json` (phần `phan_biet`),
-`loai-khac-enriched.json` là **do LLM sinh ra** (Gemini / MiniMax). Cần một dòng
+`hs-context.json` là **do LLM sinh ra** (Gemini / MiniMax). Cần một dòng
 trong `NOTICE.md` nói rõ phần nào do AI biên soạn, để người dùng biết mức độ tin
 cậy khác với dữ liệu chép từ văn bản gốc — và để minh bạch với các nền tảng có
 chính sách về nội dung AI.
