@@ -150,7 +150,7 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   const nam = { tu: '2027-01-01', den: '2027-12-31', maLech: [] };
   // Mức 2027 của 39269099, 40112011 là mức thật trong biểu; mức AJCEP là số giả vì biểu không có mã nào đổi mức AJCEP từ 01/4/2027.
   ghiCotSau({ hiepDinh: { 'rcep@C': nam, cptpp: nam, evfta: { ...nam, maLech: ['40112011'] }, ajcep: { tu: '2027-04-01', den: '2028-03-31', maLech: [] } } },
-    { ma: '39269099', thue: { 'rcep@C': '4,8' } }, { ma: '03035700', thue: { ajcep: '25' } }, { ma: '40112011', thue: { cptpp: '2,2; M: 4,5' } }, { ma: '87112013', thue: { evfta: '20,4' } });
+    { ma: '39269099', thue: { 'rcep@C': '4,8' } }, { ma: '03035700', thue: { ajcep: '25' } }, { ma: '40112011', thue: { cptpp: '2,2; M: 4,5' } }, { ma: '87112013', thue: { evfta: '20,4' } }, { ma: '87112019', thue: { evfta: '20,4/20,4' } });
   for (const t of ['../lib/fta.js', '../lib/tax-lookup.js']) delete require.cache[require.resolve(t)];
   const { ftaChoXuatXu: f } = require('../lib/fta.js');
   const { buildTaxLookup: b } = require('../lib/tax-lookup.js');
@@ -162,6 +162,8 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   check('AJCEP đổi cột đúng 01/4/2027, hết 31/3/2028 thì lại nhắc; RCEP qua 31/12/2027 thì nhắc tra văn bản mới', aj === '30; 25; 25; 25 cờ 31/03/2028' && m('39269099', 'CN', '2028-01-01', 'rcepC') === '4.8 cờ 31/12/2027' && /tra văn bản mới/.test(f('39269099', 'CN', { now: '2028-01-01' }).ftaList.find((x) => x.fta === 'rcepC').noteVi), aj);
   const tang = b('87112013', { origin: 'DE', now: '2027-01-01', gon: true }).fta?.totNhat;
   check('mô tô 87112013 hàng Đức: mức EVFTA năm 2027 (20.4) cao hơn năm 2026 (9.3) thì vẫn đưa đúng chữ nghị định, kèm cờ và lời dặn đối chiếu, cả bản gọn', tang?.rate === 20.4 && tang.needsReview === true && /cao hơn mức của thời gian trước \(9\.3\u0025\)/.test(tang.noteVi || ''), JSON.stringify(tang));
+  const nhieuMuc = b('87112019', { origin: 'DE', now: '2027-01-02' }).fta?.totNhat;
+  check('mô tô 87112019 hàng Đức: ô 2026 có hai mức (27,2/9,3), ô 2027 một mức (20,4) thì so với mức thấp nhất, có cờ và lời dặn', nhieuMuc?.rate === 20.4 && nhieuMuc.needsReview === true && /cao hơn mức của thời gian trước \(9\.3\u0025\)/.test(nhieuMuc.noteVi || ''), JSON.stringify(nhieuMuc));
   const chuaChac = [m('40112011', 'DE', namMoi, 'evfta'), m('39269099', 'JP', namMoi, 'rcepD')].join('; ');
   check('mã chưa chắc (EVFTA 40112011) và hiệp định không có cột trong tệp (RCEP Nhật Bản) giữ mức cũ, vẫn gắn cờ 31/12/2026', /^9 cờ 31\/12\/2026; [\d.]+ cờ 31\/12\/2026$/.test(chuaChac), chuaChac);
   const api = b('40112011', { origin: 'JP', now: '2027-01-01' }).fta?.totNhat;
