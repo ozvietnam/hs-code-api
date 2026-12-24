@@ -152,7 +152,9 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     ['chọn rồi chọn lại ở lượt sau: lấy lượt sau', doc([], ['Đã nung kết', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
     ['chọn, "Chưa rõ", rồi chọn lại', doc([], ['Đã nung kết', HOI], ['Chưa rõ', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
     ['facts[] của tên hàng cũ, nay chọn khác ở lời đáp: theo lời đáp', docNho([], [f(NUNG, 'Đã nung kết')], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['facts[] "Chưa rõ" của tên hàng cũ không cản lời đáp mới', docNho([], [f(NUNG, 'Chưa rõ')], ['Chưa nung kết', HOI]), '26011290', '260111'],
     ['facts[] của tên hàng cũ ở câu khác không cản lựa chọn mới', docNho([cay('2601')], [f(NUNG, 'Chưa nung kết'), f('phanNhom6:2601', 'Pirit sắt đã nung')]), '26011290', '26012000'],
+    ['facts[] của tên hàng cũ không thu hẹp mã đổi sang', docNho([cay('2601')], [f('phanNhom6:2601', 'Quặng sắt và tinh quặng sắt, trừ pirit sắt đã nung'), f(NUNG, 'Chưa nung kết')]), '26012000', null],
     ['chọn "Loại khác" qua facts[], máy nhớ những dòng đã nêu', docNho([cay('260111')], [f('chonDong8:260111', CON_LAI)]), '26011110', '26011190'],
     ['gửi kèm lời đáp "Không" cho một dòng: lời đáp đó không thu hẹp mã đổi sang', doc([f('laDong:26011110', 'Không'), f(NUNG, 'Chưa nung kết')]), '26011290', '260111'],
     ['gửi cả facts[] lẫn lời đáp giống nhau', doc([f(NUNG, 'Chưa nung kết')], ['Chưa nung kết', HOI]), '26011290', '260111'],
@@ -209,6 +211,7 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     const g = giuPhanNhomLuotTruoc({ lichSuLuot: [cau1 && { status: 'NEED_FACTS', hs: prev, questions: [cau1].flat() }], curHs, productText: `hàng mẫu | Bổ sung: ${dap}`, boSungList: [dap] });
     check(`giữ phân nhóm lượt trước, ${ten}: ${giu ? `giữ ${prev}` : `theo AI ${curHs}`}`, giu ? g?.prevHs6 === prev : g === null, JSON.stringify(g));
   }
+  check('giữ phân nhóm lượt trước: xét đúng lượt mà lời đáp cuối trả lời, không phải lượt đầu', giuPhanNhomLuotTruoc({ lichSuLuot: [['640419', laDong('64041910')], ['640411', laDong('64041110')]].map(([hs, q]) => ({ status: 'NEED_FACTS', hs, questions: [q] })), curHs: '64041990', productText: 'giày', boSungList: ['Không', 'Không'] })?.prevHs6 === '640411');
   check('giữ phân nhóm lượt trước: lời đáp trước đọc được mà lời đáp cuối kể điều khác thì theo AI', giuPhanNhomLuotTruoc({ lichSuLuot: [laDong('64041120'), laDong('64041110')].map((q) => ({ status: 'NEED_FACTS', hs: '640411', questions: [q] })), curHs: '64041990', productText: 'giày', boSungList: ['Không', 'hàng mới, xuất xứ Trung Quốc'] }) === null);
   // Lời tả hàng nay đã nói ngược mọi dòng còn lại (khách đổi tên hàng, lựa chọn là của lần trước): không đổi mã; tả không ngược thì vẫn đổi.
   for (const [loi, sang] of [['Quặng sắt đã nung kết dạng viên', null], ['Quặng sắt dạng viên', '260111']]) check(`khách đã chọn dòng, nay tả "${loi}": → ${sang}`, traiLuaChon('26011290', doc([f(NUNG, 'Chưa nung kết')]), loi)?.sang === sang);
