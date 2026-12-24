@@ -23,7 +23,7 @@ llmTier.callLLMJson = async (system, user, opts = {}) => {
   return { json: typeof next === 'function' ? next(user, system) : JSON.parse(JSON.stringify(next)), provider: 'stub', model: 'stub' };
 };
 // Web giả: thay hàm trên đối tượng exports TRƯỚC lượt đầu (b1b-web.js require web-facts.js lúc gọi) — cùng cách
-// test-engine-loop.mjs thay micLookup/poolNhom; webImpl đổi theo từng ca.
+// test-engine-loop.mjs thay micLookup; webImpl đổi theo từng ca.
 const webFactsMod = require('../lib/web-facts.js');
 let webImpl = async () => null; let webCalls = 0;
 webFactsMod.webFacts = async (o) => { webCalls += 1; return webImpl(o); };
