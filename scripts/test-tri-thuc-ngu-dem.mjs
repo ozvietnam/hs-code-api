@@ -50,7 +50,7 @@ const ca = (ten, ok, chiTiet = '') => {
 // 2. Chạy mẻ ngủ đêm hỗn hợp trên dữ liệu thật của repo
 const ngayThu = '2026-12-05';
 const mau = [
-  { id: 'c1', tenHang: 'Khung treo tranh ảnh' }, // A=B -> BO_SUNG (39269099)
+  { id: 'c1', tenHang: 'Móc khóa hình sinh vật biển' }, // A=B -> BO_SUNG (39269099)
   { id: 'c2', tenHang: 'Bình nhựa rỗng' }, // TRONG_TAI -> BO_SUNG (39233090)
   { id: 'c3', tenHang: 'móng tay giả', goiYChuyenGia: '3304' }, // lệch gợi ý -> HANG_CHO (LECH_UNG_VIEN)
   { id: 'c4', tenHang: 'Gối đỡ' }, // hỏi khách -> HANG_CHO (CAN_HOI_KHACH)
@@ -70,7 +70,7 @@ ca('C2.2 tổng số đếm nhất quán N = X + Y và 0 ghi đè kết luận',
   `${kq.tomTat.tongTen} tên · ${kq.tomTat.soChotBoSung} chốt · ${kq.tomTat.soVaoHangCho} chờ · ${kq.tomTat.soGhiDeKetLuan} ghi đè`);
 
 const b1 = kq.boSung.find((x) => x.idCauHoi === 'c1');
-ca('C2.3 "Khung treo tranh ảnh" (A=B) -> BO_TRO, nguon=ngu-dem:..., không có chot/ketLuan, toạ độ ghim hợp lệ',
+ca('C2.3 "Móc khóa hình sinh vật biển" (A=B) -> BO_TRO, nguon=ngu-dem:..., không có chot/ketLuan, toạ độ ghim hợp lệ',
   b1 && b1.maThamChieu === '39269099' && b1.dongThuan === 'A=B'
   && b1.tenKhacBoSung.lop === 'BO_TRO' && b1.tenKhacBoSung.nguon === `ngu-dem:${ngayThu}`
   && !('chot' in b1) && !('ketLuan' in b1)

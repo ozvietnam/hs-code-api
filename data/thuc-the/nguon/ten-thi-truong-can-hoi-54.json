@@ -1884,5 +1884,74 @@
     }
    ]
   ]
+ },
+ {
+  "id": "t54:0007",
+  "ten": "Chỉ thêu sợi filament tổng hợp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "5401",
+    "trich": "Chỉ khâu làm từ sợi filament nhân tạo, đã hoặc chưa đóng gói để bán lẻ"
+   },
+   {
+    "nhom": "5406",
+    "trich": "Sợi filament nhân tạo (trừ chỉ khâu), đã đóng gói để bán lẻ"
+   },
+   {
+    "nhom": "5402",
+    "trich": "Sợi filament tổng hợp (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tổng hợp có độ mảnh dưới 67 decitex"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chỉ thêu này cuốn trên lõi nhỏ, con sợi để bán lẻ, hay cuộn lớn cho máy thêu công nghiệp; mỗi cuộn nặng bao nhiêu gam kể cả lõi?",
+   "Sợi là loại nhiều sợi xe lại, xoắn chữ Z, đã hồ bóng để may, thêu, hay là sợi đơn chưa hoàn tất?"
+  ],
+  "thieu": [
+   "quy cách cuộn (đóng gói bán lẻ, không quá 85 gam: 54.06; cuộn cho công nghiệp: 54.02)",
+   "kiểu sợi (sợi xe đã hoàn tất làm chỉ, xoắn Z: chỉ khâu 5401.10; sợi chưa hoàn tất: 54.02 hoặc 54.06)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:5406",
+     "trich": "Sợi filament nhân tạo (trừ chỉ khâu), đã đóng gói để bán lẻ"
+    },
+    {
+     "id": "bieu:5402",
+     "trich": "Sợi filament tổng hợp (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tổng hợp có độ mảnh dưới 67 decitex"
+    },
+    {
+     "id": "phan:XI:cg:4:A:a:i",
+     "trich": "(i) 85 g đối với tơ tằm, phế liệu tơ tằm hoặc sợi filament nhân tạo; hoặc"
+    },
+    {
+     "id": "phan:XI:cg:4:B:d:ii",
+     "trich": "(ii) Cuộn trên lõi hoặc cuộn cách khác để sử dụng trong công nghiệp dệt (ví dụ, cuộn trên ống sợi con, ống sợi xe, suốt ngang, bobin côn hoặc cọc sợi, hoặc cuốn theo dạng kén tằm dùng cho các máy thêu)."
+    }
+   ],
+   [
+    {
+     "id": "bieu:540110",
+     "trich": "- Từ sợi filament tổng hợp:"
+    },
+    {
+     "id": "phan:XI:cg:5:b",
+     "trich": "(b) Đã hoàn tất để sử dụng làm chỉ khâu; và"
+    },
+    {
+     "id": "phan:XI:cg:5:c",
+     "trich": "(c) Có xoắn \"Z\" cuối cùng."
+    }
+   ]
+  ]
  }
 ]

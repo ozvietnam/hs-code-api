@@ -21,9 +21,11 @@ ca('mỗi mục một dòng, đã xếp theo id', new Set(soat.map((x) => x.id))
 ca('mục nào cũng do hai mô hình KHÁC nhau soát', soat.every((x) => x.boi.length === 2 && x.boi[0] !== x.boi[1]));
 ca('câu loại trừ dễ nhầm nhất là câu có thật trong kho luật', soat.every((x) => x.gan === null || chu(x.gan) != null));
 
-const muc = [];
+const muc = []; const hoi = [];
 for (const f of fs.readdirSync(path.join(REPO, 'data', 'thuc-the')).filter((x) => /^\d\d\.jsonl$/.test(x))) {
-  for (const d of fs.readFileSync(path.join(REPO, 'data', 'thuc-the', f), 'utf8').split('\n')) if (d.includes('"chot":{')) muc.push(JSON.parse(d));
+  for (const d of fs.readFileSync(path.join(REPO, 'data', 'thuc-the', f), 'utf8').split('\n')) {
+    if (d.includes('"chot":{')) muc.push(JSON.parse(d)); else if (d.includes('"hoiKhach":{')) hoi.push(JSON.parse(d));
+  }
 }
 const coSoat = muc.filter((m) => m.chot.soat);
 ca('mục có dấu đã soát trong từ điển đúng bằng danh sách soát, cùng mã', coSoat.length === nhan.length && coSoat.every((m) => theoId.get(m.id)?.ma === m.chot.ma), `${coSoat.length} so với ${nhan.length}`);
@@ -39,6 +41,14 @@ ca('câu thêm vào vết là nguyên văn luật và ghi rõ vai đã soát, kh
   ca('trích dở một đoạn: thêm trọn câu, giữ câu trích cũ', moi[0].trich.length === 2 && moi[0].trich[1].cau === chu('nhom:8481:ct:8'), JSON.stringify(moi[0].trich).slice(0, 300));
 }
 ca('mục người đọc đã bác có ghi lý do', soat.length > nhan.length && soat.filter((x) => 'loaiBo' in x).every((x) => String(x.loaiBo).length > 10));
+// Mục đã bác: mã cũ không được ở lại `chot`; hoặc có câu hỏi khách cho cửa vào, hoặc để thực thể không chốt (im lặng).
+{
+  const bac = new Map(soat.filter((x) => x.loaiBo).map((x) => [x.id, x]));
+  const conChot = muc.filter((m) => bac.get(m.id)?.ma === m.chot.ma);
+  ca(`${bac.size} mục đã bác: không mục nào còn chốt mã cũ`, conChot.length === 0, conChot.slice(0, 3).map((m) => m.id).join(' | '));
+  const hong = hoi.filter((m) => bac.has(m.id) && (m.chot || !m.hoiKhach.cauHoi.length || !m.hoiKhach.thieu.length || !m.thuoc.length));
+  ca('mục đã bác mà có đường hỏi thì đủ câu hỏi, dữ kiện còn thiếu và nút ứng viên', hoi.some((m) => bac.has(m.id)) && hong.length === 0, hong.slice(0, 3).map((m) => m.id).join(' | '));
+}
 ca('NGƯỢC: mục chưa soát hoặc đã bị bác không được gắn dấu', muc.filter((m) => !theoId.has(m.id)).every((m) => !m.chot.soat));
 
 // Gom lại: kết quả mới thay dòng cũ của mô hình trong đề, không đụng dòng ngoài đề và dòng người đọc.
