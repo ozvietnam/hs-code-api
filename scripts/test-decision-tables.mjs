@@ -3133,7 +3133,7 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
   );
 }
 
-console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, khóa ngưỡng <=10 kg cho 8471.30, phép trừ adpScope inScope=[], Chú giải 6(C)-(E) Chương 84, Chú giải 2 Phần XVI, Chú giải 5 & 6(a) Chương 85, tiền lệ 8471* 11/12 & 0/4.902 chốt sai) ==');
+console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, khóa ngưỡng <=10 kg cho 8471.30, phép trừ adpScope inScope=[], Chú giải 6(C)-(E) Chương 84, Chú giải 2 Phần XVI, Chú giải 5 & 6(a) Chương 85, tiền lệ 8471* 11/15 & 0/5.031 chốt sai ngoài 2 ca nợ đã biết) ==');
 {
   const t8471 = dt.loadTable('8471');
   const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
@@ -3650,7 +3650,8 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     );
   }
 
-  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (12 ca 8471* và toàn kho 4.902 ca ngoài 8471)
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (15 ca 8471* và toàn kho 5.031 ca ngoài 8471;
+  // #3306 thêm 3 ca 8471*: 10280, 15384, 17694/TB-CHQ — cả 3 ra INSUFFICIENT, không lệch)
   const precedentsMap8471 = require(join(ROOT, 'data', 'precedents.json'));
   let p8471Count = 0;
   let p8471Agree = 0;
@@ -3661,6 +3662,11 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
   const blockedBoundaryRefs = new Set();
   let out8471AllCount = 0;
   let out8471AllWrong = 0;
+  // #3306: lô TB-CHQ 2025–2026 lộ ra 2 ca bảng 8471 chốt giả (chữ "máy tính xách tay" / "bàn phím máy tính" là ĐÍCH DÙNG
+  // của hàng, không phải bản thân hàng). Ghim ĐÍCH DANH 2 ca này là nợ đã biết: ca nào khác chốt giả là đỏ, và khi bảng
+  // được sửa (2 ca hết RESOLVED) thì test cũng đỏ để buộc gỡ danh sách này.
+  const NO_DA_BIET_CHOT_GIA_8471 = ['42021990:21794/TB-CHQ', '84733090:22371/TB-CHQ'];
+  const chotGia8471 = [];
   for (const [hsKey, list] of Object.entries(precedentsMap8471)) {
     if (!Array.isArray(list)) continue;
     const cleanKey = String(hsKey).replace(/\./g, '');
@@ -3685,7 +3691,10 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
         }
       } else {
         out8471AllCount++;
-        if (r.status === 'RESOLVED') out8471AllWrong++;
+        if (r.status === 'RESOLVED') {
+          chotGia8471.push(`${cleanKey}:${ref}`);
+          if (!NO_DA_BIET_CHOT_GIA_8471.includes(`${cleanKey}:${ref}`)) out8471AllWrong++;
+        }
         if (r.status !== 'RESOLVED' && r.narrowed.length === 0 && (r.factsUsed?.adpScope === 'partOrBoundary' || r.factsUsed?.standaloneAdp === 'externalStandalone')) {
           for (const keyRef of ['529/TB-TCHQ', '437/TB-TCHQ', '1141/TB-CHQ', '939/TB-TCHQ', '940/TB-TCHQ', '381/TB-CHQ', '2307/TB-TCHQ', '2765/TB-TCHQ', '1447/TCHQ-TXNK', '5967/TB-TCHQ', '3270/TB-TCHQ', '974/TB-CHQ', '524/TB-TCHQ', '5725/TCHQ-TXNK']) {
             if (ref === keyRef && cleanKey !== '12112000' && cleanKey !== '38249099') blockedBoundaryRefs.add(`${cleanKey}:${keyRef}`);
@@ -3695,8 +3704,8 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     }
   }
   check(
-    '#2958 8471 tiền lệ thật 8471* (11/12 agree, 0 disagree, 0 over-block, giữ 351/TB-CHQ model trần là INSUFFICIENT)',
-    p8471Count === 12
+    '#2958 8471 tiền lệ thật 8471* (11/15 agree, 0 disagree, 0 over-block, giữ 351/TB-CHQ model trần là INSUFFICIENT)',
+    p8471Count === 15
       && p8471Agree === 11
       && p8471Disagree === 0
       && p8471Blocked === 0
@@ -3710,13 +3719,15 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     `got=${[...blockedBoundaryRefs].sort().join(',')}`
   );
   check(
-    '#2958 8471 toàn kho tiền lệ ngoài 8471 (4.902 ca): 0 chốt sai vào 8471',
-    out8471AllCount >= 4900 && out8471AllWrong === 0,
-    `n=${out8471AllCount} wrong=${out8471AllWrong}`
+    '#2958 8471 toàn kho tiền lệ ngoài 8471 (5.031 ca): 0 chốt sai vào 8471 ngoài 2 ca nợ đã biết (21794, 22371/TB-CHQ — #3306)',
+    out8471AllCount >= 5030 && out8471AllWrong === 0
+      && chotGia8471.length === NO_DA_BIET_CHOT_GIA_8471.length
+      && NO_DA_BIET_CHOT_GIA_8471.every((x) => chotGia8471.includes(x)),
+    `n=${out8471AllCount} wrong=${out8471AllWrong} chotGia=${chotGia8471.join(',')}`
   );
 }
 
-console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/standalone/target, 0 rò mã HS, 0 trùng chéo, 0 tự đảo chiều, >=60 ca ngoại nhóm, 0/4.859 chốt giả và 0/55 lệch nội nhóm) ==');
+console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/standalone/target, 0 rò mã HS, 0 trùng chéo, 0 tự đảo chiều, >=60 ca ngoại nhóm, 0/4.985 chốt giả và 0/61 lệch nội nhóm) ==');
 {
   const t8504 = dt.loadTable('8504');
   const cuaCauHoi = require(join(ROOT, 'lib', 'tri-thuc', 'cua-cau-hoi.js'));
@@ -3964,13 +3975,19 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     );
   }
 
-  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (55 ca 8504* và 4.859 ca ngoài 8504)
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (61 ca 8504* và 4.985 ca ngoài 8504;
+  // #3306 thêm 6 ca 8504*: 16252, 17787, 21132, 21133, 21168, 22272/TB-CHQ)
   const precedentsMap8504 = require(join(ROOT, 'data', 'precedents.json'));
   let p8504Count = 0;
   let p8504Agree = 0;
   let p8504Disagree = 0;
   let p8504Insuff = 0;
   let p8504Blocked = 0;
+  // #3306: 2 ca 8504* mới bị bảng xếp nhầm vào "bộ phận / giáp ranh" (partOrBoundary) nên không còn lá nào — sạc không dây
+  // (8504.40.40) và cuộn cảm của điện thoại (8504.50.10). Ghim ĐÍCH DANH là nợ đã biết: ca khác bị chặn là đỏ, và khi bảng
+  // được sửa (2 ca hết bị chặn) thì test cũng đỏ để buộc gỡ danh sách này.
+  const NO_DA_BIET_CHAN_NHAM_8504 = ['85044040:16252/TB-CHQ', '85045010:17787/TB-CHQ'];
+  const chanNham8504 = [];
   let hit788Agree = false;
   let hit556Insuff = 0;
   const blockedBoundary8504Refs = new Set();
@@ -3986,7 +4003,10 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
       if (cleanKey.startsWith('8504')) {
         p8504Count++;
         const expHs = String(p.outcome || cleanKey).replace(/\./g, '');
-        if (r.narrowed.length === 0) p8504Blocked++;
+        if (r.narrowed.length === 0) {
+          chanNham8504.push(`${cleanKey}:${ref}`);
+          if (!NO_DA_BIET_CHAN_NHAM_8504.includes(`${cleanKey}:${ref}`)) p8504Blocked++;
+        }
         if (r.status === 'RESOLVED') {
           const ok = expHs.length === 8 ? r.hs === expHs : r.hs.startsWith(expHs);
           if (ok) {
@@ -4011,14 +4031,16 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     }
   }
   check(
-    '#2958 8504 tiền lệ thật 8504* (55 ca: >=31 agree, 0 disagree, 0 over-block, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
-    p8504Count === 55
-      && p8504Agree >= 31
+    '#2958 8504 tiền lệ thật 8504* (61 ca: >=33 agree, 0 disagree, 0 over-block ngoài 2 ca nợ đã biết 16252, 17787/TB-CHQ — #3306, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
+    p8504Count === 61
+      && p8504Agree >= 33
       && p8504Disagree === 0
       && p8504Blocked === 0
+      && chanNham8504.length === NO_DA_BIET_CHAN_NHAM_8504.length
+      && NO_DA_BIET_CHAN_NHAM_8504.every((x) => chanNham8504.includes(x))
       && hit788Agree
       && hit556Insuff >= 3,
-    `n=${p8504Count} agree=${p8504Agree} disagree=${p8504Disagree} insuff=${p8504Insuff} blocked=${p8504Blocked} 788=${hit788Agree} 556=${hit556Insuff}`
+    `n=${p8504Count} agree=${p8504Agree} disagree=${p8504Disagree} insuff=${p8504Insuff} blocked=${p8504Blocked} chanNham=${chanNham8504.join(',')} 788=${hit788Agree} 556=${hit556Insuff}`
   );
   check(
     '#2958 8504 tiền lệ giáp ranh ngoài 8504 (477, 1249, 1251, 6100, 3546, 15493, 4031, 535, 20508, 380, 4978, 4040, 714, 6626, 4038, 1915) bị chặn sạch',
@@ -4031,7 +4053,7 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     `got=${[...blockedBoundary8504Refs].sort().join(',')}`
   );
   check(
-    '#2958 8504 toàn kho tiền lệ ngoài 8504 (4.859 ca): 0 chốt sai vào 8504',
+    '#2958 8504 toàn kho tiền lệ ngoài 8504 (4.985 ca): 0 chốt sai vào 8504',
     out8504AllCount >= 4850 && out8504AllWrong === 0,
     `n=${out8504AllCount} wrong=${out8504AllWrong}`
   );

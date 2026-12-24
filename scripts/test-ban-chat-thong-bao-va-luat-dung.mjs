@@ -203,4 +203,38 @@ kiem('thay thế: báo rõ thông báo đang khớp mã đi theo luật đã b�
 kiem('thay thế: thông báo không có trong bảng thì thayBoi null (không thấy, không phải đã kiểm còn hiệu lực)', bat.theoDoMoi.danhSach[0].thayBoi === null && giong(bat.theoDoMoi.khopDaBiThay, []));
 datCo(null);
 
+// ---------- 9. Đường đi bậc không dùng thông báo đã bị thay thế làm căn cứ (cùng luật với lib/data.js) ----------
+const thayThe = require("../lib/tien-le-thay-the.js");
+const khoGoc = docJson("data/precedents.json");
+const CO_LOC = "HS_LOC_TB_THAY_THE";
+const napLai = (tat) => { if (tat) process.env[CO_LOC] = "false"; else delete process.env[CO_LOC]; TL.datBoLocKhoTienLe(null); return TL.napKhoTienLe(); };
+let soBiThayTrongKho = 0;
+for (const [k, ds] of Object.entries(khoGoc)) for (const it of (Array.isArray(ds) ? ds : [])) if (it && thayThe.thayTheCua(it, thayThe.danhSach(), k)) soBiThayTrongKho += 1;
+const khoDayDu = napLai(true).length;
+const khoDaLoc = napLai(false);
+kiem("lọc thay thế: kho gốc có thông báo đã bị thay thế để lọc", soBiThayTrongKho > 0, `${soBiThayTrongKho}`);
+kiem("lọc thay thế: mặc định kho đối chiếu bỏ đúng số thông báo đã bị thay thế", khoDayDu - khoDaLoc.length === soBiThayTrongKho, `${khoDayDu} - ${khoDaLoc.length} so với ${soBiThayTrongKho}`);
+const capThay = thayThe.danhSach().find((m) => m.cu && m.cu.ma && m.moi && m.moi.ma && m.cu.ma !== m.moi.ma
+  && (khoGoc[m.moi.ma] || []).some((it) => it.tbTchqNumber === m.moi.soHieu && it.productName && it.productName.length >= 12));
+kiem("lọc thay thế: bảng có ít nhất một cặp thay thế đổi mã, bản mới nằm trong kho", Boolean(capThay));
+if (capThay) {
+  const banMoi = khoGoc[capThay.moi.ma].find((it) => it.tbTchqNumber === capThay.moi.soHieu && it.productName && it.productName.length >= 12);
+  const coBanCu = (kq) => [...(kq.tienLeKhac || []), ...(kq.tienLeKhop || [])].some((t) => t.soTb === capThay.cu.soHieu);
+  napLai(false);
+  const macDinh = TL.traDoiChieuTienLeCuoi(capThay.moi.ma, { tenHang: banMoi.productName });
+  kiem(`lọc thay thế: hàng của ${capThay.moi.soHieu} với mã mới không còn bị ${capThay.cu.soHieu} (đã bị thay thế) kéo vào danh sách`, macDinh.daDoiChieu === true && !coBanCu(macDinh));
+  const theoMaCu = TL.traDoiChieuTienLeCuoi(capThay.cu.ma, { tenHang: banMoi.productName });
+  kiem("lọc thay thế: ai còn khai mã cũ cho hàng đó vẫn bị báo lệch và cần người soát, vì bản thay thế còn hiệu lực",
+    theoMaCu.khop === false && theoMaCu.reviewNeeded === true && theoMaCu.tienLeKhac.some((t) => t.soTb === capThay.moi.soHieu));
+  napLai(true);
+  const tatLoc = TL.traDoiChieuTienLeCuoi(capThay.moi.ma, { tenHang: banMoi.productName });
+  kiem("lọc thay thế: đặt HS_LOC_TB_THAY_THE=false thì trở lại như trước, bản cũ xuất hiện lại", coBanCu(tatLoc));
+}
+napLai(false);
+TL.datBoLocKhoTienLe(({ soTb }) => soTb !== (capThay ? capThay.moi.soHieu : ""));
+kiem("lọc thay thế: bộ lọc của thước đo vẫn chạy cùng lúc với bộ lọc thay thế", capThay ? !TL.napKhoTienLe().some((x) => x.soTb === capThay.moi.soHieu || (x.soTb === capThay.cu.soHieu && x.ngay === capThay.cu.ngay)) : false);
+TL.datBoLocKhoTienLe(null);
+const coLoc = docJson("data/luat/bang-co.json").co.find((c) => c.ten === CO_LOC);
+kiem("lọc thay thế: dùng lại công tắc sẵn có HS_LOC_TB_THAY_THE, không thêm công tắc mới", Boolean(coLoc) && docJson("data/luat/bang-co.json").co.length === 114);
+
 xong();

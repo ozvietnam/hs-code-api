@@ -91,7 +91,7 @@ Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu
 Bất biến mà cổng máy kiểm trên cả 1.269 thẻ:
 
 1. Số điều kiện bằng tổng theo trục cộng ngoài thước cộng chưa xếp.
-2. Mọi nét mang đúng một trong ba trạng thái, không bỏ trống. Nét `KHONG_DUNG` phải có tên người soát và ngày; số nét `KHONG_DUNG` không vượt số lời xác nhận trong tệp ghi đè tay.
+2. Mọi nét mang đúng một trong ba trạng thái, không bỏ trống. Lời xác nhận có tên người soát trông như tên máy, mô hình hay trợ lý tự động thì không được nhận (nét giữ `CHUA_THAY`); phiếu để người soát ký do `scripts/ban-chat/phieu-xac-nhan-net.mjs` soạn, đặt ở `docs/giao-viec/so-tay/xac-nhan-net/`. Nét `KHONG_DUNG` phải có tên người soát và ngày; số nét `KHONG_DUNG` không vượt số lời xác nhận trong tệp ghi đè tay.
 3. Ô `chungTu` luôn là `CHUA_KIEM` với danh sách rỗng cho tới khi có nguồn dẫn. Máy không tự nghĩ ra chứng từ.
 4. Phần tiền lệ chỉ đếm thông báo và chia theo mốc 01/12/2022; không tóm tắt nội dung thông báo.
 

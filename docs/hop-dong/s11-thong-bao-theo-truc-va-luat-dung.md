@@ -92,7 +92,7 @@ phanLoaiThongBaoLech({ ngay, trucDung, moTaKhach, moTaThongBao, chuong, biThayTh
 
 Theo nét (mẫu số là số thông báo thuộc nhóm có dùng nét đó): chất liệu 113 trên 133; dạng tồn tại và kích thước 122 trên 162; công dụng 124 trên 162; cách làm việc 10 trên 29; quy trình sản xuất 36 trên 65.
 
-Đọc số: 85 trên 162 thông báo có đủ chữ để một người (hoặc hai phiếu đọc) gán điều kiện của sổ tay. Không thông báo nào cho ra giá trị tất định trên **mọi** trục nhóm dùng: phép so cụm cố định không thay được việc đọc hiểu. **Số thông báo khớp hay lệch sổ tay: chưa đo.**
+Đọc số: 85 trên 162 thông báo có đủ chữ để một người (hoặc hai phiếu đọc) gán điều kiện của sổ tay. Không thông báo nào cho ra giá trị tất định trên **mọi** trục nhóm dùng: phép so cụm cố định không thay được việc đọc hiểu. **Số thông báo khớp hay lệch sổ tay:** đo ở phần G.
 
 **B. Luật dừng chạy trên kho tiền lệ thật** (826 mục ban hành từ mốc, mã 8 số; lấy mô tả từng mục làm hàng của khách với mã của chính nó).
 
@@ -122,19 +122,58 @@ Theo nét (mẫu số là số thông báo thuộc nhóm có dùng nét đó): c
 
 Tắt công tắc: trùng từng byte. Bật từng chế độ chỉ đổi đúng phần của chế độ đó. Bật công tắc: số ca lệch mã không đổi (83), tức không ca nào được bớt cần người soát.
 
+**E. Bộ đi bậc bỏ thông báo đã bị thay thế** (đơn vị hoàn tất, cùng phép đo với phần D: 4.837 mô tả của kho tiền lệ).
+
+| Bộ lọc thông báo đã bị thay thế | Mục trong kho đối chiếu | Ca có thông báo lệch mã | 16 ký tự đầu mã băm đối chiếu tiền lệ |
+|---|---|---|---|
+| Tắt (`HS_LOC_TB_THAY_THE=false`) | 4.914 | 83 | `17e9f563c2cbd1ec` (trùng mốc của phần D) |
+| Bật (mặc định mới) | 4.893 | 76 | `4d96eea713ab1d03` |
+
+Bộ lọc bỏ 21 mục của các thông báo đã bị Hải quan sửa đổi, thay thế; 49 mô tả đổi đầu ra, 7 ca thôi bị gắn lệch mã vì bên lệch là bản đã bị thay thế (ví dụ `2090/TB-TCHQ` không còn bị `3682/TB-TCHQ` kéo lệch). Các dòng "Nhánh này" của phần D đo trước thay đổi này; số của phần D ứng với bộ lọc tắt.
+
+**F. Chạy lại ngoại tuyến trên 5.727 tờ khai thật** (`data/oz-gold-final.jsonl`, `node scripts/ban-chat/chay-lai-to-khai.mjs`, 0 LLM). Đây **không phải** chạy bóng trên lưu lượng thật: nó chỉ đo hai phép tất định (đối chiếu tiền lệ, cổng Bước 0) trên mô tả và mã của tờ khai đã thông quan.
+
+| Cấu hình | Có thông báo trùng mô tả, cùng mã | Trùng mô tả, khác mã | Cần người soát | Ca đổi đầu ra đối chiếu so với dòng trên | Ca đổi đầu ra cổng Bước 0 so với dòng trên |
+|---|---|---|---|---|---|
+| Công tắc tắt, không lọc thông báo đã bị thay thế | 2.297 | 0 | 0 | (mốc) | (mốc) |
+| Công tắc tắt, có lọc (mặc định mới) | 2.297 | 0 | 0 | 0 | 0 |
+| `HS_THE_BAN_CHAT=on` | 2.297 | 0 | 0 | 0 | 5.727 |
+
+Đọc số: bộ lọc không đổi đầu ra của tờ khai nào. Bật công tắc: không tờ khai nào lên mức bắt soát hay nhận cảnh báo; cả 5.727 tờ khai có thêm trường nét thứ năm, 647 tờ khai có chữ về quy trình sản xuất hoặc mức độ chế biến, không tờ khai nào bị nét này chặn ở Bước 0.
+
+**G. Hai phiếu đọc 90 thông báo nửa đúc còn hiệu lực của 5 nhóm thử** (hai mô hình khác hãng chạy tại máy chủ nhà, không tốn phí; phép so tất định). Chi tiết, việc cho người soát và giới hạn: [`hai-phieu-luot-1/`](../giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/README.md).
+
+| Dò sổ tay (396 điều kiện) | Số |
+|---|---|
+| Điều kiện thoả / trái / thông báo không nêu / hai phiếu lệch | 242 / 1 / 55 / 98 |
+| Thông báo nói ngược sổ tay, cả hai phiếu cùng thấy | 1 (`20104/TB-CHQ`, nhóm 3824) |
+| Thông báo có một phiếu thấy ngược (người đọc trước) | 21 |
+| Thông báo khớp đủ / khớp một phần / không nêu / còn lệch phiếu | 37 / 10 / 1 / 20 |
+
+| Dò bảng anh em, cổng 10 DÒ (50 thông báo của `3004, 3926, 8517`) | Số |
+|---|---|
+| Tới đúng mã thông báo kết luận (thành ca thử, [`vi-du/3926.jsonl`](../giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/vi-du/3926.jsonl)) | 8 |
+| Bảng dừng lại hỏi thêm | 39 |
+| Bảng đẩy hàng ra ngoài nhóm (bộ phận của nhóm 8517, mã `85177921`) | 3 |
+| Bảng đi tới mã khác | 0 |
+
 ## 6. Giới hạn đã biết
 
 - Phép so "cùng mặt hàng" chỉ nhận cụm tiếng Việt có dấu. Khách khai không dấu, tiếng Anh hoặc tiếng Trung thì ra `CHUA_XAC_DINH`, tức mức cảnh báo.
 - Hiện 1.259 trên 1.269 thẻ còn ít nhất một nét `CHUA_THAY` và chưa có lời xác nhận nào của người soát, nên trên thực tế mức bắt soát chỉ bật khi hai mô tả **trùng nguyên văn**. Đo lại trên kho thật sau khi siết: vẫn 11 mục có thông báo trùng mô tả khác mã, 4 mục lên mức bắt soát (cả 4 đều do trùng nguyên văn), 7 mục cảnh báo; mã băm đầu ra khi bật công tắc không đổi so với trước khi siết. Muốn luật bắt được nhiều hơn phải có người soát xác nhận thẻ từng nhóm và có giá trị trên trục của từng thông báo (việc ở mục 7).
 - Bộ trích con số sẵn có bỏ qua con số đi sau dấu so sánh (lớn hơn, nhỏ hơn), nên hàm lượng dạng khoảng thường không đọc ra.
 - Kho tiền lệ có mục trùng số hiệu với mô tả hơi khác nhau; danh sách lệch có thể nêu một số hiệu hai lần.
-- **Phát hiện ngoài phạm vi:** phép đối chiếu tiền lệ của bộ đi bậc đọc thẳng `data/precedents.json`, chưa qua bộ lọc thông báo đã bị thay thế (`locHieuLuc` của `lib/tien-le-thay-the.js`) như `lib/data.js`. Khi tắt công tắc, thông báo đã bị thay thế vẫn được tính là tiền lệ khớp hoặc lệch. Đơn vị này không sửa hành vi đó; khi bật công tắc nó chỉ gắn nhãn.
+- **Đã sửa ở đơn vị hoàn tất (mục 5, phần E):** phép đối chiếu tiền lệ của bộ đi bậc trước đây đọc thẳng `data/precedents.json`, không qua bảng thông báo đã bị thay thế. Nay nó bỏ thông báo đã bị thay thế bằng chính bảng `data/tien-le-thay-the.json` mà `lib/data.js` dùng, mặc định bật, tắt khẩn cấp bằng `HS_LOC_TB_THAY_THE=false`.
+- Hai phiếu đọc chỉ nhận điều cả hai phiếu cùng trích nguyên văn. Câu hỏi phủ định mà thông báo không nói thẳng (hàng không chứa chất nào đó) vì vậy thường không được nhận, và bảng anh em dừng lại hỏi. Hai nhóm thử `2106, 3824` chưa có bảng anh em nên chưa dò được cổng 10.
 - Bảng đấu nối (`data/luat/dau-noi.json`): hai đường `/api/classify` và `/api/suggest` đã khai cờ `HS_THE_BAN_CHAT` ở kho sổ tay nhóm và ghi chú ở kho tiền lệ. `data/ban-chat/` chưa là một kho riêng trong bảng đó; nó được khai lớp `BO_TRO` ở `data/lop-kho.json`.
 
 ## 7. Việc tiếp theo (ngoài phạm vi đơn vị này)
 
-1. Gán điều kiện của sổ tay theo chữ thông báo cho 92 thông báo nửa đúc của 5 nhóm thử, bằng công cụ hai phiếu sẵn có (`scripts/ho-so-ma/so-phieu-dieu-kien.mjs`), mô hình miễn phí, chỉ gửi chữ thông báo công khai. Ca khớp thành ca thử của cổng 10 DÒ; ca lệch vào `docs/giao-viec/so-tay/tien-le-lech/`. Thông báo nửa thử chỉ để đo.
-2. Cho bộ đi bậc lọc thông báo đã bị thay thế bằng `locHieuLuc` (đổi hành vi đường khách: cần PR riêng và người duyệt độc lập).
-3. Chạy bóng từng chế độ của `HS_THE_BAN_CHAT` trên lưu lượng thật trước khi đề nghị bật.
-4. Khi thẻ bản chất được dùng để hỏi khách: khai `data/ban-chat/` thành một kho riêng trong bảng đấu nối.
-5. Người soát đọc thẻ từng nhóm và ghi lời xác nhận nét nào nhóm không dùng vào `data/ban-chat/ghi-de-tay.json` (khoá `xacNhanKhongDung`, kèm tên và ngày), bắt đầu từ 5 nhóm thử. Chỉ khi thẻ đầy đủ thì phép so trục mới được kết luận cùng mặt hàng.
+Bốn việc máy làm được đã xong ở đơn vị hoàn tất (mục 5, phần E đến G): gán điều kiện bằng hai phiếu, lọc thông báo đã bị thay thế ở bộ đi bậc, chạy lại ngoại tuyến trên tờ khai thật, soạn phiếu xác nhận nét. Còn lại là việc của người:
+
+1. Người soát bảng: thêm vế cho bộ phận ở bảng anh em cấp nhóm `8517` và ở điều kiện vào nhóm của sổ tay 8517 (3 thông báo `85177921` bị bảng đẩy ra ngoài nhóm), sau khi đối chiếu Chú giải 2 Phần XVI.
+2. Người soát sổ tay: đọc `20104/TB-CHQ` (nhóm 3824) và 21 thông báo có một phiếu thấy ngược sổ tay; viết lại câu chữ các điều kiện bậc 4 số mà hai phiếu hay đọc lệch (`2106#4.2`, `2106#4.3`).
+3. Người soát ký [phiếu xác nhận nét](../giao-viec/so-tay/xac-nhan-net/) của 5 nhóm thử rồi ghi vào `data/ban-chat/ghi-de-tay.json` (khoá `xacNhanKhongDung`, kèm tên và ngày). Lời xác nhận mang tên máy bị từ chối. Chỉ khi thẻ đầy đủ thì phép so trục mới được kết luận cùng mặt hàng.
+4. Người giữ lộ trình: chạy bóng từng chế độ của `HS_THE_BAN_CHAT` trên lưu lượng thật trước khi đề nghị bật. Phép chạy lại ngoại tuyến ở phần F không thay được việc này.
+5. Khi thẻ bản chất được dùng để hỏi khách: khai `data/ban-chat/` thành một kho riêng trong bảng đấu nối.
+6. Sau khi người soát đã xem 5 nhóm thử: mở rộng hai phiếu sang nhóm khác, và đọc 70 thông báo nửa thử để đo sổ tay và bảng đã sửa.
