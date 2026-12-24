@@ -1400,7 +1400,7 @@
       ],
       "doiQuyetDinhLLM": false,
       "chu": "mac-agy",
-      "mucDich": "Chặng Đ1 (OZV-2779): chạy bóng Phễu 7 kênh + Bộ đi bậc H4 trên POST /api/classify. Khi đặt shadow, hàng chạy nền gọi tất định timTriThucKemCongVaPheu và diBacPhanLoai (0 lượt LLM mới, không chặn đường trả lời, khách nhận nguyên phản hồi cũ) rồi ghi một dòng số đo ẩn danh vào bong-pheu-7-kenh.jsonl. Xem tổng hợp tại GET /api/admin/bong-pheu-7-kenh.",
+      "mucDich": "Chặng Đ1 (OZV-2779): chạy bóng Phễu 7 kênh + Bộ đi bậc H4 trên POST /api/classify. Khi đặt shadow, hàng chạy nền gọi tất định timTriThucKemCongVaPheu và diBacPhanLoai (0 lượt LLM mới, không chặn đường trả lời, khách nhận nguyên phản hồi cũ) rồi ghi một dòng số đo ẩn danh vào bong-pheu-7-kenh.jsonl. Mỗi dòng kèm 5 ô số đo bản chất hàng hoá (ADR-0023): câu khách có nét thứ năm không, và nếu bật luật dừng theo độ mới của thông báo thì bao nhiêu lượt sẽ dừng chờ soát. Xem tổng hợp tại GET /api/admin/bong-pheu-7-kenh (mục banChat).",
       "chungCu": {
         "tep": "lib/tri-thuc/bong-pheu-h4.js",
         "doan": "process.env.HS_BONG_PHEU_7_KENH || 'off').trim().toLowerCase()"
