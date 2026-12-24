@@ -205,7 +205,7 @@ console.log('\n== 8708: thân vỏ (8708.29) vs bộ phận bắt vào khung g�
   // Chế độ tư vấn kiểm bằng bản sao CHƯA duyệt của quyết định (bảng thật đã verified → đi đường override).
   const decUnverified = { ...dt.resolveHeading('8708', { text: zh, parsed: parseCommodityQuery(zh) }), tableVerified: false };
   const adv = dt.advisoryFromDecision(decUnverified, '87082995', taxData);
-  check('advisoryFromDecision (bảng chưa duyệt): AI chọn 87082995 → tư vấn 87089962, agrees=false, nêu giả định vehicleClass', adv?.hs === '87089962' && adv.agrees === false && adv.assumedFacts.join() === 'vehicleClass' && /chưa CEO duyệt/.test(adv.noteVi), JSON.stringify(adv));
+  check('advisoryFromDecision (bảng chưa duyệt): AI chọn 87082995 → tư vấn 87089962, agrees=false, nêu giả định vehicleClass', adv?.hs === '87089962' && adv.agrees === false && adv.assumedFacts.join() === 'vehicleClass' && /chưa duyệt/.test(adv.noteVi), JSON.stringify(adv));
   check('tư vấn không được đội lốt RULE_TABLE', adv?.tableVerified === false && adv.basis === 'HEURISTIC');
   check('AI chọn đúng mã bảng → agrees=true', dt.advisoryFromDecision(decUnverified, '87089962', taxData)?.agrees === true);
   check('bảng 8708 đã duyệt → adviseHeading null (đi đường override)', dt.adviseHeading('87082995', { text: zh, parsed: parseCommodityQuery(zh) }, { taxData }) === null);

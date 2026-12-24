@@ -63,6 +63,7 @@ let geminiCalls = 0;
 for (const k of Object.keys(gemini)) {
   if (typeof gemini[k] === 'function' && k !== 'parseGeminiJson') gemini[k] = async () => { geminiCalls += 1; throw new Error('test: gemini bị gọi'); };
 }
+const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const cls = require('../lib/classify.js');
 const classifyOrig = cls.classify;
 const classifyCalls = [];
@@ -243,7 +244,7 @@ check('kiemMa: K2 dẫn nguyên văn tên anh em (từ gói căn cứ H1)', lk &
 const outFor = (t) => classifyOutputs.find((o) => o.tenHang === t)?.r;
 const c1 = outFor('Bộ nghịch lưu năng lượng mặt trời hòa lưới 5kW');
 check('kiemMa: girRulesApplied của dòng = NGUYÊN VĂN classify', c1 && JSON.stringify(k7r?.dong?.[0]?.girRulesApplied) === JSON.stringify(c1.girRulesApplied), { got: k7r?.dong?.[0]?.girRulesApplied });
-check('kiemMa: canCuPhapLy của dòng = NGUYÊN VĂN classify', c1 && JSON.stringify(k7r?.dong?.[0]?.canCuPhapLy) === JSON.stringify(c1.canCuPhapLy));
+check('kiemMa: canCuPhapLy của dòng = NGUYÊN VĂN classify gửi khách', c1 && JSON.stringify(k7r?.dong?.[0]?.canCuPhapLy) === JSON.stringify(boNoiBo(c1.canCuPhapLy)));
 const k2b = items(k7r, 2, 'K2');
 check('kiemMa: mã máy chọn khác mã khai → K2 CANH_BAO LLM_ASSERTED, không LOI', k2b.some((m) => m.trangThai === 'CANH_BAO' && m.basis === 'LLM_ASSERTED' && /^KHAC_/.test(m.ma)) && !k2b.some((m) => m.trangThai === 'LOI'), k2b);
 check('kiemMa: khoá dịch vụ có usage (mảng)', Array.isArray(k7r?.usage), k7r?.usage);

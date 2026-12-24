@@ -100,7 +100,7 @@ check('opts.decisionTables=false → giữ mã AI, không decisionAdvisory', g4.
     const a1 = await classify(GUARD, {});
     check('[chưa duyệt] AI ra 8708.29.95 → KHÔNG ghi đè (mã đầu giữ 87082995)', a1.results?.[0]?.hs === '87082995' && !a1.results[0].resolverOverride, JSON.stringify(a1.results?.map((r) => r.hs)));
     check('[chưa duyệt] có decisionAdvisory → 87089962, tableVerified=false, agrees=false', a1.decisionAdvisory?.hs === '87089962' && a1.decisionAdvisory.tableVerified === false && a1.decisionAdvisory.agrees === false, JSON.stringify(a1.decisionAdvisory));
-    check('[chưa duyệt] cảnh báo decision-table-advisory nêu rõ "chưa duyệt — chỉ tư vấn"', (a1.antiPatternWarnings || []).some((w) => w.id === 'decision-table-advisory' && /chưa CEO duyệt/.test(w.description)), JSON.stringify(a1.antiPatternWarnings));
+    check('[chưa duyệt] cảnh báo decision-table-advisory nêu rõ "chưa duyệt — chỉ tư vấn"', (a1.antiPatternWarnings || []).some((w) => w.id === 'decision-table-advisory' && /chưa duyệt — chỉ tư vấn/.test(w.description)), JSON.stringify(a1.antiPatternWarnings));
     check('[chưa duyệt] mã bảng có mặt trong results (source decision-table-advisory)', a1.results.some((r, i) => i > 0 && r.hs === '87089962' && r.source === 'decision-table-advisory'));
     // ADR-0017: bảng chưa duyệt chỉ tư vấn — không bật review, chữ tư vấn ở decisionAdvisory.noteVi + antiPatternWarnings.
     check('[chưa duyệt] KHÔNG bật review vì bảng; noteVi nằm ở decisionAdvisory', !a1.review?.needed && !(a1.review?.reasons || []).some((x) => /Bảng quyết định/.test(x)) && /chưa duyệt — chỉ tư vấn/.test(a1.decisionAdvisory?.noteVi || ''), JSON.stringify(a1.review));

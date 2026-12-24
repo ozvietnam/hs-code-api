@@ -52,7 +52,7 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
   const r = await get({ hs: '5401' });
   const phan = tang(r._j?.chain, 'SECTION');
   check('5401: PHẦN là Phần XI có chú giải thật từ phan.jsonl', phan && phan.code === 'XI' && (phan.noteVi || '').length > 5000, phan && { code: phan.code, len: phan.noteVi?.length });
-  check('5401: ca ngược không còn muonChuongCungPhan (Phần không mượn chương khác)', Boolean(phan && !('muonChuongCungPhan' in phan) && /phan\.jsonl/.test(phan.sourceDocument || '')), phan);
+  check('5401: ca ngược không còn muonChuongCungPhan (Phần không mượn chương khác)', Boolean(phan && !('muonChuongCungPhan' in phan) && /HS 2022/.test(phan.sourceDocument || '')), phan);
 }
 
 // ---- 2501: Phần V không có chú giải trong biểu gốc — nói thẳng ----

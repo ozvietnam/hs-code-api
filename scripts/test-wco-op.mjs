@@ -246,7 +246,7 @@ assert('dịch: số nghìn 1,000 = 1.000', numericParity('1,000 kg', '1.000 kg'
   wcoV.reset();
   const v1 = wcoV.view(wcoV.get('852852/1'));
   assert('view: nguyên văn OCR + bản dịch + nguồn + độ tin cậy + cờ chưa soát ảnh', v1.nguyenVanEn.includes('TFT LCD') && v1.banDichVi.includes('Màn hình') && v1.nguon.includes('8528.52/1') && v1.nguon.includes('2011') && v1.doTinCay === 'CHAC' && v1.daSoatAnh === false && v1.maNguon === 'wco-op.852852.1');
-  assert('view: luôn kèm tuyên bố bản quyền và cảnh báo OCR/bản dịch không chính thức', /Oz tuyên bố đã trả phí bản quyền/.test(v1.banQuyen) && /KHÔNG thuộc giấy phép CC BY-SA/.test(v1.banQuyen) && /OCR/.test(v1.luuY) && /KHÔNG chính thức/.test(v1.luuY));
+  assert('view: luôn kèm tuyên bố bản quyền và cảnh báo chữ nhận dạng, bản dịch không chính thức', /Oz tuyên bố đã trả phí bản quyền/.test(v1.banQuyen) && /KHÔNG thuộc giấy phép CC BY-SA/.test(v1.banQuyen) && /chữ nhận dạng từ bản in/.test(v1.luuY) && /KHÔNG chính thức/.test(v1.luuY));
   assert('view: ý kiến chưa qua cổng (headingSuspect) → null, byHs cũng không trả', wcoV.view(wcoV.get('852852/2')) === null && wcoV.byHs('852852').length === 1);
   assert('view: thiếu bản dịch → banDichVi null (không bịa)', (() => { const o = { ...wcoV.get('852852/1'), line: 999 }; return wcoV.view(o).banDichVi === null; })());
   process.env.HS_WCO_OP_FILE = prevOp ?? ''; if (prevOp === undefined) delete process.env.HS_WCO_OP_FILE;
