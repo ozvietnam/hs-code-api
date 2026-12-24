@@ -129,7 +129,9 @@ for (const ca of mau.the) {
     kiem(`Chặng 3: thẻ ${ca.nhom} — không bắt nhầm "${cacCum.join('", "')}" vào nét ${net}`, cacCum.every((c) => !thay.includes(c)), `thấy: ${thay.join(', ')}`);
   }
   for (const net of ca.netChuaThay || []) {
-    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} ghi máy chưa thấy, không ghi là không dùng`, the.net[net].trangThai === 'CHUA_THAY' && the.netChuaThay.includes(net));
+    // Máy không thấy nét này. Chỉ lời người soát đã ký trong kho mới được đổi nó thành KHONG_DUNG.
+    const daKy = Boolean((xacNhanKhongDung()[ca.nhom] || {})[net]);
+    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} máy chưa thấy, chỉ ghi không dùng khi người soát đã ký`, the.net[net].trangThai === (daKy ? 'KHONG_DUNG' : 'CHUA_THAY') && the.netChuaThay.includes(net) === !daKy);
   }
   // Ca ngược của người soát: chữ luật có nét này, máy không nhận ra. Thẻ được phép ghi CO hoặc CHUA_THAY, cấm ghi KHONG_DUNG.
   for (const net of ca.netKhongDuocGhiKhongDung || []) {

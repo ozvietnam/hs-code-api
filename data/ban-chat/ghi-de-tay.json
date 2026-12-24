@@ -4,7 +4,36 @@
  "nguonLoai": "CLAUDE_DUYET",
  "ghiChu": "Tên dữ kiện do người hoặc Claude xếp tay sau khi đọc, thắng bộ luật đề xuất của lib/ban-chat/luat-xep-truc.js. Sửa tệp này rồi chạy node scripts/ban-chat/dung-anh-xa.mjs --ghi.",
  "ghiChuXacNhanKhongDung": "Chỉ NGƯỜI soát được ghi vào xacNhanKhongDung, máy và AI không ghi. Dạng: mã nhóm 4 số, rồi id của nét (chatLieu, dang, congDung, lamViec, cheBien), rồi nguoiSoat (tên người soát) và ngay (năm-tháng-ngày). Thiếu tên hoặc ngày thì lời xác nhận không có giá trị và thẻ vẫn ghi máy chưa thấy.",
- "xacNhanKhongDung": {},
+ "xacNhanKhongDung": {
+  "2106": {
+   "lamViec": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  },
+  "3824": {
+   "lamViec": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  },
+  "3926": {
+   "cheBien": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  },
+  "8517": {
+   "chatLieu": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   },
+   "cheBien": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  }
+ },
  "ghiDe": {
   "aoBarongTagalog": "ten.loaiHang",
   "banKinhGiaCongTien": "lamViec.thongSoVanHanh",

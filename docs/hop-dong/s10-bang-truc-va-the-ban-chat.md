@@ -101,11 +101,11 @@ Số đo toàn kho:
 
 | Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm |
 |---|---|---|---|---|---|---|
-| 1. Chất liệu | 548 | 721 | 0 | 383 | 337 | 165 |
+| 1. Chất liệu | 548 | 720 | 1 | 383 | 337 | 165 |
 | 2. Dạng tồn tại và kích thước | 613 | 656 | 0 | 425 | 359 | 188 |
 | 3. Công dụng | 533 | 736 | 0 | 415 | 238 | 118 |
-| 4. Cách làm việc | 160 | 1.109 | 0 | 125 | 62 | 35 |
-| 5. Quy trình sản xuất, mức độ chế biến | 515 | 754 | 0 | 290 | 416 | 225 |
+| 4. Cách làm việc | 160 | 1.107 | 2 | 125 | 62 | 35 |
+| 5. Quy trình sản xuất, mức độ chế biến | 515 | 752 | 2 | 290 | 416 | 225 |
 
 Phát hiện đáng làm tiếp: ở 225 nhóm, tên nhóm nêu nét thứ năm nhưng sổ tay chưa có điều kiện nào trên nét đó. Danh sách: `node scripts/ban-chat/bao-cao.mjs --thieu`. Có 166 nhóm máy chưa thấy dùng nét nào (sổ tay chỉ hỏi tên loại hàng). Bộ cụm nhận nét trong tên nhóm còn sót (ví dụ "pha màu", "cưa hoặc xẻ"); mở rộng bộ cụm là việc làm dần, ba trạng thái là chỗ giữ cho thẻ không nói sai khi cụm còn sót.
 
