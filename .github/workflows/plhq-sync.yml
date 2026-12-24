@@ -3,8 +3,10 @@ name: plhq-sync
 # Cầu nối oz-wiki-plhq → hs-code-api: mỗi ngày (và ngay khi kho cộng đồng báo qua repository_dispatch)
 # tải dist/registry.json, đo lại song kiếm, chạy toàn bộ test, rồi:
 #   mở/cập nhật PR "auto/plhq-sync" (main được bảo vệ, bắt buộc qua PR), rồi
-#   - thay đổi nhỏ  → bot tự gộp PR (dữ liệu chỉ đọc, đã qua cửa duyệt PR của kho cộng đồng + npm test ở đây)
+#   - thay đổi nhỏ  → bot thử gộp; commit vừa đẩy chưa có cổng nào báo nên main luôn chặn, PR chờ người soát và gộp
 #   - thay đổi lớn  → PR chờ người duyệt (bớt văn bản, hoặc > 10 văn bản đổi tình trạng)
+# rồi kích các cổng bắt buộc cho PR (commit do bot đẩy không tự kích CI), và cuối cùng báo động nếu cầu tắc quá 24 giờ:
+# một thẻ duy nhất, xem scripts/bao-dong-cau-plhq.mjs (#3311).
 # Cần bật: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
 # Không đổi gì → không commit. Hạn đối chiếu plhqRegistry trong data-freshness.json được làm mới mỗi tuần.
 on:
@@ -17,6 +19,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # kích workflow các cổng bắt buộc
+  issues: write  # thẻ báo động
 
 concurrency:
   group: plhq-sync
@@ -42,10 +46,15 @@ jobs:
         run: node scripts/bench-plhq.mjs --json > "$RUNNER_TEMP/bench.md"
       - name: Toàn bộ test
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.touched == 'true'
-        run: npm ci --no-audit --no-fund && npm test   # devDependency xlsx cho test biểu thuế
+        run: |
+          # pipefail: test đỏ thì bước này ĐỎ, không bị tee nuốt; log để bước báo động trích dòng FAIL.
+          set -o pipefail
+          npm ci --no-audit --no-fund   # devDependency xlsx cho test biểu thuế
+          npm test 2>&1 | tee "$RUNNER_TEMP/npm-test.log"
         env:
           ONNXRUNTIME_NODE_INSTALL: skip   # không tải gói CUDA từ nuget (timeout thất thường) — xem test-all.yml
       - name: Commit / mở PR
+        id: pr
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.touched == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -71,7 +80,31 @@ jobs:
           fi
           # Thay đổi nhỏ: test đã xanh ở bước trên → thử gộp luôn. Ruleset đòi người duyệt / check thì PR chờ người duyệt.
           if [ "$LARGE" != "true" ]; then
-            gh pr merge "$NUM" --squash --delete-branch || echo "::notice::PR #$NUM chờ người duyệt (ruleset của main chưa cho bot tự gộp)."
+            # Khớp đúng commit vừa đẩy: GitHub cập nhật đầu PR chậm vài giây, không được gộp nhầm bản cũ đã xanh mà chưa ai soát.
+            if gh pr merge "$NUM" --squash --delete-branch --match-head-commit "$(git rev-parse HEAD)"; then NUM=''; else echo "::notice::PR #$NUM chờ người duyệt (ruleset của main chưa cho bot tự gộp)."; fi
           else
             echo "::notice::Thay đổi lớn — PR #$NUM chờ người duyệt."
           fi
+          echo "so_pr=$NUM" >> "$GITHUB_OUTPUT"
+      # Commit đẩy bằng GITHUB_TOKEN không tự chạy CI; workflow_dispatch là ngoại lệ được chạy. Ba workflow này tự ghi kết quả
+      # thành commit status `test`, `bench`, `pham-vi`. Cổng `qt-duyet` và `lan-duyet` tự quét mọi PR mở mỗi 30 phút.
+      - name: Kích cổng bắt buộc cho PR đồng bộ
+        if: steps.pr.outputs.so_pr != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SO_PR: ${{ steps.pr.outputs.so_pr }}
+        run: |
+          HONG=0
+          gh workflow run test-all.yml --ref auto/plhq-sync || HONG=1
+          gh workflow run accuracy-regression.yml --ref auto/plhq-sync || HONG=1
+          gh workflow run pham-vi-the.yml --ref auto/plhq-sync -f so_pr="$SO_PR" || HONG=1
+          if [ "$HONG" != 0 ]; then echo "::error::Không kích đủ cổng bắt buộc cho PR #$SO_PR"; exit 1; fi
+      # Bước cuối. continue-on-error: báo động hỏng không được đổi kết quả của job; job đỏ ở bước trên vẫn đỏ.
+      - name: Báo động khi cầu tắc
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KET_QUA_JOB: ${{ job.status }}
+        run: node scripts/bao-dong-cau-plhq.mjs --log="$RUNNER_TEMP/npm-test.log"
