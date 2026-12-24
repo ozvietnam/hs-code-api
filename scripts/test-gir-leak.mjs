@@ -27,7 +27,7 @@ const ALLOW = new Set([
   'lib/gir.js',            // nguồn chân lý
   'lib/gir-notes.js',      // nguyên văn 6 quy tắc
   'lib/decision-tables.js', // bảng do người soạn, đi vào gir.js qua resolver
-  'lib/engine-loop.js',    // prompt nhắc thứ tự quy tắc cho AI; nhãn 'gir' AI trả về đi qua gir.js (determineGir llmGir → LLM_ASSERTED)
+  'lib/engine-loop.js',    // prompt nhắc thứ tự quy tắc cho AI; nhãn 'gir' AI trả về không được đọc
   'api/notes.js',          // mô tả chuỗi chú giải 5 tầng, không phải trích dẫn
 ]);
 const leaks = [];
@@ -46,7 +46,7 @@ for (const dir of ['lib', 'api']) {
 }
 check('không file nào ngoài allowlist tự gắn chuỗi "GIR <số>"', leaks.length === 0, leaks);
 
-// 3) /lib/classify: nhãn gir của LLM không trả thẳng, đi qua gir.js thành LLM_ASSERTED.
+// 3) /lib/classify: nhãn gir của LLM không ra phản hồi, cả thô lẫn qua girRulesApplied.
 const llmTier = require('../lib/llm-tier');
 llmTier.callLLMJson = async (system) => {
   if (/headings/.test(system) && !/results/.test(system)) return { json: { headings: ['8413'] }, model: 'mock' };
@@ -55,9 +55,7 @@ llmTier.callLLMJson = async (system) => {
 const { classify } = require('../lib/classify');
 const out = await classify({ tenHang: 'máy bơm nước ly tâm một tầng cánh' }, { resolver: false });
 check('classify: results[] không còn trường gir', (out.results || []).length > 0 && out.results.every((r) => !('gir' in r)), out.results);
-const llmDet = (out.girRulesApplied || []).find((d) => d.basis === 'LLM_ASSERTED');
-check('classify: nhãn LLM đi qua gir.js với basis LLM_ASSERTED', Boolean(llmDet), out.girRulesApplied);
-check('classify: mọi determination có basis + evidence + source', (out.girRulesApplied || []).every((d) => d.basis && d.evidence && d.source));
+check('classify: AI khai GIR 1, không có bảng → girRulesApplied là mảng rỗng', Array.isArray(out.girRulesApplied) && out.girRulesApplied.length === 0, out.girRulesApplied);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

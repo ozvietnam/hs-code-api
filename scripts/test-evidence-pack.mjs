@@ -114,9 +114,9 @@ fs.rmSync(tmp, { recursive: true, force: true });
 
 // ═══ 4. GIR chỉ từ lib/gir.js, basis thuộc 4 giá trị ═══
 girCalls = 0; girOutputs.length = 0;
-const ckd = one({ maHs: ['84271000'], moTa: 'Bộ linh kiện CKD xe nâng người chạy điện, chưa lắp ráp', thongSo: 'kèm hộp đựng chuyên dùng' });
+const ckd = one({ maHs: ['84131100'], moTa: 'Bộ linh kiện CKD máy bơm nước, chưa lắp ráp', thongSo: 'kèm hộp đựng chuyên dùng' });
 check('gir: lib/gir.js#determineGir được gọi', girCalls > 0);
-check('gir: có trích dẫn (2a từ "chưa lắp ráp/CKD")', ckd.gir.trangThai === 'CO_TRICH_DAN' && ckd.gir.items.some((d) => d.ruleKey === '2a'), ckd.gir);
+check('gir: trích Quy tắc 1 từ chú giải nhóm 84.13; chữ "CKD", "hộp đựng" trong mô tả không sinh Quy tắc 2(a), 5 (#3229)', ckd.gir.trangThai === 'CO_TRICH_DAN' && ckd.gir.items.map((d) => d.ruleKey).join() === '1', ckd.gir);
 check('gir: mọi mục có basis thuộc 4 giá trị + evidence + source', ckd.gir.items.every((d) => BASIS.has(d.basis) && 'evidence' in d && d.source));
 check('gir: mọi mục là đầu ra NGUYÊN VẸN của lib/gir.js (spy)', ckd.gir.items.every((d) => girOutputs.includes(JSON.stringify(d))));
 check('gir: kèm disclaimer của lib/gir.js', ckd.gir.disclaimer === gir.DISCLAIMER_VI);
