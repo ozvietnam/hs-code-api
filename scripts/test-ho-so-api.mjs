@@ -169,11 +169,17 @@ const docLlm = goiLlm.filter((g) => g.step === 'ho-so-doc-du-kien');
 check('/api/ho-so: LLM đọc dữ kiện được gọi và LUÔN trong withPrivateData', docLlm.length > 0 && docLlm.every((g) => g.rieng === true), goiLlm);
 
 // ── 3. /api/describe: cờ off / shadow / on-ngoài-lát-1 ⇒ bằng sâu ảnh chụp ─────────────────────────────────
-const MOI = { loaiToKhai: 'NHAP', manufacturer: 'Công ty Phích ABC', dimensions: '80x80x250 mm', packaging: '1 cái/hộp', hoSoId: '11111111-1111-4111-8111-111111111111', duKien: [{ fact: 'kichThuoc', giaTri: [80, 80, 250], nguon: 'KHACH' }] };
+// Kích thước, nhà sản xuất là điều khách khai: có trong câu khai cả khi cờ tắt (#2956). Các ô còn lại của MOI thì cờ tắt bỏ qua êm.
+const O_KHACH = { manufacturer: 'Công ty Phích ABC', dimensions: '80x80x250 mm' };
+const MOI = { loaiToKhai: 'NHAP', packaging: '1 cái/hộp', hoSoId: '11111111-1111-4111-8111-111111111111', duKien: [{ fact: 'kichThuoc', giaTri: [80, 80, 250], nguon: 'KHACH' }] };
 process.env.HS_HO_SO = 'off';
 check('off: describe (token) bằng sâu ảnh chụp', bangSau(boMs((await goi(BODY_PHICH, { token: 'test-token' }))._j), anh.phichToken));
 check('off: describe (công khai) bằng sâu ảnh chụp đã bỏ số đo nội bộ', bangSau(boMs((await goi(BODY_PHICH))._j), boNoiBo(anh.phichCongKhai)));
 check('off: trường mới bị bỏ qua êm (bằng sâu ảnh chụp)', bangSau(boMs((await goi({ ...BODY_PHICH, ...MOI }, { token: 'test-token' }))._j), anh.phichToken));
+{
+  const r = (await goi({ ...BODY_PHICH, ...O_KHACH }, { token: 'test-token' }))._j;
+  check('off: nhà sản xuất khách gửi có trong câu khai, kích thước không lặp', /NSX: Công ty Phích ABC/.test(r.customsDescription) && r.customsDescription.split('80x80x250').length === 2, r.customsDescription);
+}
 check('off: loaiToKhai lạ không làm lỗi (bằng sâu ảnh chụp)', bangSau(boMs((await goi({ ...BODY_PHICH, loaiToKhai: 'zzz' }, { token: 'test-token' }))._j), anh.phichToken));
 
 const { dataPath } = require('../lib/data-paths');
@@ -195,7 +201,7 @@ process.env.HS_HO_SO = 'on';
 check('on + mã ngoài lát 1: bằng sâu ảnh chụp', bangSau(boMs((await goi({ ...BODY_NGOAI, ...MOI }, { token: 'test-token' }))._j), anh.ngoaiToken));
 
 // ── 4. /api/describe on + mã lát 1 ⇒ trường cũ + trường mới ───────────────────────────────────────────────────
-const rOn = await goi({ ...BODY_PHICH, ...MOI });
+const rOn = await goi({ ...BODY_PHICH, ...O_KHACH, ...MOI });
 const j = rOn._j || {};
 check('on: 200', rOn._s === 200, rOn._s);
 for (const k of Object.keys(boNoiBo(anh.phichCongKhai))) check(`on: giữ trường cũ "${k}"`, k in j);
