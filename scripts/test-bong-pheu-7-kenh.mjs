@@ -414,6 +414,7 @@ try {
       && Object.keys(dongRiengTu).every((k) => BONG.KHOA_CHAY.includes(k)),
     { thoLog: thoLog.slice(0, 300) });
 
+
   // ── 6. Cửa quản trị GET /api/dataset?resource=bong_pheu_7_kenh ───────────────────────────────────────────
   const a401 = await goiDataset({ resource: 'bong_pheu_7_kenh' });
   const a400Ngay = await goiDataset({ resource: 'bong_pheu_7_kenh', tu: '07-12-2026' }, { authorization: 'Bearer test-pheu-h4-token' });
@@ -1110,6 +1111,39 @@ try {
   }
 } finally {
   classifyMod.classify = gocClassify;
+  // ── Số đo bản chất hàng hoá (ADR-0023) trên dòng bóng: chỉ số đếm và đúng/sai, phân biệt chưa đo (null) với không có (0) ──
+  {
+    const thuBong = async (h4, ten) => {
+      xoaLog();
+      BONG._datDeps({ timTriThucKemCongVaPheu: async () => ({}), diBacPhanLoai: async (_v, tuyChon) => { thuBong.tuyChon = tuyChon; return h4; } });
+      BONG.xepBongPheuH4({ tenHang: ten }, { status: 'REVIEW', results: [{ hs: '84818099' }] }, { caller: 'erp', noiBo: false });
+      await BONG.choNenXong();
+      return docLog()[0];
+    };
+    const coLech = await thuBong({ trangThai: 'CHOT', maChot: '84818099', doiChieuTienLe: { daDoiChieu: true, khop: false, tienLeKhac: [{}, {}], banChatBong: { daXep: true, soLech: 2, soBatSoat: 1, soCanhBao: 1 } } }, 'Van bi bằng đồng đã gia công');
+    check('bóng bản chất: ghi số thông báo lệch mã, số sẽ dừng chờ soát, số chỉ cảnh báo; lượt bóng tự xin số đếm',
+      coLech.bcDoiChieu === true && coLech.bcTbLech === 2 && coLech.bcTbBatSoat === 1 && coLech.bcTbCanhBao === 1 && typeof coLech.bcNetThuNam === 'boolean' && thuBong.tuyChon.doBanChatBong === true, coLech);
+    const khop = await thuBong({ trangThai: 'CHOT', maChot: '84818099', doiChieuTienLe: { daDoiChieu: true, khop: true } }, 'Van bi bằng đồng loại nhỏ');
+    check('bóng bản chất: đã đối chiếu và không lệch thì ghi 0', khop.bcDoiChieu === true && khop.bcTbLech === 0 && khop.bcTbBatSoat === 0, khop);
+    const chua = await thuBong({ trangThai: 'HOI' }, 'Van bi bằng đồng loại lớn');
+    check('bóng bản chất: chưa tới bước đối chiếu thì để null, không ghi 0', chua.bcDoiChieu === null && chua.bcTbLech === null && chua.bcTbBatSoat === null, chua);
+    const bc = BONG.tongHopBongPheu7Kenh([coLech, khop, chua]).banChat;
+    check('bóng bản chất: báo cáo tách mẫu số, lượt chưa đối chiếu không lẫn vào lượt không lệch',
+      bc.luotToiBuocDoiChieu === 2 && bc.luotCoThongBaoLechMa === 1 && bc.luotSeDungChoSoat === 1 && bc.luotDaXepMuc === 2 && bc.tongThongBaoLechMa === 2, bc);
+    const { traDoiChieuTienLeCuoi } = require('../lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js');
+    const congTac = process.env.HS_THE_BAN_CHAT;
+    delete process.env.HS_THE_BAN_CHAT;
+    const vao = { tenHang: 'van bi bang dong dung cho duong nuoc' };
+    const gia = [{ ma: '84818072', soTb: '1/TB-THU', ngay: '2024-01-01', tenHang: 'van bi bang dong dung cho duong nuoc' }];
+    const thuong = traDoiChieuTienLeCuoi('84818099', vao, { tienLeGia: gia });
+    const kemDem = traDoiChieuTienLeCuoi('84818099', vao, { tienLeGia: gia, doBanChatBong: true });
+    const { banChatBong, ...conLai } = kemDem;
+    check('bóng bản chất: công tắc tắt thì đường khách không có ô mới; lượt bóng chỉ thêm đúng một ô số đếm',
+      thuong.khop === false && !('banChatBong' in thuong) && JSON.stringify(conLai) === JSON.stringify(thuong) && banChatBong.soLech === 1, { thuong, banChatBong });
+    if (congTac !== undefined) process.env.HS_THE_BAN_CHAT = congTac;
+    BONG._datDeps({});
+    xoaLog();
+  }
   suggestCoreMod.suggestCore = gocSuggestCore;
   suggestCacheMod.getSuggestCache = gocGetSuggestCache;
   suggestCacheMod.setSuggestCache = gocSetSuggestCache;

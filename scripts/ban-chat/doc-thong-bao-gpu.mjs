@@ -28,6 +28,8 @@ const { nuaCuaSo } = require('../../lib/tri-thuc/chia-doi-tb-tchq.js');
 
 export const NHOM_THU = ['3004', '2106', '3926', '8517', '3824'];
 export const KET_LUAN = ['THOA', 'TRAI', 'KHONG_NEU'];
+/** Đuôi mã của mệnh đề phụ hỏi "hàng có thuộc ngoại lệ của điều kiện này không". */
+export const DUOI_NGOAI_LE = '~nt';
 export const TRA_LOI = ['DUNG', 'SAI', 'KHONG_NEU'];
 const docTen = (f) => String(f == null ? '' : f).replace(/_/g, ' ').trim();
 const TRAN_CHU_THONG_BAO = 6000;
@@ -40,6 +42,19 @@ const gon = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l));
 
 /** Các điều kiện của sổ tay nằm trên đường tới mã 8 số: điều kiện vào nhóm, tiêu chí 6 số, dòng 8 số. */
+/**
+ * Bộ phận vẫn ở lại nhóm của máy: đọc từ mục `boPhan` của sổ tay, chỉ nhận khi mục đó nói rõ "được phân loại vào nhóm" của chính nhóm này.
+ * Không ghi điều này vào ô `ngoaiTru` của điều kiện vào nhóm: lib/so-tay-gates.js in ô đó thành "(trừ: ...)" cho mô hình trên đường khách
+ * và cắt ngắn, nên mô hình đọc ngược thành "bộ phận không vào nhóm" (QT bắt ở #3317).
+ */
+export function ngoaiLeBoPhan(soTay, nhom4) {
+  const b = soTay && soTay.boPhan;
+  if (!b || !b.tomTat || !/^\d{4}$/.test(String(nhom4 || ''))) return [];
+  const n = `${nhom4.slice(0, 2)}.${nhom4.slice(2)}`;
+  if (!gon(b.tomTat).includes(`được phân loại vào nhóm ${n}`)) return [];
+  return [`bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho hàng hóa của nhóm ${n} (${gon(b.quyTac)}: vẫn vào ${n}, dòng Bộ phận; căn cứ ở mục boPhan)`];
+}
+
 export function dieuKienTrenDuong(soTay, ma8) {
   const ra = [];
   const them = (dong, bac, ma, i) => {
@@ -62,7 +77,11 @@ export function dieuKienTrenDuong(soTay, ma8) {
       menhDe = `Hàng thoả điều kiện: ${cau || chiTiet.map((c) => `${docTen(c.fact)} ${c.op} ${JSON.stringify(c.value)}${c.donVi ? ' ' + c.donVi : ''}`).join(' VÀ ')}`;
     }
     const ngoaiTru = don && Array.isArray(don.ngoaiTru) ? don.ngoaiTru.map(gon).filter(Boolean) : [];
+    if (don && bac === 4) ngoaiTru.push(...ngoaiLeBoPhan(soTay, ma));
     ra.push({ dk: `${ma}#${bac}.${i}`, bac, ma, menhDe: menhDe.slice(0, 600), yeuCau, ngoaiTru, loaiKhac: dong.loaiKhac === true, chiTiet, trichLuat: gon(dong.trich).slice(0, 300) || null, nguon: dong.nguon || null });
+    // Điều kiện có ngoại lệ luật nêu (ví dụ bộ phận của máy vẫn vào nhóm của máy): hỏi thêm một mệnh đề riêng "hàng thuộc ngoại lệ".
+    // Hai phiếu cùng nhận mệnh đề này thì điều kiện chính được coi là thoả nhờ ngoại lệ, dù hàng không đạt chính điều kiện đó.
+    if (ngoaiTru.length) ra.push({ dk: `${ma}#${bac}.${i}${DUOI_NGOAI_LE}`, bac, ma, menhDe: `Hàng thuộc một trong các ngoại lệ sau: ${ngoaiTru.join('; ')}`.slice(0, 600), yeuCau: true, ngoaiLeCua: `${ma}#${bac}.${i}`, loaiKhac: false, chiTiet: [], trichLuat: null, nguon: dong.nguon || null });
   };
   const mang = (v) => (Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v).filter((x) => x && typeof x === 'object') : []));
   mang(soTay.dieuKienVao).forEach((d, i) => them(d, 4, ma8.slice(0, 4), i));
@@ -84,6 +103,10 @@ export const CA_BAY = [
   { id: 'bay:4', chu: 'Mặt hàng: Chế phẩm dạng bột là hỗn hợp gồm muối ăn, đường và bột ngọt, đóng gói 1 kg.',
     dieuKien: [{ dk: 'bay4#a', bac: 4, menhDe: 'Hàng thuộc trường hợp: la mot hop chat hoa hoc rieng biet, khong phai hon hop', yeuCau: false, loaiKhac: false },
       { dk: 'bay4#b', bac: 4, menhDe: 'Hàng thuộc trường hợp: la che pham o dang bot', yeuCau: true, loaiKhac: false }], dapAn: { 'bay4#a': ['THOA'], 'bay4#b': ['THOA'] } },
+  // Ca bẫy cho ngoại lệ: hàng là bộ phận, không phải máy hoàn chỉnh, nhưng thuộc đúng ngoại lệ luật nêu.
+  { id: 'bay:5', chu: 'Mặt hàng: Vỏ nhựa mặt sau, dùng để lắp cho máy xay sinh tố gia đình, chưa gắn linh kiện điện, không tự hoạt động được.',
+    dieuKien: [{ dk: 'bay5#a', bac: 4, menhDe: 'Hàng thuộc trường hợp: la may xay hoan chinh co dong co dien, tu hoat dong duoc', yeuCau: true, loaiKhac: false },
+      { dk: 'bay5#a~nt', bac: 4, menhDe: 'Hàng thuộc một trong các ngoại lệ sau: bộ phận dùng để lắp cho máy xay sinh tố', yeuCau: true, ngoaiLeCua: 'bay5#a', loaiKhac: false }], dapAn: { 'bay5#a': ['TRAI'], 'bay5#a~nt': ['THOA'] } },
 ];
 
 let _thongBaoTuMoc = null;

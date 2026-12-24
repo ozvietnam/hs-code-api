@@ -5,7 +5,7 @@ thuế và người đi khai nói hai thứ tiếng khác nhau.**
 
 | Lớp | File | Nguồn | Phủ được gì |
 |---|---|---|---|
-| Ngữ cảnh dòng dư | `data/hs-context.json` | cắt từ `data/loai-khac-index.json` | 3.383 mã tên chứa "Loại khác" |
+| Ngữ cảnh dòng dư | `data/hs-context.json` | câu phân biệt do AI viết, đã rút gọn | 3.383 mã tên chứa "Loại khác" |
 | Từ điển tên thương mại | `data/trade-synonyms.json` | người soạn, đọc biểu thuế | ngành Oz chưa có tờ khai (chương 72–81…) |
 | Cảnh báo VAT | `lib/vat-reduction.js` | `giam_vat` sẵn có trong `tax.json` | 1.561 mã không được giảm theo NĐ 174/2025 |
 
@@ -32,7 +32,7 @@ tiêu đề nhóm đã bị lược bỏ khi dựng dữ liệu.
 đó gán "Chấn lưu dùng cho đèn phóng" (`85041000`) làm cha của `85044090` — hai
 mặt hàng không liên quan gì nhau.
 
-Thứ dùng được là câu "Lưu ý phân biệt" đã có sẵn trong `loai-khac-index.json`:
+Thứ dùng được là câu "Lưu ý phân biệt" trong `data/hs-context.json`:
 
 ```
 72254090 → "Thép hợp kim khác (không phải không gỉ), dạng cuộn dẹt, chiều rộng
@@ -40,12 +40,8 @@ Thứ dùng được là câu "Lưu ý phân biệt" đã có sẵn trong `loai-
             và 7226 (chiều rộng < 600mm)."
 ```
 
-`scripts/build-hs-context.mjs` cắt riêng câu đó + tên mã anh em bị loại trừ, bỏ
-phần còn lại: 7,6 MB → 1,4 MB, đủ nhẹ để tầng tìm kiếm nạp (+12 ms cold start).
-
-```bash
-npm run data:build-context
-```
+Tệp này 1,4 MB, đủ nhẹ để tầng tìm kiếm nạp (+12 ms cold start). Kho AI gốc 32 MB mà nó được cắt ra đã xoá
+(23/12/2026, còn trong lịch sử git); muốn sửa câu nào thì sửa thẳng ở đây, theo nguyên văn chú giải.
 
 ### Cách tầng tìm kiếm dùng nó
 
