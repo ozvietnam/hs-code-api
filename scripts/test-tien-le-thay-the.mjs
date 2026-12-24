@@ -8,33 +8,27 @@ let pass = 0; let fail = 0;
 const check = (ten, ok, them) => { if (ok) pass++; else { fail++; console.log('✗', ten, them === undefined ? '' : JSON.stringify(them).slice(0, 300)); } };
 
 const prec = JSON.parse(fs.readFileSync(new URL('../data/precedents.json', import.meta.url), 'utf8'));
-const bang = JSON.parse(fs.readFileSync(new URL('../data/tien-le-thay-the.json', import.meta.url), 'utf8'));
+const doc = (f) => fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8');
 const S = require('../lib/so-tay');
+const ds = T.danhSach();
+const theoKhoa = new Map(ds.map((m) => [m.khoa, m]));
 
-// 1. Danh sách: mỗi mục có cũ/mới đủ số hiệu + ngày, căn cứ trích; trích từ precedents.json phải nguyên văn
-check('1a phiên bản', bang.phienBan === 'tien-le-thay-the@1');
-for (const m of bang.muc) {
-  const id = m.cu?.soHieu;
-  check(`1b ${id} có cũ/mới + ngày YYYY-MM-DD`, /^\d{4}-\d{2}-\d{2}$/.test(m.cu?.ngay || '') && /^\d{4}-\d{2}-\d{2}$/.test(m.moi?.ngay || '') && m.moi?.soHieu && /^\d{8}$/.test(m.moi?.ma || ''), m);
-  check(`1c ${id} TB mới ban hành sau TB cũ`, m.moi.ngay > m.cu.ngay, m);
-  check(`1d ${id} câu trích nhắc số hiệu TB cũ`, S.squash(m.canCu?.trich || '').includes(S.squash(id.split('/')[0])), m.canCu);
-  const v = /^precedents\.json#(\d+)\[(\d+)\]$/.exec(m.canCu?.viTri || '');
-  if (v) {
-    const r = prec[v[1]]?.[+v[2]];
-    check(`1e ${id} vị trí trỏ đúng TB mới`, r && String(r.tbTchqNumber).trim() === m.moi.soHieu && v[1] === m.moi.ma, r?.tbTchqNumber);
-    check(`1f ${id} trích nguyên văn TB mới`, r && S.squash(`${r.productName}\n${r.technicalSpec}`).includes(S.squash(m.canCu.trich)));
-  } else check(`1g ${id} không trỏ precedents thì phải có url + ghiChu nói rõ chưa đối chiếu PDF`, /^https:\/\//.test(m.canCu?.url || '') && /chưa đối chiếu|công cụ đọc web/.test(m.ghiChu || ''), m);
+// 1. Danh sách lấy từ kho luật: mỗi cặp đủ số hiệu, ngày, câu trích, địa chỉ
+check('1a mỗi thông báo cũ một mục', ds.length >= 25 && theoKhoa.size === ds.length, ds.length);
+for (const m of ds) {
+  check(`1b ${m.khoa} đủ số, ngày, mã mới, địa chỉ`, [m.cu.ngay, m.moi.ngay].every((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '')) && m.moi.soHieu && /^\d{8}$/.test(m.moi.ma || '') && /^https?:\/\//.test(m.canCu.url || ''), m);
+  check(`1c ${m.khoa} thông báo mới ban hành sau`, m.moi.ngay > m.cu.ngay, m);
+  check(`1d ${m.khoa} câu trích nhắc số hiệu thông báo cũ`, S.squash(m.canCu.trich).includes(S.squash(m.cu.soHieu.split('/')[0])), m.canCu);
+  // Mọi cặp hiện có đều thay trọn thông báo cũ. Câu trích chỉ thay một mục, một mặt hàng thì phải có người đọc trước khi cho bỏ cả thông báo.
+  check(`1e ${m.khoa} câu trích không giới hạn thay một phần`, !/thay thế[^.;]*(?:một phần|mục \d|mặt hàng|dòng hàng|khoản \d)/iu.test(m.canCu.trich), m.canCu.trich);
 }
-// Một số TB cũ chưa có trong kho (99/2021, 125/2017, 3884/2018) — giữ trong danh sách để lần gộp sau tự lọc.
-const coTrongKho = bang.muc.filter((m) => Object.values(prec).some((l) => Array.isArray(l) && l.some((r) => T.thayTheCua(r, [m]))));
-check('1h phần lớn TB cũ trong danh sách có trong kho', coTrongKho.length >= 11, coTrongKho.length);
 
-// 2. Khớp theo số hiệu VÀ ngày (số hiệu lặp lại mỗi năm)
-const ds = bang.muc;
+// 2. Khớp theo số hiệu VÀ năm (số hiệu lặp lại mỗi năm)
 check('2a 293/TB-TCHQ 18/01/2018 bị thay', !!T.thayTheCua({ tbTchqNumber: '293/TB-TCHQ', issuedDate: '2018-01-18' }, ds));
 check('2b 6449/TB-TCHQ ngày 23/12/2024 (thông báo khác) KHÔNG bị bỏ', !T.thayTheCua({ tbTchqNumber: '6449/TB-TCHQ', issuedDate: '2024-12-23' }, ds));
-check('2c thiếu ngày ⇒ không khớp (giữ lại)', !T.thayTheCua({ tbTchqNumber: '293/TB-TCHQ' }, ds));
+check('2c thiếu cả ngày lẫn năm ⇒ không khớp (giữ lại); chỉ có năm thì khớp theo năm', !T.thayTheCua({ tbTchqNumber: '293/TB-TCHQ' }, ds) && !!T.thayTheCua({ tbTchqNumber: '293/TB-TCHQ', year: 2018 }, ds) && !T.thayTheCua({ tbTchqNumber: '293/TB-TCHQ', year: 2019 }, ds));
 check('2d số hiệu có khoảng trắng vẫn khớp', !!T.thayTheCua({ tbTchqNumber: '3675/TB-TC H Q', issuedDate: '2019-06-05' }, ds));
+check('2e cùng số khác cơ quan ban hành là thông báo khác', !T.thayTheCua({ tbTchqNumber: '293/TB-CHQ', year: 2018 }, ds));
 
 // 3. Lọc kho
 const { data, boRa } = T.locHieuLuc(prec, ds);
@@ -48,6 +42,36 @@ check('3f tổng = gốc − bỏ ra', tong(data) === tong(prec) - boRa.length, 
 process.env.HS_LOC_TB_THAY_THE = 'false';
 check('3g tắt khẩn cấp ⇒ không lọc', T.locHieuLuc(prec, ds).boRa.length === 0);
 delete process.env.HS_LOC_TB_THAY_THE;
+
+// Cổng (#3342): thông báo nào kho ghi đã bị thay, ở bất cứ chỗ nào, thì không còn sau locHieuLuc. Tự dò từ dữ liệu, không hỏi lại danhSach().
+const RE_CAU_THAY = /thay\s+thế[^.;]{0,140}?(?<!\d)(\d{1,5})\s*\/\s*(TB\s*-\s*T?\s*C\s*H\s*Q)[^.;]{0,20}?ngày\s*\d{1,2}\s*[/-]\s*\d{1,2}\s*[/-]\s*(\d{4})/giu;
+const khoTb = doc('luat-goc/thong-bao.jsonl').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const soPlhq = JSON.parse(doc('plhq-registry.json')).documents;
+function daGhiBiThay({ nut = khoTb, kho = prec, plhq = soPlhq } = {}) {
+  const ra = new Set();
+  for (const t of nut) {
+    if (t.biThay?.length) ra.add(T.khoaTb(t.so, t.nam));
+    for (const c of t.thayThe || []) ra.add(T.khoaTb(c.slice(0, -5), c.slice(-4)));
+  }
+  const chu = [...nut.flatMap((t) => [t.nguyenVan, t.ketLuan]), ...Object.values(kho).flatMap((l) => (Array.isArray(l) ? l.flatMap((r) => [r.productName, r.technicalSpec, r.reasonVi]) : []))];
+  for (const c of chu) for (const m of String(c || '').matchAll(RE_CAU_THAY)) ra.add(T.khoaTb(`${m[1]}/${m[2]}`, m[3]));
+  for (const d of plhq) { const m = /^(\d+\/TB-T?CHQ)\/(\d{4})$/.exec(d.soHieu); if (m && d.quanHeNguoc?.bi_thay_the_boi?.length) ra.add(T.khoaTb(m[1], m[2])); }
+  return ra;
+}
+const conLai = (kho, ghi) => Object.entries(kho).flatMap(([ma, l]) => (Array.isArray(l) ? l.filter((r) => ghi.has(T.khoaTb(r.tbTchqNumber, r.issuedDate || r.year))).map((r) => `${ma} ${r.tbTchqNumber}`) : []));
+const ghi = daGhiBiThay();
+check(`5a ${ghi.size} thông báo kho ghi đã bị thay: không cái nào còn sau locHieuLuc`, ghi.size >= 25 && conLai(data, ghi).length === 0, conLai(data, ghi));
+check('5b danhSach() có đủ mọi thông báo đó', [...ghi].every((k) => theoKhoa.has(k)), [...ghi].filter((k) => !theoKhoa.has(k)));
+check('5c 1900/TB-TCHQ (2020, ống địa kỹ thuật) không còn làm tiền lệ 5407.20.00; 1900/TB-TCHQ (2018) còn nguyên', !(data['54072000'] || []).some((r) => r.tbTchqNumber === '1900/TB-TCHQ') && (data['22029950'] || []).some((r) => r.tbTchqNumber === '1900/TB-TCHQ'));
+const cu5 = { tbTchqNumber: '5/TB-TCHQ', issuedDate: '2030-01-02', productName: 'x', outcome: '54072000' }; const kho5 = { 54072000: [cu5] };
+check('5d ca ngược: câu thay thế chỉ nằm trong chữ thông báo, hay chỉ ở sổ văn bản, mà bộ lọc chưa biết thì cổng thấy', [
+  { nut: [{ nguyenVan: 'Thông báo này thay thế Thông báo số 5/TB-TCHQ ngày 02/01/2030', so: '9/TB-TCHQ', nam: 2031 }] }, { nut: [{ so: '9/TB-TCHQ', nam: 2031, thayThe: ['5/TB-TCHQ/2030'] }] }, { plhq: [{ soHieu: '5/TB-TCHQ/2030', quanHeNguoc: { bi_thay_the_boi: [{ tu: '9/TB-TCHQ/2031' }] } }] },
+].every((x) => conLai(T.locHieuLuc(kho5, ds).data, daGhiBiThay({ nut: [], kho: {}, plhq: [], ...x })).length === 1));
+// Bộ sinh kho luật (scripts/luat-goc/thong-bao.mjs) giữ hai danh sách câu thay thế; cặp nào có ít nhất một thông báo trong kho thì kho phải ghi.
+const [{ THAY_THE }, { THAY_THE_TAY }] = await Promise.all([import('./luat-goc/thong-bao-du-lieu-bang-chung.mjs'), import('./luat-goc/thong-bao-doc.mjs')]);
+const coNut = new Set(khoTb.map((t) => T.khoaTb(t.so, t.nam)));
+const thieu = [...THAY_THE, ...THAY_THE_TAY].filter((m) => (coNut.has(T.khoaTb(m.cu, m.ngayCu)) || coNut.has(T.khoaTb(m.moi, m.ngayMoi))) && theoKhoa.get(T.khoaTb(m.cu, m.ngayCu))?.moi.soHieu !== m.moi);
+check('5e kho luật ghi đủ các cặp của bộ sinh', thieu.length === 0, thieu);
 
 // 4. Bộ nạp lúc chạy dùng kho đã lọc
 const D = require('../lib/data.js');
