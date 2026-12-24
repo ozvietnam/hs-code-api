@@ -1472,7 +1472,7 @@
       ],
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. AI tách chữ chỉ hàng khỏi chữ riêng của khách và trỏ dòng nêu bản chất hàng, máy chép nguyên văn và chặn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi lượt tốn 2 tới 3 lượt AI. Lượt riêng tư không ra máy tìm.",
+      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. Một lượt AI trỏ chữ nói về hàng, máy chép đúng chữ đó và bỏ phần còn lại; rồi AI tự tìm, tự mở trang, tự kết luận trong nhiều nhất 5 lượt mà không thấy lời khách gốc; máy chép bằng chứng nguyên văn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi câu hỏi tốn 2 tới 6 lượt AI. Lượt riêng tư không ra máy tìm.",
       "chungCu": {
         "tep": "lib/tri-thuc/noi-dieu-tra.js",
         "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
