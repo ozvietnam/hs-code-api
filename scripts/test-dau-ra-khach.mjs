@@ -13,7 +13,7 @@ process.env.HS_PUBLIC_LLM = 'true';
 process.env.MIC_OFF = '1';
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.CLASSIFY_BUDGET_MS = '285000';
-for (const k of ['ZAI_WEB_FACTS', 'HS_EMBED_POOL', 'HS_CLASSIFY_FAST_FIRST', 'HS_INTERNAL_CALLERS', 'HS_HO_SO']) delete process.env[k];
+for (const k of ['ZAI_WEB_FACTS', 'HS_CLASSIFY_FAST_FIRST', 'HS_INTERNAL_CALLERS', 'HS_HO_SO']) delete process.env[k];
 
 require('../lib/llm-tier').callLLMJson = async () => {
   throw Object.assign(new Error('MiniMax-M2.7-highspeed 529 overloaded; gemini-2.5-flash 429'), { code: 'LLM_TIMEOUT' });
