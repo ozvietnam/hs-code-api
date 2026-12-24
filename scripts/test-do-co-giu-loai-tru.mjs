@@ -22,7 +22,8 @@ const TEP_CA = path.join(GOC, 'scripts/ca-do/co-giu-loai-tru-13.jsonl');
 const ca = docCa(TEP_CA);
 const tl = doc('docs/van-hanh/bo-ca-do-co-giu-loai-tru.md');
 kiem('bộ ca: đủ 13 ca, tên hàng và nhãn khớp nguyên văn bảng trong tài liệu', ca.length === 13 && ca.every((c) => tl.includes(`| \`${c.maCa}\` | ${c.tenHang} | \`${c.maDung}\` |`)));
-kiem('bộ ca: đúng hai ca mang nhãn suy từ luật', ca.filter((c) => c.nhanSuyTuLuat).map((c) => c.maCa).join() === 'BP-06,NG-03');
+kiem('bộ ca: không còn nhãn chờ soát; hai nhãn suy từ luật có người và ngày xác nhận', !ca.some((c) => c.nhanSuyTuLuat)
+  && ca.filter((c) => c.nguoiSoatNhan && /^\d{4}-\d{2}-\d{2}$/.test(c.ngaySoatNhan)).map((c) => c.maCa).join() === 'BP-06,NG-03');
 
 const lich = lichChay(ca, 3);
 const khoaLich = lich.map((v) => khoaLuot({ maCa: v.ca.maCa, trangThai: v.trangThai, luot: v.luot }));
