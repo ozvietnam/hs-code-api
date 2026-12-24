@@ -9,9 +9,9 @@ ENV NODE_ENV=production \
     HS_DATA_DIR=/data
 
 COPY . .
-# Cài dependency runtime (@huggingface/transformers cho tầng ứng viên embedding GĐ1, xlsx cho script build).
+# Cài dependency runtime (@huggingface/transformers cho mô hình nhúng cục bộ e5-small, pg cho Postgres; xlsx cho script build).
 # Trước đây image không có node_modules — mã chỉ dùng module builtin nên chạy được, nhưng lib ngoài
-# (transformers.js) sẽ MODULE_NOT_FOUND khi bật HS_EMBED_POOL. npm ci cần package-lock chính xác; repo
+# (transformers.js) sẽ MODULE_NOT_FOUND khi tìm theo nghĩa / nhúng câu hỏi (lib/embed-pool.js). npm ci cần package-lock chính xác; repo
 # dùng npm install là đủ cho tầng này (package-lock được giữ đồng bộ).
 RUN npm install --no-audit --no-fund && npm run build && mkdir -p /data && chown -R node:node /data
 
