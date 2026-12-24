@@ -166,7 +166,7 @@ for (const ma of ['17011200', '84713020']) { const n = JSON.stringify(buildTaxLo
   kiem('42022100: bảy dòng CITES cắt ra cùng một câu thì chỉ ghi một lần', da.match(/…/g).length === 1, da);
   const phamVi = (ma, vb) => buildTaxLookup(ma, { origin: 'CN', gon: true }).legalDocs.find((d) => d.code === vb)?.partialRepeals?.map((p) => p.scopeVi);
   kiem('01061900 (trên 8 văn bản): câu bãi bỏ của 01/2024/TT-BNNPTNT còn trọn, không cắt giữa câu', /tại Phụ lục II và Phụ lục III$/.test(phamVi('01061900', '01/2024/TT-BNNPTNT')?.[0] || ''), JSON.stringify(phamVi('01061900', '01/2024/TT-BNNPTNT')));
-  kiem('84713020: phạm vi dài chỉ bỏ phần trong ngoặc', isDeepStrictEqual(phamVi('84713020', '08/2023/TT-BCT'), ['Phụ lục IV…', 'khoản 1 Điều 1 và Phụ lục I…']) && phamVi('04011010', '1182/QĐ-BCT').includes('Khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP)') && phamVi('84433111', '22/2018/TT-BTTTT').includes('Sửa đổi tên và đoạn đầu Điều 1…'), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
+  kiem('84713020, 10061010: phạm vi dài chỉ bỏ phần trong ngoặc, còn vế chuyển tiếp thì giữ cả ngày', ['84713020', '10061010'].every((ma) => isDeepStrictEqual(phamVi(ma, '08/2023/TT-BCT'), ['Phụ lục IV…', 'khoản 1 Điều 1 và Phụ lục I (Phụ lục I còn thực hiện chuyển tiếp đến 31-12-2026)'])) && phamVi('04011010', '1182/QĐ-BCT').includes('Khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP)') && phamVi('84433111', '22/2018/TT-BTTTT').includes('Sửa đổi tên và đoạn đầu Điều 1…'), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
 }
 
 // ── 7. Tên hàng dài: dưới 2 giây ─────────────────────────────────────────────────────────────────────────────────────────────────
