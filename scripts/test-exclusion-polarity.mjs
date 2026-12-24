@@ -134,11 +134,13 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
 }
 // Khách đã chọn một dòng khi trả lời câu hỏi của máy: mã cuối phải nằm dưới dòng đó (máy thật 23/12/2026: chọn "Chưa nung kết", máy trả 2601.12.90, tin cậy 95).
 {
-  const { cauChonPhanNhom, cauChonCon } = require('../lib/so-tay-cau-hoi'); const { giuPhanNhomLuotTruoc, luaChonCuaKhach, traiLuaChon } = require('../lib/doc-tra-loi-bo-sung');
+  const { cauChonPhanNhom, cauChonCon } = require('../lib/so-tay-cau-hoi'); const { giuPhanNhomLuotTruoc, luaChonCuaKhach, traiLuaChon, cauChonDaHoiCuaTen, ghiNhoLuotHoi, layNhoLuotHoi, taoKhoaLuot, _xoaBoNhoChoTest } = require('../lib/doc-tra-loi-bo-sung');
   const NUNG = 'phanNhom6:26011'; const CON_LAI = 'Loại khác (không thuộc các loại trên)';
   const f = (key, valueVi) => ({ key, valueVi }); const cau = (factKey, options) => ({ factKey, options }); const cay = (id) => cau(`${id.length < 6 ? 'phanNhom6' : 'chonDong8'}:${id}`, cauChonCon(id).options);
   const HOI = [cay('26011')]; const HAT = [cau('cỡ hạt', ['Dưới 15 cm', 'Từ 15 cm trở lên', 'Chưa rõ'])];
-  const doc = (facts, ...luot) => luaChonCuaKhach({ facts }, luot.map(([dap]) => dap), luot.map(([, questions]) => questions && { questions }));
+  // Mặc định coi như máy nhớ đã hỏi các câu trong facts[] cho đúng tên hàng này.
+  const docNho = (daHoi, facts, ...luot) => luaChonCuaKhach({ facts }, luot.map(([dap]) => dap), luot.map(([, questions]) => questions && { questions }), daHoi);
+  const doc = (facts, ...luot) => docNho(facts.map((x) => cau(x.key)), facts, ...luot);
   for (const [ten, lc, ma, sang] of [
     ['chọn "Chưa nung kết", còn hai dòng: về 6 số để hỏi tiếp', doc([f(NUNG, 'Chưa nung kết')]), '26011290', '260111'],
     ['gửi lựa chọn bằng chữ thường', doc([f(NUNG, 'chưa nung kết')]), '26011290', '260111'],
@@ -146,6 +148,12 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     ['chọn, lượt sau chọn tiếp ở câu khác', doc([], ['Chưa nung kết', HOI], ['Dưới 15 cm', HAT]), '26011290', '260111'],
     ['kể tự do trước, chọn sau', doc([], ['hàng của Úc', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
     ['"Chưa rõ" trước, chọn sau', doc([], ['Chưa rõ', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['lời đáp "Không" cho dòng AI chọn gửi sau lựa chọn trong facts[]: vẫn theo lựa chọn', doc([f(NUNG, 'Chưa nung kết'), f('laDong:26011210', 'Không')]), '26011210', '260111'],
+    ['chọn rồi chọn lại ở lượt sau: lấy lượt sau', doc([], ['Đã nung kết', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['chọn, "Chưa rõ", rồi chọn lại', doc([], ['Đã nung kết', HOI], ['Chưa rõ', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['facts[] của tên hàng cũ, nay chọn khác ở lời đáp: theo lời đáp', docNho([], [f(NUNG, 'Đã nung kết')], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['facts[] của tên hàng cũ ở câu khác không cản lựa chọn mới', docNho([cay('2601')], [f(NUNG, 'Chưa nung kết'), f('phanNhom6:2601', 'Pirit sắt đã nung')]), '26011290', '26012000'],
+    ['chọn "Loại khác" qua facts[], máy nhớ những dòng đã nêu', docNho([cay('260111')], [f('chonDong8:260111', CON_LAI)]), '26011110', '26011190'],
     ['gửi kèm lời đáp "Không" cho một dòng: lời đáp đó không thu hẹp mã đổi sang', doc([f('laDong:26011110', 'Không'), f(NUNG, 'Chưa nung kết')]), '26011290', '260111'],
     ['gửi cả facts[] lẫn lời đáp giống nhau', doc([f(NUNG, 'Chưa nung kết')], ['Chưa nung kết', HOI]), '26011290', '260111'],
     ['chọn ở hai tầng cùng một nhánh', doc([f('phanNhom6:2601', 'Quặng sắt và tinh quặng sắt, trừ pirit sắt đã nung'), f(NUNG, 'Chưa nung kết')]), '26012000', '260111'],
@@ -163,6 +171,8 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     ['hai lựa chọn khác nhau cho một câu', doc([f(NUNG, 'Chưa nung kết'), f(NUNG, 'Đã nung kết'), f(NUNG, 'Chưa nung kết')]), '26011290'], ['đã chọn rồi lại "Chưa rõ"', doc([], ['Chưa nung kết', HOI], ['Chưa rõ', HOI]), '26011290'],
     ['"Loại khác" mà không biết đã nêu những dòng nào', doc([f('chonDong8:260111', CON_LAI), f('laDong:26011110', 'Chưa rõ')]), '26011110'], ['gửi chữ "Loại khác" không có trong lựa chọn', doc([f('chonDong8:260111', 'Loại khác')]), '26011110'],
     ['"Loại khác" rồi lại chọn dòng có tên', doc([f('chonDong8:260111', CON_LAI), f('chonDong8:260111', 'Hematite và tinh quặng hematite')]), '26011190'],
+    ['chọn lại ở lượt sau, mã theo lượt sau', doc([], ['Đã nung kết', HOI], ['Chưa nung kết', HOI]), '26011190'], ['facts[] và lời đáp trái nhau', doc([f(NUNG, 'Đã nung kết')], ['Chưa nung kết', HOI]), '26011190'],
+    ['"Chưa rõ" của tên hàng cũ', docNho([], [f(NUNG, 'Chưa rõ')]), '26011290'],
     // Câu "có phải … không" chỉ nêu tên dòng, không nêu dòng cha: "Có" không cho biết là nhánh nào.
     ['đáp "Có" cho "Dạng tấm rời để ghép", mã ngoài "Tấm trải sàn"', doc([f('la_3918101', 'Không'), f('laDong:39181011', 'Có')]), '39181090'], ['đáp "Có" cho dòng máy tính xách tay, mã ngoài "Bộ pin"', doc([f('la_8507603', 'Không'), f('laDong:85076031', 'Có')]), '85076090'],
     ['đáp "Không", "Có", "Không" cho cùng một dòng', doc(['Không', 'Có', 'Không'].map((x) => f('laDong:26011110', x))), '26011110'], ['đáp "Không" cho nút 7 số mà mã không nằm dưới, dù trùng tiền tố', doc([f('la_9849121', 'Không')]), '98491210'],
@@ -176,6 +186,30 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     ...['không phải đã nung kết', 'Đã nung kết: không', 'Đã nung kết; Dưới 15 cm', 'Đã nung kết hay chưa thì chưa biết', `Đã nung kết${' '.repeat(700)}thì không`].map((loi) => [`đáp "${loi.slice(0, 40)}"`, doc([], [loi, [...HOI, ...HAT]]), '26011190']),
     ['lời đáp khớp hai câu cùng lượt', doc([], [CON_LAI, [cay('260111'), cay('732690')]]), '26011110'],
   ]) check(`khách đã chọn dòng, im lặng khi ${ten}`, traiLuaChon(ma, lc) === null, JSON.stringify([lc, traiLuaChon(ma, lc)]));
+  // Lựa chọn chỉ có hiệu lực cho đúng tên hàng đã được hỏi: máy không nhớ đã hỏi thì không đổi mã, chỉ báo người.
+  for (const [ma, facts] of [['26011290', [f(NUNG, 'Chưa nung kết')]], ['74102200', [f('phanNhom6:7410', 'Chưa được bồi')]], ['40114000', [f('phanNhom6:4011', cauChonCon('4011').options.find((o) => /ô tô con/.test(o)))]]]) {
+    const k = traiLuaChon(ma, docNho([], facts)); check(`lựa chọn không phải cho tên hàng này, ${ma}: không đổi mã, báo người`, k && !k.sang && !k.doiUng && /không nhớ đã hỏi/.test(k.reasonVi), JSON.stringify(k));
+  }
+  // Bộ nhớ: khách gửi facts[] thì tên hàng giữ nguyên, câu đã hỏi ở lượt trước không được mất khi máy hỏi câu mới; đổi tên hàng thì không còn.
+  {
+    const khoa = (tenHang) => taoKhoaLuot({ kenhGoi: 'cong-oz', tenHang }); const hoi = (questions) => ({ status: 'NEED_FACTS', results: [{ hs: '260111' }], nextAction: { questions } });
+    _xoaBoNhoChoTest(); ghiNhoLuotHoi(khoa('Quặng sắt'), hoi([cay('26011'), cau('dungCho', null)])); ghiNhoLuotHoi(khoa('Quặng  SẮT'), hoi([cay('260111')]));
+    const con = cauChonDaHoiCuaTen([null, layNhoLuotHoi(khoa('quặng sắt'))]); check('nhớ câu chọn đã hỏi qua nhiều lượt của cùng tên hàng', con.map((q) => q.factKey).join() === `${NUNG},chonDong8:260111` && con[0].options.includes('Chưa nung kết'), JSON.stringify(con));
+    check('tên hàng khác thì không nhớ', cauChonDaHoiCuaTen([layNhoLuotHoi(khoa('Quặng sắt đã nung kết'))]).length === 0); _xoaBoNhoChoTest();
+  }
+  // Giữ phân nhóm lượt trước: chỉ khi lời đáp cuối trả lời câu về một dòng của chính phân nhóm đó, dù AI trả 6 hay 8 số.
+  const laDong = (ma) => ({ khoa: `la_${ma}`, factKey: `laDong:${ma}`, options: ['Có', 'Không', 'Chưa rõ'] }); const chonDong = (pn6) => ({ khoa: `chon_dong_${pn6}`, ...cay(pn6) });
+  for (const [ten, prev, cau1, dap, curHs, giu] of [
+    ['đáp "Không" cho câu về dòng', '640411', laDong('64041110'), 'Không', '640419', true], ['như trên, AI ra 8 số', '640411', laDong('64041110'), 'Không', '64041990', true],
+    ['chọn "Loại khác" ở câu chọn dòng, AI ra ngoài', '392620', chonDong('392620'), CON_LAI, '39269082', true], ['chọn đúng một nhãn ở câu chọn dòng', '392620', chonDong('392620'), cauChonCon('392620').options[0], '39269082', true],
+    ['kể điều khác, AI ra 8 số (#2957)', '730719', cau('dungCho', null), 'thép carbon tiện không đúc', '73079910', false], ['kể điều khác, AI dừng ở 6 số (#2957)', '730719', cau('dungCho', null), 'thép carbon tiện không đúc', '730799', false],
+    ['đáp câu về dòng của phân nhóm khác', '640411', laDong('64041910'), 'Không', '640419', false], ['"Loại khác" là lựa chọn của cả câu phân nhóm lẫn câu dòng', '960810', [cay('9608'), chonDong('960810')], CON_LAI, '96089190', false],
+    ['máy không nhớ lượt vừa rồi', '640411', null, 'Không. Nam', '640419', false],
+  ]) {
+    const g = giuPhanNhomLuotTruoc({ lichSuLuot: [cau1 && { status: 'NEED_FACTS', hs: prev, questions: [cau1].flat() }], curHs, productText: `hàng mẫu | Bổ sung: ${dap}`, boSungList: [dap] });
+    check(`giữ phân nhóm lượt trước, ${ten}: ${giu ? `giữ ${prev}` : `theo AI ${curHs}`}`, giu ? g?.prevHs6 === prev : g === null, JSON.stringify(g));
+  }
+  check('giữ phân nhóm lượt trước: lời đáp trước đọc được mà lời đáp cuối kể điều khác thì theo AI', giuPhanNhomLuotTruoc({ lichSuLuot: [laDong('64041120'), laDong('64041110')].map((q) => ({ status: 'NEED_FACTS', hs: '640411', questions: [q] })), curHs: '64041990', productText: 'giày', boSungList: ['Không', 'hàng mới, xuất xứ Trung Quốc'] }) === null);
   // Lời tả hàng nay đã nói ngược mọi dòng còn lại (khách đổi tên hàng, lựa chọn là của lần trước): không đổi mã; tả không ngược thì vẫn đổi.
   for (const [loi, sang] of [['Quặng sắt đã nung kết dạng viên', null], ['Quặng sắt dạng viên', '260111']]) check(`khách đã chọn dòng, nay tả "${loi}": → ${sang}`, traiLuaChon('26011290', doc([f(NUNG, 'Chưa nung kết')]), loi)?.sang === sang);
   // Dòng đối ứng đọc từ chính lựa chọn; lời tả gọi tên lựa chọn khác của câu đó thì không đổi mã nữa. Gọi cả hai tên thì tên dài hơn mới tính.
@@ -205,7 +239,7 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
   // Quét câu chọn phân nhóm của 150 nhóm rải đều: mã nào cũng có lựa chọn nhận nó (hơn một chỉ khi tên lặp lại), mã đổi sang nằm trong lựa chọn, bước "giữ phân nhóm lượt trước" không lật lại.
   const pn = {}; for (const ma of Object.keys(JSON.parse(readFileSync(new URL('../data/tax.json', import.meta.url), 'utf8')))) if (ma.length === 8) (pn[ma.slice(0, 4)] ||= []).push(ma);
   const nhom = Object.keys(pn).filter((h) => pn[h].some((m) => m.slice(0, 6) !== pn[h][0].slice(0, 6))).filter((_, i) => i / 6 === Math.floor(i / 6));
-  const dem = { luot: 0, lech: 0, trung: 0, ngoai: 0, lat: 0, lot: 0 };
+  const dem = { luot: 0, lech: 0, trung: 0, ngoai: 0, lat: 0 };
   for (const h of nhom) {
     const P = pn[h][0].slice(0, 6); const c = cauChonPhanNhom(h, { dau: P, khac: [pn[h].find((m) => !m.startsWith(P))] }); if (!c) continue;
     const luot = { status: 'NEED_FACTS', hs: P, questions: [cau(`phanNhom6:${c.nut}`, c.options)] }; const chon = c.options.slice(0, -1).map((o) => [o, luaChonCuaKhach({}, [o], [luot])]);
@@ -215,10 +249,10 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     }
     for (const [o, lc] of chon) {
       const cur = lc[0]?.la[0]; if (!cur || !traiLuaChon(P, lc)) continue;
-      const g = giuPhanNhomLuotTruoc({ lichSuLuot: [luot], curHs: cur.slice(0, 6), productText: o, boSungList: [o] }); if (g) { dem.lat += 1; if (!traiLuaChon(g.prevHs6, lc)) dem.lot += 1; }
+      const g = giuPhanNhomLuotTruoc({ lichSuLuot: [luot], curHs: cur.slice(0, 6), productText: o, boSungList: [o] }); if (g) dem.lat += 1;
     }
   }
-  check(`khách đã chọn dòng, quét ${nhom.length} nhóm: ${JSON.stringify(dem)}`, dem.luot > 4000 && dem.lat > 100 && !dem.trung && !dem.lech && !dem.ngoai && !dem.lot);
+  check(`khách đã chọn dòng, quét ${nhom.length} nhóm: ${JSON.stringify(dem)}`, dem.luot > 4000 && !dem.trung && !dem.lech && !dem.ngoai && !dem.lat);
   const t0 = Date.now(); for (const w of ['chưa nung kết ', ' ạ', '...', ' ']) { doc([f(NUNG, `${w.repeat(40000)}x`)], [`${w.repeat(40000)}x`, HOI]); traiLuaChon('40114000', chonCua('4011', /ô tô con/), w.repeat(40000)); }
   const { productHead } = require('../lib/so-tay-gates'); productHead('loại khác (không thuộc '.repeat(40000)); check('danh từ đầu của tên hàng: bỏ phần trong ngoặc, ngoặc không đóng thì giữ', [productHead('Van (mới) bi'), productHead('Van bi (mới')].map((x) => x.join(' ')).join('|') === 'van bi|van bi mới');
   check('khách đã chọn dòng: các kiểu 40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000);

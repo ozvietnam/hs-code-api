@@ -293,6 +293,41 @@ try {
     rDoiPn.code === 200 && rDoiPn.body?.status === 'REVIEW' && rDoiPn.body?.results?.[0]?.hs === '64041910' && stepDoiPn >= 2,
     { status: rDoiPn.body?.status, hs: rDoiPn.body?.results?.[0]?.hs });
 
+  // ── 4b. Qua api/classify thật: giữ phân nhóm lượt trước dù AI trả 6 hay 8 số; khách kể điều khác thì theo AI (#2957) ──
+  const aiGia = (ten, ma, them = {}) => { kịchBanLlm = (_sys, _user, opts) => ({ provider: 'fake', model: 'fake', json: opts?.step === 'understand'
+    ? { product: { nameVi: ten, nameEn: 'goods', purpose: '', material: '' }, hypotheses: [{ heading4: ma.slice(0, 4), subheading6: ma.slice(0, 6), confidence: 90, reasons: [ten] }] }
+    : { decision: 'CHOT', hs: ma, confidence: 90, reason: `${ten} thuộc ${ma}`, basis: [{ stream: 'SAN_PHAM', claim: ten, evidence: ten }], conditions: [], questions: [], alternatives: [], ...them } }); };
+  const HOI = { decision: 'HOI', confidence: 68, questions: [{ fact: 'loại', question: 'Hàng thuộc loại nào?' }] };
+  const hoiThoai = async (goc, tra, luotDau, cuoi) => { // mọi lượt trước AI còn hỏi ở `luotDau`; lượt cuối AI trả `cuoi`
+    docTraLoiMod?._xoaBoNhoChoTest?.(); let ten = goc; aiGia(goc, luotDau, HOI);
+    for (const t of tra) { await goiClassify(ten); ten = `${ten} | Bổ sung: ${t}`; }
+    aiGia(goc, ...cuoi); return (await goiClassify(ten)).body;
+  };
+  const CHAC = 'Chạc chia 3 khí nén, chất liệu sắt, đã ren, đường kính trong 13mm, ren 1/4 inch, áp suất 0.8MPa';
+  for (const [ten, them] of [['hỏi, 6 số', HOI], ['hỏi, 8 số tạm', HOI], ['đề xuất 8 số', { decision: 'DE_XUAT' }], ['chốt 8 số', {}]]) {
+    const sau = ten.includes('6 số');
+    const g = await hoiThoai(t1Text, ['Giày dành cho nam, không phải giày đấu vật', 'Không'], '640411', [sau ? '640419' : '64041990', them]);
+    check(`4b. #3080, khách đáp "Không" cho câu về dòng, AI trôi (${ten}) -> 64041190`, g?.results?.[0]?.hs === '64041190', { status: g?.status, hs: g?.results?.map((x) => x.hs) });
+    const c = await hoiThoai(CHAC, ['thép carbon tiện không đúc'], '730719', [sau ? '730799' : '73079910', them]);
+    check(`4b. #2957, khách kể "không đúc", AI sửa đúng (${ten}) -> 73079910`, c?.results?.[0]?.hs === '73079910', { status: c?.status, hs: c?.results?.map((x) => x.hs) });
+  }
+
+  // ── 4c. Lựa chọn gửi qua facts[] chỉ có hiệu lực cho đúng tên hàng đã được hỏi ──
+  {
+    const traFacts = async (goc, luot1, chon, ten, cuoi) => {
+      docTraLoiMod?._xoaBoNhoChoTest?.(); aiGia(goc, ...luot1); const cau = ((await goiClassify(goc)).body?.nextAction?.questions || []).find((q) => /^(?:phanNhom6|chonDong8):/.test(q.factKey || ''));
+      const facts = [{ key: cau?.factKey, valueVi: cau?.options?.find((o) => chon.test(o)) }]; aiGia(ten, ...cuoi); const kq = (await goiClassify(ten, { extraBody: { facts } })).body;
+      return { hs: kq?.results?.[0]?.hs, tinCay: kq?.results?.[0]?.confidence, bao: kq?.review?.needed, lyDo: JSON.stringify(kq?.review?.reasons || []), facts };
+    };
+    const LOP = ['401110', { ...HOI, alternatives: [{ hs: '401140', whyNot: 'chưa rõ loại xe' }] }];
+    const cung = await traFacts('Lốp cao su mới', LOP, /ô tô con/, 'Lốp cao su mới', ['40114000']);
+    check('4c. cùng tên hàng, khách chọn "ô tô con", AI đọc nhầm -> 40111000', cung.hs === '40111000' && cung.bao === true && cung.tinCay <= 60, cung);
+    const khac = await traFacts('Lốp cao su mới', LOP, /ô tô con/, 'Lốp xe máy Honda 90/90-17', ['40114000']);
+    check('4c. tên hàng đã đổi, facts[] cũ còn đó -> giữ 40114000, báo người', khac.hs === '40114000' && khac.bao === true && /không nhớ đã hỏi/.test(khac.lyDo), khac);
+    const conLai = await traFacts('Dây thun TPU', ['392620', HOI], /^Loại khác/, 'Dây thun TPU', ['39262010']);
+    check('4c. bấm "Loại khác" qua facts[], AI vẫn ra dòng có tên -> 39262090', conLai.hs === '39262090' && conLai.bao === true, conLai);
+  }
+
   // ── 5. Đơn vị kiểm phủ định trực tiếp, không đoán mò khi >= 2 câu nhị phân mở, và ReDoS Luật 6b ──────────
   if (docTraLoiMod) {
     check('5a. khopMenhDe("không gắn đinh", "gắn đinh") === PHU_DINH',

@@ -30,7 +30,7 @@ const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
-const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
+const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi, cauChonDaHoiCuaTen } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
@@ -325,6 +325,8 @@ async function handler(req, res) {
         tichLuy = `${tichLuy} | Bổ sung: ${boSungList[i]}`;
       }
     }
+    // Lựa chọn khách gửi trong facts[] chỉ có hiệu lực cho đúng tên hàng đã được hỏi: đưa cho động cơ những câu máy nhớ đã hỏi cho tên này.
+    const cauChonDaHoi = attrs.facts?.length ? cauChonDaHoiCuaTen([...lichSuLuot, layNhoLuotHoi(taoKhoaLuot({ kenhGoi, tier, tenHang: tenHangTruocGc }))]) : [];
     // S9 (ADR-0021) — cờ HS_GHEP_CHUOI mặc định TẮT. Bật: lượt của kênh chữ tự do qua Cổng được bộ ghép chuỗi xét TRƯỚC động cơ
     // (0 lượt LLM). Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay; không thì động cơ chạy như cũ và phản hồi mang thêm khối
     // `ghepChuoi`. Tắt hoặc lượt ngoài kênh: `gc` là null, mọi dòng dưới đây cho đầu ra y như trước.
@@ -354,7 +356,7 @@ async function handler(req, res) {
     const tienTrinh = {};
     const chay = async (quyen) => {
       const t0 = Date.now();
-      const kq = await classify(attrs, { tier, debug, kenhGoi, hanChotMs: started + tran, doTienTrinh: tienTrinh, ...(lichSuLuot.length ? { lichSuLuot } : {}) });
+      const kq = await classify(attrs, { tier, debug, kenhGoi, hanChotMs: started + tran, doTienTrinh: tienTrinh, ...(lichSuLuot.length ? { lichSuLuot } : {}), ...(cauChonDaHoi.length ? { cauChonDaHoi } : {}) });
       // #2695: tên chuẩn của vòng 1 có thể bỏ cụm số + đơn vị kỹ thuật khách đã ghi ("2.2w") — nối lại vào chữ tìm kiếm
       // của phản hồi (chỉ phản hồi; không vào động cơ, không vào prompt). Sau cùng cờ HS_THONG_SO_VAO_HO_SO (tắt = như main).
       if (batThongSoKhach) noiCumKyThuat(kq, attrs);

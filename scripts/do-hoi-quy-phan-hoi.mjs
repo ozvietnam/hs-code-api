@@ -749,6 +749,7 @@ function kiemDocTraLoiBoSung(ca, M) {
     if (dieuKienDat.mustKeepPrevHs6 && g?.prevHs6 !== dieuKienDat.mustKeepPrevHs6) {
       loi.push(`giuPhanNhomLuotTruoc=${JSON.stringify(g)} (kỳ vọng prevHs6=${dieuKienDat.mustKeepPrevHs6})`);
     }
+    if (dieuKienDat.mustFollowAi && g) loi.push(`giuPhanNhomLuotTruoc=${JSON.stringify(g)} (kỳ vọng theo mã AI)`);
     return loi;
   }
 
