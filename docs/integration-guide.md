@@ -210,8 +210,8 @@ Bất biến Cổng được dựa vào: **mỗi dòng luôn có đủ K1–K7**
 | K2 | Không `kiemMa` → `CHUA_KIEM` (`CHUA_KIEM_MA`). `kiemMa: true` → đường `lib/classify.js` sẵn có, **mỗi dòng một lượt** (song song `HS_DECL_CHECK_K2_PARALLEL`, mặc định 3), trong `withPrivateData`; `girRulesApplied`, `canCuPhapLy` nguyên văn ở cấp dòng; gói căn cứ H1 cho "Loại khác"/tiền lệ. MVP: K2 tối đa `CANH_BAO` | `MA_KHOP`, `KHAC_NHOM`, `KHAC_PHAN_NHOM`, `KHAC_DONG_8_SO`, `LOAI_KHAC_KHOP_ANH_EM`, `TIEN_LE_MO_TA_TUONG_TU_MA_KHAC`, `NEED_FACTS`, `NO_PRIVATE_LLM` |
 | K3 | So `thueSuatKhai` với `data/tax.json` (MFN, thông thường, ACFTA theo xuất xứ). Ngày đăng ký khác năm của biểu → lệch chỉ `CANH_BAO`. ACFTA theo năm: chờ #336 (ghi trong `canhBao`) | `THUE_SUAT_KHOP_BIEU`, `THUE_SUAT_KHAI_LECH_BIEU`, `MA_KHONG_CO_TRONG_BIEU`, `KHONG_KHAI_THUE_SUAT` |
 | K4 | `lib/acfta.js` (loại trừ "(-CN)", `needsReview`, ACFTA > MFN); xung đột xuất xứ bằng từ khoá (`HEURISTIC`); chứng từ C/O → `CHUA_KIEM` | `ACFTA_LOAI_TRU_CN`, `XUAT_XU_KHONG_THUOC_ACFTA`, `KHAI_ACFTA_KHONG_CO_CO`, `CO_THE_HUONG_ACFTA`, `ORIGIN_CONFLICT`, `CHUNG_TU_CO` |
-| K5 | Chính sách theo mã (`/api/tax`) so với `giayPhepCo`; nhãn hiệu rủi ro cao/đã đăng ký giám sát; theo bản chất hàng → `CHUA_KIEM`. Tối đa `CANH_BAO` | `CAN_KTCN_GIAY_PHEP`, `NHAN_HIEU_DUOC_BAO_HO`, `THEO_BAN_CHAT_HANG` |
-| K6 | Tự suy: trị giá 0, thiếu điều kiện giao hàng, đơn giá bất thường; so giá tham chiếu → luôn `CHUA_KIEM` | `TRI_GIA_BANG_0`, `THIEU_DIEU_KIEN_GIAO_HANG`, `SO_GIA_THAM_CHIEU` |
+| K5 | Chính sách theo mã (`/api/tax`) so với `giayPhepCo`; nhãn hiệu rủi ro cao/đã đăng ký giám sát; theo bản chất hàng → `CHUA_KIEM` (#243/#322). Tối đa `CANH_BAO` | `CAN_KTCN_GIAY_PHEP`, `NHAN_HIEU_DUOC_BAO_HO`, `THEO_BAN_CHAT_HANG` |
+| K6 | Tự suy: trị giá 0, thiếu điều kiện giao hàng, đơn giá bất thường; so giá tham chiếu → luôn `CHUA_KIEM` (Q5) | `TRI_GIA_BANG_0`, `THIEU_DIEU_KIEN_GIAO_HANG`, `SO_GIA_THAM_CHIEU` |
 | K7 | Chỉ qua `lib/legal-basis.js#canCuHoSo`: chương 84/85/90 + dấu hiệu tháo rời → Điều 8, 9.1, 9.2.b (`HEURISTIC`); luôn kèm gợi ý tài liệu kỹ thuật Điều 10.1.d. `dieuKhoan` = nguyên văn `cite()` | `CO_THE_PHAI_DANG_KY_DANH_MUC`, `TAI_LIEU_KY_THUAT_KHI_LAY_MAU` |
 
 `usage` chỉ trả cho khoá dịch vụ có tên (mảng rỗng khi không `kiemMa`). Mọi lượt chạy trong `withPrivateData` bất kể ai gọi; `X-OZ-Chia-Se: 0`
@@ -234,13 +234,17 @@ báo lấy từ `error`).
 **Đầu ra** (`HoSoGiaiTrinh`, spec 5.3; chỉ thêm trường, Cổng passthrough):
 
 ```
-{ loai, goiCanCu: { maKhai: { maHs }, maHaiQuan?: { maHs } },   // gói đầy đủ: POST /api/evidence-pack
+{ loai, goiCanCu: { maKhai: GoiCanCu, maHaiQuan?: GoiCanCu },   // khoá nội bộ: nguyên văn buildEvidencePack; khách: xem dưới
   soSanhCap?, soSanh: [{ tieuChi, maKhai, maHaiQuan, nguon: NguonTrichDan[], evidence[] }],
   danYLapLuan: [{ luanDiem, canCu: NguonTrichDan[], basis, choMa: "MA_KHAI"|"MA_HAI_QUAN", evidence[], source }],
   diemYeu[], banNhap: { tieuDe, noiDung, choTrong[] }, hoSoKemTheo[], mucKho: "THONG_THUONG"|"KHO"|"RAT_KHO",
   goiYChuyenGia: { nen, lyDo[] }, trichDanBiLoai[], canhBao[],
+  rutGonChoLlm: { kichThuocGoc, kichThuocGuiLlm, tran, soPhanTuDaLuoc, cach[] } (chỉ khoá nội bộ thấy),
   phienBanBoSoan, phienBanGoiCanCu, phienBanBieuThue, dongCo: { provider, model } (chỉ khoá nội bộ thấy), disclaimer, usage? }
 ```
+
+Khách (Cổng OZ) nhận `goiCanCu` mỗi mã một bản gọn `{ maHs, tienLe: { trangThai, conLai?, items[], tienLeMaKhac[] } }`, mỗi tiền lệ còn
+`soHieu`, `ngay`, `maKetLuan`; cần cả gói thì gọi `POST /api/evidence-pack`.
 
 `NguonTrichDan` = `{ backend: "hs-code-api", duongDan, phienBan, maThamChieu, … }` — luôn trỏ một phần tử của gói `/api/evidence-pack`
 (`duongDan` dạng `/api/evidence-pack#goiCanCu.maKhai.chuGiai.items[2]`; ý kiến WCO trỏ `xemToanVan` kèm `banQuyen`).
@@ -249,7 +253,8 @@ báo lấy từ `error`).
 1. Gói căn cứ H1 được rút gọn có kiểm soát (≤ 40 000 ký tự JSON) trước khi đưa LLM: chú giải trích **nguyên văn theo đoạn**
    (đoạn đầu + đoạn khớp từ khoá mô tả, nhắc nhóm của hai mã, mệnh đề loại trừ; chỗ lược ghi "[…]"), điều khoản TT 85/2026 giữ
    nguyên trích, GIR giữ đủ, WCO/tiền lệ cắt độ dài, thuế chỉ thuế suất. Mỗi phần tử trích được mang **mã tham chiếu**
-   (`K.viTri`, `K.cg.NHOM`, `K.tt85.6.1`, `K.gir.1`, `H.wco.842720/1`, `H.tl.1`…; K = mã khai, H = mã Hải quan).
+   (`K.viTri`, `K.cg.NHOM`, `K.tt85.6.1`, `K.gir.1`, `H.wco.842720/1`, `H.tl.1`…; K = mã khai, H = mã Hải quan). Cách rút gọn
+   trả về ở `rutGonChoLlm.cach`.
 2. LLM chỉ dẫn qua `[[mã tham chiếu]]`; máy thay bằng trích dẫn dựng từ gói (nhãn GIR từ `lib/gir.js`, điều khoản từ
    `lib/legal-basis.js`, số hiệu tiền lệ từ kho).
 3. Hậu kiểm (`lib/citation-guard.js#removeUnverified`): mọi số hiệu văn bản (kể cả số TB-TCHQ/công văn TCHQ), tên luật, nhãn GIR,

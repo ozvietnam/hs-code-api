@@ -161,7 +161,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -171,7 +171,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -374,7 +374,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -384,7 +384,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -587,7 +587,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -597,7 +597,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -656,7 +656,8 @@
       "evidence": [
        "MISSING_VOLTAGE: Nhóm 8516 — thiếu Điện áp trong mô tả ECUS",
        "MISSING_APPLIANCEFUNCTION: Nhóm 8516 — thiếu Chức năng thiết bị trong mô tả ECUS",
-       "đã đọc được: Công suất: \"1500W\""
+       "đã đọc được: Công suất: \"1500W\"",
+       "điểm bộ chấm 73/100 (ACCEPTABLE); trừ: CONDITION_DEFAULTED −5, MISSING_VOLTAGE −8, MISSING_APPLIANCEFUNCTION −8, RECOMMENDED_MODELNUMBER −3, RECOMMENDED_FREQUENCY −3"
       ],
       "nguon": [
        {
@@ -673,7 +674,9 @@
         "duongDan": "data/chapter-declaration-fields.json"
        }
       ],
-      "loiKhuyen": true
+      "loiKhuyen": true,
+      "diem": 73,
+      "mucDiem": "ACCEPTABLE"
      },
      {
       "nhom": "K2",
@@ -804,7 +807,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -814,7 +817,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -928,7 +931,9 @@
         "duongDan": "data/chapter-declaration-fields.json"
        }
       ],
-      "loiKhuyen": true
+      "loiKhuyen": true,
+      "diem": 52,
+      "mucDiem": "WEAK"
      },
      {
       "nhom": "K2",
@@ -1052,7 +1057,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -1062,7 +1067,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1296,7 +1301,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -1306,7 +1311,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1489,7 +1494,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -1499,7 +1504,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1682,7 +1687,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -1692,7 +1697,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1740,7 +1745,8 @@
       "evidence": [
        "MISSING_VOLTAGE: Nhóm 8516 — thiếu Điện áp trong mô tả ECUS",
        "MISSING_APPLIANCEFUNCTION: Nhóm 8516 — thiếu Chức năng thiết bị trong mô tả ECUS",
-       "đã đọc được: Công suất: \"1500W\""
+       "đã đọc được: Công suất: \"1500W\"",
+       "điểm bộ chấm 73/100 (ACCEPTABLE); trừ: CONDITION_DEFAULTED −5, MISSING_VOLTAGE −8, MISSING_APPLIANCEFUNCTION −8, RECOMMENDED_MODELNUMBER −3, RECOMMENDED_FREQUENCY −3"
       ],
       "nguon": [
        {
@@ -1757,7 +1763,9 @@
         "duongDan": "data/chapter-declaration-fields.json"
        }
       ],
-      "loiKhuyen": true
+      "loiKhuyen": true,
+      "diem": 73,
+      "mucDiem": "ACCEPTABLE"
      },
      {
       "nhom": "K2",
@@ -1879,7 +1887,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -1889,7 +1897,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1992,7 +2000,9 @@
         "duongDan": "data/chapter-declaration-fields.json"
        }
       ],
-      "loiKhuyen": true
+      "loiKhuyen": true,
+      "diem": 52,
+      "mucDiem": "WEAK"
      },
      {
       "nhom": "K2",
@@ -2107,7 +2117,7 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
@@ -2117,7 +2127,7 @@
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",

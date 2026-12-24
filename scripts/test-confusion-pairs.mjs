@@ -284,7 +284,7 @@ check(
     && lk8537[0].side === 'correct'
     && lk8537[0].matchedPrefix === '85371019'
     && lk8537[0].precedents.length === 3,
-  JSON.stringify(lk8537.slice(0, 5).map((e) => [e.id, e.side, e.matchedPrefix, e.precedents.length, e.sourceRefs.length]))
+  JSON.stringify(lk8537.slice(0, 5).map((e) => [e.id, e.side, e.matchedPrefix, e.origin, e.precedents.length, e.sourceRefs.length]))
 );
 check(
   'lookupByHs(85371019): MT-027 (tier 2 có CV sourceRef) đứng #2, MT-014 (tier 1 grok-mt) đứng #3, BM-06 (tier 0 grok-deep) đứng sau cả BM-13 và MT-014',
@@ -472,13 +472,13 @@ try {
   const nt10 = cp.getEntry('NT-10');
   const nt11 = cp.getEntry('NT-11');
   check(
-    'NT-10 và NT-11 tồn tại, group=noi-that-do-choi, verified=false, không lộ nơi soạn, có sourceRefs pháp lý chuẩn',
+    'NT-10 và NT-11 tồn tại, group=noi-that-do-choi, origin=agent-evidence, verified=false, có sourceRefs pháp lý chuẩn',
     Boolean(nt10 && nt11)
       && nt10.group === 'noi-that-do-choi' && nt11.group === 'noi-that-do-choi'
-      && !('origin' in nt10) && !('origin' in nt11)
+      && nt10.origin === 'agent-evidence' && nt11.origin === 'agent-evidence'
       && nt10.verified === false && nt11.verified === false
       && nt10.sourceRefs.length >= 2 && nt11.sourceRefs.length >= 2,
-    JSON.stringify({ nt10: nt10 && [nt10.group, nt10.verified, nt10.sourceRefs.length], nt11: nt11 && [nt11.group, nt11.verified, nt11.sourceRefs.length] })
+    JSON.stringify({ nt10: nt10 && [nt10.group, nt10.origin, nt10.verified, nt10.sourceRefs.length], nt11: nt11 && [nt11.group, nt11.origin, nt11.verified, nt11.sourceRefs.length] })
   );
   check(
     'NT-10 và NT-11 đúng hai phía mã HS sống trong data/tax.json',

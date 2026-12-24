@@ -228,6 +228,11 @@ check(
       && tb.ministry === 'BCT' && tb.ministryLabel === 'Bộ Công Thương' && /danh mục: 33\/2026\/TT-BCT\./.test(tb.legalBasis) && !/TT-BYT/.test(tb.legalBasis), tb);
   check('CA NGƯỢC rủi ro cao: đòi đăng ký kiểm tra (Điều 83), có cơ quan kiểm tra',
     cao.documents.some((d) => /đăng ký kiểm tra nhà nước về chất lượng \(Điều 83/.test(d)) && !cao.documents.some((d) => /^Rủi ro trung bình/.test(d)) && Boolean(cao.agency) && cao.ministry === 'BKHCN', cao);
+  const kinh = cl('70071110');
+  check('dòng bảng ghi thủ tục kiểm tra mà cột mức là trung bình (49/2026/TT-BXD, kính ô tô): theo cột mức',
+    kinh.documents.some((d) => /^Rủi ro trung bình: công bố hợp quy/.test(d)) && !kinh.documents.some((d) => /^Rủi ro cao/.test(d)) && !('agency' in kinh) && kinh.ministry === 'BXD' && /49\/2026\/TT-BXD/.test(kinh.legalBasis), kinh);
+  const cu = cl('73084010');
+  check('danh mục của mã chỉ ở văn bản đã hết hiệu lực một phần (1182/QĐ-BCT): căn cứ kèm thông tư đang hiệu lực cùng bộ', /1182\/QĐ-BCT/.test(cu.legalBasis) && /33\/2026\/TT-BCT/.test(cu.legalBasis), cu.legalBasis);
   check('mã còn phải đối chiếu tên hàng: giữ bản chung, ghi rõ hồ sơ của từng mức',
     chuaRo.documents.some((d) => /^Rủi ro cao/.test(d)) && chuaRo.documents.some((d) => /^Rủi ro trung bình/.test(d)), chuaRo);
 }

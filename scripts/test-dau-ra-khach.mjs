@@ -60,12 +60,12 @@ function goi(cong, { khoa = null, query = {}, body } = {}) {
 }
 
 const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc', 'embedPool',
-  'provider', 'providers', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor', 'ozCount']);
+  'provider', 'providers', 'reviewNoteVi', 'evidenceTrace', 'rutGonChoLlm', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor', 'ozCount']);
 const RE_MOC_GIO = /^(?:ms|ms[A-Z]\w*|\w+Ms)$/;
-const RE_DUONG_DAN = /(?:^|[\s("'`])(?:lib|scripts|data|docs|legacy)\/|\b[\w-]+\.(?:m?js|jsonl?|py|md)\b/;
+const RE_DUONG_DAN = /(?:^|[\s("'`])(?:lib|scripts|data|docs|legacy)\/|\b[\w-]+\.(?:m?js|jsonl?|py|md)\b|\.jsonl\b/;
 
 /** Chuyện trong nhà (#3233): số phiếu, tên bộ máy và máy trạm, tên công tắc, việc còn nợ, ai duyệt lúc nào. */
-const RE_CHUYEN_NHA = /grok|\bagent-|\bagy\b|Antigravity|\bCEO\b|\bissue\b|\bOCR\b|\(Q\d\)|(?<![\p{L}\d])#\d{3,4}(?!\d)|ADR-\d|OZV-\d|\bHS_[A-Z]|AI vòng \d|máy đã loại/u;
+const RE_CHUYEN_NHA = /grok|\bagent-|\bagy\b|Antigravity|\bCEO\b|\bissue\b|\bOCR\b|\(Q\d\)|(?<![\p{L}\d])#\d{3,4}(?!\d)|ADR-\d|OZV-\d|\bHS_[A-Z]|AI vòng \d|máy đã loại|hs-code-api #|\bM-\d\d\b|phu: ?true|SỬA trong|\bprod\b|Ca thật|earlyExit|(?<!^)NEED_FACTS/u;
 
 /** Mọi chỗ rò trong một phản hồi; `usage` là phần của khoá dịch vụ (Cổng tự gỡ) nên không soi. */
 function roRi(x, duong = '') {
@@ -74,7 +74,7 @@ function roRi(x, duong = '') {
   return Object.entries(x).flatMap(([k, v]) => {
     if (k === 'usage') return [];
     const day = Array.isArray(x) ? `${duong}[]` : `${duong}.${k}`;
-    const cam = !Array.isArray(x) && (KHOA_CAM.has(k) || k.startsWith('_') || (typeof v === 'number' && RE_MOC_GIO.test(k)));
+    const cam = !Array.isArray(x) && (KHOA_CAM.has(k) || k.startsWith('_') || (k === 'origin' && 'declaredHs' in x) || (typeof v === 'number' && RE_MOC_GIO.test(k)));
     return cam ? [day] : roRi(v, day);
   });
 }
@@ -89,9 +89,9 @@ const MAU = {
     canCuPhapLy girRulesApplied girDisclaimer resolver decisionAdvisory confusionWarning antiPatternWarnings soTay hoiTheoSoTay ghepChuoi
     candidates dossier rankingSignals engine llmError degraded cached khoDapAn phienBanDuLieu engineVersion onDinh onDinhCanCu`),
   dossier: tach('product mic decision supplier declarationOptions hypotheses alternatives'), // ERP đọc `hypotheses`, `alternatives` để dựng khung "Căn cứ từng bước 4, 6, 8 số"
-  suggest: tach(`status nextAction suggestions evidence evidenceTrace girRulesApplied girDisclaimer canCuPhapLy chapterGuidance
+  suggest: tach(`status nextAction suggestions evidence girRulesApplied girDisclaimer canCuPhapLy chapterGuidance
     precedentMatches rankingSignals antiPatternWarnings confusionWarning notesCoverage explanatoryNote sen soTay originAssessment
-    queryUnderstanding glossaryTranslation brandHint engine degraded llmError cached usage results total truncated`),
+    queryUnderstanding glossaryTranslation brandHint engine degraded llmError cached usage results total truncated residualAdvisory llmRejectedCodes`),
   describe: tach(`declaration customsDescription descriptionMeta compliance trademarkRisk policyByHs hsCode attributesUsed contextUsed
     degraded llmError gon usage`),
   identify: tach(`frame xacMinh thieuTruong loi questions canCuCauHoi anh anhBoVi goiYChuong xacMinhKetQua hoSo degraded llmError usage`),
@@ -182,8 +182,12 @@ for (const [vao, ra] of [
   const t0 = Date.now(); boNoiBo('a.js#'.repeat(40000)); boNoiBo('x.json '.repeat(40000)); boNoiBo('data/'.repeat(40000) + '.js');
   check('40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000, String(Date.now() - t0));
 }
-check('lời giải thích của từ điển: giữ phần dẫn biểu thuế, bỏ nhật ký sửa lỗi', JSON.stringify(boNoiBo({ whyVi: '8525.81 camera tốc độ cao — đo OZV-1322: AI lệch', sourceVi: 'Nhóm 72.11: khổ hẹp (vd 72111919). Ca thật #1006: x', nameVi: 'thép #304 (prod)' }))
-  === '{"whyVi":"8525.81 camera tốc độ cao","sourceVi":"Nhóm 72.11: khổ hẹp (vd 72111919).","nameVi":"thép #304 (prod)"}');
+// Bất biến: cửa ra chỉ bỏ hoặc giữ trường theo tên, không sửa chữ. Chữ khách gõ ra tới phản hồi nguyên vẹn dù trùng tiếng lóng trong nhà.
+const CHU_KHACH = 'Bút dịch thông minh quét chữ, OCR tiếng Anh, chip AI, hộp ghi CEO Oz, bản prod #123, mã OZV-9 (đang chờ OCR lại), xuất trình; Ca thật 26/11, M-32';
+{
+  const o = Object.fromEntries(['tenHang', 'reason', 'nameVi', 'whyVi', 'reasonVi', 'ghiChu', 'noteVi', 'description', 'canCuVi', 'luuY', 'nguon', 'missing'].map((k) => [k, k === 'missing' ? [CHU_KHACH] : CHU_KHACH]));
+  check('chữ khách ở ô nào cũng qua cửa ra nguyên vẹn', JSON.stringify(boNoiBo(o)) === JSON.stringify(o), boNoiBo(o));
+}
 check('engine dạng chuỗi của suggest giữ nguyên', boNoiBo({ engine: 'deterministic' }).engine === 'deterministic');
 
 // ---------- 2. Từng cổng, người gọi là khách ----------
@@ -210,7 +214,8 @@ const CA = [
   ['dataset', 'ý kiến WCO', { query: { resource: 'wco_opinions', hs: '902620' } }], ['dataset', 'ý kiến WCO toàn văn', { query: { resource: 'wco_opinions', hs: '902620', n: '1' } }],
   ['destination-facts', 'có dữ liệu', { query: { quocGia: 'qatar' } }], ['destination-facts', 'chưa có dữ liệu', { query: { quocGia: 'chile' } }],
   ['dataset', 'ý kiến WCO mọi bản', { query: { resource: 'wco_opinions', hs: '2106', chiTiet: '1' } }],
-  ['dataset', 'cây đủ', { query: { resource: 'hs_tree', hs: '17029091' } }], ['dataset', 'gói bậc', { query: { resource: 'goi_bac', nut: '8471' } }],
+  ['dataset', 'cây đủ', { query: { resource: 'hs_tree', hs: '17029091' } }], ...['8471', '2901', '281820', '6907'].map((nut) => ['dataset', `gói bậc ${nut}`, { query: { resource: 'goi_bac', nut } }]),
+  ['dataset', 'phải đọc', { query: { resource: 'phai_doc', hs: '8471' } }], ['dataset', 'cặp PT-13', { query: { resource: 'confusion_pairs', q: 'tấm bảo vệ gầm xe' } }],
   ['dataset', 'căn cứ hai mã', { query: { resource: 'evidence_pack' }, body: { maHs: ['84271000', '84272000'], moTa: 'xe nâng người' } }],
   ['dataset', 'hiệu lực văn bản', { query: { resource: 'legal_status', soHieu: '74/2018/NĐ-CP' } }], ['dataset', 'khung kiểm tra', { query: { resource: 'ktcn_regime' } }],
   ['dataset', 'thủ tục đủ', { query: { resource: 'policy_procedures', hs: '84145199' } }], ['dataset', 'nhu cầu', { query: { resource: 'demand' } }],
@@ -222,6 +227,8 @@ const CA = [
   ['classify', 'AI trả lời', { ai: true, body: HUYET_AP }], ['classify', 'AI trả lời, gọn', { ai: true, body: { ...HUYET_AP, gon: true } }],
   ['identify', 'AI trả lời', { ai: true, body: { tenHang: HUYET_AP.tenHang } }], ['describe', 'AI trả lời', { ai: true, body: GIAY }],
   ['suggest', 'AI trả lời', { ai: true, body: { description: GIAY.productName } }],
+  ['suggest', 'có ý kiến WCO', { ai: true, body: { description: 'radar' } }], ['dataset', 'tiền lệ gần, có ý kiến WCO', { query: { resource: 'precedents', q: 'radar' } }],
+  ['dataset', 'tiền lệ theo biểu cũ', { query: { resource: 'precedents', q: 'súng bắn điện đồ chơi xyz' } }],
   ['describe', 'giải trình', { ai: true, query: { mode: 'dispute' }, body: { loai: 'TRANH_CHAP_MA', maKhai: '84271000', maHaiQuan: '84272000', moTaHang: 'Xe nâng người chạy điện' } }],
   ['classify', 'soát tờ khai', { query: { mode: 'check' }, body: { dongHang: [{ stt: 1, moTa: 'Giày thể thao nam mũ vải đế cao su', maHs: '64041190', xuatXu: 'CN', thueSuatKhai: { nk: '0', loai: 'ACFTA' } }] } }],
 ];
@@ -255,19 +262,44 @@ const hoi = boNoiBo({ status: 'NEED_FACTS', results: [], canCuPhapLy: { trangTha
 check('lượt đang hỏi: căn cứ chỉ còn trạng thái, không chép lại các bước và điều khoản', JSON.stringify(hoi.canCuPhapLy) === '{"trangThai":"THIEU_DU_KIEN"}', hoi);
 check('đã có mã: giữ nguyên văn điều khoản', Boolean(cong.canCuPhapLy.dieuKhoan) === Boolean(chinh.canCuPhapLy.dieuKhoan) && Object.keys(cong.canCuPhapLy.dieuKhoan).length > 0);
 check('khách nhận mã, lý do, căn cứ y như bản đủ', cong.results.length > 0 && loi(cong) === loi(chinh), [cong.results, chinh.results]);
-// Hai cổng tra danh sách: khách nhận bản gọn ở nguồn, ERP nhận bản đủ.
+// Hai cổng tra danh sách: khách nhận bản gọn, ERP nhận bản đủ như trước.
 const tra = async (resource, hs, khoa) => (await goi('dataset', { query: { resource, hs }, khoa })).j;
-for (const hs of ['39269099', '85423100', '3926']) {
+for (const hs of ['39269099', '85423100', '3926', '38012000']) {
   const [khach, du] = [await tra('precedents', hs, 'khoa-cong-thu'), await tra('precedents', hs, 'khoa-erp-thu')];
-  const so = (ds) => ds.map((x) => `${x.tbTchqNumber} ${x.outcome || hs}`).sort().join('|');
-  check(`tiền lệ ${hs}: dưới 8.500 ký tự, ${hs.length === 8 ? 'đủ mọi số hiệu và mã kết luận' : 'nói rõ còn bao nhiêu'}`, JSON.stringify(khach).length < 8500 && du.items.length > 0
-    && (hs.length === 8 ? so(khach.items) === so(du.items) : khach.items.length + (khach.conLai || 0) === du.items.length), [JSON.stringify(khach).length, so(khach.items), so(du.items)]);
-  check(`tiền lệ ${hs}: khoá ERP còn tên tệp để truy nguồn`, du.items.some((x) => x.sourceFile), du.items[0]);
+  const so = (x) => `${x.tbTchqNumber || x.source?.reference} → ${x.outcome || x.hsCode}`;
+  check(`tiền lệ ${hs}: dưới 8.500 ký tự, đủ mọi số hiệu và mã kết luận, không mục rỗng`, JSON.stringify(khach).length < 8500 && du.items.length > 0 && khach.items.every((x) => x.productName || x.description)
+    && [...khach.items.map(so), ...(khach.soHieuConLai || [])].sort().join() === du.items.map(so).sort().join(), [JSON.stringify(khach).length, khach.items.map(so), khach.soHieuConLai]);
+  check(`tiền lệ ${hs}: khoá ERP còn tên tệp để truy nguồn`, du.items.some((x) => x.sourceFile || x.source), du.items[0]);
 }
 const lap = await tra('confusion_pairs', '84713020', 'khoa-cong-thu');
-check('cặp dễ nhầm của máy tính xách tay: không kéo cặp về máy in, bộ điều khiển nhiệt', !/máy in|nhiệt/i.test(JSON.stringify(lap)) && (await tra('confusion_pairs', '84713020', 'khoa-erp-thu')).entries.length > 0, lap);
+check('cặp chỉ trùng bốn số (laptop): không nằm chung với cặp của mã, cũng không biến mất im lặng', lap.found === true && lap.entries.length === 0 && lap.cungNhomBonSo.length === lap.total
+  && lap.cungNhomBonSo.every((e) => e.id && e.nameVi && e.correctHs.length) && lap.ghiChuCungNhom.length > 40 && (await tra('confusion_pairs', '84713020', 'khoa-erp-thu')).entries.every((e) => e.origin), lap);
 const tuDien = await tra('confusion_pairs', '85371099', 'khoa-cong-thu');
 check('cặp dễ nhầm nhiều nhất kho: dưới 8.500 ký tự, mục nào cũng có mã đúng', JSON.stringify(tuDien).length < 8500 && tuDien.entries.length > 0 && tuDien.entries.every((e) => e.correctHs?.length && e.nameVi), JSON.stringify(tuDien).length);
+// Giải trình: khách không nhận trọn gói căn cứ nhưng còn số hiệu tiền lệ của từng mã; ERP nhận đủ.
+aiTraLoi = true;
+const GT = { query: { mode: 'dispute' }, body: { loai: 'TRANH_CHAP_MA', maKhai: '39269099', maHaiQuan: '84733010', moTaHang: 'Bo mạch máy tính' } };
+const [gtKhach, gtDu] = [(await goi('describe', { ...GT, khoa: 'khoa-cong-thu' })).j, (await goi('describe', { ...GT, khoa: 'khoa-erp-thu' })).j];
+check('giải trình: khách còn số hiệu, ngày, mã kết luận của tiền lệ cho cả hai mã; ERP còn trọn gói', ['maKhai', 'maHaiQuan'].every((k) => gtKhach.goiCanCu[k].tienLe.items.every((x) => x.soHieu && x.ngay && x.maKetLuan) && gtKhach.goiCanCu[k].tienLe.items.length === (gtDu.goiCanCu[k].tienLe.items || []).length)
+  && Boolean(gtDu.rutGonChoLlm) && JSON.stringify(gtDu.goiCanCu).length > 50000 && JSON.stringify(gtKhach).length < 9000, [JSON.stringify(gtKhach.goiCanCu).slice(0, 400)]);
+{
+  const tra = async (khoa) => (await goi('dataset', { query: { resource: 'precedents', maTb: '3672' }, khoa })).j.items[0];
+  const [{ precedent: k, finalHsCode }, { precedent: e }] = [await tra('khoa-cong-thu'), await tra('khoa-erp-thu')];
+  check('tiền lệ viết theo biểu cũ: khách thấy mã gốc và biểu gốc cạnh mã suy ra; ERP y như trước', k.hsCodeGoc === '22029030' && k.bieuThueGoc === '2017' && finalHsCode === '22029950' && !('hsCodeGoc' in e) && /22029030/.test(e.technicalSpec), k);
+}
+// Hai người gọi hỏi cùng một món: mỗi bên nhận lời của mình, không lấy nhầm bản đệm của bên kia.
+{
+  const banQuyen = async (khoa) => (await goi('suggest', { body: { description: 'radar' }, khoa })).j.precedentMatches?.map((m) => m.banQuyen).filter(Boolean) || [];
+  const [khach, erp, khach2] = [await banQuyen('khoa-cong-thu'), await banQuyen('khoa-erp-thu'), await banQuyen('khoa-cong-thu')];
+  check('gợi ý: tuyên bố bản quyền WCO theo người gọi, kể cả lượt lấy từ bản đệm', khach.length > 0 && khach.every((c) => /Tổ chức Hải quan Thế giới/.test(c) && !/CEO/.test(c)) && erp.every((c) => /CEO/.test(c)) && erp.length === khach.length && JSON.stringify(khach) === JSON.stringify(khach2), [khach, erp]);
+}
+// Chữ khách qua từng cổng: mọi chuỗi khách nhận có chữ của khách đều y hệt một chuỗi trong bản đủ.
+const chuoi = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(chuoi) : []);
+for (const [cong, vao] of [['classify', { body: { tenHang: CHU_KHACH } }], ['suggest', { body: { description: CHU_KHACH } }], ['describe', { body: { productName: CHU_KHACH, hsCode: '85437090' } }], ['search', { query: { q: CHU_KHACH } }]]) {
+  const [a, b] = [chuoi((await goi(cong, { ...vao, khoa: 'khoa-cong-thu' })).j), new Set(chuoi((await goi(cong, { ...vao, khoa: 'khoa-erp-thu' })).j))].map((x) => (Array.isArray(x) ? x.filter((c) => /quét chữ/.test(c)) : x));
+  check(`${cong}: chữ khách gõ ra tới phản hồi nguyên vẹn`, a.length > 0 && a.every((c) => b.has(c)), a.filter((c) => !b.has(c)));
+}
+aiTraLoi = false;
 check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.usage), Object.keys(cong));
 
 console.log(`\n${pass} pass, ${fail} fail`);

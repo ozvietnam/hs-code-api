@@ -113,14 +113,11 @@ const llmTier = require('../lib/llm-tier.js');
       loc({ needed: false, reasons: [] }).missing.length === 0 && loc({ needed: false, reasons: [] }).nextAction.duDuKien === true && loc({ needed: true, reasons: ['x'] }).nextAction.duDuKien === false, loc({ needed: false, reasons: [] }));
   }
   {
-    // #3233: khách đã trả lời "không" cho điều kiện loại trừ (UNMET kèm câu trích) là ĐÃ BIẾT, khác với chưa biết (L6).
-    const top = (status) => ({ hs: '64041190', confidence: 90, conditions: [{ fact: 'mũ bằng vải dệt', status: 'MET' }, { fact: 'có gắn đinh ở đế', status }] });
-    const biet = quyDoiTrangThaiPhanLoai({ status: 'REVIEW', top: top('UNMET'), missing: [] });
-    const chua = quyDoiTrangThaiPhanLoai({ status: 'REVIEW', top: top('UNKNOWN'), missing: [] });
-    check('1g8. Đã trả lời "không" → đủ dữ kiện, không báo còn điều kiện chưa rõ; chưa trả lời → chưa đủ',
-      biet.duDuKien === true && !/Còn điều kiện/.test(biet.lyDoKhongThapVi) && chua.duDuKien === false && /Còn điều kiện/.test(chua.lyDoKhongThapVi), { biet, chua });
-    const bang = quyDoiTrangThaiPhanLoai({ status: 'RESOLVED_BY_TABLE', top: top('UNMET'), girRulesApplied: [{ rule: '1', basis: 'RULE_TABLE' }] });
-    check('1g9. Rủi ro THẤP vẫn đòi mọi điều kiện MET', bang.ruiRoChon === 'VUA' && /không thoả/.test(bang.lyDoKhongThapVi), bang);
+    // #3233: điều kiện tả một dòng khác cùng nhóm (gắn đinh → 6404.11.10) mà khách đã trả lời "không" là ĐÃ BIẾT, khác với chưa biết (L6).
+    const { laDuDuKien } = require('../lib/bang-trang-thai-phan-loai.js');
+    const du = (fact, status) => laDuDuKien({ missing: [], review: { needed: false }, top: { hs: '64041190', conditions: [{ fact: 'mũ bằng vải dệt', status: 'MET' }, { fact, status }] } });
+    check('1g8. Trả lời "không" cho dấu hiệu của dòng khác → đủ dữ kiện; chưa trả lời → chưa đủ', du('có gắn đinh ở đế', 'UNMET') === true && du('có gắn đinh ở đế', 'UNKNOWN') === false);
+    check('1g9. Ca ngược: điều kiện bắt buộc của chính mã bị hàng phủ nhận (mũ bằng da) → không phải là đã đủ', du('mũ giày bằng vật liệu dệt', 'UNMET') === false && du('mũ giày bằng vải', 'UNMET') === false);
   }
   check('1h. Ca đang HỎI, chuyên gia, không ra mã: không gắn duDuKien',
     ['NEED_FACTS', 'NEEDS_EXPERT', 'NO_CANDIDATES'].every((s) => !('duDuKien' in goi(quyDoiTrangThaiPhanLoai({ status: s }), s).nextAction)));

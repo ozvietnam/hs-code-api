@@ -200,13 +200,9 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   if (!aOutIn) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
   delete aOut.explanatoryNote; // #3228: trường đã bỏ khỏi phản hồi
-  // #3233: ý kiến WCO trùng 6 số không còn cộng 8 điểm; lý do chặn gửi khách bỏ lời cổng viết cho AI.
+  // #3233: ý kiến WCO trùng 6 số không còn cộng 8 điểm.
   const topGoc = aOut.results?.[0];
   if (topGoc?.basis?.some((b) => b.stream === 'WCO')) { topGoc.basis = topGoc.basis.filter((b) => b.stream !== 'WCO'); topGoc.confidence -= 8; }
-  if (aOut.nextAction?.reasonCode === 'GATE_BLOCKED') {
-    aOut.nextAction.reasonVi = 'Hồ sơ chưa đủ căn cứ để chọn một dòng biểu thuế.';
-    aOut.missing = [...new Set(aOut.missing.map((m) => (m.startsWith('Chưa chốt được: ') ? `Chưa chốt được: ${aOut.nextAction.reasonVi}` : m)))];
-  }
   // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
   if (!Array.isArray(aOut.results) || aOut.engine?.error) {
     const qdErr = quyDoiTrangThaiPhanLoai({
@@ -274,7 +270,7 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
     id: `confusion-pair-${al.id}`,
     description: al.verified
       ? `Cặp mã dễ nhầm ${al.id} (${al.severity}): ${al.riskSummaryVi || al.nameVi}`
-      : `[Chưa duyệt — chỉ tham khảo, không tự đổi mã] ${al.id} (${al.severity}): ${al.riskSummaryVi || al.nameVi}`,
+      : `[Chưa duyệt — chỉ tham khảo, không tự đổi mã (ADR-0017)] ${al.id} (${al.severity}): ${al.riskSummaryVi || al.nameVi}`,
   }));
   const baseWarnings = [
     ...(aOut.antiPatternWarnings || []),
@@ -300,7 +296,7 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
       advisoryOnly: !topPair.verified,
       noteVi: topPair.verified
         ? `${topPair.id} (${topPair.severity}): ${topPair.riskSummaryVi || topPair.nameVi}`
-        : `${topPair.id} (${topPair.severity}, chưa duyệt — chỉ tham khảo): ${topPair.riskSummaryVi || topPair.nameVi}`,
+        : `${topPair.id} (${topPair.severity}, chưa duyệt — chỉ tham khảo, ADR-0017): ${topPair.riskSummaryVi || topPair.nameVi}`,
       confusedWith: [...new Set([...(topPair.correctHs || []), ...(topPair.declaredHs || [])])].slice(0, 6),
       reasonsVi: [topPair.riskSummaryVi || topPair.nameVi].filter(Boolean),
       discriminatorsVi: (topPair.rules || []).slice(0, 4).map((r) => r.questionVi || r.criterionVi).filter(Boolean),
