@@ -73,7 +73,15 @@ kiem('cụm "bình thủy" đã sạch khỏi khacNhom4 và chỉ trỏ 9617 (tr
 const giay = bc1.khacNhom4.find((x) => x.khoa === 'giay');
 kiem('cụm mẫu "giay" (6403/6404) có mặt trong khacNhom4 và xếp loại (b)', Boolean(giay) && giay.phanLoai.maLoai === 'b', JSON.stringify(giay));
 const vanAnToan = bc1.khacPn6CungNhom.find((x) => x.khoa === 'van an toan');
-kiem('cụm mẫu "van an toàn" (848140/848180) có mặt trong khacPn6CungNhom và xếp loại (a)', Boolean(vanAnToan) && vanAnToan.phanLoai.maLoai === 'a' && vanAnToan.phanLoai.nhan.includes('trade-synonyms'), JSON.stringify(vanAnToan));
+// #3306: trước đây "van an toàn" là cụm (a) duy nhất của báo cáo ("nghi đích 848140 của trade-synonyms sai" vì 848140 có 0 TK / 0 TB).
+// Kho tiền lệ nạp thêm 14313/TB-CHQ (16/07/2025; van an toàn dạng van lò xo hai chiều → 8481.40.30) ⇒ đích 848140 CÓ thông báo
+// phân loại xác nhận, mối nghi bị bác: cụm chuyển sang (d) "chưa đủ căn cứ" và báo cáo không còn cụm (a) nào.
+// Loại (a) vẫn được kiểm ở phần đơn vị phanLoaiCum bên dưới.
+const dich848140 = vanAnToan?.dich.find((d) => d.ma === '848140');
+kiem('cụm mẫu "van an toàn" (848140/848180) có mặt trong khacPn6CungNhom, đích 848140 có ≥ 1 thông báo (14313/TB-CHQ) và xếp loại (d)',
+  Boolean(vanAnToan) && vanAnToan.phanLoai.maLoai === 'd' && dich848140?.soThongBao >= 1 && vanAnToan.phanLoai.nhan.includes('848140'), JSON.stringify(vanAnToan));
+kiem('báo cáo không còn cụm loại (a) nào sau khi "van an toàn" có thông báo xác nhận (#3306)',
+  [...bc1.khacNhom4, ...bc1.khacPn6CungNhom].every((x) => x.phanLoai.maLoai !== 'a'));
 
 // Kiểm tra định dạng bảng markdown không bị vỡ dòng
 const tableLines = mdDia.split('\n').filter((l) => l.startsWith('|'));

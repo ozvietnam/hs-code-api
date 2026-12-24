@@ -321,9 +321,9 @@ const runA = async () => {
   const g7326 = tbTchqGate('73269099');
   const g3824 = tbTchqGate('38249999');
   check(
-    'F1: tbTchqGate giữ nguyên 100 phần trăm (73269099 đủ 21 mục, 38249999 đủ 475 mục)',
+    'F1: tbTchqGate giữ nguyên 100 phần trăm (73269099 đủ 21 mục, 38249999 đủ 479 mục — #3306 thêm 4 TB-CHQ 2025–2026)',
     g7326.hasPrecedent === true && g7326.entries.length === 21
-      && g3824.hasPrecedent === true && g3824.entries.length === 475
+      && g3824.hasPrecedent === true && g3824.entries.length === 479
       && byteSize(g3824.entries) > 600000,
     { n7326: g7326.entries?.length, n3824: g3824.entries?.length, b3824: byteSize(g3824.entries || []) },
   );
@@ -364,7 +364,7 @@ const runA = async () => {
     { len: res5517[0].tbTchq?.length, top1: res5517[0].tbTchq?.[0]?.tbTchqNumber, total: res5517[0].tbTchqTotal },
   );
 
-  // F4: 38249999 trên results[0] giảm từ 475 mục / >600 KB xuống <= 5 mục / < 15 KB + tbTchqTotal=475 (cả khớp tên lẫn fallback)
+  // F4: 38249999 trên results[0] giảm từ 479 mục / >600 KB xuống <= 5 mục / < 15 KB + tbTchqTotal=479 (cả khớp tên lẫn fallback)
   const res3824Khop = [{ hs: '38249999' }];
   ganTbTchqChoResults(res3824Khop, {
     tenHang: 'Chất điện phân pin lithium-ion',
@@ -375,14 +375,14 @@ const runA = async () => {
   const b3824Khop = byteSize(res3824Khop[0].tbTchq || []);
   const b3824DuPhong = byteSize(res3824DuPhong[0].tbTchq || []);
   check(
-    'F4: 38249999 trên results[0] giảm từ 475 mục xuống <= 5 mục và < 15 KB, tbTchqTotal=475, 4614/TB-TCHQ hạng #1',
+    'F4: 38249999 trên results[0] giảm từ 479 mục xuống <= 5 mục và < 15 KB, tbTchqTotal=479, 4614/TB-TCHQ hạng #1',
     res3824Khop[0].tbTchq?.length === 5
       && b3824Khop < 15000
-      && res3824Khop[0].tbTchqTotal === 475
+      && res3824Khop[0].tbTchqTotal === 479
       && res3824Khop[0].tbTchq[0]?.tbTchqNumber === '4614/TB-TCHQ'
       && res3824DuPhong[0].tbTchq?.length === 5
       && b3824DuPhong < 15000
-      && res3824DuPhong[0].tbTchqTotal === 475,
+      && res3824DuPhong[0].tbTchqTotal === 479,
     { lenKhop: res3824Khop[0].tbTchq?.length, b3824Khop, top1: res3824Khop[0].tbTchq?.[0]?.tbTchqNumber, b3824DuPhong },
   );
 

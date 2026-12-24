@@ -1,5 +1,7 @@
 # 42 ca Thông báo phân loại xếp khác chữ biểu thuế
 
+> Cùng thư mục: [`luat-dung-tb-moi-luot-1.md`](luat-dung-tb-moi-luot-1.md) (luật dừng theo độ mới của thông báo) và [`hai-phieu-luot-1/`](hai-phieu-luot-1/README.md) (hai phiếu đọc 90 thông báo nửa đúc theo điều kiện sổ tay và theo bảng anh em, ngày 24/12/2026).
+
 Phân tích từng mục loại `LECH_CHUA_PHAN_XU` trong `data/ho-so/hieu-chinh-tien-le.json`, nhằm trả lời một câu hỏi:
 vì sao TB-TCHQ xếp hàng vào mã khác với cách đọc thuần chữ biểu thuế.
 
