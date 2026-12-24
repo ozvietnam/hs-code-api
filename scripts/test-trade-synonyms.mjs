@@ -449,7 +449,7 @@ console.log('\n== Từ điển không được lan sang câu không liên quan =
     );
   }
   // OZV-1257 — classify/suggest lệch băng tải 401012 (dừng 6 số) / nhựa 39269053:
-  // avoid phải loại HẲN để trade-synonyms-promote (biCam) đôn sang 401035/401036.
+  // avoid phải loại hẳn 401012 khỏi danh sách tìm.
   {
     const q = 'dây đai dẹt t10-259-e, truyền lực';
     const t10All = searchCandidates(q, { topCandidates: 50 });
