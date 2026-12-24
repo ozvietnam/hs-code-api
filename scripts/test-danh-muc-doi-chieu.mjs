@@ -59,7 +59,7 @@ for (const [muc, ds] of [['BLOCKING', DONG_VAT_SONG], ['NOTICE', ['94016100', '4
   kiem(`${ds.length} mã CITES ở mức ${muc}: cả hai dòng nói giấy phép hoặc cấm theo loài, chưa kiểm loài`, hong.length === 0, hong.join());
 }
 kiem('động vật sống: có thủ tục CITES', DONG_VAT_SONG.every((ma) => (tra(ma).policyProcedures || []).some((p) => p.code === 'cites')));
-kiem('ví dụ loài lấy tên Việt trong bảng, tối đa ba, bỏ tên bị cắt', /ví dụ Các loài thuộc bộ Linh trưởng Primates, Khỉ rú pa-li, Khỉ rú trung mỹ;/.test(dong('01061100', CITES).text) && /ví dụ Các loài thuộc bộ Cá sấu, Các loài thuộc giống Salvator, Cá sấu trung quốc;/.test(dong('42022100', CITES).text) && /ví dụ Voi châu phi;/.test(dong('96011010', CITES).text), dong('42022100', CITES).text);
+kiem('ví dụ loài lấy tên Việt trong bảng, tối đa ba, bỏ tên bị cắt', /ví dụ Các loài thuộc bộ Linh trưởng Primates, Khỉ rú pa-li, Khỉ rú trung mỹ;/.test(dong('01061100', CITES).text) && /ví dụ Các loài thuộc bộ Cá sấu, Các loài thuộc giống Salvator, Cá sấu trung quốc;/.test(dong('42022100', CITES).text) && /ví dụ Voi châu phi;/.test(dong('96011010', CITES).text) && !/, Colombia,/.test(dong('03019949', CITES).text), dong('42022100', CITES).text);
 kiem('01061100 "Khỉ đuôi dài sống Macaca fascicularis": chặn CITES', chan('01061100', 'Khỉ đuôi dài sống Macaca fascicularis').filter((l) => /17\/2023/.test(l.text)).length === 2);
 kiem('không câu nào đưa ra còn chữ "không đặt thêm giấy phép"', [...DONG_VAT_SONG, '94016100', '42022100'].every((ma) => !/không đặt thêm/iu.test(JSON.stringify([tra(ma), buildTaxLookup(ma, { origin: 'CN', gon: true })]))));
 {
