@@ -29,6 +29,11 @@ let ozNem = false;
 ozSearch.searchOzByKeyword = async () => { if (ozNem) throw new Error('kho Oz lỗi'); return { items: JSON.parse(JSON.stringify(ozItems)) }; };
 console.error = () => {};
 console.warn = () => {};
+// Bỏ tạm một mục cặp dễ nhầm để so xếp hạng có mục đó với không có. Phải bọc trước khi lib/tim-truoc.js được nạp.
+const capDeNham = require('../lib/confusion-pairs.js');
+const khopCapThat = capDeNham.matchByText;
+let boMuc = null;
+capDeNham.matchByText = (q) => khopCapThat(q).filter((h) => h.entry.id !== boMuc);
 const { classifyLoop, SYS_R1 } = require('../lib/engine-loop.js');
 const tt = require('../lib/tim-truoc.js');
 const { nhomLienQuanSoTay } = require('../lib/so-tay-gates.js');
@@ -127,6 +132,30 @@ check('kho tờ khai Oz lỗi → các nguồn còn lại vẫn chạy (8481 v�
   check('CA NGƯỢC: HS_TIM_TRUOC_NAP không phải số → mặc định 0; lớn hơn 5 → 5', tt.soNhomNap() === 0 && ((process.env.HS_TIM_TRUOC_NAP = '9'), tt.soNhomNap()) === 5);
   delete process.env.HS_TIM_TRUOC_NAP;
   delete process.env.HS_SO_TAY;
+}
+
+// ───────────────────────── 5b. Mục dễ nhầm nhiều nhóm không bỏ phiếu ─────────────────────────
+{
+  ozItems = [];
+  const nhomCua = async (tenHang, bo = null) => { boMuc = bo; const { tomTat } = await tt.timTruoc({ tenHang }); boMuc = null; return tomTat.nhom; };
+  const muc = JSON.parse(readFileSync(new URL('../data/confusion-pairs.json', import.meta.url), 'utf8')).entries;
+  const nhom4 = (e) => new Set((e.correctHs || []).map((c) => String(c).replace(/\D/g, '').slice(0, 4)));
+  const doi = { nhieu: [], mot: [] }; const dem = { nhieu: 0, mot: 0 };
+  for (const e of muc) {
+    const loai = nhom4(e).size > 1 ? 'nhieu' : 'mot';
+    const ten = (e.aliases || []).find((x) => khopCapThat(x).some((h) => h.entry.id === e.id));
+    if (!ten || (loai === 'mot' && dem.mot >= 20)) continue;
+    dem[loai] += 1;
+    if (JSON.stringify(await nhomCua(ten)) !== JSON.stringify(await nhomCua(ten, e.id))) doi[loai].push(`${e.id} ${ten}`);
+  }
+  check(`${dem.nhieu} mục dễ nhầm có mã đúng ở nhiều nhóm: có mục hay không, thứ tự nhóm y như nhau`, dem.nhieu >= 60 && doi.nhieu.length === 0, JSON.stringify([dem, doi.nhieu]));
+  check('CA NGƯỢC: mục mà mọi mã đúng cùng một nhóm vẫn bỏ phiếu (có mục đổi được thứ tự)', doi.mot.length > 0, JSON.stringify([dem, doi.mot]));
+  // Kho tờ khai Oz ở đây rỗng. Với kho Oz thật, câu này vẫn ra 5911 trước 5407 vì tờ khai Oz khớp ít chữ cũng bỏ phiếu đủ; đó là việc khác, không phải do mục dễ nhầm.
+  const VAI = 'Vải địa kỹ thuật dệt PP dạng cuộn';
+  const vai = await nhomCua(VAI); const vaiBo = await nhomCua(VAI, 'DM-04'); const ong = await nhomCua('ống địa kỹ thuật geotube may sẵn');
+  check('kho Oz rỗng, vải địa kỹ thuật dạng cuộn: có hay không có DM-04 thì 5407 vẫn đứng trước 5911; ống địa kỹ thuật may sẵn: vẫn có 5911', JSON.stringify(vai) === JSON.stringify(vaiBo) && vai.includes('5407') && vai.includes('5911') && vai.indexOf('5407') < vai.indexOf('5911') && ong.includes('5911'), JSON.stringify([vai, vaiBo, ong]));
+  const nhac = await tt.timTruoc({ tenHang: VAI });
+  check('dòng nhắc cặp dễ nhầm vẫn còn trong khối khi mục thôi bỏ phiếu', nhac.khoi.includes('cặp dễ nhầm DM-04'), nhac.khoi);
 }
 
 // ───────────────────────── 6. Động cơ thật + LLM giả ─────────────────────────
