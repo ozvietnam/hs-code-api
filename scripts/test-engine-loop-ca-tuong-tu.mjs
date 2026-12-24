@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.MIC_OFF = '1';
 process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
-for (const k of ['HS_CA_TUONG_TU', 'HS_EMBED_POOL']) delete process.env[k];
+for (const k of ['HS_CA_TUONG_TU']) delete process.env[k];
 const llmTier = require('../lib/llm-tier');
 let script = []; let calls = [];
 llmTier.callLLMJson = async (system, user) => {

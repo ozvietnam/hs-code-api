@@ -253,7 +253,7 @@ const vetMongTayHopLe = [
     ducTuDienChuan: true,
   });
   const kqLichSu = await chayNguDem({
-    danhSach: [{ id: 'hist-1', tenHang: 'móng tay giả' }],
+    danhSach: [{ id: 'hist-1', tenHang: 'Xô nhựa đựng chai rượu' }],
     ngay: ngayThuc,
     ducTuDienChuan: true,
   });
@@ -321,7 +321,7 @@ const vetMongTayHopLe = [
   try {
     fs.writeFileSync(tepVao, [
       JSON.stringify({ id: 'cli-ok', tenHang: 'Thịt bò nửa con ướp lạnh', sdt: '0912345678' }),
-      JSON.stringify({ id: 'cli-hist', tenHang: 'móng tay giả' }),
+      JSON.stringify({ id: 'cli-hist', tenHang: 'Xô nhựa đựng chai rượu' }),
       JSON.stringify({ id: 'cli-unk', tenHang: 'mặt hàng hoàn toàn lạ chưa có 999' }),
     ].join('\n') + '\n', 'utf8');
 

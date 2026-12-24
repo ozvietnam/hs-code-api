@@ -9,7 +9,7 @@
  *      - `01/2024/TT-BNNPTNT M15` (23091010..23099090, 29372900) -> không gắn `cam-nhap-khau`, `giay-phep-nhap-khau` hay `hoa-chat`.
  *      - `01/2024/TT-BNNPTNT M23` (26202100, 28049000, 29081100...) -> không gắn `cam-nhap-khau`, `giay-phep-nhap-khau` hay `duoc` từ M23.
  *   3. Toàn biểu 11.871 mã HS8:
- *      - Mọi mã trả `cam-nhap-khau` (61 mã) đều có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`,
+ *      - Mọi mã trả `cam-nhap-khau` (67 mã, gồm 6 mã thuốc lá điện tử, thuốc lá nung nóng của 292/2026/NĐ-CP) đều có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`,
  *        `LISTING_CAM_NHAP_KHAU`, hoặc chữ cấm nhập khẩu rõ ràng (`cấm nhập khẩu` / `cấm NK` / `cấm XK, NK` / `cấm ĐTKD`).
  *      - Các mã `BLOCKING` rỗng thủ tục CHỈ gồm đúng 16 mã thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`), 0 mã `BLOCKING` nào khác rỗng thủ tục.
  *   4. 8 mã thuốc lá `24011010..24013090` chỉ giữ 1 thủ tục giấy phép (`giay-phep-nhap-khau`),
@@ -203,7 +203,7 @@ for (const hs8 of allHs8) {
 
 check(
   `quét toàn biểu ${allHs8.length} mã: mọi mã cam-nhap-khau (${camTotal}) đều có căn cứ cấm nhập/cấm ĐTKD tường minh, 0 mã nhầm`,
-  allHs8.length === 11871 && camTotal === 61 && badCam.length === 0,
+  allHs8.length === 11871 && camTotal === 67 && badCam.length === 0,
   { camTotal, badCam },
 );
 check(
