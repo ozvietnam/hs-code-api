@@ -59,7 +59,16 @@ for (const [muc, ds] of [['BLOCKING', DONG_VAT_SONG], ['NOTICE', ['94016100', '4
   kiem(`${ds.length} mã CITES ở mức ${muc}: cả hai dòng nói giấy phép hoặc cấm theo loài, chưa kiểm loài`, hong.length === 0, hong.join());
 }
 kiem('động vật sống: có thủ tục CITES', DONG_VAT_SONG.every((ma) => (tra(ma).policyProcedures || []).some((p) => p.code === 'cites')));
-kiem('ví dụ loài lấy tên Việt trong bảng, tối đa ba, bỏ tên bị cắt', /ví dụ Các loài thuộc bộ Linh trưởng Primates, Khỉ rú pa-li, Khỉ rú trung mỹ;/.test(dong('01061100', CITES).text) && /ví dụ Các loài thuộc bộ Cá sấu, Các loài thuộc giống Salvator, Cá sấu trung quốc;/.test(dong('42022100', CITES).text) && /ví dụ Voi châu phi;/.test(dong('96011010', CITES).text) && !/, Colombia,/.test(dong('03019949', CITES).text), dong('42022100', CITES).text);
+kiem('ví dụ loài lấy tên Việt trong bảng, tối đa ba, bỏ tên bị cắt', /ví dụ Các loài thuộc bộ Linh trưởng Primates, Khỉ rú pa-li, Khỉ rú trung mỹ;/.test(dong('01061100', CITES).text) && /ví dụ Các loài thuộc bộ Cá sấu, Các loài thuộc giống Salvator, Cá sấu trung quốc;/.test(dong('42022100', CITES).text) && !/, Colombia,/.test(dong('03019949', CITES).text), dong('42022100', CITES).text);
+{
+  const loai = (ma) => (dong(ma, /^Phải có giấy phép CITES/).dieuKienMoTa || '').replace(/^.*loài ghi trong bảng(?:, ví dụ )?/u, '');
+  const mong = { '01042090': 'Dê (Pakistan)', '41062100': 'Dê (Pakistan)', '44039110': 'Sồi mông cổ (Liên bang Nga)', '44039910': 'Sồi fraxinus (Liên bang Nga)', '12079100': 'Anh túc (Nepal)',
+    '12119094': 'Cây Đàn hương đông phi (chỉ áp dụng đối với quần thể của Burundi, Ethiopia, Kenya, Rwanda, Uganda và Tanzania. Các quần thể khác không quy định trong Phụ lục)',
+    '01023900': 'Trâu rừng (trừ Trâu nhà Bubalus bubalis không thuộc phạm vi điều chỉnh của Công ước) (Nepal), Trâu rừng nhỏ, Trâu rừng Philippines' };
+  const hong = Object.entries(mong).filter(([ma, x]) => loai(ma) !== x).map(([ma]) => [ma, loai(ma)]);
+  kiem('ví dụ loài giữ trọn phạm vi nước, câu "chỉ áp dụng…" của bảng', hong.length === 0, JSON.stringify(hong));
+  kiem('bảng cắt mất câu phạm vi sau tên loài ("Voi châu phi…", "Cây Đàn hương đông phi…") thì không lấy loài đó làm ví dụ', loai('96011010') === '' && loai('33012920') === '' && !/Các loài thuộc bộ Vẹt/.test(loai('01063200')), JSON.stringify([loai('96011010'), loai('33012920'), loai('01063200')]));
+}
 kiem('01061100 "Khỉ đuôi dài sống Macaca fascicularis", có hay không ghi CITES: đúng hai dòng chặn CITES', ['', ', phụ lục II CITES'].every((x) => chan('01061100', `Khỉ đuôi dài sống Macaca fascicularis${x}`).filter((l) => /17\/2023/.test(l.text)).length === 2));
 kiem('không câu nào đưa ra còn chữ "không đặt thêm giấy phép"', [...DONG_VAT_SONG, '94016100', '42022100'].every((ma) => !/không đặt thêm/iu.test(JSON.stringify([tra(ma), buildTaxLookup(ma, { origin: 'CN', gon: true })]))));
 {
