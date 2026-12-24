@@ -1,7 +1,7 @@
 {
  "phienBan": 1,
  "mucDich": "Danh sách CHẶN nguồn rác cho bước định danh hàng (/api/identify). Tên miền ở đây không được dùng làm bằng chứng: bị bỏ ở vòng gộp kết quả tìm kiếm (lib/dinh-danh-tim-web.js) và bị bỏ khỏi nguồn do AI đề xuất trước khi máy mở lại xác minh (lib/identify.js). Khớp theo tên miền đăng ký, mọi tên miền con, và theo đuôi tên miền.",
- "cachBoSung": "Thêm tên miền (không www, chữ thường) vào `mien` của nhóm phù hợp, hoặc đuôi (không dấu chấm) vào `duoi`. Mỗi nhóm phải có `lyDo`. `kienThucChung` là phần của `mien` mà riêng lib/tri-thuc/dieu-tra-buoc-0.js được đọc làm kiến thức chung về chất, về loại hàng (không bao giờ tính là trang nói về một mã); mọi nơi khác vẫn chặn. Không chặn sàn thương mại, trang nhà sản xuất, nhà phân phối: đó là nguồn hợp lệ của định danh.",
+ "cachBoSung": "Thêm tên miền (không www, chữ thường) vào `mien` của nhóm phù hợp, hoặc đuôi (không dấu chấm) vào `duoi`. Mỗi nhóm phải có `lyDo`. Không chặn sàn thương mại, trang nhà sản xuất, nhà phân phối: đó là nguồn hợp lệ của định danh.",
  "nhom": [
   {
    "ten": "ca-cuoc-game",
@@ -13,7 +13,6 @@
    "ten": "bach-khoa-chung",
    "lyDo": "Bách khoa và từ điển chung: một mã model ngắn thường trùng tên một thứ khác hẳn (vd 'GA22' là khí cầu trên Wikipedia). Không phải nguồn về model hàng cụ thể.",
    "mien": ["wikipedia.org", "wiktionary.org", "wikimedia.org", "wikidata.org", "wikibooks.org", "wikiquote.org", "wikisource.org", "wikiwand.com", "fandom.com", "wikia.com", "wikia.org", "britannica.com", "baike.baidu.com", "baike.com", "zhihu.com", "quora.com", "dictionary.com", "merriam-webster.com", "thefreedictionary.com", "urbandictionary.com", "acronymfinder.com", "abbreviations.com"],
-   "kienThucChung": ["wikipedia.org", "britannica.com", "baike.baidu.com", "baike.com"],
    "duoi": []
   },
   {

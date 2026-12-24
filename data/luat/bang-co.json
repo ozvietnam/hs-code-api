@@ -1444,7 +1444,7 @@
       ],
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. Một lượt AI trỏ chữ nói về hàng, máy chép đúng chữ đó và bỏ phần còn lại; rồi AI tự tìm, tự mở trang, tự kết luận trong nhiều nhất 5 lượt mà không thấy lời khách gốc; máy chép bằng chứng nguyên văn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi câu hỏi tốn 2 tới 6 lượt AI. Lượt riêng tư không ra máy tìm.",
+      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. Một lượt AI trỏ chữ nói về hàng, máy chép đúng chữ đó và bỏ phần còn lại; rồi AI tự tìm, tự mở trang, tự kết luận trong nhiều nhất 5 lượt mà không thấy lời khách gốc, đọc được trang HTML và PDF; máy chép bằng chứng nguyên văn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi câu hỏi tốn 2 tới 6 lượt AI. Lượt riêng tư không ra máy tìm.",
       "chungCu": {
         "tep": "lib/tri-thuc/noi-dieu-tra.js",
         "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
@@ -1454,8 +1454,8 @@
         "chu": "GĐ hs-code-api",
         "ngayXet": "2027-01-15",
         "the": "OZV-3228",
-        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs",
-        "tieuChiBat": "Đo 12 tên khó theo docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md trên máy thật: đúng nhóm 4 số khi bật nhiều hơn khi tắt, không tên nào đang đúng thành sai, không câu tìm nào mang chữ riêng của khách, không lượt nào quá hạn trả lời.",
+        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web",
+        "tieuChiBat": "shadow: 300 lời khách có tên, địa chỉ, số giấy tờ giả, chạy bằng chuỗi mô hình máy thật, 0 lời lọt ra máy tìm; đã duyệt chi phí AI. on: đo 12 tên khó theo docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md trên máy thật: đúng nhóm 4 số khi bật nhiều hơn khi tắt, không tên nào đang đúng thành sai, không câu tìm nào mang chữ riêng của khách, không lượt nào quá hạn trả lời.",
         "tieuChiTat": "Có câu tìm mang thông tin riêng của khách, có mã thuế từ trang web lọt vào lời nhắc, đúng nhóm giảm so với lúc tắt, hoặc lượt quá giờ tăng.",
         "giaHan": [
           {

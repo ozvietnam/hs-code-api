@@ -8,7 +8,7 @@ Máy thật đang đặt `HS_BUOC_0_TRA_WEB=shadow`. Ở bản cũ, `shadow` kh�
 
 - Đổi `HS_BUOC_0_TRA_WEB=off` trong biến môi trường **trước** khi triển khai.
 - Gỡ các biến không còn ai đọc, nếu có: `HS_BUOC_0_TRA_WEB_MS`, `OZ_B0_TRA_URL`, `OZ_B0_TRA_KEY`, `OZ_B0_TRA_OFF`.
-- Bật lại `shadow` là tăng chi phí AI, cần người duyệt chi phí đồng ý trước.
+- Bật lại `shadow` là tăng chi phí AI, cần người duyệt chi phí đồng ý trước; và chỉ sau khi đo 300 lời khách có tên giả bằng mô hình máy thật mà 0 lời lọt ra máy tìm.
 
 ## Việc 2: đo 12 tên khó
 
@@ -42,6 +42,7 @@ Công cụ gửi yêu cầu y như khách gõ tên hàng qua Cổng OZ. Bộ nh�
 
 **Kiểm tra xong:**
 
+- [ ] Trong container đo, `pdftotext -v` in ra phiên bản. Không có thì ảnh dựng thiếu gói, tờ an toàn hoá chất dạng PDF sẽ không đọc được.
 - [ ] Đủ 24 dòng, không dòng nào có `loi`. Công cụ tự dừng với mã thoát 3 khi AI hay máy tìm chết: khi đó số đo bỏ đi, chạy lại sau.
 - [ ] Dòng ghi `KHONG_CHAY` là tên mà ghép chuỗi hỏi khách ngay, hoặc từ điển trả lời luôn: Bước 0 không chạy, không dùng để so.
 - [ ] Lượt bật có `traWeb.trangThai` khác `BO_QUA_RIENG_TU`. Công cụ tự dừng nếu gặp: khi đó máy chưa mở `HS_KHACH_MO_CHUOI_AI`, báo lại, không tự mở.

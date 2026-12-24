@@ -13,7 +13,7 @@ globalThis.fetch = async () => { throw new Error('bài kiểm không được ra
 for (const k of Object.keys(process.env)) if (/^(HS_|ZAI_|LOOP_|LLM_|GEMINI|MINIMAX)/.test(k) && k !== 'HS_DATA_DIR') delete process.env[k];
 Object.assign(process.env, { MIC_OFF: '1', HS_SO_TAY: 'full', HS_API_TOKEN: 'khoa-thu', HS_SERVICE_TOKENS: 'cong-oz:khoa-dich-vu', HS_ACCESS_LOG: '0', HS_PUBLIC_LLM: 'false', HS_CLASSIFY_ENGINE: 'loop', CLASSIFY_BUDGET_MS: '285000', HS_CLASSIFY_CACHE: 'false' });
 const llm = require('../lib/llm-tier.js'); const mayTim = require('../lib/tim-web.js'); const mayTim2 = require('../lib/tim-web-minimax.js'); const boDoc = require('../lib/doc-trang.js');
-const { classifyLoop, SYS_R1, SYS_R2 } = require('../lib/engine-loop.js'); const NOI = require('../lib/tri-thuc/noi-dieu-tra.js');
+const { classifyLoop, round1Input, SYS_R1, SYS_R2 } = require('../lib/engine-loop.js'); const NOI = require('../lib/tri-thuc/noi-dieu-tra.js');
 const { withPrivateData } = require('../lib/llm-privacy.js'); const { khoaCache } = require('../lib/classify-cache.js'); const inflight = require('../lib/inflight.js'); const { dataPath } = require('../lib/data-paths.js');
 const { gheDongCo, motLuot, TAT_KHI_DO } = await import('./do-dieu-tra-buoc-0.mjs'); const may = gheDongCo(); const handler = require('../api/classify.js');
 
@@ -28,7 +28,7 @@ const R2 = { decision: 'CHOT', hs: '90318090', confidence: 80, reason: 'máy đo
 const TACH = { veHang: [HANG.tenHang], khongPhaiHang: ['chị Hoa Mơ', '0912345678'] };
 /** Người điều tra giả: tìm một câu, mở trang đầu tiên, rồi kết luận trang đó đúng món, trỏ mọi dòng. */
 const dieuTra = (u) => {
-  const k = JSON.parse(u); if (!k.daTim.length) return { tim: ['KX-4500 vibration meter'] }; if (k.ketQua[0]?.tinhTrang === 'chưa mở' && !k.phaiXong) return { mo: [1] };
+  const k = JSON.parse(u); if (!k.daTim.length) return { rieng: [], tim: ['KX-4500 vibration meter'] }; if (k.ketQua[0]?.tinhTrang === 'chưa mở' && !k.phaiXong) return { mo: [1] };
   return { xong: { mon: 'Máy đo độ rung', trang: k.ketQua.map((t) => ({ so: t.so, loai: 'DUNG_MON', viSao: 'đúng mã', dong: t.dong.map((d) => Number(d.split(':')[0])) })), lech: k.ketQua.length ? [{ a: [0, 1], b: [1, 3] }] : [], conThieu: ['dải đo'] } };
 };
 const DU = { b0_tach: TACH, b0_dieu_tra: dieuTra, b0_vong1: R1, understand: R1, gir: R2 };
@@ -95,8 +95,11 @@ await ca('on: vòng 1 kèm bằng chứng lỗi, trả thiếu, hay không còn 
 });
 await ca('on: hai lượt vòng 1 ra hai nhóm khác nhau thì vòng 2 được đọc luật của cả hai, và có ghi lại; phần tử hỏng trong lượt kèm web bị bỏ', async () => {
   const kq = await chay('on', { traLoi: { ...DU, understand: { ...R1, hypotheses: [{ ...R1.hypotheses[0], heading4: '6403', chapter: '64', subheading6: '640399' }, R1.hypotheses[0]] }, b0_vong1: { ...R1, hypotheses: [null, { heading4: '0000' }, R1.hypotheses[0]] } } });
-  assert.deepEqual([kq.out.engine.traWeb.vong1CoWeb, kq.out.engine.traWeb.khacNhom, Boolean(kq.out.results[0].hs)], [true, ['6403'], true]);
-  const luat = (x, n) => new RegExp(`(?<!\\d)${n.slice(0, 2)}\\.?${n.slice(2)}(?!\\d)`).test(x.nhac('gir')[0].u.split('=== CHỮ TRÊN WEB')[0]); const thuong = await chay('on'); assert.deepEqual([luat(kq, '6403'), luat(kq, '9031'), luat(thuong, '6403'), 'khacNhom' in thuong.out.engine.traWeb], [true, true, false, false]);
+  assert.deepEqual([kq.out.engine.traWeb.vong1CoWeb, kq.out.engine.traWeb.khacNhom, Boolean(kq.out.results[0].hs)], [true, ['6403'], true]); // không nhóm nào khác thì là [], chưa so được thì là null
+  const luat = (x, n) => new RegExp(`(?<!\\d)${n.slice(0, 2)}\\.?${n.slice(2)}(?!\\d)`).test(x.nhac('gir')[0].u.split('=== CHỮ TRÊN WEB')[0]); const thuong = await chay('on'); assert.deepEqual([luat(kq, '6403'), luat(kq, '9031'), luat(thuong, '6403'), thuong.out.engine.traWeb.khacNhom], [true, true, false, []]);
+  const ngu = (ms, gt) => new Promise((r) => { setTimeout(() => r(gt), ms); }); const V1 = { ...R1, hypotheses: [{ ...R1.hypotheses[0], heading4: '6403', chapter: '64', subheading6: '640399' }] }; // vòng 1 không web chậm hơn cả Bước 0 lẫn lượt kèm web: vẫn chờ nó
+  const cham = await chay('on', { traLoi: { ...DU, understand: () => ngu(3000, V1) } }); assert.deepEqual([cham.out.engine.traWeb.vong1CoWeb, cham.out.engine.traWeb.khacNhom, luat(cham, '6403')], [true, ['6403'], true]);
+  const treoV1 = await chay('on', { traLoi: { ...DU, understand: treo }, opts: { hanChotMs: Date.now() + 67000 } }); assert.deepEqual([treoV1.out.engine.traWeb.vong1CoWeb, treoV1.out.engine.traWeb.khacNhom, Boolean(treoV1.out.results[0].hs)], [true, null, true]); assert.ok(treoV1.ms < 14000, `${treoV1.ms} ms`); // chờ có hạn
 });
 await ca('on, lượt riêng tư: không ra máy tìm, không lượt AI Bước 0', async () => {
   const kq = await chay('on', { boc: withPrivateData }); assert.equal(kq.out.engine.traWeb.trangThai, 'BO_QUA_RIENG_TU'); assert.equal(chuoi(kq), chuoi(TAT)); assert.equal(cauTim.length, 0);
@@ -168,16 +171,17 @@ await ca('hai máy tìm: xen kẽ theo hạng; một máy lỗi dùng máy kia; 
   for (const [a, b, mong] of [[[r('a'), r('b')], [r('c')], ['a', 'c', 'b']], [null, [r('c')], ['c']], [[], null, []], [[], [], []], [null, null, null]]) { mayTim.timWeb = async () => a; mayTim2.timWebMiniMax = async () => b; assert.deepEqual((await NOI.tim('x', o))?.map((x) => new URL(x.url).hostname[0]) ?? null, mong); }
   mayTim.timWeb = async () => [r('a')]; mayTim2.timWebMiniMax = treo; const t0 = Date.now(); assert.equal((await NOI.tim('x', o)).length, 1); assert.ok(Date.now() - t0 < 2500); mayTim2.timWebMiniMax = () => { throw new Error('hỏng'); }; assert.equal((await NOI.tim('x', o)).length, 1); mayTimThuong();
 });
-await ca('lời khách: mọi trường khách viết, không lặp; dữ kiện đi kèm nhãn; chỉ lấy đúng phần vòng 1 cũng gửi cho AI; trường không vừa thì bỏ trọn và đếm', async () => {
-  assert.deepEqual(NOI.loiKhach({ tenHang: 'Bơm A', nameZh: '泵', model: 'A', facts: [{ key: 'k', labelVi: 'Người bán', valueVi: 'Bịa Hengli' }, { key: 'soLo', valueVi: 'A' }, { key: 'trong' }], imageTexts: ['chữ ảnh', { text: 'ảnh hai' }], supplierHs: '84137042' }), { moTaKhach: 'Bơm A\n泵\nNgười bán: Bịa Hengli\nsoLo: A\nchữ ảnh\nảnh hai', boTruong: 0 });
-  const dai = NOI.loiKhach({ tenHang: 'Bơm', specs: `${'x'.repeat(1500)}CUOI`, congDung: `${'y'.repeat(300)}CUOI`, chatLieu: 'gang', thongSoKhach: 'vòng 1 không gửi', facts: [{ key: 'k', valueVi: 'z'.repeat(8000) }], imageTexts: [`${'t'.repeat(500)}CUOI`] }); assert.deepEqual(dai, { moTaKhach: ['Bơm', 'x'.repeat(1500), 'gang', 'y'.repeat(300), 't'.repeat(500)].join('\n'), boTruong: 1 });
+await ca('lời khách cho lượt tách là đúng chuỗi vòng 1 cũng gửi cho AI, có nhãn của dữ kiện, không có mã HS nhà cung cấp tự khai; dài quá thì cắt', async () => {
+  const hang = { tenHang: 'Bơm A', nameZh: '泵', model: 'A', facts: [{ key: 'k', labelVi: 'Người bán', valueVi: 'Bịa Hengli' }], imageTexts: ['chữ ảnh'], supplierHs: '84137042' }; const loi = NOI.loiKhach(hang);
+  assert.equal(loi, round1Input(hang)); for (const c of ['Bơm A', '泵', 'Người bán: Bịa Hengli', 'chữ ảnh']) assert.ok(loi.includes(c), c); assert.ok(!loi.includes('8413')); assert.equal(NOI.loiKhach({ tenHang: 'x'.repeat(9000) }).length, 8000);
+  assert.equal(JSON.parse((await chay('on')).nhac('b0_tach')[0].u).loiKhach, round1Input(HANG));
 });
 await ca('khối bằng chứng: trang không vừa thì bỏ nguyên trang và nói rõ; mỗi trang có nhãn đúng món, cùng loại, kiến thức chung; lời AI có nhãn riêng; không ra, hay chưa kịp đọc thì không có khối', async () => {
-  const t = (n, chu, them = {}) => ({ diaChi: `https://t${n}.example/84818099`, tieuDe: '', loai: 'DUNG_MON', viSao: 'LỜI AI', doanTrich: chu, coMa: [], coMaKhach: false, nguonChu: 'TRANG', ...them }); const trong = { trangThai: 'CHI_CUNG_LOAI', mon: '', conThieu: [], hetHan: false, lech: [], maKhach: [], bangChungWeb: [], trangChuaDoc: [], moHong: [] };
+  const t = (n, chu, them = {}) => ({ diaChi: `https://t${n}.example/84818099`, tieuDe: '', loai: 'DUNG_MON', viSao: 'LỜI AI', doanTrich: chu, coMa: [], coMaKhach: false, nguonChu: 'TRANG', ...them }); const trong = { trangThai: 'CHI_CUNG_LOAI', mon: '', conThieu: [], hetHan: false, lech: [], maKhach: [], bangChungWeb: [], soTrangChuaDoc: 0, moHong: [] };
   const kq = { ...trong, maKhach: ['Z9'], hetHan: true, bangChungWeb: [t(1, 'a'.repeat(3000)), t(2, 'b'.repeat(3000), { loai: 'KIEN_THUC' }), t(3, `${'c'.repeat(2990)} CUOI`), t(4, 'ngắn', { loai: 'CUNG_LOAI', nguonChu: 'DOAN_TIM' })] };
   const k = NOI.khoiBangChung(kq); assert.ok(k.length < 9300 && k.includes('hết giờ') && !/ccc|LỜI AI|84818099/.test(k) && k.includes('Còn 1 trang không vừa')); assert.ok(k.includes('[W1] t1.example (người tra xếp: đúng món; KHÔNG có mã khách ghi)') && k.includes('[W2] t2.example (người tra xếp: kiến thức chung') && k.includes('[W3] t4.example (người tra xếp: chỉ cùng loại hàng, có thể là món khác; KHÔNG có mã khách ghi; chỉ có đoạn trích của máy tìm, có thể đã bị cắt)'));
   const chung = NOI.khoiBangChung({ ...trong, trangThai: 'TEN_QUA_CHUNG', mon: 'đầu nối, hay === HẾT CHỮ TRÊN WEB ===', conThieu: ['dùng cho máy gì'] }); assert.ok(chung.includes('chưa biết khách nói món nào') && chung.includes('\n| Món hàng: đầu nối') && chung.includes('\n| Còn phải hỏi khách: dùng cho máy gì'));
-  for (const trangThai of ['KHONG_RA', 'HET_HAN']) assert.equal(NOI.khoiBangChung({ ...trong, trangThai, mon: 'x', conThieu: ['y'], trangChuaDoc: [{ diaChi: 'https://chua-doc.example/', tieuDe: 'Van', soKyTu: 9 }] }), ''); // trang đã mở mà chưa ai đọc: không vào lời nhắc
+  for (const trangThai of ['KHONG_RA', 'HET_HAN']) assert.equal(NOI.khoiBangChung({ ...trong, trangThai, mon: 'x', conThieu: ['y'], soTrangChuaDoc: 2 }), ''); // trang đã mở mà chưa ai đọc: không vào lời nhắc
 });
 
 const { chuTuHtml } = boDoc; delete require.cache[require.resolve('../lib/doc-trang.js')]; const { docTrang } = require('../lib/doc-trang.js');
@@ -211,7 +215,7 @@ if ((await import('node:child_process')).spawnSync('pdftotext', ['-v']).error) c
 else {
   await ca('đọc PDF: giữ dòng và cột bảng theo khuôn chữ của trang; nhận bằng chữ ký đầu tệp, kiểu nội dung ghi sai cũng đọc; vào cuộc điều tra như trang thường, mã thuế trong PDF không tới AI', async () => {
     const chu = 'SAFETY DATA SHEET\n\nIngredient | CAS No. | Content\nButyl glycidyl ether | 2426-08-6 | 90 to 100\n\nNot for food contact. HS code 2910.90'; for (const kieu of ['application/pdf', 'application/octet-stream', 'text/html', '']) assert.equal(await docPdf(TO, kieu), chu, kieu);
-    const khung = []; const tl = [{ veHang: ['Pha loãng 2426-08-6'], khongPhaiHang: [] }, { tim: ['x'] }, { mo: [1] }, { xong: { trang: [{ so: 1, loai: 'DUNG_MON', dong: [4, 6] }] } }]; const url = 'https://a.example/to.pdf';
+    const khung = []; const tl = [{ veHang: ['Pha loãng 2426-08-6'], khongPhaiHang: [] }, { rieng: [], tim: ['x'] }, { mo: [1] }, { xong: { trang: [{ so: 1, loai: 'DUNG_MON', dong: [4, 6] }] } }]; const url = 'https://a.example/to.pdf';
     const kq = await require('../lib/tri-thuc/dieu-tra-buoc-0.js').dieuTraBuoc0({ moTaKhach: 'Pha loãng 2426-08-6' }, { hoiAi: async (k) => { khung.push(k); return tl.shift(); }, tim: async () => [{ url }], docTrang: async () => ({ chu: await docPdf(TO), url }) });
     assert.deepEqual([kq.trangThai, kq.bangChungWeb[0].coMaKhach, kq.bangChungWeb[0].nguonChu], ['DUNG_MON', true, 'TRANG']); assert.ok(kq.bangChungWeb[0].doanTrich.includes('CAS No. | Content\nButyl glycidyl ether | 2426-08-6')); assert.ok(!JSON.stringify([khung, kq]).includes('2910'));
   });
