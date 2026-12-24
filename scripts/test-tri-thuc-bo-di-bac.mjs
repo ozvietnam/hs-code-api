@@ -626,25 +626,25 @@ await test('23b. Trần 2 đã chọn xong nhóm 4 số thì dừng ở bậc 4 
   const congTran2 = () => ({
     tranBacChoPhep: 2,
     choPhepTimUngVien: true,
-    cauTruyVanCuaA: 'móc khóa hình sinh vật biển',
-    cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của móc khóa là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+    cauTruyVanCuaA: 'tấm đệm ngồi',
+    cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của tấm đệm là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
   });
   const kq = await diBacPhanLoai(
-    { tenHang: 'Móc khóa hình sinh vật biển' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: congTran2,
-      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 90 }] }),
+      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '9404', diemUuTien: 90 }] }),
     },
   );
   assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI);
   assert.equal(kq.lyDoDung, 'DUNG_TRAN_4_SO_BUOC_0');
   assert.equal(kq.daChot, false);
   assert.equal(kq.maChot, null);
-  assert.equal(kq.nutHienTai, 'bieu:3926');
+  assert.equal(kq.nutHienTai, 'bieu:9404');
   assert.equal(kq.bacDaChungMinh, 4);
-  assert.deepEqual(kq.vet.map((v) => v.chon), ['bieu:3926'], 'vết chỉ có đúng bước bậc 4, không đi sâu 6 -> 8');
+  assert.deepEqual(kq.vet.map((v) => v.chon), ['bieu:9404'], 'vết chỉ có đúng bước bậc 4, không đi sâu 6 -> 8');
   assert.equal(kq.kiemVet.dat, true);
   assert.ok(kq.cauHoi.some((c) => /Chất liệu chính/.test(c.noiDung)), 'câu hỏi Bước 0 vẫn đi kèm');
   assert.equal(JSON.stringify(kq).includes('questionVi'), false);
@@ -653,12 +653,12 @@ await test('23b. Trần 2 đã chọn xong nhóm 4 số thì dừng ở bậc 4 
   // Ca ngược: trần 0 vẫn chặn trước khi gọi phễu (bản sửa không nới cửa cho đề bài trắng bản chất).
   let daGoiPheu = false;
   const kqTran0 = await diBacPhanLoai(
-    { tenHang: 'Móc khóa hình sinh vật biển' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({ ...congTran2(), tranBacChoPhep: 0, choPhepTimUngVien: false, cauTruyVanCuaA: null }),
-      hopNhatUngVien4So: async () => { daGoiPheu = true; return { ungVien4So: [{ ma4: '3926' }] }; },
+      hopNhatUngVien4So: async () => { daGoiPheu = true; return { ungVien4So: [{ ma4: '9404' }] }; },
     },
   );
   assert.equal(kqTran0.trangThai, TRANG_THAI_H4.DUNG_HOI);
@@ -789,21 +789,21 @@ await test('24. Đấu loại 3 bảng với 12 nhóm mà 8481 ở hạng 9 (b�
 });
 
 await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ketLuan và bắt buộc dừng ở bậc 4 (DUNG_TRAN_4_SO_BUOC_0)', async () => {
-  // Ca A: cưỡng bức cuaA ra ketLuan 39269099 + phễu chỉ có 3926, nhưng S1b trả tranBacChoPhep=4
+  // Ca A: cưỡng bức cuaA ra ketLuan 94049000 + phễu chỉ có 9404, nhưng S1b trả tranBacChoPhep=4
   const kqTran4 = await diBacPhanLoai(
-    { tenHang: 'Móc khóa hình sinh vật biển' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 4,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'móc khóa hình sinh vật biển',
-        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của móc khóa là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+        cauTruyVanCuaA: 'tấm đệm ngồi',
+        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của tấm đệm là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
-        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }],
+        ungVien4So: [{ ma4: '9404', diemUuTien: 90 }],
       }),
     },
   );
@@ -811,13 +811,13 @@ await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ket
   assert.equal(kqTran4.lyDoDung, 'DUNG_TRAN_4_SO_BUOC_0');
   assert.equal(kqTran4.daChot, false);
   assert.equal(kqTran4.maChot, null);
-  assert.equal(kqTran4.nutHienTai, 'bieu:3926');
+  assert.equal(kqTran4.nutHienTai, 'bieu:9404');
   assert.equal(kqTran4.bacDaChungMinh, 4);
-  assert.deepEqual(kqTran4.vet.map((v) => v.chon), ['bieu:3926']);
+  assert.deepEqual(kqTran4.vet.map((v) => v.chon), ['bieu:9404']);
   assert.equal(kqTran4.kiemVet.dat, true);
-  assert.ok(kqTran4.cauHoi.length >= 2, 'phải kết hợp câu hỏi nhánh con goiBac(3926) và câu hỏi Bước 0');
+  assert.ok(kqTran4.cauHoi.length >= 2, 'phải kết hợp câu hỏi nhánh con goiBac(9404) và câu hỏi Bước 0');
   assert.ok(kqTran4.cauHoi.some((c) => /Chất liệu chính/.test(c.noiDung)));
-  assert.ok(kqTran4.cauHoi.some((c) => (c.canCuCau || []).some((cc) => /^bieu:3926/.test(cc.idCau))));
+  assert.ok(kqTran4.cauHoi.some((c) => (c.canCuCau || []).some((cc) => /^bieu:9404/.test(cc.idCau))));
   assert.equal(JSON.stringify(kqTran4).includes('questionVi'), false);
   assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqTran4)), false);
 

@@ -56,7 +56,7 @@ const mau = [
   { id: 'c4', tenHang: 'Gối đỡ' }, // hỏi khách -> HANG_CHO (CAN_HOI_KHACH)
   { id: 'c5', tenHang: 'dũa móng tay giả' }, // NAM_TRONG_CAU -> HANG_CHO (KHOP_MOT_PHAN)
   { id: 'c6', tenHang: 'Vòng đệm nhựa' }, // 39269099 (Gemma) vs 39269059 (t39) -> HANG_CHO (LECH_UNG_VIEN)
-  { id: 'c7', tenHang: 'Giá đỡ kẹp điện thoại xe ô tô' }, // 39 vs 73 -> HANG_CHO (LECH_UNG_VIEN)
+  { id: 'c7', tenHang: 'Bồn tắm hình oval' }, // 39 vs 69 -> HANG_CHO (LECH_UNG_VIEN)
   { id: 'c8', tenHang: 'xyzqw qqqzzz' }, // -> HANG_CHO (CHUA_KHOP)
 ];
 
@@ -88,7 +88,7 @@ ca('C2.6 NGUOC: c4 "Gối đỡ" -> vào hàng chờ CAN_HOI_KHACH kèm cauHoi',
   choTheoId.c4?.lyDo === 'CAN_HOI_KHACH' && (choTheoId.c4?.chiTiet?.cauHoi || []).length > 0);
 ca('C2.7 NGUOC: c5 "dũa móng tay giả" -> vào hàng chờ KHOP_MOT_PHAN; c6 "Vòng đệm nhựa" -> LECH_UNG_VIEN',
   choTheoId.c5?.lyDo === 'KHOP_MOT_PHAN' && choTheoId.c6?.lyDo === 'LECH_UNG_VIEN');
-ca('C2.8 NGUOC: c7 lệch 39 vs 73 -> vào hàng chờ LECH_UNG_VIEN',
+ca('C2.8 NGUOC: c7 lệch 39 vs 69 -> vào hàng chờ LECH_UNG_VIEN',
   choTheoId.c7?.lyDo === 'LECH_UNG_VIEN');
 ca('C2.9 NGUOC: c8 tên mới chưa có -> vào hàng chờ CHUA_KHOP + DOC_MOT_LAN',
   choTheoId.c8?.lyDo === 'CHUA_KHOP' && choTheoId.c8?.huongXuLy === 'DOC_MOT_LAN');
