@@ -663,11 +663,11 @@
                     },
                     "taxVat": {
                       "type": "string",
-                      "description": "\"A/B\": A là mức ĐANG áp"
+                      "description": "\"A/B\": A là mức ĐANG áp. Ba mức trở lên (\"5/8/10\", \"*\" là không chịu thuế): tuỳ mặt hàng cụ thể"
                     },
                     "vatReduction": {
                       "type": "object",
-                      "description": "eligible, rate, validUntil, noteVi, legalBasis"
+                      "description": "eligible, rate, validUntil, noteVi, legalBasis. Biểu ghi ba mức trở lên thì rate, reduced, eligible, legalBasis đều null, đọc noteVi"
                     },
                     "tariffQuota": {
                       "type": "object",
@@ -3734,7 +3734,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-12-23",
+    "at": "2026-12-24",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }

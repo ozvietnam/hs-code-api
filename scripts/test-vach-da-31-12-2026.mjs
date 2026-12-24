@@ -154,22 +154,16 @@ for (const hs810 of ['39261000', '94052190']) {
 
 const row5810 = Object.values(taxData).find((r) => r.vat === '5/8/10' && !String(r.giam_vat || '').trim());
 check(
-  `Tầng 1 (${row5810?.hs || 'N/A'} — dòng 3 mức 5/8/10): trước giao thừa rate="5"/eligible=true; đúng 17:00:00Z về rate="10" (không trả "8")`,
+  `Tầng 1 (${row5810?.hs || 'N/A'} — dòng 3 mức 5/8/10): không chọn mức ở cả hai phía giao thừa; đúng 17:00:00Z câu ghi chú bỏ mức 8`,
   (() => {
     if (!row5810) return false;
     const b = vatReductionOf(row5810, dTruoc);
     const a = vatReductionOf(row5810, dSau);
     const s = vatReductionOf(row5810, dSang2027);
     return (
-      b?.rate === '5' &&
-      b?.eligible === true &&
-      b?.reduced === true &&
-      a?.rate === '10' &&
-      a?.rate !== '8' &&
-      a?.eligible === false &&
-      a?.reduced === false &&
-      /hết hạn/.test(a?.noteVi || '') &&
-      s?.rate === '10'
+      [b, a, s].every((v) => v && ['rate', 'alternateRate', 'eligible', 'reduced', 'legalBasis'].every((k) => v[k] === null)) &&
+      /^Biểu ghi nhiều mức: 5\u0025, 8\u0025, 10\u0025/.test(b.noteVi) &&
+      [a, s].every((v) => /^Còn các mức 5\u0025, 10\u0025/.test(v.noteVi) && /hết hạn/.test(v.noteVi))
     );
   })(),
   row5810 ? { hs: row5810.hs, truoc: vatReductionOf(row5810, dTruoc), sau: vatReductionOf(row5810, dSau) } : null,
@@ -740,7 +734,7 @@ const mfnNenXangSo = Number(recXang?.mfn);
     );
   }
 
-  // Dòng có mức đứng đầu "*" (không chịu thuế): không có mức bằng số để so trước và sau mốc nên S4 không gắn cờ chuyển tiếp, không ra câu "VAT mức ?".
+  // Dòng nhiều mức: không có một mức bằng số để so trước và sau mốc nên S4 không gắn cờ chuyển tiếp, không ra câu "VAT mức ?".
   const s4Sao = await withFakeNow(T_TRUOC, () =>
     tinhTrongSoRuiRo({
       maChinh: '10011900',
@@ -751,7 +745,7 @@ const mfnNenXangSo = Number(recXang?.mfn);
   check(
     'Tầng 7 (S4 — 10011900, dòng "*/5/8/10"): không gắn cờ CHUYEN_TIEP_HIEU_LUC_THUE, lời khuyên không có câu "VAT mức ?"',
     taxData['10011900']?.vat === '*/5/8/10' &&
-      s4Sao.lop1Thue?.vat?.rate === '*' &&
+      s4Sao.lop1Thue?.vat?.rate === '*/5/8/10' &&
       s4Sao.lop1Thue?.nhayCamChuyenTiep?.coNhayCam === false &&
       !s4Sao.coRuiRo.includes(CO_RUI_RO.CHUYEN_TIEP_HIEU_LUC_THUE) &&
       !JSON.stringify(s4Sao).includes('VAT mức ?'),

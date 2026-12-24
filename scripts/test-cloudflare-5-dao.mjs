@@ -962,13 +962,15 @@ try {
     const w5810Truoc = await goiCuaThue({ maHs: row5810Sample.hs, nowMs: tsTruoc });
     const w5810Sau = await goiCuaThue({ maHs: row5810Sample.hs, nowMs: tsSau });
     const l5810Sau = await boGoiItem5('dao_5_thue_chinh_sach', 'tk9', { maHs: row5810Sample.hs, nowMs: tsSau });
-    ca(`Item 5: VAT 5/8/10 (${row5810Sample.hs}) lat 5 -> 10 sau giao thua VN`,
-      w5810Truoc.body.thue?.vatRate === '5'
-      && w5810Truoc.body.thue?.vatReduced === true
-      && w5810Sau.body.thue?.vatRate === '10'
+    ca(`Item 5: VAT 5/8/10 (${row5810Sample.hs}) khong chon muc, sau giao thua VN chi bo muc 8`,
+      w5810Truoc.body.thue?.vatRate === '5/8/10'
+      && w5810Truoc.body.thue?.vatReduced === false
+      && w5810Truoc.body.thue?.vatReduction?.rate === null
+      && w5810Sau.body.thue?.vatRate === '5/10'
       && w5810Sau.body.thue?.vatReduced === false
-      && w5810Sau.body.thue?.vatReduction?.eligible === false
-      && l5810Sau.thue?.vatRate === '10');
+      && w5810Sau.body.thue?.vatReduction?.eligible === null
+      && /^Còn các mức 5\u0025, 10\u0025/.test(w5810Sau.body.thue?.vatReduction?.noteVi || '')
+      && l5810Sau.thue?.vatRate === '5/10');
   }
 
   const w2710Truoc = await goiCuaThue({ maHs: '27101224', nowMs: tsTruoc });
