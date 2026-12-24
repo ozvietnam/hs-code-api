@@ -105,7 +105,7 @@ function gatesGon(gates) {
   for (const g of Array.isArray(gates) ? gates : []) {
     if (!g || typeof g !== 'object') continue;
     const p = [];
-    for (const k of ['earlyExitTradeChotSom', 'earlyExitConflict', 'earlyExitHoi', 'fastFirst', 'boQuaVong2']) if (k in g) p.push(`${k}=${g[k] ? 1 : 0}`);
+    for (const k of ['earlyExitTradeChotSom', 'earlyExitConflict', 'fastFirst', 'boQuaVong2']) if (k in g) p.push(`${k}=${g[k] ? 1 : 0}`);
     if (g.decision) p.push(`${g.decision}${g.hs ? `:${g.hs}` : ''}`);
     if (g.lyDo) p.push(`lyDo=${clip(g.lyDo, 40)}`);
     if (Array.isArray(g.blocks) && g.blocks.length) p.push(`chan=${g.blocks.join('+')}`);

@@ -31,10 +31,9 @@ const find = (r, rule) => r.determinations.find((d) => d.rule === rule);
 // --- Bất biến nền: không trích dẫn nào được thiếu căn cứ ----------------------
 
 const ALL_CASES = [
-  { description: 'máy bơm tháo rời', candidates: [{ hsCode: '84137090', confidence: 80 }], pickedHs: '84137090' },
-  { description: 'hỗn hợp 60% cotton 40% polyester', candidates: [{ hsCode: '52081100', confidence: 70 }], pickedHs: '52081100' },
-  { description: 'bộ dụng cụ đóng bộ bán lẻ', candidates: [{ hsCode: '82055900', confidence: 60 }], pickedHs: '82055900', isSet: true },
-  { description: 'máy khoan kèm hộp đựng chuyên dùng', candidates: [{ hsCode: '84672100', confidence: 75 }], pickedHs: '84672100' },
+  { candidates: [{ hsCode: '84137090', confidence: 80 }, { hsCode: '84138190', confidence: 60 }], pickedHs: '84137090' },
+  { candidates: [{ hsCode: '52081100', confidence: 70 }], pickedHs: '52081100', llmGir: 'GIR 2(b)' },
+  { candidates: [{ hsCode: '84672100', confidence: 75 }], pickedHs: '84672100', headingNote: { nhom: 'Nhóm này không bao gồm máy khoan để bàn.' } },
 ];
 
 for (const [i, c] of ALL_CASES.entries()) {
@@ -46,37 +45,27 @@ for (const [i, c] of ALL_CASES.entries()) {
   assert(`case ${i}: luôn kèm disclaimer`, typeof r.disclaimer === 'string' && r.disclaimer.length > 50);
 }
 
-// --- Hồi quy lỗi cũ: GIR 2(a) KHÔNG được gắn vì khớp từ khoá đặc tính ---------
-// Đây chính là bug đã sửa: gir-engine gắn 'GIR-2a' mỗi khi essentialCharacteristics
-// khớp, trong khi 2(a) nói về hàng chưa lắp ráp.
-
-const plain = determineGir({
-  description: 'Máy bơm ly tâm 1HP đầu gang, điện 220V, hàng mới 100%',
-  candidates: [{ hsCode: '84137090', confidence: 88 }, { hsCode: '84501100', confidence: 40 }],
-  pickedHs: '84137090',
-});
-assert('hàng hoàn chỉnh KHÔNG bị gắn GIR 2(a)', !rulesOf(plain).includes('GIR 2(a)'), rulesOf(plain));
-assert('hàng hoàn chỉnh KHÔNG bị gắn GIR 3(b)', !rulesOf(plain).includes('GIR 3(b)'), rulesOf(plain));
-
-// --- GIR 2(a): chỉ khi thật sự chưa lắp ráp ----------------------------------
-for (const d of ['Máy bơm dạng tháo rời', 'Xe tải bộ linh kiện CKD', 'Khung xe chưa hoàn chỉnh', 'pump semi-finished']) {
-  const r = determineGir({ description: d, candidates: [{ hsCode: '84137090', confidence: 80 }], pickedHs: '84137090' });
-  const g = find(r, 'GIR 2(a)');
-  assert(`GIR 2(a) áp cho: "${d}"`, Boolean(g), rulesOf(r));
-  if (g) assert(`GIR 2(a) kèm bằng chứng cụm từ: "${d}"`, Boolean(g.evidence?.matchedPhrase), g.evidence);
+// --- Chữ trong mô tả hàng không phải căn cứ của quy tắc nào (#3229) -----------
+// Từng trả khách: bu lông "mới 100 phần trăm" → 2(b), "Túi đựng điện thoại" → 5, "hỗn hợp dùng" → 5, "Tên gọi" → 3(b), thép "bán
+// thành phẩm" (72.07 nêu đích danh) → 2(a); có tiền lệ → 4.
+for (const description of [
+  'Bu lông thép M8x30, hàng mới 100\u0025', 'Áo thun nam 100\u0025 cotton', 'Vải hỗn hợp 60\u0025 cotton 40\u0025 polyester',
+  'Túi đựng điện thoại xách tay', 'Gia vị hỗn hợp dùng chế biến thực phẩm', 'Thép không hợp kim, dạng bán thành phẩm',
+  'Máy tăm nước, vòi xịt tháo rời', 'Tên gọi theo cấu tạo, công dụng: vải dệt thoi', 'Xe tải bộ linh kiện CKD',
+]) {
+  const r = determineGir({ description, isSet: true, precedentDrove: true, candidates: [{ hsCode: '84137090', confidence: 80 }], pickedHs: '84137090' });
+  assert(`không suy quy tắc nào từ chữ: "${description.slice(0, 40)}"`, r.determinations.length === 0, rulesOf(r));
 }
-
-// --- GIR 2(b): hỗn hợp -------------------------------------------------------
-const mix = determineGir({
-  description: 'Vải hỗn hợp 60% cotton 40% polyester',
-  candidates: [{ hsCode: '52081100', confidence: 70 }],
-  pickedHs: '52081100',
-});
-assert('GIR 2(b) áp cho hàng hỗn hợp', rulesOf(mix).includes('GIR 2(b)'), rulesOf(mix));
+// CA NGƯỢC: cùng quy tắc đó vẫn được trích khi có căn cứ — bảng quyết định đã duyệt nêu, hoặc AI khai và ghi rõ là AI khai.
+for (const [khoa, ten] of [['2a', 'GIR 2(a)'], ['2b', 'GIR 2(b)'], ['3b', 'GIR 3(b)'], ['4', 'GIR 4'], ['5', 'GIR 5']]) {
+  const bang = determineGir({ pickedHs: '84137090', resolver: { status: 'RESOLVED', gir: khoa, group: 'g', decidedHs: '84137090', tableVerified: true } });
+  assert(`${ten}: bảng đã duyệt nêu → trích, basis RULE_TABLE`, find(bang, ten)?.basis === BASIS.RULE_TABLE, rulesOf(bang));
+  const ai = determineGir({ pickedHs: '84137090', llmGir: ten });
+  assert(`${ten}: AI khai → trích, basis LLM_ASSERTED`, find(ai, ten)?.basis === BASIS.LLM_ASSERTED, rulesOf(ai));
+}
 
 // --- GIR 3(c): CHỈ khi hoà điểm VÀ mã chọn là mã sau cùng --------------------
 const tieOk = determineGir({
-  description: 'hàng khó phân định',
   candidates: [{ hsCode: '84139100', confidence: 70 }, { hsCode: '84137090', confidence: 69 }],
   pickedHs: '84139100',
 });
@@ -84,14 +73,12 @@ assert('GIR 3(c) áp khi hoà điểm và chọn mã sau cùng', rulesOf(tieOk).
 assert('GIR 3(c) có basis DETERMINISTIC', find(tieOk, 'GIR 3(c)')?.basis === BASIS.DETERMINISTIC);
 
 const tieWrongPick = determineGir({
-  description: 'hàng khó phân định',
   candidates: [{ hsCode: '84139100', confidence: 70 }, { hsCode: '84137090', confidence: 69 }],
   pickedHs: '84137090',
 });
 assert('KHÔNG trích 3(c) khi mã chọn không phải mã sau cùng', !rulesOf(tieWrongPick).includes('GIR 3(c)'), rulesOf(tieWrongPick));
 
 const noTie = determineGir({
-  description: 'hàng rõ ràng',
   candidates: [{ hsCode: '84139100', confidence: 90 }, { hsCode: '84137090', confidence: 40 }],
   pickedHs: '84139100',
 });
@@ -99,43 +86,19 @@ assert('KHÔNG trích 3(c) khi chênh điểm lớn', !rulesOf(noTie).includes('
 
 // --- GIR 6: chỉ khi so ≥2 phân nhóm cùng nhóm 4 số ---------------------------
 const narrowed = determineGir({
-  description: 'bơm',
   candidates: [{ hsCode: '84137090', confidence: 80 }, { hsCode: '84138190', confidence: 60 }],
   pickedHs: '84137090',
 });
 assert('GIR 6 áp khi so nhiều phân nhóm cùng nhóm', rulesOf(narrowed).includes('GIR 6'), rulesOf(narrowed));
 
 const singleSub = determineGir({
-  description: 'bơm',
   candidates: [{ hsCode: '84137090', confidence: 80 }, { hsCode: '85011010', confidence: 60 }],
   pickedHs: '84137090',
 });
 assert('KHÔNG trích GIR 6 khi chỉ có 1 phân nhóm trong nhóm', !rulesOf(singleSub).includes('GIR 6'), rulesOf(singleSub));
 
-// --- GIR 4 là biện pháp CUỐI CÙNG -------------------------------------------
-const lastResort = determineGir({
-  description: 'mặt hàng lạ không mô tả được',
-  candidates: [{ hsCode: '84137090', confidence: 50 }],
-  pickedHs: '84137090',
-  precedentDrove: true,
-});
-assert('GIR 4 áp khi không quy tắc nào khác áp được', rulesOf(lastResort).includes('GIR 4'), rulesOf(lastResort));
-
-const precedentButAlsoOther = determineGir({
-  description: 'máy bơm tháo rời',
-  candidates: [{ hsCode: '84137090', confidence: 50 }],
-  pickedHs: '84137090',
-  precedentDrove: true,
-});
-assert(
-  'KHÔNG trích GIR 4 khi đã có quy tắc khác áp được (4 là last resort)',
-  !rulesOf(precedentButAlsoOther).includes('GIR 4'),
-  rulesOf(precedentButAlsoOther),
-);
-
 // --- Bảng quyết định người soạn = căn cứ mạnh nhất ---------------------------
 const fromTable = determineGir({
-  description: 'sữa công thức cho trẻ sơ sinh',
   candidates: [{ hsCode: '19011010', confidence: 80 }],
   pickedHs: '19011010',
   resolver: {
@@ -154,7 +117,6 @@ assert('bảng quyết định → confidence high', tableDet?.confidence === 'h
 assert('bảng quyết định → giữ nguyên source văn bản gốc', tableDet?.source === 'TT31/2022/TT-BTC', tableDet?.source);
 
 const fromUnverified = determineGir({
-  description: 'sữa công thức cho trẻ sơ sinh',
   candidates: [{ hsCode: '19011010', confidence: 80 }],
   pickedHs: '19011010',
   resolver: {
@@ -175,7 +137,6 @@ assert(
 assert(
   'thiếu cờ tableVerified cũng không được RULE_TABLE',
   find(determineGir({
-    description: 'x',
     candidates: [{ hsCode: '19011010', confidence: 80 }],
     pickedHs: '19011010',
     resolver: { status: 'RESOLVED', gir: 'GIR 1', group: 'x', decidedHs: '19011010' },
@@ -184,7 +145,6 @@ assert(
 
 // --- LLM tự khai bị đánh dấu CHƯA KIỂM CHỨNG --------------------------------
 const llmClaim = determineGir({
-  description: 'hàng bình thường',
   candidates: [{ hsCode: '84137090', confidence: 80 }],
   pickedHs: '84137090',
   llmGir: 'GIR 3(a)',
@@ -195,20 +155,19 @@ assert('LLM tự khai → confidence low', claimed?.confidence === 'low');
 
 // LLM khai trùng quy tắc đã có căn cứ mạnh hơn → không nhân đôi
 const noDup = determineGir({
-  description: 'máy bơm tháo rời',
-  candidates: [{ hsCode: '84137090', confidence: 80 }],
+  candidates: [{ hsCode: '84137090', confidence: 80 }, { hsCode: '84138190', confidence: 60 }],
   pickedHs: '84137090',
-  llmGir: 'GIR 2(a)',
+  llmGir: 'GIR 6',
 });
 assert(
   'không nhân đôi khi LLM khai trùng quy tắc đã có căn cứ',
-  noDup.determinations.filter((d) => d.rule === 'GIR 2(a)').length === 1,
+  noDup.determinations.filter((d) => d.rule === 'GIR 6').length === 1,
   rulesOf(noDup),
 );
 assert(
   'giữ căn cứ mạnh hơn khi trùng',
-  find(noDup, 'GIR 2(a)')?.basis !== BASIS.LLM_ASSERTED,
-  find(noDup, 'GIR 2(a)')?.basis,
+  find(noDup, 'GIR 6')?.basis === BASIS.DETERMINISTIC,
+  find(noDup, 'GIR 6')?.basis,
 );
 
 // --- normalizeRuleKey chịu được mọi cách viết -------------------------------

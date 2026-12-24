@@ -34,13 +34,14 @@ trích dẫn GIR mà không kèm căn cứ và bằng chứng kiểm chứng đ�
   |---|---|---|
   | `RULE_TABLE` | Bảng quyết định người soạn, có dẫn văn bản gốc | ✅ |
   | `DETERMINISTIC` | Code suy ra từ tín hiệu chắc chắn | ✅ |
-  | `HEURISTIC` | Dò từ khoá / điểm ước lượng | ⚠️ cần người kiểm chứng |
+  | `HEURISTIC` | Bảng chưa duyệt, hoặc câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ cần người kiểm chứng |
   | `LLM_ASSERTED` | Model tự khai | ❌ |
 
-- Mỗi trích dẫn kèm `evidence` cụ thể: cụm từ khớp, mã đã so sánh, khoảng cách
+- Mỗi trích dẫn kèm `evidence` cụ thể: mã đã so sánh, khoảng cách
   điểm, trích đoạn chú giải loại trừ, `ruleId` của bảng quyết định.
-- **GIR 4 chỉ áp khi không quy tắc nào khác áp được** — đúng bản chất "biện pháp
-  cuối cùng".
+- **GIR 2(a), 2(b), 3(b), 4, 5 không suy từ chữ trong mô tả hay từ việc có tiền lệ** (#3229, 24/12/2026): chỉ có khi bảng quyết
+  định nêu hoặc AI tự khai (`LLM_ASSERTED`). Riêng hồ sơ giải trình (`girOf` trong `lib/evidence-pack.js`) không đọc
+  hai nguồn đó, nên công văn hiện không trích được năm quy tắc này.
 - **GIR 3(c) chỉ áp khi thật sự hoà điểm (<3 điểm) VÀ mã chọn đúng là mã có thứ
   tự sau cùng** — trước đây gắn nhãn cả khi chọn nhầm mã đầu.
 - **GIR 6 chỉ áp khi có ≥2 phân nhóm cùng nhóm 4 số** được đem so.
@@ -103,11 +104,6 @@ trừ → nâng lên `DETERMINISTIC` và **loại thẳng ứng viên đó**. Đ
 1 từ ghi chú thành cây quyết định thật.
 
 Phụ thuộc: dùng chung `attributes.json` với conflict-resolver (bước 5).
-
-### G-3 · GIR 5 phân biệt 5(a) và 5(b) — P2 · ~2 ngày
-
-Hiện gộp làm một. 5(a) là hộp đựng chuyên dùng dùng lâu dài; 5(b) là bao bì đóng
-gói. Hệ quả thuế khác nhau. Cần tách detector và test riêng.
 
 ### G-4 · Đối chiếu chéo: LLM khai GIR nào vs hệ thống xác minh được gì — P1 · ~3 ngày
 
