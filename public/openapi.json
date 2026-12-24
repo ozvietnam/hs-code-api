@@ -663,11 +663,11 @@
                     },
                     "taxVat": {
                       "type": "string",
-                      "description": "\"A/B\": A là mức ĐANG áp"
+                      "description": "\"A/B\": A là mức ĐANG áp. Ba mức trở lên (\"5/8/10\", \"*\" là không chịu thuế): tuỳ mặt hàng cụ thể"
                     },
                     "vatReduction": {
                       "type": "object",
-                      "description": "eligible, rate, validUntil, noteVi, legalBasis"
+                      "description": "eligible, rate, validUntil, noteVi, legalBasis. Biểu ghi ba mức trở lên thì reduced, eligible, legalBasis đều null, rate là mức cao nhất (null nếu có \"*\"), đọc noteVi"
                     },
                     "tariffQuota": {
                       "type": "object",
