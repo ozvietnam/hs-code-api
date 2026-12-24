@@ -44,18 +44,37 @@ await test('1d. năm nhóm đọc đầu (cửa sổ chọn câu hỏi cho khác
   assert.ok(!td.thuTuDoc.slice(0, 5).includes('6404') && td.thuTuDoc.includes('6404'), `giày do từ điển đưa lên đứng sau: ${td.thuTuDoc.slice(0, 8)}`);
 });
 
-await test('1e. khách gõ đúng nguyên một cụm của từ điển: câu của từ điển là bản dịch lời khách, tính như lời khách', async () => {
-  for (const [ten, nhom] of [['carbon steel bolt', '7318'], ['RTD temperature sensor', '9025'], ['women gym pants', '6104'], ['nhôm sunfat', '2833'], ['dây đai inox', '7326']]) {
-    const kq = await lapCacTruongHop(ten, { soTraVe: 20 });
-    assert.ok(kq.thuTuDoc.slice(0, 5).includes(nhom), `${ten}: ${kq.thuTuDoc.slice(0, 8)}`);
-  }
+const bang5 = (kq) => kq.truongHop.slice(0, 5).map((x) => x.ma4);
+
+await test('1e. điều chỉ từ điển nói ("chân váy … dệt kim") không ghi thành lời khách: cửa sổ còn cả nhóm dệt kim và nhóm dệt thoi', async () => {
+  const kq = await lapCacTruongHop('women denim skirt');
+  assert.ok(kq.vong.some((v) => v.cachDoc === 'TU_DIEN' && /dệt kim/.test(v.cauTim)), 'ca thử cần câu từ điển nói "dệt kim"');
+  assert.equal(kq.duKienTruc, undefined, JSON.stringify(kq.duKienTruc));
+  for (const m of ['6104', '6204']) assert.ok(kq.thuTuDoc.slice(0, 5).includes(m), `${m}: ${kq.thuTuDoc.slice(0, 8)}`);
 });
 
-await test('1f. cụm của từ điển nằm trong một mô tả dài: năm dòng đầu của bảng và của thứ tự đọc vẫn theo lời khách', async () => {
-  const kq = await lapCacTruongHop('Vải dệt thoi, mã hàng MC2217029, thành phần 100% RAYON, dạng cuộn, từ các sợi có màu khác nhau, định lượng 158 gsm', { soTraVe: 20 });
-  assert.ok(kq.vong.some((v) => v.cachDoc === 'NGUYEN_VAN' && /rayon/.test(v.cauTim)), 'lời khách được tìm đủ chữ');
-  assert.ok(kq.thuTuDoc.slice(0, 5).some((m) => /^5[1-6]/.test(m)) && kq.thuTuDoc.slice(0, 5).every((m) => /^5/.test(m)), `cửa sổ chỉ có nhóm vải: ${kq.thuTuDoc.slice(0, 8)}`);
-  assert.ok(/^5/.test(kq.truongHop[0].ma4), `đầu bảng là nhóm vải: ${kq.truongHop[0].ma4}`);
+await test('1f. thêm chữ thường gặp sau tên hàng thì nhóm đúng vẫn trong năm dòng đầu của bảng; điểm trong bảng giảm dần', async () => {
+  for (const [ten, nhom] of [['Mỏ lết cầm tay', '8204'], ['Nhôm tấm chống trượt', '7606'], ['Dây đai siết inox', '7326'], ['Bốt cổ ngắn nữ da PU', '6402'], ['Giày bảo hộ mũi thép', '6403']]) {
+    for (const duoi of ['', ' hàng mới 100%']) {
+      const kq = await lapCacTruongHop(ten + duoi);
+      assert.ok(bang5(kq).includes(nhom), `${ten + duoi}: ${bang5(kq)}`);
+      assert.ok(kq.truongHop.every((x, i) => !i || x.diem <= kq.truongHop[i - 1].diem), ten + duoi);
+    }
+  }
+  // Tên chung có nguyên văn ở nhiều nhóm của biểu thuế ("vải dệt thoi", "áo sơ mi nam") không nằm trong từ điển: chữ khách viết thêm mới quyết.
+  assert.equal(bang5(await lapCacTruongHop('Áo sơ mi nam dài tay vải kate'))[0], '6205');
+  assert.equal(bang5(await lapCacTruongHop('Vải dệt thoi cotton 100% 120gsm'))[0], '5208');
+});
+
+await test('1g. tên viết hoa đọc như viết thường; tên mở đầu bằng một cụm của từ điển vẫn theo lời khách; tên tiếng Trung thì câu từ điển là bản dịch', async () => {
+  const [thuong, hoa] = [await lapCacTruongHop('giày bảo hộ mũi thép'), await lapCacTruongHop('GIÀY BẢO HỘ MŨI THÉP')];
+  assert.deepEqual([bang5(hoa), hoa.thuTuDoc], [bang5(thuong), thuong.thuTuDoc]);
+  assert.equal((await lapCacTruongHop('Claw hammer toy for kids')).thuTuDoc[0], '9503');
+  // Khách chỉ gõ chữ Hán: câu của từ điển phải tới cả phễu (vợt cầu lông còn 95.03) lẫn hồ sơ chữ (váy dệt kim nữ: cả cửa sổ ở Chương 61).
+  const vot = (await lapCacTruongHop('羽毛球拍')).thuTuDoc.slice(0, 5);
+  assert.ok(vot[0] === '9506' && vot.includes('9503'), String(vot));
+  const vay = (await lapCacTruongHop('女士针织连衣裙')).thuTuDoc.slice(0, 5);
+  assert.ok(vay[0] === '6104' && vay.every((m) => m.startsWith('61')), String(vay));
 });
 
 await test('2. cacCachDoc mô tả thông báo phân loại: bản chất sau dấu gạch và tên khác trong ngoặc là hai cách đọc riêng', () => {
