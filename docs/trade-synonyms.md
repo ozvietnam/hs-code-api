@@ -131,8 +131,9 @@ lại. `"10/8"` nghĩa là đang 10% (không được giảm). Đọc ngược l
   "legalBasis": "174/2025/NĐ-CP", "severity": "warning" }
 ```
 
-Dòng biểu ghi ba mức trở lên (`"5/8/10"`, `"*/5/8/10"`, trong đó `*` là không chịu thuế; 1.634 mã) thì máy không chọn mức thay
-người khai: `rate`, `alternateRate`, `reduced`, `eligible`, `legalBasis` đều `null`, `noteVi` kể đủ các mức.
+Dòng biểu ghi ba mức trở lên (`"5/8/10"`, `"*/5/8/10"`, trong đó `*` là không chịu thuế; 1.634 mã) thì mức nào áp là
+tuỳ mặt hàng: `rate` là mức cao nhất của dòng (`null` nếu dòng có `*`), `alternateRate`, `reduced`, `eligible`, `legalBasis` đều
+`null`, `noteVi` kể đủ các mức và dặn đối chiếu.
 
 `/api/tax` vốn đã trả `taxVatReduction` — nhưng là văn xuôi, ERP không branch
 được. `/api/search` thì trước đây chưa trả gì, trong khi đó mới là nơi người ta

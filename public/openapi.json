@@ -667,7 +667,7 @@
                     },
                     "vatReduction": {
                       "type": "object",
-                      "description": "eligible, rate, validUntil, noteVi, legalBasis. Biểu ghi ba mức trở lên thì rate, reduced, eligible, legalBasis đều null, đọc noteVi"
+                      "description": "eligible, rate, validUntil, noteVi, legalBasis. Biểu ghi ba mức trở lên thì reduced, eligible, legalBasis đều null, rate là mức cao nhất (null nếu có \"*\"), đọc noteVi"
                     },
                     "tariffQuota": {
                       "type": "object",

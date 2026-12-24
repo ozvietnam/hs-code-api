@@ -256,7 +256,7 @@ const TAX_RESPONSE = {
       },
     },
     taxVat: str('"A/B": A là mức ĐANG áp. Ba mức trở lên ("5/8/10", "*" là không chịu thuế): tuỳ mặt hàng cụ thể'),
-    vatReduction: { type: 'object', description: 'eligible, rate, validUntil, noteVi, legalBasis. Biểu ghi ba mức trở lên thì rate, reduced, eligible, legalBasis đều null, đọc noteVi' },
+    vatReduction: { type: 'object', description: 'eligible, rate, validUntil, noteVi, legalBasis. Biểu ghi ba mức trở lên thì reduced, eligible, legalBasis đều null, rate là mức cao nhất (null nếu có "*"), đọc noteVi' },
     tariffQuota: { type: 'object', description: 'Chỉ có với mặt hàng hạn ngạch: mfnInQuota, mfnOutQuota, noteVi' },
     policyByHs: nullable(str('Chính sách quản lý nguyên văn')),
     policyStatus: { type: 'string', enum: ['RECORDED', 'NOT_RECORDED'], description: 'NOT_RECORDED ≠ không có chính sách — đọc policyNoteVi' },

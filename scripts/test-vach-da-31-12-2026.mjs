@@ -154,14 +154,14 @@ for (const hs810 of ['39261000', '94052190']) {
 
 const row5810 = Object.values(taxData).find((r) => r.vat === '5/8/10' && !String(r.giam_vat || '').trim());
 check(
-  `Tầng 1 (${row5810?.hs || 'N/A'} — dòng 3 mức 5/8/10): không chọn mức ở cả hai phía giao thừa; đúng 17:00:00Z câu ghi chú bỏ mức 8`,
+  `Tầng 1 (${row5810?.hs || 'N/A'} — dòng 3 mức 5/8/10): mức cao nhất 10 ở cả hai phía giao thừa; đúng 17:00:00Z câu ghi chú bỏ mức 8`,
   (() => {
     if (!row5810) return false;
     const b = vatReductionOf(row5810, dTruoc);
     const a = vatReductionOf(row5810, dSau);
     const s = vatReductionOf(row5810, dSang2027);
     return (
-      [b, a, s].every((v) => v && ['rate', 'alternateRate', 'eligible', 'reduced', 'legalBasis'].every((k) => v[k] === null)) &&
+      [b, a, s].every((v) => v && v.rate === '10' && ['alternateRate', 'eligible', 'reduced', 'legalBasis'].every((k) => v[k] === null)) &&
       /^Biểu ghi nhiều mức: 5\u0025, 8\u0025, 10\u0025/.test(b.noteVi) &&
       [a, s].every((v) => /^Còn các mức 5\u0025, 10\u0025/.test(v.noteVi) && /hết hạn/.test(v.noteVi))
     );

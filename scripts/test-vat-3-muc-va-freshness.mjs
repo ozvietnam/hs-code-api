@@ -5,7 +5,7 @@ import './test-isolate-data.mjs';
  * 1) parseVatField / vatReductionOf với dòng ≥ 3 mức ("5/8/10"):
  *    - Giữ tương thích ngược parseVatField("10/8") → { current: "10", other: "8" }.
  *    - Fake clock >= 2027-01-01 (vd 2027-01-02): mức "8" hết hạn bị loại khỏi danh sách mức
- *      ⇒ dòng "8/10" trả "10"; dòng ba mức trở lên không chọn mức ở mọi ngày, câu ghi chú kể các mức còn lại;
+ *      ⇒ dòng "8/10" trả "10"; dòng ba mức trở lên ở mọi ngày: rate là mức cao nhất (null nếu có "*"), câu ghi chú kể các mức còn lại;
  *      0 dòng trên toàn bộ 11.871 mã tax.json trả rate "8".
  * 2) freshnessReport():
  *    - EXPIRING là cảnh báo, không phải lỗi ⇒ ok chỉ false khi có nguồn DUE hoặc EXPIRED.
@@ -33,8 +33,11 @@ function check(name, cond, detail) {
 }
 
 const at = (d) => new Date(`${d}T12:00:00Z`);
-/** Dòng biểu nhiều mức: máy không chọn mức nào, không viện nghị định giảm cho cả dòng; các trường vẫn có mặt để bên đọc không gãy. */
-const KHONG_CHON_MUC = (v) => Boolean(v) && ['rate', 'alternateRate', 'reduced', 'eligible', 'legalBasis'].every((k) => k in v && v[k] === null) && Boolean(v.noteVi);
+/** Dòng biểu nhiều mức: không nói được giảm hay không, không viện nghị định giảm cho cả dòng; các trường vẫn có mặt để bên đọc không gãy. */
+const NHIEU_MUC = (v, rate) => Boolean(v) && 'rate' in v && v.rate === rate && ['alternateRate', 'reduced', 'eligible', 'legalBasis'].every((k) => k in v && v[k] === null) && /đối chiếu trước khi khai/.test(v.noteVi);
+/** Có "*" (không chịu thuế) thì không có mức nào để đưa ra; không có "*" thì đưa mức cao nhất, bên đọc chỉ lấy `rate` không khai thiếu. */
+const KHONG_CHON_MUC = (v) => NHIEU_MUC(v, null);
+const MUC_CAO_NHAT = (v) => NHIEU_MUC(v, '10');
 
 function withFakeClock(isoDate, fn) {
   const targetMs = at(isoDate).getTime();
@@ -92,14 +95,14 @@ check(
 withFakeClock('2026-11-15', () => {
   const r5810 = vatReductionOf({ vat: '5/8/10', giam_vat: '' });
   check(
-    'Trước 2027-01-01: dòng "5/8/10" không chọn mức thay khách (rate, reduced, eligible null), không gán mức 5 cho nghị định giảm (legalBasis null)',
-    KHONG_CHON_MUC(r5810) && r5810.validUntil === '2026-12-31',
+    'Trước 2027-01-01: dòng "5/8/10" đưa mức cao nhất 10, reduced và eligible null, không gán mức 5 cho nghị định giảm (legalBasis null)',
+    MUC_CAO_NHAT(r5810) && r5810.validUntil === '2026-12-31',
     r5810,
   );
   check('Câu gửi khách: dòng "5/8/10" không gọi mức 5 là mức được nghị định giảm; dòng "8/10" vẫn nói mức 8',
-    !/Mức giảm 5/.test(r5810.noteVi) && /^Biểu ghi nhiều mức: 5\u0025, 8\u0025, 10\u0025, tuỳ mặt hàng cụ thể; mức 8\u0025 \(giảm từ 10\u0025\)/.test(r5810.noteVi) && /Mức giảm 8/.test(vatReductionOf({ vat: '8/10', giam_vat: '' }).noteVi), r5810.noteVi);
+    !/Mức giảm 5/.test(r5810.noteVi) && /^Biểu ghi nhiều mức: 5\u0025, 8\u0025, 10\u0025, tuỳ mặt hàng cụ thể, đối chiếu trước khi khai; mức 8\u0025 \(giảm từ 10\u0025\)/.test(r5810.noteVi) && /Mức giảm 8/.test(vatReductionOf({ vat: '8/10', giam_vat: '' }).noteVi), r5810.noteVi);
   const gon = (hs) => mapTaxPayloadGon(buildTaxLookup(hs, { origin: 'CN' })).vatReduction;
-  check('Bản gọn: dòng nhiều mức kèm câu giải thích, rate null, dòng một mức 8 thì không lặp', gon('12141000')?.rate === null && /nhiều mức/.test(gon('12141000')?.noteVi) && /không chịu thuế/.test(gon('10011100')?.noteVi) && !gon('11010011')?.noteVi, [gon('12141000'), gon('10011100'), gon('11010011')]);
+  check('Bản gọn: dòng nhiều mức kèm câu giải thích và lời dặn đối chiếu, dòng một mức 8 thì không lặp', gon('12141000')?.rate === '10' && /nhiều mức.*đối chiếu trước khi khai$/.test(gon('12141000')?.noteVi) && gon('10011100')?.rate === null && /không chịu thuế/.test(gon('10011100')?.noteVi) && !gon('11010011')?.noteVi, [gon('12141000'), gon('10011100'), gon('11010011')]);
 });
 
 withFakeClock('2027-01-02', () => {
@@ -118,8 +121,8 @@ withFakeClock('2027-01-02', () => {
 
   const r5810 = vatReductionOf({ vat: '5/8/10', giam_vat: '' });
   check(
-    'Fake clock 2027-01-02: dòng 3 mức "5/8/10" không chọn mức, câu ghi chú còn đúng hai mức 5 và 10, mức 8 đã hết hạn',
-    KHONG_CHON_MUC(r5810) && r5810.severity === 'warning' && /^Còn các mức 5\u0025, 10\u0025, tuỳ mặt hàng cụ thể: mức giảm 8\u0025 .*hết hạn/.test(r5810.noteVi),
+    'Fake clock 2027-01-02: dòng 3 mức "5/8/10" vẫn là mức cao nhất 10, câu ghi chú còn đúng hai mức 5 và 10, mức 8 đã hết hạn',
+    MUC_CAO_NHAT(r5810) && r5810.severity === 'warning' && /^Còn các mức 5\u0025, 10\u0025, tuỳ mặt hàng cụ thể, đối chiếu trước khi khai: mức giảm 8\u0025 .*hết hạn/.test(r5810.noteVi),
     r5810,
   );
 
@@ -142,6 +145,7 @@ withFakeClock('2027-01-02', () => {
   let rate8From810Or5810 = 0;
   let count810To10 = 0;
   let nhieuMucKhongChon = 0;
+  let nhieuMucCaoNhat = 0;
   for (const row of rows) {
     const res = vatReductionOf(row);
     const k = res ? String(res.rate) : 'null';
@@ -150,7 +154,8 @@ withFakeClock('2027-01-02', () => {
       rate8From810Or5810++;
     }
     if (row.vat === '8/10' && res?.rate === '10') count810To10++;
-    if (String(row.vat).split('/').length > 2 && KHONG_CHON_MUC(res)) nhieuMucKhongChon++;
+    if (/^\*\/.*\/10$/.test(row.vat) && KHONG_CHON_MUC(res)) nhieuMucKhongChon++;
+    if (row.vat === '5/8/10' && MUC_CAO_NHAT(res)) nhieuMucCaoNhat++;
   }
 
   check(
@@ -164,13 +169,13 @@ withFakeClock('2027-01-02', () => {
     { count810To10 },
   );
   check(
-    'Fake clock 2027-01-02 trên tax.json: đủ 1.634 dòng nhiều mức (606 "5/8/10", 946 "*/5/8/10", 82 "*/8/10") không chọn mức',
-    nhieuMucKhongChon === 1634,
-    { nhieuMucKhongChon },
+    'Fake clock 2027-01-02 trên tax.json: 606 dòng "5/8/10" đưa mức 10, 1.028 dòng có "*" (946 "*/5/8/10", 82 "*/8/10") không chọn mức',
+    nhieuMucCaoNhat === 606 && nhieuMucKhongChon === 946 + 82,
+    { nhieuMucCaoNhat, nhieuMucKhongChon },
   );
   check(
-    'Fake clock 2027-01-02 trên tax.json: tổng cộng 9.780 dòng trả rate="10" (8219 + 1561), còn lại 1.634 dòng nhiều mức và 457 dòng trống',
-    byRate['10'] === 9780 && byRate['null'] === 1634 + 457 && Object.keys(byRate).length === 2,
+    'Fake clock 2027-01-02 trên tax.json: tổng cộng 10.386 dòng trả rate="10" (8219 + 1561 + 606), còn lại 1.028 dòng có "*" và 457 dòng trống',
+    byRate['10'] === 10386 && byRate['null'] === 1028 + 457 && Object.keys(byRate).length === 2,
     byRate,
   );
 });
@@ -193,8 +198,8 @@ withFakeClock('2027-01-02', () => {
       && dem['Luật Thuế GTGT; riêng mức 8\u0025 theo NĐ 174/2025/NĐ-CP cho đến 31/12/2026'] === 1634 && dem['Luật Thuế GTGT'] === 1561, dem);
   const s6 = require('../lib/tri-thuc/goi-bao-ve-to-khai').dungGoiBaoVeToKhai;
   const thueS6 = (maHs) => s6({ maHs, ngayDangKyToKhai: '2026-12-24' })?.hoSoKtstq?.thueTaiNgayKhai;
-  const [nhieu, mot] = [thueS6('12141000'), thueS6('39269099')];
-  check('Hồ sơ bảo vệ tờ khai: dòng nhiều mức để trống mức GTGT và kể các mức, không lấy mức đứng đầu; dòng "8/10" vẫn ghi 8', nhieu?.vatApDung === null && /nhiều mức: 5/.test(nhieu?.canCuVat || '') && mot?.vatApDung === '8', [nhieu, mot]);
+  const [nhieu, sao, mot] = [thueS6('12141000'), thueS6('10011100'), thueS6('39269099')];
+  check('Hồ sơ bảo vệ tờ khai: dòng nhiều mức kể các mức và không lấy mức đứng đầu (5/8/10 ghi 10, có "*" thì để trống); dòng "8/10" vẫn ghi 8', nhieu?.vatApDung === '10' && /nhiều mức: 5/.test(nhieu?.canCuVat || '') && sao?.vatApDung === null && /không chịu thuế/.test(sao?.canCuVat || '') && mot?.vatApDung === '8', [nhieu, sao, mot]);
 }
 
 // 3. freshnessReport(): EXPIRING → ok=true + có warnings[]; DUE / EXPIRED → ok=false

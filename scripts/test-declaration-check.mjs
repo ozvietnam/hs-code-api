@@ -194,6 +194,16 @@ check('ACFTA 94019921 "0 (-CN)" xuất xứ TH khai 0% → K3 DAT, không có AC
     check(`K3: khai MFN 0 cho 83012000 (biểu 25), đăng ký ${ngay}, biểu soát 14/12/2026 hạn 30 ngày → ${tt} RULE_TABLE, evidence có mức biểu${tt === 'LOI' ? '' : ' + canhBao nêu lý do'}`,
       k3.some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === tt && m.basis === 'RULE_TABLE' && m.evidence.some((e) => /25/.test(e))) && noiKhacNam === (tt === 'CANH_BAO'), [k3, r._j?.canhBao]);
   }
+  // Ngày quá khứ: biểu đang giữ chỉ có mức hiện hành (73/2025/NĐ-CP sửa hai mã này từ 31/03/2025), không đủ căn cứ bắt lỗi và không phải chuyện quá hạn đối chiếu.
+  for (const [maHs, moTa, nk, ngay] of [['87032363', 'Ô tô con chở người dưới 9 chỗ, động cơ xăng 2.4 lít', '64', '2025-03-01'], ['27111100', 'Khí thiên nhiên hoá lỏng LNG', '5', '2025-03-01'], ['27111100', 'Khí thiên nhiên hoá lỏng LNG', '5', '2025-12-31']]) {
+    resetServiceRate();
+    const r = await call({ ngayDuKienDangKy: ngay, dongHang: [dongMau({ maHs, moTa, thueSuatKhai: { nk, loai: 'MFN' } })] });
+    allResults.push(r._j);
+    const m = items(r._j, 1, 'K3').find((x) => x.ma === 'THUE_SUAT_KHAI_LECH_BIEU');
+    const cau = (r._j?.canhBao || []).filter((x) => x.includes(ngay));
+    check(`K3: ${maHs} khai MFN ${nk}, đăng ký ${ngay} (trước ngày của biểu) → CANH_BAO, nói rõ biểu không giữ mức cũ, không nói quá hạn đối chiếu`,
+      m?.trangThai === 'CANH_BAO' && cau.length === 1 && [m.noiDung, cau[0]].every((x) => /trước ngày hiệu lực của biểu đang giữ/.test(x) && !/quá hạn/.test(x)), [m, cau]);
+  }
   fs.rmSync(tepDoMoi);
 }
 // Không khai thuế suất → K3 CHUA_KIEM có lý do
@@ -379,7 +389,7 @@ if (kq12?.dong) {
 // ═══ 13. Bất biến trên MỌI kết quả đã thu ═══
 // ═══ MFN tạm thời xăng dầu (NĐ 72, NQ 25/34/43/2026 — data/thue-tam-thoi.json): K3 theo NGÀY ĐĂNG KÝ ═══
 {
-  const diesel = (nk, ngay) => ({ ngayDuKienDangKy: ngay, dongHang: [{ stt: 1, maHs: '27101971', moTa: 'Nhiên liệu diesel cho ô tô, DO 0,05S', xuatXu: 'SG', donViTinh: 'lít', thueSuatKhai: { nk, loai: 'MFN' } }] });
+  const diesel = (nk, ngay, loai = 'MFN') => ({ ngayDuKienDangKy: ngay, dongHang: [{ stt: 1, maHs: '27101971', moTa: 'Nhiên liệu diesel cho ô tô, DO 0,05S', xuatXu: 'SG', donViTinh: 'lít', thueSuatKhai: { nk, loai } }] });
   resetServiceRate();
   const a = await call(diesel('0', '2026-11-20'));
   check('K3 MFN tạm thời: diesel khai 0% ngày 20/11/2026 (NQ 43/2026) → DAT, nguồn ghi mức MFN tạm thời', items(a._j, 1, 'K3').some((m) => m.trangThai === 'DAT' && (m.nguon || []).some((n) => /MFN tạm thời/.test(n.duongDan))), items(a._j, 1, 'K3'));
@@ -390,6 +400,12 @@ if (kq12?.dong) {
   const c = await call(diesel('0', '2027-01-05'));
   check('K3 MFN tạm thời: diesel khai 0\u0025 ngày 05/01/2027 (hết hạn, chưa gia hạn) → lệch mức nền, CANH_BAO kèm câu dặn kiểm văn bản gia hạn', items(c._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === 'CANH_BAO' && /văn bản gia hạn/.test(m.noiDung)), items(c._j, 1, 'K3'));
   allResults.push(a._j, b._j, c._j);
+  for (const loai of ['ACFTA', 'THONG_THUONG']) {
+    resetServiceRate();
+    const r = await call(diesel('3', '2027-01-05', loai));
+    const m = items(r._j, 1, 'K3').find((x) => x.ma === 'THUE_SUAT_KHAI_LECH_BIEU');
+    check(`K3: diesel khai sai mức ${loai} ngày 05/01/2027 → LOI, không mượn câu "MFN tạm thời đã hết hạn"`, m?.trangThai === 'LOI' && !/tạm thời/.test(m.noiDung), m || items(r._j, 1, 'K3'));
+  }
 }
 
 // ═══ 14. S-2: K1 tách lời khuyên (DAT, loiKhuyen) và CHUA_KIEM khi vắng donViTinh ═══
