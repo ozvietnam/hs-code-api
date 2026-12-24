@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { buVet, TEP_SOAT } from './tri-thuc/soat-loai-tru.mjs';
+import { buVet, gopSoat, TEP_SOAT } from './tri-thuc/soat-loai-tru.mjs';
 
 const require = createRequire(import.meta.url);
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,6 +40,14 @@ ca('câu thêm vào vết là nguyên văn luật và ghi rõ vai đã soát, kh
 }
 ca('mục người đọc đã bác có ghi lý do', soat.length > nhan.length && soat.filter((x) => 'loaiBo' in x).every((x) => String(x.loaiBo).length > 10));
 ca('NGƯỢC: mục chưa soát hoặc đã bị bác không được gắn dấu', muc.filter((m) => !theoId.has(m.id)).every((m) => !m.chot.soat));
+
+// Gom lại: kết quả mới thay dòng cũ của mô hình trong đề, không đụng dòng ngoài đề và dòng người đọc.
+{
+  const cu = [['a', ['m1', 'm2']], ['b', ['m1', 'nguoi-doc-thu-ba']], ['c', ['m1', 'm2'], 'đã bác'], ['d', ['m1', 'm2']]].map(([id, boi, loaiBo]) => ({ id, ma: '1', boi, ...(loaiBo ? { loaiBo } : {}) }));
+  const gop = (ids, hai) => gopSoat(ids.map((id) => ({ id, ma: '1', loai: 'THAT', lt: [], ae: [] })), hai.map((moHinh) => ids.map((id) => ({ id, ma: '1', moHinh, ap: ['L1'], dongSai: [], anhEm: [] }))), cu).ra.map((x) => x.id).join();
+  ca('cặp mô hình mới cùng nghi: bỏ dòng cũ của mô hình, giữ dòng người đọc', gop(['a', 'b', 'c', 'd'], ['m3', 'm4']) === 'b,c', gop(['a', 'b', 'c', 'd'], ['m3', 'm4']));
+  ca('gom tiếp với đề chỉ gồm mục chưa đạt: dòng ngoài đề còn nguyên', gop(['c'], ['m1', 'm2']) === 'a,b,c,d', gop(['c'], ['m1', 'm2']));
+}
 
 console.log(`${dat} passed, ${rot} failed`);
 process.exit(rot ? 1 : 0);
