@@ -177,6 +177,7 @@ await ca('đọc trang: bảng mã cũ; chuyển tên miền thì trả địa c
 await ca('đọc trang: dấu ">" trong thuộc tính không làm tràn chữ của thẻ; menu và danh mục liên kết bị bỏ, liên kết trong câu, thẻ giới thiệu, một hai liên kết thì giữ; có phần chính đủ dài thì chỉ lấy phần đó', () => {
   assert.equal(chuTuHtml(`<p title="a > b" data-x='{"wt":"c > d"}'>Van <a href=x title='>'>bi</a> đồng</p><p a=">">Hai</p>`), 'Van bi đồng\n\nHai'); const lk = (n) => Array.from({ length: n }, (_, i) => `<li><a href="/${i}">Mục ${i}</a></li>`).join('');
   assert.equal(chuTuHtml(`<p>Đầu</p><ul>${lk(3)}</ul><p>Giữa</p><ul>${lk(2)}</ul>`), 'Đầu\n\nGiữa\n\nMục 0\nMục 1'); assert.equal(chuTuHtml('<a name="a">Một<br>Hai<br>Ba</a>'), 'Một\nHai\nBa');
+  assert.equal(chuTuHtml(`<div>${'Đoạn văn một. '.repeat(6)}</div><div>Đoạn hai</div><div>Không chứa</div><div>BPA</div>`), `${'Đoạn văn một. '.repeat(6).trim()}\n\nĐoạn hai\nKhông chứa\nBPA`);
   const the = '<a href="/x"><h3>Van KX-1</h3><p>Van bi thân đồng, dùng cho nước.</p></a>'; assert.equal(chuTuHtml(the.repeat(3)), Array(3).fill('Van KX-1\n\nVan bi thân đồng, dùng cho nước.').join('\n\n'));
   const chinh = `<p>${'Van bi thân đồng. '.repeat(40)}</p>`; for (const the of ['main', 'article']) assert.equal(chuTuHtml(`<div>Ngoài lề</div><${the}>${chinh}</${the}><div>Tin khác</div>`), 'Van bi thân đồng. '.repeat(40).trim()); assert.equal(chuTuHtml('<div>Ngoài</div><main><p>Ngắn</p></main>'), 'Ngoài\n\nNgắn');
 });
