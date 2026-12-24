@@ -53,15 +53,15 @@ const tt = rSearch.json;
 ca('C1.1 tim_ma_hs che_do=tri_thuc trả 200, cheDo=tri_thuc, gói <= 8 KB',
   rSearch.code === 200 && tt?.cheDo === 'tri_thuc' && tt.kichThuoc <= TRAN,
   `${tt?.kichThuoc} bytes`);
-ca('C1.2 "móng tay giả" gợi ý 39269099, 0 câu hỏi thừa, khai đúng là vết của mục chưa đạt kiemVet',
-  tt?.ketLuan?.ma === '39269099' && tt?.ketLuan?.daKiemVet === false
+ca('C1.2 "móng tay giả" kết luận 39269099, 0 câu hỏi thừa, vết đã qua người đọc câu loại trừ và dòng anh em',
+  tt?.ketLuan?.ma === '39269099' && tt?.ketLuan?.daKiemVet === true
   && tt?.hoiKhach === undefined && tt?.dinhDanh === undefined
-  && /Mã gợi ý từ từ điển/.test(tt?.huongDan || '') && !/Không cần gọi thêm công cụ/.test(tt?.huongDan || ''),
+  && /^Đủ căn cứ: dùng mã 39269099/.test(tt?.huongDan || ''),
   `ma=${tt?.ketLuan?.ma}, hoiKhach=${tt?.hoiKhach ?? 'none'}`);
-ca('C1.3 không rò trường vet nội bộ ra Cổng và giữ giả định "bằng plastic" + boQuaBac',
+ca('C1.3 không rò trường vet nội bộ ra Cổng, giữ giả định "bằng plastic", căn cứ đủ bốn bậc nên không còn bậc bỏ qua',
   !JSON.stringify(tt).includes('"vet"')
   && (tt?.ketLuan?.giaDinh || []).includes('bằng plastic')
-  && (tt?.ketLuan?.boQuaBac || []).includes('bieu:3926909'));
+  && ['4 số', '6 số', '7 số', '8 số'].every((b) => tt.ketLuan.canCu.some((c) => c.bac === b)) && !tt.ketLuan.boQuaBac);
 
 // 2. Kiểm 3 căn cứ ghim khớp toạ độ tuyệt đối (ghim-toa-do)
 const baCanCu = [
