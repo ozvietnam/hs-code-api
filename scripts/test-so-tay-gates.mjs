@@ -1920,6 +1920,14 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
       lostPB <= offLostPB && lostBP <= offLostBP && lostD8 <= offLostD8,
       `pb=${lostPB}/${offLostPB} bp=${lostBP}/${offLostBP} d8=${lostD8}/${offLostD8}`);
 
+    check('[giữ dòng Bộ phận, cờ BẬT] mọi sổ tay có quy tắc bộ phận đều in dòng đó', lostBP === 0 && offLostBP > 0, `on=${lostBP} off=${offLostBP}`);
+    for (const h4 of ['8517', '8479', '8543', '9031']) {
+      const blk = soTayBlock(h4) || '';
+      const tom = cleanLocal(loadSoTay(h4).boPhan.tomTat);
+      check(`[giữ dòng Bộ phận, cờ BẬT] ${h4} có đủ quy tắc bộ phận và vẫn còn mục LOẠI TRỪ nguyên văn`,
+        blk.includes(`  Bộ phận: ${clipLocal(tom, 160)}`) && /LOẠI TRỪ \(sang nhóm khác\): (?!… và )/.test(blk), blk.slice(-200));
+    }
+
     // 3. Trần hẹp: dòng gom "… và N mục loại trừ khác →" khi chạm ngưỡng trước lúc hết LOẠI TRỪ
     const tightLtBlk = soTayBlock('8419', { maxChars: 1100 }) || '';
     check('[#3233 G5 trần hẹp] 8419 ở maxChars=1100 giữ Phạm vi + Điều kiện vào + dòng gom LOẠI TRỪ và không vượt trần',
