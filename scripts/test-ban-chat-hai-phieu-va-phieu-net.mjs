@@ -284,6 +284,28 @@ kiem('bảng 8517: bộ phận điện thoại qua được cấp nhóm', kqSong
 kiem('bảng 8517: loa điện thoại đã có nhóm riêng 85.18 nên không vào 85.17 (Chú giải 2(a) Phần XVI)', kqSong['bp-loa'] === 'NGOAI_PHAM_VI', kqSong['bp-loa']);
 kiem('bảng 8517: hàng không phải thiết bị cũng không phải bộ phận thì vẫn ngoài nhóm', kqSong['bp-hang-khac'] === 'NGOAI_PHAM_VI', kqSong['bp-hang-khac']);
 
+// ---------- Cùng khuôn lỗi ở 84.79, 85.43, 90.31: bảng cấp nhóm phải có vế cho bộ phận ----------
+const NHOM_BO_PHAN = {
+  8479: { dich: '84799090', may: ['8101', '8102'], loai: ['8103'], boPhan: '8104', rieng: ['8105', '8106', '8107'] },
+  8543: { dich: '85439090', may: ['8101', '8102', '8103'], loai: ['8104'], boPhan: '8105', rieng: ['8106', '8107', '8108'] },
+  9031: { dich: '90319090', may: ['8102', '8104'], loai: ['8101', '8103'], boPhan: '8105', rieng: ['8106'] },
+};
+const caNhom = [];
+for (const [n, c] of Object.entries(NHOM_BO_PHAN)) {
+  const gan = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [`${D}${n}:${k}`, v]));
+  const nen = gan(Object.fromEntries([...c.may, ...c.loai, ...c.rieng].map((k) => [k, false])));
+  const ca = (ten, them) => caNhom.push({ id: `${n}-${ten}`, soTb: `${n}-${ten}`, nhom: n, ma: c.dich, thieuPhieu: false, viDu: { trich: `tb:${n}-${ten}`, cha: `bieu:${n}`, ganDieuKien: { ...nen, ...gan(them) }, dich: `bieu:${c.dich}` } });
+  ca('bo-phan', { [c.boPhan]: true });
+  ca('co-nhom-rieng', { [c.boPhan]: true, [c.rieng[0]]: true });
+  ca('khong-phai', { [c.boPhan]: false });
+}
+const kqNhom = Object.fromEntries((await caThu.doQuaBang(caNhom)).map((x) => [x.soTb, x.ketQua]));
+for (const n of Object.keys(NHOM_BO_PHAN)) {
+  kiem(`bảng ${n}: bộ phận dùng cho máy của nhóm không bị đẩy ra ngoài nhóm`, ['DUNG_DICH', 'THIEU_DU_KIEN'].includes(kqNhom[`${n}-bo-phan`]), kqNhom[`${n}-bo-phan`]);
+  kiem(`bảng ${n}: bộ phận đã có nhóm riêng thì ra ngoài nhóm`, kqNhom[`${n}-co-nhom-rieng`] === 'NGOAI_PHAM_VI', kqNhom[`${n}-co-nhom-rieng`]);
+  kiem(`bảng ${n}: hàng không phải máy cũng không phải bộ phận thì ra ngoài nhóm`, kqNhom[`${n}-khong-phai`] === 'NGOAI_PHAM_VI', kqNhom[`${n}-khong-phai`]);
+}
+
 // ---------- Hai ca ngược người soát nêu ở #3308: máy không thấy nét thì không được nói "không dùng" ----------
 for (const [n, net] of [['2523', 'cheBien'], ['4407', 'chatLieu']]) {
   kiem(`thẻ ${n}: nét ${net} có chữ trong luật nên thẻ không được ghi KHONG_DUNG khi chưa có người xác nhận`, dungTheChoNhom(n).net[net].trangThai !== 'KHONG_DUNG', dungTheChoNhom(n).net[net].trangThai);
