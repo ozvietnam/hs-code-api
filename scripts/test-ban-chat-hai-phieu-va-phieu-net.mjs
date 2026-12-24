@@ -118,12 +118,18 @@ for (const nhom of NHOM_PHIEU) {
   const tep = path.join(GOC, 'docs/giao-viec/so-tay/xac-nhan-net', `${nhom}.md`);
   kiem(`phiếu nét ${nhom}: bản trong kho trùng bản máy soạn lại`, fs.existsSync(tep) && fs.readFileSync(tep, 'utf8') === chu);
   kiem(`phiếu nét ${nhom}: nói rõ máy không ký thay, có ba lựa chọn cho mỗi nét, chép tên nhóm nguyên văn`, chu.includes('Máy không ký thay') && chu.split('- [ ]').length - 1 === phieu.net.length * 3 && chu.includes(the.tenNhom.nguyenVan));
+  kiem(`phiếu nét ${nhom}: nét đã ký thì phiếu nêu tên người soát và ngày, không hỏi lại`, phieu.daXacNhan.every((n) => the.net[n.id].trangThai === 'KHONG_DUNG' && chu.includes(`Người soát ${n.nguoiSoat} xác nhận ngày ${n.ngay}`) && !phieu.net.some((x) => x.id === n.id)));
+  if (phieu.net.length === 0) { kiem(`phiếu nét ${nhom}: hết nét cần hỏi thì không in mẫu ghi`, !chu.includes('```json')); continue; }
   const mauJson = JSON.parse(chu.split('```json')[1].split('```')[0]);
   kiem(`phiếu nét ${nhom}: mẫu ghi là JSON hợp lệ, để trống tên và ngày cho người soát điền`, giong(Object.keys(mauJson[nhom]), the.netChuaThay) && Object.values(mauJson[nhom]).every((x) => x.nguoiSoat.startsWith('<') && x.ngay.startsWith('<')));
 }
 kiem('phiếu nét: nhóm chưa có sổ tay thì trả null', soanPhieu('0000') === null);
 const xacNhan = docJson('data/ban-chat/ghi-de-tay.json').xacNhanKhongDung;
-kiem('phiếu nét: kho chưa có lời xác nhận nào do máy ghi sẵn cho 5 nhóm thử', NHOM_PHIEU.every((n) => !xacNhan[n]));
+// Chốt danh sách đã ký: thêm, bớt hay đổi một lời xác nhận đều phải sửa dòng này, để không ai (nhất là máy) ghi thêm mà không bị nhìn thấy.
+const DA_KY = ['2106.lamViec', '3824.lamViec', '3926.cheBien', '8517.chatLieu', '8517.cheBien'];
+const trongKho = Object.entries(xacNhan).flatMap(([n, x]) => Object.keys(x).map((id) => `${n}.${id}`)).sort();
+kiem('phiếu nét: kho có đúng 5 lời xác nhận CEO ký ngày 24/12/2026, không thêm lời nào', giong(trongKho, DA_KY) && Object.values(xacNhan).flatMap((x) => Object.values(x)).every((x) => x.nguoiSoat === 'CEO' && x.ngay === '2026-12-24'), trongKho.join(', '));
+kiem('phiếu nét: cả 5 lời đều có hiệu lực trên thẻ (không lời nào bị máy đã thấy "Có" gạt đi)', DA_KY.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 
 // ---------- 6. Chốt chặn tên máy trong lời xác nhận ----------
 const dungVoi = (nguoiSoat) => dungThe('3926', soTay3926, { tenNhom: { idNut: 'bieu:3926', nguyenVan: 'Các sản phẩm khác bằng plastic' }, xacNhanKhongDung: { cheBien: { nguoiSoat, ngay: '2026-12-24' } } }).net.cheBien.trangThai;

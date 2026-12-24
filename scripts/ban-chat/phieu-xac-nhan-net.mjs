@@ -55,7 +55,8 @@ export function soanPhieu(nhom) {
     const n = bang.net.find((x) => x.id === id);
     return { id, so: n.so, ten: n.ten, cauHoi: n.cauHoi, chuLuat: n.chuLuat || [], soThongBaoCoChu: tach.filter((r) => r.net[id] && r.net[id].coChu).length };
   });
-  return { nhom, tenNhom: the.tenNhom ? the.tenNhom.nguyenVan : null, netCo: the.netDung, net, chuaXep: the.chuaXep, soDieuKien: the.soDieuKien, chuLuat, soThongBao: tb.length };
+  const daXacNhan = bang.net.filter((n) => the.net[n.id].trangThai === 'KHONG_DUNG').map((n) => ({ id: n.id, so: n.so, ten: n.ten, ...the.net[n.id].xacNhan }));
+  return { nhom, tenNhom: the.tenNhom ? the.tenNhom.nguyenVan : null, netCo: the.netDung, net, daXacNhan, chuaXep: the.chuaXep, soDieuKien: the.soDieuKien, chuLuat, soThongBao: tb.length };
 }
 
 export function vePhieu(p) {
@@ -71,7 +72,7 @@ export function vePhieu(p) {
   d.push('');
   d.push('## 1. Nét cần người soát xác nhận');
   d.push('');
-  if (p.net.length === 0) d.push('Không còn nét nào: máy đã thấy đủ năm nét.');
+  if (p.net.length === 0) { d.push(p.daXacNhan.length ? 'Không còn nét nào: nét máy chưa thấy đã được người soát xác nhận hết.' : 'Không còn nét nào: máy đã thấy đủ năm nét.'); d.push(''); }
   for (const n of p.net) {
     d.push(`### Nét ${n.so}. ${n.ten} (\`${n.id}\`)`);
     d.push('');
@@ -86,12 +87,19 @@ export function vePhieu(p) {
     d.push('- [ ] Chưa đủ căn cứ để kết luận. Để nguyên, thẻ giữ "Máy chưa thấy, chưa kiểm".');
     d.push('');
   }
+  if (p.daXacNhan.length) {
+    d.push('### Đã xác nhận');
+    d.push('');
+    for (const n of p.daXacNhan) d.push(`- [x] Nét ${n.so}. ${n.ten} (\`${n.id}\`): nhóm ${ma} KHÔNG dùng nét này để phân biệt hàng. Người soát ${n.nguoiSoat} xác nhận ngày ${n.ngay}.`);
+    d.push('');
+  }
   d.push('## 2. Chữ luật của nhóm để đối chiếu');
   d.push('');
   d.push('Nguyên văn ô trích của sổ tay cho từng phân nhóm và dòng thuế (nguồn ghi trong ngoặc).');
   d.push('');
   for (const x of p.chuLuat) d.push(`- \`${x.ma}\` ${x.trich}${x.nguon ? ` (${x.nguon})` : ''}`);
   d.push('');
+  if (p.net.length === 0) return d.join('\n').trimEnd() + '\n';
   d.push('## 3. Mẫu ghi lời xác nhận');
   d.push('');
   d.push('Chỉ người soát ghi. Thêm vào khoá `xacNhanKhongDung` của `data/ban-chat/ghi-de-tay.json`, giữ lại các nét đã chọn "KHÔNG dùng":');
