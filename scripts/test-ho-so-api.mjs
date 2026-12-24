@@ -169,7 +169,7 @@ const docLlm = goiLlm.filter((g) => g.step === 'ho-so-doc-du-kien');
 check('/api/ho-so: LLM đọc dữ kiện được gọi và LUÔN trong withPrivateData', docLlm.length > 0 && docLlm.every((g) => g.rieng === true), goiLlm);
 
 // ── 3. /api/describe: cờ off / shadow / on-ngoài-lát-1 ⇒ bằng sâu ảnh chụp ─────────────────────────────────
-// Nhà sản xuất, kích thước là điều khách khai: được nối vào sau câu khai cả khi cờ tắt (#2956). Các ô còn lại của MOI thì cờ tắt bỏ qua êm.
+// Nhà sản xuất, kích thước là điều khách khai: được chèn trước đuôi "xuất xứ …; tình trạng" của câu khai cả khi cờ tắt (#2956). Các ô còn lại của MOI thì cờ tắt bỏ qua êm.
 const O_KHACH = { manufacturer: 'Công ty Phích ABC', dimensions: '80x80x250 mm' };
 const MOI = { loaiToKhai: 'NHAP', packaging: '1 cái/hộp', hoSoId: '11111111-1111-4111-8111-111111111111', duKien: [{ fact: 'kichThuoc', giaTri: [80, 80, 250], nguon: 'KHACH' }] };
 process.env.HS_HO_SO = 'off';
@@ -179,7 +179,7 @@ check('off: trường mới bị bỏ qua êm (bằng sâu ảnh chụp)', bangS
 {
   const cu = anh.phichToken; const r = boMs((await goi({ ...BODY_PHICH, ...O_KHACH }, { token: 'test-token' }))._j);
   const { customsDescription, descriptionMeta, compliance, ...con } = r; const { customsDescription: cauCu, descriptionMeta: _m, compliance: diemCu, ...conCu } = cu;
-  check('off: nhà sản xuất khách gửi nối sau câu cũ, kích thước đã có thì không lặp', (descriptionMeta.fullText || customsDescription) === `${cauCu}; NSX: Công ty Phích ABC`, customsDescription);
+  check('off: nhà sản xuất khách gửi chèn trước đuôi của câu cũ, kích thước đã có thì không lặp', cauCu.includes('; xuất xứ ') && (descriptionMeta.fullText || customsDescription) === cauCu.replace('; xuất xứ ', '; NSX: Công ty Phích ABC; xuất xứ '), customsDescription);
   check('off: phần còn lại của phản hồi, điểm và cảnh báo cũ bằng sâu ảnh chụp', bangSau(con, conCu) && bangSau({ ...compliance, warnings: compliance.warnings.slice(0, diemCu.warnings.length) }, diemCu));
 }
 check('off: loaiToKhai lạ không làm lỗi (bằng sâu ảnh chụp)', bangSau(boMs((await goi({ ...BODY_PHICH, loaiToKhai: 'zzz' }, { token: 'test-token' }))._j), anh.phichToken));

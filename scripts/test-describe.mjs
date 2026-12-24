@@ -939,12 +939,15 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
   }
 }
 
-// #2956: điều khách đã khai được nối vào SAU câu khai; mọi thứ của câu cũ giữ nguyên từng chữ. describeProductCu là câu cũ, describeProduct là câu đã nối.
+// #2956: điều khách đã khai được chèn ngay TRƯỚC đuôi "xuất xứ …; tình trạng"; bỏ mẩu chèn ra thì còn đúng câu cũ từng chữ. describeProductCu là câu cũ, describeProduct là câu đã chèn.
 {
   const llmTier = require('./lib/llm-tier');
   const { describeProduct, describeProductCu } = require('./lib/describe-core');
   const { noiDieuKhachKhai } = require('./lib/describe-noi-mau');
   const moi = `Mới 100${String.fromCharCode(37)}`;
+  const duoi = `; xuất xứ Trung Quốc; ${moi}`;
+  // Phần chèn thêm so với câu cũ; null khi phần còn lại không đúng câu cũ từng chữ, hoặc câu cũ có đuôi mà mẩu đứng sau đuôi.
+  const phanChen = (sau, cu) => { const d = cu.endsWith(duoi) ? duoi : ''; const than = cu.slice(0, cu.length - d.length); return sau.length >= cu.length && sau.startsWith(than) && sau.endsWith(d) ? sau.slice(than.length, sau.length - d.length) : null; };
   const goc = llmTier.callLLMJson;
   let loiNhac = '';
   const chay = async (ham, body, ai) => {
@@ -961,22 +964,26 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
   const aiVan = { tenHang: van.productName, thanhPhanCauTao: 'thân nhôm', congDung: van.purpose, thongSoKyThuat: ['24VDC', 'nhiệt độ 10°C'] };
   const hop = { hsCode: '39241099', productName: 'Hộp nhựa', material: 'nhựa PP' };
   const aiHop = { tenHang: 'Hộp nhựa', thanhPhanCauTao: 'nhựa PP', thongSoKyThuat: ['không chứa BPA'] };
-  const thu = async (body, ai = aiHop) => { const r = await chay(describeProduct, { ...hop, ...body }, ai); return { ...r, them: r.cau.slice((await chay(describeProductCu, { ...hop, ...body }, ai)).cau.length) }; };
+  const thu = async (body, ai = aiHop) => { const r = await chay(describeProduct, { ...hop, ...body }, ai); return { ...r, them: phanChen(r.cau, (await chay(describeProductCu, { ...hop, ...body }, ai)).cau) }; };
   try {
     const nen = [[hop, aiHop], [van, aiVan], [{ ...van, brand: 'HIEUMAU', model: 'KX-2410', technicalSpec: 'có đèn báo; áp suất 0.8MPa; dây dẫn dài hai mét bọc cao su chịu dầu' }, { ...aiVan, nhanHieu: 'HIEUMAU', model: 'KX-2410', quyCach: 'một cái trong một hộp giấy' }], [hop, null], [van, null], [{ hsCode: '84812011' }, aiVan]];
     const oThem = [{ dimensions: '120x60x40mm' }, { manufacturer: '3M Viet Nam' }, { attributes: { dienAp: '24VDC', color: 'xanh', pressureRating: '0.8MPa', price: '120 USD', ghiChu: 'gọi A. Tuấn' } }, { dimensions: 'dài 85mm, cao 7,5mm', manufacturer: 'Cong ty TNHH San xuat Thiet bi Khi nen Mau Mot Hai Ba', attributes: [{ key: 'power', value: 4.8, unit: 'W' }] }, { dimensions: { dai: 20 }, manufacturer: 'N/A' }];
-    const hong = [];
+    const hong = []; let coVuotDai = 0;
     for (const [body, ai] of nen) for (const o of oThem) {
       const cu = await chay(describeProductCu, { ...body, ...o }, ai);
       const sau = await chay(describeProduct, { ...body, ...o }, ai);
       const { warnings, ...diem } = sau.j.compliance; const { warnings: baoCu, ...diemCu } = cu.j.compliance;
       const { customsDescription: _a, descriptionMeta: _b, compliance: _c, ...con } = sau.j; const { customsDescription: _d, descriptionMeta: _e, compliance: _f, ...conCu } = cu.j;
       const giong = (x, y) => JSON.stringify(x) === JSON.stringify(y);
-      const loi = [[sau.cau.startsWith(cu.cau), 'câu'], [sau.du.startsWith(cu.du), 'bản đầy đủ'], [sau.cau.length <= 200 && sau.j.descriptionMeta.length === sau.cau.length && sau.j.descriptionMeta.truncated === (sau.cau !== sau.du), 'độ dài'],
-        [giong(diem, diemCu) && giong(warnings.slice(0, baoCu.length), baoCu) && giong(con, conCu), 'điểm, bản khai'], [sau.nhac === cu.nhac, 'lời nhắc'], [!/USD|Tuấn|object|N\/A/.test(sau.du.slice(cu.du.length)), 'rác']].filter(([dat]) => !dat).map(([, ten]) => ten);
+      const [chenCau, chenDu] = [phanChen(sau.cau, cu.cau), phanChen(sau.du, cu.du)]; const m = sau.j.descriptionMeta;
+      // LENGTH_EXCEEDED: chỉ hai con số đổi theo bản đã chèn, phần còn lại của cảnh báo y như cũ.
+      const vuot = warnings.find((w) => w.code === 'LENGTH_EXCEEDED'); if (vuot && chenCau) coVuotDai += 1;
+      const boSo = (ds) => ds.map((w) => (w.code === 'LENGTH_EXCEEDED' ? { ...w, message: w.message.replace(/\d+ ký tự|còn \d+/g, '#') } : w));
+      const loi = [[chenCau !== null && /^(?:; |$)/.test(chenCau), 'câu'], [chenDu !== null && /^(?:; |$)/.test(chenDu), 'bản đầy đủ'], [!vuot || (vuot.message.includes(`${m.fullLength} ký tự`) && vuot.message.includes(`còn ${m.length},`)), 'số của LENGTH_EXCEEDED'], [m.fullLength === sau.du.length, 'độ dài bản đầy đủ'], [sau.cau.length <= 200 && sau.j.descriptionMeta.length === sau.cau.length && sau.j.descriptionMeta.truncated === (sau.cau !== sau.du), 'độ dài'],
+        [giong(diem, diemCu) && giong(boSo(warnings.slice(0, baoCu.length)), boSo(baoCu)) && giong(con, conCu), 'điểm, bản khai'], [sau.nhac === cu.nhac, 'lời nhắc'], [!/USD|Tuấn|object|N\/A/.test(chenDu), 'rác']].filter(([dat]) => !dat).map(([, ten]) => ten);
       if (loi.length) hong.push({ loi, o, cau: sau.cau, cu: cu.cau });
     }
-    check(`#2956 bất biến (${nen.length * oThem.length} cặp): chỉ nối thêm; câu, bản đầy đủ, điểm, bản khai, lời nhắc cũ giữ nguyên`, hong.length === 0, JSON.stringify(hong.slice(0, 2)));
+    check(`#2956 bất biến (${nen.length * oThem.length} cặp): chỉ chèn thêm trước đuôi; câu, bản đầy đủ, điểm, bản khai, lời nhắc cũ giữ nguyên; số của LENGTH_EXCEEDED khớp descriptionMeta`, hong.length === 0 && coVuotDai > 0, JSON.stringify({ coVuotDai, hong: hong.slice(0, 2) }));
     const haiO = { dimensions: '20x15x10cm', manufacturer: 'SMC' };
     const boO = async (body) => JSON.stringify((await chay(describeProductCu, body, aiVan)).j);
     check('#2956 describeProductCu, đường của phiếu khai báo, không đổi khi có hai ô mới', await boO({ ...van, ...haiO }) === await boO(van));
@@ -991,11 +998,11 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     for (const [ten, [body, mong]] of Object.entries(gan)) { const r = await thu({ productName: ten, ...body }, { ...aiHop, tenHang: ten }); check(`#2956 CA NGƯỢC: "${ten}" không nuốt mất "${mong}"`, r.cau.startsWith(ten) && r.them === `; ${mong}`, r.cau); }
 
     const chat = await chay(describeProduct, { ...van, dimensions: '120x60x40mm', manufacturer: 'Cong ty TNHH San xuat Thiet bi Khi nen Mau Mot Hai Ba', attributes: { apSuat: '0.8MPa' } }, { ...aiVan, thongSoKyThuat: [] });
-    check('#2956 không vừa 200 ký tự: mẩu ở lại bản đầy đủ, báo bằng nhãn tiếng Việt', !chat.cau.includes('NSX') && chat.du.endsWith('; NSX: Cong ty TNHH San xuat Thiet bi Khi nen Mau Mot Hai Ba') && chat.bao.length === 1 && / NSX\./.test(chat.bao[0].message) && !/manufacturer/.test(chat.bao[0].message), JSON.stringify(chat.bao));
+    check('#2956 không vừa 200 ký tự: mẩu ở lại bản đầy đủ, báo bằng nhãn tiếng Việt', !chat.cau.includes('NSX') && chat.du.endsWith(`; NSX: Cong ty TNHH San xuat Thiet bi Khi nen Mau Mot Hai Ba${duoi}`) && chat.bao.length === 1 && / NSX\./.test(chat.bao[0].message) && !/manufacturer/.test(chat.bao[0].message), JSON.stringify(chat.bao));
     const dai = await thu({ dimensions: 'dài 1250mm, '.repeat(11), manufacturer: 'SMC\nHãng khác' });
     check('#2956 giá trị quá 120 ký tự hoặc nhiều dòng: bỏ cả mẩu và báo, không cắt giữa', dai.them === '' && dai.du === dai.cau && /Kích thước, NSX/.test(dai.bao[0]?.message), JSON.stringify(dai.bao));
     const nhieu = await thu({ ...haiO, attributes: Array.from({ length: 20 }, (_, i) => ({ key: 'voltage', value: `${i}V` })) });
-    check('#2956 tối đa 12 mẩu, kích thước và nhà sản xuất luôn có chỗ', nhieu.du.split('Điện áp: ').length === 11 && nhieu.du.endsWith('Kích thước: 20x15x10cm; NSX: SMC') && nhieu.bao.length === 1, nhieu.du);
+    check('#2956 tối đa 12 mẩu, kích thước và nhà sản xuất luôn có chỗ', nhieu.du.split('Điện áp: ').length === 11 && nhieu.du.endsWith(`Kích thước: 20x15x10cm; NSX: SMC${duoi}`) && nhieu.bao.length === 1, nhieu.du);
     const kiem = await chay(describeProduct, { ...van, ...haiO, validateOnly: true, declaration: aiVan }, aiVan);
     check('#2956 CA NGƯỢC: chỉ kiểm bản khai có sẵn thì không nối', !/SMC|20x15/.test(kiem.du), kiem.du);
 
@@ -1005,7 +1012,7 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     // Lấy lần nhanh nhất trong năm lần: đo phép nối, không đo máy đang bận.
     let nhanh = Infinity; let kq;
     for (let i = 0; i < 5; i += 1) { const t = performance.now(); kq = noiDieuKhachKhai(kqGia, nang); nhanh = Math.min(nhanh, performance.now() - t); }
-    check('#2956 bước nối: 5.000 thuộc tính, 40 khoá dài 40.000 ký tự, câu 5.000 mục, không phình thời gian (dưới 1 giây)', nhanh < 1000 && kq.json.descriptionMeta.fullText === `${cau5000}; Kích thước: 20x15x10cm; NSX: SMC`, `${nhanh.toFixed(1)} ms`);
+    check('#2956 bước nối: 5.000 thuộc tính, 40 khoá dài 40.000 ký tự, câu 5.000 mục, không phình thời gian (dưới 1 giây); câu không có đuôi thì mẩu nằm cuối', nhanh < 1000 && kq.json.descriptionMeta.fullText === `${cau5000}; Kích thước: 20x15x10cm; NSX: SMC`, `${nhanh.toFixed(1)} ms`);
   } finally {
     llmTier.callLLMJson = goc;
   }
