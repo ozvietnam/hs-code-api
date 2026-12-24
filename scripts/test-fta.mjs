@@ -135,9 +135,11 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   check('hạn ngạch: 17011300 (4.5) và 04072100 (0) hàng Úc có cờ và câu dẫn khoản 4 Điều 5, kể cả bản gọn mã 8 số và mã 6 số; mã thường 40112011 không có',
     cp('17011300').rate === 4.5 && cp('04072100').rate === 0 && ['17011300', '04072100'].every((ma) => co(cp(ma), 'hạn ngạch thuế quan CPTPP; ngoài hạn ngạch áp mức ngoài hạn ngạch của biểu (khoản 4 Điều 5, 115/2022/NĐ-CP)'))
       && gon.length > 2 && gon.every((t) => t.fta === 'cptpp' && t.needsReview === true && CAU.test(t.noteVi)) && !cp('40112011').needsReview && !CAU.test(cp('40112011').noteVi), JSON.stringify([cp('17011300'), gon, cp('40112011')]));
-  const cn = [buildTaxLookup('17011200', { origin: 'CN', now }).acfta.forOrigin, buildTaxLookup('17011200', { origin: 'CN', now, gon: true }).acfta.forOrigin, buildTaxLookup('170112', { origin: 'CN', now, gon: true }).acfta?.forOrigin ?? buildTaxLookup('170112', { origin: 'CN', now }).relatedHsCodes[0].acfta.forOrigin];
+  const day = buildTaxLookup('17011200', { origin: 'CN', now }); const cnGon = [buildTaxLookup('17011200', { origin: 'CN', now, gon: true }), buildTaxLookup('170199', { origin: 'CN', now, gon: true }).relatedHsCodes[0]];
   const thuong = buildTaxLookup('39269099', { origin: 'CN', now }).acfta.forOrigin;
-  check('hạn ngạch: mục ACFTA riêng của hàng Trung Quốc 17011200 cũng có cờ và câu, bản đầy đủ, bản gọn, mã 6 số; mã thường 39269099 không có', cn.every((t) => t?.rate === 5 && t.needsReview === true && CAU.test(t.noteVi)) && !thuong.needsReview && !CAU.test(thuong.noteVi), JSON.stringify([cn, thuong]));
+  check('hạn ngạch: đường 17011200 hàng Trung Quốc: mục ACFTA riêng có cờ và câu ở bản đầy đủ; bản gọn (mã 8 số, mã 6 số) mọi dòng có cờ mà câu chỉ in một lần; mã thường 39269099 không có',
+    day.acfta.forOrigin.rate === 5 && day.acfta.forOrigin.needsReview === true && CAU.test(day.acfta.forOrigin.noteVi) && !thuong.needsReview && !CAU.test(thuong.noteVi)
+      && cnGon.every((t) => t.acfta.forOrigin.needsReview === true && t.fta.totNhat.needsReview === true && JSON.stringify(t).split('chỉ áp trong lượng hạn ngạch').length === 2), JSON.stringify([day.acfta.forOrigin, cnGon.map((t) => [t.acfta, t.fta]), thuong]));
   // Mọi mã 8 số của biểu: có câu khi và chỉ khi ô MFN ghi mức ngoài hạn ngạch. Riêng ATIGA không có khoản hạn ngạch (126/2022/NĐ-CP) nên không mang câu.
   const mfn = new Map(raw.map((l) => JSON.parse(l)).filter((j) => String(j.ma).length === 8).map((j) => [j.ma, j.thue?.mfn || '']));
   const sai = [...mfn].flatMap(([ma, m]) => ['AU', 'SG'].flatMap((n) => ds(ma, n).filter((f) => f.eligible && CAU.test(f.noteVi) !== (/NHN/.test(m) && f.fta !== 'atiga')).map((f) => `${ma} ${n} ${f.fta}`)));
