@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { boKiem, doc, docJson, GOC } from './lib-luat.mjs';
-import { taoVao, dieuKienTrenDuong, docTraLoi, doiTraLoi, taoLoiNhac, CA_BAY, NHOM_THU, TRA_LOI, thongBaoNuaDucConHieuLuc, TRAN_MENH_DE_MOT_LAN } from './ban-chat/doc-thong-bao-gpu.mjs';
+import { taoVao, dieuKienTrenDuong, ngoaiLeBoPhan, docTraLoi, doiTraLoi, taoLoiNhac, CA_BAY, NHOM_THU, TRA_LOI, thongBaoNuaDucConHieuLuc, TRAN_MENH_DE_MOT_LAN } from './ban-chat/doc-thong-bao-gpu.mjs';
 import * as caThu from './ban-chat/ca-thu-cong-10-tu-thong-bao.mjs';
 import { chamPhieu, trichNamTrongChu, chuanSoNguyenVan } from './ban-chat/tu-cham-phieu-doc-thong-bao.mjs';
 import { soMotDieuKien, soMotThongBao, soHaiPhieu, veBaoCao, KET_LUAN_TB, soTuLuot, nenVao, moVao } from './ban-chat/so-hai-phieu-thong-bao.mjs';
@@ -18,6 +18,7 @@ import { dungTheChoNhom } from './ban-chat/kho-the.mjs';
 const require = createRequire(import.meta.url);
 const { dungThe } = require('../lib/ban-chat/the-ban-chat.js');
 const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq.js');
+const { soTayBlock } = require('../lib/so-tay-gates.js');
 const { kiem, xong } = boKiem('test-ban-chat-hai-phieu-va-phieu-net');
 const giong = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const PT = String.fromCharCode(37);
@@ -229,5 +230,63 @@ kiem('ca thử cổng 10: ca thiếu phiếu không được cho chạy qua bả
 kiem('ca thử cổng 10: hai ca trùng trich thì dừng hẳn, không ghép bừa với dòng lỗi', await caThu.doQuaBang([tay[0], { ...tay[0], id: 'tay-trung' }]).then(() => false, (e) => /trùng trich/.test(e.message)));
 kiem('ca thử cổng 10: báo cáo nêu nhóm chưa có bảng là chưa làm được', caThu.veBaoCao(do10, ['a', 'b'], { nhomChuaCoBang: ['2106'] }).includes('CHƯA làm được') && caThu.KET_QUA_DO.includes('DUNG_DICH'));
 kiem('scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs: không có ký tự phần trăm', !doc('scripts/ban-chat/ca-thu-cong-10-tu-thong-bao.mjs').includes(PT));
+
+// ---------- Lượt 2: nhóm 85.17 sau khi bảng và sổ tay có vế cho bộ phận ----------
+const THU_MUC_LUOT_2 = 'docs/giao-viec/so-tay/tien-le-lech/hai-phieu-luot-2-8517';
+const BO_PHAN_8517 = ['4475/TB-TCHQ', '4707/TB-TCHQ', '5876/TB-TCHQ'];
+const dk8517 = dieuKienTrenDuong(docJson('data/so-tay/8517.json'), '85177921');
+const phuNt = dk8517.filter((x) => x.ngoaiLeCua);
+kiem('ngoại lệ: điều kiện sổ tay có ngoại lệ thì kèm một mệnh đề hỏi riêng ngoại lệ, trỏ về điều kiện chính', phuNt.length > 0 && phuNt.every((x) => x.dk === `${x.ngoaiLeCua}~nt` && dk8517.some((y) => y.dk === x.ngoaiLeCua)));
+kiem('ngoại lệ: bộ phận của hàng nhóm 85.17 nằm trong mệnh đề ngoại lệ của điều kiện vào nhóm', phuNt.some((x) => x.bac === 4 && x.menhDe.includes('bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng')));
+const vaoL2 = docJson(`${THU_MUC_LUOT_2}/so-tay-vao.json`);
+kiem('ngoại lệ: mệnh đề dựng từ mục boPhan trùng từng chữ với mệnh đề đã hỏi hai mô hình ở lượt 2', phuNt.every((x) => giong(vaoL2.dieuKien[x.dk], x)) && dk8517.every((x) => giong(vaoL2.dieuKien[x.dk], x)));
+kiem('ngoại lệ: sổ tay không nói bộ phận ở lại nhóm thì không tự thêm ngoại lệ', ngoaiLeBoPhan({ boPhan: { quyTac: 'Chú giải 2(b)', tomTat: 'Bộ phận được phân loại vào nhóm 84.73.' } }, '8471').length === 0 && ngoaiLeBoPhan({}, '8517').length === 0);
+// Ca QT nêu ở #3317: khối sổ tay gửi mô hình không được nói bộ phận bị trừ khỏi nhóm, và phải còn dòng Bộ phận.
+for (const [ten, lines] of [['không chọn dòng', null], ['ba dòng QT thử', ['85177921', '85177929', '85171300']]]) {
+  const khoi = soTayBlock('8517', { lines });
+  kiem(`khối sổ tay 8517 gửi mô hình (${ten}): không có chữ "trừ: bộ phận", còn dòng "Bộ phận"`, !khoi.includes('trừ: bộ phận') && khoi.includes('Bộ phận: ') && khoi.includes('được phân loại vào nhóm 85.17'), khoi.slice(0, 400));
+}
+const chuNt = 'Tấm chắn bằng thép chỉ dùng lắp trên bản mạch điện thoại di động';
+const dongNt = { id: 'nt', soTb: 'NT-1', ngay: '2024-01-01', nhom: '8517', ma: '85177921', chu: chuNt, dieuKien: [
+  { dk: 'a', bac: 4, ma: '8517', menhDe: 'Hàng là thiết bị truyền nhận', yeuCau: true, loaiKhac: false },
+  { dk: 'a~nt', bac: 4, ma: '8517', menhDe: 'Hàng là bộ phận', yeuCau: true, loaiKhac: false, ngoaiLeCua: 'a' },
+] };
+const traNt = (chinh, phu) => ({ id: 'nt', moHinh: 'thu', danhGia: [{ dk: 'a', ketLuan: chinh, trich: 'Tấm chắn bằng thép' }, { dk: 'a~nt', ketLuan: phu, trich: 'chỉ dùng lắp trên bản mạch điện thoại di động' }] });
+const soNt = (p1, p2) => soMotThongBao(dongNt, p1, p2).dieuKien;
+const nt1 = soNt(traNt('TRAI', 'THOA'), traNt('TRAI', 'THOA'));
+kiem('ngoại lệ: trái điều kiện chính nhưng cả hai phiếu thấy ngoại lệ thì điều kiện thoả, ghi rõ là nhờ ngoại lệ', nt1.length === 1 && nt1[0].chot === 'THOA' && nt1[0].thoaNhoNgoaiLe === true && nt1[0].chotTruocNgoaiLe === 'TRAI');
+const nt2 = soNt(traNt('TRAI', 'THOA'), traNt('TRAI', 'TRAI'));
+kiem('ngoại lệ: chỉ một phiếu thấy ngoại lệ thì không cứu điều kiện chính', nt2.length === 1 && nt2[0].chot === 'TRAI' && !nt2[0].thoaNhoNgoaiLe);
+const nt3 = soNt(traNt('TRAI', 'TRAI'), traNt('TRAI', 'TRAI'));
+kiem('ngoại lệ: hàng không thuộc ngoại lệ thì điều kiện chính vẫn trái', nt3[0].chot === 'TRAI');
+kiem('ngoại lệ: có ca bẫy hỏi ngoại lệ', CA_BAY.some((b) => JSON.stringify(b).includes('~nt')));
+
+const st2 = await soTuLuot(`${THU_MUC_LUOT_2}/so-tay-vao.json`, `${THU_MUC_LUOT_2}/so-tay-phieu-1.jsonl`, `${THU_MUC_LUOT_2}/so-tay-phieu-2.jsonl`);
+kiem('lượt 2 sổ tay: tệp báo cáo trong kho trùng từng chữ với bản dựng lại', st2.baoCao === doc(`${THU_MUC_LUOT_2}/so-tay-bao-cao.md`));
+kiem('lượt 2 sổ tay: 14 thông báo, không thông báo nào nói ngược sổ tay', st2.kq.soThongBao === 14 && st2.kq.tong.LECH_SO_TAY === 0 && st2.kq.tong.MOT_PHIEU_NOI_TRAI === 0);
+const l2 = await caThu.caThuTuLuot(`${THU_MUC_LUOT_2}/cong-10-vao.json`, `${THU_MUC_LUOT_2}/cong-10-phieu-1.jsonl`, `${THU_MUC_LUOT_2}/cong-10-phieu-2.jsonl`);
+const do2 = caThu.ghepKetQua(l2.caThu, docJson(`${THU_MUC_LUOT_2}/cong-10-ket-qua.json`));
+kiem('lượt 2 bảng: tệp báo cáo trong kho trùng từng chữ với bản dựng lại', caThu.veBaoCao(do2, l2.moHinh, l2.boQua, l2.hoi) === doc(`${THU_MUC_LUOT_2}/cong-10-bao-cao.md`));
+
+// Chạy qua bảng ĐANG có trong kho: ba thông báo bộ phận và bốn ca dựng tay.
+const tayBp = (id, gan) => ({ id, soTb: id, nhom: '8517', ma: '85177921', thieuPhieu: false, viDu: { trich: `tb:${id}`, cha: 'bieu:8517', ganDieuKien: gan, dich: 'bieu:85177921' } });
+const D = 'hs:bieu:';
+const KHONG_LOAI = { [`${D}8517:8101`]: false, [`${D}8517:8102`]: false, [`${D}8517:8103`]: false, [`${D}8517:8104`]: false, [`${D}8517:8105`]: false };
+const song = await caThu.doQuaBang([
+  ...l2.caThu.filter((x) => BO_PHAN_8517.includes(x.soTb)),
+  tayBp('bp-dien-thoai', { ...KHONG_LOAI, [`${D}8517:8108`]: true, [`${D}8517:8109`]: false, [`${D}8517:8110`]: false, [`${D}8517:8111`]: false }),
+  tayBp('bp-loa', { ...KHONG_LOAI, [`${D}8517:8108`]: true, [`${D}8517:8109`]: false, [`${D}8517:8110`]: true, [`${D}8517:8111`]: true }),
+  tayBp('bp-hang-khac', { ...KHONG_LOAI, [`${D}8517:8108`]: false, [`${D}8517:8109`]: false }),
+]);
+const kqSong = Object.fromEntries(song.map((x) => [x.soTb, x.ketQua]));
+kiem('bảng 8517: ba thông báo bộ phận 85177921 không còn bị đẩy ra ngoài nhóm', BO_PHAN_8517.every((s) => kqSong[s] === 'DUNG_DICH' || kqSong[s] === 'THIEU_DU_KIEN'), JSON.stringify(kqSong));
+kiem('bảng 8517: bộ phận điện thoại qua được cấp nhóm', kqSong['bp-dien-thoai'] === 'DUNG_DICH' || kqSong['bp-dien-thoai'] === 'THIEU_DU_KIEN', kqSong['bp-dien-thoai']);
+kiem('bảng 8517: loa điện thoại đã có nhóm riêng 85.18 nên không vào 85.17 (Chú giải 2(a) Phần XVI)', kqSong['bp-loa'] === 'NGOAI_PHAM_VI', kqSong['bp-loa']);
+kiem('bảng 8517: hàng không phải thiết bị cũng không phải bộ phận thì vẫn ngoài nhóm', kqSong['bp-hang-khac'] === 'NGOAI_PHAM_VI', kqSong['bp-hang-khac']);
+
+// ---------- Hai ca ngược người soát nêu ở #3308: máy không thấy nét thì không được nói "không dùng" ----------
+for (const [n, net] of [['2523', 'cheBien'], ['4407', 'chatLieu']]) {
+  kiem(`thẻ ${n}: nét ${net} có chữ trong luật nên thẻ không được ghi KHONG_DUNG khi chưa có người xác nhận`, dungTheChoNhom(n).net[net].trangThai !== 'KHONG_DUNG', dungTheChoNhom(n).net[net].trangThai);
+}
 
 xong();
