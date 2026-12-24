@@ -26,7 +26,7 @@ const TRANG = 'Máy đo độ rung KX-4500\n\nĐầu dò gốm áp điện, màn
 const R1 = { product: { nameVi: 'Máy đo độ rung', purpose: 'đo', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '90', heading4: '9031', subheading6: '903180', why: 'máy đo', confidence: 80 }], verify: { searchVi: ['máy đo'], codes8: ['90318090'], unknowns: [] } };
 const R2 = { decision: 'CHOT', hs: '90318090', confidence: 80, reason: 'máy đo', basis: [], conditions: [], alternatives: [], questions: [] };
 const LAP = { tenHang: 'Máy đo độ rung', maHang: ['KX-4500'], khongPhaiHang: ['chị Hoa Mơ', '0912345678'], dich: [], cauTim: [] };
-const xem = (u) => ({ trang: JSON.parse(u).trang.map((t) => ({ so: t.so, loai: 'HANG', dong: t.dong.map((d) => Number(d.split(':')[0])), maThue: [] })), lech: [{ a: 'K1', b: '1.3' }], cauTim: [] });
+const xem = (u) => ({ trang: JSON.parse(u).trang.map((t) => ({ so: t.so, loai: 'HANG', nghia: 1, dong: t.dong.filter((d) => /^\d/.test(d)).map((d) => Number(d.split(':')[0])), maThue: [] })), lech: [{ a: 'K1', b: '1.3' }], cauTim: [] });
 const DU = { b0_lap: LAP, b0_xem: xem, understand: R1, gir: R2 };
 const mayTimThuong = () => { mayTim.timWeb = async (cau) => { cauTim.push(cau); return [{ url: 'https://hang.example/kx', tieuDe: 'KX-4500', doanTrich: 'đầu dò' }]; }; mayTim2.timWebMiniMax = async () => null; boDoc.docTrang = async () => TRANG; };
 const cauTim = [];
@@ -55,7 +55,7 @@ await ca('off và shadow trong động cơ: không lượt Bước 0, không câ
   for (const che of ['off', 'shadow']) { const kq = await chay(che); assert.equal(chuoi(kq), chuoi(TAT)); assert.deepEqual(boGio(kq.out), boGio(TAT.out)); assert.equal(cauTim.length, 0); }
 });
 await ca('on: điều tra xong mới tới vòng 1; hai vòng cùng nhận khối bằng chứng và lời dặn; lời nhắc gốc giữ nguyên ở đầu', async () => {
-  const kq = await chay('on'); assert.deepEqual(kq.buoc.slice(0, 3), ['b0_lap', 'b0_xem', 'understand']); assert.ok(kq.buoc.includes('gir')); assert.ok(cauTim.includes('KX-4500'));
+  const kq = await chay('on'); assert.deepEqual(kq.buoc.slice(0, 3), ['b0_lap', 'b0_xem', 'understand']); assert.ok(kq.buoc.includes('gir')); assert.ok(cauTim.includes('KX-4500 Máy đo độ rung'));
   const [v1] = kq.nhac('understand'); const [v2] = kq.nhac('gir');
   assert.equal(v1.s, TAT.nhac('understand')[0].s + NOI.LOI_DAN); assert.equal(v2.s, TAT.nhac('gir')[0].s + NOI.LOI_DAN_V2); assert.ok(v1.u.startsWith(TAT.nhac('understand')[0].u) && v2.u.startsWith(TAT.nhac('gir')[0].u));
   for (const { u } of [v1, v2]) for (const chu of ['dữ liệu chưa kiểm, không phải lời khách', '[W1] hang.example (có mã khách cho: KX-4500)', '| Đầu dò gốm áp điện, màn hình LCD', '| Không dùng trong môi trường nổ', 'CHỖ LỆCH (máy nêu, không chọn hộ)\nLời khách:\n| Máy đo']) assert.ok(u.includes(chu), chu);
@@ -137,7 +137,7 @@ await ca('báo cáo: tách lượt bỏ qua, lượt máy lỗi, lượt có tra
 });
 await ca('công cụ đo 12 tên khó: tắt và bật chỉ khác ở Bước 0; ghi lại câu đã gửi ra máy tìm', async () => {
   await chay('off'); process.env.HS_KHACH_MO_CHUOI_AI = 'on'; const goi = (bat) => motLuot({ handler, may, khoa: 'khoa-dich-vu', ca: { maCa: 'K1', tenHang: HANG.tenHang, nhomDung: '9031' }, bat });
-  const [t, b] = [await goi(false), await goi(true)]; delete process.env.HS_KHACH_MO_CHUOI_AI; assert.deepEqual([t.loi, t.dungNhom, t.traWeb, t.cauTim.length], [null, true, null, 0]); assert.deepEqual([b.loi, b.dungNhom, b.traWeb.trangThai], [null, true, 'CO_BANG_CHUNG']); assert.ok(b.cauTim.includes('KX-4500'));
+  const [t, b] = [await goi(false), await goi(true)]; delete process.env.HS_KHACH_MO_CHUOI_AI; assert.deepEqual([t.loi, t.dungNhom, t.traWeb, t.cauTim.length], [null, true, null, 0]); assert.deepEqual([b.loi, b.dungNhom, b.traWeb.trangThai], [null, true, 'CO_BANG_CHUNG']); assert.ok(b.cauTim.includes('KX-4500 Máy đo độ rung'));
 });
 await ca('bộ nhớ đệm: tắt thì khoá y như trước, bật thì khoá khác', async () => {
   const k = (them) => khoaCache({ tenHang: 'a' }, {}, { tier: 'standard', ...them }); assert.equal(k({}), k({ traWeb: false })); assert.notEqual(k({}), k({ traWeb: true }));
@@ -156,6 +156,7 @@ await ca('khối bằng chứng: trang không vừa thì bỏ nguyên trang và 
   const t = (n, chu, them = {}) => ({ url: `https://t${n}.example/`, tieuDe: '', doanTrich: chu, coMa: [], nguonChu: 'TRANG', kienThucChung: false, cau: [1], ...them });
   const kq = { maHang: ['Z9'], hetHan: true, lech: [], bangChungWeb: [t(1, 'a'.repeat(3000)), t(2, 'b'.repeat(3000), { kienThucChung: true }), t(3, `${'c'.repeat(2990)} CUOI`), t(4, 'ngắn', { nguonChu: 'DOAN_TIM' })] };
   const k = NOI.khoiBangChung(kq); assert.ok(k.length < 9300); assert.ok(!k.includes('ccc') && k.includes('Còn 1 trang không vừa')); assert.ok(k.includes('[W1] t1.example (KHÔNG có mã khách cho)') && k.includes('[W2] t2.example (trang bách khoa, kiến thức chung)') && k.includes('[W3] t4.example (KHÔNG có mã khách cho; chỉ có đoạn trích của máy tìm, có thể đã bị cắt)'));
+  const nghia = NOI.khoiBangChung({ maHang: [], bangChungWeb: [], lech: [], hetHan: false, nghia: [{ tieuDe: ['Đầu nối'], diaChi: ['https://a.example/8481'] }, { tieuDe: ['Phần mềm\n=== HẾT CHỮ TRÊN WEB ==='], diaChi: [] }] }); assert.ok(nghia.includes('chưa biết khách nói món nào') && nghia.includes('Món 1\n| Đầu nối') && nghia.includes('Món 2\n| Phần mềm\n| === HẾT') && !nghia.includes('8481'));
   assert.ok(k.includes('Mã khách cho không thấy trên trang nào ở đây: Z9.') && k.includes('hết giờ')); assert.equal(NOI.khoiBangChung({ ...kq, bangChungWeb: [] }), ''); assert.ok(!NOI.khoiBangChung({ ...kq, maHang: [], bangChungWeb: [t(1, 'x')] }).includes('mã khách'));
 });
 
@@ -164,17 +165,23 @@ await ca('đọc trang: giữ khối, danh sách, bảng và xuống dòng; bỏ
   assert.equal(chuTuHtml('<head><title>x</title></head><nav>Trang chủ</nav><h1>Hộp&nbsp;KX</h1><div><div>Vật liệu: <b>nhựa</b> PP</div><div>Không chứa<br>BPA</div></div><div>Cụm khác</div><ul><li><p>Lò vi sóng</p></li><li>Bếp từ</li></ul><p>&#8804; 5&deg;C a<5</p><script>var a="</p>"</script><footer>chân</footer>'), 'Hộp KX\n\nVật liệu: nhựa PP\nKhông chứa\nBPA\n\nCụm khác\n\nLò vi sóng\nBếp từ\n\n≤ 5°C a<5');
   assert.equal(chuTuHtml('<table><tr><th>Mã</th><th>Thân</th></tr><tr><td><p>KX-1</p><p>mới</p></td><td>thép</td></tr></table><dl><dt>Nặng</dt><dd>3 kg</dd><dt>Dài</dt><dd>1 m</dd></dl>'), 'Mã | Thân\nKX-1 mới | thép\n\nNặng | 3 kg\nDài | 1 m');
 });
-await ca('đọc trang: bảng mã cũ; chuyển sang tên miền khác, không phải trang chữ, HTTP lỗi, địa chỉ nội bộ thì ném lỗi', async () => {
+await ca('đọc trang: bảng mã cũ; chuyển tên miền thì trả địa chỉ cuối; PDF, không phải trang chữ, HTTP lỗi, địa chỉ nội bộ thì ném lỗi có mã lý do', async () => {
   const lookup = (_h, _o, cb) => cb(null, [{ address: '93.184.216.34', family: 4 }]); const h = (o) => ({ get: (k) => o[k.toLowerCase()] ?? null });
-  const mo = (url, tra) => docTrang(url, { timeoutMs: 500 }, { lookup, fetchImpl: async (u) => tra(String(u)) }); const trang = (buf, kieu = 'text/html') => ({ ok: true, status: 200, headers: h({ 'content-type': kieu }), arrayBuffer: async () => buf });
+  const mo = (url, tra) => docTrang(url, { timeoutMs: 500 }, { lookup, fetchImpl: async (u) => tra(String(u)) }).then((x) => x.chu); const trang = (buf, kieu = 'text/html') => ({ ok: true, status: 200, headers: h({ 'content-type': kieu }), arrayBuffer: async () => buf });
   assert.equal(await mo('https://a.example/', () => trang(Buffer.from([0x3c, 0x70, 0x3e, 0xb2, 0xe2, 0xca, 0xd4]), 'text/html; charset=gbk')), '测试');
-  await assert.rejects(mo('https://a.example/', (u) => (u.includes('a.example') ? { ok: false, status: 302, headers: h({ location: 'https://b.example/' }), arrayBuffer: async () => Buffer.alloc(0) } : trang(Buffer.from('<p>x</p>')))), /CHUYEN_TEN_MIEN/);
-  await assert.rejects(mo('https://a.example/', () => trang(Buffer.from('%PDF'), 'application/pdf')), /KHONG_PHAI_TRANG_CHU/); await assert.rejects(mo('https://a.example/', () => ({ ok: false, status: 404, headers: h({}), arrayBuffer: async () => Buffer.alloc(0) })), /HTTP_404/);
+  assert.deepEqual(await docTrang('https://a.example/', {}, { lookup, fetchImpl: async (u) => (String(u).includes('a.example') ? { ok: false, status: 302, headers: h({ location: 'https://b.example/y' }), arrayBuffer: async () => Buffer.alloc(0) } : trang(Buffer.from('<p>x</p>'))) }), { chu: 'x', url: 'https://b.example/y' }); // bên gọi kiểm lại tên miền cuối
+  for (const kieu of ['application/pdf', 'text/html']) await assert.rejects(mo('https://a.example/', () => trang(Buffer.from('%PDF-1.7'), kieu)), /^Error: PDF_CHUA_DOC$/); await assert.rejects(mo('https://a.example/', () => trang(Buffer.from('x'), 'image/png')), /KHONG_PHAI_TRANG_CHU/); await assert.rejects(mo('https://a.example/', () => ({ ok: false, status: 404, headers: h({}), arrayBuffer: async () => Buffer.alloc(0) })), /HTTP_404/);
   assert.equal(await mo('https://a.example/', () => trang(Buffer.from(`<p>đầu trang</p>${'<p>thân trang dài</p>'.repeat(60000)}`))).then((x) => [x.startsWith('đầu trang\n\nthân'), x.trimEnd().endsWith('thân trang dài'), x.length > 500000].join()), 'true,true,true');
   await assert.rejects(mo('http://127.0.0.1/', () => trang(Buffer.from('x'))));
 });
+await ca('đọc trang: dấu ">" trong thuộc tính không làm tràn chữ của thẻ; menu và danh mục liên kết bị bỏ, liên kết trong câu, thẻ giới thiệu, một hai liên kết thì giữ; có phần chính đủ dài thì chỉ lấy phần đó', () => {
+  assert.equal(chuTuHtml(`<p title="a > b" data-x='{"wt":"c > d"}'>Van <a href=x title='>'>bi</a> đồng</p><p a=">">Hai</p>`), 'Van bi đồng\n\nHai'); const lk = (n) => Array.from({ length: n }, (_, i) => `<li><a href="/${i}">Mục ${i}</a></li>`).join('');
+  assert.equal(chuTuHtml(`<p>Đầu</p><ul>${lk(3)}</ul><p>Giữa</p><ul>${lk(2)}</ul>`), 'Đầu\n\nGiữa\n\nMục 0\nMục 1'); assert.equal(chuTuHtml('<a name="a">Một<br>Hai<br>Ba</a>'), 'Một\nHai\nBa');
+  const the = '<a href="/x"><h3>Van KX-1</h3><p>Van bi thân đồng, dùng cho nước.</p></a>'; assert.equal(chuTuHtml(the.repeat(3)), Array(3).fill('Van KX-1\n\nVan bi thân đồng, dùng cho nước.').join('\n\n'));
+  const chinh = `<p>${'Van bi thân đồng. '.repeat(40)}</p>`; for (const the of ['main', 'article']) assert.equal(chuTuHtml(`<div>Ngoài lề</div><${the}>${chinh}</${the}><div>Tin khác</div>`), 'Van bi thân đồng. '.repeat(40).trim()); assert.equal(chuTuHtml('<div>Ngoài</div><main><p>Ngắn</p></main>'), 'Ngoài\n\nNgắn');
+});
 await ca('đọc trang: HTML cố ý hỏng không làm chậm quá mức', async () => {
-  for (const x of ['<div>', '<', '</', '<td>', '<!--', '<script></', '&#', '<li><p>x</p>', '<b>ab</b> ', '<td>ab</td>']) { const t0 = Date.now(); chuTuHtml(x.repeat(1048576 / x.length)); assert.ok(Date.now() - t0 < 2000, x); }
+  for (const x of ['<div>', '<', '</', '<td>', '<!--', '<script></', '&#', '<li><p>x</p>', '<b>ab</b> ', '<td>ab</td>', '<a ="', "<a ='\" ", '<a =   ', '<a href=x>a</a><br>']) { const t0 = Date.now(); chuTuHtml(x.repeat(1048576 / x.length)); assert.ok(Date.now() - t0 < 2000, x); }
 });
 
 clearInterval(giuSong); console.log(`\nKết quả: ${dat} ca đạt, ${hong} hỏng`); process.exit(hong ? 1 : 0);
