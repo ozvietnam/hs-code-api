@@ -294,15 +294,19 @@ try {
     rDoiPn.code === 200 && rDoiPn.body?.status === 'REVIEW' && rDoiPn.body?.results?.[0]?.hs === '64041910' && stepDoiPn >= 2,
     { status: rDoiPn.body?.status, hs: rDoiPn.body?.results?.[0]?.hs });
 
-  // ── 4b. Cuộc hỏi nhiều lượt qua /api/classify: không câu nào ra khách hai lần, kể cả khi máy không đọc được câu trả lời ──
+  // ── 4b. Cuộc hỏi nhiều lượt qua /api/classify. Câu chắc đã đáp thì không hỏi lại; chưa chắc (gửi nhiều câu, hoặc máy mất bộ nhớ)
+  // thì hỏi lại đúng một lần; không câu nào ra khách quá hai lần. Phần tử cuối: { chữ trong câu: số lần câu đó ra khách }.
   const KB = [
-    ['rau củ', '070610', ['Củ cải', 'à nhầm, cà rốt', 'cà rốt ạ'], '07061010'],
-    ['áo sơ mi nam dệt kim từ sợi nhân tạo', '610520', ['không phải từ sợi tổng hợp mà là từ sợi tái tạo', 'đúng rồi, từ sợi tái tạo ạ'], '61052020'],
-    ['Bình sứ trang trí', '691310', ['bình hoa để bàn', 'bình hoa'], '691310'],
-    ['Bình sứ trang trí', '691310', [null, 'Có', 'Có'], '691310'], // null: máy mất bộ nhớ trước câu kế tiếp
-    ['Bép hàn', '851590', ['Không phải bộ phận máy hàn linh kiện trên tấm mạch in.', 'Là bộ phận máy hàn linh kiện trên tấm mạch in.'], '851590'],
+    ['rau củ', '070610', ['Củ cải', 'à nhầm, cà rốt', 'cà rốt ạ'], '07061010', {}],
+    ['áo sơ mi nam dệt kim từ sợi nhân tạo', '610520', ['không phải từ sợi tổng hợp mà là từ sợi tái tạo', 'đúng rồi, từ sợi tái tạo ạ'], '61052020', {}],
+    ['Bình sứ trang trí', '691310', ['bình hoa để bàn', 'bình hoa'], '691310', { 'gạt tàn': 1 }],
+    ['Bình sứ trang trí', '691310', [null, 'Có', 'Có'], '69131010', { 'gạt tàn': 2 }], // null: máy mất bộ nhớ trước câu kế tiếp
+    ['Bình sứ trang trí', '691310', [null, 'Có', null, 'Có', null, 'Có', null, 'Có'], '691310', { 'gạt tàn': 2 }], // mất ở mọi lượt
+    ['hộp nhựa', '392310', ['nhựa PP', 'chưa rõ nữa', 'như trên', 'như trên'], '392310', { 'băng từ': 2, 'bán dẫn': 2 }], // gửi bốn câu, đáp một câu
+    ['hộp nhựa', '392310', ['nhựa PP', 'Hộp đựng phim, băng từ và đĩa quang'], '39231010', { 'băng từ': 2 }], // nhờ hỏi lại mà tới được mã 8 số
+    ['Bép hàn', '851590', ['Không phải bộ phận máy hàn linh kiện trên tấm mạch in.', 'Là bộ phận máy hàn linh kiện trên tấm mạch in.', 'chưa rõ nữa', 'như trên'], '851590', { 'trên tấm mạch in': 1 }],
   ];
-  for (const [ten, pn6, dap, cuoi] of KB) {
+  for (const [ten, pn6, dap, cuoi, soLan] of KB) {
     docTraLoiMod?._xoaBoNhoChoTest?.();
     kịchBanLlm = (_sys, _user, opts) => ({ provider: 'fake', model: 'fake', json: opts?.step === 'understand'
       ? { product: { nameVi: ten, nameEn: 'goods', purpose: '', material: '' }, hypotheses: [{ heading4: pn6.slice(0, 4), subheading6: pn6, confidence: 90, reasons: ['x'] }] }
@@ -313,7 +317,8 @@ try {
       T += ` | Bổ sung: ${d}`; r = await goiClassify(T, { extraBody: { specs: 'mẫu' } });
       cau.push(...(r.body?.nextAction?.questions || []).map((q) => q.questionVi));
     }
-    check(`4b. ${ten} / ${dap.join(' / ')}: không hỏi lặp, kết thúc REVIEW ${cuoi}`, soCauDau > 0 && new Set(cau).size === cau.length && r.body?.status === 'REVIEW' && r.body?.results?.[0]?.hs === cuoi, { cau, status: r.body?.status, hs: r.body?.results?.[0]?.hs });
+    const dem = (chu) => Math.max(0, ...cau.filter((q) => q.includes(chu)).map((q) => cau.filter((x) => x === q).length));
+    check(`4b. ${ten} / ${dap.map((d) => d || '(mất nhớ)').join(' / ')}: không câu nào quá hai lần, kết thúc REVIEW ${cuoi}`, soCauDau > 0 && dem('') <= 2 && Object.entries(soLan).every(([chu, n]) => dem(chu) === n) && r.body?.status === 'REVIEW' && r.body?.results?.[0]?.hs === cuoi, { cau, status: r.body?.status, hs: r.body?.results?.[0]?.hs });
   }
 
   // ── 5. Đơn vị kiểm phủ định trực tiếp, không đoán mò khi >= 2 câu nhị phân mở, và ReDoS Luật 6b ──────────

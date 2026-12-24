@@ -632,7 +632,15 @@ function kiemSoTayPhanBiet(ca, M) {
   }
 
   if (dauVao.mode === 'ap_dung') {
-    const out = apDungBat(M, JSON.parse(JSON.stringify(dauVao.out)), { rawAttrs: dauVao.rawAttrs || {} });
+    const prev = process.env.HS_HOI_THEO_SO_TAY;
+    process.env.HS_HOI_THEO_SO_TAY = 'on';
+    let out;
+    try {
+      out = M.hts.apDung(JSON.parse(JSON.stringify(dauVao.out)), { rawAttrs: dauVao.rawAttrs || {} });
+    } finally {
+      if (prev === undefined) delete process.env.HS_HOI_THEO_SO_TAY;
+      else process.env.HS_HOI_THEO_SO_TAY = prev;
+    }
     const texts = (out?.nextAction?.questions || []).map((q) => String(q.questionVi || ''));
     for (const sub of dieuKienDat.noQuestionSubstrings || []) {
       if (texts.some((t) => t.includes(sub))) loi.push(`câu hỏi vẫn chứa "${sub}"`);
@@ -727,15 +735,6 @@ async function kiemGhepChuoi(ca, M) {
   return loi;
 }
 
-/** Gọi bộ câu hỏi theo sổ tay với công tắc bật, trả công tắc về như cũ sau khi gọi. */
-function apDungBat(M, out, opts) {
-  const prev = process.env.HS_HOI_THEO_SO_TAY;
-  process.env.HS_HOI_THEO_SO_TAY = 'on';
-  try { return M.hts.apDung(out, opts); } finally {
-    if (prev === undefined) delete process.env.HS_HOI_THEO_SO_TAY; else process.env.HS_HOI_THEO_SO_TAY = prev;
-  }
-}
-
 function kiemDocTraLoiBoSung(ca, M) {
   const { dauVao = {}, dieuKienDat = {} } = ca;
   const loi = [];
@@ -753,14 +752,7 @@ function kiemDocTraLoiBoSung(ca, M) {
     return loi;
   }
 
-  // Hỏi lại từng lượt trước như máy đã hỏi: chữ "Không" chỉ có nghĩa khi biết câu vừa hỏi, và bộ đọc không đoán câu đó.
-  const doan = String(dauVao.tenHang).split(' | ');
-  const lichSuLuot = [];
-  doan.slice(1).forEach((_, i) => {
-    const hoi = apDungBat(M, { status: 'NEED_FACTS', results: [{ hs: dauVao.top6, duKien: true }], nextAction: { type: 'ASK_USER', questions: [] } }, { rawAttrs: { tenHang: doan.slice(0, i + 1).join(' | ') }, lichSuLuot: [...lichSuLuot] });
-    lichSuLuot.push(M.docTraLoi.tomTatPhanHoiLuot({ ...hoi, results: [{ hs: dauVao.top6 }] }));
-  });
-  const r = M.docTraLoi.docTraLoiBoSung({ tenHang: dauVao.tenHang, top6: dauVao.top6, lichSuLuot });
+  const r = M.docTraLoi.docTraLoiBoSung({ tenHang: dauVao.tenHang, top6: dauVao.top6, lichSuLuot: dauVao.lichSuLuot });
   if (dieuKienDat.mustExtractFacts && typeof dieuKienDat.mustExtractFacts === 'object') {
     for (const [hs8, expected] of Object.entries(dieuKienDat.mustExtractFacts)) {
       const got = r.traLoiDong?.get(hs8)?.ketQua;

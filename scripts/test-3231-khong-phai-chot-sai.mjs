@@ -32,16 +32,19 @@ process.env.HS_HOI_THEO_SO_TAY = 'on';
 const H = require('../lib/hoi-theo-so-tay.js');
 const { nhanLuaChon } = require('../lib/so-tay-cau-hoi.js');
 const { boCauDaHoi } = require('../lib/tri-thuc/noi-ghep-chuoi.js');
-/** Cuộc hỏi ở phân nhóm `pn6`: câu thật ra khách ở từng lượt, qua bộ câu hỏi rồi chốt cuối không hỏi lặp (như /api/classify). */
-function cuocHoi(goc, dap, pn6) {
+/** Cuộc hỏi ở phân nhóm `pn6`: câu thật ra khách ở từng lượt, qua bộ câu hỏi rồi chốt cuối (như /api/classify). `mat`: mọi lượt đều mất bộ nhớ. */
+function cuocHoi(goc, dap, pn6, mat = false) {
   const lich = [];
   return [null, ...dap].map((_, i) => {
     const tenHang = [goc, ...dap.slice(0, i).map((d) => `Bổ sung: ${d}`)].join(' | ');
-    const kq = boCauDaHoi(H.apDung({ status: 'NEED_FACTS', results: [{ hs: pn6, duKien: true }], nextAction: { type: 'ASK_USER', questions: [] } }, { rawAttrs: { tenHang }, lichSuLuot: [...lich] }), lich.flatMap((l) => l.questions.map((q) => q.cau)));
-    lich.push(DTL.tomTatPhanHoiLuot(kq));
+    const kq = boCauDaHoi(H.apDung({ status: 'NEED_FACTS', results: [{ hs: pn6, duKien: true }], nextAction: { type: 'ASK_USER', questions: [] } }, { rawAttrs: { tenHang }, lichSuLuot: [...lich] }), lich.map((l, j) => ({ cau: l && l.questions, dap: dap[j] })));
+    lich.push(mat ? null : DTL.tomTatPhanHoiLuot(kq));
     return (kq.nextAction.questions || []).map((q) => q.questionVi);
   });
 }
+/** Luật hỏi lại: không câu nào ra quá hai lần; câu gửi một mình thì đã có lời đáp, không ra lần nữa (trừ khi máy đã quên lượt đó gửi mấy câu). */
+const hoiDungLuat = (hoi, mat = false) => hoi.flat().every((q) => hoi.flat().filter((x) => x === q).length <= 2)
+  && hoi.every((luot, i) => mat || luot.length !== 1 || !hoi.slice(i + 1).flat().includes(luot[0]));
 
 const s8515 = st.loadSoTay('8515');
 const dk8515902 = (s8515?.dieuKienNut || []).find((n) => String(n.id) === '8515902')?.dieuKienSo?.[0];
@@ -231,7 +234,7 @@ check('5f. P2: khach dinh chinh nut 7 so da bac: rut loi bac, xoa tuNutCha khoi 
   assert.equal(res.traLoiDong.get('8515902')?.ketQua, 'NHAC', JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.khoaDaTraLoi.has('la_8515902'), true);
   const hoi = cuocHoi('Bép hàn', ['Không phải bộ phận máy hàn linh kiện trên tấm mạch in.', 'Là bộ phận máy hàn linh kiện trên tấm mạch in.'], '851590');
-  assert.equal(new Set(hoi.flat()).size, hoi.flat().length, JSON.stringify(hoi)); // đính chính xong cũng không câu nào bị hỏi lần hai
+  assert.ok(hoiDungLuat(hoi) && hoi.flat().filter((q) => q.includes('trên tấm mạch in')).length === 1, JSON.stringify(hoi)); // câu khách đã nói tới thì không hỏi lần hai
   assert.equal(res.traLoiDong.has('85159021'), false, JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.traLoiDong.has('85159029'), false, JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.khoaDaTraLoi.has('la_85159021'), false);
@@ -300,7 +303,7 @@ check('7d. Luot sau thang luot truoc, va khong so tung ve', () => {
   for (const d of ['Có. Nhưng không phải để đựng thuốc', 'Có, nhưng đã vỡ', 'Chưa, để em hỏi lại', 'Chưa', 'Không biết', 'Không, em không rõ', 'Không. Em chưa rõ']) assert.equal(docVaChot(`Bình sứ | Bổ sung: ${d}`, '691310', la).hs, null, d);
   assert.equal(docVaChot('Bình sứ | Bổ sung: Không', '691310').traLoiDong.size, 0); // không biết câu đã hỏi thì "Không" cũng không đoán
 });
-check('7e. Ca bieu (lay mau 1 tren 6 phan nhom): dinh chinh, "khong phai A ma la B", "dung roi, nhan" khong bao gio ra dong sai, khong hoi lap', () => {
+check('7e. Ca bieu (lay mau 1 tren 6 phan nhom): dinh chinh, "khong phai A ma la B", "dung roi, nhan" khong bao gio ra dong sai; khong cau nao ra qua hai lan', () => {
   const pn = [...new Set(Object.keys(require('../lib/data.js').taxData).map((k) => k.slice(0, 6)))].filter((p) => /^\d{6}$/.test(p) && H.dong8Cua(p).phang && H.dong8Cua(p).n8 >= 2).filter((_, i) => Number.isInteger(i / 6));
   let soCa = 0; let dungNhan = 0;
   for (const p of pn) {
@@ -312,8 +315,10 @@ check('7e. Ca bieu (lay mau 1 tren 6 phan nhom): dinh chinh, "khong phai A ma la
       assert.ok(hs === null || hs === dung, `${p}: ${dap.join(' | ')} → ${hs}`);
       soCa += 1; if (hs) dungNhan += 1;
     }
-    const cau = cuocHoi('hàng', [`không phải ${a.ten} mà là ${b.ten}`, `đúng rồi, ${b.ten}`, 'như trên'], p).flat();
-    assert.equal(new Set(cau).size, cau.length, `${p} hỏi lặp: ${JSON.stringify(cau)}`);
+    for (const mat of [false, true]) {
+      const hoi = cuocHoi('hàng', [`không phải ${a.ten} mà là ${b.ten}`, 'để em hỏi lại', 'như trên', 'chưa rõ lắm'], p, mat);
+      assert.ok(hoiDungLuat(hoi, mat), `${p} mất nhớ ${mat}: ${JSON.stringify(hoi)}`);
+    }
   }
   assert.ok(soCa >= 200 && dungNhan >= 50, `${soCa} ca, ${dungNhan} ca đọc ra`);
 });
