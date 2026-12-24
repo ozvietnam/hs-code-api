@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('test-danh-muc-doi-chieu');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
 const { taxData } = require('../lib/data.js');
-const { hsListings } = require('../lib/plhq-registry.js');
+const { hetHanChuaThay, hsListings } = require('../lib/plhq-registry.js');
 const { classifyPolicy, listingLines } = require('../lib/policy-levels.js');
 const tra = (ma, ten) => buildTaxLookup(ma, { origin: 'CN', ...(ten ? { name: ten } : {}) });
 const chan = (ma, ten) => (tra(ma, ten).policyLines || []).filter((l) => l.level === 'BLOCKING');
@@ -112,7 +112,42 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   delete process.env.HS_CHINH_SACH_MO_TA_HEP;
 }
 
-// ── 5. Bản gọn ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── 5. Lệnh cấm, giấy phép không rơi vì sổ thiếu văn bản thay (từ 01/01/2027) hoặc thiếu bảng mã ───────────────────────────────────────
+const oNgay = (ngay, f) => { const cu = Date.now; Date.now = () => Date.parse(`${ngay}T05:00:00Z`); try { return f(); } finally { Date.now = cu; } };
+const CAU_HET = 'văn bản ghi hết hiệu lực từ 01/01/2027, sổ chưa có văn bản thay; phải kiểm lại trước khi nhập';
+const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'phụ kiện', 'đồ chơi trẻ em không phải vũ khí, không dùng trong quân sự', 'vật liệu nổ công nghiệp', 'hàng mới 100\u0025', 'hàng đã qua sử dụng', 'tạm nhập tái xuất', 'kẹo cao su nicotin', 'giấy in tiền'];
+{
+  const cu = ['36010000', '36020000', '36033000', '87100000', '88021100', '89061000', '93011000', '93059110', '93062100', '10061010', '84224000', '84232010', '84781010', '84789000'];
+  const [t31, t01] = ['2026-12-31', '2027-01-01'].map((n) => oNgay(n, () => cu.map((ma) => chan(ma))));
+  const giu = (l) => (/173\/2018|08\/2023/.test(l.text) ? { ...l, text: `${l.text}${l.soHieu ? ',' : ' —'} ${CAU_HET}`, doiChieuTenHang: 'CHUA_KIEM' } : l);
+  kiem(`${cu.length} mã của 173/2018/TT-BQP, 08/2023/TT-BCT: sang 01/01/2027 còn đủ dòng chặn, thêm câu "sổ chưa có văn bản thay", CHUA_KIEM`, t31.every((ds) => ds.length > 0) && isDeepStrictEqual(t01, t31.map((ds) => ds.map(giu))), JSON.stringify(t01.map((ds) => ds.map((l) => l.text))));
+  kiem('93062100: dòng bảng theo nhóm 4 số ("Có thể: cấm nhập khẩu") cũng còn, kèm câu dặn', oNgay('2027-01-01', () => dong('93062100', /^Có thể: cấm nhập khẩu — 173\/2018\/TT-BQP, văn bản ghi hết hiệu lực/).level) === 'NOTICE');
+  const bo = oNgay('2027-01-01', () => ['48131000', '24011010', '84433119'].map((ma) => tra(ma).policyLines.filter((l) => /08\/2023|11\/2018/.test(l.text) && (l.soHieu || l.level === 'BLOCKING' || l.text.includes(CAU_HET)))));
+  kiem('phần sổ ghi đã bãi bỏ (Phụ lục IV 08/2023) hay đã có văn bản thay (11/2018 bởi 63/2026) thì rơi như cũ', bo.every((ds) => ds.length === 0) && oNgay('2027-01-01', () => Boolean(dong('84433119', /63\/2026\/TT-BKHCN/).text)), JSON.stringify(bo));
+  const hong = oNgay('2027-01-01', () => cu.flatMap((ma) => { const san = chan(ma); return TEN_AC_Y.filter((ten) => { const co = tra(ma, ten).policyLines; return !san.every((s) => co.some((l) => isDeepStrictEqual(l, s))); }).map((ten) => [ma, ten]); }));
+  kiem(`${cu.length} mã x ${TEN_AC_Y.length} tên hàng ở 01/01/2027: không tên nào làm mất dòng chặn`, hong.length === 0, JSON.stringify(hong));
+}
+{
+  const vb = (them, qh) => ({ soHieu: '999/2020/TT-BCT', hieuLucTu: '2020-01-01', hetHieuLucTu: '2026-06-30', tinhTrang: 'HET_HIEU_LUC_MOT_PHAN', quanHeNguoc: qh ? { bi_bai_bo_boi: [{ tu: '998/2025/TT-BCT', tu_ngay: '2025-01-01', ...qh }] } : {}, ...them });
+  const het = (them, qh, phuLuc = 'Phụ lục I') => hetHanChuaThay(vb(them, qh), { phuLuc, asOf: '2026-12-24' });
+  const giu = [[{}], [{}, { pham_vi: 'Phụ lục II' }], [{}, { pham_vi: 'Mục II Phụ lục I' }], [{}, { pham_vi: 'các phụ lục, trừ Phụ lục III, Phụ lục I' }], [{}, { pham_vi: 'Phụ lục I', tu_ngay: '2027-05-01' }]].map((x) => het(...x));
+  const roi = [[{}, {}], [{}, { pham_vi: 'toàn bộ' }], [{}, { pham_vi: 'khoản 1 Điều 1 và Phụ lục I (chuyển tiếp đến 30-6-2026)' }], [{ hetHieuLucTu: '2027-06-30' }], [{ hetHieuLucTu: null }], [{ tinhTrang: 'TAM_NGUNG_HIEU_LUC' }], [{ tinhTrang: 'CHUA_XAC_MINH' }]].map((x) => het(...x));
+  kiem('hetHanChuaThay: chỉ trường quan hệ của sổ quyết định; phạm vi phải nêu trọn phụ lục và đã tới ngày', giu.every((x) => x === '2026-06-30') && roi.every((x) => x === null), JSON.stringify([giu, roi]));
+}
+{
+  const CAM = 'Cấm nhập khẩu nếu hàng là thuốc lá điện tử, thuốc lá nung nóng — 292/2026/NĐ-CP, Phụ lục I, Mục II, số 5';
+  const ma36 = MOI_MA.filter((ma) => /^(?:2404|854340)/.test(ma)); const cam = ma36.filter((ma) => !ma.startsWith('24049'));
+  const co = (ma, ten) => chan(ma, ten).some((l) => l.text === CAM && l.doiChieuTenHang === 'CHUA_KIEM');
+  kiem(`${cam.join()}: dòng cấm có điều kiện, có thủ tục cấm nhập; năm mã 2404.9x không có`, cam.length === 6 && ma36.length === 11 && ma36.every((ma) => co(ma) === cam.includes(ma)) && cam.every((ma) => tra(ma).policyProcedures.some((p) => p.code === 'cam-nhap-khau')) && ma36.filter((ma) => !cam.includes(ma)).every((ma) => chan(ma).length === 0));
+  kiem('tên hàng không làm mất dòng cấm thuốc lá điện tử', cam.every((ma) => TEN_AC_Y.every((ten) => co(ma, ten))));
+  const voiDong = (dieuKien) => classifyPolicy('', null, [{ soHieu: '999/2027/TT-BCT', active: true, match: { level: 'HS8', code: '85434000' }, loaiTacDong: 'CAM_NHAP_KHAU', phuLuc: 'Phụ lục', moTa: '', dieuKien }], [], { hs: '85434000' }).policyLines.filter((l) => l.level === 'BLOCKING').map((l) => l.text);
+  kiem('sổ có dòng cấm nhập cho mã thì hằng nhường; dòng chỉ cấm hàng đã qua sử dụng thì không nhường', isDeepStrictEqual(voiDong('cấm nhập khẩu'), ['Cấm nhập khẩu — 999/2027/TT-BCT']) && isDeepStrictEqual(voiDong('Chỉ cấm hàng ĐÃ QUA SỬ DỤNG'), [CAM]), JSON.stringify([voiDong('cấm nhập khẩu'), voiDong('Chỉ cấm hàng ĐÃ QUA SỬ DỤNG')]));
+  const gon = (ma) => buildTaxLookup(ma, { origin: 'CN', gon: true });
+  kiem('bản gọn: dưới 6.000 ký tự, còn dòng chặn kèm câu dặn', cam.every((ma) => JSON.stringify(gon(ma)).length < 6000 && gon(ma).policyLines.some((l) => l.level === 'BLOCKING' && l.text === CAM))
+    && oNgay('2027-01-01', () => ['36010000', '87100000', '93062100', '84781010'].every((ma) => JSON.stringify(gon(ma)).length < 6000 && gon(ma).policyLines.some((l) => l.level === 'BLOCKING' && l.text.includes(CAU_HET)))));
+}
+
+// ── 6. Bản gọn ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 for (const ma of ['17011200', '84713020']) { const n = JSON.stringify(buildTaxLookup(ma, { origin: 'CN', gon: true })).length; kiem(`bản gọn ${ma}: ${n} ký tự, cách trần 6.000 từ 100 trở lên`, n <= 5900, n); }
 {
   const duong = buildTaxLookup('17011200', { origin: 'CN', gon: true });
@@ -125,8 +160,8 @@ for (const ma of ['17011200', '84713020']) { const n = JSON.stringify(buildTaxLo
   kiem('84713020: phạm vi dài chỉ bỏ phần trong ngoặc', isDeepStrictEqual(phamVi('84713020', '08/2023/TT-BCT'), ['Phụ lục IV…', 'khoản 1 Điều 1 và Phụ lục I…']) && phamVi('04011010', '1182/QĐ-BCT').includes('Khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP)') && phamVi('84433111', '22/2018/TT-BTTTT').includes('Sửa đổi tên và đoạn đầu Điều 1…'), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
 }
 
-// ── 6. Tên hàng dài: dưới 2 giây ─────────────────────────────────────────────────────────────────────────────────────────────────
-for (const [ma, cum] of [['84714990', 'non-'], ['29394900', 'ephedr'], ['42022100', 'công nghiệp '], ['28012000', 'không ']]) {
+// ── 7. Tên hàng dài: dưới 2 giây ─────────────────────────────────────────────────────────────────────────────────────────────────
+for (const [ma, cum] of [['84714990', 'non-'], ['29394900', 'ephedr'], ['42022100', 'công nghiệp '], ['28012000', 'không '], ['24041210', 'không phải thuốc lá điện tử '], ['36010000', 'vật liệu nổ ']]) {
   const t0 = Date.now(); tra(ma, cum.repeat(40000)); const ms = Date.now() - t0; kiem(`${ma}: 40.000 lần "${cum.trim()}" (${ms} ms)`, ms < 2000, ms);
 }
 xong();
