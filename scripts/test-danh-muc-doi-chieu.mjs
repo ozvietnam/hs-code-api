@@ -65,6 +65,8 @@ for (const ma of ['94016100', '42022100', '44012100', '02041000']) {
   kiem('26011190: bảng ghi 3 dòng thì lưu ý, 4 dòng thì chặn', nhieu(3) === 'NOTICE' && nhieu(4) === 'BLOCKING', [nhieu(3), nhieu(4)]);
   const them = classifyPolicy(taxData['26011190'].cs, null, [...hsListings('26011190'), { ...hsListings('26011190').find((x) => x.soHieu === '09/2024/TT-BYT'), phuLuc: 'Danh mục 1', soDong: 5 }], [], { hs: '26011190' });
   kiem('26011190: danh mục khác của cùng văn bản còn nhiều dòng thì chặn', them.policyLevel === 'BLOCKING');
+  const coLoaiKhac = (moTaMau) => voiBang('26011190', (x) => (x.soHieu === '09/2024/TT-BYT' ? { ...x, moTa: moTaMau[0], moTaMau } : x)).policyLines.find((l) => /DM11/.test(l.text));
+  kiem('26011190: bảng ghi "Loại khác" thì không phải tên chất: đứng đầu thì chặn, đứng sau thì không chép vào điều kiện', coLoaiKhac(['Loại khác — Các dạng']).level === 'BLOCKING' && /chỉ khi hàng là: Tử thạch$/.test(coLoaiKhac(['Tử thạch — Dạng bột', 'Loại khác']).text));
   kiem('29061900: lưu ý nêu đủ các chất của bảng, bỏ chữ "Các dạng"', /chỉ khi hàng là: Băng phiến \(Borneol\); Terpin hydrat$/.test(dong('29061900', /DM7\)/).text), dong('29061900', /DM7\)/).text);
 }
 for (const [ma, re] of [['29397900', /09\/2024\/TT-BYT-DM1\)/], ['33012990', /09\/2024\/TT-BYT-DM12\)/], ['71081290', /47\/2018\/TT-NHNN/], ['84714990', /10\/2022\/TT-BTTTT/]]) kiem(`${ma}: vẫn chặn`, dong(ma, re).level === 'BLOCKING', JSON.stringify(dong(ma, re)));
