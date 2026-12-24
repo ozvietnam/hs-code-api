@@ -4037,18 +4037,13 @@
     "bac": 4,
     "chon": "9017",
     "trich": "Dụng cụ vẽ, vạch mức dấu hoặc dụng cụ tính toán toán học (ví dụ, máy vẽ phác, máy vẽ truyền, thước đo góc, bộ đồ vẽ, thước logarit, bàn tính dùng đĩa); dụng cụ đo chiều dài, dùng tay (ví dụ, thước thanh và thước dây, thước micromet, thước cặp), chưa được chi tiết hoặc ghi ở nơi khác trong Chương này"
-   },
-   {
-    "bac": 6,
-    "chon": "901720",
-    "trich": "- Dụng cụ vẽ, vạch mức hoặc dụng cụ tính toán toán học khác:"
    }
   ],
   "cauHoi": [
-   "Bộ này gồm những món nào (thước thẳng, ê ke, thước đo góc, compa), món nào là chính, và các thước có chia vạch xentimét không?"
+   "Bộ này gồm những món nào (thước thẳng, ê ke, thước đo góc, compa); thước có vạch chia xentimét để đo hay là thước trơn để kẻ?"
   ],
   "thieu": [
-   "món chính trong bộ (thước, ê ke để vẽ: 9017.20.10; dụng cụ vẽ khác như compa, thước đo góc: 9017.20.90)"
+   "món trong bộ và có chia vạch hay không (thước, ê ke trơn để kẻ, vẽ: 9017.20.10; bộ có compa, thước đo góc: 9017.20.90; thước chia vạch để đo chiều dài: 9017.80.00)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -4068,8 +4063,16 @@
      "trich": "- - Loại khác"
     },
     {
+     "id": "bieu:901780",
+     "trich": "- Các dụng cụ khác"
+    },
+    {
      "id": "nhom:9017:ct:13",
      "trich": "(4) Bộ ê ke các loại (bao gồm cả ê ke mẫu, ê ke kẻ nét gạch gạch và ê ke sử dụng trên gỗ hay kim loại), êke cân chỉnh, thước chữ T (tiêu chuẩn hay có khớp nối), thước lượn (để vẽ đường cong), các loại thước không chia ly (dẹt, vuông, thước kẻ nét gạch gạch kẻ đường song song, thước mẫu...)"
+    },
+    {
+     "id": "nhom:9017:ct:37",
+     "trich": "(6) Thước chia độ (thước trong học tập, v.v...) kể cả thước chữ V có chia độ để đo đường kính các vật cong và dụng cụ đo thẳng đứng với con trượt (crosshead) có thể di chuyển."
     }
    ]
   ]
@@ -4543,20 +4546,27 @@
  {
   "id": "t90:0159",
   "ten": "Kính mắt thời trang trẻ em",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "9004",
+    "nhom": "9004",
     "trich": "Kính đeo, kính bảo hộ và các loại tương tự, kính thuốc, kính bảo vệ mắt hoặc loại khác"
+   },
+   {
+    "nhom": "9503",
+    "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+   },
+   {
+    "nhom": "9505",
+    "trich": "Đồ dùng trong lễ hội, hội hóa trang hoặc trong các trò chơi giải trí khác, kể cả các mặt hàng dùng cho trò chơi ảo thuật và trò vui cười"
    }
   ],
+  "vet": [],
   "cauHoi": [
    "Kính trẻ em này có tròng tối màu che nắng (tem ghi UV400) hay tròng trong không độ; là kính đeo thật hay kính nhựa bán kèm bộ đồ chơi, hoá trang?"
   ],
   "thieu": [
-   "tròng sẫm màu chống nắng hay tròng trong (kính râm: 9004.10.00; kính thuốc có độ: 9004.90.10; kính bảo hộ: 9004.90.50; kính khác: 9004.90.90); kính đồ chơi, hoá trang thì xét chương 95"
+   "tròng và loại kính (kính râm: 9004.10.00; kính bảo hộ: 9004.90.50; tròng trong, không độ: 9004.90.90; kính đồ chơi: 95.03; kính hoá trang: 95.05)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -4572,16 +4582,20 @@
      "trich": "- Kính râm"
     },
     {
-     "id": "bieu:90049010",
-     "trich": "- - Kính thuốc"
-    },
-    {
      "id": "bieu:90049050",
      "trich": "- - Kính bảo hộ"
     },
     {
      "id": "bieu:90049090",
      "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:9503",
+     "trich": "Xe đạp ba bánh, xe đẩy, xe có bàn đạp và đồ chơi tương tự có bánh; xe của búp bê; búp bê; đồ chơi khác; mẫu thu nhỏ theo tỷ lệ (\"scale\") và các mẫu đồ chơi giải trí tương tự, có hoặc không vận hành; các loại đồ chơi đố trí (puzzles)"
+    },
+    {
+     "id": "bieu:9505",
+     "trich": "Đồ dùng trong lễ hội, hội hóa trang hoặc trong các trò chơi giải trí khác, kể cả các mặt hàng dùng cho trò chơi ảo thuật và trò vui cười"
     }
    ]
   ]

@@ -4938,10 +4938,10 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Trong cao su của bánh này có trộn hạt mài (kim cương, corundum, silic cacbua) không, hay chỉ là cao su trơn để đỡ, đánh bóng cạnh?"
+   "Sờ mặt cao su của bánh này có hạt cứng nhám như giấy ráp (hạt mài trộn trong cao su) không, hay nhẵn, mềm, chỉ để đỡ và đánh bóng; nếu có hạt mài thì nhãn ghi hạt kim cương hay loại khác?"
   ],
   "thieu": [
-   "có hạt mài hay không (có: đá mài dạng tròn 6804.22.00; không: hàng cao su lưu hoá dùng cho máy 4016.99.59)"
+   "có hạt mài hay không (hạt kim cương: 6804.21.00; hạt mài khác: 6804.22.00; không có hạt mài: hàng cao su lưu hoá dùng cho máy 4016.99.59)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -4953,7 +4953,11 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:680422",
+     "id": "bieu:68042100",
+     "trich": "- - Bằng kim cương tự nhiên hoặc kim cương nhân tạo đã được kết khối"
+    },
+    {
+     "id": "bieu:68042200",
      "trich": "- - Bằng vật liệu mài đã được kết khối hoặc bằng gốm khác"
     },
     {
@@ -4963,72 +4967,6 @@
     {
      "id": "phan:XVI:cg:1:o",
      "trich": "(o) Các dụng cụ có thể thay đổi thuộc nhóm 82.07 hoặc bàn chải sử dụng như các bộ phận của máy (nhóm 96.03); những dụng cụ có thể thay đổi tương tự được phân loại theo vật liệu cấu thành bộ phận làm việc của chúng (ví dụ, trong Chương 40, 42, 43, 45 hoặc Chương 59 hoặc nhóm 68.04 hoặc 69.09);"
-    }
-   ]
-  ]
- },
- {
-  "id": "t40:0115",
-  "ten": "Hạt nhựa LDPE LD150BW màu trong suốt 25kg",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
-   {
-    "bac": 4,
-    "chon": "3901",
-    "trich": "Các polyme từ etylen, dạng nguyên sinh"
-   },
-   {
-    "bac": 6,
-    "chon": "390110",
-    "trich": "- Polyetylen có trọng lượng riêng dưới 0,94:"
-   }
-  ],
-  "cauHoi": [
-   "Theo phiếu kỹ thuật, hạt nhựa LD150BW này là LDPE mạch nhánh thông thường (chỉ trùng hợp từ etylen), hay là LLDPE mạch thẳng có pha buten, hexen, octen?"
-  ],
-  "thieu": [
-   "loại polyetylen (LDPE không có alpha-olefin: 3901.10.99; LLDPE có alpha-olefin từ 5 phần trăm trở xuống: 3901.10.92)"
-  ],
-  "moHinh": [
-   "nguoi-doc-thu-ba"
-  ],
-  "cach": "SOAT_TRUC_TIEP_NGUON",
-  "nguonTen": [
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products",
-   "loai-khac-products"
-  ],
-  "canCuCau": [
-   [
-    {
-     "id": "bieu:39011099",
-     "trich": "- - - Loại khác"
-    },
-    {
-     "id": "bieu:39011092",
-     "trich": "Polyetylen chứa các monomer alpha-olefin"
-    },
-    {
-     "id": "sen:39011092:1",
-     "trich": "dùng để chỉ Polyetylen cấu trúc thẳng có nhánh ngắn tỷ trọng thấp (LLDPE)"
     }
    ]
   ]
@@ -5092,7 +5030,7 @@
    }
   ],
   "cauHoi": [
-   "Lốp 20.5R25 này lắp cho máy xúc lật, máy san, xe ben khớp nối chạy trong mỏ, công trường, hay cho ô tô tải chạy đường bộ?"
+   "Lốp 20.5R25 này lắp cho máy xúc lật, máy san; cho xe ben chạy trong mỏ, công trường; hay cho ô tô tải chạy đường bộ?"
   ],
   "thieu": [
    "loại xe, máy lắp lốp (xe tự đổ ngoài đường cao tốc, xe khác của Chương 87: 4012.19.49; máy xúc, máy san nhóm 84.29, 84.30: 4012.19.30; ô tô chở hàng chạy đường bộ, lốp rộng trên 450 mm: 4012.12.90)"
@@ -5375,6 +5313,67 @@
     {
      "id": "bieu:40121290",
      "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t40:0072",
+  "ten": "Bộ gioăng phớt chân ben",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8484",
+    "trich": "Đệm và gioăng tương tự làm bằng tấm kim loại mỏng kết hợp với các vật liệu khác hoặc bằng hai hoặc nhiều lớp kim loại; bộ hoặc một số chủng loại đệm và gioăng tương tự, thành phần khác nhau, được đóng trong các túi, bao hoặc đóng gói tương tự; bộ làm kín kiểu cơ khí"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "8487",
+    "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Các gioăng, phớt trong bộ này đều bằng cao su, đều bằng nhựa (PU, Teflon), hay lẫn nhiều chất liệu đóng chung một túi; có vòng phớt nào có lõi thép bên trong không?"
+  ],
+  "thieu": [
+   "chất liệu và cách đóng gói (nhiều chất liệu khác nhau đóng chung một túi: 8484.90.00; đều bằng cao su lưu hoá: 4016.93.90; đều bằng nhựa: 3926.90.59; vòng phớt dầu có lõi thép: 8487.90.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:848490",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:39269059",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:848790",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "nhom:8487:ct:5",
+     "trich": "Do đó, nhìn chung, hàng hóa thuộc nhóm này là những thứ có thể được nhận biết như bộ phận của máy, nhưng không phải là bộ phận của bất kỳ máy cụ thể nào. Theo những điều kiện này, nhóm bao gồm các thiết bị bôi trơn không tự động; núm mỡ; tay quay điều khiển, tay quay và tay gạt; tấm lót và vật chắn đảm bảo an toàn; và các vòng làm kín dầu. Những vòng này thường có tiết diện tròn, có cấu trúc đơn giản (ví dụ như một vòng cao su co giãn và một cốt kim loại được gia cố bởi quá trình lưu hóa), với đặc điểm là không có các bộ phận di động. Chúng được sử dụng trong rất nhiều máy và thiết bị để ngăn chặn rò rỉ dầu hoặc khí hoặc để ngăn chặn bụi bẩn… thâm nhập vào, bằng cách làm kín các bề mặt được nối với nhau."
     }
    ]
   ]

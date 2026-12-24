@@ -1631,7 +1631,7 @@
   "vet": [],
   "cauHoi": [
    "Khăn trải bàn này làm bằng vải, màng nhựa, giấy hay cao su?",
-   "Nếu là vải thì dệt thoi hay dệt kim, sợi cotton hay sợi nhân tạo?"
+   "Nếu là vải: kéo ngang có giãn như áo thun (dệt kim) hay không giãn (dệt thoi); nhãn ghi cotton hay polyester?"
   ],
   "thieu": [
    "chất liệu (màng nhựa: 3924.90.90; giấy: 4818.30; cao su: 4016.99.91; vải: 63.02)",
@@ -1700,15 +1700,31 @@
    {
     "nhom": "4419",
     "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
+   },
+   {
+    "nhom": "4823",
+    "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác, đã cắt theo kích cỡ hoặc hình dạng; các vật phẩm khác bằng bột giấy, giấy, bìa, tấm xenlulo hoặc màng xơ sợi xenlulo"
+   },
+   {
+    "nhom": "4504",
+    "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính"
+   },
+   {
+    "nhom": "6802",
+    "trich": "Đá làm tượng đài hoặc đá xây dựng đã được gia công (trừ đá phiến) và các sản phẩm làm từ các loại đá trên, trừ các sản phẩm thuộc nhóm 68.01; đá khối dùng để khảm và các loại tương tự, bằng đá tự nhiên (kể cả đá phiến), có hoặc không có lớp lót; đá hạt, đá dăm và bột đá đã nhuộm màu nhân tạo, làm bằng đá tự nhiên (kể cả đá phiến)"
+   },
+   {
+    "nhom": "7323",
+    "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép"
    }
   ],
   "vet": [],
   "cauHoi": [
-   "Miếng lót cốc này làm bằng vải, nhựa hoặc silicone, cao su hay gỗ?",
-   "Nếu là vải thì dệt thoi hay dệt kim, sợi cotton hay sợi nhân tạo?"
+   "Miếng lót cốc này làm bằng vải, nhựa hoặc silicone, cao su, gỗ, hay chất liệu khác (giấy, bần ép, đá, thép)?",
+   "Nếu là vải: kéo ngang có giãn như áo thun (dệt kim) hay không giãn (dệt thoi); nhãn ghi cotton hay polyester?"
   ],
   "thieu": [
-   "chất liệu (nhựa, silicone: 39.24; cao su: 4016.99.99; gỗ: 44.19; vải: 63.02)",
+   "chất liệu (vải: 63.02; nhựa, silicone: 39.24; cao su: 4016.99.99; gỗ: 44.19; giấy: 48.23; bần ép: 45.04; đá: 68.02; thép: 73.23)",
    "kiểu dệt và loại sợi (dệt thoi từ sợi nhân tạo: 6302.53.00; dệt kim: 6302.40.00)"
   ],
   "moHinh": [
@@ -1720,6 +1736,10 @@
   ],
   "canCuCau": [
    [
+    {
+     "id": "bieu:6302",
+     "trich": "Vỏ ga, vỏ gối, khăn trải giường (bed linen), khăn trải bàn, khăn trong phòng vệ sinh và khăn nhà bếp"
+    },
     {
      "id": "bieu:3924",
      "trich": "Bộ đồ ăn, bộ đồ dùng nhà bếp, các sản phẩm gia dụng khác và các sản phẩm phục vụ vệ sinh, bằng plastic"
@@ -1733,8 +1753,20 @@
      "trich": "Bộ đồ ăn và bộ đồ làm bếp, bằng gỗ"
     },
     {
-     "id": "bieu:6302",
-     "trich": "Vỏ ga, vỏ gối, khăn trải giường (bed linen), khăn trải bàn, khăn trong phòng vệ sinh và khăn nhà bếp"
+     "id": "bieu:4823",
+     "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác, đã cắt theo kích cỡ hoặc hình dạng; các vật phẩm khác bằng bột giấy, giấy, bìa, tấm xenlulo hoặc màng xơ sợi xenlulo"
+    },
+    {
+     "id": "bieu:4504",
+     "trich": "Lie kết dính (có hoặc không có chất gắn) và các sản phẩm bằng lie kết dính"
+    },
+    {
+     "id": "bieu:6802",
+     "trich": "Đá làm tượng đài hoặc đá xây dựng đã được gia công (trừ đá phiến) và các sản phẩm làm từ các loại đá trên, trừ các sản phẩm thuộc nhóm 68.01; đá khối dùng để khảm và các loại tương tự, bằng đá tự nhiên (kể cả đá phiến), có hoặc không có lớp lót; đá hạt, đá dăm và bột đá đã nhuộm màu nhân tạo, làm bằng đá tự nhiên (kể cả đá phiến)"
+    },
+    {
+     "id": "bieu:7323",
+     "trich": "Bộ đồ ăn, đồ nhà bếp hoặc các loại đồ gia dụng khác và các bộ phận của chúng, bằng sắt hoặc thép; bùi nhùi bằng sắt hoặc thép; miếng cọ nồi và cọ rửa hoặc đánh bóng, găng tay và các loại tương tự, bằng sắt hoặc thép"
     }
    ],
    [

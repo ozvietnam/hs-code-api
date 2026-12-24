@@ -49,6 +49,28 @@ ca('mục người đọc đã bác có ghi lý do', soat.length > nhan.length &
   const hong = hoi.filter((m) => bac.has(m.id) && (m.chot || !m.hoiKhach.cauHoi.length || !m.hoiKhach.thieu.length || !m.thuoc.length));
   ca('mục đã bác mà có đường hỏi thì đủ câu hỏi, dữ kiện còn thiếu và nút ứng viên', hoi.some((m) => bac.has(m.id)) && hong.length === 0, hong.slice(0, 3).map((m) => m.id).join(' | '));
 }
+// Câu hỏi do người đọc viết: mã nêu ở `thieu` là nhánh trả lời, phải nằm dưới một nút mục đang hỏi, nếu không thì khách trả lời xong vẫn kẹt sai nhóm.
+// Mã đứng sau chữ "nhóm", "phân nhóm", "Chương" chỉ tả hàng hoặc xe, máy lắp hàng ("xe nhóm 87.02 đến 87.04"), không phải nhánh.
+{
+  const RE_TA = /(?:nhóm|chương)\s+\d[\d.]*\d(?:(?:,| đến| hoặc| và)\s+\d[\d.]*\d)*/giu;
+  const RE_MA = /(?<![\d.])\d{2}(?:\d{2}\.\d{2}(?:\.\d{2})?|\.\d{2})(?![\d.]*\d)/gu;
+  const nhanh = (cau) => (cau.replace(RE_TA, ' ').match(RE_MA) || []).map((x) => x.replace(/\./g, ''));
+  const nutCua = (m) => [...new Set(m.thuoc.map((t) => t.nut.slice(5)))];
+  const lac = (m) => { const nut = nutCua(m); return m.hoiKhach.thieu.flatMap(nhanh).filter((x) => !nut.some((n) => x.startsWith(n))); };
+  const cut = (m) => { const co = m.hoiKhach.thieu.flatMap(nhanh); return nutCua(m).filter((n) => !co.some((x) => x.startsWith(n))); };
+  const tay = hoi.filter((m) => [m.hoiKhach.moHinh].flat().join() === 'nguoi-doc-thu-ba'); const ke = (ds, f) => ds.slice(0, 5).map((m) => `${m.id}: ${f(m)}`).join(' | ');
+  const saiNut = tay.filter((m) => lac(m).length); const nutCut = tay.filter((m) => cut(m).length);
+  ca(`${tay.length} mục hỏi viết tay: nhánh trả lời nào cũng nằm dưới nút đang hỏi`, tay.length > 0 && saiNut.length === 0, ke(saiNut, lac));
+  ca('mục hỏi viết tay: nút ứng viên nào cũng có nhánh trả lời dẫn tới', nutCut.length === 0, ke(nutCut, cut));
+  const RE_LO = /(?<![\d.])\d{4}\.\d{2}|(?:nhóm|chương)\s+\d{2}|(?<!\d)\d{8}(?!\d)/iu; const loMa = tay.filter((m) => m.hoiKhach.cauHoi.some((c) => RE_LO.test(c)));
+  ca('mục hỏi viết tay: câu hỏi không lộ mã hay số nhóm', loMa.length === 0, ke(loMa, (m) => m.hoiKhach.cauHoi[0]));
+  const theoTen = new Map(); for (const m of hoi) { const t = m.ten.toLowerCase().replace(/\s+/g, ' ').trim(); theoTen.set(t, [...(theoTen.get(t) || []), m]); }
+  const khacCau = tay.filter((m) => new Set(theoTen.get(m.ten.toLowerCase().replace(/\s+/g, ' ').trim()).map((x) => JSON.stringify(x.hoiKhach.cauHoi))).size > 1);
+  ca('mục hỏi viết tay trùng tên mục khác thì hai mục hỏi cùng một câu', khacCau.length === 0, ke(khacCau, (m) => m.ten));
+  const gia = (nut, thieu) => ({ thuoc: nut.map((n) => ({ nut: `bieu:${n}` })), hoiKhach: { thieu: [thieu] } });
+  ca('NGƯỢC: nhánh sang nhóm khác bị bắt, nhóm chỉ để tả xe thì không', lac(gia(['870829'], 'loại xe (xe nhóm 87.02 đến 87.04: 8708.29.98; mô tơ rời: 85.01)')).join() === '8501'
+    && lac(gia(['4012'], 'máy xúc nhóm 84.29, 84.30: 4012.19.30; xe khác của Chương 87: 4012.19.49')).length === 0 && cut(gia(['3926', '3919'], 'nhựa: 39.26')).join() === '3919');
+}
 ca('NGƯỢC: mục chưa soát hoặc đã bị bác không được gắn dấu', muc.filter((m) => !theoId.has(m.id)).every((m) => !m.chot.soat));
 
 // Gom lại: kết quả mới thay dòng cũ của mô hình trong đề, không đụng dòng ngoài đề và dòng người đọc.

@@ -34827,38 +34827,40 @@
    {
     "bac": 4,
     "chon": "8414",
-    "trich": "[nhom:8414:ct:14] Quạt gió của dạng thứ nhất có thể vận hành như một máy chiết xuất không khí hoặc thổi khí (như các loại máy thổi công nghiệp dùng trong các hầm gió). Các loại này gồm cánh quạt hoặc bộ cánh quạt, chúng quay trong hộp hoặc ống dẫn bao quanh, và vận hành theo nguyên lý của máy nén quay tròn hoặc ly tâm.",
-    "daLoai": "Máy thổi khí Roots blower áp thấp thuộc nhóm 84.14."
+    "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
    }
   ],
   "cauHoi": [
-   "Cấu tạo và nguyên lý làm việc thực tế của máy: là máy bơm không khí / máy nén khí thể tích kiểu rô-to thùy quay (roots) thuộc phân nhóm 8414.80 hay là quạt có cánh quạt thuộc phân nhóm 8414.59 (và nếu thuộc 8414.59 thì có phải là quạt ly tâm được lắp ống dẫn theo định nghĩa SEN của 8414.59.30 hay không)"
+   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí hay máy bơm không khí; áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
   ],
   "thieu": [
-   "Tên hàng ghi 'Máy thổi khí (roots blower) áp thấp 5.5kW': 'roots blower' là máy thổi/nén khí thể tích kiểu rô-to thùy quay chứ không nêu cấu tạo cánh quạt ly tâm, nên ở bậc 6 số chưa xác lập được hàng là quạt (8414.59) thay vì máy bơm không khí / máy nén quay tròn (8414.80), đồng thời ở bậc 8 số dòng 8414.59.30 ('Máy thổi khí (SEN)') chỉ áp dụng cho quạt ly tâm được lắp ống dẫn; cả ten và moTa đều chưa làm rõ kết cấu này."
+   "chức năng ghi trên nhãn (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50)"
   ],
   "moHinh": [
-   "gemini-4-carbon",
-   "gemini-4-argon"
+   "nguoi-doc-thu-ba"
   ],
   "cach": "SOAT_TRUC_TIEP_NGUON",
   "canCuCau": [
    [
     {
-     "id": "bieu:841480",
-     "trich": "- Loại khác:"
+     "id": "bieu:84148049",
+     "trich": "- - - Loại khác"
     },
     {
-     "id": "bieu:841459",
-     "trich": "- - Loại khác:"
+     "id": "bieu:84148050",
+     "trich": "- - Máy bơm không khí"
     },
     {
-     "id": "bieu:84145930",
-     "trich": "- - - - Máy thổi khí (SEN)"
+     "id": "nhom:8414:ct:3",
+     "trich": "Nhìn chung, bơm không khí, bơm chân không và máy nén hoạt động theo cùng nguyên lý và cơ bản có cấu tạo tương tự như bơm chất lỏng đã được nêu trong nhóm trước (bơm piston, bơm quay, bơm ly tâm hoặc bơm phun)."
     },
     {
-     "id": "bieu:8414",
-     "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
+     "id": "nhom:8414:ct:7",
+     "trich": "Có nhiều dạng máy nén, như là các máy nén dùng piston đảo chiều, ly tâm, hướng trục, và chuyển động quay."
+    },
+    {
+     "id": "sen:84145930:1",
+     "trich": "8414.59.30 8414.59.50\nMÁY THỔI KHÍ\nMáy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp (ví dụ, một máy thổi khí thổi 0,5m3/s ở nhiệt độ phòng). Quạt ly tâm được lắp ống dẫn bao gồm một hộp kín, một ngăn hoặc hộp chứa với một đường khí vào và một đường khí ra, và bên trong là một quạt có các cánh quay trong không khí. Phần lớn các máy thổi khí đều chạy bằng mô tơ điện, nhưng một số chạy bằng mô tơ thủy lực hoặc khí nén.\n(Nguồn: Ma-lai-xi-a)"
     }
    ]
   ]
@@ -40238,10 +40240,10 @@
    }
   ],
   "cauHoi": [
-   "Bình xăng con này lắp cho động cơ của máy, xe nào: máy bơm nước, máy phát điện, máy cắt cỏ, xe máy, ô tô, hay máy xúc, máy khoan đất?"
+   "Bình xăng con này lắp cho động cơ của máy, xe nào: máy bơm nước, máy phát điện, máy cắt cỏ, máy khoan đất cầm tay, xe máy, ô tô, hay máy xúc, máy ủi?"
   ],
   "thieu": [
-   "máy, xe lắp động cơ (động cơ khác như máy bơm, máy phát: 8409.91.71; xe máy: 8409.91.31; ô tô: 8409.91.41; máy nhóm 84.29, 84.30: 8409.91.11)"
+   "máy, xe lắp động cơ (máy bơm, máy phát điện, máy cắt cỏ, máy khoan đất cầm tay: 8409.91.71; xe máy: 8409.91.31; ô tô: 8409.91.41; máy xúc, máy ủi nhóm 84.29, 84.30: 8409.91.11)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -40435,7 +40437,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đầu nối chữ V FD1016 này có ren bắt vào đầu cần xi lanh khí nén và chốt ngang, hay có viên bi cầu, bạc trượt bên trong; làm bằng thép hay nhôm?"
+   "Đầu nối chữ V FD1016 này có ren bắt vào đầu cần xi lanh khí nén và chốt ngang, hay có viên bi cầu, bạc trượt bên trong?"
   ],
   "thieu": [
    "cấu tạo (đầu nối riêng của xi lanh khí nén: 8412.90.90; ổ khớp cầu có bạc trượt: 8483.30.90)"
@@ -40484,7 +40486,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đầu chụp phun hồ này bằng thép, gốm hay cao su; lắp vào máy phun hồ đặt cố định hay súng phun cầm tay, chạy điện hay không?"
+   "Đầu chụp phun hồ này bằng thép, gốm hay cao su; nếu bằng thép thì lắp vào máy phun hồ đặt tại chỗ hay vào súng phun cầm tay (chạy điện hay chạy hơi)?"
   ],
   "thieu": [
    "chất liệu (gốm: 69.09; cao su lưu hoá: 4016.99.59) và máy lắp nó nếu bằng thép (máy phun khác: 8424.90.99; súng phun: 8424.90.23 hoặc 8424.90.29)"
@@ -40670,7 +40672,7 @@
   "vet": [],
   "cauHoi": [
    "Phần lọc dầu của lõi này bằng lưới thép, giấy hay vải, sợi; lõi có nắp, khung và đầu nối kim loại để lắp ngay vào bầu lọc không?",
-   "Lõi lắp vào bầu lọc của hệ thống thuỷ lực hay lọc dầu bôi trơn của động cơ?"
+   "Lõi này lắp vào bầu lọc của máy, hệ thống thuỷ lực, hay cũng dùng để lọc nhớt động cơ?"
   ],
   "thieu": [
    "chất liệu phần lọc và mức hoàn chỉnh (cụm lõi có khung, nắp: 84.21; tấm lọc rời bằng vải: 59.11, bằng giấy: 4823.20)",
@@ -40843,10 +40845,10 @@
    }
   ],
   "cauHoi": [
-   "Van xả cảm ứng này lắp trên đường ống cấp nước dẫn tới bồn tiểu hay là bộ phận gắn liền trong bồn; thân van bằng đồng, thép hay nhựa, đường kính trong bao nhiêu mm?"
+   "Van xả cảm ứng này là van rời nối vào ống cấp nước, hay là bộ phận gắn liền trong bồn tiểu; thân van bằng đồng, thép hay nhựa (nếu nhựa thì đường kính trong bao nhiêu mm)?"
   ],
   "thieu": [
-   "vị trí lắp và chất liệu thân van (van trên đường ống nước: 8481.80.63; loại khác bằng kim loại: 8481.80.99; loại khác bằng nhựa: theo đường kính, 8481.80.94 đến 8481.80.96)"
+   "vị trí lắp và chất liệu thân van (van rời trên đường ống nước: 8481.80.63; bộ phận trong bồn tiểu, bằng kim loại: 8481.80.99; bằng nhựa: theo đường kính, 8481.80.94 đến 8481.80.96)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -40894,10 +40896,10 @@
    }
   ],
   "cauHoi": [
-   "Van cảm ứng âm tường này có hai đầu ren nối thẳng vào ống cấp nước trong tường không; thân van bằng thép, đồng hay nhựa và đường kính trong bao nhiêu mm?"
+   "Van cảm ứng âm tường này là van rời nối vào ống cấp nước trong tường, hay là bộ phận của bồn tiểu; thân van bằng đồng, thép hay nhựa (nếu nhựa thì đường kính trong bao nhiêu mm)?"
   ],
   "thieu": [
-   "cách nối và chất liệu thân van (van trên đường ống nước: 8481.80.63; loại khác bằng kim loại: 8481.80.99; loại khác bằng nhựa: theo đường kính, 8481.80.94 đến 8481.80.96)"
+   "vị trí lắp và chất liệu thân van (van rời trên đường ống nước: 8481.80.63; bộ phận trong bồn tiểu, bằng kim loại: 8481.80.99; bằng nhựa: theo đường kính, 8481.80.94 đến 8481.80.96)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41190,10 +41192,10 @@
    }
   ],
   "cauHoi": [
-   "Máy này đẩy khí bằng cánh quạt ly tâm quay trong vỏ ốc, hay nén khí bằng rô-to, trục vít, cánh gạt; nhãn máy ghi áp suất đầu ra và công suất bao nhiêu?"
+   "Máy này là quạt ly tâm trong vỏ ốc, loại con sò (vòng khí), hay loại rô-to hai, ba thuỳ, trục vít, cánh gạt; nhãn máy ghi máy thổi khí hay máy nén khí, công suất bao nhiêu kW?"
   ],
   "thieu": [
-   "nguyên lý và áp suất (quạt ly tâm lắp ống dẫn, áp suất thấp: 8414.59.30, công suất trên 125 kW là 8414.59.50; máy nén kiểu khác: 8414.80.49)"
+   "kiểu đẩy khí và công suất (quạt ly tâm lắp ống dẫn, áp suất thấp: 8414.59.30, trên 125 kW là 8414.59.50; rô-to, trục vít, cánh gạt: 8414.80.49; loại con sò: chú giải không gọi tên, chuyên viên xét giữa 8414.59.30 và 8414.80.49 theo chữ trên nhãn)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41240,10 +41242,10 @@
    }
   ],
   "cauHoi": [
-   "Bên trong máy roots blower này là hai rô-to hình thuỳ quay ăn khớp để đẩy khí, hay là cánh quạt ly tâm trong vỏ có đường khí vào và ra; nhãn máy ghi áp suất đầu ra bao nhiêu?"
+   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí hay máy bơm không khí; áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
   ],
   "thieu": [
-   "cấu tạo phần đẩy khí (rô-to hình thuỳ, bơm hoặc nén khí: 8414.80, máy nén là 8414.80.49, bơm không khí là 8414.80.50; quạt ly tâm lắp ống dẫn áp suất thấp: 8414.59.30)"
+   "chức năng ghi trên nhãn (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41255,14 +41257,6 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:841480",
-     "trich": "- Loại khác:"
-    },
-    {
-     "id": "bieu:841459",
-     "trich": "- - Loại khác:"
-    },
-    {
      "id": "bieu:84148049",
      "trich": "- - - Loại khác"
     },
@@ -41271,16 +41265,16 @@
      "trich": "- - Máy bơm không khí"
     },
     {
-     "id": "bieu:84145930",
-     "trich": "- - - - Máy thổi khí (SEN)"
+     "id": "nhom:8414:ct:3",
+     "trich": "Nhìn chung, bơm không khí, bơm chân không và máy nén hoạt động theo cùng nguyên lý và cơ bản có cấu tạo tương tự như bơm chất lỏng đã được nêu trong nhóm trước (bơm piston, bơm quay, bơm ly tâm hoặc bơm phun)."
+    },
+    {
+     "id": "nhom:8414:ct:7",
+     "trich": "Có nhiều dạng máy nén, như là các máy nén dùng piston đảo chiều, ly tâm, hướng trục, và chuyển động quay."
     },
     {
      "id": "sen:84145930:1",
-     "trich": "Máy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp"
-    },
-    {
-     "id": "nhom:8414:ct:14",
-     "trich": "Quạt gió của dạng thứ nhất có thể vận hành như một máy chiết xuất không khí hoặc thổi khí (như các loại máy thổi công nghiệp dùng trong các hầm gió). Các loại này gồm cánh quạt hoặc bộ cánh quạt, chúng quay trong hộp hoặc ống dẫn bao quanh, và vận hành theo nguyên lý của máy nén quay tròn hoặc ly tâm."
+     "trich": "8414.59.30 8414.59.50\nMÁY THỔI KHÍ\nMáy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp (ví dụ, một máy thổi khí thổi 0,5m3/s ở nhiệt độ phòng). Quạt ly tâm được lắp ống dẫn bao gồm một hộp kín, một ngăn hoặc hộp chứa với một đường khí vào và một đường khí ra, và bên trong là một quạt có các cánh quay trong không khí. Phần lớn các máy thổi khí đều chạy bằng mô tơ điện, nhưng một số chạy bằng mô tơ thủy lực hoặc khí nén.\n(Nguồn: Ma-lai-xi-a)"
     }
    ]
   ]
@@ -41305,10 +41299,10 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Phanh thuỷ lực này lắp cho gì: tời điện, palăng, cần cẩu, ô tô hay xe máy; là cả cụm phanh hay chỉ má phanh, xi lanh, gioăng?"
+   "Phanh thuỷ lực này lắp cho gì: tời điện, palăng, cần cẩu, ô tô, xe máy hay xe đạp?"
   ],
   "thieu": [
-   "máy, xe lắp phanh (tời, palăng chạy điện: 8431.10.13; cần cẩu: 8431.49.10; ô tô: 8708.30; xe máy: 8714.10.60)"
+   "máy, xe lắp phanh (tời, palăng chạy điện: 8431.10.13; cần cẩu: 8431.49.10; ô tô: 8708.30; xe máy: 8714.10.60; xe đạp: 8714.94)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41334,6 +41328,10 @@
     {
      "id": "bieu:87141060",
      "trich": "- - Phanh và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:871494",
+     "trich": "- - Phanh, kể cả moay ơ kèm phanh (coaster braking hub) và phanh moay ơ, và các bộ phận của chúng:"
     }
    ]
   ]
@@ -41454,7 +41452,7 @@
    }
   ],
   "cauHoi": [
-   "Con lăn đỡ xích này lắp ở đâu: dưới bộ bánh xích của máy xúc, máy ủi, máy khoan, cần trục bánh xích, hay trên băng tải xích?"
+   "Con lăn đỡ xích này lắp cho máy nào: máy xúc, máy ủi; máy khoan; cần trục bánh xích; hay băng tải xích?"
   ],
   "thieu": [
    "máy lắp con lăn (máy xúc, máy ủi: 8431.49.90; cần trục: 8431.49.10; máy khoan: 8431.43.00; băng tải: 8431.39)"
@@ -41807,7 +41805,7 @@
    "Gia mốc này là đoạn nối có ren giữa đầu máy và cần khoan, hay là đầu nối ống thông thường; máy là máy khoan khảo sát, khoan giếng hay búa khoan cầm tay?"
   ],
   "thieu": [
-   "máy lắp (máy khoan, máy đào sâu 8430.41, 8430.49: 8431.43.00; búa khoan cầm tay: 8467.92.00 hoặc 8467.99.90) và có phải phụ kiện nối ống dùng chung không (73.07)"
+   "máy lắp (máy khoan, máy đào sâu của phân nhóm 8430.41, 8430.49: 8431.43.00; búa khoan cầm tay: 8467.92.00 hoặc 8467.99.90) và có phải phụ kiện nối ống dùng chung không (73.07)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41864,7 +41862,7 @@
    "Đầu đực gia mốc này là nửa có ren ngoài của khớp nối cần khoan, hay là đầu nối ống nước, ống khí; dùng cho máy khoan khảo sát, khoan giếng hay búa khoan cầm tay?"
   ],
   "thieu": [
-   "máy lắp (máy khoan, máy đào sâu 8430.41, 8430.49: 8431.43.00; búa khoan cầm tay: 8467.92.00 hoặc 8467.99.90) và có phải phụ kiện nối ống dùng chung không (73.07)"
+   "máy lắp (máy khoan, máy đào sâu của phân nhóm 8430.41, 8430.49: 8431.43.00; búa khoan cầm tay: 8467.92.00 hoặc 8467.99.90) và có phải phụ kiện nối ống dùng chung không (73.07)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -42024,7 +42022,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tạ SPT này đi theo máy khoan để đóng cần khoan, hay nằm trong bộ dụng cụ thí nghiệm xuyên tiêu chuẩn bán riêng; là khối thép đơn giản hay có cơ cấu nhả tự động, nặng bao nhiêu kg?"
+   "Tạ SPT này là khối thép rời, hay cả bộ có cơ cấu nhả tự động; bán kèm máy khoan hay bán riêng để thí nghiệm nền đất?"
   ],
   "thieu": [
    "đi theo máy nào và cấu tạo (bộ phận của máy khoan: 8431.43.00; thiết bị thử tính chất cơ học của đất: 90.24; khối thép rời: 7326.90.99)"
@@ -42168,7 +42166,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Tổ ong 5 lỗ này là đế van, vỉ đỡ bằng thép nằm trong bơm bùn, hay tấm đệm cao su có 5 lỗ; bơm là bơm piston hay bơm ly tâm?"
+   "Tổ ong 5 lỗ này lắp trong máy nào; là đế van, vỉ đỡ bằng thép hay tấm đệm cao su; nếu lắp trong bơm thì là bơm piston hay bơm ly tâm?"
   ],
   "thieu": [
    "chất liệu và kiểu bơm (kim loại, của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; cao su lưu hoá: 40.16)"
@@ -42211,6 +42209,10 @@
     "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
    },
    {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
     "nhom": "8483",
     "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
    },
@@ -42221,10 +42223,10 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Vấu 3 cạnh này làm việc ở đâu trong bơm bùn: giữ, dẫn hướng van, hay khớp nối giữa trục bơm và trục động cơ; làm bằng thép hay cao su?"
+   "Vấu 3 cạnh này lắp trong máy nào (bơm bùn, máy khoan hay máy khác) và làm gì: giữ, dẫn hướng van, hay nối trục bơm với trục động cơ; làm bằng thép hay cao su?"
   ],
   "thieu": [
-   "vị trí và chất liệu (chi tiết riêng của bơm: 8413.91.90; khớp nối trục: 8483.60.00; vấu cao su lưu hoá: 4016.99.59)"
+   "máy lắp, vị trí và chất liệu (chi tiết riêng của bơm: 8413.91.90; của máy khoan: 8431.43.00; khớp nối trục: 8483.60.00; vấu cao su lưu hoá: 4016.99.59)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -42238,6 +42240,10 @@
     {
      "id": "bieu:84139190",
      "trich": "- - - Của bơm khác"
+    },
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
     },
     {
      "id": "bieu:848360",
@@ -42261,25 +42267,23 @@
  {
   "id": "t84:1493",
   "ten": "Nắp bơm bùn vuông",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "8413",
+    "nhom": "8413",
     "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
    },
    {
-    "bac": 6,
-    "chon": "841391",
-    "trich": "- - Của bơm:"
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
    }
   ],
+  "vet": [],
   "cauHoi": [
    "Nắp vuông này đậy khoang van, khoang piston của bơm piston, hay là nắp buồng cánh của bơm ly tâm; là nắp kim loại hay tấm cao su?"
   ],
   "thieu": [
-   "kiểu bơm (bơm piston: 8413.91.90; bơm ly tâm: 8413.91.40); tấm cao su lưu hoá thì sang 40.16"
+   "kiểu bơm và chất liệu (nắp kim loại của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; tấm cao su lưu hoá: 40.16)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -42297,6 +42301,10 @@
     {
      "id": "bieu:84139140",
      "trich": "- - - Của bơm ly tâm khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
     }
    ]
   ]
@@ -42311,18 +42319,13 @@
     "bac": 4,
     "chon": "8413",
     "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
-   },
-   {
-    "bac": 6,
-    "chon": "841391",
-    "trich": "- - Của bơm:"
    }
   ],
   "cauHoi": [
    "Vỏ này của bơm bùn piston hay bơm bùn ly tâm; chỉ là vỏ rỗng hay đã lắp trục, piston, cánh bơm bên trong?"
   ],
   "thieu": [
-   "kiểu bơm và mức lắp ráp (vỏ rời của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40); đã đủ ruột thì là bơm hoàn chỉnh của 84.13"
+   "kiểu bơm và mức lắp ráp (vỏ rời của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; đã đủ ruột, bơm piston hoàn chỉnh: 8413.50, bơm ly tâm hoàn chỉnh: 8413.70)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -42340,6 +42343,14 @@
     {
      "id": "bieu:84139140",
      "trich": "- - - Của bơm ly tâm khác"
+    },
+    {
+     "id": "bieu:841350",
+     "trich": "- Bơm hoạt động kiểu piston chuyển động tịnh tiến khác:"
+    },
+    {
+     "id": "bieu:841370",
+     "trich": "- Bơm ly tâm khác:"
     }
    ]
   ]
@@ -42662,7 +42673,7 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Màng van này bằng cao su (có thể có lớp vải ở giữa) hay bằng nhựa Teflon; chỉ là miếng màng rời hay bộ màng đã gắn lò xo, đĩa kim loại; cổng van bao nhiêu inch?"
+   "Màng van này bằng cao su (có thể có lớp vải ở giữa) hay bằng nhựa Teflon; là miếng màng rời hay đã gắn lò xo, đĩa kim loại (nếu đã gắn thì cổng van bao nhiêu inch)?"
   ],
   "thieu": [
    "chất liệu và mức lắp ráp (cao su lưu hoá: 4016.99.59; bộ phận khác của van: cổng từ 25 mm trở xuống 8481.90.29, lớn hơn 8481.90.90; miếng nhựa dùng chung: 3926.90.59)"
@@ -42852,7 +42863,7 @@
    }
   ],
   "cauHoi": [
-   "Nhãn dàn nóng VRF 8HP này ghi công suất làm mát bao nhiêu kW; nhập riêng dàn nóng hay cùng lô với các dàn lạnh, và mỗi dàn lạnh có lưu lượng gió bao nhiêu m3/phút?"
+   "Dàn nóng này nhập riêng hay nhập cùng lô với các dàn lạnh; trên nhãn dàn nóng ghi công suất làm mát bao nhiêu kW?"
   ],
   "thieu": [
    "công suất làm mát và lưu lượng gió của mỗi dàn lạnh (dàn nóng nhập riêng, trên 21,10 kW đến 26,38 kW: 8415.90.29, gió mỗi dàn trên 67,96 m3/phút là 8415.90.25; trên 26,38 kW: 8415.90.35 hoặc 8415.90.39); nhập cùng dàn lạnh thành hệ thống hoàn chỉnh: 8415.81 hoặc 8415.82"
@@ -42914,7 +42925,7 @@
    }
   ],
   "cauHoi": [
-   "Dàn nóng VRF 8HP đã qua sử dụng này có công suất làm mát ghi trên nhãn là bao nhiêu kW; nhập một mình hay kèm dàn lạnh, mỗi dàn lạnh thổi bao nhiêu m3/phút?"
+   "Dàn nóng đã qua sử dụng này nhập một mình hay kèm dàn lạnh; trên nhãn ghi công suất làm mát bao nhiêu kW?"
   ],
   "thieu": [
    "công suất làm mát và lưu lượng gió của mỗi dàn lạnh (dàn nóng nhập riêng, trên 21,10 kW đến 26,38 kW: 8415.90.29, gió mỗi dàn trên 67,96 m3/phút là 8415.90.25; trên 26,38 kW: 8415.90.35 hoặc 8415.90.39); nhập cùng dàn lạnh thành hệ thống hoàn chỉnh: 8415.81 hoặc 8415.82"
@@ -43021,7 +43032,7 @@
    }
   ],
   "cauHoi": [
-   "Van bi điện XQ2014-L21B này nối trên đường ống cấp nước của nhà, vườn, hay lắp bên trong một máy, thiết bị; hai đầu van là ren nối ống hay kiểu nối khác, thân van chịu áp suất bao nhiêu bar?"
+   "Van bi điện XQ2014-L21B này nối trên đường ống cấp nước của nhà, vườn, hay lắp bên trong một máy, thiết bị?"
   ],
   "thieu": [
    "chỗ lắp (van trên đường ống nước: 8481.80.63; van bi khác bằng nhựa, đường kính trong 1 cm đến 2,5 cm: 8481.80.71)"
@@ -43107,7 +43118,7 @@
    }
   ],
   "cauHoi": [
-   "Van bi inox DN25 này nối trên đường ống dẫn nước, trên đường ống khí, hơi, dầu, hoá chất, hay nằm trong mạch dầu thuỷ lực, khí nén của máy; trên thân van đúc hoặc in chữ gì (WOG, PN, áp suất bao nhiêu)?"
+   "Van bi inox DN25 này nối trên đường ống dẫn nước, trên đường ống khí, hơi, dầu, hoá chất, hay nằm trong mạch dầu thuỷ lực, khí nén của máy?"
   ],
   "thieu": [
    "loại đường ống van lắp vào (van đường ống nước: 8481.80.63; van bi khác không bằng nhựa: 8481.80.72; van dùng trong truyền động dầu thuỷ lực, khí nén: 8481.20)"
@@ -43163,7 +43174,7 @@
    }
   ],
   "cauHoi": [
-   "Van bi 3 chiều bằng inox này chia, trộn dòng trên đường ống dẫn nước hay trên đường ống khí, hơi, dầu, hoá chất, hay nằm trong mạch dầu thuỷ lực, khí nén của máy; trên thân van đúc hoặc in chữ gì (WOG, PN, áp suất bao nhiêu)?"
+   "Van bi 3 chiều này lắp trên đường ống dẫn nước, trên đường ống khí, hơi, dầu, hoá chất, hay nằm trong mạch dầu thuỷ lực, khí nén của máy?"
   ],
   "thieu": [
    "loại đường ống van lắp vào (van đường ống nước: 8481.80.63; van nhiều cửa khác không bằng nhựa: 8481.80.79; van dùng trong truyền động dầu thuỷ lực, khí nén: 8481.20)"
