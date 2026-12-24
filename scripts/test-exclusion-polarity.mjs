@@ -178,6 +178,14 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
   ]) check(`khách đã chọn dòng, im lặng khi ${ten}`, traiLuaChon(ma, lc) === null, JSON.stringify([lc, traiLuaChon(ma, lc)]));
   // Lời tả hàng nay đã nói ngược mọi dòng còn lại (khách đổi tên hàng, lựa chọn là của lần trước): không đổi mã; tả không ngược thì vẫn đổi.
   for (const [loi, sang] of [['Quặng sắt đã nung kết dạng viên', null], ['Quặng sắt dạng viên', '260111']]) check(`khách đã chọn dòng, nay tả "${loi}": → ${sang}`, traiLuaChon('26011290', doc([f(NUNG, 'Chưa nung kết')]), loi)?.sang === sang);
+  // Dòng đối ứng đọc từ chính lựa chọn; lời tả gọi tên lựa chọn khác của câu đó thì không đổi mã nữa. Gọi cả hai tên thì tên dài hơn mới tính.
+  check('khách đã chọn dòng: có dòng đối ứng', traiLuaChon('74102200', doc([f('phanNhom6:7410', 'Chưa được bồi')]))?.doiUng === '74101200' && traiLuaChon('26011290', doc([f(NUNG, 'Chưa nung kết')]), 'đã nung kết')?.doiUng === null);
+  const chonCua = (id, re) => doc([f(`phanNhom6:${id}`, cauChonCon(id).options.find((o) => re.test(o)))]);
+  for (const [id, re, ma, loi, doi] of [['4011', /ô tô con/, '40114000', 'Lốp cao su mới dùng cho xe mô tô', false], ['4011', /ô tô con/, '40114000', 'Lốp cao su mới cỡ 205/55R16', true], ['8450', /^Bộ phận/, '84501110', 'Máy giặt sấy cửa trước 9 kg', false],
+    ['8450', /^Bộ phận/, '84501110', 'Bộ phận máy giặt', true], ['85021', /^Công suất trên 75/, '85021390', 'Máy phát điện công suất trên 75 kVA', true], ['20091', /^Đông lạnh/, '20091200', 'Nước cam không đông lạnh', false], ['20091', /^Không đông lạnh/, '20091100', 'Nước cam không đông lạnh', true],
+    ['9613', /không thể nạp/, '96132010', 'Hộp quẹt và các bật lửa khác', true], ['9613', /không thể nạp/, '96138010', 'Bật lửa khác', false]]) {
+    const lc = chonCua(id, re); const k = traiLuaChon(ma, lc, loi); check(`khách đã chọn "${lc[0]?.dap.slice(0, 30)}", nay tả "${loi}": ${doi ? 'vẫn đổi' : 'không đổi'} ${ma}`, k !== null && Boolean(k.sang || k.doiUng) === doi, JSON.stringify([k, traiLuaChon(ma, lc)]));
+  }
   check('khách đã chọn dòng, lời tả chỉ ngược một trong các dòng còn lại: vẫn đổi', traiLuaChon('84212211', doc([f('phanNhom6:84212', 'Để lọc hoặc tinh chế nước')]), 'Bình lọc quay tay, không dùng điện')?.sang === '842121');
   // Mọi dòng 8 số lần lượt là đáp án đúng, khách đáp thật cả các câu "có phải … không" của phân nhóm theo mọi tên trên đường đi: không mã đúng nào bị báo,
   // không mã nào bị đổi, mã sai chỉ bị báo khi nằm dưới dòng khách đã đáp "Không".
@@ -207,11 +215,13 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
     }
     for (const [o, lc] of chon) {
       const cur = lc[0]?.la[0]; if (!cur || !traiLuaChon(P, lc)) continue;
-      const g = giuPhanNhomLuotTruoc({ lichSuLuot: [luot], curHs: cur, productText: o, boSungList: [o] }); if (g) { dem.lat += 1; if (!traiLuaChon(g.prevHs6, lc)) dem.lot += 1; }
+      const g = giuPhanNhomLuotTruoc({ lichSuLuot: [luot], curHs: cur.slice(0, 6), productText: o, boSungList: [o] }); if (g) { dem.lat += 1; if (!traiLuaChon(g.prevHs6, lc)) dem.lot += 1; }
     }
   }
   check(`khách đã chọn dòng, quét ${nhom.length} nhóm: ${JSON.stringify(dem)}`, dem.luot > 4000 && dem.lat > 100 && !dem.trung && !dem.lech && !dem.ngoai && !dem.lot);
-  const t0 = Date.now(); for (const w of ['chưa nung kết ', ' ạ', '...', ' ']) doc([f(NUNG, `${w.repeat(40000)}x`)], [`${w.repeat(40000)}x`, HOI]); check('khách đã chọn dòng: bốn kiểu 40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000);
+  const t0 = Date.now(); for (const w of ['chưa nung kết ', ' ạ', '...', ' ']) { doc([f(NUNG, `${w.repeat(40000)}x`)], [`${w.repeat(40000)}x`, HOI]); traiLuaChon('40114000', chonCua('4011', /ô tô con/), w.repeat(40000)); }
+  const { productHead } = require('../lib/so-tay-gates'); productHead('loại khác (không thuộc '.repeat(40000)); check('danh từ đầu của tên hàng: bỏ phần trong ngoặc, ngoặc không đóng thì giữ', [productHead('Van (mới) bi'), productHead('Van bi (mới')].map((x) => x.join(' ')).join('|') === 'van bi|van bi mới');
+  check('khách đã chọn dòng: các kiểu 40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000);
 }
 for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ', 'nung kết: không ', 'a: ', 'nung kết? ']) {
   const t0 = Date.now(); dongNguocLoiKhach('26011290', w.repeat(40000)); dongNguocLoiKhach('84212122', w.repeat(40000));

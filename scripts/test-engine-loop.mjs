@@ -446,9 +446,10 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   // Khách bấm chọn "Chưa nung kết" ở câu máy hỏi, AI đọc nhầm: mã cuối phải theo lựa chọn của khách. Về phân nhóm 6 số rồi máy tự chốt dòng nếu tên hàng nói rõ
   // (hematite), không thì hỏi tiếp; không chép dòng "Loại khác" AI đã chọn ở nhánh kia sang. Không còn gì để hỏi thì giữ mã và báo người.
   const coHoiCu = process.env.HS_HOI_THEO_SO_TAY; process.env.HS_HOI_THEO_SO_TAY = 'on';
-  const QS = 'Quặng sắt'; const HEMA = 'Hematite và tinh quặng hematite'; const PVC = 'Tấm nhựa PVC ốp tường'; const PIN = 'Cell pin lithium-ion 18650';
+  const QS = 'Quặng sắt'; const HEMA = 'Hematite và tinh quặng hematite'; const PVC = 'Tấm nhựa PVC ốp tường'; const DONG = 'Lá đồng hợp kim dày 0,1 mm'; const PIN = 'Cell pin lithium-ion 18650';
   const f = (key, valueVi, labelVi) => ({ key, valueVi, ...(labelVi ? { labelVi } : {}) });
   const chonNung = f('phanNhom6:26011', 'Chưa nung kết', 'Hàng thuộc loại nào? Chưa nung kết; Đã nung kết.'); const khongHema = f('laDong:26011110', 'Không');
+  const O_TO_CON = require('../lib/so-tay-cau-hoi').cauChonCon('4011').options.find((o) => /ô tô con/.test(o));
   const hoi1 = { status: 'NEED_FACTS', hs: '260112', questions: [{ khoa: 'phan_nhom_26011', factKey: 'phanNhom6:26011', options: ['Chưa nung kết', 'Đã nung kết', 'Chưa rõ'] }] };
   const hoi2 = { status: 'NEED_FACTS', hs: '260111', questions: [{ khoa: 'la_26011110', factKey: 'laDong:26011110', options: ['Có', 'Không', 'Chưa rõ'] }] };
   const goi = async (hoSo, lichSuLuot, ma = '26011290', them = {}) => {
@@ -462,13 +463,18 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
     ['"| Bổ sung: …"', { tenHang: `${QS} | Bổ sung: Chưa nung kết` }, [hoi1], '26011290', '260111', true, true],
     ['tên hàng nói rõ dòng', { tenHang: `${QS} hematite | Bổ sung: Chưa nung kết` }, [hoi1], '26011290', '26011110', false, null],
     ['"| Bổ sung: …", rồi trả lời câu chọn dòng', { tenHang: `${QS} | Bổ sung: Chưa nung kết | Bổ sung: Không` }, [hoi1, hoi2], '26011290', '26011190', false, null], // máy tự chốt từ lời đáp, như main
-    ['facts[], câu dòng duy nhất đã đáp: giữ mã, báo người', { tenHang: QS, facts: [chonNung, khongHema] }, null, '26011290', '26011290', false, true],
+    ['facts[], câu dòng duy nhất đã đáp: sang dòng đối ứng', { tenHang: QS, facts: [chonNung, khongHema] }, null, '26011290', '26011190', false, true],
+    ['dòng đối ứng lại là dòng khách đã đáp "Không": giữ mã, báo người', { tenHang: QS, facts: [chonNung, khongHema] }, null, '26011210', '26011210', false, true],
+    ['phân nhóm chỉ còn dòng hỏi không ra câu: sang dòng đối ứng', { tenHang: DONG, facts: [f('phanNhom6:7410', 'Chưa được bồi')] }, null, '74102200', '74101200', false, true],
+    ['như trên, khách gõ chữ, không bị bước giữ phân nhóm lật lại', { tenHang: `${DONG} | Bổ sung: Chưa được bồi` }, [{ status: 'NEED_FACTS', hs: '741022', questions: [{ khoa: 'phan_nhom_7410', factKey: 'phanNhom6:7410', options: ['Chưa được bồi', 'Đã được bồi', 'Chưa rõ'] }] }], '74102200', '74101200', false, true],
+    ['tên hàng nay gọi tên lựa chọn khác: giữ mã, báo người', { tenHang: 'Lốp cao su mới dùng cho xe mô tô 90/90-17', facts: [f('phanNhom6:4011', O_TO_CON)] }, null, '40114000', '40114000', false, true],
     ['còn đúng một mã, AI còn hỏi lại điều đã chọn', { tenHang: QS, facts: [f('phanNhom6:2601', 'Pirit sắt đã nung')] }, null, '26011290', '26012000', false, true, { decision: 'HOI', questions: [{ question: 'Có phải pirit sắt đã nung kết không?', fact: 'pirit' }] }],
     ['còn nhiều phân nhóm: giữ mã, báo người', { tenHang: QS, facts: [f('phanNhom6:2601', 'Quặng sắt và tinh quặng sắt, trừ pirit sắt đã nung')] }, null, '26012000', '26012000', false, true],
     ['mã duy nhất còn lại lại là dòng khách đã đáp "Không": giữ mã, báo người', { tenHang: QS, facts: [f('chonDong8:260111', HEMA), khongHema] }, null, '26011190', '26011190', false, true],
     ['tên hàng nay đã đổi, lựa chọn cũ: giữ mã, báo người', { tenHang: 'Quặng sắt đã nung kết dạng viên', facts: [chonNung] }, null, '26011290', '26011290', false, true],
     ['tên hàng nói ngược lựa chọn: giữ mã, báo người', { tenHang: 'Quặng sắt đã nung kết dạng viên | Bổ sung: Chưa nung kết' }, [hoi1], '26011290', '26011290', false, true],
     ['thông số nói ngược lựa chọn: giữ mã, báo người', { tenHang: QS, facts: [chonNung, f('nungKet', 'có', 'Nung kết')] }, null, '26011290', '26011290', false, true],
+    ['khách kể bằng lời, AI đã ra mã 8 số: không kéo về phân nhóm lượt trước còn đang hỏi (#2957)', { tenHang: 'Chạc chia 3 hơi khí nén bằng thép | Bổ sung: thép không đúc, gia công cơ khí' }, [{ status: 'NEED_FACTS', hs: '730719', questions: [] }], '73079910', '73079910', false, false],
     ['AI đã theo đúng khách', { tenHang: `${QS} | Bổ sung: Chưa nung kết` }, [hoi1], '26011190', '26011190', false, false],
     // Câu "có phải … không" chỉ nêu tên dòng: "Có" không nói được là nhánh nào; "Không" chỉ để báo người, không lùi về 6 số rồi hỏi lại đúng câu đó.
     ['tấm ốp tường, không phải tấm trải sàn, có dạng tấm rời', { tenHang: PVC, facts: [f('la_3918101', 'Không'), f('laDong:39181011', 'Có')] }, null, '39181090', '39181090', false, false],
@@ -477,12 +483,12 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
     ['đáp "Không" cho nút 7 số chứa dòng AI chọn', { tenHang: PVC, facts: [f('la_3918101', 'Không')] }, null, '39181011', '39181011', false, true],
   ]) {
     const kq = await goi(hoSo, lichSu, ma, them); const hoi = kq.nextAction?.questions || []; const lyDo = JSON.stringify(kq.review?.reasons || []);
-    check(`khách đã chọn dòng (${ten}): → ${dung}`, kq.results[0]?.hs === dung && calls.length === 2 && (kq.status === 'NEED_FACTS') === hoiTiep && hoi.some((q) => q.khoa === 'la_26011110') === hoiTiep && !hoi.some((q) => /nung kết/i.test(q.questionVi || ''))
+    check(`khách đã chọn dòng (${ten}): → ${dung}`, kq.results[0]?.hs === dung && (dung === ma || !bao || kq.results[0].reason.includes(dung)) && calls.length === 2 && (kq.status === 'NEED_FACTS') === hoiTiep && hoi.some((q) => q.khoa === 'la_26011110') === hoiTiep && !hoi.some((q) => /nung kết/i.test(q.questionVi || ''))
       && (bao === null || (/Khách (?:đã chọn|đáp)/.test(lyDo) === bao && (kq.results[0].confidence <= 60) === bao && (!bao || kq.review.needed === true))), JSON.stringify([kq.status, calls.length, kq.results.map((x) => [x.hs, x.confidence, x.reason]), hoi, kq.review]));
   }
-  // Tắt câu hỏi theo sổ tay thì không có câu nào để hỏi dòng: không lùi về 6 số rồi bỏ khách ở đó.
-  delete process.env.HS_HOI_THEO_SO_TAY; const tat = await goi({ tenHang: QS, facts: [chonNung] }); process.env.HS_HOI_THEO_SO_TAY = 'on';
-  check('khách đã chọn dòng, không có câu nào để hỏi tiếp: giữ mã, báo người', tat.status !== 'NEED_FACTS' && tat.results[0]?.hs === '26011290' && tat.results[0].reason === R2_QUANG.reason && tat.results[0].confidence <= 60 && tat.review?.needed === true, JSON.stringify([tat.status, tat.results.map((x) => [x.hs, x.confidence]), tat.review]));
+  // Tắt câu hỏi theo sổ tay thì không có câu nào để hỏi dòng: không lùi về 6 số rồi bỏ khách ở đó, mà sang dòng đối ứng. Không có dòng đối ứng thì giữ mã, báo người.
+  delete process.env.HS_HOI_THEO_SO_TAY; const tat = await goi({ tenHang: QS, facts: [chonNung] }); const tat2 = await goi({ tenHang: 'Hàng giặt', facts: [f('phanNhom6:8450', 'Bộ phận')] }, null, '84502000'); process.env.HS_HOI_THEO_SO_TAY = 'on';
+  for (const [k, ma] of [[tat, '26011190'], [tat2, '84502000']]) check(`khách đã chọn dòng, không có câu nào để hỏi tiếp: → ${ma}, báo người`, k.status !== 'NEED_FACTS' && k.results[0]?.hs === ma && k.results[0].confidence <= 60 && k.review?.needed === true, JSON.stringify([k.status, k.results.map((x) => [x.hs, x.confidence]), k.review]));
   // Kể tự do sau khi chọn: kết quả y như máy không biết có lựa chọn đó.
   const TU_DO = { tenHang: `${QS} | Bổ sung: Đã nung kết | Bổ sung: tôi nhầm, hàng chưa nung kết` }; const boKhoa = (l) => ({ ...l, questions: l.questions.map((q) => ({ ...q, factKey: null })) });
   const [coKhoa, khongKhoa] = [await goi(TU_DO, [hoi1, hoi2]), await goi(TU_DO, [hoi1, hoi2].map(boKhoa))].map((k) => JSON.stringify([k.status, k.results, k.nextAction, k.review]));
