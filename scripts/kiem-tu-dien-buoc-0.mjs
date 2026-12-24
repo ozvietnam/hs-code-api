@@ -32,7 +32,7 @@ const RE_NHOM_DU_LIEU_CAM = new RegExp(
   `(?:${['192', '168', ''].join('\\.')}|${['oz', 'export'].join('-')}|${['oz', 'gold'].join('-')})`,
   'i'
 );
-const TRUONG_CAM = ['maHs6So', 'maHs8So', 'thueSuat', 'chuGiaiLuat', 'trichNguyenVanLuat'];
+const TRUONG_CAM = ['maHs6So', 'maHs8So', 'thueSuat', 'chuGiaiLuat', 'trichNguyenVanLuat', 'cumLoaiTru'];
 const TEP_MIEN_NEN = [
   'co-khi-van-bom-84.jsonl',
   'det-may-da-giay-50-64.jsonl',
@@ -257,7 +257,7 @@ async function main() {
       }
 
       for (const cam of TRUONG_CAM) {
-        assert.ok(!(cam in obj), `${file}:${obj.id || idx + 1} cấm chứa trường bóc tách biểu thuế '${cam}'`);
+        assert.ok(!(cam in obj), `${file}:${obj.id || idx + 1} cấm chứa trường '${cam}' (bóc tách biểu thuế, hoặc danh sách cụm phải tránh)`);
       }
 
       const chuoiKiemHs = JSON.stringify({ ...obj, id: undefined });

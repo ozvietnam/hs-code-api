@@ -44,6 +44,20 @@ await test('1d. năm nhóm đọc đầu (cửa sổ chọn câu hỏi cho khác
   assert.ok(!td.thuTuDoc.slice(0, 5).includes('6404') && td.thuTuDoc.includes('6404'), `giày do từ điển đưa lên đứng sau: ${td.thuTuDoc.slice(0, 8)}`);
 });
 
+await test('1e. khách gõ đúng nguyên một cụm của từ điển: câu của từ điển là bản dịch lời khách, tính như lời khách', async () => {
+  for (const [ten, nhom] of [['carbon steel bolt', '7318'], ['RTD temperature sensor', '9025'], ['women gym pants', '6104'], ['nhôm sunfat', '2833'], ['dây đai inox', '7326']]) {
+    const kq = await lapCacTruongHop(ten, { soTraVe: 20 });
+    assert.ok(kq.thuTuDoc.slice(0, 5).includes(nhom), `${ten}: ${kq.thuTuDoc.slice(0, 8)}`);
+  }
+});
+
+await test('1f. cụm của từ điển nằm trong một mô tả dài: năm dòng đầu của bảng và của thứ tự đọc vẫn theo lời khách', async () => {
+  const kq = await lapCacTruongHop('Vải dệt thoi, mã hàng MC2217029, thành phần 100% RAYON, dạng cuộn, từ các sợi có màu khác nhau, định lượng 158 gsm', { soTraVe: 20 });
+  assert.ok(kq.vong.some((v) => v.cachDoc === 'NGUYEN_VAN' && /rayon/.test(v.cauTim)), 'lời khách được tìm đủ chữ');
+  assert.ok(kq.thuTuDoc.slice(0, 5).some((m) => /^5[1-6]/.test(m)) && kq.thuTuDoc.slice(0, 5).every((m) => /^5/.test(m)), `cửa sổ chỉ có nhóm vải: ${kq.thuTuDoc.slice(0, 8)}`);
+  assert.ok(/^5/.test(kq.truongHop[0].ma4), `đầu bảng là nhóm vải: ${kq.truongHop[0].ma4}`);
+});
+
 await test('2. cacCachDoc mô tả thông báo phân loại: bản chất sau dấu gạch và tên khác trong ngoặc là hai cách đọc riêng', () => {
   const ds = cacCachDoc('Sáp thực vật (chiết xuất từ dầu cọ) — este của các axit béo với glycerol, dạng rắn');
   const theo = Object.fromEntries(ds.map((x) => [x.ten, x.cauTim]));
