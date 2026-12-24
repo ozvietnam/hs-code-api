@@ -168,7 +168,7 @@
             "lib/tim-cgct.js"
           ],
           "co": [],
-          "ghiChu": "Mặc định: lib/notes-coverage.js (lib/chu-giai-goc.js) + lib/classify.js. Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-cgct.js tìm thêm ứng viên theo tên nhóm, chu-giai-heading.json, explanatory-notes.json và tax.json trước vòng 1 (cờ tắt thì không gọi). Sau cờ HS_GOI_CAY_BIEU (mặc định TẮT, #3229): gói vòng 2 của lib/engine-loop.js in cây biểu của nhóm đọc từ data/luat-goc/bieu.jsonl (dongBieuNhom), thay danh sách dòng 8 số lấy từ tax.json, và in trọn chú giải chi tiết của nhóm đọc từ data/luat-goc/nhom.jsonl (chuGiaiNhom, #3355)."
+          "ghiChu": "Mặc định: lib/notes-coverage.js (lib/chu-giai-goc.js) + lib/classify.js. Sau cờ HS_TIM_CGCT (mặc định TẮT, #1645): khi HS_TIM_TRUOC bật, lib/tim-cgct.js tìm thêm ứng viên theo tên nhóm, chu-giai-heading.json, explanatory-notes.json và tax.json trước vòng 1 (cờ tắt thì không gọi). Sau cờ HS_GOI_CAY_BIEU (mặc định TẮT, #3229): gói vòng 2 của lib/engine-loop.js in cây biểu của nhóm đọc từ data/luat-goc/bieu.jsonl (dongBieuNhom), thay danh sách dòng 8 số lấy từ tax.json, và in trọn chú giải chi tiết của nhóm đọc từ data/luat-goc/nhom.jsonl (chuGiaiNhom, #3355); sổ tay khi đó chỉ in phần ghi thêm."
         },
         "bangCanh": {
           "trangThai": "co",
