@@ -61,7 +61,7 @@ LUAT_GOC_TXT=<thư mục riêng> node scripts/kiem-luat-goc.mjs thong-bao
 - **2174/TB-TCHQ** để dưới đúng mã mà nó bãi đi (32082090).
 - **15 mô tả không phải chữ của thông báo** (đọc cạnh toàn văn 10 bản): đúng loại hàng nhưng người cào thêm chi tiết văn bản không in (3131/2019 thêm số CAS, dạng tinh thể, công dụng; 2888/2018 thêm "giảm đau, hạ sốt"; 1795/2018 thêm kích thước 1830 x 2440 mm dù kết luận chỉ ghi "Gương thủy tinh chưa có khung") hoặc viết lại (3055–3057/2018, 280–287/2025, 123/2025 đổi "bộ căng xích cam" thành "Bộ căng … động cơ diesel"). Toàn văn có sẵn để lấy lại.
 - **1097/TB-TCHQ 2020**: bản hiện hành đã sạch (819UV / Phenylbis…), toàn văn khớp.
-- **23 câu "thay thế Thông báo …"** trong toàn văn, 11 câu chưa có trong `data/tien-le-thay-the.json`. Tổng 25 thông báo bị thay, 16 có nút (`biThay`, `hieuLuc.den` = ngày thông báo mới). Thêm từ toàn văn: 814/2018, 1629/2020, 1900/2020, 3119/2018, 5523/2024 — kho cũ vẫn coi là còn hiệu lực.
+- **23 câu "thay thế Thông báo …"** trong toàn văn, cộng 3 câu chép tay (`THAY_THE_TAY` trong `scripts/luat-goc/thong-bao-doc.mjs`). Tổng 26 thông báo bị thay, 17 có nút (`biThay`, `hieuLuc.den` = ngày thông báo mới). Thêm từ toàn văn: 814/2018, 1629/2020, 1900/2020, 3119/2018, 5523/2024 — kho cũ vẫn coi là còn hiệu lực. Từ #3342 `lib/tien-le-thay-the.js` đọc danh sách này từ `thong-bao.jsonl`, không còn sổ riêng.
 
 ## Danh sách theo toàn văn (bảng ở tệp từng dòng)
 
