@@ -510,28 +510,59 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc ≤ 8 KB, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1.
+  // Móng v2 khâu 2 (M-87, ADR-0004): gói luật cho MỘT bậc, ghép từ phaiDoc (M-34) + goiPhanBiet + khâu 1. Bậc gốc (?goc=1) và
+  // bậc Chương (?chuong=<2 số>) đưa trọn theo kho luật (không trần cỡ); trần 8 KB chỉ áp lên phần tuỳ chọn của bậc 4 số trở xuống.
   // CHỈ GET, KÍN (không nằm trong allowlist lib/public-access.js), không gọi LLM, không đổi đường khách hiện có.
   if (resource === 'goi_bac') {
-    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?nut=<mã>&q=<mô tả>[&du=1] hoặc ?ungVien=3926,3304&q=<mô tả>[&du=1]' });
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed', hint: 'GET /api/goi-bac?goc=1 (mọi Chương và nguyên văn Quy tắc tổng quát) → ?chuong=38&du=1 (trọn chú giải Phần, Chương và mọi nhóm của Chương; thêm &huongDan=1 để kèm lớp hướng dẫn) → ?ungVien=3401,3808&q=<mô tả>&du=1 (tối đa 5 nhóm) → ?nut=<mã 4–8 số>&du=1' });
+    const saiDauVao = (cau) => res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: [cau] });
     const nutQ = String(req.query.nut || '').trim();
     const ungVien = String(req.query.ungVien || '').split(',').map((x) => x.trim()).filter(Boolean);
+    // goc là bộ chọn: giá trị lạ thì báo sai, không lặng lẽ bỏ qua rồi chạy bộ chọn khác gửi kèm.
+    const gocRaw = req.query.goc !== undefined ? String(req.query.goc).trim() : '';
+    if (gocRaw !== '' && !/^(1|on|true|0|off|false)$/i.test(gocRaw)) return saiDauVao('Tham số goc chỉ nhận 1/on/true hoặc 0/off/false.');
+    const gocQ = /^(1|on|true)$/i.test(gocRaw);
+    const chuongQ = String(req.query.chuong ?? '').trim();
     const qQ = String(req.query.q || '').slice(0, 300);
     const duRaw = req.query.du !== undefined ? String(req.query.du).trim() : '';
     let duQ;
     if (duRaw !== '') {
       if (/^(1|on|true)$/i.test(duRaw)) duQ = true;
       else if (/^(0|off|false)$/i.test(duRaw)) duQ = false;
-      else return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Tham số du chỉ nhận 1/on/true hoặc 0/off/false.'] });
+      else return saiDauVao('Tham số du chỉ nhận 1/on/true hoặc 0/off/false.');
     }
-    if (!nutQ && !ungVien.length) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['Cần ?nut=<mã HS 4–8 số hoặc nút :tdN> hoặc ?ungVien=<nhóm 4 số, cách nhau dấu phẩy>.'] });
+    // Lớp hướng dẫn (chú giải tổng quát) của bậc Chương: chỉ kèm khi gọi rõ ?huongDan=1. Tham số này chỉ được xét khi có ?chuong=;
+    // lời gọi khác (nut, ungVien, goc) không đọc nó, nên một giá trị lạ không làm đổi kết quả của lời gọi cũ.
+    const huongDanRaw = chuongQ && req.query.huongDan !== undefined ? String(req.query.huongDan).trim() : '';
+    let kemHuongDan = false;
+    if (huongDanRaw !== '') {
+      if (/^(1|on|true)$/i.test(huongDanRaw)) kemHuongDan = true;
+      else if (!/^(0|off|false)$/i.test(huongDanRaw)) return saiDauVao('Tham số huongDan chỉ nhận 1/on/true hoặc 0/off/false.');
+    }
+    if (!nutQ && !ungVien.length && !gocQ && !chuongQ) return saiDauVao('Cần ?goc=1, ?chuong=<chương 2 số>, ?ungVien=<nhóm 4 số, cách nhau dấu phẩy> hoặc ?nut=<mã HS 4–8 số hoặc nút bieu:…>.');
+    // Bậc gốc và bậc Chương không đi chung với bộ chọn khác (kể cả đi chung với nhau): gọi lẫn thì báo sai, không tự chọn hộ.
+    if ((gocQ || chuongQ) && (nutQ || ungVien.length || (gocQ && chuongQ))) return saiDauVao('Mỗi lần gọi chỉ dùng MỘT bộ chọn: goc, chuong, ungVien hoặc nut.');
+    // Thông điệp 503 của một lỗi bị ném không chép lời lỗi gốc (lời lỗi của hệ thống mang đường dẫn máy chủ, lời lỗi JSON mang chữ của
+    // tệp): chỉ ghép từ phần an toàn là một câu cố định, mã lỗi (e.code, không có thì e.name) và tên tệp trần của e.path nếu có.
+    const thongDiepLoiNem = (e) => {
+      const ma = [e && e.code, e && e.name].find((x) => typeof x === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(x)) || 'Error';
+      // Chỉ nêu tên khi phần cuối của e.path là tên một tệp dữ liệu (đuôi .json, .jsonl, .gz); tên thư mục thì bỏ.
+      const cuoi = e && typeof e.path === 'string' && e.path ? path.win32.basename(e.path) : '';
+      const tep = /^[\w.-]{1,80}\.(?:jsonl?|gz)$/i.test(cuoi) ? cuoi : '';
+      return `Không dựng được gói bậc: lỗi khi đọc kho luật hoặc khi dựng gói (mã lỗi ${ma}${tep ? `, tệp ${tep}` : ''}).`;
+    };
     try {
-      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}) });
+      const kq = require('../lib/tri-thuc/goi-bac').goiBac({ nut: nutQ || undefined, ungVien, ...(chuongQ ? { chuong: chuongQ } : {}), ...(gocQ ? { goc: true } : {}), q: qQ || undefined, ...(duQ !== undefined ? { du: duQ } : {}), ...(kemHuongDan ? { kemHuongDan: true } : {}) });
+      // Lỗi của kho (đọc không được, thiếu tệp, thiếu chữ) không phải lỗi đầu vào: trả 503 như mọi lỗi đọc khác. Câu lỗi kho do
+      // lib/tri-thuc/goi-bac.js tự soạn (tên tệp trần, id nút, số đếm), không mang lời lỗi gốc hay đường dẫn của máy chủ.
+      if (kq.loi && kq.loiKho) return res.status(503).json({ error: 'GOI_BAC_LOI', message: kq.loi.join(' ').slice(0, 200) });
       if (kq.loi) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: kq.loi });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(kq);
     } catch (e) {
-      return res.status(503).json({ error: 'GOI_BAC_LOI', message: String((e && e.message) || e).slice(0, 200) });
+      // Lời lỗi gốc không ra phản hồi, nên ghi vào nhật ký máy chủ (cùng khuôn dòng 'handler error' của server.js) để người vận hành còn dò được.
+      console.error(new Date().toISOString(), 'goi-bac error', e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e);
+      return res.status(503).json({ error: 'GOI_BAC_LOI', message: thongDiepLoiNem(e).slice(0, 200) });
     }
   }
 
