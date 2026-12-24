@@ -25,7 +25,7 @@ const { timNetTrongLoiVan } = require('../lib/ban-chat/net-trong-loi-van.js');
 const { veTheNguoiDoc, dungThe, TRANG_THAI_NET, CHU_CHUA_THAY } = require('../lib/ban-chat/the-ban-chat.js');
 
 // Trần số TÊN dữ kiện chưa xếp được về trục (đo 24/12/2026 trên main aefb4ed62). Chỉ được hạ, không được nâng.
-const TRAN_TEN_CHUA_XEP = 436;
+const TRAN_TEN_CHUA_XEP = 432;
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const DUOC_NAP = new Set(['node:fs', 'node:path', '../do-thi/doi-ma-nguon.js']);
 
