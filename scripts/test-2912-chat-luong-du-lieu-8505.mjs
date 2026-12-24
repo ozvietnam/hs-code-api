@@ -2,7 +2,7 @@
 import './test-isolate-data.mjs';
 /**
  * Issue #2912 — Góp ý chất lượng dữ liệu & API từ ca thực tế 8505.19 (dải từ cao su):
- *   1. loai-khac-index.json + hs-context.json (85051900, 85059090): sửa đồng bộ theo nguyên văn Chú giải 85.05
+ *   1. hs-context.json (85051900, 85059090): sửa theo nguyên văn Chú giải 85.05
  *      (tách riêng nam châm vĩnh cửu / định hình sau từ hóa vs nam châm điện; đủ 4 loại trừ (a) 38.24, (b), (c) 85.23, (đ) 90.18).
  *   2. GET /api/search: khi decisions đã RESOLVED nhóm 4 số, ẩn kết quả nhiễu ngoài nhóm chốt và không phát formWarning FORM_MISMATCH oan.
  *   3. GET /api/precedents?q= (api/dataset.js): chặn cầu nối quốc tế lệch Chương HS khi đã có tiền lệ khớp trực tiếp
@@ -58,20 +58,16 @@ async function goiGet(handler, url, query) {
   return res;
 }
 
-// ── Mục 1: loai-khac-index.json + hs-context.json đồng bộ theo nguyên văn Chú giải 85.05 ──
+// ── Mục 1: hs-context.json theo nguyên văn Chú giải 85.05 ──
 {
-  const lki = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'loai-khac-index.json'), 'utf8'));
   const ctx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hs-context.json'), 'utf8')).context || {};
 
   for (const ma of ['85051900', '85059090']) {
-    const en = String(lki?.[ma]?.en || '');
     const d = String(ctx?.[ma]?.d || '');
-    kiem(`Mục 1 (${ma}): bỏ câu sai "vật liệu từ tính chưa từ hóa (3824)" ở cả 2 tệp nguồn & rút gọn`,
-      !/vật liệu từ tính chưa từ hóa\s*\(3824\)/i.test(en)
-      && !/vật liệu từ tính chưa từ hóa\s*\(3824\)/i.test(d)
-      && d.length > 0
-      && en.includes(d),
-      { lenEn: en.length, lenD: d.length, d });
+    kiem(`Mục 1 (${ma}): bỏ câu sai "vật liệu từ tính chưa từ hóa (3824)"`,
+      !/vật liệu từ tính chưa từ hóa\s*\(3824\)/i.test(d)
+      && d.length > 0,
+      { lenD: d.length, d });
     kiem(`Mục 1 (${ma}): giữ đủ 4 loại trừ (a) 38.24 dạng bột/viên, (b) máy/đồ chơi, (c) 85.23, (đ) 90.18`,
       /dạng bột\/viên/i.test(d)
       && /38\.24/.test(d)

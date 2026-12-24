@@ -173,7 +173,6 @@ Câu hỏi được bóc thành danh từ lõi + cơ cấu + thông số trướ
 
 ```bash
 npm run test:trade-synonyms
-npm run data:build-context
 ```
 
 ### Tests
