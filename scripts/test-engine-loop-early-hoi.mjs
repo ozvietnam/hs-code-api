@@ -393,7 +393,7 @@ for (const decision of ['CHOT', 'HOI']) {
     if (val && typeof val === 'object') {
       const out = {};
       for (const [k, v] of Object.entries(val)) {
-        if (['ms', 'r1Ms', 'gatherMs', 'llmMs', 'llmTungVong', 'b1bMs', 'timWebMs', 'embedMs', 'doThiMs', 'timTruocMs'].includes(k)) continue;
+        if (['ms', 'r1Ms', 'gatherMs', 'llmMs', 'llmTungVong', 'b1bMs', 'timWebMs', 'doThiMs', 'timTruocMs'].includes(k)) continue;
         out[k] = xoaTruongThoiGian(v);
       }
       return out;

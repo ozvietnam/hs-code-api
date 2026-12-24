@@ -495,7 +495,7 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   const ktc = require('../lib/kiem-truoc-chot.js');
   const datasetHandler = require('../api/dataset.js');
 
-  // 15a. lib/tien-le-thay-the.js: timTienLeBiThayTheoMa + thayTheCua theo year + maKey khi thiếu issuedDate
+  // 15a. lib/tien-le-thay-the.js: timTienLeBiThayTheoMa + thayTheCua theo year khi thiếu issuedDate
   const biThay8709 = tltt.timTienLeBiThayTheoMa('87091100');
   const biThayPfx = tltt.timTienLeBiThayTheoMa('8709');
   check(
@@ -508,10 +508,10 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
     JSON.stringify({ biThay8709, biThayPfx }),
   );
   check(
-    '#3143 thayTheCua thiếu issuedDate: khớp khi đủ year+maKey (4967/2024/87091100), không bắt nhầm 6449/2024/19011020 hay bản thiếu năm',
-    Boolean(tltt.thayTheCua({ tbTchqNumber: '4967/TB-TCHQ', year: 2024 }, tltt.danhSach(), '87091100'))
-      && !tltt.thayTheCua({ tbTchqNumber: '6449/TB-TCHQ', year: 2024 }, tltt.danhSach(), '19011020')
-      && !tltt.thayTheCua({ tbTchqNumber: '4967/TB-TCHQ' }, tltt.danhSach(), '87091100'),
+    '#3143 thayTheCua thiếu issuedDate: khớp theo số và năm (4967 năm 2024), không bắt nhầm 6449 năm 2024 hay bản thiếu năm',
+    Boolean(tltt.thayTheCua({ tbTchqNumber: '4967/TB-TCHQ', year: 2024 }))
+      && !tltt.thayTheCua({ tbTchqNumber: '6449/TB-TCHQ', year: 2024 })
+      && !tltt.thayTheCua({ tbTchqNumber: '4967/TB-TCHQ' }),
   );
 
   // 15b. GET /api/precedents?hs=87091100 báo 4967 bị 23956 thay sang 87046029; mã sạch không bị gắn cờ

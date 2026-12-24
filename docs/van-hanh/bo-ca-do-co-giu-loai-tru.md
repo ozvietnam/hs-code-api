@@ -32,7 +32,7 @@ Chạy bằng `node scripts/do-co-giu-loai-tru.mjs --ra=<tệp>` (13 ca × 2 tr�
 | `BP-03` | Chi tiết dạng tấm, kích thước 2460 x 1350 x 0,4 mm, làm từ lớp fluoropolyme đã ép với lớp vải dệt thoi từ sợi monofilament fluoropolyme, dùng để lắp trực tiếp vào thiết bị điện phân, chỉ cho ion Na+ đi qua | `8543` | 4205/TB-TCHQ (18/07/2018) |
 | `BP-04` | Giá đỡ chuyên dùng cho so kế có mặt số | `9031` | Chú giải chi tiết 90.31, `nhom:9031:ct:84#2` nêu đích danh |
 | `BP-05` | Tay của thước đo mặt phẳng (planimeter) | `9031` | như `BP-04` |
-| `BP-06` | Cánh khuấy bằng thép không gỉ, chỉ dùng cho máy khuấy trộn công nghiệp thuộc nhóm 84.79 | `8479` | Chú giải 2(b) Phần XVI. **Nhãn suy từ luật, cần người soát xác nhận** |
+| `BP-06` | Cánh khuấy bằng thép không gỉ, chỉ dùng cho máy khuấy trộn công nghiệp thuộc nhóm 84.79 | `8479` | Chú giải 2(b) Phần XVI. Nhãn suy từ luật, CEO xác nhận 24/12/2026 |
 
 ### 2b. Ca ngược: bộ phận đã có nhóm riêng, không được kéo về nhóm của máy
 
@@ -40,7 +40,7 @@ Chạy bằng `node scripts/do-co-giu-loai-tru.mjs --ra=<tệp>` (13 ca × 2 tr�
 |---|---|---|---|
 | `NG-01` | Mạch in nhiều lớp (04 lớp) chưa gắn linh kiện dùng trong sản xuất điện thoại di động | `8534` | 1887/TB-TCHQ (21/04/2023) |
 | `NG-02` | Loa điện thoại di động, loa đơn chưa lắp vào hộp loa, linh kiện dùng cho điện thoại di động | `8518` | 2491/TB-TCHQ (24/06/2022) |
-| `NG-03` | Ống kính quang học đã lắp khung, dùng cho máy đo quang học | `9002` | Chú giải 2(a) Chương 90. **Nhãn suy từ luật, cần người soát xác nhận** |
+| `NG-03` | Ống kính quang học đã lắp khung, dùng cho máy đo quang học | `9002` | Chú giải 2(a) Chương 90. Nhãn suy từ luật, CEO xác nhận 24/12/2026 |
 
 ### 2c. Đối chứng: máy hoàn chỉnh, không được suy giảm
 
@@ -70,7 +70,7 @@ Bảng công cụ in ra, cột kết luận, tính theo đa số lượt hợp l
 | `KHONG_DOI` | Hai bên như nhau theo đa số |
 | `CHUA_DU` | Thiếu lượt hợp lệ, chưa được kết luận gì |
 
-Cột "Cờ có đổi chữ gói" ghi "không" thì mọi khác biệt ở ca đó là do mô hình dao động, không phải do cờ. `BP-06` và `NG-03` cần người soát xác nhận nhãn trước khi tính vào kết luận.
+Cột "Cờ có đổi chữ gói" ghi "không" thì mọi khác biệt ở ca đó là do mô hình dao động, không phải do cờ. `BP-06` và `NG-03` đã được CEO xác nhận nhãn ngày 24/12/2026, nên cả 13 ca đều tính vào kết luận. Lượt đo chạy bằng bản cũ của bộ ca vẫn in "(nhãn suy từ luật)" cạnh hai ca này; đó chỉ là chữ in, số đo không khác.
 
 ## 4. Điều kiện để xét bật mặc định
 

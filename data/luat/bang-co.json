@@ -434,31 +434,6 @@
       }
     },
     {
-      "ten": "HS_EMBED_INDEX",
-      "macDinh": "(trống) = data/gd0/index-e5-small.json",
-      "loai": "duong-dan",
-      "doiQuyetDinhLLM": false,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Tệp chỉ mục embedding.",
-      "chungCu": {
-        "tep": "lib/embed-pool.js",
-        "doan": "process.env.HS_EMBED_INDEX || dataReadPath('gd0/index-e5-small.json');"
-      }
-    },
-    {
-      "ten": "HS_EMBED_POOL",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Thêm ứng viên từ tìm kiếm embedding vào gói vòng 2. Chỉ \"on\" mới bật.",
-      "chungCu": {
-        "tep": "lib/embed-pool.js",
-        "doan": "process.env.HS_EMBED_POOL !== 'on') return null;"
-      }
-    },
-    {
       "ten": "HS_EVAL_EXCLUDE_HOLDOUT",
       "macDinh": "tắt",
       "macDinhBat": false,
@@ -1103,16 +1078,16 @@
       }
     },
     {
-      "ten": "HS_GOI_BO_CHINH_SACH",
+      "ten": "HS_GOI_CAY_BIEU",
       "macDinh": "tắt",
       "macDinhBat": false,
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Bỏ khối 'CHÍNH SÁCH THEO MÃ' khỏi gói vòng 2: khối này luôn ghi 'không có yêu cầu quản lý bắt buộc' kể cả với mã phải xin phép, và chính sách không phải căn cứ chọn mã (#3229, #3272).",
+      "mucDich": "Gói vòng 2 có đủ cây biểu (#3229, #3272): (1) đưa AI cây biểu thuế nguyên văn của nhóm, in trọn, đủ tên nhóm, tiêu đề một / hai / ba gạch, phân nhóm 6 số rồi dòng 8 số (đọc từ data/luat-goc/bieu.jsonl, lib/chu-giai-goc.js dongBieuNhom), thay danh sách phẳng chỉ có tên dòng cuối và cắt ở 22 dòng; khối nhà cung cấp khai không in lại danh sách phẳng khi nhóm đó đã có cây; (2) bỏ khối 'CHÍNH SÁCH THEO MÃ' vì luôn ghi 'không có yêu cầu quản lý bắt buộc' kể cả với mã phải xin phép; (3) bỏ trống phân nhóm 6 số vòng 1 nêu mà biểu không có. Sổ tay, các cổng và số lượt AI không đổi. Bật ổn trên máy thật thì xoá công tắc này cùng đường cũ (danh sách Dòng biểu thuế trong headingBlock và policyLine ở lib/engine-loop.js).",
       "chungCu": {
         "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_GOI_BO_CHINH_SACH || ''"
+        "doan": "process.env.HS_GOI_CAY_BIEU || ''"
       }
     },
     {
