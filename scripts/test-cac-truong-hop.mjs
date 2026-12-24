@@ -22,6 +22,21 @@ await test('1. cacCachDoc khuôn ERP ba ô: nguyên văn, tên khai, tên + côn
   assert.equal(new Set(ds.map((x) => x.cauTim)).size, ds.length);
 });
 
+await test('1b. từ điển Bước 0 khớp một cụm nằm trong tên: thêm một cách đọc TU_DIEN, lời khách vẫn được tìm nguyên văn', () => {
+  const ds = cacCachDoc('Khăn lau giày da');
+  assert.equal(ds[0].ten, 'NGUYEN_VAN');
+  assert.equal(ds[0].cauTim, 'khăn lau giày da');
+  const td = ds.find((x) => x.ten === 'TU_DIEN');
+  assert.ok(td && /giày/.test(td.cauTim) && td.cauTim !== ds[0].cauTim, JSON.stringify(ds));
+  assert.ok(!cacCachDoc('Bộ nồi / thép không gỉ / đồ dùng nhà bếp').some((x) => x.ten === 'TU_DIEN'));
+});
+
+await test('1c. tên tiếng Trung: câu của từ điển không làm mất phần chữ đọc được của lời khách', async () => {
+  const kq = JSON.stringify(await lapCacTruongHop('高跟鞋面料PU革', { soTraVe: 20 }));
+  assert.ok(kq.includes('5903'), 'vải tráng PU làm giày phải còn nhóm 5903');
+  assert.ok(kq.includes('640'), 'cách đọc của từ điển vẫn có mặt');
+});
+
 await test('2. cacCachDoc mô tả thông báo phân loại: bản chất sau dấu gạch và tên khác trong ngoặc là hai cách đọc riêng', () => {
   const ds = cacCachDoc('Sáp thực vật (chiết xuất từ dầu cọ) — este của các axit béo với glycerol, dạng rắn');
   const theo = Object.fromEntries(ds.map((x) => [x.ten, x.cauTim]));
