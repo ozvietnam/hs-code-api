@@ -14,7 +14,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { GOC, doc, docJson, co, boKiem, coTrongDoan } from './lib-luat.mjs';
 import { dungAnhXa, gomTenDuKien } from './ban-chat/dung-anh-xa.mjs';
-import { cacNhom, dungTheChoNhom, xacNhanKhongDung } from './ban-chat/kho-the.mjs';
+import { cacNhom, dungTheChoNhom, xacNhanKhongDung, xacNhanCoDung } from './ban-chat/kho-the.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('kiem-hop-dong-s10-the-ban-chat');
@@ -25,7 +25,7 @@ const { timNetTrongLoiVan } = require('../lib/ban-chat/net-trong-loi-van.js');
 const { veTheNguoiDoc, dungThe, TRANG_THAI_NET, CHU_CHUA_THAY } = require('../lib/ban-chat/the-ban-chat.js');
 
 // Trần số TÊN dữ kiện chưa xếp được về trục (đo 24/12/2026 trên main aefb4ed62). Chỉ được hạ, không được nâng.
-const TRAN_TEN_CHUA_XEP = 436;
+const TRAN_TEN_CHUA_XEP = 432;
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 const DUOC_NAP = new Set(['node:fs', 'node:path', '../do-thi/doi-ma-nguon.js']);
 
@@ -131,7 +131,8 @@ for (const ca of mau.the) {
   for (const net of ca.netChuaThay || []) {
     // Máy không thấy nét này. Chỉ lời người soát đã ký trong kho mới được đổi nó thành KHONG_DUNG.
     const daKy = Boolean((xacNhanKhongDung()[ca.nhom] || {})[net]);
-    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} máy chưa thấy, chỉ ghi không dùng khi người soát đã ký`, the.net[net].trangThai === (daKy ? 'KHONG_DUNG' : 'CHUA_THAY') && the.netChuaThay.includes(net) === !daKy);
+    const chiRa = Boolean((xacNhanCoDung()[ca.nhom] || {})[net]);
+    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} máy chưa thấy, chỉ đổi trạng thái khi người soát đã ký`, the.net[net].trangThai === (chiRa ? 'CO' : daKy ? 'KHONG_DUNG' : 'CHUA_THAY') && the.netChuaThay.includes(net) === !(daKy || chiRa));
   }
   // Ca ngược của người soát: chữ luật có nét này, máy không nhận ra. Thẻ được phép ghi CO hoặc CHUA_THAY, cấm ghi KHONG_DUNG.
   for (const net of ca.netKhongDuocGhiKhongDung || []) {

@@ -41,14 +41,14 @@ Mỗi tên dữ kiện về **đúng một** trục. Tệp do máy sinh: `node s
 1. Bảng ghi đè tay `data/ban-chat/ghi-de-tay.json` (118 dòng, nhãn `CLAUDE_DUYET`).
 2. Bộ luật `lib/ban-chat/luat-xep-truc.js` (`deXuatTruc`): bỏ dấu, tách từ, thử lần lượt các luật `L00` đến `L17` trên năm từ đầu của tên (bảy từ khi tên mở đầu bằng phủ định). Máy gọi tên theo việc nó làm ("máy rèn khuôn kín") về tên loại hàng, không về nét thứ năm. Tên viết liền đã được đọc soát từng tên nên mang `CLAUDE_DUYET`; tên dài viết bằng gạch dưới mang `MAY_SUY`.
 
-Số đo trên `main` `aefb4ed62` (1.269 sổ tay, 18.135 lượt điều kiện, 3.497 tên):
+Số đo trên `main` `aefb4ed62`, cập nhật khi xếp thêm 4 tên của nhóm `2106`, `3824`, `8517` (1.269 sổ tay, 18.135 lượt điều kiện, 3.497 tên):
 
 | Loại | Lượt | Tên |
 |---|---|---|
-| Trên trục của 5 nét | 9.280 | 1.543 |
+| Trên trục của 5 nét | 9.284 | 1.547 |
 | Hỏi tên loại hàng | 8.212 | 1.453 |
 | Vị trí trong Danh mục | 74 | 65 |
-| Chưa xếp | 569 | 436 |
+| Chưa xếp | 565 | 432 |
 
 **Độ đúng đã đo:** 376 tên viết liền (chiếm khoảng hai phần ba số lượt) đã soát tay toàn bộ. Với 2.682 tên dài do máy xếp, mẫu cố định 118 tên soát tay ngày 24/12/2026 cho 10 tên sai rõ và 4 tên còn bàn được, tức khoảng 9 trên 10 tên đúng; các lỗi tìm thấy trong mẫu đã sửa, phần ngoài mẫu chưa soát.
 
@@ -72,7 +72,7 @@ Số đo: trong 17.566 điều kiện đã xếp, 14.272 có căn cứ lớp `LU
 ## 5. Thẻ bản chất — `lib/ban-chat/the-ban-chat.js`
 
 ```js
-dungThe(nhom, soTay, { thongBao, tenNhom, xacNhanKhongDung }) -> The   // mặt máy đọc, thuần
+dungThe(nhom, soTay, { thongBao, tenNhom, xacNhanKhongDung, xacNhanCoDung }) -> The   // mặt máy đọc, thuần
 veTheNguoiDoc(the) -> string                            // mặt người đọc (Markdown), sinh từ mặt máy
 ```
 
@@ -82,11 +82,13 @@ Ba trạng thái của một nét (thẻ `the-ban-chat@2`). Bản `@1` chỉ có
 
 | `trangThai` | Nghĩa | Mặt người đọc in |
 |---|---|---|
-| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu | Có |
+| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu. Hoặc máy sót mà người soát chỉ ra đúng dòng và cụm từ (trường `nguoiSoatThay`) | Có; hoặc: Có (người soát … chỉ ra ngày …) |
 | `CHUA_THAY` | Máy chưa thấy và chưa ai kiểm. **Không** có nghĩa là nhóm không dùng nét này | Máy chưa thấy, chưa kiểm |
 | `KHONG_DUNG` | Người soát đã xác nhận nhóm không dùng nét này. Chỉ có khi `data/ban-chat/ghi-de-tay.json`, khoá `xacNhanKhongDung`, có tên người soát và ngày soát | Không dùng (người soát … xác nhận ngày …) |
 
-Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Hiện chưa có lời xác nhận nào: 0 ô `KHONG_DUNG`, 3.976 trên 6.345 ô nét là `CHUA_THAY` (1.259 trên 1.269 thẻ có ít nhất một ô như vậy; 231 thẻ trong đó còn điều kiện chưa xếp trục). Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
+Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 7 ô `KHONG_DUNG` và chỉ ra 1 ô máy sót; còn 3.968 trên 6.345 ô nét là `CHUA_THAY` (1.254 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). 10 thẻ đã đầy đủ, trong đó có cả 5 nhóm thử. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
+
+Lời "có dùng, máy sót" nằm ở khoá `xacNhanCoDung` của cùng tệp, chỉ người soát được ghi. Phải đủ: trục thuộc đúng nét, mã 6 hoặc 8 số của nhóm, cụm từ có nguyên văn trong ô `trich` của mã đó trong sổ tay, tên người soát, ngày. Sai một điều thì lời không có giá trị, nét giữ trạng thái cũ. Có chữ luật chỉ ra thì "có dùng" thắng "không dùng". Lời này không cộng vào số điều kiện, và nét chỉ được hỏi ở đúng bậc của mã đã chỉ. Ca đầu tiên: `3926`, nét cách làm việc, dòng 39269020 "kéo bằng tay".
 
 Bất biến mà cổng máy kiểm trên cả 1.269 thẻ:
 
@@ -101,7 +103,7 @@ Số đo toàn kho:
 
 | Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm |
 |---|---|---|---|---|---|---|
-| 1. Chất liệu | 548 | 720 | 1 | 383 | 337 | 165 |
+| 1. Chất liệu | 548 | 720 | 1 | 384 | 337 | 164 |
 | 2. Dạng tồn tại và kích thước | 613 | 656 | 0 | 425 | 359 | 188 |
 | 3. Công dụng | 533 | 736 | 0 | 415 | 238 | 118 |
 | 4. Cách làm việc | 160 | 1.107 | 2 | 125 | 62 | 35 |
