@@ -25,12 +25,13 @@ const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
 // chỉ THÊM trường vào nextAction.questions[], không đổi mã/trạng thái/thứ tự câu, không gọi LLM.
 const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
 const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
-const { hoiTruocBangGhepChuoi, boCauDaHoi } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
+const { hoiTruocBangGhepChuoi, daHoiCau, boCauDaHoi, docTraLoiCoKhoa } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
 const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
+const { cauMatNho } = require('../lib/hoi-theo-so-tay');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
@@ -304,7 +305,7 @@ async function handler(req, res) {
     const kenhGoi = serviceCaller(req);
     const tenHangTruocGc = attrs.tenHang;
     const luuLuotNeuHoi = (phanHoi) => {
-      if (phanHoi?.status === 'NEED_FACTS') ghiNhoLuotHoi(taoKhoaLuot({ kenhGoi, tier, tenHang: tenHangTruocGc }), phanHoi);
+      ghiNhoLuotHoi(taoKhoaLuot({ kenhGoi, tier, tenHang: tenHangTruocGc }), phanHoi);
       return phanHoi;
     };
     const { goc: gocTenHang, boSungList } = tachChuoiBoSung(tenHangTruocGc);
@@ -328,11 +329,19 @@ async function handler(req, res) {
     // S9 (ADR-0021) — cờ HS_GHEP_CHUOI mặc định TẮT. Bật: lượt của kênh chữ tự do qua Cổng được bộ ghép chuỗi xét TRƯỚC động cơ
     // (0 lượt LLM). Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay; không thì động cơ chạy như cũ và phản hồi mang thêm khối
     // `ghepChuoi`. Tắt hoặc lượt ngoài kênh: `gc` là null, mọi dòng dưới đây cho đầu ra y như trước.
-    const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body: bodyKhongGon, debug, holdout: wantsEvalHoldout(req) });
-    if (gc && gc.hoiNgay) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
-    const kemGhepChuoi = (than) => (gc && gc.khoi ? { ...boCauDaHoi(than, gc.cauDaHoi), ghepChuoi: gc.khoi } : than);
+    const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body: bodyKhongGon, debug, holdout: wantsEvalHoldout(req), lichSuLuot });
+    // Không hỏi lại câu đã hỏi ở lượt trước: áp ở chỗ cuối cùng, cho câu của mọi nguồn (chặng ghép chuỗi, động cơ, đường lùi).
+    const cauDaHoi = [...((gc && gc.cauDaHoi) || []), ...lichSuLuot.flatMap((l) => (l?.questions || []).map((q) => q.cau))];
+    if (gc && gc.hoiNgay && !daHoiCau(gc.than.nextAction.questions[0], cauDaHoi)) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
+    const khoaDaDap = [...docTraLoiCoKhoa(bodyKhongGon?.traLoiGhepChuoi).keys()];
+    const kemGhepChuoi = (than) => ({ ...boCauDaHoi(than, [...cauDaHoi, ...cauMatNho(than, attrs, lichSuLuot)], khoaDaDap), ...(gc && gc.khoi ? { ghepChuoi: gc.khoi } : {}) });
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.
-    if (gc && gc.tenHangChoDongCo) { attrs.tenHang = gc.tenHangChoDongCo; attrsHoSo.tenHang = gc.tenHangChoDongCo; }
+    if (gc && gc.tenHangChoDongCo) {
+      attrs.tenHang = gc.tenHangChoDongCo; attrsHoSo.tenHang = gc.tenHangChoDongCo;
+      // Tên mới có thêm đoạn trả lời câu có khoá: xếp lại để mỗi đoạn đi cùng đúng câu nó trả lời.
+      const cu = lichSuLuot.splice(0);
+      lichSuLuot.push(...gc.nguonTraLoi.map((n) => (n.khoa ? { status: 'NEED_FACTS', hs: '', questions: [{ khoa: n.khoa, factKey: n.khoa, options: null }] } : cu[n.viTri] || null)));
+    }
     // Bản sao attrs cho phản hồi HTTP (sau classify & khoaCache): điền nameZh từ tenHangZh/nameZh trong body nếu đang null (#2956 mục 2).
     const tenHangZhGui = chuKhongRong(body?.tenHangZh)
       || chuKhongRong(laObjThuan(body?.attributes) ? body.attributes.tenHangZh : null)

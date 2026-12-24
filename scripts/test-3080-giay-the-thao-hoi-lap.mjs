@@ -188,7 +188,7 @@ try {
     r4.code === 200 && r4.body?.status === 'REVIEW' && r4.body?.results?.[0]?.hs === '64041190',
     { status: r4.body?.status, hs: r4.body?.results?.[0]?.hs });
 
-  // ── 2. Chạy lại Lượt 3 khi mất RAM cache (không trạng thái giữa tiến trình) ────────────────────────────
+  // ── 2. Chạy lại Lượt 3 khi mất RAM cache: không biết "Không" đáp câu nào thì không đoán, cũng không hỏi lặp ──────
   docTraLoiMod?._xoaBoNhoChoTest?.();
   kịchBanLlm = (_sys, _user, opts) => {
     if (opts?.step === 'understand') {
@@ -208,9 +208,10 @@ try {
     };
   };
   const rStateless = await goiClassify(t3Text);
-  check('2. Chạy lại Lượt 3 sau khi xoá RAM cache -> vẫn tự tái lập và chốt 64041190',
-    rStateless.code === 200 && rStateless.body?.status === 'REVIEW' && rStateless.body?.results?.[0]?.hs === '64041190',
-    { status: rStateless.body?.status, hs: rStateless.body?.results?.[0]?.hs });
+  check('2. Chạy lại Lượt 3 sau khi xoá RAM cache -> giữ 640411 chờ người xem lại, không đoán 8 số, không hỏi lại câu nào',
+    rStateless.code === 200 && rStateless.body?.status === 'REVIEW' && rStateless.body?.results?.[0]?.hs === '640411'
+    && rStateless.body?.review?.needed === true && rStateless.body?.nextAction?.duDuKien === false && !(rStateless.body?.nextAction?.questions || []).length,
+    { status: rStateless.body?.status, hs: rStateless.body?.results?.[0]?.hs, na: rStateless.body?.nextAction });
 
   // ── 3. Ca 2: "nồi cơm điện dùng cho gia đình, 700W, 220V" -> 85166010 ngay Lượt 1 + ca đối chứng ────────
   kịchBanLlm = (_sys, _user, opts) => {
@@ -292,6 +293,28 @@ try {
   check('4. Ca ngược: bổ sung mâu thuẫn thật (không phải giày thể thao + mũi bảo vệ) -> cho phép chuyển 64041910',
     rDoiPn.code === 200 && rDoiPn.body?.status === 'REVIEW' && rDoiPn.body?.results?.[0]?.hs === '64041910' && stepDoiPn >= 2,
     { status: rDoiPn.body?.status, hs: rDoiPn.body?.results?.[0]?.hs });
+
+  // ── 4b. Cuộc hỏi nhiều lượt qua /api/classify: không câu nào ra khách hai lần, kể cả khi máy không đọc được câu trả lời ──
+  const KB = [
+    ['rau củ', '070610', ['Củ cải', 'à nhầm, cà rốt', 'cà rốt ạ'], '07061010'],
+    ['áo sơ mi nam dệt kim từ sợi nhân tạo', '610520', ['không phải từ sợi tổng hợp mà là từ sợi tái tạo', 'đúng rồi, từ sợi tái tạo ạ'], '61052020'],
+    ['Bình sứ trang trí', '691310', ['bình hoa để bàn', 'bình hoa'], '691310'],
+    ['Bình sứ trang trí', '691310', [null, 'Có', 'Có'], '691310'], // null: máy mất bộ nhớ trước câu kế tiếp
+    ['Bép hàn', '851590', ['Không phải bộ phận máy hàn linh kiện trên tấm mạch in.', 'Là bộ phận máy hàn linh kiện trên tấm mạch in.'], '851590'],
+  ];
+  for (const [ten, pn6, dap, cuoi] of KB) {
+    docTraLoiMod?._xoaBoNhoChoTest?.();
+    kịchBanLlm = (_sys, _user, opts) => ({ provider: 'fake', model: 'fake', json: opts?.step === 'understand'
+      ? { product: { nameVi: ten, nameEn: 'goods', purpose: '', material: '' }, hypotheses: [{ heading4: pn6.slice(0, 4), subheading6: pn6, confidence: 90, reasons: ['x'] }] }
+      : { decision: 'HOI', hs: pn6, confidence: 80, reason: 'Cần thêm dữ kiện.', questions: [{ fact: 'tình trạng hàng', question: 'Hàng đang ở tình trạng nào?' }], alternatives: [] } });
+    let T = ten; let r = await goiClassify(T, { extraBody: { specs: 'mẫu' } }); const cau = (r.body?.nextAction?.questions || []).map((q) => q.questionVi); const soCauDau = cau.length;
+    for (const d of dap) {
+      if (d === null) { docTraLoiMod._xoaBoNhoChoTest(); continue; }
+      T += ` | Bổ sung: ${d}`; r = await goiClassify(T, { extraBody: { specs: 'mẫu' } });
+      cau.push(...(r.body?.nextAction?.questions || []).map((q) => q.questionVi));
+    }
+    check(`4b. ${ten} / ${dap.join(' / ')}: không hỏi lặp, kết thúc REVIEW ${cuoi}`, soCauDau > 0 && new Set(cau).size === cau.length && r.body?.status === 'REVIEW' && r.body?.results?.[0]?.hs === cuoi, { cau, status: r.body?.status, hs: r.body?.results?.[0]?.hs });
+  }
 
   // ── 5. Đơn vị kiểm phủ định trực tiếp, không đoán mò khi >= 2 câu nhị phân mở, và ReDoS Luật 6b ──────────
   if (docTraLoiMod) {
