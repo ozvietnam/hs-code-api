@@ -14,8 +14,8 @@
 // và "sai mà KHÔNG bị gắn cờ xem lại" — chỉ tiêu chính (CEO 06/10/2026).
 // Sổ tay chú giải (bước 8): chạy cùng bộ mẫu với HS_SO_TAY=off | gates | full (HS_CLASSIFY_ENGINE=loop) rồi so;
 // `soTay` đếm kết cục lượt giải trình, đổi mã có lợi/có hại; `avgPromptCharsR2` = cỡ gói vòng 2 (token ≈ ký tự/3).
-// #416 K4(i)(ii) + backlog 09 bước 3+4 (HS_GON_DAU_RA / HS_MAX_VONG_SUA): mỗi món ghi engineMs + pha (r1Ms/gatherMs/llmMs/
-// embedMs), số vòng, nhà cung cấp, mã cổng chặn từng vòng, bước tất định NHOM_CHUA_KIEM, lượt lùi "tắt suy nghĩ", và TOKEN
+// #416 K4(i)(ii) + backlog 09 bước 3+4 (HS_GON_DAU_RA / HS_MAX_VONG_SUA): mỗi món ghi engineMs + pha (r1Ms/gatherMs/llmMs),
+// số vòng, nhà cung cấp, mã cổng chặn từng vòng, bước tất định NHOM_CHUA_KIEM, lượt lùi "tắt suy nghĩ", và TOKEN
 // từng lời gọi (withUsage: vào/ra, nhà cung cấp, maxTokens, chạm trần = JSON cụt). Summary thêm p50/p90 ĐỘ TRỄ TỪNG MÓN,
 // token TB theo bước, tỉ lệ chạm trần, phân bố nhà cung cấp, env đo (chỉ khoá cấu hình, không khoá bí mật).
 // stdout = MỘT dòng JSON summary (như cũ, cho máy đọc); bản tóm tắt gọn cho người đọc in ra stderr.
@@ -140,7 +140,7 @@ async function worker() {
         reason: String(rs[0]?.reason || '').slice(0, 200), ms: Date.now() - t,
         // ── #416 K4 + backlog 09 bước 3+4 ──
         engineMs: res.engine?.ms ?? null,
-        phases: res.engine?.phases ? { r1Ms: res.engine.phases.r1Ms ?? null, gatherMs: res.engine.phases.gatherMs ?? null, llmMs: res.engine.phases.llmMs ?? null, embedMs: res.engine.phases.embedMs ?? null } : null,
+        phases: res.engine?.phases ? { r1Ms: res.engine.phases.r1Ms ?? null, gatherMs: res.engine.phases.gatherMs ?? null, llmMs: res.engine.phases.llmMs ?? null } : null,
         providers: res.engine?.providers ?? null,
         blocks: gl.filter((x) => x.decision !== undefined && Array.isArray(x.blocks)).map((x) => x.blocks),
         tatDinh: gl.filter((x) => x.tatDinh).map((x) => ({ gate: x.tatDinh, nhom: x.nhom || null, ketQua: x.ketQua || null, lyDo: x.lyDo || null })),
@@ -191,7 +191,7 @@ const perItemTok = out.filter((o) => (o.llm || []).some((c) => c.outTok >= 0)).m
 const perItemIn = out.filter((o) => (o.llm || []).some((c) => c.inTok >= 0)).map((o) => o.llm.reduce((a, c) => a + Math.max(0, c.inTok), 0));
 const ENV_KEYS = ['HS_CLASSIFY_ENGINE', 'HS_SO_TAY', 'HS_SO_TAY_DONG', 'HS_LLM_PRIVATE_ALL', 'HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'R1_MAX_TOKENS', 'GIR_MAX_TOKENS',
   'LOOP_MODEL', 'LOOP_PROVIDER', 'LLM_STEP_UNDERSTAND', 'LLM_STEP_GIR', 'LLM_TIMEOUT_MS_UNDERSTAND', 'LLM_TIMEOUT_MS_GIR', 'LLM_TIMEOUT_MS_DEFAULT', 'LOOP_R1_TIMEOUT_MS',
-  'LOOP_R2_TIMEOUT_MS', 'CLASSIFY_BUDGET_MS', 'HS_EMBED_POOL', 'MINIMAX_MODEL', 'LLM_NO_TRAIN_PROVIDERS', 'ZAI_WEB_FACTS', 'HS_EVAL_EXCLUDE_HOLDOUT'];
+  'LOOP_R2_TIMEOUT_MS', 'CLASSIFY_BUDGET_MS', 'MINIMAX_MODEL', 'LLM_NO_TRAIN_PROVIDERS', 'ZAI_WEB_FACTS', 'HS_EVAL_EXCLUDE_HOLDOUT'];
 let llmCfg = null;
 try { const s = llmTierMod.llmStatus(); llmCfg = { fallbacks: s.fallbacks, privateProviders: s.private?.providers || [] }; } catch { /* bản lib cũ */ }
 
@@ -229,7 +229,7 @@ const sum = {
     fromBenchMs: out.filter((o) => o.engineMs == null || o.b1b).length,
     wallSec: sec(Date.now() - tBench), concurrency: conc,
   },
-  phasesAvgSec: (() => { const ph = out.map((o) => o.phases).filter(Boolean); return ph.length ? { r1: sec(mean(ph.map((p) => p.r1Ms))), gather: sec(mean(ph.map((p) => p.gatherMs))), llm: sec(mean(ph.map((p) => p.llmMs))), embed: sec(mean(ph.map((p) => p.embedMs))) } : null; })(),
+  phasesAvgSec: (() => { const ph = out.map((o) => o.phases).filter(Boolean); return ph.length ? { r1: sec(mean(ph.map((p) => p.r1Ms))), gather: sec(mean(ph.map((p) => p.gatherMs))), llm: sec(mean(ph.map((p) => p.llmMs))) } : null; })(),
   tokens: withUsage ? {
     understand: tokenStep('understand'), gir: tokenStep('gir'), khac: tokenStep('khac'),
     perItem: { avgOut: perItemTok.length ? Math.round(mean(perItemTok)) : null, avgIn: perItemIn.length ? Math.round(mean(perItemIn)) : null, items: perItemTok.length },
