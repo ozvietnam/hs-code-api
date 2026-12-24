@@ -121,7 +121,7 @@ check('bảng 8536 đã duyệt ghi đè → RESOLVED_BY_TABLE 85366992', r.stat
     const noteAdv = r.decisionAdvisory?.noteVi || '';
     check('bảng chưa duyệt khác mã → mã động cơ giữ nguyên 84123100, độ tin 98 không bị hạ, trạng thái REVIEW', r.status === 'REVIEW' && r.results[0]?.hs === '84123100' && r.results[0].confidence === 98 && !r.results[0].resolverOverride, JSON.stringify([r.status, r.results.map((x) => [x.hs, x.confidence])]));
     check('… KHÔNG bật review.needed, review.reasons không có chữ của bảng', r.review.needed === false && !r.review.reasons.some((x) => /Bảng quyết định/.test(x)), JSON.stringify(r.review));
-    check('… chữ tư vấn vẫn tới bên gọi: decisionAdvisory (hs, agrees=false, tableVerified=false, noteVi) + antiPatternWarnings', r.decisionAdvisory?.hs === '84129090' && r.decisionAdvisory.agrees === false && r.decisionAdvisory.tableVerified === false && /chưa CEO duyệt — chỉ tư vấn, không đổi mã/.test(noteAdv) && r.antiPatternWarnings.some((w) => w.description === noteAdv), JSON.stringify(r.decisionAdvisory));
+    check('… chữ tư vấn vẫn tới bên gọi: decisionAdvisory (hs, agrees=false, tableVerified=false, noteVi) + antiPatternWarnings', r.decisionAdvisory?.hs === '84129090' && r.decisionAdvisory.agrees === false && r.decisionAdvisory.tableVerified === false && /chưa duyệt — chỉ tư vấn, không đổi mã/.test(noteAdv) && r.antiPatternWarnings.some((w) => w.description === noteAdv), JSON.stringify(r.decisionAdvisory));
     check('… mã bảng có mặt trong results để chọn (source decision-table-advisory, không đứng đầu)', r.results.some((x, i) => i > 0 && x.hs === '84129090' && x.source === 'decision-table-advisory' && x.tableVerified === false));
 
     // Pha 2 (ca ngược): CÙNG fixture chỉ sang 84129090, đổi verified=true → bảng ghi đè RESOLVED_BY_TABLE.
@@ -148,7 +148,7 @@ check('nhóm 8467 chưa kiểm → máy chủ tự bổ sung chú giải cho vò
 r = await run(KNIFE, [R1_KNIFE, BIA, BIA, BIA]);
 check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_BLOCKED + "Chưa chốt được", log ghi trần', calls.length === 3 && r.status === 'NEEDS_EXPERT' && r.nextAction?.reasonCode === 'GATE_BLOCKED' && r.missing.some((m) => /Chưa chốt được/.test(m)) && r.engine.gates.some((x) => /trần vòng sửa HS_MAX_VONG_SUA=1/.test(x.note || '')), JSON.stringify([r.status, calls.length, r.engine.gates]));
 
-// 5c. #3233: đầu ra động cơ không mang mã ngoài biểu, điểm cộng lạc đề.
+// 5c. #3233: đầu ra động cơ không mang mã ngoài biểu, điểm cộng lạc đề, lời cổng viết cho AI, tên ghép đôi.
 {
   const HA = { tenHang: 'Máy đo huyết áp điện tử bắp tay Omron', congDung: 'đo huyết áp tại nhà' };
   const R1_HA = { product: { nameVi: 'máy đo huyết áp điện tử bắp tay', nameEn: 'electronic blood pressure monitor', purpose: 'đo huyết áp tại nhà', mechanism: 'điện', material: '', evidence: {} }, hypotheses: [{ chapter: '90', heading4: '9026', subheading6: '902620', why: 'đo áp suất', confidence: 80 }, { chapter: '90', heading4: '9018', subheading6: '901890', why: 'thiết bị y tế', confidence: 70 }], verify: { searchVi: ['máy đo huyết áp'], codes8: ['90262090'], micQuery: null, unknowns: [] } };
@@ -157,6 +157,13 @@ check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_
   check('#3233 ý kiến WCO trùng 6 số không cộng điểm, không ghi đã xác minh', h.results[0]?.hs === '90262090' && h.results[0].confidence === 80 && !h.results[0].basis.some((b) => b.stream === 'WCO'), JSON.stringify(h.results[0]));
   const thay = [...h.results.slice(1), ...h.dossier.alternatives].map((x) => x.hs);
   check('#3233 mã thay thế ngoài biểu (90181990) lùi về phân nhóm có thật, phân nhóm cũng không có (909999) thì bỏ; mã trong biểu giữ nguyên', thay.includes('901819') && thay.includes('90189090') && !/90181990|9099/.test(JSON.stringify([h.results, h.dossier.alternatives, h.review, h.nextAction])), JSON.stringify([thay, h.review]));
+
+  const PN_LA = { ...BIA, hs: '730700', basis: [], reason: 'phụ kiện ống' };
+  const la = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA]);
+  check('#3233 AI chọn phân nhóm không có trong biểu: khách nhận câu chung, không nhận lời cổng viết cho AI', la.engine.gates.some((x) => x.blocks.includes('MA_KHONG_TON_TAI')) && la.missing.some((x) => /^Chưa chốt được: Hồ sơ chưa đủ căn cứ/.test(x)) && !/730700|không có trong biểu thuế|đọc lại rồi quyết|bạn chọn/.test(JSON.stringify([la.missing, la.nextAction, la.results])), JSON.stringify([la.missing, la.nextAction]));
+
+  const { giuDanhTuKhach } = require('../lib/engine-loop.js');
+  check('#3233 hai cách viết của một từ không bị ghép đôi; danh từ khách gọi mà vòng 1 đổi hẳn thì vẫn nối lại', giuDanhTuKhach('Toluene diisocyanate', 'Toluen diisocyanat (TDI)') === null && giuDanhTuKhach('van fv420', 'camera giám sát FV420')?.nameVi === 'van camera giám sát FV420' && giuDanhTuKhach('Toluene', 'Dung môi xylen')?.nameVi === 'Toluene Dung môi xylen');
 }
 
 // 5b. Điều kiện phủ định CHƯA RÕ ("Hàng KHÔNG phải kéo…") không thành câu hỏi cho khách

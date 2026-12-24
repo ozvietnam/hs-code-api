@@ -179,8 +179,8 @@ function check(name, cond, detail = '') {
 {
   const entry = cp.getEntry('NV-7307-CHAC-CHIA-PHU-KIEN-ONG');
   check(
-    '3a. getEntry(NV-7307-CHAC-CHIA-PHU-KIEN-ONG) tồn tại, verified=false, origin=agent-evidence',
-    Boolean(entry && entry.verified === false && entry.origin === 'agent-evidence'),
+    '3a. getEntry(NV-7307-CHAC-CHIA-PHU-KIEN-ONG) tồn tại, verified=false, không lộ nơi soạn',
+    Boolean(entry && entry.verified === false && !('origin' in entry)),
   );
   check(
     '3b. Đúng mã hai phía sống trong tax.json',

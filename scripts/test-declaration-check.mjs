@@ -154,8 +154,8 @@ check('không kiemMa: classify KHÔNG được gọi', classifyCalls.length === 
 check('không kiemMa: dòng không có girRulesApplied (K2 chưa chạy)', Boolean(k1?.dong?.length) && k1.dong.every((d) => !('girRulesApplied' in d)));
 check('khoá dịch vụ: có usage (mảng rỗng vì không gọi LLM)', Array.isArray(k1?.usage) && k1.usage.length === 0, k1?.usage);
 check('canhBao nêu rõ phần không kiểm được', (k1?.canhBao || []).some((s) => /Không kiểm được/.test(s)));
-check('K6: so với giá tham chiếu luôn CHUA_KIEM (Q5)', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
-check('K5: theo bản chất hàng → CHUA_KIEM (chờ #243/#322)', items(k1, 1, 'K5').some((m) => m.trangThai === 'CHUA_KIEM' && /243|322/.test(m.lyDoChuaKiem)));
+check('K6: so với giá tham chiếu luôn CHUA_KIEM', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
+check('K5: theo bản chất hàng → CHUA_KIEM, không nhắc số thẻ nội bộ', items(k1, 1, 'K5').some((m) => m.ma === 'THEO_BAN_CHAT_HANG' && m.trangThai === 'CHUA_KIEM') && !/#\d{3}|\(Q\d\)|hs-code-api #/.test(JSON.stringify(k1.dong) + JSON.stringify(k1.canhBao)));
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══

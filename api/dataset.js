@@ -1,5 +1,5 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { locDauRaKhach, gonTienLe, gonCapDeNham } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData, precedentsData, conflictsData, normalizeHs } = require('../lib/data');
 const confusionPairs = require('../lib/confusion-pairs');
@@ -468,6 +468,7 @@ module.exports = async function handler(req, res) {
   const resource = resourceGoc === 'rui-ro-phan-loai' ? 'rui_ro_phan_loai' : resourceGoc;
   // Allowlist tường minh trong lib/public-access.js — resource mới mặc định KÍN.
   if (requireAuthUnlessPublic(req, res, { endpoint: 'dataset', resource })) return;
+  locDauRaKhach(req, res, { precedents: gonTienLe, confusion_pairs: gonCapDeNham }[resource]);
   const coAuth = hasAuthorizationHeader(req);
   const datCacheCongKhai = (cc) => {
     if (!coAuth) res.setHeader('Cache-Control', cc);
@@ -623,7 +624,6 @@ module.exports = async function handler(req, res) {
     }
 
     if (resource === 'precedents') {
-      locDauRaKhach(req, res);
       const { hs, q, description } = req.query;
       // #443 — tra THẲNG theo số hiệu văn bản ("3609" / "3609/TB-TCHQ"): khách/broker
       // thường CÓ SẴN số TB trong tay, cần đường xác minh/trích dẫn không qua chấm điểm
@@ -1018,7 +1018,7 @@ module.exports = async function handler(req, res) {
       }
       const key = hs.length === 8 ? hs.slice(0, 6) : hs;
       const list = wco.byHs(key);
-      const ghiChu = 'Danh sách có thể chưa đủ: ý kiến chưa đối chiếu được mã/số thứ tự in bị loại (đang chờ OCR lại). Không có kết quả KHÔNG có nghĩa là mã này không có ý kiến.';
+      const ghiChu = 'Danh sách có thể chưa đủ: ý kiến chưa đối chiếu được mã hoặc số thứ tự bị bỏ ra. Không có kết quả KHÔNG có nghĩa là mã này không có ý kiến.';
       if (req.query.n !== undefined && req.query.n !== '') {
         if (key.length !== 6) return res.status(400).json({ error: 'Khi có ?n cần mã 6 số (hs6) để xác định ý kiến', example: '/api/wco-opinions?hs=852852&n=6' });
         const n = parseInt(req.query.n, 10);

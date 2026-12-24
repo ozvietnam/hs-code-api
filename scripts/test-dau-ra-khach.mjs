@@ -1,6 +1,6 @@
 // Thẻ d2 + t1 (#3233): phản hồi tới KHÁCH không mang tên mô hình, mốc giờ, phiên bản câu lệnh, đường dẫn mã nguồn.
 // Gọi thẳng handler từng cổng bằng khoá Cổng OZ và lượt công khai; người đo (khoá quản trị, khoá nội bộ) vẫn nhận bản đủ.
-// Không LLM, không mạng: mọi lời gọi AI bị chặn để thử cả nhánh lỗi (nơi tên nhà cung cấp hay lọt nhất).
+// Không LLM, không mạng: lời gọi AI hoặc hỏng (nơi tên nhà cung cấp hay lọt nhất), hoặc trả lời soạn sẵn (ca ghi `ai: true`).
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 
@@ -15,14 +15,24 @@ process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.CLASSIFY_BUDGET_MS = '285000';
 for (const k of ['ZAI_WEB_FACTS', 'HS_EMBED_POOL', 'HS_CLASSIFY_FAST_FIRST', 'HS_INTERNAL_CALLERS', 'HS_HO_SO']) delete process.env[k];
 
-require('../lib/llm-tier').callLLMJson = async () => {
+const TRA_LOI_SAN = {
+  IDENTIFY: { chuong: '90', truong: { chucNangChinh: 'đo huyết áp', nguyenLyHoatDong: 'đo dao động' }, nguon: [] },
+  DISPUTE: { soSanh: [{ tieuChi: 'động lực', maKhai: 'điện [[K.viTri]]', maHaiQuan: 'xăng [[H.viTri]]', canCu: ['K.viTri'] }], danYLapLuan: [{ luanDiem: 'Hàng chạy điện [[K.viTri]].', canCu: ['K.viTri'], choMa: 'MA_KHAI' }], diemYeu: [], hoSoKemTheo: [], canCuUngHoMaHaiQuan: [], banNhap: { tieuDe: 'x', thanBai: 'Hàng chạy điện [[K.cg.NHOM]].' } },
+  R1: { product: { nameVi: 'máy đo huyết áp điện tử bắp tay', nameEn: 'blood pressure monitor', purpose: 'đo huyết áp tại nhà', mechanism: 'điện', material: 'nhựa', evidence: {} }, hypotheses: [{ chapter: '90', heading4: '9018', subheading6: '901890', why: 'y tế', confidence: 80 }, { chapter: '90', heading4: '9026', subheading6: '902620', why: 'áp suất', confidence: 60 }], verify: { searchVi: ['máy đo huyết áp'], codes8: ['90189090'], micQuery: null, unknowns: [] } },
+  R2: { decision: 'DE_XUAT', hs: '90189090', confidence: 80, reason: 'thiết bị y tế', basis: [{ stream: 'SAN_PHAM', claim: 'đo huyết áp', evidence: 'đo huyết áp tại nhà' }], conditions: [{ fact: 'dùng trong y tế', status: 'MET', evidence: 'đo huyết áp tại nhà' }], alternatives: [{ hs: '90262090', whyNot: 'thiết bị công nghiệp' }], questions: [] },
+  KHAC: { tenHang: 'Giày thể thao nam', thanhPhanCauTao: 'mũ vải, đế cao su', congDung: 'đi bộ', suggestions: [{ hsCode: '64041190', confidence: 80, reason: 'giày' }] },
+};
+let aiTraLoi = false;
+require('../lib/llm-tier').callLLMJson = async (sys, _user, { step } = {}) => {
+  const vong = /^VÒNG ([12])/.exec(String(sys))?.[1];
+  if (aiTraLoi) return { json: TRA_LOI_SAN[vong ? `R${vong}` : String(step).toUpperCase()] || TRA_LOI_SAN.KHAC, provider: 'minimax', model: 'MiniMax-M2.7-highspeed' };
   throw Object.assign(new Error('MiniMax-M2.7-highspeed 529 overloaded; gemini-2.5-flash 429'), { code: 'LLM_TIMEOUT' });
 };
 console.error = () => {};
 console.warn = () => {};
 
 const { boNoiBo, RE_TEN_MO_HINH } = require('../lib/dau-ra-khach.js');
-const HANDLER = Object.fromEntries(['classify', 'suggest', 'describe', 'identify', 'tax', 'notes', 'search', 'dataset']
+const HANDLER = Object.fromEntries(['classify', 'suggest', 'describe', 'identify', 'tax', 'notes', 'search', 'dataset', 'destination-facts', 'so-tay-questions', 'kg_chapter']
   .map((t) => [t, require(`../api/${t}.js`)]));
 
 let pass = 0;
@@ -43,25 +53,28 @@ function goi(cong, { khoa = null, query = {}, body } = {}) {
       end(p) { xong({ s: this.statusCode, j: p }); return this; },
     };
     Promise.resolve(HANDLER[cong]({
-      method: body ? 'POST' : 'GET', url: `/api/${cong}`, query, body,
+      method: body ? 'POST' : 'GET', url: `/api/${cong}?${new URLSearchParams(query)}`, query, body,
       headers: khoa ? { authorization: `Bearer ${khoa}` } : {},
     }, res)).catch((e) => xong({ s: 500, j: { error: String(e?.stack || e) } }));
   });
 }
 
 const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc', 'embedPool',
-  'provider', 'providers', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor']);
+  'provider', 'providers', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor', 'ozCount']);
 const RE_MOC_GIO = /^(?:ms|ms[A-Z]\w*|\w+Ms)$/;
-const RE_DUONG_DAN = /\b(?:lib|scripts|data|api|legacy)\/[\w./-]+\.(?:m?js|jsonl?|py|md)\b/;
+const RE_DUONG_DAN = /(?:^|[\s("'`])(?:lib|scripts|data|docs|legacy)\/|\b[\w-]+\.(?:m?js|jsonl?|py|md)\b/;
+
+/** Chuyện trong nhà (#3233): số phiếu, tên bộ máy và máy trạm, tên công tắc, việc còn nợ, ai duyệt lúc nào. */
+const RE_CHUYEN_NHA = /grok|\bagent-|\bagy\b|Antigravity|\bCEO\b|\bissue\b|\bOCR\b|\(Q\d\)|(?<![\p{L}\d])#\d{3,4}(?!\d)|ADR-\d|OZV-\d|\bHS_[A-Z]|AI vòng \d|máy đã loại/u;
 
 /** Mọi chỗ rò trong một phản hồi; `usage` là phần của khoá dịch vụ (Cổng tự gỡ) nên không soi. */
 function roRi(x, duong = '') {
-  if (typeof x === 'string') return RE_TEN_MO_HINH.test(x) || RE_DUONG_DAN.test(x) ? [`${duong} = ${x.slice(0, 90)}`] : [];
+  if (typeof x === 'string') return RE_TEN_MO_HINH.test(x) || RE_DUONG_DAN.test(x) || RE_CHUYEN_NHA.test(x) ? [`${duong} = ${x.slice(0, 90)}`] : [];
   if (!x || typeof x !== 'object') return [];
   return Object.entries(x).flatMap(([k, v]) => {
     if (k === 'usage') return [];
     const day = Array.isArray(x) ? `${duong}[]` : `${duong}.${k}`;
-    const cam = !Array.isArray(x) && (KHOA_CAM.has(k) || (typeof v === 'number' && RE_MOC_GIO.test(k)));
+    const cam = !Array.isArray(x) && (KHOA_CAM.has(k) || k.startsWith('_') || (typeof v === 'number' && RE_MOC_GIO.test(k)));
     return cam ? [day] : roRi(v, day);
   });
 }
@@ -78,7 +91,7 @@ const MAU = {
   dossier: tach('product mic decision supplier declarationOptions hypotheses alternatives'), // ERP đọc `hypotheses`, `alternatives` để dựng khung "Căn cứ từng bước 4, 6, 8 số"
   suggest: tach(`status nextAction suggestions evidence evidenceTrace girRulesApplied girDisclaimer canCuPhapLy chapterGuidance
     precedentMatches rankingSignals antiPatternWarnings confusionWarning notesCoverage explanatoryNote sen soTay originAssessment
-    queryUnderstanding glossaryTranslation brandHint engine degraded llmError usage results total truncated`),
+    queryUnderstanding glossaryTranslation brandHint engine degraded llmError cached usage results total truncated`),
   describe: tach(`declaration customsDescription descriptionMeta compliance trademarkRisk policyByHs hsCode attributesUsed contextUsed
     degraded llmError gon usage`),
   identify: tach(`frame xacMinh thieuTruong loi questions canCuCauHoi anh anhBoVi goiYChuong xacMinhKetQua hoSo degraded llmError usage`),
@@ -108,6 +121,8 @@ const nguyen = JSON.stringify(goc);
 const loc = boNoiBo(goc);
 check('không sửa đối tượng gốc', JSON.stringify(goc) === nguyen);
 check('giữ chữ mô tả hàng có nhãn hiệu trùng tên mô hình', loc.results[0].reason === goc.results[0].reason);
+check('không có lỗi AI thì không có trường llmError', !('llmError' in boNoiBo({ llmError: null })));
+check('khoá máy (gạch dưới) và số lần OZ đã khai mã bị bỏ', JSON.stringify(boNoiBo({ precedent: { _headTokens: {}, _xacMinhBase: 'CHUA', productName: 'x' }, candidates: { precedentCodes: [{ hs: '64041190', ozCount: 7 }] } })) === '{"precedent":{"productName":"x"},"candidates":{"precedentCodes":[{"hs":"64041190"}]}}');
 check('engine hỏng: còn đúng mã lỗi', JSON.stringify(loc.engine) === '{"error":"LLM_FAILED"}', loc.engine);
 check('engine chạy êm: bỏ cả khối', !('engine' in boNoiBo({ engine: { provider: 'gemini', tier: 'standard', ms: 3 } })));
 check('llmError còn mã, bỏ lời nhà cung cấp', JSON.stringify(loc.llmError) === '{"code":"LLM_TIMEOUT"}', loc.llmError);
@@ -167,12 +182,15 @@ for (const [vao, ra] of [
   const t0 = Date.now(); boNoiBo('a.js#'.repeat(40000)); boNoiBo('x.json '.repeat(40000)); boNoiBo('data/'.repeat(40000) + '.js');
   check('40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000, String(Date.now() - t0));
 }
+check('lời giải thích của từ điển: giữ phần dẫn biểu thuế, bỏ nhật ký sửa lỗi', JSON.stringify(boNoiBo({ whyVi: '8525.81 camera tốc độ cao — đo OZV-1322: AI lệch', sourceVi: 'Nhóm 72.11: khổ hẹp (vd 72111919). Ca thật #1006: x', nameVi: 'thép #304 (prod)' }))
+  === '{"whyVi":"8525.81 camera tốc độ cao","sourceVi":"Nhóm 72.11: khổ hẹp (vd 72111919).","nameVi":"thép #304 (prod)"}');
 check('engine dạng chuỗi của suggest giữ nguyên', boNoiBo({ engine: 'deterministic' }).engine === 'deterministic');
 
 // ---------- 2. Từng cổng, người gọi là khách ----------
 const COC = { tenHang: 'cốc giữ nhiệt chân không (bình chân không)' };
 const LA = { tenHang: 'phụ kiện lạ chưa rõ công dụng xyz' };
 const GIAY = { productName: 'giày thể thao nam mũ vải đế cao su', hsCode: '64041190' };
+const HUYET_AP = { tenHang: 'Máy đo huyết áp điện tử bắp tay', congDung: 'đo huyết áp tại nhà' };
 const CA = [
   ['classify', 'chốt từ điển', { body: COC }], ['classify', 'gọn', { body: { ...COC, gon: true } }],
   ['classify', 'debug', { body: { ...COC, debug: true } }], ['classify', 'AI hỏng', { body: LA }],
@@ -187,14 +205,35 @@ const CA = [
   ['dataset', 'thủ tục', { query: { resource: 'policy_procedures', hs: '64041190', gon: '1' } }],
   ['dataset', 'tiền lệ theo mã', { query: { resource: 'precedents', hs: '85423100' } }], ['dataset', 'tiền lệ theo nhóm', { query: { resource: 'precedents', hs: '8542' } }],
   ['dataset', 'tiền lệ theo tên', { query: { resource: 'precedents', q: 'bộ vi xử lý máy tính' } }], ['dataset', 'tiền lệ theo số hiệu', { query: { resource: 'precedents', maTb: '11693' } }],
+  ['dataset', 'cặp dễ nhầm theo mã', { query: { resource: 'confusion_pairs', hs: '85369099' } }], ['dataset', 'cặp dễ nhầm theo tên', { query: { resource: 'confusion_pairs', q: 'ổ cắm điện công tắc' } }],
+  ['dataset', 'bảng xung đột', { query: { resource: 'conflicts', hs: '85369099' } }],
+  ['dataset', 'ý kiến WCO', { query: { resource: 'wco_opinions', hs: '902620' } }], ['dataset', 'ý kiến WCO toàn văn', { query: { resource: 'wco_opinions', hs: '902620', n: '1' } }],
+  ['destination-facts', 'có dữ liệu', { query: { quocGia: 'qatar' } }], ['destination-facts', 'chưa có dữ liệu', { query: { quocGia: 'chile' } }],
+  ['dataset', 'ý kiến WCO mọi bản', { query: { resource: 'wco_opinions', hs: '2106', chiTiet: '1' } }],
+  ['dataset', 'cây đủ', { query: { resource: 'hs_tree', hs: '17029091' } }], ['dataset', 'gói bậc', { query: { resource: 'goi_bac', nut: '8471' } }],
+  ['dataset', 'căn cứ hai mã', { query: { resource: 'evidence_pack' }, body: { maHs: ['84271000', '84272000'], moTa: 'xe nâng người' } }],
+  ['dataset', 'hiệu lực văn bản', { query: { resource: 'legal_status', soHieu: '74/2018/NĐ-CP' } }], ['dataset', 'khung kiểm tra', { query: { resource: 'ktcn_regime' } }],
+  ['dataset', 'thủ tục đủ', { query: { resource: 'policy_procedures', hs: '84145199' } }], ['dataset', 'nhu cầu', { query: { resource: 'demand' } }],
+  ['dataset', 'trường khai chương', { query: { resource: 'chapter_declaration_fields', chapter: '64' } }], ['dataset', 'trường khai nhóm', { query: { resource: 'declaration_fields', hs: '6404' } }],
+  ['dataset', 'nhãn hiệu', { query: { resource: 'trademark', q: 'nike', hs: '64041190' } }], ['dataset', 'chất lượng dữ liệu', { query: { resource: 'data_quality' } }],
+  ...['đèn led cắm tường', 'cảm biến quang điện', 'vỏ chụp loa bằng nhựa tổng hợp', 'điện trở 8 60'].flatMap((q) => [['search', q, { query: { q } }], ['search', `${q}, gọn`, { query: { q, gon: '1' } }]]),
+  ['search', 'đủ', { query: { q: 'giày thể thao' } }], ['tax', 'gọn', { query: { hs: '64041190', gon: '1' } }], ['notes', 'chương', { query: { chapter: '53' } }],
+  ['so-tay-questions', 'nhóm', { body: { hs: '8537', productText: 'tủ điện 380V' } }], ['kg_chapter', 'chương', { query: { chapter: '64' } }],
+  ['classify', 'AI trả lời', { ai: true, body: HUYET_AP }], ['classify', 'AI trả lời, gọn', { ai: true, body: { ...HUYET_AP, gon: true } }],
+  ['identify', 'AI trả lời', { ai: true, body: { tenHang: HUYET_AP.tenHang } }], ['describe', 'AI trả lời', { ai: true, body: GIAY }],
+  ['suggest', 'AI trả lời', { ai: true, body: { description: GIAY.productName } }],
+  ['describe', 'giải trình', { ai: true, query: { mode: 'dispute' }, body: { loai: 'TRANH_CHAP_MA', maKhai: '84271000', maHaiQuan: '84272000', moTaHang: 'Xe nâng người chạy điện' } }],
+  ['classify', 'soát tờ khai', { query: { mode: 'check' }, body: { dongHang: [{ stt: 1, moTa: 'Giày thể thao nam mũ vải đế cao su', maHs: '64041190', xuatXu: 'CN', thueSuatKhai: { nk: '0', loai: 'ACFTA' } }] } }],
 ];
 for (const [cong, ten, vao] of CA) {
   for (const [ai, khoa] of [['Cổng OZ', 'khoa-cong-thu'], ['công khai', null]]) {
     if (!khoa && cong === 'identify') continue; // định danh chỉ nhận lượt có khoá
+    aiTraLoi = vao.ai === true;
     const { s, j } = await goi(cong, { ...vao, khoa });
+    aiTraLoi = false;
     const ro = roRi(j);
     check(`${cong} (${ten}, ${ai}): có thân trả về, không rò nội bộ`, s < 500 && j && typeof j === 'object' && ro.length === 0, { s, ro: ro.slice(0, 6) });
-    if (!MAU[cong]) continue;
+    if (!MAU[cong] || ['check', 'dispute'].includes(vao.query?.mode)) continue;
     const la = [...Object.keys(j).filter((k) => !MAU[cong].has(k)), ...(cong === 'classify' ? Object.keys(j.dossier || {}).filter((k) => !MAU.dossier.has(k)) : [])];
     check(`${cong} (${ten}, ${ai}): đúng mẫu, không trường thừa`, la.length === 0, la);
     if (cong !== 'suggest') check(`${cong} (${ten}, ${ai}): không khối chép lại`, khoiLap(j).length === 0, khoiLap(j));
@@ -209,17 +248,26 @@ for (const [ai, khoa] of [['khoá quản trị', 'khoa-quan-tri-thu'], ['khoá E
 }
 const chinh = (await goi('classify', { khoa: 'khoa-quan-tri-thu', body: COC })).j;
 for (const k of ['status', 'trangThaiPhanLoai', 'nextAction', 'canCuPhapLy', 'girRulesApplied', 'ecus', 'engineVersion', 'onDinh']) {
-  check(`khách nhận ${k} y như bản đủ`, JSON.stringify(cong[k]) === JSON.stringify(chinh[k]), [cong[k], chinh[k]]);
+  check(`khách nhận ${k} y như bản đủ`, JSON.stringify(cong[k]) === JSON.stringify(boNoiBo(chinh[k])), [cong[k], chinh[k]]);
 }
 const loi = (d) => JSON.stringify(d.results.map((r) => [r.hs, r.confidence, r.reason, r.gir, r.conditions, r.basis.map((b) => [b.stream, b.claim, b.evidence])]));
 const hoi = boNoiBo({ status: 'NEED_FACTS', results: [], canCuPhapLy: { trangThai: 'THIEU_DU_KIEN', cacBuoc: [{ buoc: 1, canCu: ['6.1'] }], dieuKhoan: { 6.1: { trich: 'x' } } } });
 check('lượt đang hỏi: căn cứ chỉ còn trạng thái, không chép lại các bước và điều khoản', JSON.stringify(hoi.canCuPhapLy) === '{"trangThai":"THIEU_DU_KIEN"}', hoi);
 check('đã có mã: giữ nguyên văn điều khoản', Boolean(cong.canCuPhapLy.dieuKhoan) === Boolean(chinh.canCuPhapLy.dieuKhoan) && Object.keys(cong.canCuPhapLy.dieuKhoan).length > 0);
 check('khách nhận mã, lý do, căn cứ y như bản đủ', cong.results.length > 0 && loi(cong) === loi(chinh), [cong.results, chinh.results]);
-const TIEN_LE = { query: { resource: 'precedents', hs: '85423100' } };
-const [tlKhach, tlDu] = [(await goi('dataset', { ...TIEN_LE, khoa: 'khoa-cong-thu' })).j, (await goi('dataset', { ...TIEN_LE, khoa: 'khoa-quan-tri-thu' })).j];
-const boHai = (ds) => ds.map(({ sourceFile, contributor, ...giu }) => giu);
-check('tiền lệ: khách nhận đủ mọi trường khác, chỉ bớt tên tệp và tên máy nhập', tlKhach.items.length > 0 && tlDu.items.some((x) => x.sourceFile) && JSON.stringify(tlKhach.items) === JSON.stringify(boHai(tlDu.items)), [tlKhach.items, tlDu.items]);
+// Hai cổng tra danh sách: khách nhận bản gọn ở nguồn, ERP nhận bản đủ.
+const tra = async (resource, hs, khoa) => (await goi('dataset', { query: { resource, hs }, khoa })).j;
+for (const hs of ['39269099', '85423100', '3926']) {
+  const [khach, du] = [await tra('precedents', hs, 'khoa-cong-thu'), await tra('precedents', hs, 'khoa-erp-thu')];
+  const so = (ds) => ds.map((x) => `${x.tbTchqNumber} ${x.outcome || hs}`).sort().join('|');
+  check(`tiền lệ ${hs}: dưới 8.500 ký tự, ${hs.length === 8 ? 'đủ mọi số hiệu và mã kết luận' : 'nói rõ còn bao nhiêu'}`, JSON.stringify(khach).length < 8500 && du.items.length > 0
+    && (hs.length === 8 ? so(khach.items) === so(du.items) : khach.items.length + (khach.conLai || 0) === du.items.length), [JSON.stringify(khach).length, so(khach.items), so(du.items)]);
+  check(`tiền lệ ${hs}: khoá ERP còn tên tệp để truy nguồn`, du.items.some((x) => x.sourceFile), du.items[0]);
+}
+const lap = await tra('confusion_pairs', '84713020', 'khoa-cong-thu');
+check('cặp dễ nhầm của máy tính xách tay: không kéo cặp về máy in, bộ điều khiển nhiệt', !/máy in|nhiệt/i.test(JSON.stringify(lap)) && (await tra('confusion_pairs', '84713020', 'khoa-erp-thu')).entries.length > 0, lap);
+const tuDien = await tra('confusion_pairs', '85371099', 'khoa-cong-thu');
+check('cặp dễ nhầm nhiều nhất kho: dưới 8.500 ký tự, mục nào cũng có mã đúng', JSON.stringify(tuDien).length < 8500 && tuDien.entries.length > 0 && tuDien.entries.every((e) => e.correctHs?.length && e.nameVi), JSON.stringify(tuDien).length);
 check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.usage), Object.keys(cong));
 
 console.log(`\n${pass} pass, ${fail} fail`);

@@ -436,6 +436,12 @@ async function run(input, llm) {
   const buLong = await run({ tenHang: 'Bu lông lục giác thép M8x30 mạ kẽm' }, KHONG_PHAI_MAY[2][1]);
   check('model co trong ten hang thi giu (M8x30)', buLong.frame.model === 'M8x30');
 
+  // #3233 (24/12): AI ghi chương 29 chưa có khung, hoặc không ghi chương; chữ mô tả có "nguồn", "phân tích" nên không nhận ra bằng từ khoá.
+  for (const chuong of ['29', undefined]) {
+    const r = await run({ tenHang: 'Acetone cyanohydrin' }, { chuong, truong: { machineFunction: 'nguồn HCN để tổng hợp MMA', nguyenLyHoatDong: 'phân huỷ thành aceton và HCN' } });
+    check(`acetone cyanohydrin (AI ghi chuong ${chuong}): chua ro loai, khong muon khung may, khong hoi cong suat`, r.frame.chuong === null && r.frame.titleVi === null && r.questions.length === 0 && r.frame.truong.chucNangChinh === 'nguồn HCN để tổng hợp MMA', JSON.stringify([r.frame, r.questions]));
+  }
+
   const LA_MAY = [
     ['Robot hút bụi lau nhà', { chuong: '85', truong: { nguyenLyHoatDong: 'Sử dụng hệ thống cảm biến thông minh để tự động di chuyển', chucNangChinh: 'Tự động hút bụi và lau sàn nhà' } }],
     ['Loa bluetooth di động', { chuong: '85', truong: { nguyenLyHoatDong: 'chuyển tín hiệu điện thành âm thanh qua hệ thống loa', chucNangChinh: 'Phát nhạc không dây' } }],

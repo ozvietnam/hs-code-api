@@ -94,7 +94,7 @@ const taxWithPolicy = new Set(rows.filter((r) => String(r.cs || '').trim()).map(
 const enrichedSet = new Set(Object.keys(enriched));
 addFinding('policyNotEnriched', 'Có policy text (cs) nhưng CHƯA enrich (chạy npm run data:enrich-policies)', 'warn',
   [...taxWithPolicy].filter((hs) => !enrichedSet.has(hs)));
-addFinding('enrichedOrphan', 'Enriched nhưng mã không còn trong tax.json (stale sau update biểu thuế)', 'warn',
+addFinding('enrichedOrphan', 'Bản làm giàu của mã không còn trong biểu thuế', 'warn',
   [...enrichedSet].filter((hs) => !tax[hs]));
 addFinding('enrichedStaleText', 'Policy text đã đổi so với lúc enrich (cần re-enrich)', 'warn',
   [...enrichedSet].filter((hs) => {

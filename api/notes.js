@@ -2,6 +2,7 @@
 'use strict';
 
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { chuanMaNotes, buildNoteChain, buildChapterNote } = require('../lib/gir-notes');
 const { notesCoverage } = require('../lib/notes-coverage');
@@ -300,6 +301,7 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'notes' })) return;
+  locDauRaKhach(req, res);
 
   const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat, gon, compact, muc } = req.query;
   const capDoParsed = phanGiaiCapDo(capDo);
@@ -494,7 +496,7 @@ module.exports = function handler(req, res) {
     chain,
     nutLuat,
     ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
-    source: chapEntry.sourceDocument || 'Kho luật gốc HS 2022 (chuong.jsonl)',
+    source: chapEntry.sourceDocument || 'Kho luật gốc HS 2022',
   };
   return res.status(200).json(apDungGioiHan(payload, { muonFull, batGon, hsCode: maMucTieu, maMucTieu, heading: headingCode || heading, chapNum, mucLoc }));
 };

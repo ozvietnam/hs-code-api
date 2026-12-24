@@ -1,4 +1,5 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData } = require('../lib/data');
 const { buildChapterTree } = require('../lib/tree-metadata');
@@ -10,6 +11,7 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'kg_chapter' })) return;
+  locDauRaKhach(req, res);
 
   const chapterRaw = req.query.chapter;
   if (!chapterRaw) {

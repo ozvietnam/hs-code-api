@@ -111,8 +111,8 @@ check('Cửa A Ch.94 "Đèn để bàn trang trí" → hoiKhach bậc 4 [9405, 8
 
 // 6. #2824 (Mục 2b): EL-21 Công tắc thyristor 8536.50.59 / 8536.50.51
 const el21 = cp.getEntry('EL-21');
-check('EL-21 tồn tại, origin=agent-evidence, verified=false, group dien-cong-tac-nguon',
-  Boolean(el21 && el21.origin === 'agent-evidence' && el21.verified === false && el21.group === 'dien-cong-tac-nguon'));
+check('EL-21 tồn tại, verified=false, group dien-cong-tac-nguon',
+  Boolean(el21 && !('origin' in el21) && el21.verified === false && el21.group === 'dien-cong-tac-nguon'));
 check('EL-21 đúng hai phía mã',
   JSON.stringify(el21?.correctHs) === JSON.stringify(['8536.50.59', '8536.50.51'])
   && JSON.stringify(el21?.declaredHs) === JSON.stringify(['8536.50.99', '8537.10.99', '8504.40.90', '8532.10.00']));
@@ -134,8 +134,8 @@ check('EL-21: 85321000/85365099 → HIGH, 85365059 → CHECK',
 
 // 7. #2824 (Mục 7b): MD-11 Bộ điều tốc động cơ điện 9032.89.39 vs 8537.10.99 / 8537.10.40 / 8504.40.90
 const md11 = cp.getEntry('MD-11');
-check('MD-11 tồn tại, origin=agent-evidence, verified=false, group motor-drive-servo',
-  Boolean(md11 && md11.origin === 'agent-evidence' && md11.verified === false && md11.group === 'motor-drive-servo'));
+check('MD-11 tồn tại, verified=false, group motor-drive-servo',
+  Boolean(md11 && !('origin' in md11) && md11.verified === false && md11.group === 'motor-drive-servo'));
 check('MD-11 đúng hai phía mã',
   JSON.stringify(md11?.correctHs) === JSON.stringify(['9032.89.39'])
   && JSON.stringify(md11?.declaredHs) === JSON.stringify(['8537.10.99', '8537.10.40', '8504.40.90']));
