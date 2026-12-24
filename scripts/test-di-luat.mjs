@@ -1619,7 +1619,8 @@ await ca('H1 40.000 từ lặp qua mọi regex của tệp: mỗi phép dưới 
     return { bac: 'nhóm trong chương', nut: 'chuong:01', luaChon: [{ id: 'bieu:0101' }, { id: 'bieu:0102' }] };
   };
   for (const [ten, h] of Object.entries(phaHoai)) {
-    const do_ = async (viec, fn) => { const t0 = Date.now(); await fn(); const ms = Date.now() - t0; can(ms < 2000, `${ten} / ${viec}: ${ms}ms`); };
+    // đo giờ CPU, không đo đồng hồ tường: máy đang tải nặng không làm ca đỏ oan
+    const do_ = async (viec, fn) => { const t0 = process.cpuUsage(); await fn(); const { user, system } = process.cpuUsage(t0); const ms = (user + system) / 1000; can(ms < 2000, `${ten} / ${viec}: ${ms}ms`); };
     const web = [{ url: h, tieuDe: h, doanTrich: h }, { url: 'https://vi-du.example/a', tieuDe: 't', doanTrich: h.slice(0, 19990) }]; const k = h.slice(0, 8000); // lời khách dài hơn là lỗi, trang dài hơn bị bỏ (F1): chạy cả hai cỡ
     await do_('danhSoBangChung', () => danhSoBangChung({ moTaKhach: k, bangChungWeb: web }));
     await do_('dungPhieu', () => dungPhieu({ moTaKhach: k, bangChungWeb: web, nhap: {} }));
