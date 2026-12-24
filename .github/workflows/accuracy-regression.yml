@@ -5,6 +5,7 @@ name: Accuracy regression (no LLM)
 # mốc data/alias-benchmark-latest.json. Mất ~8 phút nên chạy riêng.
 on:
   pull_request:
+  workflow_dispatch: # cầu plhq-sync kích cho PR auto/plhq-sync (#3311)
   push:
     branches: [main]
 
@@ -27,3 +28,25 @@ jobs:
         run: node scripts/benchmark-50-ca-tb-tchq.mjs --gate
       - name: Hồi quy tập giữ riêng 763 tờ khai (no LLM)
         run: node scripts/benchmark-alias-holdout.mjs --gate
+
+  # PR đồng bộ do bot đẩy nên phải kích bằng workflow_dispatch, mà check của lượt dispatch KHÔNG được tính cho check bắt buộc của
+  # PR; ghi thêm commit status cùng tên theo hướng dẫn của GitHub (cách `qt-duyet` vẫn làm). Quyền ghi chỉ ở job này, job không
+  # checkout và không chạy mã nào của kho. https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
+  bao-bench:
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/auto/plhq-sync' }}
+    needs: [bench]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Ghi trạng thái bench lên commit đang chạy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KHO: ${{ github.repository }}
+          KET_QUA: ${{ needs.bench.result }}
+          LUOT: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TRANG_THAI=failure
+          if [ "$KET_QUA" = success ]; then TRANG_THAI=success; fi
+          gh api -X POST "repos/$KHO/statuses/$GITHUB_SHA" -f state="$TRANG_THAI" -f context=bench -f description="Lượt workflow_dispatch của cầu plhq-sync: ${KET_QUA:-không rõ}" -f target_url="$LUOT"

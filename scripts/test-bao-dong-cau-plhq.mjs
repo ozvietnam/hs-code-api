@@ -168,6 +168,7 @@ const bBao = buoc(cau, 'Báo động khi cầu tắc');
 kiem('bước báo động: if always(), lỗi của nó không đổi kết quả job, là bước cuối', /if: always\(\)/.test(bBao) && /continue-on-error: true/.test(bBao) && cau.trimEnd().endsWith(bBao.trimEnd()) && bBao.includes('scripts/bao-dong-cau-plhq.mjs'), bBao);
 kiem('bước báo động nhận kết quả job qua env', /KET_QUA_JOB: \$\{\{ job\.status \}\}/.test(bBao));
 kiem('plhq-sync.yml: không bật auto-merge, không gộp vượt cổng', !/--auto\b|--admin\b/.test(cau));
+kiem('plhq-sync.yml: chỉ thử gộp đúng commit vừa đẩy, trước khi kích cổng', (cau.match(/gh pr merge/g) || []).length === 1 && /gh pr merge "\$NUM" .*--match-head-commit "\$\(git rev-parse HEAD\)"/.test(cau) && cau.indexOf('gh pr merge') < cau.indexOf('gh workflow run'));
 for (const [t, y] of [['plhq-sync.yml', cau], ['pham-vi-the.yml', phamVi], ['accuracy-regression.yml', bench], ['test-all.yml', testAll]]) {
   const xau = cacRun(y).flatMap((r) => r.match(/\$\{\{[^}]*\}\}/g) || []).filter((x) => !/^\$\{\{ matrix\.shard \}\}$/.test(x));
   kiem(`${t}: đoạn run không nội suy \${{ }} từ bên ngoài`, cacRun(y).length > 0 && xau.length === 0, xau);
