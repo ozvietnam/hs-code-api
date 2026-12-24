@@ -28,25 +28,28 @@ trích dẫn GIR mà không kèm căn cứ và bằng chứng kiểm chứng đ�
 
 - Registry đủ 6 quy tắc (9 khoá: 1, 2a, 2b, 3a, 3b, 3c, 4, 5, 6) kèm `titleVi` +
   `textVi` bám sát văn bản gốc WCO.
-- **4 mức căn cứ** — người đọc phân biệt được ngay:
+- **3 mức căn cứ** — người đọc phân biệt được ngay (mức thứ tư `LLM_ASSERTED` không còn gắn cho quy tắc nào từ 24/12/2026):
 
   | basis | Nguồn | Đưa vào hồ sơ giải trình? |
   |---|---|---|
-  | `RULE_TABLE` | Bảng quyết định người soạn, có dẫn văn bản gốc | ✅ |
+  | `RULE_TABLE` | Bảng quyết định hoặc ranh giới sổ tay đã duyệt, có dẫn văn bản gốc | ✅ |
   | `DETERMINISTIC` | Code suy ra từ tín hiệu chắc chắn | ✅ |
-  | `HEURISTIC` | Bảng chưa duyệt, hoặc câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ cần người kiểm chứng |
-  | `LLM_ASSERTED` | Model tự khai | ❌ |
+  | `HEURISTIC` | Câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ cần người kiểm chứng |
 
 - Mỗi trích dẫn kèm `evidence` cụ thể: mã đã so sánh, khoảng cách
   điểm, trích đoạn chú giải loại trừ, `ruleId` của bảng quyết định.
 - **GIR 2(a), 2(b), 3(b), 4, 5 không suy từ chữ trong mô tả hay từ việc có tiền lệ** (#3229, 24/12/2026): chỉ có khi bảng quyết
-  định nêu hoặc AI tự khai (`LLM_ASSERTED`). Riêng hồ sơ giải trình (`girOf` trong `lib/evidence-pack.js`) không đọc
-  hai nguồn đó, nên công văn hiện không trích được năm quy tắc này.
-- **GIR 3(c) chỉ áp khi thật sự hoà điểm (<3 điểm) VÀ mã chọn đúng là mã có thứ
-  tự sau cùng** — trước đây gắn nhãn cả khi chọn nhầm mã đầu.
-- **GIR 6 chỉ áp khi có ≥2 phân nhóm cùng nhóm 4 số** được đem so.
-- LLM tự khai được ghi nhận nhưng đánh dấu `LLM_ASSERTED`, và **không nhân đôi**
-  nếu quy tắc đó đã có căn cứ mạnh hơn.
+  định đã duyệt nêu. Riêng hồ sơ giải trình (`girOf` trong `lib/evidence-pack.js`) không đọc bảng quyết định,
+  nên công văn hiện không trích được năm quy tắc này.
+- **GIR 3(c), 6 không suy từ danh sách ứng viên** (#3229, 24/12/2026): hai mã gần điểm nhau hay cùng nhóm 4 số không
+  chứng minh có ai đã xét quy tắc đó. Hai quy tắc này cũng chỉ có khi bảng quyết định đã duyệt nêu; riêng Quy tắc 6
+  còn có trong hồ sơ dựng từ ranh giới sổ tay đã duyệt (`girTuDuongDi`).
+- **Quy tắc AI tự khai không còn ở `girRulesApplied[]` và `suggestions[].gir`** (#3229, 24/12/2026): lời khai không có bằng chứng
+  trong kho. Bảng chưa duyệt cũng không được trích quy tắc. Không có căn cứ thì `girRulesApplied` là mảng rỗng.
+- **Lời văn tự do của AI vẫn có thể nhắc tên quy tắc, chưa lọc:** `results[].reason`, `dossier.hypotheses[].why`,
+  `dossier.alternatives[].reason`, `review.reasons[]`, `suggestions[].reasoning`, `declarationOptions[]`. Riêng `canCuVi` của phương
+  án máy chọn có câu báo "mô hình tự khai — chưa kiểm chứng" khi lý do nhắc quy tắc không có căn cứ.
+- `girRule` trong từ điển mâu thuẫn do AI soạn, chưa mục nào được duyệt, nên không trả ra ngoài.
 
 **Tách bạch 3 trường trong response:**
 
@@ -107,7 +110,7 @@ Phụ thuộc: dùng chung `attributes.json` với conflict-resolver (bước 5)
 
 ### G-4 · Đối chiếu chéo: LLM khai GIR nào vs hệ thống xác minh được gì — P1 · ~3 ngày
 
-Nay đã ghi cả hai (`LLM_ASSERTED` vs căn cứ thật). Nên đo: **tỷ lệ LLM khai đúng
+Phản hồi không còn mang quy tắc AI khai, nên script phải tự đọc trường `gir` trong lời đáp thô của AI. Nên đo: **tỷ lệ LLM khai đúng
 quy tắc**. Đây là chỉ số chất lượng suy luận, quý hơn cả điểm top-1.
 
 Việc: script chấm trên bộ mẫu benchmark, xuất `data/gir-agreement-report.json`,
@@ -124,7 +127,6 @@ của `/api/classify` vẫn thiếu `basis`/`evidence`. Cần thống nhất.
 |---|---|---|
 | **Khi WCO cập nhật HS** (5 năm/lần, gần nhất HS 2022, kế tiếp **HS 2028**) | Rà lại `GIR_RULES` — nội dung 6 quy tắc rất ổn định nhưng chú giải phần/chương thì đổi | Chú giải đổi là cây quyết định đổi theo |
 | **Hằng quý** | Rà `data/conflict-tables.json`: mọi `gir` phải normalize được bằng `normalizeRuleKey`; mọi rule phải có `source` | Bảng người soạn là căn cứ mạnh nhất — sai ở đây lan ra toàn hệ thống |
-| **Hằng tháng** | Đọc `data/ml-log.jsonl`: thống kê phân bố `basis`. Nếu `LLM_ASSERTED` chiếm ưu thế nghĩa là phần suy luận có căn cứ đang teo lại | Cảnh báo sớm chất lượng tụt |
 | **Khi TCHQ ra TB phân loại mới** | Bổ sung vào `precedents.json` + cân nhắc dựng bảng quyết định nếu là cụm mã hay nhầm | Tiền lệ mới là căn cứ mạnh, để nguội thì mất giá trị |
 | **Mỗi lần đổi prompt LLM** | Chạy lại G-4 để xem tỷ lệ khai đúng quy tắc có tụt không | Prompt đổi âm thầm làm hỏng suy luận |
 
