@@ -183,8 +183,9 @@ kiem('hỏi theo bậc: nhóm 85.17 máy chưa thấy dùng nét thứ năm ở 
 kiem('hỏi theo bậc: thẻ rỗng, nét lạ trả false', netDuocHoiTaiBac(null, 'cheBien', 4) === false && netDuocHoiTaiBac(the0303, 'khongCo', 4) === false);
 kiem('cờ: không còn cờ riêng HS_TB_MOI_BAT_SOAT (đã gộp vào công tắc chế độ)', !docJson('data/luat/bang-co.json').co.some((c) => c.ten === 'HS_TB_MOI_BAT_SOAT'));
 
-// ---------- 8. Thông báo đã bị sửa đổi, thay thế (bảng data/tien-le-thay-the.json) ----------
-const bangThay = docJson('data/tien-le-thay-the.json').muc.find((m) => m.cu?.soHieu && m.cu?.ngay >= '2022-12-01' && m.moi?.soHieu && m.moi?.ngay && m.moi?.ma);
+// ---------- 8. Thông báo đã bị sửa đổi, thay thế (lib/tien-le-thay-the.js) ----------
+const thayThe = require("../lib/tien-le-thay-the.js");
+const bangThay = thayThe.danhSach().find((m) => m.cu?.soHieu && m.cu?.ngay >= '2022-12-01' && m.moi?.soHieu && m.moi?.ngay && m.moi?.ma);
 kiem('thay thế: bảng có ít nhất một cặp ban hành từ mốc để thử', Boolean(bangThay));
 const TEN_THAY = 'Cá nục đông lạnh nguyên con';
 datCo('tb-moi-bat-soat');
@@ -204,12 +205,11 @@ kiem('thay thế: thông báo không có trong bảng thì thayBoi null (không 
 datCo(null);
 
 // ---------- 9. Đường đi bậc không dùng thông báo đã bị thay thế làm căn cứ (cùng luật với lib/data.js) ----------
-const thayThe = require("../lib/tien-le-thay-the.js");
 const khoGoc = docJson("data/precedents.json");
 const CO_LOC = "HS_LOC_TB_THAY_THE";
 const napLai = (tat) => { if (tat) process.env[CO_LOC] = "false"; else delete process.env[CO_LOC]; TL.datBoLocKhoTienLe(null); return TL.napKhoTienLe(); };
 let soBiThayTrongKho = 0;
-for (const [k, ds] of Object.entries(khoGoc)) for (const it of (Array.isArray(ds) ? ds : [])) if (it && thayThe.thayTheCua(it, thayThe.danhSach(), k)) soBiThayTrongKho += 1;
+for (const [k, ds] of Object.entries(khoGoc)) for (const it of (Array.isArray(ds) ? ds : [])) if (it && thayThe.thayTheCua(it)) soBiThayTrongKho += 1;
 const khoDayDu = napLai(true).length;
 const khoDaLoc = napLai(false);
 kiem("lọc thay thế: kho gốc có thông báo đã bị thay thế để lọc", soBiThayTrongKho > 0, `${soBiThayTrongKho}`);

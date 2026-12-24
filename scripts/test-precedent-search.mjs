@@ -51,15 +51,15 @@ const t6 = searchPrecedents('máy bơm Pentax', { topK: 3 });
 assert('máy bơm Pentax: không có tiền lệ nào ≥ 0,5 (không được cộng điểm)', t6.every((m) => m.similarity < 0.5), JSON.stringify(t6.map((m) => [m.finalHsCode, m.similarity])));
 const { applyPrecedentBoost } = require('../lib/precedent-search.js');
 const boosted = applyPrecedentBoost([{ hsCode: '85364990', confidence: 50 }, { hsCode: '85365099', confidence: 55 }], 'rơ le điện từ 5V');
-assert('applyPrecedentBoost cộng điểm cho 85364990 và đánh dấu precedentDrove', boosted.precedentDrove === true && boosted.suggestions[0].hsCode === '85364990', JSON.stringify(boosted.suggestions));
+assert('applyPrecedentBoost cộng điểm cho 85364990 và ghi lý do tiền lệ', Boolean(boosted.suggestions[0].precedentReasoning) && boosted.suggestions[0].hsCode === '85364990', JSON.stringify(boosted.suggestions));
 const noCand = applyPrecedentBoost([{ hsCode: '85365099', confidence: 55 }], 'máy bơm Pentax');
-assert('có tiền lệ ≥ 0,5 nhưng không ứng viên nào mang mã đó → không gắn GIR-4, danh sách giữ nguyên', noCand.precedentDrove === false && noCand.suggestions.length === 1, JSON.stringify(noCand));
+assert('có tiền lệ ≥ 0,5 nhưng không ứng viên nào mang mã đó → danh sách giữ nguyên', !noCand.suggestions[0].precedentReasoning && noCand.suggestions.length === 1, JSON.stringify(noCand));
 const weak = applyPrecedentBoost([{ hsCode: '34039912', confidence: 50 }], 'máy bơm Pentax');
-assert('khớp yếu (< 0,5) không cộng điểm', weak.precedentDrove === false, JSON.stringify(weak));
+assert('khớp yếu (< 0,5) không cộng điểm', weak.suggestions[0].confidence === 50, JSON.stringify(weak));
 
 // ── Kiểm định bất biến tối ưu 0-ULP Float64 & tốc độ ấm (#1830) ──
 const psMod = require('../lib/precedent-search.js');
-assert('xuất đúng 15 khóa module.exports (#3233 thêm tienLeTheoNguoiGoi)', Object.keys(psMod).length === 15 && typeof psMod.tienLeTheoNguoiGoi === 'function', JSON.stringify(Object.keys(psMod)));
+assert('xuất đúng 14 khóa module.exports (#3233 thêm tienLeTheoNguoiGoi)', Object.keys(psMod).length === 14 && typeof psMod.tienLeTheoNguoiGoi === 'function', JSON.stringify(Object.keys(psMod)));
 
 function khopTungBit(a, b) {
   if (a.length !== b.length) return false;

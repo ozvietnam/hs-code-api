@@ -134,9 +134,10 @@ for (const r of listChet) {
     maChetAllTagged = false;
   }
 }
+const chetBiThay = precedentsBiThayThe.filter((x) => x.thayBoi && isDead8(x.ma)).length; // thông báo đã bị thay thì bỏ hẳn, không giữ làm mã cũ
 check(
-  'lib/tien-le-thay-the.js: precedentsMaChetDaGop giữ đủ 337 bản ghi mã cũ kèm maSong sống + nhãn maDaBietGop',
-  maChetCount === 337 && maChetAllTagged,
+  `lib/tien-le-thay-the.js: precedentsMaChetDaGop giữ đủ 337 bản ghi mã cũ (trừ ${chetBiThay} bản ghi của thông báo đã bị thay) kèm maSong sống + nhãn maDaBietGop`,
+  maChetCount === 337 - chetBiThay && maChetAllTagged,
   `count=${maChetCount}, allTagged=${maChetAllTagged}`
 );
 
