@@ -58,5 +58,41 @@ check('API mặc định CN: fta có dữ liệu', def.fta?.danhSach?.length > 0
 // 10. Ghi chú ROO luôn có mặt
 check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xuất xứ') && kr.fta?.ghiChu?.includes('quy tắc xuất xứ'));
 
+// 11. Bảng hiệp định khớp biểu gốc: số nghị định trong bảng là số ghi ở từng dòng; VKFTA là Hàn Quốc, VCFTA là Chi Lê (125/2022, 112/2022/NĐ-CP)
+{
+  const lech = new Set();
+  for (const l of raw) {
+    const cc = JSON.parse(l).canCu || {};
+    for (const [k, def] of Object.entries(FTA_DEFS)) { const vb = cc[k.startsWith('rcep') ? 'rcep' : k]?.vanBan; if (vb && vb !== def.nd) lech.add(`${k}: bảng ${def.nd}, biểu ${vb}`); }
+  }
+  check('số nghị định của 19 hiệp định trong bảng trùng biểu gốc ở mọi dòng', lech.size === 0 && Object.keys(FTA_DEFS).length === 19, [...lech].join('; '));
+  const co = (nuoc) => ftaChoXuatXu('84158231', nuoc, { now: '2026-12-24' }).ftaList.filter((f) => f.eligible).map((f) => `${f.fta} ${f.co} ${f.rate}`);
+  check('84158231: hàng Hàn Quốc có VKFTA 25 (mẫu VK), hàng Chi Lê có VCFTA 21 (mẫu VC) và không có VKFTA, hàng Cuba không được gán VCFTA',
+    co('KR').includes('vkfta VK 25') && co('CL').includes('vcfta VC 21') && !co('CL').some((x) => /vkfta/.test(x)) && !co('CU').some((x) => /vcfta/.test(x)), JSON.stringify([co('KR'), co('CL'), co('CU')]));
+}
+
+// 12. Sang năm: biểu chỉ giữ một cột mức cho mỗi hiệp định. Qua ngày cuối của cột thì mức vẫn đưa ra nhưng phải nói rõ, không để đọc thành mức năm nay
+{
+  const muc = (ma, nuoc, now, k) => ftaChoXuatXu(ma, nuoc, { now }).ftaList.find((f) => f.fta === k);
+  const T = { cuoiNam: '2026-12-31T16:59:59Z', namMoi: '2026-12-31T17:00:00Z', cuoiThang3: '2027-03-31T16:59:59Z', thang4: '2027-03-31T17:00:00Z' };
+  const cau = (f, den, nd) => f.needsReview === true && f.eligible === true && typeof f.rate === 'number' && f.noteVi.includes(`chỉ áp đến hết ${den}`) && f.noteVi.includes(nd) && /tra cột đó trước khi khai/.test(f.noteVi);
+  check('RCEP 39269099 hàng Trung Quốc: hết 31/12/2026 giờ Việt Nam thì gắn cần xem lại, trước đó thì không', !muc('39269099', 'CN', T.cuoiNam, 'rcepC').needsReview && cau(muc('39269099', 'CN', T.namMoi, 'rcepC'), '31/12/2026', '129/2022/NĐ-CP'), JSON.stringify(muc('39269099', 'CN', T.namMoi, 'rcepC')));
+  check('ACFTA, AKFTA một mức cho cả giai đoạn 2022 - 2027: cả năm 2027 không gắn cờ', ['2027-01-01', '2027-07-02', '2027-12-31'].every((n) => !muc('39269099', 'CN', n, 'acfta').needsReview && !muc('39269099', 'KR', n, 'akfta').needsReview));
+  check('AJCEP, VJEPA đổi cột ngày 01/4: 31/3/2027 chưa gắn cờ, 01/4/2027 thì gắn', ['ajcep', 'vjepa'].every((k) => !muc('39269099', 'JP', T.cuoiThang3, k).needsReview && cau(muc('39269099', 'JP', T.thang4, k), '31/03/2027', FTA_DEFS[k].nd)));
+  // Hiệp định nào biểu gốc có cột riêng cho năm 2027 (tong-ket.json) mà sang 01/4/2027 máy vẫn im lặng là sai; hiệp định một mức thì không được gắn cờ.
+  const cot = JSON.parse(fs.readFileSync(require('../lib/data-paths').dataReadPath('bieu-thue/2026.04.05/tong-ket.json'), 'utf8')).cotThue;
+  const coCotSau = (k) => { const ten = k.startsWith('rcep') ? 'rcep' : k; return cot.some((c) => c.startsWith(`${ten}@`) && /2027|1\/27|\(VI/.test(c)); };
+  const sai = Object.keys(FTA_DEFS).filter((k) => {
+    const nuoc = FTA_DEFS[k].thanhVien.find((n) => n !== 'VN');
+    const dong = raw.map((l) => JSON.parse(l)).find((j) => String(j.ma).length === 8 && /^\d+$/.test(j.thue?.[k.replace(/^rcep/, 'rcep@')] || ''));
+    return Boolean(muc(String(dong.ma), nuoc, T.thang4, k).needsReview) !== coCotSau(k);
+  });
+  check('19 hiệp định: gắn cờ ở 01/4/2027 đúng bằng "biểu gốc có cột mức cho thời gian sau"', sai.length === 0, sai.join());
+  const cungMuc = ftaChoXuatXu('72193300', 'KR', { now: '2027-01-01' });
+  check('cùng mức thấp nhất thì mức tốt nhất lấy hiệp định có cột còn áp (72193300 Hàn Quốc: AKFTA, không phải VKFTA)', cungMuc.totNhat.fta === 'akfta' && !cungMuc.totNhat.needsReview, JSON.stringify(cungMuc.totNhat));
+  const [day, gon, sau] = [{}, { gon: true }].map((o) => buildTaxLookup('72193300', { origin: 'DE', now: '2027-01-01', ...o })).concat(buildTaxLookup('721933', { origin: 'DE', now: '2027-01-01', gon: true }));
+  check('API: bản đầy đủ, bản gọn, mã 6 số đều mang cờ cần xem lại của mức EVFTA năm 2026', /31\/12\/2026/.test(day.fta?.totNhat?.noteVi || '') && gon.fta?.totNhat?.needsReview === true && /31\/12\/2026/.test(gon.fta?.totNhat?.noteVi || '') && (sau.hsCode === '72193300' ? sau.fta?.totNhat?.needsReview : sau.relatedHsCodes?.[0]?.fta?.totNhat?.needsReview) === true, JSON.stringify([gon.fta?.totNhat, sau.relatedHsCodes?.[0]?.fta]));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -14,6 +14,8 @@ const { parseAcfta, acftaForOrigin } = require('../lib/acfta.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
 const { dataReadPath } = require('../lib/data-paths.js');
 
+// Bài này kiểm việc đọc dấu phẩy, nên đặt ngày lúc cột năm 2026 còn áp; cờ cần xem lại khi sang năm kiểm ở test-fta.mjs.
+const NGAY = '2026-12-24';
 let pass = 0;
 let fail = 0;
 function check(name, cond, detail) {
@@ -38,7 +40,7 @@ const rcepCases = [
 
 for (const hs of ['85371099', '85371091']) {
   for (const [origin, key, expectedRate, expectedBestFta, expectedBestRate] of rcepCases) {
-    const r = ftaChoXuatXu(hs, origin);
+    const r = ftaChoXuatXu(hs, origin, { now: NGAY });
     const entry = r?.ftaList?.find((f) => f.fta === key);
     check(
       `${hs} (${origin}): ${key} eligible=true, rate=${expectedRate} (number), !needsReview`,
@@ -58,7 +60,7 @@ for (const hs of ['85371099', '85371091']) {
   }
 }
 
-const lookup8537 = buildTaxLookup('85371099', { origin: 'CN' });
+const lookup8537 = buildTaxLookup('85371099', { origin: 'CN', now: NGAY });
 const lookupRcepC = lookup8537?.fta?.danhSach?.find((f) => f.fta === 'rcepC');
 check(
   'buildTaxLookup(85371099, CN): fta.danhSach có rcepC rate=7.5 (number), eligible=true, !needsReview',
@@ -70,7 +72,7 @@ check(
 );
 
 // 2. Ca FTA dấu phẩy thập phân thắng làm totNhat (thấp hơn MFN trên biểu thật)
-const evftaWin = ftaChoXuatXu('02031100', 'DE');
+const evftaWin = ftaChoXuatXu('02031100', 'DE', { now: NGAY });
 check(
   '02031100 (DE): EVFTA 7,5% < MFN 25% thắng làm totNhat',
   evftaWin?.mfn === 25
@@ -81,14 +83,14 @@ check(
   evftaWin?.totNhat,
 );
 
-const lookupEvfta = buildTaxLookup('02031100', { origin: 'DE' });
+const lookupEvfta = buildTaxLookup('02031100', { origin: 'DE', now: NGAY });
 check(
   'buildTaxLookup(02031100, DE): fta.totNhat là evfta rate=7.5',
   lookupEvfta?.fta?.totNhat?.fta === 'evfta' && lookupEvfta?.fta?.totNhat?.rate === 7.5,
   lookupEvfta?.fta?.totNhat,
 );
 
-const rcepDWin = ftaChoXuatXu('63090000', 'AU');
+const rcepDWin = ftaChoXuatXu('63090000', 'AU', { now: NGAY });
 check(
   '63090000 (AU): RCEP-D 54,5% < MFN 100% thắng làm totNhat',
   rcepDWin?.mfn === 100
