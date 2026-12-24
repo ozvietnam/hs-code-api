@@ -1009,8 +1009,7 @@
       "duongDan": "data/luat-goc/thong-bao.jsonl",
       "lop": "TIEN_LE",
       "aiDoc": ["lib/tien-le-thay-the.js"],
-      "tuyChon": true,
-      "moTa": "Kho Thông báo kết quả phân loại làm sạch — lớp TIEN_LE riêng (chỉ bước kiểm cuối được nạp; M-19, chờ gộp). Trường `biThay`, `thayTheCanCu`: nơi ghi duy nhất thông báo nào đã bị thông báo khác thay."
+      "moTa": "Kho Thông báo kết quả phân loại làm sạch — lớp TIEN_LE riêng (M-19). Máy chủ đọc lúc chạy hai trường `biThay`, `thayTheCanCu`: nơi ghi duy nhất thông báo nào đã bị thông báo khác thay; thiếu tệp này thì tiền lệ cũ không bị lọc. Nội dung thông báo chỉ bước kiểm cuối được nạp."
     },
     {
       "duongDan": "data/luat-goc/doi-ma.json",

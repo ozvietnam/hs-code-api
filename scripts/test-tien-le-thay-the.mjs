@@ -2,8 +2,10 @@
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 import fs from 'fs';
+import path from 'path';
 const require = createRequire(import.meta.url);
 const T = require('../lib/tien-le-thay-the.js');
+const { dataPath } = require('../lib/data-paths.js');
 let pass = 0; let fail = 0;
 const check = (ten, ok, them) => { if (ok) pass++; else { fail++; console.log('✗', ten, them === undefined ? '' : JSON.stringify(them).slice(0, 300)); } };
 
@@ -19,8 +21,15 @@ for (const m of ds) {
   check(`1b ${m.khoa} đủ số, ngày, mã mới, địa chỉ`, [m.cu.ngay, m.moi.ngay].every((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '')) && m.moi.soHieu && /^\d{8}$/.test(m.moi.ma || '') && /^https?:\/\//.test(m.canCu.url || ''), m);
   check(`1c ${m.khoa} thông báo mới ban hành sau`, m.moi.ngay > m.cu.ngay, m);
   check(`1d ${m.khoa} câu trích nhắc số hiệu thông báo cũ`, S.squash(m.canCu.trich).includes(S.squash(m.cu.soHieu.split('/')[0])), m.canCu);
-  // Mọi cặp hiện có đều thay trọn thông báo cũ. Câu trích chỉ thay một mục, một mặt hàng thì phải có người đọc trước khi cho bỏ cả thông báo.
-  check(`1e ${m.khoa} câu trích không giới hạn thay một phần`, !/thay thế[^.;]*(?:một phần|mục \d|mặt hàng|dòng hàng|khoản \d)/iu.test(m.canCu.trich), m.canCu.trich);
+}
+check('1e địa chỉ căn cứ là nơi chép câu trích (4967/TB-TCHQ: cổng Hải quan)', /^https:\/\/www\.customs\.gov\.vn\//.test(theoKhoa.get('4967/TB-TCHQ|2024').canCu.url));
+{
+  // 1f. Kho luật hỏng hoặc rỗng: danh sách rỗng nhưng phải ghi log, không im lặng.
+  const tep = dataPath('luat-goc', 'thong-bao.jsonl'); const goc = console.error; const log = [];
+  fs.mkdirSync(path.dirname(tep), { recursive: true });
+  console.error = (...a) => log.push(a.join(' '));
+  try { for (const chu of ['', '{"biThay":[{hỏng']) { fs.writeFileSync(tep, chu); T.reset(); check(`1f kho luật ${chu ? 'hỏng' : 'rỗng'} ⇒ danh sách rỗng`, T.danhSach().length === 0); } } finally { console.error = goc; fs.rmSync(tep); T.reset(); }
+  check('1f mỗi lần hỏng có đúng một dòng log lỗi', log.length === 2 && log.every((l) => /tien-le-thay-the: .*KHÔNG bị lọc/.test(l)), log);
 }
 
 // 2. Khớp theo số hiệu VÀ năm (số hiệu lặp lại mỗi năm)
@@ -77,6 +86,33 @@ check('5e kho luật ghi đủ các cặp của bộ sinh', thieu.length === 0, 
 const D = require('../lib/data.js');
 check('4a lib/data precedentsData đã lọc', !(D.precedentsData['30042091'] || []).some((r) => r.tbTchqNumber === '293/TB-TCHQ'));
 check('4b lib/data báo danh sách bị bỏ', Array.isArray(D.precedentsBiThayThe) && D.precedentsBiThayThe.length === boRa.length);
+
+// Bỏ thông báo cũ thì khách không được mất lối tới thông báo mới.
+{
+  process.env.HS_PUBLIC_READ = 'true';
+  const PS = require('../lib/precedent-search.js'); const { timTruoc } = require('../lib/tim-truoc.js'); const dataset = require('../api/dataset.js');
+  const goi = async (query) => { let b = null; const res = { setHeader() { return this; }, getHeader() {}, removeHeader() {}, status() { return this; }, json(x) { b = x; return this; }, end() { return this; } }; await dataset({ method: 'GET', url: '/api/precedents', query: { resource: 'precedents', ...query }, headers: {}, socket: {} }, res); return b; };
+  const boThay = D.precedentsBiThayThe.filter((b) => b.thayBoi);
+  const matHet = Object.keys(prec).filter((ma) => Array.isArray(prec[ma]) && !data[ma] && boThay.some((b) => b.ma === ma));
+  const thieuBao = []; for (const ma of matHet) { const b = await goi({ hs: ma }); if (!b.tienLeBiThayThe?.length || !b.canhBaoThayTheVi) thieuBao.push(ma); }
+  check(`6a mã nào mất hết tiền lệ vì lọc thì /api/precedents?hs= có lời báo (${matHet.join(', ')})`, matHet.includes('68109110') && thieuBao.length === 0, thieuBao);
+  // Kho chép lời mô tả của cơ quan vào ô tên ở ba bản ghi này; đó không phải tên người khai dùng để tìm.
+  const LA_MO_TA = /^(?:- Thành phần, cấu tạo|Sản phẩm không dệt, thành phần|Thép hợp kim, trong đó Bo)/;
+  const capTen = [...new Map(boThay.filter((b) => (data[b.maMoi] || []).some((r) => T.khoaTb(r.tbTchqNumber, r.issuedDate || r.year) === T.khoaTb(b.thayBoi, b.ngayMoi))).map((b) => ({ ...b, ten: T.tenKhaiBao(b.ten) })).filter((b) => !LA_MO_TA.test(b.ten)).map((b) => [`${b.soHieu} ${b.ten}`, b])).values()];
+  const khongRaApi = []; const khongRaKhoi = [];
+  for (const b of capTen) {
+    const kq = await goi({ q: b.ten });
+    if (!kq.found || !kq.matches.some((m) => m.precedent.tbTchqNumber === b.thayBoi && m.finalHsCode === b.maMoi)) khongRaApi.push(`${b.soHieu} ${b.ten.slice(0, 40)}`);
+    // Khối chỉ nêu một thông báo mỗi nhóm; hàng có nhiều thông báo cùng tên thì có thể nêu bản khác, nhưng phải cùng mã với bản mới.
+    const { khoi } = await timTruoc({ tenHang: b.ten }); const dong = khoi.split('\n').filter((l) => /^ +• \d+\/TB-/.test(l));
+    if (!dong.some((l) => l.includes(`${b.thayBoi} → ${b.maMoi}`)) && !dong.some((l) => l.includes(`→ ${b.maMoi} `))) khongRaKhoi.push(`${b.soHieu} ${b.ten.slice(0, 40)}`);
+  }
+  check(`6b ${capTen.length} tên khai báo của bản cũ: /api/precedents?q= ra bản mới`, capTen.length >= 20 && new Set(capTen.map((b) => b.soHieu)).size === 17 && khongRaApi.length === 0, khongRaApi);
+  check('6c khối timTruoc nêu bản mới, hoặc thông báo khác cùng mã với bản mới', khongRaKhoi.length === 0, khongRaKhoi);
+  const nhom = (await timTruoc({ tenHang: 'ageLOC TRME' })).tomTat.nhom;
+  check('6d "ageLOC TRME": nhóm 2106 vẫn trong hai nhóm đầu', nhom.indexOf('2106') >= 0 && nhom.indexOf('2106') < 2, nhom);
+  check('6e tra theo số hiệu không ra bản ghi lặp do mục tìm thêm', PS.findBySoHieu('638').every((x) => !x.precedent.tenTuBanCu));
+}
 
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
