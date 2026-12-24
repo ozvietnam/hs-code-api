@@ -1127,6 +1127,10 @@ try {
     check('bóng bản chất: đã đối chiếu và không lệch thì ghi 0', khop.bcDoiChieu === true && khop.bcTbLech === 0 && khop.bcTbBatSoat === 0, khop);
     const chua = await thuBong({ trangThai: 'HOI' }, 'Van bi bằng đồng loại lớn');
     check('bóng bản chất: chưa tới bước đối chiếu thì để null, không ghi 0', chua.bcDoiChieu === null && chua.bcTbLech === null && chua.bcTbBatSoat === null, chua);
+    check('bóng bản chất: bộ đi bậc dừng sớm vẫn đối chiếu được với mã động cơ đang chạy trả khách',
+      Number.isInteger(chua.bcCuTbLech) && Number.isInteger(chua.bcCuTbBatSoat) && chua.bcCuTbLech === chua.bcCuTbBatSoat + chua.bcCuTbCanhBao, chua);
+    const gopCu = BONG.tongHopBongPheu7Kenh([{ ...chua, bcCuTbLech: 2, bcCuTbBatSoat: 1 }, { ...chua, bcCuTbLech: 0, bcCuTbBatSoat: 0 }, { ...chua, bcCuTbLech: null, bcCuTbBatSoat: null }]).banChat.maDangChay;
+    check('bóng bản chất: báo cáo theo mã đang chạy không đếm lượt chưa đối chiếu được', gopCu.luotDaDoiChieu === 2 && gopCu.luotCoThongBaoLechMa === 1 && gopCu.luotSeDungChoSoat === 1, gopCu);
     const bc = BONG.tongHopBongPheu7Kenh([coLech, khop, chua]).banChat;
     check('bóng bản chất: báo cáo tách mẫu số, lượt chưa đối chiếu không lẫn vào lượt không lệch',
       bc.luotToiBuocDoiChieu === 2 && bc.luotCoThongBaoLechMa === 1 && bc.luotSeDungChoSoat === 1 && bc.luotDaXepMuc === 2 && bc.tongThongBaoLechMa === 2, bc);

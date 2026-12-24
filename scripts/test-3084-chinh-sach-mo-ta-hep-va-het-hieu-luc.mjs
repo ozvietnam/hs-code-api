@@ -7,7 +7,7 @@ import './test-isolate-data.mjs';
  *   2. Hai ca từ phản hồi thật: 39209931 (tấm nhựa POM) và 85365099 (cầu dao đảo chiều)
  *      cùng cặp ca ngược: 85365099 (thiết bị điều khiển phòng nổ) và 39209931 (giấy in tiền polymer).
  *   3. Cơ chế tổng quát (không đóng cứng khuôn riêng): 85044090, 68109900, 39231090, 84713090, 84231010.
- *   4. Phân biệt đủ 4 trạng thái L6 doiChieuTenHang: CHUA_KIEM / DA_KIEM_KHONG_AP_DUNG / DA_KIEM_KHOP / CHUA_CO_BANG_DIEU_KIEN.
+ *   4. Phân biệt đủ 3 trạng thái L6 doiChieuTenHang: CHUA_KIEM / DA_KIEM_KHOP / CHUA_CO_BANG_DIEU_KIEN (tên không khớp vẫn là CHUA_KIEM, #3229).
  *   5. Sửa triệt để lỗi chính tả "cơ sỏ" thành "cơ sở" trong data/tax.json và data/tax-enriched.json.
  *   6. Chuẩn hóa số hiệu chấm (10.2022.TT.BTTT -> 10/2022/TT-BTTTT) và kiểm hiệu năng ReDoS 40.000 từ.
  *
@@ -72,9 +72,9 @@ console.log('1. Hai ca phản hồi thật #3084 qua /api/tax (mặc định B�
     { code: pomApi.code, level: pom.policyLevel, reqLic: pom.warnings?.requiresLicense },
   );
   check(
-    '39209931 tấm nhựa POM: dòng 07/2023/TT-NHNN đạt L6 DA_KIEM_KHONG_AP_DUNG và không còn lỗi chính tả cơ sỏ',
+    '39209931 tấm nhựa POM: dòng 07/2023/TT-NHNN đạt L6 CHUA_KIEM (tên không khớp chưa phải là đã kiểm) và không còn lỗi chính tả cơ sỏ',
     nhnnPom?.rule === 'CS_CO_SO_IN_DUC_TIEN'
-      && nhnnPom?.doiChieuTenHang === 'DA_KIEM_KHONG_AP_DUNG'
+      && nhnnPom?.doiChieuTenHang === 'CHUA_KIEM'
       && !/cơ\s+sỏ/iu.test(JSON.stringify(pom)),
     nhnnPom,
   );
@@ -91,9 +91,9 @@ console.log('1. Hai ca phản hồi thật #3084 qua /api/tax (mặc định B�
     { code: cauDaoApi.code, level: cauDao.policyLevel, blockingLen: cdBlocking.length },
   );
   check(
-    '85365099 cầu dao đảo chiều: 1182/QĐ-BCT & 33/2026/TT-BCT nêu điều kiện phòng nổ, L6 DA_KIEM_KHONG_AP_DUNG, cs OUTDATED_BASIS -> CS_CAN_CU_DA_THAY',
-    cd1182?.level === 'NOTICE' && /Thiết bị điều khiển phòng nổ/u.test(cd1182?.dieuKienMoTa || '') && cd1182?.doiChieuTenHang === 'DA_KIEM_KHONG_AP_DUNG'
-      && cd33?.level === 'NOTICE' && /Khởi động mềm phòng nổ/u.test(cd33?.dieuKienMoTa || '') && cd33?.doiChieuTenHang === 'DA_KIEM_KHONG_AP_DUNG'
+    '85365099 cầu dao đảo chiều: 1182/QĐ-BCT & 33/2026/TT-BCT nêu điều kiện phòng nổ, L6 CHUA_KIEM, cs OUTDATED_BASIS -> CS_CAN_CU_DA_THAY',
+    cd1182?.level === 'NOTICE' && /Thiết bị điều khiển phòng nổ/u.test(cd1182?.dieuKienMoTa || '') && cd1182?.doiChieuTenHang === 'CHUA_KIEM'
+      && cd33?.level === 'NOTICE' && /Khởi động mềm phòng nổ/u.test(cd33?.dieuKienMoTa || '') && cd33?.doiChieuTenHang === 'CHUA_KIEM'
       && cdCsCu?.level === 'NOTICE' && /33\/2026\/TT-BCT/.test(cdCsCu?.text || ''),
     { cd1182, cd33, cdCsCu },
   );
