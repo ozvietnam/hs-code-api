@@ -145,7 +145,7 @@ for (const hs810 of ['39261000', '94052190']) {
       vSau?.eligible === false &&
       vSau?.reduced === false &&
       /hết hạn/.test(vSau?.noteVi || '') &&
-      /2026-12-31/.test(vSau?.noteVi || '') &&
+      /hết hạn ngày 31\/12\/2026/.test(vSau?.noteVi || '') &&
       vSang?.rate === '10' &&
       vSang?.eligible === false,
     { vTruoc, vSau },

@@ -186,12 +186,13 @@ check('ACFTA 94019921 "0 (-CN)" xuất xứ TH khai 0% → K3 DAT, không có AC
   const doMoi = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'data-freshness.json'), 'utf8'));
   Object.assign(doMoi.sources.tariff, { effectiveDate: '2026-01-01', lastCheckedAt: '2026-12-14', checkEveryDays: 30 });
   fs.writeFileSync(tepDoMoi, JSON.stringify(doMoi));
+  const { dinhDangNgayVnTuIso: chuNgay } = require('../lib/legal-basis.js');
   for (const [ngay, tt] of [['2026-12-20', 'LOI'], ['2027-01-01', 'LOI'], ['2027-01-13', 'LOI'], ['2027-01-14', 'CANH_BAO'], ['2027-03-01', 'CANH_BAO']]) {
     resetServiceRate();
     const r = await call({ ngayDuKienDangKy: ngay, dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
     allResults.push(r._j);
     const k3 = items(r._j, 1, 'K3');
-    const noiKhacNam = (r._j?.canhBao || []).some((x) => x.includes(ngay) && /khác năm .* quá hạn đối chiếu/.test(x));
+    const noiKhacNam = (r._j?.canhBao || []).some((x) => x.includes(`Ngày đăng ký ${chuNgay(ngay)}`) && /khác năm .*hiệu lực 01\/01\/2026.* quá hạn đối chiếu \(lần cuối 14\/12\/2026\)/.test(x));
     check(`K3: khai MFN 0 cho 83012000 (biểu 25), đăng ký ${ngay}, biểu soát 14/12/2026 hạn 30 ngày → ${tt} RULE_TABLE, evidence có mức biểu${tt === 'LOI' ? '' : ' + canhBao nêu lý do'}`,
       k3.some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === tt && m.basis === 'RULE_TABLE' && m.evidence.some((e) => /25/.test(e))) && noiKhacNam === (tt === 'CANH_BAO'), [k3, r._j?.canhBao]);
   }
@@ -201,7 +202,7 @@ check('ACFTA 94019921 "0 (-CN)" xuất xứ TH khai 0% → K3 DAT, không có AC
     const r = await call({ ngayDuKienDangKy: ngay, dongHang: [dongMau({ maHs, moTa, thueSuatKhai: { nk, loai: 'MFN' } })] });
     allResults.push(r._j);
     const m = items(r._j, 1, 'K3').find((x) => x.ma === 'THUE_SUAT_KHAI_LECH_BIEU');
-    const cau = (r._j?.canhBao || []).filter((x) => x.includes(ngay));
+    const cau = (r._j?.canhBao || []).filter((x) => x.includes(`Ngày đăng ký ${chuNgay(ngay)}`));
     check(`K3: ${maHs} khai MFN ${nk}, đăng ký ${ngay} (trước ngày của biểu) → CANH_BAO, nói rõ biểu không giữ mức cũ, không nói quá hạn đối chiếu`,
       m?.trangThai === 'CANH_BAO' && cau.length === 1 && [m.noiDung, cau[0]].every((x) => /trước ngày hiệu lực của biểu đang giữ/.test(x) && !/quá hạn/.test(x)), [m, cau]);
   }
