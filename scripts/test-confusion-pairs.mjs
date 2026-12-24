@@ -824,6 +824,20 @@ check(
   JSON.stringify({ len: JSON.stringify(lk8704Dedup).length, allPrecKeys8704 })
 );
 
+console.log('\n== Không luật, không mã đúng nào dựa trên thông báo đã bị Hải quan thay thế (#3146) ==');
+// Thông báo cũ được dẫn trong mục (để giải thích vì sao hay khai nhầm) thì mã của nó chỉ được nằm ở declaredHs, trừ khi thông báo thay nó vẫn giữ mã đó.
+const soTb = (s) => String(s || '').replace(/\s+/g, '').toUpperCase();
+const chiSo = (s) => String(s || '').replace(/\D/g, '');
+const thayThe = require(join(ROOT, 'data', 'tien-le-thay-the.json')).muc.filter((m) => m.cu?.ma && chiSo(m.cu.ma) !== chiSo(m.moi?.ma));
+const dungTbCu = (ds) => ds.flatMap((e) => thayThe
+  .filter((m) => (e.sourceRefs || []).some((r) => soTb(r.reference) === soTb(m.cu.soHieu) && String(r.date || r.year || '').slice(0, 4) === String(m.cu.ngay || '').slice(0, 4)))
+  .flatMap((m) => [...(e.correctHs || []).map((hs) => ['correctHs', hs]), ...(e.rules || []).map((r) => ['rules', r.hs])]
+    .filter(([, hs]) => chiSo(hs) === chiSo(m.cu.ma)).map(([o, hs]) => `${e.id} ${o} ${hs} theo ${m.cu.soHieu}, đã bị ${m.moi.soHieu} thay`)));
+check('không mục nào còn xếp hàng theo thông báo đã bị thay (PT-09 theo 4967/TB-TCHQ, GG-12 theo 6025/TB-TCHQ)', dungTbCu(doc.entries).length === 0, dungTbCu(doc.entries).join(' | '));
+const pt09 = cp.getEntry('PT-09');
+check('ca ngược: thêm lại dòng dẫn tới mã của thông báo cũ thì cổng bắt', dungTbCu([{ ...pt09, rules: [...pt09.rules, { ifVi: 'thử', hs: '8709.11.00' }] }]).length === 1);
+check('PT-09, GG-12 vẫn cảnh báo khi khai theo mã cũ', cp.lookupByHs('87091100').some((e) => e.id === 'PT-09' && e.side === 'declared') && cp.lookupByHs('56039100').some((e) => e.id === 'GG-12' && e.side === 'declared'));
+
 if (failed) {
   console.log(`\n❌ ${failed} kiểm tra thất bại`);
   process.exit(1);

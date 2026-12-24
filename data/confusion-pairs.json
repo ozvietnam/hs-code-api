@@ -6538,8 +6538,7 @@
         "56"
       ],
       "correctHs": [
-        "4823.90.99",
-        "5603.91.00"
+        "4823.90.99"
       ],
       "declaredHs": [
         "5603.91.00",
@@ -6550,10 +6549,6 @@
         {
           "ifVi": "giấy lọc WTF 19,5 g/m², 66,5% xơ xenlulo + 33,5% staple polyester (thông báo mới hơn 2020)",
           "hs": "4823.90.99"
-        },
-        {
-          "ifVi": "cùng mặt hàng theo thông báo 2018",
-          "hs": "5603.91.00"
         }
       ],
       "whyMisdeclaredVi": "Cùng sản phẩm được TCHQ xếp 5603.91.00 (6025/TB-TCHQ 2018) rồi 4823.90.99 (2499/TB-TCHQ 2020); DN dùng thông báo cũ có rủi ro. Mã khai lấy từ chính thông báo cũ.",
@@ -16288,15 +16283,11 @@
         "8709.11.00",
         "8703.10.10"
       ],
-      "essenceTestVi": "Xe CHỞ HÀNG chỉ dùng động cơ điện, có thùng hàng, khối lượng toàn bộ ≤5 tấn (8704.60) hay xe tự hành nội bộ nhà kho không tham gia giao thông (8709) hay xe golf chở người (8703.10)?",
+      "essenceTestVi": "Xe CHỞ HÀNG chỉ dùng động cơ điện, có thùng hàng, khối lượng toàn bộ ≤5 tấn (8704.60) hay xe vận chuyển loại tự hành thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay (8709) hay xe golf chở người (8703.10)?",
       "rules": [
         {
           "ifVi": "xe điện 4 bánh, thùng chở hàng phía sau, 2 chỗ ngồi, chở hàng trong sân golf/khu nghỉ dưỡng",
           "hs": "8704.60.29"
-        },
-        {
-          "ifVi": "xe chở hàng chạy điện dùng trong nhà kho, không tham gia giao thông, không có cơ cấu nâng",
-          "hs": "8709.11.00"
         }
       ],
       "whyMisdeclaredVi": "Cùng model Carryall 500: 4967/TB-TCHQ (2024) xác định 8709.11.00 nhưng 23956/TB-CHQ (2025) và loạt 22499/25123/25124/TB-CHQ (2025) xác định 8704.60.29 – xu hướng mới nhất là 8704.60. declaredHs lấy từ thông báo cũ và từ tên thương mại 'golf cart'.",
