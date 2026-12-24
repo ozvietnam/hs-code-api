@@ -18,6 +18,9 @@ const q = (tep, binhLuan, so = 7, s = sha) => quyet({ repo, so, sha: s, tep, bin
 
 kiem('chỉ data/docs/scripts → không khoá', q(['data/so-tay/8481.json', 'docs/a.md', 'scripts/test-a.mjs'], []) === 'success');
 for (const t of ['lib/engine-loop.js', 'api/classify.js', 'server.js', 'data/luat/bang-co.json', 'data/prompts/a.txt', '.github/workflows/x.yml', 'Dockerfile', 'package.json']) kiem(`${t} → khoá`, thuocVungKhoa(t) && q(['docs/a.md', t], []) === 'pending');
+// Hai tệp cầu plhq-sync đẩy về quyết định mã nào bị cảnh báo cấm / điều kiện; PR đồng bộ có đủ CI nên phải có người ký (#3311).
+for (const t of ['data/plhq-registry.json', 'data/plhq-hs-index.json']) kiem(`${t} → khoá`, thuocVungKhoa(t) && q([t, 'data/data-freshness.json'], []) === 'pending' && q([t], [ky(7, sha)]) === 'success');
+kiem('CA NGƯỢC: số đo và hạn đối chiếu của cầu không khoá', q(['data/plhq-bench-latest.json', 'data/data-freshness.json'], []) === 'success');
 kiem('chữ ký đúng → mở', q(['lib/a.js'], ['chào', `ghi chú\n${ky(7, sha)}\n`]) === 'success');
 kiem('CA NGƯỢC: gõ "QT DUYỆT" không chữ ký → khoá', q(['lib/a.js'], ['**QT DUYỆT.**', `QT-DUYET ${sha} ${'A'.repeat(86)}==`]) === 'pending');
 kiem('CA NGƯỢC: chữ ký commit cũ, đẩy commit mới → khoá lại', q(['lib/a.js'], [ky(7, sha)], 7, sha2) === 'pending');
