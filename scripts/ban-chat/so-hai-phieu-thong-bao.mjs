@@ -48,7 +48,16 @@ export function soMotThongBao(dong, p1, p2) {
   const theo = (p) => new Map(((p && !p.loi && Array.isArray(p.danhGia)) ? p.danhGia : []).map((g) => [g.dk, g]));
   const m1 = theo(p1); const m2 = theo(p2);
   if (m1.size === 0 || m2.size === 0) return { id: dong.id, soTb: dong.soTb, ngay: dong.ngay, nhom: dong.nhom, ma: dong.ma, ketLuan: 'THIEU_PHIEU', dieuKien: [] };
-  const dieuKien = dong.dieuKien.map((dk) => soMotDieuKien(dk, dong.chu, m1.get(dk.dk), m2.get(dk.dk)));
+  const tatCa = dong.dieuKien.map((dk) => soMotDieuKien(dk, dong.chu, m1.get(dk.dk), m2.get(dk.dk)));
+  // Mệnh đề phụ "hàng thuộc ngoại lệ luật nêu" không phải một điều kiện riêng: nó chỉ quyết định điều kiện chính có áp dụng không.
+  // Cả hai phiếu cùng nhận, cùng trích nguyên văn, thì điều kiện chính được ghi là thoả nhờ ngoại lệ, kèm kết luận gốc để người đọc lại.
+  const ngoaiLe = new Map(dong.dieuKien.map((d, k) => [d.ngoaiLeCua, tatCa[k]]).filter(([chinh]) => chinh));
+  const dieuKien = tatCa.filter((x, k) => !dong.dieuKien[k].ngoaiLeCua).map((x) => {
+    const nl = ngoaiLe.get(x.dk);
+    if (!nl) return x;
+    if (nl.chot !== 'THOA') return { ...x, ngoaiLe: { chot: nl.chot, phieu: nl.phieu } };
+    return { dk: x.dk, bac: x.bac, menhDe: x.menhDe, yeuCau: x.yeuCau, loaiKhac: x.loaiKhac, phieu: x.phieu, chot: 'THOA', thoaNhoNgoaiLe: true, chotTruocNgoaiLe: x.chot, trich: nl.trich, chungLaCauKetLuan: nl.chungLaCauKetLuan === true, ngoaiLe: { chot: nl.chot, phieu: nl.phieu, menhDe: nl.menhDe } };
+  });
   const dem = (c) => dieuKien.filter((x) => x.chot === c).length;
   let ketLuan;
   if (dem('TRAI') > 0) ketLuan = 'LECH_SO_TAY';
@@ -70,6 +79,7 @@ export function soHaiPhieu(vao, phieu1, phieu2) {
   for (const x of dk) demDk[x.chot] += 1;
   const thoaTuMoTaHang = dk.filter((x) => x.chot === 'THOA' && !x.chungLaCauKetLuan).length;
   const thoaTuCauKetLuan = dk.filter((x) => x.chot === 'THOA' && x.chungLaCauKetLuan).length;
+  const thoaNhoNgoaiLe = dk.filter((x) => x.thoaNhoNgoaiLe).length;
   const lyDoLech = {};
   for (const x of dk.filter((y) => y.chot === 'LECH_PHIEU')) lyDoLech[x.lyDo] = (lyDoLech[x.lyDo] || 0) + 1;
   const theoNhom = {};
@@ -83,7 +93,7 @@ export function soHaiPhieu(vao, phieu1, phieu2) {
     const n = (theoDieuKien[x.dk] = theoDieuKien[x.dk] || { dk: x.dk, nhom: t.nhom, bac: x.bac, menhDe: x.menhDe || null, yeuCau: x.yeuCau !== false, THOA: 0, TRAI: 0, KHONG_NEU: 0, LECH_PHIEU: 0 });
     n[x.chot] += 1;
   }
-  return { moHinh: [phieu1[0] && phieu1[0].moHinh, phieu2[0] && phieu2[0].moHinh], soThongBao: that.length, theoDieuKien: Object.values(theoDieuKien), tong, soDieuKien: dk.length, demDk, thoaTuMoTaHang, thoaTuCauKetLuan, lyDoLech, theoNhom, theoBac, thongBao };
+  return { moHinh: [phieu1[0] && phieu1[0].moHinh, phieu2[0] && phieu2[0].moHinh], soThongBao: that.length, theoDieuKien: Object.values(theoDieuKien), tong, soDieuKien: dk.length, demDk, thoaTuMoTaHang, thoaTuCauKetLuan, thoaNhoNgoaiLe, lyDoLech, theoNhom, theoBac, thongBao };
 }
 
 export function veBaoCao(kq, ghiChu = '') {
@@ -107,6 +117,11 @@ export function veBaoCao(kq, ghiChu = '') {
   for (const b of Object.keys(kq.theoBac).sort()) { const x = kq.theoBac[b]; d.push(`| Bậc ${b} số | ${x.THOA} | ${x.TRAI} | ${x.KHONG_NEU} | ${x.LECH_PHIEU} |`); }
   d.push('');
   d.push(`Trong ${kq.demDk.THOA} điều kiện thoả: ${kq.thoaTuMoTaHang} có chứng lấy từ phần mô tả hàng, ${kq.thoaTuCauKetLuan} có chứng chỉ là câu kết luận của chính thông báo (chứng yếu, chỉ lặp lại kết luận).`);
+  if (kq.thoaNhoNgoaiLe > 0) {
+    d.push('');
+    d.push(`Trong đó ${kq.thoaNhoNgoaiLe} điều kiện thoả nhờ ngoại lệ mà sổ tay ghi theo luật (hàng không đạt chính điều kiện, nhưng cả hai phiếu cùng trích chữ cho thấy hàng thuộc ngoại lệ):`);
+    for (const t of kq.thongBao) for (const x of t.dieuKien.filter((y) => y.thoaNhoNgoaiLe)) d.push(`- **${t.soTb}** → ${t.ma}, điều kiện \`${x.dk}\` (trước khi xét ngoại lệ: ${x.chotTruocNgoaiLe}); ${x.ngoaiLe.menhDe}; trích: ${(x.trich || []).map((c) => `"${c}"`).join(' / ')}`);
+  }
   d.push('');
   d.push(`Lý do hai phiếu lệch: ${Object.entries(kq.lyDoLech).map(([k, v]) => `\`${k}\` ${v}`).join(', ') || 'không có'}.`);
   d.push('');
@@ -209,7 +224,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const vao = lay('vao'); const p1 = lay('phieu-1'); const p2 = lay('phieu-2');
   if (lay('ghi-vao-nen')) {
     const { taoVao } = await import('./doc-thong-bao-gpu.mjs');
-    const nen = nenVao(taoVao().dong);
+    // Kèm nhóm 4 số thì chỉ nén đầu vào của các nhóm đó (lượt đo riêng một nhóm sau khi sửa sổ tay).
+    const nhomChon = process.argv.slice(2).filter((x) => /^\d{4}$/.test(x));
+    const nen = nenVao(taoVao().dong.filter((d) => nhomChon.length === 0 || nhomChon.includes(d.nhom)));
     fs.writeFileSync(lay('ghi-vao-nen'), JSON.stringify(nen, null, 1) + '\n');
     console.log(`đã ghi đầu vào nén: ${nen.thongBao.length} thông báo, ${Object.keys(nen.dieuKien).length} mệnh đề`);
     process.exit(0);

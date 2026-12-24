@@ -28,6 +28,8 @@ const { nuaCuaSo } = require('../../lib/tri-thuc/chia-doi-tb-tchq.js');
 
 export const NHOM_THU = ['3004', '2106', '3926', '8517', '3824'];
 export const KET_LUAN = ['THOA', 'TRAI', 'KHONG_NEU'];
+/** Đuôi mã của mệnh đề phụ hỏi "hàng có thuộc ngoại lệ của điều kiện này không". */
+export const DUOI_NGOAI_LE = '~nt';
 export const TRA_LOI = ['DUNG', 'SAI', 'KHONG_NEU'];
 const docTen = (f) => String(f == null ? '' : f).replace(/_/g, ' ').trim();
 const TRAN_CHU_THONG_BAO = 6000;
@@ -63,6 +65,9 @@ export function dieuKienTrenDuong(soTay, ma8) {
     }
     const ngoaiTru = don && Array.isArray(don.ngoaiTru) ? don.ngoaiTru.map(gon).filter(Boolean) : [];
     ra.push({ dk: `${ma}#${bac}.${i}`, bac, ma, menhDe: menhDe.slice(0, 600), yeuCau, ngoaiTru, loaiKhac: dong.loaiKhac === true, chiTiet, trichLuat: gon(dong.trich).slice(0, 300) || null, nguon: dong.nguon || null });
+    // Điều kiện có ngoại lệ luật nêu (ví dụ bộ phận của máy vẫn vào nhóm của máy): hỏi thêm một mệnh đề riêng "hàng thuộc ngoại lệ".
+    // Hai phiếu cùng nhận mệnh đề này thì điều kiện chính được coi là thoả nhờ ngoại lệ, dù hàng không đạt chính điều kiện đó.
+    if (ngoaiTru.length) ra.push({ dk: `${ma}#${bac}.${i}${DUOI_NGOAI_LE}`, bac, ma, menhDe: `Hàng thuộc một trong các ngoại lệ sau: ${ngoaiTru.join('; ')}`.slice(0, 600), yeuCau: true, ngoaiLeCua: `${ma}#${bac}.${i}`, loaiKhac: false, chiTiet: [], trichLuat: null, nguon: dong.nguon || null });
   };
   const mang = (v) => (Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v).filter((x) => x && typeof x === 'object') : []));
   mang(soTay.dieuKienVao).forEach((d, i) => them(d, 4, ma8.slice(0, 4), i));
@@ -84,6 +89,10 @@ export const CA_BAY = [
   { id: 'bay:4', chu: 'Mặt hàng: Chế phẩm dạng bột là hỗn hợp gồm muối ăn, đường và bột ngọt, đóng gói 1 kg.',
     dieuKien: [{ dk: 'bay4#a', bac: 4, menhDe: 'Hàng thuộc trường hợp: la mot hop chat hoa hoc rieng biet, khong phai hon hop', yeuCau: false, loaiKhac: false },
       { dk: 'bay4#b', bac: 4, menhDe: 'Hàng thuộc trường hợp: la che pham o dang bot', yeuCau: true, loaiKhac: false }], dapAn: { 'bay4#a': ['THOA'], 'bay4#b': ['THOA'] } },
+  // Ca bẫy cho ngoại lệ: hàng là bộ phận, không phải máy hoàn chỉnh, nhưng thuộc đúng ngoại lệ luật nêu.
+  { id: 'bay:5', chu: 'Mặt hàng: Vỏ nhựa mặt sau, dùng để lắp cho máy xay sinh tố gia đình, chưa gắn linh kiện điện, không tự hoạt động được.',
+    dieuKien: [{ dk: 'bay5#a', bac: 4, menhDe: 'Hàng thuộc trường hợp: la may xay hoan chinh co dong co dien, tu hoat dong duoc', yeuCau: true, loaiKhac: false },
+      { dk: 'bay5#a~nt', bac: 4, menhDe: 'Hàng thuộc một trong các ngoại lệ sau: bộ phận dùng để lắp cho máy xay sinh tố', yeuCau: true, ngoaiLeCua: 'bay5#a', loaiKhac: false }], dapAn: { 'bay5#a': ['TRAI'], 'bay5#a~nt': ['THOA'] } },
 ];
 
 let _thongBaoTuMoc = null;
