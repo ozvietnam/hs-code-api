@@ -835,11 +835,15 @@ const thongBao = readFileSync(join(ROOT, 'data', 'luat-goc', 'thong-bao.jsonl'),
 const maCua = new Map(thongBao.map((t) => [soTb(t.so, t.nam), []]));
 for (const t of thongBao) maCua.get(soTb(t.so, t.nam)).push(t.maLucBanHanh);
 const biThay = new Map(thongBao.filter((t) => t.biThay?.length).map((t) => [soTb(t.so, t.nam), t.biThay[0].so]));
+for (const t of thongBao) for (const [, so, nam] of (t.thayThe || []).map((c) => String(c).match(/^(.+)\/(\d{4})$/) || [])) if (so) biThay.set(soTb(so, nam), t.so); // thông báo mới tự ghi nó thay thông báo nào
 for (const m of require(join(ROOT, 'data', 'tien-le-thay-the.json')).muc) biThay.set(soTb(m.cu.soHieu, m.cu.ngay), m.moi.soHieu);
+// Dòng luật cũng được dựa thẳng vào một câu chú giải chương trong kho luật (ghi mã câu), miễn câu đó gọi đúng nhóm của dòng.
+const cauLuat = new Map(readFileSync(join(ROOT, 'data', 'luat-goc', 'chuong.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((c) => [c.id, c.nguyenVan || '']));
 const loiNguon = (e) => {
   const khoa = new Map((e.sourceRefs || []).map((r) => [r.reference, soTb(r.reference, r.date || r.year)]));
   if (![...khoa.values()].some((k) => biThay.has(k))) return [];
   const loi = (e.rules || []).flatMap((r) => (r.nguon?.length ? r.nguon : [null]).map((n) => {
+    if (cauLuat.has(n)) return cauLuat.get(n).includes(String(r.hs).slice(0, 4).replace(/(..)(..)/, '$1.$2')) ? null : `dòng "${r.ifVi}" ghi ${r.hs}, câu ${n} không nói tới nhóm đó`;
     const k = khoa.get(n);
     if (!k) return `dòng "${r.ifVi}" không ghi nguồn có trong sourceRefs`;
     if (biThay.has(k)) return `dòng "${r.ifVi}" theo ${n}, đã bị ${biThay.get(k)} thay`;
@@ -856,9 +860,11 @@ check('ca ngược: dòng theo thông báo bị thay, dòng không ghi nguồn, 
   them('DM-04', (e) => { e.rules[2] = { ifVi: 'thử', hs: '5407.20.00', nguon: ['1900/TB-TCHQ'] }; }) > 0
     && them('PT-09', (e) => { e.rules.push({ ifVi: 'thử', hs: '8709.11.00' }); }) === 1
     && them('DM-04', (e) => { e.rules[2].hs = '5407.20.00'; }) > 0
-    && them('GG-12', (e) => { e.correctHs.push('5603.91.00'); }) === 1);
+    && them('DM-04', (e) => { e.sourceRefs.push({ reference: '606/TB-TCHQ', date: '2021-01-01' }); e.rules[2].nguon = ['606/TB-TCHQ']; }) > 0 // chỉ có ở trường thayThe của thông báo mới
+    && them('GG-12', (e) => { e.correctHs.push('5603.92.00'); }) === 1 && them('GG-12', (e) => { e.rules[1].hs = '4805.40.00'; }) > 0);
 check('khai theo mã của thông báo bị thay vẫn được cảnh báo (PT-09, GG-12); DM-04 giữ 5407.20.00 cho vải dạng cuộn, 5911.90.90 cho ống đã may',
-  cp.lookupByHs('87091100').some((e) => e.id === 'PT-09' && e.side === 'declared') && cp.lookupByHs('56039100').some((e) => e.id === 'GG-12' && e.side === 'declared')
+  cp.lookupByHs('87091100').some((e) => e.id === 'PT-09' && e.side === 'declared')
+    && cp.confusionAlertsFor('Giấy lọc túi trà', ['56039100']).some((e) => e.id === 'GG-12' && e.severity === 'CHECK' && /thay thế/.test(e.warningVi) && e.rules.length === 2) // CHECK: 56.03 vẫn đúng khi sợi dệt nặng hơn xơ giấy
     && ['54072000', '59119090'].every((hs) => cp.lookupByHs(hs).some((e) => e.id === 'DM-04' && e.side === 'correct')));
 
 if (failed) {

@@ -4021,17 +4021,18 @@
           ]
         },
         {
-          "ifVi": "ống địa kỹ thuật dạng ống kín 2 đầu, may từ vải dệt thoi sợi dạng dải + lớp phớt",
+          "ifVi": "ống địa kỹ thuật dạng ống kín 2 đầu, may từ vải dệt thoi sợi dạng dải (một lớp, hoặc có thêm lớp phớt)",
           "hs": "5911.90.90",
           "nguon": [
-            "657/TB-TCHQ"
+            "657/TB-TCHQ",
+            "658/TB-TCHQ"
           ]
         }
       ],
       "whyMisdeclaredVi": "Tên 'tấm bạt nhựa' khiến DN khai Chương 39; hoặc khai bạt hoàn thiện 63.06 khi vẫn dạng cuộn. Mã khai suy luận từ tên hàng khai báo và chú giải. Ống địa kỹ thuật may sẵn: 1900/TB-TCHQ (2020) xếp 5407.20.00 đã bị 657/TB-TCHQ (28/02/2022) thay thế, xếp 5911.90.90.",
       "deliberateVi": null,
       "girRule": "GIR 1 + Chú giải 1(g) Phần XI",
-      "legalBasisVi": "Chú giải 1(g) Phần XI (dải plastic rộng ≤ 5 mm là vật liệu dệt); nhóm 54.04; nhóm 54.07 phân nhóm 5407.20 (vải dệt thoi từ dải); nhóm 59.11 (mặt hàng dệt phục vụ mục đích kỹ thuật, Chú giải 7 Chương 59) cho ống địa kỹ thuật đã may",
+      "legalBasisVi": "Chú giải 1(g) Phần XI (dải plastic rộng ≤ 5 mm là vật liệu dệt); nhóm 54.04; nhóm 54.07 phân nhóm 5407.20 (vải dệt thoi từ dải); nhóm 59.11 (mặt hàng dệt phục vụ mục đích kỹ thuật, Chú giải 8 Chương 59) cho ống địa kỹ thuật đã may",
       "sourceRefs": [
         {
           "type": "TB-TCHQ",
@@ -4058,6 +4059,13 @@
           "date": "2022-02-28",
           "url": "https://www.tracuuhs.com/tin-tuc/tchq-657-2022",
           "noteVi": "Ống địa kỹ thuật HG120/120NW → 5911.90.90, thay thế 1900/TB-TCHQ"
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "658/TB-TCHQ",
+          "date": "2022-02-28",
+          "url": "https://www.tracuuhs.com/tin-tuc/tchq-658-2022",
+          "noteVi": "Ống địa kỹ thuật một lớp vải dệt thoi, kín 2 đầu → 5911.90.90"
         }
       ],
       "warningVi": "Khai 3921/3926 cho bạt PE dệt dạng cuộn → rủi ro ấn định 5407.20.00",
@@ -6557,7 +6565,8 @@
         "56"
       ],
       "correctHs": [
-        "4823.90.99"
+        "4823.90.99",
+        "5603.91.00"
       ],
       "declaredHs": [
         "5603.91.00",
@@ -6571,12 +6580,19 @@
           "nguon": [
             "2499/TB-TCHQ"
           ]
+        },
+        {
+          "ifVi": "sợi dệt nặng hơn xơ giấy (ví dụ màng lọc toàn bộ bằng polypropylene): không được xem là giấy",
+          "hs": "5603.91.00",
+          "nguon": [
+            "chuong:48:kq:13"
+          ]
         }
       ],
       "whyMisdeclaredVi": "Cùng sản phẩm được TCHQ xếp 5603.91.00 (6025/TB-TCHQ 2018) nhưng thông báo này đã bị 2499/TB-TCHQ (2020) thay thế, xếp 4823.90.99; DN dùng thông báo đã bị thay thế có rủi ro. Mã khai lấy từ chính thông báo đó.",
       "deliberateVi": null,
       "girRule": "GIR 1",
-      "legalBasisVi": "Ranh giới giấy (Chương 48) và vải không dệt (56.03) với màng xơ pha xenlulo/polyester; 2499/TB-TCHQ áp 4823.90.99",
+      "legalBasisVi": "Chú giải chi tiết Chương 48: sợi dệt có trọng lượng vượt trội thì sản phẩm không được xem là giấy và thuộc nhóm 56.03; 2499/TB-TCHQ áp 4823.90.99 cho màng 66,5 phần trăm xơ xenlulo",
       "sourceRefs": [
         {
           "type": "TB-TCHQ",
@@ -16308,7 +16324,7 @@
       "essenceTestVi": "Xe CHỞ HÀNG chỉ dùng động cơ điện, có thùng hàng, khối lượng toàn bộ ≤5 tấn (8704.60) hay xe vận chuyển loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp (8709) hay xe golf chở người (8703.10)?",
       "rules": [
         {
-          "ifVi": "xe điện 4 bánh, thùng chở hàng phía sau, 2 chỗ ngồi, chở hàng trong sân golf/khu nghỉ dưỡng",
+          "ifVi": "xe điện 4 bánh, thùng chở hàng phía sau, 2 chỗ ngồi, chở hàng trong sân golf, kể cả dùng trong nhà kho của sân golf",
           "hs": "8704.60.29",
           "nguon": [
             "23956/TB-CHQ",
