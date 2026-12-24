@@ -4,7 +4,36 @@
  "nguonLoai": "CLAUDE_DUYET",
  "ghiChu": "Tên dữ kiện do người hoặc Claude xếp tay sau khi đọc, thắng bộ luật đề xuất của lib/ban-chat/luat-xep-truc.js. Sửa tệp này rồi chạy node scripts/ban-chat/dung-anh-xa.mjs --ghi.",
  "ghiChuXacNhanKhongDung": "Chỉ NGƯỜI soát được ghi vào xacNhanKhongDung, máy và AI không ghi. Dạng: mã nhóm 4 số, rồi id của nét (chatLieu, dang, congDung, lamViec, cheBien), rồi nguoiSoat (tên người soát) và ngay (năm-tháng-ngày). Thiếu tên hoặc ngày thì lời xác nhận không có giá trị và thẻ vẫn ghi máy chưa thấy.",
- "xacNhanKhongDung": {},
+ "xacNhanKhongDung": {
+  "2106": {
+   "lamViec": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  },
+  "3824": {
+   "lamViec": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  },
+  "3926": {
+   "cheBien": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  },
+  "8517": {
+   "chatLieu": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   },
+   "cheBien": {
+    "nguoiSoat": "CEO",
+    "ngay": "2026-12-24"
+   }
+  }
+ },
  "ghiDe": {
   "aoBarongTagalog": "ten.loaiHang",
   "banKinhGiaCongTien": "lamViec.thongSoVanHanh",
@@ -13,6 +42,7 @@
   "boPhanThitGiaCam": "dang.hinhThai",
   "caBot": "ten.loaiHang",
   "canhKhongNhoHonThan": "dang.kichThuoc",
+  "che_pham_san_xuat_do_uong_dua_tren_chat_thom": "congDung.dungCho",
   "chiCoRanhTieng": "dang.cauTao",
   "chiHoacChuYeu": "congDung.dungCho",
   "chiSoIot": "dang.tinhChatLyHoa",
@@ -65,6 +95,7 @@
   "hieuChinhThiLuc": "congDung.dungCho",
   "honHopHfc": "chatLieu.thanhPhanHamLuong",
   "honHopHoaChatVoiThucPham": "chatLieu.thanhPhanHamLuong",
+  "hon_hop_hoa_chat_voi_thuc_pham_co_gia_tri_dinh_duong_dung_che_bien_thuc_pham": "chatLieu.thanhPhanHamLuong",
   "hopDungThuocLaDieu": "ten.loaiHang",
   "hopDungThuocLaTrangTri": "ten.loaiHang",
   "hopKimNhom": "chatLieu.vatLieu",
@@ -115,7 +146,9 @@
   "thamCauNguyen": "ten.loaiHang",
   "thePhanDoan": "dang.hinhThai",
   "thichHopLamBangMucMayChu": "congDung.dungCho",
+  "thuc_pham_bao_ve_suc_khoe_du_hoat_chat_dieu_tri_phong_benh_cu_the": "chatLieu.thanhPhanHamLuong",
   "thuyTinhQuangHoc": "chatLieu.vatLieu",
+  "truyen_hoac_nhan_am_thanh_hinh_anh_du_lieu_giua_hai_diem_qua_mang": "congDung.dungCho",
   "tuHutHoiDoc": "ten.loaiHang",
   "tuLanh": "ten.loaiHang",
   "tu_bo_dong_vat_linh_truong": "ten.loaiHang",
