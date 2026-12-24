@@ -8,6 +8,7 @@ const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.MIC_OFF = '1';
 process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
+process.env.CLASSIFY_BUDGET_MS = '285000'; // máy bận: lần chạy đầu nạp dữ liệu nguội hết giờ thì động cơ bỏ lượt AI sau, hai lần chạy lệch nhau
 for (const k of ['HS_CA_TUONG_TU']) delete process.env[k];
 const llmTier = require('../lib/llm-tier');
 let script = []; let calls = [];
