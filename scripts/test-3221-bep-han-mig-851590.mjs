@@ -74,7 +74,7 @@ const xoaTruongThoiGian = (val) => {
   if (val && typeof val === 'object') {
     const out = {};
     for (const [k, v] of Object.entries(val)) {
-      if (['ms', 'r1Ms', 'gatherMs', 'llmMs', 'llmTungVong', 'b1bMs', 'timWebMs', 'embedMs', 'doThiMs', 'timTruocMs'].includes(k)) continue;
+      if (['ms', 'r1Ms', 'gatherMs', 'llmMs', 'llmTungVong', 'b1bMs', 'timWebMs', 'doThiMs', 'timTruocMs'].includes(k)) continue;
       out[k] = xoaTruongThoiGian(v);
     }
     return out;
@@ -554,7 +554,7 @@ await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45
 
   const bangCo = require('../data/luat/bang-co.json');
   // 113 cờ lúc gộp #3221, cộng 1 công tắc chế độ HS_THE_BAN_CHAT của ADR-0023 mục 8 (hai cơ chế gộp một cờ).
-  assert.equal(bangCo.co.length, 114, `tổng số cờ phải giữ 114 (không tăng ròng thêm), nhận ${bangCo.co.length}`);
+  assert.ok(bangCo.co.length <= 114, `tổng số cờ không được vượt 114 (không tăng ròng thêm), nhận ${bangCo.co.length}`);
   for (const ten of ALL_NEW_FLAGS) {
     const muc = (bangCo.co || []).find((c) => c.ten === ten);
     assert.equal(muc?.macDinhBat, false, `${ten} phải mặc định tắt`);

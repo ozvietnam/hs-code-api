@@ -15,7 +15,7 @@ Tài liệu này chốt khế ước kỹ thuật cho phần thi công mục 6 v
 3. `lib/tri-thuc/trich-thong-so.js` (`trichThongSoTuMoTa`): bộ trích con số và đơn vị.
 4. `lib/tri-thuc/chia-doi-tb-tchq.js` (`nuaCuaSo`): thông báo thuộc nửa thử chỉ dùng để đo, không bao giờ đúc thành tri thức.
 5. Ô `issuedDate` của `data/precedents.json` và ô `ngay` của `data/luat-goc/thong-bao.jsonl`.
-6. `lib/tien-le-thay-the.js` (`thayTheCua`, `danhSach`) và bảng `data/tien-le-thay-the.json`: quan hệ sửa đổi, thay thế giữa các thông báo.
+6. `lib/tien-le-thay-the.js` (`thayTheCua`, `danhSach`) đọc `data/luat-goc/thong-bao.jsonl`: quan hệ sửa đổi, thay thế giữa các thông báo.
 
 ## 2. Tách thông báo theo nét — `lib/ban-chat/tach-thong-bao.js`
 
@@ -180,7 +180,7 @@ Ba ô `bcCu*` có vì trên máy thật khoảng 19 trên 20 lượt bộ đi b�
 - Hiện 1.259 trên 1.269 thẻ còn ít nhất một nét `CHUA_THAY` và chưa có lời xác nhận nào của người soát, nên trên thực tế mức bắt soát chỉ bật khi hai mô tả **trùng nguyên văn**. Đo lại trên kho thật sau khi siết: vẫn 11 mục có thông báo trùng mô tả khác mã, 4 mục lên mức bắt soát (cả 4 đều do trùng nguyên văn), 7 mục cảnh báo; mã băm đầu ra khi bật công tắc không đổi so với trước khi siết. Muốn luật bắt được nhiều hơn phải có người soát xác nhận thẻ từng nhóm và có giá trị trên trục của từng thông báo (việc ở mục 7).
 - Bộ trích con số sẵn có bỏ qua con số đi sau dấu so sánh (lớn hơn, nhỏ hơn), nên hàm lượng dạng khoảng thường không đọc ra.
 - Kho tiền lệ có mục trùng số hiệu với mô tả hơi khác nhau; danh sách lệch có thể nêu một số hiệu hai lần.
-- **Đã sửa ở đơn vị hoàn tất (mục 5, phần E):** phép đối chiếu tiền lệ của bộ đi bậc trước đây đọc thẳng `data/precedents.json`, không qua bảng thông báo đã bị thay thế. Nay nó bỏ thông báo đã bị thay thế bằng chính bảng `data/tien-le-thay-the.json` mà `lib/data.js` dùng, mặc định bật, tắt khẩn cấp bằng `HS_LOC_TB_THAY_THE=false`.
+- **Đã sửa ở đơn vị hoàn tất (mục 5, phần E):** phép đối chiếu tiền lệ của bộ đi bậc trước đây đọc thẳng `data/precedents.json`, không qua bảng thông báo đã bị thay thế. Nay nó bỏ thông báo đã bị thay thế bằng chính danh sách của `lib/tien-le-thay-the.js` mà `lib/data.js` dùng, mặc định bật, tắt khẩn cấp bằng `HS_LOC_TB_THAY_THE=false`.
 - Hai phiếu đọc chỉ nhận điều cả hai phiếu cùng trích nguyên văn. Câu hỏi phủ định mà thông báo không nói thẳng (hàng không chứa chất nào đó) vì vậy thường không được nhận, và bảng anh em dừng lại hỏi. Hai nhóm thử `2106, 3824` chưa có bảng anh em nên chưa dò được cổng 10.
 - Bảng đấu nối (`data/luat/dau-noi.json`): hai đường `/api/classify` và `/api/suggest` đã khai cờ `HS_THE_BAN_CHAT` ở kho sổ tay nhóm và ghi chú ở kho tiền lệ. `data/ban-chat/` chưa là một kho riêng trong bảng đó; nó được khai lớp `BO_TRO` ở `data/lop-kho.json`.
 

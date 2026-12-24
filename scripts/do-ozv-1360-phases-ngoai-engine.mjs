@@ -16,7 +16,6 @@ process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.HS_HO_SO = process.env.HS_HO_SO || 'off';
 delete process.env.ZAI_WEB_FACTS;
-delete process.env.HS_EMBED_POOL;
 process.env.CLASSIFY_BUDGET_MS = '285000';
 
 const TEN = 'cốc giữ nhiệt chân không (bình chân không)';
