@@ -278,7 +278,10 @@ try {
       (r4411.hsListings || []).some((l) => l.soHieu === '121/QĐ-BCT' && /2,59%–39,88%/.test(l.dieuKien || '') && /19\/01\/2031/.test(l.dieuKien || '')),
       r4411.hsListings,
     );
+    // Neo ngày: từ 01/02/2027 văn bản này có hiệu lực, không còn là "sắp".
+    const dongHo = Date.now; Date.now = () => Date.parse('2026-12-24T05:00:00Z');
     const r8408 = buildTaxLookup('84081090', { origin: 'CN' });
+    Date.now = dongHo;
     check(
       'tax 84081090 giữ văn bản sắp hiệu lực 88/2026/TT-BXD (2027-02-01) ở legalDocs & hsListings (active=false)',
       (r8408.legalDocs || []).some((d) => d.code === '88/2026/TT-BXD' && d.status === 'CHUA_CO_HIEU_LUC' && d.effectiveFrom === '2027-02-01')
@@ -390,7 +393,8 @@ try {
       { v1: gVatNull1.vatReduction, v2: gVatNull2.vatReduction },
     );
 
-    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', gon: true });
+    // Neo ngày: noteVi dẫn 174/2025/NĐ-CP, hết hiệu lực từ 01/01/2027.
+    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', now: '2026-12-24', gon: true });
     check(
       '#3086 L6 VAT loại trừ (22021020): eligible=false giữ nguyên noteVi giải thích loại trừ phụ lục',
       gVatExcl.vatReduction?.eligible === false
