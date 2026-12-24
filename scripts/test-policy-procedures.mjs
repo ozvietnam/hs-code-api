@@ -11,7 +11,7 @@
  *   3. Toàn biểu 11.871 mã HS8:
  *      - Mọi mã trả `cam-nhap-khau` (61 mã) đều có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`,
  *        `LISTING_CAM_NHAP_KHAU`, hoặc chữ cấm nhập khẩu rõ ràng (`cấm nhập khẩu` / `cấm NK` / `cấm XK, NK` / `cấm ĐTKD`).
- *      - Các mã `BLOCKING` rỗng thủ tục CHỈ gồm đúng 17 mã thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`), 0 mã `BLOCKING` nào khác rỗng thủ tục.
+ *      - Các mã `BLOCKING` rỗng thủ tục CHỈ gồm đúng 16 mã thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`), 0 mã `BLOCKING` nào khác rỗng thủ tục.
  *   4. 8 mã thuốc lá `24011010..24013090` chỉ giữ 1 thủ tục giấy phép (`giay-phep-nhap-khau`),
  *      không trùng `gp-nk`, trong khi mã hạn ngạch thuần (17019990, 2501*) vẫn giữ `gp-nk`.
  *   5. Chống ReDoS trong `mergeBlockingPolicyProcedures` (< 2.000 ms trên 40.000 từ lặp).
@@ -47,10 +47,10 @@ function check(name, cond, detail) {
   }
 }
 
-const M15_M23_ONLY_17 = [
+const M15_M23_ONLY_16 = [
   '26202100', '26206000', '26209100', '28521090', '29038100', '29038200',
   '29081100', '29081900', '29104000', '29105000', '29189100', '29201100',
-  '29241210', '29241220', '29252100', '29308000', '29372900',
+  '29241210', '29241220', '29252100', '29308000',
 ].sort();
 
 const jsonDb = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'policy-procedures.json'), 'utf8'));
@@ -102,9 +102,9 @@ check(
 
 const lk2937 = buildTaxLookup('29372900', { origin: 'CN' });
 check(
-  'M15 29372900: KHÔNG gắn cam-nhap-khau hay giay-phep-nhap-khau, câu M15 vẫn nằm trong policyLines',
-  codesOf('29372900').length === 0
-    && (lk2937.policyProcedures || []).length === 0
+  'M15 29372900: KHÔNG gắn cam-nhap-khau hay giay-phep-nhap-khau (chỉ thủ tục dược, vì hormon nằm trong danh mục thuốc độc 09/2024/TT-BYT), câu M15 vẫn nằm trong policyLines',
+  codesOf('29372900').join() === 'duoc'
+    && (lk2937.policyProcedures || []).map((p) => p.code).join() === 'duoc'
     && (lk2937.policyLines || []).some((l) => l.level === 'BLOCKING' && /01\/2024\/TT-BNNPTNT M15/i.test(l.text)),
   { c: codesOf('29372900'), lines: lk2937.policyLines?.map((l) => l.text) },
 );
@@ -207,10 +207,10 @@ check(
   { camTotal, badCam },
 );
 check(
-  `quét toàn biểu ${allHs8.length} mã: mã BLOCKING rỗng thủ tục chỉ gồm đúng 17 mã thuần M15/M23 (0/${blockingTotal - 17} mã BLOCKING khác bị rỗng)`,
-  blockingTotal === 3765
-    && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_17)
-    && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_17),
+  `quét toàn biểu ${allHs8.length} mã: mã BLOCKING rỗng thủ tục chỉ gồm đúng 16 mã thuần M15/M23 (0/${blockingTotal - 16} mã BLOCKING khác bị rỗng)`,
+  blockingTotal > 0 // số mã chặn đổi theo mỗi lần đồng bộ sổ văn bản nên không ghim; từng luật có ca riêng ở test-danh-muc-doi-chieu
+    && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_16)
+    && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_16),
   { blockingTotal, emptyHelperList, emptyLookupList },
 );
 check(
