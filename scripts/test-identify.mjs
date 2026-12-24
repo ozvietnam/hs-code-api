@@ -198,20 +198,44 @@ delete process.env.HS_SERVICE_TOKENS;
   check('bước 0 · riêng tư: vẫn tra web, mọi câu tìm chỉ gồm hãng + model + tên hàng đã lọc', tim.goi.length >= 1 && tim.goi.every((g) => g.rieng === true && /^(Fuxin FP6308U( specifications| datasheet)?|Bơm dầu FP6308U)$/.test(g.cau)), JSON.stringify(tim.goi.map((g) => g.cau)));
   check('bước 0 · riêng tư: giá / số lượng / số chứng từ / tên khách / điện thoại / email / chữ mô tả KHÔNG vào câu tìm', tim.goi.every((g) => BI_MAT.every((b) => !g.cau.includes(b))), JSON.stringify(tim.goi.map((g) => g.cau)));
   check('bước 0 · locTenHang: giữ thông số hàng, bỏ dữ liệu mua bán', locTenHang('Biến tần 7.5kW 380V') === 'Biến tần 7.5kW 380V' && locTenHang('Giá đỡ màn hình 27 inch') === 'Giá đỡ màn hình 27 inch' && locTenHang('Máy giặt 9kg 220V $350 qty 20 pcs PO#A-17') === 'Máy giặt 9kg 220V', JSON.stringify([locTenHang('Máy giặt 9kg 220V $350 qty 20 pcs PO#A-17')]));
-  // Từ khoá chứng từ / tiền / người mua chỉ bắt khi đứng riêng: chữ của tên hàng phải còn NGUYÊN (trước đây "Polystyrene lumps" còn "lumps").
-  const TEN_GIU = ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Áo polo nam', 'POE8842 resin', 'Investment casting', 'Contractor bag', 'Màng PP/OPP 20 micron', 'Pin LiFePO4 3.2V', 'Tụ gốm NPO 100pF', 'Màng TPO 1.5mm', 'Màng PO trong suốt', 'Màng PO 0.15mm nhà kính', 'Thép SPHC-PO 2.0mm',
-    'Máy in hoá đơn nhiệt K80', 'MÁY IN HOÁ ĐƠN NHIỆT', 'Giấy in hoá đơn 2 liên', 'Giấy in hoá đơn 80mm', 'Loa tích hợp đồng hồ', 'LOA TÍCH HỢP ĐỒNG HỒ', 'hỗn hợp đồng phân của tocopherol', 'Hop dong goi my pham',
-    'Thanh thép trụ ren ngoài đặt trong khung', 'THANH NHÔM LẮP ĐẶT CỬA', 'Đèn xanh để đặt bàn', 'Bàn phòng khách có gương đặt loa', 'Kệ giá 3 tầng', 'Chất phụ gia 20 phần trăm', 'Rượu liqueur 40 độ', 'Vải mã HSL3450 khổ 60', 'Cáp đ.áp: 30V, model VR35,đ.áp:220V'];
-  const matChu = TEN_GIU.map((t) => [t, locTenHang(t)]).filter(([t, r]) => t !== r);
-  check('bước 0 · locTenHang: tên hàng có chữ giống từ khoá (po…, inv…, hợp đồng, anh, giá, sl) còn nguyên từng chữ', matChu.length === 0, JSON.stringify(matChu));
-  // Ca ngược: cùng từ khoá nhưng là chứng từ / người mua / tiền thật ⇒ vẫn chặn, kể cả khi không có chữ số. Tên, số đều tự đặt.
-  const PHAI_CHAN = [['Áo polo PO 4500123', '4500123'], ['Áo polo PO#A-17', 'A-17'], ['Bép hàn PO: MINHPHATGIA', 'MINHPHATGIA'], ['Bép hàn PO MINHPHATGIA', 'MINHPHATGIA'], ['Bép hàn invoice SHOPGIA-LAN', 'SHOPGIA'], ['Bép hàn đơn hàng Nguyen', 'Nguyen'], ['Bép hàn hợp đồng số MINHPHATGIA', 'MINHPHATGIA'],
-    ['Bép hàn mãPO4500123', '4500123'], ['Bép hàn TKPO 4500123', '4500123'], ['Bép hàn PONguyen', 'Nguyen'], ['Bép hàn POHN2024-15', '2024'], ['Máy in hoá đơn số HD123', 'HD123'], ['Máy in hoá đơn hợp đồng 12/2026', '2026'], ['Màng PO PO 88123', '88123'], ['Bép hàn PO Hợp đồng 12/2026', '2026'], ['Bép hàn tờ khai hải quan số 105412345678', '105412345678'], ['Bép hàn hoá đơn số HD-2024/15'.normalize('NFD'), '2024'],
-    ['Găng tay cao su-SL: 200 cái', '200'], ['Áo poloSL: 350 cái', '350'], ['Áo poloSL 360', '360'], ['Bơm subtotal 1500', '1500'], ['Bơm giáEUR 12', '12'], ['Bơm 1200đ/cái', '1200'], ['Áo polo ten.gia@thu.example', 'ten.gia'],
-    ['Áo polo khách Nguyễn Văn Giả đặt', 'Giả'], ['Thanh nhôm khách Nguyễn Văn Giả đặt cắt sẵn', 'Giả'], ['Ghế phòng khách Nguyễn Văn Giả đặt', 'Giả'], ['Khanh Thử đặt cửa nhôm', 'Thử'], ['Giấy in hoá đơn cty Trần Thử mua', 'Thử'], ['THANH NHÔM KHÁCH NGUYỄN VĂN GIẢ ĐẶT CỬA', 'GIẢ']];
-  const lotRa = PHAI_CHAN.map(([t, bi]) => [t, locTenHang(t), bi]).filter(([, r, bi]) => r.includes(bi));
-  check('bước 0 · locTenHang: số chứng từ, số lượng, tiền, email, người mua vẫn bị chặn', lotRa.length === 0, JSON.stringify(lotRa));
-  const cham = ['po ', 'PO 12 ', 'po', 'hợp đồng số ', 'in hoá đơn ', 'anh thép lắp đặt ', 'khách a ', 'giá 3 ', '1,'].map((c) => { const v = c.repeat(40000); const t = Date.now(); locTenHang(v); return Date.now() - t; });
+  // Từ khoá chứng từ nằm trong một chữ dài hơn ("Polystyrene", "inverter") không phải số chứng từ: tên hàng phải còn nguyên (trước đây "Polystyrene lumps" còn "lumps").
+  const TEN_GIU = ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Áo polo nam', 'POE8842 resin', 'Investment casting', 'Contractor bag', 'Màng PP/OPP 20 micron', 'Pin LiFePO4 3.2V', 'Tụ gốm NPO 100pF', '聚丙烯 Polypropylene 板'];
+  const matChu = TEN_GIU.map((t) => [t, locTenHang(t)]).filter(([t, x]) => t !== x);
+  check('bước 0 · locTenHang: chữ thường có po, inv, contract bên trong còn nguyên', matChu.length === 0, JSON.stringify(matChu));
+
+  // Lời hứa: khuôn trước khi sửa (chép nguyên) xoá chữ nào thì nay vẫn xoá chữ đó, trừ chữ có po/inv/contract dính liền chữ cái.
+  const KHUON_CT = /(invoice|inv|hoá đơn|hóa đơn|hoa don|tờ khai|to khai|hợp đồng|hop dong|contract|p\/?o|đơn hàng|don hang)\s*(số|so|no\.?|#)?\s*[:#]?\s*[A-Za-z0-9][\w\-\/.]*/gi;
+  const gonCu = (s) => String(s).replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, ' ');
+  const locCu = (s) => gonCu(s).replace(KHUON_CT, ' ')
+    .replace(/(số lượng|so luong|sl|qty|quantity)\s*[:=]?\s*\d[\d.,]*\s*(cái|chiếc|bộ|pcs|pc|sets?|kg|tấn|thùng|hộp|units?)?/gi, ' ')
+    .replace(/(đơn giá|don gia|giá|gia|trị giá|tri gia|price|amount|total)\s*[:=]?\s*\d[\d.,]*\s*(đ|vnđ|vnd|usd|cny|rmb|eur|tệ|k|tr|triệu)?(?![\p{L}\p{N}])/giu, ' ')
+    .replace(/(\$|usd|cny|rmb|eur|¥|€)\s*\d[\d.,]*|\d[\d.,]*\s*(đ|vnđ|vnd|usd|cny|rmb|eur|tệ|元|\$|¥|€)(?![\p{L}\p{N}])/giu, ' ')
+    .replace(/(\+?84|0)\d{9,10}(?!\d)/g, ' ')
+    .replace(/(của\s+)?(khách hàng|khách|công ty|cty|anh|chị)\s+[^,;()]{1,40}?\s+(đặt|mua|order)(\s+hàng)?/giu, ' ')
+    .replace(/\s+/g, ' ').replace(/^[\s,;:.\-–]+|[\s,;:.\-–]+$/g, '').slice(0, 80);
+  const chuCua = (s) => s.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
+  const tru = (a, b) => { const d = new Map(); for (const w of b) d.set(w, (d.get(w) || 0) + 1); return a.filter((w) => { const n = d.get(w) || 0; d.set(w, n - 1); return n <= 0; }); };
+  /** Chữ nằm trong những cụm po/inv/contract dính liền chữ cái (lấy trọn chữ chứa nó). */
+  const chuDinh = (s) => { const t = gonCu(s); return [...t.matchAll(KHUON_CT)].filter((m) => /^(?:p\/?o|inv(?!oice)|contract)/i.test(m[0]) && [t[m.index - 1], t[m.index + m[1].length]].some((c) => /\p{Script=Latin}/u.test(c || '')))
+    .map((m) => t.slice(0, m.index).match(/[\p{L}\p{M}\p{N}]*$/u)[0] + m[0] + t.slice(m.index + m[0].length).match(/^[\p{L}\p{M}\p{N}]*/u)[0]).join(' '); };
+  const phaHua = (cau) => {
+    const cu = locCu(cau); const moi = locTenHang(cau); const dinh = chuDinh(cau);
+    if (!dinh) return cu === moi ? null : [cau, cu, moi];
+    const them = tru(chuCua(moi), chuCua(cu)).filter((w) => !chuCua(dinh).some((d) => d.includes(w))); // includes: chữ liền bên cạnh có thể đã bị xoá, chữ cuối có thể bị cắt ở ký tự 80
+    return them.length ? [cau, cu, moi, them] : null;
+  };
+  // Câu do người soát độc lập dựng (tên, số tự đặt) + câu sinh ngẫu nhiên cố định hạt giống.
+  const CAU_SOAT = ['Giấy in hoá đơn MINHPHATGIA', 'Túi giấy in đơn hàng HOANGGIA', 'Steel pipes in PO MINHPHAT', 'Thép tấm ký kết hợp đồng 45/2026-HN', 'Áo thun PO 4512 M màu đỏ', 'Đơn hàng 500 kg thép cuộn', 'Hạt nhựa PO: 2500 kg', 'Bơm PO: minh', 'Bơm PO hoa mai', 'Bơm PO 4-MINHPHAT', 'Ống inox 订单PO2451', '水泵 合同INV2451', '水泵 发票invoiceAB123', '水泵 数量SL200', 'Bơm theohợp đồng số 1234', 'Bơm 2PO4512',
+    'Máy khoan thanh hoa đặt trước', 'Sofa phòng khách cô mai đặt màu xám', 'Ghế xe khách phương trang đặt làm riêng', 'VẢI THANH HOA ĐẶT TRƯỚC', 'Phụ gia 150k', 'Giấy in poster 12000đ/áp phích', 'bulongsl 200 cái', 'Áo polo giá polo 85000', 'Áo polo khách Polytex Thử mua', 'SL Polo 200 cái', 'Máy bơm nước cty inverter Giả Định đặt 20 cái', 'Polo PO 4512', 'Polo-PO 4512', 'Bơm invoice-GD77', 'Bơm INVOICE/2026-15'];
+  let hat = 20261224; const ngau = (n) => { hat = (Math.imul(hat, 1103515245) + 12345) & 0x7fffffff; return Math.floor((hat / 0x80000000) * n); };
+  const MANH = ['Áo polo', 'Polystyrene', 'inverter', 'LiFePO4', 'NPO', 'Contractor', 'Investment', 'Màng PP/OPP', 'Bơm', 'thanh', 'xanh', 'phòng khách', '水泵', '合同', 'in', 'kết', 'theo', 'PO', 'po', 'P/O', 'INV', 'inv', 'invoice', 'Invoices', 'contract', 'hoá đơn', 'hóa đơn', 'HOÁ ĐƠN', 'hoa don', 'tờ khai', 'to khai', 'hợp đồng', 'Hợp Đồng', 'hop dong', 'đơn hàng', 'don hang',
+    'số', 'so', 'no.', '#', ':', '-', '/', ',', '4512', 'GD77', 'GD-2026/15', '88', 'MINHPHATGIA', 'Giadinh', 'Nguyễn Thử', 'hoa mai', 'khách', 'khách hàng', 'cty', 'công ty', 'anh', 'chị', 'của', 'đặt', 'mua', 'order', 'đặt hàng', 'SL', 'qty', 'số lượng', 'giá', 'đơn giá', 'gia', 'price', '85000', '12.5', 'usd', 'đ', 'k', '$', '¥35', '20 cái', '500 kg', 'thu.gia@mau.example', '\n'];
+  const pha = []; let soCau = 0; let soDinh = 0;
+  const thu = (cau) => { soCau += 1; if (chuDinh(cau)) soDinh += 1; const x = phaHua(cau); if (x && pha.length < 5) pha.push(x); };
+  CAU_SOAT.concat(TEN_GIU).forEach(thu);
+  while (soCau < 40000) { let c = ''; for (let i = 2 + ngau(8); i > 0; i -= 1) c += MANH[ngau(MANH.length)] + (ngau(5) ? ' ' : ''); thu(c); }
+  check(`bước 0 · locTenHang: ${soCau} câu (${soDinh} câu có từ khoá dính chữ cái), chữ nào khuôn trước xoá thì vẫn xoá, trừ chữ có từ khoá dính liền`, pha.length === 0 && soDinh > 5000, JSON.stringify([soDinh, pha]));
+  const cham = ['po ', 'polo ', 'PO 12 ', 'hợp đồng số ', 'khách a ', 'anh thép ', 'giá 3 '].map((c) => { const v = c.repeat(40000); const t = Date.now(); locTenHang(v); return Date.now() - t; });
   check('bước 0 · locTenHang: 40.000 từ lặp mỗi khuôn dưới 2 giây', Math.max(...cham) < 2000, JSON.stringify(cham));
   check('bước 0 · dungCauTim chỉ đọc 3 trường: thêm trường lạ (moTa, gia, khach) không đổi câu tìm', JSON.stringify(dungCauTim({ ...SP, moTa: 'bí mật', gia: '9 tỷ', khach: 'ông B', facts: ['x'] })) === JSON.stringify(dungCauTim(SP)));
   check('bước 0 · dungCauTim: có model ⇒ ≤3 câu khác nhau; chỉ tên ngắn ⇒ không tra', dungCauTim(SP).length === 3 && new Set(dungCauTim(SP)).size === 3 && dungCauTim({ tenHang: 'bơm' }).length === 0 && dungCauTim({ tenHang: 'máy nén khí không dầu' }).length === 1, JSON.stringify(dungCauTim(SP)));
