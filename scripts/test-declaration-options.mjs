@@ -28,7 +28,7 @@ const mat = o.find((x) => x.kind === 'THEO_VAT_LIEU');
 check('Leapmotor: có phương án 7326.90.99 theo vật liệu', mat?.hs === '73269099', kinds(o));
 check('đường vật liệu: rủi ro CAO + nhắc Chú giải 2 Phần XVII + Phần XV (công dụng chung)', mat?.ruiRo === 'CAO' && /Chú giải 2\(b\)\+3 Phần XVII/.test(mat.ruiRoVi) && /công dụng chung/.test(mat.ruiRoVi) && /Phần XV/.test(mat.dieuKienVi), JSON.stringify(mat));
 check('mã chọn đứng đầu, CHON, khuyenNghi duy nhất, rủi ro THAP (CHOT, không cờ)', o[0].kind === 'CHON' && o[0].hs === '87082999' && o[0].khuyenNghi === true && o.filter((x) => x.khuyenNghi).length === 1 && o[0].ruiRo === 'THAP', JSON.stringify(o[0]));
-check('mã chọn: điều kiện ghi Đã kiểm + Cần xác nhận, căn cứ có GIR', /Đã kiểm: Dập định hình/.test(o[0].dieuKienVi) && /Cần xác nhận: Độ dày/.test(o[0].dieuKienVi) && /^GIR 1: /.test(o[0].canCuVi));
+check('mã chọn: điều kiện ghi Đã kiểm + Cần xác nhận, căn cứ không mang quy tắc AI khai (top.gir)', /Đã kiểm: Dập định hình/.test(o[0].dieuKienVi) && /Cần xác nhận: Độ dày/.test(o[0].dieuKienVi) && /^Tấm bảo vệ gầm/.test(o[0].canCuVi));
 check('8708.99.99 là CUNG_NHOM; AI đã loại 7326 → gộp vào phương án vật liệu (ghiChuVi), không trùng mã', o.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87089999') && /Chú giải 2\(b\) Phần XVII/.test(mat.ghiChuVi || '') && new Set(o.map((x) => x.hs)).size === o.length, kinds(o));
 check('tên tiếng Việt cho dòng "Loại khác" ghép tên nhóm', /Bộ phận và phụ kiện của xe có động cơ.*Loại khác/.test(o[0].nameVi) && /sắt hoặc thép.*Loại khác/.test(mat.nameVi), JSON.stringify([o[0].nameVi, mat.nameVi]));
 

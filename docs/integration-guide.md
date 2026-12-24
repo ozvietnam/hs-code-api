@@ -46,19 +46,7 @@ curl -X POST https://.../api/suggest \
       "learnedPenalty": null
     }
   ],
-  "girRulesApplied": [
-    {
-      "rule": "GIR 6",
-      "ruleKey": "6",
-      "titleVi": "Phân loại ở cấp phân nhóm",
-      "textVi": "Việc phân loại ở cấp phân nhóm được xác định theo nội dung của phân nhóm...",
-      "basis": "LLM_ASSERTED",
-      "confidence": "low",
-      "reasonVi": "Mô hình tự khai đã áp dụng quy tắc này. Chưa được hệ thống kiểm chứng độc lập.",
-      "evidence": { "raw": "GIR 6" },
-      "source": "LLM output (unverified)"
-    }
-  ],
+  "girRulesApplied": [],
   "girDisclaimer": "Trích dẫn GIR là căn cứ tham khảo do hệ thống suy ra, KHÔNG phải phán quyết...",
   "canCuPhapLy": {
     "vanBan": { "soHieu": "85/2026/TT-BTC", "hieuLucTu": "2026-09-15", "congBao": "Công báo số 409 ngày 18-07-2026" },
@@ -291,8 +279,25 @@ code. Nay đã tách bạch:
 |---|---|---|
 | `RULE_TABLE` | Bảng quyết định do người soạn, có dẫn văn bản gốc | ✅ Được |
 | `DETERMINISTIC` | Code suy ra từ tín hiệu chắc chắn | ✅ Được |
-| `HEURISTIC` | Bảng chưa duyệt, hoặc câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ Cần người kiểm chứng |
-| `LLM_ASSERTED` | Mô hình tự khai, chưa kiểm chứng | ❌ Không |
+| `HEURISTIC` | Câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ Cần người kiểm chứng |
+
+Từ 24/12/2026 (#3229) quy tắc do AI tự khai không ra phản hồi nữa: không còn mục nào mang `LLM_ASSERTED`, và `suggestions[]` không
+còn trường `gir`. `girRulesApplied` **thường là mảng rỗng**; chỉ có mục khi bảng quyết định đã duyệt chốt mã. Rỗng nghĩa là kho chưa có
+căn cứ để trích, không phải lỗi. Một mục trông như sau:
+
+```json
+{
+  "rule": "GIR 6",
+  "ruleKey": "6",
+  "titleVi": "Phân loại ở cấp phân nhóm",
+  "textVi": "Việc phân loại ở cấp phân nhóm được xác định theo nội dung của phân nhóm...",
+  "basis": "RULE_TABLE",
+  "confidence": "high",
+  "reasonVi": "Đầu nối và các bộ phận dùng để nối cho dây dẫn và cáp (đầu cốt, đầu nối dây, giắc nối dây)...",
+  "evidence": { "group": "heading:8536", "decidedHs": "85369012", "ruleId": "r-conn-lt16", "girRaw": "GIR 6", "tableVerified": true },
+  "source": "Biểu thuế 2026 dòng 8536.90.12; TB 3055, 3205, 6200, 6201/TB-TCHQ"
+}
+```
 
 ERP nên hiển thị `basis` ngay cạnh mỗi trích dẫn — người khai phải biết chỗ nào
 chắc, chỗ nào cần tự xác minh trước khi ký tờ khai.

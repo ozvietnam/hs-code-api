@@ -123,8 +123,8 @@
       "summary": "Gợi ý mã HS bằng AI + audit GIR",
       "when": "Việc lõi: NV nhập mô tả hàng → AI trả top 3 mã kèm confidence, lý do, quy tắc GIR đã áp dụng.",
       "request": "curl -X POST https://hs-kb.uythacnhapkhau.com/api/suggest \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"description\": \"Máy bơm nước ly tâm Pentax 1.5HP 220V\",\n    \"options\": { \"topReranked\": 3 }\n  }'",
-      "response": "{\n  \"suggestions\": [\n    {\n      \"hsCode\": \"84137090\",\n      \"nameVi\": \"Bơm chất lỏng khác, loại khác\",\n      \"confidence\": 88,\n      \"reasoning\": \"Máy bơm ly tâm dân dụng...\",\n      \"productExamples\": []\n    }\n  ],\n  \"girRulesApplied\": [\n    {\n      \"rule\": \"GIR 6\",\n      \"basis\": \"LLM_ASSERTED\",\n      \"confidence\": \"low\",\n      \"reasonVi\": \"Mô hình tự khai đã áp dụng quy tắc này. Chưa được hệ thống kiểm chứng độc lập.\",\n      \"evidence\": {\n        \"raw\": \"GIR 6\"\n      },\n      \"source\": \"LLM output (unverified)\"\n    }\n  ],\n  \"girDisclaimer\": \"Trích dẫn GIR là căn cứ tham khảo, KHÔNG phải phán quyết của Hải quan.\",\n  \"rankingSignals\": [\n    {\n      \"signal\": \"specificity_filter\",\n      \"note\": \"Ước lượng, chưa đối chiếu nguyên văn nhóm.\"\n    }\n  ],\n  \"chapterGuidance\": [\n    {\n      \"chapter\": \"84\",\n      \"titleVi\": \"Máy móc cơ khí\"\n    }\n  ],\n  \"ms\": 1240\n}",
-      "tip": "girRulesApplied[] mỗi mục có `basis`: RULE_TABLE/DETERMINISTIC là căn cứ chắc, HEURISTIC/LLM_ASSERTED phải kiểm chứng lại trước khi đưa vào hồ sơ giải trình. rankingSignals là tín hiệu kỹ thuật, không có giá trị pháp lý. `missingFacts[]` là thuộc tính còn thiếu để chốt lá 8 số — trả lời bằng body `facts` rồi gọi lại; `decisions[]` cho biết bảng nào chốt/hỏi. Không cần token; mỗi lượt gọi tốn chi phí LLM nên hãy gọi có chủ đích."
+      "response": "{\n  \"suggestions\": [\n    {\n      \"hsCode\": \"84137090\",\n      \"nameVi\": \"Bơm chất lỏng khác, loại khác\",\n      \"confidence\": 88,\n      \"reasoning\": \"Máy bơm ly tâm dân dụng...\",\n      \"productExamples\": []\n    }\n  ],\n  \"girRulesApplied\": [],\n  \"girDisclaimer\": \"Trích dẫn GIR là căn cứ tham khảo, KHÔNG phải phán quyết của Hải quan.\",\n  \"rankingSignals\": [\n    {\n      \"signal\": \"specificity_filter\",\n      \"note\": \"Ước lượng, chưa đối chiếu nguyên văn nhóm.\"\n    }\n  ],\n  \"chapterGuidance\": [\n    {\n      \"chapter\": \"84\",\n      \"titleVi\": \"Máy móc cơ khí\"\n    }\n  ],\n  \"ms\": 1240\n}",
+      "tip": "girRulesApplied[] thường rỗng: chỉ có mục khi bảng quyết định đã duyệt chốt mã (`basis` RULE_TABLE); quy tắc do AI tự khai không được trả. rankingSignals là tín hiệu kỹ thuật, không có giá trị pháp lý. `missingFacts[]` là thuộc tính còn thiếu để chốt lá 8 số — trả lời bằng body `facts` rồi gọi lại; `decisions[]` cho biết bảng nào chốt/hỏi. Không cần token; mỗi lượt gọi tốn chi phí LLM nên hãy gọi có chủ đích."
     },
     {
       "id": "classify",
@@ -135,7 +135,7 @@
       "when": "Có tên hàng (kể cả nguyên tiêu đề Taobao tiếng Trung) và cần kết quả có trạng thái rõ: REVIEW, NEED_FACTS, NEEDS_EXPERT, RESOLVED_BY_TABLE.",
       "request": "curl -X POST https://hs-kb.uythacnhapkhau.com/api/classify \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"tenHang\": \"Máy bơm nước ly tâm Pentax 1.5HP 220V\"\n  }'",
       "response": "{\n  \"status\": \"REVIEW\",\n  \"nextAction\": \"...\",\n  \"results\": [ { \"hsCode\": \"84137090\" } ],\n  \"missingStructured\": []\n}",
-      "tip": "Đọc `status` + `nextAction` TRƯỚC. `girRulesApplied[]` mỗi mục có `basis` — HEURISTIC/LLM_ASSERTED phải kiểm chứng lại. Không cần token; mỗi lượt gọi tốn chi phí LLM."
+      "tip": "Đọc `status` + `nextAction` TRƯỚC. `girRulesApplied[]` thường rỗng: chỉ có mục khi bảng quyết định đã duyệt chốt mã. Không cần token; mỗi lượt gọi tốn chi phí LLM."
     },
     {
       "id": "match",

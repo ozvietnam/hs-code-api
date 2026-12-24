@@ -71,7 +71,7 @@ check('lượt 2: không hỏi lại liftKind', !(r2.nextAction?.questions || []
 const r3 = await call({ description: desc, facts: { liftKind: 'tàu vũ trụ' } });
 check('câu trả lời vô nghĩa → rejectedFacts + hỏi lại có lựa chọn', (r3.rejectedFacts || []).some((x) => x.attribute === 'liftKind') && r3.status === 'NEED_FACTS', { rf: r3.rejectedFacts, st: r3.status });
 
-// ── Trích dẫn quy tắc phân loại tới tay khách (#3229): bảng đã duyệt, lời AI khai, đường lô, và lúc AI lỗi ──
+// ── Trích dẫn quy tắc phân loại tới tay khách (#3229): chỉ theo bảng đã duyệt; lời AI khai không ra phản hồi, đường lô và lúc AI lỗi để trống ──
 const aiCu = aiGia;
 const gir = (j) => (j?.girRulesApplied || []).map((g) => `${g.rule}:${g.basis}`).join(' ');
 aiGia = async (system, user) => {
@@ -82,10 +82,12 @@ aiGia = async (system, user) => {
 const COT = 'Đầu cốt thanh cái đồng';
 const g1 = await call({ description: COT });
 const theoBang = (g1.girRulesApplied || []).find((g) => g.basis === 'RULE_TABLE');
-check('GIR đơn: bảng 85.36 đã duyệt chốt mã → Quy tắc 6 RULE_TABLE kèm ruleId của bảng; lời AI khai thêm Quy tắc 1 mang LLM_ASSERTED',
-  gir(g1) === 'GIR 6:RULE_TABLE GIR 1:LLM_ASSERTED' && Boolean(theoBang?.evidence?.ruleId) && theoBang?.evidence?.decidedHs === g1.suggestions?.[0]?.hsCode, g1.girRulesApplied);
+check('GIR đơn: bảng 85.36 đã duyệt chốt mã → Quy tắc 6 RULE_TABLE kèm ruleId của bảng; Quy tắc 1 AI khai thêm không ra khách',
+  gir(g1) === 'GIR 6:RULE_TABLE' && Boolean(theoBang?.evidence?.ruleId) && theoBang?.evidence?.decidedHs === g1.suggestions?.[0]?.hsCode, g1.girRulesApplied);
 const g2 = await call({ items: [{ id: 'a', description: COT }] });
-check('GIR lô: đọc đủ hai quy tắc AI khai, đều LLM_ASSERTED', gir(g2.results?.[0]) === 'GIR 1:LLM_ASSERTED GIR 6:LLM_ASSERTED', g2.results?.[0]?.girRulesApplied);
+const lo = g2.results?.[0];
+check('GIR lô: AI khai hai quy tắc → mảng rỗng, vẫn đủ trường', lo?.engine === 'llm' && Array.isArray(lo.girRulesApplied) && lo.girRulesApplied.length === 0 && typeof lo.girDisclaimer === 'string', lo?.girRulesApplied);
+check('GIR đơn và lô: suggestions[] không mang chữ thô AI khai', [...g1.suggestions, ...lo.suggestions].every((s) => s.hsCode && !('gir' in s)), [g1.suggestions[0], lo.suggestions[0]]);
 aiGia = async () => { throw new Error('timeout'); };
 for (const description of ['phụ tùng ô tô', 'Bu lông thép M8x30']) {
   const g3 = await call({ description });

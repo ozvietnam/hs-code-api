@@ -23,7 +23,7 @@ const { appendSuggestLog } = require('../lib/ml-log');
 const { getProducts, isLoaiKhac } = require('../lib/loai-khac-products');
 const { captureError } = require('../lib/error-monitor');
 // Nguồn chân lý duy nhất cho trích dẫn GIR — mọi nhãn phải có căn cứ + bằng chứng.
-const { determineGir, DISCLAIMER_VI } = require('../lib/gir');
+const { DISCLAIMER_VI } = require('../lib/gir');
 const { resolveHeading, toResolverShape } = require('../lib/decision-tables');
 const { parseCommodityQuery } = require('../lib/query-parse');
 // Cảnh báo thiên vị mã cụ thể — KHÔNG tự đổi đáp án, chỉ nêu để người khai quyết.
@@ -221,17 +221,12 @@ async function handleBatch(req, res, body, started) {
         return withExamples(base, 3);
       }));
 
-      const batchGir = determineGir({
-        pickedHs: precedentRanked.suggestions?.[0]?.hsCode || null,
-        llmGir: precedentRanked.suggestions?.[0]?.gir || null,
-      });
-
       const result = {
         id: item.id,
         suggestions,
         evidence: evidence.map(({ hsCode, source, score }) => ({ hsCode, source, score })),
-        girRulesApplied: batchGir.determinations,
-        girDisclaimer: batchGir.disclaimer,
+        girRulesApplied: [], // đường lô không chạy bảng quyết định nên không có căn cứ để trích quy tắc
+        girDisclaimer: DISCLAIMER_VI,
         chapterGuidance: audit.chapterGuidance,
         llmModel: model,
         engine,

@@ -55,7 +55,7 @@ check('1e không có hoSo (đường cũ) ⇒ truyNguon.apDung = false, khoá c�
 // ── 2. Trích dẫn sai ──────────────────────────────────────────────────────────────────────────────────────────────
 const gir = require('../lib/gir.js');
 const lb = require('../lib/legal-basis.js');
-const that = gir.determineGir({ pickedHs: '84145110', llmGir: 'GIR 6' }).determinations;
+const that = gir.determineGir({ pickedHs: '84145110', resolver: { status: 'RESOLVED', gir: 'GIR 6', group: 'heading:8414', decidedHs: '84145110', tableVerified: true } }).determinations;
 check('2a fixture: gir.js trả ít nhất một trích dẫn', that.length >= 1, that);
 check('2b girRulesApplied sinh từ gir.js ⇒ 0 trích sai', trichDanSai({ girRulesApplied: that }).sai === 0, trichDanSai({ girRulesApplied: that }));
 const thieuBasis = { ...that[0] }; delete thieuBasis.basis;
