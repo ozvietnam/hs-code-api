@@ -10,7 +10,7 @@ const { getCandidateEvidence } = require('../lib/suggest-candidates');
 const { callLLMJson } = require('../lib/llm-tier');
 const { buildEvidenceTrace } = require('../lib/suggest-evidence');
 const { applyGirRules } = require('../lib/gir-engine');
-const { applyPrecedentBoost, detectSet } = require('../lib/precedent-search');
+const { applyPrecedentBoost } = require('../lib/precedent-search');
 const { translateToVi, getBrandHint } = require('../lib/glossary');
 const { understandQuery } = require('../lib/query-understand');
 const { checkSubheading, checkPolarity } = require('../lib/subheading-check');
@@ -222,11 +222,8 @@ async function handleBatch(req, res, body, started) {
       }));
 
       const batchGir = determineGir({
-        description: matchText,
         candidates: precedentRanked.suggestions,
         pickedHs: precedentRanked.suggestions?.[0]?.hsCode || null,
-        isSet: detectSet(matchText),
-        precedentDrove: Boolean(precedentRanked.precedentDrove),
       });
 
       const result = {
