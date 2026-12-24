@@ -166,15 +166,17 @@ for (const q of TRUY_VAN_PLC) {
   const maList = ds.map((x) => x.hsCode);
   const muc99 = ds.find((x) => x.hsCode === '85371099');
   check(
-    'GET ?hs=85371019: found=true, coTienLeKhacMaCungPhanNhom=true, chứa 85371099 và 85371012, không chứa 85371019',
+    // #3306: kho thêm 3528/TB-CHQ (2025) → 85371092 ⇒ phân nhóm 853710 có tiền lệ ở 4 mã 8 số (trước là 3)
+    'GET ?hs=85371019: found=true, coTienLeKhacMaCungPhanNhom=true, chứa 85371099, 85371012 và 85371092, không chứa 85371019',
     r.statusCode === 200
       && b.found === true
       && b.coTienLeKhacMaCungPhanNhom === true
       && km?.phanNhom6 === '853710'
       && km?.maDangTra === '85371019'
-      && km?.soMaKhac === 2
+      && km?.soMaKhac === 3
       && maList.includes('85371099')
       && maList.includes('85371012')
+      && maList.includes('85371092')
       && !maList.includes('85371019')
       && Array.isArray(muc99?.mauSoHieu)
       && muc99.mauSoHieu.includes('14061/TB-CHQ')
@@ -193,15 +195,16 @@ for (const q of TRUY_VAN_PLC) {
   const maList = ds.map((x) => x.hsCode);
   const muc19 = ds.find((x) => x.hsCode === '85371019');
   check(
-    'GET ?hs=85371099: found=true, coTienLeKhacMaCungPhanNhom=true, chứa 85371019 (có 4800/TB-TCHQ) và 85371012',
+    'GET ?hs=85371099: found=true, coTienLeKhacMaCungPhanNhom=true, chứa 85371019 (có 4800/TB-TCHQ), 85371012 và 85371092',
     r.statusCode === 200
       && b.found === true
       && b.coTienLeKhacMaCungPhanNhom === true
       && km?.phanNhom6 === '853710'
       && km?.maDangTra === '85371099'
-      && km?.soMaKhac === 2
+      && km?.soMaKhac === 3
       && maList.includes('85371019')
       && maList.includes('85371012')
+      && maList.includes('85371092')
       && !maList.includes('85371099')
       && Array.isArray(muc19?.mauSoHieu)
       && muc19.mauSoHieu.includes('4800/TB-TCHQ'),
@@ -216,16 +219,17 @@ for (const q of TRUY_VAN_PLC) {
   const km = b.tienLeKhacMaCungPhanNhom;
   const maList = (km?.danhSachMa || []).map((x) => x.hsCode);
   check(
-    'GET ?hs=853710: prefix=true, coTienLeKhacMaCungPhanNhom=true, đủ 3 mã 8 số (85371012, 85371019, 85371099)',
+    'GET ?hs=853710: prefix=true, coTienLeKhacMaCungPhanNhom=true, đủ 4 mã 8 số (85371012, 85371019, 85371092, 85371099)',
     r.statusCode === 200
       && b.found === true
       && b.prefix === true
       && b.coTienLeKhacMaCungPhanNhom === true
       && km?.phanNhom6 === '853710'
-      && km?.soMa8CoTienLe === 3
-      && maList.length === 3
+      && km?.soMa8CoTienLe === 4
+      && maList.length === 4
       && maList.includes('85371012')
       && maList.includes('85371019')
+      && maList.includes('85371092')
       && maList.includes('85371099'),
     JSON.stringify({ prefix: b.prefix, co: b.coTienLeKhacMaCungPhanNhom, km })
   );
@@ -277,12 +281,14 @@ for (const q of TRUY_VAN_PLC) {
   const r2 = await callPrecedents({ q: 'bộ truyền động điện cho van bướm' });
   const b2 = r2.body || {};
   check(
-    '[Bảo toàn] "bộ truyền động điện cho van bướm": vẫn found=false, 3609/TB-TCHQ đầu ganKetQua, không kích hoạt tuDongNghiaMoRong',
+    // #3306: sau khi kho thêm 132 tiền lệ TB-CHQ 2025–2026, 94/TB-CHQ (0,389) chen trên 3609/TB-TCHQ (0,385; trước là 0,381, hạng 1).
+    // Nghiệm thu #443 là "3609 có trong ganKetQua[] dù found:false" ⇒ ghim hạng ≤ 2, không ghim hạng 1.
+    '[Bảo toàn] "bộ truyền động điện cho van bướm": vẫn found=false, 3609/TB-TCHQ trong 2 mục đầu ganKetQua, không kích hoạt tuDongNghiaMoRong',
     r2.statusCode === 200
       && b2.found === false
       && !('tuDongNghiaMoRong' in b2)
-      && b2.ganKetQua?.[0]?.precedent?.precedentId === 'tb-3609-TB-TCHQ',
-    JSON.stringify({ found: b2.found, top1: b2.ganKetQua?.[0]?.precedent?.precedentId, hasSyn: 'tuDongNghiaMoRong' in b2 })
+      && (b2.ganKetQua || []).slice(0, 2).some((m) => m?.precedent?.precedentId === 'tb-3609-TB-TCHQ'),
+    JSON.stringify({ found: b2.found, top2: (b2.ganKetQua || []).slice(0, 2).map((m) => m?.precedent?.precedentId), hasSyn: 'tuDongNghiaMoRong' in b2 })
   );
 }
 

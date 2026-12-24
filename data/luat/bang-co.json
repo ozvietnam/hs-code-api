@@ -840,7 +840,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Lọc TB-TCHQ đã bị thay thế. Đặt \"false\" để tắt.",
+      "mucDich": "Lọc TB-TCHQ đã bị thay thế, ở lib/data.js và ở phép đối chiếu tiền lệ cuối của bộ đi bậc (lib/tri-thuc/bo-di-bac/tien-le-va-hop-dong.js). Đặt \"false\" để tắt.",
       "chungCu": {
         "tep": "lib/tien-le-thay-the.js",
         "doan": "process.env.HS_LOC_TB_THAY_THE === 'false' || !ds.length) {"
