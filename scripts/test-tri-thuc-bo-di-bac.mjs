@@ -221,7 +221,7 @@ await test('6b. T1 một lượt không phễu: dấu "đã kiểm vết" theo v
     assert.ok(!/^CUA_A_MOT_LUOT/.test(kq.nguonQuyetDinh || ''), tenHang);
   }
   // Ca ngược: vết của mục chưa đạt. Mã giữ nguyên, nhưng ghi rõ chưa đạt và không tự chốt, kể cả mục không có giả định nào.
-  for (const [tenHang, ma] of [['Móng tay giả', '39269099'], ['Pallet nhựa chống tĩnh điện', '39239090']]) {
+  for (const [tenHang, ma] of [['Xô nhựa đựng chai rượu', '39249090'], ['Dây định hình nhựa', '39253000']]) {
     const kq = await diBacPhanLoai({ tenHang }, { kemRuiRo: false });
     assert.equal(kq.trangThai, TRANG_THAI_H4.CHOT, tenHang);
     assert.equal(kq.maChot, ma);
@@ -619,11 +619,11 @@ await test('23b. Trần 2 đã chọn xong nhóm 4 số thì dừng ở bậc 4 
   const congTran2 = () => ({
     tranBacChoPhep: 2,
     choPhepTimUngVien: true,
-    cauTruyVanCuaA: 'móng tay giả',
-    cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của móng tay giả là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+    cauTruyVanCuaA: 'khung treo tranh ảnh',
+    cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của khung treo tranh là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
   });
   const kq = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Khung treo tranh ảnh' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
@@ -646,7 +646,7 @@ await test('23b. Trần 2 đã chọn xong nhóm 4 số thì dừng ở bậc 4 
   // Ca ngược: trần 0 vẫn chặn trước khi gọi phễu (bản sửa không nới cửa cho đề bài trắng bản chất).
   let daGoiPheu = false;
   const kqTran0 = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Khung treo tranh ảnh' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
@@ -784,15 +784,15 @@ await test('24. Đấu loại 3 bảng với 12 nhóm mà 8481 ở hạng 9 (b�
 await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ketLuan và bắt buộc dừng ở bậc 4 (DUNG_TRAN_4_SO_BUOC_0)', async () => {
   // Ca A: cưỡng bức cuaA ra ketLuan 39269099 + phễu chỉ có 3926, nhưng S1b trả tranBacChoPhep=4
   const kqTran4 = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Khung treo tranh ảnh' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 4,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'móng tay giả',
-        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của móng tay giả là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+        cauTruyVanCuaA: 'khung treo tranh ảnh',
+        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của khung treo tranh là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
@@ -826,19 +826,19 @@ await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ket
 
 await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua chốt 1 lượt cuaA.ketLuan để đi đấu bậc 4 bằng câu luật', async () => {
   const kqBiThuThach = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Xô nhựa đựng chai rượu' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 8,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'móng tay giả',
+        cauTruyVanCuaA: 'xô nhựa đựng chai rượu',
         cauHoiBoSung: [],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
-        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }, { ma4: '3304', diemUuTien: 80 }],
+        ungVien4So: [{ ma4: '3924', diemUuTien: 90 }, { ma4: '3923', diemUuTien: 80 }],
       }),
     },
   );
@@ -847,27 +847,27 @@ await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua 
   assert.equal(kqBiThuThach.daChot, false);
   assert.ok(kqBiThuThach.nhatKyGoi.some((b) => b.bac === '4 số'), 'phải đi vào bước 4–5 đấu bậc 4');
 
-  // Ca ngược: phễu chỉ có đúng 3926 và B0 = 8 -> vẫn được dùng đường 1 lượt
+  // Ca ngược: phễu chỉ có đúng 3924 và B0 = 8 -> vẫn được dùng đường 1 lượt
   const kqMotNhom = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Xô nhựa đựng chai rượu' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 8,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'móng tay giả',
+        cauTruyVanCuaA: 'xô nhựa đựng chai rượu',
         cauHoiBoSung: [],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
-        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }],
+        ungVien4So: [{ ma4: '3924', diemUuTien: 90 }],
       }),
     },
   );
   assert.equal(kqMotNhom.nguonQuyetDinh, 'CUA_A_MOT_LUOT_CHUA_DAT_KIEM_VET');
   assert.equal(kqMotNhom.trangThai, TRANG_THAI_H4.CHOT);
-  assert.equal(kqMotNhom.maChot, '39269099');
+  assert.equal(kqMotNhom.maChot, '39249090');
 });
 
 await test('27b. Phễu có nhóm khác và trần Bước 0 dưới 8: chỉ giữ kết luận từ điển khi trùng y tên mục đã đạt kiemVet và không trái giả định', async () => {

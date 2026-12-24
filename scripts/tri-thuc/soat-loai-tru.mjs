@@ -3,7 +3,8 @@
 //
 // Vì sao: vết cũ chỉ ghi câu của nhóm, phân nhóm, dòng 8 số; thiếu bước "đã đọc câu loại trừ của Phần, Chương, nhóm" (ADR-0004), nên cửa vào
 // không dùng mục đó. Hai mô hình khác nhau đọc HẾT câu loại trừ quanh nhóm, từng dòng trên đường đi và mọi dòng anh em của "Loại khác". Chỉ mục mà
-// cả hai cùng không thấy câu nào chặn mới được ghi là đã soát. Không mục nào được ghi nhờ máy tự chọn câu.
+// cả hai cùng không thấy câu nào chặn mới được ghi là đã soát. Mục chỉ một mô hình nghi thì có người đọc thứ ba: đọc thấy sạch thì ghi, `boi` nêu mô hình
+// thấy sạch và người đọc; không sạch thì ghi `loaiBo`. Không mục nào được ghi nhờ máy tự chọn câu.
 //
 //   --dung-vao=<vao.jsonl>                 đề bài cho mọi mục chưa đạt, kèm 120 ca kiểm (40 mục sạch, 80 ca gài sai)
 //   --chay --vao= --ket-qua-jsonl=         gọi mô hình (OZ_GPU_URL, OZ_GPU_MODEL, OZ_GPU_LUONG); chạy lại thì bỏ qua id đã xong
@@ -168,7 +169,8 @@ function cham(tepVao, tepKq) {
 function gom(tepVao, tepKq) {
   if (tepKq.length !== 2) throw new Error('--gom cần đúng hai tệp kết quả của hai mô hình');
   const kq = tepKq.map((t) => new Map(docJsonl(t).filter((k) => !k.loi).map((k) => [k.id, k])));
-  const biBac = new Map(fs.existsSync(TEP_SOAT) ? docJsonl(TEP_SOAT).filter((x) => x.loaiBo).map((x) => [`${x.id} ${x.ma}`, x.loaiBo]) : []); // người đọc đã bác thì gom lại vẫn bác
+  const cu = fs.existsSync(TEP_SOAT) ? docJsonl(TEP_SOAT) : [];
+  const biBac = new Map(cu.filter((x) => x.loaiBo).map((x) => [`${x.id} ${x.ma}`, x.loaiBo])); // người đọc đã bác thì gom lại vẫn bác
   const ra = []; const dem = { sach: 0, nghi: 0, thieu: 0 };
   for (const x of docJsonl(tepVao)) {
     if (x.loai !== 'THAT') continue;
@@ -179,6 +181,10 @@ function gom(tepVao, tepKq) {
     dem.sach += 1;
     ra.push({ id: x.id, ma: x.ma, gan: ks[1].gan || ks[0].gan || x.lt[0] || null, soCau: x.lt.length, soAnhEm: x.ae.length, boi: ks.map((k) => k.moHinh), ...(biBac.has(`${x.id} ${x.ma}`) ? { loaiBo: biBac.get(`${x.id} ${x.ma}`) } : {}) });
   }
+  // Dòng đọc tay không nằm trong số mục hai mô hình cùng thấy sạch: gom lại không được làm mất.
+  const daCo = new Set(ra.map((x) => x.id)); const may = new Set(kq.flatMap((m) => [...m.values()].map((k) => k.moHinh)));
+  const maVao = new Map(docJsonl(tepVao).filter((x) => x.loai === 'THAT').map((x) => [x.id, x.ma]));
+  ra.push(...cu.filter((x) => !daCo.has(x.id) && (!maVao.has(x.id) || maVao.get(x.id) === x.ma) && (x.loaiBo || x.boi.some((t) => !may.has(t)))));
   ra.sort((a, b) => (a.id < b.id ? -1 : 1));
   fs.writeFileSync(TEP_SOAT, ra.map((x) => `${JSON.stringify(x)}\n`).join(''));
   console.log(JSON.stringify(dem));
