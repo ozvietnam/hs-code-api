@@ -1,5 +1,6 @@
 // Động cơ hai vòng + chốt chặn (lib/engine-loop.js) — AI giả, kiểm luồng và các cổng chặn.
 import './test-isolate-data.mjs';
+import fs from 'node:fs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
@@ -267,7 +268,7 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   const goi = (co, r1, them = {}) => voiCo(co, async () => (await gather(r1, { tenHang: 'ổ cắm', ...them }, { micAllowed: false })).pack);
   const khoi = (co, h4) => voiCo(co, () => headingBlock(h4, ''));
   const cay = (k) => k.split(/\n {2}Cây biểu thuế nhóm .*:\n/)[1].split('\n');
-  const truocBieu = (k) => k.split(/\n {2}(?:Cây biểu thuế nhóm|Dòng biểu thuế \()/)[0];
+  const truocBieu = (k) => k.split(/\n {2}(?:Chú giải chi tiết nhóm|Cây biểu thuế nhóm|Dòng biểu thuế \()/)[0].replace(/(?:bản tóm tắt|toàn văn HS 2022 \+ SEN 2022 đã tiêu hoá), mỗi ý/, 'mỗi ý');
   const [tat, bat] = [await goi(false, R1_SOCKET), await goi(true, R1_SOCKET)];
   check('bật HS_GOI_CAY_BIEU: không còn câu sai về chính sách; sổ tay y như khi tắt; tắt thì không có cây', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat) && !/Cây biểu thuế/.test(tat) && truocBieu(bat) === truocBieu(tat) && truocBieu(await khoi(true, '2304')) === truocBieu(await khoi(false, '2304')) && /TIỀN LỆ OZ/.test(bat));
   // Các tiêu đề cha của một mã, đọc lại từ chính chữ AI nhận: dòng gần nhất phía trên thụt ít hơn. Trạm nghiền đá từng ra 847410; bép hàn #3231 ra 85159029;
@@ -283,6 +284,22 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('cây biểu: dòng 8 số cùng tên phân biệt được bằng tiêu đề cha', !saiCha.length, JSON.stringify(saiCha));
   const thieu = []; for (const h4 of ['8703', '8704', '9849', '9811', '0501']) { const L = cay(await khoi(true, h4)); const ma = Object.keys(taxData).filter((k) => k.startsWith(h4)); if (ma.some((m) => L.filter((l) => l.trim().startsWith(`${m} `)).length !== 1)) thieu.push(h4); }
   check('cây in trọn, mỗi dòng 8 số đúng một lần, kể cả nhóm dài và dòng lặp ở Chương 98; dòng cùng chữ ở 98.11 kèm mã hàng tương ứng', !thieu.length && (await khoi(true, '9811')).match(/^ 981100[19]0 .*mã hàng tương ứng: \d/gm)?.length === 2, JSON.stringify(thieu));
+  // #3355: AI đọc trọn chú giải chi tiết của nhóm. Đọc thẳng kho để so, quét mọi nhóm: đủ mọi mục, đúng thứ tự, mục con thụt sâu hơn đúng câu dẫn của nó.
+  const theoNhom = new Map(); for (const l of fs.readFileSync(new URL('../data/luat-goc/nhom.jsonl', import.meta.url), 'utf8').split('\n').filter(Boolean)) { const n = JSON.parse(l); const h = n.id.split(':')[1]; theoNhom.set(h, [...(theoNhom.get(h) || []), n]); }
+  const loiChuGiai = (k, ds) => {
+    const L = (k.split(/\n {2}Chú giải chi tiết nhóm [^\n]*:\n/)[1] || '').split('\n  Cây biểu thuế nhóm')[0].split('\n'); const cha = []; let i = 0;
+    for (const n of ds) {
+      const dong = n.nguyenVan.split('\n'); const thut = /^ */.exec(L[i] || '')[0].length; cha.length = Math.min(cha.length, thut);
+      if (dong.some((d, j) => L[i + j] !== ' '.repeat(thut) + d) || (cha.at(-1) ?? null) !== n.cha || cha.length !== thut) return n.id;
+      cha.push(n.id); i += dong.length;
+    }
+    return i === L.length ? null : 'thừa dòng';
+  };
+  const hong = []; for (const [h, ds] of theoNhom) { const loi = loiChuGiai(await khoi(true, h), ds); if (loi) hong.push(loi); }
+  check(`bật: mọi mục chú giải chi tiết của cả ${theoNhom.size} nhóm có trong khối, nguyên văn, đúng thứ tự và bậc con`, theoNhom.size > 1200 && !hong.length, JSON.stringify([hong.length, hong.slice(0, 5)]));
+  const k8310 = await khoi(true, '8310'); const muc = '\n (1) Biển tên địa phương'; const bo1 = k8310.replace(/\n \(1\) Biển tên địa phương[^\n]*/, '');
+  check('ca ngược: thiếu một mục, sai bậc hoặc cụt chữ ở 83.10 thì phép quét báo lỗi', k8310.includes(muc) && ['nhom:8310:ct:4', 'nhom:8310:ct:4', 'nhom:8310:ct:7'].join() === [bo1, k8310.replace(muc, muc.replace('\n ', '\n')), k8310.replace(', thẻ và giấy ghi số đồ gửi trông giữ.', '…')].map((k) => loiChuGiai(k, theoNhom.get('8310'))).join());
+  check('83.10: AI thấy cả "cột tín hiệu hoặc biển chỉ dẫn giao thông" lẫn câu loại trừ sang 86.08; tắt thì như cũ; nhóm không có chú giải thì không in tiêu đề rỗng', /cột tín hiệu hoặc biển chỉ dẫn giao thông[^]*Nhóm này không bao gồm:\n[^]*\(c\)[^\n]*86\.08/.test(k8310) && !/đã tiêu hoá/.test(k8310) && !/Chú giải chi tiết nhóm|bản tóm tắt/.test(await khoi(false, '8310')) && /đã tiêu hoá/.test(await khoi(false, '8310')) && !/Chú giải chi tiết nhóm/.test(await khoi(true, '9804')));
   const R1_BIA = { ...R1_SOCKET, hypotheses: [{ chapter: '84', heading4: '8474', subheading6: '847412', why: 'x', confidence: 80 }, { chapter: '84', heading4: '8474', subheading6: '847420', why: 'y', confidence: 60 }] };
   r = await voiCo(true, () => run({ tenHang: 'trạm nghiền đá' }, [R1_BIA, { decision: 'CHOT', hs: '84742011', confidence: 80, reason: 'x', basis: [], conditions: [], alternatives: [], questions: [] }]));
   check('phân nhóm 6 số vòng 1 nêu mà biểu không có (847412) bị bỏ trống ở gói và ở hồ sơ trả ra, mã có thật giữ nguyên; tắt thì giữ cả hai', !/847412/.test(calls[1].user) && r.dossier.hypotheses.map((h) => h.subheading6).join() === ',847420' && /847412/.test(await goi(false, R1_BIA)));
