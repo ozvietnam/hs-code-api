@@ -135,56 +135,58 @@ check('dòng ngược lời khách: thảm không nổi vòng, đã hoàn thiệ
 // Khách đã chọn một dòng khi trả lời câu hỏi của máy: mã cuối phải nằm dưới dòng đó (máy thật 23/12/2026: chọn "Chưa nung kết", máy trả 2601.12.90, tin cậy 95).
 {
   const { cauChonPhanNhom, cauChonCon } = require('../lib/so-tay-cau-hoi'); const { giuPhanNhomLuotTruoc, luaChonCuaKhach, traiLuaChon } = require('../lib/doc-tra-loi-bo-sung');
-  const cau = cauChonPhanNhom('2601', { dau: '260111', khac: ['260112'] }); const khoa = `phanNhom6:${cau.nut}`;
-  const luot = [{ status: 'NEED_FACTS', hs: '260112', questions: [{ khoa: `phan_nhom_${cau.nut}`, factKey: khoa, options: cau.options }] }];
-  const doc = (facts, bs = [], ls = []) => luaChonCuaKhach({ facts }, bs, ls); const f = (key, valueVi) => ({ key, labelVi: cau.questionVi, valueVi });
-  const moiCau = (h, ma) => [{ questions: [h, ma.slice(0, 5), ma.slice(0, 6)].flatMap((id) => ['phanNhom6', 'chonDong8'].map((k) => ({ factKey: `${k}:${id}`, options: cauChonCon(id)?.options }))) }];
+  const NUNG = 'phanNhom6:26011'; const CON_LAI = 'Loại khác (không thuộc các loại trên)';
+  const f = (key, valueVi) => ({ key, valueVi }); const cau = (factKey, options) => ({ factKey, options }); const cay = (id) => cau(`${id.length < 6 ? 'phanNhom6' : 'chonDong8'}:${id}`, cauChonCon(id).options);
+  const HOI = [cay('26011')]; const HAT = [cau('cỡ hạt', ['Dưới 15 cm', 'Từ 15 cm trở lên', 'Chưa rõ'])];
+  const doc = (facts, ...luot) => luaChonCuaKhach({ facts }, luot.map(([dap]) => dap), luot.map(([, questions]) => questions && { questions }));
   for (const [ten, lc, ma, sang] of [
-    ['chọn "Chưa nung kết", hai nhánh chia dòng giống nhau', doc([f(khoa, 'Chưa nung kết')]), '26011290', '26011190'],
-    ['trả lời sau "Bổ sung" đúng bằng lựa chọn', doc([], ['Dạ chưa nung kết ạ.'], luot), '26011290', '26011190'],
-    ['chọn ở lượt đầu, lượt sau kể thêm chuyện khác', doc([], ['Chưa nung kết', 'Hàm lượng sắt 62, cỡ lớn, giấy nhám kèm theo'], [...luot, { questions: [] }]), '26011290', '26011190'],
-    ['chọn ở lượt đầu, lượt sau chọn tiếp ở câu khác', doc([], ['Chưa nung kết', 'Đã nung kết'], [...luot, { questions: [{ factKey: 'x', options: ['Đã nung kết', 'Chưa rõ'] }] }]), '26011290', '26011190'],
-    ['chọn "Loại khác" và máy còn nhớ những dòng đã nêu', doc([f('chonDong8:260111', 'Loại khác (không thuộc các loại trên)')], [], moiCau('2601', '260111')), '26011110', '26011190'],
-    ['chọn "Chưa nung kết", máy mới có mã 6 số', doc([f(khoa, 'Chưa nung kết')]), '260112', '260111'],
-    ['trả lời "Không" cho một dòng, còn đúng một dòng', doc([f('laDong:26011110', 'Không')]), '26011110', '26011190'],
-    ['trả lời "Không" cho một dòng, còn nhiều dòng', doc([f('laDong:64041120', 'Không')]), '64041120', '640411'],
+    ['chọn "Chưa nung kết", còn hai dòng: về 6 số để hỏi tiếp', doc([f(NUNG, 'Chưa nung kết')]), '26011290', '260111'],
+    ['gửi lựa chọn bằng chữ thường', doc([f(NUNG, 'chưa nung kết')]), '26011290', '260111'],
+    ['đáp đúng bằng lựa chọn', doc([], ['Dạ chưa nung  kết ạ.', HOI]), '260112', '260111'],
+    ['chọn, lượt sau chọn tiếp ở câu khác', doc([], ['Chưa nung kết', HOI], ['Dưới 15 cm', HAT]), '26011290', '260111'],
+    ['kể tự do trước, chọn sau', doc([], ['hàng của Úc', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['"Chưa rõ" trước, chọn sau', doc([], ['Chưa rõ', HOI], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['gửi hai câu cùng lúc, còn một mã', doc([f(NUNG, 'Chưa nung kết'), f('laDong:26011110', 'Không')]), '26011290', '26011190'],
+    ['gửi cả facts[] lẫn lời đáp giống nhau', doc([f(NUNG, 'Chưa nung kết')], ['Chưa nung kết', HOI]), '26011290', '260111'],
+    ['đáp "Có" cho một dòng', doc([f('laDong:26011110', 'Có')]), '26011190', '26011110'],
+    ['đáp "Không" cho một dòng, còn nhiều dòng', doc([f('laDong:64041120', 'Không')]), '64041120', '640411'],
+    ['chọn "Loại khác", biết những dòng đã nêu', doc([], [CON_LAI, [cay('260111')]]), '26011110', '26011190'],
+    ['chọn dòng có nhiều phân nhóm: giữ mã, báo người', doc([f('phanNhom6:7318', 'Các sản phẩm đã được ren')]), '73182100', null],
+    ['chọn ở hai tầng, tầng trên đã sang nhánh khác', doc([f('phanNhom6:2601', 'Pirit sắt đã nung'), f(NUNG, 'Chưa nung kết')]), '26011110', '26012000'],
+    ['hai câu trái nhau: giữ mã, báo người', doc([f('laDong:26011110', 'Không'), f('chonDong8:260111', 'Hematite và tinh quặng hematite')]), '26011190', null],
   ]) { const k = traiLuaChon(ma, lc); check(`khách ${ten}: ${ma} → ${sang}`, k?.sang === sang && k.reasonVi.includes(ma), JSON.stringify([lc, k])); }
   for (const [ten, lc, ma] of [
-    ['mã đúng dòng đã chọn', doc([f(khoa, 'Chưa nung kết')]), '26011110'], ['"Chưa rõ"', doc([f(khoa, 'Chưa rõ')]), '26011290'],
-    ['mã ở nhóm khác', doc([f(khoa, 'Chưa nung kết')]), '72031000'], ['hai lần trả lời khác nhau', doc([f(khoa, 'Chưa nung kết'), f(khoa, 'Đã nung kết')]), '26011290'],
-    ['"không phải đã nung kết" không phải là chọn "Đã nung kết"', doc([], ['không phải đã nung kết'], luot), '26011190'],
-    // Câu kể tự do có chữ của một lựa chọn mà không phải là chọn; khách nói lại ở lượt sau.
-    ...[['2918', '29181590', 'Muối natri của axit citric'], ['2918', '29181590', 'trinatri citrat, muối của axit citric'], ['2601', '26011190', 'Đã nung kết: không'], ['2601', '26011190', 'Đã nung kết thì không phải ạ'],
-      ['2601', '26011190', 'Đã nung kết hay chưa thì mình chưa biết'], ['7318', '73181590', 'Không phải vít đầu vuông, đai ốc'], ['7318', '73181590', 'Không phải: vít đầu vuông; đai ốc'], ['7318', '73181590', 'Đai ốc; vít đầu vuông: đều không phải'], ['7318', '73181590', 'Hàng không phải:\n1. Đai ốc'],
-      ['7318', '73181590', '1. chưa biết; 2. Loại khác (không thuộc các loại trên)'], ['2601', '26011190', 'Đã nung kết; à nhầm, chưa nung kết'], ['7009', '70099100', 'Hàng thuộc loại nào? Chưa có khung; Có khung.\nTrả lời: Chưa có khung'], ['6815', '68151200', 'vải dệt thoi từ xơ carbon'],
-    ].map(([h, ma, loi]) => { const cq = moiCau(h, ma); return [`khách kể "${loi}"`, doc([], [loi], cq), ma]; }),
-    ['lượt sau khách nói lại', doc([], ['Đã nung kết', 'Xin lỗi tôi nhầm, hàng chưa nung kết'], [...luot, { questions: [] }]), '26011190'],
-    ['lượt sau khách nói lại bằng chữ khác', doc([], ['Đã nung kết', 'Quặng chưa qua nung kết'], [...luot, { questions: [] }]), '26011190'],
-    ['lượt sau khách nói lại, gõ không dấu', doc([], ['Đã nung kết', 'Xin loi toi nham, hang chua nung ket'], [...luot, { questions: [] }]), '26011190'],
-    ['một câu trả lời khớp lựa chọn của hai câu hỏi cùng lượt', doc([], ['Loại khác (không thuộc các loại trên)'], [{ questions: [...moiCau('7318', '73181590')[0].questions, { factKey: 'chonDong8:732690', options: ['Loại khác (không thuộc các loại trên)', 'Chưa rõ'] }] }]), '73181590'],
-    ['lượt sau khách kể khác, không nói "nhầm"', doc([], ['Đã nung kết', 'Quặng này chưa nung kết, magnetite'], [...luot, { questions: [] }]), '26011190'],
-    ['chọn qua facts rồi nói lại', doc([f(khoa, 'Đã nung kết')], ['Tôi nhầm, chưa nung kết'], luot), '26011190'],
-    ['"Loại khác" mà không biết đã nêu những dòng nào', doc([f('chonDong8:260111', 'Loại khác (không thuộc các loại trên)')]), '26011110'],
+    ['mã đúng dòng đã chọn', doc([f(NUNG, 'Chưa nung kết')]), '26011110'], ['mã ở nhóm khác', doc([f(NUNG, 'Chưa nung kết')]), '72031000'], ['"Chưa rõ"', doc([f(NUNG, 'Chưa rõ')]), '26011290'],
+    ['hai lựa chọn khác nhau cho một câu', doc([f(NUNG, 'Chưa nung kết'), f(NUNG, 'Đã nung kết'), f(NUNG, 'Chưa nung kết')]), '26011290'], ['đã chọn rồi lại "Chưa rõ"', doc([], ['Chưa nung kết', HOI], ['Chưa rõ', HOI]), '26011290'],
+    ['"Loại khác" mà không biết đã nêu những dòng nào', doc([f('chonDong8:260111', CON_LAI), f('laDong:26011110', 'Chưa rõ')]), '26011110'], ['gửi chữ "Loại khác" không có trong lựa chọn', doc([f('chonDong8:260111', 'Loại khác')]), '26011110'],
+    ['"Loại khác" rồi lại chọn dòng có tên', doc([f('chonDong8:260111', CON_LAI), f('chonDong8:260111', 'Hematite và tinh quặng hematite')]), '26011190'],
+    ['đáp "Có" cho "Dầu thô (SEN)", mã là dòng "Dầu thô" ở nhánh khác', doc([f('laDong:15159011', 'Có')]), '15159091'], ['câu có hai lựa chọn trùng chữ', doc([], ['Chưa nung kết', [cau(NUNG, ['Chưa nung kết', 'Chưa nung kết.'])]]), '26011290'],
+    ['chọn nằm giữa hai lời kể tự do', doc([], ['hàng của Úc', HOI], ['Đã nung kết', HOI], ['tôi nhầm', HAT]), '26011190'],
+    // Bất cứ lời kể tự do nào sau lựa chọn, kể cả vô hại, đều làm máy thôi dựa vào lựa chọn đó.
+    ...['Xin lỗi tôi nhầm, hàng chưa nung kết', 'Quặng chưa qua nung kết', 'hàm lượng sắt 62', 'Dưới 15 cm; chưa nung kết'].map((loi) => [`lượt sau kể "${loi}"`, doc([], ['Đã nung kết', HOI], [loi, HAT]), '26011190']),
+    ['lượt sau máy không còn nhớ đã hỏi gì', doc([], ['Đã nung kết', HOI], ['Dưới 15 cm', null]), '26011190'], ['facts[] kèm lời kể tự do', doc([f(NUNG, 'Đã nung kết')], ['chưa nung kết mà', HOI]), '26011190'],
+    // Câu có chữ của lựa chọn mà không phải là chọn.
+    ...['không phải đã nung kết', 'Đã nung kết: không', 'Đã nung kết; Dưới 15 cm', 'Đã nung kết hay chưa thì chưa biết', `Đã nung kết${' '.repeat(700)}thì không`].map((loi) => [`đáp "${loi.slice(0, 40)}"`, doc([], [loi, [...HOI, ...HAT]]), '26011190']),
+    ['lời đáp khớp hai câu cùng lượt', doc([], [CON_LAI, [cay('260111'), cay('732690')]]), '26011110'],
   ]) check(`khách đã chọn dòng, im lặng khi ${ten}`, traiLuaChon(ma, lc) === null, JSON.stringify([lc, traiLuaChon(ma, lc)]));
-  // Quét câu chọn phân nhóm của 150 nhóm rải đều: không báo oan mã đúng, mã đổi sang luôn nằm trong dòng khách chọn, và bước "giữ phân nhóm lượt trước"
-  // (lật 12.326 trên 22.184 lượt khách chọn phân nhóm khác) luôn bị chặn.
-  const pn = {}; for (const ma of Object.keys(JSON.parse(readFileSync(new URL('../data/tax.json', import.meta.url), 'utf8')))) if (ma.length === 8) ((pn[ma.slice(0, 4)] ||= new Set()).add(ma.slice(0, 6)));
-  const nhom = Object.keys(pn).filter((h) => pn[h].size > 1).filter((_, i, a) => { const b = Math.ceil(a.length / 150); return i - b * Math.floor(i / b) === 0; });
-  const dem = { luot: 0, oan: 0, sai: 0, lat: 0, lot: 0 };
+  // Quét câu chọn phân nhóm của 150 nhóm rải đều: mỗi mã thuộc đúng một lựa chọn, mã đổi sang nằm trong lựa chọn, bước "giữ phân nhóm lượt trước" không lật lại.
+  const pn = {}; for (const ma of Object.keys(JSON.parse(readFileSync(new URL('../data/tax.json', import.meta.url), 'utf8')))) if (ma.length === 8) (pn[ma.slice(0, 4)] ||= []).push(ma);
+  const nhom = Object.keys(pn).filter((h) => pn[h].some((m) => m.slice(0, 6) !== pn[h][0].slice(0, 6))).filter((_, i) => i / 6 === Math.floor(i / 6));
+  const dem = { luot: 0, lech: 0, ngoai: 0, lat: 0, lot: 0 };
   for (const h of nhom) {
-    const [P, Q] = [...pn[h]]; const c = cauChonPhanNhom(h, { dau: P, khac: [Q] }); if (!c) continue;
-    const ls = [{ status: 'NEED_FACTS', hs: P, questions: [{ khoa: `phan_nhom_${c.nut}`, factKey: `phanNhom6:${c.nut}`, options: c.options }] }];
-    const mo = c.options.slice(0, -1).map((o) => luaChonCuaKhach({}, [o], ls)); const moiMa = [...new Set(mo.flatMap((x) => x[0]?.la || []))];
-    c.options.slice(0, -1).forEach((o, i) => {
-      const la = mo[i][0]?.la; if (!la) { dem.lot += 1; return; }
-      for (const m of moiMa) { dem.luot += 1; const k = traiLuaChon(m, mo[i]); if (la.includes(m) ? k : !k) dem.oan += 1; if (k?.sang && !la.some((x) => x.startsWith(k.sang))) dem.sai += 1; }
-      if (la.some((m) => m.startsWith(P))) return;
-      const g = giuPhanNhomLuotTruoc({ lichSuLuot: ls, curHs: la[0], productText: o, boSungList: [o] });
-      if (g) { dem.lat += 1; if (!traiLuaChon(g.prevHs6, mo[i])) dem.lot += 1; }
-    });
+    const P = pn[h][0].slice(0, 6); const c = cauChonPhanNhom(h, { dau: P, khac: [pn[h].find((m) => !m.startsWith(P))] }); if (!c) continue;
+    const luot = { status: 'NEED_FACTS', hs: P, questions: [cau(`phanNhom6:${c.nut}`, c.options)] }; const chon = c.options.slice(0, -1).map((o) => [o, luaChonCuaKhach({}, [o], [luot])]);
+    for (const m of pn[h].filter((x) => x.startsWith(c.nut))) {
+      const trai = chon.map(([, lc]) => traiLuaChon(m, lc)); dem.luot += trai.length; if (trai.filter((k) => !k).length !== 1) dem.lech += 1;
+      trai.forEach((k, i) => { if (k?.sang && traiLuaChon(k.sang, chon[i][1])) dem.ngoai += 1; });
+    }
+    for (const [o, lc] of chon) {
+      const cur = lc[0]?.la[0]; if (!cur || !traiLuaChon(P, lc)) continue;
+      const g = giuPhanNhomLuotTruoc({ lichSuLuot: [luot], curHs: cur, productText: o, boSungList: [o] }); if (g) { dem.lat += 1; if (!traiLuaChon(g.prevHs6, lc)) dem.lot += 1; }
+    }
   }
-  check(`khách đã chọn dòng, quét ${nhom.length} nhóm: ${JSON.stringify(dem)}`, dem.luot > 4000 && dem.lat > 100 && !dem.oan && !dem.sai && !dem.lot);
-  const t0 = Date.now(); doc([], ['chưa nung kết '.repeat(40000)], luot); check('khách đã chọn dòng: 40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000);
+  check(`khách đã chọn dòng, quét ${nhom.length} nhóm: ${JSON.stringify(dem)}`, dem.luot > 4000 && dem.lat > 100 && !dem.lech && !dem.ngoai && !dem.lot);
+  const t0 = Date.now(); for (const w of ['chưa nung kết ', ' ạ', '...', ' ']) doc([f(NUNG, `${w.repeat(40000)}x`)], [`${w.repeat(40000)}x`, HOI]); check('khách đã chọn dòng: bốn kiểu 40.000 cụm lặp dưới 2 giây', Date.now() - t0 < 2000);
 }
 for (const w of ['chưa nung kết ', 'nung ', 'không dùng điện ', '220v ', 'nung kết: không ', 'a: ', 'nung kết? ']) {
   const t0 = Date.now(); dongNguocLoiKhach('26011290', w.repeat(40000)); dongNguocLoiKhach('84212122', w.repeat(40000));
