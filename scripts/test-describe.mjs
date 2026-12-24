@@ -1041,6 +1041,12 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     for (const b of catalogue) { const [cu, sau] = await thieu(b); check(`#2956 CA NGƯỢC: ${b.hsCode || van.hsCode} khai toàn chữ không có giá trị thì không lên điểm`, sau.cau !== cu.cau && sau.diem === cu.diem && sau.j.compliance.passesCustomsAudit === cu.j.compliance.passesCustomsAudit && sau.j.compliance.missingRequired.join() === cu.j.compliance.missingRequired.join(), JSON.stringify([sau.cau, cu.diem, sau.diem])); }
     const [, uuTien] = await thieu({ hsCode: '85365099', productName: 'Công tắc hành trình 10A 250VAC dùng cho máy cắt giấy tự động, vỏ nhựa chịu nhiệt, có đèn báo trạng thái', dimensions: '74x42x40mm', attributes: { dongDien: '10A', dienAp: '250VAC' } });
     check('#2956 kích thước đang thiếu vào câu trước, không bị thông số bộ chấm đã đọc được đẩy ra', uuTien.cau.includes('; Kích thước: 74x42x40mm') && uuTien.bao.length === 1 && !uuTien.ma.includes('MISSING_DIMENSIONS'), JSON.stringify([uuTien.cau, uuTien.bao]));
+    const [cu4, sau4] = await thieu({ manufacturer: '3M' });
+    check('#2956 CA NGƯỢC: "NSX: 3M" không được chấm là kích thước', /; NSX: 3M;/.test(sau4.cau) && sau4.diem === cu4.diem && sau4.ma.includes('MISSING_DIMENSIONS'), JSON.stringify([cu4.diem, sau4.diem]));
+    const [cu5, sau5] = await thieu({ customerDescription: 'van dùng điện 24VDC', dimensions: '80x50mm' });
+    check('#2956 chấm trên câu đã chèn vẫn đọc mô tả của khách như trước', !cu5.ma.includes('RECOMMENDED_VOLTAGE') && !sau5.ma.includes('RECOMMENDED_VOLTAGE') && sau5.diem > cu5.diem, JSON.stringify([cu5.ma, sau5.ma]));
+    const daGhi = await thu({ attributes: { khoiLuong: '250g', baoHanh: '12 tháng' } }, { ...aiHop, thongSoKyThuat: ['khối lượng 250g', 'bảo hành 12 tháng'] });
+    check('#2956 CA NGƯỢC: khoá lạ mà câu đã có giá trị thì không báo', daGhi.them === '' && !daGhi.bao.length, JSON.stringify(daGhi.bao));
     const [cu3, sau3] = await thieu({ productName: 'Van điện từ khí nén dùng cho dây chuyền đóng gói thực phẩm tự động của nhà máy, thân nhôm đúc sơn tĩnh điện, cuộn dây bọc nhựa chịu nhiệt, có đèn báo và nút nhấn tay', dimensions: '120x60x40mm' });
     check('#2956 CA NGƯỢC: kích thước không vừa câu thì vẫn báo thiếu, điểm như cũ', sau3.cau === cu3.cau && sau3.bao.length === 1 && sau3.ma.includes('MISSING_DIMENSIONS') && sau3.diem === cu3.diem, JSON.stringify([sau3.cau.length, sau3.ma]));
 
@@ -1052,7 +1058,7 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     const nang = { ...haiO, attributes: Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [i < 40 ? `K${i}${'ab, '.repeat(10000)}` : `mục ${i}`, `${i} mm loại ${i}`])) };
     // Lấy lần nhanh nhất trong năm lần: đo phép nối, không đo máy đang bận.
     let nhanh = Infinity; let kq;
-    for (let i = 0; i < 5; i += 1) { const t = performance.now(); kq = chenDieuKhachKhai(cauMay, { declaration: {}, body: nang, hsCode: van.hsCode, thieu: [] }); nhanh = Math.min(nhanh, performance.now() - t); }
+    for (let i = 0; i < 5; i += 1) { const t = performance.now(); kq = chenDieuKhachKhai(cauMay, { declaration: { tinhTrang: 'Đã qua sử dụng' }, body: nang, hsCode: van.hsCode, thieu: [] }); nhanh = Math.min(nhanh, performance.now() - t); }
     check('#2956 bước nối: 5.000 thuộc tính, 40 khoá dài 40.000 ký tự, câu 5.000 mục, không phình thời gian (dưới 1 giây); câu không có đuôi thì mẩu nằm cuối', nhanh < 1000 && kq.composed.fullText === `${cau5000}; Kích thước: 20x15x10cm; NSX: SMC`, `${nhanh.toFixed(1)} ms`);
   } finally {
     llmTier.callLLMJson = goc;
