@@ -96,9 +96,11 @@ check('4b lib/data báo danh sách bị bỏ', Array.isArray(D.precedentsBiThayT
   const matHet = Object.keys(prec).filter((ma) => Array.isArray(prec[ma]) && !data[ma] && boThay.some((b) => b.ma === ma));
   const thieuBao = []; for (const ma of matHet) { const b = await goi({ hs: ma }); if (!b.tienLeBiThayThe?.length || !b.canhBaoThayTheVi) thieuBao.push(ma); }
   check(`6a mã nào mất hết tiền lệ vì lọc thì /api/precedents?hs= có lời báo (${matHet.join(', ')})`, matHet.includes('68109110') && thieuBao.length === 0, thieuBao);
+  // Tên người khai đặt: vế đứng trước phần cơ quan mô tả hàng, trước tên nhà sản xuất và trước chữ "mới 100".
+  const tenKhaiBao = (ten) => String(ten || '').split(/ — | - | \| |,?\s+(?:nhà sản xuất|(?:hàng\s+)?mới 100)/iu)[0].trim();
   // Kho chép lời mô tả của cơ quan vào ô tên ở ba bản ghi này; đó không phải tên người khai dùng để tìm.
   const LA_MO_TA = /^(?:- Thành phần, cấu tạo|Sản phẩm không dệt, thành phần|Thép hợp kim, trong đó Bo)/;
-  const capTen = [...new Map(boThay.filter((b) => (data[b.maMoi] || []).some((r) => T.khoaTb(r.tbTchqNumber, r.issuedDate || r.year) === T.khoaTb(b.thayBoi, b.ngayMoi))).map((b) => ({ ...b, ten: T.tenKhaiBao(b.ten) })).filter((b) => !LA_MO_TA.test(b.ten)).map((b) => [`${b.soHieu} ${b.ten}`, b])).values()];
+  const capTen = [...new Map(boThay.filter((b) => (data[b.maMoi] || []).some((r) => T.khoaTb(r.tbTchqNumber, r.issuedDate || r.year) === T.khoaTb(b.thayBoi, b.ngayMoi))).map((b) => ({ ...b, ten: tenKhaiBao(b.ten) })).filter((b) => !LA_MO_TA.test(b.ten)).map((b) => [`${b.soHieu} ${b.ten}`, b])).values()];
   const khongRaApi = []; const khongRaKhoi = [];
   for (const b of capTen) {
     const kq = await goi({ q: b.ten });
@@ -111,26 +113,27 @@ check('4b lib/data báo danh sách bị bỏ', Array.isArray(D.precedentsBiThayT
   check('6c khối timTruoc nêu bản mới, hoặc thông báo khác cùng mã với bản mới', khongRaKhoi.length === 0, khongRaKhoi);
   const nhom = (await timTruoc({ tenHang: 'ageLOC TRME' })).tomTat.nhom;
   check('6d "ageLOC TRME": nhóm 2106 vẫn trong hai nhóm đầu', nhom.indexOf('2106') >= 0 && nhom.indexOf('2106') < 2, nhom);
-  // Ba bản mới bị kho chép cụt tên: nối tên đủ vào chính bản ghi đó, trên bản sao; phần cơ quan mô tả hàng còn nguyên.
-  const tim = (ds, so, ma) => (ds[ma] || []).filter((r) => r.tbTchqNumber === so);
-  const BI_CUT = [
-    ['638/TB-TCHQ', '21069099', 'Thực', 'Thực phẩm bổ sung ageLOC TRME', ['Thực phẩm bổ sung ageLOC TRME protein đậu phân lập maltodextrin bột protein gạo', 'ageLOC TRME Greenshake protein đậu phân lập']],
-    ['657/TB-TCHQ', '59119090', 'Ống địa kỹ thuật làm bằng vải mã', 'Ống địa kỹ thuật làm bằng vải mã hàng HG120/120NW kích thước 1.5m*9.5m', ['Ống địa kỹ thuật làm bằng vải mã hàng HG120/120NW được may từ sản phẩm dệt gồm 02 lớp', 'Ống địa kỹ thuật HG120/120NW dạng ống may từ sản phẩm dệt']],
-    ['1133/TB-TCHQ', '72287010', 'Thép hình chữ H cán nóng,', 'Thép hình chữ H cán nóng, hợp kim có chứa nguyên tố Boron (0.0008PCT Min)', ['Thép hình chữ H cán nóng, hợp kim có chứa nguyên tố Boron, chiều dài 6000mm', 'Thép hình chữ H cán nóng, Bo là nguyên tố duy nhất quyết định yếu tố thép hợp kim']],
+  // Ba bản mới từng bị kho chép cụt tên. Tên hiển thị phải là chữ của chính thông báo đó (moTaKhaiBao trong kho luật), không mượn chữ của thông báo cũ.
+  const kho = fs.readFileSync(new URL('../data/luat-goc/thong-bao.jsonl', import.meta.url), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const gon = (c) => String(c).replace(/Mục \d+: |\s+/g, (m) => (/\S/.test(m) ? '' : ' '));
+  const TEN_CUA_NO = [
+    ['638/TB-TCHQ', 'tb:638-2025:', '21069099', ['Thực phẩm bổ sung ageLOC TRME protein đậu phân lập maltodextrin bột protein gạo', 'ageLOC TRME Greenshake protein đậu phân lập']],
+    ['657/TB-TCHQ', 'tb:657-2022:', '59119090', ['Ống địa kỹ thuật làm bằng vải mã hàng HG120/120NW được may từ sản phẩm dệt gồm 02 lớp', 'Ống địa kỹ thuật HG120/120NW dạng ống may từ sản phẩm dệt']],
+    ['1133/TB-TCHQ', 'tb:1133-2022:', '72287010', ['Thép hình chữ H cán nóng, hợp kim có chứa nguyên tố Boron, chiều dài 6000mm', 'Thép hình chữ H cán nóng, Bo là nguyên tố duy nhất quyết định yếu tố thép hợp kim']],
   ];
-  const dem = (kq, so) => kq.filter((x) => x.precedent.tbTchqNumber === so).length;
-  for (const [so, ma, cut, du, cau] of BI_CUT) {
-    const cu = tim(prec, so, ma); const moi = tim(D.precedentsData, so, ma);
-    const i = cu.findIndex((r) => T.tenKhaiBao(r.productName) === cut); const moTa = cu[i]?.productName.trim().slice(cut.length);
-    check(`6e ${so}: bản ghi mang tên đủ, phần mô tả còn nguyên, các trường khác không đổi`, i >= 0 && moTa.length > 20 && moi[i].productName.startsWith(du) && moi[i].productName.endsWith(moTa) && JSON.stringify({ ...moi[i], productName: 0 }) === JSON.stringify({ ...cu[i], productName: 0 }), moi[i]?.productName.slice(0, 120));
-    check(`6e ${so}: số bản ghi như kho gốc, bản gốc trong bộ nhớ không bị sửa`, moi.length === cu.length && tim(D.precedentsGoc, so, ma)[i].productName === cu[i].productName);
+  for (const [so, id, ma, cau] of TEN_CUA_NO) {
+    const khai = gon(kho.find((t) => t.id.startsWith(id)).moTaKhaiBao); const ban = (D.precedentsData[ma] || []).filter((r) => r.tbTchqNumber === so);
+    const ten = ban.map((r) => r.productName.split(' - ')[0]).filter((t) => khai.includes(t));
+    check(`6e ${so}: có bản ghi mang trọn tên khai báo của chính thông báo`, ten.length === 1 && ten[0].length > 60, ban.map((r) => r.productName.slice(0, 90)));
     for (const c of cau) {
       const kq = PS.searchPrecedents(c); const cho = kq.findIndex((x) => x.precedent.tbTchqNumber === so); const khacMa = kq.findIndex((x) => x.finalHsCode !== ma);
-      check(`6f "${c.slice(0, 60)}": ${so} đứng trên mọi thông báo khác mã, ra không quá số bản ghi trong kho gốc`, cho >= 0 && (khacMa < 0 || cho < khacMa) && dem(kq, so) <= cu.length, kq.map((x) => `${x.precedent.tbTchqNumber} ${x.finalHsCode} ${x.similarity.toFixed(2)}`));
+      check(`6f "${c.slice(0, 60)}": ${so} đứng trên mọi thông báo khác mã, ra không quá số bản ghi trong kho`, cho >= 0 && (khacMa < 0 || cho < khacMa) && kq.filter((x) => x.precedent.tbTchqNumber === so).length <= ban.length, kq.map((x) => `${x.precedent.tbTchqNumber} ${x.finalHsCode} ${x.similarity.toFixed(2)}`));
     }
   }
+  const ten1133 = D.precedentsData['72287010'].filter((r) => r.tbTchqNumber === '1133/TB-TCHQ').map((r) => r.productName).join(' ');
+  check('6e 1133/TB-TCHQ ghi quy cách của chính nó (120 x 64), không ghi của 1629/TB-TCHQ (126 x 64)', ten1133.includes('120 x 64') && !ten1133.includes('126 x 64'), ten1133.slice(0, 400));
   const boiTen = (c) => PS.applyPrecedentBoost([{ hsCode: '19019031', score: 0.6 }, { hsCode: '21069099', score: 0.6 }], c).suggestions.map((x) => x.hsCode);
-  check('6g ageLOC TRME kèm thành phần: đẩy hạng về mã của bản mới, không về 1901', boiTen(BI_CUT[0][4][0])[0] === '21069099', boiTen(BI_CUT[0][4][0]));
+  check('6g ageLOC TRME kèm thành phần: đẩy hạng về mã của bản mới, không về 1901', boiTen(TEN_CUA_NO[0][3][0])[0] === '21069099', boiTen(TEN_CUA_NO[0][3][0]));
 }
 
 console.log(`\n${pass} pass, ${fail} fail`);
