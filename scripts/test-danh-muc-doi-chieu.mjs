@@ -60,11 +60,13 @@ for (const [muc, ds] of [['BLOCKING', DONG_VAT_SONG], ['NOTICE', ['94016100', '4
 }
 kiem('động vật sống: có thủ tục CITES', DONG_VAT_SONG.every((ma) => (tra(ma).policyProcedures || []).some((p) => p.code === 'cites')));
 kiem('ví dụ loài lấy tên Việt trong bảng, tối đa ba, bỏ tên bị cắt', /ví dụ Các loài thuộc bộ Linh trưởng Primates, Khỉ rú pa-li, Khỉ rú trung mỹ;/.test(dong('01061100', CITES).text) && /ví dụ Các loài thuộc bộ Cá sấu, Các loài thuộc giống Salvator, Cá sấu trung quốc;/.test(dong('42022100', CITES).text) && /ví dụ Voi châu phi;/.test(dong('96011010', CITES).text) && !/, Colombia,/.test(dong('03019949', CITES).text), dong('42022100', CITES).text);
-kiem('01061100 "Khỉ đuôi dài sống Macaca fascicularis": chặn CITES', chan('01061100', 'Khỉ đuôi dài sống Macaca fascicularis').filter((l) => /17\/2023/.test(l.text)).length === 2);
+kiem('01061100 "Khỉ đuôi dài sống Macaca fascicularis", có hay không ghi CITES: đúng hai dòng chặn CITES', ['', ', phụ lục II CITES'].every((x) => chan('01061100', `Khỉ đuôi dài sống Macaca fascicularis${x}`).filter((l) => /17\/2023/.test(l.text)).length === 2));
 kiem('không câu nào đưa ra còn chữ "không đặt thêm giấy phép"', [...DONG_VAT_SONG, '94016100', '42022100'].every((ma) => !/không đặt thêm/iu.test(JSON.stringify([tra(ma), buildTaxLookup(ma, { origin: 'CN', gon: true })]))));
 {
   const khac = (ma) => voiBang(ma, (x) => (x.soHieu === '17/2023/TT-BNNPTNT' ? { ...x, dieuKien: 'Giấy phép nhập khẩu' } : x)).policyLines;
   kiem('42022100: ca ngược, bảng không ghi nghĩa vụ theo loài thì dòng cột chính sách chặn', khac('42022100').some((x) => x.level === 'BLOCKING' && /17\/2023/.test(x.text)) && !khac('42022100').some((x) => CITES.test(x.text)));
+  let thu = 0; const lan = voiBang('42022100', (x) => { if (x.soHieu === '17/2023/TT-BNNPTNT') thu += 1; return thu === 2 ? { ...x, dieuKien: 'Giấy phép nhập khẩu' } : x; });
+  kiem('42022100: chỉ một dòng bảng không theo loài thì dòng cột chính sách vẫn chặn', lan.policyLines.some((x) => x.level === 'BLOCKING' && /17\/2023/.test(x.text)));
 }
 {
   const sat = dong('26011190', /09\/2024\/TT-BYT-DM11/, 'Quặng sắt limonite');
@@ -115,10 +117,12 @@ for (const ma of ['17011200', '84713020']) { const n = JSON.stringify(buildTaxLo
 {
   const duong = buildTaxLookup('17011200', { origin: 'CN', gon: true });
   const dk = duong.hsListings.find((l) => l.docCode === '48/2026/TT-BCT').dieuKien;
-  kiem('17011200: điều kiện hạn ngạch ghi câu chung một lần rồi liệt kê hiệp định', /^Hạn ngạch thuế quan nhập khẩu theo cam kết WTO, CPTPP, EVFTA/.test(dk) && dk.match(/theo cam kết/g).length === 1, dk);
+  kiem('17011200: điều kiện hạn ngạch ghi câu chung một lần rồi liệt kê hiệp định', /^Hạn ngạch thuế quan nhập khẩu theo cam kết WTO, CPTPP, EVFTA/.test(dk) && dk.match(/theo cam kết/g).length === 1 && /ACFTA; Hạn ngạch thuế quan nhập khẩu theo Hiệp định/.test(dk), dk);
+  const da = buildTaxLookup('42022100', { origin: 'CN', gon: true }).hsListings.find((l) => l.docCode === '17/2023/TT-BNNPTNT').dieuKien;
+  kiem('42022100: bảy dòng CITES cắt ra cùng một câu thì chỉ ghi một lần', da.match(/…/g).length === 1, da);
   const phamVi = (ma, vb) => buildTaxLookup(ma, { origin: 'CN', gon: true }).legalDocs.find((d) => d.code === vb)?.partialRepeals?.map((p) => p.scopeVi);
   kiem('01061900 (trên 8 văn bản): câu bãi bỏ của 01/2024/TT-BNNPTNT còn trọn, không cắt giữa câu', /tại Phụ lục II và Phụ lục III$/.test(phamVi('01061900', '01/2024/TT-BNNPTNT')?.[0] || ''), JSON.stringify(phamVi('01061900', '01/2024/TT-BNNPTNT')));
-  kiem('84713020: phạm vi dài chỉ bỏ phần trong ngoặc', isDeepStrictEqual(phamVi('84713020', '08/2023/TT-BCT'), ['Phụ lục IV…', 'khoản 1 Điều 1 và Phụ lục I…']), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
+  kiem('84713020: phạm vi dài chỉ bỏ phần trong ngoặc', isDeepStrictEqual(phamVi('84713020', '08/2023/TT-BCT'), ['Phụ lục IV…', 'khoản 1 Điều 1 và Phụ lục I…']) && phamVi('04011010', '1182/QĐ-BCT').includes('Khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP)') && phamVi('84433111', '22/2018/TT-BTTTT').includes('Sửa đổi tên và đoạn đầu Điều 1…'), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
 }
 
 // ── 6. Tên hàng dài: dưới 2 giây ─────────────────────────────────────────────────────────────────────────────────────────────────
