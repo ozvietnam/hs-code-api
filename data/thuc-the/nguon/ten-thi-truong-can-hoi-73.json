@@ -13785,20 +13785,20 @@
   "ketQua": "HOI_BAC_4",
   "ungVien4": [
    {
-    "nhom": "8479",
-    "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
-   },
-   {
     "nhom": "7326",
     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "7508",
+    "trich": "Sản phẩm khác bằng niken"
    }
   ],
   "vet": [],
   "cauHoi": [
-   "Mặt nạ này là khuôn thép đục lỗ căng trên khung để lắp vào máy in kem hàn, hay là tấm thép đục lỗ rời để quét kem hàn bằng tay?"
+   "Tấm đục lỗ của mặt nạ kéo kem hàn này bằng thép không gỉ hay bằng niken (phiếu vật liệu ghi SUS304 hay Ni)?"
   ],
   "thieu": [
-   "cách dùng theo kết cấu (khung lắp vào máy in kem hàn: bộ phận máy 8479.90.90; tấm rời dùng tay: 7326.90.99)"
+   "kim loại làm tấm (thép: 7326.90.99; niken: 7508.90.90)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -13810,16 +13810,20 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:84799090",
-     "trich": "- - Loại khác"
+     "id": "bieu:732690",
+     "trich": "- Loại khác:"
     },
     {
      "id": "bieu:73269099",
      "trich": "- - - Loại khác"
     },
     {
-     "id": "phan:XVI:cg:2:b",
-     "trich": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm (kể cả máy thuộc nhóm 84.79 hoặc 85.43) được phân loại theo nhóm của các máy cụ thể đó hoặc vào nhóm thích hợp như 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29 hoặc 85.38. Tuy nhiên, bộ phận phù hợp để chủ yếu sử dụng cho các hàng hóa thuộc các nhóm 85.17 và 85.25 đến 85.28 được phân loại vào nhóm 85.17; và bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho hàng hóa của nhóm 85.24 được phân loại vào nhóm 85.29;"
+     "id": "bieu:750890",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:75089090",
+     "trich": "- - Loại khác"
     }
    ]
   ]

@@ -2382,16 +2382,20 @@
     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
    },
    {
+    "nhom": "6815",
+    "trich": "Các sản phẩm bằng đá hoặc bằng các chất liệu khoáng khác (kể cả xơ carbon, các sản phẩm bằng xơ carbon và các sản phẩm làm bằng than bùn), chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
     "nhom": "7616",
     "trich": "Các sản phẩm khác bằng nhôm"
    }
   ],
   "vet": [],
   "cauHoi": [
-   "Đầu hái của sào này có lưỡi cắt hoặc móc hái bằng kim loại không, hay chỉ là rọ, túi vải; thân sào bằng sợi thuỷ tinh, nhựa hay nhôm?"
+   "Đầu hái của sào này có lưỡi cắt hoặc móc hái bằng kim loại không, hay chỉ là rọ, túi vải; thân sào bằng sợi thuỷ tinh, sợi carbon, nhựa hay nhôm?"
   ],
   "thieu": [
-   "đầu hái và chất liệu thân (có lưỡi cắt, móc hái kim loại: dụng cụ làm vườn 8201.90.00; không có, thân nhựa sợi thuỷ tinh: 3926.90.99; thân nhôm: 7616.99)"
+   "đầu hái và chất liệu thân (có lưỡi cắt, móc hái kim loại: dụng cụ làm vườn 8201.90.00; không có, thân nhựa sợi thuỷ tinh: 3926.90.99; thân sợi carbon: 68.15; thân nhôm: 7616.99)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -2408,12 +2412,16 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:820190",
+     "id": "bieu:82019000",
      "trich": "- Dụng cụ cầm tay khác thuộc loại sử dụng trong nông nghiệp, làm vườn hoặc lâm nghiệp"
     },
     {
      "id": "bieu:39269099",
      "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:6815",
+     "trich": "Các sản phẩm bằng đá hoặc bằng các chất liệu khoáng khác (kể cả xơ carbon, các sản phẩm bằng xơ carbon và các sản phẩm làm bằng than bùn), chưa được chi tiết hoặc ghi ở nơi khác"
     },
     {
      "id": "bieu:761699",
@@ -2482,16 +2490,20 @@
     "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
    },
    {
+    "nhom": "8524",
+    "trich": "Mô-đun màn hình dẹt, có hoặc không tích hợp màn hình cảm ứng"
+   },
+   {
     "nhom": "7007",
     "trich": "Kính an toàn, bao gồm kính tôi hoặc kính dán nhiều lớp (laminated glass)"
    }
   ],
   "vet": [],
   "cauHoi": [
-   "Mặt kính này chỉ là tấm kính rời để ép, hay đã gắn sẵn cảm ứng, màn hình, khung viền, cáp nối; tấm kính là một lớp cường lực hay hai lớp dán?"
+   "Mặt kính này là tấm kính rời để ép, là kính đã gắn khung viền hoặc cảm ứng, hay đã ép liền với màn hình hiển thị; nếu là tấm rời thì là một lớp cường lực hay hai lớp dán?"
   ],
   "thieu": [
-   "mức lắp ráp và loại kính (đã thành bộ phận riêng của điện thoại: 8517.79.21; tấm kính rời: kính dán nhiều lớp 7007.29.90, kính tôi 7007.19.90)"
+   "mức lắp ráp và loại kính (đã ép liền màn hình hiển thị: 85.24; đã gắn khung viền, cảm ứng, thành bộ phận riêng của điện thoại: 8517.79.21; tấm kính rời: kính dán nhiều lớp 7007.29.90, kính tôi 7007.19.90)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -2505,6 +2517,10 @@
     {
      "id": "bieu:85177921",
      "trich": "- - - - Của điện thoại di động (cellular telephones)"
+    },
+    {
+     "id": "bieu:8524",
+     "trich": "Mô-đun màn hình dẹt, có hoặc không tích hợp màn hình cảm ứng"
     },
     {
      "id": "bieu:70072990",

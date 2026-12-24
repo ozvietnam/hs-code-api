@@ -34831,10 +34831,10 @@
    }
   ],
   "cauHoi": [
-   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí hay máy bơm không khí; áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
+   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí, máy bơm không khí, hay chỉ ghi máy thổi khí (blower); áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
   ],
   "thieu": [
-   "chức năng ghi trên nhãn (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50)"
+   "chức năng ghi trên nhãn (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50; chỉ ghi máy thổi khí: chuyên viên xét giữa 8414.80.49 và 8414.80.50 theo áp suất)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -34843,24 +34843,16 @@
   "canCuCau": [
    [
     {
+     "id": "bieu:841480",
+     "trich": "- Loại khác:"
+    },
+    {
      "id": "bieu:84148049",
      "trich": "- - - Loại khác"
     },
     {
      "id": "bieu:84148050",
      "trich": "- - Máy bơm không khí"
-    },
-    {
-     "id": "nhom:8414:ct:3",
-     "trich": "Nhìn chung, bơm không khí, bơm chân không và máy nén hoạt động theo cùng nguyên lý và cơ bản có cấu tạo tương tự như bơm chất lỏng đã được nêu trong nhóm trước (bơm piston, bơm quay, bơm ly tâm hoặc bơm phun)."
-    },
-    {
-     "id": "nhom:8414:ct:7",
-     "trich": "Có nhiều dạng máy nén, như là các máy nén dùng piston đảo chiều, ly tâm, hướng trục, và chuyển động quay."
-    },
-    {
-     "id": "sen:84145930:1",
-     "trich": "8414.59.30 8414.59.50\nMÁY THỔI KHÍ\nMáy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp (ví dụ, một máy thổi khí thổi 0,5m3/s ở nhiệt độ phòng). Quạt ly tâm được lắp ống dẫn bao gồm một hộp kín, một ngăn hoặc hộp chứa với một đường khí vào và một đường khí ra, và bên trong là một quạt có các cánh quay trong không khí. Phần lớn các máy thổi khí đều chạy bằng mô tơ điện, nhưng một số chạy bằng mô tơ thủy lực hoặc khí nén.\n(Nguồn: Ma-lai-xi-a)"
     }
    ]
   ]
@@ -41001,6 +40993,10 @@
     "trich": "Các sản phẩm khác bằng sắt hoặc thép"
    },
    {
+    "nhom": "7419",
+    "trich": "Các sản phẩm khác bằng đồng"
+   },
+   {
     "nhom": "3926",
     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
    }
@@ -41010,7 +41006,7 @@
    "Ốp chân sen này là nắp chụp che chỗ ren sát tường, hay là phần thân, cút nối có nước đi qua; làm bằng inox, đồng hay nhựa?"
   ],
   "thieu": [
-   "có nước đi qua hay chỉ che trang trí, và chất liệu (bộ phận của vòi sen: 8481.90.29; nắp che bằng thép không gỉ: 7326.90.99; bằng nhựa: 3926.90.99)"
+   "có nước đi qua hay chỉ che trang trí, và chất liệu (bộ phận của vòi sen: 8481.90.29; nắp che bằng thép không gỉ: 7326.90.99; bằng đồng: 74.19; bằng nhựa: 3926.90.99)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41028,6 +41024,10 @@
     {
      "id": "bieu:73269099",
      "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:7419",
+     "trich": "Các sản phẩm khác bằng đồng"
     },
     {
      "id": "bieu:39269099",
@@ -41242,10 +41242,10 @@
    }
   ],
   "cauHoi": [
-   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí hay máy bơm không khí; áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
+   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí, máy bơm không khí, hay chỉ ghi máy thổi khí (blower); áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
   ],
   "thieu": [
-   "chức năng ghi trên nhãn (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50)"
+   "chức năng ghi trên nhãn (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50; chỉ ghi máy thổi khí: chuyên viên xét giữa 8414.80.49 và 8414.80.50 theo áp suất)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -41257,24 +41257,16 @@
   "canCuCau": [
    [
     {
+     "id": "bieu:841480",
+     "trich": "- Loại khác:"
+    },
+    {
      "id": "bieu:84148049",
      "trich": "- - - Loại khác"
     },
     {
      "id": "bieu:84148050",
      "trich": "- - Máy bơm không khí"
-    },
-    {
-     "id": "nhom:8414:ct:3",
-     "trich": "Nhìn chung, bơm không khí, bơm chân không và máy nén hoạt động theo cùng nguyên lý và cơ bản có cấu tạo tương tự như bơm chất lỏng đã được nêu trong nhóm trước (bơm piston, bơm quay, bơm ly tâm hoặc bơm phun)."
-    },
-    {
-     "id": "nhom:8414:ct:7",
-     "trich": "Có nhiều dạng máy nén, như là các máy nén dùng piston đảo chiều, ly tâm, hướng trục, và chuyển động quay."
-    },
-    {
-     "id": "sen:84145930:1",
-     "trich": "8414.59.30 8414.59.50\nMÁY THỔI KHÍ\nMáy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp (ví dụ, một máy thổi khí thổi 0,5m3/s ở nhiệt độ phòng). Quạt ly tâm được lắp ống dẫn bao gồm một hộp kín, một ngăn hoặc hộp chứa với một đường khí vào và một đường khí ra, và bên trong là một quạt có các cánh quay trong không khí. Phần lớn các máy thổi khí đều chạy bằng mô tơ điện, nhưng một số chạy bằng mô tơ thủy lực hoặc khí nén.\n(Nguồn: Ma-lai-xi-a)"
     }
    ]
   ]
