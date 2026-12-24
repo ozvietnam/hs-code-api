@@ -127,8 +127,7 @@ check('OZV-2387 cụm 2 «chạc chia 3 hơi khí nén zonye ren 1/4»: anh em 7
     const qs = r.nextAction?.questions || [];
     assert.equal(r.nextAction?.canCuCauHoi, 'so-tay');
     assert.equal(qs[0]?.loai, 'PHAN_BIET_NHOM', `top=${top6} câu đầu phải là PHAN_BIET_NHOM: ${JSON.stringify(qs)}`);
-    assert.deepEqual([...(qs[0]?.doiNhom || []), String(qs[0]?.khoa || '')].join(' ').match(/7412|7307/g)?.sort().filter((x, i, a) => a.indexOf(x) === i), ['7307', '7412'], JSON.stringify(qs[0]));
-    assert.doesNotMatch(qs[0].questionVi, /\d{2}\.\d{2}/);
+    assert.match(qs[0]?.questionVi || '', /74\.12[\s\S]*73\.07|73\.07[\s\S]*74\.12/);
   }
   const rVan = cauHoiTuSoTay(q2, '741220', ['7412', '7307', '8481']);
   const qsVan = rVan.nextAction?.questions || [];
