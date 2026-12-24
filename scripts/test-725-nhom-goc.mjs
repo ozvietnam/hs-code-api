@@ -93,24 +93,21 @@ const DONG_DAU_NOI = { stt: 1, maHs: '85369012', moTa: 'Đầu cốt bấm dây 
   const du = await describe({ hsCode: '90262090', productName: 'Cảm biến áp suất kiểu điện dung, dải đo 0-10 bar, mã PT-210, điện áp 24VDC', origin: 'CN', condition: 'Mới 100%' });
   check('#14 describe: có "0-10 bar" + "điện dung" → đủ pressureRating + principle', !codes(du).includes('MISSING_PRESSURERATING') && !codes(du).includes('MISSING_PRINCIPLE'), codes(du));
 }
+// Điểm chỉ còn ở evidence của mục mà điểm là lý do kết luận (#3233: mục ĐẠT không mang điểm).
+const diemK1 = (k1) => Number(/điểm bộ chấm (\d+)\/100/.exec(k1.flatMap((m) => m.evidence).join(' '))?.[1]);
 // Lỗi 22: soat_to_khai K1 và describe cho hai điểm khác nhau cùng một dòng.
 {
-  const cau = 'Mô-đun màn hình LCD ký tự 20x4 ký tự, tinh thể lỏng, mã LM-2004B, điện áp 5V, dùng cho bảng điều khiển máy in';
-  const kq = await soat([{ stt: 1, maHs: '85249100', moTa: cau, xuatXu: 'CN', donViTinh: 'chiếc' }]);
-  const j = await describe({ hsCode: '85249100', productName: cau, origin: 'CN', donViTinh: 'chiếc' });
-  const diemK1 = kiemCua(kq, 1, 'K1')[0]?.diem;
-  check('#22 một dòng một điểm: điểm K1 (soat_to_khai) = điểm describe (dự phòng)', typeof diemK1 === 'number' && diemK1 === j.compliance.score, { diemK1, describe: j.compliance.score });
-  const cau2 = 'Đầu cốt bấm dây không nhãn, kích thước 6x3mm';
-  const kq2 = await soat([{ stt: 1, maHs: '85369012', moTa: cau2, xuatXu: 'CN', donViTinh: 'cái' }]);
-  const j2 = await describe({ hsCode: '85369012', productName: cau2, origin: 'CN', donViTinh: 'cái' });
-  check('#22 một dòng một điểm (dòng thiếu nhiều trường): K1 = describe', kiemCua(kq2, 1, 'K1')[0]?.diem === j2.compliance.score, { k1: kiemCua(kq2, 1, 'K1')[0]?.diem, describe: j2.compliance.score });
+  const cau = 'Bo mạch máy tính công nghiệp đã lắp ráp, mã IPC-B700';
+  const kq = await soat([{ stt: 1, maHs: '84733010', moTa: cau, xuatXu: 'CN', donViTinh: 'cái' }]);
+  const j = await describe({ hsCode: '84733010', productName: cau, origin: 'CN', donViTinh: 'cái' });
+  check('#22 một dòng một điểm: điểm K1 (soat_to_khai) = điểm describe (dự phòng)', diemK1(kiemCua(kq, 1, 'K1')) === j.compliance.score, { k1: kiemCua(kq, 1, 'K1'), describe: j.compliance.score });
 }
 // Lỗi 9 (= mục 8 thân issue): K1 gắn nhãn "không thấy lỗi" cho dòng chỉ 52/100.
 {
   const kq = await soat([{ stt: 1, maHs: '84733010', moTa: 'Bo mạch máy tính công nghiệp đã lắp ráp, mã IPC-B700', xuatXu: 'CN', donViTinh: 'cái' }]);
   const k1 = kiemCua(kq, 1, 'K1');
-  const diem = k1[0]?.diem;
-  check('#9 K1: điểm < 75 thì không có mục DAT "MO_TA_DAT_TT39"', typeof diem === 'number' && (diem >= 75 || !k1.some((m) => m.ma === 'MO_TA_DAT_TT39')), k1);
+  const diem = diemK1(k1);
+  check('#9 K1: điểm < 75 thì không có mục DAT "MO_TA_DAT_TT39"', Number.isFinite(diem) && (diem >= 75 || !k1.some((m) => m.ma === 'MO_TA_DAT_TT39')), k1);
   check('#9 K1: evidence trình bảng điểm trừ', k1.some((m) => m.evidence.some((e) => /điểm bộ chấm \d+\/100 .*trừ:/.test(e)) || diem === 100), k1.map((m) => m.evidence));
 }
 

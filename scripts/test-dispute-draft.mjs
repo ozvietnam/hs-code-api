@@ -63,7 +63,6 @@ llmTier.callLLMJson = stub;
 
 const { buildEvidencePack } = require('../lib/evidence-pack.js');
 const dd = require('../lib/dispute-draft.js');
-const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const handler = require('../api/describe.js');
 
 const call = async ({ method = 'POST', body, headers = {} } = {}) => {
@@ -142,8 +141,8 @@ check('basis do máy tính, không tin LLM: luận điểm chỉ dựa viTri →
 const girTrongKetQua = JSON.stringify({ d: o1.danYLapLuan, s: o1.soSanh, b: o1.banNhap, y: o1.diemYeu }).match(/GIR[\s-]*\d[a-c]?/gi) || [];
 check('mọi nhãn GIR còn trong kết quả đều do lib/gir.js trả cho ca này (spy)', girTrongKetQua.every((g) => girKeys.has(gir.normalizeRuleKey(g))), girTrongKetQua);
 
-// ═══ 2. goiCanCu nguyên văn từ buildEvidencePack (dùng lại H1, không dựng lại) ═══
-check('goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack (đường dẫn tệp đổi thành tên nguồn)', JSON.stringify(o1.goiCanCu?.maKhai) === JSON.stringify(boNoiBo(fullPack.goiCanCu[0])) && JSON.stringify(o1.goiCanCu?.maHaiQuan) === JSON.stringify(boNoiBo(fullPack.goiCanCu[1])));
+// ═══ 2. Gói căn cứ là đồ của bước soạn, không gửi khách ═══
+check('bản gửi khách không chép trọn gói căn cứ (không ai đọc), vẫn đủ khung hợp đồng Cổng; so sánh mang tên căn cứ đọc được', JSON.stringify(o1.goiCanCu) === JSON.stringify({ maKhai: { maHs: XE_NANG.maKhai }, maHaiQuan: { maHs: XE_NANG.maHaiQuan } }) && !('rutGonChoLlm' in o1) && JSON.stringify(o1).length < fullStr.length / 4 && o1.soSanh[0]?.evidence?.length === o1.soSanh[0]?.nguon?.length && o1.soSanh[0].evidence.every((x) => x.length > 10), [JSON.stringify(o1).length, fullStr.length, o1.soSanh]);
 check('ghi phiên bản gói căn cứ + biểu thuế + bộ soạn', o1.phienBanGoiCanCu === fullPack.phienBanGoiCanCu && 'phienBanBieuThue' in o1 && typeof o1.phienBanBoSoan === 'string');
 
 // ═══ 3. lyDoHaiQuan là DỮ LIỆU: không vào lời nhắc hệ thống, nằm trong khối có rào ═══
@@ -223,6 +222,11 @@ check('body không phải JSON / mảng → 400', (await bad('khong-phai-json'))
 reply = () => ({ banNhap: { tieuDe: 'x', thanBai: 'Đề nghị xem xét.' } });
 const rMot = await call({ body: { loai: 'TRANH_CHAP_MA', maKhai: '84271000', moTaHang: 'Xe nâng người 22 m' }, headers: auth });
 check('không có maHaiQuan → 200, goiCanCu chỉ có maKhai', rMot._s === 200 && rMot._j.goiCanCu.maKhai && !('maHaiQuan' in rMot._j.goiCanCu), rMot._j?.error);
+{
+  llmCalls.length = 0;
+  const la = await bad({ ...XE_NANG, maHaiQuan: '39241090' });
+  check('mã Hải quan không có trong biểu → 400 với câu đọc được ở `error` (Cổng chỉ chuyển trường này), chưa gọi AI', la._s === 400 && /^Mã 3924\.10\.90 không có trong biểu thuế hiện hành/.test(la._j?.error) && llmCalls.length === 0, la._j);
+}
 
 // ═══ 8. Xác thực: KÍN (khoá dịch vụ), không đi đường LLM công khai ═══
 check('không token → 401 (dù HS_PUBLIC_LLM mặc định bật cho /api/describe)', (await call({ body: XE_NANG }))._s === 401);
@@ -235,11 +239,9 @@ const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'routes.json'), 'utf8'
 check('routes.json: /api/dispute-draft → /api/describe?mode=dispute', routes.rewrites.some((r) => r.source === '/api/dispute-draft' && r.destination === '/api/describe?mode=dispute'));
 
 // ═══ 9. Rút gọn gói có kiểm soát trước khi đưa LLM ═══
-const { goiGon, refs, rutGon } = dd.rutGonGoi(fullPack, { moTa: XE_NANG.moTaHang, thongSo: XE_NANG.thongSo });
+const { goiGon, refs, kichThuocGuiLlm } = dd.rutGonGoi(fullPack, { moTa: XE_NANG.moTaHang, thongSo: XE_NANG.thongSo });
 const gonLen = JSON.stringify(goiGon).length;
-check('gói đầy đủ > 80 KB, bản gửi LLM ≤ trần rút gọn', fullStr.length > 80000 && gonLen <= dd.TRAN_GUI_LLM, { full: fullStr.length, gon: gonLen, tran: dd.TRAN_GUI_LLM });
-check('rutGon ghi rõ kích thước gốc/gửi + cách rút gọn', rutGon.kichThuocGoc === fullStr.length && rutGon.kichThuocGuiLlm === gonLen && Array.isArray(rutGon.cach) && rutGon.cach.length >= 3, rutGon);
-check('phản hồi kèm rutGonChoLlm', o1.rutGonChoLlm && o1.rutGonChoLlm.kichThuocGoc > o1.rutGonChoLlm.kichThuocGuiLlm);
+check('gói đầy đủ > 80 KB, bản gửi LLM ≤ trần rút gọn', fullStr.length > 80000 && gonLen <= dd.TRAN_GUI_LLM && kichThuocGuiLlm === gonLen, { full: fullStr.length, gon: gonLen, tran: dd.TRAN_GUI_LLM });
 const refIds = Object.keys(refs);
 check('giữ phần trích được: mã tham chiếu cho viTri, chú giải nhóm, điều khoản TT 85, ý kiến WCO, tiền lệ của cả hai mã', ['K.viTri', 'H.viTri', 'K.cg.NHOM', 'K.tt85.6.1', 'K.wco.842710/1', 'H.wco.842720/1', 'H.tl.1'].every((r) => refIds.includes(r)), refIds);
 check('điều khoản TT 85 trong bản gọn giữ nguyên văn trich từ lib/legal-basis.js', refs['K.tt85.6.1']?.trich === require('../lib/legal-basis.js').cite('6.1').trich);

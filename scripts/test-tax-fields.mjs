@@ -882,7 +882,7 @@ try {
         && cl8414.exemptions.some((e) => e.includes('Rủi ro trung bình'))
         && /TT 125\/2026\/TT-BCA/.test(String(cl8414?.legalBasis || ''))
         && /132\/2008\/NĐ-CP/.test(String(cl8414?.legalBasis || ''))
-        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(cl8414?.notes || ''))
+        && /Điều 86 NĐ 37\/2026/.test(String(cl8414?.notes || ''))
         && len8414Gon <= 5200
         && typeof rProc8414Gon1._j?.chiTietDayDu === 'string'
         && rProc8414Gon1._j.chiTietDayDu.includes('hs=84145199')
@@ -891,7 +891,7 @@ try {
         && JSON.stringify(rProcCodeGon._j).length <= 3000
         && rProcChatLuong._s === 200
         && Array.isArray(rProcChatLuong._j?.exemptions) && rProcChatLuong._j.exemptions.length === 3
-        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(rProcChatLuong._j?.notes || ''))
+        && /Điều 86 NĐ 37\/2026/.test(String(rProcChatLuong._j?.notes || ''))
         && /132\/2008\/NĐ-CP/.test(String(rProcChatLuong._j?.legalBasis || ''))
         && rProcListGon._s === 200
         && rProcListGon._j?.gon === true

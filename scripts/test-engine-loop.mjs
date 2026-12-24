@@ -148,6 +148,17 @@ check('nhóm 8467 chưa kiểm → máy chủ tự bổ sung chú giải cho vò
 r = await run(KNIFE, [R1_KNIFE, BIA, BIA, BIA]);
 check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_BLOCKED + "Chưa chốt được", log ghi trần', calls.length === 3 && r.status === 'NEEDS_EXPERT' && r.nextAction?.reasonCode === 'GATE_BLOCKED' && r.missing.some((m) => /Chưa chốt được/.test(m)) && r.engine.gates.some((x) => /trần vòng sửa HS_MAX_VONG_SUA=1/.test(x.note || '')), JSON.stringify([r.status, calls.length, r.engine.gates]));
 
+// 5c. #3233: đầu ra động cơ không mang mã ngoài biểu, điểm cộng lạc đề.
+{
+  const HA = { tenHang: 'Máy đo huyết áp điện tử bắp tay Omron', congDung: 'đo huyết áp tại nhà' };
+  const R1_HA = { product: { nameVi: 'máy đo huyết áp điện tử bắp tay', nameEn: 'electronic blood pressure monitor', purpose: 'đo huyết áp tại nhà', mechanism: 'điện', material: '', evidence: {} }, hypotheses: [{ chapter: '90', heading4: '9026', subheading6: '902620', why: 'đo áp suất', confidence: 80 }, { chapter: '90', heading4: '9018', subheading6: '901890', why: 'thiết bị y tế', confidence: 70 }], verify: { searchVi: ['máy đo huyết áp'], codes8: ['90262090'], micQuery: null, unknowns: [] } };
+  const R2_HA = { decision: 'CHOT', hs: '90262090', confidence: 80, reason: 'thiết bị đo áp suất', basis: [{ stream: 'SAN_PHAM', claim: 'đo huyết áp', evidence: 'đo huyết áp tại nhà' }], conditions: [], alternatives: [{ hs: '90181990', whyNot: 'không phải thiết bị điện chẩn đoán' }, { hs: '90999990', whyNot: 'nhóm khác' }, { hs: '90189090', whyNot: 'không phải dụng cụ khám' }], questions: [] };
+  const h = await run(HA, [R1_HA, R2_HA, R2_HA, R2_HA]);
+  check('#3233 ý kiến WCO trùng 6 số không cộng điểm, không ghi đã xác minh', h.results[0]?.hs === '90262090' && h.results[0].confidence === 80 && !h.results[0].basis.some((b) => b.stream === 'WCO'), JSON.stringify(h.results[0]));
+  const thay = [...h.results.slice(1), ...h.dossier.alternatives].map((x) => x.hs);
+  check('#3233 mã thay thế ngoài biểu (90181990) lùi về phân nhóm có thật, phân nhóm cũng không có (909999) thì bỏ; mã trong biểu giữ nguyên', thay.includes('901819') && thay.includes('90189090') && !/90181990|9099/.test(JSON.stringify([h.results, h.dossier.alternatives, h.review, h.nextAction])), JSON.stringify([thay, h.review]));
+}
+
 // 5b. Điều kiện phủ định CHƯA RÕ ("Hàng KHÔNG phải kéo…") không thành câu hỏi cho khách
 r = await run(KNIFE, [R1_KNIFE, { decision: 'CHOT', hs: '82019000', confidence: 85, reason: 'x', basis: [{ stream: 'SAN_PHAM', claim: 'hái cau', evidence: '用于摘取槟榔' }], conditions: [{ fact: 'Hàng KHÔNG phải kéo cắt cành có vòng xỏ ngón tay', status: 'UNKNOWN', evidence: '' }, { fact: 'Vận hành bằng tay, không có động cơ', status: 'UNKNOWN', evidence: '' }, { fact: 'Chiều dài cán', status: 'UNKNOWN', evidence: '' }], alternatives: [], questions: [] }]);
 check('điều kiện phủ định không thành câu hỏi; điều kiện khẳng định (kể cả có chữ "không" bên trong) thì có', r.missing.some((m) => /Chiều dài cán/.test(m)) && r.missing.some((m) => /Vận hành bằng tay/.test(m)) && !r.missing.some((m) => /KHÔNG phải kéo/.test(m)), JSON.stringify(r.missing));

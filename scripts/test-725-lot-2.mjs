@@ -126,8 +126,8 @@ const dem = (s, sub) => String(s).split(sub).length - 1;
   const cau = 'Bộ lọc nhiễu nguồn ba pha 380VAC 30A, dùng cho tủ biến tần';
   const kq = await soat([{ stt: 1, maHs: '85437090', moTa: cau, xuatXu: 'CN', donViTinh: 'cái' }]);
   const j = await describe({ hsCode: '85437090', productName: cau, origin: 'CN', donViTinh: 'cái' });
-  const k1 = kiemCua(kq, 1, 'K1')[0];
-  check('#37 soat_to_khai K1 và describe: cùng điểm, cùng mức', k1 && k1.diem === j.compliance.score && k1.mucDiem === j.compliance.level && j.compliance.level === mucTheoDiem(j.compliance.score), { k1: [k1?.diem, k1?.mucDiem], describe: [j.compliance.score, j.compliance.level] });
+  const k1 = kiemCua(kq, 1, 'K1');
+  check('#3233 soat_to_khai K1: mục ĐẠT (lời khuyên) không đi cùng điểm và mức của bộ chấm (describe cho 50 WEAK)', j.compliance.level === 'WEAK' && k1.length > 0 && k1.every((m) => m.trangThai === 'DAT' && !('diem' in m) && !('mucDiem' in m) && !/điểm bộ chấm|WEAK|REJECT/.test(JSON.stringify(m))), k1);
 }
 
 // ═══ 38. Template hàng điện tử không đòi material vô lý ═══════════════════════════════════════════════
@@ -167,8 +167,6 @@ const dem = (s, sub) => String(s).split(sub).length - 1;
   const kq = await soat([{ stt: 1, maHs: '85369094', moTa: cau, xuatXu: 'CN', donViTinh: 'cái' }]);
   const m = kiemCua(kq, 1, 'K2').find((x) => x.ma === 'NGHI_LOAI_KHAC_THUOC_DONG_BI_TRU');
   check('#40 cùng một luật: nội dung describe = nội dung K2 soat_to_khai', m && w && m.noiDung === w.message && JSON.stringify(m.evidence) === JSON.stringify(w.evidence), { k2: m?.noiDung, describe: w?.message });
-  const jCungCau = await describe({ hsCode: '85369094', productName: cau, origin: 'CN', donViTinh: 'cái' }); // cùng dữ kiện như dòng soát (không ô tình trạng)
-  check('#40 luật rẻ không đổi điểm: describe = K1 (một dòng một điểm)', codes(jCungCau).includes('NGHI_LOAI_KHAC_THUOC_DONG_BI_TRU') && kiemCua(kq, 1, 'K1')[0]?.diem === jCungCau.compliance.score, { k1: kiemCua(kq, 1, 'K1')[0]?.diem, describe: jCungCau.compliance.score });
   check('#40 shape TT 39 giữ nguyên: declaration + compliance.score (số) + level + warnings[]', j.declaration && typeof j.compliance.score === 'number' && typeof j.compliance.level === 'string' && Array.isArray(j.compliance.warnings));
   const bm = await describe({ hsCode: '85423900', productName: 'Bo mạch điều khiển đã lắp ráp linh kiện, mã CTRL-88B', origin: 'CN', donViTinh: 'cái' });
   const wb = (bm.compliance.warnings || []).find((x) => x.code === 'NGHI_CUM_LAP_RAP_KHAI_VI_MACH');

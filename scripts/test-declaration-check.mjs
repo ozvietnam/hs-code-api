@@ -404,6 +404,17 @@ if (kq12?.dong) {
   allResults.push(rK1._j);
 }
 
+// ═══ 15. #3233: đủ nước ISO 3166-1, không riêng 20 nước hay gặp ═══
+{
+  const { getCountryByAlpha2, getCountryByName } = require('../lib/compliance-data.js');
+  resetServiceRate();
+  const rNuoc = await call({ dongHang: ['CL', 'EU'].map((xuatXu, i) => dongMau({ stt: i + 1, maHs: '22042111', moTa: 'Rượu vang đỏ Chile chai 750ml, 13,5 độ cồn', xuatXu, donViTinh: 'lít' })) });
+  const la = (stt) => items(rNuoc._j, stt, 'K1').some((m) => m.ma === 'ORIGIN_INVALID');
+  check('Chile (CL) là mã nước hợp lệ; EU không phải mã nước', !la(1) && la(2), rNuoc._j?.dong);
+  check('mã đã bỏ, mã khối, mã thử không qua', ['UK', 'SU', 'XA', 'ZZ', 'EU', 'QQ', ''].every((m) => getCountryByAlpha2(m) === null));
+  check('tên nước: Chile ra CL, không phải CH; "Nga" ra RU, không phải Singapore; "Mỹ" không thành Myanmar; rỗng thì không đoán', getCountryByName('Chile')?.alpha2 === 'CL' && getCountryByName('Nga')?.alpha2 === 'RU' && getCountryByName('Mỹ') === null && getCountryByName('') === null && getCountryByName('Hàn Quốc')?.nameVi === 'Hàn Quốc');
+}
+
 const tong = allResults.filter(Boolean).flatMap((kq) => problems(kq));
 check(`bất biến trên mọi kết quả (${allResults.filter(Boolean).length} lượt): không LOI dựa HEURISTIC/LLM, CHUA_KIEM luôn có lý do, đủ 7 nhóm`, tong.length === 0, tong);
 

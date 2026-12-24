@@ -200,6 +200,9 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   if (!aOutIn) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
   delete aOut.explanatoryNote; // #3228: trường đã bỏ khỏi phản hồi
+  // #3233: ý kiến WCO trùng 6 số không còn cộng 8 điểm.
+  const topGoc = aOut.results?.[0];
+  if (topGoc?.basis?.some((b) => b.stream === 'WCO')) { topGoc.basis = topGoc.basis.filter((b) => b.stream !== 'WCO'); topGoc.confidence -= 8; }
   // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
   if (!Array.isArray(aOut.results) || aOut.engine?.error) {
     const qdErr = quyDoiTrangThaiPhanLoai({

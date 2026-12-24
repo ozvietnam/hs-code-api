@@ -219,5 +219,18 @@ check(
   bothGpAndGiayPhep,
 );
 
+// #3233: hàng rủi ro trung bình (chỉ công bố hợp quy) từng bị đòi "đăng ký kiểm tra chất lượng", ghi tám bộ.
+{
+  const cl = (hs) => getProceduresForHs(hs).find((p) => p.code === 'chat-luong');
+  const [tb, cao, chuaRo] = [cl('64041190'), cl('95030010'), cl('84145199')];
+  check('rủi ro trung bình: hồ sơ chỉ công bố hợp quy, không cơ quan kiểm tra; đúng một bộ, một thông tư',
+    tb.documents.some((d) => /công bố hợp quy/.test(d)) && !tb.documents.some((d) => /^Rủi ro cao/.test(d)) && !('agency' in tb) && !('estimatedDays' in tb)
+      && tb.ministry === 'BCT' && tb.ministryLabel === 'Bộ Công Thương' && /danh mục: 33\/2026\/TT-BCT\./.test(tb.legalBasis) && !/TT-BYT/.test(tb.legalBasis), tb);
+  check('CA NGƯỢC rủi ro cao: đòi đăng ký kiểm tra (Điều 83), có cơ quan kiểm tra',
+    cao.documents.some((d) => /đăng ký kiểm tra nhà nước về chất lượng \(Điều 83/.test(d)) && !cao.documents.some((d) => /^Rủi ro trung bình/.test(d)) && Boolean(cao.agency) && cao.ministry === 'BKHCN', cao);
+  check('mã còn phải đối chiếu tên hàng: giữ bản chung, ghi rõ hồ sơ của từng mức',
+    chuaRo.documents.some((d) => /^Rủi ro cao/.test(d)) && chuaRo.documents.some((d) => /^Rủi ro trung bình/.test(d)), chuaRo);
+}
+
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

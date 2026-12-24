@@ -212,11 +212,11 @@ check(
 const tb5498 = findBySoHieu('5498/TCHQ-TXNK');
 const hit5498 = (tb5498 || [])[0];
 check(
-  'findBySoHieu("5498/TCHQ-TXNK"): đổi confusedWith chết 70052100 → mã sống 700521 + maDaBietGop: true',
+  'findBySoHieu("5498/TCHQ-TXNK"): đổi confusedWith chết 70052100 → mã sống 700521, không gắn nhãn gộp lên tiền lệ',
   Boolean(hit5498) &&
     hit5498.precedent?.confusedWith?.includes('700521') &&
     !hit5498.precedent?.confusedWith?.includes('70052100') &&
-    hit5498.maDaBietGop === true,
+    !hit5498.maDaBietGop,
   JSON.stringify(tb5498)
 );
 
@@ -334,12 +334,11 @@ check(
 const pf2517 = precedentsForHs('25174100');
 const pf5722 = pf2517.find((r) => r.tbTchqNumber === '5722/TB-TCHQ');
 check(
-  'precedentsForHs("25174100"): 5722/TB-TCHQ đổi confusedWith chết 28365000 → mã sống 283650 + maDaBietGop: true',
+  'precedentsForHs("25174100"): 5722/TB-TCHQ đổi confusedWith chết 28365000 → mã sống 283650, không gắn nhãn gộp lên tiền lệ',
   Boolean(pf5722) &&
     pf5722.confusedWith.includes('283650') &&
     !pf5722.confusedWith.includes('28365000') &&
-    pf5722.maDaBietGop === true &&
-    pf5722.lyDoMaDaBietGop === 'mã đã bị gộp trong biểu thuế hiện hành',
+    !pf5722.maDaBietGop,
   JSON.stringify(pf5722)
 );
 
@@ -439,6 +438,13 @@ check(
   ktcLive.deXuat.some((d) => d.hs === '85369012' && !d.maDaBietGop),
   JSON.stringify(ktcLive)
 );
+
+// #3233: 5110/TB-TCHQ kết luận 39269099 (mã đang sống), chỉ mã dễ nhầm đi kèm là mã cũ → không được mang nhãn "mã đã bị gộp".
+{
+  const { findBySoHieu } = require('../lib/precedent-search.js');
+  const r5110 = findBySoHieu('5110').filter((x) => x.finalHsCode === '39269099');
+  check('tiền lệ có mã kết luận còn sống không mang nhãn mã đã gộp; mã dễ nhầm đã chết vẫn được thay', r5110.length > 0 && r5110.every((x) => !x.maDaBietGop && !x.precedent.maDaBietGop) && !JSON.stringify(r5110.map((x) => x.precedent.confusedWith)).includes('39169099'), JSON.stringify(r5110).slice(0, 600));
+}
 
 console.log(`\n${passed}/${passed + failed} passed`);
 if (failed > 0) process.exit(1);
