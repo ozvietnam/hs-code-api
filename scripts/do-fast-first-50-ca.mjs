@@ -2,7 +2,7 @@
 import './test-isolate-data.mjs';
 /**
  * scripts/do-fast-first-50-ca.mjs — Đo cổng tất định FAST-FIRST (OZV-631 / OZV-570) trên bộ 50 ca TB-TCHQ:
- * KHÔNG gọi LLM, KHÔNG mạng (MIC_OFF + micAllowed:false + HS_EMBED_POOL mặc định tắt + không set OZ_GOLD_BLOB_URL).
+ * KHÔNG gọi LLM, KHÔNG mạng (MIC_OFF + micAllowed:false + không set OZ_GOLD_BLOB_URL).
  *
  * Câu hỏi đo (thẻ OZV-631): nếu bật HS_CLASSIFY_FAST_FIRST ở prod thì bao nhiêu % lượt đi đường nhanh
  * (fastFirstUngVien trả đúng 1 mã 8 số ⇒ bỏ lời GIR vòng 2) và đường nhanh có chọn đúng mã không?
