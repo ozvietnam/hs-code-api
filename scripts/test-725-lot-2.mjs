@@ -179,15 +179,20 @@ const dem = (s, sub) => String(s).split(sub).length - 1;
 
 // ═══ 24. K5 notice hàng đã qua sử dụng; K4 chuỗi ACFTA dễ đọc ═══════════════════════════════════════════
 {
-  const kq = await soat([
-    { stt: 1, maHs: '84715090', moTa: 'Bộ xử lý máy tính công nghiệp, mã IPC-4410, điện áp 24VDC, mới 100%', xuatXu: 'CN', donViTinh: 'chiếc' },
-    { stt: 2, maHs: '84715090', moTa: 'Bộ xử lý máy tính công nghiệp đã qua sử dụng, mã IPC-4410, điện áp 24VDC', xuatXu: 'CN', donViTinh: 'chiếc' },
-  ]);
-  const ev1 = kiemCua(kq, 1, 'K5').flatMap((m) => m.evidence);
-  const qsd1 = ev1.filter((e) => /ĐQSD|QSD/.test(e));
-  check('#24 K5: notice "ĐQSD cấm NK" giữ nguyên + ghi chú chỉ áp hàng đã qua sử dụng; dòng khai mới 100%', qsd1.length > 0 && qsd1.every((e) => /SP CNTT ĐQSD cấm NK|QSD/.test(e) && /chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%/.test(e)), ev1);
-  const ev2 = kiemCua(kq, 2, 'K5').flatMap((m) => m.evidence);
-  check('#24 K5: dòng đã qua sử dụng → không thêm ghi chú "dòng khai mới 100%"', ev2.some((e) => /ĐQSD/.test(e)) && !ev2.some((e) => /dòng khai mới 100%/.test(e)), ev2);
+  // Danh mục cấm nhập hàng CNTT đã qua sử dụng: 11/2018/TT-BTTTT tới hết 31/12/2026, 63/2026/TT-BKHCN từ 01/01/2027. Chạy ở cả hai phía, ngày đặt cố định.
+  const taiNgay = async (ngay, fn) => { const goc = Date.now; Date.now = () => Date.parse(`${ngay}T05:00:00Z`); try { return await fn(); } finally { Date.now = goc; } };
+  const DONG_CAM = /ĐQSD|QSD|hàng đã qua sử dụng —/;
+  for (const [ngay, vanBan, reDong] of [['2026-12-24', '11/2018/TT-BTTTT', /SP CNTT ĐQSD cấm NK \(11\/2018\/TT-BTTTT\)/], ['2027-01-01', '63/2026/TT-BKHCN', /cấm nhập khẩu hàng đã qua sử dụng — 63\/2026\/TT-BKHCN/]]) {
+    const kq = await taiNgay(ngay, () => soat([
+      { stt: 1, maHs: '84715090', moTa: 'Bộ xử lý máy tính công nghiệp, mã IPC-4410, điện áp 24VDC, mới 100\u0025', xuatXu: 'CN', donViTinh: 'chiếc' },
+      { stt: 2, maHs: '84715090', moTa: 'Bộ xử lý máy tính công nghiệp đã qua sử dụng, mã IPC-4410, điện áp 24VDC', xuatXu: 'CN', donViTinh: 'chiếc' },
+    ]));
+    const ev1 = kiemCua(kq, 1, 'K5').flatMap((m) => m.evidence);
+    const qsd1 = ev1.filter((e) => DONG_CAM.test(e));
+    check(`#24 K5 ngày ${ngay}: notice cấm hàng đã qua sử dụng (${vanBan}) giữ nguyên + ghi chú chỉ áp hàng đã qua sử dụng; dòng khai mới 100\u0025`, qsd1.some((e) => reDong.test(e)) && qsd1.every((e) => /chỉ áp với hàng đã qua sử dụng; dòng khai mới 100\u0025/.test(e)), ev1);
+    const ev2 = kiemCua(kq, 2, 'K5').flatMap((m) => m.evidence);
+    check(`#24 K5 ngày ${ngay}: dòng đã qua sử dụng → còn notice (${vanBan}), không thêm ghi chú "dòng khai mới 100\u0025"`, ev2.some((e) => reDong.test(e)) && !ev2.some((e) => /dòng khai mới 100\u0025/.test(e)), ev2);
+  }
 
   check('#24 docAcfta: "0 (-KH)/0 (-KH)/0" → câu dễ đọc, không đổi số', docAcfta('0 (-KH)/0 (-KH)/0') === '3 mức gộp từ dòng 10 số của biểu gốc: 0% (trừ KH) ×2; 0%', docAcfta('0 (-KH)/0 (-KH)/0'));
   check('#24 docAcfta: một mức / loại trừ / "*"', docAcfta('5') === '5%' && docAcfta('0 (-KH, CN)') === '0% (trừ KH, CN)' && docAcfta('*') === 'không có ưu đãi ACFTA ("*")');

@@ -14,6 +14,8 @@ const { parseAcfta, acftaForOrigin } = require('../lib/acfta.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
 const { dataReadPath } = require('../lib/data-paths.js');
 
+// Bài này kiểm việc đọc dấu phẩy, nên đặt ngày lúc cột năm 2026 còn áp; cờ cần xem lại khi sang năm kiểm ở test-fta.mjs.
+const NGAY = '2026-12-24';
 let pass = 0;
 let fail = 0;
 function check(name, cond, detail) {
@@ -27,18 +29,18 @@ function check(name, cond, detail) {
   }
 }
 
-// 1. Ca khách báo #2794: 85371099 và 85371091 (RCEP nhóm B/C/D/E/F có "7,5" và "8,2")
+// 1. Ca khách báo #2794: 85371099 và 85371091 (RCEP nhóm A - F có "7,5" và "8,2")
 const rcepCases = [
   ['CN', 'rcepC', 7.5, 'acfta', 0],
-  ['JP', 'rcepB', 7.5, 'cptpp', 0],
-  ['AU', 'rcepD', 8.2, 'cptpp', 0],
+  ['JP', 'rcepD', 8.2, 'cptpp', 0],
+  ['AU', 'rcepB', 7.5, 'cptpp', 0],
   ['KR', 'rcepE', 7.5, 'akfta', 0],
-  ['TH', 'rcepF', 7.5, 'atiga', 0],
+  ['TH', 'rcepA', 7.5, 'atiga', 0],
 ];
 
 for (const hs of ['85371099', '85371091']) {
   for (const [origin, key, expectedRate, expectedBestFta, expectedBestRate] of rcepCases) {
-    const r = ftaChoXuatXu(hs, origin);
+    const r = ftaChoXuatXu(hs, origin, { now: NGAY });
     const entry = r?.ftaList?.find((f) => f.fta === key);
     check(
       `${hs} (${origin}): ${key} eligible=true, rate=${expectedRate} (number), !needsReview`,
@@ -58,7 +60,7 @@ for (const hs of ['85371099', '85371091']) {
   }
 }
 
-const lookup8537 = buildTaxLookup('85371099', { origin: 'CN' });
+const lookup8537 = buildTaxLookup('85371099', { origin: 'CN', now: NGAY });
 const lookupRcepC = lookup8537?.fta?.danhSach?.find((f) => f.fta === 'rcepC');
 check(
   'buildTaxLookup(85371099, CN): fta.danhSach có rcepC rate=7.5 (number), eligible=true, !needsReview',
@@ -70,7 +72,7 @@ check(
 );
 
 // 2. Ca FTA dấu phẩy thập phân thắng làm totNhat (thấp hơn MFN trên biểu thật)
-const evftaWin = ftaChoXuatXu('02031100', 'DE');
+const evftaWin = ftaChoXuatXu('02031100', 'DE', { now: NGAY });
 check(
   '02031100 (DE): EVFTA 7,5% < MFN 25% thắng làm totNhat',
   evftaWin?.mfn === 25
@@ -81,16 +83,16 @@ check(
   evftaWin?.totNhat,
 );
 
-const lookupEvfta = buildTaxLookup('02031100', { origin: 'DE' });
+const lookupEvfta = buildTaxLookup('02031100', { origin: 'DE', now: NGAY });
 check(
   'buildTaxLookup(02031100, DE): fta.totNhat là evfta rate=7.5',
   lookupEvfta?.fta?.totNhat?.fta === 'evfta' && lookupEvfta?.fta?.totNhat?.rate === 7.5,
   lookupEvfta?.fta?.totNhat,
 );
 
-const rcepDWin = ftaChoXuatXu('63090000', 'AU');
+const rcepDWin = ftaChoXuatXu('63090000', 'JP', { now: NGAY });
 check(
-  '63090000 (AU): RCEP-D 54,5% < MFN 100% thắng làm totNhat',
+  '63090000 (JP): RCEP-D 54,5 < MFN 100 thắng làm totNhat',
   rcepDWin?.mfn === 100
     && rcepDWin?.totNhat?.fta === 'rcepD'
     && rcepDWin?.totNhat?.rate === 54.5
@@ -144,7 +146,7 @@ check(
 
 // 4. Ca ngược an toàn: định dạng phức tạp / nhiều mức / ký hiệu đặc biệt vẫn needsReview=true, rate=null
 for (const sample of ['2,7; M: 5,4', '5/7,5', '*/0', 'Q']) {
-  const mf = mucFta('rcepD', FTA_DEFS.rcepD, sample, null, 'AU');
+  const mf = mucFta('rcepD', FTA_DEFS.rcepD, sample, null, 'JP');
   check(
     `mucFta("${sample}") an toàn: needsReview=true, rate=null`,
     mf?.needsReview === true && mf?.rate === null && mf?.eligible === null,
