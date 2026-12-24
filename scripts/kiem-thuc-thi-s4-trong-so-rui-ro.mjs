@@ -104,13 +104,13 @@ const theoId = new Map(dsMau.map((m) => [m.id, m]));
 
 // s4-01: RCEP tối ưu hơn ACFTA (39076100)
 const kq01 = await tinhTrongSoRuiRo(theoId.get('s4-01').dauVao);
-kiem('s4-01 chi tiết: ftaTotNhat=rcepC, thueTotNhat=0, coCanXin=RCEP-CN, trangThaiKhuyenNghi=CAN_SOAT_CO_DIEU_KIEN',
+kiem('s4-01 chi tiết: ftaTotNhat=rcepC, thueTotNhat=0, coCanXin=RCEP, trangThaiKhuyenNghi=CAN_SOAT_CO_DIEU_KIEN',
   kq01.maChinhGiuNguyen === '39076100'
     && kq01.mucRuiRo === 'TRUNG_BINH'
     && kq01.trangThaiKhuyenNghi === 'CAN_SOAT_CO_DIEU_KIEN'
     && kq01.lop1Thue.ftaTotNhat?.fta === 'rcepC'
     && kq01.lop1Thue.thueTotNhat === 0
-    && kq01.lop1Thue.coCanXin === 'RCEP-CN'
+    && kq01.lop1Thue.coCanXin === 'RCEP'
     && kq01.coRuiRo.includes('RCEP_TOI_UU_HON_ACFTA')
     && !kq01.coRuiRo.includes('CHENH_LECH_THUE_CAO'));
 
@@ -145,7 +145,7 @@ kiem('s4-04 chi tiết: MFN_BANG_0_SAN + trangThaiKTCN=CO_NGHIA_VU (KDTV 01/2024
     && kq04.coRuiRo.includes('MFN_BANG_0_SAN')
     && !kq04.coRuiRo.includes('CHENH_LECH_THUE_CAO'));
 
-// s4-07: CBPG 2652/QĐ-BCT + RCEP-CN (54023310)
+// s4-07: CBPG 2652/QĐ-BCT + RCEP (54023310)
 const kq07 = await tinhTrongSoRuiRo(theoId.get('s4-07').dauVao);
 kiem('s4-07 chi tiết: CAO + CAN_SOAT_LAI_KHONG_TU_CHOT + NHANH_CO_CBPG (2652/QĐ-BCT) + RCEP_TOI_UU_HON_ACFTA',
   kq07.maChinhGiuNguyen === '54023310'
@@ -332,11 +332,21 @@ const kq7213 = await tinhTrongSoRuiRo({
   coCO: true,
   thongTinHang: { tenHang: 'Thép cuộn cán nóng', moTa: 'Thép thanh dạng cuộn không hợp kim' },
 });
-kiem('ca biên Lớp 1 (72139990/CN: ACFTA=15 > MFN=10 > RCEP=3): giữ coCanXin=RCEP-CN, lời khuyên đổi sang RCEP-CN không bỏ mọi C/O',
-  kq7213.lop1Thue.coCanXin === 'RCEP-CN'
+kiem('ca biên Lớp 1 (72139990/CN: ACFTA=15 > MFN=10 > RCEP=3): giữ coCanXin=RCEP, lời khuyên đổi sang RCEP không bỏ mọi C/O',
+  kq7213.lop1Thue.coCanXin === 'RCEP'
     && kq7213.lop1Thue.thueTotNhat === 3
-    && kq7213.loiKhuyenNghiepVu.includes('RCEP-CN')
+    && kq7213.loiKhuyenNghiepVu.includes('C/O RCEP ')
     && !kq7213.loiKhuyenNghiepVu.includes('không dùng C/O gây thiệt thuế'));
+
+// Khai ngày 05/01/2028, sau ngày cuối mọi cột mức của biểu: mức FTA phải mang cờ và câu nói rõ. Ngày 05/01/2027: GTGT đọc theo ngày khai, mức 8 đã hết hạn không còn trong chuỗi
+const khaiNgay = (maChinh, xuatXu, ngayKhai) => tinhTrongSoRuiRo({ maChinh, danhSachUngVien: [maChinh], xuatXu, ngayKhai, thongTinHang: { tenHang: 'Hàng mẫu thử tổng hợp', moTa: 'Hàng mẫu thử' } });
+const [kqDe, kqCn, kq5810, kqSao] = [await khaiNgay('72193300', 'DE', '2028-01-05'), await khaiNgay('39076100', 'CN', '2028-01-05'), await khaiNgay('12141000', 'CN', '2027-01-05'), await khaiNgay('10011900', 'CN', '2027-01-05')];
+kiem('khai 05/01/2028 (72193300/DE EVFTA, 39076100/CN RCEP): mức FTA tốt nhất gắn needsReview, lời khuyên nói mức chỉ áp đến hết ngày nào',
+  [kqDe, kqCn].every((k) => k.lop1Thue.ftaTotNhat?.needsReview === true && /chỉ áp đến hết 31\/12\/202[67]/.test(k.loiKhuyenNghiepVu))
+    && kq01.lop1Thue.ftaTotNhat?.needsReview === false && !kq01.loiKhuyenNghiepVu.includes('chỉ áp đến hết'));
+kiem('khai 05/01/2027 (12141000 "5/8/10", 10011900 "*/5/8/10"): GTGT 10 và "*/5/10", không gắn cờ chuyển tiếp',
+  kq5810.lop1Thue.vat.rate === '10' && kqSao.lop1Thue.vat.rate === '*/5/10'
+    && [kq5810, kqSao].every((k) => !k.coRuiRo.includes('CHUYEN_TIEP_HIEU_LUC_THUE')));
 
 // Lỗi 3: nước ngoài khối ACFTA (JP, KR, US) không bật sai RCEP_TOI_UU_HON_ACFTA hoặc MFN_BANG_0_SAN
 const kq3907Jp = await tinhTrongSoRuiRo({ ...theoId.get('s4-01').dauVao, xuatXu: 'JP' });

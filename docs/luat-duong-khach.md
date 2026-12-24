@@ -187,7 +187,7 @@ module nào, sau cờ nào, có dùng lõi câu hỏi chung không, và nhánh n
 - Trả lời câu "đường X có dùng sổ tay không" bằng cách đọc bảng, không đọc lại mã.
 
 **Vì sao:** sổ tay nhóm (1.243) và sổ ranh giới PN6 (2.140) nâng cấp ở kho nhưng `/api/identify` không đọc;
-`/api/classify` nhánh `earlyExitHoiTuR1` bỏ vòng 2 nên bỏ luôn sổ tay dù `HS_SO_TAY=full`. Van khí nén 5/2 ra `848180`
+`/api/classify` khi đó có nhánh dừng ở vòng 1 để hỏi, bỏ vòng 2 nên bỏ luôn sổ tay dù `HS_SO_TAY=full`. Van khí nén 5/2 ra `848180`
 thay vì `848120` dù có 2 TB-TCHQ trùng khít. Không ai biết cho tới khi khách gặp.
 
 **Kiểm bằng:** cổng máy `scripts/test-dau-noi.mjs`. Đối chiếu bảng với mã bằng đồ thị `require` thật. Đỏ khi: route
@@ -279,14 +279,13 @@ lượt GIR, chốt sớm theo từ khoá.
 4. Số đo tốc độ / chi phí của nhánh tối ưu phải đi kèm số đo **đúng nhóm** của chính nhánh đó (L7). Nhanh hơn mà sai
    nhóm nhiều hơn là không đạt.
 
-**Vì sao:** nhánh `earlyExitHoiTuR1` (thêm để rút ~21 giây) bỏ vòng 2 nên bỏ luôn sổ tay và tiền lệ. Van khí nén 5/2 có
+**Vì sao:** nhánh dừng ở vòng 1 để hỏi (thêm để rút ~21 giây, đã gỡ ở #3222) bỏ vòng 2 nên bỏ luôn sổ tay và tiền lệ. Van khí nén 5/2 có
 2 TB-TCHQ trùng khít ra `848120`, nhánh này vẫn dừng ở `848180` (sáng 21/11) rồi `8412.21` (trưa 21/11). Kết quả ghi
 `soTay.outcome: "NONE"` nên người đọc tưởng sổ đã được tra.
 
 **Kiểm bằng:** cổng máy `scripts/test-dau-noi.mjs` giữ danh sách `nhanhBoQua` khớp mã (nhánh đã khai phải còn trong
 mã, có thẻ, có kho bị bỏ). Việc "có tín hiệu trái thì không rẽ" và "ghi CHUA_CHAY" chưa dò tĩnh được: người soát kiểm,
-và PR thêm nhánh tối ưu phải có ca test "có tiền lệ trùng khít trái kết luận ⇒ không dừng sớm". Tồn đã biết:
-`earlyExitHoiTuR1` (OZV-1707).
+và PR thêm nhánh tối ưu phải có ca test "có tiền lệ trùng khít trái kết luận ⇒ không dừng sớm".
 
 ---
 

@@ -1,6 +1,6 @@
-// HS_CHOT_SOM_CO_KIEM (mặc định TẮT) — không dừng sớm HOI khi hồ sơ vụ việc đã có tín hiệu tất định TRÁI NHÓM 4 SỐ với giả
-// thuyết đứng đầu của vòng 1. Ca gốc: van điện từ khí nén 5/2 qua Cổng 21/11 (vòng 1 neo 8412.21, tiền lệ Oz + 3 shop nói
-// 8481, nhánh earlyExitHoi bỏ vòng 2 → khách nhận 84122100).
+// HS_CHOT_SOM_CO_KIEM (mặc định TẮT) — không CHỐT sớm (từ điển tên thương mại, bảng xung đột, fast-first) khi hồ sơ vụ việc đã có
+// tín hiệu tất định TRÁI NHÓM 4 SỐ với mã sắp chốt. Ca gốc: van điện từ khí nén 5/2 qua Cổng 21/11 (vòng 1 neo 8412.21, tiền lệ
+// Oz + 3 shop nói 8481, một nhánh dừng sớm bỏ vòng 2 → khách nhận 84122100).
 // Luật L3: mỗi ca chứng minh CƠ CHẾ và có CA NGƯỢC (đổi một dữ kiện → kết quả đổi theo).
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
@@ -137,82 +137,24 @@ async function run(r1, { env = {}, r2 = R2_VAN, oz = OZ_VAN, hang = VAN } = {}) 
 }
 const tom = (r) => JSON.stringify({ status: r.out.status, hs: r.out.results?.[0]?.hs, gir: r.girCalls, gates: r.gates, review: r.out.review, soTay: r.out.soTay && { outcome: r.out.soTay.outcome, daTra: r.out.soTay.daTra, lyDoChuaTra: r.out.soTay.lyDoChuaTra } });
 
-// 3a. TẮT (mặc định). Từ PR #1527 (f05859fd, OZV-1707) ca van KHÔNG còn dừng sớm trên 841221 kể cả khi công tắc tắt: phép kiểm
-// phân nhóm 6 số trước earlyExitHoi thấy bảng quyết định nhóm 84.12 chỉ sang phân nhóm khác (cổng ghi lyDo
-// BANG_QUYET_DINH_KHAC_PHAN_NHOM) nên động cơ đi vòng 2 và ra 84812090. QT chốt 22/11: đó là hành vi đúng, giữ.
-// Tác dụng RIÊNG của HS_CHOT_SOM_CO_KIEM được kiểm ở mục 3f bằng kịch bản giả (không cổng nào khác chặn).
+// 3a. Ca gốc: vòng 1 đứng đầu 8412 và khai điều chưa rõ. Tắt hay bật đều đi vòng 2 (#3222), gói vòng 2 mang tiền lệ Oz nhóm 84.81.
 const tat = await run(R1_VAN(), { env: { HS_SO_TAY: 'full' } });
-check('TẮT: ca van KHÔNG dừng sớm trên 841221 — cổng kiểm phân nhóm chặn (BANG_QUYET_DINH_KHAC_PHAN_NHOM), có một lượt vòng 2', tat.girCalls === 1 && !tat.gates.some((g) => g.earlyExitHoi === true) && tat.gates.some((g) => g.earlyExitHoi === false && g.lyDo === 'BANG_QUYET_DINH_KHAC_PHAN_NHOM' && g.hs === '841221'), tom(tat));
-check('TẮT: kết quả đứng đầu 84812090 (mã vòng 2 chọn), không còn 8412', tat.out.results?.[0]?.hs === '84812090', tom(tat));
-check('TẮT: không có trường mới (soTay.daTra, chanChotSom)', !('daTra' in (tat.out.soTay || {})) && !tat.gates.some((g) => 'chanChotSom' in g), tom(tat));
-
-// 3b. BẬT: cùng đầu vào, cùng LLM giả → KHÔNG dừng sớm, có vòng 2, ghi lý do
 const bat = await run(R1_VAN(), { env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' } });
-const gChan = bat.gates.find((g) => Array.isArray(g.chanChotSom));
-check('BẬT: ca van KHÔNG dừng sớm — không còn earlyExitHoi:true', !bat.gates.some((g) => g.earlyExitHoi === true), tom(bat));
-check('BẬT: có đúng MỘT lượt vòng 2 (step gir)', bat.girCalls === 1 && bat.llm[1]?.step === 'gir', tom(bat));
-check('BẬT: engine.gates ghi chanChotSom ["tien-le-oz"], nhomTrai ["8481"], earlyExitHoi:false', gChan && gChan.earlyExitHoi === false && gChan.lyDo === 'TIN_HIEU_TRAI_NHOM' && gChan.chanChotSom.join() === 'tien-le-oz' && gChan.nhomTrai.join() === '8481', JSON.stringify(gChan));
-check('BẬT: kết quả đứng đầu 84812090 (mã vòng 2 chọn sau khi đọc gói)', bat.out.results?.[0]?.hs === '84812090', tom(bat));
-// Cơ chế: tín hiệu tới vòng 2 qua gói vòng 2 VỐN CÓ (mục TIỀN LỆ OZ + chú giải/sổ tay nhóm 84.81), không qua prompt mới
-const goi = bat.llm[1]?.user || '';
-check('BẬT: gói vòng 2 mang TIỀN LỆ OZ 84812090 và mục nhóm 8481', /TIỀN LỆ OZ:\n84812090/.test(goi) && /NHÓM 8481|84\.81/.test(goi), goi.slice(0, 300));
-check('BẬT: prompt hệ thống vòng 1 / vòng 2 không đổi (vẫn là SYS_R1* / SYS_R2* của động cơ)', bat.llm[0].system === tat.llm[0].system && bat.llm[1].system.startsWith('VÒNG 2'), '');
+for (const [ten, r] of [['TẮT', tat], ['BẬT', bat]]) {
+  check(`${ten}: ca van có đúng MỘT lượt vòng 2 (step gir), kết quả đứng đầu 84812090, không còn 8412`, r.girCalls === 1 && r.llm[1]?.step === 'gir' && r.out.results?.[0]?.hs === '84812090', tom(r));
+  const goi = r.llm[1]?.user || '';
+  check(`${ten}: gói vòng 2 mang TIỀN LỆ OZ 84812090 và mục nhóm 8481`, /TIỀN LỆ OZ:\n84812090/.test(goi) && /NHÓM 8481|84\.81/.test(goi), goi.slice(0, 300));
+}
+check('TẮT: không có trường mới (soTay.daTra, chanChotSom)', !('daTra' in (tat.out.soTay || {})) && !tat.gates.some((g) => 'chanChotSom' in g), tom(tat));
+check('BẬT: prompt hệ thống vòng 1 / vòng 2 không đổi (vẫn là SYS_R1* / SYS_R2* của động cơ)', bat.llm[0].system === tat.llm[0].system && bat.llm[1].system === tat.llm[1].system && bat.llm[1].system.startsWith('VÒNG 2'), '');
 check('BẬT + HS_SO_TAY=full: soTay.daTra = true (vòng 2 đã chạy, cổng sổ tay đã xét)', bat.out.soTay?.daTra === true && !('lyDoChuaTra' in bat.out.soTay), tom(bat));
 
-// 3c. CA NGƯỢC qua động cơ: đổi MỘT dữ kiện → vẫn dừng sớm như cũ
-const cungNhom = await run(R1_VAN('8481'), { env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' } });
-check('BẬT, CA NGƯỢC: vòng 1 đứng đầu 8481 (cùng nhóm tiền lệ Oz) → vẫn dừng sớm, 0 lượt vòng 2', cungNhom.girCalls === 0 && cungNhom.gates.some((g) => g.earlyExitHoi === true) && !cungNhom.gates.some((g) => 'chanChotSom' in g), tom(cungNhom));
-// soTay.outcome theo main hiện tại (#1527): nhánh dừng sớm ghi "DA_TRA_KHONG_NGHI" thay cho giá trị khởi tạo "NONE"; người đọc
-// phải xem daTra / lyDoChuaTra để biết khối sổ tay của vòng 2 CHƯA chạy.
-check('BẬT, CA NGƯỢC: soTay.daTra = false, lyDoChuaTra "dung-som-hoi", outcome "DA_TRA_KHONG_NGHI" (theo #1527)', cungNhom.out.soTay?.daTra === false && cungNhom.out.soTay?.lyDoChuaTra === 'dung-som-hoi' && cungNhom.out.soTay?.outcome === 'DA_TRA_KHONG_NGHI', tom(cungNhom));
-const khongTienLe = await run(R1_VAN(), { env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' }, oz: [] });
-check('BẬT, không tiền lệ Oz: ca van vẫn không dừng sớm nhưng do cổng KHÁC (BANG_QUYET_DINH_KHAC_PHAN_NHOM, #1527) — không ghi chanChotSom', khongTienLe.girCalls === 1 && khongTienLe.gates.some((g) => g.earlyExitHoi === false && g.lyDo === 'BANG_QUYET_DINH_KHAC_PHAN_NHOM') && !khongTienLe.gates.some((g) => 'chanChotSom' in g), tom(khongTienLe));
-const tatSoTay = await run(R1_VAN(), { env: { HS_CHOT_SOM_CO_KIEM: 'on' } });
-check('BẬT, HS_SO_TAY tắt: tiền lệ Oz vẫn chặn dừng sớm (không phụ thuộc sổ tay); không có khối soTay của động cơ', tatSoTay.girCalls === 1 && tatSoTay.gates.some((g) => (g.chanChotSom || []).includes('tien-le-oz')) && !('daTra' in (tatSoTay.out.soTay || {})), tom(tatSoTay));
-
-// 3d. Vòng 2 vẫn muốn hỏi (HOI) → vẫn là đáp án của vòng 2 thật, không quay lại dừng sớm
+// 3b. Vòng 2 vẫn muốn hỏi (HOI) → đáp án của vòng 2, không quay lại giả thuyết vòng 1
 const R2_HOI = { decision: 'HOI', hs: '848120', confidence: 60, reason: 'thiếu dữ kiện dòng 8 số', basis: [], conditions: [], alternatives: [], questions: [{ fact: 'loại truyền động', question: 'Van dùng cho truyền động dầu thuỷ lực hay khí nén?', whereToFind: 'catalogue' }] };
 const hoi = await run(R1_VAN(), { env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' }, r2: R2_HOI });
 check('BẬT: vòng 2 trả HOI trên 848120 → kết quả theo nhóm 8481, không còn 8412 đứng đầu', hoi.girCalls >= 1 && String(hoi.out.results?.[0]?.hs || '').startsWith('8481'), tom(hoi));
 
-// 3e. Ca dừng sớm không liên quan (giác hút SMC, không tín hiệu trái nhóm) — bật hay tắt đều 0 lượt vòng 2
-const SMC = { tenHang: 'giác hút chân không smc zp-905-08eu' };
-const R1_SMC = {
-  product: { nameVi: 'giác hút chân không SMC', nameEn: 'SMC vacuum pad', purpose: 'hút chi tiết trong dây chuyền', mechanism: 'khí nén', material: 'cao su', evidence: {} },
-  hypotheses: [{ chapter: '40', heading4: '4016', subheading6: '401699', why: 'phụ kiện cao su khác', confidence: 78 }],
-  verify: { searchVi: ['giác hút SMC'], codes8: ['40169999', '40169390'], unknowns: ['chất liệu đế hút (NBR/silicon/…)', 'có phải linh kiện máy hoàn chỉnh không'] },
-};
-const smcTat = await run(R1_SMC, { hang: SMC, oz: [] });
-const smcBat = await run(R1_SMC, { hang: SMC, oz: [], env: { HS_CHOT_SOM_CO_KIEM: 'on' } });
-check('giác hút SMC: bật = tắt (dừng sớm, 0 lượt vòng 2, cùng status + mã)', smcTat.girCalls === 0 && smcBat.girCalls === 0 && smcBat.out.status === smcTat.out.status && smcBat.out.results?.[0]?.hs === smcTat.out.results?.[0]?.hs && smcBat.gates.some((g) => g.earlyExitHoi === true), tom(smcBat));
-
-// 3f. KỊCH BẢN GIẢ — kiểm RIÊNG tác dụng của công tắc. Tên hàng bịa (không kho nào khớp: không từ điển, không bảng quyết định,
-// không TB-TCHQ), vòng 1 do LLM giả trả, tiền lệ Oz tiêm qua searchOzByKeyword giả ở đầu tệp. Không khoá vào một mặt hàng thật
-// mà PR khác có thể đổi hành vi (ca van ở trên đã bị #1527 đổi). Tiền đề: không cổng nào khác chặn dừng sớm ⇒ TẮT phải dừng sớm.
-{
-  const GIA = { tenHang: 'vật phẩm thử nghiệm zzq-17 kiểu qx' };
-  const R1_GIA = {
-    product: { nameVi: 'vật phẩm thử nghiệm zzq-17', nameEn: 'test article zzq-17', purpose: 'thử nghiệm', mechanism: 'không', material: 'không rõ', evidence: {} },
-    hypotheses: [{ chapter: '40', heading4: '4016', subheading6: '401699', why: 'giả thuyết của LLM giả', confidence: 80 }],
-    verify: { searchVi: ['vật phẩm zzq'], codes8: [], unknowns: ['chất liệu', 'công dụng'] },
-  };
-  const ozGia = (hs) => [{ hsCode: hs, tenHang: 'vật phẩm thử nghiệm zzq-17', ozCount: 9, matchCoverage: 100 }, { hsCode: hs, tenHang: 'vật phẩm zzq', ozCount: 5, matchCoverage: 100 }];
-  const R2_GIA = { ...R2_VAN, hs: '39269099' };
-  const chay = (env, oz) => run(R1_GIA, { hang: GIA, oz, env, r2: R2_GIA });
-  const gTat = await chay({ HS_SO_TAY: 'full' }, ozGia('39269099'));
-  check('GIẢ, TẮT: tiền lệ trái nhóm (3926 vs 4016) có sẵn mà vẫn dừng sớm trên 401699, 0 lượt vòng 2; chỉ ra cờ review', gTat.girCalls === 0 && gTat.gates.some((g) => g.earlyExitHoi === true && g.hs === '401699') && !gTat.gates.some((g) => 'chanChotSom' in g) && (gTat.out.review?.reasons || []).some((r) => /Tiền lệ Oz/.test(r) && /3926/.test(r)), tom(gTat));
-  const gBat = await chay({ HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' }, ozGia('39269099'));
-  const gc = gBat.gates.find((g) => Array.isArray(g.chanChotSom));
-  check('GIẢ, BẬT: cùng đầu vào → KHÔNG dừng sớm, có vòng 2, chanChotSom ["tien-le-oz"] kèm lý do TIN_HIEU_TRAI_NHOM + nhomTrai ["3926"]', gBat.girCalls >= 1 && !gBat.gates.some((g) => g.earlyExitHoi === true) && gc && gc.earlyExitHoi === false && gc.lyDo === 'TIN_HIEU_TRAI_NHOM' && gc.chanChotSom.join() === 'tien-le-oz' && gc.nhomTrai.join() === '3926' && (gc.chiTiet || []).length > 0, tom(gBat));
-  const gCung = await chay({ HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' }, ozGia('40169999'));
-  check('GIẢ, BẬT, CA NGƯỢC: tiền lệ CÙNG nhóm 4016 → vẫn dừng sớm, 0 lượt vòng 2, soTay.daTra false + lyDoChuaTra "dung-som-hoi"', gCung.girCalls === 0 && gCung.gates.some((g) => g.earlyExitHoi === true) && !gCung.gates.some((g) => 'chanChotSom' in g) && gCung.out.soTay?.daTra === false && gCung.out.soTay?.lyDoChuaTra === 'dung-som-hoi', tom(gCung));
-  const gKhong = await chay({ HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' }, []);
-  check('GIẢ, BẬT, CA NGƯỢC: KHÔNG có tiền lệ → vẫn dừng sớm, 0 lượt vòng 2', gKhong.girCalls === 0 && gKhong.gates.some((g) => g.earlyExitHoi === true) && !gKhong.gates.some((g) => 'chanChotSom' in g), tom(gKhong));
-  const gYeu = await chay({ HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' }, ozGia('39269099').map((o) => ({ ...o, matchCoverage: 60 })));
-  check('GIẢ, BẬT, CA NGƯỢC: tiền lệ trái nhóm nhưng chỉ khớp 60% → không đủ ngưỡng, vẫn dừng sớm', gYeu.girCalls === 0 && gYeu.gates.some((g) => g.earlyExitHoi === true), tom(gYeu));
-}
-
-// ───────────────────────── 4. Phủ đủ 3 nhánh dừng sớm còn lại (OZV-1707, L11) ─────────────────────────
+// ───────────────────────── 4. Ba nhánh chốt sớm (OZV-1707, L11) ─────────────────────────
 // 4a. earlyExitChotTuConflict (bảng CF-cooling-tower-fan-blade → 84149029)
 {
   const QUAT = { tenHang: 'Cánh quạt tháp giải nhiệt nhập riêng rẽ' };
@@ -232,6 +174,22 @@ check('giác hút SMC: bật = tắt (dừng sớm, 0 lượt vòng 2, cùng sta
   const cfTat = await run(R1_QUAT, { hang: QUAT, oz: ozTrai, r2: R2_QUAT, env: { HS_SO_TAY: 'full' } });
   check('CONFLICT, TẮT: tiền lệ trái nhóm 8419 nhưng cờ tắt → vẫn earlyExitConflict:true, 0 lượt vòng 2',
     cfTat.girCalls === 0 && cfTat.gates.some((g) => g.earlyExitConflict === true && g.hs === '84149029') && !cfTat.gates.some((g) => 'chanChotSom' in g), tom(cfTat));
+  const qtBang = cfTat.out.girRulesApplied || [];
+  check('CONFLICT chốt sớm: quy tắc của bảng đã duyệt ra khách với basis RULE_TABLE kèm ruleId; trạng thái và mức rủi ro giữ như trước',
+    qtBang.length === 1 && qtBang[0].basis === 'RULE_TABLE' && qtBang[0].evidence?.decidedHs === '84149029' && Boolean(qtBang[0].evidence.ruleId)
+      && cfTat.out.status === 'REVIEW' && cfTat.out.dossier?.declarationOptions?.[0]?.ruiRo === 'VUA', [qtBang, cfTat.out.status, cfTat.out.dossier?.declarationOptions?.[0]?.ruiRo]);
+
+  // CA NGƯỢC: bảng chốt sớm 84149029 nhưng bước sau đôn tiền lệ TB-TCHQ khớp trùng khít lên đầu → quy tắc của bảng không còn là
+  // căn cứ của mã khách nhận, không được trích.
+  const kiemTruoc = require('../lib/kiem-truoc-chot.js');
+  const kiemGoc = kiemTruoc.kiemTruocChot;
+  kiemTruoc.kiemTruocChot = (a) => (a.topHs === '84149029'
+    ? { coCo: false, canhBao: [], deXuat: [{ hs: '84149021', chacChan: true, diem: 1, chung: 6, reason: 'tiền lệ giả', source: 'tien-le', evidence: [] }] } : kiemGoc(a));
+  let cfDoi;
+  try { cfDoi = await run(R1_QUAT, { hang: QUAT, oz: ozCung, r2: R2_QUAT, env: { HS_SO_TAY: 'full' } }); } finally { kiemTruoc.kiemTruocChot = kiemGoc; }
+  check('CONFLICT chốt sớm, CA NGƯỢC: bước sau đổi sang 84149021 → không trích quy tắc của bảng cho mã khác',
+    cfDoi.gates.some((g) => g.earlyExitConflict === true && g.hs === '84149029') && cfDoi.out.results?.[0]?.hs === '84149021'
+      && Array.isArray(cfDoi.out.girRulesApplied) && cfDoi.out.girRulesApplied.length === 0, JSON.stringify([tom(cfDoi), cfDoi.out.girRulesApplied]));
 
   const cfBat = await run(R1_QUAT, { hang: QUAT, oz: ozTrai, r2: R2_QUAT, env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' } });
   const gCf = cfBat.gates.find((g) => g.earlyExitConflict === false && g.lyDo === 'TIN_HIEU_TRAI_NHOM');

@@ -2,8 +2,8 @@
 /**
  * Cổng máy L4 (docs/luat-duong-khach.md): bảng đấu nối data/luat/dau-noi.json phải khớp mã.
  *
- * Vì sao: sổ tay nhóm và sổ ranh giới PN6 nâng cấp ở kho nhưng /api/identify không đọc, /api/classify nhánh
- * earlyExitHoiTuR1 bỏ qua — không ai biết cho tới khi khách gặp (21/11/2026). Bảng này trả lời "đường nào đọc tri
+ * Vì sao: sổ tay nhóm và sổ ranh giới PN6 nâng cấp ở kho nhưng /api/identify không đọc, /api/classify có
+ * nhánh dừng sớm bỏ qua — không ai biết cho tới khi khách gặp (21/11/2026). Bảng này trả lời "đường nào đọc tri
  * thức nào" mà không phải đọc lại mã; test này giữ cho bảng không nói dối.
  *
  * Đối chiếu TĨNH (chỉ đọc tệp, không nạp mã sản phẩm, không LLM): đồ thị require/import thật của từng tệp trong api/.
