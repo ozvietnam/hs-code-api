@@ -3,7 +3,7 @@ import './test-isolate-data.mjs';
 /**
  * OZV-2385 — đối chiếu 3 cụm câu khách dừng 100% ở 6 số.
  *
- * Cụm 1–2 «vòng đeo tay nhận diện 254x32 / 206x32»: động cơ earlyExitHoi ở
+ * Cụm 1–2 «vòng đeo tay nhận diện 254x32 / 206x32»: động cơ dừng ở
  * 392690 trong khi giả thuyết còn 8523; sổ tay cũ hỏi van/điều khiển hoặc nhánh
  * vệ sinh–an toàn–công nghiệp, bỏ câu hỏi chip của trade-synonyms. Vá sổ tay
  * 3926: (1) phanBiet vòng đeo tay nhận diện ↔ 85235910; (2) bỏ fact

@@ -84,25 +84,24 @@ delete process.env.HS_SO_TAY;
 // Tín hiệu lỗi không trỏ nhóm nào ⇒ không nạp nhóm "null" vào hồ sơ
 check('nhomCanNap bỏ qua tín hiệu lỗi (nhom null), vẫn giữ nhóm thật', JSON.stringify(cs.nhomCanNap([...l1, { ma: 'tien-le-oz', nhom: '3926' }], ['4016'])) === '["3926"]');
 
-// ───────── 2. Qua động cơ thật (LLM giả): nhánh dừng sớm HOI ─────────
-// Kịch bản giả của test-chot-som-co-kiem.mjs mục 3f: không tiền lệ, không cổng nào khác chặn ⇒ bình thường DỪNG SỚM.
-const GIA = { tenHang: 'vật phẩm thử nghiệm zzq-17 kiểu qx' };
-const R1_GIA = {
-  product: { nameVi: 'vật phẩm thử nghiệm zzq-17', nameEn: 'test article zzq-17', purpose: 'thử nghiệm', mechanism: 'không', material: 'không rõ', evidence: {} },
-  hypotheses: [{ chapter: '40', heading4: '4016', subheading6: '401699', why: 'giả thuyết của LLM giả', confidence: 80 }],
-  verify: { searchVi: ['vật phẩm zzq'], codes8: [], unknowns: ['chất liệu', 'công dụng'] },
+// ───────── 2. Qua động cơ thật (LLM giả): nhánh chốt sớm theo bảng xung đột (CF-cooling-tower-fan-blade → 84149029) ─────────
+const HANG_QUAT = { tenHang: 'Cánh quạt tháp giải nhiệt nhập riêng rẽ' };
+const R1_QUAT = {
+  product: { nameVi: 'Cánh quạt tháp giải nhiệt', nameEn: 'Cooling tower fan blade', purpose: 'lắp cho tháp giải nhiệt', mechanism: 'cơ khí', material: 'nhôm', form: 'bộ phận rời', evidence: {} },
+  hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841490', why: 'bộ phận quạt', confidence: 85 }],
+  verify: { searchVi: ['cánh quạt tháp giải nhiệt'], codes8: ['84149029'], unknowns: ['đường kính cánh'] },
 };
-const R2_GIA = {
-  decision: 'CHOT', hs: '39269099', confidence: 88, reason: 'vòng 2 giả',
-  basis: [{ stream: 'SAN_PHAM', claim: 'vật phẩm', evidence: 'vật phẩm thử nghiệm' }], conditions: [], alternatives: [], questions: [],
+const R2_QUAT = {
+  decision: 'CHOT', hs: '84149029', confidence: 88, reason: 'vòng 2 giả',
+  basis: [{ stream: 'SAN_PHAM', claim: 'cánh quạt', evidence: 'Cánh quạt tháp giải nhiệt' }], conditions: [], alternatives: [], questions: [],
 };
 async function run(env, loi) {
   for (const [k, v] of Object.entries(env)) process.env[k] = v;
   Object.assign(hong, loi);
-  script = [R1_GIA, R2_GIA, R2_GIA];
+  script = [R1_QUAT, R2_QUAT, R2_QUAT];
   llmCalls = [];
   let out;
-  try { out = await classifyLoop(GIA, {}); }
+  try { out = await classifyLoop(HANG_QUAT, {}); }
   finally { for (const k of Object.keys(env)) delete process.env[k]; hong.tb = false; hong.soTay = false; }
   return { out, gir: llmCalls.filter((c) => !c.r1).length, gates: out.engine?.gates || [] };
 }
@@ -110,18 +109,18 @@ const tom = (r) => JSON.stringify({ status: r.out.status, hs: r.out.results?.[0]
 const BAT = { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' };
 
 const sach = await run(BAT, {});
-check('ĐỘNG CƠ, CA NGƯỢC: không lỗi ⇒ dừng sớm như cũ (earlyExitHoi:true, 0 lượt vòng 2)', sach.gir === 0 && sach.gates.some((g) => g.earlyExitHoi === true), tom(sach));
+check('ĐỘNG CƠ, CA NGƯỢC: không lỗi ⇒ chốt sớm như cũ (earlyExitConflict:true, 0 lượt vòng 2)', sach.gir === 0 && sach.gates.some((g) => g.earlyExitConflict === true), tom(sach));
 
 const loiTb = await run(BAT, { tb: true });
 const gLoi = loiTb.gates.find((g) => Array.isArray(g.chanChotSom));
-check('ĐỘNG CƠ: phép kiểm TB-TCHQ lỗi ⇒ KHÔNG dừng sớm, có lượt vòng 2', loiTb.gir >= 1 && !loiTb.gates.some((g) => g.earlyExitHoi === true), tom(loiTb));
-check('ĐỘNG CƠ: engine.gates ghi chanChotSom ["TIN_HIEU_LOI"] + chi tiết lỗi (có dấu vết, không im lặng)', Boolean(gLoi) && gLoi.earlyExitHoi === false && gLoi.chanChotSom.includes('TIN_HIEU_LOI') && (gLoi.chiTiet || []).some((c) => /tb-tchq lỗi/.test(c)) && !(gLoi.napNhom || []).includes(null), JSON.stringify(gLoi));
+check('ĐỘNG CƠ: phép kiểm TB-TCHQ lỗi ⇒ KHÔNG chốt sớm, có lượt vòng 2', loiTb.gir >= 1 && !loiTb.gates.some((g) => g.earlyExitConflict === true), tom(loiTb));
+check('ĐỘNG CƠ: engine.gates ghi chanChotSom ["TIN_HIEU_LOI"] + chi tiết lỗi (có dấu vết, không im lặng)', Boolean(gLoi) && gLoi.earlyExitConflict === false && gLoi.chanChotSom.includes('TIN_HIEU_LOI') && (gLoi.chiTiet || []).some((c) => /tb-tchq lỗi/.test(c)) && !(gLoi.napNhom || []).includes(null), JSON.stringify(gLoi));
 
 const loiSt = await run(BAT, { soTay: true });
-check('ĐỘNG CƠ: phép kiểm sổ tay lỗi ⇒ KHÔNG dừng sớm, có lượt vòng 2', loiSt.gir >= 1 && !loiSt.gates.some((g) => g.earlyExitHoi === true) && loiSt.gates.some((g) => (g.chanChotSom || []).includes('TIN_HIEU_LOI')), tom(loiSt));
+check('ĐỘNG CƠ: phép kiểm sổ tay lỗi ⇒ KHÔNG chốt sớm, có lượt vòng 2', loiSt.gir >= 1 && !loiSt.gates.some((g) => g.earlyExitConflict === true) && loiSt.gates.some((g) => (g.chanChotSom || []).includes('TIN_HIEU_LOI')), tom(loiSt));
 
 const tat = await run({ HS_SO_TAY: 'full' }, { tb: true, soTay: true });
-check('ĐỘNG CƠ, CA NGƯỢC: công tắc TẮT ⇒ phép kiểm không chạy, dừng sớm như cũ dù "kho hỏng"', tat.gir === 0 && tat.gates.some((g) => g.earlyExitHoi === true), tom(tat));
+check('ĐỘNG CƠ, CA NGƯỢC: công tắc TẮT ⇒ phép kiểm không chạy, chốt sớm như cũ dù "kho hỏng"', tat.gir === 0 && tat.gates.some((g) => g.earlyExitConflict === true), tom(tat));
 
 console.log(`\n${fail ? `${fail} failed | ` : ''}${pass} passed`);
 if (fail) process.exit(1);
