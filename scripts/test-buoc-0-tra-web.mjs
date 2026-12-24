@@ -401,6 +401,19 @@ await test('Ca 8: Loc sach PII khoi cau tim, shadow giu nguyen dau ra goc, va cu
     assert.ok(!m.camChua.test(s.tenHang), `Ro PII vao ten hang: "${s.tenHang}"`);
   }
 
+  // Tu khoa chung tu / nhan nam trong chu khac khong duoc an mat chu cua ten hang; so chung tu that (ten, so tu dat) van bi chan
+  for (const t of ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Phôi billet thép', 'Giấy in vận đơn khổ A6', 'Rượu brandy XO', 'Typewriter ribbon']) {
+    assert.equal(rutTruyVanSachB0({ tenHang: t }).tenHang, t);
+  }
+  for (const c of ['PO-4500123', 'PO=88123', 'PO - MINHPHATGIA', 'INV-2024-001', 'vận đơn THUGIA12345', 'bill THUGIA6780', 'đơn hàng - MINHPHATGIA']) {
+    assert.equal(rutTruyVanSachB0({ tenHang: `Bép hàn ${c}` }).tenHang, 'Bép hàn');
+  }
+  for (const c of ['po ', 'hợp đồng số ', '1', 'a']) {
+    const t0 = Date.now();
+    rutTruyVanSachB0({ tenHang: c.repeat(40000) });
+    assert.ok(Date.now() - t0 < 2000, `40.000 tu lap "${c}" qua 2 giay`);
+  }
+
   const urlGrundfos = 'https://www.grundfos.com/products/dda-7-5';
   const htmlGrundfos = '<html><body>Grundfos DDA-7.5 dosing pump, PTFE diaphragm, 24W DC motor, dimensions 280x190x200 mm, used for chemical dosing.</body></html>';
   let bongGhiDuoc = null;
