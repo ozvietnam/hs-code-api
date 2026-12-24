@@ -126,7 +126,8 @@ check('4c. Khoa P1 RE_PHU_TRUC_TIEP: khong tran tu ghep ("khong gi", "khong khi"
     tenHang: 'Bép hàn | Bổ sung: Bộ phận bằng thép không gỉ của máy hàn sóng.',
     top6: '851590',
   });
-  assert.equal(res.traLoiDong.get('85159021')?.ketQua, 'CO', JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(res.traLoiDong.has('85159021'), false, JSON.stringify([...res.traLoiDong.entries()])); // "không gỉ" không phải lời bác
+  assert.equal(DTL.khopMenhDe('Bộ phận bằng thép không gỉ của máy hàn sóng', 'của máy hàn sóng'), 'KHANG_DINH');
   assert.equal(DTL.khopMenhDe('máy lọc không khí dùng cho máy hàn linh kiện trên tấm mạch in', 'tấm mạch in'), 'KHANG_DINH');
   assert.equal(DTL.khopMenhDe('bộ phận loại không dây dùng cho máy hàn sóng', 'máy hàn sóng'), 'KHANG_DINH');
   assert.equal(DTL.khopMenhDe('đã hoặc chưa gia công tấm mạch in', 'tấm mạch in'), 'KHANG_DINH');
@@ -179,7 +180,7 @@ check('5d. Ca nguoc docTraLoiBoSung: cau phu dinh KHONG bao gio danh dau CO cho 
     tenHang: 'Bép hàn | Bổ sung: Không phải máy hàn sóng mà là bộ phận máy hàn linh kiện trên tấm mạch in.',
     top6: '851590',
   });
-  assert.equal(res.traLoiDong.get('8515902')?.ketQua, 'CO');
+  assert.equal(res.traLoiDong.has('8515902'), false); // nhắc tên trong câu dài: không phải lời xác nhận, cũng không phải lời bác
   assert.equal(res.traLoiDong.get('85159021')?.ketQua, 'KHONG');
 });
 
@@ -203,12 +204,13 @@ check('5e. dongConLaiCuaPn6 ton trong loai tru nut 7 so tu Map truc tiep', () =>
   assert.equal(r.conSong.some((d) => d.hs === '85159010'), true);
 });
 
-check('5f. P2: dinh chinh nut 7 so tu KHONG sang CO xoa tuNutCha khoi traLoiDong va khoaDaTraLoi', () => {
+check('5f. P2: khach dinh chinh nut 7 so da bac: rut loi bac, xoa tuNutCha khoi traLoiDong va khoaDaTraLoi', () => {
   const res = DTL.docTraLoiBoSung({
     tenHang: 'Bép hàn | Bổ sung: Không phải bộ phận máy hàn linh kiện trên tấm mạch in. | Bổ sung: Là bộ phận máy hàn linh kiện trên tấm mạch in.',
     top6: '851590',
   });
-  assert.equal(res.traLoiDong.get('8515902')?.ketQua, 'CO', JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(res.traLoiDong.has('8515902'), false, JSON.stringify([...res.traLoiDong.entries()]));
+  assert.equal(res.khoaDaTraLoi.has('la_8515902'), true);
   assert.equal(res.traLoiDong.has('85159021'), false, JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.traLoiDong.has('85159029'), false, JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.khoaDaTraLoi.has('la_85159021'), false);
@@ -219,12 +221,51 @@ check('5f. P2: dinh chinh nut 7 so tu KHONG sang CO xoa tuNutCha khoi traLoiDong
     tenHang: 'Bép hàn | Bổ sung: Không phải bộ phận máy hàn linh kiện trên tấm mạch in. Không phải máy hàn sóng. | Bổ sung: Là bộ phận máy hàn linh kiện trên tấm mạch in.',
     top6: '851590',
   });
-  assert.equal(res2.traLoiDong.get('8515902')?.ketQua, 'CO', JSON.stringify([...res2.traLoiDong.entries()]));
+  assert.equal(res2.traLoiDong.has('8515902'), false, JSON.stringify([...res2.traLoiDong.entries()]));
   assert.equal(res2.traLoiDong.get('85159021')?.ketQua, 'KHONG', JSON.stringify([...res2.traLoiDong.entries()]));
   assert.equal(res2.traLoiDong.get('85159021')?.tuNutCha, undefined);
   assert.equal(res2.khoaDaTraLoi.has('la_85159021'), true);
   assert.equal(res2.traLoiDong.has('85159029'), false);
   assert.equal(res2.khoaDaTraLoi.has('la_85159029'), false);
+});
+
+// ── 7. "Khách xác nhận" chỉ khi khách đáp đúng một lựa chọn đã đưa ra (#3080) ──
+const docVaChot = (tenHang, pn6, lichSuLuot = []) => {
+  const d = DTL.docTraLoiBoSung({ tenHang, top6: pn6, lichSuLuot });
+  return { ...d, hs: DTL.chotDong8TuTraLoi({ pn6, productText: tenHang, traLoiDong: d.traLoiDong })?.hs || null };
+};
+check('7a. Nhac lai ten hang trong chu tu do khong phai loi xac nhan (hang say kho o phan nhom hang tuoi)', () => {
+  for (const [ten, them, pn6] of [['cà rốt', 'sấy khô', '070610'], ['củ cải', 'muối chua đóng hộp', '070610'], ['quả ớt', 'sấy khô', '070960'], ['chuối Cavendish', 'sấy khô', '080390'], ['đậu bắp', 'đông lạnh', '070999'], ['cá tra đuôi vàng', 'sấy khô', '030272']]) {
+    const r = docVaChot(`${ten} | Bổ sung: ${ten} ${them}`, pn6);
+    assert.equal(r.traLoiDong.size, 0, `${ten} ${them}: ${JSON.stringify([...r.traLoiDong])}`);
+    assert.equal(r.hs, null);
+    assert.equal(r.khoaDaTraLoi.has(`chon_dong_${pn6}`), true); // khách đã trả lời câu chọn dòng, không hỏi lại câu đó
+  }
+});
+check('7b. Ca nguoc: khach dap dung mot lua chon da dua ra thi chot dung dong do', () => {
+  const { cauChonDong, dong8Cua } = require('../lib/hoi-theo-so-tay.js');
+  const { nhanLuaChon } = require('../lib/so-tay-cau-hoi.js');
+  let soCa = 0;
+  for (const pn6 of ['070610', '080390', '080510', '030354', '030639', '071420', '540110', '740819', '740829', '760410', '620120']) {
+    const options = cauChonDong(pn6)?.options || [];
+    for (const d of dong8Cua(pn6).dong) {
+      const nhan = nhanLuaChon(d.tenVi);
+      if (/^loại khác/iu.test(nhan)) continue;
+      if (options.length) assert.ok(options.includes(nhan), `${d.hs}: ${nhan}`);
+      for (const tenHang of [`hàng | Bổ sung: ${nhan}`, `hàng | Hỏi: Hàng thuộc loại nào? Trả lời: ${nhan}`]) assert.equal(docVaChot(tenHang, pn6).hs, d.hs, tenHang);
+      soCa += 1;
+    }
+  }
+  assert.ok(soCa >= 17, `chỉ có ${soCa} dòng`);
+});
+check('7c. "Co" / "Khong" cua cau khac khong gan vao dong 8 so', () => {
+  const HOI = 'Bình sứ trang trí | Hỏi: Hàng có bằng sứ không? Trả lời: ';
+  assert.equal(docVaChot(`${HOI}Có`, '691310').traLoiDong.size, 0); // từng thành "khách xác nhận 69131010", hộp đựng thuốc lá và gạt tàn
+  assert.equal(docVaChot(`${HOI}Không`, '691310').traLoiDong.size, 0);
+  assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Có', '691310').traLoiDong.size, 0); // mất nhớ câu đã hỏi thì không đoán
+  const la = [{ status: 'NEED_FACTS', hs: '691310', questions: [{ khoa: 'la_69131010', options: ['Có', 'Không', 'Chưa rõ'] }] }];
+  assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Có', '691310', la).hs, '69131010'); // ca ngược: biết câu đã hỏi
+  assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Không', '691310', la).traLoiDong.get('69131010')?.ketQua, 'KHONG');
 });
 
 check('6. ReDoS: 40.000 token lap chay < 500 ms', () => {
