@@ -41,14 +41,16 @@ function docGiaKichBan(kb, nhat = []) {
     const phieuCua = (id) => kb.phieuRieng?.[id] || kb.phieu || ['d1'];
     const quyTac = khung.buoc === 'DONG' ? 'gir:6' : 'gir:1';
     const duocGiu = khung.luaChon.filter((id) => giu.has(id));
+    // gói không có ai để giữ thì gạch bằng một chú giải trong gói: riêng Quy tắc tổng quát không đủ
+    const chuGiaiGoi = () => [...idTrongGoi(khung.goi)].find((id) => /^(?:chuong|phan):\w+:cg:/.test(id) && laLuat(id)) ?? '';
     const xet = [];
     if (khung.buoc === 'CHUONG' && (kb.gachChuong || []).includes(khung.gachDuoc)) {
-      const chuGiai = [...(khung.goi.chuGiaiChuong || []), ...(khung.goi.chuGiaiPhan || [])][0]?.id || 'gir:1';
+      const chuGiai = [...(khung.goi.chuGiaiChuong || []), ...(khung.goi.chuGiaiPhan || [])][0]?.id;
       xet.push({ id: khung.gachDuoc, quyet: 'GACH', luat: [chuGiai], phieu: phieuCua(khung.gachDuoc), lyDo: GHI_CHU });
     } else {
       for (const id of khung.luaChon) {
         if (giu.has(id)) xet.push({ id, quyet: 'GIU', luat: [id], phieu: phieuCua(id), lyDo: GHI_CHU });
-        else if (khung.kieu === 'QUYET') xet.push({ id, quyet: 'GACH', luat: [quyTac, ...duocGiu.slice(0, 1)], phieu: phieuCua(id), lyDo: GHI_CHU });
+        else if (khung.kieu === 'QUYET') xet.push({ id, quyet: 'GACH', luat: [quyTac, ...(duocGiu.length ? duocGiu.slice(0, 1) : [chuGiaiGoi()])], phieu: phieuCua(id), lyDo: GHI_CHU });
       }
     }
     const dungRieng = khung.buoc === 'CHUONG' ? kb.dungChuong?.[khung.gachDuoc] : undefined;
@@ -196,11 +198,11 @@ await ca('A2 luật được trích: chú giải của gói Chương trích đư
       const trongNhom = idTrongGoi(khung.goi);
       daDung = cach === 'gir:3:b' ? 'gir:3:b' : dsChuong.find((id) => !trongNhom.has(id));
       can(Array.isArray(khung.quyTacTongQuat) && khung.quyTacTongQuat.length === 13 && khung.quyTacTongQuat.some((x) => x.id === 'gir:3:b' && x.chu), 'khung nào cũng mang 13 nút Quy tắc tổng quát');
-      tl.xet.find((x) => x.id === 'bieu:2908').luat = [daDung];
+      tl.xet.find((x) => x.id === 'bieu:2908').luat = cach === 'gir:3:b' ? [daDung, 'bieu:2907'] : [daDung];
     } });
     can(daDung && laLuat(daDung), `${cach}: phải tìm được id luật để thử: ${daDung}`);
     can(kq.ketQua === 'MA' && kq.ma === '29071900' && !maViPham(kq).length, `${cach} (${daDung}): ${tom(kq)}`);
-    can(kq.vet.find((b) => b.buoc === 'NHOM').gach[0].luat.join() === daDung, 'vết ghi id luật đã dùng để gạch');
+    can(kq.vet.find((b) => b.buoc === 'NHOM').gach[0].luat[0] === daDung, 'vết ghi id luật đã dùng để gạch');
   }
   // id không thuộc lớp LUẬT có trong gói nhóm: chú giải chi tiết nhom:*, khái quát chuong:*:kq, id cạnh đồ thị
   for (const [ten, re, ma] of [['nhom:*', /^nhom:/, 'LUAT_SAI_LOP'], ['khái quát chuong:*:kq', /^chuong:\d+:kq/, 'LUAT_SAI_LOP'], ['cạnh đồ thị', /^(?!bieu:|chuong:|phan:|gir:|nhom:|pn:)/, 'LUAT_SAI_LOP'], ['chưa đưa', null, 'LUAT_NGOAI_GOI']]) {
@@ -466,14 +468,15 @@ await ca('C6 "Terminal": trang chung về máy thanh toán không thành đúng 
     can(kq2.ketQua !== 'MA' && kq2.ma === null && maViPham(kq2).length > 0, `bản một ra 85369012: ${dich} → ${tom(kq2)}`);
   }
 });
-await ca('C7 gạch: không luật, chỉ chữ của chính ứng viên, chỉ dòng con của nó, chỉ tên Phần / Chương đều bị bỏ; chú giải hoặc chữ đối thủ thì được', async () => {
+await ca('C7 gạch: không luật, chỉ chữ của chính ứng viên, chỉ dòng con của nó, chỉ tên Phần / Chương, chỉ Quy tắc tổng quát đều bị bỏ; chú giải hoặc chữ đối thủ thì được', async () => {
   for (const [ten, luat, ma] of [
     ['không luật', () => [], 'THIEU_CAN_CU_LUAT'],
     ['chữ của chính nó', () => ['bieu:2908'], 'LUAT_CHINH_UNG_VIEN'],
     ['tên Phần và tên Chương', () => ['phan:VI', 'chuong:29'], 'LUAT_CHINH_UNG_VIEN'],
     ['tên Chương khác, theo nút 2 số của cây Biểu', () => ['bieu:38', 'bieu:29', 'chuong:21'], 'LUAT_CHINH_UNG_VIEN'],
     ['chữ đối thủ', () => ['bieu:2907'], null],
-    ['Quy tắc tổng quát', () => ['gir:1'], null],
+    ['chỉ Quy tắc tổng quát, không nói ai thắng', () => ['gir:1', 'gir:3:a'], 'LUAT_CHINH_UNG_VIEN'],
+    ['Quy tắc tổng quát kèm chữ đối thủ', () => ['gir:3:a', 'bieu:2907'], null],
     ['chú giải Phần', (khung) => [[...idTrongGoi(khung.goi)].find((id) => /^phan:VI:cg:/.test(id))], null],
   ]) {
     const kq = await di(CA_3, { ...KB_3, sua: (khung, tl) => { if (khung.buoc === 'NHOM') tl.xet.find((x) => x.id === 'bieu:2908').luat = luat(khung); } });
@@ -812,7 +815,7 @@ await ca('E9 gói nào ở bậc nhóm cũng thấy đối thủ còn sống ở
     dungChuong: { 'chuong:29': { can: [{ loai: 'chatLieu.thanhPhanHamLuong', canCu: [A] }, { loai: 'dang.hinhThai', canCu: ['bieu:2905', 'bieu:2906'] }] }, 'chuong:38': { can: [{ loai: 'congDung.dungCho', canCu: [A38] }] } },
     sua: (k, tl) => {
       if (k.buoc !== 'NHOM') return;
-      for (const x of tl.xet) if (k.motGoi && x.id === 'bieu:3812') Object.assign(x, { quyet: 'GACH', luat: ['bieu:2907'] }); else if (k.motGoi) x.luat.push(A); else if (x.quyet === 'GACH') x.luat = [k.doiThu.some((d) => d.id === 'bieu:2907') ? 'bieu:2907' : 'gir:1'];
+      for (const x of tl.xet) if (k.motGoi && x.id === 'bieu:3812') Object.assign(x, { quyet: 'GACH', luat: ['bieu:2907'] }); else if (k.motGoi) x.luat.push(A); else if (x.quyet === 'GACH') x.luat = [k.doiThu.some((d) => d.id === 'bieu:2907') ? 'bieu:2907' : A];
     } }, khung);
   const nhom = khung.filter((k) => k.buoc === 'NHOM');
   const chuBieu = new Map(['29', '38'].flatMap((cc) => goiBac({ chuong: cc, du: true }).luaChon.map((l) => [l.id, l.chu])));
@@ -833,7 +836,7 @@ await ca('E10 gạch chỉ nhờ chữ đối thủ là gạch có điều kiệ
   } }, khung); return { kq, goi: khung.filter((k) => k.buoc === 'NHOM' && k.motGoi && k.lan === 1).map((k) => k.luaChon.join('+')).join(' | ') }; };
   const lai = await chay({ 'bieu:2908': ['gir:3:a', 'bieu:2910'] }, { 'bieu:2907': ['bieu:2908'] }, ['bieu:2908']);
   can(lai.goi === 'bieu:2907+bieu:2908' && lai.kq.vet.every((b) => b.buoc === 'DONG' || !b.viPham.length) && lai.kq.bacDung === BUOC.DONG && lai.kq.conSong.every((id) => id.startsWith('bieu:2908')), `29.08 trở lại và thắng: ${lai.goi} ${tom(lai.kq)}`);
-  for (const [ten, luat] of [['kèm chú giải', ['bieu:2910', A]], ['còn một đối thủ sống', ['bieu:2910', 'bieu:2907']], ['chỉ Quy tắc tổng quát', ['gir:1']]]) {
+  for (const [ten, luat] of [['kèm chú giải', ['bieu:2910', A]], ['còn một đối thủ sống', ['bieu:2910', 'bieu:2907']]]) {
     const dung = await chay({ 'bieu:2908': luat }, {}, ['bieu:2907']);
     can(dung.goi === 'bieu:2907' && dung.kq.ma === '29071900', `${ten}: gạch đứng vững: ${dung.goi} ${tom(dung.kq)}`);
   }
@@ -894,7 +897,7 @@ await ca('D1 hết trần lượt đọc: dừng với những gì còn sống �
   const vuaDu = await di(CA_3, motChuong);
   can(vuaDu.ketQua === 'MA' && vuaDu.ma === '29071900' && vuaDu.soLuotDoc === 10 && vuaDu.tranLuotDoc === 10, `${tom(vuaDu)} trần ${vuaDu.tranLuotDoc}`);
   // cùng một Chương nhưng 7 nhóm (3 gói nhóm, mỗi gói 2 lượt): gốc 2 + Chương 2 + nhóm 6 = 10, tới bậc dòng thì hết trần
-  const hetTran = await di(CA_3, { ...motChuong, giu: { ...motChuong.giu, CHUONG: BAY_NHOM, NHOM: ['bieu:2907', 'bieu:2910'] }, sua: (khung, tl) => { if (khung.buoc === 'NHOM') for (const x of tl.xet) if (khung.motGoi && x.id === 'bieu:2910') Object.assign(x, { quyet: 'GACH', luat: ['gir:1', 'bieu:2907'] }); else if (x.quyet === 'GACH') x.luat = ['gir:1']; hongLanDau(khung, tl); } });
+  const hetTran = await di(CA_3, { ...motChuong, giu: { ...motChuong.giu, CHUONG: BAY_NHOM, NHOM: ['bieu:2907', 'bieu:2910'] }, sua: (khung, tl) => { if (khung.buoc === 'NHOM') for (const x of tl.xet) if (khung.motGoi && x.id === 'bieu:2910') Object.assign(x, { quyet: 'GACH', luat: ['gir:1', 'bieu:2907'] }); else if (x.quyet === 'GACH') x.luat = ['chuong:29:cg:1']; hongLanDau(khung, tl); } });
   can(hetTran.ketQua === 'DUNG_HOI' && hetTran.lyDoDung === 'HET_LUOT_DOC' && hetTran.bacDung === BUOC.DONG && hetTran.soLuotDoc === 10 && hetTran.tranLuotDoc === 10 && hetTran.ma === null, `${tom(hetTran)} trần ${hetTran.tranLuotDoc}`);
   // giữ 20 Chương: trần không quá 40 (không phải 48). Người đọc hỏng ở mọi Chương: 1 + 19 × 2 + 1 = 40 lượt, Chương cuối hết lượt
   const goc = docGiaKichBan(KB_3);
