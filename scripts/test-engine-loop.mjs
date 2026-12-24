@@ -299,7 +299,7 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check(`bật: mọi mục chú giải chi tiết của cả ${theoNhom.size} nhóm có trong khối, nguyên văn, đúng thứ tự và bậc con`, theoNhom.size > 1200 && !hong.length, JSON.stringify([hong.length, hong.slice(0, 5)]));
   const k8310 = await khoi(true, '8310'); const muc = '\n (1) Biển tên địa phương'; const bo1 = k8310.replace(/\n \(1\) Biển tên địa phương[^\n]*/, '');
   check('ca ngược: thiếu một mục, sai bậc hoặc cụt chữ ở 83.10 thì phép quét báo lỗi', k8310.includes(muc) && ['nhom:8310:ct:4', 'nhom:8310:ct:4', 'nhom:8310:ct:7'].join() === [bo1, k8310.replace(muc, muc.replace('\n ', '\n')), k8310.replace(', thẻ và giấy ghi số đồ gửi trông giữ.', '…')].map((k) => loiChuGiai(k, theoNhom.get('8310'))).join());
-  check('83.10: AI thấy cả "cột tín hiệu hoặc biển chỉ dẫn giao thông" lẫn câu loại trừ sang 86.08, mỗi câu một lần, không còn dòng LOẠI TRỪ bị cắt; tắt thì như cũ', /cột tín hiệu hoặc biển chỉ dẫn giao thông[^]*Nhóm này không bao gồm:\n[^]*\(c\)[^\n]*86\.08/.test(k8310) && k8310.split('chữ in của máy in').length === 2 && !/LOẠI TRỪ|đã tiêu hoá/.test(k8310) && !/Chú giải chi tiết nhóm/.test(await khoi(false, '8310')) && /LOẠI TRỪ[^\n]*86\.08/.test(await khoi(false, '8310')));
+  check('83.10: AI thấy cả "cột tín hiệu hoặc biển chỉ dẫn giao thông" lẫn câu loại trừ sang 86.08, mỗi câu một lần, không còn dòng LOẠI TRỪ bị cắt; tắt thì như cũ', /cột tín hiệu hoặc biển chỉ dẫn giao thông[^]*Nhóm này không bao gồm:\n[^]*\(c\)[^\n]*86\.08/.test(k8310) && k8310.split('chữ in của máy in').length === 2 && k8310.split('83100000').length === 2 && /SỔ TAY nhóm 8310: không có ý nào ghi thêm\./.test(k8310) && !/LOẠI TRỪ|đã tiêu hoá/.test(k8310) && !/Chú giải chi tiết nhóm/.test(await khoi(false, '8310')) && /LOẠI TRỪ[^\n]*86\.08/.test(await khoi(false, '8310')));
   // Mục sổ tay bị bỏ vì đã nằm trong chú giải: chứng minh lại từng mục bằng phép riêng của ca kiểm, trên chính chữ AI nhận. Mục giữ thì chỗ nào khi tắt có in, khi bật vẫn in.
   const { boMucDaIn, loadSoTay } = require('../lib/so-tay-gates.js');
   const lien = (t) => String(t).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); const tu = (t) => String(t).normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -307,17 +307,26 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   const chungMinh = (x, h, chuLien, chuTu) => x.nguon === `nhom${h}.nhom` && typeof x.value !== 'number' && x.trich.split(/…|\.{3,}/).every((m) => lien(m).length < 6 || chuLien.includes(lien(m)))
     && [x.sangNhom, x.neuCo, x.neuKhong].filter(Boolean).flatMap((m) => m.split('|')).filter((m) => m !== h).every((m) => (m.length === 2 ? new RegExp(`chương 0?${Number(m)}(?!\\d)`, 'i').test(x.trich.normalize('NFC')) : tu(x.trich).join('').includes(m)))
     && tu([x.text, x.dieuKien, x.hoi, x.tomTat, ...(x.ngoaiTru || [])].filter(Boolean).join(' ')).every((w) => chuTu.has(w) || /^(hàng|hoá|hóa|có|phải|là|hay|được|thuộc|chuyển|sang)$/.test(w));
-  let bo = 0; const sai = []; const roi = [];
+  const { dongBieuNhom } = require('../lib/chu-giai-goc.js'); let bo = 0; let boDong = 0; const sai = []; const roi = [];
   for (const h of theoNhom.keys()) {
     const [kb, kt] = [await khoi(true, h), await khoi(false, h)]; const chu = kb.split(/\n {2}Chú giải chi tiết nhóm [^\n]*:\n/)[1].split('\n  SỔ TAY nhóm')[0]; const goc = ds5(loadSoTay(h)); const con = new Set(ds5(boMucDaIn(loadSoTay(h), chu))); const [chuLien, chuTu] = [lien(chu), new Set(tu(chu))];
     for (const x of goc) {
       if (!con.has(x)) { bo += 1; if (!chungMinh(x, h, chuLien, chuTu)) sai.push([h, x.trich.slice(0, 60)]); continue; }
       const dau = String(x.fact || x.dieuKien || x.hoi || x.tomTat || x.text).replace(/\s+/g, ' ').trim().slice(0, 50); if (soTayIn(kt).includes(dau) && !soTayIn(kb).includes(dau)) roi.push([h, dau]);
     }
+    // Điều kiện dòng 8 số: tên dòng và chuỗi tên cha đọc lại từ chính cây AI nhận; bỏ đúng những mục trùng hẳn, mục khác khi tắt có in thì khi bật vẫn in.
+    const cha = []; const tenIn = {}; for (const l of cay(kb)) { const g = /^ */.exec(l)[0].length; const [, m, t] = /^ *(\d{4,8} )?(.*)$/.exec(l); cha.length = Math.min(g, cha.length); cha.push(lien(t.replace(/ \(mã hàng tương ứng: [^)]*\)$/, ''))); if (m) tenIn[m.trim()] = cha.map((_, i) => cha.slice(i).join('')); }
+    const conDong = new Set(boMucDaIn(loadSoTay(h), '', dongBieuNhom(h)).dong8);
+    for (const d of loadSoTay(h).dong8 || []) {
+      const trung = (tenIn[d.hs] || []).includes(lien(d.dieuKien)); const dau = `\n    ${d.hs}: `;
+      if (!conDong.has(d)) boDong += 1; if (trung === conDong.has(d) || (trung && kb.includes(dau))) sai.push([h, d.hs]); if (!trung && kt.includes(dau) && !kb.includes(dau)) roi.push([h, d.hs]);
+    }
   }
-  check('mỗi điều in một lần mà không rơi luật: mọi mục sổ tay bị bỏ đều có câu nguồn, nhóm đích và chữ nằm trong chú giải đang in; mục giữ không mục nào mất chỗ', bo > 7000 && !sai.length && !roi.length, JSON.stringify([bo, sai.slice(0, 5), roi.slice(0, 5)]));
+  check('mỗi điều in một lần mà không rơi luật: mọi mục sổ tay bị bỏ đều có câu nguồn, nhóm đích và chữ nằm trong chú giải đang in; điều kiện dòng 8 số bị bỏ đều trùng hẳn tên dòng ở cây; mục giữ không mục nào mất chỗ', bo > 7000 && boDong > 2000 && !sai.length && !roi.length, JSON.stringify([bo, boDong, sai.slice(0, 5), roi.slice(0, 5)]));
   const st83 = loadSoTay('8310'); const cg83 = k8310.split(/in trọn[^\n]*:\n/)[1].split('\n  SỔ TAY nhóm')[0]; const conLT = (sua) => boMucDaIn({ ...st83, loaiTru: [{ ...st83.loaiTru[1], ...sua }] }, cg83).loaiTru.length;
   check('ca ngược: mục thêm một chữ ngoài chú giải, câu nguồn khác, đích không có trong câu, nguồn là chú giải Chương, có căn cứ riêng thì phải giữ', conLT({}) === 0 && [{ dieuKien: 'Các chữ in bằng titan của máy in' }, { trich: 'Các chữ in của máy khắc (nhóm 84.42)' }, { sangNhom: '8443' }, { nguon: 'ch83.chuong' }, { canCuLoaiTru: {} }].every((x) => conLT(x) === 1) && /20\.000 decitex/.test(soTayIn(await khoi(true, '5004'))));
+  const conDong8 = (dieuKien) => boMucDaIn({ ...st83, dong8: [{ hs: '83100000', dieuKien }] }, '', [{ ma: '8310', gach: 0, chu: 'Biển hiệu:' }, { ma: '83100000', gach: 1, chu: 'Bằng nhôm' }]).dong8.length;
+  check('ca ngược dòng 8 số: trùng hẳn tên dòng hoặc chuỗi cha con thì bỏ; thêm ngưỡng, thêm ghi chú, chỉ trùng một phần, hoặc là tên cha thì giữ', !conDong8('bằng nhôm') && !conDong8('Biển hiệu bằng nhôm') && ['Bằng nhôm trên 5 kg', 'Bằng nhôm (SEN)', 'nhôm', 'Biển hiệu'].every((x) => conDong8(x) === 1));
   const R1_BIA = { ...R1_SOCKET, hypotheses: [{ chapter: '84', heading4: '8474', subheading6: '847412', why: 'x', confidence: 80 }, { chapter: '84', heading4: '8474', subheading6: '847420', why: 'y', confidence: 60 }] };
   r = await voiCo(true, () => run({ tenHang: 'trạm nghiền đá' }, [R1_BIA, { decision: 'CHOT', hs: '84742011', confidence: 80, reason: 'x', basis: [], conditions: [], alternatives: [], questions: [] }]));
   check('phân nhóm 6 số vòng 1 nêu mà biểu không có (847412) bị bỏ trống ở gói và ở hồ sơ trả ra, mã có thật giữ nguyên; tắt thì giữ cả hai', !/847412/.test(calls[1].user) && r.dossier.hypotheses.map((h) => h.subheading6).join() === ',847420' && /847412/.test(await goi(false, R1_BIA)));
