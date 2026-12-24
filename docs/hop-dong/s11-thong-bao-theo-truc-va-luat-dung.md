@@ -168,6 +168,9 @@ Lượt chạy bóng sẵn có (`HS_BONG_PHEU_7_KENH=shadow`) nay ghi thêm 5 ô
 | `bcTbLech` | số thông báo cùng tên hàng mà khác mã |
 | `bcTbBatSoat` | trong đó bao nhiêu sẽ làm máy dừng chờ người soát nếu bật `tb-moi-bat-soat` |
 | `bcTbCanhBao` | bao nhiêu chỉ ở mức cảnh báo |
+| `bcCuTbLech`, `bcCuTbBatSoat`, `bcCuTbCanhBao` | cùng ba số trên nhưng so với mã 8 số động cơ đang chạy đã trả khách |
+
+Ba ô `bcCu*` có vì trên máy thật khoảng 19 trên 20 lượt bộ đi bậc dừng hỏi ngay ở cửa nhóm 4 số (QT đọc, `#3316`), nên hiếm khi tới bước đối chiếu ở cuối đường. Chúng cho biết luật dừng sẽ gặp bao nhiêu lượt thật, không nói bộ đi bậc đúng hay sai.
 
 `null` là chưa đo được, khác với `0` là đã đo và không có (L6). Tổng hợp ở mục `banChat` của `GET /api/admin/bong-pheu-7-kenh`, mẫu số tách riêng từng ô (L7).
 
@@ -185,7 +188,7 @@ Lượt chạy bóng sẵn có (`HS_BONG_PHEU_7_KENH=shadow`) nay ghi thêm 5 ô
 
 Bốn việc máy làm được đã xong ở đơn vị hoàn tất (mục 5, phần E đến G): gán điều kiện bằng hai phiếu, lọc thông báo đã bị thay thế ở bộ đi bậc, chạy lại ngoại tuyến trên tờ khai thật, soạn phiếu xác nhận nét. Còn lại là việc của người:
 
-1. ~~Thêm vế cho bộ phận ở bảng anh em nhóm `8517`~~ đã làm (mục 5, phần H). Người soát bảng: kiểm cùng khuôn lỗi ở `8479`, `8543`, `9031`.
+1. ~~Thêm vế cho bộ phận ở bảng anh em nhóm `8517`~~ đã làm (mục 5, phần H). Cùng khuôn lỗi ở `8479`, `8543`, `9031` cũng đã sửa. Các bảng này mới dùng ở phép đo ngoại tuyến: không tệp nào trong `lib/`, `api/` đọc chúng; nối tới khách là một việc riêng, đi qua ADR-0004.
 2. Người soát sổ tay: đọc `20104/TB-CHQ` (nhóm 3824) và 21 thông báo có một phiếu thấy ngược sổ tay; viết lại câu chữ các điều kiện bậc 4 số mà hai phiếu hay đọc lệch (`2106#4.2`, `2106#4.3`).
 3. Người soát ký [phiếu xác nhận nét](../giao-viec/so-tay/xac-nhan-net/) của 5 nhóm thử rồi ghi vào `data/ban-chat/ghi-de-tay.json` (khoá `xacNhanKhongDung`, kèm tên và ngày). Lời xác nhận mang tên máy bị từ chối. Chỉ khi thẻ đầy đủ thì phép so trục mới được kết luận cùng mặt hàng.
 4. Đọc số đo chạy bóng trên lưu lượng thật (mục 5, phần H) trước khi đề nghị bật `HS_THE_BAN_CHAT`. Máy thật đang đặt sẵn `HS_BONG_PHEU_7_KENH=shadow` (QT đọc ngày 24/12/2026, `#3316`), nên số có ngay khi bản này lên máy thật, miễn là cờ không bị tắt. Phép chạy lại ngoại tuyến ở phần F không thay được việc này. Sổ công tắc đang ghi cờ này chưa chạy và ngày xét 15/12/2026 đã qua; chủ cờ sửa ở `#3316`.
