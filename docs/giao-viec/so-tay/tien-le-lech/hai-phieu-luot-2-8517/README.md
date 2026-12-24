@@ -1,4 +1,4 @@
-# Hai phiếu đọc thông báo, lượt 2: riêng nhóm 85.17 sau khi thêm vế cho bộ phận (24/12/2026)
+# Hai phiếu đọc thông báo, lượt 2: riêng nhóm 85.17 sau khi bảng có vế cho bộ phận (24/12/2026)
 
 Nối tiếp [`hai-phieu-luot-1/`](../hai-phieu-luot-1/README.md), việc cho người soát số 1: bảng anh em cấp nhóm `8517` không có vế nào cho bộ phận, nên ba thông báo kết luận `85177921` (`4475`, `4707`, `5876/TB-TCHQ`) bị đẩy ra ngoài nhóm.
 
@@ -10,8 +10,8 @@ Lời văn nhóm 85.17 chỉ kể thiết bị hoàn chỉnh. Bộ phận vào n
 |---|---|
 | `data/ho-so-ma/dieu-kien/85.jsonl` | 4 điều kiện mới `hs:bieu:8517:8108` đến `8111`: vế 4 (bộ phận chỉ dùng hoặc chủ yếu dùng cho hàng 85.17), vế 5 (bộ phận dùng cho cả 85.17 và 85.25 đến 85.28), mỗi vế kèm điều kiện loại trừ theo Chú giải 2(a). Câu trích nguyên văn, có vân tay câu luật |
 | `data/ho-so-ma/bang-anh-em/85.jsonl` | máy sinh lại từ điều kiện; 13 bảng của nhóm 8517 đổi, 39 bảng còn lại của chương giữ nguyên |
-| `data/so-tay/8517.json` | điều kiện vào nhóm ghi thêm ngoại lệ cho bộ phận (căn cứ vốn đã có ở mục `boPhan` của sổ tay) |
-| `scripts/ban-chat/doc-thong-bao-gpu.mjs`, `so-hai-phieu-thong-bao.mjs` | hỏi riêng một mệnh đề cho ngoại lệ của điều kiện; hàng thuộc ngoại lệ (cả hai phiếu cùng trích được chữ) thì điều kiện được coi là thoả và báo cáo ghi rõ là nhờ ngoại lệ |
+| `data/so-tay/8517.json` | **không đổi**: mục `boPhan` đã nói đúng luật. Bản đầu của lượt này có ghi thêm vào ô `ngoaiTru`, QT bắt được là khối gửi mô hình in thành "(trừ: bộ phận…)", đọc ngược luật, nên đã bỏ (#3317) |
+| `scripts/ban-chat/doc-thong-bao-gpu.mjs`, `so-hai-phieu-thong-bao.mjs` | hỏi riêng một mệnh đề cho ngoại lệ của điều kiện, ngoại lệ bộ phận đọc từ mục `boPhan`; hàng thuộc ngoại lệ (cả hai phiếu cùng trích được chữ) thì điều kiện được coi là thoả và báo cáo ghi rõ là nhờ ngoại lệ |
 
 ## Kết quả, 14 thông báo nửa đúc còn hiệu lực của nhóm
 

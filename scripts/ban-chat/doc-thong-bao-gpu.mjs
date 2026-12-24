@@ -42,6 +42,19 @@ const gon = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 const docJsonl = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((x) => x.trim()).map((l) => JSON.parse(l));
 
 /** Các điều kiện của sổ tay nằm trên đường tới mã 8 số: điều kiện vào nhóm, tiêu chí 6 số, dòng 8 số. */
+/**
+ * Bộ phận vẫn ở lại nhóm của máy: đọc từ mục `boPhan` của sổ tay, chỉ nhận khi mục đó nói rõ "được phân loại vào nhóm" của chính nhóm này.
+ * Không ghi điều này vào ô `ngoaiTru` của điều kiện vào nhóm: lib/so-tay-gates.js in ô đó thành "(trừ: ...)" cho mô hình trên đường khách
+ * và cắt ngắn, nên mô hình đọc ngược thành "bộ phận không vào nhóm" (QT bắt ở #3317).
+ */
+export function ngoaiLeBoPhan(soTay, nhom4) {
+  const b = soTay && soTay.boPhan;
+  if (!b || !b.tomTat || !/^\d{4}$/.test(String(nhom4 || ''))) return [];
+  const n = `${nhom4.slice(0, 2)}.${nhom4.slice(2)}`;
+  if (!gon(b.tomTat).includes(`được phân loại vào nhóm ${n}`)) return [];
+  return [`bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho hàng hóa của nhóm ${n} (${gon(b.quyTac)}: vẫn vào ${n}, dòng Bộ phận; căn cứ ở mục boPhan)`];
+}
+
 export function dieuKienTrenDuong(soTay, ma8) {
   const ra = [];
   const them = (dong, bac, ma, i) => {
@@ -64,6 +77,7 @@ export function dieuKienTrenDuong(soTay, ma8) {
       menhDe = `Hàng thoả điều kiện: ${cau || chiTiet.map((c) => `${docTen(c.fact)} ${c.op} ${JSON.stringify(c.value)}${c.donVi ? ' ' + c.donVi : ''}`).join(' VÀ ')}`;
     }
     const ngoaiTru = don && Array.isArray(don.ngoaiTru) ? don.ngoaiTru.map(gon).filter(Boolean) : [];
+    if (don && bac === 4) ngoaiTru.push(...ngoaiLeBoPhan(soTay, ma));
     ra.push({ dk: `${ma}#${bac}.${i}`, bac, ma, menhDe: menhDe.slice(0, 600), yeuCau, ngoaiTru, loaiKhac: dong.loaiKhac === true, chiTiet, trichLuat: gon(dong.trich).slice(0, 300) || null, nguon: dong.nguon || null });
     // Điều kiện có ngoại lệ luật nêu (ví dụ bộ phận của máy vẫn vào nhóm của máy): hỏi thêm một mệnh đề riêng "hàng thuộc ngoại lệ".
     // Hai phiếu cùng nhận mệnh đề này thì điều kiện chính được coi là thoả nhờ ngoại lệ, dù hàng không đạt chính điều kiện đó.

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { boKiem, doc, docJson, GOC } from './lib-luat.mjs';
-import { taoVao, dieuKienTrenDuong, docTraLoi, doiTraLoi, taoLoiNhac, CA_BAY, NHOM_THU, TRA_LOI, thongBaoNuaDucConHieuLuc, TRAN_MENH_DE_MOT_LAN } from './ban-chat/doc-thong-bao-gpu.mjs';
+import { taoVao, dieuKienTrenDuong, ngoaiLeBoPhan, docTraLoi, doiTraLoi, taoLoiNhac, CA_BAY, NHOM_THU, TRA_LOI, thongBaoNuaDucConHieuLuc, TRAN_MENH_DE_MOT_LAN } from './ban-chat/doc-thong-bao-gpu.mjs';
 import * as caThu from './ban-chat/ca-thu-cong-10-tu-thong-bao.mjs';
 import { chamPhieu, trichNamTrongChu, chuanSoNguyenVan } from './ban-chat/tu-cham-phieu-doc-thong-bao.mjs';
 import { soMotDieuKien, soMotThongBao, soHaiPhieu, veBaoCao, KET_LUAN_TB, soTuLuot, nenVao, moVao } from './ban-chat/so-hai-phieu-thong-bao.mjs';
@@ -18,6 +18,7 @@ import { dungTheChoNhom } from './ban-chat/kho-the.mjs';
 const require = createRequire(import.meta.url);
 const { dungThe } = require('../lib/ban-chat/the-ban-chat.js');
 const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq.js');
+const { soTayBlock } = require('../lib/so-tay-gates.js');
 const { kiem, xong } = boKiem('test-ban-chat-hai-phieu-va-phieu-net');
 const giong = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const PT = String.fromCharCode(37);
@@ -237,6 +238,14 @@ const dk8517 = dieuKienTrenDuong(docJson('data/so-tay/8517.json'), '85177921');
 const phuNt = dk8517.filter((x) => x.ngoaiLeCua);
 kiem('ngoại lệ: điều kiện sổ tay có ngoại lệ thì kèm một mệnh đề hỏi riêng ngoại lệ, trỏ về điều kiện chính', phuNt.length > 0 && phuNt.every((x) => x.dk === `${x.ngoaiLeCua}~nt` && dk8517.some((y) => y.dk === x.ngoaiLeCua)));
 kiem('ngoại lệ: bộ phận của hàng nhóm 85.17 nằm trong mệnh đề ngoại lệ của điều kiện vào nhóm', phuNt.some((x) => x.bac === 4 && x.menhDe.includes('bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng')));
+const vaoL2 = docJson(`${THU_MUC_LUOT_2}/so-tay-vao.json`);
+kiem('ngoại lệ: mệnh đề dựng từ mục boPhan trùng từng chữ với mệnh đề đã hỏi hai mô hình ở lượt 2', phuNt.every((x) => giong(vaoL2.dieuKien[x.dk], x)) && dk8517.every((x) => giong(vaoL2.dieuKien[x.dk], x)));
+kiem('ngoại lệ: sổ tay không nói bộ phận ở lại nhóm thì không tự thêm ngoại lệ', ngoaiLeBoPhan({ boPhan: { quyTac: 'Chú giải 2(b)', tomTat: 'Bộ phận được phân loại vào nhóm 84.73.' } }, '8471').length === 0 && ngoaiLeBoPhan({}, '8517').length === 0);
+// Ca QT nêu ở #3317: khối sổ tay gửi mô hình không được nói bộ phận bị trừ khỏi nhóm, và phải còn dòng Bộ phận.
+for (const [ten, lines] of [['không chọn dòng', null], ['ba dòng QT thử', ['85177921', '85177929', '85171300']]]) {
+  const khoi = soTayBlock('8517', { lines });
+  kiem(`khối sổ tay 8517 gửi mô hình (${ten}): không có chữ "trừ: bộ phận", còn dòng "Bộ phận"`, !khoi.includes('trừ: bộ phận') && khoi.includes('Bộ phận: ') && khoi.includes('được phân loại vào nhóm 85.17'), khoi.slice(0, 400));
+}
 const chuNt = 'Tấm chắn bằng thép chỉ dùng lắp trên bản mạch điện thoại di động';
 const dongNt = { id: 'nt', soTb: 'NT-1', ngay: '2024-01-01', nhom: '8517', ma: '85177921', chu: chuNt, dieuKien: [
   { dk: 'a', bac: 4, ma: '8517', menhDe: 'Hàng là thiết bị truyền nhận', yeuCau: true, loaiKhac: false },

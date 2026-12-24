@@ -157,7 +157,7 @@ Bộ lọc bỏ 21 mục của các thông báo đã bị Hải quan sửa đổ
 | Bảng đẩy hàng ra ngoài nhóm (bộ phận của nhóm 8517, mã `85177921`) | 3 |
 | Bảng đi tới mã khác | 0 |
 
-**H. Vế bộ phận của nhóm 85.17 và số đo chạy bóng (24/12/2026).** Bảng anh em cấp nhóm `8517` thêm hai vế cho bộ phận theo Chú giải 2(b) Phần XVI, kèm loại trừ theo Chú giải 2(a); sổ tay ghi ngoại lệ tương ứng. Đo lại 14 thông báo: số ca bị đẩy ra ngoài nhóm `3 → 0`, chi tiết ở [`hai-phieu-luot-2-8517/`](../giao-viec/so-tay/tien-le-lech/hai-phieu-luot-2-8517/README.md).
+**H. Vế bộ phận của nhóm 85.17 và số đo chạy bóng (24/12/2026).** Bảng anh em cấp nhóm `8517` thêm hai vế cho bộ phận theo Chú giải 2(b) Phần XVI, kèm loại trừ theo Chú giải 2(a). Sổ tay không đổi vì mục `boPhan` đã nói đúng luật; công cụ đọc thông báo lấy ngoại lệ từ mục đó. Đo lại 14 thông báo: số ca bị đẩy ra ngoài nhóm `3 → 0`, chi tiết ở [`hai-phieu-luot-2-8517/`](../giao-viec/so-tay/tien-le-lech/hai-phieu-luot-2-8517/README.md).
 
 Lượt chạy bóng sẵn có (`HS_BONG_PHEU_7_KENH=shadow`) nay ghi thêm 5 ô, chỉ số đếm và đúng/sai, chạy sau khi đã trả khách, 0 lượt LLM. Không thêm cờ mới, không cần bật `HS_THE_BAN_CHAT`:
 
@@ -185,9 +185,9 @@ Lượt chạy bóng sẵn có (`HS_BONG_PHEU_7_KENH=shadow`) nay ghi thêm 5 ô
 
 Bốn việc máy làm được đã xong ở đơn vị hoàn tất (mục 5, phần E đến G): gán điều kiện bằng hai phiếu, lọc thông báo đã bị thay thế ở bộ đi bậc, chạy lại ngoại tuyến trên tờ khai thật, soạn phiếu xác nhận nét. Còn lại là việc của người:
 
-1. ~~Thêm vế cho bộ phận ở bảng anh em và sổ tay nhóm `8517`~~ đã làm (mục 5, phần H). Người soát bảng: kiểm cùng khuôn lỗi ở `8479`, `8543`, `9031`.
+1. ~~Thêm vế cho bộ phận ở bảng anh em nhóm `8517`~~ đã làm (mục 5, phần H). Người soát bảng: kiểm cùng khuôn lỗi ở `8479`, `8543`, `9031`.
 2. Người soát sổ tay: đọc `20104/TB-CHQ` (nhóm 3824) và 21 thông báo có một phiếu thấy ngược sổ tay; viết lại câu chữ các điều kiện bậc 4 số mà hai phiếu hay đọc lệch (`2106#4.2`, `2106#4.3`).
 3. Người soát ký [phiếu xác nhận nét](../giao-viec/so-tay/xac-nhan-net/) của 5 nhóm thử rồi ghi vào `data/ban-chat/ghi-de-tay.json` (khoá `xacNhanKhongDung`, kèm tên và ngày). Lời xác nhận mang tên máy bị từ chối. Chỉ khi thẻ đầy đủ thì phép so trục mới được kết luận cùng mặt hàng.
-4. Người giữ máy thật: đặt `HS_BONG_PHEU_7_KENH=shadow` để lấy số đo trên lưu lượng thật (mục 5, phần H) trước khi đề nghị bật `HS_THE_BAN_CHAT`. Phép chạy lại ngoại tuyến ở phần F không thay được việc này. Ngày xét của cờ bóng này trong `data/luat/bang-co.json` (15/12/2026) đã qua mà cờ chưa chạy, cần chủ cờ đặt lại ngày.
+4. Đọc số đo chạy bóng trên lưu lượng thật (mục 5, phần H) trước khi đề nghị bật `HS_THE_BAN_CHAT`. Máy thật đang đặt sẵn `HS_BONG_PHEU_7_KENH=shadow` (QT đọc ngày 24/12/2026, `#3316`), nên số có ngay khi bản này lên máy thật, miễn là cờ không bị tắt. Phép chạy lại ngoại tuyến ở phần F không thay được việc này. Sổ công tắc đang ghi cờ này chưa chạy và ngày xét 15/12/2026 đã qua; chủ cờ sửa ở `#3316`.
 5. Khi thẻ bản chất được dùng để hỏi khách: khai `data/ban-chat/` thành một kho riêng trong bảng đấu nối.
 6. Sau khi người soát đã xem 5 nhóm thử: mở rộng hai phiếu sang nhóm khác, và đọc 70 thông báo nửa thử để đo sổ tay và bảng đã sửa.
