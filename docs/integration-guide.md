@@ -281,9 +281,10 @@ code. Nay đã tách bạch:
 | `DETERMINISTIC` | Code suy ra từ tín hiệu chắc chắn | ✅ Được |
 | `HEURISTIC` | Câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | ⚠️ Cần người kiểm chứng |
 
-Từ 24/12/2026 (#3229) quy tắc do AI tự khai không ra phản hồi nữa: không còn mục nào mang `LLM_ASSERTED`, và `suggestions[]` không
-còn trường `gir`. `girRulesApplied` **thường là mảng rỗng**; chỉ có mục khi bảng quyết định đã duyệt chốt mã. Rỗng nghĩa là kho chưa có
-căn cứ để trích, không phải lỗi. Một mục trông như sau:
+Từ 24/12/2026 (#3229) `girRulesApplied` không còn quy tắc do AI tự khai (`LLM_ASSERTED`), `suggestions[]` không còn trường `gir`, và
+`confusionAlerts[]` không còn trường `girRuleVi`. Lời văn tự do của AI (`reason`, `reasoning`…) vẫn có thể nhắc tên quy tắc: đó không
+phải căn cứ. `girRulesApplied` **thường là mảng rỗng**; chỉ có mục khi bảng quyết định đã duyệt chốt mã. Rỗng nghĩa là lượt này không
+trích được quy tắc nào: không phải lỗi, và không có nghĩa là không quy tắc nào áp dụng. Một mục trông như sau:
 
 ```json
 {

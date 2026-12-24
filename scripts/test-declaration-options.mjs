@@ -29,6 +29,18 @@ check('Leapmotor: có phương án 7326.90.99 theo vật liệu', mat?.hs === '7
 check('đường vật liệu: rủi ro CAO + nhắc Chú giải 2 Phần XVII + Phần XV (công dụng chung)', mat?.ruiRo === 'CAO' && /Chú giải 2\(b\)\+3 Phần XVII/.test(mat.ruiRoVi) && /công dụng chung/.test(mat.ruiRoVi) && /Phần XV/.test(mat.dieuKienVi), JSON.stringify(mat));
 check('mã chọn đứng đầu, CHON, khuyenNghi duy nhất, rủi ro THAP (CHOT, không cờ)', o[0].kind === 'CHON' && o[0].hs === '87082999' && o[0].khuyenNghi === true && o.filter((x) => x.khuyenNghi).length === 1 && o[0].ruiRo === 'THAP', JSON.stringify(o[0]));
 check('mã chọn: điều kiện ghi Đã kiểm + Cần xác nhận, căn cứ không mang quy tắc AI khai (top.gir)', /Đã kiểm: Dập định hình/.test(o[0].dieuKienVi) && /Cần xác nhận: Độ dày/.test(o[0].dieuKienVi) && /^Tấm bảo vệ gầm/.test(o[0].canCuVi));
+{
+  // #3229: lý do là lời văn của AI. Nhắc quy tắc mà bảng đã duyệt không nêu thì canCuVi phải báo chưa kiểm chứng.
+  const canCu = (reason, girRulesApplied) => buildDeclarationOptions({ top: { ...TOP, reason }, girRulesApplied })[0].canCuVi;
+  const bang = (ruleKey, rule) => [{ ruleKey, rule, basis: 'RULE_TABLE' }];
+  for (const [ten, reason, gir, muon] of [
+    ['AI nhắc 3(b), không có căn cứ', 'Kìm theo GIR 3(b) vì lưỡi cắt', [], 'Quy tắc nhắc trong câu do mô hình tự khai — chưa kiểm chứng: Kìm theo GIR 3(b) vì lưỡi cắt'],
+    ['viết "Quy tắc 2(a)"', 'Bộ linh kiện theo Quy tắc 2(a)', [], 'Quy tắc nhắc trong câu do mô hình tự khai — chưa kiểm chứng: Bộ linh kiện theo Quy tắc 2(a)'],
+    ['bảng nêu 6, AI nhắc 3(b)', 'Kìm theo GIR 3(b)', bang('6', 'GIR 6'), 'GIR 6: Quy tắc khác nhắc trong câu do mô hình tự khai — chưa kiểm chứng: Kìm theo GIR 3(b)'],
+    ['CA NGƯỢC: bảng nêu đúng quy tắc trong câu', 'Theo tháp 8419.50.10 (Quy tắc 2a).', bang('2a', 'GIR 2(a)'), 'GIR 2(a): Theo tháp 8419.50.10 (Quy tắc 2a).'],
+    ['CA NGƯỢC: chỉ nhắc chú giải', 'Bộ phận theo Chú giải 3(b) Phần XVII', [], 'Bộ phận theo Chú giải 3(b) Phần XVII'],
+  ]) check(`canCuVi: ${ten}`, canCu(reason, gir) === muon, canCu(reason, gir));
+}
 check('8708.99.99 là CUNG_NHOM; AI đã loại 7326 → gộp vào phương án vật liệu (ghiChuVi), không trùng mã', o.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87089999') && /Chú giải 2\(b\) Phần XVII/.test(mat.ghiChuVi || '') && new Set(o.map((x) => x.hs)).size === o.length, kinds(o));
 check('tên tiếng Việt cho dòng "Loại khác" ghép tên nhóm', /Bộ phận và phụ kiện của xe có động cơ.*Loại khác/.test(o[0].nameVi) && /sắt hoặc thép.*Loại khác/.test(mat.nameVi), JSON.stringify([o[0].nameVi, mat.nameVi]));
 

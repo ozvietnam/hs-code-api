@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
+import { createHash } from 'crypto';
 
 const require = createRequire(import.meta.url);
 const {
@@ -8,6 +9,7 @@ const {
   normalizeRuleKey,
   GIR_RULES,
   BASIS,
+  DISCLAIMER_VI,
 } = require('../lib/gir.js');
 
 let passed = 0;
@@ -119,6 +121,9 @@ const keyCases = [
 for (const [input, want] of keyCases) {
   assert(`normalizeRuleKey(${JSON.stringify(input)}) = ${want}`, normalizeRuleKey(input) === want, normalizeRuleKey(input));
 }
+
+// --- Câu miễn trừ nằm trong lời nhắc AI của /api/dispute-draft: đổi chữ là đổi lời nhắc -------------
+assert('DISCLAIMER_VI giữ nguyên từng byte', createHash('sha256').update(DISCLAIMER_VI).digest('hex') === '8a7aba8184b4cd6541efbb63e9e962fc02ffa385cabd47cdd85b94b0727a9417');
 
 // --- Mọi quy tắc trong registry phải có đủ nội dung -------------------------
 for (const [k, r] of Object.entries(GIR_RULES)) {

@@ -179,6 +179,18 @@ check('BẬT: vòng 2 trả HOI trên 848120 → kết quả theo nhóm 8481, kh
     qtBang.length === 1 && qtBang[0].basis === 'RULE_TABLE' && qtBang[0].evidence?.decidedHs === '84149029' && Boolean(qtBang[0].evidence.ruleId)
       && cfTat.out.status === 'REVIEW' && cfTat.out.dossier?.declarationOptions?.[0]?.ruiRo === 'VUA', [qtBang, cfTat.out.status, cfTat.out.dossier?.declarationOptions?.[0]?.ruiRo]);
 
+  // CA NGƯỢC: bảng chốt sớm 84149029 nhưng bước sau đôn tiền lệ TB-TCHQ khớp trùng khít lên đầu → quy tắc của bảng không còn là
+  // căn cứ của mã khách nhận, không được trích.
+  const kiemTruoc = require('../lib/kiem-truoc-chot.js');
+  const kiemGoc = kiemTruoc.kiemTruocChot;
+  kiemTruoc.kiemTruocChot = (a) => (a.topHs === '84149029'
+    ? { coCo: false, canhBao: [], deXuat: [{ hs: '84149021', chacChan: true, diem: 1, chung: 6, reason: 'tiền lệ giả', source: 'tien-le', evidence: [] }] } : kiemGoc(a));
+  let cfDoi;
+  try { cfDoi = await run(R1_QUAT, { hang: QUAT, oz: ozCung, r2: R2_QUAT, env: { HS_SO_TAY: 'full' } }); } finally { kiemTruoc.kiemTruocChot = kiemGoc; }
+  check('CONFLICT chốt sớm, CA NGƯỢC: bước sau đổi sang 84149021 → không trích quy tắc của bảng cho mã khác',
+    cfDoi.gates.some((g) => g.earlyExitConflict === true && g.hs === '84149029') && cfDoi.out.results?.[0]?.hs === '84149021'
+      && Array.isArray(cfDoi.out.girRulesApplied) && cfDoi.out.girRulesApplied.length === 0, JSON.stringify([tom(cfDoi), cfDoi.out.girRulesApplied]));
+
   const cfBat = await run(R1_QUAT, { hang: QUAT, oz: ozTrai, r2: R2_QUAT, env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' } });
   const gCf = cfBat.gates.find((g) => g.earlyExitConflict === false && g.lyDo === 'TIN_HIEU_TRAI_NHOM');
   check('CONFLICT, BẬT: tiền lệ Oz trái nhóm 8419 → CHẶN earlyExitConflict, nạp 8419, chạy vòng 2',

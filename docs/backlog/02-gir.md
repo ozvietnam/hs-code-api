@@ -44,8 +44,12 @@ trích dẫn GIR mà không kèm căn cứ và bằng chứng kiểm chứng đ�
 - **GIR 3(c), 6 không suy từ danh sách ứng viên** (#3229, 24/12/2026): hai mã gần điểm nhau hay cùng nhóm 4 số không
   chứng minh có ai đã xét quy tắc đó. Hai quy tắc này cũng chỉ có khi bảng quyết định đã duyệt nêu; riêng Quy tắc 6
   còn có trong hồ sơ dựng từ ranh giới sổ tay đã duyệt (`girTuDuongDi`).
-- **Quy tắc AI tự khai không ra phản hồi của cổng nào** (#3229, 24/12/2026), kể cả chữ thô `suggestions[].gir`: lời khai không có
-  bằng chứng trong kho. Bảng chưa duyệt cũng không được trích quy tắc. Không có căn cứ thì `girRulesApplied` là mảng rỗng.
+- **Quy tắc AI tự khai không còn ở `girRulesApplied[]` và `suggestions[].gir`** (#3229, 24/12/2026): lời khai không có bằng chứng
+  trong kho. Bảng chưa duyệt cũng không được trích quy tắc. Không có căn cứ thì `girRulesApplied` là mảng rỗng.
+- **Lời văn tự do của AI vẫn có thể nhắc tên quy tắc, chưa lọc:** `results[].reason`, `dossier.hypotheses[].why`,
+  `dossier.alternatives[].reason`, `review.reasons[]`, `suggestions[].reasoning`, `declarationOptions[]`. Riêng `canCuVi` của phương
+  án máy chọn có câu báo "mô hình tự khai — chưa kiểm chứng" khi lý do nhắc quy tắc không có căn cứ.
+- `girRule` trong từ điển mâu thuẫn do AI soạn, chưa mục nào được duyệt, nên không trả ra ngoài.
 
 **Tách bạch 3 trường trong response:**
 

@@ -27,7 +27,7 @@ rồi nói hàng này hay bị kéo về đâu và câu hỏi nào phân định
   `precedents.json` được nối tự động (`precedents[]` trong đầu ra).
 - Mục `oldTariff: true` có mã theo biểu thuế cũ (vd 8525.80.xx) — giữ để đối
   chiếu, cần chuyển sang mã hiện hành.
-- `girRule` chỉ là trích dẫn của nguồn, đi ra dưới tên `girRuleVi` (hiển thị).
+- `girRule` do AI soạn, chưa duyệt, nên không trả ra ngoài (#3229).
   Không phải determination; mọi trích dẫn GIR chính thức đi qua `lib/gir.js`.
 
 ## Dùng ở đâu

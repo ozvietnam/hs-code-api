@@ -5,7 +5,7 @@
  *  2. Alias không được là từ chung (kẻo "cảm biến" bắn cảnh báo cho mọi câu).
  *  3. Nhận diện theo tên hàng phải bắt đúng mục, và KHÔNG lan sang câu không liên quan.
  *  4. Mức cảnh báo: gợi ý đầu rơi vào mã DN hay khai sai → HIGH; vào mã HQ ấn định → CHECK.
- *  5. Không nơi nào phát ra nhãn GIR như determination (chỉ girRuleVi hiển thị).
+ *  5. Không nơi nào phát ra nhãn GIR, kể cả girRule của nguồn do AI soạn.
  */
 import './test-isolate-data.mjs';
 import { dirname, join } from 'path';
@@ -105,7 +105,7 @@ check('mục nguồn ghi đáng ngờ có needsReview + reviewNoteVi', review.le
 
 console.log('\n== GIR ==');
 const sample = cp.getEntry('MT-049');
-check('đầu ra không có trường girRulesApplied/basis tự gắn', sample && !('girRulesApplied' in sample) && !('basis' in sample) && typeof sample.girRuleVi !== 'undefined');
+check('đầu ra không có trường girRulesApplied/basis tự gắn', sample && !('girRulesApplied' in sample) && !('basis' in sample) && !('girRuleVi' in sample) && !('girRule' in sample) && Boolean(doc.entries.find((e) => e.id === 'MT-049')?.girRule));
 const withPrec = doc.entries.filter((e) => cp.getEntry(e.id).precedents.length).map((e) => e.id);
 console.log(`  (thông tin) ${withPrec.length} mục nối được tiền lệ TB-TCHQ trong kho: ${withPrec.join(' ')}`);
 
