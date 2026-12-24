@@ -935,7 +935,10 @@ try {
     const rProc6404Gon = mkRes();
     await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '64041190', gon: '1' }, headers: {} }, rProc6404Gon);
     const lk6404 = buildTaxLookup('64041190', { origin: 'CN' });
+    // Neo ngày: dòng giấy phép của mã gạo lấy từ 08/2023/TT-BCT, hết hiệu lực từ 01/01/2027.
+    const dongHo1006 = Date.now; Date.now = () => Date.parse('2026-12-24T05:00:00Z');
     const lk1006 = buildTaxLookup('10063050', { origin: 'CN' });
+    Date.now = dongHo1006;
     const lk2811 = buildTaxLookup('28111200', { origin: 'CN' });
     const lk9301 = buildTaxLookup('93011000', { origin: 'CN' });
     const codes1006 = (lk1006.policyProcedures || []).map((p) => p.code);
