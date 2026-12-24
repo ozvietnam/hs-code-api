@@ -178,14 +178,24 @@ check('ACFTA có C/O: chứng từ C/O → CHUA_KIEM "chưa nạp văn bản quy
 const r3b = await call({ dongHang: [{ stt: 1, maHs: '94019921', moTa: 'Miếng tựa đầu của ghế ngồi ô tô, khung kim loại bọc nệm', xuatXu: 'TH', donViTinh: 'chiếc', thueSuatKhai: { nk: '0', loai: 'ACFTA' }, coFormE: true }] });
 allResults.push(r3b._j);
 check('ACFTA 94019921 "0 (-CN)" xuất xứ TH khai 0% → K3 DAT, không có ACFTA_LOAI_TRU_CN', items(r3b._j, 1, 'K3').some((m) => m.trangThai === 'DAT') && ![...items(r3b._j, 1, 'K3'), ...items(r3b._j, 1, 'K4')].some((m) => m.ma === 'ACFTA_LOAI_TRU_CN'), [...items(r3b._j, 1, 'K3'), ...items(r3b._j, 1, 'K4')]);
-// MFN khai sai
-const r3c = await call({ dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
-allResults.push(r3c._j);
-check('K3: khai MFN 0% cho 83012000 (biểu 25%) → LOI RULE_TABLE, evidence có mức biểu', items(r3c._j, 1, 'K3').some((m) => m.trangThai === 'LOI' && m.basis === 'RULE_TABLE' && m.evidence.some((e) => /25/.test(e))), items(r3c._j, 1, 'K3'));
-// Ngày đăng ký dự kiến khác năm của biểu đang giữ → lệch thuế suất chỉ CANH_BAO (biểu áp tại ngày đăng ký — Điều 5.2)
-const r3d = await call({ ngayDuKienDangKy: '2027-03-01', dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
-allResults.push(r3d._j);
-check('K3: ngày đăng ký khác năm biểu → lệch thuế chỉ CANH_BAO + canhBao nêu lý do', items(r3d._j, 1, 'K3').some((m) => m.trangThai === 'CANH_BAO' && m.ma === 'THUE_SUAT_KHAI_LECH_BIEU') && (r3d._j?.canhBao || []).some((x) => /2027-03-01/.test(x)), items(r3d._j, 1, 'K3'));
+// MFN khai sai. Biểu MFN không hết hiệu lực khi sang năm nên lệch là LOI ở cả hai năm; chỉ khi ngày đăng ký khác năm của biểu VÀ vượt hạn đối
+// chiếu biểu thì mới hạ xuống CANH_BAO (biểu áp tại ngày đăng ký — Điều 5.2). Ngày soát biểu đặt cố định trong thư mục dữ liệu tạm, không theo hôm nay.
+{
+  const tepDoMoi = path.join(TEST_DATA_DIR, 'data-freshness.json');
+  const doMoi = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'data-freshness.json'), 'utf8'));
+  Object.assign(doMoi.sources.tariff, { effectiveDate: '2026-01-01', lastCheckedAt: '2026-12-14', checkEveryDays: 30 });
+  fs.writeFileSync(tepDoMoi, JSON.stringify(doMoi));
+  for (const [ngay, tt] of [['2026-12-20', 'LOI'], ['2027-01-01', 'LOI'], ['2027-01-13', 'LOI'], ['2027-01-14', 'CANH_BAO'], ['2027-03-01', 'CANH_BAO']]) {
+    resetServiceRate();
+    const r = await call({ ngayDuKienDangKy: ngay, dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
+    allResults.push(r._j);
+    const k3 = items(r._j, 1, 'K3');
+    const noiKhacNam = (r._j?.canhBao || []).some((x) => x.includes(ngay) && /khác năm .* quá hạn đối chiếu/.test(x));
+    check(`K3: khai MFN 0 cho 83012000 (biểu 25), đăng ký ${ngay}, biểu soát 14/12/2026 hạn 30 ngày → ${tt} RULE_TABLE, evidence có mức biểu${tt === 'LOI' ? '' : ' + canhBao nêu lý do'}`,
+      k3.some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === tt && m.basis === 'RULE_TABLE' && m.evidence.some((e) => /25/.test(e))) && noiKhacNam === (tt === 'CANH_BAO'), [k3, r._j?.canhBao]);
+  }
+  fs.rmSync(tepDoMoi);
+}
 // Không khai thuế suất → K3 CHUA_KIEM có lý do
 check('K3: không khai thuế suất → CHUA_KIEM có lý do', items(k1, 1, 'K3').some((m) => m.trangThai === 'CHUA_KIEM' && m.lyDoChuaKiem), items(k1, 1, 'K3'));
 
@@ -378,7 +388,7 @@ if (kq12?.dong) {
   check('K3 MFN tạm thời: diesel khai mức nền 7% khi đang áp 0% → lệch biểu', items(b._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU'), items(b._j, 1, 'K3'));
   resetServiceRate();
   const c = await call(diesel('0', '2027-01-05'));
-  check('K3 MFN tạm thời: diesel khai 0% ngày 05/01/2027 (hết hạn, chưa gia hạn) → lệch mức nền', items(c._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU'), items(c._j, 1, 'K3'));
+  check('K3 MFN tạm thời: diesel khai 0\u0025 ngày 05/01/2027 (hết hạn, chưa gia hạn) → lệch mức nền, CANH_BAO kèm câu dặn kiểm văn bản gia hạn', items(c._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === 'CANH_BAO' && /văn bản gia hạn/.test(m.noiDung)), items(c._j, 1, 'K3'));
   allResults.push(a._j, b._j, c._j);
 }
 
