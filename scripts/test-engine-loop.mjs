@@ -444,29 +444,45 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
     check(`dòng ngược lời khách: mã đúng 26011190 giữ nguyên với ${JSON.stringify(them)}`, rg.results[0]?.hs === '26011190', JSON.stringify([rg.status, rg.results.map((x) => x.hs)]));
   }
   // Khách bấm chọn "Chưa nung kết" ở câu máy hỏi, AI đọc nhầm: mã cuối phải theo lựa chọn của khách. Về phân nhóm 6 số rồi máy tự chốt dòng nếu tên hàng nói rõ
-  // (hematite), không thì hỏi tiếp; không chép dòng "Loại khác" AI đã chọn ở nhánh kia sang.
+  // (hematite), không thì hỏi tiếp; không chép dòng "Loại khác" AI đã chọn ở nhánh kia sang. Không còn gì để hỏi thì giữ mã và báo người.
   const coHoiCu = process.env.HS_HOI_THEO_SO_TAY; process.env.HS_HOI_THEO_SO_TAY = 'on';
-  const QS = 'Quặng sắt'; const HOI_HEM = 'laDong:26011110';
-  const R2_CHON = { ...R2_QUANG, basis: [{ stream: 'SAN_PHAM', claim: 'quặng sắt', evidence: 'Quặng sắt' }, R2_QUANG.basis[1]] };
-  const chonNung = { key: 'phanNhom6:26011', labelVi: 'Hàng thuộc loại nào? Chưa nung kết; Đã nung kết.', valueVi: 'Chưa nung kết' };
+  const QS = 'Quặng sắt'; const HEMA = 'Hematite và tinh quặng hematite'; const PVC = 'Tấm nhựa PVC ốp tường'; const PIN = 'Cell pin lithium-ion 18650';
+  const f = (key, valueVi, labelVi) => ({ key, valueVi, ...(labelVi ? { labelVi } : {}) });
+  const chonNung = f('phanNhom6:26011', 'Chưa nung kết', 'Hàng thuộc loại nào? Chưa nung kết; Đã nung kết.'); const khongHema = f('laDong:26011110', 'Không');
   const hoi1 = { status: 'NEED_FACTS', hs: '260112', questions: [{ khoa: 'phan_nhom_26011', factKey: 'phanNhom6:26011', options: ['Chưa nung kết', 'Đã nung kết', 'Chưa rõ'] }] };
-  const hoi2 = { status: 'NEED_FACTS', hs: '260111', questions: [{ khoa: 'la_26011110', factKey: HOI_HEM, options: ['Có', 'Không', 'Chưa rõ'] }] };
-  const goi = async (hoSo, lichSuLuot, r2 = R2_CHON) => { script = [R1_QUANG, r2, r2, r2]; calls = []; return classify(hoSo, lichSuLuot ? { lichSuLuot } : {}); };
-  for (const [ten, hoSo, lichSu, dung, hoiTiep, r2] of [
-    ['facts[]', { tenHang: QS, facts: [chonNung] }, null, '260111', true],
-    ['"| Bổ sung: …"', { tenHang: `${QS} | Bổ sung: Chưa nung kết` }, [hoi1], '260111', true],
-    ['tên hàng nói rõ dòng', { tenHang: `${QS} hematite | Bổ sung: Chưa nung kết` }, [hoi1], '26011110', false],
-    ['facts[], rồi trả lời câu chọn dòng', { tenHang: QS, facts: [chonNung, { key: HOI_HEM, valueVi: 'Không' }] }, null, '26011190', false],
-    ['"| Bổ sung: …", rồi trả lời câu chọn dòng', { tenHang: `${QS} | Bổ sung: Chưa nung kết | Bổ sung: Không` }, [hoi1, hoi2], '26011190', false],
-    ['AI còn hỏi lại điều đã chọn', { tenHang: QS, facts: [chonNung, { key: HOI_HEM, valueVi: 'Không' }] }, null, '26011190', false, { ...R2_CHON, decision: 'HOI', questions: [cauNung] }],
-    ['AI đã theo đúng khách', { tenHang: `${QS} | Bổ sung: Chưa nung kết` }, [hoi1], '26011190', false, { ...R2_CHON, hs: '26011190', alternatives: [] }],
+  const hoi2 = { status: 'NEED_FACTS', hs: '260111', questions: [{ khoa: 'la_26011110', factKey: 'laDong:26011110', options: ['Có', 'Không', 'Chưa rõ'] }] };
+  const goi = async (hoSo, lichSuLuot, ma = '26011290', them = {}) => {
+    const ten = hoSo.tenHang.split(' | ')[0]; const h4 = ma.slice(0, 4);
+    const r1 = { ...R1_QUANG, product: { ...R1_QUANG.product, nameVi: ten, evidence: {} }, hypotheses: [{ chapter: ma.slice(0, 2), heading4: h4, subheading6: ma.slice(0, 6), why: ten, confidence: 90 }], verify: { searchVi: [ten], codes8: [ma], micQuery: null, unknowns: [] } };
+    const r2 = { ...R2_QUANG, hs: ma, alternatives: [], basis: [{ stream: 'SAN_PHAM', claim: ten, evidence: ten }, { stream: 'CHU_GIAI', claim: `nhóm ${h4}`, ref: h4 }], ...them };
+    script = [r1, r2, r2, r2]; calls = []; return classify(hoSo, lichSuLuot ? { lichSuLuot } : {});
+  };
+  for (const [ten, hoSo, lichSu, ma, dung, hoiTiep, bao, them] of [
+    ['facts[]', { tenHang: QS, facts: [chonNung] }, null, '26011290', '260111', true, true],
+    ['"| Bổ sung: …"', { tenHang: `${QS} | Bổ sung: Chưa nung kết` }, [hoi1], '26011290', '260111', true, true],
+    ['tên hàng nói rõ dòng', { tenHang: `${QS} hematite | Bổ sung: Chưa nung kết` }, [hoi1], '26011290', '26011110', false, null],
+    ['"| Bổ sung: …", rồi trả lời câu chọn dòng', { tenHang: `${QS} | Bổ sung: Chưa nung kết | Bổ sung: Không` }, [hoi1, hoi2], '26011290', '26011190', false, null], // máy tự chốt từ lời đáp, như main
+    ['facts[], câu dòng duy nhất đã đáp: giữ mã, báo người', { tenHang: QS, facts: [chonNung, khongHema] }, null, '26011290', '26011290', false, true],
+    ['còn đúng một mã, AI còn hỏi lại điều đã chọn', { tenHang: QS, facts: [f('phanNhom6:2601', 'Pirit sắt đã nung')] }, null, '26011290', '26012000', false, true, { decision: 'HOI', questions: [{ question: 'Có phải pirit sắt đã nung kết không?', fact: 'pirit' }] }],
+    ['còn nhiều phân nhóm: giữ mã, báo người', { tenHang: QS, facts: [f('phanNhom6:2601', 'Quặng sắt và tinh quặng sắt, trừ pirit sắt đã nung')] }, null, '26012000', '26012000', false, true],
+    ['mã duy nhất còn lại lại là dòng khách đã đáp "Không": giữ mã, báo người', { tenHang: QS, facts: [f('chonDong8:260111', HEMA), khongHema] }, null, '26011190', '26011190', false, true],
+    ['tên hàng nay đã đổi, lựa chọn cũ: giữ mã, báo người', { tenHang: 'Quặng sắt đã nung kết dạng viên', facts: [chonNung] }, null, '26011290', '26011290', false, true],
+    ['tên hàng nói ngược lựa chọn: giữ mã, báo người', { tenHang: 'Quặng sắt đã nung kết dạng viên | Bổ sung: Chưa nung kết' }, [hoi1], '26011290', '26011290', false, true],
+    ['thông số nói ngược lựa chọn: giữ mã, báo người', { tenHang: QS, facts: [chonNung, f('nungKet', 'có', 'Nung kết')] }, null, '26011290', '26011290', false, true],
+    ['AI đã theo đúng khách', { tenHang: `${QS} | Bổ sung: Chưa nung kết` }, [hoi1], '26011190', '26011190', false, false],
+    // Câu "có phải … không" chỉ nêu tên dòng: "Có" không nói được là nhánh nào; "Không" chỉ để báo người, không lùi về 6 số rồi hỏi lại đúng câu đó.
+    ['tấm ốp tường, không phải tấm trải sàn, có dạng tấm rời', { tenHang: PVC, facts: [f('la_3918101', 'Không'), f('laDong:39181011', 'Có')] }, null, '39181090', '39181090', false, false],
+    ['cell pin, không phải bộ pin, có dùng cho máy tính xách tay', { tenHang: PIN, facts: [f('la_8507603', 'Không'), f('laDong:85076031', 'Có')] }, null, '85076090', '85076090', false, false],
+    ['đáp "Không" cho đúng dòng AI chọn', { tenHang: PVC, facts: [f('laDong:39181011', 'Không')] }, null, '39181011', '39181011', false, true],
+    ['đáp "Không" cho nút 7 số chứa dòng AI chọn', { tenHang: PVC, facts: [f('la_3918101', 'Không')] }, null, '39181011', '39181011', false, true],
   ]) {
-    const kq = await goi(hoSo, lichSu, r2); const hoi = kq.nextAction?.questions || [];
-    check(`khách đã chọn dòng (${ten}): → ${dung}, vẫn 2 lượt AI, không hỏi lại`, kq.results[0]?.hs === dung && calls.length === 2 && hoi.some((q) => q.khoa === 'la_26011110') === hoiTiep && !hoi.some((q) => /nung kết/i.test(q.questionVi || '')), JSON.stringify([kq.status, calls.length, kq.results.map((x) => [x.hs, x.confidence, x.reason]), hoi]));
+    const kq = await goi(hoSo, lichSu, ma, them); const hoi = kq.nextAction?.questions || []; const lyDo = JSON.stringify(kq.review?.reasons || []);
+    check(`khách đã chọn dòng (${ten}): → ${dung}`, kq.results[0]?.hs === dung && calls.length === 2 && (kq.status === 'NEED_FACTS') === hoiTiep && hoi.some((q) => q.khoa === 'la_26011110') === hoiTiep && !hoi.some((q) => /nung kết/i.test(q.questionVi || ''))
+      && (bao === null || (/Khách (?:đã chọn|đáp)/.test(lyDo) === bao && (kq.results[0].confidence <= 60) === bao && (!bao || kq.review.needed === true))), JSON.stringify([kq.status, calls.length, kq.results.map((x) => [x.hs, x.confidence, x.reason]), hoi, kq.review]));
   }
-  // Lựa chọn còn nhiều phân nhóm: không đoán, giữ mã, hạ mức chắc, báo người xem.
-  const giu = await goi({ tenHang: QS, facts: [{ key: 'phanNhom6:2601', valueVi: 'Quặng sắt và tinh quặng sắt, trừ pirit sắt đã nung' }] }, null, { ...R2_CHON, hs: '26012000' });
-  check('khách đã chọn dòng, còn nhiều phân nhóm: giữ mã, cần người xem', giu.results[0]?.hs === '26012000' && giu.results[0].confidence <= 60 && giu.review?.needed === true && /Khách đã chọn/.test(JSON.stringify(giu.review)), JSON.stringify([giu.status, giu.results.map((x) => [x.hs, x.confidence]), giu.review]));
+  // Tắt câu hỏi theo sổ tay thì không có câu nào để hỏi dòng: không lùi về 6 số rồi bỏ khách ở đó.
+  delete process.env.HS_HOI_THEO_SO_TAY; const tat = await goi({ tenHang: QS, facts: [chonNung] }); process.env.HS_HOI_THEO_SO_TAY = 'on';
+  check('khách đã chọn dòng, không có câu nào để hỏi tiếp: giữ mã, báo người', tat.status !== 'NEED_FACTS' && tat.results[0]?.hs === '26011290' && tat.results[0].reason === R2_QUANG.reason && tat.results[0].confidence <= 60 && tat.review?.needed === true, JSON.stringify([tat.status, tat.results.map((x) => [x.hs, x.confidence]), tat.review]));
   // Kể tự do sau khi chọn: kết quả y như máy không biết có lựa chọn đó.
   const TU_DO = { tenHang: `${QS} | Bổ sung: Đã nung kết | Bổ sung: tôi nhầm, hàng chưa nung kết` }; const boKhoa = (l) => ({ ...l, questions: l.questions.map((q) => ({ ...q, factKey: null })) });
   const [coKhoa, khongKhoa] = [await goi(TU_DO, [hoi1, hoi2]), await goi(TU_DO, [hoi1, hoi2].map(boKhoa))].map((k) => JSON.stringify([k.status, k.results, k.nextAction, k.review]));
@@ -478,9 +494,6 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   const R2_LOC = { decision: 'HOI', hs: '84212122', confidence: 92, reason: 'lọc nước 84.21', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'bình lọc nước', evidence: 'Bình lọc nước' }, { stream: 'CHU_GIAI', claim: 'nhóm 84.21', ref: '8421' }], conditions: [], alternatives: [], questions: [{ question: 'Bình lọc nước có dùng điện hay quay tay?', fact: 'nguồn năng lượng' }] };
   const rl = await run(LOC, [R1_LOC, R2_LOC, R2_LOC, R2_LOC]);
   check('dòng ngược lời khách: khách ghi quay tay thì không hỏi lại điện hay quay tay, tin cậy không quá 60', rl.results[0]?.hs === '84212123' && rl.results[0].confidence <= 60 && !(rl.nextAction?.questions || []).some((q) => /quay tay/.test(q.questionVi)) && rl.review?.needed === true, JSON.stringify([rl.status, rl.results.map((x) => [x.hs, x.confidence]), rl.nextAction?.questions, rl.review]));
-  // Khách ghi quay tay mà lại đáp "Có" cho dòng "Hoạt động bằng điện": không đổi sang dòng trái câu trả lời, giữ mã và báo người.
-  const rt = await run({ ...LOC, facts: [{ key: 'laDong:84212122', labelVi: 'Loại', valueVi: 'Có' }] }, [R1_LOC, R2_LOC, R2_LOC, R2_LOC]);
-  check('khách đã chọn dòng mà lời đầu nói ngược: giữ mã, cần người xem', rt.results[0]?.hs === '84212122' && rt.review?.needed === true, JSON.stringify([rt.status, rt.results.map((x) => [x.hs, x.confidence]), rt.review]));
   // Không có dòng đối ứng duy nhất: giữ mã, nhưng nói rõ và cần người xem.
   const HUT = { tenHang: 'Máy hút mùi nhà bếp chưa lắp bộ phận lọc' };
   const R1_HUT = { product: { nameVi: 'máy hút mùi', nameEn: 'cooker hood', nameZh: '', purpose: 'hút mùi bếp', mechanism: 'quạt hút', material: 'thép', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '84', heading4: '8414', subheading6: '841460', why: 'nắp chụp hút có quạt', confidence: 90 }], verify: { searchVi: ['máy hút mùi'], codes8: ['84146011'], micQuery: null, unknowns: [] } };
