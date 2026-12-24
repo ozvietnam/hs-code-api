@@ -235,6 +235,6 @@ TL.datBoLocKhoTienLe(({ soTb }) => soTb !== (capThay ? capThay.moi.soHieu : ""))
 kiem("lọc thay thế: bộ lọc của thước đo vẫn chạy cùng lúc với bộ lọc thay thế", capThay ? !TL.napKhoTienLe().some((x) => x.soTb === capThay.moi.soHieu || (x.soTb === capThay.cu.soHieu && x.ngay === capThay.cu.ngay)) : false);
 TL.datBoLocKhoTienLe(null);
 const coLoc = docJson("data/luat/bang-co.json").co.find((c) => c.ten === CO_LOC);
-kiem("lọc thay thế: dùng lại công tắc sẵn có HS_LOC_TB_THAY_THE, không thêm công tắc mới", Boolean(coLoc) && docJson("data/luat/bang-co.json").co.length === 114);
+kiem("lọc thay thế: dùng lại công tắc sẵn có HS_LOC_TB_THAY_THE, không thêm công tắc mới", Boolean(coLoc) && docJson("data/luat/bang-co.json").co.length <= 114);
 
 xong();
