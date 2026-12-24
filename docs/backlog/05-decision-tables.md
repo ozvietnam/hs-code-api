@@ -116,8 +116,8 @@ Bảng cộng đồng chưa kiểm chứng không được đội lốt `RULE_TA
 Đã làm:
 - Mỗi bảng trong `data/conflict-tables.json` có `verified` + `verifiedBy` + `verifiedAt`. 4 bảng nội bộ hiện tại: `verified: true`.
 - `conflict-resolver` trả `tableVerified`.
-- `lib/gir.js` chỉ cấp `RULE_TABLE` khi `tableVerified === true`; thiếu cờ hoặc `false` → `HEURISTIC`.
-- Test khoá: bảng verified → RULE_TABLE; bảng cộng đồng / thiếu cờ → HEURISTIC.
+- `lib/gir.js` chỉ cấp `RULE_TABLE` khi `tableVerified === true`; thiếu cờ hoặc `false` → không trích (từ 24/12/2026, #3229).
+- Test khoá: bảng verified → RULE_TABLE; bảng cộng đồng / thiếu cờ → không trích.
 
 ### D-3 · Định tuyến đúng nhánh 6 số — P1 · ~1 tuần
 

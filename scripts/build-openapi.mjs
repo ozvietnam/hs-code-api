@@ -796,7 +796,7 @@ const spec = {
       '|---|---|---|',
       '| `RULE_TABLE` | Bảng quyết định do người soạn, có dẫn văn bản gốc | Được |',
       '| `DETERMINISTIC` | Hệ thống suy ra từ tín hiệu chắc chắn | Được |',
-      '| `HEURISTIC` | Dò từ khoá / điểm ước lượng | Cần người kiểm chứng |',
+      '| `HEURISTIC` | Bảng chưa duyệt, hoặc câu loại trừ của chú giải nhóm chưa đối chiếu với hàng | Cần người kiểm chứng |',
       '| `LLM_ASSERTED` | Mô hình tự khai, chưa kiểm chứng | Không |',
       '',
       '## Miễn trừ trách nhiệm',

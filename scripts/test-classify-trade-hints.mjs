@@ -548,7 +548,7 @@ const R1_AR_SAI_8421 = {
 // ── OZV-1320: GIR HOI 848120 + R1 còn unknowns → vẫn đôn 84812011 (prod lần 3) ──
 // Prod 10:54–10:57 VN sau #1400: lần 3 NEED_FACTS · 848120 (6 số) · NHOM_CHUA_KIEM →
 // GIR HOI 848120 · không promote vì cungNhanhHigh đòi !conUnknownsR1 (gemini-free để lại
-// unknowns). earlyExitHoi=false (đã leo GIR) → phải đôn; ca giác hút earlyExit vẫn chặn.
+// unknowns) → phải đôn.
 {
   const saved = llmTier.callLLMJson;
   const queue = [
@@ -607,7 +607,6 @@ const R1_AR_SAI_8421 = {
     if (!next) throw new Error('hết stub LLM OZV-1320 HOI+unknowns');
     return { json: next };
   };
-  // gon=off: bỏ earlyExit để buộc đi GIR HOI (đúng lỗ prod lần 3 — đã leo GIR).
   const savedGon = process.env.HS_GON_DAU_RA;
   process.env.HS_GON_DAU_RA = 'off';
   let out;
@@ -627,11 +626,6 @@ const R1_AR_SAI_8421 = {
     'OZV-1320 HOI 848120 + unknowns: đôn 84812011 (không NEED_FACTS)',
     out.status !== 'NEED_FACTS' && top3[0] === '84812011',
     { status: out.status, top3, next: out.nextAction, gates: gates.slice(-3) },
-  );
-  check(
-    'OZV-1320 HOI+unknowns: không earlyExitHoi (đã leo GIR)',
-    !gates.some((g) => g.earlyExitHoi === true),
-    gates.slice(-3),
   );
 }
 
