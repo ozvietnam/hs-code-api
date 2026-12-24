@@ -734,6 +734,30 @@ const mfnNenXangSo = Number(recXang?.mfn);
     );
   }
 
+  // Thư viện riêng ghi status theo ngày soát: mục ACTIVE qua ngày cuối hiệu lực thì tự thành EXPIRED, không lệch sổ và thôi nằm trong danh sách văn bản quản lý.
+  const { getDocByCode, listDocs } = require('../lib/legal-docs');
+  const { libraryConflicts } = require('../lib/plhq-registry');
+  const { buildTaxLookup } = require('../lib/tax-lookup');
+  const chup = () => ({
+    lech: libraryConflicts(listDocs()).map((x) => x.code),
+    st: ['11/2018/TT-BTTTT', '173/2018/TT-BQP', '08/2023/TT-BCT'].map((c) => getDocByCode(c).status).join(),
+    locActive: listDocs({ status: 'ACTIVE' }).some((d) => d.code === '11/2018/TT-BTTTT'),
+    quanLy: buildTaxLookup('84713020', { origin: 'CN' }).vanBanQuanLy.includes('11/2018/TT-BTTTT'),
+    vatChiTiet: buildTaxLookup('72193300', { origin: 'CN' }).canCuChiTiet.vat.vanBan,
+  });
+  const [thuVienTruoc, thuVienSau] = [await withFakeNow(T_TRUOC, chup), await withFakeNow(T_SAU, chup)];
+  check(
+    'Tầng 7 (thư viện riêng): 11/2018/TT-BTTTT, 173/2018/TT-BQP lật ACTIVE → EXPIRED đúng 0 giờ Việt Nam; 0 mục lệch sổ ở cả hai phía; 84713020 thôi nêu 11/2018 là văn bản quản lý',
+    thuVienTruoc.lech.length === 0 && thuVienTruoc.st === 'ACTIVE,ACTIVE,AMENDED' && thuVienTruoc.locActive && thuVienTruoc.quanLy &&
+      thuVienSau.lech.length === 0 && thuVienSau.st === 'EXPIRED,EXPIRED,AMENDED' && !thuVienSau.locActive && !thuVienSau.quanLy,
+    { thuVienTruoc, thuVienSau },
+  );
+  check(
+    'Tầng 7 (72193300, dòng loại trừ giảm GTGT): căn cứ từng dòng thôi viện 174/2025/NĐ-CP khi nghị định hết hạn, chuyển sang Luật 48/2024/QH15',
+    /^174\/2025\/NĐ-CP/.test(thuVienTruoc.vatChiTiet) && thuVienSau.vatChiTiet === '48/2024/QH15',
+    { truoc: thuVienTruoc.vatChiTiet, sau: thuVienSau.vatChiTiet },
+  );
+
   // Dòng nhiều mức: không có một mức bằng số để so trước và sau mốc nên S4 không gắn cờ chuyển tiếp, không ra câu "VAT mức ?".
   const s4Sao = await withFakeNow(T_TRUOC, () =>
     tinhTrongSoRuiRo({
