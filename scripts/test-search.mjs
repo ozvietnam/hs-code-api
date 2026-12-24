@@ -465,8 +465,10 @@ for (const tc of cases) {
   check('dau-ten một từ chung không kéo tên ghép ("bàn" không phải "bàn chải")', !nhom('bàn').includes('9603'), 'không có 9603', nhom('bàn').join(' '));
   check('dau-ten có dấu thì phải đúng dấu, không dấu thì khớp bỏ dấu', nhom('ao thun').includes('6109') && !nhom('ào thun').length, 'ao thun có 6109, ào thun không có gì', `${nhom('ao thun')} | ${nhom('ào thun')}`);
   check('dau-ten tổng điểm không quá 1, khớp một phần thì được đúng phần đó', Math.abs(nhomTheoTen('áo thun').reduce((a, x) => a + x.diem, 0) - 1) < 1e-9 && nhomTheoTen('áo thun vải lạ hoắc').reduce((a, x) => a + x.diem, 0) < 0.5, '1 và dưới 0,5', String(nhomTheoTen('áo thun vải lạ hoắc').reduce((a, x) => a + x.diem, 0)));
-  const t0 = performance.now(); nhomTheoTen('máy bơm nước '.repeat(20000)); searchCandidates('dùng cho máy '.repeat(13000)); const ms = performance.now() - t0;
-  check('dau-ten câu 40.000 từ lặp không treo máy', ms < 6000, `${ms.toFixed(0)} ms`, `${ms.toFixed(0)} ms`);
+  for (const [ten, f, q] of [['nhomTheoTen', nhomTheoTen, 'máy bơm nước '.repeat(13500)], ['searchCandidates', searchCandidates, 'dùng cho máy '.repeat(13500)]]) {
+    const t0 = performance.now(); f(q); const ms = performance.now() - t0;
+    check(`dau-ten ${ten} câu 40.000 từ lặp dưới 2 giây`, ms < 2000, `${ms.toFixed(0)} ms`, `${ms.toFixed(0)} ms`);
+  }
 }
 
 // Xếp lại theo hồ sơ chữ của nhóm: searchCandidates so với phần chỉ so chữ (timTheoChu)
