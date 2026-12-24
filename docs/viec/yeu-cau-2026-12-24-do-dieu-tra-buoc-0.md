@@ -34,13 +34,14 @@ Máy thật đang đặt `HS_BUOC_0_TRA_WEB=shadow`. Ở bản cũ, `shadow` kh�
 | Việc | Một tên | Cả 12 tên |
 |---|---|---|
 | Lượt AI của Bước 0 | 3, hoặc 6 nếu lượt nào cũng phải gọi lại | 36, hoặc 72 |
-| Câu tìm, mỗi máy tìm | 6 | 72 |
-| Trang web mở ra đọc | 8 | 96 |
+| Câu tìm, mỗi máy tìm | 7 | 84 |
+| Lần mở trang web, kể cả trang hỏng | 16 | 192 |
 
 **Kiểm tra xong:**
 
 - [ ] Đủ 24 dòng, không dòng nào có `loi`.
 - [ ] Lượt bật có `traWeb.trangThai` khác `BO_QUA_RIENG_TU`. Công cụ tự dừng nếu gặp: khi đó máy chưa mở `HS_KHACH_MO_CHUOI_AI`, báo lại, không tự mở.
+- [ ] Lượt bật có `TEN_QUA_CHUNG` hay `NHIEU_NGHIA` là đúng thiết kế (tên khách ghi chưa đủ để biết là món nào), không phải lỗi.
 - [ ] Không câu nào trong `cauTim` có tên người, số điện thoại, số đơn.
 - [ ] Trong lúc đo, dịch vụ của khách không tăng lượt lỗi hay quá giờ. Có thì dừng container đo.
 - [ ] Công tắc trên dịch vụ của khách vẫn là `off`. Đã xoá container đo.

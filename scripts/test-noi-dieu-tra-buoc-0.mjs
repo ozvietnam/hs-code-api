@@ -182,7 +182,7 @@ await ca('đọc trang: dấu ">" trong thuộc tính không làm tràn chữ c�
   const chinh = `<p>${'Van bi thân đồng. '.repeat(40)}</p>`; for (const the of ['main', 'article']) assert.equal(chuTuHtml(`<div>Ngoài lề</div><${the}>${chinh}</${the}><div>Tin khác</div>`), 'Van bi thân đồng. '.repeat(40).trim()); assert.equal(chuTuHtml('<div>Ngoài</div><main><p>Ngắn</p></main>'), 'Ngoài\n\nNgắn');
 });
 await ca('đọc trang: HTML cố ý hỏng không làm chậm quá mức', async () => {
-  for (const x of ['<div>', '<', '</', '<td>', '<!--', '<script></', '&#', '<li><p>x</p>', '<b>ab</b> ', '<td>ab</td>', '<a ="', "<a ='\" ", '<a =   ', '<a href=x>a</a><br>']) { const t0 = Date.now(); chuTuHtml(x.repeat(1048576 / x.length)); assert.ok(Date.now() - t0 < 2000, x); }
+  for (const x of ['<div>', '<', '</', '<td>', '<!--', '<script></', '&#', '<li><p>x</p>', '<b>ab</b> ', '<td>ab</td>', '<a ="', "<a ='\" ", '<a =   ', '<a href=x>a</a><br>']) { const c = process.cpuUsage(); chuTuHtml(x.repeat(1048576 / x.length)); assert.ok(process.cpuUsage(c).user < 2e6, x); } // giờ CPU: máy đang bận không làm đỏ oan
 });
 
 clearInterval(giuSong); console.log(`\nKết quả: ${dat} ca đạt, ${hong} hỏng`); process.exit(hong ? 1 : 0);
