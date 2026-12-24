@@ -3992,35 +3992,46 @@
       "chapters": [
         "39",
         "54",
+        "59",
         "63"
       ],
       "correctHs": [
-        "5407.20.00"
+        "5407.20.00",
+        "5911.90.90"
       ],
       "declaredHs": [
         "3921.90.90",
         "3926.90.99",
         "6306.12.00"
       ],
-      "essenceTestVi": "Vải DỆT THOI từ sợi dạng dải PE/PP rộng < 5 mm (54.07, kể cả đã tráng hai mặt) hay tấm plastic (39.21/39.26) hay tấm bạt đã hoàn thiện (63.06)?",
+      "essenceTestVi": "Vải DỆT THOI từ sợi dạng dải PE/PP rộng < 5 mm (54.07, kể cả đã tráng hai mặt) hay tấm plastic (39.21/39.26) hay tấm bạt đã hoàn thiện (63.06) hay ống địa kỹ thuật đã may kín 2 đầu (59.11)?",
       "rules": [
         {
           "ifVi": "vải dệt thoi từ dải PE rộng 1–3 mm, tráng PE hai mặt, dạng cuộn 20x30 m",
-          "hs": "5407.20.00"
+          "hs": "5407.20.00",
+          "nguon": [
+            "613/TB-TCHQ"
+          ]
         },
         {
           "ifVi": "vải địa kỹ thuật dệt từ dải < 5 mm, dạng cuộn",
-          "hs": "5407.20.00"
+          "hs": "5407.20.00",
+          "nguon": [
+            "3544/TB-TCHQ"
+          ]
         },
         {
-          "ifVi": "ống địa kỹ thuật may từ vải dệt dải + không dệt",
-          "hs": "5407.20.00"
+          "ifVi": "ống địa kỹ thuật dạng ống kín 2 đầu, may từ vải dệt thoi sợi dạng dải + lớp phớt",
+          "hs": "5911.90.90",
+          "nguon": [
+            "657/TB-TCHQ"
+          ]
         }
       ],
-      "whyMisdeclaredVi": "Tên 'tấm bạt nhựa' khiến DN khai Chương 39; hoặc khai bạt hoàn thiện 63.06 khi vẫn dạng cuộn. Mã khai suy luận từ tên hàng khai báo và chú giải.",
+      "whyMisdeclaredVi": "Tên 'tấm bạt nhựa' khiến DN khai Chương 39; hoặc khai bạt hoàn thiện 63.06 khi vẫn dạng cuộn. Mã khai suy luận từ tên hàng khai báo và chú giải. Ống địa kỹ thuật may sẵn: 1900/TB-TCHQ (2020) xếp 5407.20.00 đã bị 657/TB-TCHQ (28/02/2022) thay thế, xếp 5911.90.90.",
       "deliberateVi": null,
       "girRule": "GIR 1 + Chú giải 1(g) Phần XI",
-      "legalBasisVi": "Chú giải 1(g) Phần XI (dải plastic rộng ≤ 5 mm là vật liệu dệt); nhóm 54.04; nhóm 54.07 phân nhóm 5407.20 (vải dệt thoi từ dải)",
+      "legalBasisVi": "Chú giải 1(g) Phần XI (dải plastic rộng ≤ 5 mm là vật liệu dệt); nhóm 54.04; nhóm 54.07 phân nhóm 5407.20 (vải dệt thoi từ dải); nhóm 59.11 (mặt hàng dệt phục vụ mục đích kỹ thuật, Chú giải 7 Chương 59) cho ống địa kỹ thuật đã may",
       "sourceRefs": [
         {
           "type": "TB-TCHQ",
@@ -4038,7 +4049,15 @@
           "type": "TB-TCHQ",
           "reference": "1900/TB-TCHQ",
           "date": "2020-03-24",
-          "url": "https://luatvietnam.vn/xuat-nhap-khau/thong-bao-1900-tb-tchq-2020-phan-loai-ong-dia-ky-thuat-lam-bang-vai-293510-d6.html"
+          "url": "https://luatvietnam.vn/xuat-nhap-khau/thong-bao-1900-tb-tchq-2020-phan-loai-ong-dia-ky-thuat-lam-bang-vai-293510-d6.html",
+          "noteVi": "Ống địa kỹ thuật HG120/120NW → 5407.20.00 (đã bị 657/TB-TCHQ thay thế)"
+        },
+        {
+          "type": "TB-TCHQ",
+          "reference": "657/TB-TCHQ",
+          "date": "2022-02-28",
+          "url": "https://www.tracuuhs.com/tin-tuc/tchq-657-2022",
+          "noteVi": "Ống địa kỹ thuật HG120/120NW → 5911.90.90, thay thế 1900/TB-TCHQ"
         }
       ],
       "warningVi": "Khai 3921/3926 cho bạt PE dệt dạng cuộn → rủi ro ấn định 5407.20.00",
@@ -6544,17 +6563,20 @@
         "5603.91.00",
         "4823.20.90"
       ],
-      "essenceTestVi": "Màng xơ có xơ XENLULO trội (66,5%) là GIẤY lọc (48.23) hay sản phẩm KHÔNG DỆT (56.03)? — hai thông báo cho cùng mặt hàng trái nhau",
+      "essenceTestVi": "Màng xơ có xơ XENLULO trội (66,5%) là GIẤY lọc (48.23) hay sản phẩm KHÔNG DỆT (56.03)? — 6025/TB-TCHQ (56.03) đã bị 2499/TB-TCHQ (48.23) thay thế",
       "rules": [
         {
-          "ifVi": "giấy lọc WTF 19,5 g/m², 66,5% xơ xenlulo + 33,5% staple polyester (thông báo mới hơn 2020)",
-          "hs": "4823.90.99"
+          "ifVi": "giấy lọc WTF 19,5 g/m², 66,5% xơ xenlulo + 33,5% staple polyester (2499/TB-TCHQ)",
+          "hs": "4823.90.99",
+          "nguon": [
+            "2499/TB-TCHQ"
+          ]
         }
       ],
-      "whyMisdeclaredVi": "Cùng sản phẩm được TCHQ xếp 5603.91.00 (6025/TB-TCHQ 2018) rồi 4823.90.99 (2499/TB-TCHQ 2020); DN dùng thông báo cũ có rủi ro. Mã khai lấy từ chính thông báo cũ.",
+      "whyMisdeclaredVi": "Cùng sản phẩm được TCHQ xếp 5603.91.00 (6025/TB-TCHQ 2018) nhưng thông báo này đã bị 2499/TB-TCHQ (2020) thay thế, xếp 4823.90.99; DN dùng thông báo đã bị thay thế có rủi ro. Mã khai lấy từ chính thông báo đó.",
       "deliberateVi": null,
       "girRule": "GIR 1",
-      "legalBasisVi": "Ranh giới giấy (Chương 48) và vải không dệt (56.03) với màng xơ pha xenlulo/polyester; thông báo mới nhất áp 4823.90.99",
+      "legalBasisVi": "Ranh giới giấy (Chương 48) và vải không dệt (56.03) với màng xơ pha xenlulo/polyester; 2499/TB-TCHQ áp 4823.90.99",
       "sourceRefs": [
         {
           "type": "TB-TCHQ",
@@ -6569,7 +6591,7 @@
           "url": "https://luatvietnam.vn/xuat-nhap-khau/thong-bao-6025-tb-tchq-tong-cuc-hai-quan-298549-d6.html"
         }
       ],
-      "warningVi": "Giấy lọc túi trà: hai thông báo trái nhau; theo thông báo mới nhất (2020) là 4823.90.99 — nên xin xác định trước",
+      "warningVi": "Giấy lọc túi trà: 6025/TB-TCHQ (2018, 5603.91.00) đã bị 2499/TB-TCHQ (20/04/2020) thay thế, xếp 4823.90.99 — nên xin xác định trước",
       "relatedIds": [
         "DM-06"
       ],
@@ -16283,14 +16305,18 @@
         "8709.11.00",
         "8703.10.10"
       ],
-      "essenceTestVi": "Xe CHỞ HÀNG chỉ dùng động cơ điện, có thùng hàng, khối lượng toàn bộ ≤5 tấn (8704.60) hay xe vận chuyển loại tự hành thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay (8709) hay xe golf chở người (8703.10)?",
+      "essenceTestVi": "Xe CHỞ HÀNG chỉ dùng động cơ điện, có thùng hàng, khối lượng toàn bộ ≤5 tấn (8704.60) hay xe vận chuyển loại tự hành, không lắp kèm thiết bị nâng hạ hoặc cặp giữ, thuộc loại dùng trong nhà máy, kho hàng, bến cảng hoặc sân bay để vận chuyển hàng hóa trong phạm vi hẹp (8709) hay xe golf chở người (8703.10)?",
       "rules": [
         {
           "ifVi": "xe điện 4 bánh, thùng chở hàng phía sau, 2 chỗ ngồi, chở hàng trong sân golf/khu nghỉ dưỡng",
-          "hs": "8704.60.29"
+          "hs": "8704.60.29",
+          "nguon": [
+            "23956/TB-CHQ",
+            "22499/TB-CHQ"
+          ]
         }
       ],
-      "whyMisdeclaredVi": "Cùng model Carryall 500: 4967/TB-TCHQ (2024) xác định 8709.11.00 nhưng 23956/TB-CHQ (2025) và loạt 22499/25123/25124/TB-CHQ (2025) xác định 8704.60.29 – xu hướng mới nhất là 8704.60. declaredHs lấy từ thông báo cũ và từ tên thương mại 'golf cart'.",
+      "whyMisdeclaredVi": "Cùng model Carryall 500: 4967/TB-TCHQ (2024) xếp 8709.11.00 nhưng đã bị 23956/TB-CHQ (12/09/2025) thay thế, xếp 8704.60.29; loạt 22499/25123/25124/TB-CHQ (2025) cũng xếp 8704.60.29. declaredHs lấy từ thông báo đã bị thay thế và từ tên thương mại 'golf cart'.",
       "deliberateVi": "Khai 8709.11 (MFN 3%) thay vì 8704.60.29 (MFN 70%)",
       "girRule": "GIR 1",
       "legalBasisVi": "Mô tả nhóm 87.04 'Xe có động cơ dùng để chở hàng'; Chú giải HS nhóm 87.09 (xe dùng trong nhà máy, kho, cảng; tốc độ thấp, không dùng trên đường)",
@@ -16321,7 +16347,7 @@
           "reference": "4967/TB-TCHQ",
           "date": null,
           "year": 2024,
-          "noteVi": "CARRYALL 500 (Club Car) dùng trong kho sân golf → 8709.11.00 (kết luận cũ, trái với 2025)"
+          "noteVi": "CARRYALL 500 (Club Car) dùng trong kho sân golf → 8709.11.00 (đã bị 23956/TB-CHQ thay thế)"
         }
       ],
       "warningVi": "Khai 8709.11 cho xe điện chở hàng sân golf/resort → rủi ro ấn định 8704.60.29 với chênh lệch thuế rất lớn; cần văn bản xác định trước trước khi nhập",
@@ -16332,7 +16358,7 @@
         "Club Car Carryall 500",
         "LEROAD Shuttle 2"
       ],
-      "hsNoteVi": "Mâu thuẫn tiền lệ: 4967/TB-TCHQ (2024, 8709.11.00) vs 23956/TB-CHQ (2025, 8704.60.29) cho cùng model – ưu tiên văn bản mới hơn.",
+      "hsNoteVi": "4967/TB-TCHQ (2024, 8709.11.00) đã bị 23956/TB-CHQ (12/09/2025, 8704.60.29) thay thế, cho cùng model.",
       "verified": false
     },
     {
