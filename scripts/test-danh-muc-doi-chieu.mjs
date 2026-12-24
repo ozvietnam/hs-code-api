@@ -1,6 +1,7 @@
 import './test-isolate-data.mjs';
 // Luật (#3229): dòng chặn tính từ dữ liệu, khi chưa có tên hàng, là SÀN. Tên hàng chỉ thêm hoặc nâng dòng, không bỏ, không hạ, không đổi chữ.
-// Mức chỉ thấp hơn khi chính dòng bảng ghi vậy: chỉ áp khi xuất khẩu; bảng đối chiếu không đặt thêm giấy phép; bảng dược chỉ ghi vài chất ở dòng "Loại khác".
+// Mức chỉ thấp hơn khi chính dòng bảng ghi vậy: chỉ áp khi xuất khẩu; bảng dược chỉ ghi vài chất ở dòng "Loại khác". Bảng CITES theo loài là nghĩa vụ có điều kiện:
+// động vật sống (Chương 1) giữ chặn, hàng làm từ vật liệu ở chương khác để lưu ý; chương nào cũng nói rõ giấy phép hoặc cấm theo loài, kèm ví dụ.
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
 import { boKiem } from './lib-luat.mjs';
@@ -51,11 +52,19 @@ for (const [ma, ten] of [['29182200', 'Aspirin, giao kho Khu công nghiệp Long
 kiem('cát 25051000, cao lanh 25070000: 11/2026/TT-BXD ghi "Chỉ áp khi XUẤT KHẨU" nên không còn đòi giấy phép nhập', ['25051000', '25070000'].every((ma) => {
   const l = dong(ma, /11\/2026\/TT-BXD/); return l.level === 'INFO' && /Chỉ áp khi XUẤT KHẨU/.test(l.reasonVi) && chan(ma).length === 0;
 }));
-for (const ma of ['94016100', '42022100', '44012100', '02041000']) {
-  const l = dong(ma, /17\/2023\/TT-BNNPTNT\)/);
-  kiem(`${ma}: 17/2023/TT-BNNPTNT tự ghi "không đặt thêm giấy phép" nên là lưu ý, chưa kiểm loài`, l.level === 'NOTICE' && l.doiChieuTenHang === 'CHUA_KIEM' && /chưa đối chiếu loài/.test(l.text) && /Chưa kiểm loài/.test(l.reasonVi), JSON.stringify(l));
-  const nguoc = voiBang(ma, (x) => ({ ...x, dieuKien: String(x.dieuKien || '').replace(/không đặt thêm giấy phép/iu, 'phải có giấy phép') }));
-  kiem(`${ma}: ca ngược, bảng không ghi câu đó thì chặn`, nguoc.policyLines.some((x) => x.level === 'BLOCKING' && /17\/2023/.test(x.text)));
+const CITES = /^Phải có giấy phép CITES \(hoặc bị cấm\) nếu hàng là, hoặc làm từ, loài ghi trong bảng, ví dụ [^;]+; chưa kiểm loài — 17\/2023\/TT-BNNPTNT, 85\/2025\/TT-BNNMT$/;
+const DONG_VAT_SONG = ['01029090', '01039100', '01039200', '01041090', '01061100', '01061210', '01061220', '01061300', '01061400', '01061900', '01062000', '01063100', '01063200', '01063300'];
+for (const [muc, ds] of [['BLOCKING', DONG_VAT_SONG], ['NOTICE', ['94016100', '42022100', '44012100', '02041000', '41133000']]]) {
+  const hong = ds.filter((ma) => { const l = [dong(ma, CITES), dong(ma, /17\/2023\/TT-BNNPTNT\) — chỉ khi hàng là, hoặc làm từ, loài ghi trong bảng; chưa kiểm loài$/)]; return !l.every((x) => x.level === muc && x.doiChieuTenHang === 'CHUA_KIEM'); });
+  kiem(`${ds.length} mã CITES ở mức ${muc}: cả hai dòng nói giấy phép hoặc cấm theo loài, chưa kiểm loài`, hong.length === 0, hong.join());
+}
+kiem('động vật sống: có thủ tục CITES', DONG_VAT_SONG.every((ma) => (tra(ma).policyProcedures || []).some((p) => p.code === 'cites')));
+kiem('ví dụ loài lấy tên Việt trong bảng, tối đa ba, bỏ tên bị cắt', /ví dụ Các loài thuộc bộ Linh trưởng Primates, Khỉ rú pa-li, Khỉ rú trung mỹ;/.test(dong('01061100', CITES).text) && /ví dụ Các loài thuộc bộ Cá sấu, Các loài thuộc giống Salvator, Cá sấu trung quốc;/.test(dong('42022100', CITES).text), dong('42022100', CITES).text);
+kiem('01061100 "Khỉ đuôi dài sống Macaca fascicularis": chặn CITES', chan('01061100', 'Khỉ đuôi dài sống Macaca fascicularis').filter((l) => /17\/2023/.test(l.text)).length === 2);
+kiem('không câu nào đưa ra còn chữ "không đặt thêm giấy phép"', [...DONG_VAT_SONG, '94016100', '42022100'].every((ma) => !/không đặt thêm/iu.test(JSON.stringify([tra(ma), buildTaxLookup(ma, { origin: 'CN', gon: true })]))));
+{
+  const khac = (ma) => voiBang(ma, (x) => (x.soHieu === '17/2023/TT-BNNPTNT' ? { ...x, dieuKien: 'Giấy phép nhập khẩu' } : x)).policyLines;
+  kiem('42022100: ca ngược, bảng không ghi nghĩa vụ theo loài thì dòng cột chính sách chặn', khac('42022100').some((x) => x.level === 'BLOCKING' && /17\/2023/.test(x.text)) && !khac('42022100').some((x) => CITES.test(x.text)));
 }
 {
   const sat = dong('26011190', /09\/2024\/TT-BYT-DM11/, 'Quặng sắt limonite');
@@ -72,7 +81,7 @@ for (const ma of ['94016100', '42022100', '44012100', '02041000']) {
 for (const [ma, re] of [['29397900', /09\/2024\/TT-BYT-DM1\)/], ['33012990', /09\/2024\/TT-BYT-DM12\)/], ['71081290', /47\/2018\/TT-NHNN/], ['84714990', /10\/2022\/TT-BTTTT/]]) kiem(`${ma}: vẫn chặn`, dong(ma, re).level === 'BLOCKING', JSON.stringify(dong(ma, re)));
 
 // ── 3. Dòng chặn có điều kiện ghi ở bảng: giữ chặn, nói điều kiện, chưa kiểm ─────────────────────────────────────────────────────
-for (const [ma, re, dk] of [['28012000', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['38021010', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['84714990', /10\.2022\.TT\.BTTT/, MANG], ['84714990', /giấy phép nhập khẩu.*10\/2022/, MANG], ['25262010', /26\/2026\/TT-BYT/, 'dược liệu']]) {
+for (const [ma, re, dk] of [['28012000', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['38021010', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['84714990', /10\.2022\.TT\.BTTT/, MANG], ['84714990', /giấy phép nhập khẩu.*10\/2022/, MANG], ['25262010', /26\/2026\/TT-BYT/, 'dược liệu'], ['13022000', /15\/2024\/TT-BYT/, 'nhập khẩu làm thực phẩm, phụ gia thực phẩm, chất hỗ trợ chế biến thực phẩm']]) {
   for (const ten of ['', 'hàng dùng cho công nghiệp']) {
     const l = dong(ma, re, ten);
     kiem(`${ma} ${dk}${ten ? ', có tên' : ''}: chặn, "chỉ khi hàng thuộc diện", CHUA_KIEM`, l.level === 'BLOCKING' && l.text.includes(`chỉ khi hàng thuộc diện: ${dk}`) && l.dieuKienMoTa && l.doiChieuTenHang === 'CHUA_KIEM' && l.canDoiChieuTenHang === true, JSON.stringify(l));

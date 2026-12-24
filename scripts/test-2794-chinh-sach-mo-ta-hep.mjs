@@ -194,10 +194,10 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
       && /\(\+(?:1[7-9]|2\d) mô tả\/dòng khác trong bảng\)$/.test(l36Cb?.dieuKienMoTa || ''),
     l36Cb?.dieuKienMoTa);
 
-  const r010619 = buildTaxLookup('01061900', { origin: 'CN' });
-  const l17Kd = (r010619.policyLines || []).find((l) => l.soHieu === '17/2023/TT-BNNPTNT' && l.loaiTacDong === 'KHAC'); // bảng đối chiếu mã CITES; kiểm dịch là việc của 01/2024/TT-BNNPTNT
-  check('không cắt cụt dieuKienMoTa trên 01061900 (17/2023/TT-BNNPTNT): ghi rõ (+N mô tả/dòng khác trong bảng)',
-    l17Kd?.level === 'INFO' && /\(\+\d+ mô tả\/dòng khác trong bảng\)$/.test(l17Kd?.dieuKienMoTa || ''), l17Kd?.dieuKienMoTa);
+  const r847149 = buildTaxLookup('84714990', { origin: 'CN' }); // trước dùng 01061900 của 17/2023/TT-BNNPTNT; bảng mới của văn bản đó theo loài, câu CITES có ca riêng
+  const l10Bt = (r847149.policyLines || []).find((l) => l.soHieu === '10/2022/TT-BTTTT' && l.loaiTacDong === 'GIAY_PHEP');
+  check('không cắt cụt dieuKienMoTa trên 84714990 (10/2022/TT-BTTTT, 24 dòng): ghi rõ (+N mô tả/dòng khác trong bảng)',
+    l10Bt?.level === 'BLOCKING' && /\(\+\d+ mô tả\/dòng khác trong bảng\)$/.test(l10Bt?.dieuKienMoTa || ''), l10Bt?.dieuKienMoTa);
 
   const r283529 = buildTaxLookup('28352990', { origin: 'CN' });
   const l15Byt = (r283529.policyLines || []).find((l) => l.soHieu === '15/2024/TT-BYT' && l.loaiTacDong === 'KIEM_TRA_ATTP');
