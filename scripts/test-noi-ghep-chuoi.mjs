@@ -151,6 +151,28 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   kiem('khi để động cơ chạy: tên hàng cho động cơ ghi từng cặp câu hỏi và câu trả lời, không để câu trả lời cộc lốc', typeof r.tenHangChoDongCo === 'string' && r.tenHangChoDongCo.startsWith('Thép không hợp kim cán phẳng | Hỏi: ') && r.tenHangChoDongCo.includes('Trả lời: a b') && r.tenHangChoDongCo.length <= 1200);
   kiem('lượt đầu chưa có bổ sung: không đổi tên hàng của động cơ', (await goi('Động cơ và sách', ['8501', '4901'])).tenHangChoDongCo === undefined);
 }
+// ── Ô lối ra: ca thật 24/12/2026, khách hỏi túi nhựa ──
+{
+  const TUI = ['3923', '3919', '3907', '3920', '3924'];
+  const TEN = 'Túi màng nhựa đựng thực phẩm, in chữ';
+  const NHAN = 'Không phải loại nào ở trên';
+  const thay = [];
+  const hoi = (tenHang, traLoiGhepChuoi, thuTuDoc = TUI) => N.hoiTruocBangGhepChuoi({ attrs: { tenHang }, kenhGoi: 'cong-oz', body: { tenHang, ...(traLoiGhepChuoi ? { traLoiGhepChuoi } : {}) }, env: BAT, tuyChon: { lapCacTruongHop: async (c) => { thay.push(String(c)); return { thuTuDoc }; } } });
+  const q = (await hoi(TEN)).than.nextAction.questions[0];
+  kiem('túi nhựa: câu gửi khách có ô lối ra trong chữ câu hỏi và trong options', q.factKey === 'truc:DANG_NHUA_CH39' && q.options.at(-1) === NHAN && q.questionVi.endsWith(`/ ${NHAN})`), q.questionVi);
+  const sau = [await hoi(`${TEN} | Bổ sung: ${NHAN}`), await hoi(`${TEN} | Bổ sung: dạ ${NHAN.toLowerCase()} ạ`), await hoi(TEN, [{ factKey: q.factKey, giaTri: NHAN, chu: 'là cái túi' }])];
+  kiem('khách chọn ô lối ra (bằng nhãn, bằng câu nói, bằng khoá): đủ năm nhóm còn sống, không hỏi lại câu đó, tới lượt động cơ, được ghi là đã trả lời chứ không phải không rõ',
+    sau.every((r) => r.hoiNgay === false && r.khoi.nhomConLai.join() === TUI.join() && r.khoi.nhomDaLoai.length === 0 && r.khoi.lyDo === 'KHONG_CON_CAU_HOI' && r.tenHangChoDongCo.includes('Trả lời: ')), JSON.stringify(sau.map((r) => [r.hoiNgay, r.khoi.nhomConLai, r.khoi.lyDo])));
+  kiem('chữ của ô lối ra không lọt vào chữ mà phễu tìm nhóm đọc', thay.length >= 4 && thay.every((c) => c === TEN), JSON.stringify([...new Set(thay)]));
+  const khongRo = await hoi(`${TEN} | Bổ sung: không rõ`);
+  kiem('khách không rõ: bảng trả lời có điều kiện chỉ có các ô dẫn tới mã, không có dòng "không phải loại nào thì là mã …"', khongRo.khoi.dapAnDieuKien.length === 3 && khongRo.khoi.dapAnDieuKien.every((n) => n.neu[0].giaTri !== '__KHAC__'), JSON.stringify(khongRo.khoi.dapAnDieuKien).slice(0, 300));
+  const cauCan = { khoa: 'truc:CACH_CAN', nguon: 'SOI_TRUC', luaChon: [{ value: 'CAN_NONG', labelVi: 'Cán nóng' }, { value: 'CAN_NGUOI', labelVi: 'Cán nguội (ép nguội)' }, { value: '__KHAC__', labelVi: NHAN }] };
+  kiem('bộ đọc lời mở đầu không tự chọn ô lối ra thay khách; CA NGƯỢC: có ô lối ra vẫn đọc được "cán nóng"',
+    N.docDuKienMoDau(cauCan, 'thép tấm, không phải loại nào ở trên') === null && N.docDuKienMoDau(cauCan, 'thép tấm cán nóng')?.giaTri === 'CAN_NONG');
+  const baO = await hoi('Khay cắm dao', null, ['3902', '3915', '3920', '3926']);
+  kiem('câu dạng nhựa ba ô (147 ký tự) thêm ô lối ra vẫn được hỏi, không rơi vì quá trần 160', baO.hoiNgay === true && baO.than.nextAction.questions[0].options.length === 4 && baO.than.nextAction.questions[0].questionVi.length > N.DAI_CAU_KENH);
+}
+
 // ── Kênh khách không hỏi câu nhận diện (thử chatbot thật trưa 14/12/2026: 9 cuộc hỏi) ──
 {
   const ck = (noiDung, luaChon = [{ value: 'CO' }, { value: 'KHONG' }]) => N.laCauNhanDien({ noiDung, luaChon });
