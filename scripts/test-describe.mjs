@@ -1046,6 +1046,8 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     check('#2956 CA NGƯỢC: "NSX: 3M" không được chấm là kích thước', /; NSX: 3M;/.test(sau4.cau) && sau4.diem === cu4.diem && sau4.ma.includes('MISSING_DIMENSIONS'), JSON.stringify([cu4.diem, sau4.diem]));
     const [cu5, sau5] = await thieu({ customerDescription: 'van dùng điện 24VDC', dimensions: '80x50mm' });
     check('#2956 chấm trên câu đã chèn vẫn đọc mô tả của khách như trước', !cu5.ma.includes('RECOMMENDED_VOLTAGE') && !sau5.ma.includes('RECOMMENDED_VOLTAGE') && sau5.diem > cu5.diem, JSON.stringify([cu5.ma, sau5.ma]));
+    const [cu6, sau6] = await thieu({ hsCode: '85044090', productName: 'Bộ sạc', attributes: { dienApRa: '5V 2A' } });
+    check('#2956 số đo thật vẫn được chấm dù bộ đọc không nhận ra tên trường của nó', sau6.cau.includes('5V 2A') && cu6.ma.includes('MISSING_SPEC') && !sau6.ma.includes('MISSING_SPEC'), JSON.stringify([sau6.cau, cu6.ma, sau6.ma]));
     const daGhi = await thu({ attributes: { khoiLuong: '250g', baoHanh: '12 tháng' } }, { ...aiHop, thongSoKyThuat: ['khối lượng 250g', 'bảo hành 12 tháng'] });
     check('#2956 CA NGƯỢC: khoá lạ mà câu đã có giá trị thì không báo', daGhi.them === '' && !daGhi.bao.length, JSON.stringify(daGhi.bao));
     const [cu3, sau3] = await thieu({ productName: 'Van điện từ khí nén dùng cho dây chuyền đóng gói thực phẩm tự động của nhà máy, thân nhôm đúc sơn tĩnh điện, cuộn dây bọc nhựa chịu nhiệt, có đèn báo và nút nhấn tay', dimensions: '120x60x40mm' });
