@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Nguồn gắn vào nút cây HS (#236): mỗi nút biết chú giải / SEN / TB-TCHQ / WCO / sổ tay nào nói về nó, kèm nhãn nguồn;
- * chỉ mục anh em cũ (loai-khac-index) được so với cây. Chỉ đọc data/, không ghi.
+ * Chỉ đọc data/, không ghi.
  */
 import { createRequire } from 'module';
 
@@ -23,7 +23,6 @@ check('lá 85042119: có chú giải chương + chú giải nhóm (NGUYEN_VAN)',
 check('lá 85042119: SEN đếm được, nhãn NGUYEN_VAN', s.nguon.sen?.co >= 1 && s.nguon.sen.nhan === 'NGUYEN_VAN', JSON.stringify(s.nguon.sen));
 check('lá 85042119: sổ tay nhóm 8504 có, dong8 có mã này (DA_KIEM)', s.nguon.soTay?.co === true && s.nguon.soTay.dong8 === true && s.nguon.soTay.nhan === 'DA_KIEM', JSON.stringify(s.nguon.soTay));
 check('lá 85042119: tax-enriched gắn nhãn AI_CHUA_KIEM, không còn trả explanatory-notes (#3228)', !('explanatoryNotes' in s.nguon) && !('legalNotesEnriched' in s.nguon) && s.nguon.chinhSach?.nhan === 'AI_CHUA_KIEM');
-check('lá 85042119: chỉ mục anh em cũ lệch cây (bằng chứng lỗi cũ)', s.nguon.loaiKhacIndex?.anhEmLechCay === true, JSON.stringify(s.nguon.loaiKhacIndex));
 
 const s6 = S.sourcesOf('100111');
 check('phân nhóm 100111: chú giải phân nhóm (khối "Chú giải phân nhóm" nhắc 1001.11)', s6 && s6.nguon.chuGiaiPhanNhom?.co === true && s6.nguon.chuGiaiPhanNhom.nhan === 'NGUYEN_VAN', JSON.stringify(s6?.nguon));
@@ -43,7 +42,6 @@ const cov = S.coverage();
 check('coverage: đủ 4 cấp', ['chuong', 'nhom', 'phanNhom', 'la'].every((k) => cov[k]?.nut > 0), JSON.stringify(Object.keys(cov)));
 check('coverage: chú giải nhóm phủ ≥ 95 % nhóm', cov.nhom.chuGiaiNhom / cov.nhom.nut >= 0.95, `${cov.nhom.chuGiaiNhom}/${cov.nhom.nut}`);
 check('coverage: tên tiếng Việt nhóm ≥ 95 %', cov.nhom.coTenVi / cov.nhom.nut >= 0.95, `${cov.nhom.coTenVi}/${cov.nhom.nut}`);
-check('coverage: chỉ mục anh em cũ lệch cây > 50 % (lý do thay bằng cây)', cov.la.loaiKhacIndexLech / cov.la.loaiKhacIndex > 0.5, `${cov.la.loaiKhacIndexLech}/${cov.la.loaiKhacIndex}`);
 console.log('coverage:', JSON.stringify(cov));
 
 console.log(`\n${pass} passed, ${fail} failed`);

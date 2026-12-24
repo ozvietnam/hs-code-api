@@ -9,7 +9,7 @@
 
 1. **Không đọc** `data/bench/*`, `data/oz-export/*`, `data/bench/ho-so-lat-1.tu-vung.json` (bộ đề chấm điểm + tờ khai khách).
    Không mở, không grep, không đưa vào ngữ cảnh.
-2. **Không trích nguồn `AI_CHUA_KIEM`** (`explanatory-notes`, `legal-notes-enriched`, `loai-khac-index`, `hs-context`,
+2. **Không trích nguồn `AI_CHUA_KIEM`** (`explanatory-notes`, `hs-context`,
    `tax-enriched`…). Chỉ trích nguồn mà `--goi` in ra cho đúng mục đó.
 3. **Mọi câu trích (`trich`) chép NGUYÊN VĂN** từ nguồn của CHÍNH mục đó (dòng 8 số ⇒ `tax.<chính nó>`; tiêu đề ⇒
    `tieuDe.<chính nó>`). Giữ cả lỗi chính tả gốc. Được lược bằng "…"; ≤ 300 ký tự.

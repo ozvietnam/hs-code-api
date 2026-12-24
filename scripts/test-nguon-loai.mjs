@@ -10,7 +10,7 @@ let passed = 0; let failed = 0;
 const assert = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ` ${JSON.stringify(extra).slice(0, 300)}`}`); if (ok) passed += 1; else failed += 1; };
 
 assert('5 nhãn mục + nhãn gộp DA_KIEM có mô tả', ['NGUYEN_VAN', 'MAY_SUY', 'AI_DA_KIEM', 'NGUOI_DUYET', 'AI_CHUA_KIEM', 'DA_KIEM'].every((k) => typeof N.NHAN[k] === 'string'));
-assert('explanatory-notes + loai-khac-index + hs-context + tax-enriched → AI_CHUA_KIEM', ['explanatory-notes.json', 'loai-khac-index.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
+assert('explanatory-notes + hs-context + tax-enriched → AI_CHUA_KIEM', ['explanatory-notes.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
 assert('nguyên văn: tax, chú giải, SEN, TB-TCHQ, WCO; đã kiểm: so-tay/*, conflicts, decision-tables; tệp lạ → null (không đoán)',
   ['tax.json', 'chu-giai-heading.json', 'sen-2022.json', 'precedents.json', 'wco-op/opinions.json'].every((f) => N.nhanCuaTep(f) === 'NGUYEN_VAN')
   && N.nhanCuaTep('data/so-tay/8504.json') === 'DA_KIEM' && N.nhanCuaTep('conflicts.json') === 'DA_KIEM' && N.nhanCuaTep('decision-tables/8504.json') === 'DA_KIEM' && N.nhanCuaTep('gi-do.json') === null);
@@ -49,7 +49,7 @@ assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU
 }
 
 const S = require('../lib/hs-tree-sources.js').sourcesOf('85044090');
-assert('hs-tree-sources dùng chung bảng nhãn: loaiKhacIndex AI_CHUA_KIEM, soTay DA_KIEM', (!S.nguon.loaiKhacIndex || S.nguon.loaiKhacIndex.nhan === 'AI_CHUA_KIEM') && S.nguon.soTay?.nhan === 'DA_KIEM', S.nguon);
+assert('hs-tree-sources dùng chung bảng nhãn: soTay DA_KIEM', S.nguon.soTay?.nhan === 'DA_KIEM', S.nguon);
 // Dữ liệu thật đã nâng cấp: mọi mục sổ tay có nhãn, không mục nào AI_CHUA_KIEM
 const fs = require('node:fs');
 let thieu = 0; let cam = 0; let coCay = 0; let n = 0;
