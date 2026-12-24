@@ -13,7 +13,7 @@ process.env.HS_PUBLIC_LLM = 'true';
 process.env.MIC_OFF = '1';
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.CLASSIFY_BUDGET_MS = '285000';
-for (const k of ['ZAI_WEB_FACTS', 'HS_EMBED_POOL', 'HS_CLASSIFY_FAST_FIRST', 'HS_INTERNAL_CALLERS', 'HS_HO_SO']) delete process.env[k];
+for (const k of ['ZAI_WEB_FACTS', 'HS_CLASSIFY_FAST_FIRST', 'HS_INTERNAL_CALLERS', 'HS_HO_SO']) delete process.env[k];
 
 require('../lib/llm-tier').callLLMJson = async () => {
   throw Object.assign(new Error('MiniMax-M2.7-highspeed 529 overloaded; gemini-2.5-flash 429'), { code: 'LLM_TIMEOUT' });
@@ -49,7 +49,7 @@ function goi(cong, { khoa = null, query = {}, body } = {}) {
   });
 }
 
-const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc', 'embedPool',
+const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc',
   'provider', 'providers', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor']);
 const RE_MOC_GIO = /^(?:ms|ms[A-Z]\w*|\w+Ms)$/;
 const RE_DUONG_DAN = /\b(?:lib|scripts|data|api|legacy)\/[\w./-]+\.(?:m?js|jsonl?|py|md)\b/;
@@ -101,7 +101,7 @@ function khoiLap(x) {
 const goc = {
   results: [{ hs: '42022100', reason: 'Túi xách nhãn Hermes, mặt ngoài bằng da' }], ms: 9, phases: { r1Ms: 1 },
   engine: { provider: 'gemini', tier: 'standard', phases: {}, toiUu: { r1MaxTokens: 6000 }, error: 'minimax 529' },
-  dossier: { decision: 'CHOT', decisionLlmGoc: 'HOI', embedPool: { model: 'x' } },
+  dossier: { decision: 'CHOT', decisionLlmGoc: 'HOI' },
   llmError: { code: 'LLM_TIMEOUT', message: 'gemini 429' }, usage: [{ provider: 'gemini', ms: 5 }], ngay: new Date(0),
 };
 const nguyen = JSON.stringify(goc);
@@ -150,7 +150,7 @@ check('usage và ngày giữ nguyên', loc.usage === goc.usage && JSON.stringify
   const ra = boNoiBo({ status: 'REVIEW', results: [{ hs: '85369099' }], dossier: { alternatives, hypotheses, verify: {}, unknowns: [], conditions: [] } });
   check('dossier giữ nguyên alternatives, hypotheses cho ERP; bỏ verify, unknowns, conditions', JSON.stringify(ra.dossier) === JSON.stringify({ alternatives, hypotheses }), ra.dossier);
 }
-check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(loc)) === '["results","engine","dossier","llmError","usage","ngay"]'
+check('bỏ phases, ms, decisionLlmGoc', JSON.stringify(Object.keys(loc)) === '["results","engine","dossier","llmError","usage","ngay"]'
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
 for (const [vao, ra] of [
   ['data/tax.json#64041190', 'Biểu thuế xuất nhập khẩu, mục 64041190'],
