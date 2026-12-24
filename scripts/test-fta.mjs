@@ -124,6 +124,24 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   check('CPTPP 40112011 hàng Mê-hi-cô ngày 01/01/2027: mức 6.8 của cột năm 2026 mang cờ cần xem lại', sangNam.rate === 6.8 && sangNam.needsReview === true && /chỉ áp đến hết 31\/12\/2026/.test(sangNam.noteVi), JSON.stringify(sangNam));
 }
 
+// 13b. Trứng, đường, thuốc lá, muối: mức hiệp định chỉ áp trong lượng hạn ngạch (khoản 4 Điều 5 của 115/2022/NĐ-CP và khoản tương ứng của từng nghị định)
+{
+  const now = '2026-12-24';
+  const CAU = /chỉ áp trong lượng hạn ngạch thuế quan/;
+  const ds = (ma, nuoc) => ftaChoXuatXu(ma, nuoc, { now }).ftaList;
+  const co = (f, khoan) => f?.eligible === true && f.needsReview === true && CAU.test(f.noteVi) && f.noteVi.includes(khoan);
+  const cp = (ma) => ds(ma, 'AU').find((f) => f.fta === 'cptpp');
+  const gon = [buildTaxLookup('17011300', { origin: 'AU', now, gon: true }).fta.totNhat, ...buildTaxLookup('170199', { origin: 'AU', now, gon: true }).relatedHsCodes.map((r) => r.fta.totNhat)];
+  check('hạn ngạch: 17011300 (4.5) và 04072100 (0) hàng Úc có cờ và câu dẫn khoản 4 Điều 5, kể cả bản gọn mã 8 số và mã 6 số; mã thường 40112011 không có',
+    cp('17011300').rate === 4.5 && cp('04072100').rate === 0 && ['17011300', '04072100'].every((ma) => co(cp(ma), 'hạn ngạch thuế quan CPTPP; ngoài hạn ngạch áp mức ngoài hạn ngạch của biểu (khoản 4 Điều 5, 115/2022/NĐ-CP)'))
+      && gon.length > 2 && gon.every((t) => t.fta === 'cptpp' && t.needsReview === true && CAU.test(t.noteVi)) && !cp('40112011').needsReview && !CAU.test(cp('40112011').noteVi), JSON.stringify([cp('17011300'), gon, cp('40112011')]));
+  // Mọi mã 8 số của biểu: có câu khi và chỉ khi ô MFN ghi mức ngoài hạn ngạch. Riêng ATIGA không có khoản hạn ngạch (126/2022/NĐ-CP) nên không mang câu.
+  const mfn = new Map(raw.map((l) => JSON.parse(l)).filter((j) => String(j.ma).length === 8).map((j) => [j.ma, j.thue?.mfn || '']));
+  const sai = [...mfn].flatMap(([ma, m]) => ['AU', 'SG'].flatMap((n) => ds(ma, n).filter((f) => f.eligible && CAU.test(f.noteVi) !== (/NHN/.test(m) && f.fta !== 'atiga')).map((f) => `${ma} ${n} ${f.fta}`)));
+  const soMa = [...mfn].filter(([, m]) => /NHN/.test(m)).map(([ma]) => ma.slice(0, 4));
+  check(`hạn ngạch: quét ${mfn.size} mã, câu chỉ có ở ${soMa.length} mã của bốn nhóm 04.07, 17.01, 24.01, 25.01`, sai.length === 0 && [...new Set(soMa)].sort().join() === '0407,1701,2401,2501', sai.slice(0, 5).join('; '));
+}
+
 // 14. Đã có cột kế tiếp: từ ngày áp của cột thì đọc mức mới, thôi gắn cờ; mã chưa chắc hoặc hiệp định không có cột thì vẫn nhắc như mục 12
 {
   const nam = { tu: '2027-01-01', den: '2027-12-31', maLech: [] };
