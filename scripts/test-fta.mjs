@@ -3,7 +3,7 @@
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { ftaChoXuatXu, FTA_DEFS } = require('../lib/fta.js');
+const { ftaChoXuatXu, FTA_DEFS, mucFta } = require('../lib/fta.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
 
 let pass = 0, fail = 0;
@@ -74,7 +74,8 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   const saiNhom = Object.entries({ BN: 'A', KH: 'A', ID: 'A', LA: 'A', MM: 'A', MY: 'A', PH: 'A', SG: 'A', TH: 'A', AU: 'B', CN: 'C', JP: 'D', KR: 'E', NZ: 'F' }).filter(([n, x]) => nhom(n) !== `rcep${x} RCEP ${x === 'D' ? 8.2 : 7.5}`);
   check('RCEP: 14 nước, mỗi nước đọc đúng cột phụ lục của mình', saiNhom.length === 0, JSON.stringify(saiNhom.map(([n]) => [n, nhom(n)])));
   const tot = (ma, nuoc) => { const t = ftaChoXuatXu(ma, nuoc, { now: '2026-12-24' }).totNhat; return t && `${t.fta} ${t.rate}`; };
-  check('02071410 hàng Úc: RCEP 13.3 thấp hơn AANZFTA 20; 40112011 hàng Nhật: cột Nhật Bản không có ưu đãi, thôi lấy mức 25 của cột Úc', tot('02071410', 'AU') === 'rcepB 13.3' && tot('40112011', 'JP') === null, JSON.stringify([tot('02071410', 'AU'), tot('40112011', 'JP')]));
+  const mucNgay = (ma, nuoc, k) => ftaChoXuatXu(ma, nuoc, { now: '2026-12-24' }).ftaList.find((f) => f.fta === k);
+  check('02071410 hàng Úc: RCEP 13.3 đọc từ cột Úc; 40112011 hàng Nhật: cột Nhật Bản không có ưu đãi, thôi lấy mức 25 của cột Úc', mucNgay('02071410', 'AU', 'rcepB').rate === 13.3 && mucNgay('40112011', 'JP', 'rcepD').eligible === false && tot('40112011', 'JP') !== 'rcepB 25', JSON.stringify([mucNgay('02071410', 'AU', 'rcepB'), mucNgay('40112011', 'JP', 'rcepD')]));
   check('VN-EAEU: hàng Nga có mức như hàng Ca-dắc-xtan', tot('01012100', 'RU') === 'vn_eaeu 0' && tot('01012100', 'KZ') === 'vn_eaeu 0', tot('01012100', 'RU'));
 }
 
@@ -99,6 +100,25 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   check('cùng mức thấp nhất thì mức tốt nhất lấy hiệp định có cột còn áp (72193300 Hàn Quốc: AKFTA, không phải VKFTA)', cungMuc.totNhat.fta === 'akfta' && !cungMuc.totNhat.needsReview, JSON.stringify(cungMuc.totNhat));
   const [day, gon, sau] = [{}, { gon: true }].map((o) => buildTaxLookup('72193300', { origin: 'DE', now: '2027-01-01', ...o })).concat(buildTaxLookup('721933', { origin: 'DE', now: '2027-01-01', gon: true }));
   check('API: bản đầy đủ, bản gọn, mã 6 số đều mang cờ cần xem lại của mức EVFTA năm 2026', /31\/12\/2026/.test(day.fta?.totNhat?.noteVi || '') && gon.fta?.totNhat?.needsReview === true && /31\/12\/2026/.test(gon.fta?.totNhat?.noteVi || '') && (sau.hsCode === '72193300' ? sau.fta?.totNhat?.needsReview : sau.relatedHsCodes?.[0]?.fta?.totNhat?.needsReview) === true, JSON.stringify([gon.fta?.totNhat, sau.relatedHsCodes?.[0]?.fta]));
+}
+
+// 13. Ô CPTPP "4,5; M: 6,8": sau "M:" là mức của Mê-hi-cô (cột (V) năm 2026, khoản 5 Điều 5 của 115/2022/NĐ-CP), đứng trước là mức của các nước khác (cột (VI), khoản 6, 6a - 6d)
+{
+  const NAY = '2026-12-24';
+  const cp = (ma, nuoc, now = NAY) => ftaChoXuatXu(ma, nuoc, { now }).ftaList.find((f) => f.fta === 'cptpp');
+  const tot = (ma, nuoc) => { const t = ftaChoXuatXu(ma, nuoc, { now: NAY }).totNhat; return t && `${t.fta} ${t.rate}`; };
+  const khac = FTA_DEFS.cptpp.thanhVien.filter((n) => n !== 'MX' && n !== 'VN');
+  const sai = [['40112011', 4.5, 6.8], ['72122010', 0.9, 1.3]].flatMap(([ma, chung, mex]) => [...khac.map((n) => [n, chung]), ['MX', mex]].filter(([n, m]) => cp(ma, n).rate !== m || cp(ma, n).needsReview).map(([n]) => `${ma} ${n} ${cp(ma, n).rate}`));
+  check('CPTPP 40112011, 72122010: Mê-hi-cô nhận mức sau "M:" (6.8; 1.3), không nhận mức của nước khác; 10 nước kia nhận mức đứng trước (4.5; 0.9)', khac.length === 10 && sai.length === 0, sai.join('; '));
+  check('72122010 hàng Úc: mức tốt nhất là CPTPP 0.9, không còn RCEP 4.7; hàng Mỹ vẫn không có; hàng Anh (13/2025/NĐ-CP) lấy CPTPP khi thấp hơn, bằng mức thì giữ UKVFTA',
+    tot('72122010', 'AU') === 'cptpp 0.9' && tot('72122010', 'US') === null && tot('40112011', 'GB') === 'cptpp 4.5' && tot('01012100', 'GB') === 'ukvfta 0', JSON.stringify([tot('72122010', 'AU'), tot('72122010', 'US'), tot('40112011', 'GB'), tot('01012100', 'GB')]));
+  // Ca ngược: ký hiệu khác "M", thêm vế thứ ba, vế không phải số, hoặc cùng dạng ở cột hiệp định khác thì chưa rõ nghĩa, vẫn phải tra. Nhiều dòng 10 số thì không tự chọn.
+  const o = (k, chu, nuoc) => mucFta(k, FTA_DEFS[k], chu, null, nuoc);
+  const la = [['cptpp', '4,5; X: 6,8', 'AU'], ['cptpp', '4,5; M: 6,8; N: 7', 'AU'], ['cptpp', '4,5; M: 6,8; N: 7', 'MX'], ['cptpp', '4,5; M: Q', 'MX'], ['cptpp', 'M: 6,8', 'MX'], ['rcepB', '4,5; M: 6,8', 'AU'], ['cptpp', '1,2/0; M: 1,9/0', 'MX'], ['cptpp', '1,2/0; M: 1,9/0', 'AU']];
+  const lot = la.filter((x) => { const m = o(...x); return !(m.needsReview === true && m.eligible === null && m.rate === null); });
+  check('CPTPP: dạng lạ khác và ô nhiều mức vẫn cần tra, không ra số', lot.length === 0, JSON.stringify(lot));
+  const sangNam = cp('40112011', 'MX', '2027-01-01');
+  check('CPTPP 40112011 hàng Mê-hi-cô ngày 01/01/2027: mức 6.8 của cột năm 2026 mang cờ cần xem lại', sangNam.rate === 6.8 && sangNam.needsReview === true && /chỉ áp đến hết 31\/12\/2026/.test(sangNam.noteVi), JSON.stringify(sangNam));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
