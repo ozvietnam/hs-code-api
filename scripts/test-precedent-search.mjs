@@ -59,7 +59,7 @@ assert('khớp yếu (< 0,5) không cộng điểm', weak.precedentDrove === fal
 
 // ── Kiểm định bất biến tối ưu 0-ULP Float64 & tốc độ ấm (#1830) ──
 const psMod = require('../lib/precedent-search.js');
-assert('xuất đúng 14 khóa module.exports', Object.keys(psMod).length === 14, JSON.stringify(Object.keys(psMod)));
+assert('xuất đúng 15 khóa module.exports (#3233 thêm tienLeTheoNguoiGoi)', Object.keys(psMod).length === 15 && typeof psMod.tienLeTheoNguoiGoi === 'function', JSON.stringify(Object.keys(psMod)));
 
 function khopTungBit(a, b) {
   if (a.length !== b.length) return false;

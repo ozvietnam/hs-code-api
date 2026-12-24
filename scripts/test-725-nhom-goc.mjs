@@ -99,11 +99,12 @@ const DONG_DAU_NOI = { stt: 1, maHs: '85369012', moTa: 'Đầu cốt bấm dây 
   const kq = await soat([{ stt: 1, maHs: '85249100', moTa: cau, xuatXu: 'CN', donViTinh: 'chiếc' }]);
   const j = await describe({ hsCode: '85249100', productName: cau, origin: 'CN', donViTinh: 'chiếc' });
   const diemK1 = kiemCua(kq, 1, 'K1')[0]?.diem;
-  check('#22 một dòng một điểm: điểm K1 (soat_to_khai) = điểm describe (dự phòng)', typeof diemK1 === 'number' && diemK1 === j.compliance.score, { diemK1, describe: j.compliance.score });
+  // #3233: câu khai từ 75 điểm trở lên thì mục ĐẠT không kèm điểm; ca bằng điểm nằm ở dòng thiếu nhiều trường ngay dưới.
+  check('#22 dòng đạt ngưỡng: K1 không kèm điểm, describe cũng chấm từ 75', diemK1 === undefined && j.compliance.score >= 75, { diemK1, describe: j.compliance.score });
   const cau2 = 'Đầu cốt bấm dây không nhãn, kích thước 6x3mm';
   const kq2 = await soat([{ stt: 1, maHs: '85369012', moTa: cau2, xuatXu: 'CN', donViTinh: 'cái' }]);
   const j2 = await describe({ hsCode: '85369012', productName: cau2, origin: 'CN', donViTinh: 'cái' });
-  check('#22 một dòng một điểm (dòng thiếu nhiều trường): K1 = describe', kiemCua(kq2, 1, 'K1')[0]?.diem === j2.compliance.score, { k1: kiemCua(kq2, 1, 'K1')[0]?.diem, describe: j2.compliance.score });
+  check('#22 một dòng một điểm (dòng thiếu nhiều trường): K1 = describe', typeof j2.compliance.score === 'number' && kiemCua(kq2, 1, 'K1')[0]?.diem === j2.compliance.score, { k1: kiemCua(kq2, 1, 'K1')[0]?.diem, describe: j2.compliance.score });
 }
 // Lỗi 9 (= mục 8 thân issue): K1 gắn nhãn "không thấy lỗi" cho dòng chỉ 52/100.
 {
