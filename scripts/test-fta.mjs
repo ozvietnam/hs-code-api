@@ -1,8 +1,13 @@
 // lib/fta.js + lib/tax-lookup.js — thuế ưu đãi FTA theo xuất xứ (#251).
 // Ca hồi quy theo yêu cầu issue: (-CN), RCEP < ACFTA, không ưu đãi, nước ngoài FTA, needsReview.
-import './test-isolate-data.mjs';
+import { TEST_DATA_DIR } from './test-isolate-data.mjs';
 import { createRequire } from 'module';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
 const require = createRequire(import.meta.url);
+// Cột mức kế tiếp (fta-2027.jsonl.gz) đọc từ thư mục tạm trước data/. Các mục 1 - 13 kiểm lúc CHƯA có cột nào, mục 14 dùng tệp mẫu.
+const ghiCotSau = (...dong) => { const d = `${TEST_DATA_DIR}/bieu-thue/2026.04.05`; fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(`${d}/fta-2027.jsonl.gz`, zlib.gzipSync(dong.map((x) => JSON.stringify(x)).join('\n'))); };
+ghiCotSau({ hiepDinh: {} });
 const { ftaChoXuatXu, FTA_DEFS, mucFta } = require('../lib/fta.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
 
@@ -33,8 +38,6 @@ check('(-CN): eligible=false khi CN bị loại trừ hoặc có note cảnh bá
 
 // 6. "*" (không ưu đãi) → eligible=false
 // tìm 1 mã có acfta='*' — 355 dòng có
-const fs = await import('node:fs');
-const zlib = await import('node:zlib');
 const raw = zlib.gunzipSync(fs.readFileSync(require('../lib/data-paths').dataReadPath('bieu-thue/2026.04.05/bieu-chinh.jsonl.gz'))).toString().trim().split('\n');
 const sao = raw.map(l => JSON.parse(l)).find(j => j.thue?.acfta === '*' && String(j.ma).length === 8);
 if (sao) {
@@ -119,6 +122,40 @@ check('ghiChu ROO có trong mọi kết quả', cn.ghiChu.includes('quy tắc xu
   check('CPTPP: dạng lạ khác và ô nhiều mức vẫn cần tra, không ra số', lot.length === 0, JSON.stringify(lot));
   const sangNam = cp('40112011', 'MX', '2027-01-01');
   check('CPTPP 40112011 hàng Mê-hi-cô ngày 01/01/2027: mức 6.8 của cột năm 2026 mang cờ cần xem lại', sangNam.rate === 6.8 && sangNam.needsReview === true && /chỉ áp đến hết 31\/12\/2026/.test(sangNam.noteVi), JSON.stringify(sangNam));
+}
+
+// 14. Đã có cột kế tiếp: từ ngày áp của cột thì đọc mức mới, thôi gắn cờ; mã chưa chắc hoặc hiệp định không có cột thì vẫn nhắc như mục 12
+{
+  const nam = { tu: '2027-01-01', den: '2027-12-31', maLech: [] };
+  // Mức 2027 của 39269099, 40112011 là mức thật trong biểu; mức AJCEP là số giả vì biểu không có mã nào đổi mức AJCEP từ 01/4/2027.
+  ghiCotSau({ hiepDinh: { 'rcep@C': nam, cptpp: nam, evfta: { ...nam, maLech: ['40112011'] }, ajcep: { tu: '2027-04-01', den: '2028-03-31', maLech: [] } } },
+    { ma: '39269099', thue: { 'rcep@C': '4,8', ajcep: '0,7' } }, { ma: '40112011', thue: { cptpp: '2,2; M: 4,5' } });
+  for (const t of ['../lib/fta.js', '../lib/tax-lookup.js']) delete require.cache[require.resolve(t)];
+  const { ftaChoXuatXu: f } = require('../lib/fta.js');
+  const { buildTaxLookup: b } = require('../lib/tax-lookup.js');
+  const m = (ma, nuoc, now, k) => { const x = f(ma, nuoc, { now }).ftaList.find((y) => y.fta === k); return `${x.rate}${x.needsReview ? ` cờ ${/hết ([0-9/]+)/.exec(x.noteVi)?.[1]}` : ''}`; };
+  const [cuoiNam, namMoi] = ['2026-12-31T16:59:59Z', '2026-12-31T17:00:00Z'];
+  const doi = [['39269099', 'CN', 'rcepC'], ['40112011', 'JP', 'cptpp'], ['40112011', 'MX', 'cptpp']].map(([ma, n, k]) => `${m(ma, n, cuoiNam, k)} → ${m(ma, n, namMoi, k)}`).join('; ');
+  check('hết 31/12/2026 sang 01/01/2027 giờ Việt Nam: RCEP Trung Quốc 39269099 từ 6 xuống 4.8; CPTPP 40112011 hàng Nhật 4.5 xuống 2.2, hàng Mê-hi-cô 6.8 xuống 4.5; không gắn cờ', doi === '6 → 4.8; 4.5 → 2.2; 6.8 → 4.5', doi);
+  const aj = ['2027-03-31T16:59:59Z', '2027-03-31T17:00:00Z', '2028-03-31', '2028-04-01'].map((n) => m('39269099', 'JP', n, 'ajcep')).join('; ');
+  check('AJCEP đổi cột đúng 01/4/2027, hết 31/3/2028 thì lại nhắc; RCEP qua 31/12/2027 thì nhắc tra văn bản mới', aj === '0; 0.7; 0.7; 0.7 cờ 31/03/2028' && m('39269099', 'CN', '2028-01-01', 'rcepC') === '4.8 cờ 31/12/2027' && /tra văn bản mới/.test(f('39269099', 'CN', { now: '2028-01-01' }).ftaList.find((x) => x.fta === 'rcepC').noteVi), aj);
+  const chuaChac = [m('40112011', 'DE', namMoi, 'evfta'), m('39269099', 'JP', namMoi, 'rcepD')].join('; ');
+  check('mã chưa chắc (EVFTA 40112011) và hiệp định không có cột trong tệp (RCEP Nhật Bản) giữ mức cũ, vẫn gắn cờ 31/12/2026', /^9 cờ 31\/12\/2026; [\d.]+ cờ 31\/12\/2026$/.test(chuaChac), chuaChac);
+  const api = b('40112011', { origin: 'JP', now: '2027-01-01' }).fta?.totNhat;
+  check('API ngày 01/01/2027: 40112011 hàng Nhật mức tốt nhất CPTPP 2.2, không mang cờ', api?.fta === 'cptpp' && api.rate === 2.2 && !api.needsReview, JSON.stringify(api));
+}
+
+// 15. Tệp cột kế tiếp thật (scripts/bieu-thue/muc-2027.mjs): cùng nguồn với biểu chính, chỉ giữ ô khác, mã chưa chắc không kèm mức
+{
+  const GOC = 'data/bieu-thue/2026.04.05';
+  if (!fs.existsSync(`${GOC}/fta-2027.jsonl.gz`)) console.log('BỎ QUA mục 15: chưa có data/bieu-thue/2026.04.05/fta-2027.jsonl.gz');
+  else {
+    const [dau, ...dong] = zlib.gunzipSync(fs.readFileSync(`${GOC}/fta-2027.jsonl.gz`)).toString().trim().split('\n').map((l) => JSON.parse(l));
+    const giu = new Map(raw.map((l) => JSON.parse(l)).filter((j) => String(j.ma).length === 8).map((j) => [j.ma, j.thue]));
+    const hong = dong.flatMap(({ ma, thue }) => Object.entries(thue).filter(([k, v]) => !dau.hiepDinh[k] || dau.hiepDinh[k].maLech.includes(ma) || !giu.get(ma)?.[k] || giu.get(ma)[k] === v).map(([k]) => `${ma} ${k}`));
+    const nguon = JSON.parse(fs.readFileSync(`${GOC}/tong-ket.json`, 'utf8')).sha256;
+    check(`tệp cột kế tiếp: cùng tệp nguồn, đủ 16 cột hiệp định, ${dong.length} mã đều là ô khác biểu chính`, dau.nguon.sha256 === nguon && Object.keys(dau.hiepDinh).length === 16 && dong.length > 0 && hong.length === 0, JSON.stringify([dau.nguon.sha256, Object.keys(dau.hiepDinh).length, hong.slice(0, 5)]));
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
