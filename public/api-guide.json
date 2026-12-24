@@ -58,7 +58,7 @@
       "when": "Phân loại khó — đọc chú giải pháp lý của chương/nhóm HS trước khi chốt mã (áp dụng quy tắc GIR 1–6).",
       "request": "curl \"https://hs-kb.uythacnhapkhau.com/api/notes?chapter=84\"",
       "response": "{\n  \"chapter\": \"84\",\n  \"titleVi\": \"Máy móc, thiết bị cơ khí...\",\n  \"notes\": \"Chương này không bao gồm...\",\n  \"coverage\": { \"headingsWithNotes\": 87 }\n}",
-      "tip": "Chú giải nhóm là căn cứ để trích GIR 1 trong /api/suggest (basis=HEURISTIC, kèm trích đoạn loại trừ)."
+      "tip": "Chú giải nhóm là chữ luật để đối chiếu hàng với nhóm; đọc cả câu loại trừ."
     },
     {
       "id": "conflicts",
