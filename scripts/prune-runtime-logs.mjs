@@ -59,7 +59,7 @@ const ket = [
   prune('error-log.jsonl', HAN_NHAT_KY, { lamSach: cheDongLoiCu }),
   prune('legal-status-miss.jsonl', HAN_NHAT_KY),
   // Số đo chạy bóng: chỉ số đếm / mã / cờ, không nội dung khách; hết hạn xét thì không ai đọc lại.
-  ...['bong-tri-thuc-e-a.jsonl', 'bong-pheu-7-kenh.jsonl', 'bong-buoc-0-tra-web.jsonl', 'bong-s5-hoi-dap.jsonl', 'ho-so-shadow.jsonl']
+  ...['bong-tri-thuc-e-a.jsonl', 'bong-pheu-7-kenh.jsonl', 'bong-buoc-0-tra-web.jsonl', 'dieu-tra-buoc-0.jsonl', 'bong-s5-hoi-dap.jsonl', 'ho-so-shadow.jsonl']
     .map((f) => prune(f, HAN_NHAT_KY)),
 ];
 console.log(JSON.stringify({ dry: DRY, ketQua: ket, thoiDiem: new Date().toISOString() }, null, 1));

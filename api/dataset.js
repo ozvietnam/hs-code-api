@@ -1260,21 +1260,17 @@ module.exports = async function handler(req, res) {
       }));
     }
 
-    // #1830 P1a: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB) từ bong-buoc-0-tra-web.jsonl (chỉ số đo ẩn danh).
+    // #3228: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_DIEU_TRA=shadow) từ dieu-tra-buoc-0.jsonl (chỉ số đo ẩn danh).
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'bong_buoc_0_tra_web') {
-      const { baoCaoBongTraWebBuoc0, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0');
+      const { baoCaoDieuTra, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/noi-dieu-tra');
       const tu = String(req.query.tu || '').trim() || null;
       const den = String(req.query.den || '').trim() || null;
       if ((tu && !NGAY_TRA_WEB.test(tu)) || (den && !NGAY_TRA_WEB.test(den))) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
       }
       res.setHeader('Cache-Control', 'no-store');
-      const kenh = String(req.query.kenh || '').trim() || null;
-      if (kenh && !/^[a-z0-9_,-]{1,100}$/.test(kenh)) {
-        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
-      }
-      return res.status(200).json(baoCaoBongTraWebBuoc0({ tu, den, ...(kenh ? { kenh } : {}) }));
+      return res.status(200).json(baoCaoDieuTra({ tu, den }));
     }
 
     // #1830 P1b (S5): tổng hợp chạy bóng hỏi-đáp phân vai & bacDaChungMinh (HS_HOI_DAP_PHAN_VAI) từ bong-s5-hoi-dap.jsonl (chỉ số đo ẩn danh).
@@ -1294,7 +1290,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
     }
 
-    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 3 luồng P1a (H3 + H4 + Bước 0 tra web) cho mốc 2026-12-14.
+    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 2 luồng P1a (H3 + H4) cho mốc 2026-12-14.
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'xet_moc_bong_p1a') {
       const {
@@ -1312,11 +1308,6 @@ module.exports = async function handler(req, res) {
       if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
       }
-      const kenhRaw = req.query.kenhB0 !== undefined ? req.query.kenhB0 : req.query.kenh;
-      const kenhB0 = String(kenhRaw || '').trim() || null;
-      if (kenhB0 && !/^[a-z0-9_,-]{1,100}$/.test(kenhB0)) {
-        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenhB0 phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
-      }
       const coEp = req.query.endpointH4 !== undefined || req.query.endpoint !== undefined;
       const epRaw = req.query.endpointH4 !== undefined ? req.query.endpointH4 : req.query.endpoint;
       const ep = coEp ? chuanHoaEndpointH4(epRaw) : { hopLe: true, endpoint: null };
@@ -1328,7 +1319,6 @@ module.exports = async function handler(req, res) {
         den,
         ...(benGoi ? { benGoi } : {}),
         ...(ep.endpoint ? { endpointH4: ep.endpoint } : {}),
-        ...(kenhB0 ? { kenhB0 } : {}),
       }));
     }
 
