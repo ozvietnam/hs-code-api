@@ -323,6 +323,74 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('động cơ (dựng lại lượt thật 21/11 18:27, ra 848120): BẬT → câu theo sổ, không hỏi phân nhóm 84.81, không hỏi van trượt hơi nước, có đường kính trong, không còn "điện áp cuộn dây"', bat.out.results?.[0]?.hs === '848120' && bat.out.nextAction?.canCuCauHoi === 'so-tay' && !qs.some((q) => q.loai === 'PHAN_NHOM_6' || q.loai === 'PHAN_BIET_NHOM') && qs.some((q) => /[Đđ]ường kính trong/.test(q.questionVi)) && !qs.some((q) => /điện áp cuộn dây|Van trượt/i.test(q.questionVi)) && qs.length <= 4, { hs: bat.out.results?.[0]?.hs, cc: bat.out.nextAction?.canCuCauHoi, qs: qs.map((q) => q.questionVi), ly: bat.out.hoiTheoSoTay });
 }
 
+// 7b) Vòng 2 KHÔNG RA MÃ NÀO (ca BP-06, máy thật 25/12: 3 trên 6 lượt trả NEEDS_EXPERT, không mã, không câu hỏi). Không có mã thì phải có câu hỏi nếu máy còn
+//     biết hỏi gì (ADR-0004, B0); AI lỗi, hết giờ thì vẫn báo như cũ. Sổ tay dùng dòng giả gắn vào bản trong bộ nhớ, không khoá vào dữ liệu đang sống.
+{
+  const CANH = 'Cánh khuấy bằng thép không gỉ, chỉ dùng cho máy khuấy trộn công nghiệp thuộc nhóm 84.79';
+  const r1 = (nhom, unknowns = []) => ({
+    product: { nameVi: 'cánh khuấy bằng thép không gỉ', purpose: 'lắp vào máy khuấy trộn', mechanism: 'không áp dụng', material: 'thép không gỉ', form: 'bộ phận', evidence: {} },
+    hypotheses: nhom.map((h, i) => ({ chapter: h.slice(0, 2), heading4: h, subheading6: '', why: 'x', confidence: 80 - 20 * i })),
+    verify: { searchVi: ['cánh khuấy'], codes8: [], unknowns },
+  });
+  const r2 = (them = {}) => ({ decision: 'HOI', hs: '', confidence: 30, reason: 'thiếu dữ kiện', basis: [], conditions: [], alternatives: [], questions: [], ...them });
+  const chay = (kich, { tenHang = CANH, co = 'on' } = {}) => voi(co, async () => {
+    script = [...kich]; llmCalls = 0;
+    process.env.HS_SO_TAY = 'full';
+    try { return { ...(await classifyLoop({ tenHang }, { choKhach: true, mic: false })), soGoi: llmCalls }; } finally { delete process.env.HS_SO_TAY; }
+  });
+  const cau = (o) => (o.nextAction.questions || []).map((q) => q.questionVi);
+  const khuonHoi = (o) => o.status === 'NEED_FACTS' && o.nextAction.type === 'ASK_USER' && Boolean(o.nextAction.howToAnswerVi) && o.trangThaiPhanLoai === 'CAN_DU_KIEN' && o.results.length === 0 && o.dossier.decision === 'HOI';
+  const khongMa = (o) => o.status === 'NEEDS_EXPERT' && o.results.length === 0 && !o.nextAction.questions;
+
+  const giu = ['8479', '8474', '7326'].map((h) => loadSoTay(h)).map((x) => [x, x.loaiTru, x.phanBiet]);
+  for (const [x] of giu) { x.loaiTru = []; x.phanBiet = []; }
+  const hoi = r2({ questions: [
+    { question: 'Cánh khuấy có gắn liền trục hay động cơ không?', fact: 'kết cấu', whereToFind: 'ảnh sản phẩm' },
+    { question: 'Xác định dòng biểu thuế 8 số cụ thể của nhóm 84.79?', fact: 'dòng 8 số' },
+    { fact: 'chỉ dùng cho máy khuấy trộn công nghiệp' },
+  ] });
+  const a = await chay([r1(['8479', '7326']), hoi, hoi]);
+  check('không mã + AI có hỏi: NEED_FACTS đúng khuôn ASK_USER, gửi câu AI hỏi; bỏ câu về biểu thuế và điều khách đã nói', khuonHoi(a) && JSON.stringify(cau(a)) === JSON.stringify(['Cánh khuấy có gắn liền trục hay động cơ không?']) && a.nextAction.questions[0].whereToFind === 'ảnh sản phẩm' && a.missing[0] === cau(a)[0], { s: a.status, q: cau(a), m: a.missing });
+  check('không mã + AI có hỏi: không thêm lượt gọi AI (vòng 1, vòng 2, một vòng sửa)', a.soGoi === 3, a.soGoi);
+  const aTat = await chay([r1(['8479', '7326']), hoi, hoi], { co: null });
+  check('không mã + AI có hỏi: cờ hỏi theo sổ tắt vẫn hỏi được câu của AI', khuonHoi(aTat) && cau(aTat).length === 1, cau(aTat));
+  const maLa = { ...hoi, decision: 'CHOT', hs: '99999999', confidence: 90 };
+  const b = await chay([r1(['8479', '7326']), maLa, maLa]);
+  check('mã AI đưa không có trong biểu, bị cổng loại hết: vẫn hỏi câu AI đã hỏi', khuonHoi(b) && cau(b).length === 1, { s: b.status, q: cau(b) });
+  const dk = r2({ conditions: [{ fact: 'Đường kính cánh khuấy', status: 'UNKNOWN', evidence: '' }, { fact: 'Hàng không phải máy hoàn chỉnh', status: 'UNKNOWN', evidence: '' }, { fact: 'Bằng thép không gỉ', status: 'MET', evidence: 'thép không gỉ' }] });
+  const c = await chay([r1(['8479', '7326']), dk, dk]);
+  check('AI chỉ ghi điều chưa rõ: hỏi đúng điều đó, không hỏi câu phủ định, không hỏi điều đã đạt', khuonHoi(c) && JSON.stringify(cau(c)) === JSON.stringify(['Cần xác nhận: Đường kính cánh khuấy']), cau(c));
+
+  // Câu theo sổ giữa hai nhóm còn giữ.
+  const so = loadSoTay('8479');
+  so.loaiTru = [{ dieuKien: 'Cánh khuấy của máy trộn bê tông thuộc nhóm 84.74', sangNhom: '8474', nguon: 'thử', trich: 'cánh khuấy của máy trộn bê tông' }];
+  const d = await chay([r1(['8479', '8474']), r2(), r2()]);
+  const q = d.nextAction.questions?.[0] || {};
+  check('AI không hỏi gì: hỏi câu phân biệt của sổ giữa hai nhóm còn giữ, có căn cứ, chữ hỏi không nêu số nhóm', khuonHoi(d) && cau(d).length === 1 && q.questionVi === 'Hàng có phải là "Cánh khuấy của máy trộn bê tông" không?' && q.canCu === 'so-tay' && q.nguon === 'thử' && q.options.length === 3 && d.nextAction.canCuCauHoi === 'so-tay', q);
+  check('câu theo sổ khi chưa có mã: hợp đồng câu hỏi ghi đủ hai nhóm được phân biệt', JSON.stringify(require('../lib/hop-dong-cau-hoi.js').ganHopDongCauHoi(d).nextAction.questions?.[0]?.ungVienPhanBiet) === JSON.stringify(['8474', '8479']));
+  const tat = await chay([r1(['8479', '8474']), r2(), r2()], { co: null });
+  check('ca ngược: cờ hỏi theo sổ tắt thì không có câu theo sổ', khongMa(tat), tat.nextAction);
+  const noi = await chay([r1(['8479', '8474']), r2(), r2()], { tenHang: 'Cánh khuấy của máy trộn bê tông, bằng thép' });
+  check('ca ngược: tên hàng đã nói đúng điều đó thì không hỏi lại', khongMa(noi), noi.nextAction);
+  const khac = await chay([r1(['8479', '7326']), r2(), r2()]);
+  check('ca ngược: nhóm kia không còn giữ (8474) thì không hỏi về nó', khongMa(khac), khac.nextAction);
+  so.loaiTru = [];
+  const mot = await chay([r1(['7326']), r2(), r2()]);
+  check('chỉ còn một nhóm: hỏi câu phân nhóm của nhóm đó, đọc chữ biểu thuế', khuonHoi(mot) && mot.nextAction.questions[0].loai === 'PHAN_NHOM_6' && mot.nextAction.questions[0].khoa === 'phan_nhom_7326' && mot.nextAction.questions[0].options.at(-1) === 'Chưa rõ', cau(mot));
+  const roLe = await chay([r1(['8536']), r2(), r2()], { tenHang: 'Rơ le trung gian 24V' });
+  check('ca ngược: tên hàng đã nói đúng một lựa chọn ("Rơ le") thì không hỏi câu phân nhóm', khongMa(roLe), cau(roLe));
+
+  const e = await chay([r1(['8479', '7326'], ['Công suất động cơ của máy khuấy', 'Hàng thuộc nhóm 84.79 hay 73.26']), r2(), r2()]);
+  check('vòng 2 và sổ đều không có câu: hỏi điều vòng 1 ghi là hồ sơ chưa nói, bỏ chuyện chọn nhóm', khuonHoi(e) && JSON.stringify(cau(e)) === JSON.stringify(['Cần xác nhận: Công suất động cơ của máy khuấy']), cau(e));
+  const het = await chay([r1(['8479', '7326']), r2(), r2()]);
+  check('không còn gì để hỏi: chuyển người xem và nói rõ khách cần gửi thêm gì', khongMa(het) && het.nextAction.type === 'HUMAN_REVIEW' && /Cần gửi thêm: .*chất liệu, công dụng/u.test(het.nextAction.reasonVi) && /Cần gửi thêm: /u.test(het.missing.join()), het.nextAction);
+  const loi = await chay([r1(['8479', '7326'], ['Công suất']), new Error('429 quota exceeded'), new Error('429 quota exceeded')]);
+  check('AI lỗi hoặc hết hạn mức ở vòng 2: vẫn báo thử lại, không thành câu hỏi', khongMa(loi) && loi.nextAction.type === 'RETRY' && loi.nextAction.reasonCode === 'ENGINE_TIMEOUT', loi.nextAction);
+  const loiSau = await chay([r1(['8479', '7326'], ['Công suất']), maLa, ...Array(4).fill(new Error('timeout'))]);
+  check('vòng sửa lỗi sau khi mã bị loại: giữ lời báo như cũ, không thành câu hỏi', khongMa(loiSau), loiSau.nextAction);
+  for (const [x, loaiTru, phanBiet] of giu) Object.assign(x, { loaiTru, phanBiet });
+}
+
 // 8) OZV-2037: ca khách thực địa «bộ tản nhiệt, model 65k-50l, chất liệu hợp kim» (dừng 870891, ứng viên 8708 / 8419 / 7604)
 //    sinh đủ câu phân biệt nhóm 4 số có căn cứ chú giải (87.08 ↔ 84.19 và 76.04 ↔ 87.08) + câu dòng 8 số 870891, kèm ca ngược.
 {

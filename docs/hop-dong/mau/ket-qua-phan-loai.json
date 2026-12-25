@@ -442,6 +442,71 @@
    }
   },
   {
+   "ten": "need-facts-chua-co-ma",
+   "nguon": "sinh bằng động cơ loop với AI giả: AI chạy xong, không trả mã nào nhưng có hỏi (trước đây trả NEEDS_EXPERT, LLM_REJECTED)",
+   "phanHoi": {
+    "status": "NEED_FACTS",
+    "nextAction": {
+     "type": "ASK_USER",
+     "questions": [
+      {
+       "attribute": null,
+       "questionVi": "Máy khuấy trộn dùng để trộn vật liệu gì?",
+       "whereToFind": "Catalogue của máy",
+       "factKey": "congDung",
+       "factKeyNguon": "llm",
+       "uuTien": 1,
+       "batBuoc": false
+      },
+      {
+       "attribute": null,
+       "questionVi": "Cánh khuấy có gắn liền trục hay động cơ không?",
+       "whereToFind": "Ảnh sản phẩm",
+       "factKey": null,
+       "factKeyNguon": "llm",
+       "uuTien": 2,
+       "batBuoc": false
+      }
+     ],
+     "howToAnswerVi": "Bổ sung dữ kiện (ảnh tem/nhãn, thông số) rồi gọi lại /api/classify.",
+     "canCuCauHoi": "llm"
+    },
+    "results": [],
+    "review": {
+     "needed": false,
+     "reasons": []
+    },
+    "dossier": {
+     "decision": "HOI",
+     "product": {
+      "nameVi": "Cánh khuấy bằng thép không gỉ"
+     }
+    },
+    "missing": [
+     "Máy khuấy trộn dùng để trộn vật liệu gì?",
+     "Cánh khuấy có gắn liền trục hay động cơ không?",
+     "Chưa chốt được: Hồ sơ chưa đủ căn cứ để chọn một dòng biểu thuế. Cần gửi thêm: tên hàng thông dụng, chất liệu, công dụng/chức năng, thông số chính."
+    ],
+    "canCuPhapLy": {
+     "trangThai": "THIEU_DU_KIEN"
+    },
+    "ecus": null
+   },
+   "kyVong": {
+    "daChot": false,
+    "trangThaiPhapLy": "THIEU_DU_KIEN",
+    "hienThi": "HOI_DU_KIEN",
+    "hoiKhach": true,
+    "goiLai": false,
+    "coMaUngVien": false,
+    "cong": {
+     "trangThaiPhanLoai": "CAN_DU_KIEN",
+     "trangThaiCu": "CAN_DU_KIEN",
+     "trangThaiMoi": "CAN_DU_KIEN"
+    }
+   }
+  },
+  {
    "ten": "needs-expert-gate-blocked-chot-khong-review",
    "nguon": "classify_cache máy thật, tạo 2026-12-04",
    "phanHoi": {
