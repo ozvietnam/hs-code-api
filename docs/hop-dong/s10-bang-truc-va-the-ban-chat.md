@@ -82,17 +82,33 @@ Ba trạng thái của một nét (thẻ `the-ban-chat@2`). Bản `@1` chỉ có
 
 | `trangThai` | Nghĩa | Mặt người đọc in |
 |---|---|---|
-| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu, hoặc tên phân nhóm, dòng thuế tự nêu (trường `trongTenDong`). Hoặc máy sót mà người soát chỉ ra đúng dòng và cụm từ (trường `nguoiSoatThay`) | Có; hoặc: Có (người soát … chỉ ra ngày …) |
+| `CO` | Máy thấy nhóm dùng nét này: sổ tay có điều kiện trên trục của nét, hoặc tên nhóm tự nêu, hoặc tên phân nhóm, dòng thuế tự nêu (trường `trongTenDong`), hoặc hai mô hình cùng thấy và đã đọc lại (trường `trongHaiPhieu`). Hoặc máy sót mà người soát chỉ ra đúng dòng và cụm từ (trường `nguoiSoatThay`) | Có; hoặc: Có (người soát … chỉ ra ngày …) |
 | `CHUA_THAY` | Máy chưa thấy và chưa ai kiểm. **Không** có nghĩa là nhóm không dùng nét này | Máy chưa thấy, chưa kiểm |
 | `KHONG_DUNG` | Người soát đã xác nhận nhóm không dùng nét này. Chỉ có khi `data/ban-chat/ghi-de-tay.json`, khoá `xacNhanKhongDung`, có tên người soát và ngày soát | Không dùng (người soát … xác nhận ngày …) |
 
-Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 7 ô `KHONG_DUNG` và chỉ ra 1 ô máy sót; lúc đó còn 3.968 trên 6.345 ô nét là `CHUA_THAY`. Từ 25/12/2026 thẻ đọc thêm tên phân nhóm và dòng thuế: 213 ô có chữ biểu chỉ ra, còn **3.755** ô `CHUA_THAY` (1.251 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). 13 thẻ đã đầy đủ, trong đó có cả 5 nhóm thử. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
+Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 7 ô `KHONG_DUNG` và chỉ ra 1 ô máy sót; lúc đó còn 3.968 trên 6.345 ô nét là `CHUA_THAY`. Từ 25/12/2026 thẻ đọc thêm tên phân nhóm và dòng thuế: 213 ô có chữ biểu chỉ ra, còn **3.755** ô `CHUA_THAY` (1.251 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). Ngày 26/12/2026 thêm 653 ô từ lượt hai mô hình đọc cả kho: còn **3.102** ô `CHUA_THAY` ở 1.245 thẻ; 24 thẻ đã đầy đủ, trong đó có cả 5 nhóm thử. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
 
 Lời "có dùng, máy sót" nằm ở khoá `xacNhanCoDung` của cùng tệp, chỉ người soát được ghi. Phải đủ: trục thuộc đúng nét, mã 6 hoặc 8 số của nhóm, cụm từ có nguyên văn trong ô `trich` của mã đó trong sổ tay, tên người soát, ngày. Sai một điều thì lời không có giá trị, nét giữ trạng thái cũ. Có chữ luật chỉ ra thì "có dùng" thắng "không dùng". Lời này không cộng vào số điều kiện, và nét chỉ được hỏi ở đúng bậc của mã đã chỉ. Ca đầu tiên: `3926`, nét cách làm việc, dòng 39269020 "kéo bằng tay".
 
 Trường `trongTenDong` (`lib/ban-chat/net-trong-ten-dong.js`, từ 25/12/2026) là `[{truc, ma, bac, cum, trich}]`, `bac` là 6 hoặc 8. Chỉ lấp ô chưa có nguồn nào khác: không đổi bậc của nét đã có, không thay lời người soát. Chỉ có khi nơi gọi truyền `tenDong`; `scripts/ban-chat/kho-the.mjs` có truyền, đường khách (`lib/ban-chat/luat-dung-thong-bao.js`) thì không, nên không đổi. Bộ dò bỏ các lời nhắc tới vật khác ("dùng cho xe có động cơ", "đánh bóng đồ nội thất bằng gỗ"); danh sách bỏ lập từ lượt Claude đọc hết 266 ô khớp thô, sau đó QT đọc lại và bỏ thêm sáu ô; chưa có người soát hải quan.
 
 Hai phiếu đọc nét bằng mô hình tại chỗ (`scripts/ban-chat/doc-net-gpu.mjs`, `so-hai-phieu-net.mjs`): trộn ô đã biết đáp án và 4 nhóm bẫy để chấm mô hình trước khi tin. Lô 1 ngày 25/12/2026 (56 dòng, `gemma4:31b`): bẫy đúng 10/10 nhưng chỉ thấy lại 70/112 ô đã biết là có, dưới ngưỡng 8 phần 10, nên **bỏ cả phiếu**; phiếu thứ hai chưa chạy. Đã đổi sang mỗi lần hỏi một nét và chỉ đưa tên dòng trong biểu; lô 2 (56 dòng, 259 lần gọi mỗi phiếu): `gemma4:31b` đạt cổng; `qwen4:35b-a3b` trượt (bẫy 7/10, thấy lại 99/147) vì ghi id trục vào ô id nét và nối nhiều cụm bằng chấm phẩy. Đã sửa bộ nhận câu trả lời, mỗi cụm vẫn phải khớp nguyên văn; không dùng số lô 2, chạy lại cùng các nhóm ở lô 3. Hai phiếu cùng nói "không" cũng chỉ là đề xuất cho người soát.
+
+Lô 3 (52 nhóm hay gặp nhất trong tờ khai) cả hai mô hình đạt cổng, nên chạy cả kho ngày 26/12/2026: 1.256 nhóm, 3.755 ô chưa kiểm, trộn 2.201 ô đã biết là có, 7 ô người soát đã ký không và 10 câu bẫy.
+
+| | `gemma4:31b` | `qwen4:35b-a3b` | Hai phiếu cùng nói |
+|---|---|---|---|
+| Thấy lại ô đã biết là có | 1.973/2.201 | 2.114/2.201 | cùng có 1.946; **cùng nói không 60**; lệch 195 |
+| Ô người soát đã ký không | 7/7 | 7/7 | 7/7 |
+| Câu bẫy | 10/10 | 10/10 | |
+
+Trên 3.755 ô chưa kiểm: 779 ô hai phiếu cùng nói có, 2.452 ô cùng nói không, 524 ô lệch.
+
+- **Cùng nói có:** Claude đọc lại từng ô, bỏ 126, nhận 653. Ô bị bỏ là chữ có thật nhưng sai nét: "in batik" bị xếp vào cách làm việc, "dung tích" là kích thước, tỷ lệ khối lượng là thành phần, vật liệu mà máy gia công không phải chất liệu của máy. Ghi ở `data/ban-chat/net-hai-phieu.json` kèm danh sách đã bỏ. Chưa có người soát hải quan.
+- **Cùng nói không:** không ghi vào thẻ. 1.140 ô chắc nhất gom thành ba cụm cho người soát ở `docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung.md`. Nét cách làm việc là chỗ mô hình hay sót nhất (13/153 ô đã biết).
+- **Lệch:** giữ `CHUA_THAY`.
+
+Trường `trongHaiPhieu` là `{truc, ma, bac, trich}`, nguồn yếu nhất: chỉ xét khi không còn nguồn nào khác, cụm từ được kiểm lại nguyên văn với biểu mỗi lần dựng thẻ, và ô này không được dùng làm đáp án mẫu để chấm mô hình. Chỉ có khi nơi gọi truyền `haiPhieu`; đường khách không truyền.
 
 Bất biến mà cổng máy kiểm trên cả 1.269 thẻ:
 
@@ -107,13 +123,13 @@ Số đo toàn kho:
 
 | Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm |
 |---|---|---|---|---|---|---|
-| 1. Chất liệu | 548 | 720 | 1 | 384 | 337 | 164 |
-| 2. Dạng tồn tại và kích thước | 613 | 656 | 0 | 425 | 359 | 188 |
-| 3. Công dụng | 533 | 736 | 0 | 415 | 238 | 118 |
-| 4. Cách làm việc | 160 | 1.107 | 2 | 125 | 62 | 35 |
-| 5. Quy trình sản xuất, mức độ chế biến | 515 | 752 | 2 | 290 | 416 | 225 |
+| 1. Chất liệu | 806 | 462 | 1 | 385 | 337 | 163 |
+| 2. Dạng tồn tại và kích thước | 875 | 394 | 0 | 425 | 359 | 188 |
+| 3. Công dụng | 673 | 596 | 0 | 415 | 238 | 118 |
+| 4. Cách làm việc | 210 | 1.056 | 3 | 125 | 62 | 35 |
+| 5. Quy trình sản xuất, mức độ chế biến | 672 | 594 | 3 | 290 | 416 | 225 |
 
-Phát hiện đáng làm tiếp: ở 225 nhóm, tên nhóm nêu nét thứ năm nhưng sổ tay chưa có điều kiện nào trên nét đó. Danh sách: `node scripts/ban-chat/bao-cao.mjs --thieu`. Có 166 nhóm máy chưa thấy dùng nét nào (sổ tay chỉ hỏi tên loại hàng). Bộ cụm nhận nét trong tên nhóm còn sót (ví dụ "pha màu", "cưa hoặc xẻ"); mở rộng bộ cụm là việc làm dần, ba trạng thái là chỗ giữ cho thẻ không nói sai khi cụm còn sót.
+Phát hiện đáng làm tiếp: ở 225 nhóm, tên nhóm nêu nét thứ năm nhưng sổ tay chưa có điều kiện nào trên nét đó. Danh sách: `node scripts/ban-chat/bao-cao.mjs --thieu`. Có 54 nhóm máy chưa thấy dùng nét nào (sổ tay chỉ hỏi tên loại hàng). Bộ cụm nhận nét trong tên nhóm còn sót (ví dụ "pha màu", "cưa hoặc xẻ"); mở rộng bộ cụm là việc làm dần, ba trạng thái là chỗ giữ cho thẻ không nói sai khi cụm còn sót.
 
 ## 6. Lệnh
 

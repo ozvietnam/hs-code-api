@@ -61,6 +61,7 @@ export function taoDong(nhom) {
     if (t.trangThai === 'CHUA_THAY') return { id, doiChung: null };
     if (t.trangThai === 'KHONG_DUNG') return { id, doiChung: 'KHONG' };
     if (t.nguoiSoatThay) return { id, doiChung: 'CO' };
+    if (t.trongHaiPhieu) return null; // do chính mô hình đọc ra: không hỏi lại, cũng không lấy làm đáp án mẫu
     // Đối chứng CÓ: chỉ lấy ô mà chính chữ gửi đi cho thấy (tên nhóm hoặc tên dòng tự nêu).
     return t.trongLoiVanNhom.length || (trongDong[id] || []).length ? { id, doiChung: 'CO' } : null;
   }).filter(Boolean);
