@@ -353,9 +353,9 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
       && buildTaxLookup('64051000').policyLines[0].text === CAU_GOC && buildTaxLookup('64051000').policyLines[0].dieuKienMoTa === CHU_BANG, chuoiHat.map((l) => l.text));
   const tomGon = await dongThue('03063230', { gon: '1' });
   const dai = tomGon.policyLines.map((l) => l.text.split('; bảng ghi cho: ')[1]).filter((x) => /…$/.test(x || ''));
-  const catGiuaTu = (await Promise.all(['84713020', '48181000', '15162044'].map((hs) => dongThue(hs, { gon: '1' })))).flatMap((j) => j.policyLines)
+  const catGiuaTu = (await Promise.all(['39123100', '48181000', '15162044'].map((hs) => dongThue(hs, { gon: '1' })))).flatMap((j) => j.policyLines)
     .map((l) => l.text.split('; bảng ghi cho: ')[1]).filter((x) => /…$/.test(x || ''));
-  const chuDu = ['84713020', '48181000', '15162044'].flatMap((hs) => buildTaxLookup(hs).policyLines.map((l) => l.dieuKienMoTa || ''));
+  const chuDu = ['39123100', '48181000', '15162044'].flatMap((hs) => buildTaxLookup(hs).policyLines.map((l) => l.dieuKienMoTa || ''));
   check('bản gọn: chữ bảng dài thì cắt ở khoảng trắng, có dấu "…", và không đẩy mã nào qua 6.000 ký tự (03063230)',
     JSON.stringify(tomGon).length <= 6000 && dai.length === 0 && catGiuaTu.length >= 3 && catGiuaTu.every((x) => x.length <= 101 && chuDu.some((c) => c.startsWith(`${x.slice(0, -1)} `))), catGiuaTu);
   const hienHanh = (await dongThue('39262060')).policyByHsHienHanh;
