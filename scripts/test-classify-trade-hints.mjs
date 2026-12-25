@@ -1228,6 +1228,21 @@ const R1_AR_SAI_8421 = {
   // Từ điển loại cả nhóm 4 số thì nhóm đó không vào hồ sơ vòng 2. AI vẫn chọn nhóm đó thì mã AI phải tới tay khách kèm cờ chưa chốt, không biến mất.
   const camNhom = await chay('Switchgear copper busbar 630A', '85359090');
   check('#3221 AI chọn nhóm bị từ điển loại (8535): mã AI còn trong kết quả, chuyển người xem', ma(camNhom)[0] === '85359090' && camNhom.status === 'NEEDS_EXPERT' && ma(camNhom)[1] === '85372011', { status: camNhom.status, ma: ma(camNhom) });
+
+  // HS_GOI_CAY_BIEU bật: từ điển không giấu nhóm nào khỏi AI ở cả hai vòng; AI chọn trái từ điển thì báo người xem, giữ độ tin; máy không tự chốt dòng từ điển ghi là hay nhầm.
+  const { timTruoc } = require('../lib/tim-truoc.js'); const nhomVong1 = async (ten) => (await timTruoc({ tenHang: ten })).khoi;
+  const cardTat = await nhomVong1('Card mạng LAN PCIe RJ45');
+  process.env.HS_GOI_CAY_BIEU = 'on';
+  try {
+    const cardBat = await nhomVong1('Card mạng LAN PCIe RJ45');
+    check('bật HS_GOI_CAY_BIEU: khối ứng viên vòng 1 có lại nhóm từ điển từng giấu; tắt thì như cũ', /Nhóm 8473/.test(cardBat) && !/Nhóm 8473/.test(cardTat), cardBat);
+    const trai = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010'); const thuan = await chay('Card PCI-E sang RS232', '84718010');
+    check('bật HS_GOI_CAY_BIEU, AI chọn trái từ điển: báo người xem, nêu mã từ điển, giữ độ tin; AI thuận từ điển thì không báo', trai.review.needed === true && ma(trai).join() === '84733010,84718010' && /84718010/.test(trai.review.reasons.join()) && trai.results[0].confidence === coCong.results[0].confidence && !/Từ điển tên thương mại/.test((thuan.review?.reasons || []).join()), { trai: trai.review, thuan: thuan.review });
+    const haiMucBat = await chay('Tủ PLC có biến tần', '85371012');
+    check('bật HS_GOI_CAY_BIEU, từ điển không có mã nào để nêu: vẫn báo người xem', haiMucBat.review.needed === true && ma(haiMucBat).join() === '85371012', haiMucBat.review);
+    const thep = await chay('Thép không hợp kim cán phẳng dạng cuộn cán nguội (cold rolled steel strip in coil, SPCC-4B), chiều dày 1 mm, chiều rộng 450 mm (dưới 600 mm)', '720916', 'HOI', [{ hs: '72091610', whyNot: 'x' }]);
+    check('bật HS_GOI_CAY_BIEU: AI còn hỏi thì máy không tự chốt dòng từ điển ghi là hay nhầm (thép dải khổ 450 mm)', ma(thep)[0] !== '72091610', ma(thep));
+  } finally { delete process.env.HS_GOI_CAY_BIEU; }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
