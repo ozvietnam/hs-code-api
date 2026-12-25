@@ -332,19 +332,28 @@ try {
     const LOP = ['Lốp cao su mới', '401110', '401140']; const HOI_LOP = 'phanNhom6:4011'; const DAP = 'Loại dùng cho xe đạp'; const MOTO = 'Loại dùng cho xe môtô';
     const CHUYEN = { go: 'hàng mới, đi tàu về Hải Phòng' }; const VISION = 'Vỏ xe Vision 90/90-14';
     const TU_BAY = require(path.join(GOC, 'lib', 'so-tay-cau-hoi.js')).cauChonCon('8418').options.find((o) => o.startsWith('Loại có kiểu dáng nội thất'));
+    // Khoá và nhãn đúng như mã ERP dựng ra (nhánh develop, đọc ngày 26/12/2026): { bam: [khoá câu, ô], erp: dạng }. Câu trên 200 ký tự ERP cắt còn 199 rồi thêm "…".
+    const motDong = (cau) => (cau.length > 200 ? `${cau.slice(0, 199)}…` : cau);
+    const khongDau = (cau, n) => cau.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '_').slice(0, n);
+    const ERP = { hoSo: (k, cau) => ({ key: `hoSo:${k}`.slice(0, 80), labelVi: motDong(cau) }), efact: (_k, cau) => ({ key: `hoSo:efact_${khongDau(cau, 40)}`, labelVi: motDong(cau) }),
+      phieu: (_k, cau) => ({ key: `hoSo:efact_${khongDau(cau, 40)}`, labelVi: motDong(cau.endsWith('?') ? cau : `Cho Oz biết: ${cau}?`) }),
+      khachTuKhai: (_k, cau) => ({ key: 'khachTuKhai1', labelVi: motDong(cau).slice(0, 160) }), gioKhachKhai: (_k, cau) => ({ key: `gioKhachKhai:${cau}`.slice(0, 80), labelVi: cau.slice(0, 80) }),
+      gioKhongDau: (_k, cau) => ({ key: `gioKhachKhai:${khongDau(cau, 60)}`, labelVi: khongDau(cau, 60).replace(/_/g, ' ') }), nhanCut: (_k, cau) => ({ key: 'khachTuKhai1', labelVi: cau.slice(0, 40) }) };
+    const DANG_ERP = Object.keys(ERP).filter((d) => d !== 'nhanCut'); const N = DANG_ERP.length;
     const gioThat = Date.now; let lech = 0; Date.now = () => gioThat() + lech; // bước { tre: phút }: thời gian trôi
     const chay = async ([ten, hoi, khac], ...buoc) => {
-      docTraLoiMod._xoaBoNhoChoTest(); let than = { tenHang: ten, facts: [], specs: 'mẫu' }; let r = null;
+      docTraLoiMod._xoaBoNhoChoTest(); let than = { tenHang: ten, facts: [], specs: 'mẫu' }; let r = null; const cauMay = {};
       for (const [viec, ma] of [[{}, hoi], ...buoc]) {
         if (viec === null) { docTraLoiMod._xoaBoNhoChoTest(); continue; }
         if (viec.tre) { lech += viec.tre * 60000; continue; }
         if (viec.go) than = { ...than, tenHang: `${than.tenHang} | Bổ sung: ${viec.go}` };
         if (viec.ten) than = { ...than, tenHang: viec.ten, facts: viec.boFacts ? [] : than.facts };
-        if (viec.bam) than = { ...than, facts: [...than.facts.filter((f) => (f.key || f.factKey) !== viec.bam[0]), { [viec.truong || 'key']: viec.bam[0], valueVi: viec.bam[1] }] };
+        if (viec.erp) { const f = ERP[viec.erp](viec.bam[0], cauMay[viec.bam[0]]); than = { ...than, facts: [...than.facts.filter((x) => x.key !== f.key), { ...f, valueVi: viec.bam[1] }] }; } else if (viec.bam) than = { ...than, facts: [...than.facts.filter((f) => (f.key || f.factKey) !== viec.bam[0]), { [viec.truong || 'key']: viec.bam[0], valueVi: viec.bam[1] }] };
         kịchBanLlm = (_s, _u, opts) => ({ provider: 'fake', model: 'fake', json: opts?.step === 'understand'
           ? { product: { nameVi: ten, nameEn: 'goods', purpose: '', material: '' }, hypotheses: [{ heading4: ma.slice(0, 4), subheading6: ma.slice(0, 6), confidence: 90, reasons: ['x'] }] }
           : { decision: ma.length === 6 ? 'HOI' : 'CHOT', hs: ma, confidence: 92, reason: ten, questions: ma.length === 6 ? [{ fact: 'loại', question: 'Hàng thuộc loại nào?' }] : [], alternatives: ma.length === 6 ? [{ hs: ma === khac ? hoi : khac, why: 'phân vân' }] : [] } });
         r = (await goiClassify(than.tenHang, { extraBody: { facts: than.facts, specs: than.specs } })).body;
+        for (const q of r.nextAction?.questions || []) cauMay[q.factKey] = q.questionVi;
       }
       const loi = (r.review?.reasons || []).filter((x) => x.startsWith('Cần người xem: mã')); const dau = r.results?.[0] || {};
       return `${dau.hs}${loi.length ? ` báo ${loi.join(' ')}${r.review.needed && dau.confidence <= 60 ? '' : ' (chưa hạ tin cậy)'}` : ''}`;
@@ -371,6 +380,10 @@ try {
       ['tả đúng đặc tính của hàng, trùng tên một dòng dưới ô khác, không phải đổi ý', [[['Ghế văn phòng', '940171', '940139'], [{ go: 'Ghế quay có điều chỉnh độ cao' }, '940139'], [{ go: 'đã nhồi đệm, màu đen, 200 cái' }, '94017100']], [['Ghế văn phòng', '940171', '940139'], [{ go: 'Ghế quay có điều chỉnh độ cao' }, '940139'], [{ go: 'có khung bằng kim loại, xoay 360 độ' }, '94017100']]],
         [trai('94017100', 'Ghế quay có điều chỉnh độ cao', '94013100 hoặc 94013900'), trai('94017100', 'Ghế quay có điều chỉnh độ cao', '94013100 hoặc 94013900')]],
       ['như trên, Tủ mát', [[['Tủ mát trưng bày nước ngọt', '841821', '841850'], [{ go: TU_BAY }, '841850'], [{ go: 'dung tích không quá 230 lít' }, '84182110']]], [trai('84182110', TU_BAY, '841850')]],
+      ['ERP gửi khoá dạng khác: vẫn nhận ra ô khách bấm, kể cả khi máy đã chuyển sang hỏi câu khác', [...DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, DAP], erp }, '40111000']]), ...DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, DAP], erp }, '871499'], [{}, '40111000']])], Array(2 * N).fill(trai('40111000', DAP, '40115000'))],
+      ['ERP: mã theo đúng ô thì im; chữ khách tự gõ không phải một ô; nhãn chỉ còn 40 ký tự thì không đoán câu nào', [...DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, DAP], erp }, '40115000']]), ...DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, 'chắc là xe đạp'], erp }, '40111000']]), [LOP, [{ bam: [HOI_LOP, DAP], erp: 'nhanCut' }, '40111000']]], [...Array(N).fill('40115000'), ...Array(N + 1).fill('40111000')]],
+      ['ERP, máy mất bộ nhớ: khoá `hoSo:` vẫn đọc được, chỉ có chữ câu hỏi thì không đoán', [[LOP, [null], [{ bam: [HOI_LOP, DAP], erp: 'hoSo' }, '40111000']], [LOP, [null], [{ bam: [HOI_LOP, DAP], erp: 'khachTuKhai' }, '40111000']]], [trai('40111000', DAP, '40115000'), '40111000']],
+      ['ERP: khách đổi món mà ô cũ còn gửi kèm thì thôi', DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, DAP], erp }, '401110'], [{ ten: VISION }, '401140'], [{}, '40114000']]), Array(N).fill('40114000')],
       ['nhắc tên ô khác để hỏi giá không phải đổi ý', [[LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ go: 'loại dùng cho xe môtô thì thuế bao nhiêu?' }, '40114000']]], [trai('40114000', DAP, '40115000')]],
     ];
     for (const [ten, cuoc, mong] of CA) {
@@ -378,6 +391,9 @@ try {
       check(`6. ${ten}`, ra.join(' / ') === mong.join(' / '), ra);
     }
     Date.now = gioThat;
+    const { cungChuCau } = docTraLoiMod; const DAI = `Hàng thuộc loại nào sau đây: ${'bộ phận dùng cho máy bơm nước, '.repeat(9)}hay loại khác?`;
+    check('6. so chữ câu hỏi: nhãn bị cắt rồi thêm "…", bỏ dấu, kèm lời dẫn vẫn là câu ấy', [motDong(DAI), DAI.slice(0, 160), DAI.slice(0, 80), khongDau(DAI, 60).replace(/_/g, ' '), `Cần xác nhận: ${DAI}`, `Cho Oz biết: ${DAI}`].every((x) => cungChuCau(x, DAI)));
+    check('6. CA NGƯỢC so chữ câu hỏi: nhãn ngắn, số khác, nhãn dài hơn câu, nhãn rỗng', [['Hàng thuộc loại nào', DAI], ['Đường kính trên 2,5 mm?', 'Đường kính trên 25 mm?'], [`${DAI} Thêm`, DAI], ['', ''], ['…', '']].every(([n, c]) => !cungChuCau(n, c)));
   }
 
   // ── 5. Đơn vị kiểm phủ định trực tiếp, không đoán mò khi >= 2 câu nhị phân mở, và ReDoS Luật 6b ──────────
@@ -420,6 +436,16 @@ try {
     docTraLoiMod._xoaBoNhoChoTest(); docTraLoiMod.ghiNhoLuotHoi(khoa('a', 'Lốp cao su'), { status: 'REVIEW' }, oCu);
     const conLai = ['a', 'b'].map((kenh) => docTraLoiMod.luaChonCuaKhach({ khoaLuot: khoa(kenh, 'Vỏ xe'), facts: oCu }).length);
     check('5f. ô cũ đi kèm tên khác: chỉ thôi dùng trong cùng kênh; bộ nhớ không giữ chữ khách bấm', conLai.join() === '0,1' && !JSON.stringify(docTraLoiMod.layNhoLuotHoi(khoa('a', 'Lốp cao su'))).includes('xe đạp'), conLai);
+    // ERP chỉ gửi chữ câu hỏi: hai câu khác nhau cùng chữ thì không đoán; ô máy chưa hỏi cho tên này thì không lưu đệm; khoá `hoSo:` ở cửa ra cũng gỡ.
+    const cauBong = (factKey) => ({ factKey, cau: 'Hàng thuộc loại nào? Từ bông; Từ xơ đay.' }); const oErp = [{ key: 'khachTuKhai2', labelVi: 'Hàng thuộc loại nào?  Từ bông; từ xơ đay.', valueVi: 'Từ bông' }];
+    const soChon = (...khoaCau) => docTraLoiMod.luaChonCuaKhach({ facts: oErp, luotCungTen: { questions: khoaCau.map(cauBong) } }).length;
+    const matNho = (daHoi) => docTraLoiMod.matNhoLuotHoi({ facts: oErp, luotCungTen: { daHoi, questions: [cauBong('chonDong8:570239')] } });
+    check('5g. ERP gửi chữ câu hỏi: một câu khớp thì nhận, hai câu khác nhau cùng chữ thì để nguyên; ô không phải của tên này thì không lưu đệm',
+      [soChon('chonDong8:570239'), soChon('chonDong8:570239', 'chonDong8:570249'), matNho(['chonDong8:570239']), matNho([])].join() === '1,0,false,true');
+    docTraLoiMod.ghiNhoLuotHoi(khoa('a', 'Sợi se'), { status: 'NEED_FACTS', nextAction: { questions: [{ factKey: 'chonDong8:570239', questionVi: 'Hàng thuộc loại nào?' }, { factKey: 'congDung', questionVi: 'Câu AI viết có chữ khách?' }] } });
+    check('5g. chữ câu hỏi giữ qua các lượt chỉ là câu chọn dòng của máy, không giữ câu AI viết', docTraLoiMod.layNhoLuotHoi(khoa('a', 'Sợi se')).cauDaHoi.map((q) => q.factKey).join() === 'chonDong8:570239');
+    const conHoi = (key) => require(path.join(GOC, 'lib', 'hop-dong-cau-hoi.js')).ganHopDongCauHoi({ nextAction: { questions: ['congSuat', 'loaiSoiDet'].map((k) => ({ khoa: k, loai: 'DONG_8', questionVi: `Câu ${k}?` })) } }, { attrs: { facts: [{ key, valueVi: 'sợi tổng hợp' }] } }).nextAction.questions.map((q) => q.factKey).join();
+    check('5h. ERP đã đáp kèm khoá `hoSo:` thì câu ấy không được hỏi lại, câu khác giữ nguyên', conHoi('hoSo:loaiSoiDet') === 'congSuat' && conHoi('khachTuKhai1') === 'congSuat,loaiSoiDet', [conHoi('hoSo:loaiSoiDet'), conHoi('khachTuKhai1')]);
     check('5e. Luật 6b ReDoS: đọc lựa chọn của khách, bốn kiểu 40.000 từ lặp dưới 2 giây', performance.now() - tChon < 2000, performance.now() - tChon);
   } else {
     check('5. lib/doc-tra-loi-bo-sung.js tồn tại', false, 'chưa có module');
