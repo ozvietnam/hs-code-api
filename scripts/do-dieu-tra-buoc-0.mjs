@@ -14,15 +14,22 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { docCa, gheMay, lichChay } from './do-co-giu-loai-tru.mjs';
 
 const require = createRequire(import.meta.url);
 const CO = 'HS_BUOC_0_DIEU_TRA'; const TRAN_CA = 14;
 /** Những phần đổi đường đi của lượt đo so với khách gọi lần đầu, hoặc tốn thêm AI mà không đổi mã. */
 export const TAT_KHI_DO = Object.freeze({ HS_CLASSIFY_CACHE: 'false', HS_KHO_DAP_AN: 'off', HS_HO_SO: 'off', HS_BONG_TRI_THUC_E_A: 'off', HS_BONG_PHEU_7_KENH: 'off' });
 
+const docCa = (tep) => fs.readFileSync(tep, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+/** Lượt tắt và lượt bật của một tên đi liền nhau, đổi bên chạy trước theo từng tên, để mô hình trôi không nghiêng về một bên. */
+const lichChay = (ds) => ds.flatMap((ca, i) => (i & 1 ? [true, false] : [false, true]).map((bat) => ({ ca, bat })));
+
 /** Ghi lại kết quả đủ của động cơ (câu trả lời cho khách đã bỏ số đo). Phải gọi trước khi nạp api/classify.js. */
-export const gheDongCo = () => gheMay({ gates: {}, dongCo: require('../lib/classify.js') });
+export const gheDongCo = () => {
+  const dongCo = require('../lib/classify.js'); const goc = dongCo.classify; const may = { cho: null, tho: null };
+  dongCo.classify = (...a) => { const p = Promise.resolve(goc(...a)).then((kq) => { may.tho = kq; return kq; }); may.cho = p.catch(() => {}); return p; };
+  return may;
+};
 
 /** Một lượt qua cửa /api/classify; ghi mã, câu hỏi lại, số đo Bước 0, và nguyên văn các câu đã gửi ra máy tìm (để người đọc soát riêng tư). */
 export async function motLuot({ handler, may: dongCo, khoa, ca, bat }) {
@@ -46,8 +53,8 @@ async function chinh() {
   const khoa = String(process.env.HS_SERVICE_TOKENS || '').split(',').map((s) => s.trim()).find((s) => s.startsWith('cong-oz:'))?.slice(8); if (!khoa) return dung('Không thấy khoá dịch vụ "cong-oz" trong HS_SERVICE_TOKENS của tiến trình này.');
   if (process.env.HS_CLASSIFY_ENGINE !== 'loop') return dung('Cần HS_CLASSIFY_ENGINE=loop như máy thật.');
   Object.assign(process.env, TAT_KHI_DO); const may = gheDongCo(); const handler = require('../api/classify.js'); const loiLien = { true: 0, false: 0 }; const ra = [];
-  for (const { ca, trangThai } of lichChay(ds, 1)) {
-    const r = await motLuot({ handler, may, khoa, ca, bat: trangThai === 'BAT' }); ra.push(r); fs.appendFileSync(tepRa, `${JSON.stringify(r)}\n`);
+  for (const { ca, bat } of lichChay(ds)) {
+    const r = await motLuot({ handler, may, khoa, ca, bat }); ra.push(r); fs.appendFileSync(tepRa, `${JSON.stringify(r)}\n`);
     console.log(`${r.maCa} ${r.bat ? 'bật' : 'tắt'}: ${r.loi ?? r.ma ?? 'không mã'} · ${r.status ?? ''} · ${r.ms} ms${!r.bat ? '' : r.traWeb.trangThai === 'KHONG_CHAY' ? ` · không chạy Bước 0 (${r.traWeb.lyDo})` : ` · Bước 0: ${r.traWeb.trangThai}, ${r.traWeb.soTrang ?? 0} trang`}`);
     if (r.traWeb?.trangThai === 'BO_QUA_RIENG_TU') return dung('Bật mà Bước 0 bị bỏ qua: máy này chưa mở HS_KHACH_MO_CHUOI_AI cho khoá dịch vụ. Dừng, chưa đo được gì.');
     loiLien[r.bat] = r.loi ? loiLien[r.bat] + 1 : 0; if (loiLien.true + loiLien.false >= 3) { console.error(`AI hay máy tìm đang lỗi (${r.loi}), dừng: số đo tới đây không dùng để so.`); return 3; }

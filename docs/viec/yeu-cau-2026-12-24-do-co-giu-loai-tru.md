@@ -1,5 +1,7 @@
 # Yêu cầu: chạy 78 lượt đo cờ `HS_SO_TAY_GIU_LOAI_TRU` trong container riêng trên `.120` — gửi: quản trị server — từ: DA-HS (hs-code-api)
 
+> **Cập nhật 25/12/2026 (#3330): phiếu đã xong, đừng chạy lại.** Quản trị server đo đủ 78 lượt, 0 lỗi: tắt đúng nhóm 35 trên 39, bật 34 trên 39, không ca nào tốt lên theo đa số. Công tắc và công cụ đo đã gỡ khỏi mã; cần xem lại thì lấy từ lịch sử git (`9502c9ff4`). Phần dưới là ghi chép, không làm theo.
+
 **Mục đích:** có số đo bằng đúng chuỗi mô hình máy thật (Luật L1) trước khi xét bật cờ. Cờ giữ dòng bộ phận và lời loại trừ trong sổ tay gửi mô hình; hiện dòng bộ phận bị rơi ở 38 sổ tay. Bộ ca, cách đọc kết quả: [`docs/van-hanh/bo-ca-do-co-giu-loai-tru.md`](../van-hanh/bo-ca-do-co-giu-loai-tru.md).
 
 **CEO đã đồng ý ngày 24/12/2026:** chạy 78 lượt trên máy thật, dùng chung hạn mức mô hình với khách. Lời đồng ý này chỉ cho lượt đo. **Không** bao gồm bật cờ cho dịch vụ đang phục vụ khách, sửa `hs.env`, hay deploy lại dịch vụ.
