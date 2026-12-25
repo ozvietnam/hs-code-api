@@ -176,6 +176,8 @@ check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(l
 for (const [vao, ra] of [
   ['data/tax.json#64041190', 'Biểu thuế xuất nhập khẩu, mục 64041190'],
   ['data/luat-goc/nhom.jsonl#8471', 'Chú giải chi tiết nhóm HS 2022, mục 8471'],
+  ['data/luat-goc/bieu.jsonl#8545', 'Biểu thuế xuất nhập khẩu, mục 8545'],
+  ['data/luat-goc/sen.jsonl và data/luat-goc/chuong.jsonl#84', 'Chú giải bổ sung AHTN (SEN) và Chú giải Phần và Chương HS 2022, mục 84'],
   ['Khớp (data/so-tay/6404.json), xem thêm', 'Khớp (Sổ tay chú giải HS 2022), xem thêm'],
   ['lib/soat-luat-re.js#nghiBoMachKhai8542', 'Dữ liệu OZ'],
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],

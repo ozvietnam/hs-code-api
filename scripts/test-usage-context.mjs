@@ -77,6 +77,10 @@ const r9 = await withUsage(() => geminiGenerateJson({ systemPrompt: 's', userPro
 check('gemini: json vẫn trả như cũ', r9.result.json.a === 1);
 check('gemini: ghi usage từ usageMetadata', r9.usage.length === 1 && r9.usage[0].provider === 'gemini' && r9.usage[0].inputTokens === 21 && r9.usage[0].outputTokens === 5 && /gemini-2.5-flash/.test(r9.usage[0].model), JSON.stringify(r9.usage));
 
+globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"a":1}' }] } }], usageMetadata: { promptTokenCount: 21, candidatesTokenCount: 5, thoughtsTokenCount: 40 } }) });
+const r9b = await withUsage(() => geminiGenerateJson({ systemPrompt: 's', userPrompt: 'u', modelEnv: 'X_MODEL', defaultModel: 'gemini-2.5-flash' }));
+check('gemini: token suy nghĩ cộng vào token ra (tính tiền như token ra)', r9b.usage[0]?.outputTokens === 45, JSON.stringify(r9b.usage));
+
 globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"a":1}' }] } }] }) });
 const r10 = await withUsage(() => geminiGenerateJson({ systemPrompt: 's', userPrompt: 'u', modelEnv: 'X_MODEL', defaultModel: 'gemini-2.5-flash' }));
 check('gemini: thiếu usageMetadata → -1', r10.usage[0]?.inputTokens === -1 && r10.usage[0]?.outputTokens === -1, JSON.stringify(r10.usage));
