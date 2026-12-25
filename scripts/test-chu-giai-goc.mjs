@@ -226,6 +226,563 @@ for (const rel of ['lib/chu-giai-goc.js', 'lib/gir-notes.js', 'lib/notes-coverag
 const covGlobal = getNotesCoverage();
 kiem('getNotesCoverage() đếm trực tiếp từ kho luật gốc', covGlobal.bySection === 9 && covGlobal.byHeading >= 1200 && covGlobal.byNational >= 10000, JSON.stringify(covGlobal));
 
+// ── 6. Cổng chặn require/import mới tới chú giải thô (#3228 Việc 1 — danh sách chỉ giảm dần) ──────────────
+// Nguyên tắc Một nguồn tri thức (#3228): mọi đường mới trong api/ và lib/ đọc chú giải qua sổ tay,
+// không tự nạp chu-giai-goc / gir-notes / explanatory-notes-index ngoài danh sách cho phép trên origin/main.
+// Kiểm theo quan hệ tập con (thucTe ⊆ choPhep): thêm tệp mới -> ĐỎ ngay; gỡ bớt tệp cũ -> vẫn XANH.
+const CHO_PHEP_CHU_GIAI_GOC = new Set([
+  'api/notes.js',
+  'lib/do-thi/hoi-truoc-4so.js',
+  'lib/engine-loop.js',
+  'lib/evidence-pack.js',
+  'lib/gir-notes.js',
+  'lib/notes-coverage.js',
+  'lib/notes-gon.js',
+]);
+const CHO_PHEP_GIR_NOTES = new Set([
+  'api/notes.js',
+  'lib/admin-overview.js',
+  'lib/kg-stats.js',
+]);
+const CHO_PHEP_EXPLANATORY_NOTES_INDEX = new Set([]);
+
+const CHO_PHEP_CHU_GIAI_THO = Object.freeze({
+  'chu-giai-goc': CHO_PHEP_CHU_GIAI_GOC,
+  'gir-notes': CHO_PHEP_GIR_NOTES,
+  'explanatory-notes-index': CHO_PHEP_EXPLANATORY_NOTES_INDEX,
+});
+const RE_TIEN_TO_NAP = /(?:^|[^A-Za-z0-9_$.]|\.\.\.)(?:(?:module\s*\.\s*)?require(?:\s*\.\s*resolve)?\s*\(|import\s*\(|from|import)$/;
+const RE_MUC_TIEU_CHU_GIAI = /(?:^|\/)(chu-giai-goc|gir-notes|explanatory-notes-index)(?:\.(?:js|mjs|cjs))?$/;
+const TU_KHOA_TRUOC_REGEX = new Set([
+  'return', 'throw', 'case', 'in', 'instanceof', 'typeof', 'void',
+  'delete', 'new', 'of', 'yield', 'await', 'else', 'do', 'default',
+]);
+const TU_KHOA_NGOAC_DIEU_KHIEN = new Set(['if', 'while', 'for', 'with']);
+const DAU_CAU_TRUOC_REGEX = new Set([',', ';', ':', '=', '?', '!', '&', '|', '^', '~', '+', '-', '*', String.fromCharCode(37), '<', '>', '/']);
+
+/** Liệt kê đệ quy mọi tệp mã .js/.mjs/.cjs dưới một thư mục (đường dẫn POSIX tương đối so với ROOT). */
+function lietKeTepMa(thuMuc) {
+  const ra = [];
+  const goc = path.join(ROOT, thuMuc);
+  if (!fs.existsSync(goc)) return ra;
+  const duyet = (rel) => {
+    for (const e of fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true })) {
+      const p = path.posix.join(rel, e.name);
+      if (e.isDirectory()) {
+        if (e.name !== 'node_modules') duyet(p);
+      } else if (/\.(js|mjs|cjs)$/.test(e.name)) {
+        ra.push(p);
+      }
+    }
+  };
+  duyet(thuMuc);
+  return ra.sort();
+}
+
+/**
+ * Tách các đường dẫn module thật trong lệnh require / require.resolve / import / from của mã JS/MJS/CJS.
+ * Quét đầy đủ chú thích (//, /* ... *\/), regex literal (/.../ có lớp ký tự [...]), chuỗi đơn/kép và
+ * template literal có biểu thức ${...} lồng nhau để không lệch pha và không báo giả.
+ */
+function trichDuongDanNap(maNguon) {
+  const s = String(maNguon || '');
+  const n = s.length;
+  const ketQua = [];
+  let maTruoc = '';
+  let choPhepRegex = true;
+  let truocLaDauCham = false;
+  let tuKhoaVuaDoc = '';
+  const nganNgoac = [];
+  const ngoacTemplate = [];
+  let i = 0;
+
+  const giuDuoi = (doan) => {
+    maTruoc += doan;
+    if (maTruoc.length > 96) maTruoc = maTruoc.slice(-64);
+  };
+
+  /** Đọc phần chữ của template literal tới ` đóng hoặc ${ mở biểu thức. */
+  const docPhanTemplate = () => {
+    let val = '';
+    while (i < n && s[i] !== '`') {
+      if (s[i] === '\\' && i + 1 < n) {
+        val += s[i + 1];
+        i += 2;
+        continue;
+      }
+      if (s[i] === '$' && s[i + 1] === '{') {
+        ngoacTemplate.push(1);
+        i += 2;
+        choPhepRegex = true;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        maTruoc = '';
+        return { dong: false, val };
+      }
+      val += s[i];
+      i += 1;
+    }
+    if (i < n && s[i] === '`') i += 1;
+    return { dong: true, val };
+  };
+
+  while (i < n) {
+    const ch = s[i];
+    const tiep = s[i + 1];
+
+    // Khoảng trắng: giữ nguyên trạng thái choPhepRegex / truocLaDauCham / tuKhoaVuaDoc
+    if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f' || ch === '\v') {
+      giuDuoi(' ');
+      i += 1;
+      continue;
+    }
+    // Chú thích dòng // ... hoặc dòng shebang #!... ở đầu tệp
+    if ((ch === '/' && tiep === '/') || (i === 0 && ch === '#' && tiep === '!')) {
+      i += 2;
+      while (i < n && s[i] !== '\n') i += 1;
+      giuDuoi(' ');
+      continue;
+    }
+    // Chú thích khối /* ... */
+    if (ch === '/' && tiep === '*') {
+      i += 2;
+      while (i < n && !(s[i] === '*' && s[i + 1] === '/')) i += 1;
+      i += 2;
+      giuDuoi(' ');
+      continue;
+    }
+    // Regex literal /.../[flags] (chỉ khi vị trí ngữ pháp cho phép mở regex, không phải phép chia)
+    if (ch === '/' && choPhepRegex) {
+      i += 1;
+      let trongLop = false;
+      while (i < n) {
+        const c = s[i];
+        if (c === '\\' && i + 1 < n) {
+          i += 2;
+          continue;
+        }
+        if (c === '[') {
+          trongLop = true;
+          i += 1;
+          continue;
+        }
+        if (c === ']') {
+          trongLop = false;
+          i += 1;
+          continue;
+        }
+        if (c === '/' && !trongLop) {
+          i += 1;
+          while (i < n && /[a-zA-Z]/.test(s[i])) i += 1;
+          break;
+        }
+        if (c === '\n' || c === '\r') break;
+        i += 1;
+      }
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      maTruoc = '';
+      continue;
+    }
+    // Chuỗi đơn / kép
+    if (ch === "'" || ch === '"') {
+      const dau = ch;
+      i += 1;
+      let val = '';
+      while (i < n && s[i] !== dau) {
+        if (s[i] === '\\' && i + 1 < n) {
+          val += s[i + 1];
+          i += 2;
+          continue;
+        }
+        val += s[i];
+        i += 1;
+      }
+      if (i < n) i += 1;
+      if (RE_TIEN_TO_NAP.test(maTruoc.trimEnd())) {
+        ketQua.push(val);
+      }
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      maTruoc = '';
+      continue;
+    }
+    // Template literal `...` (hỗ trợ biểu thức ${...} lồng regex/chuỗi/template)
+    if (ch === '`') {
+      const tienTo = maTruoc.trimEnd();
+      i += 1;
+      const phan = docPhanTemplate();
+      if (phan.dong) {
+        if (RE_TIEN_TO_NAP.test(tienTo)) {
+          ketQua.push(phan.val);
+        }
+        choPhepRegex = false;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        maTruoc = '';
+      }
+      continue;
+    }
+    // Ngoặc nhọn { / } (phối hợp đóng biểu thức ${...} của template literal)
+    if (ch === '{') {
+      if (ngoacTemplate.length > 0) ngoacTemplate[ngoacTemplate.length - 1] += 1;
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    if (ch === '}') {
+      if (ngoacTemplate.length > 0) {
+        ngoacTemplate[ngoacTemplate.length - 1] -= 1;
+        if (ngoacTemplate[ngoacTemplate.length - 1] === 0) {
+          ngoacTemplate.pop();
+          i += 1;
+          const phan = docPhanTemplate();
+          if (phan.dong) {
+            choPhepRegex = false;
+            truocLaDauCham = false;
+            tuKhoaVuaDoc = '';
+            maTruoc = '';
+          }
+          continue;
+        }
+      }
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    // Ngoặc tròn ( / ): phân biệt if (...)/while (...)/for (...)/with (...) với biểu thức (a + b) / 2
+    if (ch === '(') {
+      nganNgoac.push(TU_KHOA_NGOAC_DIEU_KHIEN.has(tuKhoaVuaDoc));
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    if (ch === ')') {
+      const laDieuKhien = nganNgoac.length > 0 ? nganNgoac.pop() : false;
+      choPhepRegex = laDieuKhien;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    // Ngoặc vuông [ / ]
+    if (ch === '[') {
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    if (ch === ']') {
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    // Toán tử ++ / -- (sau x++ hay x-- luôn là phép chia, không thể mở regex)
+    if ((ch === '+' && tiep === '+') || (ch === '-' && tiep === '-')) {
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch + tiep);
+      i += 2;
+      continue;
+    }
+    // Toán tử spread ... hoặc dấu chấm truy cập thuộc tính .
+    if (ch === '.') {
+      if (tiep === '.' && s[i + 2] === '.') {
+        choPhepRegex = true;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        giuDuoi('...');
+        i += 3;
+        continue;
+      }
+      if (tiep && tiep >= '0' && tiep <= '9') {
+        let j = i + 1;
+        while (j < n && /[0-9eE_+-]/.test(s[j])) {
+          if ((s[j] === '+' || s[j] === '-') && s[j - 1] !== 'e' && s[j - 1] !== 'E') break;
+          j += 1;
+        }
+        choPhepRegex = false;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        giuDuoi(s.slice(i, j));
+        i = j;
+        continue;
+      }
+      choPhepRegex = false;
+      truocLaDauCham = true;
+      tuKhoaVuaDoc = '';
+      giuDuoi('.');
+      i += 1;
+      continue;
+    }
+    // Số (thập phân, hex, nhị phân, bát phân, BigInt)
+    if (ch >= '0' && ch <= '9') {
+      let j = i + 1;
+      while (j < n && /[0-9a-fA-FxXoObBn_eE+-]/.test(s[j])) {
+        if ((s[j] === '+' || s[j] === '-') && s[j - 1] !== 'e' && s[j - 1] !== 'E') break;
+        j += 1;
+      }
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(s.slice(i, j));
+      i = j;
+      continue;
+    }
+    // Định danh / từ khóa (gồm ký tự Unicode tiếng Việt)
+    if (/[A-Za-z_$]/.test(ch) || ch.charCodeAt(0) >= 0x80) {
+      let j = i + 1;
+      while (j < n && (/[A-Za-z0-9_$]/.test(s[j]) || s.charCodeAt(j) >= 0x80)) j += 1;
+      const tu = s.slice(i, j);
+      choPhepRegex = !truocLaDauCham && TU_KHOA_TRUOC_REGEX.has(tu);
+      tuKhoaVuaDoc = truocLaDauCham ? '' : tu;
+      truocLaDauCham = false;
+      giuDuoi(tu);
+      i = j;
+      continue;
+    }
+    // Các dấu câu / toán tử còn lại (gồm phép chia / khi choPhepRegex === false)
+    choPhepRegex = DAU_CAU_TRUOC_REGEX.has(ch);
+    truocLaDauCham = false;
+    tuKhoaVuaDoc = '';
+    giuDuoi(ch);
+    i += 1;
+  }
+  return ketQua;
+}
+
+/** Quét danh sách [{ tep, maNguon }] và kiểm quan hệ tập con (thucTe ⊆ choPhep) cho 3 mô-đun chú giải thô. */
+function kiemCongChanChuGiaiTho(danhSachTep, choPhep = CHO_PHEP_CHU_GIAI_THO) {
+  const thucTe = {
+    'chu-giai-goc': [],
+    'gir-notes': [],
+    'explanatory-notes-index': [],
+  };
+  for (const { tep, maNguon } of danhSachTep) {
+    const thayTrongTep = new Set();
+    for (const spec of trichDuongDanNap(maNguon)) {
+      const m = RE_MUC_TIEU_CHU_GIAI.exec(spec.trim());
+      if (m) thayTrongTep.add(m[1]);
+    }
+    for (const muc of thayTrongTep) {
+      thucTe[muc].push(tep);
+    }
+  }
+  const viPham = {};
+  for (const muc of Object.keys(thucTe)) {
+    thucTe[muc].sort();
+    const tapChoPhep = choPhep[muc] || new Set();
+    viPham[muc] = thucTe[muc].filter((tep) => !tapChoPhep.has(tep));
+  }
+  const dat = Object.values(viPham).every((ds) => ds.length === 0);
+  return { dat, thucTe, viPham };
+}
+
+const dsTepSanPham = [...lietKeTepMa('api'), ...lietKeTepMa('lib')].map((tep) => ({
+  tep,
+  maNguon: fs.readFileSync(path.join(ROOT, tep), 'utf8'),
+}));
+const kqCongChan = kiemCongChanChuGiaiTho(dsTepSanPham);
+
+kiem(
+  `#3228: 0 tệp trong api/ và lib/ nạp explanatory-notes-index (khoá cứng 0)`,
+  kqCongChan.thucTe['explanatory-notes-index'].length === 0 && kqCongChan.viPham['explanatory-notes-index'].length === 0,
+  kqCongChan.thucTe['explanatory-notes-index'].join(', '),
+);
+kiem(
+  `#3228: chu-giai-goc chỉ nạp trong danh sách cho phép giảm dần (${kqCongChan.thucTe['chu-giai-goc'].length}/${CHO_PHEP_CHU_GIAI_GOC.size} tệp)`,
+  kqCongChan.viPham['chu-giai-goc'].length === 0 && kqCongChan.thucTe['chu-giai-goc'].length <= CHO_PHEP_CHU_GIAI_GOC.size,
+  `tệp mới ngoài danh sách: ${kqCongChan.viPham['chu-giai-goc'].join(', ')}`,
+);
+kiem(
+  `#3228: gir-notes chỉ nạp trong danh sách cho phép giảm dần (${kqCongChan.thucTe['gir-notes'].length}/${CHO_PHEP_GIR_NOTES.size} tệp)`,
+  kqCongChan.viPham['gir-notes'].length === 0 && kqCongChan.thucTe['gir-notes'].length <= CHO_PHEP_GIR_NOTES.size,
+  `tệp mới ngoài danh sách: ${kqCongChan.viPham['gir-notes'].join(', ')}`,
+);
+
+// Ca kiểm ngược (unit test) trên hàm quét: bắt đỏ ngay khi có tệp mới, không báo giả comment/chuỗi, xanh khi giảm dần.
+const kqGiaCgg = kiemCongChanChuGiaiTho([
+  { tep: 'lib/foo-moi.js', maNguon: "const cg = require('./chu-giai-goc');\n" },
+]);
+kiem(
+  'CA NGƯỢC #3228: tệp giả lib/foo-moi.js require("./chu-giai-goc") bị bắt ĐỎ ngay',
+  !kqGiaCgg.dat && kqGiaCgg.viPham['chu-giai-goc'].includes('lib/foo-moi.js'),
+  JSON.stringify(kqGiaCgg.viPham),
+);
+
+const kqGiaGir = kiemCongChanChuGiaiTho([
+  { tep: 'lib/foo-moi.js', maNguon: "const gn = require('./gir-notes');\n" },
+  { tep: 'lib/bar-moi.mjs', maNguon: "import { buildNoteChain } from './gir-notes.js';\n" },
+]);
+kiem(
+  'CA NGƯỢC #3228: tệp giả require/import gir-notes bị bắt ĐỎ ngay',
+  !kqGiaGir.dat
+    && kqGiaGir.viPham['gir-notes'].includes('lib/foo-moi.js')
+    && kqGiaGir.viPham['gir-notes'].includes('lib/bar-moi.mjs'),
+  JSON.stringify(kqGiaGir.viPham),
+);
+
+const kqGiaEn = kiemCongChanChuGiaiTho([
+  { tep: 'lib/foo-moi.js', maNguon: "const en = require('./explanatory-notes-index');\n" },
+  { tep: 'api/moi.js', maNguon: "const p = import('../lib/explanatory-notes-index.js');\n" },
+]);
+kiem(
+  'CA NGƯỢC #3228: tệp giả require/import explanatory-notes-index bị bắt ĐỎ ngay',
+  !kqGiaEn.dat
+    && kqGiaEn.viPham['explanatory-notes-index'].includes('lib/foo-moi.js')
+    && kqGiaEn.viPham['explanatory-notes-index'].includes('api/moi.js'),
+  JSON.stringify(kqGiaEn.viPham),
+);
+
+const kqComment = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-comment.js',
+    maNguon: [
+      "// không gọi require('./chu-giai-goc')",
+      "/* không dùng require('./gir-notes') hay import x from './explanatory-notes-index' */",
+      "const ghiChu = \"require('./chu-giai-goc') và import x from './gir-notes'\";",
+      'module.exports = ghiChu;',
+    ].join('\n'),
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: comment //, block /* */ và chuỗi mô tả nhắc require("./chu-giai-goc") KHÔNG báo giả',
+  kqComment.dat
+    && kqComment.thucTe['chu-giai-goc'].length === 0
+    && kqComment.thucTe['gir-notes'].length === 0
+    && kqComment.thucTe['explanatory-notes-index'].length === 0,
+  JSON.stringify(kqComment.thucTe),
+);
+
+const kqGiamDan = kiemCongChanChuGiaiTho(
+  dsTepSanPham.filter((x) => x.tep !== 'lib/evidence-pack.js'),
+);
+kiem(
+  'CA GIẢM DẦN #3228: gỡ bớt 1 tệp khỏi tập hiện hành (lib/evidence-pack.js) cổng vẫn XANH',
+  kqGiamDan.dat
+    && kqGiamDan.thucTe['chu-giai-goc'].length === kqCongChan.thucTe['chu-giai-goc'].length - 1,
+  JSON.stringify(kqGiamDan.viPham),
+);
+
+// Ca kiểm ngược regex literal, phép chia và template lồng nhau (không bỏ lọt, không báo giả).
+const kqRegexQuote = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-regex-quote.js',
+    maNguon: "const strip = (s) => s.replace(/[\"'…]/g, '');\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: require("./chu-giai-goc") sau regex chứa dấu nháy /["\'…]/g bị bắt ĐỎ ngay',
+  !kqRegexQuote.dat && kqRegexQuote.viPham['chu-giai-goc'].includes('lib/foo-regex-quote.js'),
+  JSON.stringify(kqRegexQuote.viPham),
+);
+
+const kqRegexSlashStar = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-regex-slash-star.js',
+    maNguon: "const re = /[/*]/;\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: require("./chu-giai-goc") sau regex /[/*]/ bị bắt ĐỎ ngay',
+  !kqRegexSlashStar.dat && kqRegexSlashStar.viPham['chu-giai-goc'].includes('lib/foo-regex-slash-star.js'),
+  JSON.stringify(kqRegexSlashStar.viPham),
+);
+
+const kqRegexKhongBaoGia = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-regex-sach.js',
+    maNguon: "const re = /'/;\nconst msg = 'không được dùng require(\"./chu-giai-goc\") ở đây';\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: chuỗi nhắc require("./chu-giai-goc") sau regex /\'/ KHÔNG báo giả',
+  kqRegexKhongBaoGia.dat && kqRegexKhongBaoGia.thucTe['chu-giai-goc'].length === 0,
+  JSON.stringify(kqRegexKhongBaoGia.thucTe),
+);
+
+const kqPhepChia = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-phep-chia.js',
+    maNguon: "const a = 10 / 2; const b = 'x' / 3; const c = a++ / 2; if (a > 0) /[\"']/.test('z');\nconst s = `${`inner ${/[\"']/.test('q')}`}`;\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: require("./chu-giai-goc") sau phép chia, x++ / 2, if (...) /.../ và template lồng nhau bị bắt ĐỎ ngay',
+  !kqPhepChia.dat && kqPhepChia.viPham['chu-giai-goc'].includes('lib/foo-phep-chia.js'),
+  JSON.stringify(kqPhepChia.viPham),
+);
+
+const kqSpreadRequire = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-spread.js',
+    maNguon: "module.exports = { ...require('./chu-giai-goc') };\n",
+  },
+]);
+const kqObjRequire = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-obj-require.js',
+    maNguon: "const x = obj.require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: spread ...require("./chu-giai-goc") bị bắt ĐỎ, còn obj.require("./chu-giai-goc") vẫn XANH',
+  !kqSpreadRequire.dat
+    && kqSpreadRequire.viPham['chu-giai-goc'].includes('lib/foo-spread.js')
+    && kqObjRequire.dat
+    && kqObjRequire.thucTe['chu-giai-goc'].length === 0,
+  JSON.stringify({ spread: kqSpreadRequire.viPham, obj: kqObjRequire.thucTe }),
+);
+
+const kqExportDefaultRegex = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-default-regex.mjs',
+    maNguon: "export default /'/;\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+const kqObjDefaultDiv = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-obj-default-div.js',
+    maNguon: "const x = obj.default / 2;\nconst msg = \"không dùng require('./chu-giai-goc')\";\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: export default /\'/ sau đó require("./chu-giai-goc") bị bắt ĐỎ, còn obj.default / 2 không lệch pha',
+  !kqExportDefaultRegex.dat
+    && kqExportDefaultRegex.viPham['chu-giai-goc'].includes('lib/foo-default-regex.mjs')
+    && kqObjDefaultDiv.dat
+    && kqObjDefaultDiv.thucTe['chu-giai-goc'].length === 0,
+  JSON.stringify({ expDef: kqExportDefaultRegex.viPham, objDef: kqObjDefaultDiv.thucTe }),
+);
+
+const tepBoLotProbe = dsTepSanPham.filter(({ maNguon }) => {
+  const ds = trichDuongDanNap(`${maNguon}\nconst __probe = require('./chu-giai-goc');\n`);
+  return !ds.includes('./chu-giai-goc');
+});
+kiem(
+  `CA NGƯỢC #3228: nối thử require("./chu-giai-goc") vào cuối toàn bộ ${dsTepSanPham.length}/${dsTepSanPham.length} tệp api/+lib/ bắt đủ ${dsTepSanPham.length}/${dsTepSanPham.length} (0 bỏ lọt)`,
+  dsTepSanPham.length > 0 && tepBoLotProbe.length === 0,
+  `bỏ lọt ${tepBoLotProbe.length} tệp: ${tepBoLotProbe.map((x) => x.tep).join(', ')}`,
+);
+
 if (process.argv.includes('--thong-ke')) {
   console.log('\n=== THỐNG KÊ M-21 ===');
   console.log(JSON.stringify({
@@ -236,6 +793,7 @@ if (process.argv.includes('--thong-ke')) {
     loiNgoaiKho,
     size8481Bytes: size8481,
     getNotesCoverage: covGlobal,
+    congChanChuGiaiTho: kqCongChan.thucTe,
   }, null, 2));
 }
 

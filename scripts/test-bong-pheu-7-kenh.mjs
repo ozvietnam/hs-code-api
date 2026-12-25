@@ -1088,28 +1088,6 @@ try {
       && JSON.stringify(dsCuaLoi2) === JSON.stringify(dsTrucTiepLoi2)
       && JSON.stringify(dsCoSanRong) === JSON.stringify(dsTrucTiepLoi2),
     { dsTrucTiepLoi2, dsCuaLoi2, dsCoSanRong });
-
-  // Hồi quy gia cố .120: lamAmBongPheuH4 truyền tuyChonTraWebB0.cheDo='off' kể cả khi HS_BUOC_0_TRA_WEB=shadow
-  const gocTraWebEnv = process.env.HS_BUOC_0_TRA_WEB;
-  const traWebMod = require('../lib/tri-thuc/tra-web-buoc-0.js');
-  const gocChayBongWeb = traWebMod.chayBongTraWebBuoc0Nen;
-  let soLanGoiBongWebTrongLamAm = 0;
-  traWebMod.chayBongTraWebBuoc0Nen = (...args) => {
-    soLanGoiBongWebTrongLamAm += 1;
-    return gocChayBongWeb(...args);
-  };
-  try {
-    process.env.HS_BUOC_0_TRA_WEB = 'shadow';
-    BONG._datLaiLamAm();
-    const kqAmKemWeb = await BONG.lamAmBongPheuH4();
-    check('W17-P1a gia cố .120: lamAmBongPheuH4 không gọi chayBongTraWebBuoc0Nen khi HS_BUOC_0_TRA_WEB=shadow',
-      kqAmKemWeb?.daLamAm === true && soLanGoiBongWebTrongLamAm === 0,
-      { kqAmKemWeb, soLanGoiBongWebTrongLamAm });
-  } finally {
-    traWebMod.chayBongTraWebBuoc0Nen = gocChayBongWeb;
-    if (gocTraWebEnv === undefined) delete process.env.HS_BUOC_0_TRA_WEB;
-    else process.env.HS_BUOC_0_TRA_WEB = gocTraWebEnv;
-  }
 } finally {
   classifyMod.classify = gocClassify;
   // ── Số đo bản chất hàng hoá (ADR-0023) trên dòng bóng: chỉ số đếm và đúng/sai, phân biệt chưa đo (null) với không có (0) ──

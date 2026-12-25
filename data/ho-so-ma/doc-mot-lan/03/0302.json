@@ -6,7 +6,7 @@
     "chuong": "03",
     "ten": "Cá, tươi hoặc ướp lạnh, trừ phi-lê cá (fillets) và các loại thịt cá khác thuộc nhóm 03.04",
     "nguoiDoc": "gemini-4-neon-high",
-    "vanTayGoi": "e2c6b3367a3859d6976b95d5d5d52531f14d849b138d4081d764ea63afbc0b08",
+    "vanTayGoi": "b732af159c2fa44224d90aa97a9efbdb6fbf2cec4c885efd5a920290c15ea5b0",
     "canCu": [
       {
         "idCau": "bieu:0302#1",
@@ -522,6 +522,23 @@
             "vanTay": "f739302ad1e12ce667fd7c906cbc963ca9efad89480dd47a80c06e7cfb3602b4"
           }
         ]
+      },
+      {
+        "nhom": "bieu:2939",
+        "tenNhom": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+        "lyDo": "Alkaloit là hợp chất hữu cơ thuộc Chương 29, không phải cá tươi hoặc ướp lạnh; máy chỉ khớp chữ trong một dòng liệt kê tên loài cá.",
+        "canCu": [
+          {
+            "idCau": "bieu:0302#1",
+            "trich": "Cá, tươi hoặc ướp lạnh, trừ phi-lê cá (fillets) và các loại thịt cá khác thuộc nhóm 03.04",
+            "vanTay": "b92c3e09fd23a556bd0ba4cabd187ba7fba137d5b1098d98bd0d69fd7075b021"
+          },
+          {
+            "idCau": "bieu:2939#1",
+            "trich": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+            "vanTay": "28bade17c4617bc1290c6b51006183a090f9335a6611532ce2e47169515bdf58"
+          }
+        ]
       }
     ],
     "trucPhanNhom": [
@@ -609,7 +626,7 @@
       }
     ],
     "vanTayGoiLanDocDau": "e2c6b3367a3859d6976b95d5d5d52531f14d849b138d4081d764ea63afbc0b08",
-    "ghiChuVanTayGoi": "Đọc lần đầu từ goi/03/0302.json"
+    "ghiChuVanTayGoi": "Đọc lần đầu từ goi/03/0302.json. Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: khongCanhTranh 29.39; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

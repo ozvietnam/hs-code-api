@@ -5,7 +5,7 @@
     "nut": "bieu:3004",
     "ten": "Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm các sản phẩm đã hoặc chưa pha trộn dùng cho phòng bệnh hoặc chữa bệnh, đã được đóng gói theo liều lượng (kể cả các sản phẩm thuộc loại dùng để hấp thụ qua da) hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ",
     "nguoiDoc": "gemini-4-neon-high",
-    "vanTayGoi": "b93f41045ebf649db89cc9a00ab5904f37d6f02710a87482c881fde201043eb6",
+    "vanTayGoi": "c616ea36b7f71354813a7b477811beacb790295018255c103bf3486b427380bc",
     "canCu": [
       {
         "idCau": "bieu:3004#1",
@@ -353,6 +353,28 @@
             "vanTay": "5a2b191f033537daf0664b84550514aba1a93a683139add4eb3d493d8b73467c"
           }
         ]
+      },
+      {
+        "nhom": "bieu:2939",
+        "tenNhom": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+        "phanRanh": "Alkaloit chưa đóng liều hoặc đóng gói bán lẻ làm thuốc thuộc 29.39; thuốc chứa alkaloit đã đóng gói theo liều lượng hoặc để bán lẻ thuộc 30.04 (Chú giải 2 Phần VI).",
+        "canCu": [
+          {
+            "idCau": "bieu:2939#1",
+            "trich": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+            "vanTay": "28bade17c4617bc1290c6b51006183a090f9335a6611532ce2e47169515bdf58"
+          },
+          {
+            "idCau": "bieu:30044#1",
+            "trich": "- Loại khác, chứa alkaloit hoặc các dẫn xuất của chúng:",
+            "vanTay": "8d5d5236ece49aa87d0d4dcbe4f77177a5a61b63db6ec1ebe9f287e3705f9776"
+          },
+          {
+            "idCau": "phan:VI:cg:2#1",
+            "trich": "2. Theo Chú giải 1 ở trên, các mặt hàng xếp vào các nhóm 30.04, 30.05, 30.06, 32.12, 33.03, 33.04, 33.05, 33.06, 33.07, 35.06, 37.07 hoặc 38.08 vì đã được đóng gói theo liều lượng hoặc đóng gói để bán lẻ được xếp vào các nhóm đó và không xếp vào bất cứ nhóm nào khác của Danh mục.",
+            "vanTay": "0648dac1dcffaaa5aadb12a32fc19c23ff0dd14d1240cf5158b61e59b2677a66"
+          }
+        ]
       }
     ],
     "khongCanhTranh": [
@@ -480,7 +502,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "b93f41045ebf649db89cc9a00ab5904f37d6f02710a87482c881fde201043eb6",
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: canhTranh 29.39; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {
