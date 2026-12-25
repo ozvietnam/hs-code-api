@@ -251,11 +251,11 @@ const CHO_PHEP_CHU_GIAI_THO = Object.freeze({
   'gir-notes': CHO_PHEP_GIR_NOTES,
   'explanatory-notes-index': CHO_PHEP_EXPLANATORY_NOTES_INDEX,
 });
-const RE_TIEN_TO_NAP = /(?:^|[^A-Za-z0-9_$.])(?:(?:module\s*\.\s*)?require(?:\s*\.\s*resolve)?\s*\(|import\s*\(|from|import)$/;
+const RE_TIEN_TO_NAP = /(?:^|[^A-Za-z0-9_$.]|\.\.\.)(?:(?:module\s*\.\s*)?require(?:\s*\.\s*resolve)?\s*\(|import\s*\(|from|import)$/;
 const RE_MUC_TIEU_CHU_GIAI = /(?:^|\/)(chu-giai-goc|gir-notes|explanatory-notes-index)(?:\.(?:js|mjs|cjs))?$/;
 const TU_KHOA_TRUOC_REGEX = new Set([
   'return', 'throw', 'case', 'in', 'instanceof', 'typeof', 'void',
-  'delete', 'new', 'of', 'yield', 'await', 'else', 'do',
+  'delete', 'new', 'of', 'yield', 'await', 'else', 'do', 'default',
 ]);
 const TU_KHOA_NGOAC_DIEU_KHIEN = new Set(['if', 'while', 'for', 'with']);
 const DAU_CAU_TRUOC_REGEX = new Set([',', ';', ':', '=', '?', '!', '&', '|', '^', '~', '+', '-', '*', String.fromCharCode(37), '<', '>', '/']);
@@ -729,6 +729,48 @@ kiem(
   'CA NGƯỢC #3228: require("./chu-giai-goc") sau phép chia, x++ / 2, if (...) /.../ và template lồng nhau bị bắt ĐỎ ngay',
   !kqPhepChia.dat && kqPhepChia.viPham['chu-giai-goc'].includes('lib/foo-phep-chia.js'),
   JSON.stringify(kqPhepChia.viPham),
+);
+
+const kqSpreadRequire = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-spread.js',
+    maNguon: "module.exports = { ...require('./chu-giai-goc') };\n",
+  },
+]);
+const kqObjRequire = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-obj-require.js',
+    maNguon: "const x = obj.require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: spread ...require("./chu-giai-goc") bị bắt ĐỎ, còn obj.require("./chu-giai-goc") vẫn XANH',
+  !kqSpreadRequire.dat
+    && kqSpreadRequire.viPham['chu-giai-goc'].includes('lib/foo-spread.js')
+    && kqObjRequire.dat
+    && kqObjRequire.thucTe['chu-giai-goc'].length === 0,
+  JSON.stringify({ spread: kqSpreadRequire.viPham, obj: kqObjRequire.thucTe }),
+);
+
+const kqExportDefaultRegex = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-default-regex.mjs',
+    maNguon: "export default /'/;\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+const kqObjDefaultDiv = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-obj-default-div.js',
+    maNguon: "const x = obj.default / 2;\nconst msg = \"không dùng require('./chu-giai-goc')\";\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: export default /\'/ sau đó require("./chu-giai-goc") bị bắt ĐỎ, còn obj.default / 2 không lệch pha',
+  !kqExportDefaultRegex.dat
+    && kqExportDefaultRegex.viPham['chu-giai-goc'].includes('lib/foo-default-regex.mjs')
+    && kqObjDefaultDiv.dat
+    && kqObjDefaultDiv.thucTe['chu-giai-goc'].length === 0,
+  JSON.stringify({ expDef: kqExportDefaultRegex.viPham, objDef: kqObjDefaultDiv.thucTe }),
 );
 
 const tepBoLotProbe = dsTepSanPham.filter(({ maNguon }) => {
