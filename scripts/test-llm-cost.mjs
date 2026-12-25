@@ -50,7 +50,11 @@ const cost = require('../lib/llm-cost.js');
   check('tinhUsd: gemini-3.5-flash-lite (mẫu động cơ đang gọi) 1M vào + 1M ra = 0,30 + 2,50', Math.abs(tinhUsd({ provider: 'gemini', model: 'models/gemini-3.5-flash-lite', inputTokens: 1_000_000, outputTokens: 1_000_000 }) - 2.8) < 1e-9);
   const m35 = giaCua('gemini', 'models/gemini-3.5-flash');
   check('… giá gemini-3.5-flash theo gemini-3.6-flash (Google tự chuyển yêu cầu sang 3.6), gắn UOC_LUONG, tra 2026-10-30',
-    m35?.nguonGia === 'UOC_LUONG' && m35.traNgay === '2026-10-30' && m35.vaoUsdMoiTrieu === BANG_GIA_MAC_DINH['gemini/gemini-3.6-flash'].vaoUsdMoiTrieu && m35.raUsdMoiTrieu === BANG_GIA_MAC_DINH['gemini/gemini-3.6-flash'].raUsdMoiTrieu && /ai\.google\.dev/.test(m35.ghiChu || ''), JSON.stringify(m35));
+    m35?.nguonGia === 'UOC_LUONG' && m35.traNgay === '2026-10-30' && m35.vaoUsdMoiTrieu === giaCua('gemini', 'gemini-3.6-flash').vaoUsdMoiTrieu && m35.raUsdMoiTrieu === giaCua('gemini', 'gemini-3.6-flash').raUsdMoiTrieu && /ai\.google\.dev/.test(m35.ghiChu || ''), JSON.stringify(m35));
+  const g36 = BANG_GIA_MAC_DINH['gemini/gemini-3.6-flash'];
+  const gia = (ngay) => { const g = cost.giaTheoNgay(g36, ngay); return [g.vaoUsdMoiTrieu, g.raUsdMoiTrieu].join('/'); };
+  check('giá đổi đúng ngày nhà cung cấp báo: 31/12/2026 còn 0.75/3.75, 01/01/2027 là 1.5/7.5', gia('2026-12-31') === '0.75/3.75' && gia('2027-01-01') === '1.5/7.5', [gia('2026-12-31'), gia('2027-01-01')].join(' '));
+  check('ca ngược: mẫu không báo đổi giá thì giữ nguyên', cost.giaTheoNgay(mm, '2030-01-01') === mm);
   check('giaCua: trả nguonGia để báo phần ước lượng', ['TRANG_CHINH_THUC', 'UOC_LUONG'].includes(giaCua('minimax', 'MiniMax-M2.7-highspeed')?.nguonGia));
 }
 {
