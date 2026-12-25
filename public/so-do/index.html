@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sơ đồ kho dữ liệu và API — HS Knowledge Base</title>
+<meta name="description" content="Sơ đồ bấm được: 25 kho dữ liệu (biểu thuế 2026, chú giải HS, SEN, thông báo phân loại, ý kiến WCO) nối với 20 API tra mã, tra thuế, thủ tục và từng phần kết quả trả về." />
+<link rel="canonical" href="https://hs-kb.uythacnhapkhau.com/so-do" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>" />
+<style>
+/* Màu và khung theo public/index.html */
+:root{color-scheme:dark;--bg:#0b1220;--nen2:#111a2e;--the:#16233d;--line:#24334f;--ink:#e7edf7;--mute:#9db0cc;--lap:#43577d;--nhan:#35c4a7;--chu:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--chu);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--nhan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.dau{border-bottom:1px solid var(--line)}
+.dau .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:60px}
+.ten{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+.ten i{width:10px;height:10px;border-radius:50%;background:var(--nhan)}
+.dau nav{display:flex;gap:18px;font-size:15px}.dau nav a{color:var(--mute);padding:10px 0}.dau nav a:hover{color:var(--ink);text-decoration:none}
+.band{padding:44px 0}.nen2{background:var(--nen2);border-top:1px solid var(--line)}
+h1{margin:0;font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;max-width:24ch}
+h2{margin:0 0 6px;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.dut{max-width:80ch;margin:18px 0 0;padding-left:20px}.dut li{margin:6px 0}
+.dan{max-width:80ch;color:var(--mute)}.dan b{color:var(--ink)}
+.note{max-width:90ch;margin-top:28px;font-size:14px;color:var(--mute)}
+code{font:13.5px/1.5 ui-monospace,Menlo,monospace;color:var(--nhan);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.dau nav a:not(:first-child){display:none}.band{padding:30px 0}}
+.lk{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.1fr);gap:0 clamp(48px,8vw,120px);margin-top:24px;align-items:start}
+.lkl{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none;overflow:visible}
+.lkc{position:relative;display:grid;gap:5px}
+.lkc h3{margin:14px 0 2px;font:600 15px/1.25 var(--chu)}.lkc h3:first-child{margin-top:0}
+.lkc h3 small{display:block;font:400 13px/1.35 var(--chu);color:var(--mute)}
+.nk{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;min-height:36px;text-align:start;font:500 14.5px/1.3 var(--chu);color:var(--ink);background:var(--the);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.nk span{flex:none;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.nk:hover{border-color:var(--ink)}.nk:focus-visible{outline:2px solid var(--nhan);outline-offset:2px}
+.nk.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.nk.on span{color:inherit}
+.nk.lien{border-color:var(--mute)}
+.nk.mo{opacity:.6}
+.nk.nghi{background:transparent;border:1.5px dashed var(--lap);cursor:default}
+.nk .aiq{flex:none;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:2px;padding:0 5px;color:inherit}
+.lk3h{font:700 22px/1.15 var(--chu);margin:0 0 2px}
+.lk3p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.nk.kq{flex-wrap:wrap}.nk.kq em{flex-basis:100%;font-style:normal;font-size:13px;color:var(--mute)}.nk.kq.on em{color:inherit}
+.bk{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.bk th{text-align:start;font-weight:600;font-size:13px;color:var(--mute);padding:6px 12px 6px 0;border-bottom:2px solid var(--ink)}
+.bk td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bk td:nth-child(3){font-weight:600;font-variant-numeric:tabular-nums}
+.bk .nhk td{font:600 18px/1.2 var(--chu);padding-top:22px;border-bottom-color:var(--ink)}
+.bk .kx{color:var(--nhan);font-weight:600}
+@media(max-width:760px){
+ .lk{grid-template-columns:minmax(0,1fr);gap:18px}.lkl{display:none}
+ .c2{order:-1;display:flex;flex-wrap:wrap;gap:6px}.c2 h3{flex-basis:100%}.c2 .nk{width:auto;min-height:44px;align-items:center}.c2 .nk span:not(.aiq){display:none}
+ .c1 .nk{min-height:44px}.c1 .nk.mo,.c1 h3.mo{display:none}
+ .bk thead{display:none}.bk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.bk td{display:block;border:0;padding:2px 0}.bk .nhk{border:0}
+ .bk td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';color:var(--mute);font-weight:400}
+}
+@media(max-width:760px){.c1 .nghi{display:none}}
+</style>
+</head>
+<body>
+<header class="dau"><div class="wrap">
+  <a class="ten" href="/"><i></i>HS Knowledge Base</a>
+  <nav><a href="/">Trang chủ</a><a href="/#api">Cách gọi API</a><a href="/#feedback">Góp ý</a><a href="https://github.com/ozvietnam/hs-code-api" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+<main>
+<section class="band" id="kho"><div class="wrap">
+  <h1>25 kho dữ liệu nuôi 20 API</h1>
+  <ul class="dut">
+    <li><b>Biểu thuế và cây tên hàng là nền.</b> 11 trên 20 API lấy tên hàng, 9 API lấy số liệu từ biểu thuế 2026.</li>
+    <li><b>15 trên 20 API trả thẳng từ kho dữ liệu, không qua AI.</b> 5 API có nhãn AI thì AI viết một phần, các phần còn lại vẫn lấy từ kho.</li>
+    <li><b>AI phân loại đọc 8 kho trước khi đề xuất mã:</b> biểu thuế, sổ tay rút từ chú giải, bảng quyết định, cặp dễ nhầm, tên thương mại, thông báo hải quan, tờ khai đã ẩn danh, ý kiến WCO.</li>
+  </ul>
+  <p class="dan">Bấm vào một ô bất kỳ. Bấm <b>API</b> để xem nó đọc những kho nào và trả về những gì. Bấm <b>kho</b> để xem kho đó đi tới đâu. Bấm <b>một phần kết quả</b> để xem phần đó lấy từ kho nào.</p>
+  <noscript><p class="dan">Sơ đồ cần bật JavaScript. Danh sách API đầy đủ ở <a href="/openapi.json">openapi.json</a>.</p></noscript>
+  <div class="lk" id="lk">
+    <svg class="lkl" id="lkl" aria-hidden="true"></svg>
+    <div class="lkc c1" id="lk1"></div>
+    <div class="lkc c2" id="lk2"></div>
+    <div class="lkc c3" id="lk3" aria-live="polite"></div>
+  </div>
+  <p class="note">Đo ngày 25/12/2026: chạy 20 API trên bản đang chạy thật với sáu món thử (máy tính xách tay, giày thể thao, hoá chất BHT, thuốc tím, xăng RON 95, vỏ song mây), rút từng kho ra rồi xem phần nào của kết quả đổi. Phần AI viết được thay bằng câu trả lời cố định khi đo. Món khác có thể dùng thêm kho mà sáu món này chưa chạm tới. Số ký tự lấy ở món dài nhất.</p>
+</div></section>
+<section class="band nen2" id="tung-kho"><div class="wrap">
+  <h2>Từng kho: có gì, lấy từ đâu</h2>
+  <p class="dan">Đếm trên bản đang chạy thật ngày 25/12/2026. Cột cuối: trong 20 API, bao nhiêu API đổi kết quả khi rút kho đó ra.</p>
+  <div id="bangKho"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Kết quả tra cứu để tham khảo, không thay văn bản pháp luật. Mã nguồn MIT, dữ liệu CC BY-SA 4.0, <a href="https://github.com/ozvietnam/hs-code-api/blob/main/NOTICE.md" target="_blank" rel="noopener">giấy phép và nguồn</a>.</div></footer>
+<script>
+{
+const D={"G":[["luat","Luật nguyên văn","Chép đúng chữ văn bản, là căn cứ để chốt mã"],
+["qly","Quản lý chuyên ngành","Mã nào phải kiểm tra, xin phép, văn bản nào còn hiệu lực"],
+["tienle","Tiền lệ","Hải quan và doanh nghiệp đã khai thế nào"],
+["trithuc","Tri thức rút từ luật","Dựng sẵn từ kho luật để máy khỏi đọc lại từ đầu"],
+["tudien","Từ điển tên hàng","Nối tên khách gõ với chữ trong biểu thuế"],
+["khai","Khai báo","Hàng nào phải khai trường gì"]],"K":[["bieu","luat","Biểu thuế 2026","11.871 mã","Thuế nhập khẩu, VAT và các hiệp định của từng dòng 8 số","11.871 dòng 8 số","Biểu thuế của Tổng cục Hải quan, bản 05/04/2026"],
+["cayten","luat","Cây tên hàng","21.478 tên","Tên nguyên văn từ chương tới dòng 8 số, kèm tiếng Anh của WCO","97 chương, 1.269 nhóm, 21.478 tên","Biểu thuế 2026 và danh mục WCO"],
+["gir","luat","6 quy tắc phân loại","54 mục","6 quy tắc tổng quát và chú giải của từng quy tắc","54 mục","Thông tư 31/2022/TT-BTC"],
+["chuong","luat","Chú giải Phần, Chương","4.314 câu","Hàng nào thuộc, hàng nào bị loại khỏi cả chương","21 phần, 97 chương","Thông tư 31/2022/TT-BTC và Chú giải chi tiết HS 2022"],
+["nhom","luat","Chú giải nhóm, phân nhóm","21.188 câu","Giải thích chi tiết từng nhóm 4 số và phân nhóm 6 số","1.228 nhóm, 466 phân nhóm","Chú giải chi tiết HS 2022, bản dịch kèm công văn 1810/TCHQ-TXNK"],
+["sen","luat","Chú giải SEN","395 mục","Chú giải bổ sung ASEAN cho dòng 8 số","395 mục","Công văn 3866/TCHQ-TXNK ngày 24/07/2023"],
+["wco","luat","Ý kiến phân loại WCO","1.038 ý kiến","Tổ chức Hải quan thế giới đã xếp món hàng cụ thể vào mã nào","1.038 ý kiến, Anh và Việt","Tuyển tập ý kiến phân loại WCO 2022"],
+["danhmuc","qly","Danh mục quản lý theo mã","17.194 dòng","Mã nào nằm trong bảng của bộ nào, mức rủi ro nào","60 văn bản, 17.194 dòng","Sổ luật oz-wiki-plhq, đồng bộ 23/12/2026"],
+["sovb","qly","Sổ văn bản pháp luật","3.664 văn bản","Văn bản còn hay hết hiệu lực, bị văn bản nào thay","3.664 văn bản","Sổ luật oz-wiki-plhq, đồng bộ 24/12/2026"],
+["thutuc","qly","Thủ tục chuyên ngành","12 loại","Nơi nộp, hồ sơ, khung kiểm tra chuyên ngành 2026","12 loại thủ tục, 16 danh mục","Nghị định 37/2026/NĐ-CP và thông tư các bộ"],
+["hoachat","qly","Hoá chất, tiền chất","1.377 chất","Chất nào phải khai báo, xin phép","1.377 chất","Nghị định 24/2026 và 28/2026/NĐ-CP"],
+["thuekhac","qly","Thuế tạm thời, thuế môi trường","16 nhóm","Mức thuế có thời hạn và thuế bảo vệ môi trường","16 nhóm hàng","Nghị định 72/2026/NĐ-CP, Nghị quyết 579/2018"],
+["tb","tienle","Thông báo phân loại TCHQ","5.046 thông báo","Hải quan đã phân tích và chốt mã cho món hàng thật","5.046 bản ghi, 1.276 mã, 2014 đến 2026","Thông báo và công văn của Tổng cục Hải quan, Cục Hải quan"],
+["tokhai","tienle","Tờ khai đã ẩn danh","5.734 dòng","Tên hàng, chất liệu, công dụng và mã đã khai","5.734 dòng","Tờ khai thật, đã bỏ thông tin khách"],
+["sotay","trithuc","Sổ tay từng nhóm","1.269 cuốn","Phạm vi, loại trừ, tiêu chí tách 6 số và 8 số","1.269 cuốn, đủ mọi nhóm","Rút từ kho luật, có trích nguyên văn"],
+["hosoma","trithuc","Hồ sơ mã 2, 4, 6, 8 số","702 MB","Từng điều kiện vào mã, điểm mơ hồ, bảng tách anh em","Hơn 21.000 tệp","Rút từ kho luật"],
+["dothi","trithuc","Đồ thị nối các nhóm","372 nhóm","Nhóm nào loại sang nhóm nào, hai nhóm khác nhau ở đâu","372 nhóm có bản đồ","Dựng từ chú giải và sổ tay"],
+["denham","trithuc","Cặp mã dễ nhầm","326 mục","Doanh nghiệp hay khai mã A, hải quan hay ấn định mã B","326 mục, 102 cụm mã","Hồ sơ mâu thuẫn mã và thông báo hải quan"],
+["bangqd","trithuc","Bảng quyết định 8 số","36 nhóm","Từ đặc tính hàng đi thẳng xuống dòng 8 số","36 nhóm","Soạn tay, chỉ dùng để gợi ý"],
+["thucthe","tudien","Tên hàng gắn với luật","23.472 tên","Mỗi tên hàng nằm ở câu luật nào","23.472 tên, 97 chương","Rút từ kho luật, có AI đề xuất thêm tên khác"],
+["buoc0","tudien","Từ điển hiểu hàng","855 mục","Món hàng là gì, làm bằng gì, dùng để làm gì","855 mục","Đang thử nghiệm"],
+["dongnghia","tudien","Tên thương mại, đồng nghĩa","12.892 mục","Tên chợ, tên lóng, tiếng Anh","12.892 mục ở 5 bảng","Tờ khai đã ẩn danh và người soạn"],
+["tiengtrung","tudien","Tiếng Trung","107 trường","Nhãn thông số 1688, Taobao và tên mã bằng tiếng Trung","107 trường thông số","Danh mục HS Trung Quốc và sàn 1688"],
+["truongkhai","khai","Trường phải khai","351 nhóm","Mỗi nhóm hàng phải khai công suất, kích thước, thành phần nào","102 trường, 351 nhóm","Thông tư 39/2018/TT-BTC và tờ khai thật"],
+["nhanhieu","khai","Nhãn hiệu cần để ý","451 nhãn","Nhãn hiệu có người giữ quyền ở Việt Nam","451 nhãn","Cục Sở hữu trí tuệ và danh sách tự lập"]],"A":[{"id":"classify","g":"Tra mã","t":"Phân loại mã","m":"Hỏi \"hàng này mã gì\", nhận mã kèm căn cứ","p":"/api/classify","ai":2,"k":["bangqd","bieu","cayten","danhmuc","denham","dongnghia","nhom","sen","sotay","tb","thucthe","thuekhac","tiengtrung","tokhai","truongkhai","wco"],"doc":["bangqd","bieu","denham","dongnghia","sotay","tb","tokhai","wco"],"kq":[["Mã đề xuất và lý do",1799,["tb","tokhai"],1],
+["Câu hỏi còn thiếu cho khách",989,["sotay","tiengtrung","truongkhai"],0],
+["Hồ sơ chứng cứ, tiền lệ",2314,["bieu","cayten","danhmuc","sotay","thuekhac"],0],
+["Sổ tay của nhóm",613,["sotay"],0],
+["Ý kiến của bảng quyết định",1108,["bangqd"],0],
+["Thủ tục pháp lý của mã",4364,["nhom","sen","tb","wco"],0],
+["Dấu vết các bước tra",723,["cayten","nhom","sen","sotay","tb","thucthe","wco"],0]],"khoa":0},
+{"id":"identify","g":"Tra mã","t":"Định danh hàng","m":"Hiểu món hàng là gì trước khi tra","p":"/api/identify","ai":1,"k":["truongkhai"],"doc":["truongkhai"],"kq":[["Hàng là gì, khung thông số",75,["truongkhai"],1],
+["Câu hỏi làm rõ",828,["truongkhai"],1],
+["Đã tra chéo trên web chưa",44,[],0]],"khoa":1},
+{"id":"search","g":"Tra mã","t":"Tìm mã","m":"Gõ tên hàng, ra danh sách mã kèm thuế","p":"/api/search","ai":0,"k":["bangqd","bieu","cayten","chuong","dongnghia","nhom","tb","thucthe","thuekhac","tiengtrung"],"doc":[],"kq":[["Danh sách mã khớp, kèm thuế",31839,["bangqd","bieu","cayten","chuong","dongnghia","nhom","tb","thucthe","thuekhac","tiengtrung"],0],
+["Gợi ý dòng 8 số theo bảng quyết định",926,["bangqd","bieu","cayten","thucthe"],0]],"khoa":0},
+{"id":"suggest","g":"Tra mã","t":"Gợi ý mã","m":"Trả vài mã để người dùng chọn","p":"/api/suggest","ai":2,"k":["bangqd","bieu","cayten","chuong","denham","dongnghia","nhom","sotay","tb","tokhai","wco"],"doc":["bieu","tokhai"],"kq":[["Mã gợi ý",2935,["bieu","tokhai"],1],
+["Tiền lệ khớp",6009,["dongnghia","tb","wco"],0],
+["Cảnh báo dễ nhầm",4255,["bieu","chuong","denham","nhom","tb","tokhai"],0],
+["Sổ tay của nhóm",2920,["bieu","cayten","chuong","sotay","tokhai"],0],
+["Bằng chứng, chú giải",1225,["bieu","cayten","chuong","nhom","tokhai"],0],
+["Bảng quyết định",813,["bangqd"],0],
+["Thủ tục pháp lý của mã",5699,["bieu","dongnghia","nhom","tb","tokhai","wco"],0]],"khoa":0},
+{"id":"so-tay-questions","g":"Tra mã","t":"Câu hỏi sổ tay","m":"Cho biết phải hỏi khách điều gì để tách mã","p":"/api/so-tay-questions","ai":0,"k":["dongnghia","sotay","tiengtrung","truongkhai"],"doc":[],"kq":[["Câu hỏi phân biệt lấy từ sổ tay",1394,["dongnghia","sotay","tiengtrung","truongkhai"],0]],"khoa":0},
+{"id":"notes","g":"Đọc luật, tiền lệ","t":"Tra chú giải","m":"Đọc chú giải nguyên văn của một nhóm","p":"/api/notes","ai":0,"k":["cayten","chuong","dothi","nhom","sen"],"doc":[],"kq":[["Chú giải Phần, Chương, nhóm, SEN nguyên văn",10117,["chuong","sen"],0],
+["Chuỗi luật từ trên xuống",13429,["cayten","chuong","nhom","sen"],0],
+["Từng câu luật có số hiệu",6870,["cayten","chuong","dothi","nhom","sen"],0]],"khoa":0},
+{"id":"tree","g":"Đọc luật, tiền lệ","t":"Cây mã","m":"Vị trí của mã và luật phải đọc","p":"/api/tree","ai":0,"k":["bieu","cayten","chuong","dothi","nhom","sen","sotay","tb","thutuc","wco"],"doc":[],"kq":[["Vị trí của mã: cha, anh em, con",3613,["bieu","cayten","chuong"],0],
+["Dòng \"Loại khác\" gồm gì",2516,["bieu","cayten","sotay"],0],
+["Luật phải đọc trước khi chốt",41774,["cayten","chuong","dothi","nhom","sen","sotay","wco"],0],
+["Số tài liệu gắn vào mã",280,["chuong","nhom","sen","sotay","tb","thutuc"],0]],"khoa":0},
+{"id":"goi-bac","g":"Đọc luật, tiền lệ","t":"Đi luật từng bậc","m":"Đưa từng bậc 4, 6, 8 số cho AI của người gọi tự đi","p":"/api/goi-bac","ai":0,"k":["bieu","cayten","chuong","dothi","gir","hosoma","nhom","sen","sotay","wco"],"doc":[],"kq":[["Các nhánh được chọn ở bậc này",1868,["bieu","cayten","chuong","dothi","hosoma"],0],
+["Quy tắc giải khi hai nhánh cùng đúng",4073,["bieu","chuong","dothi","hosoma","nhom"],0],
+["Luật phải đọc ở bậc này",5878,["chuong","dothi","gir","hosoma","nhom","sen","sotay","wco"],0]],"khoa":1},
+{"id":"precedents","g":"Đọc luật, tiền lệ","t":"Tra tiền lệ","m":"Thông báo phân loại của hải quan cho mã đó","p":"/api/precedents","ai":0,"k":["tb"],"doc":[],"kq":[["Thông báo phân loại của hải quan",6287,["tb"],0]],"khoa":0},
+{"id":"wco-opinions","g":"Đọc luật, tiền lệ","t":"Ý kiến WCO","m":"Ý kiến của Tổ chức Hải quan thế giới","p":"/api/wco-opinions","ai":0,"k":["wco"],"doc":[],"kq":[["Ý kiến phân loại WCO, Anh và Việt",1302,["wco"],0]],"khoa":0},
+{"id":"confusion-pairs","g":"Đọc luật, tiền lệ","t":"Cặp mã dễ nhầm","m":"Mã hay bị ấn định lại thành mã nào","p":"/api/confusion-pairs","ai":0,"k":["denham"],"doc":[],"kq":[["Cặp mã hay khai nhầm",543,["denham"],0]],"khoa":1},
+{"id":"gir","g":"Đọc luật, tiền lệ","t":"Quy tắc phân loại","m":"Nguyên văn 6 quy tắc","p":"/api/gir","ai":0,"k":["gir"],"doc":[],"kq":[["6 quy tắc phân loại, nguyên văn",81455,["gir"],0]],"khoa":0},
+{"id":"tax","g":"Thuế, chính sách","t":"Tra thuế","m":"Một mã 8 số, ra thuế và chính sách","p":"/api/tax","ai":0,"k":["bieu","cayten","chuong","danhmuc","dongnghia","hoachat","sovb","thuekhac","thutuc","tiengtrung"],"doc":[],"kq":[["Thuế suất: nhập khẩu, VAT, ACFTA",2350,["bieu","thuekhac"],0],
+["Ưu đãi theo hiệp định",752,["bieu","thuekhac"],0],
+["Tên hàng, đơn vị, vị trí trong cây",3132,["bieu","cayten","chuong","dongnghia","tiengtrung"],0],
+["Dòng chính sách: chặn, lưu ý",4506,["bieu","cayten","danhmuc","sovb","thutuc"],0],
+["Danh mục có chứa mã này",3170,["danhmuc"],0],
+["Văn bản và hiệu lực",8464,["bieu","cayten","danhmuc","sovb","thuekhac","thutuc"],0],
+["Thủ tục, bộ quản lý",4328,["cayten","danhmuc","sovb","thutuc"],0],
+["Nghĩa vụ hoá chất",1876,["bieu","hoachat"],0],
+["Cảnh báo",4984,["bieu","cayten","danhmuc","sovb","thutuc"],0],
+["Căn cứ của mức thuế",639,["bieu","thuekhac"],0]],"khoa":0},
+{"id":"policy-procedures","g":"Thuế, chính sách","t":"Thủ tục nhập khẩu","m":"Phải làm gì, nộp ở đâu","p":"/api/policy-procedures","ai":0,"k":["cayten","danhmuc","sovb","thutuc"],"doc":[],"kq":[["Thủ tục, hồ sơ, nơi nộp",5053,["cayten","danhmuc","sovb","thutuc"],0],
+["Quy định nhập máy móc đã qua sử dụng",3779,[],0]],"khoa":0},
+{"id":"legal-status","g":"Thuế, chính sách","t":"Hiệu lực văn bản","m":"Văn bản còn hay hết hiệu lực","p":"/api/legal-status","ai":0,"k":["sovb"],"doc":[],"kq":[["Từng văn bản: còn hay hết hiệu lực, thay bởi văn bản nào",1416,["sovb"],0]],"khoa":0},
+{"id":"ktcn-regime","g":"Thuế, chính sách","t":"Khung kiểm tra 2026","m":"Khung kiểm tra chuyên ngành mới","p":"/api/ktcn-regime","ai":0,"k":["thutuc"],"doc":[],"kq":[["Khung kiểm tra chuyên ngành 2026",13796,["thutuc"],0],
+["Văn bản cũ đã bị thay",5435,["thutuc"],0]],"khoa":0},
+{"id":"describe","g":"Khai báo, giải trình","t":"Mô tả khai báo","m":"Viết câu mô tả cho tờ khai","p":"/api/describe","ai":1,"k":["bieu","cayten","danhmuc","dongnghia","nhanhieu","sovb","thutuc"],"doc":["bieu","cayten","danhmuc","sovb","thutuc"],"kq":[["Câu mô tả khai báo, tối đa 200 ký tự",618,["bieu"],1],
+["Chấm điểm theo TT 39/2018",2820,["bieu","dongnghia","nhanhieu"],0],
+["Rủi ro nhãn hiệu",2112,["nhanhieu"],0],
+["Trường đã dùng",766,["bieu"],0]],"khoa":0},
+{"id":"declaration-check","g":"Khai báo, giải trình","t":"Soát tờ khai","m":"Kiểm từng dòng trước khi khai","p":"/api/declaration-check","ai":0,"k":["bieu","cayten","danhmuc","dongnghia","sovb","thutuc","truongkhai"],"doc":[],"kq":[["Từng dòng hàng: 7 nhóm kiểm",7211,["bieu","cayten","danhmuc","dongnghia","sovb","thutuc","truongkhai"],0],
+["Phần chưa kiểm được",851,[],0],
+["Phiên bản biểu thuế",88,[],0]],"khoa":1},
+{"id":"dispute-draft","g":"Khai báo, giải trình","t":"Hồ sơ giải trình","m":"Nháp công văn khi hải quan đòi mã khác","p":"/api/dispute-draft","ai":1,"k":["bieu","cayten","chuong","danhmuc","denham","nhom","sotay","sovb","tb","wco"],"doc":["bieu","cayten","chuong","danhmuc","denham","nhom","sotay","sovb","tb","wco"],"kq":[["Bản nháp công văn giải trình",1159,[],1],
+["Gói căn cứ của hai mã",4601,["tb"],0],
+["So sánh hai mã",267,[],1],
+["Điểm yếu, hồ sơ kèm theo",1015,["bieu","tb"],0]],"khoa":1},
+{"id":"declaration-fields","g":"Khai báo, giải trình","t":"Trường phải khai","m":"Mã này phải khai những gì","p":"/api/declaration-fields","ai":0,"k":["tiengtrung","truongkhai"],"doc":[],"kq":[["Trường phải khai theo mã",1308,["tiengtrung","truongkhai"],0]],"khoa":0}],"AG":["Tra mã","Đọc luật, tiền lệ","Thuế, chính sách","Khai báo, giải trình"],"N":[["Phán quyết hải quan Mỹ (CROSS)","67.857 vụ","Bản tiếng Anh đã lọc"],
+["Phán quyết hải quan EU (EBTI)","111.336 vụ","Bản tiếng Anh đã lọc"]],"dem":{"bieu":9,"cayten":11,"gir":2,"chuong":7,"nhom":7,"sen":4,"wco":6,"danhmuc":6,"sovb":6,"thutuc":6,"hoachat":1,"thuekhac":3,"tb":6,"tokhai":2,"sotay":6,"hosoma":1,"dothi":3,"denham":4,"bangqd":3,"thucthe":2,"buoc0":0,"dongnghia":7,"tiengtrung":5,"truongkhai":5,"nhanhieu":1}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const so=n=>n.toLocaleString('vi-VN'),el=i=>document.getElementById(i);
+const K=Object.fromEntries(D.K.map(k=>[k[0],k])),A=Object.fromEntries(D.A.map(a=>[a.id,a])),ten=k=>K[k][2];
+let chon={l:'a',id:'tax'},kq=-1;
+el('lk1').innerHTML=D.G.map(g=>`<h3 data-g="${g[0]}">${esc(g[1])}<small>${esc(g[2])}</small></h3>`+D.K.filter(k=>k[1]===g[0]).map(k=>`<button class="nk" id="kho-${k[0]}" data-k="${k[0]}">${esc(k[2])}<span>${esc(k[3])}</span></button>`).join('')).join('')
+ +`<h3 data-g="nghi">Có rồi, chưa nối vào API nào<small>Để dành tham khảo</small></h3>`+D.N.map(n=>`<div class="nk nghi">${esc(n[0])}<span>${esc(n[1])}</span></div>`).join('');
+el('lk2').innerHTML=D.AG.map(g=>`<h3>${esc(g)}</h3>`+D.A.filter(a=>a.g===g).map(a=>`<button class="nk" id="api-${a.id}" data-a="${a.id}">${esc(a.t)}${a.ai?'<span class="aiq">AI</span>':''}</button>`).join('')).join('');
+const veKq=()=>{
+ if(chon.l==='a'){const a=A[chon.id];
+  el('lk3').innerHTML=`<p class="lk3h">${esc(a.t)}</p><p class="lk3p">${esc(a.m)}. Đọc ${a.k.length} kho, trả về ${a.kq.length} phần.<br><code>${esc(a.p)}</code> ${a.khoa?'Cần khoá truy cập.':'Gọi được ngay, không cần khoá.'}</p>`
+  +(a.ai?`<button class="nk kq" data-q="ai">Phần đưa cho AI đọc<span class="aiq">AI</span><em>${a.doc.length?esc(a.doc.map(ten).join(', ')):'Chỉ đọc mô tả của khách'}</em></button>`:'')
+  +a.kq.map((q,i)=>`<button class="nk kq" data-q="${i}">${esc(q[0])}<span>${so(q[1])} ký tự</span><em>${q[3]?'AI viết':''}${q[2].length?(q[3]?', dựa vào: ':'Từ: ')+esc(q[2].map(ten).join(', ')):q[3]?' từ phần đã đọc':'Viết sẵn trong mã máy'}</em></button>`).join('')}
+ else{const k=K[chon.id],ds=D.A.filter(a=>a.k.includes(chon.id));
+  el('lk3').innerHTML=`<p class="lk3h">${esc(k[2])}</p><p class="lk3p">${esc(k[4])}. ${ds.length?`Đi vào ${ds.length} API:`:'Kho đang thử nghiệm, chưa có API nào dùng.'}</p>`
+  +ds.map(a=>{const q=a.kq.filter(x=>x[2].includes(chon.id)).map(x=>x[0]);if(a.doc.includes(chon.id))q.unshift('Phần đưa cho AI đọc');return `<button class="nk kq" data-a="${a.id}">${esc(a.t)}<em>${esc(q.join(' · ')||'Đổi trường phụ')}</em></button>`}).join('')}
+};
+const lienKho=()=>chon.l==='a'?(kq===-1?A[chon.id].k:kq==='ai'?A[chon.id].doc:A[chon.id].kq[kq][2]):[chon.id];
+const lienApi=()=>chon.l==='a'?[chon.id]:D.A.filter(a=>a.k.includes(chon.id)).map(a=>a.id);
+const to=()=>{const ks=lienKho(),as=lienApi();
+ for(const b of document.querySelectorAll('#lk1 .nk[data-k]')){const c=chon.l==='k'&&b.dataset.k===chon.id,l=ks.includes(b.dataset.k);b.classList.toggle('on',c);b.classList.toggle('lien',l&&!c);b.classList.toggle('mo',!l)}
+ for(const h of document.querySelectorAll('#lk1 h3'))h.classList.toggle('mo',!D.K.some(k=>k[1]===h.dataset.g&&ks.includes(k[0])));
+ for(const b of document.querySelectorAll('#lk2 .nk')){const c=chon.l==='a'&&b.dataset.a===chon.id,l=as.includes(b.dataset.a);b.classList.toggle('on',c);b.classList.toggle('lien',l&&!c);b.classList.toggle('mo',!l&&chon.l==='k');b.setAttribute('aria-pressed',c)}
+ for(const b of document.querySelectorAll('#lk3 .kq'))b.classList.toggle('on',b.dataset.q!==undefined&&String(kq)===b.dataset.q);
+ noi()};
+const noi=()=>{const s=el('lkl'),o=el('lk').getBoundingClientRect();if(getComputedStyle(s).display==='none'){s.innerHTML='';return}
+ const P=(e,d)=>{const r=e.getBoundingClientRect();return[d?r.right-o.left:r.left-o.left,r.top-o.top+r.height/2]};
+ const g=(a,b,dam)=>{const m=(b[0]-a[0])/2;return `<path d="M${a[0]} ${a[1]}C${a[0]+m} ${a[1]} ${b[0]-m} ${b[1]} ${b[0]} ${b[1]}" fill="none" stroke="${dam?'var(--nhan)':'var(--mute)'}" stroke-width="${dam?2:1.3}" opacity="${dam?1:.55}"/>`};
+ let h='';const dam=kq!==-1;
+ for(const a of lienApi())for(const k of lienKho())if(A[a].k.includes(k)||A[a].doc.includes(k))h+=g(P(el('kho-'+k),1),P(el('api-'+a),0),dam||chon.l==='k');
+ for(const b of document.querySelectorAll('#lk3 .kq')){const a=chon.l==='a'?chon.id:b.dataset.a;const d=chon.l==='k'||(dam&&String(kq)===b.dataset.q);if(!dam||d)h+=g(P(el('api-'+a),1),P(b,0),d)}
+ s.innerHTML=h};
+el('lk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q!==undefined){const q=b.dataset.q==='ai'?'ai':+b.dataset.q;kq=kq===q?-1:q;to();return}
+ chon=b.dataset.k?{l:'k',id:b.dataset.k}:{l:'a',id:b.dataset.a};kq=-1;veKq();to()});
+veKq();to();
+const roLk=new ResizeObserver(noi);roLk.observe(el('lk'));
+el('bangKho').innerHTML=`<table class="bk"><thead><tr><th>Kho</th><th>Có gì</th><th>Số lượng</th><th>Lấy từ đâu</th><th>Số API dùng</th></tr></thead><tbody>`
+ +D.G.map(g=>`<tr class="nhk"><td colspan="5">${esc(g[1])}</td></tr>`+D.K.filter(k=>k[1]===g[0]).map(k=>{const n=D.dem[k[0]];return `<tr><td><b>${esc(k[2])}</b></td><td data-l="Có gì">${esc(k[4])}</td><td data-l="Số lượng">${esc(k[5])}</td><td data-l="Lấy từ đâu">${esc(k[6])}</td><td data-l="Số API dùng">${n?n:'<span class="kx">chưa dùng</span>'}</td></tr>`}).join('')).join('')
+ +`<tr class="nhk"><td colspan="5">Có rồi, chưa nối vào API nào</td></tr>`+D.N.map(n=>`<tr><td><b>${esc(n[0])}</b></td><td data-l="Có gì">Hải quan nước ngoài đã xếp món hàng vào mã nào</td><td data-l="Số lượng">${esc(n[1])}</td><td data-l="Lấy từ đâu">${esc(n[2])}</td><td data-l="Số API dùng"><span class="kx">0</span></td></tr>`).join('')+'</tbody></table>';
+}
+</script>
+</body>
+</html>
