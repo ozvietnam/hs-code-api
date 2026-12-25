@@ -157,8 +157,8 @@ check('#3358 phích nước 96170010 (AI): không lặp "Màu sắc: xanh" khi c
   desc3358.includes('màu xanh') && !desc3358.includes('Màu sắc: xanh') && !(r3358._j?.descriptionMeta?.fullText || '').includes('Màu sắc: xanh'));
 check('#3358 phích nước 96170010 (AI): hết MISSING_DIMENSIONS và không còn KHACH_KHAI_CHUA_VAO_CAU cho Kích thước',
   !hasWarn(r3358, 'MISSING_DIMENSIONS') && !(r3358._j?.compliance?.missingRequired || []).includes('chapterSpecific.dimensions') && !warn3358.includes('Kích thước'));
-check('#3358 phích nước 96170010 (AI): rút gọn phần công dụng gọn nghĩa ("công dụng: giữ nhiệt nước khi du lịch")',
-  desc3358.includes('công dụng: giữ nhiệt nước khi du lịch'));
+check('#3358 phích nước 96170010 (AI): rút gọn phần công dụng gọn nghĩa ("công dụng: giữ nhiệt nước khi du lịch"), điểm 100, không báo cắt nhầm công dụng',
+  desc3358.includes('công dụng: giữ nhiệt nước khi du lịch') && r3358._j?.compliance?.score === 100 && !warn3358.includes('công dụng'));
 
 // 8b. Tái hiện phích nước 96170010 ở chế độ dự phòng (degraded): soSanhSpec cũng khử lặp "màu xanh" / "Màu sắc: xanh" và giữ Kích thước
 mode = 'retryable';
@@ -168,15 +168,17 @@ check('#3358 phích nước 96170010 (degraded): <= 200 ký tự, có Kích thư
   r3358Deg._s === 200 && desc3358Deg.length <= ECUS_MAX_LENGTH && desc3358Deg.includes('Kích thước: 8 x 8 x 26 cm')
     && desc3358Deg.includes('màu xanh') && !desc3358Deg.includes('Màu sắc: xanh') && !hasWarn(r3358Deg, 'MISSING_DIMENSIONS'));
 
-// 8c. Công dụng dài không có tiền tố "Dùng để " → cắt ranh giới cụm/từ để nhường chỗ cho trường bắt buộc
+// 8c. Ca QT PR #3366: CHỈ bỏ "Dùng để " hoặc cắt vế dấu phẩy không phủ định, KHÔNG cắt giữa cụm, MỌI phần bị cắt báo trong KHACH_KHAI_CHUA_VAO_CAU
+// 8c-1. 94033000: "Dùng để làm việc trong văn phòng, gia đình" → cắt sạch ở dấu phẩy thành "công dụng: làm việc trong văn phòng", báo "gia đình"
+// Độ dài câu máy = 186 (<= 200), + "; Kích thước: 120 x 60 x 75 cm" (30) = 216 (thiếu 16); bỏ "Dùng để " (-8) + bỏ ", gia đình" (-10) = 198 <= 200.
 mode = 'custom';
 customReply = {
   json: {
     declaration: {
-      tenHang: 'Phích nước giữ nhiệt du lịch',
-      thanhPhanCauTao: 'thép không gỉ 304',
-      thongSoKyThuat: ['dung tích 750 ml', 'màu xanh'],
-      congDung: 'Giữ nhiệt nước uống nóng lạnh khi đi dã ngoại',
+      tenHang: 'Bàn gỗ công nghiệp khung thép sơn tĩnh điện có hộc tủ kéo',
+      thanhPhanCauTao: 'gỗ công nghiệp MDF phủ melamine',
+      thongSoKyThuat: [],
+      congDung: 'Dùng để làm việc trong văn phòng, gia đình',
       xuatXu: 'CN',
       donViTinh: 'chiếc',
       tinhTrang: 'Mới 100%',
@@ -185,11 +187,223 @@ customReply = {
   model: 'gemini-2.5-flash',
   provider: 'gemini-free',
 };
-const r3358Trim = await call({ ...body3358, purpose: 'Giữ nhiệt nước uống nóng lạnh khi đi dã ngoại', manufacturer: undefined });
-const desc3358Trim = r3358Trim._j?.customsDescription || '';
-check('#3358 công dụng dài không có "Dùng để": cắt gọn ranh giới từ để Kích thước vào câu <= 200, hết cảnh báo thiếu',
-  desc3358Trim.length <= ECUS_MAX_LENGTH && desc3358Trim.includes('Kích thước: 8 x 8 x 26 cm')
-    && desc3358Trim.includes('công dụng: Giữ nhiệt nước uống nóng lạnh') && khachChuaVao(r3358Trim).length === 0);
+const r9403 = await call({
+  hsCode: '94033000',
+  productName: 'Bàn gỗ công nghiệp khung thép sơn tĩnh điện có hộc tủ kéo',
+  material: 'gỗ công nghiệp MDF phủ melamine',
+  purpose: 'Dùng để làm việc trong văn phòng, gia đình',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '120 x 60 x 75 cm',
+});
+const desc9403 = r9403._j?.customsDescription || '';
+const warn9403 = khachChuaVao(r9403).map((w) => w.message).join(' ');
+check('#3358 QT 94033000: cắt sạch ở dấu phẩy thành "công dụng: làm việc trong văn phòng", có Kích thước, báo "gia đình" trong KHACH_KHAI_CHUA_VAO_CAU',
+  desc9403.length <= ECUS_MAX_LENGTH
+    && desc9403.includes('công dụng: làm việc trong văn phòng; Kích thước: 120 x 60 x 75 cm')
+    && !desc9403.includes('làm việc trong văn;')
+    && warn9403.includes('gia đình')
+    && !hasWarn(r9403, 'MISSING_DIMENSIONS'));
+
+// 8c-2. 94033000 quá chật đến mức không còn vế trọn vừa chỗ (câu máy = 196 <= 200, thiếu 26 > 18) → hoàn nguyên giữ đủ công dụng, báo Kích thước (không cắt thành "làm việc trong văn")
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Bàn gỗ công nghiệp khung thép sơn tĩnh điện có hộc tủ kéo hiện đại',
+      thanhPhanCauTao: 'gỗ công nghiệp MDF phủ melamine',
+      thongSoKyThuat: [],
+      congDung: 'Dùng để làm việc trong văn phòng, gia đình',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const r9403Chat = await call({
+  hsCode: '94033000',
+  productName: 'Bàn gỗ công nghiệp khung thép sơn tĩnh điện có hộc tủ kéo hiện đại',
+  material: 'gỗ công nghiệp MDF phủ melamine',
+  purpose: 'Dùng để làm việc trong văn phòng, gia đình',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '120 x 60 x 75 cm',
+});
+const desc9403Chat = r9403Chat._j?.customsDescription || '';
+const warn9403Chat = khachChuaVao(r9403Chat).map((w) => w.message).join(' ');
+check('#3358 QT 94033000 quá chật: không cắt thành "làm việc trong văn", hoàn nguyên giữ đủ công dụng và báo Kích thước chưa vào',
+  desc9403Chat.length <= ECUS_MAX_LENGTH
+    && desc9403Chat.includes('công dụng: Dùng để làm việc trong văn phòng, gia đình')
+    && !desc9403Chat.includes('làm việc trong văn;')
+    && warn9403Chat.includes('Kích thước: 120 x 60 x 75 cm'));
+
+// 8c-3. 84818099: "Dùng cho hệ thống phòng cháy chữa cháy" (1 vế, không bỏ "Dùng cho") → không cắt thành "Dùng cho hệ"
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Van cổng gang mặt bích điều khiển tay quay đóng mở đường ống nước lớn',
+      thanhPhanCauTao: 'gang cầu phủ epoxy chống ăn mòn',
+      thongSoKyThuat: ['áp suất 16 bar'],
+      congDung: 'Dùng cho hệ thống phòng cháy chữa cháy',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const r8481 = await call({
+  hsCode: '84818099',
+  productName: 'Van cổng gang mặt bích điều khiển tay quay đóng mở đường ống nước lớn',
+  material: 'gang cầu phủ epoxy chống ăn mòn',
+  purpose: 'Dùng cho hệ thống phòng cháy chữa cháy',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: 'DN100 x dài 229 mm',
+});
+const desc8481 = r8481._j?.customsDescription || '';
+const warn8481 = khachChuaVao(r8481).map((w) => w.message).join(' ');
+check('#3358 QT 84818099: không cắt "Dùng cho hệ thống phòng cháy chữa cháy" thành "Dùng cho hệ", giữ câu cũ và báo Kích thước chưa vào',
+  desc8481.length <= ECUS_MAX_LENGTH
+    && desc8481.includes('công dụng: Dùng cho hệ thống phòng cháy chữa cháy')
+    && !desc8481.includes('Dùng cho hệ;')
+    && warn8481.includes('Kích thước: DN100 x dài 229 mm'));
+
+// 8c-4. Công dụng có ngưỡng số "...có tải trọng trên 5 tấn..." → không cắt giữa cụm làm mất "5 tấn"
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Khung giá đỡ công nghiệp bằng thép hợp kim chịu lực cao cấp dùng nhà xưởng',
+      thanhPhanCauTao: 'thép hợp kim sơn tĩnh điện',
+      thongSoKyThuat: [],
+      congDung: 'Dùng cho xe nâng có tải trọng trên 5 tấn trong kho bãi',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rTaiTrong = await call({
+  hsCode: '94033000',
+  productName: 'Khung giá đỡ công nghiệp bằng thép hợp kim chịu lực cao cấp dùng nhà xưởng',
+  material: 'thép hợp kim sơn tĩnh điện',
+  purpose: 'Dùng cho xe nâng có tải trọng trên 5 tấn trong kho bãi',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '200 x 100 x 50 cm',
+});
+const descTaiTrong = rTaiTrong._j?.customsDescription || '';
+check('#3358 QT tải trọng 5 tấn: không cắt thành "...có tải trọng trên", giữ nguyên "5 tấn" và báo Kích thước chưa vào',
+  descTaiTrong.length <= ECUS_MAX_LENGTH
+    && descTaiTrong.includes('có tải trọng trên 5 tấn')
+    && khachChuaVao(rTaiTrong).map((w) => w.message).join(' ').includes('Kích thước: 200 x 100 x 50 cm'));
+
+// 8c-5. Vế phủ định / loại trừ ("không phải đồ chơi trẻ em", "không dùng cho trẻ dưới 3 tuổi") KHÔNG BAO GIỜ bị cắt mất
+// Câu máy = 186 (<= 200), + "; Kích thước: 15 x 10 x 25 cm" (29) = 215 > 200.
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Tượng mô hình nhựa trưng bày tủ kính phòng khách thiết kế tinh xảo',
+      thanhPhanCauTao: 'nhựa PVC đặc không chứa chất độc',
+      thongSoKyThuat: [],
+      congDung: 'Để trang trí, không phải đồ chơi trẻ em',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rPhuDinh1 = await call({
+  hsCode: '39264000',
+  productName: 'Tượng mô hình nhựa trưng bày tủ kính phòng khách thiết kế tinh xảo',
+  material: 'nhựa PVC đặc không chứa chất độc',
+  purpose: 'Để trang trí, không phải đồ chơi trẻ em',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '15 x 10 x 25 cm',
+});
+const descPhuDinh1 = rPhuDinh1._j?.customsDescription || '';
+check('#3358 QT phủ định 1: không cắt mất "không phải đồ chơi trẻ em" và không cắt thành "Để trang trí, không phải"',
+  descPhuDinh1.length <= ECUS_MAX_LENGTH
+    && descPhuDinh1.includes('công dụng: Để trang trí, không phải đồ chơi trẻ em')
+    && khachChuaVao(rPhuDinh1).map((w) => w.message).join(' ').includes('Kích thước: 15 x 10 x 25 cm'));
+
+// Câu máy = 191 (<= 200), + "; Kích thước: 18 x 12 x 22 cm" (29) = 220 > 200; mã 39241099 không bắt buộc application nhưng vẫn CẤM xóa vế phủ định.
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Hộp mô hình lắp ghép trưng bày phòng khách bằng nhựa nguyên sinh',
+      thanhPhanCauTao: 'nhựa ABS màu sắc bền đẹp',
+      thongSoKyThuat: [],
+      congDung: 'Dùng để trưng bày, không dùng cho trẻ dưới 3 tuổi',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rPhuDinh2 = await call({
+  hsCode: '39241099',
+  productName: 'Hộp mô hình lắp ghép trưng bày phòng khách bằng nhựa nguyên sinh',
+  material: 'nhựa ABS màu sắc bền đẹp',
+  purpose: 'Dùng để trưng bày, không dùng cho trẻ dưới 3 tuổi',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '18 x 12 x 22 cm',
+});
+const descPhuDinh2 = rPhuDinh2._j?.customsDescription || '';
+check('#3358 QT phủ định 2 (cả khi application không bắt buộc): tuyệt đối không xóa/cắt "không dùng cho trẻ dưới 3 tuổi"',
+  descPhuDinh2.length <= ECUS_MAX_LENGTH
+    && descPhuDinh2.includes('không dùng cho trẻ dưới 3 tuổi')
+    && khachChuaVao(rPhuDinh2).map((w) => w.message).join(' ').includes('Kích thước: 18 x 12 x 22 cm'));
+
+// 8c-6. Khi bỏ thông số phụ để nhường trường bắt buộc → báo rõ phần bị rút trong KHACH_KHAI_CHUA_VAO_CAU
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Phích nước giữ nhiệt chân không hai lớp vỏ sơn tĩnh điện',
+      thanhPhanCauTao: 'thép không gỉ 304',
+      thongSoKyThuat: ['dung tích 750 ml', 'nắp bật chống tràn'],
+      congDung: 'đựng đồ uống dã ngoại',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rBaoCatSpec = await call({
+  hsCode: '96170010',
+  productName: 'Phích nước giữ nhiệt chân không hai lớp vỏ sơn tĩnh điện',
+  material: 'thép không gỉ 304',
+  purpose: 'đựng đồ uống dã ngoại',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '8 x 8 x 26 cm',
+});
+const descBaoCatSpec = rBaoCatSpec._j?.customsDescription || '';
+const warnBaoCatSpec = khachChuaVao(rBaoCatSpec).map((w) => w.message).join(' ');
+check('#3358 QT minh bạch cắt chữ: bỏ thông số phụ "nắp bật chống tràn" để Kích thước vào câu và báo rõ trong KHACH_KHAI_CHUA_VAO_CAU',
+  descBaoCatSpec.length <= ECUS_MAX_LENGTH
+    && descBaoCatSpec.includes('Kích thước: 8 x 8 x 26 cm')
+    && descBaoCatSpec.includes('công dụng: đựng đồ uống dã ngoại')
+    && !descBaoCatSpec.includes('nắp bật chống tràn')
+    && warnBaoCatSpec.includes('nắp bật chống tràn'));
 
 // 8d. Ca ngược 1: khi câu đã đủ chỗ không bị tràn, giữ nguyên công dụng đầy đủ
 mode = 'custom';
@@ -363,6 +577,26 @@ check('#3358 CA BIÊN (P2): cauMay.dropped có quyCach → không cắt nhầm c
 // 8i. CA BIÊN (P2 audit): chuỗi dính "màuxanh" (không khoảng trắng, không dấu hai chấm) KHÔNG bị nhận là màu sắc; "màu:xanh" vẫn khử lặp đúng
 await checkMau('#3358 CA BIÊN (P2): chuỗi dính "màuxanh" không bị nhận là màu → vẫn nối "Màu sắc: xanh"',
   { tenHang: 'Phích nước giữ nhiệt', thanhPhanCauTao: 'inox 304', thongSoKyThuat: ['màuxanh'] }, 'xanh', 'Màu sắc: xanh');
+await checkMau('#3358 QT màu bộ phận con: tên "Bình giữ nhiệt nắp màu đỏ" + color "đỏ" → không nuốt màu sản phẩm, vẫn giữ "Màu sắc: đỏ"',
+  { tenHang: 'Bình giữ nhiệt nắp màu đỏ', thanhPhanCauTao: 'inox 304', thongSoKyThuat: [] }, 'đỏ', 'Màu sắc: đỏ');
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Bình giữ nhiệt nắp màu xanh',
+      thanhPhanCauTao: 'inox 304',
+      thongSoKyThuat: ['màu đỏ'],
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rNapVaMau = await call({ hsCode: '96170010', productName: 'Bình giữ nhiệt nắp màu xanh', origin: 'CN', condition: 'Mới 100%', attributes: { color: 'đỏ' } });
+check('#3358 QT màu bộ phận con (ca ngược): tên "nắp màu xanh" + thông số độc lập "màu đỏ" → vẫn khử lặp không nối "Màu sắc: đỏ"',
+  (rNapVaMau._j?.customsDescription || '').includes('thông số: màu đỏ') && !(rNapVaMau._j?.customsDescription || '').includes('Màu sắc: đỏ'));
 const cMauDinh = composeWithMeta({ tenHang: 'Phích giữ nhiệt', thongSoKyThuat: ['màuxanh', 'Màu sắc: xanh'], xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' });
 const cMauHaiCham = composeWithMeta({ tenHang: 'Phích giữ nhiệt', thongSoKyThuat: ['màu:xanh', 'Màu sắc: xanh'], xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' });
 check('#3358 CA BIÊN (P2 composeWithMeta): "màuxanh" không khớp "Màu sắc: xanh" (giữ cả hai), còn "màu:xanh" vẫn khử lặp',
