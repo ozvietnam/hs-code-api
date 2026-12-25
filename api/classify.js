@@ -338,8 +338,7 @@ async function handler(req, res) {
     const hoiNgay = gc && gc.hoiNgay && trangThaiCau(gc.than.nextAction.questions[0], luotHoi) === 'MOI';
     if (hoiNgay) ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'ghep-chuoi');
     if (hoiNgay) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
-    const khoaDaDap = [...docTraLoiCoKhoa(bodyKhongGon?.traLoiGhepChuoi).keys()];
-    const kemGhepChuoi = (than) => ({ ...boCauDaHoi(than, luotHoi, khoaDaDap), ...(gc && gc.khoi ? { ghepChuoi: gc.khoi } : {}) });
+    const kemGhepChuoi = (than) => ({ ...boCauDaHoi(than, luotHoi, [...docTraLoiCoKhoa(bodyKhongGon?.traLoiGhepChuoi).keys()]), ...(gc && gc.khoi ? { ghepChuoi: gc.khoi } : {}) });
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.
     if (gc && gc.tenHangChoDongCo) {
       attrs.tenHang = gc.tenHangChoDongCo; attrsHoSo.tenHang = gc.tenHangChoDongCo;

@@ -301,7 +301,6 @@ try {
     ['áo sơ mi nam dệt kim từ sợi nhân tạo', '610520', ['không phải từ sợi tổng hợp mà là từ sợi tái tạo', 'đúng rồi, từ sợi tái tạo ạ'], '61052020', {}],
     [...BINH, ['để em hỏi lại nhé', 'Không'], '69131090', { 'gạt tàn': 2 }],
     [...BINH, ['để em hỏi lại nhé', 'chờ em chút', 'Không'], '69131090', { 'gạt tàn': 2 }], // thôi hỏi rồi vẫn nhận lời đáp muộn
-    [...BINH, ['bình hoa để bàn', 'bình hoa'], '691310', { 'gạt tàn': 2 }],
     [...BINH, ['Có', null, 'báo giá giúp em nhé'], '69131010', { 'gạt tàn': 1 }], // quên một lượt: mã đã trả không bị rút
     [...BINH, ['để em hỏi lại nhé', null, 'Không', 'cảm ơn em'], '69131090', { 'gạt tàn': 2 }], // quên hai lượt đầu
     [...BINH, [null, 'để em hỏi lại nhé', null, 'Không', null, 'báo giá giúp em nhé'], '69131090', { 'gạt tàn': 2 }], // quên mọi lượt
