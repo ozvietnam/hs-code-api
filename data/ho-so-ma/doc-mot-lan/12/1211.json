@@ -6,7 +6,7 @@
     "chuong": "12",
     "ten": "Các loại cây và các bộ phận của cây (kể cả hạt và quả), chủ yếu dùng làm nước hoa, làm dược phẩm hoặc thuốc trừ sâu, thuốc diệt nấm hoặc các mục đích tương tự, tươi, ướp lạnh, đông lạnh hoặc khô, đã hoặc chưa cắt, nghiền hoặc xay thành bột",
     "nguoiDoc": "gemini-4-neon-high",
-    "vanTayGoi": "1884208796230ead7140e331bfaf9802e8188420eeb1d980c378b54e5c631db0",
+    "vanTayGoi": "3541e97fb0fb0094b8b6c5dcf0a1e4bc7aaa8e7f80ef0150911a48d99ee2f032",
     "canCu": [
       {
         "idCau": "bieu:1211#1",
@@ -811,6 +811,23 @@
             "vanTay": "01ef8601e812b73155845bed3360deed2bc13ae12366a234df406cfc2be6d497"
           }
         ]
+      },
+      {
+        "nhom": "2939",
+        "tenNhom": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+        "lyDo": "12.11 nhận cây và bộ phận cây, kể cả cây dùng để sản xuất alkaloid (ví dụ lá cà độc dược); alkaloit đã tách ra khỏi cây, không pha trộn, mới thuộc 29.39. Cây chưa tách chất và chất đã tách là hai mặt hàng khác nhau.",
+        "canCu": [
+          {
+            "idCau": "nhom:1211:ct:2#1",
+            "trich": "Các loại cây, các phần của cây (kể cả hạt và quả), bụi cây, cây bụi hoặc các loại cây khác được phân loại vào trong nhóm này nếu trực tiếp được dùng cho các mục đích nêu ở trên hoặc được dùng để sản xuất các chất chiết xuất, alkaloid hoặc tinh dầu phù hợp dùng cho các mục đích đó.",
+            "vanTay": "4b783f741cf6966af67611e20a604b1da981e43bfd0863db3a3af221a19ede52"
+          },
+          {
+            "idCau": "nhom:2939:ct:2#1",
+            "trich": "Nhóm này bao gồm các alkaloit không pha trộn và các hỗn hợp alkaloit tự nhiên (ví dụ, veratrine hoặc toàn bộ các alkaloit của thuốc phiện);",
+            "vanTay": "ae7c954dce90881c03a18978781947a7320eb036b77d1c0bc87d9feb4c487466"
+          }
+        ]
       }
     ],
     "trucPhanNhom": [
@@ -878,7 +895,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "1884208796230ead7140e331bfaf9802e8188420eeb1d980c378b54e5c631db0",
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: khongCanhTranh 29.39; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {
