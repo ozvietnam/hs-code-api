@@ -2,12 +2,12 @@
 'use strict';
 
 const { requireAuthUnlessPublic } = require('../lib/public-access');
-const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
+const { laKhach, locDauRaKhach, nhanNguonChoKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { chuanMaNotes, buildNoteChain, buildChapterNote } = require('../lib/gir-notes');
 const { notesCoverage } = require('../lib/notes-coverage');
 const { senFor } = require('../lib/sen');
-const { napKho, docNutTheoId, nutLuatCho, nhanNguonChoKhach } = require('../lib/chu-giai-goc');
+const { napKho, docNutTheoId, nutLuatCho } = require('../lib/chu-giai-goc');
 const { phanGiaiMucGon, taoPhanHoiNotesGon } = require('../lib/notes-gon');
 
 const NUT_GON_CAP = 15000;
