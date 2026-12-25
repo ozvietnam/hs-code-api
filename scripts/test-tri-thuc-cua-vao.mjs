@@ -483,7 +483,7 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     && rMtgB0.kichThuoc <= TRAN);
 
   // Trùng y tên một mục từ điển đã đạt kiemVet: trần Bước 0 và nhóm cạnh tranh của phễu không xoá kết luận.
-  const caPheu = { kiemCongB0: true, kemPheu7Kenh: true, tuyChonTraWebB0: { cheDo: 'off' } };
+  const caPheu = { kiemCongB0: true, kemPheu7Kenh: true };
   const rDao = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'thép', purpose: 'bào gỗ' } });
   ca('phễu: "Hạt dao bào" bằng thép, trùng y tên mục đạt kiemVet -> giữ ketLuan 82082000 dù trần Bước 0 dưới 8, vẫn trả rổ phễu và cổng Bước 0',
     rDao.ketLuan?.ma === '82082000' && rDao.ketLuan.daKiemVet === true && rDao.congBanChatB0?.tranBacChoPhep < 8
