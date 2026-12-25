@@ -209,7 +209,7 @@ check('mọi dòng trong khối chỉ nối hai nhóm còn sống', KP.khoiPhanB
   check('on-han: hồ sơ ERP tên Trung + nhãn tên Việt → khối trùng từng byte với khối của chính tên Việt; ghi nơi lấy câu', han.khoi === viet.khoi && han.khoi.includes('Nhóm 8481') && han.tomTat.nguonCau === 'TEN_VIET_TRONG_HO_SO', JSON.stringify(han.tomTat));
   for (const v of ['on', 'goi', 'do-thi']) check(`CA NGƯỢC: cùng hồ sơ ấy, công tắc "${v}" → vẫn bỏ qua như cũ`, boQua(await tim(v, erp)));
   const vietHan = await tim('on-han', { tenHang: VAN });
-  check('on-han: tên tiếng Việt → câu tìm và khối trùng từng byte với on', vietHan.khoi === viet.khoi && JSON.stringify(vietHan.cau) === JSON.stringify(viet.cau) && vietHan.tomTat.nguonCau === 'TEN_KHACH' && !('nguonCau' in viet.tomTat));
+  check('on-han: tên tiếng Việt → câu tìm và khối trùng từng byte với on', vietHan.khoi === viet.khoi && JSON.stringify(vietHan.cau) === JSON.stringify(viet.cau) && JSON.stringify({ ...vietHan.tomTat, ms: 0 }) === JSON.stringify({ ...viet.tomTat, ms: 0 }));
 
   const cauCua = async (raw) => { const k = await tim('on-han', { tenHang: ZH, ...raw }); return JSON.stringify([k.tomTat.nguonCau, ...k.cau]); };
   const MO_TA = 'Bình inox giữ nhiệt; 材质: 不锈钢; dùng đựng nước uống';
@@ -219,6 +219,9 @@ check('mọi dòng trong khối chỉ nối hai nhóm còn sống', KP.khoiPhanB
   check('ERP không gửi nhãn tên vì mô tả đã viết đủ tên → tìm bằng mô tả, không lặp chữ', c === '["MO_TA_TRONG_HO_SO","Bình inox giữ nhiệt; dùng đựng nước uống","Bình inox giữ nhiệt"]', c);
   c = await cauCua({ specs: 'CZ-500; Chất liệu: thép; Bình giữ nhiệt 2 lớp' });
   check('ERP không gửi nhãn tên vì một đoạn thông số đã chứa tên → tìm bằng đoạn không nhãn ấy', c === '["DOAN_THONG_SO","Bình giữ nhiệt 2 lớp","Bình giữ nhiệt lớp"]', c);
+  const duoi = ' | Bổ sung: Đúng rồi ạ, em cần gấp | Hỏi: Chất liệu gì? Trả lời: Thép không gỉ';
+  c = await cauCua({ tenHang: `保温杯${duoi}`, specs: `CZ-500; Mô tả hàng (NV/khách ghi): ${MO_TA}` });
+  check('lượt sau: câu trả lời nối vào tên không thành tên hàng, vẫn tìm bằng mô tả như lượt đầu', c === '["MO_TA_TRONG_HO_SO","Bình inox giữ nhiệt; dùng đựng nước uống","Bình inox giữ nhiệt"]', c);
   c = await cauCua({ tenHang: '4V210-08 电磁阀 van điện từ' });
   check('tên lẫn hai thứ chữ → lấy phần tiếng Việt', c === '["TEN_KHACH_BO_CHU_HAN","4V210-08 van điện từ","van điện từ"]', c);
 
@@ -227,6 +230,8 @@ check('mọi dòng trong khối chỉ nối hai nhóm còn sống', KP.khoiPhanB
     ['chỉ có chữ Latinh trơ, kể cả sau nhãn tên', { tenHang: 'USB灯 LED 5V', specs: 'USB LED 5V; Tên tiếng Việt: USB LED 5V' }],
     ['chỉ có thông số có nhãn', { tenHang: ZH, specs: 'Chất liệu: thép không gỉ; Màu: đỏ' }],
     ['tên khách chỉ còn một từ sau khi bỏ chữ Hán', { tenHang: '红色 đỏ' }],
+    ['lượt sau chỉ có câu trả lời của khách', { tenHang: `保温杯${duoi}`, specs: 'CZ-500' }],
+    ['đoạn thông số không nhãn chỉ có một từ', { tenHang: ZH, specs: '2 lớp; CZ-500; 材质: 铝' }],
     ['chỉ có công dụng, chất liệu mà không có tên hàng', { tenHang: ZH, congDung: 'đi tàu về Hải Phòng', chatLieu: 'nhựa dẻo' }],
   ]) check(`CA NGƯỢC on-han: ${ten} → không tìm, BO_QUA_TEN_CHU_HAN`, boQua(await tim('on-han', raw)));
 
