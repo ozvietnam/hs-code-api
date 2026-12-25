@@ -363,16 +363,15 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   }
   const cam = (await dongThue('29411019')).policyLines.find((l) => /09\/2024/.test(l.text));
   check('danh sách vừa câu thì kể trọn mọi mục của bảng, kể cả "Dạng khác"', cam.text.endsWith(`bảng ghi cho: ${mucCua('09/2024/TT-BYT', '29411019', 'KHAC').join('; ')}`) && /Dạng khác/.test(cam.text), cam.text);
-  // Bảng một mục không có hàng nào khác để giấu: chữ dài thì in phần đầu và ghi rõ là trích.
+  // Bảng một mục: chữ dài thì in phần đầu, báo chưa hết trước tên hàng (39172300 kể ống PE, PP rồi mới tới PVC).
   const motMuc = (await dongThue('84281039')).policyLines.map((l) => l.text);
-  check('bảng một mục mà chữ dài: in tên hàng, ghi "(trích)", không nói "bảng kê 1 mục"', motMuc.some((t) => /; bảng ghi cho \(trích\): Thang máy .*…$/.test(t) && t.length <= 200) && !motMuc.some((t) => /bảng kê 1 mục/.test(t)), motMuc);
-  // Khách gửi tên trùng một mục hẹp: mục đó nhập vào dòng chặn, câu phải kể cả món khách hỏi; ở tra thuế lẫn soát tờ khai.
-  const { kiemTraToKhai } = require('../lib/declaration-check.js');
+  check('bảng một mục mà chữ dài: in tên hàng, báo chưa hết trước tên hàng, không nói "bảng kê 1 mục"', motMuc.some((t) => /; bảng ghi cho \(trích, chưa hết\): Thang máy .*…$/.test(t) && t.length <= 200) && !motMuc.some((t) => /bảng kê 1 mục/.test(t)), motMuc);
+  // Khách gửi tên trùng một mục hẹp: mục đó nhập vào dòng chặn, câu phải kể món khách hỏi trước tiên.
   for (const [hs, name] of [['84281039', 'Vận thăng'], ['85176259', 'Thiết bị lặp thông tin di động GSM']]) {
     const chan = (await dongThue(hs, { name })).policyLines.filter((l) => l.level === 'BLOCKING').map((l) => l.text);
-    check(`${hs} gửi tên "${name}": câu chặn kể cả món đó`, chan.some((t) => t.includes(name)), chan);
+    check(`${hs} gửi tên "${name}": câu chặn kể cả món đó`, chan.some((t) => t.includes(`bảng ghi cho: ${name}`)), chan);
   }
-  const coDuoi = (l) => /; bảng (?:kê \d+ mục, đối chiếu tên hàng$|ghi cho(?: \(trích\))?: )/.test(l.text);
+  const coDuoi = (l) => /; bảng (?:kê \d+ mục, đối chiếu tên hàng$|ghi cho(?: \(trích, chưa hết\))?: )/.test(l.text);
   // Bảng một mục mà hết chỗ: tên hàng nằm ở `hsListings`; mục chỉ chép lại tên nhóm trong biểu thuế thì không nhắc.
   const conTen = (gon, l, dai) => gon.hsListings.some((x) => l.text.includes(x.docCode) && x.itemTextVi) || dai.text.includes(`: ${gon.breadcrumb.duongDanNguyenVan.vi[0].slice(0, 32)}`);
   const tran = [];
