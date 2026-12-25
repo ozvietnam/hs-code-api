@@ -500,10 +500,10 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
     ],
   }).map((f) => f.key);
   check(
-    '#3359 Ca 3: 84145110 + {"Công suất":"25W","Điện áp":"220V"} ở attrs/thongSo/attributes ⇒ không đòi power/voltage/flowRate/pressureRating (chỉ còn application)',
-    JSON.stringify(ca3Top) === JSON.stringify(['application']) &&
-      JSON.stringify(ca3ThongSo) === JSON.stringify(['application']) &&
-      JSON.stringify(ca3Attrs) === JSON.stringify(['application']) &&
+    '#3359 Ca 3: 84145110 + {"Công suất":"25W","Điện áp":"220V"} ở attrs/thongSo/attributes ⇒ 0 trường thiếu [] (hết đòi power/voltage/flowRate/pressureRating)',
+    ca3Top.length === 0 &&
+      ca3ThongSo.length === 0 &&
+      ca3Attrs.length === 0 &&
       ca3Arr.length === 0,
     JSON.stringify({ ca3Top, ca3ThongSo, ca3Attrs, ca3Arr })
   );
@@ -588,8 +588,8 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
     attributes: { power: '', voltage: 'chưa biết', application: {} },
   }).map((f) => f.key);
   check(
-    '#3359 CA NGƯỢC 84145110: mọi giá trị rỗng/không rõ ở cả 3 tầng ⇒ vẫn đòi đủ [application, power, voltage]',
-    JSON.stringify(caRong8414) === JSON.stringify(['application', 'power', 'voltage']),
+    '#3359 CA NGƯỢC 84145110: mọi giá trị rỗng/không rõ ở cả 3 tầng ⇒ vẫn đòi đủ [power, voltage]',
+    JSON.stringify(caRong8414) === JSON.stringify(['power', 'voltage']),
     JSON.stringify(caRong8414)
   );
 
@@ -597,10 +597,10 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   const fanTpl = TEMPLATES.electricFan;
   const fanAllKeys = [...(fanTpl?.required || []), ...(fanTpl?.recommended || [])];
   check(
-    '#3359 khuôn electricFan: tồn tại, required=[application,power,voltage], recommended=[flowRate,dimensions,modelNumber], không có pressureRating, đủ catalog+ZH',
+    '#3359 khuôn electricFan: tồn tại, required=[power,voltage], recommended=[application,flowRate,dimensions,modelNumber], không có pressureRating, đủ catalog+ZH',
     Boolean(fanTpl) &&
-      JSON.stringify(fanTpl.required) === JSON.stringify(['application', 'power', 'voltage']) &&
-      JSON.stringify(fanTpl.recommended) === JSON.stringify(['flowRate', 'dimensions', 'modelNumber']) &&
+      JSON.stringify(fanTpl.required) === JSON.stringify(['power', 'voltage']) &&
+      JSON.stringify(fanTpl.recommended) === JSON.stringify(['application', 'flowRate', 'dimensions', 'modelNumber']) &&
       !fanAllKeys.includes('pressureRating') &&
       fanAllKeys.every((k) => chapterCatalog.fields?.[k] && synZh.keys?.[k]),
     JSON.stringify(fanTpl)
@@ -624,13 +624,27 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
       `#3359 quạt/chụp hút ${hs}: template='electricFan', không đòi pressureRating, không trùng required/recommended`,
       resolveSubheadingTemplateId(hs.slice(0, 6)) === 'electricFan' &&
         spec?.template === 'electricFan' &&
-        ['application', 'power', 'voltage'].every((k) => req.includes(k)) &&
+        ['power', 'voltage'].every((k) => req.includes(k)) &&
         !req.includes('pressureRating') &&
         !rec.includes('pressureRating') &&
         overlap.length === 0,
       JSON.stringify({ template: spec?.template, source: spec?.source, req, rec, overlap })
     );
   }
+
+  // Ngoại lệ 8 số 84145949 trong data/hs-declaration-overrides.json vẫn giữ nguyên (addRequired: modelNumber, application, power, dimensions; không đòi pressureRating).
+  const spec84145949 = getDeclarationFieldSpec('84145949');
+  const req5949 = (spec84145949?.required || []).map((f) => f.key);
+  const rec5949 = (spec84145949?.recommended || []).map((f) => f.key);
+  check(
+    '#3359 ngoại lệ 8 số 84145949: giữ override [power,voltage,modelNumber,application,dimensions], recommended=[flowRate], không pressureRating',
+    spec84145949?.source === 'hs' &&
+      spec84145949?.template === 'electricFan' &&
+      ['power', 'voltage', 'modelNumber', 'application', 'dimensions'].every((k) => req5949.includes(k)) &&
+      JSON.stringify(rec5949) === JSON.stringify(['flowRate']) &&
+      !req5949.includes('pressureRating'),
+    JSON.stringify({ source: spec84145949?.source, req5949, rec5949 })
+  );
 
   // 7e. CA NGƯỢC nhóm 8414: máy bơm chân không/khí & máy nén (841410/20/30/40/80) và heading 4 số 8414 VẪN giữ compressor (đòi pressureRating); 841490 giữ machinePart!
   for (const hs of ['84141000', '84142010', '84143040', '84143090', '84144000', '84148041', '84148049', '84148050']) {
@@ -724,35 +738,44 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
       facts: [{ key: 'power', value: '' }],
     }).map((f) => f.key);
     check(
-      '#3359 tra-tho 1e: hộp chứa có object/array rỗng ⇒ vẫn đòi đủ [application, power, voltage]',
-      JSON.stringify(mHopChua) === JSON.stringify(['application', 'power', 'voltage']),
+      '#3359 tra-tho 1e: hộp chứa có object/array rỗng ⇒ vẫn đòi đủ [power, voltage]',
+      JSON.stringify(mHopChua) === JSON.stringify(['power', 'voltage']),
       JSON.stringify(mHopChua)
     );
   }
 
-  // 7g. #3359 tra-tho điểm 2: khuôn electricFan nhận diện loại quạt / đặc điểm phân dòng biểu thuế trong tên hàng.
+  // 7g. #3359 khuôn electricFan (required: [power, voltage]; recommended: [application, flowRate, dimensions, modelNumber]):
+  //     mọi ca quạt đủ công suất + điện áp trả [] (không cần luật hardcode tên quạt); thiếu công suất/điện áp vẫn hỏi.
   {
-    const mBan = missingStructured('84145110', { tenHang: 'Quạt điện để bàn 25W 220V' }).map((f) => f.key);
-    const mTran = missingStructured('84145199', { tenHang: 'Quạt trần 60W 220V' }).map((f) => f.key);
-    const mConSo = missingStructured('84145930', { tenHang: 'Máy thổi khí con sò 750W 380V' }).map((f) => f.key);
-    const mHamLo = missingStructured('84145920', { tenHang: 'Quạt gió phòng nổ hầm lò 1500W 380V' }).map((f) => f.key);
-    const mChung = missingStructured('84145199', { tenHang: 'Quạt điện 25W 220V' }).map((f) => f.key);
-    const mDungPin = missingStructured('84145199', { tenHang: 'Quạt dùng pin 25W 220V' }).map((f) => f.key);
-    const mHopKim = missingStructured('84145199', { tenHang: 'Quạt hợp kim nhôm 25W 220V' }).map((f) => f.key);
-    const mDienHopKim = missingStructured('84145199', { tenHang: 'Quạt điện hợp kim 25W 220V' }).map((f) => f.key);
-    const mHopKhongDau = missingStructured('84145110', { tenHang: 'Quat hop 25W 220V' }).map((f) => f.key);
+    const caQuatDu = [
+      ['84145110', { tenHang: 'Quạt điện để bàn 25W 220V' }],
+      ['84145199', { tenHang: 'Quạt trần 60W 220V' }],
+      ['84145930', { tenHang: 'Máy thổi khí con sò 750W 380V' }],
+      ['84145920', { tenHang: 'Quạt gió phòng nổ hầm lò 1500W 380V' }],
+      ['84145999', { tenHang: 'Quạt ly tâm 1.5kW 380V' }],
+      ['84145999', { tenHang: 'Quạt hướng trục 250W 220V' }],
+      ['84145110', { tenHang: 'Quạt kẹp bàn 15W 220V' }],
+      ['84145110', { tenHang: 'Desk fan 25W 220V' }],
+      ['84145110', { 'Công suất': '25W', 'Điện áp': '220V' }],
+    ];
+    for (const [hs, attrs] of caQuatDu) {
+      const m = missingStructured(hs, attrs).map((f) => f.key);
+      check(
+        `#3359 quạt đủ công suất+điện áp (${hs} ${attrs.tenHang || 'khoá VN'}) ⇒ []`,
+        m.length === 0,
+        JSON.stringify(m)
+      );
+    }
+
+    const mThieuCa2 = missingStructured('84145110', { tenHang: 'Quạt điện để bàn' }).map((f) => f.key);
+    const mThieuDien = missingStructured('84145110', { tenHang: 'Quạt bàn 25W' }).map((f) => f.key);
+    const mThieuCongSuat = missingStructured('84145110', { tenHang: 'Quạt bàn 220V' }).map((f) => f.key);
     check(
-      '#3359 tra-tho 2a: tên hàng đã nêu rõ loại quạt/đặc điểm biểu thuế (để bàn, trần, con sò, phòng nổ hầm lò, quat hop không dấu) ⇒ []',
-      mBan.length === 0 && mTran.length === 0 && mConSo.length === 0 && mHamLo.length === 0 && mHopKhongDau.length === 0,
-      JSON.stringify({ mBan, mTran, mConSo, mHamLo, mHopKhongDau })
-    );
-    check(
-      '#3359 tra-tho 2b (đối chứng): "Quạt điện 25W 220V", "Quạt dùng pin 25W 220V", "Quạt hợp kim nhôm 25W 220V", "Quạt điện hợp kim 25W 220V" ⇒ vẫn đòi [application]',
-      JSON.stringify(mChung) === JSON.stringify(['application']) &&
-        JSON.stringify(mDungPin) === JSON.stringify(['application']) &&
-        JSON.stringify(mHopKim) === JSON.stringify(['application']) &&
-        JSON.stringify(mDienHopKim) === JSON.stringify(['application']),
-      JSON.stringify({ mChung, mDungPin, mHopKim, mDienHopKim })
+      '#3359 đối chứng quạt 84145110 thiếu công suất/điện áp ⇒ vẫn đòi power/voltage',
+      JSON.stringify(mThieuCa2) === JSON.stringify(['power', 'voltage']) &&
+        JSON.stringify(mThieuDien) === JSON.stringify(['voltage']) &&
+        JSON.stringify(mThieuCongSuat) === JSON.stringify(['power']),
+      JSON.stringify({ mThieuCa2, mThieuDien, mThieuCongSuat })
     );
   }
 

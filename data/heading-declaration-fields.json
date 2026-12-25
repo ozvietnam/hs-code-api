@@ -37,16 +37,16 @@
   "khuonPhanNhom": {
     "electricFan": {
       "required": [
-        "application",
         "power",
         "voltage"
       ],
       "recommended": [
+        "application",
         "flowRate",
         "dimensions",
         "modelNumber"
       ],
-      "noteVi": "Quạt điện / chụp hút có quạt — loại quạt (bàn/hộp/trần/treo/thông gió, có lưới bảo vệ, phòng nổ hầm lò, làm mát vi xử lý/viễn thông, máy thổi khí, tủ hút phòng thí nghiệm), công suất (W), điện áp; lưu lượng gió, kích thước, model nếu có",
+      "noteVi": "Quạt điện / chụp hút có quạt — công suất (W), điện áp; công dụng/loại quạt (bàn/hộp/trần/treo/thông gió, có lưới bảo vệ, phòng nổ hầm lò, làm mát vi xử lý/viễn thông, máy thổi khí, tủ hút phòng thí nghiệm), lưu lượng gió, kích thước, model nếu có",
       "template": "electricFan"
     }
   },
