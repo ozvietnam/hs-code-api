@@ -59,9 +59,9 @@
     },
     "chuGiai": {
       "ten": "Chú giải chương / nhóm đưa vào lập luận",
-      "duLieu": "data/luat-goc/{phan,chuong,nhom,phan-nhom,sen,bieu,gir}.jsonl (M-21: lib/chu-giai-goc.js đọc trực tiếp kho luật gốc; trước đây là data/chu-giai-heading.json, data/chu-giai-chuong.json, data/notes.json, data/explanatory-notes.json)",
+      "duLieu": "data/luat-goc/{phan,chuong,nhom,phan-nhom,sen,bieu,gir}.jsonl (M-21: lib/chu-giai-goc.js đọc trực tiếp kho luật gốc; chú giải nhóm 4 số chỉ lấy từ đây, hàm vanBanNhom). Chú giải Chương ở lib/evidence-pack.js còn đọc data/chu-giai-chuong.json; máy tìm lib/tim-cgct.js còn đọc kho cũ data/chu-giai-heading.json",
       "dauVet": [],
-      "ghiChu": "lib/hs-tree.js cũng mở chu-giai-heading.json nhưng chỉ để lấy tên nút cây, không tính. Tính là 'đọc chú giải' khi nạp một trong các module dưới đây.",
+      "ghiChu": "lib/hs-tree.js mở data/luat-goc/bieu.jsonl để lấy tên nút cây, không tính. Tính là 'đọc chú giải' khi nạp một trong các module dưới đây.",
       "moDun": [
         "lib/chu-giai-goc.js",
         "lib/gir-notes.js",

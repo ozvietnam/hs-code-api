@@ -34,9 +34,8 @@ const arg = (name) => { const a = process.argv.find((x) => x.startsWith(`--${nam
 const kindOf = (id) => (id.startsWith('tax.') || id.startsWith('wco.') ? null : id.endsWith('.nhom') ? 'nhom' : id.endsWith('.chuong') ? 'chuong' : id.startsWith('phan') ? 'phan' : id.startsWith('sen.') ? 'sen' : 'other');
 const size = (h) => Object.entries(sourcesFor(h)).reduce((n, [id, t]) => n + Math.min(t.length, kindOf(id) ? CAP[kindOf(id)] : Infinity), 0);
 
-const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-heading.json'), 'utf8'));
 const done = new Set(fs.readdirSync(path.join(ROOT, 'data', 'so-tay')).filter((f) => /^\d{4}\.json$/.test(f)).map((f) => f.slice(0, 4)));
-const all = Object.keys(H).filter((h) => !h.startsWith('98')).sort();
+const all = [...require('../lib/hs-tree.js').tree().nodes.values()].filter((n) => n.cap === 4 && !n.id.startsWith('98')).map((n) => n.id).sort();
 
 // 1. Tờ khai thật theo nhóm
 const oz = {};

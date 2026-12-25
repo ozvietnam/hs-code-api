@@ -30,7 +30,7 @@ const compliance = require('../lib/compliance-data.js');
 const declFields = require('../lib/declaration-fields.js');
 const hoiTheoSoTay = require('../lib/hoi-theo-so-tay.js');
 const hopDongCauHoi = require('../lib/hop-dong-cau-hoi.js');
-const { headingNotes } = require('../lib/classify.js');
+const { vanBanNhom } = require('../lib/chu-giai-goc.js');
 const { kiemBatBienTrangThai } = require('../lib/bang-trang-thai-phan-loai.js');
 const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
 const { bangChungNguyenVan, locUnknownsEarlyHoi } = require('../lib/loc-unknowns-early-hoi.js');
@@ -133,7 +133,7 @@ async function voiCo(env, fn) {
   }
 }
 
-const VBN_8515 = headingNotes('8515')?.nhom || '';
+const VBN_8515 = vanBanNhom('8515');
 
 const MIG_DC_RAW = {
   tenHang: 'Bép hàn (đầu tiếp xúc dẫn dây hàn), linh kiện dùng cho máy hàn MIG một chiều, bằng đồng đỏ, kích thước M6x40x1.0mm, hiệu EOM, mới nguyên hộp',

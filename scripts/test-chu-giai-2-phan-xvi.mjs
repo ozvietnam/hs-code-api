@@ -19,11 +19,12 @@ const { kiem, xong } = boKiem('test-chu-giai-2-phan-xvi');
 const { taiBangChuGiai2, datLaiCache, xetChuGiai2PhanXVI, THU_TU_AP_DUNG } = require('../lib/do-thi/chu-giai-2-phan-xvi.js');
 
 const cgChuong = docJson('data/chu-giai-chuong.json');
-const cgHeading = docJson('data/chu-giai-heading.json');
+const { vanBanNhom } = require('../lib/chu-giai-goc.js');
+const T = require('../lib/hs-tree.js');
+const tenNhom = (h4) => T.nodeOf(h4)?.tenVi;
 const taxData = docJson('data/tax.json');
 const nguonMap = {
   'data/chu-giai-chuong.json': cgChuong,
-  'data/chu-giai-heading.json': cgHeading,
   'data/tax.json': taxData,
 };
 
@@ -31,6 +32,9 @@ function trichHopLe(t) {
   if (!t || typeof t.tep !== 'string' || typeof t.khoa !== 'string' || typeof t.nguyenVan !== 'string' || !t.nguyenVan.trim()) {
     return false;
   }
+  const h4 = t.khoa.slice(0, 4);
+  if (t.tep === 'data/luat-goc/nhom.jsonl') return t.khoa === `${h4}.nhom` && vanBanNhom(h4).includes(t.nguyenVan);
+  if (t.tep === 'data/luat-goc/bieu.jsonl') return t.khoa === `${h4}.ten_nhom` && t.nguyenVan === tenNhom(h4);
   const src = nguonMap[t.tep];
   if (!src) return false;
   let val = src;
@@ -73,7 +77,7 @@ kiem(`nhom2aDinhDanhRieng (${m2a.length} nhóm) đủ tối thiểu 30 nhóm b�
 
 const m2aSai = m2a.filter((m) =>
   !trichHopLe(m.trich)
-  || m.tenNhom !== cgHeading[m.nhom]?.ten_nhom
+  || m.tenNhom !== tenNhom(m.nhom)
   || !Array.isArray(m.loaiTruRieng)
   || m.loaiTruRieng.some((lr) => !trichHopLe(lr.trich)));
 kiem('mọi mục trong nhom2aDinhDanhRieng có tenNhom nguyên văn, trich và loaiTruRieng[].trich hợp lệ',
@@ -95,7 +99,7 @@ const m2bTatCa = [...m2b84, ...m2b85];
 const m2bSai = m2bTatCa.filter((m) =>
   !trichHopLe(m.trich)
   || (m.trichBoSung && !trichHopLe(m.trichBoSung))
-  || m.tenNhom !== cgHeading[m.nhom]?.ten_nhom
+  || m.tenNhom !== tenNhom(m.nhom)
   || (m.loaiTruRieng || []).some((lr) => !trichHopLe(lr.trich)));
 kiem('nhom2bBoPhanTheoChuong tách rõ "84" và "85", đủ 8409/8431/8448/8466/8473/8487 + 8503/8517/8522/8529/8538/8548, trich hợp lệ',
   ['8409', '8431', '8448', '8466', '8473', '8487'].every((n) => m2b84.some((x) => x.nhom === n))

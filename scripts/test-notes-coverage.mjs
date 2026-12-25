@@ -12,17 +12,18 @@ const assert = (name, ok, extra = '') => {
 };
 const ids = (hs) => notesCoverage(hs).gaps.map((g) => g.id);
 
-const H = require('../data/chu-giai-heading.json');
+const { vanBanNhom } = require('../lib/chu-giai-goc.js');
+const T = require('../lib/hs-tree.js');
 const C = require('../data/chu-giai-chuong.json');
-const hs = Object.keys(H).filter((h) => !h.startsWith('98'));
-assert('Mọi nhóm (trừ ch.98) có toàn văn bản HS 2022', hs.every((h) => H[h].nhom_day_du && H[h].phien_ban === '2022'), hs.filter((h) => H[h].phien_ban !== '2022').join(' '));
+const hs = [...T.tree().nodes.values()].filter((n) => n.cap === 4 && !n.id.startsWith('98')).map((n) => n.id);
+assert('Mọi nhóm (trừ ch.98) có chú giải nguyên văn trong kho luật gốc', hs.length >= 1228 && hs.every((h) => vanBanNhom(h)), hs.filter((h) => !vanBanNhom(h)).join(' '));
 assert('Mọi nhóm (trừ ch.98) đủ chú giải → không cảnh báo', hs.every((h) => notesCoverage(`${h}0000`).complete), hs.filter((h) => !notesCoverage(`${h}0000`).complete).join(' '));
-assert('8471 toàn văn, có cả phần "không bao gồm"', H['8471'].nhom.length > 10000 && /không bao gồm/.test(H['8471'].nhom));
-assert('Nhóm mới HS 2022 có chú giải (8485 in 3D, 8524 màn hình dẹt, 3827)', ['8485', '8524', '3827'].every((h) => H[h].nhom.length > 400));
-assert('71.06–71.18 (kim loại quý) có chú giải', ['7106', '7108', '7110', '7113', '7118'].every((h) => H[h].nhom.length > 300));
-assert('8548 theo HS 2022: phế liệu pin đã chuyển sang 85.49', !/PHẾ LIỆU VÀ PHẾ THẢI CỦA CÁC LOẠI PIN/.test(H['8548'].nhom) && /pin/i.test(H['8549'].nhom));
+assert('8471 toàn văn, có cả phần "không bao gồm"', vanBanNhom('8471').length > 10000 && /không bao gồm/.test(vanBanNhom('8471')));
+assert('Nhóm mới HS 2022 có chú giải (8485 in 3D, 8524 màn hình dẹt, 3827)', ['8485', '8524', '3827'].every((h) => vanBanNhom(h).length > 400));
+assert('71.06–71.18 (kim loại quý) có chú giải', ['7106', '7108', '7110', '7113', '7118'].every((h) => vanBanNhom(h).length > 300));
+assert('8548 theo HS 2022: phế liệu pin đã chuyển sang 85.49', !/PHẾ LIỆU VÀ PHẾ THẢI CỦA CÁC LOẠI PIN/.test(vanBanNhom('8548')) && /pin/i.test(vanBanNhom('8549')));
 assert('Chương 52, 81 có chú giải chương; 96 chương bản 2022', !ids('52051100').includes('chapter-note-missing') && Object.values(C).filter((c) => c.phien_ban === '2022').length >= 96);
-assert('Không nhóm nào lẫn chú giải Phần/chương sau', !hs.some((h) => /(^|\n)(PHẦN|Phần)\s+[IVXL]+\s*:|(^|\n)Ch(ư|u)(ơ|o)ng\s+\d+\s*:/.test(H[h].nhom)));
+assert('Không nhóm nào lẫn chú giải Phần/chương sau', !hs.some((h) => /(^|\n)(PHẦN|Phần)\s+[IVXL]+\s*:|(^|\n)Ch(ư|u)(ơ|o)ng\s+\d+\s*:/.test(vanBanNhom(h))));
 assert('Chương 50 (HS không có chú giải chương) không bị báo thiếu chú giải chương', !ids('50040000').includes('chapter-note-missing'));
 assert('Chương 98 (quốc gia) không đòi chú giải chi tiết WCO', !ids('98040000').some((x) => x.startsWith('heading-')));
 assert('nhóm đủ chú giải → không cảnh báo', notesCoverageWarning('84713020') === null);

@@ -263,7 +263,16 @@ function gioiHanKichThuoc(payload, { hsCode, heading, chapNum, level } = {}) {
   return payload;
 }
 
-function apDungGioiHan(payload, { muonFull, batGon, hsCode, maMucTieu, heading, chapNum, level, capDo, mucLoc } = {}) {
+/** Lưu ý độ phủ (coverage.caveats, một hai câu ngắn) không tính vào trần cỡ: thêm lưu ý không được làm mất mục hay nút luật nào của câu trả lời. */
+function apDungGioiHan(payload, tuyChon) {
+  const luuY = payload.coverage?.caveats || [];
+  if (!luuY.length) return catChoVuaTran(payload, tuyChon);
+  const ra = catChoVuaTran({ ...payload, coverage: { ...payload.coverage, caveats: [] } }, tuyChon);
+  if (ra.coverage) ra.coverage = { ...ra.coverage, caveats: luuY };
+  return ra;
+}
+
+function catChoVuaTran(payload, { muonFull, batGon, hsCode, maMucTieu, heading, chapNum, level, capDo, mucLoc } = {}) {
   if (batGon) {
     return taoPhanHoiNotesGon({
       payloadGoc: payload,
