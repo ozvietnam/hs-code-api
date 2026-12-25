@@ -62,14 +62,16 @@ function goi(cong, { khoa = null, query = {}, body } = {}) {
 const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc', 'embedPool',
   'provider', 'providers', 'reviewNoteVi', 'evidenceTrace', 'rutGonChoLlm', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor', 'ozCount']);
 const RE_MOC_GIO = /^(?:ms|ms[A-Z]\w*|\w+Ms)$/;
-const RE_DUONG_DAN = /(?:^|[\s("'`])(?:lib|scripts|data|docs|legacy)\/|\b[\w-]+\.(?:m?js|jsonl?|py|md)\b|\.jsonl\b/;
+const RE_DUONG_DAN = /(?:^|[\s("'`])(?:lib|scripts|data|docs|legacy)\/|\b[\w-]+\.(?:m?js|jsonl?|py|md|xlsx?|csv)\b|\.jsonl\b/;
+/** Tệp PDF trong kho; bản ký số của văn bản trên cổng Chính phủ thì ai cũng tải được, không tính. */
+const laPdfNoiBo = (x) => /[\w-]\.pdf\b/.test(x) && !/\.signed\.pdf|chinhphu\.vn|Công báo/.test(x);
 
 /** Chuyện trong nhà (#3233): số phiếu, tên bộ máy và máy trạm, tên công tắc, việc còn nợ, ai duyệt lúc nào. */
 const RE_CHUYEN_NHA = /grok|\bagent-|\bagy\b|Antigravity|\bCEO\b|\bissue\b|\bOCR\b|\(Q\d\)|(?<![\p{L}\d])#\d{3,4}(?!\d)|ADR-\d|OZV-\d|\bHS_[A-Z]|AI vòng \d|máy đã loại|hs-code-api #|\bM-\d\d\b|phu: ?true|SỬA trong|\bprod\b|Ca thật|earlyExit|(?<!^)NEED_FACTS/u;
 
 /** Mọi chỗ rò trong một phản hồi; `usage` là phần của khoá dịch vụ (Cổng tự gỡ) nên không soi. */
 function roRi(x, duong = '') {
-  if (typeof x === 'string') return RE_TEN_MO_HINH.test(x) || RE_DUONG_DAN.test(x) || RE_CHUYEN_NHA.test(x) ? [`${duong} = ${x.slice(0, 90)}`] : [];
+  if (typeof x === 'string') return /^https?:\/\/\S+$/.test(x) ? [] : RE_TEN_MO_HINH.test(x) || RE_DUONG_DAN.test(x) || laPdfNoiBo(x) || RE_CHUYEN_NHA.test(x) ? [`${duong} = ${x.slice(0, 90)}`] : [];
   if (!x || typeof x !== 'object') return [];
   return Object.entries(x).flatMap(([k, v]) => {
     if (k === 'usage') return [];
@@ -214,7 +216,8 @@ const CA = [
   ['dataset', 'ý kiến WCO', { query: { resource: 'wco_opinions', hs: '902620' } }], ['dataset', 'ý kiến WCO toàn văn', { query: { resource: 'wco_opinions', hs: '902620', n: '1' } }],
   ['destination-facts', 'có dữ liệu', { query: { quocGia: 'qatar' } }], ['destination-facts', 'chưa có dữ liệu', { query: { quocGia: 'chile' } }],
   ['dataset', 'ý kiến WCO mọi bản', { query: { resource: 'wco_opinions', hs: '2106', chiTiet: '1' } }],
-  ['dataset', 'cây đủ', { query: { resource: 'hs_tree', hs: '17029091' } }], ...['8471', '2901', '281820', '6907'].map((nut) => ['dataset', `gói bậc ${nut}`, { query: { resource: 'goi_bac', nut } }]),
+  ['dataset', 'cây đủ', { query: { resource: 'hs_tree', hs: '17029091' } }], ['dataset', 'cây có ý kiến WCO dẫn chéo', { query: { resource: 'hs_tree', hs: '1601' } }], ['notes', 'nhóm mới có dòng biểu', { query: { hs: '10011100' } }], ['notes', 'một nút', { query: { id: 'bieu:0101' } }],
+  ['tax', 'kiểm dịch', { query: { hs: '11072000' } }], ...['8471', '2901', '281820', '6907'].map((nut) => ['dataset', `gói bậc ${nut}`, { query: { resource: 'goi_bac', nut } }]),
   ['dataset', 'phải đọc', { query: { resource: 'phai_doc', hs: '8471' } }], ['dataset', 'cặp PT-13', { query: { resource: 'confusion_pairs', q: 'tấm bảo vệ gầm xe' } }],
   ['dataset', 'căn cứ hai mã', { query: { resource: 'evidence_pack' }, body: { maHs: ['84271000', '84272000'], moTa: 'xe nâng người' } }],
   ['dataset', 'hiệu lực văn bản', { query: { resource: 'legal_status', soHieu: '74/2018/NĐ-CP' } }], ['dataset', 'khung kiểm tra', { query: { resource: 'ktcn_regime' } }],
@@ -273,14 +276,34 @@ for (const hs of ['39269099', '85423100', '3926', '38012000']) {
 }
 const lap = await tra('confusion_pairs', '84713020', 'khoa-cong-thu');
 check('cặp chỉ trùng bốn số (laptop): không nằm chung với cặp của mã, cũng không biến mất im lặng', lap.found === true && lap.entries.length === 0 && lap.cungNhomBonSo.length === lap.total
-  && lap.cungNhomBonSo.every((e) => e.id && e.nameVi && e.correctHs.length) && lap.ghiChuCungNhom.length > 40 && (await tra('confusion_pairs', '84713020', 'khoa-erp-thu')).entries.every((e) => e.origin), lap);
+  && lap.cungNhomBonSo.every((e) => e.id && e.nameVi && e.correctHs.length && typeof e.verified === 'boolean') && lap.ghiChuCungNhom.length > 40 && (await tra('confusion_pairs', '84713020', 'khoa-erp-thu')).entries.every((e) => e.origin), lap);
 const tuDien = await tra('confusion_pairs', '85371099', 'khoa-cong-thu');
 check('cặp dễ nhầm nhiều nhất kho: dưới 8.500 ký tự, mục nào cũng có mã đúng', JSON.stringify(tuDien).length < 8500 && tuDien.entries.length > 0 && tuDien.entries.every((e) => e.correctHs?.length && e.nameVi), JSON.stringify(tuDien).length);
+check('danh sách có mục rút gọn hay còn mục chưa nêu thì nói rõ và chỉ cách lấy đủ', /chỉ ghi tên, mã/.test(tuDien.ghiChu) && /mô tả hàng/.test(tuDien.ghiChu) && tuDien.entries.every((e) => 'verified' in e), tuDien.ghiChu);
+{
+  const tl = await tra('precedents', '39269099', 'khoa-cong-thu');
+  check('tiền lệ: mục bị rút lý do hay đường dẫn được báo ở cấp danh sách', tl.items.some((x) => !x.reasonVi && !x.technicalSpec) && /chỉ ghi số hiệu, tên hàng, mã kết luận/.test(tl.ghiChu) && /số hiệu/.test(tl.ghiChu), tl.ghiChu);
+  // Cổng chỉ gửi được mã và mô tả hàng: gửi số hiệu ở ô mô tả thì ra đúng thông báo, kèm lý do và đường dẫn.
+  for (const khoa of ['khoa-cong-thu', 'khoa-erp-thu']) {
+    const { j } = await goi('dataset', { query: { resource: 'precedents', hs: '39269099', q: '22687/TB-CHQ' }, khoa });
+    const m = j.matches?.[0];
+    check(`ô mô tả ghi số hiệu thông báo thì tra thẳng (${khoa})`, j.found === true && m.similarity === 1 && m.precedent.tbTchqNumber === '22687/TB-CHQ' && Boolean(m.precedent.technicalSpec || m.precedent.reasonVi) && Boolean(m.sourceUrl), j);
+  }
+  const { j: hang } = await goi('dataset', { query: { resource: 'precedents', q: 'dây cáp 24/AWG đồng' }, khoa: 'khoa-cong-thu' });
+  check('CA NGƯỢC: mô tả hàng có dấu gạch chéo vẫn tìm theo mô tả', hang.traTheo !== 'soHieu', hang);
+}
+{
+  const truong = await tra('declaration_fields', '3303', 'khoa-cong-thu');
+  check('trường khai: lời dặn về hàng tới được khách', truong.noteVi?.length > 10, truong);
+  const van = async (nut) => (await goi('dataset', { query: { resource: 'goi_bac', nut }, khoa: 'khoa-cong-thu' })).j.diemMoHo || [];
+  check('gói bậc: câu mơ hồ nói về hàng thì giữ, câu nói chuyện trong kho thì bỏ cả ô', (await van('3919')).some((m) => m.van) && (await van('2844')).some((m) => !('van' in m)), (await van('3919')).slice(0, 2));
+}
 // Giải trình: khách không nhận trọn gói căn cứ nhưng còn số hiệu tiền lệ của từng mã; ERP nhận đủ.
 aiTraLoi = true;
 const GT = { query: { mode: 'dispute' }, body: { loai: 'TRANH_CHAP_MA', maKhai: '39269099', maHaiQuan: '84733010', moTaHang: 'Bo mạch máy tính' } };
 const [gtKhach, gtDu] = [(await goi('describe', { ...GT, khoa: 'khoa-cong-thu' })).j, (await goi('describe', { ...GT, khoa: 'khoa-erp-thu' })).j];
-check('giải trình: khách còn số hiệu, ngày, mã kết luận của tiền lệ cho cả hai mã; ERP còn trọn gói', ['maKhai', 'maHaiQuan'].every((k) => gtKhach.goiCanCu[k].tienLe.items.every((x) => x.soHieu && x.ngay && x.maKetLuan) && gtKhach.goiCanCu[k].tienLe.items.length === (gtDu.goiCanCu[k].tienLe.items || []).length)
+check('giải trình: mỗi tiền lệ còn số hiệu, ngày, mã kết luận, tên hàng, mức khớp, đường dẫn, không lặp số hiệu; ERP còn trọn gói', ['maKhai', 'maHaiQuan'].every((k) => gtKhach.goiCanCu[k].tienLe.items.every((x) => x.soHieu && x.ngay && x.maKetLuan && x.tenHang && x.tenHang.length <= 161 && x.khop && x.nguon)
+  && JSON.stringify(gtKhach.goiCanCu[k].tienLe.items.map((x) => x.soHieu)) === JSON.stringify([...new Set((gtDu.goiCanCu[k].tienLe.items || []).map((x) => x.soHieu))]))
   && Boolean(gtDu.rutGonChoLlm) && JSON.stringify(gtDu.goiCanCu).length > 50000 && JSON.stringify(gtKhach).length < 9000, [JSON.stringify(gtKhach.goiCanCu).slice(0, 400)]);
 {
   const tra = async (khoa) => (await goi('dataset', { query: { resource: 'precedents', maTb: '3672' }, khoa })).j.items[0];

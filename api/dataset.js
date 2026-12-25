@@ -1,5 +1,5 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
-const { laKhach, locDauRaKhach, gonTienLe, gonCapDeNham, gonGoiBac, gonTruongKhai, gonNhuCau } = require('../lib/dau-ra-khach');
+const { laKhach, locDauRaKhach, gonTienLe, gonCapDeNham, gonGoiBac, gonNhuCau } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData, precedentsData, conflictsData, normalizeHs } = require('../lib/data');
 const confusionPairs = require('../lib/confusion-pairs');
@@ -469,7 +469,7 @@ module.exports = async function handler(req, res) {
   const resource = resourceGoc === 'rui-ro-phan-loai' ? 'rui_ro_phan_loai' : resourceGoc;
   // Allowlist tường minh trong lib/public-access.js — resource mới mặc định KÍN.
   if (requireAuthUnlessPublic(req, res, { endpoint: 'dataset', resource })) return;
-  locDauRaKhach(req, res, { precedents: gonTienLe, confusion_pairs: gonCapDeNham, goi_bac: gonGoiBac, declaration_fields: gonTruongKhai, demand: gonNhuCau }[resource]);
+  locDauRaKhach(req, res, { precedents: gonTienLe, confusion_pairs: gonCapDeNham, goi_bac: gonGoiBac, demand: gonNhuCau }[resource]);
   const choKhach = laKhach(req); // lời viết cho người trong nhà và cho khách khác nhau ở vài chỗ: nơi sinh câu chọn theo cờ này
   const coAuth = hasAuthorizationHeader(req);
   const datCacheCongKhai = (cc) => {
@@ -639,6 +639,11 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ found: true, soHieu, total: items.length, items });
       }
       const searchText = String(q || description || '').trim();
+      // Cổng chỉ gửi được mã và mô tả hàng: ô mô tả ghi đúng một số hiệu thông báo thì tra thẳng, trả cùng hình với đường mô tả.
+      if (/^(?:tb|cv)?\s*\d{1,6}\/(?:\d{4}\/)?[a-zđ]+(?:-[a-zđ]+)*$/iu.test(searchText)) {
+        const matches = tienLeTheoNguoiGoi(findBySoHieu(searchText.split('/')[0]), choKhach).map((m) => ({ ...m, similarity: 1 })); // hợp đồng: mục nào ở `matches` cũng có điểm khớp
+        if (matches.length) return res.status(200).json({ found: true, query: searchText, traTheo: 'soHieu', total: matches.length, matches });
+      }
       if (searchText.length >= 3) {
         // Ngưỡng #359: dưới ngưỡng KHÔNG trả match — trả found:false kèm lý do, để người
         // đọc hiểu "không có tiền lệ đủ gần" chứ không phải "hệ thống lỗi". Trước đây

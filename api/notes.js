@@ -7,7 +7,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 const { chuanMaNotes, buildNoteChain, buildChapterNote } = require('../lib/gir-notes');
 const { notesCoverage } = require('../lib/notes-coverage');
 const { senFor } = require('../lib/sen');
-const { napKho, docNutTheoId, nutLuatCho } = require('../lib/chu-giai-goc');
+const { napKho, docNutTheoId, nutLuatCho, nhanNguonChoKhach } = require('../lib/chu-giai-goc');
 const { phanGiaiMucGon, taoPhanHoiNotesGon } = require('../lib/notes-gon');
 
 const NUT_GON_CAP = 15000;
@@ -303,6 +303,7 @@ module.exports = function handler(req, res) {
   if (requireAuthUnlessPublic(req, res, { endpoint: 'notes' })) return;
   locDauRaKhach(req, res);
   const choKhach = laKhach(req); // nhãn nguồn cho khách không kèm tên tệp kho
+  const nutChoNguoiGoi = (ds) => (choKhach ? ds.map((n) => ({ ...n, nguon: nhanNguonChoKhach(n.nguon) })) : ds);
 
   const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat, gon, compact, muc } = req.query;
   const capDoParsed = phanGiaiCapDo(capDo);
@@ -327,7 +328,8 @@ module.exports = function handler(req, res) {
 
   // Hỗ trợ tra trực tiếp 1 nút gốc theo ?id=<nutId>
   if (id && !chapter && !heading && !hs) {
-    const nut = docNutTheoId(id);
+    const goc = docNutTheoId(id);
+    const [nut] = goc ? nutChoNguoiGoi([goc]) : [];
     if (!nut) {
       return res.status(404).json({ found: false, id: String(id), message: `Không thấy nút luật "${id}" trong kho luật gốc.` });
     }
@@ -392,12 +394,12 @@ module.exports = function handler(req, res) {
     const nutLuat = tatNutLuat
       ? []
       : chuanNutLuatTheoCheDo(
-          nutLuatCho({
+          nutChoNguoiGoi(nutLuatCho({
             hs: maMucTieu,
             chapter: maMucTieu ? null : chapNum,
             level: 'all',
             full: muonFull,
-          }).filter((n) => tangChoPhep.has(n.tang)),
+          })).filter((n) => tangChoPhep.has(n.tang)),
           muonFull,
         );
     const fullUrl = urlFullTheoThamSo({ hsCode, heading: headingCode || heading, chapNum });
@@ -437,7 +439,7 @@ module.exports = function handler(req, res) {
     });
     const nutLuat = tatNutLuat
       ? []
-      : chuanNutLuatTheoCheDo(nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull }), muonFull);
+      : chuanNutLuatTheoCheDo(nutChoNguoiGoi(nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull })), muonFull);
     let payload = {
       found: true,
       hsCode: maChoChain,
@@ -483,7 +485,7 @@ module.exports = function handler(req, res) {
   const nutLuat = tatNutLuat
     ? []
     : chuanNutLuatTheoCheDo(
-        nutLuatCho({ chapter: chapNum, heading: headingCode || heading, hs: maMucTieu, full: muonFull }),
+        nutChoNguoiGoi(nutLuatCho({ chapter: chapNum, heading: headingCode || heading, hs: maMucTieu, full: muonFull })),
         muonFull,
       );
   let payload = {
