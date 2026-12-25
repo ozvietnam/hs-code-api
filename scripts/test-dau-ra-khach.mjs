@@ -337,5 +337,33 @@ for (const [cong, vao] of [['classify', { body: { tenHang: CHU_KHACH } }], ['sug
 aiTraLoi = false;
 check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.usage), Object.keys(cong));
 
+// Câu chính sách ở /api/tax (#3233): dòng lấy từ bảng danh mục nói bảng ghi cho hàng nào; chữ gõ sai của Biểu và tên kho nội bộ không ra khách.
+{
+  const { buildTaxLookup } = require('../lib/tax-lookup.js');
+  const dongThue = async (hs, them = {}) => (await goi('tax', { query: { hs, ...them } })).j;
+  const giay = (await dongThue('64051000')).policyLines[0];
+  const giayGon = (await dongThue('64051000', { gon: '1' })).policyLines[0];
+  const CAU_GOC = 'Phải kiểm tra chất lượng nhà nước (rủi ro cao) — 16/2026/TT-BNV';
+  const CHU_BANG = 'Phương tiện bảo vệ chân cho người lao động: - Giày hoặc ủng cách điện; - Giày, ủng an toàn.';
+  check('giày mũ da 64051000: vẫn chặn, câu kèm nguyên văn hàng mà bảng ghi, ở bản đủ và bản gọn',
+    [giay, giayGon].every((l) => l.level === 'BLOCKING' && l.text === `${CAU_GOC}; bảng ghi cho: ${CHU_BANG}`) && giay.dieuKienMoTa === CHU_BANG, [giay.text, giayGon.text]);
+  const chuoiHat = (await dongThue('08039010')).policyLines;
+  check('bảng chỉ chép lại chữ của Biểu (chuối 08039010) thì không nêu; câu gốc trong máy, là câu đi vào lời nhắc AI, không đổi',
+    chuoiHat.some((l) => l.level === 'BLOCKING') && !chuoiHat.some((l) => l.level === 'BLOCKING' && /bảng ghi cho/.test(l.text))
+      && buildTaxLookup('64051000').policyLines[0].text === CAU_GOC && buildTaxLookup('64051000').policyLines[0].dieuKienMoTa === CHU_BANG, chuoiHat.map((l) => l.text));
+  const tomGon = await dongThue('03063230', { gon: '1' });
+  const dai = tomGon.policyLines.map((l) => l.text.split('; bảng ghi cho: ')[1]).filter((x) => /…$/.test(x || ''));
+  const catGiuaTu = (await Promise.all(['84713020', '48181000', '15162044'].map((hs) => dongThue(hs, { gon: '1' })))).flatMap((j) => j.policyLines)
+    .map((l) => l.text.split('; bảng ghi cho: ')[1]).filter((x) => /…$/.test(x || ''));
+  const chuDu = ['84713020', '48181000', '15162044'].flatMap((hs) => buildTaxLookup(hs).policyLines.map((l) => l.dieuKienMoTa || ''));
+  check('bản gọn: chữ bảng dài thì cắt ở khoảng trắng, có dấu "…", và không đẩy mã nào qua 6.000 ký tự (03063230)',
+    JSON.stringify(tomGon).length <= 6000 && dai.length === 0 && catGiuaTu.length >= 3 && catGiuaTu.every((x) => x.length <= 101 && chuDu.some((c) => c.startsWith(`${x.slice(0, -1)} `))), catGiuaTu);
+  const hienHanh = (await dongThue('39262060')).policyByHsHienHanh;
+  const muc = (await dongThue('44191200')).warnings.legalDocs.map((d) => d.section).filter(Boolean);
+  check('chữ Biểu gõ "QSD cấp NK" ra khách là "cấm" ở mọi ô của tra thuế', /QSD cấm NK/.test(hienHanh) && /QSD cấm NK/.test(muc) && !/QSD cấp/.test(hienHanh + muc), [hienHanh, muc]);
+  const cu = await dongThue('84713020');
+  check('không tên kho nội bộ trong câu chính sách', cu.policyLines.some((l) => l.rule === 'CS_VB_HET_HIEU_LUC') && !/oz-wiki/.test(cu.policyLines.map((l) => l.text + l.reasonVi) + cu.policyBasisReview.noteVi));
+}
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

@@ -4,7 +4,7 @@ const { publicCacheHeaderDenNuaDemVN } = require('../lib/cache-ttl-vn');
 const { setCors, handleOptions } = require('../lib/cors');
 // Toàn bộ phần làm giàu nằm trong lib/tax-lookup.js — dùng chung với bản tĩnh
 // scripts/build-static.mjs, để hai mặt không bao giờ lệch nhau.
-const { buildTaxLookup } = require('../lib/tax-lookup');
+const { traThueChoNguoiDoc } = require('../lib/tax-lookup');
 const { laThamSoGon } = require('../lib/tax-mapper');
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 
@@ -79,7 +79,7 @@ module.exports = function handler(req, res) {
     });
   }
 
-  const result = buildTaxLookup(hs, {
+  const result = traThueChoNguoiDoc(hs, {
     ...(origin ? { origin } : {}),
     name,
     purpose,
