@@ -352,6 +352,11 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('không mã + AI có hỏi: không thêm lượt gọi AI (vòng 1, vòng 2, một vòng sửa)', a.soGoi === 3, a.soGoi);
   // 9 trong 71 lượt ERP ra rỗng (05/12 tới 25/12, #3236): AI có nêu câu hỏi, không nêu mã, chỉ quên ghi `decision`.
   const quen = (x) => { const { decision: _, ...con } = r2(x); return con; };
+  const canhBao = console.warn; const nhatKy = []; console.warn = (...x) => nhatKy.push(x.join(' '));
+  process.env.HS_GON_DAU_RA = 'false'; // không kiểm khoá trong chuỗi gọi, như đường Gemini của máy thật: gói lệch tới thẳng vòng chốt mã
+  const lech = []; for (const goi of ['CHỮ KHÁCH 0312345678', 42, true, { CONG_TY_ABC: 'CHỮ KHÁCH', hs: '1' }]) lech.push(await chay([r1(['8479', '7326']), goi, r2({ decision: 'CHOT', hs: '84799090', confidence: 90 })]));
+  delete process.env.HS_GON_DAU_RA; console.warn = canhBao;
+  check('AI trả một chuỗi, một số hay gói thiếu decision rồi mới đúng khuôn: hỏi lại và ra mã; không lộ chữ trong gói ra nhật ký hay phản hồi', lech.every((o) => o.results[0]?.hs === '84799090' && o.soGoi === 3) && nhatKy.filter((x) => x.includes('thiếu decision')).length === 4 && !/CHỮ KHÁCH|CONG_TY/.test(JSON.stringify([nhatKy, lech])), [lech.map((o) => [o.status, o.results[0]?.hs, o.soGoi]), nhatKy]);
   const q1 = await chay([r1(['8479', '7326']), ...Array(4).fill(quen({ questions: hoi.questions }))]);
   check('AI nêu câu hỏi, không nêu mã, quên ghi decision: vẫn là hỏi khách', khuonHoi(q1) && cau(q1).length === 1, { s: q1.status, q: cau(q1), d: q1.dossier?.decision });
   const q2 = await chay([r1(['8479', '7326'], ['Công suất']), ...Array(4).fill(quen())]);
