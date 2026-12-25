@@ -117,7 +117,7 @@ check('prompt: ví dụ tên ngắn trong prompt tự qua validator tenHang (≥
   !!SHORT_NAME_EXAMPLE && tenHangOk(SHORT_NAME_EXAMPLE.tenHang) && !tenHangOk(SHORT_NAME_EXAMPLE.input));
 
 // 8. Issue #3358 Mục 2: ưu tiên trường bắt buộc khi chạm trần 200 ký tự & khử lặp màu sắc (phích nước 96170010)
-const { composeWithMeta, ECUS_MAX_LENGTH } = require('../lib/describe-compose');
+const { composeWithMeta, coPhuDinhCongDung, ECUS_MAX_LENGTH } = require('../lib/describe-compose');
 const khachChuaVao = (r) => (r._j?.compliance?.warnings || []).filter((w) => w.code === 'KHACH_KHAI_CHUA_VAO_CAU');
 
 // 8a. Tái hiện chính xác phích nước 96170010 (AI mode): kích thước bắt buộc lọt vào câu <= 200, không lặp "Màu sắc: xanh"
@@ -404,6 +404,194 @@ check('#3358 QT minh bạch cắt chữ: bỏ thông số phụ "nắp bật ch�
     && descBaoCatSpec.includes('công dụng: đựng đồ uống dã ngoại')
     && !descBaoCatSpec.includes('nắp bật chống tràn')
     && warnBaoCatSpec.includes('nắp bật chống tràn'));
+
+// 8c-7. Ca QT vòng 2: phủ định ở BẤT KỲ vế nào (kể cả không dấu) → KHÔNG cắt vế nào, KHÔNG xóa khối công dụng
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Ghế ngồi gập gọn lắp trong khoang xe du lịch',
+      thanhPhanCauTao: 'vải nỉ, khung thép',
+      thongSoKyThuat: [],
+      congDung: 'Dùng cho mọi loại xe cắm trại, trừ xe tải, xe khách trên 29 chỗ, xe ben',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rTruXe = await call({
+  hsCode: '94017990',
+  productName: 'Ghế ngồi gập gọn lắp trong khoang xe du lịch',
+  material: 'vải nỉ, khung thép',
+  purpose: 'Dùng cho mọi loại xe cắm trại, trừ xe tải, xe khách trên 29 chỗ, xe ben',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '60 x 50 x 80 cm',
+});
+const descTruXe = rTruXe._j?.customsDescription || '';
+check('#3358 QT 94017990 phủ định giữa câu: giữ trọn "trừ xe tải, xe khách trên 29 chỗ, xe ben", không cắt thành "...trừ xe tải"',
+  descTruXe.length <= ECUS_MAX_LENGTH
+    && descTruXe.includes('công dụng: Dùng cho mọi loại xe cắm trại, trừ xe tải, xe khách trên 29 chỗ, xe ben')
+    && khachChuaVao(rTruXe).map((w) => w.message).join(' ').includes('Kích thước: 60 x 50 x 80 cm'));
+
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Van cổng gang lắp đường ống',
+      thanhPhanCauTao: 'gang cầu',
+      thongSoKyThuat: ['PN16'],
+      congDung: 'Dùng cho nước nóng, không dùng cho xăng, dầu, hóa chất ăn mòn, khí nén, hơi bão hòa',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rHoiBaoHoa = await call({
+  hsCode: '84818099',
+  productName: 'Van cổng gang lắp đường ống',
+  material: 'gang cầu',
+  purpose: 'Dùng cho nước nóng, không dùng cho xăng, dầu, hóa chất ăn mòn, khí nén, hơi bão hòa',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: 'DN100 x dài 229 mm',
+});
+const descHoiBaoHoa = rHoiBaoHoa._j?.customsDescription || '';
+check('#3358 QT 84818099 phủ định liệt kê dài: không làm mất "hơi bão hòa", giữ trọn công dụng và báo Kích thước chưa vào',
+  descHoiBaoHoa.length <= ECUS_MAX_LENGTH
+    && descHoiBaoHoa.includes('không dùng cho xăng, dầu, hóa chất ăn mòn, khí nén, hơi bão hòa')
+    && khachChuaVao(rHoiBaoHoa).map((w) => w.message).join(' ').includes('Kích thước: DN100 x dài 229 mm'));
+
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Phích nước giữ nhiệt du lịch thân tròn hai lớp chân không',
+      thanhPhanCauTao: 'inox 304',
+      thongSoKyThuat: [],
+      congDung: 'Dung de dung nuoc uong, khong dung cho tre em duoi 3 tuoi',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rKhongDauChat = await call({
+  hsCode: '96170010',
+  productName: 'Phích nước giữ nhiệt du lịch thân tròn hai lớp chân không',
+  material: 'inox 304',
+  purpose: 'Dung de dung nuoc uong, khong dung cho tre em duoi 3 tuoi',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: 'đường kính 8 cm x cao 26 cm',
+});
+const descKhongDauChat = rKhongDauChat._j?.customsDescription || '';
+check('#3358 QT 96170010 không dấu quá chật: không cắt vế "khong dung cho tre em duoi 3 tuoi", hoàn nguyên giữ đủ công dụng',
+  descKhongDauChat.length <= ECUS_MAX_LENGTH
+    && descKhongDauChat.includes('công dụng: Dung de dung nuoc uong, khong dung cho tre em duoi 3 tuoi')
+    && khachChuaVao(rKhongDauChat).map((w) => w.message).join(' ').includes('Kích thước: đường kính 8 cm x cao 26 cm'));
+
+const rKhongDauVua = await call({
+  hsCode: '96170010',
+  productName: 'Phích nước giữ nhiệt du lịch thân tròn hai lớp chân không',
+  material: 'inox 304',
+  purpose: 'Dung de dung nuoc uong, khong dung cho tre em duoi 3 tuoi',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '8 x 8 x 26 cm',
+});
+const descKhongDauVua = rKhongDauVua._j?.customsDescription || '';
+check('#3358 QT 96170010 không dấu đủ chỗ sau bỏ "Dung de ": chỉ bỏ "Dung de ", giữ trọn "khong dung cho tre em duoi 3 tuoi" và chèn Kích thước',
+  descKhongDauVua.length <= ECUS_MAX_LENGTH
+    && descKhongDauVua.includes('công dụng: dung nuoc uong, khong dung cho tre em duoi 3 tuoi; Kích thước: 8 x 8 x 26 cm'));
+
+check('#3358 QT từ phủ định/giới hạn bổ sung: nhận "tránh", "chống chỉ định", "chỉ khi", "ngoài" (cả không dấu) và không cản "cầm tay / dã ngoại / lưu trữ"',
+  coPhuDinhCongDung('Dùng để bảo quản thực phẩm, tránh ánh nắng trực tiếp, nhiệt độ cao')
+    && coPhuDinhCongDung('Dùng chăm sóc da, chống chỉ định trẻ sơ sinh, phụ nữ mang thai')
+    && coPhuDinhCongDung('Đóng cắt mạch điện, chỉ khi có tiếp địa an toàn, áp ổn định')
+    && coPhuDinhCongDung('Dùng cho văn phòng, ngoài mục đích y tế, quân sự')
+    && coPhuDinhCongDung('Dung de bao quan, tranh nhiet do cao, chi khi co nap day')
+    && !coPhuDinhCongDung('Dùng để làm việc cầm tay, đi dã ngoại, lưu trữ đồ dùng'));
+
+// 8c-8. Ca QT vòng 2: Van cổng 84818099 (PN16, DN100, "tay quay") — KHÔNG đổi 1 trường bắt buộc lấy 1 trường bắt buộc khác
+// Câu máy = 179 ký tự (có "; thông số: tay quay" 20 ký tự): main chèn được DN100 (179+19=198 <= 200), thiếu PN16 (179+24=203).
+// Nếu bỏ "tay quay" (-20 -> 159) để nhét PN16 (183) thì DN100 rớt (183+19=202 > 200) → số trường bắt buộc không tăng (4 == 4) → giữ nguyên câu cũ!
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Van cổng gang mặt bích lắp đường ống dẫn nước nhà máy',
+      thanhPhanCauTao: 'gang cầu phủ sơn epoxy',
+      thongSoKyThuat: ['tay quay'],
+      congDung: 'đóng mở dòng nước công nghiệp',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rVan8481 = await call({
+  hsCode: '84818099',
+  productName: 'Van cổng gang mặt bích lắp đường ống dẫn nước nhà máy',
+  material: 'gang cầu phủ sơn epoxy',
+  purpose: 'đóng mở dòng nước công nghiệp',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: 'DN100',
+  attributes: { pressureRating: 'PN16' },
+});
+const descVan8481 = rVan8481._j?.customsDescription || '';
+const warnVan8481 = khachChuaVao(rVan8481).map((w) => w.message).join(' ');
+check('#3358 QT 84818099 van cổng PN16/DN100/tay quay: không đổi DN100 lấy PN16 khi số trường bắt buộc không tăng, giữ DN100 + "tay quay"',
+  descVan8481.length <= ECUS_MAX_LENGTH
+    && descVan8481.includes('Kích thước: DN100')
+    && descVan8481.includes('thông số: tay quay')
+    && !descVan8481.includes('PN16')
+    && warnVan8481.includes('Áp suất làm việc: PN16'));
+
+// 8c-9. Ca nhẹ QT vòng 2: giữ nguyên dấu phẩy ", " trong "đựng cơm, canh, thức ăn" (không biến thành "; ") khi cắt vế sau dấu chấm phẩy
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Hộp giữ nhiệt hai lớp vỏ thép chân không kèm nắp gài kín',
+      thanhPhanCauTao: 'thép không gỉ 304',
+      thongSoKyThuat: [],
+      congDung: 'Dùng để đựng cơm, canh, thức ăn; dùng khi đi du lịch dã ngoại',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rComCanh = await call({
+  hsCode: '96170010',
+  productName: 'Hộp giữ nhiệt hai lớp vỏ thép chân không kèm nắp gài kín',
+  material: 'thép không gỉ 304',
+  purpose: 'Dùng để đựng cơm, canh, thức ăn; dùng khi đi du lịch dã ngoại',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '15 x 15 x 22 cm',
+});
+const descComCanh = rComCanh._j?.customsDescription || '';
+const warnComCanh = khachChuaVao(rComCanh).map((w) => w.message).join(' ');
+check('#3358 QT dấu phẩy gốc: giữ nguyên "đựng cơm, canh, thức ăn" (không đổi thành "; "), chèn Kích thước và báo phần bị cắt',
+  descComCanh.length <= ECUS_MAX_LENGTH
+    && descComCanh.includes('công dụng: đựng cơm, canh, thức ăn; Kích thước: 15 x 15 x 22 cm')
+    && !descComCanh.includes('đựng cơm; canh; thức ăn')
+    && warnComCanh.includes('dùng khi đi du lịch dã ngoại'));
 
 // 8d. Ca ngược 1: khi câu đã đủ chỗ không bị tràn, giữ nguyên công dụng đầy đủ
 mode = 'custom';
