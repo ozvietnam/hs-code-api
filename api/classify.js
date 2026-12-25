@@ -30,6 +30,7 @@ const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
+const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_DIEU_TRA (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
@@ -316,7 +317,7 @@ async function handler(req, res) {
         if (!snap && kenhGoi !== null && cacheBat() && !debug && !wantsEvalHoldout(req) && body?.boQuaCache !== true) {
           try {
             const dinhDanhVaoKhoaTam = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
-            const kCache = khoaCache({ ...attrs, tenHang: tichLuy }, { ...attrsHoSo, tenHang: tichLuy, dinhDanh: dinhDanhVaoKhoaTam }, { tier, kenhGoi, noiBo: laNoiBoOz(req) });
+            const kCache = khoaCache({ ...attrs, tenHang: tichLuy }, { ...attrsHoSo, tenHang: tichLuy, dinhDanh: dinhDanhVaoKhoaTam }, { tier, kenhGoi, noiBo: laNoiBoOz(req), traWeb: cheDoTraWebBuoc0() === 'on' });
             const tramTruoc = await docCache(kCache, phienBanDuLieu());
             if (tramTruoc) snap = tomTatPhanHoiLuot(ganHopDongCauHoi(tramTruoc, { attrs: { ...attrs, tenHang: tichLuy }, body: bodyKhongGon }));
           } catch { /* giữ null */ }
@@ -329,6 +330,7 @@ async function handler(req, res) {
     // (0 lượt LLM). Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay; không thì động cơ chạy như cũ và phản hồi mang thêm khối
     // `ghepChuoi`. Tắt hoặc lượt ngoài kênh: `gc` là null, mọi dòng dưới đây cho đầu ra y như trước.
     const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body: bodyKhongGon, debug, holdout: wantsEvalHoldout(req) });
+    if (gc && gc.hoiNgay) ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'ghep-chuoi');
     if (gc && gc.hoiNgay) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
     const kemGhepChuoi = (than) => (gc && gc.khoi ? { ...boCauDaHoi(than, gc.cauDaHoi), ghepChuoi: gc.khoi } : than);
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.
@@ -396,6 +398,7 @@ async function handler(req, res) {
           ghiBoQuaHoSo('classify', tra.phanHoi.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an');
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an', tra.phanHoi.results?.[0]?.hs);
+          ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'kho-dap-an');
           return res.status(200).json(kemGhepChuoi(ganHoiDapPhanVai({
             ...ganHopDongCauHoi(tra.phanHoi, { attrs, body: bodyKhongGon }), attrs: attrsTraVe, usage: [], ms: Date.now() - started,
             khoDapAn: true, phienBanDuLieu: pb,
@@ -406,7 +409,7 @@ async function handler(req, res) {
       // dù có hay không ⇒ dùng chung dòng cache (không làm rớt tỉ lệ trúng); 'on': vào khoá ⇒ hai kết quả không đè nhau.
       const dinhDanhVaoKhoa = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
       const khoa = dungCache
-        ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req) })
+        ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req), traWeb: cheDoTraWebBuoc0() === 'on' })
         : null;
       if (dungCache && !boQuaDoc) {
         const tram = await docCache(khoa, pb);
@@ -416,6 +419,7 @@ async function handler(req, res) {
           ghiBoQuaHoSo('classify', tram.results?.[0]?.hs, { noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache');
           ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
           ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache', tram.results?.[0]?.hs);
+          ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'cache');
           // Trúng cache: không có lượt LLM nào ⇒ usage rỗng (không tính phí token cho lượt này).
           return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...ganHopDongCauHoi(tram, { attrs, body: bodyKhongGon }), attrs: attrsTraVe, usage: [], ms: Date.now() - started, cached: true, phienBanDuLieu: pb }, { kenh: 'classify' }))));
         }
@@ -425,7 +429,7 @@ async function handler(req, res) {
       // để tiền đã tiêu không mất trắng: lượt sau cùng hồ sơ trúng cache, khỏi gọi LLM lại (OZV-507 việc 1).
       const chayCoCache = run(() => withHangHoa(() => withUsage(() => chay({ noiBo: laNoiBoOz(req), caller: serviceCaller(req) }))))
         .then((kq2) => {
-          if (dungCache) ghiCache(khoa, pb, kq2.result); // lỗi DB nuốt trong lib
+          if (dungCache && !chuaTraDuoc(kq2.result)) ghiCache(khoa, pb, kq2.result); // lỗi DB nuốt trong lib
           chayBong(kq2.result, Array.isArray(kq2.usage) ? kq2.usage.length : null);
           return kq2;
         });
@@ -433,15 +437,18 @@ async function handler(req, res) {
       if (kq.quaGio) {
         ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio', null);
         ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio', null);
+        ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'qua-gio');
         return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs: attrsTraVe, engine: chupSoDo(debug, tienTrinh) });
       }
       const { result, usage } = kq.v;
       if (debug || wantsEvalHoldout(req)) {
         ghiBoQuaBongEA({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout', result?.results?.[0]?.hs);
         ghiBoQuaBongPheuH4({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout', result?.results?.[0]?.hs);
+        ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'debug-holdout');
       } else {
         xepBongTriThucEA(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
         xepBongPheuH4(attrs, result, { noiBo: laNoiBoOz(req), caller: kenhGoi });
+        xepBongDieuTra(attrs, { quyen: { noiBo: laNoiBoOz(req), caller: kenhGoi }, tier, boc: withHangHoa });
       }
       return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(result, { attrs, body: bodyKhongGon }), started, mocPhases), attrs: attrsTraVe, usage }, { kenh: 'classify' }))));
     }
@@ -451,14 +458,17 @@ async function handler(req, res) {
     if (kq.quaGio) {
       ghiBoQuaBongEA({ noiBo: false, caller: null }, 'qua-gio', null);
       ghiBoQuaBongPheuH4({ noiBo: false, caller: null }, 'qua-gio', null);
+      ghiBoQuaDieuTra({ noiBo: false, caller: null }, 'qua-gio');
       return traLoiQuaGio(res, { ms: Date.now() - started, tranMs: tran, attrs: attrsTraVe, engine: chupSoDo(debug, tienTrinh) });
     }
     if (debug || wantsEvalHoldout(req)) {
       ghiBoQuaBongEA({ noiBo: false, caller: null }, 'debug-holdout', kq.v?.results?.[0]?.hs);
       ghiBoQuaBongPheuH4({ noiBo: false, caller: null }, 'debug-holdout', kq.v?.results?.[0]?.hs);
+      ghiBoQuaDieuTra({ noiBo: false, caller: null }, 'debug-holdout');
     } else {
       xepBongTriThucEA(attrs, kq.v, { noiBo: false, caller: null });
       xepBongPheuH4(attrs, kq.v, { noiBo: false, caller: null });
+      xepBongDieuTra(attrs, { quyen: { noiBo: false, caller: null }, tier });
     }
     return res.status(200).json(luuLuotNeuHoi(kemGhepChuoi(ganHoiDapPhanVai({ ...kemPhasesNgoaiEngine(ganHopDongCauHoi(kq.v, { attrs, body: bodyKhongGon }), started, mocPhases), attrs: attrsTraVe }, { kenh: 'classify' }))));
   } catch (e) {

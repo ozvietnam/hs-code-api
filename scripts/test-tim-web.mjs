@@ -1,5 +1,8 @@
+import './test-isolate-data.mjs';
 import assert from 'node:assert';
+import http from 'node:http';
 import { timWeb } from '../lib/tim-web.js';
+import timWebMiniMaxMod from '../lib/tim-web-minimax.js';
 import { b1bApDung } from '../lib/b1b-web.js';
 
 async function runTests() {
@@ -93,7 +96,57 @@ async function runTests() {
   assert.strictEqual(resD.webHint.nguonWeb, 'zai');
 
   delete process.env.ZAI_WEB_FACTS;
-  console.log('All OZV-757 timWeb tests passed successfully!');
+  await phanBietTrongVaLoi();
+  await mayTimMiniMax();
+  console.log('All timWeb tests passed successfully!');
+}
+
+/** #3228: "đã tìm mà không có" ([]) khác "máy tìm lỗi" (null). Không truyền phanBietTrong thì null cho cả hai, như trước. */
+async function phanBietTrongVaLoi() {
+  let traLoi = {};
+  const may = http.createServer((_q, r) => { r.statusCode = traLoi.ma ?? 200; r.end(traLoi.chu); });
+  await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
+  process.env.HS_TIM_KIEM_URL = `http://127.0.0.1:${may.address().port}`;
+  try {
+    const kq = { title: 'T', url: 'https://a.example/1', content: 'chữ' };
+    for (const [ten, chu, moi, cu, ma] of [
+      ['rỗng', '{"results":[]}', [], null],
+      ['rỗng vì máy con không trả lời', '{"results":[],"unresponsive_engines":[["x","timeout"]]}', null, null],
+      ['chỉ có kết quả không kèm đoạn trích', JSON.stringify({ results: [{ ...kq, content: '' }] }), [], null],
+      ['có kết quả', JSON.stringify({ results: [kq] }), [{ tieuDe: 'T', url: kq.url, doanTrich: 'chữ' }], [{ tieuDe: 'T', url: kq.url, doanTrich: 'chữ' }]],
+      ['không phải JSON', '<html>', null, null],
+      ['HTTP 503', '{"results":[]}', null, null, 503],
+    ]) {
+      traLoi = { chu, ma };
+      assert.deepStrictEqual(await timWeb('câu', { phanBietTrong: true }), moi, ten);
+      assert.deepStrictEqual(await timWeb('câu'), cu, `${ten} (không truyền phanBietTrong)`);
+    }
+  } finally { may.close(); delete process.env.HS_TIM_KIEM_URL; }
+}
+
+/** Đầu nối máy tìm thứ hai (lib/tim-web-minimax.js): chuẩn hoá kết quả, và null cho mọi kiểu lỗi. */
+async function mayTimMiniMax() {
+  const { timWebMiniMax } = timWebMiniMaxMod;
+  const env = { MINIMAX_API_KEY: 'khoa-thu', MINIMAX_SEARCH_URL: 'https://proxy.example.com/v1/search' };
+  const goi = (json, them = {}) => timWebMiniMax('Atlas Copco GA22VSD', { env, ...them, deps: { fetchImpl: async (url, init) => { goi.url = url; goi.init = init; return { ok: true, status: 200, json: async () => json }; } } });
+  const muc = (title, link, snippet) => ({ title, link, snippet });
+  const kq = await goi({ organic: [muc('1', 'https://www.a.example/1', 'x'), muc('2', 'https://www.a.example/2', 'x'), muc('3 quá mức một miền', 'https://www.a.example/3', 'x'),
+    muc('nội bộ', 'http://127.0.0.1:8080/', 'x'), muc('thiếu đoạn', 'https://b.example/', ''), muc('thiếu địa chỉ', '', 'x'), muc('', 'https://b.example/2', 'x'), muc('4', 'https://c.example/', 'x')], base_resp: { status_code: 0 } });
+  assert.deepStrictEqual(kq.map((x) => x.url), ['https://www.a.example/1', 'https://www.a.example/2', 'https://c.example/']);
+  assert.strictEqual(goi.url, env.MINIMAX_SEARCH_URL);
+  assert.strictEqual(goi.init.headers.Authorization, 'Bearer khoa-thu');
+  assert.strictEqual(goi.init.body, JSON.stringify({ q: 'Atlas Copco GA22VSD' }));
+  assert.deepStrictEqual(await goi({ organic: [] }), [], 'đã tìm mà không có');
+  assert.strictEqual(await goi({ base_resp: { status_code: 1004 } }), null, '200 kèm mã lỗi');
+  assert.strictEqual(await goi({ organic: [], base_resp: { status_code: 2056 } }), null, 'hết hạn mức');
+  assert.strictEqual(await goi({ organic: [] }, { env: {} }), null, 'thiếu khoá');
+  const loi = (fetchImpl, them = {}) => timWebMiniMax('câu', { env, ...them, deps: { fetchImpl } });
+  assert.strictEqual(await loi(async () => ({ ok: false, status: 429, json: async () => ({ organic: [] }) })), null);
+  assert.strictEqual(await loi(async () => { throw new Error('ECONNRESET'); }), null);
+  assert.strictEqual(await loi(async () => ({ ok: true, json: async () => { throw new SyntaxError('hỏng'); } })), null);
+  let daHuy = false; const t0 = Date.now();
+  assert.strictEqual(await loi((_u, init) => new Promise(() => { init.signal.addEventListener('abort', () => { daHuy = true; }); }), { timeoutMs: 80 }), null);
+  assert.ok(daHuy && Date.now() - t0 < 1000, 'quá giờ thì huỷ lời gọi và trả null');
 }
 
 runTests().catch((err) => {
