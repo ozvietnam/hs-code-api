@@ -293,6 +293,39 @@ try {
     rDoiPn.code === 200 && rDoiPn.body?.status === 'REVIEW' && rDoiPn.body?.results?.[0]?.hs === '64041910' && stepDoiPn >= 2,
     { status: rDoiPn.body?.status, hs: rDoiPn.body?.results?.[0]?.hs });
 
+  // ── 4b. Cuộc hỏi nhiều lượt qua /api/classify: hẹn rồi đáp, đáp một trong nhiều câu, mất bộ nhớ. `null`: máy mất bộ nhớ trước câu kế tiếp.
+  // Phần tử cuối: { chữ trong câu: số lần câu đó ra khách }.
+  const BINH = ['Bình sứ trang trí', '691310'];
+  const KB = [
+    ['rau củ', '070610', ['Củ cải', 'à nhầm, cà rốt', 'cà rốt ạ'], '07061010', {}],
+    ['áo sơ mi nam dệt kim từ sợi nhân tạo', '610520', ['không phải từ sợi tổng hợp mà là từ sợi tái tạo', 'đúng rồi, từ sợi tái tạo ạ'], '61052020', {}],
+    [...BINH, ['để em hỏi lại nhé', 'Không'], '69131090', { 'gạt tàn': 2 }],
+    [...BINH, ['để em hỏi lại nhé', 'chờ em chút', 'Không'], '69131090', { 'gạt tàn': 2 }], // thôi hỏi rồi vẫn nhận lời đáp muộn
+    [...BINH, ['Có', null, 'báo giá giúp em nhé'], '69131010', { 'gạt tàn': 1 }], // quên một lượt: mã đã trả không bị rút
+    [...BINH, ['để em hỏi lại nhé', null, 'Không', 'cảm ơn em'], '69131090', { 'gạt tàn': 2 }], // quên hai lượt đầu
+    [...BINH, [null, 'để em hỏi lại nhé', null, 'Không', null, 'báo giá giúp em nhé'], '69131090', { 'gạt tàn': 2 }], // quên mọi lượt
+    [`${BINH[0]} | Bổ sung: màu xanh | Bổ sung: cao 30cm`, BINH[1], ['Không'], '69131090', { 'gạt tàn': 1 }], // lần gọi đầu có sẵn hai đoạn
+    ['hộp nhựa', '392310', ['nhựa PP', 'chưa rõ nữa', 'như trên', 'như trên'], '392310', { 'băng từ': 2, 'bán dẫn': 2 }],
+    ['hộp nhựa', '392310', ['nhựa PP', 'Hộp đựng phim, băng từ và đĩa quang'], '39231010', { 'băng từ': 2 }],
+    ['Bép hàn', '851590', ['Không phải bộ phận máy hàn linh kiện trên tấm mạch in.', 'Là bộ phận máy hàn linh kiện trên tấm mạch in.', 'chưa rõ nữa', 'như trên'], '851590', { 'trên tấm mạch in': 1 }],
+  ];
+  for (const [ten, pn6, dap, cuoi, soLan] of KB) {
+    docTraLoiMod?._xoaBoNhoChoTest?.();
+    kịchBanLlm = (_sys, _user, opts) => ({ provider: 'fake', model: 'fake', json: opts?.step === 'understand'
+      ? { product: { nameVi: ten, nameEn: 'goods', purpose: '', material: '' }, hypotheses: [{ heading4: pn6.slice(0, 4), subheading6: pn6, confidence: 90, reasons: ['x'] }] }
+      : { decision: 'HOI', hs: pn6, confidence: 80, reason: 'Cần thêm dữ kiện.', questions: [{ fact: 'tình trạng hàng', question: 'Hàng đang ở tình trạng nào?' }], alternatives: [] } });
+    let T = ten; let r = await goiClassify(T, { extraBody: { specs: 'mẫu' } }); const cau = (r.body?.nextAction?.questions || []).map((q) => q.questionVi); const soCauDau = cau.length;
+    for (const d of dap) {
+      if (d === null) { docTraLoiMod._xoaBoNhoChoTest(); continue; }
+      T += ` | Bổ sung: ${d}`; r = await goiClassify(T, { extraBody: { specs: 'mẫu' } });
+      cau.push(...(r.body?.nextAction?.questions || []).map((q) => q.questionVi));
+    }
+    const got = cau.map((q) => q.replace('Em chưa rõ ý này: ', ''));
+    const dem = (chu) => Math.max(0, ...got.filter((q) => q.includes(chu)).map((q) => got.filter((x) => x === q).length));
+    check(`4b. ${ten} / ${dap.map((d) => d || '(mất nhớ)').join(' / ')}: không câu nào quá hai lần, nhớ thì không chép y nguyên, kết thúc REVIEW ${cuoi}`, soCauDau > 0 && dem('') <= 2 && (dap.includes(null) || new Set(cau).size === cau.length)
+      && Object.entries(soLan).every(([chu, n]) => dem(chu) === n) && r.body?.status === 'REVIEW' && r.body?.results?.[0]?.hs === cuoi && (cuoi.length === 8 || (r.body?.missing || []).some((x) => got.includes(x))), { cau, status: r.body?.status, hs: r.body?.results?.[0]?.hs, missing: r.body?.missing });
+  }
+
   // ── 5. Đơn vị kiểm phủ định trực tiếp, không đoán mò khi >= 2 câu nhị phân mở, và ReDoS Luật 6b ──────────
   if (docTraLoiMod) {
     check('5a. khopMenhDe("không gắn đinh", "gắn đinh") === PHU_DINH',
