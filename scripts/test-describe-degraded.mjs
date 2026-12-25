@@ -287,5 +287,87 @@ check('#3358 CA NGƯỢC 3: trường bắt buộc quá dài vượt trần 200 
     && warnQuaDai.includes(`Kích thước: ${ktQuaDai}`)
     && hasWarn(r3358QuaDai, 'MISSING_DIMENSIONS'));
 
+// 8g. CA NGƯỢC 4 (P1 audit): không xóa trắng trường BẮT BUỘC congDung (application, không lặp tên hàng) để đổi lấy dimensions
+mode = 'custom';
+const tenBinhAudit = 'Bình chân không hai lớp vỏ sơn tĩnh điện cao cấp kèm quai xách bằng silicone';
+const cdBatBuoc = 'đựng đồ uống nóng lạnh';
+const ktAudit = 'đường kính 8 cm x cao 26 cm, miệng 5 cm';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: tenBinhAudit,
+      thanhPhanCauTao: 'thép không gỉ 304',
+      thongSoKyThuat: [],
+      congDung: cdBatBuoc,
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const r3358GiuCdBatBuoc = await call({
+  hsCode: '96170010',
+  productName: tenBinhAudit,
+  material: 'thép không gỉ 304',
+  purpose: cdBatBuoc,
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: ktAudit,
+});
+const descGiuCd = r3358GiuCdBatBuoc._j?.customsDescription || '';
+const warnGiuCd = khachChuaVao(r3358GiuCdBatBuoc).map((w) => w.message).join(' ');
+check('#3358 CA NGƯỢC 4 (P1): không xóa trắng công dụng bắt buộc (application) của 9617, hoàn nguyên và báo KHACH_KHAI_CHUA_VAO_CAU + MISSING_DIMENSIONS',
+  descGiuCd.length <= ECUS_MAX_LENGTH
+    && descGiuCd.includes(`công dụng: ${cdBatBuoc}`)
+    && warnGiuCd.includes(`Kích thước: ${ktAudit}`)
+    && hasWarn(r3358GiuCdBatBuoc, 'MISSING_DIMENSIONS')
+    && (r3358GiuCdBatBuoc._j?.compliance?.score || 0) < 100);
+
+// 8h. CA BIÊN (P2 audit): không cắt nhầm vào tenHang/thanhPhan khi cauMay.dropped đã có tenHang[trimmed] hoặc quyCach
+const { chenDieuKhachKhai } = require('../lib/describe-noi-mau');
+const thieuKt = [{ key: 'dimensions', labelVi: 'Kích thước' }];
+const cauDaCatTen = {
+  text: 'Bình chân không hai lớp vỏ thép không gỉ siêu bền; công dụng: mô tả nằm trong tên hàng đã bị cắt cứng cho vừa giới hạn hai trăm ký tự chuẩn; xuất xứ Trung Quốc; Mới 100%',
+  fullText: 'Bình chân không hai lớp vỏ thép không gỉ siêu bền; công dụng: mô tả nằm trong tên hàng đã bị cắt cứng cho vừa giới hạn hai trăm ký tự chuẩn kéo dài thêm phần đuôi; xuất xứ Trung Quốc; Mới 100%',
+  maxLength: ECUS_MAX_LENGTH,
+  dropped: ['tenHang[trimmed]'],
+};
+const kqCatTen = chenDieuKhachKhai(cauDaCatTen, {
+  declaration: { tenHang: 'Bình chân không hai lớp vỏ thép không gỉ siêu bền; công dụng: mô tả nằm trong tên hàng đã bị cắt cứng cho vừa giới hạn hai trăm ký tự chuẩn kéo dài thêm phần đuôi', congDung: 'giữ nhiệt', xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' },
+  body: { dimensions: 'đường kính 8 cm x cao 26 cm, miệng 5 cm' },
+  hsCode: '96170010',
+  thieu: thieuKt,
+});
+check('#3358 CA BIÊN (P2): cauMay.dropped có tenHang[trimmed] → không cắt nhầm vào tên hàng, báo KHACH_KHAI_CHUA_VAO_CAU',
+  kqCatTen.composed.text === cauDaCatTen.text && kqCatTen.bao.some((w) => w.code === 'KHACH_KHAI_CHUA_VAO_CAU'));
+
+const cauDaCatQc = {
+  text: 'Phích nước giữ nhiệt du lịch; thành phần: thép không gỉ 304; quy cách: ghi chú nằm trong thành phần không phải khối quy cách gốc; thông số: công suất 1500W; xuất xứ Trung Quốc; Mới 100%',
+  fullText: 'Phích nước giữ nhiệt du lịch; thành phần: thép không gỉ 304; quy cách: ghi chú nằm trong thành phần không phải khối quy cách gốc; thông số: công suất 1500W; quy cách: 1 cái/hộp; xuất xứ Trung Quốc; Mới 100%',
+  maxLength: ECUS_MAX_LENGTH,
+  dropped: ['quyCach'],
+};
+const kqCatQc = chenDieuKhachKhai(cauDaCatQc, {
+  declaration: { tenHang: 'Phích nước giữ nhiệt du lịch', thanhPhanCauTao: 'thép không gỉ 304; quy cách: ghi chú nằm trong thành phần không phải khối quy cách gốc', quyCach: '1 cái/hộp', xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' },
+  body: { dimensions: '8 x 8 x 26 cm' },
+  hsCode: '96170010',
+  thieu: thieuKt,
+});
+check('#3358 CA BIÊN (P2): cauMay.dropped có quyCach → không cắt nhầm chuỗi "; quy cách:" trong thành phần',
+  kqCatQc.composed.text === cauDaCatQc.text
+    && kqCatQc.composed.text.includes('thành phần: thép không gỉ 304; quy cách: ghi chú nằm trong thành phần không phải khối quy cách gốc')
+    && kqCatQc.bao.some((w) => w.code === 'KHACH_KHAI_CHUA_VAO_CAU'));
+
+// 8i. CA BIÊN (P2 audit): chuỗi dính "màuxanh" (không khoảng trắng, không dấu hai chấm) KHÔNG bị nhận là màu sắc; "màu:xanh" vẫn khử lặp đúng
+await checkMau('#3358 CA BIÊN (P2): chuỗi dính "màuxanh" không bị nhận là màu → vẫn nối "Màu sắc: xanh"',
+  { tenHang: 'Phích nước giữ nhiệt', thanhPhanCauTao: 'inox 304', thongSoKyThuat: ['màuxanh'] }, 'xanh', 'Màu sắc: xanh');
+const cMauDinh = composeWithMeta({ tenHang: 'Phích giữ nhiệt', thongSoKyThuat: ['màuxanh', 'Màu sắc: xanh'], xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' });
+const cMauHaiCham = composeWithMeta({ tenHang: 'Phích giữ nhiệt', thongSoKyThuat: ['màu:xanh', 'Màu sắc: xanh'], xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' });
+check('#3358 CA BIÊN (P2 composeWithMeta): "màuxanh" không khớp "Màu sắc: xanh" (giữ cả hai), còn "màu:xanh" vẫn khử lặp',
+  cMauDinh.text.includes('màuxanh') && cMauDinh.text.includes('Màu sắc: xanh')
+    && cMauHaiCham.text.includes('màu:xanh') && !cMauHaiCham.text.includes('Màu sắc: xanh'));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
