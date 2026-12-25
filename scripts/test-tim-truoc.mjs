@@ -26,7 +26,8 @@ llmTier.callLLMJson = async (system, user, opts = {}) => {
 const ozSearch = require('../lib/oz-precedent-search.js');
 let ozItems = [];
 let ozNem = false;
-ozSearch.searchOzByKeyword = async () => { if (ozNem) throw new Error('kho Oz lỗi'); return { items: JSON.parse(JSON.stringify(ozItems)) }; };
+let ozCau = []; // các câu máy đem đi tìm (mô tả, rồi tên ngắn)
+ozSearch.searchOzByKeyword = async (q) => { ozCau.push(q); if (ozNem) throw new Error('kho Oz lỗi'); return { items: JSON.parse(JSON.stringify(ozItems)) }; };
 console.error = () => {};
 console.warn = () => {};
 const { classifyLoop, SYS_R1 } = require('../lib/engine-loop.js');
@@ -52,7 +53,7 @@ const OZ_KINH = [{ hsCode: '90049090', tenHang: 'Kính mắt thời trang', chat
 
 // ───────────────────────── 1. Công tắc ─────────────────────────
 check('công tắc: mặc định TẮT', tt.bat() === false);
-for (const v of ['on', '1', 'true', 'ON']) { process.env.HS_TIM_TRUOC = v; check(`công tắc: "${v}" → bật`, tt.bat() === true); }
+for (const v of ['on', '1', 'true', 'ON', 'on-han']) { process.env.HS_TIM_TRUOC = v; check(`công tắc: "${v}" → bật`, tt.bat() === true); }
 for (const v of ['off', '0', 'false', '', 'shadow']) { process.env.HS_TIM_TRUOC = v; check(`công tắc: "${v}" → tắt`, tt.bat() === false); }
 delete process.env.HS_TIM_TRUOC;
 
@@ -146,7 +147,7 @@ const R2_KINH = { decision: 'CHOT', hs: '90049090', confidence: 85, reason: 'Kí
 const chay = async (hang, llm, oz, env = {}) => {
   for (const [k, v] of Object.entries(env)) process.env[k] = v;
   script = JSON.parse(JSON.stringify(llm)); ozItems = oz; llmCalls = [];
-  const out = await classifyLoop({ tenHang: hang }, {});
+  const out = await classifyLoop(typeof hang === 'string' ? { tenHang: hang } : hang, {});
   for (const k of Object.keys(env)) delete process.env[k];
   return { out, calls: [...llmCalls] };
 };
@@ -191,6 +192,52 @@ check('CA NGƯỢC: on / tắt không có khối phân biệt, không có engine
 check('CA NGƯỢC: chỉ một nhóm còn sống → khối rỗng', KP.khoiPhanBiet([{ heading4: '8481' }], []).khoi === '' && KP.khoiPhanBiet(null, undefined).khoi === '');
 check('nhóm còn sống: vòng 1 trước, bỏ trùng, tối đa 3, bỏ giá trị lạ', JSON.stringify(KP.nhomConSong([{ heading4: '84.12' }, { heading4: null }, {}], ['8481', '8412', 'x', '8414', '8424'])) === '["8412","8481","8414"]');
 check('mọi dòng trong khối chỉ nối hai nhóm còn sống', KP.khoiPhanBiet([{ heading4: '8412' }], ['8481']).khoi.split('\n').slice(1).every((d) => /\(8412-8481\)/.test(d)));
+
+// ───────────────────────── 8. HS_TIM_TRUOC=on-han: tên chữ Hán thì tìm bằng phần tiếng Việt của hồ sơ (#3355) ─────────────────────────
+{
+  const tim = async (che, raw) => { process.env.HS_TIM_TRUOC = che; ozCau = []; const k = await tt.timTruoc(raw); delete process.env.HS_TIM_TRUOC; return { ...k, cau: ozCau }; };
+  const boQua = (k) => k.tomTat.trangThai === 'BO_QUA_TEN_CHU_HAN' && k.khoi === '' && k.cau.length === 0 && !('nguonCau' in k.tomTat);
+  const ZH = '气动电磁阀 4V210-08';
+  const THONG_SO = '4V210-08; 材质: 铝; Áp suất: 0,8 MPa; Phân loại khách chọn: 颜色: 黑色';
+  const erp = { tenHang: ZH, nameZh: ZH, specs: `${THONG_SO}; Tên tiếng Việt: ${VAN}` };
+  process.env.HS_TIM_TRUOC = 'on-han';
+  check('on-han: không bật gói phân biệt, không bật đường đồ thị', tt.batHan() && !tt.batGoi() && !tt.batDoThi());
+  delete process.env.HS_TIM_TRUOC;
+  ozItems = OZ_VAN;
+  const viet = await tim('on', { tenHang: VAN });
+  const han = await tim('on-han', erp);
+  check('on-han: hồ sơ ERP tên Trung + nhãn tên Việt → khối trùng từng byte với khối của chính tên Việt; ghi nơi lấy câu', han.khoi === viet.khoi && han.khoi.includes('Nhóm 8481') && han.tomTat.nguonCau === 'TEN_VIET_TRONG_HO_SO', JSON.stringify(han.tomTat));
+  for (const v of ['on', 'goi', 'do-thi']) check(`CA NGƯỢC: cùng hồ sơ ấy, công tắc "${v}" → vẫn bỏ qua như cũ`, boQua(await tim(v, erp)));
+  const vietHan = await tim('on-han', { tenHang: VAN });
+  check('on-han: tên tiếng Việt → câu tìm và khối trùng từng byte với on', vietHan.khoi === viet.khoi && JSON.stringify(vietHan.cau) === JSON.stringify(viet.cau) && vietHan.tomTat.nguonCau === 'TEN_KHACH' && !('nguonCau' in viet.tomTat));
+
+  const cauCua = async (raw) => { const k = await tim('on-han', { tenHang: ZH, ...raw }); return JSON.stringify([k.tomTat.nguonCau, ...k.cau]); };
+  const MO_TA = 'Bình inox giữ nhiệt; 材质: 不锈钢; dùng đựng nước uống';
+  let c = await cauCua({ specs: `${THONG_SO}; Tên tiếng Việt: Bình giữ nhiệt / Bình nước; Mô tả hàng (NV/khách ghi): ${MO_TA}`, chatLieu: '不锈钢', congDung: 'đựng nước' });
+  check('câu tìm: tên ngắn chỉ lấy tên thứ nhất; mô tả = hai tên + mô tả + công dụng, bỏ mọi đoạn có chữ Hán', c === '["TEN_VIET_TRONG_HO_SO","Bình giữ nhiệt; Bình nước; Bình inox giữ nhiệt; dùng đựng nước uống đựng nước","Bình giữ nhiệt"]', c);
+  c = await cauCua({ specs: `CZ-500; Mô tả hàng (NV/khách ghi): ${MO_TA}` });
+  check('ERP không gửi nhãn tên vì mô tả đã viết đủ tên → tìm bằng mô tả, không lặp chữ', c === '["MO_TA_TRONG_HO_SO","Bình inox giữ nhiệt; dùng đựng nước uống","Bình inox giữ nhiệt"]', c);
+  c = await cauCua({ specs: 'CZ-500; Chất liệu: thép; Bình giữ nhiệt 2 lớp' });
+  check('ERP không gửi nhãn tên vì một đoạn thông số đã chứa tên → tìm bằng đoạn không nhãn ấy', c === '["DOAN_THONG_SO","Bình giữ nhiệt 2 lớp","Bình giữ nhiệt lớp"]', c);
+  c = await cauCua({ tenHang: '4V210-08 电磁阀 van điện từ' });
+  check('tên lẫn hai thứ chữ → lấy phần tiếng Việt', c === '["TEN_KHACH_BO_CHU_HAN","4V210-08 van điện từ","van điện từ"]', c);
+
+  for (const [ten, raw] of [
+    ['không có chữ tiếng Việt nào', { tenHang: ZH, specs: '4V210-08; 材质: 铝', congDung: '控制气缸' }],
+    ['chỉ có chữ Latinh trơ, kể cả sau nhãn tên', { tenHang: 'USB灯 LED 5V', specs: 'USB LED 5V; Tên tiếng Việt: USB LED 5V' }],
+    ['chỉ có thông số có nhãn', { tenHang: ZH, specs: 'Chất liệu: thép không gỉ; Màu: đỏ' }],
+    ['tên khách chỉ còn một từ sau khi bỏ chữ Hán', { tenHang: '红色 đỏ' }],
+    ['chỉ có công dụng, chất liệu mà không có tên hàng', { tenHang: ZH, congDung: 'đi tàu về Hải Phòng', chatLieu: 'nhựa dẻo' }],
+  ]) check(`CA NGƯỢC on-han: ${ten} → không tìm, BO_QUA_TEN_CHU_HAN`, boQua(await tim('on-han', raw)));
+
+  const t0 = Date.now();
+  const lap = await tim('on-han', { tenHang: ZH, specs: `Tên tiếng Việt: ${'van 阀 / '.repeat(40000)}; ${'điện từ; '.repeat(40000)}Mô tả hàng (NV/khách ghi): ${'van điện từ '.repeat(40000)}` });
+  check('on-han: hồ sơ 40.000 từ lặp → dưới 2 giây, câu tìm vẫn trong trần 600 ký tự', Date.now() - t0 < 2000 && lap.cau.length > 0 && lap.cau.every((q) => q.length <= 600), `${Date.now() - t0} ms ${lap.cau.map((q) => q.length)}`);
+
+  const dongCo = await chay(erp, [R1_VAN_8412, R2_VAN], OZ_VAN, { HS_TIM_TRUOC: 'on-han' });
+  const dongCoCu = await chay(erp, [R1_VAN_8412, R2_VAN], OZ_VAN, { HS_TIM_TRUOC: 'on' });
+  check('động cơ on-han: vòng 1 nhận hồ sơ gốc nguyên vẹn + khối; gói vòng 2 không đổi; engine.timTruoc cho biết nơi lấy câu', dongCo.calls[0].user === `${dongCoCu.calls[0].user}\n\n${viet.khoi}` && dongCo.calls[1].user === dongCoCu.calls[1].user && dongCo.out.engine.timTruoc.nguonCau === 'TEN_VIET_TRONG_HO_SO', JSON.stringify(dongCo.out.engine.timTruoc));
+}
 
 // Chi phí thêm vào vòng 1 / vòng 2 của ca van (in ra để dán vào PR — không phải phép kiểm).
 console.log(`CHI_PHI (NAP=5) ca van: vòng 1 +${bat.calls[0].user.length - tat.calls[0].user.length} ký tự (${tat.calls[0].user.length} → ${bat.calls[0].user.length}); gói vòng 2 +${bat.calls[1].user.length - tat.calls[1].user.length} ký tự (${tat.calls[1].user.length} → ${bat.calls[1].user.length}); nhóm trong gather ${tat.out.candidates.headings.length} → ${bat.out.candidates.headings.length}; tìm trước ${bat.out.engine.timTruoc.ms} ms`);
