@@ -17,7 +17,7 @@ console.error = () => {}; console.warn = () => {};
 const { classify } = require('../lib/classify');
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${x}`); } };
-const run = async (attrs, steps) => { script = steps; calls = []; return classify(attrs, {}); };
+const run = async (attrs, steps, opts = {}) => { script = steps; calls = []; return classify(attrs, opts); };
 
 const R1_KNIFE = { product: { nameVi: 'dao hái cau cán dài', nameEn: 'telescopic pole fruit picker knife', nameZh: '摘割槟榔刀伸缩杆', purpose: 'hái quả cau, cắt cành trên cao', mechanism: 'cơ-tay', material: 'hợp kim nhôm', evidence: { purpose: '用于摘取槟榔', mechanism: '', material: '铝合金' } }, hypotheses: [{ chapter: '82', heading4: '8201', subheading6: '820190', why: 'dụng cụ cầm tay nông nghiệp', confidence: 80 }], verify: { searchVi: ['dao hái cau', 'dụng cụ hái quả cán dài'], notesChapters: ['82'], codes8: ['82019000'], micQuery: null, unknowns: [] } };
 const KNIFE = { tenHang: '加粗防电摘割槟榔刀伸缩杆加长12米铝合金', nameZh: '加粗防电摘割槟榔刀伸缩杆加长12米铝合金', specs: '用途: 用于摘取槟榔; 材质: 铝合金' };
@@ -147,6 +147,23 @@ check('nhóm 8467 chưa kiểm → máy chủ tự bổ sung chú giải cho vò
 // 5b. Mặc định (HS_MAX_VONG_SUA trống = 1 vòng sửa): dừng sau vòng 3, vẫn không CHỐT, cùng cờ GATE_BLOCKED, có ghi chú trần.
 r = await run(KNIFE, [R1_KNIFE, BIA, BIA, BIA]);
 check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_BLOCKED + "Chưa chốt được", log ghi trần', calls.length === 3 && r.status === 'NEEDS_EXPERT' && r.nextAction?.reasonCode === 'GATE_BLOCKED' && r.missing.some((m) => /Chưa chốt được/.test(m)) && r.engine.gates.some((x) => /trần vòng sửa HS_MAX_VONG_SUA=1/.test(x.note || '')), JSON.stringify([r.status, calls.length, r.engine.gates]));
+
+// 5c. #3233: đầu ra động cơ không mang mã ngoài biểu, điểm cộng lạc đề, lời cổng viết cho AI.
+{
+  const HA = { tenHang: 'Máy đo huyết áp điện tử bắp tay Omron', congDung: 'đo huyết áp tại nhà' };
+  const R1_HA = { product: { nameVi: 'máy đo huyết áp điện tử bắp tay', nameEn: 'electronic blood pressure monitor', purpose: 'đo huyết áp tại nhà', mechanism: 'điện', material: '', evidence: {} }, hypotheses: [{ chapter: '90', heading4: '9026', subheading6: '902620', why: 'đo áp suất', confidence: 80 }, { chapter: '90', heading4: '9018', subheading6: '901890', why: 'thiết bị y tế', confidence: 70 }], verify: { searchVi: ['máy đo huyết áp'], codes8: ['90262090'], micQuery: null, unknowns: [] } };
+  const R2_HA = { decision: 'CHOT', hs: '90262090', confidence: 80, reason: 'thiết bị đo áp suất', basis: [{ stream: 'SAN_PHAM', claim: 'đo huyết áp', evidence: 'đo huyết áp tại nhà' }], conditions: [], alternatives: [{ hs: '90181990', whyNot: 'không phải thiết bị điện chẩn đoán' }, { hs: '90999990', whyNot: 'nhóm khác' }, { hs: '90189090', whyNot: 'không phải dụng cụ khám' }], questions: [] };
+  const h = await run(HA, [R1_HA, R2_HA, R2_HA, R2_HA]);
+  check('#3233 ý kiến WCO trùng 6 số không cộng điểm, không ghi đã xác minh', h.results[0]?.hs === '90262090' && h.results[0].confidence === 80 && !h.results[0].basis.some((b) => b.stream === 'WCO'), JSON.stringify(h.results[0]));
+  const thay = [...h.results.slice(1), ...h.dossier.alternatives].map((x) => x.hs);
+  check('#3233 mã thay thế ngoài biểu (90181990) lùi về phân nhóm có thật, phân nhóm cũng không có (909999) thì bỏ; mã trong biểu giữ nguyên', thay.includes('901819') && thay.includes('90189090') && !thay.some((x) => /90181990|9099/.test(x)) && new Set(h.dossier.alternatives.map((x) => x.hs)).size === h.dossier.alternatives.length && h.dossier.alternatives[0].downgradedFrom === '90181990' && !/90181990|9099/.test(JSON.stringify([h.review, h.nextAction])), JSON.stringify([thay, h.review]));
+
+  const PN_LA = { ...BIA, hs: '730700', basis: [], reason: 'phụ kiện ống' };
+  const la = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA]);
+  const choKhach = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA], { choKhach: true });
+  check('#3233 AI chọn phân nhóm không có trong biểu: cổng cứng giữ nguyên, người đo và ERP thấy đúng lý do; khách nhận câu chung, không nhận lời cổng viết cho AI', la.engine.gates.some((x) => x.blocks.includes('MA_KHONG_TON_TAI')) && la.missing.some((x) => /Phân nhóm 730700 không có trong biểu thuế/.test(x))
+    && choKhach.missing.filter((x) => /^Chưa chốt được: Hồ sơ chưa đủ căn cứ/.test(x)).length === 1 && !/730700|không có trong biểu thuế|đọc lại rồi quyết|bạn chọn/.test(JSON.stringify([choKhach.missing, choKhach.nextAction, choKhach.results])), JSON.stringify([la.missing, choKhach.missing, choKhach.nextAction]));
+}
 
 // 5b. Điều kiện phủ định CHƯA RÕ ("Hàng KHÔNG phải kéo…") không thành câu hỏi cho khách
 r = await run(KNIFE, [R1_KNIFE, { decision: 'CHOT', hs: '82019000', confidence: 85, reason: 'x', basis: [{ stream: 'SAN_PHAM', claim: 'hái cau', evidence: '用于摘取槟榔' }], conditions: [{ fact: 'Hàng KHÔNG phải kéo cắt cành có vòng xỏ ngón tay', status: 'UNKNOWN', evidence: '' }, { fact: 'Vận hành bằng tay, không có động cơ', status: 'UNKNOWN', evidence: '' }, { fact: 'Chiều dài cán', status: 'UNKNOWN', evidence: '' }], alternatives: [], questions: [] }]);

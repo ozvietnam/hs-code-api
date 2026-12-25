@@ -63,6 +63,7 @@ let geminiCalls = 0;
 for (const k of Object.keys(gemini)) {
   if (typeof gemini[k] === 'function' && k !== 'parseGeminiJson') gemini[k] = async () => { geminiCalls += 1; throw new Error('test: gemini bị gọi'); };
 }
+const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const cls = require('../lib/classify.js');
 const classifyOrig = cls.classify;
 const classifyCalls = [];
@@ -154,8 +155,8 @@ check('không kiemMa: classify KHÔNG được gọi', classifyCalls.length === 
 check('không kiemMa: dòng không có girRulesApplied (K2 chưa chạy)', Boolean(k1?.dong?.length) && k1.dong.every((d) => !('girRulesApplied' in d)));
 check('khoá dịch vụ: có usage (mảng rỗng vì không gọi LLM)', Array.isArray(k1?.usage) && k1.usage.length === 0, k1?.usage);
 check('canhBao nêu rõ phần không kiểm được', (k1?.canhBao || []).some((s) => /Không kiểm được/.test(s)));
-check('K6: so với giá tham chiếu luôn CHUA_KIEM (Q5)', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
-check('K5: theo bản chất hàng → CHUA_KIEM (chờ #243/#322)', items(k1, 1, 'K5').some((m) => m.trangThai === 'CHUA_KIEM' && /243|322/.test(m.lyDoChuaKiem)));
+check('K6: so với giá tham chiếu luôn CHUA_KIEM', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
+check('K5: theo bản chất hàng → CHUA_KIEM, không nhắc số thẻ nội bộ', items(k1, 1, 'K5').some((m) => m.ma === 'THEO_BAN_CHAT_HANG' && m.trangThai === 'CHUA_KIEM') && !/#\d{3}|\(Q\d\)|hs-code-api #/.test(JSON.stringify(k1.dong) + JSON.stringify(k1.canhBao)));
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══
@@ -264,7 +265,7 @@ check('kiemMa: K2 dẫn nguyên văn tên anh em (từ gói căn cứ H1)', lk &
 const outFor = (t) => classifyOutputs.find((o) => o.tenHang === t)?.r;
 const c1 = outFor('Bộ nghịch lưu năng lượng mặt trời hòa lưới 5kW');
 check('kiemMa: girRulesApplied của dòng = NGUYÊN VĂN classify', c1 && JSON.stringify(k7r?.dong?.[0]?.girRulesApplied) === JSON.stringify(c1.girRulesApplied), { got: k7r?.dong?.[0]?.girRulesApplied });
-check('kiemMa: canCuPhapLy của dòng = NGUYÊN VĂN classify', c1 && JSON.stringify(k7r?.dong?.[0]?.canCuPhapLy) === JSON.stringify(c1.canCuPhapLy));
+check('kiemMa: canCuPhapLy của dòng = NGUYÊN VĂN classify gửi khách', c1 && JSON.stringify(k7r?.dong?.[0]?.canCuPhapLy) === JSON.stringify(boNoiBo(c1.canCuPhapLy)));
 const k2b = items(k7r, 2, 'K2');
 check('kiemMa: mã máy chọn khác mã khai → K2 CANH_BAO LLM_ASSERTED, không LOI', k2b.some((m) => m.trangThai === 'CANH_BAO' && m.basis === 'LLM_ASSERTED' && /^KHAC_/.test(m.ma)) && !k2b.some((m) => m.trangThai === 'LOI'), k2b);
 check('kiemMa: khoá dịch vụ có usage (mảng)', Array.isArray(k7r?.usage), k7r?.usage);
@@ -429,6 +430,17 @@ if (kq12?.dong) {
   const k1Dai = items(rK1._j, 4, 'K1');
   check('S-2 K1: mô tả > 200 ký tự VUOT_DO_DAI_ECUS vẫn CANH_BAO', k1Dai.some((m) => m.ma === 'VUOT_DO_DAI_ECUS' && m.trangThai === 'CANH_BAO'), k1Dai);
   allResults.push(rK1._j);
+}
+
+// ═══ 15. #3233: đủ nước ISO 3166-1, không riêng 20 nước hay gặp ═══
+{
+  const { getCountryByAlpha2, getCountryByName } = require('../lib/compliance-data.js');
+  resetServiceRate();
+  const rNuoc = await call({ dongHang: ['CL', 'EU'].map((xuatXu, i) => dongMau({ stt: i + 1, maHs: '22042111', moTa: 'Rượu vang đỏ Chile chai 750ml, 13,5 độ cồn', xuatXu, donViTinh: 'lít' })) });
+  const la = (stt) => items(rNuoc._j, stt, 'K1').some((m) => m.ma === 'ORIGIN_INVALID');
+  check('Chile (CL) là mã nước hợp lệ; EU không phải mã nước', !la(1) && la(2), rNuoc._j?.dong);
+  check('mã đã bỏ, mã khối, mã thử không qua', ['UK', 'SU', 'XA', 'ZZ', 'EU', 'QQ', ''].every((m) => getCountryByAlpha2(m) === null));
+  check('tên nước: Chile ra CL, không phải CH; "Nga" ra RU, không phải Singapore; "Mỹ" không thành Myanmar; rỗng thì không đoán', getCountryByName('Chile')?.alpha2 === 'CL' && getCountryByName('Nga')?.alpha2 === 'RU' && getCountryByName('Mỹ') === null && getCountryByName('') === null && getCountryByName('Hàn Quốc')?.nameVi === 'Hàn Quốc');
 }
 
 const tong = allResults.filter(Boolean).flatMap((kq) => problems(kq));

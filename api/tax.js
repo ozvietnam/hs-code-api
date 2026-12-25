@@ -6,6 +6,7 @@ const { setCors, handleOptions } = require('../lib/cors');
 // scripts/build-static.mjs, để hai mặt không bao giờ lệch nhau.
 const { buildTaxLookup } = require('../lib/tax-lookup');
 const { laThamSoGon } = require('../lib/tax-mapper');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 
 module.exports = function handler(req, res) {
   setCors(res, req, { publicRead: true });
@@ -14,6 +15,7 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'tax' })) return;
+  locDauRaKhach(req, res);
 
   // name/purpose (tuỳ chọn): tên hàng + công dụng để dò cờ chính sách theo tên (CEO 08/10/2026).
   // Nhận cả query lẫn body (ERP có thể gửi JSON); thiếu thì vẫn khớp bằng tên dòng biểu thuế.

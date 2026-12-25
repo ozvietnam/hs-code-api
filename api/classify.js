@@ -27,7 +27,7 @@ const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
 const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
 const { hoiTruocBangGhepChuoi, boCauDaHoi } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
 const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
 const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_DIEU_TRA (mặc định off)
@@ -356,7 +356,7 @@ async function handler(req, res) {
     const tienTrinh = {};
     const chay = async (quyen) => {
       const t0 = Date.now();
-      const kq = await classify(attrs, { tier, debug, kenhGoi, hanChotMs: started + tran, doTienTrinh: tienTrinh, ...(lichSuLuot.length ? { lichSuLuot } : {}) });
+      const kq = await classify(attrs, { tier, debug, kenhGoi, choKhach: laKhach(req), hanChotMs: started + tran, doTienTrinh: tienTrinh, ...(lichSuLuot.length ? { lichSuLuot } : {}) });
       // #2695: tên chuẩn của vòng 1 có thể bỏ cụm số + đơn vị kỹ thuật khách đã ghi ("2.2w") — nối lại vào chữ tìm kiếm
       // của phản hồi (chỉ phản hồi; không vào động cơ, không vào prompt). Sau cùng cờ HS_THONG_SO_VAO_HO_SO (tắt = như main).
       if (batThongSoKhach) noiCumKyThuat(kq, attrs);
@@ -494,7 +494,7 @@ async function declarationCheck(req, res) {
     const v = validateDeclarationCheckInput(body);
     if (!v.ok) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: v.loi });
     const started = Date.now();
-    const kq = await runDeclarationCheck(v.data, { laKhoaDichVu: caller !== null, quyen: { noiBo: laNoiBoOz(req), caller } });
+    const kq = await runDeclarationCheck(v.data, { laKhoaDichVu: caller !== null, quyen: { noiBo: laNoiBoOz(req), caller, choKhach: laKhach(req) } });
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ ...kq, ms: Date.now() - started });
   } catch (e) {
