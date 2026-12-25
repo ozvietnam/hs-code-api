@@ -60,7 +60,7 @@ function goi(cong, { khoa = null, query = {}, body } = {}) {
 }
 
 const KHOA_CAM = new Set(['phases', 'llmModel', 'enrichModel', 'promptVersion', 'promptVariant', 'decisionLlmGoc', 'embedPool',
-  'provider', 'providers', 'reviewNoteVi', 'evidenceTrace', 'rutGonChoLlm', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor', 'ozCount']);
+  'provider', 'providers', 'reviewNoteVi', 'evidenceTrace', 'rutGonChoLlm', 'toiUu', 'timTruoc', 'log', 'r1MaxTokens', 'r2MaxTokens', 'sourceFile', 'contributor']);
 const RE_MOC_GIO = /^(?:ms|ms[A-Z]\w*|\w+Ms)$/;
 const RE_DUONG_DAN = /(?:^|[\s("'`])(?:lib|scripts|data|docs|legacy)\/|\b[\w-]+\.(?:m?js|jsonl?|py|md|xlsx?|csv)\b|\.jsonl\b/;
 /** Tệp PDF trong kho; bản ký số của văn bản trên cổng Chính phủ thì ai cũng tải được, không tính. */
@@ -124,7 +124,10 @@ const loc = boNoiBo(goc);
 check('không sửa đối tượng gốc', JSON.stringify(goc) === nguyen);
 check('giữ chữ mô tả hàng có nhãn hiệu trùng tên mô hình', loc.results[0].reason === goc.results[0].reason);
 check('không có lỗi AI thì không có trường llmError', !('llmError' in boNoiBo({ llmError: null })));
-check('khoá máy (gạch dưới) và số lần OZ đã khai mã bị bỏ', JSON.stringify(boNoiBo({ precedent: { _headTokens: {}, _xacMinhBase: 'CHUA', productName: 'x' }, candidates: { precedentCodes: [{ hs: '64041190', ozCount: 7 }] } })) === '{"precedent":{"productName":"x"},"candidates":{"precedentCodes":[{"hs":"64041190"}]}}');
+check('khoá máy (gạch dưới) bị bỏ', JSON.stringify(boNoiBo({ precedent: { _headTokens: {}, _xacMinhBase: 'CHUA', productName: 'x' } })) === '{"precedent":{"productName":"x"}}');
+// Hai nơi đọc, đều đi qua Cổng nên nhận bản khách: bot Zalo packs/hs/ma-tham-khao.js (cần từ 3 tờ khai mới gợi ý mã), ERP src/lib/hs/can-cu-tung-buoc.ts và self-research/provisional.ts (chọn dòng 8 số).
+check('số tờ khai cùng mã (ozCount) còn nguyên cho ERP và bot Zalo', boNoiBo({ results: [{ hs: '64041190', precedent: { ozCount: 7 } }], candidates: { precedentCodes: [{ hs: '64041190', ozCount: 7 }] } }).candidates.precedentCodes[0].ozCount === 7
+  && boNoiBo({ results: [{ precedent: { ozCount: 7 } }] }).results[0].precedent.ozCount === 7);
 check('engine hỏng: còn đúng mã lỗi', JSON.stringify(loc.engine) === '{"error":"LLM_FAILED"}', loc.engine);
 check('engine chạy êm: bỏ cả khối', !('engine' in boNoiBo({ engine: { provider: 'gemini', tier: 'standard', ms: 3 } })));
 check('llmError còn mã, bỏ lời nhà cung cấp', JSON.stringify(loc.llmError) === '{"code":"LLM_TIMEOUT"}', loc.llmError);
