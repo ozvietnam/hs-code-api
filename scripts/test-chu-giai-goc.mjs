@@ -261,7 +261,13 @@ kiem('getNotesCoverage() đếm trực tiếp từ kho luật gốc', covGlobal.
 // Nguyên tắc Một nguồn tri thức (#3228): mọi đường mới trong api/ và lib/ đọc chú giải qua sổ tay,
 // không tự nạp chu-giai-goc / gir-notes / explanatory-notes-index ngoài danh sách cho phép trên origin/main.
 // Kiểm theo quan hệ tập con (thucTe ⊆ choPhep): thêm tệp mới -> ĐỎ ngay; gỡ bớt tệp cũ -> vẫn XANH.
+// 25/12/2026 (#3355): bốn tệp dưới đây trước đọc thẳng kho cũ chu-giai-heading.json (cổng này khi đó không thấy), nay đọc kho luật gốc.
+// Tổng số tệp api/ + lib/ mở chú giải thô (hai kho) giảm từ 15 xuống 12; kho cũ khoá ở một tệp (ca "chỉ máy tìm lib/tim-cgct.js còn đọc kho cũ").
 const CHO_PHEP_CHU_GIAI_GOC = new Set([
+  'lib/so-tay.js', // máy kiểm trích sổ tay
+  'lib/legal-basis.js', // nhóm có chú giải nguyên văn hay không (Điều 6.1.a)
+  'lib/hs-tree-sources.js', // độ phủ nguồn của nút cây
+  'lib/do-thi/ban-do-4so.js', // kiểm lại trích của bản đồ 4 số
   'api/notes.js',
   'lib/do-thi/hoi-truoc-4so.js',
   'lib/engine-loop.js',
