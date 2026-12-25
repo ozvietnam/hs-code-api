@@ -3747,9 +3747,12 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
   for (const [q, exp, tag] of [
     ['Laptop Dell Latitude 14 inch kèm túi đựng máy tính xách tay', '84713020', 'laptop kèm túi đựng'],
     ['Laptop Dell kèm balo đựng laptop', '84713020', 'QT laptop kèm balo đựng laptop'],
+    ['Laptop Dell tặng balo đựng laptop', '84713020', 'auditor laptop tặng balo đựng laptop'],
+    ['Laptop thay thế máy tính để bàn', '84713020', 'auditor laptop thay thế máy tính để bàn'],
     ['Máy tính xách tay Asus kèm hộp đựng laptop và sạc', '84713020', 'QT laptop Asus kèm hộp đựng và sạc'],
     ['Bàn phím cơ, đèn nền của bàn phím màu trắng', '84716030', 'QT bàn phím cơ, đèn nền của bàn phím'],
     ['Bàn phím cơ có thể thay thế switch', '84716030', 'bàn phím cơ có thể thay thế switch'],
+    ['Bàn phím cơ thay thế được switch', '84716030', 'auditor bàn phím cơ thay thế được switch'],
     ['Máy quét mã vạch có hộp đựng máy tính', '84719010', 'QT máy quét mã vạch có hộp đựng máy tính'],
     ['Chuột không dây kèm lót chuột, túi đựng chuột máy tính', '84716040', 'QT chuột không dây kèm túi đựng chuột'],
     ['Máy tính bảng Samsung Tab kèm bao da đựng máy tính bảng', '84713090', 'QT máy tính bảng kèm bao da đựng'],
@@ -3773,6 +3776,37 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
       `top4=${top4.map((c) => c.hsCode).join(',')}`
     );
   }
+  // Hồi quy #3313 auditor: (1) không hồi quy bảng 8536 đã CEO duyệt (1138/TB-TCHQ & hàng ghép GIR 3(b)),
+  // (2) tìm ranh giới head/tail tuyến tính O(N) chống ReDoS (< 200 ms trên 20k-40k dấu ngoặc).
+  const p1138 = Object.values(precedentsMap8471).flat().find((x) => x && x.tbTchqNumber === '1138/TB-TCHQ');
+  const r1138 = dt.resolveHeading('8536', { text: p1138?.productName || '', parsed: parseCommodityQuery(p1138?.productName || '') });
+  check(
+    '#3313 8536 (verified:true) 1138/TB-TCHQ giữ nguyên RESOLVED 85366992 (không tụt sang 85369012)',
+    Boolean(p1138) && r1138.status === 'RESOLVED' && r1138.hs === '85366992',
+    `${r1138.status} ${r1138.hs || ''} facts=${JSON.stringify(r1138.factsUsed)}`
+  );
+  for (const [q, exp, tag] of [
+    ['Công tắc kèm ổ cắm âm tường 10A', '85366992', '8536 GIR 3(b) công tắc kèm ổ cắm 10A'],
+    ['Công tắc điện có ổ cắm đôi', '85366992', '8536 GIR 3(b) công tắc điện có ổ cắm đôi'],
+  ]) {
+    const r = dt.resolveHeading('8536', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#3313 ${tag} giữ nguyên RESOLVED ${exp}`,
+      r.status === 'RESOLVED' && r.hs === exp,
+      `${r.status} ${r.hs || ''} facts=${JSON.stringify(r.factsUsed)}`
+    );
+  }
+  const t0Redos = Date.now();
+  dt.resolveHeading('8471', { text: 'a (b) '.repeat(20000) });
+  dt.resolveHeading('8471', { text: '('.repeat(40000) });
+  dt.resolveHeading('8471', { text: 'a, '.repeat(20000) });
+  dt.resolveHeading('8471', { text: `kết nối ${' '.repeat(40000)}x` });
+  const redosMs = Date.now() - t0Redos;
+  check(
+    `#3313 chống ReDoS O(N) trong findHeadCut ("a (b) "*20k + "("*40k + "a, "*20k + 40k spaces < 400 ms, đo=${redosMs} ms)`,
+    redosMs < 400,
+    `redosMs=${redosMs}`
+  );
 }
 
 console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/standalone/target, 0 rò mã HS, 0 trùng chéo, 0 tự đảo chiều, >=60 ca ngoại nhóm, 0/4.985 chốt giả và 0/61 lệch nội nhóm) ==');
