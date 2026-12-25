@@ -364,6 +364,20 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
       avoidPrefixes,
     });
   }
+  // #3359: bản MOI tính missingStructured từ congDung khách khai (raw.congDung), không lấy product.purpose AI đoán ở vòng 1.
+  if (aOut.results?.[0]?.hs) {
+    const chuThat = (v) => (typeof v === 'string' && v !== '__undefined__' && v.trim() ? v : null);
+    const attrsGoc = {
+      ...raw,
+      tenHang: chuThat(pf.tenHangVi) || raw.tenHang,
+      chatLieu: raw.chatLieu || chuThat(pf.chatLieu) || null,
+      congDung: raw.congDung ?? null,
+      ...(raw.tenHang && !String(raw.specs || '').includes(String(raw.tenHang))
+        ? { specs: [raw.specs, raw.tenHang].filter(Boolean).join(' • ') }
+        : {}),
+    };
+    aOut.missingStructured = require('../lib/declaration-fields.js').missingStructured(aOut.results[0].hs, attrsGoc);
+  }
   return JSON.parse(JSON.stringify(chenTruongSau(aOut, 'nextAction', 'trangThaiPhanLoai', qd.trangThaiPhanLoai), UNDEF));
 }
 const luuPhanA = new Map();
