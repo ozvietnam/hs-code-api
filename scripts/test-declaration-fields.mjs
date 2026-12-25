@@ -738,16 +738,21 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
     const mHamLo = missingStructured('84145920', { tenHang: 'Quạt gió phòng nổ hầm lò 1500W 380V' }).map((f) => f.key);
     const mChung = missingStructured('84145199', { tenHang: 'Quạt điện 25W 220V' }).map((f) => f.key);
     const mDungPin = missingStructured('84145199', { tenHang: 'Quạt dùng pin 25W 220V' }).map((f) => f.key);
+    const mHopKim = missingStructured('84145199', { tenHang: 'Quạt hợp kim nhôm 25W 220V' }).map((f) => f.key);
+    const mDienHopKim = missingStructured('84145199', { tenHang: 'Quạt điện hợp kim 25W 220V' }).map((f) => f.key);
+    const mHopKhongDau = missingStructured('84145110', { tenHang: 'Quat hop 25W 220V' }).map((f) => f.key);
     check(
-      '#3359 tra-tho 2a: tên hàng đã nêu rõ loại quạt/đặc điểm biểu thuế (để bàn, trần, con sò, phòng nổ hầm lò) ⇒ []',
-      mBan.length === 0 && mTran.length === 0 && mConSo.length === 0 && mHamLo.length === 0,
-      JSON.stringify({ mBan, mTran, mConSo, mHamLo })
+      '#3359 tra-tho 2a: tên hàng đã nêu rõ loại quạt/đặc điểm biểu thuế (để bàn, trần, con sò, phòng nổ hầm lò, quat hop không dấu) ⇒ []',
+      mBan.length === 0 && mTran.length === 0 && mConSo.length === 0 && mHamLo.length === 0 && mHopKhongDau.length === 0,
+      JSON.stringify({ mBan, mTran, mConSo, mHamLo, mHopKhongDau })
     );
     check(
-      '#3359 tra-tho 2b (đối chứng): "Quạt điện 25W 220V" và "Quạt dùng pin 25W 220V" chưa nêu loại quạt/đặc điểm biểu thuế ⇒ vẫn đòi [application]',
+      '#3359 tra-tho 2b (đối chứng): "Quạt điện 25W 220V", "Quạt dùng pin 25W 220V", "Quạt hợp kim nhôm 25W 220V", "Quạt điện hợp kim 25W 220V" ⇒ vẫn đòi [application]',
       JSON.stringify(mChung) === JSON.stringify(['application']) &&
-        JSON.stringify(mDungPin) === JSON.stringify(['application']),
-      JSON.stringify({ mChung, mDungPin })
+        JSON.stringify(mDungPin) === JSON.stringify(['application']) &&
+        JSON.stringify(mHopKim) === JSON.stringify(['application']) &&
+        JSON.stringify(mDienHopKim) === JSON.stringify(['application']),
+      JSON.stringify({ mChung, mDungPin, mHopKim, mDienHopKim })
     );
   }
 
