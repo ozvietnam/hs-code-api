@@ -4268,20 +4268,24 @@
   "ketQua": "HOI_BAC_4",
   "ungVien4": [
    {
-    "nhom": "8536",
-    "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
-   },
-   {
     "nhom": "9026",
     "trich": "Dụng cụ và máy đo hoặc kiểm tra lưu lượng, mức, áp suất hoặc biến số khác của chất lỏng hoặc chất khí (ví dụ, dụng cụ đo lưu lượng, dụng cụ đo mức, áp kế, nhiệt kế), trừ các dụng cụ và thiết bị thuộc nhóm 90.14, 90.15, 90.28 hoặc 90.32"
+   },
+   {
+    "nhom": "9032",
+    "trich": "Dụng cụ và thiết bị điều chỉnh hoặc điều khiển tự động"
+   },
+   {
+    "nhom": "8536",
+    "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
    }
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ chênh áp này là đồng hồ hoặc cảm biến cho ra trị số áp suất, là công tắc chỉ đóng ngắt điện khi đủ áp, hay chỉ là ống lấy áp không có bộ phận đo?"
+   "Bộ chênh áp này là đồng hồ hoặc cảm biến cho ra trị số áp suất, là công tắc có màng cảm áp, vít chỉnh mức để tự đóng ngắt quạt, hay chỉ là ống lấy áp không có bộ phận đo?"
   ],
   "thieu": [
-   "ngõ ra (công tắc đóng ngắt theo áp suất: 8536.50.99, dưới 16 A là 8536.50.96; đo áp suất: 9026.20.90; bộ phận lấy áp: 9026.90)"
+   "ngõ ra (đo áp suất: 9026.20.90; ống, bộ phận lấy áp: 9026.90; công tắc có phần cảm áp, chỉnh được mức áp: 9032.20.00; tiếp điểm điện rời, không có phần cảm áp: 85.36)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -4293,20 +4297,28 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:853650",
-     "trich": "- Thiết bị đóng ngắt mạch khác:"
-    },
-    {
-     "id": "bieu:85365099",
-     "trich": "- - - Loại khác"
-    },
-    {
      "id": "bieu:90262090",
      "trich": "- - Loại khác"
     },
     {
      "id": "bieu:902690",
      "trich": "- Bộ phận và phụ kiện"
+    },
+    {
+     "id": "bieu:90322000",
+     "trich": "- Bộ điều chỉnh áp lực"
+    },
+    {
+     "id": "bieu:8536",
+     "trich": "Thiết bị điện để đóng ngắt mạch hoặc bảo vệ mạch điện, hoặc dùng để đấu nối hoặc lắp trong mạch điện (ví dụ, cầu dao, rơ le, công tắc, chi tiết đóng ngắt mạch, cầu chì, bộ triệt xung điện, phích cắm, ổ cắm, đui đèn và các đầu nối khác, hộp đấu nối), dùng cho điện áp không quá 1.000V; đầu nối dùng cho sợi quang, bó sợi quang hoặc cáp quang"
+    },
+    {
+     "id": "nhom:9032:ct:14",
+     "trich": "gồm chủ yếu một thành phần cảm ứng với áp suất, một dụng cụ điều chỉnh để so sánh (ví dụ, nhờ một lò xo có thể điều chỉnh) áp suất thực phải điều chỉnh, với áp suất danh định, và một công tắc điện"
+    },
+    {
+     "id": "phan:XVI:cg:1:m",
+     "trich": "(m) Các sản phẩm thuộc Chương 90;"
     }
    ]
   ]

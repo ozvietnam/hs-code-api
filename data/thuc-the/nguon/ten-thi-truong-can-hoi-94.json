@@ -4753,10 +4753,10 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Đệm điện này có ruột nhồi dày (bông, mút, lò xo) như nệm, hay chỉ là tấm vải mỏng có dây sưởi như chăn điện; là loại sưởi giường gia đình hay đệm điều hoà thân nhiệt cho người bệnh?"
+   "Đệm điện này có ruột dày như nệm hay chỉ là tấm vải mỏng có dây sưởi như chăn điện; nếu có ruột thì ruột là mút nhựa, cao su xốp, lò xo, bông, hay túi chất lỏng có bộ chỉnh nhiệt cho người bệnh?"
   ],
   "thieu": [
-   "có ruột nhồi hay không và kiểu đệm (có nhồi, sưởi giường gia đình: 9404.29.90; đệm điều hoà thân nhiệt người bệnh: 9404.29.20; không nhồi: chăn điện 6301.10.00)"
+   "có ruột hay không và loại ruột (mút nhựa xốp: 9404.21.20; cao su xốp: 9404.21.10; lò xo: 9404.29.10; bông, xơ: 9404.29.90; túi chất lỏng điều hoà thân nhiệt người bệnh: 9404.29.20; tấm mỏng không nhồi: chăn điện 6301.10.00)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -4768,6 +4768,18 @@
   ],
   "canCuCau": [
    [
+    {
+     "id": "bieu:94042120",
+     "trich": "- - - Bằng plastic xốp, đã hoặc chưa bọc"
+    },
+    {
+     "id": "bieu:94042110",
+     "trich": "- - - Bằng cao su xốp, đã hoặc chưa bọc"
+    },
+    {
+     "id": "bieu:94042910",
+     "trich": "- - - Đệm lò xo"
+    },
     {
      "id": "bieu:94042990",
      "trich": "- - - Loại khác"
@@ -4782,7 +4794,11 @@
     },
     {
      "id": "sen:94042920:1",
-     "trich": "đệm thiết kế đặc biệt để làm nóng một bệnh nhân mắc chứng thân nhiệt thấp"
+     "trich": "Loại đệm này thường được đổ đầy chất lỏng trộn với dung dịch chống tảo và gắn với một bộ điều khiển nhiệt độ"
+    },
+    {
+     "id": "nhom:6301:ct:8",
+     "trich": "(c) Các loại tấm phủ giường được may chần hoặc nhồi thuộc nhóm 94.04."
     }
    ]
   ]
@@ -4841,14 +4857,18 @@
    {
     "nhom": "8302",
     "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+   },
+   {
+    "nhom": "6304",
+    "trich": "Các sản phẩm trang trí nội thất khác, trừ các loại thuộc nhóm 94.04"
    }
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ nâng cấp ghế này gồm những món nào: vỏ bọc ghế, tựa đầu, tay vịn, khung, ray trượt, mô tơ chỉnh điện, bản lề hay ốc vít; món nào là chính?"
+   "Bộ nâng cấp ghế này gồm những món nào: áo trùm ghế tháo rời, vỏ bọc gắn chặt vào ghế, tựa đầu, tay vịn, khung, ray trượt hay bản lề; món nào là chính?"
   ],
   "thieu": [
-   "các món trong bộ (bộ phận của ghế ô tô: tựa đầu, tay vịn 9401.99.21, loại khác 9401.99.29; bản lề, giá đỡ kim loại dùng chung: 83.02)"
+   "các món trong bộ (bộ phận gắn vào ghế ô tô: tựa đầu, tay vịn 9401.99.21, loại khác 9401.99.29; áo trùm ghế tháo rời bằng vải: 63.04; bản lề, giá đỡ kim loại dùng chung: 83.02)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -4869,8 +4889,20 @@
      "trich": "- - - - Loại khác"
     },
     {
+     "id": "bieu:6304",
+     "trich": "Các sản phẩm trang trí nội thất khác, trừ các loại thuộc nhóm 94.04"
+    },
+    {
      "id": "bieu:8302",
      "trich": "Giá, khung, phụ kiện và các sản phẩm tương tự bằng kim loại cơ bản dùng cho đồ nội thất, cho cửa ra vào, cầu thang, cửa sổ, mành che, thân xe (coachwork), yên cương, rương, hòm hoặc các loại tương tự; giá để mũ, mắc mũ, chân giá đỡ và các loại giá cố định tương tự bằng kim loại cơ bản; bánh xe đẩy (castor) có giá đỡ bằng kim loại cơ bản; cơ cấu đóng cửa tự động bằng kim loại cơ bản"
+    },
+    {
+     "id": "nhom:9401:ct:13",
+     "trich": "vỏ bọc ghế hoặc tựa lưng để gắn vĩnh viễn vào ghế"
+    },
+    {
+     "id": "nhom:6304:ct:2",
+     "trich": "vỏ bọc mềm dùng để phủ, che đồ đạc, áo ghế"
     }
    ]
   ]
@@ -5662,6 +5694,217 @@
  {
   "id": "t94:0081",
   "ten": "Đèn led dùng cho sân khấu",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "bac": 6,
+    "chon": "940542",
+    "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+   }
+  ],
+  "cauHoi": [
+   "Đèn sân khấu này chiếu một chùm sáng gom, chỉnh được hướng (có thấu kính, chóa phản quang), hay toả sáng đều cả mảng sân khấu?"
+  ],
+  "thieu": [
+   "kiểu chùm sáng (đèn rọi, chùm sáng gom vào một điểm hoặc một mặt xác định: 9405.42.20; đèn toả sáng nền: 9405.42.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "nhom:9405:ct:11",
+     "trich": "Một số đèn pha rọi được sử dụng, ví dụ, trong tác chiến phòng không, và đèn rọi được dùng trên các sân khấu và trong các phòng ảnh hoặc phòng quay phim."
+    },
+    {
+     "id": "nhom:9405:ct:10",
+     "trich": "Nhóm này còn bao gồm cả đèn pha rọi và đèn rọi. Những thiết bị này cho phép rọi một luồng ánh sáng (thường là luồng ánh sáng này có thể điều chỉnh được) qua một khoảng cách tới một điểm hay một mặt phẳng xác định, bằng một gương phản chiếu và một thấu kính, hoặc chỉ với một gương phản chiếu. Gương phản chiếu thường làm bằng thủy tinh tráng bạc hoặc bằng kim loại được đánh bóng, tráng bạc hoặc crôm. Thấu kính thì thường là loại thấu kính phẳng-lồi hoặc theo thang mực (thấu kính Fresnel)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0003",
+  "ten": "Đèn LED sân khấu",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "bac": 6,
+    "chon": "940542",
+    "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+   }
+  ],
+  "cauHoi": [
+   "Đèn sân khấu này chiếu một chùm sáng gom, chỉnh được hướng (có thấu kính, chóa phản quang), hay toả sáng đều cả mảng sân khấu?"
+  ],
+  "thieu": [
+   "kiểu chùm sáng (đèn rọi, chùm sáng gom vào một điểm hoặc một mặt xác định: 9405.42.20; đèn toả sáng nền: 9405.42.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:94054220",
+     "trich": "- - - Đèn rọi khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "nhom:9405:ct:11",
+     "trich": "Một số đèn pha rọi được sử dụng, ví dụ, trong tác chiến phòng không, và đèn rọi được dùng trên các sân khấu và trong các phòng ảnh hoặc phòng quay phim."
+    },
+    {
+     "id": "nhom:9405:ct:10",
+     "trich": "Nhóm này còn bao gồm cả đèn pha rọi và đèn rọi. Những thiết bị này cho phép rọi một luồng ánh sáng (thường là luồng ánh sáng này có thể điều chỉnh được) qua một khoảng cách tới một điểm hay một mặt phẳng xác định, bằng một gương phản chiếu và một thấu kính, hoặc chỉ với một gương phản chiếu. Gương phản chiếu thường làm bằng thủy tinh tráng bạc hoặc bằng kim loại được đánh bóng, tráng bạc hoặc crôm. Thấu kính thì thường là loại thấu kính phẳng-lồi hoặc theo thang mực (thấu kính Fresnel)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0010",
+  "ten": "Đèn led dây",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "cauHoi": [
+   "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
+  ],
+  "thieu": [
+   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: 9405.41; dây đèn cây Nô-en: 9405.31.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:940531",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0016",
+  "ten": "Dây đèn LED",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "cauHoi": [
+   "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
+  ],
+  "thieu": [
+   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90; dây đèn cây Nô-en: 9405.31.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940531",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0118",
+  "ten": "Đèn led sân khấu 8 cánh",
   "ketQua": "DUNG_HOI",
   "ungVien4": [],
   "vet": [

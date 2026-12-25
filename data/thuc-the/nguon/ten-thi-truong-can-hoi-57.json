@@ -72,12 +72,28 @@
   "ketQua": "HOI_BAC_4",
   "ungVien4": [
    {
-    "nhom": "5702",
-    "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "3918",
+    "trich": "Tấm trải sàn bằng plastic, có hoặc không tự dính, dạng cuộn hoặc dạng tấm rời để ghép; tấm phủ tường hoặc phủ trần bằng plastic, như đã nêu trong Chú giải 9 của Chương này"
+   },
+   {
+    "nhom": "8708",
+    "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
    },
    {
     "nhom": "5703",
     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+   },
+   {
+    "nhom": "5702",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+   },
+   {
+    "nhom": "5704",
+    "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
    },
    {
     "nhom": "5705",
@@ -86,45 +102,48 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Thảm trải sàn ô tô này có bề mặt ngoài khi sử dụng bằng vật liệu dệt theo Chú giải 1 Chương 57 không? Nếu có, thảm được sản xuất theo phương pháp dệt thoi không tạo búi hoặc phủ xơ vụn (nhóm 57.02), tạo búi (nhóm 57.03) hay loại khác (nhóm 57.05), và làm từ loại xơ sợi nào?",
-   "Thảm trải sàn ô tô này có lớp bề mặt ngoài khi sử dụng là vật liệu dệt (Chú giải 1 Chương 57) hay vật liệu khác, và nếu là vật liệu dệt thì được sản xuất theo phương pháp nào: dệt thoi (nhóm 57.02), tạo búi (nhóm 57.03) hay các loại thảm khác (nhóm 57.05)?"
+   "Mặt trên của thảm trải sàn ô tô này là nhựa (PVC, TPE), cao su, hay vải, nỉ?",
+   "Nếu là nhựa: đúc khít theo sàn của một đời xe hay là tấm phẳng cắt dùng cho mọi xe; nếu là vải, nỉ: sợi dựng chần vào nền, dệt thoi hay nỉ ép?"
   ],
   "thieu": [
-   "Vật liệu bề mặt ngoài khi sử dụng và phương pháp chế tạo thảm (dệt thoi 57.02, tạo búi 57.03 hay loại khác 57.05)",
-   "Bề mặt ngoài khi sử dụng (vật liệu dệt hay vật liệu khác) và phương pháp sản xuất thảm (dệt thoi, tạo búi hay loại khác)"
+   "chất liệu mặt trên (cao su lưu hoá: 4016.91; nhựa, vải: trả lời câu sau)",
+   "kiểu làm (nhựa: đúc theo sàn của một đời xe con 8708.29.93, tấm cắt dùng cho mọi xe 39.18; vải: chần sợi vào nền 57.03, dệt thoi 57.02, nỉ ép 57.04, loại khác 57.05)"
   ],
   "moHinh": [
-   "gemini-4-neon-max",
-   "gemini-4-argon-max"
+   "nguoi-doc-thu-ba"
   ],
-  "cach": "HAI_STUDIO_HOI",
+  "cach": "SOAT_TRUC_TIEP_NGUON",
   "canCuCau": [
    [
     {
-     "id": "bieu:5702",
-     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+     "id": "bieu:401691",
+     "trich": "- - Tấm phủ sàn và tấm, đệm trải sàn (mat):"
     },
     {
-     "id": "bieu:5703",
-     "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
-    },
-    {
-     "id": "bieu:5705",
-     "trich": "Các loại thảm khác và các loại hàng dệt trải sàn khác, đã hoặc chưa hoàn thiện"
-    },
-    {
-     "id": "chuong:57:cg:1",
-     "trich": "1. Theo mục đích của Chương này, thuật ngữ “thảm và các loại hàng dệt trải sàn khác” có nghĩa là các loại trải sàn trong đó vật liệu dệt được dùng làm bề mặt ngoài của sản phẩm khi sử dụng và gồm cả các sản phẩm có các đặc tính của hàng dệt trải sàn nhưng được dự định dùng cho các mục đích khác"
+     "id": "phan:XVII:cg:2:a",
+     "trich": "(a) Tấm đệm, vòng đệm hoặc loại tương tự bằng vật liệu bất kỳ (được phân loại theo vật liệu cấu thành hoặc được xếp vào nhóm 84.84) hoặc các sản phẩm khác bằng cao su lưu hoá trừ cao su cứng (nhóm 40.16);"
     }
    ],
    [
     {
-     "id": "bieu:5702",
-     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+     "id": "bieu:87082993",
+     "trich": "- - - - - Phụ kiện trang trí nội thất (SEN); chắn bùn"
+    },
+    {
+     "id": "bieu:3918",
+     "trich": "Tấm trải sàn bằng plastic, có hoặc không tự dính, dạng cuộn hoặc dạng tấm rời để ghép; tấm phủ tường hoặc phủ trần bằng plastic, như đã nêu trong Chú giải 9 của Chương này"
     },
     {
      "id": "bieu:5703",
      "trich": "Thảm và các loại hàng dệt trải sàn khác (kể cả thảm cỏ), tạo búi, đã hoặc chưa hoàn thiện"
+    },
+    {
+     "id": "bieu:5702",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, dệt thoi, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện, kể cả thảm “Kelem”, “Schumacks”, “Karamanie” và các loại thảm dệt thoi thủ công tương tự"
+    },
+    {
+     "id": "bieu:5704",
+     "trich": "Thảm và các loại hàng dệt trải sàn khác, từ phớt, không tạo búi hoặc phủ xơ vụn, đã hoặc chưa hoàn thiện"
     },
     {
      "id": "bieu:5705",
