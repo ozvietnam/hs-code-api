@@ -63,7 +63,6 @@ for (const q of CAU_CHUA_RO) {
   const t = lookupTradeTerms(q);
   const m = t.matches.find((x) => x.entryId === CHUA_RO);
   check(`«${q}» khớp ${CHUA_RO}`, !!m, t.matches.map((x) => x.entryId));
-  check(`«${q}» không chốt sớm`, m && m.chotSom === false, m && m.chotSom);
   check(`«${q}» câu hỏi đầu hỏi chip`, m && /chip/i.test(m.askVi[0] || ''), m && m.askVi);
   const h = tradeClassifyHints(q);
   check(`«${q}» ưu tiên 3926 và 8523`, h.preferHeadings.includes('3926') && h.preferHeadings.includes('8523'), h.preferHeadings);

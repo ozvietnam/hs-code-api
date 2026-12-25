@@ -173,7 +173,6 @@
    "askVi": [
     "Hàng là cốc/bình hoàn chỉnh có hút chân không giữa hai vách (không phải bộ phận/ruột thủy tinh rời)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1 / GIR 3(a)",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 2026 mã 96170010: «Phích chân không và các loại bình chân không khác, hoàn chỉnh». OZV-1336: câu khách «cốc giữ nhiệt chân không (bình chân không hoàn c…)» — prod 17/11 earlyExit NEED_FACTS dừng 961700 (6 số); chotSom đôn 8 số 96170010."
@@ -3500,7 +3499,6 @@
    "askVi": [
     "Là camera truyền hình/quan sát thường (8525.89.20), webcam (8525.89.30), camera nhìn đêm/hồng ngoại chuyên dụng (8525.83), tốc độ cao (8525.81), chịu bức xạ (8525.82), hay máy ảnh chụp ảnh (90.06)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế VN nhóm 85.25 dòng 8525.89.20 «Camera truyền hình»; TB-TCHQ 622/TB-TCHQ trong data/precedents.json#85258920 (camera gắn dây tín hiệu/LED thuộc 85.25). Ca khách OZV-1282/OZV-1298 «camera truyền hình cmr12»: search đủ cụm đã ra 85258x; câu ngắn «camera cmr12» lệch 9001/9002 thấu kính — bổ sung term camera cmr*/cmr12 + avoid 9001/9002. Classify MIC nhiễu 8544 đã xử ở OZV-1290. OZV-1322: avoid 852581/82/83 + chotSom — hết earlyExit lệch tốc độ cao / dừng 6 số."
@@ -3599,7 +3597,6 @@
    "askVi": [
     "Máy hoạt động bằng điện (→ 8438.20.10, mặc định với đài/phun tầng thương mại) hay không dùng điện (→ 8438.20.20)?"
    ],
-   "chotSom": true,
    "gir": "1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 2026 phân nhóm 8438.20 «Máy dùng để sản xuất bánh kẹo, cacao hoặc sôcôla» (EN: Machinery; industrial, for the manufacture of confectionery, cocoa or chocolate): 84382010 hoạt động bằng điện; 84382020 không hoạt động bằng điện. OZV-1285 kéo khỏi bẫy 8424; OZV-1297 loại hẳn nhiễu 8439/8543/8479 khỏi top3 và bổ sung fountain/đài phun để search ra đủ mã 8 số nhóm 8438. OZV-1324: thêm avoid 8419 — earlyExitHoi lệch 841990 (phụ tùng máy gia nhiệt) không biCam nên không đôn 84382010. OZV-1330: avoid 8480 (khuôn «phun») + 843880 (máy thực phẩm loại khác) + chotSom — hết NEED_FACTS 84807990 / REVIEW lệch 84388091."
@@ -3679,8 +3676,7 @@
    ],
    "gir": "1",
    "basis": "RULE_TABLE",
-   "sourceVi": "Biểu thuế 2026 nhóm 94.05: 9405.11 đèn trần/tường thiết kế chỉ dùng LED; 9405.42 bộ đèn điện khác thiết kế chỉ dùng LED; 9405.21 đèn bàn/đầu giường/đứng sàn chỉ dùng LED. OZV-1306: search «đèn led cắm tường hình gấu» hết kéo 85402000 (ống CRT) / 98342300 vào top — inject 9405.11/9405.42 + avoid 8540/9834. OZV-1346: câu khách «đèn LED hình gấu» / «đèn LED hình gấu trang trí tường» — prod NEED_FACTS dừng 940542 ~37s (MiniMax timeout); thêm term đèn LED hình gấu + chotSom đôn 8 số 94054290 (đèn ngủ trang trí hình thú), bỏ vòng AI.",
-   "chotSom": true
+   "sourceVi": "Biểu thuế 2026 nhóm 94.05: 9405.11 đèn trần/tường thiết kế chỉ dùng LED; 9405.42 bộ đèn điện khác thiết kế chỉ dùng LED; 9405.21 đèn bàn/đầu giường/đứng sàn chỉ dùng LED. OZV-1306: search «đèn led cắm tường hình gấu» hết kéo 85402000 (ống CRT) / 98342300 vào top — inject 9405.11/9405.42 + avoid 8540/9834. OZV-1346: câu khách «đèn LED hình gấu» / «đèn LED hình gấu trang trí tường» — prod NEED_FACTS dừng 940542 ~37s (MiniMax timeout); thêm term đèn LED hình gấu + chotSom đôn 8 số 94054290 (đèn ngủ trang trí hình thú), bỏ vòng AI."
   },
   {
    "id": "nhan-nhua-tu-dinh-3919",
@@ -3981,7 +3977,6 @@
    "askVi": [
     "Hàng là công tắc đạp chân (foot switch) model TFS-1/TFS-01 kèm dây ~2m, không phải bàn cắt ga hay bếp ga?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Shop VN kitbuy/thegioitech: Công tắc bàn đạp chân TFS-1/TFS-01/FS-01 ABS/kim loại, dây 2m, 250V-10A — dùng máy may/thiết bị cần đạp chân. hs-aliases «cong tac ban dap» → 85365099. Biểu thuế 8536.50.99 công tắc khác. OZV-1326: câu khách «bàn ga tfs-1 (2 mét)» (ga = biến thể/đánh máy của đạp; 2 mét = dây) — prod earlyExit NEED_FACTS 853650 / NEEDS_EXPERT; chotSom đôn 8 số."
@@ -4054,7 +4049,6 @@
    "askVi": [
     "Bóng LED rời có đuôi/đui ren xoáy (E27/E14/E40), đui gài B22, hay là bộ đèn gắn tường/trần hoàn chỉnh?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 2026 phân nhóm 8539.52 «Bóng đèn đi-ốt phát quang (LED)»: 85395210 Loại đầu đèn ren xoáy; 85395290 Loại khác. OZV-1332: câu khách «bóng đèn led tròn đuôi e27» — prod REVIEW 94054290; search lệch 85391010. Mục den-led-cam-tuong đã exclude «bóng đèn» nhưng chưa inject 85395210 → thêm mục riêng + chotSom + avoid 9405/853910."
@@ -4255,7 +4249,6 @@
    "askVi": [
     "Hàng là nón/chụp loa (bộ phận) bằng nhựa, hay loa nguyên chiếc / miếng dán chắn bụi tự dính cho điện thoại?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 2026 nhóm 85.18 phân nhóm 8518.90 «Bộ phận»: 85189090 - - Loại khác. Chú giải heading 8518 (data/luat-goc/nhom.jsonl#8518 + so-tay/8518.json): bộ phận của sản phẩm nhóm này phân loại tại đây theo quy tắc bộ phận Phần XVI. OZV-1333: câu khách «vỏ chụp loa bằng nhựa tổng hợp (nón loa)» — GĐ đo suggest top1 39269099; search lệch «tổng hợp» chương 42 — thêm mục + chotSom + avoid 3926/851821–29."
@@ -4336,7 +4329,6 @@
     "Máy bơm chạy bằng điện hay động cơ nổ/thủ công?",
     "Đường kính cửa hút có lớn hơn 200 mm (20 cm) không?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế XNK nhóm 84.13 phân nhóm 8413.70 (bơm ly tâm cho chất lỏng). Yêu cầu OZV-1334: máy bơm nước ly tâm gia đình tránh dừng sớm ở NEED_FACTS hoặc kẹt 6 số 841370, chotSom về 8 số 84137042."
@@ -4404,7 +4396,6 @@
    "askVi": [
     "Hàng là cảm biến quang điện (photoelectric) model FT-S13 dùng 24V dạng đóng ngắt, không phải chỉ dây cáp nối?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "TB 18181/TB-CHQ (2026): cảm biến quang Panasonic PM-U25 slot photoelectric → 8536.50.51 (công tắc điện tử bán dẫn, dòng <16A). data/decision-tables/8536.json rule r-sw-snap-lt16 (CEO duyệt): photoelectric sensor → 85365051. Biểu thuế 85365051 «Dòng điện dưới 16 A». OZV-1349: câu khách «cảm biến quang FT-S13 24V» / «cảm biến quang điện FT-S13 24V» — prod NEED_FACTS dừng 853650/903180; chotSom đôn 8 số, bỏ vòng LLM."
@@ -4530,7 +4521,6 @@
    "askVi": [
     "Hàng là túi/đệm sưởi điện dùng để làm ấm người (có điện trở đốt), không phải quạt/máy sưởi phòng hay túi chườm bột sắt dùng một lần?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải nhóm 85.16 (data/luat-goc/nhom.jsonl): loại trừ chăn sưởi điện, đệm giường, đệm chân và thiết bị làm ấm dùng cho người. Chú giải 63.01: chăn làm nóng bằng điện thuộc nhóm này. Biểu thuế 63011000 «Chăn điện» (lá duy nhất 6301.10). conflicts.json 85162900↔63011000: sưởi không gian ≠ sưởi ấm cá nhân. OZV-2015: thực địa 23/11 «túi sưởi điện gia dụng» · 1 lượt · dừng 6 số; search top 85362020; không có mục từ điển."
@@ -4621,7 +4611,6 @@
     "Hàng là điện trở ĐỐT NÓNG (phát nhiệt/sấy, dạng ống cartridge) chứ không phải điện trở mạch tính bằng Ohm?",
     "Dùng cho thiết bị gia dụng (→ 85168030), lò công nghiệp / máy đúc·sắp chữ (→ 85168010), hay máy/khuôn công nghiệp khác (→ 85168090)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1 + GIR 6",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 85168010/030/090 (điện trở đốt nóng bằng điện). Chú giải nhóm 85.33 loại trừ heating resistors → 85.16. conflicts.json 85168090↔8533. OZV-2038: thực địa 24/11 «điện trở 8*60 mm, điện áp 220v, công suất 150w» · 2 lượt · 1 ra 8 số lệch 85169040 / 1 dừng 6 số; search top 8533; không có mục từ điển."
@@ -4770,7 +4759,6 @@
    "askVi": [
     "Có phải mắt thần / thiết bị ngắm lắp trên cánh cửa để nhìn ra ngoài (không phải ống nhòm cầm tay)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải chi tiết nhóm 90.05 mục (d) «Thiết bị ngắm qua cửa (nhóm 90.13)» — đã có trong data/so-tay/9005.json (NGUOI_DUYET). Biểu thuế: 90138090 «Loại khác» trong 9013.80. Thực địa 25/11 (OZV-2247): câu «ống nhòm gắn cửa gỗ» search thô kéo 6403/7610/7306; 2/3 lượt dừng NEED_FACTS 6 số, 1 lượt chốt 90138090. Thêm từ điển để ổn định nhóm 9013 và chặn 9005 theo chú giải."
@@ -4841,7 +4829,6 @@
    "askVi": [
     "Chip trong vòng là tag RFID/NFC thụ động (không pin, chỉ chip + ăng-ten) hay có pin/mạch điện tử khác (đèn, cảm biến)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1 + GIR 6",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải chi tiết nhóm 85.43 loại trừ (e) và Chú giải nhóm 85.23 («Thẻ thông minh» gồm cả «thẻ cảm ứng (proximity card) hoặc … (tag)» nếu đáp ứng Chú giải 6 (b)) — data/luat-goc/nhom.jsonl. Biểu thuế 85235910 «Thẻ không tiếp xúc (dạng card và dạng tag)», 85235200 «Thẻ thông minh». OZV-2368 (thực địa 26/11: 10/10 lượt «vòng đeo tay nhận diện 254x32/206x32» dừng PN6 854370) đảo hướng 8543 của OZV-2361."
@@ -4909,7 +4896,6 @@
     "Vòng có gắn chip RFID/NFC không, hay chỉ là vòng in/ghi thông tin?",
     "Nếu không chip: vòng làm bằng gì — nhựa (PVC/PP/vinyl/silicone), giấy tổng hợp (Tyvek), hay vải dệt?"
    ],
-   "chotSom": false,
    "gir": "GIR 1 + GIR 6",
    "basis": "RULE_TABLE",
    "sourceVi": "OZV-2368: tên hàng «vòng đeo tay nhận diện 254x32 / 206x32» (cỡ vòng ID bệnh viện/sự kiện) không cho biết có chip — phải hỏi. Có tag → 85235910 (Chú giải 85.23 + loại trừ (e) nhóm 85.43). Không chip, bằng nhựa → 39269099 «Loại khác» của 3926.90. Giấy tổng hợp / vải chưa có dòng chốt trong mục này — để lõi đọc chú giải 4821/6307 khi khách trả lời."
@@ -5098,7 +5084,6 @@
     "Nếu bằng sắt/thép không đúc (7307.99): đường kính trong dưới 15 cm (7307.99.10) hay từ 15 cm trở lên (7307.99.90)?",
     "Hàng có gắn van điều chỉnh hoặc bộ phận chuyển động cơ khí bên trong không (nếu có van thì xét 8481)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1, GIR 6",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế 2026: nhóm 7412 (phụ kiện ống bằng đồng), nhóm 7307 (phụ kiện ống bằng sắt/thép: 7307.19.00 gang dẻo/thép đúc, 7307.99.10 không đúc đường kính trong dưới 15 cm, 7307.99.90 loại khác), nhóm 3917 (phụ kiện ống bằng chất dẻo). Thực địa OZV-2371: 'chạc chia 3 hơi khí nén zonye ren 1/4' trước đây bị kéo nhầm sang van 8481 do thiếu từ điển. Phụ kiện ống nối khí nén/nước thuần túy phân loại theo vật liệu (chương 73, 74, 39), không phải van 8481."
@@ -5220,7 +5205,6 @@
     "Hoạt động bằng điện hay không bằng điện? (ranh 8424.89.50 / 8424.89.90)",
     "Có phải đầu bình phun/xịt có gắn vòi (8424.89.20) không?"
    ],
-   "chotSom": false,
    "gir": "GIR 1 + GIR 6",
    "basis": "RULE_TABLE",
    "sourceVi": "Chú giải nhóm 84.24: máy/thiết bị phun bắn, phun rải hoặc phun áp lực chất lỏng dưới dạng tia/hạt nước. Chú giải 84.81 loại trừ đầu vòi phun dạng quay và thiết bị phun tương tự (→84.24). Biểu VN 84248950/90: Loại khác hoạt động bằng điện / không. OZV-2366 thực địa: «vòi phun rửa ly bằng áp lực nước» search kéo 8481; dừng 6 số hỏi hoatDongBangDien là đúng luật (THIEU_SO_LIEU), không phải hỏi thừa — cần ổn định vào 8424."
@@ -6111,7 +6095,6 @@
    "askVi": [
     "Hàng nhập riêng bông mút/miếng xoa chấm mỹ phẩm (9616.20.00), hay là bộ mỹ phẩm có kèm bông phấn (33.04) hoặc cọ/bút lông trang điểm (9603.30)?"
    ],
-   "chotSom": true,
    "gir": "GIR 1 + Chú giải 1(v) Chương 39",
    "basis": "RULE_TABLE",
    "sourceVi": "Biểu thuế XNK 2026 mã 9616.20.00 (Miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm — Powder puffs and pads) và Chú giải chi tiết HS 2022 nhóm 96.16 mục (4): gồm miếng và tấm dùng cho mỹ phẩm làm bằng mọi chất liệu (mút cao su, xốp plastic, nhung, bông, lông...)."

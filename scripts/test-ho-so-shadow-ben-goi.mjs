@@ -89,9 +89,9 @@ check('shadow, caller là giá trị khoá: tệp KHÔNG chứa chuỗi đó, be
 
 // ── 3. Chốt sớm (OZV-1368): không dựng hồ sơ nhưng để lại dòng boQua ───────────────────────────────────────────────
 const kqSom = (hs = HS) => ({
-  status: 'REVIEW', results: [{ hs, confidence: 93, reason: 'chotSom' }],
+  status: 'REVIEW', results: [{ hs, confidence: 93, reason: 'bảng xung đột' }],
   ecus: { description: 'cốc giữ nhiệt chân không', level: 'GOOD', score: 80, missing: [] },
-  engine: { ms: 12, name: 'loop', gates: [{ round: 0, earlyExitTradeChotSom: true, hs, entryId: 'coc' }] },
+  engine: { ms: 12, name: 'loop', gates: [{ round: 0, earlyExitConflict: true, hs, entryId: 'coc' }] },
 });
 xoa(); goiLlm.length = 0;
 const o3 = await API.ganHoSoClassify(kqSom(), attrs, { noiBo: false, caller: 'cong-oz' });

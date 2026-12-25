@@ -548,7 +548,6 @@ console.log('\n== Từ điển không được lan sang câu không liên quan =
     check('máy phun socola tránh máy gia nhiệt 8419 (OZV-1324)', (m?.avoid || []).some((a) => String(a.prefix) === '8419'));
     check('máy phun socola tránh khuôn phun 8480 (OZV-1330)', (m?.avoid || []).some((a) => String(a.prefix) === '8480'));
     check('máy phun socola tránh máy thực phẩm loại khác 843880 (OZV-1330)', (m?.avoid || []).some((a) => String(a.prefix) === '843880'));
-    check('máy phun socola chotSom (OZV-1330)', m?.chotSom === true);
     check('máy phun socola tránh máy giấy 8439', (m?.avoid || []).some((a) => String(a.prefix) === '8439'));
     check('máy phun socola tránh nhiễu 8543', (m?.avoid || []).some((a) => String(a.prefix) === '8543'));
     check('máy phun socola tránh nhiễu 8479', (m?.avoid || []).some((a) => String(a.prefix) === '8479'));
@@ -666,9 +665,8 @@ console.log('\n== Từ điển không được lan sang câu không liên quan =
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'cong-tac-ban-dap-tfs');
     check(
-      'OZV-1326 ưu tiên 85365099 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85365099' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-1326 ưu tiên 85365099 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85365099' && c.confidence === 'high'),
     );
     check(
       'OZV-1326 tránh phụ tùng máy may 8452 / chân ga xe 8708',
@@ -705,9 +703,8 @@ console.log('\n== Từ điển không được lan sang câu không liên quan =
   {
     const m = lookupTradeTerms(TEN_LED).matches.find((x) => x.entryId === 'bong-den-led-duoi-e27');
     check(
-      'OZV-1332 ưu tiên 85395210 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85395210' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-1332 ưu tiên 85395210 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85395210' && c.confidence === 'high'),
     );
     check(
       'OZV-1332 tránh bộ đèn 9405 / bóng xe 853910',
@@ -756,9 +753,8 @@ console.log('\n== Từ điển không được lan sang câu không liên quan =
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'vo-chup-loa-non-loa');
     check(
-      'OZV-1333 ưu tiên 85189090 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85189090' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-1333 ưu tiên 85189090 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85189090' && c.confidence === 'high'),
     );
     check(
       'OZV-1333 tránh 3926 nhựa loại khác / loa nguyên chiếc 851821–29',
@@ -876,9 +872,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'coc-giu-nhiet-chan-khong');
     check(
-      'OZV-1336 ưu tiên 96170010 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '96170010' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-1336 ưu tiên 96170010 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '96170010' && c.confidence === 'high'),
     );
     check(
       'OZV-1336 tránh 7323 (đồ inox nhà bếp) / 8516 (giữ nhiệt điện)',
@@ -920,9 +915,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'may-bom-nuoc-ly-tam');
     check(
-      'OZV-1334 ưu tiên 84137042 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '84137042' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-1334 ưu tiên 84137042 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '84137042' && c.confidence === 'high'),
     );
     check(
       'OZV-1334 tránh 8414 (bơm chân không/quạt) / 841330 (bơm nhiên liệu)',
@@ -961,9 +955,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'tui-suoi-dien-gia-dung');
     check(
-      'OZV-2015 ưu tiên 63011000 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '63011000' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-2015 ưu tiên 63011000 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '63011000' && c.confidence === 'high'),
     );
     check(
       'OZV-2015 tránh 8516 (loại trừ làm ấm người) / 8536 (bẫy search cầu dao)',
@@ -1014,9 +1007,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'cam-bien-quang-ft-s13');
     check(
-      'OZV-1349 ưu tiên 85365051 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85365051' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-1349 ưu tiên 85365051 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85365051' && c.confidence === 'high'),
     );
     check(
       'OZV-1349 tránh 9031 (đo/kiểm) / 8541 (cảm quang thuần)',
@@ -1065,9 +1057,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   {
     const m = lookupTradeTerms(TEN).matches.find((x) => x.entryId === 'dien-tro-dot-nong');
     check(
-      'OZV-2038 ưu tiên 85168090 high + chotSom',
-      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85168090' && c.confidence === 'high')
-        && m?.chotSom === true,
+      'OZV-2038 ưu tiên 85168090 high',
+      (m?.candidates || []).some((c) => (c.hsCode || c.hs) === '85168090' && c.confidence === 'high'),
     );
     check(
       'OZV-2038 tránh 8533 (mạch) / 851690 (phụ tùng)',
@@ -1090,7 +1081,7 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
   }
 }
 
-// OZV-2068 — bóng đèn led 9w (chưa rõ đui): dẫn về 8539.52 (85395210 + 85395290, không chotSom), kèm askVi hỏi loại đui, avoid 8540/7011/853910
+// OZV-2068 — bóng đèn led 9w (chưa rõ đui): dẫn về 8539.52 (85395210 + 85395290), kèm askVi hỏi loại đui, avoid 8540/7011/853910
 {
   const TEN = 'bóng đèn led 9w';
   check(
@@ -1101,12 +1092,12 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
     'OZV-2068 không dấu bong den led 9w vẫn khớp mục bong-den-led',
     lookupTradeTerms('bong den led 9w').matches.some((m) => m.entryId === 'bong-den-led'),
   );
-  // Ca đối chứng: có e27 → nhường cho bong-den-led-duoi-e27 (chotSom 85395210), tắt bong-den-led
+  // Ca đối chứng: có e27 → nhường cho bong-den-led-duoi-e27 (85395210), tắt bong-den-led
   {
     const hitE27 = lookupTradeTerms('bóng đèn led e27 9w');
     check(
-      'OZV-2068 đối chứng bóng đèn led e27 9w khớp bong-den-led-duoi-e27 (chotSom 85395210)',
-      (hitE27.matches || []).some((m) => m.entryId === 'bong-den-led-duoi-e27' && m.chotSom === true),
+      'OZV-2068 đối chứng bóng đèn led e27 9w khớp bong-den-led-duoi-e27 (85395210)',
+      (hitE27.matches || []).some((m) => m.entryId === 'bong-den-led-duoi-e27'),
     );
     check(
       'OZV-2068 đối chứng bóng đèn led e27 9w tắt bong-den-led (excluded)',
@@ -1141,8 +1132,8 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
       cands.join(','),
     );
     check(
-      'OZV-2068 không ép chotSom và không gán confidence high khi chưa rõ đui đèn',
-      m?.chotSom !== true && (m?.candidates || []).every((c) => c.confidence !== 'high'),
+      'OZV-2068 không gán confidence high khi chưa rõ đui đèn',
+      (m?.candidates || []).every((c) => c.confidence !== 'high'),
     );
     check(
       'OZV-2068 có askVi phân biệt loại đui (ren xoáy E27/E14 vs đui cài/ghim/tuýp) và bộ đèn 94.05',
@@ -1211,10 +1202,6 @@ console.log('\n== Ứng viên cấp nhóm: cộng điểm cho lá khớp lời v
       'OZV-2071 lookupTradeTerms("ar3000-03") có đủ ứng viên 84812011 và 84812090',
       cands.includes('84812011') && cands.includes('84812090'),
       `nhận ${cands.join(',')}`,
-    );
-    check(
-      'OZV-2071 dieu-ap-khi-nen-ar KHÔNG bật chotSom (còn phụ thuộc chất liệu thân van)',
-      m?.chotSom === false,
     );
   }
   {
