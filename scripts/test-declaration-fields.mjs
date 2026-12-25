@@ -665,6 +665,105 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
       JSON.stringify({ template: spec?.template, req })
     );
   }
+
+  // 7f. #3359 tra-tho điểm 1: giá trị mảng và đối tượng từ body.attributes (đệ quy depth <= 4) + ca âm rỗng.
+  {
+    const m9403 = missingStructured('94036090', { dimensions: { L: 120, W: 60, H: 75 } }).map((f) => f.key);
+    const m9403Rong = missingStructured('94036090', { dimensions: {} }).map((f) => f.key);
+    const m9403Null = missingStructured('94036090', { dimensions: { L: null, W: '', H: 'không rõ' } }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 1a: 94036090 dimensions={L:120,W:60,H:75} → không đòi dimensions; {} và {L:null,...} → vẫn đòi',
+      !m9403.includes('dimensions') && m9403Rong.includes('dimensions') && m9403Null.includes('dimensions'),
+      JSON.stringify({ m9403, m9403Rong, m9403Null })
+    );
+
+    const m8528 = missingStructured('85287292', {
+      screenSize: { value: 55, unit: 'inch' },
+      resolution: ['3840x2160'],
+    }).map((f) => f.key);
+    const m8528Rong = missingStructured('85287292', {
+      screenSize: { value: '', unit: 'inch' },
+      resolution: [],
+    }).map((f) => f.key);
+    const m8528KhongRo = missingStructured('85287292', {
+      screenSize: { valueVi: 'chưa rõ', value: '', unit: 'inch' },
+      resolution: ['', null, 'không rõ'],
+    }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 1b: 85287292 screenSize={value:55,unit:"inch"} & resolution=["3840x2160"] → hết đòi; {value:"",unit:"inch"} & []/["",null,"không rõ"] → vẫn đòi',
+      !m8528.includes('screenSize') &&
+        !m8528.includes('resolution') &&
+        m8528Rong.includes('screenSize') &&
+        m8528Rong.includes('resolution') &&
+        m8528KhongRo.includes('screenSize') &&
+        m8528KhongRo.includes('resolution'),
+      JSON.stringify({ m8528, m8528Rong, m8528KhongRo })
+    );
+
+    const m8413 = missingStructured('84137011', { flowRate: ['10 m3/h'] }).map((f) => f.key);
+    const m8413Rong = missingStructured('84137011', { flowRate: ['', 'không rõ'] }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 1c: 84137011 flowRate=["10 m3/h"] → không đòi flowRate; ["","không rõ"] → vẫn đòi',
+      !m8413.includes('flowRate') && m8413Rong.includes('flowRate'),
+      JSON.stringify({ m8413, m8413Rong })
+    );
+
+    const m7323 = missingStructured('73239310', { application: ['nấu ăn'] }).map((f) => f.key);
+    const m7323Rong = missingStructured('73239310', { application: [] }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 1d: 73239310 application=["nấu ăn"] → không đòi application; [] → vẫn đòi',
+      !m7323.includes('application') && m7323Rong.includes('application'),
+      JSON.stringify({ m7323, m7323Rong })
+    );
+
+    // Kiểm không rò tên hộp chứa (thongSo/attributes/chapterSpecific/facts) và kiểm depth > 4 an toàn.
+    const mHopChua = missingStructured('84145110', {
+      thongSo: { power: { value: '', unit: 'W' } },
+      attributes: { voltage: [] },
+      chapterSpecific: { application: {} },
+      facts: [{ key: 'power', value: '' }],
+    }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 1e: hộp chứa có object/array rỗng ⇒ vẫn đòi đủ [application, power, voltage]',
+      JSON.stringify(mHopChua) === JSON.stringify(['application', 'power', 'voltage']),
+      JSON.stringify(mHopChua)
+    );
+  }
+
+  // 7g. #3359 tra-tho điểm 2: khuôn electricFan nhận diện loại quạt / đặc điểm phân dòng biểu thuế trong tên hàng.
+  {
+    const mBan = missingStructured('84145110', { tenHang: 'Quạt điện để bàn 25W 220V' }).map((f) => f.key);
+    const mTran = missingStructured('84145199', { tenHang: 'Quạt trần 60W 220V' }).map((f) => f.key);
+    const mConSo = missingStructured('84145930', { tenHang: 'Máy thổi khí con sò 750W 380V' }).map((f) => f.key);
+    const mHamLo = missingStructured('84145920', { tenHang: 'Quạt gió phòng nổ hầm lò 1500W 380V' }).map((f) => f.key);
+    const mChung = missingStructured('84145199', { tenHang: 'Quạt điện 25W 220V' }).map((f) => f.key);
+    const mDungPin = missingStructured('84145199', { tenHang: 'Quạt dùng pin 25W 220V' }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 2a: tên hàng đã nêu rõ loại quạt/đặc điểm biểu thuế (để bàn, trần, con sò, phòng nổ hầm lò) ⇒ []',
+      mBan.length === 0 && mTran.length === 0 && mConSo.length === 0 && mHamLo.length === 0,
+      JSON.stringify({ mBan, mTran, mConSo, mHamLo })
+    );
+    check(
+      '#3359 tra-tho 2b (đối chứng): "Quạt điện 25W 220V" và "Quạt dùng pin 25W 220V" chưa nêu loại quạt/đặc điểm biểu thuế ⇒ vẫn đòi [application]',
+      JSON.stringify(mChung) === JSON.stringify(['application']) &&
+        JSON.stringify(mDungPin) === JSON.stringify(['application']),
+      JSON.stringify({ mChung, mDungPin })
+    );
+  }
+
+  // 7h. #3359 tra-tho điểm 3: "Khối lượng" / weight KHÔNG được nhận thành operatingWeight (trọng lượng vận hành máy xúc 84295200).
+  {
+    const mKhoiLuong = missingStructured('84295200', { 'Khối lượng': '500 kg' }).map((f) => f.key);
+    const mWeight = missingStructured('84295200', { weight: '500 kg' }).map((f) => f.key);
+    const mVanHanh = missingStructured('84295200', { 'Trọng lượng vận hành': '20 tấn' }).map((f) => f.key);
+    check(
+      '#3359 tra-tho 3: máy xúc 84295200 — "Khối lượng"/weight vẫn thiếu operatingWeight; "Trọng lượng vận hành" hết thiếu',
+      mKhoiLuong.includes('operatingWeight') &&
+        mWeight.includes('operatingWeight') &&
+        !mVanHanh.includes('operatingWeight'),
+      JSON.stringify({ mKhoiLuong, mWeight, mVanHanh })
+    );
+  }
 }
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
