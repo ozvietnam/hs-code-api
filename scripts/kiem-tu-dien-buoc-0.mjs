@@ -145,8 +145,8 @@ export function kiemTraLuat7810Muc(obj, file) {
 
 // Luật 11: quần áo dệt kim (Chương 61) và không dệt kim (Chương 62) nằm ở hai chương. Mục nào chỉ nhận một phía thì mọi cụm của mục phải tự nói
 // phía đó. Có cụm là tên chung ("女式短款半身裙", chân váy ngắn nữ) thì mục phải trỏ cả hai chương và không nói cách dệt. 62.12 nhận cả hai cách dệt.
-const RE_NOI_KIM = /(?<!không )dệt kim|针织|纬编|经编|\bknit/i;
-const RE_NOI_THOI = /dệt thoi|không dệt kim|梭织|机织|\bwoven/i;
+const RE_NOI_KIM = /(?<!không )dệt kim|(?<!không dệt kim hoặc )móc|针织|纬编|经编|钩|毛衣|(?<!non-)\bknit|crochet/i;
+const RE_NOI_THOI = /dệt thoi|không dệt|梭织|机织|无纺布|\bwoven|non-?(?:woven|knit)/i;
 export function kiemTraLuat11Muc(obj, file) {
   const nhom = obj.nhom4DoiChieu || [];
   if (!/^6[12]/.test(nhom[0]) || nhom[0] === '6212') return;
@@ -347,6 +347,8 @@ async function main() {
   assert.throws(() => kiemTraLuat11Muc({ ...mucThu, nhom4DoiChieu: ['6104'] }, 'thu'), /Luật 11.*: 女式短款半身裙(\n|$)/);
   assert.throws(() => kiemTraLuat11Muc({ ...mucThu, cauTruyVanCuaA: 'chân váy dệt kim', nhom4DoiChieu: ['6104', '6204'] }, 'thu'), /Luật 11/);
   kiemTraLuat11Muc({ ...mucThu, nhom4DoiChieu: ['6104', '6204'] }, 'thu');
+  kiemTraLuat11Muc({ ...mucThu, cumGoc: ['毛衣', '钩针开衫', 'crochet cardigan', 'áo len móc tay'], nhom4DoiChieu: ['6110'] }, 'thu');
+  kiemTraLuat11Muc({ ...mucThu, cumGoc: ['non-knitted shirt', '一次性无纺布手术衣', 'áo choàng vải không dệt'], nhom4DoiChieu: ['6210'] }, 'thu');
 
   console.log(`PASS kiem-tu-dien-buoc-0: ${files.length} mảnh (${tongMuc} mục hợp lệ 100 phần trăm, thông Cửa A tất định) + Luật 7/8/9/10/11 + ${CA_NGUOC_BAT_NHAM.length} ca ngược bắt nhầm`);
 }

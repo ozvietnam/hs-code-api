@@ -77,6 +77,8 @@ await test('1g. tên viết hoa đọc như viết thường; tên mở đầu b
   assert.ok(vot[0] === '9506' && vot.includes('9503'), String(vot));
   const vay = (await lapCacTruongHop('女士针织连衣裙')).thuTuDoc.slice(0, 5);
   assert.ok(vay[0] === '6104' && vay.every((m) => /^6[12]/.test(m)), String(vay));
+  // Bỏ chữ chỉ cách dệt khỏi mục thì mục vẫn phải đúng món: áo len cài khuy, đồ lót giữ nhiệt, quần gen.
+  for (const [ten, nhom] of [['羊绒开衫', '6110'], ['保暖内衣套装', '6107'], ['高腰塑身收腹裤', '6212']]) assert.equal(bang5(await lapCacTruongHop(ten))[0], nhom, ten);
 });
 
 await test('2. cacCachDoc mô tả thông báo phân loại: bản chất sau dấu gạch và tên khác trong ngoặc là hai cách đọc riêng', () => {
