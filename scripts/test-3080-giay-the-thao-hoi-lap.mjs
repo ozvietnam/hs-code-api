@@ -332,10 +332,12 @@ try {
     const LOP = ['Lốp cao su mới', '401110', '401140']; const HOI_LOP = 'phanNhom6:4011'; const DAP = 'Loại dùng cho xe đạp'; const MOTO = 'Loại dùng cho xe môtô';
     const CHUYEN = { go: 'hàng mới, đi tàu về Hải Phòng' }; const VISION = 'Vỏ xe Vision 90/90-14';
     const TU_BAY = require(path.join(GOC, 'lib', 'so-tay-cau-hoi.js')).cauChonCon('8418').options.find((o) => o.startsWith('Loại có kiểu dáng nội thất'));
+    const gioThat = Date.now; let lech = 0; Date.now = () => gioThat() + lech; // bước { tre: phút }: thời gian trôi
     const chay = async ([ten, hoi, khac], ...buoc) => {
       docTraLoiMod._xoaBoNhoChoTest(); let than = { tenHang: ten, facts: [], specs: 'mẫu' }; let r = null;
       for (const [viec, ma] of [[{}, hoi], ...buoc]) {
         if (viec === null) { docTraLoiMod._xoaBoNhoChoTest(); continue; }
+        if (viec.tre) { lech += viec.tre * 60000; continue; }
         if (viec.go) than = { ...than, tenHang: `${than.tenHang} | Bổ sung: ${viec.go}` };
         if (viec.ten) than = { ...than, tenHang: viec.ten, facts: viec.boFacts ? [] : than.facts };
         if (viec.bam) than = { ...than, facts: [...than.facts.filter((f) => (f.key || f.factKey) !== viec.bam[0]), { [viec.truong || 'key']: viec.bam[0], valueVi: viec.bam[1] }] };
@@ -363,6 +365,8 @@ try {
         [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: VISION, bam: [HOI_LOP, MOTO] }, '40111000']]], ['40114000', trai('40111000', MOTO, '40114000'), trai('40111000', MOTO, '40114000')]],
       ['sửa tên cho rõ, cùng lượt bấm ô hay ở lượt sau, vẫn là món cũ', [[LOP, [{ ten: `${LOP[0]} 26x1.95`, bam: [HOI_LOP, DAP] }, '40111000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: `${LOP[0]} 26x1.95` }, '40111000']]], [trai('40111000', DAP, '40115000'), trai('40111000', DAP, '40115000')]],
       ['máy mất bộ nhớ, khách khác vừa được hỏi cùng câu; quay lại tên đã hỏi thì còn', [[LOP, [null], [{ ten: VISION }, '401140'], [{ ten: LOP[0], bam: [HOI_LOP, DAP] }, '40111000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: VISION, boFacts: true }, '401140'], [{ bam: [HOI_LOP, DAP] }, '401140'], [{ ten: LOP[0] }, '40111000']]], [trai('40111000', DAP, '40115000'), trai('40111000', DAP, '40115000')]],
+      ['quá hạn nhớ: ô khách khác bấm cho món khác hai ngày trước không làm mất lựa chọn', [[['Vỏ xe Michelin', '401110', '401140'], [{ bam: [HOI_LOP, DAP] }, '40115000'], [{ tre: 2840 }], [{ ten: LOP[0], boFacts: true }, '401110'], [{ tre: 40 }], [{ bam: [HOI_LOP, DAP] }, '40111000']]], [trai('40111000', DAP, '40115000')]],
+      ['chèn chữ vào giữa tên, bớt chữ, viết số liền hay rời, tên chữ Trung: vẫn là món cũ', [['Lốp cao su mới 26 x 1.95', 'Lốp cao su Michelin mới 26x1.95'], ['Lốp cao su Michelin mới 26x1.95', 'Lốp Michelin 26x1.95'], ['自行车轮胎', '自行车橡胶轮胎']].map(([cu, moi]) => [[cu, '401110', '401140'], [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: moi }, '40111000']]), Array(3).fill(trai('40111000', DAP, '40115000'))],
       ['tả đúng đặc tính của hàng, trùng tên một dòng dưới ô khác, không phải đổi ý', [[['Ghế văn phòng', '940171', '940139'], [{ go: 'Ghế quay có điều chỉnh độ cao' }, '940139'], [{ go: 'đã nhồi đệm, màu đen, 200 cái' }, '94017100']], [['Ghế văn phòng', '940171', '940139'], [{ go: 'Ghế quay có điều chỉnh độ cao' }, '940139'], [{ go: 'có khung bằng kim loại, xoay 360 độ' }, '94017100']]],
         [trai('94017100', 'Ghế quay có điều chỉnh độ cao', '94013100 hoặc 94013900'), trai('94017100', 'Ghế quay có điều chỉnh độ cao', '94013100 hoặc 94013900')]],
       ['như trên, Tủ mát', [[['Tủ mát trưng bày nước ngọt', '841821', '841850'], [{ go: TU_BAY }, '841850'], [{ go: 'dung tích không quá 230 lít' }, '84182110']]], [trai('84182110', TU_BAY, '841850')]],
@@ -372,6 +376,7 @@ try {
       const ra = []; for (const c of cuoc) ra.push(await chay(...c)); // eslint-disable-line no-await-in-loop
       check(`6. ${ten}`, ra.join(' / ') === mong.join(' / '), ra);
     }
+    Date.now = gioThat;
   }
 
   // ── 5. Đơn vị kiểm phủ định trực tiếp, không đoán mò khi >= 2 câu nhị phân mở, và ReDoS Luật 6b ──────────
