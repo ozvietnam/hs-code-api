@@ -87,7 +87,9 @@ llmTier.callLLMJson = async (system) => {
   };
 };
 
-const { buildTaxLookup } = require('../lib/tax-lookup.js');
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
+const { boNoiBo, gonThue } = require('../lib/dau-ra-khach.js');
+const khachNhan = (hs, opts) => JSON.stringify(boNoiBo(gonThue(traThueChoNguoiDoc(hs, opts)))); // thân /api/tax mà lượt không khoá nhận
 const { normalizeDocCode } = require('../lib/legal-docs.js');
 const cc = require('../lib/classify-cache.js');
 const searchHandler = require('../api/search.js');
@@ -261,7 +263,7 @@ try {
 
     // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
     const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
-    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
+    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', khachNhan('85365099', { origin: 'CN' }) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
 
     // Hồi quy PR #3238: default buildTaxLookup giữ breadcrumb.levels, legalDocs khử trùng, không cắt dieuKien CBPG; gon=1 <= 6.000 ký tự trên 84713020 & 17011200
     for (const hsC of ['84713020', '17011200', '01012100', '68132010', '85365099']) {
@@ -722,11 +724,10 @@ try {
     const rTaxNew = mkRes();
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN', condition: 'new' }, headers: {} }, rTaxNew);
 
-    const refOmit = buildTaxLookup('84742019', { origin: 'CN' });
     check(
       '#3067 mục 5 /api/tax bỏ trống condition: byte-identical mặc định (không chèn usedMachineryPolicy / may-moc-da-qua-su-dung)',
       rTaxOmit._s === 200
-        && JSON.stringify(rTaxOmit._j) === JSON.stringify(refOmit)
+        && JSON.stringify(rTaxOmit._j) === khachNhan('84742019', { origin: 'CN' })
         && rTaxOmit._j?.usedMachineryPolicy === undefined
         && !(rTaxOmit._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
         && rTaxOmitGon._j?.usedMachineryPolicy === undefined,

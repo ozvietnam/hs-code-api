@@ -306,7 +306,7 @@ const TAX_RESPONSE = {
         status: {
           type: 'string',
           enum: ['CON_HIEU_LUC', 'HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC', 'CHUA_CO_HIEU_LUC', 'CHUA_XAC_MINH'],
-          description: 'Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC).',
+          description: 'Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC). Ở bản đủ, khoá của khách chỉ nhận ở đây văn bản mà khối khác (legalBasisRegistry, warnings.legalCitations, policyBasisReview) chưa nói tình trạng hiệu lực, không kèm đường dẫn.',
         },
         effectiveFrom: str('Ngày có hiệu lực'), expiredFrom: str('Ngày hết hiệu lực'),
         replacedBy: { type: 'array', items: { type: 'string' } },

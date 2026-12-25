@@ -363,6 +363,16 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   check('chữ Biểu gõ "QSD cấp NK" ra khách là "cấm" ở mọi ô của tra thuế', /QSD cấm NK/.test(hienHanh) && /QSD cấm NK/.test(muc) && !/QSD cấp/.test(hienHanh + muc), [hienHanh, muc]);
   const cu = await dongThue('84713020');
   check('"SP CNTT ĐQSD cấm NK" viết lại thành "SP CNTT ĐÃ QUA SỬ DỤNG", không thừa chữ Đ', /SP CNTT ĐÃ QUA SỬ DỤNG bị cấm/.test(cu.warnings.summary), cu.warnings.summary);
+  // Bản đủ cho khách: khối chép lại rút gọn, không số hiệu văn bản nào và không tình trạng hiệu lực nào biến mất; khoá ERP nhận trọn.
+  const erp = (await goi('tax', { query: { hs: '84713020' }, khoa: 'khoa-erp-thu' })).j;
+  const chuKhach = JSON.stringify(cu);
+  const thua = [...cu.policyLines, ...cu.policyBasisReview.items].some((x) => 'source' in x) || cu.legalDocs.some((d) => 'url' in d)
+    || cu.policyProcedures.some((x) => ['matchPatterns', 'matchedRaw', 'riskTiers', 'basisReviewedAt'].some((k) => k in x)) || /\.csv"/.test(chuKhach);
+  const tinhTrang = new Set([...cu.legalDocs.map((d) => [d.code, d.status]), ...cu.legalBasisRegistry.citations.map((c) => [c.soHieu, c.tinhTrang]), ...cu.warnings.legalCitations.map((c) => [c.code, c.registryStatus]),
+    ...cu.policyBasisReview.items.flatMap((i) => (i.replacedBy || []).map((r) => [r.code, r.tinhTrang]))].map(String));
+  check('tra thuế bản đủ: khách không nhận khối chép lại, vẫn đủ số hiệu và tình trạng hiệu lực; ERP nhận trọn', !thua && chuKhach.length < 0.9 * JSON.stringify(erp).length
+    && erp.legalDocs.every((d) => chuKhach.includes(d.code) && (!d.status || tinhTrang.has(`${d.code},${d.status}`))) && erp.legalDocs.some((d) => d.url) && erp.policyLines.some((l) => l.source)
+    && cu.warnings.enrichmentSource === 'ai' && cu.hsListings.length === erp.hsListings.length && cu.warnings.legalDocs.length === erp.warnings.legalDocs.length, { dai: [chuKhach.length, JSON.stringify(erp).length] });
   check('không tên kho nội bộ trong câu chính sách', cu.policyLines.some((l) => l.rule === 'CS_VB_HET_HIEU_LUC') && !/oz-wiki/.test(cu.policyLines.map((l) => l.text + l.reasonVi) + cu.policyBasisReview.noteVi));
 }
 
