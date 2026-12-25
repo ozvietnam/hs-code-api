@@ -47,6 +47,7 @@ const cost = require('../lib/llm-cost.js');
   // #583: mẫu Gemini trả phí đang chạy làm chốt cuối (#578) — usage ghi "models/gemini-3.5-flash"
   const g35 = tinhUsd({ provider: 'gemini', model: 'models/gemini-3.5-flash', inputTokens: 1_000_000, outputTokens: 1_000_000 });
   check('tinhUsd: gemini/models/gemini-3.5-flash (chốt cuối trả phí) → số, không null', typeof g35 === 'number' && Number.isFinite(g35) && g35 > 0, String(g35));
+  check('tinhUsd: gemini-3.5-flash-lite (mẫu động cơ đang gọi) 1M vào + 1M ra = 0,30 + 2,50', Math.abs(tinhUsd({ provider: 'gemini', model: 'models/gemini-3.5-flash-lite', inputTokens: 1_000_000, outputTokens: 1_000_000 }) - 2.8) < 1e-9);
   const m35 = giaCua('gemini', 'models/gemini-3.5-flash');
   check('… giá gemini-3.5-flash theo gemini-3.6-flash (Google tự chuyển yêu cầu sang 3.6), gắn UOC_LUONG, tra 2026-10-30',
     m35?.nguonGia === 'UOC_LUONG' && m35.traNgay === '2026-10-30' && m35.vaoUsdMoiTrieu === BANG_GIA_MAC_DINH['gemini/gemini-3.6-flash'].vaoUsdMoiTrieu && m35.raUsdMoiTrieu === BANG_GIA_MAC_DINH['gemini/gemini-3.6-flash'].raUsdMoiTrieu && /ai\.google\.dev/.test(m35.ghiChu || ''), JSON.stringify(m35));
