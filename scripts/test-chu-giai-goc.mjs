@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { boKiem, tepMa } from './lib-luat.mjs';
+import { boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -253,28 +253,94 @@ const CHO_PHEP_CHU_GIAI_THO = Object.freeze({
 });
 const RE_TIEN_TO_NAP = /(?:^|[^A-Za-z0-9_$.])(?:(?:module\s*\.\s*)?require(?:\s*\.\s*resolve)?\s*\(|import\s*\(|from|import)$/;
 const RE_MUC_TIEU_CHU_GIAI = /(?:^|\/)(chu-giai-goc|gir-notes|explanatory-notes-index)(?:\.(?:js|mjs|cjs))?$/;
+const TU_KHOA_TRUOC_REGEX = new Set([
+  'return', 'throw', 'case', 'in', 'instanceof', 'typeof', 'void',
+  'delete', 'new', 'of', 'yield', 'await', 'else', 'do',
+]);
+const TU_KHOA_NGOAC_DIEU_KHIEN = new Set(['if', 'while', 'for', 'with']);
+const DAU_CAU_TRUOC_REGEX = new Set([',', ';', ':', '=', '?', '!', '&', '|', '^', '~', '+', '-', '*', String.fromCharCode(37), '<', '>', '/']);
+
+/** Liệt kê đệ quy mọi tệp mã .js/.mjs/.cjs dưới một thư mục (đường dẫn POSIX tương đối so với ROOT). */
+function lietKeTepMa(thuMuc) {
+  const ra = [];
+  const goc = path.join(ROOT, thuMuc);
+  if (!fs.existsSync(goc)) return ra;
+  const duyet = (rel) => {
+    for (const e of fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true })) {
+      const p = path.posix.join(rel, e.name);
+      if (e.isDirectory()) {
+        if (e.name !== 'node_modules') duyet(p);
+      } else if (/\.(js|mjs|cjs)$/.test(e.name)) {
+        ra.push(p);
+      }
+    }
+  };
+  duyet(thuMuc);
+  return ra.sort();
+}
 
 /**
- * Tách các đường dẫn module thật trong lệnh require / require.resolve / import / from của mã JS/MJS.
- * Bỏ qua chú thích dòng (//), chú thích khối (/* ... *\/) và chuỗi thường không nằm ở vị trí nạp module.
+ * Tách các đường dẫn module thật trong lệnh require / require.resolve / import / from của mã JS/MJS/CJS.
+ * Quét đầy đủ chú thích (//, /* ... *\/), regex literal (/.../ có lớp ký tự [...]), chuỗi đơn/kép và
+ * template literal có biểu thức ${...} lồng nhau để không lệch pha và không báo giả.
  */
 function trichDuongDanNap(maNguon) {
   const s = String(maNguon || '');
   const n = s.length;
   const ketQua = [];
   let maTruoc = '';
+  let choPhepRegex = true;
+  let truocLaDauCham = false;
+  let tuKhoaVuaDoc = '';
+  const nganNgoac = [];
   const ngoacTemplate = [];
   let i = 0;
+
+  const giuDuoi = (doan) => {
+    maTruoc += doan;
+    if (maTruoc.length > 96) maTruoc = maTruoc.slice(-64);
+  };
+
+  /** Đọc phần chữ của template literal tới ` đóng hoặc ${ mở biểu thức. */
+  const docPhanTemplate = () => {
+    let val = '';
+    while (i < n && s[i] !== '`') {
+      if (s[i] === '\\' && i + 1 < n) {
+        val += s[i + 1];
+        i += 2;
+        continue;
+      }
+      if (s[i] === '$' && s[i + 1] === '{') {
+        ngoacTemplate.push(1);
+        i += 2;
+        choPhepRegex = true;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        maTruoc = '';
+        return { dong: false, val };
+      }
+      val += s[i];
+      i += 1;
+    }
+    if (i < n && s[i] === '`') i += 1;
+    return { dong: true, val };
+  };
 
   while (i < n) {
     const ch = s[i];
     const tiep = s[i + 1];
 
-    // Chú thích dòng // ...
-    if (ch === '/' && tiep === '/') {
+    // Khoảng trắng: giữ nguyên trạng thái choPhepRegex / truocLaDauCham / tuKhoaVuaDoc
+    if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f' || ch === '\v') {
+      giuDuoi(' ');
+      i += 1;
+      continue;
+    }
+    // Chú thích dòng // ... hoặc dòng shebang #!... ở đầu tệp
+    if ((ch === '/' && tiep === '/') || (i === 0 && ch === '#' && tiep === '!')) {
       i += 2;
       while (i < n && s[i] !== '\n') i += 1;
-      maTruoc += ' ';
+      giuDuoi(' ');
       continue;
     }
     // Chú thích khối /* ... */
@@ -282,7 +348,41 @@ function trichDuongDanNap(maNguon) {
       i += 2;
       while (i < n && !(s[i] === '*' && s[i + 1] === '/')) i += 1;
       i += 2;
-      maTruoc += ' ';
+      giuDuoi(' ');
+      continue;
+    }
+    // Regex literal /.../[flags] (chỉ khi vị trí ngữ pháp cho phép mở regex, không phải phép chia)
+    if (ch === '/' && choPhepRegex) {
+      i += 1;
+      let trongLop = false;
+      while (i < n) {
+        const c = s[i];
+        if (c === '\\' && i + 1 < n) {
+          i += 2;
+          continue;
+        }
+        if (c === '[') {
+          trongLop = true;
+          i += 1;
+          continue;
+        }
+        if (c === ']') {
+          trongLop = false;
+          i += 1;
+          continue;
+        }
+        if (c === '/' && !trongLop) {
+          i += 1;
+          while (i < n && /[a-zA-Z]/.test(s[i])) i += 1;
+          break;
+        }
+        if (c === '\n' || c === '\r') break;
+        i += 1;
+      }
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      maTruoc = '';
       continue;
     }
     // Chuỗi đơn / kép
@@ -303,69 +403,167 @@ function trichDuongDanNap(maNguon) {
       if (RE_TIEN_TO_NAP.test(maTruoc.trimEnd())) {
         ketQua.push(val);
       }
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
       maTruoc = '';
       continue;
     }
-    // Template literal `...` (hỗ trợ biểu thức ${...})
+    // Template literal `...` (hỗ trợ biểu thức ${...} lồng regex/chuỗi/template)
     if (ch === '`') {
+      const tienTo = maTruoc.trimEnd();
       i += 1;
-      let val = '';
-      let coBieuThuc = false;
-      while (i < n && s[i] !== '`') {
-        if (s[i] === '\\' && i + 1 < n) {
-          val += s[i + 1];
-          i += 2;
-          continue;
+      const phan = docPhanTemplate();
+      if (phan.dong) {
+        if (RE_TIEN_TO_NAP.test(tienTo)) {
+          ketQua.push(phan.val);
         }
-        if (s[i] === '$' && s[i + 1] === '{') {
-          coBieuThuc = true;
-          ngoacTemplate.push(1);
-          i += 2;
-          maTruoc = '';
-          break;
-        }
-        val += s[i];
-        i += 1;
-      }
-      if (!coBieuThuc) {
-        if (i < n) i += 1;
-        if (RE_TIEN_TO_NAP.test(maTruoc.trimEnd())) {
-          ketQua.push(val);
-        }
+        choPhepRegex = false;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
         maTruoc = '';
       }
       continue;
     }
-    // Theo dõi đóng ngoặc của biểu thức ${...} trong template literal
-    if (ngoacTemplate.length > 0) {
-      if (ch === '{') {
-        ngoacTemplate[ngoacTemplate.length - 1] += 1;
-      } else if (ch === '}') {
+    // Ngoặc nhọn { / } (phối hợp đóng biểu thức ${...} của template literal)
+    if (ch === '{') {
+      if (ngoacTemplate.length > 0) ngoacTemplate[ngoacTemplate.length - 1] += 1;
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    if (ch === '}') {
+      if (ngoacTemplate.length > 0) {
         ngoacTemplate[ngoacTemplate.length - 1] -= 1;
         if (ngoacTemplate[ngoacTemplate.length - 1] === 0) {
           ngoacTemplate.pop();
           i += 1;
-          while (i < n && s[i] !== '`') {
-            if (s[i] === '\\' && i + 1 < n) {
-              i += 2;
-              continue;
-            }
-            if (s[i] === '$' && s[i + 1] === '{') {
-              ngoacTemplate.push(1);
-              i += 2;
-              break;
-            }
-            i += 1;
+          const phan = docPhanTemplate();
+          if (phan.dong) {
+            choPhepRegex = false;
+            truocLaDauCham = false;
+            tuKhoaVuaDoc = '';
+            maTruoc = '';
           }
-          if (i < n && s[i] === '`') i += 1;
-          maTruoc = '';
           continue;
         }
       }
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
     }
-
-    maTruoc += ch;
-    if (maTruoc.length > 96) maTruoc = maTruoc.slice(-64);
+    // Ngoặc tròn ( / ): phân biệt if (...)/while (...)/for (...)/with (...) với biểu thức (a + b) / 2
+    if (ch === '(') {
+      nganNgoac.push(TU_KHOA_NGOAC_DIEU_KHIEN.has(tuKhoaVuaDoc));
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    if (ch === ')') {
+      const laDieuKhien = nganNgoac.length > 0 ? nganNgoac.pop() : false;
+      choPhepRegex = laDieuKhien;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    // Ngoặc vuông [ / ]
+    if (ch === '[') {
+      choPhepRegex = true;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    if (ch === ']') {
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch);
+      i += 1;
+      continue;
+    }
+    // Toán tử ++ / -- (sau x++ hay x-- luôn là phép chia, không thể mở regex)
+    if ((ch === '+' && tiep === '+') || (ch === '-' && tiep === '-')) {
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(ch + tiep);
+      i += 2;
+      continue;
+    }
+    // Toán tử spread ... hoặc dấu chấm truy cập thuộc tính .
+    if (ch === '.') {
+      if (tiep === '.' && s[i + 2] === '.') {
+        choPhepRegex = true;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        giuDuoi('...');
+        i += 3;
+        continue;
+      }
+      if (tiep && tiep >= '0' && tiep <= '9') {
+        let j = i + 1;
+        while (j < n && /[0-9eE_+-]/.test(s[j])) {
+          if ((s[j] === '+' || s[j] === '-') && s[j - 1] !== 'e' && s[j - 1] !== 'E') break;
+          j += 1;
+        }
+        choPhepRegex = false;
+        truocLaDauCham = false;
+        tuKhoaVuaDoc = '';
+        giuDuoi(s.slice(i, j));
+        i = j;
+        continue;
+      }
+      choPhepRegex = false;
+      truocLaDauCham = true;
+      tuKhoaVuaDoc = '';
+      giuDuoi('.');
+      i += 1;
+      continue;
+    }
+    // Số (thập phân, hex, nhị phân, bát phân, BigInt)
+    if (ch >= '0' && ch <= '9') {
+      let j = i + 1;
+      while (j < n && /[0-9a-fA-FxXoObBn_eE+-]/.test(s[j])) {
+        if ((s[j] === '+' || s[j] === '-') && s[j - 1] !== 'e' && s[j - 1] !== 'E') break;
+        j += 1;
+      }
+      choPhepRegex = false;
+      truocLaDauCham = false;
+      tuKhoaVuaDoc = '';
+      giuDuoi(s.slice(i, j));
+      i = j;
+      continue;
+    }
+    // Định danh / từ khóa (gồm ký tự Unicode tiếng Việt)
+    if (/[A-Za-z_$]/.test(ch) || ch.charCodeAt(0) >= 0x80) {
+      let j = i + 1;
+      while (j < n && (/[A-Za-z0-9_$]/.test(s[j]) || s.charCodeAt(j) >= 0x80)) j += 1;
+      const tu = s.slice(i, j);
+      choPhepRegex = !truocLaDauCham && TU_KHOA_TRUOC_REGEX.has(tu);
+      tuKhoaVuaDoc = truocLaDauCham ? '' : tu;
+      truocLaDauCham = false;
+      giuDuoi(tu);
+      i = j;
+      continue;
+    }
+    // Các dấu câu / toán tử còn lại (gồm phép chia / khi choPhepRegex === false)
+    choPhepRegex = DAU_CAU_TRUOC_REGEX.has(ch);
+    truocLaDauCham = false;
+    tuKhoaVuaDoc = '';
+    giuDuoi(ch);
     i += 1;
   }
   return ketQua;
@@ -398,7 +596,7 @@ function kiemCongChanChuGiaiTho(danhSachTep, choPhep = CHO_PHEP_CHU_GIAI_THO) {
   return { dat, thucTe, viPham };
 }
 
-const dsTepSanPham = [...tepMa('api'), ...tepMa('lib')].map((tep) => ({
+const dsTepSanPham = [...lietKeTepMa('api'), ...lietKeTepMa('lib')].map((tep) => ({
   tep,
   maNguon: fs.readFileSync(path.join(ROOT, tep), 'utf8'),
 }));
@@ -482,6 +680,65 @@ kiem(
   kqGiamDan.dat
     && kqGiamDan.thucTe['chu-giai-goc'].length === kqCongChan.thucTe['chu-giai-goc'].length - 1,
   JSON.stringify(kqGiamDan.viPham),
+);
+
+// Ca kiểm ngược regex literal, phép chia và template lồng nhau (không bỏ lọt, không báo giả).
+const kqRegexQuote = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-regex-quote.js',
+    maNguon: "const strip = (s) => s.replace(/[\"'…]/g, '');\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: require("./chu-giai-goc") sau regex chứa dấu nháy /["\'…]/g bị bắt ĐỎ ngay',
+  !kqRegexQuote.dat && kqRegexQuote.viPham['chu-giai-goc'].includes('lib/foo-regex-quote.js'),
+  JSON.stringify(kqRegexQuote.viPham),
+);
+
+const kqRegexSlashStar = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-regex-slash-star.js',
+    maNguon: "const re = /[/*]/;\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: require("./chu-giai-goc") sau regex /[/*]/ bị bắt ĐỎ ngay',
+  !kqRegexSlashStar.dat && kqRegexSlashStar.viPham['chu-giai-goc'].includes('lib/foo-regex-slash-star.js'),
+  JSON.stringify(kqRegexSlashStar.viPham),
+);
+
+const kqRegexKhongBaoGia = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-regex-sach.js',
+    maNguon: "const re = /'/;\nconst msg = 'không được dùng require(\"./chu-giai-goc\") ở đây';\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: chuỗi nhắc require("./chu-giai-goc") sau regex /\'/ KHÔNG báo giả',
+  kqRegexKhongBaoGia.dat && kqRegexKhongBaoGia.thucTe['chu-giai-goc'].length === 0,
+  JSON.stringify(kqRegexKhongBaoGia.thucTe),
+);
+
+const kqPhepChia = kiemCongChanChuGiaiTho([
+  {
+    tep: 'lib/foo-phep-chia.js',
+    maNguon: "const a = 10 / 2; const b = 'x' / 3; const c = a++ / 2; if (a > 0) /[\"']/.test('z');\nconst s = `${`inner ${/[\"']/.test('q')}`}`;\nconst cg = require('./chu-giai-goc');\n",
+  },
+]);
+kiem(
+  'CA NGƯỢC #3228: require("./chu-giai-goc") sau phép chia, x++ / 2, if (...) /.../ và template lồng nhau bị bắt ĐỎ ngay',
+  !kqPhepChia.dat && kqPhepChia.viPham['chu-giai-goc'].includes('lib/foo-phep-chia.js'),
+  JSON.stringify(kqPhepChia.viPham),
+);
+
+const tepBoLotProbe = dsTepSanPham.filter(({ maNguon }) => {
+  const ds = trichDuongDanNap(`${maNguon}\nconst __probe = require('./chu-giai-goc');\n`);
+  return !ds.includes('./chu-giai-goc');
+});
+kiem(
+  `CA NGƯỢC #3228: nối thử require("./chu-giai-goc") vào cuối toàn bộ ${dsTepSanPham.length}/${dsTepSanPham.length} tệp api/+lib/ bắt đủ ${dsTepSanPham.length}/${dsTepSanPham.length} (0 bỏ lọt)`,
+  dsTepSanPham.length > 0 && tepBoLotProbe.length === 0,
+  `bỏ lọt ${tepBoLotProbe.length} tệp: ${tepBoLotProbe.map((x) => x.tep).join(', ')}`,
 );
 
 if (process.argv.includes('--thong-ke')) {
