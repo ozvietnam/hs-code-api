@@ -336,6 +336,7 @@ try {
     const motDong = (cau) => (cau.length > 200 ? `${cau.slice(0, 199)}…` : cau);
     const khongDau = (cau, n) => cau.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '_').slice(0, n);
     const ERP = { hoSo: (k, cau) => ({ key: `hoSo:${k}`.slice(0, 80), labelVi: motDong(cau) }), efact: (_k, cau) => ({ key: `hoSo:efact_${khongDau(cau, 40)}`, labelVi: motDong(cau) }),
+      phieu: (_k, cau) => ({ key: `hoSo:efact_${khongDau(cau, 40)}`, labelVi: motDong(cau.endsWith('?') ? cau : `Cho Oz biết: ${cau}?`) }),
       khachTuKhai: (_k, cau) => ({ key: 'khachTuKhai1', labelVi: motDong(cau).slice(0, 160) }), gioKhachKhai: (_k, cau) => ({ key: `gioKhachKhai:${cau}`.slice(0, 80), labelVi: cau.slice(0, 80) }),
       gioKhongDau: (_k, cau) => ({ key: `gioKhachKhai:${khongDau(cau, 60)}`, labelVi: khongDau(cau, 60).replace(/_/g, ' ') }), nhanCut: (_k, cau) => ({ key: 'khachTuKhai1', labelVi: cau.slice(0, 40) }) };
     const DANG_ERP = Object.keys(ERP).filter((d) => d !== 'nhanCut'); const N = DANG_ERP.length;
@@ -391,7 +392,7 @@ try {
     }
     Date.now = gioThat;
     const { cungChuCau } = docTraLoiMod; const DAI = `Hàng thuộc loại nào sau đây: ${'bộ phận dùng cho máy bơm nước, '.repeat(9)}hay loại khác?`;
-    check('6. so chữ câu hỏi: nhãn bị cắt rồi thêm "…", bỏ dấu, kèm lời dẫn vẫn là câu ấy', [motDong(DAI), DAI.slice(0, 160), DAI.slice(0, 80), khongDau(DAI, 60).replace(/_/g, ' '), `Cần xác nhận: ${DAI}`].every((x) => cungChuCau(x, DAI)));
+    check('6. so chữ câu hỏi: nhãn bị cắt rồi thêm "…", bỏ dấu, kèm lời dẫn vẫn là câu ấy', [motDong(DAI), DAI.slice(0, 160), DAI.slice(0, 80), khongDau(DAI, 60).replace(/_/g, ' '), `Cần xác nhận: ${DAI}`, `Cho Oz biết: ${DAI}`].every((x) => cungChuCau(x, DAI)));
     check('6. CA NGƯỢC so chữ câu hỏi: nhãn ngắn, số khác, nhãn dài hơn câu, nhãn rỗng', [['Hàng thuộc loại nào', DAI], ['Đường kính trên 2,5 mm?', 'Đường kính trên 25 mm?'], [`${DAI} Thêm`, DAI], ['', ''], ['…', '']].every(([n, c]) => !cungChuCau(n, c)));
   }
 
