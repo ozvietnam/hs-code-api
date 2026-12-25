@@ -80,6 +80,7 @@ function handleMatch(req, res) {
     return res.status(405).json({ error: 'Method not allowed', hint: 'Use POST /api/match' });
   }
   if (requireAuthOrPublicLlm(req, res)) return;
+  locDauRaKhach(req, res);
   // Lượt công khai / HS_API_TOKEN: đếm (L0j, #547 — chỉ đếm, không chặn). Khoá dịch vụ không đếm ở đây.
   if (serviceCaller(req) === null) return demLuotCongKhai('match', () => runMatch(req, res), { req });
   return runMatch(req, res);
@@ -133,6 +134,7 @@ module.exports = async function handler(req, res) {
   }
   // /api/match (mode=match) vẫn cần token — xử lý ở nhánh riêng phía trên.
   if (requireAuthUnlessPublic(req, res, { endpoint: 'search' })) return;
+  locDauRaKhach(req, res);
 
   const { q, cs_only, limit = '20' } = req.query;
   if (!q || q.trim().length < 2) {
@@ -159,7 +161,6 @@ module.exports = async function handler(req, res) {
   if (String(req.query.che_do || '').trim() === 'tri_thuc') {
     // Móng v2 khâu 1 (M-87, ADR-0013): cửa vào bằng thực thể + câu luật nhắc tên. Chỉ chạy khi gọi đúng che_do=tri_thuc;
     // các cách gọi cũ không đổi. Không kết luận thay LLM: mã chỉ trả khi thực thể đã chốt (hai hướng khớp, trích đã ghim).
-    locDauRaKhach(req, res);
     const startedTt = Date.now();
     let kq;
     try { kq = await require('../lib/tri-thuc/cua-vao-cong').timTriThuc(q); }

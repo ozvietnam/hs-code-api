@@ -6,7 +6,7 @@
     "chuong": "29",
     "ten": "Axit carboxylic có thêm chức oxy và các anhydrit, halogenua, peroxit và peroxyaxit của chúng; các dẫn xuất halogen hóa, sulphonat hóa, nitro hóa hoặc nitroso hóa của các chất trên",
     "nguoiDoc": "gemini-4-argon-high",
-    "vanTayGoi": "cb66dbb07e110a459d9a0d435f43927e9a87deab00c4caff8bd01c8b840b7138",
+    "vanTayGoi": "df2f9fb82cfa11c3b8352ddd4c4008e417e55e0a18a827ed9b33a27947c4a9ba",
     "canCu": [
       {
         "idCau": "bieu:2918#1",
@@ -332,6 +332,38 @@
             "idCau": "bieu:2828#1",
             "trich": "Hypoclorit; canxi hypoclorit thương phẩm; clorit; hypobromit",
             "vanTay": "4e794c000e0b4530a3495f6f2427899b762c8794586d3eaec65ac9a2f5b5b57c"
+          }
+        ]
+      },
+      {
+        "nhom": "2931",
+        "tenNhom": "Hợp chất vô cơ - hữu cơ khác",
+        "phanRanh": "Axit carboxylic có thêm chức oxy mà phân tử có kim loại hoặc phi kim loại như arsen, phospho gắn trực tiếp với carbon thì thuộc 29.31 (Chú giải 6 và Chú giải 3 Chương 29); dẫn xuất chỉ halogen hóa hoặc sulphonat hóa không tính; muối kim loại thông thường của axit 29.18 vẫn theo axit (Chú giải 5(C)(1)).",
+        "canCu": [
+          {
+            "idCau": "bieu:2918#1",
+            "trich": "Axit carboxylic có thêm chức oxy và các anhydrit, halogenua, peroxit và peroxyaxit của chúng; các dẫn xuất halogen hóa, sulphonat hóa, nitro hóa hoặc nitroso hóa của các chất trên",
+            "vanTay": "f685e65992ce845b982cb6e9a879da8e27ef307003de47c289ebc35c42c8025d"
+          },
+          {
+            "idCau": "bieu:2931#1",
+            "trich": "Hợp chất vô cơ - hữu cơ khác",
+            "vanTay": "3e64157c2e3bdc858fa1e277b7ce84e1c94f542f79b8e7bf718de6bcb8a4932c"
+          },
+          {
+            "idCau": "chuong:29:cg:6#1",
+            "trich": "6. Các hợp chất của các nhóm 29.30 và 29.31 là các hợp chất hữu cơ mà trong đó các phân tử chứa, ngoài các nguyên tử hydro, oxy hoặc nitơ, còn có chứa các nguyên tử của các phi kim loại khác hoặc của kim loại (như lưu huỳnh, arsen hoặc chì) liên kết trực tiếp với các nguyên tử carbon.",
+            "vanTay": "bba533566321e7eaeef3e07f33701157df7d7e5835f3cdc45cd93acb53b83779"
+          },
+          {
+            "idCau": "chuong:29:cg:3#1",
+            "trich": "3. Các mặt hàng có thể xếp vào hai hoặc nhiều nhóm thuộc Chương này phải xếp vào nhóm có số thứ tự sau cùng.",
+            "vanTay": "c4b7a5c8d54cd974c6a25a38f38d569a3e5ed3fd92f54f9aa8ce0c15a05c5439"
+          },
+          {
+            "idCau": "chuong:29:cg:5:C:1#1",
+            "trich": "(1) Muối vô cơ của các hợp chất hữu cơ như các hợp chất có chức axit-, phenol- hoặc enol - hoặc các bazơ hữu cơ, của các phân Chương từ I đến X hoặc nhóm 29.42, phải được xếp vào trong nhóm tương ứng với hợp chất hữu cơ;",
+            "vanTay": "db781d3a1fbb56f42a18376fc8519bb22b2e23795c1062ffd25a92303b88d3f8"
           }
         ]
       }
@@ -806,7 +838,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "cb66dbb07e110a459d9a0d435f43927e9a87deab00c4caff8bd01c8b840b7138",
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: canhTranh 29.31; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

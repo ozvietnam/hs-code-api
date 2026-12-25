@@ -12,6 +12,13 @@ export const tach = (s) => gon(s).split(/\s[—|]\s|\s-(?:\s|$)|^-\s/).map((x) =
 /** Câu không phải chữ thông báo mà kho cũ gắn thêm vào cuối phần kết luận (câu dẫn nối mã mới; câu "Đính chính tại Thông báo…"). */
 export const boDanNoi = (s) => String(s || '').replace(/\s*Dẫn nối \d{8} → \d{8}[\s\S]*$/, '').replace(/\s*Đính chính tại Thông báo \d+\/TB[\s\S]*$/, '');
 
+/** Câu thay thế không có trong toàn văn thu được: chép tay từ trang công bố (đọc qua công cụ đọc web, chưa đối chiếu bản PDF gốc). Cùng khuôn THAY_THE của thong-bao-du-lieu-bang-chung.mjs, thêm `url`. */
+export const THAY_THE_TAY = [
+  { moi: '2499/TB-TCHQ', namMoi: 2020, ngayMoi: '2020-04-20', cu: '6025/TB-TCHQ', ngayCu: '2018-10-15', trich: 'Thông báo này thay thế thông báo 6025/TB-TCHQ ngày 15/10/2018 của Tổng cục hải quan', url: 'https://luatvietnam.vn/xuat-nhap-khau/thong-bao-2499-tb-tchq-2020-ket-qua-phan-loai-hang-hoa-xknk-la-giay-loc-wtf195g-292781-d6.html' },
+  { moi: '19758/TB-CHQ', namMoi: 2025, ngayMoi: '2025-08-15', cu: '18172/TB-CHQ', ngayCu: '2025-08-07', trich: 'Thông báo này thay thế Thông báo số 18172/TB-CHQ ngày 07/8/2025', url: 'https://luatvietnam.vn/xuat-nhap-khau/thong-bao-19758-tb-chq-cua-cuc-hai-quan-ve-sua-doi-thay-the-thong-bao-ket-qua-xac-dinh-truoc-ma-so-408890-d6.html' },
+  { moi: '23956/TB-CHQ', namMoi: 2025, ngayMoi: '2025-09-12', cu: '4967/TB-TCHQ', ngayCu: '2024-10-14', trich: 'Điểm 3 Thông báo 23956/TB-CHQ ngày 12-09-2025 (thay thế Thông báo 4967/TB-TCHQ ngày 14-10-2024; xác định lại mã số hàng hóa)', url: 'https://www.customs.gov.vn/index.jsp?pageId=3&id=101318&cid=1294' },
+];
+
 /** @returns {Array} mọi bản ghi của precedents.json theo đúng thứ tự trong tệp */
 export function docDong() {
   const kho = doc('data/precedents.json'); const ds = [];

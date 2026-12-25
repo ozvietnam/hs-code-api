@@ -15,7 +15,7 @@
  *    thứ chưa nằm trong allowlist thì build DỪNG, không sinh file. Đây là cùng
  *    một allowlist mà API dùng, nên không thể có chuyện bản tĩnh hở dữ liệu mà
  *    bản API vẫn kín.
- * 2. Dùng lại đúng hàm lib mà handler API gọi (buildTaxLookup, buildChaptersIndex,
+ * 2. Dùng lại đúng hàm lib mà handler API gọi (traThueChoNguoiDoc, buildChaptersIndex,
  *    listDocs...). Bản tĩnh và bản API vì thế không thể lệch shape.
  * 3. Có quyền BỎ BỚT so với allowlist (xem OMITTED) — bỏ thì mất tính năng,
  *    lộ thì không thu hồi được; luôn chọn hướng sai an toàn.
@@ -38,7 +38,7 @@ const {
   checkLimits,
 } = require('../lib/static-export.js');
 const { taxData, notesData, precedentsData, conflictsData } = require('../lib/data.js');
-const { buildTaxLookup } = require('../lib/tax-lookup.js');
+const { traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
 const { listProcedures } = require('../lib/policy-procedures.js');
 const { buildChapterTree } = require('../lib/tree-metadata.js');
 const { buildChaptersIndex } = require('../lib/chapters-index.js');
@@ -110,7 +110,7 @@ const t0 = Date.now();
 {
   const codes = Object.keys(taxData).filter(inSample).sort();
   for (const hs of codes) {
-    write(V(`code/${hs}.json`), buildTaxLookup(hs));
+    write(V(`code/${hs}.json`), traThueChoNguoiDoc(hs));
   }
   emit({
     source: 'endpoint:tax',

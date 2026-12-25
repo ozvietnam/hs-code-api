@@ -128,11 +128,11 @@ try {
   // Từng lệch: bản tĩnh chép tay phần làm giàu, api/tax.js thêm vatReduction +
   // breadcrumb mà bản tĩnh không có, không test nào kêu. Nay so bằng đúng tập
   // khoá — thêm trường cho API mà quên bản tĩnh là đỏ ngay.
-  const { buildTaxLookup } = require('../lib/tax-lookup.js');
+  const { traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
   const { taxData } = require('../lib/data.js');
   const sampleHs = Object.keys(taxData).filter((h) => h.startsWith('01')).sort()[0];
   const staticDoc = JSON.parse(readFileSync(join(out, 'v1', 'code', `${sampleHs}.json`), 'utf8'));
-  const apiDoc = buildTaxLookup(sampleHs);
+  const apiDoc = traThueChoNguoiDoc(sampleHs);
   const sk = Object.keys(staticDoc).sort().join(',');
   const ak = Object.keys(apiDoc).sort().join(',');
   assert(`file tĩnh ${sampleHs} có đúng tập trường như API`, sk === ak, { staticKeys: sk, apiKeys: ak });

@@ -12,7 +12,8 @@ const require = createRequire(import.meta.url);
 const { dataPath, dataReadPath } = require('../lib/data-paths.js');
 const { applyPolicyRules } = require('../lib/policy-rules.js');
 
-const enriched = JSON.parse(fs.readFileSync(dataReadPath('tax-enriched.json'), 'utf8'));
+const goc = fs.readFileSync(dataReadPath('tax-enriched.json'), 'utf8');
+const enriched = JSON.parse(goc);
 const count = {};
 const samples = {};
 for (const [hs, entry] of Object.entries(enriched)) {
@@ -27,6 +28,6 @@ for (const [hs, entry] of Object.entries(enriched)) {
 console.log('Số dòng sửa theo luật:', count);
 for (const [a, s] of Object.entries(samples)) console.log(`\n${a}:\n  ${s.join('\n  ')}`);
 if (process.argv.includes('--write')) {
-  fs.writeFileSync(dataPath('tax-enriched.json'), JSON.stringify(enriched)); // giữ định dạng 1 dòng như enrich-policies
+  fs.writeFileSync(dataPath('tax-enriched.json'), JSON.stringify(enriched, null, goc.startsWith('{\n') ? 2 : 0) + (goc.endsWith('\n') ? '\n' : '')); // giữ định dạng của tệp đang có để diff chỉ còn dòng đã sửa
   console.log('\nĐã ghi data/tax-enriched.json');
 }

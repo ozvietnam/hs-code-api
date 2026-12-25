@@ -24,7 +24,7 @@ Mỗi ca gồm 5 trường chính:
 ## 3. Quy tắc viết `trich[]` (máy kiểm tự động)
 1. Mọi trích dẫn PHẢI trỏ tới tệp và khoá có thật trong kho dữ liệu hiện hành:
    - `data/chu-giai-chuong.json` → `<2 số>.phan` hoặc `<2 số>.chuong` (chú ý Phần XVI đọc `84.phan` / `85.phan`, Phần XV đọc `76.phan`, không dùng bản Phần gán nhầm ở Chương 39–40).
-   - `data/chu-giai-heading.json` → `<4 số>.ten_nhom` hoặc `<4 số>.nhom` (KHÔNG trích các trường tóm tắt `bao_gom`, `khong_bao_gom`, `loai_tru`, `phan_biet`, `tinh_chat`).
+   - `data/chu-giai-heading.json` → `<4 số>.ten_nhom` hoặc `<4 số>.nhom` (kho cũ chờ xoá; KHÔNG trích trường `phan_biet`).
    - `data/wco-hs-international.csv` → `<6 số>` (tên phân nhóm chính thức WCO).
    - `data/tax.json` → `<8 số>.vn` (tên dòng biểu thuế VN hiện hành).
    - `data/wco-op/opinions.json` → `<id>.text` (ví dụ `392490/4.text`, `640299/1.text`).

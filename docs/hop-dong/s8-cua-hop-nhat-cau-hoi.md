@@ -46,6 +46,12 @@ Mọi hàm không sửa đầu vào và cho cùng kết quả khi chạy lại. 
 | `uuTien` | cửa gán: `1` là câu nên hỏi trước |
 | `trungVoi?` | cửa gán: các câu đã gộp vào câu này |
 
+### 3.1 Ô lối ra
+
+Câu chỉ được gửi khi khách có câu trả lời thật. Câu chọn ô mà còn mã sống nằm ngoài `ungVienPhanBiet` thì cửa thêm một ô cuối `{ value: '__KHAC__', labelVi: 'Không phải loại nào ở trên', giu }`, thêm ở một chỗ (`gopCau`) cho mọi nguồn. Câu đã có ô "Không" hoặc ô `KHAC`, và câu khoảng số, thì không thêm.
+
+`giu` của ô này là **toàn bộ** `ungVienPhanBiet`: chọn nó không loại mã nào. Nhãn các ô là chữ viết gọn, khách không thấy hàng mình trong đó chưa phải bằng chứng hàng nằm ngoài chữ luật: băng dính là 39.19 dù nhãn chỉ ghi "tấm, màng, dải"; nho khô là 08.06 ("tươi hoặc khô") dù trục bảo quản chỉ có ô tươi và ô đông lạnh. Cùng lẽ với nhánh Không của câu một chiều ở mục 4.1. Luật dừng S7 không đưa ô này vào bảng trả lời có điều kiện.
+
 ## 4. Đầu đọc
 
 Một đầu đọc là một hàm `({ ungVien, moTa }) => { cau[], biLoc[] }` đăng ký trong `DAU_DOC` của mô-đun. Luật của đầu đọc:
@@ -141,6 +147,7 @@ Cổng kiểm cho đầu ra thật của mọi ca mẫu qua hai bộ kiểm bấ
 | `LOAI_THIEU_CAN_CU` | mã bị loại không mang căn cứ và khoá dữ kiện |
 | `LOAI_SACH_UNG_VIEN` | loại hết ứng viên |
 | `KHONG_RO_MA_VAN_LOAI` | trả lời không rõ mà vẫn loại mã |
+| `LOI_RA_SAI` | câu chọn ô còn mã sống nằm ngoài mà thiếu ô lối ra, ô lối ra không đứng cuối hoặc không giữ đủ mã của câu, hoặc câu không cần mà lại có (mục 3.1) |
 
 ## 9. Tài sản bắt buộc tái sử dụng
 

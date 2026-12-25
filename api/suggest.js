@@ -5,12 +5,12 @@ const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { withEvalHoldout, wantsEvalHoldout } = require('../lib/holdout');
 const { setCors, handleOptions } = require('../lib/cors');
 const { suggestCore, FALLBACK_PROMPT } = require('../lib/suggest-core');
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { getCandidateEvidence } = require('../lib/suggest-candidates');
 const { callLLMJson } = require('../lib/llm-tier');
 const { buildEvidenceTrace } = require('../lib/suggest-evidence');
 const { applyGirRules } = require('../lib/gir-engine');
-const { applyPrecedentBoost, detectSet } = require('../lib/precedent-search');
+const { applyPrecedentBoost } = require('../lib/precedent-search');
 const { translateToVi, getBrandHint } = require('../lib/glossary');
 const { understandQuery } = require('../lib/query-understand');
 const { checkSubheading, checkPolarity } = require('../lib/subheading-check');
@@ -23,7 +23,7 @@ const { appendSuggestLog } = require('../lib/ml-log');
 const { getProducts, isLoaiKhac } = require('../lib/loai-khac-products');
 const { captureError } = require('../lib/error-monitor');
 // Nguồn chân lý duy nhất cho trích dẫn GIR — mọi nhãn phải có căn cứ + bằng chứng.
-const { determineGir, DISCLAIMER_VI } = require('../lib/gir');
+const { DISCLAIMER_VI } = require('../lib/gir');
 const { resolveHeading, toResolverShape } = require('../lib/decision-tables');
 const { parseCommodityQuery } = require('../lib/query-parse');
 // Cảnh báo thiên vị mã cụ thể — KHÔNG tự đổi đáp án, chỉ nêu để người khai quyết.
@@ -91,7 +91,7 @@ async function handleSuggest(req, res) {
 
   const facts = body?.facts && typeof body.facts === 'object' && !Array.isArray(body.facts) ? body.facts : {};
 
-  const out = await suggestCore({ description, topCandidates, topReranked, facts }, { started });
+  const out = await suggestCore({ description, topCandidates, topReranked, facts }, { started, choKhach: laKhach(req) });
   if (out.code === 200) {
     const { hasAuthorizationHeader } = require('../lib/auth');
     const { publicLlmEnabled } = require('../lib/public-llm');
@@ -221,20 +221,12 @@ async function handleBatch(req, res, body, started) {
         return withExamples(base, 3);
       }));
 
-      const batchGir = determineGir({
-        description: matchText,
-        candidates: precedentRanked.suggestions,
-        pickedHs: precedentRanked.suggestions?.[0]?.hsCode || null,
-        isSet: detectSet(matchText),
-        precedentDrove: Boolean(precedentRanked.precedentDrove),
-      });
-
       const result = {
         id: item.id,
         suggestions,
         evidence: evidence.map(({ hsCode, source, score }) => ({ hsCode, source, score })),
-        girRulesApplied: batchGir.determinations,
-        girDisclaimer: batchGir.disclaimer,
+        girRulesApplied: [], // đường lô không chạy bảng quyết định nên không có căn cứ để trích quy tắc
+        girDisclaimer: DISCLAIMER_VI,
         chapterGuidance: audit.chapterGuidance,
         llmModel: model,
         engine,

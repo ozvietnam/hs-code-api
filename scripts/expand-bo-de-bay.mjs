@@ -4,7 +4,7 @@
  *
  * Quy trình:
  * 1. Đọc TB-TCHQ từ data/precedents.json (chỉ từ 2022-12-30 trở đi)
- * 2. Bỏ những TB đã bị thay thế (tien-le-thay-the.json)
+ * 2. Bỏ những TB đã bị thay thế (lib/tien-le-thay-the.js)
  * 3. Ưu tiên cặp dễ nhầm từ data/conflicts.json
  * 4. Sinh 63+ câu mới với moTa, dapAn, maBay, viSao, mfn, canCu, loaiBay
  * 5. Kiểm tra mã HS có trong biểu thuế 2026.04.05
@@ -17,6 +17,9 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import zlib from 'zlib';
+import { createRequire } from 'module';
+
+const { thayTheCua } = createRequire(import.meta.url)('../lib/tien-le-thay-the.js');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const baseDir = path.resolve(__dirname, '..');
@@ -25,7 +28,6 @@ const baseDir = path.resolve(__dirname, '..');
 const de = JSON.parse(fs.readFileSync(path.join(baseDir, 'docs/bo-de-bay/bo-de.json'), 'utf8'));
 const precedents = JSON.parse(fs.readFileSync(path.join(baseDir, 'data/precedents.json'), 'utf8'));
 const conflicts = JSON.parse(fs.readFileSync(path.join(baseDir, 'data/conflicts.json'), 'utf8'));
-const tienLeThayThe = JSON.parse(fs.readFileSync(path.join(baseDir, 'data/tien-le-thay-the.json'), 'utf8'));
 
 // Đọc biểu thuế MFN
 const bieuChinhPath = path.join(baseDir, 'data/bieu-thue/2026.04.05/bieu-chinh.jsonl.gz');
@@ -39,14 +41,6 @@ for (const line of bieuChinhText.split('\n')) {
       taxMap[item.ma.replace(/\D/g, '')] = item.thue.mfn || 'N/A';
     }
   } catch {}
-}
-
-// Lấy các TB đã bị thay thế để loại bỏ
-const replacedNumbers = new Set();
-for (const item of tienLeThayThe.muc) {
-  if (item.cu && item.cu.soHieu) {
-    replacedNumbers.add(`${item.cu.soHieu}/${item.cu.ngay || ''}`);
-  }
 }
 
 // Lấy danh sách mã đã dùng trong bộ đề hiện tại
@@ -79,8 +73,7 @@ for (const [hsGroup, tbList] of Object.entries(precedents)) {
     const issueDate = parseDate(tb.issuedDate);
     if (issueDate < cutoffDate) continue; // Chỉ TB từ 2022-12-30 trở đi
 
-    const tbKey = `${tb.tbTchqNumber}/${tb.issuedDate}`;
-    if (replacedNumbers.has(tbKey) || replacedNumbers.has(tb.tbTchqNumber)) continue;
+    if (thayTheCua(tb)) continue;
 
     const hsMa = String(tb.outcome).replace(/\D/g, '');
     if (usedHsCodes.has(hsMa)) continue; // Tránh trùng mã đáp án

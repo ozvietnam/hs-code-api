@@ -49,7 +49,7 @@ const LY_DO_LOC = ['CAU_THAM_CHIEU', 'CAU_HAI_VE', 'NGUON_CHUA_DUYET', 'THIEU_CA
 const LY_DO_DAU_DOC = ['KHONG_RO_NHANH', 'CHUA_HO_TRO_DANG_CAU', 'TRUC_CHI_HOI', 'NGUONG_KHAC_QUY_UOC', 'DAU_DOC_LOI'];
 const VAI_TRO = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
 const HINH_THUC = ['CHON_1_CHAM', 'CHUP_TEM_NHAN', 'TAI_MSDS_CATALOG', 'NHAP_THONG_SO_SO'];
-const MA_VI_PHAM = ['GOI_Y_NHANH_TRONG_CAU', 'CAU_THAM_CHIEU_LOT', 'NGUON_CHUA_DUYET_LOT', 'KHONG_TACH_UNG_VIEN', 'THU_TU_SAI', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'TRUNG_KHOA', 'CAN_CU_KHONG_GHIM', 'GIU_TRAI_CHU_LUAT', 'NHANH_KHONG_KHOP_SO_TAY', 'HAI_CHIEU_THIEU_CAN_CU_KHONG', 'LY_DO_LOC_LA', 'MAT_UNG_VIEN', 'LOAI_NGOAI_PHAM_VI', 'LOAI_THIEU_CAN_CU', 'LOAI_SACH_UNG_VIEN', 'KHONG_RO_MA_VAN_LOAI'];
+const MA_VI_PHAM = ['GOI_Y_NHANH_TRONG_CAU', 'CAU_THAM_CHIEU_LOT', 'NGUON_CHUA_DUYET_LOT', 'KHONG_TACH_UNG_VIEN', 'THU_TU_SAI', 'THIEU_CAN_CU', 'THIEU_VAI_TRO', 'TRUNG_KHOA', 'CAN_CU_KHONG_GHIM', 'GIU_TRAI_CHU_LUAT', 'NHANH_KHONG_KHOP_SO_TAY', 'HAI_CHIEU_THIEU_CAN_CU_KHONG', 'LY_DO_LOC_LA', 'MAT_UNG_VIEN', 'LOAI_NGOAI_PHAM_VI', 'LOAI_THIEU_CAN_CU', 'LOAI_SACH_UNG_VIEN', 'KHONG_RO_MA_VAN_LOAI', 'LOI_RA_SAI'];
 const sao = (o) => JSON.parse(JSON.stringify(o));
 const nhomTrong = (v) => [...new Set(String(v || '').match(/\d{2}\.?\d{2}/g) || [])].map((x) => x.replace(/\D/g, '').slice(0, 4));
 const so = (x) => String(x == null ? '' : x).replace(/\D/g, '');
@@ -446,10 +446,18 @@ function kiemCauHoi(kq, ungVien) {
       }
       if (!khop) them('NHANH_KHONG_KHOP_SO_TAY');
     }
-    if (c.nguon === 'LOP_DI_BANG' && !kiemNhanhLopDiBang(c)) them('NHANH_KHONG_KHOP_NGUON');
-    if (c.nguon === 'RANH_GIOI_PN6' && !kiemNhanhRanhGioiPn6(c)) them('NHANH_KHONG_KHOP_NGUON');
-    if (c.nguon === 'SO_TAY_BAC_SAU' && !kiemNhanhSoTayBacSau(c)) them('NHANH_KHONG_KHOP_NGUON');
-    if (c.nguon === 'BANG_QUYET_DINH' && !kiemNhanhBangQuyetDinh(c)) them('NHANH_KHONG_KHOP_NGUON');
+    // Ô lối ra (khế ước mục 3.1): câu chọn ô mà còn mã sống nằm ngoài câu phải kết bằng đúng một ô giữ mọi mã của câu; câu khác thì không
+    // có ô này. Cổng tự tính, không gọi mô-đun.
+    const lc = c.luaChon || [];
+    const loiRa = lc.filter((o) => String(o.value) === '__KHAC__');
+    const coSan = lc.some((o) => /(?:^|:)KHAC$/.test(String(o.value)) || String(o.labelVi).trim().toLowerCase() === 'không') || lc.every((o) => giaiKhoangTuValue(o.value));
+    const can = !coSan && ungVien.map(so).some((u) => !(c.ungVienPhanBiet || []).some((m) => cungNhanh(u, String(m))));
+    if (loiRa.length !== (can ? 1 : 0) || (can && (lc.at(-1) !== loiRa[0] || !mangBang(loiRa[0].giu || [], c.ungVienPhanBiet)))) them('LOI_RA_SAI');
+    const cGoc = { ...c, luaChon: lc.filter((o) => !loiRa.includes(o)) }; // nhánh của nguồn: bỏ ô lối ra do cửa thêm
+    if (c.nguon === 'LOP_DI_BANG' && !kiemNhanhLopDiBang(cGoc)) them('NHANH_KHONG_KHOP_NGUON');
+    if (c.nguon === 'RANH_GIOI_PN6' && !kiemNhanhRanhGioiPn6(cGoc)) them('NHANH_KHONG_KHOP_NGUON');
+    if (c.nguon === 'SO_TAY_BAC_SAU' && !kiemNhanhSoTayBacSau(cGoc)) them('NHANH_KHONG_KHOP_NGUON');
+    if (c.nguon === 'BANG_QUYET_DINH' && !kiemNhanhBangQuyetDinh(cGoc)) them('NHANH_KHONG_KHOP_NGUON');
   });
   for (const b of (kq.biLoc || [])) if (!LY_DO_LOC.includes(b.lyDo)) them('LY_DO_LOC_LA');
   return loi;
@@ -608,6 +616,8 @@ const SUA = {
     const c = kq.cauCoTheHoi.find((x) => x.khoa === 'phanBietNhom:2504|2803:fb147931');
     c.canCuCau = c.canCuCau.slice(0, 1);
   },
+  'pc-24': (kq) => { const c = kq.cauCoTheHoi.find((x) => x.khoa === 'truc:CACH_CAN'); c.luaChon = c.luaChon.filter((o) => o.value !== '__KHAC__'); },
+  'pc-25': (kq) => { const c = kq.cauCoTheHoi.find((x) => x.khoa === 'truc:CACH_CAN'); c.luaChon.find((o) => o.value === '__KHAC__').giu = ['7208']; },
 };
 kiem('có ít nhất 13 ca phản chứng, ca nào cũng có hàm sửa trong cổng', phanChung.length >= 13 && phanChung.every((p) => typeof SUA[p.id] === 'function'));
 kiem('mỗi mã vi phạm của hai bộ kiểm bất biến có ít nhất một ca phản chứng', MA_VI_PHAM.every((ma) => phanChung.some((p) => p.viPham === ma)), MA_VI_PHAM.filter((ma) => !phanChung.some((p) => p.viPham === ma)).join(', '));

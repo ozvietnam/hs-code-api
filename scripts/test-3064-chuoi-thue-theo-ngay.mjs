@@ -91,6 +91,9 @@ async function withFakeNow(isoInstant, fn) {
   }
 }
 
+const CAU_GIAM = `NĐ 174/2025/NĐ-CP (giảm còn 8${KY_TU_PHAN_TRAM} cho đến 31/12/2026)`;
+const CAU_NHIEU_MUC = `Luật Thuế GTGT; riêng mức 8${KY_TU_PHAN_TRAM} theo NĐ 174/2025/NĐ-CP cho đến 31/12/2026`;
+
 function vatCuTruoc3064(row) {
   const raw = String(row?.vat ?? '').trim();
   return raw || null;
@@ -100,9 +103,7 @@ function canCuVatCuTruoc3064(rawVat) {
   if (!rawVat) return undefined;
   const s = String(rawVat);
   return {
-    vanBan: s.includes('8/10')
-      ? `NĐ 174/2025/NĐ-CP (giảm 8${KY_TU_PHAN_TRAM} cho đến 31/12/2026)`
-      : 'Luật Thuế GTGT',
+    vanBan: s === '8/10' ? CAU_GIAM : s.includes('8/10') ? CAU_NHIEU_MUC : 'Luật Thuế GTGT',
     muc: s,
   };
 }
@@ -112,16 +113,16 @@ const T_SAU = '2026-12-31T17:00:01.000Z';   // 00:00:01+07:00 ngày 01/01/2027
 const T_SANG = '2027-01-01T02:00:00.000Z';  // 09:00:00+07:00 ngày 01/01/2027
 
 const BO_10_MA_3058 = [
-  { hs: '39269099', mfn: '12', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
-  { hs: '85044090', mfn: '0', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
-  { hs: '96162000', mfn: '25', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
-  { hs: '94054290', mfn: '10', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: false },
-  { hs: '04041011', mfn: '0', vatTruoc: '5/8/10', vatSau: '5/10', coNd174Truoc: true, laXangDau: false },
-  { hs: '27101221', mfn: '10', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
-  { hs: '27101971', mfn: '7', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
-  { hs: '27090020', mfn: '3', vatTruoc: '10/8', vatSau: '10', coNd174Truoc: false, laXangDau: true },
-  { hs: '27101920', mfn: '5', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
-  { hs: '27111900', mfn: '5', vatTruoc: '8/10', vatSau: '10', coNd174Truoc: true, laXangDau: true },
+  { hs: '39269099', mfn: '12', vatTruoc: '8/10', vatSau: '10', laXangDau: false },
+  { hs: '85044090', mfn: '0', vatTruoc: '8/10', vatSau: '10', laXangDau: false },
+  { hs: '96162000', mfn: '25', vatTruoc: '8/10', vatSau: '10', laXangDau: false },
+  { hs: '94054290', mfn: '10', vatTruoc: '8/10', vatSau: '10', laXangDau: false },
+  { hs: '04041011', mfn: '0', vatTruoc: '5/8/10', vatSau: '5/10', laXangDau: false },
+  { hs: '27101221', mfn: '10', vatTruoc: '8/10', vatSau: '10', laXangDau: true },
+  { hs: '27101971', mfn: '7', vatTruoc: '8/10', vatSau: '10', laXangDau: true },
+  { hs: '27090020', mfn: '3', vatTruoc: '10/8', vatSau: '10', laXangDau: true },
+  { hs: '27101920', mfn: '5', vatTruoc: '8/10', vatSau: '10', laXangDau: true },
+  { hs: '27111900', mfn: '5', vatTruoc: '8/10', vatSau: '10', laXangDau: true },
 ];
 
 // ── 1. Kiểm tra trích dẫn qua lib/legal-basis.js ──────────────────────────────────────────────────
@@ -129,8 +130,9 @@ check(
   'legal-basis.js xuất VAN_BAN_THUE_GTGT và trichDanCanCuVat khớp đúng hai chế độ',
   VAN_BAN_THUE_GTGT?.luatGtgt?.soHieu === '48/2024/QH15'
     && VAN_BAN_THUE_GTGT?.nghiDinhGiamGtgt?.soHieu === '174/2025/NĐ-CP'
-    && trichDanCanCuVat({ dangApDungGiam: true, validUntil: '2026-12-31' }) === `NĐ 174/2025/NĐ-CP (giảm 8${KY_TU_PHAN_TRAM} cho đến 31/12/2026)`
-    && trichDanCanCuVat({ dangApDungGiam: true, validUntil: '2027-06-30' }) === `NĐ 174/2025/NĐ-CP (giảm 8${KY_TU_PHAN_TRAM} cho đến 30/06/2027)`
+    && trichDanCanCuVat({ dangApDungGiam: true, validUntil: '2026-12-31' }) === CAU_GIAM
+    && trichDanCanCuVat({ dangApDungGiam: true, nhieuMuc: true, validUntil: '2026-12-31' }) === CAU_NHIEU_MUC
+    && trichDanCanCuVat({ dangApDungGiam: true, validUntil: '2027-06-30' }) === `NĐ 174/2025/NĐ-CP (giảm còn 8${KY_TU_PHAN_TRAM} cho đến 30/06/2027)`
     && trichDanCanCuVat({ dangApDungGiam: false }) === 'Luật Thuế GTGT',
   {
     giam: trichDanCanCuVat({ dangApDungGiam: true, validUntil: '2026-12-31' }),
@@ -215,9 +217,7 @@ check(
       buildDeclarationOptions({ top: { hs: m.hs, confidence: 85, reason: 'diễn tập #3064' } }),
     );
 
-    const expectedVanBanTruoc = m.coNd174Truoc
-      ? `NĐ 174/2025/NĐ-CP (giảm 8${KY_TU_PHAN_TRAM} cho đến 31/12/2026)`
-      : 'Luật Thuế GTGT';
+    const expectedVanBanTruoc = canCuVatCuTruoc3064(m.vatTruoc).vanBan;
 
     // Shape camelCase giữ nguyên giữa trước và sau mốc (riêng cặp mfnTemporary / mfnTemporaryNote của nhóm xăng dầu đã có từ #3058)
     const khoaKhongTamThoi = (obj) => Object.keys(obj).filter((k) => k !== 'mfnTemporary' && k !== 'mfnTemporaryNote').join(',');
@@ -298,7 +298,7 @@ check(
   check(
     'Mẫu biên */5/8/10, */8/10 và Chương 98 mappedHs chuyển đúng trước/sau mốc 01/01/2027',
     lkStar5810Truoc.taxVat === '*/5/8/10'
-      && lkStar5810Truoc.canCu?.vat?.vanBan === `NĐ 174/2025/NĐ-CP (giảm 8${KY_TU_PHAN_TRAM} cho đến 31/12/2026)`
+      && lkStar5810Truoc.canCu?.vat?.vanBan === CAU_NHIEU_MUC
       && lkStar5810Sau.taxVat === '*/5/10'
       && lkStar5810Sau.canCu?.vat?.vanBan === 'Luật Thuế GTGT'
       && lkStar810Truoc.taxVat === '*/8/10'

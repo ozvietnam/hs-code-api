@@ -1,14 +1,17 @@
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
+
+const { vanBanNhom } = createRequire(import.meta.url)('../lib/chu-giai-goc.js');
 
 /**
  * Kiểm tra tính đúng đắn của dữ liệu cạnh nhấc nhóm
  * @param {any} duLieu Nội dung data/do-thi/canh-nhac-nhom.json
- * @param {any} chuGiai Nội dung data/chu-giai-heading.json
+ * @param {(h4: string) => string} chuGiai Trọn chú giải của một nhóm (mặc định kho luật gốc, lib/chu-giai-goc.js vanBanNhom)
  * @returns {Array<{i: number, ma: string, chiTiet: string}>}
  */
-export function kiemCanhNhacNhom(duLieu, chuGiai) {
+export function kiemCanhNhacNhom(duLieu, chuGiai = vanBanNhom) {
   const errors = [];
   const seenPairs = new Set();
 
@@ -61,22 +64,9 @@ export function kiemCanhNhacNhom(duLieu, chuGiai) {
       if (tu !== nGroup) {
         itemErrors.push({ ma: 'NGUON_SAI', chiTiet: `nhóm trong nguon (${nGroup}) khác tu (${tu})` });
       } else {
-        const groupData = chuGiai?.[nGroup];
-        const nhomText = groupData?.nhom;
-        if (typeof nhomText !== 'string') {
-          itemErrors.push({ ma: 'NGUON_SAI', chiTiet: `không tìm thấy nội dung chuỗi nhom cho nhóm ${nGroup}` });
-        } else {
-          const paras = nhomText
-            .split(/\n{2,}/)
-            .map(p => p.trim())
-            .filter(p => p.length > 0);
-
-          if (nIdx < 1 || nIdx > paras.length) {
-            itemErrors.push({ ma: 'NGUON_SAI', chiTiet: `đoạn ${nIdx} không tồn tại trong nhóm ${nGroup} (có ${paras.length} đoạn)` });
-          } else {
-            paragraph = paras[nIdx - 1];
-          }
-        }
+        // Số đoạn là số của gói lúc soạn (đếm theo kho cũ): kiểm trích trên trọn chú giải của đúng nhóm.
+        paragraph = (nIdx >= 1 && chuGiai(nGroup)) || null;
+        if (!paragraph) itemErrors.push({ ma: 'NGUON_SAI', chiTiet: `nhóm ${nGroup} không có chú giải, hoặc số đoạn ${nIdx} sai` });
       }
     }
 
@@ -121,12 +111,10 @@ const __filename = fileURLToPath(import.meta.url);
 if (process.argv[1] === __filename) {
   try {
     const dataPath = path.join(process.cwd(), 'data/do-thi/canh-nhac-nhom.json');
-    const chuGiaiPath = path.join(process.cwd(), 'data/chu-giai-heading.json');
 
     const duLieu = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-    const chuGiai = JSON.parse(fs.readFileSync(chuGiaiPath, 'utf8'));
 
-    const errors = kiemCanhNhacNhom(duLieu, chuGiai);
+    const errors = kiemCanhNhacNhom(duLieu);
 
     if (errors.length === 0) {
       console.log('✅ Đạt: Không có lỗi.');

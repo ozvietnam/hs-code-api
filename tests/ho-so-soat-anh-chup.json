@@ -17,27 +17,24 @@
       "evidence": [
        "MISSING_APPLICATION: Nhóm 9617 — thiếu Công dụng cụ thể trong mô tả ECUS",
        "MISSING_DIMENSIONS: Nhóm 9617 — thiếu Kích thước trong mô tả ECUS",
-       "đã đọc được: Vật liệu chính: \"thép\"",
-       "điểm bộ chấm 84/100 (GOOD); trừ: MISSING_APPLICATION −8, MISSING_DIMENSIONS −8"
+       "đã đọc được: Vật liệu chính: \"thép\""
       ],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
-      "loiKhuyen": true,
-      "diem": 84,
-      "mucDiem": "GOOD"
+      "loiKhuyen": true
      },
      {
       "nhom": "K2",
@@ -55,7 +52,7 @@
        {
         "backend": "hs-code-api",
         "duongDan": "/api/classify",
-        "phienBan": "lib/classify.js"
+        "phienBan": "Dữ liệu OZ"
        },
        {
         "backend": "hs-code-api",
@@ -74,7 +71,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        }
       ],
@@ -96,12 +93,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -114,7 +111,7 @@
       "evidence": [
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)"
       ],
       "nguon": [
@@ -129,17 +126,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -155,7 +152,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -164,17 +161,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -189,7 +186,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -233,27 +230,24 @@
       "evidence": [
        "MISSING_APPLICATION: Nhóm 9617 — thiếu Công dụng cụ thể trong mô tả ECUS",
        "MISSING_DIMENSIONS: Nhóm 9617 — thiếu Kích thước trong mô tả ECUS",
-       "đã đọc được: Vật liệu chính: \"thép\"",
-       "điểm bộ chấm 84/100 (GOOD); trừ: MISSING_APPLICATION −8, MISSING_DIMENSIONS −8"
+       "đã đọc được: Vật liệu chính: \"thép\""
       ],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
-      "loiKhuyen": true,
-      "diem": 84,
-      "mucDiem": "GOOD"
+      "loiKhuyen": true
      },
      {
       "nhom": "K2",
@@ -271,7 +265,7 @@
        {
         "backend": "hs-code-api",
         "duongDan": "/api/classify",
-        "phienBan": "lib/classify.js"
+        "phienBan": "Dữ liệu OZ"
        },
        {
         "backend": "hs-code-api",
@@ -290,7 +284,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        }
       ],
@@ -312,12 +306,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -330,7 +324,7 @@
       "evidence": [
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)"
       ],
       "nguon": [
@@ -345,17 +339,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -371,7 +365,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -380,17 +374,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -405,7 +399,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -449,27 +443,24 @@
       "evidence": [
        "MISSING_APPLICATION: Nhóm 9617 — thiếu Công dụng cụ thể trong mô tả ECUS",
        "MISSING_DIMENSIONS: Nhóm 9617 — thiếu Kích thước trong mô tả ECUS",
-       "đã đọc được: Vật liệu chính: \"thép\"",
-       "điểm bộ chấm 84/100 (GOOD); trừ: MISSING_APPLICATION −8, MISSING_DIMENSIONS −8"
+       "đã đọc được: Vật liệu chính: \"thép\""
       ],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
-      "loiKhuyen": true,
-      "diem": 84,
-      "mucDiem": "GOOD"
+      "loiKhuyen": true
      },
      {
       "nhom": "K2",
@@ -487,7 +478,7 @@
        {
         "backend": "hs-code-api",
         "duongDan": "/api/classify",
-        "phienBan": "lib/classify.js"
+        "phienBan": "Dữ liệu OZ"
        },
        {
         "backend": "hs-code-api",
@@ -506,7 +497,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        }
       ],
@@ -528,12 +519,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -546,7 +537,7 @@
       "evidence": [
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)"
       ],
       "nguon": [
@@ -561,17 +552,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -587,7 +578,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -596,17 +587,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -621,7 +612,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -671,16 +662,16 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
       "loiKhuyen": true,
@@ -703,7 +694,7 @@
        {
         "backend": "hs-code-api",
         "duongDan": "/api/classify",
-        "phienBan": "lib/classify.js"
+        "phienBan": "Dữ liệu OZ"
        },
        {
         "backend": "hs-code-api",
@@ -722,7 +713,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#85166090",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 85166090",
         "phienBan": "2026-01-01"
        }
       ],
@@ -744,12 +735,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#85166090",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 85166090",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -760,12 +751,12 @@
       "noiDung": "Không thấy nghĩa vụ bắt buộc theo mã; có lưu ý chính sách cần đọc (evidence).",
       "basis": "DETERMINISTIC",
       "evidence": [
-       "NOTICE: Có thể: phải kiểm tra chất lượng nhà nước (chỉ khi hàng là: Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối lượng không quá 18 kg, bao gồm: (a) Lò nướng tiếp x",
-       "NOTICE: Có thể: phải công bố hợp quy (chỉ khi hàng là: Thiết bị điện dùng để đun chất lỏng dùng trong gia dụng, có điện áp danh định không lớn hơn 250V: (a) Nồi áp suất có áp suất nấu danh định không quá 140 ",
+       "NOTICE: Có thể: phải kiểm tra chất lượng nhà nước (chỉ khi hàng là (trích, chưa hết): Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối…) (rủi ro cao) — 36/2026/TT-BKHCN; bảng ghi cho: Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối lượng không quá 18 kg, bao gồm: (a) Lò nướng tiếp xúc (b) Vỉ nướng tiếp xúc (c) Lò nướng đối lưu (d) Lò nướng bức xạ (đ) Bếp điện",
+       "NOTICE: Có thể: phải công bố hợp quy (chỉ khi hàng thuộc bảng kê 4 mục, đối chiếu tên hàng) (rủi ro trung bình) — 36/2026/TT-BKHCN; bảng ghi cho: Thiết bị điện dùng để đun chất lỏng dùng trong gia dụng, có điện áp danh định không lớn hơn 250V: (a) Nồi áp suất có áp suất nấu danh định không quá 140 kPa và dung tích danh định không vượt quá 10 lít (b) Nồi nấu chậm (c) Nồi nấu (luộc) trứng (d) Nồi hấp (đ) Ấm sắc thuốc (e) Chảo điện; Lò vi sóng hoặc lò vi sóng kết hợp nướng dùng trong gia dụng, điện áp danh định không lớn hơn 250 V: (b) Lò vi sóng kết hợp nướng; Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối lượng không quá 18 kg: (a) Lò liền bếp (b) Lò nướng raclette (c) Lò quay thịt; (đ) Thiết bị đun nấu có chức năng nướng bánh (+1 mô tả/dòng khác trong bảng)",
        "NOTICE: Căn cứ cũ, đã được thay từ 01/07/2026 bởi 36/2026/TT-BKHCN — cần đối chiếu văn bản thay thế: 36/2026/TT-BKHCN: Hàng hóa nhóm 2 (2711/QĐ-BKHCN 2022)",
-       "NOTICE: Có thể: cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT",
+       "NOTICE: Có thể: cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT; bảng ghi cho: Dụng cụ điện đun nước nóng tức thời hoặc đun nước nóng có dự trữ và đun nước nóng kiểu nhúng; dụng cụ điện làm nóng không gian và làm nóng đất; dụng cụ nhiệt điện làm tóc (ví dụ, máy sấy tóc, máy uốn tóc, dụng cụ kẹp uốn tóc) và máy sấy làm khô tay bàn là điện; dụng cụ nhiệt điện gia dụng khác; c...",
        "NOTICE: Có thể: cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I)",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I)",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)",
        "thủ tục: KTCL"
       ],
@@ -781,17 +772,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -807,7 +798,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -816,17 +807,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -840,7 +831,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ]
@@ -858,7 +849,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -906,7 +897,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        }
       ],
@@ -928,16 +919,16 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
       "loiKhuyen": true,
@@ -960,7 +951,7 @@
        {
         "backend": "hs-code-api",
         "duongDan": "/api/classify",
-        "phienBan": "lib/classify.js"
+        "phienBan": "Dữ liệu OZ"
        },
        {
         "backend": "hs-code-api",
@@ -979,7 +970,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#84818011",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 84818011",
         "phienBan": "2026-01-01"
        }
       ],
@@ -1001,12 +992,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#84818011",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 84818011",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -1031,17 +1022,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -1057,7 +1048,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -1066,17 +1057,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1090,7 +1081,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ]
@@ -1108,7 +1099,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -1175,27 +1166,24 @@
       "evidence": [
        "MISSING_APPLICATION: Nhóm 9617 — thiếu Công dụng cụ thể trong mô tả ECUS",
        "MISSING_DIMENSIONS: Nhóm 9617 — thiếu Kích thước trong mô tả ECUS",
-       "đã đọc được: Vật liệu chính: \"thép\"",
-       "điểm bộ chấm 84/100 (GOOD); trừ: MISSING_APPLICATION −8, MISSING_DIMENSIONS −8"
+       "đã đọc được: Vật liệu chính: \"thép\""
       ],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
-      "loiKhuyen": true,
-      "diem": 84,
-      "mucDiem": "GOOD"
+      "loiKhuyen": true
      },
      {
       "nhom": "K2",
@@ -1207,7 +1195,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
@@ -1223,7 +1211,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        }
       ],
@@ -1245,12 +1233,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -1263,7 +1251,7 @@
       "evidence": [
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)"
       ],
       "nguon": [
@@ -1278,17 +1266,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -1304,7 +1292,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -1313,17 +1301,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1338,7 +1326,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -1371,27 +1359,24 @@
       "evidence": [
        "MISSING_APPLICATION: Nhóm 9617 — thiếu Công dụng cụ thể trong mô tả ECUS",
        "MISSING_DIMENSIONS: Nhóm 9617 — thiếu Kích thước trong mô tả ECUS",
-       "đã đọc được: Vật liệu chính: \"thép\"",
-       "điểm bộ chấm 84/100 (GOOD); trừ: MISSING_APPLICATION −8, MISSING_DIMENSIONS −8"
+       "đã đọc được: Vật liệu chính: \"thép\""
       ],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
-      "loiKhuyen": true,
-      "diem": 84,
-      "mucDiem": "GOOD"
+      "loiKhuyen": true
      },
      {
       "nhom": "K2",
@@ -1403,7 +1388,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
@@ -1419,7 +1404,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        }
       ],
@@ -1441,12 +1426,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -1459,7 +1444,7 @@
       "evidence": [
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)"
       ],
       "nguon": [
@@ -1474,17 +1459,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -1500,7 +1485,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -1509,17 +1494,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1534,7 +1519,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -1567,27 +1552,24 @@
       "evidence": [
        "MISSING_APPLICATION: Nhóm 9617 — thiếu Công dụng cụ thể trong mô tả ECUS",
        "MISSING_DIMENSIONS: Nhóm 9617 — thiếu Kích thước trong mô tả ECUS",
-       "đã đọc được: Vật liệu chính: \"thép\"",
-       "điểm bộ chấm 84/100 (GOOD); trừ: MISSING_APPLICATION −8, MISSING_DIMENSIONS −8"
+       "đã đọc được: Vật liệu chính: \"thép\""
       ],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
-      "loiKhuyen": true,
-      "diem": 84,
-      "mucDiem": "GOOD"
+      "loiKhuyen": true
      },
      {
       "nhom": "K2",
@@ -1599,7 +1581,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
@@ -1615,7 +1597,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        }
       ],
@@ -1637,12 +1619,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#96170010",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 96170010",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -1655,7 +1637,7 @@
       "evidence": [
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: Cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I) — ghi chú: chỉ áp với hàng đã qua sử dụng; dòng khai mới 100%",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)"
       ],
       "nguon": [
@@ -1670,17 +1652,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -1696,7 +1678,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -1705,17 +1687,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1730,7 +1712,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -1769,16 +1751,16 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
       "loiKhuyen": true,
@@ -1795,7 +1777,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
@@ -1811,7 +1793,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#85166090",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 85166090",
         "phienBan": "2026-01-01"
        }
       ],
@@ -1833,12 +1815,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#85166090",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 85166090",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -1849,12 +1831,12 @@
       "noiDung": "Không thấy nghĩa vụ bắt buộc theo mã; có lưu ý chính sách cần đọc (evidence).",
       "basis": "DETERMINISTIC",
       "evidence": [
-       "NOTICE: Có thể: phải kiểm tra chất lượng nhà nước (chỉ khi hàng là: Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối lượng không quá 18 kg, bao gồm: (a) Lò nướng tiếp x",
-       "NOTICE: Có thể: phải công bố hợp quy (chỉ khi hàng là: Thiết bị điện dùng để đun chất lỏng dùng trong gia dụng, có điện áp danh định không lớn hơn 250V: (a) Nồi áp suất có áp suất nấu danh định không quá 140 ",
+       "NOTICE: Có thể: phải kiểm tra chất lượng nhà nước (chỉ khi hàng là (trích, chưa hết): Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối…) (rủi ro cao) — 36/2026/TT-BKHCN; bảng ghi cho: Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối lượng không quá 18 kg, bao gồm: (a) Lò nướng tiếp xúc (b) Vỉ nướng tiếp xúc (c) Lò nướng đối lưu (d) Lò nướng bức xạ (đ) Bếp điện",
+       "NOTICE: Có thể: phải công bố hợp quy (chỉ khi hàng thuộc bảng kê 4 mục, đối chiếu tên hàng) (rủi ro trung bình) — 36/2026/TT-BKHCN; bảng ghi cho: Thiết bị điện dùng để đun chất lỏng dùng trong gia dụng, có điện áp danh định không lớn hơn 250V: (a) Nồi áp suất có áp suất nấu danh định không quá 140 kPa và dung tích danh định không vượt quá 10 lít (b) Nồi nấu chậm (c) Nồi nấu (luộc) trứng (d) Nồi hấp (đ) Ấm sắc thuốc (e) Chảo điện; Lò vi sóng hoặc lò vi sóng kết hợp nướng dùng trong gia dụng, điện áp danh định không lớn hơn 250 V: (b) Lò vi sóng kết hợp nướng; Dụng cụ nhiệt điện gia dụng có điện áp danh định không quá 250 V, loại di động hoặc khối lượng không quá 18 kg: (a) Lò liền bếp (b) Lò nướng raclette (c) Lò quay thịt; (đ) Thiết bị đun nấu có chức năng nướng bánh (+1 mô tả/dòng khác trong bảng)",
        "NOTICE: Căn cứ cũ, đã được thay từ 01/07/2026 bởi 36/2026/TT-BKHCN — cần đối chiếu văn bản thay thế: 36/2026/TT-BKHCN: Hàng hóa nhóm 2 (2711/QĐ-BKHCN 2022)",
-       "NOTICE: Có thể: cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT",
+       "NOTICE: Có thể: cấm nhập khẩu hàng đã qua sử dụng — 08/2023/TT-BCT; bảng ghi cho: Dụng cụ điện đun nước nóng tức thời hoặc đun nước nóng có dự trữ và đun nước nóng kiểu nhúng; dụng cụ điện làm nóng không gian và làm nóng đất; dụng cụ nhiệt điện làm tóc (ví dụ, máy sấy tóc, máy uốn tóc, dụng cụ kẹp uốn tóc) và máy sấy làm khô tay bàn là điện; dụng cụ nhiệt điện gia dụng khác; c...",
        "NOTICE: Có thể: cấm nhập khẩu hàng đã qua sử dụng — 48/2026/TT-BCT",
-       "NOTICE: Hàng tiêu dùng QSD cấp NK (08/2023/TT-BCT - PL1.I)",
+       "NOTICE: Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I)",
        "NOTICE: HH tạm ngừng KD TNTX CK (08/2023/TT-BCT - PL2)",
        "thủ tục: KTCL"
       ],
@@ -1870,17 +1852,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -1896,7 +1878,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -1905,17 +1887,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -1929,7 +1911,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ]
@@ -1947,7 +1929,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],
@@ -1984,7 +1966,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        }
       ],
@@ -2006,16 +1988,16 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-validator.js#validateDeclaration",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "Chỉ tiêu 1.78 điểm (1) mẫu số 01 Phụ lục II Thông tư 38/2015/TT-BTC (sửa đổi bởi TT 39/2018/TT-BTC, TT 121/2025/TT-BTC); CV 5189/TCHQ-GSQL (2019); CV 755/TCHQ-GSQL (2020)"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/heading-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "data/chapter-declaration-fields.json"
+        "duongDan": "Danh mục trường phải khai theo nhóm hàng"
        }
       ],
       "loiKhuyen": true,
@@ -2032,7 +2014,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
@@ -2048,7 +2030,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#84818011",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 84818011",
         "phienBan": "2026-01-01"
        }
       ],
@@ -2070,12 +2052,12 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "data/tax.json#84818011",
+        "duongDan": "Biểu thuế xuất nhập khẩu, mục 84818011",
         "phienBan": "2026-01-01"
        },
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/acfta.js#acftaForOrigin"
+        "duongDan": "Biểu thuế ACFTA"
        }
       ]
      },
@@ -2100,17 +2082,17 @@
       "nhom": "K5",
       "trangThai": "CHUA_KIEM",
       "ma": "THEO_BAN_CHAT_HANG",
-      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322.",
+      "noiDung": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: chờ hs-code-api #243/#322."
+      "lyDoChuaKiem": "Nghĩa vụ theo bản chất hàng (nâng người, tiền chất, tiếp xúc thực phẩm…) chưa kiểm: đối chiếu tính chất thật của hàng với quy định của bộ quản lý."
      },
      {
       "nhom": "K6",
@@ -2126,7 +2108,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ]
@@ -2135,17 +2117,17 @@
       "nhom": "K6",
       "trangThai": "CHUA_KIEM",
       "ma": "SO_GIA_THAM_CHIEU",
-      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm.",
+      "noiDung": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm.",
       "basis": "DETERMINISTIC",
       "evidence": [],
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/declaration-check.js#kiemK6",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "declaration-check@2026-10-17"
        }
       ],
-      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu (Q5) nên luôn chưa kiểm."
+      "lyDoChuaKiem": "So với giá tham chiếu: hệ thống chưa có dữ liệu giá tham chiếu nên luôn chưa kiểm."
      },
      {
       "nhom": "K7",
@@ -2159,7 +2141,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ]
@@ -2177,7 +2159,7 @@
       "nguon": [
        {
         "backend": "hs-code-api",
-        "duongDan": "lib/legal-basis.js",
+        "duongDan": "Dữ liệu OZ",
         "phienBan": "85/2026/TT-BTC (Công báo số 409 ngày 18-07-2026)"
        }
       ],

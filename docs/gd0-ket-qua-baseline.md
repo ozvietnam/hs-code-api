@@ -57,7 +57,9 @@ Việc này không trái cổng #377 — nó đúng kiến trúc đích của #3
 - Holdout đã loại khỏi index (chống rò rỉ) — kiểm tra bằng `isHeldOut` từng bản ghi
 - Scripts: `scripts/gd0/j1-harness.mjs` → `j2-build-index.mjs` → `j3-retrieve.mjs` → `j4-bench-holdout.mjs`
 
-## GĐ1 (đã code, chờ bật) — tầng ứng viên nối vào động cơ
+## GĐ1 (đã gỡ) — tầng ứng viên nối vào động cơ
+
+> Đã gỡ ở #3349: tầng này, chỉ mục và ba script `j2`, `j3`, `j4` không còn trong kho. Phần dưới là ghi chép lịch sử, không làm theo.
 
 - `lib/embed-pool.js`: `poolNhom(moTa)` lazy-load index + model e5-small, trả top-5 nhóm 4/6; cờ `HS_EMBED_POOL=on` (mặc định TẮT); lỗi bất kỳ → null, engine chạy như cũ.
 - `lib/engine-loop.js`: pool top-3 được nạp CHÚ GIẢI (AI chọn được nhóm ngoài giả thuyết vòng 1), top-5 vào gói vòng 2 kèm nhãn TÍN HIỆU-không-bằng-chứng; `engine.phases.embedMs` + `dossier.embedPool` để đo trên prod. Cờ tắt = hành vi cũ nguyên vẹn (test chặn).

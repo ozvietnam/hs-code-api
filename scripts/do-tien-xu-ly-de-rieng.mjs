@@ -3,7 +3,7 @@
  * scripts/do-tien-xu-ly-de-rieng.mjs — Đo T-4 (#1596) trên bộ thử để riêng 300 ca S-7 (7 biến thể).
  *
  * Nguyên tắc S-7 bắt buộc:
- *   - Không bao giờ dùng index chưa loại ca kín (`data/gd0/index-e5-small.json`).
+ *   - Không bao giờ dùng index chưa loại ca kín.
  *   - Từ điển tiền xử lý dựng từ `dungTuDien({ loaiCaKin: true })`.
  *   - Tờ khai Oz lọc qua `locOz = (o) => !laCaKin(o, dsLoai)`.
  *   - Chỉ mục nghĩa dựng sạch S-7 (bỏ mọi dòng `laCaKin(r, dsLoai)`).

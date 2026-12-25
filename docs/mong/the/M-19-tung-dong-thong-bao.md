@@ -863,28 +863,29 @@ Từng bản ghi nằm ở trường `khoCu` của nút (phần tử đầu là 
 
 | Thông báo bị thay | Bị thay bởi | Có nút | Căn cứ |
 |---|---|---|---|
-| 125/TB-TCHQ, 2017 | 3424/TB-TCHQ (2018-06-18) | không có trong kho | data/tien-le-thay-the.json |
+| 125/TB-TCHQ, 2017 | 3424/TB-TCHQ (2018-06-18) | không có trong kho | toàn văn 3424/TB-TCHQ năm 2018 |
 | 1629/TB-TCHQ, 2020 | 1133/TB-TCHQ (2022-04-01) | có, đã ghi `hieuLuc.den` | toàn văn 1133/TB-TCHQ năm 2022 |
 | 1813/TB-TCHQ, 2018 | 1979/TB-TCHQ (2018-04-13) | không có trong kho | toàn văn 1979/TB-TCHQ năm 2018 |
-| 18172/TB-CHQ, 2025 | 19758/TB-CHQ (2025-08-15) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
+| 18172/TB-CHQ, 2025 | 19758/TB-CHQ (2025-08-15) | có, đã ghi `hieuLuc.den` | https://luatvietnam.vn/xuat-nhap-khau/thong-bao-19758-tb-chq-cua-cuc-hai-quan-ve-sua-doi-thay-the-thong-bao-ket-qua-xac-dinh-truoc-ma-so-408890-d6.html |
 | 1900/TB-TCHQ, 2020 | 657/TB-TCHQ (2022-02-28) | có, đã ghi `hieuLuc.den` | toàn văn 657/TB-TCHQ năm 2022 |
-| 293/TB-TCHQ, 2018 | 2719/TB-TCHQ (2018-05-17) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
+| 293/TB-TCHQ, 2018 | 2719/TB-TCHQ (2018-05-17) | có, đã ghi `hieuLuc.den` | toàn văn 2719/TB-TCHQ năm 2018 |
 | 3119/TB-TCHQ, 2018 | 5388/TB-TCHQ (2018-09-14) | có, đã ghi `hieuLuc.den` | toàn văn 5388/TB-TCHQ năm 2018 |
-| 3349/TB-TCHQ, 2024 | 3408/TB-TCHQ (2024-07-12) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 3675/TB-TCHQ, 2019 | 2094/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 3676/TB-TCHQ, 2019 | 2093/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 3677/TB-TCHQ, 2019 | 2092/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 3678/TB-TCHQ, 2019 | 2091/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 3682/TB-TCHQ, 2019 | 2090/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 3884/TB-TCHQ, 2018 | 1329/TB-TCHQ (2019-03-08) | không có trong kho | data/tien-le-thay-the.json |
+| 3349/TB-TCHQ, 2024 | 3408/TB-TCHQ (2024-07-12) | có, đã ghi `hieuLuc.den` | toàn văn 3408/TB-TCHQ năm 2024 |
+| 3675/TB-TCHQ, 2019 | 2094/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | toàn văn 2094/TB-TCHQ năm 2020 |
+| 3676/TB-TCHQ, 2019 | 2093/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | toàn văn 2093/TB-TCHQ năm 2020 |
+| 3677/TB-TCHQ, 2019 | 2092/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | toàn văn 2092/TB-TCHQ năm 2020 |
+| 3678/TB-TCHQ, 2019 | 2091/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | toàn văn 2091/TB-TCHQ năm 2020 |
+| 3682/TB-TCHQ, 2019 | 2090/TB-TCHQ (2020-03-31) | có, đã ghi `hieuLuc.den` | toàn văn 2090/TB-TCHQ năm 2020 |
+| 3884/TB-TCHQ, 2018 | 1329/TB-TCHQ (2019-03-08) | không có trong kho | toàn văn 1329/TB-TCHQ năm 2019 |
 | 3989/TB-TCHQ, 2020 | 4389/TB-TCHQ (2022-10-18) | không có trong kho | toàn văn 4389/TB-TCHQ năm 2022 |
+| 4967/TB-TCHQ, 2024 | 23956/TB-CHQ (2025-09-12) | có, đã ghi `hieuLuc.den` | https://www.customs.gov.vn/index.jsp?pageId=3&id=101318&cid=1294 |
 | 5523/TB-TCHQ, 2024 | 638/TB-TCHQ (2025-02-12) | có, đã ghi `hieuLuc.den` | toàn văn 638/TB-TCHQ năm 2025 |
-| 6025/TB-TCHQ, 2018 | 2499/TB-TCHQ (2020-04-20) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
+| 6025/TB-TCHQ, 2018 | 2499/TB-TCHQ (2020-04-20) | có, đã ghi `hieuLuc.den` | https://luatvietnam.vn/xuat-nhap-khau/thong-bao-2499-tb-tchq-2020-ket-qua-phan-loai-hang-hoa-xknk-la-giay-loc-wtf195g-292781-d6.html |
 | 606/TB-TCHQ, 2021 | 658/TB-TCHQ (2022-02-28) | không có trong kho | toàn văn 658/TB-TCHQ năm 2022 |
 | 6267/TB-TCHQ, 2015 | 206/TB-TCHQ (2018-01-12) | không có trong kho | toàn văn 206/TB-TCHQ năm 2018 |
-| 6448/TB-TCHQ, 2023 | 3245/TB-TCHQ (2024-07-05) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
-| 6449/TB-TCHQ, 2023 | 3246/TB-TCHQ (2024-07-05) | có, đã ghi `hieuLuc.den` | data/tien-le-thay-the.json |
+| 6448/TB-TCHQ, 2023 | 3245/TB-TCHQ (2024-07-05) | có, đã ghi `hieuLuc.den` | toàn văn 3245/TB-TCHQ năm 2024 |
+| 6449/TB-TCHQ, 2023 | 3246/TB-TCHQ (2024-07-05) | có, đã ghi `hieuLuc.den` | toàn văn 3246/TB-TCHQ năm 2024 |
 | 722/TB-TCHQ, 2017 | 3058/TB-TCHQ (2018-05-31) | không có trong kho | toàn văn 3058/TB-TCHQ năm 2018 |
 | 7902/TB-TCHQ, 2017 | 7274/TB-TCHQ (2018-12-11) | không có trong kho | toàn văn 7274/TB-TCHQ năm 2018 |
 | 814/TB-TCHQ, 2018 | 3310/TB-TCHQ (2018-06-12) | có, đã ghi `hieuLuc.den` | toàn văn 3310/TB-TCHQ năm 2018 |
-| 99/TB-TCHQ, 2021 | 4124/TB-TCHQ (2021-08-20) | không có trong kho | data/tien-le-thay-the.json |
+| 99/TB-TCHQ, 2021 | 4124/TB-TCHQ (2021-08-20) | không có trong kho | toàn văn 4124/TB-TCHQ năm 2021 |

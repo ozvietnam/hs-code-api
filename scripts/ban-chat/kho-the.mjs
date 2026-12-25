@@ -6,15 +6,16 @@ import { GOC } from "../lib-luat.mjs";
 
 const require = createRequire(import.meta.url);
 const { dungThe } = require("../../lib/ban-chat/the-ban-chat.js");
-const { napXacNhanKhongDung } = require("../../lib/ban-chat/bang-truc.js");
+const { napXacNhanKhongDung, napXacNhanCoDung } = require("../../lib/ban-chat/bang-truc.js");
 
 const RE_TEP_NHOM = /^\d{4}\.json$/;
 const THU_MUC = path.join(GOC, "data", "so-tay");
 const docJsonl = (tep) => fs.readFileSync(path.join(GOC, tep), "utf8").split("\n").filter((x) => x.trim()).map((l) => JSON.parse(l));
 
 let _ten = null; let _tb = null;
-// Lời người soát xác nhận "nhóm không dùng nét này" (data/ban-chat/ghi-de-tay.json, hiện rỗng).
+// Lời người soát ở data/ban-chat/ghi-de-tay.json: nhóm không dùng nét này, hoặc có dùng mà máy sót.
 export const xacNhanKhongDung = () => napXacNhanKhongDung();
+export const xacNhanCoDung = () => napXacNhanCoDung();
 function tenNhom() {
   if (_ten) return _ten;
   _ten = new Map();
@@ -42,5 +43,5 @@ export const cacNhom = () => fs.readdirSync(THU_MUC).filter((t) => RE_TEP_NHOM.t
 export function dungTheChoNhom(nhom) {
   const tep = path.join(THU_MUC, `${nhom}.json`);
   if (!fs.existsSync(tep)) return null;
-  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null, xacNhanKhongDung: xacNhanKhongDung()[nhom] || {} });
+  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null, xacNhanKhongDung: xacNhanKhongDung()[nhom] || {}, xacNhanCoDung: xacNhanCoDung()[nhom] || {} });
 }

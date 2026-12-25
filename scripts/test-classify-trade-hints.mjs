@@ -580,7 +580,6 @@ const R1_AR_SAI_8421 = {
     if (!next) throw new Error('hết stub LLM OZV-1320 HOI+unknowns');
     return { json: next };
   };
-  // gon=off: bỏ earlyExit để buộc đi GIR HOI (đúng lỗ prod lần 3 — đã leo GIR).
   const savedGon = process.env.HS_GON_DAU_RA;
   process.env.HS_GON_DAU_RA = 'off';
   let out;
@@ -600,11 +599,6 @@ const R1_AR_SAI_8421 = {
     'OZV-1320 HOI 848120 + unknowns: vẫn hỏi chất liệu, không tự chốt 84812011',
     out.status === 'NEED_FACTS' && top3[0] === '848120' && /Chất liệu/.test(JSON.stringify(out.nextAction?.questions || [])),
     { status: out.status, top3, next: out.nextAction, gates: gates.slice(-3) },
-  );
-  check(
-    'OZV-1320 HOI+unknowns: không earlyExitHoi (đã leo GIR)',
-    !gates.some((g) => g.earlyExitHoi === true),
-    gates.slice(-3),
   );
 }
 

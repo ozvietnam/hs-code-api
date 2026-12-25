@@ -198,6 +198,27 @@ delete process.env.HS_SERVICE_TOKENS;
   check('bước 0 · riêng tư: vẫn tra web, mọi câu tìm chỉ gồm hãng + model + tên hàng đã lọc', tim.goi.length >= 1 && tim.goi.every((g) => g.rieng === true && /^(Fuxin FP6308U( specifications| datasheet)?|Bơm dầu FP6308U)$/.test(g.cau)), JSON.stringify(tim.goi.map((g) => g.cau)));
   check('bước 0 · riêng tư: giá / số lượng / số chứng từ / tên khách / điện thoại / email / chữ mô tả KHÔNG vào câu tìm', tim.goi.every((g) => BI_MAT.every((b) => !g.cau.includes(b))), JSON.stringify(tim.goi.map((g) => g.cau)));
   check('bước 0 · locTenHang: giữ thông số hàng, bỏ dữ liệu mua bán', locTenHang('Biến tần 7.5kW 380V') === 'Biến tần 7.5kW 380V' && locTenHang('Giá đỡ màn hình 27 inch') === 'Giá đỡ màn hình 27 inch' && locTenHang('Máy giặt 9kg 220V $350 qty 20 pcs PO#A-17') === 'Máy giặt 9kg 220V', JSON.stringify([locTenHang('Máy giặt 9kg 220V $350 qty 20 pcs PO#A-17')]));
+  // Từ khoá chứng từ nằm trong một chữ dài hơn ("Polystyrene", "inverter") không phải số chứng từ: tên hàng phải còn nguyên (trước đây "Polystyrene lumps" còn "lumps").
+  const TEN_GIU = ['Polystyrene lumps', 'Máy hàn inverter 200A', 'Áo polo nam', 'POE8842 resin', 'Investment casting', 'Contractor bag', 'Màng PP/OPP 20 micron', 'Pin LiFePO4 3.2V', 'Tụ gốm NPO 100pF', '聚丙烯 Polypropylene 板'];
+  const matChu = TEN_GIU.map((t) => [t, locTenHang(t)]).filter(([t, x]) => t !== x);
+  const KEO_THEO = [['Màng BOPO 0912345678', 'Màng BOPO'], ['Điện thoại OPPO 3500000đ', 'Điện thoại OPPO'], ['Pin lipo 0987654321', 'Pin lipo']].filter(([c, m]) => locTenHang(c) !== m);
+  check('bước 0 · locTenHang: tên hàng kết thúc bằng "po" không kéo theo số điện thoại hay giá đứng sau', KEO_THEO.length === 0, JSON.stringify(KEO_THEO.map(([c]) => locTenHang(c))));
+  check('bước 0 · locTenHang: chữ thường có po, inv, contract bên trong còn nguyên', matChu.length === 0, JSON.stringify(matChu));
+
+  // Câu người soát độc lập dựng (tên, số tự đặt), kèm kết quả của khuôn trước khi sửa: chữ nào khuôn trước đã chặn thì nay vẫn chặn, trừ chữ có từ khoá dính liền (5 cặp cuối).
+  const CAP = [['Giấy in hoá đơn MINHPHATGIA', 'Giấy in'], ['Túi giấy in đơn hàng HOANGGIA', 'Túi giấy in'], ['Steel pipes in PO MINHPHAT', 'Steel pipes in'],
+    ['Thép tấm ký kết hợp đồng 45/2026-HN', 'Thép tấm ký kết'], ['Áo thun PO 4512 M màu đỏ', 'Áo thun M màu đỏ'], ['Đơn hàng 500 kg thép cuộn', 'kg thép cuộn'],
+    ['Hạt nhựa PO: 2500 kg', 'Hạt nhựa kg'], ['Bơm PO: minh', 'Bơm'], ['Bơm PO hoa mai', 'Bơm mai'], ['Bơm PO 4-MINHPHAT', 'Bơm'], ['Ống inox 订单PO2451', 'Ống inox 订单'],
+    ['水泵 合同INV2451', '水泵 合同'], ['水泵 发票invoiceAB123', '水泵 发票'], ['水泵 数量SL200', '水泵 数量'], ['Bơm theohợp đồng số 1234', 'Bơm theo'], ['Bơm 2PO4512', 'Bơm 2'],
+    ['Máy khoan thanh hoa đặt trước', 'Máy khoan th trước'], ['Sofa phòng khách cô mai đặt màu xám', 'Sofa phòng màu xám'],
+    ['Ghế xe khách phương trang đặt làm riêng', 'Ghế xe làm riêng'], ['VẢI THANH HOA ĐẶT TRƯỚC', 'VẢI TH TRƯỚC'], ['Phụ gia 150k', 'Phụ'], ['bulongsl 200 cái', 'bulong'],
+    ['SL Polo 200 cái', ''], ['Máy bơm nước cty inverter Giả Định đặt 20 cái', 'Máy bơm nước 20 cái'], ['Bơm invoice-GD77', 'Bơm'], ['Bơm INVOICE/2026-15', 'Bơm'],
+    ['Giấy in poster 12000đ/áp phích', 'Giấy in poster /áp phích'], ['Áo polo giá polo 85000', 'Áo polo'], ['Áo polo khách Polytex Thử mua', 'Áo polo'],
+    ['Polo PO 4512', 'Polo'], ['Polo-PO 4512', 'Polo-PO 4512']];
+  const lechCap = CAP.filter(([cau, mong]) => locTenHang(cau) !== mong).map(([cau, mong]) => [cau, mong, locTenHang(cau)]);
+  check(`bước 0 · locTenHang: ${CAP.length} câu có số chứng từ, giá, tên người mua ra đúng như đã ghi`, lechCap.length === 0, JSON.stringify(lechCap));
+  const cham = ['po ', 'polo ', 'PO 12 ', 'hợp đồng số ', 'khách a ', 'anh thép ', 'giá 3 '].map((c) => { const v = c.repeat(40000); const t = Date.now(); locTenHang(v); return Date.now() - t; });
+  check('bước 0 · locTenHang: 40.000 từ lặp mỗi khuôn dưới 2 giây', Math.max(...cham) < 2000, JSON.stringify(cham));
   check('bước 0 · dungCauTim chỉ đọc 3 trường: thêm trường lạ (moTa, gia, khach) không đổi câu tìm', JSON.stringify(dungCauTim({ ...SP, moTa: 'bí mật', gia: '9 tỷ', khach: 'ông B', facts: ['x'] })) === JSON.stringify(dungCauTim(SP)));
   check('bước 0 · dungCauTim: có model ⇒ ≤3 câu khác nhau; chỉ tên ngắn ⇒ không tra', dungCauTim(SP).length === 3 && new Set(dungCauTim(SP)).size === 3 && dungCauTim({ tenHang: 'bơm' }).length === 0 && dungCauTim({ tenHang: 'máy nén khí không dầu' }).length === 1, JSON.stringify(dungCauTim(SP)));
 

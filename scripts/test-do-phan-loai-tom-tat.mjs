@@ -93,7 +93,7 @@ try {
         res.end(JSON.stringify({
           status: 'HOI_THEM',
           results: [{ hsCode: '84819090' }], // đúng nhóm 8481, sai PN6/dòng
-          engine: { provider: 'minimax', gates: [{ round: 1, earlyExitHoi: true }] },
+          engine: { provider: 'minimax', gates: [{ round: 1, earlyExitConflict: true }] },
           nextAction: { canCuCauHoi: 'so-tay-nhom', questions: [{ questionVi: FULL_QUESTION_TEXT }] },
         }));
         return;

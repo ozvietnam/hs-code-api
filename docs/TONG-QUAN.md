@@ -27,7 +27,7 @@ Các năng lực chính API làm được:
 | **Biểu thuế HS** | 11.871 mã | Tra thuế NK/ACFTA/VAT, tên hàng |
 | **Chính sách đã bóc tách (AI)** | 7.929 mã (`tax-enriched.json`) | Cảnh báo giấy phép / kiểm tra / hạn ngạch khi NK |
 | **Văn bản pháp luật** | 109 văn bản đánh index, **107 đã verify tiêu đề thật** | Trả tên + link văn bản gốc thay vì chỉ mã |
-| **Chú giải chương/nhóm** | 97 chương (`chu-giai-chuong.json`) · 1.269 nhóm 4 số (100% — `chu-giai-heading.json`); `notes.json` 92 chương | Hỗ trợ phân loại đúng (quy tắc GIR) |
+| **Chú giải chương/nhóm** | 97 chương (`chu-giai-chuong.json`) · 1.228 nhóm 4 số (đủ mọi nhóm trừ Chương 98 — `luat-goc/nhom.jsonl`); `notes.json` 92 chương | Hỗ trợ phân loại đúng (quy tắc GIR) |
 | **Sổ tay chú giải** | 1.243 nhóm (`data/so-tay/`) | Câu hỏi đặc điểm chốt 8 số, cổng loại trừ, ngưỡng và căn cứ dòng biểu |
 | **Sổ ranh giới phân nhóm 6 số** | 2.140 phân nhóm (`data/ho-so/ranh-gioi/`) | Tiêu chí phân biệt ở cấp phân nhóm 6 số |
 | **Ý kiến phân loại WCO** | 1.038 ý kiến (`data/wco-op/opinions.json`) | Ý kiến phân loại Compendium 2022 kèm bản dịch tham khảo |

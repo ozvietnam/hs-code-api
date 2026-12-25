@@ -6,7 +6,7 @@
     "chuong": "29",
     "ten": "Tiền vitamin và vitamin các loại, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp (kể cả các chất cô đặc tự nhiên), các dẫn xuất của chúng sử dụng chủ yếu như vitamin, và hỗn hợp của các chất trên, có hoặc không có bất kỳ loại dung môi nào",
     "nguoiDoc": "gemini-4-argon-high",
-    "vanTayGoi": "3b1063a0d70d2b0b91605fc30c965949c047d042fbd9310118664e74873a85bf",
+    "vanTayGoi": "bb951f890fa8856d94917bbb4006daa9ca7b6158989b55ff079f8b279fbbed0c",
     "canCu": [
       {
         "idCau": "bieu:2936#1",
@@ -287,6 +287,33 @@
             "idCau": "bieu:3201#1",
             "trich": "Chất chiết xuất để thuộc da có nguồn gốc từ thực vật; ta nanh và các muối, ete, este và các dẫn xuất khác của chúng",
             "vanTay": "3e4304add9582102db50217b59ebc91a3d22fd469c5dec3ad97a87f718272144"
+          }
+        ]
+      },
+      {
+        "nhom": "2939",
+        "tenNhom": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+        "phanRanh": "29.36 nhận tiền vitamin, vitamin và dẫn xuất dùng chủ yếu như vitamin, trong đó axit nicotinic và nicotinamide được nêu tên; alkaloit như nicotine và muối của nó thuộc 29.39. Chất đáp ứng cả hai nhóm thì theo nhóm sau cùng (Chú giải 3 Chương 29).",
+        "canCu": [
+          {
+            "idCau": "nhom:2936:ct:3#1",
+            "trich": "(a) Tiền vitamin và vitamin, kể cả dạng tự nhiên hay tái tạo bằng cách tổng hợp, và các dẫn chất của chúng được sử dụng chủ yếu như vitamin.",
+            "vanTay": "31ede6675cb14f3125294a10a2c311a9c0e9909d25367c2c3b58ea2b6a25aa1e"
+          },
+          {
+            "idCau": "nhom:2936:ct:120#1",
+            "trich": "(O) VITAMIN PP (CŨNG ĐƯỢC BIẾT NHƯ LÀ AXIT NICOTINIC VÀ NICOTINAMIDE, HOẶC VITAMIN B3) VÀ DẪN XUẤT CỦA CHÚNG ĐƯỢC SỬ DỤNG CHỦ YẾU NHƯ VITAMIN",
+            "vanTay": "02e5be810d94881430155ec42c3e879832a7a35d2f93914f5c45b75ab9e3c830"
+          },
+          {
+            "idCau": "nhom:2939:ct:43#1",
+            "trich": "(G) NICOTINE VÀ CÁC MUỐI CỦA NÓ",
+            "vanTay": "7119d62911a7b4bb8af1204c8e004a914f5ee6c88bc490e08d3705f300070421"
+          },
+          {
+            "idCau": "chuong:29:cg:3#1",
+            "trich": "3. Các mặt hàng có thể xếp vào hai hoặc nhiều nhóm thuộc Chương này phải xếp vào nhóm có số thứ tự sau cùng.",
+            "vanTay": "c4b7a5c8d54cd974c6a25a38f38d569a3e5ed3fd92f54f9aa8ce0c15a05c5439"
           }
         ]
       }
@@ -737,7 +764,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "3b1063a0d70d2b0b91605fc30c965949c047d042fbd9310118664e74873a85bf",
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: canhTranh 29.39; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

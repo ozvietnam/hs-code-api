@@ -66,7 +66,7 @@ function dungFixtureTam(tmpRoot) {
       }
     }
   }
-  for (const tepLuat of ['bieu.jsonl', 'nhom.jsonl']) {
+  for (const tepLuat of ['bieu.jsonl', 'nhom.jsonl', 'phan.jsonl', 'chuong.jsonl']) { // vết đã soát trích cả câu loại trừ của Phần, Chương
     const src = path.join(GOC, 'data/luat-goc', tepLuat);
     const keep = [];
     for (const l of fs.readFileSync(src, 'utf8').split(/\r?\n/)) {

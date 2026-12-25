@@ -198,8 +198,8 @@ check('#2695: productFactsVi.tenHangVi (chữ của vòng 1) giữ nguyên', qu?
       hsList,
     );
     check(
-      '#3067 mục 3: giữ nguyên shape {hs, ozCount} và không đổi số lượt LLM (1 lượt earlyExitHoi như đối chứng)',
-      pc.every((x) => Object.keys(x).join(',') === 'hs,ozCount') && calls.length === 1,
+      '#3067 mục 3: giữ nguyên shape {hs, ozCount} và đủ 2 lượt LLM',
+      pc.every((x) => Object.keys(x).join(',') === 'hs,ozCount') && calls.length === 2,
       { keys: pc.map((x) => Object.keys(x)), calls: calls.length },
     );
     // Kiểm tra thêm đường đủ 2 vòng LLM (unknowns rỗng): vẫn 2 lượt LLM và locPrecedentCodes lọc sạch nhiễu

@@ -12,7 +12,7 @@ const assert = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
 assert('5 nhãn mục + nhãn gộp DA_KIEM có mô tả', ['NGUYEN_VAN', 'MAY_SUY', 'AI_DA_KIEM', 'NGUOI_DUYET', 'AI_CHUA_KIEM', 'DA_KIEM'].every((k) => typeof N.NHAN[k] === 'string'));
 assert('explanatory-notes + hs-context + tax-enriched → AI_CHUA_KIEM', ['explanatory-notes.json', 'hs-context.json', 'tax-enriched.json'].every((f) => N.nhanCuaTep(f) === 'AI_CHUA_KIEM'));
 assert('nguyên văn: tax, chú giải, SEN, TB-TCHQ, WCO; đã kiểm: so-tay/*, conflicts, decision-tables; tệp lạ → null (không đoán)',
-  ['tax.json', 'chu-giai-heading.json', 'sen-2022.json', 'precedents.json', 'wco-op/opinions.json'].every((f) => N.nhanCuaTep(f) === 'NGUYEN_VAN')
+  ['tax.json', 'luat-goc/nhom.jsonl', 'sen-2022.json', 'precedents.json', 'wco-op/opinions.json'].every((f) => N.nhanCuaTep(f) === 'NGUYEN_VAN')
   && N.nhanCuaTep('data/so-tay/8504.json') === 'DA_KIEM' && N.nhanCuaTep('conflicts.json') === 'DA_KIEM' && N.nhanCuaTep('decision-tables/8504.json') === 'DA_KIEM' && N.nhanCuaTep('gi-do.json') === null);
 assert('duocTrich: chỉ AI_CHUA_KIEM bị cấm; thiếu nhãn (mục cũ đã qua máy kiểm) được', N.duocTrich('AI_CHUA_KIEM') === false && N.duocTrich(undefined) === true && N.duocTrich('AI_DA_KIEM') === true && N.duocTrich('MAY_SUY') === true);
 
@@ -23,7 +23,7 @@ const chain = require('../lib/gir-notes.js').buildNoteChain('85044090');
 const nat = chain.find((n) => n.level === 'NATIONAL');
 assert('/api/notes chuỗi chú giải (M-21): toàn bộ 5 tầng từ kho luật gốc, không còn AI_CHUA_KIEM hay boTro ở bất kỳ tầng nào', Boolean(nat && /bieu\.jsonl/.test(nat.sourceDocument || '')) && chain.every((n) => !n.nguonLoai && !n.boTro && !/explanatory-notes/i.test(n.sourceDocument || '')), chain.map((n) => ({ level: n.level, nguonLoai: n.nguonLoai, src: n.sourceDocument })));
 const lb = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: '85044090' }).cacBuoc[1].taiLieu[0];
-assert('canCuPhapLy 6.1.a dựa nguyên văn chú giải nhóm (chu-giai-heading#nhom), nêu nhóm + toàn văn', lb.id === '6.1.a' && lb.trangThai === 'CO_NOI_DUNG' && lb.nhom === '8504' && lb.toanVan === true, lb);
+assert('canCuPhapLy 6.1.a dựa nguyên văn chú giải nhóm (data/luat-goc/nhom.jsonl), nêu nhóm + toàn văn', lb.id === '6.1.a' && lb.trangThai === 'CO_NOI_DUNG' && lb.nhom === '8504' && lb.toanVan === true, lb);
 const lb9 = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: '98010000' }).cacBuoc[1].taiLieu[0];
 assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU_LIEU_CHO_MA_NAY dù explanatory-notes có thể có chữ', lb9.trangThai === 'KHONG_CO_DU_LIEU_CHO_MA_NAY', lb9);
 // #560 + #3233 (I6): excludesVi đã bỏ khỏi phản hồi API; scopeVi của breadcrumb lấy từ hs-context (AI_CHUA_KIEM) → /api/tax và /api/search phải kèm nhãn.

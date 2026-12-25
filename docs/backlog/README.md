@@ -53,7 +53,6 @@ Bảng này gom mọi việc định kỳ từ các file con, để dựng lịc
 | Hằng quý | Rà bảng phạm vi giấy phép trong `NOTICE.md` còn khớp cấu trúc thư mục | [01](01-license.md) |
 | Theo sự kiện | Thêm nguồn dữ liệu mới → bổ sung bảng "Nguồn dữ liệu gốc" trong `NOTICE.md` | [01](01-license.md) |
 | Theo sự kiện | Có contributor đầu tiên → `CONTRIBUTORS.md` + sửa dòng bản quyền | [01](01-license.md) |
-| Hằng tháng | Đọc `ml-log.jsonl` — phân bố `basis`; `LLM_ASSERTED` áp đảo = suy luận có căn cứ đang teo | [02](02-gir.md) |
 | Hằng quý | Rà `conflict-tables.json`: mọi `gir` normalize được, mọi rule có `source` | [02](02-gir.md) |
 | Khi TCHQ ra TB phân loại mới | Bổ sung `precedents.json`, cân nhắc dựng bảng quyết định | [02](02-gir.md) |
 | Mỗi lần đổi prompt LLM | Chạy lại đối chiếu tỷ lệ LLM khai đúng quy tắc (G-4) | [02](02-gir.md) |

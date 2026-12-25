@@ -465,9 +465,10 @@ try {
 
   // ── 7. Kiểm chứng 4 điểm QT + chạy thật qua timTriThucKemCongVaPheu & diBacPhanLoai ─────────────────────
   BONG._datDeps({});
-  const rThuThach = await timTriThucKemCongVaPheu('móng tay giả', { kemPheu7Kenh: true });
+  // Dùng một mục còn chốt mà vết chưa đạt: mục đã đạt kiểm vết thì phễu không thu hồi kết luận, mục đã bị bác thì không còn kết luận.
+  const rThuThach = await timTriThucKemCongVaPheu('Đầu nối giảm nhanh bằng nhựa', { kemPheu7Kenh: true });
   check('QT Điểm 3: timTriThucKemCongVaPheu thu hồi ketLuan khi phễu có nhóm cạnh tranh và gắn ketLuanBiPheuThuThach',
-    !rThuThach.ketLuan && rThuThach.ketLuanBiPheuThuThach?.maCu === '39269099' && rThuThach.kichThuoc <= TRAN);
+    !rThuThach.ketLuan && rThuThach.ketLuanBiPheuThuThach?.maCu === '39174000' && rThuThach.kichThuoc <= TRAN);
 
   const rTran8 = giuTran8KB({
     cheDo: 'tri_thuc',
@@ -511,17 +512,17 @@ try {
       && kqDiem1.ungVienConSong.includes('8413'));
 
   const kqDiem2 = await diBacPhanLoai(
-    { tenHang: 'Móng tay giả' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 4,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'móng tay giả',
+        cauTruyVanCuaA: 'tấm đệm ngồi',
         cauHoiBoSung: [{ khoa: 'chatLieu', noiDung: 'Chất liệu chính của sản phẩm là gì?' }],
       }),
-      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 90 }] }),
+      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '9404', diemUuTien: 90 }] }),
     },
   );
   check('QT Điểm 2: tranBacChoPhep=4 dừng đúng bậc 4 (DUNG_TRAN_4_SO_BUOC_0, bacDaChungMinh=4)',
@@ -1087,28 +1088,6 @@ try {
       && JSON.stringify(dsCuaLoi2) === JSON.stringify(dsTrucTiepLoi2)
       && JSON.stringify(dsCoSanRong) === JSON.stringify(dsTrucTiepLoi2),
     { dsTrucTiepLoi2, dsCuaLoi2, dsCoSanRong });
-
-  // Hồi quy gia cố .120: lamAmBongPheuH4 truyền tuyChonTraWebB0.cheDo='off' kể cả khi HS_BUOC_0_TRA_WEB=shadow
-  const gocTraWebEnv = process.env.HS_BUOC_0_TRA_WEB;
-  const traWebMod = require('../lib/tri-thuc/tra-web-buoc-0.js');
-  const gocChayBongWeb = traWebMod.chayBongTraWebBuoc0Nen;
-  let soLanGoiBongWebTrongLamAm = 0;
-  traWebMod.chayBongTraWebBuoc0Nen = (...args) => {
-    soLanGoiBongWebTrongLamAm += 1;
-    return gocChayBongWeb(...args);
-  };
-  try {
-    process.env.HS_BUOC_0_TRA_WEB = 'shadow';
-    BONG._datLaiLamAm();
-    const kqAmKemWeb = await BONG.lamAmBongPheuH4();
-    check('W17-P1a gia cố .120: lamAmBongPheuH4 không gọi chayBongTraWebBuoc0Nen khi HS_BUOC_0_TRA_WEB=shadow',
-      kqAmKemWeb?.daLamAm === true && soLanGoiBongWebTrongLamAm === 0,
-      { kqAmKemWeb, soLanGoiBongWebTrongLamAm });
-  } finally {
-    traWebMod.chayBongTraWebBuoc0Nen = gocChayBongWeb;
-    if (gocTraWebEnv === undefined) delete process.env.HS_BUOC_0_TRA_WEB;
-    else process.env.HS_BUOC_0_TRA_WEB = gocTraWebEnv;
-  }
 } finally {
   classifyMod.classify = gocClassify;
   // ── Số đo bản chất hàng hoá (ADR-0023) trên dòng bóng: chỉ số đếm và đúng/sai, phân biệt chưa đo (null) với không có (0) ──

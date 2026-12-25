@@ -63,6 +63,7 @@ let geminiCalls = 0;
 for (const k of Object.keys(gemini)) {
   if (typeof gemini[k] === 'function' && k !== 'parseGeminiJson') gemini[k] = async () => { geminiCalls += 1; throw new Error('test: gemini bị gọi'); };
 }
+const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const cls = require('../lib/classify.js');
 const classifyOrig = cls.classify;
 const classifyCalls = [];
@@ -154,8 +155,8 @@ check('không kiemMa: classify KHÔNG được gọi', classifyCalls.length === 
 check('không kiemMa: dòng không có girRulesApplied (K2 chưa chạy)', Boolean(k1?.dong?.length) && k1.dong.every((d) => !('girRulesApplied' in d)));
 check('khoá dịch vụ: có usage (mảng rỗng vì không gọi LLM)', Array.isArray(k1?.usage) && k1.usage.length === 0, k1?.usage);
 check('canhBao nêu rõ phần không kiểm được', (k1?.canhBao || []).some((s) => /Không kiểm được/.test(s)));
-check('K6: so với giá tham chiếu luôn CHUA_KIEM (Q5)', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
-check('K5: theo bản chất hàng → CHUA_KIEM (chờ #243/#322)', items(k1, 1, 'K5').some((m) => m.trangThai === 'CHUA_KIEM' && /243|322/.test(m.lyDoChuaKiem)));
+check('K6: so với giá tham chiếu luôn CHUA_KIEM', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
+check('K5: theo bản chất hàng → CHUA_KIEM, không nhắc số thẻ nội bộ', items(k1, 1, 'K5').some((m) => m.ma === 'THEO_BAN_CHAT_HANG' && m.trangThai === 'CHUA_KIEM') && !/#\d{3}|\(Q\d\)|hs-code-api #/.test(JSON.stringify(k1.dong) + JSON.stringify(k1.canhBao)));
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══
@@ -178,14 +179,35 @@ check('ACFTA có C/O: chứng từ C/O → CHUA_KIEM "chưa nạp văn bản quy
 const r3b = await call({ dongHang: [{ stt: 1, maHs: '94019921', moTa: 'Miếng tựa đầu của ghế ngồi ô tô, khung kim loại bọc nệm', xuatXu: 'TH', donViTinh: 'chiếc', thueSuatKhai: { nk: '0', loai: 'ACFTA' }, coFormE: true }] });
 allResults.push(r3b._j);
 check('ACFTA 94019921 "0 (-CN)" xuất xứ TH khai 0% → K3 DAT, không có ACFTA_LOAI_TRU_CN', items(r3b._j, 1, 'K3').some((m) => m.trangThai === 'DAT') && ![...items(r3b._j, 1, 'K3'), ...items(r3b._j, 1, 'K4')].some((m) => m.ma === 'ACFTA_LOAI_TRU_CN'), [...items(r3b._j, 1, 'K3'), ...items(r3b._j, 1, 'K4')]);
-// MFN khai sai
-const r3c = await call({ dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
-allResults.push(r3c._j);
-check('K3: khai MFN 0% cho 83012000 (biểu 25%) → LOI RULE_TABLE, evidence có mức biểu', items(r3c._j, 1, 'K3').some((m) => m.trangThai === 'LOI' && m.basis === 'RULE_TABLE' && m.evidence.some((e) => /25/.test(e))), items(r3c._j, 1, 'K3'));
-// Ngày đăng ký dự kiến khác năm của biểu đang giữ → lệch thuế suất chỉ CANH_BAO (biểu áp tại ngày đăng ký — Điều 5.2)
-const r3d = await call({ ngayDuKienDangKy: '2027-03-01', dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
-allResults.push(r3d._j);
-check('K3: ngày đăng ký khác năm biểu → lệch thuế chỉ CANH_BAO + canhBao nêu lý do', items(r3d._j, 1, 'K3').some((m) => m.trangThai === 'CANH_BAO' && m.ma === 'THUE_SUAT_KHAI_LECH_BIEU') && (r3d._j?.canhBao || []).some((x) => /2027-03-01/.test(x)), items(r3d._j, 1, 'K3'));
+// MFN khai sai. Biểu MFN không hết hiệu lực khi sang năm nên lệch là LOI ở cả hai năm; chỉ khi ngày đăng ký khác năm của biểu VÀ vượt hạn đối
+// chiếu biểu thì mới hạ xuống CANH_BAO (biểu áp tại ngày đăng ký — Điều 5.2). Ngày soát biểu đặt cố định trong thư mục dữ liệu tạm, không theo hôm nay.
+{
+  const tepDoMoi = path.join(TEST_DATA_DIR, 'data-freshness.json');
+  const doMoi = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'data-freshness.json'), 'utf8'));
+  Object.assign(doMoi.sources.tariff, { effectiveDate: '2026-01-01', lastCheckedAt: '2026-12-14', checkEveryDays: 30 });
+  fs.writeFileSync(tepDoMoi, JSON.stringify(doMoi));
+  const { dinhDangNgayVnTuIso: chuNgay } = require('../lib/legal-basis.js');
+  for (const [ngay, tt] of [['2026-12-20', 'LOI'], ['2027-01-01', 'LOI'], ['2027-01-13', 'LOI'], ['2027-01-14', 'CANH_BAO'], ['2027-03-01', 'CANH_BAO']]) {
+    resetServiceRate();
+    const r = await call({ ngayDuKienDangKy: ngay, dongHang: [dongMau({ maHs: '83012000', moTa: 'Ổ khóa cửa dùng cho xe ô tô, bằng kim loại', thueSuatKhai: { nk: '0', loai: 'MFN' } })] });
+    allResults.push(r._j);
+    const k3 = items(r._j, 1, 'K3');
+    const noiKhacNam = (r._j?.canhBao || []).some((x) => x.includes(`Ngày đăng ký ${chuNgay(ngay)}`) && /khác năm .*hiệu lực 01\/01\/2026.* quá hạn đối chiếu \(lần cuối 14\/12\/2026\)/.test(x));
+    check(`K3: khai MFN 0 cho 83012000 (biểu 25), đăng ký ${ngay}, biểu soát 14/12/2026 hạn 30 ngày → ${tt} RULE_TABLE, evidence có mức biểu${tt === 'LOI' ? '' : ' + canhBao nêu lý do'}`,
+      k3.some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === tt && m.basis === 'RULE_TABLE' && m.evidence.some((e) => /25/.test(e))) && noiKhacNam === (tt === 'CANH_BAO'), [k3, r._j?.canhBao]);
+  }
+  // Ngày quá khứ: biểu đang giữ chỉ có mức hiện hành (73/2025/NĐ-CP sửa hai mã này từ 31/03/2025), không đủ căn cứ bắt lỗi và không phải chuyện quá hạn đối chiếu.
+  for (const [maHs, moTa, nk, ngay] of [['87032363', 'Ô tô con chở người dưới 9 chỗ, động cơ xăng 2.4 lít', '64', '2025-03-01'], ['27111100', 'Khí thiên nhiên hoá lỏng LNG', '5', '2025-03-01'], ['27111100', 'Khí thiên nhiên hoá lỏng LNG', '5', '2025-12-31']]) {
+    resetServiceRate();
+    const r = await call({ ngayDuKienDangKy: ngay, dongHang: [dongMau({ maHs, moTa, thueSuatKhai: { nk, loai: 'MFN' } })] });
+    allResults.push(r._j);
+    const m = items(r._j, 1, 'K3').find((x) => x.ma === 'THUE_SUAT_KHAI_LECH_BIEU');
+    const cau = (r._j?.canhBao || []).filter((x) => x.includes(`Ngày đăng ký ${chuNgay(ngay)}`));
+    check(`K3: ${maHs} khai MFN ${nk}, đăng ký ${ngay} (trước ngày của biểu) → CANH_BAO, nói rõ biểu không giữ mức cũ, không nói quá hạn đối chiếu`,
+      m?.trangThai === 'CANH_BAO' && cau.length === 1 && [m.noiDung, cau[0]].every((x) => /trước ngày hiệu lực của biểu đang giữ/.test(x) && !/quá hạn/.test(x)), [m, cau]);
+  }
+  fs.rmSync(tepDoMoi);
+}
 // Không khai thuế suất → K3 CHUA_KIEM có lý do
 check('K3: không khai thuế suất → CHUA_KIEM có lý do', items(k1, 1, 'K3').some((m) => m.trangThai === 'CHUA_KIEM' && m.lyDoChuaKiem), items(k1, 1, 'K3'));
 
@@ -243,7 +265,7 @@ check('kiemMa: K2 dẫn nguyên văn tên anh em (từ gói căn cứ H1)', lk &
 const outFor = (t) => classifyOutputs.find((o) => o.tenHang === t)?.r;
 const c1 = outFor('Bộ nghịch lưu năng lượng mặt trời hòa lưới 5kW');
 check('kiemMa: girRulesApplied của dòng = NGUYÊN VĂN classify', c1 && JSON.stringify(k7r?.dong?.[0]?.girRulesApplied) === JSON.stringify(c1.girRulesApplied), { got: k7r?.dong?.[0]?.girRulesApplied });
-check('kiemMa: canCuPhapLy của dòng = NGUYÊN VĂN classify', c1 && JSON.stringify(k7r?.dong?.[0]?.canCuPhapLy) === JSON.stringify(c1.canCuPhapLy));
+check('kiemMa: canCuPhapLy của dòng = NGUYÊN VĂN classify gửi khách', c1 && JSON.stringify(k7r?.dong?.[0]?.canCuPhapLy) === JSON.stringify(boNoiBo(c1.canCuPhapLy)));
 const k2b = items(k7r, 2, 'K2');
 check('kiemMa: mã máy chọn khác mã khai → K2 CANH_BAO LLM_ASSERTED, không LOI', k2b.some((m) => m.trangThai === 'CANH_BAO' && m.basis === 'LLM_ASSERTED' && /^KHAC_/.test(m.ma)) && !k2b.some((m) => m.trangThai === 'LOI'), k2b);
 check('kiemMa: khoá dịch vụ có usage (mảng)', Array.isArray(k7r?.usage), k7r?.usage);
@@ -369,7 +391,7 @@ if (kq12?.dong) {
 // ═══ 13. Bất biến trên MỌI kết quả đã thu ═══
 // ═══ MFN tạm thời xăng dầu (NĐ 72, NQ 25/34/43/2026 — data/thue-tam-thoi.json): K3 theo NGÀY ĐĂNG KÝ ═══
 {
-  const diesel = (nk, ngay) => ({ ngayDuKienDangKy: ngay, dongHang: [{ stt: 1, maHs: '27101971', moTa: 'Nhiên liệu diesel cho ô tô, DO 0,05S', xuatXu: 'SG', donViTinh: 'lít', thueSuatKhai: { nk, loai: 'MFN' } }] });
+  const diesel = (nk, ngay, loai = 'MFN') => ({ ngayDuKienDangKy: ngay, dongHang: [{ stt: 1, maHs: '27101971', moTa: 'Nhiên liệu diesel cho ô tô, DO 0,05S', xuatXu: 'SG', donViTinh: 'lít', thueSuatKhai: { nk, loai } }] });
   resetServiceRate();
   const a = await call(diesel('0', '2026-11-20'));
   check('K3 MFN tạm thời: diesel khai 0% ngày 20/11/2026 (NQ 43/2026) → DAT, nguồn ghi mức MFN tạm thời', items(a._j, 1, 'K3').some((m) => m.trangThai === 'DAT' && (m.nguon || []).some((n) => /MFN tạm thời/.test(n.duongDan))), items(a._j, 1, 'K3'));
@@ -378,8 +400,14 @@ if (kq12?.dong) {
   check('K3 MFN tạm thời: diesel khai mức nền 7% khi đang áp 0% → lệch biểu', items(b._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU'), items(b._j, 1, 'K3'));
   resetServiceRate();
   const c = await call(diesel('0', '2027-01-05'));
-  check('K3 MFN tạm thời: diesel khai 0% ngày 05/01/2027 (hết hạn, chưa gia hạn) → lệch mức nền', items(c._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU'), items(c._j, 1, 'K3'));
+  check('K3 MFN tạm thời: diesel khai 0\u0025 ngày 05/01/2027 (hết hạn, chưa gia hạn) → lệch mức nền, CANH_BAO kèm câu dặn kiểm văn bản gia hạn', items(c._j, 1, 'K3').some((m) => m.ma === 'THUE_SUAT_KHAI_LECH_BIEU' && m.trangThai === 'CANH_BAO' && /văn bản gia hạn/.test(m.noiDung)), items(c._j, 1, 'K3'));
   allResults.push(a._j, b._j, c._j);
+  for (const loai of ['ACFTA', 'THONG_THUONG']) {
+    resetServiceRate();
+    const r = await call(diesel('3', '2027-01-05', loai));
+    const m = items(r._j, 1, 'K3').find((x) => x.ma === 'THUE_SUAT_KHAI_LECH_BIEU');
+    check(`K3: diesel khai sai mức ${loai} ngày 05/01/2027 → LOI, không mượn câu "MFN tạm thời đã hết hạn"`, m?.trangThai === 'LOI' && !/tạm thời/.test(m.noiDung), m || items(r._j, 1, 'K3'));
+  }
 }
 
 // ═══ 14. S-2: K1 tách lời khuyên (DAT, loiKhuyen) và CHUA_KIEM khi vắng donViTinh ═══
@@ -402,6 +430,17 @@ if (kq12?.dong) {
   const k1Dai = items(rK1._j, 4, 'K1');
   check('S-2 K1: mô tả > 200 ký tự VUOT_DO_DAI_ECUS vẫn CANH_BAO', k1Dai.some((m) => m.ma === 'VUOT_DO_DAI_ECUS' && m.trangThai === 'CANH_BAO'), k1Dai);
   allResults.push(rK1._j);
+}
+
+// ═══ 15. #3233: đủ nước ISO 3166-1, không riêng 20 nước hay gặp ═══
+{
+  const { getCountryByAlpha2, getCountryByName } = require('../lib/compliance-data.js');
+  resetServiceRate();
+  const rNuoc = await call({ dongHang: ['CL', 'EU'].map((xuatXu, i) => dongMau({ stt: i + 1, maHs: '22042111', moTa: 'Rượu vang đỏ Chile chai 750ml, 13,5 độ cồn', xuatXu, donViTinh: 'lít' })) });
+  const la = (stt) => items(rNuoc._j, stt, 'K1').some((m) => m.ma === 'ORIGIN_INVALID');
+  check('Chile (CL) là mã nước hợp lệ; EU không phải mã nước', !la(1) && la(2), rNuoc._j?.dong);
+  check('mã đã bỏ, mã khối, mã thử không qua', ['UK', 'SU', 'XA', 'ZZ', 'EU', 'QQ', ''].every((m) => getCountryByAlpha2(m) === null));
+  check('tên nước: Chile ra CL, không phải CH; "Nga" ra RU, không phải Singapore; "Mỹ" không thành Myanmar; rỗng thì không đoán', getCountryByName('Chile')?.alpha2 === 'CL' && getCountryByName('Nga')?.alpha2 === 'RU' && getCountryByName('Mỹ') === null && getCountryByName('') === null && getCountryByName('Hàn Quốc')?.nameVi === 'Hàn Quốc');
 }
 
 const tong = allResults.filter(Boolean).flatMap((kq) => problems(kq));

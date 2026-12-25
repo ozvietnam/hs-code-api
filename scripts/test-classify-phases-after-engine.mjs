@@ -14,7 +14,7 @@ process.env.HS_HO_SO = process.env.HS_HO_SO || 'off';
 process.env.HS_CLASSIFY_ENGINE = 'loop'; // giống prod — earlyExitTradeChotSom chỉ trên engine loop
 process.env.CLASSIFY_BUDGET_MS = '285000';
 for (const k of [
-  'ZAI_WEB_FACTS', 'HS_EMBED_POOL', 'HS_CLASSIFY_FAST_FIRST',
+  'ZAI_WEB_FACTS', 'HS_CLASSIFY_FAST_FIRST',
 ]) {
   delete process.env[k];
 }

@@ -32,7 +32,8 @@ check('manifest có tariff + vatReduction', ['tariff', 'vatReduction'].every((k)
 const vr = require('../lib/vat-reduction');
 const realNow = Date.now;
 const row = { vat: '8/10', giam_vat: '' };
-check('VAT trong hạn: eligible=true, có validUntil', vr.vatReductionOf(row).eligible === true && vr.vatReductionOf(row).validUntil === '2026-12-31');
+const trongHan = vr.vatReductionOf(row, at('2026-12-24'));
+check('VAT trong hạn (24/12/2026): eligible=true, có validUntil', trongHan.eligible === true && trongHan.validUntil === '2026-12-31', trongHan);
 Date.now = () => at('2027-01-05').getTime();
 const OrigDate = Date;
 globalThis.Date = class extends OrigDate { constructor(...a) { super(...(a.length ? a : [at('2027-01-05').getTime()])); } static now() { return at('2027-01-05').getTime(); } };

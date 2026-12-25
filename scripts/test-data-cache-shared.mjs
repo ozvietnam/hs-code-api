@@ -17,9 +17,9 @@ const taxShared = loadJson(dataReadPath('tax.json'));
 assert('data.js taxData === loadJson(tax.json)', data.taxData === taxShared);
 assert('loadJson(tax.json) ổn định (cùng ===)', loadJson(dataReadPath('tax.json')) === taxShared);
 
-// chu-giai-heading: loadJson ổn định (classify/so-tay/notes-coverage/declaration-options cùng ô)
-const headShared = loadJson(dataReadPath('chu-giai-heading.json'), {});
-assert('loadJson(chu-giai-heading) ổn định (cùng ===)', loadJson(dataReadPath('chu-giai-heading.json'), {}) === headShared);
+// chu-giai-chuong: loadJson ổn định (so-tay/hoi-truoc-4so cùng ô)
+const chuongShared = loadJson(dataReadPath('chu-giai-chuong.json'), {});
+assert('loadJson(chu-giai-chuong) ổn định (cùng ===)', loadJson(dataReadPath('chu-giai-chuong.json'), {}) === chuongShared);
 
 // smoke: mọi module vừa sửa load được (bắt circular/require lỗi)
 for (const m of ['../lib/classify.js', '../lib/so-tay.js', '../lib/notes-coverage.js', '../lib/declaration-options.js']) {

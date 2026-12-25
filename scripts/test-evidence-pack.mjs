@@ -45,7 +45,8 @@ gir.determineGir = (input) => {
 const lb = require('../lib/legal-basis.js');
 const wco = require('../lib/wco-op.js');
 const { buildEvidencePack, SECTIONS } = require('../lib/evidence-pack.js');
-const CG_NHOM = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-heading.json'), 'utf8'));
+const NHOM_GOC = fs.readFileSync(path.join(ROOT, 'data', 'luat-goc', 'nhom.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const doanNhom = (h4) => NHOM_GOC.filter((n) => n.id.startsWith(`nhom:${h4}:`)).map((n) => n.nguyenVan).join('\n\n');
 const CG_CHUONG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-chuong.json'), 'utf8'));
 const TAX = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'tax.json'), 'utf8'));
 const BASIS = new Set(Object.values(gir.BASIS));
@@ -71,7 +72,7 @@ check('SECTIONS gồm đúng các phần của spec', ['viTri', 'chuGiai', 'loai
 const cg = xeNang.chuGiai;
 const cgNhom = cg.items?.find((x) => x.cap === 'NHOM');
 const cgChuong = cg.items?.find((x) => x.cap === 'CHUONG');
-check('chuGiai: có chú giải nhóm 8427 NGUYÊN VĂN (trùng từng ký tự data/chu-giai-heading.json)', cg.trangThai === 'CO_NOI_DUNG' && cgNhom?.ma === '8427' && cgNhom.nguyenVan === CG_NHOM['8427'].nhom, cgNhom && { ma: cgNhom.ma, len: cgNhom.nguyenVan?.length });
+check('chuGiai: có chú giải nhóm 8427 NGUYÊN VĂN (trùng từng ký tự data/luat-goc/nhom.jsonl)', cg.trangThai === 'CO_NOI_DUNG' && cgNhom?.ma === '8427' && cgNhom.nguyenVan === doanNhom('8427'), cgNhom && { ma: cgNhom.ma, len: cgNhom.nguyenVan?.length });
 check('chuGiai: có chú giải chương 84 NGUYÊN VĂN', cgChuong?.nguyenVan === CG_CHUONG['84'].chuong);
 check('chuGiai: mỗi mục ghi nguồn', cg.items.every((x) => String(x.nguon || '').trim()));
 check('chuGiai: không lấy chữ AI chưa kiểm (explanatory-notes.json)', !cg.items.some((x) => /explanatory-notes|AI_CHUA_KIEM/.test(`${x.nguon} ${x.nguonLoai || ''}`)));
@@ -114,9 +115,9 @@ fs.rmSync(tmp, { recursive: true, force: true });
 
 // ═══ 4. GIR chỉ từ lib/gir.js, basis thuộc 4 giá trị ═══
 girCalls = 0; girOutputs.length = 0;
-const ckd = one({ maHs: ['84271000'], moTa: 'Bộ linh kiện CKD xe nâng người chạy điện, chưa lắp ráp', thongSo: 'kèm hộp đựng chuyên dùng' });
+const ckd = one({ maHs: ['84131100'], moTa: 'Bộ linh kiện CKD máy bơm nước, chưa lắp ráp', thongSo: 'kèm hộp đựng chuyên dùng' });
 check('gir: lib/gir.js#determineGir được gọi', girCalls > 0);
-check('gir: có trích dẫn (2a từ "chưa lắp ráp/CKD")', ckd.gir.trangThai === 'CO_TRICH_DAN' && ckd.gir.items.some((d) => d.ruleKey === '2a'), ckd.gir);
+check('gir: trích Quy tắc 1 từ chú giải nhóm 84.13; chữ "CKD", "hộp đựng" trong mô tả không sinh Quy tắc 2(a), 5 (#3229)', ckd.gir.trangThai === 'CO_TRICH_DAN' && ckd.gir.items.map((d) => d.ruleKey).join() === '1', ckd.gir);
 check('gir: mọi mục có basis thuộc 4 giá trị + evidence + source', ckd.gir.items.every((d) => BASIS.has(d.basis) && 'evidence' in d && d.source));
 check('gir: mọi mục là đầu ra NGUYÊN VẸN của lib/gir.js (spy)', ckd.gir.items.every((d) => girOutputs.includes(JSON.stringify(d))));
 check('gir: kèm disclaimer của lib/gir.js', ckd.gir.disclaimer === gir.DISCLAIMER_VI);

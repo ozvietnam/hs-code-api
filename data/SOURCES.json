@@ -57,13 +57,11 @@
     },
     "chu-giai-chuong.json": {
       "kind": "MASTER",
-      "descriptionVi": "Chú giải chương/phần (tệp phẳng cũ trước M-21; /api/notes nay đọc data/luat-goc/{phan,chuong}.jsonl) — trường `chuong` gộp Chú giải pháp lý Chương (Phụ lục I TT 31/2022/TT-BTC, Điều 15 Luật SHTT) và phần Tổng quát từ bản dịch tiếng Việt Chú giải chi tiết HS 2022 (kèm CV 1810/TCHQ-TXNK 2024, HQKV8) (scripts/import-chu-giai-pdf.py); trường `phan` là bản thu hoạch KG cũ (BO_TRO)",
-      "builtBy": "scripts/harvest-chu-giai.mjs"
+      "descriptionVi": "Chú giải chương/phần (tệp phẳng cũ trước M-21; /api/notes nay đọc data/luat-goc/{phan,chuong}.jsonl) — trường `chuong` gộp Chú giải pháp lý Chương (Phụ lục I TT 31/2022/TT-BTC, Điều 15 Luật SHTT) và phần Tổng quát từ bản dịch tiếng Việt Chú giải chi tiết HS 2022 (kèm CV 1810/TCHQ-TXNK 2024, HQKV8); trường `phan` là bản thu hoạch KG cũ (BO_TRO)"
     },
     "chu-giai-heading.json": {
       "kind": "MASTER",
-      "descriptionVi": "Chú giải nhóm 4 số (1.269 nhóm, tệp hỗn hợp cũ; /api/notes nay đọc data/luat-goc/nhom.jsonl) — `nhom` = toàn văn bản dịch tiếng Việt Chú giải chi tiết nhóm HS 2022 (kèm CV 1810/TCHQ-TXNK 2024, HQKV8, dịch từ WCO Explanatory Notes HS 2022; scripts/import-chu-giai-pdf.py), `sen` = SEN AHTN 2022 (CV 3866/TCHQ-TXNK ngày 24/07/2023; scripts/import-sen-pdf.py), các trường bao_gom/khong_bao_gom/loai_tru/tinh_chat/phan_biet là tóm tắt AI/KG cũ (BO_TRO, AI_CHUA_KIEM)",
-      "builtBy": "scripts/harvest-chu-giai.mjs"
+      "descriptionVi": "Kho chú giải nhóm cũ, chờ xoá: `nhom`, `ten_nhom` là bản nhập cũ từ PDF (cắt nhầm ranh giới ở hơn 30 nhóm), `phan_biet` do AI viết. Chỉ lib/tim-cgct.js còn đọc. Bản chuẩn: data/luat-goc/nhom.jsonl, phan-nhom.jsonl (đọc qua lib/chu-giai-goc.js vanBanNhom)"
     },
     "conflict-tables.json": {
       "kind": "CURATED",
@@ -333,15 +331,9 @@
       "descriptionVi": "Bước 12 B-3 (#306): sản phẩm made-in-china.com ProductPayload v2 — schema khác hẳn precedent (không có hsCode/description/source TB-TCHQ; chỉ hsCodeHint TQ 10 số + urlNguon). Refresh cùng tệp nguồn theo skuId/urlNguon (luật 13/10/2026). Kho tách riêng (không lẫn vào precedents.json). Validate bằng scripts/validate-community.mjs (kind=mic-product). Số lượng & độ giàu cập nhật theo lô craw từ MiC; trong tương lai nạp qua API /api/identify (lib/identify.js) thay vì tệp nộp.",
       "builtBy": "scripts/merge-community.mjs"
     },
-    "gd0/index-e5-small.json": {
-      "kind": "DERIVED",
-      "descriptionVi": "GĐ1 (#377/#366): index vector embedding cục bộ (e5-small ONNX q8, 384 chiều) — nhãn 1.269 nhóm 4 + 5.784 PN6 = mô tả tờ khai thật (bỏ holdout) + tên biểu thuế; xây lại bằng scripts/gd0/j2-build-index.mjs",
-      "builtBy": "scripts/gd0/j2-build-index.mjs"
-    },
     "gd0/ket-qua-j4.json": {
       "kind": "REPORT",
-      "descriptionVi": "GĐ0/J4 (#377): kết quả baseline retrieval trên 763 mẫu holdout (chỉ mã/điểm, không mô tả hàng)",
-      "builtBy": "scripts/gd0/j4-bench-holdout.mjs"
+      "descriptionVi": "GĐ0/J4 (#377): kết quả baseline retrieval trên 763 mẫu holdout (chỉ mã/điểm, không mô tả hàng). Số đo lịch sử; script đo đã gỡ cùng chỉ mục (#3229), còn trong lịch sử git"
     },
     "destination-facts.json": {
       "kind": "CURATED",
@@ -367,10 +359,6 @@
     "substance-duties.json": {
       "kind": "CURATED",
       "descriptionVi": "#322: Bảng chất → nghĩa vụ quản lý tiền chất bảng I/II NĐ 113/2017 (sđ 82/2022) — 5 chất mẫu (KMnO₄, anhydrit axetic, H₂SO₄, ephedrine, pseudoephedrine) kèm cơ quan, mẫu đơn, dịch vụ công, ngưỡng miễn; mở rộng theo nhu cầu"
-    },
-    "tien-le-thay-the.json": {
-      "kind": "CURATED",
-      "descriptionVi": "TB-TCHQ đã bị Hải quan sửa đổi, thay thế (khớp số hiệu + ngày) — lib/tien-le-thay-the.js lọc khỏi kho tiền lệ lúc chạy; soạn tay từ phân tích docs/giao-viec/so-tay/tien-le-lech/"
     },
     "van-ban-chuyen-nganh/van-ban.json": {
       "kind": "CURATED",

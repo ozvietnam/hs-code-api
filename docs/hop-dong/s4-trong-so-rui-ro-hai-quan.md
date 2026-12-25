@@ -82,7 +82,7 @@
 
 1. Với từng mã `8` số trong `danhSachUngVien`, gọi `ftaChoXuatXu(ma, xuatXu)` và `acftaForOrigin`, kết hợp tra `mfnTemporaryOf` (`lib/thue-tam-thoi.js`) và `vatReductionOf` (`lib/vat-reduction.js`) tại đúng mốc `ngayKhai`.
 2. **Xử lý loại trừ `ACFTA` và so sánh `RCEP`:**
-   - Nếu `acfta.eligible === false` do dính loại trừ `(-CN)` (hoặc nước tương ứng) trong khi `rcep` cho `xuatXu` (vd `rcepC` với `CN`) có `eligible === true` và mức thuế `rate < mfn` → gắn cờ **`RCEP_TOI_UU_HON_ACFTA`**, chỉ rõ mã `C/O` (giấy chứng nhận xuất xứ hàng hóa) cần xin là `RCEP-CN` theo `129/2022/NĐ-CP` thay vì mẫu `E`.
+   - Nếu `acfta.eligible === false` do dính loại trừ `(-CN)` (hoặc nước tương ứng) trong khi `rcep` cho `xuatXu` (vd `rcepC` với `CN`) có `eligible === true` và mức thuế `rate < mfn` → gắn cờ **`RCEP_TOI_UU_HON_ACFTA`**, chỉ rõ mã `C/O` (giấy chứng nhận xuất xứ hàng hóa) cần xin là `RCEP` theo `129/2022/NĐ-CP` thay vì mẫu `E`.
    - Nếu `acfta.rate > mfn` (336 dòng trong biểu thuế) → gắn cờ `FTA_CAO_HON_MFN`, khuyến nghị khai `MFN`, không xin `C/O` gây thiệt thuế.
    - Nếu `mfn === 0` sẵn (như `10019911`) dù `acfta` ghi `0 (-CN)` → gắn ghi chú **`MFN_BANG_0_SAN`** để không báo động giả tăng thuế nhập khẩu; vẫn chuyển tiếp sang Lớp 2 kiểm `KTCN` (kiểm tra chuyên ngành).
 3. **Tính biên độ chênh lệch (`bienDoChenhLech`):**
@@ -136,7 +136,7 @@ Tuân thủ **Luật `7a`** (ghi trong `lib/rui-ro-phan-loai.js`):
 
 | Mã cờ | Lớp phát sinh | Điều kiện kích hoạt | Tác động bắt buộc |
 |---|---|---|---|
-| `RCEP_TOI_UU_HON_ACFTA` | Lớp 1 | Nước xuất xứ bị loại trừ ở `ACFTA` nhưng được `RCEP` ưu đãi thấp hơn `MFN` | Gợi ý đổi chứng từ sang `C/O` `RCEP` (như `RCEP-CN`) |
+| `RCEP_TOI_UU_HON_ACFTA` | Lớp 1 | Nước xuất xứ bị loại trừ ở `ACFTA` nhưng được `RCEP` ưu đãi thấp hơn `MFN` | Gợi ý đổi chứng từ sang `C/O` `RCEP` |
 | `FTA_CAO_HON_MFN` | Lớp 1 | Mức ưu đãi `FTA` cao hơn `MFN` | Khuyến cáo khai `MFN`, không dùng `C/O` |
 | `MFN_BANG_0_SAN` | Lớp 1 | `MFN` đã bằng `0` dù `ACFTA` ghi loại trừ nước | Tránh báo động giả tăng thuế nhập khẩu |
 | `CHENH_LECH_THUE_CAO` | Lớp 1 | Chênh lệch thuế giữa hai ứng viên đạt từ `5` điểm thuế trở lên | Nâng `mucRuiRo = 'CAO'`, chặn tự chốt |

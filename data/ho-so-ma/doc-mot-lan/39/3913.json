@@ -5,7 +5,7 @@
     "nut": "bieu:3913",
     "ten": "Polyme tự nhiên (ví dụ, axit alginic) và các polyme tự nhiên đã biến đổi (ví dụ, protein đã làm cứng, các dẫn xuất hóa học của cao su tự nhiên), chưa được chi tiết hoặc ghi ở nơi khác, dạng nguyên sinh",
     "nguoiDoc": "gemini-4-neon-high",
-    "vanTayGoi": "f79708d650b316bf7e6441c198a971a84313ecca6c1a59b18c71a3f75dea2ac3",
+    "vanTayGoi": "6da89aa5a20dc53bdb450abd1038e88c09a1ad7d8b223c2ab09a4550a41fb1ba",
     "canCu": [
       {
         "idCau": "bieu:3913#1",
@@ -378,6 +378,33 @@
             "trich": "Sản phẩm vệ sinh hoặc y tế (kể cả núm vú cao su), bằng cao su lưu hóa trừ cao su cứng"
           }
         ]
+      },
+      {
+        "nhom": "bieu:2937",
+        "tenNhom": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+        "lyDo": "Máy khớp vì cả 39.13 và 29.37 cùng loại heparin sang 30.01. 29.37 là hormon và chất dùng chủ yếu như hormon; Chương 39 không gồm hợp chất hữu cơ đã xác định về mặt hóa học riêng biệt của Chương 29.",
+        "canCu": [
+          {
+            "idCau": "nhom:3913:ct:24#1",
+            "trich": "(d) Heparin (nhóm 30.01).",
+            "vanTay": "92e08324dad298cb06bfbc9999bf6df1bcb248137fee259c50f545c33fbe4d49"
+          },
+          {
+            "idCau": "nhom:2937:ct:114#1",
+            "trich": "(f) Heparin (nhóm 30.01).",
+            "vanTay": "be2d4120d4ffef469abc660b343ca290994f7d81f6b055309e0389f71a0bca3b"
+          },
+          {
+            "idCau": "chuong:39:cg:2:c#1",
+            "trich": "(c) Các hợp chất hữu cơ đã được xác định về mặt hóa học riêng biệt (Chương 29);",
+            "vanTay": "98784435e16ae13979fffbc1a634c1505335867e96fd110540e31ac5918a5fa8"
+          },
+          {
+            "idCau": "bieu:2937#1",
+            "trich": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+            "vanTay": "e0d7a623951c43ed6ae37707ebf491141d9fc48ac25adec204b712136888beea"
+          }
+        ]
       }
     ],
     "trucPhanNhom": [
@@ -391,7 +418,7 @@
       }
     ],
     "vanTayGoiLanDocDau": "fd6ce5ffeb49a0f5bf2c20b4bfc49aecbaf2645cf09202453e4f24ebc3863feb",
-    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi gói bổ sung tự động câu định nghĩa thuật ngữ cùng Phần (#2483); nội dung điều kiện giữ nguyên."
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi gói bổ sung tự động câu định nghĩa thuật ngữ cùng Phần (#2483); nội dung điều kiện giữ nguyên. Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: khongCanhTranh 29.37; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

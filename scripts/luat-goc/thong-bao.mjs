@@ -5,7 +5,7 @@
 //   node scripts/luat-goc/thong-bao.mjs <thư mục toàn văn> [--kiem]     --kiem: chỉ so với tệp đang có, lệch thì thoát 1
 import fs from 'node:fs';
 import path from 'node:path';
-import { GOC, doc, docDong, chat, gon } from './thong-bao-doc.mjs';
+import { GOC, doc, docDong, chat, gon, THAY_THE_TAY } from './thong-bao-doc.mjs';
 import { BANG_CHUNG, THAY_THE } from './thong-bao-du-lieu-bang-chung.mjs';
 import { docToanVan, rut, boTen, so8 } from './thong-bao-toan-van.mjs';
 
@@ -61,13 +61,7 @@ for (const x of dong) {
 const hang = (x) => { const b = BANG_CHUNG[x.viTri] || {}; return [b.N || 0, b.n ?? -1, b.K || 0, x.moTa.length]; };
 const soSanh = (a, b) => { const p = hang(a); const q = hang(b); for (let i = 0; i < p.length; i += 1) if (p[i] !== q[i]) return q[i] - p[i]; return 0; };
 const thayTheo = new Map(); const biThay = new Map(); const them = (m, k, v) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).some((y) => y.so === v.so && y.ngay === v.ngay)) m.get(k).push(v); };
-for (const m of doc('data/tien-le-thay-the.json').muc) {
-  const cu = `${m.cu.soHieu}|${m.cu.ngay.slice(0, 4)}`; const moi = `${m.moi.soHieu}|${m.moi.ngay.slice(0, 4)}`;
-  them(biThay, cu, { so: m.moi.soHieu, ngay: m.moi.ngay, trich: m.canCu.trich, canCu: 'data/tien-le-thay-the.json' }); them(thayTheo, moi, { so: m.cu.soHieu, ngay: m.cu.ngay, trich: m.canCu.trich, canCu: 'data/tien-le-thay-the.json' });
-}
-for (const m of THAY_THE) { them(biThay, `${m.cu}|${m.ngayCu.slice(0, 4)}`, { so: m.moi, ngay: m.ngayMoi, trich: m.trich, canCu: `toàn văn ${m.moi} năm ${m.namMoi}` }); them(thayTheo, `${m.moi}|${m.namMoi}`, { so: m.cu, ngay: m.ngayCu, trich: m.trich, canCu: 'toàn văn' }); }
-// Câu căn cứ lấy từ toàn văn khi có (câu ở tien-le-thay-the.json có khi qua công cụ đọc web).
-for (const [k, ds] of thayTheo) for (const y of ds) { const t = THAY_THE.find((m) => `${m.moi}|${m.namMoi}` === k && m.cu === y.so && m.ngayCu === y.ngay); if (t) { y.trich = t.trich; y.canCu = 'toàn văn'; } }
+for (const m of [...THAY_THE, ...THAY_THE_TAY]) { them(biThay, `${m.cu}|${m.ngayCu.slice(0, 4)}`, { so: m.moi, ngay: m.ngayMoi, trich: m.trich, canCu: m.url || `toàn văn ${m.moi} năm ${m.namMoi}` }); them(thayTheo, `${m.moi}|${m.namMoi}`, { so: m.cu, ngay: m.ngayCu, trich: m.trich, canCu: m.url || 'toàn văn' }); }
 
 const nut = []; const dungThay = new Set();
 for (const [id, ds] of [...nhom].sort((a, b) => { const [, x, m] = a[0].split(':'); const [, y, n] = b[0].split(':'); return m < n ? -1 : m > n ? 1 : x.split('-').at(-1) - y.split('-').at(-1) || parseInt(x, 10) - parseInt(y, 10) || (x < y ? -1 : 1); })) {

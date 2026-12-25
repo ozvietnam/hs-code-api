@@ -6,7 +6,7 @@
     "chuong": "03",
     "ten": "Cá, đông lạnh, trừ phi-lê cá (fillets) và các loại thịt cá khác thuộc nhóm 03.04",
     "nguoiDoc": "gemini-4-neon-high",
-    "vanTayGoi": "0d7a7d9c43991113162867a3c7d52abe3f6bb53c65bd87de3a52503ac35eb404",
+    "vanTayGoi": "821131a047379cfbd0ddf9c911ed5b9840a8a8caa095a496a00c8c11919113d0",
     "canCu": [
       {
         "idCau": "bieu:0303#1",
@@ -590,6 +590,23 @@
             "vanTay": "af4fb7b86d9e95784f70abe74004e403b10f74c9d03be476c5bead04dc616490"
           }
         ]
+      },
+      {
+        "nhom": "bieu:2939",
+        "tenNhom": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+        "lyDo": "Alkaloit là hợp chất hữu cơ thuộc Chương 29, không phải cá đông lạnh; máy chỉ khớp chữ trong một dòng liệt kê tên loài cá.",
+        "canCu": [
+          {
+            "idCau": "bieu:0303#1",
+            "trich": "Cá, đông lạnh, trừ phi-lê cá (fillets) và các loại thịt cá khác thuộc nhóm 03.04",
+            "vanTay": "1f9a79510dec130dd069ebd41f61539a8b3f07c0cf6fa30473f3cac2bac25a0e"
+          },
+          {
+            "idCau": "bieu:2939#1",
+            "trich": "Alkaloit, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp, và các muối, ete, este và các dẫn xuất khác của chúng",
+            "vanTay": "28bade17c4617bc1290c6b51006183a090f9335a6611532ce2e47169515bdf58"
+          }
+        ]
       }
     ],
     "trucPhanNhom": [
@@ -677,7 +694,7 @@
       }
     ],
     "vanTayGoiLanDocDau": "0d7a7d9c43991113162867a3c7d52abe3f6bb53c65bd87de3a52503ac35eb404",
-    "ghiChuVanTayGoi": "Đọc lần đầu từ goi/03/0303.json"
+    "ghiChuVanTayGoi": "Đọc lần đầu từ goi/03/0303.json. Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: khongCanhTranh 29.39; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

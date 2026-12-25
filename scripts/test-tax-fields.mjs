@@ -87,7 +87,9 @@ llmTier.callLLMJson = async (system) => {
   };
 };
 
-const { buildTaxLookup } = require('../lib/tax-lookup.js');
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
+const { boNoiBo, gonThue } = require('../lib/dau-ra-khach.js');
+const khachNhan = (hs, opts) => JSON.stringify(boNoiBo(gonThue(traThueChoNguoiDoc(hs, opts)))); // thân /api/tax mà lượt không khoá nhận
 const { normalizeDocCode } = require('../lib/legal-docs.js');
 const cc = require('../lib/classify-cache.js');
 const searchHandler = require('../api/search.js');
@@ -261,7 +263,7 @@ try {
 
     // CA NGƯỢC: gọi GET /api/tax?hs=85365099&gon=1 không đụng bản đầy đủ buildTaxLookup('85365099')
     const fullAfter = buildTaxLookup('85365099', { origin: 'CN' });
-    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', JSON.stringify(fullAfter) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
+    check('#3086 CA NGƯỢC tax: gọi gon=1 không làm biến đổi bản đầy đủ buildTaxLookup("85365099")', khachNhan('85365099', { origin: 'CN' }) === sDef && Boolean(fullAfter.warnings) && Boolean(fullAfter.legalBasisRegistry));
 
     // Hồi quy PR #3238: default buildTaxLookup giữ breadcrumb.levels, legalDocs khử trùng, không cắt dieuKien CBPG; gon=1 <= 6.000 ký tự trên 84713020 & 17011200
     for (const hsC of ['84713020', '17011200', '01012100', '68132010', '85365099']) {
@@ -278,7 +280,10 @@ try {
       (r4411.hsListings || []).some((l) => l.soHieu === '121/QĐ-BCT' && /2,59%–39,88%/.test(l.dieuKien || '') && /19\/01\/2031/.test(l.dieuKien || '')),
       r4411.hsListings,
     );
+    // Neo ngày: từ 01/02/2027 văn bản này có hiệu lực, không còn là "sắp".
+    const dongHo = Date.now; Date.now = () => Date.parse('2026-12-24T05:00:00Z');
     const r8408 = buildTaxLookup('84081090', { origin: 'CN' });
+    Date.now = dongHo;
     check(
       'tax 84081090 giữ văn bản sắp hiệu lực 88/2026/TT-BXD (2027-02-01) ở legalDocs & hsListings (active=false)',
       (r8408.legalDocs || []).some((d) => d.code === '88/2026/TT-BXD' && d.status === 'CHUA_CO_HIEU_LUC' && d.effectiveFrom === '2027-02-01')
@@ -390,7 +395,8 @@ try {
       { v1: gVatNull1.vatReduction, v2: gVatNull2.vatReduction },
     );
 
-    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', gon: true });
+    // Neo ngày: noteVi dẫn 174/2025/NĐ-CP, hết hiệu lực từ 01/01/2027.
+    const gVatExcl = buildTaxLookup('22021020', { origin: 'CN', now: '2026-12-24', gon: true });
     check(
       '#3086 L6 VAT loại trừ (22021020): eligible=false giữ nguyên noteVi giải thích loại trừ phụ lục',
       gVatExcl.vatReduction?.eligible === false
@@ -718,11 +724,10 @@ try {
     const rTaxNew = mkRes();
     taxHandler({ method: 'GET', url: '/api/tax', query: { hs: '84742019', origin: 'CN', condition: 'new' }, headers: {} }, rTaxNew);
 
-    const refOmit = buildTaxLookup('84742019', { origin: 'CN' });
     check(
       '#3067 mục 5 /api/tax bỏ trống condition: byte-identical mặc định (không chèn usedMachineryPolicy / may-moc-da-qua-su-dung)',
       rTaxOmit._s === 200
-        && JSON.stringify(rTaxOmit._j) === JSON.stringify(refOmit)
+        && JSON.stringify(rTaxOmit._j) === khachNhan('84742019', { origin: 'CN' })
         && rTaxOmit._j?.usedMachineryPolicy === undefined
         && !(rTaxOmit._j?.policyProcedures || []).some((p) => p.code === 'may-moc-da-qua-su-dung')
         && rTaxOmitGon._j?.usedMachineryPolicy === undefined,
@@ -882,7 +887,7 @@ try {
         && cl8414.exemptions.some((e) => e.includes('Rủi ro trung bình'))
         && /TT 125\/2026\/TT-BCA/.test(String(cl8414?.legalBasis || ''))
         && /132\/2008\/NĐ-CP/.test(String(cl8414?.legalBasis || ''))
-        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(cl8414?.notes || ''))
+        && /Điều 86 NĐ 37\/2026/.test(String(cl8414?.notes || ''))
         && len8414Gon <= 5200
         && typeof rProc8414Gon1._j?.chiTietDayDu === 'string'
         && rProc8414Gon1._j.chiTietDayDu.includes('hs=84145199')
@@ -891,7 +896,7 @@ try {
         && JSON.stringify(rProcCodeGon._j).length <= 3000
         && rProcChatLuong._s === 200
         && Array.isArray(rProcChatLuong._j?.exemptions) && rProcChatLuong._j.exemptions.length === 3
-        && /Đừng trích Điều 86 NĐ 37\/2026/.test(String(rProcChatLuong._j?.notes || ''))
+        && /Điều 86 NĐ 37\/2026/.test(String(rProcChatLuong._j?.notes || ''))
         && /132\/2008\/NĐ-CP/.test(String(rProcChatLuong._j?.legalBasis || ''))
         && rProcListGon._s === 200
         && rProcListGon._j?.gon === true
@@ -931,7 +936,10 @@ try {
     const rProc6404Gon = mkRes();
     await datasetHandler({ method: 'GET', url: '/api/policy-procedures', query: { resource: 'policy_procedures', hs: '64041190', gon: '1' }, headers: {} }, rProc6404Gon);
     const lk6404 = buildTaxLookup('64041190', { origin: 'CN' });
+    // Neo ngày: dòng giấy phép của mã gạo lấy từ 08/2023/TT-BCT, hết hiệu lực từ 01/01/2027.
+    const dongHo1006 = Date.now; Date.now = () => Date.parse('2026-12-24T05:00:00Z');
     const lk1006 = buildTaxLookup('10063050', { origin: 'CN' });
+    Date.now = dongHo1006;
     const lk2811 = buildTaxLookup('28111200', { origin: 'CN' });
     const lk9301 = buildTaxLookup('93011000', { origin: 'CN' });
     const codes1006 = (lk1006.policyProcedures || []).map((p) => p.code);

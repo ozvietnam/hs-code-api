@@ -77,7 +77,7 @@ Muốn data chất lượng và cải tiến từng ngày thì cần agent chạ
 5. **Riêng tư.** Không tên doanh nghiệp, mã số thuế, số tờ khai trong data cộng đồng (`lib/privacy-filter.js` chặn cứng). `oz-export` không bao giờ rời `/srv/hs-private`, không vào git, không vào prompt gửi provider ngoài trừ khi CEO cho phép từng job.
 6. **Ngân sách cứng** mỗi job: số request LLM, số lượt tải, thời gian. Hết là dừng và báo, không "làm cho có".
 7. **Công tắc tắt**: file `/srv/hs-agent/STOP` tồn tại thì mọi timer bỏ qua.
-8. **Mọi trích dẫn GIR đi qua `lib/gir.js`** (rule bất biến #6). Agent chỉ ghi `girRuleVi` dạng trích dẫn nguồn, không tự gắn determination.
+8. **Mọi trích dẫn GIR đi qua `lib/gir.js`** (rule bất biến #6). Agent chỉ ghi `girRule` dạng trích dẫn nguồn, không tự gắn determination.
 
 ### 2.2 Kiến trúc
 

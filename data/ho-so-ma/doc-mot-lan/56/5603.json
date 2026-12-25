@@ -6,7 +6,7 @@
     "chuong": "56",
     "ten": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp",
     "nguoiDoc": "gemini-4-hydrogen-tiered-xhigh",
-    "vanTayGoi": "1df13afc168ed48fe8b4b4d329fad9d49bb223fe2fcbb2e5b8dfbab636b4bb00",
+    "vanTayGoi": "6fdf12351c4218c54a49fa71799962d9b79b09226afb849e69a2b0d85b8fe4bc",
     "canCu": [
       {
         "idCau": "bieu:5603#1",
@@ -1013,6 +1013,23 @@
             "vanTay": "fd6e92017e113e74b24aaa7a8e3ec60176da73240e741843226928462372cc10"
           }
         ]
+      },
+      {
+        "nhom": "bieu:2937",
+        "tenNhom": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+        "lyDo": "29.37 là hormon và chất dùng chủ yếu như hormon; 56.03 là sản phẩm không dệt. Máy khớp vì câu hỏi chỉ có số mục \"II.\".",
+        "canCu": [
+          {
+            "idCau": "bieu:5603#1",
+            "trich": "Các sản phẩm không dệt, đã hoặc chưa ngâm tẩm, tráng phủ hoặc ép lớp",
+            "vanTay": "6aa89b75ed8d66c6a635204cf926d4bd5f0362a955092e21fc7c85fed8f69ced"
+          },
+          {
+            "idCau": "bieu:2937#1",
+            "trich": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+            "vanTay": "e0d7a623951c43ed6ae37707ebf491141d9fc48ac25adec204b712136888beea"
+          }
+        ]
       }
     ],
     "trucPhanNhom": [
@@ -1110,7 +1127,9 @@
           }
         ]
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "1df13afc168ed48fe8b4b4d329fad9d49bb223fe2fcbb2e5b8dfbab636b4bb00",
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: khongCanhTranh 29.37; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

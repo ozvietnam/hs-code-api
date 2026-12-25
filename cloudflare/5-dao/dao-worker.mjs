@@ -260,16 +260,6 @@ function rutThuocTinhDonViTuTen(tenSach) {
 }
 
 function coBiLoaiTruNguCanhBuoc0({ dl, nguon, vanBanBoKhoangTrang, tenThuong, cum, viTri, doDai }) {
-  for (const lt of dl.cumLoaiTru || []) {
-    const ltSach = String(lt ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-    if (!ltSach) continue;
-    if (RE_CJK.test(ltSach)) {
-      if (vanBanBoKhoangTrang.includes(ltSach.replace(/\s+/g, ''))) return true;
-    } else if (tenThuong.includes(ltSach.toLowerCase())) {
-      return true;
-    }
-  }
-
   if (viTri >= 0) {
     if (RE_CJK.test(cum)) {
       const phanSau = vanBanBoKhoangTrang.slice(viTri + doDai);
@@ -813,19 +803,6 @@ function cuuCauTruyVanCuaATuEvidenceCf(evidenceSach) {
   return (gon && gon.length >= 3 && !laChuoiRongNghia(gon)) ? gon : null;
 }
 
-function coBiCamBoiCumLoaiTruTrenTen(dl, { vanBanBoKhoangTrang, tenThuong }) {
-  for (const lt of dl.cumLoaiTru || []) {
-    const ltSach = String(lt ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-    if (!ltSach) continue;
-    if (RE_CJK.test(ltSach)) {
-      if (vanBanBoKhoangTrang.includes(ltSach.replace(/\s+/g, ''))) return true;
-    } else if (tenThuong.includes(ltSach.toLowerCase())) {
-      return true;
-    }
-  }
-  return false;
-}
-
 async function xuLyBuoc0(db, body) {
   const tenSach = String(body?.ten ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
   if (tenSach.length < 2) {
@@ -946,7 +923,7 @@ async function xuLyBuoc0(db, body) {
       if (doDai > 0 && (!buoc0TotNhat || doDai > buoc0TotNhat.doDai)) {
         buoc0TotNhat = { doDai, dl };
       }
-      if (evidenceSach && (laTenRong || !coBiCamBoiCumLoaiTruTrenTen(dl, { vanBanBoKhoangTrang, tenThuong }))) {
+      if (evidenceSach) {
         const doDaiEv = timKhopBuoc0GiuDau(dl, {
           nguon: evidenceSach,
           vanBanBoKhoangTrang: evBoKhoangTrang,
@@ -1446,7 +1423,17 @@ export function chieuThueDao5TheoThoiDiem(banGhi, { nowMs = Date.now(), origin =
         reduced: false,
         eligible: false,
         severity: 'warning',
-        noteVi: `Chính sách giảm GTGT theo 174/2025/NĐ-CP đã hết hạn ngày 2026-12-31; áp 10${KY_TU_PHAN_TRAM_DAO}.`,
+        noteVi: `Chính sách giảm GTGT theo 174/2025/NĐ-CP đã hết hạn ngày 31/12/2026; áp 10${KY_TU_PHAN_TRAM_DAO}.`,
+      };
+    }
+    // Dòng biểu nhiều mức (reduced null): chỉ mức 8 hết hạn, các mức còn lại giữ nguyên; rate là mức cao nhất, hoặc null khi có "*".
+    if (kq.vatReduction && kq.vatReduction.validUntil === '2026-12-31' && kq.vatReduction.reduced === null) {
+      const conLai = String(kq.taxVat ?? '').split('/').filter((x) => x !== '8');
+      if (kq.vatReduction.rate === null) kq.vatRate = conLai.join('/');
+      kq.vatReduction = {
+        ...kq.vatReduction,
+        severity: 'warning',
+        noteVi: `Còn các mức ${conLai.map((x) => (x === '*' ? 'không chịu thuế' : `${x}${KY_TU_PHAN_TRAM_DAO}`)).join(', ')}, tuỳ mặt hàng cụ thể, đối chiếu trước khi khai: mức giảm 8${KY_TU_PHAN_TRAM_DAO} theo 174/2025/NĐ-CP đã hết hạn ngày 31/12/2026.`,
       };
     }
     if (kq.mfnTemporary && kq.mfnTemporary.validUntil === '2026-12-31') {

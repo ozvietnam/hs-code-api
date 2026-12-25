@@ -17,7 +17,7 @@ console.error = () => {}; console.warn = () => {};
 const { classify } = require('../lib/classify');
 let pass = 0; let fail = 0;
 const check = (n, c, x = '') => { if (c) { pass += 1; console.log(`PASS ${n}`); } else { fail += 1; console.log(`FAIL ${n} ${x}`); } };
-const run = async (attrs, steps) => { script = steps; calls = []; return classify(attrs, {}); };
+const run = async (attrs, steps, opts = {}) => { script = steps; calls = []; return classify(attrs, opts); };
 
 const R1_KNIFE = { product: { nameVi: 'dao hái cau cán dài', nameEn: 'telescopic pole fruit picker knife', nameZh: '摘割槟榔刀伸缩杆', purpose: 'hái quả cau, cắt cành trên cao', mechanism: 'cơ-tay', material: 'hợp kim nhôm', evidence: { purpose: '用于摘取槟榔', mechanism: '', material: '铝合金' } }, hypotheses: [{ chapter: '82', heading4: '8201', subheading6: '820190', why: 'dụng cụ cầm tay nông nghiệp', confidence: 80 }], verify: { searchVi: ['dao hái cau', 'dụng cụ hái quả cán dài'], notesChapters: ['82'], codes8: ['82019000'], micQuery: null, unknowns: [] } };
 const KNIFE = { tenHang: '加粗防电摘割槟榔刀伸缩杆加长12米铝合金', nameZh: '加粗防电摘割槟榔刀伸缩杆加长12米铝合金', specs: '用途: 用于摘取槟榔; 材质: 铝合金' };
@@ -148,6 +148,23 @@ check('nhóm 8467 chưa kiểm → máy chủ tự bổ sung chú giải cho vò
 r = await run(KNIFE, [R1_KNIFE, BIA, BIA, BIA]);
 check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_BLOCKED + "Chưa chốt được", log ghi trần', calls.length === 3 && r.status === 'NEEDS_EXPERT' && r.nextAction?.reasonCode === 'GATE_BLOCKED' && r.missing.some((m) => /Chưa chốt được/.test(m)) && r.engine.gates.some((x) => /trần vòng sửa HS_MAX_VONG_SUA=1/.test(x.note || '')), JSON.stringify([r.status, calls.length, r.engine.gates]));
 
+// 5c. #3233: đầu ra động cơ không mang mã ngoài biểu, điểm cộng lạc đề, lời cổng viết cho AI.
+{
+  const HA = { tenHang: 'Máy đo huyết áp điện tử bắp tay Omron', congDung: 'đo huyết áp tại nhà' };
+  const R1_HA = { product: { nameVi: 'máy đo huyết áp điện tử bắp tay', nameEn: 'electronic blood pressure monitor', purpose: 'đo huyết áp tại nhà', mechanism: 'điện', material: '', evidence: {} }, hypotheses: [{ chapter: '90', heading4: '9026', subheading6: '902620', why: 'đo áp suất', confidence: 80 }, { chapter: '90', heading4: '9018', subheading6: '901890', why: 'thiết bị y tế', confidence: 70 }], verify: { searchVi: ['máy đo huyết áp'], codes8: ['90262090'], micQuery: null, unknowns: [] } };
+  const R2_HA = { decision: 'CHOT', hs: '90262090', confidence: 80, reason: 'thiết bị đo áp suất', basis: [{ stream: 'SAN_PHAM', claim: 'đo huyết áp', evidence: 'đo huyết áp tại nhà' }], conditions: [], alternatives: [{ hs: '90181990', whyNot: 'không phải thiết bị điện chẩn đoán' }, { hs: '90999990', whyNot: 'nhóm khác' }, { hs: '90189090', whyNot: 'không phải dụng cụ khám' }], questions: [] };
+  const h = await run(HA, [R1_HA, R2_HA, R2_HA, R2_HA]);
+  check('#3233 ý kiến WCO trùng 6 số không cộng điểm, không ghi đã xác minh', h.results[0]?.hs === '90262090' && h.results[0].confidence === 80 && !h.results[0].basis.some((b) => b.stream === 'WCO'), JSON.stringify(h.results[0]));
+  const thay = [...h.results.slice(1), ...h.dossier.alternatives].map((x) => x.hs);
+  check('#3233 mã thay thế ngoài biểu (90181990) lùi về phân nhóm có thật, phân nhóm cũng không có (909999) thì bỏ; mã trong biểu giữ nguyên', thay.includes('901819') && thay.includes('90189090') && !thay.some((x) => /90181990|9099/.test(x)) && new Set(h.dossier.alternatives.map((x) => x.hs)).size === h.dossier.alternatives.length && h.dossier.alternatives[0].downgradedFrom === '90181990' && !/90181990|9099/.test(JSON.stringify([h.review, h.nextAction])), JSON.stringify([thay, h.review]));
+
+  const PN_LA = { ...BIA, hs: '730700', basis: [], reason: 'phụ kiện ống' };
+  const la = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA]);
+  const choKhach = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA], { choKhach: true });
+  check('#3233 AI chọn phân nhóm không có trong biểu: cổng cứng giữ nguyên, người đo và ERP thấy đúng lý do; khách nhận câu chung, không nhận lời cổng viết cho AI', la.engine.gates.some((x) => x.blocks.includes('MA_KHONG_TON_TAI')) && la.missing.some((x) => /Phân nhóm 730700 không có trong biểu thuế/.test(x))
+    && choKhach.missing.filter((x) => /^Chưa chốt được: Hồ sơ chưa đủ căn cứ/.test(x)).length === 1 && !/730700|không có trong biểu thuế|đọc lại rồi quyết|bạn chọn/.test(JSON.stringify([choKhach.missing, choKhach.nextAction, choKhach.results])), JSON.stringify([la.missing, choKhach.missing, choKhach.nextAction]));
+}
+
 // 5b. Điều kiện phủ định CHƯA RÕ ("Hàng KHÔNG phải kéo…") không thành câu hỏi cho khách
 r = await run(KNIFE, [R1_KNIFE, { decision: 'CHOT', hs: '82019000', confidence: 85, reason: 'x', basis: [{ stream: 'SAN_PHAM', claim: 'hái cau', evidence: '用于摘取槟榔' }], conditions: [{ fact: 'Hàng KHÔNG phải kéo cắt cành có vòng xỏ ngón tay', status: 'UNKNOWN', evidence: '' }, { fact: 'Vận hành bằng tay, không có động cơ', status: 'UNKNOWN', evidence: '' }, { fact: 'Chiều dài cán', status: 'UNKNOWN', evidence: '' }], alternatives: [], questions: [] }]);
 check('điều kiện phủ định không thành câu hỏi; điều kiện khẳng định (kể cả có chữ "không" bên trong) thì có', r.missing.some((m) => /Chiều dài cán/.test(m)) && r.missing.some((m) => /Vận hành bằng tay/.test(m)) && !r.missing.some((m) => /KHÔNG phải kéo/.test(m)), JSON.stringify(r.missing));
@@ -256,11 +273,38 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   gth = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: true });
   check('trang lạc bị bỏ khỏi pages, giữ cùng chương, đồng thuận 8536, queryKind name', gth.mic?.pages.length === 2 && gth.mic.droppedOffChapter === 1 && gth.mic.consensus.heading4 === '8536' && gth.mic.queryKind === 'name' && !/Fishing Rod/.test(gth.pack), JSON.stringify(gth.mic));
   micMod.micLookup = savedMic;
-  // 8c2. Khối chính sách luôn ghi "không có yêu cầu quản lý bắt buộc" kể cả mã phải xin phép: bật HS_GOI_BO_CHINH_SACH thì bỏ hẳn, phần khác của gói giữ nguyên.
-  const doi = async (co) => { const cu = process.env.HS_GOI_BO_CHINH_SACH; if (co) process.env.HS_GOI_BO_CHINH_SACH = co; else delete process.env.HS_GOI_BO_CHINH_SACH; const { pack } = await gather(R1_SOCKET, { tenHang: '86型墙壁暗装电源插座', nameZh: '86型墙壁暗装电源插座' }, { micAllowed: false }); if (cu === undefined) delete process.env.HS_GOI_BO_CHINH_SACH; else process.env.HS_GOI_BO_CHINH_SACH = cu; return pack; };
-  const [tat, bat] = [await doi(''), await doi('on')];
-  check('bật HS_GOI_BO_CHINH_SACH: gói vòng 2 không còn câu sai về chính sách', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat), bat.slice(0, 200));
-  check('bật HS_GOI_BO_CHINH_SACH: các khối khác của gói còn đủ', ['HỒ SƠ GỐC', 'GIẢ THUYẾT VÒNG 1', 'CHÚ GIẢI', 'TIỀN LỆ OZ'].every((k) => bat.includes(k)));
+  // 8c2. HS_GOI_CAY_BIEU (mặc định TẮT): gói vòng 2 in trọn cây biểu đủ tiêu đề cha, bỏ khối chính sách luôn ghi sai; sổ tay, cổng và số lượt AI như cũ.
+  const { headingBlock } = require('../lib/engine-loop.js');
+  const { taxData } = require('../lib/data.js');
+  const voiCo = async (co, fn) => {
+    const cu = [process.env.HS_GOI_CAY_BIEU, process.env.HS_SO_TAY];
+    process.env.HS_SO_TAY = 'full'; if (co) process.env.HS_GOI_CAY_BIEU = 'on'; else delete process.env.HS_GOI_CAY_BIEU;
+    try { return await fn(); } finally { ['HS_GOI_CAY_BIEU', 'HS_SO_TAY'].forEach((k, i) => { if (cu[i] === undefined) delete process.env[k]; else process.env[k] = cu[i]; }); }
+  };
+  const goi = (co, r1, them = {}) => voiCo(co, async () => (await gather(r1, { tenHang: 'ổ cắm', ...them }, { micAllowed: false })).pack);
+  const khoi = (co, h4) => voiCo(co, () => headingBlock(h4, ''));
+  const cay = (k) => k.split(/\n {2}Cây biểu thuế nhóm .*:\n/)[1].split('\n');
+  const truocBieu = (k) => k.split(/\n {2}(?:Cây biểu thuế nhóm|Dòng biểu thuế \()/)[0];
+  const [tat, bat] = [await goi(false, R1_SOCKET), await goi(true, R1_SOCKET)];
+  check('bật HS_GOI_CAY_BIEU: không còn câu sai về chính sách; sổ tay y như khi tắt; tắt thì không có cây', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat) && !/Cây biểu thuế/.test(tat) && truocBieu(bat) === truocBieu(tat) && truocBieu(await khoi(true, '2304')) === truocBieu(await khoi(false, '2304')) && /TIỀN LỆ OZ/.test(bat));
+  // Các tiêu đề cha của một mã, đọc lại từ chính chữ AI nhận: dòng gần nhất phía trên thụt ít hơn. Trạm nghiền đá từng ra 847410; bép hàn #3231 ra 85159029;
+  // túi PE/PA/EVOH #3148 ra 39232119, vì danh sách cũ chỉ có tên dòng cuối. 98.08: dòng tiêu đề mang lại mã nhóm.
+  const chaCua = async (ma) => {
+    const L = cay(await khoi(true, ma.slice(0, 4))); const thut = (l) => /^ */.exec(l)[0].length; const cha = [];
+    let i = L.findIndex((l) => l.trim().startsWith(`${ma} `));
+    for (let g = i < 0 ? 0 : thut(L[i]); i > 0 && g > 0; i -= 1) if (thut(L[i - 1]) < g) { cha.unshift(L[i - 1].trim()); g = thut(L[i - 1]); }
+    return cha.join(' > ');
+  };
+  const CHA = { 84742011: /847420 Máy nghiền hoặc xay: > Hoạt động bằng điện:$/, 85159029: /tấm mạch in/, 85159090: /851590 Bộ phận:$/, 39232119: /392321 [^>]*etylen: > Túi vô trùng/, 39232199: /392321 [^>]*etylen: > Loại khác:$/, 98080090: /^9808 [^>]*> Loại khác:$/ };
+  const saiCha = []; for (const [ma, re] of Object.entries(CHA)) { const c = await chaCua(ma); if (!re.test(c)) saiCha.push([ma, c]); }
+  check('cây biểu: dòng 8 số cùng tên phân biệt được bằng tiêu đề cha', !saiCha.length, JSON.stringify(saiCha));
+  const thieu = []; for (const h4 of ['8703', '8704', '9849', '9811', '0501']) { const L = cay(await khoi(true, h4)); const ma = Object.keys(taxData).filter((k) => k.startsWith(h4)); if (ma.some((m) => L.filter((l) => l.trim().startsWith(`${m} `)).length !== 1)) thieu.push(h4); }
+  check('cây in trọn, mỗi dòng 8 số đúng một lần, kể cả nhóm dài và dòng lặp ở Chương 98; dòng cùng chữ ở 98.11 kèm mã hàng tương ứng', !thieu.length && (await khoi(true, '9811')).match(/^ 981100[19]0 .*mã hàng tương ứng: \d/gm)?.length === 2, JSON.stringify(thieu));
+  const R1_BIA = { ...R1_SOCKET, hypotheses: [{ chapter: '84', heading4: '8474', subheading6: '847412', why: 'x', confidence: 80 }, { chapter: '84', heading4: '8474', subheading6: '847420', why: 'y', confidence: 60 }] };
+  r = await voiCo(true, () => run({ tenHang: 'trạm nghiền đá' }, [R1_BIA, { decision: 'CHOT', hs: '84742011', confidence: 80, reason: 'x', basis: [], conditions: [], alternatives: [], questions: [] }]));
+  check('phân nhóm 6 số vòng 1 nêu mà biểu không có (847412) bị bỏ trống ở gói và ở hồ sơ trả ra, mã có thật giữ nguyên; tắt thì giữ cả hai', !/847412/.test(calls[1].user) && r.dossier.hypotheses.map((h) => h.subheading6).join() === ',847420' && /847412/.test(await goi(false, R1_BIA)));
+  const ncc = (p) => p.slice(p.indexOf('NHÀ CUNG CẤP KHAI HS'));
+  check('nhà cung cấp khai mã: nhóm đã có cây thì trỏ về cây, không in lại danh sách phẳng; tắt thì in như cũ', !/^ {4}\d{8} /m.test(ncc(await goi(true, R1_SOCKET, { supplierHs: '8703800099' }))) && /phân nhóm 870380: xem cây/.test(await goi(true, R1_SOCKET, { supplierHs: '8703800099' })) && /phân nhóm 870380:\n {4}87038011 /.test(await goi(false, R1_SOCKET, { supplierHs: '8703800099' })));
 }
 
 // 8d. Backlog 09 bước 2: 3 truy vấn made-in-china bắn ĐỒNG THỜI (không xếp hàng chờ nhau) nhưng vẫn
@@ -461,115 +505,15 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   check('dòng ngược lời khách, không có dòng thay mà đang hỏi thêm: vẫn báo người xem', rh2.results[0]?.hs !== '84146011' || (rh2.review?.needed === true && rh2.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach')), JSON.stringify([rh2.status, rh2.results.map((x) => [x.hs, x.confidence]), rh2.review]));
   check('dòng ngược lời khách, không có dòng thay: cần người xem, có lý do và cảnh báo, tin cậy không quá 60', rh.results[0]?.hs !== '84146011' || (rh.review?.needed === true && /Khách nói rõ/.test(rh.review.reasons.join(' ')) && rh.antiPatternWarnings?.some((w) => w.id === 'dong-nguoc-loi-khach') && rh.results[0].confidence <= 60), JSON.stringify([rh.status, rh.results.map((x) => [x.hs, x.confidence]), rh.review, rh.antiPatternWarnings]));
 
-// ── OZV-398: dàn mục chú giải noteOutline trong headingBlock (thay clip 450 làm 203/235 nhóm mất mục con) ──
+// ── Sổ tay tắt: khối nhóm in trọn chú giải chi tiết từ kho luật gốc, không còn chữ AI viết (GỒM / KHÔNG GỒM / LOẠI TRỪ của kho cũ) ──
 {
-  const fs = require('fs');
-  const { gather, noteOutline, headingBlock } = require('../lib/engine-loop.js');
-  const g9503 = await gather(R1_TOY, TOY, { micAllowed: false });
-  const blk9503 = (headingBlock('9503', 'đồ chơi') || '').normalize('NFC');
-  const pack9503 = (g9503.pack || '').normalize('NFC');
-  check('noteOutline: nhóm 9503 trong gói vòng 2 giữ "(D) Đồ chơi khác" và các mục con (vii) khinh khí cầu và diều, (viii) vũ khí đồ chơi, (x) xe cút-kít, (xi) đèn ảo thuật',
-    ['(D) Đồ chơi khác', 'Khinh khí cầu và diều đồ chơi', 'vũ khí đồ chơi', 'xe cút-kít', 'đèn ảo thuật'].every((kw) => blk9503.includes(kw) && pack9503.includes(kw)),
-    blk9503.slice(0, 400));
-
-  const cgh = JSON.parse(fs.readFileSync('data/chu-giai-heading.json', 'utf8'));
-  const clip450 = (s) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > 450 ? `${t.slice(0, 450)}…` : t; };
-  const patTrueSrc = /(?:^|(?<=[.;:…]\)?)\s)\((?:[A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s/g;
-  const patTrueOut = /(?:^\s*|\n\s*|(?<=[.;:…]\)?)\s)\((?:[A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s/g;
-  const patAll = /\((?:[A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s/g;
-  const demChu = (s) => String(s || '').replace(/…/g, '').replace(/\s+/g, ' ').trim().length;
-  let tot = 0; let lostClip = 0; let lostOut = 0; let chi1Clip = 0; let chi1Out = 0; let rescuedGe2 = 0; let nonVerbatim = 0;
-  let khongMuc = 0; let nhomBiMatChu = 0; let tongKyTuMat = 0;
-  let soNhomNganHonNen = 0; let tongKyTuMatToanBo = 0;
-  let soNhomNenNguyenVenBiCat = 0; let tongKyTuMatNenNguyenVen = 0;
-  let dongCheDoiCau = 0; const nhomCheDoiCau = new Set();
-  let dongKetThucGiuaChuKhongEllipsis = 0; let dongCatDoiSoHS = 0;
-  const hs5Split = [];
-  for (const [code, h] of Object.entries(cgh)) {
-    const bg = String(h.bao_gom || '').replace(/\s+/g, ' ').trim();
-    if (!bg) continue;
-    const out = noteOutline(h.bao_gom);
-    const cu450 = clip450(bg);
-    const lenOut = demChu(out);
-    const lenCu = demChu(cu450);
-    if (lenOut < lenCu) {
-      soNhomNganHonNen += 1;
-      tongKyTuMatToanBo += lenCu - lenOut;
-      if (bg.length <= 450) {
-        soNhomNenNguyenVenBiCat += 1;
-        tongKyTuMatNenNguyenVen += lenCu - lenOut;
-      }
-    }
-    if ((bg.match(patAll) || []).length < 2) {
-      khongMuc += 1;
-      if (lenOut < lenCu) {
-        nhomBiMatChu += 1;
-        tongKyTuMat += lenCu - lenOut;
-      }
-    }
-    for (const line of out.split('\n')) {
-      const s = line.replace(/^\s+/, '');
-      const clean = s.trim().replace(/…+$/, '');
-      if (clean && !bg.includes(clean)) nonVerbatim += 1;
-      if (/^\((?:[A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s/.test(clean)) {
-        const idx = bg.indexOf(clean);
-        if (idx > 0 && /[a-zà-ỹ,]/.test(bg.slice(0, idx).trimEnd().slice(-1))) {
-          dongCheDoiCau += 1;
-          nhomCheDoiCau.add(code);
-        }
-      }
-      if (!s || s.endsWith('…')) continue;
-      const i = bg.indexOf(s);
-      if (i >= 0 && i + s.length < bg.length) {
-        const ke = bg[i + s.length];
-        if (ke !== ' ') dongKetThucGiuaChuKhongEllipsis += 1;
-        if (/\d[\d.]?$/.test(s) && /\d/.test(ke)) {
-          dongCatDoiSoHS += 1;
-          if (['1515', '3404', '4802', '6103', '7905'].includes(code)) hs5Split.push(`${code}:${s.slice(-20)}|${bg.slice(i + s.length, i + s.length + 6)}`);
-        }
-      }
-    }
-    const mAll = bg.match(patTrueSrc) || [];
-    if (mAll.length >= 2) {
-      tot += 1;
-      const mCl = (cu450.match(patTrueSrc) || []).length;
-      const mOu = (out.match(patTrueOut) || []).length;
-      if (mCl < mAll.length) lostClip += 1;
-      if (mOu < mAll.length) lostOut += 1;
-      if (mCl <= 1) chi1Clip += 1;
-      if (mOu <= 1) chi1Out += 1;
-      if (mCl <= 1 && mOu >= 2) rescuedGe2 += 1;
-    }
-  }
-  check('noteOutline: trên 448 nhóm có ≥ 2 đầu mục thật, số nhóm mất mục giảm mạnh (400 → ≤ 27) và nhóm chỉ còn ≤ 1 mục về 0 (239 → 0)',
-    tot === 448 && rescuedGe2 >= 200 && lostOut <= 27 && lostOut < lostClip && chi1Out === 0,
-    JSON.stringify({ tot, lostClip, lostOut, chi1Clip, chi1Out, rescuedGe2 }));
-  const gom1212 = (headingBlock('1212', 'hàng mẫu') || '').split('\n').find((l) => l.includes('GỒM:')) || '';
-  check('noteOutline: chống hồi quy nhóm không-mục — headingBlock("1212") giữ ≥ 440 ký tự GỒM và 0/328 nhóm dưới 2 mục mất chữ so với clip(450)',
-    gom1212.length >= 440 && khongMuc === 328 && nhomBiMatChu === 0 && tongKyTuMat === 0,
-    JSON.stringify({ gom1212Len: gom1212.length, khongMuc, nhomBiMatChu, tongKyTuMat }));
-  check('noteOutline: 0 dòng kết thúc giữa chữ mà không có dấu … trên toàn bộ 1.269 nhóm',
-    dongKetThucGiuaChuKhongEllipsis === 0,
-    JSON.stringify({ dongKetThucGiuaChuKhongEllipsis }));
-  check('noteOutline: với 5 nhóm 1515/3404/4802/6103/7905 (và toàn biểu), không dòng nào kết thúc bằng chữ số mà ký tự kế tiếp trong nguồn là chữ số',
-    hs5Split.length === 0 && dongCatDoiSoHS === 0,
-    JSON.stringify({ hs5Split, dongCatDoiSoHS }));
-  check('noteOutline: 0 dòng bắt đầu bằng dấu mục mà chữ liền trước trong nguồn là chữ thường/dấu phẩy (chống chẻ đôi câu luật 135 nhóm)',
-    dongCheDoiCau === 0 && nhomCheDoiCau.size === 0,
-    JSON.stringify({ dongCheDoiCau, soNhomCheDoiCau: nhomCheDoiCau.size }));
-  check('noteOutline: 0 nhóm có đầu ra ngắn hơn clip(450) trên toàn bộ 815 nhóm có bao_gom (kể cả 22 nhóm nền giữ nguyên vẹn)',
-    soNhomNganHonNen === 0 && tongKyTuMatToanBo === 0 && soNhomNenNguyenVenBiCat === 0 && tongKyTuMatNenNguyenVen === 0,
-    JSON.stringify({ soNhomNganHonNen, tongKyTuMatToanBo, soNhomNenNguyenVenBiCat, tongKyTuMatNenNguyenVen }));
-  const gom5212 = (headingBlock('5212', 'vải dệt thoi') || '').split('\n').find((l) => l.includes('GỒM:')) || '';
-  check('noteOutline: headingBlock("5212") giữ ≥ 440 ký tự GỒM (nguồn 445 ký tự, nền giữ nguyên vẹn)',
-    gom5212.length >= 440,
-    JSON.stringify({ gom5212Len: gom5212.length }));
-  const t0 = Date.now();
-  const redosOut = noteOutline(Array.from({ length: 40000 }, (_, i) => `(xviii) muc_${i}.`).join(' '));
-  const redosMs = Date.now() - t0;
-  check('noteOutline: trích nguyên văn 100% trên toàn bộ 1.269 nhóm và chịu chuỗi dài đối kháng 40.000 từ lặp < 2 giây',
-    nonVerbatim === 0 && redosMs < 2000 && redosOut.length <= 1801,
-    JSON.stringify({ nonVerbatim, redosMs, len: redosOut.length }));
+  const { gather, headingBlock } = require('../lib/engine-loop.js');
+  const { chuGiaiNhom } = require('../lib/chu-giai-goc.js');
+  const nhom = [...new Set(Object.keys(require('../lib/data.js').taxData).map((k) => k.slice(0, 4)))].filter((h) => chuGiaiNhom(h));
+  const hong = nhom.filter((h) => { const k = headingBlock(h, ''); return !k.includes(`\n${chuGiaiNhom(h)}\n`) || /^ {2}(?:Phạm vi|GỒM|KHÔNG GỒM|LOẠI TRỪ): /m.test(k); });
+  check(`sổ tay tắt: ${nhom.length} nhóm đều in trọn chú giải chi tiết nguyên văn`, nhom.length >= 1228 && !hong.length, JSON.stringify([hong.length, hong.slice(0, 5)]));
+  const pack9503 = (await gather(R1_TOY, TOY, { micAllowed: false })).pack.normalize('NFC');
+  check('sổ tay tắt: gói vòng 2 của đồ chơi có đủ mục con của 95.03 (D)', ['(D) Đồ chơi khác', 'Khinh khí cầu và diều đồ chơi', 'vũ khí đồ chơi', 'xe cút-kít', 'đèn ảo thuật'].every((kw) => pack9503.includes(kw)), pack9503.slice(0, 300));
 }
 
 // ── OZV-1520: chup() số đo sống gắn vào opts.doTienTrinh — QUA_GIO + debug không vứt số đo lúc chậm nhất ──
@@ -607,30 +551,3 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);
 
-// ── GĐ1 (#377): tầng ứng viên embedding — tín hiệu vào gói vòng 2, không đổi mã ──
-{
-  const savedPool = require('../lib/embed-pool.js').poolNhom;
-  const embedPoolMod = require('../lib/embed-pool.js');
-  const POOL_STUB = { nhom4: [{ ma: '8414', diem: 0.93 }, { ma: '8509', diem: 0.81 }, { ma: '8415', diem: 0.79 }], nhom6: [{ ma: '841451', diem: 0.91 }], model: 'stub' };
-  embedPoolMod.poolNhom = async () => ({ ...POOL_STUB });
-  process.env.HS_EMBED_POOL = 'on';
-
-  const R1_QUAT = { product: { nameVi: 'quạt thông gió gia dụng', purpose: 'hút khí', mechanism: 'điện', material: 'nhựa', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: '85', heading4: '8509', subheading6: '850980', why: 'thiết bị điện gia dụng', confidence: 70 }], verify: { searchVi: ['quạt thông gió'], codes8: ['85098090'], micQuery: null, unknowns: [] } };
-  const CHOT = { decision: 'CHOT', hs: '85098090', confidence: 75, reason: 'thiết bị điện gia dụng', basis: [{ stream: 'SAN_PHAM', claim: 'quạt', evidence: '换气扇' }], conditions: [], alternatives: [], questions: [] };
-  let rPool = await run({ tenHang: '家用排气扇 厨房卫生间换气扇 静音', nameZh: '家用排气扇 厨房卫生间换气扇 静音', specs: '功率: 30W; 用途: 厨房排气' }, [R1_QUAT, CHOT]);
-
-  check('GĐ1: gói vòng 2 có khối ỨNG VIÊN NHÓM + điểm số', calls.some((c) => /ỨNG VIÊN NHÓM/.test(c.user) && /8414\(0.93\)/.test(c.user)), '');
-  check('GĐ1: nhóm pool top-3 (8414) được nạp CHÚ GIẢI (nhóm ngoài giả thuyết 8509)', calls.some((c) => /8414/.test(c.user) && /CHÚ GIẢI/.test(c.user) && c.user.indexOf('8414') < c.user.indexOf('CHÚ GIẢI') === false || /8414/.test(c.user.split('CHÚ GIẢI')[1] || '')), '');
-  check('GĐ1: response có dossier.embedPool + phases.embedMs', rPool.dossier?.embedPool?.nhom4?.length === 3 && typeof rPool.engine?.phases?.embedMs === 'number', JSON.stringify(rPool.dossier?.embedPool));
-  check('GĐ1: mã chọn không đổi (tín hiệu không phải quyết định)', rPool.results?.[0]?.hs === '85098090', JSON.stringify(rPool.results?.[0]?.hs));
-
-  // Lỗi pool → engine vẫn chạy như cũ, không có khối tín hiệu
-  embedPoolMod.poolNhom = async () => { throw new Error('model lỗi'); };
-  let rErr = await run({ tenHang: '家用排气扇 厨房卫生间换气扇 静音', nameZh: '家用排气扇 厨房卫生间换气扇 静音', specs: '功率: 30W; 用途: 厨房排气' }, [R1_QUAT, CHOT]);
-  check('GĐ1: pool lỗi → không crash, không khối tín hiệu, mã giữ nguyên', rErr.results?.[0]?.hs === '85098090' && !calls.some((c) => /ỨNG VIÊN NHÓM/.test(c.user)), JSON.stringify(rErr.results?.[0]?.hs));
-
-  delete process.env.HS_EMBED_POOL;
-  embedPoolMod.poolNhom = savedPool;
-  let rOff = await run({ tenHang: '家用排气扇 厨房卫生间换气扇 静音', nameZh: '家用排气扇 厨房卫生间换气扇 静音', specs: '功率: 30W; 用途: 厨房排气' }, [R1_QUAT, CHOT]);
-  check('GĐ1: cờ TẮT → không khối tín hiệu (hành vi cũ nguyên vẹn)', !calls.some((c) => /ỨNG VIÊN NHÓM/.test(c.user)), '');
-}

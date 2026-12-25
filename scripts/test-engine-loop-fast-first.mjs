@@ -76,24 +76,14 @@ const ozKhopCao = async () => ({ items: [{ hsCode: '82019000', tenHang: 'Dao há
 }
 
 // (c2) CỜ BẬT + còn dữ kiện chưa rõ (r1.verify.unknowns) ⇒ fast-first từ chối (lyDo).
-// OZV-1269: gon mặc định BẬT + unknowns ⇒ early-exit HOI bỏ lời GIR (1 lời AI, NEED_FACTS) — đúng mục tiêu A3 khi MiniMax khoẻ.
+// ⇒ leo sâu: vòng 2 vẫn chạy (#3222: vòng 1 khai điều chưa rõ không phải lý do bỏ vòng 2).
 {
   ozMod.searchOzByKeyword = ozKhopCao;
   const R1ChuaRo = { ...R1_RO, verify: { ...R1_RO.verify, unknowns: ['cơ-tay hay điện'] } };
   const r = await run(DAO, [R1ChuaRo, CHOT2]);
-  check('(c2) CÒN UNKNOWN: 1 lời AI (early-exit HOI) + lyDo con-du-kien-chua-ro', calls.length === 1 && /con-du-kien-chua-ro/.test(r.engine.fastFirst?.lyDo || ''), JSON.stringify([calls.length, r.engine.fastFirst]));
-  check('(c2) CÒN UNKNOWN: NEED_FACTS + earlyExitHoi trong gates', r.status === 'NEED_FACTS' && (r.engine.gates || []).some((g) => g.earlyExitHoi === true), JSON.stringify([r.status, r.engine.gates?.slice(-2)]));
+  check('(c2) CÒN UNKNOWN: 2 lời AI + lyDo con-du-kien-chua-ro', calls.length === 2 && /con-du-kien-chua-ro/.test(r.engine.fastFirst?.lyDo || ''), JSON.stringify([calls.length, r.engine.fastFirst]));
+  check('(c2) CÒN UNKNOWN: mã theo vòng 2', r.results[0]?.hs === '82019000', JSON.stringify([r.status, r.results?.[0]?.hs]));
 }
-// (c2b) gon TẮT + unknowns ⇒ không early-exit → leo sâu GIR (2 lời AI) như hợp đồng OZV-570 cũ.
-{
-  process.env.HS_GON_DAU_RA = 'off';
-  ozMod.searchOzByKeyword = ozKhopCao;
-  const R1ChuaRo = { ...R1_RO, verify: { ...R1_RO.verify, unknowns: ['cơ-tay hay điện'] } };
-  const r = await run(DAO, [R1ChuaRo, CHOT2]);
-  delete process.env.HS_GON_DAU_RA;
-  check('(c2b) gon=off + UNKNOWN: 2 lời AI + lyDo con-du-kien-chua-ro', calls.length === 2 && /con-du-kien-chua-ro/.test(r.engine.fastFirst?.lyDo || ''), JSON.stringify([calls.length, r.engine.fastFirst]));
-}
-
 // (c3) CỜ BẬT + KHÔNG nguồn độc lập (tiền lệ Oz không khớp đủ) ⇒ leo sâu.
 {
   ozMod.searchOzByKeyword = async () => ({ items: [{ hsCode: '82019000', tenHang: 'Dao hái cau伸缩杆', ozCount: 5, matchCoverage: 40 }] });

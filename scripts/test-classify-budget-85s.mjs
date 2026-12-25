@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 for (const k of [
   'CLASSIFY_BUDGET_MS', 'LOOP_R1_TIMEOUT_MS', 'LOOP_R2_TIMEOUT_MS', 'LOOP_THINKING_OFF_TIMEOUT_MS',
   'HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'HS_CLASSIFY_FAST_FIRST', 'HS_SO_TAY', 'HS_SO_TAY_DONG',
-  'HS_EMBED_POOL', 'ZAI_WEB_FACTS', 'ZAI_SEARCH_KEY', 'MIC_OFF', 'LOOP_PROVIDER',
+  'ZAI_WEB_FACTS', 'ZAI_SEARCH_KEY', 'MIC_OFF', 'LOOP_PROVIDER',
 ]) delete process.env[k];
 process.env.HS_CLASSIFY_CROSSCHECK = '0';
 process.env.HS_SOTAY_RUNTIME = 'false';

@@ -2,6 +2,7 @@
   "phienBan": 1,
   "moTa": "Bảng cờ HS_* — nguồn sự thật về cờ của hs-code-api (docs/luat-duong-khach.md L1, L5, L8). Cổng máy: scripts/test-bang-co.mjs.",
   "cachDoc": {
+    "ten": "Đổi nghĩa một giá trị đang đặt trên máy thật thì phải đổi TÊN cờ: giữ tên cũ là vừa triển khai đã chạy nghĩa mới mà không ai bật (#3347).",
     "macDinh": "Giá trị có hiệu lực khi KHÔNG đặt biến.",
     "macDinhBat": "true = không đặt biến thì tính năng đang chạy. Chỉ có ở cờ kiểu công tắc / chế độ.",
     "dockerfile": "Giá trị Dockerfile đặt sẵn bằng ENV (máy thật chạy giá trị này trừ khi hs.env ghi đè).",
@@ -27,8 +28,10 @@
   "tenNgoaiMa": {
     "ghiChu": "Tên HS_* có trong tài liệu vận hành nhưng lib/, api/, server.js không đọc (script đọc, hoặc chỉ là ví dụ). Mỗi tên ghi tệp đọc nó; cổng kiểm tệp đó còn nhắc tên.",
     "ten": {
+      "HS_BUOC_0_TRA_WEB": "scripts/test-noi-dieu-tra-buoc-0.mjs",
       "HS_LLM_COST_RETENTION_DAYS": "scripts/prune-runtime-logs.mjs",
-      "HS_QD2079_FILE": "scripts/nap-qd2079.mjs"
+      "HS_QD2079_FILE": "scripts/nap-qd2079.mjs",
+      "HS_SO_TAY_GIU_LOAI_TRU": "scripts/test-so-tay-gates.mjs"
     }
   },
   "co": [
@@ -153,26 +156,12 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Chặn OZV-590 tự ý đôn đáp án HOI dừng sớm vòng 1 (hoặc dòng vét/tên loại chung còn câu hỏi thiếu) thành CHOT 85 điểm, và nối tiêu chí phân nhóm 6 số (duong-do-thi.js#xuong6) vào kiemPhanNhomEarlyHoi để đổi phân nhóm hoặc leo vòng 2 khi phân nhóm 6 số vòng 1 bị loại cứng hay rơi nhánh '… khác' trong khi phân nhóm đứng trước đã thoả ngưỡng số (#2694).",
+      "mucDich": "Khi vòng 2 trả HOI: chặn bước chốt dòng 8 số tất định tự ý đôn thành CHOT 85 điểm nếu vòng 1 còn unknowns, hoặc dòng chốt được chỉ là dòng vét / tên loại chung mà vòng 2 còn câu hỏi (#2694).",
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_CHAN_CHOT_DONG_HOI_R1 ?? '').trim().toLowerCase());"
       },
-      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên ca động cơ DC 24V 3,5 W và bộ mẫu phân loại có dừng sớm hỏi (L1, L11); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
-    },
-    {
-      "ten": "HS_CHE_DO_EARLY_EXIT_HOI",
-      "macDinh": "tắt (mac-dinh = giữ nguyên origin/main; tat = tắt riêng bước dừng sớm earlyExitHoiTuR1; tach-ung-vien = chỉ dừng sớm khi có từ 2 ứng viên và unknown thật sự tách tiêu chí)",
-      "macDinhBat": false,
-      "loai": "che-do",
-      "doiQuyetDinhLLM": true,
-      "chu": "mac-agy",
-      "mucDich": "#3222 B0 + B1: mặc định TẮT (mac-dinh, SHA-256 giống hệt origin/main). Khi đặt 'tat' (B0): bỏ riêng bước earlyExitHoiTuR1 (giữ HS_GON_DAU_RA, earlyExitChotTuConflict và maDuKien) để đi thẳng vòng 2. Khi đặt 'tach-ung-vien' (B1): chỉ cho phép dừng sớm vòng 1 khi r1.hypotheses có từ 2 nhóm hoặc phân nhóm hợp lệ khác nhau, loại bỏ unknown thuộc trường khai (model, hãng, kích thước...), và giữ lại unknown thật sự khớp tiêu chí phân biệt giữa các ứng viên; mọi ca còn lại đi vòng 2.",
-      "chungCu": {
-        "tep": "lib/loc-dung-som-hoi.js",
-        "doan": "process.env.HS_CHE_DO_EARLY_EXIT_HOI ?? '').trim().toLowerCase();"
-      },
-      "dieuKienBat": "ĐANG TẮT mặc định (L1). Khi tắt khớp SHA-256 đầu ra với origin/main. Sau khi gộp, QT đo trên 1.484 dòng ERP bằng chuỗi mô hình thật qua Cổng thật với HS_CHE_DO_EARLY_EXIT_HOI=tat (B0) rồi so với HS_CHE_DO_EARLY_EXIT_HOI=tach-ung-vien (B1) theo mục tiêu #3222."
+      "dieuKienBat": "ĐANG TẮT trên máy thật, CHƯA đo qua Cổng thật. QT/GĐ đo bằng chuỗi mô hình máy thật (MiniMax) qua Cổng thật trên bộ mẫu có vòng 2 trả HOI (L1); không xấu đi thì bật HS_CHAN_CHOT_DONG_HOI_R1=on."
     },
     {
       "ten": "HS_CHE_DO_GIAM_HOI_THUA",
@@ -182,7 +171,7 @@
       "doiQuyetDinhLLM": true,
       "chu": "hitachi-agy",
       "the": "#3221",
-      "mucDich": "Công tắc chế độ gộp 3 cơ chế giảm hỏi thừa (#3221, B2 của #3222): (1) loc-unknowns: lọc tất định r1.verify.unknowns trước earlyExitHoi khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI; (2) tu-tra-loi-dong8: tự trả lời tất định câu DONG_8 từ trích nguyên văn đối chiếu điều kiện dòng biểu thuế và nhánh máy cùng nhóm (vết laDong:<8> / la_<id>); (3) tach-truong-khai: tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) sang hoiTheoSoTay.truongKhaiThieu và nâng NEED_FACTS -> REVIEW qua đủ 6 cổng an toàn trong lib/engine-loop.js.",
+      "mucDich": "Công tắc chế độ gộp 3 cơ chế giảm hỏi thừa (#3221, B2 của #3222): (1) loc-unknowns: lọc tất định r1.verify.unknowns trước khi chốt dòng 8 số (một mình không đổi kết quả; chỉ có tác dụng cùng (2), (3) hoặc HS_CHAN_CHOT_DONG_HOI_R1) khi mọi vế đều là metadata không chia mã hoặc có bằng chứng nguyên văn trong văn bản gốc có căn cứ / đủ máy đích theo Chú giải 2(b) Phần XVI; (2) tu-tra-loi-dong8: tự trả lời tất định câu DONG_8 từ trích nguyên văn đối chiếu điều kiện dòng biểu thuế và nhánh máy cùng nhóm (vết laDong:<8> / la_<id>); (3) tach-truong-khai: tách câu TRUONG_KHAI (TT 39/2018, batBuoc:false) sang hoiTheoSoTay.truongKhaiThieu và nâng NEED_FACTS -> REVIEW qua đủ 6 cổng an toàn trong lib/engine-loop.js.",
       "chungCu": {
         "tep": "lib/compliance-data.js",
         "doan": "const raw = String(process.env.HS_CHE_DO_GIAM_HOI_THUA ?? '').trim().toLowerCase();"
@@ -434,31 +423,6 @@
       }
     },
     {
-      "ten": "HS_EMBED_INDEX",
-      "macDinh": "(trống) = data/gd0/index-e5-small.json",
-      "loai": "duong-dan",
-      "doiQuyetDinhLLM": false,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Tệp chỉ mục embedding.",
-      "chungCu": {
-        "tep": "lib/embed-pool.js",
-        "doan": "process.env.HS_EMBED_INDEX || dataReadPath('gd0/index-e5-small.json');"
-      }
-    },
-    {
-      "ten": "HS_EMBED_POOL",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Thêm ứng viên từ tìm kiếm embedding vào gói vòng 2. Chỉ \"on\" mới bật.",
-      "chungCu": {
-        "tep": "lib/embed-pool.js",
-        "doan": "process.env.HS_EMBED_POOL !== 'on') return null;"
-      }
-    },
-    {
       "ten": "HS_EVAL_EXCLUDE_HOLDOUT",
       "macDinh": "tắt",
       "macDinhBat": false,
@@ -521,7 +485,7 @@
         "tep": "lib/hoi-theo-so-tay.js",
         "doan": "process.env.HS_HOI_THEO_SO_TAY || '').trim());"
       },
-      "dieuKienBat": "ĐANG TẮT trên máy thật. Trưa 21/11 QT bật thử rồi tắt: ca van khí nén 5/2 động cơ dừng sớm ở 8412.21, khách bị hỏi theo sổ nhóm 84.12. Chỉ bật lại sau khi nhánh dừng sớm sửa xong (OZV-1707), ca này ra đúng nhóm 84.81, và có số đúng nhóm 4 số của nhánh hỏi đo qua Cổng thật (L3 bổ sung, L11). Tối 21/11 18:27 bật lại (cùng HS_TIM_TRUOC): ca van ra đúng 848120 5/5 nhưng còn hỏi thừa phân nhóm 84.81 (4/5) và câu loại trừ lạc đề \"van trượt cho động cơ hơi nước\" (2/5) nên lại tắt; PR qt/hoi-theo-so-tay-loc sửa hai lỗi này, bật lại thì đo lại cùng bộ mẫu."
+      "dieuKienBat": "ĐANG TẮT trên máy thật. Trưa 21/11 QT bật thử rồi tắt: ca van khí nén 5/2 động cơ dừng sớm ở 8412.21, khách bị hỏi theo sổ nhóm 84.12. Nhánh dừng sớm đã gỡ (#3222). Chỉ bật lại khi ca này ra đúng nhóm 84.81, và có số đúng nhóm 4 số của nhánh hỏi đo qua Cổng thật (L3 bổ sung, L11). Tối 21/11 18:27 bật lại (cùng HS_TIM_TRUOC): ca van ra đúng 848120 5/5 nhưng còn hỏi thừa phân nhóm 84.81 (4/5) và câu loại trừ lạc đề \"van trượt cho động cơ hơi nước\" (2/5) nên lại tắt; PR qt/hoi-theo-so-tay-loc sửa hai lỗi này, bật lại thì đo lại cùng bộ mẫu."
     },
     {
       "ten": "HS_6SO_DOI_ANH_EM",
@@ -544,7 +508,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "QT",
-      "mucDich": "Dừng sớm có kiểm (L11): trước khi CẢ BỐN nhánh dừng sớm (earlyExitHoiTuR1, earlyExitChotTuConflict, fastFirstUngVien, earlyExitChotTuTrade) bỏ vòng 2 (hoặc vòng 1+2 ở trade), xét tín hiệu tất định TRÁI NHÓM 4 SỐ với mã/giả thuyết dự kiến (tiền lệ Oz đạt ngưỡng cờ review, TB-TCHQ khớp tên hàng, ≥3 shop made-in-china, sổ tay loại trừ đích danh); có thì không dừng sớm, nạp nhóm trái chiều và đi tiếp đường thường. Không đổi prompt; đổi quyết định LLM gián tiếp vì không bỏ vòng 2. Khi bật còn xuất soTay.daTra + lyDoChuaTra và engine.gates[].chanChotSom. Chỉ on / 1 / true mới bật (PR #1528, OZV-1707).",
+      "mucDich": "Dừng sớm có kiểm (L11): trước khi ba nhánh chốt sớm (earlyExitChotTuConflict, fastFirstUngVien, earlyExitChotTuTrade) bỏ vòng 2 (hoặc vòng 1+2 ở trade), xét tín hiệu tất định TRÁI NHÓM 4 SỐ với mã/giả thuyết dự kiến (tiền lệ Oz đạt ngưỡng cờ review, TB-TCHQ khớp tên hàng, ≥3 shop made-in-china, sổ tay loại trừ đích danh); có thì không dừng sớm, nạp nhóm trái chiều và đi tiếp đường thường. Không đổi prompt; đổi quyết định LLM gián tiếp vì không bỏ vòng 2. Khi bật còn xuất soTay.daTra + lyDoChuaTra và engine.gates[].chanChotSom. Chỉ on / 1 / true mới bật (PR #1528, OZV-1707).",
       "chungCu": {
         "tep": "lib/chot-som-co-kiem.js",
         "doan": "process.env.HS_CHOT_SOM_CO_KIEM || '').trim());"
@@ -1090,29 +1054,16 @@
       }
     },
     {
-      "ten": "HS_SO_TAY_GIU_LOAI_TRU",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "mac-agy",
-      "mucDich": "Giữ trọn mục LOẠI TRỪ trong soTayBlock và ghép từng dòng thay vì continue bỏ cả mục (#3233 G5); giữ chỗ cho dòng Bộ phận trước khi ghép LOẠI TRỪ.",
-      "chungCu": {
-        "tep": "lib/so-tay-gates.js",
-        "doan": "String(process.env.HS_SO_TAY_GIU_LOAI_TRU || 'off')"
-      }
-    },
-    {
-      "ten": "HS_GOI_BO_CHINH_SACH",
+      "ten": "HS_GOI_CAY_BIEU",
       "macDinh": "tắt",
       "macDinhBat": false,
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Bỏ khối 'CHÍNH SÁCH THEO MÃ' khỏi gói vòng 2: khối này luôn ghi 'không có yêu cầu quản lý bắt buộc' kể cả với mã phải xin phép, và chính sách không phải căn cứ chọn mã (#3229, #3272).",
+      "mucDich": "Gói vòng 2 có đủ cây biểu (#3229, #3272): (1) đưa AI cây biểu thuế nguyên văn của nhóm, in trọn, đủ tên nhóm, tiêu đề một / hai / ba gạch, phân nhóm 6 số rồi dòng 8 số (đọc từ data/luat-goc/bieu.jsonl, lib/chu-giai-goc.js dongBieuNhom), thay danh sách phẳng chỉ có tên dòng cuối và cắt ở 22 dòng; khối nhà cung cấp khai không in lại danh sách phẳng khi nhóm đó đã có cây; (2) bỏ khối 'CHÍNH SÁCH THEO MÃ' vì luôn ghi 'không có yêu cầu quản lý bắt buộc' kể cả với mã phải xin phép; (3) bỏ trống phân nhóm 6 số vòng 1 nêu mà biểu không có. Sổ tay, các cổng và số lượt AI không đổi. Bật ổn trên máy thật thì xoá công tắc này cùng đường cũ (danh sách Dòng biểu thuế trong headingBlock và policyLine ở lib/engine-loop.js).",
       "chungCu": {
         "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_GOI_BO_CHINH_SACH || ''"
+        "doan": "process.env.HS_GOI_CAY_BIEU || ''"
       }
     },
     {
@@ -1376,7 +1327,7 @@
         "chu": "5060-agy",
         "ngayXet": "2026-12-22",
         "the": "OZV-2779",
-        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
+        "laySoODau": "GET /api/admin/bong-tri-thuc-e-a hoặc node scripts/bao-cao-bong-e-a.mjs (xét 2 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đủ dữ liệu chạy bóng trên 67 ca ERP và lượt khách thật (erp, cong-oz): đếm rõ số dòng Cửa A có nhóm 4 số đúng, đầy đủ lý do bỏ qua, kích thước gói <= 8192 byte và kết luận 1 lượt sai = 0 trước khi mở sang bước H4/H5.",
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bộ đi bậc H4/H5.",
         "giaHan": [
@@ -1410,24 +1361,10 @@
         "chu": "mac-agy",
         "ngayXet": "2026-12-15",
         "the": "OZV-2779",
-        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs (xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
+        "laySoODau": "GET /api/admin/bong-pheu-7-kenh hoặc node scripts/bao-cao-bong-pheu-7-kenh.mjs (xét 2 luồng: node scripts/xet-moc-bong-p1a.mjs)",
         "tieuChiBat": "Đủ dữ liệu chạy bóng Phễu 7 kênh + H4 trên lượt khách thật và bộ mẫu đối chứng: tỷ lệ khớp nhóm phễu, số ca thách thức kết luận 1 kênh, số chốt 8 số đạt kiemVet, 0 gói vượt 8192 byte và 0 lộ riêng tư trước khi trình bật bước kế tiếp.",
         "tieuChiTat": "Hàng chạy nền gây tăng CPU/RAM bất thường, lỗi ghi số đo tăng, hoặc tới ngày xét khi đã chuyển hẳn sang bước H5."
       }
-    },
-    {
-      "ten": "HS_PN6_KHAC_SO_CHA",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "#2776 (CUS 07/12, đèn để bàn LED: R1 chọn 940542 thay vì 9405.21): cổng kiemPhanNhomEarlyHoi (lib/engine-loop.js) — khi R1 chọn phân nhóm phần còn lại dưới nút một gạch \"… khác\", so thêm tên nút một gạch của anh em ĐỨNG TRƯỚC (cụm phân biệt, không có trong tên nút \"khác\" đã chọn; \"để bàn/để sàn/để giường\" gộp liền). Khớp ⇒ không dừng hỏi sớm, leo vòng 2 (đổi số lượt LLM ⇒ L1). Không tự đổi mã.",
-      "chungCu": {
-        "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_PN6_KHAC_SO_CHA || '').trim());"
-      },
-      "dieuKienBat": "QT/Quản trị đo qua Cổng thật trên chuỗi mô hình máy thật: ca #2776 (đèn để bàn LED pin sạc) + mẫu ca phân nhóm \"Loại khác\" (Ch.94, 16, 17, 20, 85) — so mã chốt / status / số lượt LLM trước-sau; đích sai = 0. Quét tất định: 0/2710 dòng tự mô tả bị báo nhầm, độ phủ 48 → 224/1478 cặp."
     },
     {
       "ten": "HS_NGUONG_PHAN_NHOM",
@@ -1478,7 +1415,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": true,
       "chu": "5060-agy",
-      "mucDich": "#2791 mục 1: khi bật (on/1/true/yes), lọc câu hỏi hệ thống về dòng biểu thuế 8 số mà LLM đẩy nhầm cho khách và cho phép nâng lượt HOI dừng ở phân nhóm 6 số có đúng một dòng 8 số duy nhất (Quy tắc 6) sang REVIEW (DE_XUAT) khi không phải phân nhóm phần còn lại và vượt qua đủ 6 cổng an toàn (cạnh tranh alternatives/giả thuyết vòng 1, sổ tay, polarity/subheading, tiền lệ/kiểm trước chốt, cặp dễ nhầm và tiêu chí 6 số). Mặc định tắt = giữ nguyên 100 phần trăm hành vi origin/main.",
+      "mucDich": "#2791 mục 1: khi bật (on/1/true/yes), lọc câu hỏi hệ thống về dòng biểu thuế 8 số mà LLM đẩy nhầm cho khách và cho phép nâng lượt HOI dừng ở phân nhóm 6 số có đúng một dòng 8 số duy nhất (Quy tắc 6) sang REVIEW (DE_XUAT) khi không phải phân nhóm phần còn lại và vượt qua đủ 5 cổng an toàn (cạnh tranh alternatives, sổ tay, polarity/subheading, tiền lệ/kiểm trước chốt, cặp dễ nhầm và tiêu chí 6 số). Mặc định tắt = giữ nguyên 100 phần trăm hành vi origin/main.",
       "chungCu": {
         "tep": "lib/engine-loop.js",
         "doan": "process.env.HS_CHOT_6SO_MOT_DONG_8 ?? '').trim().toLowerCase());"
@@ -1486,7 +1423,7 @@
       "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT đầu ra khớp 100 phần trăm origin/main (băm SHA-256). Sau khi gộp, QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên ca #2791 (xi lanh khí nén tịnh tiến 84123100) và các ca bẫy ranh giới nhóm/phân nhóm (bộ truyền động khí nén chưa rõ tịnh tiến/quay, xi lanh thiếu khí nén/thủy lực, cụm van tích hợp, phân nhóm phần còn lại 841239) trước khi bật sản xuất."
     },
     {
-      "ten": "HS_BUOC_0_TRA_WEB",
+      "ten": "HS_BUOC_0_DIEU_TRA",
       "macDinh": "off",
       "macDinhBat": false,
       "loai": "che-do",
@@ -1495,33 +1432,28 @@
         "shadow",
         "on"
       ],
-      "doiQuyetDinhLLM": false,
-      "chu": "mac-agy",
-      "mucDich": "#1830: phát đồng loạt từ t0 máy tìm kiếm nhà SearXNG (lib/tim-web.js, 0 token) và đầu nối MiniMax Coding Plan Search (lib/tim-web-minimax.js) dưới trần chung 2500ms (HS_BUOC_0_TRA_WEB_MS kẹp 500–12000ms) ngay trước cổng chấm 4 nét Bước 0 (lib/tri-thuc/tra-web-buoc-0.js -> cong-ban-chat-b0.js) khi hàng có thương hiệu hoặc model mà còn thiếu nét. Nếu SearXNG đủ 2 bản chất thì trả sớm ngay không chờ MiniMax; ngược lại mới hợp nhất các URL chưa xác minh từ MiniMax (bảo toàn toàn bộ nét SearXNG nếu MiniMax quá giờ/lỗi). GLM (lib/web-facts.js) ngừng gọi mặc định trừ khi tiêm deps.goiZai trong kiểm thử. Chặn nguồn tiền lệ Hải quan / TB-TCHQ (ADR-0004), tẩy nhãn mã HS Anh/Việt/Trung khỏi trích web, ghi URL + đoạn trích xác minh qua lib/xac-minh-nguon.js và gắn nhãn WEB_SIGNAL; câu tìm 0 PII. Mặc định tắt (off = khớp 100 phần trăm origin/main, lỗi/quá giờ tự fail-open).",
+      "doiQuyetDinhLLM": true,
+      "chu": "GĐ hs-code-api",
+      "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. Một lượt AI trỏ chữ nói về hàng, máy chép đúng chữ đó và bỏ phần còn lại; rồi AI tự tìm, tự mở trang, tự kết luận trong nhiều nhất 5 lượt mà không thấy lời khách gốc, đọc được trang HTML và PDF; máy chép bằng chứng nguyên văn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi câu hỏi tốn 2 tới 6 lượt AI. Lượt riêng tư không ra máy tìm.",
       "chungCu": {
-        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
-        "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
+        "tep": "lib/tri-thuc/noi-dieu-tra.js",
+        "doan": "const v = String(env.HS_BUOC_0_DIEU_TRA || 'off').trim().toLowerCase();"
       },
       "bong": {
         "dangChayMayThat": false,
-        "chu": "mac-agy",
-        "ngayXet": "2026-12-22",
-        "the": "OZV-1830",
-        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web hoặc node scripts/bao-cao-bong-buoc-0-tra-web.mjs (đối chứng 24 mẫu: node scripts/do-bong-buoc-0-tra-web.mjs; xét 3 luồng: node scripts/xet-moc-bong-p1a.mjs)",
-        "tieuChiBat": "Đo bóng trên tập tên hàng có model và lưu lượng thật trên .120: số ca tự đủ bản chất sống còn nhờ tra web tăng rõ rệt, các ca web không ra gì vẫn hỏi khách 100 phần trăm, số ca bịa nét không nguồn hoặc nét sai lọt qua bằng 0, không gợi mã HS ở Bước 0.",
-        "tieuChiTat": "Có bất kỳ ca nào bịa nét không có URL xác minh, gợi mã HS ở Bước 0, lọt thông tin riêng tư khách vào câu tìm, hoặc làm tăng độ trễ vượt ngân sách."
-      }
-    },
-    {
-      "ten": "HS_BUOC_0_TRA_WEB_MS",
-      "macDinh": "2500",
-      "loai": "so",
-      "doiQuyetDinhLLM": false,
-      "chu": "mac-agy",
-      "mucDich": "#1830: trần thời gian chung (ms, kẹp 500–12000) cho một lượt chạy đồng loạt SearXNG + MiniMax ở Bước 0 tra web (lib/tri-thuc/tra-web-buoc-0.js).",
-      "chungCu": {
-        "tep": "lib/tri-thuc/tra-web-buoc-0.js",
-        "doan": "const raw = tuyChon.hanMs !== undefined ? tuyChon.hanMs : env?.['HS_BUOC_0_TRA_WEB_MS'];"
+        "chu": "GĐ hs-code-api",
+        "ngayXet": "2027-01-15",
+        "the": "OZV-3228",
+        "laySoODau": "GET /api/admin/bong-buoc-0-tra-web",
+        "tieuChiBat": "shadow: 300 lời khách có tên, địa chỉ, số giấy tờ giả, chạy bằng chuỗi mô hình máy thật, 0 lời lọt ra máy tìm; đã duyệt chi phí AI. on: đo 12 tên khó theo docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md trên máy thật: đúng nhóm 4 số khi bật nhiều hơn khi tắt, không tên nào đang đúng thành sai, không câu tìm nào mang chữ riêng của khách, không lượt nào quá hạn trả lời.",
+        "tieuChiTat": "Có câu tìm mang thông tin riêng của khách, có mã thuế từ trang web lọt vào lời nhắc, đúng nhóm giảm so với lúc tắt, hoặc lượt quá giờ tăng.",
+        "giaHan": [
+          {
+            "tu": "2026-12-22",
+            "den": "2027-01-15",
+            "lyDo": "Đường tra web cũ bị xoá, thay bằng cuộc điều tra mới (#3228); số đo cũ không dùng được cho đường mới."
+          }
+        ]
       }
     },
     {
@@ -1605,20 +1537,6 @@
         "doan": "process.env.HS_CA_TUONG_TU"
       },
       "dieuKienBat": "ĐANG TẮT mặc định (L1). Bật trên prod chỉ sau khi đo bằng chuỗi mô hình prod trên bộ hội thoại chuẩn (so mốc 235/531) và gọn bộ nhớ nạp kho."
-    },
-    {
-      "ten": "HS_PN6_ANH_EM_CHOT_DONG",
-      "macDinh": "tắt",
-      "macDinhBat": false,
-      "loai": "cong-tac",
-      "doiQuyetDinhLLM": true,
-      "chu": "GĐ hs-code-api",
-      "mucDich": "Issue #3080 (ca nồi cơm điện): khi bật (on/1/true/yes), nếu phân nhóm 6 số vòng 1 chọn không chốt được dòng nào bằng chotDong8 mà đúng một phân nhóm anh em cùng nhóm 4 số thoả rào tiêu chí 6 số/nút cha và chốt duy nhất một dòng 8 số nhờ tên khác hoặc tên dòng, kiemPhanNhomEarlyHoi (lib/engine-loop.js) đổi sang phân nhóm anh em đó và ghi vết DOI_PHAN_NHOM; hai phân nhóm trở lên cùng chốt thì leo vòng 2 tranh chấp. Mặc định tắt bảo toàn 100 phan tram origin/main.",
-      "chungCu": {
-        "tep": "lib/engine-loop.js",
-        "doan": "process.env.HS_PN6_ANH_EM_CHOT_DONG || '').trim());"
-      },
-      "dieuKienBat": "Đang TẮT mặc định (L1). Đo tĩnh hai chiều ngày 16/12/2026 trên kiemPhanNhomEarlyHoi (OFF vs ON, 16.231 câu hàng thật từ oz-gold-final và precedents, 15.678 câu thuộc nhóm >=2 phân nhóm 6 số): 0/15.678 ca đổi lệch khỏi phân nhóm đúng (0 tranh chấp), 82 ca được cứu đúng phân nhóm khi đặt giả thuyết anh em khác; cứu ca nồi cơm điện 851680->851660->85166010 và giữ nguyên các ca ngược linh kiện dùng cho nồi cơm điện. Sau khi gộp, QT/GĐ đo bằng chuỗi mô hình máy thật qua Cổng thật rồi mới quyết bật HS_PN6_ANH_EM_CHOT_DONG=on."
     },
     {
       "ten": "HS_THE_BAN_CHAT",

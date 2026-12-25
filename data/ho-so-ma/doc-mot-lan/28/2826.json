@@ -6,7 +6,7 @@
     "chuong": "28",
     "ten": "Florua; florosilicat, floroaluminat và các loại muối flo phức khác",
     "nguoiDoc": "gemini-4-argon-high",
-    "vanTayGoi": "32dd3c464298a6f7b0949888461edbe82b5e278fe1a8245e58a64c2cb33da4cc",
+    "vanTayGoi": "c9732033b5f33617c6e79d16ac3fb829c538fa5e1ea423f1926423103b0d7a58",
     "canCu": [
       {
         "idCau": "bieu:2826#1",
@@ -377,6 +377,23 @@
             "vanTay": "813ae614fc71ee569ea9d0a7b8dbbf99d0d51083f11946c36820cc79953ba678"
           }
         ]
+      },
+      {
+        "nhom": "bieu:2937",
+        "tenNhom": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+        "lyDo": "28.26 là muối florua và muối flo phức, chất vô cơ; 29.37 là hormon và chất dùng chủ yếu như hormon. Hai bên chỉ trùng câu tả dạng bột trắng, ít hòa tan trong nước.",
+        "canCu": [
+          {
+            "idCau": "bieu:2826#1",
+            "trich": "Florua; florosilicat, floroaluminat và các loại muối flo phức khác",
+            "vanTay": "84f71c542a7679fed38446fc48d629260eb7531488cafbd197f0d5ae3f1730bd"
+          },
+          {
+            "idCau": "bieu:2937#1",
+            "trich": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+            "vanTay": "e0d7a623951c43ed6ae37707ebf491141d9fc48ac25adec204b712136888beea"
+          }
+        ]
       }
     ],
     "trucPhanNhom": [
@@ -385,7 +402,9 @@
         "kieu": "GIA_TRI",
         "moTa": "Phân biệt giữa florua (2826.1x: của nhôm 2826.12 và loại khác 2826.19), natri hexafloroaluminat / cryolit tổng hợp (2826.30) và các muối flo phức khác như florosilicat, floroborat, florophosphat... (2826.90)."
       }
-    ]
+    ],
+    "vanTayGoiLanDocDau": "32dd3c464298a6f7b0949888461edbe82b5e278fe1a8245e58a64c2cb33da4cc",
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: khongCanhTranh 29.37; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {

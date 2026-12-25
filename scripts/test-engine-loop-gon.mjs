@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 process.env.HS_CLASSIFY_ENGINE = 'loop';
 process.env.MIC_OFF = '1';
 process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
-for (const k of ['HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'R1_MAX_TOKENS', 'GIR_MAX_TOKENS', 'HS_SO_TAY', 'HS_SO_TAY_DONG', 'HS_EMBED_POOL', 'LOOP_PROVIDER', 'ZAI_WEB_FACTS', 'ZAI_SEARCH_KEY']) delete process.env[k];
+for (const k of ['HS_GON_DAU_RA', 'HS_MAX_VONG_SUA', 'R1_MAX_TOKENS', 'GIR_MAX_TOKENS', 'HS_SO_TAY', 'HS_SO_TAY_DONG', 'LOOP_PROVIDER', 'ZAI_WEB_FACTS', 'ZAI_SEARCH_KEY']) delete process.env[k];
 // OZV-1314: mặc định BUDGET_MS = 85 s (timeoutMs vòng 1 → 30 s). Golden master so byte vẫn gắn mốc cũ
 // (timeoutMs 100000 dưới ngân sách 285 s) — ghim env để phần A không đỏ vì đổi trần mềm.
 process.env.CLASSIFY_BUDGET_MS = '285000';
@@ -166,6 +166,7 @@ async function chay(mod, scName, env = {}) {
     o = JSON.parse(JSON.stringify(out, UNDEF));
     delete o.engine?.phases; // khối số đo phases (không khớp ms*) — vẫn bỏ trước so byte
     xoaTruongDoGio(o); // ms, msWeb, msTimWeb, gates[].ms…
+    delete o.dossier?.embedPool; // #3229: tầng ứng viên nhúng đã gỡ; mốc cũ luôn in null
   }
   return { calls: calls.map(({ system, user, opts }) => ({ system, user, opts })), out: o, err, conLai: script.length, raw: out, rawCalls: calls, ozLoCuoi };
 }
@@ -200,6 +201,9 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   if (!aOutIn) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
   delete aOut.explanatoryNote; // #3228: trường đã bỏ khỏi phản hồi
+  // #3233: ý kiến WCO trùng 6 số không còn cộng 8 điểm.
+  const topGoc = aOut.results?.[0];
+  if (topGoc?.basis?.some((b) => b.stream === 'WCO')) { topGoc.basis = topGoc.basis.filter((b) => b.stream !== 'WCO'); topGoc.confidence -= 8; }
   // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
   if (!Array.isArray(aOut.results) || aOut.engine?.error) {
     const qdErr = quyDoiTrangThaiPhanLoai({
@@ -339,10 +343,6 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
           .filter(Boolean);
         let prefix = '';
         if (verifiedIds.length) prefix = `${verifiedIds.join('; ')}: `;
-        else if (aOut.girRulesApplied.length) {
-          const refIds = aOut.girRulesApplied.map((gg) => gg.rule || gg.ruleKey || gg.id).filter(Boolean);
-          prefix = refIds.length ? `GIR tham khảo (${refIds.join('; ')}, mô hình tự khai — chưa kiểm chứng): ` : '';
-        }
         canCuVi = clip(`${prefix}${top0.reason || 'mã máy chọn'}`, 300);
       }
       dMoi.declarationOptions[0] = {
@@ -366,6 +366,20 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
       headings: aOut.candidates.headings || [],
       avoidPrefixes,
     });
+  }
+  // #3359: bản MOI tính missingStructured từ congDung khách khai (raw.congDung), không lấy product.purpose AI đoán ở vòng 1.
+  if (aOut.results?.[0]?.hs) {
+    const chuThat = (v) => (typeof v === 'string' && v !== '__undefined__' && v.trim() ? v : null);
+    const attrsGoc = {
+      ...raw,
+      tenHang: chuThat(pf.tenHangVi) || raw.tenHang,
+      chatLieu: raw.chatLieu || chuThat(pf.chatLieu) || null,
+      congDung: raw.congDung ?? null,
+      ...(raw.tenHang && !String(raw.specs || '').includes(String(raw.tenHang))
+        ? { specs: [raw.specs, raw.tenHang].filter(Boolean).join(' • ') }
+        : {}),
+    };
+    aOut.missingStructured = require('../lib/declaration-fields.js').missingStructured(aOut.results[0].hs, attrsGoc);
   }
   return JSON.parse(JSON.stringify(chenTruongSau(aOut, 'nextAction', 'trangThaiPhanLoai', qd.trangThaiPhanLoai), UNDEF));
 }

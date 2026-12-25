@@ -26,7 +26,7 @@ Chi tiết curl, ví dụ hỏi–đáp, quy trình 6 bước và số đo lịc
 - **API công khai (không token):** `GET /api/tax?hs=...`, `/api/search?q=...`, `/api/notes?chapter=...`, `/api/precedents?hs=...`, `/api/conflicts?hs=...`, `/api/legal-docs`, `/api/policy-procedures`, `/api/customs-types`, `/api/data-quality`; nhóm AI `POST /api/suggest`, `/api/describe`, `/api/classify`, `/api/match` tại `https://hs-kb.uythacnhapkhau.com` (đặc tả `/openapi.json`).
 - **Tệp dữ liệu tĩnh & GitHub Raw** (`raw.githubusercontent.com/ozvietnam/hs-code-api/main/<tệp>`):
   - Biểu thuế `11.871` mã: `data/tax.json` (`data/SOURCES.json`, `data/data-freshness.json`)
-  - Chú giải chương (`87`) & nhóm 4 số (`1.269`): `data/notes.json`, `data/chu-giai-heading.json`
+  - Chú giải chương (`87`) & nhóm 4 số (`1.269`): `data/notes.json`, `data/luat-goc/nhom.jsonl` (mỗi dòng một đoạn in, id `nhom:<4 số>:ct:<n>`)
   - Tiền lệ TB-TCHQ (1.124 mã trong biểu hiện hành): `data/precedents.json`
   - Cảnh báo mã dễ nhầm (102) & bảng quyết định: `data/conflicts.json`, `data/conflict-tables.json`
   - Văn bản pháp luật (113) & mã loại hình: `data/legal-docs.json`, `data/customs-types.json`

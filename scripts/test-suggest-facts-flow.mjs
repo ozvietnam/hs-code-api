@@ -37,12 +37,13 @@ check('thiếu dữ kiện → NEED_FACTS + ASK_USER + CALL lại', nf.status ==
 
 // ── Handler: vòng hỏi–đáp thật trên bảng 8428 ──
 const llmTier = require('../lib/llm-tier');
-llmTier.callLLMJson = async (system, user) => {
+let aiGia = async (system, user) => {
   if (!/suggestions/.test(system)) return { json: { headings: ['8428'] }, model: 'mock' };
   const cands = JSON.parse(user).candidates.map((c) => c.hsCode);
   const pick = cands.find((c) => c.startsWith('8428')) || cands[0];
   return { json: { suggestions: [{ hsCode: pick, confidence: 70, reasoning: 'thang máy' }] }, model: 'mock' };
 };
+llmTier.callLLMJson = (...a) => aiGia(...a); // đường gợi ý giữ hàm từ lúc nạp nên đổi lời đáp qua biến
 const handler = require('../api/suggest.js');
 function mockRes() {
   return { _s: 0, _j: null, setHeader() {}, status(c) { this._s = c; return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
@@ -69,6 +70,32 @@ check('lượt 2: không hỏi lại liftKind', !(r2.nextAction?.questions || []
 
 const r3 = await call({ description: desc, facts: { liftKind: 'tàu vũ trụ' } });
 check('câu trả lời vô nghĩa → rejectedFacts + hỏi lại có lựa chọn', (r3.rejectedFacts || []).some((x) => x.attribute === 'liftKind') && r3.status === 'NEED_FACTS', { rf: r3.rejectedFacts, st: r3.status });
+
+// ── Trích dẫn quy tắc phân loại tới tay khách (#3229): chỉ theo bảng đã duyệt; lời AI khai không ra phản hồi, đường lô và lúc AI lỗi để trống ──
+const aiCu = aiGia;
+const gir = (j) => (j?.girRulesApplied || []).map((g) => `${g.rule}:${g.basis}`).join(' ');
+aiGia = async (system, user) => {
+  if (!/suggestions/.test(system)) return { json: { headings: ['8536'] }, model: 'mock' };
+  const cands = JSON.parse(user).candidates.map((c) => c.hsCode);
+  return { json: { suggestions: [{ hsCode: cands.find((c) => c.startsWith('8536')) || cands[0], confidence: 70, reasoning: 'đầu nối', gir: 'GIR 1, GIR 6' }] }, model: 'mock' };
+};
+const COT = 'Đầu cốt thanh cái đồng';
+const g1 = await call({ description: COT });
+const theoBang = (g1.girRulesApplied || []).find((g) => g.basis === 'RULE_TABLE');
+check('GIR đơn: bảng 85.36 đã duyệt chốt mã → Quy tắc 6 RULE_TABLE kèm ruleId của bảng; Quy tắc 1 AI khai thêm không ra khách',
+  gir(g1) === 'GIR 6:RULE_TABLE' && Boolean(theoBang?.evidence?.ruleId) && theoBang?.evidence?.decidedHs === g1.suggestions?.[0]?.hsCode, g1.girRulesApplied);
+const g2 = await call({ items: [{ id: 'a', description: COT }] });
+const lo = g2.results?.[0];
+check('GIR lô: AI khai hai quy tắc → mảng rỗng, vẫn đủ trường', lo?.engine === 'llm' && Array.isArray(lo.girRulesApplied) && lo.girRulesApplied.length === 0 && typeof lo.girDisclaimer === 'string', lo?.girRulesApplied);
+check('GIR đơn và lô: suggestions[] không mang chữ thô AI khai', [...g1.suggestions, ...lo.suggestions].every((s) => s.hsCode && !('gir' in s)), [g1.suggestions[0], lo.suggestions[0]]);
+aiGia = async () => { throw new Error('timeout'); };
+for (const description of ['phụ tùng ô tô', 'Bu lông thép M8x30']) {
+  const g3 = await call({ description });
+  const g4 = await call({ items: [{ id: 'a', description }] });
+  check(`GIR lúc AI lỗi "${description}": có mã gợi ý theo tìm kiếm nhưng không gắn quy tắc nào (từng gắn 3(c) "tất định")`,
+    g3.degraded === true && g3.suggestions.length >= 2 && gir(g3) === '' && g4.results[0].suggestions.length >= 2 && gir(g4.results[0]) === '', [g3.girRulesApplied, g4.results[0].girRulesApplied]);
+}
+aiGia = aiCu;
 
 // ── Sổ tay (chế độ CỐ VẤN): đính vào /api/suggest, không đổi mã/trạng thái ──
 check('suggest: phản hồi có khối soTay đúng nhóm của mã top, chế độ CỐ VẤN', r1.soTay?.cheDo === 'CO_VAN' && r1.soTay.nhom === String(r1.suggestions?.[0]?.hsCode || '').slice(0, 4), r1.soTay);

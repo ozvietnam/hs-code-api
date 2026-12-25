@@ -5,9 +5,8 @@
  * Quy tac giu sach phep do (#3112 muc 4):
  *   - TUYET DOI KHONG doc `data/precedents.json`, `data/luat-goc/thong-bao.jsonl`, `data/oz-gold*`, hay `data/thuc-the/`.
  *   - CHI doc hai nguon luat goc: `data/luat-goc/bieu.jsonl` (ten nhom 4 so va ten phan nhom 6 so khong phai "Loai khac")
- *     va `data/chu-giai-heading.json` (`bao_gom` va `nhom`).
- *   - Dung chung singleton `khoiTaoModel()` cua `lib/embed-pool.js` (`Xenova/multilingual-e5-small` q8) ma KHONG bat `HS_EMBED_POOL`.
- *   - Ho tro tien ich kiem tra nguon goc `data/gd0/index-e5-small.json` de xac nhan co lan mo ta hang thuc te / tien le hay khong.
+ *     va chu giai nhom `data/luat-goc/nhom.jsonl` (lib/chu-giai-goc.js vanBanNhom).
+ *   - Dung chung singleton `khoiTaoModel()` cua `lib/embed-pool.js` (`Xenova/multilingual-e5-small` q8).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -19,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { dataReadPath } = require(path.join(ROOT, 'lib/data-paths.js'));
+const { vanBanNhom } = require(path.join(ROOT, 'lib/chu-giai-goc.js'));
 
 const MODEL_MAC_DINH = process.env.GD0_MODEL || 'Xenova/multilingual-e5-small';
 const DTYPE_MAC_DINH = process.env.GD0_DTYPE || 'q8';
@@ -46,60 +46,13 @@ function chuanHoaVector(vec) {
 }
 
 /**
- * Kiem tra nguon goc `data/gd0/index-e5-small.json` hien co trong kho (#3112 muc 4).
- */
-export function kiemTraChiMucGd0HienCo({
-  gd0Path = dataReadPath('gd0/index-e5-small.json'),
-  precedentsPath = dataReadPath('precedents.json'),
-  scriptGd0Path = path.join(ROOT, 'scripts/gd0/j2-build-index.mjs'),
-} = {}) {
-  const index = JSON.parse(fs.readFileSync(gd0Path, 'utf8'));
-  const precedents = fs.existsSync(precedentsPath) ? JSON.parse(fs.readFileSync(precedentsPath, 'utf8')) : {};
-  const nhan4 = index.nhan4 || {};
-  const maList = Object.keys(nhan4);
-  let soNhomCoDauPhanCach = 0;
-  let soNhomChiTenBieu = 0;
-  for (const ma of maList) {
-    const val = String(nhan4[ma] || '');
-    if (val.includes('¶')) soNhomCoDauPhanCach += 1;
-    else soNhomChiTenBieu += 1;
-  }
-  let soTrungTienLe = 0;
-  const mauTrungTienLe = [];
-  for (const ds of Object.values(precedents)) {
-    for (const r of (Array.isArray(ds) ? ds : [])) {
-      const h4 = String(r?.outcome || '').replace(/\D/g, '').slice(0, 4);
-      const ten = String(r?.productName || '').trim().slice(0, 60);
-      if (h4 && ten.length >= 15 && String(nhan4[h4] || '').includes(ten)) {
-        soTrungTienLe += 1;
-        if (mauTrungTienLe.length < 5) mauTrungTienLe.push({ ma4: h4, doan: ten });
-      }
-    }
-  }
-  const nguonScript = fs.existsSync(scriptGd0Path) ? fs.readFileSync(scriptGd0Path, 'utf8') : '';
-  return {
-    meta: index.meta || null,
-    soNhom4: maList.length,
-    soPn6: Object.keys(index.vec6 || {}).length,
-    soNhomCoMoTaThucTe: soNhomCoDauPhanCach,
-    soNhomChiTenBieu,
-    soTrungChuoiTienLe: soTrungTienLe,
-    mauTrungTienLe,
-    coDocOzGoldTrongScript: nguonScript.includes('oz-gold-final.jsonl'),
-    coDocPrecedentsTrongScript: nguonScript.includes('precedents.json'),
-    sachChoDoThuocDo: soNhomCoDauPhanCach === 0 && soTrungTienLe === 0,
-  };
-}
-
-/**
- * Thu thap van ban nhom 4 so SACH chi tu `data/luat-goc/bieu.jsonl` va `data/chu-giai-heading.json`.
+ * Thu thap van ban nhom 4 so SACH chi tu `data/luat-goc/bieu.jsonl` va chu giai nhom cua kho luat goc.
  */
 export function thuThapVanBanNhomSach({
   bieuPath = dataReadPath('luat-goc/bieu.jsonl'),
-  chuGiaiPath = dataReadPath('chu-giai-heading.json'),
+  chuGiai = vanBanNhom,
 } = {}) {
   const bieuDong = fs.readFileSync(bieuPath, 'utf8').split('\n').filter((d) => d.trim()).map(JSON.parse);
-  const chuGiai = JSON.parse(fs.readFileSync(chuGiaiPath, 'utf8'));
 
   const tenNhom4 = new Map();
   const tenPn6 = new Map();
@@ -129,10 +82,7 @@ export function thuThapVanBanNhomSach({
     const dsCon = (tenPn6.get(ma4) || []).slice(0, 6).join(' | ');
     const vanBanBieu = rutGon([tenBieu, dsCon].filter(Boolean).join(' ; '), 550);
 
-    const cg = chuGiai[ma4] || {};
-    const baoGom = donKhoangTrang(cg.bao_gom || '');
-    const moTaNhom = donKhoangTrang(cg.nhom || '');
-    const vanBanChuGiai = rutGon([tenBieu, baoGom, moTaNhom].filter(Boolean).join(' — '), 550);
+    const vanBanChuGiai = rutGon([tenBieu, donKhoangTrang(chuGiai(ma4))].filter(Boolean).join(' — '), 550);
 
     muc[ma4] = {
       ma4,
@@ -219,9 +169,9 @@ export async function dungHoacTaiChiMucNhungNhomSach({
   cacheDir = os.tmpdir(),
   ghiCache = true,
   bieuPath,
-  chuGiaiPath,
+  chuGiai,
 } = {}) {
-  const { muc, maList, shaNguon } = thuThapVanBanNhomSach({ bieuPath, chuGiaiPath });
+  const { muc, maList, shaNguon } = thuThapVanBanNhomSach({ bieuPath, chuGiai });
   if (!embedder && chiMucTrongBoNho.has(shaNguon)) {
     return chiMucTrongBoNho.get(shaNguon);
   }
@@ -255,7 +205,7 @@ export async function dungHoacTaiChiMucNhungNhomSach({
       phienBan: PHIEN_BAN_CHI_MUC,
       model: MODEL_MAC_DINH,
       dtype: DTYPE_MAC_DINH,
-      nguon: ['data/luat-goc/bieu.jsonl', 'data/chu-giai-heading.json'],
+      nguon: ['data/luat-goc/bieu.jsonl', 'data/luat-goc/nhom.jsonl'],
       loaiBo: ['data/precedents.json', 'data/luat-goc/thong-bao.jsonl', 'data/oz-gold-final.jsonl', 'data/thuc-the/'],
       soNhom4: maList.length,
       shaNguon,
@@ -396,13 +346,11 @@ export async function lamAmQueryNhung({ dsMoTa = [], cacheDir = os.tmpdir(), emb
 const laMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (laMain) {
   const argv = process.argv.slice(2);
-  if (argv.includes('--kiem-gd0')) {
-    console.log(JSON.stringify(kiemTraChiMucGd0HienCo(), null, 2));
-  } else if (argv.includes('--dung-sach')) {
+  if (argv.includes('--dung-sach')) {
     const t0 = Date.now();
     const idx = await dungHoacTaiChiMucNhungNhomSach({});
     console.log(JSON.stringify({ ...idx.meta, ms: Date.now() - t0 }, null, 2));
   } else {
-    console.log('Dung: --kiem-gd0 | --dung-sach');
+    console.log('Dung: --dung-sach');
   }
 }

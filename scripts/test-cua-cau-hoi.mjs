@@ -100,6 +100,31 @@ kiem('câu thiếu khoá hoặc chữ bị lọc, phần tử rỗng không ném
   const ap = C.apDungTraLoi(['7210', '7212', '7208', '7209', '8544'], rong, 'DUOI_600');
   kiem('áp "dưới 600": còn 72.12 và mã ngoài phạm vi', ap.conSong.join() === '7212,8544' && ap.biLoai.length === 3);
 }
+// ── Ô lối ra: câu chọn ô mà còn nhóm sống nằm ngoài câu (máy thật 24/12/2026: túi nhựa bị hỏi "nhựa ở dạng nào", không ô nào đúng) ──
+{
+  const LR = C.GIA_TRI_LOI_RA;
+  const hoi = (ungVien, khoa) => C.hopNhatCauHoi({ ungVien, moTa: 'hàng thử' }).cauCoTheHoi.find((c) => c.khoa === khoa);
+  const TUI = ['3923', '3919', '3907', '3920', '3924'];
+  const q = hoi(TUI, 'truc:DANG_NHUA_CH39');
+  kiem('túi nhựa 39.23 / 39.24 nằm ngoài trục dạng nhựa: câu có đúng một ô lối ra, đứng cuối; các ô cũ và phạm vi của câu không đổi',
+    q && q.luaChon.map((o) => o.value).join() === `NGUYEN_SINH_NHUA,THANH_ONG_TAM_MANG_NHUA,${LR}` && q.luaChon.at(-1).labelVi === C.NHAN_LOI_RA
+    && q.luaChon[0].giu.join() === '3907' && q.luaChon[1].giu.join() === '3919,3920' && q.ungVienPhanBiet.join() === '3907,3919,3920', JSON.stringify(q && q.luaChon));
+  kiem('chọn ô lối ra không loại nhóm nào; CA NGƯỢC: chọn ô có trạng thái thì vẫn loại như trước',
+    C.apDungTraLoi(TUI, q, LR).biLoai.length === 0 && C.apDungTraLoi(TUI, q, LR).conSong.join() === TUI.join() && C.apDungTraLoi(TUI, q, 'NGUYEN_SINH_NHUA').conSong.join() === '3923,3907,3924');
+  const { traLoiTienTri } = require('../lib/tri-thuc/khach-gia-lap.js');
+  const chonCua = (maDung) => traLoiTienTri([q], { maDung }).duKien[0].giaTri;
+  kiem('khách giả lập biết mã đúng: túi nhựa chọn ô lối ra, băng dính vẫn chọn đúng ô của nó, không biết mã thì không rõ',
+    chonCua('3923') === LR && chonCua('3919') === 'THANH_ONG_TAM_MANG_NHUA' && chonCua('') === 'KHONG_RO');
+  const nho = hoi(['0806', '0710', '2008'], 'truc:BAO_QUAN');
+  kiem('nho khô (08.06 "tươi hoặc khô") bị hỏi "tươi hay đông lạnh": chọn ô lối ra thì 08.06 vẫn sống', nho && C.apDungTraLoi(['0806', '0710', '2008'], nho, LR).conSong.includes('0806'), JSON.stringify(nho && nho.luaChon));
+  kiem('cùng luật cho nguồn khác: bảng quyết định hỏi "lưu trữ hay biến đổi" khi còn 84.71 ở ngoài cũng có ô lối ra', (hoi(['8504', '8507', '8471'], 'bangQuyetDinh:CF-storage-vs-converter:energyFunction') || { luaChon: [] }).luaChon.at(-1)?.value === LR);
+  const o3 = (luaChon) => C.gopCau([cau({ noiDung: 'Hàng thuộc loại nào?', luaChon })], { ungVien: UV }).cauCoTheHoi[0].luaChon;
+  const hai = (v1, l1, v2, l2) => [{ value: v1, labelVi: l1, giu: ['0403'] }, { value: v2, labelVi: l2, giu: ['0401'] }];
+  kiem('CA NGƯỢC: không thêm khi mọi nhóm sống đều trong câu, câu Có / Không, câu đã có ô "Khác", câu khoảng số; câu hai nhãn thường thì có',
+    hoi(['3907', '3919', '3920'], 'truc:DANG_NHUA_CH39').luaChon.every((o) => o.value !== LR)
+    && [hai('CO', 'Có', 'KHONG', 'Không'), hai('A', 'Loại A', 'KHAC', 'Khác (không thuộc các loại trên)'), hai('DUOI_3', 'Dưới 3 mm', 'TU_3', 'Từ 3 mm trở lên')].every((lc) => o3(lc).length === 2)
+    && o3(hai('A', 'Loại A', 'B', 'Loại B')).at(-1).value === LR);
+}
 // ── Đồng bộ nhãn S8 cho trục DONG_GOI_BAN_LE (#2989) ──
 {
   const VAI_TRO_S8 = ['KHACH_MUA', 'NHA_CUNG_CAP', 'CHUYEN_VIEN_XNK'];
@@ -479,7 +504,7 @@ for (const [ten, chuDai] of [['"nhóm 3 " lặp', 'nhóm 3 '.repeat(40000)], ['"
   kiem('mọi câu sổ tay của ca này đều là câu một chiều và không câu nào để nhánh Không loại nhóm', r.cauCoTheHoi.length >= 3 && r.cauCoTheHoi.every((c) => c.motChieu === true && c.luaChon.find((o) => o.value === 'KHONG').giu.length === 2 && c.luaChon.find((o) => o.value === 'CO').giu.length === 1));
   // Ca ngược: các nguồn khác không bị đổi (câu trục vẫn hai chiều, không mang cờ một chiều).
   const truc = C.hopNhatCauHoi({ ungVien: ['7210', '7212', '7208', '7209'], moTa: 'Thép không hợp kim cán phẳng', nguon: ['SOI_TRUC'] });
-  kiem('câu của nguồn khác không mang cờ một chiều và mỗi lựa chọn vẫn loại được nhóm', truc.cauCoTheHoi.length >= 1 && truc.cauCoTheHoi.every((c) => c.motChieu === undefined && c.luaChon.every((o) => o.giu.length < c.ungVienPhanBiet.length)));
+  kiem('câu của nguồn khác không mang cờ một chiều và mỗi lựa chọn (trừ ô lối ra) vẫn loại được nhóm', truc.cauCoTheHoi.length >= 1 && truc.cauCoTheHoi.every((c) => c.motChieu === undefined && c.luaChon.filter((o) => o.value !== C.GIA_TRI_LOI_RA).every((o) => o.giu.length < c.ungVienPhanBiet.length)));
 }
 
 // ── Khai hai chiều có căn cứ nhánh "Không" trong sổ tay (thẻ #3109) ──
