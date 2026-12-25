@@ -31,7 +31,7 @@ const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
 const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_DIEU_TRA (mặc định off)
-const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi, matNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
+const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi, matNhoLuotHoi, dauHoSo, hetLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
@@ -305,9 +305,10 @@ async function handler(req, res) {
     const kenhGoi = serviceCaller(req);
     const tenHangTruocGc = attrs.tenHang;
     const khoaLuotNay = taoKhoaLuot({ kenhGoi, tier, tenHang: tenHangTruocGc });
+    const dauHoSoNay = dauHoSo(bodyKhongGon);
     const luotCungTen = layNhoLuotHoi(khoaLuotNay); // khách bấm ô (facts[]) thì tên hàng giữ nguyên: câu đã hỏi nằm ở lượt cùng tên
     const luuLuotNeuHoi = (phanHoi) => {
-      ghiNhoLuotHoi(khoaLuotNay, phanHoi, attrs.facts);
+      ghiNhoLuotHoi(khoaLuotNay, phanHoi, attrs.facts, dauHoSoNay);
       return phanHoi;
     };
     // Định danh bên gọi đã có sẵn (Cổng OZ gọi /api/identify trước): dùng lại ở bước nghiên cứu của hồ sơ thay vì định danh
@@ -370,7 +371,7 @@ async function handler(req, res) {
     const tienTrinh = {};
     const chay = async (quyen) => {
       const t0 = Date.now();
-      const kq = await classify(attrs, { tier, debug, kenhGoi, choKhach: laKhach(req), hanChotMs: started + tran, doTienTrinh: tienTrinh, ...(lichSuLuot.length ? { lichSuLuot } : {}), ...(luotCungTen ? { luotCungTen } : {}) });
+      const kq = await classify(attrs, { tier, debug, kenhGoi, choKhach: laKhach(req), hanChotMs: started + tran, doTienTrinh: tienTrinh, hetLuotHoi: hetLuotHoi(lichSuLuot, luotCungTen, dauHoSoNay), ...(lichSuLuot.length ? { lichSuLuot } : {}), ...(luotCungTen ? { luotCungTen } : {}) });
       // #2695: tên chuẩn của vòng 1 có thể bỏ cụm số + đơn vị kỹ thuật khách đã ghi ("2.2w") — nối lại vào chữ tìm kiếm
       // của phản hồi (chỉ phản hồi; không vào động cơ, không vào prompt). Sau cùng cờ HS_THONG_SO_VAO_HO_SO (tắt = như main).
       if (batThongSoKhach) noiCumKyThuat(kq, attrs);

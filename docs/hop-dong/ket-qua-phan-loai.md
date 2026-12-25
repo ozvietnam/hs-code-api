@@ -32,7 +32,7 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 |---|---|---|---|---|
 | `RESOLVED_BY_TABLE` | `XAC_DINH_THEO_DIEU_4` | Có, nếu đủ điều kiện mục 1 | `MA_DA_CHOT` | Mã 8 số + căn cứ (`girRulesApplied`, bảng quyết định) + nút xác nhận của người khai |
 | `REVIEW` | `CHUA_CHOT_CAN_XAC_NHAN` | Không | `DE_XUAT` | Mã đề xuất + `nextAction.optionsHs` (mã thay thế) + lý do. `review.needed=true` thì hiện `review.reasons` (phân vân 2 mã). Người khai chọn |
-| `NEED_FACTS` | `THIEU_DU_KIEN` | Không | `HOI_DU_KIEN` | Hỏi đúng `nextAction.questions` (giữ `options`, `whereToFind`). Mã 6 số hoặc mã `duKien` chỉ hiện như "dự kiến, phụ thuộc câu trả lời". Gọi lại với `facts` / `attributes` |
+| `NEED_FACTS` | `THIEU_DU_KIEN` | Không | `HOI_DU_KIEN` | Hỏi đúng `nextAction.questions` (giữ `options`, `whereToFind`). Mã 6 số hoặc mã `duKien` chỉ hiện như "dự kiến, phụ thuộc câu trả lời"; `results` rỗng là chưa có mã nào, chỉ hiện câu hỏi. Gọi lại với `facts` / `attributes` |
 | `NEEDS_EXPERT` + `nextAction.type=RETRY` | `CHUA_XAC_DINH_DUOC` | Không | `THU_LAI` | **Không có mã.** "AI bận / quá giờ — gọi lại sau". Không lưu, không đệm, không tính là kết quả |
 | `NEEDS_EXPERT` (khác) | `CHUA_XAC_DINH_DUOC` | Không | `CHUYEN_GIA` | "Chưa xác định được mã" + `nextAction.reasonVi`. Mã trong `results` (nếu có) chỉ là ứng viên chưa kiểm. Mời chuyên gia |
 | `NO_CANDIDATES` | `CHUA_XAC_DINH_DUOC` | Không | `KHONG_RA_MA` | `nextAction.hintVi`: mời mô tả lại |
@@ -66,7 +66,7 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 
 `/api/so-tay-questions` nhận thêm `ungVien: string[]` (tối đa 5 mã 4/6/8 số), trả thêm câu phân biệt giữa các ứng viên lấy từ sổ tay, và trả lại `ungVien` đã chuẩn hoá.
 
-`reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI trả mã ngoài biểu hoặc ngoài nhóm ứng viên, không có mã), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
+`reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI không trả mã, hoặc mã nằm ngoài biểu, ngoài nhóm ứng viên, và không còn câu nào khách chưa đáp; AI không nêu điều gì còn thiếu thì `reasonVi` gửi khách ghi cần gửi thêm gì. Còn câu chưa đáp thì trả `NEED_FACTS` với `results` rỗng), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
 
 ## 4. Các trường khác ảnh hưởng tới "chắc hay không"
 

@@ -695,7 +695,7 @@
       {
         "tep": "lib/engine-loop.js",
         "the": "OZV-1707",
-        "lyDo": "questions của vòng 2 do LLM viết, đổ thẳng vào nextAction.questions khi HS_HOI_THEO_SO_TAY tắt (mặc định) hoặc nhóm chưa có sổ. Gỡ khi cờ đã bật trên máy thật, đo đạt, và câu LLM chỉ còn ở ghi chú."
+        "lyDo": "questions của vòng 2 do LLM viết, đổ thẳng vào nextAction.questions khi HS_HOI_THEO_SO_TAY tắt (mặc định), nhóm chưa có sổ, hoặc lượt không ra mã nào (chưa có nhóm nên không hỏi theo sổ; vòng 2 không nêu gì thì lấy điều vòng 1 ghi hồ sơ chưa nói, verify.unknowns; mọi câu qua cauKhiChuaCoMa). Gỡ khi cờ đã bật trên máy thật, đo đạt, và câu LLM chỉ còn ở ghi chú."
       },
       {
         "tep": "lib/identify.js",
