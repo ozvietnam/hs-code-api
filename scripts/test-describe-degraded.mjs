@@ -117,7 +117,7 @@ check('prompt: ví dụ tên ngắn trong prompt tự qua validator tenHang (≥
   !!SHORT_NAME_EXAMPLE && tenHangOk(SHORT_NAME_EXAMPLE.tenHang) && !tenHangOk(SHORT_NAME_EXAMPLE.input));
 
 // 8. Issue #3358 Mục 2: ưu tiên trường bắt buộc khi chạm trần 200 ký tự & khử lặp màu sắc (phích nước 96170010)
-const { composeWithMeta, coPhuDinhCongDung, ECUS_MAX_LENGTH } = require('../lib/describe-compose');
+const { composeWithMeta, boTienToCongDung, coPhuDinhCongDung, ECUS_MAX_LENGTH } = require('../lib/describe-compose');
 const khachChuaVao = (r) => (r._j?.compliance?.warnings || []).filter((w) => w.code === 'KHACH_KHAI_CHUA_VAO_CAU');
 
 // 8a. Tái hiện chính xác phích nước 96170010 (AI mode): kích thước bắt buộc lọt vào câu <= 200, không lặp "Màu sắc: xanh"
@@ -520,6 +520,49 @@ check('#3358 QT từ phủ định/giới hạn bổ sung: nhận "tránh", "ch�
     && coPhuDinhCongDung('Dùng cho văn phòng, ngoài mục đích y tế, quân sự')
     && coPhuDinhCongDung('Dung de bao quan, tranh nhiet do cao, chi khi co nap day')
     && !coPhuDinhCongDung('Dùng để làm việc cầm tay, đi dã ngoại, lưu trữ đồ dùng'));
+
+// 8c-7b. Audit #3 P1+P2: chuẩn hoá NFD (copy từ PDF/macOS) cho phủ định & tiền tố "Dùng để "; tách "chưa"/"chua" khỏi "chứa"/"chữa"
+const cdTruXeNfd = 'Dùng cho mọi loại xe cắm trại, trừ xe tải, xe khách trên 29 chỗ, xe ben'.normalize('NFD');
+check('#3358 Audit P1 NFD: coPhuDinhCongDung và boTienToCongDung chuẩn hoá NFD đúng (trừ xe tải, Dùng để)',
+  coPhuDinhCongDung(cdTruXeNfd) === true
+    && boTienToCongDung('Dùng để giữ nhiệt nước khi du lịch'.normalize('NFD')) === 'giữ nhiệt nước khi du lịch');
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Ghế ngồi gập gọn lắp trong khoang xe du lịch',
+      thanhPhanCauTao: 'vải nỉ',
+      thongSoKyThuat: [],
+      congDung: cdTruXeNfd,
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const rTruXeNfd = await call({
+  hsCode: '94017990',
+  productName: 'Ghế ngồi gập gọn lắp trong khoang xe du lịch',
+  material: 'vải nỉ',
+  purpose: cdTruXeNfd,
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '60 x 50 x 80 cm',
+});
+const descTruXeNfd = rTruXeNfd._j?.customsDescription || '';
+check('#3358 Audit P1 NFD (live /api/describe 94017990): không cắt mất "xe khách trên 29 chỗ, xe ben" khi công dụng ở dạng NFD',
+  descTruXeNfd.length <= ECUS_MAX_LENGTH
+    && descTruXeNfd.normalize('NFC').includes('trừ xe tải, xe khách trên 29 chỗ, xe ben')
+    && khachChuaVao(rTruXeNfd).map((w) => w.message).join(' ').includes('Kích thước: 60 x 50 x 80 cm'));
+
+check('#3358 Audit P2 tách "chưa"/"chua": không ăn nhầm "chứa"/"chữa" có dấu, vẫn chặn "chưa" và "chua" không dấu',
+  coPhuDinhCongDung('Dùng để chứa thực phẩm, đồ uống') === false
+    && coPhuDinhCongDung('phòng cháy chữa cháy') === false
+    && coPhuDinhCongDung('chưa lắp ráp') === true
+    && coPhuDinhCongDung('chưa lắp ráp'.normalize('NFD')) === true
+    && coPhuDinhCongDung('chua lap rap') === true);
 
 // 8c-8. Ca QT vòng 2: Van cổng 84818099 (PN16, DN100, "tay quay") — KHÔNG đổi 1 trường bắt buộc lấy 1 trường bắt buộc khác
 // Câu máy = 179 ký tự (có "; thông số: tay quay" 20 ký tự): main chèn được DN100 (179+19=198 <= 200), thiếu PN16 (179+24=203).
