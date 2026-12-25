@@ -1260,7 +1260,7 @@ module.exports = async function handler(req, res) {
       }));
     }
 
-    // #3228: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB=shadow) từ dieu-tra-buoc-0.jsonl (chỉ số đo ẩn danh).
+    // #3228: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_DIEU_TRA=shadow) từ dieu-tra-buoc-0.jsonl (chỉ số đo ẩn danh).
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'bong_buoc_0_tra_web') {
       const { baoCaoDieuTra, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/noi-dieu-tra');

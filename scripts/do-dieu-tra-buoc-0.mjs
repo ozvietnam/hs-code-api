@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * So HS_BUOC_0_TRA_WEB lúc tắt và lúc bật trên một tệp tên hàng (docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md).
+ * So HS_BUOC_0_DIEU_TRA lúc tắt và lúc bật trên một tệp tên hàng (docs/viec/yeu-cau-2026-12-24-do-dieu-tra-buoc-0.md).
  *
  * CÓ GỌI AI THẬT VÀ RA MẠNG THẬT, dùng chung hạn mức với khách. Chạy trong một tiến trình riêng, cùng mã, cùng biến môi trường với máy thật:
  * công tắc chỉ đổi trong bộ nhớ của tiến trình này. Gọi thẳng hàm xử lý của api/classify.js bằng khoá dịch vụ "cong-oz", thân yêu cầu y như khách
@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url';
 import { docCa, gheMay, lichChay } from './do-co-giu-loai-tru.mjs';
 
 const require = createRequire(import.meta.url);
-const CO = 'HS_BUOC_0_TRA_WEB'; const TRAN_CA = 14;
+const CO = 'HS_BUOC_0_DIEU_TRA'; const TRAN_CA = 14;
 /** Những phần đổi đường đi của lượt đo so với khách gọi lần đầu, hoặc tốn thêm AI mà không đổi mã. */
 export const TAT_KHI_DO = Object.freeze({ HS_CLASSIFY_CACHE: 'false', HS_KHO_DAP_AN: 'off', HS_HO_SO: 'off', HS_BONG_TRI_THUC_E_A: 'off', HS_BONG_PHEU_7_KENH: 'off' });
 

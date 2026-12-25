@@ -2,6 +2,7 @@
   "phienBan": 1,
   "moTa": "Bảng cờ HS_* — nguồn sự thật về cờ của hs-code-api (docs/luat-duong-khach.md L1, L5, L8). Cổng máy: scripts/test-bang-co.mjs.",
   "cachDoc": {
+    "ten": "Đổi nghĩa một giá trị đang đặt trên máy thật thì phải đổi TÊN cờ: giữ tên cũ là vừa triển khai đã chạy nghĩa mới mà không ai bật (#3347).",
     "macDinh": "Giá trị có hiệu lực khi KHÔNG đặt biến.",
     "macDinhBat": "true = không đặt biến thì tính năng đang chạy. Chỉ có ở cờ kiểu công tắc / chế độ.",
     "dockerfile": "Giá trị Dockerfile đặt sẵn bằng ENV (máy thật chạy giá trị này trừ khi hs.env ghi đè).",
@@ -27,6 +28,7 @@
   "tenNgoaiMa": {
     "ghiChu": "Tên HS_* có trong tài liệu vận hành nhưng lib/, api/, server.js không đọc (script đọc, hoặc chỉ là ví dụ). Mỗi tên ghi tệp đọc nó; cổng kiểm tệp đó còn nhắc tên.",
     "ten": {
+      "HS_BUOC_0_TRA_WEB": "scripts/test-noi-dieu-tra-buoc-0.mjs",
       "HS_LLM_COST_RETENTION_DAYS": "scripts/prune-runtime-logs.mjs",
       "HS_QD2079_FILE": "scripts/nap-qd2079.mjs"
     }
@@ -1433,7 +1435,7 @@
       "dieuKienBat": "ĐANG TẮT trên máy thật (L1). Khi TẮT đầu ra khớp 100 phần trăm origin/main (băm SHA-256). Sau khi gộp, QT đo qua Cổng thật bằng chuỗi mô hình máy thật trên ca #2791 (xi lanh khí nén tịnh tiến 84123100) và các ca bẫy ranh giới nhóm/phân nhóm (bộ truyền động khí nén chưa rõ tịnh tiến/quay, xi lanh thiếu khí nén/thủy lực, cụm van tích hợp, phân nhóm phần còn lại 841239) trước khi bật sản xuất."
     },
     {
-      "ten": "HS_BUOC_0_TRA_WEB",
+      "ten": "HS_BUOC_0_DIEU_TRA",
       "macDinh": "off",
       "macDinhBat": false,
       "loai": "che-do",
@@ -1447,7 +1449,7 @@
       "mucDich": "#3228: Bước 0 của /api/classify điều tra món hàng trên web trước khi phân loại. Một lượt AI trỏ chữ nói về hàng, máy chép đúng chữ đó và bỏ phần còn lại; rồi AI tự tìm, tự mở trang, tự kết luận trong nhiều nhất 5 lượt mà không thấy lời khách gốc, đọc được trang HTML và PDF; máy chép bằng chứng nguyên văn (lib/tri-thuc/dieu-tra-buoc-0.js). on: chạy cùng lúc với vòng 1, tối đa 25 giây, không lấy giờ của vòng 2; có bằng chứng và còn giờ thì hỏi vòng 1 thêm một lượt kèm khối bằng chứng, khối cũng vào lời nhắc vòng 2. shadow: chạy nền sau khi đã trả lời khách, chỉ ghi số đo, mỗi câu hỏi tốn 2 tới 6 lượt AI. Lượt riêng tư không ra máy tìm.",
       "chungCu": {
         "tep": "lib/tri-thuc/noi-dieu-tra.js",
-        "doan": "const v = String(env.HS_BUOC_0_TRA_WEB || 'off').trim().toLowerCase();"
+        "doan": "const v = String(env.HS_BUOC_0_DIEU_TRA || 'off').trim().toLowerCase();"
       },
       "bong": {
         "dangChayMayThat": false,

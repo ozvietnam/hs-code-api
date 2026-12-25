@@ -30,7 +30,7 @@ const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
-const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_TRA_WEB (mặc định off)
+const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_DIEU_TRA (mặc định off)
 const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 

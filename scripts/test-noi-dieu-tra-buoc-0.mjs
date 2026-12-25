@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * HS_BUOC_0_TRA_WEB nối vào /api/classify (lib/tri-thuc/noi-dieu-tra.js, lib/engine-loop.js, api/classify.js) và bộ đọc trang (lib/doc-trang.js).
+ * HS_BUOC_0_DIEU_TRA nối vào /api/classify (lib/tri-thuc/noi-dieu-tra.js, lib/engine-loop.js, api/classify.js) và bộ đọc trang (lib/doc-trang.js).
  * AI giả, máy tìm giả, không mạng: kiểm CƠ CHẾ. Đúng sai của mã phải đo bằng chuỗi mô hình máy thật (L1).
  */
 import './test-isolate-data.mjs';
@@ -36,7 +36,7 @@ const mayTimThuong = () => { mayTim.timWeb = async (cau) => { cauTim.push(cau); 
 const cauTim = [];
 /** Chạy động cơ hai vòng với AI giả; trả đầu ra và mọi lời nhắc đã gửi. */
 const chay = async (che, { traLoi = DU, hang = HANG, opts = {}, boc = (f) => f() } = {}) => {
-  if (che === null) delete process.env.HS_BUOC_0_TRA_WEB; else process.env.HS_BUOC_0_TRA_WEB = che;
+  if (che === null) delete process.env.HS_BUOC_0_DIEU_TRA; else process.env.HS_BUOC_0_DIEU_TRA = che;
   const goiAi = []; cauTim.length = 0;
   llm.callLLMJson = async (s, u, o = {}) => {
     goiAi.push({ buoc: o.step, s, u, o }); const r = traLoi[o.step]; const json = typeof r === 'function' ? await r(u) : r; if (json instanceof Error) throw json;
@@ -51,7 +51,7 @@ const boGio = (x) => JSON.parse(JSON.stringify(x, (k, v) => (/ms$/i.test(k) || k
 mayTimThuong();
 const TAT = await chay(null);
 await ca('công tắc: tắt khi không đặt, giá trị lạ, tên viết thường; mỗi giá trị một chế độ', async () => {
-  for (const [env, che] of [[{}, 'off'], [{ HS_BUOC_0_TRA_WEB: 'off' }, 'off'], [{ HS_BUOC_0_TRA_WEB: 'gì đó' }, 'off'], [{ hs_buoc_0_tra_web: 'on' }, 'off'], [{ HS_BUOC_0_TRA_WEB: 'on' }, 'on'], [{ HS_BUOC_0_TRA_WEB: ' TRUE ' }, 'on'], [{ HS_BUOC_0_TRA_WEB: 'shadow' }, 'shadow']]) assert.equal(NOI.cheDoTraWebBuoc0(env), che, JSON.stringify(env));
+  for (const [env, che] of [[{}, 'off'], [{ HS_BUOC_0_DIEU_TRA: 'off' }, 'off'], [{ HS_BUOC_0_DIEU_TRA: 'gì đó' }, 'off'], [{ hs_buoc_0_dieu_tra: 'on' }, 'off'], [{ HS_BUOC_0_DIEU_TRA: 'on' }, 'on'], [{ HS_BUOC_0_DIEU_TRA: ' TRUE ' }, 'on'], [{ HS_BUOC_0_DIEU_TRA: 'shadow' }, 'shadow']]) assert.equal(NOI.cheDoTraWebBuoc0(env), che, JSON.stringify(env));
 });
 await ca('off và shadow trong động cơ: không lượt Bước 0, không câu tìm, lời nhắc không có chữ nào của phần này, đầu ra không thêm trường', async () => {
   assert.ok(TAT.nhac('understand')[0].s.startsWith(SYS_R1) && TAT.nhac('gir')[0].s.startsWith(SYS_R2)); assert.ok(!chuoi(TAT).includes('CHỮ TRÊN WEB'));
@@ -138,6 +138,11 @@ await ca('shadow, khoá dịch vụ: theo luật riêng tư của đường khá
 await ca('shadow: lượt có debug không chạy bóng nhưng vẫn để lại một dòng', async () => {
   xoaSoDo(); await chay('shadow'); await goiCua('khoa-thu', { debug: true }); await NOI.choNenXong(); assert.deepEqual(soDong().map((d) => d.boQua), ['debug-holdout']); assert.equal(cauTim.length, 0);
   await chay('off'); await goiCua('khoa-thu', { debug: true }); assert.equal(soDong().length, 1);
+});
+await ca('tên công tắc cũ HS_BUOC_0_TRA_WEB không còn ai đọc: máy thật còn đặt shadow hay on thì cũng không lượt AI, không câu tìm, không dòng số đo nào của Bước 0', async () => {
+  xoaSoDo(); const kq = await chay(null); const truoc = kq.ai.length;
+  for (const cu of ['shadow', 'on']) { process.env.HS_BUOC_0_TRA_WEB = cu; await goiCua(); await NOI.choNenXong(); assert.equal(NOI.cheDoTraWebBuoc0(), 'off'); }
+  delete process.env.HS_BUOC_0_TRA_WEB; assert.ok(kq.ai.length > truoc); assert.deepEqual([kq.ai.filter((g) => g.buoc.startsWith('b0_')).length, cauTim.length, soDong().length], [0, 0, 0]);
 });
 await ca('shadow: ghép chuỗi hỏi khách ngay, không gọi động cơ, thì cũng để lại một dòng', async () => {
   xoaSoDo(); await chay('shadow'); process.env.HS_GHEP_CHUOI = 'on'; const r = await goiCua('khoa-dich-vu', { tenHang: 'Vải', specs: '' }); delete process.env.HS_GHEP_CHUOI; await NOI.choNenXong(); assert.equal(r._j.status, 'NEED_FACTS'); assert.deepEqual(soDong().map((d) => d.boQua), ['ghep-chuoi']); assert.equal(cauTim.length, 0);

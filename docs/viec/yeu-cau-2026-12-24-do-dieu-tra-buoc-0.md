@@ -1,14 +1,13 @@
-# Yêu cầu: tắt chạy bóng tra web Bước 0, rồi đo 12 tên khó trên `.120` — gửi: quản trị server — từ: DA-HS (hs-code-api)
+# Yêu cầu: đo Bước 0 điều tra trên web với 12 tên khó trên `.120` — gửi: quản trị server — từ: DA-HS (hs-code-api)
 
-**Mục đích:** biết Bước 0 mới (`HS_BUOC_0_TRA_WEB=on`, #3228) có làm máy phân loại đúng hơn không, bằng đúng chuỗi mô hình và web của máy thật (Luật L1).
+**Mục đích:** biết Bước 0 mới (`HS_BUOC_0_DIEU_TRA=on`, #3228) có làm máy phân loại đúng hơn không, bằng đúng chuỗi mô hình và web của máy thật (Luật L1).
 
-## Việc 1: trước khi triển khai bản có PR này
+## Việc 1: không có gì phải làm trước khi triển khai
 
-Máy thật đang đặt `HS_BUOC_0_TRA_WEB=shadow`. Ở bản cũ, `shadow` không gọi AI. Ở bản mới, `shadow` gọi AI 2 tới 6 lần cho mỗi câu hỏi phân loại của khách.
+Công tắc mới tên là `HS_BUOC_0_DIEU_TRA`, chưa ai đặt nên tắt. Máy thật còn đặt `HS_BUOC_0_TRA_WEB=shadow`: tên cũ, mã không đọc nữa, để đó cũng không gọi AI hay ra web.
 
-- Đổi `HS_BUOC_0_TRA_WEB=off` trong biến môi trường **trước** khi triển khai.
-- Gỡ các biến không còn ai đọc, nếu có: `HS_BUOC_0_TRA_WEB_MS`, `OZ_B0_TRA_URL`, `OZ_B0_TRA_KEY`, `OZ_B0_TRA_OFF`.
-- Bật lại `shadow` là tăng chi phí AI, cần người duyệt chi phí đồng ý trước; và chỉ sau khi đo 300 lời khách có tên giả bằng mô hình máy thật mà 0 lời lọt ra máy tìm.
+- Dọn khi tiện: `HS_BUOC_0_TRA_WEB`, `HS_BUOC_0_TRA_WEB_MS`, `OZ_B0_TRA_URL`, `OZ_B0_TRA_KEY`, `OZ_B0_TRA_OFF`.
+- Bật `shadow` là tăng chi phí AI (2 tới 6 lượt cho mỗi câu hỏi phân loại), cần người duyệt chi phí đồng ý trước; và chỉ sau khi đo 300 lời khách có tên giả bằng mô hình máy thật mà 0 lời lọt ra máy tìm.
 
 ## Việc 2: đo 12 tên khó
 
@@ -51,4 +50,4 @@ Công cụ gửi yêu cầu y như khách gõ tên hàng qua Cổng OZ. Bộ nh�
 - [ ] Trong lúc đo, dịch vụ của khách không tăng lượt lỗi hay quá giờ. Có thì dừng container đo.
 - [ ] Công tắc trên dịch vụ của khách vẫn là `off`. Đã xoá container đo.
 
-**Đường lùi:** dừng và xoá container đo. Dịch vụ của khách không bị đụng tới. Nếu sau này đã bật mà phải lùi: đặt `HS_BUOC_0_TRA_WEB=off` rồi khởi động lại, không cần đổi mã.
+**Đường lùi:** dừng và xoá container đo. Dịch vụ của khách không bị đụng tới. Nếu sau này đã bật mà phải lùi: đặt `HS_BUOC_0_DIEU_TRA=off` rồi khởi động lại, không cần đổi mã.
