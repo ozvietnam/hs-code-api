@@ -367,7 +367,7 @@ async function handler(req, res) {
     const tienTrinh = {};
     const chay = async (quyen) => {
       const t0 = Date.now();
-      const kq = await classify(attrs, { tier, debug, kenhGoi, choKhach: laKhach(req), hanChotMs: started + tran, doTienTrinh: tienTrinh, ...(lichSuLuot.length ? { lichSuLuot } : {}) });
+      const kq = await classify(attrs, { tier, debug, kenhGoi, choKhach: laKhach(req), hanChotMs: started + tran, doTienTrinh: tienTrinh, than: bodyKhongGon, ...(lichSuLuot.length ? { lichSuLuot } : {}) });
       // #2695: tên chuẩn của vòng 1 có thể bỏ cụm số + đơn vị kỹ thuật khách đã ghi ("2.2w") — nối lại vào chữ tìm kiếm
       // của phản hồi (chỉ phản hồi; không vào động cơ, không vào prompt). Sau cùng cờ HS_THONG_SO_VAO_HO_SO (tắt = như main).
       if (batThongSoKhach) noiCumKyThuat(kq, attrs);

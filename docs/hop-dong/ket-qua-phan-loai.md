@@ -66,7 +66,7 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 
 `/api/so-tay-questions` nhận thêm `ungVien: string[]` (tối đa 5 mã 4/6/8 số), trả thêm câu phân biệt giữa các ứng viên lấy từ sổ tay, và trả lại `ungVien` đã chuẩn hoá.
 
-`reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI không trả mã, hoặc mã nằm ngoài biểu, ngoài nhóm ứng viên, và máy không còn câu nào để hỏi; `reasonVi` ghi khách cần gửi thêm gì. Còn câu để hỏi thì trả `NEED_FACTS` với `results` rỗng), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
+`reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI không trả mã, hoặc mã nằm ngoài biểu, ngoài nhóm ứng viên, và không còn câu nào khách chưa đáp; AI không nêu điều gì còn thiếu thì `reasonVi` gửi khách ghi cần gửi thêm gì. Còn câu chưa đáp thì trả `NEED_FACTS` với `results` rỗng), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
 
 ## 4. Các trường khác ảnh hưởng tới "chắc hay không"
 

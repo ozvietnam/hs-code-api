@@ -333,10 +333,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     verify: { searchVi: ['cánh khuấy'], codes8: [], unknowns },
   });
   const r2 = (them = {}) => ({ decision: 'HOI', hs: '', confidence: 30, reason: 'thiếu dữ kiện', basis: [], conditions: [], alternatives: [], questions: [], ...them });
-  const chay = (kich) => voi('on', async () => {
+  const chay = (kich, them = {}, than = undefined) => voi('on', async () => {
     script = [...kich]; llmCalls = 0;
     process.env.HS_SO_TAY = 'full';
-    try { return { ...(await classifyLoop({ tenHang: CANH }, { choKhach: true, mic: false })), soGoi: llmCalls }; } finally { delete process.env.HS_SO_TAY; }
+    try { return { ...(await classifyLoop({ tenHang: CANH, ...them }, { choKhach: true, mic: false, than })), soGoi: llmCalls }; } finally { delete process.env.HS_SO_TAY; }
   });
   const cau = (o) => (o.nextAction.questions || []).map((q) => q.questionVi);
   const khuonHoi = (o) => o.status === 'NEED_FACTS' && o.nextAction.type === 'ASK_USER' && Boolean(o.nextAction.howToAnswerVi) && o.trangThaiPhanLoai === 'CAN_DU_KIEN' && o.results.length === 0 && o.dossier.decision === 'HOI';
@@ -371,7 +371,36 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   // AI bảo phải hỏi mà không nêu câu nào, mã 8 số có thật và không bị chặn: đã báo cần hỏi thì phải có câu để hỏi.
   const coMa = r2({ hs: '84799090', decision: 'HOI' });
   const rong = await voi(null, async () => { script = [r1(['8479']), coMa, coMa]; return classifyLoop({ tenHang: 'Cánh khuấy inox' }, { choKhach: true, mic: false }); });
-  check('AI bảo hỏi mà không nêu câu nào: NEED_FACTS vẫn có câu hỏi', rong.status === 'NEED_FACTS' && rong.results[0]?.hs === '84799090' && cau(rong).length > 0, { s: rong.status, hs: rong.results.map((r) => r.hs), q: cau(rong) });
+  check('AI bảo hỏi mà không nêu câu nào, đã có mã: hỏi trường khai còn thiếu', rong.status === 'NEED_FACTS' && rong.results[0]?.hs === '84799090' && cau(rong).length > 0, { s: rong.status, hs: rong.results.map((r) => r.hs), q: cau(rong) });
+  const r1KhongChatLieu = r1(['8479']); r1KhongChatLieu.product.material = '';
+  const hoiLai = async (them) => cau(await chay([r1KhongChatLieu, coMa, coMa], { tenHang: 'Cánh khuấy', ...them })).filter((x) => /Vật liệu chính|Công dụng cụ thể/u.test(x)).length;
+  check('câu dự phòng không hỏi lại vật liệu, công dụng khách đã nói; ca ngược: chưa nói thì hỏi', await hoiLai({ specs: 'inox 304, lắp vào máy khuấy trộn' }) === 0 && await hoiLai({}) === 2, [await hoiLai({ specs: 'inox 304, lắp vào máy khuấy trộn' }), await hoiLai({})]);
+  check('câu dự phòng không hỏi lại trường khách đã đáp trong facts', await hoiLai({ facts: [{ key: 'congDung', valueVi: 'khuấy sơn' }, { key: 'chatLieu', valueVi: 'thép' }] }) === 0);
+
+  // Khách đáp qua facts mà AI vẫn không ra mã: "có câu hỏi" là còn câu CHƯA đáp, không phải danh sách còn phần tử.
+  const hai = r2({ questions: [{ question: 'Máy khuấy trộn dùng để trộn vật liệu gì?' }, { question: 'Cánh khuấy có gắn liền trục không?' }] });
+  const dapTruc = { key: 'cau2', labelVi: 'Cánh khuấy có gắn liền trục không?', valueVi: 'có' };
+  const con1 = await chay([r1(['8479', '7326']), hai, hai], { facts: [dapTruc] });
+  check('khách đáp một trong hai câu (câu không có khoá): chỉ hỏi câu còn lại', khuonHoi(con1) && JSON.stringify(cau(con1)) === JSON.stringify(['Máy khuấy trộn dùng để trộn vật liệu gì?']), cau(con1));
+  const dapHet = await chay([r1(['8479', '7326'], ['Công suất động cơ']), hai, hai], { facts: [dapTruc, { key: 'congDung', valueVi: 'trộn sơn' }, { key: 'congSuat', valueVi: '5 kW' }] });
+  check('khách đáp hết điều AI nêu: chuyển người xem, giữ lời báo cũ, không hỏi lại', khongMa(dapHet) && !/Cần gửi thêm/u.test(JSON.stringify([dapHet.nextAction, dapHet.missing])), dapHet.nextAction);
+  const hoiCo = r2({ questions: [{ question: 'Kích thước cánh khuấy là bao nhiêu?' }] });
+  check('trường khách gửi ở thân yêu cầu cũng là đã đáp; ca ngược: không gửi thì hỏi', khongMa(await chay([r1(['8479', '7326']), hoiCo, hoiCo], {}, { kichThuoc: '300 mm' })) && khuonHoi(await chay([r1(['8479', '7326']), hoiCo, hoiCo])));
+  const noiRoi = r2({ conditions: [{ fact: 'Đường kính 300 mm', status: 'UNKNOWN', evidence: '' }] });
+  check('điều khách nói trong facts cũng là lời khách', khongMa(await chay([r1(['8479', '7326']), noiRoi, noiRoi], { facts: [{ key: 'ghiChu', labelVi: 'Ghi chú', valueVi: 'đường kính 300 mm' }] })) && khuonHoi(await chay([r1(['8479', '7326']), noiRoi, noiRoi])));
+
+  // JSON vòng 2 hỏng ở cả lượt gọi lẫn lượt lùi là AI lỗi.
+  for (const hong of [{}, [], null]) check(`JSON vòng 2 hỏng (${JSON.stringify(hong)}): không thành câu hỏi khách`, khongMa(await chay([r1(['8479', '7326'], ['Công suất động cơ']), ...Array(6).fill(hong)])));
+
+  // Chuyện xếp mã không gửi khách; số thật của hàng thì giữ.
+  const { cauKhiChuaCoMa } = require('../lib/so-tay-cau-hoi.js');
+  const lot = ['Hàng thuộc dòng 8 số nào?', 'Hàng thuộc phân nhóm 6 số nào?', 'Hàng thuộc Chương 73 hay Chương 84?', 'Máy chính thuộc 8474, 8479 hay 8438?', 'Máy chủ là 84.74 hay 84.79', 'Mã 847990 hay 847982', 'Theo Phần XVI thì là bộ phận gì?', 'Mã HS cũ là gì?', 'Cần xác định rõ'].filter((x) => cauKhiChuaCoMa(x, ''));
+  check('câu nhắc chuyện xếp mã hoặc không còn nghĩa thì bỏ', !lot.length, lot);
+  const that = ['Điện áp 220 hay 380 V?', 'Bu lông M8 hay M10?', 'Thép 304 hay 316?', 'Vòng bi 6205 hay 6206?', 'Đường kính 30.05 mm hay 40.10 mm?', 'Chương trình điều khiển có sẵn không?', 'Thành phần hợp kim', 'Độ dày cánh'].filter((x) => cauKhiChuaCoMa(x, '') !== x);
+  check('ca ngược: số thật và chữ thường của hàng thì giữ nguyên câu', !that.length, that);
+  const la = r2({ questions: [{ question: 'Đường kính cánh khuấy là bao nhiêu?', whereToFind: 'Chú giải 2(b) Phần XVI, nhóm 84.79' }, { question: { a: 1 }, thieu: 'công suất máy' }, 7] });
+  const oLa = await chay([r1(['8479', '7326']), la, la]);
+  check('ô chỉ dẫn nhắc chú giải thì bỏ ô, phần tử không phải chuỗi thì lấy trường chữ của nó', JSON.stringify(cau(oLa)) === JSON.stringify(['Đường kính cánh khuấy là bao nhiêu?', 'Cần xác nhận: công suất máy']) && oLa.nextAction.questions[0].whereToFind === undefined, oLa.nextAction.questions);
 }
 
 // 8) OZV-2037: ca khách thực địa «bộ tản nhiệt, model 65k-50l, chất liệu hợp kim» (dừng 870891, ứng viên 8708 / 8419 / 7604)
