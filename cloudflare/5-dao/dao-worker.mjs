@@ -1446,7 +1446,7 @@ export function chieuThueDao5TheoThoiDiem(banGhi, { nowMs = Date.now(), origin =
         reduced: false,
         eligible: false,
         severity: 'warning',
-        noteVi: `Chính sách giảm GTGT theo 174/2025/NĐ-CP đã hết hạn ngày 2026-12-31; áp 10${KY_TU_PHAN_TRAM_DAO}.`,
+        noteVi: `Chính sách giảm GTGT theo 174/2025/NĐ-CP đã hết hạn ngày 31/12/2026; áp 10${KY_TU_PHAN_TRAM_DAO}.`,
       };
     }
     // Dòng biểu nhiều mức (reduced null): chỉ mức 8 hết hạn, các mức còn lại giữ nguyên; rate là mức cao nhất, hoặc null khi có "*".
@@ -1456,7 +1456,7 @@ export function chieuThueDao5TheoThoiDiem(banGhi, { nowMs = Date.now(), origin =
       kq.vatReduction = {
         ...kq.vatReduction,
         severity: 'warning',
-        noteVi: `Còn các mức ${conLai.map((x) => (x === '*' ? 'không chịu thuế' : `${x}${KY_TU_PHAN_TRAM_DAO}`)).join(', ')}, tuỳ mặt hàng cụ thể, đối chiếu trước khi khai: mức giảm 8${KY_TU_PHAN_TRAM_DAO} theo 174/2025/NĐ-CP đã hết hạn ngày 2026-12-31.`,
+        noteVi: `Còn các mức ${conLai.map((x) => (x === '*' ? 'không chịu thuế' : `${x}${KY_TU_PHAN_TRAM_DAO}`)).join(', ')}, tuỳ mặt hàng cụ thể, đối chiếu trước khi khai: mức giảm 8${KY_TU_PHAN_TRAM_DAO} theo 174/2025/NĐ-CP đã hết hạn ngày 31/12/2026.`,
       };
     }
     if (kq.mfnTemporary && kq.mfnTemporary.validUntil === '2026-12-31') {
