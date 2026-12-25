@@ -75,7 +75,7 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `results[].hs`, `hsLevel` | Mã 6 hoặc 8 số. `hsLevel` = độ dài | `hsLevel < 8` thì chưa phải mã khai được |
 | `results[].duKien` | Mã dự kiến khi động cơ đang HỎI | Chỉ hiện kèm câu hỏi |
 | `results[].confidence` | Tự tin của AI, 0–100, **chưa hiệu chuẩn** | Không dùng làm ngưỡng "chắc". (ERP từng so ≥ 0,85 trên thang 0–100, nên mọi mã thành "chắc".) |
-| `review.needed`, `review.reasons` | Phân vân hai mã, NCC khai khác nhóm, bảng chưa duyệt khác mã | `true` thì luôn hiện lý do |
+| `review.needed`, `review.reasons` | Phân vân hai mã, NCC khai khác nhóm, bảng chưa duyệt khác mã, mã trái điều khách đã chọn khi được hỏi (`antiPatternWarnings[].id` là `trai-lua-chon-khach`) | `true` thì luôn hiện lý do |
 | `dossier.decision` | Lời AI vòng 2: `CHOT` / `DE_XUAT` / `HOI` | **Nội bộ động cơ, không phải trạng thái pháp lý.** Đo thật: 172 dòng `REVIEW` + `CHOT`, 8 dòng `NEEDS_EXPERT/GATE_BLOCKED` + `CHOT`, 1 dòng `NEED_FACTS` + `CHOT`. Đọc `status`, không đọc `decision` |
 | `missing[]`, `missingStructured[]` | Câu chữ thiếu dữ kiện, ô tờ khai thiếu | Bổ trợ cho `nextAction.questions`, không thay |
 | `ecus` | Mô tả khai ECUS cho mã 8 số đầu (không có khi `duKien` hay bị chặn) | Có `ecus` **không** có nghĩa là đã chốt |

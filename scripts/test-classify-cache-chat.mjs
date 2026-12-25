@@ -114,8 +114,8 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
 // ── 5. Đầu-cuối handler: lượt RETRY không bị trả lại ở lượt gọi lại ──────────────────────────────────────────
 {
   const lib = require('../lib/classify.js');
-  const traLoi = [];
-  lib.classify = async () => structuredClone(traLoi.shift());
+  const traLoi = []; const lich = []; // `lich`: các câu đã hỏi mà động cơ nhận được ở từng lượt
+  lib.classify = async (_attrs, opts) => { lich.push(opts?.lichSuLuot); return structuredClone(traLoi.shift()); };
   const handler = require('../api/classify.js');
   console.error = () => {};
   console.warn = () => {};
@@ -146,6 +146,19 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   check('tắt cờ (như máy thật): gọi lại sau RETRY ⇒ nhận lại đúng RETRY từ đệm (lỗi đã đo, chỉ ghi nhận)',
     b1.json.nextAction?.type === 'RETRY' && b2.json.cached === true && b2.json.nextAction?.type === 'RETRY');
   traLoi.length = 0;
+
+  // ── 6. Mất bộ nhớ giữa hai lượt: câu đã hỏi lấy lại từ đệm; không lấy lại được thì kết quả lượt đó không được đệm ──
+  process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
+  const { _xoaBoNhoChoTest } = require('../lib/doc-tra-loi-bo-sung.js');
+  lich.length = 0;
+  traLoi.push(NEED_FACTS, REVIEW);
+  const c = { ...body, tenHang: 'Quạt bàn' };
+  await goi(c); _xoaBoNhoChoTest(); await goi({ ...c, tenHang: 'Quạt bàn | Bổ sung: 45W' });
+  check('mất bộ nhớ: câu đã hỏi ở lượt trước lấy lại từ đệm', lich[1]?.[0]?.questions?.[0]?.cau === 'Công suất?', JSON.stringify(lich[1]));
+  for (const la of [{ tenHang: 'Quạt trần | Bổ sung: 45W' }, { tenHang: 'Quạt cây', facts: [{ key: 'phanNhom6:8414', valueVi: 'Bơm chân không' }] }]) {
+    traLoi.splice(0, 9, REVIEW, REVIEW); lich.length = 0; await goi({ ...c, ...la }); const d2 = await goi({ ...c, ...la });
+    check(`mất bộ nhớ, không lấy lại được: kết quả không vào đệm (${la.tenHang})`, d2.json.cached === undefined && lich.length === 2, JSON.stringify([d2.json.cached, lich.length]));
+  }
 }
 
 cc.ganDbChoTest(null);
