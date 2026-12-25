@@ -1,6 +1,7 @@
 import './test-isolate-data.mjs';
 // Test cho đầu nối bộ ghép chuỗi vào /api/classify (lib/tri-thuc/noi-ghep-chuoi.js, cờ HS_GHEP_CHUOI). Không LLM, không mạng.
 // Thứ tự đọc được tiêm cố định (tuyChon.lapCacTruongHop); câu hỏi lấy từ cửa S8 thật.
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { boKiem } from './lib-luat.mjs';
 
@@ -474,6 +475,25 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   const r = await goiMacDinh('Túi màng nhựa đa lớp hút chân không', ['3919', '3920', '7007', '3923', '3926']);
   const gon = mapClassifyPayloadGon({ status: 'REVIEW', results: [{ hs: '39232119' }], ghepChuoi: r.khoi });
   kiem('nhánh chưa có câu phân biệt không ra ngoài; nhóm vẫn có ở nhomConLai, còn gợi ý hỏi chuyên gia', r.hoiNgay === false && r.khoi.loiRa === 'CO_DIEU_KIEN' && r.khoi.dapAnDieuKien.length === 0 && r.khoi.nhomConLai.includes('3923') && r.khoi.goiYTiepTheo && !JSON.stringify(gon).includes('chưa có câu hỏi phân biệt'), JSON.stringify(r.khoi).slice(0, 400));
+}
+
+// ── Câu hỏi đầu trên phễu thật, mẫu tên cố định: sửa hồ sơ chữ, phễu, cặp dễ nhầm hay từ điển đều đi qua cửa này (#3332, #3351: khách bị hỏi thừa ở những
+// tên mà PR không nhắc tới). Kết quả đã ghi ở tests/fixtures/cau-hoi-dau-ghep-chuoi.json; cố ý đổi thì chạy lại tệp này với --ghi-lai-cau-hoi-dau.
+{
+  const TEP = new URL('../tests/fixtures/cau-hoi-dau-ghep-chuoi.json', import.meta.url);
+  const mau = JSON.parse(fs.readFileSync(TEP, 'utf8')); const nay = {};
+  for (const tenHang of Object.keys(mau.cauHoiDau)) {
+    const r = await N.hoiTruocBangGhepChuoi({ attrs: { tenHang }, kenhGoi: 'cong-oz', body: { tenHang }, env: BAT });
+    nay[tenHang] = r.khoi.loi ? `LỖI: ${r.khoi.loi}` : r.hoiNgay ? r.than.nextAction.questions[0].questionVi : null;
+  }
+  const doi = Object.keys(nay).filter((t) => nay[t] !== mau.cauHoiDau[t]);
+  if (process.argv.includes('--ghi-lai-cau-hoi-dau')) {
+    fs.writeFileSync(TEP, `${JSON.stringify({ ...mau, cauHoiDau: nay }, null, 1)}\n`);
+    console.log(`Đã ghi lại ${doi.length} tên: ${doi.join(', ') || 'không đổi'}`); mau.cauHoiDau = nay; doi.length = 0;
+  }
+  const soHoi = Object.values(mau.cauHoiDau).filter(Boolean).length;
+  kiem(`${Object.keys(nay).length} tên cố định: câu hỏi đầu trước động cơ đúng như đã ghi`, doi.length === 0, doi.map((t) => `${t}: ${mau.cauHoiDau[t] || 'không hỏi'} => ${nay[t] || 'không hỏi'}`).join(' | '));
+  kiem('mẫu có cả tên bị hỏi lẫn tên đi thẳng vào động cơ, không tên nào ghi lỗi', soHoi >= 10 && Object.keys(nay).length - soHoi >= 30 && !Object.values(mau.cauHoiDau).some((q) => /^LỖI/.test(q || '')));
 }
 
 xong();
