@@ -2174,6 +2174,14 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const HOP = { tenHang: `Hộp đựng kính | Bổ sung: ${NHAN_CON_LAI}` };
   const kqHop = await voi('on', () => H.apDung(ketQuaGia('420291', HOP, {}, ['420292']), { rawAttrs: HOP, lichSuLuot: [{ questions: [{ khoa: 'phan_nhom_4202', options: tang1.options }] }] }));
   check('đã chọn "Loại khác" ở tầng trên thì vẫn hỏi chất liệu mặt ngoài ở tầng dưới', kqHop.nextAction.questions.some((x) => x.khoa === 'phan_nhom_42029'), kqHop.nextAction.questions.map((x) => x.khoa));
+  // Khách bấm ô (facts[]) mà AI còn phân vân: câu ấy không được hỏi lại, dù kênh gửi khoá câu hay chỉ gửi chữ câu hỏi, và dù thứ tự các ô nay đã khác.
+  const GHE = 'Ghế văn phòng'; const BAM = 'Ghế quay có điều chỉnh độ cao'; const hoiGhe = (facts, them = {}) => voi('on', () => H.apDung(ketQuaGia('940139', GHE, {}, ['940180', '940171']), { rawAttrs: { tenHang: GHE, facts }, ...them }));
+  const gheCau = (o) => o.nextAction.questions.map((x) => x.khoa); const coHoi = gheCau(await hoiGhe([])).includes('phan_nhom_9401');
+  const nhoGhe = { cauDaHoi: [{ factKey: 'phanNhom6:9401', cau: 'Hàng thuộc loại nào? Ghế khác; Ghế quay có điều chỉnh độ cao; Bộ phận, xếp theo thứ tự của lượt trước.' }] };
+  const DANG = [['khoá câu', { key: 'phanNhom6:9401' }], ['khoá có tiền tố ERP', { key: 'hoSo:phanNhom6:9401' }], ['chữ câu của lượt trước, thứ tự ô khác', { key: 'gioKhachKhai:x', labelVi: nhoGhe.cauDaHoi[0].cau.slice(0, 80) }, { luotCungTen: nhoGhe }]];
+  for (const [ten, f, them] of DANG) { const o = await hoiGhe([{ ...f, valueVi: BAM }], them); check(`khách đã bấm ô ở câu chọn phân nhóm, gửi ${ten}: không hỏi lại câu ấy`, coHoi && !gheCau(o).includes('phan_nhom_9401') && gheCau(o).length > 0 && (o.factsUsed || [f.key]).join() === f.key, [gheCau(o), o.factsUsed]); }
+  const nguoc = [[{ key: 'phanNhom6:8481', valueVi: BAM }], [{ key: 'khachTuKhai1', labelVi: 'Ghế có tay vịn không, bọc bằng vật liệu gì, dùng cho phòng nào vậy?', valueVi: BAM }], [{ key: 'phanNhom6:9401', valueVi: ' ' }]];
+  for (const facts of nguoc) check(`CA NGƯỢC: ${facts[0].labelVi ? 'chữ của câu khác' : facts[0].valueVi.trim() ? 'khoá của nhóm khác' : 'ô để trống'} thì vẫn hỏi`, gheCau(await hoiGhe(facts)).includes('phan_nhom_9401'), facts);
   const den = cauChonPhanNhom('8539', { dau: '853951', khac: ['853952', '853921'] });
   check('mã đang phân vân nằm đều ở hai nhánh thì hỏi ở tầng trên, không bỏ sót mã nào', ['853951', '853952', '853921'].every((m) => den.ungVienPhanBiet.includes(m)), den);
   const nho = cauChonPhanNhom('8523', { khac: ['852359', '852380'], chi: ['852359', '852380'] });

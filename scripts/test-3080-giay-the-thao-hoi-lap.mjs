@@ -341,8 +341,9 @@ try {
       gioKhongDau: (_k, cau) => ({ key: `gioKhachKhai:${khongDau(cau, 60)}`, labelVi: khongDau(cau, 60).replace(/_/g, ' ') }), nhanCut: (_k, cau) => ({ key: 'khachTuKhai1', labelVi: cau.slice(0, 40) }) };
     const DANG_ERP = Object.keys(ERP).filter((d) => d !== 'nhanCut'); const N = DANG_ERP.length;
     const gioThat = Date.now; let lech = 0; Date.now = () => gioThat() + lech; // bước { tre: phút }: thời gian trôi
+    let hoiCuoi = []; // khoá các câu máy hỏi ở lượt cuối
     const chay = async ([ten, hoi, khac], ...buoc) => {
-      docTraLoiMod._xoaBoNhoChoTest(); let than = { tenHang: ten, facts: [], specs: 'mẫu' }; let r = null; const cauMay = {};
+      docTraLoiMod._xoaBoNhoChoTest(); let than = { tenHang: ten, facts: [], specs: 'mẫu' }; let r = null; const cauMay = {}; hoiCuoi = [];
       for (const [viec, ma] of [[{}, hoi], ...buoc]) {
         if (viec === null) { docTraLoiMod._xoaBoNhoChoTest(); continue; }
         if (viec.tre) { lech += viec.tre * 60000; continue; }
@@ -353,7 +354,7 @@ try {
           ? { product: { nameVi: ten, nameEn: 'goods', purpose: '', material: '' }, hypotheses: [{ heading4: ma.slice(0, 4), subheading6: ma.slice(0, 6), confidence: 90, reasons: ['x'] }] }
           : { decision: ma.length === 6 ? 'HOI' : 'CHOT', hs: ma, confidence: 92, reason: ten, questions: ma.length === 6 ? [{ fact: 'loại', question: 'Hàng thuộc loại nào?' }] : [], alternatives: ma.length === 6 ? [{ hs: ma === khac ? hoi : khac, why: 'phân vân' }] : [] } });
         r = (await goiClassify(than.tenHang, { extraBody: { facts: than.facts, specs: than.specs } })).body;
-        for (const q of r.nextAction?.questions || []) cauMay[q.factKey] = q.questionVi;
+        hoiCuoi = (r.nextAction?.questions || []).map((q) => q.factKey); for (const q of r.nextAction?.questions || []) cauMay[q.factKey] = q.questionVi;
       }
       const loi = (r.review?.reasons || []).filter((x) => x.startsWith('Cần người xem: mã')); const dau = r.results?.[0] || {};
       return `${dau.hs}${loi.length ? ` báo ${loi.join(' ')}${r.review.needed && dau.confidence <= 60 ? '' : ' (chưa hạ tin cậy)'}` : ''}`;
@@ -390,6 +391,9 @@ try {
       const ra = []; for (const c of cuoc) ra.push(await chay(...c)); // eslint-disable-line no-await-in-loop
       check(`6. ${ten}`, ra.join(' / ') === mong.join(' / '), ra);
     }
+    // AI vẫn phân vân đúng như lượt trước: câu khách đã bấm ô không được hỏi lại, ở mọi dạng khoá; câu chưa đáp thì vẫn hỏi.
+    const hoiLai = []; for (const viec of [{}, { bam: [HOI_LOP, DAP] }, ...DANG_ERP.map((erp) => ({ bam: [HOI_LOP, DAP], erp }))]) { await chay(LOP, [viec, LOP[1]]); hoiLai.push(hoiCuoi.includes(HOI_LOP)); }
+    check('6. khách đã bấm ô mà AI còn phân vân: không hỏi lại câu ấy, ở khoá gốc và mọi dạng ERP; chưa đáp thì vẫn hỏi', hoiLai.join() === [true, ...Array(N + 1).fill(false)].join(), hoiLai);
     Date.now = gioThat;
     const { cungChuCau } = docTraLoiMod; const DAI = `Hàng thuộc loại nào sau đây: ${'bộ phận dùng cho máy bơm nước, '.repeat(9)}hay loại khác?`;
     check('6. so chữ câu hỏi: nhãn bị cắt rồi thêm "…", bỏ dấu, kèm lời dẫn vẫn là câu ấy', [motDong(DAI), DAI.slice(0, 160), DAI.slice(0, 80), khongDau(DAI, 60).replace(/_/g, ' '), `Cần xác nhận: ${DAI}`, `Cho Oz biết: ${DAI}`].every((x) => cungChuCau(x, DAI)));
