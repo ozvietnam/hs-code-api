@@ -277,6 +277,15 @@ for (const hs of ['39269099', '85423100', '3926', '38012000']) {
 const lap = await tra('confusion_pairs', '84713020', 'khoa-cong-thu');
 check('cặp chỉ trùng bốn số (laptop): không nằm chung với cặp của mã, cũng không biến mất im lặng', lap.found === true && lap.entries.length === 0 && lap.cungNhomBonSo.length === lap.total
   && lap.cungNhomBonSo.every((e) => e.id && e.nameVi && e.correctHs.length && typeof e.verified === 'boolean') && lap.ghiChuCungNhom.length > 40 && (await tra('confusion_pairs', '84713020', 'khoa-erp-thu')).entries.every((e) => e.origin), lap);
+// Hai mục cùng món mà mã đúng ngược nhau: khách nhận mã nào cũng phải nhận kèm cảnh báo của mục đó, ở cả ba dạng (đủ chữ, rút gọn, chỉ trùng bốn số).
+const matCanhBao = []; let soCanhBao = 0;
+for (const [hs, q] of [['84561110'], ['94054290'], ['90328910'], ['84771010', 'máy in 3D kim loại'], ['90262090', 'công tắc áp suất'], ['85414100', 'thanh led gắn trên PCB']]) {
+  const hoiCap = async (khoa) => (await goi('dataset', { query: { resource: 'confusion_pairs', hs, ...(q ? { q } : {}) }, khoa })).j;
+  const [khach, du] = [await hoiCap('khoa-cong-thu'), await hoiCap('khoa-erp-thu')];
+  const coCanhBao = new Map([...du.entries, ...(du.alerts || [])].filter((e) => e.canhBaoMauThuanVi).map((e) => [e.id, e])); soCanhBao += coCanhBao.size;
+  for (const e of [...khach.entries, ...(khach.cungNhomBonSo || [])]) if (coCanhBao.has(e.id) && (e.canhBaoMauThuanVi !== coCanhBao.get(e.id).canhBaoMauThuanVi || !e.mauThuanVoi?.length)) matCanhBao.push([hs, q, e.id]);
+}
+check('hai mục nói ngược nhau: khách không mất cảnh báo ở mục nào', soCanhBao >= 10 && !matCanhBao.length, [soCanhBao, matCanhBao]);
 const tuDien = await tra('confusion_pairs', '85371099', 'khoa-cong-thu');
 check('cặp dễ nhầm nhiều nhất kho: dưới 8.500 ký tự, mục nào cũng có mã đúng', JSON.stringify(tuDien).length < 8500 && tuDien.entries.length > 0 && tuDien.entries.every((e) => e.correctHs?.length && e.nameVi), JSON.stringify(tuDien).length);
 check('danh sách có mục rút gọn hay còn mục chưa nêu thì nói rõ và chỉ cách lấy đủ', /chỉ ghi tên, mã/.test(tuDien.ghiChu) && /mô tả hàng/.test(tuDien.ghiChu) && tuDien.entries.every((e) => 'verified' in e), tuDien.ghiChu);
