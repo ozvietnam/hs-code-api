@@ -4,9 +4,9 @@ const { publicCacheHeaderDenNuaDemVN } = require('../lib/cache-ttl-vn');
 const { setCors, handleOptions } = require('../lib/cors');
 // Toàn bộ phần làm giàu nằm trong lib/tax-lookup.js — dùng chung với bản tĩnh
 // scripts/build-static.mjs, để hai mặt không bao giờ lệch nhau.
-const { buildTaxLookup } = require('../lib/tax-lookup');
+const { traThueChoNguoiDoc } = require('../lib/tax-lookup');
 const { laThamSoGon } = require('../lib/tax-mapper');
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { locDauRaKhach, gonThue } = require('../lib/dau-ra-khach');
 
 module.exports = function handler(req, res) {
   setCors(res, req, { publicRead: true });
@@ -15,7 +15,7 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'tax' })) return;
-  locDauRaKhach(req, res);
+  locDauRaKhach(req, res, gonThue);
 
   // name/purpose (tuỳ chọn): tên hàng + công dụng để dò cờ chính sách theo tên (CEO 08/10/2026).
   // Nhận cả query lẫn body (ERP có thể gửi JSON); thiếu thì vẫn khớp bằng tên dòng biểu thuế.
@@ -79,7 +79,7 @@ module.exports = function handler(req, res) {
     });
   }
 
-  const result = buildTaxLookup(hs, {
+  const result = traThueChoNguoiDoc(hs, {
     ...(origin ? { origin } : {}),
     name,
     purpose,

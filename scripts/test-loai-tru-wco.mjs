@@ -3,7 +3,7 @@
  * Cổng máy #1636 Việc 3 (ADR-0004 §2 B1): câu loại trừ chú giải chi tiết (LOAI_TRU) + ý kiến WCO (WCO).
  * ĐỎ khi:
  *  - số cạnh LOAI_TRU hoặc WCO = 0;
- *  - có cạnh thiếu trích dẫn / nguồn hoặc trích dẫn LOAI_TRU không khớp nguyên văn chu-giai-heading / nguồn hợp lệ;
+ *  - có cạnh thiếu trích dẫn / nguồn hoặc trích dẫn LOAI_TRU không khớp nguyên văn chú giải nhóm / nguồn hợp lệ;
  *  - thiếu một trong 3 ví dụ bắt buộc (#1636): 8545 → 85.03 (giữ chổi than), 7603 → Ch.32 (bột nhão), 3924 ← 3924.90/4 (+ 6402 ← 6402.99/1);
  *  - làm yếu cổngheadingSuspect của API công khai lib/wco-op.js#view.
  */

@@ -164,22 +164,12 @@
     {
       "duongDan": "data/chu-giai-heading.json",
       "lop": "BO_TRO",
-      "aiDoc": ["lib/classify.js", "lib/declaration-options.js", "lib/do-thi/ban-do-4so.js", "lib/do-thi/chu-giai-2-phan-xvi.js", "lib/do-thi/hoi-truoc-4so.js", "lib/evidence-pack.js", "lib/gir-notes.js", "lib/gir.js", "lib/ho-so/cong-ranh-gioi.js", "lib/hs-tree-sources.js", "lib/hs-tree.js", "lib/legal-basis.js", "lib/nguon-loai.js", "lib/notes-coverage.js", "lib/so-tay.js", "lib/tim-cgct.js"],
-      "moTa": "Kho chú giải nhóm cũ — lẫn nguyên văn (nhom, nhom_day_du, ten_nhom, sen) với bao_gom/khong_bao_gom/loai_tru dính chữ chương sau, chữ lặp và tinh_chat/phan_biet (BO_TRO).",
+      "aiDoc": ["lib/tim-cgct.js"],
+      "moTa": "Kho chú giải nhóm cũ, cắt nhầm ranh giới ở hơn 30 nhóm. Bản chuẩn là data/luat-goc/nhom.jsonl (lib/chu-giai-goc.js). Chỉ còn máy tìm nhóm lib/tim-cgct.js đọc; xoá cùng lúc với việc đọc lại các gói data/ho-so-ma/doc-mot-lan mà danh sách ứng viên đổi theo.",
       "truongLan": {
         "nhom": "LUAT",
-        "nhom_day_du": "LUAT",
         "ten_nhom": "LUAT",
-        "sen": "LUAT",
-        "bao_gom": "BO_TRO",
-        "khong_bao_gom": "BO_TRO",
-        "loai_tru": "BO_TRO",
-        "tinh_chat": "BO_TRO",
-        "phan_biet": "BO_TRO",
-        "nguon": "KY_THUAT",
-        "nguon_toan_van": "KY_THUAT",
-        "phien_ban": "KY_THUAT",
-        "sen_nguon": "KY_THUAT"
+        "phan_biet": "BO_TRO"
       }
     },
     {
@@ -974,9 +964,9 @@
     {
       "duongDan": "data/luat-goc/nhom.jsonl",
       "lop": "LUAT",
-      "aiDoc": [],
+      "aiDoc": ["lib/chu-giai-goc.js"],
       "tuyChon": true,
-      "moTa": "Kho nguyên văn Chú giải chi tiết nhóm (M-14, chờ gộp)."
+      "moTa": "Kho nguyên văn Chú giải chi tiết nhóm (M-14), bản chuẩn cho mọi nơi trích và kiểm trích."
     },
     {
       "duongDan": "data/luat-goc/phan-chuong-nhom.json",
@@ -987,9 +977,9 @@
     {
       "duongDan": "data/luat-goc/phan-nhom.jsonl",
       "lop": "LUAT",
-      "aiDoc": [],
+      "aiDoc": ["lib/chu-giai-goc.js"],
       "tuyChon": true,
-      "moTa": "Kho nguyên văn Chú giải chi tiết phân nhóm (M-15, chờ gộp)."
+      "moTa": "Kho nguyên văn Chú giải chi tiết phân nhóm (M-15)."
     },
     {
       "duongDan": "data/luat-goc/sen.jsonl",

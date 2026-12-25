@@ -116,7 +116,7 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
     kiem(`${ham}: tên hàng thêm một dòng chặn, không đổi chữ dòng cũ`, san.length === 1 && co.length === 2 && co.some((l) => isDeepStrictEqual(l, san[0])) && co.some((l) => l.doiChieuTenHang === 'DA_KIEM_KHOP'), JSON.stringify([san, co].map((x) => x.map((l) => l.text))));
   }
   const dao = [...ds].reverse(); const sanDao = listingLines(dao).find((l) => l.level === 'BLOCKING');
-  kiem('listingLines: hai dòng nhập làm một khi có tên thì dòng chặn vẫn nguyên mọi trường', listingLines(dao, { hangText }).some((l) => isDeepStrictEqual(l, sanDao)), JSON.stringify(listingLines(dao, { hangText })));
+  kiem('listingLines: hai dòng nhập làm một khi có tên thì dòng chặn vẫn nguyên mọi trường', listingLines(dao, { hangText }).some((l) => JSON.stringify(l) === JSON.stringify(sanDao)), JSON.stringify(listingLines(dao, { hangText })));
   process.env.HS_CHINH_SACH_MO_TA_HEP = 'off';
   kiem('HS_CHINH_SACH_MO_TA_HEP=off: chữ dòng bảng như cũ, không kèm điều kiện', dong('84714990', /10\/2022\/TT-BTTTT/).text === 'Phải có giấy phép nhập khẩu — 10/2022/TT-BTTTT', dong('84714990', /10\/2022\/TT-BTTTT/).text);
   delete process.env.HS_CHINH_SACH_MO_TA_HEP;

@@ -5,7 +5,7 @@
  * Quy tac giu sach phep do (#3112 muc 4):
  *   - TUYET DOI KHONG doc `data/precedents.json`, `data/luat-goc/thong-bao.jsonl`, `data/oz-gold*`, hay `data/thuc-the/`.
  *   - CHI doc hai nguon luat goc: `data/luat-goc/bieu.jsonl` (ten nhom 4 so va ten phan nhom 6 so khong phai "Loai khac")
- *     va `data/chu-giai-heading.json` (`bao_gom` va `nhom`).
+ *     va chu giai nhom `data/luat-goc/nhom.jsonl` (lib/chu-giai-goc.js vanBanNhom).
  *   - Dung chung singleton `khoiTaoModel()` cua `lib/embed-pool.js` (`Xenova/multilingual-e5-small` q8).
  */
 import crypto from 'node:crypto';
@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { dataReadPath } = require(path.join(ROOT, 'lib/data-paths.js'));
+const { vanBanNhom } = require(path.join(ROOT, 'lib/chu-giai-goc.js'));
 
 const MODEL_MAC_DINH = process.env.GD0_MODEL || 'Xenova/multilingual-e5-small';
 const DTYPE_MAC_DINH = process.env.GD0_DTYPE || 'q8';
@@ -45,14 +46,13 @@ function chuanHoaVector(vec) {
 }
 
 /**
- * Thu thap van ban nhom 4 so SACH chi tu `data/luat-goc/bieu.jsonl` va `data/chu-giai-heading.json`.
+ * Thu thap van ban nhom 4 so SACH chi tu `data/luat-goc/bieu.jsonl` va chu giai nhom cua kho luat goc.
  */
 export function thuThapVanBanNhomSach({
   bieuPath = dataReadPath('luat-goc/bieu.jsonl'),
-  chuGiaiPath = dataReadPath('chu-giai-heading.json'),
+  chuGiai = vanBanNhom,
 } = {}) {
   const bieuDong = fs.readFileSync(bieuPath, 'utf8').split('\n').filter((d) => d.trim()).map(JSON.parse);
-  const chuGiai = JSON.parse(fs.readFileSync(chuGiaiPath, 'utf8'));
 
   const tenNhom4 = new Map();
   const tenPn6 = new Map();
@@ -82,10 +82,7 @@ export function thuThapVanBanNhomSach({
     const dsCon = (tenPn6.get(ma4) || []).slice(0, 6).join(' | ');
     const vanBanBieu = rutGon([tenBieu, dsCon].filter(Boolean).join(' ; '), 550);
 
-    const cg = chuGiai[ma4] || {};
-    const baoGom = donKhoangTrang(cg.bao_gom || '');
-    const moTaNhom = donKhoangTrang(cg.nhom || '');
-    const vanBanChuGiai = rutGon([tenBieu, baoGom, moTaNhom].filter(Boolean).join(' — '), 550);
+    const vanBanChuGiai = rutGon([tenBieu, donKhoangTrang(chuGiai(ma4))].filter(Boolean).join(' — '), 550);
 
     muc[ma4] = {
       ma4,
@@ -172,9 +169,9 @@ export async function dungHoacTaiChiMucNhungNhomSach({
   cacheDir = os.tmpdir(),
   ghiCache = true,
   bieuPath,
-  chuGiaiPath,
+  chuGiai,
 } = {}) {
-  const { muc, maList, shaNguon } = thuThapVanBanNhomSach({ bieuPath, chuGiaiPath });
+  const { muc, maList, shaNguon } = thuThapVanBanNhomSach({ bieuPath, chuGiai });
   if (!embedder && chiMucTrongBoNho.has(shaNguon)) {
     return chiMucTrongBoNho.get(shaNguon);
   }
@@ -208,7 +205,7 @@ export async function dungHoacTaiChiMucNhungNhomSach({
       phienBan: PHIEN_BAN_CHI_MUC,
       model: MODEL_MAC_DINH,
       dtype: DTYPE_MAC_DINH,
-      nguon: ['data/luat-goc/bieu.jsonl', 'data/chu-giai-heading.json'],
+      nguon: ['data/luat-goc/bieu.jsonl', 'data/luat-goc/nhom.jsonl'],
       loaiBo: ['data/precedents.json', 'data/luat-goc/thong-bao.jsonl', 'data/oz-gold-final.jsonl', 'data/thuc-the/'],
       soNhom4: maList.length,
       shaNguon,

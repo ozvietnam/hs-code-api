@@ -2,6 +2,7 @@
 // Gọi thẳng handler từng cổng bằng khoá Cổng OZ và lượt công khai; người đo (khoá quản trị, khoá nội bộ) vẫn nhận bản đủ.
 // Không LLM, không mạng: lời gọi AI hoặc hỏng (nơi tên nhà cung cấp hay lọt nhất), hoặc trả lời soạn sẵn (ca ghi `ai: true`).
 import './test-isolate-data.mjs';
+import fs from 'node:fs';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -174,7 +175,7 @@ check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(l
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
 for (const [vao, ra] of [
   ['data/tax.json#64041190', 'Biểu thuế xuất nhập khẩu, mục 64041190'],
-  ['chu-giai-heading.json#8471', 'Chú giải chi tiết nhóm HS 2022, mục 8471'],
+  ['data/luat-goc/nhom.jsonl#8471', 'Chú giải chi tiết nhóm HS 2022, mục 8471'],
   ['Khớp (data/so-tay/6404.json), xem thêm', 'Khớp (Sổ tay chú giải HS 2022), xem thêm'],
   ['lib/soat-luat-re.js#nghiBoMachKhai8542', 'Dữ liệu OZ'],
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],
@@ -336,6 +337,64 @@ for (const [cong, vao] of [['classify', { body: { tenHang: CHU_KHACH } }], ['sug
 }
 aiTraLoi = false;
 check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.usage), Object.keys(cong));
+
+// Câu chính sách ở /api/tax (#3233): dòng lấy từ bảng danh mục nói bảng ghi cho hàng nào; chữ gõ sai của Biểu và tên kho nội bộ không ra khách.
+{
+  const { buildTaxLookup } = require('../lib/tax-lookup.js');
+  const dongThue = async (hs, them = {}) => (await goi('tax', { query: { hs, ...them } })).j;
+  const giay = (await dongThue('64051000')).policyLines[0];
+  const giayGon = (await dongThue('64051000', { gon: '1' })).policyLines[0];
+  const CAU_GOC = 'Phải kiểm tra chất lượng nhà nước (rủi ro cao) — 16/2026/TT-BNV';
+  const CHU_BANG = 'Phương tiện bảo vệ chân cho người lao động: - Giày hoặc ủng cách điện; - Giày, ủng an toàn.';
+  check('giày mũ da 64051000: vẫn chặn, câu kèm nguyên văn hàng mà bảng ghi, ở bản đủ và bản gọn',
+    [giay, giayGon].every((l) => l.level === 'BLOCKING' && l.text === `${CAU_GOC}; bảng ghi cho: ${CHU_BANG}`) && giay.dieuKienMoTa === CHU_BANG, [giay.text, giayGon.text]);
+  const chuoiHat = (await dongThue('08039010')).policyLines;
+  check('bảng chỉ chép lại chữ của Biểu (chuối 08039010) thì không nêu; câu gốc trong máy, là câu đi vào lời nhắc AI, không đổi',
+    chuoiHat.some((l) => l.level === 'BLOCKING') && !chuoiHat.some((l) => l.level === 'BLOCKING' && /bảng ghi cho/.test(l.text))
+      && buildTaxLookup('64051000').policyLines[0].text === CAU_GOC && buildTaxLookup('64051000').policyLines[0].dieuKienMoTa === CHU_BANG, chuoiHat.map((l) => l.text));
+  // Kể trọn hoặc chỉ đếm, không bao giờ kể một phần: người đọc tưởng hàng mình ngoài diện (29394200 là chính Pseudoephedrine mà câu chỉ kể N-Ethylephedrine).
+  const HANG = JSON.parse(fs.readFileSync(new URL('../data/plhq-hs-index.json', import.meta.url), 'utf8')).documents;
+  const mucCua = (soHieu, hs, loai) => [...new Set(HANG.filter((d) => d.soHieu === soHieu).flatMap((d) => d.rows).filter((r) => r.hs === hs && r.loaiTacDong === loai).map((r) => r.moTa.trim()))];
+  for (const [hs, soHieu, loai, soMuc] of [['29394200', '28/2026/NĐ-CP', 'GIAY_PHEP', 2], ['85258920', '125/2026/TT-BCA', 'CONG_BO_HOP_QUY', 7], ['85176243', '10/2022/TT-BTTTT', 'GIAY_PHEP', 24], ['85176251', '36/2026/TT-BKHCN', 'KIEM_TRA_CHAT_LUONG', 3]]) {
+    const muc = mucCua(soHieu, hs, loai);
+    const cau = [await dongThue(hs), await dongThue(hs, { gon: '1' })].map((j) => j.policyLines.find((l) => l.rule === `LISTING_${loai}` && l.text.includes(soHieu)));
+    check(`${hs}: bảng ${soHieu} có ${soMuc} mục không vừa câu thì chỉ nói số mục, ở bản đủ và bản gọn`,
+      muc.length === soMuc && cau.every((l) => l.level === 'BLOCKING' && l.text.length <= 200 && l.text.endsWith(`— ${soHieu}; bảng kê ${soMuc} mục, đối chiếu tên hàng`)), cau.map((l) => l.text));
+  }
+  const cam = (await dongThue('29411019')).policyLines.find((l) => /09\/2024/.test(l.text));
+  check('danh sách vừa câu thì kể trọn mọi mục của bảng, kể cả "Dạng khác"', cam.text.endsWith(`bảng ghi cho: ${mucCua('09/2024/TT-BYT', '29411019', 'KHAC').join('; ')}`) && /Dạng khác/.test(cam.text), cam.text);
+  // Bảng một mục: chữ dài thì in phần đầu, báo chưa hết trước tên hàng (39172300 kể ống PE, PP rồi mới tới PVC).
+  const motMuc = (await dongThue('84281039')).policyLines.map((l) => l.text);
+  check('bảng một mục mà chữ dài: in tên hàng, báo chưa hết trước tên hàng, không nói "bảng kê 1 mục"', motMuc.some((t) => /; bảng ghi cho \(trích, chưa hết\): Thang máy .*…$/.test(t) && t.length <= 200) && !motMuc.some((t) => /bảng kê 1 mục/.test(t)), motMuc);
+  // Khách gửi tên trùng một mục hẹp: mục đó nhập vào dòng chặn, câu phải kể món khách hỏi trước tiên.
+  for (const [hs, name] of [['84281039', 'Vận thăng'], ['85176259', 'Thiết bị lặp thông tin di động GSM']]) {
+    const chan = (await dongThue(hs, { name })).policyLines.filter((l) => l.level === 'BLOCKING').map((l) => l.text);
+    check(`${hs} gửi tên "${name}": câu chặn kể cả món đó`, chan.some((t) => t.includes(`bảng ghi cho: ${name}`)), chan);
+  }
+  const coDuoi = (l) => /; bảng (?:kê \d+ mục, đối chiếu tên hàng$|ghi cho(?: \(trích, chưa hết\))?: )/.test(l.text);
+  // Bảng một mục mà hết chỗ: tên hàng nằm ở `hsListings`; mục chỉ chép lại tên nhóm trong biểu thuế thì không nhắc.
+  const conTen = (gon, l, dai) => gon.hsListings.some((x) => l.text.includes(x.docCode) && x.itemTextVi) || dai.text.includes(`: ${gon.breadcrumb.duongDanNguyenVan.vi[0].slice(0, 32)}`);
+  const tran = [];
+  for (const hs of ['03063230', '03078810', '87035087', '28363000']) tran.push([await dongThue(hs), await dongThue(hs, { gon: '1' })]);
+  check('bản gọn: quá trần thì dòng chuyển sang câu đếm hoặc còn tên hàng ở hsListings, không quá 6.000 ký tự', tran.every(([du, gon]) => JSON.stringify(gon).length <= 6000
+    && du.policyLines.some(coDuoi) && du.policyLines.every((l, i) => !coDuoi(l) || coDuoi(gon.policyLines[i]) || conTen(gon, gon.policyLines[i], l))), tran.map(([, gon]) => JSON.stringify(gon).length));
+  const hienHanh = (await dongThue('39262060')).policyByHsHienHanh;
+  const muc = (await dongThue('44191200')).warnings.legalDocs.map((d) => d.section).filter(Boolean);
+  check('chữ Biểu gõ "QSD cấp NK" ra khách là "cấm" ở mọi ô của tra thuế', /QSD cấm NK/.test(hienHanh) && /QSD cấm NK/.test(muc) && !/QSD cấp/.test(hienHanh + muc), [hienHanh, muc]);
+  const cu = await dongThue('84713020');
+  check('"SP CNTT ĐQSD cấm NK" viết lại thành "SP CNTT ĐÃ QUA SỬ DỤNG", không thừa chữ Đ', /SP CNTT ĐÃ QUA SỬ DỤNG bị cấm/.test(cu.warnings.summary), cu.warnings.summary);
+  // Bản đủ cho khách: khối chép lại rút gọn, không số hiệu văn bản nào và không tình trạng hiệu lực nào biến mất; khoá ERP nhận trọn.
+  const erp = (await goi('tax', { query: { hs: '84713020' }, khoa: 'khoa-erp-thu' })).j;
+  const chuKhach = JSON.stringify(cu);
+  const thua = [...cu.policyLines, ...cu.policyBasisReview.items].some((x) => 'source' in x) || cu.legalDocs.some((d) => 'url' in d)
+    || cu.policyProcedures.some((x) => ['matchPatterns', 'matchedRaw', 'riskTiers', 'basisReviewedAt'].some((k) => k in x)) || /\.csv"/.test(chuKhach);
+  const tinhTrang = new Set([...cu.legalDocs.map((d) => [d.code, d.status]), ...cu.legalBasisRegistry.citations.map((c) => [c.soHieu, c.tinhTrang]), ...cu.warnings.legalCitations.map((c) => [c.code, c.registryStatus]),
+    ...cu.policyBasisReview.items.flatMap((i) => (i.replacedBy || []).map((r) => [r.code, r.tinhTrang]))].map(String));
+  check('tra thuế bản đủ: khách không nhận khối chép lại, vẫn đủ số hiệu và tình trạng hiệu lực; ERP nhận trọn', !thua && chuKhach.length < 0.9 * JSON.stringify(erp).length
+    && erp.legalDocs.every((d) => chuKhach.includes(d.code) && (!d.status || tinhTrang.has(`${d.code},${d.status}`))) && erp.legalDocs.some((d) => d.url) && erp.policyLines.some((l) => l.source)
+    && cu.warnings.enrichmentSource === 'ai' && cu.hsListings.length === erp.hsListings.length && cu.warnings.legalDocs.length === erp.warnings.legalDocs.length, { dai: [chuKhach.length, JSON.stringify(erp).length] });
+  check('không tên kho nội bộ trong câu chính sách', cu.policyLines.some((l) => l.rule === 'CS_VB_HET_HIEU_LUC') && !/oz-wiki/.test(cu.policyLines.map((l) => l.text + l.reasonVi) + cu.policyBasisReview.noteVi));
+}
 
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
