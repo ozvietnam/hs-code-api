@@ -2,7 +2,7 @@
 
 > **Mục tiêu:** so lúc bật với lúc tắt trong một **tiến trình riêng**, cùng mã và cùng chuỗi mô hình với máy thật, chỉ khác cờ này. **Không** bật cờ trên dịch vụ đang phục vụ khách để đo. Có số rồi mới xét bật mặc định (Luật L1, L7 ở [`docs/luat-duong-khach.md`](../luat-duong-khach.md)). Bộ ca công khai: tên hàng lấy từ thông báo Hải quan đã công bố hoặc từ chữ luật, không có dữ liệu khách.
 > **Nền:** `main` @ `27b56fbb7` (24/12/2026). Cờ đang **tắt**, chủ cờ mac-agy.
-> **Trạng thái:** CEO đồng ý chạy 78 lượt ngày 24/12/2026. Công cụ đo đã có và đã thử bằng mô hình giả; **chưa chạy ca nào trên mô hình thật**. Phiếu cho quản trị server: [`yeu-cau-2026-12-24-do-co-giu-loai-tru.md`](../viec/yeu-cau-2026-12-24-do-co-giu-loai-tru.md).
+> **Trạng thái:** đã đo đủ `78/78` lượt trên mô hình thật ngày 25/12/2026, `0` lỗi. **Kết luận: giữ cờ TẮT** (mục 5). CEO đồng ý chạy ngày 24/12/2026. Phiếu cho quản trị server: [`yeu-cau-2026-12-24-do-co-giu-loai-tru.md`](../viec/yeu-cau-2026-12-24-do-co-giu-loai-tru.md).
 
 ## 1. Cờ đổi gì
 
@@ -80,3 +80,31 @@ Cột "Cờ có đổi chữ gói" ghi "không" thì mọi khác biệt ở ca �
 4. Không bật cùng lúc với cờ khác đang đo.
 
 13 ca chỉ đủ phát hiện hỏng rõ, không đủ để kết luận cờ làm tăng độ đúng.
+
+## 5. Kết quả đo ngày 25/12/2026
+
+Quản trị server chạy 21:45 đến 22:02 trong tiến trình riêng, mã `04807f763`, `78/78` lượt, `0` lỗi. Tệp `78` dòng nằm ở [bình luận của `#3330`](https://github.com/ozvietnam/hs-code-api/pull/3330#issuecomment-8069409023). Bảng dưới do `--chi-tong-ket` tính lại từ tệp đó, trùng với số của quản trị server.
+
+| | Đúng nhóm | Sai nhóm | Không ra mã |
+|---|---:|---:|---:|
+| Tắt (39 lượt) | 35 | 3 | 1 |
+| Bật (39 lượt) | 34 | 3 | 2 |
+
+Cờ có đổi chữ gói ở cả `13` ca. `12` ca `KHONG_DOI`, `1` ca `MAT_MA`, `0` ca `TOT_LEN`, `0` ca `HONG`. Mười ca đúng nhóm cả ba lượt ở cả hai bên; ba ca có dao động:
+
+| Ca | Tắt | Bật | Đọc |
+|---|---|---|---|
+| `BP-04` | đúng 3/3 | đúng 2/3, một lượt `901790` | Lượt sai không có `9031` trong gói: lỗi khâu tìm nhóm, không tính cho cờ |
+| `BP-05` | đúng 0/3 (`9015`, `9017`, `9017`) | đúng 1/3 | Tắt: `9031` có trong gói cả ba lượt mà vẫn sai. Bật: `9031` có trong gói 2 lượt, đúng 1 |
+| `BP-06` | đúng 2/3, một lượt không mã | đúng 1/3, hai lượt không mã | `8479` có trong gói ở cả sáu lượt. Bên tắt cũng có lượt không mã, nên chưa tách được khỏi dao động |
+
+**So với mục 4:** điều kiện 1 đạt (`0/3` ca `NG-*` bị kéo). Điều kiện 2: không ca nào từ đúng thành sai nhóm theo đa số, nhưng `BP-06` cần người xem. Điều kiện 3 (bộ chuẩn chung) **chưa đo**. Chưa đủ điều kiện để xét bật.
+
+**Vì sao cờ vừa được vừa mất** (đọc khối sổ tay in ra ở hai trạng thái, `lines` để trống; đây là cơ chế hợp với số đo, chưa phải nguyên nhân đã chứng minh):
+
+- `9031`: dòng Bộ phận của sổ tay nêu đích danh "tay của thước đo mặt phẳng", đúng hàng của `BP-05`. Tắt thì dòng này rơi, bật thì có, đổi lại mất câu hỏi phân biệt cáp.
+- `8479`: bật thì có dòng Bộ phận và LOẠI TRỪ, nhưng mất cả mục Điều kiện dòng 8 số lẫn Câu hỏi phân biệt.
+
+**Hướng nếu muốn chữa tiếp:** chỉ giữ dòng Bộ phận cho `38` sổ tay đang rơi, không đụng các mục khác, thay vì đổi chữ `868` sổ tay. Bằng chứng có lợi hiện chỉ là một lượt ở một ca, nên chưa xếp việc này lên trước phần bổ sung căn cứ.
+
+**Lỗi khác lộ ra, không do cờ:** ba lượt `BP-06` (tắt lượt 1, bật lượt 2 và 3) trả `NEEDS_EXPERT`, không mã, không câu hỏi. Theo mã nguồn, `NEEDS_EXPERT` với kết quả rỗng khớp nhánh `LLM_REJECTED` ở `lib/engine-loop.js` (mọi mã mô hình đưa ra đều bị loại); tệp đo không ghi `reasonCode` nên chưa xác nhận được. Nhánh này chỉ trả danh sách nhóm ứng viên, không hỏi khách cần bổ sung gì, trong khi ADR-0004 yêu cầu thiếu dữ kiện thì dừng và hỏi.
