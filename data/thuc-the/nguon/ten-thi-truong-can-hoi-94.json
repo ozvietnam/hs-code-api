@@ -4865,10 +4865,10 @@
   ],
   "vet": [],
   "cauHoi": [
-   "Bộ nâng cấp ghế này gồm những món nào: áo trùm ghế tháo rời, vỏ bọc gắn chặt vào ghế, tựa đầu, tay vịn, khung, ray trượt hay bản lề; món nào là chính?"
+   "Bộ nâng cấp ghế này gồm những món nào: áo trùm ghế tháo rời (bằng vải, da hay nhựa), vỏ bọc gắn chặt vào ghế, tựa đầu, tay vịn, khung, ray trượt hay bản lề; món nào là chính?"
   ],
   "thieu": [
-   "các món trong bộ (bộ phận gắn vào ghế ô tô: tựa đầu, tay vịn 9401.99.21, loại khác 9401.99.29; áo trùm ghế tháo rời bằng vải: 63.04; bản lề, giá đỡ kim loại dùng chung: 83.02)"
+   "các món trong bộ (bộ phận gắn vào ghế ô tô: tựa đầu, tay vịn 9401.99.21, loại khác 9401.99.29; áo trùm ghế tháo rời: bằng vải 63.04, bằng da hoặc nhựa thì chuyên viên xét; bản lề, giá đỡ kim loại dùng chung: 83.02)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -5796,20 +5796,29 @@
  {
   "id": "t94:0010",
   "ten": "Đèn led dây",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "9405",
+    "nhom": "9405",
     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "nhom": "8539",
+    "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+   },
+   {
+    "nhom": "8541",
+    "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
    }
   ],
+  "vet": [],
   "cauHoi": [
+   "Dây đèn LED này là bộ hoàn chỉnh có vỏ, có bộ nguồn hoặc phích cắm, hay chỉ là dải chip LED bán theo cuộn; nếu là dải chip thì trên dải có điện trở, mạch ổn dòng không?",
    "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
   ],
   "thieu": [
-   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: 9405.41; dây đèn cây Nô-en: 9405.31.00)"
+   "đèn hoàn chỉnh hay dải chip chưa có nguồn (dải chỉ gồm đi-ốt phát quang nối với nhau: 8541.41.00; dải có thêm điện trở, mạch để cấp hoặc điều khiển nguồn: 8539.51.00; đèn hoàn chỉnh: trả lời câu sau)",
+   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90; dây đèn cây Nô-en: 9405.31.00)"
   ],
   "moHinh": [
    "nguoi-doc-thu-ba"
@@ -5821,20 +5830,50 @@
   "canCuCau": [
    [
     {
-     "id": "bieu:940542",
-     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+     "id": "bieu:85414100",
+     "trich": "- - Đi-ốt phát quang (LED)"
     },
     {
-     "id": "bieu:94054290",
-     "trich": "- - - Loại khác"
+     "id": "bieu:85395100",
+     "trich": "- - Mô-đun đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:12:a:ii",
+     "trich": "Đi-ốt phát quang (LED) thuộc nhóm 85.41 không kết hợp các phần tử với mục đích cung cấp nguồn hoặc điều khiển nguồn"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện"
+    },
+    {
+     "id": "chuong:94:cg:1:f",
+     "trich": "(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
     },
     {
      "id": "bieu:94054260",
      "trich": "- - - Loại chiếu sáng bên ngoài khác"
     },
     {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
      "id": "bieu:940541",
      "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
     },
     {
      "id": "bieu:940531",
@@ -5846,19 +5885,28 @@
  {
   "id": "t94:0016",
   "ten": "Dây đèn LED",
-  "ketQua": "DUNG_HOI",
-  "ungVien4": [],
-  "vet": [
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
    {
-    "bac": 4,
-    "chon": "9405",
+    "nhom": "9405",
     "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "nhom": "8539",
+    "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+   },
+   {
+    "nhom": "8541",
+    "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
    }
   ],
+  "vet": [],
   "cauHoi": [
+   "Dây đèn LED này là bộ hoàn chỉnh có vỏ, có bộ nguồn hoặc phích cắm, hay chỉ là dải chip LED bán theo cuộn; nếu là dải chip thì trên dải có điện trở, mạch ổn dòng không?",
    "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
   ],
   "thieu": [
+   "đèn hoàn chỉnh hay dải chip chưa có nguồn (dải chỉ gồm đi-ốt phát quang nối với nhau: 8541.41.00; dải có thêm điện trở, mạch để cấp hoặc điều khiển nguồn: 8539.51.00; đèn hoàn chỉnh: trả lời câu sau)",
    "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90; dây đèn cây Nô-en: 9405.31.00)"
   ],
   "moHinh": [
@@ -5870,6 +5918,28 @@
    "loai-khac-products"
   ],
   "canCuCau": [
+   [
+    {
+     "id": "bieu:85414100",
+     "trich": "- - Đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85395100",
+     "trich": "- - Mô-đun đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:12:a:ii",
+     "trich": "Đi-ốt phát quang (LED) thuộc nhóm 85.41 không kết hợp các phần tử với mục đích cung cấp nguồn hoặc điều khiển nguồn"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện"
+    },
+    {
+     "id": "chuong:94:cg:1:f",
+     "trich": "(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"
+    }
+   ],
    [
     {
      "id": "bieu:940542",
@@ -5949,6 +6019,390 @@
     {
      "id": "nhom:9405:ct:10",
      "trich": "Nhóm này còn bao gồm cả đèn pha rọi và đèn rọi. Những thiết bị này cho phép rọi một luồng ánh sáng (thường là luồng ánh sáng này có thể điều chỉnh được) qua một khoảng cách tới một điểm hay một mặt phẳng xác định, bằng một gương phản chiếu và một thấu kính, hoặc chỉ với một gương phản chiếu. Gương phản chiếu thường làm bằng thủy tinh tráng bạc hoặc bằng kim loại được đánh bóng, tráng bạc hoặc crôm. Thấu kính thì thường là loại thấu kính phẳng-lồi hoặc theo thang mực (thấu kính Fresnel)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0033",
+  "ten": "Đèn thanh led",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "cauHoi": [
+   "Đèn thanh LED này là kiểu nào: gắn trần hoặc gắn tường; để bàn, đứng sàn; hay kiểu khác?",
+   "Đèn để ngoài trời hay trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin?"
+  ],
+  "thieu": [
+   "kiểu đèn (gắn trần, gắn tường: 9405.11.99; để bàn, đứng sàn: 9405.21.90; kiểu khác: xét tiếp nơi dùng và nguồn điện)",
+   "nơi dùng và nguồn điện của kiểu khác (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94052190",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0060",
+  "ten": "Đèn led dạng thanh",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "cauHoi": [
+   "Đèn LED dạng thanh này là kiểu nào: gắn trần hoặc gắn tường; để bàn, đứng sàn; hay kiểu khác?",
+   "Đèn để ngoài trời hay trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin?"
+  ],
+  "thieu": [
+   "kiểu đèn (gắn trần, gắn tường: 9405.11.99; để bàn, đứng sàn: 9405.21.90; kiểu khác: xét tiếp nơi dùng và nguồn điện)",
+   "nơi dùng và nguồn điện của kiểu khác (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940511",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94051199",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:940521",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94052190",
+     "trich": "- - - Loại khác"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0088",
+  "ten": "Đèn led dây nháy đuổi",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   }
+  ],
+  "cauHoi": [
+   "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
+  ],
+  "thieu": [
+   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90; dây đèn cây Nô-en: 9405.31.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940531",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0095",
+  "ten": "dây đèn LED đơn sắc",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "nhom": "8539",
+    "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+   },
+   {
+    "nhom": "8541",
+    "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Dây đèn LED này là bộ hoàn chỉnh có vỏ, có bộ nguồn hoặc phích cắm, hay chỉ là dải chip LED bán theo cuộn; nếu là dải chip thì trên dải có điện trở, mạch ổn dòng không?",
+   "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
+  ],
+  "thieu": [
+   "đèn hoàn chỉnh hay dải chip chưa có nguồn (dải chỉ gồm đi-ốt phát quang nối với nhau: 8541.41.00; dải có thêm điện trở, mạch để cấp hoặc điều khiển nguồn: 8539.51.00; đèn hoàn chỉnh: trả lời câu sau)",
+   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90; dây đèn cây Nô-en: 9405.31.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:85414100",
+     "trich": "- - Đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85395100",
+     "trich": "- - Mô-đun đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:12:a:ii",
+     "trich": "Đi-ốt phát quang (LED) thuộc nhóm 85.41 không kết hợp các phần tử với mục đích cung cấp nguồn hoặc điều khiển nguồn"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện"
+    },
+    {
+     "id": "chuong:94:cg:1:f",
+     "trich": "(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940531",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t94:0134",
+  "ten": "Đèn dây LED Strip Light",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "9405",
+    "trich": "Đèn (luminaires) và bộ đèn kể cả đèn pha và đèn rọi và bộ phận của chúng, chưa được chi tiết hoặc ghi ở nơi khác; biển hiệu được chiếu sáng, biển đề tên được chiếu sáng và các loại tương tự, có nguồn sáng cố định thường xuyên, và bộ phận của chúng chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "nhom": "8539",
+    "trich": "Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)"
+   },
+   {
+    "nhom": "8541",
+    "trich": "Thiết bị bán dẫn (ví dụ, đi-ốt, bóng bán dẫn (tranzito), bộ chuyển đổi dựa trên chất bán dẫn); thiết bị bán dẫn cảm quang, kể cả tế bào quang điện đã hoặc chưa lắp ráp thành các mảng mô-đun hoặc thành bảng; đi-ốt phát quang (LED), đã hoặc chưa lắp ráp với đi-ốt phát quang (LED) khác; tinh thể áp điện đã lắp ráp"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Dây đèn LED này là bộ hoàn chỉnh có vỏ, có bộ nguồn hoặc phích cắm, hay chỉ là dải chip LED bán theo cuộn; nếu là dải chip thì trên dải có điện trở, mạch ổn dòng không?",
+   "Dây đèn LED này để treo ngoài trời hay chỉ trong nhà; chạy bằng tấm năng lượng mặt trời hay cắm điện, dùng pin; vỏ hộp có ghi là đèn cây thông Nô-en không?"
+  ],
+  "thieu": [
+   "đèn hoàn chỉnh hay dải chip chưa có nguồn (dải chỉ gồm đi-ốt phát quang nối với nhau: 8541.41.00; dải có thêm điện trở, mạch để cấp hoặc điều khiển nguồn: 8539.51.00; đèn hoàn chỉnh: trả lời câu sau)",
+   "nơi dùng và nguồn điện (điện lưới, pin: ngoài trời 9405.42.60, trong nhà 9405.42.90; năng lượng mặt trời: ngoài trời 9405.41.40, trong nhà 9405.41.90; dây đèn cây Nô-en: 9405.31.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:85414100",
+     "trich": "- - Đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "bieu:85395100",
+     "trich": "- - Mô-đun đi-ốt phát quang (LED)"
+    },
+    {
+     "id": "chuong:85:cg:12:a:ii",
+     "trich": "Đi-ốt phát quang (LED) thuộc nhóm 85.41 không kết hợp các phần tử với mục đích cung cấp nguồn hoặc điều khiển nguồn"
+    },
+    {
+     "id": "chuong:85:cg:11:a",
+     "trich": "Chúng cũng chứa các phần tử chủ động riêng biệt, phần tử thụ động riêng biệt, hoặc các sản phẩm thuộc nhóm 85.36 hoặc 85.42 nhằm mục đích cung cấp nguồn điện hoặc điều khiển nguồn điện"
+    },
+    {
+     "id": "chuong:94:cg:1:f",
+     "trich": "(f) Đèn hoặc nguồn sáng và bộ phận của chúng thuộc Chương 85;"
+    }
+   ],
+   [
+    {
+     "id": "bieu:940542",
+     "trich": "- - Loại khác, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054260",
+     "trich": "- - - Loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054290",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940541",
+     "trich": "- - Loại quang điện, được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED):"
+    },
+    {
+     "id": "bieu:94054140",
+     "trich": "- - - Loại khác, được sử dụng ở nơi công cộng hoặc đường phố lớn; loại chiếu sáng bên ngoài khác"
+    },
+    {
+     "id": "bieu:94054190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:940531",
+     "trich": "- - Được thiết kế chỉ để sử dụng với các nguồn sáng đi-ốt phát quang (LED)"
     }
    ]
   ]
