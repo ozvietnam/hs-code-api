@@ -316,16 +316,16 @@ async function handler(req, res) {
     const dinhDanh = kenhGoi !== null ? chuanDinhDanh(body?.dinhDanh) : null;
     if (dinhDanh) attrsHoSo.dinhDanh = dinhDanh;
     const { goc: gocTenHang, boSungList, cauGhep } = tachChuoiBoSung(tenHangTruocGc);
-    const lichSuLuot = [];
+    const lichSuLuot = []; let demSong = true; // đệm lỗi hay quá hạn một lần thì thôi hỏi đệm cả lượt này, khỏi chờ thêm mỗi lần bổ sung 2 giây
     if (boSungList.length) {
       let tichLuy = gocTenHang;
       for (let i = 0; i < boSungList.length; i += 1) {
         let snap = layNhoLuotHoi(taoKhoaLuot({ kenhGoi, tier, tenHang: tichLuy }));
-        if (!snap && kenhGoi !== null && cacheBat() && !debug && !wantsEvalHoldout(req) && body?.boQuaCache !== true) {
+        if (!snap && demSong && kenhGoi !== null && cacheBat() && !debug && !wantsEvalHoldout(req) && body?.boQuaCache !== true) {
           try {
             const dinhDanhVaoKhoaTam = dinhDanh && cheDoHoSoHieuLuc({ noiBo: laNoiBoOz(req), caller: kenhGoi }) === 'on' ? dinhDanh : undefined;
             const kCache = khoaCache({ ...attrs, tenHang: tichLuy }, { ...attrsHoSo, tenHang: tichLuy, dinhDanh: dinhDanhVaoKhoaTam }, { tier, kenhGoi, noiBo: laNoiBoOz(req), traWeb: cheDoTraWebBuoc0() === 'on' });
-            const tramTruoc = await docCache(kCache, phienBanDuLieu());
+            const tramTruoc = await docCache(kCache, phienBanDuLieu(), { khiLoi: () => { demSong = false; } });
             if (tramTruoc) snap = tomTatPhanHoiLuot(ganHopDongCauHoi(tramTruoc, { attrs: { ...attrs, tenHang: tichLuy }, body: bodyKhongGon }));
           } catch { /* giữ null */ }
         }
@@ -425,7 +425,7 @@ async function handler(req, res) {
       const khoa = dungCache
         ? khoaCache(attrs, { ...attrsHoSo, dinhDanh: dinhDanhVaoKhoa }, { tier, kenhGoi, noiBo: laNoiBoOz(req), traWeb: cheDoTraWebBuoc0() === 'on' })
         : null;
-      if (dungCache && !boQuaDoc) {
+      if (dungCache && !boQuaDoc && demSong) {
         const tram = await docCache(khoa, pb);
         if (tram) {
           chayBong(tram, 0);

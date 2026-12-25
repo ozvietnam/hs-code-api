@@ -330,7 +330,8 @@ try {
   // Mỗi bước: [việc, mã AI trả (6 số: AI còn hỏi)]. Việc: { go: chữ }, { bam: [khoá câu, ô] }, { ten: tên hàng mới }, null: máy mất bộ nhớ trước lần gọi.
   {
     const LOP = ['Lốp cao su mới', '401110', '401140']; const HOI_LOP = 'phanNhom6:4011'; const DAP = 'Loại dùng cho xe đạp'; const MOTO = 'Loại dùng cho xe môtô';
-    const CHUYEN = { go: 'hàng mới, đi tàu về Hải Phòng' };
+    const CHUYEN = { go: 'hàng mới, đi tàu về Hải Phòng' }; const VISION = 'Vỏ xe Vision 90/90-14';
+    const TU_BAY = require(path.join(GOC, 'lib', 'so-tay-cau-hoi.js')).cauChonCon('8418').options.find((o) => o.startsWith('Loại có kiểu dáng nội thất'));
     const chay = async ([ten, hoi, khac], ...buoc) => {
       docTraLoiMod._xoaBoNhoChoTest(); let than = { tenHang: ten, facts: [], specs: 'mẫu' }; let r = null;
       for (const [viec, ma] of [[{}, hoi], ...buoc]) {
@@ -350,15 +351,22 @@ try {
     const KHAC = 'Loại khác (không thuộc các loại trên)'; const RUOU = ['Rượu trái cây ngâm', '220890', '220870'];
     const CA = [
       ['gõ đúng nhãn, câu sau nói chuyện khác, AI ra mã khác', [[LOP, [{ go: DAP }, '401150'], [CHUYEN, '40111000']], [['Gạo tám thơm', '100630', '100610'], [{ bam: ['phanNhom6:1006', 'Thóc'], go: 'hàng đã đóng bao 50kg' }, '10063099']],
-        [['Động cơ điện 1,5 kW', '850140', '850152'], [{ bam: ['phanNhom6:8501', 'Động cơ xoay chiều khác, đa pha'], go: 'động cơ xoay chiều khác của Nhật' }, '85014019']]],
+        [['Động cơ điện 1,5 kW', '850140', '850152'], [{ bam: ['phanNhom6:8501', 'Động cơ xoay chiều khác, đa pha'], go: 'động cơ xoay chiều khác nhé' }, '85014019']]],
       [trai('40111000', DAP, '40115000'), trai('10063099', 'Thóc', '10061010 hoặc 10061090'), trai('85014019', 'Động cơ xoay chiều khác, đa pha', '850151 hoặc 850152 hoặc 850153')]],
       ['gõ đúng nhãn rồi AI rời hẳn nhóm đang hỏi', [[LOP, [{ go: DAP }, '401150'], [{ go: 'giá cước bao nhiêu 1 kiện' }, '87149991']]], [trai('87149991', DAP, '40115000')]],
       ['AI theo đúng lựa chọn thì không kéo về phân nhóm đang hỏi trước đó', [[['Máy đùn tạo hạt nhựa', '847780', '847720'], [{ go: 'Máy đùn' }, '84772020']]], ['84772020']],
       ['bấm "Loại khác" rồi máy mất bộ nhớ; gõ "Loại khác" khi hai câu cùng có ô đó; nói về "loại khác" không phải là đổi ý', [[RUOU, [null], [{ bam: ['phanNhom6:2208', KHAC] }, '22087010']], [RUOU, [{ bam: ['phanNhom6:2208', 'Rượu mùi'], go: 'loại khác em gửi sau nhé' }, '22089099']], [['Gặm nướu cho trẻ em', '401410', '401490'], [{ go: KHAC }, '40141000']]], [trai('22087010', KHAC, '220890'), trai('22089099', 'Rượu mùi', '22087010 hoặc 22087090'), trai('40141000', KHAC, '401490')]],
       ['câu có / không về một dòng; facts[] ghi khoá ở `factKey`', [[LOP, [{ bam: ['laDong:40115000', 'Không'] }, '40115000']], [LOP, [{ bam: ['laDong:40115000', 'Có'], truong: 'factKey' }, '40111000']]], [trai('40115000', `không phải "${DAP}"`), trai('40111000', DAP, '40115000')]],
-      ['gọi tên lựa chọn khác thì theo lần sau, kể trước khi chọn thì không', [[LOP, [{ go: DAP }, '401110'], [{ go: MOTO }, '40115000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ go: 'à nhầm, hàng dùng cho xe môtô' }, '40114000']], [LOP, [{ go: 'không phải dùng cho xe đạp, hàng dùng cho xe môtô' }, '401110'], [{ go: DAP }, '401110'], [{ go: 'không phải dùng cho xe môtô' }, '40114000']]],
+      ['gọi tên lựa chọn khác thì theo lần sau, kể trước khi chọn thì không', [[LOP, [{ go: DAP }, '401110'], [{ go: MOTO }, '40115000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ go: 'à nhầm hàng này là lốp dùng cho xe môtô' }, '40114000']], [LOP, [{ go: 'không phải dùng cho xe đạp, hàng dùng cho xe môtô' }, '401110'], [{ go: DAP }, '401110'], [{ go: 'không phải dùng cho xe môtô' }, '40114000']]],
         [trai('40115000', MOTO, '40114000'), '40114000', trai('40114000', DAP, '40115000')]],
-      ['đổi tên hàng mà facts[] cũ còn thì thôi; quay lại đúng tên đã hỏi thì còn', [[LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: 'Vỏ xe Vision' }, '401140'], [{}, '40114000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: 'Vỏ xe Vision', boFacts: true }, '401140'], [{ ten: LOP[0], bam: [HOI_LOP, DAP] }, '40111000']]], ['40114000', trai('40111000', DAP, '40115000')]],
+      ['đổi món thật: ô cũ gửi lại nguyên thì thôi, bấm ô mới cho tên mới thì theo ô mới', [[LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: VISION }, '401140'], [{}, '40114000']], [LOP, [{ ten: VISION, bam: [HOI_LOP, MOTO] }, '40111000']],
+        [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: VISION, bam: [HOI_LOP, MOTO] }, '40111000']]], ['40114000', trai('40111000', MOTO, '40114000'), trai('40111000', MOTO, '40114000')]],
+      ['sửa tên cho rõ, cùng lượt bấm ô hay ở lượt sau, vẫn là món cũ', [[LOP, [{ ten: `${LOP[0]} 26x1.95`, bam: [HOI_LOP, DAP] }, '40111000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: `${LOP[0]} 26x1.95` }, '40111000']]], [trai('40111000', DAP, '40115000'), trai('40111000', DAP, '40115000')]],
+      ['máy mất bộ nhớ, khách khác vừa được hỏi cùng câu; quay lại tên đã hỏi thì còn', [[LOP, [null], [{ ten: VISION }, '401140'], [{ ten: LOP[0], bam: [HOI_LOP, DAP] }, '40111000']], [LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ ten: VISION, boFacts: true }, '401140'], [{ bam: [HOI_LOP, DAP] }, '401140'], [{ ten: LOP[0] }, '40111000']]], [trai('40111000', DAP, '40115000'), trai('40111000', DAP, '40115000')]],
+      ['tả đúng đặc tính của hàng, trùng tên một dòng dưới ô khác, không phải đổi ý', [[['Ghế văn phòng', '940171', '940139'], [{ go: 'Ghế quay có điều chỉnh độ cao' }, '940139'], [{ go: 'đã nhồi đệm, màu đen, 200 cái' }, '94017100']], [['Ghế văn phòng', '940171', '940139'], [{ go: 'Ghế quay có điều chỉnh độ cao' }, '940139'], [{ go: 'có khung bằng kim loại, xoay 360 độ' }, '94017100']]],
+        [trai('94017100', 'Ghế quay có điều chỉnh độ cao', '94013100 hoặc 94013900'), trai('94017100', 'Ghế quay có điều chỉnh độ cao', '94013100 hoặc 94013900')]],
+      ['như trên, Tủ mát', [[['Tủ mát trưng bày nước ngọt', '841821', '841850'], [{ go: TU_BAY }, '841850'], [{ go: 'dung tích không quá 230 lít' }, '84182110']]], [trai('84182110', TU_BAY, '841850')]],
+      ['nhắc tên ô khác để hỏi giá không phải đổi ý', [[LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ go: 'loại dùng cho xe môtô thì thuế bao nhiêu?' }, '40114000']]], [trai('40114000', DAP, '40115000')]],
     ];
     for (const [ten, cuoc, mong] of CA) {
       const ra = []; for (const c of cuoc) ra.push(await chay(...c)); // eslint-disable-line no-await-in-loop
@@ -399,9 +407,13 @@ try {
     const tChon = performance.now();
     for (const w of ['không ', 'loại khác ', '...', ' ạ']) {
       const dai = `${w.repeat(40000)}x`; const lich = [{ questions: [{ factKey: 'phanNhom6:4011', options: ['Loại dùng cho xe đạp', 'Loại khác (không thuộc các loại trên)'] }] }];
-      const chon = docTraLoiMod.luaChonCuaKhach({ facts: [{ key: 'phanNhom6:4011', valueVi: dai }, { key: 'laDong:40115000', valueVi: 'Có' }], boSungList: docTraLoiMod.tachChuoiBoSung(`x | Bổ sung: ${dai}`).boSungList, lichSuLuot: lich });
-      docTraLoiMod.traiLuaChon('40111000', chon);
+      const chon = docTraLoiMod.luaChonCuaKhach({ khoaLuot: `erp|standard|${dai}`, facts: [{ key: 'phanNhom6:4011', valueVi: dai }, { key: 'laDong:40115000', valueVi: 'Có' }], boSungList: docTraLoiMod.tachChuoiBoSung(`x | Bổ sung: ${dai}`).boSungList, lichSuLuot: lich });
+      docTraLoiMod.traiLuaChon('40111000', chon); docTraLoiMod.traiLuaChon('40111000', [{ la: ['40115000'], noi: 'x', sau: [dai, `${'ô tô con '.repeat(40000)}x`] }]);
     }
+    const oCu = [{ key: 'phanNhom6:4011', valueVi: 'Loại dùng cho xe đạp' }]; const khoa = (kenhGoi, tenHang) => docTraLoiMod.taoKhoaLuot({ kenhGoi, tenHang });
+    docTraLoiMod._xoaBoNhoChoTest(); docTraLoiMod.ghiNhoLuotHoi(khoa('a', 'Lốp cao su'), { status: 'REVIEW' }, oCu);
+    const conLai = ['a', 'b'].map((kenh) => docTraLoiMod.luaChonCuaKhach({ khoaLuot: khoa(kenh, 'Vỏ xe'), facts: oCu }).length);
+    check('5f. ô cũ đi kèm tên khác: chỉ thôi dùng trong cùng kênh; bộ nhớ không giữ chữ khách bấm', conLai.join() === '0,1' && !JSON.stringify(docTraLoiMod.layNhoLuotHoi(khoa('a', 'Lốp cao su'))).includes('xe đạp'), conLai);
     check('5e. Luật 6b ReDoS: đọc lựa chọn của khách, bốn kiểu 40.000 từ lặp dưới 2 giây', performance.now() - tChon < 2000, performance.now() - tChon);
   } else {
     check('5. lib/doc-tra-loi-bo-sung.js tồn tại', false, 'chưa có module');

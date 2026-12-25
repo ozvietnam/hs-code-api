@@ -159,6 +159,10 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
     traLoi.splice(0, 9, REVIEW, REVIEW); lich.length = 0; await goi({ ...c, ...la }); const d2 = await goi({ ...c, ...la });
     check(`mất bộ nhớ, không lấy lại được: kết quả không vào đệm (${la.tenHang})`, d2.json.cached === undefined && lich.length === 2, JSON.stringify([d2.json.cached, lich.length]));
   }
+  // Đệm hỏng: mỗi lần hỏi là một lần chờ quá hạn (2 giây trên máy thật), nên hỏng một lần thì thôi hỏi cả lượt đó.
+  let soDoc = 0; cc.ganDbChoTest({ async query(sql) { if (/^\s*SELECT/i.test(sql)) soDoc += 1; throw Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' }); } });
+  traLoi.splice(0, 9, REVIEW); const hong = await goi({ ...c, tenHang: 'Quạt hơi nước | Bổ sung: 45W | Bổ sung: hàng mới | Bổ sung: đi tàu' });
+  check('đệm hỏng, ba lần bổ sung: vẫn ra kết quả, chỉ hỏi đệm một lần', hong.json.status === 'REVIEW' && soDoc === 1, JSON.stringify([hong.json.status, soDoc]));
 }
 
 cc.ganDbChoTest(null);
