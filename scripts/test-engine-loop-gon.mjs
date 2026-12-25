@@ -506,6 +506,31 @@ for (const name of Object.keys(SC)) {
   check('B2 DU_KHOA: đáp án đủ khoá qua; mảnh vụn/wrapper/rỗng bị bác', MOI.DU_KHOA.gir(R2_KNIFE) && MOI.DU_KHOA.understand(R1_KNIFE) && !MOI.DU_KHOA.gir({ hs: '84672900', whyNot: 'x' }) && !MOI.DU_KHOA.gir({ results: [{ hs: '84672900' }], missing: [] }) && !MOI.DU_KHOA.understand({ chapter: '82', heading4: '8201', confidence: 80 }) && !MOI.DU_KHOA.understand({ results: [{ confidence: 80 }] }) && !MOI.DU_KHOA.understand(null) && !MOI.DU_KHOA.gir(undefined));
 }
 
+// B2b. Động cơ chạy bằng Gemini (LOOP_PROVIDER=gemini, như máy thật): gói thiếu `decision` cũng bị bác, gọi lại ngay một lần rồi lùi MiniMax (#3236).
+{
+  const { execFileSync } = await import('node:child_process');
+  const MANH = { hs: '84672900', whyNot: 'x' }; const DU = { decision: 'CHOT', hs: '84799090' };
+  const gemini = (tra, { minimax = false, kiem = true, han = 60000 } = {}) => {
+    const ma = `const T = require('./lib/llm-tier.js'); const tra = ${JSON.stringify(tra)}; const goi = [];
+      T.callLLMJson = async (s, u, o) => { goi.push(o.minimax ? 'minimax' : 'gemini'); return { json: tra[goi.length - 1] ?? tra.at(-1), provider: 'gia' }; };
+      const E = require('./lib/engine-loop.js'); const t = Date.now();
+      E.callWithFallback('s', 'u', { step: 'gir', timeoutMs: 9000, hanChotMs: t + ${han}, ${kiem ? 'kiemKhoa: E.DU_KHOA.gir' : ''} }, [])
+        .then((r) => ({ json: r.json }), (e) => ({ loi: e.message })).then((r) => { console.log(JSON.stringify({ ...r, goi, ms: Date.now() - t })); process.exit(0); });`;
+    const env = { ...process.env, LOOP_PROVIDER: 'gemini', ...(minimax ? { MINIMAX_API_KEY: 'gia' } : {}) }; if (!minimax) delete env.MINIMAX_API_KEY;
+    return JSON.parse(execFileSync(process.execPath, ['-e', ma], { env, cwd: new URL('..', import.meta.url), encoding: 'utf8' }).trim().split('\n').pop());
+  };
+  let r = gemini([MANH, DU]);
+  check('B2b Gemini trả mảnh vụn → gọi lại ngay, nhận đáp án đủ', r.json?.decision === 'CHOT' && r.goi.length === 2 && r.ms < 3000, JSON.stringify(r));
+  r = gemini([MANH, MANH, DU], { minimax: true });
+  check('B2b Gemini hỏng hai lần → lùi MiniMax', r.json?.decision === 'CHOT' && r.goi.join() === 'gemini,gemini,minimax', JSON.stringify(r));
+  r = gemini([MANH]);
+  check('B2b Gemini hỏng hai lần, không có MiniMax → báo lỗi, không nhận mảnh vụn làm đáp án', /thiếu khoá bắt buộc/.test(r.loi || '') && r.goi.length === 2, JSON.stringify(r));
+  r = gemini([MANH], { han: 3000 });
+  check('B2b sắp hết giờ → không gọi lại', Boolean(r.loi) && r.goi.length === 1, JSON.stringify(r));
+  const [du, khongKiem] = [gemini([DU, MANH]), gemini([MANH, DU], { kiem: false })];
+  check('CA NGƯỢC B2b: gói đủ → một lời gọi; bước không khai khoá bắt buộc → nhận như cũ', du.goi.length === 1 && du.json.decision === 'CHOT' && khongKiem.goi.length === 1 && khongKiem.json.whyNot === 'x', JSON.stringify([du, khongKiem]));
+}
+
 // B3. HS_MAX_VONG_SUA — trần vòng sửa (theo lý do bị chặn), giữ cờ.
 {
   let r = await chay(MOI, 'câu trích bịa ×3 — chặn tới trần', { HS_MAX_VONG_SUA: '1' });
