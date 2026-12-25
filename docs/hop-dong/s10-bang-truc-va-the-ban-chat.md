@@ -105,7 +105,7 @@ Lô 3 (52 nhóm hay gặp nhất trong tờ khai) cả hai mô hình đạt cổ
 Trên 3.755 ô chưa kiểm: 779 ô hai phiếu cùng nói có, 2.452 ô cùng nói không, 524 ô lệch.
 
 - **Cùng nói có:** Claude đọc lại từng ô, bỏ 127, nhận 652. Ô bị bỏ là chữ có thật nhưng sai nét: "in batik" bị xếp vào cách làm việc, "dung tích" là kích thước, tỷ lệ khối lượng là thành phần, vật liệu mà máy gia công không phải chất liệu của máy. Ghi ở `data/ban-chat/net-hai-phieu.json` kèm danh sách đã bỏ. Chưa có người soát hải quan.
-- **Cùng nói không:** không ghi vào thẻ. 1.139 ô chắc nhất gom thành ba cụm cho người soát ở `docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung.md`. Nét cách làm việc là chỗ mô hình hay sót nhất (13/153 ô đã biết).
+- **Cùng nói không:** không ghi vào thẻ. 1.607 ô chắc nhất gom thành sáu cụm cho người soát ở `docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung.md`. Nét cách làm việc là chỗ mô hình hay sót nhất (13/153 ô đã biết). Phiếu còn một câu hỏi định nghĩa: tên chất, tên loài có phải chất liệu không (164 nhóm).
 - **Lệch:** giữ `CHUA_THAY`.
 
 Trường `trongHaiPhieu` là `{truc, ma, bac, trich}`, nguồn yếu nhất: chỉ xét khi không còn nguồn nào khác, cụm từ được kiểm lại nguyên văn với biểu mỗi lần dựng thẻ, và ô này không được dùng làm đáp án mẫu để chấm mô hình. Chỉ có khi nơi gọi truyền `haiPhieu`; đường khách không truyền.
