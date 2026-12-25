@@ -3723,12 +3723,17 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
       && NO_DA_BIET_CHOT_GIA_8471.every((x) => chotGia8471.includes(x)),
     `n=${out8471AllCount} wrong=${out8471AllWrong} chotGia=${chotGia8471.join(',')}`
   );
-  // Hồi quy #3313: bao bì đựng máy tính & bộ phận của bàn phím bị chặn sạch; laptop kèm túi đựng vẫn RESOLVED 84713020
+  // Hồi quy #3313 (cơ chế tách món hàng chính đầu câu vs đích dùng/đồ kèm + đủ bộ ca QT):
+  // (a) Bao bì/đồ chứa/linh kiện thay thế ở đầu câu hoặc chỉ xuất hiện sau đựng/của/trong bị chặn sạch (narrowed=0)
   for (const [q, tag] of [
     ['Hộp carton bằng bột giấy nén dùng đựng máy tính xách tay và phụ kiện đi kèm', '#3313 21794/TB-CHQ hộp đựng laptop'],
     ['Túi vải chống sốc đựng máy tính xách tay 15.6 inch', '#3313 túi đựng máy tính xách tay'],
     ['Mô-đun đèn nền của bàn phím máy tính lắp ráp trực tiếp trong bàn phím', '#3313 22371/TB-CHQ mô-đun đèn nền của bàn phím'],
     ['Linh kiện của bàn phím máy tính bằng nhựa ABS', '#3313 linh kiện của bàn phím'],
+    ['Balo laptop 15.6 inch', '#3313 QT balo laptop 15.6 inch'],
+    ['Bàn phím laptop thay thế', '#3313 QT bàn phím laptop thay thế'],
+    ['Khay nhựa định hình dùng đựng máy tính xách tay', '#3313 tổng quát khay nhựa đựng laptop'],
+    ['Tấm dẫn sáng của bàn phím máy tính', '#3313 tổng quát tấm dẫn sáng của bàn phím'],
   ]) {
     const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
     check(
@@ -3737,15 +3742,37 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
       `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
     );
   }
-  const rLaptopKemTuiDung = dt.resolveHeading('8471', {
-    text: 'Laptop Dell Latitude 14 inch kèm túi đựng máy tính xách tay',
-    parsed: parseCommodityQuery('Laptop Dell Latitude 14 inch kèm túi đựng máy tính xách tay'),
-  });
-  check(
-    '#3313 8471 laptop thật kèm túi đựng máy tính xách tay không bị over-block → RESOLVED 84713020',
-    rLaptopKemTuiDung.status === 'RESOLVED' && rLaptopKemTuiDung.hs === '84713020',
-    `${rLaptopKemTuiDung.status} ${rLaptopKemTuiDung.hs || ''} facts=${JSON.stringify(rLaptopKemTuiDung.factsUsed)}`
-  );
+  // (b) Hàng thật 8471 kèm đồ phụ/bao bì/mô tả phụ ở vế sau KHÔNG bị chặn nhầm (resolveHeading + searchCandidates)
+  const { searchCandidates: searchCand3313 } = require(join(ROOT, 'lib', 'search-utils.js'));
+  for (const [q, exp, tag] of [
+    ['Laptop Dell Latitude 14 inch kèm túi đựng máy tính xách tay', '84713020', 'laptop kèm túi đựng'],
+    ['Laptop Dell kèm balo đựng laptop', '84713020', 'QT laptop kèm balo đựng laptop'],
+    ['Máy tính xách tay Asus kèm hộp đựng laptop và sạc', '84713020', 'QT laptop Asus kèm hộp đựng và sạc'],
+    ['Bàn phím cơ, đèn nền của bàn phím màu trắng', '84716030', 'QT bàn phím cơ, đèn nền của bàn phím'],
+    ['Bàn phím cơ có thể thay thế switch', '84716030', 'bàn phím cơ có thể thay thế switch'],
+    ['Máy quét mã vạch có hộp đựng máy tính', '84719010', 'QT máy quét mã vạch có hộp đựng máy tính'],
+    ['Chuột không dây kèm lót chuột, túi đựng chuột máy tính', '84716040', 'QT chuột không dây kèm túi đựng chuột'],
+    ['Máy tính bảng Samsung Tab kèm bao da đựng máy tính bảng', '84713090', 'QT máy tính bảng kèm bao da đựng'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#3313 8471 hàng thật (${tag}) không bị chặn nhầm → RESOLVED ${exp}`,
+      r.status === 'RESOLVED' && r.hs === exp,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
+    );
+  }
+  for (const [q, expPrefix, tag] of [
+    ['Laptop Dell kèm balo đựng laptop', '84713020', 'QT searchCandidates laptop kèm balo -> 84713020'],
+    ['Chuột không dây kèm lót chuột, túi đựng chuột máy tính', '84716040', 'QT searchCandidates chuột kèm túi đựng -> 84716040'],
+    ['Máy tính bảng Samsung Tab kèm bao da đựng máy tính bảng', '847130', 'QT searchCandidates máy tính bảng kèm bao da -> 847130*'],
+  ]) {
+    const top4 = searchCand3313(q, { topCandidates: 4 });
+    check(
+      `#3313 ${tag} trong top 4`,
+      top4.some((c) => String(c.hsCode || '').startsWith(expPrefix)),
+      `top4=${top4.map((c) => c.hsCode).join(',')}`
+    );
+  }
 }
 
 console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/standalone/target, 0 rò mã HS, 0 trùng chéo, 0 tự đảo chiều, >=60 ca ngoại nhóm, 0/4.985 chốt giả và 0/61 lệch nội nhóm) ==');
@@ -4076,6 +4103,30 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     Boolean(p17787) && r17787.factsUsed?.powerApparatusScope === 'inScope' && r17787.factsUsed?.goodsKind === 'inductor' && r17787.narrowed.includes('85045010'),
     `${r17787.status} scope=${r17787.factsUsed?.powerApparatusScope} kind=${r17787.factsUsed?.goodsKind} narrowed=${r17787.narrowed.join(',')}`
   );
+  // Hồi quy #3313 QT (2 chiều đầu câu vs đích dùng cho 8504): sạc không dây cho ĐT giữ inScope; ĐT hỗ trợ/kèm sạc bị chặn sạch
+  const rSacKhongDayDoi = dt.resolveHeading('8504', {
+    text: 'Sạc không dây đôi cho điện thoại thông minh',
+    parsed: parseCommodityQuery('Sạc không dây đôi cho điện thoại thông minh'),
+  });
+  check(
+    '#3313 8504 QT "Sạc không dây đôi cho điện thoại thông minh" giữ inScope, goodsKind=staticConverter và còn ứng viên 85044040',
+    rSacKhongDayDoi.factsUsed?.powerApparatusScope === 'inScope'
+      && rSacKhongDayDoi.factsUsed?.standalonePowerApparatus === 'powerApparatus'
+      && rSacKhongDayDoi.factsUsed?.goodsKind === 'staticConverter'
+      && rSacKhongDayDoi.narrowed.includes('85044040'),
+    `${rSacKhongDayDoi.status} scope=${rSacKhongDayDoi.factsUsed?.powerApparatusScope} std=${rSacKhongDayDoi.factsUsed?.standalonePowerApparatus} kind=${rSacKhongDayDoi.factsUsed?.goodsKind} narrowed=${rSacKhongDayDoi.narrowed.join(',')}`
+  );
+  for (const [q, tag] of [
+    ['Điện thoại thông minh hỗ trợ sạc không dây', 'QT điện thoại thông minh hỗ trợ sạc không dây'],
+    ['Điện thoại thông minh kèm sạc không dây', 'QT điện thoại thông minh kèm sạc không dây'],
+  ]) {
+    const r = dt.resolveHeading('8504', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#3313 8504 ngoại phạm vi (${tag}) bị chặn sạch (narrowed=0)`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} scope=${r.factsUsed?.powerApparatusScope} std=${r.factsUsed?.standalonePowerApparatus} narrowed=${r.narrowed.length}`
+    );
+  }
   check(
     '#2958 8504 tiền lệ giáp ranh ngoài 8504 (477, 1249, 1251, 6100, 3546, 15493, 4031, 535, 20508, 380, 4978, 4040, 714, 6626, 4038, 1915) bị chặn sạch',
     [
