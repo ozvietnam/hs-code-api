@@ -23,9 +23,14 @@ const TRA_LOI_SAN = {
   R2: { decision: 'DE_XUAT', hs: '90189090', confidence: 80, reason: 'thiết bị y tế', basis: [{ stream: 'SAN_PHAM', claim: 'đo huyết áp', evidence: 'đo huyết áp tại nhà' }], conditions: [{ fact: 'dùng trong y tế', status: 'MET', evidence: 'đo huyết áp tại nhà' }], alternatives: [{ hs: '90262090', whyNot: 'thiết bị công nghiệp' }], questions: [] },
   KHAC: { tenHang: 'Giày thể thao nam', thanhPhanCauTao: 'mũ vải, đế cao su', congDung: 'đi bộ', suggestions: [{ hsCode: '64041190', confidence: 80, reason: 'giày' }] },
 };
+const TRA_LOI_COC = {
+  R1: { product: { nameVi: 'cốc giữ nhiệt chân không', evidence: {} }, hypotheses: [{ chapter: '96', heading4: '9617', subheading6: '961700', why: 'bình chân không', confidence: 90 }], verify: { searchVi: ['bình chân không'], codes8: ['96170010'], micQuery: null, unknowns: [] } },
+  R2: { decision: 'CHOT', hs: '96170010', confidence: 90, reason: 'bình chân không hoàn chỉnh', basis: [{ stream: 'SAN_PHAM', claim: 'bình chân không', evidence: 'bình chân không' }], conditions: [], alternatives: [], questions: [] },
+};
 let aiTraLoi = false;
-require('../lib/llm-tier').callLLMJson = async (sys, _user, { step } = {}) => {
+require('../lib/llm-tier').callLLMJson = async (sys, user, { step } = {}) => {
   const vong = /^VÒNG ([12])/.exec(String(sys))?.[1];
+  if (vong && String(user).includes('cốc giữ nhiệt chân không')) return { json: TRA_LOI_COC[`R${vong}`], provider: 'minimax', model: 'MiniMax-M2.7-highspeed' };
   if (aiTraLoi) return { json: TRA_LOI_SAN[vong ? `R${vong}` : String(step).toUpperCase()] || TRA_LOI_SAN.KHAC, provider: 'minimax', model: 'MiniMax-M2.7-highspeed' };
   throw Object.assign(new Error('MiniMax-M2.7-highspeed 529 overloaded; gemini-2.5-flash 429'), { code: 'LLM_TIMEOUT' });
 };
@@ -205,7 +210,7 @@ const LA = { tenHang: 'phụ kiện lạ chưa rõ công dụng xyz' };
 const GIAY = { productName: 'giày thể thao nam mũ vải đế cao su', hsCode: '64041190' };
 const HUYET_AP = { tenHang: 'Máy đo huyết áp điện tử bắp tay', congDung: 'đo huyết áp tại nhà' };
 const CA = [
-  ['classify', 'chốt từ điển', { body: COC }], ['classify', 'gọn', { body: { ...COC, gon: true } }],
+  ['classify', 'có mã', { body: COC }], ['classify', 'gọn', { body: { ...COC, gon: true } }],
   ['classify', 'debug', { body: { ...COC, debug: true } }], ['classify', 'AI hỏng', { body: LA }],
   ['suggest', 'AI hỏng', { body: { description: 'giày thể thao nam mũ vải đế cao su' } }],
   ['suggest', 'lô', { query: { mode: 'batch' }, body: { items: [{ id: 'a', description: 'giày thể thao nam mũ vải' }] } }],
