@@ -36,6 +36,8 @@ try {
 
   const admin = await get('/admin');
   check('/admin → public/admin/index.html', admin.status === 200 && /text\/html/.test(admin.headers.get('content-type')));
+  const soDo = await get('/so-do');
+  check('/so-do → public/so-do/index.html', soDo.status === 200 && /text\/html/.test(soDo.headers.get('content-type')));
 
   const prec = await get('/api/precedents?hs=72052100', { headers: { authorization: 'Bearer server-test-token' } });
   const pj = await prec.json();

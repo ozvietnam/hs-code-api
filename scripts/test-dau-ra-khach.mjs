@@ -23,9 +23,14 @@ const TRA_LOI_SAN = {
   R2: { decision: 'DE_XUAT', hs: '90189090', confidence: 80, reason: 'thiết bị y tế', basis: [{ stream: 'SAN_PHAM', claim: 'đo huyết áp', evidence: 'đo huyết áp tại nhà' }], conditions: [{ fact: 'dùng trong y tế', status: 'MET', evidence: 'đo huyết áp tại nhà' }], alternatives: [{ hs: '90262090', whyNot: 'thiết bị công nghiệp' }], questions: [] },
   KHAC: { tenHang: 'Giày thể thao nam', thanhPhanCauTao: 'mũ vải, đế cao su', congDung: 'đi bộ', suggestions: [{ hsCode: '64041190', confidence: 80, reason: 'giày' }] },
 };
+const TRA_LOI_COC = {
+  R1: { product: { nameVi: 'cốc giữ nhiệt chân không', evidence: {} }, hypotheses: [{ chapter: '96', heading4: '9617', subheading6: '961700', why: 'bình chân không', confidence: 90 }], verify: { searchVi: ['bình chân không'], codes8: ['96170010'], micQuery: null, unknowns: [] } },
+  R2: { decision: 'CHOT', hs: '96170010', confidence: 90, reason: 'bình chân không hoàn chỉnh', basis: [{ stream: 'SAN_PHAM', claim: 'bình chân không', evidence: 'bình chân không' }], conditions: [], alternatives: [], questions: [] },
+};
 let aiTraLoi = false;
-require('../lib/llm-tier').callLLMJson = async (sys, _user, { step } = {}) => {
+require('../lib/llm-tier').callLLMJson = async (sys, user, { step } = {}) => {
   const vong = /^VÒNG ([12])/.exec(String(sys))?.[1];
+  if (vong && String(user).includes('cốc giữ nhiệt chân không')) return { json: TRA_LOI_COC[`R${vong}`], provider: 'minimax', model: 'MiniMax-M2.7-highspeed' };
   if (aiTraLoi) return { json: TRA_LOI_SAN[vong ? `R${vong}` : String(step).toUpperCase()] || TRA_LOI_SAN.KHAC, provider: 'minimax', model: 'MiniMax-M2.7-highspeed' };
   throw Object.assign(new Error('MiniMax-M2.7-highspeed 529 overloaded; gemini-2.5-flash 429'), { code: 'LLM_TIMEOUT' });
 };
@@ -176,6 +181,9 @@ check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(l
 for (const [vao, ra] of [
   ['data/tax.json#64041190', 'Biểu thuế xuất nhập khẩu, mục 64041190'],
   ['data/luat-goc/nhom.jsonl#8471', 'Chú giải chi tiết nhóm HS 2022, mục 8471'],
+  ['data/luat-goc/bieu.jsonl#8545', 'Biểu thuế xuất nhập khẩu, mục 8545'],
+  ['data/luat-goc/phan-nhom.jsonl#847130', 'Chú giải chi tiết phân nhóm HS 2022, mục 847130'],
+  ['data/luat-goc/sen.jsonl và data/luat-goc/chuong.jsonl#84', 'Chú giải bổ sung AHTN (SEN) và Chú giải Phần và Chương HS 2022, mục 84'],
   ['Khớp (data/so-tay/6404.json), xem thêm', 'Khớp (Sổ tay chú giải HS 2022), xem thêm'],
   ['lib/soat-luat-re.js#nghiBoMachKhai8542', 'Dữ liệu OZ'],
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],
@@ -202,7 +210,7 @@ const LA = { tenHang: 'phụ kiện lạ chưa rõ công dụng xyz' };
 const GIAY = { productName: 'giày thể thao nam mũ vải đế cao su', hsCode: '64041190' };
 const HUYET_AP = { tenHang: 'Máy đo huyết áp điện tử bắp tay', congDung: 'đo huyết áp tại nhà' };
 const CA = [
-  ['classify', 'chốt từ điển', { body: COC }], ['classify', 'gọn', { body: { ...COC, gon: true } }],
+  ['classify', 'có mã', { body: COC }], ['classify', 'gọn', { body: { ...COC, gon: true } }],
   ['classify', 'debug', { body: { ...COC, debug: true } }], ['classify', 'AI hỏng', { body: LA }],
   ['suggest', 'AI hỏng', { body: { description: 'giày thể thao nam mũ vải đế cao su' } }],
   ['suggest', 'lô', { query: { mode: 'batch' }, body: { items: [{ id: 'a', description: 'giày thể thao nam mũ vải' }] } }],

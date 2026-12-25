@@ -2,7 +2,7 @@
 /**
  * OZV-1368 — shadow + earlyExit CHOT (cốc 96170010) không gọi chayHoSo.
  * Prod: HS_HO_SO=shadow + lát 1 961700 ⇒ ganHoSoMs ~13s (LLM hồ sơ rồi bỏ).
- * Sửa: bỏ gắn hồ sơ khi earlyExitTradeChotSom/Conflict + shadow (không cần hồ sơ trên phản hồi).
+ * Sửa: bỏ gắn hồ sơ khi earlyExitConflict + shadow (không cần hồ sơ trên phản hồi).
  */
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
@@ -50,12 +50,12 @@ const bangSau = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const HS = '96170010';
 const kqEarly = {
   status: 'REVIEW',
-  results: [{ hs: HS, confidence: 93, reason: 'chotSom' }],
+  results: [{ hs: HS, confidence: 93, reason: 'bảng xung đột' }],
   ecus: { description: 'cốc giữ nhiệt chân không', level: 'GOOD', score: 80, missing: [] },
   engine: {
     ms: 12,
     name: 'loop',
-    gates: [{ round: 0, earlyExitTradeChotSom: true, hs: HS, entryId: 'coc-giu-nhiet-chan-khong' }],
+    gates: [{ round: 0, earlyExitConflict: true, hs: HS, entryId: 'coc-giu-nhiet-chan-khong' }],
   },
 };
 const attrs = { tenHang: 'cốc giữ nhiệt chân không (bình chân không)' };
@@ -66,9 +66,9 @@ const out = await API.ganHoSoClassify(structuredClone(kqEarly), attrs, { noiBo: 
 await API.choNenXong();
 const ms = Date.now() - t0;
 
-check('shadow + earlyExitTradeChotSom: phản hồi không đổi (bằng sâu)', bangSau(out, kqEarly));
-check('shadow + earlyExitTradeChotSom: không gọi LLM hồ sơ', goiLlm.filter((s) => String(s).startsWith('ho-so')).length === 0, goiLlm);
-check('shadow + earlyExitTradeChotSom: ganHoSoClassify < 200ms (bỏ chayHoSo)', ms < 200, { ms });
+check('shadow + earlyExitConflict: phản hồi không đổi (bằng sâu)', bangSau(out, kqEarly));
+check('shadow + earlyExitConflict: không gọi LLM hồ sơ', goiLlm.filter((s) => String(s).startsWith('ho-so')).length === 0, goiLlm);
+check('shadow + earlyExitConflict: ganHoSoClassify < 200ms (bỏ chayHoSo)', ms < 200, { ms });
 check('mã cốc vẫn 96170010', out.results?.[0]?.hs === HS, out.results?.[0]);
 
 // Không earlyExit → shadow vẫn được chạy chayHoSo (đo bóng) nhưng kết quả khách không đổi.
