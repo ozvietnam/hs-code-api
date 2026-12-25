@@ -3662,10 +3662,8 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
   const blockedBoundaryRefs = new Set();
   let out8471AllCount = 0;
   let out8471AllWrong = 0;
-  // #3306: lô TB-CHQ 2025–2026 lộ ra 2 ca bảng 8471 chốt giả (chữ "máy tính xách tay" / "bàn phím máy tính" là ĐÍCH DÙNG
-  // của hàng, không phải bản thân hàng). Ghim ĐÍCH DANH 2 ca này là nợ đã biết: ca nào khác chốt giả là đỏ, và khi bảng
-  // được sửa (2 ca hết RESOLVED) thì test cũng đỏ để buộc gỡ danh sách này.
-  const NO_DA_BIET_CHOT_GIA_8471 = ['42021990:21794/TB-CHQ', '84733090:22371/TB-CHQ'];
+  // #3313: đã xoá sạch 2 ca nợ #3306 (21794/TB-CHQ hộp đựng máy tính xách tay và 22371/TB-CHQ mô-đun đèn nền của bàn phím).
+  const NO_DA_BIET_CHOT_GIA_8471 = [];
   const chotGia8471 = [];
   for (const [hsKey, list] of Object.entries(precedentsMap8471)) {
     if (!Array.isArray(list)) continue;
@@ -3719,11 +3717,34 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     `got=${[...blockedBoundaryRefs].sort().join(',')}`
   );
   check(
-    '#2958 8471 toàn kho tiền lệ ngoài 8471 (5.031 ca): 0 chốt sai vào 8471 ngoài 2 ca nợ đã biết (21794, 22371/TB-CHQ — #3306)',
+    '#2958 8471 toàn kho tiền lệ ngoài 8471 (5.031 ca): 0 chốt sai vào 8471 (#3313 đã xoá sạch 21794, 22371/TB-CHQ)',
     out8471AllCount >= 5030 && out8471AllWrong === 0
       && chotGia8471.length === NO_DA_BIET_CHOT_GIA_8471.length
       && NO_DA_BIET_CHOT_GIA_8471.every((x) => chotGia8471.includes(x)),
     `n=${out8471AllCount} wrong=${out8471AllWrong} chotGia=${chotGia8471.join(',')}`
+  );
+  // Hồi quy #3313: bao bì đựng máy tính & bộ phận của bàn phím bị chặn sạch; laptop kèm túi đựng vẫn RESOLVED 84713020
+  for (const [q, tag] of [
+    ['Hộp carton bằng bột giấy nén dùng đựng máy tính xách tay và phụ kiện đi kèm', '#3313 21794/TB-CHQ hộp đựng laptop'],
+    ['Túi vải chống sốc đựng máy tính xách tay 15.6 inch', '#3313 túi đựng máy tính xách tay'],
+    ['Mô-đun đèn nền của bàn phím máy tính lắp ráp trực tiếp trong bàn phím', '#3313 22371/TB-CHQ mô-đun đèn nền của bàn phím'],
+    ['Linh kiện của bàn phím máy tính bằng nhựa ABS', '#3313 linh kiện của bàn phím'],
+  ]) {
+    const r = dt.resolveHeading('8471', { text: q, parsed: parseCommodityQuery(q) });
+    check(
+      `#3313 8471 ngoại phạm vi (${tag}) bị chặn sạch (narrowed=0)`,
+      r.status !== 'RESOLVED' && r.narrowed.length === 0,
+      `${r.status} ${r.hs || ''} scope=${r.factsUsed?.adpScope} standalone=${r.factsUsed?.standaloneAdp} narrowed=${r.narrowed.length}`
+    );
+  }
+  const rLaptopKemTuiDung = dt.resolveHeading('8471', {
+    text: 'Laptop Dell Latitude 14 inch kèm túi đựng máy tính xách tay',
+    parsed: parseCommodityQuery('Laptop Dell Latitude 14 inch kèm túi đựng máy tính xách tay'),
+  });
+  check(
+    '#3313 8471 laptop thật kèm túi đựng máy tính xách tay không bị over-block → RESOLVED 84713020',
+    rLaptopKemTuiDung.status === 'RESOLVED' && rLaptopKemTuiDung.hs === '84713020',
+    `${rLaptopKemTuiDung.status} ${rLaptopKemTuiDung.hs || ''} facts=${JSON.stringify(rLaptopKemTuiDung.factsUsed)}`
   );
 }
 
@@ -3983,10 +4004,8 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
   let p8504Disagree = 0;
   let p8504Insuff = 0;
   let p8504Blocked = 0;
-  // #3306: 2 ca 8504* mới bị bảng xếp nhầm vào "bộ phận / giáp ranh" (partOrBoundary) nên không còn lá nào — sạc không dây
-  // (8504.40.40) và cuộn cảm của điện thoại (8504.50.10). Ghim ĐÍCH DANH là nợ đã biết: ca khác bị chặn là đỏ, và khi bảng
-  // được sửa (2 ca hết bị chặn) thì test cũng đỏ để buộc gỡ danh sách này.
-  const NO_DA_BIET_CHAN_NHAM_8504 = ['85044040:16252/TB-CHQ', '85045010:17787/TB-CHQ'];
+  // #3313: đã xoá sạch 2 ca nợ #3306 (16252/TB-CHQ sạc không dây 8504.40.40 và 17787/TB-CHQ cuộn cảm điện thoại 8504.50.10).
+  const NO_DA_BIET_CHAN_NHAM_8504 = [];
   const chanNham8504 = [];
   let hit788Agree = false;
   let hit556Insuff = 0;
@@ -4031,7 +4050,7 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     }
   }
   check(
-    '#2958 8504 tiền lệ thật 8504* (61 ca: >=33 agree, 0 disagree, 0 over-block ngoài 2 ca nợ đã biết 16252, 17787/TB-CHQ — #3306, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
+    '#2958 8504 tiền lệ thật 8504* (61 ca: >=33 agree, 0 disagree, 0 over-block #3313 đã xoá sạch 16252, 17787/TB-CHQ, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
     p8504Count === 61
       && p8504Agree >= 33
       && p8504Disagree === 0
@@ -4041,6 +4060,21 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
       && hit788Agree
       && hit556Insuff >= 3,
     `n=${p8504Count} agree=${p8504Agree} disagree=${p8504Disagree} insuff=${p8504Insuff} blocked=${p8504Blocked} chanNham=${chanNham8504.join(',')} 788=${hit788Agree} 556=${hit556Insuff}`
+  );
+  // Hồi quy #3313: 16252/TB-CHQ và 17787/TB-CHQ giữ inScope và giữ đúng nhánh ứng viên 85044040 / 85045010
+  const p16252 = (precedentsMap8504['85044040'] || []).find((x) => x.tbTchqNumber === '16252/TB-CHQ');
+  const r16252 = dt.resolveHeading('8504', { text: p16252?.productName || '', parsed: parseCommodityQuery(p16252?.productName || '') });
+  check(
+    '#3313 8504 16252/TB-CHQ (sạc không dây đôi cho điện thoại thông minh) giữ inScope, goodsKind=staticConverter và còn ứng viên 85044040',
+    Boolean(p16252) && r16252.factsUsed?.powerApparatusScope === 'inScope' && r16252.factsUsed?.goodsKind === 'staticConverter' && r16252.narrowed.includes('85044040'),
+    `${r16252.status} scope=${r16252.factsUsed?.powerApparatusScope} kind=${r16252.factsUsed?.goodsKind} narrowed=${r16252.narrowed.join(',')}`
+  );
+  const p17787 = (precedentsMap8504['85045010'] || []).find((x) => x.tbTchqNumber === '17787/TB-CHQ');
+  const r17787 = dt.resolveHeading('8504', { text: p17787?.productName || '', parsed: parseCommodityQuery(p17787?.productName || '') });
+  check(
+    '#3313 8504 17787/TB-CHQ (cuộn cảm dùng cho điện thoại thông minh) giữ inScope, goodsKind=inductor và còn ứng viên 85045010',
+    Boolean(p17787) && r17787.factsUsed?.powerApparatusScope === 'inScope' && r17787.factsUsed?.goodsKind === 'inductor' && r17787.narrowed.includes('85045010'),
+    `${r17787.status} scope=${r17787.factsUsed?.powerApparatusScope} kind=${r17787.factsUsed?.goodsKind} narrowed=${r17787.narrowed.join(',')}`
   );
   check(
     '#2958 8504 tiền lệ giáp ranh ngoài 8504 (477, 1249, 1251, 6100, 3546, 15493, 4031, 535, 20508, 380, 4978, 4040, 714, 6626, 4038, 1915) bị chặn sạch',

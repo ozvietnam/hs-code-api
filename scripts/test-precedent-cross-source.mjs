@@ -61,19 +61,11 @@ assert('flat index chứa TB-TCHQ', flat.some((p) => p.source === 'TB-TCHQ'), 'n
 // ───────────────────────────────────────────────────────────────────────────
 {
   const rank = top5('sealed chamber glove ports');
-  const { hasWco, hasTco, ids } = hasTrio(rank);
+  const { hasWco, hasCbp, hasTco, ids } = hasTrio(rank);
   console.log('  CASE 2 top5:', ids);
   assert('CASE 2: có WCO 842139/1 trong top 5', hasWco, JSON.stringify(ids));
   assert('CASE 2: có TCO 1679759 trong top 5', hasTco, JSON.stringify(ids));
-  // #3306 — NỢ ĐÃ BIẾT: sau khi kho thêm 132 tiền lệ TB-CHQ 2025–2026 (không bản ghi nào chứa chữ của câu tra này), trọng số
-  // từ hiếm trôi nhẹ làm CBP M82907 tụt từ 0,1634 (hạng 3) xuống đúng sàn 0,1600 — hoà điểm với cả nhóm cầu nối nên rơi khỏi
-  // top 5 (bộ ba còn 2/3). Ghim đúng trạng thái đo được: bản ghi VẪN được trả về, điểm ≥ sàn 0,16. Khi sửa cách xếp hạng
-  // lúc hoà điểm để M82907 trở lại top 5 thì đổi lại thành ghim top 5 như CASE 1.
-  const rong = searchPrecedents('sealed chamber glove ports', { topK: 40 });
-  const cbp = rong.find((m) => String(m.precedent.precedentId).includes('M82907'));
-  assert('CASE 2: CBP M82907 vẫn được trả về, điểm ≥ sàn 0,16 (nợ đã biết #3306: hoà điểm sàn nên ngoài top 5)',
-    Boolean(cbp) && cbp.similarity >= 0.16 - 1e-9,
-    JSON.stringify(rong.slice(0, 8).map((m) => [m.precedent.precedentId, +m.similarity.toFixed(4)])));
+  assert('CASE 2: có CBP M82907 trong top 5 (bộ ba 3/3)', hasCbp, JSON.stringify(ids));
 }
 
 // ───────────────────────────────────────────────────────────────────────────
