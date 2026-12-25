@@ -25,7 +25,7 @@ const { cheDoKhoDapAn, soiBong, traTuKho } = require('../lib/kho-dap-an');
 // chỉ THÊM trường vào nextAction.questions[], không đổi mã/trạng thái/thứ tự câu, không gọi LLM.
 const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi');
 const { ganHoiDapPhanVai } = require('../lib/tri-thuc/noi-s5-hoi-dap'); // S5 (#1830 P1b) — phân vai câu hỏi & bacDaChungMinh sau HS_HOI_DAP_PHAN_VAI (mặc định off)
-const { hoiTruocBangGhepChuoi, conDuocHoi, boCauDaHoi, docTraLoiCoKhoa } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
+const { hoiTruocBangGhepChuoi, trangThaiCau, boCauDaHoi, docTraLoiCoKhoa } = require('../lib/tri-thuc/noi-ghep-chuoi'); // S9 (ADR-0021) — hỏi dữ kiện trước động cơ sau HS_GHEP_CHUOI (mặc định off)
 const { ganPhienBan } = require('../lib/phien-ban-dong-co'); // H-7 (#2700)
 const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
@@ -329,13 +329,12 @@ async function handler(req, res) {
     // (0 lượt LLM). Còn câu dữ kiện đáng hỏi thì trả NEED_FACTS ngay; không thì động cơ chạy như cũ và phản hồi mang thêm khối
     // `ghepChuoi`. Tắt hoặc lượt ngoài kênh: `gc` là null, mọi dòng dưới đây cho đầu ra y như trước.
     const gc = await hoiTruocBangGhepChuoi({ attrs, kenhGoi, body: bodyKhongGon, debug, holdout: wantsEvalHoldout(req), lichSuLuot });
-    // Câu nào còn được hỏi (conDuocHoi): mỗi lời đáp của khách đi cùng các câu đã gửi ngay trước nó, `cau: null` là không còn nhớ đã gửi gì.
-    // Áp ở chỗ cuối cùng, cho câu của mọi nguồn (chặng ghép chuỗi, động cơ, đường lùi).
+    // Câu nào còn được hỏi (trangThaiCau): mỗi lời đáp của khách đi cùng các câu đã gửi ngay trước nó; lượt không còn nhớ thì không tính.
     const luotHoi = [
       ...((gc && gc.cauDaHoi) || []).map((cau) => ({ cau: [{ cau }] })),
-      ...boSungList.map((dap, i) => ({ dap, cau: cauGhep[i] ? [{ cau: cauGhep[i] }] : lichSuLuot[i]?.questions || ((gc?.nguonTraLoi || []).some((n) => n.viTri === i && n.daHoi) ? [] : null) })),
+      ...boSungList.map((dap, i) => ({ dap, cau: cauGhep[i] ? [{ cau: cauGhep[i] }] : lichSuLuot[i]?.questions || [] })),
     ];
-    if (gc && gc.hoiNgay && conDuocHoi(gc.than.nextAction.questions[0], luotHoi)) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
+    if (gc && gc.hoiNgay && trangThaiCau(gc.than.nextAction.questions[0], luotHoi) === 'MOI') return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
     const khoaDaDap = [...docTraLoiCoKhoa(bodyKhongGon?.traLoiGhepChuoi).keys()];
     const kemGhepChuoi = (than) => ({ ...boCauDaHoi(than, luotHoi, khoaDaDap), ...(gc && gc.khoi ? { ghepChuoi: gc.khoi } : {}) });
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.

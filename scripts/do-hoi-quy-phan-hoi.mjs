@@ -632,15 +632,7 @@ function kiemSoTayPhanBiet(ca, M) {
   }
 
   if (dauVao.mode === 'ap_dung') {
-    const prev = process.env.HS_HOI_THEO_SO_TAY;
-    process.env.HS_HOI_THEO_SO_TAY = 'on';
-    let out;
-    try {
-      out = M.hts.apDung(JSON.parse(JSON.stringify(dauVao.out)), { rawAttrs: dauVao.rawAttrs || {} });
-    } finally {
-      if (prev === undefined) delete process.env.HS_HOI_THEO_SO_TAY;
-      else process.env.HS_HOI_THEO_SO_TAY = prev;
-    }
+    const out = batCauHoiSoTay(() => M.hts.apDung(JSON.parse(JSON.stringify(dauVao.out)), { rawAttrs: dauVao.rawAttrs || {} }));
     const texts = (out?.nextAction?.questions || []).map((q) => String(q.questionVi || ''));
     for (const sub of dieuKienDat.noQuestionSubstrings || []) {
       if (texts.some((t) => t.includes(sub))) loi.push(`câu hỏi vẫn chứa "${sub}"`);
@@ -735,6 +727,12 @@ async function kiemGhepChuoi(ca, M) {
   return loi;
 }
 
+/** Chạy `viec` với bộ câu hỏi theo sổ tay bật như máy thật, rồi trả công tắc về như cũ. */
+function batCauHoiSoTay(viec) {
+  const prev = process.env.HS_HOI_THEO_SO_TAY;
+  process.env.HS_HOI_THEO_SO_TAY = 'on';
+  try { return viec(); } finally { if (prev === undefined) delete process.env.HS_HOI_THEO_SO_TAY; else process.env.HS_HOI_THEO_SO_TAY = prev; }
+}
 function kiemDocTraLoiBoSung(ca, M) {
   const { dauVao = {}, dieuKienDat = {} } = ca;
   const loi = [];
@@ -752,7 +750,8 @@ function kiemDocTraLoiBoSung(ca, M) {
     return loi;
   }
 
-  const r = M.docTraLoi.docTraLoiBoSung({ tenHang: dauVao.tenHang, top6: dauVao.top6, lichSuLuot: dauVao.lichSuLuot });
+  // Thiếu lichSuLuot thì bộ đọc dựng lại câu đã hỏi bằng bộ câu hỏi theo sổ tay.
+  const r = batCauHoiSoTay(() => M.docTraLoi.docTraLoiBoSung({ tenHang: dauVao.tenHang, top6: dauVao.top6, lichSuLuot: dauVao.lichSuLuot }));
   if (dieuKienDat.mustExtractFacts && typeof dieuKienDat.mustExtractFacts === 'object') {
     for (const [hs8, expected] of Object.entries(dieuKienDat.mustExtractFacts)) {
       const got = r.traLoiDong?.get(hs8)?.ketQua;

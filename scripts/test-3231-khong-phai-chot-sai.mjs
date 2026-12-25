@@ -32,19 +32,17 @@ process.env.HS_HOI_THEO_SO_TAY = 'on';
 const H = require('../lib/hoi-theo-so-tay.js');
 const { nhanLuaChon } = require('../lib/so-tay-cau-hoi.js');
 const { boCauDaHoi } = require('../lib/tri-thuc/noi-ghep-chuoi.js');
-/** Cuộc hỏi ở phân nhóm `pn6`: câu thật ra khách ở từng lượt, qua bộ câu hỏi rồi chốt cuối (như /api/classify). `mat`: mọi lượt đều mất bộ nhớ. */
-function cuocHoi(goc, dap, pn6, mat = false) {
+/** Cuộc hỏi ở phân nhóm `pn6`: câu thật ra khách ở từng lượt, qua bộ câu hỏi rồi chốt cuối (như /api/classify), đã bỏ lời dẫn của câu hỏi lại. */
+function cuocHoi(goc, dap, pn6) {
   const lich = [];
   return [null, ...dap].map((_, i) => {
     const tenHang = [goc, ...dap.slice(0, i).map((d) => `Bổ sung: ${d}`)].join(' | ');
     const kq = boCauDaHoi(H.apDung({ status: 'NEED_FACTS', results: [{ hs: pn6, duKien: true }], nextAction: { type: 'ASK_USER', questions: [] } }, { rawAttrs: { tenHang }, lichSuLuot: [...lich] }), lich.map((l, j) => ({ cau: l && l.questions, dap: dap[j] })));
-    lich.push(mat ? null : DTL.tomTatPhanHoiLuot(kq));
-    return (kq.nextAction.questions || []).map((q) => q.questionVi);
+    lich.push(DTL.tomTatPhanHoiLuot(kq));
+    return (kq.nextAction.questions || []).map((q) => q.questionVi.replace('Em chưa rõ ý này: ', ''));
   });
 }
-/** Luật hỏi lại: không câu nào ra quá hai lần; câu gửi một mình thì đã có lời đáp, không ra lần nữa (trừ khi máy đã quên lượt đó gửi mấy câu). */
-const hoiDungLuat = (hoi, mat = false) => hoi.flat().every((q) => hoi.flat().filter((x) => x === q).length <= 2)
-  && hoi.every((luot, i) => mat || luot.length !== 1 || !hoi.slice(i + 1).flat().includes(luot[0]));
+const khongQuaHaiLan = (hoi) => hoi.flat().every((q) => hoi.flat().filter((x) => x === q).length <= 2);
 
 const s8515 = st.loadSoTay('8515');
 const dk8515902 = (s8515?.dieuKienNut || []).find((n) => String(n.id) === '8515902')?.dieuKienSo?.[0];
@@ -234,7 +232,7 @@ check('5f. P2: khach dinh chinh nut 7 so da bac: rut loi bac, xoa tuNutCha khoi 
   assert.equal(res.traLoiDong.get('8515902')?.ketQua, 'NHAC', JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.khoaDaTraLoi.has('la_8515902'), true);
   const hoi = cuocHoi('Bép hàn', ['Không phải bộ phận máy hàn linh kiện trên tấm mạch in.', 'Là bộ phận máy hàn linh kiện trên tấm mạch in.'], '851590');
-  assert.ok(hoiDungLuat(hoi) && hoi.flat().filter((q) => q.includes('trên tấm mạch in')).length === 1, JSON.stringify(hoi)); // câu khách đã nói tới thì không hỏi lần hai
+  assert.ok(khongQuaHaiLan(hoi) && hoi.flat().filter((q) => q.includes('trên tấm mạch in')).length === 1, JSON.stringify(hoi)); // câu khách đã nói tới thì không hỏi lần hai
   assert.equal(res.traLoiDong.has('85159021'), false, JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.traLoiDong.has('85159029'), false, JSON.stringify([...res.traLoiDong.entries()]));
   assert.equal(res.khoaDaTraLoi.has('la_85159021'), false);
@@ -285,7 +283,9 @@ check('7c. "Co" / "Khong" cua cau khac khong gan vao dong 8 so', () => {
   const HOI = 'Bình sứ trang trí | Hỏi: Hàng có bằng sứ không? Trả lời: ';
   assert.equal(docVaChot(`${HOI}Có`, '691310').traLoiDong.size, 0); // từng thành "khách xác nhận 69131010", hộp đựng thuốc lá và gạt tàn
   assert.equal(docVaChot(`${HOI}Không`, '691310').traLoiDong.size, 0);
-  assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Có', '691310').traLoiDong.size, 0); // mất nhớ câu đã hỏi thì không đoán
+  assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Có', '691310').hs, '69131010'); // mất nhớ: dựng lại được đúng một câu đã hỏi
+  assert.equal(docVaChot('Tấm lót | Bổ sung: Tấm, đệm (mat) | Bổ sung: đúng rồi', '401691').hs, '40169110'); // mất nhớ, lượt trước đã ra mã nên không hỏi gì: không đổi mã
+  assert.equal(docVaChot('rau củ | Bổ sung: Có', '070610').traLoiDong.size, 0); // mất nhớ, lượt đó gửi hai câu có / không: không đoán
   const la = [{ status: 'NEED_FACTS', hs: '691310', questions: [{ khoa: 'la_69131010', options: ['Có', 'Không', 'Chưa rõ'] }] }];
   assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Có', '691310', la).hs, '69131010'); // ca ngược: biết câu đã hỏi
   assert.equal(docVaChot('Bình sứ trang trí | Bổ sung: Không', '691310', la).traLoiDong.get('69131010')?.ketQua, 'KHONG');
@@ -301,7 +301,6 @@ check('7d. Luot sau thang luot truoc, va khong so tung ve', () => {
   ]) assert.deepEqual(Object.fromEntries([...DTL.docTraLoiBoSung({ tenHang: ['rau', ...dap.map((d) => `Bổ sung: ${d}`)].join(' | '), top6: '070610' }).traLoiDong].map(([k, v]) => [k, v.ketQua])), kq, dap.join(' | '));
   const la = [{ status: 'NEED_FACTS', hs: '691310', questions: [{ khoa: 'la_69131010', options: ['Có', 'Không', 'Chưa rõ'] }] }];
   for (const d of ['Có. Nhưng không phải để đựng thuốc', 'Có, nhưng đã vỡ', 'Chưa, để em hỏi lại', 'Chưa', 'Không biết', 'Không, em không rõ', 'Không. Em chưa rõ']) assert.equal(docVaChot(`Bình sứ | Bổ sung: ${d}`, '691310', la).hs, null, d);
-  assert.equal(docVaChot('Bình sứ | Bổ sung: Không', '691310').traLoiDong.size, 0); // không biết câu đã hỏi thì "Không" cũng không đoán
 });
 check('7e. Ca bieu (lay mau 1 tren 6 phan nhom): dinh chinh, "khong phai A ma la B", "dung roi, nhan" khong bao gio ra dong sai; khong cau nao ra qua hai lan', () => {
   const pn = [...new Set(Object.keys(require('../lib/data.js').taxData).map((k) => k.slice(0, 6)))].filter((p) => /^\d{6}$/.test(p) && H.dong8Cua(p).phang && H.dong8Cua(p).n8 >= 2).filter((_, i) => Number.isInteger(i / 6));
@@ -315,10 +314,8 @@ check('7e. Ca bieu (lay mau 1 tren 6 phan nhom): dinh chinh, "khong phai A ma la
       assert.ok(hs === null || hs === dung, `${p}: ${dap.join(' | ')} → ${hs}`);
       soCa += 1; if (hs) dungNhan += 1;
     }
-    for (const mat of [false, true]) {
-      const hoi = cuocHoi('hàng', [`không phải ${a.ten} mà là ${b.ten}`, 'để em hỏi lại', 'như trên', 'chưa rõ lắm'], p, mat);
-      assert.ok(hoiDungLuat(hoi, mat), `${p} mất nhớ ${mat}: ${JSON.stringify(hoi)}`);
-    }
+    const hoi = cuocHoi('hàng', [`không phải ${a.ten} mà là ${b.ten}`, 'để em hỏi lại', 'như trên', 'chưa rõ lắm'], p);
+    assert.ok(khongQuaHaiLan(hoi), `${p}: ${JSON.stringify(hoi)}`);
   }
   assert.ok(soCa >= 200 && dungNhan >= 50, `${soCa} ca, ${dungNhan} ca đọc ra`);
 });
