@@ -265,9 +265,10 @@ for (const rel of ['lib/chu-giai-goc.js', 'lib/gir-notes.js', 'lib/notes-coverag
   const nut = ['nhom.jsonl', 'phan-nhom.jsonl', 'chuong.jsonl'].flatMap(dong);
   const chuNut = new Map(nut.map((n) => [n.id, n.nguyenVan]));
   const nhacPhuLuc = (chu) => /(?:cuối (?:của )?chương 29|phụ lục (?:của chương này|chú giải chi tiết của chương này|của chú giải chi tiết))/i.test(chu);
-  const khai = PHU_LUC_CHUA_CO.flatMap((p) => p.dan).sort(); const daKhai = new Set(khai);
+  const HINH = 'chuong:29:kq:118'; // dấu "*" sau công thức: xem hình cấu trúc hoá học ở phụ lục hình, không phải phụ lục chữ
+  const khai = PHU_LUC_CHUA_CO.flatMap((p) => p.dan).sort(); const daKhai = new Set([...khai, HINH]);
   const thay = nut.filter((n) => nhacPhuLuc(n.nguyenVan)).map((n) => n.id);
-  kiem(`mọi câu trong kho nhắc tới phụ lục in cuối chương đều đã khai (${khai.length} nút, ${PHU_LUC_CHUA_CO.length} phụ lục), nút khai nào cũng có thật`, thay.length >= 20 && thay.every((id) => daKhai.has(id)) && khai.every((id) => chuNut.has(id)), JSON.stringify({ sot: thay.filter((id) => !daKhai.has(id)), khongCo: khai.filter((id) => !chuNut.has(id)) }));
+  kiem(`mọi câu trong kho nhắc tới phụ lục in cuối chương đều đã khai (${khai.length} nút, ${PHU_LUC_CHUA_CO.length} phụ lục), nút khai nào cũng có thật`, thay.length >= 20 && thay.includes(HINH) && !khai.includes(HINH) && thay.every((id) => daKhai.has(id)) && khai.every((id) => chuNut.has(id)), JSON.stringify({ sot: thay.filter((id) => !daKhai.has(id)), khongCo: khai.filter((id) => !chuNut.has(id)) }));
   kiem('năm phụ lục đã khai đúng là chưa có trong kho: không nút nào nằm ở các trang giữa', PHU_LUC_CHUA_CO.every(({ trang: [a, b] }) => !nut.some((n) => /Chú giải chi tiết/.test(n.nguon?.vanBan || '') && n.nguon.trang > a && n.nguon.trang < b)));
   const tatCa = [...new Set(dong('bieu.jsonl').filter((n) => n.cap === 'NHOM').map((n) => n.id.slice(5)))];
   const dem = { du: 0, thieu: [], khongCo: [] };
@@ -276,6 +277,12 @@ for (const rel of ['lib/chu-giai-goc.js', 'lib/gir-notes.js', 'lib/notes-coverag
   const baNoi = (hs) => [require('../lib/evidence-pack.js').buildEvidencePack({ maHs: [hs], moTa: 'hàng mẫu' }).goiCanCu[0].chuGiai.items?.find((i) => i.cap === 'NHOM')?.dayDu, require('../lib/hs-tree-sources.js').sourcesOf(hs).nguon.chuGiaiNhom?.dayDu, require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: hs }).cacBuoc[1].taiLieu[0].toanVan];
   const maCua = (h) => Object.keys(require('../lib/data.js').taxData).find((k) => k.startsWith(h));
   kiem('gói căn cứ, cây mã, căn cứ pháp lý cùng báo: 29.33 chưa đủ, 84.71 đủ, 98.11 không có', baNoi(maCua('2933')).join() === 'false,false,false' && baNoi(maCua('8471')).join() === 'true,true,true' && baNoi(maCua('9811')).join() === ',,');
+  // Mỗi nút khai phải tự nói về đúng phụ lục của nó, không chỉ nhắc chung "phụ lục" hay "cuối Chương 29".
+  const CHU_DE = { 'danh mục steroit dùng làm hormon': /steroit.*liệt kê dưới đây/i, 'danh mục chất gây nghiện, hướng thần, tiền chất': /gây nghiện|hướng thần|tiền chất|methadone/i, 'danh mục tinh dầu': /tinh dầu.*nhựa dầu/i, 'tên gọi gỗ nhiệt đới': /pilot name/i, 'danh mục đá quý, đá bán quý': /đá quý/i };
+  kiem('nút khai nào cũng nói về đúng phụ lục của nó', PHU_LUC_CHUA_CO.every((p) => CHU_DE[p.ten] && p.dan.every((id) => CHU_DE[p.ten].test(chuNut.get(id)))));
+  const coGayNghien = (h) => /gây nghiện/.test(kiemDoPhuKhoGoc(h).caveats.join());
+  const ch29 = tatCa.filter((h) => h.startsWith('29'));
+  kiem('#3370 C3: 29.02 không có lưu ý danh mục chất gây nghiện, 29.39 có; Chương 29 đúng 12 nhóm có', !coGayNghien('2902') && kiemDoPhuKhoGoc('2902').caveats.length === 0 && coGayNghien('2939') && ch29.filter(coGayNghien).join() === '2905,2914,2916,2921,2922,2924,2925,2926,2932,2933,2934,2939', ch29.filter(coGayNghien).join());
   kiem('lưu ý nêu tên phụ lục và trang in ở 29.33 và mọi nhóm Chương 44; 84.71 không có lưu ý', /tiền chất.*642–682/.test(kiemDoPhuKhoGoc('2933').caveats.join()) && /gỗ nhiệt đới.*1014–1049/.test(kiemDoPhuKhoGoc('4407').caveats.join()) && kiemDoPhuKhoGoc('8471').caveats.length === 0);
 
   // Đọc kho hỏng giữa chừng: lần sau phải đọc lại, không trả rỗng như thể nhóm không có chú giải.

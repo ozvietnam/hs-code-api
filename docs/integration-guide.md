@@ -138,7 +138,7 @@ Mỗi `GoiCanCu` = `{ maHs, coTrongBieu, viTri, chuGiai, loaiKhac, gir, canCuPha
 | Phần | Nguồn | `trangThai` có thể gặp |
 |---|---|---|
 | `viTri` | `lib/hs-tree.js` (cây theo chữ số) + tên dòng biểu thuế | `CO_DU_LIEU` |
-| `chuGiai` | `items[]` = `{cap: PHAN\|CHUONG\|NHOM\|SEN, ma, nguyenVan, nguon, phienBan}` — **nguyên văn**; `thieu[]` = chỗ chú giải còn thiếu; mục NHOM có `dayDu` (false khi chú giải nhắc tới phụ lục kho chưa có), `luuY[]` nêu tên phụ lục và trang in | `CO_NOI_DUNG` |
+| `chuGiai` | `items[]` = `{cap: PHAN\|CHUONG\|NHOM\|SEN, ma, nguyenVan, nguon, phienBan}` — **nguyên văn**; `thieu[]` = chỗ chú giải còn thiếu; mục NHOM có `dayDu` (đủ chữ chú giải, không tính hình và công thức; false khi chữ nhắc tới một phụ lục chữ mà kho chưa có), `luuY[]` nêu tên phụ lục và trang in | `CO_NOI_DUNG` |
 | `loaiKhac` | phạm vi "Loại khác" = `toTienCoTen` trừ mọi nút có tên ở mọi tầng (`truTheoTang[]`); `anhEmCoTen[]` = dòng lá có tên, đủ mọi tầng, mỗi mục có `tang` | `LA_DONG_LOAI_KHAC`, `KHONG_PHAI_DONG_LOAI_KHAC` |
 | `gir` | **chỉ** `lib/gir.js`; `items[]` có `basis`/`evidence`/`source` + `disclaimer` | `CO_TRICH_DAN`, `KHONG_CO_TRICH_DAN` |
 | `canCuPhapLy` | **chỉ** `lib/legal-basis.js` (`canCuPhapLy` như `/api/classify`) + `danhMuc` (thông tư ban hành Danh mục hàng hoá đang có hiệu lực, lấy từ sổ văn bản) + `hoSo` (Điều 10.1.d; Điều 8, 9.1, 9.2.b khi mô tả có dấu hiệu tháo rời) | như `/api/classify` (`CHUA_CHOT_CAN_XAC_NHAN`: mã do người gọi đưa vào) |
