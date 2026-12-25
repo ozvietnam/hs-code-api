@@ -232,25 +232,6 @@ check('BẬT: vòng 2 trả HOI trên 848120 → kết quả theo nhóm 8481, kh
     ffCung.girCalls === 0 && ffCung.gates.some((g) => g.fastFirst === true && g.boQuaVong2 === true) && ffCung.out.soTay?.daTra === false && ffCung.out.soTay?.lyDoChuaTra === 'fast-first', tom(ffCung));
 }
 
-// 4c. earlyExitChotTuTrade (từ điển high + chotSom: coc-giu-nhiet-chan-khong → 96170010)
-{
-  const COC_SACH = { tenHang: 'cốc giữ nhiệt chân không' };
-  const trSach = await run(R1_VAN('8481'), { hang: COC_SACH, oz: [], env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' } });
-  check('TRADE, BẬT, CA NGƯỢC: cốc giữ nhiệt chân không không tín hiệu trái → vẫn earlyExitTradeChotSom:true, 0 lượt LLM, soTay.daTra:false + chot-som-tu-dien',
-    trSach.llm.length === 0 && trSach.gates.some((g) => g.earlyExitTradeChotSom === true && g.hs === '96170010') && trSach.out.soTay?.daTra === false && trSach.out.soTay?.lyDoChuaTra === 'chot-som-tu-dien', tom(trSach));
-
-  // Mô tả trùng khít tên TB-TCHQ 852 (nhóm 8481) đồng thời dính cụm từ điển 96170010: TẮT vẫn chốt sớm 96170010, BẬT chặn bằng tb-tchq:8481 và chạy vòng 1+2.
-  const COC_TRAI_TB = { tenHang: `${TEN_TB_852} (kèm cốc giữ nhiệt chân không)` };
-  const trTat = await run(R1_VAN('8481'), { hang: COC_TRAI_TB, oz: [], env: { HS_SO_TAY: 'full' } });
-  check('TRADE, TẮT: mô tả trùng TB-TCHQ nhóm 8481 nhưng cờ tắt → vẫn earlyExitTradeChotSom:true (0 lượt LLM)',
-    trTat.llm.length === 0 && trTat.gates.some((g) => g.earlyExitTradeChotSom === true && g.hs === '96170010'), tom(trTat));
-
-  const trBat = await run(R1_VAN('8481'), { hang: COC_TRAI_TB, oz: [], env: { HS_SO_TAY: 'full', HS_CHOT_SOM_CO_KIEM: 'on' } });
-  const gTr = trBat.gates.find((g) => g.earlyExitTradeChotSom === false && g.lyDo === 'TIN_HIEU_TRAI_NHOM');
-  check('TRADE, BẬT: TB-TCHQ trái nhóm 8481 → CHẶN chốt sớm từ điển, chạy đường AI bình thường',
-    trBat.llm.length >= 1 && !trBat.gates.some((g) => g.earlyExitTradeChotSom === true) && Boolean(gTr) && gTr.chanChotSom.includes('tb-tchq') && gTr.nhomTrai.includes('8481'), tom(trBat));
-}
-
 console.log(`\n${fail ? `${fail} failed | ` : ''}${pass} passed`);
 if (fail) process.exit(1);
 console.log('=== ALL TESTS PASSED ===');

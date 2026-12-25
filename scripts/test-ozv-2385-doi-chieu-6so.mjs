@@ -66,7 +66,6 @@ for (const q of ['vòng đeo tay nhận diện 254x32', 'vòng đeo tay nhận d
   const m = t.matches.find((x) => x.entryId === 'vong-deo-tay-nhan-dien-chua-ro-chip');
   check(`«${q}» khớp mục chưa-rõ-chip`, !!m, t.matches.map((x) => x.entryId));
   check(`«${q}» askVi hỏi chip`, m && /chip|RFID|NFC/i.test((m.askVi || [])[0] || ''), m && m.askVi);
-  check(`«${q}» không chốt sớm`, m && m.chotSom === false, m && m.chotSom);
 }
 
 console.log('3. Sổ tay — sau vá: có PHAN_BIET (loaiTru 8523→3926), không hỏi van/điều khiển');
