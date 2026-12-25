@@ -198,7 +198,7 @@ export function docTraLoi(noiDung, dong) {
 
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function goiMoHinh({ url, mode, model, apiKey, messages }) {
+export async function goiMoHinh({ url, mode, model, apiKey, messages }) {
   const than = taoThanYeuCauGpu({ model, messages, mode, temperature: 0, maxTokens: 4096, jsonMode: true, think: false });
   const batDau = Date.now();
   for (;;) {
