@@ -271,6 +271,19 @@ check('kiemMa: mã máy chọn khác mã khai → K2 CANH_BAO LLM_ASSERTED, khô
 check('kiemMa: khoá dịch vụ có usage (mảng)', Array.isArray(k7r?.usage), k7r?.usage);
 check('kiemMa: K2 không còn CHUA_KIEM "dùng kiem_ma_to_khai"', Boolean(k7r?.dong) && !k7r.dong.some((d) => d.kiem.some((m) => m.nhom === 'K2' && /kiem_ma_to_khai/.test(m.lyDoChuaKiem || ''))));
 
+// #3236: máy hỏi mà chưa ra mã thì mã khai chưa được kiểm — giữ KHONG_CO_UNG_VIEN (Cổng hoàn điểm theo mã này), câu hỏi gửi kèm
+{
+  const spy = cls.classify;
+  const k2Khi = async (r) => { cls.classify = async () => r; try { return items((await call({ kiemMa: true, dongHang: [dongMau({ stt: 1 })] }))._j, 1, 'K2'); } finally { cls.classify = spy; } };
+  const HOI = { type: 'ASK_USER', questions: [{ attribute: null, questionVi: 'Cánh khuấy lắp vào máy gì?' }] };
+  const [chuaMa] = await k2Khi({ status: 'NEED_FACTS', results: [], missing: ['Cánh khuấy lắp vào máy gì?'], nextAction: HOI });
+  const [coMa] = await k2Khi({ status: 'NEED_FACTS', results: [{ hs: '847990', confidence: 60 }], missing: ['Cánh khuấy lắp vào máy gì?'], nextAction: HOI });
+  const [im] = await k2Khi({ status: 'NEEDS_EXPERT', results: [], missing: [], nextAction: { type: 'HUMAN_REVIEW', reasonCode: 'LLM_REJECTED' } });
+  const hoi = (m) => m?.nextAction?.questions?.[0]?.questionVi === HOI.questions[0].questionVi && m.canBoSung?.length === 1;
+  check('kiemMa: hỏi mà chưa có mã → KHONG_CO_UNG_VIEN kèm câu hỏi', chuaMa?.trangThai === 'CHUA_KIEM' && chuaMa.ma === 'KHONG_CO_UNG_VIEN' && hoi(chuaMa), chuaMa);
+  check('CA NGƯỢC kiemMa: hỏi khi đã có mã → vẫn NEED_FACTS; không mã, không câu hỏi → KHONG_CO_UNG_VIEN trơn', coMa?.ma === 'NEED_FACTS' && hoi(coMa) && im?.ma === 'KHONG_CO_UNG_VIEN' && !('nextAction' in im) && !('canBoSung' in im), [coMa, im]);
+}
+
 // maLuotSoat đi kèm để Cổng gộp K2 vào kết quả soát cũ
 const uuid = '3f1c2d4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f';
 const r7b = await call({ kiemMa: true, maLuotSoat: uuid, dongHang: [dongMau()] });

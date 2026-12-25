@@ -287,6 +287,10 @@ check('vòng 1 lỗi tạm thời → nextAction RETRY', r.nextAction?.type === 
   const truocBieu = (k) => k.split(/\n {2}(?:Cây biểu thuế nhóm|Dòng biểu thuế \()/)[0];
   const [tat, bat] = [await goi(false, R1_SOCKET), await goi(true, R1_SOCKET)];
   check('bật HS_GOI_CAY_BIEU: không còn câu sai về chính sách; sổ tay y như khi tắt; tắt thì không có cây', /không có yêu cầu quản lý bắt buộc/.test(tat) && !/CHÍNH SÁCH THEO MÃ|yêu cầu quản lý bắt buộc/.test(bat) && !/Cây biểu thuế/.test(tat) && truocBieu(bat) === truocBieu(tat) && truocBieu(await khoi(true, '2304')) === truocBieu(await khoi(false, '2304')) && /TIỀN LỆ OZ/.test(bat));
+  // #3221: "RS232" khớp mục card cổng, mục đó loại 847330. Bật thì nhóm 84.73 và mã 84733010 còn trong hồ sơ, từ điển chỉ là gợi ý; tắt thì như cũ.
+  const R1_BO = { ...R1_SOCKET, product: { ...R1_SOCKET.product, nameVi: 'bo mạch chủ RK3566' }, hypotheses: [{ chapter: '84', heading4: '8473', subheading6: '847330', why: 'bộ phận máy tính', confidence: 80 }], verify: { ...R1_SOCKET.verify, codes8: ['84733010'] } };
+  const goiBo = (co) => goi(co, R1_BO, { tenHang: 'Bo mạch chủ RK3566 có cổng RS232/RS485' }); const [boTat, boBat] = [await goiBo(false), await goiBo(true)];
+  check('bật: từ điển không giấu 84733010 và 847330, không còn lời "loại hẳn"; tắt: như cũ', /84733010/.test(boBat) && /thường là 84718010/.test(boBat) && !/loại hẳn/.test(boBat) && /loại hẳn 847330/.test(boTat), boBat.slice(0, 900));
   // Các tiêu đề cha của một mã, đọc lại từ chính chữ AI nhận: dòng gần nhất phía trên thụt ít hơn. Trạm nghiền đá từng ra 847410; bép hàn #3231 ra 85159029;
   // túi PE/PA/EVOH #3148 ra 39232119, vì danh sách cũ chỉ có tên dòng cuối. 98.08: dòng tiêu đề mang lại mã nhóm.
   const chaCua = async (ma) => {

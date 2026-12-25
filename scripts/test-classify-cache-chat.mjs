@@ -72,7 +72,7 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   check('bật cờ: ghiCache kết quả không mã / thiếu AI ⇒ false', (await cc.ghiCache(kR, 'v1', LOI_LLM, { db: pglite })) === false && (await cc.ghiCache(kR, 'v1', THIEU_AI, { db: pglite })) === false && (await dem()) === 0);
   check('bật cờ: ghiCache REVIEW có mã ⇒ ghi, phien_ban mang dấu động cơ',
     (await cc.ghiCache(kV, 'v1', REVIEW, { db: pglite })) === true
-    && (await pglite.query('SELECT phien_ban FROM classify_cache')).rows[0].phien_ban === 'v1|dc:aaaaaaaaaaaa');
+    && (await pglite.query('SELECT phien_ban FROM classify_cache')).rows[0].phien_ban.startsWith('v1|dc:aaaaaaaaaaaa|'));
   const tram = await cc.docCache(kV, 'v1', { db: pglite });
   check('bật cờ: cùng dữ liệu + cùng động cơ ⇒ trúng', tram && tram.results[0].hs === '84717020');
 
@@ -109,6 +109,18 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   cc.ganDauDongCoChoTest(null);
   const d3 = cc.dauDongCo();
   check('có commit ⇒ dấu "dc:<commit>" (cùng nguồn với engineVersion)', /^dc:[0-9a-f]{7,12}$/.test(d3) || /^ma:/.test(d3), d3);
+}
+
+// ── 4b. Đổi công tắc trên cùng bản mã ⇒ kết quả cũ hết hiệu lực (#3383) ──
+{
+  const cu = process.env.HS_TIM_TRUOC;
+  const khi = (v) => { if (v === undefined) delete process.env.HS_TIM_TRUOC; else process.env.HS_TIM_TRUOC = v; return cc.phienBanHieuLuc('v1'); };
+  const [on, onHan, lai, tat] = [khi('on'), khi('on-han'), khi('on'), khi(undefined)];
+  check('đổi HS_TIM_TRUOC: khoá hiệu lực đổi theo, đặt lại giá trị cũ thì khoá như cũ', on !== onHan && on === lai && tat !== on, [on, onHan, lai, tat]);
+  const doiMau = ['LOOP_GEMINI_MODEL', 'MINIMAX_MODEL', 'LLM_STEP_DOI_CHIEU'].map((k) => { const cuK = process.env[k]; process.env[k] = 'mau-khac'; const kq = khi(undefined); if (cuK === undefined) delete process.env[k]; else process.env[k] = cuK; return kq; });
+  const khoaCu = process.env.HS_DATABASE_URL; process.env.HS_DATABASE_URL = 'x'; const biMat = khi(undefined); if (khoaCu === undefined) delete process.env.HS_DATABASE_URL; else process.env.HS_DATABASE_URL = khoaCu;
+  check('đổi mô hình thì khoá đổi; CA NGƯỢC: biến bí mật không vào khoá', doiMau.every((x) => x !== tat) && biMat === tat);
+  khi(cu);
 }
 
 // ── 5. Đầu-cuối handler: lượt RETRY không bị trả lại ở lượt gọi lại ──────────────────────────────────────────
