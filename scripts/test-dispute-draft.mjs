@@ -24,7 +24,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 for (const k of ['GEMINI_API_KEY', 'GEMINI_FREE_KEYS', 'HERMES_API_KEY', 'MINIMAX_API_KEY', 'OPENROUTER_API_KEY',
   'LLM_NO_TRAIN_PROVIDERS', 'HS_LLM_PRIVATE_ALL', 'HS_PUBLIC_LLM']) delete process.env[k];
 process.env.HS_API_TOKEN = 'test-token';
-process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong';
+process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong,erp:khoa-erp';
 process.env.HS_ACCESS_LOG = '0';
 console.error = () => {};
 console.warn = () => {};
@@ -63,7 +63,6 @@ llmTier.callLLMJson = stub;
 
 const { buildEvidencePack } = require('../lib/evidence-pack.js');
 const dd = require('../lib/dispute-draft.js');
-const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const handler = require('../api/describe.js');
 
 const call = async ({ method = 'POST', body, headers = {} } = {}) => {
@@ -143,7 +142,10 @@ const girTrongKetQua = JSON.stringify({ d: o1.danYLapLuan, s: o1.soSanh, b: o1.b
 check('mọi nhãn GIR còn trong kết quả đều do lib/gir.js trả cho ca này (spy)', girTrongKetQua.every((g) => girKeys.has(gir.normalizeRuleKey(g))), girTrongKetQua);
 
 // ═══ 2. goiCanCu nguyên văn từ buildEvidencePack (dùng lại H1, không dựng lại) ═══
-check('goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack (đường dẫn tệp đổi thành tên nguồn)', JSON.stringify(o1.goiCanCu?.maKhai) === JSON.stringify(boNoiBo(fullPack.goiCanCu[0])) && JSON.stringify(o1.goiCanCu?.maHaiQuan) === JSON.stringify(boNoiBo(fullPack.goiCanCu[1])));
+const rErp = await call({ body: XE_NANG, headers: { authorization: 'Bearer khoa-erp' } });
+check('ERP: goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack', JSON.stringify(rErp._j?.goiCanCu?.maKhai) === JSON.stringify(fullPack.goiCanCu[0]) && JSON.stringify(rErp._j?.goiCanCu?.maHaiQuan) === JSON.stringify(fullPack.goiCanCu[1]));
+const tienLeGoc = (g) => (g.tienLe.items || []).map((x) => [x.soHieu, x.ngay, x.maKetLuan]);
+check('khách: mỗi mã còn đủ số hiệu, ngày, mã kết luận của tiền lệ; dưới 8.000 ký tự', ['maKhai', 'maHaiQuan'].every((k, i) => o1.goiCanCu?.[k]?.maHs && JSON.stringify(tienLeGoc(o1.goiCanCu[k])) === JSON.stringify(tienLeGoc(fullPack.goiCanCu[i]))) && tienLeGoc(o1.goiCanCu.maHaiQuan).length > 0 && JSON.stringify(o1.goiCanCu).length < 8000, o1.goiCanCu);
 check('ghi phiên bản gói căn cứ + biểu thuế + bộ soạn', o1.phienBanGoiCanCu === fullPack.phienBanGoiCanCu && 'phienBanBieuThue' in o1 && typeof o1.phienBanBoSoan === 'string');
 
 // ═══ 3. lyDoHaiQuan là DỮ LIỆU: không vào lời nhắc hệ thống, nằm trong khối có rào ═══
@@ -239,7 +241,7 @@ const { goiGon, refs, rutGon } = dd.rutGonGoi(fullPack, { moTa: XE_NANG.moTaHang
 const gonLen = JSON.stringify(goiGon).length;
 check('gói đầy đủ > 80 KB, bản gửi LLM ≤ trần rút gọn', fullStr.length > 80000 && gonLen <= dd.TRAN_GUI_LLM, { full: fullStr.length, gon: gonLen, tran: dd.TRAN_GUI_LLM });
 check('rutGon ghi rõ kích thước gốc/gửi + cách rút gọn', rutGon.kichThuocGoc === fullStr.length && rutGon.kichThuocGuiLlm === gonLen && Array.isArray(rutGon.cach) && rutGon.cach.length >= 3, rutGon);
-check('phản hồi kèm rutGonChoLlm', o1.rutGonChoLlm && o1.rutGonChoLlm.kichThuocGoc > o1.rutGonChoLlm.kichThuocGuiLlm);
+check('phản hồi cho ERP kèm rutGonChoLlm, cho khách thì không', rErp._j?.rutGonChoLlm?.kichThuocGoc > rErp._j?.rutGonChoLlm?.kichThuocGuiLlm && !('rutGonChoLlm' in o1));
 const refIds = Object.keys(refs);
 check('giữ phần trích được: mã tham chiếu cho viTri, chú giải nhóm, điều khoản TT 85, ý kiến WCO, tiền lệ của cả hai mã', ['K.viTri', 'H.viTri', 'K.cg.NHOM', 'K.tt85.6.1', 'K.wco.842710/1', 'H.wco.842720/1', 'H.tl.1'].every((r) => refIds.includes(r)), refIds);
 check('điều khoản TT 85 trong bản gọn giữ nguyên văn trich từ lib/legal-basis.js', refs['K.tt85.6.1']?.trich === require('../lib/legal-basis.js').cite('6.1').trich);
@@ -273,6 +275,13 @@ check('không file nào trong thư mục data tạm chứa mô tả hàng của 
   check('gopTrichDanKe: 3 trích kề nhau → 1 ngoặc gộp ;', !gop.match(/\)\s*\(/) && gop.includes(';'), gop);
   // 3: khử trùng squash — qua src có marker + logic
   check('#475-3 khử trùng theo squash', src.includes('#475-3') && src.includes('squash'));
+}
+
+// #3233: mã không có trong biểu thì báo ngay, không gọi AI; câu báo nằm ở `error` để Cổng chuyển được.
+{
+  const truoc = llmCalls.length;
+  const kq = [await call({ body: { ...XE_NANG, maHaiQuan: '84279999' }, headers: svc }), await call({ body: { ...XE_NANG, maKhai: '62019300' }, headers: auth })];
+  check('#3233 mã ngoài biểu (mã hải quan, mã khai): 400 nêu đúng mã, không gọi AI', kq.every((r) => r._s === 400) && /8427\.99\.99 không có trong biểu thuế/.test(kq[0]._j.error) && /6201\.93\.00/.test(kq[1]._j.error) && llmCalls.length === truoc, kq.map((r) => r._j));
 }
 
 // #3233: mô hình viết thêm "Kính gửi" trong thân bài thì công văn vẫn chỉ có một nơi nhận.

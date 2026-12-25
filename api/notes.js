@@ -2,6 +2,7 @@
 'use strict';
 
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { laKhach, locDauRaKhach, nhanNguonChoKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { chuanMaNotes, buildNoteChain, buildChapterNote } = require('../lib/gir-notes');
 const { notesCoverage } = require('../lib/notes-coverage');
@@ -300,6 +301,9 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   if (requireAuthUnlessPublic(req, res, { endpoint: 'notes' })) return;
+  locDauRaKhach(req, res);
+  const choKhach = laKhach(req); // nhãn nguồn cho khách không kèm tên tệp kho
+  const nutChoNguoiGoi = (ds) => (choKhach ? ds.map((n) => ({ ...n, nguon: nhanNguonChoKhach(n.nguon) })) : ds);
 
   const { chapter, heading, hs, id, level, full, capDo, nutLuat: nutLuatParam, kemNutLuat, gon, compact, muc } = req.query;
   const capDoParsed = phanGiaiCapDo(capDo);
@@ -324,7 +328,8 @@ module.exports = function handler(req, res) {
 
   // Hỗ trợ tra trực tiếp 1 nút gốc theo ?id=<nutId>
   if (id && !chapter && !heading && !hs) {
-    const nut = docNutTheoId(id);
+    const goc = docNutTheoId(id);
+    const [nut] = goc ? nutChoNguoiGoi([goc]) : [];
     if (!nut) {
       return res.status(404).json({ found: false, id: String(id), message: `Không thấy nút luật "${id}" trong kho luật gốc.` });
     }
@@ -376,7 +381,7 @@ module.exports = function handler(req, res) {
         message: `capDo="${capDoParsed.khoa}" yêu cầu truyền kèm hs, heading hoặc chapter.`,
       });
     }
-    const chain = buildNoteChain(maChoCapDo, { levelFilter: 'all', full: muonFull })
+    const chain = buildNoteChain(maChoCapDo, { levelFilter: 'all', full: muonFull, choKhach })
       .filter((n) => tangChoPhep.has(n.level));
     if (chain.length === 0) {
       return res.status(404).json({
@@ -389,12 +394,12 @@ module.exports = function handler(req, res) {
     const nutLuat = tatNutLuat
       ? []
       : chuanNutLuatTheoCheDo(
-          nutLuatCho({
+          nutChoNguoiGoi(nutLuatCho({
             hs: maMucTieu,
             chapter: maMucTieu ? null : chapNum,
             level: 'all',
             full: muonFull,
-          }).filter((n) => tangChoPhep.has(n.tang)),
+          })).filter((n) => tangChoPhep.has(n.tang)),
           muonFull,
         );
     const fullUrl = urlFullTheoThamSo({ hsCode, heading: headingCode || heading, chapNum });
@@ -404,7 +409,7 @@ module.exports = function handler(req, res) {
       ...(maMucTieu ? {} : { chapter: parsedChap }),
       capDo: capDoParsed.khoa,
       ...(batGon ? { gon: true } : {}),
-      coverage: notesCoverage(maMucTieu || maChoCapDo),
+      coverage: notesCoverage(maMucTieu || maChoCapDo, { choKhach }),
       sen: maMucTieu && (tangChoPhep.has('NATIONAL') || tangChoPhep.has('SUBHEADING')) ? senChoMaNotes(maMucTieu) : null,
       chain,
       nutLuat,
@@ -418,7 +423,7 @@ module.exports = function handler(req, res) {
     ? (maMucTieu || (chapNum ? String(chapNum).padStart(2, '0') : null))
     : maMucTieu;
   if (maChoChain && (levelFilter === 'all' || levelFilter || (capDoParsed && capDoParsed.tang === 'all'))) {
-    const chain = buildNoteChain(maChoChain, { levelFilter: levelFilter || 'all', full: muonFull });
+    const chain = buildNoteChain(maChoChain, { levelFilter: levelFilter || 'all', full: muonFull, choKhach });
     if (chain.length === 0) {
       return res.status(404).json({
         found: false,
@@ -434,13 +439,13 @@ module.exports = function handler(req, res) {
     });
     const nutLuat = tatNutLuat
       ? []
-      : chuanNutLuatTheoCheDo(nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull }), muonFull);
+      : chuanNutLuatTheoCheDo(nutChoNguoiGoi(nutLuatCho({ hs: maChoChain, level: levelFilter, full: muonFull })), muonFull);
     let payload = {
       found: true,
       hsCode: maChoChain,
       level: levelFilter || 'all',
       ...(batGon ? { gon: true } : {}),
-      coverage: notesCoverage(maChoChain),
+      coverage: notesCoverage(maChoChain, { choKhach }),
       sen: senChoMaNotes(maChoChain),
       chain,
       nutLuat,
@@ -459,7 +464,7 @@ module.exports = function handler(req, res) {
     }));
   }
 
-  const chapEntry = chapNum ? buildChapterNote(chapNum, { hsCode: maMucTieu, full: muonFull }) : null;
+  const chapEntry = chapNum ? buildChapterNote(chapNum, { hsCode: maMucTieu, full: muonFull, choKhach }) : null;
   const content = chapEntry ? chapEntry.noteVi : null;
   if (!chapEntry) {
     return res.status(404).json({
@@ -469,7 +474,7 @@ module.exports = function handler(req, res) {
     });
   }
 
-  const chain = maMucTieu ? buildNoteChain(maMucTieu, { full: muonFull }) : null;
+  const chain = maMucTieu ? buildNoteChain(maMucTieu, { full: muonFull, choKhach }) : null;
   const chEnt = chain && chain.find((e) => e.level === 'CHAPTER');
   if (chEnt && content && chEnt.noteVi === content) {
     chEnt.noteVi = null;
@@ -480,7 +485,7 @@ module.exports = function handler(req, res) {
   const nutLuat = tatNutLuat
     ? []
     : chuanNutLuatTheoCheDo(
-        nutLuatCho({ chapter: chapNum, heading: headingCode || heading, hs: maMucTieu, full: muonFull }),
+        nutChoNguoiGoi(nutLuatCho({ chapter: chapNum, heading: headingCode || heading, hs: maMucTieu, full: muonFull })),
         muonFull,
       );
   let payload = {
@@ -489,12 +494,12 @@ module.exports = function handler(req, res) {
     hsCode: maMucTieu,
     ...(batGon ? { gon: true } : {}),
     content,
-    coverage: notesCoverage(maMucTieu || String(chapNum).padStart(2, '0')),
+    coverage: notesCoverage(maMucTieu || String(chapNum).padStart(2, '0'), { choKhach }),
     sen: maMucTieu ? senChoMaNotes(maMucTieu) : null,
     chain,
     nutLuat,
     ...(tatNutLuat ? { nutLuatAn: true, nutLuatDayDu: fullUrl } : (!muonFull ? { nutLuatDayDu: fullUrl } : {})),
-    source: chapEntry.sourceDocument || 'Kho luật gốc HS 2022 (chuong.jsonl)',
+    source: chapEntry.sourceDocument || `Kho luật gốc HS 2022${choKhach ? '' : ' (chuong.jsonl)'}`,
   };
   return res.status(200).json(apDungGioiHan(payload, { muonFull, batGon, hsCode: maMucTieu, maMucTieu, heading: headingCode || heading, chapNum, mucLoc }));
 };
