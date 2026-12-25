@@ -43,7 +43,7 @@ console.log(`Số nhóm có sổ tay: ${nhom.length}`);
 console.log(`Điều kiện mang tên dữ kiện: ${soDieuKien} — hỏi tên loại hàng: ${tenLoai}; vị trí trong Danh mục: ${viTri}; chưa xếp: ${chuaXep}; trên trục của 5 nét: ${soDieuKien - tenLoai - viTri - chuaXep}`);
 console.log(`Nhóm máy chưa thấy dùng nét nào (sổ tay chỉ hỏi tên loại hàng): ${khongNetNao}`);
 console.log('');
-console.log('| Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Người soát chỉ ra, máy sót | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm | Chỉ có trong tên phân nhóm, dòng thuế | Chỉ hai mô hình thấy, đã đọc lại | Máy thấy sớm nhất ở bậc 4 | bậc 6 | bậc 8 |');
+console.log('| Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Người soát chỉ ra, máy sót | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm | Chỉ có trong tên phân nhóm, dòng thuế | Chỉ mô hình thấy, đã đọc lại | Máy thấy sớm nhất ở bậc 4 | bậc 6 | bậc 8 |');
 console.log('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
 for (const x of bang.net) {
   const d = dem[x.id];

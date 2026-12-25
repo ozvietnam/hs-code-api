@@ -13,7 +13,7 @@ Trạng thái: **đề xuất, chưa ai ký.** Lập ngày 26/12/2026 từ lư�
 | E | Quy trình sản xuất, mức độ chế biến | Chương 28 và 29 | 58 |
 | F | Dạng tồn tại và kích thước | Chương 28 và 29 | 51 |
 
-Tổng 1.607 ô. Ký ba cụm A, B, C thì số thẻ đầy đủ tăng từ 24 lên 218 trên 1.269; ký cả sáu cụm thì lên 347.
+Tổng 1.607 ô. Ký ba cụm A, B, C thì số thẻ đầy đủ tăng từ 24 lên 231 trên 1.269; ký cả sáu cụm thì lên 361.
 
 ## Cụm A. Cách làm việc: 826 nhóm
 
@@ -140,7 +140,7 @@ Cùng phạm vi với cụm B. Tên nhóm và tên dòng không chia theo vật 
 
 ## Phần chưa đề xuất
 
-Còn các ô hai mô hình cùng nói "không" nhưng nằm ngoài ba cụm, và 524 ô hai mô hình nói khác nhau. Nhiều ô thuộc câu hỏi định nghĩa, ví dụ loài vật ("cá", "gà") có tính là chất liệu không. Các ô này giữ "máy chưa thấy, chưa kiểm".
+Còn các ô hai mô hình cùng nói "không" nhưng nằm ngoài sáu cụm, và các ô hai mô hình nói khác nhau mà Claude đọc lại không thấy chữ rõ. Nhiều ô thuộc câu hỏi định nghĩa ở cuối phiếu. Các ô này giữ "máy chưa thấy, chưa kiểm".
 
 ## Cụm D. Công dụng: 359 nhóm
 
@@ -213,7 +213,7 @@ Hoá chất xác định riêng: tên nhóm và tên dòng không nêu khan, dun
 
 ## Câu hỏi định nghĩa: tên chất, tên loài có phải chất liệu không
 
-Ở 164 nhóm nguyên liệu thô, tên hàng chính là tên chất hoặc tên loài: "axit nitric", "quặng đồng", "thịt lợn", "ngô". Hai mô hình trả lời khác nhau hoặc cùng nói "không" vì chưa có định nghĩa. Đề xuất: **có**, vì đó đúng là câu "hàng làm bằng gì", và hai món khác chất hay khác loài thì khác bản chất. Người soát đồng ý thì sửa định nghĩa trục `chatLieu.vatLieu` và ghi các ô này là có dùng; số thẻ đầy đủ khi đó là 433 (nếu đã ký cả sáu cụm).
+Ở 164 nhóm nguyên liệu thô, tên hàng chính là tên chất hoặc tên loài: "axit nitric", "quặng đồng", "thịt lợn", "ngô". Hai mô hình trả lời khác nhau hoặc cùng nói "không" vì chưa có định nghĩa. Đề xuất: **có**, vì đó đúng là câu "hàng làm bằng gì", và hai món khác chất hay khác loài thì khác bản chất. Người soát đồng ý thì sửa định nghĩa trục `chatLieu.vatLieu` và ghi các ô này là có dùng; số thẻ đầy đủ khi đó là 449 (nếu đã ký cả sáu cụm).
 
 - Chương 01: 0101, 0102, 0103, 0104, 0105, 0106
 - Chương 02: 0203, 0205

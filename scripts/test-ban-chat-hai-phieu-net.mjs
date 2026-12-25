@@ -111,6 +111,11 @@ ca('toàn kho: mọi ô trong net-hai-phieu.json đều được thẻ nhận, k
   for (const [n, v] of Object.entries(netHaiPhieu())) { const t = dungTheChoNhom(n); for (const id of Object.keys(v)) { so += 1; const x = t.net[id]; assert.ok(x.trongHaiPhieu && !x.soDieuKien && !x.trongLoiVanNhom.length && !x.trongTenDong.length && !x.nguoiSoatThay && !(ky[n] || {})[id], `${n}.${id}`); } }
   assert.ok(so > 600);
 });
+ca('ô chỉ một mô hình thấy được ghi riêng: có thật trong danh sách, không trùng, không nằm trong danh sách đã bỏ', () => {
+  const j = require('../data/ban-chat/net-hai-phieu.json');
+  assert.equal(new Set(j.chiMotPhieu).size, j.chiMotPhieu.length); assert.ok(j.chiMotPhieu.length > 0);
+  for (const k of j.chiMotPhieu) { const [n, id] = k.split('.'); assert.ok(j.o[n] && j.o[n][id], k); assert.ok(!(j.boSauDocLai[id] || []).includes(n), k); }
+});
 ca('ô do mô hình đọc ra không quay lại làm đáp án mẫu cho mô hình', () => {
   for (const [n, v] of Object.entries(netHaiPhieu())) { const d = taoDong(n); if (d) for (const id of Object.keys(v)) assert.ok(!d.net.some((x) => x.id === id), `${n}.${id}`); }
 });
