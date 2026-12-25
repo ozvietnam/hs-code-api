@@ -4,21 +4,23 @@
  *   (a) mọi id duy nhất                          — ĐỎ nếu trùng
  *   (b) mọi kieu thuộc tập hợp lệ, không còn CHUA_XEP — ĐỎ nếu sai
  *   (c) mọi nguyenVan (bỏ khác biệt khoảng trắng) có nguyên văn trong chu-giai-chuong.json ở đúng chương gan — CẢNH BÁO
- *   (d) mọi mã 4 chữ số trong dich là nhóm có thật (khoá của chu-giai-heading.json) — ĐỎ nếu sai
+ *   (d) mọi mã 4 chữ số trong dich là nhóm có thật (nút cấp 4 của cây biểu thuế) — ĐỎ nếu sai
  *   (e) LOAI_TRU của cap "chuong", vung "chu_giai" phải có "không bao gồm"/"không áp dụng"/"loại trừ" — CẢNH BÁO
  *   (f) dan/nguyenVan dính đoạn TỔNG QUÁT        — ĐỎ nếu còn dính
  * Chạy: node scripts/test-dieu-khoan-tang2.mjs  → in "N ca xanh, M ca đỏ"; exit 1 nếu có đỏ.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docJson = (p) => JSON.parse(fs.readFileSync(path.join(GOC, p), 'utf8'));
 
 const dieuKhoan = docJson('data/luat/dieu-khoan-tang2.json');
 const chuGiaiChuong = docJson('data/chu-giai-chuong.json');
-const chuGiaiHeading = docJson('data/chu-giai-heading.json');
 const hsSections = docJson('data/hs-sections.json');
 
 const KIEU_HOP_LE = new Set(['LOAI_TRU', 'DINH_NGHIA_PHAM_VI', 'QUY_TAC_PHAN_LOAI', 'DIEU_KIEN', 'KHAC']);
@@ -74,7 +76,7 @@ function canhBao(ten, danhSach) {
 
 // (d) mã 4 chữ số trong dich là nhóm có thật (cổng cứng)
 {
-  const nhom = new Set(Object.keys(chuGiaiHeading));
+  const nhom = new Set([...require('../lib/hs-tree.js').tree().nodes.values()].filter((n) => n.cap === 4).map((n) => n.id));
   const loi = [];
   for (const x of dieuKhoan) {
     for (const ma of x.dich || []) {

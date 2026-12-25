@@ -11,10 +11,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { boKiem } from './lib-luat.mjs';
+import { boKiem, tepSanPham } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const docDongKho = (tep) => fs.readFileSync(path.join(ROOT, 'data', 'luat-goc', tep), 'utf8').split('\n').filter(Boolean);
 
 process.env.HS_API_TOKEN = process.env.HS_API_TOKEN || 'test-m21-token';
 
@@ -221,6 +222,36 @@ for (const rel of ['lib/chu-giai-goc.js', 'lib/gir-notes.js', 'lib/notes-coverag
   const cam = ['chu-giai-heading', 'chu-giai-chuong', 'explanatory-notes', 'notes.json', 'hs-tree', 'oz-gold', 'precedents', 'synonyms', 'thong-bao', 'callLLM', 'callLlm', 'scripts/']
     .filter((k) => src.includes(k));
   kiem(`tĩnh: ${rel} sạch khỏi kho cũ/BO_TRO/TIEN_LE/hs-tree/LLM (${cam.join(', ') || 'sạch'})`, cam.length === 0, cam);
+}
+
+// ── Một kho chú giải nhóm: mọi nơi trích và kiểm trích lấy chữ từ vanBanNhom; kho cũ data/chu-giai-heading.json chỉ còn máy tìm lib/tim-cgct.js ──
+{
+  const { vanBanNhom, chuGiaiNhom } = require('../lib/chu-giai-goc.js');
+  const dong = (tep) => docDongKho(tep).map((l) => JSON.parse(l));
+  const nhom = new Map(); const pn = new Map();
+  for (const n of dong('nhom.jsonl')) nhom.set(n.id.slice(5, 9), [...(nhom.get(n.id.slice(5, 9)) || []), n.nguyenVan]);
+  for (const n of dong('phan-nhom.jsonl')) for (const h of new Set((n.apChung || [n.id.slice(3, 9)]).map((x) => x.slice(0, 4)))) pn.set(h, new Set([...(pn.get(h) || []), n.nguyenVan]));
+  /** Đọc lại chữ của một nhóm bằng phép riêng: phần đầu là đúng các đoạn của nhom.jsonl theo thứ tự, phần sau chỉ gồm đoạn của phan-nhom.jsonl, mỗi đoạn một lần. */
+  const loiChu = (h, vb) => {
+    const dau = nhom.get(h).join('\n\n');
+    if (!vb.startsWith(dau)) return 'lệch chú giải nhóm';
+    let con = vb.slice(dau.length);
+    if (con && !con.startsWith('\n\nChú giải phân nhóm\n\n')) return 'thiếu dòng Chú giải phân nhóm';
+    con = con.replace(/^\n\nChú giải phân nhóm/, '');
+    for (const d of [...(pn.get(h) || [])].sort((a, b) => b.length - a.length)) con = con.replace(`\n\n${d}`, () => '');
+    return con ? `thừa chữ: ${con.slice(0, 80)}` : null;
+  };
+  const hong = [...nhom.keys()].map((h) => [h, loiChu(h, vanBanNhom(h))]).filter(([, l]) => l);
+  kiem(`vanBanNhom: ${nhom.size} nhóm đúng từng chữ của nhom.jsonl rồi phan-nhom.jsonl, không thừa`, nhom.size >= 1228 && hong.length === 0, JSON.stringify(hong.slice(0, 3)));
+  const roi = [...pn].flatMap(([, ds]) => [...ds]).filter((d) => ![...pn].some(([h, ds]) => ds.has(d) && nhom.has(h) && vanBanNhom(h).includes(d)));
+  kiem('vanBanNhom: không đoạn chú giải phân nhóm nào bị rơi', roi.length === 0, roi[0]);
+  kiem('CA NGƯỢC: cụt đuôi, đảo hai đoạn hoặc dính chữ nhóm khác thì phép đọc lại báo lỗi', [vanBanNhom('8427').slice(0, -5), nhom.get('8427').slice().reverse().join('\n\n'), `${vanBanNhom('8427')}\n\n${nhom.get('8428')[0]}`].every((v) => loiChu('8427', v)));
+  kiem('29.37 không còn bảng chất gây nghiện, 28.13 và 72.05 không còn phần tổng quát phân chương kế', !/CAS|Codeine/.test(vanBanNhom('2937')) && !/PHÂN CHƯƠNG/i.test(vanBanNhom('2813') + vanBanNhom('7205')));
+  kiem('Chương 98 không có chú giải chi tiết: trả chuỗi rỗng', vanBanNhom('9811') === '' && chuGiaiNhom('9811') === '');
+  const docKhoCu = [...tepSanPham()].filter((t) => /chu-giai-heading\.json/.test(fs.readFileSync(path.join(ROOT, t), 'utf8').split('\n').filter((l) => !/^\s*(?:\/\/|\*|\/\*)/.test(l) && !/^ {2}'chu-giai-heading\.json': \{ nhan:/.test(l)).join('\n')));
+  kiem('chỉ máy tìm lib/tim-cgct.js còn đọc kho cũ chu-giai-heading.json', docKhoCu.join() === 'lib/tim-cgct.js', docKhoCu.join(', '));
+  const truong = [...new Set(Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-heading.json'), 'utf8'))).flatMap((v) => Object.keys(v)))].sort();
+  kiem('kho cũ chỉ còn ba trường máy tìm cần, không còn mười trường chờ bỏ', truong.join() === 'nhom,phan_biet,ten_nhom', truong.join());
 }
 
 const covGlobal = getNotesCoverage();

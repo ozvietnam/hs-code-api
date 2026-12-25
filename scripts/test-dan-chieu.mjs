@@ -3,7 +3,7 @@
 // Chạy ngoại tuyến trên CI (không cần LUAT_GOC_TXT hay 6 kho JSONL trên đĩa):
 //   node scripts/test-dan-chieu.mjs
 // Chạy kiểm vét cạn & báo cáo trên 6 kho lớp 1 + .nhom tạm:
-//   node scripts/test-dan-chieu.mjs --thu-muc /tmp/luat-goc-m32 --nhom-tam data/chu-giai-heading.json --bao-cao
+//   node scripts/test-dan-chieu.mjs --thu-muc /tmp/luat-goc-m32 --bao-cao
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -404,21 +404,19 @@ export function quetThoDocLap(doThi, { nut, khoNut }) {
 // 5. Khi truyền --thu-muc hoặc kho thật đã nằm trên đĩa (data/luat-goc/bieu.jsonl), chạy kiểm toàn kho
 const args = process.argv.slice(2);
 const idxThuMuc = args.indexOf('--thu-muc');
-const idxNhomTam = args.indexOf('--nhom-tam');
 const baoCao = args.includes('--bao-cao');
 const gocLuat = fileURLToPath(new URL('../data/luat-goc', import.meta.url));
 const thuMucKho = idxThuMuc >= 0 ? path.resolve(args[idxThuMuc + 1]) : (fs.existsSync(path.join(gocLuat, 'bieu.jsonl')) ? gocLuat : null);
 
 if (thuMucKho) {
-  const nhomTamPath = idxNhomTam >= 0 ? path.resolve(args[idxNhomTam + 1]) : fileURLToPath(new URL('../data/chu-giai-heading.json', import.meta.url));
-  const { nut, cau, khoNut, coNhomJsonl } = docKhoLuatGoc(thuMucKho, { nhomTam: nhomTamPath, coCau: true });
+  const { nut, cau, khoNut } = docKhoLuatGoc(thuMucKho, { coCau: true });
   const dt = dungDoThiDanChieu({ nut, cau: cau.length ? cau : null, khoNut });
   const tAm0 = performance.now();
   const dtAm = dungDoThiDanChieu({ nut, cau: cau.length ? cau : null, khoNut });
   const msDungKhoThatAm = performance.now() - tAm0;
   const NGUONG_AM_MS = process.env.CI ? 1500 : 800;
   const ketQuaTho = quetThoDocLap(dt, { nut, khoNut });
-  check(`kho thật (${dt.thongKe.soNut} nút, ${coNhomJsonl ? 'có nhom.jsonl' : 'kèm .nhom tạm'}): khớp hai chiều 100%`, dt.thongKe.khopHaiChieu, JSON.stringify(dt.thongKe));
+  check(`kho thật (${dt.thongKe.soNut} nút): khớp hai chiều 100%`, dt.thongKe.khopHaiChieu, JSON.stringify(dt.thongKe));
   check(`kho thật: có >= 1000 cạnh dẫn chiếu thực tế`, dt.thongKe.soCanh >= 1000, `soCanh=${dt.thongKe.soCanh}`);
   check(`kho thật: phép quét thô độc lập 4 loại (nhóm/Chương/Phần/Chú giải) sót = 0`, ketQuaTho.sot.length === 0, `sot=${ketQuaTho.sot.length}: ${JSON.stringify(ketQuaTho.sot.slice(0, 8))}`);
   check(`W24-P1a: tốc độ dungDoThiDanChieu toàn kho thật sau làm ấm dưới ${NGUONG_AM_MS} ms (${msDungKhoThatAm.toFixed(1)} ms)`, dtAm.thongKe.soCanh === dt.thongKe.soCanh && msDungKhoThatAm < NGUONG_AM_MS, `${msDungKhoThatAm.toFixed(1)} ms >= ${NGUONG_AM_MS} ms`);

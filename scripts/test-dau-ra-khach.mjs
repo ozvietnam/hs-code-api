@@ -154,7 +154,7 @@ check('bỏ phases, ms, decisionLlmGoc, embedPool', JSON.stringify(Object.keys(l
   && JSON.stringify(loc.dossier) === '{"decision":"CHOT"}', loc);
 for (const [vao, ra] of [
   ['data/tax.json#64041190', 'Biểu thuế xuất nhập khẩu, mục 64041190'],
-  ['chu-giai-heading.json#8471', 'Chú giải chi tiết nhóm HS 2022, mục 8471'],
+  ['data/luat-goc/nhom.jsonl#8471', 'Chú giải chi tiết nhóm HS 2022, mục 8471'],
   ['Khớp (data/so-tay/6404.json), xem thêm', 'Khớp (Sổ tay chú giải HS 2022), xem thêm'],
   ['lib/soat-luat-re.js#nghiBoMachKhai8542', 'Dữ liệu OZ'],
   ['Bu lông M8.8 thép, tờ khai .py? không', 'Bu lông M8.8 thép, tờ khai .py? không'],

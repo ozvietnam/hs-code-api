@@ -73,23 +73,22 @@ try {
     { id: 'bieu:9801', nguyenVan: 'Ô tô chương 98' },
   ];
   const bieuTestPath = path.join(tmpDir, 'bieu.jsonl');
-  const cgTestPath = path.join(tmpDir, 'cg.json');
   fs.writeFileSync(bieuTestPath, bieuNho.map((x) => JSON.stringify(x)).join('\n') + '\n');
-  fs.writeFileSync(cgTestPath, JSON.stringify({
-    '0203': { nhom: 'Thịt lợn đông lạnh và xương sụn', bao_gom: 'thịt heo đông lạnh' },
-    2506: { nhom: 'Đá thạch anh nguyên khai hoặc đã chế biến', bao_gom: 'thạch anh' },
-    1806: { nhom: 'Socola có nhân hoặc vị trà xanh', bao_gom: 'socola ca cao' },
-    3102: { nhom: 'Phân bón hóa học', bao_gom: 'phân urê' },
-    8413: { nhom: 'Máy bơm nước ly tâm', bao_gom: 'máy bơm' },
-    7208: { nhom: 'Thép cuộn cán nóng', bao_gom: 'thép' },
-  }));
+  const cgNho = {
+    '0203': 'thịt heo đông lạnh; Thịt lợn đông lạnh và xương sụn',
+    2506: 'Đá thạch anh nguyên khai hoặc đã chế biến',
+    1806: 'socola ca cao; Socola có nhân hoặc vị trà xanh',
+    3102: 'Phân bón hóa học, phân urê',
+    8413: 'Máy bơm nước ly tâm',
+    7208: 'Thép cuộn cán nóng',
+  };
 
   const chiMucTest = await dungHoacTaiChiMucNhungNhomSach({
     embedder: embedderGia,
     cacheDir: null,
     ghiCache: false,
     bieuPath: bieuTestPath,
-    chuGiaiPath: cgTestPath,
+    chuGiai: (h4) => cgNho[h4] || '',
   });
   check('chi muc nhung sach dung du nhom trong tap mau', chiMucTest.meta.soNhom4 === 7);
 

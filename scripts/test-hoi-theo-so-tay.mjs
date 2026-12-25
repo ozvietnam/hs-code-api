@@ -1892,7 +1892,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const S = require('../lib/so-tay.js');
   const HD = require('../lib/hop-dong-cau-hoi.js');
   const C = require('../lib/tri-thuc/cua-cau-hoi.js');
-  const cg = JSON.parse(fs.readFileSync('data/chu-giai-heading.json', 'utf8'));
+  const chu8716 = require('../lib/chu-giai-goc.js').vanBanNhom('8716');
   const st8716 = JSON.parse(fs.readFileSync('data/so-tay/8716.json', 'utf8'));
   const pb8716 = (st8716.phanBiet || []).find((x) => x.neuCo === '8474' && x.neuKhong === '8716');
   const lt8716 = (st8716.loaiTru || []).find((x) => x.sangNhom === '8474');
@@ -1900,14 +1900,14 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
 
   const tachTrich = (t) => String(t || '').split('…').map((s) => s.trim()).filter(Boolean);
   check(
-    '#3067 (căn cứ 8716): phanBiet 8474/8716 và loaiTru 8474 dùng cùng nguồn nhom8716.nhom + trích nguyên văn trong chu-giai-heading.json, đạt verifySoTay',
+    '#3067 (căn cứ 8716): phanBiet 8474/8716 và loaiTru 8474 dùng cùng nguồn nhom8716.nhom + trích nguyên văn trong data/luat-goc/nhom.jsonl, đạt verifySoTay',
     Boolean(pb8716 && lt8716)
       && pb8716.nguon === 'nhom8716.nhom'
       && lt8716.nguon === 'nhom8716.nhom'
       && pb8716.trich === lt8716.trich
       && pb8716.nguonLoai === 'AI_DA_KIEM'
       && tachTrich(pb8716.trich).length >= 2
-      && tachTrich(pb8716.trich).every((f) => cg['8716'].nhom.includes(f))
+      && tachTrich(pb8716.trich).every((f) => chu8716.includes(f))
       && S.checkItem('phanBiet', pb8716, S.sourcesFor('8716'), '8716') === null
       && S.checkItem('loaiTru', lt8716, S.sourcesFor('8716'), '8716') === null
       && v8716.loai.length === 0
