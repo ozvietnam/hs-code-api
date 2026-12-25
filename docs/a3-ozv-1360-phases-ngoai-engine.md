@@ -1,6 +1,8 @@
 # OZV-1360 — Phases ngoài engine sau earlyExit cốc
 
-Đo 17/11/2026 (nhịp Thợ HS 01). Không sửa đường chạy prod; script đo: `scripts/do-ozv-1360-phases-ngoai-engine.mjs`.
+Đo 17/11/2026 (nhịp Thợ HS 01). Không sửa đường chạy prod.
+
+> Số đo cũ, giữ để tra. Đường chốt sớm theo từ điển và script đo đã gỡ ngày 25/12/2026 (#3335): từ điển không được chốt mã trước khi hỏi AI.
 
 ## 1. Bảng phases (local, stub LLM, env giống prod: `HS_SO_TAY=full` `HS_GON_DAU_RA=on`)
 
