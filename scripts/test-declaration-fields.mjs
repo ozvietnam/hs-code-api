@@ -458,5 +458,214 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   check('#3233 quét cả biểu: không dòng "Bộ phận" nào của máy, đèn còn đòi thông số của cả cái máy', sai.length === 0, sai.slice(0, 8).join());
 }
 
+// 7. #3359: fieldPresent đọc khoá tiếng Việt / không dấu / snake_case / camelCase ở 3 tầng (attrs, thongSo, attributes)
+//    + khuôn riêng electricFan cho quạt điện 8414.51, 8414.59 và chụp hút có quạt 8414.60 (không hỏi áp suất bar/PN như máy nén).
+{
+  const { TEMPLATES, resolveSubheadingTemplateId } = require('../lib/declaration-field-templates.js');
+  const chapterCatalog = require('../data/chapter-declaration-fields.json');
+  const synZh = require('../data/attribute-synonyms-zh.json');
+  const tax = require('../data/tax.json');
+
+  // 7a. 4 ca chính từ đề bài #3359:
+  const ca1 = missingStructured('96170010', {
+    tenHang: 'Bình giữ nhiệt inox',
+    chatLieu: 'thép không gỉ 304',
+    congDung: 'đựng nước uống, giữ nóng và giữ lạnh khi đi đường',
+  }).map((f) => f.key);
+  check(
+    '#3359 Ca 1: 96170010 + congDung không có "dùng cho" ⇒ hết đòi application, chỉ còn [dimensions]',
+    JSON.stringify(ca1) === JSON.stringify(['dimensions']),
+    JSON.stringify(ca1)
+  );
+
+  const ca2 = missingStructured('96170010', {
+    tenHang: 'Bình giữ nhiệt inox',
+    chatLieu: 'thép không gỉ 304',
+    congDung: 'dùng cho đựng nước uống',
+  }).map((f) => f.key);
+  check(
+    '#3359 Ca 2: 96170010 + congDung "dùng cho đựng nước uống" ⇒ chỉ còn [dimensions]',
+    JSON.stringify(ca2) === JSON.stringify(['dimensions']),
+    JSON.stringify(ca2)
+  );
+
+  const ca3Top = missingStructured('84145110', { 'Công suất': '25W', 'Điện áp': '220V' }).map((f) => f.key);
+  const ca3ThongSo = missingStructured('84145110', { thongSo: { 'Công suất': '25W', 'Điện áp': '220V' } }).map((f) => f.key);
+  const ca3Attrs = missingStructured('84145110', { attributes: { 'Công suất (W)': '25W', 'Điện áp (V)': '220V' } }).map((f) => f.key);
+  const ca3Arr = missingStructured('84145110', {
+    attributes: [
+      { key: 'cong_suat', value: '25W' },
+      { key: 'dien-ap', valueVi: '220V' },
+      { key: 'Công dụng', valueVi: 'quạt bàn' },
+    ],
+  }).map((f) => f.key);
+  check(
+    '#3359 Ca 3: 84145110 + {"Công suất":"25W","Điện áp":"220V"} ở attrs/thongSo/attributes ⇒ không đòi power/voltage/flowRate/pressureRating (chỉ còn application)',
+    JSON.stringify(ca3Top) === JSON.stringify(['application']) &&
+      JSON.stringify(ca3ThongSo) === JSON.stringify(['application']) &&
+      JSON.stringify(ca3Attrs) === JSON.stringify(['application']) &&
+      ca3Arr.length === 0,
+    JSON.stringify({ ca3Top, ca3ThongSo, ca3Attrs, ca3Arr })
+  );
+
+  const ca4 = missingStructured('84145110', {
+    specs: 'Công suất: 25W; Điện áp: 220V',
+    congDung: 'quạt điện để bàn',
+  }).map((f) => f.key);
+  check(
+    '#3359 Ca 4: 84145110 + { specs: "Công suất: 25W; Điện áp: 220V", congDung: "quạt điện để bàn" } ⇒ missingStructured rỗng []',
+    ca4.length === 0,
+    JSON.stringify(ca4)
+  );
+
+  // 7b. Phủ rộng khoá tiếng Việt / không dấu / snake_case / camelCase qua 3 tầng cho nhiều nhóm hàng:
+  const caMayNenVn = missingStructured('84148041', {
+    thongSo: { cong_suat: '7.5 kW', 'Điện áp': '380V', 'Lưu lượng khí': '1.2 m3/min', 'Áp suất làm việc': '8 bar' },
+  }).map((f) => f.key);
+  check(
+    '#3359 máy nén 84148041 đủ 4 thông số khoá tiếng Việt/snake_case trong thongSo ⇒ 0 trường thiếu',
+    caMayNenVn.length === 0,
+    JSON.stringify(caMayNenVn)
+  );
+
+  const caDongCoVn = missingStructured('85015110', {
+    attributes: { congSuat: '1.5kW', dien_ap: '380V', 'Tốc độ quay': '1450 rpm', 'Số pha': '3 pha' },
+  }).map((f) => f.key);
+  check(
+    '#3359 động cơ 85015110 đủ thông số khoá tiếng Việt/camelCase trong attributes ⇒ 0 trường thiếu',
+    caDongCoVn.length === 0,
+    JSON.stringify(caDongCoVn)
+  );
+
+  const caTuLanhVn = missingStructured('84151020', {
+    thongSo: { 'Công suất lạnh': '12000 BTU', dienAp: '220V', 'Môi chất lạnh': 'R32' },
+  }).map((f) => f.key);
+  check(
+    '#3359 điều hoà 84151020 đủ thông số khoá tiếng Việt trong thongSo ⇒ 0 trường thiếu',
+    caTuLanhVn.length === 0,
+    JSON.stringify(caTuLanhVn)
+  );
+
+  const caAptomatVn = missingStructured('85362011', {
+    thongSo: { dien_ap: '400V', 'Dòng định mức': '63A', 'Số cực': '3P' },
+  }).map((f) => f.key);
+  check(
+    '#3359 thiết bị đóng cắt 85362011 đủ thông số khoá tiếng Việt ⇒ 0 trường thiếu',
+    caAptomatVn.length === 0,
+    JSON.stringify(caAptomatVn)
+  );
+
+  const caBinhThuyTinhVn = missingStructured('70109010', {
+    'Loại kính': 'thủy tinh borosilicate',
+    thongSo: { 'Dung tích': '500ml' },
+    attributes: { 'Mục đích sử dụng': 'đựng nước ép' },
+  }).map((f) => f.key);
+  check(
+    '#3359 chai thủy tinh 70109010 trộn 3 tầng attrs/thongSo/attributes ⇒ 0 trường thiếu',
+    caBinhThuyTinhVn.length === 0,
+    JSON.stringify(caBinhThuyTinhVn)
+  );
+
+  // 7c. Ca ngược: giá trị rỗng / "-" / "n/a" / "không rõ" / "chưa rõ" / null / object vẫn tính là thiếu!
+  const caRong9617 = missingStructured('96170010', {
+    chatLieu: 'không rõ',
+    congDung: 'chưa rõ',
+    thongSo: { 'Kích thước': '-' },
+    attributes: { 'Công dụng': 'n/a', 'Chất liệu': '' },
+  }).map((f) => f.key);
+  check(
+    '#3359 CA NGƯỢC 96170010: giá trị rỗng / "-" / "n/a" / "không rõ" / "chưa rõ" ⇒ vẫn đòi đủ [material, application, dimensions]',
+    ['material', 'application', 'dimensions'].every((k) => caRong9617.includes(k)),
+    JSON.stringify(caRong9617)
+  );
+
+  const caRong8414 = missingStructured('84145110', {
+    power: 'không rõ',
+    congSuat: 'chưa rõ',
+    'Điện áp': '-',
+    congDung: 'N/A',
+    thongSo: { 'Công suất': '?', 'Điện áp': 'none', 'Công dụng': null },
+    attributes: { power: '', voltage: 'chưa biết', application: {} },
+  }).map((f) => f.key);
+  check(
+    '#3359 CA NGƯỢC 84145110: mọi giá trị rỗng/không rõ ở cả 3 tầng ⇒ vẫn đòi đủ [application, power, voltage]',
+    JSON.stringify(caRong8414) === JSON.stringify(['application', 'power', 'voltage']),
+    JSON.stringify(caRong8414)
+  );
+
+  // 7d. Khuôn electricFan hợp lệ và phủ đúng toàn bộ 12 mã quạt 8414.51/8414.59 + 4 mã chụp hút 8414.60:
+  const fanTpl = TEMPLATES.electricFan;
+  const fanAllKeys = [...(fanTpl?.required || []), ...(fanTpl?.recommended || [])];
+  check(
+    '#3359 khuôn electricFan: tồn tại, required=[application,power,voltage], recommended=[flowRate,dimensions,modelNumber], không có pressureRating, đủ catalog+ZH',
+    Boolean(fanTpl) &&
+      JSON.stringify(fanTpl.required) === JSON.stringify(['application', 'power', 'voltage']) &&
+      JSON.stringify(fanTpl.recommended) === JSON.stringify(['flowRate', 'dimensions', 'modelNumber']) &&
+      !fanAllKeys.includes('pressureRating') &&
+      fanAllKeys.every((k) => chapterCatalog.fields?.[k] && synZh.keys?.[k]),
+    JSON.stringify(fanTpl)
+  );
+
+  const codes841451 = Object.keys(tax).filter((hs) => hs.startsWith('841451'));
+  const codes841459 = Object.keys(tax).filter((hs) => hs.startsWith('841459'));
+  const codes841460 = Object.keys(tax).filter((hs) => hs.startsWith('841460'));
+  check(
+    '#3359 biểu thuế nhóm 8414: 8414.51 + 8414.59 có đủ 12 mã quạt và 8414.60 có 4 mã chụp hút',
+    codes841451.length + codes841459.length === 12 && codes841460.length === 4,
+    JSON.stringify({ c51: codes841451.length, c59: codes841459.length, c60: codes841460.length })
+  );
+
+  for (const hs of [...codes841451, ...codes841459, ...codes841460, '841451', '841459', '841460']) {
+    const spec = getDeclarationFieldSpec(hs.length === 6 ? `${hs}00` : hs);
+    const req = (spec?.required || []).map((f) => f.key);
+    const rec = (spec?.recommended || []).map((f) => f.key);
+    const overlap = req.filter((k) => rec.includes(k));
+    check(
+      `#3359 quạt/chụp hút ${hs}: template='electricFan', không đòi pressureRating, không trùng required/recommended`,
+      resolveSubheadingTemplateId(hs.slice(0, 6)) === 'electricFan' &&
+        spec?.template === 'electricFan' &&
+        ['application', 'power', 'voltage'].every((k) => req.includes(k)) &&
+        !req.includes('pressureRating') &&
+        !rec.includes('pressureRating') &&
+        overlap.length === 0,
+      JSON.stringify({ template: spec?.template, source: spec?.source, req, rec, overlap })
+    );
+  }
+
+  // 7e. CA NGƯỢC nhóm 8414: máy bơm chân không/khí & máy nén (841410/20/30/40/80) và heading 4 số 8414 VẪN giữ compressor (đòi pressureRating); 841490 giữ machinePart!
+  for (const hs of ['84141000', '84142010', '84143040', '84143090', '84144000', '84148041', '84148049', '84148050']) {
+    const spec = getDeclarationFieldSpec(hs);
+    const req = (spec?.required || []).map((f) => f.key);
+    const ms = missingStructured(hs, { specs: 'Công suất: 7.5kW; Điện áp: 380V', congDung: 'nén khí công nghiệp' }).map((f) => f.key);
+    check(
+      `#3359 CA NGƯỢC máy nén/bơm ${hs}: giữ khuôn compressor và VẪN đòi pressureRating`,
+      spec?.template === 'compressor' &&
+        req.includes('pressureRating') &&
+        ms.includes('pressureRating'),
+      JSON.stringify({ template: spec?.template, req, ms })
+    );
+  }
+
+  const df8414 = declarationFields('8414');
+  const req8414 = (df8414?.fields || []).filter((f) => f.required).map((f) => f.key);
+  check(
+    '#3359 CA NGƯỢC heading 4 số 8414: giữ khuôn compressor (power, voltage, flowRate, pressureRating)',
+    df8414?.template === 'compressor' &&
+      ['power', 'voltage', 'flowRate', 'pressureRating'].every((k) => req8414.includes(k)),
+    JSON.stringify({ template: df8414?.template, req8414 })
+  );
+
+  for (const hs of ['84149021', '84149029', '84149090']) {
+    const spec = getDeclarationFieldSpec(hs);
+    const req = (spec?.required || []).map((f) => f.key);
+    check(
+      `#3359 CA NGƯỢC bộ phận ${hs}: vẫn giữ khuôn machinePart`,
+      spec?.template === 'machinePart' &&
+        req.join() === 'application,material,dimensions,modelNumber',
+      JSON.stringify({ template: spec?.template, req })
+    );
+  }
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
