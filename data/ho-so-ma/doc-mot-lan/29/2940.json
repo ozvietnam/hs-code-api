@@ -294,6 +294,28 @@
             "trich": "Đường, tinh khiết về mặt hóa học, trừ sucroza, lactoza, mantoza, glucoza và fructoza; ete đường, axetal đường và este đường, và muối của chúng, trừ các sản phẩm thuộc nhóm 29.37, 29.38 hoặc 29.39"
           }
         ]
+      },
+      {
+        "nhom": "2937",
+        "tenNhom": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+        "phanRanh": "Lời nhóm 29.40 trừ thẳng sản phẩm của 29.37: ete đường, axetal đường, este đường là thành phần của một hormon hoặc chất thuộc 29.37 thì theo 29.37.",
+        "canCu": [
+          {
+            "idCau": "bieu:2940#1",
+            "trich": "Đường, tinh khiết về mặt hóa học, trừ sucroza, lactoza, mantoza, glucoza và fructoza; ete đường, axetal đường và este đường, và muối của chúng, trừ các sản phẩm thuộc nhóm 29.37, 29.38 hoặc 29.39",
+            "vanTay": "6f48c40589e66be46484cef65f817e46653eb9da599f7d95322f5cbd75a56a28"
+          },
+          {
+            "idCau": "nhom:2940:ct:16#4",
+            "trich": "Ete, axetal và este đường là thành phần của sản phẩm thuộc các nhóm 29.37, 29.38, 29.39 hoặc bất kỳ nhóm nào đứng sau nhóm 29.40 thì cũng bị loại trừ (xem Chú giải Chi tiết Khái quát chung của Chương này, phần (E).",
+            "vanTay": "b604cac4cbfa253a02e115beb06116198ed46b5b4f8563d25133c5b9fa5d1e5f"
+          },
+          {
+            "idCau": "bieu:2937#1",
+            "trich": "Các hormon, prostaglandins, thromboxanes và leukotrienes, tự nhiên hoặc tái tạo bằng phương pháp tổng hợp; các dẫn xuất và các chất có cấu trúc tương tự của chúng, kể cả chuỗi polypeptit cải biến, được sử dụng chủ yếu như hormon",
+            "vanTay": "e0d7a623951c43ed6ae37707ebf491141d9fc48ac25adec204b712136888beea"
+          }
+        ]
       }
     ],
     "khongCanhTranh": [
@@ -431,7 +453,7 @@
       }
     ],
     "vanTayGoiLanDocDau": "04c5e0b9867fcb392b6d1008251ea2d4cc0fef892aa82deac57e5de04f7e5a56",
-    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json và sửa mục loại trừ lấy nhầm nhóm trong data/so-tay (2939, 2937, 2813, 2842, 7205); kết luận đọc một lần giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
+    "ghiChuVanTayGoi": "Đồng bộ vanTayGoi sau khi cắt lại chú giải 29.37 đến 29.39 trong data/chu-giai-heading.json (gồm cả đưa bảng chất gây nghiện ra khỏi ô 29.37) và sửa mục loại trừ trong data/so-tay (2939, 2937, 2813, 2842, 7205, 7011); đọc bổ sung trên gói mới, từ nguyên văn hai nhóm: canhTranh 29.37; phần còn lại giữ nguyên từ lần đọc đầu, chưa đọc lại trên gói mới."
   },
   "dieuKien": [
     {
