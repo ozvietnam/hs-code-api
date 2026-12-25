@@ -12,11 +12,13 @@ process.env.HS_API_TOKEN = 'test-token';
 // ── mock LLM: /api/describe gọi qua lib/llm-tier (Gemini miễn phí → dự phòng → khóa trả phí) ──
 const llmTier = require('../lib/llm-tier');
 let mode = 'ok';
+let customReply = null;
 let lastPrompt = null;
 let lastSystem = null;
 llmTier.callLLMJson = async (system, user) => {
   lastSystem = system;
   lastPrompt = user;
+  if (mode === 'custom' && customReply) return customReply;
   if (mode === 'retryable') throw Object.assign(new Error('rate limit exceeded'), { status: 429 });
   if (mode === 'fatal') throw new Error('unexpected token in JSON at position 0');
   if (mode === 'none') throw Object.assign(new Error('Không có provider LLM nào được cấu hình'), { code: 'LLM_NOT_CONFIGURED' });
@@ -113,6 +115,177 @@ const tenHangOk = (t) => {
 };
 check('prompt: ví dụ tên ngắn trong prompt tự qua validator tenHang (≥10 ký tự, không mơ hồ)',
   !!SHORT_NAME_EXAMPLE && tenHangOk(SHORT_NAME_EXAMPLE.tenHang) && !tenHangOk(SHORT_NAME_EXAMPLE.input));
+
+// 8. Issue #3358 Mục 2: ưu tiên trường bắt buộc khi chạm trần 200 ký tự & khử lặp màu sắc (phích nước 96170010)
+const { composeWithMeta, ECUS_MAX_LENGTH } = require('../lib/describe-compose');
+const khachChuaVao = (r) => (r._j?.compliance?.warnings || []).filter((w) => w.code === 'KHACH_KHAI_CHUA_VAO_CAU');
+
+// 8a. Tái hiện chính xác phích nước 96170010 (AI mode): kích thước bắt buộc lọt vào câu <= 200, không lặp "Màu sắc: xanh"
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Phích nước giữ nhiệt du lịch',
+      thanhPhanCauTao: 'thép không gỉ 304',
+      thongSoKyThuat: ['dung tích 750 ml', 'màu xanh'],
+      congDung: 'Dùng để giữ nhiệt nước khi du lịch',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const body3358 = {
+  hsCode: '96170010',
+  productName: 'Phích nước giữ nhiệt du lịch',
+  material: 'thép không gỉ 304',
+  purpose: 'Dùng để giữ nhiệt nước khi du lịch',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '8 x 8 x 26 cm',
+  manufacturer: 'Cong ty TNHH Binh Giu Nhiet Mau',
+  attributes: { volumeMl: '750 ml', color: 'xanh' },
+};
+const r3358 = await call(body3358);
+const desc3358 = r3358._j?.customsDescription || '';
+const warn3358 = khachChuaVao(r3358).map((w) => w.message).join(' ');
+check('#3358 phích nước 96170010 (AI): câu <= 200 ký tự và chứa kích thước 8 x 8 x 26 cm',
+  r3358._s === 200 && desc3358.length <= ECUS_MAX_LENGTH && desc3358.includes('Kích thước: 8 x 8 x 26 cm') && desc3358.endsWith('xuất xứ Trung Quốc; Mới 100%'));
+check('#3358 phích nước 96170010 (AI): không lặp "Màu sắc: xanh" khi câu đã có "màu xanh"',
+  desc3358.includes('màu xanh') && !desc3358.includes('Màu sắc: xanh') && !(r3358._j?.descriptionMeta?.fullText || '').includes('Màu sắc: xanh'));
+check('#3358 phích nước 96170010 (AI): hết MISSING_DIMENSIONS và không còn KHACH_KHAI_CHUA_VAO_CAU cho Kích thước',
+  !hasWarn(r3358, 'MISSING_DIMENSIONS') && !(r3358._j?.compliance?.missingRequired || []).includes('chapterSpecific.dimensions') && !warn3358.includes('Kích thước'));
+check('#3358 phích nước 96170010 (AI): rút gọn phần công dụng gọn nghĩa ("công dụng: giữ nhiệt nước khi du lịch")',
+  desc3358.includes('công dụng: giữ nhiệt nước khi du lịch'));
+
+// 8b. Tái hiện phích nước 96170010 ở chế độ dự phòng (degraded): soSanhSpec cũng khử lặp "màu xanh" / "Màu sắc: xanh" và giữ Kích thước
+mode = 'retryable';
+const r3358Deg = await call({ ...body3358, technicalSpec: 'dung tích 750 ml; màu xanh' });
+const desc3358Deg = r3358Deg._j?.customsDescription || '';
+check('#3358 phích nước 96170010 (degraded): <= 200 ký tự, có Kích thước, không lặp Màu sắc: xanh',
+  r3358Deg._s === 200 && desc3358Deg.length <= ECUS_MAX_LENGTH && desc3358Deg.includes('Kích thước: 8 x 8 x 26 cm')
+    && desc3358Deg.includes('màu xanh') && !desc3358Deg.includes('Màu sắc: xanh') && !hasWarn(r3358Deg, 'MISSING_DIMENSIONS'));
+
+// 8c. Công dụng dài không có tiền tố "Dùng để " → cắt ranh giới cụm/từ để nhường chỗ cho trường bắt buộc
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Phích nước giữ nhiệt du lịch',
+      thanhPhanCauTao: 'thép không gỉ 304',
+      thongSoKyThuat: ['dung tích 750 ml', 'màu xanh'],
+      congDung: 'Giữ nhiệt nước uống nóng lạnh khi đi dã ngoại',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const r3358Trim = await call({ ...body3358, purpose: 'Giữ nhiệt nước uống nóng lạnh khi đi dã ngoại', manufacturer: undefined });
+const desc3358Trim = r3358Trim._j?.customsDescription || '';
+check('#3358 công dụng dài không có "Dùng để": cắt gọn ranh giới từ để Kích thước vào câu <= 200, hết cảnh báo thiếu',
+  desc3358Trim.length <= ECUS_MAX_LENGTH && desc3358Trim.includes('Kích thước: 8 x 8 x 26 cm')
+    && desc3358Trim.includes('công dụng: Giữ nhiệt nước uống nóng lạnh') && khachChuaVao(r3358Trim).length === 0);
+
+// 8d. Ca ngược 1: khi câu đã đủ chỗ không bị tràn, giữ nguyên công dụng đầy đủ
+mode = 'custom';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: 'Phích giữ nhiệt',
+      thanhPhanCauTao: 'inox 304',
+      thongSoKyThuat: ['màu xanh'],
+      congDung: 'Dùng để giữ nhiệt nước khi du lịch',
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const r3358DuCho = await call({
+  hsCode: '96170010',
+  productName: 'Phích giữ nhiệt',
+  material: 'inox 304',
+  purpose: 'Dùng để giữ nhiệt nước khi du lịch',
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: '8 x 8 x 26 cm',
+  attributes: { color: 'xanh' },
+});
+const desc3358DuCho = r3358DuCho._j?.customsDescription || '';
+check('#3358 CA NGƯỢC 1: câu đủ chỗ không tràn → giữ nguyên công dụng đầy đủ và không cắt gì',
+  desc3358DuCho.length <= ECUS_MAX_LENGTH && desc3358DuCho.includes('công dụng: Dùng để giữ nhiệt nước khi du lịch')
+    && desc3358DuCho.includes('Kích thước: 8 x 8 x 26 cm') && !desc3358DuCho.includes('Màu sắc: xanh')
+    && (r3358DuCho._j?.descriptionMeta?.dropped || []).length === 0);
+
+// 8e. Ca ngược 2: câu chưa có "màu xanh" (không nêu màu / khác màu / chỉ có "trà xanh" hay "mẫu xanh" / màu chi tiết hơn) → vẫn nối "Màu sắc: ..."
+const checkMau = async (ten, decl, colorVal, mong) => {
+  mode = 'custom';
+  customReply = { json: { declaration: { xuatXu: 'CN', donViTinh: 'chiếc', tinhTrang: 'Mới 100%', ...decl } }, model: 'gemini-2.5-flash', provider: 'gemini-free' };
+  const r = await call({ hsCode: '96170010', productName: decl.tenHang, origin: 'CN', condition: 'Mới 100%', attributes: { color: colorVal } });
+  const text = r._j?.customsDescription || '';
+  check(ten, text.includes(mong));
+};
+await checkMau('#3358 CA NGƯỢC 2a: câu chưa có chữ "màu xanh" → nối "Màu sắc: xanh" bình thường',
+  { tenHang: 'Phích nước giữ nhiệt du lịch', thanhPhanCauTao: 'inox 304', thongSoKyThuat: ['dung tích 750 ml'] }, 'xanh', 'Màu sắc: xanh');
+await checkMau('#3358 CA NGƯỢC 2b: câu ghi "màu xanh" nhưng khách khai "đỏ" → không coi là trùng, nối "Màu sắc: đỏ"',
+  { tenHang: 'Phích nước giữ nhiệt du lịch', thanhPhanCauTao: 'inox 304', thongSoKyThuat: ['màu xanh'] }, 'đỏ', 'Màu sắc: đỏ');
+await checkMau('#3358 CA NGƯỢC 2c: câu có "trà xanh" (không có chữ "màu") → không ăn nhầm chuỗi con, vẫn nối "Màu sắc: xanh"',
+  { tenHang: 'Bình pha trà xanh giữ nhiệt', thanhPhanCauTao: 'inox 304', thongSoKyThuat: [] }, 'xanh', 'Màu sắc: xanh');
+await checkMau('#3358 CA NGƯỢC 2d: câu có "màu xanh" nhưng khách khai cụ thể "xanh dương" → vẫn nối "Màu sắc: xanh dương"',
+  { tenHang: 'Phích nước giữ nhiệt', thanhPhanCauTao: 'inox 304', thongSoKyThuat: ['màu xanh'] }, 'xanh dương', 'Màu sắc: xanh dương');
+await checkMau('#3358 CA NGƯỢC 2e: câu có "mẫu xanh" (không phải "màu xanh") → vẫn nối "Màu sắc: xanh"',
+  { tenHang: 'Phích nước mẫu xanh', thanhPhanCauTao: 'inox 304', thongSoKyThuat: [] }, 'xanh', 'Màu sắc: xanh');
+const cMauKhac = composeWithMeta({ tenHang: 'Phích giữ nhiệt', thongSoKyThuat: ['màu xanh', 'Màu sắc: đỏ'], xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' });
+const cMauTrung = composeWithMeta({ tenHang: 'Phích giữ nhiệt', thongSoKyThuat: ['màu xanh', 'Màu sắc: xanh'], xuatXu: { code: 'CN', nameVi: 'Trung Quốc' }, tinhTrang: 'Mới 100%' });
+check('#3358 CA NGƯỢC 2f (composeWithMeta): khử lặp "màu xanh" + "Màu sắc: xanh" nhưng giữ đủ khi khác màu ("màu xanh" + "Màu sắc: đỏ")',
+  cMauTrung.text.includes('màu xanh') && !cMauTrung.text.includes('Màu sắc: xanh')
+    && cMauKhac.text.includes('màu xanh') && cMauKhac.text.includes('Màu sắc: đỏ'));
+
+// 8f. Ca ngược 3: trường bắt buộc quá dài vượt hẳn trần 200 kể cả sau khi rút gọn hết → trung thực báo KHACH_KHAI_CHUA_VAO_CAU, không cắt nát câu
+mode = 'custom';
+const tenDai = 'Phích nước giữ nhiệt chân không hai lớp vỏ sơn tĩnh điện';
+const congDungDayDu = 'Dùng để giữ nhiệt nước khi du lịch';
+customReply = {
+  json: {
+    declaration: {
+      tenHang: tenDai,
+      thanhPhanCauTao: 'thép không gỉ 304',
+      thongSoKyThuat: ['dung tích 750 ml'],
+      congDung: congDungDayDu,
+      xuatXu: 'CN',
+      donViTinh: 'chiếc',
+      tinhTrang: 'Mới 100%',
+    },
+  },
+  model: 'gemini-2.5-flash',
+  provider: 'gemini-free',
+};
+const ktQuaDai = 'dài 120 cm, rộng 80 cm, cao 60 cm, đường kính miệng 15 cm, đường kính đáy 12 cm, độ dày thành 5 mm';
+const r3358QuaDai = await call({
+  hsCode: '96170010',
+  productName: tenDai,
+  material: 'thép không gỉ 304',
+  purpose: congDungDayDu,
+  origin: 'CN',
+  condition: 'Mới 100%',
+  dimensions: ktQuaDai,
+});
+const desc3358QuaDai = r3358QuaDai._j?.customsDescription || '';
+const warnQuaDai = khachChuaVao(r3358QuaDai).map((w) => w.message).join(' ');
+check('#3358 CA NGƯỢC 3: trường bắt buộc quá dài vượt trần 200 sau khi rút gọn hết → trung thực báo KHACH_KHAI_CHUA_VAO_CAU và không cắt nát câu',
+  desc3358QuaDai.length <= ECUS_MAX_LENGTH
+    && desc3358QuaDai.startsWith(tenDai)
+    && desc3358QuaDai.includes(`công dụng: ${congDungDayDu}`)
+    && desc3358QuaDai.endsWith('xuất xứ Trung Quốc; Mới 100%')
+    && warnQuaDai.includes(`Kích thước: ${ktQuaDai}`)
+    && hasWarn(r3358QuaDai, 'MISSING_DIMENSIONS'));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
