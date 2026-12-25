@@ -36,6 +36,10 @@ updatedFrom:
   - "#2157"
   - "#2170"
   - "#2182"
+  - "#3363"
+  - "#3364"
+  - "#3366"
+  - "#3367"
 ---
 
 # Chú Ong Sửa `tra-tho` & Tiến Hoá Skill (`ong-sua-tra-tho`)
@@ -58,6 +62,10 @@ updatedFrom:
 - **Không force-push PR đang mở:** Giữ lịch sử commit nối tiếp để QT đối chiếu được sửa đổi sau `tra-tho`.
 - **Không tự `gh pr merge` hoặc push thẳng `main`:** Luôn qua kiểm toán chỉ-đọc `oz-pr-auditor`.
 - **Không lọt token `HS_*` chưa khai báo hay dữ liệu riêng tư (`data/oz-export/*`, `oz-gold*`, `.env`):** Xác nhận bằng `scripts/quan-ly-skill.mjs --kiem`.
+- **[#3363]** Kiem gia tri cau truc dang mang/doi tuong ({L,W,H}, {value,unit}, ['...']) co it nhat 1 gia tri con hop le thi tinh la da khai; {} va [] van la thieu; khong gan bi danh chung khoiLuong/weight vao operatingWeight.
+- **[#3364]** Sua theo co che danh tu chinh dau cau (head) vs dich dung/do kem (sau dung cho, cua, dung, kem, tang) thay vi chong cum chu cung; bat buoc kiem hoi quy tren toan bo 36 bang quyet dinh (nhat la bang verified: true nhu 8536) va ReDoS O(N).
+- **[#3366]** Khong cat giua cum cau khai hai quan (chi bo tien to thua Dung de hoac cat tai dau phay, tuyet doi khong cat ve phu dinh/loai tru); moi phan chu khach bi rut bot phai ghi vao canh bao KHACH_KHAI_CHUA_VAO_CAU.
+- **[#3367]** Hang pha co thanh phan duoi 100 phan tram ma con thanh phan chua nhan ra (tru xo tu nhien bong, len, to tam, lanh) phai coi la mo ho va giu hoi truoc khi them ky hieu (PES, PAN, CV); trich luat phai nguyen van khong bo sot cau.
 
 ## Lệnh cổng kiểm & Bằng chứng
 ```bash
