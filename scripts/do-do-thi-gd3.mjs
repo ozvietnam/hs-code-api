@@ -673,7 +673,7 @@ async function chayBoQuaClassifyLoop({ caList, cheDo, optsRun, isOzPrivate, wrap
     // cheDo === 'nen': giữ nguyên hoàn toàn HS_TIM_TRUOC và mọi cờ HS_* trong process.env
 
     const timTruocVal = String(process.env.HS_TIM_TRUOC || '').trim();
-    timTruocDangBat = /^(on|1|true|goi)$/i.test(timTruocVal);
+    timTruocDangBat = timTruocMod.bat();
     goiPbDangBat = /^goi$/i.test(timTruocVal);
 
     for (let i = 0; i < caList.length; i += 1) {
