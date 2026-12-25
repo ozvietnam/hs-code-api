@@ -166,6 +166,23 @@ check('thân dài PerMinute: vẫn nghỉ đúng 65 giây', untilPhut - Date.now
   check('gemini.js: message vẫn ngắn (≤ 325 ký tự) cho log sạch', (errThat?.message || '').length <= 325, String(errThat?.message?.length));
 }
 
+// 4e-bis. Gemini chia câu trả lời làm nhiều mẩu: ghép đủ mẩu chữ, bỏ mẩu suy nghĩ (#3236). Chỉ lấy mẩu đầu thì parser vớt mảnh con làm đáp án.
+{
+  const { geminiGenerateJson } = require('../lib/gemini.js');
+  const fetchCu = globalThis.fetch;
+  const tra = async (parts) => {
+    globalThis.fetch = async () => new Response(JSON.stringify({ candidates: [{ content: { parts } }] }), { status: 200 });
+    try { return (await geminiGenerateJson({ systemPrompt: 's', userPrompt: 'u', apiKey: 'k', defaultModel: 'm' })).json; } catch (e) { return e.code; } finally { globalThis.fetch = fetchCu; }
+  };
+  const chu = JSON.stringify({ basis: [{ claim: 'x' }], decision: 'CHOT', hs: '84799090' }); const cat = chu.indexOf('"decision"');
+  const du = await tra([{ text: 'nháp {"hs":"1"}', thought: true }, { text: chu.slice(0, cat) }, { thoughtSignature: 'z' }, { text: chu.slice(cat) }]);
+  check('gemini.js: câu trả lời chia nhiều mẩu → ghép đủ, bỏ mẩu suy nghĩ', JSON.stringify(du) === chu, JSON.stringify(du));
+  check('gemini.js: câu trả lời bọc trong ngoặc vuông → bóc ra', JSON.stringify(await tra([{ text: `[${chu}]` }])) === chu);
+  for (const [ten, thua] of [['một dấu ngoặc', '}'], ['chữ có dấu ngoặc', '\n(theo {GIR 1})'], ['một khối nữa', chu], ['một khối phẳng nữa', '{"hs":"73269099","confidence":10}']]) check(`gemini.js: câu trả lời trọn kèm ${ten} phía sau → giữ câu trả lời`, JSON.stringify(await tra([{ text: chu + thua }])) === chu && JSON.stringify(await tra([{ text: chu }, { text: thua }])) === chu);
+  check('CA NGƯỢC parser chung: các dòng kết quả phẳng vẫn gom vào results, có {results} thì lấy {results}', JSON.stringify([await tra([{ text: '{"hs":"1","confidence":9},{"hs":"2","confidence":8}' }]), await tra([{ text: '{"nháp":[1]}{"results":[{"hs":"1"}]}' }])]) === '[{"results":[{"hs":"1","confidence":9},{"hs":"2","confidence":8}],"missing":[]},{"results":[{"hs":"1"}]}]');
+  check('CA NGƯỢC gemini.js: một mẩu → như cũ; chỉ có mẩu suy nghĩ hoặc không mẩu nào → GEMINI_EMPTY', JSON.stringify(await tra([{ text: chu }])) === chu && await tra([{ text: 'nháp', thought: true }]) === 'GEMINI_EMPTY' && await tra([]) === 'GEMINI_EMPTY');
+}
+
 // 4f. Tái hiện đúng ranh giới 23:59:30 PST (07:59:30Z, trước nửa đêm 30 giây — từng làm đỏ test-shard ở CI):
 //     PerDay vẫn chốt đúng nửa đêm Thái Bình Dương (08:00:00Z), PerMinute chốt +65 giây.
 {

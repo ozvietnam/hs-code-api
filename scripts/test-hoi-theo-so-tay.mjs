@@ -350,6 +350,13 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const a = await chay([r1(['8479', '7326']), hoi, hoi]);
   check('không mã + AI có hỏi: NEED_FACTS đúng khuôn ASK_USER, gửi câu AI hỏi; bỏ câu về biểu thuế và điều khách đã nói', khuonHoi(a) && JSON.stringify(cau(a)) === JSON.stringify(['Cánh khuấy có gắn liền trục hay động cơ không?']) && a.nextAction.questions[0].whereToFind === 'ảnh sản phẩm' && a.missing[0] === cau(a)[0], { s: a.status, q: cau(a), m: a.missing });
   check('không mã + AI có hỏi: không thêm lượt gọi AI (vòng 1, vòng 2, một vòng sửa)', a.soGoi === 3, a.soGoi);
+  // 9 trong 71 lượt ERP ra rỗng (05/12 tới 25/12, #3236): AI có nêu câu hỏi, không nêu mã, chỉ quên ghi `decision`.
+  const quen = (x) => { const { decision: _, ...con } = r2(x); return con; };
+  const q1 = await chay([r1(['8479', '7326']), ...Array(4).fill(quen({ questions: hoi.questions }))]);
+  check('AI nêu câu hỏi, không nêu mã, quên ghi decision: vẫn là hỏi khách', khuonHoi(q1) && cau(q1).length === 1, { s: q1.status, q: cau(q1), d: q1.dossier?.decision });
+  const q2 = await chay([r1(['8479', '7326'], ['Công suất']), ...Array(4).fill(quen())]);
+  const q3 = await chay([r1(['8479', '7326']), ...Array(4).fill(quen({ hs: '84799090', questions: hoi.questions }))]);
+  check('CA NGƯỢC: gói rỗng thì không thành câu hỏi; gói có mã mà thiếu decision thì không tự coi là hỏi khách', khongMa(q2) && q3.dossier?.decision !== 'HOI', [q2.status, q2.nextAction, q3.status, q3.dossier?.decision]);
   const maLa = { ...hoi, decision: 'CHOT', hs: '99999999', confidence: 90 };
   const b = await chay([r1(['8479', '7326']), maLa, maLa]);
   check('mã AI đưa không có trong biểu, bị cổng loại hết: vẫn hỏi câu AI đã hỏi', khuonHoi(b) && cau(b).length === 1, { s: b.status, q: cau(b) });
