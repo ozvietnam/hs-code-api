@@ -1975,5 +1975,16 @@ check('trangThaiDong8.veMoHinh: 73181510 chấm trọn nhãn "Đường kính ng
   }
 }
 
+// #3370: hai chất mà chú giải 29.37 đưa sang 29.06 / 29.15. Tên hoá học phải nằm ngoài ngoặc đơn trong sổ tay, vì phần trong ngoặc không được dùng để khớp.
+// Giới hạn đã biết: máy tách tên bỏ các mảnh mở đầu bằng chữ số, nên đồng phân 3b (thuộc 29.37) cũng bị hỏi lại. Câu hỏi nêu nguyên văn "3a" để AI trả lời được.
+{
+  const nghi = (ten) => soTayGates({ hs: '29372900', productText: ten, productName: ten }).challenges.filter((c) => /29\.06/.test(JSON.stringify(c)));
+  const ba = ['Androst-5-ene-3a,17a-diol', 'androst-5-ene-3a,17b-diol', 'Androst-5-ene-3a,17a-diol diaxetat', 'Androst-5-ene-3a,17b-diol diaxetat'];
+  const sot = ba.filter((t) => !nghi(t).some((c) => JSON.stringify(c).includes('3a,17a-diol')));
+  check('#3370 29.37: androst-5-ene-3a,17a-diol, 3a,17b-diol và các diaxetat bị nghi sang 29.06, câu hỏi nêu đúng tên có "3a"', sot.length === 0, sot);
+  const oan = ['Estradiol', 'Testosterone propionate', 'Androstenediol', 'Hydrocortisone'].filter((t) => nghi(t).length);
+  check('#3370 CA NGƯỢC: hormon khác của 29.37 không bị nghi sang 29.06', oan.length === 0, oan);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

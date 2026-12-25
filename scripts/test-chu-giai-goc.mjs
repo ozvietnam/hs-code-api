@@ -248,10 +248,48 @@ for (const rel of ['lib/chu-giai-goc.js', 'lib/gir-notes.js', 'lib/notes-coverag
   kiem('CA NGƯỢC: cụt đuôi, đảo hai đoạn hoặc dính chữ nhóm khác thì phép đọc lại báo lỗi', [vanBanNhom('8427').slice(0, -5), nhom.get('8427').slice().reverse().join('\n\n'), `${vanBanNhom('8427')}\n\n${nhom.get('8428')[0]}`].every((v) => loiChu('8427', v)));
   kiem('29.37 không còn bảng chất gây nghiện, 28.13 và 72.05 không còn phần tổng quát phân chương kế', !/CAS|Codeine/.test(vanBanNhom('2937')) && !/PHÂN CHƯƠNG/i.test(vanBanNhom('2813') + vanBanNhom('7205')));
   kiem('Chương 98 không có chú giải chi tiết: trả chuỗi rỗng', vanBanNhom('9811') === '' && chuGiaiNhom('9811') === '');
-  const docKhoCu = [...tepSanPham()].filter((t) => /chu-giai-heading\.json/.test(fs.readFileSync(path.join(ROOT, t), 'utf8').split('\n').filter((l) => !/^\s*(?:\/\/|\*|\/\*)/.test(l) && !/^ {2}'chu-giai-heading\.json': \{ nhan:/.test(l)).join('\n')));
-  kiem('chỉ máy tìm lib/tim-cgct.js còn đọc kho cũ chu-giai-heading.json', docKhoCu.join() === 'lib/tim-cgct.js', docKhoCu.join(', '));
+  // Tên kho cũ xuất hiện ở đâu cũng tính, có đuôi .json hay không, nằm trong chú thích hay không: đọc kho cũ thì phải gõ tên nó.
+  const nhacKhoCu = (chu) => chu.includes('chu-giai-heading');
+  const tepNhac = (ds) => ds.filter((t) => nhacKhoCu(fs.readFileSync(path.join(ROOT, t), 'utf8'))).sort();
+  const maNhac = tepNhac([...tepSanPham()]);
+  kiem('api/ và lib/: chỉ máy tìm lib/tim-cgct.js đọc kho cũ, lib/nguon-loai.js ghi nhãn của nó', maNhac.join() === 'lib/nguon-loai.js,lib/tim-cgct.js' && fs.readFileSync(path.join(ROOT, 'lib/nguon-loai.js'), 'utf8').split('\n').filter(nhacKhoCu).every((l) => l.startsWith("  'chu-giai-heading.json': { nhan:")), maNhac.join(', '));
+  const scriptNhac = tepNhac(fs.readdirSync(path.join(ROOT, 'scripts'), { recursive: true }).map((f) => `scripts/${String(f).replace(/\\/g, '/')}`).filter((f) => /\.(?:m?js|cjs|py|sh)$/.test(f)));
+  const SCRIPT_CON_NHAC = ['scripts/check-mo-ta-bo-de.mjs', 'scripts/luat-goc/nhom-kiem.py', 'scripts/luat-goc/phan-nhom-doi-chieu.py', 'scripts/tang-4so/do_thi_cap.py', 'scripts/tang-4so/so_nhom.py', 'scripts/tang-4so/sua_dieu_khoan_tang2.py', 'scripts/tang-4so/tim_tong_luc.py', 'scripts/test-bo-chuan.mjs', 'scripts/test-chu-giai-goc.mjs', 'scripts/test-lop-kho.mjs'];
+  kiem(`scripts/: ${SCRIPT_CON_NHAC.length} script ngoại tuyến còn nhắc kho cũ, danh sách chỉ được bớt`, scriptNhac.every((f) => SCRIPT_CON_NHAC.includes(f)), scriptNhac.filter((f) => !SCRIPT_CON_NHAC.includes(f)).join(', '));
+  kiem('CA NGƯỢC: nạp không đuôi và dòng mở đầu bằng /* */ đều bị bắt', ["const x = require('../data/chu-giai-heading');", "/* tạm */ const x = doc('chu-giai-heading.json');"].every(nhacKhoCu));
   const truong = [...new Set(Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-heading.json'), 'utf8'))).flatMap((v) => Object.keys(v)))].sort();
   kiem('kho cũ chỉ còn ba trường máy tìm cần, không còn mười trường chờ bỏ', truong.join() === 'nhom,phan_biet,ten_nhom', truong.join());
+
+  // Ô "đủ hay chưa" tính từ kho: nhóm có chữ mà chữ đó nhắc tới một phụ lục kho chưa có thì báo chưa đủ.
+  const { PHU_LUC_CHUA_CO, chuGiaiNhomDayDu, kiemDoPhuKhoGoc } = require('../lib/chu-giai-goc.js');
+  const nut = ['nhom.jsonl', 'phan-nhom.jsonl', 'chuong.jsonl'].flatMap(dong);
+  const chuNut = new Map(nut.map((n) => [n.id, n.nguyenVan]));
+  const nhacPhuLuc = (chu) => /(?:cuối (?:của )?chương 29|phụ lục (?:của chương này|chú giải chi tiết của chương này|của chú giải chi tiết))/i.test(chu);
+  const khai = PHU_LUC_CHUA_CO.flatMap((p) => p.dan).sort(); const daKhai = new Set(khai);
+  const thay = nut.filter((n) => nhacPhuLuc(n.nguyenVan)).map((n) => n.id);
+  kiem(`mọi câu trong kho nhắc tới phụ lục in cuối chương đều đã khai (${khai.length} nút, ${PHU_LUC_CHUA_CO.length} phụ lục), nút khai nào cũng có thật`, thay.length >= 20 && thay.every((id) => daKhai.has(id)) && khai.every((id) => chuNut.has(id)), JSON.stringify({ sot: thay.filter((id) => !daKhai.has(id)), khongCo: khai.filter((id) => !chuNut.has(id)) }));
+  kiem('năm phụ lục đã khai đúng là chưa có trong kho: không nút nào nằm ở các trang giữa', PHU_LUC_CHUA_CO.every(({ trang: [a, b] }) => !nut.some((n) => /Chú giải chi tiết/.test(n.nguon?.vanBan || '') && n.nguon.trang > a && n.nguon.trang < b)));
+  const tatCa = [...new Set(dong('bieu.jsonl').filter((n) => n.cap === 'NHOM').map((n) => n.id.slice(5)))];
+  const dem = { du: 0, thieu: [], khongCo: [] };
+  for (const h of tatCa) if (!vanBanNhom(h)) dem.khongCo.push(h); else if (chuGiaiNhomDayDu(h)) dem.du += 1; else dem.thieu.push(h);
+  kiem(`${tatCa.length} nhóm: ${dem.du} đủ, ${dem.thieu.length} có chữ mà thiếu phụ lục, ${dem.khongCo.length} không có chú giải (đều Chương 98)`, tatCa.length === 1269 && dem.du === 1210 && dem.thieu.join() === '1211,1301,1302,2905,2914,2916,2921,2922,2924,2925,2926,2932,2933,2934,2937,2939,3301,7103' && dem.khongCo.length === 41 && dem.khongCo.every((h) => h.startsWith('98')), JSON.stringify(dem));
+  const baNoi = (hs) => [require('../lib/evidence-pack.js').buildEvidencePack({ maHs: [hs], moTa: 'hàng mẫu' }).goiCanCu[0].chuGiai.items?.find((i) => i.cap === 'NHOM')?.dayDu, require('../lib/hs-tree-sources.js').sourcesOf(hs).nguon.chuGiaiNhom?.dayDu, require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', topHs: hs }).cacBuoc[1].taiLieu[0].toanVan];
+  const maCua = (h) => Object.keys(require('../lib/data.js').taxData).find((k) => k.startsWith(h));
+  kiem('gói căn cứ, cây mã, căn cứ pháp lý cùng báo: 29.33 chưa đủ, 84.71 đủ, 98.11 không có', baNoi(maCua('2933')).join() === 'false,false,false' && baNoi(maCua('8471')).join() === 'true,true,true' && baNoi(maCua('9811')).join() === ',,');
+  kiem('lưu ý nêu tên phụ lục và trang in ở 29.33 và mọi nhóm Chương 44; 84.71 không có lưu ý', /tiền chất.*642–682/.test(kiemDoPhuKhoGoc('2933').caveats.join()) && /gỗ nhiệt đới.*1014–1049/.test(kiemDoPhuKhoGoc('4407').caveats.join()) && kiemDoPhuKhoGoc('8471').caveats.length === 0);
+
+  // Đọc kho hỏng giữa chừng: lần sau phải đọc lại, không trả rỗng như thể nhóm không có chú giải.
+  const p = require.resolve('../lib/chu-giai-goc.js'); const banDangDung = require.cache[p]; delete require.cache[p];
+  const docGoc = fs.readFileSync; const G2 = require('../lib/chu-giai-goc.js');
+  const thu = (ham) => { try { return ham('8427'); } catch (e) { return `LOI ${e.message}`; } };
+  const fsGoc = require('node:fs'); let kieu = null;
+  fsGoc.readFileSync = (t, ...x) => { const v = docGoc(t, ...x); return kieu && String(t).endsWith('nhom.jsonl') && !String(t).endsWith('phan-nhom.jsonl') ? kieu(v) : v; };
+  let lan1; let rong;
+  try {
+    kieu = (v) => `${v.slice(0, v.indexOf('\n') + 1)}{hong`; lan1 = [thu(G2.chuGiaiNhom), thu(G2.vanBanNhom)];
+    kieu = () => ''; rong = [thu(G2.chuGiaiNhom), thu(G2.vanBanNhom)];
+  } finally { fsGoc.readFileSync = docGoc; require.cache[p] = banDangDung; }
+  kiem('kho hỏng thì báo lỗi ở lần đầu, kho rỗng thì nói rõ thiếu nhom.jsonl, đọc lại được thì trả đủ chữ', lan1.every((v) => v.startsWith('LOI ')) && rong.every((v) => /LOI .*nhom\.jsonl/.test(v)) && G2.chuGiaiNhom('8427') === chuGiaiNhom('8427') && G2.vanBanNhom('8427') === vanBanNhom('8427'), JSON.stringify({ lan1, rong }).slice(0, 400));
 }
 
 const covGlobal = getNotesCoverage();
