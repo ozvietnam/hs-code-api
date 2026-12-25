@@ -10,7 +10,7 @@ import { createRequire } from 'module';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
-const { resolveTemplateId, resolvePartTemplateId, TEMPLATES } = require('./lib/declaration-field-templates.js');
+const { resolveTemplateId, resolveSubheadingTemplateId, resolvePartTemplateId, TEMPLATES } = require('./lib/declaration-field-templates.js');
 const { duongDanNguyenVan } = require('./lib/hs-breadcrumb.js');
 const { traChinh } = require('./lib/bieu-thue-2026.js');
 const { sxTho } = require('./lib/sx-tat-dinh.js');
@@ -43,7 +43,15 @@ for (const [hs, row] of Object.entries(tax)) {
   headingMeta[heading].subcodeCount += 1;
   const khuonNhom = resolveTemplateId(heading);
   const khuonBoPhan = khuonNhom && resolvePartTemplateId(khuonNhom, ch, [...(duongDanNguyenVan(hs)?.en || []), traChinh(hs)?.moTaEn || '']);
-  if (khuonBoPhan) ((headingMeta[heading].boPhan ??= {})[khuonBoPhan] ??= []).push(hs);
+  if (khuonBoPhan) {
+    ((headingMeta[heading].boPhan ??= {})[khuonBoPhan] ??= []).push(hs);
+  } else {
+    const hs6 = hs.slice(0, 6);
+    const khuonPn = khuonNhom && resolveSubheadingTemplateId(hs6);
+    if (khuonPn && khuonPn !== khuonNhom && TEMPLATES[khuonPn]) {
+      (headingMeta[heading].phanNhom ??= {})[hs6] = khuonPn;
+    }
+  }
 }
 
 const headings = {};
@@ -67,6 +75,8 @@ for (const [heading, meta] of Object.entries(headingMeta).sort(([a], [b]) => sxT
       sampleHs: meta.sampleHs,
       // Dòng 8 số nằm dưới nút "Bộ phận" của biểu thuế: khai theo khuôn bộ phận, không theo khuôn cả cái máy.
       ...(meta.boPhan ? { boPhan: Object.fromEntries(Object.entries(meta.boPhan).sort(([a], [b]) => sxTho(a, b)).map(([id, hs]) => [id, hs.sort(sxTho).join(' ')])) } : {}),
+      // Phân nhóm 6 số có bản chất thiết bị khác khuôn chung nhóm 4 số (vd quạt điện 8414.51/59/60 khác máy nén 8414).
+      ...(meta.phanNhom ? { phanNhom: Object.fromEntries(Object.entries(meta.phanNhom).sort(([a], [b]) => sxTho(a, b))) } : {}),
     };
   } else {
     fallback += 1;
@@ -84,6 +94,10 @@ for (const [heading, meta] of Object.entries(headingMeta).sort(([a], [b]) => sxT
   }
 }
 
+const usedPhanNhomIds = [...new Set(
+  Object.values(headings).flatMap((h) => Object.values(h.phanNhom || {}))
+)].sort(sxTho);
+
 const out = {
   version: new Date().toISOString().slice(0, 10),
   generatedBy: 'scripts/build-heading-declaration-fields.mjs',
@@ -94,6 +108,9 @@ const out = {
     hsOverrides: Object.keys(hsOverrides.hsCodes || {}).length,
   },
   khuonBoPhan: Object.fromEntries(['machinePart', 'officeMachinePart'].map((id) => [id, { ...TEMPLATES[id], template: id }])),
+  ...(usedPhanNhomIds.length
+    ? { khuonPhanNhom: Object.fromEntries(usedPhanNhomIds.map((id) => [id, { ...TEMPLATES[id], template: id }])) }
+    : {}),
   headings,
 };
 

@@ -34827,38 +34827,44 @@
    {
     "bac": 4,
     "chon": "8414",
-    "trich": "[nhom:8414:ct:14] Quạt gió của dạng thứ nhất có thể vận hành như một máy chiết xuất không khí hoặc thổi khí (như các loại máy thổi công nghiệp dùng trong các hầm gió). Các loại này gồm cánh quạt hoặc bộ cánh quạt, chúng quay trong hộp hoặc ống dẫn bao quanh, và vận hành theo nguyên lý của máy nén quay tròn hoặc ly tâm.",
-    "daLoai": "Máy thổi khí Roots blower áp thấp thuộc nhóm 84.14."
+    "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
    }
   ],
   "cauHoi": [
-   "Cấu tạo và nguyên lý làm việc thực tế của máy: là máy bơm không khí / máy nén khí thể tích kiểu rô-to thùy quay (roots) thuộc phân nhóm 8414.80 hay là quạt có cánh quạt thuộc phân nhóm 8414.59 (và nếu thuộc 8414.59 thì có phải là quạt ly tâm được lắp ống dẫn theo định nghĩa SEN của 8414.59.30 hay không)"
+   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí, máy bơm không khí, hay chỉ ghi máy thổi khí (blower); áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
   ],
   "thieu": [
-   "Tên hàng ghi 'Máy thổi khí (roots blower) áp thấp 5.5kW': 'roots blower' là máy thổi/nén khí thể tích kiểu rô-to thùy quay chứ không nêu cấu tạo cánh quạt ly tâm, nên ở bậc 6 số chưa xác lập được hàng là quạt (8414.59) thay vì máy bơm không khí / máy nén quay tròn (8414.80), đồng thời ở bậc 8 số dòng 8414.59.30 ('Máy thổi khí (SEN)') chỉ áp dụng cho quạt ly tâm được lắp ống dẫn; cả ten và moTa đều chưa làm rõ kết cấu này."
+   "chức năng ghi trên nhãn và áp suất đầu ra (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50; máy thổi khí (blower): chuyên viên xét theo áp suất, dòng máy thổi khí 8414.59.30, công suất trên 125 kW là 8414.59.50, bên cạnh 8414.80.49 và 8414.80.50)"
   ],
   "moHinh": [
-   "gemini-4-carbon",
-   "gemini-4-argon"
+   "nguoi-doc-thu-ba"
   ],
   "cach": "SOAT_TRUC_TIEP_NGUON",
   "canCuCau": [
    [
     {
-     "id": "bieu:841480",
-     "trich": "- Loại khác:"
-    },
-    {
-     "id": "bieu:841459",
-     "trich": "- - Loại khác:"
-    },
-    {
      "id": "bieu:84145930",
      "trich": "- - - - Máy thổi khí (SEN)"
     },
     {
-     "id": "bieu:8414",
-     "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
+     "id": "bieu:84145950",
+     "trich": "- - - - Máy thổi khí (SEN)"
+    },
+    {
+     "id": "bieu:841480",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:84148049",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84148050",
+     "trich": "- - Máy bơm không khí"
+    },
+    {
+     "id": "sen:84145930:1",
+     "trich": "Máy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp"
     }
    ]
   ]
@@ -40071,6 +40077,3257 @@
     {
      "id": "bieu:7326#1",
      "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0043",
+  "ten": "Quả kéo giấy",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8443",
+    "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Quả kéo giấy này chỉ là vòng, ống cao su thay thế, hay là con lăn đã lắp sẵn lõi, trục nhựa hoặc kim loại để cài vào cụm kéo giấy của máy in?"
+  ],
+  "thieu": [
+   "mức lắp ráp và chất liệu (con lăn của bộ phận cung cấp giấy: 8443.99.30; vòng cao su lưu hoá rời: 4016.99.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84439930",
+     "trich": "- - - Bộ phận cung cấp giấy; bộ phận sắp xếp giấy"
+    },
+    {
+     "id": "bieu:84439990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:40169959",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0565",
+  "ten": "Quả kéo giấy ADF",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8443",
+    "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Quả kéo giấy của khay nạp bản gốc (ADF) này là con lăn đã có lõi, trục để cài vào khay, hay chỉ là vỏ cao su thay thế?"
+  ],
+  "thieu": [
+   "mức lắp ráp và chất liệu (con lăn của bộ phận cung cấp giấy: 8443.99.30; vỏ cao su lưu hoá rời: 4016.99.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84439930",
+     "trich": "- - - Bộ phận cung cấp giấy; bộ phận sắp xếp giấy"
+    },
+    {
+     "id": "bieu:84439990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:40169959",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0056",
+  "ten": "Khuôn thép đúc plastic",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8480",
+    "trich": "Hộp khuôn đúc kim loại; đế khuôn; mẫu làm khuôn; khuôn dùng cho kim loại (trừ khuôn đúc thỏi), carbua kim loại, thủy tinh, khoáng vật, cao su hoặc plastic"
+   }
+  ],
+  "cauHoi": [
+   "Khuôn thép này lắp trên máy ép phun, máy ép nén, hay dùng kiểu khác (thổi chai, hút chân không, đùn); sản phẩm đúc ra có phải là đế giày, dép không?"
+  ],
+  "thieu": [
+   "kiểu tạo hình (phun hoặc nén: 8480.71.90, làm đế giày dép: 8480.71.10; kiểu khác: 8480.79.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:848071",
+     "trich": "- - Loại phun hoặc nén:"
+    },
+    {
+     "id": "bieu:848079",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:84807190",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84807990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0156",
+  "ten": "Bình xăng con chế hòa khí",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8409",
+    "trich": "Các bộ phận chỉ dùng hoặc chủ yếu dùng cho các loại động cơ thuộc nhóm 84.07 hoặc 84.08"
+   },
+   {
+    "bac": 6,
+    "chon": "840991",
+    "trich": "- - Chỉ dùng hoặc chủ yếu dùng cho động cơ đốt trong kiểu piston đốt cháy bằng tia lửa điện:"
+   }
+  ],
+  "cauHoi": [
+   "Bình xăng con này lắp cho động cơ của máy, xe nào: máy bơm nước, máy phát điện, máy cắt cỏ, máy khoan đất cầm tay, xe máy, ô tô, hay máy xúc, máy ủi?"
+  ],
+  "thieu": [
+   "máy, xe lắp động cơ (máy bơm, máy phát điện, máy cắt cỏ, máy khoan đất cầm tay: 8409.91.71; xe máy: 8409.91.31; ô tô: 8409.91.41; máy xúc, máy ủi nhóm 84.29, 84.30: 8409.91.11)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84099171",
+     "trich": "- - - - Chế hòa khí và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:84099131",
+     "trich": "- - - - Chế hòa khí và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:84099141",
+     "trich": "- - - - Chế hòa khí và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:84099111",
+     "trich": "- - - - Chế hòa khí và bộ phận của chúng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0183",
+  "ten": "Chân ben (bộ phận búa khoan YT-29)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8467",
+    "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+   },
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chân ben của búa khoan YT-29 này là cả cụm chân chống khí nén (có ống xi lanh và cần đẩy), hay là chi tiết rời; chi tiết rời thì bằng thép, nhôm hay cao su?"
+  ],
+  "thieu": [
+   "cả cụm hay chi tiết rời, và chất liệu (bộ phận của búa khoan khí nén: 8467.92.00; xi lanh khí nén dùng chung: 8412.31; gioăng, phớt cao su lưu hoá: 4016.93.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:846792",
+     "trich": "- - Của dụng cụ hoạt động bằng khí nén"
+    },
+    {
+     "id": "bieu:841231",
+     "trich": "- - Chuyển động tịnh tiến (xi lanh)"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1601",
+  "ten": "Chân ben",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8467",
+    "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+   },
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   },
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chân ben này của máy nào: búa khoan đá cầm tay chạy khí nén, ben nâng thùng xe tải, hay máy xúc, máy khoan đặt trên giá; là cả cụm có xi lanh hay chi tiết rời?"
+  ],
+  "thieu": [
+   "máy lắp chân ben (búa khoan cầm tay khí nén: 8467.92.00; xi lanh thuỷ lực, khí nén dùng chung: 84.12; máy nhóm 84.29, 84.30: 84.31)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:846792",
+     "trich": "- - Của dụng cụ hoạt động bằng khí nén"
+    },
+    {
+     "id": "bieu:8412",
+     "trich": "Động cơ và mô tơ khác"
+    },
+    {
+     "id": "bieu:8431",
+     "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0186",
+  "ten": "Đầu lắc xi lanh khí nén",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   },
+   {
+    "nhom": "8483",
+    "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu lắc này là đầu nối chữ Y, chữ V có ren bắt vào đầu cần xi lanh, hay là khớp cầu (mắt trâu) có bạc trượt, vòng bi bên trong?"
+  ],
+  "thieu": [
+   "cấu tạo (đầu nối riêng của xi lanh khí nén: 8412.90.90; ổ khớp cầu có bạc trượt: 8483.30.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84129090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:84833090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2554",
+  "ten": "FD1016 气缸V型接头",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   },
+   {
+    "nhom": "8483",
+    "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu nối chữ V FD1016 này có ren bắt vào đầu cần xi lanh khí nén và chốt ngang, hay có viên bi cầu, bạc trượt bên trong?"
+  ],
+  "thieu": [
+   "cấu tạo (đầu nối riêng của xi lanh khí nén: 8412.90.90; ổ khớp cầu có bạc trượt: 8483.30.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "khach"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84129090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:84833090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0218",
+  "ten": "Đầu chụp phun hồ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8424",
+    "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
+   },
+   {
+    "nhom": "6909",
+    "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu chụp phun hồ này bằng thép, gốm hay cao su; nếu bằng thép thì lắp vào máy phun hồ đặt tại chỗ hay vào súng phun cầm tay (chạy điện hay chạy hơi)?"
+  ],
+  "thieu": [
+   "chất liệu (gốm: 69.09; cao su lưu hoá: 4016.99.59) và máy lắp nó nếu bằng thép (máy phun khác: 8424.90.99; súng phun: 8424.90.23 hoặc 8424.90.29)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84249099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84249023",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    },
+    {
+     "id": "bieu:40169959",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "chuong:84:cg:1:b",
+     "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0441",
+  "ten": "Đệm rãnh xoắn phun hồ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8424",
+    "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
+   },
+   {
+    "nhom": "7318",
+    "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "6909",
+    "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đệm rãnh xoắn này có rãnh dẫn hồ xoáy trong đầu phun, hay chỉ là vòng đệm làm kín, hãm lỏng; làm bằng thép, cao su hay gốm?"
+  ],
+  "thieu": [
+   "tác dụng theo hình dạng và chất liệu (miếng dẫn hồ bằng thép của máy phun: 8424.90.99; vòng đệm thép dùng chung: 7318.22.00; cao su lưu hoá: 40.16; gốm: 69.09)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84249099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:73182200",
+     "trich": "- - Vòng đệm khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    },
+    {
+     "id": "phan:XVI:cg:1:g",
+     "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1173",
+  "ten": "Đệm chữ thập phun hồ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8424",
+    "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "6909",
+    "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đệm chữ thập này là miếng chia dòng hồ đặt trong đầu phun hay miếng đệm làm kín; làm bằng thép, cao su hay gốm?"
+  ],
+  "thieu": [
+   "chất liệu và chỗ lắp (thép, đặt trong máy phun: 8424.90.99; cao su lưu hoá: 40.16; gốm: 69.09)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84249099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "bieu:6909",
+     "trich": "Đồ gốm sứ dùng trong phòng thí nghiệm, dùng trong lĩnh vực hóa học hoặc kỹ thuật khác; máng, chậu và các vật chứa tương tự dùng trong nông nghiệp bằng gốm, sứ; bình, hũ, liễn và các sản phẩm tương tự bằng gốm, sứ dùng trong việc chuyên chở hoặc đóng hàng"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    },
+    {
+     "id": "chuong:84:cg:1:b",
+     "trich": "(b) Máy móc hoặc thiết bị (ví dụ, bơm) bằng vật liệu gốm sứ và các bộ phận bằng gốm sứ của máy hoặc thiết bị bằng vật liệu bất kỳ (Chương 69);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0275",
+  "ten": "Lõi lọc dầu thủy lực",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8421",
+    "trich": "Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí"
+   },
+   {
+    "nhom": "5911",
+    "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+   },
+   {
+    "nhom": "4823",
+    "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác, đã cắt theo kích cỡ hoặc hình dạng; các vật phẩm khác bằng bột giấy, giấy, bìa, tấm xenlulo hoặc màng xơ sợi xenlulo"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Phần lọc dầu của lõi này bằng lưới thép, giấy hay vải, sợi; lõi có nắp, khung và đầu nối kim loại để lắp ngay vào bầu lọc không?",
+   "Lõi này lắp vào bầu lọc của máy, hệ thống thuỷ lực, hay cũng dùng để lọc nhớt động cơ?"
+  ],
+  "thieu": [
+   "chất liệu phần lọc và mức hoàn chỉnh (cụm lõi có khung, nắp: 84.21; tấm lọc rời bằng vải: 59.11, bằng giấy: 4823.20)",
+   "thiết bị lắp lõi (lọc dầu thuỷ lực: 8421.99.40; lọc dầu của động cơ đốt trong: 8421.99.21 hoặc 8421.99.29)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:842199",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:482320",
+     "trich": "- Giấy lọc và bìa lọc:"
+    },
+    {
+     "id": "nhom:8421:ct:69",
+     "trich": "Tuy nhiên, cần chú ý rằng các khối lọc làm bằng bột giấy thuộc nhóm 48.12 và các bộ phận lọc bằng các chất liệu khác (ví dụ: bằng chất liệu gốm sứ, sợi dệt, vải dạ,…) được phân loại theo chất liệu của chúng.\n***"
+    }
+   ],
+   [
+    {
+     "id": "bieu:84219940",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8421.29.50"
+    },
+    {
+     "id": "bieu:84219921",
+     "trich": "- - - - Của phân nhóm 8421.23.11 hoặc 8421.23.21 (SEN)"
+    },
+    {
+     "id": "bieu:84219929",
+     "trich": "- - - - Loại khác (SEN)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1632",
+  "ten": "Lõi lọc khí nén",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8421",
+    "trich": "Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí"
+   },
+   {
+    "nhom": "5911",
+    "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+   },
+   {
+    "nhom": "4823",
+    "trich": "Giấy, bìa, tấm xenlulo và màng xơ sợi xenlulo khác, đã cắt theo kích cỡ hoặc hình dạng; các vật phẩm khác bằng bột giấy, giấy, bìa, tấm xenlulo hoặc màng xơ sợi xenlulo"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Lõi lọc khí nén này có khung, nắp và gioăng để lắp ngay vào bầu lọc, hay chỉ là tấm, ống vật liệu lọc rời; vật liệu lọc là giấy, sợi dệt, nỉ hay lưới kim loại?"
+  ],
+  "thieu": [
+   "mức hoàn chỉnh và vật liệu lọc (cụm lõi có khung: 8421.99.70; vật liệu lọc rời bằng vải, nỉ: 59.11, bằng giấy: 4823.20)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84219970",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8421.39.90"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "bieu:482320",
+     "trich": "- Giấy lọc và bìa lọc:"
+    },
+    {
+     "id": "nhom:8421:ct:69",
+     "trich": "Tuy nhiên, cần chú ý rằng các khối lọc làm bằng bột giấy thuộc nhóm 48.12 và các bộ phận lọc bằng các chất liệu khác (ví dụ: bằng chất liệu gốm sứ, sợi dệt, vải dạ,…) được phân loại theo chất liệu của chúng.\n***"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1666",
+  "ten": "Màng lọc nhôm sục khí két than mịn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8421",
+    "trich": "Máy ly tâm, kể cả máy làm khô bằng ly tâm; máy và thiết bị lọc hoặc tinh chế chất lỏng hoặc chất khí"
+   },
+   {
+    "nhom": "8479",
+    "trich": "Máy và thiết bị cơ khí có chức năng riêng biệt, chưa được chi tiết hoặc ghi ở nơi khác thuộc Chương này"
+   },
+   {
+    "nhom": "5911",
+    "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tấm này đặt ở đâu trong két than: chặn bụi than khi khí thoát ra, hay đặt dưới đáy để khí thổi qua làm tơi than; phần cho khí đi qua bằng vải, lưới nhôm hay nhựa xốp?"
+  ],
+  "thieu": [
+   "vị trí lắp và vật liệu phần cho khí đi qua (bộ phận lọc bụi khí: 8421.99.70; tấm sục khí của két: bộ phận máy 84.79; tấm vải lọc rời: 59.11)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84219970",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8421.39.90"
+    },
+    {
+     "id": "bieu:847990",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:5911",
+     "trich": "Các sản phẩm và mặt hàng dệt, phục vụ cho mục đích kỹ thuật, đã nêu tại Chú giải 8 của Chương này"
+    },
+    {
+     "id": "nhom:8421:ct:69",
+     "trich": "Tuy nhiên, cần chú ý rằng các khối lọc làm bằng bột giấy thuộc nhóm 48.12 và các bộ phận lọc bằng các chất liệu khác (ví dụ: bằng chất liệu gốm sứ, sợi dệt, vải dạ,…) được phân loại theo chất liệu của chúng.\n***"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0343",
+  "ten": "Van xả cảm ứng tiểu nam",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:"
+   }
+  ],
+  "cauHoi": [
+   "Van xả cảm ứng này là van rời nối vào ống cấp nước, hay là bộ phận gắn liền trong bồn tiểu; thân van bằng đồng, thép hay nhựa (nếu nhựa thì đường kính trong bao nhiêu mm)?"
+  ],
+  "thieu": [
+   "vị trí lắp và chất liệu thân van (van rời trên đường ống nước: 8481.80.63; bộ phận trong bồn tiểu, bằng kim loại: 8481.80.99; bằng nhựa: theo đường kính, 8481.80.94 đến 8481.80.96)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84818063",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84818099",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84818094",
+     "trich": "- - - - Có đường kính trong cửa nạp dưới 1 cm"
+    },
+    {
+     "id": "bieu:84818095",
+     "trich": "- - - - Có đường kính trong cửa nạp từ 1 cm đến 2,5 cm"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0773",
+  "ten": "Van cảm ứng tiểu nam âm tường",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:"
+   }
+  ],
+  "cauHoi": [
+   "Van cảm ứng âm tường này là van rời nối vào ống cấp nước trong tường, hay là bộ phận của bồn tiểu; thân van bằng đồng, thép hay nhựa (nếu nhựa thì đường kính trong bao nhiêu mm)?"
+  ],
+  "thieu": [
+   "vị trí lắp và chất liệu thân van (van rời trên đường ống nước: 8481.80.63; bộ phận trong bồn tiểu, bằng kim loại: 8481.80.99; bằng nhựa: theo đường kính, 8481.80.94 đến 8481.80.96)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84818063",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84818099",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84818094",
+     "trich": "- - - - Có đường kính trong cửa nạp dưới 1 cm"
+    },
+    {
+     "id": "bieu:84818095",
+     "trich": "- - - - Có đường kính trong cửa nạp từ 1 cm đến 2,5 cm"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0517",
+  "ten": "Chân vòi chậu lavabo",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "nhom": "7307",
+    "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "7412",
+    "trich": "Phụ kiện để ghép nối của ống hoặc ống dẫn bằng đồng (ví dụ, khớp nối đôi, nối khuỷu, măng sông)"
+   },
+   {
+    "nhom": "7318",
+    "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "7415",
+    "trich": "Đinh, đinh bấm, đinh ấn, ghim dập (trừ các loại thuộc nhóm 83.05) và các sản phẩm tương tự, bằng đồng hoặc bằng sắt hoặc thép có đầu bịt đồng; đinh vít, bu lông, đai ốc, đinh móc, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng đồng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chân vòi này là phần nào: thân đứng có đường nước đi qua, ống ren nối vòi với ống cấp nước, hay đai ốc, vòng đệm để siết vòi vào chậu; bằng đồng hay thép, đường kính trong bao nhiêu mm?"
+  ],
+  "thieu": [
+   "phần nào của vòi và chất liệu (thân vòi: 8481.90.21, phần khác: 8481.90.29, đường kính trong từ 25 mm trở xuống; ống ren nối: thép 73.07, đồng 74.12; đai ốc, vòng đệm: thép 73.18, đồng 74.15)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84819029",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84819021",
+     "trich": "- - - Thân, dùng cho vòi nước"
+    },
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7412",
+     "trich": "Phụ kiện để ghép nối của ống hoặc ống dẫn bằng đồng (ví dụ, khớp nối đôi, nối khuỷu, măng sông)"
+    },
+    {
+     "id": "bieu:7318",
+     "trich": "Vít, bu lông, đai ốc, vít đầu vuông, vít treo, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7415",
+     "trich": "Đinh, đinh bấm, đinh ấn, ghim dập (trừ các loại thuộc nhóm 83.05) và các sản phẩm tương tự, bằng đồng hoặc bằng sắt hoặc thép có đầu bịt đồng; đinh vít, bu lông, đai ốc, đinh móc, đinh tán, chốt hãm, chốt định vị, vòng đệm (kể cả vòng đệm lò xo vênh) và các sản phẩm tương tự, bằng đồng"
+    },
+    {
+     "id": "phan:XVI:cg:1:g",
+     "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    },
+    {
+     "id": "phan:XV:cg:2:a",
+     "trich": "(a) Các sản phẩm thuộc nhóm 73.07, 73.12, 73.15, 73.17 hoặc 73.18 và các sản phẩm tương tự bằng kim loại cơ bản khác, trừ các sản phẩm được thiết kế đặc biệt để chuyên dùng cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y (nhóm 90.21);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1545",
+  "ten": "Ốp chân sen cây tắm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "nhom": "7326",
+    "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "7419",
+    "trich": "Các sản phẩm khác bằng đồng"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "7307",
+    "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "7412",
+    "trich": "Phụ kiện để ghép nối của ống hoặc ống dẫn bằng đồng (ví dụ, khớp nối đôi, nối khuỷu, măng sông)"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Ốp chân sen này là nắp chụp che chỗ ren sát tường, là cút nối có ren giữa ống nước và vòi sen, hay là phần thân vòi có nước đi qua; làm bằng inox, đồng hay nhựa?"
+  ],
+  "thieu": [
+   "phần nào và chất liệu (nắp che: thép không gỉ 7326.90.99, đồng 74.19, nhựa 3926.90.99; cút nối ống: thép 73.07, đồng 74.12; phần khác của vòi sen có nước đi qua: 8481.90.29)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84819029",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:73269099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:7419",
+     "trich": "Các sản phẩm khác bằng đồng"
+    },
+    {
+     "id": "bieu:39269099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "bieu:7412",
+     "trich": "Phụ kiện để ghép nối của ống hoặc ống dẫn bằng đồng (ví dụ, khớp nối đôi, nối khuỷu, măng sông)"
+    },
+    {
+     "id": "phan:XVI:cg:1:g",
+     "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    },
+    {
+     "id": "phan:XV:cg:2:a",
+     "trich": "(a) Các sản phẩm thuộc nhóm 73.07, 73.12, 73.15, 73.17 hoặc 73.18 và các sản phẩm tương tự bằng kim loại cơ bản khác, trừ các sản phẩm được thiết kế đặc biệt để chuyên dùng cấy ghép trong y tế, phẫu thuật, nha khoa hoặc thú y (nhóm 90.21);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1563",
+  "ten": "Tay gạt vòi sen",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "bac": 6,
+    "chon": "848190",
+    "trich": "- Bộ phận:"
+   }
+  ],
+  "cauHoi": [
+   "Vòi sen lắp tay gạt này có đường kính trong từ 25 mm trở xuống hay lớn hơn; tay gạt là tay nắm rời, hay đi liền cả thân vòi?"
+  ],
+  "thieu": [
+   "đường kính trong của vòi và phần được nhập (từ 25 mm trở xuống: tay gạt 8481.90.29, thân vòi nước 8481.90.21; lớn hơn: 8481.90.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84819029",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84819021",
+     "trich": "- - - Thân, dùng cho vòi nước"
+    },
+    {
+     "id": "bieu:84819090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0548",
+  "ten": "Đầu máy khoan đất",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8467",
+    "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+   },
+   {
+    "nhom": "8430",
+    "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng; máy đóng cọc và nhổ cọc; máy xới tuyết và dọn tuyết"
+   },
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "8483",
+    "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu máy khoan đất này đã có động cơ xăng chưa, là cụm hộp số liền khung tay cầm, hay chỉ hộp số rời; máy do người cầm giữ khi khoan hay đặt trên giá, trên xe?"
+  ],
+  "thieu": [
+   "có động cơ hay không và kiểu máy (máy cầm tay đã có động cơ: 8467.89; cụm hộp số liền khung tay cầm của máy cầm tay: 8467.99.90; hộp số rời: 8483.40; máy khoan đặt trên giá, xe: 84.30, bộ phận của nó: 8431.43.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:846789",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:84679990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:848340",
+     "trich": "- Bộ bánh răng và cụm bánh răng ăn khớp, trừ bánh xe có răng, đĩa xích và các bộ phận truyền chuyển động ở dạng riêng biệt; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn:"
+    },
+    {
+     "id": "bieu:8430",
+     "trich": "Các máy ủi xúc dọn, cào, san, cạp, đào, đầm, nén, bóc tách hoặc khoan khác dùng trong công việc về đất, khoáng hoặc quặng; máy đóng cọc và nhổ cọc; máy xới tuyết và dọn tuyết"
+    },
+    {
+     "id": "bieu:84314300",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0553",
+  "ten": "Nắp đỡ giấy vào máy in",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8443",
+    "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+   },
+   {
+    "bac": 6,
+    "chon": "844399",
+    "trich": "- - Loại khác:"
+   }
+  ],
+  "cauHoi": [
+   "Nắp này đỡ và dẫn tờ giấy vào máy (khay nạp giấy, thanh chặn mép giấy), hay chỉ là nắp vỏ che bên ngoài máy in?"
+  ],
+  "thieu": [
+   "chi tiết thuộc cụm nào (bộ phận cung cấp giấy: 8443.99.30; nắp vỏ, phần khác: 8443.99.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84439930",
+     "trich": "- - - Bộ phận cung cấp giấy; bộ phận sắp xếp giấy"
+    },
+    {
+     "id": "bieu:84439990",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0660",
+  "ten": "Máy thổi khí cao áp",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
+   }
+  ],
+  "cauHoi": [
+   "Máy này là quạt ly tâm trong vỏ ốc, loại con sò (vòng khí), hay loại rô-to hai, ba thuỳ, trục vít, cánh gạt; nhãn máy ghi máy thổi khí hay máy nén khí, công suất bao nhiêu kW?"
+  ],
+  "thieu": [
+   "kiểu đẩy khí và công suất (quạt ly tâm lắp ống dẫn, áp suất thấp: 8414.59.30, trên 125 kW là 8414.59.50; rô-to hai, ba thuỳ: chuyên viên xét dòng máy thổi khí 8414.59.30, trên 125 kW là 8414.59.50, bên cạnh 8414.80.49; trục vít, cánh gạt: 8414.80.49; loại con sò: chú giải không gọi tên, chuyên viên xét giữa 8414.59.30 và 8414.80.49 theo chữ trên nhãn)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:841459",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:841480",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:84145930",
+     "trich": "- - - - Máy thổi khí (SEN)"
+    },
+    {
+     "id": "bieu:84145950",
+     "trich": "- - - - Máy thổi khí (SEN)"
+    },
+    {
+     "id": "bieu:84148049",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "sen:84145930:1",
+     "trich": "Máy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1984",
+  "ten": "Máy thổi khí (roots blower) áp thấp 5.5kW, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
+   }
+  ],
+  "cauHoi": [
+   "Trên nhãn hoặc catalogue, máy roots blower này ghi là máy nén khí, máy bơm không khí, hay chỉ ghi máy thổi khí (blower); áp suất đầu ra tối đa bao nhiêu (kPa, bar)?"
+  ],
+  "thieu": [
+   "chức năng ghi trên nhãn và áp suất đầu ra (máy nén khí: 8414.80.49; máy bơm không khí: 8414.80.50; máy thổi khí (blower): chuyên viên xét theo áp suất, dòng máy thổi khí 8414.59.30, công suất trên 125 kW là 8414.59.50, bên cạnh 8414.80.49 và 8414.80.50)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84145930",
+     "trich": "- - - - Máy thổi khí (SEN)"
+    },
+    {
+     "id": "bieu:84145950",
+     "trich": "- - - - Máy thổi khí (SEN)"
+    },
+    {
+     "id": "bieu:841480",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:84148049",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84148050",
+     "trich": "- - Máy bơm không khí"
+    },
+    {
+     "id": "sen:84145930:1",
+     "trich": "Máy thổi khí là quạt ly tâm được lắp ống dẫn, được dùng để di chuyển một lượng không khí không đổi ở áp suất thấp"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0799",
+  "ten": "Phanh thủy lực",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "8708",
+    "trich": "Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05"
+   },
+   {
+    "nhom": "8714",
+    "trich": "Bộ phận và phụ kiện của xe thuộc các nhóm từ 87.11 đến 87.13"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Phanh thuỷ lực này lắp cho gì: tời điện, palăng, cần cẩu, ô tô, xe máy hay xe đạp?"
+  ],
+  "thieu": [
+   "máy, xe lắp phanh (tời, palăng chạy điện: 8431.10.13; cần cẩu: 8431.49.10; ô tô: 8708.30; xe máy: 8714.10.60; xe đạp: 8714.94)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84311013",
+     "trich": "- - - Của hàng hóa thuộc phân nhóm 8425.11.00, 8425.31.00 hoặc 8425.49.10"
+    },
+    {
+     "id": "bieu:84314910",
+     "trich": "- - - Bộ phận của máy thuộc nhóm 84.26"
+    },
+    {
+     "id": "bieu:870830",
+     "trich": "- Phanh và trợ lực phanh; bộ phận của nó:"
+    },
+    {
+     "id": "bieu:87141060",
+     "trich": "- - Phanh và bộ phận của chúng"
+    },
+    {
+     "id": "bieu:871494",
+     "trich": "- - Phanh, kể cả moay ơ kèm phanh (coaster braking hub) và phanh moay ơ, và các bộ phận của chúng:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0931",
+  "ten": "Chén bi bơm bùn",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8482",
+    "trich": "Ổ bi hoặc ổ đũa"
+   },
+   {
+    "nhom": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Chén bi này là vòng ca có rãnh cho bi lăn của ổ bi, hay là đế, chén đỡ viên bi làm van trong bơm bùn; có kèm sẵn bi không?"
+  ],
+  "thieu": [
+   "chi tiết của ổ bi hay của bơm (vòng ca rời của ổ bi: 8482.99.00; ổ bi đã đủ bi: 8482.10.00; đế van bi của bơm: 8413.91.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84829900",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:848210",
+     "trich": "- Ổ bi"
+    },
+    {
+     "id": "bieu:84139190",
+     "trich": "- - - Của bơm khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0935",
+  "ten": "Máy cắt thịt",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8438",
+    "trich": "Máy chế biến công nghiệp hoặc sản xuất thực phẩm hoặc đồ uống, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này, trừ các loại máy để chiết xuất hoặc chế biến dầu hoặc mỡ động vật hoặc dầu hoặc chất béo không bay hơi của thực vật hoặc vi sinh vật"
+   },
+   {
+    "nhom": "8509",
+    "trich": "Thiết bị cơ điện gia dụng có động cơ điện gắn liền, trừ máy hút bụi của nhóm 85.08"
+   },
+   {
+    "nhom": "8210",
+    "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Máy cắt thịt này chạy điện hay quay tay; là loại nhỏ dùng trong bếp gia đình hay máy cho xưởng, quán ăn, lò mổ (khối lượng máy và công suất ghi trên nhãn)?"
+  ],
+  "thieu": [
+   "kiểu máy và cỡ máy (loại công nghiệp: 8438.50.00; thiết bị gia đình có động cơ điện: 85.09; quay tay, nặng từ 10 kg trở xuống: 8210.00.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843850",
+     "trich": "- Máy chế biến thịt gia súc hoặc gia cầm"
+    },
+    {
+     "id": "bieu:8509",
+     "trich": "Thiết bị cơ điện gia dụng có động cơ điện gắn liền, trừ máy hút bụi của nhóm 85.08"
+    },
+    {
+     "id": "bieu:8210",
+     "trich": "Đồ dùng cơ khí hoạt động bằng tay, nặng 10 kg trở xuống, dùng để chế biến, pha chế hoặc phục vụ đồ ăn hoặc đồ uống"
+    },
+    {
+     "id": "nhom:8438:ct:3",
+     "trich": "(a) Thiết bị gia đình (ví dụ máy xay thịt và máy cắt bánh mì) thuộc nhóm 82.10 hoặc nhóm 85.09."
+    },
+    {
+     "id": "nhom:8438:ct:92",
+     "trich": "(9) Máy thái lát thịt hoặc thịt lợn muối."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:0963",
+  "ten": "Con lăn đỡ xích",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   }
+  ],
+  "cauHoi": [
+   "Con lăn đỡ xích này lắp cho máy nào: máy xúc, máy ủi; máy khoan; cần trục bánh xích; hay băng tải xích?"
+  ],
+  "thieu": [
+   "máy lắp con lăn (máy xúc, máy ủi: 8431.49.90; cần trục: 8431.49.10; máy khoan: 8431.43.00; băng tải: 8431.39)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843149",
+     "trich": "- - Loại khác:"
+    },
+    {
+     "id": "bieu:84314990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84314910",
+     "trich": "- - - Bộ phận của máy thuộc nhóm 84.26"
+    },
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:843139",
+     "trich": "- - Loại khác:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1041",
+  "ten": "Bộ cắt mộng đôi (bộ phận máy uốn sắt)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8466",
+    "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+   },
+   {
+    "nhom": "8208",
+    "trich": "Dao và lưỡi cắt, dùng cho máy hoặc dụng cụ cơ khí"
+   },
+   {
+    "nhom": "8207",
+    "trich": "Các dụng cụ có thể thay đổi được dùng cho các dụng cụ cầm tay, có hoặc không hoạt động bằng điện, hoặc dùng cho máy công cụ (ví dụ, để ép, dập, đục lỗ, ta rô, ren, khoan, chuốt, phay, cán, tiện hoặc bắt, đóng vít), kể cả khuôn kéo để kéo hoặc ép đùn kim loại, và các loại dụng cụ để khoan đá hoặc khoan đất"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ cắt mộng đôi này là cả cụm thân, giá, cơ cấu dẫn động gắn cố định trên máy uốn sắt, hay là chi tiết tháo thay khi mòn; nếu tháo thay thì là lưỡi dao để cắt hay khuôn, chày để dập, đột?"
+  ],
+  "thieu": [
+   "cụm cố định hay chi tiết thay, lưỡi cắt hay khuôn (lưỡi cắt rời cho máy: 8208.10.00; khuôn, chày dập, đột: 8207.30.00; cụm gắn cố định trên máy: 8466.94.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:82081000",
+     "trich": "- Để gia công kim loại"
+    },
+    {
+     "id": "bieu:820730",
+     "trich": "- Dụng cụ để ép, dập hoặc đục lỗ"
+    },
+    {
+     "id": "bieu:846694",
+     "trich": "- - Dùng cho máy thuộc nhóm 84.62 hoặc 84.63"
+    },
+    {
+     "id": "nhom:8208:ct:5",
+     "trich": "(b) Lưỡi cắt cho máy xén hình máy chém hoặc máy cắt để cắt kim loại tấm, dây kim loại, thanh..."
+    },
+    {
+     "id": "phan:XVI:cg:1:k",
+     "trich": "(k) Các sản phẩm thuộc Chương 82 hoặc 83;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1042",
+  "ten": "Bộ cắt mộng đơn (bộ phận máy uốn sắt)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8466",
+    "trich": "Bộ phận và phụ kiện chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.56 đến 84.65, kể cả bộ phận kẹp sản phẩm hoặc kẹp dụng cụ, đầu cắt ren tự mở, đầu chia độ và những bộ phận phụ trợ chuyên dùng khác dùng cho các máy này; bộ phận kẹp dụng cụ dùng cho mọi loại dụng cụ cầm tay"
+   },
+   {
+    "nhom": "8208",
+    "trich": "Dao và lưỡi cắt, dùng cho máy hoặc dụng cụ cơ khí"
+   },
+   {
+    "nhom": "8207",
+    "trich": "Các dụng cụ có thể thay đổi được dùng cho các dụng cụ cầm tay, có hoặc không hoạt động bằng điện, hoặc dùng cho máy công cụ (ví dụ, để ép, dập, đục lỗ, ta rô, ren, khoan, chuốt, phay, cán, tiện hoặc bắt, đóng vít), kể cả khuôn kéo để kéo hoặc ép đùn kim loại, và các loại dụng cụ để khoan đá hoặc khoan đất"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ cắt mộng đơn này gồm những gì: chỉ lưỡi dao để cắt, chỉ khuôn, chày để dập, đột, hay cả thân gá và cơ cấu bắt cố định vào máy uốn sắt?"
+  ],
+  "thieu": [
+   "cụm cố định hay chi tiết thay, lưỡi cắt hay khuôn (lưỡi cắt rời cho máy: 8208.10.00; khuôn, chày dập, đột: 8207.30.00; cụm gắn cố định trên máy: 8466.94.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:82081000",
+     "trich": "- Để gia công kim loại"
+    },
+    {
+     "id": "bieu:820730",
+     "trich": "- Dụng cụ để ép, dập hoặc đục lỗ"
+    },
+    {
+     "id": "bieu:846694",
+     "trich": "- - Dùng cho máy thuộc nhóm 84.62 hoặc 84.63"
+    },
+    {
+     "id": "nhom:8208:ct:5",
+     "trich": "(b) Lưỡi cắt cho máy xén hình máy chém hoặc máy cắt để cắt kim loại tấm, dây kim loại, thanh..."
+    },
+    {
+     "id": "phan:XVI:cg:1:k",
+     "trich": "(k) Các sản phẩm thuộc Chương 82 hoặc 83;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1269",
+  "ten": "Bộ phận đầu cấp hơi máy cắt giấy",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8441",
+    "trich": "Các máy khác dùng để sản xuất bột giấy, giấy hoặc bìa, kể cả máy cắt xén các loại"
+   },
+   {
+    "nhom": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu cấp hơi này có phần đóng mở dòng khí (van), là xi lanh khí nén, hay chỉ là khối, ống chia hơi làm riêng cho máy cắt giấy?"
+  ],
+  "thieu": [
+   "cấu tạo (có cơ cấu đóng mở: van 84.81; xi lanh khí nén: 8412.31; khối chia hơi riêng của máy cắt giấy: 8441.90.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:844190",
+     "trich": "- Bộ phận"
+    },
+    {
+     "id": "bieu:8481",
+     "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+    },
+    {
+     "id": "bieu:841231",
+     "trich": "- - Chuyển động tịnh tiến (xi lanh)"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1307",
+  "ten": "Nắp bơm lọ mỹ phẩm dạng xịt",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8424",
+    "trich": "Thiết bị cơ khí (hoạt động bằng tay hoặc không) để phun bắn, phun rải hoặc phun áp lực các chất lỏng hoặc chất bột; bình dập lửa, đã hoặc chưa nạp; súng phun và các thiết bị tương tự; máy phun bắn hơi nước hoặc cát và các loại máy phun bắn tia tương tự"
+   },
+   {
+    "nhom": "9616",
+    "trich": "Bình, lọ xịt nước hoa hoặc bình, lọ xịt để trang điểm tương tự, và các bộ phận gá lắp và đầu xịt của chúng; miếng và tấm để xoa và chấm mỹ phẩm hoặc các sản phẩm trang điểm"
+   },
+   {
+    "nhom": "3923",
+    "trich": "Các sản phẩm dùng trong vận chuyển hoặc đóng gói hàng hóa, bằng plastic; nút, nắp, mũ van và các loại nút đậy khác, bằng plastic"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Nắp này là đầu xịt có nút bấm, ống hút phun sương lắp vào lọ nước hoa, mỹ phẩm, hay chỉ là nắp đậy không có cơ cấu bơm?"
+  ],
+  "thieu": [
+   "có cơ cấu xịt hay không (đầu xịt của lọ mỹ phẩm: 9616.10.20; đầu bình phun khác có gắn vòi: 8424.89.20; nắp đậy bằng nhựa: 3923.50.00)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:96161020",
+     "trich": "- - Các bộ phận gá lắp và đầu xịt"
+    },
+    {
+     "id": "bieu:84248920",
+     "trich": "- - - Đầu bình phun, xịt có gắn vòi"
+    },
+    {
+     "id": "bieu:392350",
+     "trich": "- Nút, nắp, mũ van và các nút đậy khác"
+    },
+    {
+     "id": "nhom:8424:ct:25",
+     "trich": "(d) Các bình xịt nước thơm và bình xịt toilét tương tự (nhóm 96.16)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1381",
+  "ten": "Bơm mỡ bằng tay",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   },
+   {
+    "nhom": "8205",
+    "trich": "Dụng cụ cầm tay (kể cả đầu nạm kim cương để cắt kính), chưa được ghi hoặc chi tiết ở nơi khác; đèn xì; mỏ cặp, bàn cặp và các đồ nghề tương tự, trừ các loại phụ kiện và các bộ phận phụ trợ của máy công cụ hoặc máy cắt bằng tia nước; đe; bộ bệ rèn xách tay; bàn mài quay hoạt động bằng tay hoặc chân"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Dụng cụ bơm mỡ này là súng bơm cầm tay (ống chứa mỡ, bóp cò hoặc đẩy cần), hay là bơm thùng đặt sàn có cần lắc và ống hút từ thùng mỡ?"
+  ],
+  "thieu": [
+   "kiểu bơm (súng bơm mỡ cầm tay: 8205.59.00; bơm tay đặt trên thùng: 8413.20.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:820559",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:84132090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "nhom:8413:ct:45",
+     "trich": "(b) Bình bơm dầu và súng phun dầu mỡ hoạt động bằng tay (nhóm 82.05) và súng phun dầu mỡ bằng khí nén (nhóm 84.67)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1474",
+  "ten": "Cần chủ đạo phi 46/51 dài 4m",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "7304",
+    "trich": "Các loại ống, ống dẫn và thanh hình rỗng, không nối, bằng sắt (trừ gang đúc) hoặc thép"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Cần chủ đạo này là thanh có cạnh hoặc rãnh để mâm quay kẹp và truyền lực, hay là ống thép tròn có ren nối thêm vào chuỗi cần khoan?"
+  ],
+  "thieu": [
+   "hình dạng cần (cần dẫn động của máy khoan: 8431.43.00; ống khoan bằng thép: 73.04)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:730423",
+     "trich": "- - Ống khoan khác:"
+    },
+    {
+     "id": "nhom:8431:ct:12",
+     "trich": "(4) Bàn quay, khớp xoay, cần dẫn động, ống lót cần dẫn động, khớp nối công cụ, vòng đệm khoan, dẫn hướng ống khoan, vòng đệm dừng, kẹp giữ ống khoan,vòng chắn chỉnh hướng hai mảnh, dầm, chốt khớp xoay, và thùng khoan, dùng cho các máy khoan dầu (quay hoặc va đập)."
+    },
+    {
+     "id": "nhom:8431:ct:20",
+     "trich": "(d) Ống lót thành giếng (casing), ống và ống khoan (từ nhóm 73.04 đến 73.06)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1475",
+  "ten": "Gia mốc",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "7307",
+    "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "8467",
+    "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Gia mốc này là đoạn nối có ren giữa đầu máy và cần khoan, hay là đầu nối ống thông thường; máy là máy khoan khảo sát, khoan giếng hay búa khoan cầm tay?"
+  ],
+  "thieu": [
+   "máy lắp (máy khoan, máy đào sâu của phân nhóm 8430.41, 8430.49: 8431.43.00; búa khoan cầm tay: 8467.92.00 hoặc 8467.99.90) và có phải phụ kiện nối ống dùng chung không (73.07)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:8467",
+     "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+    },
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "nhom:8431:ct:12",
+     "trich": "(4) Bàn quay, khớp xoay, cần dẫn động, ống lót cần dẫn động, khớp nối công cụ, vòng đệm khoan, dẫn hướng ống khoan, vòng đệm dừng, kẹp giữ ống khoan,vòng chắn chỉnh hướng hai mảnh, dầm, chốt khớp xoay, và thùng khoan, dùng cho các máy khoan dầu (quay hoặc va đập)."
+    },
+    {
+     "id": "phan:XVI:cg:1:g",
+     "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1476",
+  "ten": "Đầu đực gia mốc",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "7307",
+    "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+   },
+   {
+    "nhom": "8467",
+    "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu đực gia mốc này là nửa có ren ngoài của khớp nối cần khoan, hay là đầu nối ống nước, ống khí; dùng cho máy khoan khảo sát, khoan giếng hay búa khoan cầm tay?"
+  ],
+  "thieu": [
+   "máy lắp (máy khoan, máy đào sâu của phân nhóm 8430.41, 8430.49: 8431.43.00; búa khoan cầm tay: 8467.92.00 hoặc 8467.99.90) và có phải phụ kiện nối ống dùng chung không (73.07)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:8467",
+     "trich": "Dụng cụ cầm tay, hoạt động bằng khí nén, thủy lực hoặc có gắn động cơ dùng điện hoặc không dùng điện"
+    },
+    {
+     "id": "bieu:7307",
+     "trich": "Phụ kiện ghép nối cho ống hoặc ống dẫn (ví dụ, khớp nối đôi, khuỷu, măng sông), bằng sắt hoặc thép"
+    },
+    {
+     "id": "nhom:8431:ct:12",
+     "trich": "(4) Bàn quay, khớp xoay, cần dẫn động, ống lót cần dẫn động, khớp nối công cụ, vòng đệm khoan, dẫn hướng ống khoan, vòng đệm dừng, kẹp giữ ống khoan,vòng chắn chỉnh hướng hai mảnh, dầm, chốt khớp xoay, và thùng khoan, dùng cho các máy khoan dầu (quay hoặc va đập)."
+    },
+    {
+     "id": "phan:XVI:cg:1:g",
+     "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1478",
+  "ten": "Đầu rồng (Đầu xoay cấp dung dịch khoan)",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "8482",
+    "trich": "Ổ bi hoặc ổ đũa"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đầu rồng này là cả cụm khớp xoay đưa dung dịch vào cần khoan đang quay, hay chỉ là phớt cao su, ổ bi thay thế bên trong?"
+  ],
+  "thieu": [
+   "cả cụm hay chi tiết thay thế (cả cụm khớp xoay của máy khoan: 8431.43.00; phớt cao su lưu hoá: 4016.93.90; ổ bi: 84.82)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:40169390",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:8482",
+     "trich": "Ổ bi hoặc ổ đũa"
+    },
+    {
+     "id": "nhom:8431:ct:12",
+     "trich": "(4) Bàn quay, khớp xoay, cần dẫn động, ống lót cần dẫn động, khớp nối công cụ, vòng đệm khoan, dẫn hướng ống khoan, vòng đệm dừng, kẹp giữ ống khoan,vòng chắn chỉnh hướng hai mảnh, dầm, chốt khớp xoay, và thùng khoan, dùng cho các máy khoan dầu (quay hoặc va đập)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1479",
+  "ten": "Kẹp giữ cần khoan",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "8203",
+    "trich": "Giũa, nạo, kìm (kể cả kìm cắt), panh, nhíp, kéo cắt kim loại, dụng cụ cắt ống, xén bu lông, mũi đột lỗ và các dụng cụ cầm tay tương tự"
+   },
+   {
+    "nhom": "8204",
+    "trich": "Cờ lê và thanh vặn ốc (bu lông) và đai ốc loại vặn bằng tay (kể cả cờ lê định lực nhưng trừ thanh vặn tarô); đầu cờ lê có thể thay đổi được, có hoặc không có tay vặn"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Kẹp giữ cần khoan này là cụm gắn trên bàn máy khoan để giữ chuỗi cần, hay là kìm, khoá cầm tay để siết và tháo cần?"
+  ],
+  "thieu": [
+   "gắn trên máy hay cầm tay (cụm kẹp của máy khoan: 8431.43.00; kìm cầm tay: 8203.20.00; cờ lê, khoá vặn: 82.04)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:820320",
+     "trich": "- Kìm (kể cả kìm cắt), panh, nhíp và dụng cụ tương tự"
+    },
+    {
+     "id": "bieu:8204",
+     "trich": "Cờ lê và thanh vặn ốc (bu lông) và đai ốc loại vặn bằng tay (kể cả cờ lê định lực nhưng trừ thanh vặn tarô); đầu cờ lê có thể thay đổi được, có hoặc không có tay vặn"
+    },
+    {
+     "id": "nhom:8431:ct:12",
+     "trich": "(4) Bàn quay, khớp xoay, cần dẫn động, ống lót cần dẫn động, khớp nối công cụ, vòng đệm khoan, dẫn hướng ống khoan, vòng đệm dừng, kẹp giữ ống khoan,vòng chắn chỉnh hướng hai mảnh, dầm, chốt khớp xoay, và thùng khoan, dùng cho các máy khoan dầu (quay hoặc va đập)."
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1486",
+  "ten": "Tạ SPT",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "9024",
+    "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+   },
+   {
+    "nhom": "7326",
+    "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tạ SPT này là khối thép rời, hay cả bộ có cơ cấu nhả tự động; bán kèm máy khoan hay bán riêng để thí nghiệm nền đất?"
+  ],
+  "thieu": [
+   "đi theo máy nào và cấu tạo (bộ phận của máy khoan: 8431.43.00; thiết bị thử tính chất cơ học của đất: 90.24; khối thép rời: 7326.90.99)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:9024",
+     "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+    },
+    {
+     "id": "bieu:73269099",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1490",
+  "ten": "Tạ bi SPT",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "9024",
+    "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+   },
+   {
+    "nhom": "7326",
+    "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tạ bi SPT này gồm cả cơ cấu nhả bằng bi và quả tạ, hay chỉ là quả tạ, viên bi rời; lắp vào máy khoan khảo sát hay dùng với bộ thí nghiệm riêng?"
+  ],
+  "thieu": [
+   "cấu tạo và máy lắp (bộ phận của máy khoan: 8431.43.00; thiết bị thử tính chất cơ học của đất: 90.24; quả tạ, bi thép rời: 7326.90.99)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:9024",
+     "trich": "Máy và thiết bị thử độ cứng, độ bền, độ nén, độ đàn hồi hoặc các tính chất cơ học khác của vật liệu (ví dụ, kim loại, gỗ, hàng dệt, giấy, plastic)."
+    },
+    {
+     "id": "bieu:73269099",
+     "trich": "- - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1480",
+  "ten": "Ống lót xi lanh bơm",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Ống lót xi lanh này lắp trong bơm piston hay loại bơm khác; làm bằng gang, thép hay cao su?"
+  ],
+  "thieu": [
+   "chất liệu và kiểu bơm (kim loại, của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; cao su lưu hoá: 4016.99.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84139190",
+     "trich": "- - - Của bơm khác"
+    },
+    {
+     "id": "bieu:84139140",
+     "trich": "- - - Của bơm ly tâm khác"
+    },
+    {
+     "id": "bieu:40169959",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1491",
+  "ten": "Tổ ong 5 lỗ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Tổ ong 5 lỗ này lắp trong máy nào; là đế van, vỉ đỡ bằng thép hay tấm đệm cao su; nếu lắp trong bơm thì là bơm piston hay bơm ly tâm?"
+  ],
+  "thieu": [
+   "chất liệu và kiểu bơm (kim loại, của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; cao su lưu hoá: 40.16)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84139190",
+     "trich": "- - - Của bơm khác"
+    },
+    {
+     "id": "bieu:84139140",
+     "trich": "- - - Của bơm ly tâm khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1492",
+  "ten": "Vấu 3 cạnh",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   },
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "8483",
+    "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Vấu 3 cạnh này lắp trong máy nào (bơm bùn, máy khoan hay máy khác) và làm gì: giữ, dẫn hướng van, hay nối trục bơm với trục động cơ; làm bằng thép hay cao su?"
+  ],
+  "thieu": [
+   "máy lắp, vị trí và chất liệu (chi tiết riêng của bơm: 8413.91.90; của máy khoan: 8431.43.00; khớp nối trục: 8483.60.00; vấu cao su lưu hoá: 4016.99.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84139190",
+     "trich": "- - - Của bơm khác"
+    },
+    {
+     "id": "bieu:843143",
+     "trich": "- - Bộ phận của máy khoan hoặc máy đào sâu thuộc phân nhóm 8430.41 hoặc 8430.49"
+    },
+    {
+     "id": "bieu:848360",
+     "trich": "- Ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+    },
+    {
+     "id": "bieu:40169959",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1493",
+  "ten": "Nắp bơm bùn vuông",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Nắp vuông này đậy khoang van, khoang piston của bơm piston, hay là nắp buồng cánh của bơm ly tâm; là nắp kim loại hay tấm cao su?"
+  ],
+  "thieu": [
+   "kiểu bơm và chất liệu (nắp kim loại của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; tấm cao su lưu hoá: 40.16)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84139190",
+     "trich": "- - - Của bơm khác"
+    },
+    {
+     "id": "bieu:84139140",
+     "trich": "- - - Của bơm ly tâm khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1494",
+  "ten": "Vỏ bơm bùn",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8413",
+    "trich": "Bơm chất lỏng, có hoặc không lắp thiết bị đo; máy đẩy chất lỏng"
+   }
+  ],
+  "cauHoi": [
+   "Vỏ này của bơm bùn piston hay bơm bùn ly tâm; chỉ là vỏ rỗng hay đã lắp trục, piston, cánh bơm bên trong?"
+  ],
+  "thieu": [
+   "kiểu bơm và mức lắp ráp (vỏ rời của bơm piston: 8413.91.90; của bơm ly tâm: 8413.91.40; đã đủ ruột, bơm piston hoàn chỉnh: 8413.50, bơm ly tâm hoàn chỉnh: 8413.70)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84139190",
+     "trich": "- - - Của bơm khác"
+    },
+    {
+     "id": "bieu:84139140",
+     "trich": "- - - Của bơm ly tâm khác"
+    },
+    {
+     "id": "bieu:841350",
+     "trich": "- Bơm hoạt động kiểu piston chuyển động tịnh tiến khác:"
+    },
+    {
+     "id": "bieu:841370",
+     "trich": "- Bơm ly tâm khác:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1514",
+  "ten": "Con lăn dẫn hướng xe con cẩu tháp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8431",
+    "trich": "Các bộ phận chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy thuộc các nhóm từ 84.25 đến 84.30"
+   },
+   {
+    "nhom": "8483",
+    "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Con lăn này là bánh dẫn hướng bằng thép cho xe con chạy trên cần cẩu tháp, hay là ròng rọc (puli) có rãnh cáp; vành lăn bằng thép hay nhựa?"
+  ],
+  "thieu": [
+   "hình dạng và chất liệu (bánh dẫn hướng của cẩu tháp: 8431.49.10; ròng rọc, puli: 8483.50.00; bánh nhựa dùng chung: 3926.90.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84314910",
+     "trich": "- - - Bộ phận của máy thuộc nhóm 84.26"
+    },
+    {
+     "id": "bieu:848350",
+     "trich": "- Bánh đà và ròng rọc, kể cả khối puli"
+    },
+    {
+     "id": "bieu:39269059",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1548",
+  "ten": "Bút vẽ cảm ứng",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8473",
+    "trich": "Bộ phận và phụ kiện (trừ vỏ, hộp đựng và các loại tương tự) chỉ dùng hoặc chủ yếu dùng với các máy thuộc các nhóm từ 84.70 đến 84.72"
+   },
+   {
+    "nhom": "8471",
+    "trich": "Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác"
+   },
+   {
+    "nhom": "8517",
+    "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bút này có mạch điện tử bên trong (pin, cổng sạc, cảm nhận lực nhấn), hay chỉ có đầu cao su, đầu dẫn điện để chạm; dùng với bảng vẽ nối máy tính hay màn hình điện thoại?"
+  ],
+  "thieu": [
+   "cấu tạo và thiết bị đi kèm (bút tự gửi toạ độ, lực nhấn cho máy tính: 8471.60.40; phụ kiện không có mạch của bảng vẽ, máy tính: 8473.30.90; phụ kiện của điện thoại: 85.17)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84716040",
+     "trich": "- - Thiết bị nhập theo tọa độ X-Y, kể cả chuột, bút quang, cần điều khiển, bi xoay, và màn hình cảm ứng"
+    },
+    {
+     "id": "bieu:84733090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:8517",
+     "trich": "Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1566",
+  "ten": "Ron đánh suốt",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8452",
+    "trich": "Máy khâu, trừ các loại máy khâu sách thuộc nhóm 84.40; bàn, tủ, chân máy và nắp thiết kế chuyên dùng cho các loại máy khâu; kim máy khâu"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Ron đánh suốt này là vòng cao su hay bánh nhựa, kim loại trong cơ cấu đánh suốt; lắp cho máy may gia đình hay máy may công nghiệp?"
+  ],
+  "thieu": [
+   "chất liệu và loại máy may (nhựa, kim loại của máy may công nghiệp: 8452.90.99, của máy may gia đình: 8452.90.19; vòng cao su lưu hoá: 40.16)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84529099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84529019",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1580",
+  "ten": "Bộ trục giữ lô OS + Ống ổ trục OS máy in",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8443",
+    "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+   },
+   {
+    "nhom": "8483",
+    "trich": "Trục truyền động (kể cả trục cam và trục khuỷu) và tay biên; thân ổ và gối đỡ trục dùng ổ trượt; bánh răng và cụm bánh răng; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn; bánh đà và ròng rọc, kể cả khối puli; ly hợp và khớp nối trục (kể cả khớp nối vạn năng)"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Máy in lắp bộ trục này là máy in offset dùng bản in hay máy in văn phòng (laser, phun mực); ống ổ trục có lắp sẵn vòng bi hoặc bạc trượt không?"
+  ],
+  "thieu": [
+   "loại máy in và có ổ trục rời hay không (máy in dùng khuôn in: 8443.91.00; máy in khác: 8443.99.90; gối đỡ, ổ trượt trình bày rời: 8483.30.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:844391",
+     "trich": "- - Bộ phận và phụ kiện của máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42"
+    },
+    {
+     "id": "bieu:84439990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84833090",
+     "trich": "- - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1594",
+  "ten": "Trục lò xo nhíp máy in",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8443",
+    "trich": "Máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42; máy in khác, máy copy (copying machines) và máy fax, có hoặc không kết hợp với nhau; bộ phận và các phụ kiện của chúng"
+   },
+   {
+    "nhom": "7320",
+    "trich": "Lò xo và lá lò xo, bằng sắt hoặc thép"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Đây là cả cụm trục đã lắp nhíp kẹp giấy, hay chỉ là lò xo rời để thay; máy in là máy offset dùng bản in hay máy in văn phòng?"
+  ],
+  "thieu": [
+   "cả cụm hay lò xo rời, và loại máy in (cụm trục nhíp của máy in dùng khuôn in: 8443.91.00; của máy in khác: 8443.99.90; lò xo thép rời: 73.20)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:844391",
+     "trich": "- - Bộ phận và phụ kiện của máy in sử dụng các bộ phận in như khuôn in (bát chữ), ống in và các bộ phận in khác của nhóm 84.42"
+    },
+    {
+     "id": "bieu:84439990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:7320",
+     "trich": "Lò xo và lá lò xo, bằng sắt hoặc thép"
+    },
+    {
+     "id": "phan:XVI:cg:1:g",
+     "trich": "(g) Các bộ phận có công dụng chung, như đã định nghĩa trong Chú giải 2 Phần XV, bằng kim loại cơ bản (Phần XV), hoặc các hàng hóa tương tự bằng plastic (Chương 39);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1612",
+  "ten": "Giảm chấn khí nén",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8487",
+    "trich": "Phụ tùng máy móc, không bao gồm đầu nối điện, màng ngăn, cuộn, công tắc điện hoặc các phụ tùng điện khác, không được ghi hoặc chi tiết ở nơi khác trong Chương này"
+   },
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Giảm chấn này là ống có piston và khí hoặc dầu bên trong bắt cạnh xi lanh khí nén, là bộ phận nằm trong xi lanh, hay chỉ là đệm cao su chặn cuối hành trình?"
+  ],
+  "thieu": [
+   "cấu tạo (bộ phận riêng của xi lanh khí nén: 8412.90.90; ống giảm chấn dùng chung nhiều máy: 8487.90.00; đệm cao su lưu hoá: 40.16)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84129090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:848790",
+     "trich": "- Loại khác"
+    },
+    {
+     "id": "bieu:4016",
+     "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1615",
+  "ten": "Màng van nổ",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "nhom": "4016",
+    "trich": "Các sản phẩm khác bằng cao su lưu hóa trừ cao su cứng"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   },
+   {
+    "nhom": "7326",
+    "trich": "Các sản phẩm khác bằng sắt hoặc thép"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Màng này đóng mở nhiều lần trong van, hay là đĩa mỏng chỉ nổ một lần để xả khi quá áp?",
+   "Màng làm bằng cao su (có thể kẹp lớp vải gia cố), nhựa Teflon hay thép; là miếng rời hay đã gắn lò xo, đĩa kim loại (nếu đã gắn thì cổng van bao nhiêu inch)?"
+  ],
+  "thieu": [
+   "màng của van hay đĩa nổ (đĩa nổ xếp theo chất liệu: thép 7326.90.99, nhựa 39.26; màng của van: trả lời câu sau)",
+   "chất liệu và mức lắp ráp của màng van (cao su lưu hoá: 4016.99.59; bộ phận khác của van: cổng từ 25 mm trở xuống 8481.90.29, lớn hơn 8481.90.90; miếng nhựa dùng chung: 3926.90.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:73269099",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:3926",
+     "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+    },
+    {
+     "id": "nhom:8481:ct:16",
+     "trich": "Đĩa nổ (đĩa mỏng bằng plastic hoặc kim loại) được dùng trong những trường hợp nhất định như những thiết bị an toàn thay van"
+    }
+   ],
+   [
+    {
+     "id": "bieu:40169959",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84819090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:84819029",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:39269059",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:1:a",
+     "trich": "(a) Băng truyền hoặc băng tải hoặc dây đai, bằng plastic thuộc Chương 39, hoặc bằng cao su lưu hóa (nhóm 40.10), hoặc các sản phẩm khác sử dụng cho máy móc hoặc thiết bị cơ khí hoặc thiết bị điện hoặc sản phẩm sử dụng cho mục đích kỹ thuật khác, bằng cao su lưu hóa trừ loại cao su cứng (nhóm 40.16);"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1635",
+  "ten": "Bộ phận dẫn hướng xi lanh khí nén",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8412",
+    "trich": "Động cơ và mô tơ khác"
+   },
+   {
+    "nhom": "8482",
+    "trich": "Ổ bi hoặc ổ đũa"
+   },
+   {
+    "nhom": "3926",
+    "trich": "Các sản phẩm khác bằng plastic và các sản phẩm bằng các vật liệu khác của các nhóm từ 39.01 đến 39.14"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Bộ dẫn hướng này là cụm hai thanh trượt gắn ngoài xi lanh, là ổ bi trượt thẳng bán rời, hay vòng dẫn hướng bằng nhựa nằm trong lòng xi lanh?"
+  ],
+  "thieu": [
+   "cấu tạo và chất liệu (cụm dẫn hướng riêng của xi lanh khí nén: 8412.90.90; ổ bi rời: 84.82; vòng nhựa: 3926.90.59)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84129090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:8482",
+     "trich": "Ổ bi hoặc ổ đũa"
+    },
+    {
+     "id": "bieu:39269059",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:2:a",
+     "trich": "(a) Các bộ phận đã được chi tiết tại nhóm nào đó của Chương 84 hoặc 85 (trừ các nhóm 84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 và 85.48) được phân loại vào nhóm đó trong mọi trường hợp;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1658",
+  "ten": "Bộ cảm biến cân tải trọng cẩu tháp",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8423",
+    "trich": "Cân (trừ loại cân đo có độ nhạy 5 cg hoặc nhạy hơn), kể cả máy đếm hoặc máy kiểm tra, hoạt động bằng nguyên lý cân; các loại quả cân"
+   },
+   {
+    "nhom": "9031",
+    "trich": "Máy, thiết bị và dụng cụ đo lường hoặc kiểm tra, chưa được ghi hoặc chi tiết ở nơi khác trong Chương này; máy chiếu biên dạng"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Cảm biến này gắn trên móc, cáp cẩu để báo và ngắt khi quá tải, hay lắp trong một cái cân có màn hình hiện số kg?"
+  ],
+  "thieu": [
+   "chỗ lắp và tác dụng (đo, giới hạn tải của cẩu: 9031.80.90; bộ phận của cân điện tử: 8423.90.30)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "gold"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:90318090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "bieu:84239030",
+     "trich": "- - Bộ phận của cân điện tử, trừ loại sử dụng để cân xe có động cơ (SEN)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:1995",
+  "ten": "Máy nén khí di động bánh xe 50L, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8414",
+    "trich": "Bơm không khí hoặc bơm chân không, máy nén không khí hoặc chất khí khác và quạt; nắp chụp hút tuần hoàn gió hoặc thông gió có kèm theo quạt, có hoặc không lắp bộ phận lọc; tủ an toàn sinh học kín khí, có hoặc không lắp bộ phận lọc"
+   }
+  ],
+  "cauHoi": [
+   "Máy nén khí 50L này đặt trên khung có càng kéo để móc sau xe kéo đi, hay chỉ có hai bánh nhỏ và tay cầm để đẩy trong xưởng?"
+  ],
+  "thieu": [
+   "kiểu khung (khung có bánh để xe kéo đi: 8414.40.00; bánh nhỏ đẩy tay: 8414.80.49)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:841480",
+     "trich": "- Loại khác:"
+    },
+    {
+     "id": "bieu:841440",
+     "trich": "- Máy nén không khí lắp trên khung có bánh xe di chuyển"
+    },
+    {
+     "id": "bieu:84148049",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84144000",
+     "trich": "- Máy nén không khí lắp trên khung có bánh xe di chuyển"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2020",
+  "ten": "Dàn nóng điều hòa trung tâm VRF 8HP",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8415",
+    "trich": "Máy điều hòa không khí, gồm có một quạt chạy bằng mô tơ và các bộ phận làm thay đổi nhiệt độ và độ ẩm, kể cả loại máy không điều chỉnh độ ẩm một cách riêng biệt"
+   }
+  ],
+  "cauHoi": [
+   "Dàn nóng này nhập riêng hay nhập cùng lô với các dàn lạnh; trên nhãn dàn nóng ghi công suất làm mát bao nhiêu kW?"
+  ],
+  "thieu": [
+   "công suất làm mát và lưu lượng gió của mỗi dàn lạnh (dàn nóng nhập riêng, trên 21,10 kW đến 26,38 kW: 8415.90.29, gió mỗi dàn trên 67,96 m3/phút là 8415.90.25; trên 26,38 kW: 8415.90.35 hoặc 8415.90.39); nhập cùng dàn lạnh thành hệ thống hoàn chỉnh: 8415.81 hoặc 8415.82"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:841590",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:84159029",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84159025",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84159039",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:841581",
+     "trich": "- - Kèm theo một bộ phận làm lạnh và một van đảo chiều chu trình nóng/lạnh (bơm nhiệt có đảo chiều):"
+    },
+    {
+     "id": "bieu:841582",
+     "trich": "- - Loại khác, có kèm theo bộ phận làm lạnh:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2032",
+  "ten": "Dàn nóng điều hòa trung tâm VRF 8HP, đã qua sử dụng",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8415",
+    "trich": "Máy điều hòa không khí, gồm có một quạt chạy bằng mô tơ và các bộ phận làm thay đổi nhiệt độ và độ ẩm, kể cả loại máy không điều chỉnh độ ẩm một cách riêng biệt"
+   }
+  ],
+  "cauHoi": [
+   "Dàn nóng đã qua sử dụng này nhập một mình hay kèm dàn lạnh; trên nhãn ghi công suất làm mát bao nhiêu kW?"
+  ],
+  "thieu": [
+   "công suất làm mát và lưu lượng gió của mỗi dàn lạnh (dàn nóng nhập riêng, trên 21,10 kW đến 26,38 kW: 8415.90.29, gió mỗi dàn trên 67,96 m3/phút là 8415.90.25; trên 26,38 kW: 8415.90.35 hoặc 8415.90.39); nhập cùng dàn lạnh thành hệ thống hoàn chỉnh: 8415.81 hoặc 8415.82"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:841590",
+     "trich": "- Bộ phận:"
+    },
+    {
+     "id": "bieu:84159029",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84159025",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:84159039",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:841581",
+     "trich": "- - Kèm theo một bộ phận làm lạnh và một van đảo chiều chu trình nóng/lạnh (bơm nhiệt có đảo chiều):"
+    },
+    {
+     "id": "bieu:841582",
+     "trich": "- - Loại khác, có kèm theo bộ phận làm lạnh:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2561",
+  "ten": "Bộ tản nhiệt, model 65K-50L, chất liệu hợp kim nhôm, dùng tản nhiệt cho máy ép mếch nhiệt dùng trong ngành may,kích thước 50*80*50mm,ko hiệu, NSX: YUEQING XINPING RADIATOR CO., LTD, mới 100%.",
+  "ketQua": "HOI_BAC_4",
+  "ungVien4": [
+   {
+    "nhom": "8451",
+    "trich": "Các loại máy (trừ máy thuộc nhóm 84.50) dùng để giặt, làm sạch, vắt, sấy, là hơi, ép (kể cả ép mếch), tẩy trắng, nhuộm, hồ bóng, hoàn tất, tráng phủ hoặc ngâm tẩm sợi, vải dệt hoặc hàng dệt đã hoàn thiện và các máy dùng để phết hồ lên lớp vải đế hoặc lớp vải nền khác, dùng trong sản xuất hàng trải sàn như vải sơn lót sàn; máy để quấn, tở (xả), gấp, cắt hoặc cắt hình răng cưa vải dệt"
+   },
+   {
+    "nhom": "7616",
+    "trich": "Các sản phẩm khác bằng nhôm"
+   }
+  ],
+  "vet": [],
+  "cauHoi": [
+   "Khối nhôm 65K-50L này đã khoan lỗ, cắt đúng theo vị trí lắp riêng của máy ép mếch, hay là thanh tản nhiệt có cánh bán sẵn, lắp được cho nhiều thiết bị; có gắn quạt, ống dẫn nhiệt không?"
+  ],
+  "thieu": [
+   "làm riêng cho máy hay dùng chung (dùng chung, bằng nhôm: 7616.99.90; bộ phận riêng của máy ép mếch: 8451.90.90)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "khach",
+   "khach"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:76169990",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84519090",
+     "trich": "- - Loại khác"
+    },
+    {
+     "id": "phan:XVI:cg:2:b",
+     "trich": "(b) Các bộ phận khác, nếu phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho các loại máy cụ thể, hoặc cho một số loại máy cùng nhóm (kể cả máy thuộc nhóm 84.79 hoặc 85.43) được phân loại theo nhóm của các máy cụ thể đó hoặc vào nhóm thích hợp như 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29 hoặc 85.38. Tuy nhiên, bộ phận phù hợp để chủ yếu sử dụng cho các hàng hóa thuộc các nhóm 85.17 và 85.25 đến 85.28 được phân loại vào nhóm 85.17; và bộ phận phù hợp để chỉ sử dụng hoặc chủ yếu sử dụng cho hàng hóa của nhóm 85.24 được phân loại vào nhóm 85.29;"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2586",
+  "ten": "Van bi điện đóng mở tự động XQ2014-L21B, điện áp AC220V, dùng điều khiển đóng mở van khoá nước, kt(122x80x55)mm, đk trong 2cm, chất liệu nhựa, không hiệu, NSX Wenzhou Leqiang Valve, mới 100%",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:"
+   }
+  ],
+  "cauHoi": [
+   "Van bi điện XQ2014-L21B này nối trên đường ống cấp nước của nhà, vườn, hay lắp bên trong một máy, thiết bị?"
+  ],
+  "thieu": [
+   "chỗ lắp (van trên đường ống nước: 8481.80.63; van bi khác bằng nhựa, đường kính trong 1 cm đến 2,5 cm: 8481.80.71)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "khach",
+   "khach"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84818063",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84818071",
+     "trich": "- - - - Bằng plastic và có đường kính trong từ 1 cm đến 2,5 cm"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2587",
+  "ten": "电动球阀 XQ2014-L21B",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   },
+   {
+    "bac": 6,
+    "chon": "848180",
+    "trich": "- Thiết bị khác:"
+   }
+  ],
+  "cauHoi": [
+   "Van bi điện XQ2014-L21B này nối trên đường ống cấp nước hay lắp trong máy, thiết bị; thân van bằng nhựa hay kim loại, đường kính trong bao nhiêu mm?"
+  ],
+  "thieu": [
+   "chỗ lắp, chất liệu và đường kính (van trên đường ống nước: 8481.80.63; van bi khác bằng nhựa, đường kính trong 1 cm đến 2,5 cm: 8481.80.71, còn lại: 8481.80.72)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "khach"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84818063",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84818071",
+     "trich": "- - - - Bằng plastic và có đường kính trong từ 1 cm đến 2,5 cm"
+    },
+    {
+     "id": "bieu:84818072",
+     "trich": "- - - - Loại khác"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2279",
+  "ten": "Van bi cầu (ball valve) thép không gỉ DN25",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   }
+  ],
+  "cauHoi": [
+   "Van bi inox DN25 này nối trên đường ống dẫn nước, trên đường ống khí, hơi, dầu, hoá chất, hay nằm trong mạch dầu thuỷ lực, khí nén của máy?"
+  ],
+  "thieu": [
+   "loại đường ống van lắp vào (van đường ống nước: 8481.80.63; van bi khác không bằng nhựa: 8481.80.72; van dùng trong truyền động dầu thuỷ lực, khí nén: 8481.20)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84818063",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84818072",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:848120",
+     "trich": "- Van dùng trong truyền động dầu thủy lực hoặc khí nén:"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "t84:2288",
+  "ten": "Van bi 3 chiều (3-way ball valve) thép không gỉ",
+  "ketQua": "DUNG_HOI",
+  "ungVien4": [],
+  "vet": [
+   {
+    "bac": 4,
+    "chon": "8481",
+    "trich": "Vòi, van và các thiết bị tương tự dùng cho đường ống, thân nồi hơi, bể chứa hoặc các loại tương tự, kể cả van giảm áp và van điều chỉnh bằng nhiệt"
+   }
+  ],
+  "cauHoi": [
+   "Van bi 3 chiều này lắp trên đường ống dẫn nước, trên đường ống khí, hơi, dầu, hoá chất, hay nằm trong mạch dầu thuỷ lực, khí nén của máy?"
+  ],
+  "thieu": [
+   "loại đường ống van lắp vào (van đường ống nước: 8481.80.63; van nhiều cửa khác không bằng nhựa: 8481.80.79; van dùng trong truyền động dầu thuỷ lực, khí nén: 8481.20)"
+  ],
+  "moHinh": [
+   "nguoi-doc-thu-ba"
+  ],
+  "cach": "SOAT_TRUC_TIEP_NGUON",
+  "nguonTen": [
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products",
+   "loai-khac-products"
+  ],
+  "canCuCau": [
+   [
+    {
+     "id": "bieu:84818063",
+     "trich": "- - - Loại khác"
+    },
+    {
+     "id": "bieu:84818079",
+     "trich": "- - - - Loại khác"
+    },
+    {
+     "id": "bieu:848120",
+     "trich": "- Van dùng trong truyền động dầu thủy lực hoặc khí nén:"
     }
    ]
   ]

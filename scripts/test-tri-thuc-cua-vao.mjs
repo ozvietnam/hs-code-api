@@ -29,8 +29,8 @@ ca('1 lượt: móng tay giả có ketLuan 39269099, căn cứ, giả định "b
 {
   const { kiemVet } = require('../lib/tri-thuc/kiem-vet.js');
   const { napThucThe } = require('../lib/tri-thuc/thuc-the.js');
-  const chuaDat = await timTriThuc('Khung treo tranh ảnh');
-  ca('vết chưa đạt: khung treo tranh ảnh khai daKiemVet=false, hướng dẫn nói là mã gợi ý và phải đối chiếu, không nói đủ căn cứ',
+  const chuaDat = await timTriThuc('Móc khóa hình sinh vật biển');
+  ca('vết chưa đạt: móc khóa hình sinh vật biển khai daKiemVet=false, hướng dẫn nói là mã gợi ý và phải đối chiếu, không nói đủ căn cứ',
     chuaDat.ketLuan && chuaDat.ketLuan.daKiemVet === false && /Mã gợi ý từ từ điển: 39269099/.test(chuaDat.huongDan) && /đối chiếu chú giải/.test(chuaDat.huongDan)
     && !/Đủ căn cứ|Không cần gọi thêm công cụ/.test(chuaDat.huongDan));
   const datVet = await timTriThuc('Pallet thép');
@@ -277,11 +277,11 @@ for (const q of ['Dây đai', 'Gối đỡ', 'Dây thun TPU']) {
 // Tên trọng tài (2/3 mô hình mạnh) trùng hẳn tên -> kết luận; tên cần hỏi trùng hẳn tên -> hỏi khách đúng câu hỏi, không kết luận.
 const tt1 = await timTriThuc('Bình nhựa rỗng');
 ca('trọng tài: "Bình nhựa rỗng" -> ketLuan 39233090', tt1.ketLuan?.ma === '39233090');
-// M-88 lô 2 (QT 01/12): Ch.39 chốt "Giá đỡ kẹp điện thoại xe ô tô" 39269099 (nhựa), Ch.73 chốt "Giá đỡ kẹp điện thoại" 73269099
-// (kim loại). Câu khách không nói chất liệu thì chất liệu quyết nhóm (39.26 hay 73.26) -> không tự kết luận, cả hai thực thể có mặt.
-const tt1b = await timTriThuc('Giá đỡ kẹp điện thoại xe ô tô');
-ca('trọng tài NGUOC: "Giá đỡ kẹp điện thoại xe ô tô" (Ch.39 nhựa / Ch.73 kim loại, khác mã) -> không ketLuan, có cả 39269099 và 73269099',
-  !tt1b.ketLuan && tt1b.thucThe.some((x) => x.chot?.ma === '39269099') && tt1b.thucThe.some((x) => x.chot?.ma === '73269099'));
+// M-88 lô 2 (QT 01/12): Ch.39 chốt "Bồn tắm hình oval" 39221011 (nhựa), Ch.69 chốt "Bồn tắm" 69101000 (gốm sứ). Câu khách không
+// nói chất liệu thì chất liệu quyết nhóm (39.22 hay 69.10) -> không tự kết luận, cả hai thực thể có mặt.
+const tt1b = await timTriThuc('Bồn tắm hình oval');
+ca('trọng tài NGUOC: "Bồn tắm hình oval" (Ch.39 nhựa / Ch.69 gốm sứ, khác mã) -> không ketLuan, có cả 39221011 và 69101000',
+  !tt1b.ketLuan && tt1b.thucThe.some((x) => x.chot?.ma === '39221011') && tt1b.thucThe.some((x) => x.chot?.ma === '69101000'));
 const goi = await timTriThuc('Gối đỡ');
 ca('hỏi: "Gối đỡ" -> không ketLuan, hoiKhach bậc 4 có câu hỏi, ứng viên 84.83 và 39.26, huongDan bảo HỎI KHÁCH',
   !goi.ketLuan && goi.hoiKhach?.bac === 4 && goi.hoiKhach.cauHoi.length > 0 && goi.hoiKhach.ungVien.includes('bieu:8483') && goi.hoiKhach.ungVien.includes('bieu:3926')
@@ -498,7 +498,7 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
   ca('phễu NGUOC: "Hạt dao bào gỗ" chỉ trùng một phần tên -> không kết luận', !rDaoPhan.ketLuan);
   const rDaoNhua = await timTriThucKemCongVaPheu('Hạt dao bào', { ...caPheu, thongTinB0: { chatLieu: 'nhựa' } });
   ca('phễu NGUOC: "Hạt dao bào" kèm chất liệu nhựa trái giả định thép của mục -> không kết luận', !rDaoNhua.ketLuan);
-  for (const q of ['Dây Curoa', 'Khung treo tranh ảnh']) {
+  for (const q of ['Dây Curoa', 'Móc khóa hình sinh vật biển']) {
     ca(`phễu NGUOC: "${q}" trùng y tên nhưng vết của mục chưa đạt kiemVet -> vẫn theo phễu`, !(await timTriThucKemCongVaPheu(q, caPheu)).ketLuan);
   }
   {
@@ -552,17 +552,17 @@ ca('8485: "Máy cưa xích" — tên khác BO_TRO (một mô hình) của dòng 
     && (rPlcAll.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('8538'));
 
   // Điểm 3 (QT #2827/#2833): kemPheu7Kenh=true luôn chạy phễu và thách thức ketLuan 1 kênh khi phễu có nhóm khác
-  const rKhungPheu = await timTriThucKemCongVaPheu('Khung treo tranh ảnh', { kemPheu7Kenh: true });
-  ca('Điểm 3: kemPheu7Kenh trên mục chưa đạt vết "Khung treo tranh ảnh" thu hồi ketLuan 39269099, gắn ketLuanBiPheuThuThach + giữ ungVienPheu7Kenh',
-    !rKhungPheu.ketLuan
-    && rKhungPheu.ketLuanBiPheuThuThach?.maCu === '39269099'
-    && rKhungPheu.ketLuanBiPheuThuThach?.nhom4Cu === '3926'
-    && Array.isArray(rKhungPheu.ketLuanBiPheuThuThach?.nhom4CanhTranh)
-    && rKhungPheu.ketLuanBiPheuThuThach.nhom4CanhTranh.includes('4911')
-    && /goi_bac/.test(rKhungPheu.huongDan)
-    && /Quy tắc 1/.test(rKhungPheu.huongDan)
-    && (rKhungPheu.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('3926')
-    && Buffer.byteLength(JSON.stringify(rKhungPheu)) <= TRAN);
+  const rMocPheu = await timTriThucKemCongVaPheu('Móc khóa hình sinh vật biển', { kemPheu7Kenh: true });
+  ca('Điểm 3: kemPheu7Kenh trên mục chưa đạt vết "Móc khóa hình sinh vật biển" thu hồi ketLuan 39269099, gắn ketLuanBiPheuThuThach + giữ ungVienPheu7Kenh',
+    !rMocPheu.ketLuan
+    && rMocPheu.ketLuanBiPheuThuThach?.maCu === '39269099'
+    && rMocPheu.ketLuanBiPheuThuThach?.nhom4Cu === '3926'
+    && Array.isArray(rMocPheu.ketLuanBiPheuThuThach?.nhom4CanhTranh)
+    && rMocPheu.ketLuanBiPheuThuThach.nhom4CanhTranh.includes('8301')
+    && /goi_bac/.test(rMocPheu.huongDan)
+    && /Quy tắc 1/.test(rMocPheu.huongDan)
+    && (rMocPheu.ungVienPheu7Kenh?.dsMaNhom4 || []).includes('3926')
+    && Buffer.byteLength(JSON.stringify(rMocPheu)) <= TRAN);
   const rMtgPheu = await timTriThucKemCongVaPheu('móng tay giả', { kemPheu7Kenh: true });
   ca('Điểm 3 NGUOC: "móng tay giả" trùng y tên mục đã đạt kiemVet -> giữ ketLuan 39269099 dù phễu có 3304',
     rMtgPheu.ketLuan?.ma === '39269099' && rMtgPheu.ketLuan.daKiemVet === true && !rMtgPheu.ketLuanBiPheuThuThach

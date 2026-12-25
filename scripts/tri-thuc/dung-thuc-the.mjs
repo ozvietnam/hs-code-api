@@ -803,6 +803,8 @@ const lucCacNguon = [...GPU.values(), ...KQ.values()].map((o) => luocLuc(o.luc))
 const LUC = LUC_EP || lucCacNguon[lucCacNguon.length - 1] || null;
 // Mục hai mô hình đã đọc hết câu loại trừ và dòng anh em, không thấy câu nào chặn (scripts/tri-thuc/soat-loai-tru.mjs): bù vết cho đủ bậc.
 // Dòng có `loaiBo` là mục người đọc lại đã bác: giữ trong tệp nguồn để lần gom sau không nhận lại.
+// Bác một mục thì chuyển nó khỏi ten-thi-truong[-trong-tai]-<CH>.json sang ten-thi-truong-can-hoi-<CH>.json kèm câu hỏi dữ kiện, để bước 6c dựng thành
+// mục hỏi khách không chốt; để lại chỗ cũ thì mã đã bác vẫn ra tới khách (test-soat-loai-tru.mjs giữ điều này).
 const SOAT = new Map(fs.existsSync(TEP_SOAT) ? fs.readFileSync(TEP_SOAT, 'utf8').split('\n').filter(Boolean).map((d) => JSON.parse(d)).filter((x) => !x.loaiBo).map((x) => [x.id, x]) : []);
 const chotDaSoat = (tt) => {
   const s = tt.chot && SOAT.get(tt.id);
