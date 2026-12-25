@@ -198,7 +198,7 @@
       "loai": "cong-tac",
       "doiQuyetDinhLLM": false,
       "chu": "GĐ hs-code-api",
-      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) và dấu giá trị mọi biến trong bảng này (trừ loại bi-mat) nên đổi engine hay đổi một công tắc là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
+      "mucDich": "Đệm chặt cho /api/classify (PR #2735): không ghi và không trả lại kết quả tạm thời (nextAction RETRY, engine.error, llmError, degraded, không mã); khoá đệm gắn dấu động cơ (dc:<commit> hoặc băm mã lib/+api/) và dấu giá trị mọi biến trong bảng này (trừ loại bi-mat, thong-tin) và biến chọn mô hình nên đổi engine hay đổi một công tắc là đệm cũ hết hiệu lực. Không đổi lời LLM, chỉ đổi việc dùng lại kết quả cũ.",
       "chungCu": {
         "tep": "lib/classify-cache.js",
         "doan": "return /^(on|1|true)$/i.test(String(process.env.HS_CLASSIFY_CACHE_CHAT || '').trim());"
