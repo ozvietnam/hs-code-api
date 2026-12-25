@@ -362,6 +362,7 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   const muc = (await dongThue('44191200')).warnings.legalDocs.map((d) => d.section).filter(Boolean);
   check('chữ Biểu gõ "QSD cấp NK" ra khách là "cấm" ở mọi ô của tra thuế', /QSD cấm NK/.test(hienHanh) && /QSD cấm NK/.test(muc) && !/QSD cấp/.test(hienHanh + muc), [hienHanh, muc]);
   const cu = await dongThue('84713020');
+  check('"SP CNTT ĐQSD cấm NK" viết lại thành "SP CNTT ĐÃ QUA SỬ DỤNG", không thừa chữ Đ', /SP CNTT ĐÃ QUA SỬ DỤNG bị cấm/.test(cu.warnings.summary), cu.warnings.summary);
   check('không tên kho nội bộ trong câu chính sách', cu.policyLines.some((l) => l.rule === 'CS_VB_HET_HIEU_LUC') && !/oz-wiki/.test(cu.policyLines.map((l) => l.text + l.reasonVi) + cu.policyBasisReview.noteVi));
 }
 
