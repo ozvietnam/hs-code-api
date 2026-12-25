@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+// scripts/test-ban-chat-hai-phieu-net.mjs — kiểm công cụ hai phiếu đọc nét bản chất (doc-net-gpu.mjs, so-hai-phieu-net.mjs). 0 LLM, không mạng.
+import assert from 'node:assert/strict';
+import { CA_BAY_NET, chiaChuLuat, docTraLoiNet, gopPhan, nhomTheoToKhai, taoDong, taoLoiNhac, taoVao } from './ban-chat/doc-net-gpu.mjs';
+import { createRequire } from 'node:module';
+import { dungTheChoNhom, cacNhom, xacNhanKhongDung } from './ban-chat/kho-the.mjs';
+import { chamPhieuNet, soHaiPhieuNet } from './ban-chat/so-hai-phieu-net.mjs';
+
+const require = createRequire(import.meta.url);
+const { timNetTrongTenDong } = require('../lib/ban-chat/net-trong-ten-dong.js');
+const { dungThe, netDuocHoiTaiBac } = require('../lib/ban-chat/the-ban-chat.js');
+let dat = 0; let truot = 0;
+const ca = (ten, f) => { try { f(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { truot += 1; console.log(`FAIL ${ten}: ${e.message}`); } };
+const CHU = [{ ma: '0001', trich: 'Bơm' }, { ma: '000110', trich: 'Hoạt động bằng điện' }];
+const NET = [{ id: 'lamViec', doiChung: null }, { id: 'chatLieu', doiChung: null }];
+const tra = (net) => JSON.stringify({ net });
+
+ca('câu trích nằm nguyên văn thì nhận, sai mã thì sửa về dòng chứa nó', () => {
+  const k = docTraLoiNet(tra([{ id: 'lamViec', traLoi: 'CO', ma: '9999', truc: 'lamViec.nguonNangLuong', trich: 'bằng điện' }, { id: 'chatLieu', traLoi: 'KHONG' }]), NET, CHU);
+  assert.deepEqual(k[0], { id: 'lamViec', traLoi: 'CO', ma: '000110', truc: 'lamViec.nguonNangLuong', trich: 'bằng điện' });
+  assert.equal(k[1].traLoi, 'KHONG');
+});
+ca('câu trích bịa thì không được tính là CÓ', () => {
+  assert.equal(docTraLoiNet(tra([{ id: 'chatLieu', traLoi: 'CO', ma: '0001', trich: 'bằng thép' }]), NET, CHU)[1].traLoi, 'CO_KHONG_CHUNG');
+});
+ca('trục của nét khác thì bỏ trục, không bỏ câu trả lời', () => {
+  const k = docTraLoiNet(tra([{ id: 'lamViec', traLoi: 'CO', ma: '000110', truc: 'chatLieu.vatLieu', trich: 'bằng điện' }]), NET, CHU)[0];
+  assert.equal(k.traLoi, 'CO'); assert.equal(k.truc, null);
+});
+ca('mô hình ghi id trục vào ô id thì vẫn nhận về đúng nét; id lạ thì bỏ', () => {
+  const k = docTraLoiNet(tra([{ id: 'lamViec.nguonNangLuong', traLoi: 'CO', ma: '000110', trich: 'bằng điện' }, { id: 'la.x', traLoi: 'CO', trich: 'Bơm' }]), NET, CHU);
+  assert.equal(k[0].traLoi, 'CO'); assert.equal(k[0].truc, 'lamViec.nguonNangLuong'); assert.equal(k[1].traLoi, 'BO_SOT');
+});
+ca('nhiều cụm nối bằng chấm phẩy: nhận cụm khớp nguyên văn đầu tiên, không cụm nào khớp thì vẫn thiếu chứng', () => {
+  const mot = (trich) => docTraLoiNet(tra([{ id: 'lamViec', traLoi: 'CO', ma: '', trich }]), NET, CHU)[0];
+  assert.deepEqual([mot('chạy hơi; bằng điện').traLoi, mot('chạy hơi; bằng điện').trich], ['CO', 'bằng điện']); assert.equal(mot('chạy hơi; bằng gỗ').traLoi, 'CO_KHONG_CHUNG');
+});
+ca('bỏ sót nét thì ghi BO_SOT, không coi là KHÔNG', () => assert.equal(docTraLoiNet(tra([]), NET, CHU)[0].traLoi, 'BO_SOT'));
+ca('chữ không phải JSON thì trả null để gọi lại', () => assert.equal(docTraLoiNet('xin lỗi', NET, CHU), null));
+ca('gộp phần: một phần CÓ là CÓ; KHÔNG chỉ khi mọi phần KHÔNG', () => {
+  const n = [NET[0]]; const co = [{ id: 'lamViec', traLoi: 'CO', ma: '000110', trich: 'x' }]; const khong = [{ id: 'lamViec', traLoi: 'KHONG' }]; const sot = [{ id: 'lamViec', traLoi: 'BO_SOT' }];
+  assert.equal(gopPhan(n, [khong, co])[0].traLoi, 'CO'); assert.equal(gopPhan(n, [khong, khong])[0].traLoi, 'KHONG'); assert.equal(gopPhan(n, [khong, sot])[0].traLoi, 'BO_SOT');
+});
+ca('chia chữ luật dài không mất dòng nào', () => {
+  const ds = Array.from({ length: 50 }, (_, i) => ({ ma: String(i), trich: 'a'.repeat(300) })); const p = chiaChuLuat(ds, 1000);
+  assert.ok(p.length > 1); assert.deepEqual(p.flat(), ds);
+});
+ca('lời nhắc không lộ ô đối chứng', () => {
+  const d = taoDong('8517'); assert.ok(d.net.some((n) => n.doiChung === 'KHONG'));
+  assert.ok(!JSON.stringify(taoLoiNhac(d.net, d.chuLuat)).includes('doiChung'));
+});
+ca('nhóm người soát đã ký đủ: đối chứng 3926 cách làm việc là CÓ', () => assert.equal(taoDong('3926').net.find((n) => n.id === 'lamViec').doiChung, 'CO'));
+ca('xếp nhóm theo tờ khai: nhiều trước, đủ mọi sổ tay', () => { const x = nhomTheoToKhai(); assert.equal(x.length, 1269); assert.ok(x[0].soToKhai >= x[49].soToKhai); });
+
+const vao = taoVao(['8501']);
+const dungHet = vao.map((d) => ({ id: d.id, net: d.net.map((n) => ({ id: n.id, traLoi: n.doiChung || 'KHONG', truc: null })) }));
+ca('phiếu đúng hết đối chứng thì đạt', () => assert.deepEqual(chamPhieuNet(vao, dungHet).loi, []));
+ca('sai một ca bẫy thì trượt', () => {
+  const sai = structuredClone(dungHet); const k = sai.find((x) => x.id === CA_BAY_NET[0].id); k.net[0].traLoi = 'CO';
+  assert.ok(chamPhieuNet(vao, sai).loi.some((x) => x.startsWith('ca bẫy')));
+});
+ca('phiếu rỗng thì trượt', () => assert.ok(chamPhieuNet(vao, []).loi.length >= 1));
+ca('so hai phiếu: cùng CÓ, cùng KHÔNG, lệch, thiếu', () => {
+  const v = [{ id: 'net:x', nhom: 'x', net: ['a', 'b', 'c', 'd'].map((id) => ({ id, doiChung: null })) }];
+  const p = (o) => [{ id: 'net:x', net: Object.entries(o).map(([id, traLoi]) => ({ id, traLoi, truc: 't' })) }];
+  const k = soHaiPhieuNet(v, p({ a: 'CO', b: 'KHONG', c: 'CO', d: 'KHONG' }), p({ a: 'CO', b: 'KHONG', c: 'CO_KHONG_CHUNG' }));
+  assert.deepEqual(k.o.map((x) => x.ketLuan), ['CO_HAI_PHIEU', 'KHONG_HAI_PHIEU', 'LECH', 'LECH']);
+});
+
+// ---- Nét trong tên phân nhóm và dòng thuế ----
+const netCua = (t) => t.split('.')[0];
+const dongThu = (nhom, ma, chu) => timNetTrongTenDong(nhom, [{ ma, nguyenVan: chu }], netCua);
+ca('tên phân nhóm tự nêu nét thì ghi đúng mã, bậc và câu', () => {
+  const k = dongThu('7407', '740710', '- Bằng đồng tinh luyện:');
+  assert.equal(k.chatLieu[0].ma, '740710'); assert.equal(k.chatLieu[0].bac, 6); assert.equal(k.chatLieu[0].trich, 'Bằng đồng tinh luyện:'); assert.ok(k.cheBien);
+});
+ca('lời nhắc tới vật khác không tính là nét của món hàng', () => {
+  for (const [nhom, ma, chu] of [['4016', '40169320', 'loại dùng cho xe có động cơ'], ['3405', '340520', 'bảo quản đồ nội thất bằng gỗ, sàn gỗ'],
+    ['9603', '960321', 'bàn chải dùng cho răng mạ'], ['8519', '85192010', 'Máy ghi hoạt động bằng đồng xu'], ['3204', '320411', 'Thuốc nhuộm phân tán']]) {
+    const k = dongThu(nhom, ma, chu); assert.ok(!k.lamViec && !k.chatLieu && !k.cheBien, `${nhom}: ${JSON.stringify(k)}`);
+  }
+});
+ca('sáu ô QT chỉ ra khi soát #3378 không lấy từ tên dòng', () => {
+  for (const [n, id] of [['3405', 'chatLieu'], ['7326', 'dang'], ['0813', 'dang'], ['9101', 'dang'], ['8606', 'dang'], ['3825', 'congDung']]) assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', `${n}.${id}`);
+});
+ca('mã của nhóm khác hoặc sai dạng thì bỏ', () => assert.deepEqual(timNetTrongTenDong('7407', [{ ma: '740810', nguyenVan: 'Bằng đồng' }, { ma: 'x', nguyenVan: 'Bằng đồng' }, null], netCua), {}));
+ca('thẻ 9102: nét cách làm việc thấy từ tên phân nhóm, chỉ hỏi ở bậc 6', () => {
+  const t = dungTheChoNhom('9102'); assert.equal(t.net.lamViec.trangThai, 'CO'); assert.equal(t.net.lamViec.bacSomNhat, 6);
+  assert.equal(netDuocHoiTaiBac(t, 'lamViec', 6), true); assert.equal(netDuocHoiTaiBac(t, 'lamViec', 4), false);
+});
+ca('nơi gọi không truyền tên dòng (đường khách) thì thẻ như cũ', () => assert.equal(dungThe('9102', {}, {}).net.lamViec.trangThai, 'CHUA_THAY'));
+ca('chữ ký người soát ở 3926 không bị nguồn máy thay', () => assert.ok(dungTheChoNhom('3926').net.lamViec.nguoiSoatThay));
+ca('toàn kho: nguồn mới không ngược với ô người soát đã ghi không dùng, chỉ lấp ô trống', () => {
+  const ky = xacNhanKhongDung();
+  for (const n of cacNhom()) for (const [id, x] of Object.entries(dungTheChoNhom(n).net)) {
+    if (x.trongTenDong.length) assert.ok(!x.soDieuKien && !x.trongLoiVanNhom.length && !(ky[n] || {})[id], `${n}.${id}`);
+  }
+});
+
+console.log(`test-ban-chat-hai-phieu-net: ${dat} passed, ${truot} failed`);
+process.exit(truot ? 1 : 0);
