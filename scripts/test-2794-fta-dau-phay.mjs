@@ -90,15 +90,15 @@ check(
   lookupEvfta?.fta?.totNhat,
 );
 
-const rcepDWin = ftaChoXuatXu('63090000', 'JP', { now: NGAY });
+const jp6309 = ftaChoXuatXu('63090000', 'JP', { now: NGAY });
 check(
-  '63090000 (JP): RCEP-D 54,5 < MFN 100 thắng làm totNhat',
-  rcepDWin?.mfn === 100
-    && rcepDWin?.totNhat?.fta === 'rcepD'
-    && rcepDWin?.totNhat?.rate === 54.5
-    && typeof rcepDWin?.totNhat?.rate === 'number'
-    && !rcepDWin?.totNhat?.higherThanMfn,
-  rcepDWin?.totNhat,
+  '63090000 (JP): CPTPP 43,7 < RCEP-D 54,5 < MFN 100, CPTPP thắng làm totNhat',
+  jp6309?.mfn === 100
+    && jp6309?.ftaList?.find((f) => f.fta === 'rcepD')?.rate === 54.5
+    && jp6309?.totNhat?.fta === 'cptpp'
+    && jp6309?.totNhat?.rate === 43.7
+    && !jp6309?.totNhat?.higherThanMfn,
+  jp6309?.totNhat,
 );
 
 // 3. lib/acfta.js: dấu phẩy thập phân + loại trừ + so sánh MFN dấu phẩy
@@ -160,11 +160,12 @@ for (const sample of ['2,7; M: 5,4', '5/7,5', '*/0', 'Q']) {
   );
 }
 
-const cptppComplex = ftaChoXuatXu('02031100', 'AU')?.ftaList?.find((f) => f.fta === 'cptpp');
+// Cùng chuỗi đó ở đúng cột CPTPP thì đọc được: "M:" là mức riêng của Mê-hi-cô (ca đầy đủ ở test-fta.mjs).
+const cptppUc = ftaChoXuatXu('02031100', 'AU', { now: NGAY })?.ftaList?.find((f) => f.fta === 'cptpp');
 check(
-  '02031100 (AU) cptpp ("2,7; M: 5,4") vẫn needsReview=true, rate=null',
-  cptppComplex?.needsReview === true && cptppComplex?.rate === null,
-  cptppComplex,
+  '02031100 (AU) cptpp ("2,7; M: 5,4") → 2.7, không cần tra',
+  cptppUc?.rate === 2.7 && cptppUc?.eligible === true && !cptppUc?.needsReview,
+  cptppUc,
 );
 
 // 5. Quét toàn bộ bieu-chinh.jsonl.gz trên mọi khoá thuộc FTA_DEFS
