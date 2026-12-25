@@ -125,18 +125,7 @@ function docJsonl(duongDan) {
     .map((l) => JSON.parse(l));
 }
 
-let _chuGiaiHeading = null;
-function tenNhom4(h4) {
-  if (!_chuGiaiHeading) {
-    try {
-      _chuGiaiHeading = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-heading.json'), 'utf8'));
-    } catch {
-      _chuGiaiHeading = {};
-    }
-  }
-  const ten = _chuGiaiHeading[h4]?.ten_nhom || '';
-  return String(ten).replace(/^\d{2}\.\d{2}\s*[-–]?\s*/, '').trim();
-}
+const tenNhom4 = (h4) => require('../lib/hs-tree.js').nodeOf(h4)?.tenVi || '';
 
 /** Chuẩn hoá một dòng ca thử (hỗ trợ cả khuôn de-rieng/van và khuôn 4so-v1/v2/v3). */
 export function chuanHoaCa(row, idx = 0) {

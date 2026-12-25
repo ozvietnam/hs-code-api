@@ -5,7 +5,7 @@
  * Vì sao có script riêng (#1109, OZV-374): Chương 98 không đi được đường soạn thường.
  *   - `scripts/gen-so-tay-lo.mjs:90` LOẠI HẲN chương 98 khỏi danh sách lô (`!h.startsWith('98')`) ⇒ không bao giờ có lô giao ngoài.
  *   - `scripts/build-so-tay.mjs` cần một lượt AI (hoặc `--tu-tep`) cho mỗi nhóm; chương 98 KHÔNG có chú giải nhóm
- *     (`data/chu-giai-heading.json` có khoá 98xx nhưng trường `nhom` trống), KHÔNG có tên WCO, KHÔNG có SEN ⇒ nguồn duy nhất
+ *     (chú giải chi tiết HS 2022 không có nhóm 98xx), KHÔNG có tên WCO, KHÔNG có SEN ⇒ nguồn duy nhất
  *     là chính biểu thuế Tổng cục (`tax.<mã>` + `tuongUng.<mã>` của `lib/so-tay.js#sourcesFor`). AI không thêm được gì.
  *   - `--ap-dung` của `scripts/so-hoa-ranh-gioi.mjs:263` đọc THẲNG `data/so-tay/<nhóm>.json` ⇒ chưa có tệp thì ENOENT,
  *     nên 35 bản DUYET của lô L33 (PR #1230) nằm mồ côi: đúng trạng thái, vô hại, nhưng chưa nối vào đường chạy.

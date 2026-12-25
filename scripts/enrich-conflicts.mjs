@@ -4,7 +4,7 @@
  *
  * For each stub entry in conflicts.json, builds context from:
  *   - tax.json (product name)
- *   - chu-giai-heading.json (phan_biet of parent heading)
+ *   - data/luat-goc/nhom.jsonl (verbatim explanatory note of the parent heading, via lib/chu-giai-goc.js)
  *   - precedents.json (TB-TCHQ cases showing real classifications)
  *
  * Usage:
@@ -17,13 +17,14 @@
 
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const CONFLICTS_PATH = path.join(ROOT, 'data', 'conflicts.json');
 const TAX_PATH = path.join(ROOT, 'data', 'tax.json');
-const CHG_PATH = path.join(ROOT, 'data', 'chu-giai-heading.json');
+const { vanBanNhom } = createRequire(import.meta.url)('../lib/chu-giai-goc.js');
 const PREC_PATH = path.join(ROOT, 'data', 'precedents.json');
 
 const SYSTEM_PROMPT = `Bạn là chuyên gia phân loại hàng hóa hải quan Việt Nam theo HS 2022.
@@ -93,7 +94,6 @@ async function main() {
 
   const conflicts = load(CONFLICTS_PATH);
   const tax = load(TAX_PATH);
-  const cgh = load(CHG_PATH);
   const prec = load(PREC_PATH);
 
   // Only process entries without confusedWith populated
@@ -115,7 +115,6 @@ async function main() {
   await runPool(todo, opts.concurrency, async (hs, idx) => {
     const entry = conflicts[hs];
     const h4 = hs.slice(0, 4);
-    const heading = cgh[h4] || {};
     const taxEntry = tax[hs] || {};
     const precedents = (prec[hs] || []).slice(0, 4).map((p) => ({
       tb: p.tbTchqNumber,
@@ -129,8 +128,7 @@ async function main() {
       tenHang: (taxEntry.vn || '').slice(0, 120),
       riskLevel: entry.riskLevel,
       heading: h4,
-      phanBietNhom: (heading.phan_biet || '').slice(0, 200),
-      tinhChatNhom: (heading.tinh_chat || '').slice(0, 120),
+      chuGiaiNhom: vanBanNhom(h4).replace(/\s+/g, ' ').slice(0, 320),
       tbTchqSamples: precedents,
     };
 
