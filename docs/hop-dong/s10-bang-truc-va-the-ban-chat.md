@@ -86,7 +86,7 @@ Ba trạng thái của một nét (thẻ `the-ban-chat@2`). Bản `@1` chỉ có
 | `CHUA_THAY` | Máy chưa thấy và chưa ai kiểm. **Không** có nghĩa là nhóm không dùng nét này | Máy chưa thấy, chưa kiểm |
 | `KHONG_DUNG` | Người soát đã xác nhận nhóm không dùng nét này. Chỉ có khi `data/ban-chat/ghi-de-tay.json`, khoá `xacNhanKhongDung`, có tên người soát và ngày soát | Không dùng (người soát … xác nhận ngày …) |
 
-Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 7 ô `KHONG_DUNG` và chỉ ra 1 ô máy sót; lúc đó còn 3.968 trên 6.345 ô nét là `CHUA_THAY`. Từ 25/12/2026 thẻ đọc thêm tên phân nhóm và dòng thuế: 213 ô có chữ biểu chỉ ra, còn **3.755** ô `CHUA_THAY` (1.251 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). Ngày 26/12/2026 thêm 653 ô từ lượt hai mô hình đọc cả kho: còn **3.102** ô `CHUA_THAY` ở 1.245 thẻ; 24 thẻ đã đầy đủ, trong đó có cả 5 nhóm thử. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
+Máy không tự ghi `KHONG_DUNG`. Lời xác nhận thiếu tên hoặc thiếu ngày không có giá trị. Nét máy đã thấy thì lời xác nhận ngược lại không thắng. Câu "Nét nhóm không dùng thì ghi rõ" ở ADR-0023 mục 5 hiểu là không dùng **đã được người kiểm**. Ngày 24/12/2026 CEO xác nhận 7 ô `KHONG_DUNG` và chỉ ra 1 ô máy sót; lúc đó còn 3.968 trên 6.345 ô nét là `CHUA_THAY`. Từ 25/12/2026 thẻ đọc thêm tên phân nhóm và dòng thuế: 213 ô có chữ biểu chỉ ra, còn **3.755** ô `CHUA_THAY` (1.251 trên 1.269 thẻ có ít nhất một ô như vậy; 228 thẻ trong đó còn điều kiện chưa xếp trục). Ngày 26/12/2026 thêm 652 ô từ lượt hai mô hình đọc cả kho: còn **3.103** ô `CHUA_THAY` ở 1.245 thẻ; 24 thẻ đã đầy đủ, trong đó có cả 5 nhóm thử. Thẻ có thêm `netChuaThay` (danh sách nét ở trạng thái đó) bên cạnh `netDung`.
 
 Lời "có dùng, máy sót" nằm ở khoá `xacNhanCoDung` của cùng tệp, chỉ người soát được ghi. Phải đủ: trục thuộc đúng nét, mã 6 hoặc 8 số của nhóm, cụm từ có nguyên văn trong ô `trich` của mã đó trong sổ tay, tên người soát, ngày. Sai một điều thì lời không có giá trị, nét giữ trạng thái cũ. Có chữ luật chỉ ra thì "có dùng" thắng "không dùng". Lời này không cộng vào số điều kiện, và nét chỉ được hỏi ở đúng bậc của mã đã chỉ. Ca đầu tiên: `3926`, nét cách làm việc, dòng 39269020 "kéo bằng tay".
 
@@ -104,7 +104,7 @@ Lô 3 (52 nhóm hay gặp nhất trong tờ khai) cả hai mô hình đạt cổ
 
 Trên 3.755 ô chưa kiểm: 779 ô hai phiếu cùng nói có, 2.452 ô cùng nói không, 524 ô lệch.
 
-- **Cùng nói có:** Claude đọc lại từng ô, bỏ 126, nhận 653. Ô bị bỏ là chữ có thật nhưng sai nét: "in batik" bị xếp vào cách làm việc, "dung tích" là kích thước, tỷ lệ khối lượng là thành phần, vật liệu mà máy gia công không phải chất liệu của máy. Ghi ở `data/ban-chat/net-hai-phieu.json` kèm danh sách đã bỏ. Chưa có người soát hải quan.
+- **Cùng nói có:** Claude đọc lại từng ô, bỏ 127, nhận 652. Ô bị bỏ là chữ có thật nhưng sai nét: "in batik" bị xếp vào cách làm việc, "dung tích" là kích thước, tỷ lệ khối lượng là thành phần, vật liệu mà máy gia công không phải chất liệu của máy. Ghi ở `data/ban-chat/net-hai-phieu.json` kèm danh sách đã bỏ. Chưa có người soát hải quan.
 - **Cùng nói không:** không ghi vào thẻ. 1.139 ô chắc nhất gom thành ba cụm cho người soát ở `docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung.md`. Nét cách làm việc là chỗ mô hình hay sót nhất (13/153 ô đã biết).
 - **Lệch:** giữ `CHUA_THAY`.
 
@@ -124,7 +124,7 @@ Số đo toàn kho:
 | Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm |
 |---|---|---|---|---|---|---|
 | 1. Chất liệu | 806 | 462 | 1 | 385 | 337 | 163 |
-| 2. Dạng tồn tại và kích thước | 875 | 394 | 0 | 425 | 359 | 188 |
+| 2. Dạng tồn tại và kích thước | 874 | 395 | 0 | 425 | 359 | 188 |
 | 3. Công dụng | 673 | 596 | 0 | 415 | 238 | 118 |
 | 4. Cách làm việc | 210 | 1.056 | 3 | 125 | 62 | 35 |
 | 5. Quy trình sản xuất, mức độ chế biến | 672 | 594 | 3 | 290 | 416 | 225 |
