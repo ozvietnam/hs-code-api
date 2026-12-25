@@ -203,8 +203,9 @@
   footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: .9rem; }
   footer .fl { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+  @media (max-width: 960px) { .nav-links { gap: 11px; font-size: .84rem; } .nav-links a, .brand { white-space: nowrap; } }
+  @media (max-width: 800px) { .nav-links a:not(.btn) { display: none; } }
   @media (max-width: 720px) {
-    .nav-links a:not(.btn) { display: none; }
     .fb-grid { grid-template-columns: 1fr; }
     .scroll-tbl thead th { position: sticky; top: 0; }
   }
