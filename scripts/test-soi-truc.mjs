@@ -1020,6 +1020,7 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Sợi elastane lycra 70D',
     'Vải dệt thoi xơ staple modacrylic',
     'Vải dệt thoi từ sợi PP, đóng gói túi PE',
+    'Vải dệt thoi PP-woven khổ 1m5',
   ];
   const caTaiTao3346 = [
     'Vải viscose dệt thoi',
@@ -1036,6 +1037,7 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Vải dệt thoi sợi modal khổ 1m5',
     'Vải viscose dệt thoi, đóng gói túi PE',
     'Vải viscose dệt thoi, tráng phủ nhựa PU',
+    'Vải viscose dệt thoi, tráng phủ 1 mặt nhựa PU',
   ];
   kiem('#3346 NGUON_XO_NHAN_TAO nhận đúng toàn bộ danh sách polyme tổng hợp (Chú giải 1a Ch.54), bác nhóm tái tạo và KHÔNG hỏi lại tổng hợp/tái tạo',
     caTongHop3346.every((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO === 'XO_TONG_HOP'
@@ -1100,14 +1102,24 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Vải nỉ làm đệm cho pet',
     'Vải lót pet bed không thấm nước',
     'Vải dệt thoi mã PP khổ 1m5',
+    'Vải dệt thoi PP-UT/2107 khổ 1m5',
     'Vải bông tráng phủ nhựa PE',
+    'Vải bông tráng phủ 1 mặt nhựa PE',
     'Vải dệt thoi phủ lớp nhựa PU',
+    'Máy dệt vải sợi polyester',
+    'Bàn chải đánh răng bằng sợi nylon',
+    'Bê tông cốt sợi PP',
+    'Dây cáp dẫn điện có sợi tách nylon 1000D',
+    'Giấy lọc xơ staple polyeste',
+    'Ống cao su dẫn dầu có lớp vải polyester',
+    'Thuốc tiêm đựng trong túi vải không dệt PP',
     'Dây cáp điện bọc sợi nylon',
     'Ống cao su gia cường bằng sợi polyester',
     'Cáp thép lõi sợi PP',
     'Bàn chải lông sợi nylon',
     'Thuốc kê đơn viên đặt chứa Dexamethasone acetate 0,5 mg',
     'Poly(axetat vinyl) không phải xơ tái tạo',
+    'Vải không dệt tẩm poly(axetat)',
     'Bột natri alginat dùng trong thực phẩm',
     'Hạt nhựa PP nguyên sinh',
     'Tấm nhựa PE dày 2mm',
@@ -1138,14 +1150,16 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
   }
 
   // Rà soát trục liên quan: TY_TRONG_XO_STAPLE_TONG_HOP (Chú giải 1a Ch.54) và KIEU_DET (dệt móc/crocheted)
-  kiem('#3346 đồng bộ TY_TRONG_XO_STAPLE_TONG_HOP (staple PP/polyamit/polyetylen) và KIEU_DET (dệt móc/crocheted, chặn không dệt kim)',
+  kiem('#3346 đồng bộ TY_TRONG_XO_STAPLE_TONG_HOP (staple PP/polyamit/polyetylen) và KIEU_DET (dệt móc/crocheted, chặn không dệt kim/móc, máy dệt móc và nhám dính 58.06)',
     bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} xơ staple PP`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
     && bac(['5512', '5513', '5514'], `Vải dệt thoi 80${PCT} staple polyamit, 20${PCT} bông`) === '5512:TY_TRONG_XO_STAPLE_TONG_HOP'
     && bac(['5512', '5513', '5514'], `Vải dệt thoi 90${PCT} xơ staple polyetylen`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
     && dk('Vải dệt móc từ sợi bông').trangThai.KIEU_DET === 'DET_KIM'
     && dk('Crocheted cotton fabric').trangThai.KIEU_DET === 'DET_KIM'
     && !('KIEU_DET' in dk('Áo khoác ngoài không dệt kim').trangThai)
-    && !('KIEU_DET' in dk('Máy dệt móc tự động').trangThai));
+    && !('KIEU_DET' in dk('Áo khoác ngoài không dệt móc').trangThai)
+    && !('KIEU_DET' in dk('Máy dệt móc tự động').trangThai)
+    && dk(`Dải băng dệt móc của nhám dính được sản xuất từ nguyên liệu 100${PCT} Nylon — Vải dệt thoi có tạo vòng lông`).trangThai.KIEU_DET === 'DET_THOI');
 }
 
 // ── 5j. Mở rộng DONG_GOI_THUOC (30.03 vs 30.04) và TRANG_GIAY_VO_CO (48.04/48.05/48.07 vs 48.10) (#2989) ───────
