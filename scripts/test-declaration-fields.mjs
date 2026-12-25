@@ -792,6 +792,85 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
       JSON.stringify({ mKhoiLuong, mWeight, mVanHanh })
     );
   }
+
+  // 7i. #3359 QT review (engine-loop): khách chỉ gửi tên hàng, AI vòng 1 đoán product.purpose ⇒
+  //     ecus vẫn dùng purpose như cũ NHƯNG missingStructured vẫn đòi application; khách gửi congDung / 'Công dụng' ⇒ hết đòi.
+  {
+    const prevMic = process.env.MIC_OFF;
+    const prevHoldout = process.env.HS_EVAL_EXCLUDE_HOLDOUT;
+    process.env.MIC_OFF = '1';
+    process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
+    const llmTier = require('../lib/llm-tier.js');
+    const origCall = llmTier.callLLMJson;
+    const origErr = console.error;
+    const origWarn = console.warn;
+    console.error = () => {};
+    console.warn = () => {};
+    try {
+      const { classifyLoop } = require('../lib/engine-loop.js');
+      const r1GiaUp = {
+        product: {
+          nameVi: 'Giá úp bát đĩa inox 304',
+          nameEn: 'stainless steel dish drying rack',
+          purpose: 'úp và ráo nước bát đĩa trong nhà bếp',
+          mechanism: 'không áp dụng',
+          material: 'thép không gỉ inox 304',
+          evidence: { purpose: '', material: 'inox 304' },
+        },
+        hypotheses: [{ chapter: '73', heading4: '7323', subheading6: '732393', why: 'đồ dùng nhà bếp bằng thép không gỉ', confidence: 90 }],
+        verify: { searchVi: ['giá úp bát đĩa inox'], notesChapters: ['73'], codes8: ['73239310'], micQuery: null, unknowns: [] },
+      };
+      const r2GiaUp = {
+        decision: 'CHOT',
+        hs: '73239310',
+        confidence: 88,
+        reason: 'đồ dùng nhà bếp bằng thép không gỉ 304',
+        gir: 'GIR 1',
+        basis: [{ stream: 'SAN_PHAM', claim: 'bằng inox 304', evidence: 'inox 304' }],
+        conditions: [],
+        alternatives: [],
+        questions: [],
+      };
+      const chayLoop = async (attrs) => {
+        const steps = [r1GiaUp, r2GiaUp];
+        llmTier.callLLMJson = async () => ({ json: steps.shift() || r2GiaUp, provider: 'stub', model: 'stub' });
+        return classifyLoop(attrs, {});
+      };
+
+      const tenHang = 'Giá úp bát đĩa inox 304 dạng kệ, model K-100, kích thước 40x30x20cm';
+      const rA = await chayLoop({ tenHang });
+      const missA = (rA.missingStructured || []).map((f) => f.key);
+      check(
+        '#3359 QT Ca A (engine-loop): khách chỉ gửi tenHang, AI điền product.purpose ⇒ ecus vẫn có purpose NHƯNG missingStructured vẫn đòi application',
+        rA.results?.[0]?.hs === '73239310' &&
+          Boolean(rA.ecus?.description) &&
+          rA.ecus.description.includes('úp và ráo nước bát đĩa trong nhà bếp') &&
+          missA.includes('application'),
+        JSON.stringify({ hs: rA.results?.[0]?.hs, ecusDesc: rA.ecus?.description, missA })
+      );
+
+      const rB1 = await chayLoop({ tenHang, congDung: 'úp và ráo nước bát đĩa trong nhà bếp' });
+      const missB1 = (rB1.missingStructured || []).map((f) => f.key);
+      const rB2 = await chayLoop({ tenHang, 'Công dụng': 'úp và ráo nước bát đĩa trong nhà bếp' });
+      const missB2 = (rB2.missingStructured || []).map((f) => f.key);
+      check(
+        '#3359 QT Ca B (engine-loop đối chứng): khách khai congDung hoặc "Công dụng" ⇒ missingStructured không còn application',
+        rB1.results?.[0]?.hs === '73239310' &&
+          rB2.results?.[0]?.hs === '73239310' &&
+          !missB1.includes('application') &&
+          !missB2.includes('application'),
+        JSON.stringify({ missB1, missB2 })
+      );
+    } finally {
+      llmTier.callLLMJson = origCall;
+      console.error = origErr;
+      console.warn = origWarn;
+      if (prevMic === undefined) delete process.env.MIC_OFF;
+      else process.env.MIC_OFF = prevMic;
+      if (prevHoldout === undefined) delete process.env.HS_EVAL_EXCLUDE_HOLDOUT;
+      else process.env.HS_EVAL_EXCLUDE_HOLDOUT = prevHoldout;
+    }
+  }
 }
 
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
