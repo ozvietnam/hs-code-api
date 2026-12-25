@@ -333,10 +333,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     verify: { searchVi: ['cánh khuấy'], codes8: [], unknowns },
   });
   const r2 = (them = {}) => ({ decision: 'HOI', hs: '', confidence: 30, reason: 'thiếu dữ kiện', basis: [], conditions: [], alternatives: [], questions: [], ...them });
-  const chay = (kich, them = {}, than = undefined) => voi('on', async () => {
+  const chay = (kich, them = {}, opts = {}) => voi('on', async () => {
     script = [...kich]; llmCalls = 0;
     process.env.HS_SO_TAY = 'full';
-    try { return { ...(await classifyLoop({ tenHang: CANH, ...them }, { choKhach: true, mic: false, than })), soGoi: llmCalls }; } finally { delete process.env.HS_SO_TAY; }
+    try { return { ...(await classifyLoop({ tenHang: CANH, ...them }, { choKhach: true, mic: false, ...opts })), soGoi: llmCalls }; } finally { delete process.env.HS_SO_TAY; }
   });
   const cau = (o) => (o.nextAction.questions || []).map((q) => q.questionVi);
   const khuonHoi = (o) => o.status === 'NEED_FACTS' && o.nextAction.type === 'ASK_USER' && Boolean(o.nextAction.howToAnswerVi) && o.trangThaiPhanLoai === 'CAN_DU_KIEN' && o.results.length === 0 && o.dossier.decision === 'HOI';
@@ -377,15 +377,29 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('câu dự phòng không hỏi lại vật liệu, công dụng khách đã nói; ca ngược: chưa nói thì hỏi', await hoiLai({ specs: 'inox 304, lắp vào máy khuấy trộn' }) === 0 && await hoiLai({}) === 2, [await hoiLai({ specs: 'inox 304, lắp vào máy khuấy trộn' }), await hoiLai({})]);
   check('câu dự phòng không hỏi lại trường khách đã đáp trong facts', await hoiLai({ facts: [{ key: 'congDung', valueVi: 'khuấy sơn' }, { key: 'chatLieu', valueVi: 'thép' }] }) === 0);
 
-  // Khách đáp qua facts mà AI vẫn không ra mã: "có câu hỏi" là còn câu CHƯA đáp, không phải danh sách còn phần tử.
-  const hai = r2({ questions: [{ question: 'Máy khuấy trộn dùng để trộn vật liệu gì?' }, { question: 'Cánh khuấy có gắn liền trục không?' }] });
-  const dapTruc = { key: 'cau2', labelVi: 'Cánh khuấy có gắn liền trục không?', valueVi: 'có' };
-  const con1 = await chay([r1(['8479', '7326']), hai, hai], { facts: [dapTruc] });
-  check('khách đáp một trong hai câu (câu không có khoá): chỉ hỏi câu còn lại', khuonHoi(con1) && JSON.stringify(cau(con1)) === JSON.stringify(['Máy khuấy trộn dùng để trộn vật liệu gì?']), cau(con1));
-  const dapHet = await chay([r1(['8479', '7326'], ['Công suất động cơ']), hai, hai], { facts: [dapTruc, { key: 'congDung', valueVi: 'trộn sơn' }, { key: 'congSuat', valueVi: '5 kW' }] });
+  // Khách đáp mà AI vẫn không ra mã: chỉ bỏ đúng câu khách đã đáp (facts chép câu hỏi vào labelVi). Ô mô tả có chữ, hay đáp một câu khác, không phải là đã đáp câu này.
+  const TRON = 'Máy khuấy trộn dùng để trộn vật liệu gì?'; const TRUC = 'Cánh khuấy có gắn liền trục không?';
+  const hai = r2({ questions: [{ question: TRON }, { question: TRUC }] });
+  const dap = (cauHoi, valueVi, key = '') => ({ key, labelVi: cauHoi, valueVi });
+  const hoiKhi = async (them, opts) => cau(await chay([r1(['8479', '7326'], ['Công suất động cơ']), hai, hai], them, opts));
+  check('khách đáp một câu: chỉ hỏi câu còn lại', JSON.stringify([await hoiKhi({ facts: [dap(TRUC, 'có')] }), await hoiKhi({ facts: [dap(TRON, 'sơn', 'congDung')] })]) === JSON.stringify([[TRON], [TRUC]]));
+  check('ô mô tả có chữ, trường khác khách gửi, câu bỏ trống: vẫn hỏi đủ hai câu', ([await hoiKhi({ congDung: 'lắp vào máy khuấy trộn', chatLieu: 'thép không gỉ' }), await hoiKhi({ facts: [dap('Công dụng', 'khuấy sơn', 'congDung'), dap(TRUC, ' ')] })].every((q) => q.length === 2)));
+  const dapHet = await chay([r1(['8479', '7326'], ['Công suất động cơ']), hai, hai], { facts: [dap(TRON, 'sơn'), dap(TRUC, 'có'), dap('Cần xác nhận: Công suất động cơ', '5 kW')] });
   check('khách đáp hết điều AI nêu: chuyển người xem, giữ lời báo cũ, không hỏi lại', khongMa(dapHet) && !/Cần gửi thêm/u.test(JSON.stringify([dapHet.nextAction, dapHet.missing])), dapHet.nextAction);
-  const hoiCo = r2({ questions: [{ question: 'Kích thước cánh khuấy là bao nhiêu?' }] });
-  check('trường khách gửi ở thân yêu cầu cũng là đã đáp; ca ngược: không gửi thì hỏi', khongMa(await chay([r1(['8479', '7326']), hoiCo, hoiCo], {}, { kichThuoc: '300 mm' })) && khuonHoi(await chay([r1(['8479', '7326']), hoiCo, hoiCo])));
+  const hetLuot = await chay([r1(['8479', '7326']), hai, hai], {}, { hetLuotHoi: true });
+  check('đã hỏi đủ lượt mà chưa ra mã: thôi hỏi, chuyển người xem', khongMa(hetLuot), hetLuot.nextAction);
+  // Cửa ra: chưa có mã thì không bỏ câu của AI chỉ vì ô mô tả có chữ; có mã thì lọc như cũ.
+  const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi.js');
+  const quaCua = (results) => ganHopDongCauHoi({ status: 'NEED_FACTS', results, nextAction: { questions: [{ attribute: null, questionVi: TRON }, { attribute: null, questionVi: TRUC }] } }, { attrs: { congDung: 'lắp vào máy khuấy trộn' } }).nextAction.questions.map((q) => q.questionVi);
+  check('cửa ra: chưa có mã giữ đủ hai câu; ca ngược, có mã thì bỏ câu về ô đã có', quaCua([]).length === 2 && JSON.stringify(quaCua([{ hs: '84799090' }])) === JSON.stringify([TRUC]), [quaCua([]), quaCua([{ hs: '84799090' }])]);
+  // Đủ ba lượt hỏi cho cùng một hồ sơ được bổ sung dần thì thôi; món khác cùng tên, hay gửi lại y nguyên, không tính.
+  const { dauHoSo, hetLuotHoi, ghiNhoLuotHoi, layNhoLuotHoi, tomTatPhanHoiLuot } = require('../lib/doc-tra-loi-bo-sung.js');
+  const dem = (hoSo, ten) => { for (const h of hoSo.slice(0, -1)) ghiNhoLuotHoi(ten, { status: 'NEED_FACTS', results: [], nextAction: { questions: [{ questionVi: TRON }] } }, [], dauHoSo(h)); return hetLuotHoi([], layNhoLuotHoi(ten), dauHoSo(hoSo.at(-1))); };
+  const [A, B, C, D] = [{}, { facts: [dap(TRUC, 'có')] }, { facts: [dap(TRUC, 'có')], kichThuoc: '300 mm' }, { facts: [dap(TRUC, 'có'), dap('x', 'y')], kichThuoc: '300 mm' }].map((x) => ({ tenHang: 'cánh khuấy', ...x }));
+  check('đếm lượt hỏi: bổ sung dần tới lượt thứ tư thì hết; hai lượt trước, gửi lại y nguyên, món khác cùng tên thì chưa', dem([A, B, C, D], 'k1') && !dem([A, B, C], 'k2') && !dem([A, A, { ...A, boQuaCache: true }, A], 'k3') && !dem([A, { ...A, chatLieu: 'gỗ' }, { ...A, chatLieu: 'nhựa' }, { ...A, chatLieu: 'thép' }], 'k4'));
+  const luot = (q, hs = '') => tomTatPhanHoiLuot({ status: 'NEED_FACTS', results: hs ? [{ hs }] : [], nextAction: { questions: [q] } });
+  check('đếm lượt hỏi qua "| Bổ sung:": chỉ câu ngoài sổ; câu chọn dòng của sổ không tính', hetLuotHoi([luot({ questionVi: TRON }), luot({ questionVi: TRUC }), luot({ questionVi: 'Điện áp?', khoa: 'voltage', loai: 'TRUONG_KHAI' }, '85015229')], null, []) && !hetLuotHoi(Array(3).fill(luot({ questionVi: 'Hàng thuộc loại nào?', khoa: 'phan_nhom_4011', loai: 'PHAN_NHOM_6' }, '4011')), null, []));
+  check('câu bị bỏ thì bỏ cả câu, câu giữ thì giữ nguyên chữ', JSON.stringify(cau(await chay([r1(['8479', '7326']), ...Array(2).fill(r2({ questions: [{ question: 'Mã hàng 847130 trên tem là gì?' }, { question: '84799090 đúng không?' }, { question: 'Mã hs là gì' }] }))]))) === JSON.stringify(['Mã hàng 847130 trên tem là gì?']));
   const noiRoi = r2({ conditions: [{ fact: 'Đường kính 300 mm', status: 'UNKNOWN', evidence: '' }] });
   check('điều khách nói trong facts cũng là lời khách', khongMa(await chay([r1(['8479', '7326']), noiRoi, noiRoi], { facts: [{ key: 'ghiChu', labelVi: 'Ghi chú', valueVi: 'đường kính 300 mm' }] })) && khuonHoi(await chay([r1(['8479', '7326']), noiRoi, noiRoi])));
 
