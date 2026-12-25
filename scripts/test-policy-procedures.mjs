@@ -219,5 +219,50 @@ check(
   bothGpAndGiayPhep,
 );
 
+// #3233: hàng rủi ro trung bình (chỉ công bố hợp quy) từng bị đòi "đăng ký kiểm tra chất lượng", ghi tám bộ.
+{
+  const cl = (hs) => getProceduresForHs(hs).find((p) => p.code === 'chat-luong');
+  const [tb, cao, chuaRo] = [cl('64041190'), cl('95030010'), cl('84145199')];
+  check('rủi ro trung bình: hồ sơ chỉ công bố hợp quy, không cơ quan kiểm tra; đúng một bộ, một thông tư',
+    tb.documents.some((d) => /công bố hợp quy/.test(d)) && !tb.documents.some((d) => /^Rủi ro cao/.test(d)) && !('agency' in tb) && !('estimatedDays' in tb)
+      && tb.ministry === 'BCT' && tb.ministryLabel === 'Bộ Công Thương' && /danh mục rủi ro: 33\/2026\/TT-BCT\./.test(tb.legalBasis) && !/TT-BYT/.test(tb.legalBasis), tb);
+  check('CA NGƯỢC rủi ro cao: đòi đăng ký kiểm tra (Điều 83), có cơ quan kiểm tra',
+    cao.documents.some((d) => /đăng ký kiểm tra nhà nước về chất lượng \(Điều 83/.test(d)) && !cao.documents.some((d) => /^Rủi ro trung bình/.test(d)) && Boolean(cao.agency) && cao.ministry === 'BKHCN', cao);
+  const kinh = cl('70071110');
+  check('bảng xếp mức trung bình mà vẫn ghi kiểm tra (49/2026/TT-BXD, kính ô tô): giữ mức trung bình, giữ đăng ký kiểm tra và cơ quan',
+    kinh.documents.some((d) => /^Rủi ro trung bình.*đăng ký kiểm tra nhà nước/.test(d)) && !kinh.documents.some((d) => /^Rủi ro cao/.test(d)) && Boolean(kinh.agency) && kinh.ministry === 'BXD' && /49\/2026\/TT-BXD/.test(kinh.legalBasis) && !kinh.exemptions.some((d) => /không kiểm tra khi nhập khẩu/.test(d)), kinh);
+  const cu = cl('73084010');
+  check('danh mục của mã chỉ ở văn bản đã hết hiệu lực một phần (1182/QĐ-BCT): căn cứ kèm thông tư đang hiệu lực cùng bộ', /1182\/QĐ-BCT/.test(cu.legalBasis) && /33\/2026\/TT-BCT/.test(cu.legalBasis), cu.legalBasis);
+  check('mã còn phải đối chiếu tên hàng: giữ bản chung, ghi rõ hồ sơ của từng mức',
+    chuaRo.documents.some((d) => /^Rủi ro cao/.test(d)) && chuaRo.documents.some((d) => /^Rủi ro trung bình/.test(d)), chuaRo);
+}
+
+// #3341: mọi mã trong biểu, dòng chính sách và thủ tục không nói ngược nhau về việc phải đăng ký kiểm tra chất lượng.
+{
+  const { taxData } = require('../lib/data.js');
+  const { mapTaxRecord } = require('../lib/tax-mapper.js');
+  const { hsListings } = require('../lib/plhq-registry.js');
+  const LOAI = ['CONG_BO_HOP_QUY', 'KIEM_TRA_CHAT_LUONG'];
+  let daDo = 0; const nguoc = [];
+  for (const hs of Object.keys(taxData)) {
+    if (!hsListings(hs).some((l) => LOAI.includes(l.loaiTacDong))) continue; // không có dòng danh mục thì không có gì để nói ngược
+    const mapped = mapTaxRecord({ hs, ...taxData[hs] });
+    const dong = (mapped.policyLines || []).filter((l) => LOAI.includes(l.loaiTacDong));
+    const chac = dong.filter((l) => !l.canDoiChieuTenHang);
+    if (!chac.length) continue;
+    daDo += 1;
+    for (const p of getProceduresForHs(hs, { mapped })) {
+      if (p.code !== 'chat-luong' && p.code !== 'vat-lieu-xd') continue;
+      const cua = p.code === 'chat-luong' ? dong : dong.filter((l) => /(?:41\/2026|10\/2024)\/TT-BXD/.test(l.soHieu));
+      if (!cua.length) continue;
+      const phai = cua.some((l) => l.loaiTacDong === 'KIEM_TRA_CHAT_LUONG');
+      const doi = p.documents.some((d) => /đăng ký kiểm tra/i.test(d)) && Boolean(p.agency);
+      const mienNguoc = cua.some((l) => l.loaiTacDong === 'KIEM_TRA_CHAT_LUONG' && /\(rủi ro trung bình\)/.test(l.text)) && p.exemptions.some((d) => /^Rủi ro trung bình: không kiểm tra/.test(d));
+      if (phai !== doi || mienNguoc) nguoc.push(`${hs} ${p.code}`);
+    }
+  }
+  check('mọi mã: policyLines và policyProcedures không nói ngược nhau về đăng ký kiểm tra chất lượng', daDo > 4000 && nguoc.length === 0, { daDo, nguoc: nguoc.slice(0, 10) });
+}
+
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

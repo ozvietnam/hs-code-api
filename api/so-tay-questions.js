@@ -26,6 +26,7 @@
 const { setCors, handleOptions } = require('../lib/cors');
 const { publicReadEnabled } = require('../lib/public-access');
 const { requireAuth, hasAuthorizationHeader } = require('../lib/auth');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { publicCacheHeaderDenNuaDemVN } = require('../lib/cache-ttl-vn');
 const { cauHoiSoTay } = require('../lib/so-tay-cau-hoi');
 const { ganHopDongSoTay, cauPhanBietUngVien } = require('../lib/hop-dong-cau-hoi');
@@ -41,6 +42,7 @@ module.exports = async function handler(req, res) {
   }
   // Mặc định công khai. Chỉ đòi token khi đã đóng cổng đọc công khai (HS_PUBLIC_READ=false).
   if (!publicReadEnabled() && requireAuth(req, res, {})) return;
+  locDauRaKhach(req, res);
 
   let body = req.body;
   if (typeof body === 'string') {

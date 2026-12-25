@@ -5,6 +5,7 @@
 // Phải xác thực (endpoint chưa nằm trong danh sách công khai của lib/public-access.js).
 
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { locDauRaKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { phieuVanDe } = require('../lib/ho-so-ma/tra');
 
@@ -12,6 +13,7 @@ module.exports = async function handler(req, res) {
   setCors(res, req);
   if (handleOptions(req, res)) return;
   if (requireAuthUnlessPublic(req, res, { endpoint: 'ho-so-ma' })) return;
+  locDauRaKhach(req, res);
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   const url = new URL(req.url || '', 'http://localhost');

@@ -120,6 +120,10 @@ check(
   { dat: r1.dat, chuaDat: r1.chuaDat, canLlm: r1.canLlm, tong: r1.tong },
 );
 
+// Bộ này chỉ đếm, không đỏ khi có ca chưa đạt: riêng các ca hội thoại thật đã sửa xong thì khoá lại.
+const ca3080 = r1.chiTiet.filter((x) => x.theNguon === 3080 && !x.canLlm);
+check('mọi ca tất định của thẻ #3080 đều đạt (gồm hội thoại giày thể thao fb-3080-01 ra 64041190)', ca3080.length >= 4 && ca3080.every((x) => x.ketQua === 'DAT'), ca3080.filter((x) => x.ketQua !== 'DAT'));
+
 const sumLoai = r1.theoLoaiLoi.reduce((s, x) => s + x.tong, 0);
 const sumThe = r1.theoTheNguon.reduce((s, x) => s + x.tong, 0);
 check('tổng theo bảng loaiLoi và theo bảng theNguon đều khớp tong', sumLoai === r1.tong && sumThe === r1.tong, {

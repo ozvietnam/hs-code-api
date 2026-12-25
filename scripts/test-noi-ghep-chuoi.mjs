@@ -290,10 +290,29 @@ kiem('khách trả lời "500 mm": chỉ còn 72.12, ba nhóm kia bị loại; b
   // (3) Động cơ không hỏi lại câu khách đã được hỏi.
   const than = { status: 'NEED_FACTS', nextAction: { type: 'ASK_USER', questions: [
     { questionVi: 'Hàng có phải là "Đèn LED dải" không? (phải → nhóm 94.05, không thuộc nhóm 85.39)' }, { questionVi: 'Hàng có phải là "Loại đầu đèn ren xoáy" không?' }] } };
-  const loc = N.boCauDaHoi(than, ['Hàng có phải là "Đèn LED dải" không?']);
+  const motCau = (cau, dap = 'chịu') => ({ cau: [{ cau }], dap }); // lượt chỉ gửi một câu, khách có đáp
+  const loc = N.boCauDaHoi(than, [motCau('Hàng có phải là "Đèn LED dải" không?')]);
   kiem('câu của động cơ trùng câu đã hỏi ở chặng ghép chuỗi bị bỏ; câu khác giữ nguyên; không sửa đầu vào', loc.nextAction.questions.length === 1 && loc.nextAction.questions[0].questionVi.includes('ren xoáy') && than.nextAction.questions.length === 2 && loc.status === 'NEED_FACTS');
-  kiem('CA NGƯỢC: nếu bỏ xong không còn câu nào thì giữ nguyên như động cơ trả', N.boCauDaHoi({ nextAction: { questions: [{ questionVi: 'Hàng có phải là "Đèn LED dải" không? (…)' }] } }, ['Hàng có phải là "Đèn LED dải" không?']).nextAction.questions.length === 1);
-  kiem('CA NGƯỢC: không có câu đã hỏi, thân không có câu hỏi, hoặc chữ đã hỏi quá ngắn thì không đổi gì', N.boCauDaHoi(than, []) === than && N.boCauDaHoi(than, null) === than && N.boCauDaHoi({ results: [] }, ['Hàng có phải là "Đèn LED dải" không?']).results.length === 0 && N.boCauDaHoi(than, ['Hàng']) === than && N.boCauDaHoi(null, ['abc']) === null);
+  const HOI = 'Hàng có phải là "Đèn LED dải" không?';
+  const hetCau = (missing) => N.boCauDaHoi({ status: 'NEED_FACTS', results: [{ hs: '853952', hsLevel: 6 }], missing, review: { needed: false, reasons: [] }, nextAction: { type: 'ASK_USER', questions: [{ questionVi: `${HOI} (…)` }] } }, [motCau(HOI), motCau('Chưa chốt được: mã bị cổng chặn')]);
+  const het = hetCau([HOI, 'Công suất?']);
+  kiem('bỏ xong không còn câu nào: không hỏi vòng, kết quả chờ người xem lại, mã và missing giữ nguyên', het.status === 'REVIEW' && het.trangThaiPhanLoai === 'CAN_XAC_NHAN' && het.nextAction.type === 'USER_CONFIRM' && het.nextAction.duDuKien === false && !het.nextAction.questions && het.review.needed === true && het.review.reasons.length === 1 && het.results[0].hs === '853952' && het.missing.length === 2, JSON.stringify(het));
+  const chan = hetCau([HOI, 'Chưa chốt được: mã bị cổng chặn']);
+  kiem('CA NGƯỢC: mã đang bị cổng chặn thì sang chuyên gia, không mời khách xác nhận mã đó', chan.status === 'NEEDS_EXPERT' && chan.trangThaiPhanLoai === 'CAN_CHUYEN_GIA' && chan.nextAction.type === 'HUMAN_REVIEW' && chan.nextAction.reasonCode === 'GATE_BLOCKED' && chan.nextAction.reasonVi.includes('cổng chặn') && chan.missing.length === 2, JSON.stringify(chan));
+  kiem('câu khách đáp theo khoá cũng không hỏi lại', N.boCauDaHoi({ status: 'NEED_FACTS', results: [], nextAction: { questions: [{ questionVi: 'Hàng có phải là "Củ cải" không?', factKey: 'laDong:07061020' }, { questionVi: 'Kích thước của hàng là gì?' }] } }, [], ['laDong:07061020']).nextAction.questions.length === 1);
+  kiem('CA NGƯỢC: không có câu đã hỏi, thân không có câu hỏi, hoặc chữ đã hỏi quá ngắn thì không đổi gì', N.boCauDaHoi(than, []) === than && N.boCauDaHoi(than, null) === than && N.boCauDaHoi({ results: [] }, [motCau(HOI)]).results.length === 0 && N.boCauDaHoi(than, [motCau('Hàng')]) === than && N.boCauDaHoi(null, [motCau('abc')]) === null);
+  // Câu đang ở đâu trong cuộc hỏi (#3080): đã đáp thì thôi, chưa rõ thì hỏi thêm một lần, không câu nào quá hai lần.
+  const HAI = [{ cau: HOI, options: ['Có', 'Không'] }, { cau: 'Dạng bảo quản của hàng là gì?', options: ['Tươi', 'Đông lạnh'] }];
+  const [c1, c2] = HAI.map((q) => ({ questionVi: q.cau }));
+  const tt = (...luot) => [c1, c2].map((c) => N.trangThaiCau(c, luot.map(([cau, dap]) => ({ cau, dap })))).join();
+  kiem('gửi hai câu, lời đáp khớp nhãn của một câu: câu đó thôi, câu kia hỏi lại đúng một lần', tt([HAI, 'Đông lạnh ạ']) === 'HOI_LAI,DA_DAP' && tt([HAI, 'vâng ạ']) === 'DA_DAP,HOI_LAI' && tt([HAI, 'Đông lạnh ạ'], [HAI, 'chịu']) === 'HET_LUOT,DA_DAP');
+  kiem('gửi một câu có lựa chọn mà lời đáp không khớp ("để em hỏi lại") thì hỏi lại; câu không có lựa chọn thì có đáp là xong', tt([[HAI[0]], 'để em hỏi lại']) === 'HOI_LAI,MOI' && tt([[HAI[0]], 'không phải ạ']) === 'DA_DAP,MOI' && N.trangThaiCau(c1, [motCau(HOI)]) === 'DA_DAP');
+  kiem('lượt không còn nhớ, hoặc không gửi câu nào, thì không tính', tt([[], 'a'], [null, 'b'], [undefined, 'c']) === 'MOI,MOI');
+  const hoiLai = N.boCauDaHoi({ status: 'NEED_FACTS', nextAction: { questions: [c1] } }, [{ cau: [HAI[0]], dap: 'để em hỏi lại' }]).nextAction.questions[0].questionVi;
+  kiem('câu hỏi lại có lời dẫn, và vẫn được nhận ra là cùng một câu ở lượt sau', hoiLai === `Em chưa rõ ý này: ${HOI}` && N.trangThaiCau(c1, [{ cau: [HAI[0]], dap: 'x' }, { cau: [{ ...HAI[0], cau: hoiLai }], dap: 'y' }]) === 'HET_LUOT');
+  const doi = N.boCauDaHoi({ status: 'NEED_FACTS', nextAction: { questions: [c1, c2, { ...c1 }] } }, []);
+  kiem('hai dòng biểu thuế trùng tên: câu y hệt chỉ ra khách một lần trong một lượt', doi.status === 'NEED_FACTS' && doi.nextAction.questions.map((q) => q.questionVi).join() === [c1, c2].map((q) => q.questionVi).join());
+  kiem('câu ngắn dưới 12 chữ cũng được đếm khi trùng nguyên câu', N.trangThaiCau({ questionVi: 'Công suất?' }, [motCau('Công suất?')]) === 'DA_DAP' && N.trangThaiCau({ questionVi: 'Công suất?' }, [motCau('Công suất định mức?')]) === 'MOI');
   const xong2 = await goi('Thép không hợp kim cán phẳng | Bổ sung: a b | Bổ sung: c d | Bổ sung: e f | Bổ sung: g h | Bổ sung: i k');
   kiem('khi tới lượt động cơ: đầu nối trao chữ đầy đủ của các câu đã hỏi để lọc câu trùng', xong2.hoiNgay === false && Array.isArray(xong2.cauDaHoi) && xong2.cauDaHoi.length >= 1 && xong2.cauDaHoi.every((c) => c.length > 12 && c.endsWith('?')), JSON.stringify(xong2.cauDaHoi || null).slice(0, 200));
 

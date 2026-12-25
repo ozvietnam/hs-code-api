@@ -369,5 +369,15 @@ assert('chương 64: nhãn upperMaterial là "mũ giày (phần trên)", không 
   assert('#3233 áo "cỡ L" đọc được cỡ', /L$/.test(doc('61091010', 'Áo thun cotton cỡ L').size || ''));
 }
 
+// #3233: khuôn chương và bộ chấm mô tả nói cùng một điều về trường bắt buộc.
+{
+  const { createRequire: taoRequire } = await import('node:module');
+  const req = taoRequire(import.meta.url);
+  const { chapterDeclarationFields, declarationFields } = req('../lib/declaration-fields.js');
+  const bat = (s, k) => s.fields.find((f) => f.key === k)?.required;
+  assert('#3233 chương 64: cỡ giày bắt buộc như ở nhóm 6404', bat(chapterDeclarationFields('64'), 'size') === true && bat(declarationFields('6404'), 'size') === true);
+  assert('#3233 CA NGƯỢC: trường chỉ vài nhóm của chương 84 đòi thì khuôn chương vẫn để khuyến nghị', bat(chapterDeclarationFields('84'), 'modelNumber') === false);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
