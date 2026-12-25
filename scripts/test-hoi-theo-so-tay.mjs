@@ -368,6 +368,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const biChan = r2({ hs: '84799099', decision: 'HOI' });
   const chan = await voi(null, async () => { script = [r1(['8479']), biChan, biChan]; return classifyLoop({ tenHang: CANH }, { choKhach: true, mic: false }); });
   check('mã bị chặn, AI không hỏi: có câu hỏi thật, lý do chặn chỉ nằm ở missing', chan.status === 'NEED_FACTS' && cau(chan).length > 0 && !cau(chan).some((x) => /Chưa chốt được/u.test(x)) && chan.missing.some((x) => /^Chưa chốt được/u.test(x)), { q: cau(chan), m: chan.missing });
+  // AI bảo phải hỏi mà không nêu câu nào, mã 8 số có thật và không bị chặn: đã báo cần hỏi thì phải có câu để hỏi.
+  const coMa = r2({ hs: '84799090', decision: 'HOI' });
+  const rong = await voi(null, async () => { script = [r1(['8479']), coMa, coMa]; return classifyLoop({ tenHang: 'Cánh khuấy inox' }, { choKhach: true, mic: false }); });
+  check('AI bảo hỏi mà không nêu câu nào: NEED_FACTS vẫn có câu hỏi', rong.status === 'NEED_FACTS' && rong.results[0]?.hs === '84799090' && cau(rong).length > 0, { s: rong.status, hs: rong.results.map((r) => r.hs), q: cau(rong) });
 }
 
 // 8) OZV-2037: ca khách thực địa «bộ tản nhiệt, model 65k-50l, chất liệu hợp kim» (dừng 870891, ứng viên 8708 / 8419 / 7604)
