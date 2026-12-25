@@ -41,9 +41,12 @@ updatedFrom:
   - "#3366"
   - "#3367"
   - "#3368"
+  - "ADR-0005"
 ---
 
 # Chú Ong Sửa `tra-tho` & Tiến Hoá Skill (`ong-sua-tra-tho`)
+
+> **Nguyên tắc số 0 trước khi viết luật dò chữ (ADR-0005, #3364, #3367):** Trước khi viết hoặc sửa bất kỳ luật dò chữ nào trong tên hay mô tả hàng, bắt buộc đếm xem bao nhiêu tên hàng khách thật và câu hỏi đầu cho khách bị ảnh hưởng. **Bằng 0 thì dừng và giữ nguyên `main`, không làm** — hiểu tên hàng là việc của AI; dữ liệu luật đưa vào sổ tay cho AI đọc.
 
 ## Nhiệm vụ & Kích hoạt
 - Kích hoạt ngay ở mức ưu tiên cao nhất khi có PR gắn nhãn `tra-tho` hoặc khi QT bổ sung quy tắc soát mới (như trên `#1922`, `#1966`, `#1967`).
@@ -64,9 +67,9 @@ updatedFrom:
 - **Không tự `gh pr merge` hoặc push thẳng `main`:** Luôn qua kiểm toán chỉ-đọc `oz-pr-auditor`.
 - **Không lọt token `HS_*` chưa khai báo hay dữ liệu riêng tư (`data/oz-export/*`, `oz-gold*`, `.env`):** Xác nhận bằng `scripts/quan-ly-skill.mjs --kiem`.
 - **[#3363]** Kiểm giá trị cấu trúc dạng mảng/đối tượng (`{L,W,H}`, `{value,unit}`, `['...']`) có ít nhất 1 giá trị con hợp lệ thì tính là đã khai (`{}` và `[]` vẫn là thiếu); không gắn bí danh chung `khoiLuong`/`weight` vào `operatingWeight`; không viết luật regex riêng cho một loại hàng (như `RE_LOAI_QUAT_*`) mà chuyển trường không bắt buộc chung sang `recommended`; tách dữ liệu khách thật (`raw.congDung`) khỏi trường AI suy đoán vòng 1 (`product.purpose`) khi dựng `attrsForMissing`; khi chạm tệp có `callLLM` mà không đổi lời nhắc phải ghi rõ dòng `Không đổi hành vi LLM:` trên thân PR cho cổng `kiem-pr-l1.mjs`.
-- **[#3364]** Tuân thủ ADR-0005 mục 5: không viết bộ tách câu theo từ khoá dài hàng trăm dòng trong `decision-tables` để đoán món hàng chính thay LLM; khi bảng `verified: false` chốt nhầm do `assumeIfUnknown` trên thuộc tính phạm vi (`*Scope`), phải đo 0 lượt AI trên `precedents.json` và `decision-cases.json` (số ca có mã nhờ giả định và số mã đúng sẽ mất) để dev chính chốt hướng, đồng thời kiểm ReDoS `O(N)` và bảo toàn tuyệt đối bảng `verified: true` (`8536`, `8708`).
+- **[#3364]** Đã đóng giữ `main` theo ADR-0005 mục 5: không viết bộ tách câu hàng trăm dòng đoán món hàng chính thay AI; phép đo 0 lượt AI chứng minh chặn `RESOLVED` khi giả định phạm vi `*Scope` trên 11 bảng chưa duyệt làm mất 63 trên 64 tiền lệ đúng 8 số chỉ để giảm 14 ca chốt nhầm sang nhóm khác (không đáng, gốc nằm ở bước tìm kiếm xếp hạng trước khi vào bảng); luôn bảo toàn tuyệt đối bảng `verified: true` (`8536`, `8708`) và kiểm ReDoS `O(N)`.
 - **[#3366]** Không vá danh sách từ phủ định vô tận hay xoá thông số không có số quyết định mã: thay bằng 1 bất biến bảo toàn đối chiếu trực tiếp với `main` — mọi điều khách khai có trong câu của `main` phải còn nguyên trong câu mới, chỗ trống chỉ lấy từ tên biểu thuế máy tự thêm (`tenBieuThue`), tiền tố `Dùng để` (chuẩn hoá `.normalize('NFC')`) và khử màu lặp chỉ khi cụm màu đứng trọn một đoạn giữa hai dấu chấm phẩy (`; màu X; `, không cần danh sách bộ phận `BO_PHAN_MAU`), giữ phần thêm trong `lib/` dưới 120 dòng và chứng minh 0 câu mất chữ khách trên toàn tập đối chứng.
-- **[#3367]** Đừng thêm danh sách sợi lạ hay từ nối để đoán chữ cạnh tên sợi: áp dụng đúng 1 quy tắc tổng tỉ lệ cộng đủ 100 cho các tên sợi máy nhận ra và cùng một phía (gồm `100 phần trăm polyester`, `50 PET, 50 PE`, `65/35 polyester/cotton`), phần còn lại (kể cả câu chỉ ghi tên sợi không ghi tỉ lệ) giữ đúng như `main` để không rơi ca `main` đang nhận đúng; giữ phần thêm dưới 60 dòng với chiều rộng dòng bình thường (`<= 110` ký tự/dòng), chặn `100 phần trăm hàng mới` và từ sợi lạ chen sát polyme, tính tuyến tính `O(N)` (40.000 từ dưới 0,4 giây) và khoá kiểm vào hàm thuần `soiTruc` nhóm cố định.
+- **[#3367]** Đã đóng giữ `main` sau 5 vòng sửa `soi-truc`: dù rút xuống dưới 60 dòng và `O(N)` dưới 0,25 giây nhưng đo trên tên hàng khách thật và câu hỏi đầu cho khách đều đổi 0 câu, trong khi vẫn bác nhầm nhóm đúng ở các ca có lớp phụ (`vải dệt thoi viscose, lót 100 phần trăm PES`); bài học chốt là đo tác động trên tên hàng khách thật trước khi viết luật dò chữ (bằng 0 thì dừng), còn danh mục polyme theo Chú giải 1 Chương 54 để trong sổ tay cho AI đọc chứ không viết thành luật cứng loại nhóm.
 - **[#3368]** Không đổi thứ tự phá hoà điểm trong `precedent-search` (nhất là các mục bị nâng sàn `0,16`) khi chưa đo tác động L1 gián tiếp lên lời nhắc gửi AI (600 lượt giả lập) và kiểm độ liên quan top-5 trên tập lớn; nếu gốc là ngưỡng sàn thì giữ nợ theo dõi chứ không đảo thứ tự mục lạc đề.
 
 ## Lệnh cổng kiểm & Bằng chứng
