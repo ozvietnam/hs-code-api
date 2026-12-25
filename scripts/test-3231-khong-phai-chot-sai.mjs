@@ -320,6 +320,15 @@ check('7e. Ca bieu (lay mau 1 tren 6 phan nhom): dinh chinh, "khong phai A ma la
   assert.ok(soCa >= 200 && dungNhan >= 50, `${soCa} ca, ${dungNhan} ca đọc ra`);
 });
 
+check('7f. Khach bac ma vua xac nhan thi may nghe; khach "dung roi" voi ma 6 so thi khong thanh xac nhan dong 8 so', () => {
+  const HOI = { status: 'NEED_FACTS', hs: '691310', questions: [{ khoa: 'la_69131010', options: ['Có', 'Không'] }] };
+  const DA_CHOT = { status: 'REVIEW', hs: '69131010', questions: [] }; const THOI_HOI = { status: 'REVIEW', hs: '691310', questions: [] };
+  const doc = (dap, lichSuLuot) => { const tenHang = ['Bình sứ trang trí', ...dap.map((d) => `Bổ sung: ${d}`)].join(' | '); const { traLoiDong } = DTL.docTraLoiBoSung({ tenHang, top6: '691310', lichSuLuot }); return [traLoiDong.get('69131010')?.ketQua, DTL.chotDong8TuTraLoi({ pn6: '691310', productText: tenHang, traLoiDong })?.hs]; };
+  assert.deepEqual(doc(['Có'], [HOI]), ['CO', '69131010']);
+  for (const lich of [[HOI, DA_CHOT], [HOI, null], []]) assert.deepEqual(doc(['Có', 'không phải'], lich), ['KHONG', '69131090'], JSON.stringify(lich)); // cả khi máy đã quên cuộc hỏi
+  assert.deepEqual(doc(['bình hoa để bàn', 'bình hoa', 'đúng rồi ạ'], [HOI, HOI, THOI_HOI]), [undefined, undefined]);
+  assert.deepEqual(doc(['bình hoa để bàn', 'bình hoa', 'không phải'], [HOI, HOI, THOI_HOI]), ['KHONG', '69131090']); // lời bác muộn vẫn đọc
+});
 check('6. ReDoS: 40.000 token lap khong phinh theo do dai (tran 5 giay: phinh binh phuong la hang phut, may nang khong do oan)', () => {
   const t0 = Date.now();
   const s1 = 'không phải '.repeat(40000);
