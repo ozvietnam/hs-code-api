@@ -179,6 +179,16 @@ check('thân dài PerMinute: vẫn nghỉ đúng 65 giây', untilPhut - Date.now
   check('gemini.js: câu trả lời chia nhiều mẩu → ghép đủ, bỏ mẩu suy nghĩ', JSON.stringify(du) === chu, JSON.stringify(du));
   check('gemini.js: câu trả lời bọc trong ngoặc vuông → bóc ra', JSON.stringify(await tra([{ text: `[${chu}]` }])) === chu);
   for (const [ten, thua] of [['một dấu ngoặc', '}'], ['chữ có dấu ngoặc', '\n(theo {GIR 1})'], ['một khối nữa', chu], ['một khối phẳng nữa', '{"hs":"73269099","confidence":10}']]) check(`gemini.js: câu trả lời trọn kèm ${ten} phía sau → giữ câu trả lời`, JSON.stringify(await tra([{ text: chu + thua }])) === chu && JSON.stringify(await tra([{ text: chu }, { text: thua }])) === chu);
+  const khac = (o) => JSON.stringify({ ...JSON.parse(chu), ...o });
+  for (const [ten, sau] of [['mã khác', khac({ hs: '84798969' })], ['kết luận khác', khac({ decision: 'HOI' })]]) check(`hai khối trọn, khối sau có ${ten}: AI chưa chốt, không chọn khối nào`, (await tra([{ text: chu + sau }])).decision === undefined);
+  const hieu = JSON.stringify({ product: { nameVi: 'Cánh khuấy' }, hypotheses: [{ heading4: '8479' }] });
+  check('CA NGƯỢC khối đầu không nêu mã (bước hiểu hàng), khối sau có mã: không phải trái nhau, giữ khối đầu', JSON.stringify(await tra([{ text: hieu + chu }])) === hieu);
+  for (const [ten, sau] of [['khác lời giải thích', { basis: [{ claim: 'y' }] }], ['mã có dấu chấm', { hs: '8479.90.90' }], ['mã dạng số', { hs: 84799090 }], ['mã 6 số cùng nhánh', { hs: '847990' }], ['kết luận chữ thường', { decision: 'chot ' }], ['ô mã trống', { hs: '' }], ['mẩu phụ nêu mã thay thế, không nêu kết luận', { hs: '73269099', decision: undefined }]])
+    check(`CA NGƯỢC hai khối trọn, khối sau ${ten}: không phải trái nhau, giữ khối đầu`, JSON.stringify(await tra([{ text: chu + khac(sau) }])) === chu);
+  const quen = khac({ decision: undefined });
+  check('CA NGƯỢC câu trả lời quên decision, kèm mẩu mã thay thế phẳng: vẫn là câu trả lời ấy', JSON.stringify(await tra([{ text: quen + '{"hs":"73269099","whyNot":"x"}' }])) === quen);
+  check('CA NGƯỢC khối đầu mã 6 số, khối sau mã 8 số cùng nhánh: giữ khối đầu', (await tra([{ text: khac({ hs: '847990' }) + chu }])).hs === '847990');
+  check('hai dòng kết quả có trường lồng nhau, khác mã: gom đủ cả hai', (await tra([{ text: '{"hs":"84799090","confidence":9,"basis":[1]},{"hs":"73269099","confidence":8,"basis":[1]}' }])).results?.length === 2);
   check('CA NGƯỢC parser chung: các dòng kết quả phẳng vẫn gom vào results, có {results} thì lấy {results}', JSON.stringify([await tra([{ text: '{"hs":"1","confidence":9},{"hs":"2","confidence":8}' }]), await tra([{ text: '{"nháp":[1]}{"results":[{"hs":"1"}]}' }])]) === '[{"results":[{"hs":"1","confidence":9},{"hs":"2","confidence":8}],"missing":[]},{"results":[{"hs":"1"}]}]');
   check('CA NGƯỢC gemini.js: một mẩu → như cũ; chỉ có mẩu suy nghĩ hoặc không mẩu nào → GEMINI_EMPTY', JSON.stringify(await tra([{ text: chu }])) === chu && await tra([{ text: 'nháp', thought: true }]) === 'GEMINI_EMPTY' && await tra([]) === 'GEMINI_EMPTY');
 }
