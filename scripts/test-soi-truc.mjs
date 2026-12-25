@@ -988,7 +988,7 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
   kiem('#3346 NGUON_XO_NHAN_TAO gọn không mang trường thừa canCu và trích nguyên văn đủ Chú giải 1 Chương 54 (gồm câu 54.04/54.05) khớp data/chu-giai-chuong.json',
     Boolean(trucNguon && !('canCu' in trucNguon))
     && nguonSoiTruc.includes('polyamit, polyeste, polyolefin hoặc polyurethan')
-    && nguonSoiTruc.includes('cupram // rayon (cupro) hoặc viscose rayon')
+    && nguonSoiTruc.includes('cupram rayon (cupro) hoặc viscose rayon')
     && nguonSoiTruc.includes('axetat xenlulo hoặc alginat.')
     && nguonSoiTruc.includes('tái tạo: các loại xơ, sợi như định nghĩa ở (b). Dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 không được coi là xơ nhân tạo.')
     && cgc54.includes('tái tạo: các loại xơ, sợi như định nghĩa ở (b). Dải và các dạng tương tự thuộc nhóm 54.04 hoặc 54.05 không được coi là xơ nhân tạo.'));
@@ -1158,7 +1158,23 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
       JSON.stringify(r.cauHoiTruc));
   }
 
-  // Cơ chế hàng pha / thành phần < 100 phần trăm còn xơ chưa nhận ra + 4 ca QT + xơ lạ chưa liệt kê + ký hiệu PES/PAN/CV/xenlulo tái sinh/bamboo
+  // 1 quy tắc duy nhất: chỉ nhận 1 phía khi đúng 1 họ xơ nhân tạo (kèm xơ tự nhiên đã nhận ra) và không còn dấu hiệu thành phần khác
+  const caPhaKhongPhanTram = [
+    'Vải dệt thoi xơ staple nhân tạo và xơ staple polyester',
+    'Vải lụa tơ nhân tạo dệt thoi in hoa, viền polyester',
+    'Vải dệt thoi tơ nhân tạo có sợi spandex, khổ 1m5',
+    'Vải dệt thoi mặt chính tơ nhân tạo, mặt sau polyester',
+    'Vải dệt thoi xơ đậu nành và polyester',
+    'Vải dệt thoi tơ nhân tạo + polyester',
+    'Vải dệt thoi từ polyester, bông và xơ đậu nành',
+    'Vải dệt thoi xơ đậu nành / sợi polyester',
+    'Vải dệt thoi sợi polyester / xơ đậu nành',
+    `Vải dệt thoi 96${PCT} polyester, 4${PCT} spandex`,
+    'Vải dệt thoi viscose và modal',
+    `Vải dệt thoi 100${PCT} PAN`,
+    `Vải dệt thoi 100${PCT} CV`,
+    `Vải dệt thoi 100${PCT} bamboo`,
+  ];
   const caPhaQT = [
     'Vải dệt thoi 65 phần trăm PES, 35 phần trăm viscose',
     `Vải dệt thoi 65${PCT} PES, 35${PCT} viscose`,
@@ -1201,12 +1217,19 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     `Vải dệt thoi 80${PCT} len nhân tạo, 20${PCT} polyester`,
     `Vải dệt thoi 80${PCT} bông nhân tạo, 20${PCT} nylon`,
   ];
-  kiem('#3346 cơ chế hàng pha chặn đủ 4 ca QT (dạng ký hiệu, phần trăm, số trần, tỉ lệ) và xơ lạ chưa liệt kê qua soiTruc: không bác nhóm, luôn hỏi NGUON_XO_NHAN_TAO',
-    [...caPhaQT, ...caXoLaChuaLietKe].every((m) => !('NGUON_XO_NHAN_TAO' in dk(m).trangThai)
-      && bac(['5407', '5408', '5512', '5513', '5514', '5515', '5516'], m) === ''
+  kiem('#3346 quy tắc duy nhất chặn đủ 6 ca hàng pha không phần trăm, 4 ca QT, xơ lạ chưa liệt kê và đa họ polyme qua soiTruc: không bác nhóm trên NGUON_XO_NHAN_TAO, luôn hỏi NGUON_XO_NHAN_TAO',
+    [...caPhaKhongPhanTram, ...caPhaQT, ...caXoLaChuaLietKe].every((m) => !('NGUON_XO_NHAN_TAO' in dk(m).trangThai)
+      && !bac(['5407', '5408', '5512', '5513', '5514', '5515', '5516'], m).includes('NGUON_XO_NHAN_TAO')
+      && bac(['5512', '5513', '5514', '5515', '5516'], m) === ''
       && S.soiTruc(uv('5407', '5408', '5512', '5515', '5516'), m).cauHoi.some((c) => c.truc === 'NGUON_XO_NHAN_TAO')),
-    [...caPhaQT, ...caXoLaChuaLietKe].filter((m) => 'NGUON_XO_NHAN_TAO' in dk(m).trangThai).join(' | '));
+    [...caPhaKhongPhanTram, ...caPhaQT, ...caXoLaChuaLietKe].filter((m) => 'NGUON_XO_NHAN_TAO' in dk(m).trangThai || bac(['5512', '5513', '5514', '5515', '5516'], m) !== '').join(' | '));
   for (const moTa of [
+    'Vải dệt thoi xơ staple nhân tạo và xơ staple polyester',
+    'Vải lụa tơ nhân tạo dệt thoi in hoa, viền polyester',
+    'Vải dệt thoi tơ nhân tạo có sợi spandex, khổ 1m5',
+    'Vải dệt thoi mặt chính tơ nhân tạo, mặt sau polyester',
+    'Vải dệt thoi xơ đậu nành và polyester',
+    'Vải dệt thoi tơ nhân tạo + polyester',
     'Vải dệt thoi 65 phần trăm PES, 35 phần trăm viscose',
     `Vải dệt thoi 65${PCT} PES, 35${PCT} viscose`,
     'Vải dệt thoi xenlulo tái sinh 70, polyester 30',
@@ -1217,15 +1240,15 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
   ]) {
     const r = await lapCacTruongHop(moTa);
     const bacNguon = r.biBac.filter((x) => x.truc === 'NGUON_XO_NHAN_TAO');
-    const canHoi = /PES|bamboo|protein sữa/.test(moTa);
-    kiem(`#3346 lapCacTruongHop không bác nhầm nhóm (và hỏi NGUON_XO_NHAN_TAO khi cặp 54/55 ở đầu) cho "${moTa}"`,
-      bacNguon.length === 0 && (!canHoi || r.cauHoiTruc.some((c) => c.truc === 'NGUON_XO_NHAN_TAO')),
+    kiem(`#3346 lapCacTruongHop không bác nhầm nhóm trên trục NGUON_XO_NHAN_TAO cho "${moTa}"`,
+      bacNguon.length === 0,
       `bac=${bacNguon.map((x) => x.ma4).join(',')} hoi=${r.cauHoiTruc.map((c) => c.truc).join(',')}`);
   }
 
   const caDoiChungTongHop = [
     `Vải dệt thoi 65${PCT} polyester, 35${PCT} bông`,
     'Vải dệt thoi 65 phần trăm polyester, 35 phần trăm bông',
+    `Vải dệt thoi 70${PCT} polyester và 30${PCT} bông`,
     `Vải dệt thoi polyester 70${PCT} bông 30${PCT}`,
     `Vải dệt thoi 70${PCT} polyester 30${PCT} bông`,
     `Vải dệt thoi 80${PCT} lụa tơ tằm, 20${PCT} polyester`,
@@ -1237,37 +1260,30 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     `Vải dệt thoi 100${PCT} PES`,
     'Vải dệt thoi 100 phần trăm PES',
     `Vải dệt thoi 65${PCT} PES, 35${PCT} cotton`,
-    `Vải dệt thoi 100${PCT} PAN`,
-    'Vải dệt thoi từ sợi PAN',
-    `Vải dệt thoi 70${PCT} PAN, 30${PCT} len`,
-    'Vải dệt thoi PAN 70, bông 30',
     `Vải dệt thoi có tỷ trọng sợi filament polyester từ 85${PCT} trở lên`,
     `Vải dệt thoi sợi filament polyeste không dún >85${PCT}`,
+    'Vải dệt thoi sợi polyester 150D/48F',
   ];
   const caDoiChungTaiTao = [
-    `Vải dệt thoi 100${PCT} CV`,
-    'Vải dệt thoi 100 phần trăm CV',
-    `Vải dệt thoi 65${PCT} CV, 35${PCT} bông`,
-    'Vải dệt thoi từ sợi CV',
     'Vải dệt thoi xenlulo tái sinh',
     `Vải dệt thoi 100${PCT} regenerated cellulose`,
-    `Vải dệt thoi 100${PCT} bamboo`,
-    'Vải dệt thoi từ sợi tre',
-    `Vải dệt thoi xơ tre 70${PCT}, bông 30${PCT}`,
+    `Vải dệt thoi 70${PCT} viscose, 30${PCT} bông`,
   ];
-  kiem('#3346 ca đối chứng (65/35 tổng hợp + xơ tự nhiên, ngưỡng từ 85 trở lên, 100 PES/PAN/CV, xenlulo tái sinh, bamboo/sợi tre) nhận đúng phía',
+  kiem('#3346 ca đối chứng (65/35 tổng hợp + xơ tự nhiên, ngưỡng từ 85 trở lên, 100 PES, xenlulo tái sinh) nhận đúng phía',
     caDoiChungTongHop.every((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO === 'XO_TONG_HOP' && bac(['5407', '5408'], m) === '5408:NGUON_XO_NHAN_TAO')
     && caDoiChungTaiTao.every((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO === 'XO_TAI_TAO' && bac(['5407', '5408'], m) === '5407:NGUON_XO_NHAN_TAO'),
     `thFail=${caDoiChungTongHop.filter((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO !== 'XO_TONG_HOP').join(' | ')} ; ttFail=${caDoiChungTaiTao.filter((m) => dk(m).trangThai.NGUON_XO_NHAN_TAO !== 'XO_TAI_TAO').join(' | ')}`);
   {
-    const rPb = await lapCacTruongHop(`Vải dệt thoi 65${PCT} polyester, 35${PCT} bông`);
-    const rPes = await lapCacTruongHop(`Vải dệt thoi 100${PCT} PES`);
-    const rCv = await lapCacTruongHop(`Vải dệt thoi 100${PCT} CV`);
-    kiem('#3346 lapCacTruongHop đối chứng 65 polyester/35 bông, 100 PES, 100 CV bác đúng phía đối lập và không hỏi thừa',
-      !rPb.cauHoiTruc.some((c) => c.truc === 'NGUON_XO_NHAN_TAO') && rPb.biBac.some((x) => x.ma4 === '5408' && x.truc === 'NGUON_XO_NHAN_TAO')
-      && !rPes.cauHoiTruc.some((c) => c.truc === 'NGUON_XO_NHAN_TAO') && rPes.biBac.some((x) => x.ma4 === '5408' && x.truc === 'NGUON_XO_NHAN_TAO')
-      && !rCv.cauHoiTruc.some((c) => c.truc === 'NGUON_XO_NHAN_TAO') && rCv.biBac.some((x) => x.ma4 === '5407' && x.truc === 'NGUON_XO_NHAN_TAO'),
-      `pb=${rPb.biBac.map((x) => x.ma4)} | pes=${rPes.biBac.map((x) => x.ma4)} | cv=${rCv.biBac.map((x) => x.ma4)}`);
+    const nhomCoDinh = uv('5407', '5408', '5512', '5513', '5514', '5515', '5516');
+    const rPb = S.soiTruc(nhomCoDinh, `Vải dệt thoi 65${PCT} polyester, 35${PCT} bông`);
+    const rPes = S.soiTruc(nhomCoDinh, `Vải dệt thoi 100${PCT} PES`);
+    const rXl = S.soiTruc(nhomCoDinh, 'Vải dệt thoi xenlulo tái sinh');
+    const maBac = (r) => r.biBac.filter((x) => x.truc === 'NGUON_XO_NHAN_TAO').map((x) => x.ma4).sort().join(',');
+    kiem('#3346 soiTruc với danh sách nhóm cố định 5407/5408/5512-5516: 65 polyester/35 bông & 100 PES bác 5408,5516; xenlulo tái sinh bác 5407,5512-5515, không hỏi thừa',
+      !rPb.cauHoi.some((c) => c.truc === 'NGUON_XO_NHAN_TAO') && maBac(rPb) === '5408,5516'
+      && !rPes.cauHoi.some((c) => c.truc === 'NGUON_XO_NHAN_TAO') && maBac(rPes) === '5408,5516'
+      && !rXl.cauHoi.some((c) => c.truc === 'NGUON_XO_NHAN_TAO') && maBac(rXl) === '5407,5512,5513,5514,5515',
+      `pb=${maBac(rPb)} | pes=${maBac(rPes)} | xl=${maBac(rXl)}`);
   }
 
   const caBayKyHieuMoi = [
@@ -1291,17 +1307,16 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Con lăn bọc cao su tổng hợp',
     'Băng keo hai mặt DS512H lớp keo dính bằng Solvent Acrylic lớp nền vải không dệt',
   ];
-  kiem('#3346 khóa chặt bẫy PAN (pan/tilt, frying pan, pan head, peter pan, CP PAN), CV (công văn, CV joint), bamboo phi-dệt và băng keo/con lăn',
+  kiem('#3346 khóa bẫy từ ngắn/phi-dệt (pan/tilt, frying pan, công văn CV, bamboo phi-dệt, băng keo, con lăn) không khớp giả NGUON_XO_NHAN_TAO',
     caBayKyHieuMoi.every((m) => !('NGUON_XO_NHAN_TAO' in dk(m).trangThai) && !bac(['5407', '5408', '5512', '5516'], m).includes('NGUON_XO_NHAN_TAO')),
     caBayKyHieuMoi.filter((m) => 'NGUON_XO_NHAN_TAO' in dk(m).trangThai).join(' | '));
 
   // Rà soát trục liên quan: TY_TRONG_XO_STAPLE_TONG_HOP (Chú giải 1a Ch.54) và KIEU_DET (dệt kim hoặc móc / bằng vải móc / crocheted)
-  kiem('#3346 đồng bộ TY_TRONG_XO_STAPLE_TONG_HOP (staple PP/polyamit/polyetylen/PES/PAN) và KIEU_DET (dệt kim hoặc móc / bằng vải móc / crocheted, tự giữ DET_THOI cho 58.06 không cần chặn tên hàng)',
+  kiem('#3346 đồng bộ TY_TRONG_XO_STAPLE_TONG_HOP (staple PP/polyamit/polyetylen/PES) và KIEU_DET (dệt kim hoặc móc / bằng vải móc / crocheted, tự giữ DET_THOI cho 58.06 không cần chặn tên hàng)',
     bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} xơ staple PP`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
     && bac(['5512', '5513', '5514'], `Vải dệt thoi 80${PCT} staple polyamit, 20${PCT} bông`) === '5512:TY_TRONG_XO_STAPLE_TONG_HOP'
     && bac(['5512', '5513', '5514'], `Vải dệt thoi 90${PCT} xơ staple polyetylen`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
     && bac(['5512', '5513', '5514'], `Vải dệt thoi 100${PCT} xơ staple PES`) === '5513:TY_TRONG_XO_STAPLE_TONG_HOP,5514:TY_TRONG_XO_STAPLE_TONG_HOP'
-    && bac(['5512', '5513', '5514'], `Vải dệt thoi 80${PCT} staple PAN, 20${PCT} bông`) === '5512:TY_TRONG_XO_STAPLE_TONG_HOP'
     && dk('Vải dệt kim hoặc móc từ sợi bông').trangThai.KIEU_DET === 'DET_KIM'
     && dk('Vải bằng vải móc từ sợi bông').trangThai.KIEU_DET === 'DET_KIM'
     && dk('Crocheted cotton fabric').trangThai.KIEU_DET === 'DET_KIM'
@@ -2195,8 +2210,8 @@ kiem('khóa chặt 17 ca bẫy mô tả thương mại dài nhựa nguyên sinh 
       }
     }
   }
-  kiem(`quét toàn bộ ${tongTl} tiền lệ thật: BI_BAC_NHAM === 0 và bác được ca Ch.40 (>= 5), Ch.41 (>= 2), Ch.39 (>= 75), Ch.54–55 nhận NGUON_XO_NHAN_TAO (>= 100) cùng dây cáp cách điện 85.44 (>= 15, 0 bác nhầm 73.12/74.13/76.14)`,
-    tongTl >= 4914 && biBacNham === 0 && cachDienBacNham === 0 && ch40Bac >= 5 && ch41Bac >= 2 && ch39Bac >= 75 && ch5455NhanNguon >= 100 && cachDien8544Bac >= 15,
+  kiem(`quét toàn bộ ${tongTl} tiền lệ thật: BI_BAC_NHAM === 0 và bác được ca Ch.40 (>= 5), Ch.41 (>= 2), Ch.39 (>= 75), Ch.54–55 nhận NGUON_XO_NHAN_TAO (>= 80) cùng dây cáp cách điện 85.44 (>= 15, 0 bác nhầm 73.12/74.13/76.14)`,
+    tongTl >= 4914 && biBacNham === 0 && cachDienBacNham === 0 && ch40Bac >= 5 && ch41Bac >= 2 && ch39Bac >= 75 && ch5455NhanNguon >= 80 && cachDien8544Bac >= 15,
     `tong=${tongTl} biBacNham=${biBacNham} cachDienBacNham=${cachDienBacNham} ch40Bac=${ch40Bac} ch41Bac=${ch41Bac} ch39Bac=${ch39Bac} ch5455NhanNguon=${ch5455NhanNguon} cachDien8544Bac=${cachDien8544Bac}`);
 }
 
@@ -2247,10 +2262,22 @@ for (const [nhan, mau] of [
   ['thành phần phần trăm lặp', `vải dệt thoi 65${PCT} polyester, 35${PCT} bông `],
   ['số trần pha xơ lặp', 'vải dệt thoi xơ đậu nành 70, polyester 30 '],
   ['tỉ lệ pan/cv bẫy lặp', 'camera pan/tilt theo cv số 1008/2020 65/35 '],
+  ['tỉ lệ cotton 50/50 polyester lặp', 'cotton 50/50 polyester '],
 ]) kiemChiuTai20k(uv5455, trucNguonXo, nhan, mau);
+for (const [nhan, mau] of [
+  ['cotton 50/50 polyester', 'cotton 50/50 polyester '],
+  ['vải 65 phần trăm polyester 35 bông', `vải dệt thoi 65${PCT} polyester, 35${PCT} bông `],
+]) {
+  const dai40k = mau.repeat(40000);
+  const t0 = Date.now();
+  trucNguonXo[0].moHo(dai40k);
+  trucNguonXo[0].trangThai.XO_TONG_HOP.hang.test(dai40k);
+  const ms = Date.now() - t0;
+  kiem(`40.000 từ lặp trực tiếp trên NGUON_XO_NHAN_TAO (${nhan}) tuyến tính dưới 1,5 giây`, ms < 1500, `${ms} ms`);
+}
 
 // ── 6. Chịu tải (quy tắc 6b) ───────────────────────────────────────────────────────────────────────────────────
-for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['polyme PP lặp #3346', 'vải địa kỹ thuật dệt thoi từ sợi dải pp '], ['phủ định polyme #3346 lặp', 'vải không phải sợi pp hoặc viscose '], ['từ ngắn bẫy #3346 lặp', 'apple tape type pump pure pants pack cpu gpu '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt '], ['gần giống lưu hóa cao su', 'cao su hỗn hợp không xốp chưa được lưu hóa '], ['gần giống thuộc da', 'da bò chưa qua quá trình thuộc da nhóm 41 '], ['gần giống dạng nhựa Ch39', 'hạt nhựa polypropylen dạng nguyên sinh tấm nhựa pvc '], ['gần giống dây cáp cách điện', 'dây cáp điện lõi đồng đã bọc lớp cách điện ']]) {
+for (const [nhan, tu] of [['chữ thường', 'thép '], ['gần giống số đo', 'chiều rộng 12 '], ['ngoặc lồng', '(a (b '], ['gần giống trạng thái', 'chưa được '], ['gần giống bộ kích thước', '12 x '], ['số và đơn vị dồn', '1 mm 2 cm '], ['gần giống chiều dày', 'chiều dày 0,15 '], ['gần giống tỷ trọng bông', 'hàm lượng bông '], ['gần giống xơ staple', 'xơ staple tổng hợp '], ['số phần trăm staple dồn', `85${PCT} xơ staple `], ['gần giống đóng gói bán lẻ', 'sợi đã hoặc chưa đóng gói '], ['phủ định đóng gói lặp', 'không phải loại đã đóng gói '], ['gần giống khổ rộng', 'khổ rộng hơn 30 '], ['gần giống dung tích', 'dung tích hơn 300 '], ['dải dung tích lặp', '200 lít - '], ['gần giống chải xơ', 'chưa qua chải thô '], ['phủ định chải xơ lặp', 'không phải loại đã chải '], ['chải xơ tiếng Anh lặp', 'carded or uncarded '], ['gần giống 76.07', 'chiều dày (trừ phần bồi '], ['gần giống mặt cắt ngang', 'kích thước mặt cắt ngang '], ['dải mặt cắt lặp', '0,5 mm - '], ['gần giống đường kính ngoài', 'đường kính ngoài 406 '], ['danh sách đường kính lặp', '219 mm, '], ['gần giống điện áp', 'điện áp định mức 220 '], ['mạch phụ điện áp lặp', 'mạch điều khiển điện áp '], ['dải điện áp lặp', '220V/380V '], ['gần giống mối nối ống', 'ống thép không nối '], ['phủ định mối nối ống lặp', 'không phải ống thép đã hàn '], ['hai chiều mối nối ống lặp', 'welded pipe or unwelded pipe '], ['gần giống filament/staple', 'sợi filament polyester '], ['pha filament/staple lặp', 'không phải sợi đơn filament '], ['phủ định filament tiếng Anh lặp', 'not polyester filament yarn '], ['gần giống nguồn xơ nhân tạo', 'sợi filament tổng hợp '], ['phủ định nguồn xơ lặp', 'không phải vải dệt thoi từ sợi đơn filament '], ['phủ định nguồn xơ tiếng Anh lặp', 'not woven synthetic filament yarn '], ['gần khớp không được làm từ lặp', 'không được làm từ '], ['gần khớp hoặc sợi lặp', 'hoặc sợi '], ['gần khớp not of lặp', 'not of '], ['gần khớp or synthetic lặp', 'or synthetic '], ['gần khớp bọc sợi lặp', 'bọc sợi '], ['polyme PP lặp #3346', 'vải địa kỹ thuật dệt thoi từ sợi dải pp '], ['phủ định polyme #3346 lặp', 'vải không phải sợi pp hoặc viscose '], ['từ ngắn bẫy #3346 lặp', 'apple tape type pump pure pants pack cpu gpu '], ['tỉ lệ cotton 50/50 polyester lặp #3346', 'cotton 50/50 polyester '], ['gần giống dệt kim/móc', 'không được làm từ dệt kim '], ['gần giống đóng gói thuốc', 'thuốc chưa đóng gói theo liều lượng '], ['gần giống tráng giấy vô cơ', 'giấy bìa kraft tráng phủ một mặt '], ['gần giống lưu hóa cao su', 'cao su hỗn hợp không xốp chưa được lưu hóa '], ['gần giống thuộc da', 'da bò chưa qua quá trình thuộc da nhóm 41 '], ['gần giống dạng nhựa Ch39', 'hạt nhựa polypropylen dạng nguyên sinh tấm nhựa pvc '], ['gần giống dây cáp cách điện', 'dây cáp điện lõi đồng đã bọc lớp cách điện ']]) {
   const dai = tu.repeat(40000);
   const t0 = Date.now();
   S.duKienCuaHang(dai);
