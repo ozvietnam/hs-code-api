@@ -2,7 +2,7 @@
 
 > **Mục tiêu:** so lúc bật với lúc tắt trong một **tiến trình riêng**, cùng mã và cùng chuỗi mô hình với máy thật, chỉ khác cờ này. **Không** bật cờ trên dịch vụ đang phục vụ khách để đo. Có số rồi mới xét bật mặc định (Luật L1, L7 ở [`docs/luat-duong-khach.md`](../luat-duong-khach.md)). Bộ ca công khai: tên hàng lấy từ thông báo Hải quan đã công bố hoặc từ chữ luật, không có dữ liệu khách.
 > **Nền:** `main` @ `27b56fbb7` (24/12/2026). Cờ đang **tắt**, chủ cờ mac-agy.
-> **Trạng thái:** đã đo đủ `78/78` lượt trên mô hình thật ngày 25/12/2026, `0` lỗi. **Kết luận: giữ cờ TẮT** (mục 5). CEO đồng ý chạy ngày 24/12/2026. Phiếu cho quản trị server: [`yeu-cau-2026-12-24-do-co-giu-loai-tru.md`](../viec/yeu-cau-2026-12-24-do-co-giu-loai-tru.md).
+> **Trạng thái:** đã đo đủ `78/78` lượt trên mô hình thật ngày 25/12/2026, `0` lỗi. **Kết luận: không bật; cờ đã gỡ khỏi mã ngày 25/12/2026** (`#3376`, mục 5). Tài liệu giữ để tra số đo. CEO đồng ý chạy ngày 24/12/2026. Phiếu cho quản trị server: [`yeu-cau-2026-12-24-do-co-giu-loai-tru.md`](../viec/yeu-cau-2026-12-24-do-co-giu-loai-tru.md).
 
 ## 1. Cờ đổi gì
 

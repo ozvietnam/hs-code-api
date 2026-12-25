@@ -26,25 +26,6 @@ process.env.HS_ACCESS_LOG = '0';
 const KY_TU_PHAN_TRAM = String.fromCharCode(37);
 import fs from 'node:fs';
 
-// Tiêm 1 mục tổng hợp thuần trong bộ nhớ Node (require cache, không ghi tệp trên đĩa)
-// để kiểm tra nhánh chốt sớm daChotSomTrade trên mã xăng dầu 27101221 mà không đụng tệp dữ liệu gốc.
-{
-  const tradeSynonymsData = require('../data/trade-synonyms.json');
-  const targetArr = Array.isArray(tradeSynonymsData) ? tradeSynonymsData : tradeSynonymsData.entries;
-  targetArr.push({
-    id: 'xang-dien-tap-3064',
-    titleVi: 'Xăng diễn tập 3064',
-    terms: ['xăng thử nghiệm diễn tập 3064'],
-    excludeIfAny: [],
-    candidates: [{ hs: '27101221', whenVi: 'Xăng RON 95 chưa pha chì diễn tập 3064', confidence: 'high' }],
-    avoid: [],
-    chotSom: true,
-    gir: 'GIR 1',
-    basis: 'RULE_TABLE',
-    sourceVi: 'Diễn tập #3064',
-  });
-}
-
 const { taxData } = require('../lib/data.js');
 const { quyetDinhVatHienThi, vatReductionOf } = require('../lib/vat-reduction.js');
 const { mfnChoPhuongAnKhai } = require('../lib/thue-tam-thoi.js');
@@ -54,8 +35,22 @@ const { buildTaxLookup } = require('../lib/tax-lookup.js');
 const { buildDeclarationOptions } = require('../lib/declaration-options.js');
 const llmTier = require('../lib/llm-tier.js');
 
-llmTier.callLLMJson = async () => {
-  throw new Error('test-3064 không được gọi LLM thật');
+// AI giả: mỗi tên hàng một mã cố định, để chỉ kiểm chuỗi thuế trên phương án khai.
+const AI_CHON = { 'xăng RON 95 chưa pha chì': '27101221', 'cốc giữ nhiệt chân không': '96170010' };
+llmTier.callLLMJson = async (_heThong, hoi, opts = {}) => {
+  const [ten, hs] = Object.entries(AI_CHON).find(([t]) => String(hoi).includes(t)) || [];
+  if (!hs) throw new Error('test-3064: tên hàng chưa khai trong AI_CHON');
+  return {
+    json: opts.step === 'understand'
+      ? {
+        product: { nameVi: ten, evidence: {} },
+        hypotheses: [{ chapter: hs.slice(0, 2), heading4: hs.slice(0, 4), subheading6: hs.slice(0, 6), why: ten, confidence: 90 }],
+        verify: { searchVi: [ten], codes8: [hs], micQuery: null, unknowns: [] },
+      }
+      : {
+        decision: 'CHOT', hs, confidence: 90, reason: ten, basis: [{ stream: 'SAN_PHAM', claim: ten, evidence: ten }], conditions: [], alternatives: [], questions: [],
+      },
+  };
 };
 const { classify } = require('../lib/classify.js');
 
@@ -326,7 +321,7 @@ check(
   );
 }
 
-// ── 5. Đường chốt sớm daChotSomTrade trong lib/engine-loop.js qua 3 mốc giờ ───────────────────────
+// ── 5. Phương án khai của động cơ hai vòng qua 3 mốc giờ ───────────────────────
 {
   const clTruoc = await withFakeNow(T_TRUOC, () =>
     classify({ tenHang: 'cốc giữ nhiệt chân không' }, { engine: 'loop' }),
@@ -339,7 +334,7 @@ check(
   );
   const vatGoc = vatReductionOf(taxData['96170010'], T_TRUOC);
   check(
-    'Nhánh daChotSomTrade (96170010 — cốc giữ nhiệt chân không): trước mốc vat="8/10", T_SAU & T_SANG tự về vat="10"',
+    'Phương án khai 96170010 (cốc giữ nhiệt chân không): trước mốc vat="8/10", T_SAU & T_SANG tự về vat="10"',
     Boolean(vatGoc)
       && clTruoc?.results?.[0]?.hs === '96170010'
       && clTruoc?.dossier?.declarationOptions?.[0]?.thue?.vat === '8/10'
@@ -353,7 +348,7 @@ check(
   );
 }
 
-// ── 6. PR B: quét đủ 18 mã NQ 43/2026 + đối chứng ngoài diện & nhánh chốt sớm xăng dầu ───────────
+// ── 6. PR B: quét đủ 18 mã NQ 43/2026 + đối chứng ngoài diện & phương án khai xăng dầu ───────────
 {
   const rawTamThoi = JSON.parse(fs.readFileSync('data/thue-tam-thoi.json', 'utf8'));
   const ds18Ma = [];
@@ -408,22 +403,20 @@ check(
   );
 
   const clXangTruoc = await withFakeNow(T_TRUOC, () =>
-    classify({ tenHang: 'xăng thử nghiệm diễn tập 3064' }, { engine: 'loop' }),
+    classify({ tenHang: 'xăng RON 95 chưa pha chì' }, { engine: 'loop' }),
   );
   const clXangSau = await withFakeNow(T_SAU, () =>
-    classify({ tenHang: 'xăng thử nghiệm diễn tập 3064' }, { engine: 'loop' }),
+    classify({ tenHang: 'xăng RON 95 chưa pha chì' }, { engine: 'loop' }),
   );
   const clXangSang = await withFakeNow(T_SANG, () =>
-    classify({ tenHang: 'xăng thử nghiệm diễn tập 3064' }, { engine: 'loop' }),
+    classify({ tenHang: 'xăng RON 95 chưa pha chì' }, { engine: 'loop' }),
   );
   const thTruoc = clXangTruoc?.dossier?.declarationOptions?.[0]?.thue;
   const thSau = clXangSau?.dossier?.declarationOptions?.[0]?.thue;
   const thSang = clXangSang?.dossier?.declarationOptions?.[0]?.thue;
-  const xangChotSom = (clXangTruoc?.engine?.gates || []).some((g) => g.earlyExitTradeChotSom === true);
   check(
-    'Nhánh daChotSomTrade trên mã xăng dầu 27101221: trước mốc mfn="0"/mfnTemporary/vat="8/10", T_SAU & T_SANG về mfn="10"/HET_HAN/vat="10"',
-    xangChotSom
-      && clXangTruoc?.results?.[0]?.hs === '27101221'
+    'Phương án khai của mã xăng dầu 27101221: trước mốc mfn="0"/mfnTemporary/vat="8/10", T_SAU & T_SANG về mfn="10"/HET_HAN/vat="10"',
+    clXangTruoc?.results?.[0]?.hs === '27101221'
       && thTruoc?.mfn === '0'
       && thTruoc?.mfnTemporary?.rate === '0'
       && thTruoc?.mfnTemporary?.baseRate === '10'
@@ -437,7 +430,7 @@ check(
       && !('mfnTemporary' in (thSang || {}))
       && thSang?.mfnTemporaryNote?.status === 'HET_HAN'
       && thSang?.vat === '10',
-    { xangChotSom, thTruoc, thSau, thSang },
+    { ma: clXangTruoc?.results?.[0]?.hs, thTruoc, thSau, thSang },
   );
 }
 

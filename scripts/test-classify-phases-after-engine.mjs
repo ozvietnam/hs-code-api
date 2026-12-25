@@ -1,5 +1,5 @@
 // OZV-1363 — /api/classify trả phases.afterEngineMs (+ classifyMs / ganHoSoMs)
-// trên đường earlyExitTradeChotSom ca «cốc giữ nhiệt…». Không LLM, không mạng.
+// ca «cốc giữ nhiệt…». AI giả, không mạng.
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 
@@ -11,7 +11,7 @@ process.env.HS_PUBLIC_LLM = 'false';
 process.env.MIC_OFF = '1';
 process.env.HS_EVAL_EXCLUDE_HOLDOUT = '1';
 process.env.HS_HO_SO = process.env.HS_HO_SO || 'off';
-process.env.HS_CLASSIFY_ENGINE = 'loop'; // giống prod — earlyExitTradeChotSom chỉ trên engine loop
+process.env.HS_CLASSIFY_ENGINE = 'loop'; // giống prod
 process.env.CLASSIFY_BUDGET_MS = '285000';
 for (const k of [
   'ZAI_WEB_FACTS', 'HS_CLASSIFY_FAST_FIRST',
@@ -19,11 +19,23 @@ for (const k of [
   delete process.env[k];
 }
 
+const TEN = 'cốc giữ nhiệt chân không (bình chân không)';
+const HS = '96170010';
 const llmTier = require('../lib/llm-tier');
 let llmCalls = 0;
 llmTier.callLLMJson = async () => {
   llmCalls += 1;
-  throw new Error('LLM không được gọi khi earlyExitTradeChotSom (OZV-1363)');
+  return {
+    json: llmCalls === 1
+      ? {
+        product: { nameVi: TEN, evidence: {} },
+        hypotheses: [{ chapter: '96', heading4: '9617', subheading6: '961700', why: 'bình chân không', confidence: 90 }],
+        verify: { searchVi: ['bình chân không'], codes8: [HS], micQuery: null, unknowns: [] },
+      }
+      : {
+        decision: 'CHOT', hs: HS, confidence: 90, reason: 'bình chân không hoàn chỉnh', basis: [{ stream: 'SAN_PHAM', claim: 'bình chân không', evidence: 'bình chân không' }], conditions: [], alternatives: [], questions: [],
+      },
+  };
 };
 console.error = () => {};
 console.warn = () => {};
@@ -60,9 +72,6 @@ async function goi(body) {
   return res;
 }
 
-const TEN = 'cốc giữ nhiệt chân không (bình chân không)';
-const HS = '96170010';
-
 const r = await goi({ tenHang: TEN });
 const j = r._j || {};
 const top = j.results?.[0]?.hs;
@@ -70,7 +79,7 @@ const engineMs = Number(j.engine?.ms);
 const ph = j.phases || {};
 
 check('HTTP 200', r._s === 200, String(r._s));
-check('earlyExit cốc: REVIEW 96170010 không LLM', j.status === 'REVIEW' && top === HS && llmCalls === 0, {
+check('cốc: REVIEW 96170010, AI được hỏi đủ hai vòng', j.status === 'REVIEW' && top === HS && llmCalls >= 2, {
   status: j.status, top, llm: llmCalls,
 });
 check('có engine.ms số', Number.isFinite(engineMs) && engineMs >= 0, j.engine);

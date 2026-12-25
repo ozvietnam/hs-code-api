@@ -118,15 +118,26 @@ export function docTraLoiNet(noiDung, net, chuLuat) {
   let j; try { j = JSON.parse(s.slice(a, b + 1)); } catch { return null; }
   if (!j || !Array.isArray(j.net)) return null;
   const thay = new Map();
+  // Câu trả lời tốt hơn thắng khi mô hình tách một nét thành nhiều mục: CÓ có chứng, rồi CÓ thiếu chứng, rồi KHÔNG.
+  const hang = { CO: 3, CO_KHONG_CHUNG: 2, KHONG_HOP_LE: 1, KHONG: 0 };
+  const ghi = (x) => { const cu = thay.get(x.id); if (!cu || hang[x.traLoi] > hang[cu.traLoi]) thay.set(x.id, x); };
   for (const x of j.net) {
-    if (!x || thay.has(x.id) || !net.some((n) => n.id === x.id)) continue;
-    if (x.traLoi === 'KHONG') { thay.set(x.id, { id: x.id, traLoi: 'KHONG' }); continue; }
-    if (x.traLoi !== 'CO') { thay.set(x.id, { id: x.id, traLoi: 'KHONG_HOP_LE' }); continue; }
+    if (!x) continue;
+    // qwen4:35b-a3b hay ghi id của TRỤC ("lamViec.nguonNangLuong") vào ô id của nét; trục thuộc đúng một nét nên nhận lại được.
+    const idGoc = String(x.id || ''); const id = net.some((n) => n.id === idGoc) ? idGoc : idGoc.split('.')[0];
+    if (!net.some((n) => n.id === id)) continue;
+    if (x.traLoi === 'KHONG') { ghi({ id, traLoi: 'KHONG' }); continue; }
+    if (x.traLoi !== 'CO') { ghi({ id, traLoi: 'KHONG_HOP_LE' }); continue; }
     const trich = gon(x.trich).replace(/^["“]|["”]$/g, ''); const ma = String(x.ma || '').replace(/\D/g, '');
-    const khop = trich.length >= 3 ? chuLuat.filter((d) => d.trich.toLowerCase().includes(trich.toLowerCase())) : [];
-    const dong = khop.find((d) => d.ma.replace(/\D/g, '') === ma) || khop[0] || null;
-    const truc = TRUC_THEO_NET.get(x.id).some((t) => t.id === x.truc) ? x.truc : null;
-    thay.set(x.id, { id: x.id, traLoi: dong ? 'CO' : 'CO_KHONG_CHUNG', ma: dong ? dong.ma : ma, truc, trich: trich.slice(0, 200) });
+    // Nhiều cụm nối bằng dấu chấm phẩy, hoặc cụm nằm ở ô cum: mỗi cụm vẫn phải khớp nguyên văn mới được nhận.
+    const ungVien = [{ trich, ma }, ...trich.split(';').map((t) => ({ trich: gon(t), ma })), ...(Array.isArray(x.cum) ? x.cum : []).map((c) => ({ trich: gon(c && c.trich), ma: String((c && c.ma) || '').replace(/\D/g, '') }))];
+    let thayDong = null; let trichDung = trich;
+    for (const u of ungVien) {
+      const khop = u.trich.length >= 3 ? chuLuat.filter((d) => d.trich.toLowerCase().includes(u.trich.toLowerCase())) : [];
+      if (khop.length) { thayDong = khop.find((d) => d.ma.replace(/\D/g, '') === u.ma) || khop[0]; trichDung = u.trich; break; }
+    }
+    const truc = [x.truc, idGoc].find((t) => TRUC_THEO_NET.get(id).some((y) => y.id === t)) || null;
+    ghi({ id, traLoi: thayDong ? 'CO' : 'CO_KHONG_CHUNG', ma: thayDong ? thayDong.ma : ma.slice(0, 8), truc, trich: trichDung.slice(0, 200) });
   }
   return net.map((n) => thay.get(n.id) || { id: n.id, traLoi: 'BO_SOT' });
 }

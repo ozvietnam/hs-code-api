@@ -327,7 +327,7 @@ trái chiều chưa có trong hồ sơ được nạp bằng `gather()` thật t
 
 **Trường mới (chỉ khi công tắc bật):** `engine.gates[]` có dòng `{ earlyExitHoi: false, lyDo: "TIN_HIEU_TRAI_NHOM",
 chanChotSom: [...], nhomTrai: [...] }`; `soTay.daTra: true|false` (+ `lyDoChuaTra`: `dung-som-hoi` |
-`dung-som-bang-xung-dot` | `fast-first` | `chot-som-tu-dien` | `ma-duoi-6-so` | `bi-chan-hoac-loi`) — phân biệt "chưa
+`dung-som-bang-xung-dot` | `fast-first` | `ma-duoi-6-so` | `bi-chan-hoac-loi`) — phân biệt "chưa
 tra sổ ở vòng 2" với "đã tra, không nghi" mà không đổi giá trị `soTay.outcome` cũ (`NONE` vẫn là `NONE`).
 
 **Bật / đo:** `HS_CHOT_SOM_CO_KIEM=on` (chỉ `on|1|true`). Đo qua Cổng thật: ca van 5/2, bộ van khí nén, 50 ca

@@ -508,9 +508,9 @@ await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45
   const smcLoc = locUnknownsEarlyHoi({ r1: smcR1, groundedText: smcRaw.tenHang, loadSoTay: soTayGates.loadSoTay });
   assert.equal(smcLoc.conLai.length, 1);
   const smcRes = await chayLoop(smcRaw, smcR1, { decision: 'HOI', hs: '401699', confidence: 55, reason: 'thiếu NBR/silicon', basis: [], conditions: [], alternatives: [], questions: [] }, { ...ALL_ON, HS_SO_TAY: 'off', HS_CHOT_SOM_CO_KIEM: 'off' });
-  // Vòng 2 đã chạy: từ điển tên thương mại nâng cùng nhánh lên 8 số, vẫn chờ người xác nhận (REVIEW), không chốt.
-  assert.equal(smcRes.out.status, 'REVIEW');
-  assert.equal(smcRes.out.results[0].hs, '40169999');
+  // Vòng 2 còn hỏi chất liệu đế hút (silicon thì sang nhóm khác): máy hỏi khách, từ điển tên thương mại không tự điền 8 số.
+  assert.equal(smcRes.out.status, 'NEED_FACTS');
+  assert.equal(smcRes.out.results[0].hs, '401699');
 
   const mcfRaw = { tenHang: 'Chất màu hữu cơ dạng lỏng MCF18' };
   const mcfRes = await chayLoop(mcfRaw, {

@@ -27,6 +27,14 @@ ca('trục của nét khác thì bỏ trục, không bỏ câu trả lời', () 
   const k = docTraLoiNet(tra([{ id: 'lamViec', traLoi: 'CO', ma: '000110', truc: 'chatLieu.vatLieu', trich: 'bằng điện' }]), NET, CHU)[0];
   assert.equal(k.traLoi, 'CO'); assert.equal(k.truc, null);
 });
+ca('mô hình ghi id trục vào ô id thì vẫn nhận về đúng nét; id lạ thì bỏ', () => {
+  const k = docTraLoiNet(tra([{ id: 'lamViec.nguonNangLuong', traLoi: 'CO', ma: '000110', trich: 'bằng điện' }, { id: 'la.x', traLoi: 'CO', trich: 'Bơm' }]), NET, CHU);
+  assert.equal(k[0].traLoi, 'CO'); assert.equal(k[0].truc, 'lamViec.nguonNangLuong'); assert.equal(k[1].traLoi, 'BO_SOT');
+});
+ca('nhiều cụm nối bằng chấm phẩy: nhận cụm khớp nguyên văn đầu tiên, không cụm nào khớp thì vẫn thiếu chứng', () => {
+  const mot = (trich) => docTraLoiNet(tra([{ id: 'lamViec', traLoi: 'CO', ma: '', trich }]), NET, CHU)[0];
+  assert.deepEqual([mot('chạy hơi; bằng điện').traLoi, mot('chạy hơi; bằng điện').trich], ['CO', 'bằng điện']); assert.equal(mot('chạy hơi; bằng gỗ').traLoi, 'CO_KHONG_CHUNG');
+});
 ca('bỏ sót nét thì ghi BO_SOT, không coi là KHÔNG', () => assert.equal(docTraLoiNet(tra([]), NET, CHU)[0].traLoi, 'BO_SOT'));
 ca('chữ không phải JSON thì trả null để gọi lại', () => assert.equal(docTraLoiNet('xin lỗi', NET, CHU), null));
 ca('gộp phần: một phần CÓ là CÓ; KHÔNG chỉ khi mọi phần KHÔNG', () => {
@@ -71,6 +79,9 @@ ca('lời nhắc tới vật khác không tính là nét của món hàng', () =
     ['9603', '960321', 'bàn chải dùng cho răng mạ'], ['8519', '85192010', 'Máy ghi hoạt động bằng đồng xu'], ['3204', '320411', 'Thuốc nhuộm phân tán']]) {
     const k = dongThu(nhom, ma, chu); assert.ok(!k.lamViec && !k.chatLieu && !k.cheBien, `${nhom}: ${JSON.stringify(k)}`);
   }
+});
+ca('sáu ô QT chỉ ra khi soát #3378 không lấy từ tên dòng', () => {
+  for (const [n, id] of [['3405', 'chatLieu'], ['7326', 'dang'], ['0813', 'dang'], ['9101', 'dang'], ['8606', 'dang'], ['3825', 'congDung']]) assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', `${n}.${id}`);
 });
 ca('mã của nhóm khác hoặc sai dạng thì bỏ', () => assert.deepEqual(timNetTrongTenDong('7407', [{ ma: '740810', nguyenVan: 'Bằng đồng' }, { ma: 'x', nguyenVan: 'Bằng đồng' }, null], netCua), {}));
 ca('thẻ 9102: nét cách làm việc thấy từ tên phân nhóm, chỉ hỏi ở bậc 6', () => {
