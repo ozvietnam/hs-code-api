@@ -1015,6 +1015,9 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     `Sợi 100${PCT} lycra`,
     `Vải dệt thoi 100${PCT} xơ staple modacrylic`,
     `Vải dệt thoi 100${PCT} sợi PP, đóng gói túi PE`,
+    `Vải dệt thoi 100${PCT} polyester, 100${PCT} hàng mới`,
+    `Vải dệt thoi 100${PCT} polyester màu đen, hàng mới 100${PCT}`,
+    `Vải dệt thoi polyester 65${PCT} và bông 35${PCT}`,
     `Vải dệt thoi 50${PCT} PET và 50${PCT} PE`,
     `Xơ staple tổng hợp (50${PCT} Polyethylene terephthalate (PET) và 50${PCT} polyethylene (PE))`,
     `Xơ staple tổng hợp (50${PCT} Polypropylen (PP) và 50${PCT} Polyethylene (PE))`,
@@ -1077,6 +1080,27 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Vải dệt thoi sợi tre polyester',
     'Vải dệt thoi sợi dọc nylon sợi ngang bamboo',
     'Vải dệt thoi sợi dọc polyester, sợi ngang đậu nành',
+    // Ca kiểm toán: 100 phần trăm hàng mới/brand new, tỉ lệ a/b kép & có dấu gạch chéo, man-made, từ lạ chen kề tên sợi
+    `Vải dệt thoi bamboo polyester 100${PCT} hàng mới`,
+    `Vải dệt thoi polyester 100${PCT} hàng mới`,
+    `Vải dệt thoi polyester 100${PCT} brand new`,
+    'Vải dệt thoi sợi bông 65/35 polyester/bamboo',
+    'Vải dệt thoi 65/35 polyester/cotton, lớp sau 60/40 bamboo/polyester',
+    'Vải dệt thoi 65/35 polyester/cotton, mặt sau 50/50 viscose/cotton',
+    `Vải dệt thoi 80${PCT} man-made silk, 20${PCT} polyester`,
+    `Vải dệt thoi 100${PCT} bamboo polyester`,
+    `Vải dệt thoi bamboo polyester 100${PCT}`,
+    `Vải dệt thoi 100${PCT} sợi tre polyester`,
+    `Vải dệt thoi 100${PCT} polyester bamboo`,
+    `Vải dệt thoi polyester bamboo 100${PCT}`,
+    `Vải dệt thoi 100${PCT} polyester/bamboo`,
+    `Vải dệt thoi 100${PCT} polyester + bamboo`,
+    `Vải dệt thoi 100${PCT} polyester và bamboo`,
+    `Vải dệt thoi bamboo/polyester 100${PCT}`,
+    `Vải dệt thoi bamboo + polyester 100${PCT}`,
+    `Vải dệt thoi bamboo và polyester 100${PCT}`,
+    `Vải dệt thoi 65${PCT} polyester/bamboo, 35${PCT} bông`,
+    `Vải dệt thoi 65${PCT} bamboo/polyester, 35${PCT} bông`,
     // Tên sợi đơn lẻ không tỉ lệ -> giữ như main
     'Vải dệt thoi polyester',
     'Vải PP',
@@ -1164,6 +1188,13 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     'Vải dệt thoi sợi tơ nhân tạo 80, nylon 20',
     'Vải dệt thoi bamboo 60, polyester 40',
     'Vải dệt thoi xơ đậu nành 70, polyester 30',
+    `Vải dệt thoi bamboo polyester 100${PCT} hàng mới`,
+    'Vải dệt thoi sợi bông 65/35 polyester/bamboo',
+    'Vải dệt thoi 65/35 polyester/cotton, lớp sau 60/40 bamboo/polyester',
+    `Vải dệt thoi 80${PCT} man-made silk, 20${PCT} polyester`,
+    `Vải dệt thoi 100${PCT} bamboo polyester`,
+    `Vải dệt thoi bamboo polyester 100${PCT}`,
+    `Vải dệt thoi 100${PCT} sợi tre polyester`,
   ]) {
     const r = await lapCacTruongHop(moTa);
     const bacNguon = r.biBac.filter((x) => x.truc === 'NGUON_XO_NHAN_TAO');
@@ -1194,6 +1225,8 @@ kiem('NGUON_XO_NHAN_TAO chặn sạch hơn 50 ca bẫy: tổng hợp/tái tạo 
     `Vải dệt thoi 100${PCT} cotton, PP-PET99 khổ 1m5`,
     `Vải bông tráng phủ 100${PCT} nhựa PE`,
     `Chai nhựa 100${PCT} PET`,
+    `Chai nhựa PET 100${PCT} dùng trong ngành dệt`,
+    `Bàn chải lông 100${PCT} sợi nylon`,
     `Hạt nhựa 100${PCT} PP`,
     `Tấm nhựa PE 100${PCT} dày 2mm`,
     `Màng nhựa PET 100${PCT} trong suốt`,
@@ -2150,7 +2183,9 @@ for (const [nhan, mau] of [
 ]) kiemChiuTai20k(uv5455, trucNguonXo, nhan, mau);
 for (const [nhan, mau] of [
   ['cotton 50/50 polyester', 'cotton 50/50 polyester '],
+  ['cotton 50/50 polyester dấu phẩy', 'cotton 50/50 polyester, '],
   ['vải 65 phần trăm polyester 35 bông', `vải dệt thoi 65${PCT} polyester, 35${PCT} bông `],
+  ['vải 100 phần trăm bamboo polyester', `vải dệt thoi 100${PCT} bamboo polyester `],
 ]) {
   const dai40k = mau.repeat(40000);
   const t0 = Date.now();
