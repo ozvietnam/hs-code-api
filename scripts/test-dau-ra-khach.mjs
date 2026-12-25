@@ -2,6 +2,7 @@
 // Gọi thẳng handler từng cổng bằng khoá Cổng OZ và lượt công khai; người đo (khoá quản trị, khoá nội bộ) vẫn nhận bản đủ.
 // Không LLM, không mạng: lời gọi AI hoặc hỏng (nơi tên nhà cung cấp hay lọt nhất), hoặc trả lời soạn sẵn (ca ghi `ai: true`).
 import './test-isolate-data.mjs';
+import fs from 'node:fs';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -351,13 +352,22 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   check('bảng chỉ chép lại chữ của Biểu (chuối 08039010) thì không nêu; câu gốc trong máy, là câu đi vào lời nhắc AI, không đổi',
     chuoiHat.some((l) => l.level === 'BLOCKING') && !chuoiHat.some((l) => l.level === 'BLOCKING' && /bảng ghi cho/.test(l.text))
       && buildTaxLookup('64051000').policyLines[0].text === CAU_GOC && buildTaxLookup('64051000').policyLines[0].dieuKienMoTa === CHU_BANG, chuoiHat.map((l) => l.text));
-  const tomGon = await dongThue('03063230', { gon: '1' });
-  const dai = tomGon.policyLines.map((l) => l.text.split('; bảng ghi cho: ')[1]).filter((x) => /…$/.test(x || ''));
-  const catGiuaTu = (await Promise.all(['39123100', '48181000', '15162044'].map((hs) => dongThue(hs, { gon: '1' })))).flatMap((j) => j.policyLines)
-    .map((l) => l.text.split('; bảng ghi cho: ')[1]).filter((x) => /…$/.test(x || ''));
-  const chuDu = ['39123100', '48181000', '15162044'].flatMap((hs) => buildTaxLookup(hs).policyLines.map((l) => l.dieuKienMoTa || ''));
-  check('bản gọn: chữ bảng dài thì cắt ở khoảng trắng, có dấu "…", và không đẩy mã nào qua 6.000 ký tự (03063230)',
-    JSON.stringify(tomGon).length <= 6000 && dai.length === 0 && catGiuaTu.length >= 3 && catGiuaTu.every((x) => x.length <= 101 && chuDu.some((c) => c.startsWith(`${x.slice(0, -1)} `))), catGiuaTu);
+  // Kể trọn hoặc chỉ đếm, không bao giờ kể một phần: người đọc tưởng hàng mình ngoài diện (29394200 là chính Pseudoephedrine mà câu chỉ kể N-Ethylephedrine).
+  const HANG = JSON.parse(fs.readFileSync(new URL('../data/plhq-hs-index.json', import.meta.url), 'utf8')).documents;
+  const mucCua = (soHieu, hs, loai) => [...new Set(HANG.filter((d) => d.soHieu === soHieu).flatMap((d) => d.rows).filter((r) => r.hs === hs && r.loaiTacDong === loai).map((r) => r.moTa.trim()))];
+  for (const [hs, soHieu, loai, soMuc] of [['29394200', '28/2026/NĐ-CP', 'GIAY_PHEP', 2], ['85258920', '125/2026/TT-BCA', 'CONG_BO_HOP_QUY', 7], ['85176243', '10/2022/TT-BTTTT', 'GIAY_PHEP', 24], ['85176251', '36/2026/TT-BKHCN', 'KIEM_TRA_CHAT_LUONG', 3]]) {
+    const muc = mucCua(soHieu, hs, loai);
+    const cau = [await dongThue(hs), await dongThue(hs, { gon: '1' })].map((j) => j.policyLines.find((l) => l.rule === `LISTING_${loai}` && l.text.includes(soHieu)));
+    check(`${hs}: bảng ${soHieu} có ${soMuc} mục không vừa câu thì chỉ nói số mục, ở bản đủ và bản gọn`,
+      muc.length === soMuc && cau.every((l) => l.level === 'BLOCKING' && l.text.length <= 200 && l.text.endsWith(`— ${soHieu}; bảng kê ${soMuc} mục, đối chiếu tên hàng`)), cau.map((l) => l.text));
+  }
+  const cam = (await dongThue('29411019')).policyLines.find((l) => /09\/2024/.test(l.text));
+  check('danh sách vừa câu thì kể trọn mọi mục của bảng, kể cả "Dạng khác"', cam.text.endsWith(`bảng ghi cho: ${mucCua('09/2024/TT-BYT', '29411019', 'KHAC').join('; ')}`) && /Dạng khác/.test(cam.text), cam.text);
+  const coDuoi = (l) => /; bảng (?:kê \d+ mục, đối chiếu tên hàng$|ghi cho: )/.test(l.text);
+  const tran = [];
+  for (const hs of ['03063230', '03078810', '87035087', '28363000']) tran.push([await dongThue(hs), await dongThue(hs, { gon: '1' })]);
+  check('bản gọn: quá trần thì dòng chuyển sang câu đếm, không bỏ trống, không quá 6.000 ký tự', tran.every(([du, gon]) => JSON.stringify(gon).length <= 6000
+    && du.policyLines.some(coDuoi) && du.policyLines.every((l, i) => coDuoi(l) === coDuoi(gon.policyLines[i]))), tran.map(([, gon]) => JSON.stringify(gon).length));
   const hienHanh = (await dongThue('39262060')).policyByHsHienHanh;
   const muc = (await dongThue('44191200')).warnings.legalDocs.map((d) => d.section).filter(Boolean);
   check('chữ Biểu gõ "QSD cấp NK" ra khách là "cấm" ở mọi ô của tra thuế', /QSD cấm NK/.test(hienHanh) && /QSD cấm NK/.test(muc) && !/QSD cấp/.test(hienHanh + muc), [hienHanh, muc]);
