@@ -338,11 +338,11 @@ kiem('ca biên Lớp 1 (72139990/CN: ACFTA=15 > MFN=10 > RCEP=3): giữ coCanXin
     && kq7213.loiKhuyenNghiepVu.includes('C/O RCEP ')
     && !kq7213.loiKhuyenNghiepVu.includes('không dùng C/O gây thiệt thuế'));
 
-// Khai ngày 05/01/2027: mức FTA của cột năm 2026 phải mang cờ và câu nói rõ; GTGT đọc theo ngày khai, mức 8 đã hết hạn không còn trong chuỗi
-const sang2027 = (maChinh, xuatXu) => tinhTrongSoRuiRo({ maChinh, danhSachUngVien: [maChinh], xuatXu, ngayKhai: '2027-01-05', thongTinHang: { tenHang: 'Hàng mẫu thử tổng hợp', moTa: 'Hàng mẫu thử' } });
-const [kqDe, kqCn, kq5810, kqSao] = [await sang2027('72193300', 'DE'), await sang2027('39076100', 'CN'), await sang2027('12141000', 'CN'), await sang2027('10011900', 'CN')];
-kiem('khai 05/01/2027 (72193300/DE EVFTA, 39076100/CN RCEP): mức FTA tốt nhất gắn needsReview, lời khuyên nói mức chỉ áp đến hết 31/12/2026',
-  [kqDe, kqCn].every((k) => k.lop1Thue.ftaTotNhat?.needsReview === true && k.loiKhuyenNghiepVu.includes('chỉ áp đến hết 31/12/2026'))
+// Khai ngày 05/01/2028, sau ngày cuối mọi cột mức của biểu: mức FTA phải mang cờ và câu nói rõ. Ngày 05/01/2027: GTGT đọc theo ngày khai, mức 8 đã hết hạn không còn trong chuỗi
+const khaiNgay = (maChinh, xuatXu, ngayKhai) => tinhTrongSoRuiRo({ maChinh, danhSachUngVien: [maChinh], xuatXu, ngayKhai, thongTinHang: { tenHang: 'Hàng mẫu thử tổng hợp', moTa: 'Hàng mẫu thử' } });
+const [kqDe, kqCn, kq5810, kqSao] = [await khaiNgay('72193300', 'DE', '2028-01-05'), await khaiNgay('39076100', 'CN', '2028-01-05'), await khaiNgay('12141000', 'CN', '2027-01-05'), await khaiNgay('10011900', 'CN', '2027-01-05')];
+kiem('khai 05/01/2028 (72193300/DE EVFTA, 39076100/CN RCEP): mức FTA tốt nhất gắn needsReview, lời khuyên nói mức chỉ áp đến hết ngày nào',
+  [kqDe, kqCn].every((k) => k.lop1Thue.ftaTotNhat?.needsReview === true && /chỉ áp đến hết 31\/12\/202[67]/.test(k.loiKhuyenNghiepVu))
     && kq01.lop1Thue.ftaTotNhat?.needsReview === false && !kq01.loiKhuyenNghiepVu.includes('chỉ áp đến hết'));
 kiem('khai 05/01/2027 (12141000 "5/8/10", 10011900 "*/5/8/10"): GTGT 10 và "*/5/10", không gắn cờ chuyển tiếp',
   kq5810.lop1Thue.vat.rate === '10' && kqSao.lop1Thue.vat.rate === '*/5/10'
