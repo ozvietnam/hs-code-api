@@ -50,13 +50,13 @@ const ca = (ten, ok, chiTiet = '') => {
 // 2. Chạy mẻ ngủ đêm hỗn hợp trên dữ liệu thật của repo
 const ngayThu = '2026-12-05';
 const mau = [
-  { id: 'c1', tenHang: 'Khung treo tranh ảnh' }, // A=B -> BO_SUNG (39269099)
+  { id: 'c1', tenHang: 'Móc khóa hình sinh vật biển' }, // A=B -> BO_SUNG (39269099)
   { id: 'c2', tenHang: 'Bình nhựa rỗng' }, // TRONG_TAI -> BO_SUNG (39233090)
   { id: 'c3', tenHang: 'móng tay giả', goiYChuyenGia: '3304' }, // lệch gợi ý -> HANG_CHO (LECH_UNG_VIEN)
   { id: 'c4', tenHang: 'Gối đỡ' }, // hỏi khách -> HANG_CHO (CAN_HOI_KHACH)
   { id: 'c5', tenHang: 'dũa móng tay giả' }, // NAM_TRONG_CAU -> HANG_CHO (KHOP_MOT_PHAN)
   { id: 'c6', tenHang: 'Vòng đệm nhựa' }, // 39269099 (Gemma) vs 39269059 (t39) -> HANG_CHO (LECH_UNG_VIEN)
-  { id: 'c7', tenHang: 'Giá đỡ kẹp điện thoại xe ô tô' }, // 39 vs 73 -> HANG_CHO (LECH_UNG_VIEN)
+  { id: 'c7', tenHang: 'Bồn tắm hình oval' }, // 39 vs 69 -> HANG_CHO (LECH_UNG_VIEN)
   { id: 'c8', tenHang: 'xyzqw qqqzzz' }, // -> HANG_CHO (CHUA_KHOP)
 ];
 
@@ -70,7 +70,7 @@ ca('C2.2 tổng số đếm nhất quán N = X + Y và 0 ghi đè kết luận',
   `${kq.tomTat.tongTen} tên · ${kq.tomTat.soChotBoSung} chốt · ${kq.tomTat.soVaoHangCho} chờ · ${kq.tomTat.soGhiDeKetLuan} ghi đè`);
 
 const b1 = kq.boSung.find((x) => x.idCauHoi === 'c1');
-ca('C2.3 "Khung treo tranh ảnh" (A=B) -> BO_TRO, nguon=ngu-dem:..., không có chot/ketLuan, toạ độ ghim hợp lệ',
+ca('C2.3 "Móc khóa hình sinh vật biển" (A=B) -> BO_TRO, nguon=ngu-dem:..., không có chot/ketLuan, toạ độ ghim hợp lệ',
   b1 && b1.maThamChieu === '39269099' && b1.dongThuan === 'A=B'
   && b1.tenKhacBoSung.lop === 'BO_TRO' && b1.tenKhacBoSung.nguon === `ngu-dem:${ngayThu}`
   && !('chot' in b1) && !('ketLuan' in b1)
@@ -88,7 +88,7 @@ ca('C2.6 NGUOC: c4 "Gối đỡ" -> vào hàng chờ CAN_HOI_KHACH kèm cauHoi',
   choTheoId.c4?.lyDo === 'CAN_HOI_KHACH' && (choTheoId.c4?.chiTiet?.cauHoi || []).length > 0);
 ca('C2.7 NGUOC: c5 "dũa móng tay giả" -> vào hàng chờ KHOP_MOT_PHAN; c6 "Vòng đệm nhựa" -> LECH_UNG_VIEN',
   choTheoId.c5?.lyDo === 'KHOP_MOT_PHAN' && choTheoId.c6?.lyDo === 'LECH_UNG_VIEN');
-ca('C2.8 NGUOC: c7 lệch 39 vs 73 -> vào hàng chờ LECH_UNG_VIEN',
+ca('C2.8 NGUOC: c7 lệch 39 vs 69 -> vào hàng chờ LECH_UNG_VIEN',
   choTheoId.c7?.lyDo === 'LECH_UNG_VIEN');
 ca('C2.9 NGUOC: c8 tên mới chưa có -> vào hàng chờ CHUA_KHOP + DOC_MOT_LAN',
   choTheoId.c8?.lyDo === 'CHUA_KHOP' && choTheoId.c8?.huongXuLy === 'DOC_MOT_LAN');
