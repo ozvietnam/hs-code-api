@@ -104,23 +104,23 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   const { SYS_R2 } = require('../lib/engine-loop.js');
   check('SYS_R2 yêu cầu alternatives khác nhóm/chương theo vật liệu kèm whyNot', /KHÁC NHÓM \/ KHÁC CHƯƠNG/.test(SYS_R2) && /VẬT LIỆU/.test(SYS_R2) && /whyNot/.test(SYS_R2));
   script = [
-    { product: { nameVi: 'tấm bảo vệ gầm pin xe Leapmotor C11', nameEn: 'battery skid plate', nameZh: '零跑C11电池护板', purpose: 'bảo vệ gầm/pin', mechanism: 'không áp dụng', material: 'thép mangan', form: 'bộ phận', evidence: { material: '锰钢' } }, hypotheses: [{ chapter: '87', heading4: '8708', subheading6: '870829', why: 'bộ phận thân xe', confidence: 80 }], verify: { searchVi: ['tấm bảo vệ gầm'], notesChapters: ['87'], codes8: ['87082999'], micQuery: null, unknowns: [] } },
-    { decision: 'CHOT', hs: '87082999', confidence: 82, reason: 'bộ phận thân xe nhận dạng được', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'thép mangan', evidence: '锰钢' }], conditions: [], alternatives: [{ hs: '73269099', whyNot: 'không phải bộ phận công dụng chung' }], questions: [] },
+    { product: { nameVi: 'tấm bảo vệ gầm pin xe Leapmotor C11', nameEn: 'battery skid plate', nameZh: '零跑C11电池护板', purpose: 'bảo vệ gầm/pin', mechanism: 'không áp dụng', material: 'thép mangan', form: 'bộ phận', evidence: { material: '锰钢' } }, hypotheses: [{ chapter: '87', heading4: '8708', subheading6: '870829', why: 'bộ phận thân xe', confidence: 80 }], verify: { searchVi: ['tấm bảo vệ gầm'], notesChapters: ['87'], codes8: ['87082995'], micQuery: null, unknowns: [] } },
+    { decision: 'CHOT', hs: '87082995', confidence: 82, reason: 'bộ phận thân xe nhận dạng được', gir: 'GIR 1', basis: [{ stream: 'SAN_PHAM', claim: 'thép mangan', evidence: '锰钢' }], conditions: [], alternatives: [{ hs: '73269099', whyNot: 'không phải bộ phận công dụng chung' }], questions: [] },
   ];
   const r = await classify({ tenHang: '零跑C11电池底盘护板 锰钢', nameZh: '零跑C11电池底盘护板 锰钢', specs: '材质: 锰钢; 适用车型: 零跑C11' }, { engine: 'loop' });
   const opts = r.dossier?.declarationOptions || [];
-  // Bảng 8708 đã CEO duyệt (10/10): "tấm bảo vệ gầm/pin" → ghi đè 8708.29.99 thành 8708.99.62; mã AI chọn thành CUNG_NHOM.
-  check('loop: bảng 8708 ghi đè → CHON 8708.99.62, CUNG_NHOM 8708.29.99, THEO_VAT_LIEU 7326 (CAO)', r.status === 'RESOLVED_BY_TABLE' && r.results[0]?.hs === '87089962' && opts[0]?.kind === 'CHON' && opts[0].hs === '87089962' && opts.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87082999') && opts.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099' && x.ruiRo === 'CAO'), JSON.stringify([r.status, r.results.map((x) => x.hs), kinds(opts)]));
+  // Bảng 8708 đã CEO duyệt (10/10): "tấm bảo vệ gầm/pin" → ghi đè 8708.29.95 thành 8708.99.62; mã AI chọn thành CUNG_NHOM.
+  check('loop: bảng 8708 ghi đè → CHON 8708.99.62, CUNG_NHOM 8708.29.95, THEO_VAT_LIEU 7326 (CAO)', r.status === 'RESOLVED_BY_TABLE' && r.results[0]?.hs === '87089962' && opts[0]?.kind === 'CHON' && opts[0].hs === '87089962' && opts.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87082995') && opts.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099' && x.ruiRo === 'CAO'), JSON.stringify([r.status, r.results.map((x) => x.hs), kinds(opts)]));
   check('loop: 7326 bị gate NOT_IN_CANDIDATE_HEADINGS khỏi results nhưng vẫn có trong bảng phương án (ghi chú AI loại)', !r.results.some((x) => x.hs === '73269099') && /công dụng chung/.test(opts.find((x) => x.hs === '73269099')?.ghiChuVi || ''), JSON.stringify(opts.find((x) => x.hs === '73269099')));
 
   // 11. Động cơ cũ (classifyPrimary, không cửa đối chiếu): tiếng Việt → không bước hiểu hàng; AI đề xuất nhóm + chọn mã
   handler = async (system) => {
     if (system.includes('mã HS 4 số')) return { json: { headings: ['8708', '7326'] }, provider: 'stub', model: 'stub' };
-    return { json: { results: [{ hs: '87082999', confidence: 85, reason: 'Bộ phận thân xe, dập theo xe.', gir: null }], missing: [] }, provider: 'stub', model: 'stub' };
+    return { json: { results: [{ hs: '87082995', confidence: 85, reason: 'Bộ phận thân xe, dập theo xe.', gir: null }], missing: [] }, provider: 'stub', model: 'stub' };
   };
   const r2 = await classify({ tenHang: 'Tấm bảo vệ gầm pin xe điện Leapmotor C11 bằng thép mangan dập định hình', chatLieu: 'thép mangan', congDung: 'bảo vệ gầm và pin xe' }, { engine: 'classify' });
   const opts2 = r2.dossier?.declarationOptions || [];
-  check('động cơ cũ không vỡ: bảng 8708 ghi đè → CHON 8708.99.62 + CUNG_NHOM 8708.29.99 + 7326 theo vật liệu', r2.status === 'RESOLVED_BY_TABLE' && r2.results[0]?.hs === '87089962' && opts2[0]?.kind === 'CHON' && opts2[0].hs === '87089962' && opts2.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87082999') && opts2.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'), JSON.stringify([r2.status, r2.results.map((x) => x.hs), kinds(opts2), r2.error]));
+  check('động cơ cũ không vỡ: bảng 8708 ghi đè → CHON 8708.99.62 + CUNG_NHOM 8708.29.95 + 7326 theo vật liệu', r2.status === 'RESOLVED_BY_TABLE' && r2.results[0]?.hs === '87089962' && opts2[0]?.kind === 'CHON' && opts2[0].hs === '87089962' && opts2.some((x) => x.kind === 'CUNG_NHOM' && x.hs === '87082995') && opts2.some((x) => x.kind === 'THEO_VAT_LIEU' && x.hs === '73269099'), JSON.stringify([r2.status, r2.results.map((x) => x.hs), kinds(opts2), r2.error]));
 }
 
 // 12. #2957 mục 2: chặn mã thay thế mà lý do AI gán mâu thuẫn cứng với nhánh vật liệu/dạng hàng trong cây biểu thuế
