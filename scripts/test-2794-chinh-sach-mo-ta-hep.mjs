@@ -27,7 +27,7 @@ delete process.env.HS_CHINH_SACH_MO_TA_HEP;
 const { taxData } = require(join(ROOT, 'lib/data.js'));
 const { buildTaxLookup } = require(join(ROOT, 'lib/tax-lookup.js'));
 const { mapTaxRecord } = require(join(ROOT, 'lib/tax-mapper.js'));
-const { classifyPolicy, laDongHoiCongDung } = require(join(ROOT, 'lib/policy-levels.js'));
+const { classifyPolicy } = require(join(ROOT, 'lib/policy-levels.js'));
 
 let pass = 0;
 let fail = 0;
@@ -173,8 +173,11 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
       check(`CA NGƯỢC ${hs} "${name}": chỉ trùng chữ chung → NOTICE, chuyên viên phải xem`, r.policyLevel === 'NOTICE' && r.reviewByName === true, { level: r.policyLevel });
     }
   }
-  const tuCuu = (name) => buildTaxLookup('90200090', { name }).policyLines.find((l) => l.soHieu === '33/2026/TT-BCT').level;
-  check('90200090: "vacuum pump" không khớp "cứu" (chữ nằm giữa chữ khác), "Bình tự cứu cá nhân" thì khớp', tuCuu('vacuum pump') === 'NOTICE' && tuCuu('Bình tự cứu cá nhân') === 'BLOCKING');
+  const mucDong = (hs, name, soHieu) => buildTaxLookup(hs, { name }).policyLines.find((l) => l.soHieu === soHieu).level;
+  check('90200090 "Bình tự cứu cá nhân": khớp "cứu"', mucDong('90200090', 'Bình tự cứu cá nhân', '33/2026/TT-BCT') === 'BLOCKING');
+  for (const [hs, name, soHieu] of [['90200090', 'vacuum pump', '33/2026/TT-BCT'], ['29241990', 'N,N-Dimethylformamide', '28/2026/NĐ-CP'], ['35069190', 'Keo dạng lỏng dùng cho gỗ', '27/2026/TT-BNNMT']]) {
+    check(`CA NGƯỢC ${hs} "${name}": chữ của bảng nằm lọt trong chữ khác thì dòng ${soHieu} không khớp`, mucDong(hs, name, soHieu) === 'NOTICE');
+  }
   check('13021990 "Chiết xuất quillaia": tên khoa học một mình đã đủ, không đòi "nhóm I"', buildTaxLookup('13021990', { name: 'Chiết xuất quillaia' }).policyLines.some((l) => l.soHieu === '15/2024/TT-BYT' && l.level === 'BLOCKING'));
   for (const name of ['Hộp nút nhấn chống nổ chuẩn ATEX Zone 1', 'Bảng điều khiển chứng nhận IECEx']) {
     const rAtex = buildTaxLookup('85371019', { origin: 'CN', name });
@@ -244,8 +247,7 @@ console.log('4. Quét toàn biểu 11.871 mã (tắt vs bật)');
     const offB = (off.policyLines || []).filter((x) => x.level === 'BLOCKING').length;
     const onB = (on.policyLines || []).filter((x) => x.level === 'BLOCKING').length;
     const offL = (off.policyLines || []).filter((x) => x.level === 'BLOCKING' && String(x.rule || '').startsWith('LISTING_')).length;
-    // Dòng bảng tự ghi "chỉ áp khi làm thuốc, làm thực phẩm" hạ vì chưa biết công dụng, không phải vì mô tả hẹp: test-danh-muc-doi-chieu giữ phần đó.
-    const onL = (on.policyLines || []).filter((x) => (x.level === 'BLOCKING' || laDongHoiCongDung(x)) && String(x.rule || '').startsWith('LISTING_')).length;
+    const onL = (on.policyLines || []).filter((x) => x.level === 'BLOCKING' && String(x.rule || '').startsWith('LISTING_')).length;
     if (onB < offB) downgradedTotal += 1;
     if (onL < offL) {
       const ten = String(rec.vn || '').replace(/^[-\s–]+/, '').replace(/\s*\(SEN\)\s*/gi, '').replace(/\s*[:：.]\s*$/, '').trim();
