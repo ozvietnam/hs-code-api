@@ -4544,7 +4544,7 @@ check('khách nhắc lại đúng món bằng tên khác ("két làm mát, khôn
 
 // Lời phủ định: cụm đứng sau chữ phủ định trong cùng vế thì khách nói KHÔNG có điều đó; phủ định của chữ khác hay của vế khác thì không lan sang. '' = bảng không tự chốt.
 for (const [h, text, exp] of [
-  ['8708', 'Bánh xe ô tô con chưa có lốp', '87087032'], ['8708', 'banh xe tai chua di kem lop', '87087034'], ['8708', '轮毂 未带轮胎 xe tải', '87087034'], ['8708', 'Bánh xe đã lắp lốp xe tải', '87087023'], ['8708', 'Bánh xe tải có lốp', '87087023'],
+  ['8708', 'Bánh xe ô tô con chưa có lốp', '87087032'], ['8708', 'banh xe tai chua di kem lop', '87087034'], ['8708', '轮毂 未带轮胎 xe tải', '87087034'], ['8708', 'Bánh xe đã lắp lốp xe tải', '87087023'], ['8708', 'Bánh xe đã lắp lốp xe tải, có nắp chụp mâm', '87087023'], ['8708', 'Bánh xe tải có lốp', '87087023'],
   ['8708', '轿车轮毂 不附带轮胎', '87087032'], ['8708', '轿车轮毂 没有带轮胎', '87087032'], ['8708', 'Mâm xe không lốp xe tải', '87087034'], ['8708', 'Bánh xe tải có lốp không săm', '87087023'], ['8708', 'Bánh xe tải bằng thép không gỉ có lốp', '87087023'],
   // hết vế thì phủ định cũng hết: phẩy, chấm, chấm phẩy, xuống dòng
   ['8708', 'Mâm xe, nhãn hiệu: không, dùng cho xe tải', '87087034'], ['8708', 'Giảm xóc, hiệu không có, dùng cho xe tải', '87088019'], ['8708', 'Két nước, nhãn hiệu: không có. Dùng cho xe tải', '87089118'], ['8708', 'Két nước mới chưa dùng, loại xe tải', '87089118'],
@@ -4552,6 +4552,10 @@ for (const [h, text, exp] of [
   ['8708', 'Ly hợp, hiệu: không\nxe khách', '87089390'], ['8708', 'Ly hợp mới, chưa dùng, loại xe tải', '87089370'], ['8708', 'Bánh xe tải, săm: không có; có lốp', '87087023'], ['8708', 'Bánh xe tải, chưa lắp ráp, có lốp', '87087023'],
   // phủ định qua chữ đệm, phủ định rồi khẳng định
   ['8708', 'Hộp số không phải loại chưa lắp ráp, xe tải', '87084027'], ['8708', 'Hộp số không dùng cho xe con mà dùng cho xe tải', '87084027'], ['8708', 'Két nước không phải của xe con, của xe tải', '87089118'], ['8708', 'Vô lăng xe tải không có túi khí', '87089499'], ['8708', '轿车方向盘 无安全气囊', '87089495'],
+  ['8708', 'Hộp số xe tải không phải dạng CKD', '87084027'], ['8708', 'Hộp số xe tải chưa lắp ráp', '87084013'], ['8708', 'Bánh xe tải không phải loại đã lắp lốp', '87087034'], ['8708', 'Bánh xe tải chưa lắp lốp, không phải bánh đã lắp lốp', '87087034'], ['8708', 'Mâm xe tải không kèm ốc bánh xe', '87087034'],
+  // chữ của biểu thuế có dấu phẩy; tháo rời từ xe khác với tháo rời thành chi tiết
+  ['8708', 'Hộp số, đã lắp ráp hoàn chỉnh, dùng cho xe tải', '87084027'], ['8708', 'Hộp số, chưa lắp hoàn chỉnh, dùng cho xe tải', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ', '87084027'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe', '87084027'], ['8708', 'Hộp số xe tải, các chi tiết chưa lắp ráp vào nhau', '87084013'],
+  ['8708', 'Cầu sau xe tải, hàng tháo rời khỏi xe', '87085027'], ['8708', 'Cầu sau xe tải, các chi tiết chưa lắp ráp vào nhau', '87085013'],
   // "có", "kèm" mà trong vế có chữ phủ định, hay phủ định đứng ngay sau: không chắc thì hỏi. Phủ định không dừng ở ":" và "(".
   ['8708', 'Bánh xe ô tô con chưa bao gồm có lốp', ''], ['8708', 'Bánh xe tải không bán kèm lốp', ''], ['8708', 'Bánh xe ô tô con không nhập kèm lốp', ''], ['8708', 'Bánh xe ô tô con chưa hề có lốp', ''], ['8708', 'Bánh xe ô tô con, có lốp: không', ''], ['8708', 'Bánh xe ô tô con, kèm lốp: chưa', ''],
   ['8708', 'Bánh xe ô tô con không bao gồm: lốp', ''], ['8708', 'Bánh xe tải không gồm (có lốp)', ''],
@@ -4569,7 +4573,7 @@ for (const [h, text, exp] of [
     check(`8708 "${text}": ${a} ${exp ? `đọc ra ${exp}` : 'không đọc ra'}`, doc('8708', text, a) === exp, String(doc('8708', text, a)));
   }
   const banhXe = dt.loadTable('8708').inputs.find((i) => i.attribute === 'wheelPartKind'); const dap = (v) => dt.coerceEnumFact(banhXe, v);
-  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp", "có lốp" là đã lắp; "không bán kèm lốp" thì hỏi lại', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre' && dap('có lốp') === 'wheelWithTyre' && dap('không bán kèm lốp') === null, [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp'), dap('có lốp'), dap('không bán kèm lốp')].join());
+  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp", "có lốp", "đã có lốp", "lắp sẵn lốp" là đã lắp; "không bán kèm lốp" thì hỏi lại', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre' && dap('có lốp') === 'wheelWithTyre' && dap('đã có lốp') === 'wheelWithTyre' && dap('lắp sẵn lốp') === 'wheelWithTyre' && dap('không bán kèm lốp') === null, [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp'), dap('có lốp'), dap('không bán kèm lốp')].join());
   const t0 = Date.now(); dt.resolveHeading('8708', { text: `${'chưa có '.repeat(20000)}lốp` }); dt.resolveHeading('8708', { text: 'không bán kèm lốp '.repeat(10000) }); dap('chưa có lốp '.repeat(13000));
   check('chữ dài 40.000 từ phủ định lặp vẫn đọc dưới 2 giây', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 }
