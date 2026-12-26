@@ -157,6 +157,28 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
     check(`85371019 "${name.slice(0, 36)}…": không bắt nhầm "-EX"/"Ex-Works"/"EXT"/"EXP"/"EXM", hạ NOTICE`,
       rEx.policyLevel === 'NOTICE' && rEx.reviewByName === true, { level: rEx.policyLevel });
   }
+  // Chữ phân biệt của điều kiện phải có trong tên hàng; chữ chung ("sạc", "keo dán") một mình thì chuyên viên xem, không chặn.
+  for (const [hs, chan, xem] of [
+    ['85044090', ['sạc không dây 15W', 'Đế sạc nhanh không dây cho điện thoại', 'đế sạc Qi 15W', 'Đế sạc Qi2 15W', 'Đế sạc từ tính MagSafe', 'sạc điện thoại cảm ứng'], ['bộ sạc nhanh 65W', 'củ sạc điện thoại 20W', 'màn hình cảm ứng đơn sắc', 'bộ sạc cho đèn cảm ứng', 'củ sạc điện thoại 20W (không kèm dây cáp)', 'bộ sạc ắc quy 48V']],
+    ['35069190', ['Keo dán gỗ', 'Keo sữa dán đồ gỗ'], ['Keo dán polyurethane dùng cho cao su']],
+    ['85437090', ['Máy nổ mìn 200 kíp'], ['Máy hơ gel móng tay hiệu SUNmini']],
+    ['73249099', ['Bồn tiểu inox'], []],
+    ['87019590', ['Ô tô đầu kéo rơmoóc'], []],
+    ['38086990', ['Chế phẩm xua muỗi'], ['Zirconium dioxide dùng trong quá trình sản xuất keo, Zirconium chloride hydroxide']],
+    ['85014019', ['động cơ phòng nổ Ex d'], ['động cơ quạt mini 12V']],
+  ]) {
+    for (const name of chan) check(`${hs} "${name}": đúng điều kiện của bảng, giữ BLOCKING`, buildTaxLookup(hs, { name }).policyLevel === 'BLOCKING');
+    for (const name of xem) {
+      const r = buildTaxLookup(hs, { name });
+      check(`CA NGƯỢC ${hs} "${name}": chỉ trùng chữ chung → NOTICE, chuyên viên phải xem`, r.policyLevel === 'NOTICE' && r.reviewByName === true, { level: r.policyLevel });
+    }
+  }
+  const mucDong = (hs, name, soHieu) => buildTaxLookup(hs, { name }).policyLines.find((l) => l.soHieu === soHieu).level;
+  check('90200090 "Bình tự cứu cá nhân": khớp "cứu"', mucDong('90200090', 'Bình tự cứu cá nhân', '33/2026/TT-BCT') === 'BLOCKING');
+  for (const [hs, name, soHieu] of [['90200090', 'vacuum pump', '33/2026/TT-BCT'], ['29241990', 'N,N-Dimethylformamide', '28/2026/NĐ-CP'], ['35069190', 'Keo dạng lỏng dùng cho gỗ', '27/2026/TT-BNNMT']]) {
+    check(`CA NGƯỢC ${hs} "${name}": chữ của bảng nằm lọt trong chữ khác thì dòng ${soHieu} không khớp`, mucDong(hs, name, soHieu) === 'NOTICE');
+  }
+  check('13021990 "Chiết xuất quillaia": tên khoa học một mình đã đủ, không đòi "nhóm I"', buildTaxLookup('13021990', { name: 'Chiết xuất quillaia' }).policyLines.some((l) => l.soHieu === '15/2024/TT-BYT' && l.level === 'BLOCKING'));
   for (const name of ['Hộp nút nhấn chống nổ chuẩn ATEX Zone 1', 'Bảng điều khiển chứng nhận IECEx']) {
     const rAtex = buildTaxLookup('85371019', { origin: 'CN', name });
     check(`ca ngược 85371019 "${name}": giữ BLOCKING`, rAtex.policyLevel === 'BLOCKING', { level: rAtex.policyLevel });
