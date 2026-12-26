@@ -62,7 +62,7 @@ headingsReply = ['8708'];
 girReply = { results: [{ hs: '87082995', confidence: 80, reason: 'bộ phận thân xe loại khác' }], missing: [] };
 const g1 = await classify(GUARD, {});
 check('底盘护板 87.03: AI ra 8708.29.95 → bảng 8708 ĐÃ duyệt ghi đè về 8708.99.62', g1.results?.[0]?.hs === '87089962' && g1.results[0].resolverOverride?.from === '87082995', JSON.stringify(g1.results?.map((r) => r.hs)));
-check('… trạng thái RESOLVED_BY_TABLE, không có decisionAdvisory', g1.status === 'RESOLVED_BY_TABLE' && g1.decisionAdvisory == null, g1.status);
+check('… bảng và AI ra hai mã khác nhau → REVIEW (chờ người xác nhận), không có decisionAdvisory', g1.status === 'REVIEW' && g1.decisionAdvisory == null, g1.status);
 check('… không cảnh báo decision-table-advisory', !(g1.antiPatternWarnings || []).some((w) => w.id === 'decision-table-advisory'));
 check('… mã AI cũ 87082995 giữ làm gợi ý phụ', g1.results.some((r, i) => i > 0 && r.hs === '87082995'));
 
