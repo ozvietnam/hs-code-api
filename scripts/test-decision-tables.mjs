@@ -218,6 +218,44 @@ console.log('\n== 8708: thân vỏ (8708.29) vs bộ phận bắt vào khung g�
   check('điều kiện {in:[…]} trên enum chữ khớp được (nút xả két nước xe tải → 87089194)', plug.status === 'RESOLVED' && plug.hs === '87089194', `${plug.status} ${plug.hs}`);
 }
 
+console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ nói ra; không nói thì hỏi ==');
+{
+  const xet = (h, text, facts) => dt.resolveHeading(h, { text, parsed: parseCommodityQuery(text), facts });
+  const tom = (r) => `${r.status} ${r.hs || ''} ${JSON.stringify(r.factsUsed)}`;
+  // Ca thật: nhân viên khai 8536.41.40, bảng từng đọc "rơ le trung gian" ra tiếp điểm trên 60 V rồi đè sang 8536.49.90.
+  const ROLE = 'Rơ le trung gian JBB-16A1-6, 6 chân, 24VDC';
+  const role = xet('8536', ROLE);
+  check('"rơ le trung gian … 24VDC": không đọc, không giả định điện áp tiếp điểm, mà hỏi', role.status === 'INSUFFICIENT' && role.factsUsed.relayContactVoltage === undefined && role.missingFacts.some((m) => m.attribute === 'relayContactVoltage' && m.optionsVi.map((o) => o.labelVi).join('|') === 'Không quá 60 V|Trên 60 V'), tom(role));
+  check('ca ngược: khách trả lời rõ điện áp tiếp điểm thì chốt, mỗi câu trả lời một mã', xet('8536', ROLE, { relayContactVoltage: 'Trên 60 V' }).hs === '85364990' && xet('8536', `${ROLE} 10A`, { relayContactVoltage: 'Không quá 60 V' }).hs === '85364140');
+
+  // [nhóm, tên hàng, thuộc tính, giá trị phải đọc ra; null = không được đọc ra]. Mỗi cặp: chữ không nói ra, rồi ca ngược có nói.
+  for (const [h, ten, thuocTinh, phaiLa] of [
+    ['8536', 'Aptomat bảo vệ quá dòng 20A', 'apparatusKind', 'circuitBreaker'], ['8536', 'Rơ le bảo vệ mất pha 380V', 'apparatusKind', 'relay'], ['8536', 'Cầu chì bảo vệ thyristor 100A', 'apparatusKind', 'fuse'], ['8536', 'Thiết bị chống sét lan truyền', 'apparatusKind', 'protector'], ['8536', 'Công tắc thyristor', 'apparatusKind', 'switch'],
+    ['8536', 'Công tắc đèn phanh', 'switchType', null], ['8536', 'Công tắc xoay cho máy điều hòa', 'switchType', null], ['8536', 'Công tắc âm tường', 'switchType', 'domesticWiring'], ['8536', 'Công tắc hành trình', 'switchType', 'otherSwitch'],
+    ['8536', 'Cầu dao đảo chiều 3 pha', 'changeOverKind', null], ['8536', 'Cầu dao đảo chiều quay động cơ', 'changeOverKind', 'motorStarter'], ['8536', 'Đui sứ G9', 'lampHolderType', 'compactOrHalogen'], ['8536', 'Đầu nối cáp quang vỏ kim loại', 'opticalConnectorMaterial', null],
+    ['8708', 'Bầu phanh hơi xe tải', 'brakeKind', null], ['8708', 'Cụm phanh trống xe tải', 'brakeKind', 'drumDiscAir'], ['8708', '车门内护板', 'partKind', 'bodyOther'], ['8708', '底盘护板', 'partKind', 'chassisGuard'],
+    ['8708', '新能源汽车 大巴 保险杠', 'vehicleClass', '8702'], ['8708', 'Cản trước xe cứu thương', 'vehicleClass', null], ['8708', 'Cản trước xe cứu hỏa', 'vehicleClass', '8705'], ['8708', 'Vỏ túi khí an toàn', 'airbagComplete', 'no'], ['8708', 'Mâm xe mining truck', 'dumperOver45t', null], ['8708', 'Mâm xe tự đổ trên 45 tấn', 'dumperOver45t', 'yes'],
+  ]) {
+    const r = xet(h, ten);
+    const doc = r.factSources[thuocTinh] === 'detect' ? r.factsUsed[thuocTinh] : null;
+    check(`${h} "${ten}": ${thuocTinh} ${phaiLa ? `đọc ra ${phaiLa}` : 'không đọc ra'}`, doc === phaiLa, tom(r));
+  }
+
+  // Cụm đã bỏ khỏi hai bảng vì tự nó không nói ra giá trị: đứng một mình thì không được đọc ra gì cho thuộc tính đó.
+  for (const [h, thuocTinh, ...cum] of [
+    ['8536', 'apparatusKind', 'bảo vệ quá áp', 'bảo vệ mất pha', 'bảo vệ điện áp', 'bảo vệ quá dòng', 'thyristor'],
+    ['8536', 'fuseType', 'cầu chì ô tô', '汽车保险丝', 'cầu chì hạ thế'], ['8536', 'fuseUse', 'mạch in', 'điện tử', 'gia dụng', 'bo mạch'],
+    ['8536', 'relayContactVoltage', 'rơ le ô tô', 'relay ô tô', 'rơ le xe máy', 'automotive relay', '汽车继电器', 'rơ le trung gian', 'relay trung gian', 'rơ le công suất', 'power relay', '中间继电器', '功率继电器'],
+    ['8536', 'relayDigital', 'trung gian', '中间继电器'], ['8536', 'relayUse', 'bo mạch', 'pcb'],
+    ['8536', 'switchType', 'công tắc tự động', 'công tắc đèn', 'light switch', 'công tắc cảm ứng', 'công tắc thông minh', 'công tắc gạt', 'toggle switch', '钮子开关', 'công tắc bập bênh', 'rocker switch', '船型开关', 'công tắc xoay', 'công tắc bàn đạp', 'công tắc chân', 'foot switch', '脚踏开关'],
+    ['8536', 'changeOverKind', 'đảo chiều 3 pha'], ['8536', 'lampHolderType', 'đui sứ', 'đui nhựa'], ['8536', 'plugSocketUse', '3.5mm', '3,5mm', '6.35mm', 'điện', 'lỗ', 'đa năng', 'chuyển đổi'], ['8536', 'opticalConnectorMaterial', 'kim loại'],
+    ['8708', 'partKind', '护板'], ['8708', 'vehicleClass', '新能源汽车', '电动汽车', 'xe cứu thương', '救护车'], ['8708', 'brakeKind', 'phanh trống', 'phanh hơi', 'drum brake', 'air brake', '气制动'], ['8708', 'airbagComplete', 'túi khí an toàn'], ['8708', 'dumperOver45t', 'xe ben mỏ lớn', 'mining truck', '大型矿卡', '矿用宽体车'],
+  ]) {
+    const van = cum.filter((x) => dt.extractFacts(dt.loadTable(h), { text: x }).source[thuocTinh] === 'detect');
+    check(`${h} ${thuocTinh}: ${cum.length} cụm chung không đọc ra gì`, van.length === 0, van.join(', '));
+  }
+}
+
 console.log('\n== #2958 Phần 2: bảng 8471 (22/22 lá, máy đọc mã vạch) và mở rộng 8537 (HMI hạ thế, không đoán model trần) ==');
 {
   const t8471 = dt.loadTable('8471');
