@@ -105,4 +105,4 @@ CEO đồng ý cả hai điểm trình trong `docs/giao-viec/so-tay/xac-nhan-net
 
    Áp cách đọc này cho cả kho thì thêm 208 ô có dùng, rút thêm 100 chữ ký: sáu cụm A đến F còn 1.529 ô, phiếu lượt 2 còn 398, phiếu lượt 5 còn 20. Hai phiếu chờ ký còn 470 và 51 ô, câu hỏi "tên hàng nói luôn công dụng" còn 79 nhóm. Cổng máy ở S10 chặn lỗi này lọt lại.
 
-Hệ quả kỹ thuật kèm theo: máy chưa đọc được tên chất, tên loài trong mô tả hàng, nên ở các nhóm thuộc điểm 2 phép so trục chưa được kết luận "cùng mặt hàng" (S11 mục 3).
+Hệ quả kỹ thuật kèm theo: máy chưa đọc được tên chất, tên loài trong mô tả hàng, nên ở các nhóm thuộc điểm 2 phép so trục chưa được kết luận "cùng mặt hàng" (S11 mục 3). Hoãn viết bộ đọc tên chất: đo ngày 26/12/2026 chỉ 3 trong 794 thông báo mới rơi vào các nhóm này, và cả ba chất không có tên trong dòng thuế.

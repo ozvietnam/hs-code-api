@@ -62,7 +62,7 @@ phanLoaiThongBaoLech({ ngay, trucDung, moTaKhach, moTaThongBao, chuong, biThayTh
 - Không rõ ngày ban hành thì ghi `KHONG_RO_NGAY`, không đoán.
 - `biThayThe: false` nghĩa là không thấy trong bảng thay thế, không có nghĩa là đã kiểm còn hiệu lực (Luật `L6`).
 
-**Chốt thêm ngày 26/12/2026.** CEO ký sáu cụm nét làm số thẻ đầy đủ ở đường khách tăng từ 10 lên 107. Ở 33 nhóm khác, nét chất liệu chính là tên chất, tên loài (định nghĩa CEO chốt); bộ cụm không đọc được tên đó trong mô tả nên hai axit khác nhau cùng "đựng thùng bằng nhựa" từng ra `CUNG`. `thongTinNhom` không coi các nhóm này là đầy đủ, tới khi có bộ đọc tên chất, tên loài. Công tắc `HS_THE_BAN_CHAT` vẫn mặc định tắt, và khi bật thì luật dừng cũng không đổi mã.
+**Chốt thêm ngày 26/12/2026.** CEO ký sáu cụm nét làm số thẻ đầy đủ ở đường khách tăng từ 10 lên 107. Ở 33 nhóm khác, nét chất liệu chính là tên chất, tên loài (định nghĩa CEO chốt); bộ cụm không đọc được tên đó trong mô tả nên hai axit khác nhau cùng "đựng thùng bằng nhựa" từng ra `CUNG`. `thongTinNhom` không coi các nhóm này là đầy đủ, tới khi có bộ đọc tên chất, tên loài. **Hoãn viết bộ đọc (đo ngày 26/12/2026):** nay là 44 nhóm. Trong 794 thông báo từ mốc Danh mục 01/12/2022 trở đi ở `data/precedents.json`, chỉ 3 cái thuộc các nhóm này: `6471/TB-CHQ` (etan, 29.01), `21662/TB-CHQ` (1,4-butanediol, 29.05), `4009/TB-TCHQ` (o-TDA, 29.21). Cả ba chất không có tên trong dòng thuế của nhóm, nên bộ đọc lấy tên từ Biểu thuế cũng không nhận ra. Khi chưa có bộ đọc, thông báo lệch mã ở các nhóm này vẫn được nêu ở mức cảnh báo, không bị bỏ qua. Đo lại khi có thêm thông báo mới thuộc Chương 28, 29. Công tắc `HS_THE_BAN_CHAT` vẫn mặc định tắt, và khi bật thì luật dừng cũng không đổi mã.
 
 ## 4. Chỗ nối vào đường đi bậc (sau công tắc)
 
