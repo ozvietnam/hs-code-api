@@ -47,7 +47,7 @@ check('legal-docs: 2105/QĐ-BCT REPLACED → 1309/QĐ-BCT', l2105?.status === 'R
 //  giữ nguyên hành vi cũ với 2105/QĐ-BCT-2025; căn cứ mới lộ ở policyByHs + policyLines.)
 const lk = buildTaxLookup('17019910');
 check('/api/tax: policyByHs dẫn 1309/QĐ-BCT, không còn 2105', String(lk.policyByHs || '').includes('(1309/QĐ-BCT)') && !String(lk.policyByHs || '').includes('2105/QĐ-BCT'), lk.policyByHs);
-check('/api/tax: vanBanQuanLy không đổi (12/2018/TT-BTC, không rơi sót văn bản dạng số/năm)', (lk.vanBanQuanLy || []).includes('12/2018/TT-BTC'), lk.vanBanQuanLy);
+check('/api/tax: vanBanQuanLy chuẩn hóa 12/2018/TT-BCT, không rơi sót văn bản dạng số/năm', (lk.vanBanQuanLy || []).includes('12/2018/TT-BCT'), lk.vanBanQuanLy);
 const cp = classifyPolicy(taxData['17019910'].cs);
 const lineCBPG = (cp.policyLines || []).find((l) => /chống bán phá giá/i.test(l.text));
 check('policyLines: dòng CBPG vẫn NOTICE (TRADE_REMEDY_OR_QUOTA)', lineCBPG?.level === 'NOTICE' && lineCBPG?.rule === 'TRADE_REMEDY_OR_QUOTA', lineCBPG);

@@ -13,6 +13,7 @@ import {
   rutGonPvtm,
   rutGonXuatXuFta,
   rutGonDoThiPlhq,
+  rutGonAnhXaAhtnCu,
   kiemTraManifest,
   kiemVaTrichLoaiHinhVnaccs,
   kiemLoaiHinhVnaccs,
@@ -854,6 +855,110 @@ try {
       mf.tep['thuc-the.json'].sha256 = shaOf(thieu);
       mf.tep['thuc-the.json'].bytes = Buffer.byteLength(thieu, 'utf8');
     }));
+
+  // 4) Rút gọn + E2E anh_xa_ahtn_cu (BO_TRO) qua --hs-index-theo-ma-from và manifest tamper check
+  const axOk = rutGonAnhXaAhtnCu({
+    luoc_do_phien_ban: '1.10.0',
+    lop_du_lieu: 'LUAT',
+    anh_xa_ahtn_cu: {
+      lop_du_lieu: 'BO_TRO',
+      phien_ban_cu: 'AHTN 2017',
+      phien_ban_moi: 'EN2022',
+      mapping: {
+        '03034900': { hs_moi: '030349', loai: 'tach_en2022_6s' },
+        '85013212': { hs_moi: '85013221', loai: 'tu_dong_6s' },
+        invalid: { hs_moi: '03', loai: 'x' },
+      },
+    },
+  });
+  t('rutGonAnhXaAhtnCu kiểm lớp BO_TRO, lọc mã hợp lệ và chặn sai lop_du_lieu',
+    axOk?.lopDuLieu === 'BO_TRO'
+    && axOk?.tongDuocAnhXa === 2
+    && axOk?.mapping['03034900']?.hsMoi === '030349'
+    && axOk?.mapping['85013212']?.hsMoi === '85013221'
+    && nemLoi(() => rutGonAnhXaAhtnCu({ luoc_do_phien_ban: '1.10.0', anh_xa_ahtn_cu: { lop_du_lieu: 'LUAT', mapping: {} } })),
+    JSON.stringify(axOk));
+
+  const hsAxSampleText = JSON.stringify({
+    luoc_do_phien_ban: '1.7.0',
+    lop_du_lieu: 'LUAT',
+    phien_ban: '2026-12-26',
+    van_ban: [
+      {
+        so_hieu: '01/2024/TT-BNNPTNT',
+        slug: '01-2024-tt-bnnptnt',
+        ten: 'Kiểm dịch',
+        tinh_trang: 'CON_HIEU_LUC',
+        bang: { tep: 'danh-muc/01.csv', phien_ban_ahtn: 'AHTN_2017', da_doi_chieu: true },
+        dong: [{ ma_hs: '03034900', mo_ta: 'Cá ngừ', loai_tac_dong: 'KIEM_DICH_DONG_VAT' }],
+      },
+      {
+        so_hieu: '33/2026/TT-BCT',
+        slug: '33-2026-tt-bct',
+        ten: 'Hợp quy BCT',
+        tinh_trang: 'CON_HIEU_LUC',
+        bang: { tep: 'danh-muc/33.csv', phien_ban_ahtn: 'AHTN_2017', da_doi_chieu: true },
+        dong: [{ ma_hs: '85013212', mo_ta: 'Động cơ phòng nổ', loai_tac_dong: 'CONG_BO_HOP_QUY' }],
+      },
+    ],
+  });
+  const theoMaPayload = JSON.stringify({
+    luoc_do_phien_ban: '1.10.0',
+    lop_du_lieu: 'LUAT',
+    ma: {},
+    anh_xa_ahtn_cu: {
+      lop_du_lieu: 'BO_TRO',
+      phien_ban_cu: 'AHTN 2017',
+      phien_ban_moi: 'EN2022',
+      mapping: {
+        '03034900': { hs_moi: '030349', loai: 'tach_en2022_6s' },
+        '85013212': { hs_moi: '85013221', loai: 'tu_dong_6s' },
+      },
+    },
+  });
+  const regAxText = JSON.stringify({
+    luoc_do_phien_ban: '1.10.0',
+    phien_ban: '2026-12-26',
+    van_ban: [
+      { so_hieu: '01/2024/TT-BNNPTNT', ten: 'Kiểm dịch', loai: 'THONG_TU', co_quan: 'BNN', tinh_trang: 'CON_HIEU_LUC', slug: '01-2024-tt-bnnptnt' },
+      { so_hieu: '33/2026/TT-BCT', ten: 'Hợp quy', loai: 'THONG_TU', co_quan: 'BCT', tinh_trang: 'CON_HIEU_LUC', slug: '33-2026-tt-bct' },
+    ],
+  });
+  const mfAx = JSON.parse(JSON.stringify(manifest13Ok));
+  mfAx.tep['registry.json'].sha256 = shaOf(regAxText);
+  mfAx.tep['registry.json'].bytes = Buffer.byteLength(regAxText, 'utf8');
+  mfAx.tep['hs-index.json'].sha256 = shaOf(hsAxSampleText);
+  mfAx.tep['hs-index.json'].bytes = Buffer.byteLength(hsAxSampleText, 'utf8');
+  mfAx.tep['hs-index-theo-ma.json'].sha256 = shaOf(theoMaPayload);
+  mfAx.tep['hs-index-theo-ma.json'].bytes = Buffer.byteLength(theoMaPayload, 'utf8');
+  const regAxFile = join(tmpE2eDir, 'registry-ax.json');
+  const hsAxFile = join(tmpE2eDir, 'hs-index-ax.json');
+  const theoMaFile = join(tmpE2eDir, 'hs-index-theo-ma-ax.json');
+  const mfAxFile = join(tmpE2eDir, 'manifest-ax.json');
+  const outAx = join(tmpE2eDir, 'out-ax');
+  writeFileSync(regAxFile, regAxText);
+  writeFileSync(hsAxFile, hsAxSampleText);
+  writeFileSync(theoMaFile, theoMaPayload);
+  writeFileSync(mfAxFile, JSON.stringify(mfAx));
+  const logAx = execFileSync(process.execPath, [
+    'scripts/sync-plhq.mjs',
+    '--from', regAxFile,
+    '--hs-index-from', hsAxFile,
+    '--hs-index-theo-ma-from', theoMaFile,
+    '--manifest-from', mfAxFile,
+    '--out-dir', outAx,
+  ], { cwd: _repoRoot, encoding: 'utf8' });
+  const writtenHsAx = JSON.parse(readFileSync(join(outAx, 'plhq-hs-index.json'), 'utf8'));
+  const lsAx = JSON.parse(execFileSync(process.execPath, [
+    '-e', "const { hsListings } = require('./lib/plhq-registry'); console.log(JSON.stringify([hsListings('03034910'), hsListings('03034990'), hsListings('85013221')]));",
+  ], { cwd: _repoRoot, env: { ...process.env, HS_DATA_DIR: outAx }, encoding: 'utf8' }));
+  t('E2E --hs-index-theo-ma-from: xác thực manifest, ghi anhXaAhtnCu và hsListings nối 03034910/03034990/85013221',
+    logAx.includes('2 ánh xạ AHTN cũ')
+    && writtenHsAx.anhXaAhtnCu?.mapping['03034900']?.hsMoi === '030349'
+    && lsAx[0].some((x) => x.soHieu === '01/2024/TT-BNNPTNT' && x.anhXaTuMaCu === '03034900' && !x.anhXaThamKhao)
+    && lsAx[1].some((x) => x.soHieu === '01/2024/TT-BNNPTNT' && x.anhXaTuMaCu === '03034900' && !x.anhXaThamKhao)
+    && lsAx[2].some((x) => x.soHieu === '33/2026/TT-BCT' && x.anhXaTuMaCu === '85013212' && x.anhXaThamKhao === true),
+    JSON.stringify({ logAx, lsAx }));
 } finally {
   rmSync(tmpE2eDir, { recursive: true, force: true });
 }

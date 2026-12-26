@@ -383,7 +383,7 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   // Bảng một mục mà hết chỗ: tên hàng nằm ở `hsListings`; mục chỉ chép lại tên nhóm trong biểu thuế thì không nhắc.
   const conTen = (gon, l, dai) => gon.hsListings.some((x) => l.text.includes(x.docCode) && x.itemTextVi) || dai.text.includes(`: ${gon.breadcrumb.duongDanNguyenVan.vi[0].slice(0, 32)}`);
   const tran = [];
-  for (const hs of ['03063230', '03078810', '87035087', '28363000']) tran.push([await dongThue(hs), await dongThue(hs, { gon: '1' })]);
+  for (const hs of ['03063230', '03077200', '87035087', '28363000']) tran.push([await dongThue(hs), await dongThue(hs, { gon: '1' })]);
   check('bản gọn: quá trần thì dòng chuyển sang câu đếm hoặc còn tên hàng ở hsListings, không quá 6.000 ký tự', tran.every(([du, gon]) => JSON.stringify(gon).length <= 6000
     && du.policyLines.some(coDuoi) && du.policyLines.every((l, i) => !coDuoi(l) || coDuoi(gon.policyLines[i]) || conTen(gon, gon.policyLines[i], l))), tran.map(([, gon]) => JSON.stringify(gon).length));
   const hienHanh = (await dongThue('39262060')).policyByHsHienHanh;
