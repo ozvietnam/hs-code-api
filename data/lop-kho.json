@@ -937,6 +937,12 @@
       "moTa": "Danh sách nút neo bắt buộc của cổng kiểm kho luật gốc (M-01)."
     },
     {
+      "duongDan": "data/luat-goc/ban-ke.json",
+      "lop": "KY_THUAT",
+      "aiDoc": [],
+      "moTa": "Bản kê số dòng và vân tay của các tệp luật gốc mà lib/ đọc. Máy ghi (node scripts/luat-goc/cau.mjs), CI so bằng --kiem; không nạp lúc chạy."
+    },
+    {
       "duongDan": "data/luat-goc/bieu.jsonl",
       "lop": "LUAT",
       "aiDoc": ["lib/tri-thuc/dau-doc-cau-hoi/lop-di-bang.js"],
