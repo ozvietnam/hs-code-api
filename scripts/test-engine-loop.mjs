@@ -165,9 +165,11 @@ for (const [viSao, loi, maAI, dau] of [
   ['chọn ống xả, AI theo khách, bảng đè sang két nước', chon('phanNhom6:87089', 'Ống xả và bộ giảm thanh; bộ phận của chúng'), '87089220', '87089220'],
   ['đáp "Không" ở câu có phải két nước', chon('la_870891', 'Không'), '87089963', '87089963'],
   ['kể thêm là không phải két nước', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: nhầm, hàng là quạt gió cabin chứ không phải két nước' }, '87089963', '87089963'],
+  ['kể thêm là không phải giảm xóc (biểu gọi là "Hệ thống giảm chấn")', { tenHang: 'Giảm xóc ô tô tải 5 tấn | Bổ sung: là ốp cabin chứ không phải giảm xóc' }, '87082918', '87082918'],
   ['ca ngược: chọn két nước', chon('phanNhom6:87089', 'Két nước làm mát và bộ phận của chúng'), '87089963', '870891'],
   ['ca ngược: kể thêm điều khác', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: hàng mới, không phải hàng cũ' }, '87089963', '870891']]) {
-  r = await run({ tenHang: 'Két nước làm mát ô tô tải', ...loi }, aiChon('Két nước làm mát ô tô tải', maAI), { lichSuLuot: [{ status: 'NEED_FACTS', hs: '870891', questions: [{ factKey: 'phanNhom6:87089', questionVi: 'Hàng thuộc loại nào?' }] }] });
+  const tenHang = loi.tenHang || 'Két nước làm mát ô tô tải'; const ten = tenHang.split(' | ')[0];
+  r = await run({ ...loi, tenHang }, aiChon(ten, maAI), { lichSuLuot: [{ status: 'NEED_FACTS', hs: ten.startsWith('Giảm xóc') ? '870880' : '870891', questions: [{ factKey: 'phanNhom6:87089', questionVi: 'Hàng thuộc loại nào?' }] }] });
   check(`4c khách ${viSao}, AI ${maAI} → ${dau}`, r.results[0]?.hs === dau, JSON.stringify([r.status, r.results.map((x) => x.hs)]));
 }
 
