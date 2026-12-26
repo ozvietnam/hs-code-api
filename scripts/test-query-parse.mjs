@@ -57,6 +57,21 @@ check('"cầu đấu dây 60A": "dây" (= "dày" bỏ dấu) không biến 60 A 
 check('"công tắc áp suất 20A": 20 A không bị đọc là áp suất', P('công tắc áp suất 20A').specs[0]?.dimension === 'current');
 check('"dây 2.5mm" vẫn là chiều dày như cũ (không đụng đơn vị khác)', P('dây 2.5mm').specs[0]?.dimension === 'thickness');
 
+console.log('\n== Số có từ so sánh, số nằm trong khoảng: giữ con số, thêm giới hạn (#2958) ==');
+{
+  const gh = (q) => P(q).specs.filter((s) => s.dimension === 'current').map((s) => `${s.value}:${(s.gioiHan || []).map((g) => g.op + g.value).join(' ')}`).join('|');
+  for (const [q, phaiLa] of [
+    ['đầu nối điện dưới 16A', '16:<16'], ['đầu nối điện nhỏ hơn 16 A', '16:<16'], ['đầu nối điện <16A', '16:<16'], ['dau noi dien duoi 16A', '16:<16'],
+    ['cầu đấu điện trên 10A', '10:>10'], ['cầu đấu điện > 16A', '16:>16'], ['cầu đấu từ 16A trở lên', '16:>=16'], ['cầu đấu không dưới 16A', '16:>=16'], ['cau dau tu 16A tro len', '16:>=16'],
+    ['ổ cắm không quá 16A', '16:<=16'], ['ổ cắm tối đa 16A', '16:<=16'], ['ổ cắm max: 16A', '16:<=16'], ['ổ cắm ≤16A', '16:<=16'], ['ổ cắm đến 16A', '16:<=16'], ['ổ cắm lên đến 16A', '16:<=16'],
+    ['rơ le nhiệt 9-13A', '13:>=9 <=13'], ['ổ cắm 10A đến 16A', '10:>=10 <=16|16:>=10 <=16'], ['ổ cắm từ 10A đến dưới 16A', '10:>=10 <16|16:>=10 <16'], ['ổ cắm trên 10A nhưng không quá 16A', '10:>10 <=16|16:>10 <=16'],
+    // Không phải giới hạn: con số trần, mã hiệu có gạch nối, "từ" trong tên hàng, "đèn" gõ không dấu, từ so sánh của số khác.
+    ['ổ cắm 16A', '16:'], ['cầu đấu JCZ4-250A', '250:'], ['van AS2201F-01-06A', '6:'], ['aptomat DZ47-63 32A', '32:'], ['ổ cắm 3P-16A', '16:'], ['ổ cắm 380V-16A', '16:'],
+    ['khởi động từ 16A', '16:'], ['rơ le điện từ 10A', '10:'], ['cong tac den 16A', '16:'], ['đầu nối dưới 1000V, 16A', '16:'],
+  ]) check(`"${q}" → ${phaiLa}`, gh(q) === phaiLa, gh(q));
+  check('danh từ lõi không đổi vì từ so sánh', P('đầu nối điện dưới 16A').coreVi === 'đầu nối điện dưới');
+}
+
 console.log('\n== Rào an toàn ==');
 check('gỡ hết thì trả câu gốc', P('thủy lực').coreVi === 'thủy lực');
 check('câu rỗng không nổ', P('').coreVi === '');

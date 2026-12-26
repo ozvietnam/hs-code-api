@@ -1019,7 +1019,7 @@
                     },
                     "reviewByName": {
                       "type": "boolean",
-                      "description": "true = có ít nhất một dòng chuyên viên phải xem: khớp THEO TÊN (policyByName), hoặc dòng NOTICE chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng (\"chỉ khi hàng là: Động cơ điện phòng nổ\") mà máy chưa đối chiếu được. Dòng đó cũng có reviewByName=true; hasActionablePolicy=true, ERP hiện \"chuyên viên kiểm\" chứ không phải cờ đỏ."
+                      "description": "true = có ít nhất một dòng chuyên viên phải xem: khớp THEO TÊN (policyByName), hoặc dòng NOTICE chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng (\"chỉ khi hàng là: Động cơ điện phòng nổ\") mà máy chưa đối chiếu được, hoặc dòng NOTICE ghi \"chưa đối chiếu điều kiện áp dụng\". Dòng đó cũng có reviewByName=true; hasActionablePolicy=true, ERP hiện \"chuyên viên kiểm\" chứ không phải cờ đỏ."
                     },
                     "policyByName": {
                       "type": "array",

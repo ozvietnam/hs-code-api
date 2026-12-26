@@ -201,7 +201,7 @@ check('mặc định 1 vòng sửa: dừng ở vòng 3, vẫn NEEDS_EXPERT/GATE_
   const PN_LA = { ...BIA, hs: '730700', basis: [], reason: 'phụ kiện ống' };
   const la = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA]);
   const choKhach = await run(KNIFE, [R1_KNIFE, PN_LA, PN_LA, PN_LA], { choKhach: true });
-  check('#3233 AI chọn phân nhóm không có trong biểu: cổng cứng giữ nguyên, người đo và ERP thấy đúng lý do; khách nhận câu chung, không nhận lời cổng viết cho AI', la.engine.gates.some((x) => x.blocks.includes('MA_KHONG_TON_TAI')) && la.missing.some((x) => /Phân nhóm 730700 không có trong biểu thuế/.test(x))
+  check('#3233 AI chọn phân nhóm không có trong biểu: cổng cứng giữ nguyên, người đo và ERP thấy đúng lý do; khách nhận câu chung, không nhận lời cổng viết cho AI', la.engine.gates.some((x) => x.blocks.includes('MA_KHONG_TON_TAI')) && la.missing.some((x) => /^Chưa chốt được: Mã 730700 không có trong biểu thuế\. Cần người chọn mã khác\.$/.test(x)) && !la.missing.some((x) => /Phân nhóm 730700/.test(x))
     && choKhach.missing.filter((x) => /^Chưa chốt được: Hồ sơ chưa đủ căn cứ/.test(x)).length === 1 && !/730700|không có trong biểu thuế|đọc lại rồi quyết|bạn chọn/.test(JSON.stringify([choKhach.missing, choKhach.nextAction, choKhach.results])), JSON.stringify([la.missing, choKhach.missing, choKhach.nextAction]));
 }
 
