@@ -159,7 +159,7 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const dongHoaChat = (t, rule) => t.policyLines.filter((l) => l.rule === rule);
   const thieuKhai = coHoi.filter(([ma, t]) => dongHoaChat(t, 'CHEMICAL_DECLARATION').length !== (ma.startsWith('28') && t.policyLevel !== 'BLOCKING' ? 1 : 0)).map(([ma]) => ma);
   kiem('mã chương 28 đã hạ: đủ dòng khai báo hoá chất nhập khẩu (Điều 6 khoản 1); chương khác, mã còn chặn thì không thêm', thieuKhai.length === 0 && dongHoaChat(doc('28321000'), 'CHEMICAL_DECLARATION')[0]?.text.endsWith('Điều 6 khoản 1 26/2026/NĐ-CP'), thieuKhai);
-  const coDieuKien = Object.fromEntries(daHa.map(([ma, t]) => [ma, dongHoaChat(t, 'CHEMICAL_CONDITIONAL')[0]?.text.split(':')[0].replace(/ \(CAS [^)]*\)/, '')]).filter(([, ten]) => ten));
+  const coDieuKien = Object.fromEntries(daHa.map(([ma, t]) => [ma, dongHoaChat(t, 'CHEMICAL_CONDITIONAL')[0]?.text.split(' — ')[1].split(':')[0].replace(/ \(CAS [^)]*\)/, '')]).filter(([, ten]) => ten));
   kiem('hoá chất kinh doanh có điều kiện: đúng 9 mã, gọi tên chất', isDeepStrictEqual(coDieuKien, { 28011000: 'Clo', 28012000: 'Iot', 28020000: 'Lưu huỳnh', 28043000: 'Nitơ', 28112920: 'Lưu huỳnh dioxit', 28152000: 'Kali hydroxit', 28161000: 'Magie peroxit', 28341000: 'Kali nitrit', 28470010: 'Hydro peroxit' }), JSON.stringify(coDieuKien));
   const [kd, tsd] = ['kinh doanh', 'tự sử dụng'].map((importPurpose) => doc('28012000', '', { importPurpose }));
   kiem('28012000: khai nhập để kinh doanh thì chặn vì phải có giấy chứng nhận, tự dùng thì lưu ý', kd.policyLevel === 'BLOCKING' && dongHoaChat(kd, 'CHEMICAL_CONDITIONAL')[0].level === 'BLOCKING' && tsd.policyLevel === 'NOTICE', JSON.stringify([kd.policyLevel, tsd.policyLevel]));

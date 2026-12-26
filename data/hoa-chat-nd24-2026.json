@@ -210,6 +210,13 @@
       "dieuKhoan": "Điều 29 NĐ 26/2026/NĐ-CP; Điều 11 & Phụ lục XIX TT 01/2026/TT-BCT"
     }
   ],
+  "hoKhongCas": {
+    "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",
+    "gocTen": "arsen|cacodil|plumbum|mercur|tui ngan|xianua|nitropru|cromat|cromic|fosfon|cr ?6|\\b(?:lead|chi|vi)\\b",
+    "casNgoaiHo": {
+      "7732-18-5": "Nước"
+    }
+  },
   "danhMuc": [
     {
       "stt": 1,
@@ -12271,7 +12278,9 @@
         "38249100": "DU",
         "38249200": "DU"
       },
-      "tenIn": "Hợp chất phospho có một nhóm methyl, ethyl hoặc propyl gắn vào nguyên tử phospho (hoá chất Bảng 2)"
+      "tenIn": "Hợp chất phospho có một nhóm methyl, ethyl hoặc propyl gắn vào nguyên tử phospho (hoá chất Bảng 2)",
+      "tenHo": "alkyl phosphonat",
+      "mauKhach": "\\b(?:metil|etil|propil)fosfon"
     },
     {
       "stt": 26,
@@ -12313,7 +12322,9 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenHo": "dialkyl phosphoramidat",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil)fosforamidic di"
     },
     {
       "stt": 28,
@@ -12327,7 +12338,9 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenHo": "dialkyl phosphoramidat",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil) (?:n,n )?di(?:metil|etil|propil|i?sopropil)fosforamidat"
     },
     {
       "stt": 29,
@@ -12387,7 +12400,9 @@
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
-      "mauTen": "^2 n,n di(?:metil|etil|propil|sopropil)amino ?etilclorua(?: hidroclorua)?$"
+      "mauTen": "^2 n,n di(?:metil|etil|propil|sopropil)amino ?etilclorua(?: hidroclorua)?$",
+      "tenHo": "dialkyl aminoetyl",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil)amino ?etil ?clorua\\b"
     },
     {
       "stt": 33,
@@ -12406,7 +12421,9 @@
         "108-01-0",
         "100-37-8"
       ],
-      "mauTen": "^2 n,n di(?:propil|sopropil)amino ?etanol$"
+      "mauTen": "^2 n,n di(?:propil|sopropil)amino ?etanol$",
+      "tenHo": "dialkyl aminoetyl",
+      "mauKhach": "\\bdi(?:propil|i?sopropil)amino ?etanol\\b"
     },
     {
       "stt": 34,
@@ -12421,7 +12438,9 @@
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
-      "mauTen": "^2 n,n di(?:metil|etil|propil|sopropil)amino ?etane?tiol$"
+      "mauTen": "^2 n,n di(?:metil|etil|propil|sopropil)amino ?etane?tiol$",
+      "tenHo": "dialkyl aminoetyl",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil)amino ?etane? ?tiol\\b"
     },
     {
       "stt": 35,
@@ -12464,7 +12483,9 @@
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
-      "mauTen": "\\b(?:di)?arsen(?:ic|it|at)?\\b"
+      "mauTen": "\\b(?:di)?arsen(?:ic|it|at)?\\b",
+      "tenHo": "asen",
+      "mauKhach": "\\b(?:di)?arsen|\\bcacodil"
     },
     {
       "stt": 38,
@@ -12483,7 +12504,9 @@
       "dongBieu": {
         "32062010": "MOT_PHAN",
         "28415000": "MOT_PHAN: peroxocromat thì xét riêng"
-      }
+      },
+      "tenHo": "crom VI",
+      "mauKhach": "\\b(?:di|bi)?cromat\\b|\\bcrom(?:ium)? trioxit\\b|\\baxit cromic\\b|\\bcromic axit\\b|\\bcrom(?:ium)? vi\\b|\\bcr ?(?:6|vi)\\b"
     },
     {
       "stt": 39,
@@ -12498,7 +12521,9 @@
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
-      "mauTen": "\\btui ngan\\b"
+      "mauTen": "\\btui ngan\\b",
+      "tenHo": "thuỷ ngân",
+      "mauKhach": "\\btui ngan\\b|\\bmercur"
     },
     {
       "stt": 40,
@@ -12516,7 +12541,9 @@
       "mauTen": "^(?:hidro )?xianua(?: oxit)?(?: cua [a-z]+)?$",
       "dongBieu": {
         "28372000": "MOT_PHAN"
-      }
+      },
+      "tenHo": "xyanua",
+      "mauKhach": "(?<!il )\\bxianua\\b"
     },
     {
       "stt": 41,
@@ -12534,7 +12561,9 @@
       "mauTen": "\\bplumbum\\b",
       "dongBieu": {
         "32062010": "MOT_PHAN"
-      }
+      },
+      "tenHo": "chì",
+      "mauKhach": "\\bplumbum\\b|\\blead\\b"
     },
     {
       "stt": 42,
@@ -14881,7 +14910,8 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenHo": "biphenyl polyclo hoá"
     },
     {
       "stt": 46,

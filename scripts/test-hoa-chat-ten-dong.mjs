@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 console.warn = () => {};
-const { chatTheoTenDong, matchHoaChatTheoTenDong } = require('../lib/hoa-chat-ten-dong');
+const { chatTheoTenDong, matchHoaChatTheoTenDong, doiChieuHoChat } = require('../lib/hoa-chat-ten-dong');
 const { traCuuCas, danhGiaChinhSachHoaChat, danhMucNd24 } = require('../lib/hoa-chat-nd24');
 const { thongTinCayBieu } = require('../lib/policy-levels');
 const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
@@ -52,7 +52,8 @@ const hoaChat = (t) => t.policyLines.filter((l) => /\(Phụ lục III?, [^)]*STT
   co('38249200', 'Phải có Giấy phép', 'nhóm 1, STT 26'); co('38249100', 'Phải có Giấy phép', 'nhóm 1, STT 26'); co('38273200', 'Clo diflo metan (R-22) (CAS 75-45-6)', 'từ 1 phần trăm'); co('28415000', 'peroxocromat thì xét riêng'); co('29039100', 'Clobenzen (CAS 108-90-7)', 'STT 199'); co('38272000', 'Halon-1211', 'khi trên 5 phần trăm');
   co('29061200', 'Metyl xyclo hexanol', 'chất khác trong dòng thì xét riêng', 'không cần giấy chứng nhận, chỉ phải công bố mục đích'); co('29214300', 'STT 143, 144, 145, 66, 67'); co('32062010', 'STT 38, 41'); co('28372000', 'Các hợp chất xyanua', 'STT 40');
   kiem('27071000 benzen: tóm tắt nêu giấy phép hoá chất, không bỏ nghĩa vụ có sẵn ở cột chính sách', /^Phải có Giấy phép nhập khẩu.*2711\/QĐ-BKHCN 2022/.test(doc('27071000').warnings.summary));
-  const c = hoaChat(doc('38248100'))[0].text; kiem('38248100 chế phẩm chứa etylen oxit: hỏi hàm lượng', /Hàng có chất này từ 5 phần trăm/.test(c), c);
+  const c = hoaChat(doc('38248100'))[0].text; kiem('38248100 chế phẩm chứa etylen oxit: hỏi hàm lượng', /^Hàng có từ 5 phần trăm khối lượng trở lên/.test(c), c);
+  const dai = Object.keys(vang).filter((hs) => /III\./.test(vang[hs]) && hoaChat(doc(hs)).some((l) => /Phụ lục III,/.test(l.text) && !/phải có Giấy phép nhập khẩu/i.test(l.text.slice(0, 120)))); kiem('mọi dòng Phụ lục III: nghĩa vụ đứng trước tên chất, 120 chữ đầu đã đủ nghĩa', dai.length === 0, dai);
   const k = hoaChat(doc('78011000'))[0]; kiem('78011000 chì tinh luyện: chuyên viên kiểm, nói Biểu xếp là kim loại', k.level === 'NOTICE' && /kim loại chưa gia công/.test(k.text), k);
 }
 
@@ -98,9 +99,37 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   kiem('Phụ lục III: 13 dòng in không có số CAS', khongCas === '1.26 1.27 1.28 1.32 1.33 1.34 1.37 1.38 1.39 1.40 1.41 2.45 2.81', khongCas);
 }
 
-// ── 8. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
+// ── 8. Chì, asen, thuỷ ngân, crom VI, xyanua, alkyl phosphonat in theo họ, không có số CAS: đối chiếu bằng tên, chưa rõ thì chuyên viên kiểm ─
+{
+  const muc = (t) => (t.warnings?.requiresLicense ? 'phép' : t.reviewByName && t.policyLevel !== 'BLOCKING' ? 'chuyên viên' : 'khác');
+  const chu = (t) => t.policyLines.map((l) => l.text).join(' '); const SAI = /không nằm trong cả 4 Phụ lục|không phát sinh yêu cầu giấy phép/; const khai = (t) => t.policyLines.some((l) => l.rule === 'CAS_ND26_KHAI_BAO_NSW');
+  for (const [hs, ten, cas, ho, chiCas] of [
+    ['28342990', 'Chì nitrat', '10099-74-8', 41, 'chuyên viên'], ['28273990', 'Chì clorua', '7758-95-4', 41, 'chuyên viên'], ['28112990', 'Asen trioxit', '1327-53-3', 37, 'phép'], ['28111990', 'Axit asenic', '7778-39-4', 37, 'chuyên viên'],
+    ['29152990', 'Lead acetate trihydrate', '301-04-2', 41, 'chuyên viên'], ['28416900', 'Kẽm cromat', '13530-65-9', 38, 'chuyên viên'], ['28433000', 'Kali vàng xyanua', '13967-50-5', 40, 'chuyên viên'], ['29319090', 'Axit cacodylic', '75-60-5', 37, 'phép'],
+  ]) {
+    const [a, b, c] = [{ cas }, { name: `${ten}, số CAS ${cas}, hàng mới` }, { cas, name: ten }].map((x) => doc(hs, x)); const dung = (t) => muc(t) === 'phép' && !khai(t) && chu(t).includes(`Phụ lục III nhóm 1 STT ${ho}`);
+    kiem(`${hs} ${ten} ${cas}: ghi tên thì phải xin phép; chỉ có số CAS thì ${chiCas}`, dung(b) && dung(c) && muc(a) === chiCas && (chiCas === 'phép' || (/Số CAS .* không in trong Phụ lục III.*phải đối chiếu tên/.test(chu(a)) && khai(a))) && ![a, b, c].some((t) => SAI.test(chu(t))), [a, b, c].map((t) => [muc(t), chu(t).slice(-300)]));
+  }
+  const cau = chu(doc('28342990', { cas: '10099-74-8' })); const thieu = danhMucNd24().filter((r) => r.tenHo && !cau.includes(r.tenHo)); kiem('câu nhắc nêu đủ các họ của bảng', thieu.length === 0 && danhMucNd24().filter((r) => r.tenHo).length === 12, thieu.map((r) => r.tenHo));
+  const cn = doc('28371100', { cas: '143-33-9' }); kiem('28371100 kèm CAS natri xyanua: một dòng giấy phép, không bảo ngoài danh mục, không bảo phải khai báo', muc(cn) === 'phép' && !khai(cn) && !SAI.test(chu(cn)) && cn.policyLines.filter((l) => l.level === 'BLOCKING').length === 1, chu(cn));
+  const la = doc('29051100', { cas: '999-99-4' }); kiem('29051100 kèm số CAS lạ: tên dòng là metanol nên vẫn phải xin phép, không bảo phải khai báo', muc(la) === 'phép' && !khai(la), chu(la));
+  const nuoc2 = doc('29051100', { cas: '67-56-1;7732-18-5' }); kiem('29051100 metanol và nước, không ghi hàm lượng: vẫn phải xin phép', muc(nuoc2) === 'phép' && !khai(nuoc2), chu(nuoc2));
+  // Ca ngược: cờ giấy phép do AI bóc không có căn cứ vẫn bị gỡ; tên rõ là chất khác thì không gọi chuyên viên vì các họ này.
+  for (const [ten, hs, them] of [['iốt tự dùng', '28012000', { cas: '7553-56-2', importPurpose: 'tự sử dụng' }], ['nước', '28012000', { cas: '7732-18-5' }], ['magie clorua', '28273990', { cas: '7791-18-6', name: 'Magie clorua' }], ['trùng tên dòng Biểu', '29181400', { cas: '77-92-9', name: 'Axit citric khan' }]]) {
+    const t = doc(hs, them); kiem(`${hs} ${ten}: gỡ cờ giấy phép không có căn cứ, không bắt đối chiếu họ chất`, !t.warnings?.requiresLicense && !t.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_DOI_CHIEU_HO'), t.policyLines);
+  }
+  const bac = (t) => (t.warnings?.requiresLicense ? 4 : t.warnings?.requiresInspection || t.warnings?.requiresQuarantine ? 3 : t.reviewByName && t.policyLevel !== 'BLOCKING' ? 2 : t.hasActionablePolicy ? 1 : 0);
+  const tut = MOI_MA.filter((hs) => /^2[89]/.test(hs)).filter((hs) => { const goc = bac(doc(hs)); return ['999-99-4', '7732-18-5'].some((cas) => bac(doc(hs, { cas })) < goc); }); kiem('mọi mã chương 28, 29: ghi thêm số CAS lạ hay số CAS của nước không làm mã hiện thấp hơn khi không ghi', tut.length === 0, tut);
+  for (const [ten, hs, them, mong] of [['tên nói không chứa chì', '28342990', { cas: '10377-66-9', name: 'Muối nitrat không chứa chì' }, 'chuyên viên'], ['tên không nói ra chất', '28342990', { cas: '10099-74-8', name: 'Hoá chất công nghiệp dạng bột' }, 'chuyên viên'],
+    ['iốt chưa rõ mục đích', '28012000', { cas: '7553-56-2' }, 'chuyên viên'], ['chế phẩm chì nitrat 10 phần trăm', '38249999', { cas: '10099-74-8:10', name: 'Hỗn hợp chì nitrat' }, 'phép'], ['chế phẩm hai số CAS lạ', '38249999', { cas: '10099-74-8:10;9003-01-4:90', name: 'Hỗn hợp chì nitrat' }, 'chuyên viên']]) {
+    const t = doc(hs, them); kiem(`${hs} ${ten}: ${mong}`, muc(t) === mong && (mong === 'phép' || !t.warnings.requiresLicense), [muc(t), t.policyLines]);
+  }
+  const may = buildTaxLookup('28342990', { origin: 'CN', name: 'Chì nitrat, số CAS 10099-74-8' }).policyLines; kiem('các bước trong máy giữ chữ cũ cả khi tên có số CAS', may.some((l) => l.rule === 'CAS_ND24_KHONG_THUOC_DANH_MUC') && !may.some((l) => /theo họ chất|STT 41/.test(l.text)), may);
+}
+
+// ── 9. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
 for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
-  const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); const ms = performance.now() - luc;
+  const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
 }
 
