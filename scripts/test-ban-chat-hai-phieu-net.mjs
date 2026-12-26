@@ -8,6 +8,7 @@ import { chamPhieuNet, soHaiPhieuNet } from './ban-chat/so-hai-phieu-net.mjs';
 
 const require = createRequire(import.meta.url);
 const { timNetTrongTenDong } = require('../lib/ban-chat/net-trong-ten-dong.js');
+const { boVeCaHai } = require('../lib/ban-chat/ve-ca-hai.js');
 const { dungThe, netDuocHoiTaiBac } = require('../lib/ban-chat/the-ban-chat.js');
 let dat = 0; let truot = 0;
 const ca = (ten, f) => { try { f(); dat += 1; console.log(`PASS ${ten}`); } catch (e) { truot += 1; console.log(`FAIL ${ten}: ${e.message}`); } };
@@ -123,12 +124,46 @@ ca('cụm từ chỉ nằm trong vế "đã hoặc chưa", "có hoặc không" t
 });
 ca('49 ô bỏ sau khi QT soát #3384 không còn trong kho, và nằm ở danh sách đã bỏ', () => {
   const j = require('../data/ban-chat/net-hai-phieu.json');
-  for (const [n, id] of [['1201', 'dang'], ['2501', 'dang'], ['0403', 'chatLieu'], ['8713', 'lamViec'], ['9111', 'cheBien'], ['8212', 'cheBien'], ['8804', 'lamViec'], ['8205', 'chatLieu']]) { assert.ok(!(j.o[n] || {})[id], `${n}.${id}`); assert.ok(j.boSauDocLai[id].includes(n), `${n}.${id}`); }
+  for (const [n, id] of [['1201', 'dang'], ['2501', 'dang'], ['9111', 'cheBien'], ['8212', 'cheBien'], ['8804', 'lamViec'], ['8205', 'chatLieu']]) { assert.ok(!(j.o[n] || {})[id], `${n}.${id}`); assert.ok(j.boSauDocLai[id].includes(n), `${n}.${id}`); }
   for (const [id, ds] of Object.entries(j.boSauDocLai)) for (const n of ds) assert.ok(!(j.o[n] || {})[id], `${n}.${id}`);
 });
 ca('ô dò bằng từ khoá ghi riêng nguồn, có hiệu lực trên thẻ', () => {
-  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.deepEqual(j.doTuKhoa, ['7415.cheBien']); assert.ok(!j.chiMotPhieu.includes('7415.cheBien'));
+  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.equal(j.doTuKhoa.length, 114); assert.equal(new Set(j.doTuKhoa).size, 114);
+  for (const k of j.doTuKhoa) { const [n, id] = k.split('.'); assert.ok(dungTheChoNhom(n).net[id].trongHaiPhieu, k); assert.ok(!j.chiMotPhieu.includes(k), k); }
   assert.equal(dungTheChoNhom('7415').net.cheBien.trongHaiPhieu.trich, 'đã được ren');
+  // 8713 bỏ vì vế "có hoặc không" ở tên nhóm; dòng 8713.10 thì phân biệt thật
+  assert.deepEqual([dungTheChoNhom('8713').net.lamViec.trongHaiPhieu.ma, dungTheChoNhom('8713').net.lamViec.trongHaiPhieu.trich], ['871310', 'không có cơ cấu đẩy cơ khí']);
+});
+ca('tên dòng thuế: cụm chỉ nằm trong vế "đã hoặc chưa", "có hoặc không" thì không nhận; ngoài vế đó vẫn nhận', () => {
+  for (const [n, id] of [['2701', 'cheBien'], ['2932', 'cheBien'], ['9018', 'dang'], ['9507', 'dang']]) assert.equal(dungTheChoNhom(n).net[id].trongTenDong.length, 0, `${n}.${id}`);
+  assert.equal(dungTheChoNhom('2702').net.dang.trongHaiPhieu.trich, 'chưa đóng bánh');
+  assert.equal(dungTheChoNhom('8903').net.lamViec.trongHaiPhieu.trich, 'có thể bơm hơi');
+  assert.equal(boVeCaHai('than, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh').includes('nghiền'), false);
+  assert.equal(boVeCaHai('than, đã hoặc chưa nghiền nhưng chưa đóng bánh').includes('chưa đóng bánh'), true);
+});
+ca('phiếu ký lượt 2 còn chờ CEO: mọi ô đều đang trống trên thẻ, không ô nào đã ghi thành lời ký', () => {
+  const p = require('../docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung-2.json'); const ky = xacNhanKhongDung(); let so = 0;
+  assert.equal(p.trangThai, 'CHO_KY');
+  for (const c of p.cum) for (const n of c.nhom) { so += 1; assert.equal(dungTheChoNhom(n).net[c.net].trangThai, 'CHUA_THAY', `${n}.${c.net}`); assert.ok(!(ky[n] || {})[c.net], `${n}.${c.net}`); }
+  for (const n of p.choDinhNghiaTenHangNoiCongDung) { assert.equal(dungTheChoNhom(n).net.congDung.trangThai, 'CHUA_THAY', n); assert.ok(!p.cum.find((c) => c.net === 'congDung').nhom.includes(n), n); }
+  assert.equal(so, 455);
+});
+ca('phiếu ký lượt 3, 4, 5 còn chờ CEO: ô nào cũng đang trống, không trùng lượt 2, không trùng ô để riêng', () => {
+  const D = '../docs/giao-viec/so-tay/xac-nhan-net/'; const p2 = require(`${D}cum-khong-dung-2.json`); const p = require(`${D}cum-khong-dung-3.json`); const p4 = require(`${D}cum-khong-dung-4.json`); const p5 = require(`${D}cum-khong-dung-5.json`); const ky = xacNhanKhongDung();
+  assert.equal(p.trangThai, 'CHO_KY'); assert.equal(p4.trangThai, 'CHO_KY'); assert.equal(p5.trangThai, 'CHO_KY');
+  const o = (x) => x.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}`)); const moi = [...o(p), ...o(p4), ...o(p5)]; const rieng = [...p.deRieng, ...p5.deRieng]; const dinhNghia = p2.choDinhNghiaTenHangNoiCongDung.map((n) => `${n}.congDung`);
+  const tat = [...moi, ...o(p2), ...dinhNghia, ...rieng]; assert.equal(new Set(tat).size, tat.length);
+  for (const k of [...moi, ...rieng]) { const [n, id] = k.split('.'); assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', k); assert.ok(!(ky[n] || {})[id], k); }
+  assert.deepEqual([o(p).length, o(p4).length, o(p5).length, rieng.length], [583, 57, 27, 44]);
+  // sáu phần phủ hết mọi ô còn trống của cả kho
+  assert.equal(cacNhom().reduce((s, n) => s + Object.values(dungTheChoNhom(n).net).filter((x) => x.trangThai === 'CHUA_THAY').length, 0), tat.length);
+  // cụm S chỉ ký được khi nét quy trình của nhóm đó đã có
+  for (const n of p.cum.find((c) => c.ma === 'S').nhom) assert.equal(dungTheChoNhom(n).net.cheBien.trangThai, 'CO', n);
+});
+ca('tên nhóm: vế "đã hoặc chưa", "có hoặc không" không làm thành nét; chữ nằm sau vế vẫn giữ', () => {
+  for (const [n, id] of [['3803', 'cheBien'], ['2505', 'cheBien'], ['8207', 'lamViec'], ['8307', 'dang']]) assert.equal(dungTheChoNhom(n).net[id].trongLoiVanNhom.length, 0, `${n}.${id}`);
+  assert.ok(dungTheChoNhom('3004').net.congDung.trongLoiVanNhom.some((x) => x.cum.includes('phòng bệnh')));
+  assert.ok(dungTheChoNhom('7102').net.congDung.trangThai === 'CO');
 });
 ca('ô ký theo cụm hoặc theo định nghĩa không làm đáp án mẫu cho mô hình; ô CEO ký riêng thì vẫn làm', () => {
   const ky = xacNhanKhongDung(); let so = 0;
