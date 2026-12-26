@@ -12,7 +12,7 @@ Trạng thái: **CHỜ CEO KÝ.** Lập ngày 26/12/2026, sau khi [phiếu lư�
 | X | Công dụng | 7 |
 | Y | Chất liệu | 7 |
 
-Ký phiếu này cùng lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 463 lên 1.139; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.227 trên 1.269.
+Ký phiếu này cùng lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 454 lên 1.113; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.198 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 **Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan, chưa rút mẫu đọc lại. Chỉ xét chữ của Biểu thuế.
 

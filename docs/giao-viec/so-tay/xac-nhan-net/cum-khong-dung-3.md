@@ -13,7 +13,7 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 | R | Chất liệu | 74 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 75 |
 
-Tổng 585 ô. Ký cả lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 463 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.172 trên 1.269.
+Tổng 585 ô. Ký cả lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 454 lên 1.061; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.143 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
