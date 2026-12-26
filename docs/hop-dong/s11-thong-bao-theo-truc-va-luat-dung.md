@@ -62,6 +62,8 @@ phanLoaiThongBaoLech({ ngay, trucDung, moTaKhach, moTaThongBao, chuong, biThayTh
 - Không rõ ngày ban hành thì ghi `KHONG_RO_NGAY`, không đoán.
 - `biThayThe: false` nghĩa là không thấy trong bảng thay thế, không có nghĩa là đã kiểm còn hiệu lực (Luật `L6`).
 
+**Chốt thêm ngày 26/12/2026.** CEO ký sáu cụm nét làm số thẻ đầy đủ ở đường khách tăng từ 10 lên 107. Ở 33 nhóm khác, nét chất liệu chính là tên chất, tên loài (định nghĩa CEO chốt); bộ cụm không đọc được tên đó trong mô tả nên hai axit khác nhau cùng "đựng thùng bằng nhựa" từng ra `CUNG`. `thongTinNhom` không coi các nhóm này là đầy đủ, tới khi có bộ đọc tên chất, tên loài. Công tắc `HS_THE_BAN_CHAT` vẫn mặc định tắt, và khi bật thì luật dừng cũng không đổi mã.
+
 ## 4. Chỗ nối vào đường đi bậc (sau công tắc)
 
 `traDoiChieuTienLeCuoi` đang bật cần người soát cho **mọi** thông báo trùng mô tả mà khác mã, không phân biệt cũ mới. Khi `HS_THE_BAN_CHAT` bật chế độ `tb-moi-bat-soat`:

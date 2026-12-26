@@ -59,6 +59,8 @@ export function taoDong(nhom) {
   const trongDong = timNetTrongTenDong(nhom, dong, (t) => (bang.truc.find((x) => x.id === t) || {}).net || null);
   const net = Object.entries(the.net).map(([id, t]) => {
     if (t.trangThai === 'CHUA_THAY') return { id, doiChung: null };
+    // Ký theo cụm: danh sách cụm lập từ chính lời hai mô hình, nên không được làm đáp án mẫu để chấm chúng. Theo định nghĩa: mô hình chưa được hỏi như vậy.
+    if ((t.xacNhan && t.xacNhan.theo) || (t.nguoiSoatThay && t.nguoiSoatThay.theo)) return null;
     if (t.trangThai === 'KHONG_DUNG') return { id, doiChung: 'KHONG' };
     if (t.nguoiSoatThay) return { id, doiChung: 'CO' };
     if (t.trongHaiPhieu) return null; // do chính mô hình đọc ra: không hỏi lại, cũng không lấy làm đáp án mẫu
@@ -88,7 +90,7 @@ const HUONG_DAN = [
   'Làm theo thứ tự: đọc hết từng dòng, chép vào ô cum các cụm từ có thể thuộc nét đó (tối đa 3 cụm, kèm mã dòng); sau đó mới quyết định traLoi.',
   '- CO: có ít nhất một dòng nêu một đặc điểm của hàng thuộc nét đó. Bắt buộc chép NGUYÊN VĂN cụm từ ngắn nhất nêu đặc điểm đó (tối đa 15 từ) vào ô trich, mã của dòng chứa nó vào ô ma, và trục phù hợp nhất vào ô truc.',
   '- KHONG: không dòng nào nêu đặc điểm thuộc nét đó.',
-  'Chỉ dựa vào chữ được đưa. Tên gọi của loại hàng (ví dụ "máy tiện", "cá hồi") KHÔNG tính là một nét, dù tên đó khiến bạn đoán được chất liệu, công dụng hay cách làm việc. Chỉ tính khi chữ nêu đặc điểm ra thành lời, ví dụ "bằng nhựa", "dạng bột", "dùng cho xe có động cơ", "hoạt động bằng điện", "đã sấy khô".',
+  'Chỉ dựa vào chữ được đưa. Tên gọi của loại hàng (ví dụ "máy tiện", "cá hồi") KHÔNG tính là một nét, dù tên đó khiến bạn đoán được chất liệu, công dụng hay cách làm việc. Chỉ tính khi chữ nêu đặc điểm ra thành lời, ví dụ "bằng nhựa", "dạng bột", "dùng cho xe có động cơ", "hoạt động bằng điện", "đã sấy khô". Ngoại lệ duy nhất, chỉ cho nét chatLieu: tên nhóm chính là tên một chất hoặc một loài ("axit nitric", "thịt lợn") thì tên đó là chất liệu.',
   'Các chữ "loại khác", "bộ phận", mã số không tự chúng là một nét, trừ khi nét đó nói về hoàn chỉnh hay bộ phận.',
   'Không bỏ sót nét nào. Trả về DUY NHẤT JSON dạng {"net":[{"id":"<id nét>","cum":[{"ma":"...","trich":"..."}],"traLoi":"CO|KHONG","ma":"...","truc":"...","trich":"..."}]}. Khi KHONG thì để ma, truc, trich rỗng.',
 ].join('\n');

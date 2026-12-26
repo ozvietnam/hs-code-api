@@ -86,3 +86,12 @@ Năm nhóm có nhiều thông báo nhất tính từ `01/12/2022`: `3004` (`38` 
   - Tệp `data/dieu-khoan-day-du/85-2026-tt-btc.dieu.jsonl` đang cụt ở chỗ văn bản sang trang: Điều 6 dừng ở điểm c khoản 1, Điều 11 dừng giữa khoản 3, Điều 12 chỉ có khoản 1.
   - Quy trình kèm QĐ `117/QĐ-CHQ` chưa tách thành từng điều (tệp điều khoản chỉ có 3 điều của quyết định), nên chưa dẫn được bằng mã.
   - Trang `wiki/concepts/phan-loai-ma-hs.md` ghi Điều 16 NĐ `08/2015/NĐ-CP` được sửa bởi khoản 15 Điều 1 NĐ `167/2025/NĐ-CP`, trong khi TT `85/2026/TT-BTC` Điều 3 dẫn khoản đó cho khoản 5 Điều 29. Cần đối chiếu nguyên văn.
+
+## Bổ sung ngày 26/12/2026
+
+CEO đồng ý cả hai điểm trình trong `docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung.md` ("Đồng ý tất cả"):
+
+1. **Ký theo cụm.** Sáu cụm A đến F, 1.607 ô nét, được xác nhận là nhóm không dùng nét đó. CEO ký theo cụm, không đọc riêng từng ô; mỗi ô mang `theo: cum:<chữ>` để rút được cả cụm. Chữ luật cho thấy có dùng thì vẫn thắng chữ ký.
+2. **Tên chất, tên loài là chất liệu.** Khi tên hàng chính là tên một chất hoặc một loài ("axit nitric", "thịt lợn") thì tên đó trả lời câu "hàng làm bằng gì". Áp cho 164 nhóm.
+
+Hệ quả kỹ thuật kèm theo: máy chưa đọc được tên chất, tên loài trong mô tả hàng, nên ở các nhóm thuộc điểm 2 phép so trục chưa được kết luận "cùng mặt hàng" (S11 mục 3).

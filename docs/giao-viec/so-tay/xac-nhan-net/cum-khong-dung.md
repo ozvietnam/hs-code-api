@@ -1,6 +1,6 @@
 # Phiếu xác nhận theo cụm: nhóm nào KHÔNG dùng nét nào
 
-Trạng thái: **đề xuất, chưa ai ký.** Lập ngày 26/12/2026 từ lượt hai mô hình đọc cả kho (S10 mục 5). Danh sách máy đọc: [`cum-khong-dung.json`](cum-khong-dung.json). Chỉ khi người soát đồng ý thì từng ô mới được chép vào `data/ban-chat/ghi-de-tay.json`, khoá `xacNhanKhongDung`, kèm tên người soát và ngày.
+Trạng thái: **CEO đã ký cả sáu cụm và trả lời câu hỏi định nghĩa ngày 26/12/2026** ("Đồng ý tất cả"). CEO ký theo cụm, không đọc riêng từng ô; mỗi ô trong `data/ban-chat/ghi-de-tay.json` mang `theo: cum:<chữ>` để tra lại hoặc rút cả cụm. Danh sách lập ngày 26/12/2026 từ lượt hai mô hình đọc cả kho (S10 mục 5). Danh sách máy đọc: [`cum-khong-dung.json`](cum-khong-dung.json).
 
 **Ký nghĩa là gì.** "Không dùng" nghĩa là chữ của Biểu thuế ở nhóm đó không lấy nét này để chia mã. Khi cả năm nét đều đã rõ, thẻ của nhóm được coi là đầy đủ, và máy mới được phép kết luận một món hàng cùng bản chất với món hàng trong thông báo. Ký nhầm thì máy có thể bỏ qua một khác biệt có thật. Nếu sau này chữ luật cho thấy có dùng thì "có" tự thắng, không cần gỡ chữ ký.
 
@@ -13,7 +13,7 @@ Trạng thái: **đề xuất, chưa ai ký.** Lập ngày 26/12/2026 từ lư�
 | E | Quy trình sản xuất, mức độ chế biến | Chương 28 và 29 | 58 |
 | F | Dạng tồn tại và kích thước | Chương 28 và 29 | 51 |
 
-Tổng 1.607 ô. Ký ba cụm A, B, C thì số thẻ đầy đủ tăng từ 24 lên 231 trên 1.269; ký cả sáu cụm thì lên 361.
+Tổng 1.607 ô. Kết quả sau khi ký và áp định nghĩa: số thẻ đủ năm nét tăng từ 24 lên 425 trên 1.269; 341 thẻ trong đó cũng hết điều kiện chưa xếp trục.
 
 ## Cụm A. Cách làm việc: 826 nhóm
 
@@ -213,7 +213,7 @@ Hoá chất xác định riêng: tên nhóm và tên dòng không nêu khan, dun
 
 ## Câu hỏi định nghĩa: tên chất, tên loài có phải chất liệu không
 
-Ở 164 nhóm nguyên liệu thô, tên hàng chính là tên chất hoặc tên loài: "axit nitric", "quặng đồng", "thịt lợn", "ngô". Hai mô hình trả lời khác nhau hoặc cùng nói "không" vì chưa có định nghĩa. Đề xuất: **có**, vì đó đúng là câu "hàng làm bằng gì", và hai món khác chất hay khác loài thì khác bản chất. Người soát đồng ý thì sửa định nghĩa trục `chatLieu.vatLieu` và ghi các ô này là có dùng; số thẻ đầy đủ khi đó là 449 (nếu đã ký cả sáu cụm).
+Ở 164 nhóm nguyên liệu thô, tên hàng chính là tên chất hoặc tên loài: "axit nitric", "quặng đồng", "thịt lợn", "ngô". Hai mô hình trả lời khác nhau hoặc cùng nói "không" vì chưa có định nghĩa. **CEO trả lời ngày 26/12/2026: có**, vì đó đúng là câu "hàng làm bằng gì", và hai món khác chất hay khác loài thì khác bản chất. Đã sửa định nghĩa trục `chatLieu.vatLieu` và ghi các ô này là có dùng, mang `theo: dinh-nghia:ten-chat-ten-loai`.
 
 - Chương 01: 0101, 0102, 0103, 0104, 0105, 0106
 - Chương 02: 0203, 0205
