@@ -12,6 +12,7 @@ import './test-isolate-data.mjs';
  *   B. ca đúng thuộc "Loại khác" không bị hạ oan (luật không bắn, CHOT giữ, ruiRo THAP).
  *   C. đếm nguồn theo độ giống tên hàng (countIndependentSources) + bộ ca báo oan của độ giống tên.
  *   D. MiniMax: bước bị cụt ở maxTokens (finish_reason=length) → ngắt suy nghĩ cho bước đó, lượt sau gọi tắt suy nghĩ NGAY.
+ *   G. mã do máy chốt dòng 8 số (từ mô tả, từ câu khách đáp) vẫn qua kiemTruocChot đúng một lần trước khi trả lời; mọi nơi gọi truyền đủ topHs, hang, ungVien.
  */
 import { createRequire } from 'node:module';
 
@@ -527,6 +528,52 @@ const runA = async () => {
       && muc61d?.soTienLe === 21,
     { hs: topTangDo?.hs, len: topTangDo?.tbTchq?.length, top1: topTangDo?.tbTchq?.[0]?.tbTchqNumber, total: topTangDo?.tbTchqTotal, muc61d },
   );
+}
+
+// ═══ G. Mã do máy chốt dòng 8 số vẫn qua kiemTruocChot trước khi trả lời ════════════════════════════════════════════════
+{
+  // Hai nơi từng gọi kiemTruocChot({ hs, productText }): hàm không thấy `hang` nên lặng lẽ trả "không có gì". Đọc mọi lời gọi trong lib/ và api/.
+  const fs = require('node:fs'); const path = require('node:path');
+  const tep = ['lib', 'api'].flatMap((d) => fs.readdirSync(d, { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => path.join(d, f)));
+  const goi = tep.flatMap((f) => {
+    const chu = fs.readFileSync(f, 'utf8').replace(/^\s*(?:\/\/|\/?\*).*$/gm, '');
+    return [...chu.matchAll(/(?<!function )\bkiemTruocChot\(/g)].map((m) => {
+      const khoa = []; let sau = 0; let dau = m.index + m[0].length;
+      for (let i = dau; i < chu.length; i += 1) {
+        const c = chu[i];
+        if ((c === ',' || c === '}') && sau === 1) { khoa.push(/^\s*(\w*)/.exec(chu.slice(dau, i))[1]); dau = i + 1; }
+        if ('({['.includes(c)) { sau += 1; if (sau === 1) dau = i + 1; } else if (')}]'.includes(c)) sau -= 1;
+        if (sau <= 0) break;
+      }
+      return { f, khoa: khoa.filter(Boolean).sort().join(',') };
+    });
+  });
+  check('G1: mọi lời gọi kiemTruocChot truyền đúng topHs, hang, ungVien', goi.length > 0 && goi.every((x) => x.khoa === 'hang,topHs,ungVien'), goi);
+
+  const soatGoc = K.kiemTruocChot; const mucSoat = [];
+  K.kiemTruocChot = (x) => { mucSoat.push(x.topHs); return soatGoc(x); };
+  const chay = async (goc, dap, ma6, hoi) => {
+    mucSoat.length = 0;
+    const r2 = { decision: hoi ? 'HOI' : 'CHOT', hs: ma6, confidence: 92, gir: 'GIR 1', reason: goc, basis: [{ stream: 'SAN_PHAM', claim: goc, evidence: goc }], conditions: [], alternatives: [], questions: hoi ? [{ question: 'Hàng thuộc loại nào?', fact: 'loai' }] : [] };
+    script = [{ product: { nameVi: goc, material: '', form: 'hoàn chỉnh', evidence: {} }, hypotheses: [{ chapter: ma6.slice(0, 2), heading4: ma6.slice(0, 4), subheading6: ma6, why: goc, confidence: 90 }], verify: { searchVi: [goc], codes8: [], micQuery: null, unknowns: [] } }, r2, r2, r2];
+    const r = await classify({ tenHang: `${goc} | Bổ sung: ${dap}` }, {});
+    return { r, top: r.results?.[0], ma: (r.kiemTruocChot?.canhBao || []).map((c) => c.ma), soLan: mucSoat.filter((h) => h === r.results?.[0]?.hs).length };
+  };
+  const AMIN = 'C2H8N2 (Etylendiamine) — Ethylenediamine phosphate'; // TB-TCHQ công khai, 29212100
+  const QUANG = 'Quặng sắt đã nung kết. Tinh quặng sắt đã qua quá trình nung kết. Thành phần khoáng vật chủ yếu là nhóm magnetit ≈ 72%, hematit'; // 5729/TB-TCHQ, 26011290
+  for (const hoi of [true, false]) {
+    const kieu = hoi ? 'AI còn hỏi' : 'AI dừng ở 6 số';
+    const a = await chay(AMIN, 'Amin đa chức mạch hở và các dẫn xuất của chúng; muối của chúng', '292149', hoi);
+    check(`G2 (${kieu}): máy chốt dòng từ mô tả ra "Loại khác" bị trừ → hạ DE_XUAT, tin ≤ 60, có cảnh báo và mã đề nghị`, a.top?.hs === '29214900' && a.top.dongChot?.den === '29214900' && a.r.dossier?.decision === 'DE_XUAT' && a.r.dossier.decisionLlmGoc !== 'CHOT' && a.top.confidence <= 60
+      && a.r.review?.needed === true && a.ma.includes('NGHI_LOAI_KHAC_THUOC_DONG_BI_TRU') && a.r.results.some((x) => x.hs === '29214200' && x.source === 'kiem-truoc-chot:loai-khac'), { ...a, r: a.r.results });
+    const b = await chay(QUANG, '26011190', '260111', hoi);
+    check(`G3 (${kieu}): máy chốt dòng theo câu khách đáp mà TB cùng hàng ra mã khác → hạ DE_XUAT, tin ≤ 60, nêu số TB và mã của TB`, b.top?.hs === '26011190' && /theo trả lời bổ sung của khách/.test(b.top.reason) && b.r.dossier?.decision === 'DE_XUAT' && b.r.dossier.decisionLlmGoc !== 'CHOT' && b.top.confidence <= 60
+      && /5729\/TB-TCHQ/.test((b.r.review?.reasons || []).join(' ')) && b.r.results.some((x) => x.hs === '26011290' && x.source === 'kiem-truoc-chot:tien-le'), { ...b, r: b.r.results });
+    const c = await chay(QUANG, '26011290', '260112', hoi);
+    check(`G4 (${kieu}): khách đáp đúng dòng của TB → không cảnh báo, không giữ lại`, c.top?.hs === '26011290' && !c.ma.length && !c.r.review?.needed && c.top.confidence > 60, { ...c, r: c.r.results });
+    check(`G5 (${kieu}): mã chốt được soát đúng một lần`, a.soLan === 1 && b.soLan === 1 && c.soLan === 1, [a.soLan, b.soLan, c.soLan]);
+  }
+  K.kiemTruocChot = soatGoc;
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
