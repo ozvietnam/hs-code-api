@@ -608,6 +608,34 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     khongCam[0]?.level === 'INFO' && khongCam[0]?.text === 'Danh mục liên quan — 292/2026/NĐ-CP',
     JSON.stringify(khongCam[0]),
   );
+  for (const mauPhuDinh of ['không bị cấm kinh doanh tạm nhập, tái xuất', 'không thuộc diện cấm kinh doanh tạm nhập, tái xuất']) {
+    const kd = listingLines([L({ loaiTacDong: 'KHAC', dieuKien: mauPhuDinh, soHieu: '292/2026/NĐ-CP', mucRuiRo: null })]);
+    check(
+      `#3430 trả-thợ (phủ định): "${mauPhuDinh}" giữ "Danh mục liên quan"`,
+      kd[0]?.level === 'INFO' && kd[0]?.text === 'Danh mục liên quan — 292/2026/NĐ-CP',
+      JSON.stringify(kd[0]),
+    );
+  }
+  for (const mauCamCaHai of [
+    'cấm nhập khẩu; cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu',
+    'Cấm nhập khẩu, cấm kinh doanh tạm nhập tái xuất',
+    'cấm nhập khẩu; tạm ngừng kinh doanh tạm nhập',
+  ]) {
+    const cc = listingLines([L({ loaiTacDong: 'CAM_NHAP_KHAU', dieuKien: mauCamCaHai, soHieu: '292/2026/NĐ-CP', mucRuiRo: null })]);
+    check(
+      `#3430 trả-thợ (CAM_NHAP_KHAU): "${mauCamCaHai}" giữ BLOCKING Cấm nhập khẩu`,
+      cc[0]?.level === 'BLOCKING' && cc[0]?.rule === 'LISTING_CAM_NHAP_KHAU' && /^Cấm nhập khẩu/.test(cc[0]?.text || ''),
+      JSON.stringify(cc[0]),
+    );
+  }
+  const r8418 = mapTaxLookup('84181031');
+  const dong8418 = (r8418.policyLines || []).find((l) => l.soHieu === '292/2026/NĐ-CP' && l.rule === 'LISTING_KHAC');
+  check(
+    '#3430 (8418): giữ mức INFO và nêu rõ phạm vi áp dụng C.F.C12 (R12)',
+    dong8418?.level === 'INFO'
+      && /^Có thể: cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu \(chỉ áp dụng đối với .*C\.F\.C12 \(R12\)\)/.test(dong8418?.text || ''),
+    JSON.stringify(dong8418),
+  );
   const pheLieu18 = [
     '47071000', '47072000', '47073000', '47079000', '70010000',
     '72041000', '72042100', '72042900', '72043000', '72044100', '72044900', '72045000',
