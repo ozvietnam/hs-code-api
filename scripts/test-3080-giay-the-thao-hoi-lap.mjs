@@ -385,6 +385,7 @@ try {
       ['ERP: mã theo đúng ô thì im; chữ khách tự gõ không phải một ô; nhãn chỉ còn 40 ký tự thì không đoán câu nào', [...DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, DAP], erp }, '40115000']]), ...DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, 'chắc là xe đạp'], erp }, '40111000']]), [LOP, [{ bam: [HOI_LOP, DAP], erp: 'nhanCut' }, '40111000']]], [...Array(N).fill('40115000'), ...Array(N + 1).fill('40111000')]],
       ['ERP, máy mất bộ nhớ: khoá `hoSo:` vẫn đọc được, chỉ có chữ câu hỏi thì không đoán', [[LOP, [null], [{ bam: [HOI_LOP, DAP], erp: 'hoSo' }, '40111000']], [LOP, [null], [{ bam: [HOI_LOP, DAP], erp: 'khachTuKhai' }, '40111000']]], [trai('40111000', DAP, '40115000'), '40111000']],
       ['ERP: khách đổi món mà ô cũ còn gửi kèm thì thôi', DANG_ERP.map((erp) => [LOP, [{ bam: [HOI_LOP, DAP], erp }, '401110'], [{ ten: VISION }, '401140'], [{}, '40114000']]), Array(N).fill('40114000')],
+      ['AI trả mã không có trong biểu, máy lùi về mã 6 số: vẫn so với ô khách bấm; hợp ô thì im', [[LOP, [{ bam: [HOI_LOP, DAP] }, '40111099']], [LOP, [{ bam: [HOI_LOP, DAP] }, '40115099']]], [trai('401110', DAP, '40115000'), '401150']],
       ['nhắc tên ô khác để hỏi giá không phải đổi ý', [[LOP, [{ bam: [HOI_LOP, DAP] }, '401110'], [{ go: 'loại dùng cho xe môtô thì thuế bao nhiêu?' }, '40114000']]], [trai('40114000', DAP, '40115000')]],
     ];
     for (const [ten, cuoc, mong] of CA) {
