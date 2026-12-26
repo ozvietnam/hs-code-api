@@ -162,6 +162,10 @@ check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai
   const co = (await call({ dongHang: [dongMau({ giayPhepCo: ['Giấy phép nhập khẩu số 12'] })] }))._j; const m = items(co, 1, 'K5').find((x) => x.ma === 'DA_KHAI_GIAY_PHEP');
   check('K5: khách đã ghi giấy phép, mã chỉ có dòng tuỳ hàng → vẫn không nói mã có nghĩa vụ', m?.trangThai === 'DAT' && /chỉ áp dụng cho đúng loại hàng/.test(m.noiDung) && !/có nghĩa vụ/.test(m.noiDung), items(co, 1, 'K5'));
 }
+{
+  const [m] = items((await call({ dongHang: [dongMau({ maHs: '28492000', moTa: 'Silic cacbua dạng bột dùng làm vật liệu mài' })] }))._j, 1, 'K5');
+  check('K5: 28492000 chỉ phải khai báo hoá chất → nhắc khai báo hay được miễn, không đòi giấy phép', m?.trangThai === 'CANH_BAO' && /phải khai báo hoá chất nhập khẩu.*được miễn/.test(m.noiDung) && !/giấy phép/i.test(m.noiDung + m.goiYSua), m);
+}
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══

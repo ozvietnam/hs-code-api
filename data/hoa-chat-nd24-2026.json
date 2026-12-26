@@ -211,8 +211,8 @@
     }
   ],
   "hoKhongCas": {
-    "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng), mauTru là chữ trùng âm phải bỏ trước khi nhận (than chì, crom vi lượng, asenapin). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",
-    "gocTen": "arsen|cacodil|plumbum|mercur|tui ngan|xianua|nitropru|cromat|cromic|fosfon|cr ?6|\\b(?:lead|chi|vi)\\b",
+    "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng), mauTru là chữ trùng âm phải bỏ trước khi nhận (than chì, crom vi lượng, asenapin) hoặc chất cùng gốc chữ mà không thuộc họ (ATMP: nhóm metylen gắn với nitơ). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",
+    "gocTen": "ars[ea]n|cacodil|plumbum|mercur|tui ngan|xian(?:ua|o)|nitropru|cromat|cromic|fosfon|cr ?6|\\b(?:lead|chi|vi)\\b",
     "casNgoaiHo": {
       "7732-18-5": "Nước"
     }
@@ -12280,7 +12280,9 @@
       },
       "tenIn": "Hợp chất phospho có một nhóm methyl, ethyl hoặc propyl gắn vào nguyên tử phospho (hoá chất Bảng 2)",
       "tenHo": "alkyl phosphonat",
-      "mauKhach": "\\b(?:metil|etil|propil)fosfon"
+      "mauKhach": "\\b(?:metil|etil|propil)fosfon",
+      "mauTru": "\\b[a-z]*(?:bis|tris|tetrakis|pentakis) ?metilfosfon[a-z]*",
+      "canCuTru": "Nhóm 1 STT 26 Phụ lục III 24/2026/NĐ-CP định nghĩa: \"chứa 1 nguyên tử phospho liên kết với một nhóm methyl, ethyl hoặc propyl (mạch thẳng hoặc nhánh) nhưng không liên kết thêm với các nguyên tử các bon khác\". ATMP (6419-19-8), EDTMP, DTPMP có mỗi nguyên tử phospho gắn với nhóm metylen (CH2) nối tiếp sang nitơ, không phải nhóm methyl (CH3); tên thương mại viết \"tris(methylphosphonic acid)\" là viết tắt. Bỏ khỏi họ, nhưng kèm số CAS thì vẫn để chuyên viên kiểm."
     },
     {
       "stt": 26,
@@ -12423,7 +12425,11 @@
       ],
       "mauTen": "^2 n,n di(?:propil|sopropil)amino ?etanol$",
       "tenHo": "dialkyl aminoetyl",
-      "mauKhach": "\\bdi(?:propil|i?sopropil)amino ?etanol\\b"
+      "mauKhach": "\\bdi(?:propil|i?sopropil)amino ?etanol\\b",
+      "ngoaiTruHs": [
+        "292219"
+      ],
+      "canCuNgoaiTru": "Phụ lục III 24/2026/NĐ-CP nhóm 1 STT 33 và Bảng 2 mục 11 của 33/2024/NĐ-CP (02/VBHN-BCT, Công báo số 102 ngày 11-02-2026, trang 36) in 108-01-0, 100-37-8 dưới chữ \"Ngoại trừ\", mã 2922.19. Chỉ dòng \"Hóa chất Bảng 2\" của phân nhóm này thôi áp cho hai chất ấy."
     },
     {
       "stt": 34,
@@ -12486,7 +12492,8 @@
       "mauTen": "\\b(?:di)?arsen(?:ic|it|at)?\\b",
       "tenHo": "asen",
       "mauKhach": "\\b(?:di)?arsen|\\bcacodil",
-      "mauTru": "\\barsenapin[a-z]*"
+      "mauTru": "\\barsenapin[a-z]*",
+      "canCuTru": "Asenapin là hoạt chất dược C17H16ClNO, không có asen; chỉ trùng chữ đầu."
     },
     {
       "stt": 38,
@@ -12508,7 +12515,8 @@
       },
       "tenHo": "crom VI",
       "mauKhach": "\\b(?:di|bi)?cromat\\b|\\bcrom(?:ium)? trioxit\\b|\\baxit cromic\\b|\\bcromic axit\\b|\\bcrom(?:ium)? vi\\b|\\bcr ?(?:6|vi)\\b",
-      "mauTru": "\\bcrom vi (?:luong|sinh)\\b"
+      "mauTru": "\\bcrom vi (?:luong|sinh)\\b",
+      "canCuTru": "\"Crom vi lượng\", \"crom vi sinh\": \"vi\" là chữ Việt, không phải số La Mã VI."
     },
     {
       "stt": 39,
@@ -12566,7 +12574,8 @@
       },
       "tenHo": "chì",
       "mauKhach": "\\bplumbum\\b|\\blead\\b",
-      "mauTru": "\\btan plumbum\\b"
+      "mauTru": "\\btan plumbum\\b",
+      "canCuTru": "\"Than chì\" là graphit (cacbon), không có chì."
     },
     {
       "stt": 42,
