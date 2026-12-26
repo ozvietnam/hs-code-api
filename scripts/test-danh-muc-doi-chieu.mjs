@@ -141,6 +141,9 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const noiChac = daHa.filter(([, t]) => !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
   kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
 
+  const matCauHoi = daHa.filter(([ma, t]) => t.policyLines.filter((l) => HOI.test(l.text)).length !== chan(ma).length).map(([ma]) => ma);
+  kiem('mã đã hạ: mỗi dòng chặn trong máy thành đúng một dòng có câu hỏi công dụng', matCauHoi.length === 0, matCauHoi);
+
   // Nghĩa vụ hoá chất không theo công dụng nên phải nói riêng: khai báo cho mọi mã chương 28; giấy chứng nhận khi tên dòng là chất ở Phụ lục II của 24/2026/NĐ-CP.
   const dongHoaChat = (t, rule) => t.policyLines.filter((l) => l.rule === rule);
   const thieuKhai = coHoi.filter(([ma, t]) => dongHoaChat(t, 'CHEMICAL_DECLARATION').length !== (ma.startsWith('28') && t.policyLevel !== 'BLOCKING' ? 1 : 0)).map(([ma]) => ma);
