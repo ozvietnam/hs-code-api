@@ -128,7 +128,7 @@ ca('49 ô bỏ sau khi QT soát #3384 không còn trong kho, và nằm ở danh 
   for (const [id, ds] of Object.entries(j.boSauDocLai)) for (const n of ds) assert.ok(!(j.o[n] || {})[id], `${n}.${id}`);
 });
 ca('ô dò bằng từ khoá ghi riêng nguồn, có hiệu lực trên thẻ', () => {
-  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.equal(j.doTuKhoa.length, 114); assert.equal(new Set(j.doTuKhoa).size, 114);
+  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.equal(j.doTuKhoa.length, 118); assert.equal(new Set(j.doTuKhoa).size, 118);
   for (const k of j.doTuKhoa) { const [n, id] = k.split('.'); assert.ok(dungTheChoNhom(n).net[id].trongHaiPhieu, k); assert.ok(!j.chiMotPhieu.includes(k), k); }
   assert.equal(dungTheChoNhom('7415').net.cheBien.trongHaiPhieu.trich, 'đã được ren');
   // 8713 bỏ vì vế "có hoặc không" ở tên nhóm; dòng 8713.10 thì phân biệt thật
@@ -140,6 +140,7 @@ ca('tên dòng thuế: cụm chỉ nằm trong vế "đã hoặc chưa", "có ho
   assert.equal(dungTheChoNhom('8903').net.lamViec.trongHaiPhieu.trich, 'có thể bơm hơi');
   assert.equal(boVeCaHai('than, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh').includes('nghiền'), false);
   assert.equal(boVeCaHai('than, đã hoặc chưa nghiền nhưng chưa đóng bánh').includes('chưa đóng bánh'), true);
+  assert.equal(boVeCaHai('đá phiến, đã hoặc chưa đẽo thô hoặc mới chỉ cắt, bằng cưa').includes('mới chỉ cắt'), true); // giới hạn thật: gia công hơn sang 68.03
 });
 ca('phiếu ký lượt 2 còn chờ CEO: mọi ô đều đang trống trên thẻ, không ô nào đã ghi thành lời ký', () => {
   const p = require('../docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung-2.json'); const ky = xacNhanKhongDung(); let so = 0;
@@ -154,7 +155,7 @@ ca('phiếu ký lượt 3, 4, 5 còn chờ CEO: ô nào cũng đang trống, kh�
   const o = (x) => x.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}`)); const moi = [...o(p), ...o(p4), ...o(p5)]; const rieng = [...p.deRieng, ...p5.deRieng]; const dinhNghia = p2.choDinhNghiaTenHangNoiCongDung.map((n) => `${n}.congDung`);
   const tat = [...moi, ...o(p2), ...dinhNghia, ...rieng]; assert.equal(new Set(tat).size, tat.length);
   for (const k of [...moi, ...rieng]) { const [n, id] = k.split('.'); assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', k); assert.ok(!(ky[n] || {})[id], k); }
-  assert.deepEqual([o(p).length, o(p4).length, o(p5).length, rieng.length], [583, 57, 27, 44]);
+  assert.deepEqual([o(p).length, o(p4).length, o(p5).length, rieng.length], [583, 57, 23, 44]);
   // sáu phần phủ hết mọi ô còn trống của cả kho
   assert.equal(cacNhom().reduce((s, n) => s + Object.values(dungTheChoNhom(n).net).filter((x) => x.trangThai === 'CHUA_THAY').length, 0), tat.length);
   // cụm S chỉ ký được khi nét quy trình của nhóm đó đã có
