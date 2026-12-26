@@ -177,8 +177,8 @@ check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai
   }
   const muoi = await k5({ maHs: '25010050', moTa: 'Muối tinh' });
   check('K5: 25010050 → cảnh báo hạn ngạch, dẫn 48/2026/TT-BCT đúng một lần, không dẫn văn bản cũ', co(muoi, 'CO_THE_CO_THUE_PHONG_VE')?.trangThai === 'CANH_BAO' && /hạn ngạch/.test(co(muoi, 'CO_THE_CO_THUE_PHONG_VE').noiDung) && JSON.stringify(muoi).split('48/2026/TT-BCT').length === 2 && !/12\/2018/.test(JSON.stringify(muoi)), muoi);
-  const che = co(await k5({ maHs: '09024010', moTa: 'Chè đen rời' }), 'CAN_KTCN_GIAY_PHEP');
-  check('K5: 09024010 → evidence nói "trừ khi là", không in hàng được trừ sau "bảng ghi cho"', che.evidence.some((e) => /; trừ khi là: loại đã được chế biến/.test(e)) && !che.evidence.some((e) => /bảng ghi cho: Chè/.test(e)), che);
+  const che = co(await k5({ maHs: '09022010', moTa: 'Chè xanh' }), 'CAN_KTCN_GIAY_PHEP');
+  check('K5: 09022010 → evidence nói "trừ khi là: loại đã được chế biến…"', che.evidence.some((e) => /; trừ khi là: loại đã được chế biến và đóng gói/.test(e)), che);
   const van = co(await k5({ maHs: '84818099', moTa: 'Van công nghiệp' }), 'CHUA_GHI_NHAN_CHINH_SACH_CHUONG_RUI_RO');
   check('K5: 84818099 cột chính sách trống mà bảng ghi theo nhóm → evidence in chính dòng đó', van?.trangThai === 'CANH_BAO' && van.evidence.some((e) => /125\/2026\/TT-BCA/.test(e)), van);
   const thuong = await k5({ maHs: '96170010', moTa: 'Bình giữ nhiệt' });
