@@ -212,9 +212,8 @@ const rModCtrl = buildTaxLookup('85371019', {
 });
 check(
   '85371019 + "Module điều khiển tín hiệu chiếu sáng của đèn LED": bị loại trừ, không gắn QCVN 19:2025/BKHCN',
-  rModCtrl.reviewByName === false
-    && !(rModCtrl.policyByName || []).some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19'),
-  { reviewByName: rModCtrl.reviewByName, policyByName: rModCtrl.policyByName },
+  !rModCtrl.policyByName,
+  { policyByName: rModCtrl.policyByName },
 );
 
 const rBike = buildTaxLookup('85121000', {
@@ -284,11 +283,10 @@ const exclHsCases = [
 ];
 for (const [label, hs, opts] of exclHsCases) {
   const r = buildTaxLookup(hs, { origin: 'CN', ...opts });
-  const hasLedRule = (r.policyByName || []).some((m) => m.ruleId === 'bkhcn-36-2026-den-led-qcvn19');
   check(
     `loaiTruMaHs/loaiTruCumTu chặn "${label}": không gắn bkhcn-36-2026-den-led-qcvn19`,
-    r.found === true && !hasLedRule && r.reviewByName === false,
-    { hs, found: r.found, reviewByName: r.reviewByName, policyByName: r.policyByName },
+    r.found === true && !r.policyByName,
+    { hs, found: r.found, policyByName: r.policyByName },
   );
 }
 

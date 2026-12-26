@@ -98,6 +98,7 @@ let nonBlockingPromoted = 0;
 let actionableNoteConflict = 0;
 let phantomListingsRef = 0;
 let statusInvariantMismatch = 0;
+const lechXem = []; // chữ của dòng nêu điều kiện của món hàng hoặc ghi chưa đối chiếu ⇔ dòng bật cho chuyên viên xem
 for (const rec of Object.values(taxData)) {
   totalAll += 1;
   const m = mapTaxRecord(rec);
@@ -108,6 +109,11 @@ for (const rec of Object.values(taxData)) {
   if (m.policyLevel !== 'BLOCKING' && m.policyCheckStatus === 'DA_CO_CHINH_SACH_BAT_BUOC') nonBlockingPromoted += 1;
   if (m.hasActionablePolicy === true && String(m.policyNoteVi || '').includes('CHƯA ghi nhận')) {
     actionableNoteConflict += 1;
+  }
+  for (const l of m.policyLines) {
+    const neuDieuKien = /chỉ khi hàng|nếu hàng là/.test(l.text) && (!/bảng kê/.test(l.text) || /ví dụ: \S/.test(l.text));
+    const phaiXem = l.source === 'name' || (m.policyLevel !== 'BLOCKING' && l.level === 'NOTICE' && (neuDieuKien || /chưa đối chiếu điều kiện áp dụng/.test(l.text)));
+    if (Boolean(l.reviewByName) !== phaiXem) lechXem.push(`${rec.hs}: ${l.text}`);
   }
   const hasListings = Array.isArray(m.hsListings) && m.hsListings.length > 0;
   if (!hasListings && String(m.policyNoteVi || '').includes('hsListings')) {
@@ -124,6 +130,7 @@ check(
   totalAll === 11871 && badCheckStatus === 0 && blockingStatusMismatch === 0 && nonBlockingPromoted === 0 && statusInvariantMismatch === 0,
   { totalAll, badCheckStatus, blockingStatusMismatch, nonBlockingPromoted, statusInvariantMismatch },
 );
+check('toàn biểu: mã chưa bị chặn thì dòng nêu thẳng điều kiện của món hàng, hoặc ghi "chưa đối chiếu điều kiện áp dụng" ⇔ dòng bật cho chuyên viên xem', lechXem.length === 0, lechXem.slice(0, 5));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

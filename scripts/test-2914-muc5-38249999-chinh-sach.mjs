@@ -145,7 +145,7 @@ try {
     const cacDongHa = (kq.policyLines || []).filter((l) => l.canDoiChieuTenHang === true);
     kiem(`Mục 5.3 (HS_CHINH_SACH_MO_TA_HEP=on, ${nhan}): hạ 38249999 từ BLOCKING xuống NOTICE + canDoiChieuTenHang`,
       kq.policyLevel === 'NOTICE'
-      && kq.hasActionablePolicy === false
+      && kq.reviewByName === true
       && blockingCon.length === 0
       && cacDongHa.length >= 4
       && cacDongHa.every((l) => l.level === 'NOTICE' && Boolean(l.dieuKienMoTa)),

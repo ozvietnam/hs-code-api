@@ -287,6 +287,11 @@ check('bảng vật liệu: mọi mã 8 số có trong biểu thuế', deadCodes
   );
 }
 
+{
+  const [o] = buildDeclarationOptions({ top: { hs: '85371099', confidence: 82, reason: 'Tủ điều khiển' }, results: [{ hs: '85371099', confidence: 82, reason: 'Tủ điều khiển' }], dossier: { product: { nameVi: 'tủ điều khiển máy bơm' }, decision: 'CHOT', alternatives: [] } });
+  check('theoTenVi chỉ dành cho dòng khớp theo tên: 85371099 chỉ có dòng tuỳ hàng nên không có', o?.coChinhSach?.level === 'NOTICE' && !('theoTenVi' in o.coChinhSach), JSON.stringify(o?.coChinhSach));
+}
+
 // 14. #3067 mục 4: biên từ Unicode trong PART_RE + chốt chặn máy/xe hoàn chỉnh không đưa THEO_VAT_LIEU (73269099…)
 {
   const moTa3067 = 'trạm nghiền đá di động lắp trên rơ moóc bánh lốp (phễu cấp liệu rung, máy nghiền búa/phản kích dẫn động puli, băng tải ra liệu), không tự hành';
