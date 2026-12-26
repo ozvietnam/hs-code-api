@@ -1,18 +1,18 @@
 # Phiếu xác nhận theo cụm, lượt 2: nhóm nào KHÔNG dùng nét nào
 
-Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi vào thẻ. Lập ngày 26/12/2026, tiếp phiếu sáu cụm A đến F ([`cum-khong-dung.md`](cum-khong-dung.md)). Danh sách máy đọc: [`cum-khong-dung-2.json`](cum-khong-dung-2.json).
+Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo cụm, không đọc riêng từng ô; mỗi ô trong `data/ban-chat/ghi-de-tay.json` mang `theo: cum:<chữ>` để rút được cả cụm. Câu hỏi định nghĩa ở cuối phiếu thì **chưa** trả lời. Lập ngày 26/12/2026, tiếp phiếu sáu cụm A đến F ([`cum-khong-dung.md`](cum-khong-dung.md)). Danh sách máy đọc: [`cum-khong-dung-2.json`](cum-khong-dung-2.json).
 
 **Ký nghĩa là gì.** Như phiếu trước: "không dùng" nghĩa là chữ của Biểu thuế ở nhóm đó không lấy nét này để chia mã. Ký nhầm thì máy có thể bỏ qua một khác biệt có thật. Sau này chữ luật cho thấy có dùng thì "có" tự thắng, không cần gỡ chữ ký.
 
 | Cụm | Nét | Số nhóm | Ô đã biết là có dùng mà bộ từ không thấy | Trong đó chữ biểu có nêu |
 |---|---|---|---|---|
-| G | Quy trình sản xuất, mức độ chế biến | 171 | 13/648 | 5 |
-| H | Dạng tồn tại và kích thước | 128 | 44/852 | 24 |
+| G | Quy trình sản xuất, mức độ chế biến | 138 | 13/648 | 5 |
+| H | Dạng tồn tại và kích thước | 104 | 44/852 | 24 |
 | I | Cách làm việc | 73 | 1/210 | 0 |
-| K | Công dụng | 64 | không đo, xem dưới | |
-| L | Chất liệu | 19 | 33/980 | 4 |
+| K | Công dụng | 63 | không đo, xem dưới | |
+| L | Chất liệu | 18 | 33/980 | 4 |
 
-Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 458 lên 662. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
+Lúc ký có 454 ô, nay còn 396 ô (rút 58 ô vì chú giải Phần, Chương, xem dưới). Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
 
 ## Danh sách này lập thế nào
 
@@ -21,24 +21,29 @@ Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 45
 3. Đo bộ từ trên các ô đã biết là có dùng (hai cột cuối): cột trước là số ô có dùng mà bộ từ không thấy từ nào. Cột sau là số ô trong đó chính chữ biểu có nêu, tức chỗ bộ từ hở thật; còn lại là nét chỉ có trong sổ tay. Cụm H hở nhiều nhất, nên nếu anh chỉ muốn đọc kỹ một cụm thì đọc cụm H.
 4. Cụm K chọn tay, chỉ lấy nguyên liệu và bán thành phẩm, nên phép đo ở bước 3 không áp dụng.
 
-**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Chú giải Phần, Chương và chú giải chi tiết không nằm trong phép dò; phiếu chỉ nói về chữ của Biểu thuế.
+**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Phép dò lúc lập phiếu chỉ xét chữ của Biểu thuế; chú giải Phần, Chương đối chiếu sau khi ký, chú giải chi tiết chưa đối chiếu.
 
-## Cụm G. Quy trình sản xuất, mức độ chế biến: 171 nhóm
+**Đã rút một ô trước khi ghi chữ ký:** nét quy trình sản xuất của `25.23` (xi măng). Biểu tách 2523.10 "Clanhke xi măng" khỏi xi măng, và chú giải phân nhóm nói xi măng poóc lăng là "xi măng thu được từ việc nghiền clinker", tức có chia theo mức gia công. Ô này nay ghi là nhóm **có** dùng nét. Sau đó đã dò thêm chú giải phân nhóm cho các ô của phiếu này và phiếu lượt 5 bằng một bộ từ, không thấy ô nào khác; phép dò theo từ nên có thể còn sót.
+
+**Đã rút 22 ô sau khi ký**, vì chú giải Chương có nêu nét đó làm điều kiện vào nhóm. Quy trình sản xuất: `04.10` (côn trùng "đã chế biến hoặc bảo quản bằng cách khác" không vào), `10.02`, `10.03`, `10.04`, `10.07`, `10.08` (hạt "đã xát vỏ hoặc chế biến cách khác" không vào Chương 10), `25.07`, `25.09`, `25.12`, `25.21`, `25.24`, `25.29` (Chương 25 không gồm hàng "đã nung, tôi"), `69.03`, `69.10`, `69.11`, `69.12`, `69.14` (Chương 69 chỉ gồm gốm "đã được nung sau khi tạo hình"). Dạng: `31.03`, `31.04` ("không được tạo thành các hình dạng hoặc đóng gói" như 31.05); `32.03`, `32.05`, `32.06` (thuốc màu "ở dạng lỏng hoặc dạng nhão" để sản xuất sơn thì sang 32.12). Các ô này nay ghi là nhóm **có** dùng nét, kèm nguyên câu chú giải (khoá `tuChuGiai` của `net-hai-phieu.json`).
+
+**Đã rút thêm 34 ô, lượt hai**, sau khi QT soát #3411 chỉ ra phép đối chiếu trước còn sót (chú giải của Chương khác, của Phần, định nghĩa một chữ trong tên nhóm). Quy trình sản xuất (13 ô): `28.04`, `44.10`, `44.11`, `48.20`, `53.06`, `62.16`, `70.09`, `72.02`, `75.05`, `75.06`, `78.04`, `79.04`, `79.05`. Dạng (19 ô): `04.05`, `04.10`, `28.27`, `31.01`, `33.03`, `34.04`, `43.03`, `43.04`, `53.08`, `59.03`, `59.10`, `61.05`, `61.06`, `61.09`, `62.05`, `63.09`, `66.02`, `72.02`, `74.05`. Công dụng: `40.04`. Chất liệu: `82.12`. Cụm H rút nhiều nhất, đúng như cột "bộ từ hở" ở bảng trên đã báo.
+
+**Đã rút thêm hai ô, lượt ba** (QT chỉ ra khi ký #3411): quy trình sản xuất của `42.06` và `95.07`. Chú giải 1(c) Chương 95 đưa dây cước "đã cắt thành từng đoạn nhưng chưa làm thành dây câu" sang 42.06, Chương 39 hoặc Phần XI.
+
+## Cụm G. Quy trình sản xuất, mức độ chế biến: 138 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ cốc, quặng, muối vô cơ, đồ nhựa, đồ gốm, dụng cụ, xe, đồ chơi. Với máy móc (`84.05`, `84.33`, `84.53`, `84.68`), chữ "hàn", "chế biến", "cắt" nói việc máy làm, không nói máy được làm ra thế nào.
 
-- Chương 04: 0410
 - Chương 09: 0903
-- Chương 10: 1002, 1003, 1004, 1007, 1008
 - Chương 11: 1108
 - Chương 12: 1201, 1204, 1205, 1206, 1209
 - Chương 15: 1502
 - Chương 18: 1804
 - Chương 21: 2105
 - Chương 23: 2307
-- Chương 25: 2507, 2509, 2512, 2521, 2523, 2524, 2529
 - Chương 27: 2702, 2703, 2705, 2716
-- Chương 28: 2804, 2805, 2809, 2811, 2830, 2833, 2835, 2842, 2843, 2847, 2849, 2850
+- Chương 28: 2805, 2809, 2811, 2830, 2833, 2835, 2842, 2843, 2847, 2849, 2850
 - Chương 32: 3205, 3206
 - Chương 33: 3303, 3306
 - Chương 34: 3406
@@ -46,26 +51,21 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 36: 3601, 3603, 3604, 3605
 - Chương 38: 3815, 3816, 3817
 - Chương 39: 3922, 3925
-- Chương 42: 4206
-- Chương 44: 4402, 4405, 4410, 4411, 4414, 4415, 4416
-- Chương 48: 4806, 4812, 4820
+- Chương 44: 4402, 4405, 4414, 4415, 4416
+- Chương 48: 4806, 4812
 - Chương 49: 4902, 4908
 - Chương 50: 5001
 - Chương 51: 5109
-- Chương 53: 5306
-- Chương 62: 6216
 - Chương 64: 6402
 - Chương 65: 6506
 - Chương 68: 6807
-- Chương 69: 6903, 6910, 6911, 6912, 6914
-- Chương 70: 7008, 7009
-- Chương 72: 7202, 7205
+- Chương 70: 7008
+- Chương 72: 7205
 - Chương 73: 7313, 7320
 - Chương 74: 7405, 7406
-- Chương 75: 7504, 7505, 7506
+- Chương 75: 7504
 - Chương 76: 7603, 7608
-- Chương 78: 7804
-- Chương 79: 7903, 7904, 7905
+- Chương 79: 7903
 - Chương 82: 8201, 8203, 8204, 8206, 8208, 8209, 8210, 8213, 8214
 - Chương 83: 8301, 8302, 8304, 8307, 8309, 8310
 - Chương 84: 8405, 8414, 8433, 8437, 8438, 8453, 8468, 8485
@@ -74,16 +74,15 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 89: 8902, 8908
 - Chương 93: 9301, 9302, 9303, 9304, 9306, 9307
 - Chương 94: 9402, 9403
-- Chương 95: 9504, 9505, 9506, 9507, 9508
+- Chương 95: 9504, 9505, 9506, 9508
 - Chương 96: 9604, 9605, 9607, 9609, 9610, 9615, 9616, 9617, 9618, 9620
 - Chương 97: 9705, 9706
 - Chương 98: 9805, 9816, 9819, 9820, 9821, 9823, 9825, 9826, 9832, 9833, 9835, 9838, 9846, 9850, 9851, 9853
 
-## Cụm H. Dạng tồn tại và kích thước: 128 nhóm
+## Cụm H. Dạng tồn tại và kích thước: 104 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo dạng, kích thước, cấu tạo, bộ phận hay cách đóng gói. Gồm cả chỗ luật viết "đã hoặc chưa…" (cả hai trường hợp đều vào nên không phân biệt được gì) và chỗ chỉ nêu tỷ lệ phần trăm (thuộc nét chất liệu).
 
-- Chương 04: 0405, 0410
 - Chương 09: 0903
 - Chương 11: 1107, 1109
 - Chương 12: 1201, 1204, 1205, 1206
@@ -95,34 +94,28 @@ Tên nhóm và tên dòng thuế không chia theo dạng, kích thước, cấu 
 - Chương 23: 2307
 - Chương 25: 2502, 2507, 2509, 2521, 2524, 2529
 - Chương 27: 2704, 2706, 2708, 2713
-- Chương 28: 2805, 2807, 2818, 2827, 2828, 2833, 2849, 2850, 2852
+- Chương 28: 2805, 2807, 2818, 2828, 2833, 2849, 2850, 2852
 - Chương 29: 2921, 2924, 2940
-- Chương 31: 3101, 3103, 3104
-- Chương 32: 3201, 3202, 3203, 3205, 3206, 3210
-- Chương 33: 3303
-- Chương 34: 3404, 3406
+- Chương 32: 3201, 3202, 3210
+- Chương 34: 3406
 - Chương 35: 3501
 - Chương 36: 3605
 - Chương 38: 3803, 3807, 3812, 3814, 3817, 3821
 - Chương 41: 4113
-- Chương 43: 4303, 4304
 - Chương 44: 4414
 - Chương 48: 4821
 - Chương 49: 4904, 4908
 - Chương 50: 5001
-- Chương 53: 5308, 5309, 5310, 5311
+- Chương 53: 5309, 5310, 5311
 - Chương 55: 5512, 5515, 5516
 - Chương 58: 5805, 5809
-- Chương 59: 5903, 5910
-- Chương 61: 6105, 6106, 6109, 6110, 6111, 6114, 6116
-- Chương 62: 6205, 6210
-- Chương 63: 6301, 6302, 6303, 6309
+- Chương 61: 6110, 6111, 6114, 6116
+- Chương 62: 6210
+- Chương 63: 6301, 6302, 6303
 - Chương 65: 6506
-- Chương 66: 6602
 - Chương 67: 6703
 - Chương 69: 6914
-- Chương 72: 7202
-- Chương 74: 7401, 7405
+- Chương 74: 7401
 - Chương 75: 7501
 - Chương 83: 8310
 - Chương 84: 8444, 8464
@@ -161,7 +154,7 @@ Hàng không có nguồn năng lượng hay nguyên lý hoạt động trong l�
 - Chương 97: 9702, 9703, 9704, 9705, 9706
 - Chương 98: 9805, 9808, 9816, 9820, 9823, 9825, 9826, 9827, 9828, 9829, 9830, 9833, 9835, 9837, 9838, 9841, 9842, 9847, 9850, 9851, 9853
 
-## Cụm K. Công dụng: 64 nhóm
+## Cụm K. Công dụng: 63 nhóm
 
 Nguyên liệu và bán thành phẩm: nhựa nguyên sinh, cao su, gỗ, sợi, vải, kim loại quý. Tên nhóm và tên dòng thuế không nói dùng vào việc gì.
 
@@ -169,7 +162,7 @@ Nguyên liệu và bán thành phẩm: nhựa nguyên sinh, cao su, gỗ, sợi,
 - Chương 35: 3504, 3507
 - Chương 38: 3802, 3803, 3805, 3806, 3817
 - Chương 39: 3901, 3903, 3904, 3905, 3906, 3908, 3910, 3911
-- Chương 40: 4002, 4003, 4004, 4005, 4007
+- Chương 40: 4002, 4003, 4005, 4007
 - Chương 43: 4302
 - Chương 44: 4403, 4405, 4407, 4410, 4411, 4412
 - Chương 45: 4501, 4504
@@ -183,7 +176,7 @@ Nguyên liệu và bán thành phẩm: nhựa nguyên sinh, cao su, gỗ, sợi,
 - Chương 73: 7303
 - Chương 98: 9811, 9826, 9830, 9835, 9837, 9839, 9852, 9853
 
-## Cụm L. Chất liệu: 19 nhóm
+## Cụm L. Chất liệu: 18 nhóm
 
 Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đồ vẽ tay, ô dù, dao cạo, súng lục, tranh khắc, đồ cổ), lời luật không nêu làm bằng gì.
 
@@ -193,7 +186,6 @@ Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đ�
 - Chương 49: 4903, 4904, 4910
 - Chương 65: 6507
 - Chương 66: 6601, 6602
-- Chương 82: 8212
 - Chương 93: 9302
 - Chương 96: 9618
 - Chương 97: 9702, 9704, 9706
@@ -201,14 +193,12 @@ Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đ�
 
 ## Câu hỏi định nghĩa: tên hàng đã nói luôn công dụng
 
-Ở 92 nhóm, tên hàng tự nói công dụng mà không có chữ "dùng để": `34.06` nến, `31.02` phân bón, `71.13` đồ trang sức, `92.05` nhạc cụ hơi. Coi đó là nét công dụng thì các ô này thành "có dùng", số thẻ đủ năm nét là 677 (tính cả năm cụm trên). Không coi thì các ô này vẫn trống, chờ cách xử lý khác.
+Ở 79 nhóm, tên hàng tự nói công dụng mà không có chữ "dùng để": `34.06` nến, `31.02` phân bón, `36.05` diêm, `92.05` nhạc cụ hơi. Coi đó là nét công dụng thì các ô này thành "có dùng", số thẻ đủ năm nét từ 1.162 lên 1.237. Không coi thì các ô này vẫn trống, chờ cách xử lý khác.
 
-- Chương 21: 2103
 - Chương 22: 2209
 - Chương 24: 2402
-- Chương 31: 3101, 3102, 3104, 3105
+- Chương 31: 3101, 3102, 3104
 - Chương 32: 3211
-- Chương 33: 3303
 - Chương 34: 3406
 - Chương 35: 3503, 3505
 - Chương 36: 3601, 3602, 3603, 3605
@@ -218,31 +208,28 @@ Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đ�
 - Chương 44: 4416
 - Chương 48: 4806, 4812, 4817
 - Chương 49: 4904, 4905, 4909, 4910
-- Chương 52: 5207
 - Chương 58: 5807
 - Chương 59: 5910
 - Chương 61: 6110, 6117
 - Chương 62: 6213, 6214, 6215, 6217
-- Chương 63: 6302, 6309
+- Chương 63: 6302
 - Chương 64: 6401, 6405
 - Chương 65: 6501, 6504
 - Chương 67: 6702, 6704
-- Chương 68: 6805
 - Chương 69: 6901, 6902
-- Chương 70: 7018
-- Chương 71: 7113, 7114, 7116, 7117, 7118
+- Chương 71: 7116, 7118
 - Chương 73: 7316
 - Chương 82: 8206, 8212
 - Chương 83: 8307
 - Chương 84: 8410, 8429, 8482
-- Chương 85: 8502, 8506, 8524
+- Chương 85: 8502, 8506
 - Chương 86: 8601
 - Chương 87: 8711
 - Chương 88: 8801, 8802
 - Chương 89: 8904, 8906, 8907
 - Chương 90: 9016
 - Chương 91: 9101, 9102, 9103, 9107, 9109
-- Chương 92: 9201, 9202, 9205, 9206, 9207
+- Chương 92: 9201, 9205, 9207
 - Chương 93: 9302, 9307
 - Chương 96: 9604, 9606, 9607, 9615, 9617, 9620
 - Chương 98: 9832, 9847

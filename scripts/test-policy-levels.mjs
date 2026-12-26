@@ -531,5 +531,33 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   );
 }
 
+{
+  // #3229: M15 TACN ("không phải cấm XNK chung cho ngành khác") hạ về NOTICE; M9 không nhận nhầm dòng KHAC; M23 vẫn giữ BLOCKING.
+  const dkM15 = 'Cấm sử dụng trong thức ăn chăn nuôi (không phải cấm XNK chung cho ngành khác)';
+  const pM15Dy = classifyPolicy('Hóa chất, SP sinh học, vi sinh vật cấm SD trong TACN (01/2024/TT-BNNPTNT M15)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '29215900' }, dieuKien: dkM15 },
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '29215900' }, dieuKien: 'Danh mục thuốc thú y được phép nhập khẩu' },
+  ], [], { hs: '29215900' });
+  const pM15Tacn = classifyPolicy('Hóa chất, SP sinh học, vi sinh vật cấm SD trong TACN (01/2024/TT-BNNPTNT M15)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '32041110' }, dieuKien: dkM15 },
+  ], [], { hs: '32041110', hangText: 'Phẩm màu dùng cho thức ăn chăn nuôi' });
+  const pM9Khac = classifyPolicy('Kiểm dịch thực vật (01/2024/TT-BNNPTNT M9)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '11090000' }, dieuKien: null },
+  ], [], { hs: '11090000' });
+  const pM23 = classifyPolicy('Thuốc bảo vệ thực vật cấm SD tại VN (01/2024/TT-BNNPTNT M23)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '29081100' }, dieuKien: 'Thuốc bảo vệ thực vật cấm sử dụng tại Việt Nam' },
+  ], [], { hs: '29081100' });
+  check(
+    '#3229 đơn vị M15 + M9 vs KHAC + M23: M15 hàng thường -> NOTICE; M15 khi ghi rõ TACN -> BLOCKING; M9 chỉ có KHAC -> NOTICE; M23 giữ BLOCKING',
+    pM15Dy.policyLevel === 'NOTICE'
+      && pM15Dy.policyLines.some((l) => l.rule === 'CS_THEO_MO_TA_HEP' && l.doiChieuTenHang === 'CHUA_KIEM' && /không phải cấm XNK chung/i.test(l.text))
+      && pM15Tacn.policyLevel === 'BLOCKING'
+      && pM9Khac.policyLevel === 'NOTICE'
+      && pM9Khac.policyLines.some((l) => l.rule === 'CS_CHUA_DOI_CHIEU_DIEU_KIEN')
+      && pM23.policyLevel === 'BLOCKING',
+    JSON.stringify({ m15: pM15Dy.policyLevel, tacn: pM15Tacn.policyLevel, m9: pM9Khac.policyLevel, m23: pM23.policyLevel }),
+  );
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

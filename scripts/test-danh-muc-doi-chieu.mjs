@@ -2,16 +2,25 @@ import './test-isolate-data.mjs';
 // Luật (#3229): dòng chặn tính từ dữ liệu, khi chưa có tên hàng, là SÀN. Tên hàng chỉ thêm hoặc nâng dòng, không bỏ, không hạ, không đổi chữ.
 // Mức chỉ thấp hơn khi chính dòng bảng ghi vậy: chỉ áp khi xuất khẩu; bảng dược chỉ ghi vài chất ở dòng "Loại khác". Bảng CITES theo loài là nghĩa vụ có điều kiện:
 // động vật sống (Chương 1) giữ chặn, hàng làm từ vật liệu ở chương khác để lưu ý; chương nào cũng nói rõ giấy phép hoặc cấm theo loài, kèm ví dụ.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
 import { boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('test-danh-muc-doi-chieu');
-const { buildTaxLookup } = require('../lib/tax-lookup.js');
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
 const { taxData } = require('../lib/data.js');
-const { hetHanChuaThay, hsListings } = require('../lib/plhq-registry.js');
+const { hetHanChuaThay, hsListings, lookup, coBangMa } = require('../lib/plhq-registry.js');
 const { classifyPolicy, listingLines } = require('../lib/policy-levels.js');
+const { buildDeclarationOptions } = require('../lib/declaration-options.js');
+const { runDeclarationCheck, SO_DONG_TOI_DA } = require('../lib/declaration-check.js');
+const dataset = require('../api/dataset.js');
+const { buildEvidencePack } = require('../lib/evidence-pack.js');
+const { rutGonGoi } = require('../lib/dispute-draft.js');
 const tra = (ma, ten) => buildTaxLookup(ma, { origin: 'CN', ...(ten ? { name: ten } : {}) });
 const chan = (ma, ten) => (tra(ma, ten).policyLines || []).filter((l) => l.level === 'BLOCKING');
 const dong = (ma, re, ten) => (tra(ma, ten).policyLines || []).find((l) => re.test(l.text)) || {};
@@ -107,6 +116,61 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   kiem('28012000: chỉ nêu điều kiện khi MỌI dòng bảng của mã đều ghi điều kiện', motDong.dieuKienMoTa === DUOC && tron.level === 'BLOCKING' && !tron.dieuKienMoTa);
 }
 
+// ── 3b. Cửa ra cho người đọc: hoá chất, khoáng vật, nhựa dùng nhiều việc mà chưa biết hàng dùng để làm gì thì lưu ý, chuyên viên phải xem; khách nói công dụng đó thì chặn ──
+{
+  const HOI = /cần biết hàng dùng để làm gì, chỉ khi hàng \S/; const doc = (ma, ten, them) => traThueChoNguoiDoc(ma, { origin: 'CN', ...(ten ? { name: ten } : {}), ...them });
+  for (const [ma, ten, muc] of [
+    ['28012000', '', 'NOTICE'], ['28012000', 'Iot công nghiệp dùng khử trùng chuồng trại', 'NOTICE'], ['28020000', 'Lưu huỳnh sản xuất thuốc trừ sâu, thuốc nổ', 'NOTICE'], ['28020000', 'Lưu huỳnh được dùng trong cao su', 'NOTICE'],
+    ['28332500', 'Đồng sulfat', 'NOTICE'], ['28230000', 'Titan dioxit E171', 'BLOCKING'], ['32041300', 'Thuốc nhuộm bazơ đỏ cho len', 'NOTICE'], ['32041300', 'Methylene blue', 'BLOCKING'], ['39100020', 'Nhũ tương silicone chống bọt cho ngành giấy', 'NOTICE'],
+    ['39100020', 'Simethicone 30', 'BLOCKING'], ['25262010', 'Bột talc sản xuất giấy', 'NOTICE'], ['25262010', 'Hoạt thạch', 'BLOCKING'], ['28365010', 'Canxi cacbonat sản xuất nhựa', 'BLOCKING'], ['28469000', 'Hợp chất đất hiếm công nghiệp', 'BLOCKING']]) {
+    const t = doc(ma, ten); const hoi = t.policyLines.filter((l) => HOI.test(l.text));
+    kiem(`${ma} "${ten}": ${muc}`, t.policyLevel === muc && (muc === 'BLOCKING' || (t.reviewByName && hoi.length > 0 && hoi.every((l) => l.level === 'NOTICE' && l.reviewByName) && !t.warnings.requiresLicense)), JSON.stringify([t.policyLevel, t.warnings, hoi]));
+  }
+  for (const [ma, cach] of [
+    ['28012000', ['nguyên liệu dược', 'tá dược viên nén', 'dược dụng', 'USP43', 'BP 2020', 'Ph. Eur.', 'excipient', 'for medicine production', 'dùng trong y tế', 'nguyen lieu lam thuoc', 'san xuat thuoc thu y', 'duoc pham', '药用级', '原料药']],
+    ['28362000', ['food grade', 'INS 500(i)', 'sản xuất sữa', 'dùng cho nhà máy bia', 'dùng chế biến thịt', 'xử lý nước uống', 'edible', 'FCC grade', 'phu gia thuc pham', 'dung lam banh', '食品级']]]) {
+    const lot = cach.filter((c) => doc(ma, 'Hàng rời', { purpose: c }).policyLevel !== 'BLOCKING');
+    kiem(`${ma}: ${cach.length} cách khách nói công dụng, có dấu, không dấu, tiếng Anh, chữ Hán: đều chặn`, lot.length === 0, lot);
+  }
+  for (const [ma, vb] of [['40149010', '15/2024/TT-BYT'], ['85176243', '10/2022/TT-BTTTT']]) { // điều kiện của bảng là dụng cụ đựng thực phẩm, an toàn thông tin: không phải công dụng của hoá chất
+    const ds = doc(ma).policyLines; kiem(`${ma}: dòng ${vb} vẫn chặn, không hỏi công dụng`, ds.some((l) => l.level === 'BLOCKING' && l.text.includes(vb)) && !ds.some((l) => HOI.test(l.text)), JSON.stringify(ds));
+  }
+  const ds = MOI_MA.map((ma) => [ma, doc(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text))); const daHa = coHoi.filter(([, t]) => t.policyLevel !== 'BLOCKING');
+  const sai = coHoi.filter(([ma, t]) => /^(?:0|1|2[0-49]|30)/.test(ma) || (t.policyLevel !== 'BLOCKING' && !t.reviewByName)).map(([ma]) => ma);
+  kiem(`toàn biểu: ${coHoi.length} mã có dòng phải hỏi công dụng, không mã nào chương 1–24, 29, 30, mã nào chưa chặn thì chuyên viên phải xem`, coHoi.length > 50 && sai.length === 0, sai);
+  const kiemSoat = ds.filter(([ma]) => /09\/2024\/TT-BYT-DM[1-6](?!\d)/.test(taxData[ma].cs || ''));
+  const lot = kiemSoat.filter(([ma, t]) => [t, doc(ma, 'hàng dùng cho công nghiệp')].some((x) => x.policyLines.some((l) => HOI.test(l.text)))).map(([ma]) => ma);
+  kiem(`${kiemSoat.length} mã thuộc Danh mục 1–6 của 09/2024/TT-BYT: không dòng nào hạ vì công dụng, có hay không có tên công nghiệp`, kiemSoat.length > 50 && lot.length === 0, lot);
+  const TUY = /^Có chính sách chỉ áp dụng khi đúng loại hàng/; const tomTat = doc('28012000').warnings.summary;
+  const noiChac = daHa.filter(([, t]) => !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
+  kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
+
+  const matCauHoi = daHa.filter(([ma, t]) => t.policyLines.filter((l) => HOI.test(l.text)).length !== chan(ma).length).map(([ma]) => ma);
+  kiem('mã đã hạ: mỗi dòng chặn trong máy thành đúng một dòng có câu hỏi công dụng', matCauHoi.length === 0, matCauHoi);
+
+  // Nghĩa vụ hoá chất không theo công dụng nên phải nói riêng: khai báo cho mọi mã chương 28; giấy chứng nhận khi tên dòng là chất ở Phụ lục II của 24/2026/NĐ-CP.
+  const dongHoaChat = (t, rule) => t.policyLines.filter((l) => l.rule === rule);
+  const thieuKhai = coHoi.filter(([ma, t]) => dongHoaChat(t, 'CHEMICAL_DECLARATION').length !== (ma.startsWith('28') && t.policyLevel !== 'BLOCKING' ? 1 : 0)).map(([ma]) => ma);
+  kiem('mã chương 28 đã hạ: đủ dòng khai báo hoá chất nhập khẩu (Điều 6 khoản 1); chương khác, mã còn chặn thì không thêm', thieuKhai.length === 0 && dongHoaChat(doc('28321000'), 'CHEMICAL_DECLARATION')[0]?.text.endsWith('Điều 6 khoản 1 26/2026/NĐ-CP'), thieuKhai);
+  const coDieuKien = Object.fromEntries(daHa.map(([ma, t]) => [ma, dongHoaChat(t, 'CHEMICAL_CONDITIONAL')[0]?.text.split(':')[0]]).filter(([, ten]) => ten));
+  kiem('hoá chất kinh doanh có điều kiện: đúng 9 mã, gọi tên chất', isDeepStrictEqual(coDieuKien, { 28011000: 'Clo', 28012000: 'Iot', 28020000: 'Lưu huỳnh', 28043000: 'Nitơ', 28112920: 'Lưu huỳnh dioxit', 28152000: 'Kali hydroxit', 28161000: 'Magie peroxit', 28341000: 'Kali nitrit', 28470010: 'Hydro peroxit' }), JSON.stringify(coDieuKien));
+  const [kd, tsd] = ['kinh doanh', 'tự sử dụng'].map((importPurpose) => doc('28012000', '', { importPurpose }));
+  kiem('28012000: khai nhập để kinh doanh thì chặn vì phải có giấy chứng nhận, tự dùng thì lưu ý', kd.policyLevel === 'BLOCKING' && dongHoaChat(kd, 'CHEMICAL_CONDITIONAL')[0].level === 'BLOCKING' && tsd.policyLevel === 'NOTICE', JSON.stringify([kd.policyLevel, tsd.policyLevel]));
+  const trongMay = daHa.filter(([ma]) => { const t = tra(ma); return t.policyLevel !== 'BLOCKING' || t.policyLines.some((l) => HOI.test(l.text) || /^CHEMICAL/.test(l.rule)); }).map(([ma]) => ma);
+  const goi = rutGonGoi(buildEvidencePack({ maHs: ['28012000'], moTa: 'Iot' }), { moTa: 'Iot' }).goiGon;
+  kiem('các bước trong máy (buildTaxLookup, lời nhắc AI của hồ sơ giải trình) không đổi: mã vẫn chặn', trongMay.length === 0 && /"policyLevel":"BLOCKING"/.test(JSON.stringify(goi)) && !/"policyLevel":"NOTICE"/.test(JSON.stringify(goi)), trongMay);
+  // Phương án khai (/api/classify), soát tờ khai (K5), thủ tục (/api/policy-procedures) in cho cùng người đọc nên phải nói cùng mức với /api/tax.
+  const maHa = daHa.map(([ma]) => ma); const k5 = [];
+  for (let i = 0; i < maHa.length; i += SO_DONG_TOI_DA) k5.push(...(await runDeclarationCheck({ dongHang: maHa.slice(i, i + SO_DONG_TOI_DA).map((maHs, j) => ({ stt: j + 1, maHs, moTa: 'Hàng rời', xuatXu: 'CN' })) })).dong.map((d) => d.kiem.find((m) => m.nhom === 'K5')));
+  const thuTuc = new Map();
+  for (const ma of maHa) await dataset({ method: 'GET', url: '/api/policy-procedures', headers: {}, query: { resource: 'policy_procedures', hs: ma } }, { setHeader() {}, getHeader() {}, status() { return this; }, end() { return this; }, json(p) { thuTuc.set(ma, p.procedures); return this; } });
+  const lech = daHa.filter(([ma, t], i) => {
+    const [pa] = buildDeclarationOptions({ top: { hs: ma, confidence: 80, reason: 'x' }, results: [{ hs: ma, confidence: 80, reason: 'x' }], dossier: { product: { nameVi: 'Hàng rời' }, decision: 'CHOT', alternatives: [] } }); const tt = (ds) => (ds || []).map((p) => p.code).join();
+    return pa.hs !== ma || pa.coChinhSach.level !== 'NOTICE' || !thuTuc.get(ma) || tt(thuTuc.get(ma)) !== tt(t.policyProcedures) || k5[i].trangThai !== 'CANH_BAO' || !/chỉ áp dụng cho đúng loại hàng/.test(k5[i].noiDung) || /có nghĩa vụ/.test(k5[i].noiDung);
+  }).map(([ma]) => ma);
+  kiem('phương án khai, soát tờ khai, thủ tục: cùng mức với /api/tax ở mọi mã đã hạ', lech.length === 0, lech);
+}
+
 // ── 4. Sàn: hai dòng cùng văn bản, tên hàng khớp dòng hẹp; dòng chặn sẵn có phải còn nguyên văn bên cạnh dòng vừa nâng ─────────────
 {
   const hep = hsListings('85365099').find((x) => x.soHieu === '33/2026/TT-BCT'); const hs = '85365099'; const hangText = 'thiết bị khởi động mềm phòng nổ';
@@ -128,10 +192,20 @@ const CAU_HET = 'văn bản ghi hết hiệu lực từ 01/01/2027, sổ chưa c
 const CAU_PL4 = 'Phụ lục IV đã bị 43/2023/TT-BCT bãi bỏ, sổ chưa có bảng mã của văn bản đó; phải kiểm lại trước khi nhập';
 const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'phụ kiện', 'đồ chơi trẻ em không phải vũ khí, không dùng trong quân sự', 'vật liệu nổ công nghiệp', 'hàng mới 100\u0025', 'hàng đã qua sử dụng', 'tạm nhập tái xuất', 'kẹo cao su nicotin', 'giấy in tiền'];
 {
-  const cu = ['36010000', '36020000', '36033000', '87100000', '88021100', '89061000', '93011000', '93059110', '93062100', '84224000', '84232010', '84781010', '84789000', '24011010', '24031911', '24039990', '48131000', '48139099'];
+  const cu173 = ['36010000', '36020000', '36033000', '87100000', '88021100', '89061000', '93011000', '93059110', '93062100'];
+  const cu08Pl5 = ['84224000', '84232010', '84781010', '84789000'];
+  const cu08Pl4 = ['24011010', '24031911', '24039990', '48131000', '48139099'];
+  const het08 = lookup('08/2023/TT-BCT')?.hetHieuLucTu === '2027-01-01';
+  const daCoBang43 = coBangMa('43/2023/TT-BCT');
+  const cu = (het08 && !daCoBang43) ? [...cu173, ...cu08Pl5, ...cu08Pl4] : cu173;
   const [t31, t01] = ['2026-12-31', '2027-01-01'].map((n) => oNgay(n, () => cu.map((ma) => chan(ma))));
   const giu = (ma) => (l) => (/173\/2018|08\/2023/.test(l.text) ? { ...l, text: `${l.text}${l.soHieu ? ',' : ' —'} ${/^(?:2403|2401|4813)/.test(ma) ? CAU_PL4 : CAU_HET}`, doiChieuTenHang: 'CHUA_KIEM' } : l);
-  kiem(`${cu.length} mã của 173/2018/TT-BQP, 08/2023/TT-BCT: sang 01/01/2027 còn đủ dòng chặn, thêm câu dặn kiểm lại, CHUA_KIEM`, t31.every((ds) => ds.length > 0) && isDeepStrictEqual(t01, t31.map((ds, i) => ds.map(giu(cu[i])))), JSON.stringify(t01.map((ds) => ds.map((l) => l.text))));
+  kiem(`${cu.length} mã của 173/2018/TT-BQP${het08 ? ', 08/2023/TT-BCT' : ''}: sang 01/01/2027 còn đủ dòng chặn, thêm câu dặn kiểm lại, CHUA_KIEM`, t31.every((ds) => ds.length > 0) && isDeepStrictEqual(t01, t31.map((ds, i) => ds.map(giu(cu[i])))), JSON.stringify(t01.map((ds) => ds.map((l) => l.text))));
+  if (!het08) {
+    const okPl5 = ['2026-12-31', '2027-01-01'].every((n) => oNgay(n, () => cu08Pl5.every((ma) => chan(ma).some((l) => l.soHieu === '08/2023/TT-BCT'))));
+    const ok43 = !daCoBang43 || ['2026-12-31', '2027-01-01'].every((n) => oNgay(n, () => ['24011010', '24031911', '24039990'].every((ma) => chan(ma).some((l) => l.soHieu === '43/2023/TT-BCT'))));
+    kiem('08/2023/TT-BCT (hetHieuLucTu=null, PL5) và 43/2023/TT-BCT (PL16 thay PL4) còn giữ dòng chặn ở 01/01/2027', okPl5 && ok43, { okPl5, ok43 });
+  }
   kiem('93062100: dòng bảng theo nhóm 4 số ("Có thể: cấm nhập khẩu") cũng còn, kèm câu dặn', oNgay('2027-01-01', () => dong('93062100', /^Có thể: cấm nhập khẩu — 173\/2018\/TT-BQP, văn bản ghi hết hiệu lực/).level) === 'NOTICE');
   const bo = oNgay('2027-01-01', () => [['84433119', /11\/2018/], ['39181011', /08\/2023/]].map(([ma, re]) => tra(ma).policyLines.filter((l) => re.test(l.text) && (l.soHieu || /phải kiểm lại trước khi nhập/.test(l.text)))));
   kiem('văn bản thay đã có bảng mã thì rơi như cũ: 11/2018 (63/2026 thay trọn), Phụ lục I 08/2023 (48/2026 bãi bỏ)', bo.every((ds) => ds.length === 0) && oNgay('2027-01-01', () => Boolean(dong('84433119', /63\/2026\/TT-BKHCN/).text && dong('39181011', /48\/2026\/TT-BCT/).text)), JSON.stringify(bo));
@@ -139,15 +213,25 @@ const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'ph�
   const camCu = (n) => oNgay(n, () => new Map(MOI_MA.map((ma) => [ma, listingLines(hsListings(ma)).filter((l) => CAM_CU.test(l.text))]).filter(([, ds]) => ds.length)));
   const [cu31, cu01] = ['2026-12-31', '2027-01-01'].map(camCu); const matCu = [...cu31.keys()].filter((ma) => !cu01.has(ma)); const thieuMa = [...cu01].filter(([, ds]) => ds.some((l) => THIEU_MA.test(l.text)));
   kiem(`${cu31.size} mã có dòng cấm hàng đã qua sử dụng: sang 01/01/2027 mã nào cũng còn`, cu31.size > 1000 && matCu.length === 0, JSON.stringify([matCu.length, matCu.slice(0, 8)]));
-  kiem(`bảng mới không ghi mã thì giữ dòng cũ, nói rõ, CHUA_KIEM (${thieuMa.length} mã, gồm thiết bị y tế 9018, 9021, 9022); mã đã có dòng cùng loại đang áp dụng thì không thêm`, ['90181100', '90211010', '90221400', '84219120'].every((ma) => thieuMa.some(([x]) => x === ma)) && !thieuMa.some(([ma]) => /^(?:3918|8471|8518)/.test(ma)) && thieuMa.every(([, ds]) => ds.length === 1 && ds[0].level === 'NOTICE' && ds[0].doiChieuTenHang === 'CHUA_KIEM'));
+  if (het08) {
+    kiem(`bảng mới không ghi mã thì giữ dòng cũ, nói rõ, CHUA_KIEM (${thieuMa.length} mã, gồm thiết bị y tế 9018, 9021, 9022); mã đã có dòng cùng loại đang áp dụng thì không thêm`, ['90181100', '90211010', '90221400', '84219120'].every((ma) => thieuMa.some(([x]) => x === ma)) && !thieuMa.some(([ma]) => /^(?:3918|8471|8518)/.test(ma)) && thieuMa.every(([, ds]) => ds.length === 1 && ds[0].level === 'NOTICE' && ds[0].doiChieuTenHang === 'CHUA_KIEM'));
+  } else {
+    const synThieu = classifyPolicy('TB y tế QSD cấp NK (08/2023/TT-BCT - PL1.III)', null, [{ soHieu: '08/2023/TT-BCT', active: false, hetHanChuaThay: { ngay: '2027-01-01', boi: '48/2026/TT-BCT', quanHe: 'bai_bo', phan: 'Phụ lục I', thieuMa: true }, match: { level: 'HS8', code: '90181100' }, loaiTacDong: 'CAM_NHAP_KHAU', phuLuc: 'Phụ lục I', dieuKien: 'Chỉ cấm hàng ĐÃ QUA SỬ DỤNG' }], [], { hs: '90181100' }).policyLines;
+    kiem('đơn vị thieuMa: bảng mới không ghi mã thì giữ dòng cũ, nói rõ, CHUA_KIEM', synThieu.length === 1 && synThieu[0].level === 'NOTICE' && synThieu[0].doiChieuTenHang === 'CHUA_KIEM' && THIEU_MA.test(synThieu[0].text), JSON.stringify(synThieu));
+  }
   const yTe = MOI_MA.filter((ma) => /TB y tế QSD cấp NK/.test(taxData[ma].cs || '')); const docNguoc = (n) => oNgay(n, () => yTe.filter((ma) => { const ds = tra(ma).policyLines; return ds.some((l) => /cấp NK/.test(l.text)) || !ds.some((l) => CAM_CU.test(l.text)); }));
   kiem(`${yTe.length} mã thiết bị y tế: không đưa ra dòng thô "QSD cấp NK", mã nào cũng còn dòng "cấm nhập khẩu hàng đã qua sử dụng"`, yTe.length === 48 && ['2026-12-31', '2027-01-01'].every((n) => docNguoc(n).length === 0), JSON.stringify(docNguoc('2027-01-01')));
   kiem('ca ngược: bảng không có dòng cấm hàng cũ thì dòng thô còn nguyên', classifyPolicy('TB y tế QSD cấp NK (08/2023/TT-BCT - PL1.III)', null, [], [], { hs: '90181100' }).policyLines.length === 1);
   const goCap = MOI_MA.filter((ma) => /QSD cấp NK/.test(taxData[ma].cs || '')); const inCap = goCap.filter((ma) => { const r = tra(ma); return /QSD cấp NK/.test(JSON.stringify([r.policyLines, r.policyByHs])); });
   kiem(`${goCap.length} mã Biểu gõ "QSD cấp NK" (đúng ra là cấm): phiếu thuế không mã nào còn in chữ "cấp"`, goCap.length > 1000 && inCap.length === 0, JSON.stringify(inCap.slice(0, 5)));
   const gao = MOI_MA.filter((ma) => ma.startsWith('1006')); const dongGao = (ma) => tra(ma).policyLines.filter((l) => l.soHieu === '08/2023/TT-BCT');
-  kiem(`${gao.length} mã gạo: cột chính sách ghi Phụ lục III 08/2023 là danh mục xuất khẩu, nên dòng "giấy phép nhập khẩu" của bảng không được giữ sau 01/01/2027`, gao.length === 13 && oNgay('2026-12-31', () => gao.every((ma) => dongGao(ma).length === 1)) && oNgay('2027-01-01', () => gao.every((ma) => dongGao(ma).length === 0)));
-  const khongXuat = oNgay('2027-01-01', () => classifyPolicy('Giấy phép XK, NK gạo (08/2023/TT-BCT)', null, hsListings('10061010'), [], { hs: '10061010' }).policyLines.filter((l) => l.soHieu === '08/2023/TT-BCT'));
+  if (het08) {
+    kiem(`${gao.length} mã gạo: cột chính sách ghi Phụ lục III 08/2023 là danh mục xuất khẩu, nên dòng "giấy phép nhập khẩu" của bảng không được giữ sau 01/01/2027`, gao.length === 13 && oNgay('2026-12-31', () => gao.every((ma) => dongGao(ma).length === 1)) && oNgay('2027-01-01', () => gao.every((ma) => dongGao(ma).length === 0)));
+  } else {
+    const gaoRoi = classifyPolicy('Mã HS thóc, gạo XK (08/2023/TT-BCT - PL3)', null, [{ soHieu: '08/2023/TT-BCT', active: false, hetHanChuaThay: { ngay: '2027-01-01' }, match: { level: 'HS8', code: '10061010' }, loaiTacDong: 'GIAY_PHEP', phuLuc: 'Phụ lục III', moTa: '' }], [], { hs: '10061010' }).policyLines.filter((l) => l.soHieu === '08/2023/TT-BCT');
+    kiem(`${gao.length} mã gạo: đơn vị export-only (PL3) làm dòng "giấy phép nhập khẩu" hết hạn phải rơi`, gao.length === 13 && gaoRoi.length === 0, JSON.stringify(gaoRoi));
+  }
+  const khongXuat = oNgay('2027-01-01', () => classifyPolicy('Giấy phép XK, NK gạo (08/2023/TT-BCT)', null, [{ soHieu: '08/2023/TT-BCT', active: false, hetHanChuaThay: { ngay: '2027-01-01' }, match: { level: 'HS8', code: '10061010' }, loaiTacDong: 'GIAY_PHEP', phuLuc: 'Phụ lục III', moTa: '' }], [], { hs: '10061010' }).policyLines.filter((l) => l.soHieu === '08/2023/TT-BCT'));
   kiem('ca ngược: cột chính sách nói cả nhập khẩu thì dòng bảng còn giữ', khongXuat.length === 1 && khongXuat[0].level === 'BLOCKING', JSON.stringify(khongXuat));
   const csBo = oNgay('2027-01-01', () => classifyPolicy('Giấy phép nhập khẩu (08/2023/TT-BCT)', null, [{ soHieu: '08/2023/TT-BCT', active: false, match: { level: 'HS8', code: '48131000' }, loaiTacDong: 'GIAY_PHEP', phuLuc: 'Phụ lục I' }], [], { hs: '48131000' }).policyLines);
   kiem('dòng cột chính sách theo dòng bảng của mã: bảng đã có văn bản thay thì không kèm câu "phải kiểm lại"', csBo.length === 1 && csBo[0].level !== 'BLOCKING' && !/phải kiểm lại/.test(csBo[0].text), JSON.stringify(csBo));
@@ -155,33 +239,47 @@ const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'ph�
   kiem(`${cu.length} mã x ${TEN_AC_Y.length} tên hàng ở 01/01/2027: không tên nào làm mất dòng chặn`, hong.length === 0, JSON.stringify(hong));
 }
 {
-  // 48/2026/TT-BCT có bảng mã trong sổ, 43/2023/TT-BCT thì chưa.
+  // 48/2026/TT-BCT có bảng mã trong sổ, 998/2020/TT-BCT chưa có bảng mã (không ghim 43/2023 vốn đã có bảng ở dist-2026-12-26.2+).
   const het = (qh, them = {}) => hetHanChuaThay({ soHieu: '999/2020/TT-BCT', hieuLucTu: '2020-01-01', hetHieuLucTu: '2026-06-30', tinhTrang: 'HET_HIEU_LUC_MOT_PHAN', quanHeNguoc: qh ? { bi_bai_bo_boi: [{ tu: '48/2026/TT-BCT', tu_ngay: '2026-09-05', ...qh }] } : {}, ...them }, { phuLuc: 'Phụ lục I', asOf: '2026-12-24' });
-  const KHONG = { tu: '43/2023/TT-BCT', tu_ngay: '2024-02-12' }; const trong = { ngay: '2026-06-30' };
+  const KHONG = { tu: '998/2020/TT-BCT', tu_ngay: '2024-02-12' }; const trong = { ngay: '2026-06-30' };
   const giu = [[null], [{ pham_vi: 'Phụ lục II' }], [{ pham_vi: 'Mục II Phụ lục I' }], [{ pham_vi: 'các phụ lục, trừ Phụ lục III, Phụ lục I' }], [{ pham_vi: 'Phụ lục I (STT 137, 198)' }], [{ pham_vi: 'Phụ lục I (danh mục hàng hóa, trừ nhóm 3)' }], [{ pham_vi: 'Phụ lục I (danh mục hàng hóa, STT 1-10)' }], [{ pham_vi: 'Điều 2 (Phụ lục I, Phụ lục V)' }], [{ pham_vi: 'toàn bộ Phụ lục II' }], [{ pham_vi: 'toàn bộ phần quy định về thuế' }]].map((x) => het(...x));
   const roi = [[{}], [{ pham_vi: 'toàn bộ' }], [{ pham_vi: 'toàn bộ Thông tư 999/2020/TT-BCT' }], [{ pham_vi: 'toàn bộ Phụ lục I' }], [{ pham_vi: 'Phụ lục I (Danh mục hàng hóa)' }], [{ pham_vi: 'khoản 1 Điều 1 và Phụ lục I (chuyển tiếp đến 30-6-2026)' }], [null, { hetHieuLucTu: '2027-06-30' }], [null, { hetHieuLucTu: null }], [null, { tinhTrang: 'TAM_NGUNG_HIEU_LUC' }], [null, { tinhTrang: 'CHUA_XAC_MINH' }]].map((x) => het(...x));
   kiem('hetHanChuaThay: chỉ quan hệ ghi trong sổ quyết định; phạm vi phải nêu trọn phụ lục và đã tới ngày', giu.every((x) => isDeepStrictEqual(x, trong)) && roi.every((x) => x === null), JSON.stringify([giu, roi]));
   const cho = [{ tu_ngay: '2027-05-01' }, { pham_vi: 'Phụ lục I', tu_ngay: '2027-05-01' }].map((x) => het(x));
   kiem('văn bản thay chưa tới ngày, hay văn bản hết hiệu lực mà sổ không ghi ngày: chưa bỏ dòng', isDeepStrictEqual(cho, [null, 'Phụ lục I'].map((phan) => ({ ...trong, boi: '48/2026/TT-BCT', quanHe: 'bai_bo', phan, cho: true }))) && isDeepStrictEqual(het(null, { hetHieuLucTu: null, tinhTrang: 'HET_HIEU_LUC' }), { ngay: null }), JSON.stringify(cho));
   const thieu = [{ ...KHONG }, { ...KHONG, pham_vi: 'Phụ lục I' }].map((x) => het(x));
-  kiem('hetHanChuaThay: văn bản bãi bỏ chưa có bảng mã thì chưa bỏ dòng, nêu tên văn bản đó', isDeepStrictEqual(thieu, [null, 'Phụ lục I'].map((phan) => ({ ...trong, boi: '43/2023/TT-BCT', quanHe: 'bai_bo', phan }))), JSON.stringify(thieu));
+  kiem('hetHanChuaThay: văn bản bãi bỏ chưa có bảng mã thì chưa bỏ dòng, nêu tên văn bản đó', isDeepStrictEqual(thieu, [null, 'Phụ lục I'].map((phan) => ({ ...trong, boi: '998/2020/TT-BCT', quanHe: 'bai_bo', phan }))), JSON.stringify(thieu));
   const cau = (hetHan) => listingLines([{ soHieu: '999/2020/TT-BCT', active: false, hetHanChuaThay: hetHan, match: { level: 'HS8', code: '85434000' }, loaiTacDong: 'GIAY_PHEP', moTa: '' }]).map((l) => [l.level, l.text]);
   kiem('câu dặn khi văn bản thay chưa có hiệu lực, khi sổ không ghi ngày hết', /, văn bản ghi hết hiệu lực từ 30\/06\/2026, văn bản thay 48\/2026\/TT-BCT hiện không có hiệu lực; phải kiểm lại trước khi nhập$/.test(cau(het({ tu_ngay: '2027-05-01' }))[0][1]) && /, văn bản ghi hết hiệu lực, sổ chưa có văn bản thay; phải kiểm lại trước khi nhập$/.test(cau({ ngay: null })[0][1]), JSON.stringify([cau(het({ tu_ngay: '2027-05-01' })), cau({ ngay: null })]));
-  kiem('văn bản được thay trọn bởi văn bản chưa có bảng mã: còn chặn, câu nói rõ', isDeepStrictEqual(cau({ ...trong, boi: '43/2023/TT-BCT', quanHe: 'thay_the', phan: null }), [['BLOCKING', 'Phải có giấy phép nhập khẩu — 999/2020/TT-BCT, văn bản đã được 43/2023/TT-BCT thay thế, sổ chưa có bảng mã của văn bản đó; phải kiểm lại trước khi nhập']]), JSON.stringify(cau({ ...trong, boi: '43/2023/TT-BCT', quanHe: 'thay_the', phan: null })));
+  kiem('văn bản được thay trọn bởi văn bản chưa có bảng mã: còn chặn, câu nói rõ', isDeepStrictEqual(cau({ ...trong, boi: '998/2020/TT-BCT', quanHe: 'thay_the', phan: null }), [['BLOCKING', 'Phải có giấy phép nhập khẩu — 999/2020/TT-BCT, văn bản đã được 998/2020/TT-BCT thay thế, sổ chưa có bảng mã của văn bản đó; phải kiểm lại trước khi nhập']]), JSON.stringify(cau({ ...trong, boi: '998/2020/TT-BCT', quanHe: 'thay_the', phan: null })));
 }
 {
   const CAM = 'Cấm nhập khẩu nếu hàng là thuốc lá điện tử, thuốc lá nung nóng — 292/2026/NĐ-CP, Phụ lục I, Mục II, số 5';
   const ma36 = MOI_MA.filter((ma) => /^(?:2404|854340)/.test(ma)); const cam = ma36.filter((ma) => !ma.startsWith('24049'));
   const co = (ma, ten) => chan(ma, ten).some((l) => l.text === CAM && l.doiChieuTenHang === 'CHUA_KIEM');
   kiem(`${cam.join()}: dòng cấm có điều kiện, có thủ tục cấm nhập; năm mã 2404.9x không có`, cam.length === 6 && ma36.length === 11 && ma36.every((ma) => co(ma) === cam.includes(ma)) && cam.every((ma) => tra(ma).policyProcedures.some((p) => p.code === 'cam-nhap-khau')) && ma36.filter((ma) => !cam.includes(ma)).every((ma) => chan(ma).length === 0));
+  // Thuốc lá điếu, xì gà: cột chính sách dẫn 37/2013/TT-BCT, sổ chưa có bảng mã nhưng bản gốc ghi đủ sáu mã của 24.02 và chỉ cho thương nhân được chỉ định nhập.
+  const dieu = MOI_MA.filter((ma) => ma.startsWith('2402')); const docDieu = dieu.map((ma) => traThueChoNguoiDoc(ma)); const CHI_DINH = /^Thuốc lá điếu, xì gà: chỉ doanh nghiệp sản xuất thuốc lá .*được Bộ Công Thương chỉ định.*không được uỷ thác.*Đơn đăng ký nhập khẩu tự động.*Phụ lục II số 7 292\/2026\/NĐ-CP.*37\/2013\/TT-BCT.*07\/2026\/TT-BCT.*hàng mẫu để nghiên cứu phải được Bộ Công Thương cho phép/;
+  kiem('cả 6 mã 24.02 ở cửa ra cho người đọc: chặn, có cờ giấy phép, dòng chính sách và câu tóm tắt nói ai được nhập, không uỷ thác, hàng mẫu cũng phải xin phép', dieu.length === 6 && docDieu.every((t) => t.policyLevel === 'BLOCKING' && t.warnings.requiresLicense && CHI_DINH.test(t.warnings.summary) && t.policyLines.filter((l) => l.level === 'BLOCKING' && CHI_DINH.test(l.text)).length === 1), JSON.stringify(docDieu.map((t) => [t.policyLevel, t.warnings, t.policyLines])));
+  kiem('ca ngược: chỉ 24.02 có dòng đó; các bước trong máy giữ như cũ', MOI_MA.every((ma) => ma.startsWith('2402') || !/37\/2013\/TT-BCT/.test(taxData[ma].cs || '')) && dieu.every((ma) => tra(ma).policyLevel === 'NOTICE' && !tra(ma).policyLines.some((l) => CHI_DINH.test(l.text))));
+  const csKhac = classifyPolicy('Hàng A phải có giấy phép nhập khẩu (999/2027/TT-BCT)', null, [], [], { hs: '24022090', choNguoiDoc: true }).policyLines;
+  kiem('ca ngược: văn bản khác chưa có bảng mã thì không mượn câu thuốc lá', csKhac.length > 0 && !csKhac.some((l) => CHI_DINH.test(l.text) || l.rule === 'NGHIA_VU_THEO_VAN_BAN'), JSON.stringify(csKhac));
+  // Sổ ghi 37/2013/TT-BCT đã bị thay: không khẳng định luật cũ nữa, nói phải đối chiếu văn bản thay. Chạy tiến trình riêng vì sổ nạp một lần.
+  const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'so-thay-')); const so = JSON.parse(fs.readFileSync(new URL('../data/plhq-registry.json', import.meta.url), 'utf8'));
+  Object.assign(so.documents.find((d) => d.soHieu === '37/2013/TT-BCT'), { tinhTrang: 'HET_HIEU_LUC', hetHieuLucTu: '2026-12-01', quanHeNguoc: { bi_thay_the_boi: [{ tu: '99/2026/TT-BCT', quan_he: 'thay_the', so_hieu: '37/2013/TT-BCT', tu_ngay: '2026-12-01' }] } });
+  fs.writeFileSync(path.join(thuMuc, 'plhq-registry.json'), JSON.stringify(so));
+  const thay = JSON.parse(spawnSync(process.execPath, ['-e', "const { traThueChoNguoiDoc } = require('./lib/tax-lookup'); const t = traThueChoNguoiDoc('24022090'); console.log(JSON.stringify([t.policyLevel, t.warnings?.summary, t.policyLines.map((l) => l.text)]))"], { cwd: new URL('..', import.meta.url), env: { ...process.env, HS_DATA_DIR: thuMuc }, encoding: 'utf8' }).stdout.trim().split('\n').at(-1));
+  fs.rmSync(thuMuc, { recursive: true });
+  kiem('sổ ghi 37/2013/TT-BCT đã bị thay thì thôi khẳng định luật cũ', !CHI_DINH.test(thay[1]) && !thay[2].some((x) => CHI_DINH.test(x)) && thay[2].some((x) => /37\/2013\/TT-BCT/.test(x) && /thay/.test(x)), JSON.stringify(thay));
   kiem('tên hàng không làm mất dòng cấm thuốc lá điện tử', cam.every((ma) => TEN_AC_Y.every((ten) => co(ma, ten))));
   const voiDong = (dieuKien) => classifyPolicy('', null, [{ soHieu: '999/2027/TT-BCT', active: true, match: { level: 'HS8', code: '85434000' }, loaiTacDong: 'CAM_NHAP_KHAU', phuLuc: 'Phụ lục', moTa: '', dieuKien }], [], { hs: '85434000' }).policyLines.filter((l) => l.level === 'BLOCKING').map((l) => l.text);
   kiem('sổ có dòng cấm nhập cho mã thì hằng nhường; dòng chỉ cấm hàng đã qua sử dụng thì không nhường', isDeepStrictEqual(voiDong('cấm nhập khẩu'), ['Cấm nhập khẩu — 999/2027/TT-BCT']) && isDeepStrictEqual(voiDong('Chỉ cấm hàng ĐÃ QUA SỬ DỤNG'), [CAM]), JSON.stringify([voiDong('cấm nhập khẩu'), voiDong('Chỉ cấm hàng ĐÃ QUA SỬ DỤNG')]));
   const r36 = tra('85434000');
   kiem('85434000: không nói dòng Biểu chỉ gồm hàng cấm, không bảo đi kiểm giấy phép', /có thể gồm cả hàng khác/.test(r36.policyLines[0].reasonVi) && /lệnh cấm nhập khẩu/.test(r36.policyNoteVi) && !/giấy phép/.test(r36.policyNoteVi), r36.policyNoteVi);
   const gon = (ma) => buildTaxLookup(ma, { origin: 'CN', gon: true });
+  const het08 = lookup('08/2023/TT-BCT')?.hetHieuLucTu === '2027-01-01';
   kiem('bản gọn: dưới 6.000 ký tự, còn dòng chặn kèm câu dặn', cam.every((ma) => JSON.stringify(gon(ma)).length < 6000 && gon(ma).policyLines.some((l) => l.level === 'BLOCKING' && l.text === CAM))
-    && oNgay('2027-01-01', () => ['36010000', '87100000', '93062100', '84781010'].every((ma) => JSON.stringify(gon(ma)).length < 6000 && gon(ma).policyLines.some((l) => l.level === 'BLOCKING' && l.text.includes(CAU_HET)))));
+    && oNgay('2027-01-01', () => ['36010000', '87100000', '93062100'].every((ma) => JSON.stringify(gon(ma)).length < 6000 && gon(ma).policyLines.some((l) => l.level === 'BLOCKING' && l.text.includes(CAU_HET))) && JSON.stringify(gon('84781010')).length < 6000 && gon('84781010').policyLines.some((l) => l.level === 'BLOCKING' && (het08 ? l.text.includes(CAU_HET) : l.text.includes('08/2023/TT-BCT')))));
 }
 
 {
@@ -205,7 +303,7 @@ for (const ma of ['17011200', '84713020']) { const n = JSON.stringify(buildTaxLo
   kiem('42022100: bảy dòng CITES cắt ra cùng một câu thì chỉ ghi một lần', da.match(/…/g).length === 1, da);
   const phamVi = (ma, vb) => buildTaxLookup(ma, { origin: 'CN', gon: true, now: '2026-12-24' }).legalDocs.find((d) => d.code === vb)?.partialRepeals?.map((p) => p.scopeVi);
   kiem('01061900 (trên 8 văn bản): câu bãi bỏ của 01/2024/TT-BNNPTNT còn trọn, không cắt giữa câu', /tại Phụ lục II và Phụ lục III$/.test(phamVi('01061900', '01/2024/TT-BNNPTNT')?.[0] || ''), JSON.stringify(phamVi('01061900', '01/2024/TT-BNNPTNT')));
-  kiem('84713020, 10061010: phạm vi dài chỉ bỏ phần trong ngoặc, còn vế chuyển tiếp thì giữ cả ngày', ['84713020', '10061010'].every((ma) => isDeepStrictEqual(phamVi(ma, '08/2023/TT-BCT'), ['Phụ lục IV…', 'khoản 1 Điều 1 và Phụ lục I (Phụ lục I còn thực hiện chuyển tiếp đến 31-12-2026)'])) && phamVi('04011010', '1182/QĐ-BCT').includes('Khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP)') && phamVi('84433111', '22/2018/TT-BTTTT').includes('Sửa đổi tên và đoạn đầu Điều 1…'), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
+  kiem('84713020, 10061010: phạm vi dài chỉ bỏ phần trong ngoặc, còn vế chuyển tiếp thì giữ cả ngày', ['84713020', '10061010'].every((ma) => { const ds = phamVi(ma, '08/2023/TT-BCT') || []; return ds.includes('Phụ lục IV…') && ds.includes('khoản 1 Điều 1 và Phụ lục I (Phụ lục I còn thực hiện chuyển tiếp đến 31-12-2026)'); }) && phamVi('04011010', '1182/QĐ-BCT').includes('Khoản 1 Điều 2 và Phụ lục 2 (danh mục ATTP)') && phamVi('84433111', '22/2018/TT-BTTTT').includes('Sửa đổi tên và đoạn đầu Điều 1…'), JSON.stringify(phamVi('84713020', '08/2023/TT-BCT')));
 }
 
 // ── 7. Tên hàng dài: dưới 2 giây ─────────────────────────────────────────────────────────────────────────────────────────────────
