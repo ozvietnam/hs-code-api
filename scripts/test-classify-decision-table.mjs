@@ -41,7 +41,7 @@ check('mã AI cũ giữ làm gợi ý phụ', r1.results.some((r, i) => i > 0 &&
 for (const wrong of ['85365059', '85366111', '853669']) {
   girReply = { results: [{ hs: wrong, confidence: 85, reason: 'x' }], missing: [] };
   const r = await classify({ ...SOCKET }, {});
-  check(`AI ra ${wrong} (cùng nhóm 8536) → 85366992`, r.results?.[0]?.hs === '85366992', JSON.stringify(r.results?.map((x) => x.hs)));
+  check(`AI ra ${wrong} (cùng nhóm 8536) → 85366992, ${wrong.length === 6 ? 'bảng điền tiếp nên đã chốt' : 'hai mã khác nhau nên chờ xác nhận'}`, r.results?.[0]?.hs === '85366992' && r.status === (wrong.length === 6 ? 'RESOLVED_BY_TABLE' : 'REVIEW'), JSON.stringify([r.status, r.results?.map((x) => x.hs)]));
 }
 // KHÔNG đổi nhóm: dây nguồn có phích (8544) — bảng 8536 không được kéo sang 8536
 girReply = { results: [{ hs: '85444299', confidence: 80, reason: 'dây điện có đầu nối' }], missing: [] };
@@ -62,7 +62,7 @@ headingsReply = ['8708'];
 girReply = { results: [{ hs: '87082995', confidence: 80, reason: 'bộ phận thân xe loại khác' }], missing: [] };
 const g1 = await classify(GUARD, {});
 check('底盘护板 87.03: AI ra 8708.29.95 → bảng 8708 ĐÃ duyệt ghi đè về 8708.99.62', g1.results?.[0]?.hs === '87089962' && g1.results[0].resolverOverride?.from === '87082995', JSON.stringify(g1.results?.map((r) => r.hs)));
-check('… trạng thái RESOLVED_BY_TABLE, không có decisionAdvisory', g1.status === 'RESOLVED_BY_TABLE' && g1.decisionAdvisory == null, g1.status);
+check('… bảng và AI ra hai mã khác nhau → REVIEW (chờ người xác nhận), không có decisionAdvisory', g1.status === 'REVIEW' && g1.decisionAdvisory == null, g1.status);
 check('… không cảnh báo decision-table-advisory', !(g1.antiPatternWarnings || []).some((w) => w.id === 'decision-table-advisory'));
 check('… mã AI cũ 87082995 giữ làm gợi ý phụ', g1.results.some((r, i) => i > 0 && r.hs === '87082995'));
 
