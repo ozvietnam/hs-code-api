@@ -63,6 +63,10 @@ for (const [hs, dieuKien] of [['85371099', /chỉ khi hàng là: Tủ trung tâm
     check(`${hs}${name ? ' có tên hàng' : ''}: NOTICE, chuyên viên phải xem, dòng nêu thẳng điều kiện`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && dieuKien.test(l.text)), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
   }
 }
+for (const [hs, ten] of [['24022090', 'thuốc lá điếu, 37/2013/TT-BCT'], ['29349200', 'fentanyl, 09/2024/TT-BYT'], ['84231010', 'cân, 2284/QĐ-BKHCN']]) {
+  const r = buildTaxLookup(hs, {});
+  check(`${hs} (${ten}): dòng ghi "chưa đối chiếu điều kiện áp dụng" thì chuyên viên phải xem, không hiện như không có chính sách`, r.policyLevel === 'NOTICE' && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && /chưa đối chiếu điều kiện áp dụng/.test(l.text)), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
+}
 check('CA NGƯỢC dòng căn cứ cũ, dòng ghi theo nhóm 8501 của 85014019: không bật ở dòng', mapTaxLookup('85014019').policyLines.filter((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.soHieu === '49/2026/TT-BXD').every((l) => !l.reviewByName));
 for (const [hs, vi] of [['84159019', 'cấm hàng đã qua sử dụng, kể cả khi bảng mô tả hẹp hơn dòng biểu'], ['96170010', 'cấm hàng đã qua sử dụng, tạm nhập tái xuất']]) {
   const r = mapTaxLookup(hs);
