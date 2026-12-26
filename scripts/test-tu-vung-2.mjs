@@ -2091,5 +2091,37 @@ check('vietCum đơn vị @1 KHÔNG đổi ("CS: 75000W" — không cách)', T.v
     kPoly.moTaGiaTri?.POLYESTE?.nhanVi);
 }
 
+// ── #3420: docCoKhong & docLietKe giữ lọc chồng lấn O(M) trên >16 đoạn khớp qua ranh giỏ 64 & ReDoS laBoPhan < 500 ms ──
+{
+  // Đặt "máy parts rời của" [60..77) (giỏ 0..1) chồng lên "parts" [64..69) (giỏ 1) trong chuỗi >16 đoạn khớp:
+  // tắt lọc chồng lấn hoặc rớt biên giỏ b1 sẽ làm lọt "parts" (+1 phần tử trong mauThuan).
+  const chuoiQua64 = `${'bộ phận, '.repeat(5)}xxxxxxxx không máy parts rời của máy, ${'bộ phận hoàn chỉnh, '.repeat(12)}`;
+  const rMauThuan = T.docGiaTri('laBoPhan', chuoiQua64);
+  check('#3420 docCoKhong >16 khớp qua ranh giỏ 64 loại được cụm ngắn "parts" bị "máy parts rời của" phủ lên',
+    rMauThuan.trangThai === 'CHUA_BIET'
+    && Array.isArray(rMauThuan.mauThuan)
+    && rMauThuan.mauThuan.length === 30
+    && !rMauThuan.mauThuan.some((x) => x.bangChung === 'parts'),
+    rMauThuan);
+
+  // docLietKe (cumDaiThang=true): "hoop and strip; universal plates" [48..80) (giỏ 0..1) phủ lên "universal plates" [64..80) (giỏ 1)
+  const chuoiDaiThang64 = `hoop and strip; universal plates, ${'x'.repeat(13)} ${'hoop and strip; universal plates, '.repeat(16)}`;
+  const rDaiThang = T.docGiaTri('dangDaiDaiTamPhoDung', chuoiDaiThang64);
+  check('#3420 docLietKe cumDaiThang >16 khớp qua ranh giỏ 64 giữ trọn cụm dài DAI_DAI_HOAC_PHO_DUNG',
+    rDaiThang.trangThai === 'DA_CO' && rDaiThang.giaTri === 'DAI_DAI_HOAC_PHO_DUNG',
+    rDaiThang);
+
+  const chuoiDai = 'là bộ phận, linh kiện '.repeat(8000);
+  const t0 = process.hrtime.bigint();
+  const r1 = T.docGiaTri('laBoPhan', chuoiDai);
+  const msDoc = Number(process.hrtime.bigint() - t0) / 1e6;
+  const t1 = process.hrtime.bigint();
+  const r2 = T.docLaBoPhan(chuoiDai);
+  const msBp = Number(process.hrtime.bigint() - t1) / 1e6;
+  check(`#3420 ReDoS laBoPhan 16.000 khớp (docGiaTri ${msDoc.toFixed(1)} ms, docLaBoPhan ${msBp.toFixed(1)} ms) < 500 ms`,
+    r1.trangThai === 'DA_CO' && r1.giaTri === true && r2.trangThai === 'DA_CO' && r2.giaTri === true && msDoc < 500 && msBp < 500,
+    { msDoc, msBp });
+}
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
