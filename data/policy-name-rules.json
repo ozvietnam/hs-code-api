@@ -1,5 +1,5 @@
 {
-  "_comment": "Mô tả hàng chịu quản lý trích từ văn bản KHÔNG có bảng mã HS (hoặc bảng mã chưa được trích) — lib/policy-name-match.js khớp theo cụm từ vào tên dòng biểu thuế / tên hàng / công dụng, lọc theo chương, trả cờ mức 'NV kiểm' (không chặn cứng, luôn kèm căn cứ). Mỗi mục: nguon = số hiệu + điều/mục hoặc nơi trích (không bịa), cumTu = cụm tiếng Việt có dấu (khớp nguyên cụm, theo âm tiết), chapters = chương 2 số được phép khớp (tránh 'kính' khớp kính xây dựng chương 70), loaiTacDong = cùng bộ mã với plhq-hs-index (KIEM_TRA_CHAT_LUONG, CONG_BO_HOP_QUY, DANG_KY_LUU_HANH, GIAY_PHEP, KIEM_TRA_ATTP, KHAC…). Không bắt buộc: maHs = phân nhóm mà cả nhóm là hàng của luật nhưng tên dòng chỉ ghi 'Loại khác'; cauVi = câu in ra thay câu chung, chỉ dùng khi chính tên dòng biểu là hàng trong danh mục của văn bản. Thêm mục mới: xem docs/backlog/07-mot-engine.md mục 'Cờ theo tên'.",
+  "_comment": "Mô tả hàng chịu quản lý trích từ văn bản KHÔNG có bảng mã HS (hoặc bảng mã chưa được trích) — lib/policy-name-match.js khớp theo cụm từ vào tên dòng biểu thuế / tên hàng / công dụng, lọc theo chương, trả cờ mức 'NV kiểm' (không chặn cứng, luôn kèm căn cứ). Mỗi mục: nguon = số hiệu + điều/mục hoặc nơi trích (không bịa), cumTu = cụm tiếng Việt có dấu (khớp nguyên cụm, theo âm tiết), chapters = chương 2 số được phép khớp (tránh 'kính' khớp kính xây dựng chương 70), loaiTacDong = cùng bộ mã với plhq-hs-index (KIEM_TRA_CHAT_LUONG, CONG_BO_HOP_QUY, DANG_KY_LUU_HANH, GIAY_PHEP, KIEM_TRA_ATTP, KHAC…). Không bắt buộc: maHs = phân nhóm mà cả nhóm là hàng của luật nhưng tên dòng chỉ ghi 'Loại khác'; cauVi = câu in ra thay câu chung, chỉ in khi chính dòng biểu (tên dòng hay maHs) là hàng trong danh mục của văn bản; khớp ở tên hàng khách gõ thì vẫn in câu chung. Thêm mục mới: xem docs/backlog/07-mot-engine.md mục 'Cờ theo tên'.",
   "version": "2026-12-26",
   "rules": [
     {
@@ -319,8 +319,8 @@
       "chapters": ["13", "29"],
       "coQuan": "BCA",
       "loaiTacDong": "GIAY_PHEP",
-      "cauVi": "Chế phẩm từ thuốc phiện là chất ma túy cấm dùng trong y học và đời sống (28/2026/NĐ-CP, Danh mục IA số 24): chỉ được nhập khi Bộ Công an cho phép (163/2026/NĐ-CP, Điều 27 khoản 1 điểm b)",
-      "ghiChu": "Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
+      "cauVi": "Chế phẩm từ thuốc phiện là chất ma túy tuyệt đối cấm dùng trong y học và đời sống (28/2026/NĐ-CP, Danh mục IA số 24): chỉ được nhập khi Bộ Công an cho phép (163/2026/NĐ-CP, Điều 27 khoản 1 điểm b)",
+      "ghiChu": "Danh mục I chỉ được dùng trong nghiên cứu, kiểm nghiệm, giám định, quốc phòng, an ninh theo quy định đặc biệt. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
     },
     {
       "id": "nd28-2026-tetrahydrocannabinol",
@@ -331,15 +331,15 @@
       "chapters": ["29"],
       "coQuan": "BCA",
       "loaiTacDong": "GIAY_PHEP",
-      "cauVi": "Tetrahydrocannabinol (THC) là chất ma túy cấm dùng trong y học và đời sống (28/2026/NĐ-CP, Danh mục IB số 4 đến 10): chỉ được nhập khi Bộ Công an cho phép (163/2026/NĐ-CP, Điều 27 khoản 1 điểm b)",
-      "ghiChu": "Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
+      "cauVi": "Tetrahydrocannabinol (THC) là chất ma túy tuyệt đối cấm dùng trong y học và đời sống (28/2026/NĐ-CP, Danh mục IB số 4 đến 10): chỉ được nhập khi Bộ Công an cho phép (163/2026/NĐ-CP, Điều 27 khoản 1 điểm b)",
+      "ghiChu": "Danh mục I chỉ được dùng trong nghiên cứu, kiểm nghiệm, giám định, quốc phòng, an ninh theo quy định đặc biệt. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
     },
     {
       "id": "nd28-2026-metamfetamine",
       "nguon": "28/2026/NĐ-CP, Phụ lục, Danh mục IIB số 237 (Công báo số 82 ngày 04-02-2026, trang 26), 267 (trang 27), 268 (trang 28)",
       "soHieu": "28/2026/NĐ-CP",
       "trichDan": "Levomethamphetamine; Levmetamfetamine. Methamphetamine; Metamfetamine. Methamphetamine racemate",
-      "cumTu": ["metamfetamine", "levometamfetamine"],
+      "cumTu": ["metamfetamine", "levometamfetamine", "methamphetamine", "levomethamphetamine"],
       "chapters": ["29"],
       "coQuan": "BCA",
       "loaiTacDong": "GIAY_PHEP",
@@ -398,12 +398,12 @@
       "id": "nd28-2026-fentanyl-khac",
       "nguon": "28/2026/NĐ-CP, Phụ lục, Danh mục IA số 2, 3, 5, 6, 7, 8, 16, 17, 20, 22 (Công báo số 82 ngày 04-02-2026, trang 7 và 8); Danh mục IIA số 2, 5, 23, 25, 29, 56, 77, 102, 105, 127, 135 (trang 10 đến 15)",
       "soHieu": "28/2026/NĐ-CP",
-      "trichDan": "Trích các tên có chữ fentanyl: Acetyl fentanyl; Alpha-methylfentanyl; Alphamethylthiofentanyl; Beta-hydroxyfentanyl; 3-methylfentanyl; 3-methylthiofentanyl; Para-fluorofentanyl; Thiofentanyl; Acryloylfentanyl; Butyrfentanyl; Furanylfentanyl; Tetrahydrofuranylfentanyl",
+      "trichDan": "Trích 12 trên 21 tên có chữ fentanyl, đủ tên xem danh mục: Acetyl fentanyl; Alpha-methylfentanyl; Alphamethylthiofentanyl; Beta-hydroxyfentanyl; 3-methylfentanyl; 3-methylthiofentanyl; Para-fluorofentanyl; Thiofentanyl; Acryloylfentanyl; Butyrfentanyl; Furanylfentanyl; Tetrahydrofuranylfentanyl",
       "cumTu": ["các fentanyl khác"],
       "chapters": ["29"],
       "coQuan": "BCA",
       "loaiTacDong": "GIAY_PHEP",
-      "cauVi": "Nhiều fentanyl ở dòng này là chất ma túy (28/2026/NĐ-CP, Danh mục IA, IIA): đúng chất có tên trong danh mục thì chỉ được nhập khi Bộ Công an cho phép, làm thuốc thì Bộ Y tế hoặc UBND cấp tỉnh (163/2026/NĐ-CP, Điều 27 khoản 1 và khoản 4)",
+      "cauVi": "Nhiều fentanyl ở dòng này là chất ma túy (28/2026/NĐ-CP, Danh mục IA, IIA): có tên trong danh mục thì chỉ được nhập khi Bộ Công an cho phép; riêng Danh mục IIA, làm thuốc thì Bộ Y tế hoặc UBND cấp tỉnh (163/2026/NĐ-CP, Điều 27 khoản 1 và khoản 4)",
       "ghiChu": "Dòng biểu gồm cả dẫn xuất không có tên trong danh mục: đối chiếu tên chất, số CAS. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
     }
   ]
