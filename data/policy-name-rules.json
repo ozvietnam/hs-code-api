@@ -1,5 +1,5 @@
 {
-  "_comment": "Mô tả hàng chịu quản lý trích từ văn bản KHÔNG có bảng mã HS (hoặc bảng mã chưa được trích) — lib/policy-name-match.js khớp theo cụm từ vào tên dòng biểu thuế / tên hàng / công dụng, lọc theo chương, trả cờ mức 'NV kiểm' (không chặn cứng, luôn kèm căn cứ). Mỗi mục: nguon = số hiệu + điều/mục hoặc nơi trích (không bịa), cumTu = cụm tiếng Việt có dấu (khớp nguyên cụm, theo âm tiết), chapters = chương 2 số được phép khớp (tránh 'kính' khớp kính xây dựng chương 70), loaiTacDong = cùng bộ mã với plhq-hs-index (KIEM_TRA_CHAT_LUONG, CONG_BO_HOP_QUY, DANG_KY_LUU_HANH, GIAY_PHEP, KIEM_TRA_ATTP, KHAC…). Không bắt buộc: maHs = phân nhóm mà cả nhóm là hàng của luật nhưng tên dòng chỉ ghi 'Loại khác'; cauVi = câu in ra thay câu chung, chỉ in khi chính dòng biểu (tên dòng hay maHs) là hàng trong danh mục của văn bản; khớp ở tên hàng khách gõ thì vẫn in câu chung. Thêm mục mới: xem docs/backlog/07-mot-engine.md mục 'Cờ theo tên'.",
+  "_comment": "Mô tả hàng chịu quản lý trích từ văn bản KHÔNG có bảng mã HS (hoặc bảng mã chưa được trích) — lib/policy-name-match.js khớp theo cụm từ vào tên dòng biểu thuế / tên hàng / công dụng, lọc theo chương, trả cờ mức 'NV kiểm' (không chặn cứng, luôn kèm căn cứ). Mỗi mục: nguon = số hiệu + điều/mục hoặc nơi trích (không bịa), cumTu = cụm tiếng Việt có dấu (khớp nguyên cụm, theo âm tiết), chapters = chương 2 số được phép khớp (tránh 'kính' khớp kính xây dựng chương 70), loaiTacDong = cùng bộ mã với plhq-hs-index (KIEM_TRA_CHAT_LUONG, CONG_BO_HOP_QUY, DANG_KY_LUU_HANH, GIAY_PHEP, KIEM_TRA_ATTP, KHAC…). Không bắt buộc: maHs = phân nhóm mà cả nhóm là hàng của luật nhưng tên dòng chỉ ghi 'Loại khác'; cauVi = câu in ra thay câu chung khi chính dòng biểu là hàng trong danh mục của văn bản: khớp ở TÊN DÒNG thì CHẶN (bật cờ của loaiTacDong), khớp ở maHs thì vẫn 'NV kiểm'; khớp ở tên hàng khách gõ thì in câu chung. Luật có cauVi là tạm: sổ đăng ký có bảng mã của văn bản ấy thì luật tự nhường và test-policy-name-match báo đỏ để xoá. Thêm mục mới: xem docs/backlog/07-mot-engine.md mục 'Cờ theo tên'.",
   "version": "2026-12-26",
   "rules": [
     {
@@ -405,6 +405,52 @@
       "loaiTacDong": "GIAY_PHEP",
       "cauVi": "Nhiều fentanyl ở dòng này là chất ma túy (28/2026/NĐ-CP, Danh mục IA, IIA): có tên trong danh mục thì chỉ được nhập khi Bộ Công an cho phép; riêng Danh mục IIA, làm thuốc thì Bộ Y tế hoặc UBND cấp tỉnh (163/2026/NĐ-CP, Điều 27 khoản 1 và khoản 4)",
       "ghiChu": "Dòng biểu gồm cả dẫn xuất không có tên trong danh mục: đối chiếu tên chất, số CAS. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
+    },
+    {
+      "id": "nd28-2026-cay-thuoc-phien",
+      "nguon": "28/2026/NĐ-CP, Phụ lục, Danh mục IA số 23 (Công báo số 82 ngày 04-02-2026, trang 8)",
+      "soHieu": "28/2026/NĐ-CP",
+      "trichDan": "Cây thuốc phiện/cây anh túc: Lá, rễ, thân, cành, nụ, hoa, quả của cây thuốc phiện/cây anh túc",
+      "cumTu": ["thân cây anh túc"],
+      "chapters": ["12"],
+      "coQuan": "BCA",
+      "loaiTacDong": "GIAY_PHEP",
+      "cauVi": "Thân cây anh túc là chất ma túy tuyệt đối cấm dùng trong y học và đời sống (28/2026/NĐ-CP, Danh mục IA số 23): chỉ được nhập khi Bộ Công an cho phép (163/2026/NĐ-CP, Điều 27 khoản 1 điểm b)",
+      "ghiChu": "Danh mục I chỉ được dùng trong nghiên cứu, kiểm nghiệm, giám định, quốc phòng, an ninh theo quy định đặc biệt. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a. Hồ sơ xin phép Bộ Công an: 163/2026/NĐ-CP, Điều 32."
+    },
+    {
+      "id": "nd28-2026-este-phenylaxetic",
+      "nguon": "28/2026/NĐ-CP, Phụ lục, Danh mục IVB số 24 (Công báo số 82 ngày 04-02-2026, trang 40)",
+      "soHieu": "28/2026/NĐ-CP",
+      "trichDan": "Các chất và muối, ester, đồng phân… của các chất sau: Phenylacetic acid",
+      "cumTu": ["este của axit phenylaxetic"],
+      "chapters": ["29"],
+      "coQuan": "BCT",
+      "loaiTacDong": "GIAY_PHEP",
+      "ghiChu": "Đầu mục Danh mục IVB tính cả ester, nhưng nghị định chỉ in mã 2916.34.00 của axit: cần người có thẩm quyền xác nhận este có thuộc diện không. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a."
+    },
+    {
+      "id": "nd28-2026-thuoc-co-tien-chat",
+      "nguon": "28/2026/NĐ-CP, Phụ lục, Danh mục IVB số 11 và số 29 (Công báo số 82 ngày 04-02-2026, trang 39 và 40)",
+      "soHieu": "28/2026/NĐ-CP",
+      "trichDan": "Ephedrine; Pseudoephedrine",
+      "cumTu": ["chứa ephedrine", "chứa pseudoephedrine"],
+      "loaiTruMaHs": ["300441", "300442"],
+      "chapters": ["30"],
+      "coQuan": "BYT",
+      "loaiTacDong": "GIAY_PHEP",
+      "ghiChu": "Thuốc tiền chất chỉ được nhập khi Bộ Y tế hoặc UBND cấp tỉnh cho phép (163/2026/NĐ-CP, Điều 27 khoản 4 điểm b). Thuốc dạng phối hợp có hàm lượng dưới mức ở Phụ lục VI Thông tư 18/2026/TT-BYT không phải là thuốc tiền chất: đối chiếu hàm lượng."
+    },
+    {
+      "id": "nd28-2026-thuoc-norephedrine",
+      "nguon": "28/2026/NĐ-CP, Phụ lục, Danh mục IVA số 28 (Công báo số 82 ngày 04-02-2026, trang 38)",
+      "soHieu": "28/2026/NĐ-CP",
+      "trichDan": "Norephedrine",
+      "cumTu": ["chứa norephedrine"],
+      "chapters": ["30"],
+      "coQuan": "BCA",
+      "loaiTacDong": "GIAY_PHEP",
+      "ghiChu": "Norephedrine thuộc Danh mục IVA, không có trong danh mục tiền chất dùng làm thuốc của Thông tư 18/2026/TT-BYT: cần người có chuyên môn dược xác nhận. Nhập khẩu chất ma túy, tiền chất phải được cơ quan có thẩm quyền cho phép: Luật Phòng, chống ma túy 120/2025/QH15, Điều 18 khoản 1 điểm a."
     }
   ]
 }

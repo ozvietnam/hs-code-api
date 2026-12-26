@@ -1030,8 +1030,10 @@
                           "level": {
                             "type": "string",
                             "enum": [
-                              "REVIEW"
-                            ]
+                              "REVIEW",
+                              "BLOCKING"
+                            ],
+                            "description": "REVIEW = chuyên viên kiểm. BLOCKING = chính tên dòng biểu là hàng trong danh mục của văn bản (metamfetamine): policyLevel BLOCKING, bật cờ thủ tục, reviewByName=false"
                           },
                           "source": {
                             "type": "string",

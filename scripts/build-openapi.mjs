@@ -344,7 +344,7 @@ const TAX_RESPONSE = {
       type: 'array',
       description: 'Cờ theo tên gọi (CEO 08/10/2026): văn bản không có bảng mã HS (data/policy-name-rules.json) hoặc dòng không mã trong sổ cộng đồng khớp cụm từ vào tên dòng biểu thuế / `name` / `purpose`, lọc theo chương. Không khẳng định mã thuộc diện — luôn kèm canCu để NV kiểm.',
       items: { type: 'object', properties: {
-        level: { type: 'string', enum: ['REVIEW'] }, source: { type: 'string', enum: ['name'] }, ruleId: str('Mã luật trong policy-name-rules.json (null nếu từ sổ cộng đồng)'),
+        level: { type: 'string', enum: ['REVIEW', 'BLOCKING'], description: 'REVIEW = chuyên viên kiểm. BLOCKING = chính tên dòng biểu là hàng trong danh mục của văn bản (metamfetamine): policyLevel BLOCKING, bật cờ thủ tục, reviewByName=false' }, source: { type: 'string', enum: ['name'] }, ruleId: str('Mã luật trong policy-name-rules.json (null nếu từ sổ cộng đồng)'),
         soHieu: str('Số hiệu văn bản'), ten: str('Trích dẫn / tên văn bản'), nguon: str('Số hiệu + điều/mục hoặc nơi trích'),
         cumTu: str('Cụm từ đã khớp'), matchedIn: { type: 'string', enum: ['tariffNameVi', 'productNameVi', 'purposeVi', 'hs'] },
         canCu: str('"<cụm từ>" khớp <tên dòng biểu thuế|tên hàng|công dụng>, hoặc "mã thuộc phân nhóm <mã>"'), cauVi: str('Câu luật tự ghi cho dòng chính sách, chỉ có khi chính tên dòng biểu là hàng trong danh mục của văn bản'), coQuan: str('Mã bộ quản lý'),
