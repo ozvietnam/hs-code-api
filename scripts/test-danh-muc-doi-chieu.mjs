@@ -118,7 +118,7 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   for (const [ma, ten, muc] of [
     ['28012000', '', 'NOTICE'], ['28012000', 'Iot công nghiệp dùng khử trùng chuồng trại', 'NOTICE'], ['28020000', 'Lưu huỳnh sản xuất thuốc trừ sâu, thuốc nổ', 'NOTICE'], ['28020000', 'Lưu huỳnh được dùng trong cao su', 'NOTICE'],
     ['28332500', 'Đồng sulfat', 'NOTICE'], ['28230000', 'Titan dioxit E171', 'BLOCKING'], ['32041300', 'Thuốc nhuộm bazơ đỏ cho len', 'NOTICE'], ['32041300', 'Methylene blue', 'BLOCKING'], ['39100020', 'Nhũ tương silicone chống bọt cho ngành giấy', 'NOTICE'],
-    ['39100020', 'Simethicone 30', 'BLOCKING'], ['25262010', 'Bột talc sản xuất giấy', 'NOTICE'], ['25262010', 'Hoạt thạch', 'BLOCKING'], ['28365010', 'Canxi cacbonat sản xuất nhựa', 'BLOCKING'], ['28092039', 'Axit polyphosphoric công nghiệp', 'BLOCKING']]) {
+    ['39100020', 'Simethicone 30', 'BLOCKING'], ['25262010', 'Bột talc sản xuất giấy', 'NOTICE'], ['25262010', 'Hoạt thạch', 'BLOCKING'], ['28365010', 'Canxi cacbonat sản xuất nhựa', 'BLOCKING'], ['28469000', 'Hợp chất đất hiếm công nghiệp', 'BLOCKING']]) {
     const t = doc(ma, ten); const hoi = t.policyLines.filter((l) => HOI.test(l.text));
     kiem(`${ma} "${ten}": ${muc}`, t.policyLevel === muc && (muc === 'BLOCKING' || (t.reviewByName && hoi.length > 0 && hoi.every((l) => l.level === 'NOTICE' && l.reviewByName) && !t.warnings.requiresLicense)), JSON.stringify([t.policyLevel, t.warnings, hoi]));
   }
@@ -128,7 +128,9 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
     const lot = cach.filter((c) => doc(ma, 'Hàng rời', { purpose: c }).policyLevel !== 'BLOCKING');
     kiem(`${ma}: ${cach.length} cách khách nói công dụng, có dấu, không dấu, tiếng Anh, chữ Hán: đều chặn`, lot.length === 0, lot);
   }
-  kiem('39241010: dòng của bảng dụng cụ đựng thực phẩm vẫn chặn, không hỏi công dụng', doc('39241010').policyLines.some((l) => l.level === 'BLOCKING' && /15\/2024\/TT-BYT/.test(l.text)) && !doc('39241010').policyLines.some((l) => HOI.test(l.text)), JSON.stringify(doc('39241010').policyLines));
+  for (const [ma, vb] of [['40149010', '15/2024/TT-BYT'], ['85176243', '10/2022/TT-BTTTT']]) { // điều kiện của bảng là dụng cụ đựng thực phẩm, an toàn thông tin: không phải công dụng của hoá chất
+    const ds = doc(ma).policyLines; kiem(`${ma}: dòng ${vb} vẫn chặn, không hỏi công dụng`, ds.some((l) => l.level === 'BLOCKING' && l.text.includes(vb)) && !ds.some((l) => HOI.test(l.text)), JSON.stringify(ds));
+  }
   const ds = MOI_MA.map((ma) => [ma, doc(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text))); const daHa = coHoi.filter(([, t]) => t.policyLevel !== 'BLOCKING');
   const sai = coHoi.filter(([ma, t]) => /^(?:0|1|2[0-49]|30)/.test(ma) || (t.policyLevel !== 'BLOCKING' && !t.reviewByName)).map(([ma]) => ma);
   kiem(`toàn biểu: ${coHoi.length} mã có dòng phải hỏi công dụng, không mã nào chương 1–24, 29, 30, mã nào chưa chặn thì chuyên viên phải xem`, coHoi.length > 50 && sai.length === 0, sai);
