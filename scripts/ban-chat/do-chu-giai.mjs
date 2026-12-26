@@ -13,7 +13,7 @@ import { GOC } from "../lib-luat.mjs";
 import { cacNhom, dungTheChoNhom } from "./kho-the.mjs";
 
 const require = createRequire(import.meta.url);
-const { goiTenNhom, phanCuaNhom } = require("../../lib/ban-chat/chu-giai-goi-nhom.js");
+const { doanNhomDuocGoi, phanCuaNhom } = require("../../lib/ban-chat/chu-giai-goi-nhom.js");
 const docJsonl = (tep) => fs.readFileSync(path.join(GOC, tep), "utf8").split("\n").filter((x) => x.trim()).map((l) => JSON.parse(l));
 const gon = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -59,10 +59,11 @@ export function oChuaCo() {
 /** @returns {Array<{kieu:string, id:string, net:string, nhom:string}>} mọi chỗ luật nhắc tới một nét của ô chưa ghi "có dùng" */
 export function doChuGiai(o = oChuaCo()) {
   const { cg, theoId, ten, bieu } = kho(); const ra = []; const nhomBieu = [...ten.keys()].filter((n) => !n.startsWith("98"));
+  const nhomTrongDoan = (doan) => (doan.length ? nhomBieu.filter((n) => doan.some(([a, b]) => n >= a && n <= b)) : []);
   const them = (kieu, id, t, ds) => { for (const [net, re] of Object.entries(TU_THEO_NET)) if (re.test(t)) for (const n of ds) if (o.has(n) && o.get(n).has(net)) ra.push({ kieu, id, net, nhom: n }); };
   for (const x of cg) {
     const t = gon(x.nguyenVan); const tren = cacCauTren(x, theoId);
-    const goi = new Set(nhomBieu.filter((n) => [t, ...tren].some((c) => goiTenNhom(c, n)))); them("goiTen", x.id, t, goi);
+    const goi = new Set(nhomTrongDoan([t, ...tren].flatMap(doanNhomDuocGoi))); them("goiTen", x.id, t, goi);
     const c = /^chuong:(\d{2})/.exec(x.id); const p = /^phan:([IVX]+)/.exec(x.id);
     const trong = nhomBieu.filter((n) => !goi.has(n) && (c ? n.slice(0, 2) === c[1] : p && phanCuaNhom(n) === p[1]));
     const chu = [t, ...tren].flatMap(chuDuocDinhNghia); const khac = CACH_VIET_KHAC[x.id];
@@ -72,7 +73,8 @@ export function doChuGiai(o = oChuaCo()) {
   }
   for (const { ma, t } of bieu) {
     const n0 = ma.slice(0, 4);
-    them("tenNhomKhac", `bieu:${ma}`, t, nhomBieu.filter((n) => n !== n0 && (goiTenNhom(t, n) || (ma.length === 4 && n.slice(0, 2) === n0.slice(0, 2) && /Chương này/u.test(t)))));
+    const goi = new Set(nhomTrongDoan(doanNhomDuocGoi(t)));
+    them("tenNhomKhac", `bieu:${ma}`, t, nhomBieu.filter((n) => n !== n0 && (goi.has(n) || (ma.length === 4 && n.slice(0, 2) === n0.slice(0, 2) && /Chương này/u.test(t)))));
   }
   return ra;
 }
