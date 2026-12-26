@@ -7897,34 +7897,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:29:3",
-      "nut": "bieu:2901",
-      "nhom": "2901",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_LOAI_TRU_NGUONG",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 2 & NGƯỠNG SỐ — SỬA] Toàn bộ 42/42 cửa nhóm 4 số (bieu:2901..bieu:2942) trong dieu-kien.jsonl Chương 29 có 0 điều kiện loại trừ phu: true, bỏ sót toàn bộ các mục loại trừ Chú giải 2(a)–(l) Chương 29 (kể cả Chú giải 2(c) loại trừ methan và propan sang 27.11 và Chú giải 2(ij) loại trừ nhiên liệu khí hóa lỏng đựng trong đồ chứa dung tích không quá 300 cm3 dùng bơm ga bật lửa sang 36.06, ứng với ngưỡng hs:chuong:29:7401 chưa được gắn). Có bắt buộc bổ sung đầy đủ các điều kiện loại trừ ngoại nhóm tại cửa nhóm 4 số không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 2 & Luật 4): Bắt buộc bổ sung đủ các điều kiện loại trừ ngoại nhóm (ve: 0, phu: true) từ Chú giải 2(a)–(l) Chương 29 và loại trừ riêng từng nhóm tại nút cửa nhóm 4 số (như tại bieu:2901 phải loại trừ methan/propan theo chuong:29:cg:2:c#1 sang 27.11, hỗn hợp đồng phân hydrocarbon mạch hở không phải đồng phân lập thể theo chuong:29:cg:1:b#1 sang Chương 27, và nhiên liệu khí hóa lỏng trong đồ chứa dung tích không quá 300 cm3 theo chuong:29:cg:2:ij#1 gắn ngưỡng hs:chuong:29:7401 sang 36.06).",
-        "Cách hiểu 2 (GIỮ của Người đọc): Chỉ ghi điều kiện khẳng định tiêu đề nhóm 4 số và chỉ liệt kê loại trừ trong khối NHOM.loaiTru mà không đưa thành DIEU_KIEN phu: true tại nút bieu:29XX."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2901#1",
-          "trich": "Hydrocarbon mạch hở",
-          "vanTay": "17801a2890ae301c8662ec908a03a180426632f27a9bbc7903a4f2d4ebba8586"
-        },
-        {
-          "idCau": "chuong:29:cg:2:c#1",
-          "trich": "(c) Methan hoặc propan (nhóm 27.11 );",
-          "vanTay": "2c1f677c6fd7a29c24df14959f7e15ac9732a530bc254af9188b4ec94cc1ce54"
-        },
-        {
-          "idCau": "chuong:29:cg:2:ij#1",
-          "trich": "(ij) Metaldehyt, hexamethylenetetramine hoặc chất tương tự, làm thành dạng nhất định (ví dụ, viên, que hoặc các dạng tương tự) để sử dụng như nhiên liệu, hoặc nhiên liệu lỏng hoặc khí hoá lỏng đựng trong đồ chứa có dung tích không quá 300 cm3 dùng để bơm hoặc bơm lại ga bật lửa hút thuốc hoặc các loại bật lửa tương tự (nhóm 36.06);",
-          "vanTay": "e1527d0025889095d3784681e37b7df0bd29e73537448a37c5b698702fce64ae"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

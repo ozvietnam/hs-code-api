@@ -1436,37 +1436,6 @@
           "vanTay": "c1a30a8291d0a53659112401f22776c4b89eb66cf06cd0c30af26ff3f8aa3d32"
         }
       ]
-    },
-    {
-      "id": "mo-ho:soat:35:1",
-      "nut": "bieu:3501",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 3 — SỬA] Trong dieu-kien.jsonl Chương 35, trục ban_chat_hang_hoa được đặt daTri: false (không có tapDu) dùng chung cho toàn bộ 7 nhóm, trong đó đặt bieu:35019010 (\"muoi_cua_casein\") đối lập đơn trị với bieu:35019020 (\"keo_casein\") dù nhom:3501:ct:4#3 và nhom:3501:ct:7#1 nêu rõ canxi caseinate vừa là muối của casein vừa được dùng làm keo casein; đồng thời tại 35.06 trộn quy cách đóng gói bán lẻ <= 1 kg với bản chất keo đã điều chế trên cùng trục ban_chat_hang_hoa. Có bắt buộc sửa theo Luật 3 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3): Với câu hỏi \"Một món hàng có thể vừa là A vừa là B không?\", nhom:3501:ct:4#3 và nhom:3501:ct:7#1 trả lời CÓ đối với canxi caseinate (vừa là muối của casein vừa là keo casein), và một loại keo polyme 3506.91 đóng gói bán lẻ <= 1 kg cũng vừa là keo đã điều chế vừa là hàng đóng gói bán lẻ <= 1 kg. Bắt buộc tách trục (không trộn quy cách đóng gói với bản chất hàng hóa) và chuyển daTri: true tại các cặp có thể đồng thời đúng.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ một trục đơn trị ban_chat_hang_hoa (daTri: false) dùng chung cho tất cả các nút của Chương 35."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:35019010#1",
-          "trich": "- - Các muối của casein và các dẫn xuất casein khác",
-          "vanTay": "f4117498060fa841f07ce725818a04b7d4bac6b78e19d355215ad2c35e713ab6"
-        },
-        {
-          "idCau": "bieu:35019020#1",
-          "trich": "- - Keo casein",
-          "vanTay": "4d26bb1185e8fe7d9a392c15f0197f4289ab9bef0d263b153341194317e7efa9"
-        },
-        {
-          "idCau": "nhom:3501:ct:4#3",
-          "trich": "Canxi caseinate được dùng trong việc chế biến thực phẩm hoặc như là chất keo hồ, theo như đặc tính của nó",
-          "vanTay": "404c51499e802255795d18d354329f83e3a6ebbd439e3b1e4205a241303c3ec2"
-        },
-        {
-          "idCau": "nhom:3501:ct:7#1",
-          "trich": "Những loại keo này bao gồm calcium caseinate (xem Chú giải về caseinate ở trên), hoặc bao gồm hỗn hợp casein và đá phấn thêm vào, ví dụ, một lượng nhỏ borac hoặc amoni clorua. ",
-          "vanTay": "c1a30a8291d0a53659112401f22776c4b89eb66cf06cd0c30af26ff3f8aa3d32"
-        }
-      ]
     }
   ]
 }

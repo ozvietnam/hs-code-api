@@ -10227,10 +10227,10 @@
     {
       "id": "dmh:4412:2",
       "nut": "bieu:4412",
-      "cauHoi": "Soát Luật 3, Luật 4 và Luật 5 trên Chương 44: (1) tại nhóm 44.01 và 44.03 các bản ghi GIAI_CHONG đang dùng cach: \"NGUONG\" thay vì cach: \"TRU\" giữa các phân nhóm có chữ \"khác\"; (2) tại 4412.33, 4412.34, 4412.91, 4412.92 các dòng mở đầu bằng \"- - Loại khác...\" thiếu bản ghi GIAI_CHONG (cach: \"TRU\") đối với phân nhóm đứng trước; (3) tại 4418, 4420.90, 4421.91/99 các trục phân loại mặt hàng đang để daTri: false dù bộ sản phẩm/chi tiết gỗ phức hợp có thể giao nhau — cần xử lý thế nào?",
+      "cauHoi": "Ván gỗ dán có hai lớp mặt ngoài bằng hai loại gỗ khác nhau (một mặt gỗ nhiệt đới của 4412.31, mặt kia gỗ thuộc danh sách của 4412.33) xếp vào phân nhóm nào, khi cả hai phân nhóm đều chỉ đòi ít nhất một lớp ngoài?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3, Luật 4, Luật 5): Các phân nhóm mở đầu bằng \"Loại khác...\" (như 4403.49, 4403.99, 4407.29, 4407.99, 4412.33, 4412.34, 4412.91, 4412.92) phải có điều kiện phu: true loại trừ đầy đủ anh em đứng trước kèm bản ghi GIAI_CHONG với cach: \"TRU\" theo Luật 5; các trục danh mục mặt hàng tại 4418, 4420.90, 4421.91/99 cần mở daTri: true khi sản phẩm kết hợp nhiều chức năng.",
-        "Cách hiểu 2: Đối với ván gỗ dán có hai lớp ngoài bằng hai loại gỗ khác nhau (ví dụ một mặt gỗ nhiệt đới 4412.31, một mặt gỗ cứng thuộc 4412.33), chữ \"ít nhất một lớp ngoài\" khiến hai phân nhóm chỉ phân tách được nhờ thứ tự loại trừ tuần tự \"Loại khác\" của 4412.33 sau 4412.31."
+        "Cách hiểu 1: các phân nhóm mở đầu bằng \"- - Loại khác\" (4412.33, 4412.34, 4412.92) loại trừ anh em đứng trước, nên ván đã có một lớp ngoài bằng gỗ nhiệt đới thuộc 4412.31.",
+        "Cách hiểu 2: cả 4412.31 và 4412.33 đều khớp, vì mỗi phân nhóm chỉ đòi ít nhất một lớp ngoài."
       ],
       "canCu": [
         {

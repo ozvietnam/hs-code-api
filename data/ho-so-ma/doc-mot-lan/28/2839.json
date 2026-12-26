@@ -4280,41 +4280,7 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2839:1",
-      "nut": "bieu:2839",
-      "nhom": "2839",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_KETQUA",
-      "cauHoi": "Nhóm 28.39 (Silicat; silicat kim loại kiềm thương phẩm): cửa nhóm bieu:2839 thiếu hoàn toàn điều kiện loại trừ ngoại nhóm (ve: 0, phu: true) dù có loại trừ silicat tự nhiên (25.30) và silicat kép/phức (28.42); đồng thời dòng 2839.19.20 đánh ketQua: 'ĐÚNG' dù có mo: 'NGHIA_THUONG'?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện phu: true tại cửa nhóm bieu:2839, và đánh ketQua: 'ĐÚNG' cho ma8 bieu:28391920 dù hs:bieu:28391920:8201 mang mo: 'NGHIA_THUONG'.",
-        "Theo Luật 2, phải đặt các điều kiện loại trừ ngoại nhóm (silicat tự nhiên 25.30 theo nhom:2839:ct:9#1–10#1, silicat kép/phức 28.42 theo chuong:28:cg:5#2, hợp chất kim loại quý 28.43/thủy ngân 28.52) tại bieu:2839 (ve: 0, phu: true); và theo chuẩn ketQua M-82, cần sửa mo (nếu có câu hướng dẫn) hoặc đổi 2839.19.20 và 2839.19.90 sang CHƯA ĐỦ DỮ KIỆN (NGHIA_THUONG) và tách vế ';' cho 'Natri orthosilicat; natri pyrosilicat'."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2839#1",
-          "trich": "Silicat; silicat kim loại kiềm thương phẩm",
-          "vanTay": "f5a4c387c943308c1249954617d62453d2b47593324ba08f11c3ad8ef45e03c2"
-        },
-        {
-          "idCau": "bieu:28391920#1",
-          "trich": "- - - Natri orthosilicat; natri pyrosilicat",
-          "vanTay": "51ee0bfe1ebbe132b913a3263315bee200eb2b911c6819c379d103165a460b5b"
-        },
-        {
-          "idCau": "nhom:2839:ct:9#1",
-          "trich": "Các silicat tự nhiên bị loại trừ trong nhóm này, ví dụ:",
-          "vanTay": "f1bf240b3e4d048170887fccdaba255696984e628a3edfd220243b1b780e0b92"
-        },
-        {
-          "idCau": "nhom:2839:ct:10#1",
-          "trich": "(a) Wollastonite (canxi silicat), rhodonite (mangan silicat), phenacite (hoặc phenakite) (berili silicat), và titanite (titan silicat) (nhóm 25.30).",
-          "vanTay": "2c191b337febca5c0e5fe657f2196a2f2cf277688c4c9aec0ada1e0c52a0e818"
-        }
-      ]
-    }
-  ],
+  "diemMoHo": [],
   "tenKhac": [
     {
       "nut": "bieu:283919",

@@ -4717,41 +4717,7 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2840:1",
-      "nut": "bieu:2840",
-      "nhom": "2840",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_3_5",
-      "cauHoi": "Nhóm 28.40 (Borat; peroxoborat): (1) cửa nhóm bieu:2840 thiếu hoàn toàn điều kiện loại trừ ngoại nhóm (ve: 0, phu: true, ví dụ natri/canxi borat tự nhiên 25.28); (2) phân nhóm một gạch 2840.20 ('- Borat khác') thiếu phu: true và GIAI_CHONG (cach: 'TRU') loại trừ anh em cùng cấp đứng trên 2840.1 ('- Dinatri tetraborat...'); (3) 2840.11/2840.19 khai tapDu thiếu tapDuNguon và đánh ĐÚNG dù mo: NGHIA_THUONG?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện loại trừ tại bieu:2840, đặt hs:bieu:284020:8201 với phu: false (0 GIAI_CHONG), để 4 tapDu không có tapDuNguon tại 2840.11/2840.19 và đánh ketQua: 'ĐÚNG' dù mo là 'NGHIA_THUONG'.",
-        "Theo Luật 2, Luật 3, Luật 5 và chuẩn ketQua M-82: phải bổ sung điều kiện loại trừ borat tự nhiên (25.28 theo nhom:2840:ct:13#1) tại bieu:2840; bổ sung phu: true loại trừ 'dinatri tetraborat' trên 2840.20/2840.20.00 kèm GIAI_CHONG (cach: 'TRU') cho cặp 2840.1 × 2840.20; gỡ 4 tapDu thiếu tapDuNguon (hoặc dẫn nhom:2840:ct:4#3); và đồng bộ mo/ketQua cho 2840.11.00 và 2840.19.00."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:28401#1",
-          "trich": "- Dinatri tetraborat (borat tinh chế - hàn the):",
-          "vanTay": "92d9500a1f9177c2d308a20bbbb0ea565e055aeeb2f279bb187200dfc2223411"
-        },
-        {
-          "idCau": "bieu:284020#1",
-          "trich": "- Borat khác",
-          "vanTay": "745af0596043c726257a2cabd75cd8ec2c7d3f27c4c2a5d59284d690be210612"
-        },
-        {
-          "idCau": "nhom:2840:ct:13#1",
-          "trich": "Các natri borat tự nhiên (kernite, tincal), được dùng để chế các borat của nhóm này, và các canxi borat tự nhiên (pandermite, priceite), được dùng trong sản xuất axit boric, chúng đều được loại trừ (nhóm 25.28).",
-          "vanTay": "93dd0ef905eb78fe1210ac36c3f4e5ed1f9d727ea816c77613d8da59266f5d8e"
-        },
-        {
-          "idCau": "nhom:2840:ct:4#3",
-          "trich": "Là dạng khan hoặc ngậm nước với 5 H2O hoặc 10 H2O. ",
-          "vanTay": "729b6f4f2a175e98ca1d6df7355e622b2d8b440a5c8970711950171d35a98914"
-        }
-      ]
-    }
-  ],
+  "diemMoHo": [],
   "tenKhac": [
     {
       "nut": "bieu:28401",

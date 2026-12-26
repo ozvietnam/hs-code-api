@@ -9786,29 +9786,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:29:5",
-      "nut": "bieu:29349950",
-      "nhom": "2934",
-      "loaiMoHo": "SOAT_5_LUAT_KET_QUA_NGHIA_THUONG",
-      "cauHoi": "[SOÁT 5 LUẬT — ĐỊNH NGHĨA KETQUA ADR-0011 — SỬA] Toàn bộ 484/484 mã 8 số trong Chương 29 (tiêu biểu như bieu:29349950 chứa đồng thời ngưỡng số độ tinh khiết tối thiểu 94% và điều kiện mo: NGHIA_THUONG, hay bieu:29173920 chứa điều kiện công dụng mở \"của loại được sử dụng như chất hóa dẻo\") đều bị Người đọc gán ketQua: \"ĐÚNG\" (lyDoChuaChot: null). Cách gán này có trái chuẩn ketQua của ADR-0011 trong SKILL.md mục 2.3 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo ADR-0011): Theo SKILL.md mục 2.3, ketQua chỉ là \"ĐÚNG\" khi mọi điều kiện trên đường đi (và anh em có tên đối với dòng \"Loại khác\") đều có định nghĩa luật/chú giải dẫn nguồn hoặc ngưỡng số và không chứa NGHIA_THUONG hay điều kiện công dụng mở (\"được sử dụng như...\" / \"dùng cho...\"). Mọi mã 6/8 số có NGHIA_THUONG hoặc điều kiện công dụng mở trên đường đi bắt buộc phải chuyển ketQua sang \"CHƯA ĐỦ DỮ KIỆN\" kèm lyDoChuaChot (NGHIA_THUONG hoặc CAN_DU_KIEN_KHACH) và cauHoi.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ ketQua: \"ĐÚNG\" cho toàn bộ 484 mã 8 số của Chương 29 dù các điều kiện phân nhánh dùng mo: \"NGHIA_THUONG\"."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:29349950#1",
-          "trich": "- - - Oxadiazon, với độ tinh khiết tối thiểu là 94%",
-          "vanTay": "76c7d9d6c90db9a8827c58a97cebb9b9ef08b80635de92424b0c1707b5d495cf"
-        },
-        {
-          "idCau": "bieu:293499#1",
-          "trich": "- - Loại khác:",
-          "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }
