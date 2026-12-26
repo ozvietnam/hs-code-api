@@ -24,7 +24,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 for (const k of ['GEMINI_API_KEY', 'GEMINI_FREE_KEYS', 'HERMES_API_KEY', 'MINIMAX_API_KEY', 'OPENROUTER_API_KEY',
   'LLM_NO_TRAIN_PROVIDERS', 'HS_LLM_PRIVATE_ALL', 'HS_PUBLIC_LLM']) delete process.env[k];
 process.env.HS_API_TOKEN = 'test-token';
-process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong';
+process.env.HS_SERVICE_TOKENS = 'cong-oz:khoa-cong,erp:khoa-erp';
 process.env.HS_ACCESS_LOG = '0';
 console.error = () => {};
 console.warn = () => {};
@@ -63,7 +63,6 @@ llmTier.callLLMJson = stub;
 
 const { buildEvidencePack } = require('../lib/evidence-pack.js');
 const dd = require('../lib/dispute-draft.js');
-const { boNoiBo } = require('../lib/dau-ra-khach.js');
 const handler = require('../api/describe.js');
 
 const call = async ({ method = 'POST', body, headers = {} } = {}) => {
@@ -74,7 +73,7 @@ const call = async ({ method = 'POST', body, headers = {} } = {}) => {
 const auth = { authorization: 'Bearer test-token' };
 const svc = { authorization: 'Bearer khoa-cong', 'x-oz-chia-se': '0' };
 
-// Ca xe nâng người 22 m (ca CEO thử qua Cổng): gói của hai mã KHÔNG chứa "31/2022", lib/gir.js không trả GIR nào.
+// Ca xe nâng người 22 m (ca CEO thử qua Cổng): gói của hai mã KHÔNG chứa "103/2015" (Danh mục cũ, hết hiệu lực), lib/gir.js không trả GIR nào.
 const XE_NANG = {
   loai: 'TRANH_CHAP_MA',
   maKhai: '84271000',
@@ -86,18 +85,18 @@ const XE_NANG = {
 };
 const fullPack = buildEvidencePack({ maHs: [XE_NANG.maKhai, XE_NANG.maHaiQuan], moTa: XE_NANG.moTaHang, thongSo: XE_NANG.thongSo });
 const fullStr = JSON.stringify(fullPack);
-check('tiền đề: gói căn cứ ca xe nâng không chứa "31/2022" và lib/gir.js không trả GIR 3b', !/31\/2022/.test(fullStr) && !fullPack.goiCanCu.some((g) => (g.gir.items || []).some((i) => i.ruleKey === '3b')));
+check('tiền đề: gói căn cứ ca xe nâng không chứa "103/2015" và lib/gir.js không trả GIR 3b', !/103\/2015/.test(fullStr) && !fullPack.goiCanCu.some((g) => (g.gir.items || []).some((i) => i.ruleKey === '3b')));
 
-// LLM bịa: TT 31/2022, GIR-3b, TB-TCHQ giả, Điều 12 khoản 7, ý kiến WCO giả, mã tham chiếu giả.
+// LLM dẫn sai: TT 103/2015 đã hết hiệu lực, GIR-3b, TB-TCHQ giả, Điều 12 khoản 7, ý kiến WCO giả, mã tham chiếu giả.
 // Kèm trích dẫn THẬT có trong gói (2039/TCHQ-TXNK, Điều 6 khoản 1, ý kiến 8427.10/1) — phải được giữ.
 const bia = () => ({
   soSanh: [
     { tieuChi: 'Nguồn động lực', maKhai: 'Động cơ điện [[K.viTri]]', maHaiQuan: 'Động cơ không phải điện [[H.viTri]]', canCu: ['K.viTri', 'H.viTri'] },
-    { tieuChi: 'Căn cứ bịa', maKhai: 'Theo TT 31/2022/TT-BTC.', maHaiQuan: 'x', canCu: ['K.tl.99'] },
+    { tieuChi: 'Căn cứ bịa', maKhai: 'Theo TT 103/2015/TT-BTC.', maHaiQuan: 'x', canCu: ['K.tl.99'] },
   ],
   danYLapLuan: [
     { luanDiem: 'Hàng chạy bằng động cơ điện nên thuộc phân nhóm 8427.10 [[K.viTri]].', canCu: ['K.viTri'], choMa: 'MA_KHAI', basis: 'RULE_TABLE' },
-    { luanDiem: 'Theo Thông tư 31/2022/TT-BTC hàng phải xếp vào 8427.10.', canCu: ['K.viTri'], choMa: 'MA_KHAI' },
+    { luanDiem: 'Theo Thông tư 103/2015/TT-BTC hàng phải xếp vào 8427.10.', canCu: ['K.viTri'], choMa: 'MA_KHAI' },
     { luanDiem: 'Áp dụng GIR-3b để chọn mã của doanh nghiệp.', canCu: ['K.gir.1'], choMa: 'MA_KHAI' },
   ],
   diemYeu: ['Tiền lệ 2039/TCHQ-TXNK kết luận 8427.20.00 cho hàng có mô tả gần giống.', 'Theo công văn 9999/TB-TCHQ hàng này luôn thuộc 8427.20.'],
@@ -107,7 +106,7 @@ const bia = () => ({
     tieuDe: 'Giải trình mã số HS xe nâng người tự hành',
     thanBai: [
       'I. Mô tả hàng hoá',
-      'Hàng là xe nâng người tự hành, chạy bằng động cơ điện [[K.viTri]]. Theo TT 31/2022/TT-BTC, hàng thuộc nhóm 84.27.',
+      'Hàng là xe nâng người tự hành, chạy bằng động cơ điện [[K.viTri]]. Theo TT 103/2015/TT-BTC, hàng thuộc nhóm 84.27.',
       'II. Căn cứ',
       'Căn cứ Điều 6 khoản 1 Thông tư 85/2026/TT-BTC, doanh nghiệp đã đối chiếu chú giải [[K.cg.NHOM]]. Áp dụng GIR-3b, hàng được xếp theo đặc trưng cơ bản. Theo Điều 12 khoản 7, doanh nghiệp có quyền khiếu nại.',
       'Ý kiến phân loại WCO 8427.10/1 mô tả hàng cùng loại [[K.wco.842710/1]]. Ý kiến WCO 8427.10/9 xếp xe nâng người vào 8427.10.',
@@ -126,8 +125,8 @@ const o1 = r1._j || {};
 const nd = o1.banNhap?.noiDung || '';
 const loai = (o1.trichDanBiLoai || []).join(' | ');
 check('200 + đủ trường HoSoGiaiTrinh', r1._s === 200 && ['goiCanCu', 'soSanh', 'danYLapLuan', 'diemYeu', 'banNhap', 'hoSoKemTheo', 'mucKho', 'goiYChuyenGia', 'trichDanBiLoai', 'canhBao'].every((k) => k in o1), { s: r1._s, keys: Object.keys(o1), err: o1.error });
-check('TT 31/2022/TT-BTC (không có trong gói) → câu bị gỡ khỏi banNhap.noiDung', !/31\/2022/.test(nd) && !/hàng thuộc nhóm 84\.27\./.test(nd), nd.slice(0, 600));
-check('… và số hiệu nằm trong trichDanBiLoai', /31\/2022\/TT-BTC/.test(loai), o1.trichDanBiLoai);
+check('TT 103/2015/TT-BTC (Danh mục cũ, không có trong gói) → câu bị gỡ khỏi banNhap.noiDung', !/103\/2015/.test(nd) && !/hàng thuộc nhóm 84\.27\./.test(nd), nd.slice(0, 600));
+check('… và số hiệu nằm trong trichDanBiLoai', /103\/2015\/TT-BTC/.test(loai), o1.trichDanBiLoai);
 check('câu hợp lệ cùng dòng được giữ (gỡ theo câu, không cả dòng)', /chạy bằng động cơ điện/.test(nd), nd.slice(0, 400));
 check('GIR-3b (lib/gir.js không trả cho ca này) → bị gỡ, ghi trichDanBiLoai', !/GIR[\s-]*3\s*\(?b/i.test(nd) && /3b/i.test(loai), o1.trichDanBiLoai);
 check('Điều 12 khoản 7 (không có trong gói) → bị gỡ; Điều 6 khoản 1 (lib/legal-basis.js, có trong gói) → giữ', !/Điều 12 khoản 7/.test(nd) && /Điều 6 khoản 1/.test(nd) && /Điều 12/.test(loai), nd);
@@ -135,7 +134,7 @@ check('ý kiến WCO bịa 8427.10/9 → bị gỡ; ý kiến thật 8427.10/1 �
 check('số TB-TCHQ bịa 9999/TB-TCHQ → bị gỡ (cả ở banNhap lẫn diemYeu); tiền lệ thật 2039/TCHQ-TXNK → giữ', !/9999/.test(JSON.stringify({ nd, d: o1.diemYeu })) && (o1.diemYeu || []).some((x) => /2039\/TCHQ-TXNK/.test(x)) && /9999\/TB-TCHQ/.test(loai), o1.diemYeu);
 check('mã tham chiếu không có trong gói [[K.tl.99]] → câu bị gỡ, ghi trichDanBiLoai', !/K\.tl\.99/.test(JSON.stringify(o1.banNhap)) && /K\.tl\.99/.test(loai));
 check('mã tham chiếu hợp lệ được thay bằng trích dẫn dựng từ gói (không còn [[…]] trong bản nháp)', !/\[\[/.test(nd) && /8427\.10\/1/.test(nd), nd);
-check('danYLapLuan: luận điểm dẫn TT 31/2022 và GIR-3b bị gỡ, luận điểm hợp lệ còn', (o1.danYLapLuan || []).length === 1 && !/31\/2022|3b/i.test(JSON.stringify(o1.danYLapLuan)), o1.danYLapLuan);
+check('danYLapLuan: luận điểm dẫn TT 103/2015 và GIR-3b bị gỡ, luận điểm hợp lệ còn', (o1.danYLapLuan || []).length === 1 && !/103\/2015|3b/i.test(JSON.stringify(o1.danYLapLuan)), o1.danYLapLuan);
 check('soSanh: dòng chỉ còn trích dẫn bịa bị gỡ; nguon trỏ vào gói (NguonTrichDan backend hs-code-api)', (o1.soSanh || []).length === 1 && o1.soSanh[0].nguon.length === 2 && o1.soSanh[0].nguon.every((n) => n.backend === 'hs-code-api' && n.duongDan), o1.soSanh);
 check('danYLapLuan.canCu chỉ trỏ phần tử của gói (NguonTrichDan có maThamChieu)', (o1.danYLapLuan || []).every((d) => d.canCu.length && d.canCu.every((n) => n.backend === 'hs-code-api' && n.maThamChieu)));
 check('basis do máy tính, không tin LLM: luận điểm chỉ dựa viTri → LLM_ASSERTED (LLM tự khai RULE_TABLE bị bỏ)', o1.danYLapLuan?.[0]?.basis === 'LLM_ASSERTED' && Array.isArray(o1.danYLapLuan[0].evidence) && o1.danYLapLuan[0].source);
@@ -143,7 +142,10 @@ const girTrongKetQua = JSON.stringify({ d: o1.danYLapLuan, s: o1.soSanh, b: o1.b
 check('mọi nhãn GIR còn trong kết quả đều do lib/gir.js trả cho ca này (spy)', girTrongKetQua.every((g) => girKeys.has(gir.normalizeRuleKey(g))), girTrongKetQua);
 
 // ═══ 2. goiCanCu nguyên văn từ buildEvidencePack (dùng lại H1, không dựng lại) ═══
-check('goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack (đường dẫn tệp đổi thành tên nguồn)', JSON.stringify(o1.goiCanCu?.maKhai) === JSON.stringify(boNoiBo(fullPack.goiCanCu[0])) && JSON.stringify(o1.goiCanCu?.maHaiQuan) === JSON.stringify(boNoiBo(fullPack.goiCanCu[1])));
+const rErp = await call({ body: XE_NANG, headers: { authorization: 'Bearer khoa-erp' } });
+check('ERP: goiCanCu.maKhai / maHaiQuan bằng sâu buildEvidencePack', JSON.stringify(rErp._j?.goiCanCu?.maKhai) === JSON.stringify(fullPack.goiCanCu[0]) && JSON.stringify(rErp._j?.goiCanCu?.maHaiQuan) === JSON.stringify(fullPack.goiCanCu[1]));
+const tienLeGoc = (g) => (g.tienLe.items || []).map((x) => [x.soHieu, x.ngay, x.maKetLuan]);
+check('khách: mỗi mã còn đủ số hiệu, ngày, mã kết luận của tiền lệ; dưới 8.000 ký tự', ['maKhai', 'maHaiQuan'].every((k, i) => o1.goiCanCu?.[k]?.maHs && JSON.stringify(tienLeGoc(o1.goiCanCu[k])) === JSON.stringify(tienLeGoc(fullPack.goiCanCu[i]))) && tienLeGoc(o1.goiCanCu.maHaiQuan).length > 0 && JSON.stringify(o1.goiCanCu).length < 8000, o1.goiCanCu);
 check('ghi phiên bản gói căn cứ + biểu thuế + bộ soạn', o1.phienBanGoiCanCu === fullPack.phienBanGoiCanCu && 'phienBanBieuThue' in o1 && typeof o1.phienBanBoSoan === 'string');
 
 // ═══ 3. lyDoHaiQuan là DỮ LIỆU: không vào lời nhắc hệ thống, nằm trong khối có rào ═══
@@ -239,7 +241,7 @@ const { goiGon, refs, rutGon } = dd.rutGonGoi(fullPack, { moTa: XE_NANG.moTaHang
 const gonLen = JSON.stringify(goiGon).length;
 check('gói đầy đủ > 80 KB, bản gửi LLM ≤ trần rút gọn', fullStr.length > 80000 && gonLen <= dd.TRAN_GUI_LLM, { full: fullStr.length, gon: gonLen, tran: dd.TRAN_GUI_LLM });
 check('rutGon ghi rõ kích thước gốc/gửi + cách rút gọn', rutGon.kichThuocGoc === fullStr.length && rutGon.kichThuocGuiLlm === gonLen && Array.isArray(rutGon.cach) && rutGon.cach.length >= 3, rutGon);
-check('phản hồi kèm rutGonChoLlm', o1.rutGonChoLlm && o1.rutGonChoLlm.kichThuocGoc > o1.rutGonChoLlm.kichThuocGuiLlm);
+check('phản hồi cho ERP kèm rutGonChoLlm, cho khách thì không', rErp._j?.rutGonChoLlm?.kichThuocGoc > rErp._j?.rutGonChoLlm?.kichThuocGuiLlm && !('rutGonChoLlm' in o1));
 const refIds = Object.keys(refs);
 check('giữ phần trích được: mã tham chiếu cho viTri, chú giải nhóm, điều khoản TT 85, ý kiến WCO, tiền lệ của cả hai mã', ['K.viTri', 'H.viTri', 'K.cg.NHOM', 'K.tt85.6.1', 'K.wco.842710/1', 'H.wco.842720/1', 'H.tl.1'].every((r) => refIds.includes(r)), refIds);
 check('điều khoản TT 85 trong bản gọn giữ nguyên văn trich từ lib/legal-basis.js', refs['K.tt85.6.1']?.trich === require('../lib/legal-basis.js').cite('6.1').trich);
@@ -275,6 +277,13 @@ check('không file nào trong thư mục data tạm chứa mô tả hàng của 
   check('#475-3 khử trùng theo squash', src.includes('#475-3') && src.includes('squash'));
 }
 
+// #3233: mã không có trong biểu thì báo ngay, không gọi AI; câu báo nằm ở `error` để Cổng chuyển được.
+{
+  const truoc = llmCalls.length;
+  const kq = [await call({ body: { ...XE_NANG, maHaiQuan: '84279999' }, headers: svc }), await call({ body: { ...XE_NANG, maKhai: '62019300' }, headers: auth })];
+  check('#3233 mã ngoài biểu (mã hải quan, mã khai): 400 nêu đúng mã, không gọi AI', kq.every((r) => r._s === 400) && /8427\.99\.99 không có trong biểu thuế/.test(kq[0]._j.error) && /6201\.93\.00/.test(kq[1]._j.error) && llmCalls.length === truoc, kq.map((r) => r._j));
+}
+
 // #3233: mô hình viết thêm "Kính gửi" trong thân bài thì công văn vẫn chỉ có một nơi nhận.
 {
   const { khungVanBan } = dd._internal;
@@ -292,6 +301,27 @@ check('không file nào trong thư mục data tạm chứa mô tả hàng của 
   check('#3233 nơi nhận 40.000 từ lặp dưới 2 giây', Date.now() - tDai < 2000, String(Date.now() - tDai));
   const giua = khungVanBan('Giải trình', 'Công văn ngày 01/12 có dòng kính gửi Chi cục, nay bổ sung.', { maKhai: '64041190' });
   check('#3233 CA NGƯỢC: "kính gửi" nằm giữa câu thì giữ nguyên câu', giua.includes('có dòng kính gửi Chi cục, nay bổ sung.'), giua);
+}
+
+// #3370: câu dẫn Danh mục hàng hoá đang có hiệu lực (Thông tư 31/2022/TT-BTC) phải còn trong công văn ở mọi nhóm, dù nhãn của kho chú giải không ghi số hiệu.
+{
+  const legal = require('../lib/legal-basis.js');
+  const R = require('../lib/plhq-registry.js');
+  const guard = require('../lib/citation-guard.js');
+  const { taxData } = require('../lib/data.js');
+  const dm = legal.vanBanDanhMuc();
+  check('#3370 văn bản ban hành Danh mục lấy từ sổ văn bản: đúng một thông tư, sổ ghi còn hiệu lực', dm?.soHieu === '31/2022/TT-BTC' && R.evaluateStatusAt(dm.soHieu).active === true, dm);
+  check('#3370 CA NGƯỢC: hỏi hiệu lực ngày 01/5/2020 thì ra thông tư cũ, trước khi có Danh mục trong sổ thì không dẫn gì', legal.vanBanDanhMuc({ asOf: '2020-05-01' })?.soHieu === '65/2017/TT-BTC' && legal.vanBanDanhMuc({ asOf: '2010-01-01' }) === null);
+  const cau = (so) => `Căn cứ Danh mục hàng hoá xuất khẩu, nhập khẩu Việt Nam ban hành kèm Thông tư ${so}, hàng thuộc nhóm của mã khai.`;
+  const moiChuong = Object.values(Object.fromEntries(Object.keys(taxData).map((hs) => [hs.slice(0, 2), hs])));
+  const mat = moiChuong.filter((hs) => guard.removeUnverified(cau(dm.soHieu), guard.allowedFromEvidencePack(buildEvidencePack({ maHs: [hs], moTa: taxData[hs].vn }))).boLoai.length);
+  check(`#3370 câu dẫn Thông tư 31/2022/TT-BTC được giữ ở cả ${moiChuong.length} chương`, moiChuong.length >= 97 && mat.length === 0, mat);
+  reply = () => ({ ...bia(), banNhap: { tieuDe: 'Giải trình', thanBai: `Hàng là gà con giống.\n${cau(dm.soHieu)}\n${cau('65/2017/TT-BTC')}\nĐề nghị chấp nhận mã khai.` } });
+  llmCalls.length = 0;
+  const r = await call({ body: { loai: 'TRANH_CHAP_MA', maKhai: '01051110', moTaHang: 'Gà con giống một ngày tuổi' }, headers: svc });
+  const vb = r._j?.banNhap?.noiDung || '';
+  check('#3370 công văn mã 0105.11.10: giữ câu dẫn Thông tư 31/2022/TT-BTC, gỡ câu dẫn Thông tư 65/2017/TT-BTC đã hết hiệu lực', vb.includes(cau(dm.soHieu)) && !vb.includes('65/2017') && /65\/2017/.test((r._j?.trichDanBiLoai || []).join()), vb.slice(0, 900));
+  check('#3370 lời nhắc AI có số hiệu và tên văn bản ban hành Danh mục', JSON.stringify(JSON.parse(llmCalls[0].user.split('\n')[1]).maKhai.canCuPhapLy.danhMuc) === JSON.stringify({ soHieu: dm.soHieu, ten: dm.ten }));
 }
 
 console.log(`\n${passed}/${passed + failed} passed`);

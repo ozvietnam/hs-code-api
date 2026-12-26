@@ -130,9 +130,9 @@ const R1_SAI_8414 = {
     { status: out.status, top3 },
   );
   check(
-    'classifyLoop giác hút: mã đầu không thuộc avoid 8414/841490',
-    top3[0] && !String(top3[0]).startsWith('8414'),
-    top3,
+    'classifyLoop giác hút: AI nói 841490 thì mã đầu vẫn là của AI, mã từ điển 40169999 đứng ngay sau, vẫn hỏi khách',
+    top3[0] === '841490' && top3[1] === '40169999' && out.status === 'NEED_FACTS',
+    { status: out.status, top3 },
   );
 }
 
@@ -268,61 +268,6 @@ const R1_CAM = {
   );
 }
 
-// ── OZV-1322: camera CMR12 — earlyExit lệch 852581 (tốc độ cao) hoặc dừng 852589 6 số ──
-// Đo prod 17/11: lượt 2 earlyExitHoi hs=852581 → ra 85258120 (sai nhánh); lượt khác NEED_FACTS 6 số.
-{
-  const R1_CAM_852581 = {
-    ...R1_CAM,
-    hypotheses: [
-      {
-        chapter: '85',
-        heading4: '8525',
-        subheading6: '852581',
-        why: 'camera truyền hình chuyên dụng tốc độ cao',
-        confidence: 90,
-      },
-    ],
-    verify: {
-      ...R1_CAM.verify,
-      unknowns: ['Thông số kỹ thuật chi tiết của camera', 'Độ phân giải và khả năng quay'],
-    },
-  };
-  const saved = llmTier.callLLMJson;
-  llmTier.callLLMJson = async () => ({ json: R1_CAM_852581 });
-  const out = await classifyLoop({ tenHang: TEN_CAM, model: 'CMR12' }, { mic: false, crossCheck: false, timeoutMs: 8000 });
-  llmTier.callLLMJson = saved;
-  check(
-    'OZV-1322 camera earlyExit 852581: đôn 85258920 (không kẹt 852581*)',
-    out.results?.[0]?.hs === '85258920' && out.status !== 'NEED_FACTS',
-    { status: out.status, top: out.results?.[0]?.hs, gates: out.engine?.gates?.slice(-3) },
-  );
-  check(
-    'OZV-1322 camera earlyExit 852581: top không còn 852581*',
-    !(out.results || []).some((r) => String(r.hs || '').startsWith('852581')),
-    (out.results || []).map((r) => r.hs),
-  );
-}
-
-{
-  const R1_CAM_852589_UNK = {
-    ...R1_CAM,
-    verify: {
-      ...R1_CAM.verify,
-      unknowns: ['Thông số kỹ thuật chi tiết của camera', 'Nhà sản xuất trên tem'],
-    },
-  };
-  const saved = llmTier.callLLMJson;
-  llmTier.callLLMJson = async () => ({ json: R1_CAM_852589_UNK });
-  const out = await classifyLoop({ tenHang: TEN_CAM, model: 'CMR12' }, { mic: false, crossCheck: false, timeoutMs: 8000 });
-  llmTier.callLLMJson = saved;
-  check(
-    'OZV-1322 camera earlyExit 852589+unknowns: đôn 85258920 (hết dừng 6 số)',
-    out.results?.[0]?.hs === '85258920'
-      && out.status !== 'NEED_FACTS'
-      && String(out.results?.[0]?.hs || '').length === 8,
-    { status: out.status, top: out.results?.[0]?.hs, next: out.nextAction, gates: out.engine?.gates?.slice(-3) },
-  );
-}
 
 // ── OZV-1300: Zonye AR2000 — classify lệch 842199 (phụ tùng lọc) + NEED_FACTS hỏi lọc ──
 // Prod 17/11: /api/classify «bộ lọc khí zonye ar2000» → NEED_FACTS hs=842199 (6 số).
@@ -382,28 +327,14 @@ const R1_AR_SAI_8421 = {
   llmTier.callLLMJson = saved;
   const top3 = (out.results || []).map((r) => r.hs);
   check(
-    'OZV-1300 AR2000: đôn 848120* 8 số (không kẹt NEED_FACTS 842199)',
-    out.status !== 'NEED_FACTS'
-      && top3[0]
-      && String(top3[0]).startsWith('848120')
-      && String(top3[0]).length === 8,
+    'OZV-1300 AR2000: giữ câu hỏi và mã AI 842199, mã từ điển 84812011 đứng ngay sau',
+    out.status === 'NEED_FACTS' && top3[0] === '842199' && top3[1] === '84812011',
     { status: out.status, top3, next: out.nextAction },
-  );
-  check(
-    'OZV-1305 AR2000: top1 = 84812011 (từ điển high, hết residual 84812090)',
-    top3[0] === '84812011',
-    top3,
-  );
-  check(
-    'OZV-1300 AR2000: top3 không còn 842139* / 842199*',
-    top3.every((h) => !String(h).startsWith('8421')),
-    top3,
   );
 }
 
-// ── OZV-1307: classify R2 đã CHOT residual 84812090 8 số → phải đôn 84812011 ──
+// ── OZV-1307: R2 CHOT 84812090, từ điển chỉ 84812011 (thân sắt, thép: điều khách chưa nói) → giữ mã AI, mã từ điển làm mã thay thế ──
 // Prod GĐ 08:00 17/11 (sau #1391 search ĐẠT): classify REVIEW · top 84812090.
-// Promote cũ chỉ đôn khi HOI / <8 số / biCam 8421 — residual cùng 848120* không biCam.
 {
   const saved = llmTier.callLLMJson;
   const queue = [
@@ -459,18 +390,13 @@ const R1_AR_SAI_8421 = {
   llmTier.callLLMJson = saved;
   const top3 = (out.results || []).map((r) => r.hs);
   check(
-    'OZV-1307 AR2000: R2 CHOT residual 84812090 → đôn top1 84812011',
-    out.status !== 'NEED_FACTS' && top3[0] === '84812011',
+    'OZV-1307 AR2000: R2 CHOT 84812090 → giữ 84812090, 84812011 đứng ngay sau',
+    out.status !== 'NEED_FACTS' && top3[0] === '84812090' && top3[1] === '84812011',
     { status: out.status, top3, next: out.nextAction },
-  );
-  check(
-    'OZV-1307 AR2000: top3 không ưu tiên residual 84812090',
-    top3[0] !== '84812090',
-    top3,
   );
 }
 
-// ── OZV-1313: classify R2 NEED_FACTS/CHOT nhóm 848110 (van giảm áp) → đôn 84812011 ──
+// ── OZV-1313: R2 HOI 848110 (van giảm áp), từ điển chỉ 84812011 → giữ câu hỏi, mã từ điển làm mã thay thế ──
 // Prod GĐ 08:41 VN (sau #1394): classify NEED_FACTS · kết quả 848110 · gemini-free.
 // Series AR = van truyền động khí nén 8481.20, không phải pressure-reducing 8481.10.
 {
@@ -534,21 +460,13 @@ const R1_AR_SAI_8421 = {
   llmTier.callLLMJson = saved;
   const top3 = (out.results || []).map((r) => r.hs);
   check(
-    'OZV-1313 AR2000: R2 HOI 848110 → hết NEED_FACTS, đôn top1 84812011',
-    out.status !== 'NEED_FACTS' && top3[0] === '84812011',
+    'OZV-1313 AR2000: R2 HOI 848110 → vẫn hỏi khách, 84812011 đứng ngay sau, không còn 84811011',
+    out.status === 'NEED_FACTS' && top3[0] === '848110' && top3[1] === '84812011' && !top3.includes('84811011'),
     { status: out.status, top3, next: out.nextAction },
-  );
-  check(
-    'OZV-1313 AR2000: top/results không còn 848110*',
-    top3.every((h) => !String(h).startsWith('848110')),
-    top3,
   );
 }
 
-// ── OZV-1320: GIR HOI 848120 + R1 còn unknowns → vẫn đôn 84812011 (prod lần 3) ──
-// Prod 10:54–10:57 VN sau #1400: lần 3 NEED_FACTS · 848120 (6 số) · NHOM_CHUA_KIEM →
-// GIR HOI 848120 · không promote vì cungNhanhHigh đòi !conUnknownsR1 (gemini-free để lại
-// unknowns) → phải đôn.
+// ── OZV-1320: R2 HOI 848120 vì chưa biết chất liệu thân van → vẫn hỏi khách; từ điển không tự chọn dòng 8 số "bằng sắt hoặc thép" ──
 {
   const saved = llmTier.callLLMJson;
   const queue = [
@@ -623,13 +541,13 @@ const R1_AR_SAI_8421 = {
   const top3 = (out.results || []).map((r) => r.hs);
   const gates = out.engine?.gates || [];
   check(
-    'OZV-1320 HOI 848120 + unknowns: đôn 84812011 (không NEED_FACTS)',
-    out.status !== 'NEED_FACTS' && top3[0] === '84812011',
+    'OZV-1320 HOI 848120 + unknowns: vẫn hỏi chất liệu, không tự chốt 84812011',
+    out.status === 'NEED_FACTS' && top3[0] === '848120' && /Chất liệu/.test(JSON.stringify(out.nextAction?.questions || [])),
     { status: out.status, top3, next: out.nextAction, gates: gates.slice(-3) },
   );
 }
 
-// ── OZV-1330: máy phun socola 5 tầng — earlyExit/HOI lệch 84807990 → đôn 84382010 ──
+// ── OZV-1330: máy phun socola 5 tầng — hồ sơ có 8438, không nạp 8480 ──
 // Prod đo thẻ: NEED_FACTS hs=84807990 (chữ «phun» → khuôn 8480); lần đo sau REVIEW 84388091.
 {
   const TEN_SOCOLA = 'máy phun socola 5 tầng';
@@ -677,134 +595,9 @@ const R1_AR_SAI_8421 = {
       g.codes8,
     );
   }
-
-  {
-    const saved = llmTier.callLLMJson;
-    const queue = [
-      R1_SOCOLA_8480,
-      {
-        decision: 'HOI',
-        hs: '84807990',
-        confidence: 50,
-        reason: 'Hồ sơ thiếu dữ kiện quyết định mã: khuôn phun hay máy phủ socola',
-        basis: [{ stream: 'SUY_LUAN', claim: '8480.79', evidence: 'phun' }],
-        conditions: [],
-        alternatives: [
-          { hs: '84807190', whyNot: 'có thể khuôn phun' },
-          { hs: '84382010', whyNot: 'có thể máy chế biến socola' },
-        ],
-        questions: [
-          {
-            fact: 'loai',
-            question: 'Khuôn hay máy nguyên chiếc',
-            whereToFind: 'catalogue',
-          },
-        ],
-      },
-    ];
-    llmTier.callLLMJson = async () => {
-      const next = queue.shift();
-      if (!next) throw new Error('hết stub LLM socola 8480');
-      return { json: next };
-    };
-    const savedGon = process.env.HS_GON_DAU_RA;
-    process.env.HS_GON_DAU_RA = 'off';
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_SOCOLA }, { mic: false, crossCheck: false, timeoutMs: 5000 });
-    } finally {
-      if (savedGon === undefined) delete process.env.HS_GON_DAU_RA;
-      else process.env.HS_GON_DAU_RA = savedGon;
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1330 socola HOI 84807990: đôn 84382010 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '84382010',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1330 socola: top3 không còn 8480*',
-      top3.every((h) => !String(h).startsWith('8480')),
-      top3,
-    );
-    check(
-      'OZV-1330 socola: chốt 84382010 (promote hoặc earlyExitTradeChotSom)',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '84382010')
-        || gates.some((g) => g.earlyExitTradeChotSom === true && g.hs === '84382010'),
-      gates.slice(-4),
-    );
-  }
-
-  // REVIEW lệch 84388091 (máy thực phẩm loại khác) → avoid 843880 đôn 84382010
-  {
-    const saved = llmTier.callLLMJson;
-    const queue = [
-      {
-        ...R1_SOCOLA_8480,
-        hypotheses: [
-          {
-            chapter: '84',
-            heading4: '8438',
-            subheading6: '843880',
-            why: 'máy chế biến thực phẩm loại khác',
-            confidence: 60,
-          },
-        ],
-        verify: {
-          searchVi: ['máy phun socola', '5 tầng'],
-          codes8: ['84388091', '84389029', '84382010'],
-          micQuery: null,
-          unknowns: [],
-        },
-      },
-      {
-        decision: 'DE_XUAT',
-        hs: '84388091',
-        confidence: 70,
-        reason: 'máy chế biến thực phẩm hoạt động bằng điện',
-        basis: [{ stream: 'SUY_LUAN', claim: '8438.80', evidence: 'máy' }],
-        conditions: [],
-        alternatives: [
-          { hs: '84389029', whyNot: 'phụ tùng' },
-          { hs: '84382010', whyNot: 'có thể máy socola' },
-        ],
-        questions: [],
-      },
-    ];
-    llmTier.callLLMJson = async () => {
-      const next = queue.shift();
-      if (!next) throw new Error('hết stub LLM socola 843880');
-      return { json: next };
-    };
-    const savedGon = process.env.HS_GON_DAU_RA;
-    process.env.HS_GON_DAU_RA = 'off';
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_SOCOLA }, { mic: false, crossCheck: false, timeoutMs: 5000 });
-    } finally {
-      if (savedGon === undefined) delete process.env.HS_GON_DAU_RA;
-      else process.env.HS_GON_DAU_RA = savedGon;
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    check(
-      'OZV-1330 socola DE_XUAT 84388091: đôn 84382010 (không kẹt loại khác)',
-      out.status !== 'NEED_FACTS' && top3[0] === '84382010',
-      { status: out.status, top3, gates: (out.engine?.gates || []).slice(-4) },
-    );
-    check(
-      'OZV-1330 socola: top3 không còn 843880*',
-      top3.every((h) => !String(h).startsWith('843880')),
-      top3,
-    );
-  }
 }
 
-// ── OZV-1324: máy phun socola 5 tầng — earlyExit/HOI lệch 841990 → đôn 84382010 ──
-// Prod 17/11 ×3: 2/3 REVIEW+promote 84382010; 1/3 earlyExitHoi=true hs=841990 NEED_FACTS
-// (8419 chưa avoid → không biCam; cungNhanhHigh bị chặn bởi daEarlyExitHoi).
+// ── OZV-1324: máy phun socola 5 tầng — hồ sơ có 8438, không nạp 8419 ──
 {
   const TEN_SOCOLA = 'máy phun socola 5 tầng';
   const R1_SOCOLA_8419 = {
@@ -851,109 +644,6 @@ const R1_AR_SAI_8421 = {
       (g.codes8 || []).includes('84382010')
         && !(g.codes8 || []).some((c) => String(c).startsWith('8419')),
       g.codes8,
-    );
-  }
-
-  {
-    const saved = llmTier.callLLMJson;
-    const queue = [
-      R1_SOCOLA_8419,
-      {
-        decision: 'HOI',
-        hs: '841990',
-        confidence: 55,
-        reason: 'Hồ sơ thiếu dữ kiện quyết định mã: máy nấu/gia nhiệt hay máy phun phủ',
-        basis: [{ stream: 'SUY_LUAN', claim: '8419.90', evidence: 'socola' }],
-        conditions: [],
-        alternatives: [
-          { hs: '84198110', whyNot: 'có thể máy nấu đồ uống' },
-          { hs: '84382010', whyNot: 'có thể máy chế biến socola' },
-        ],
-        questions: [
-          {
-            fact: 'dien',
-            question: 'Máy dùng điện hay cơ-tay để vận hành',
-            whereToFind: 'catalogue',
-          },
-        ],
-      },
-    ];
-    llmTier.callLLMJson = async () => {
-      const next = queue.shift();
-      if (!next) throw new Error('hết stub LLM socola 8419');
-      return { json: next };
-    };
-    // gon=off: buộc leo GIR HOI 841990 (đúng nhánh biCam sau khi earlyExit bị NHOM_CHUA_KIEM).
-    const savedGon = process.env.HS_GON_DAU_RA;
-    process.env.HS_GON_DAU_RA = 'off';
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_SOCOLA }, { mic: false, crossCheck: false, timeoutMs: 5000 });
-    } finally {
-      if (savedGon === undefined) delete process.env.HS_GON_DAU_RA;
-      else process.env.HS_GON_DAU_RA = savedGon;
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1324 socola HOI 841990: đôn 84382010 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '84382010',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1324 socola: top3 không còn 8419*',
-      top3.every((h) => !String(h).startsWith('8419')),
-      top3,
-    );
-    check(
-      'OZV-1324 socola: chốt 84382010 (promote hoặc earlyExitTradeChotSom)',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '84382010')
-        || gates.some((g) => g.earlyExitTradeChotSom === true && g.hs === '84382010'),
-      gates.slice(-4),
-    );
-  }
-
-  // earlyExitHoi (gon bật) + R1 lệch 841990: avoid 8419 → earlyExit thường bị NHOM_CHUA_KIEM,
-  // leo GIR; nếu vẫn earlyExit được thì biCam vẫn đôn. Canary: không kẹt NEED_FACTS 841990.
-  {
-    const saved = llmTier.callLLMJson;
-    const queue = [
-      R1_SOCOLA_8419,
-      {
-        decision: 'HOI',
-        hs: '841990',
-        confidence: 50,
-        reason: 'thiếu dữ kiện máy gia nhiệt',
-        basis: [{ stream: 'SUY_LUAN', claim: '8419.90', evidence: 'socola' }],
-        conditions: [],
-        alternatives: [{ hs: '84382010', whyNot: 'máy chế biến socola' }],
-        questions: [
-          { fact: 'dien', question: 'Máy dùng điện hay cơ-tay', whereToFind: 'catalogue' },
-        ],
-      },
-    ];
-    llmTier.callLLMJson = async () => {
-      const next = queue.shift();
-      if (!next) throw new Error('hết stub LLM socola earlyExit');
-      return { json: next };
-    };
-    const savedGon = process.env.HS_GON_DAU_RA;
-    delete process.env.HS_GON_DAU_RA; // mặc định gon bật
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_SOCOLA }, { mic: false, crossCheck: false, timeoutMs: 5000 });
-    } finally {
-      if (savedGon !== undefined) process.env.HS_GON_DAU_RA = savedGon;
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    check(
-      'OZV-1324 socola earlyExit/HOI 8419: ra 84382010 8 số, không NEED_FACTS',
-      out.status !== 'NEED_FACTS'
-        && top3[0] === '84382010'
-        && String(top3[0]).length === 8,
-      { status: out.status, top3, gates: (out.engine?.gates || []).slice(-4) },
     );
   }
 }
@@ -1076,7 +766,7 @@ const R1_AR_SAI_8421 = {
   );
 }
 
-// ── OZV-1325: đầu lắc xilanh FD1016 — earlyExit/HOI lệch 730799 → đôn 84129090 ──
+// ── OZV-1325: đầu lắc xilanh FD1016 — AI HOI 730799, từ điển chỉ 84129090 → giữ câu hỏi, mã từ điển làm mã thay thế ──
 // Prod 17/11 ×3 classify: cả 3 NEED_FACTS · earlyExitHoi hs=730799 (nối ống thép).
 // Suggest lệch 841231 / 840991. Oz-gold + hs-aliases: FD1016 → 84129090.
 {
@@ -1167,23 +857,13 @@ const R1_AR_SAI_8421 = {
     const top3 = (out.results || []).map((r) => r.hs);
     const gates = out.engine?.gates || [];
     check(
-      'OZV-1325 đầu lắc HOI 730799: đôn 84129090 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '84129090',
+      'OZV-1325 đầu lắc HOI 730799: vẫn hỏi khách, 84129090 đứng ngay sau mã AI',
+      out.status === 'NEED_FACTS' && top3[0] === '730799' && top3[1] === '84129090',
       { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1325 đầu lắc: top3 không còn 7307*',
-      top3.every((h) => !String(h).startsWith('7307')),
-      top3,
-    );
-    check(
-      'OZV-1325 đầu lắc: có trade-synonyms-promote → 84129090',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '84129090'),
-      gates.slice(-4),
     );
   }
 
-  // earlyExitHoi (gon bật) + R1 lệch 730799: avoid 7307 → biCam đôn dù daEarlyExitHoi.
+  // Như trên khi đầu ra gọn đang bật.
   {
     const saved = llmTier.callLLMJson;
     const queue = [
@@ -1217,19 +897,14 @@ const R1_AR_SAI_8421 = {
     }
     const top3 = (out.results || []).map((r) => r.hs);
     check(
-      'OZV-1325 đầu lắc earlyExit/HOI 7307: ra 84129090 8 số, không NEED_FACTS',
-      out.status !== 'NEED_FACTS'
-        && top3[0] === '84129090'
-        && String(top3[0]).length === 8,
+      'OZV-1325 đầu lắc HOI 7307, đầu ra gọn: 84129090 vẫn tới tay khách ở vị trí thứ hai',
+      out.status === 'NEED_FACTS' && top3[0] === '730799' && top3[1] === '84129090',
       { status: out.status, top3, gates: (out.engine?.gates || []).slice(-4) },
     );
   }
 }
 
-// ── OZV-1326: bàn ga TFS-1 (2 mét) — earlyExit/HOI 853650 → đôn 85365099 ──
-// Prod 17/11 ×2 classify «bàn ga tfs-1 (2 mét)»:
-//   lượt 1 NEEDS_EXPERT · CHOT 85365099 (đúng lá) nhưng bị CAU_TRICH/NHOM_CHUA_KIEM;
-//   lượt 2 NEED_FACTS · earlyExitHoi hs=853650 (hỏi điện áp công tắc).
+// ── OZV-1326: bàn ga TFS-1 (2 mét) — hồ sơ có 85365099, không nạp 8452/8708 ──
 // Shop VN: TFS-1/TFS-01 = công tắc bàn đạp chân dây 2m (250V/10A) — alias Oz «cong tac ban dap» → 85365099.
 {
   const TEN_TFS = 'bàn ga tfs-1 (2 mét)';
@@ -1276,41 +951,11 @@ const R1_AR_SAI_8421 = {
       g.codes8,
     );
   }
-
-  {
-    const saved = llmTier.callLLMJson;
-    llmTier.callLLMJson = async () => ({ json: R1_TFS_853650 });
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_TFS, model: 'TFS-1' }, { mic: false, crossCheck: false, timeoutMs: 8000 });
-    } finally {
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1326 bàn ga TFS earlyExit/HOI 853650: đôn 85365099 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '85365099',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1326 bàn ga TFS: top3 không còn 8452*/8708*',
-      top3.every((h) => !/^(8452|8708)/.test(String(h))),
-      top3,
-    );
-    check(
-      'OZV-1326 bàn ga TFS: có trade-synonyms-promote → 85365099',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '85365099')
-        || top3[0] === '85365099',
-      gates.slice(-4),
-    );
-  }
 }
 
 // ── OZV-1332: bóng đèn LED đuôi E27 — hết rơi 94054290 / 85391010 ──
 // Prod 17/11 suggest «bóng đèn led tròn đuôi e27» → REVIEW 94054290 (bộ đèn LED loại khác).
 // Biểu 8539.52.10 = bóng LED loại đầu đèn ren xoáy (đuôi E27).
-// Mock giống OZV-1326: AI đúng nhóm 8539.52 nhưng kẹt HOI/lá sai + nhiễu 9405/853910 → chotSom đôn 85395210.
 {
   const TEN_LED = 'bóng đèn led tròn đuôi e27';
   const R1_LED_853952 = {
@@ -1355,42 +1000,11 @@ const R1_AR_SAI_8421 = {
       g.codes8,
     );
   }
-
-  {
-    const saved = llmTier.callLLMJson;
-    llmTier.callLLMJson = async () => ({ json: R1_LED_853952 });
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_LED }, { mic: false, crossCheck: false, timeoutMs: 8000 });
-    } finally {
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1332 bóng LED E27: đôn 85395210 (không NEED_FACTS lệch 94.05)',
-      out.status !== 'NEED_FACTS' && top3[0] === '85395210',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1332 bóng LED E27: top3 không còn 9405*/853910*',
-      top3.every((h) => !/^(9405|853910)/.test(String(h))),
-      top3,
-    );
-    check(
-      'OZV-1332 bóng LED E27: có trade-synonyms-promote → 85395210',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '85395210')
-        || top3[0] === '85395210',
-      gates.slice(-4),
-    );
-  }
 }
 
 
-// ── OZV-1333: vỏ chụp loa (nón loa) nhựa — earlyExit/HOI 851890 → đôn 85189090 ──
+// ── OZV-1333: vỏ chụp loa (nón loa) nhựa — hồ sơ có 85189090, không nạp 3926 ──
 // GĐ đo 17/11: POST /api/suggest «vỏ chụp loa bằng nhựa tổng hợp» → REVIEW top1 39269099.
-// Mock giống OZV-1326: AI đúng nhóm 8518.90 nhưng kẹt HOI/lá 6 số + nhiễu 3926/851829
-// → chotSom đôn 85189090; avoid loại 3926* khỏi hồ sơ.
 {
   const TEN_LOA = 'vỏ chụp loa bằng nhựa tổng hợp (nón loa)';
   const R1_LOA_851890 = {
@@ -1435,42 +1049,11 @@ const R1_AR_SAI_8421 = {
       g.codes8,
     );
   }
-
-  {
-    const saved = llmTier.callLLMJson;
-    llmTier.callLLMJson = async () => ({ json: R1_LOA_851890 });
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_LOA }, { mic: false, crossCheck: false, timeoutMs: 8000 });
-    } finally {
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1333 nón loa earlyExit/HOI 851890: đôn 85189090 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '85189090',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1333 nón loa: top3 không còn 3926*',
-      top3.every((h) => !String(h).startsWith('3926')),
-      top3,
-    );
-    check(
-      'OZV-1333 nón loa: có trade-synonyms-promote → 85189090',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '85189090')
-        || top3[0] === '85189090',
-      gates.slice(-4),
-    );
-  }
 }
 
 
 
-// ── OZV-1336: cốc giữ nhiệt chân không — earlyExit/HOI 961700 → đôn 96170010 ──
-// Prod 17/11: POST /api/classify «cốc giữ nhiệt chân không (bình chân không hoàn c…)»
-// → NEED_FACTS earlyExitHoi hs=961700. Mục mới chotSom → đôn 8 số 96170010.
+// ── OZV-1336: cốc giữ nhiệt chân không — hồ sơ có 96170010, không nạp 7323/8516 ──
 {
   const TEN_COC = 'cốc giữ nhiệt chân không (bình chân không hoàn c';
   const R1_COC_961700 = {
@@ -1521,40 +1104,9 @@ const R1_AR_SAI_8421 = {
       g.codes8,
     );
   }
-
-  {
-    const saved = llmTier.callLLMJson;
-    llmTier.callLLMJson = async () => ({ json: R1_COC_961700 });
-    let out;
-    try {
-      out = await classifyLoop({ tenHang: TEN_COC }, { mic: false, crossCheck: false, timeoutMs: 8000 });
-    } finally {
-      llmTier.callLLMJson = saved;
-    }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1336 cốc chân không earlyExit/HOI 961700: đôn 96170010 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '96170010',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1336 cốc chân không: top3 không còn 7323*/8516*',
-      top3.every((h) => !String(h).startsWith('7323') && !String(h).startsWith('8516')),
-      top3,
-    );
-    check(
-      'OZV-1336 cốc chân không: có trade-synonyms-promote → 96170010',
-      gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '96170010')
-        || top3[0] === '96170010',
-      gates.slice(-4),
-    );
-  }
 }
 
-// ── OZV-1349: cảm biến quang FT-S13 24V — NEED_FACTS 853650/903180 → đôn 85365051 ──
-// GĐ đo 18/11: «cảm biến quang FT-S13 24V» → NEED_FACTS dừng 853650 (~57s, LLM timeout).
-// TB 18181/TB-CHQ + bảng 8536: photoelectric switch <16A → 85365051; chotSom bỏ vòng LLM.
+// ── OZV-1349: cảm biến quang FT-S13 24V — hồ sơ có 85365051, không nạp 9031/8541 ──
 {
   const TEN_FT = 'cảm biến quang FT-S13 24V';
   const R1_FT_853650 = {
@@ -1605,38 +1157,93 @@ const R1_AR_SAI_8421 = {
       g.codes8,
     );
   }
+}
 
-  {
+// ── #3221: từ điển không đè mã AI ──
+// Bo mạch chủ RK3566 ghi cổng "RS232/RS485" khớp mục "card chuyển đổi cổng" (84718010, loại hẳn 847330). AI nói đúng 84733010 thì mã đầu phải là 84733010.
+{
+  let luotAi = 0;
+  const chay = async (tenHang, hs, decision = 'CHOT', alternatives = []) => {
     const saved = llmTier.callLLMJson;
-    llmTier.callLLMJson = async () => ({ json: R1_FT_853650 });
-    let out;
+    const queue = [
+      {
+        product: { nameVi: tenHang, purpose: '', mechanism: null, material: null, form: null, evidence: {} },
+        hypotheses: [{ chapter: hs.slice(0, 2), heading4: hs.slice(0, 4), subheading6: hs.slice(0, 6), why: 'stub', confidence: 85 }],
+        verify: { searchVi: [tenHang], codes8: hs.length === 8 ? [hs] : [], micQuery: null, unknowns: [] },
+      },
+    ];
+    const r2 = {
+      decision, hs, confidence: 85, reason: 'stub', basis: [{ stream: 'SAN_PHAM', claim: 'tên hàng', evidence: tenHang }], conditions: [], alternatives, questions: [],
+    };
+    luotAi = 0;
+    llmTier.callLLMJson = async () => { luotAi += 1; return { json: queue.shift() || r2 }; };
     try {
-      out = await classifyLoop({ tenHang: TEN_FT }, { mic: false, crossCheck: false, timeoutMs: 8000 });
+      return await classifyLoop({ tenHang }, { mic: false, crossCheck: false, timeoutMs: 5000 });
     } finally {
       llmTier.callLLMJson = saved;
     }
-    const top3 = (out.results || []).map((r) => r.hs);
-    const gates = out.engine?.gates || [];
-    check(
-      'OZV-1349 FT-S13 earlyExit/HOI 853650: đôn 85365051 (không NEED_FACTS)',
-      out.status !== 'NEED_FACTS' && top3[0] === '85365051',
-      { status: out.status, top3, next: out.nextAction, gates: gates.slice(-4) },
-    );
-    check(
-      'OZV-1349 FT-S13: top3 không còn 9031*/8541*',
-      top3.every((h) => !String(h).startsWith('9031') && !String(h).startsWith('8541')),
-      top3,
-    );
-    check(
-      'OZV-1349 FT-S13: earlyExitTradeChotSom hoặc promote → 85365051',
-      gates.some((g) => g.earlyExitTradeChotSom === true && g.hs === '85365051')
-        || gates.some((g) => g.note === 'trade-synonyms-promote' && g.to === '85365051')
-        || top3[0] === '85365051',
-      gates.slice(-4),
-    );
-  }
-}
+  };
+  const ma = (o) => (o.results || []).map((r) => r.hs);
 
+  const coCong = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010');
+  check('#3221 bo mạch chủ có cổng RS232: giữ 84733010 của AI', ma(coCong)[0] === '84733010' && coCong.status === 'REVIEW', { status: coCong.status, ma: ma(coCong) });
+  check(
+    '#3221 bo mạch chủ: 84718010 chỉ là mã thay thế, ghi rõ theo từ điển',
+    ma(coCong)[1] === '84718010' && coCong.results[1].source === 'trade-synonyms' && /^Theo từ điển tên thương mại: Card mở rộng/.test(coCong.results[1].reason),
+    coCong.results?.[1],
+  );
+  const khongCong = await chay('Bo mạch chủ RK3566', '84733010');
+  check('#3221 ca ngược, tên không có cụm của từ điển: 84733010, không có 84718010', ma(khongCong)[0] === '84733010' && !ma(khongCong).includes('84718010'), ma(khongCong));
+  check('#3221 cụm của từ điển không hạ, không nâng độ tin mã AI', coCong.results[0].confidence === khongCong.results[0].confidence && coCong.results[1].confidence === null, coCong.results.map((r) => r.confidence));
+  const cardThat = await chay('Card PCI-E sang RS232', '84718010');
+  check('#3221 ca ngược, đúng là card cổng và AI cùng ý từ điển: 84718010 đứng đầu, một lần', ma(cardThat)[0] === '84718010' && ma(cardThat).filter((h) => h === '84718010').length === 1, ma(cardThat));
+  const cardKhac = await chay('Card PCI-E sang RS232', '85176243');
+  check('#3221 ca ngược, mã AI khác mã ưu tiên nhưng không bị từ điển loại: không chèn mã từ điển', ma(cardKhac)[0] === '85176243' && !ma(cardKhac).includes('84718010'), ma(cardKhac));
+
+  const themMa = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010', 'CHOT', [{ hs: '84719090', whyNot: 'x' }]);
+  check('#3221 mã từ điển chèn thêm không xoá mã thay thế khác của AI', ma(themMa).join() === '84733010,84718010,84719090', ma(themMa));
+  const haiMuc = await chay('Tủ PLC có biến tần', '85371012');
+  check('#3221 hai mục từ điển loại mã của nhau: không chèn mã đang bị loại', ma(haiMuc).join() === '85371012', ma(haiMuc));
+
+  // Từ điển không được chốt mã trước khi hỏi AI. Trước đây bốn tên này khớp cụm "bơm ly tâm", "điện trở nhiệt" và ra thẳng 84137042, 85168090.
+  for (const [ten, hs] of [
+    ['Phớt máy bơm ly tâm trục đứng', '84842000'],
+    ['Đầu bơm ly tâm', '84139140'],
+    ['Điện trở nhiệt NTC', '85334000'],
+    ['cốc giữ nhiệt chân không (bình chân không)', '96170010'],
+  ]) {
+    const kq = await chay(ten, hs);
+    check(`#3221 "${ten}": có hỏi AI và trả đúng mã AI chọn ${hs}`, luotAi >= 2 && ma(kq)[0] === hs, { luotAi, status: kq.status, ma: ma(kq) });
+  }
+  const bomHoi = await chay('Máy bơm ly tâm', '841370', 'HOI');
+  check('#3221 "Máy bơm ly tâm" chưa rõ chạy điện, cỡ cửa hút: hỏi khách, không chốt 84137042', luotAi >= 2 && bomHoi.status === 'NEED_FACTS' && ma(bomHoi)[0] !== '84137042', { luotAi, status: bomHoi.status, ma: ma(bomHoi) });
+
+  // AI đã tự nêu mã của từ điển và nói vì sao không chọn: giữ lời AI, mỗi mã một lần. Nhóm chưa kiểm (7326) không vào kết quả theo mã AI.
+  const lyDo = 'Bo mạch chủ là bộ phận máy tính, không phải card cắm khe mở rộng';
+  const aiNeu = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010', 'DE_XUAT', [{ hs: '84718010', whyNot: lyDo }, { hs: '73269099', whyNot: 'x' }]);
+  check('#3221 AI đã nêu 84718010: giữ lý do của AI, không chèn bản của từ điển', aiNeu.results[1]?.hs === '84718010' && aiNeu.results[1].reason.startsWith(lyDo) && aiNeu.dossier.alternatives.filter((a) => a.hs === '84718010').length === 1, aiNeu.results);
+  check('#3221 lý do soát không lặp mã', aiNeu.review.reasons.join(' ').split('84718010').length === 2, aiNeu.review);
+  check('#3221 mã AI nêu ở nhóm chưa kiểm không lọt vào kết quả', !ma(aiNeu).includes('73269099'), ma(aiNeu));
+
+  // Từ điển loại cả nhóm 4 số thì nhóm đó không vào hồ sơ vòng 2. AI vẫn chọn nhóm đó thì mã AI phải tới tay khách kèm cờ chưa chốt, không biến mất.
+  const camNhom = await chay('Switchgear copper busbar 630A', '85359090');
+  check('#3221 AI chọn nhóm bị từ điển loại (8535): mã AI còn trong kết quả, chuyển người xem', ma(camNhom)[0] === '85359090' && camNhom.status === 'NEEDS_EXPERT' && ma(camNhom)[1] === '85372011', { status: camNhom.status, ma: ma(camNhom) });
+
+  // HS_GOI_CAY_BIEU bật: từ điển không giấu nhóm nào khỏi AI ở cả hai vòng; AI chọn trái từ điển thì báo người xem, giữ độ tin; máy không tự chốt dòng từ điển ghi là hay nhầm.
+  const { timTruoc } = require('../lib/tim-truoc.js'); const nhomVong1 = async (ten) => (await timTruoc({ tenHang: ten })).khoi;
+  const cardTat = await nhomVong1('Card mạng LAN PCIe RJ45');
+  process.env.HS_GOI_CAY_BIEU = 'on';
+  try {
+    const cardBat = await nhomVong1('Card mạng LAN PCIe RJ45');
+    check('bật HS_GOI_CAY_BIEU: khối ứng viên vòng 1 có lại nhóm từ điển từng giấu; tắt thì như cũ', /Nhóm 8473/.test(cardBat) && !/Nhóm 8473/.test(cardTat), cardBat);
+    const trai = await chay('Bo mạch chủ RK3566 có cổng RS232/RS485', '84733010'); const thuan = await chay('Card PCI-E sang RS232', '84718010');
+    check('bật HS_GOI_CAY_BIEU, AI chọn trái từ điển: báo người xem, nêu mã từ điển, giữ độ tin; AI thuận từ điển thì không báo', trai.review.needed === true && ma(trai).join() === '84733010,84718010' && /84718010/.test(trai.review.reasons.join()) && trai.results[0].confidence === coCong.results[0].confidence && !/Từ điển tên thương mại/.test((thuan.review?.reasons || []).join()), { trai: trai.review, thuan: thuan.review });
+    const haiMucBat = await chay('Tủ PLC có biến tần', '85371012');
+    check('bật HS_GOI_CAY_BIEU, từ điển không có mã nào để nêu: vẫn báo người xem', haiMucBat.review.needed === true && ma(haiMucBat).join() === '85371012', haiMucBat.review);
+    const thep = await chay('Thép không hợp kim cán phẳng dạng cuộn cán nguội (cold rolled steel strip in coil, SPCC-4B), chiều dày 1 mm, chiều rộng 450 mm (dưới 600 mm)', '720916', 'HOI', [{ hs: '72091610', whyNot: 'x' }]);
+    check('bật HS_GOI_CAY_BIEU: AI còn hỏi thì máy không tự chốt dòng từ điển ghi là hay nhầm (thép dải khổ 450 mm)', ma(thep)[0] !== '72091610', ma(thep));
+  } finally { delete process.env.HS_GOI_CAY_BIEU; }
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

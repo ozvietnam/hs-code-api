@@ -53,24 +53,6 @@ def lech_kho_cu(muc):
     return cu, ket, chua, sot
 
 
-def lech_truong_sen(cu):
-    h = doc('data/chu-giai-heading.json')
-    theo = defaultdict(list)
-    for e in cu:
-        for h4 in dict.fromkeys(c[:4] for c in e['ma']):
-            theo[h4].append(e)
-    co = {k for k, v in h.items() if isinstance(v, dict) and v.get('sen')}
-    giong = khac = 0
-    lech = []
-    for k in sorted(co | set(theo)):
-        t = '\n\n'.join(f"[{', '.join(f'{c[:4]}.{c[4:6]}.{c[6:]}' for c in e['ma'])}] {e['tieuDe']}: {e['noiDung']}" for e in theo.get(k, []))
-        if k in co and t == h[k]['sen']:
-            giong += 1
-        else:
-            lech.append((k, k in co, k in theo))
-    return len(co), giong, lech
-
-
 def dong_sen(muc):
     t = doc('data/tax.json')
     theo_ma = defaultdict(list)
@@ -115,8 +97,6 @@ def main():
     print('   mục gốc có, kho cũ không có:', [m['so'] for m in sot])
     for c in chua:
         print('  ', c[0], '|', ' '.join(cham(x) for x in c[1]), '| tr.', c[2], '|', c[3])
-    n, g, l = lech_truong_sen(cu)
-    print(f'== trường .sen: {n} nhóm, {g} nhóm dựng lại từ sen-2022.json giống từng ký tự; lệch:', l)
     ds = dong_sen(muc)
     print('== dòng (SEN):', len(ds), dict(Counter(x[2] for x in ds)))
     for x in ds:

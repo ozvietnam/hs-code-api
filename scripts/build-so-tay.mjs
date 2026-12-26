@@ -87,8 +87,7 @@ function promptFor(h4, sources) {
 }
 
 function pickHeadings() {
-  const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chu-giai-heading.json'), 'utf8'));
-  const all = Object.keys(H).filter((h) => !h.startsWith('98')).sort();
+  const all = [...require('../lib/hs-tree.js').tree().nodes.values()].filter((n) => n.cap === 4 && !n.id.startsWith('98')).map((n) => n.id).sort();
   let list = [];
   if (argv.all) list = all;
   if (typeof argv.nhom === 'string') list = argv.nhom.split(',').map((x) => x.replace(/\D/g, '').slice(0, 4));

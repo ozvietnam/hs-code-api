@@ -231,10 +231,6 @@ const LENH_CU_265 = [
   "node scripts/test-chapter-declaration-fields.mjs",
   "node scripts/test-declaration-group-853650.mjs",
   "node scripts/test-b1b-web.mjs",
-  "node scripts/test-a3-early-exit-loa-coc.mjs",
-  "node scripts/test-a3-early-exit-led-e27.mjs",
-  "node scripts/test-a3-early-exit-may-bom.mjs",
-  "node scripts/test-engine-loop-chot-som-trade.mjs",
   "node scripts/test-engine-loop-unknowns.mjs",
   "node scripts/test-engine-loop-b1b.mjs",
   "node scripts/test-kdtv-010124.mjs",
@@ -393,8 +389,6 @@ ca(
 const MIEN_TRU_MO_COI = {
   'test-isolate-data.mjs':
     'Đồ dùng chung, không phải cổng: import side-effect đặt HS_DATA_DIR sang thư mục tạm, 0 ca kiểm, được 263 tệp khác import.',
-  'test-a3-early-exit-coc-latency.mjs':
-    'ĐỎ ngưỡng thời gian: wall < 2000 ms, đo 2648 ms trên Windows (6 pass / 1 fail). Không nới ngưỡng — QT quyết (#1850).',
   'test-do-do-thi-gd2.mjs':
     'ĐỎ ngân sách thời gian nội bộ subMs < 30000, đo 75405 ms cho 2 lượt (13 pass / 1 fail). Nhãn "chạy nhanh < 15s" trong tệp không đúng trên máy đo. Không nới ngưỡng — QT quyết.',
 };

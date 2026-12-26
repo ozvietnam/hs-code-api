@@ -5,7 +5,7 @@ const { requireAuthOrPublicLlm } = require('../lib/public-llm');
 const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { setCors, handleOptions } = require('../lib/cors');
 const { describeProduct } = require('../lib/describe-core');
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { locDauRaKhach, gonGiaiTrinh } = require('../lib/dau-ra-khach');
 const { buildDeclarationSheet } = require('../lib/declaration-sheet');
 const { validateDisputeInput, soanHoSoGiaiTrinh } = require('../lib/dispute-draft');
 const { validateInput: validateSourcingInput, runSourcingAssist } = require('../lib/mkt-sourcing');
@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
   // POST /api/mkt/sourcing-assist (rewrite → ?mode=sourcing): trợ lý Tìm nguồn của oz-mkt. KÍN — CHỈ khoá dịch vụ,
   // không qua requireAuthOrPublicLlm, không nhận HS_API_TOKEN. Rẽ nhánh TRƯỚC mọi cổng công khai.
   if (mode === 'sourcing') return sourcingAssist(req, res);
-  locDauRaKhach(req, res);
+  locDauRaKhach(req, res, mode === 'dispute' ? gonGiaiTrinh : undefined);
   // POST /api/ho-so (rewrite → ?mode=ho_so, L1-5d #648): hồ sơ phân loại. KÍN — chỉ khoá dịch vụ, withHangHoa theo cờ OZV-754.
   if (mode === 'ho_so') return hoSo(req, res);
   if ((mode === 'sheet' || mode === 'dispute') ? requireAuth(req, res) : requireAuthOrPublicLlm(req, res)) return;

@@ -5,7 +5,7 @@ const { demLuotCongKhai } = require('../lib/public-llm-meter');
 const { withEvalHoldout, wantsEvalHoldout } = require('../lib/holdout');
 const { setCors, handleOptions } = require('../lib/cors');
 const { suggestCore, FALLBACK_PROMPT } = require('../lib/suggest-core');
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { getCandidateEvidence } = require('../lib/suggest-candidates');
 const { callLLMJson } = require('../lib/llm-tier');
 const { buildEvidenceTrace } = require('../lib/suggest-evidence');
@@ -91,7 +91,7 @@ async function handleSuggest(req, res) {
 
   const facts = body?.facts && typeof body.facts === 'object' && !Array.isArray(body.facts) ? body.facts : {};
 
-  const out = await suggestCore({ description, topCandidates, topReranked, facts }, { started });
+  const out = await suggestCore({ description, topCandidates, topReranked, facts }, { started, choKhach: laKhach(req) });
   if (out.code === 200) {
     const { hasAuthorizationHeader } = require('../lib/auth');
     const { publicLlmEnabled } = require('../lib/public-llm');

@@ -135,7 +135,7 @@ const out = {
   },
   howToUse:
     'Lấy cụm từ trên xuống. Với mỗi cụm: đọc chú giải nhóm liên quan trong ' +
-    'data/chu-giai-heading.json, xác định DỮ KIỆN phân biệt, rồi soạn bảng vào ' +
+    'data/luat-goc/nhom.jsonl, xác định DỮ KIỆN phân biệt, rồi soạn bảng vào ' +
     'data/conflict-tables.json theo mẫu có sẵn (mỗi rule cần gir + reasonVi + source). ' +
     'Người ngoài đóng góp qua data/community/ — xem CONTRIBUTING.md.',
   clusters: ranked,

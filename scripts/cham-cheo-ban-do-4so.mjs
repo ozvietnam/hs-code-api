@@ -32,10 +32,12 @@ if (co('--lo-tiep')) {
     if (!fs.existsSync(path.join(DIR, `${h}.json`))) { console.error(`${h}: chưa nạp, bỏ qua`); continue; }
     const b = doc(h);
     L.push(`######## NHÓM ${h} ########`, `Tên: ${B.tenNhom ? B.tenNhom(h).vi : ''}`, '```json', JSON.stringify({ kieuNhom: b.kieuNhom, hoSo: b.hoSo, canh: b.canh, khongChac: b.khongChac }, null, 1), '```', '--- Đoạn luật mà các căn cứ trích (để đối chiếu nghĩa, không chỉ chữ):');
-    const ids = new Set();
-    for (const t of Object.values(b.hoSo || {})) for (const x of t) ids.add(x.nguon);
-    for (const c of b.canh || []) for (const cc of c.canCu || []) ids.add(cc.nguon);
-    for (const id of [...ids].sort()) L.push(`[${id}] ${(B.vanBanTheoId(id)[0] || '(không còn trong kho)').slice(0, 900)}`);
+    const ids = new Map(); // id nguồn → một câu trích của nó, để tìm đúng đoạn in trong chú giải của nhóm
+    for (const x of [...Object.values(b.hoSo || {}).flat(), ...(b.canh || []).flatMap((c) => c.canCu || [])]) ids.set(x.nguon, x.trich);
+    for (const [id, trich] of [...ids].sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
+      const doan = id.startsWith('ct.') ? B.doanChiTiet(id.slice(3, 7)).find((d) => B.trichNguyenVan(trich, d.vanBan))?.vanBan : B.vanBanTheoId(id)[0];
+      L.push(`[${id}] ${(doan || '(không còn trong kho)').slice(0, 900)}`);
+    }
     L.push('');
   }
   process.stdout.write(`${L.join('\n')}\n`);

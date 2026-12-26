@@ -72,7 +72,7 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   check('bật cờ: ghiCache kết quả không mã / thiếu AI ⇒ false', (await cc.ghiCache(kR, 'v1', LOI_LLM, { db: pglite })) === false && (await cc.ghiCache(kR, 'v1', THIEU_AI, { db: pglite })) === false && (await dem()) === 0);
   check('bật cờ: ghiCache REVIEW có mã ⇒ ghi, phien_ban mang dấu động cơ',
     (await cc.ghiCache(kV, 'v1', REVIEW, { db: pglite })) === true
-    && (await pglite.query('SELECT phien_ban FROM classify_cache')).rows[0].phien_ban === 'v1|dc:aaaaaaaaaaaa');
+    && (await pglite.query('SELECT phien_ban FROM classify_cache')).rows[0].phien_ban.startsWith('v1|dc:aaaaaaaaaaaa|'));
   const tram = await cc.docCache(kV, 'v1', { db: pglite });
   check('bật cờ: cùng dữ liệu + cùng động cơ ⇒ trúng', tram && tram.results[0].hs === '84717020');
 
@@ -111,11 +111,23 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   check('có commit ⇒ dấu "dc:<commit>" (cùng nguồn với engineVersion)', /^dc:[0-9a-f]{7,12}$/.test(d3) || /^ma:/.test(d3), d3);
 }
 
+// ── 4b. Đổi công tắc trên cùng bản mã ⇒ kết quả cũ hết hiệu lực (#3383) ──
+{
+  const cu = process.env.HS_TIM_TRUOC;
+  const khi = (v) => { if (v === undefined) delete process.env.HS_TIM_TRUOC; else process.env.HS_TIM_TRUOC = v; return cc.phienBanHieuLuc('v1'); };
+  const [on, onHan, lai, tat] = [khi('on'), khi('on-han'), khi('on'), khi(undefined)];
+  check('đổi HS_TIM_TRUOC: khoá hiệu lực đổi theo, đặt lại giá trị cũ thì khoá như cũ', on !== onHan && on === lai && tat !== on, [on, onHan, lai, tat]);
+  const doiMau = ['LOOP_GEMINI_MODEL', 'MINIMAX_MODEL', 'LLM_STEP_DOI_CHIEU'].map((k) => { const cuK = process.env[k]; process.env[k] = 'mau-khac'; const kq = khi(undefined); if (cuK === undefined) delete process.env[k]; else process.env[k] = cuK; return kq; });
+  const khoaCu = process.env.HS_DATABASE_URL; process.env.HS_DATABASE_URL = 'x'; const biMat = khi(undefined); if (khoaCu === undefined) delete process.env.HS_DATABASE_URL; else process.env.HS_DATABASE_URL = khoaCu;
+  check('đổi mô hình thì khoá đổi; CA NGƯỢC: biến bí mật không vào khoá', doiMau.every((x) => x !== tat) && biMat === tat);
+  khi(cu);
+}
+
 // ── 5. Đầu-cuối handler: lượt RETRY không bị trả lại ở lượt gọi lại ──────────────────────────────────────────
 {
   const lib = require('../lib/classify.js');
-  const traLoi = [];
-  lib.classify = async () => structuredClone(traLoi.shift());
+  const traLoi = []; const lich = []; // `lich`: các câu đã hỏi mà động cơ nhận được ở từng lượt
+  lib.classify = async (_attrs, opts) => { lich.push(opts?.lichSuLuot); return structuredClone(traLoi.shift()); };
   const handler = require('../api/classify.js');
   console.error = () => {};
   console.warn = () => {};
@@ -146,6 +158,23 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   check('tắt cờ (như máy thật): gọi lại sau RETRY ⇒ nhận lại đúng RETRY từ đệm (lỗi đã đo, chỉ ghi nhận)',
     b1.json.nextAction?.type === 'RETRY' && b2.json.cached === true && b2.json.nextAction?.type === 'RETRY');
   traLoi.length = 0;
+
+  // ── 6. Mất bộ nhớ giữa hai lượt: câu đã hỏi lấy lại từ đệm; không lấy lại được thì kết quả lượt đó không được đệm ──
+  process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
+  const { _xoaBoNhoChoTest } = require('../lib/doc-tra-loi-bo-sung.js');
+  lich.length = 0;
+  traLoi.push(NEED_FACTS, REVIEW);
+  const c = { ...body, tenHang: 'Quạt bàn' };
+  await goi(c); _xoaBoNhoChoTest(); await goi({ ...c, tenHang: 'Quạt bàn | Bổ sung: 45W' });
+  check('mất bộ nhớ: câu đã hỏi ở lượt trước lấy lại từ đệm', lich[1]?.[0]?.questions?.[0]?.cau === 'Công suất?', JSON.stringify(lich[1]));
+  for (const la of [{ tenHang: 'Quạt trần | Bổ sung: 45W' }, { tenHang: 'Quạt cây', facts: [{ key: 'phanNhom6:8414', valueVi: 'Bơm chân không' }] }]) {
+    traLoi.splice(0, 9, REVIEW, REVIEW); lich.length = 0; await goi({ ...c, ...la }); const d2 = await goi({ ...c, ...la });
+    check(`mất bộ nhớ, không lấy lại được: kết quả không vào đệm (${la.tenHang})`, d2.json.cached === undefined && lich.length === 2, JSON.stringify([d2.json.cached, lich.length]));
+  }
+  // Đệm hỏng: mỗi lần hỏi là một lần chờ quá hạn (2 giây trên máy thật), nên hỏng một lần thì thôi hỏi cả lượt đó.
+  let soDoc = 0; cc.ganDbChoTest({ async query(sql) { if (/^\s*SELECT/i.test(sql)) soDoc += 1; throw Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' }); } });
+  traLoi.splice(0, 9, REVIEW); const hong = await goi({ ...c, tenHang: 'Quạt hơi nước | Bổ sung: 45W | Bổ sung: hàng mới | Bổ sung: đi tàu' });
+  check('đệm hỏng, ba lần bổ sung: vẫn ra kết quả, chỉ hỏi đệm một lần', hong.json.status === 'REVIEW' && soDoc === 1, JSON.stringify([hong.json.status, soDoc]));
 }
 
 cc.ganDbChoTest(null);

@@ -22,6 +22,12 @@ const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, c
 function mockRes() {
   return { _s: 0, _j: null, setHeader() {}, getHeader() { return undefined; }, status(c) { this._s = c; return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
 }
+/** Cỡ phản hồi để so với trần. Lưu ý độ phủ (coverage.caveats) không tính vào trần, đổi lại tự nó phải ngắn: tối đa 200 ký tự. */
+function coTran(j) {
+  const luuY = JSON.stringify(j?.coverage?.caveats || []).length - 2;
+  return luuY > 200 ? Infinity : JSON.stringify(j).length - luuY;
+}
+
 async function get(query) {
   const res = mockRes();
   await handler({ method: 'GET', url: '/api/notes', query, headers: { authorization: 'Bearer test-token' } }, res);
@@ -331,7 +337,7 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
   for (const h4 of dsNhom4) {
     const r = await get({ hs: h4 });
     const j = r._j || {};
-    const len = JSON.stringify(j).length;
+    const len = coTran(j);
     if (len <= 15000) soDuoi15k += 1;
     if (len > 29500) soVuotTran += 1;
     if ((j.nutLuat || []).some((n) => 'nguyenVan' in n || 'cau' in n)) soLapChuNut += 1;
@@ -435,7 +441,7 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
       && stLt.every((e, idx) => (!e.sangNhom || g.loaiTru[idx]?.sangNhom === e.sangNhom)
         && (!e.trich || g.loaiTru[idx]?.trich === e.trich));
     if (!okLt) thieuLoaiTru += 1;
-    if (raw.length > 5800) {
+    if (coTran(g) > 5800) {
       if ((g?.boMuc || []).some((b) => ['phamVi', 'dieuKienVao', 'tieuChi6', 'dong8', 'chuGiaiChuongPhan'].includes(b.loai))
         && !g?.phamVi && !g?.dieuKienVao && !g?.tieuChi6 && !g?.dong8 && !g?.chuGiaiChuongPhan) {
         vuotTranDoLoaiTru += 1;
@@ -455,6 +461,13 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     soTayNhom.length >= 1269 && thieuLoaiTru === 0 && catCauChu === 0 && loiBoMucLink === 0 && vuotTranKhongPhaiLoaiTru === 0,
     { soTayNhom: soTayNhom.length, thieuLoaiTru, catCauChu, loiBoMucLink, vuotTranDoLoaiTru, vuotTranKhongPhaiLoaiTru, maxGonSoTay });
 
+  // #3370: lưu ý "kho chưa có phụ lục…" không được làm mất mục hay nút luật nào của câu trả lời, cũng không đổi coverage.complete.
+  {
+    const g3301 = (await get({ hs: '3301', gon: '1' }))._j;
+    const d4414 = (await get({ heading: '4414' }))._j;
+    check('#3370 33.01 bản gọn có lưu ý mà vẫn giữ mục dong8 và coverage.complete; 44.14 vẫn đủ 35 nút luật', g3301.coverage.caveats.length === 1 && Array.isArray(g3301.dong8) && g3301.dong8.length > 0 && g3301.coverage.complete === true && d4414.coverage.caveats.length === 1 && d4414.nutLuat.length === 35 && d4414.coverage.complete === true, { mucGon: Object.keys(g3301), soNut: d4414.nutLuat.length });
+  }
+
   // Quét toàn bộ 97 chương (?chapter=NN&gon=1) + ?chapter=NN&capDo=day_du&gon=1 + ?hs=<ma>&level=SECTION&gon=1: không rỗng chain, không giả chuaCoSoTay, không link 404
   const chList = [...khoToanBieu.chuongNodes.keys()].sort();
   let vuotGonChuong = 0;
@@ -468,12 +481,12 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     const g = (await get({ chapter: ch, gon: '1' }))._j;
     const raw = JSON.stringify(g);
     if (raw.length > maxGonChuong) maxGonChuong = raw.length;
-    if (raw.length > 5800) vuotGonChuong += 1;
+    if (coTran(g) > 5800) vuotGonChuong += 1;
     if (raw.includes('rút gọn gon=1')) catChuChuong += 1;
 
     const gDayDu = (await get({ chapter: ch, capDo: 'day_du', gon: '1' }))._j;
     if (gDayDu?.chuaCoSoTay) giaChuaSoTay += 1;
-    if (!Array.isArray(gDayDu?.chain) || gDayDu.chain.length === 0 || JSON.stringify(gDayDu).length > 5800) rongChainDayDu += 1;
+    if (!Array.isArray(gDayDu?.chain) || gDayDu.chain.length === 0 || coTran(gDayDu) > 5800) rongChainDayDu += 1;
     for (const u of [gDayDu?.dayDu, ...(gDayDu?.boMuc || []).map((b) => b.cachLay)].filter(Boolean)) {
       const f = await get(Object.fromEntries(new URL(`https://local${u}`).searchParams.entries()));
       if (f._s !== 200 || !f._j?.found) loiLinkDayDu += 1;

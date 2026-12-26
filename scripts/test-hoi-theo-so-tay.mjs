@@ -323,6 +323,118 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   check('động cơ (dựng lại lượt thật 21/11 18:27, ra 848120): BẬT → câu theo sổ, không hỏi phân nhóm 84.81, không hỏi van trượt hơi nước, có đường kính trong, không còn "điện áp cuộn dây"', bat.out.results?.[0]?.hs === '848120' && bat.out.nextAction?.canCuCauHoi === 'so-tay' && !qs.some((q) => q.loai === 'PHAN_NHOM_6' || q.loai === 'PHAN_BIET_NHOM') && qs.some((q) => /[Đđ]ường kính trong/.test(q.questionVi)) && !qs.some((q) => /điện áp cuộn dây|Van trượt/i.test(q.questionVi)) && qs.length <= 4, { hs: bat.out.results?.[0]?.hs, cc: bat.out.nextAction?.canCuCauHoi, qs: qs.map((q) => q.questionVi), ly: bat.out.hoiTheoSoTay });
 }
 
+// 7b) Vòng 2 KHÔNG RA MÃ NÀO (ca BP-06, máy thật 25/12: 3 trên 6 lượt trả NEEDS_EXPERT, không mã, không câu hỏi). Không có mã thì phải có câu hỏi nếu AI đã
+//     nêu điều còn thiếu (ADR-0004, B0); AI lỗi, hết giờ thì vẫn báo như cũ.
+{
+  const CANH = 'Cánh khuấy bằng thép không gỉ, chỉ dùng cho máy khuấy trộn công nghiệp thuộc nhóm 84.79';
+  const r1 = (nhom, unknowns = []) => ({
+    product: { nameVi: 'cánh khuấy bằng thép không gỉ', purpose: 'lắp vào máy khuấy trộn', mechanism: 'không áp dụng', material: 'thép không gỉ', form: 'bộ phận', evidence: {} },
+    hypotheses: nhom.map((h, i) => ({ chapter: h.slice(0, 2), heading4: h, subheading6: '', why: 'x', confidence: 80 - 20 * i })),
+    verify: { searchVi: ['cánh khuấy'], codes8: [], unknowns },
+  });
+  const r2 = (them = {}) => ({ decision: 'HOI', hs: '', confidence: 30, reason: 'thiếu dữ kiện', basis: [], conditions: [], alternatives: [], questions: [], ...them });
+  const chay = (kich, them = {}, opts = {}) => voi('on', async () => {
+    script = [...kich]; llmCalls = 0;
+    process.env.HS_SO_TAY = 'full';
+    try { return { ...(await classifyLoop({ tenHang: CANH, ...them }, { choKhach: true, mic: false, ...opts })), soGoi: llmCalls }; } finally { delete process.env.HS_SO_TAY; }
+  });
+  const cau = (o) => (o.nextAction.questions || []).map((q) => q.questionVi);
+  const khuonHoi = (o) => o.status === 'NEED_FACTS' && o.nextAction.type === 'ASK_USER' && Boolean(o.nextAction.howToAnswerVi) && o.trangThaiPhanLoai === 'CAN_DU_KIEN' && o.results.length === 0 && o.dossier.decision === 'HOI';
+  const khongMa = (o) => o.status === 'NEEDS_EXPERT' && o.results.length === 0 && !o.nextAction.questions;
+
+  const hoi = r2({ questions: [
+    { question: 'Cánh khuấy có gắn liền trục hay động cơ không?', fact: 'kết cấu', whereToFind: 'ảnh sản phẩm' },
+    { question: 'Xác định dòng biểu thuế 8 số cụ thể của nhóm 84.79?', fact: 'dòng 8 số' },
+    { fact: 'chỉ dùng cho máy khuấy trộn công nghiệp' },
+  ] });
+  const a = await chay([r1(['8479', '7326']), hoi, hoi]);
+  check('không mã + AI có hỏi: NEED_FACTS đúng khuôn ASK_USER, gửi câu AI hỏi; bỏ câu về biểu thuế và điều khách đã nói', khuonHoi(a) && JSON.stringify(cau(a)) === JSON.stringify(['Cánh khuấy có gắn liền trục hay động cơ không?']) && a.nextAction.questions[0].whereToFind === 'ảnh sản phẩm' && a.missing[0] === cau(a)[0], { s: a.status, q: cau(a), m: a.missing });
+  check('không mã + AI có hỏi: không thêm lượt gọi AI (vòng 1, vòng 2, một vòng sửa)', a.soGoi === 3, a.soGoi);
+  // 9 trong 71 lượt ERP ra rỗng (05/12 tới 25/12, #3236): AI có nêu câu hỏi, không nêu mã, chỉ quên ghi `decision`.
+  const quen = (x) => { const { decision: _, ...con } = r2(x); return con; };
+  const canhBao = console.warn; const nhatKy = []; console.warn = (...x) => nhatKy.push(x.join(' '));
+  process.env.HS_GON_DAU_RA = 'false'; // không kiểm khoá trong chuỗi gọi, như đường Gemini của máy thật: gói lệch tới thẳng vòng chốt mã
+  const lech = []; for (const goi of ['CHỮ KHÁCH 0312345678', 42, true, { CONG_TY_ABC: 'CHỮ KHÁCH', hs: '1' }]) lech.push(await chay([r1(['8479', '7326']), goi, r2({ decision: 'CHOT', hs: '84799090', confidence: 90 })]));
+  delete process.env.HS_GON_DAU_RA; console.warn = canhBao;
+  check('AI trả một chuỗi, một số hay gói thiếu decision rồi mới đúng khuôn: hỏi lại và ra mã; không lộ chữ trong gói ra nhật ký hay phản hồi', lech.every((o) => o.results[0]?.hs === '84799090' && o.soGoi === 3) && nhatKy.filter((x) => x.includes('thiếu decision')).length === 4 && !/CHỮ KHÁCH|CONG_TY/.test(JSON.stringify([nhatKy, lech])), [lech.map((o) => [o.status, o.results[0]?.hs, o.soGoi]), nhatKy]);
+  const q1 = await chay([r1(['8479', '7326']), ...Array(4).fill(quen({ questions: hoi.questions }))]);
+  check('AI nêu câu hỏi, không nêu mã, quên ghi decision: vẫn là hỏi khách', khuonHoi(q1) && cau(q1).length === 1, { s: q1.status, q: cau(q1), d: q1.dossier?.decision });
+  const q2 = await chay([r1(['8479', '7326'], ['Công suất']), ...Array(4).fill(quen())]);
+  const q3 = await chay([r1(['8479', '7326']), ...Array(4).fill(quen({ hs: '84799090', questions: hoi.questions }))]);
+  check('CA NGƯỢC: gói rỗng thì không thành câu hỏi; gói có mã mà thiếu decision thì không tự coi là hỏi khách', khongMa(q2) && q3.dossier?.decision !== 'HOI', [q2.status, q2.nextAction, q3.status, q3.dossier?.decision]);
+  const maLa = { ...hoi, decision: 'CHOT', hs: '99999999', confidence: 90 };
+  const b = await chay([r1(['8479', '7326']), maLa, maLa]);
+  check('mã AI đưa không có trong biểu, bị cổng loại hết: vẫn hỏi câu AI đã hỏi', khuonHoi(b) && cau(b).length === 1, { s: b.status, q: cau(b) });
+  const dk = r2({ conditions: [{ fact: 'Đường kính cánh khuấy', status: 'UNKNOWN', evidence: '' }, { fact: 'Hàng không phải máy hoàn chỉnh', status: 'UNKNOWN', evidence: '' }, { fact: 'Bằng thép không gỉ', status: 'MET', evidence: 'thép không gỉ' }] });
+  const c = await chay([r1(['8479', '7326']), dk, dk]);
+  check('AI chỉ ghi điều chưa rõ: hỏi đúng điều đó, không hỏi câu phủ định, không hỏi điều đã đạt', khuonHoi(c) && JSON.stringify(cau(c)) === JSON.stringify(['Cần xác nhận: Đường kính cánh khuấy']), cau(c));
+  const e = await chay([r1(['8479', '7326'], ['Công suất động cơ của máy khuấy', 'Hàng thuộc nhóm 84.79 hay 73.26']), r2(), r2()]);
+  check('vòng 2 không nêu gì: hỏi điều vòng 1 ghi là hồ sơ chưa nói, bỏ chuyện chọn nhóm', khuonHoi(e) && JSON.stringify(cau(e)) === JSON.stringify(['Cần xác nhận: Công suất động cơ của máy khuấy']), cau(e));
+  const het = await chay([r1(['8479', '7326']), r2(), r2()]);
+  check('không còn gì để hỏi: chuyển người xem và nói rõ khách cần gửi thêm gì', khongMa(het) && het.nextAction.type === 'HUMAN_REVIEW' && /Cần gửi thêm: .*chất liệu, công dụng/u.test(het.nextAction.reasonVi) && /Cần gửi thêm: /u.test(het.missing.join()), het.nextAction);
+  const loi = await chay([r1(['8479', '7326'], ['Công suất']), new Error('429 quota exceeded'), new Error('429 quota exceeded')]);
+  check('AI lỗi hoặc hết hạn mức ở vòng 2: vẫn báo thử lại, không thành câu hỏi', khongMa(loi) && loi.nextAction.type === 'RETRY' && loi.nextAction.reasonCode === 'ENGINE_TIMEOUT', loi.nextAction);
+  const loiSau = await chay([r1(['8479', '7326'], ['Công suất']), maLa, ...Array(4).fill(new Error('timeout'))]);
+  check('vòng sửa lỗi sau khi mã bị loại: giữ lời báo như cũ, không thành câu hỏi', khongMa(loiSau), loiSau.nextAction);
+  // Có mã 6 số nhưng cổng chặn, AI không hỏi gì: lý do chặn không được gửi khách như một câu hỏi. Thử cả khi không có câu của sổ thay vào (cờ tắt).
+  const biChan = r2({ hs: '84799099', decision: 'HOI' });
+  const chan = await voi(null, async () => { script = [r1(['8479']), biChan, biChan]; return classifyLoop({ tenHang: CANH }, { choKhach: true, mic: false }); });
+  check('mã bị chặn, AI không hỏi: có câu hỏi thật, lý do chặn chỉ nằm ở missing', chan.status === 'NEED_FACTS' && cau(chan).length > 0 && !cau(chan).some((x) => /Chưa chốt được/u.test(x)) && chan.missing.some((x) => /^Chưa chốt được/u.test(x)), { q: cau(chan), m: chan.missing });
+  // AI bảo phải hỏi mà không nêu câu nào, mã 8 số có thật và không bị chặn: đã báo cần hỏi thì phải có câu để hỏi.
+  const coMa = r2({ hs: '84799090', decision: 'HOI' });
+  const rong = await voi(null, async () => { script = [r1(['8479']), coMa, coMa]; return classifyLoop({ tenHang: 'Cánh khuấy inox' }, { choKhach: true, mic: false }); });
+  check('AI bảo hỏi mà không nêu câu nào, đã có mã: hỏi trường khai còn thiếu', rong.status === 'NEED_FACTS' && rong.results[0]?.hs === '84799090' && cau(rong).length > 0, { s: rong.status, hs: rong.results.map((r) => r.hs), q: cau(rong) });
+  const r1KhongChatLieu = r1(['8479']); r1KhongChatLieu.product.material = '';
+  const hoiLai = async (them) => cau(await chay([r1KhongChatLieu, coMa, coMa], { tenHang: 'Cánh khuấy', ...them })).filter((x) => /Vật liệu chính|Công dụng cụ thể/u.test(x)).length;
+  check('câu dự phòng không hỏi lại vật liệu, công dụng khách đã nói; ca ngược: chưa nói thì hỏi', await hoiLai({ specs: 'inox 304, lắp vào máy khuấy trộn' }) === 0 && await hoiLai({}) === 2, [await hoiLai({ specs: 'inox 304, lắp vào máy khuấy trộn' }), await hoiLai({})]);
+  const duTruong = (rong.missingStructured || []).map((f) => ({ key: f.key, valueVi: 'đã gửi' }));
+  const khongCau = async (them, opts) => cau(await chay([r1(['8479']), coMa, coMa], { tenHang: 'Cánh khuấy inox', ...them }, opts)).length === 0;
+  check('khách đã gửi đủ mọi trường khai, hay đã hỏi đủ lượt: không hỏi thêm câu chung chung; ca ngược: chưa gửi thì hỏi', duTruong.length > 0 && await khongCau({ facts: duTruong }) && await khongCau({}, { hetLuotHoi: true }) && !(await khongCau({})), duTruong);
+  check('câu dự phòng không hỏi lại trường khách đã đáp trong facts', await hoiLai({ facts: [{ key: 'congDung', valueVi: 'khuấy sơn' }, { key: 'chatLieu', valueVi: 'thép' }] }) === 0);
+
+  // Khách đáp mà AI vẫn không ra mã: chỉ bỏ đúng câu khách đã đáp (facts chép câu hỏi vào labelVi). Ô mô tả có chữ, hay đáp một câu khác, không phải là đã đáp câu này.
+  const TRON = 'Máy khuấy trộn dùng để trộn vật liệu gì?'; const TRUC = 'Cánh khuấy có gắn liền trục không?';
+  const hai = r2({ questions: [{ question: TRON }, { question: TRUC }] });
+  const dap = (cauHoi, valueVi, key = '') => ({ key, labelVi: cauHoi, valueVi });
+  const hoiKhi = async (them, opts) => cau(await chay([r1(['8479', '7326'], ['Công suất động cơ']), hai, hai], them, opts));
+  check('khách đáp một câu: chỉ hỏi câu còn lại', JSON.stringify([await hoiKhi({ facts: [dap(`Em chưa rõ ý này: ${TRUC}`, 'có')] }), await hoiKhi({ facts: [dap(TRON, 'sơn', 'congDung')] })]) === JSON.stringify([[TRON], [TRUC]]));
+  check('ô mô tả có chữ, trường khác khách gửi, câu bỏ trống: vẫn hỏi đủ hai câu', ([await hoiKhi({ congDung: 'lắp vào máy khuấy trộn', chatLieu: 'thép không gỉ' }), await hoiKhi({ facts: [dap('Công dụng', 'khuấy sơn', 'congDung'), dap(TRUC, ' ')] })].every((q) => q.length === 2)));
+  const dapHet = await chay([r1(['8479', '7326'], ['Công suất động cơ']), hai, hai], { facts: [dap(TRON, 'sơn'), dap(TRUC, 'có'), dap('Cần xác nhận: Công suất động cơ', '5 kW')] });
+  check('khách đáp hết điều AI nêu: chuyển người xem, giữ lời báo cũ, không hỏi lại', khongMa(dapHet) && !/Cần gửi thêm/u.test(JSON.stringify([dapHet.nextAction, dapHet.missing])), dapHet.nextAction);
+  const DAI = `Cánh khuấy này lắp vào máy khuấy loại nào, ${'dung tích bồn, số vòng quay, kiểu cánh, '.repeat(4)}và dùng để trộn vật liệu gì?`;
+  const hoiDai = r2({ questions: [{ question: DAI }] });
+  check('ERP cắt câu hỏi ở 160 ký tự: vẫn nhận ra là câu đã đáp', DAI.length > 170 && khongMa(await chay([r1(['8479', '7326']), hoiDai, hoiDai], { facts: [{ key: 'khachTuKhai1', labelVi: DAI.slice(0, 160), valueVi: 'máy 200 lít, trộn sơn' }] })) && khuonHoi(await chay([r1(['8479', '7326']), hoiDai, hoiDai], { facts: [{ key: 'khachTuKhai1', labelVi: 'Cánh khuấy', valueVi: 'x' }] })));
+  const hetLuot = await chay([r1(['8479', '7326']), hai, hai], {}, { hetLuotHoi: true });
+  check('đã hỏi đủ lượt mà chưa ra mã: thôi hỏi, chuyển người xem', khongMa(hetLuot), hetLuot.nextAction);
+  // Cửa ra: chưa có mã thì không bỏ câu của AI chỉ vì ô mô tả có chữ; có mã thì lọc như cũ.
+  const { ganHopDongCauHoi } = require('../lib/hop-dong-cau-hoi.js');
+  const quaCua = (results) => ganHopDongCauHoi({ status: 'NEED_FACTS', results, nextAction: { questions: [{ attribute: null, questionVi: TRON }, { attribute: null, questionVi: TRUC }] } }, { attrs: { congDung: 'lắp vào máy khuấy trộn' } }).nextAction.questions.map((q) => q.questionVi);
+  check('cửa ra: chưa có mã giữ đủ hai câu; ca ngược, có mã thì bỏ câu về ô đã có', quaCua([]).length === 2 && JSON.stringify(quaCua([{ hs: '84799090' }])) === JSON.stringify([TRUC]), [quaCua([]), quaCua([{ hs: '84799090' }])]);
+  // Đủ bốn hồ sơ khác nhau cho cùng một tên hàng thì thôi hỏi, dù khách thêm ô mới hay viết lại ô cũ; gửi lại y nguyên không tính.
+  const { dauHoSo, hetLuotHoi, ghiNhoLuotHoi, layNhoLuotHoi, tomTatPhanHoiLuot } = require('../lib/doc-tra-loi-bo-sung.js');
+  const dem = (ten, ...hoSo) => { for (const h of hoSo.slice(0, -1)) ghiNhoLuotHoi(ten, { status: 'NEED_FACTS', results: [], nextAction: { questions: [{ questionVi: TRON }] } }, [], dauHoSo(h)); return hetLuotHoi([], layNhoLuotHoi(ten), dauHoSo(hoSo.at(-1))); };
+  const viet = (...ds) => ds.map((moTa) => ({ tenHang: 'cánh khuấy', customerDescription: moTa }));
+  check('đếm lượt hỏi: hồ sơ thứ năm thì hết, kể cả khách chỉ viết lại một ô; bốn hồ sơ, hay gửi lại y nguyên thì chưa', dem('k1', ...viet('a', 'b', 'c', 'd', 'e')) && !dem('k2', ...viet('a', 'b', 'c', 'd')) && !dem('k3', ...viet('a', 'a', 'a', 'a', 'a', 'a')) && !dem('k4', ...viet('a', 'b', 'c', 'd', 'd')));
+  const luot = (q, hs = '') => tomTatPhanHoiLuot({ status: 'NEED_FACTS', results: hs ? [{ hs }] : [], nextAction: { questions: [q] } });
+  check('đếm lượt hỏi qua "| Bổ sung:": chỉ câu ngoài sổ; câu chọn dòng của sổ không tính', hetLuotHoi([luot({ questionVi: TRON }), luot({ questionVi: TRUC }), luot({ questionVi: TRUC }), luot({ questionVi: 'Điện áp?', khoa: 'voltage', loai: 'TRUONG_KHAI' }, '85015229')], null, '') && !hetLuotHoi(Array(4).fill(luot({ questionVi: 'Hàng thuộc loại nào?', khoa: 'phan_nhom_4011', loai: 'PHAN_NHOM_6' }, '4011')), null, ''));
+  check('câu bị bỏ thì bỏ cả câu, câu giữ thì giữ nguyên chữ', JSON.stringify(cau(await chay([r1(['8479', '7326']), ...Array(2).fill(r2({ questions: [{ question: 'Mã hàng 847130 trên tem là gì?' }, { question: '84799090 đúng không?' }, { question: 'Mã hs là gì' }] }))]))) === JSON.stringify(['Mã hàng 847130 trên tem là gì?']));
+  const noiRoi = r2({ conditions: [{ fact: 'Đường kính 300 mm', status: 'UNKNOWN', evidence: '' }] });
+  check('điều khách nói trong facts cũng là lời khách', khongMa(await chay([r1(['8479', '7326']), noiRoi, noiRoi], { facts: [{ key: 'ghiChu', labelVi: 'Ghi chú', valueVi: 'đường kính 300 mm' }] })) && khuonHoi(await chay([r1(['8479', '7326']), noiRoi, noiRoi])));
+
+  // JSON vòng 2 hỏng ở cả lượt gọi lẫn lượt lùi là AI lỗi.
+  for (const hong of [{}, [], null]) check(`JSON vòng 2 hỏng (${JSON.stringify(hong)}): không thành câu hỏi khách`, khongMa(await chay([r1(['8479', '7326'], ['Công suất động cơ']), ...Array(6).fill(hong)])));
+
+  // Chuyện xếp mã không gửi khách; số thật của hàng thì giữ.
+  const { cauKhiChuaCoMa } = require('../lib/so-tay-cau-hoi.js');
+  const lot = ['Hàng thuộc dòng 8 số nào?', 'Hàng thuộc phân nhóm 6 số nào?', 'Hàng thuộc Chương 73 hay Chương 84?', 'Máy chính thuộc 8474, 8479 hay 8438?', 'Máy chủ là 84.74 hay 84.79', 'Mã 847990 hay 847982', 'Theo Phần XVI thì là bộ phận gì?', 'Mã HS cũ là gì?', 'Cần xác định rõ'].filter((x) => cauKhiChuaCoMa(x, ''));
+  check('câu nhắc chuyện xếp mã hoặc không còn nghĩa thì bỏ', !lot.length, lot);
+  const that = ['Điện áp 220 hay 380 V?', 'Bu lông M8 hay M10?', 'Thép 304 hay 316?', 'Vòng bi 6205 hay 6206?', 'Đường kính 30.05 mm hay 40.10 mm?', 'Chương trình điều khiển có sẵn không?', 'Thành phần hợp kim', 'Độ dày cánh'].filter((x) => cauKhiChuaCoMa(x, '') !== x);
+  check('ca ngược: số thật và chữ thường của hàng thì giữ nguyên câu', !that.length, that);
+  const la = r2({ questions: [{ question: 'Đường kính cánh khuấy là bao nhiêu?', whereToFind: 'Chú giải 2(b) Phần XVI, nhóm 84.79' }, { question: { a: 1 }, thieu: 'công suất máy' }, 7] });
+  const oLa = await chay([r1(['8479', '7326']), la, la]);
+  check('ô chỉ dẫn nhắc chú giải thì bỏ ô, phần tử không phải chuỗi thì lấy trường chữ của nó', JSON.stringify(cau(oLa)) === JSON.stringify(['Đường kính cánh khuấy là bao nhiêu?', 'Cần xác nhận: công suất máy']) && oLa.nextAction.questions[0].whereToFind === undefined, oLa.nextAction.questions);
+}
+
 // 8) OZV-2037: ca khách thực địa «bộ tản nhiệt, model 65k-50l, chất liệu hợp kim» (dừng 870891, ứng viên 8708 / 8419 / 7604)
 //    sinh đủ câu phân biệt nhóm 4 số có căn cứ chú giải (87.08 ↔ 84.19 và 76.04 ↔ 87.08) + câu dòng 8 số 870891, kèm ca ngược.
 {
@@ -1891,7 +2003,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const S = require('../lib/so-tay.js');
   const HD = require('../lib/hop-dong-cau-hoi.js');
   const C = require('../lib/tri-thuc/cua-cau-hoi.js');
-  const cg = JSON.parse(fs.readFileSync('data/chu-giai-heading.json', 'utf8'));
+  const chu8716 = require('../lib/chu-giai-goc.js').vanBanNhom('8716');
   const st8716 = JSON.parse(fs.readFileSync('data/so-tay/8716.json', 'utf8'));
   const pb8716 = (st8716.phanBiet || []).find((x) => x.neuCo === '8474' && x.neuKhong === '8716');
   const lt8716 = (st8716.loaiTru || []).find((x) => x.sangNhom === '8474');
@@ -1899,14 +2011,14 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
 
   const tachTrich = (t) => String(t || '').split('…').map((s) => s.trim()).filter(Boolean);
   check(
-    '#3067 (căn cứ 8716): phanBiet 8474/8716 và loaiTru 8474 dùng cùng nguồn nhom8716.nhom + trích nguyên văn trong chu-giai-heading.json, đạt verifySoTay',
+    '#3067 (căn cứ 8716): phanBiet 8474/8716 và loaiTru 8474 dùng cùng nguồn nhom8716.nhom + trích nguyên văn trong data/luat-goc/nhom.jsonl, đạt verifySoTay',
     Boolean(pb8716 && lt8716)
       && pb8716.nguon === 'nhom8716.nhom'
       && lt8716.nguon === 'nhom8716.nhom'
       && pb8716.trich === lt8716.trich
       && pb8716.nguonLoai === 'AI_DA_KIEM'
       && tachTrich(pb8716.trich).length >= 2
-      && tachTrich(pb8716.trich).every((f) => cg['8716'].nhom.includes(f))
+      && tachTrich(pb8716.trich).every((f) => chu8716.includes(f))
       && S.checkItem('phanBiet', pb8716, S.sourcesFor('8716'), '8716') === null
       && S.checkItem('loaiTru', lt8716, S.sourcesFor('8716'), '8716') === null
       && v8716.loai.length === 0
@@ -2031,10 +2143,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
 
 // ───────── Câu "hàng thuộc loại nào": một khuôn, hỏi đúng một tầng, không nêu số mã (ca máy thật 23/12: "Túi xách nữ") ─────────
 {
-  const { cauChonCon, cauChonPhanNhom, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
+  const { cauChonCon, cauChonGiua, cauNhanMot, cauChonPhanNhom, maCuaLuaChon, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
   const { taxData } = require('../lib/data.js');
   const tree = require('../lib/hs-tree.js');
-  const { docTraLoiBoSung, chotDong8TuTraLoi } = require('../lib/doc-tra-loi-bo-sung.js');
+  const { docTraLoiBoSung, chotDong8TuTraLoi, cungChuCau, traLoiCoKhong } = require('../lib/doc-tra-loi-bo-sung.js');
   const TUI = { tenHang: 'Túi xách nữ' };
   const kq = await voi('on', () => H.apDung(ketQuaGia('420222', TUI, {}, ['420221']), { rawAttrs: TUI }));
   const q = kq.nextAction.questions.find((x) => x.loai === 'PHAN_NHOM_6');
@@ -2042,6 +2154,22 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const TUI2 = { tenHang: 'Túi xách nữ | Bổ sung: Mặt ngoài bằng tấm plastic hoặc vật liệu dệt' };
   const kq2 = await voi('on', () => H.apDung(ketQuaGia('420222', TUI2, {}, ['420221']), { rawAttrs: TUI2 }));
   check('khách đã chọn một lựa chọn của câu phân nhóm: không hỏi lại câu đó', !kq2.nextAction.questions.some((x) => x.loai === 'PHAN_NHOM_6'), kq2.nextAction.questions);
+
+  // Dấu trỏ chú thích của bản in không ra tới khách; ô đã gửi từ trước khi bỏ dấu vẫn đọc được.
+  const lop = cauChonCon('4011').options[1]; check('4011: ô không còn dấu "(1)", ô cũ còn dấu vẫn đọc ra 4011.20', lop === 'Loại dùng cho ô tô khách (buses) hoặc ô tô chở hàng (lorries)' && ['Loại dùng cho ô tô khách (buses) (1) hoặc ô tô chở hàng (lorries)', lop].every((o) => maCuaLuaChon('4011', o).length > 0 && maCuaLuaChon('4011', o).every((h) => h.startsWith('401120'))), lop);
+  const xe = cauChonCon('870321~r16449').options; check('870321: "Ô tô kiểu Sedan (SEN) (1)" và "(SEN)(1)" là một ô, cả hai ô cũ vẫn đọc được', xe.filter((o) => /Sedan/.test(o)).join() === 'Ô tô kiểu Sedan' && ['Ô tô kiểu Sedan (SEN)(1)', 'Ô tô kiểu Sedan (SEN) (1)'].every((o) => maCuaLuaChon('870321', o).length === 2), xe);
+  const luc = Date.now(); for (const x of ['(1) ', '( ', ' ', '(SEN']) { maCuaLuaChon('4011', x.repeat(40000)); cungChuCau(x.repeat(40000), lop); } check('ô dài 40.000 từ lặp: đọc dưới 2 giây', Date.now() - luc < 2000, Date.now() - luc);
+  // Khách gõ lại ô cũ còn dấu, hay ERP chỉ gửi chữ câu cũ: mọi đường so chữ đều nhận ra
+  for (const [pn6, o, ma] of [['721123', 'Dạng đai và dải(SEN), chiều rộng không quá 400 mm', '72112320'], ['711890', 'Tiền bằng vàng, loại pháp định (*) hoặc không phải loại pháp định', '71189010'], ['210111', 'Cà phê hòa tan (1)', '2101111']]) check(`gõ ô cũ còn dấu "${o.slice(0, 30)}…": đọc là khách chọn ${ma}`, docTraLoiBoSung({ tenHang: `Hàng thử | Bổ sung: ${o}`, top6: pn6, lichSuLuot: [null] }).traLoiDong.get(ma)?.ketQua === 'CO');
+  const cauNay = cauChonCon('4011').questionVi; const cauCu = cauNay.replace('(buses)', '(buses) (1)'); check('chữ câu cũ còn dấu và chữ câu nay là một câu, cả khi bị cắt; số thật trong ngoặc thì không bỏ', cauCu !== cauNay && [160, 200, 600].every((n) => cungChuCau(cauCu.slice(0, n), cauNay) && cungChuCau(cauNay.slice(0, n), cauCu)) && !cungChuCau('Loại nặng (100) kg', 'Loại nặng (200) kg'));
+  const DANH_SO = ['(1) không (2) có', '(1) Không\n(2) Có', '(1) có (2) không']; const haiCau = (chu) => docTraLoiBoSung({ tenHang: `Giày | Bổ sung: ${chu}`, top6: '640319', lichSuLuot: [{ questions: [{ factKey: 'laDong:64031910', options: ['Có', 'Không'] }] }] }).traLoiDong;
+  check('khách đánh số hai câu đáp thì không dính thành một câu "không có"; "Có.", "Không ạ" vẫn đọc được', DANH_SO.every((x) => traLoiCoKhong(x) === null && !haiCau(x).size) && haiCau('Không ạ.').get('64031910')?.ketQua === 'KHONG' && traLoiCoKhong('Có.') === 'Có' && traLoiCoKhong('Không ạ!') === 'Không', DANH_SO.map((x) => [traLoiCoKhong(x), haiCau(x).size]));
+  check('một loại hàng duy nhất: câu có / không theo chữ biểu đã gọt; "Loại khác", "sản phẩm khác", tên phải cắt bớt thì không hỏi được như vậy', ['Các sản phẩm khác bằng sắt hoặc thép', 'Đồ nội thất khác và các bộ phận của chúng', `Máy ${'và thiết bị '.repeat(40)}`].every((x) => cauNhanMot(x) === null) && cauNhanMot('Bơ và các chất béo khác tách từ sữa') !== null && cauNhanMot('- - Van nối có núm (1):') === 'Hàng có phải là "Van nối có núm" không?' && cauNhanMot('- - Loại khác:') === null && cauNhanMot('- - - Loại khác, bằng đồng (SEN)') === null);
+  // Tên nhóm gộp nhiều món: mỗi món một ô; vế nói tiếp ("các bộ phận của chúng", "phế liệu từ các loại trên") ở liền món trước nó, không đứng một mình; quá tám ô thì để nguyên tên
+  const nhom4 = [...new Set(Object.keys(taxData).map((k) => k.slice(0, 4)))].filter((h) => tree.nodeOf(h)?.tenVi?.includes(';')); const oCua = (...ds) => cauChonGiua([...ds, 'x'].map((h) => ({ ten: tree.nodeOf(h)?.tenVi ?? 'Vật thử', la: [h] })), { tach: true }).con;
+  const dut = nhom4.filter((h) => oCua(h).some((c) => /^(?:các )?(?:bộ phận|phế liệu|bột và phế liệu|dẫn xuất|phụ kiện|chìa)[^;]*(?:chúng|trên|đó)(?=$|,| trừ)|^trừ /iu.test(c.nhan)));
+  check(`${nhom4.length} nhóm gộp: không ô nào là một vế nói tiếp đứng một mình`, nhom4.length > 350 && dut.length === 0, dut);
+  check('4012 và 8716 tách đúng món; tách mà quá tám ô thì mỗi nhóm một ô', JSON.stringify(oCua('4012').map((c) => [c.nhan.slice(0, 11), c.la[0]])) === JSON.stringify([['Lốp bằng ca', '4012'], ['Lốp đặc hoặ', '4012'], ['Vật thử', 'x']]) && oCua('8716').map((c) => c.nhan).join('|') === 'Rơ-moóc và sơ mi rơ-moóc|Xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng|Vật thử' && oCua('4012').length === 3 && oCua('4012', '8201', '3807').length === 4, [oCua('8716'), oCua('4012', '8201', '3807').map((c) => c.nhan.slice(0, 30))]);
 
   // Khách chọn "Loại khác" ở câu chọn dòng: biết chắc câu đã hỏi thì chốt dòng Loại khác, không biết thì không đoán.
   const tl = (lichSuLuot) => docTraLoiBoSung({ tenHang: `bo mạch | Bổ sung: ${NHAN_CON_LAI}`, top6: '853400', lichSuLuot });
@@ -2077,6 +2205,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const RE_SO = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6}(?:\d{2})?\b/g;
   let chuBieu = '';
   for (const n of tree.tree().nodes.values()) chuBieu += `${n.tenVi || ''} ${n.tenEn || ''}\n`;
+  for (const p of pn6) for (const n of tree.tangCua(p).tang) chuBieu += `${n.tenVi}\n`; // tiêu đề không mã số cũng là chữ biểu
   const soTrongBieu = new Set(chuBieu.match(RE_SO));
   const loi = []; let dem = 0;
   const xem = (ten, c, phaiPhu) => {
@@ -2094,6 +2223,58 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     xem(a, cauChonCon(a), ma8.filter((k) => k.startsWith(a)));
   }
   check(`quét cả biểu ${dem} câu: 0 lựa chọn trùng, 0 câu quá 8 lựa chọn, 0 số mã do máy chèn, đủ mã đang phân vân`, dem > 9000 && !loi.length, { dem, loi: loi.slice(0, 8) });
+}
+
+// ───────── Câu chọn nêu đủ tên trong biểu, kể cả tiêu đề không mã số ("Van đường ống nước" ở 8481.80); ô khách bấm đọc lại đúng các mã của ô đó ─────────
+{
+  const { cauChonCon, maCuaLuaChon, nhanLuaChon, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
+  const { docTraLoiBoSung, luaChonCuaKhach, traiLuaChon } = require('../lib/doc-tra-loi-bo-sung.js');
+  const tree = require('../lib/hs-tree.js');
+  const NUOC = 'Van đường ống nước';
+  const van = H.cauDuPhongSauLoc({ hs: '848180' })[0];
+  check('8481.80 nêu "Van đường ống nước" gồm ba mã .61 .62 .63, không còn ô trơ "Bằng đồng hoặc hợp kim đồng"', van.options.includes(NUOC) && maCuaLuaChon('848180', NUOC, van.options).join() === '84818061,84818062,84818063' && !van.options.some((o) => /^Bằng/.test(o)), van.options);
+
+  // Đối chiếu độc lập: kho luật (data/luat-goc/bieu.jsonl) dựng theo số gạch in trong biểu, không qua lib/hs-tree.js.
+  const ten = new Map(); const con = new Map();
+  for (const d of fs.readFileSync('data/luat-goc/bieu.jsonl', 'utf8').split('\n').filter(Boolean)) { const o = JSON.parse(d); ten.set(o.id, o.nguyenVan); if (o.cha) con.set(o.cha, [...(con.get(o.cha) || []), o.id]); }
+  const la = (id) => (/^bieu:\d{8}$/.test(id) ? [id.slice(5)] : (con.get(id) || []).flatMap(la));
+  const gon = (ds) => [...new Set(ds)].sort().join();
+  const chu = (t) => nhanLuaChon(String(t).normalize('NFC').replace(/ ?\((?:\*|SEN|\d{1,2})\)/g, '')).toLowerCase().replace(/hoá/g, 'hóa').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); // bỏ dấu trỏ chú thích và cách bỏ dấu thanh
+  let nut = 0; let cau = 0; let o = 0; let don = 0; const thieu = []; const docSai = []; const cungDay = [];
+  for (const [id, ds] of con) {
+    const so = /^bieu:(\d{4,6})$/.exec(id)?.[1];
+    if (!so || so.startsWith('98') || ds.length < 2) continue;
+    nut += 1;
+    const theoTen = new Map();
+    for (const c of ds) if (!/^loại khác$/.test(chu(ten.get(c)))) theoTen.set(chu(ten.get(c)), [...(theoTen.get(chu(ten.get(c))) || []), ...la(c)]);
+    const q = cauChonCon(so); if (!q) continue;
+    cau += 1;
+    const doc = q.options.slice(0, -1).map((x) => [x, maCuaLuaChon(so, x, q.options)]); const tat = doc.flatMap(([, ma]) => ma); o += doc.length;
+    if (doc.some(([, ma]) => !ma.length) || gon(tat) !== gon(la(id)) || tat.length !== la(id).length) docSai.push(so);
+    if (q.options.some((x) => /cùng dãy/.test(x))) cungDay.push(so);
+    const conLai = doc.find(([x]) => /chưa nêu/.test(x))?.[1] || []; // quá tám ô thì phần cuối dồn vào "Loại khác, chưa nêu ở trên"
+    for (const [t, ma] of theoTen) { if (doc.some(([x, m]) => chu(x) === t && gon(m) === gon(ma))) continue; if (ma.every((h) => conLai.includes(h))) don += 1; else thieu.push([so, t.slice(0, 60)]); }
+  }
+  check(`${cau} câu ở ${nut} nút ngoài Chương 98: mọi tên trong kho luật là một ô mang đúng tập mã (${don} tên dồn vào ô cuối vì quá tám ô)`, cau > 3500 && nut === cau && thieu.length === 0, { nut, cau, thieu: thieu.length, vd: thieu.slice(0, 5) });
+  check(`${o} ô: đọc lại thì mỗi mã nằm trong đúng một ô; không còn ô "cùng dãy với"`, docSai.length === 0 && cungDay.length === 0, { docSai: docSai.slice(0, 8), cungDay });
+
+  // Tên 85235 lấy ở kho luật, chỉ cho câu hỏi: bước chọn phân nhóm 6 số và sổ tay cũng đọc `tenVi`, nên ở đó vẫn trống như trước.
+  check('8523 nêu "Phương tiện lưu trữ thông tin bán dẫn" mà tenVi của nút 85235 không đổi', cauChonCon('8523').options.includes('Phương tiện lưu trữ thông tin bán dẫn') && tree.nodeOf('85235').tenVi === null, cauChonCon('8523').options);
+
+  // Ô khách đã thấy là con của chính nút; câu có / không về một dòng thì khách không thấy dòng cha, nên tính cả dòng sâu hơn trùng tên.
+  check('7315 "Xích khác": bấm ô thì chỉ là các mã của ô đó; không biết khách đã thấy gì thì gồm cả dòng trùng tên dưới 7315.12', maCuaLuaChon('7315', 'Xích khác', cauChonCon('7315').options).every((h) => h.startsWith('73158')) && maCuaLuaChon('7315', 'Xích khác').some((h) => h.startsWith('731512')), maCuaLuaChon('7315', 'Xích khác'));
+
+  // Ô của câu gửi trước đây (tên dòng con, "cùng dãy với …") vẫn đọc được; chữ lạ thì không.
+  check('ô cũ ở 8481.80 vẫn đọc ra đủ mã, chữ không phải ô nào thì rỗng', maCuaLuaChon('848180', 'Bằng đồng hoặc hợp kim đồng').join() === '84818011,84818013' && maCuaLuaChon('984943', 'Loại khác, cùng dãy với "Có thể tích ngoài không quá 300 cm3"').includes('98494329') && maCuaLuaChon('848180', 'Van tủ lạnh').length === 0);
+
+  // Khách bấm "Van dùng cho săm" rồi nói lại "à nhầm, van đường ống nước": theo lời sau, không báo trái.
+  const chon = (...loi) => luaChonCuaKhach({ facts: [{ key: 'chonDong8:848180', valueVi: 'Van dùng cho săm' }], boSungList: loi, lichSuLuot: [{ questions: [{ factKey: 'chonDong8:848180', options: van.options }] }] });
+  check('đổi ý bằng tên tiêu đề không mã số: mã 8481.80.63 không bị báo trái', traiLuaChon('84818063', chon('à nhầm, van đường ống nước')) === null);
+  check('ca ngược: không đổi ý thì mã 8481.80.63 trái ô "Van dùng cho săm"', /không theo điều khách đã chọn/.test(traiLuaChon('84818063', chon('hàng mới')) || ''));
+
+  // "Loại khác" của 9849.18 là một tiêu đề, bên dưới còn dòng có tên .90: chọn nó thì chỉ loại ba dòng kia.
+  const loXo = docTraLoiBoSung({ tenHang: `lò xo | Bổ sung: ${NHAN_CON_LAI}`, top6: '984918', lichSuLuot: [{ questions: [{ khoa: 'chon_dong_984918', options: cauChonCon('984918').options }] }] }).traLoiDong;
+  check('9849.18 chọn "Loại khác": loại .10 .20 .30, giữ .90', ['98491810', '98491820', '98491830'].every((h) => loXo.get(h)?.ketQua === 'KHONG') && !loXo.has('98491890'), [...loXo.keys()]);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

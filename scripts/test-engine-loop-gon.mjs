@@ -201,6 +201,9 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   if (!aOutIn) return aOutIn;
   const aOut = JSON.parse(JSON.stringify(aOutIn));
   delete aOut.explanatoryNote; // #3228: trường đã bỏ khỏi phản hồi
+  // #3233: ý kiến WCO trùng 6 số không còn cộng 8 điểm.
+  const topGoc = aOut.results?.[0];
+  if (topGoc?.basis?.some((b) => b.stream === 'WCO')) { topGoc.basis = topGoc.basis.filter((b) => b.stream !== 'WCO'); topGoc.confidence -= 8; }
   // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
   if (!Array.isArray(aOut.results) || aOut.engine?.error) {
     const qdErr = quyDoiTrangThaiPhanLoai({
@@ -363,6 +366,20 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
       headings: aOut.candidates.headings || [],
       avoidPrefixes,
     });
+  }
+  // #3359: bản MOI tính missingStructured từ congDung khách khai (raw.congDung), không lấy product.purpose AI đoán ở vòng 1.
+  if (aOut.results?.[0]?.hs) {
+    const chuThat = (v) => (typeof v === 'string' && v !== '__undefined__' && v.trim() ? v : null);
+    const attrsGoc = {
+      ...raw,
+      tenHang: chuThat(pf.tenHangVi) || raw.tenHang,
+      chatLieu: raw.chatLieu || chuThat(pf.chatLieu) || null,
+      congDung: raw.congDung ?? null,
+      ...(raw.tenHang && !String(raw.specs || '').includes(String(raw.tenHang))
+        ? { specs: [raw.specs, raw.tenHang].filter(Boolean).join(' • ') }
+        : {}),
+    };
+    aOut.missingStructured = require('../lib/declaration-fields.js').missingStructured(aOut.results[0].hs, attrsGoc);
   }
   return JSON.parse(JSON.stringify(chenTruongSau(aOut, 'nextAction', 'trangThaiPhanLoai', qd.trangThaiPhanLoai), UNDEF));
 }

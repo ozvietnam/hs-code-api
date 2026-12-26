@@ -260,16 +260,6 @@ function rutThuocTinhDonViTuTen(tenSach) {
 }
 
 function coBiLoaiTruNguCanhBuoc0({ dl, nguon, vanBanBoKhoangTrang, tenThuong, cum, viTri, doDai }) {
-  for (const lt of dl.cumLoaiTru || []) {
-    const ltSach = String(lt ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-    if (!ltSach) continue;
-    if (RE_CJK.test(ltSach)) {
-      if (vanBanBoKhoangTrang.includes(ltSach.replace(/\s+/g, ''))) return true;
-    } else if (tenThuong.includes(ltSach.toLowerCase())) {
-      return true;
-    }
-  }
-
   if (viTri >= 0) {
     if (RE_CJK.test(cum)) {
       const phanSau = vanBanBoKhoangTrang.slice(viTri + doDai);
@@ -813,19 +803,6 @@ function cuuCauTruyVanCuaATuEvidenceCf(evidenceSach) {
   return (gon && gon.length >= 3 && !laChuoiRongNghia(gon)) ? gon : null;
 }
 
-function coBiCamBoiCumLoaiTruTrenTen(dl, { vanBanBoKhoangTrang, tenThuong }) {
-  for (const lt of dl.cumLoaiTru || []) {
-    const ltSach = String(lt ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-    if (!ltSach) continue;
-    if (RE_CJK.test(ltSach)) {
-      if (vanBanBoKhoangTrang.includes(ltSach.replace(/\s+/g, ''))) return true;
-    } else if (tenThuong.includes(ltSach.toLowerCase())) {
-      return true;
-    }
-  }
-  return false;
-}
-
 async function xuLyBuoc0(db, body) {
   const tenSach = String(body?.ten ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
   if (tenSach.length < 2) {
@@ -946,7 +923,7 @@ async function xuLyBuoc0(db, body) {
       if (doDai > 0 && (!buoc0TotNhat || doDai > buoc0TotNhat.doDai)) {
         buoc0TotNhat = { doDai, dl };
       }
-      if (evidenceSach && (laTenRong || !coBiCamBoiCumLoaiTruTrenTen(dl, { vanBanBoKhoangTrang, tenThuong }))) {
+      if (evidenceSach) {
         const doDaiEv = timKhopBuoc0GiuDau(dl, {
           nguon: evidenceSach,
           vanBanBoKhoangTrang: evBoKhoangTrang,

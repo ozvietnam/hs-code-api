@@ -11,6 +11,7 @@
 // (GĐ đã tự đo: mã chốt giống hệt 20/20 kịch bản vàng). Đây là chuyển mốc có suy xét, KHÔNG phải nới thước: guard vẫn so
 // byte từng ký tự với mốc mới nên mọi hồi quy prompt ở PR sau vẫn bị bắt. Fixture cũ 6280c65 GIỮ LẠI trong thư mục này
 // (không xoá theo chỉ đạo GĐ) — chỉ là bản tham chiếu lịch sử.
+// 24/12/2026: khối nhóm khi KHÔNG bật sổ tay (headingBlock) đổi theo lib: in trọn chú giải chi tiết từ kho luật gốc, vì kho cũ có trường AI viết đã bỏ.
 // ĐỘNG CƠ HAI VÒNG + CHỐT CHẶN (CEO chốt 06/10/2026):
 //  - AI là bộ não phân loại: suy luận trước, kiểm chứng sau. Vòng 1: đọc hồ sơ hỗn độn (tiêu đề Trung, thông số,
 //    chữ OCR) → hồ sơ bản chất 3 thứ tiếng + giả thuyết Chương→Nhóm→Phân nhóm theo GIR + LỆNH KIỂM CHỨNG.
@@ -362,40 +363,9 @@ function round1Input(raw) {
 }
 
 // ───────────────────────── KIỂM CHỨNG (máy chủ) ─────────────────────────
-/**
- * Dàn ý chú giải: giữ các mục lớn (A)(B)… đủ tiêu đề và tên ngắn từng mục con (i)(ii)… — để trọng tài
- * thấy TOÀN BỘ bản đồ phân loại của nhóm (vd "(D) Đồ chơi khác … (viii) vũ khí đồ chơi") thay vì vài câu
- * trùng chữ. Gọn (mỗi mục con ≤ itemLen ký tự) và không phụ thuộc từ đồng nghĩa.
- */
-function noteOutline(text, itemLen = 90, maxLen = 1800) {
-  const t = String(text || '').replace(/\s+/g, ' ').trim();
-  if (!t) return '';
-  const base = clip(t, 450);
-  const pat = /(?:^|(?<=[.;:…]\)?)\s)\((?:[A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s/g;
-  const all = t.match(pat) || [];
-  if (all.length < 2 || (base.match(pat) || []).length >= all.length) return base;
-  const parts = t.split(/(?<=[.;:…]\)?)\s(?=\((?:[A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s)/);
-  const build = (iLen) => parts.map((raw) => {
-    const m = raw.match(/^\(([A-Z]|[ivxlc]{1,6}|\d{1,2})\)\s/);
-    if (m && /^[A-Z]$/.test(m[1])) return clip(raw, Math.max(140, iLen));
-    if (m) return `  ${clip(raw, iLen)}`;
-    return clip(raw, Math.max(160, iLen));
-  }).join('\n');
-  const len = (s) => s.replace(/…/g, '').replace(/\n\s*/g, '').trim().length;
-  const need = len(base);
-  let res = build(itemLen);
-  if (len(res) < need && itemLen === 90) {
-    for (const scale of [140, 180, 240, 320, 450]) {
-      res = build(scale);
-      if (len(res) >= need) break;
-    }
-  }
-  const finalRes = res.length > maxLen ? `${res.slice(0, maxLen).replace(/\s+$/, '')}…` : res;
-  return len(finalRes) < need ? base : finalRes;
-}
 
 function headingBlock(h4, queryText) {
-  const { headingNotes, codesForPrompt } = lazy();
+  const { codesForPrompt } = lazy();
   const { codes, omitted } = codesForPrompt(h4, queryText, 22);
   // Sổ tay (bản tiêu hoá, có nguồn) thay đoạn chú giải thô bị cắt 300–450 ký tự — chỉ khi nhóm đã có sổ tay.
   const st = soTayMode() === 'full' ? soTayBlock(h4, { lines: codes.map((c) => c.hs) }) : null;
@@ -406,13 +376,9 @@ function headingBlock(h4, queryText) {
       `  Dòng biểu thuế (${codes.length}${omitted ? `, bỏ ${omitted} dòng không liên quan` : ''}):\n${codes.map((c) => `    ${c.hs} ${String(c.vn || '').trim()}`).join('\n')}`,
     ].join('\n');
   }
-  const n = headingNotes(h4);
   return [
-    `■ NHÓM ${h4} [chú giải nhóm — nguồn: ${clip(n.nguon, 60) || 'TT 31/2022'}]`,
-    n.nhom && `  Phạm vi: ${clip(n.nhom, 350)}`,
-    n.baoGom && `  GỒM: ${noteOutline(n.baoGom)}`,
-    n.khongBaoGom && `  KHÔNG GỒM: ${clip(n.khongBaoGom, 300)}`,
-    n.loaiTru && `  LOẠI TRỪ: ${clip(n.loaiTru, 300)}`,
+    `■ NHÓM ${h4} [chú giải chi tiết HS 2022 của nhóm, nguyên văn, in trọn; mỗi dòng thuộc dòng thụt ít hơn gần nhất phía trên nó]`,
+    require('../../../lib/chu-giai-goc.js').chuGiaiNhom(h4),
     `  Dòng biểu thuế (${codes.length}${omitted ? `, bỏ ${omitted} dòng không liên quan` : ''}):\n${codes.map((c) => `    ${c.hs} ${String(c.vn || '').trim()}`).join('\n')}`,
   ].filter(Boolean).join('\n');
 }
@@ -1298,7 +1264,7 @@ async function classifyLoop(rawAttrs, opts = {}) {
 }
 
 module.exports = {
-  classifyLoop, callWithFallback, gates, gather, round1Input, casePool, judgeExplanations, challengeText, soTayMode, SYS_R1, SYS_R2, isGeminiBillingError, normalizeSupplierHs, supplierAgree, noteOutline, headingBlock,
+  classifyLoop, callWithFallback, gates, gather, round1Input, casePool, judgeExplanations, challengeText, soTayMode, SYS_R1, SYS_R2, isGeminiBillingError, normalizeSupplierHs, supplierAgree, headingBlock,
   // Tối ưu độ trễ (backlog 09 bước 3+4) — cho test/bench.
   ngatSuyNghiTrangThai, NGAT_SUY_NGHI_MS_MAC_DINH, _resetNgatSuyNghi: () => _ngatSuyNghi.clear(),
   gonDauRa, maxVongSua, SYS_R1_GON, SYS_R2_GON, TRAN, DU_KHOA, R1_MAX_TOKENS_GON, R2_MAX_TOKENS_GON, VONG_SUA_MAC_DINH, B1B_LAI_MIN_MS, nhomChuaKiemTatDinh, nguonDocLap,

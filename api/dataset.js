@@ -1,13 +1,14 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
-const { locDauRaKhach } = require('../lib/dau-ra-khach');
+const { laKhach, locDauRaKhach, gonTienLe, gonCapDeNham, gonGoiBac, gonNhuCau } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const { taxData, precedentsData, conflictsData, normalizeHs } = require('../lib/data');
 const confusionPairs = require('../lib/confusion-pairs');
 const { buildAdminOverview } = require('../lib/admin-overview');
 const { getDocByCode, listDocs } = require('../lib/legal-docs');
 const { legalDocsInfo } = require('../lib/data-freshness');
-const { searchPrecedents, findBySoHieu, NGUONG_KHOP_TIEN_LE } = require('../lib/precedent-search');
+const { searchPrecedents, findBySoHieu, tienLeTheoNguoiGoi, NGUONG_KHOP_TIEN_LE } = require('../lib/precedent-search');
 const { timTienLeBiThayTheoMa } = require('../lib/tien-le-thay-the');
+const { banQuyen } = require('../lib/wco-op');
 const { searchOzByHs, searchOzByKeyword } = require('../lib/oz-precedent-search');
 const { listMinistries, getMinistriesByChapter } = require('../lib/ministries');
 const { detectMaterials, listTaxonomySummary } = require('../lib/material-taxonomy');
@@ -468,6 +469,8 @@ module.exports = async function handler(req, res) {
   const resource = resourceGoc === 'rui-ro-phan-loai' ? 'rui_ro_phan_loai' : resourceGoc;
   // Allowlist tường minh trong lib/public-access.js — resource mới mặc định KÍN.
   if (requireAuthUnlessPublic(req, res, { endpoint: 'dataset', resource })) return;
+  locDauRaKhach(req, res, { precedents: gonTienLe, confusion_pairs: gonCapDeNham, goi_bac: gonGoiBac, demand: gonNhuCau }[resource]);
+  const choKhach = laKhach(req); // lời viết cho người trong nhà và cho khách khác nhau ở vài chỗ: nơi sinh câu chọn theo cờ này
   const coAuth = hasAuthorizationHeader(req);
   const datCacheCongKhai = (cc) => {
     if (!coAuth) res.setHeader('Cache-Control', cc);
@@ -483,7 +486,7 @@ module.exports = async function handler(req, res) {
     const v = validateEvidenceInput(body);
     if (!v.ok) return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: v.loi });
     try {
-      const pack = buildEvidencePack(v.data);
+      const pack = buildEvidencePack(v.data, { choKhach });
       const caller = serviceCaller(req);
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ ...pack, ...(caller ? { usage: [] } : {}) });
@@ -623,20 +626,24 @@ module.exports = async function handler(req, res) {
     }
 
     if (resource === 'precedents') {
-      locDauRaKhach(req, res);
       const { hs, q, description } = req.query;
       // #443 — tra THẲNG theo số hiệu văn bản ("3609" / "3609/TB-TCHQ"): khách/broker
       // thường CÓ SẴN số TB trong tay, cần đường xác minh/trích dẫn không qua chấm điểm
       // mô tả (đường mô tả có ngưỡng 0,55 nên bản ghi đúng vẫn bị nuốt khi câu chữ lệch).
       const soHieu = String(req.query.maTb || req.query.soHieu || '').trim();
       if (soHieu) {
-        const items = findBySoHieu(soHieu);
+        const items = tienLeTheoNguoiGoi(findBySoHieu(soHieu), choKhach);
         if (!items.length) {
           return res.status(200).json({ found: false, soHieu, total: 0, items: [] });
         }
         return res.status(200).json({ found: true, soHieu, total: items.length, items });
       }
       const searchText = String(q || description || '').trim();
+      // Cổng chỉ gửi được mã và mô tả hàng: ô mô tả ghi đúng một số hiệu thông báo thì tra thẳng, trả cùng hình với đường mô tả.
+      if (/^(?:tb|cv)?\s*\d{1,6}\/(?:\d{4}\/)?[a-zđ]+(?:-[a-zđ]+)*$/iu.test(searchText)) {
+        const matches = tienLeTheoNguoiGoi(findBySoHieu(searchText.split('/')[0]), choKhach).map((m) => ({ ...m, similarity: 1 })); // hợp đồng: mục nào ở `matches` cũng có điểm khớp
+        if (matches.length) return res.status(200).json({ found: true, query: searchText, traTheo: 'soHieu', total: matches.length, matches });
+      }
       if (searchText.length >= 3) {
         // Ngưỡng #359: dưới ngưỡng KHÔNG trả match — trả found:false kèm lý do, để người
         // đọc hiểu "không có tiền lệ đủ gần" chứ không phải "hệ thống lỗi". Trước đây
@@ -645,9 +652,10 @@ module.exports = async function handler(req, res) {
         // hs (nếu có) chỉ ưu tiên nhóm 4 số, KHÔNG lọc bỏ tiền lệ nhóm khác.
         // #2794 Mục 3: mở rộng đồng nghĩa chuyên ngành PLC & khử nhiễu pháp nhân "Plc",
         // giữ nguyên kết quả gốc cho mọi truy vấn không thuộc nhóm đồng nghĩa PLC.
-        const { matches, ganKetQua: ganKetQuaRaw, tuDongNghiaMoRong } = timTienLeTheoMoTaMoRong(searchText, { hs });
+        const { matches: khop, ganKetQua: canKe, tuDongNghiaMoRong } = timTienLeTheoMoTaMoRong(searchText, { hs });
+        const [matches, ganKetQuaRaw] = [khop, canKe].map((ds) => tienLeTheoNguoiGoi(ds, choKhach));
         const coWco = matches.some((m) => m.loaiNguon === 'WCO_OP');
-        const wcoBanQuyen = coWco ? require('../lib/wco-op').BAN_QUYEN : null;
+        const wcoBanQuyen = coWco ? banQuyen(choKhach) : null;
         if (!matches.length) {
           // #443 — đừng nuốt kết quả cận kề: trả kèm ganKetQua[] (top-3 ĐƯỚI ngưỡng,
           // kèm similarity + cờ biChanTran) để người/LLM tầng trên tự quyết. Ca 22/10
@@ -974,7 +982,7 @@ module.exports = async function handler(req, res) {
               }
             : { phaiDoc: null, phaiDocTomTat: true, phaiDocDayDu };
         } else {
-          phaiDocKhoi = { phaiDoc: (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id); } catch { return null; } })() }; // ADR-0005: luật nối tới nút này, phải đọc
+          phaiDocKhoi = { phaiDoc: (() => { try { return require('../lib/do-thi/phai-doc').phaiDoc(n.id, { choKhach }); } catch { return null; } })() }; // ADR-0005: luật nối tới nút này, phải đọc
         }
       }
       return res.status(200).json({
@@ -999,9 +1007,9 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'Thiếu ?id hoặc ?hs (ví dụ ?id=bieu:7616 hoặc ?hs=761610)' });
       }
       const dayDu = String(req.query.dayDu || '') === '1';
-      const kq = phaiDoc(q, { dayDu });
+      const kq = phaiDoc(q, { dayDu, choKhach });
       if (!kq) {
-        return res.status(404).json({ found: false, query: q, message: 'Không tìm thấy nút luật hợp lệ trong data/luat-goc' });
+        return res.status(404).json({ found: false, query: q, message: `Không tìm thấy nút luật hợp lệ trong ${choKhach ? 'kho luật gốc' : 'data/luat-goc'}` });
       }
       res.setHeader('Cache-Control', 'private, no-store');
       return res.status(200).json({ found: true, ...kq });
@@ -1018,18 +1026,18 @@ module.exports = async function handler(req, res) {
       }
       const key = hs.length === 8 ? hs.slice(0, 6) : hs;
       const list = wco.byHs(key);
-      const ghiChu = 'Danh sách có thể chưa đủ: ý kiến chưa đối chiếu được mã/số thứ tự in bị loại (đang chờ OCR lại). Không có kết quả KHÔNG có nghĩa là mã này không có ý kiến.';
+      const ghiChu = `Danh sách có thể chưa đủ: ý kiến chưa đối chiếu được mã/số thứ tự in bị loại${choKhach ? '' : ' (đang chờ OCR lại)'}. Không có kết quả KHÔNG có nghĩa là mã này không có ý kiến.`;
       if (req.query.n !== undefined && req.query.n !== '') {
         if (key.length !== 6) return res.status(400).json({ error: 'Khi có ?n cần mã 6 số (hs6) để xác định ý kiến', example: '/api/wco-opinions?hs=852852&n=6' });
         const n = parseInt(req.query.n, 10);
         const o = list.find((x) => x.ord === n);
         if (!o) return res.status(404).json({ error: `Không có ý kiến ${key}/${req.query.n} đã qua cổng kiểm`, hs: key, n, ghiChu });
-        return res.status(200).json(wco.view(o));
+        return res.status(200).json(wco.view(o, { choKhach }));
       }
       const full = req.query.chiTiet === '1';
       return res.status(200).json({
-        hs: key, total: list.length, daySuDu: !wco.incomplete(), ghiChu, banQuyen: wco.BAN_QUYEN,
-        items: list.slice(0, full ? 20 : 100).map((o) => (full ? wco.view(o) : { hs: o.hs, thuTuTrongMa: o.ord, namThongQua: o.adoption || null, doTinCay: wco.doTinCay(o), xemToanVan: `/api/wco-opinions?hs=${o.hs}&n=${o.ord}` })),
+        hs: key, total: list.length, daySuDu: !wco.incomplete(), ghiChu, banQuyen: wco.banQuyen(choKhach),
+        items: list.slice(0, full ? 20 : 100).map((o) => (full ? wco.view(o, { choKhach }) : { hs: o.hs, thuTuTrongMa: o.ord, namThongQua: o.adoption || null, doTinCay: wco.doTinCay(o), xemToanVan: `/api/wco-opinions?hs=${o.hs}&n=${o.ord}` })),
         ...(full && list.length > 20 ? { conLai: list.length - 20 } : {}),
       });
     }
@@ -1260,21 +1268,17 @@ module.exports = async function handler(req, res) {
       }));
     }
 
-    // #1830 P1a: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_TRA_WEB) từ bong-buoc-0-tra-web.jsonl (chỉ số đo ẩn danh).
+    // #3228: tổng hợp chạy bóng tra web Bước 0 (HS_BUOC_0_DIEU_TRA=shadow) từ dieu-tra-buoc-0.jsonl (chỉ số đo ẩn danh).
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'bong_buoc_0_tra_web') {
-      const { baoCaoBongTraWebBuoc0, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/bao-cao-bong-tra-web-b0');
+      const { baoCaoDieuTra, NGAY_BAO_CAO: NGAY_TRA_WEB } = require('../lib/tri-thuc/noi-dieu-tra');
       const tu = String(req.query.tu || '').trim() || null;
       const den = String(req.query.den || '').trim() || null;
       if ((tu && !NGAY_TRA_WEB.test(tu)) || (den && !NGAY_TRA_WEB.test(den))) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['tu/den phải dạng YYYY-MM-DD (ngày UTC).'] });
       }
       res.setHeader('Cache-Control', 'no-store');
-      const kenh = String(req.query.kenh || '').trim() || null;
-      if (kenh && !/^[a-z0-9_,-]{1,100}$/.test(kenh)) {
-        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenh phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
-      }
-      return res.status(200).json(baoCaoBongTraWebBuoc0({ tu, den, ...(kenh ? { kenh } : {}) }));
+      return res.status(200).json(baoCaoDieuTra({ tu, den }));
     }
 
     // #1830 P1b (S5): tổng hợp chạy bóng hỏi-đáp phân vai & bacDaChungMinh (HS_HOI_DAP_PHAN_VAI) từ bong-s5-hoi-dap.jsonl (chỉ số đo ẩn danh).
@@ -1294,7 +1298,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(baoCaoBongS5HoiDap({ tu, den, ...(kenh ? { kenh } : {}) }));
     }
 
-    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 3 luồng P1a (H3 + H4 + Bước 0 tra web) cho mốc 2026-12-14.
+    // #1830 P1a: cửa quản trị hợp nhất xét mốc chạy bóng 2 luồng P1a (H3 + H4) cho mốc 2026-12-14.
     // KÍN — không nằm trong allowlist lib/public-access.js (requireAuthUnlessPublic ở đầu handler đã đòi Bearer).
     if (resource === 'xet_moc_bong_p1a') {
       const {
@@ -1312,11 +1316,6 @@ module.exports = async function handler(req, res) {
       if (benGoi && !/^[a-z0-9_,-]{1,200}$/.test(benGoi)) {
         return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['benGoi phải là danh sách tên bên gọi cách nhau dấu phẩy (chữ thường, số, gạch).'] });
       }
-      const kenhRaw = req.query.kenhB0 !== undefined ? req.query.kenhB0 : req.query.kenh;
-      const kenhB0 = String(kenhRaw || '').trim() || null;
-      if (kenhB0 && !/^[a-z0-9_,-]{1,100}$/.test(kenhB0)) {
-        return res.status(400).json({ error: 'DAU_VAO_SAI', chiTiet: ['kenhB0 phải là danh sách kênh cách nhau dấu phẩy (searxng, minimax, glm, khong_kenh).'] });
-      }
       const coEp = req.query.endpointH4 !== undefined || req.query.endpoint !== undefined;
       const epRaw = req.query.endpointH4 !== undefined ? req.query.endpointH4 : req.query.endpoint;
       const ep = coEp ? chuanHoaEndpointH4(epRaw) : { hopLe: true, endpoint: null };
@@ -1328,7 +1327,6 @@ module.exports = async function handler(req, res) {
         den,
         ...(benGoi ? { benGoi } : {}),
         ...(ep.endpoint ? { endpointH4: ep.endpoint } : {}),
-        ...(kenhB0 ? { kenhB0 } : {}),
       }));
     }
 

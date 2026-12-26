@@ -6,7 +6,6 @@ node scripts/validate-resolver.js
 node scripts/test-dem-ca-test.mjs
 node scripts/test-do-han-chot-85s.mjs
 node scripts/test-do-phan-loai-tom-tat.mjs
-node scripts/test-do-co-giu-loai-tru.mjs
 node scripts/test-ci-concurrency.mjs
 node scripts/test-khoa-qt-duyet.mjs
 node scripts/test-lan-duyet.mjs
@@ -234,10 +233,6 @@ node scripts/test-chapter-declaration-fields.mjs
 node scripts/test-declaration-group-853650.mjs
 node scripts/test-engine-loop-ca-tuong-tu.mjs
 node scripts/test-b1b-web.mjs
-node scripts/test-a3-early-exit-loa-coc.mjs
-node scripts/test-a3-early-exit-led-e27.mjs
-node scripts/test-a3-early-exit-may-bom.mjs
-node scripts/test-engine-loop-chot-som-trade.mjs
 node scripts/test-engine-loop-unknowns.mjs
 node scripts/test-engine-loop-ma-du-kien.mjs
 node scripts/test-engine-loop-b1b.mjs
@@ -397,6 +392,8 @@ node scripts/test-loc-nhieu-liet-ke-thuc-the.mjs
 node scripts/test-tri-thuc-cua-vao.mjs
 node scripts/test-tri-thuc-kiem-vet.mjs
 node scripts/test-tri-thuc-goi-bac.mjs
+node scripts/test-di-luat.mjs
+node scripts/test-doc-luat-ai.mjs
 node scripts/test-goi-bac-du.mjs
 node scripts/test-goi-bac-du-phan-ve-dich.mjs
 node scripts/test-tri-thuc-lien-tuong.mjs
@@ -460,14 +457,15 @@ node scripts/kiem-hop-dong-s5-hoi-dap-khep-vong.mjs
 node scripts/kiem-hop-dong-s10-the-ban-chat.mjs
 node scripts/test-ban-chat-thong-bao-va-luat-dung.mjs
 node scripts/test-ban-chat-hai-phieu-va-phieu-net.mjs
+node scripts/test-ban-chat-hai-phieu-net.mjs
 node scripts/test-s1b-cong-du-ban-chat-b0.mjs
 node scripts/test-tri-thuc-hop-nhat-ung-vien.mjs
 node scripts/test-tri-thuc-cham-nguoc-da-kenh.mjs
 node scripts/test-goi-bac-lien-tuong-da-bac.mjs
 node scripts/test-2791-mot-dong-8-so.mjs
 node scripts/test-bong-pheu-7-kenh.mjs
-node scripts/test-buoc-0-tra-web.mjs
-node scripts/test-buoc-0-minimax-song-song.mjs
+node scripts/test-dieu-tra-buoc-0.mjs
+node scripts/test-noi-dieu-tra-buoc-0.mjs
 node scripts/kiem-tu-dien-buoc-0.mjs
 node scripts/test-buoc-0-mot-thuoc-va-luat-9.mjs
 node scripts/test-buoc-0-hieu-hang-thuc-chien.mjs
@@ -485,7 +483,6 @@ node scripts/test-kho-tep.mjs
 node scripts/test-goi-tep-nao.mjs
 node scripts/test-2912-chat-luong-du-lieu-8505.mjs
 node scripts/test-2914-muc5-38249999-chinh-sach.mjs
-node scripts/test-phich-cam-oz-b0-tra.mjs
 node scripts/test-2927-tien-le-giu-dau.mjs
 node scripts/test-2956-2957-tu-vung-va-cap-nham.mjs
 node scripts/test-2739-chot-5-chuong-cuoi.mjs

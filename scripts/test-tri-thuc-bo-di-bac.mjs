@@ -221,7 +221,7 @@ await test('6b. T1 một lượt không phễu: dấu "đã kiểm vết" theo v
     assert.ok(!/^CUA_A_MOT_LUOT/.test(kq.nguonQuyetDinh || ''), tenHang);
   }
   // Ca ngược: vết của mục chưa đạt. Mã giữ nguyên, nhưng ghi rõ chưa đạt và không tự chốt, kể cả mục không có giả định nào.
-  for (const [tenHang, ma] of [['Xô nhựa đựng chai rượu', '39249090'], ['Máy cắt thịt', '84385000']]) {
+  for (const [tenHang, ma] of [['Đầu nối giảm nhanh bằng nhựa', '39174000'], ['Tấm đệm ngồi', '94049000']]) {
     const kq = await diBacPhanLoai({ tenHang }, { kemRuiRo: false });
     assert.equal(kq.trangThai, TRANG_THAI_H4.CHOT, tenHang);
     assert.equal(kq.maChot, ma);
@@ -229,6 +229,13 @@ await test('6b. T1 một lượt không phễu: dấu "đã kiểm vết" theo v
     assert.equal(kq.daChot, false);
     assert.equal(kq.hopDongKetQua.status, 'REVIEW');
     assert.ok(kq.hopDongKetQua.review.reasons.some((x) => x.includes('chưa đạt kiểm vết')));
+  }
+  // Ca ngược: mục người đọc đã bác (soat-loai-tru.jsonl, `loaiBo`) không ra mã, mà hỏi đúng câu của mục.
+  for (const [tenHang, hoi] of [['Xô nhựa đựng chai rượu', /xô ướp đá/], ['Máy cắt thịt', /chạy điện hay quay tay/]]) {
+    const kq = await diBacPhanLoai({ tenHang }, { kemRuiRo: false });
+    assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI, tenHang);
+    assert.equal(kq.maChot, null);
+    assert.match(kq.cauHoi[0].noiDung, hoi);
   }
 });
 
@@ -619,25 +626,25 @@ await test('23b. Trần 2 đã chọn xong nhóm 4 số thì dừng ở bậc 4 
   const congTran2 = () => ({
     tranBacChoPhep: 2,
     choPhepTimUngVien: true,
-    cauTruyVanCuaA: 'khung treo tranh ảnh',
-    cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của khung treo tranh là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+    cauTruyVanCuaA: 'tấm đệm ngồi',
+    cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của tấm đệm là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
   });
   const kq = await diBacPhanLoai(
-    { tenHang: 'Khung treo tranh ảnh' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: congTran2,
-      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '3926', diemUuTien: 90 }] }),
+      hopNhatUngVien4So: async () => ({ dungTaiBuoc0: false, ungVien4So: [{ ma4: '9404', diemUuTien: 90 }] }),
     },
   );
   assert.equal(kq.trangThai, TRANG_THAI_H4.DUNG_HOI);
   assert.equal(kq.lyDoDung, 'DUNG_TRAN_4_SO_BUOC_0');
   assert.equal(kq.daChot, false);
   assert.equal(kq.maChot, null);
-  assert.equal(kq.nutHienTai, 'bieu:3926');
+  assert.equal(kq.nutHienTai, 'bieu:9404');
   assert.equal(kq.bacDaChungMinh, 4);
-  assert.deepEqual(kq.vet.map((v) => v.chon), ['bieu:3926'], 'vết chỉ có đúng bước bậc 4, không đi sâu 6 -> 8');
+  assert.deepEqual(kq.vet.map((v) => v.chon), ['bieu:9404'], 'vết chỉ có đúng bước bậc 4, không đi sâu 6 -> 8');
   assert.equal(kq.kiemVet.dat, true);
   assert.ok(kq.cauHoi.some((c) => /Chất liệu chính/.test(c.noiDung)), 'câu hỏi Bước 0 vẫn đi kèm');
   assert.equal(JSON.stringify(kq).includes('questionVi'), false);
@@ -646,12 +653,12 @@ await test('23b. Trần 2 đã chọn xong nhóm 4 số thì dừng ở bậc 4 
   // Ca ngược: trần 0 vẫn chặn trước khi gọi phễu (bản sửa không nới cửa cho đề bài trắng bản chất).
   let daGoiPheu = false;
   const kqTran0 = await diBacPhanLoai(
-    { tenHang: 'Khung treo tranh ảnh' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({ ...congTran2(), tranBacChoPhep: 0, choPhepTimUngVien: false, cauTruyVanCuaA: null }),
-      hopNhatUngVien4So: async () => { daGoiPheu = true; return { ungVien4So: [{ ma4: '3926' }] }; },
+      hopNhatUngVien4So: async () => { daGoiPheu = true; return { ungVien4So: [{ ma4: '9404' }] }; },
     },
   );
   assert.equal(kqTran0.trangThai, TRANG_THAI_H4.DUNG_HOI);
@@ -782,21 +789,21 @@ await test('24. Đấu loại 3 bảng với 12 nhóm mà 8481 ở hạng 9 (b�
 });
 
 await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ketLuan và bắt buộc dừng ở bậc 4 (DUNG_TRAN_4_SO_BUOC_0)', async () => {
-  // Ca A: cưỡng bức cuaA ra ketLuan 39269099 + phễu chỉ có 3926, nhưng S1b trả tranBacChoPhep=4
+  // Ca A: cưỡng bức cuaA ra ketLuan 94049000 + phễu chỉ có 9404, nhưng S1b trả tranBacChoPhep=4
   const kqTran4 = await diBacPhanLoai(
-    { tenHang: 'Khung treo tranh ảnh' },
+    { tenHang: 'Tấm đệm ngồi' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 4,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'khung treo tranh ảnh',
-        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của khung treo tranh là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
+        cauTruyVanCuaA: 'tấm đệm ngồi',
+        cauHoiBoSung: [{ khoa: 'chatLieuB0', noiDung: 'Chất liệu chính của tấm đệm là gì?', canCuCau: [{ idCau: 'gir:1#1' }] }],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
-        ungVien4So: [{ ma4: '3926', diemUuTien: 90 }],
+        ungVien4So: [{ ma4: '9404', diemUuTien: 90 }],
       }),
     },
   );
@@ -804,13 +811,13 @@ await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ket
   assert.equal(kqTran4.lyDoDung, 'DUNG_TRAN_4_SO_BUOC_0');
   assert.equal(kqTran4.daChot, false);
   assert.equal(kqTran4.maChot, null);
-  assert.equal(kqTran4.nutHienTai, 'bieu:3926');
+  assert.equal(kqTran4.nutHienTai, 'bieu:9404');
   assert.equal(kqTran4.bacDaChungMinh, 4);
-  assert.deepEqual(kqTran4.vet.map((v) => v.chon), ['bieu:3926']);
+  assert.deepEqual(kqTran4.vet.map((v) => v.chon), ['bieu:9404']);
   assert.equal(kqTran4.kiemVet.dat, true);
-  assert.ok(kqTran4.cauHoi.length >= 2, 'phải kết hợp câu hỏi nhánh con goiBac(3926) và câu hỏi Bước 0');
+  assert.ok(kqTran4.cauHoi.length >= 2, 'phải kết hợp câu hỏi nhánh con goiBac(9404) và câu hỏi Bước 0');
   assert.ok(kqTran4.cauHoi.some((c) => /Chất liệu chính/.test(c.noiDung)));
-  assert.ok(kqTran4.cauHoi.some((c) => (c.canCuCau || []).some((cc) => /^bieu:3926/.test(cc.idCau))));
+  assert.ok(kqTran4.cauHoi.some((c) => (c.canCuCau || []).some((cc) => /^bieu:9404/.test(cc.idCau))));
   assert.equal(JSON.stringify(kqTran4).includes('questionVi'), false);
   assert.equal(RE_KY_TU_PHAN_TRAM.test(JSON.stringify(kqTran4)), false);
 
@@ -826,19 +833,19 @@ await test('26. Điểm 2 (trần bậc 4 S1b): chặn chốt 1 lượt cuaA.ket
 
 await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua chốt 1 lượt cuaA.ketLuan để đi đấu bậc 4 bằng câu luật', async () => {
   const kqBiThuThach = await diBacPhanLoai(
-    { tenHang: 'Xô nhựa đựng chai rượu' },
+    { tenHang: 'Đầu nối giảm nhanh bằng nhựa' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 8,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'xô nhựa đựng chai rượu',
+        cauTruyVanCuaA: 'đầu nối giảm nhanh bằng nhựa',
         cauHoiBoSung: [],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
-        ungVien4So: [{ ma4: '3924', diemUuTien: 90 }, { ma4: '3923', diemUuTien: 80 }],
+        ungVien4So: [{ ma4: '3917', diemUuTien: 90 }, { ma4: '3926', diemUuTien: 80 }],
       }),
     },
   );
@@ -847,27 +854,27 @@ await test('27. Điểm 3 (mục 3b): khi phễu có nhóm khác maKL, bỏ qua 
   assert.equal(kqBiThuThach.daChot, false);
   assert.ok(kqBiThuThach.nhatKyGoi.some((b) => b.bac === '4 số'), 'phải đi vào bước 4–5 đấu bậc 4');
 
-  // Ca ngược: phễu chỉ có đúng 3924 và B0 = 8 -> vẫn được dùng đường 1 lượt
+  // Ca ngược: phễu chỉ có đúng 3917 và B0 = 8 -> vẫn được dùng đường 1 lượt
   const kqMotNhom = await diBacPhanLoai(
-    { tenHang: 'Xô nhựa đựng chai rượu' },
+    { tenHang: 'Đầu nối giảm nhanh bằng nhựa' },
     {
       dungPheu7Kenh: true,
       kemRuiRo: false,
       hieuHangBuoc0: () => ({
         tranBacChoPhep: 8,
         choPhepTimUngVien: true,
-        cauTruyVanCuaA: 'xô nhựa đựng chai rượu',
+        cauTruyVanCuaA: 'đầu nối giảm nhanh bằng nhựa',
         cauHoiBoSung: [],
       }),
       hopNhatUngVien4So: async () => ({
         dungTaiBuoc0: false,
-        ungVien4So: [{ ma4: '3924', diemUuTien: 90 }],
+        ungVien4So: [{ ma4: '3917', diemUuTien: 90 }],
       }),
     },
   );
   assert.equal(kqMotNhom.nguonQuyetDinh, 'CUA_A_MOT_LUOT_CHUA_DAT_KIEM_VET');
   assert.equal(kqMotNhom.trangThai, TRANG_THAI_H4.CHOT);
-  assert.equal(kqMotNhom.maChot, '39249090');
+  assert.equal(kqMotNhom.maChot, '39174000');
 });
 
 await test('27b. Phễu có nhóm khác và trần Bước 0 dưới 8: chỉ giữ kết luận từ điển khi trùng y tên mục đã đạt kiemVet và không trái giả định', async () => {

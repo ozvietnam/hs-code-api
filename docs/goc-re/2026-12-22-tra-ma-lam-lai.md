@@ -39,7 +39,7 @@ Mức: **P0** sai mã / mất nội dung pháp lý; **P1** hỏi thừa, làm l�
 | A10 | P1 | Đọc lại lượt trước luôn hỏng mà không báo | `api/classify.js:316` dùng `dinhDanh` trước khai báo `:344`, `catch {}` nuốt lỗi (GĐ kiểm) |
 | A11 | P1 | Cùng phép kiểm chạy hai lần trên hai bản chữ khác nhau | `chotDong8` ở `engine-loop.js:2331` và `hoi-theo-so-tay.js:820`; `docTraLoiBoSung` ở `:2359` và `:798` |
 | A12 | P1/P2 | Vòng 1 ghi đè tên hàng, tên sai đi vào mô tả khai báo | Lượt sống: "bép hàn TIG" thành "Bộ hàn TIG" / "TIG welding torch" trong `ecus.description` |
-| A13 | P2 | Bảng từ khoá → mã trên đường sống (ADR-0005 mục 5) | `earlyExitChotTuTrade` `engine-loop.js:687-712` + `data/trade-synonyms.json` (LED chốt 85395210, 0 lời gọi AI); regex giày `doc-tra-loi-bo-sung.js:99,237` |
+| A13 | P2 | Bảng từ khoá → mã trên đường sống (ADR-0005 mục 5) | Đã gỡ 25/12 (#3335): hàm chốt sớm theo từ điển trong `engine-loop.js` + cờ trong `data/trade-synonyms.json` (LED chốt 85395210, 0 lời gọi AI). Còn: regex giày `doc-tra-loi-bo-sung.js:99,237` |
 | A14 | P2 | Trường trái nhau trong cùng phản hồi | `soTay.outcome DA_TRA_KHONG_NGHI` với `daTra:false`; `declarationOptions` "khuyến nghị" mã 6 số |
 
 ### B. Bộ nhớ và dùng lại

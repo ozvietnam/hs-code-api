@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22",
+  "version": "2026-12-25",
   "generatedBy": "scripts/build-heading-declaration-fields.mjs",
   "stats": {
     "headings": 351,
@@ -32,6 +32,22 @@
       ],
       "noteVi": "Bộ phận/phụ kiện chủ yếu là bo mạch đã lắp ráp, mô-đun, card — lắp cho máy gì, model/mã part; không đòi vật liệu",
       "template": "officeMachinePart"
+    }
+  },
+  "khuonPhanNhom": {
+    "electricFan": {
+      "required": [
+        "power",
+        "voltage"
+      ],
+      "recommended": [
+        "application",
+        "flowRate",
+        "dimensions",
+        "modelNumber"
+      ],
+      "noteVi": "Quạt điện / chụp hút có quạt — công suất (W), điện áp; công dụng/loại quạt (bàn/hộp/trần/treo/thông gió, có lưới bảo vệ, phòng nổ hầm lò, làm mát vi xử lý/viễn thông, máy thổi khí, tủ hút phòng thí nghiệm), lưu lượng gió, kích thước, model nếu có",
+      "template": "electricFan"
     }
   },
   "headings": {
@@ -3157,6 +3173,11 @@
       "sampleHs": "84141000",
       "boPhan": {
         "machinePart": "84149021 84149022 84149029 84149031 84149032 84149041 84149042 84149050 84149060 84149070 84149080 84149090"
+      },
+      "phanNhom": {
+        "841451": "electricFan",
+        "841459": "electricFan",
+        "841460": "electricFan"
       }
     },
     "8415": {

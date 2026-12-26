@@ -32,7 +32,7 @@ Mỗi lượt tốn chi phí mô hình thật: gọi có chủ đích một lư�
 | Biểu thuế 11.871 mã | `data/tax.json` |
 | Chính sách đã bóc tách | `data/tax-enriched.json` |
 | Chú giải chương (87) | `data/notes.json` |
-| Chú giải nhóm 4 số (1.269 — phủ 100%) | `data/chu-giai-heading.json` |
+| Chú giải nhóm 4 số (1.228 — đủ mọi nhóm trừ Chương 98) | `data/luat-goc/nhom.jsonl` (mỗi dòng một đoạn in, id `nhom:<4 số>:ct:<n>`), chú giải phân nhóm ở `data/luat-goc/phan-nhom.jsonl` |
 | Sổ tay nhóm (tiêu chí, loại trừ, trích nguyên văn) | `data/so-tay/<nhóm>.json` |
 | Tiền lệ TB-TCHQ (1.103 mã trong biểu hiện hành) | `data/precedents.json` ([hướng dẫn trích](huong-dan-trich-tb-tchq.md)) |
 | Cảnh báo mã dễ nhầm (92) | `data/conflicts.json` |

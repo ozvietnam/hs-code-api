@@ -273,9 +273,8 @@ try {
 // ── 8. Giữ kiểm tách luật và bổ trợ trong /api/notes ──────────────────────────
 const G = require('../lib/gir-notes.js');
 const nh = G.buildNoteChain('54080000').find((e) => e.level === 'HEADING');
-const sauM21 = /nhom\.jsonl/.test(nh.sourceDocument || '');
-kiem('noteVi của nhóm không còn đoạn AI soạn', !/Phân biệt:/.test(nh.noteVi) && (sauM21 ? Boolean(nh.noteVi && nh.noteVi.length > 50) : nh.noteVi.startsWith(String(JSON.parse(fs.readFileSync(new URL('../data/chu-giai-heading.json', import.meta.url), 'utf8'))['5408'].nhom).trim().slice(0, 60))));
-kiem('đoạn AI soạn nằm riêng ở boTro hoặc đã gỡ hẳn theo M-21', sauM21 ? (!nh.boTro && !nh.nguonLoai) : (nh.boTro?.[0]?.nhan === 'AI_CHUA_KIEM' && /KHÔNG phải luật/.test(nh.boTro[0].ghiChu)));
+kiem('noteVi của nhóm không còn đoạn AI soạn', !/Phân biệt:/.test(nh.noteVi) && /nhom\.jsonl/.test(nh.sourceDocument || '') && nh.noteVi.length > 50);
+kiem('đoạn AI soạn đã gỡ hẳn theo M-21', !nh.boTro && !nh.nguonLoai);
 
 // ── 9. Bộ đệm phaiDoc theo kho: SHA-256 lạnh vs ấm, cô lập đột biến, thuMuc/datLai và tốc độ ──
 const shaJson = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');

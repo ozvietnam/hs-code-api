@@ -13,7 +13,7 @@ const { napBangTruc } = require('../../lib/ban-chat/bang-truc.js');
 
 const { bang } = napBangTruc();
 const nhom = cacNhom();
-const dem = Object.fromEntries(bang.net.map((n) => [n.id, { dung: 0, nguoiThay: 0, chuaThay: 0, khongDung: 0, coDieuKien: 0, trongLoiVan: 0, chiTrongLoiVan: 0, bac: { 4: 0, 6: 0, 8: 0 } }]));
+const dem = Object.fromEntries(bang.net.map((n) => [n.id, { dung: 0, nguoiThay: 0, chuaThay: 0, khongDung: 0, coDieuKien: 0, trongLoiVan: 0, chiTrongLoiVan: 0, chiTrongTenDong: 0, bac: { 4: 0, 6: 0, 8: 0 } }]));
 const canCu = {}; const thieuNet5 = [];
 let soDieuKien = 0; let tenLoai = 0; let viTri = 0; let chuaXep = 0; let khongNetNao = 0; let coTienLe = 0; let tienLeMoi = 0;
 for (const n of nhom) {
@@ -32,6 +32,7 @@ for (const n of nhom) {
     if (t.soDieuKien) d.coDieuKien += 1;
     if (t.trongLoiVanNhom.length) d.trongLoiVan += 1;
     if (t.trongLoiVanNhom.length && !t.soDieuKien) d.chiTrongLoiVan += 1;
+    if (t.trongTenDong.length) d.chiTrongTenDong += 1;
     if (t.bacSomNhat) d.bac[t.bacSomNhat] += 1;
   }
   const n5 = the.net.cheBien;
@@ -41,11 +42,11 @@ console.log(`Số nhóm có sổ tay: ${nhom.length}`);
 console.log(`Điều kiện mang tên dữ kiện: ${soDieuKien} — hỏi tên loại hàng: ${tenLoai}; vị trí trong Danh mục: ${viTri}; chưa xếp: ${chuaXep}; trên trục của 5 nét: ${soDieuKien - tenLoai - viTri - chuaXep}`);
 console.log(`Nhóm máy chưa thấy dùng nét nào (sổ tay chỉ hỏi tên loại hàng): ${khongNetNao}`);
 console.log('');
-console.log('| Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Người soát chỉ ra, máy sót | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm | Máy thấy sớm nhất ở bậc 4 | bậc 6 | bậc 8 |');
-console.log('|---|---|---|---|---|---|---|---|---|---|---|');
+console.log('| Nét | Máy thấy nhóm dùng | Máy chưa thấy, chưa kiểm | Người soát xác nhận không dùng | Người soát chỉ ra, máy sót | Có điều kiện trong sổ tay | Tên nhóm tự nêu | Chỉ có trong tên nhóm | Chỉ có trong tên phân nhóm, dòng thuế | Máy thấy sớm nhất ở bậc 4 | bậc 6 | bậc 8 |');
+console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
 for (const x of bang.net) {
   const d = dem[x.id];
-  console.log(`| ${x.so}. ${x.ten} | ${d.dung} | ${d.chuaThay} | ${d.khongDung} | ${d.nguoiThay} | ${d.coDieuKien} | ${d.trongLoiVan} | ${d.chiTrongLoiVan} | ${d.bac[4]} | ${d.bac[6]} | ${d.bac[8]} |`);
+  console.log(`| ${x.so}. ${x.ten} | ${d.dung} | ${d.chuaThay} | ${d.khongDung} | ${d.nguoiThay} | ${d.coDieuKien} | ${d.trongLoiVan} | ${d.chiTrongLoiVan} | ${d.chiTrongTenDong} | ${d.bac[4]} | ${d.bac[6]} | ${d.bac[8]} |`);
 }
 console.log('');
 console.log(`Lớp căn cứ của các điều kiện đã xếp: ${Object.entries(canCu).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · ')}`);

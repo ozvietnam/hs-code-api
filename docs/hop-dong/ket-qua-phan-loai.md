@@ -32,7 +32,7 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 |---|---|---|---|---|
 | `RESOLVED_BY_TABLE` | `XAC_DINH_THEO_DIEU_4` | Có, nếu đủ điều kiện mục 1 | `MA_DA_CHOT` | Mã 8 số + căn cứ (`girRulesApplied`, bảng quyết định) + nút xác nhận của người khai |
 | `REVIEW` | `CHUA_CHOT_CAN_XAC_NHAN` | Không | `DE_XUAT` | Mã đề xuất + `nextAction.optionsHs` (mã thay thế) + lý do. `review.needed=true` thì hiện `review.reasons` (phân vân 2 mã). Người khai chọn |
-| `NEED_FACTS` | `THIEU_DU_KIEN` | Không | `HOI_DU_KIEN` | Hỏi đúng `nextAction.questions` (giữ `options`, `whereToFind`). Mã 6 số hoặc mã `duKien` chỉ hiện như "dự kiến, phụ thuộc câu trả lời". Gọi lại với `facts` / `attributes` |
+| `NEED_FACTS` | `THIEU_DU_KIEN` | Không | `HOI_DU_KIEN` | Hỏi đúng `nextAction.questions` (giữ `options`, `whereToFind`). Mã 6 số hoặc mã `duKien` chỉ hiện như "dự kiến, phụ thuộc câu trả lời"; `results` rỗng là chưa có mã nào, chỉ hiện câu hỏi. Gọi lại với `facts` / `attributes` |
 | `NEEDS_EXPERT` + `nextAction.type=RETRY` | `CHUA_XAC_DINH_DUOC` | Không | `THU_LAI` | **Không có mã.** "AI bận / quá giờ — gọi lại sau". Không lưu, không đệm, không tính là kết quả |
 | `NEEDS_EXPERT` (khác) | `CHUA_XAC_DINH_DUOC` | Không | `CHUYEN_GIA` | "Chưa xác định được mã" + `nextAction.reasonVi`. Mã trong `results` (nếu có) chỉ là ứng viên chưa kiểm. Mời chuyên gia |
 | `NO_CANDIDATES` | `CHUA_XAC_DINH_DUOC` | Không | `KHONG_RA_MA` | `nextAction.hintVi`: mời mô tả lại |
@@ -44,7 +44,7 @@ Ngay cả khi đã chốt, `canCuPhapLy.disclaimer` vẫn đúng: người khai 
 | `type` | Đi với | Trường kèm | Việc bên nhận làm |
 |---|---|---|---|
 | `USER_CONFIRM` | REVIEW, RESOLVED_BY_TABLE | `optionsHs[]`, `duDuKien` | Người khai xác nhận hoặc chọn trong `optionsHs`. `duDuKien: true`: không câu nào còn thiếu, mọi điều kiện của mã đã được chứng minh, không cờ xem lại; chỉ chờ xác nhận. `duDuKien: false`: còn điều chưa rõ, xem `missing[]`, `review.reasons`, `results[0].conditions`, nên hỏi thêm trước khi mời xác nhận. Vắng trường (bản lưu cũ, lượt thiếu AI): chưa biết, đừng hiểu là đủ |
-| `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?, factKey?, factKeyNguon?, ungVienPhanBiet?, tacDongThue?, uuTien?, batBuoc?, daTraLoi?}` (nghĩa các trường: mục 3.1), `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi** |
+| `ASK_USER` | NEED_FACTS | `questions[]{attribute, questionVi, whereToFind?, options?, khoa?, canCu?, trich?, factKey?, factKeyNguon?, ungVienPhanBiet?, tacDongThue?, uuTien?, batBuoc?, daTraLoi?}` (nghĩa các trường: mục 3.1), `howToAnswerVi` | Hỏi từng câu. **Không được bỏ câu hỏi**. Câu đã đáp thì máy không gửi lại; chưa rõ thì gửi lại một lần, có lời dẫn; hết câu thì trả `REVIEW` hoặc `NEEDS_EXPERT` chờ người xem (`#3080`, `s9-ghep-chuoi.md` mục Hỏi lại tối đa một lần) |
 | `HUMAN_REVIEW` | NEEDS_EXPERT; REVIEW khi `reasonCode=PRIMARY_EMPTY` (động cơ cũ) | `reasonCode`, `reasonVi`, `optionsHs?` | Chuyên viên xem, không tự chốt |
 | `RETRY` | NEEDS_EXPERT | `reasonCode=ENGINE_TIMEOUT`, `reasonVi`, `optionsHeadings?` | Gọi lại sau. Đây là trạng thái tạm thời |
 | `REPHRASE` | NO_CANDIDATES | `hintVi` | Mời mô tả lại |
@@ -66,7 +66,7 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 
 `/api/so-tay-questions` nhận thêm `ungVien: string[]` (tối đa 5 mã 4/6/8 số), trả thêm câu phân biệt giữa các ứng viên lấy từ sổ tay, và trả lại `ungVien` đã chuẩn hoá.
 
-`reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI trả mã ngoài biểu hoặc ngoài nhóm ứng viên, không có mã), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
+`reasonCode` hiện có: `ENGINE_TIMEOUT` (RETRY), `LLM_REJECTED` (AI không trả mã, hoặc mã nằm ngoài biểu, ngoài nhóm ứng viên, và không còn câu nào khách chưa đáp; AI không nêu điều gì còn thiếu thì `reasonVi` gửi khách ghi cần gửi thêm gì. Còn câu chưa đáp thì trả `NEED_FACTS` với `results` rỗng), `GATE_BLOCKED` (cổng tất định chặn chốt: sổ tay loại trừ, kiểm trước chốt…), `FEATURE_CONFLICT` (mâu thuẫn có/không với mô tả), `LOW_CONFIDENCE` (AI tự tin < 40), `PRIMARY_EMPTY` (động cơ cũ: bước chính rỗng, dùng cửa đối chiếu).
 
 ## 4. Các trường khác ảnh hưởng tới "chắc hay không"
 
@@ -75,7 +75,7 @@ Các trường dưới đây chỉ được THÊM vào câu hỏi. Trường cũ
 | `results[].hs`, `hsLevel` | Mã 6 hoặc 8 số. `hsLevel` = độ dài | `hsLevel < 8` thì chưa phải mã khai được |
 | `results[].duKien` | Mã dự kiến khi động cơ đang HỎI | Chỉ hiện kèm câu hỏi |
 | `results[].confidence` | Tự tin của AI, 0–100, **chưa hiệu chuẩn** | Không dùng làm ngưỡng "chắc". (ERP từng so ≥ 0,85 trên thang 0–100, nên mọi mã thành "chắc".) |
-| `review.needed`, `review.reasons` | Phân vân hai mã, NCC khai khác nhóm, bảng chưa duyệt khác mã | `true` thì luôn hiện lý do |
+| `review.needed`, `review.reasons` | Phân vân hai mã, NCC khai khác nhóm, bảng chưa duyệt khác mã, mã trái điều khách đã chọn khi được hỏi (`antiPatternWarnings[].id` là `trai-lua-chon-khach`) | `true` thì luôn hiện lý do |
 | `dossier.decision` | Lời AI vòng 2: `CHOT` / `DE_XUAT` / `HOI` | **Nội bộ động cơ, không phải trạng thái pháp lý.** Đo thật: 172 dòng `REVIEW` + `CHOT`, 8 dòng `NEEDS_EXPERT/GATE_BLOCKED` + `CHOT`, 1 dòng `NEED_FACTS` + `CHOT`. Đọc `status`, không đọc `decision` |
 | `missing[]`, `missingStructured[]` | Câu chữ thiếu dữ kiện, ô tờ khai thiếu | Bổ trợ cho `nextAction.questions`, không thay |
 | `ecus` | Mô tả khai ECUS cho mã 8 số đầu (không có khi `duKien` hay bị chặn) | Có `ecus` **không** có nghĩa là đã chốt |

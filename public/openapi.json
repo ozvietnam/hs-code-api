@@ -882,7 +882,7 @@
                               "CHUA_CO_HIEU_LUC",
                               "CHUA_XAC_MINH"
                             ],
-                            "description": "Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC)."
+                            "description": "Ở ?gon=1, khi một mã có trên 8 văn bản (legalDocs.length > 8) thì dòng không có status nghĩa là còn hiệu lực (CON_HIEU_LUC). Ở bản đủ, khoá của khách chỉ nhận ở đây văn bản mà khối khác (legalBasisRegistry, warnings.legalCitations, policyBasisReview) chưa nói tình trạng hiệu lực, không kèm đường dẫn."
                           },
                           "effectiveFrom": {
                             "type": "string",
@@ -3734,7 +3734,7 @@
   },
   "x-generated": {
     "by": "scripts/build-openapi.mjs",
-    "at": "2026-12-24",
+    "at": "2026-12-25",
     "note": "Sinh tự động từ lib/public-access.js — đừng sửa tay, sửa nguồn rồi chạy npm run build."
   }
 }

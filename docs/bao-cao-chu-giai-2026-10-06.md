@@ -44,7 +44,7 @@ ERP nên hiển thị cảnh báo này. Gặp `notesCoverage.complete = false` t
 ## 4. Cập nhật 07/10/2026: đã nhập lại toàn văn
 
 Nguồn: Google Drive của CEO, thư mục "chú giải Hs code 2017" (5 tập PDF, 1.823 trang). Công cụ:
-`scripts/import-chu-giai-pdf.py` (PDF không commit; tải về rồi chạy, xem đầu tệp).
+script nhập PDF hồi đó (nay đã xoá). Chú giải nhóm bây giờ là `data/luat-goc/nhom.jsonl`, sinh bằng `scripts/luat-goc/nhom-tach.py`.
 
 | | Trước (06/10) | Sau (07/10) |
 |---|---|---|
@@ -76,7 +76,7 @@ Còn thiếu, và câu trả lời vẫn tự báo thiếu:
 ## 5. Cập nhật 07/10/2026 chiều: nhập bản HS 2022 toàn tập
 
 Nguồn: "Chu giai HS 2022 Toan tap (HQKV8).pdf" (2.409 trang, 24 MB) trong thư mục Drive "chú giải hs code 2022".
-Lệnh: `python3 scripts/import-chu-giai-pdf.py <thư-mục> --ban 2022 --write`.
+Script nhập hồi đó nay đã xoá. Cách sinh lại chú giải nhóm từ cùng tệp PDF: `docs/mong/the/M-14-nhom.md`.
 
 **Cách làm với tệp nặng.** Không cần cắt PDF thành nhiều tệp nhỏ. Bộ nhập đọc lần lượt từng trang rồi tách theo chương → nhóm. Mỗi nhóm được kiểm chéo riêng với bản 2017 đã nhập, và một nhóm hỏng không kéo theo nhóm khác. Toàn bộ chạy khoảng 1 phút.
 

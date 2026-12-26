@@ -73,7 +73,7 @@ curl -X POST https://.../api/suggest \
 
 **`canCuPhapLy` — căn cứ pháp lý (TT 85/2026/TT-BTC, hiệu lực 15/09/2026).** Có trong `/api/suggest` và `/api/classify`.
 - Bước 1 = Điều 4 (Danh mục VN + Biểu thuế + 6 quy tắc tổng quát; chi tiết quy tắc ở `girRulesApplied[]`). Bước 2 = Điều 6.1, **chỉ khi bước 1 chưa ra mã duy nhất**; `canDung` cho biết có cần dùng không. Điều 6.1 chỉ *liệt kê* a→d (Chú giải chi tiết HS, ý kiến phân loại WCO, SEN AHTN, CSDL Danh mục VN); văn bản **không** ghi "theo thứ tự" hay "ưu tiên", nên API không khẳng định thứ tự pháp lý.
-- `6.1.a` dựa **nguyên văn chú giải nhóm** (toàn văn HS 2022 trong kệ sách; kèm `nhom`, `toanVan`). Nhãn loại nguồn dùng chung: `NGUYEN_VAN` / `MAY_SUY` / `AI_DA_KIEM` / `NGUOI_DUYET` / `AI_CHUA_KIEM` (`lib/nguon-loai.js`); mọi mục sổ tay trong `soTay` mang `nguonLoai`, mục `AI_CHUA_KIEM` không bao giờ được trích.
+- `6.1.a` dựa **nguyên văn chú giải nhóm** (toàn văn HS 2022 trong kệ sách; kèm `nhom`, `toanVan`; `toanVan: false` khi chú giải nhắc tới một phụ lục chữ mà kho chưa có). Nhãn loại nguồn dùng chung: `NGUYEN_VAN` / `MAY_SUY` / `AI_DA_KIEM` / `NGUOI_DUYET` / `AI_CHUA_KIEM` (`lib/nguon-loai.js`); mọi mục sổ tay trong `soTay` mang `nguonLoai`, mục `AI_CHUA_KIEM` không bao giờ được trích.
 - Trạng thái từng tài liệu nói đúng điều hệ thống biết: `CO_NOI_DUNG` (kệ sách có nội dung cho mã này), `KHONG_CO_DU_LIEU_CHO_MA_NAY`, `CHUA_TRA_CUU` (khi kho chưa nạp), `CHUA_TRA_CUU_TRONG_LUOT_NAY`, `CO_TIEN_LE_KHOP`/`KHONG_CO_TIEN_LE_KHOP`. Phản hồi suggest/classify chỉ trả **con trỏ** tới ý kiến phân loại WCO (kèm `xemToanVan`); toàn văn xem ở `/api/wco-opinions` bên dưới.
 - `dieuKhoan` chứa nguyên văn từng điều được dẫn (mỗi điều một lần); các bước chỉ nêu id. Đây là điều luật để tham khảo, **không phải quyết định phân loại**; người khai chịu trách nhiệm về mã số khai.
 
@@ -98,11 +98,11 @@ Cổng là máy chủ MCP bọc các endpoint dưới đây và bán/cấp cho k
 | Cổng cần | Trạng thái ở hs-code-api | Ghi chú hợp đồng |
 |---|---|---|
 | Khoá dịch vụ có tên (13.2) | ✅ `HS_SERVICE_TOKENS="cong-oz:<khoá>,erp:<khoá>"` (`lib/auth.js#serviceCaller`) | Nhật ký phân biệt được Cổng / ERP / quản trị. `HS_API_TOKEN` cũ vẫn dùng được. |
-| Chi phí vốn mỗi lượt (13.1) | ✅ `usage: [{provider, model, inputTokens, outputTokens}]` ở `/api/classify`, `/api/describe` | **Chỉ** trả cho khoá dịch vụ; công khai / `HS_API_TOKEN` không có trường này. Token không biết = `-1`. Không bao giờ chuyển `usage` cho khách. |
+| Chi phí vốn mỗi lượt (13.1) | ✅ `usage: [{provider, model, inputTokens, outputTokens}]` ở `/api/classify`, `/api/describe` | **Chỉ** trả cho khoá dịch vụ; công khai / `HS_API_TOKEN` không có trường này. Token không biết = `-1`. `outputTokens` của Gemini gồm cả token suy nghĩ, vì Google tính tiền như token ra. Không bao giờ chuyển `usage` cho khách. |
 | `tra_thue` → `GET /api/tax?hs=&origin=` | ✅ công khai | — |
 | `tim_ma_hs` → `GET /api/search` | ✅ công khai, **lexical** | Tìm theo từ khoá; mô tả dài/đồng nghĩa yếu. Phân loại thật dùng `/api/classify` (thu phí). Đây là cách giải quyết mục 2 của #67. |
 | `tra_chu_giai` → `GET /api/notes` | ✅ công khai | Từ M-21 (`#1908`) đọc thẳng kho luật gốc `data/luat-goc/*.jsonl` (trả `chain[]` + `nutLuat[]` có `lop` và `nguon`). Ghi công `giayPhep` theo [`NOTICE.md`](../NOTICE.md) (`#254`): Chú giải pháp lý Phần/Chương/Phân nhóm & GIR (`TT 31/2022/TT-BTC`) và SEN (`CV 3866/TCHQ-TXNK`) là văn bản cơ quan nhà nước VN (Điều 15 Luật SHTT, biên soạn CC BY-SA 4.0); Chú giải chi tiết nhóm/phân nhóm & thuyết minh `KHAI_QUAT` (`full=1`) là bản dịch tiếng Việt kèm `CV 1810/TCHQ-TXNK` (2024) của TCHQ từ *WCO Explanatory Notes HS 2022* (tài liệu theo Điều 6.1.a TT `85/2026/TT-BTC`, bản quyền tác phẩm gốc EN thuộc WCO). |
-| `tra_tien_le` (J4) → `GET /api/precedents?hs=` hoặc `?q=` | ✅ cả hai nhánh | ⚠️ Nhánh `?hs=` **không có tiền lệ → HTTP 404** `{found:false}`; nhánh `?q=` trả 200 `{found:false}`. Adapter của Cổng coi mọi `!res.ok` là `BACKEND_LOI` nên **phải xử lý 404 ở precedents là "không có tiền lệ"**, không phải lỗi. Có cả `hs` lẫn `q` thì API ưu tiên `q`; Cổng muốn ưu tiên mã thì chỉ gửi `hs`. **Từ #359**: nhánh `?q=` có **ngưỡng similarity 0,55** — mọi tiền lệ khớp dưới ngưỡng KHÔNG được trả, `{found:false, matches:[], nguong:0.55, lyDo}` (đọc `lyDo` để hiện câu "không có tiền lệ đủ gần"); mỗi match luôn có `similarity` ở tầng ngoài. Gửi kèm `hs` chỉ **ưu tiên** tiền lệ cùng nhóm 4 số (không lọc bỏ nhóm khác). Nhánh `?hs=` không đổi. **Từ #443**: (a) tham số `maTb` (`?maTb=3609` hoặc `?maTb=3609/TB-TCHQ`) — tra THẲNG theo số hiệu văn bản, không qua chấm điểm mô tả: dùng khi đối tác nêu sẵn số TB để xác minh/trích dẫn nguyên văn; (b) khi `?q=` trả `found:false`, body kèm `ganKetQua[]` — top-3 kết quả CẬN KỀ dưới ngưỡng (`similarity`, cờ `biChanTran` = điểm bị chặn trần 0,45 vì câu hỏi không trùng tên tiền lệ) và `ghiChu` giải thích; người/LLM tầng trên tự đọc, KHÔNG tự coi ganKetQua là tiền lệ khớp. **Quy trình 3 đường tra tiền lệ bắt buộc trước khi kết luận "không có"**: (1) lời khách, (2) tên gốc EN/theo cấu tạo, (3) sau khi có ứng viên mã → tra ngược theo mã `?hs=nhóm 4/6/8 số`. |
+| `tra_tien_le` (J4) → `GET /api/precedents?hs=` hoặc `?q=` | ✅ cả hai nhánh | ⚠️ Nhánh `?hs=` **không có tiền lệ → HTTP 404** `{found:false}`; nhánh `?q=` trả 200 `{found:false}`. Adapter của Cổng coi mọi `!res.ok` là `BACKEND_LOI` nên **phải xử lý 404 ở precedents là "không có tiền lệ"**, không phải lỗi. Có cả `hs` lẫn `q` thì API ưu tiên `q`; Cổng muốn ưu tiên mã thì chỉ gửi `hs`. **Từ #359**: nhánh `?q=` có **ngưỡng similarity 0,55** — mọi tiền lệ khớp dưới ngưỡng KHÔNG được trả, `{found:false, matches:[], nguong:0.55, lyDo}` (đọc `lyDo` để hiện câu "không có tiền lệ đủ gần"); mỗi match luôn có `similarity` ở tầng ngoài. Gửi kèm `hs` chỉ **ưu tiên** tiền lệ cùng nhóm 4 số (không lọc bỏ nhóm khác). Nhánh `?hs=` không đổi. **Từ #443**: (a) tham số `maTb` (`?maTb=3609` hoặc `?maTb=3609/TB-TCHQ`) — tra THẲNG theo số hiệu văn bản, không qua chấm điểm mô tả: dùng khi đối tác nêu sẵn số TB để xác minh/trích dẫn nguyên văn; (b) khi `?q=` trả `found:false`, body kèm `ganKetQua[]` — top-3 kết quả CẬN KỀ dưới ngưỡng (`similarity`, cờ `biChanTran` = điểm bị chặn trần 0,45 vì câu hỏi không trùng tên tiền lệ) và `ghiChu` giải thích; người/LLM tầng trên tự đọc, KHÔNG tự coi ganKetQua là tiền lệ khớp. **Từ #3341**: `q` ghi đúng một số hiệu (`22687/TB-CHQ`) thì tra thẳng như `maTb`, trả ở `matches[]` với `similarity: 1`, `traTheo: "soHieu"`. **Quy trình 3 đường tra tiền lệ bắt buộc trước khi kết luận "không có"**: (1) lời khách, (2) tên gốc EN/theo cấu tạo, (3) sau khi có ứng viên mã → tra ngược theo mã `?hs=nhóm 4/6/8 số`. |
 | `tra_hieu_luc_van_ban` (J5) → `GET /api/dataset?resource=legal_status&so=` | ✅ | `registry.registryVersion` (vd `2026-10-10`) là phiên bản để ghi vào `nguon[0].phienBan`. Tối đa 50 số hiệu/lượt. |
 | `sinh_mo_ta_khai_bao` (J6) → `POST /api/describe` | ✅ | `compliance.{score,level,warnings[]}` đi nguyên văn. LLM lỗi → vẫn 200 nhưng `degraded:true` + `llmError:{code,message,retryable}` + warning `DESCRIPTION_DEGRADED` (#67 mục 1): Cổng phải báo khách "bản tạm, nên gọi lại" khi `retryable`. |
 | `phan_loai_hs` → `POST /api/classify` | ✅ | `girRulesApplied[]`, `canCuPhapLy` đi nguyên văn. Trường **thêm mới (chỉ thêm, không đổi shape)**: `soTay` (sổ tay cố vấn, có thể vắng) và `canCuPhapLy…yKien[].xemToanVan`. |
@@ -138,10 +138,10 @@ Mỗi `GoiCanCu` = `{ maHs, coTrongBieu, viTri, chuGiai, loaiKhac, gir, canCuPha
 | Phần | Nguồn | `trangThai` có thể gặp |
 |---|---|---|
 | `viTri` | `lib/hs-tree.js` (cây theo chữ số) + tên dòng biểu thuế | `CO_DU_LIEU` |
-| `chuGiai` | `items[]` = `{cap: PHAN\|CHUONG\|NHOM\|SEN, ma, nguyenVan, nguon, phienBan}` — **nguyên văn**; `thieu[]` = chỗ chú giải còn thiếu | `CO_NOI_DUNG` |
+| `chuGiai` | `items[]` = `{cap: PHAN\|CHUONG\|NHOM\|SEN, ma, nguyenVan, nguon, phienBan}` — **nguyên văn**; `thieu[]` = chỗ chú giải còn thiếu; mục NHOM có `dayDu` (đủ chữ chú giải, không tính hình và công thức; false khi chữ nhắc tới một phụ lục chữ mà kho chưa có), `luuY[]` nêu tên phụ lục và trang in | `CO_NOI_DUNG` |
 | `loaiKhac` | phạm vi "Loại khác" = `toTienCoTen` trừ mọi nút có tên ở mọi tầng (`truTheoTang[]`); `anhEmCoTen[]` = dòng lá có tên, đủ mọi tầng, mỗi mục có `tang` | `LA_DONG_LOAI_KHAC`, `KHONG_PHAI_DONG_LOAI_KHAC` |
 | `gir` | **chỉ** `lib/gir.js`; `items[]` có `basis`/`evidence`/`source` + `disclaimer` | `CO_TRICH_DAN`, `KHONG_CO_TRICH_DAN` |
-| `canCuPhapLy` | **chỉ** `lib/legal-basis.js` (`canCuPhapLy` như `/api/classify`) + `hoSo` (Điều 10.1.d; Điều 8, 9.1, 9.2.b khi mô tả có dấu hiệu tháo rời) | như `/api/classify` (`CHUA_CHOT_CAN_XAC_NHAN`: mã do người gọi đưa vào) |
+| `canCuPhapLy` | **chỉ** `lib/legal-basis.js` (`canCuPhapLy` như `/api/classify`) + `danhMuc` (thông tư ban hành Danh mục hàng hoá đang có hiệu lực, lấy từ sổ văn bản) + `hoSo` (Điều 10.1.d; Điều 8, 9.1, 9.2.b khi mô tả có dấu hiệu tháo rời) | như `/api/classify` (`CHUA_CHOT_CAN_XAC_NHAN`: mã do người gọi đưa vào) |
 | `yKienWco` | `lib/wco-op.js#byHs/view`; mỗi mục có `nguyenVanEn`, `banDichVi`, `banQuyen`, `xemToanVan` | `CO_Y_KIEN`, `KHONG_CO_Y_KIEN_CHO_MA_NAY`, `CHUA_TRA_CUU_DAY_DU` |
 | `tienLe` | `data/precedents.json` (TB-TCHQ + CBP/ABF); `items[].khop` = `DUNG_MA`/`CUNG_PHAN_NHOM`/`CUNG_NHOM`/`MO_TA_TUONG_TU`, `xacMinhNguon.muc` = `CO_BAN_CHUP`/`CO_DUONG_DAN`/`CHUA_XAC_MINH`; `tienLeMaKhac[]` = mô tả tương tự nhưng kết luận nhóm khác | `CO_TIEN_LE_KHOP`, `KHONG_CO_TIEN_LE_KHOP` |
 | `capDeNham` | `data/conflicts.json` + bảng quyết định qua `lib/conflict-resolver.js` (`tieuChiPhanBiet[]`) | `CO_CAP_DE_NHAM`, `KHONG_CO_TRONG_BANG` |
@@ -215,23 +215,27 @@ Hermes. Khoá dịch vụ có tên nhận `usage`. Không ghi mẫu, không ghi 
 **Đầu vào** (khớp `SoanHoSoInput` của Cổng, `.strict()`; Cổng **không** gửi `chiaSeChoChuyenGia`):
 `{ loai: "TRANH_CHAP_MA", maKhai: 8 số, maHaiQuan?: 8 số (≠ maKhai), lyDoHaiQuan?: ≤ 4000, moTaHang: 1–2000, thongSo?: ≤ 2000,
 taiLieuCo?: string[≤ 20] (1–200 ký tự), hanTraLoi?: "YYYY-MM-DD" (ngày có thật), hangDangBiGiu?: boolean }`. `null` coi như vắng.
-Trường lạ (kể cả `chiaSeChoChuyenGia`, `soToKhai`, tên doanh nghiệp…), sai kiểu, sai độ dài → `400 { error: "DAU_VAO_SAI", chiTiet[] }`.
+Trường lạ (kể cả `chiaSeChoChuyenGia`, `soToKhai`, tên doanh nghiệp…), sai kiểu, sai độ dài → `400 { error: "DAU_VAO_SAI", chiTiet[] }`; mã không có trong biểu hiện hành → 400, `error` là câu báo cho khách.
 `loai` khác `TRANH_CHAP_MA` → `400 { error: "LOAI_CHUA_MO", chiTiet[] }` (adapter Cổng gặp 400 nào cũng ra `DAU_VAO_SAI`, thông
 báo lấy từ `error`).
 
 **Đầu ra** (`HoSoGiaiTrinh`, spec 5.3; chỉ thêm trường, Cổng passthrough):
 
 ```
-{ loai, goiCanCu: { maKhai: GoiCanCu, maHaiQuan?: GoiCanCu },   // NGUYÊN VĂN buildEvidencePack (= /api/evidence-pack)
-  soSanhCap?, soSanh: [{ tieuChi, maKhai, maHaiQuan, nguon: NguonTrichDan[] }],
+{ loai, goiCanCu: { maKhai: GoiCanCu, maHaiQuan?: GoiCanCu },   // khoá nội bộ: nguyên văn buildEvidencePack; khách: xem dưới
+  soSanhCap?, soSanh: [{ tieuChi, maKhai, maHaiQuan, nguon: NguonTrichDan[], evidence[] }],
   danYLapLuan: [{ luanDiem, canCu: NguonTrichDan[], basis, choMa: "MA_KHAI"|"MA_HAI_QUAN", evidence[], source }],
   diemYeu[], banNhap: { tieuDe, noiDung, choTrong[] }, hoSoKemTheo[], mucKho: "THONG_THUONG"|"KHO"|"RAT_KHO",
   goiYChuyenGia: { nen, lyDo[] }, trichDanBiLoai[], canhBao[],
-  rutGonChoLlm: { kichThuocGoc, kichThuocGuiLlm, tran, soPhanTuDaLuoc, cach[] },
+  rutGonChoLlm: { kichThuocGoc, kichThuocGuiLlm, tran, soPhanTuDaLuoc, cach[] } (chỉ khoá nội bộ thấy),
   phienBanBoSoan, phienBanGoiCanCu, phienBanBieuThue, dongCo: { provider, model } (chỉ khoá nội bộ thấy), disclaimer, usage? }
 ```
 
-`NguonTrichDan` = `{ backend: "hs-code-api", duongDan, phienBan, maThamChieu, … }` — luôn trỏ một phần tử của `goiCanCu`
+Khách (Cổng OZ) nhận `goiCanCu` mỗi mã một bản gọn `{ maHs, tienLe: { trangThai, conLai?, items[], tienLeMaKhac[] } }`; mỗi tiền lệ có
+`soHieu`, `ngay`, `maKetLuan`, `tenHang` (rút gọn), `khop`, `nguon` (đường dẫn văn bản), không lặp số hiệu. Đọc đủ: tiền lệ gửi số hiệu vào ô mô tả
+của `/api/precedents`, chú giải ở `/api/notes`, thuế ở `/api/tax`.
+
+`NguonTrichDan` = `{ backend: "hs-code-api", duongDan, phienBan, maThamChieu, … }` — luôn trỏ một phần tử của gói căn cứ
 (`duongDan` dạng `/api/evidence-pack#goiCanCu.maKhai.chuGiai.items[2]`; ý kiến WCO trỏ `xemToanVan` kèm `banQuyen`).
 
 **Kỷ luật trích dẫn (spec 5.4, Review Focus 2):**

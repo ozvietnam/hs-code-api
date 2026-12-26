@@ -30,7 +30,7 @@ const compliance = require('../lib/compliance-data.js');
 const declFields = require('../lib/declaration-fields.js');
 const hoiTheoSoTay = require('../lib/hoi-theo-so-tay.js');
 const hopDongCauHoi = require('../lib/hop-dong-cau-hoi.js');
-const { headingNotes } = require('../lib/classify.js');
+const { vanBanNhom } = require('../lib/chu-giai-goc.js');
 const { kiemBatBienTrangThai } = require('../lib/bang-trang-thai-phan-loai.js');
 const { mapClassifyPayloadGon } = require('../lib/tax-mapper.js');
 const { bangChungNguyenVan, locUnknownsEarlyHoi } = require('../lib/loc-unknowns-early-hoi.js');
@@ -133,7 +133,7 @@ async function voiCo(env, fn) {
   }
 }
 
-const VBN_8515 = headingNotes('8515')?.nhom || '';
+const VBN_8515 = vanBanNhom('8515');
 
 const MIG_DC_RAW = {
   tenHang: 'Bép hàn (đầu tiếp xúc dẫn dây hàn), linh kiện dùng cho máy hàn MIG một chiều, bằng đồng đỏ, kích thước M6x40x1.0mm, hiệu EOM, mới nguyên hộp',
@@ -508,9 +508,9 @@ await checkAsync('D5. Ca ngược giữ an toàn: SMC #1384, MCF18 32041900, S45
   const smcLoc = locUnknownsEarlyHoi({ r1: smcR1, groundedText: smcRaw.tenHang, loadSoTay: soTayGates.loadSoTay });
   assert.equal(smcLoc.conLai.length, 1);
   const smcRes = await chayLoop(smcRaw, smcR1, { decision: 'HOI', hs: '401699', confidence: 55, reason: 'thiếu NBR/silicon', basis: [], conditions: [], alternatives: [], questions: [] }, { ...ALL_ON, HS_SO_TAY: 'off', HS_CHOT_SOM_CO_KIEM: 'off' });
-  // Vòng 2 đã chạy: từ điển tên thương mại nâng cùng nhánh lên 8 số, vẫn chờ người xác nhận (REVIEW), không chốt.
-  assert.equal(smcRes.out.status, 'REVIEW');
-  assert.equal(smcRes.out.results[0].hs, '40169999');
+  // Vòng 2 còn hỏi chất liệu đế hút (silicon thì sang nhóm khác): máy hỏi khách, từ điển tên thương mại không tự điền 8 số.
+  assert.equal(smcRes.out.status, 'NEED_FACTS');
+  assert.equal(smcRes.out.results[0].hs, '401699');
 
   const mcfRaw = { tenHang: 'Chất màu hữu cơ dạng lỏng MCF18' };
   const mcfRes = await chayLoop(mcfRaw, {

@@ -1,4 +1,5 @@
 const { requireAuthUnlessPublic } = require('../lib/public-access');
+const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { setCors, handleOptions } = require('../lib/cors');
 const fs = require('fs');
 const path = require('path');
@@ -15,6 +16,7 @@ module.exports = async function handler(req, res) {
   setCors(res, req, { publicRead: true });
   if (handleOptions(req, res)) return;
   if (requireAuthUnlessPublic(req, res, { endpoint: 'destination-facts' })) return;
+  locDauRaKhach(req, res);
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   const url = new URL(req.url || '', 'http://localhost');
@@ -23,6 +25,6 @@ module.exports = async function handler(req, res) {
   const ds = Object.entries(data.quoc_gia || {});
   if (!quocGia) return res.status(200).json({ danh_sach: ds.map(([k, v]) => ({ khoa: k, ten: v.ten })), canh_bao: CANH_BAO });
   const hit = data.quoc_gia[quocGia] || ds.find(([k, v]) => v.ten.toLowerCase().includes(quocGia) || k.includes(quocGia));
-  if (!hit) return res.status(200).json({ quoc_gia: quocGia, found: false, thong_tin: 'Chưa có dữ liệu — mở issue để nạp.', canh_bao: CANH_BAO });
+  if (!hit) return res.status(200).json({ quoc_gia: quocGia, found: false, thong_tin: laKhach(req) ? 'Chưa có dữ liệu cho nước này.' : 'Chưa có dữ liệu — mở issue để nạp.', canh_bao: CANH_BAO });
   return res.status(200).json({ quoc_gia: typeof hit === 'string' ? quocGia : ds.find(([k]) => data.quoc_gia[k] === hit)?.[0] || quocGia, found: true, ...(typeof hit === 'object' ? hit : {}), canh_bao: CANH_BAO });
 };

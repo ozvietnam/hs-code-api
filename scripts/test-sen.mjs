@@ -4,7 +4,6 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { senFor } = require('../lib/sen.js');
 const S = require('../data/sen-2022.json');
-const H = require('../data/chu-giai-heading.json');
 const tax = require('../data/tax.json');
 
 let passed = 0;
@@ -27,7 +26,6 @@ assert('senFor không có mã → null; mã không đủ 8 số → null', senFo
 const oil = senFor('27101943');
 assert('Mục SEN cấp nhóm (27.10: định nghĩa dầu nhẹ/trung/nặng) áp cho mã 8 số trong nhóm', oil && oil.muc.some((m) => m.capDo === 'nhom4' && /DẦU NHẸ/.test(m.tieuDe)));
 assert('Chương 27 (cột Anh bắt đầu sớm) không lẫn chữ Anh', !/carbon black|petroleum oil/.test(S.muc.find((m) => m.ma.includes('27079910')).noiDung));
-assert('Trường sen của nhóm theo SEN 2022 (2707: nguyên liệu sản xuất than đen)', /THAN ĐEN/.test(H['2707'].sen) && /SEN/.test(H['2707'].sen_nguon));
 
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);

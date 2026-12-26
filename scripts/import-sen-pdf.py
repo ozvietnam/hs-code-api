@@ -8,9 +8,8 @@ PDF KHÔNG commit. Tải về rồi chạy:
     pip install pymupdf
     python3 scripts/import-sen-pdf.py <tệp-pdf> [--write]
 
-Ra: data/sen-2022.json = { phienBan, nguon, muc: [ { ma: [8 số…], tieuDe, noiDung, xuatXu, trang } ] }
-và cập nhật trường `sen` của data/chu-giai-heading.json cho các nhóm có mục SEN 2022 (thay bản
-cũ lấy qua KG). Mỗi mã phải có trong biểu thuế (data/tax.json); mã lạ được liệt kê, không ghi.
+Ra: data/sen-2022.json = { phienBan, nguon, muc: [ { ma: [8 số…], tieuDe, noiDung, xuatXu, trang } ] }.
+Mỗi mã phải có trong biểu thuế (data/tax.json); mã lạ được liệt kê, không ghi.
 """
 import json
 import re
@@ -153,20 +152,7 @@ def main():
     # Giữ mục có tên dù nội dung chỉ là hình (tr.194 3924.90.20, tr.326 8414.80.42): tên đã định danh hàng.
     keep = [e for e in keep if e['ma'] and (e['tieuDe'] or len(e['noiDung']) >= 40)]
     (DATA / 'sen-2022.json').write_text(json.dumps({'phienBan': 'SEN2022', 'nguon': SOURCE, 'muc': keep}, ensure_ascii=False, indent=1))
-
-    heading = json.loads((DATA / 'chu-giai-heading.json').read_text())
-    by_h4 = {}
-    for e in keep:
-        for h4 in dict.fromkeys(c[:4] for c in e['ma']):
-            by_h4.setdefault(h4, []).append(e)
-    for h4, es in by_h4.items():
-        if h4 not in heading:
-            continue
-        parts = [f"[{', '.join(f'{c[:4]}.{c[4:6]}.{c[6:]}' for c in e['ma'])}] {e['tieuDe']}: {e['noiDung']}" for e in es]
-        heading[h4]['sen'] = '\n\n'.join(parts)
-        heading[h4]['sen_nguon'] = SOURCE
-    (DATA / 'chu-giai-heading.json').write_text(json.dumps(heading, ensure_ascii=False))
-    print(f'đã ghi data/sen-2022.json ({len(keep)} mục) + trường sen của {len(by_h4)} nhóm')
+    print(f'đã ghi data/sen-2022.json ({len(keep)} mục)')
 
 
 if __name__ == '__main__':
