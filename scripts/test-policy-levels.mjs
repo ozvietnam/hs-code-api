@@ -103,7 +103,7 @@ check('cắt giảm kiểm tra → Thông tin', classifyPolicy('', {}, [L({ loai
 check('trùng văn bản+thủ tục: bỏ dòng khớp nhóm khi đã khớp 8 số', listingLines([L({}), L({ match: { level: 'HS6', code: '853669' } })]).length === 1);
 check('cờ: hợp quy → requiresInspection', listingLines([L({})])[0].flag === 'requiresInspection');
 const s99Empty = mapTaxLookup('85366999');
-check('/api/tax 85366999 (không tên hàng): NOTICE + chưa requiresInspection (danh mục hẹp 36/2026)', s99Empty.policyLevel === 'NOTICE' && !s99Empty.hasActionablePolicy && s99Empty.warnings?.requiresInspection === false, JSON.stringify([s99Empty.policyLevel, s99Empty.warnings?.requiresInspection]));
+check('/api/tax 85366999 (không tên hàng): NOTICE, chuyên viên phải xem, chưa requiresInspection (danh mục hẹp 36/2026)', s99Empty.policyLevel === 'NOTICE' && s99Empty.reviewByName === true && s99Empty.warnings?.requiresInspection === false, JSON.stringify([s99Empty.policyLevel, s99Empty.warnings?.requiresInspection]));
 const s99 = mapTaxLookup('85366999', { productNameVi: 'Ổ cắm điện dùng trong gia đình 16A' });
 check('/api/tax 85366999 (đúng tên hàng ổ cắm điện gia đình): BLOCKING + requiresInspection (36/2026)', s99.policyLevel === 'BLOCKING' && s99.hasActionablePolicy && s99.warnings?.requiresInspection === true, JSON.stringify([s99.policyLevel, s99.warnings?.requiresInspection]));
 
