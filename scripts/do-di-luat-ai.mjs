@@ -5,13 +5,13 @@
  * CÓ GỌI AI THẬT, TỐN TIỀN THẬT, dùng chung hạn mức với khách. Chạy riêng một tiến trình, cùng biến môi trường với máy thật. Không đi qua /api/classify.
  *
  * Dùng: node scripts/do-di-luat-ai.mjs --ca=<tệp.jsonl> --ra=<tệp.json> --tran-luot=<số> --tran-usd=<số> [--lan=1] [--han-giay=600]
- *   tệp ca: mỗi dòng {"id":"K1","tenHang":"…","nhomUngVien":["0101"]}; nhomUngVien bỏ trống thì đi từ gốc. Tệp ca và tệp ra phải nằm NGOÀI repo: repo công khai.
+ *   tệp ca: mỗi dòng {"id":"K1","tenHang":"…","nhomUngVien":["0101"]}; nhomUngVien bỏ trống thì đi từ gốc. Tệp ca và tệp ra phải nằm NGOÀI repo: repo công khai. Tệp ra có vet: từng lượt giữ ai, gạch ai, vi phạm nào.
  *   --tran-luot, --tran-usd: bắt buộc cả hai, tính cho cả buổi đo, theo từng LỜI GỌI MẠNG (một lượt của bộ đi luật có thể gồm nhiều lời gọi, vì callLLMJson tự lùi
  *   nhà cung cấp). Mọi lời gọi đi qua một cửa bọc globalThis.fetch. Trước khi mở, cửa giữ chỗ số tiền xấu nhất của lời gọi: mỗi byte gửi đi là một token vào, cộng số
  *   token ra lớn nhất. Nhà cung cấp báo token thì thay bằng số thật; không báo (lỗi, bị huỷ, treo) thì giữ chỗ tới hết buổi. Đã tiêu + đang giữ + lời gọi sắp mở mà vượt
  *   trần thì không mở, và cả buổi dừng: ghi những gì đã có, thoát mã 3. Với gemini-3.5-flash-lite một lời gọi giữ chỗ từ 0,17 tới 0,2 USD: trần thấp hơn thì không
  *   lượt nào chạy được. Hết hạn của món mà còn lời gọi dở thì chờ nó xong, tối đa 3 phút kể từ lúc mở, để biết token thật; thời gian chờ không tính vào số giây của món.
- *   Trước lời gọi đầu tiên, script dò mọi mô hình có thể được gọi; thiếu giá thì báo lỗi ngay. MiniMax-M3 chưa có trong bảng giá, nên phải khai, ví dụ
+ *   Trước lời gọi đầu tiên, script dò mọi mô hình có thể được gọi; thiếu giá thì báo lỗi ngay. MiniMax-M3 (được gọi khi LOOP_PROVIDER không phải gemini) chưa có trong bảng giá, nên phải khai, ví dụ
  *   LLM_PRICE_TABLE='{"minimax/MiniMax-M3":{"vaoUsdMoiTrieu":0.3,"raUsdMoiTrieu":1.2}}' (số trong ví dụ là giá của M2.7, thay bằng giá đang trả;
  *   khoá của gói tháng thì khai 0, số lượt và token vẫn đếm riêng từng mô hình ở tungLoiGoiMang).
  */
@@ -23,14 +23,14 @@ import { fileURLToPath } from 'node:url';
 import { listConfigured } from '../lib/llm.mjs';
 
 const require = createRequire(import.meta.url);
-const { diLuatAi, thamSoVai, hangCua } = require('../lib/tri-thuc/doc-luat-ai.js');
+const { diLuatAi, thamSoVai } = require('../lib/tri-thuc/doc-luat-ai.js');
 const { callLLMJson } = require('../lib/llm-tier.js');
 const { withHangHoa } = require('../lib/llm-privacy.js');
 const { giaCua, tinhUsd } = require('../lib/llm-cost.js');
 const GOC = fs.realpathSync(fileURLToPath(new URL('..', import.meta.url)));
 const CUA = 85; // giây: hạn của /api/classify
 const RA_TOI_DA = 65536; // lib/gemini.js không gửi giới hạn token ra, nên lấy mức cao nhất của mô hình
-const VAI = ['PHIEU', 'DOC', 'SOAT']; const SO_DO = ['luot', 'loiGoiMang', 'giay', 'vao', 'ra', 'usd', 'usdGiuCho'];
+const VAI = ['PHIEU', 'DOC']; const SO_DO = ['luot', 'loiGoiMang', 'giay', 'vao', 'ra', 'usd', 'usdGiuCho'];
 const cong = (ds, f) => ds.reduce((n, x) => n + f(x), 0);
 const giay = (ms) => Math.round((ms ?? 0) / 100) / 10;
 const trungVi = (ds) => { const s = [...ds].sort((a, b) => a - b); const i = s.length >> 1; return s.length & 1 ? s[i] : (s[i - 1] + s[i]) / 2; };
@@ -84,20 +84,18 @@ export async function doDiLuat({ ds, lan = 1, tranLuot, tranUsd, hanGiay = 600, 
   if (globalThis.fetch !== fetchQuaCua) { fetchGoc = globalThis.fetch; globalThis.fetch = fetchQuaCua; } // để nguyên tới hết tiến trình: lời gọi còn sót của món đã xong vẫn bị chặn
   const duKien = {}; for (const v of VAI) duKien[v] = await doMoHinh(v); const thieuGia = [...new Set(Object.values(duKien).flat().filter((m) => !giaCua(m.provider, m.model)).map((m) => `${m.provider}/${m.model}`))];
   if (!duKien.DOC.length) throw new Error('Không có nhà cung cấp AI nào gọi được.'); if (thieuGia.length) throw new Error(`Chưa có giá của ${thieuGia.join(', ')}. Khai ở LLM_PRICE_TABLE (ví dụ ở đầu tệp).`);
-  const [phieu, doc, soat] = VAI.map((v) => duKien[v][0].model); const canhBao = [phieu, doc].some((m) => hangCua(m) === hangCua(soat)) ? `người lập phiếu (${phieu}), người đọc (${doc}), người soát (${soat}): soát không khác hãng, nên không món nào ra được MA` : null;
-  if (canhBao) console.warn(`CẢNH BÁO: ${canhBao}.`);
   const buoi = { tranLuot, tranUsd, treoMs, dung: null, mang: [], dangMo: new Set() }; const chay = []; let baoCao;
   const tomTat = () => { const xong = chay.filter((c) => !c.cat); // lần bị trần cắt ngang thì không vào thống kê
-    baoCao = { mon: ds.length, lan, tranLuot, tranUsd, canhBao, dung: buoi.dung, loiGoiMang: buoi.mang.length, ...tien(buoi.mang), luotKhongRoTien: buoi.mang.filter((g) => g.usd === null).length,
+    baoCao = { mon: ds.length, lan, tranLuot, tranUsd, dung: buoi.dung, loiGoiMang: buoi.mang.length, ...tien(buoi.mang), luotKhongRoTien: buoi.mang.filter((g) => g.usd === null).length,
       tongKet: xong.length ? { soLan: xong.length, quaCua85Giay: xong.filter((c) => c.giay > CUA).length, ...Object.fromEntries(SO_DO.map((k) => [k, { trungVi: trungVi(xong.map((c) => c[k])), caoNhat: Math.max(...xong.map((c) => c[k])) }])) } : {}, chay }; };
   tomTat();
   for (let l = 1; l <= lan && !buoi.dung; l += 1) for (const { id, tenHang, nhomUngVien, bangChungWeb } of ds) {
     if (buoi.dung) break;
     const t0 = Date.now(); const nc = { mo: true, mang: [], buoi, han: t0 + hanGiay * 1000 }; const kq = await NGU_CANH.run(nc, () => diLuatAi({ moTaKhach: tenHang, nhomUngVien, bangChungWeb }, { hanChot: nc.han })); const mat = Date.now() - t0;
-    nc.mo = false; await Promise.allSettled(buoi.dangMo); buoi.dangMo.clear(); const { luot, khongSoat } = kq.ai; // chờ lời gọi còn dở để biết token thật
-    chay.push({ id, lan: l, ketQua: kq.ketQua, ma: kq.ma, maDeXuat: kq.maDeXuat, lyDoDung: kq.lyDoDung, conSong: kq.conSong, khongSoat, ...(buoi.dung ? { cat: true } : {}),
+    nc.mo = false; await Promise.allSettled(buoi.dangMo); buoi.dangMo.clear(); const { luot } = kq.ai; // chờ lời gọi còn dở để biết token thật
+    chay.push({ id, lan: l, ketQua: kq.ketQua, ma: kq.ma, maDeXuat: kq.maDeXuat, lyDoDung: kq.lyDoDung, ...(kq.loi ? { loi: kq.loi } : {}), conSong: kq.conSong, ...(buoi.dung ? { cat: true } : {}),
       luot: luot.length, theoVai: Object.fromEntries(VAI.map((v) => [v, luot.filter((x) => x.vai === v).length])), loiGoiMang: nc.mang.length, giay: giay(mat), vao: cong(nc.mang, (g) => g.vao ?? 0), ra: cong(nc.mang, (g) => g.ra ?? 0), ...tien(nc.mang),
-      tungLuot: luot.map(({ ms, ...x }) => ({ ...x, giay: giay(ms) })), tungLoiGoiMang: nc.mang });
+      tungLuot: luot.map(({ ms, ...x }) => ({ ...x, giay: giay(ms) })), tungLoiGoiMang: nc.mang, vet: kq.vet }); // vet: từng lượt giữ ai, gạch ai, căn cứ nào do máy gắn, vi phạm nào bị trả lại
     tomTat(); ghi(baoCao);
   }
   return baoCao;
@@ -110,7 +108,7 @@ async function chinh() {
   const ds = fs.readFileSync(ca, 'utf8').split('\n').filter((d) => d.trim()).map((d) => JSON.parse(d)); const so = (k, macDinh) => Number(thamSo[k] ?? macDinh);
   const kq = await doDiLuat({ ds, lan: so('lan', 1), tranLuot: so('tran-luot'), tranUsd: so('tran-usd'), hanGiay: so('han-giay', 600), ghi: (b) => {
     fs.writeFileSync(ra, JSON.stringify(b, null, 1)); const c = b.chay.at(-1);
-    console.log(`${c.id} lần ${c.lan}: ${c.ketQua} ${c.ma ?? c.maDeXuat ?? c.lyDoDung ?? ''}${c.cat ? ' (bị trần cắt ngang)' : ''} | lượt ${c.luot} (${VAI.map((v) => `${v} ${c.theoVai[v]}`).join(', ')}), ${c.loiGoiMang} lời gọi mạng | ${c.giay} giây | token vào ${c.vao}, ra ${c.ra} | đo được ${c.usd.toFixed(4)} USD, giữ chỗ ${c.usdGiuCho.toFixed(4)}${c.khongSoat ? ` | không có người soát: ${c.khongSoat}` : ''}`);
+    console.log(`${c.id} lần ${c.lan}: ${c.ketQua} ${c.ma ?? c.maDeXuat ?? c.lyDoDung ?? ''}${c.cat ? ' (bị trần cắt ngang)' : ''} | lượt ${c.luot} (${VAI.map((v) => `${v} ${c.theoVai[v]}`).join(', ')}), ${c.loiGoiMang} lời gọi mạng | ${c.giay} giây | token vào ${c.vao}, ra ${c.ra} | đo được ${c.usd.toFixed(4)} USD, giữ chỗ ${c.usdGiuCho.toFixed(4)}`);
   } });
   console.log(`Tổng: ${kq.chay.length} trên ${kq.mon * kq.lan} lần chạy, ${kq.loiGoiMang} lời gọi mạng. Tiền đo được ${kq.usd.toFixed(4)} USD; giữ chỗ chưa rõ ${kq.usdGiuCho.toFixed(4)} USD của ${kq.luotKhongRoTien} lời gọi không báo token.`);
   const t = kq.tongKet; if (t.soLan) console.log(`Trên ${t.soLan} lần trọn vẹn (trung vị / cao nhất): ${SO_DO.map((k) => `${k} ${t[k].trungVi} / ${t[k].caoNhat}`).join('; ')}. Quá ${CUA} giây: ${t.quaCua85Giay}.`);
