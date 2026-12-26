@@ -40,6 +40,12 @@ export function tenDong() {
   }
   return _dong;
 }
+let _cg = null;
+// Chú giải Chương, chú giải Phần và tên hàng trong biểu (lớp LUAT): id nút trong kho luật → nguyên văn.
+function chuGiaiLuat() {
+  if (!_cg) _cg = Object.fromEntries(["chuong", "phan", "bieu"].flatMap((t) => docJsonl(`data/luat-goc/${t}.jsonl`)).filter((n) => (n.loai === "CHU_GIAI" || (n.loai === "TEN" && n.id.startsWith("bieu:"))) && n.lop === "LUAT" && n.nguyenVan).map((n) => [n.id, n.nguyenVan]));
+  return _cg;
+}
 function thongBao() {
   if (_tb) return _tb;
   _tb = new Map();
@@ -58,5 +64,5 @@ export const cacNhom = () => fs.readdirSync(THU_MUC).filter((t) => RE_TEP_NHOM.t
 export function dungTheChoNhom(nhom) {
   const tep = path.join(THU_MUC, `${nhom}.json`);
   if (!fs.existsSync(tep)) return null;
-  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null, tenDong: tenDong().get(nhom) || [], xacNhanKhongDung: xacNhanKhongDung()[nhom] || {}, xacNhanCoDung: xacNhanCoDung()[nhom] || {}, haiPhieu: netHaiPhieu()[nhom] || {} });
+  return dungThe(nhom, JSON.parse(fs.readFileSync(tep, "utf8")), { thongBao: thongBao().get(nhom) || [], tenNhom: tenNhom().get(nhom) || null, tenDong: tenDong().get(nhom) || [], xacNhanKhongDung: xacNhanKhongDung()[nhom] || {}, xacNhanCoDung: xacNhanCoDung()[nhom] || {}, haiPhieu: netHaiPhieu()[nhom] || {}, chuGiai: chuGiaiLuat() });
 }

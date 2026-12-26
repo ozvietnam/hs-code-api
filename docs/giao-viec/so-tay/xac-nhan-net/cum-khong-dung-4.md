@@ -6,27 +6,27 @@ Trạng thái: **CHỜ CEO KÝ.** Lập ngày 26/12/2026, sau khi [phiếu lư�
 
 | Cụm | Nét | Số nhóm |
 |---|---|---|
-| T | Quy trình sản xuất, mức độ chế biến | 12 |
-| U | Dạng tồn tại và kích thước | 12 |
+| T | Quy trình sản xuất, mức độ chế biến | 10 |
+| U | Dạng tồn tại và kích thước | 11 |
 | V | Cách làm việc | 19 |
-| X | Công dụng | 7 |
-| Y | Chất liệu | 7 |
+| X | Công dụng | 5 |
+| Y | Chất liệu | 6 |
 
-Ký phiếu này cùng lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 458 lên 1.118; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.203 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Lượt 2 và lượt 5 đã ký; ký thêm phiếu này và lượt 3 thì số thẻ đủ năm nét từ 764 lên 1.162; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
-**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Chỉ xét chữ của Biểu thuế.
+**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Sau đó đối chiếu chú giải Chương, bỏ thêm quy trình của `85.34` (mạch in là mạch tạo ra "bằng một quy trình in mạch"), còn 56 ô. Dò tiếp nét công dụng, bỏ thêm `32.05` ("loại dùng để sản xuất sơn" ra khỏi nhóm) và `38.25` (bùn cặn "thích hợp để sử dụng như phân bón" ra khỏi nhóm), còn 54 ô. Dò lại sau khi QT soát #3411, bỏ thêm ba ô, còn 51 ô.
 
-## Cụm T. Quy trình sản xuất, mức độ chế biến: 12 nhóm
+## Cụm T. Quy trình sản xuất, mức độ chế biến: 10 nhóm
 
 Chữ "in", "đúc", "lắp ráp", "tái tạo", "mạ" nói việc máy làm hoặc thứ máy phục vụ; ở `11.01` "tăng cường vi chất" là thành phần, `94.01` "nhồi đệm" là cấu tạo (nét dạng đã có).
 
-0511, 1101, 7020, 7613, 8456, 8470, 8522, 8533, 8534, 8543, 9401, 9817
+0511, 1101, 7020, 7613, 8456, 8470, 8533, 8543, 9401, 9817
 
-## Cụm U. Dạng tồn tại và kích thước: 12 nhóm
+## Cụm U. Dạng tồn tại và kích thước: 11 nhóm
 
 Chữ dính là tên hàng ("ống thông", "bộ theo dõi"), hoặc tả vật mà máy gia công ("kéo thanh, ống", "bóc tách kim loại").
 
-3305, 3603, 3604, 3924, 7302, 8430, 8445, 8456, 8463, 9018, 9817, 9842
+3603, 3604, 3924, 7302, 8430, 8445, 8456, 8463, 9018, 9817, 9842
 
 ## Cụm V. Cách làm việc: 19 nhóm
 
@@ -34,14 +34,14 @@ Tính chất của vật liệu (thủy lực, chịu nhiệt, nhạy sáng, áp
 
 2522, 2523, 2716, 3208, 3214, 3606, 3701, 3702, 3703, 3707, 4816, 7104, 7306, 8422, 8482, 8549, 8804, 9015, 9836
 
-## Cụm X. Công dụng: 7 nhóm
+## Cụm X. Công dụng: 5 nhóm
 
 Tên hàng không nêu dùng cho việc gì. `55.06`, `55.07` "để kéo sợi" chỉ mức chải của xơ, nhóm đôi `55.03` cũng dùng đúng chữ này.
 
-2715, 3205, 3825, 4402, 5506, 5507, 9012
+2715, 4402, 5506, 5507, 9012
 
-## Cụm Y. Chất liệu: 7 nhóm
+## Cụm Y. Chất liệu: 6 nhóm
 
 Tên hàng trùng chữ chỉ chất ("giấy bạc", "bọc thép", "mụn trứng cá"), hoặc chất chỉ nằm trong ngoặc "kể cả" (`82.05`).
 
-4907, 5908, 8205, 8710, 9025, 9825, 9850
+4907, 5908, 8710, 9025, 9825, 9850

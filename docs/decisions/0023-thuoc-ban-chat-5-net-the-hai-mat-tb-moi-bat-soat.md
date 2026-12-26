@@ -94,4 +94,15 @@ CEO đồng ý cả hai điểm trình trong `docs/giao-viec/so-tay/xac-nhan-net
 1. **Ký theo cụm.** Sáu cụm A đến F, 1.607 ô nét, được xác nhận là nhóm không dùng nét đó. CEO ký theo cụm, không đọc riêng từng ô; mỗi ô mang `theo: cum:<chữ>` để rút được cả cụm. Chữ luật cho thấy có dùng thì vẫn thắng chữ ký.
 2. **Tên chất, tên loài là chất liệu.** Khi tên hàng chính là tên một chất hoặc một loài ("axit nitric", "thịt lợn") thì tên đó trả lời câu "hàng làm bằng gì". Áp cho 164 nhóm.
 
+3. **Ký tiếp hai phiếu.** CEO trả lời "Không dùng" cho câu hỏi ký cả bốn phiếu hay chỉ phiếu lượt 2 và lượt 5. Câu trả lời không nêu phạm vi nên chỉ ghi phần có trong cả hai lựa chọn: phiếu lượt 2 (cụm G, H, I, K, L, 454 ô) và phiếu lượt 5 (cụm Z, 23 ô). Phiếu lượt 3, lượt 4 và câu hỏi "tên hàng nói luôn công dụng" (92 nhóm) vẫn chờ. Sau đó đối chiếu chú giải Chương, rút 23 ô khỏi hai phiếu đã ký (còn 432 và 22) và 14 ô khỏi sáu cụm A đến F ký trước đó (còn 1.593) vì chú giải nêu nét đó làm điều kiện vào nhóm: theo S10, điều kiện từ chú giải pháp lý cũng là "có dùng", và phiếu đã ghi trước rằng chữ luật thắng chữ ký.
+4. **Cách đọc chú giải pháp lý khi xét một nét** (Claude chốt khi sửa theo lời soát của QT ở #3411, chưa có người hải quan xác nhận):
+   - "Đóng gói để bán lẻ" là nét dạng, áp đều cho mọi nhóm.
+   - "Pha trộn" là thành phần, thuộc nét chất liệu, theo bảng từ sẵn có của kho. Vì vậy quy trình của `15.21`, `30.04`, `31.02`, `31.04` vẫn là không dùng.
+   - Chú giải chung của cả Chương hoặc Phần: nói về chính hàng của Chương (`08` "không ăn được", `82` chất liệu lưỡi cắt) thì ghi vào từng nhóm; nói về chất được pha thêm, cách đóng bộ, hoàn thiện, hoặc hàng thuộc nơi khác thì để ở tầng Chương.
+   - Định nghĩa một chất liệu ("plastic", "lông thô") chỉ tính cho nét chất liệu, không lan sang nét khác của nhóm làm từ chất đó.
+   - "Có hoặc không", "bất kể", "ngay cả khi", "có thể được" nghĩa là không ảnh hưởng tới nhóm.
+   - Tên hàng được chuyển sang nhóm khác ("đá lợp mái") không phải điều kiện; tên hàng có nói luôn công dụng hay không là câu đang chờ CEO.
+
+   Áp cách đọc này cho cả kho thì thêm 208 ô có dùng, rút thêm 100 chữ ký: sáu cụm A đến F còn 1.529 ô, phiếu lượt 2 còn 398, phiếu lượt 5 còn 20. Hai phiếu chờ ký còn 470 và 51 ô, câu hỏi "tên hàng nói luôn công dụng" còn 79 nhóm. Cổng máy ở S10 chặn lỗi này lọt lại.
+
 Hệ quả kỹ thuật kèm theo: máy chưa đọc được tên chất, tên loài trong mô tả hàng, nên ở các nhóm thuộc điểm 2 phép so trục chưa được kết luận "cùng mặt hàng" (S11 mục 3).
