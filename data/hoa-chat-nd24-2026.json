@@ -211,7 +211,7 @@
     }
   ],
   "hoKhongCas": {
-    "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",
+    "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng), mauTru là chữ trùng âm phải bỏ trước khi nhận (than chì, crom vi lượng, asenapin). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",
     "gocTen": "arsen|cacodil|plumbum|mercur|tui ngan|xianua|nitropru|cromat|cromic|fosfon|cr ?6|\\b(?:lead|chi|vi)\\b",
     "casNgoaiHo": {
       "7732-18-5": "Nước"
@@ -12485,7 +12485,8 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
       "mauTen": "\\b(?:di)?arsen(?:ic|it|at)?\\b",
       "tenHo": "asen",
-      "mauKhach": "\\b(?:di)?arsen|\\bcacodil"
+      "mauKhach": "\\b(?:di)?arsen|\\bcacodil",
+      "mauTru": "\\barsenapin[a-z]*"
     },
     {
       "stt": 38,
@@ -12506,7 +12507,8 @@
         "28415000": "MOT_PHAN: peroxocromat thì xét riêng"
       },
       "tenHo": "crom VI",
-      "mauKhach": "\\b(?:di|bi)?cromat\\b|\\bcrom(?:ium)? trioxit\\b|\\baxit cromic\\b|\\bcromic axit\\b|\\bcrom(?:ium)? vi\\b|\\bcr ?(?:6|vi)\\b"
+      "mauKhach": "\\b(?:di|bi)?cromat\\b|\\bcrom(?:ium)? trioxit\\b|\\baxit cromic\\b|\\bcromic axit\\b|\\bcrom(?:ium)? vi\\b|\\bcr ?(?:6|vi)\\b",
+      "mauTru": "\\bcrom vi (?:luong|sinh)\\b"
     },
     {
       "stt": 39,
@@ -12563,7 +12565,8 @@
         "32062010": "MOT_PHAN"
       },
       "tenHo": "chì",
-      "mauKhach": "\\bplumbum\\b|\\blead\\b"
+      "mauKhach": "\\bplumbum\\b|\\blead\\b",
+      "mauTru": "\\btan plumbum\\b"
     },
     {
       "stt": 42,

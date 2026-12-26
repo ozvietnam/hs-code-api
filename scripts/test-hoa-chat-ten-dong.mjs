@@ -120,10 +120,16 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   }
   const bac = (t) => (t.warnings?.requiresLicense ? 4 : t.warnings?.requiresInspection || t.warnings?.requiresQuarantine ? 3 : t.reviewByName && t.policyLevel !== 'BLOCKING' ? 2 : t.hasActionablePolicy ? 1 : 0);
   const tut = MOI_MA.filter((hs) => /^2[89]/.test(hs)).filter((hs) => { const goc = bac(doc(hs)); return ['999-99-4', '7732-18-5'].some((cas) => bac(doc(hs, { cas })) < goc); }); kiem('mọi mã chương 28, 29: ghi thêm số CAS lạ hay số CAS của nước không làm mã hiện thấp hơn khi không ghi', tut.length === 0, tut);
-  for (const [ten, hs, them, mong] of [['tên nói không chứa chì', '28342990', { cas: '10377-66-9', name: 'Muối nitrat không chứa chì' }, 'chuyên viên'], ['tên không nói ra chất', '28342990', { cas: '10099-74-8', name: 'Hoá chất công nghiệp dạng bột' }, 'chuyên viên'],
+  for (const [ten, hs, them, mong] of [['tên nói không chì', '32074000', { cas: '65997-18-4', name: 'Frit thủy tinh không chì' }, 'chuyên viên'], ['tên nói có chì', '32074000', { cas: '65997-18-4:90', name: 'Frit thủy tinh có chì' }, 'phép'], ['tên không nói ra chất', '28342990', { cas: '10099-74-8', name: 'Hoá chất công nghiệp dạng bột' }, 'chuyên viên'],
     ['iốt chưa rõ mục đích', '28012000', { cas: '7553-56-2' }, 'chuyên viên'], ['chế phẩm chì nitrat 10 phần trăm', '38249999', { cas: '10099-74-8:10', name: 'Hỗn hợp chì nitrat' }, 'phép'], ['chế phẩm hai số CAS lạ', '38249999', { cas: '10099-74-8:10;9003-01-4:90', name: 'Hỗn hợp chì nitrat' }, 'chuyên viên']]) {
-    const t = doc(hs, them); kiem(`${hs} ${ten}: ${mong}`, muc(t) === mong && (mong === 'phép' || !t.warnings.requiresLicense), [muc(t), t.policyLines]);
+    const t = doc(hs, them); kiem(`${hs} ${ten}: ${mong}`, muc(t) === mong && (mong === 'phép' || !t.warnings?.requiresLicense), [muc(t), t.policyLines]);
   }
+  // Chữ trùng âm và chỉ tiêu tạp chất không phải tên hàng.
+  for (const [hs, name] of [['38011000', 'Than chì nhân tạo 99\u0025, CAS 7782-42-5'], ['29181400', 'Axit citric, asen dưới 1 ppm, chì dưới 0,5 ppm, CAS 77-92-9'], ['29181400', 'Citric acid, heavy metals (lead) max 0.5 ppm, CAS 77-92-9'], ['28182000', 'Nhôm oxit, hàm lượng chì dưới 10ppm, CAS 1344-28-1'], ['28182000', 'Nhôm oxit hàm lượng chì dưới 10ppm, CAS 1344-28-1'],
+    ['28170010', 'Kẽm oxit chứa 0,1\u0025 chì, CAS 999-99-4'], ['29333990', 'Crom vi lượng, CAS 14639-25-9'], ['29349990', 'Asenapine maleate, CAS 85650-56-2']]) {
+    const t = doc(hs, { name }); kiem(`"${name}": không đòi giấy phép vì tên họ chất`, !t.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_GIAY_PHEP_NK'), t.policyLines);
+  }
+  const the = [['28342990', { cas: '10099-74-8' }], ['28012000', { cas: '7553-56-2' }], ['28012000', { cas: '7732-18-5' }]].map(([hs, x]) => doc(hs, x)); kiem('còn điều chuyên viên phải xem: dòng khai báo vẫn ở mức chặn, thẻ thủ tục khai báo hoá chất vẫn có', the.every((t) => t.policyLevel === 'NOTICE' && t.policyLines.some((l) => l.rule === 'CAS_ND26_KHAI_BAO_NSW' && l.level === 'BLOCKING') && t.policyProcedures.some((x) => x.code === 'hoa-chat')), the.map((t) => [t.policyLevel, t.policyProcedures?.map((x) => x.code)]));
   const may = buildTaxLookup('28342990', { origin: 'CN', name: 'Chì nitrat, số CAS 10099-74-8' }).policyLines; kiem('các bước trong máy giữ chữ cũ cả khi tên có số CAS', may.some((l) => l.rule === 'CAS_ND24_KHONG_THUOC_DANH_MUC') && !may.some((l) => /theo họ chất|STT 41/.test(l.text)), may);
 }
 
