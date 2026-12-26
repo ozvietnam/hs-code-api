@@ -18,8 +18,8 @@ ca("toàn kho: mọi chỗ luật nhắc tới nét của ô chưa ghi có dùng
   const sot = chuaDoc(trung, daDoc);
   assert.equal(sot.length, 0, `${sot.length} chỗ chưa đọc, ví dụ ${sot.slice(0, 5).map((x) => `${x.nhom}.${x.net} ở ${x.id}`).join("; ")}. Đọc câu luật: là điều kiện thì ghi vào net-hai-phieu.json, không phải thì ghi vào chu-giai-da-doc.json`);
 });
-ca("người soát nêu mười ô ở #3411: bộ dò bắt được cả mười nếu chúng còn ghi không dùng, và thẻ nay ghi có dùng", () => {
-  const o = [["7202", "dang", "dinhNghia"], ["3101", "dang", "tenNhomKhac"], ["5910", "dang", "goiTen"], ["7009", "cheBien", "goiTen"], ["6105", "dang", "goiTen"], ["6106", "dang", "goiTen"], ["3303", "dang", "goiTen"], ["3307", "dang", "goiTen"], ["4004", "congDung", "goiTen"], ["0410", "cheBien", "goiTen"]];
+ca("người soát nêu mười hai ô ở #3411: bộ dò bắt được cả mười hai nếu chúng còn ghi không dùng, và thẻ nay ghi có dùng", () => {
+  const o = [["7202", "dang", "dinhNghia"], ["3101", "dang", "tenNhomKhac"], ["5910", "dang", "goiTen"], ["7009", "cheBien", "goiTen"], ["6105", "dang", "goiTen"], ["6106", "dang", "goiTen"], ["3303", "dang", "goiTen"], ["3307", "dang", "goiTen"], ["4004", "congDung", "goiTen"], ["0410", "cheBien", "goiTen"], ["4206", "cheBien", "goiTen"], ["9507", "cheBien", "chungChuong"]];
   const r = doChuGiai(new Map(o.map(([n]) => [n, new Set(o.filter((x) => x[0] === n).map((x) => x[1]))])));
   for (const [n, net, kieu] of o) { assert.ok(r.some((x) => x.nhom === n && x.net === net && x.kieu === kieu), `${n}.${net} ${kieu}`); assert.equal(dungTheChoNhom(n).net[net].trangThai, "CO", `${n}.${net}`); }
   assert.ok(chuaDoc(r, daDoc).length >= o.length - 1);

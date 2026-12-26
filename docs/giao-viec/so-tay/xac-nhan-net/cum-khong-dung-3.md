@@ -1,6 +1,6 @@
 # Phiếu xác nhận theo cụm, lượt 3: nhóm nào KHÔNG dùng nét nào
 
-Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi vào thẻ. Lập ngày 26/12/2026, tiếp [phiếu lượt 2](cum-khong-dung-2.md). Danh sách máy đọc: [`cum-khong-dung-3.json`](cum-khong-dung-3.json).
+Trạng thái: **CEO đã ký ngày 26/12/2026** ("Ký cả 2 đi", trả lời câu hỏi ký phiếu lượt 3 và lượt 4). CEO ký theo cụm, không đọc riêng từng ô; mỗi ô trong `data/ban-chat/ghi-de-tay.json` mang `theo: cum:<chữ>` để rút được cả cụm. Lập ngày 26/12/2026, tiếp [phiếu lượt 2](cum-khong-dung-2.md). Danh sách máy đọc: [`cum-khong-dung-3.json`](cum-khong-dung-3.json).
 
 **Khác phiếu lượt 2 ở đâu.** Ô ở lượt 2 không dính từ nào trong bộ từ dò. Ô ở lượt 3 có dính ít nhất một từ (vài ô không dính nhưng bị chừa ra), Claude đọc chỗ dính và kết luận từ đó không phải tiêu chí của nét. Căn cứ vì vậy yếu hơn lượt 2. Ký nhầm thì máy có thể bỏ qua một khác biệt có thật; sau này chữ luật cho thấy có dùng thì "có" tự thắng.
 
@@ -13,7 +13,7 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 | R | Chất liệu | 52 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 71 |
 
-Tổng 470 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 764 lên 1.117; thêm câu trả lời "tên hàng nói công dụng" (79 nhóm ở phiếu lượt 2) thì lên 1.190 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Tổng 470 ô. Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; thêm câu trả lời "tên hàng nói công dụng" (79 nhóm ở phiếu lượt 2) thì lên 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
@@ -23,6 +23,7 @@ Tổng 470 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số t
 4. Sau đó đọc chú giải phân nhóm của các ô ở phiếu này và phiếu lượt 4 (chỉ những nhóm có chú giải phân nhóm), bỏ thêm một ô: nét quy trình của `54.02`. Biểu tách 5402.3 "Sợi dún", chú giải nói sợi dún là sợi "đã được làm thay đổi bằng quá trình cơ học hoặc vật lý". Phiếu còn 582 ô.
 5. Sau đó đối chiếu chú giải Phần và Chương, bỏ thêm 26 ô nét quy trình vì chú giải Chương nêu nét đó làm điều kiện vào nhóm. Ví dụ `84.82`: chỉ nhận bi thép "đã đánh bóng", bi khác sang 73.26; `38.25`: "bùn cặn chưa làm ổn định"; Chương 69: gốm "đã được nung sau khi tạo hình". Phiếu còn 556 ô. Dò tiếp nét công dụng và chất liệu thì bỏ thêm 5 ô: công dụng của `03.02`, `03.03`, `03.04` (cá "không thích hợp dùng làm thức ăn cho người" ra khỏi Chương 3), chất liệu của `66.03` (phụ kiện "từ vật liệu dệt" không vào) và `94.02` (tấm "bằng thủy tinh" không phải bộ phận). Phiếu còn 551 ô.
 6. QT soát #3411 chỉ ra bước 5 còn sót: chú giải của Chương khác hoặc của Phần gọi đích danh nhóm, chú giải định nghĩa chữ trong tên nhóm, tên nhóm khác loại trừ nhóm này. Dò lại đủ các kiểu đó, đọc từng chỗ trúng, bỏ thêm 81 ô. Phiếu còn 470 ô. Từ nay `scripts/ban-chat/do-chu-giai.mjs` dò lại mỗi lần chạy kiểm; chỗ trúng nào chưa đọc thì cổng đỏ.
+7. Trước khi ghi chữ ký, thêm hai chữ "cắt", "làm thành" vào bộ từ của cổng theo lời soát của QT ở #3411, đọc 231 chỗ trúng mới: không ô nào của phiếu này hay phiếu lượt 4 phải bỏ.
 
 **Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Đã xét chữ của Biểu thuế, chú giải phân nhóm, chú giải Phần và Chương (tìm bằng bộ từ rồi đọc câu); chưa xét chú giải chi tiết.
 

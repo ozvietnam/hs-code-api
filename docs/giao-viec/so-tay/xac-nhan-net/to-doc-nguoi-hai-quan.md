@@ -4,6 +4,12 @@ Trạng thái: **CHỜ NGƯỜI HẢI QUAN ĐỌC.** Lập ngày 26/12/2026. Ng�
 
 Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biết nét đó của món hàng không?** Ghi "có" (kèm mã và chữ luật làm căn cứ) hoặc "không" vào cột cuối. Chưa chắc thì để trống. Cột chữ luật chỉ trích các dòng của Biểu thuế, chưa gồm chú giải; các đoạn chú giải Chương nhắc đích danh nhóm chép ở cuối tờ. Ô nào cần chú giải mới kết luận được thì ghi rõ chú giải nào.
 
+**Ngoài 32 ô dưới, xin đọc thêm sáu cách đọc chú giải** ở [ADR-0023](../../../decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md), mục "Bổ sung ngày 26/12/2026", điểm 4 (ví dụ: "đóng gói để bán lẻ" là nét dạng; "pha trộn" là thành phần). Claude chốt, QT đồng ý dùng để ghi dữ liệu, chưa có người hải quan xác nhận. **Phải có người hải quan đọc các cách đọc này trước khi bật `HS_THE_BAN_CHAT`.**
+
+| Người đọc | Ngày | Cách đọc nào sai, sai ở đâu |
+|---|---|---|
+| | | |
+
 ## Có cần biết dạng, kích thước hoặc cấu tạo không? (8 ô)
 
 | Nhóm | Chữ luật | Có / không, căn cứ |
