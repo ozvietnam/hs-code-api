@@ -572,5 +572,57 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   );
 }
 
+{
+  // #3229 Mục 3: "cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu" ở 292/2026/NĐ-CP (KHAC) phải ra nhãn TNTX thay vì "Danh mục liên quan".
+  const cam8 = listingLines([L({
+    loaiTacDong: 'KHAC',
+    dieuKien: 'cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu; không áp dụng chuyển khẩu hàng vận chuyển thẳng không qua cửa khẩu Việt Nam',
+    soHieu: '292/2026/NĐ-CP',
+    mucRuiRo: null,
+  })]);
+  check(
+    '#3229 Mục 3 (HS8): KHAC "cấm kinh doanh tạm nhập..." -> INFO "Cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu"',
+    cam8[0]?.level === 'INFO' && cam8[0]?.rule === 'LISTING_KHAC' && cam8[0]?.text === 'Cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu — 292/2026/NĐ-CP',
+    JSON.stringify(cam8[0]),
+  );
+  const cam4 = listingLines([L({
+    loaiTacDong: 'KHAC',
+    dieuKien: 'cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu',
+    soHieu: '292/2026/NĐ-CP',
+    mucRuiRo: null,
+    match: { level: 'HS4', code: '4707' },
+  })]);
+  check(
+    '#3229 Mục 3 (HS4): giữ "Có thể: cấm kinh doanh tạm nhập..."',
+    cam4[0]?.level === 'INFO' && cam4[0]?.text === 'Có thể: cấm kinh doanh tạm nhập, tái xuất, chuyển khẩu — 292/2026/NĐ-CP',
+    JSON.stringify(cam4[0]),
+  );
+  const khongCam = listingLines([L({
+    loaiTacDong: 'KHAC',
+    dieuKien: 'không cấm kinh doanh tạm nhập, tái xuất đối với hàng quá cảnh',
+    soHieu: '292/2026/NĐ-CP',
+    mucRuiRo: null,
+  })]);
+  check(
+    '#3229 Mục 3 (ca ngược): "không cấm kinh doanh tạm nhập..." vẫn giữ "Danh mục liên quan"',
+    khongCam[0]?.level === 'INFO' && khongCam[0]?.text === 'Danh mục liên quan — 292/2026/NĐ-CP',
+    JSON.stringify(khongCam[0]),
+  );
+  const pheLieu18 = [
+    '47071000', '47072000', '47073000', '47079000', '70010000',
+    '72041000', '72042100', '72042900', '72043000', '72044100', '72044900', '72045000',
+    '74040000', '75030000', '76020000', '79020000', '80020000', '81110010',
+  ];
+  const tatCaCoTntx = pheLieu18.every((ma) => {
+    const r = mapTaxLookup(ma);
+    return (r.policyLines || []).some((l) => l.soHieu === '292/2026/NĐ-CP' && l.level === 'INFO' && /^(?:Cấm|Có thể: cấm) kinh doanh tạm nhập, tái xuất, chuyển khẩu/.test(l.text));
+  });
+  check(
+    '#3229 Mục 3 (thực tế): 18/18 mã phế liệu trên biểu đều hiện câu cấm kinh doanh tạm nhập, tái xuất (292/2026/NĐ-CP)',
+    tatCaCoTntx,
+    JSON.stringify(mapTaxLookup('47071000').policyLines),
+  );
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);
