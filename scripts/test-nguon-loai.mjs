@@ -28,9 +28,11 @@ const lb9 = require('../lib/legal-basis.js').canCuPhapLy({ status: 'REVIEW', top
 assert('6.1.a: nhóm không có chú giải nguyên văn (ch.98) → KHONG_CO_DU_LIEU_CHO_MA_NAY dù explanatory-notes có thể có chữ', lb9.trangThai === 'KHONG_CO_DU_LIEU_CHO_MA_NAY', lb9);
 // #3229: câu phân biệt do AI viết (data/hs-context.json) không ra tay khách nữa; breadcrumb của /api/tax và /api/search chỉ còn chữ biểu thuế.
 {
+  const cauAi = require('../lib/hs-breadcrumb.js').contextOf('72254090').scopeVi;
   const kiemChuBieu = (b, ten) => assert(`${ten}: breadcrumb của dòng dư chỉ có chữ biểu thuế, có đủ dòng cha`,
     b?.isResidual === true && /không ở dạng cuộn/.test((b.duongDanNguyenVan?.vi || []).join(' '))
-    && !['scopeVi', 'excludesVi', 'nguonLoaiTruong', 'ghiChuNguonLoai'].some((k) => k in b), b);
+    && !['scopeVi', 'excludesVi', 'nguonLoaiTruong', 'ghiChuNguonLoai'].some((k) => k in b)
+    && cauAi.length > 20 && !JSON.stringify(b).includes(JSON.stringify(cauAi).slice(1, -1)), b);
   const { buildTaxLookup } = require('../lib/tax-lookup.js');
   kiemChuBieu(buildTaxLookup('72254090').breadcrumb, '/api/tax 72254090');
   const search = require('../api/search.js');
