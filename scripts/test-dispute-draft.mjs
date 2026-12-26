@@ -324,5 +324,14 @@ check('không file nào trong thư mục data tạm chứa mô tả hàng của 
   check('#3370 lời nhắc AI có số hiệu và tên văn bản ban hành Danh mục', JSON.stringify(JSON.parse(llmCalls[0].user.split('\n')[1]).maKhai.canCuPhapLy.danhMuc) === JSON.stringify({ soHieu: dm.soHieu, ten: dm.ten }));
 }
 
+// ═══ Lời nhắc giữ hasPolicyWarning, policyLevel trong máy, dù gói căn cứ (cho người đọc) bật cờ vì mã phải xin giấy phép hoá chất ═══
+{
+  const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
+  for (const [hs, moTa] of [['29163920', 'Este axit phenylaxetic'], ['28433000', 'Kali vàng xyanua']]) {
+    const pack = buildEvidencePack({ maHs: [hs], moTa }); const thue = Object.values(dd.rutGonGoi(pack, { moTa }).goiGon)[0].thue; const trongMay = buildTaxLookup(hs, { name: moTa });
+    check(`${hs}: lời nhắc giải trình giữ hasPolicyWarning và policyLevel trong máy`, traThueChoNguoiDoc(hs, { name: moTa }).hasPolicyWarning === true && trongMay.hasPolicyWarning === false && thue.hasPolicyWarning === false && thue.policyLevel === trongMay.policyLevel, [thue, trongMay.hasPolicyWarning, trongMay.policyLevel]);
+  }
+}
+
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);

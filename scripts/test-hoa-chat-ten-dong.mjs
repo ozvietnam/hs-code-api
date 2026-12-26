@@ -162,14 +162,30 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   const traiDong = [['28121900', '108-01-0'], ['29035900', '100-37-8'], ['29051900', '108-01-0'], ['29315400', '944-22-9'], ['29314990', '944-22-9'], ['29309090', '944-22-9']].filter(([hs, cas]) => { const bangXin = (t) => t.policyLines.filter((l) => l.level === 'BLOCKING' && /Hóa chất Bảng/.test(l.text)).length; const t = doc(hs, { cas }); return muc(t) !== 'phép' || bangXin(t) !== bangXin(doc(hs)); }); kiem('28121900 kèm 108-01-0 và các mã "Hóa chất Bảng …" của chất khác: giữ giấy phép', traiDong.length === 0, traiDong);
   const tenPl3 = [...new Set(danhMucNd24().filter((r) => r.phuLuc === 'III').flatMap((r) => [r.tenVi, r.tenEnIupac, r.tenIn, ...(r.tenKhac || [])]).filter(Boolean))];
   const lot = tenPl3.flatMap((name) => [{ ingredients: [{ cas: '108-01-0' }, { name }] }, { name, cas: '108-01-0' }]).filter((x) => !conXin('29221920', x)); kiem(`29221920 kèm 108-01-0 và ${tenPl3.length} tên chất Phụ lục III, ghi ở ô thành phần hay ở tên hàng trái số CAS: giữ giấy phép`, tenPl3.length > 400 && lot.length === 0, lot);
-  for (const [ten, x, giu] of [['thành phần chỉ có tên', { ingredients: [{ cas: '108-01-0' }, { name: 'Phụ gia' }] }, true], ['hỗn hợp', { name: 'Hỗn hợp DMAE và N,N-diisopropylaminoetanol', cas: '108-01-0' }, true], ['hỗn hợp chưa kê đủ', { name: 'DMAE mixture', cas: '108-01-0' }, true],
+  for (const [ten, x, giu] of [['thành phần chỉ có tên', { ingredients: [{ cas: '108-01-0' }, { name: 'Phụ gia' }] }, true], ['hỗn hợp', { name: 'Hỗn hợp DMAE và N,N-diisopropylaminoetanol', cas: '108-01-0' }, true], ['hỗn hợp chưa kê đủ', { name: 'DMAE mixture', cas: '108-01-0' }, true], ['tên hàng gọi thêm chất in theo họ', { name: 'Dimetylaminoetanol, chì nitrat', cas: '108-01-0' }, true],
     ['pha nước, kê đủ', { ingredients: [{ cas: '108-01-0', name: 'Dimethylaminoethanol 99 phần trăm' }, { name: 'Nước cất' }, { cas: '7732-18-5' }] }, false], ['hai chất cùng được ngoại trừ', { cas: '108-01-0;100-37-8', name: 'Dimetylaminoetanol, dietylaminoetanol' }, false]]) kiem(`29221920 ${ten}: ${giu ? 'giữ' : 'thôi đòi'} giấy phép vì "Hóa chất Bảng 2"`, conXin('29221920', x) === giu && (giu || muc(doc('29221920', x)) !== 'phép'), doc('29221920', x).policyLines);
   const thieuCanCu = danhMucNd24().filter((r) => r.mauTru && !r.canCuTru); kiem('chữ bỏ ra khỏi một họ chất đều ghi căn cứ ở bảng', thieuCanCu.length === 0 && danhMucNd24().filter((r) => r.mauTru).length === 4, thieuCanCu.map((r) => r.stt));
+  const mayTru = buildTaxLookup('29221920', { origin: 'CN', cas: '108-01-0' }).policyLines; kiem('các bước trong máy không hạ dòng "Hóa chất Bảng 2"', mayTru.some((l) => l.level === 'BLOCKING' && /Hóa chất Bảng 2/.test(l.text)), mayTru);
   const may = buildTaxLookup('28342990', { origin: 'CN', name: 'Chì nitrat, số CAS 10099-74-8' }).policyLines; kiem('các bước trong máy giữ chữ cũ cả khi tên có số CAS', may.some((l) => l.rule === 'CAS_ND24_KHONG_THUOC_DANH_MUC') && !may.some((l) => /theo họ chất|STT 41/.test(l.text)), may);
 }
 
-// ── 9. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
-for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
+// ── 9. Đoạn nêu tên: dừng ở dấu câu, chữ nói công dụng, tờ kết quả phân tích; tên hàng và ô thành phần đọc như nhau ─────────
+{
+  const P = 'phép'; const KHONG_CHAN = 'không đòi'; const BO = 'không nhắc'; const muc = (t) => (t.warnings?.requiresLicense ? P : 'khác'); const xinTheoTen = (t) => t.policyLines.filter((l) => /^CAS_ND24_PL3_(?:GIAY_PHEP_NK|DOI_CHIEU_HO)$/.test(l.rule) || /STT (?:37|38|39|40|41), 24\/2026/.test(l.text));
+  for (const [hs, ten, mong] of [
+    ['28182000', 'Nhôm oxit alpha. COA: Lead: 0.2 ppm; Arsenic: ND', BO], ['28182000', 'Nhôm oxit, chì 0,5ppm asen 1ppm', BO], ['28182000', 'Nhôm oxit chì 0,0005\u0025', BO], ['28182000', 'Nhôm oxit - chì: 0,5 ppm - asen: 1 ppm', BO], ['28182000', 'Nhôm oxit chì<2ppm', BO],
+    ['28289090', 'Natri hypoclorit dùng xử lý nước thải xyanua', KHONG_CHAN], ['28539090', 'Nước cất dùng pha axit cho ắc quy chì', KHONG_CHAN], ['28342990', 'Hoá chất dùng cho ắc quy chì', KHONG_CHAN], ['28342990', 'Phụ gia. Thành phần: chì nitrat', KHONG_CHAN],
+    ['28342990', 'Chì nitrat dùng làm thuốc màu', P], ['28269000', 'Hợp chất: chì florua', P], ['28112990', 'Bột. Asen trioxit', P], ['28371900', 'Natri xyanua cho mạ điện', P], ['28342990', 'Dung dịch chì nitrat', P],
+    ['28342990', 'No. 1 chì nitrat tech. grade', P], ['28342990', 'Hoá chất tech. grade chì nitrat', P], ['28342990', 'Chì nitrat 99.5 phần trăm. COA: Assay 99.5', P], ['28342990', 'Nd2O3.xH2O, chì nitrat', KHONG_CHAN],
+  ]) for (const [cach, x] of [['tên hàng', { name: ten }], ['ô thành phần không số CAS', { ingredients: [{ name: ten }] }], ['ô thành phần có số CAS lạ', { ingredients: [{ name: ten, cas: '999-99-4' }] }]]) {
+    const t = doc(hs, x); const goi = xinTheoTen(t); const dat1 = mong === P ? muc(t) === P && goi.some((l) => l.level === 'BLOCKING') : !goi.some((l) => l.level === 'BLOCKING') && (mong === KHONG_CHAN || !goi.length); kiem(`${hs} "${ten}" ở ${cach}: ${mong}`, dat1, [muc(t), goi]);
+  }
+  const chuoi = doc('28269000', { ingredients: '[{"name":"Chì florua"}]' }); kiem('ô thành phần chỉ có tên họ chất, gửi dạng chuỗi JSON: phải xin phép', muc(chuoi) === P, chuoi.policyLines);
+  const vet = doc('28182000', { ingredients: [{ name: 'Nhôm oxit', weightPercent: 99.5 }, { name: 'Chì', weightPercent: 0.5 }] }); kiem('thành phần chỉ có tên, hàm lượng dưới mức: không nhắc', xinTheoTen(vet).length === 0, vet.policyLines);
+}
+
+// ── 10. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
+for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( '], ['số', '1'], ['chấm câu', 'a. '], ['hai chấm', 'bot: '], ['công dụng', 'dung cho ']]) {
   const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
 }
