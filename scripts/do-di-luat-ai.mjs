@@ -95,7 +95,7 @@ export async function doDiLuat({ ds, lan = 1, tranLuot, tranUsd, hanGiay = 600, 
     nc.mo = false; await Promise.allSettled(buoi.dangMo); buoi.dangMo.clear(); const { luot } = kq.ai; // chờ lời gọi còn dở để biết token thật
     chay.push({ id, lan: l, ketQua: kq.ketQua, ma: kq.ma, maDeXuat: kq.maDeXuat, lyDoDung: kq.lyDoDung, ...(kq.loi ? { loi: kq.loi } : {}), conSong: kq.conSong, ...(buoi.dung ? { cat: true } : {}),
       luot: luot.length, theoVai: Object.fromEntries(VAI.map((v) => [v, luot.filter((x) => x.vai === v).length])), loiGoiMang: nc.mang.length, giay: giay(mat), vao: cong(nc.mang, (g) => g.vao ?? 0), ra: cong(nc.mang, (g) => g.ra ?? 0), ...tien(nc.mang),
-      tungLuot: luot.map(({ ms, ...x }) => ({ ...x, giay: giay(ms) })), tungLoiGoiMang: nc.mang, phieu: kq.phieu, canHoi: kq.canHoi, duKienChuaDung: kq.duKienChuaDung, vet: kq.vet }); // vet: từng lượt giữ ai, gạch ai, căn cứ nào do máy gắn, vi phạm nào bị trả lại
+      tungLuot: luot.map(({ ms, ...x }) => ({ ...x, giay: giay(ms) })), tungLoiGoiMang: nc.mang, phieu: kq.phieu, canHoi: kq.canHoi, dieuKien: kq.dieuKien, duKienChuaDung: kq.duKienChuaDung, vet: kq.vet }); // vet: từng lượt giữ ai, gạch ai, căn cứ nào do máy gắn, vi phạm nào bị trả lại
     tomTat(); ghi(baoCao);
   }
   return baoCao;
