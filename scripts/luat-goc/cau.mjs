@@ -2,10 +2,9 @@
 // scripts/luat-goc/cau.mjs — tách mọi nút luật (data/luat-goc/*.jsonl) thành CÂU, tất định. Ghép lại phải ra đúng nguyên văn từng ký tự.
 //   node scripts/luat-goc/cau.mjs [kho…]      ghi data/luat-goc/cau/<kho>.jsonl: {id: "<id nút>#<n>", tu, den}  (vị trí trong nguyenVan)
 //   node scripts/luat-goc/cau.mjs --kiem      chỉ kiểm: tệp câu khớp kho, ghép lại = nguyên văn, kho khớp bản kê
-// Bản kê (data/luat-goc/ban-ke.json): số dòng, số id, vân tay của từng tệp luật gốc mà lib/ đọc. Mất, sửa, thêm hay đổi chỗ một dòng thì --kiem đỏ và nêu id;
+// Bản kê (data/luat-goc/ban-ke.json): số dòng, vân tay của từng tệp luật gốc mà lib/ đọc. Mất, sửa, thêm hay đổi chỗ một dòng thì --kiem đỏ;
 // đổi có chủ ý thì chạy lại lệnh ghi ở trên, người soát thấy số dòng đổi trong diff. Không kê cau/ (--kiem dựng lại và so), tom-tat/, doi-chieu-tt31/, bat-buoc.json (lib/ không đọc).
 // Chữ của câu KHÔNG chép lại: đọc bằng nguyenVan.slice(tu, den). Một nguồn duy nhất.
-import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,42 +86,25 @@ export function kiemCau(dongKho, dongCau) {
   return loi;
 }
 
-const bam = (chu) => crypto.createHash('sha256').update(chu).digest('hex').slice(0, 16);
-/** Các bản ghi của một tệp: .jsonl thì mỗi dòng một bản, .json thì mỗi mục trong mảng một bản. */
-const banGhi = (tep, chu) => chu.split(tep.endsWith('.json') ? /\},\s*(?=\{)/ : '\n').filter((x) => x.trim());
-const tenGhi = (l) => {
-  const id = /"(?:id|idCau)": ?"([^"]+)"/.exec(l)?.[1]; const canh = /^[^{]*\{"(?:tu|cu)":"([^"]+)".*?"(?:den|moi)":"([^"]+)"/.exec(l);
-  return id || (canh ? `${canh[1]} → ${canh[2]}` : l.trim().slice(0, 60));
-};
-export const keTep = (tep, chu) => { const ds = banGhi(tep, chu); return { dong: ds.length, id: new Set(ds.map(tenGhi)).size, bam: bam(chu) }; };
-/** Tệp khác bản kê ở đâu; null = khớp. `layCu()`: chữ của tệp lúc lập bản kê, null khi không lấy được (thì chỉ nêu được số dòng). */
-export function soBanKe(tep, ke, chu, layCu = () => null) {
-  if (chu == null) return `${tep}: mất cả tệp, bản kê có ${ke.dong} dòng`;
-  const nay = keTep(tep, chu); if (!ke) return `${tep}: chưa có trong bản kê (${nay.dong} dòng)`;
-  if (nay.bam === ke.bam) return null;
-  const them = nay.dong - ke.dong; const dau = `${tep}: ${them ? `${them < 0 ? 'mất' : 'thêm'} ${Math.abs(them)} dòng (${ke.dong} thành ${nay.dong})` : `đủ ${nay.dong} dòng nhưng nội dung đã đổi`}`;
-  const cu = layCu(); if (cu == null) return `${dau}; muốn biết id thì chạy ở máy có bản cũ trong git`;
-  const [truoc, sau] = [cu, chu].map((c) => banGhi(tep, c)); const [A, B] = [new Set(truoc), new Set(sau)];
-  const mat = truoc.filter((x) => !B.has(x)).map(tenGhi); const moi = sau.filter((x) => !A.has(x)).map(tenGhi);
-  const phan = [['sửa', mat.filter((x) => moi.includes(x))], ['mất', mat.filter((x) => !moi.includes(x))], ['thêm', moi.filter((x) => !mat.includes(x))]].filter(([, ds]) => ds.length);
-  return `${dau}; ${phan.map(([t, ds]) => `${t} ${ds.slice(0, 5).join(', ')}${ds.length > 5 ? ` và ${ds.length - 5} id khác` : ''}`).join('; ') || (them ? 'dòng trùng y hệt dòng có sẵn' : 'chỉ đổi thứ tự dòng')}`;
+const lf = (chu) => chu.replace(/\r\n/g, '\n'); // máy Windows có thể đổi xuống dòng khi tải về; git vẫn lưu \n
+/** Một dòng của bản kê: số dòng (.json: số mục trong mảng) và vân tay. */
+export function keTep(tep, tho) {
+  const chu = lf(tho); const ds = chu.split(tep.endsWith('.json') ? /\},\s*(?=\{)/ : '\n').filter((x) => x.trim());
+  return { dong: ds.length, bam: crypto.createHash('sha256').update(chu).digest('hex').slice(0, 16) };
 }
-/** Chữ của tệp đúng với vân tay trong bản kê, tìm ở commit hiện tại, main, commit trước. */
-function chuTrongGit(tep, vanTay) {
-  for (const r of ['HEAD', 'origin/main', 'HEAD^1']) {
-    try { const c = execFileSync('git', ['show', `${r}:data/luat-goc/${tep}`], { cwd: GOC, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); if (bam(c) === vanTay) return c; } catch { /* máy này không có commit ấy */ }
-  }
-  return null;
+/** Tệp lệch bản kê thế nào; null = khớp. `ke`: dòng trong bản kê; `chu`: chữ của tệp; thiếu bên nào thì undefined. */
+export function soBanKe(tep, ke = { dong: 0 }, chu = '') {
+  const nay = keTep(tep, chu); const them = nay.dong - ke.dong; if (nay.bam === ke.bam) return null;
+  return `${tep}: ${them ? `${them < 0 ? 'mất' : 'thêm'} ${Math.abs(them)} dòng (${ke.dong} thành ${nay.dong})` : `vẫn ${nay.dong} dòng, nội dung đã đổi`}; xem: git diff origin/main -- data/luat-goc/${tep}`;
 }
 /** So kho với bản kê, in chỗ lệch; không phải --kiem thì ghi lại bản kê. Trả số tệp lệch. */
 function banKe(chiKiem) {
   const tepKe = path.join(GOC, 'ban-ke.json'); const ke = fs.existsSync(tepKe) ? JSON.parse(fs.readFileSync(tepKe, 'utf8')) : {};
   const ds = ['.', 'nghia-canh'].flatMap((d) => fs.readdirSync(path.join(GOC, d)).filter((f) => /\.jsonl?$/.test(f) && !['ban-ke.json', 'bat-buoc.json'].includes(f)).map((f) => path.posix.join(d, f))).sort();
   const chu = Object.fromEntries(ds.map((f) => [f, fs.readFileSync(path.join(GOC, f), 'utf8')]));
-  const lech = [...new Set([...ds, ...Object.keys(ke)])].map((f) => soBanKe(f, ke[f], chu[f], () => chuTrongGit(f, ke[f].bam))).filter(Boolean);
+  const lech = [...new Set([...ds, ...Object.keys(ke)])].map((f) => soBanKe(f, ke[f], chu[f])).filter(Boolean);
   if (!chiKiem) fs.writeFileSync(tepKe, `{\n${ds.map((f) => `  ${JSON.stringify(f)}: ${JSON.stringify(keTep(f, chu[f]))}`).join(',\n')}\n}\n`);
-  console.log(chiKiem ? `${lech.length ? 'FAIL' : 'PASS'} bản kê: ${ds.length} tệp, ${lech.length} tệp khác bản kê` : `Đã ghi bản kê ${ds.length} tệp, ${lech.length} tệp đổi`); for (const l of lech) console.log(`  ${chiKiem ? '✗' : '·'} ${l}`);
-  if (chiKiem && lech.length) console.log('  Đổi có chủ ý thì chạy: node scripts/luat-goc/cau.mjs, rồi commit cả data/luat-goc/ban-ke.json và data/luat-goc/cau/.');
+  console.log([`${!chiKiem ? 'Đã ghi' : lech.length ? 'FAIL' : 'PASS'} bản kê: ${ds.length} tệp, ${lech.length} tệp lệch`, ...lech.map((l) => `  ✗ ${l}`), ...(chiKiem && lech.length ? ['  Đổi có chủ ý thì chạy: node scripts/luat-goc/cau.mjs, rồi commit cả ban-ke.json và cau/.'] : [])].join('\n'));
   return lech.length;
 }
 
@@ -133,8 +115,8 @@ function main() {
   for (const k of kho.length ? kho : tatCa) {
     const d = fs.readFileSync(path.join(GOC, `${k}.jsonl`), 'utf8').split('\n').filter((x) => x.trim()); const f = path.join(GOC, 'cau', `${k}.jsonl`);
     const dung = `${tachKho(d).map((c) => JSON.stringify(c)).join('\n')}\n`; if (!chiKiem) fs.writeFileSync(f, dung);
-    const co = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; const loi = co == null ? ['chưa có tệp câu'] : kiemCau(d, co.split('\n').filter((x) => x.trim()));
-    if (!loi.length && co !== dung) loi.push(`cau/${k}.jsonl khác bản dựng lại từ kho (xem dòng bản kê ở đầu)`);
+    const co = fs.existsSync(f) ? lf(fs.readFileSync(f, 'utf8')) : null; const loi = co == null ? ['chưa có tệp câu'] : kiemCau(d, co.split('\n').filter((x) => x.trim()));
+    if (!loi.length && co !== dung) loi.push(`cau/${k}.jsonl khác bản dựng lại từ kho: bản kê ở đầu đỏ thì xem nó trước, không thì chạy node scripts/luat-goc/cau.mjs`);
     console.log(`${loi.length ? 'FAIL' : 'PASS'} ${k}: ${d.length} nút, ${loi.length} lỗi`); for (const l of loi.slice(0, 10)) console.log(`  ✗ ${l}`); hong += loi.length ? 1 : 0;
   }
   if (!chiKiem) banKe(false);
