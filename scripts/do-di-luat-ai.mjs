@@ -12,7 +12,8 @@
  *   trần thì không mở, và cả buổi dừng: ghi những gì đã có, thoát mã 3. Với gemini-3.5-flash-lite một lời gọi giữ chỗ từ 0,17 tới 0,2 USD: trần thấp hơn thì không
  *   lượt nào chạy được. Hết hạn của món mà còn lời gọi dở thì chờ nó xong, tối đa 3 phút kể từ lúc mở, để biết token thật; thời gian chờ không tính vào số giây của món.
  *   Trước lời gọi đầu tiên, script dò mọi mô hình có thể được gọi; thiếu giá thì báo lỗi ngay. MiniMax-M3 chưa có trong bảng giá, nên phải khai, ví dụ
- *   LLM_PRICE_TABLE='{"minimax/MiniMax-M3":{"vaoUsdMoiTrieu":0.3,"raUsdMoiTrieu":1.2}}' (số trong ví dụ là giá của M2.7, thay bằng giá đang trả).
+ *   LLM_PRICE_TABLE='{"minimax/MiniMax-M3":{"vaoUsdMoiTrieu":0.3,"raUsdMoiTrieu":1.2}}' (số trong ví dụ là giá của M2.7, thay bằng giá đang trả;
+ *   khoá của gói tháng thì khai 0, số lượt và token vẫn đếm riêng từng mô hình ở tungLoiGoiMang).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,7 +56,7 @@ function tokenCua(chu) {
 async function fetchQuaCua(url, o = {}) {
   const nc = NGU_CANH.getStore(); if (!nc) return fetchGoc(url, o);
   const { provider, model, ra } = nhanDien(url, o.body); if (nc.do) { nc.do.push({ provider, model }); return new Response('{}', { status: 404 }); } // 404: callLLMJson đi tiếp tới mô hình sau
-  const { buoi } = nc; if (!nc.mo) throw loi('món đã xong');
+  const { buoi } = nc; if (!nc.mo || nc.han - Date.now() < 1000) throw loi('món đã xong hay còn dưới một giây');
   const gia = giaCua(provider, model); const giuCho = gia && (Buffer.byteLength(o.body) * gia.vaoUsdMoiTrieu + ra * gia.raUsdMoiTrieu) / 1e6; const { usd, usdGiuCho } = tien(buoi.mang);
   buoi.dung ??= !gia ? `chưa có giá của ${provider}/${model}` : buoi.mang.length >= buoi.tranLuot ? `chạm trần ${buoi.tranLuot} lời gọi mạng`
     : usd + usdGiuCho + giuCho > buoi.tranUsd ? `chạm trần ${buoi.tranUsd} USD: đã tiêu ${usd.toFixed(4)}, giữ chỗ ${usdGiuCho.toFixed(4)}, lời gọi sắp mở có thể tốn tới ${giuCho.toFixed(4)}` : null;
@@ -92,7 +93,7 @@ export async function doDiLuat({ ds, lan = 1, tranLuot, tranUsd, hanGiay = 600, 
   tomTat();
   for (let l = 1; l <= lan && !buoi.dung; l += 1) for (const { id, tenHang, nhomUngVien, bangChungWeb } of ds) {
     if (buoi.dung) break;
-    const nc = { mo: true, mang: [], buoi }; const t0 = Date.now(); const kq = await NGU_CANH.run(nc, () => diLuatAi({ moTaKhach: tenHang, nhomUngVien, bangChungWeb }, { hanChot: t0 + hanGiay * 1000 })); const mat = Date.now() - t0;
+    const t0 = Date.now(); const nc = { mo: true, mang: [], buoi, han: t0 + hanGiay * 1000 }; const kq = await NGU_CANH.run(nc, () => diLuatAi({ moTaKhach: tenHang, nhomUngVien, bangChungWeb }, { hanChot: nc.han })); const mat = Date.now() - t0;
     nc.mo = false; await Promise.allSettled(buoi.dangMo); buoi.dangMo.clear(); const { luot, khongSoat } = kq.ai; // chờ lời gọi còn dở để biết token thật
     chay.push({ id, lan: l, ketQua: kq.ketQua, ma: kq.ma, maDeXuat: kq.maDeXuat, lyDoDung: kq.lyDoDung, conSong: kq.conSong, khongSoat, ...(buoi.dung ? { cat: true } : {}),
       luot: luot.length, theoVai: Object.fromEntries(VAI.map((v) => [v, luot.filter((x) => x.vai === v).length])), loiGoiMang: nc.mang.length, giay: giay(mat), vao: cong(nc.mang, (g) => g.vao ?? 0), ra: cong(nc.mang, (g) => g.ra ?? 0), ...tien(nc.mang),
