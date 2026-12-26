@@ -842,6 +842,7 @@
       },
       "detect": {
         "assembled": [
+          "chưa lắp ráp vào",
           "hộp số hoàn chỉnh",
           "hộp số nguyên cụm",
           "hộp số đã lắp ráp",
@@ -857,9 +858,13 @@
           "hộp số dạng rời",
           "hộp số tháo rời",
           "chưa lắp ráp",
+          "chưa được lắp ráp",
+          "chưa lắp hoàn chỉnh",
+          "dạng ckd",
+          "dạng tháo rời",
+          "hàng tháo rời",
+          "tháo rời đồng bộ",
           "dạng rời",
-          "tháo rời",
-          "ckd",
           "unassembled gearbox",
           "unassembled",
           "未组装变速箱",
@@ -906,6 +911,7 @@
       },
       "detect": {
         "assembled": [
+          "chưa lắp ráp vào",
           "cầu xe hoàn chỉnh",
           "cụm cầu",
           "cầu đã lắp ráp",
@@ -922,9 +928,13 @@
           "cầu dạng rời",
           "cầu tháo rời",
           "chưa lắp ráp",
+          "chưa được lắp ráp",
+          "chưa lắp hoàn chỉnh",
+          "dạng ckd",
+          "dạng tháo rời",
+          "hàng tháo rời",
+          "tháo rời đồng bộ",
           "dạng rời",
-          "tháo rời",
-          "ckd",
           "unassembled axle",
           "unassembled",
           "未组装车桥",
@@ -1024,6 +1034,7 @@
         "hubCap": "Ốp đầu trục bánh xe / chụp mâm (hub cap)",
         "otherWheelPart": "Bộ phận khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng)"
       },
+      "preferOnConflict": "wheelWithTyre",
       "detect": {
         "wheelWithTyre": [
           "đã lắp lốp",

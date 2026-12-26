@@ -4465,7 +4465,7 @@ check('bác điều luật thắng không dùng (má phanh, "không phải ống
 check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !bac(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa'], 'Két nước xe tải'));
 
 // Bánh xe: chữ "có lốp", "kèm lốp" trần nằm lọt trong "chưa có lốp", "không bán kèm lốp" nên không được tự chốt là đã lắp lốp; không chắc thì bảng đứng ngoài.
-for (const [text, exp] of [['Bánh xe ô tô con chưa có lốp', '87087032'], ['banh xe tai chua di kem lop', '87087034'], ['轮毂 未带轮胎 xe tải', '87087034'], ['Bánh xe đã lắp lốp xe tải', '87087023'],
+for (const [text, exp] of [['Bánh xe ô tô con chưa có lốp', '87087032'], ['banh xe tai chua di kem lop', '87087034'], ['轮毂 未带轮胎 xe tải', '87087034'], ['Bánh xe đã lắp lốp xe tải', '87087023'], ['Bánh xe đã lắp lốp xe tải, có nắp chụp mâm', '87087023'],
   ['Bánh xe ô tô con chưa bao gồm có lốp', ''], ['Bánh xe tải không bán kèm lốp', ''], ['Bánh xe ô tô con, có lốp: không', '']]) {
   const r = dt.resolveHeading('8708', { text, parsed: parseCommodityQuery(text) });
   check(`"${text}" → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
