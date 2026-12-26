@@ -283,6 +283,10 @@ console.log('\n== 8536: dòng điện ghi bằng khoảng ("dưới 16A") đư�
     const r = xet('Cầu đấu dây điện', { currentA: dap });
     check(`8536 cầu đấu, khách đáp "${dap}" → ${ma || 'hỏi lại'}`, ma ? r.hs === ma : r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'currentA'), tom(r));
   }
+  for (const dap of ['không biết', 'chưa rõ', '?', '-']) {
+    const r = xet('Cầu đấu dây điện', { currentA: dap });
+    check(`8536 cầu đấu, khách đáp "${dap}" → không đọc thành 0 A`, r.factsUsed.currentA !== 0 && r.factSources.currentA !== 'explicit' && r.rejectedFacts.some((x) => x.attribute === 'currentA'), tom(r));
+  }
   const { gioiHanQuanh } = require(join(ROOT, 'lib', 'khoang-so.js'));
   const dai = 'dưới 10-16a trở lên đến '.repeat(10000);
   const batDau = Date.now();
