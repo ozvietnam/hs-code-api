@@ -77,7 +77,7 @@ process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
   for (const name of [null, 'Mô đun định vị PLC 2 trục xuất xung 200kHz']) {
     const r19 = buildTaxLookup('85371019', { origin: 'CN', name });
     check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): policyLevel === NOTICE`, r19.policyLevel === 'NOTICE', r19.policyLevel);
-    check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): hasActionablePolicy === false`, r19.hasActionablePolicy === false, r19.hasActionablePolicy);
+    check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): còn dòng tuỳ hàng nên chuyên viên phải xem`, r19.reviewByName === true && r19.hasActionablePolicy === true, r19.reviewByName);
     const l1182 = (r19.policyLines || []).find((l) => l.soHieu === '1182/QĐ-BCT');
     const cs1182 = (r19.policyLines || []).find((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.rule === 'CS_THEO_MO_TA_HEP');
     check(`85371019 (name=${name ? 'PLC' : 'rỗng'}): listing 1182/QĐ-BCT hạ NOTICE kèm dieuKienMoTa phòng nổ`,
@@ -89,7 +89,7 @@ process.env.HS_CHINH_SACH_MO_TA_HEP = '1';
   for (const name of [null, 'Tủ điều khiển PLC công nghiệp 24VDC']) {
     const r99 = buildTaxLookup('85371099', { origin: 'CN', name });
     check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): policyLevel === NOTICE`, r99.policyLevel === 'NOTICE', r99.policyLevel);
-    check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): hasActionablePolicy === false`, r99.hasActionablePolicy === false, r99.hasActionablePolicy);
+    check(`85371099 (name=${name ? 'PLC' : 'rỗng'}): còn dòng tuỳ hàng nên chuyên viên phải xem`, r99.reviewByName === true && r99.hasActionablePolicy === true, r99.reviewByName);
     const l125 = (r99.policyLines || []).find((l) => l.soHieu === '125/2026/TT-BCA');
     const l1182 = (r99.policyLines || []).find((l) => l.soHieu === '1182/QĐ-BCT');
     const cs1182 = (r99.policyLines || []).find((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.rule === 'CS_THEO_MO_TA_HEP');
@@ -155,7 +155,7 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
   ]) {
     const rEx = buildTaxLookup('85371019', { origin: 'CN', name });
     check(`85371019 "${name.slice(0, 36)}…": không bắt nhầm "-EX"/"Ex-Works"/"EXT"/"EXP"/"EXM", hạ NOTICE`,
-      rEx.policyLevel === 'NOTICE' && rEx.hasActionablePolicy === false, { level: rEx.policyLevel });
+      rEx.policyLevel === 'NOTICE' && rEx.reviewByName === true, { level: rEx.policyLevel });
   }
   for (const name of ['Hộp nút nhấn chống nổ chuẩn ATEX Zone 1', 'Bảng điều khiển chứng nhận IECEx']) {
     const rAtex = buildTaxLookup('85371019', { origin: 'CN', name });
@@ -257,22 +257,22 @@ console.log('5. #2957 Mục 5: 41/2026/TT-BXD cấp thoát nước / công trìn
   for (const name of [null, 'Chạc chia 3 khí nén sắt ren 1/4']) {
     const r7307 = buildTaxLookup('73071900', { origin: 'CN', name });
     const l41 = (r7307.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
-    check(`cờ BẬT 73071900 (name=${name ? 'khí nén' : 'rỗng'}): hạ NOTICE, hasActionablePolicy === false, kèm dieuKienMoTa`,
+    check(`cờ BẬT 73071900 (name=${name ? 'khí nén' : 'rỗng'}): hạ NOTICE, reviewByName === true, kèm dieuKienMoTa`,
       r7307.policyLevel === 'NOTICE'
-        && r7307.hasActionablePolicy === false
+        && r7307.reviewByName === true
         && l41?.level === 'NOTICE'
         && /công trình dẫn nước/i.test(l41?.dieuKienMoTa || ''),
-      { level: r7307.policyLevel, actionable: r7307.hasActionablePolicy, l41 });
+      { level: r7307.policyLevel, review: r7307.reviewByName, l41 });
   }
 
   const r7303 = buildTaxLookup('73030019', { origin: 'CN', name: 'Ống gang đúc dẫn khí nén công nghiệp' });
   const l41_7303 = (r7303.policyLines || []).find((l) => l.soHieu === '41/2026/TT-BXD');
-  check('cờ BẬT 73030019 (ống gang khí nén): hạ NOTICE, hasActionablePolicy === false, kèm dieuKienMoTa',
+  check('cờ BẬT 73030019 (ống gang khí nén): hạ NOTICE, reviewByName === true, kèm dieuKienMoTa',
     r7303.policyLevel === 'NOTICE'
-      && r7303.hasActionablePolicy === false
+      && r7303.reviewByName === true
       && l41_7303?.level === 'NOTICE'
       && /công trình dẫn nước/i.test(l41_7303?.dieuKienMoTa || ''),
-    { level: r7303.policyLevel, actionable: r7303.hasActionablePolicy, l41_7303 });
+    { level: r7303.policyLevel, review: r7303.reviewByName, l41_7303 });
 
   // 5c. Ca ngược an toàn: giữ BLOCKING khi hàng là ống/phụ tùng cấp thoát nước, công trình dẫn nước, ván dăm 44101100, hoặc dòng đích danh 39174000
   for (const [hs, name] of [

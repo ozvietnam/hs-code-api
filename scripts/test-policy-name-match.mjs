@@ -56,6 +56,21 @@ check('classifyPolicy: cờ theo tên → NOTICE, reviewByName, hasActionablePol
 check('policyLines có dòng "Có thể thuộc quản lý Bộ Y tế theo 05/2022/TT-BYT … chuyên viên kiểm"', /^Có thể thuộc quản lý Bộ Y tế theo 05\/2022\/TT-BYT — "kính thuốc" khớp tên dòng biểu thuế — chuyên viên kiểm$/.test(c.policyLines[0]?.text) && c.policyLines[0].reviewByName === true);
 check('không cờ theo tên → reviewByName=false, hasActionablePolicy như cũ', classifyPolicy('', null, [], []).reviewByName === false && classifyPolicy('', null, [], []).hasActionablePolicy === false);
 
+// 7b. Dòng Lưu ý chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng: cũng phải có người xem, ở cấp câu trả lời và ở chính dòng đó.
+for (const [hs, dieuKien] of [['85371099', /chỉ khi hàng là: Tủ trung tâm báo cháy/], ['85044090', /chỉ khi hàng là: Thiết bị sạc không dây/], ['85014019', /chỉ khi hàng là: Động cơ điện phòng nổ/]]) {
+  for (const name of [undefined, 'hàng công nghiệp thường']) {
+    const r = buildTaxLookup(hs, { name });
+    check(`${hs}${name ? ' có tên hàng' : ''}: NOTICE, chuyên viên phải xem, dòng nêu thẳng điều kiện`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && dieuKien.test(l.text)), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
+  }
+}
+check('CA NGƯỢC dòng căn cứ cũ, dòng ghi theo nhóm 8501 của 85014019: không bật ở dòng', mapTaxLookup('85014019').policyLines.filter((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.soHieu === '49/2026/TT-BXD').every((l) => !l.reviewByName));
+for (const [hs, vi] of [['84159019', 'cấm hàng đã qua sử dụng, kể cả khi bảng mô tả hẹp hơn dòng biểu'], ['96170010', 'cấm hàng đã qua sử dụng, tạm nhập tái xuất']]) {
+  const r = mapTaxLookup(hs);
+  check(`CA NGƯỢC ${hs} (${vi}): lưu ý chung, không bật`, r.policyLevel === 'NOTICE' && r.policyLines.some((l) => /qua sử dụng|QSD/.test(l.text)) && r.reviewByName === false && r.hasActionablePolicy === false && !r.policyLines.some((l) => l.reviewByName), JSON.stringify(r.policyLines.map((l) => l.text)));
+}
+const chan = mapTaxLookup('94052190');
+check('CA NGƯỢC 94052190 đã có dòng chặn: giữ nguyên, dòng tuỳ hàng không bật thêm', chan.policyLevel === 'BLOCKING' && chan.reviewByName === false && chan.policyLines.some((l) => l.level === 'NOTICE' && l.canDoiChieuTenHang));
+
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.
 const t1 = mapTaxLookup('90049010');
 // 90049010 giờ có bảng 19/2024/TT-BYT (BLOCKING) — cờ theo tên vẫn phải có như lưới phụ, không đòi mức NOTICE.
