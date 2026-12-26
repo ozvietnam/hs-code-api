@@ -6,24 +6,25 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 
 | Cụm | Nét | Số nhóm |
 |---|---|---|
-| M | Quy trình sản xuất, mức độ chế biến | 190 |
+| M | Quy trình sản xuất, mức độ chế biến | 189 |
 | N | Dạng tồn tại và kích thước | 114 |
 | P | Cách làm việc | 95 |
 | Q | Công dụng | 35 |
 | R | Chất liệu | 74 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 75 |
 
-Tổng 583 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 674 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.173 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Tổng 582 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 674 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.173 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
 1. Đọc 752 ô còn lại sau phiếu lượt 2, mỗi ô xem đúng đoạn chữ luật dính từ. Kết quả: 38 ô luật **có** dùng (đã ghi vào `doTuKhoa` của `net-hai-phieu.json`), 585 ô vào phiếu này, 129 ô để riêng (khoá `deRieng`) vì chưa đủ căn cứ nói có hay không. Sau đó đã đọc lại 129 ô này: 27 ô có dùng, 60 ô sang [phiếu bổ sung](cum-khong-dung-4.md), còn 42 ô ở `deRieng`.
 2. Rút mẫu ngẫu nhiên đọc lại nguyên câu. Vòng một 140 ô: sai một ô (85.44, luật có chia theo lớp phủ, đã chuyển sang "có") và lộ loại ô nay là cụm S. Sửa xong rút vòng hai 90 ô khác: không thấy ô sai.
 3. Sau đó đọc lại nguyên câu luật của mọi ô "dạng" ở chương hàng chế tạo, bỏ khỏi phiếu hai ô (`91.01` "Chỉ có mặt hiển thị bằng cơ học", `92.07` "Nhạc cụ có phím bấm") vì luật có chia theo cấu tạo. Phiếu còn 583 ô.
+4. Sau đó đọc chú giải phân nhóm của các ô ở phiếu này và phiếu lượt 4 (chỉ những nhóm có chú giải phân nhóm), bỏ thêm một ô: nét quy trình của `54.02`. Biểu tách 5402.3 "Sợi dún", chú giải nói sợi dún là sợi "đã được làm thay đổi bằng quá trình cơ học hoặc vật lý". Phiếu còn 582 ô.
 
 **Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Chỉ xét chữ của Biểu thuế, không xét chú giải Phần, Chương.
 
-## Cụm M. Quy trình sản xuất, mức độ chế biến: 190 nhóm
+## Cụm M. Quy trình sản xuất, mức độ chế biến: 189 nhóm
 
 Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên chất ("tổng hợp", "nhân tạo"), là trạng thái lắp ráp (thuộc nét dạng), hoặc trùng chữ ("may mặc", "thuộc da").
 
@@ -60,7 +61,7 @@ Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên 
 - Chương 49: 4903
 - Chương 52: 5207
 - Chương 53: 5307, 5308
-- Chương 54: 5401, 5402, 5404, 5405, 5406
+- Chương 54: 5401, 5404, 5405, 5406
 - Chương 55: 5501, 5508, 5509, 5511
 - Chương 56: 5601, 5609
 - Chương 59: 5905, 5909
