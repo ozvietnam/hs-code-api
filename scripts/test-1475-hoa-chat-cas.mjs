@@ -2,7 +2,7 @@
 import './test-isolate-data.mjs';
 /**
  * Issue #1475 — Lớp chính sách hóa chất theo mã CAS & nồng độ (HoaChatPolicyEngineV2026):
- * Luật Hóa chất 69/2025/QH15 + NĐ 24/2026/NĐ-CP (1.377 dòng, 4 Phụ lục) + NĐ 26/2026/NĐ-CP + TT 01/2026/TT-BCT.
+ * Luật Hóa chất 69/2025/QH15 + NĐ 24/2026/NĐ-CP (1.387 dòng, 4 Phụ lục) + NĐ 26/2026/NĐ-CP + TT 01/2026/TT-BCT.
  *
  * Tất định, ngoại tuyến, 0 lượt LLM, 0 byte 0x25.
  */
@@ -67,12 +67,12 @@ function mkRes() {
       && !(dataBuf[0] === 0xef && dataBuf[1] === 0xbb && dataBuf[2] === 0xbf),
     { dataPct: dataBuf.filter((b) => b === 0x25).length, enginePct: engineBuf.filter((b) => b === 0x25).length });
 
-  check('1.2 Danh mục NĐ 24/2026 đủ 1.377 dòng, >= 1.250 CAS duy nhất (1.258), 14 dòng không-CAS, 4 nguồn pháp lý và 10 chất PL XIX TT 01/2026',
-    dataJson.version === '2026-12-14'
-      && info.tongDong === 1377
+  check('1.2 Danh mục NĐ 24/2026 đủ 1.387 dòng, >= 1.250 CAS duy nhất (1.257), 27 dòng không-CAS, 4 nguồn pháp lý và 10 chất PL XIX TT 01/2026',
+    dataJson.version === '2026-12-26'
+      && info.tongDong === 1387
       && info.tongCasDuyNhat >= 1250
-      && info.tongCasDuyNhat === 1258
-      && info.soDongKhongCas === 14
+      && info.tongCasDuyNhat === 1257
+      && info.soDongKhongCas === 27
       && dataJson.nguonPhapLy.length === 4
       && dataJson.phuLucXIX_tt01_2026.length === 10,
     info);
@@ -80,8 +80,8 @@ function mkRes() {
   const rowsWithCas = dataJson.danhMuc.filter((r) => typeof r.cas === 'string' && r.cas.trim());
   const mod10Mismatch = rowsWithCas.filter((r) => kiemCasMod10(r.cas) !== r.casMod10Ok);
   const mod10False = rowsWithCas.filter((r) => !r.casMod10Ok).map((r) => r.cas).sort();
-  check('1.3 kiemCasMod10 khớp 100 phần trăm cờ casMod10Ok trên toàn bộ 1.363 dòng có CAS (1.360 đúng, 3 lỗi in nguồn Công báo 77)',
-    rowsWithCas.length === 1363
+  check('1.3 kiemCasMod10 khớp 100 phần trăm cờ casMod10Ok trên toàn bộ 1.360 dòng có CAS (1.357 đúng, 3 lỗi in nguồn Công báo 77)',
+    rowsWithCas.length === 1360
       && mod10Mismatch.length === 0
       && JSON.stringify(mod10False) === JSON.stringify(['10037-74-3', '10118-77-6', '7746-08-4']),
     { total: rowsWithCas.length, mod10Mismatch: mod10Mismatch.length, mod10False });
