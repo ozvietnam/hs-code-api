@@ -4589,6 +4589,7 @@ for (const [h, text, exp] of [
   // phủ định qua chữ đệm, phủ định rồi khẳng định
   ['8708', 'Hộp số không phải loại chưa lắp ráp, xe tải', '87084027'], ['8708', 'Hộp số không dùng cho xe con mà dùng cho xe tải', '87084027'], ['8708', 'Két nước không phải của xe con, của xe tải', '87089118'], ['8708', 'Vô lăng xe tải không có túi khí', '87089499'], ['8708', '轿车方向盘 无安全气囊', '87089495'],
   ['8708', 'Hộp số xe tải không phải dạng CKD', '87084027'], ['8708', 'Hộp số xe tải chưa lắp ráp', '87084013'], ['8708', 'Bánh xe tải không phải loại đã lắp lốp', '87087034'], ['8708', 'Bánh xe tải chưa lắp lốp, không phải bánh đã lắp lốp', '87087034'], ['8708', 'Mâm xe tải không kèm ốc bánh xe', '87087034'],
+  ['8708', 'Mam xe o to con co lop 205/55R16', '87087032'], ['8708', 'banh xe tai co lop', '87087023'], ['8708', 'Bánh xe tải có lốp 11R22.5', '87087023'],
   // chữ của biểu thuế có dấu phẩy; tháo rời từ xe khác với tháo rời thành chi tiết
   ['8708', 'Hộp số, đã lắp ráp hoàn chỉnh, dùng cho xe tải', '87084027'], ['8708', 'Hộp số, chưa lắp hoàn chỉnh, dùng cho xe tải', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ', '87084027'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe', '87084027'], ['8708', 'Hộp số xe tải, các chi tiết chưa lắp ráp vào nhau', '87084013'],
   ['8708', 'Cầu sau xe tải, hàng tháo rời khỏi xe', '87085027'], ['8708', 'Cầu sau xe tải, các chi tiết chưa lắp ráp vào nhau', '87085013'],
@@ -4605,7 +4606,7 @@ for (const [h, text, exp] of [
 {
   const doc = (h, text, a) => { const r = dt.extractFacts(dt.loadTable(h), { text }); return r.source[a] === 'detect' ? r.facts[a] : null; };
   // Chữ giống chữ phủ định mà không phải: "chứa", "sữa chua" trong câu có dấu; "không khí"; "chân không", "hàng không".
-  for (const [text, a, exp] of [['Thùng chứa xe tải', 'vehicleClass', '8704'], ['Giá chứa pickup', 'vehicleClass', '8704'], ['Phụ tùng chua xe tải', 'vehicleClass', '8704'], ['Bơm chân không loại xe tải', 'vehicleClass', '8704'], ['Phụ tùng hàng không, xe tải', 'vehicleClass', '8704'], ['Phụ tùng không phải xe tải', 'vehicleClass', null], ['Hàng không dùng cho xe tải', 'vehicleClass', null], ['phu tung khong dung cho xe tai', 'vehicleClass', null]]) {
+  for (const [text, a, exp] of [['Thùng chứa xe tải', 'vehicleClass', '8704'], ['Giá chứa pickup', 'vehicleClass', '8704'], ['Phụ tùng chua xe tải', 'vehicleClass', '8704'], ['Bơm chân không loại xe tải', 'vehicleClass', '8704'], ['Phụ tùng hàng không, xe tải', 'vehicleClass', '8704'], ['Phụ tùng không phải xe tải', 'vehicleClass', null], ['Má phanh, không dùng cho xe tải', 'vehicleClass', null], ['Má phanh ô tô con, không dùng cho xe ô tô tải', 'vehicleClass', '8703'], ['Má phanh xe tải, không dùng cho xe ô tô con', 'vehicleClass', '8704'], ['Má phanh, không dùng cho xe ô tô con', 'vehicleClass', null], ['Hàng không dùng cho xe tải', 'vehicleClass', null], ['phu tung khong dung cho xe tai', 'vehicleClass', null]]) {
     check(`8708 "${text}": ${a} ${exp ? `đọc ra ${exp}` : 'không đọc ra'}`, doc('8708', text, a) === exp, String(doc('8708', text, a)));
   }
   const banhXe = dt.loadTable('8708').inputs.find((i) => i.attribute === 'wheelPartKind'); const dap = (v) => dt.coerceEnumFact(banhXe, v);
