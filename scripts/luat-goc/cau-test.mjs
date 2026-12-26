@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/luat-goc/cau-test.mjs — bài kiểm tách câu (M-31). Tất định, không mạng, không AI.
-import { tachCau, tachKho, kiemCau } from './cau.mjs';
+import { tachCau, tachKho, kiemCau, keTep, soBanKe } from './cau.mjs';
 let dat = 0; let hong = 0; const kiem = (t, d, c = '') => { if (d) { dat += 1; console.log(`PASS ${t}`); } else { hong += 1; console.log(`FAIL ${t} ${c}`); } };
 const cat = (v) => tachCau(v).map(([a, b]) => v.slice(a, b));
 for (const v of ['A.', '', 'Nhóm này gồm:\n\n(1) Đinh;\n\n(2) Vít (nhóm 73.18). Câu hai.', 'x\n\n\ny', '   đầu trắng. Sau.']) kiem(`ghép lại đúng ${JSON.stringify(v).slice(0, 30)}`, cat(v).join('') === v);
@@ -22,4 +22,11 @@ const c2 = tachKho([N('phan:XV:cg:1', '1. Phần này không bao gồm:', { loai
 kiem('nút con nối câu dẫn của cha', c2[1].dan === 'phan:XV:cg:1#1' && c2[2].dan === undefined);
 const dk = [N('nhom:7616:ct:1', 'A b. C d.')]; const dc = tachKho(dk).map((x) => JSON.stringify(x));
 kiem('kiểm: đạt', kiemCau(dk, dc).length === 0); kiem('CA NGƯỢC thiếu đuôi', kiemCau(dk, dc.slice(0, 1)).length > 0); kiem('CA NGƯỢC câu mồ côi', kiemCau([], dc).length > 0);
+// Bản kê: mỗi cách làm lệch một dòng phải có lời báo nêu tệp, số dòng, id
+const [m, h, b] = ['nhom:1:ct:1', 'nhom:1:ct:2', 'nhom:1:ct:3'].map((id) => N(id, `Chữ của ${id}.`)); const goc = `${[m, h, b].join('\n')}\n`; const ke = keTep('nhom.jsonl', goc); const so = (dong, layCu = () => goc) => soBanKe('nhom.jsonl', ke, dong && `${dong.join('\n')}\n`, layCu);
+kiem('bản kê: khớp thì im', so([m, h, b]) === null && ke.dong === 3 && ke.id === 3);
+for (const [ten, dong, bao] of [['xoá một dòng', [m, b], 'nhom.jsonl: mất 1 dòng (3 thành 2); mất nhom:1:ct:2'], ['sửa một chữ', [m, h.replace('Chữ', 'Chử'), b], 'nhom.jsonl: đủ 3 dòng nhưng nội dung đã đổi; sửa nhom:1:ct:2'], ['thêm một dòng', [m, h, b, N('nhom:1:ct:4', 'Mới.')], 'nhom.jsonl: thêm 1 dòng (3 thành 4); thêm nhom:1:ct:4'],
+  ['chép trùng một dòng', [m, h, h, b], 'nhom.jsonl: thêm 1 dòng (3 thành 4); dòng trùng y hệt dòng có sẵn'], ['đổi thứ tự', [h, m, b], 'nhom.jsonl: đủ 3 dòng nhưng nội dung đã đổi; chỉ đổi thứ tự dòng'], ['mất cả tệp', null, 'nhom.jsonl: mất cả tệp, bản kê có 3 dòng']]) kiem(`bản kê: ${ten}`, so(dong) === bao, so(dong));
+kiem('bản kê: không có bản cũ trong git vẫn báo số dòng; tệp chưa kê cũng báo', /mất 1 dòng \(3 thành 2\); muốn biết id/.test(so([m, b], () => null)) && /chưa có trong bản kê/.test(soBanKe('moi.jsonl', undefined, goc)));
+kiem('bản kê: cạnh không có id thì gọi bằng hai đầu', soBanKe('nghia-canh/x.jsonl', keTep('nghia-canh/x.jsonl', '{"tu":"a#1","den":"bieu:1"}\n{"tu":"a#1","den":"bieu:2"}\n'), '{"tu":"a#1","den":"bieu:1"}\n', () => '{"tu":"a#1","den":"bieu:1"}\n{"tu":"a#1","den":"bieu:2"}\n').endsWith('mất a#1 → bieu:2'));
 console.log(`cau-test: ${dat} passed, ${hong} failed`); process.exit(hong ? 1 : 0);

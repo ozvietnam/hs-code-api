@@ -29,6 +29,8 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # có commit trước để cau.mjs --kiem nêu được id dòng luật bị mất hay bị sửa
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
