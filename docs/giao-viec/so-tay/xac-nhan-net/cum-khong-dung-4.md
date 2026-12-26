@@ -1,0 +1,47 @@
+# Phiếu xác nhận theo cụm, phiếu bổ sung (lượt 4): nhóm nào KHÔNG dùng nét nào
+
+Trạng thái: **CHỜ CEO KÝ.** Lập ngày 26/12/2026, sau khi [phiếu lượt 3](cum-khong-dung-3.md) đã trình; hai phiếu trước không đổi ô nào. Danh sách máy đọc: [`cum-khong-dung-4.json`](cum-khong-dung-4.json).
+
+Đọc nguyên câu luật của 129 ô để riêng ở lượt 3. Kết quả: 27 ô luật **có** dùng (đã ghi vào `doTuKhoa`), 60 ô không dùng (phiếu này), 42 ô vẫn để riêng.
+
+| Cụm | Nét | Số nhóm |
+|---|---|---|
+| T | Quy trình sản xuất, mức độ chế biến | 12 |
+| U | Dạng tồn tại và kích thước | 12 |
+| V | Cách làm việc | 19 |
+| X | Công dụng | 7 |
+| Y | Chất liệu | 7 |
+
+Ký phiếu này cùng lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 455 lên 1.114; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.199 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+
+**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Chỉ xét chữ của Biểu thuế.
+
+## Cụm T. Quy trình sản xuất, mức độ chế biến: 12 nhóm
+
+Chữ "in", "đúc", "lắp ráp", "tái tạo", "mạ" nói việc máy làm hoặc thứ máy phục vụ; ở `11.01` "tăng cường vi chất" là thành phần, `94.01` "nhồi đệm" là cấu tạo (nét dạng đã có).
+
+0511, 1101, 7020, 7613, 8456, 8470, 8522, 8533, 8534, 8543, 9401, 9817
+
+## Cụm U. Dạng tồn tại và kích thước: 12 nhóm
+
+Chữ dính là tên hàng ("ống thông", "bộ theo dõi"), hoặc tả vật mà máy gia công ("kéo thanh, ống", "bóc tách kim loại").
+
+3305, 3603, 3604, 3924, 7302, 8430, 8445, 8456, 8463, 9018, 9817, 9842
+
+## Cụm V. Cách làm việc: 19 nhóm
+
+Tính chất của vật liệu (thủy lực, chịu nhiệt, nhạy sáng, áp điện) thuộc nét dạng, trục tính chất lý hóa, không phải cách làm việc. Còn lại là cách hàn ống (`73.06`), nơi dùng, hoặc chữ chỉ nằm trong ngoặc "kể cả" (`84.22`, `88.04`).
+
+2522, 2523, 2716, 3208, 3214, 3606, 3701, 3702, 3703, 3707, 4816, 7104, 7306, 8422, 8482, 8549, 8804, 9015, 9836
+
+## Cụm X. Công dụng: 7 nhóm
+
+Tên hàng không nêu dùng cho việc gì. `55.06`, `55.07` "để kéo sợi" chỉ mức chải của xơ, nhóm đôi `55.03` cũng dùng đúng chữ này.
+
+2715, 3205, 3825, 4402, 5506, 5507, 9012
+
+## Cụm Y. Chất liệu: 7 nhóm
+
+Tên hàng trùng chữ chỉ chất ("giấy bạc", "bọc thép", "mụn trứng cá"), hoặc chất chỉ nằm trong ngoặc "kể cả" (`82.05`).
+
+4907, 5908, 8205, 8710, 9025, 9825, 9850

@@ -75,13 +75,11 @@
           "surge protector",
           "spd",
           "lightning arrester",
-          "bảo vệ quá áp",
-          "bảo vệ mất pha",
-          "bảo vệ điện áp",
-          "bảo vệ quá dòng",
           "防雷器",
           "浪涌保护器",
-          "过欠压保护器"
+          "过欠压保护器",
+          "bộ bảo vệ",
+          "thiết bị bảo vệ"
         ],
         "relay": [
           "rơ le",
@@ -111,7 +109,6 @@
           "cầu dao chuyển nguồn",
           "cầu dao đảo nguồn",
           "cầu dao cầu chì",
-          "thyristor",
           "công tắc thyristor",
           "bộ chuyển mạch thyristor",
           "chuyển mạch thyristor",
@@ -320,15 +317,12 @@
           "cầu chì ống sứ",
           "ceramic fuse",
           "cầu chì lá",
-          "cầu chì ô tô",
           "blade fuse",
           "cầu chì dán",
           "cầu chì gắn trên mạch in",
           "smd fuse",
           "nh fuse",
-          "cầu chì hạ thế",
           "陶瓷保险丝",
-          "汽车保险丝",
           "贴片保险丝"
         ]
       }
@@ -344,6 +338,9 @@
       "assumeIfUnknown": "general",
       "labelVi": "Công dụng cầu chì",
       "questionVi": "Cầu chì thích hợp dùng cho quạt điện; là khối cầu chì dùng cho xe có động cơ; hay công dụng thông thường khác?",
+      "optionsVi": {
+        "general": "Công dụng thông thường khác"
+      },
       "detect": {
         "electricFan": [
           "quạt điện",
@@ -360,11 +357,7 @@
           "汽车保险丝盒"
         ],
         "general": [
-          "mạch in",
-          "điện tử",
-          "công nghiệp",
-          "gia dụng",
-          "bo mạch"
+          "công nghiệp"
         ]
       }
     },
@@ -450,22 +443,13 @@
       ],
       "labelVi": "Điện áp đóng cắt của rơ le",
       "questionVi": "Điện áp ĐÓNG CẮT của tiếp điểm rơ le (không phải điện áp cuộn hút) — không quá 60 V hay trên 60 V? (TB 7037/TB-TCHQ: cuộn 5 VDC nhưng tiếp điểm 125 VAC → 8536.49)",
+      "optionsVi": {
+        "upTo60V": "Không quá 60 V",
+        "over60V": "Trên 60 V"
+      },
       "detect": {
-        "upTo60V": [
-          "rơ le ô tô",
-          "relay ô tô",
-          "rơ le xe máy",
-          "automotive relay",
-          "汽车继电器"
-        ],
-        "over60V": [
-          "rơ le trung gian",
-          "relay trung gian",
-          "rơ le công suất",
-          "power relay",
-          "中间继电器",
-          "功率继电器"
-        ]
+        "upTo60V": [],
+        "over60V": []
       }
     },
     {
@@ -492,10 +476,8 @@
           "trạng thái rắn",
           "solid state",
           "ssr",
-          "trung gian",
           "电磁继电器",
-          "固态继电器",
-          "中间继电器"
+          "固态继电器"
         ]
       }
     },
@@ -524,9 +506,7 @@
         "general": [
           "ô tô",
           "công nghiệp",
-          "plc",
-          "bo mạch",
-          "pcb"
+          "plc"
         ]
       }
     },
@@ -568,9 +548,17 @@
       ],
       "labelVi": "Kiểu công tắc",
       "questionVi": "Công tắc loại nào: tự động ngắt khi rò điện và quá tải (chống giật/RCCB); công tắc bếp-lò dòng khởi động cao, công tắc micro, công tắc nguồn TV/radio, công tắc quạt điện, công tắc xoay/trượt/bập bênh/từ cho máy điều hoà; công tắc mini cho nồi cơm điện/lò nướng; công tắc điện tử hoặc công tắc điện cơ bật nhanh (micro switch, cảm biến tiệm cận/quang); công tắc nội thất dùng trong dây điện gia dụng (≤500 V, ≤20 A — công tắc âm tường, công tắc đèn); công tắc đảo chiều khởi động động cơ hoặc cầu dao có cầu chì; hay loại khác (nút nhấn, công tắc áp suất, hành trình, phao…)?",
+      "optionsVi": {
+        "residualCurrentAuto": "Tự ngắt khi rò điện và quá tải (chống giật, RCCB, ELCB)",
+        "inrushStoveFanAircon": "Dùng cho bếp, quạt điện, máy điều hoà, tivi, radio, micro",
+        "riceCookerMini": "Công tắc mini cho nồi cơm điện, lò nướng bánh",
+        "electronicOrSnap": "Công tắc điện tử, cảm biến, hoặc loại bật nhanh (micro switch)",
+        "domesticWiring": "Dùng trong mạng điện gia dụng (không quá 500 V, 20 A)",
+        "changeOverOrFuseSwitch": "Đảo chiều, chuyển nguồn, hoặc có cầu chì",
+        "otherSwitch": "Loại khác (nút nhấn, áp suất, hành trình, phao…)"
+      },
       "detect": {
         "residualCurrentAuto": [
-          "công tắc tự động",
           "rccb",
           "elcb",
           "rcd",
@@ -628,7 +616,6 @@
         "domesticWiring": [
           "công tắc âm tường",
           "công tắc tường",
-          "công tắc đèn",
           "công tắc điện gia dụng",
           "công tắc gia dụng",
           "mặt công tắc",
@@ -639,12 +626,9 @@
           "công tắc hai chiều",
           "công tắc đơn",
           "công tắc đôi",
-          "công tắc cảm ứng",
-          "công tắc thông minh",
           "công tắc 86",
           "màn hình kết hợp công tắc",
           "wall switch",
-          "light switch",
           "墙壁开关",
           "面板开关",
           "单控",
@@ -689,15 +673,7 @@
           "công tắc giật dây",
           "giật dây",
           "emergency stop",
-          "công tắc bàn đạp",
-          "công tắc chân",
-          "foot switch",
           "công tắc chìa khóa",
-          "công tắc gạt",
-          "toggle switch",
-          "công tắc bập bênh",
-          "rocker switch",
-          "công tắc xoay",
           "công tắc dòng chảy",
           "flow switch",
           "công tắc mức",
@@ -705,13 +681,10 @@
           "công tắc cửa an toàn",
           "按钮开关",
           "急停开关",
-          "脚踏开关",
           "压力开关",
           "浮球开关",
           "行程开关",
-          "限位开关",
-          "船型开关",
-          "钮子开关"
+          "限位开关"
         ]
       }
     },
@@ -807,7 +780,6 @@
           "khởi động mô tơ",
           "đảo chiều động cơ",
           "đảo chiều quay động cơ",
-          "đảo chiều 3 pha",
           "cầu dao cầu chì",
           "công tắc cầu chì",
           "đóng cắt có cầu chì",
@@ -864,8 +836,6 @@
           "đui xoáy",
           "đui ngạnh",
           "đui gài",
-          "đui sứ",
-          "đui nhựa",
           "huỳnh quang",
           "t8",
           "t5",
@@ -898,9 +868,6 @@
           "audio",
           "jack 3.5",
           "jack 3,5",
-          "3.5mm",
-          "3,5mm",
-          "6.35mm",
           "rca",
           "av",
           "tai nghe",
@@ -934,10 +901,8 @@
         "otherPlugSocket": [
           "ổ cắm điện",
           "phích cắm điện",
-          "điện",
           "gia dụng",
           "âm tường",
-          "lỗ",
           "chấu",
           "kéo dài",
           "nối dài",
@@ -947,8 +912,6 @@
           "rj45",
           "mạng",
           "công nghiệp",
-          "đa năng",
-          "chuyển đổi",
           "du lịch",
           "bắp chuối",
           "banana",
@@ -992,7 +955,6 @@
         "otherMaterial": [
           "nhựa",
           "plastic",
-          "kim loại",
           "thép",
           "塑料"
         ]

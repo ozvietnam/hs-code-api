@@ -4206,6 +4206,9 @@
       "id": "8536-relay-digital-le60",
       "heading": "8536",
       "text": "rơ le ô tô kỹ thuật số 12V",
+      "facts": {
+        "relayContactVoltage": "upTo60V"
+      },
       "expectHs": "85364110"
     },
     {
@@ -4232,30 +4235,45 @@
       "id": "8536-relay-auto-10a",
       "heading": "8536",
       "text": "rơ le ô tô 12V 10A",
+      "facts": {
+        "relayContactVoltage": "upTo60V"
+      },
       "expectHs": "85364140"
     },
     {
       "id": "8536-relay-auto-40a",
       "heading": "8536",
       "text": "rơ le ô tô 12V 40A",
+      "facts": {
+        "relayContactVoltage": "upTo60V"
+      },
       "expectHs": "85364191"
     },
     {
       "id": "8536-relay-auto-48v-30a",
       "heading": "8536",
       "text": "rơ le ô tô 48V 30A",
+      "facts": {
+        "relayContactVoltage": "upTo60V"
+      },
       "expectHs": "85364199"
     },
     {
       "id": "8536-relay-digital-gt60",
       "heading": "8536",
       "text": "rơ le công suất kỹ thuật số 220VAC",
+      "facts": {
+        "relayContactVoltage": "over60V"
+      },
       "expectHs": "85364910"
     },
     {
       "id": "8536-relay-intermediate",
       "heading": "8536",
       "text": "rơ le trung gian 24VDC",
+      "facts": {
+        "relayContactVoltage": "over60V"
+      },
       "expectHs": "85364990"
     },
     {
@@ -4329,7 +4347,7 @@
     {
       "id": "8536-changeover",
       "heading": "8536",
-      "text": "cầu dao đảo chiều 3 pha",
+      "text": "cầu dao đảo chiều 3 pha khởi động động cơ",
       "expectHs": "85365095"
     },
     {
