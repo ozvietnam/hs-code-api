@@ -13,8 +13,7 @@ Dự án cộng đồng, mã nguồn MIT và dữ liệu CC BY-SA 4.0. Dùng l�
 - **25,7% mã trong biểu thuế có tên đúng bằng ba chữ "Loại khác"** (3.050/11.871;
   28,5% có chứa cụm đó). Tên dòng đó không mang thông tin nào về hàng — nghĩa
   thật nằm ở vị trí của mã trong cây (`breadcrumb.trail`, `breadcrumb.levels`)
-  mà `/api/search` và `/api/tax` trả kèm. `breadcrumb.scopeVi` là chữ AI
-  chưa kiểm (`nguonLoaiTruong` = `AI_CHUA_KIEM`) — chỉ gợi ý, không làm căn cứ.
+  mà `/api/search` và `/api/tax` trả kèm.
   Đọc mỗi `nameVi` rồi kết luận là đọc thiếu.
 - **Khi kết quả có `avoidedCodes` hoặc `clarifyingQuestionsVi`, hãy nói lại cho
   người dùng.** `avoidedCodes` là các mã hệ thống đã CỐ Ý loại vì chúng là bẫy
@@ -71,9 +70,7 @@ mức đó cho người dùng, đừng gộp chung**:
    thương mại thường ứng với nhiều mã, phân biệt nhau bằng khổ rộng, dạng gia
    công hoặc thành phần. `confidence: "low"` là bảng tự thừa nhận chưa chắc —
    khi đó `askVi` mới là việc cần làm, không phải chốt mã.
-3. **`breadcrumb`** — vị trí trong biểu thuế, và với mã dư thì `scopeVi` gợi ý phạm
-   vi — chữ AI chưa kiểm, kèm `nguonLoaiTruong` (`AI_CHUA_KIEM`) +
-   `ghiChuNguonLoai`; không làm căn cứ.
+3. **`breadcrumb`** — vị trí trong biểu thuế; với mã dư, các dòng cha cho biết phạm vi.
 
 Ba lớp có thể mâu thuẫn nhau, và **đó là thông tin, không phải lỗi**. Ví dụ thật:
 với `biến tần`, bảng soạn tay đề xuất `85044090` nhưng 6/6 tờ khai thực tế lại
