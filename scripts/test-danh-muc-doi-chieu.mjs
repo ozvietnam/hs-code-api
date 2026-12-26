@@ -148,11 +148,13 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const CO_THE = /^Có thể: (?:phải|cấm nhập khẩu(?! hàng đã qua sử dụng))|^Áp thuế (?:CBPG|chống)|PVTM|^Biện pháp phòng vệ|MSDS\/COA/; const chuaXem = ds.filter(([, t]) => t.policyLevel !== 'BLOCKING' && (t.policyLines || []).some((l) => l.level === 'NOTICE' && CO_THE.test(l.text) && !l.reviewByName)).map(([ma]) => ma);
   const CHUNG = /đã qua sử dụng|QSD|TNTX|tạm nhập|cửa khẩu phụ|^Có thể: thuộc diện hạn ngạch/; const batOan = ds.filter(([, t]) => (t.policyLines || []).some((l) => l.reviewByName && !CO_THE.test(l.text) && !/chỉ khi hàng|nếu hàng là/.test(l.text) && CHUNG.test(l.text))).map(([ma]) => ma);
   const soCoThe = ds.filter(([, t]) => (t.policyLines || []).some((l) => l.reviewByName && CO_THE.test(l.text))).length;
+  const vo = ds.flatMap(([ma, t]) => { const chuaSoat = new Set((t.hsListings || []).filter((l) => l.table?.verified === false).map((l) => l.soHieu)); return (t.policyLines || []).filter((l) => l.level !== 'INFO' && chuaSoat.has(l.soHieu) && /; (?:bảng (?:ghi cho|kê)|chỉ khi là.*(?<!\p{L})trừ(?!\p{L}))/iu.test(l.text)).map((l) => [ma, l.text]); });
+  kiem('toàn biểu: bảng chưa đối chiếu bản gốc không in chữ cột ghi chú như tên hàng, không in hàng được trừ thành điều kiện', vo.length === 0 && ds.some(([, t]) => (t.policyLines || []).some((l) => /; trừ khi là: /.test(l.text))), JSON.stringify(vo.slice(0, 5)));
   kiem(`toàn biểu: ${soCoThe} mã chưa chặn có dòng "Có thể: phải…", thuế phòng vệ, hoá chất phải xác minh đều bật cho chuyên viên xem; lưu ý chung (hàng đã qua sử dụng, tạm nhập tái xuất, biên giới, hạn ngạch ở bảng) không bật`, soCoThe > 1700 && chuaXem.length === 0 && batOan.length === 0, JSON.stringify([chuaXem.slice(0, 5), batOan.slice(0, 5)]));
   const kiemSoat = ds.filter(([ma]) => /09\/2024\/TT-BYT-DM[1-6](?!\d)/.test(taxData[ma].cs || ''));
   const lot = kiemSoat.filter(([ma, t]) => [t, doc(ma, 'hàng dùng cho công nghiệp')].some((x) => x.policyLines.some((l) => HOI.test(l.text)))).map(([ma]) => ma);
   kiem(`${kiemSoat.length} mã thuộc Danh mục 1–6 của 09/2024/TT-BYT: không dòng nào hạ vì công dụng, có hay không có tên công nghiệp`, kiemSoat.length > 50 && lot.length === 0, lot);
-  const TUY = /^(?:Có thể áp hạn ngạch: [^;]+\. )?Có chính sách chỉ áp dụng khi đúng loại hàng/; const tomTat = doc('28012000').warnings.summary;
+  const TUY = /^(?:Có thể thuộc diện hạn ngạch thuế quan nhập khẩu — 48\/2026\/TT-BCT\. )?Có chính sách chỉ áp dụng khi đúng loại hàng/; const tomTat = doc('28012000').warnings.summary;
   const noiChac = daHa.filter(([, t]) => !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
   kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
 
