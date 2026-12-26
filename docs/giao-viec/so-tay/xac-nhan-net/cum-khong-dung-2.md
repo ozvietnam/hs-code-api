@@ -12,7 +12,7 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 | K | Công dụng | 64 | không đo, xem dưới | |
 | L | Chất liệu | 19 | 33/980 | 4 |
 
-Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 429 lên 634.
+Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 451 lên 660. Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
 
 ## Danh sách này lập thế nào
 
