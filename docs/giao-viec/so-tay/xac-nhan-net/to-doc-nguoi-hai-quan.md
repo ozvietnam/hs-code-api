@@ -2,7 +2,7 @@
 
 Trạng thái: **CHỜ NGƯỜI HẢI QUAN ĐỌC.** Lập ngày 26/12/2026. Người lập: Claude.
 
-Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biết nét đó của món hàng không?** Ghi "có" (kèm mã và chữ luật làm căn cứ) hoặc "không" vào cột cuối. Chưa chắc thì để trống. Cột chữ luật chỉ trích các dòng của Biểu thuế, chưa gồm chú giải Phần, Chương; ô nào cần chú giải mới kết luận được thì ghi rõ chú giải nào.
+Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biết nét đó của món hàng không?** Ghi "có" (kèm mã và chữ luật làm căn cứ) hoặc "không" vào cột cuối. Chưa chắc thì để trống. Cột chữ luật chỉ trích các dòng của Biểu thuế, chưa gồm chú giải; các đoạn chú giải Chương nhắc đích danh nhóm chép ở cuối tờ. Ô nào cần chú giải mới kết luận được thì ghi rõ chú giải nào.
 
 ## Có cần biết dạng, kích thước hoặc cấu tạo không? (9 ô)
 
@@ -72,3 +72,51 @@ Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biế
 | 93.01 | **Vũ khí quân sự, trừ súng lục ổ quay, súng lục và các loại vũ khí thuộc nhóm 93.07**<br>930110 Vũ khí pháo binh (ví dụ, súng, súng cối và súng moóc trê)<br>930120 Bệ phóng tên lửa; súng phun lửa; súng phóng lựu đạn; ống phóng ngư lôi và các loại súng phóng tương tự | |
 | 93.02 | **Súng lục ổ quay và súng lục, trừ các loại thuộc nhóm 93.03 hoặc 93.04** | |
 | 94.01 | **Ghế ngồi (trừ các loại thuộc nhóm 94.02), có hoặc không chuyển được thành giường, và bộ phận của chúng**<br>940110 Ghế dùng cho phương tiện bay<br>940120 Ghế dùng cho xe có động cơ<br>94012010 Của xe thuộc nhóm 87.02, 87.03 hoặc 87.04<br>94013 Ghế quay có điều chỉnh độ cao<br>940131 Bằng gỗ<br>94014 Ghế có thể chuyển thành giường, trừ ghế trong vườn hoặc đồ cắm trại<br>940141 Bằng gỗ<br>94015 Ghế bằng mây, liễu gai, tre hoặc các vật liệu tương tự<br>(còn 15 dòng) | |
+
+## Chú giải Chương có nhắc đích danh các nhóm trên
+
+Tìm trong kho chú giải Chương của dự án (`data/luat-goc/chuong.jsonl`) theo số nhóm, chỉ chép đoạn nói tới bản chất món hàng. Chú giải áp dụng mà không ghi số nhóm, và chú giải Phần, thì chưa tìm. Nhóm không có ở đây nghĩa là không thấy đoạn như vậy, không có nghĩa là luật không nói.
+
+**38.26** (đang hỏi: công dụng), nguồn Thông tư số 31/2022/TT-BTC ngày 08/06/2022 của Bộ trưởng Bộ Tài chính (Phụ lục I, Công báo), nút `chuong:38:cg:7`:
+
+> 7. Theo mục đích nhóm 38.26, thuật ngữ "diesel sinh học" nghĩa là các este mono-alkyl của các axit béo loại được sử dụng làm nhiên liệu, có nguồn gốc từ chất béo và dầu động vật hoặc thực vật hoặc vi sinh vật, đã hoặc chưa qua sử dụng.
+
+**70.03, 70.04, 70.05** (đang hỏi: công dụng), nguồn Chú giải chi tiết HS 2022 (bản dịch kèm CV 1810/TCHQ-TXNK 2024), nút `chuong:70:cg:2`:
+
+> 2. Theo mục đích của các nhóm 70.03, 70.04 và 70.05:
+>
+> (a) Thủy tinh không được coi là "đã gia công" bởi bất cứ một quá trình nào trước khi tôi luyện;
+>
+> (b) Việc cắt thành hình không ảnh hưởng đến phân loại thủy tinh dạng tấm;
+>
+> (c) Khái niệm "lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu" có nghĩa là lớp phủ cực mỏng bằng kim loại hoặc bằng hợp chất hoá học (ví dụ oxit kim loại) mà lớp đó có tác dụng hấp thụ, ví dụ, hấp thụ tia hồng ngoại hoặc để tăng tính phản chiếu của kính trong khi vẫn giữ được độ trong suốt hoặc mờ; hoặc không cho ánh sáng phản chiếu từ bề mặt của kính
+
+**85.34** (đang hỏi: công dụng), nguồn Chú giải chi tiết HS 2022 (bản dịch kèm CV 1810/TCHQ-TXNK 2024), nút `chuong:85:cg:8`:
+
+> 8. Theo mục đích của nhóm 85.34 “mạch in” là mạch được tạo ra trên một tấm cách điện bằng một quy trình in mạch nào đó (ví dụ, rập nổi, mạ, khắc axit) hoặc bằng kỹ thuật tạo “mạch điện màng”, các phần tử dẫn điện, các tiếp điểm hoặc các thành phần dùng cho mạch in khác (ví dụ, cuộn cảm, điện trở, tụ điện) đơn lẻ hoặc được liên kết theo sơ đồ mẫu đã thiết kế trước, trừ các phần tử có thể phát (tạo ra), chỉnh lưu, điều biến hoặc khuếch đại tín hiệu điện (ví dụ, các phần tử bán dẫn). Thuật ngữ “mạch in” không bao gồm mạch đã tổ hợp với các phần tử trừ các phần tử đã được hình thành trong quá trình in mạch, và cũng không bao gồm điện trở, tụ điện hoặc cuộn cảm đơn lẻ hoặc bố trí ghép nối riêng biệt. Tuy nhiên, những mạch in này có thể gắn với phần tử kết nối không qua quá trình in mạch. Mạch điện màng mỏng hoặc dày bao gồm phần tử chủ động và thụ động hợp thành trong cùng một quy trình công nghệ được phân loại trong nhóm 85.42.
+
+**85.41, 85.42** (đang hỏi: công dụng), nguồn Chú giải chi tiết HS 2022 (bản dịch kèm CV 1810/TCHQ-TXNK 2024), nút `chuong:85:cg:12`:
+
+> 12. Theo mục đích của nhóm 85.41 và 85.42:
+>
+> (a)
+>
+> (i) “Thiết bị bán dẫn” là các thiết bị bán dẫn mà hoạt động của nó phụ thuộc vào sự thay đổi của điện trở suất khi áp dụng điện trường hoặc các bộ chuyển đổi dựa trên chất bán dẫn. Các thiết bị bán dẫn cũng có thể bao gồm nhiều phần tử được lắp ráp, có hoặc không được trang bị các chức năng phụ trợ của thiết bị chủ động và thụ động. Theo mục đích của định nghĩa này, “Bộ chuyển đổi dựa trên chất bán dẫn” là cảm biến dựa trên chất bán dẫn, bộ truyền động dựa trên chất bán dẫn, bộ cộng hưởng dựa trên chất bán dẫn và bộ tạo dao động dựa trên chất bán dẫn, là các loại thiết bị dựa trên chất bán dẫn riêng biệt, thực hiện một chức năng theo bản chất của nó, có thể chuyển đổi bất kỳ loại hiện tượng vật lý hoặc hóa học hoặc hoạt động nào thành tín hiệu điện hoặc tín hiệu điện thành bất kỳ loại hiện tượng vật lý hoặc hoạt động nào. Tất cả các phần tử trong bộ chuyển đổi dựa trên chất bán dẫn được kết hợp một cách không thể tách rời và cũng có thể bao gồm các vật liệu cần thiết được gắn một cách không thể tách rời, nó đảm bảo cho cấu trúc hoặc chức năng của chúng. Các thuật ngữ sau đây có nghĩa là:
+>
+> (ii) “Đi-ốt phát quang (LED)” là thiết bị bán dẫn dựa trên vật liệu bán dẫn chuyển đổi năng lượng điện thành các tia có thể nhìn thấy, tia hồng ngoại hoặc tia cực tím, có hoặc không kết nối điện với nhau và có hoặc không kết hợp với đi-ốt bảo vệ. Đi-ốt phát quang (LED) thuộc nhóm 85.41 không kết hợp các phần tử với mục đích cung cấp nguồn hoặc điều khiển nguồn;
+>
+> (b) “Mạch điện tử tích hợp” là:
+>
+> (i) Mạch tích hợp đơn khối trong đó các phần tử của mạch điện (đi-ốt, tranzito, điện trở, tụ điện, cuộn cảm...) được tạo (chủ yếu) trong khối đó và trên bề mặt của một vật liệu bán dẫn hoặc vật liệu bán dẫn kết hợp (ví dụ, silic đã kích tạp, gali asenua, silic-germani, indi photphua) và ở dạng liên kết chặt chẽ (không tách biệt);
+>
+> (ii) Mạch tích hợp lai trong đó các phần tử thụ động (điện trở, tụ điện, cuộn cảm...), được tạo thành từ công nghệ màng mỏng hoặc màng dày và các phần tử chủ động (đi-ốt, tranzito, mạch tích hợp đơn khối...), được tạo thành nhờ công nghệ bán dẫn, các phần tử này được kết nối không tách rời, bằng việc gắn kết với nhau hoặc bằng dây liên kết, trên một tấm cách điện đơn (thủy tinh, gốm sứ...). Những mạch này cũng có thể kể cả các linh kiện bố trí riêng biệt;
+>
+> (iii) Mạch tích hợp đa chíp bao gồm hai hoặc nhiều mạch tích hợp đơn khối gắn với nhau không tách rời, có hoặc không gắn một hoặc nhiều tấm cách điện, có hoặc không có khung dây, nhưng không gắn phần tử mạch chủ động hoặc thụ động khác.
+>
+> (iv) Mạch tích hợp đa thành phần (MCOs): sự kết hợp một hoặc nhiều mạch tích hợp đơn khối, lai hoặc đa chíp có ít nhất một trong những thành phần sau: cảm biến, cơ cấu chấp hành, bộ dao động, bộ cộng hưởng nền silic, hoặc kết hợp giữa chúng, hoặc các thành phần thực hiện chức năng của hàng hóa thuộc nhóm 85.32, 85.33, 85.41, hoặc cuộn cảm thuộc nhóm 85.04, được định hình với mọi mục đích thành một khối duy nhất không thể tách rời giống một bảng mạch tích hợp, như thành phần được lắp ráp trên tấm mạch in (PCB) hoặc trên vật mang khác, thông qua việc kết nối các chân cắm, dây dẫn (leads), khớp nối cầu (balls), dải nối (lands), mấu nối (bumps), hoặc đế/đệm nối (pads). Theo mục đích của định nghĩa này:
+>
+> Để phân loại những mặt hàng được định nghĩa trong Chú giải này, các nhóm 85.41 và 85.42 được ưu tiên xem xét trước hết so với bất kỳ nhóm nào khác trong Danh mục hàng hóa, trừ các mặt hàng thuộc nhóm 85.23.
+
+**98.46** (đang hỏi: công dụng), nguồn Nghị định 26/2023/NĐ-CP (Công báo số 767 + 768 ngày 19-6-2023, Phụ lục II Mục II Chương 98), nút `chuong:98:cg:1:8`:
+
+> 1.8. Mặt hàng Set-top-boxes thuộc nhóm 98.46 là thiết bị thu truyền hình số có cấu trúc, chức năng chủ yếu thực hiện giải mã tín hiệu truyền hình số mặt đất, truyền hình cáp số, truyền hình số vệ tinh, được chuẩn hóa theo quy chuẩn kỹ thuật quốc gia QCVN 63:2012/BTTTT về thiết bị thu truyền hình số mặt đất DVB-T2; QCVN 80:2014/BTTTT về thiết bị thu tín hiệu truyền hình số vệ tinh DVB-s và DVB-S2; Tiêu chuẩn quốc gia TCVN 8666:2011 về thiết bị STB trong mạng truyền hình cáp kỹ thuật số - yêu cầu kỹ thuật, có cấu tạo và tính năng kỹ thuật của “Bộ thu/giải mã tích hợp (IRD) cho hệ thống của phương tiện truyền thông trực tiếp”.
