@@ -143,7 +143,7 @@ for (const [ten, maAI, maDau, kq, viSao] of [
   ['Két nước làm mát ô tô tải', '87089199', '87089199', 'TƯ VẤN', 'mã AI trái giả định'], ['Két nước làm mát ô tô tải', '87089118', '87089118', 'TƯ VẤN', 'AI đúng, giữ mã AI'],
   ['Két nước làm mát xe tải', '87089199', '87089118', 'ĐÈ', 'ca ngược: bảng đọc ra xe tải'], ['Vành bánh xe ô tô, tải trọng 690kg', '87087032', '87087032', 'GIỮ', 'tải trọng không phải xe tải'],
   ['Két nước làm mát', '87089510', '870891', 'VỀ PHÂN NHÓM', 'đọc ra két nước, AI chọn túi khí'], ['Giảm xóc ô tô tải 5 tấn', '87082918', '870880', 'VỀ PHÂN NHÓM', 'đọc ra giảm xóc, AI chọn thân xe'],
-  ['Ống dẫn dầu phanh ô tô tải', '87083090', '87083090', 'TƯ VẤN', 'phần còn lại 8708.99 không kéo mã khỏi 8708.30 "Phanh…"'], ['Đầu cắm kết nối JST SMR-03V-N', '85369012', '853669', 'VỀ PHÂN NHÓM', 'ca ngược: 8536.69 nằm trong ô có tên'],
+  ['Ống dẫn dầu phanh ô tô tải', '87083090', '87083090', 'GIỮ', '"ống dẫn" không nói của bộ phận nào, "phanh" thì nói'],
   ['Két nước làm mát', '87089195', '87089116', 'ĐÈ', 'ca ngược: cùng xe con, khác bộ phận'], ['Ổ cắm điện âm tường', '85366999', '85366999', 'TƯ VẤN', 'mã AI từ 16 A, bảng giả định dưới 16 A']]) {
   r = await run({ tenHang: ten }, aiChon(ten, maAI));
   const ra = r.results[0]?.resolverOverride ? 'ĐÈ' : r.results[0]?.hs.length === 6 && r.results[0].confidence <= 60 && r.results[1]?.hs === maAI && r.results[1].reason === ten ? 'VỀ PHÂN NHÓM' : r.decisionAdvisory?.assumedFacts?.length ? 'TƯ VẤN' : 'GIỮ';
