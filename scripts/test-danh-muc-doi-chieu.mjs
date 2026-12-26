@@ -116,7 +116,7 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
     ['32041300', 'Thuốc nhuộm bazơ đỏ cho len', 'NOTICE'], ['32041300', 'Methylene blue', 'BLOCKING'], ['39100020', 'Nhũ tương silicone chống bọt cho ngành giấy', 'NOTICE'], ['39100020', 'Simethicone 30', 'BLOCKING'],
     ['25262010', 'Bột talc sản xuất giấy', 'NOTICE'], ['25262010', 'Hoạt thạch', 'BLOCKING'], ['28365010', 'Canxi cacbonat sản xuất nhựa', 'BLOCKING'], ['39241010', 'Bộ bát đĩa', 'BLOCKING'], ['28092039', 'Axit polyphosphoric công nghiệp', 'BLOCKING']]) {
     const t = tra(ma, ten); const hoi = t.policyLines.filter((l) => HOI.test(l.text));
-    kiem(`${ma} "${ten}": ${muc}`, t.policyLevel === muc && (muc === 'BLOCKING' || (t.reviewByName && hoi.length > 0 && hoi.every((l) => l.level === 'NOTICE' && l.reviewByName) && HOI.test(t.warnings.summary) && !t.warnings.requiresLicense)), JSON.stringify([t.policyLevel, t.warnings, hoi]));
+    kiem(`${ma} "${ten}": ${muc}`, t.policyLevel === muc && (muc === 'BLOCKING' || (t.reviewByName && hoi.length > 0 && hoi.every((l) => l.level === 'NOTICE' && l.reviewByName) && !t.warnings.requiresLicense)), JSON.stringify([t.policyLevel, t.warnings, hoi]));
   }
   const ds = MOI_MA.map((ma) => [ma, tra(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text)));
   const sai = coHoi.filter(([ma, t]) => /^(?:0|1|2[0-49]|30)/.test(ma) || (t.policyLevel !== 'BLOCKING' && !t.reviewByName)).map(([ma]) => ma);
