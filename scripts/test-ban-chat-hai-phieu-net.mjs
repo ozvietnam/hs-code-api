@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { CA_BAY_NET, chiaChuLuat, docTraLoiNet, gopPhan, nhomTheoToKhai, taoDong, taoLoiNhac, taoVao } from './ban-chat/doc-net-gpu.mjs';
 import { createRequire } from 'node:module';
-import { dungTheChoNhom, cacNhom, xacNhanKhongDung } from './ban-chat/kho-the.mjs';
+import { dungTheChoNhom, cacNhom, netHaiPhieu, xacNhanKhongDung } from './ban-chat/kho-the.mjs';
 import { chamPhieuNet, soHaiPhieuNet } from './ban-chat/so-hai-phieu-net.mjs';
 
 const require = createRequire(import.meta.url);
@@ -81,7 +81,7 @@ ca('lời nhắc tới vật khác không tính là nét của món hàng', () =
   }
 });
 ca('sáu ô QT chỉ ra khi soát #3378 không lấy từ tên dòng', () => {
-  for (const [n, id] of [['3405', 'chatLieu'], ['7326', 'dang'], ['0813', 'dang'], ['9101', 'dang'], ['8606', 'dang'], ['3825', 'congDung']]) assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', `${n}.${id}`);
+  for (const [n, id] of [['3405', 'chatLieu'], ['7326', 'dang'], ['0813', 'dang'], ['9101', 'dang'], ['8606', 'dang'], ['3825', 'congDung']]) assert.equal(dungTheChoNhom(n).net[id].trongTenDong.length, 0, `${n}.${id}`);
 });
 ca('mã của nhóm khác hoặc sai dạng thì bỏ', () => assert.deepEqual(timNetTrongTenDong('7407', [{ ma: '740810', nguyenVan: 'Bằng đồng' }, { ma: 'x', nguyenVan: 'Bằng đồng' }, null], netCua), {}));
 ca('thẻ 9102: nét cách làm việc thấy từ tên phân nhóm, chỉ hỏi ở bậc 6', () => {
@@ -95,6 +95,48 @@ ca('toàn kho: nguồn mới không ngược với ô người soát đã ghi kh
   for (const n of cacNhom()) for (const [id, x] of Object.entries(dungTheChoNhom(n).net)) {
     if (x.trongTenDong.length) assert.ok(!x.soDieuKien && !x.trongLoiVanNhom.length && !(ky[n] || {})[id], `${n}.${id}`);
   }
+});
+
+const HP = (x, them = {}) => dungThe('9902', {}, { tenNhom: { idNut: 'x', nguyenVan: 'Quả, khô' }, tenDong: [{ ma: '990210', nguyenVan: '- Đã xay' }], haiPhieu: { dang: x }, ...them }).net.dang;
+ca('ô hai mô hình thấy: đúng nguyên văn thì là CÓ và chỉ hỏi đúng bậc của mã', () => {
+  assert.deepEqual(HP({ truc: 'dang.hinhThai', ma: '990210', trich: 'Đã xay' }).trongHaiPhieu, { truc: 'dang.hinhThai', ma: '990210', bac: 6, trich: 'Đã xay' });
+  const t = dungTheChoNhom('0901'); assert.ok(t.net.dang.trongHaiPhieu); assert.equal(netDuocHoiTaiBac(t, 'dang', t.net.dang.trongHaiPhieu.bac), true);
+});
+ca('ô hai mô hình thấy: chữ không có trong biểu, sai mã, trục của nét khác, hoặc nơi gọi không truyền thì không nhận', () => {
+  for (const x of [{ truc: 'dang.hinhThai', ma: '9902', trich: 'Đã xay' }, { truc: 'dang.hinhThai', ma: '9903', trich: 'khô' }, { truc: 'chatLieu.vatLieu', ma: '9902', trich: 'khô' }, null]) assert.equal(HP(x).trangThai, 'CHUA_THAY');
+  assert.equal(HP({ truc: 'dang.hinhThai', ma: '9902', trich: 'khô' }, { haiPhieu: undefined }).trangThai, 'CHUA_THAY');
+});
+ca('toàn kho: mọi ô trong net-hai-phieu.json đều được thẻ nhận, không đụng ô có nguồn khác hay ô người soát đã ký', () => {
+  const ky = xacNhanKhongDung(); let so = 0;
+  for (const [n, v] of Object.entries(netHaiPhieu())) { const t = dungTheChoNhom(n); for (const id of Object.keys(v)) { so += 1; const x = t.net[id]; assert.ok(x.trongHaiPhieu && !x.soDieuKien && !x.trongLoiVanNhom.length && !x.trongTenDong.length && !x.nguoiSoatThay && !(ky[n] || {})[id], `${n}.${id}`); } }
+  assert.ok(so > 600);
+});
+ca('ô chỉ một mô hình thấy được ghi riêng: có thật trong danh sách, không trùng, không nằm trong danh sách đã bỏ', () => {
+  const j = require('../data/ban-chat/net-hai-phieu.json');
+  assert.equal(new Set(j.chiMotPhieu).size, j.chiMotPhieu.length); assert.ok(j.chiMotPhieu.length > 0);
+  for (const k of j.chiMotPhieu) { const [n, id] = k.split('.'); assert.ok(j.o[n] && j.o[n][id], k); assert.ok(!(j.boSauDocLai[id] || []).includes(n), k); }
+});
+ca('cụm từ chỉ nằm trong vế "đã hoặc chưa", "có hoặc không" thì không nhận; ngoài vế đó thì vẫn nhận', () => {
+  const thu = (ten, trich) => dungThe('9902', {}, { tenNhom: { idNut: 'x', nguyenVan: ten }, haiPhieu: { dang: { truc: 'dang.hinhThai', ma: '9902', trich } } }).net.dang.trangThai;
+  for (const [ten, trich] of [['Đậu tương, đã hoặc chưa vỡ mảnh', 'đã hoặc chưa vỡ mảnh'], ['Muối, có hoặc không ở trong dung dịch nước; nước biển', 'trong dung dịch nước'], ['Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh', 'nghiền thành bột']]) assert.equal(thu(ten, trich), 'CHUA_THAY', ten);
+  for (const [ten, trich] of [['Than non, đã hoặc chưa nghiền thành bột, nhưng chưa đóng bánh', 'chưa đóng bánh'], ['Đá quý, đã hoặc chưa gia công nhưng chưa xâu thành chuỗi', 'chưa xâu thành chuỗi'], ['Thảm, tạo búi, đã hoặc chưa hoàn thiện', 'tạo búi'], ['Dạng tờ đơn, có hoặc không gấp', 'Dạng tờ đơn, có hoặc không gấp']]) assert.equal(thu(ten, trich), 'CO', ten);
+});
+ca('49 ô bỏ sau khi QT soát #3384 không còn trong kho, và nằm ở danh sách đã bỏ', () => {
+  const j = require('../data/ban-chat/net-hai-phieu.json');
+  for (const [n, id] of [['1201', 'dang'], ['2501', 'dang'], ['0403', 'chatLieu'], ['8713', 'lamViec'], ['9111', 'cheBien'], ['8212', 'cheBien'], ['8804', 'lamViec'], ['8205', 'chatLieu']]) { assert.ok(!(j.o[n] || {})[id], `${n}.${id}`); assert.ok(j.boSauDocLai[id].includes(n), `${n}.${id}`); }
+  for (const [id, ds] of Object.entries(j.boSauDocLai)) for (const n of ds) assert.ok(!(j.o[n] || {})[id], `${n}.${id}`);
+});
+ca('ô dò bằng từ khoá ghi riêng nguồn, có hiệu lực trên thẻ', () => {
+  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.deepEqual(j.doTuKhoa, ['7415.cheBien']); assert.ok(!j.chiMotPhieu.includes('7415.cheBien'));
+  assert.equal(dungTheChoNhom('7415').net.cheBien.trongHaiPhieu.trich, 'đã được ren');
+});
+ca('ô ký theo cụm hoặc theo định nghĩa không làm đáp án mẫu cho mô hình; ô CEO ký riêng thì vẫn làm', () => {
+  const ky = xacNhanKhongDung(); let so = 0;
+  for (const n of cacNhom()) { const d = taoDong(n); if (!d) continue; for (const x of d.net) if (x.doiChung === 'KHONG') { so += 1; assert.ok(!ky[n][x.id].theo, `${n}.${x.id}`); } }
+  assert.equal(so, 7); const d2808 = taoDong('2808'); assert.ok(!d2808 || !d2808.net.some((x) => x.id === 'chatLieu'));
+});
+ca('ô do mô hình đọc ra không quay lại làm đáp án mẫu cho mô hình', () => {
+  for (const [n, v] of Object.entries(netHaiPhieu())) { const d = taoDong(n); if (d) for (const id of Object.keys(v)) assert.ok(!d.net.some((x) => x.id === id), `${n}.${id}`); }
 });
 
 console.log(`test-ban-chat-hai-phieu-net: ${dat} passed, ${truot} failed`);

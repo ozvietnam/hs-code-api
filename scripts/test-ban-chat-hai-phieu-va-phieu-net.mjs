@@ -5,6 +5,7 @@
 // Tệp này không dùng ký tự phần trăm ASCII.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { boKiem, doc, docJson, GOC } from './lib-luat.mjs';
 import { taoVao, dieuKienTrenDuong, ngoaiLeBoPhan, docTraLoi, doiTraLoi, taoLoiNhac, CA_BAY, NHOM_THU, TRA_LOI, thongBaoNuaDucConHieuLuc, TRAN_MENH_DE_MOT_LAN } from './ban-chat/doc-thong-bao-gpu.mjs';
@@ -16,7 +17,7 @@ import { docToKhai, chayLai } from './ban-chat/chay-lai-to-khai.mjs';
 import { dungTheChoNhom } from './ban-chat/kho-the.mjs';
 
 const require = createRequire(import.meta.url);
-const { dungThe } = require('../lib/ban-chat/the-ban-chat.js');
+const { dungThe, veTheNguoiDoc } = require('../lib/ban-chat/the-ban-chat.js');
 const { nuaCuaSo } = require('../lib/tri-thuc/chia-doi-tb-tchq.js');
 const { soTayBlock } = require('../lib/so-tay-gates.js');
 const { kiem, xong } = boKiem('test-ban-chat-hai-phieu-va-phieu-net');
@@ -128,7 +129,16 @@ const xacNhan = docJson('data/ban-chat/ghi-de-tay.json').xacNhanKhongDung;
 // Chốt danh sách đã ký: thêm, bớt hay đổi một lời xác nhận đều phải sửa dòng này, để không ai (nhất là máy) ghi thêm mà không bị nhìn thấy.
 const DA_KY = ['2106.lamViec', '3004.cheBien', '3004.lamViec', '3824.lamViec', '3926.cheBien', '8517.chatLieu', '8517.cheBien'];
 const trongKho = Object.entries(xacNhan).flatMap(([n, x]) => Object.keys(x).map((id) => `${n}.${id}`)).sort();
-kiem('phiếu nét: kho có đúng 7 lời "không dùng" CEO ký ngày 24/12/2026, không thêm lời nào', giong(trongKho, DA_KY) && Object.values(xacNhan).flatMap((x) => Object.values(x)).every((x) => x.nguoiSoat === 'CEO' && x.ngay === '2026-12-24'), trongKho.join(', '));
+const kyRieng = Object.entries(xacNhan).flatMap(([n, x]) => Object.entries(x).filter(([, v]) => !v.theo).map(([id]) => `${n}.${id}`)).sort();
+kiem('phiếu nét: kho có đúng 7 lời "không dùng" CEO ký riêng từng ô ngày 24/12/2026, không thêm lời nào', giong(kyRieng, DA_KY) && DA_KY.every((k) => { const [n, id] = k.split('.'); return xacNhan[n][id].nguoiSoat === 'CEO' && xacNhan[n][id].ngay === '2026-12-24'; }), kyRieng.join(', '));
+// Ký theo cụm: phải trùng từng ô với phiếu, và mã băm của toàn bộ lời ký bị chốt ở đây để sửa cả hai tệp cùng lúc vẫn bị nhìn thấy.
+const bamKy = (d) => crypto.createHash('sha256').update(Object.entries(d).flatMap(([n, x]) => Object.entries(x).map(([id, v]) => `${n}.${id}.${v.nguoiSoat}.${v.ngay}.${v.theo || ''}`)).sort().join('\n')).digest('hex').slice(0, 16);
+const phieuCum = docJson('docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung.json');
+const oCum = phieuCum.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}.cum:${c.ma}`)).sort();
+const kyCum = Object.entries(xacNhan).flatMap(([n, x]) => Object.entries(x).filter(([, v]) => v.theo).map(([id, v]) => `${n}.${id}.${v.theo}`)).sort();
+kiem('phiếu nét: 1.607 lời ký theo cụm trùng từng ô với phiếu sáu cụm CEO đồng ý ngày 26/12/2026', oCum.length === 1607 && giong(oCum, kyCum) && phieuCum.trangThai === 'DA_KY' && trongKho.length === 1614);
+kiem('phiếu nét: toàn bộ lời "không dùng" đúng mã băm đã chốt', bamKy(xacNhan) === '62c347fde2d787df', bamKy(xacNhan));
+kiem('phiếu nét: cả 1.614 lời đều có hiệu lực trên thẻ', trongKho.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 kiem('phiếu nét: cả 7 lời đều có hiệu lực trên thẻ (không lời nào bị máy đã thấy "Có" gạt đi)', DA_KY.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 
 // ---------- 6. Chốt chặn tên máy trong lời xác nhận ----------
@@ -253,7 +263,13 @@ kiem('thẻ đầy đủ: cả 5 nhóm thử đã đủ 5 nét và hết điều
 
 // ---------- Lời "có dùng, máy sót" ----------
 const coDungKho = docJson('data/ban-chat/ghi-de-tay.json').xacNhanCoDung;
-kiem('có dùng: kho có đúng 1 lời CEO ký, nét lamViec của 3926 ở dòng 39269020', giong(Object.entries(coDungKho).flatMap(([n, x]) => Object.keys(x).map((id) => `${n}.${id}`)), ['3926.lamViec']) && coDungKho['3926'].lamViec.nguoiSoat === 'CEO');
+const coO = (loc) => Object.entries(coDungKho).flatMap(([n, x]) => Object.entries(x).filter(([, v]) => loc(v)).map(([id]) => `${n}.${id}`)).sort();
+kiem('có dùng: kho có đúng 1 lời CEO chỉ ra riêng, nét lamViec của 3926 ở dòng 39269020', giong(coO((v) => !v.theo), ['3926.lamViec']) && coDungKho['3926'].lamViec.nguoiSoat === 'CEO');
+kiem('có dùng: 164 nhóm theo định nghĩa tên chất, tên loài là chất liệu, trùng danh sách trong phiếu, đúng mã băm đã chốt',
+  phieuCum.dinhNghiaTenChatTenLoai.length === 164 && giong(coO((v) => v.theo === 'dinh-nghia:ten-chat-ten-loai'), phieuCum.dinhNghiaTenChatTenLoai.map((n) => `${n}.chatLieu`).sort()) && coO(() => true).length === 165 && bamKy(coDungKho) === 'a9a0abd688869253', bamKy(coDungKho));
+kiem('có dùng: cả 164 nhóm có hiệu lực ở bậc 4, mặt người đọc nói là theo định nghĩa', phieuCum.dinhNghiaTenChatTenLoai.every((n) => { const x = dungTheChoNhom(n).net.chatLieu; return x.trangThai === 'CO' && x.nguoiSoatThay.bac === 4; }) && veTheNguoiDoc(dungTheChoNhom('2808')).includes('Có (theo định nghĩa CEO chốt ngày 2026-12-26)'));
+kiem('có dùng: mã 4 số chỉ nhận khi cụm từ có trong tên nhóm', ['Quả, khô', 'Quả, tươi'].map((ten) => dungThe('9902', {}, { tenNhom: { idNut: 'x', nguyenVan: ten }, xacNhanCoDung: { dang: { truc: 'dang.hinhThai', ma: '9902', trich: 'khô', nguoiSoat: 'A', ngay: '2026-12-26' } } }).net.dang.trangThai).join() === 'CO,CHUA_THAY');
+kiem('ký theo cụm: mặt người đọc nói rõ là ký theo cụm', veTheNguoiDoc(dungTheChoNhom('0101')).includes('Không dùng (người soát CEO xác nhận ngày 2026-12-26, ký theo cụm A)'));
 const the3926 = dungTheChoNhom('3926');
 kiem('có dùng: thẻ 3926 ghi CO ở bậc 8, nêu trục và cụm từ, không cộng thêm điều kiện', the3926.net.lamViec.trangThai === 'CO' && the3926.net.lamViec.bacSomNhat === 8 && the3926.net.lamViec.soDieuKien === 0 && the3926.net.lamViec.nguoiSoatThay.trich === 'kéo bằng tay' && the3926.netDung.includes('lamViec'));
 const { netDuocHoiTaiBac } = require('../lib/ban-chat/the-ban-chat.js');
