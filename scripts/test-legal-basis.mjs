@@ -156,6 +156,8 @@ check('1.78 KHÔNG gắn giới hạn 200 ký tự (đó là giới hạn ô c�
   check('check-legal-basis không --van-ban (TT 85) với trích Công báo 409 → exit 0 như cũ', r85.code === 0 && /điều khoản khớp nguyên văn/.test(r85.out), r85.out.slice(-300));
   const sai = chay([`--van-ban=121/2025/TT-BTC`, `--text=${FIX85}`]);
   check('check-legal-basis TT 121 với văn bản khác (TT 85) → exit 1', sai.code === 1, sai.out.slice(-200));
+  const nd26 = ['nd26-2026-cong-bao-78-trich.txt', 'tt85-2026-cong-bao-409.txt'].map((t) => chay(['--van-ban=26/2026/NĐ-CP', `--text=${path.join(ROOT, 'tests', 'fixtures', 'legal', t)}`]).code);
+  check('NĐ 26/2026 Điều 6 khoản 1, Điều 10 khoản 2 đến 4: khớp nguyên văn Công báo 78, không khớp văn bản khác', nd26.join() === '0,1' && ['6.1', '10.2-4'].map((id) => lb.trichDanHoaChat(id).tham_chieu).join('; ') === 'Điều 6 khoản 1 26/2026/NĐ-CP; Điều 10 khoản 2, 3, 4 26/2026/NĐ-CP', nd26);
   const la = chay([`--van-ban=1/2000/TT-BTC`, `--text=${FIX121}`]);
   check('check-legal-basis văn bản không có trong sổ → exit 2', la.code === 2);
 }
