@@ -79,11 +79,16 @@ aiGia = async (system, user) => {
   const cands = JSON.parse(user).candidates.map((c) => c.hsCode);
   return { json: { suggestions: [{ hsCode: cands.find((c) => c.startsWith('8536')) || cands[0], confidence: 70, reasoning: 'đầu nối', gir: 'GIR 1, GIR 6' }] }, model: 'mock' };
 };
+const aiGir = aiGia;
 const COT = 'Đầu cốt thanh cái đồng';
 const g1 = await call({ description: COT });
 const theoBang = (g1.girRulesApplied || []).find((g) => g.basis === 'RULE_TABLE');
 check('GIR đơn: bảng 85.36 đã duyệt chốt mã → Quy tắc 6 RULE_TABLE kèm ruleId của bảng; Quy tắc 1 AI khai thêm không ra khách',
   gir(g1) === 'GIR 6:RULE_TABLE' && Boolean(theoBang?.evidence?.ruleId) && theoBang?.evidence?.decidedHs === g1.suggestions?.[0]?.hsCode, g1.girRulesApplied);
+aiGia = async (system) => ({ json: /suggestions/.test(system) ? { suggestions: [{ hsCode: '85366999', confidence: 70, reasoning: 'ổ cắm từ 16 A' }] } : { headings: ['8536'] }, model: 'mock' });
+const g1b = await call({ description: 'Ổ cắm điện công nghiệp' });
+check('bảng giả định dưới 16 A không đè mã từ 16 A mà AI chọn, căn cứ của bảng cũng không kèm theo mã ấy', g1b.suggestions?.[0]?.hsCode === '85366999' && g1b.status !== 'RESOLVED_BY_TABLE' && gir(g1b) === '', [g1b.status, g1b.suggestions?.slice(0, 2), g1b.girRulesApplied]);
+aiGia = aiGir;
 const g2 = await call({ items: [{ id: 'a', description: COT }] });
 const lo = g2.results?.[0];
 check('GIR lô: AI khai hai quy tắc → mảng rỗng, vẫn đủ trường', lo?.engine === 'llm' && Array.isArray(lo.girRulesApplied) && lo.girRulesApplied.length === 0 && typeof lo.girDisclaimer === 'string', lo?.girRulesApplied);
