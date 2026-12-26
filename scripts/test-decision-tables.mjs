@@ -266,6 +266,7 @@ console.log('\n== 8536: dòng điện ghi bằng khoảng ("dưới 16A") đư�
   // [chữ, mã phải chốt; null = khoảng vắt qua ngưỡng 16 A nên phải hỏi dòng điện]
   for (const [chu, ma] of [
     ['dưới 16A', '85369012'], ['< 16A', '85369012'], ['tối đa 10A', '85369012'], ['không quá 10A', '85369012'], ['10-15A', '85369012'], ['từ 10A đến dưới 16A', '85369012'], ['10A', '85369012'],
+    ['không trên 10A', '85369012'], ['trên dưới 16A', '85369019'], // "trên dưới" là khoảng chừng, không phải "dưới"
     ['trên 16A', '85369019'], ['> 16A', '85369019'], ['từ 16A trở lên', '85369019'], ['không dưới 16A', '85369019'], ['20-32A', '85369019'], ['trên 16A nhưng không quá 32A', '85369019'], ['16A', '85369019'],
     ['trên 10A', null], ['từ 10A trở lên', null], ['dưới 20A', null], ['10-16A', null], ['10A đến 20A', null], ['không quá 16A', null], ['tối đa 16A', null], ['≤16A', null], ['đến 16A', null],
   ]) {
