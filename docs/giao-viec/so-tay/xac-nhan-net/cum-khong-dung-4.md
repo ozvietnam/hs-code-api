@@ -7,14 +7,14 @@ Trạng thái: **CHỜ CEO KÝ.** Lập ngày 26/12/2026, sau khi [phiếu lư�
 | Cụm | Nét | Số nhóm |
 |---|---|---|
 | T | Quy trình sản xuất, mức độ chế biến | 12 |
-| U | Dạng tồn tại và kích thước | 15 |
+| U | Dạng tồn tại và kích thước | 12 |
 | V | Cách làm việc | 19 |
 | X | Công dụng | 7 |
 | Y | Chất liệu | 7 |
 
-Ký phiếu này cùng lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 454 lên 1.113; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.198 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Ký phiếu này cùng lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 455 lên 1.114; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.199 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
-**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan, chưa rút mẫu đọc lại. Chỉ xét chữ của Biểu thuế.
+**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Chỉ xét chữ của Biểu thuế.
 
 ## Cụm T. Quy trình sản xuất, mức độ chế biến: 12 nhóm
 
@@ -22,11 +22,11 @@ Chữ "in", "đúc", "lắp ráp", "tái tạo", "mạ" nói việc máy làm ho
 
 0511, 1101, 7020, 7613, 8456, 8470, 8522, 8533, 8534, 8543, 9401, 9817
 
-## Cụm U. Dạng tồn tại và kích thước: 15 nhóm
+## Cụm U. Dạng tồn tại và kích thước: 12 nhóm
 
 Chữ dính là tên hàng ("ống thông", "bộ theo dõi"), hoặc tả vật mà máy gia công ("kéo thanh, ống", "bóc tách kim loại").
 
-3305, 3603, 3604, 3924, 7302, 8430, 8445, 8456, 8458, 8459, 8463, 8524, 9018, 9817, 9842
+3305, 3603, 3604, 3924, 7302, 8430, 8445, 8456, 8463, 9018, 9817, 9842
 
 ## Cụm V. Cách làm việc: 19 nhóm
 

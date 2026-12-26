@@ -7,18 +7,19 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 | Cụm | Nét | Số nhóm |
 |---|---|---|
 | M | Quy trình sản xuất, mức độ chế biến | 190 |
-| N | Dạng tồn tại và kích thước | 116 |
+| N | Dạng tồn tại và kích thước | 114 |
 | P | Cách làm việc | 95 |
 | Q | Công dụng | 35 |
 | R | Chất liệu | 74 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 75 |
 
-Tổng 585 ô. Ký cả lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 454 lên 1.061; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.143 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Tổng 583 ô. Ký cả lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 455 lên 1.064; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.147 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
 1. Đọc 752 ô còn lại sau phiếu lượt 2, mỗi ô xem đúng đoạn chữ luật dính từ. Kết quả: 38 ô luật **có** dùng (đã ghi vào `doTuKhoa` của `net-hai-phieu.json`), 585 ô vào phiếu này, 129 ô để riêng (khoá `deRieng`) vì chưa đủ căn cứ nói có hay không. Sau đó đã đọc lại 129 ô này: 27 ô có dùng, 60 ô sang [phiếu bổ sung](cum-khong-dung-4.md), còn 42 ô ở `deRieng`.
 2. Rút mẫu ngẫu nhiên đọc lại nguyên câu. Vòng một 140 ô: sai một ô (85.44, luật có chia theo lớp phủ, đã chuyển sang "có") và lộ loại ô nay là cụm S. Sửa xong rút vòng hai 90 ô khác: không thấy ô sai.
+3. Sau đó đọc lại nguyên câu luật của mọi ô "dạng" ở chương hàng chế tạo, bỏ khỏi phiếu hai ô (`91.01` "Chỉ có mặt hiển thị bằng cơ học", `92.07` "Nhạc cụ có phím bấm") vì luật có chia theo cấu tạo. Phiếu còn 583 ô.
 
 **Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Chỉ xét chữ của Biểu thuế, không xét chú giải Phần, Chương.
 
@@ -95,7 +96,7 @@ Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên 
 - Chương 97: 9703
 - Chương 98: 9822, 9830, 9836, 9841, 9842, 9844, 9845, 9847
 
-## Cụm N. Dạng tồn tại và kích thước: 116 nhóm
+## Cụm N. Dạng tồn tại và kích thước: 114 nhóm
 
 Từ bị dính nằm trong tên hàng ("dây", "bộ", "ống", "quả", "phần phân đoạn"), không phải tiêu chí chia mã theo hình dạng hay kích thước.
 
@@ -144,8 +145,7 @@ Từ bị dính nằm trong tên hàng ("dây", "bộ", "ống", "quả", "phầ
 - Chương 87: 8713
 - Chương 88: 8801
 - Chương 90: 9023
-- Chương 91: 9101
-- Chương 92: 9202, 9206, 9207, 9208
+- Chương 92: 9202, 9206, 9208
 - Chương 93: 9301, 9304
 - Chương 95: 9507, 9508
 - Chương 96: 9601, 9605, 9618
