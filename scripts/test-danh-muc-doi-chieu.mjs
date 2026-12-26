@@ -12,6 +12,11 @@ const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
 const { taxData } = require('../lib/data.js');
 const { hetHanChuaThay, hsListings } = require('../lib/plhq-registry.js');
 const { classifyPolicy, listingLines } = require('../lib/policy-levels.js');
+const { buildDeclarationOptions } = require('../lib/declaration-options.js');
+const { runDeclarationCheck, SO_DONG_TOI_DA } = require('../lib/declaration-check.js');
+const { getProceduresForHs } = require('../lib/policy-procedures.js');
+const { buildEvidencePack } = require('../lib/evidence-pack.js');
+const { rutGonGoi } = require('../lib/dispute-draft.js');
 const tra = (ma, ten) => buildTaxLookup(ma, { origin: 'CN', ...(ten ? { name: ten } : {}) });
 const chan = (ma, ten) => (tra(ma, ten).policyLines || []).filter((l) => l.level === 'BLOCKING');
 const dong = (ma, re, ten) => (tra(ma, ten).policyLines || []).find((l) => re.test(l.text)) || {};
@@ -143,7 +148,16 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const [kd, tsd] = ['kinh doanh', 'tự sử dụng'].map((importPurpose) => doc('28012000', '', { importPurpose }));
   kiem('28012000: khai nhập để kinh doanh thì chặn vì phải có giấy chứng nhận, tự dùng thì lưu ý', kd.policyLevel === 'BLOCKING' && dongHoaChat(kd, 'CHEMICAL_CONDITIONAL')[0].level === 'BLOCKING' && tsd.policyLevel === 'NOTICE', JSON.stringify([kd.policyLevel, tsd.policyLevel]));
   const trongMay = daHa.filter(([ma]) => { const t = tra(ma); return t.policyLevel !== 'BLOCKING' || t.policyLines.some((l) => HOI.test(l.text) || /^CHEMICAL/.test(l.rule)); }).map(([ma]) => ma);
-  kiem('các bước trong máy (buildTaxLookup, lời nhắc AI) không đổi: mã vẫn chặn', trongMay.length === 0, trongMay);
+  const goi = rutGonGoi(buildEvidencePack({ maHs: ['28012000'], moTa: 'Iot' }), { moTa: 'Iot' }).goiGon;
+  kiem('các bước trong máy (buildTaxLookup, lời nhắc AI của hồ sơ giải trình) không đổi: mã vẫn chặn', trongMay.length === 0 && /"policyLevel":"BLOCKING"/.test(JSON.stringify(goi)) && !/"policyLevel":"NOTICE"/.test(JSON.stringify(goi)), trongMay);
+  // Phương án khai (/api/classify), soát tờ khai (K5), thủ tục (/api/policy-procedures) in cho cùng người đọc nên phải nói cùng mức với /api/tax.
+  const maHa = daHa.map(([ma]) => ma); const k5 = [];
+  for (let i = 0; i < maHa.length; i += SO_DONG_TOI_DA) k5.push(...(await runDeclarationCheck({ dongHang: maHa.slice(i, i + SO_DONG_TOI_DA).map((maHs, j) => ({ stt: j + 1, maHs, moTa: 'Hàng rời', xuatXu: 'CN' })) })).dong.map((d) => d.kiem.find((m) => m.nhom === 'K5')));
+  const lech = daHa.filter(([ma, t], i) => {
+    const [pa] = buildDeclarationOptions({ top: { hs: ma, confidence: 80, reason: 'x' }, results: [{ hs: ma, confidence: 80, reason: 'x' }], dossier: { product: { nameVi: 'Hàng rời' }, decision: 'CHOT', alternatives: [] } }); const tt = (ds) => (ds || []).map((p) => p.code).join();
+    return pa.hs !== ma || pa.coChinhSach.level !== 'NOTICE' || tt(getProceduresForHs(ma)) !== tt(t.policyProcedures) || k5[i].trangThai !== 'CANH_BAO' || !/chỉ áp dụng cho đúng loại hàng/.test(k5[i].noiDung) || /có nghĩa vụ/.test(k5[i].noiDung);
+  }).map(([ma]) => ma);
+  kiem('phương án khai, soát tờ khai, thủ tục: cùng mức với /api/tax ở mọi mã đã hạ', lech.length === 0, lech);
 }
 
 // ── 4. Sàn: hai dòng cùng văn bản, tên hàng khớp dòng hẹp; dòng chặn sẵn có phải còn nguyên văn bên cạnh dòng vừa nâng ─────────────
