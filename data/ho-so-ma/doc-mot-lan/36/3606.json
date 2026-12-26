@@ -1702,63 +1702,6 @@
           "vanTay": "d3ddc45ac5eb1c18b8d367a2d9fd83a8c5a1a4bea17e300ff5c383de591fb8d8"
         }
       ]
-    },
-    {
-      "id": "mo-ho:soat:36:1",
-      "nut": "bieu:3606",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 3 — SỬA] Trong dieu-kien.jsonl Chương 36, trục ban_chat_hang_hoa đặt daTri: false (không có tapDu) và xếp bieu:36069020 (\"da_lua_dung_cho_bat_lua\") đối lập đơn trị với bieu:36069030 (\"hop_kim_xeri_sat_va_hop_kim_tu_chay_khac\"), dù nhom:3606:ct:2#2 và nhom:3606:ct:3#1 xác nhận một viên đá lửa bật lửa có thể đồng thời là hợp kim xeri-sắt/hợp kim tự cháy. Có bắt buộc chuyển sang daTri: true hoặc tách trục theo Luật 3 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3): Với câu hỏi bắt buộc \"Một món hàng có thể vừa là A vừa là B không?\", nhom:3606:ct:2#2 và nhom:3606:ct:3#1 trả lời CÓ đối với đá lửa bật lửa làm từ hợp kim xeri-sắt. Cấm đặt hai giá trị này trên cùng một trục daTri: false; phải chuyển sang daTri: true hoặc tách trục vật liệu/thành phần (hợp kim xeri-sắt/tự cháy) khỏi trục hình thái–công dụng (đá lửa dùng cho bật lửa) để không che khuất vùng chồng 36069020 × 36069030.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ daTri: false trên trục ban_chat_hang_hoa cho 3606.90.20 và 3606.90.30."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:36069020#1",
-          "trich": "- - Đá lửa dùng cho bật lửa",
-          "vanTay": "091da52d378353c2562b7e1f05764cf24e6c26197894b34c2c873f0e4859582e"
-        },
-        {
-          "idCau": "bieu:36069030#1",
-          "trich": "- - Hợp kim xeri-sắt và các hợp kim tự cháy khác ở tất cả các dạng",
-          "vanTay": "c4f295e0fa75525398721751cb44ff22a5b05423eb5654b5794f97a729aaec8a"
-        },
-        {
-          "idCau": "nhom:3606:ct:2#2",
-          "trich": "Chúng thường là các chất tổng hợp của xeri và kim loại khác, phổ biến nhất là xeri sắt.",
-          "vanTay": "5e6df69f916f576b437ccc4c90972a85bb66ec0af87005abf8a009463b1f4772"
-        },
-        {
-          "idCau": "nhom:3606:ct:3#1",
-          "trich": "Những hợp kim được bao gồm trong nhóm này ở dạng đống hoặc ở dạng thanh hoặc thỏi nhỏ dùng trong bật lửa cơ (bật lửa dùng đá lửa), và có hoặc không đóng gói trong hộp nhỏ để bán lẻ.",
-          "vanTay": "d3ddc45ac5eb1c18b8d367a2d9fd83a8c5a1a4bea17e300ff5c383de591fb8d8"
-        }
-      ]
-    },
-    {
-      "id": "mo-ho:soat:36:4",
-      "nut": "bieu:360690",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 5 — SỬA] Toàn bộ Chương 36 có 0 bản ghi GIAI_CHONG cho các dòng \"Loại khác\" (3604.90, 3604.90.90, 3606.90, 3606.90.90). Việc thiếu hoàn toàn các cặp GIAI_CHONG (cach: \"TRU\") đối với anh em cùng cấp đứng trên có vi phạm Luật 5 và Quy tắc 6 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 5): Theo Luật 5 và Quy tắc 6 (gir:6#1), mọi dòng \"Loại khác\" phải có đủ các bản ghi GIAI_CHONG (cach: \"TRU\") cho từng cặp anh em cùng cấp đứng trên (như 360610 × 360690; 36069010/.20/.30 × 36069090; 360410 × 360490; 36049020/.40/.50 × 36049090).",
-        "Cách hiểu 2 (GIỮ của Người đọc): Không cần bản ghi GIAI_CHONG trong dieu-kien.jsonl Chương 36."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:360610#1",
-          "trich": "- Nhiên liệu lỏng hoặc nhiên liệu khí hóa lỏng trong các vật chứa loại sử dụng để nạp hoặc nạp lại ga bật lửa và có dung tích không quá 300 cm3",
-          "vanTay": "28e9348b57075f9a84f7d9bf395a581fedb65856d2c7ebee9fb20fc1cc0285b8"
-        },
-        {
-          "idCau": "bieu:360690#1",
-          "trich": "- Loại khác:",
-          "vanTay": "26ba235cae46032d7b9b37da989751adb16d6b2f12cb1805caa3af423f88dfec"
-        },
-        {
-          "idCau": "bieu:36069090#1",
-          "trich": "- - Loại khác",
-          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
-        }
-      ]
     }
   ]
 }

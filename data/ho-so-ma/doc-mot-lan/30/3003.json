@@ -5985,10 +5985,10 @@
     {
       "id": "dmh:3003:2",
       "nut": "bieu:3003",
-      "cauHoi": "Soát Luật 3 và Luật 5 trên nhóm 30.03: các phân nhóm 3003.20, 3003.3x và 3003.4x mở đầu bằng cụm \"- Loại khác, chứa...\" đã có điều kiện phủ định anh em đứng trước (phu: true), nhưng khi thuốc phối hợp nhiều hoạt chất (ví dụ vừa có kháng sinh không phải penicilin/streptomycin vừa có hormon vỏ tuyến thượng thận) thì cần bổ sung cặp GIAI_CHONG (cach: \"TRU\") hay áp dụng GIR 3 tại cấp phân nhóm?",
+      "cauHoi": "Thuốc phối hợp nhiều hoạt chất (ví dụ vừa có kháng sinh không phải penicilin hoặc streptomycin, vừa có hormon vỏ tuyến thượng thận) xếp vào phân nhóm nào trong 3003.20, 3003.3 và 3003.4, khi cả ba đều mở đầu bằng cụm \"- Loại khác, chứa...\"?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 5): Cụm \"- Loại khác, chứa...\" tại 3003.20, 3003.3 và 3003.4 mang tính chất phần bù tuần tự theo thứ tự liệt kê, cần gắn thêm bản ghi GIAI_CHONG (cach: \"TRU\") để loại trừ tuần tự các phân nhóm đứng trước (3003.10 -> 3003.20 -> 3003.3 -> 3003.4).",
-        "Cách hiểu 2: Nếu coi các phân nhóm 3003.20, 3003.3 và 3003.4 chỉ loại trừ 3003.10 còn giữa chúng là các tiêu chí hoạt chất độc lập khi thuốc phối hợp đa hoạt chất, thì phải giải chồng theo GIR 6 và GIR 3(b)/3(c)."
+        "Cách hiểu 1: cụm \"- Loại khác, chứa...\" tại 3003.20, 3003.3 và 3003.4 là phần còn lại tuần tự theo thứ tự liệt kê, mỗi phân nhóm loại trừ các phân nhóm đứng trước (3003.10, 3003.20, 3003.3, 3003.4).",
+        "Cách hiểu 2: ba phân nhóm chỉ loại trừ 3003.10, còn giữa chúng là các tiêu chí hoạt chất độc lập, nên thuốc đa hoạt chất phải xét theo Quy tắc 6 và Quy tắc 3(b), 3(c)."
       ],
       "canCu": [
         {

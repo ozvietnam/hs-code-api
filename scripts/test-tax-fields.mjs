@@ -5,6 +5,7 @@ import { createRequire } from 'module';
 import { normalizeUnit } from './normalize-units.mjs';
 const require = createRequire(import.meta.url);
 const { taxData } = require('../lib/data');
+const { coBangMa } = require('../lib/plhq-registry');
 const { mapTaxLookup, laThamSoGon, mapSearchPayloadGon, mapTaxPayloadGon, mapTreePayloadGon, mapClassifyPayloadGon, mapDescribePayloadGon } = require('../lib/tax-mapper');
 import fs from 'node:fs';
 import path from 'node:path';
@@ -244,13 +245,22 @@ try {
 
     // Lễ tân (zalo-bot packs/hs/can-cu.js, ma-tham-khao.js, render.js) đọc 4 trường này ở bản đầy đủ: bản gọn phải giữ.
     const gj = rGon._j;
+    const bang01DaDoiChieu = coBangMa('01/2024/TT-BNNPTNT', { daDoiChieu: true });
+    const gonGiaLapChuaDoiChieu = mapTaxPayloadGon({
+      found: true,
+      hsCode: '17011200',
+      hsListings: [{ soHieu: '01/2024/TT-BNNPTNT', loaiTacDong: 'KIEM_DICH_THUC_VAT', match: { level: 'HS8', code: '17011200' }, table: { verified: false } }],
+      policyLines: [],
+    });
     check('gon=1 giữ trường Lễ tân in cho khách: canCuChiTiet (ngày hiệu lực), siblingHsCodes, policyBasisStatus, tableVerified=false',
       JSON.stringify(gj.canCuChiTiet) === JSON.stringify(rDef._j.canCuChiTiet) && Boolean(gj.canCuChiTiet?.mfn?.hieuLuc)
       && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
       && gj.policyBasisStatus === rDef._j.policyBasisStatus && gj.policyBasisStatus === 'OUTDATED_BASIS'
       && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
-      && (rDuong._j.hsListings || []).some((l) => l.tableVerified === false), // 01/2024/TT-BNNPTNT là bảng duy nhất chưa đối chiếu bản gốc
-      { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus });
+      && (bang01DaDoiChieu
+        ? gonGiaLapChuaDoiChieu?.hsListings?.[0]?.tableVerified === false
+        : (rDuong._j.hsListings || []).some((l) => l.tableVerified === false)),
+      { canCuChiTiet: gj.canCuChiTiet, siblingHsCodes: gj.siblingHsCodes, policyBasisStatus: gj.policyBasisStatus, bang01DaDoiChieu });
     // CA NGƯỢC: mã không có anh em / không có rà căn cứ → bản gọn không bịa trường rỗng.
     const maKhongAnhEm = Object.values(taxData).map((r) => r.hs).find((hs) => {
       const d = buildTaxLookup(hs, { origin: 'CN' });
@@ -1125,13 +1135,23 @@ try {
 
     const g8415 = buildTaxLookup('84151090', { origin: 'CN', gon: true });
     const pl31 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('31/2026/QĐ-TTg'));
+    const full1701 = buildTaxLookup('17011200', { origin: 'CN' });
+    const coBang01ChuaDoiChieu = (full1701.hsListings || []).some((l) => l.soHieu === '01/2024/TT-BNNPTNT' && l.table?.verified === false);
     const pl01 = (buildTaxLookup('17011200', { origin: 'CN', gon: true }).policyLines || []).find((l) => (l.docCodes || []).includes('01/2024/TT-BNNPTNT'));
     const pl48 = (g8415.policyLines || []).find((l) => (l.docCodes || []).includes('48/2026/TT-BCT'));
     const plUsed = (g6404.policyLines || []).find((l) => l.rule === 'USED_GOODS_ONLY');
+    const gChuaDoiChieuDonVi = mapTaxPayloadGon({
+      found: true,
+      hsCode: '17011200',
+      hsListings: [{ soHieu: '01/2024/TT-BNNPTNT', loaiTacDong: 'KIEM_DICH_THUC_VAT', match: { level: 'HS8', code: '17011200' }, table: { verified: false } }],
+      policyLines: [{ source: 'oz-wiki-plhq', soHieu: '01/2024/TT-BNNPTNT', rule: 'LISTING_KIEM_DICH_THUC_VAT', level: 'BLOCKING', text: 'Phải kiểm dịch thực vật — 01/2024/TT-BNNPTNT' }],
+    });
     check(
-      '#3219 policyLines (L6): gắn chuaDoiChieu=true khi table.verified=false (01/2024/TT-BNNPTNT), không gắn khi đã xác minh (31/2026/QĐ-TTg, 48/2026/TT-BCT) hay dòng cs thường',
-      pl01?.chuaDoiChieu === true && pl31 && pl31.chuaDoiChieu === undefined && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
-      { pl01, pl31, pl48, plUsed },
+      '#3219 policyLines (L6): gắn chuaDoiChieu=true khi table.verified=false, không gắn khi đã xác minh (31/2026/QĐ-TTg, 48/2026/TT-BCT, hoặc bảng đã đối chiếu) hay dòng cs thường',
+      (coBang01ChuaDoiChieu ? pl01?.chuaDoiChieu === true : Boolean(pl01) && pl01.chuaDoiChieu === undefined)
+        && gChuaDoiChieuDonVi.policyLines?.[0]?.chuaDoiChieu === true
+        && pl31 && pl31.chuaDoiChieu === undefined && pl48?.chuaDoiChieu === undefined && plUsed?.chuaDoiChieu === undefined,
+      { pl01, pl31, pl48, plUsed, coBang01ChuaDoiChieu, gChuaDoiChieuDonVi: gChuaDoiChieuDonVi.policyLines?.[0] },
     );
 
     // Kiểm tải ReDoS (~40.000 từ lặp trong text chính sách) < 2000ms

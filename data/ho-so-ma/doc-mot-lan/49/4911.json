@@ -3146,10 +3146,10 @@
     {
       "id": "dmh:4911:2",
       "nut": "bieu:491199",
-      "cauHoi": "Soát Luật 3 trên phân nhóm 4911.99: trục LOAI_AN_PHAM dưới 4911.99 (4911.99.10 thẻ in cho đồ trang sức/hàng nhỏ, 4911.99.20 nhãn vở, 4911.99.30 tài liệu giáo dục/kỹ thuật/khoa học/lịch sử/văn hóa dạng thẻ, 4911.99.40 sản phẩm in cấp quyền truy cập cài đặt/sao chép/tái tạo phần mềm hoặc dữ liệu qua internet) đang để daTri: false — nếu một tấm thẻ in giáo dục đồng thời in sẵn mã truy cập/cài đặt học liệu số hoặc phần mềm qua internet thì phân loại vào 4911.99.30 hay 4911.99.40?",
+      "cauHoi": "Thẻ in nội dung giáo dục đồng thời in sẵn mã truy cập, cài đặt học liệu số hoặc phần mềm qua internet xếp vào 4911.99.30 hay 4911.99.40?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3): Một tấm thẻ in có thể đồng thời mang nội dung giáo dục/khoa học dạng thẻ (4911.99.30) và cấp quyền truy cập/cài đặt phần mềm hoặc sản phẩm khác qua internet (4911.99.40), nên trục LOAI_AN_PHAM dưới 4911.99 phải đặt daTri: true.",
-        "Cách hiểu 2: Khi thẻ in thỏa mãn cả hai mô tả, áp dụng GIR 6 và GIR 3(b) theo công dụng/đặc tính cơ bản của thẻ (thẻ học tập trực tiếp hay thẻ mã bản quyền truy cập phần mềm) hoặc GIR 3(c) về dòng 4911.99.40."
+        "Cách hiểu 1: thẻ khớp cả hai mô tả thì phân loại theo đặc tính cơ bản của thẻ (Quy tắc 6 và Quy tắc 3(b)): thẻ học tập trực tiếp, hay thẻ mang mã bản quyền truy cập phần mềm.",
+        "Cách hiểu 2: không xác định được đặc tính cơ bản thì theo dòng đứng sau là 4911.99.40 (Quy tắc 3(c))."
       ],
       "canCu": [
         {

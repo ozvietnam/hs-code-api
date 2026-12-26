@@ -116,7 +116,27 @@ for (const ch of danhSachChuong) {
   );
 }
 
-// 3. Ca ngược bắt buộc: mô phỏng sửa bộ dựng gói làm đổi vanTayGoi của một chương đã gộp (vd Chương 76) mà quên đóng dấu lại -> phải đỏ
+// 3. Điểm mơ hồ là câu hỏi về luật. Lời soát dữ liệu của thợ ("[SOÁT 5 LUẬT ...] phải sửa ...") không được nằm ở các ô mà goi-bac.js
+//    đưa cho AI và khách. Các ô nhật ký phản biện (giaiThich, phanBien, lyDo) không ra khỏi kho nên không xét.
+const RE_GHI_CHU_THO = /\[\s*so[áa]t(?!\p{L})|(?<!\p{L}|kiểm\s)so[áa]t\s+(?:bảng\s+)?(?:\d+\s+)?luật|SOAT_\d|:soat:/iu;
+function dsGhiChuTho(dmlChuongDir) {
+  const ra = [];
+  const xet = (tenTep, m) => {
+    const o = typeof m === 'string' ? { cauHoi: m } : (m || {});
+    const chu = [o.id, o.loaiMoHo, o.cauHoi, ...[].concat(o.cachHieu || []), o.phanBien?.cachChot, o.phanBien?.cauHoiKhach, o.chotNguoiDoc?.cauHoiKhach];
+    if (chu.some((x) => typeof x === 'string' && RE_GHI_CHU_THO.test(x))) ra.push(`${tenTep}: ${o.id || o.cauHoi}`);
+  };
+  for (const tenTep of fs.readdirSync(dmlChuongDir).sort()) {
+    const noiDung = () => fs.readFileSync(path.join(dmlChuongDir, tenTep), 'utf8');
+    if (tenTep === 'diem-mo-ho.jsonl') noiDung().split(/\r?\n/).filter((l) => l.trim()).forEach((l) => xet(tenTep, JSON.parse(l)));
+    else if (tenTep === 'chuong.json' || /^\d{4}\.json$/.test(tenTep)) [].concat(JSON.parse(noiDung()).diemMoHo || []).forEach((m) => xet(tenTep, m));
+  }
+  return ra;
+}
+const ghiChuTho = danhSachChuong.flatMap((ch) => dsGhiChuTho(path.join(DML_ROOT, ch)).map((x) => `${ch}/${x}`));
+ca(`điểm mơ hồ toàn kho không mang lời soát dữ liệu của thợ (${ghiChuTho.length} chỗ)`, ghiChuTho.length === 0, ghiChuTho.slice(0, 10));
+
+// 4. Ca ngược bắt buộc: mô phỏng sửa bộ dựng gói làm đổi vanTayGoi của một chương đã gộp (vd Chương 76) mà quên đóng dấu lại -> phải đỏ
 if (danhSachChuong.includes('76')) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dml-all-neg-'));
   try {
@@ -160,6 +180,17 @@ if (danhSachChuong.includes('76')) {
         && dbNeg.chiCoTrongJson[0] === idBiXoa,
       dbNeg,
     );
+
+    // Ca ngược: ghi chú thợ dạng object, dạng chuỗi, hoặc chỉ lộ ở nhãn loại đều phải bị bắt; chữ "kiểm soát" của luật thì không
+    obj7614.diemMoHo = [
+      '[SOÁT 5 LUẬT — LUẬT 3 — SỬA] Trong dieu-kien.jsonl có phải sửa không?',
+      { id: 'dmh:7614:a', cauHoi: 'Soát Luật 2 trên nhóm 76.14: điều kiện loại trừ gắn sai nút?' },
+      { id: 'dmh:7614:b', loaiMoHo: 'SOAT_5_LUAT_LUAT_2', cauHoi: 'Hàng nào thuộc nhóm này?' },
+      { id: 'dmh:7614:c', cauHoi: 'Tiền chất thuộc diện kiểm soát luật định xếp vào dòng nào?' },
+    ];
+    fs.writeFileSync(p7614, `${JSON.stringify(obj7614, null, 2)}\n`, 'utf8');
+    const gctNeg = dsGhiChuTho(dst76);
+    ca('ca ngược: ghi chú thợ chen vào diemMoHo bị bắt đủ 3 kiểu, chữ "kiểm soát" của luật không bị bắt', gctNeg.length === 3, gctNeg);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

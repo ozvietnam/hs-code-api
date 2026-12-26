@@ -96,8 +96,21 @@ check('cấm nhập chỉ hàng đã qua sử dụng → Lưu ý', classifyPolic
   check('cấm có điều kiện không nuốt lệnh cấm vô điều kiện cùng văn bản', hai.some((x) => x.level === 'BLOCKING') && hai.length === 2, JSON.stringify(hai));
   const hn = listingLines([L({ loaiTacDong: 'GIAY_PHEP', dieuKien: 'Hạn ngạch thuế quan nhập khẩu theo cam kết WTO', mucRuiRo: null })]);
   check('hạn ngạch thuế quan → Lưu ý, không phải "Phải có giấy phép"', hn[0]?.level === 'NOTICE' && hn[0]?.flag === null && /hạn ngạch/.test(hn[0]?.text), JSON.stringify(hn[0]));
-  const qs = listingLines([L({ loaiTacDong: 'CAM_NHAP_KHAU', dieuKien: 'cấm xuất khẩu, cấm nhập khẩu; chỉ áp dụng loại chuyên dùng quân sự', soHieu: '173/2018/TT-BQP', mucRuiRo: null })]);
-  check('CA NGƯỢC: cấm quân sự (điều kiện không mở đầu bằng "Chỉ") vẫn BLOCKING', qs[0]?.level === 'BLOCKING', JSON.stringify(qs[0]));
+  const qs = listingLines([L({ loaiTacDong: 'CAM_NHAP_KHAU', dieuKien: 'cấm xuất khẩu, cấm nhập khẩu; chỉ áp dụng loại chuyên dùng quân sự (Mục I.1, II.1 Phụ lục I NĐ 292/2026/NĐ-CP)', soHieu: '292/2026/NĐ-CP', mucRuiRo: null })]);
+  check('cấm kèm điều kiện "chỉ áp dụng…" không ở mức chắc chắn, đọc điều kiện thành Có thể', qs[0]?.level === 'NOTICE' && qs[0]?.flag === null && qs[0]?.canDoiChieuTenHang === true && /^Có thể: cấm nhập khẩu \(chỉ khi hàng là loại chuyên dùng quân sự\)/.test(qs[0]?.text || ''), JSON.stringify(qs[0]));
+  const qsChan = listingLines([L({ loaiTacDong: 'CAM_NHAP_KHAU', dieuKien: 'cấm xuất khẩu, cấm nhập khẩu; vũ khí quân sự, không kể nhóm 8710.00.00 và 9302.00.00', soHieu: '292/2026/NĐ-CP', mucRuiRo: null })]);
+  check('CA NGƯỢC: cấm vũ khí quân sự không có "chỉ áp dụng…" vẫn BLOCKING', qsChan[0]?.level === 'BLOCKING' && /^Cấm nhập khẩu — 292\/2026/.test(qsChan[0]?.text || ''), JSON.stringify(qsChan[0]));
+  for (const maCamCoDk of ['88024010', '93063020']) {
+    const r = mapTaxLookup(maCamCoDk);
+    const dong292 = r.policyLines.find((l) => l.soHieu === '292/2026/NĐ-CP' && l.rule === 'LISTING_CAM_NHAP_KHAU');
+    check(`${maCamCoDk} (${r.hsCode}): dòng 292/2026 là NOTICE Có thể (chỉ khi hàng là…)`, dong292?.level === 'NOTICE' && /^Có thể: cấm nhập khẩu \(chỉ khi hàng là /.test(dong292?.text || ''), JSON.stringify(dong292));
+  }
+  const ca9301 = mapTaxLookup('93019000');
+  check('93019000 giữ Cấm nhập khẩu BLOCKING ở 292/2026', ca9301.policyLines.some((l) => l.soHieu === '292/2026/NĐ-CP' && l.level === 'BLOCKING' && /^Cấm nhập khẩu/.test(l.text)), JSON.stringify(ca9301.policyLines));
+  for (const maCaNgu of ['03034910', '03034990']) {
+    const r = mapTaxLookup(maCaNgu);
+    check(`${maCaNgu} (cá ngừ đông lạnh, AHTN cũ 03034900 → 030349): giữ cả kiểm dịch động vật lẫn ATTP ở mức BLOCKING`, r.policyLevel === 'BLOCKING' && r.warnings?.requiresQuarantine === true && r.warnings?.requiresInspection === true && r.policyLines.some((l) => l.rule === 'LISTING_KIEM_DICH_DONG_VAT' && l.level === 'BLOCKING') && r.policyLines.some((l) => l.rule === 'LISTING_KIEM_TRA_ATTP' && l.level === 'BLOCKING'), JSON.stringify([r.policyLevel, r.warnings, r.policyLines]));
+  }
 }
 check('cắt giảm kiểm tra → Thông tin', classifyPolicy('', {}, [L({ loaiTacDong: 'CAT_GIAM_KIEM_TRA' })]).policyLevel === 'INFO');
 check('trùng văn bản+thủ tục: bỏ dòng khớp nhóm khi đã khớp 8 số', listingLines([L({}), L({ match: { level: 'HS6', code: '853669' } })]).length === 1);
@@ -528,6 +541,34 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
       && !/khoảnh khấu|xuất khẩu lắp ráp/i.test(t8709.warnings?.summary || '')
       && badSummaryCount === 0,
     JSON.stringify({ insp: t8709.warnings?.inspectionTypes, summary: t8709.warnings?.summary, badSummaryCount }),
+  );
+}
+
+{
+  // #3229: M15 TACN ("không phải cấm XNK chung cho ngành khác") hạ về NOTICE; M9 không nhận nhầm dòng KHAC; M23 vẫn giữ BLOCKING.
+  const dkM15 = 'Cấm sử dụng trong thức ăn chăn nuôi (không phải cấm XNK chung cho ngành khác)';
+  const pM15Dy = classifyPolicy('Hóa chất, SP sinh học, vi sinh vật cấm SD trong TACN (01/2024/TT-BNNPTNT M15)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '29215900' }, dieuKien: dkM15 },
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '29215900' }, dieuKien: 'Danh mục thuốc thú y được phép nhập khẩu' },
+  ], [], { hs: '29215900' });
+  const pM15Tacn = classifyPolicy('Hóa chất, SP sinh học, vi sinh vật cấm SD trong TACN (01/2024/TT-BNNPTNT M15)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '32041110' }, dieuKien: dkM15 },
+  ], [], { hs: '32041110', hangText: 'Phẩm màu dùng cho thức ăn chăn nuôi' });
+  const pM9Khac = classifyPolicy('Kiểm dịch thực vật (01/2024/TT-BNNPTNT M9)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '11090000' }, dieuKien: null },
+  ], [], { hs: '11090000' });
+  const pM23 = classifyPolicy('Thuốc bảo vệ thực vật cấm SD tại VN (01/2024/TT-BNNPTNT M23)', null, [
+    { soHieu: '01/2024/TT-BNNPTNT', active: true, loaiTacDong: 'KHAC', match: { level: 'HS8', code: '29081100' }, dieuKien: 'Thuốc bảo vệ thực vật cấm sử dụng tại Việt Nam' },
+  ], [], { hs: '29081100' });
+  check(
+    '#3229 đơn vị M15 + M9 vs KHAC + M23: M15 hàng thường -> NOTICE; M15 khi ghi rõ TACN -> BLOCKING; M9 chỉ có KHAC -> NOTICE; M23 giữ BLOCKING',
+    pM15Dy.policyLevel === 'NOTICE'
+      && pM15Dy.policyLines.some((l) => l.rule === 'CS_THEO_MO_TA_HEP' && l.doiChieuTenHang === 'CHUA_KIEM' && /không phải cấm XNK chung/i.test(l.text))
+      && pM15Tacn.policyLevel === 'BLOCKING'
+      && pM9Khac.policyLevel === 'NOTICE'
+      && pM9Khac.policyLines.some((l) => l.rule === 'CS_CHUA_DOI_CHIEU_DIEU_KIEN')
+      && pM23.policyLevel === 'BLOCKING',
+    JSON.stringify({ m15: pM15Dy.policyLevel, tacn: pM15Tacn.policyLevel, m9: pM9Khac.policyLevel, m23: pM23.policyLevel }),
   );
 }
 

@@ -1874,10 +1874,10 @@
     {
       "id": "dmh:3304:1",
       "nut": "bieu:330499",
-      "cauHoi": "Soát Luật 3 và Luật 5 trên phân nhóm 3304.99: dòng 3304.99.30 (\"- - - Kem và dung dịch (lotion) bôi mặt hoặc bôi da khác\") có chữ \"khác\" ngay sau dòng 3304.99.20 (\"- - - Chế phẩm ngăn ngừa mụn trứng cá\"), nhưng trong DIEU_KIEN nút 3304.99.30 chưa có điều kiện phu: true loại trừ 3304.99.20 và chưa có GIAI_CHONG (cach: \"TRU\") — vậy kem/lotion bôi mặt ngăn ngừa mụn trứng cá được giải chồng thế nào?",
+      "cauHoi": "Kem hoặc dung dịch (lotion) bôi mặt để ngăn ngừa mụn trứng cá xếp vào 3304.99.20 (\"- - - Chế phẩm ngăn ngừa mụn trứng cá\") hay 3304.99.30 (\"- - - Kem và dung dịch (lotion) bôi mặt hoặc bôi da khác\")?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 5): Chữ \"khác\" ở cuối dòng 3304.99.30 dùng để loại trừ các loại kem/dung dịch bôi mặt hoặc bôi da đã nêu ở các dòng đứng trước (3304.99.10 kem và dung dịch bôi mặt hoặc bôi da có chứa dược chất nếu có, hoặc 3304.99.20 chế phẩm ngăn ngừa mụn trứng cá), nên 3304.99.30 phải có điều kiện phu: true loại trừ 3304.99.20 và GIAI_CHONG (cach: \"TRU\").",
-        "Cách hiểu 2: Tương tự tại phân nhóm 3301.25 (\"- - Của cây bạc hà khác\"), nút bieu:330125 cũng phải có điều kiện phu: true loại trừ bạc hà cay (Mentha piperita) của 3301.24 theo Luật 5."
+        "Cách hiểu 1: chữ \"khác\" ở cuối dòng 3304.99.30 loại ra hàng đã nêu ở dòng đứng trước, nên kem, lotion ngăn ngừa mụn trứng cá thuộc 3304.99.20.",
+        "Cách hiểu 2: xếp theo dạng sản phẩm, mọi kem và lotion bôi mặt thuộc 3304.99.30, còn 3304.99.20 chỉ nhận chế phẩm ngăn ngừa mụn ở dạng khác."
       ],
       "canCu": [
         {

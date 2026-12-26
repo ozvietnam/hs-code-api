@@ -10,7 +10,7 @@ const { filterLowConfidence, boDuoiLac } = require('../lib/search-low-confidence
 const { timTheoHoSo } = require('../lib/tim-theo-ho-so');
 const { lookupAliases } = require('../lib/hs-aliases');
 const { lookupTradeTerms } = require('../lib/trade-synonyms');
-const { breadcrumbOf, nguCanhCoNhan } = require('../lib/hs-breadcrumb');
+const { breadcrumbOf, duongDanNguyenVan } = require('../lib/hs-breadcrumb');
 const { vatReductionOf } = require('../lib/vat-reduction');
 const { matchProducts } = require('../lib/product-match');
 const { appendAccess } = require('../lib/access-log');
@@ -286,13 +286,13 @@ module.exports = async function handler(req, res) {
     const crumb = breadcrumbOf(item.hsCode);
     if (crumb) {
       const siblingCodes = buildSiblingCodes(crumb, taxData);
+      const dongCha = duongDanNguyenVan(item.hsCode)?.vi;
       mapped.breadcrumb = {
+        ...(dongCha?.length ? { duongDanNguyenVan: { vi: dongCha } } : {}),
         trail: crumb.trail,
         levels: crumb.levels,
         isResidual: crumb.isResidual,
         ...(siblingCodes.length > 0 ? { siblingCodes } : {}),
-        // scopeVi/excludesVi là chữ AI (hs-context, AI_CHUA_KIEM) → luôn kèm nguonLoaiTruong + ghiChuNguonLoai (#560).
-        ...nguCanhCoNhan(crumb),
       };
     }
 

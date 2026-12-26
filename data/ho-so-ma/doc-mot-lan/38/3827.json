@@ -19782,42 +19782,6 @@
           "vanTay": "1ae46613a768669102ac712e127901bd211bc6ab90ab09a744bab3df678316ef"
         }
       ]
-    },
-    {
-      "id": "mo-ho:soat:38:2",
-      "nut": "bieu:38276",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 3 & LUẬT 5 — SỬA] Tại nhóm 38.27, các phân nhóm 3827.61–3827.68 (và 3827.31–3827.32, 3827.11–3827.14) có thể đồng thời thỏa ngưỡng hàm lượng của nhiều phân nhóm (ví dụ HFC-404a ở 3827.61.10 chứa đồng thời >= 15% HFC-143a và >= 40% HFC-125), nên lời văn biểu thuế dùng cấu trúc phân tầng \"Loại khác, chưa được chi tiết tại (các) phân nhóm trên\". Tuy nhiên Người đọc lại đặt daTri: false, ghi 0 bản ghi GIAI_CHONG toàn Chương 38 và để 51 nút mang chữ \"khác\" (kể cả 3827.32, 3827.62–3827.68, 3808.61.40/.50, 3824.99.70) có 0 điều kiện phu: true loại trừ anh em cùng cấp đứng trên. Có bắt buộc sửa theo Luật 3 và Luật 5 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3 & Luật 5): Phải bỏ daTri: false trên phan_nhanh_bieu_38276, phan_nhanh_bieu_38273, phan_nhanh_bieu_38271 (bật daTri: true vì một hỗn hợp khí lạnh có thể chứa đồng thời nhiều thành phần/thỏa nhiều ngưỡng phần trăm); đồng thời bổ sung đầy đủ điều kiện phu: true loại trừ lần lượt mọi phân nhóm cùng cấp đứng trên cho 3827.62..3827.68, 3827.32 và toàn bộ 51 nút có chữ \"khác\" trong Chương 38, kèm đủ bản ghi GIAI_CHONG (cach: \"TRU\") theo Quy tắc 6.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ daTri: false, không cần phu: true cho các nút mang chữ \"Loại khác, ...\" và giữ 0 bản ghi GIAI_CHONG cho Chương 38."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:382761#1",
-          "trich": "- - Chứa từ 15% trở lên tính theo khối lượng là 1,1,1-trifluoroethane (HFC-143a):",
-          "vanTay": "56c8a4630813ac2389dc6c4f5e959df110294604681c6e4ab258fc5285e3e636"
-        },
-        {
-          "idCau": "bieu:382762#1",
-          "trich": "- - Loại khác, chưa được chi tiết tại phân nhóm trên, chứa từ 55% trở lên tính theo khối lượng là pentafluoroethane (HFC-125) nhưng không chứa dẫn xuất flo hóa chưa no của các hydrocarbons mạch hở (HFOs)",
-          "vanTay": "8477e896b7566193512fc815a876bba0502a038ed7e51d028359ce0aaaa825ba"
-        },
-        {
-          "idCau": "bieu:382763#1",
-          "trich": "- - Loại khác, chưa được chi tiết tại các phân nhóm trên, chứa từ 40% trở lên tính theo khối lượng là pentafluoroethane (HFC-125):",
-          "vanTay": "888ed20bcfa938f916b40040507356298a3c1c2d43645d11d1247f85274d0106"
-        },
-        {
-          "idCau": "bieu:382764#1",
-          "trich": "- - Loại khác, chưa được chi tiết tại các phân nhóm trên, chứa từ 30% trở lên tính theo khối lượng là 1,1,1,2-tetrafluoroethane (HFC-134a) nhưng không chứa dẫn xuất flo hóa chưa no của các hydrocarbons mạch hở (HFOs)",
-          "vanTay": "fc2092292c177d5e5aaa142fccc78679e2cab07bdaf3418ceb0102f919c4cfb1"
-        },
-        {
-          "idCau": "bieu:382765#1",
-          "trich": "- - Loại khác, chưa được chi tiết tại các phân nhóm trên, chứa từ 20% trở lên tính theo khối lượng là difluoromethane (HFC-32) và từ 20% trở lên tính theo khối lượng là pentafluoroethane (HFC-125)",
-          "vanTay": "4d31e53613091af4c09e31faa5d48a16cf2aa104aaf8a134555b3ce87701773f"
-        }
-      ]
     }
   ]
 }

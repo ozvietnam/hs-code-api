@@ -257,6 +257,108 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
     const van = cum.filter((x) => dt.extractFacts(dt.loadTable(h), { text: x }).source[thuocTinh] === 'detect');
     check(`${h} ${thuocTinh}: ${cum.length} cụm chung không đọc ra gì`, van.length === 0, van.join(', '));
   }
+
+  // Một cụm không khớp xuyên dấu ngăn ý, dấu nào cũng vậy. Ca thật: "phanh đĩa, phanh hơi" từng bị đọc ra "đĩa phanh" (bộ phận) rồi chốt 8708.30.90.
+  for (const ten of [
+    'Phanh trống, phanh đĩa, phanh hơi cho xe tải', 'phanh trong, phanh dia, phanh hoi cho xe tai', 'Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh) cho xe tải',
+    ...[',', ';', '; ', ': ', '/', ' / ', ' - ', ' – ', ' — ', '. ', '\n', '\r\n', '\t', ' + ', '+', ' & ', ' | ', '，', '。', '、', '"', ' = ', '…'].map((d) => `Phanh trống${d}phanh đĩa${d}phanh hơi cho xe tải`),
+    'Bộ phanh đĩa (phanh trước) cho xe tải', '【Phanh đĩa】phanh trước cho xe tải', 'Bộ phanh đĩa [phanh trước] cho xe tải',
+  ]) {
+    const r = xet('8708', ten);
+    check(`8708 ${JSON.stringify(ten)}: không ghép hai bên dấu thành "đĩa phanh", mà hỏi loại phanh`, r.status === 'INSUFFICIENT' && r.factsUsed.brakeKind === undefined && r.factsUsed.vehicleClass === '8704' && r.missingFacts.some((m) => m.attribute === 'brakeKind'), tom(r));
+  }
+  // Ca ngược: cụm nằm trọn một bên dấu, cụm có gạch nối, số thập phân thì vẫn đọc ra.
+  for (const [h, ten, thuocTinh, phaiLa] of [
+    ['8708', 'Đĩa phanh, dùng cho xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Phụ tùng xe tải: đĩa phanh (trước)', 'brakeKind', 'otherBrakePart'], ['8708', 'Đĩa-phanh xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Bộ phanh đĩa (phanh trước), đĩa phanh xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Cụm phanh trống, phanh đĩa cho xe tải', 'brakeKind', 'drumDiscAir'],
+    // Lời phủ định cũng không lan qua dấu câu.
+    ['8708', 'Bánh xe chưa sơn, đã lắp lốp', 'wheelPartKind', 'wheelWithTyre'], ['8708', 'Bánh xe (sơn: chưa), đã lắp lốp', 'wheelPartKind', 'wheelWithTyre'], ['8708', 'Bánh xe chưa có lốp', 'wheelPartKind', 'wheelNoTyre'],
+    ['8708', 'Đĩa phanh xe pick-up', 'vehicleClass', '8704'], ['8536', 'Đui đèn GU5.3', 'lampHolderType', 'compactOrHalogen'], ['8532', 'Tụ điện bù công suất 50/60 Hz', 'capKind', 'power50Hz'], ['8532', 'Tụ điện bù công suất 50-60 Hz', 'capKind', 'power50Hz'],
+  ]) {
+    const r = dt.extractFacts(dt.loadTable(h), { text: ten });
+    check(`${h} "${ten}": ${thuocTinh} đọc ra ${phaiLa}`, r.facts[thuocTinh] === phaiLa && r.source[thuocTinh] === 'detect', JSON.stringify(r.facts));
+  }
+  // Cụm bắc qua dấu câu từ đầu một vế thì vẫn nhận, miễn chữ nói liền không nói điều khác; còn lại thì hỏi chứ không giả định. '' = bảng không tự chốt.
+  for (const [h, ten, exp] of [
+    ['8536', 'Cầu chì (thủy tinh) 10A 250V', '85361012'], ['8708', 'Kính (chắn gió) ô tô con', '87082220'], ['8708', 'Cản (trước) xe tải', '87081090'], ['8708', 'Vô lăng, có túi khí, ô tô con', '87089419'], ['8708', 'Hộp số, đã lắp ráp hoàn chỉnh, dùng cho xe tải', '87084027'],
+    ['8536', 'Đầu nối (BNC) 5A 250V', ''], ['8536', 'Đầu nối\nCáp đồng trục 5A', ''], ['8708', 'Bàn đạp (ly hợp) xe tải', ''], ['8708', 'Nắp (két nước) xe tải', ''], ['8708', 'Gioăng (ống xả) xe tải', ''], ['8708', 'Má phanh xe (tải)', ''], ['8536', 'Aptomat loại hộp / đúc 63A 400V', ''],
+  ]) {
+    const r = xet(h, ten);
+    check(`${h} ${JSON.stringify(ten)} → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', tom(r));
+  }
+  // Dấu giữa hai con số không ngăn: thử trên bản sao đã duyệt của một bảng có cụm "110 22 kv".
+  {
+    const { mkdirSync, writeFileSync, rmSync } = require('fs');
+    const thuMuc = join(process.env.HS_DATA_DIR, 'decision-tables');
+    mkdirSync(thuMuc, { recursive: true });
+    const ban = { ...JSON.parse(readFileSync(join(ROOT, 'data', 'decision-tables', '8504.json'), 'utf8')), verified: true };
+    const [ngan, dai] = Object.keys(ban.inputs[0].detect);
+    ban.inputs[0].optionsVi = { ...ban.inputs[0].optionsVi, [ngan]: 'Loại hộp', [dai]: 'Loại hộp (kín)' }; // ô này là phần đầu của ô kia
+    writeFileSync(join(thuMuc, '8504.json'), JSON.stringify(ban));
+    dt._reset();
+    try {
+      for (const ten of ['Máy biến áp 110/22 kV', 'Máy biến áp 110-22 kV', 'Máy biến áp 110 / 22 kV']) check(`8504 (bản sao đã duyệt) "${ten}": hvBand đọc ra gte110kv`, dt.extractFacts(dt.loadTable('8504'), { text: ten }).facts.hvBand === 'gte110kv');
+      const o = dt.loadTable('8504').inputs[0];
+      for (const [dap, exp] of [['Loại hộp (kín)', dai], ['Loại hộp', ngan], ['Loại hộp, hàng mới', ngan]]) check(`khách bấm ô "${dap}": lấy đúng ô ấy, không lấy ô ngắn hơn có cùng phần đầu`, dt.extractFacts(dt.loadTable('8504'), { text: `Hàng mới\n${o.questionVi}: ${dap}` }).facts[o.attribute] === exp);
+    } finally {
+      rmSync(thuMuc, { recursive: true, force: true }); // còn thư mục là listTables chỉ thấy thư mục này
+      dt._reset();
+    }
+  }
+  // Câu trả lời tự do: so với nhãn và có/không thì không phụ thuộc dấu câu; đọc theo cụm thì vẫn không nối qua dấu.
+  for (const dap of ['Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh)', 'phanh trống, phanh đĩa, phanh hơi, cụm hoàn chỉnh', 'Phanh trong phanh dia phanh hoi cum hoan chinh']) {
+    const r = xet('8708', 'Phanh cho xe tải', { brakeKind: dap });
+    check(`8708 khách trả lời "${dap}" → 87083030`, r.status === 'RESOLVED' && r.hs === '87083030', tom(r));
+  }
+  const oPhanh = dt.loadTable('8708').inputs.find((x) => x.attribute === 'brakeKind');
+  for (const [dap, phaiLa] of [['phanh đĩa, phanh hơi', null], ['phanh dia / phanh hoi', null], ['phanh đĩa. Phanh trước', null], ['đĩa phanh, loại trước', 'otherBrakePart'], ['cụm phanh đĩa, phanh sau', null], ['cụm phanh đĩa, loại sau', 'drumDiscAir']]) {
+    const v = dt.coerceEnumFact(oPhanh, dap);
+    check(`8708 khách trả lời tự do "${dap}" → ${phaiLa || 'chưa hiểu, hỏi lại'}`, v === phaiLa, String(v));
+  }
+  for (const [dap, phaiLa] of [['(có)', 'yes'], ['Có, 2 túi khí', 'yes'], ['(không)', 'no']]) {
+    const r = dt.extractFacts(dt.loadTable('8708'), { facts: { steeringAirbag: dap } });
+    check(`8708 khách trả lời "${dap}" → ${phaiLa}`, r.facts.steeringAirbag === phaiLa && r.source.steeringAirbag === 'explicit', JSON.stringify(r.rejected));
+  }
+
+  // Câu trả lời tới bằng chữ, kèm câu hỏi thật của bảng (Cổng, ERP gửi qua công dụng hay thông số): mọi ô của hai bảng đã duyệt phải về đúng ô đã bấm.
+  // Câu hỏi kể ra mọi lựa chọn, nên đọc cả câu hỏi như lời khách thì quá nửa số ô bị đọc sang ô khác. ERP cắt câu hỏi ở 60, 80, 160 hoặc 200 ký tự.
+  const cat = (x, n) => (x.length > n ? `${x.slice(0, n)}…` : x);
+  const kieuGui = { '<tên câu hỏi>: <ô>': (i, o) => `${i.labelVi}: ${o}`, 'Cho Oz biết: <tên câu hỏi>? <ô>': (i, o) => `Cho Oz biết: ${i.labelVi}? ${o}`, '<câu hỏi>: <ô>': (i, o) => `${i.questionVi}: ${o}`, '<câu hỏi> <ô>': (i, o) => `${i.questionVi} ${o}`,
+    ...Object.fromEntries([60, 80, 160, 200].map((n) => [`<câu hỏi cắt ${n}>…: <ô>`, (i, o) => `${cat(i.questionVi, n)}: ${o}`])) };
+  for (const [h, nen] of [['8536', 'Thiết bị điện 32A'], ['8708', 'Phụ tùng cho xe tải']]) {
+    const cacO = dt.loadTable(h).inputs.flatMap((i) => (dt.optionsViOf(i) || []).map((o) => [i, o]));
+    for (const [kieu, ghep] of Object.entries(kieuGui)) {
+      const sai = cacO.filter(([i, o]) => [`${nen}\n${ghep(i, o.labelVi)}`, `${nen}. OZ rà soát — ${ghep(i, o.labelVi)}. Hàng mới`, `${nen} ${ghep(i, o.labelVi).toLowerCase()}`].some((t) => xet(h, t).factsUsed[i.attribute] !== o.value)).map(([i, o]) => `${i.attribute}=${o.value}`);
+      check(`${h}: ${cacO.length} ô gửi dạng "${kieu}" đều về đúng ô`, cacO.length > 50 && sai.length === 0, sai.join(', '));
+    }
+    // "Không biết" không phải ô "Không": câu hỏi coi như chưa trả lời.
+    const lam = dt.loadTable(h).inputs.filter((i) => i.type === 'enum').flatMap((i) => ['Không biết', 'Không rõ', 'Chưa rõ'].filter((d) => ['explicit', 'detect'].includes(xet(h, `Hàng mới\n${i.questionVi}: ${d}`).factSources[i.attribute])).map((d) => `${i.attribute}: ${d}`));
+    check(`${h}: khách đáp "Không biết", "Không rõ", "Chưa rõ" thì mọi câu hỏi vẫn là chưa biết`, lam.length === 0, lam.join(', '));
+  }
+  // Tên hàng có chữ trùng tên câu hỏi mà phía sau không phải một ô thì là lời khách, để nguyên.
+  for (const [h, ten, exp] of [['8536', 'Thiết bị bảo vệ: chống sét lan truyền 40kA 385V', ['protectorKind', 'surgeArrester']], ['8708', 'Xe tự đổ trên 45 tấn: vành bánh xe', ['dumperOver45t', 'yes']]]) {
+    const r = xet(h, ten);
+    check(`${h} "${ten}": ${exp[0]} đọc ra ${exp[1]}`, r.factsUsed[exp[0]] === exp[1] && r.factSources[exp[0]] === 'detect', tom(r));
+  }
+  check('tên câu hỏi dính liền chữ sau, không có dấu ngăn, thì không phải câu hỏi', xet('8708', 'Vô lăng có lắp cụm túi khí không').factSources.steeringAirbag !== 'explicit');
+  const cDao = dt.loadTable('8536').inputs.find((i) => i.attribute === 'changeOverKind');
+  const oThuong = dt.optionsViOf(cDao).find((o) => o.value === 'generalTransfer').labelVi;
+  for (const dong of [`${cDao.labelVi}: ${oThuong}`, `${cDao.questionVi}: ${oThuong}`, oThuong]) {
+    const r = xet('8536', `Cầu dao đảo chiều 3 pha 32A\n${dong}`);
+    check(`8536 cầu dao đảo chiều, khách chọn chuyển nguồn, gửi "${dong.slice(0, 60)}…" → 85365099, không đè thành 85365095`, r.status === 'RESOLVED' && r.hs === '85365099', tom(r));
+  }
+  const dongDien = dt.loadTable('8536').inputs.find((i) => i.attribute === 'currentA');
+  check('8536 câu hỏi dòng điện có ghi ngưỡng "1000 A": số đọc được là của câu trả lời', xet('8536', `Cầu đấu dây điện\n${dongDien.questionVi}: 10A`).hs === '85369012');
+  // Nhãn đứng trơ, không kèm câu hỏi. Năm nhãn 8708 dưới đây bị đọc ngược từ trước ("Bộ phận khác của két nước" đọc ra két nước hoàn chỉnh): nợ đã biết, chỉ được bớt.
+  const nguoc = dt.listTables().filter((h) => dt.loadTable(h).verified === true).flatMap((h) => dt.loadTable(h).inputs.flatMap((inp) => (dt.optionsViOf(inp) || []).filter((o) => {
+    const r = dt.extractFacts(dt.loadTable(h), { text: o.labelVi });
+    return r.source[inp.attribute] === 'detect' && r.facts[inp.attribute] !== o.value;
+  }).map((o) => `${h} ${inp.attribute}=${o.value}`)));
+  const noDaBiet = ['8708 partKind=seatBeltPart', '8708 partKind=doorArmrest', '8708 radiatorPartKind=otherRadiatorPart', '8708 exhaustKind=exhaustPart', '8708 fuelTankPartKind=otherTankPart'];
+  check('bảng đã duyệt: ngoài năm nhãn nợ đã biết, không nhãn ô chọn nào đứng trơ bị đọc ra giá trị khác', nguoc.every((x) => noDaBiet.includes(x)), nguoc.join(', '));
+
+  const batDau = Date.now();
+  dt.extractFacts(dt.loadTable('8708'), { text: 'phanh đĩa, ( / : ; '.repeat(20000) });
+  check('chữ dài 40.000 từ xen dấu câu: đọc xong dưới 2 giây', Date.now() - batDau < 2000, `${Date.now() - batDau}ms`);
 }
 
 console.log('\n== 8536: dòng điện ghi bằng khoảng ("dưới 16A") được so cả khoảng với ngưỡng, không lấy con số trần (#2958) ==');
@@ -4553,15 +4655,48 @@ check('bác điều luật thắng không dùng (má phanh, "không phải ống
 
 check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !bac(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa'], 'Két nước xe tải'));
 
-// Bánh xe: chữ "có lốp", "kèm lốp" trần nằm lọt trong "chưa có lốp", "không bán kèm lốp" nên không được tự chốt là đã lắp lốp; không chắc thì bảng đứng ngoài.
-for (const [text, exp] of [['Bánh xe ô tô con chưa có lốp', '87087032'], ['banh xe tai chua di kem lop', '87087034'], ['轮毂 未带轮胎 xe tải', '87087034'], ['Bánh xe đã lắp lốp xe tải', '87087023'], ['Bánh xe đã lắp lốp xe tải, có nắp chụp mâm', '87087023'],
-  ['Bánh xe ô tô con chưa bao gồm có lốp', ''], ['Bánh xe tải không bán kèm lốp', ''], ['Bánh xe ô tô con, có lốp: không', '']]) {
-  const r = dt.resolveHeading('8708', { text, parsed: parseCommodityQuery(text) });
-  check(`"${text}" → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
+// Lời phủ định: cụm đứng sau chữ phủ định trong cùng vế thì khách nói KHÔNG có điều đó; phủ định của chữ khác hay của vế khác thì không lan sang. '' = bảng không tự chốt.
+for (const [h, text, exp] of [
+  ['8708', 'Bánh xe ô tô con chưa có lốp', '87087032'], ['8708', 'banh xe tai chua di kem lop', '87087034'], ['8708', '轮毂 未带轮胎 xe tải', '87087034'], ['8708', 'Bánh xe đã lắp lốp xe tải', '87087023'], ['8708', 'Bánh xe đã lắp lốp xe tải, có nắp chụp mâm', '87087023'],
+  ['8708', 'Bánh xe ô tô con chưa bao gồm có lốp', ''], ['8708', 'Bánh xe tải không bán kèm lốp', ''], ['8708', 'Bánh xe ô tô con, có lốp: không', ''], ['8708', 'Vành xe tải lắp cho bánh có lốp 11R22.5', '87087034'], ['8708', 'Mâm xe ô tô con 16 inch cho xe có lốp 205/55R16', '87087032'],
+  // hết vế thì phủ định cũng hết: phẩy, chấm, chấm phẩy, xuống dòng
+  ['8708', 'Mâm xe, nhãn hiệu: không, dùng cho xe tải', '87087034'], ['8708', 'Giảm xóc, hiệu không có, dùng cho xe tải', '87088019'], ['8708', 'Két nước, nhãn hiệu: không có. Dùng cho xe tải', '87089118'], ['8708', 'Két nước mới chưa dùng, loại xe tải', '87089118'],
+  ['8708', 'Hộp số, model: không, dùng cho xe tải 5 tấn', '87084027'], ['8708', 'Hộp số, bảo hành: không\ndùng cho xe tải', '87084027'], ['8708', 'Hop so, hieu: khong, dung cho xe tai', '87084027'], ['8708', 'Cầu xe tải, chưa dùng, loại chưa lắp ráp', '87085013'],
+  ['8708', 'Ly hợp, hiệu: không\nxe khách', '87089390'], ['8708', 'Ly hợp mới, chưa dùng, loại xe tải', '87089370'], ['8708', 'Má phanh mới chưa dùng cho xe tải Hyundai', '87083090'], ['8708', 'ma phanh moi chua dung cho xe tai', '87083090'],
+  // phủ định qua chữ đệm, phủ định rồi khẳng định
+  ['8708', 'Hộp số không phải loại chưa lắp ráp, xe tải', '87084027'], ['8708', 'Hộp số không dùng cho xe con mà dùng cho xe tải', '87084027'], ['8708', 'Két nước không phải của xe con, của xe tải', '87089118'], ['8708', 'Vô lăng xe tải không có túi khí', '87089499'],
+  ['8708', 'Hộp số xe tải không phải dạng CKD', '87084027'], ['8708', 'Hộp số xe tải chưa lắp ráp', '87084013'], ['8708', 'Bánh xe tải không phải loại đã lắp lốp', ''], ['8708', 'Bánh xe tải chưa lắp lốp, không phải bánh đã lắp lốp', '87087034'], ['8708', 'Mâm xe tải không kèm ốc bánh xe', '87087034'],
+  // chữ đệm đứng giữa chữ phủ định và cụm: gắn, được, là, bộ, cụm
+  ['8536', 'Dây dẫn điện lõi đồng 24V, chưa gắn đầu nối', ''], ['8536', 'Cáp điện bọc nhựa 300V, chưa được gắn đầu nối', ''], ['8405', 'Đầu đốt lò nung dùng khí, không là bộ phận riêng lẻ của đầu đốt', ''],
+  ['8708', 'Hộp số xe tải không kèm bộ ly hợp', '87084027'], ['8505', 'Cuộn phanh nam châm điện, không phải cụm phanh điện từ hoàn chỉnh', ''],
+  // nhập rời từng chi tiết là chưa lắp ráp, dù trong tên còn nói tháo từ xe cũ hay chưa lắp lên xe
+  ['8708', 'Hộp số, chưa lắp hoàn chỉnh, dùng cho xe tải', '87084013'], ['8708', 'Hộp số xe tải, các chi tiết chưa lắp ráp vào nhau', '87084013'], ['8708', 'Cầu sau xe tải, các chi tiết chưa lắp ráp vào nhau', '87085013'], ['8708', 'Hộp số xe tải, linh kiện chưa lắp ráp lên nhau', '87084013'],
+  ['8708', 'Hộp số xe tải, đã tháo thành chi tiết', '87084013'], ['8708', 'Cầu sau xe tải, đã tháo thành chi tiết', '87085013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ, đã tháo thành chi tiết', '87084013'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe, dạng CKD', '87084013'],
+  ['8708', 'Hộp số xe tải dạng linh kiện rời, hàng tháo rời từ xe cũ', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ, dạng chi tiết rời', '87084013'], ['8708', 'Cầu sau xe tải hàng tháo rời từ xe cũ, chưa lắp ráp', '87085013'],
+  // NỢ, có từ trước: sáu tên dưới là hộp số, cầu xe nguyên cụm (đúng ra 87084027, 87085027) mà bảng đọc ra chưa lắp ráp. Thêm cụm dài để cứu thì chính cụm ấy đè mất "dạng CKD", "chi tiết rời" ở các tên trên.
+  ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời khỏi xe', '87084013'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe', '87084013'],
+  ['8708', 'Cầu sau xe tải, hàng tháo rời từ xe cũ', '87085013'], ['8708', 'Cầu sau xe tải, hàng tháo rời khỏi xe', '87085013'], ['8708', 'Cầu sau xe tải chưa lắp ráp lên xe', '87085013'],
+  // bảng nháp cũng vậy, dù cụm ở đó còn được khớp xuyên dấu câu
+  ['7318', 'Bu lông M6, có ren, không có vòng đệm đi kèm, đầu tròn, đường kính ngoài thân 6mm, dài 15.5mm', '73181510'], ['7318', 'Vít đầu dù,ko phải vít đầu vuông, ko phải vít tự hãm, ko dùng cho gỗ, đã được ren, đường kính 10mm, dài 30mm', '73181510'],
+  ['8536', 'Contactor 25A 220V, công tắc ngắt mạch tự động, không phải loại hộp đúc', ''],
+]) {
+  const r = dt.resolveHeading(h, { text, parsed: parseCommodityQuery(text) });
+  check(`${h} ${JSON.stringify(text)} → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
 }
 {
+  const doc = (h, text, a) => { const r = dt.extractFacts(dt.loadTable(h), { text }); return r.source[a] === 'detect' ? r.facts[a] : null; };
+  // Chữ giống chữ phủ định mà không phải: "chứa", "sữa chua" trong câu có dấu; "không khí"; "chân không", "hàng không".
+  for (const [text, a, exp] of [['Thùng chứa xe tải', 'vehicleClass', '8704'], ['Giá chứa pickup', 'vehicleClass', '8704'], ['Phụ tùng chua xe tải', 'vehicleClass', '8704'], ['Bơm chân không loại xe tải', 'vehicleClass', '8704'], ['Phụ tùng hàng không, xe tải', 'vehicleClass', '8704'], ['Phụ tùng không phải xe tải', 'vehicleClass', null], ['Má phanh, không dùng cho xe tải', 'vehicleClass', null], ['Má phanh ô tô con, không dùng cho xe ô tô tải', 'vehicleClass', '8703'], ['Má phanh xe tải, không dùng cho xe ô tô con', 'vehicleClass', '8704'], ['Má phanh, không dùng cho xe ô tô con', 'vehicleClass', null], ['Hàng không dùng cho xe tải', 'vehicleClass', null], ['Bơm chân không dùng cho xe tải', 'vehicleClass', '8704'], ['Phụ tùng không bao gồm: xe tải', 'vehicleClass', null], ['phu tung khong dung cho xe tai', 'vehicleClass', null]]) {
+    check(`8708 "${text}": ${a} ${exp ? `đọc ra ${exp}` : 'không đọc ra'}`, doc('8708', text, a) === exp, String(doc('8708', text, a)));
+  }
+  check('bảng nháp 8412 "không khí nén": "không" thuộc về "không khí", vẫn đọc ra khí nén', doc('8412', 'Bộ phận động cơ dùng không khí nén', 'partsFor') === 'other');
+  check('bảng nháp vẫn khớp cụm bắc qua dấu câu, kể cả từ giữa vế', doc('8412', 'Bộ phận động cơ khí, nén', 'partsFor') === 'other');
+  check('"hàng không" không phải lời phủ định; chữ Hán 无, 不 đứng trước cụm thì phải', doc('8708', 'Hàng không xe tải: má phanh', 'vehicleClass') === '8704' && doc('8536', '空气开关 无漏电保护 32A', 'switchType') === null && doc('8536', '空气开关 漏电保护 32A', 'switchType') === 'residualCurrentAuto');
+  check('câu gõ không dấu: "chua co" là "chưa có"', doc('8708', 'Vo lang o to con chua co tui khi', 'partKind') === 'steering' && doc('8708', 'Vo lang o to con co tui khi', 'partKind') === null);
   const banhXe = dt.loadTable('8708').inputs.find((i) => i.attribute === 'wheelPartKind'); const dap = (v) => dt.coerceEnumFact(banhXe, v);
-  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp" là đã lắp', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre', [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp')].join());
+  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp" là đã lắp; "không phải loại đã lắp lốp" thì hỏi lại', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre' && dap('không phải loại đã lắp lốp') === null, [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp'), dap('không phải loại đã lắp lốp')].join());
+  const t0 = Date.now(); dt.resolveHeading('8708', { text: `${'chưa có '.repeat(20000)}lốp` }); dt.resolveHeading('8708', { text: 'không bán kèm lốp '.repeat(10000) }); dt.resolveHeading('8708', { text: '轮毂不带轮胎'.repeat(20000) }); dap('chưa có lốp '.repeat(13000));
+  check('chữ dài 40.000 từ phủ định lặp vẫn đọc dưới 2 giây', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 }
 
 if (failed) {

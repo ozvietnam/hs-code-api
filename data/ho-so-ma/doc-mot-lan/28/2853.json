@@ -3202,11 +3202,11 @@
       "id": "pb:2853:1",
       "nut": "bieu:2853",
       "nhom": "2853",
-      "loaiMoHo": "SOAT_5_LUAT_NGUONG_SO_VE",
-      "cauHoi": "Cửa nhóm 28.53: bản nháp đặt hs:bieu:2853:8202 (kieu: 'SO', nguong: 'hs:chuong:28:7403', hàm lượng phospho > 15% trong đồng phosphua) ở cùng vế ve: 0 với hs:bieu:2853:8201, làm công thức VÀ (AND) đòi hỏi MỌI sản phẩm thuộc 28.53 (nước cất, nước khử khoáng, không khí hóa lỏng, khí nén, cyanogen chloride, hỗn hống kim loại cơ bản, phosphua khác) đều phải chứa trên 15% phospho?",
+      "loaiMoHo": "NGUONG_PHAN_LOAI",
+      "cauHoi": "Mức phospho trên 15 phần trăm theo trọng lượng nêu tại Chú giải 7 Chương 28 áp cho mọi hàng thuộc nhóm 28.53 hay chỉ cho đồng phosphua?",
       "cachHieu": [
-        "Bản nháp đặt cả hs:bieu:2853:8201 (phạm vi toàn nhóm 28.53) và hs:bieu:2853:8202 (ngưỡng > 15% P của đồng phosphua) ở cùng ve: 0 trên nút bieu:2853.",
-        "Theo ADR-0007 (các điều kiện cùng ve là phép VÀ) và Chú giải 7 Chương 28 (chuong:28:cg:7#1), ngưỡng > 15% phospho (hs:chuong:28:7403) CHỈ áp dụng riêng cho đồng phosphua (phosphor copper). Phải tách đồng phosphua sang một vế riêng (ví dụ ve: 1: đồng phosphua VÀ hs:chuong:28:7403), tách biệt khỏi vế ve: 0 của các sản phẩm khác thuộc nhóm 28.53 (kèm loại trừ đồng phosphua <= 15% P sang Chương 74)."
+        "Cách hiểu 1: chỉ áp cho đồng phosphua (phosphor copper). Nước cất, khí hóa lỏng, khí nén, hỗn hống và các phosphua khác thuộc nhóm 28.53 không phải xét mức này.",
+        "Cách hiểu 2: mọi hàng của nhóm 28.53 đều phải chứa trên 15 phần trăm phospho."
       ],
       "canCu": [
         {
@@ -3218,34 +3218,6 @@
           "idCau": "chuong:28:cg:7#1",
           "trich": "7. Nhóm 28.53 bao gồm đồng phosphua (phosphor copper) có chứa trên 15% tính theo trọng lượng của phospho.",
           "vanTay": "cdae269e6feab572aea1f6c7444ea6dca14b996133dfd0df5e646bba83925aeb"
-        }
-      ]
-    },
-    {
-      "id": "pb:2853:2",
-      "nut": "bieu:28539090",
-      "nhom": "2853",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_1_2_KETQUA",
-      "cauHoi": "Nhóm 28.53: (1) cửa nhóm bieu:2853 có 0 điều kiện loại trừ (phu: true) dù tên nhóm bieu:2853#1 loại tường minh 'trừ phosphua sắt' và 'trừ hỗn hống của kim loại quý'; (2) dòng '- - Loại khác' 2853.90.90 chèn danh sách ví dụ cấp nhóm vào cauHoi; (3) dòng 2853.90.10 ('- - Nước khử khoáng') đánh ketQua: 'ĐÚNG' dù có mo: 'NGHIA_THUONG'?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện phu: true tại bieu:2853, chèn danh sách sản phẩm cấp nhóm ('như phosphua, nước cất, không khí hóa lỏng, khí nén, hỗn hống kim loại cơ bản...') vào cauHoi của hs:bieu:28539090:8201, và đánh ketQua: 'ĐÚNG' cho 2853.90.10 và 2853.90.90 dù 2853.90.10 mang mo: 'NGHIA_THUONG'.",
-        "Theo Luật 1, Luật 2 và chuẩn ketQua M-82: phải bổ sung các điều kiện loại trừ ngoại nhóm (ve: 0, phu: true) tại bieu:2853 đối với phosphua sắt (72.02), đồng phosphua <= 15% P (Chương 74), hỗn hống kim loại quý (28.43) và nước uống/nước khoáng thông thường (22.01); gỡ danh sách ví dụ cấp nhóm khỏi cauHoi của dòng '- - Loại khác' 2853.90.90; và đồng bộ mo/ketQua cho 2853.90.10 và dòng phần bù 2853.90.90."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2853#1",
-          "trich": "Phosphua, đã hoặc chưa xác định về mặt hóa học, trừ phosphua sắt; các hợp chất vô cơ khác (bao gồm nước cất hoặc nước khử độ dẫn hoặc các loại nước tinh khiết tương tự); khí hóa lỏng (đã hoặc chưa loại bỏ khí hiếm); khí nén; hỗn hống, trừ hỗn hống của kim loại quý",
-          "vanTay": "f283005653548b8921edeeb994d7b9d433d2a1e91d80b6936e0e7c9e9d8c21cd"
-        },
-        {
-          "idCau": "bieu:28539010#1",
-          "trich": "- - Nước khử khoáng",
-          "vanTay": "9cc91072720778d163d8d3f23d53618641c4471d1d4765d99544474c78a61827"
-        },
-        {
-          "idCau": "bieu:28539090#1",
-          "trich": "- - Loại khác",
-          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
         }
       ]
     }

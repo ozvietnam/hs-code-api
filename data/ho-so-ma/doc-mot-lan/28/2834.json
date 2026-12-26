@@ -4464,39 +4464,5 @@
       "ghiChu": "Tên đồng nghĩa của kali nitrat (KNO3) nêu trong chú giải nhóm 28.34"
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2834:1",
-      "nut": "bieu:283429",
-      "nhom": "2834",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_1_3",
-      "cauHoi": "Nhóm 28.34: bản nháp đặt mệnh đề loại trừ ngoại nhóm '(và trừ natri nitrat, amoni nitrat thuộc Chương 31)' tại nút con 6 số bieu:283429 (vi phạm Luật 2), đồng thời kéo danh sách ví dụ CGCT vào tapDu và cauHoi của 2834.29 và 2834.29.90 (vi phạm Luật 1 & Luật 3)?",
-      "cachHieu": [
-        "Bản nháp đưa loại trừ natri nitrat và amoni nitrat sang Chương 31 vào cauHoi của nút con hs:bieu:283429:8201, đồng thời liệt kê ví dụ nitrat từ CGCT (magie, canxi, sắt, coban, niken, đồng, stronti, cadimi, bari, chì) trong tapDu không có tapDuNguon của 2834.29 và 2834.29.90.",
-        "Theo Luật 2, loại trừ amoni nitrat và natri nitrat sang Chương 31 (nhóm 31.02 hoặc 31.05 theo nhom:2834:ct:9#1 và chuong:28:cg:3:c#1) là loại trừ ngoại nhóm, bắt buộc đặt duy nhất ở cửa nhóm 4 số bieu:2834 (ve: 0, phu: true), cấm đặt ở nút con 6 số bieu:283429; đồng thời phải gỡ ví dụ CGCT và tapDu giả khỏi 2834.29 và 2834.29.90 theo Luật 1 & Luật 3."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:283429#1",
-          "trich": "- - Loại khác:",
-          "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
-        },
-        {
-          "idCau": "bieu:28342990#1",
-          "trich": "- - - Loại khác",
-          "vanTay": "7d77cf3b522f1099a494bb7ce724429be0389117f51e2cf39130239384241e4f"
-        },
-        {
-          "idCau": "nhom:2834:ct:9#1",
-          "trich": "Ngoài các loại trừ đã nêu trong phần giới thiệu ở Phân Chương này, nhóm này bao gồm nitrat, các muối kim loại của axit HNO3 (nhóm 28.08), trừ amoni nitrat và natri nitrat, tinh khiết hoặc không tinh khiết (nhóm 31.02 hoặc 31.05). (Xem các loại trừ khác dưới đây).",
-          "vanTay": "983b2e2e73d4ae83e1ec1eab9da372015bf431d0dadaebbab01c3db07efc4414"
-        },
-        {
-          "idCau": "chuong:28:cg:3:c#1",
-          "trich": "(c) Các sản phẩm nêu tại Chú giải 2, 3, 4 hoặc 5 của Chương 31;",
-          "vanTay": "606835a843a3252ed7c0524b92a191dcf5e060ec6c3b30996e53830eb875178e"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

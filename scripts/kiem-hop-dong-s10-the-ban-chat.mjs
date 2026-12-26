@@ -14,7 +14,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { GOC, doc, docJson, co, boKiem, coTrongDoan } from './lib-luat.mjs';
 import { dungAnhXa, gomTenDuKien } from './ban-chat/dung-anh-xa.mjs';
-import { cacNhom, dungTheChoNhom, xacNhanKhongDung, xacNhanCoDung } from './ban-chat/kho-the.mjs';
+import { cacNhom, dungTheChoNhom, xacNhanKhongDung, xacNhanCoDung, netHaiPhieu } from './ban-chat/kho-the.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('kiem-hop-dong-s10-the-ban-chat');
@@ -129,10 +129,11 @@ for (const ca of mau.the) {
     kiem(`Chặng 3: thẻ ${ca.nhom} — không bắt nhầm "${cacCum.join('", "')}" vào nét ${net}`, cacCum.every((c) => !thay.includes(c)), `thấy: ${thay.join(', ')}`);
   }
   for (const net of ca.netChuaThay || []) {
-    // Máy không thấy nét này. Chỉ lời người soát đã ký trong kho mới được đổi nó thành KHONG_DUNG.
+    // Máy không thấy nét này. Chỉ lời người soát đã ký, hoặc câu chú giải Chương kiểm nguyên văn (chuGiai), mới được đổi trạng thái.
     const daKy = Boolean((xacNhanKhongDung()[ca.nhom] || {})[net]);
     const chiRa = Boolean((xacNhanCoDung()[ca.nhom] || {})[net]);
-    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} máy chưa thấy, chỉ đổi trạng thái khi người soát đã ký`, the.net[net].trangThai === (chiRa ? 'CO' : daKy ? 'KHONG_DUNG' : 'CHUA_THAY') && the.netChuaThay.includes(net) === !(daKy || chiRa));
+    const cg = Boolean(((netHaiPhieu()[ca.nhom] || {})[net] || {}).chuGiai);
+    kiem(`Chặng 3: thẻ ${ca.nhom} — nét ${net} máy chưa thấy, chỉ đổi trạng thái khi người soát đã ký hoặc chú giải Chương nêu rõ`, the.net[net].trangThai === (chiRa || cg ? 'CO' : daKy ? 'KHONG_DUNG' : 'CHUA_THAY') && the.netChuaThay.includes(net) === !(daKy || chiRa || cg));
   }
   // Ca ngược của người soát: chữ luật có nét này, máy không nhận ra. Thẻ được phép ghi CO hoặc CHUA_THAY, cấm ghi KHONG_DUNG.
   for (const net of ca.netKhongDuocGhiKhongDung || []) {

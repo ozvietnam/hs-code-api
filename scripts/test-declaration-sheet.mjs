@@ -176,6 +176,12 @@ check('khóa đã bổ sung không gửi AI rút lại', !(lastExtractUser?.need
   check('model câu mô tả bị loại, mã giữ', !plausibleValue('modelNumber', 'Bộ lọc nước Starry Silver bốn tốc độ') && plausibleValue('modelNumber', 'YLD-417') && plausibleValue('modelNumber', 'loại 86'));
 }
 
+// 3d2. Phần chính sách của phiếu nói cùng mức với /api/tax: iot dùng nhiều việc thì lưu ý, hỏi công dụng (#3229)
+{
+  const iot = (await buildDeclarationSheet({ titleZh: '工业碘', specsZh: [{ key: '用途', value: '工业' }], hsCode: '28012000' })).json.policy;
+  check('phiếu khai 28012000: chính sách là lưu ý, hỏi hàng dùng để làm gì', iot?.policyLevel === 'NOTICE' && iot.policyLines.some((l) => /cần biết hàng dùng để làm gì/.test(l.text)), JSON.stringify(iot));
+}
+
 // 3e. Review 05/10/2026 — các lỗi đã sửa
 {
   const saved = llmTier.callLLMJson;

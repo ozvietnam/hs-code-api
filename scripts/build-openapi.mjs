@@ -339,7 +339,7 @@ const TAX_RESPONSE = {
         table: { type: 'object', description: 'Chỉ có { verified: false } khi bảng trích chưa xác minh bản gốc' },
       } },
     },
-    reviewByName: { type: 'boolean', description: 'true = có ít nhất một dòng chuyên viên phải xem: khớp THEO TÊN (policyByName), hoặc dòng NOTICE chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng ("chỉ khi hàng là: Động cơ điện phòng nổ") mà máy chưa đối chiếu được, hoặc dòng NOTICE ghi "chưa đối chiếu điều kiện áp dụng". Dòng đó cũng có reviewByName=true; hasActionablePolicy=true, ERP hiện "chuyên viên kiểm" chứ không phải cờ đỏ.' },
+    reviewByName: { type: 'boolean', description: 'true = có ít nhất một dòng chuyên viên phải xem: khớp THEO TÊN (policyByName), hoặc dòng NOTICE chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng ("chỉ khi hàng là: Động cơ điện phòng nổ") mà máy chưa đối chiếu được, hoặc dòng NOTICE ghi "chưa đối chiếu điều kiện áp dụng", hoặc dòng "Có thể: phải…" của bảng ghi theo nhóm 4, 6 số, hoặc dòng "Căn cứ cũ…" mà bảng mới chưa trả lời. Dòng đó cũng có reviewByName=true; hasActionablePolicy=true, ERP hiện "chuyên viên kiểm" chứ không phải cờ đỏ.' },
     policyByName: {
       type: 'array',
       description: 'Cờ theo tên gọi (CEO 08/10/2026): văn bản không có bảng mã HS (data/policy-name-rules.json) hoặc dòng không mã trong sổ cộng đồng khớp cụm từ vào tên dòng biểu thuế / `name` / `purpose`, lọc theo chương. Không khẳng định mã thuộc diện — luôn kèm canCu để NV kiểm.',
@@ -355,7 +355,7 @@ const TAX_RESPONSE = {
     tariff: { type: 'object', description: 'effectiveDate, lastCheckedAt, freshness (OK/DUE/...), noteVi' },
     breadcrumb: {
       type: 'object',
-      description: 'Đường dẫn phân cấp nguyên văn tiếng Việt (duongDanNguyenVan.vi, trail, levels[]), và isResidual; với dòng "Loại khác" có thêm scopeVi (chữ AI, chỉ gợi ý — kèm `nguonLoaiTruong` {scopeVi: "AI_CHUA_KIEM"} và `ghiChuNguonLoai`; không dùng làm căn cứ khai báo).',
+      description: 'Đường dẫn phân cấp nguyên văn tiếng Việt (duongDanNguyenVan.vi, trail, levels[]), và isResidual (dòng "Loại khác").',
     },
   },
 };
@@ -485,8 +485,8 @@ const paths = {
         'Mỗi kết quả có thể kèm: `precedent` (cụm từ này đã được khai bao nhiêu lần trong ' +
         'tờ khai đã thông quan, kèm mức tập trung), `tradeTerm` (mục từ điển tên thương mại ' +
         'đã khớp — ĐỌC `appliesWhenVi` trước khi dùng, vì mã đúng thường phụ thuộc khổ, dạng ' +
-        'hoặc thành phần), `breadcrumb` (Phần → Chương → Nhóm → Phân nhóm; với mã tên là ' +
-        '"Loại khác" thì `scopeVi` là phạm vi (chữ AI chưa kiểm, kèm `nguonLoaiTruong` = AI_CHUA_KIEM + `ghiChuNguonLoai`, chỉ gợi ý, không làm căn cứ), và `vatReduction` (`eligible: false` nghĩa là KHÔNG được giảm VAT theo ' +
+        'hoặc thành phần), `breadcrumb` (Phần → Chương → Nhóm → Phân nhóm), và ' +
+        '`vatReduction` (`eligible: false` nghĩa là KHÔNG được giảm VAT theo ' +
         'NĐ 174/2025 — khai 8% sẽ bị truy thu). ' +
         'Cấp response còn có `avoidedCodes` (mã đã bị loại khỏi kết quả vì là bẫy nhầm lẫn, ' +
         'kèm lý do), `clarifyingQuestionsVi` (dữ kiện còn thiếu để chốt mã), `formWarning` ' +

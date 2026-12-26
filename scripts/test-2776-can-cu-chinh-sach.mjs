@@ -2,6 +2,10 @@
 // Tất định, không mạng, không ghi data/.
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const require = createRequire(import.meta.url);
 delete process.env.HS_CAN_CU_DA_THAY;
@@ -16,7 +20,30 @@ const dong = (t, re) => (t.policyLines || []).filter((l) => re.test(l.text || ''
 // ── coBangMa: biết bảng mã của văn bản đã nạp / đã đối chiếu chưa ──────────────────────────────────────────────────
 check('coBangMa 36/2026/TT-BKHCN (bảng đã nạp)', P.coBangMa('36/2026/TT-BKHCN') === true);
 check('coBangMa văn bản không có ⇒ false', P.coBangMa('99/9999/TT-XYZ') === false);
-check('coBangMa daDoiChieu: bảng 01/2024/TT-BNNPTNT chưa đối chiếu bản gốc ⇒ false; 33/2026/TT-BCT đã đối chiếu 12/2026 ⇒ true', P.coBangMa('01/2024/TT-BNNPTNT') === true && P.coBangMa('01/2024/TT-BNNPTNT', { daDoiChieu: true }) === false && P.coBangMa('33/2026/TT-BCT', { daDoiChieu: true }) === true);
+const idx01 = JSON.parse(fs.readFileSync(require('../lib/data-paths.js').dataReadPath('plhq-hs-index.json'), 'utf8'));
+const bang01ChuaDoiChieu = (idx01.documents || []).some((d) => /01\/2024\/TT-BNNPTNT/i.test(d.soHieu || '') && d.table?.verified === false);
+let chuaDoiChieuGiaLapOk = false;
+if (!bang01ChuaDoiChieu) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'co-bang-ma-'));
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'plhq-hs-index.json'), JSON.stringify({
+      documents: [{ soHieu: '01/2024/TT-BNNPTNT', table: { verified: false }, rows: [{ hs: '01012100', loaiTacDong: 'KHAC' }] }],
+    }));
+    const raw = execFileSync(process.execPath, ['-e', "const p=require('./lib/plhq-registry.js');console.log(JSON.stringify([p.coBangMa('01/2024/TT-BNNPTNT'),p.coBangMa('01/2024/TT-BNNPTNT',{daDoiChieu:true})]))"], { env: { ...process.env, HS_DATA_DIR: tmpDir }, encoding: 'utf8' });
+    const [co, da] = JSON.parse(raw.trim());
+    chuaDoiChieuGiaLapOk = co === true && da === false;
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+check(
+  'coBangMa daDoiChieu: bảng verified=false ⇒ false khi daDoiChieu=true; bảng đã đối chiếu (33/2026/TT-BCT, 01/2024 từ dist-2026-12-26.2+) ⇒ true',
+  P.coBangMa('01/2024/TT-BNNPTNT') === true
+    && P.coBangMa('01/2024/TT-BNNPTNT', { daDoiChieu: true }) === !bang01ChuaDoiChieu
+    && (bang01ChuaDoiChieu || chuaDoiChieuGiaLapOk)
+    && P.coBangMa('33/2026/TT-BCT', { daDoiChieu: true }) === true,
+  { bang01ChuaDoiChieu, chuaDoiChieuGiaLapOk, co01: P.coBangMa('01/2024/TT-BNNPTNT', { daDoiChieu: true }) },
+);
 
 // ── Cờ TẮT quay lui (tắt cả HS_CAN_CU_DA_THAY và HS_CHINH_SACH_MO_TA_HEP) ───────────────────────────────────────
 process.env.HS_CAN_CU_DA_THAY = 'off';

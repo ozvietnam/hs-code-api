@@ -1380,7 +1380,7 @@ module.exports = async function handler(req, res) {
       // ?hs=10011100 → procedures applicable to this HS code (kèm ?condition=used|new cho Chương 84/85 theo QĐ 18/2019/QĐ-TTg)
       if (hs) {
         const hsClean = String(hs).replace(/\D/g, '').slice(0, 8);
-        let procedures = getProceduresForHs(hs);
+        let procedures = getProceduresForHs(hs, { choNguoiDoc: true }); // cùng mức với /api/tax
         const evalUsed = danhGiaMayMocQuaSuDung(hsClean, rawCondition);
         const hasCondition = rawCondition !== undefined && String(rawCondition).trim() !== '';
         const condQuery = hasCondition ? `&condition=${encodeURIComponent(String(rawCondition).trim())}` : '';

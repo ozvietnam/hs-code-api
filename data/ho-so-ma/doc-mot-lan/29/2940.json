@@ -1562,29 +1562,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:29:4",
-      "nut": "bieu:2940",
-      "nhom": "2940",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_4_KHONG_CANH_TRANH",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 4 — SỬA] Tại 2940.json, Người đọc đưa nhóm 17.01 (Đường mía hoặc đường củ cải và đường sucroza tinh khiết về mặt hóa học) vào khongCanhTranh với lý do \"có bản chất hàng hóa khác biệt hoàn toàn\", dù chính lời văn bieu:2940#1 và nhom:2940:ct:4#1 loại trừ đích danh đường sucroza tinh khiết về mặt hóa học sang nhóm 17.01 (tương tự, 163 mục khongCanhTranh trong Chương 29 dùng cùng mẫu câu khẳng định không giao thoa mà thiếu câu luật chứng minh, kể cả các cặp có giao thoa như 2937 vs 3707/1302, 2939 vs 1302/1211, 2915 vs 1702/2208). Có phải chuyển 17.01 sang canhTranh của 29.40 và soát lại các mục khongCanhTranh thiếu câu luật không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 4): Phải chuyển nhóm 17.01 từ khongCanhTranh sang canhTranh của nhóm 29.40 kèm câu phân ranh nguyên văn từ bieu:2940#1 và nhom:2940:ct:4#1 (đồng thời gắn loại trừ phu: true tại cửa bieu:2940); rà soát toàn bộ 163 mục khongCanhTranh trong Chương 29 để loại bỏ câu khẳng định cảm tính \"khác biệt hoàn toàn\" và chuyển các nhóm thực sự có ranh giới pháp lý sang canhTranh.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ 17.01 trong khongCanhTranh của 29.40 vì 17.01 nằm ở Chương 17 còn 29.40 nằm ở Chương 29."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2940#1",
-          "trich": "Đường, tinh khiết về mặt hóa học, trừ sucroza, lactoza, mantoza, glucoza và fructoza; ete đường, axetal đường và este đường, và muối của chúng, trừ các sản phẩm thuộc nhóm 29.37, 29.38 hoặc 29.39",
-          "vanTay": "6f48c40589e66be46484cef65f817e46653eb9da599f7d95322f5cbd75a56a28"
-        },
-        {
-          "idCau": "bieu:1701#1",
-          "trich": "Đường mía hoặc đường củ cải và đường sucroza tinh khiết về mặt hóa học, ở thể rắn",
-          "vanTay": "e5115eb02de8f7201d531a67a9c81fac4dbea816e1a64bd7469fc51d460d3194"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

@@ -1063,6 +1063,9 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     let nhanh = Infinity; let kq;
     for (let i = 0; i < 5; i += 1) { const t = performance.now(); kq = chenDieuKhachKhai(cauMay, { declaration: { tinhTrang: 'Đã qua sử dụng' }, body: nang, hsCode: van.hsCode, thieu: [] }); nhanh = Math.min(nhanh, performance.now() - t); }
     check('#2956 bước nối: 5.000 thuộc tính, 40 khoá dài 40.000 ký tự, câu 5.000 mục, không phình thời gian (dưới 1 giây); câu không có đuôi thì mẩu nằm cuối', nhanh < 1000 && kq.composed.fullText === `${cau5000}; Kích thước: 20x15x10cm; NSX: SMC`, `${nhanh.toFixed(1)} ms`);
+    // Nơi in cho người đọc nói mã 28012000 (iot) là "cần chuyên viên kiểm"; lời nhắc AI giữ cờ và mức trong máy (#3229).
+    const { nhac: nhacIot } = await chay(describeProduct, { hsCode: '28012000', productName: 'Iot công nghiệp' }, { tenHang: 'Iot công nghiệp' });
+    check('#3229 lời nhắc /api/describe của 28012000 giữ mức trong máy: requiresLicense true, severity HIGH', /"requiresLicense":\s*true/.test(nhacIot) && /"severity":\s*"HIGH"/.test(nhacIot), nhacIot.match(/"(?:requires\w+|severity)":[^,]*/g));
   } finally {
     llmTier.callLLMJson = goc;
   }

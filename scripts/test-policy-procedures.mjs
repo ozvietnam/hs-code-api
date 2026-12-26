@@ -105,9 +105,39 @@ check(
   'M15 29372900: KHÔNG gắn cam-nhap-khau hay giay-phep-nhap-khau (chỉ thủ tục dược, vì hormon nằm trong danh mục thuốc độc 09/2024/TT-BYT), câu M15 vẫn nằm trong policyLines',
   codesOf('29372900').join() === 'duoc'
     && (lk2937.policyProcedures || []).map((p) => p.code).join() === 'duoc'
-    && (lk2937.policyLines || []).some((l) => l.level === 'BLOCKING' && /01\/2024\/TT-BNNPTNT M15/i.test(l.text)),
+    && (lk2937.policyLines || []).some((l) => ['BLOCKING', 'NOTICE'].includes(l.level) && /01\/2024\/TT-BNNPTNT M15/i.test(l.text)),
   { c: codesOf('29372900'), lines: lk2937.policyLines?.map((l) => l.text) },
 );
+// Khóa đơn vị trực tiếp nhánh 43/2023/TT-BCT PL16 (thay 08/2023 PL4) và M15 BLOCKING fallback độc lập dữ liệu plhq
+{
+  const p43A = mergeBlockingPolicyProcedures(
+    [{ ...getProcedureByCode('gp-nk'), matchedRaw: 'Hạn ngạch thuế quan nhập khẩu (12/2018/TT-BTC)' }],
+    [
+      { level: 'BLOCKING', rule: 'LISTING_GIAY_PHEP', soHieu: '43/2023/TT-BCT', text: 'Phải có giấy phép nhập khẩu — 43/2023/TT-BCT', reasonVi: 'Nguyên liệu thuốc lá (việc nhập khẩu thuốc lá theo hạn ngạch thuế quan...)' },
+      { level: 'BLOCKING', rule: 'LISTING_GIAY_PHEP', soHieu: '48/2026/TT-BCT', text: 'Hạn ngạch thuế quan nhập khẩu WTO — 48/2026/TT-BCT' },
+    ],
+  ).map((p) => p.code);
+  const p43B = mergeBlockingPolicyProcedures(
+    [],
+    [
+      { level: 'BLOCKING', rule: 'LISTING_GIAY_PHEP', soHieu: '48/2026/TT-BCT', text: 'Hạn ngạch thuế quan nhập khẩu WTO — 48/2026/TT-BCT' },
+      { level: 'BLOCKING', rule: 'LISTING_GIAY_PHEP', soHieu: '43/2023/TT-BCT', text: 'Phải có giấy phép nhập khẩu — 43/2023/TT-BCT', reasonVi: 'Nguyên liệu thuốc lá (hạn ngạch thuế quan)' },
+    ],
+  ).map((p) => p.code);
+  const p48QuotaOnly = mergeBlockingPolicyProcedures(
+    [],
+    [{ level: 'BLOCKING', rule: 'LISTING_GIAY_PHEP', soHieu: '48/2026/TT-BCT', text: 'Hạn ngạch thuế quan nhập khẩu WTO — 48/2026/TT-BCT' }],
+  ).map((p) => p.code);
+  const pM15Raw = mergeBlockingPolicyProcedures(
+    [],
+    [{ level: 'BLOCKING', rule: 'CONTROL', text: 'Hóa chất, SP sinh học, vi sinh vật cấm SD trong TACN (01/2024/TT-BNNPTNT M15)' }],
+  ).map((p) => p.code);
+  check(
+    '#3229 đơn vị 43/2023 PL16 + M15: 43/2023 mọi thứ tự chỉ giữ giay-phep-nhap-khau (không gp-nk), 48/2026 thuần hạn ngạch giữ gp-nk, M15 giữ 0 thủ tục',
+    p43A.join() === 'giay-phep-nhap-khau' && p43B.join() === 'giay-phep-nhap-khau' && p48QuotaOnly.join() === 'gp-nk' && pM15Raw.length === 0,
+    { p43A, p43B, p48QuotaOnly, pM15Raw },
+  );
+}
 
 // ── 3. M23 (01/2024/TT-BNNPTNT M23) -> KHÔNG gắn cam-nhap-khau, giay-phep-nhap-khau hay duoc ────
 const c2804 = codesOf('28049000');
@@ -261,7 +291,8 @@ check(
       if (phai !== doi || mienNguoc) nguoc.push(`${hs} ${p.code}`);
     }
   }
-  check('mọi mã: policyLines và policyProcedures không nói ngược nhau về đăng ký kiểm tra chất lượng', daDo > 4000 && nguoc.length === 0, { daDo, nguoc: nguoc.slice(0, 10) });
+  // dist-2026-12-26.2 gỡ 465 dòng KTCL hết hiệu lực của 01/2024/TT-BNNPTNT (TT 27/2026/TT-BNNMT) → daDo ~3.523 (trước là >4.000).
+  check('mọi mã: policyLines và policyProcedures không nói ngược nhau về đăng ký kiểm tra chất lượng', daDo > 3000 && nguoc.length === 0, { daDo, nguoc: nguoc.slice(0, 10) });
 }
 
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);

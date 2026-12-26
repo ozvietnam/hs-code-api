@@ -175,10 +175,16 @@ console.log('4. Dữ liệu gốc sạch chính tả cơ sỏ & kiểm ReDoS 40.
   const verIdx = JSON.parse(fs.readFileSync(join(ROOT, 'data/versions/index.json'), 'utf8'));
   const loiTax = (taxRaw.match(/cơ\s+sỏ/giu) || []).length;
   const loiEnriched = (enrichedRaw.match(/cơ\s+sỏ/giu) || []).length;
-  check('data/tax.json & data/tax-enriched.json không còn lỗi chính tả "cơ sỏ"',
-    loiTax === 0 && loiEnriched === 0 && verIdx.current === 'v6-2026-12-14-sua-co-so'
-      && verIdx.versions.some((v) => v.id === 'v5-2026-12-05-pvtm'),
-    { loiTax, loiEnriched, current: verIdx.current });
+  const v6 = JSON.parse(fs.readFileSync(join(ROOT, 'data/versions', verIdx.versions.find((v) => v.id === 'v6-2026-12-14-sua-co-so')?.file || ''), 'utf8'));
+  const taxObj = JSON.parse(taxRaw);
+  const diffV6V7 = Object.keys(taxObj).filter((k) => JSON.stringify(taxObj[k]) !== JSON.stringify(v6[k]));
+  check('data/tax.json & data/tax-enriched.json không còn lỗi chính tả "cơ sỏ" và chỉ đổi đúng 37 mã 12/2018/TT-BCT từ v6 -> v7',
+    loiTax === 0 && loiEnriched === 0 && !/12\/2018\/TT-BTC\b/i.test(taxRaw) && !/12\/2018\/TT-BTC\b/i.test(enrichedRaw)
+      && verIdx.current === 'v7-2026-12-26-sua-12-2018-tt-bct'
+      && verIdx.versions.some((v) => v.id === 'v6-2026-12-14-sua-co-so')
+      && verIdx.versions.some((v) => v.id === 'v5-2026-12-05-pvtm')
+      && diffV6V7.length === 37 && diffV6V7.every((k) => taxObj[k].cs === v6[k].cs.replace(/12\/2018\/TT-BTC\b/g, '12/2018/TT-BCT')),
+    { loiTax, loiEnriched, current: verIdx.current, diffCount: diffV6V7.length });
 
   const stress = Array.from({ length: 20000 }, () => 'phòng cấp').join(' ');
   const t0 = performance.now();

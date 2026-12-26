@@ -15,7 +15,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { getProcedures } = require('../lib/policy-procedures.js');
 const { buildTaxLookup } = require('../lib/tax-lookup.js');
-const { lookup, evaluateStatusAt } = require('../lib/plhq-registry.js');
+const { lookup, evaluateStatusAt, coBangMa, hsListings } = require('../lib/plhq-registry.js');
 
 let pass = 0;
 let fail = 0;
@@ -141,11 +141,15 @@ check(
   { reg: reg01?.tinhTrang, st: st01 },
 );
 
-// 8. Kiểm dịch áp theo mã: mã vắng ở bảng trích chưa đối chiếu bản gốc (01/2024/TT-BNNPTNT, verified: false) thì vẫn phải kiểm dịch như cột chính sách ghi
+// 8. Kiểm dịch áp theo mã: bảng chưa đối chiếu bản gốc (verified: false) vắng dòng thì giữ BLOCKING kiểm lại; khi đã đối chiếu (dist-2026-12-26.2+) thì chính 4 mã có dòng KIEM_DICH_DONG_VAT trực tiếp.
+const daDoiChieu01 = coBangMa('01/2024/TT-BNNPTNT', { daDoiChieu: true });
 for (const hs of ['02041000', '02043000', '02061000', '35022000']) {
   const r = buildTaxLookup(hs, {});
   const dong = (r.policyLines || []).find((l) => /kiểm dịch/i.test(l.text));
-  check(`${hs}: phải kiểm dịch dù bảng trích rơi dòng, có dặn kiểm lại văn bản`, r.policyLevel === 'BLOCKING' && r.hasActionablePolicy === true && r.warnings?.requiresQuarantine === true && /chưa đối chiếu bản gốc/.test(dong?.reasonVi || ''), [r.policyLevel, r.warnings?.requiresQuarantine, dong?.reasonVi]);
+  const khopNguon = daDoiChieu01
+    ? hsListings(hs).some((l) => l.soHieu === '01/2024/TT-BNNPTNT' && l.active !== false && l.loaiTacDong === 'KIEM_DICH_DONG_VAT')
+    : /chưa đối chiếu bản gốc/.test(dong?.reasonVi || '');
+  check(`${hs}: phải kiểm dịch (dù bảng trích rơi dòng chưa đối chiếu hay có dòng kiểm dịch trực tiếp)`, r.policyLevel === 'BLOCKING' && r.hasActionablePolicy === true && r.warnings?.requiresQuarantine === true && khopNguon, [r.policyLevel, r.warnings?.requiresQuarantine, daDoiChieu01, dong?.reasonVi]);
 }
 // Ca ngược: phần thực vật của bảng trích đủ dòng, bản gốc Mục 9 không ghi 11.09 nên dòng kiểm dịch thực vật của gluten vẫn là lưu ý
 const dong1109 = (buildTaxLookup('11090000', {}).policyLines || []).filter((l) => /kiểm dịch thực vật/i.test(l.text));
