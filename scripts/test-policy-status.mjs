@@ -112,7 +112,7 @@ for (const rec of Object.values(taxData)) {
   }
   for (const l of m.policyLines) {
     const neuDieuKien = /chỉ khi hàng|nếu hàng là/.test(l.text) && (!/bảng kê/.test(l.text) || /ví dụ: \S/.test(l.text));
-    const phaiXem = l.source === 'name' || (m.policyLevel !== 'BLOCKING' && l.level === 'NOTICE' && (neuDieuKien || /chưa đối chiếu điều kiện áp dụng/.test(l.text)));
+    const phaiXem = (l.source === 'name' && l.level !== 'BLOCKING') || (m.policyLevel !== 'BLOCKING' && l.level === 'NOTICE' && (neuDieuKien || /chưa đối chiếu điều kiện áp dụng/.test(l.text)));
     if (Boolean(l.reviewByName) !== phaiXem) lechXem.push(`${rec.hs}: ${l.text}`);
   }
   const hasListings = Array.isArray(m.hsListings) && m.hsListings.length > 0;

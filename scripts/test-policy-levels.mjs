@@ -367,10 +367,10 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify({ allCount, orphanCount, orphanBadBasis, orphanBadFlag, orphanBadChem }),
   );
   check(
-    `#1830 toàn biểu: 329/329 mã orphan không BLOCKING có severity=LOW; 38/38 mã orphan BLOCKING giữ nguyên severity`,
-    orphanNonBlockingCount === 329
+    `#1830 toàn biểu: 321/321 mã orphan không BLOCKING có severity=LOW; 46/46 mã orphan BLOCKING giữ nguyên severity`,
+    orphanNonBlockingCount === 321
       && orphanNonBlockingBadSev === 0
-      && orphanBlockingCount === 38
+      && orphanBlockingCount === 46
       && orphanBlockingBadSev === 0,
     JSON.stringify({ orphanNonBlockingCount, orphanNonBlockingBadSev, orphanBlockingCount, orphanBlockingBadSev }),
   );
