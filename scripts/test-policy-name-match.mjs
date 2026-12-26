@@ -240,44 +240,57 @@ check(
   JSON.stringify(luatKhongHopLe),
 );
 
-// 10. Dòng biểu mà chính tên dòng là chất ma tuý, tiền chất trong 28/2026/NĐ-CP: chặn, phải xin phép; tên dòng chỉ ghi "Loại khác" thì chuyên viên kiểm.
-const dongMaTuy = (t) => t.policyLines.filter((l) => l.source === 'name' && /28\/2026\/NĐ-CP/.test(l.text));
-const CHI_BO_CONG_AN = /chỉ được nhập khi Bộ Công an cho phép \(163\/2026\/NĐ-CP, Điều 27 khoản 1 điểm b\)/;
-const CO_CA_Y_TE = /chỉ được nhập khi Bộ Công an cho phép, làm thuốc thì Bộ Y tế hoặc UBND cấp tỉnh \(163\/2026\/NĐ-CP, Điều 27 khoản 1 và khoản 4\)/;
-const RIENG_IIA = /chỉ được nhập khi Bộ Công an cho phép; riêng Danh mục IIA, làm thuốc thì Bộ Y tế hoặc UBND cấp tỉnh/; // Danh mục IA tuyệt đối cấm dùng trong y học
-for (const [hs, danhMuc, aiCap] of [
-  ['12114000', 'Danh mục IA số 23)', CHI_BO_CONG_AN], ['13021110', 'Danh mục IA số 24)', CHI_BO_CONG_AN], ['13021190', 'Danh mục IA số 24)', CHI_BO_CONG_AN], ['29391110', 'Danh mục IA số 24)', CHI_BO_CONG_AN],
-  ['29329500', 'Danh mục IB số 4 đến 10)', CHI_BO_CONG_AN], ['29333700', 'Danh mục IVA số 30)', CHI_BO_CONG_AN],
-  ['29221400', 'Danh mục IIA số 33)', CO_CA_Y_TE], ['29224400', 'Danh mục IIA số 130)', CO_CA_Y_TE],
-  ['29394500', 'Danh mục IIB số 237, 267, 268)', CO_CA_Y_TE], ['29395100', 'Danh mục IIB số 179)', CO_CA_Y_TE],
-  ['29333400', 'Danh mục IA, IIA): có tên trong danh mục thì', RIENG_IIA], ['29349200', 'Danh mục IA, IIA): có tên trong danh mục thì', RIENG_IIA],
+// 10. 11 mã ma tuý (#3412) & 13021190 đọc từ bảng oz-wiki-plhq 28/2026/NĐ-CP sau khi gỡ 9 luật cauVi tạm; 5 nhóm tiền chất/thuốc giữ khớp theo tên.
+const dongMaTuy = (t) => t.policyLines.filter((l) => /28\/2026\/NĐ-CP/.test(l.text || '') && (l.source === 'oz-wiki-plhq' || l.source === 'name'));
+const dongMaTuyTheoTen = (t) => t.policyLines.filter((l) => l.source === 'name' && /28\/2026\/NĐ-CP/.test(l.text || ''));
+for (const [hs, cumMoTa] of [
+  ['12114000', /thuốc phiện/i],
+  ['13021110', /thuốc phiện/i],
+  ['13021190', /thuốc phiện/i],
+  ['29391110', /thuốc phiện/i],
+  ['29329500', /tetrahydrocanabinol/i],
+  ['29333700', /N-Phenethyl-4-piperidinone|NPP/i],
+  ['29221400', /Dextropropoxyphene/i],
+  ['29224400', /Tilidine/i],
+  ['29394500', /Methamphetamine|Metamfetamine/i],
+  ['29395100', /Fenethylline|Fenetylline/i],
+  ['29333400', /fentanyl/i],
+  ['29349200', /thiofentanyl/i],
 ]) {
   const t = mapTaxLookup(hs);
   const l = dongMaTuy(t);
   const loaiKhac = hs === '13021190';
-  const mucDung = loaiKhac ? t.policyLevel === 'NOTICE' && t.reviewByName === true
-    : t.policyLevel === 'BLOCKING' && t.reviewByName === false && t.warnings.requiresLicense === true && t.warnings.requiresInspection === false && t.warnings.summary.startsWith(l[0]?.text)
-      && buildTaxLookup(hs, {}).policyProcedures.some((p) => /Giấy phép nhập khẩu/.test(p.label));
-  check(`${hs}: ${loaiKhac ? 'chuyên viên phải xem' : 'chặn, bật cờ giấy phép'}, một dòng nói đúng ${danhMuc.split(/[):]/)[0]} và ai cho phép`, mucDung && l.length === 1
-    && l[0].text.includes(`28/2026/NĐ-CP, ${danhMuc}`) && aiCap.test(l[0].text) && !/Có thể thuộc/.test(l[0].text) && t.ministries.some((m) => m.code === 'BCA'), JSON.stringify([t.policyLevel, t.reviewByName, l]));
+  const mucDung = loaiKhac
+    ? t.policyLevel === 'NOTICE' && t.reviewByName === true && /^Có thể: phải có giấy phép nhập khẩu .* — 28\/2026\/NĐ-CP$/.test(l[0]?.text || '')
+    : t.policyLevel === 'BLOCKING' && t.reviewByName === false && t.warnings.requiresLicense === true && t.warnings.requiresInspection === false
+      && l[0]?.text === 'Phải có giấy phép nhập khẩu — 28/2026/NĐ-CP'
+      && buildTaxLookup(hs, {}).policyProcedures.some((p) => p.code === 'giay-phep-nhap-khau' && /Giấy phép nhập khẩu/.test(p.label));
+  check(
+    `${hs}: ${loaiKhac ? 'chuyên viên phải xem' : 'chặn, bật cờ giấy phép'}, dùng bảng oz-wiki-plhq 28/2026/NĐ-CP (không còn luật tạm theo tên)`,
+    mucDung && l.length === 1 && l[0].source === 'oz-wiki-plhq' && l[0].rule === 'LISTING_GIAY_PHEP'
+      && cumMoTa.test(l[0].dieuKienMoTa || '') && dongMaTuyTheoTen(t).length === 0,
+    JSON.stringify([t.policyLevel, t.reviewByName, l]),
+  );
 }
 const trung = Object.values(require('../data/tax.json')).filter((r) => matchPolicyByName({ hs: r.hs, tariffNameVi: r.vn }).some((m) => m.level === 'BLOCKING' && hsListings(r.hs).some((x) => x.soHieu === m.soHieu && x.match?.level === 'HS8'))).map((r) => r.hs);
 check('luật tạm theo tên dòng biểu chưa trùng bảng mã của sổ đăng ký (đỏ: sổ đã có dòng thật, xoá luật tương ứng ở policy-name-rules.json)', trung.length === 0, trung.join(', '));
-for (const hs of ['29394100', '29391190', '29391900']) check(`CA NGƯỢC ${hs} (ephedrine, codein, morphin): đã chặn theo bảng mã thì giữ nguyên, không thêm dòng theo tên`, mapTaxLookup(hs).policyLevel === 'BLOCKING' && dongMaTuy(mapTaxLookup(hs)).length === 0);
+for (const hs of ['29394100', '29391190', '29391900']) check(`CA NGƯỢC ${hs} (ephedrine, codein, morphin): đã chặn theo bảng mã thì giữ nguyên, không thêm dòng theo tên`, mapTaxLookup(hs).policyLevel === 'BLOCKING' && dongMaTuyTheoTen(mapTaxLookup(hs)).length === 0);
 for (const [hs, coQuan] of [['30034100', 'Bộ Y tế'], ['30034200', 'Bộ Y tế'], ['30034300', 'Bộ Công an'], ['30044300', 'Bộ Công an'], ['29163920', 'Bộ Công Thương']]) {
   const t = mapTaxLookup(hs);
-  check(`${hs}: thuốc có tiền chất, este của tiền chất: chuyên viên phải xem, không chặn cả dòng`, t.policyLevel === 'NOTICE' && t.reviewByName === true && dongMaTuy(t).length === 1 && dongMaTuy(t)[0].text.startsWith(`Có thể thuộc quản lý ${coQuan} theo 28/2026/NĐ-CP`), JSON.stringify(dongMaTuy(t)));
+  check(`${hs}: thuốc có tiền chất, este của tiền chất: chuyên viên phải xem, không chặn cả dòng`, t.policyLevel === 'NOTICE' && t.reviewByName === true && dongMaTuyTheoTen(t).length === 1 && dongMaTuyTheoTen(t)[0].text.startsWith(`Có thể thuộc quản lý ${coQuan} theo 28/2026/NĐ-CP`), JSON.stringify(dongMaTuyTheoTen(t)));
 }
-for (const hs of ['30044100', '30044200']) check(`CA NGƯỢC ${hs} (thuốc có ephedrine, pseudoephedrine, đã chặn theo văn bản khác): không thêm dòng "có thể"`, mapTaxLookup(hs).policyLevel === 'BLOCKING' && dongMaTuy(mapTaxLookup(hs)).length === 0, JSON.stringify(dongMaTuy(mapTaxLookup(hs))));
+for (const hs of ['30044100', '30044200']) check(`CA NGƯỢC ${hs} (thuốc có ephedrine, pseudoephedrine, đã chặn theo văn bản khác): không thêm dòng "có thể"`, mapTaxLookup(hs).policyLevel === 'BLOCKING' && dongMaTuyTheoTen(mapTaxLookup(hs)).length === 0, JSON.stringify(dongMaTuyTheoTen(mapTaxLookup(hs))));
 {
   const chan = ['12114000', '13021110', '29221400', '29224400', '29329500', '29333400', '29333700', '29349200', '29391110', '29394500', '29395100'].map((hs) => [hs, traThueChoNguoiDoc(hs), buildTaxLookup(hs)]);
   const nhe = chan.filter(([, doc]) => !['HIGH', 'CRITICAL'].includes(doc.warnings.severity)).map(([hs]) => hs);
-  check('chặn theo tên dòng biểu: mức nặng cho người đọc ít nhất là HIGH; lời nhắc AI giữ mức cũ', nhe.length === 0 && buildTaxLookup('29394500').warnings.severity === 'MEDIUM', nhe.join());
+  check('chặn bảng giấy phép/cấm nhập: mức nặng cho người đọc ít nhất là HIGH; lời nhắc AI giữ mức cũ', nhe.length === 0 && buildTaxLookup('29394500').warnings.severity === 'MEDIUM', nhe.join());
   check('dòng chính sách không lộ trường nội bộ flag', chan.every(([, ...hai]) => hai.every((t) => t.policyLines.length > 0 && t.policyLines.every((l) => !('flag' in l)))));
 }
-for (const [hs, name] of [['29072990', 'Cannabidiol (CBD) 99 phần trăm, không chứa tetrahydrocannabinol'], ['29394500', 'Hỗn hợp chuẩn metamfetamine và tetrahydrocannabinol']]) {
-  const [l, ...them] = dongMaTuy(buildTaxLookup(hs, { name }));
-  check(`${hs} "${name}": câu khẳng định chỉ nói về chính dòng biểu, chữ khách gõ chỉ ra "có thể"`, !them.length && (hs === '29394500' ? /^Metamfetamine là chất ma túy/ : /^Có thể thuộc quản lý Bộ Công an/).test(l?.text), l?.text);
+{
+  const l2907 = dongMaTuy(buildTaxLookup('29072990', { name: 'Cannabidiol (CBD) 99 phần trăm, không chứa tetrahydrocannabinol' }));
+  const l2939 = dongMaTuy(buildTaxLookup('29394500', { name: 'Hỗn hợp chuẩn metamfetamine và tetrahydrocannabinol' }));
+  check('29072990 "không chứa tetrahydrocannabinol": không bật dòng ma tuý 28/2026', l2907.length === 0, l2907);
+  check('29394500 "Hỗn hợp chuẩn metamfetamine và tetrahydrocannabinol": vẫn chặn một dòng theo bảng 28/2026, không thêm dòng theo tên', l2939.length === 1 && l2939[0].level === 'BLOCKING' && dongMaTuyTheoTen(buildTaxLookup('29394500', { name: 'Hỗn hợp chuẩn metamfetamine và tetrahydrocannabinol' })).length === 0, l2939);
 }
 for (const hs of ['13021950', '29333100', '29332100', '12079100']) check(`CA NGƯỢC ${hs} (hàng thường cạnh đó, hạt thuốc phiện): không dính dòng ma tuý`, dongMaTuy(mapTaxLookup(hs)).length === 0);
 
