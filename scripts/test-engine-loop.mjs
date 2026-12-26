@@ -168,6 +168,7 @@ for (const [viSao, loi, maAI, dau] of [
   ['kể thêm là không phải giảm xóc (biểu gọi là "Hệ thống giảm chấn")', { tenHang: 'Giảm xóc ô tô tải 5 tấn | Bổ sung: là ốp cabin chứ không phải giảm xóc' }, '87082918', '87082918'],
   ['chỉ bác loại xe, AI sai phân nhóm: bảng vẫn giữ phân nhóm má phanh', { tenHang: 'Má phanh xe tải | Bổ sung: không phải xe tải' }, '87089980', '870830'],
   ['chỉ bác loại xe, AI đúng phân nhóm: giữ mã AI, bảng không đè về dòng xe tải', { tenHang: 'Má phanh xe tải | Bổ sung: không phải xe tải' }, '87083029', '87083029'],
+  ['bác món anh em chung một giá trị của bảng: vẫn theo bảng', { tenHang: 'Nắp ca pô xe tải | Bổ sung: không phải cửa xe' }, '87089999', '87082998'],
   ['ca ngược: chọn két nước', chon('phanNhom6:87089', 'Két nước làm mát và bộ phận của chúng'), '87089963', '870891'],
   ['ca ngược: kể thêm điều khác', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: hàng mới, không phải hàng cũ' }, '87089963', '870891']]) {
   const tenHang = loi.tenHang || 'Két nước làm mát ô tô tải'; const ten = tenHang.split(' | ')[0];
