@@ -124,5 +124,26 @@ check('opts.decisionTables=false → giữ mã AI, không decisionAdvisory', g4.
   }
 }
 
+// ── Cụm từ không khớp xuyên dấu câu hay từ ô này sang ô kia của phiếu; câu trả lời kèm câu hỏi thì đọc câu trả lời (#2958) ──
+{
+  const cDao = require('../lib/decision-tables').loadTable('8536').inputs.find((i) => i.attribute === 'changeOverKind');
+  for (const [phieu, maAI, phaiLa] of [
+    [{ tenHang: 'Phanh trống, phanh đĩa, phanh hơi cho xe tải' }, '87083030', '87083030'],
+    [{ tenHang: 'Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh) cho xe tải' }, '87083030', '87083030'],
+    [{ tenHang: 'Bộ phanh đĩa', congDung: 'Phanh trước của xe tải' }, '87083030', '87083030'],
+    [{ tenHang: 'Đĩa phanh', congDung: 'Phanh trước của xe tải' }, '87083030', '87083090'],
+    ...[cDao.labelVi, cDao.questionVi].flatMap((cau) => [
+      [{ tenHang: 'Cầu dao đảo chiều 3 pha 32A', congDung: `OZ rà soát — ${cau}: ${cDao.optionsVi.generalTransfer}` }, '85365099', '85365099'],
+      [{ tenHang: 'Cầu dao đảo chiều 3 pha 32A', specs: `${cau}: ${cDao.optionsVi.generalTransfer}` }, '85365099', '85365099'],
+      [{ tenHang: 'Cầu dao đảo chiều 3 pha 32A', specs: `${cau}: ${cDao.optionsVi.motorStarter}` }, '85365099', '85365095'],
+    ]),
+  ]) {
+    understood = { tenHangVi: phieu.tenHang, banChat: phieu.tenHang };
+    girReply = { results: [{ hs: maAI, confidence: 85, reason: 'x' }], missing: [] };
+    const r = await classify(phieu, {});
+    check(`AI ${maAI}, phiếu ${JSON.stringify(phieu).slice(0, 120)}… → ${phaiLa}`, r.results?.[0]?.hs === phaiLa, JSON.stringify(r.results?.map((x) => x.hs)));
+  }
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

@@ -258,44 +258,77 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
     check(`${h} ${thuocTinh}: ${cum.length} cụm chung không đọc ra gì`, van.length === 0, van.join(', '));
   }
 
-  // Một cụm không khớp xuyên dấu ngăn ý. Ca thật: "phanh đĩa, phanh hơi" từng bị đọc ra "đĩa phanh" (bộ phận) rồi chốt 8708.30.90.
-  for (const ten of ['Phanh trống, phanh đĩa, phanh hơi cho xe tải', 'Phanh trống,phanh đĩa,phanh hơi cho xe tải', 'phanh trong, phanh dia, phanh hoi cho xe tai', 'Phanh trống; phanh đĩa; phanh hơi cho xe tải', 'Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh) cho xe tải', 'Phanh đĩa/phanh hơi cho xe tải', 'Bộ phanh đĩa (phanh trước) cho xe tải', 'Phanh đĩa: phanh trước cho xe tải', 'Phanh đĩa，phanh hơi cho xe tải']) {
+  // Một cụm không khớp xuyên dấu ngăn ý, dấu nào cũng vậy. Ca thật: "phanh đĩa, phanh hơi" từng bị đọc ra "đĩa phanh" (bộ phận) rồi chốt 8708.30.90.
+  for (const ten of [
+    'Phanh trống, phanh đĩa, phanh hơi cho xe tải', 'phanh trong, phanh dia, phanh hoi cho xe tai', 'Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh) cho xe tải',
+    ...[',', ';', '; ', ': ', '/', ' / ', ' - ', ' – ', ' — ', '. ', '\n', '\r\n', '\t', ' + ', '+', ' & ', ' | ', '，', '。', '、', '"', ' = ', '…'].map((d) => `Phanh trống${d}phanh đĩa${d}phanh hơi cho xe tải`),
+    'Bộ phanh đĩa (phanh trước) cho xe tải', '【Phanh đĩa】phanh trước cho xe tải', 'Bộ phanh đĩa [phanh trước] cho xe tải',
+  ]) {
     const r = xet('8708', ten);
-    check(`8708 "${ten}": không ghép hai bên dấu thành "đĩa phanh", mà hỏi loại phanh`, r.status === 'INSUFFICIENT' && r.factsUsed.brakeKind === undefined && r.factsUsed.vehicleClass === '8704' && r.missingFacts.some((m) => m.attribute === 'brakeKind'), tom(r));
+    check(`8708 ${JSON.stringify(ten)}: không ghép hai bên dấu thành "đĩa phanh", mà hỏi loại phanh`, r.status === 'INSUFFICIENT' && r.factsUsed.brakeKind === undefined && r.factsUsed.vehicleClass === '8704' && r.missingFacts.some((m) => m.attribute === 'brakeKind'), tom(r));
   }
-  // Ca ngược: cụm nằm trọn một bên dấu thì vẫn đọc ra; số thập phân và cụm tự chứa dấu gạch chéo không bị tách.
+  // Ca ngược: cụm nằm trọn một bên dấu, cụm có gạch nối, số thập phân thì vẫn đọc ra.
   for (const [h, ten, thuocTinh, phaiLa] of [
-    ['8708', 'Đĩa phanh, dùng cho xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Phụ tùng xe tải: đĩa phanh (trước)', 'brakeKind', 'otherBrakePart'], ['8708', 'Cụm phanh trống, phanh đĩa cho xe tải', 'brakeKind', 'drumDiscAir'],
-    ['8532', 'Tụ điện bù công suất 50/60 Hz', 'capKind', 'power50Hz'],
+    ['8708', 'Đĩa phanh, dùng cho xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Phụ tùng xe tải: đĩa phanh (trước)', 'brakeKind', 'otherBrakePart'], ['8708', 'Đĩa-phanh xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Cụm phanh trống, phanh đĩa cho xe tải', 'brakeKind', 'drumDiscAir'],
+    ['8708', 'Đĩa phanh xe pick-up', 'vehicleClass', '8704'], ['8536', 'Đui đèn GU5.3', 'lampHolderType', 'compactOrHalogen'], ['8532', 'Tụ điện bù công suất 50/60 Hz', 'capKind', 'power50Hz'], ['8532', 'Tụ điện bù công suất 50-60 Hz', 'capKind', 'power50Hz'],
   ]) {
     const r = dt.extractFacts(dt.loadTable(h), { text: ten });
     check(`${h} "${ten}": ${thuocTinh} đọc ra ${phaiLa}`, r.facts[thuocTinh] === phaiLa && r.source[thuocTinh] === 'detect', JSON.stringify(r.facts));
   }
-  // Câu trả lời so với nhãn và có/không thì không phụ thuộc dấu câu.
+  // Dấu giữa hai con số không ngăn: thử trên bản sao đã duyệt của một bảng có cụm "110 22 kv".
+  {
+    const { mkdirSync, writeFileSync, rmSync } = require('fs');
+    const thuMuc = join(process.env.HS_DATA_DIR, 'decision-tables');
+    mkdirSync(thuMuc, { recursive: true });
+    writeFileSync(join(thuMuc, '8504.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(ROOT, 'data', 'decision-tables', '8504.json'), 'utf8')), verified: true }));
+    dt._reset();
+    try {
+      for (const ten of ['Máy biến áp 110/22 kV', 'Máy biến áp 110-22 kV', 'Máy biến áp 110 / 22 kV']) check(`8504 (bản sao đã duyệt) "${ten}": hvBand đọc ra gte110kv`, dt.extractFacts(dt.loadTable('8504'), { text: ten }).facts.hvBand === 'gte110kv');
+    } finally {
+      rmSync(thuMuc, { recursive: true, force: true }); // còn thư mục là listTables chỉ thấy thư mục này
+      dt._reset();
+    }
+  }
+  // Câu trả lời tự do: so với nhãn và có/không thì không phụ thuộc dấu câu; đọc theo cụm thì vẫn không nối qua dấu.
   for (const dap of ['Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh)', 'phanh trống, phanh đĩa, phanh hơi, cụm hoàn chỉnh', 'Phanh trong phanh dia phanh hoi cum hoan chinh']) {
     const r = xet('8708', 'Phanh cho xe tải', { brakeKind: dap });
     check(`8708 khách trả lời "${dap}" → 87083030`, r.status === 'RESOLVED' && r.hs === '87083030', tom(r));
+  }
+  const oPhanh = dt.loadTable('8708').inputs.find((x) => x.attribute === 'brakeKind');
+  for (const [dap, phaiLa] of [['phanh đĩa, phanh hơi', null], ['phanh dia / phanh hoi', null], ['phanh đĩa. Phanh trước', null], ['đĩa phanh, loại trước', 'otherBrakePart'], ['cụm phanh đĩa, phanh sau', 'drumDiscAir']]) {
+    const v = dt.coerceEnumFact(oPhanh, dap);
+    check(`8708 khách trả lời tự do "${dap}" → ${phaiLa || 'chưa hiểu, hỏi lại'}`, v === phaiLa, String(v));
   }
   for (const [dap, phaiLa] of [['(có)', 'yes'], ['Có, 2 túi khí', 'yes'], ['(không)', 'no']]) {
     const r = dt.extractFacts(dt.loadTable('8708'), { facts: { steeringAirbag: dap } });
     check(`8708 khách trả lời "${dap}" → ${phaiLa}`, r.facts.steeringAirbag === phaiLa && r.source.steeringAirbag === 'explicit', JSON.stringify(r.rejected));
   }
-  // Khách bấm ô chọn thì có luồng đưa nhãn vào chữ tả hàng: nhãn không được đọc thành giá trị khác với ô đã bấm.
-  const PHANH = 'Phanh trống / phanh đĩa / phanh hơi (cụm hoàn chỉnh)';
-  for (const ten of [PHANH, `Phanh cho xe tải\nLoại phanh: ${PHANH}`]) {
-    const r = xet('8708', ten);
-    check(`8708 nhãn ô chọn đọc qua chữ, "${ten.replace('\n', ' | ')}": không chốt thành bộ phận phanh`, r.status === 'INSUFFICIENT' && r.factsUsed.brakeKind === undefined, tom(r));
+
+  // Câu trả lời tới bằng chữ, kèm câu hỏi thật của bảng (Cổng, ERP gửi qua công dụng hay thông số): mọi ô của hai bảng đã duyệt phải về đúng ô đã bấm.
+  // Câu hỏi kể ra mọi lựa chọn, nên đọc cả câu hỏi như lời khách thì quá nửa số ô bị đọc sang ô khác.
+  const kieuGui = { '<tên câu hỏi>: <ô>': (i, o) => `${i.labelVi}: ${o}`, '<câu hỏi>: <ô>': (i, o) => `${i.questionVi}: ${o}`, '<câu hỏi> <ô>': (i, o) => `${i.questionVi} ${o}` };
+  for (const [h, nen] of [['8536', 'Thiết bị điện 32A'], ['8708', 'Phụ tùng cho xe tải']]) {
+    const cacO = dt.loadTable(h).inputs.flatMap((i) => (dt.optionsViOf(i) || []).map((o) => [i, o]));
+    for (const [kieu, ghep] of Object.entries(kieuGui)) {
+      const sai = cacO.filter(([i, o]) => [`${nen}\n${ghep(i, o.labelVi)}`, `${nen}. OZ rà soát — ${ghep(i, o.labelVi)}. Hàng mới`, `${nen} ${ghep(i, o.labelVi).toLowerCase()}`].some((t) => xet(h, t).factsUsed[i.attribute] !== o.value)).map(([i, o]) => `${i.attribute}=${o.value}`);
+      check(`${h}: ${cacO.length} ô gửi dạng "${kieu}" đều về đúng ô`, cacO.length > 50 && sai.length === 0, sai.join(', '));
+    }
   }
-  const oCDao = dt.optionsViOf(dt.loadTable('8536').inputs.find((i) => i.attribute === 'changeOverKind')).find((o) => o.value === 'generalTransfer').labelVi;
-  const cDao = xet('8536', `Cầu dao đảo chiều 3 pha 32A\nCông dụng: ${oCDao}`);
-  check('8536 nhãn "chuyển nguồn thông thường" đọc qua chữ → 85365099, không thành loại khởi động động cơ 85365095', cDao.status === 'RESOLVED' && cDao.hs === '85365099', tom(cDao));
+  const cDao = dt.loadTable('8536').inputs.find((i) => i.attribute === 'changeOverKind');
+  const oThuong = dt.optionsViOf(cDao).find((o) => o.value === 'generalTransfer').labelVi;
+  for (const dong of [`${cDao.labelVi}: ${oThuong}`, `${cDao.questionVi}: ${oThuong}`, oThuong]) {
+    const r = xet('8536', `Cầu dao đảo chiều 3 pha 32A\n${dong}`);
+    check(`8536 cầu dao đảo chiều, khách chọn chuyển nguồn, gửi "${dong.slice(0, 60)}…" → 85365099, không đè thành 85365095`, r.status === 'RESOLVED' && r.hs === '85365099', tom(r));
+  }
+  const dongDien = dt.loadTable('8536').inputs.find((i) => i.attribute === 'currentA');
+  check('8536 câu hỏi dòng điện có ghi ngưỡng "1000 A": số đọc được là của câu trả lời', xet('8536', `Cầu đấu dây điện\n${dongDien.questionVi}: 10A`).hs === '85369012');
+  // Nhãn đứng trơ, không kèm câu hỏi. Sáu nhãn 8708 dưới đây bị đọc ngược từ trước ("Bộ phận khác của két nước" đọc ra két nước hoàn chỉnh): nợ đã biết, chỉ được bớt.
   const nguoc = dt.listTables().filter((h) => dt.loadTable(h).verified === true).flatMap((h) => dt.loadTable(h).inputs.flatMap((inp) => (dt.optionsViOf(inp) || []).filter((o) => {
     const r = dt.extractFacts(dt.loadTable(h), { text: o.labelVi });
     return r.source[inp.attribute] === 'detect' && r.facts[inp.attribute] !== o.value;
   }).map((o) => `${h} ${inp.attribute}=${o.value}`)));
-  // Sáu nhãn 8708 dưới đây bị đọc ngược từ trước ("Bộ phận khác của két nước" đọc ra két nước hoàn chỉnh) — nợ đã biết, chỉ được bớt.
   const noDaBiet = ['8708 partKind=seatBeltPart', '8708 partKind=doorArmrest', '8708 wheelPartKind=otherWheelPart', '8708 radiatorPartKind=otherRadiatorPart', '8708 exhaustKind=exhaustPart', '8708 fuelTankPartKind=otherTankPart'];
-  check('bảng đã duyệt: ngoài sáu nhãn nợ đã biết, không nhãn ô chọn nào đọc qua chữ ra giá trị khác', nguoc.every((x) => noDaBiet.includes(x)), nguoc.join(', '));
+  check('bảng đã duyệt: ngoài sáu nhãn nợ đã biết, không nhãn ô chọn nào đứng trơ bị đọc ra giá trị khác', nguoc.every((x) => noDaBiet.includes(x)), nguoc.join(', '));
 
   const batDau = Date.now();
   dt.extractFacts(dt.loadTable('8708'), { text: 'phanh đĩa, ( / : ; '.repeat(20000) });
