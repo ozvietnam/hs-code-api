@@ -339,7 +339,7 @@ const TAX_RESPONSE = {
         table: { type: 'object', description: 'Chỉ có { verified: false } khi bảng trích chưa xác minh bản gốc' },
       } },
     },
-    reviewByName: { type: 'boolean', description: 'true = có ít nhất một dòng chính sách khớp THEO TÊN (policyByName) — mức NOTICE, hasActionablePolicy=true, ERP hiện "chuyên viên kiểm" chứ không phải cờ đỏ.' },
+    reviewByName: { type: 'boolean', description: 'true = có ít nhất một dòng chuyên viên phải xem: khớp THEO TÊN (policyByName), hoặc dòng NOTICE chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng ("chỉ khi hàng là: Động cơ điện phòng nổ") mà máy chưa đối chiếu được, hoặc dòng NOTICE ghi "chưa đối chiếu điều kiện áp dụng". Dòng đó cũng có reviewByName=true; hasActionablePolicy=true, ERP hiện "chuyên viên kiểm" chứ không phải cờ đỏ.' },
     policyByName: {
       type: 'array',
       description: 'Cờ theo tên gọi (CEO 08/10/2026): văn bản không có bảng mã HS (data/policy-name-rules.json) hoặc dòng không mã trong sổ cộng đồng khớp cụm từ vào tên dòng biểu thuế / `name` / `purpose`, lọc theo chương. Không khẳng định mã thuộc diện — luôn kèm canCu để NV kiểm.',
