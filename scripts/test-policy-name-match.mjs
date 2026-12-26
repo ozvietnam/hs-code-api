@@ -1,6 +1,10 @@
 // Test cờ chính sách THEO TÊN (lib/policy-name-match.js + nameListings + nối /api/tax) — CEO 08/10/2026:
 // "hàng có chính sách, dò theo tên gọi và chức năng chính mà không được gắn cờ để nhân viên kiểm tra lại?"
 import './test-isolate-data.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -80,6 +84,46 @@ check('CA NGƯỢC 28139000 bị chặn vì số CAS trong tên hàng: dòng tu�
 const tomTat = (hs, o = {}) => traThueChoNguoiDoc(hs, o).warnings?.summary || '';
 check('85371099, 85044090, 68029190: tóm tắt nói tuỳ loại hàng, không nói "bắt buộc", "chịu kiểm tra", không dẫn văn bản hết hiệu lực', ['85371099', '85044090', '68029190'].every((hs) => /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat(hs)) && !/bắt buộc|chịu kiểm tra|10\/2024\/TT-BXD/.test(tomTat(hs))));
 check('CA NGƯỢC tóm tắt giữ nguyên ở mã đã chặn (01012100) và câu ghép từ văn bản (38249999)', /kiểm dịch/.test(tomTat('01012100')) && /26\/2026\/NĐ-CP/.test(tomTat('38249999')));
+
+// 7d. Cửa cho người đọc: dòng nói về nghĩa vụ CÓ THỂ có mà máy chưa kết luận được thì chuyên viên phải xem (bảng ghi theo nhóm 4, 6 số; căn cứ cũ chưa có bảng mới trả lời).
+for (const [hs, ten, dong] of [
+  ['87032354', 'ô tô con', /^Có thể: phải kiểm tra chất lượng nhà nước \(rủi ro cao\) — 49\/2026\/TT-BXD/], ['87042129', 'ô tô tải', /^Có thể: phải kiểm tra chất lượng .*49\/2026/], ['87112096', 'xe máy', /^Có thể: phải kiểm tra chất lượng .*49\/2026/],
+  ['40112011', 'lốp ô tô tải', /^Có thể: phải kiểm tra chất lượng .*49\/2026/], ['02109290', 'thịt muối hoặc hun khói (01/2024 nhóm 0210)', /^Có thể: phải kiểm tra an toàn thực phẩm .*01\/2024\/TT-BNNPTNT/], ['94059210', 'bộ phận đèn, bảng 33/2026 không ghi mã', /^Căn cứ cũ, .*33\/2026\/TT-BCT/], ['84181039', 'tủ lạnh, 1725/QĐ-BCT còn hiệu lực', /^Căn cứ cũ, .*1725\/QĐ-BCT/]]) {
+  for (const name of [undefined, 'hàng công nghiệp thường']) {
+    const r = traThueChoNguoiDoc(hs, { name }); const w = r.warnings || {};
+    check(`${hs} (${ten})${name ? ' có tên hàng' : ''}: chuyên viên phải xem, mức vẫn là lưu ý, không bật cờ bắt buộc`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && dong.test(l.text))
+      && !w.requiresLicense && !w.requiresInspection && !w.requiresQuarantine, JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
+  }
+}
+for (const [hs, vi, dong] of [['39181011', 'bảng theo nhóm chỉ cấm hàng đã qua sử dụng, tạm nhập tái xuất', /^Có thể: cấm nhập khẩu hàng đã qua sử dụng/], ['96170010', 'chỉ có dòng hàng đã qua sử dụng', /đã qua sử dụng/], ['68021000', 'chỉ có dòng khoáng sản xuất khẩu', /04\/2021\/TT-BXD/],
+  ['22021020', '28/2026/TT-BCT đã xác nhận thay, bảng đã đối chiếu không ghi mã', /^Căn cứ cũ, .*28\/2026\/TT-BCT/]]) {
+  const r = traThueChoNguoiDoc(hs);
+  check(`CA NGƯỢC ${hs} (${vi}): không bật`, r.policyLines.some((l) => dong.test(l.text)) && r.reviewByName === false && r.hasActionablePolicy === false && !r.policyLines.some((l) => l.reviewByName), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
+}
+const xe = traThueChoNguoiDoc('87032354').policyLines;
+check('CA NGƯỢC 87032354: hạn ngạch ô tô cũ, thủ tục cửa khẩu nhập, dòng cũ 12/2022 không bật ở dòng', xe.some((l) => /hạn ngạch/.test(l.text)) && xe.some((l) => /12\/2022/.test(l.text)) && xe.filter((l) => !/^Có thể: phải kiểm tra chất lượng/.test(l.text)).every((l) => !l.reviewByName));
+check('CA NGƯỢC 73084090: 33/2026/TT-BCT đã có dòng riêng nói thay thì dòng căn cứ cũ không bật', traThueChoNguoiDoc('73084090').policyLines.filter((l) => l.rule === 'CS_CAN_CU_DA_THAY').every((l) => !l.reviewByName) && traThueChoNguoiDoc('73084090').policyLines.some((l) => l.soHieu === '33/2026/TT-BCT' && l.reviewByName));
+{ // Bảng của văn bản thay chưa đối chiếu bản gốc thì vắng mã chưa phải là đã kiểm.
+  const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'bang-moi-')); const chiMuc = JSON.parse(fs.readFileSync(new URL('../data/plhq-hs-index.json', import.meta.url), 'utf8'));
+  for (const d of chiMuc.documents) if (d.soHieu === '28/2026/TT-BCT') d.table.verified = false;
+  fs.writeFileSync(path.join(thuMuc, 'plhq-hs-index.json'), JSON.stringify(chiMuc));
+  const ra = spawnSync(process.execPath, ['-e', "const t = require('./lib/tax-lookup').traThueChoNguoiDoc('22021020'); console.log(JSON.stringify([t.reviewByName, t.policyLines.map((l) => l.text)]))"], { cwd: new URL('..', import.meta.url), env: { ...process.env, HS_DATA_DIR: thuMuc }, encoding: 'utf8' });
+  fs.rmSync(thuMuc, { recursive: true, force: true });
+  check('22021020 khi bảng 28/2026/TT-BCT chưa đối chiếu bản gốc: chuyên viên phải xem', /^\[true,\["Căn cứ cũ/.test(ra.stdout.trim().split('\n').at(-1)), `${ra.stdout}${ra.stderr}`.slice(-300));
+}
+const cau = traThueChoNguoiDoc('84264100').policyLines;
+check('CA NGƯỢC 84264100 đã có dòng chặn: dòng "Có thể" theo nhóm không bật thêm', cau.some((l) => l.level === 'BLOCKING') && cau.some((l) => /^Có thể: phải công bố hợp quy/.test(l.text)) && !cau.some((l) => l.reviewByName));
+check('các bước trong máy và lời nhắc AI không đổi: 87032354, 94059210 không bật khi không phải cửa cho người đọc', ['87032354', '94059210'].every((hs) => buildTaxLookup(hs, {}).reviewByName === false && mapTaxLookup(hs).reviewByName === false));
+// Dựng sẵn từng loại dòng bảng ghi theo nhóm 4 số: chỉ loại nghĩa vụ của hàng nhập, hàng mới mới bật.
+const theoNhom = (l, cua = true) => classifyPolicy('', null, [{ hs: '9999', soHieu: '1/2099/TT-BCT', active: true, match: { level: 'HS4', code: '9999' }, moTa: 'Hàng A', soDong: 1, dieuKien: '', ...l }], [], { hs: '99990000', choNguoiDoc: cua });
+const QSD = 'Chỉ áp dụng đối với hàng tiêu dùng đã qua sử dụng';
+for (const [l, bat] of [[{ loaiTacDong: 'KIEM_TRA_CHAT_LUONG' }, true], [{ loaiTacDong: 'GIAY_PHEP' }, true], [{ loaiTacDong: 'KIEM_DICH_THUC_VAT' }, true], [{ loaiTacDong: 'CAM_NHAP_KHAU' }, true],
+  [{ loaiTacDong: 'CAM_NHAP_KHAU', dieuKien: QSD }, false], [{ loaiTacDong: 'KIEM_TRA_CHAT_LUONG', dieuKien: QSD }, false], [{ loaiTacDong: 'GIAY_PHEP', dieuKien: `Hạn ngạch thuế quan nhập khẩu theo cam kết CPTPP; ${QSD}` }, false], [{ loaiTacDong: 'CAM_XUAT_KHAU' }, false],
+  [{ loaiTacDong: 'KHAC', dieuKien: 'tạm ngừng kinh doanh tạm nhập, tái xuất' }, false], [{ loaiTacDong: 'KIEM_TRA_CHAT_LUONG', active: false }, false]]) {
+  const r = theoNhom(l);
+  check(`bảng ghi theo nhóm, ${l.loaiTacDong}${l.dieuKien ? ` "${l.dieuKien.slice(0, 40)}"` : ''}${l.active === false ? ' hết áp dụng' : ''}: ${bat ? 'bật' : 'không bật'}`, r.reviewByName === bat && r.hasActionablePolicy === bat && r.policyLevel !== 'BLOCKING' && !theoNhom(l, false).reviewByName, JSON.stringify(r));
+}
+check('tóm tắt: chỉ có căn cứ cũ thì nói đúng lý do, có dòng tuỳ hàng thì giữ câu tuỳ hàng', /^Biểu thuế còn dẫn văn bản cũ/.test(tomTat('94059210')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('87032354')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('85013221')));
 
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.
 const t1 = mapTaxLookup('90049010');

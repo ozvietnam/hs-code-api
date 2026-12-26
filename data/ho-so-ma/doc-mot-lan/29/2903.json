@@ -52851,34 +52851,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:29:2",
-      "nut": "bieu:29037",
-      "nhom": "2903",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_5_LOAI_KHAC_GIAI_CHONG",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 5 — SỬA] Toàn bộ Chương 29 có 0 bản ghi GIAI_CHONG và 69 nút có chữ \"khác\" không thuần \"Loại khác\" (ví dụ 2903.77 \"- - Loại khác, perhalogen hóa chỉ với flo và clo\", 2903.78 \"- - Các dẫn xuất perhalogen hóa khác\", 2902.90.20 \"- - Các loại alkylbenzen khác\", 2905.14 \"- - Butanol khác\", 2909.44, 2918.23) không có điều kiện phủ định phu: true loại trừ các anh em cùng cấp đứng trên. Việc thiếu đồng thời phu: true và GIAI_CHONG (cach: \"TRU\") có vi phạm Luật 5 và Quy tắc 6 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 5): Theo Quy tắc 6 (gir:6#1) và Luật 5, mọi dòng có chữ \"khác\" (như 2903.77 phải loại trừ 2903.71–2903.76 cùng cấp hai gạch; 2903.78 phải loại trừ 2903.71–2903.77 cùng cấp; 2902.90.20 loại trừ 2902.90.10; 2905.14 loại trừ 2905.13...) bắt buộc vừa có điều kiện phu: true loại trừ mọi anh em cùng cấp đứng trên, vừa có đủ các bản ghi GIAI_CHONG (cach: \"TRU\") cho từng cặp anh em cùng cấp đứng trên.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Chỉ ghi một điều kiện khẳng định cho các dòng có chữ \"khác\" trên trục daTri: false và không ghi GIAI_CHONG nào cho Chương 29."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:290377#1",
-          "trich": "- - Loại khác, perhalogen hóa chỉ với flo và clo",
-          "vanTay": "71f39411f7f58dde339e0596fa31caf2cd417ae4795e2cad1b153eaa7767a23a"
-        },
-        {
-          "idCau": "bieu:290378#1",
-          "trich": "- - Các dẫn xuất perhalogen hóa khác",
-          "vanTay": "adafc52746927ff71e79f69b0eff23ab6bb1009aa199f673a4abfa5c17903f33"
-        },
-        {
-          "idCau": "bieu:290379#1",
-          "trich": "- - Loại khác",
-          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

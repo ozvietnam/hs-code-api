@@ -19728,32 +19728,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:38:5",
-      "nut": "bieu:38249970",
-      "cauHoi": "[SOÁT 5 LUẬT — ĐỊNH NGHĨA KETQUA ADR-0011 — SỬA] Toàn bộ 182/182 mã 8 số của Chương 38 đều được Người đọc gán ketQua: \"ĐÚNG\" (0 mã CHƯA ĐỦ DỮ KIỆN), mặc dù cả 182/182 mã đều có điều kiện mo: \"NGHIA_THUONG\" trên đường đi và nhiều mã mang điều kiện công dụng mở (như bieu:38249970 \"Các chế phẩm hóa chất khác, dùng trong chế biến thực phẩm\", bieu:38086150 \"có chức năng khử mùi\", bieu:38089120 \"dùng làm hương vòng chống muỗi\"). Cách gán này có vi phạm định nghĩa ketQua của ADR-0011 trong SKILL.md mục 2.3 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo ADR-0011): Theo SKILL.md mục 2.3, ketQua chỉ được là \"ĐÚNG\" khi mọi điều kiện phân nhánh trên đường đi (và trên anh em có tên cùng cha đối với dòng \"Loại khác\") đều có định nghĩa luật/chú giải dẫn nguồn hoặc ngưỡng số và không chứa NGHIA_THUONG hay điều kiện công dụng mở (\"dùng trong...\", \"dùng làm...\", \"có chức năng...\"). Toàn bộ các mã vi phạm của Chương 38 phải chuyển sang \"CHƯA ĐỦ DỮ KIỆN\" kèm lyDoChuaChot và cauHoi.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ ketQua: \"ĐÚNG\" cho toàn bộ 182 mã 8 số của Chương 38."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:382499#1",
-          "trich": "- - Loại khác:",
-          "vanTay": "f7471cc258651df3a699c9ded6e380c1d526ade5c0ef4511b997105979ec5aa9"
-        },
-        {
-          "idCau": "bieu:38249970#1",
-          "trich": "- - - Các chế phẩm hóa chất khác, dùng trong chế biến thực phẩm",
-          "vanTay": "086618cb9aac6bfaf84b6bfff88f64f11e2af5d3236450d52ab91a7ac33115f0"
-        },
-        {
-          "idCau": "bieu:38249999#1",
-          "trich": "- - - - Loại khác",
-          "vanTay": "b989ae2ce11e1929b1ec2486a01c0e3d4a238c037238ce9625e1f0ce280c23e2"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

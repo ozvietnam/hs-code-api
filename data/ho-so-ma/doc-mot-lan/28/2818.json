@@ -3415,29 +3415,5 @@
       "ghiChu": "Tên gọi khác của nhôm hydroxit (Al2O3.3H2O) nêu trong chú giải nhóm 28.18"
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2818:1",
-      "nut": "bieu:281820",
-      "nhom": "2818",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_5_2",
-      "cauHoi": "Nhóm 28.18: dòng 2818.20 ('- Oxit nhôm, trừ corundum nhân tạo') có mệnh đề loại trừ nội nhóm tường minh đối với anh em đứng trên 2818.10 ('- Corundum nhân tạo...') nhưng bản nháp chưa tách điều kiện phu: true và chưa có GIAI_CHONG (cach: 'TRU')?",
-      "cachHieu": [
-        "Bản nháp gộp toàn bộ cụm 'oxit nhôm, trừ corundum nhân tạo' vào một điều kiện khẳng định phu: false tại hs:bieu:281820:8201 và không lập bản ghi GIAI_CHONG giữa 2818.10 và 2818.20.",
-        "Theo Luật 2 và Luật 5, cụm 'trừ corundum nhân tạo' tại bieu:281820#1 là loại trừ nội nhóm nhường hàng cho anh em cùng cấp đứng trên 2818.10, bắt buộc tách một điều kiện phu: true trên bieu:281820 (và bieu:28182000) kèm GIAI_CHONG (cach: 'TRU', cap: ['bieu:281810', 'bieu:281820']) tại cha bieu:2818."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:281810#1",
-          "trich": "- Corundum nhân tạo, đã hoặc chưa xác định về mặt hóa học",
-          "vanTay": "29700877fe60fe4c9b696246bc7fb360c6f30a0e1cbf478b9c9f5994bde2b949"
-        },
-        {
-          "idCau": "bieu:281820#1",
-          "trich": "- Oxit nhôm, trừ corundum nhân tạo",
-          "vanTay": "264e45f57cfee121d66fdd4f2c593d973f41188a8ccff0ab0331acc3e2c8bcfe"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

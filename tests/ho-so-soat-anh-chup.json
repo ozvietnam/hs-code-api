@@ -1000,9 +1000,9 @@
      },
      {
       "nhom": "K5",
-      "trangThai": "DAT",
-      "ma": "CHUA_GHI_NHAN_CHINH_SACH",
-      "noiDung": "Dữ liệu CHƯA ghi nhận chính sách quản lý cho mã này — không có nghĩa là không có. Kiểm tra văn bản quản lý chuyên ngành nếu hàng có tính chất đặc thù.",
+      "trangThai": "CANH_BAO",
+      "ma": "CHUA_GHI_NHAN_CHINH_SACH_CHUONG_RUI_RO",
+      "noiDung": "Cột chính sách trên biểu thuế đang để trống, nhưng policyLines có dòng chỉ áp dụng tuỳ tên và tính chất của hàng — chuyên viên cần kiểm tra điều kiện áp dụng giấy phép/kiểm tra chuyên ngành trước khi thông quan.",
       "basis": "DETERMINISTIC",
       "evidence": [
        "policyStatus NOT_RECORDED"
@@ -1129,7 +1129,7 @@
   "tongQuan": {
    "soDong": 5,
    "soLoi": 0,
-   "soCanhBao": 7,
+   "soCanhBao": 8,
    "soChuaKiem": 15,
    "mucSanSang": "NEN_SUA"
   },
@@ -2057,9 +2057,9 @@
      },
      {
       "nhom": "K5",
-      "trangThai": "DAT",
-      "ma": "CHUA_GHI_NHAN_CHINH_SACH",
-      "noiDung": "Dữ liệu CHƯA ghi nhận chính sách quản lý cho mã này — không có nghĩa là không có. Kiểm tra văn bản quản lý chuyên ngành nếu hàng có tính chất đặc thù.",
+      "trangThai": "CANH_BAO",
+      "ma": "CHUA_GHI_NHAN_CHINH_SACH_CHUONG_RUI_RO",
+      "noiDung": "Cột chính sách trên biểu thuế đang để trống, nhưng policyLines có dòng chỉ áp dụng tuỳ tên và tính chất của hàng — chuyên viên cần kiểm tra điều kiện áp dụng giấy phép/kiểm tra chuyên ngành trước khi thông quan.",
       "basis": "DETERMINISTIC",
       "evidence": [
        "policyStatus NOT_RECORDED"
@@ -2175,7 +2175,7 @@
   "tongQuan": {
    "soDong": 5,
    "soLoi": 0,
-   "soCanhBao": 2,
+   "soCanhBao": 3,
    "soChuaKiem": 20,
    "mucSanSang": "NEN_SUA"
   },

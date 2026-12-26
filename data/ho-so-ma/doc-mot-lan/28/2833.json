@@ -14929,11 +14929,11 @@
       "id": "pb:2833:1",
       "nut": "bieu:28332210",
       "nhom": "2833",
-      "loaiMoHo": "SOAT_5_LUAT_CHUYEN_DIEM_MO_HO",
-      "cauHoi": "Nhóm 28.33: (1) ranh giới 2833.22.10 ('- - - Loại thương phẩm (SEN)') với 2833.22.90 ('- - - Loại khác') xác định chỉ bằng ngưỡng <= 0,5% sắt hay phải đồng thời được làm trực tiếp từ boxit và dùng cho mục đích công nghiệp/thương mại; (2) lỗi Luật 5 ở 2833.2, Luật 1/3 ở 2833.29.90, và Luật 4 xếp 38.08 vào khongCanhTranh?",
+      "loaiMoHo": "RANH_GIOI_CONG_DUNG",
+      "cauHoi": "Ranh giới giữa nhôm sulphat 2833.22.10 (\"- - - Loại thương phẩm (SEN)\") và 2833.22.90 (\"- - - Loại khác\") chỉ xét hàm lượng sắt tối đa mà chú giải SEN nêu, hay hàng còn phải được làm trực tiếp từ boxit và dùng trong công nghiệp?",
       "cachHieu": [
-        "Bản nháp đánh ketQua: 'ĐÚNG' cho cả 2833.22.10 và 2833.22.90 (không mở điểm mơ hồ), đặt tapDu giả ở 2833.22.90 và 2833.29.90 (kéo ví dụ CGCT vào 2833.29.90), thiếu phu: true + GIAI_CHONG cho 2833.2 ('- Sulphat loại khác:') so với 2833.1 ('- Natri sulphat:'), và xếp nhóm 38.08 vào khongCanhTranh.",
-        "Theo Luật 1 và SEN 2833.22.10 (sen:28332210:1#1–#3), nhôm sulphat tinh khiết/không chứa sắt (ví dụ Fe = 0,005% <= 0,5% nhưng không làm trực tiếp từ boxit) vẫn thỏa ngưỡng Fe <= 0,5% nên tồn tại điểm mơ hồ thực chất giữa 2833.22.10 và 2833.22.90 (cả hai phải là CHƯA ĐỦ DỮ KIỆN); đồng thời phải SỬA Luật 5 (2833.2 vs 2833.1), Luật 1/3 (gỡ ví dụ CGCT và tapDu giả) và Luật 4 (chuyển 38.08 từ khongCanhTranh sang canhTranh theo nhom:2833:ct:16#6 và phan:VI:cg:2#1)."
+        "Cách hiểu 1: chỉ xét hàm lượng sắt. Nhôm sulphat tinh khiết có rất ít sắt cũng đạt mức SEN nêu nên thuộc 2833.22.10.",
+        "Cách hiểu 2: \"loại thương phẩm\" gồm cả nguồn gốc và công dụng SEN mô tả (làm trực tiếp từ boxit; dùng cho giấy, lọc nước, cẩn màu), nên nhôm sulphat tinh khiết không làm trực tiếp từ boxit thuộc 2833.22.90."
       ],
       "canCu": [
         {

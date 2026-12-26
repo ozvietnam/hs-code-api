@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14",
+  "version": "2026-12-26",
   "nguonPhapLy": [
     {
       "soHieu": "69/2025/QH15",
@@ -52,13 +52,13 @@
   "kiemToanNguon": {
     "sourceFile": "24-2026-nd-cp-cas.csv",
     "summary": {
-      "totalRows": 1377,
-      "rowsWithCas": 1363,
-      "casValidMod10": 1360,
+      "totalRows": 1387,
+      "rowsWithCas": 1360,
+      "casValidMod10": 1357,
       "casInvalidMod10": 3,
-      "rowsWithoutCas": 14,
-      "uniqueNonEmptyCasAcrossAllAppendices": 1258,
-      "mod10PassRateLabel": "1360/1363 (99,78 phần trăm)"
+      "rowsWithoutCas": 27,
+      "uniqueNonEmptyCasAcrossAllAppendices": 1257,
+      "mod10PassRateLabel": "1357/1360 (99,78 phần trăm)"
     },
     "appendixSummary": {
       "PL_I": {
@@ -85,11 +85,11 @@
         "phuLuc": "Phụ lục III",
         "tenDanhMuc": "Danh mục hóa chất cần kiểm soát đặc biệt",
         "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1_VA_NHOM_2",
-        "totalRows": 269,
-        "rowsWithCas": 269,
-        "casValidMod10": 269,
+        "totalRows": 279,
+        "rowsWithCas": 266,
+        "casValidMod10": 266,
         "casInvalidMod10": 0,
-        "rowsWithoutCas": 0
+        "rowsWithoutCas": 13
       },
       "PL_IV": {
         "phuLuc": "Phụ lục IV",
@@ -134,7 +134,9 @@
         "auditDisposition": "Không đạt checksum mod-10 (kỳ vọng 1, nguồn in 6) tại PL IV Bảng A STT 207; GIỮ NGUYÊN số in chờ đối chiếu bản scan PDF bản ký."
       }
     ],
-    "rowsWithoutCasCount": 14
+    "rowsWithoutCasCount": 27,
+    "doiChieuCongBao77": "26-12-2026, Phụ lục III đối chiếu với Công báo số 77 (sha256 fd22ebb7f48430ab4e001fb37613f0ee9e5b321416ca546ea08f17283a467d88): bỏ ba chất nghị định ghi là NGOẠI TRỪ (944-22-9 ở STT 26; 108-01-0, 100-37-8 ở STT 33, hai chất này thuộc Phụ lục II STT 278, 265); thêm 13 dòng in không có số CAS (nhóm 1 STT 26, 27, 28, 32, 33, 34, 37, 38, 39, 40, 41; nhóm 2 STT 45, 81; STT 81 Công báo chỉ in chữ \"Polychlorinated\").",
+    "truongTheoTen": "mauTen: biểu thức nhận tên từng chất của cả họ, so trên tên đã viết đều (lib/hoa-chat-ten-dong.js). tenKhac: tên Biểu thuế gọi chính chất này. tenIn: tên in cho người đọc khi nghị định in sai chữ. dongBieu: mã Biểu có chất này mà tên dòng không gọi ra; DU là mọi thứ dưới dòng đều thuộc diện, MOT_PHAN là dòng rộng hơn, sau dấu hai chấm là lưu ý. ngoaiTruCas: chất nghị định loại khỏi họ. Các trường này do kho thêm, không phải chữ của nghị định."
   },
   "phuLucXIX_tt01_2026": [
     {
@@ -208,6 +210,13 @@
       "dieuKhoan": "Điều 29 NĐ 26/2026/NĐ-CP; Điều 11 & Phụ lục XIX TT 01/2026/TT-BCT"
     }
   ],
+  "hoKhongCas": {
+    "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng), mauTru là chữ trùng âm phải bỏ trước khi nhận (than chì, crom vi lượng, asenapin). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",
+    "gocTen": "arsen|cacodil|plumbum|mercur|tui ngan|xianua|nitropru|cromat|cromic|fosfon|cr ?6|\\b(?:lead|chi|vi)\\b",
+    "casNgoaiHo": {
+      "7732-18-5": "Nước"
+    }
+  },
   "danhMuc": [
     {
       "stt": 1,
@@ -1047,7 +1056,11 @@
       "congThuc": "Al",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "dongBieu": {
+        "76031000": "MOT_PHAN",
+        "76032020": "MOT_PHAN"
+      }
     },
     {
       "stt": 22,
@@ -1467,7 +1480,10 @@
       "congThuc": "C14H8O2",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenKhac": [
+        "Anthraquinon"
+      ]
     },
     {
       "stt": 52,
@@ -1901,7 +1917,8 @@
       "congThuc": "CF2ClBr",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenIn": "Bromoclorodiflometan (Halon-1211)"
     },
     {
       "stt": 83,
@@ -2055,7 +2072,8 @@
       "congThuc": "CH3Br",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenIn": "Metyl bromua"
     },
     {
       "stt": 94,
@@ -2657,7 +2675,8 @@
       "congThuc": "Ca(ClO)2",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenIn": "Canxi hypoclorit"
     },
     {
       "stt": 137,
@@ -2741,7 +2760,8 @@
       "congThuc": "CCl4",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenIn": "Cacbon tetraclorua"
     },
     {
       "stt": 143,
@@ -3539,7 +3559,8 @@
       "congThuc": "C6H5Cl",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenIn": "Clobenzen"
     },
     {
       "stt": 200,
@@ -6017,7 +6038,10 @@
       "congThuc": "He",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "dongBieu": {
+        "28042900": "MOT_PHAN"
+      }
     },
     {
       "stt": 377,
@@ -6605,7 +6629,10 @@
       "congThuc": "C7H8O",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenKhac": [
+        "o-Cresol"
+      ]
     },
     {
       "stt": 415,
@@ -6633,7 +6660,10 @@
       "congThuc": "C7H8O",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenKhac": [
+        "m-Cresol"
+      ]
     },
     {
       "stt": 417,
@@ -6661,7 +6691,10 @@
       "congThuc": "C7H8O",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenKhac": [
+        "p-Cresol"
+      ]
     },
     {
       "stt": 419,
@@ -7221,7 +7254,10 @@
       "congThuc": "Kr",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "dongBieu": {
+        "28042900": "MOT_PHAN"
+      }
     },
     {
       "stt": 459,
@@ -7291,7 +7327,10 @@
       "congThuc": "Mg",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "dongBieu": {
+        "81043000": "MOT_PHAN"
+      }
     },
     {
       "stt": 464,
@@ -8131,7 +8170,10 @@
       "congThuc": "Ne",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "dongBieu": {
+        "28042900": "MOT_PHAN"
+      }
     },
     {
       "stt": 524,
@@ -9447,7 +9489,10 @@
       "congThuc": "C12H11N",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "tenKhac": [
+        "Diphenylamin"
+      ]
     },
     {
       "stt": 616,
@@ -11757,7 +11802,8 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_SXKD_CO_DIEU_KIEN",
-      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
+      "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP",
+      "mauTen": "^oxit niken$"
     },
     {
       "stt": 780,
@@ -11858,7 +11904,7 @@
       "dieuKhoan": "Điều 3, Phụ lục II NĐ 24/2026/NĐ-CP; điểm a khoản 1 Điều 9 & khoản 2 Điều 12 Luật 69/2025/QH15; Điều 7-10 & Điều 21 NĐ 26/2026/NĐ-CP"
     },
     {
-      "stt": null,
+      "stt": 1,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11872,7 +11918,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 2,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11886,7 +11932,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 3,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11900,7 +11946,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 4,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11914,7 +11960,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 5,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11928,7 +11974,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 6,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11942,7 +11988,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 7,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11956,7 +12002,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 8,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11970,7 +12016,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 9,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11984,7 +12030,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 10,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -11998,7 +12044,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 11,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12012,7 +12058,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 12,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12026,7 +12072,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 13,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12040,7 +12086,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 14,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12054,7 +12100,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 15,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12068,7 +12114,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 16,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12082,7 +12128,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 17,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12096,7 +12142,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 18,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12110,7 +12156,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 19,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12124,7 +12170,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 20,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12135,10 +12181,13 @@
       "congThuc": "C10H10O3",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "1-(1,3-Benzodioxol-5-yl)propan-2-one"
+      ]
     },
     {
-      "stt": null,
+      "stt": 21,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12152,7 +12201,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 22,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "1",
@@ -12166,7 +12215,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 23,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12180,7 +12229,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 24,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12194,7 +12243,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 25,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12208,7 +12257,33 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 26,
+      "phuLuc": "III",
+      "muc": "B",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hóa chất, trừ các chất đã được liệt kê tại Bảng 1, chứa 1 nguyên tử phospho liên kết với một nhóm methyl, ethyl hoặc propyl (mạch thẳng hoặc nhánh) nhưng không liên kết thêm với các nguyên tử các bon khác",
+      "tenEnIupac": "Chemicals, except for those listed in Schedule 1, containing a phosphorus atom to which is bonded one methyl, ethyl or propyl (normal or iso) group but not further carbon atoms",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "ngoaiTruCas": [
+        "944-22-9"
+      ],
+      "mauTen": "(?:metil|etil|propil)fosfon|tripropil .*fosfinan|^3,9 dimetil .*difosfaspiro",
+      "dongBieu": {
+        "29314500": "DU",
+        "38249100": "DU",
+        "38249200": "DU"
+      },
+      "tenIn": "Hợp chất phospho có một nhóm methyl, ethyl hoặc propyl gắn vào nguyên tử phospho (hoá chất Bảng 2)",
+      "tenHo": "alkyl phosphonat",
+      "mauKhach": "\\b(?:metil|etil|propil)fosfon"
+    },
+    {
+      "stt": 26,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12222,7 +12297,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 26,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12236,21 +12311,39 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 27,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
-      "cas": "944-22-9",
-      "casMod10Ok": true,
-      "tenVi": "O-Ethyl S-phenyl ethylphosphonothiolothionate",
-      "tenEnIupac": "O-Ethyl S-phenyl ethylphosphonothiolothionate",
-      "congThuc": "C10H15OPS2",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất N,N-Dialkyl (Me, Et, n-Pr hoặc i-Pr) phosphoramidic dihalide",
+      "tenEnIupac": "N,N-Dialkyl (Me, Et, n-Pr or i-Pr) phosphoramidic dihalides",
+      "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenHo": "dialkyl phosphoramidat",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil)fosforamidic di"
     },
     {
-      "stt": null,
+      "stt": 28,
+      "phuLuc": "III",
+      "muc": "B",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất Dialkyl (Me, Et, n-Pr hoặc i-Pr) N,N-dialkyl (Me, Et, n-Pr hoặc i-Pr)-phosphoramidate",
+      "tenEnIupac": "Dialkyl (Me, Et, n-Pr or i-Pr) N,N-dialkyl (Me, Et, n-Pr or i-Pr)-phosphoramidates",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenHo": "dialkyl phosphoramidat",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil) (?:n,n )?di(?:metil|etil|propil|i?sopropil)fosforamidat"
+    },
+    {
+      "stt": 29,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12264,7 +12357,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 30,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12278,7 +12371,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 31,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12289,38 +12382,68 @@
       "congThuc": "C7H13NO",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "3-Quinuclidinol"
+      ]
     },
     {
-      "stt": null,
+      "stt": 32,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
-      "cas": "108-01-0",
-      "casMod10Ok": true,
-      "tenVi": "N, N-Dimethylaminoethanol",
-      "tenEnIupac": "N, N-Dimethylaminoethanol",
-      "congThuc": "C4H11NO",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất N,N-Dialkyl (Me, Et, n-Pr hoặc i-Pr) aminoethyl-2-chloride và các muối proton hóa tương ứng",
+      "tenEnIupac": "N,N-Dialkyl (Me, Et, n-Pr or i-Pr) aminoethyl-2-chlorides and corresponding protonated salts",
+      "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "^2 n,n di(?:metil|etil|propil|sopropil)amino ?etilclorua(?: hidroclorua)?$",
+      "tenHo": "dialkyl aminoetyl",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil)amino ?etil ?clorua\\b"
     },
     {
-      "stt": null,
+      "stt": 33,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
-      "cas": "100-37-8",
-      "casMod10Ok": true,
-      "tenVi": "N, N-Diethylaminoethanol",
-      "tenEnIupac": "N, N-Diethylaminoethanol",
-      "congThuc": "C6H15NO",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất N,N-Dialkyl (Me, Et, n-Pr hoặc i-Pr) aminoethane-2-ol và các muối proton hóa tương ứng",
+      "tenEnIupac": "N,N-Dialkyl (Me, Et, n-Pr or i-Pr) aminoethane-2-ols and corresponding protonated salts",
+      "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "ngoaiTruCas": [
+        "108-01-0",
+        "100-37-8"
+      ],
+      "mauTen": "^2 n,n di(?:propil|sopropil)amino ?etanol$",
+      "tenHo": "dialkyl aminoetyl",
+      "mauKhach": "\\bdi(?:propil|i?sopropil)amino ?etanol\\b"
     },
     {
-      "stt": null,
+      "stt": 34,
+      "phuLuc": "III",
+      "muc": "B",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất N,N-Dialkyl (Me, Et, n-Pr hoặc i-Pr) aminoethane-2-thiol và các muối proton hóa tương ứng",
+      "tenEnIupac": "N,N-Dialkyl (Me, Et, n-Pr or i-Pr) aminoethane-2-thiols and corresponding protonated salts",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "^2 n,n di(?:metil|etil|propil|sopropil)amino ?etane?tiol$",
+      "tenHo": "dialkyl aminoetyl",
+      "mauKhach": "\\bdi(?:metil|etil|propil|i?sopropil)amino ?etane? ?tiol\\b"
+    },
+    {
+      "stt": 35,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12334,7 +12457,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 36,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "1",
@@ -12348,7 +12471,105 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 37,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Asen và các hợp chất của asen",
+      "tenEnIupac": "Arsenic and arsenic compounds",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "\\b(?:di)?arsen(?:ic|it|at)?\\b",
+      "tenHo": "asen",
+      "mauKhach": "\\b(?:di)?arsen|\\bcacodil",
+      "mauTru": "\\barsenapin[a-z]*"
+    },
+    {
+      "stt": 38,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất của Cr6+",
+      "tenEnIupac": "The compounds of chromium (VI)",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "^crom trioxit$|^(?:[a-z]+ )?(?:di)?cromat$",
+      "dongBieu": {
+        "32062010": "MOT_PHAN",
+        "28415000": "MOT_PHAN: peroxocromat thì xét riêng"
+      },
+      "tenHo": "crom VI",
+      "mauKhach": "\\b(?:di|bi)?cromat\\b|\\bcrom(?:ium)? trioxit\\b|\\baxit cromic\\b|\\bcromic axit\\b|\\bcrom(?:ium)? vi\\b|\\bcr ?(?:6|vi)\\b",
+      "mauTru": "\\bcrom vi (?:luong|sinh)\\b"
+    },
+    {
+      "stt": 39,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Thủy ngân và các hợp chất của thủy ngân",
+      "tenEnIupac": "Mercury and mercury compounds",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "\\btui ngan\\b",
+      "tenHo": "thuỷ ngân",
+      "mauKhach": "\\btui ngan\\b|\\bmercur"
+    },
+    {
+      "stt": 40,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Các hợp chất xyanua",
+      "tenEnIupac": "The cyanide compound",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:hidro )?xianua(?: oxit)?(?: cua [a-z]+)?$",
+      "dongBieu": {
+        "28372000": "MOT_PHAN"
+      },
+      "tenHo": "xyanua",
+      "mauKhach": "(?<!il )\\bxianua\\b"
+    },
+    {
+      "stt": 41,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "1",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Chì và các hợp chất của chì",
+      "tenEnIupac": "Lead and lead compounds",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "mauTen": "\\bplumbum\\b",
+      "dongBieu": {
+        "32062010": "MOT_PHAN"
+      },
+      "tenHo": "chì",
+      "mauKhach": "\\bplumbum\\b|\\blead\\b",
+      "mauTru": "\\btan plumbum\\b"
+    },
+    {
+      "stt": 42,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12362,7 +12583,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 43,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12376,7 +12597,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 44,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12390,7 +12611,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 45,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12404,7 +12625,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 46,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12418,7 +12639,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 47,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12432,7 +12653,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 48,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12446,7 +12667,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 49,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12457,10 +12678,13 @@
       "congThuc": "C24H38O4",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "Dioctyl phthalat"
+      ]
     },
     {
-      "stt": null,
+      "stt": 50,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12474,7 +12698,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 51,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12488,7 +12712,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 52,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12502,7 +12726,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 53,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12516,7 +12740,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 54,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12530,7 +12754,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 55,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12544,7 +12768,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 56,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12558,7 +12782,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 57,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12572,7 +12796,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 58,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12586,7 +12810,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 59,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12600,7 +12824,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 60,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12611,10 +12835,13 @@
       "congThuc": "CdS",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "32064911": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 61,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12628,7 +12855,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 62,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12639,10 +12866,13 @@
       "congThuc": "CHF2Cl",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "38273200": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 63,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12656,7 +12886,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 64,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12670,7 +12900,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 65,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12684,7 +12914,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 66,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12695,10 +12925,13 @@
       "congThuc": "C7H8ClN",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "29214300": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 67,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12709,10 +12942,13 @@
       "congThuc": "C7H8ClN",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "29214300": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 68,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12726,7 +12962,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 69,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12740,7 +12976,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 70,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12754,7 +12990,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 71,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12768,7 +13004,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 72,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12782,7 +13018,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 73,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12796,7 +13032,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 74,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12810,7 +13046,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 75,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12824,7 +13060,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 76,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12838,7 +13074,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 77,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12852,7 +13088,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12866,7 +13102,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 79,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12877,10 +13113,11 @@
       "congThuc": "B2O3",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "tenIn": "Diboron trioxit"
     },
     {
-      "stt": null,
+      "stt": 80,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12894,7 +13131,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 81,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12905,10 +13142,13 @@
       "congThuc": "C16H22O4",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "29173410": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 82,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12922,7 +13162,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12936,7 +13176,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 84,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12950,7 +13190,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 85,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12964,7 +13204,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 86,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12978,7 +13218,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 87,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -12992,7 +13232,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 88,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13006,7 +13246,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 89,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13020,7 +13260,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 90,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13034,7 +13274,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 91,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13048,7 +13288,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 92,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13062,7 +13302,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 93,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13076,7 +13316,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 94,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13090,7 +13330,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 95,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13104,7 +13344,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 96,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13118,7 +13358,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 97,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13132,7 +13372,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 98,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13146,7 +13386,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 99,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13160,7 +13400,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 100,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13174,7 +13414,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 101,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13188,7 +13428,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 102,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13202,7 +13442,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 103,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13216,7 +13456,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 104,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13230,7 +13470,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 105,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13244,7 +13484,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 106,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13258,7 +13498,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 107,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13272,7 +13512,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 108,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13286,7 +13526,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 109,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13300,7 +13540,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 110,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13314,7 +13554,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 111,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13328,7 +13568,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 112,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13342,7 +13582,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 113,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13356,7 +13596,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 114,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13370,7 +13610,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 115,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13384,7 +13624,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 116,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13398,7 +13638,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 117,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13412,7 +13652,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 118,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13426,7 +13666,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 119,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13440,7 +13680,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 120,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13454,7 +13694,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 121,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13468,7 +13708,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 122,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13482,7 +13722,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 123,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13496,7 +13736,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 124,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13507,10 +13747,13 @@
       "congThuc": "C12H14Cl2N2",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "29333930": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 125,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13524,7 +13767,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 126,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13538,7 +13781,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 127,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13552,7 +13795,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 128,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13566,7 +13809,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 129,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13580,7 +13823,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 130,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13594,7 +13837,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 131,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13608,7 +13851,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 132,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13622,7 +13865,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 133,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13636,7 +13879,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 134,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13650,7 +13893,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 135,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13664,7 +13907,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 136,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13678,7 +13921,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 137,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13692,7 +13935,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 138,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13706,7 +13949,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 139,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13720,7 +13963,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 140,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13734,7 +13977,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 141,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13745,10 +13988,13 @@
       "congThuc": "C6H12N2S4",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_1",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "29303000": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 142,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13762,7 +14008,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 143,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13776,7 +14022,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 144,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13790,7 +14036,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 145,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13804,7 +14050,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 146,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13818,7 +14064,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 147,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13832,7 +14078,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 148,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13846,7 +14092,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 149,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13860,7 +14106,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 150,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13874,7 +14120,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 151,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13888,7 +14134,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 152,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13902,7 +14148,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 153,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13916,7 +14162,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 154,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "1",
@@ -13930,7 +14176,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 1 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 2 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 1,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -13944,7 +14190,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 2,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -13958,7 +14204,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 3,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -13972,7 +14218,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 4,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -13983,10 +14229,13 @@
       "congThuc": "CH5NO2",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "29151200": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 5,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14000,7 +14249,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 6,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14014,7 +14263,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 7,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14028,7 +14277,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 8,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14042,7 +14291,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 9,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14056,7 +14305,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 10,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14070,7 +14319,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 11,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14084,7 +14333,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 12,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14098,7 +14347,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 13,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14112,7 +14361,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 14,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14126,7 +14375,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 15,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14137,10 +14386,13 @@
       "congThuc": "H2SO4",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "Axit sulphuric bốc khói"
+      ]
     },
     {
-      "stt": null,
+      "stt": 16,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14154,7 +14406,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 16,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14168,7 +14420,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 16,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14182,7 +14434,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 17,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14196,7 +14448,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 18,
       "phuLuc": "III",
       "muc": "A",
       "nhom": "2",
@@ -14210,7 +14462,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 19,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14224,7 +14476,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 20,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14238,7 +14490,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 21,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14252,7 +14504,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 22,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14266,7 +14518,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 23,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14280,7 +14532,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 24,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14294,7 +14546,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 25,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14308,7 +14560,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 26,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14322,7 +14574,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 27,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14336,7 +14588,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 28,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14350,7 +14602,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 29,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14364,7 +14616,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 30,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14378,7 +14630,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 31,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14392,7 +14644,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 32,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14406,7 +14658,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 33,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14420,7 +14672,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 34,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14434,7 +14686,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 35,
       "phuLuc": "III",
       "muc": "B",
       "nhom": "2",
@@ -14448,7 +14700,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 36,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14462,7 +14714,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 37,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14476,7 +14728,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 38,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14490,7 +14742,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 39,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14501,10 +14753,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:cac )?parafin da clo hoa mach ngan$"
     },
     {
-      "stt": null,
+      "stt": 39,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14515,10 +14768,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:cac )?parafin da clo hoa mach ngan$"
     },
     {
-      "stt": null,
+      "stt": 39,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14529,10 +14783,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:cac )?parafin da clo hoa mach ngan$"
     },
     {
-      "stt": null,
+      "stt": 39,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14543,10 +14798,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:cac )?parafin da clo hoa mach ngan$"
     },
     {
-      "stt": null,
+      "stt": 39,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14557,10 +14813,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:cac )?parafin da clo hoa mach ngan$"
     },
     {
-      "stt": null,
+      "stt": 39,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14571,10 +14828,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:cac )?parafin da clo hoa mach ngan$"
     },
     {
-      "stt": null,
+      "stt": 40,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14588,7 +14846,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 41,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14602,7 +14860,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 42,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14616,7 +14874,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 43,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14630,7 +14888,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 44,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14644,7 +14902,22 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 45,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "2",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Biphenyl (PCB)",
+      "tenEnIupac": "Biphenyl (PCB)",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenHo": "biphenyl polyclo hoá"
+    },
+    {
+      "stt": 46,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14655,10 +14928,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^hexabromobifenil$"
     },
     {
-      "stt": null,
+      "stt": 46,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14669,10 +14943,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^hexabromobifenil$"
     },
     {
-      "stt": null,
+      "stt": 46,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14683,10 +14958,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^hexabromobifenil$"
     },
     {
-      "stt": null,
+      "stt": 47,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14700,7 +14976,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 48,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14714,7 +14990,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 48,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14728,7 +15004,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 48,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14742,7 +15018,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 49,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14756,7 +15032,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 50,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14770,7 +15046,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 51,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14784,7 +15060,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 52,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14798,7 +15074,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 53,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14812,7 +15088,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 54,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14826,7 +15102,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 54,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14840,7 +15116,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 54,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14854,7 +15130,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 55,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14868,7 +15144,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 56,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14882,7 +15158,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 57,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14896,7 +15172,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 58,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14910,7 +15186,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 59,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14924,7 +15200,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 60,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14938,7 +15214,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 61,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14952,7 +15228,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 62,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14966,7 +15242,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 63,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14977,10 +15253,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:hexa|hepta|octa)bromodifenil et$"
     },
     {
-      "stt": null,
+      "stt": 63,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -14991,10 +15268,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:hexa|hepta|octa)bromodifenil et$"
     },
     {
-      "stt": null,
+      "stt": 64,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15008,7 +15286,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 65,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15019,10 +15297,14 @@
       "congThuc": "C2H4FNO",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "Fluoroacetamid"
+      ],
+      "tenIn": "Floaxetamit"
     },
     {
-      "stt": null,
+      "stt": 66,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15033,10 +15315,11 @@
       "congThuc": "C6H6Cl6",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenIn": "Hexacloxyclohexan (HCH)"
     },
     {
-      "stt": null,
+      "stt": 67,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15047,10 +15330,13 @@
       "congThuc": "C10H5Cl7",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "Heptachlor"
+      ]
     },
     {
-      "stt": null,
+      "stt": 68,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15064,7 +15350,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 69,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15078,7 +15364,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 69,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15092,7 +15378,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 69,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15106,7 +15392,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 69,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15120,7 +15406,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 69,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15134,7 +15420,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 70,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15145,10 +15431,13 @@
       "congThuc": "C6H6Cl6",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "dongBieu": {
+        "38248500": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 71,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15162,7 +15451,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 72,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15176,7 +15465,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 73,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15190,7 +15479,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 74,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15204,7 +15493,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 75,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15218,7 +15507,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 76,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15232,7 +15521,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 77,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15243,10 +15532,14 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:tetra|penta)bromodifenil et$",
+      "dongBieu": {
+        "38248800": "MOT_PHAN"
+      }
     },
     {
-      "stt": null,
+      "stt": 77,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15257,10 +15550,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "^(?:tetra|penta)bromodifenil et$"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15271,10 +15565,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15285,10 +15580,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15299,10 +15595,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15313,10 +15610,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15327,10 +15625,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15341,10 +15640,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15355,10 +15655,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15369,10 +15670,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15383,10 +15685,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15397,10 +15700,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15411,10 +15715,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 78,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15425,10 +15730,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "perfloctan sulfon"
     },
     {
-      "stt": null,
+      "stt": 79,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15442,7 +15748,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 80,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15456,7 +15762,21 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 81,
+      "phuLuc": "III",
+      "muc": "C",
+      "nhom": "2",
+      "cas": null,
+      "casMod10Ok": null,
+      "tenVi": "Polychlorinated",
+      "tenEnIupac": "Polychlorinated",
+      "congThuc": null,
+      "nguongKg": null,
+      "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+    },
+    {
+      "stt": 82,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15470,7 +15790,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15481,10 +15801,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15495,10 +15816,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15509,10 +15831,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15523,10 +15846,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15537,10 +15861,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15551,10 +15876,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 83,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15565,10 +15891,11 @@
       "congThuc": null,
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "mauTen": "\\btributiltin\\b"
     },
     {
-      "stt": null,
+      "stt": 84,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15579,10 +15906,13 @@
       "congThuc": "C14H9Cl5",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenKhac": [
+        "Clofenotan"
+      ]
     },
     {
-      "stt": null,
+      "stt": 85,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15593,10 +15923,11 @@
       "congThuc": "C9H15Br6PO4",
       "nguongKg": null,
       "nhomNghiaVu": "HOA_CHAT_KIEM_SOAT_DAC_BIET_NHOM_2",
-      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
+      "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT",
+      "tenIn": "Tris(2,3-dibromopropyl) phosphat"
     },
     {
-      "stt": null,
+      "stt": 86,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",
@@ -15610,7 +15941,7 @@
       "dieuKhoan": "Điều 3, Phụ lục III nhóm 2 NĐ 24/2026/NĐ-CP; điểm a khoản 2 Điều 9 & khoản 3 Điều 12 Luật 69/2025/QH15; Điều 11-15 & Điều 21 NĐ 26/2026/NĐ-CP; Điều 3 khoản 1 TT 01/2026/TT-BCT"
     },
     {
-      "stt": null,
+      "stt": 87,
       "phuLuc": "III",
       "muc": "C",
       "nhom": "2",

@@ -15977,44 +15977,5 @@
       "ghiChu": "Tên gọi của antimon triclorua (SbCl3) nêu trong chú giải nhóm 28.27"
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2827:1",
-      "nut": "bieu:2827",
-      "nhom": "2827",
-      "loaiMoHo": "SOAT_5_LUAT_NGUONG_SO_LUAT_5",
-      "cauHoi": "Nhóm 28.27 (Clorua, bromua, iođua...): (1) cửa nhóm bieu:2827 bỏ sót ngưỡng số hs:chuong:28:7401 (tinh thể nuôi cấy halogenua kim loại kiềm/kiềm thổ >= 2,5 g sang 38.24); (2) nhánh một gạch 2827.3 ('- Clorua khác:') thiếu phu: true và GIAI_CHONG (cach: 'TRU') loại trừ 2827.10 và 2827.20; (3) dòng 'Loại khác' 2827.39.90 kéo ví dụ CGCT vào cauHoi và tapDu không có tapDuNguon?",
-      "cachHieu": [
-        "Bản nháp không tham chiếu hs:chuong:28:7401 ở bieu:2827, đặt hs:bieu:28273:8201 với phu: false (không có phu: true loại 2827.10/2827.20 và 0 GIAI_CHONG), đồng thời kéo ví dụ CGCT (clorua thiếc, titan, crom, mangan, đồng, antimon) vào tapDu của hs:bieu:28273990:8201 không có tapDuNguon.",
-        "Theo quy định Ngưỡng số, Luật 1, Luật 2, Luật 3 và Luật 5: phải bổ sung điều kiện loại trừ ngưỡng hs:chuong:28:7401 tại bieu:2827; bổ sung phu: true trên bieu:28273 loại trừ 2827.10 (amoni clorua) và 2827.20 (canxi clorua) kèm 2 bản ghi GIAI_CHONG (cach: 'TRU') tại bieu:2827; và gỡ danh sách ví dụ CGCT cùng tapDu giả khỏi 2827.39.90 (và 2827.39, 2827.49, 2827.59)."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2827#1",
-          "trich": "Clorua, clorua oxit và clorua hydroxit; bromua và oxit bromua; iođua và iođua oxit",
-          "vanTay": "3f25132d4b4e3a4fa07a48d5f43f66bcca503e8e007a6d78c39cf8087fb8e5e1"
-        },
-        {
-          "idCau": "bieu:282710#1",
-          "trich": "- Amoni clorua",
-          "vanTay": "ce61956813af235c3109604c6eb62d2612f92376dc3ebc5d3b38fb2c65902130"
-        },
-        {
-          "idCau": "bieu:282720#1",
-          "trich": "- Canxi clorua:",
-          "vanTay": "93820611597461d972365a3835716768e8f8dc043db1a0e14aafc874dd0e6b97"
-        },
-        {
-          "idCau": "bieu:28273#1",
-          "trich": "- Clorua khác:",
-          "vanTay": "f119465044fa58ee48c713699211ff7e7ed34782f22cb56362a175cb9c98038f"
-        },
-        {
-          "idCau": "chuong:28:cg:3:e#4",
-          "trich": "tinh thể nuôi cấy (trừ các bộ phận quang học) halogenua kim loại kiềm hoặc kiềm thổ được tạo ra nặng không dưới 2,5g mỗi tinh thể, thuộc nhóm 38.24;",
-          "vanTay": "69b2538e42899074d0e202c2c8708d5760be73030d0033e88eed6d8e5b535e08"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

@@ -226,9 +226,9 @@ console.log('5. Bậc 6–8 (goiBac nut, gồm cả nút :tdN): cứu trọn đi
   delete process.env.HS_GOI_BAC_DU;
   console.log(`  bậc 6–8 (${dsNut.length}/${tatCaCha.length} nút cha): tắt rơi ${offDkSo} điều kiện trên ${offNutSo} nút số (${offDkTong} trên ${offNutTong} nút gồm :tdN) + ${offMh} điểm mơ hồ → bật còn ${onDk} điều kiện, ${onMh} điểm mơ hồ, g1=${onG1}, g2=${onG2}, st=${onSt}`);
   for (const s of vd) console.log(`    vd: ${s}`);
-  can(offDkSo01_97 === 499 && offNutSo01_97 === 51 && offDkSo === 535 && offNutSo === 53 && offMh === 3,
-    `đối chứng tắt bậc 6–8: toàn biểu 535/53/3 (Ch.01–97: 499/51, Chương 98 #2727: +36 trên bieu:9818, bieu:9834) (${offDkSo}/${offNutSo}/${offMh}, Ch.01–97: ${offDkSo01_97}/${offNutSo01_97})`);
-  can(onLoi === 0 && onDk === 0 && onMh === 0, `bậc 6–8 gói đủ: 0 lỗi dựng gói, 0 điều kiện anh em bị cắt (535 → 0, trong đó Ch.01–97 499 → 0, gồm :tdN ${offDkTong} → 0), 0 điểm mơ hồ bị cắt`);
+  can(offDkSo01_97 === 496 && offNutSo01_97 === 51 && offDkSo === 532 && offNutSo === 53 && offMh === 3,
+    `đối chứng tắt bậc 6–8: toàn biểu 532/53/3 (Ch.01–97: 496/51, Chương 98 #2727: +36 trên bieu:9818, bieu:9834) (${offDkSo}/${offNutSo}/${offMh}, Ch.01–97: ${offDkSo01_97}/${offNutSo01_97})`);
+  can(onLoi === 0 && onDk === 0 && onMh === 0, `bậc 6–8 gói đủ: 0 lỗi dựng gói, 0 điều kiện anh em bị cắt (532 → 0, trong đó Ch.01–97 496 → 0, gồm :tdN ${offDkTong} → 0), 0 điểm mơ hồ bị cắt`);
   can(onG1 === 0 && onG2 === 0 && onSt === 0, 'bậc 6–8 gói đủ: 0 dẫn chiếu thiếu (gồm giaiChong và diemMoHo), 0 chữ cắt, 0 id rơi so với gói tắt');
 
   // Ca ngược bậc 6–8: cắt nguonDieuKien, xoá chuGiaiDanChieu từ giaiChong & diemMoHo, xoá hồ sơ → phải đỏ
