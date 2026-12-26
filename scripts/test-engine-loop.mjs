@@ -84,7 +84,7 @@ check('HỎI → NEED_FACTS, câu hỏi về thuộc tính, không nhắc mã', 
 // 4. Bảng quyết định đã duyệt (8536) ghi đè
 const R1_SOCKET = { product: { nameVi: 'ổ cắm điện âm tường', nameEn: 'wall socket 86 type', nameZh: '86型墙壁暗装电源插座', purpose: 'ổ cắm điện gia dụng', mechanism: 'điện', material: 'PC', evidence: {} }, hypotheses: [{ chapter: '85', heading4: '8536', subheading6: '853669', why: 'ổ cắm', confidence: 90 }], verify: { searchVi: ['ổ cắm điện'], codes8: ['85366932', '85366992'], micQuery: 'wall socket 86', unknowns: [] } };
 r = await run({ tenHang: '86型墙壁暗装电源插座带开关五孔面板家用', nameZh: '86型墙壁暗装电源插座带开关五孔面板家用', specs: '额定电流: 10A; 额定电压: 250V' }, [R1_SOCKET, { decision: 'CHOT', hs: '85366932', confidence: 80, reason: 'ổ cắm', basis: [{ stream: 'SAN_PHAM', claim: 'ổ cắm 10A', evidence: '额定电流: 10A' }], conditions: [], alternatives: [], questions: [] }]);
-check('bảng 8536 đã duyệt ghi đè → RESOLVED_BY_TABLE 85366992', r.status === 'RESOLVED_BY_TABLE' && r.results[0]?.hs === '85366992' && r.results[0].resolverOverride?.from === '85366932', JSON.stringify([r.status, r.results.map((x) => x.hs)]));
+check('bảng 8536 đã duyệt ghi đè → 85366992 đứng đầu, hai mã khác nhau nên chờ người xác nhận', r.status === 'REVIEW' && r.results[0]?.hs === '85366992' && r.results[0].resolverOverride?.from === '85366932', JSON.stringify([r.status, r.results.map((x) => x.hs)]));
 
 // 4b. Bảng quyết định CHƯA duyệt (8412) chỉ về mã khác → CHỈ TƯ VẤN (ADR-0017, đo trên ERP 10/12/2026: xi lanh khí nén
 // chốt 84123100 độ tin 98 từng bị gắn "cần chuyên viên" do bảng 8412 cũ đọc chữ "linh kiện" thành BỘ PHẬN → 84129090).
@@ -124,11 +124,11 @@ check('bảng 8536 đã duyệt ghi đè → RESOLVED_BY_TABLE 85366992', r.stat
     check('… chữ tư vấn vẫn tới bên gọi: decisionAdvisory (hs, agrees=false, tableVerified=false, noteVi) + antiPatternWarnings', r.decisionAdvisory?.hs === '84129090' && r.decisionAdvisory.agrees === false && r.decisionAdvisory.tableVerified === false && /chưa CEO duyệt — chỉ tư vấn, không đổi mã/.test(noteAdv) && r.antiPatternWarnings.some((w) => w.description === noteAdv), JSON.stringify(r.decisionAdvisory));
     check('… mã bảng có mặt trong results để chọn (source decision-table-advisory, không đứng đầu)', r.results.some((x, i) => i > 0 && x.hs === '84129090' && x.source === 'decision-table-advisory' && x.tableVerified === false));
 
-    // Pha 2 (ca ngược): CÙNG fixture chỉ sang 84129090, đổi verified=true → bảng ghi đè RESOLVED_BY_TABLE.
+    // Pha 2 (ca ngược): CÙNG fixture chỉ sang 84129090, đổi verified=true → bảng ghi đè.
     fs.writeFileSync(file, JSON.stringify({ ...src, verified: true, verifiedBy: 'test', verifiedAt: '2026-12-11', rules: [fixtureRule, ...src.rules] }));
     dt._reset();
     r = await run(CYL, [R1_CYL, R2_CYL]);
-    check('ca ngược: bảng 8412 ĐÃ duyệt → ghi đè RESOLVED_BY_TABLE 84129090, không còn decisionAdvisory', r.status === 'RESOLVED_BY_TABLE' && r.results[0]?.hs === '84129090' && r.results[0].resolverOverride?.from === '84123100' && r.decisionAdvisory == null, JSON.stringify([r.status, r.results.map((x) => x.hs), r.decisionAdvisory]));
+    check('ca ngược: bảng 8412 ĐÃ duyệt → ghi đè 84129090, chờ người xác nhận, không còn decisionAdvisory', r.status === 'REVIEW' && r.results[0]?.hs === '84129090' && r.results[0].resolverOverride?.from === '84123100' && r.decisionAdvisory == null, JSON.stringify([r.status, r.results.map((x) => x.hs), r.decisionAdvisory]));
   } finally {
     fs.rmSync(file, { force: true });
     dt._reset();
@@ -136,15 +136,44 @@ check('bảng 8536 đã duyệt ghi đè → RESOLVED_BY_TABLE 85366992', r.stat
   check('sau dọn fixture: bảng 8412 thật chốt lại đúng 84123100', dt.resolveHeading('8412', { text: CYL.tenHang }).hs === '84123100');
 }
 
-// 4c. Điều bảng giả định (không đọc ra loại xe thì coi là xe con) không đè được mã AI trái với giả định đó; điều bảng đọc được thì vẫn đè.
+// 4c. Điều bảng giả định (không đọc ra loại xe thì coi là xe con) không đè được mã AI trái với giả định đó; điều bảng đọc được thì vẫn đè, chắc tới đâu đè tới đó: chỉ chắc phân nhóm thì về
+// phân nhóm và hỏi tiếp.
+const aiChon = (ten, ma) => [{ product: { nameVi: ten, evidence: {} }, hypotheses: [{ chapter: ma.slice(0, 2), heading4: ma.slice(0, 4), subheading6: ma.slice(0, 6), why: ten, confidence: 90 }], verify: { searchVi: [ten], codes8: [ma], unknowns: [] } }, { decision: 'CHOT', hs: ma, confidence: 90, reason: ten, basis: [{ stream: 'SAN_PHAM', claim: ten, evidence: ten }], conditions: [], alternatives: [], questions: [] }];
 for (const [ten, maAI, maDau, kq, viSao] of [
   ['Két nước làm mát ô tô tải', '87089199', '87089199', 'TƯ VẤN', 'mã AI trái giả định'], ['Két nước làm mát ô tô tải', '87089118', '87089118', 'TƯ VẤN', 'AI đúng, giữ mã AI'],
   ['Két nước làm mát xe tải', '87089199', '87089118', 'ĐÈ', 'ca ngược: bảng đọc ra xe tải'], ['Vành bánh xe ô tô, tải trọng 690kg', '87087032', '87087032', 'GIỮ', 'tải trọng không phải xe tải'],
-  ['Két nước làm mát', '87089510', '87089510', 'TƯ VẤN', 'luật của mã AI không nói loại xe'],
+  ['Két nước làm mát', '87089510', '870891', 'VỀ PHÂN NHÓM', 'đọc ra két nước, AI chọn túi khí'], ['Giảm xóc ô tô tải 5 tấn', '87082918', '870880', 'VỀ PHÂN NHÓM', 'đọc ra giảm xóc, AI chọn thân xe'],
+  ['Ống dẫn dầu phanh ô tô tải', '87083090', '87083090', 'GIỮ', '"ống dẫn" không nói của bộ phận nào, "phanh" thì nói'],
   ['Két nước làm mát', '87089195', '87089116', 'ĐÈ', 'ca ngược: cùng xe con, khác bộ phận'], ['Ổ cắm điện âm tường', '85366999', '85366999', 'TƯ VẤN', 'mã AI từ 16 A, bảng giả định dưới 16 A']]) {
-  r = await run({ tenHang: ten }, [{ product: { nameVi: ten, evidence: {} }, hypotheses: [{ chapter: maAI.slice(0, 2), heading4: maAI.slice(0, 4), subheading6: maAI.slice(0, 6), why: ten, confidence: 90 }], verify: { searchVi: [ten], codes8: [maAI], unknowns: [] } }, { decision: 'CHOT', hs: maAI, confidence: 90, reason: ten, basis: [{ stream: 'SAN_PHAM', claim: ten, evidence: ten }], conditions: [], alternatives: [], questions: [] }]);
-  const ra = r.status === 'RESOLVED_BY_TABLE' ? 'ĐÈ' : r.decisionAdvisory?.assumedFacts?.length ? 'TƯ VẤN' : 'GIỮ';
-  check(`4c ${ten}, AI ${maAI} → ${kq} ${maDau} (${viSao})`, ra === kq && r.results[0]?.hs === maDau, JSON.stringify([ra, r.results.map((x) => x.hs), r.decisionAdvisory?.noteVi]));
+  r = await run({ tenHang: ten }, aiChon(ten, maAI));
+  const ra = r.results[0]?.resolverOverride ? 'ĐÈ' : r.results[0]?.hs.length === 6 && r.results[0].confidence <= 60 && r.results[1]?.hs === maAI && r.results[1].reason === ten ? 'VỀ PHÂN NHÓM' : r.decisionAdvisory?.assumedFacts?.length ? 'TƯ VẤN' : 'GIỮ';
+  check(`4c ${ten}, AI ${maAI} → ${kq} ${maDau} (${viSao})`, ra === kq && r.results[0]?.hs === maDau && r.status === (kq === 'VỀ PHÂN NHÓM' ? 'NEED_FACTS' : 'REVIEW') && (kq !== 'TƯ VẤN' || (r.decisionAdvisory.tableVerified === false && r.decisionAdvisory.tableApproved === true)), JSON.stringify([ra, r.results.map((x) => x.hs), r.decisionAdvisory?.noteVi]));
+}
+// Về phân nhóm của bảng thì câu hỏi AI đặt cho mã sai không gửi khách; câu trích của AI bịa thì bảng không kéo
+{
+  const ten = 'Két nước làm mát ô tô tải'; const [r1, r2] = aiChon(ten, '87089963');
+  r = await run({ tenHang: ten }, [r1, { ...r2, decision: 'HOI', questions: [{ fact: 'taiTrong', question: 'Xe tải trọng bao nhiêu tấn?' }] }]);
+  check('4c về phân nhóm: bỏ câu AI hỏi cho mã sai', r.results[0]?.hs === '870891' && !JSON.stringify(r.nextAction?.questions || []).includes('bao nhiêu tấn'), JSON.stringify(r.nextAction?.questions));
+  const bia = { ...r2, basis: [{ stream: 'SAN_PHAM', claim: 'x', evidence: 'túi khí an toàn ghế lái' }] };
+  r = await run({ tenHang: ten }, [r1, bia, bia, bia, bia]);
+  check('4c AI trích bịa: không kéo, chuyển người xem', r.results[0]?.hs !== '870891' && !r.log?.some?.((l) => l.note === 've-phan-nhom-bang-doc-duoc'), JSON.stringify([r.status, r.results.map((x) => x.hs)]));
+}
+// Lời khách đứng trước bảng, dù bảng đè tới 8 số hay chỉ về phân nhóm; lời khách hợp với bảng thì vẫn theo bảng
+const chon = (key, valueVi) => ({ facts: [{ key, valueVi }] });
+for (const [viSao, loi, maAI, dau] of [
+  ['chọn "Loại khác"', chon('phanNhom6:87089', 'Loại khác (không thuộc các loại trên)'), '87089963', '87089963'],
+  ['chọn ống xả, AI theo khách, bảng đè sang két nước', chon('phanNhom6:87089', 'Ống xả và bộ giảm thanh; bộ phận của chúng'), '87089220', '87089220'],
+  ['đáp "Không" ở câu có phải két nước', chon('la_870891', 'Không'), '87089963', '87089963'],
+  ['kể thêm là không phải két nước', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: nhầm, hàng là quạt gió cabin chứ không phải két nước' }, '87089963', '87089963'],
+  ['kể thêm là không phải giảm xóc (biểu gọi là "Hệ thống giảm chấn")', { tenHang: 'Giảm xóc ô tô tải 5 tấn | Bổ sung: là ốp cabin chứ không phải giảm xóc' }, '87082918', '87082918'],
+  ['chỉ bác loại xe, AI sai phân nhóm: bảng vẫn giữ phân nhóm má phanh', { tenHang: 'Má phanh xe tải | Bổ sung: không phải xe tải' }, '87089980', '870830'],
+  ['chỉ bác loại xe, AI đúng phân nhóm: giữ mã AI, bảng không đè về dòng xe tải', { tenHang: 'Má phanh xe tải | Bổ sung: không phải xe tải' }, '87083029', '87083029'],
+  ['bác món anh em chung một giá trị của bảng: vẫn theo bảng', { tenHang: 'Nắp ca pô xe tải | Bổ sung: không phải cửa xe' }, '87089999', '87082998'],
+  ['ca ngược: chọn két nước', chon('phanNhom6:87089', 'Két nước làm mát và bộ phận của chúng'), '87089963', '870891'],
+  ['ca ngược: kể thêm điều khác', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: hàng mới, không phải hàng cũ' }, '87089963', '870891']]) {
+  const tenHang = loi.tenHang || 'Két nước làm mát ô tô tải'; const ten = tenHang.split(' | ')[0];
+  r = await run({ ...loi, tenHang }, aiChon(ten, maAI), { lichSuLuot: [{ status: 'NEED_FACTS', hs: ten.startsWith('Giảm xóc') ? '870880' : ten.startsWith('Má phanh') ? '870830' : '870891', questions: [{ factKey: 'phanNhom6:87089', questionVi: 'Hàng thuộc loại nào?' }] }] });
+  check(`4c khách ${viSao}, AI ${maAI} → ${dau}`, r.results[0]?.hs === dau, JSON.stringify([r.status, r.results.map((x) => x.hs)]));
 }
 
 // 5. Câu trích bịa → chặn; AI vẫn bịa → sau trần vòng → NEEDS_EXPERT/NEED_FACTS, không chốt

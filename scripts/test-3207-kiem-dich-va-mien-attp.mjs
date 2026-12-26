@@ -141,5 +141,22 @@ check(
   { reg: reg01?.tinhTrang, st: st01 },
 );
 
+// 8. Kiểm dịch áp theo mã: mã vắng ở bảng trích chưa đối chiếu bản gốc (01/2024/TT-BNNPTNT, verified: false) thì vẫn phải kiểm dịch như cột chính sách ghi
+for (const hs of ['02041000', '02043000', '02061000', '35022000']) {
+  const r = buildTaxLookup(hs, {});
+  const dong = (r.policyLines || []).find((l) => /kiểm dịch/i.test(l.text));
+  check(`${hs}: phải kiểm dịch dù bảng trích rơi dòng, có dặn kiểm lại văn bản`, r.policyLevel === 'BLOCKING' && r.hasActionablePolicy === true && r.warnings?.requiresQuarantine === true && /chưa đối chiếu bản gốc/.test(dong?.reasonVi || ''), [r.policyLevel, r.warnings?.requiresQuarantine, dong?.reasonVi]);
+}
+// Ca ngược: phần thực vật của bảng trích đủ dòng, bản gốc Mục 9 không ghi 11.09 nên dòng kiểm dịch thực vật của gluten vẫn là lưu ý
+const dong1109 = (buildTaxLookup('11090000', {}).policyLines || []).filter((l) => /kiểm dịch thực vật/i.test(l.text));
+check('11090000 (gluten lúa mì): dòng kiểm dịch thực vật vẫn là lưu ý', dong1109.length > 0 && dong1109.every((l) => l.level === 'NOTICE'), dong1109.map((l) => l.level));
+// Ca ngược: bảng đã đối chiếu bản gốc mà không có mã thì là không áp dụng
+const { classifyPolicy } = require('../lib/policy-levels.js');
+const daDoiChieu = classifyPolicy('Động vật, sản phẩm động vật phải kiểm dịch (09/2024/TT-BYT)', null, [], [], { hs: '02041000' });
+check('bảng đã đối chiếu bản gốc không có mã → lưu ý, không chặn', daDoiChieu.policyLevel === 'NOTICE', daDoiChieu.policyLines.map((l) => [l.level, l.rule]));
+// Ca ngược: nghĩa vụ theo công dụng (chất cấm dùng trong thức ăn chăn nuôi, Mục 15 chưa có trong bảng trích) không thành chặn cho phẩm nhuộm
+const r3204 = buildTaxLookup('32041110', {});
+check('32041110 (phẩm nhuộm): vẫn mức lưu ý, không chặn', r3204.policyLevel === 'NOTICE' && r3204.warnings?.requiresQuarantine !== true, r3204.policyLevel);
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

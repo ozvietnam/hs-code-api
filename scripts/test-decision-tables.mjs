@@ -4484,6 +4484,42 @@ console.log('\n== Sổ tiến độ ⇔ bảng ==');
   check('bảng nào cũng có trong sổ (done / draft / claimed)', tableUnlisted.length === 0, tableUnlisted.join(', '));
 }
 
+// Bảng đã duyệt: điều máy giả định không bao giờ quyết phân nhóm 6 số (phanNhomTheoBang dựa vào đó). Mỗi luật, bỏ các điều có thể giả định, thì mọi luật còn hợp phải chung một phân nhóm.
+for (const h of headings.filter((x) => dt.loadTable(x).verified === true)) {
+  const { inputs, rules } = dt.loadTable(h); const giaDinh = new Set(inputs.filter((i) => i.assumeIfUnknown != null).map((i) => i.attribute)); const chu = (c) => JSON.stringify(c);
+  const re = rules.filter((r) => Object.keys(r.when || {}).some((a) => giaDinh.has(a))).filter((r) => new Set(rules.filter((x) => Object.entries(r.when).every(([a, c]) => giaDinh.has(a) || x.when?.[a] === undefined || typeof c === 'object' || typeof x.when[a] === 'object' || chu(x.when[a]) === chu(c))).map((x) => x.hs.slice(0, 6))).size > 1);
+  check(`bảng ${h} đã duyệt: điều giả định không đổi được phân nhóm (${rules.length} luật)`, re.length === 0, re.slice(0, 3).map((r) => r.id).join(', '));
+}
+
+// Khách bác đúng loại hàng bảng đã đọc, theo bất cứ tên gọi nào bảng biết, thì bảng phải nhận ra; bác chuyện khác hay nhắc lại tên hàng thì không.
+const conPn = (dec, loi, ten) => dt.phanNhomKhiBac(dec, (cum) => require('../lib/doc-tra-loi-bo-sung.js').khachBac(cum, loi, ten));
+const bac = (dec, loi, ten) => { const pn = conPn(dec, loi, ten); return pn !== null && pn.length !== 1; };
+for (const [h, thuocTinh, ten] of [['8708', 'partKind', 'xe tải'], ['8536', 'apparatusKind', '220V']]) {
+  const cum = dt.loadTable(h).inputs.find((i) => i.attribute === thuocTinh); const sot = []; let dem = 0;
+  for (const ds of Object.values(cum._detect)) for (const { raw, cjk } of ds) {
+    const dec = dt.resolveHeading(h, { text: `${raw} ${ten}` }); if (cjk || dec.status !== 'RESOLVED' || dec.factSources[thuocTinh] !== 'detect') continue;
+    dem += 1; if (!bac(dec, [`nhầm, hàng này không phải ${raw}`], `${raw} ${ten}`) || bac(dec, [`${raw} loại mới, không phải hàng cũ`], `${raw} ${ten}`)) sot.push(raw);
+  }
+  check(`bảng ${h}: khách nói "không phải <tên hàng>" thì nhận ra ở cả ${dem} cụm`, dem > 20 && sot.length === 0, sot.slice(0, 8).join(', '));
+}
+
+// Bác điều khác thì bảng chỉ mất điều ấy: còn chung một phân nhóm thì vẫn giữ được phân nhóm; điều quyết phân nhóm (điện áp của rơ le) thì không giữ được.
+for (const [h, text, loi, con] of [['8708', 'Má phanh xe tải', 'không phải xe tải', '870830'], ['8708', 'Két nước xe tải', 'xe con, không phải xe tải', '870891'], ['8708', 'Két nước ô tô tải', 'không phải xe con', '870891'], ['8708', 'Má phanh xe tải', 'không phải má phanh', null]]) {
+  const dec = dt.resolveHeading(h, { text }); const pn = conPn(dec, [loi], text);
+  check(`"${text}", khách nói "${loi}" → ${con ? `còn phân nhóm ${con}` : 'bảng đứng ngoài'}`, dec.status === 'RESOLVED' && (con ? pn?.join() === con : pn?.length > 1), JSON.stringify([dec.status, pn]));
+}
+for (const [h, ten, loi] of [['8536', 'Nút nhấn 5A', 'không phải nút dừng khẩn cấp'], ['8536', 'Phích cắm điện 10A', 'không phải ổ cắm'], ['8708', 'Nắp ca pô xe tải', 'không phải cửa xe']]) {
+  const dec = dt.resolveHeading(h, { text: ten }); check(`"${ten}", khách nói "${loi}" (món anh em chung một giá trị) → bảng không mất gì`, dec.status === 'RESOLVED' && conPn(dec, [loi], ten) === null, JSON.stringify([dec.status, conPn(dec, [loi], ten)]));
+}
+check('bác điều luật thắng không dùng (má phanh, "không phải ống xả") thì bảng không mất gì', conPn(dt.resolveHeading('8708', { text: 'Má phanh xe tải' }), ['không phải ống xả'], 'Má phanh xe tải') === null);
+{
+  const { rules, inputs } = dt.loadTable('8536'); const thap = rules.find((r) => typeof r.when?.relayContactVoltage === 'string'); const cum = inputs.find((i) => i.attribute === 'relayContactVoltage')._detect[thap.when.relayContactVoltage].map((p) => p.raw);
+  const pn = dt.phanNhomKhiBac({ heading: '8536', ruleId: thap.id, factsUsed: thap.when, factSources: { relayContactVoltage: 'detect' } }, (c) => c.join() === cum.join());
+  check('bác điện áp tiếp điểm của rơ le → còn hai phân nhóm, bảng đứng ngoài', pn?.length === 2, JSON.stringify(pn));
+}
+
+check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !bac(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa'], 'Két nước xe tải'));
+
 if (failed) {
   console.error(`\n❌ ${failed} kiểm tra thất bại\n`);
   process.exit(1);
