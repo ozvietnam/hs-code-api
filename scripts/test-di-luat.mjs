@@ -88,7 +88,7 @@ const lapCa = (moTaKhach, bangChungWeb, nhap) => { const p = dungPhieu({ moTaKha
 /** Bản nháp bị trả lại thì là chữ của lỗi PHIEU_SAI_KHUON (nêu các chỗ sai); null: được nhận. */
 const loiNhap = (nhap, moTaKhach = 'Máy bơm nước Ebara 3 pha', bangChungWeb = []) => { try { dungPhieu({ moTaKhach, bangChungWeb, nhap }); return null; } catch (e) { can(e.code === 'PHIEU_SAI_KHUON', String(e)); return e.message; } };
 /** Người soát là một hàm khác docGia; mặc định trả lời theo cùng kịch bản. */
-const diVoi = (c, docGia, tuyChon = {}) => diLuat({ moTaKhach: c.moTaKhach, phieu: c.phieu, bangChungWeb: c.bangChungWeb, daXacNhan: c.daXacNhan, daBacBo: c.daBacBo }, { docGia, soatGia: (k, t) => docGia(k, t), ...tuyChon });
+const diVoi = (c, docGia, tuyChon = {}) => diLuat({ moTaKhach: c.moTaKhach, phieu: c.phieu, bangChungWeb: c.bangChungWeb, daXacNhan: c.daXacNhan, daBacBo: c.daBacBo, nhomUngVien: c.nhomUngVien }, { docGia, soatGia: (k, t) => docGia(k, t), ...tuyChon });
 /** Các dòng web, đúng dạng để xác nhận hay bác bỏ: mã băm của trang và của lời khách, vị trí dòng. */
 const cauWeb = (c, so) => { const { doan } = danhSoBangChung(c); return doan.map((d) => ({ url: d.url, bamTrang: d.bam, bamKhach: doan[0].bam, dong: d.dong.filter((m) => so.includes(m.so)) })).filter((d) => d.dong.length); };
 /** Số các dòng web chờ khách xác nhận; chữ của một dòng bằng chứng, lấy từ các đoạn của danhSoBangChung hay của khung. */
@@ -1291,7 +1291,7 @@ await ca('S16 cái không được xét phải hiện ra (B3): lệnh gạch sai
   const bua = await di(c, kb(soatTheo(), { sua: (k, tl) => { if (k.kieu === 'MO') tl.xet.push({ id: k.buoc === 'GOC' ? 'chuong:39' : 'bieu:8508', quyet: 'GACH', luat: [], phieu: [] }); } }));
   can(bua.ma === '85437090' && bua.vet.slice(0, 2).every((b) => !b.gach.length) && ['chuong:39', 'bieu:8508'].every((id) => khung[0].muc.at(-1).chon.some((x) => x.id === id)), `Chương, nhóm bị gạch ở bước không cho gạch vẫn ở danh sách không được xét: ${tom(bua)}`);
   const ds = khung[0].muc.at(-1); const so85 = goiBac({ chuong: '85', du: true }).luaChon.length;
-  can(JSON.stringify(bua.phamVi) === JSON.stringify({ chuongGiu: ['chuong:85'], chuongThem: [] }) && JSON.stringify(ds.phamVi) === JSON.stringify(bua.phamVi) && ds.chon.length === so85 - 1 + 95 && ds.chon.some((x) => x.id === 'bieu:8508' && /hút bụi/.test(x.chu)) && ds.chon.every((x) => !x.chu.endsWith('…')) && ds.chon.some((x) => x.chu.length > 200) && !ds.chon.some((x) => ['bieu:8543', 'chuong:85', 'chuong:98'].includes(x.id)), bua.phamVi);
+  can(JSON.stringify(bua.phamVi) === JSON.stringify({ tu: 'GOC', nhomVao: [], ...ds.phamVi }) && JSON.stringify(ds.phamVi) === JSON.stringify({ chuongGiu: ['chuong:85'], chuongThem: [] }) && ds.chon.length === so85 - 1 + 95 && ds.chon.some((x) => x.id === 'bieu:8508' && /hút bụi/.test(x.chu)) && ds.chon.every((x) => !x.chu.endsWith('…')) && ds.chon.some((x) => x.chu.length > 200) && !ds.chon.some((x) => ['bieu:8543', 'chuong:85', 'chuong:98'].includes(x.id)), bua.phamVi);
   const hang = dungLoiNhac(khung[0]).user.split('\n'); can(ds.chon.every((x) => hang.includes(`  ${JSON.stringify(x)}`)) && khung[0].luat.every((x) => hang.includes(JSON.stringify(x))), 'danh sách, câu luật in mỗi mục một hàng (T: B5)');
   // người soát nêu 85.08: so lại với nhóm đang thắng, 85.08 thắng, soát lại rồi mới ra mã
   const thieu = (...id) => (k) => soatTheo(khung.length === 1 ? { DANH_SACH: { quyet: 'THIEU_UNG_VIEN', ds: id } } : {})(k);
@@ -1442,8 +1442,9 @@ await ca('S24 điều hỏi ở gói lẻ có nêu chú giải chỉ dính tới
     can(goi.length === 3 && goi[2].motGoi && goi[2].mucCho.map((m) => m.nhom.map((id) => id.slice(5)).join('+')).join('|') === dinh.join('+') && !maViPham(kq).length, `${ten}: ${JSON.stringify(goi.at(-1).mucCho)} ${tom(kq)}`);
   }
   // bản 3.0, ca ngược: phiếu chưa có dòng nào ở trục đang hỏi, hay điều ấy nêu Quy tắc tổng quát (áp cho mọi ứng viên), thì dính tới mọi nhóm đang giữ lúc hỏi
-  for (const [ca0, canCu] of [[cVoi(), ['chuong:30:cg:1:e']], [cVoi(T), ['chuong:30:cg:1:e', 'gir:3:b']]]) {
-    c = ca0; const { goi } = await di24([...nam, 'bieu:6307'], (k) => (k.luaChon.includes('bieu:6307') ? [[], []] : [nam, [canCu]]), ['chuong:30']); can(goi[2].mucCho[0].nhom.join() === nam.join(), JSON.stringify(goi[2].mucCho));
+  // chưa có dòng nào ở trục ấy thì gói chứa hết không chốt được ai: dừng luôn, không đọc lại đúng năm nhóm mà gói lẻ đã giữ cả
+  for (const [ca0, canCu, soGoi] of [[cVoi(), ['chuong:30:cg:1:e'], 2], [cVoi(T), ['chuong:30:cg:1:e', 'gir:3:b'], 3]]) {
+    c = ca0; const { kq, goi } = await di24([...nam, 'bieu:6307'], (k) => (k.luaChon.includes('bieu:6307') ? [[], []] : [nam, [canCu]]), ['chuong:30']); can(goi.length === soGoi && (goi[2]?.mucCho[0].nhom ?? kq.canHoi[0].luaChon.map((l) => l.id)).join() === nam.join() && laDung(kq) && kq.bacDung === BUOC.NHOM, `${goi.length} ${tom(kq)}`);
   } c = cVoi(T);
   // mười một nhóm của một cái khăn tẩm: người đọc giữ mọi nhóm còn mục chờ mà phiếu chưa trả lời được. Bản 2.8 gắn câu hỏi cho cả gói nên bảy nhóm cùng sống; nay còn ba nhóm mà hai chú giải ấy thật sự phân
   const muoiMot = B('3004', '3005', '3304', '3307', '3401', '3402', '3808', '4818', '5603', '6307', '9619'); const rieng = B('3005', '3304', '4818', '9619'); let vong = 0;
@@ -1635,6 +1636,29 @@ await ca('T10 câu cho khách đọc: một chỗ dừng một câu "hàng thu�
   // không có nhánh, hay chỉ một nhánh: câu của nét; ở gốc không kê tên Chương
   const mot = await di(CA_COC, kbCoc(null, { soat: soatTheo({ 'bieu:8608': { quyet: 'SAI', loai: V }, DU_KIEN_CHUA_DUNG: { quyet: 'SAI', ds: ['d3'] } }) })); can(mot.cauKhach.length === 2 && mot.cauKhach[1].truc.length === 1 && !mot.cauKhach[1].luaChon.length && mot.cauKhach[1].cauHoi === mot.canHoi[1].cauHoi, JSON.stringify([mot.cauKhach, mot.canHoi.map((c) => c.loai)]));
   const goc = await di(CA_COC, { giu: { GOC: ['chuong:73', 'chuong:86'] }, dung: { GOC: { can: ['chatLieu.vatLieu', V, 'dang.cauTao', 'congDung.dungCho', 'ten.loaiHang', L].map((loai) => ({ loai, canCu: ['gir:1'] })) } } }); can(goc.cauKhach.length === 5 && goc.cauKhach.every((c) => !c.luaChon.length) && goc.cauDaRoi.map((c) => `${c.loai}:${c.viSao}`).join() === `${L}:VUOT_TRAN`, `điều thứ sáu ở gốc: ${JSON.stringify(goc.cauDaRoi)}`);
+});
+await ca('U1 bắt đầu từ các nhóm bên gọi đưa: không đọc gốc và Chương nhưng khung bậc nhóm in trọn chú giải Phần, Chương; vẫn phải có người đọc và người soát; gạch hết thì đi từ gốc; người soát nêu được nhóm ngoài danh sách', async () => {
+  const khung = []; const tu = async (nhomUngVien, them = {}, tuyChon) => { khung.length = 0; return diGhi({ ...CA_COC, nhomUngVien }, kbCoc(null, them), khung, tuyChon); }; const buoc = (kq) => kq.vet.filter((b) => !b.tuDong).map((b) => b.buoc).join().replace(/(,DONG)+/, ',DONG');
+  const chuGiai = (...vung) => [...GHIM.nap().van.keys()].filter((id) => laLuat(id) && vung.some((v) => id.startsWith(`${v}:`))); const inDu = (k, ...vung) => { const co = new Map([...idTrongGoi(k.goi)].map((id) => [id, 1])); for (const l of k.kemLuat.luat) co.set(l.id, l.chu); const ds = chuGiai(...vung); return ds.length > 30 && ds.every((id) => co.get(id) === 1 || co.get(id) === GHIM.chu(id)); };
+  const kq = await tu(['8608', '7326', '7326']); const [dau] = khung; const ds = khung.at(-1).muc.at(-1);
+  can(kq.ma === '73269099' && buoc(kq) === 'NHOM,DONG,SOAT' && JSON.stringify(kq.phamVi) === '{"tu":"UNG_VIEN","nhomVao":["bieu:7326","bieu:8608"],"chuongGiu":[],"chuongThem":[]}' && !maViPham(kq).length, `${tom(kq)} ${buoc(kq)} ${JSON.stringify(kq.phamVi)}`);
+  can(dau.luaChon.join() === 'bieu:7326,bieu:8608' && inDu(dau, 'phan:XV', 'chuong:73', 'phan:XVII', 'chuong:86') && dau.quyTacTongQuat.length > 5 && /do nơi khác đưa/.test(dungLoiNhac(dau).user) && dungLoiNhac(dau).user.includes(JSON.stringify(GHIM.chu('chuong:73:cg:2'))), 'khung bậc nhóm có đủ chú giải của mọi ứng viên và Quy tắc tổng quát');
+  can(ds.phamVi.nhomVao.length === 2 && ['bieu:7308', 'bieu:8609', 'chuong:39'].every((id) => ds.chon.some((x) => x.id === id)) && !ds.chon.some((x) => ['bieu:7326', 'chuong:73', 'chuong:86'].includes(x.id)), 'người soát thấy tên mọi nhóm, mọi Chương chưa xét');
+  // một nhóm duy nhất: vẫn đọc, vẫn soát; không ai soát thì chưa phải mã
+  const mot = await tu(['7326']); can(mot.ma === '73269099' && buoc(mot) === 'NHOM,DONG,SOAT' && (await tu(['7326'], {}, { soatGia: null })).ketQua === 'MA_CHO_SOAT', `${tom(mot)} ${buoc(mot)}`);
+  // không nhóm nào nhận được hàng: gạch hết rồi đi từ gốc, ghi rõ; từ đó gạch hết lại là phạm
+  const het = await tu(['3926', '7311']); can(het.ma === '73269099' && buoc(het) === 'NHOM,GOC,CHUONG,CHUONG,CHUONG,NHOM,DONG,SOAT' && het.phamVi.tu === 'GOC' && het.phamVi.nhomVao.join() === 'bieu:3926,bieu:7311' && het.daGiu.length === 3 && !khung.some((k, i) => i && k.chuaDiGoc) && !khung.at(-1).muc.some((m) => m.ungVien === 'bieu:3926'), `${tom(het)} ${buoc(het)}`);
+  const hetMai = await tu(['3926'], { sua: (k, tl) => { if (k.buoc === 'NHOM') Object.assign(tl, { xet: k.luaChon.map((id) => muc(id, 'GACH')), dung: null }); } }); can(hetMai.lyDoDung === 'DOC_GIA_PHAM_LUAT' && maViPham(hetMai).join() === 'KHONG_CON_UNG_VIEN,KHONG_CON_UNG_VIEN', tom(hetMai));
+  // người soát nêu nhóm sót ở Chương ngoài danh sách: mở đúng nhóm ấy, kèm trọn chú giải Chương của nó; nêu cả Chương thì đọc Chương; nhóm không có thật thì không mở
+  const soatNeu = (...id) => ({ soat: (k) => soatTheo(khung.filter((x) => x.buoc === 'SOAT').length === 1 ? { DANH_SACH: { quyet: 'THIEU_UNG_VIEN', ds: id } } : {})(k) });
+  const them = await tu(['7326', '3926'], soatNeu('bieu:8608', 'bieu:8608')); const lai = khung.filter((k) => k.buoc === 'NHOM')[1];
+  can(them.ma === '73269099' && buoc(them) === 'NHOM,DONG,SOAT,NHOM,SOAT' && lai.luaChon.join() === 'bieu:7326,bieu:8608' && inDu(lai, 'phan:XVII', 'chuong:86') && them.daGiu.map((g) => `${g.id}${g.tuSoat ? ' soát' : ''}`).join() === 'bieu:3926,bieu:7326,bieu:8608 soát', `${tom(them)} ${buoc(them)} ${JSON.stringify(them.daGiu)}`);
+  const caChuong = await tu(['7326', '3926'], soatNeu('bieu:8608', 'chuong:86')); can(caChuong.ma === '73269099' && buoc(caChuong) === 'NHOM,DONG,SOAT,CHUONG,NHOM,SOAT' && caChuong.phamVi.chuongThem.join() === 'chuong:86', `${tom(caChuong)} ${buoc(caChuong)}`);
+  const la = await tu(['7326'], soatNeu('bieu:8699')); can(laDung(la) && la.lyDoDung === 'SOAT_KHONG_QUA' && buoc(la) === 'NHOM,DONG,SOAT', `${tom(la)} ${buoc(la)}`);
+  // quá năm nhóm thì chia gói, không bỏ nhóm nào; danh sách rỗng là đi từ gốc; sai dạng là lỗi đầu vào, không ai phải đọc
+  await tu(['7326', '7308', '7310', '7323', '8608', '8310']); const goi = khung.filter((k) => k.buoc === 'NHOM').map((k) => k.luaChon.length); can(goi.join() === '5,1,1', goi.join());
+  const rong = await tu([]); can(rong.ma === '73269099' && rong.phamVi.tu === 'GOC' && khung[0].buoc === 'GOC', tom(rong));
+  for (const x of ['7326', [7326], ['73261'], ['73.26'], ['7399'], ['9849'], Array(41).fill('7326')]) { const sai = await tu(x); can(sai.ketQua === 'DUNG_LOI' && sai.lyDoDung === 'DAU_VAO_SAI_KIEU' && !khung.length, `${JSON.stringify(x).slice(0, 40)}: ${tom(sai)}`); }
 });
 await ca('D1 hết trần lượt đọc: dừng với những gì còn sống ở bậc đang đứng, không ra mã', async () => {
   can([0, 1, 7, 16, 30].map(tranLuotMacDinh).join() === '9,11,23,41,41', `trần mặc định = 9 + 2 × số Chương giữ ở gốc, không quá 41, đã kể lượt SOAT: ${[0, 1, 7, 16, 30].map(tranLuotMacDinh)}`);
