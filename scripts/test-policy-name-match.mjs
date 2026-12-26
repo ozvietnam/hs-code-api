@@ -240,5 +240,24 @@ check(
   JSON.stringify(luatKhongHopLe),
 );
 
+// 10. Dòng biểu mà chính tên dòng là chất ma tuý, tiền chất trong 28/2026/NĐ-CP: không được hiện như không có chính sách.
+const dongMaTuy = (t) => t.policyLines.filter((l) => l.source === 'name' && /28\/2026\/NĐ-CP/.test(l.text));
+const CHI_BO_CONG_AN = /chỉ được nhập khi Bộ Công an cho phép \(163\/2026\/NĐ-CP, Điều 27 khoản 1 điểm b\)/;
+const CO_CA_Y_TE = /chỉ được nhập khi Bộ Công an cho phép, làm thuốc thì Bộ Y tế hoặc UBND cấp tỉnh \(163\/2026\/NĐ-CP, Điều 27 khoản 1 và khoản 4\)/;
+for (const [hs, danhMuc, aiCap] of [
+  ['13021110', 'Danh mục IA số 24)', CHI_BO_CONG_AN], ['13021190', 'Danh mục IA số 24)', CHI_BO_CONG_AN], ['29391110', 'Danh mục IA số 24)', CHI_BO_CONG_AN],
+  ['29329500', 'Danh mục IB số 4 đến 10)', CHI_BO_CONG_AN], ['29333700', 'Danh mục IVA số 30)', CHI_BO_CONG_AN],
+  ['29221400', 'Danh mục IIA số 33)', CO_CA_Y_TE], ['29224400', 'Danh mục IIA số 130)', CO_CA_Y_TE],
+  ['29394500', 'Danh mục IIB số 237, 267, 268)', CO_CA_Y_TE], ['29395100', 'Danh mục IIB số 179)', CO_CA_Y_TE],
+  ['29333400', 'Danh mục IA, IIA): đúng chất có tên trong danh mục thì', CO_CA_Y_TE], ['29349200', 'Danh mục IA, IIA): đúng chất có tên trong danh mục thì', CO_CA_Y_TE],
+]) {
+  const t = mapTaxLookup(hs);
+  const l = dongMaTuy(t);
+  check(`${hs}: chuyên viên phải xem, một dòng nói đúng ${danhMuc.split(/[):]/)[0]} và ai cho phép`, t.policyLevel === 'NOTICE' && t.reviewByName === true && l.length === 1
+    && l[0].text.includes(`28/2026/NĐ-CP, ${danhMuc}`) && aiCap.test(l[0].text) && !/Có thể thuộc/.test(l[0].text) && t.ministries.some((m) => m.code === 'BCA'), JSON.stringify([t.policyLevel, t.reviewByName, l]));
+}
+for (const hs of ['29394100', '29391190', '29391900']) check(`CA NGƯỢC ${hs} (ephedrine, codein, morphin): đã chặn theo bảng mã thì giữ nguyên, không thêm dòng theo tên`, mapTaxLookup(hs).policyLevel === 'BLOCKING' && dongMaTuy(mapTaxLookup(hs)).length === 0);
+for (const hs of ['13021950', '29333100', '29332100', '12079100']) check(`CA NGƯỢC ${hs} (hàng thường cạnh đó, hạt thuốc phiện): không dính dòng ma tuý`, dongMaTuy(mapTaxLookup(hs)).length === 0);
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

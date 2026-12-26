@@ -1064,12 +1064,17 @@
                             "enum": [
                               "tariffNameVi",
                               "productNameVi",
-                              "purposeVi"
+                              "purposeVi",
+                              "hs"
                             ]
                           },
                           "canCu": {
                             "type": "string",
-                            "description": "\"<cụm từ>\" khớp <tên dòng biểu thuế|tên hàng|công dụng>"
+                            "description": "\"<cụm từ>\" khớp <tên dòng biểu thuế|tên hàng|công dụng>, hoặc \"mã thuộc phân nhóm <mã>\""
+                          },
+                          "cauVi": {
+                            "type": "string",
+                            "description": "Câu luật tự ghi cho dòng chính sách, chỉ có khi chính tên dòng biểu là hàng trong danh mục của văn bản"
                           },
                           "coQuan": {
                             "type": "string",

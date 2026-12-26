@@ -346,8 +346,8 @@ const TAX_RESPONSE = {
       items: { type: 'object', properties: {
         level: { type: 'string', enum: ['REVIEW'] }, source: { type: 'string', enum: ['name'] }, ruleId: str('Mã luật trong policy-name-rules.json (null nếu từ sổ cộng đồng)'),
         soHieu: str('Số hiệu văn bản'), ten: str('Trích dẫn / tên văn bản'), nguon: str('Số hiệu + điều/mục hoặc nơi trích'),
-        cumTu: str('Cụm từ đã khớp'), matchedIn: { type: 'string', enum: ['tariffNameVi', 'productNameVi', 'purposeVi'] },
-        canCu: str('"<cụm từ>" khớp <tên dòng biểu thuế|tên hàng|công dụng>'), coQuan: str('Mã bộ quản lý'),
+        cumTu: str('Cụm từ đã khớp'), matchedIn: { type: 'string', enum: ['tariffNameVi', 'productNameVi', 'purposeVi', 'hs'] },
+        canCu: str('"<cụm từ>" khớp <tên dòng biểu thuế|tên hàng|công dụng>, hoặc "mã thuộc phân nhóm <mã>"'), cauVi: str('Câu luật tự ghi cho dòng chính sách, chỉ có khi chính tên dòng biểu là hàng trong danh mục của văn bản'), coQuan: str('Mã bộ quản lý'),
         loaiTacDong: { type: 'string' }, ghiChu: str('Ghi chú cho NV kiểm'),
       } },
     },
