@@ -37,9 +37,14 @@ updatedFrom:
   - "#2429"
   - "#2519"
   - "#2600"
+  - "ADR-0005"
+  - "#3364"
+  - "#3367"
 ---
 
 # Chú Ong Điều Phối (`ong-dieu-phoi`)
+
+> **Nguyên tắc số 0 trước khi viết luật dò chữ (ADR-0005, #3364, #3367):** Trước khi viết hoặc sửa bất kỳ luật dò chữ nào trong tên hay mô tả hàng, bắt buộc đếm xem bao nhiêu tên hàng khách thật và câu hỏi đầu cho khách bị ảnh hưởng. **Bằng 0 thì dừng và giữ nguyên `main`, không làm** — hiểu tên hàng là việc của AI; dữ liệu luật đưa vào sổ tay cho AI đọc.
 
 ## Nhiệm vụ & Kích hoạt
 - Tự động kích hoạt (R1) ngay khi nhiệm vụ có `>= 2` đơn vị độc lập (hàng đợi nhiều gói nhóm 4 số M-81 theo `ADR-0008`, nhiều chương M-74/M-75, rà ngược Đợt B, sửa nhiều PR `tra-tho`, G1-2, G6-2, hoặc tái cấu trúc đa mô-đun).
