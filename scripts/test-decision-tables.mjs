@@ -230,7 +230,7 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
 
   // [nhóm, tên hàng, thuộc tính, giá trị phải đọc ra; null = không được đọc ra]. Mỗi cặp: chữ không nói ra, rồi ca ngược có nói.
   for (const [h, ten, thuocTinh, phaiLa] of [
-    ['8536', 'Aptomat bảo vệ quá dòng 20A', 'apparatusKind', 'circuitBreaker'], ['8536', 'Rơ le bảo vệ mất pha 380V', 'apparatusKind', 'relay'], ['8536', 'Cầu chì bảo vệ thyristor 100A', 'apparatusKind', 'fuse'], ['8536', 'Thiết bị chống sét lan truyền', 'apparatusKind', 'protector'], ['8536', 'Công tắc thyristor', 'apparatusKind', 'switch'],
+    ['8536', 'Aptomat bảo vệ quá dòng 20A', 'apparatusKind', 'circuitBreaker'], ['8536', 'Rơ le bảo vệ mất pha 380V', 'apparatusKind', 'relay'], ['8536', 'Cầu chì bảo vệ thyristor 100A', 'apparatusKind', 'fuse'], ['8536', 'Thiết bị chống sét lan truyền', 'apparatusKind', 'protector'], ['8536', 'Bộ bảo vệ quá áp 220V', 'apparatusKind', 'protector'], ['8536', 'Thiết bị bảo vệ mất pha 3 pha', 'apparatusKind', 'protector'], ['8536', 'Công tắc thyristor', 'apparatusKind', 'switch'],
     ['8536', 'Công tắc đèn phanh', 'switchType', null], ['8536', 'Công tắc xoay cho máy điều hòa', 'switchType', null], ['8536', 'Công tắc âm tường', 'switchType', 'domesticWiring'], ['8536', 'Công tắc hành trình', 'switchType', 'otherSwitch'],
     ['8536', 'Cầu dao đảo chiều 3 pha', 'changeOverKind', null], ['8536', 'Cầu dao đảo chiều quay động cơ', 'changeOverKind', 'motorStarter'], ['8536', 'Đui sứ G9', 'lampHolderType', 'compactOrHalogen'], ['8536', 'Đầu nối cáp quang vỏ kim loại', 'opticalConnectorMaterial', null],
     ['8708', 'Bầu phanh hơi xe tải', 'brakeKind', null], ['8708', 'Cụm phanh trống xe tải', 'brakeKind', 'drumDiscAir'], ['8708', '车门内护板', 'partKind', 'bodyOther'], ['8708', '底盘护板', 'partKind', 'chassisGuard'],
@@ -240,6 +240,9 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
     const doc = r.factSources[thuocTinh] === 'detect' ? r.factsUsed[thuocTinh] : null;
     check(`${h} "${ten}": ${thuocTinh} ${phaiLa ? `đọc ra ${phaiLa}` : 'không đọc ra'}`, doc === phaiLa, tom(r));
   }
+
+  const cong = xet('8536', 'Công tắc gạt 6A').missingFacts.find((m) => m.attribute === 'switchType')?.optionsVi.map((o) => o.labelVi) || [];
+  check('công tắc gạt: ô chọn nói rõ công dụng, có ô "Loại khác", không lấy cụm đầu danh sách làm nhãn', cong.length === 7 && cong.some((x) => x.startsWith('Loại khác')) && cong.some((x) => x.includes('mạng điện gia dụng')) && !cong.includes('nồi cơm'), cong.join(' | '));
 
   // Cụm đã bỏ khỏi hai bảng vì tự nó không nói ra giá trị: đứng một mình thì không được đọc ra gì cho thuộc tính đó.
   for (const [h, thuocTinh, ...cum] of [
