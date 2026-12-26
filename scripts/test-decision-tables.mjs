@@ -4384,6 +4384,8 @@ for (const [h, thuocTinh, ten] of [['8708', 'partKind', 'xe tải'], ['8536', 'a
   check(`bảng ${h}: khách nói "không phải <tên hàng>" thì nhận ra ở cả ${dem} cụm`, dem > 20 && sot.length === 0, sot.slice(0, 8).join(', '));
 }
 
+check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !dt.khachBacBang(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa']));
+
 if (failed) {
   console.error(`\n❌ ${failed} kiểm tra thất bại\n`);
   process.exit(1);
