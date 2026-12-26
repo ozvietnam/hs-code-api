@@ -95,6 +95,33 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   kiem('N,N-dimetyl, N,N-dietyl aminoetanol chỉ ở Phụ lục II; Fonofos không ở phụ lục nào', pl('108-01-0') === 'II' && pl('100-37-8') === 'II' && pl('944-22-9') === '', [pl('108-01-0'), pl('100-37-8'), pl('944-22-9')]);
   const b = danhGiaChinhSachHoaChat({ hsCode: '29221990', cas: '108-01-0' }).trackB_danhMucNd24; kiem('khai CAS 108-01-0: thôi bị chặn, chỉ hỏi mục đích nhập', b.customsBlocking === false && b.phuLucApDung === 'II', b);
   const t = doc('29221200', { cas: '100-37-8' }); kiem('29221200 kèm CAS 100-37-8: chỉ phải khai báo, không phải xin phép', !t.warnings.requiresLicense && t.policyLines.filter((l) => l.level === 'BLOCKING').every((l) => /KHAI_BAO/.test(l.rule)), t.policyLines);
+  for (const [hs, cas, boCo] of [
+    ['29221990', '108-01-0', false],
+    ['29221990', '100-37-8', false],
+    ['29221920', '108-01-0', true],
+    ['29314100', '944-22-9', true],
+    ['29314200', '944-22-9', true],
+    ['29315100', '944-22-9', true],
+  ]) {
+    const r = doc(hs, { cas });
+    const coBang2Kho = r.policyLines.some((l) => l.level !== 'INFO' && (/33\/2024|Hóa chất Bảng 2/.test(l.text) || l.soHieu === '33/2024/NĐ-CP'));
+    const daGhiTru = r.policyLines.some((l) => l.level === 'INFO' && l.rule === 'CHEMICAL_EXCLUDED' && l.text.includes(cas));
+    const sachCo = !boCo || (!r.warnings.requiresLicense && r.policyLines.filter((l) => l.level === 'BLOCKING').every((l) => /KHAI_BAO/.test(l.rule)));
+    kiem(`${hs} kèm CAS ngoại trừ ${cas}: thôi báo Hóa chất Bảng 2 / 33/2024, sạch tóm tắt`, !coBang2Kho && daGhiTru && sachCo && !/Hóa chất Bảng 2/.test(r.warnings.summary), r.policyLines);
+  }
+  const kd2922 = doc('29221920', { cas: '108-01-0', importPurpose: 'kinh doanh' });
+  kiem('29221920 kèm CAS 108-01-0 + importPurpose=kinh doanh: vẫn bỏ Hóa chất Bảng 2 / 33/2024 và giữ GCN Phụ lục II', !kd2922.policyLines.some((l) => l.level !== 'INFO' && (/33\/2024|Hóa chất Bảng 2/.test(l.text) || l.soHieu === '33/2024/NĐ-CP')) && kd2922.policyLines.some((l) => l.level === 'INFO' && l.rule === 'CHEMICAL_EXCLUDED') && kd2922.policyLines.some((l) => l.rule === 'CAS_ND24_PL2_GCN_KINH_DOANH' && l.level === 'BLOCKING') && kd2922.warnings.requiresLicense && !/Hóa chất Bảng 2/.test(kd2922.warnings.summary), kd2922.policyLines);
+  const mien2931 = doc('29314100', { cas: '944-22-9', netMassKg: 5 });
+  kiem('29314100 kèm CAS 944-22-9 + netMassKg=5: không còn BLOCKING, hạ INFO / LOW và sạch tóm tắt', mien2931.policyLevel === 'INFO' && !mien2931.hasActionablePolicy && !mien2931.warnings.requiresLicense && mien2931.warnings.severity === 'LOW' && !/Khai báo HC NK|Hóa chất Bảng 2/.test(mien2931.warnings.summary), [mien2931.policyLevel, mien2931.warnings]);
+  const mien2922 = doc('29221920', { cas: '108-01-0', netMassKg: 5 });
+  kiem('29221920 kèm CAS 108-01-0 + netMassKg=5: không còn BLOCKING, hạ NOTICE / LOW, giữ reviewByName và tắt requiresLicense', mien2922.policyLevel === 'NOTICE' && mien2922.hasActionablePolicy && mien2922.reviewByName && !mien2922.warnings.requiresLicense && mien2922.warnings.severity === 'LOW' && !/Khai báo HC NK|Hóa chất Bảng 2/.test(mien2922.warnings.summary), [mien2922.policyLevel, mien2922.hasActionablePolicy, mien2922.reviewByName, mien2922.warnings]);
+  const kdMien2922 = doc('29221920', { cas: '108-01-0', importPurpose: 'kinh doanh', netMassKg: 5 });
+  kiem('29221920 kèm CAS 108-01-0 + kinh doanh + netMassKg=5: giữ BLOCKING / requiresLicense và tóm tắt ưu tiên GCN Phụ lục II', kdMien2922.policyLevel === 'BLOCKING' && kdMien2922.warnings.requiresLicense && /^Thuộc diện hóa chất sản xuất, kinh doanh có điều kiện/.test(kdMien2922.warnings.summary) && !/Hóa chất Bảng 2|Khai báo HC NK/.test(kdMien2922.warnings.summary), [kdMien2922.policyLevel, kdMien2922.warnings]);
+  const metanol944 = doc('29051100', { cas: '944-22-9' });
+  kiem('29051100 (Metanol) kèm CAS 944-22-9: không bị giảm mức, giữ nguyên requiresLicense Phụ lục III', metanol944.policyLevel === 'BLOCKING' && metanol944.warnings.requiresLicense && metanol944.policyLines.some((l) => l.rule === 'LISTING_GIAY_PHEP' && l.soHieu === '24/2026/NĐ-CP' && l.level === 'BLOCKING'), metanol944.policyLines);
+  const tronBang2 = doc('29221990', { cas: '108-01-0;999-99-4' });
+  kiem('29221990 kèm hỗn hợp có CAS lạ 999-99-4: vẫn giữ Hóa chất Bảng 2', tronBang2.warnings.requiresLicense && tronBang2.policyLines.some((l) => l.level === 'BLOCKING' && /Hóa chất Bảng 2/.test(l.text)), tronBang2.policyLines);
+  kiem('29221990 + CAS 108-01-0 ở đường nội bộ buildTaxLookup vẫn giữ nguyên mức cũ', buildTaxLookup('29221990', { origin: 'CN', cas: '108-01-0' }).policyLines.some((l) => l.level === 'BLOCKING' && /Hóa chất Bảng 2/.test(l.text)));
   const khongCas = danhMucNd24().filter((r) => r.phuLuc === 'III' && !r.cas).map((r) => `${r.nhom}.${r.stt}`).join(' ');
   kiem('Phụ lục III: 13 dòng in không có số CAS', khongCas === '1.26 1.27 1.28 1.32 1.33 1.34 1.37 1.38 1.39 1.40 1.41 2.45 2.81', khongCas);
 }
@@ -129,6 +156,19 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
     ['28170010', 'Kẽm oxit chứa 0,1\u0025 chì, CAS 999-99-4'], ['29333990', 'Crom vi lượng, CAS 14639-25-9'], ['29349990', 'Asenapine maleate, CAS 85650-56-2']]) {
     const t = doc(hs, { name }); kiem(`"${name}": không đòi giấy phép vì tên họ chất`, !t.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_GIAY_PHEP_NK'), t.policyLines);
   }
+  for (const [hs, ing] of [
+    ['29181400', [{ cas: '77-92-9', name: 'Axit citric, asen dưới 1 ppm' }]],
+    ['29181400', [{ cas: '77-92-9', name: 'Citric acid, heavy metals (lead) max 0.5 ppm' }]],
+  ]) {
+    const t = doc(hs, { cas: '77-92-9', ingredients: ing });
+    kiem(`ingredients[].name "${ing[0].name}": qua bước lấy đoạn tên, không đòi giấy phép hay bắt đối chiếu họ`, !t.warnings?.requiresLicense && t.nghiaVuHoaChat?.trackB_danhMucNd24?.maKetLuan === 'KHONG_NAM_TRONG_DANH_MUC_ND24' && !t.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_GIAY_PHEP_NK'), t.policyLines);
+  }
+  const ingNuoc = doc('29181400', { ingredients: [{ cas: '77-92-9', name: 'Axit citric, asen dưới 1 ppm' }, { cas: '7732-18-5', name: 'Nước' }] });
+  kiem('ingredients[].name axit citric pha nước: không đòi giấy phép hay bắt đối chiếu họ', !ingNuoc.warnings?.requiresLicense && ingNuoc.nghiaVuHoaChat?.trackB_danhMucNd24?.maKetLuan === 'KHONG_NAM_TRONG_DANH_MUC_ND24', ingNuoc.policyLines);
+  const ingChi = doc('28342990', { ingredients: [{ cas: '10099-74-8', name: 'Chì nitrat, tạp chất asen dưới 1 ppm' }] });
+  kiem('ingredients[].name có tên chính là Chì nitrat: vẫn đòi giấy phép họ Chì STT 41', ingChi.warnings?.requiresLicense && ingChi.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_GIAY_PHEP_NK' && /STT 41/.test(l.text)), ingChi.policyLines);
+  const ingKhongChi = doc('32074000', { ingredients: [{ cas: '65997-18-4', name: 'Frit thủy tinh không chì' }] });
+  kiem('ingredients[].name "Frit thủy tinh không chì": không đòi giấy phép, giữ chuyên viên kiểm', !ingKhongChi.warnings?.requiresLicense && ingKhongChi.reviewByName && !ingKhongChi.policyLines.some((l) => l.rule === 'CAS_ND24_PL3_GIAY_PHEP_NK'), ingKhongChi.policyLines);
   const the = [['28342990', { cas: '10099-74-8' }], ['28012000', { cas: '7553-56-2' }], ['28012000', { cas: '7732-18-5' }]].map(([hs, x]) => doc(hs, x)); kiem('còn điều chuyên viên phải xem: dòng khai báo vẫn ở mức chặn, thẻ thủ tục khai báo hoá chất vẫn có', the.every((t) => t.policyLevel === 'NOTICE' && t.policyLines.some((l) => l.rule === 'CAS_ND26_KHAI_BAO_NSW' && l.level === 'BLOCKING') && t.policyProcedures.some((x) => x.code === 'hoa-chat')), the.map((t) => [t.policyLevel, t.policyProcedures?.map((x) => x.code)]));
   const may = buildTaxLookup('28342990', { origin: 'CN', name: 'Chì nitrat, số CAS 10099-74-8' }).policyLines; kiem('các bước trong máy giữ chữ cũ cả khi tên có số CAS', may.some((l) => l.rule === 'CAS_ND24_KHONG_THUOC_DANH_MUC') && !may.some((l) => /theo họ chất|STT 41/.test(l.text)), may);
 }
