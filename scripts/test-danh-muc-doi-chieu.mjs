@@ -93,7 +93,7 @@ kiem('không câu nào đưa ra còn chữ "không đặt thêm giấy phép"', 
 for (const [ma, re] of [['29397900', /09\/2024\/TT-BYT-DM1\)/], ['33012990', /09\/2024\/TT-BYT-DM12\)/], ['71081290', /47\/2018\/TT-NHNN/], ['84714990', /10\/2022\/TT-BTTTT/]]) kiem(`${ma}: vẫn chặn`, dong(ma, re).level === 'BLOCKING', JSON.stringify(dong(ma, re)));
 
 // ── 3. Dòng chặn có điều kiện ghi ở bảng: giữ chặn, nói điều kiện, chưa kiểm ─────────────────────────────────────────────────────
-for (const [ma, re, dk] of [['29182200', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['28439000', /09\/2024\/TT-BYT-DM1\)/, DUOC], ['84714990', /10\.2022\.TT\.BTTT/, MANG], ['84714990', /giấy phép nhập khẩu.*10\/2022/, MANG], ['12115000', /26\/2026\/TT-BYT/, 'dược liệu'], ['13022000', /15\/2024\/TT-BYT/, 'nhập khẩu làm thực phẩm, phụ gia thực phẩm, chất hỗ trợ chế biến thực phẩm']]) {
+for (const [ma, re, dk] of [['28012000', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['38021010', /09\/2024\/TT-BYT-DM7\)/, DUOC], ['84714990', /10\.2022\.TT\.BTTT/, MANG], ['84714990', /giấy phép nhập khẩu.*10\/2022/, MANG], ['25262010', /26\/2026\/TT-BYT/, 'dược liệu'], ['13022000', /15\/2024\/TT-BYT/, 'nhập khẩu làm thực phẩm, phụ gia thực phẩm, chất hỗ trợ chế biến thực phẩm']]) {
   for (const ten of ['', 'hàng dùng cho công nghiệp']) {
     const l = dong(ma, re, ten);
     kiem(`${ma} ${dk}${ten ? ', có tên' : ''}: chặn, "chỉ khi hàng thuộc diện", CHUA_KIEM`, l.level === 'BLOCKING' && l.text.includes(`chỉ khi hàng thuộc diện: ${dk}`) && l.dieuKienMoTa && l.doiChieuTenHang === 'CHUA_KIEM' && l.canDoiChieuTenHang === true, JSON.stringify(l));
@@ -107,33 +107,43 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   kiem('28012000: chỉ nêu điều kiện khi MỌI dòng bảng của mã đều ghi điều kiện', motDong.dieuKienMoTa === DUOC && tron.level === 'BLOCKING' && !tron.dieuKienMoTa);
 }
 
-// ── 3b. Hoá chất, khoáng vật, nhựa dùng nhiều việc: chưa biết hàng dùng để làm gì thì lưu ý, chuyên viên phải xem; tên hàng nói công dụng đó thì chặn ──────────────────
+// ── 3b. Cửa ra cho người đọc: hoá chất, khoáng vật, nhựa dùng nhiều việc mà chưa biết hàng dùng để làm gì thì lưu ý, chuyên viên phải xem; khách nói công dụng đó thì chặn ──
 {
-  const HOI = /cần biết hàng dùng để làm gì, chỉ khi hàng \S/;
+  const HOI = /cần biết hàng dùng để làm gì, chỉ khi hàng \S/; const doc = (ma, ten, them) => traThueChoNguoiDoc(ma, { origin: 'CN', ...(ten ? { name: ten } : {}), ...them });
   for (const [ma, ten, muc] of [
-    ['28012000', '', 'NOTICE'], ['28012000', 'Iot công nghiệp dùng khử trùng chuồng trại', 'NOTICE'], ['28012000', 'Iod nguyên liệu làm thuốc', 'BLOCKING'], ['28012000', 'Iodine USP', 'BLOCKING'],
-    ['28362000', 'Soda ash light sản xuất kính', 'NOTICE'], ['28362000', 'Soda ash dense food grade', 'BLOCKING'], ['28230000', 'Titan dioxit E171', 'BLOCKING'],
-    ['32041300', 'Thuốc nhuộm bazơ đỏ cho len', 'NOTICE'], ['32041300', 'Methylene blue', 'BLOCKING'], ['39100020', 'Nhũ tương silicone chống bọt cho ngành giấy', 'NOTICE'], ['39100020', 'Simethicone 30', 'BLOCKING'],
-    ['25262010', 'Bột talc sản xuất giấy', 'NOTICE'], ['25262010', 'Hoạt thạch', 'BLOCKING'], ['28365010', 'Canxi cacbonat sản xuất nhựa', 'BLOCKING'], ['39241010', 'Bộ bát đĩa', 'BLOCKING'], ['28092039', 'Axit polyphosphoric công nghiệp', 'BLOCKING']]) {
-    const t = tra(ma, ten); const hoi = t.policyLines.filter((l) => HOI.test(l.text));
+    ['28012000', '', 'NOTICE'], ['28012000', 'Iot công nghiệp dùng khử trùng chuồng trại', 'NOTICE'], ['28020000', 'Lưu huỳnh sản xuất thuốc trừ sâu, thuốc nổ', 'NOTICE'], ['28020000', 'Lưu huỳnh được dùng trong cao su', 'NOTICE'],
+    ['28332500', 'Đồng sulfat', 'NOTICE'], ['28230000', 'Titan dioxit E171', 'BLOCKING'], ['32041300', 'Thuốc nhuộm bazơ đỏ cho len', 'NOTICE'], ['32041300', 'Methylene blue', 'BLOCKING'], ['39100020', 'Nhũ tương silicone chống bọt cho ngành giấy', 'NOTICE'],
+    ['39100020', 'Simethicone 30', 'BLOCKING'], ['25262010', 'Bột talc sản xuất giấy', 'NOTICE'], ['25262010', 'Hoạt thạch', 'BLOCKING'], ['28365010', 'Canxi cacbonat sản xuất nhựa', 'BLOCKING'], ['28092039', 'Axit polyphosphoric công nghiệp', 'BLOCKING']]) {
+    const t = doc(ma, ten); const hoi = t.policyLines.filter((l) => HOI.test(l.text));
     kiem(`${ma} "${ten}": ${muc}`, t.policyLevel === muc && (muc === 'BLOCKING' || (t.reviewByName && hoi.length > 0 && hoi.every((l) => l.level === 'NOTICE' && l.reviewByName) && !t.warnings.requiresLicense)), JSON.stringify([t.policyLevel, t.warnings, hoi]));
   }
-  const ds = MOI_MA.map((ma) => [ma, tra(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text)));
+  for (const [ma, cach] of [
+    ['28012000', ['nguyên liệu dược', 'tá dược viên nén', 'dược dụng', 'USP43', 'BP 2020', 'Ph. Eur.', 'excipient', 'for medicine production', 'dùng trong y tế', 'nguyen lieu lam thuoc', 'san xuat thuoc thu y', 'duoc pham', '药用级', '原料药']],
+    ['28362000', ['food grade', 'INS 500(i)', 'sản xuất sữa', 'dùng cho nhà máy bia', 'dùng chế biến thịt', 'xử lý nước uống', 'edible', 'FCC grade', 'phu gia thuc pham', 'dung lam banh', '食品级']]]) {
+    const lot = cach.filter((c) => doc(ma, 'Hàng rời', { purpose: c }).policyLevel !== 'BLOCKING');
+    kiem(`${ma}: ${cach.length} cách khách nói công dụng, có dấu, không dấu, tiếng Anh, chữ Hán: đều chặn`, lot.length === 0, lot);
+  }
+  kiem('39241010: dòng của bảng dụng cụ đựng thực phẩm vẫn chặn, không hỏi công dụng', doc('39241010').policyLines.some((l) => l.level === 'BLOCKING' && /15\/2024\/TT-BYT/.test(l.text)) && !doc('39241010').policyLines.some((l) => HOI.test(l.text)), JSON.stringify(doc('39241010').policyLines));
+  const ds = MOI_MA.map((ma) => [ma, doc(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text))); const daHa = coHoi.filter(([, t]) => t.policyLevel !== 'BLOCKING');
   const sai = coHoi.filter(([ma, t]) => /^(?:0|1|2[0-49]|30)/.test(ma) || (t.policyLevel !== 'BLOCKING' && !t.reviewByName)).map(([ma]) => ma);
   kiem(`toàn biểu: ${coHoi.length} mã có dòng phải hỏi công dụng, không mã nào chương 1–24, 29, 30, mã nào chưa chặn thì chuyên viên phải xem`, coHoi.length > 50 && sai.length === 0, sai);
   const kiemSoat = ds.filter(([ma]) => /09\/2024\/TT-BYT-DM[1-6](?!\d)/.test(taxData[ma].cs || ''));
-  const lot = kiemSoat.filter(([ma, t]) => [t, tra(ma, 'hàng dùng cho công nghiệp')].some((x) => x.policyLines.some((l) => HOI.test(l.text)))).map(([ma]) => ma);
+  const lot = kiemSoat.filter(([ma, t]) => [t, doc(ma, 'hàng dùng cho công nghiệp')].some((x) => x.policyLines.some((l) => HOI.test(l.text)))).map(([ma]) => ma);
   kiem(`${kiemSoat.length} mã thuộc Danh mục 1–6 của 09/2024/TT-BYT: không dòng nào hạ vì công dụng, có hay không có tên công nghiệp`, kiemSoat.length > 50 && lot.length === 0, lot);
+  const TUY = /^Có chính sách chỉ áp dụng khi đúng loại hàng/; const tomTat = doc('28012000').warnings.summary;
+  const noiChac = daHa.filter(([, t]) => !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
+  kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
 
-  // Khai báo hoá chất nhập khẩu áp theo chương 28, 29 của mã: cờ do AI ghi có căn cứ thì giữ, kèm câu nguyên văn. Cờ khác không căn cứ vẫn gỡ.
-  const co = (ma, ten) => { const t = tra(ma, ten); return [t.policyLevel, t.warnings.requiresInspection, t.warnings.inspectionTypes || [], t.warnings.flagsLegalBasis?.requiresInspection?.tham_chieu, t.policyLines.filter((l) => l.rule === 'CHEMICAL_DECLARATION').map((l) => l.level)]; };
-  const NAM_MA = ['28011000', '28012000', '28020000', '28152000', '28161000'];
-  kiem('5 mã chương 28: giữ cờ kiểm tra chỉ vì khai báo hoá chất, có dòng và căn cứ Điều 6 khoản 1', NAM_MA.every((ma) => isDeepStrictEqual(co(ma), ['NOTICE', true, ['Khai báo hóa chất'], 'Điều 6 khoản 1 26/2026/NĐ-CP', ['NOTICE']])), JSON.stringify(NAM_MA.map((ma) => co(ma))));
-  const khong = coHoi.filter(([ma, t]) => t.policyLevel !== 'BLOCKING' && !NAM_MA.includes(ma) && (t.warnings.requiresInspection || t.warnings.requiresLicense || t.warnings.flagsLegalBasis)).map(([ma]) => ma);
-  const TUY = /^Có chính sách chỉ áp dụng khi đúng loại hàng/;
-  const noiChac = coHoi.filter(([ma, t]) => t.policyLevel !== 'BLOCKING' && !TUY.test(traThueChoNguoiDoc(ma).warnings.summary)).map(([ma]) => ma);
-  kiem('mã đã hạ xuống lưu ý: câu tóm tắt cho người đọc không nói chắc hơn dòng, còn ghi chú văn bản cũ', noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(traThueChoNguoiDoc('28012000').warnings.summary) && !/NL làm thuốc/.test(traThueChoNguoiDoc('28012000').warnings.summary), noiChac);
-  kiem('mã khác đã hạ xuống lưu ý: không còn cờ nào do AI ghi mà không có căn cứ', khong.length === 0, khong);
+  // Nghĩa vụ hoá chất không theo công dụng nên phải nói riêng: khai báo cho mọi mã chương 28; giấy chứng nhận khi tên dòng là chất ở Phụ lục II của 24/2026/NĐ-CP.
+  const dongHoaChat = (t, rule) => t.policyLines.filter((l) => l.rule === rule);
+  const thieuKhai = coHoi.filter(([ma, t]) => dongHoaChat(t, 'CHEMICAL_DECLARATION').length !== (ma.startsWith('28') && t.policyLevel !== 'BLOCKING' ? 1 : 0)).map(([ma]) => ma);
+  kiem('mã chương 28 đã hạ: đủ dòng khai báo hoá chất nhập khẩu (Điều 6 khoản 1); chương khác, mã còn chặn thì không thêm', thieuKhai.length === 0 && dongHoaChat(doc('28321000'), 'CHEMICAL_DECLARATION')[0]?.text.endsWith('Điều 6 khoản 1 26/2026/NĐ-CP'), thieuKhai);
+  const coDieuKien = Object.fromEntries(daHa.map(([ma, t]) => [ma, dongHoaChat(t, 'CHEMICAL_CONDITIONAL')[0]?.text.split(':')[0]]).filter(([, ten]) => ten));
+  kiem('hoá chất kinh doanh có điều kiện: đúng 9 mã, gọi tên chất', isDeepStrictEqual(coDieuKien, { 28011000: 'Clo', 28012000: 'Iot', 28020000: 'Lưu huỳnh', 28043000: 'Nitơ', 28112920: 'Lưu huỳnh dioxit', 28152000: 'Kali hydroxit', 28161000: 'Magie peroxit', 28341000: 'Kali nitrit', 28470010: 'Hydro peroxit' }), JSON.stringify(coDieuKien));
+  const [kd, tsd] = ['kinh doanh', 'tự sử dụng'].map((importPurpose) => doc('28012000', '', { importPurpose }));
+  kiem('28012000: khai nhập để kinh doanh thì chặn vì phải có giấy chứng nhận, tự dùng thì lưu ý', kd.policyLevel === 'BLOCKING' && dongHoaChat(kd, 'CHEMICAL_CONDITIONAL')[0].level === 'BLOCKING' && tsd.policyLevel === 'NOTICE', JSON.stringify([kd.policyLevel, tsd.policyLevel]));
+  const trongMay = daHa.filter(([ma]) => { const t = tra(ma); return t.policyLevel !== 'BLOCKING' || t.policyLines.some((l) => HOI.test(l.text) || /^CHEMICAL/.test(l.rule)); }).map(([ma]) => ma);
+  kiem('các bước trong máy (buildTaxLookup, lời nhắc AI) không đổi: mã vẫn chặn', trongMay.length === 0, trongMay);
 }
 
 // ── 4. Sàn: hai dòng cùng văn bản, tên hàng khớp dòng hẹp; dòng chặn sẵn có phải còn nguyên văn bên cạnh dòng vừa nâng ─────────────
