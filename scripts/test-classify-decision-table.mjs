@@ -85,6 +85,20 @@ girReply = { results: [{ hs: '87082995', confidence: 80, reason: 'x' }], missing
 const g4 = await classify(GUARD, { decisionTables: false });
 check('opts.decisionTables=false → giữ mã AI, không decisionAdvisory', g4.decisionAdvisory == null && g4.results?.[0]?.hs === '87082995');
 
+// ── Dòng điện ghi "dưới 16A": bảng 8536 đã duyệt từng lấy số 16 trần rồi đè mã đúng của AI sang dòng từ 16 A trở lên (#2958) ──
+{
+  const chay = async (dong, maAI) => {
+    understood = { tenHangVi: 'Đầu nối điện bằng đồng mạ thiếc', banChat: 'đầu nối dây điện' };
+    girReply = { results: [{ hs: maAI, confidence: 85, reason: 'đầu nối điện' }], missing: [] };
+    const r = await classify({ tenHang: `Đầu nối điện bằng đồng mạ thiếc, dùng cho điện áp dưới 1000V, cường độ dòng điện ${dong}` }, {});
+    return `${r.results?.[0]?.hs}${r.results?.[0]?.resolverOverride ? ' (bảng đè)' : ''}`;
+  };
+  for (const [dong, maAI, phaiLa] of [['dưới 16A', '85369012', '85369012'], ['dưới 16A', '85369019', '85369012 (bảng đè)'], ['trên 16A', '85369012', '85369019 (bảng đè)'], ['trên 10A', '85369012', '85369012'], ['trên 10A', '85369019', '85369019'], ['tối đa 16A', '85369012', '85369012'], ['16A', '85369012', '85369019 (bảng đè)']]) {
+    const ra = await chay(dong, maAI);
+    check(`AI ${maAI}, tên ghi "${dong}" → ${phaiLa}`, ra === phaiLa, ra);
+  }
+}
+
 // ── Chế độ TƯ VẤN (bảng CHƯA duyệt): giả lập bằng bản sao 8708 verified=false trong thư mục dữ liệu cách ly ──
 // Giữ phủ test cho đường advisory (B3.7) dù bảng thật đã duyệt: dataReadPath ưu tiên HS_DATA_DIR khi file tồn tại.
 {
