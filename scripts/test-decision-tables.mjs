@@ -270,6 +270,8 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
   // Ca ngược: cụm nằm trọn một bên dấu, cụm có gạch nối, số thập phân thì vẫn đọc ra.
   for (const [h, ten, thuocTinh, phaiLa] of [
     ['8708', 'Đĩa phanh, dùng cho xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Phụ tùng xe tải: đĩa phanh (trước)', 'brakeKind', 'otherBrakePart'], ['8708', 'Đĩa-phanh xe tải', 'brakeKind', 'otherBrakePart'], ['8708', 'Cụm phanh trống, phanh đĩa cho xe tải', 'brakeKind', 'drumDiscAir'],
+    // Lời phủ định cũng không lan qua dấu câu.
+    ['8708', 'Bánh xe chưa sơn, có lốp', 'wheelPartKind', 'wheelWithTyre'], ['8708', 'Bánh xe (sơn: chưa), có lốp', 'wheelPartKind', 'wheelWithTyre'], ['8708', 'Bánh xe chưa có lốp', 'wheelPartKind', 'wheelNoTyre'],
     ['8708', 'Đĩa phanh xe pick-up', 'vehicleClass', '8704'], ['8536', 'Đui đèn GU5.3', 'lampHolderType', 'compactOrHalogen'], ['8532', 'Tụ điện bù công suất 50/60 Hz', 'capKind', 'power50Hz'], ['8532', 'Tụ điện bù công suất 50-60 Hz', 'capKind', 'power50Hz'],
   ]) {
     const r = dt.extractFacts(dt.loadTable(h), { text: ten });
@@ -322,13 +324,13 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
   }
   const dongDien = dt.loadTable('8536').inputs.find((i) => i.attribute === 'currentA');
   check('8536 câu hỏi dòng điện có ghi ngưỡng "1000 A": số đọc được là của câu trả lời', xet('8536', `Cầu đấu dây điện\n${dongDien.questionVi}: 10A`).hs === '85369012');
-  // Nhãn đứng trơ, không kèm câu hỏi. Sáu nhãn 8708 dưới đây bị đọc ngược từ trước ("Bộ phận khác của két nước" đọc ra két nước hoàn chỉnh): nợ đã biết, chỉ được bớt.
+  // Nhãn đứng trơ, không kèm câu hỏi. Năm nhãn 8708 dưới đây bị đọc ngược từ trước ("Bộ phận khác của két nước" đọc ra két nước hoàn chỉnh): nợ đã biết, chỉ được bớt.
   const nguoc = dt.listTables().filter((h) => dt.loadTable(h).verified === true).flatMap((h) => dt.loadTable(h).inputs.flatMap((inp) => (dt.optionsViOf(inp) || []).filter((o) => {
     const r = dt.extractFacts(dt.loadTable(h), { text: o.labelVi });
     return r.source[inp.attribute] === 'detect' && r.facts[inp.attribute] !== o.value;
   }).map((o) => `${h} ${inp.attribute}=${o.value}`)));
-  const noDaBiet = ['8708 partKind=seatBeltPart', '8708 partKind=doorArmrest', '8708 wheelPartKind=otherWheelPart', '8708 radiatorPartKind=otherRadiatorPart', '8708 exhaustKind=exhaustPart', '8708 fuelTankPartKind=otherTankPart'];
-  check('bảng đã duyệt: ngoài sáu nhãn nợ đã biết, không nhãn ô chọn nào đứng trơ bị đọc ra giá trị khác', nguoc.every((x) => noDaBiet.includes(x)), nguoc.join(', '));
+  const noDaBiet = ['8708 partKind=seatBeltPart', '8708 partKind=doorArmrest', '8708 radiatorPartKind=otherRadiatorPart', '8708 exhaustKind=exhaustPart', '8708 fuelTankPartKind=otherTankPart'];
+  check('bảng đã duyệt: ngoài năm nhãn nợ đã biết, không nhãn ô chọn nào đứng trơ bị đọc ra giá trị khác', nguoc.every((x) => noDaBiet.includes(x)), nguoc.join(', '));
 
   const batDau = Date.now();
   dt.extractFacts(dt.loadTable('8708'), { text: 'phanh đĩa, ( / : ; '.repeat(20000) });
