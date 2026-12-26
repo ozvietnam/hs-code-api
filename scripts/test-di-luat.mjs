@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const {
-  diLuat, danhSoBangChung, dungPhieu, dungLoiNhacPhieu, dungLoiNhac, idTrongGoi, laLuat, bangLoai, tranLuotMacDinh, BUOC,
+  diLuat, danhSoBangChung, dungPhieu, dungLoiNhacPhieu, dungLoiNhac, idTrongGoi, laLuat, bangLoai, tranLuotMacDinh, BUOC, GOI_Y,
 } = require(fileURLToPath(new URL('../lib/tri-thuc/di-luat.js', import.meta.url)));
 const { goiBac } = require(fileURLToPath(new URL('../lib/tri-thuc/goi-bac.js', import.meta.url)));
 const GHIM = require(fileURLToPath(new URL('../lib/tri-thuc/ghim-toa-do.js', import.meta.url))); // cắm được nguồn chữ luật khác
@@ -89,11 +89,12 @@ const lapCa = (moTaKhach, bangChungWeb, nhap) => { const p = dungPhieu({ moTaKha
 const loiNhap = (nhap, moTaKhach = 'Máy bơm nước Ebara 3 pha', bangChungWeb = []) => { try { dungPhieu({ moTaKhach, bangChungWeb, nhap }); return null; } catch (e) { can(e.code === 'PHIEU_SAI_KHUON', String(e)); return e.message; } };
 /** Người soát là một hàm khác docGia; mặc định trả lời theo cùng kịch bản. */
 const diVoi = async (c, docGia, tuyChon = {}) => cauKhachDu(await diLuat({ moTaKhach: c.moTaKhach, phieu: c.phieu, bangChungWeb: c.bangChungWeb, daXacNhan: c.daXacNhan, daBacBo: c.daBacBo, nhomUngVien: c.nhomUngVien }, { docGia, soatGia: (k, t) => docGia(k, t), ...tuyChon }));
-/** Mọi lần đi trong tệp này: có điều hỏi khách thì khách có chữ để đọc, trục nào cũng có câu; câu có ô thì các ô phân biệt được ít nhất hai ứng viên và ứng viên nào ở conSong cũng có ô. */
+/** Mọi lần đi trong tệp này: có điều hỏi khách thì khách có chữ để đọc, trục nào cũng có câu; câu có ô thì các ô phân biệt được ít nhất hai ứng viên và ứng viên nào ở conSong cũng có ô,
+ *  hoặc, khi chỉ còn một ứng viên, là câu Có / Không / Chưa rõ về chính nó. */
 const cauKhachDu = (kq) => {
   const hoi = kq.canHoi.filter((c) => c.hoiAi === 'KHACH'); const truc = kq.cauKhach.flatMap((c) => c.truc); const dem = kq.cauKhach.filter((c) => c.luaChon.length);
   const o = dem.flatMap((c) => c.luaChon).map((x) => x.ungVien).filter((ids) => ids.length); const phu = new Set(o.flat());
-  can(hoi.every((c) => truc.includes(c.ten)) && Boolean(hoi.length) === Boolean(truc.length) && kq.cauKhach.every((c) => typeof c.cauHoi === 'string' && c.cauHoi.trim()) && dem.length < 2 && (!dem.length || (new Set(o.map(String)).size > 1 && kq.conSong.every((id) => phu.has(id)))), `câu cho khách: ${JSON.stringify([kq.conSong, kq.cauKhach, hoi.map((c) => c.ten)]).slice(0, 700)}`);
+  can(hoi.every((c) => truc.includes(c.ten)) && Boolean(hoi.length) === Boolean(truc.length) && kq.cauKhach.every((c) => typeof c.cauHoi === 'string' && c.cauHoi.trim()) && dem.length < 2 && (!dem.length || (kq.conSong.length === 1 ? JSON.stringify(dem[0].luaChon) === JSON.stringify([{ chu: 'Có', ungVien: kq.conSong }, { chu: 'Không', ungVien: [], bac: kq.conSong }, { chu: 'Chưa rõ', ungVien: [] }]) && !dem[0].khoa : new Set(o.map(String)).size > 1 && kq.conSong.every((id) => phu.has(id)))), `câu cho khách: ${JSON.stringify([kq.conSong, kq.cauKhach, hoi.map((c) => c.ten)]).slice(0, 700)}`);
   return kq;
 };
 /** Các dòng web, đúng dạng để xác nhận hay bác bỏ: mã băm của trang và của lời khách, vị trí dòng. */
@@ -1308,7 +1309,7 @@ await ca('S16 cái không được xét phải hiện ra (B3): lệnh gạch sai
   // nêu ứng viên bị sót mà còn bác một phán quyết thì dừng ngay; đang xét lại mà người đọc hỏi thì chốt cũ không còn đứng
   khung.length = 0; const caHai = await di(c, kb(soatTheo({ DANH_SACH: { quyet: 'THIEU_UNG_VIEN', ds: ['bieu:8508'] }, 'bieu:85437090': { quyet: 'SAI' } })));
   can(laDung(caHai) && caHai.lyDoDung === 'SOAT_KHONG_QUA' && khung.length === 1 && caHai.conSong.join() === 'bieu:8508,bieu:8543', `${tom(caHai)} ${khung.length}`);
-  khung.length = 0; const dangXet = await di(c, kb(thieu('bieu:8508'), { giu: { ...kb().giu, NHOM: ['bieu:8508', 'bieu:8543'] }, sua: (k, tl) => { if (k.buoc === 'NHOM' && k.luaChon.length === 2) tl.dung = { can: [{ loai: 'dang.cauTao', canCu: ['bieu:8508'] }] }; } }));
+  khung.length = 0; const dangXet = await di(c, kb(thieu('bieu:8508'), { giu: { ...kb().giu, NHOM: ['bieu:8508', 'bieu:8543'] }, sua: (k, tl) => { if (k.buoc === 'NHOM' && k.luaChon.length === 2) { tl.dung = { can: [{ loai: 'dang.cauTao', canCu: ['bieu:8508'] }] }; for (const x of tl.xet) x.phieu = []; } } }));
   can(laDung(dangXet) && dangXet.bacDung === BUOC.NHOM && JSON.stringify(dangXet.duKienChuaDung) === '[{"id":"d1","viSao":["DONG_PHIEU_CHUA_DUNG"],"loai":"ten.loaiHang","chung":["K1"]}]', `${tom(dangXet)} ${JSON.stringify(dangXet.duKienChuaDung)}`);
   let dsBa = null; const ba = await di(CA_3, { ...KB_3, soat: (k) => { dsBa = k.muc.at(-1).chon; return soatTheo()(k); } });
   can(dsBa.filter((x) => x.id.startsWith('bieu:')).length === goiBac({ chuong: '29', du: true }).luaChon.length - ba.daGiu.length && dsBa.length > 90, `Chương bị gạch không tính vào nhóm không xét: ${dsBa.length}`);
@@ -1648,6 +1649,10 @@ await ca('T10 câu cho khách đọc: một chỗ dừng một câu "hàng thu�
   // ô không phân biệt được ứng viên (một nhóm tên gộp), hay ứng viên là cả một Chương (lần gạch Chương bị bác): hỏi đúng điều còn thiếu; hai trục cùng một nét thì một câu
   const lop = lapCa('Lốp', [], { dong: [{ loai: 'ten.loaiHang', chung: ['K1'] }] }); const gop = await di(lop, { giu: { GOC: ['chuong:40'], CHUONG: ['bieu:4012'], NHOM: ['bieu:4012'] }, dung: { NHOM: { can: ['chatLieu.vatLieu', 'chatLieu.thanhPhanHamLuong', V].map((loai) => ({ loai, canCu: ['chuong:40:cg:1'] })) } } });
   can(gop.conSong.join() === 'bieu:4012' && gop.cauKhach.map((c) => `${c.truc.length} ${c.cauHoi} ${c.luaChon.length}`).join('|') === [0, 2].map((i) => `${2 - i / 2} ${gop.canHoi[i].cauHoi} 0`).join('|'), JSON.stringify(gop.cauKhach));
+  // cùng cảnh ấy mà điều thiếu chỉ dựa vào chữ của Biểu: hỏi hàng có phải là nó không; điều dựa vào chú giải vẫn là câu riêng. Dòng phiếu đã dẫn lúc giữ thì không kể là chưa dùng
+  const day = lapCa('Dây cáp điện', [], { dong: [{ loai: 'ten.loaiHang', chung: ['K1'] }, { loai: 'congDung.dungCho', chung: ['K1'] }] }); const mot8544 = (...can) => di(day, { giu: { GOC: ['chuong:85'], CHUONG: ['bieu:8544'], NHOM: ['bieu:8544'] }, dung: { NHOM: { can: can.map(([loai, l]) => ({ loai, canCu: [l] })) } } });
+  const nhan = await mot8544(['dang.cauTao', 'bieu:8544']); can(nhan.cauKhach.length === 1 && nhan.cauKhach[0].luaChon.length === 3 && /^Hàng có phải là "Dây điện, cáp điện .* có cách điện .*cáp sợi quang.*" không\?$/.test(nhan.cauKhach[0].cauHoi) && !nhan.cauKhach[0].cauHoi.includes('(*)') && nhan.duKienChuaDung.map((x) => x.id).join() === 'd2', JSON.stringify([nhan.cauKhach, nhan.duKienChuaDung]));
+  const caHai = await mot8544(['dang.cauTao', 'bieu:8544'], ['chatLieu.vatLieu', 'chuong:85:cg:1'], [V, 'bieu:8544']); can(caHai.cauKhach.map((c) => `${c.truc.length}${c.luaChon.length}`).join() === '23,10' && caHai.cauKhach[1].cauHoi === caHai.canHoi.find((c) => c.loai === 'chatLieu.vatLieu').cauHoi, JSON.stringify(caHai.cauKhach));
   const cc83 = await di(CA_COC, { ...kbCoc(null, { soat: soatTheo({ 'chuong:83': { quyet: 'SAI', loai: 'chatLieu.vatLieu' } }) }), gachChuong: ['chuong:83'] }); can(cc83.conSong.includes('chuong:83') && cc83.cauKhach.length === 1 && !cc83.cauKhach[0].luaChon.length && cc83.cauKhach[0].cauHoi === cc83.canHoi[0].cauHoi, `${tom(cc83)} ${JSON.stringify(cc83.cauKhach)}`);
   const goc = await di(CA_COC, { giu: { GOC: ['chuong:73', 'chuong:86'] }, dung: { GOC: { can: ['chatLieu.vatLieu', V, 'dang.cauTao', 'congDung.dungCho', 'ten.loaiHang', L].map((loai) => ({ loai, canCu: ['gir:1'] })) } } }); can(goc.cauKhach.flatMap((c) => c.truc).length === 5 && goc.cauKhach.every((c) => !c.luaChon.length) && goc.cauDaRoi.map((c) => `${c.loai}:${c.viSao}`).join() === `${L}:VUOT_TRAN`, `điều thứ sáu ở gốc: ${JSON.stringify(goc.cauDaRoi)}`);
 });
@@ -1889,6 +1894,10 @@ await ca('G2 lời nhắc khi đi: người đọc chỉ chỉ ra id; lớp lu�
 });
 
 // ═════════ H. Đầu vào phá: 40.000 từ lặp, mọi regex của tệp, dưới 2 giây mỗi phép ═════════
+await ca('G3 chữ cố định của ba lời nhắc (phiếu, đi, soát) không nêu id hay mã nhóm nào có thật: ví dụ thật là lộ đề cho món đang thử', async () => {
+  const them = [{}, { kieu: 'QUYET', motGoi: false }, { chuaDiGoc: true }, { taiLieu: { muc: [], chuaIn: { so: 0 }, duocXin: true } }]; const di0 = Object.values(BUOC).flatMap((buoc) => them.map((x) => dungLoiNhac({ buoc, doan: [], muc: [], luat: [], ...x }))).flatMap((n) => [n.system, n.user]);
+  const lo = [dungLoiNhacPhieu({ moTaKhach: '' }).system, ...di0, JSON.stringify(GOI_Y)].flatMap((x) => x.match(/\b(?:bieu|chuong|phan|nhom|pn|sen|wco|mh):[\dIVX][\w:]*|\b\d{2}\.\d{2}\b/g) ?? []); can(di0.length > 40 && !lo.length, [...new Set(lo)].join());
+});
 await ca('H1 40.000 từ lặp qua mọi regex của tệp: mỗi phép dưới 2 giây; không bao giờ ra mã', async () => {
   const N = 40000;
   const phaHoai = {
