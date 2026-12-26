@@ -259,6 +259,42 @@ console.log('\n== 8536, 8708: tên hàng chỉ được đọc ra điều chữ 
   }
 }
 
+console.log('\n== 8536: dòng điện ghi bằng khoảng ("dưới 16A") được so cả khoảng với ngưỡng, không lấy con số trần (#2958) ==');
+{
+  const xet = (text, facts) => dt.resolveHeading('8536', { text, parsed: parseCommodityQuery(text), facts });
+  const tom = (r) => `${r.status} ${r.hs || ''} ${JSON.stringify(r.factBounds || {})} hỏi ${(r.missingFacts || []).map((m) => m.attribute).join(',')}`;
+  // [chữ, mã phải chốt; null = khoảng vắt qua ngưỡng 16 A nên phải hỏi dòng điện]
+  for (const [chu, ma] of [
+    ['dưới 16A', '85369012'], ['< 16A', '85369012'], ['tối đa 10A', '85369012'], ['không quá 10A', '85369012'], ['10-15A', '85369012'], ['từ 10A đến dưới 16A', '85369012'], ['10A', '85369012'],
+    ['không trên 10A', '85369012'], ['trên dưới 16A', '85369019'], // "trên dưới" là khoảng chừng, không phải "dưới"
+    ['trên 16A', '85369019'], ['> 16A', '85369019'], ['từ 16A trở lên', '85369019'], ['không dưới 16A', '85369019'], ['20-32A', '85369019'], ['trên 16A nhưng không quá 32A', '85369019'], ['16A', '85369019'],
+    ['trên 10A', null], ['từ 10A trở lên', null], ['dưới 20A', null], ['10-16A', null], ['10A đến 20A', null], ['không quá 16A', null], ['tối đa 16A', null], ['≤16A', null], ['đến 16A', null],
+  ]) {
+    for (const ten of [`Đầu nối điện bằng đồng mạ thiếc, dòng điện ${chu}`, `Cầu đấu dây điện, dòng điện ${chu}`]) {
+      const r = xet(ten);
+      check(`8536 "${ten}" → ${ma || 'hỏi dòng điện'}`, ma ? r.status === 'RESOLVED' && r.hs === ma : r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => /CurrentA$|^currentA$/.test(m.attribute)) && ['85369012', '85369019'].every((x) => r.narrowed.includes(x)), tom(r));
+    }
+  }
+  check('8536 tên gõ không dấu "duoi 16A" → 85369012', xet('Dau noi dien bang dong, dong dien duoi 16A').hs === '85369012');
+  check('khoảng chưa rõ thì không rơi về dòng điện giả định', xet('Đầu nối điện dòng điện trên 10A').factSources.ratedCurrentA === 'spec');
+  const dung = xet('Đầu nối điện bằng đồng mạ thiếc, cường độ dòng điện dưới 16A');
+  check('AI đúng 8536.90.12, tên ghi "dưới 16A": bảng cũng ra 8536.90.12 nên không có gì để đè', dt.duocDe(dung, '85369012') && dung.hs === '85369012', tom(dung));
+  // Khách đáp câu hỏi dòng điện bằng một khoảng.
+  for (const [dap, ma] of [['dưới 16A', '85369012'], ['dưới 16', '85369012'], ['<16', '85369012'], ['duoi 16 A', '85369012'], ['dưới 16A, 250V', '85369012'], ['16-32', '85369019'], ['từ 16 trở lên', '85369019'], ['trên 32A', '85369019'], ['16', '85369019'], [10, '85369012'], ['trên 10A', null], ['tối đa 16A', null]]) {
+    const r = xet('Cầu đấu dây điện', { currentA: dap });
+    check(`8536 cầu đấu, khách đáp "${dap}" → ${ma || 'hỏi lại'}`, ma ? r.hs === ma : r.status === 'INSUFFICIENT' && r.missingFacts.some((m) => m.attribute === 'currentA'), tom(r));
+  }
+  for (const dap of ['không biết', 'chưa rõ', '?', '-']) {
+    const r = xet('Cầu đấu dây điện', { currentA: dap });
+    check(`8536 cầu đấu, khách đáp "${dap}" → không đọc thành 0 A`, r.factsUsed.currentA !== 0 && r.factSources.currentA !== 'explicit' && r.rejectedFacts.some((x) => x.attribute === 'currentA'), tom(r));
+  }
+  const { gioiHanQuanh } = require(join(ROOT, 'lib', 'khoang-so.js'));
+  const dai = 'dưới 10-16a trở lên đến '.repeat(10000);
+  const batDau = Date.now();
+  for (const m of dai.matchAll(/16a/g)) gioiHanQuanh(dai, m.index, m.index + 3, 16);
+  check('đọc giới hạn quanh 10.000 con số trong chữ dài hơn 40.000 từ: dưới 2 giây', Date.now() - batDau < 2000, `${Date.now() - batDau}ms`);
+}
+
 console.log('\n== #2958 Phần 2: bảng 8471 (22/22 lá, máy đọc mã vạch) và mở rộng 8537 (HMI hạ thế, không đoán model trần) ==');
 {
   const t8471 = dt.loadTable('8471');
