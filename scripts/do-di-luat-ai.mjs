@@ -5,7 +5,7 @@
  * CÓ GỌI AI THẬT, TỐN TIỀN THẬT, dùng chung hạn mức với khách. Chạy riêng một tiến trình, cùng biến môi trường với máy thật. Không đi qua /api/classify.
  *
  * Dùng: node scripts/do-di-luat-ai.mjs --ca=<tệp.jsonl> --ra=<tệp.json> --tran-luot=<số> --tran-usd=<số> [--lan=1] [--han-giay=600]
- *   tệp ca: mỗi dòng {"id":"K1","tenHang":"…","nhomUngVien":["0101"]}; nhomUngVien bỏ trống thì đi từ gốc. Tệp ca và tệp ra phải nằm NGOÀI repo: repo công khai. Tệp ra có phiếu AI lập, điều cần hỏi và vet: từng lượt giữ ai, gạch ai, vi phạm nào.
+ *   tệp ca: mỗi dòng {"id":"K1","tenHang":"…","nhomUngVien":["0101"]}; nhomUngVien bỏ trống thì đi từ gốc. Tệp ca và tệp ra phải nằm NGOÀI repo: repo công khai. Tệp ra có phiếu sau cùng (kể cả câu kiến thức AI thêm), điều cần hỏi, câu trả lời gốc của từng lượt (tungLuot.traLoi, để phát lại không tốn tiền) và vet.
  *   --tran-luot, --tran-usd: bắt buộc cả hai, tính cho cả buổi đo, theo từng LỜI GỌI MẠNG (một lượt của bộ đi luật có thể gồm nhiều lời gọi, vì callLLMJson tự lùi
  *   nhà cung cấp). Mọi lời gọi đi qua một cửa bọc globalThis.fetch. Trước khi mở, cửa giữ chỗ số tiền xấu nhất của lời gọi: mỗi byte gửi đi là một token vào, cộng số
  *   token ra lớn nhất. Nhà cung cấp báo token thì thay bằng số thật; không báo (lỗi, bị huỷ, treo) thì giữ chỗ tới hết buổi. Đã tiêu + đang giữ + lời gọi sắp mở mà vượt
@@ -95,7 +95,7 @@ export async function doDiLuat({ ds, lan = 1, tranLuot, tranUsd, hanGiay = 600, 
     nc.mo = false; await Promise.allSettled(buoi.dangMo); buoi.dangMo.clear(); const { luot } = kq.ai; // chờ lời gọi còn dở để biết token thật
     chay.push({ id, lan: l, ketQua: kq.ketQua, ma: kq.ma, maDeXuat: kq.maDeXuat, lyDoDung: kq.lyDoDung, ...(kq.loi ? { loi: kq.loi } : {}), conSong: kq.conSong, ...(buoi.dung ? { cat: true } : {}),
       luot: luot.length, theoVai: Object.fromEntries(VAI.map((v) => [v, luot.filter((x) => x.vai === v).length])), loiGoiMang: nc.mang.length, giay: giay(mat), vao: cong(nc.mang, (g) => g.vao ?? 0), ra: cong(nc.mang, (g) => g.ra ?? 0), ...tien(nc.mang),
-      tungLuot: luot.map(({ ms, ...x }) => ({ ...x, giay: giay(ms) })), tungLoiGoiMang: nc.mang, phieu: kq.ai.phieu, canHoi: kq.canHoi, vet: kq.vet }); // vet: từng lượt giữ ai, gạch ai, căn cứ nào do máy gắn, vi phạm nào bị trả lại
+      tungLuot: luot.map(({ ms, ...x }) => ({ ...x, giay: giay(ms) })), tungLoiGoiMang: nc.mang, phieu: kq.phieu, canHoi: kq.canHoi, duKienChuaDung: kq.duKienChuaDung, vet: kq.vet }); // vet: từng lượt giữ ai, gạch ai, căn cứ nào do máy gắn, vi phạm nào bị trả lại
     tomTat(); ghi(baoCao);
   }
   return baoCao;
