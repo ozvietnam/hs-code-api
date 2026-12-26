@@ -111,7 +111,7 @@ for (const rec of Object.values(taxData)) {
     actionableNoteConflict += 1;
   }
   for (const l of m.policyLines) {
-    const neuDieuKien = /chỉ khi hàng|nếu hàng là/.test(l.text);
+    const neuDieuKien = /chỉ khi hàng|nếu hàng là/.test(l.text) && (!/bảng kê/.test(l.text) || /ví dụ: \S/.test(l.text));
     const phaiXem = l.source === 'name' || (m.policyLevel !== 'BLOCKING' && l.level === 'NOTICE' && neuDieuKien);
     if (Boolean(l.reviewByName) !== phaiXem) lechXem.push(`${rec.hs}: ${l.text}`);
   }

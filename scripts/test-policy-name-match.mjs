@@ -57,7 +57,7 @@ check('policyLines có dòng "Có thể thuộc quản lý Bộ Y tế theo 05/2
 check('không cờ theo tên → reviewByName=false, hasActionablePolicy như cũ', classifyPolicy('', null, [], []).reviewByName === false && classifyPolicy('', null, [], []).hasActionablePolicy === false);
 
 // 7b. Dòng Lưu ý chỉ áp dụng khi hàng thoả điều kiện ghi ở dòng: cũng phải có người xem, ở cấp câu trả lời và ở chính dòng đó.
-for (const [hs, dieuKien] of [['85371099', /chỉ khi hàng là: Tủ trung tâm báo cháy/], ['85044090', /chỉ khi hàng là: Thiết bị sạc không dây/], ['85014019', /chỉ khi hàng là: Động cơ điện phòng nổ/]]) {
+for (const [hs, dieuKien] of [['85371099', /chỉ khi hàng là: Tủ trung tâm báo cháy/], ['85044090', /chỉ khi hàng là: Thiết bị sạc không dây/], ['85014019', /chỉ khi hàng là: Động cơ điện phòng nổ/], ['85258990', /bảng kê 7 mục, đối chiếu tên hàng, ví dụ: Thiết bị giám sát hành trình/]]) {
   for (const name of [undefined, 'hàng công nghiệp thường']) {
     const r = buildTaxLookup(hs, { name });
     check(`${hs}${name ? ' có tên hàng' : ''}: NOTICE, chuyên viên phải xem, dòng nêu thẳng điều kiện`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && dieuKien.test(l.text)), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
