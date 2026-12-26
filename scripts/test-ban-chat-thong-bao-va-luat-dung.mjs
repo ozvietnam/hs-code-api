@@ -65,7 +65,13 @@ kiem('thẻ đầy đủ: còn nét máy chưa thấy hoặc còn điều kiện
   L.theDayDu({ netChuaThay: [], chuaXep: 0 }) === true && L.theDayDu({ netChuaThay: ['lamViec'], chuaXep: 0 }) === false
   && L.theDayDu({ netChuaThay: [], chuaXep: 2 }) === false && L.theDayDu(null) === false && L.theDayDu({}) === false);
 const tt0303 = L.thongTinNhom('0303');
-kiem('thẻ đầy đủ: nhóm 03.03 (đọc sổ tay thật) còn nét máy chưa thấy nên chưa đầy đủ', tt0303.theDayDu === false && tt0303.netChuaThay.includes('lamViec') && giong(tt0303.trucDung, TRUC_0303));
+kiem('thẻ đầy đủ: nhóm 03.03 (đọc sổ tay thật) lấy tên loài làm chất liệu, bộ cụm không đọc được tên loài nên chưa coi là đầy đủ', tt0303.theDayDu === false && !tt0303.netChuaThay.includes('lamViec') && giong(tt0303.trucDung, ['chatLieu.vatLieu', ...TRUC_0303]));
+const thuNhom = (n, a, b) => L.soSanhMatHang({ ...L.thongTinNhom(n), moTaKhach: a, moTaThongBao: b, chuong: n.slice(0, 2) });
+kiem('ca hai axit khác nhau cùng đựng thùng bằng nhựa: không được kết luận cùng mặt hàng', thuNhom('2808', 'Axit nitric 68 phần trăm, đựng trong can bằng nhựa', 'Hỗn hợp axit sulphonitric đựng trong thùng bằng nhựa').ketLuan === 'CHUA_XAC_DINH');
+const chiNhac = (truc, a, b) => L.soSanhMatHang({ trucDung: [truc], theDayDu: true, moTaKhach: a, moTaThongBao: b, chuong: '39' });
+kiem('cụm chỉ nhắc tới trục mà không nêu giá trị thì không tính là trùng giá trị', [['lamViec.thongSoVanHanh', 'Động cơ công suất 5 kW', 'Động cơ công suất 5 MW'], ['congDung.dungCho', 'Tấm nhựa dùng cho xe máy', 'Tấm nhựa dùng cho tủ lạnh'], ['dang.kichThuoc', 'Ống đường kính 2 mm', 'Ống đường kính 90 mm']]
+  .every(([t, a, b]) => { const k = chiNhac(t, a, b); return k.ketLuan === 'CHUA_XAC_DINH' && k.truc[0].kq === 'THIEU'; }));
+kiem('trục có giá trị thật thì vẫn so được như cũ', chiNhac('cheBien.phuongPhapCheTao', 'Thép cán nóng', 'Thép cán nóng loại 2').ketLuan === 'CUNG' && chiNhac('cheBien.phuongPhapCheTao', 'Thép cán nóng', 'Thép cán nguội').ketLuan === 'KHAC');
 kiem('cùng mặt hàng: khác giá trị trên một trục là KHAC', so('Cá nục tươi nguyên con', 'Cá nục đông lạnh nguyên con').ketLuan === 'KHAC');
 kiem('cùng mặt hàng: thiếu giá trị ở một trục là CHUA_XAC_DINH', so('Cá nục đông lạnh', 'Cá nục đông lạnh nguyên con').ketLuan === 'CHUA_XAC_DINH');
 kiem('cùng mặt hàng: trùng một phần là CHUA_XAC_DINH', so('Cá nục tươi nguyên con', 'Cá nục tươi, ướp lạnh nguyên con').ketLuan === 'CHUA_XAC_DINH');
@@ -81,7 +87,7 @@ kiem('luật dừng: thông báo mới, trùng nguyên văn → BAT_SOAT_TB_MOI 
 kiem('luật dừng: thông báo trước mốc → CANH_BAO', pl('2019-05-06', 'Cá nục đông lạnh nguyên con', 'Cá nục nguyên con đông lạnh') === 'CANH_BAO');
 kiem('luật dừng: không rõ ngày → CANH_BAO', pl(null, 'Cá nục đông lạnh nguyên con', 'Cá nục nguyên con đông lạnh') === 'CANH_BAO');
 kiem('luật dừng: thông báo mới nhưng chưa xác định cùng mặt hàng → CANH_BAO', pl('2024-05-06', 'Cá nục đông lạnh', 'Cá nục nguyên con đông lạnh') === 'CANH_BAO');
-kiem('trục nhóm: nhóm 03.03 dùng trục bảo quản và hình thái (đọc sổ tay thật)', giong(L.trucDungCuaNhom('0303'), TRUC_0303));
+kiem('trục nhóm: nhóm 03.03 dùng trục chất liệu (tên loài), bảo quản và hình thái (đọc sổ tay thật)', giong(L.trucDungCuaNhom('0303'), ['chatLieu.vatLieu', ...TRUC_0303]));
 kiem('trục nhóm: mã nhóm không có sổ tay trả null', L.trucDungCuaNhom('0000') === null && L.trucDungCuaNhom('ab') === null);
 kiem('trục nhóm: bộ đọc sổ tay lỗi trả null, không ném lỗi', L.trucDungCuaNhom('0303', () => { throw new Error('hỏng'); }) === null);
 
@@ -98,14 +104,17 @@ kiem('nối · tắt công tắc: chữ cảnh báo đúng nguyên văn cũ',
 for (const v of ['off', '0', 'false', '', 'tat', 'no', 'net-thu-nam']) { datCo(v); kiem(`nối · giá trị "${v}" coi như tắt`, giong(TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') }), tat)); }
 
 datCo('tb-moi-bat-soat');
-// Cùng mặt hàng qua đường nối: hiện chỉ đạt được bằng trùng nguyên văn, vì thẻ nhóm 03.03 còn nét máy chưa thấy.
+// Cùng mặt hàng qua đường nối: hiện chỉ đạt được bằng trùng nguyên văn, vì nhóm 03.03 lấy tên loài làm chất liệu mà bộ cụm không đọc được tên loài.
 const bat = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06', KHACH.tenHang) });
 kiem('nối · bật, thông báo mới trùng nguyên văn mô tả: mức BAT_SOAT_TB_MOI',
   bat.theoDoMoi?.mucCaoNhat === 'BAT_SOAT_TB_MOI' && bat.theoDoMoi.danhSach[0].matHang === 'CUNG' && bat.theoDoMoi.danhSach[0].lyDoMatHang === 'MO_TA_TRUNG_NGUYEN_VAN');
 const batTrucTrung = TL.traDoiChieuTienLeCuoi('03035500', KHACH, { tienLeGia: tienLe('2024-05-06') });
-kiem('nối · bật, thông báo mới trùng mọi trục máy thấy nhưng thẻ còn nét chưa thấy: CANH_BAO, không nói "cùng mặt hàng"',
-  batTrucTrung.theoDoMoi.mucCaoNhat === 'CANH_BAO' && batTrucTrung.theoDoMoi.danhSach[0].lyDoMatHang === 'THE_CON_NET_CHUA_THAY'
-  && batTrucTrung.reviewNeeded === true && !batTrucTrung.canhBao.includes('cho cùng mặt hàng') && batTrucTrung.canhBao.includes('thẻ nhóm còn nét máy chưa thấy'));
+kiem('nối · bật, cá nục trùng bảo quản và hình thái nhưng tên loài máy không đọc được: CANH_BAO, không nói "cùng mặt hàng"',
+  batTrucTrung.theoDoMoi.mucCaoNhat === 'CANH_BAO' && batTrucTrung.theoDoMoi.danhSach[0].lyDoMatHang === 'THIEU_GIA_TRI_TREN_TRUC'
+  && batTrucTrung.reviewNeeded === true && !batTrucTrung.canhBao.includes('cho cùng mặt hàng'));
+const batAxit = TL.traDoiChieuTienLeCuoi('28080000', { tenHang: 'Axit nitric công nghiệp, đựng can bằng nhựa' }, { tienLeGia: [{ ma: '28080099', soTb: '777/TB-TCHQ', ngay: '2024-05-06', tenHang: 'Axit nitric công nghiệp loại hai, đựng can bằng nhựa' }] });
+kiem('nối · bật, thông báo mới trùng mọi trục máy thấy nhưng thẻ chưa đủ để kết luận: CANH_BAO, không nói "cùng mặt hàng"',
+  batAxit.theoDoMoi?.mucCaoNhat === 'CANH_BAO' && batAxit.theoDoMoi.danhSach[0].lyDoMatHang === 'THE_CON_NET_CHUA_THAY' && batAxit.reviewNeeded === true && !batAxit.canhBao.includes('cho cùng mặt hàng') && batAxit.canhBao.includes('thẻ nhóm còn nét máy chưa thấy'), JSON.stringify(batAxit).slice(0, 500));
 kiem('nối · bật: vẫn cần người soát, mã của thông báo và mã đi theo luật không bị đổi', bat.reviewNeeded === true && bat.tienLeKhac.length === 1 && bat.tienLeKhac[0].ma === '03038919' && giong(Object.keys(bat.tienLeKhac[0]), Object.keys(tat.tienLeKhac[0]))
   && giong(batTrucTrung.tienLeKhac, tat.tienLeKhac));
 // Ca ngược của người soát độc lập (PR 3310): nhóm 02.03 máy chỉ nhận ra trục bảo quản, sót "chân giò còn xương".
