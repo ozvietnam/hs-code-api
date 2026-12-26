@@ -8,7 +8,7 @@ import { boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
 const { kiem, xong } = boKiem('test-danh-muc-doi-chieu');
-const { buildTaxLookup } = require('../lib/tax-lookup.js');
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
 const { taxData } = require('../lib/data.js');
 const { hetHanChuaThay, hsListings } = require('../lib/plhq-registry.js');
 const { classifyPolicy, listingLines } = require('../lib/policy-levels.js');
@@ -130,6 +130,9 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const NAM_MA = ['28011000', '28012000', '28020000', '28152000', '28161000'];
   kiem('5 mã chương 28: giữ cờ kiểm tra chỉ vì khai báo hoá chất, có dòng và căn cứ Điều 6 khoản 1', NAM_MA.every((ma) => isDeepStrictEqual(co(ma), ['NOTICE', true, ['Khai báo hóa chất'], 'Điều 6 khoản 1 26/2026/NĐ-CP', ['NOTICE']])), JSON.stringify(NAM_MA.map((ma) => co(ma))));
   const khong = coHoi.filter(([ma, t]) => t.policyLevel !== 'BLOCKING' && !NAM_MA.includes(ma) && (t.warnings.requiresInspection || t.warnings.requiresLicense || t.warnings.flagsLegalBasis)).map(([ma]) => ma);
+  const TUY = /^Có chính sách chỉ áp dụng khi đúng loại hàng/;
+  const noiChac = coHoi.filter(([ma, t]) => t.policyLevel !== 'BLOCKING' && !TUY.test(traThueChoNguoiDoc(ma).warnings.summary)).map(([ma]) => ma);
+  kiem('mã đã hạ xuống lưu ý: câu tóm tắt cho người đọc không nói chắc hơn dòng, còn ghi chú văn bản cũ', noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(traThueChoNguoiDoc('28012000').warnings.summary) && !/NL làm thuốc/.test(traThueChoNguoiDoc('28012000').warnings.summary), noiChac);
   kiem('mã khác đã hạ xuống lưu ý: không còn cờ nào do AI ghi mà không có căn cứ', khong.length === 0, khong);
 }
 
