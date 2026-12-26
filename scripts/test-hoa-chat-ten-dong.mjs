@@ -210,7 +210,16 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   const may = [...trongDien, ...thietBi].filter((hs) => dong(buildTaxLookup(hs, { origin: 'CN' })).length); kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng nào', may.length === 0, may);
 }
 
-// ── 10. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
+// ── 10. Gói văn bản ghi tên của chính văn bản, không ghi câu trích hay tên chất ─────────────────────────────────
+{
+  const { lookup } = require('../lib/plhq-registry'); const { matchPolicyByName } = require('../lib/policy-name-match');
+  const coDongTen = MOI_MA.filter((hs) => vang[hs] || matchPolicyByName({ hs, tariffNameVi: taxData[hs].vn }).length || /^(?:2903|3827|8415|842410)/.test(hs)); const tenSai = []; let soVanBan = 0;
+  for (const hs of coDongTen) for (const x of [{}, { gon: true }]) { const t = doc(hs, x); for (const m of t.policyByName || []) { const so = m.soHieu || m.docCode; const d = (t.legalDocs || []).find((y) => y.code === so); const ten = lookup(so)?.ten; if (!d || !ten || (x.gon && !d.titleVi)) continue; soVanBan += 1; if (x.gon ? !ten.startsWith(String(d.titleVi).replace(/…$/, '').trimEnd()) : d.titleVi !== ten) tenSai.push([hs, so, d.titleVi]); } }
+  kiem(`${coDongTen.length} mã có dòng khớp theo tên, bản đủ và bản gọn: tên văn bản đúng như sổ`, coDongTen.length > 300 && soVanBan > 400 && tenSai.length === 0, [coDongTen.length, soVanBan, tenSai.length, tenSai.slice(0, 5)]);
+  kiem('29051100: gói văn bản ghi tên nghị định, câu luật vẫn nằm ở lời giải thích', doc('29051100').legalDocs.find((d) => d.code === '24/2026/NĐ-CP').titleVi === 'Quy định các danh mục hoá chất thuộc phạm vi điều chỉnh của Luật Hoá chất' && /phải có Giấy phép/.test(hoaChat(doc('29051100'))[0].reasonVi));
+}
+
+// ── 11. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
 for (const [ten, tu] of [['từ lặp', 'phenol '], ['gas', 'r 22 thay '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
   const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); matchHoaChatTheoTenDong({ hs: '84151020', cay: cay('84151020'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
