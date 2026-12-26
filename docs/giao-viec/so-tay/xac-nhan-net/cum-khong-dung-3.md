@@ -13,11 +13,11 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 | R | Chất liệu | 74 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 75 |
 
-Tổng 585 ô. Ký cả lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 451 lên 1069; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1150 trên 1.269.
+Tổng 585 ô. Ký cả lượt 2 và lượt 3 thì số thẻ đủ năm nét từ 463 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.172 trên 1.269.
 
 ## Danh sách này lập thế nào
 
-1. Đọc 752 ô còn lại sau phiếu lượt 2, mỗi ô xem đúng đoạn chữ luật dính từ. Kết quả: 38 ô luật **có** dùng (đã ghi vào `doTuKhoa` của `net-hai-phieu.json`), 585 ô vào phiếu này, 129 ô để riêng (khoá `deRieng`) vì chưa đủ căn cứ nói có hay không.
+1. Đọc 752 ô còn lại sau phiếu lượt 2, mỗi ô xem đúng đoạn chữ luật dính từ. Kết quả: 38 ô luật **có** dùng (đã ghi vào `doTuKhoa` của `net-hai-phieu.json`), 585 ô vào phiếu này, 129 ô để riêng (khoá `deRieng`) vì chưa đủ căn cứ nói có hay không. Sau đó đã đọc lại 129 ô này: 27 ô có dùng, 60 ô sang [phiếu bổ sung](cum-khong-dung-4.md), còn 42 ô ở `deRieng`.
 2. Rút mẫu ngẫu nhiên đọc lại nguyên câu. Vòng một 140 ô: sai một ô (85.44, luật có chia theo lớp phủ, đã chuyển sang "có") và lộ loại ô nay là cụm S. Sửa xong rút vòng hai 90 ô khác: không thấy ô sai.
 
 **Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Chỉ xét chữ của Biểu thuế, không xét chú giải Phần, Chương.
