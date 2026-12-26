@@ -9,11 +9,11 @@ Trạng thái: **CEO đã ký cả sáu cụm và trả lời câu hỏi định
 | A | Cách làm việc | Chương 1 đến 81, trừ Chương 36 và 37 | 825 |
 | B | Quy trình sản xuất, mức độ chế biến | Chương 84 đến 92 | 150 |
 | C | Chất liệu | Chương 84 đến 92 | 157 |
-| D | Công dụng | Chương 1 đến 29, 41, 47, 50 đến 55, 72, 74 đến 76, 78 đến 81 | 289 |
+| D | Công dụng | Chương 1 đến 29, 41, 47, 50 đến 55, 72, 74 đến 76, 78 đến 81 | 288 |
 | E | Quy trình sản xuất, mức độ chế biến | Chương 28 và 29 | 58 |
 | F | Dạng tồn tại và kích thước | Chương 28 và 29 | 50 |
 
-Lúc ký có 1.607 ô, nay còn 1.529 ô (rút 78 ô, xem dưới). Kết quả ngay sau khi ký và áp định nghĩa: số thẻ đủ năm nét tăng từ 24 lên 425 trên 1.269; 341 thẻ trong đó cũng hết điều kiện chưa xếp trục.
+Lúc ký có 1.607 ô, nay còn 1.528 ô (rút 79 ô, xem dưới). Kết quả ngay sau khi ký và áp định nghĩa: số thẻ đủ năm nét tăng từ 24 lên 425 trên 1.269; 341 thẻ trong đó cũng hết điều kiện chưa xếp trục.
 
 **Đã rút 14 ô sau khi ký, lượt một.** Phiếu lập trên chữ của Biểu thuế nên sót điều kiện nằm ở chú giải Chương. Các ô này nay ghi là nhóm **có** dùng nét, kèm câu chú giải (khoá `tuChuGiai` của `net-hai-phieu.json`):
 
@@ -159,7 +159,9 @@ Cùng phạm vi với cụm B. Tên nhóm và tên dòng không chia theo vật 
 
 Còn các ô hai mô hình cùng nói "không" nhưng nằm ngoài sáu cụm, và các ô hai mô hình nói khác nhau mà Claude đọc lại không thấy chữ rõ. Nhiều ô thuộc câu hỏi định nghĩa ở cuối phiếu. Các ô này giữ "máy chưa thấy, chưa kiểm".
 
-## Cụm D. Công dụng: 289 nhóm
+## Cụm D. Công dụng: 288 nhóm
+
+Đã rút công dụng của `74.15` (đinh) ngày 26/12/2026: CEO chốt tên hàng nói luôn công dụng là nét công dụng (cuối [phiếu lượt 2](cum-khong-dung-2.md)), rồi trả lời "Đổi cả bốn" cho bốn ô đã ký có tên cùng kiểu.
 
 Nguyên liệu và hàng sơ chế: nông sản, khoáng, hoá chất cơ bản, sợi, vải mộc, kim loại thô. Tên nhóm và tên dòng thuế chia theo chất, loài, hàm lượng, dạng, không chia theo việc hàng dùng để làm gì.
 
@@ -197,7 +199,7 @@ Nguyên liệu và hàng sơ chế: nông sản, khoáng, hoá chất cơ bản,
 - Chương 54: 5404, 5405, 5408
 - Chương 55: 5501, 5502, 5505, 5512, 5513, 5514, 5515, 5516
 - Chương 72: 7201, 7203, 7205, 7206, 7207, 7208, 7210, 7212, 7216, 7218, 7219, 7220, 7221, 7222, 7223, 7224, 7225, 7227, 7229
-- Chương 74: 7401, 7406, 7407, 7408, 7409, 7411, 7415
+- Chương 74: 7401, 7406, 7407, 7408, 7409, 7411
 - Chương 75: 7501, 7502, 7504, 7505, 7506, 7508
 - Chương 76: 7601, 7603, 7605, 7608, 7614
 - Chương 78: 7801, 7804

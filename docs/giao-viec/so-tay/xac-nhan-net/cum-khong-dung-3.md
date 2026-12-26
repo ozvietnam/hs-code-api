@@ -9,11 +9,11 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Ký cả 2 đi", trả lời 
 | M | Quy trình sản xuất, mức độ chế biến | 142 |
 | N | Dạng tồn tại và kích thước | 81 |
 | P | Cách làm việc | 94 |
-| Q | Công dụng | 30 |
+| Q | Công dụng | 29 |
 | R | Chất liệu | 52 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 71 |
 
-Tổng 470 ô. Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính (79 nhóm ở phiếu lượt 2) thì là 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Lúc ký có 470 ô, nay còn 469 ô (rút một ô, xem cụm Q). Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính (80 nhóm ở phiếu lượt 2) thì là 1.234 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
@@ -175,7 +175,9 @@ Từ bị dính là phương pháp làm ra hàng ("in bằng phương pháp bati
 - Chương 96: 9607, 9612
 - Chương 98: 9804, 9810, 9811, 9819, 9839, 9840, 9845, 9848, 9852
 
-## Cụm Q. Công dụng: 30 nhóm
+## Cụm Q. Công dụng: 29 nhóm
+
+Đã rút công dụng của `65.02` (thân mũ) ngày 26/12/2026: CEO chốt tên hàng nói luôn công dụng là nét công dụng (cuối [phiếu lượt 2](cum-khong-dung-2.md)), rồi trả lời "Đổi cả bốn" cho bốn ô đã ký có tên cùng kiểu.
 
 Từ bị dính trùng chữ: "thuộc giống", "làm từ", "đã làm khô", "đã làm cứng".
 
@@ -191,7 +193,6 @@ Từ bị dính trùng chữ: "thuộc giống", "làm từ", "đã làm khô", 
 - Chương 56: 5609
 - Chương 58: 5804
 - Chương 63: 6310
-- Chương 65: 6502
 - Chương 68: 6803, 6814
 - Chương 69: 6914
 - Chương 70: 7008

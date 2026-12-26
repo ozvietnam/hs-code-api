@@ -9,10 +9,10 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Ký cả 2 đi", trả lời 
 | T | Quy trình sản xuất, mức độ chế biến | 10 |
 | U | Dạng tồn tại và kích thước | 11 |
 | V | Cách làm việc | 19 |
-| X | Công dụng | 5 |
+| X | Công dụng | 4 |
 | Y | Chất liệu | 6 |
 
-Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính thì là 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính thì là 1.234 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 **Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Sau đó đối chiếu chú giải Chương, bỏ thêm quy trình của `85.34` (mạch in là mạch tạo ra "bằng một quy trình in mạch"), còn 56 ô. Dò tiếp nét công dụng, bỏ thêm `32.05` ("loại dùng để sản xuất sơn" ra khỏi nhóm) và `38.25` (bùn cặn "thích hợp để sử dụng như phân bón" ra khỏi nhóm), còn 54 ô. Dò lại sau khi QT soát #3411, bỏ thêm ba ô, còn 51 ô.
 
@@ -34,11 +34,13 @@ Tính chất của vật liệu (thủy lực, chịu nhiệt, nhạy sáng, áp
 
 2522, 2523, 2716, 3208, 3214, 3606, 3701, 3702, 3703, 3707, 4816, 7104, 7306, 8422, 8482, 8549, 8804, 9015, 9836
 
-## Cụm X. Công dụng: 5 nhóm
+## Cụm X. Công dụng: 4 nhóm
+
+Đã rút công dụng của `90.12` (kính hiển vi) ngày 26/12/2026: CEO chốt tên hàng nói luôn công dụng là nét công dụng (cuối [phiếu lượt 2](cum-khong-dung-2.md)), rồi trả lời "Đổi cả bốn" cho bốn ô đã ký có tên cùng kiểu. Phiếu còn 50 ô.
 
 Tên hàng không nêu dùng cho việc gì. `55.06`, `55.07` "để kéo sợi" chỉ mức chải của xơ, nhóm đôi `55.03` cũng dùng đúng chữ này.
 
-2715, 4402, 5506, 5507, 9012
+2715, 4402, 5506, 5507
 
 ## Cụm Y. Chất liệu: 6 nhóm
 
