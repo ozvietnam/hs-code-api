@@ -194,8 +194,8 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   // Hạn ngạch là nghĩa vụ khác với khai báo và giấy phép hoá chất của 26/2026/NĐ-CP: khách ghi số CAS thì vẫn còn, dòng khai báo vẫn còn.
   for (const [hs, cas] of [['29034500', '811-97-2'], ['29034200', '75-10-5'], ['29037100', '75-45-6'], ['29036100', '74-83-9']]) { const t = doc(hs, { cas }); kiem(`${hs} kèm số CAS ${cas}: vẫn đủ dòng, vẫn bật cờ`, dong(t).length === dong(theoMa.get(hs)).length && t.warnings.requiresLicense, t.policyLines); }
   kiem('29034500: vẫn phải khai báo hoá chất, chỉ một dòng', theoMa.get('29034500').policyLines.filter((l) => l.rule === 'CHEMICAL_DECLARATION').length === 1);
-  const the = [...theoMa].filter(([, t]) => t.policyLevel === 'BLOCKING').filter(([hs, t]) => t.legalDocs.find((d) => d.code === '06/2022/NĐ-CP')?.titleVi !== 'Quy định giảm nhẹ phát thải khí nhà kính và bảo vệ tầng ô-dôn' || t.policyProcedures.some((p) => p.code === 'gp-nk') || !t.policyProcedures.some((p) => /^(?:giay-phep-nhap-khau|cam-nhap-khau)$/.test(p.code)) || (hs !== '29037100' && t.warnings.licenseTypes));
-  kiem('gói văn bản ghi đúng tên nghị định; thủ tục không chỉ sang Cục Xuất nhập khẩu; không kèm loại giấy phép do AI ghi', the.length === 0, the.map(([hs, t]) => [hs, t.policyProcedures.map((p) => p.code), t.warnings.licenseTypes]));
+  const the = [...theoMa].filter(([, t]) => t.policyLevel === 'BLOCKING').filter(([hs, t]) => t.legalDocs.find((d) => d.code === '06/2022/NĐ-CP')?.titleVi !== 'Quy định giảm nhẹ phát thải khí nhà kính và bảo vệ tầng ô-dôn' || t.policyProcedures.some((p) => p.code === 'gp-nk') || !t.policyProcedures.some((p) => /^(?:giay-phep-nhap-khau|cam-nhap-khau)$/.test(p.code)) || (t.warnings.licenseTypes || []).some((x) => !/^(?:Hạn ngạch nhập khẩu chất được kiểm soát|Giấy phép nhập khẩu(?: hoá chất cần kiểm soát đặc biệt)?) \((?:06\/2022|24\/2026)\/NĐ-CP\)$/.test(x)));
+  kiem('gói văn bản ghi đúng tên nghị định; thủ tục không chỉ sang Cục Xuất nhập khẩu; loại giấy phép lấy từ dòng luật', the.length === 0, the.map(([hs, t]) => [hs, t.policyProcedures.map((p) => p.code), t.warnings.licenseTypes]));
   kiem('lời giải thích trích nguyên văn điều luật', /Văn bản in mã này trong danh mục.*Điều 26 khoản 5 06\/2022\/NĐ-CP: "Thông báo phân bổ, điều chỉnh, bổ sung hạn ngạch nhập khẩu là cơ sở để cơ quan hải quan/.test(dong(theoMa.get('29034500'))[0].reasonVi), dong(theoMa.get('29034500'))[0].reasonVi);
   // Thiết bị in ở mục C: chỉ cấm khi dùng đúng chất ấy. Khách không ghi thì chuyên viên kiểm, ghi rõ chất khác thì chỉ là thông tin; nhãn sẵn có của mã giữ nguyên.
   const thietBi = bang.filter((r) => r.gas).map((r) => r.ma.replace(/\./g, '')); kiem('mục C có đúng bốn mã thiết bị', thietBi.join() === '84151020,84151030,84152010,84241090', thietBi);
@@ -219,7 +219,22 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   kiem('29051100: gói văn bản ghi tên nghị định, câu luật vẫn nằm ở lời giải thích', doc('29051100').legalDocs.find((d) => d.code === '24/2026/NĐ-CP').titleVi === 'Quy định các danh mục hoá chất thuộc phạm vi điều chỉnh của Luật Hoá chất' && /phải có Giấy phép/.test(hoaChat(doc('29051100'))[0].reasonVi));
 }
 
-// ── 11. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
+// ── 11. Cột chính sách trống: loại giấy phép và lý do thủ tục lấy từ dòng luật, không lấy chữ AI ghi cho mã ───────
+{
+  const { getEnrichedForHs } = require('../lib/enriched-data');
+  const trong = MOI_MA.filter((hs) => !String(taxData[hs].cs || '').trim() && getEnrichedForHs(hs)?.warnings); const chuAi = (hs) => { const w = getEnrichedForHs(hs).warnings; return new Set([...(w.licenseTypes || []), ...(w.inspectionTypes || [])]); };
+  const ro = trong.filter((hs) => { const ai = chuAi(hs); return [{}, { gon: true }].some((x) => { const t = doc(hs, x); return [...(t.warnings?.licenseTypes || []), ...(t.policyProcedures || []).map((p) => p.matchedRaw)].some((c) => ai.has(c)); }); });
+  kiem(`${trong.length} mã cột chính sách trống mà có chữ AI: bản đủ, bản gọn không in loại giấy phép hay lý do thủ tục do AI ghi`, trong.length > 300 && ro.length === 0, [trong.length, ro.length, ro.slice(0, 5)]);
+  const khongSoHieu = trong.filter((hs) => (doc(hs).warnings?.licenseTypes || []).some((x) => !/ \(\S+\/\S+\)$/.test(x))); kiem('loại giấy phép nào cũng kèm số hiệu văn bản', khongSoHieu.length === 0, khongSoHieu.map((hs) => [hs, doc(hs).warnings.licenseTypes]));
+  const loai = (hs, x) => (doc(hs, x).warnings?.licenseTypes || []).join('; ');
+  for (const [hs, x, mong] of [['29101000', {}, 'Giấy phép nhập khẩu hoá chất cần kiểm soát đặc biệt (24/2026/NĐ-CP)'], ['29101000', { cas: '75-21-8' }, 'Giấy phép nhập khẩu hoá chất cần kiểm soát đặc biệt (24/2026/NĐ-CP)'], ['29034500', {}, 'Hạn ngạch nhập khẩu chất được kiểm soát (06/2022/NĐ-CP)'], ['29036100', {}, 'Giấy phép nhập khẩu (06/2022/NĐ-CP)'],
+    ['29037100', {}, 'Hạn ngạch nhập khẩu chất được kiểm soát (06/2022/NĐ-CP); Giấy phép nhập khẩu hoá chất cần kiểm soát đặc biệt (24/2026/NĐ-CP)'], ['28070010', {}, 'Giấy phép nhập khẩu (28/2026/NĐ-CP)'], ['29037700', {}, '']]) kiem(`${hs}${x.cas ? ` kèm CAS ${x.cas}` : ''}: loại giấy phép ${mong || 'không có'}`, loai(hs, x) === mong, loai(hs, x));
+  kiem('29034500: lý do thủ tục hoá chất là câu khai báo của luật', /^Phải khai báo hoá chất nhập khẩu/.test(doc('29034500').policyProcedures.find((p) => p.code === 'hoa-chat').matchedRaw));
+  const coCot = MOI_MA.filter((hs) => String(taxData[hs].cs || '').trim() && getEnrichedForHs(hs)?.warnings?.licenseTypes?.length).map((hs) => [hs, doc(hs).warnings?.licenseTypes || []]).filter(([, ds]) => ds.length); const doiCot = coCot.filter(([hs, ds]) => ds.some((x) => !chuAi(hs).has(x)));
+  kiem(`${coCot.length} mã có chữ ở cột chính sách: loại giấy phép rút từ cột ấy giữ nguyên`, coCot.length > 500 && doiCot.length === 0, doiCot);
+}
+
+// ── 12. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
 for (const [ten, tu] of [['từ lặp', 'phenol '], ['gas', 'r 22 thay '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
   const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); matchHoaChatTheoTenDong({ hs: '84151020', cay: cay('84151020'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
