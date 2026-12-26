@@ -127,13 +127,15 @@ kiem('s4-02 chi tiết: giữ nguyên 85369094 (L3), biên độ 25, CAN_SOAT_LA
 
 // s4-03: Máy in phun đơn sắc 84433940 (Q3 — mã đỏ nhưng miễn theo điều kiện)
 const kq03 = await tinhTrongSoRuiRo(theoId.get('s4-03').dauVao);
-kiem('s4-03 chi tiết: trangThaiKTCN=CO_DIEU_KIEN_MIEN, trích nguyên văn dieuKien 22/2018/TT-BTTTT',
+kiem('s4-03 chi tiết: trangThaiKTCN=CO_DIEU_KIEN_MIEN, trích nguyên văn dieuKien lĩnh vực in (11/2024/TT-BTTTT sửa 22/2018/TT-BTTTT)',
   kq03.maChinhGiuNguyen === '84433940'
     && kq03.mucRuiRo === 'TRUNG_BINH'
     && kq03.trangThaiKhuyenNghi === 'CAN_SOAT_CO_DIEU_KIEN'
     && kq03.lop2ChinhSach.trangThaiKTCN === 'CO_DIEU_KIEN_MIEN'
     && kq03.coRuiRo.includes('CO_DIEU_KIEN_KTCN')
-    && kq03.lop2ChinhSach.nghiaVuKTCN.some((nv) => nv.soHieu === '22/2018/TT-BTTTT' && Boolean(nv.dieuKien)));
+    && kq03.lop2ChinhSach.nghiaVuKTCN.some(
+      (nv) => (nv.soHieu === '11/2024/TT-BTTTT' || nv.soHieu === '22/2018/TT-BTTTT') && Boolean(nv.dieuKien),
+    ));
 
 // s4-04: MFN=0 sẵn dù ACFTA (-CN), vẫn có KDTV bắt buộc (10019911)
 const kq04 = await tinhTrongSoRuiRo(theoId.get('s4-04').dauVao);
