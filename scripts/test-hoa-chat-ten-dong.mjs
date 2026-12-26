@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+import './test-isolate-data.mjs';
+/**
+ * #3229 — Tên dòng Biểu là một chất ở Phụ lục II, III của 24/2026/NĐ-CP thì nghĩa vụ của chất ấy áp cho mã.
+ * Danh sách vàng: tests/fixtures/hoa-chat-ten-dong.json, đối chiếu tay với Công báo số 77 ngày 26/12/2026. Tất định, 0 lượt AI.
+ */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+console.warn = () => {};
+const { chatTheoTenDong, matchHoaChatTheoTenDong } = require('../lib/hoa-chat-ten-dong');
+const { traCuuCas, danhGiaChinhSachHoaChat, danhMucNd24 } = require('../lib/hoa-chat-nd24');
+const { thongTinCayBieu } = require('../lib/policy-levels');
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
+const { taxData } = require('../lib/data');
+
+let dat = 0; let hong = 0;
+const kiem = (ten, dung, them) => { if (dung) { dat += 1; console.log(`PASS ${ten}`); } else { hong += 1; console.log(`FAIL ${ten}`, them === undefined ? '' : String(typeof them === 'string' ? them : JSON.stringify(them)).slice(0, 700)); } };
+const MOI_MA = Object.keys(taxData).filter((k) => /^\d{8}$/.test(k)).sort();
+const cay = (hs) => thongTinCayBieu(hs).treeVi.split(' | ');
+const vang = JSON.parse(fs.readFileSync(new URL('../tests/fixtures/hoa-chat-ten-dong.json', import.meta.url), 'utf8')).ma;
+const doc = (hs, them = {}) => traThueChoNguoiDoc(hs, { origin: 'CN', ...them });
+const hoaChat = (t) => t.policyLines.filter((l) => /\(Phụ lục III?, [^)]*STT \d[^)]*24\/2026\/NĐ-CP\)/.test(l.text));
+
+// ── 1. Toàn biểu khớp đúng danh sách vàng ────────────────────────────────────────────────────────────────────
+{
+  const loai = (k) => (k.du ? 'DU' : k.chat.some((r) => r.phuLuc === 'III') ? 'MOT_PHAN' : 'PHU_LUC_II');
+  const ma = (r) => `${r.phuLuc}${r.nhom ? `.${r.nhom}` : ""} ${r.stt}${r.cas ? ` ${r.cas}` : ""}`;
+  const that = Object.fromEntries(MOI_MA.map((hs) => [hs, chatTheoTenDong(hs, cay(hs))]).filter(([, k]) => k.chat.length).map(([hs, k]) => [hs, `${loai(k)}: ${k.chat.map(ma).join(', ')}`]));
+  const lech = [...new Set([...Object.keys(that), ...Object.keys(vang)])].filter((hs) => that[hs] !== vang[hs]).map((hs) => [hs, vang[hs] || 'không', that[hs] || 'không']);
+  kiem(`${Object.keys(vang).length} mã có tên chất, đúng chất, đúng diện như danh sách vàng`, Object.keys(vang).length > 250 && lech.length === 0, lech);
+}
+
+// ── 2. Mức và câu in ở cửa ra cho người đọc và ở các bước trong máy ──────────────────────────────────────────
+{
+  const du = Object.keys(vang).filter((hs) => vang[hs].startsWith('DU')); const conLai = Object.keys(vang).filter((hs) => !vang[hs].startsWith('DU'));
+  const loi = du.filter((hs) => { const t = doc(hs); return t.policyLevel !== 'BLOCKING' || !t.warnings.requiresLicense || !t.hasActionablePolicy; });
+  kiem(`${du.length} dòng mọi chất đều thuộc Phụ lục III: chặn, có cờ giấy phép`, du.length > 100 && loi.length === 0, loi);
+  const xanh = conLai.filter((hs) => { const t = doc(hs); return t.policyLevel !== 'BLOCKING' && !(t.policyLevel === 'NOTICE' && t.reviewByName && !t.warnings?.requiresLicense); });
+  kiem(`${conLai.length} dòng còn lại: đã chặn vì văn bản khác, hoặc chuyên viên kiểm mà không bật cờ giấy phép`, xanh.length === 0, xanh);
+  const trongMay = Object.keys(vang).filter((hs) => buildTaxLookup(hs, { origin: 'CN' }).policyLines.some((l) => l.source === 'name' && /24\/2026\/NĐ-CP/.test(l.text)));
+  kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng hoá chất nào theo tên', trongMay.length === 0, trongMay);
+
+  const m = hoaChat(doc('29051100'))[0]; const chu = (x) => m.text.includes(x);
+  kiem('29051100 metanol: câu in nêu chất, chỗ dẫn, tự dùng cũng phải có, nơi cấp, hạn, ngoại lệ, điều luật', ['Metanol (CAS 67-56-1)', 'Phụ lục III, nhóm 1, STT 108, 24/2026/NĐ-CP', 'tự dùng', 'Cục Hóa chất', 'điều kiện để thông quan', '06 tháng', 'dưới 1 phần trăm', 'nằm trong thành phẩm', 'Điều 14 khoản 2', 'Điều 21 khoản 2, 6 26/2026/NĐ-CP', 'Điều 12 khoản 3, 4 69/2025/QH15'].every(chu) && !/hàng mẫu|mục C/.test(m.text), m.text);
+  const e = hoaChat(doc('29101000'))[0].text; kiem('29101000 etylen oxit, nhóm 2: UBND cấp tỉnh, miễn dưới 5 phần trăm', /UBND cấp tỉnh/.test(e) && /dưới 5 phần trăm/.test(e), e);
+  const s = doc('29051100').warnings.summary; kiem('29051100: tóm tắt nói phải xin phép trước, không nói ngược là chưa kết luận được từ mã', s.startsWith('Phải có Giấy phép nhập khẩu') && !/không kết luận chỉ từ mã/.test(s), s);
+  const p = doc('29351000').warnings; kiem('29351000: chặn vì tên chất thì cờ kiểm tra do AI bóc không có căn cứ vẫn bị gỡ', p.requiresLicense && !p.requiresInspection && p.flagsWithoutBasis.includes('requiresInspection'), p);
+  const khaiBao = du.filter((hs) => { const t = doc(hs); return t.policyLines.some((l) => l.rule === 'CHEMICAL_DECLARATION') || /Khai báo HC NK/.test(t.warnings.summary); }); kiem('phải có giấy phép nhập khẩu thì không in thêm "phải khai báo hoá chất" (Điều 6 khoản 7 điểm a)', khaiBao.length === 0, khaiBao);
+  const co = (hs, ...cau) => { const t = hoaChat(doc(hs)).map((l) => l.text).join(' '); kiem(`${hs}: ${cau.join('; ')}`, cau.every((x) => t.includes(x)), t); };
+  co('38249200', 'Phải có Giấy phép', 'nhóm 1, STT 26'); co('38249100', 'Phải có Giấy phép', 'nhóm 1, STT 26'); co('38273200', 'Clo diflo metan (R-22) (CAS 75-45-6)', 'từ 1 phần trăm'); co('28415000', 'peroxocromat thì xét riêng'); co('29039100', 'Clobenzen (CAS 108-90-7)', 'STT 199'); co('38272000', 'Halon-1211', 'khi trên 5 phần trăm');
+  co('29061200', 'Metyl xyclo hexanol', 'chất khác trong dòng thì xét riêng', 'không cần giấy chứng nhận, chỉ phải công bố mục đích'); co('29214300', 'STT 143, 144, 145, 66, 67'); co('32062010', 'STT 38, 41'); co('28372000', 'Các hợp chất xyanua', 'STT 40');
+  kiem('27071000 benzen: tóm tắt nêu giấy phép hoá chất, không bỏ nghĩa vụ có sẵn ở cột chính sách', /^Phải có Giấy phép nhập khẩu.*2711\/QĐ-BKHCN 2022/.test(doc('27071000').warnings.summary));
+  const c = hoaChat(doc('38248100'))[0].text; kiem('38248100 chế phẩm chứa etylen oxit: hỏi hàm lượng', /Hàng có chất này từ 5 phần trăm/.test(c), c);
+  const k = hoaChat(doc('78011000'))[0]; kiem('78011000 chì tinh luyện: chuyên viên kiểm, nói Biểu xếp là kim loại', k.level === 'NOTICE' && /kim loại chưa gia công/.test(k.text), k);
+}
+
+// ── 3. Sổ đã nói giấy phép thì không nói lại; khách ghi số CAS thì phần đối chiếu CAS nói thay ───────────────
+{
+  kiem('axeton, kali permanganat (28/2026), phospho pentaclorua (33/2024): đã có cờ giấy phép nên không in lặp', ['29141100', '28416100', '28121400'].every((hs) => { const t = doc(hs); return t.warnings.requiresLicense && hoaChat(t).length === 0; }));
+  kiem('28111200 hydro xyanua: sổ mới nói "có thể", nên thêm dòng và cờ', hoaChat(doc('28111200')).length === 1 && doc('28111200').warnings.requiresLicense);
+  const t = doc('29051100', { cas: '67-56-1' }); kiem('29051100 kèm CAS: chỉ dòng đối chiếu CAS, không hai dòng giấy phép', t.policyLevel === 'BLOCKING' && hoaChat(t).filter((l) => !/^CAS_/.test(l.rule)).length === 0 && t.policyLines.filter((l) => l.level === 'BLOCKING').length === 1, t.policyLines);
+}
+
+// ── 4. Khớp chặt: tên dựng sẵn ──────────────────────────────────────────────────────────────────────────────
+{
+  const ten = (hs, ...c) => { const k = chatTheoTenDong(hs, c); return `${k.du ? 'DU' : k.kin ? 'KIN' : 'HO'} ${[...new Set(k.chat.map((r) => r.tenVi))].join(', ')}`.trim(); };
+  for (const [hs, cayTen, mong] of [
+    ['28270000', ['Clorua'], 'HO Nhôm clorua, Đồng (I) clorua, Đồng (II) clorua, Sắt (III) clorua, Kẽm clorua, Cadimi clorua, Coban diclorua'], ['28010000', ['Clo'], 'KIN Clo'], ['28080000', ['Axit nitric; axit sulphonitric'], 'HO Axit nitric'],
+    ['29050000', ['Metanol'], 'DU Metanol'], ['29050000', ['Metanol và etanol'], 'HO Metanol'], ['29050000', ['Loại khác', 'Metanol và etanol'], 'HO'], ['29050000', ['Loại khác', 'Metanol'], 'DU Metanol'], ['29050000', ['Dạng lỏng', 'Metanol'], 'DU Metanol'],
+    ['29210000', ['Các dẫn xuất của metanol'], 'HO'], ['29070000', ['Phenol và muối của nó'], 'HO Phenol'], ['29160000', ['Axit phenylaxetic và muối của nó'], 'DU Phenylacetic acid'], ['29030000', ['Loại khác, perhalogen hóa chỉ với flo và clo'], 'HO'],
+    ['28240000', ['Chì monoxit'], 'DU Chì và các hợp chất của chì'], ['28240000', ['Chỉ thị màu'], 'HO'], ['29310000', ['N-(phosphonomethyl) glycine'], 'HO'], ['29090000', ['Dietyl ete'], 'DU Ethyl ether'], ['29180000', ['Axit tartaric'], 'DU Tartaric acid và đồng phân'], ['28520000', ['Loại khác', 'Loại khác', 'Các hợp chất vô cơ hoặc hữu cơ của thủy ngân, đã hoặc chưa xác định'], 'DU Thủy ngân và các hợp chất của thủy ngân'],
+    ['28370000', ['Của natri', 'Xyanua và xyanua oxit'], 'DU Các hợp chất xyanua'], ['28370000', ['Xyanua phức'], 'HO'], ['28100000', ['Oxit bo'], 'HO Diboron trioxist'], ['28140000', ['Dạng dung dịch nước', 'Amoniac, dạng khan hoặc dạng dung dịch nước'], 'HO'],
+    ['39040000', ['Poly (vinyl clorua)'], 'HO'], ['85350000', ['Cầu chì'], 'HO'], ['98340000', ['Cầu chì'], 'HO'], ['38089000', ['Chứa DDT (clofenotane)'], 'HO'], ['78060000', ['Các sản phẩm khác bằng chì'], 'HO'],
+    ['29220000', ['2-(N,N-Dimethylamino)ethanol'], 'HO'], ['29220000', ['2-(N,N-Diisopropylamino)ethanol'], 'DU Các hợp chất N,N-Dialkyl (Me, Et, n-Pr hoặc i-Pr) aminoethane-2-ol và các muối proton hóa tương ứng'],
+  ]) kiem(`"${cayTen.join('" thuộc "')}": ${mong}`, ten(hs, ...cayTen) === mong, ten(hs, ...cayTen));
+}
+
+// ── 5. Dòng còn lẫn muối hay chất khác: khách ghi đúng chất thì chặn, ghi muối hay chất khác thì chuyên viên kiểm ─
+for (const [hs, tenHang, muc] of [
+  ['29071100', 'Phenol 99 phần trăm', 'BLOCKING'], ['29071100', 'Natri phenolat', 'NOTICE'], ['29071100', 'Muối của phenol', 'NOTICE'], ['29071100', 'Hoá chất công nghiệp', 'NOTICE'], ['28251000', 'Hydrazine monohydrate 80', 'BLOCKING'],
+  ['28251000', 'Hydrazin sulphat', 'NOTICE'], ['28013000', 'Khí flo', 'BLOCKING'], ['28013000', 'Brom lỏng', 'NOTICE'], ['28415000', 'Kali dicromat công nghiệp', 'BLOCKING'], ['29173200', 'Dầu hoá dẻo Dioctyl phthalate (DOP)', 'BLOCKING'],
+]) { const t = doc(hs, { name: tenHang }); kiem(`${hs} "${tenHang}": ${muc}`, t.policyLevel === muc && Boolean(t.warnings.requiresLicense) === (muc === 'BLOCKING'), t.policyLines); }
+
+// ── 6. Phụ lục II: khai nhập để kinh doanh thì chặn khi dòng hoặc tên hàng đúng là chất ấy; không bật cờ giấy phép nhập khẩu ─
+for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BLOCKING'], ['28011000', { importPurpose: 'tự sử dụng' }, 'NOTICE'], ['28080000', { importPurpose: 'kinh doanh' }, 'NOTICE'], ['28080000', { importPurpose: 'kinh doanh', name: 'Axit nitric 68 phần trăm' }, 'BLOCKING']]) {
+  const t = doc(hs, them); kiem(`${hs} ${JSON.stringify(them)}: ${muc}`, t.policyLevel === muc && !t.warnings.requiresLicense, t.policyLines);
+}
+
+// ── 7. Bảng khớp Công báo số 77: chất ngoại trừ không nằm ở Phụ lục III, dòng in không có số CAS có mặt ──────
+{
+  const pl = (cas) => traCuuCas(cas).matches.map((r) => r.phuLuc).filter((x) => x !== 'IV').join();
+  kiem('N,N-dimetyl, N,N-dietyl aminoetanol chỉ ở Phụ lục II; Fonofos không ở phụ lục nào', pl('108-01-0') === 'II' && pl('100-37-8') === 'II' && pl('944-22-9') === '', [pl('108-01-0'), pl('100-37-8'), pl('944-22-9')]);
+  const b = danhGiaChinhSachHoaChat({ hsCode: '29221990', cas: '108-01-0' }).trackB_danhMucNd24; kiem('khai CAS 108-01-0: thôi bị chặn, chỉ hỏi mục đích nhập', b.customsBlocking === false && b.phuLucApDung === 'II', b);
+  const t = doc('29221200', { cas: '100-37-8' }); kiem('29221200 kèm CAS 100-37-8: chỉ phải khai báo, không phải xin phép', !t.warnings.requiresLicense && t.policyLines.filter((l) => l.level === 'BLOCKING').every((l) => /KHAI_BAO/.test(l.rule)), t.policyLines);
+  const khongCas = danhMucNd24().filter((r) => r.phuLuc === 'III' && !r.cas).map((r) => `${r.nhom}.${r.stt}`).join(' ');
+  kiem('Phụ lục III: 13 dòng in không có số CAS', khongCas === '1.26 1.27 1.28 1.32 1.33 1.34 1.37 1.38 1.39 1.40 1.41 2.45 2.81', khongCas);
+}
+
+// ── 8. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
+for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
+  const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); const ms = performance.now() - luc;
+  kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
+}
+
+console.log(`test-hoa-chat-ten-dong: ${dat} passed, ${hong} failed`);
+process.exit(hong ? 1 : 0);
