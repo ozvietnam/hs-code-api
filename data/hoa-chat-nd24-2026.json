@@ -211,7 +211,7 @@
     }
   ],
   "chatKiemSoat": {
-    "ghiChu": "Chất làm suy giảm tầng ô-dôn và chất gây hiệu ứng nhà kính được kiểm soát. Hai văn bản dưới đây in sẵn mã HS nên nối thẳng theo mã, không dò tên dòng Biểu. ma: mã đúng như văn bản in; cho: chỗ in (III.2, III.3: Phụ lục của 01/2022/TT-BTNMT; DM01: Danh mục số 01 Phụ lục VI của 06/2022/NĐ-CP). neu: nghĩa vụ chỉ áp khi hàng đúng là thứ ghi ở ten. xem: dòng Biểu rộng hơn chất trong danh mục, chuyên viên kiểm. khongIn: văn bản không in mã này, tên nhóm Biểu nói hàng có chứa chất được kiểm soát, chuyên viên kiểm. HFO (2903.51) không in trong phụ lục nào nên không có dòng. Thiết bị chứa sẵn gas (8415.10.20, 8415.10.30, 8415.20.10, 8424.10.90) có in ở mục C của Danh mục số 01 nhưng chưa đưa vào bảng.",
+    "ghiChu": "Chất làm suy giảm tầng ô-dôn và chất gây hiệu ứng nhà kính được kiểm soát. Hai văn bản dưới đây in sẵn mã HS nên nối thẳng theo mã, không dò tên dòng Biểu. ma: mã đúng như văn bản in; cho: chỗ in (III.2, III.3: Phụ lục của 01/2022/TT-BTNMT; DM01: Danh mục số 01 Phụ lục VI của 06/2022/NĐ-CP). neu: nghĩa vụ chỉ áp khi hàng đúng là thứ ghi ở ten. xem: dòng Biểu rộng hơn chất trong danh mục, chuyên viên kiểm. khongIn: văn bản không in mã này, tên nhóm Biểu nói hàng có chứa chất được kiểm soát, chuyên viên kiểm. HFO (2903.51) không in trong phụ lục nào nên không có dòng. gas: thiết bị in ở mục C của Danh mục số 01 chỉ bị cấm khi dùng đúng chất này; bảng gas ở cuối là mẫu nhận chữ khách ghi (đã bỏ dấu): mau là chính chất ấy, khac là chất khác đã ghi rõ (chỉ kể hỗn hợp không có chất bị cấm).",
     "nguon": [
       {
         "soHieu": "06/2022/NĐ-CP",
@@ -274,8 +274,16 @@
       {"ma": "3827.64.00", "cho": "III.3", "nghiaVu": "HAN_NGACH", "ten": "hỗn hợp có HFC (R-407C, R-407F, R-407H, R-427A…)"},
       {"ma": "3827.65.00", "cho": "III.3", "nghiaVu": "HAN_NGACH", "ten": "hỗn hợp có HFC (R-448A, R-449A, R-449B…)"},
       {"ma": "3827.68.00", "cho": "III.3", "nghiaVu": "HAN_NGACH", "ten": "hỗn hợp có HFC (R-450A, R-452B, R-454A, R-454B, R-454C, R-466A, R-513A, R-513B…)"},
-      {"ma": "3827.69.00", "cho": "III.3", "nghiaVu": "HAN_NGACH", "ten": "hỗn hợp có HFC (R-407B, R-421A, R-422B, R-422C, R-423A…)"}
-    ]
+      {"ma": "3827.69.00", "cho": "III.3", "nghiaVu": "HAN_NGACH", "ten": "hỗn hợp có HFC (R-407B, R-421A, R-422B, R-422C, R-423A…)"},
+      {"ma": "8415.10.20", "cho": "DM01", "nghiaVu": "CAM", "ten": "máy điều hoà không khí dùng HCFC-22 (gas R-22)", "gas": "HCFC-22"},
+      {"ma": "8415.10.30", "cho": "DM01", "nghiaVu": "CAM", "ten": "máy điều hoà không khí dùng HCFC-22 (gas R-22)", "gas": "HCFC-22"},
+      {"ma": "8415.20.10", "cho": "DM01", "nghiaVu": "CAM", "ten": "máy điều hoà không khí trên xe dùng HCFC-22 (gas R-22)", "gas": "HCFC-22"},
+      {"ma": "8424.10.90", "cho": "DM01", "nghiaVu": "CAM", "ten": "thiết bị phòng cháy, chữa cháy dùng HFC-23", "gas": "HFC-23"}
+    ],
+    "gas": {
+      "HCFC-22": {"mau": "\\b(?:r|hcfc|freon)[ -]{0,2}22\\b|\\bchf2cl\\b|\\b(?:clorodiflorometan|chlorodifluoromethane)\\b", "khac": "\\b(?:r|hfc|hfo|hc|freon)[ -]{0,2}(?:32|134a?|290|404a?|407[cfh]?|410a?|448a|449a|450a|452b|454[abc]|466a|513a|600a|717|744|1234(?:yf|ze))\\b|\\b(?:gas?|moi chat)(?: lanh)? (?:134a|404a|407c|410a?)\\b"},
+      "HFC-23": {"mau": "\\b(?:r|hfc|freon)[ -]{0,2}23\\b|\\bfe[ -]?13\\b|\\bchf3\\b|\\b(?:triflorometan|trifluoromethane)\\b", "khac": "\\bco ?2\\b|\\bcarbon dioxide\\b|\\bbot\\b|\\b(?:foam|powder)\\b|\\bfm[ -]?200\\b|\\bnovec\\b|\\bfk[ -]?5[ -]?1[ -]?12\\b|\\bhfc[ -]{0,2}(?:125|227ea|236fa)\\b|\\b(?:binh|goc) nuoc\\b"}
+    }
   },
   "hoKhongCas": {
     "ghiChu": "Họ chất Phụ lục III in không có số CAS: tenHo là tên gọi ngắn, mauKhach là mẫu nhận trong tên khách ghi (ở dòng bảng), mauTru là chữ trùng âm phải bỏ trước khi nhận (than chì, crom vi lượng, asenapin) hoặc chất cùng gốc chữ mà không thuộc họ (ATMP: nhóm metylen gắn với nitơ). gocTen: tên có gốc này thì chưa chắc ngoài các họ, phải có người xem. casNgoaiHo: số CAS chắc chắn không thuộc họ nào.",

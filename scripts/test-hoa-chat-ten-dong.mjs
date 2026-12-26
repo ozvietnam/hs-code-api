@@ -170,18 +170,19 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
 
 // ── 9. Khí lạnh, chất làm suy giảm tầng ô-dôn: văn bản in sẵn mã HS nên nối theo mã ─────────────────────────────
 {
-  const vanBan = (ten) => fs.readFileSync(new URL(`../tests/fixtures/legal/${ten}`, import.meta.url), 'utf8'); const bang = bangChatKiemSoat();
+  const vanBan = (ten) => fs.readFileSync(new URL(`../tests/fixtures/legal/${ten}`, import.meta.url), 'utf8'); const bang = bangChatKiemSoat().dong;
   const tt = vanBan('tt01-2022-vbhn-trich.txt'); const cat = tt.search(/^\s*Phụ lục III\.3\s*$/m); const nd = vanBan('nd06-2022-vbhn-112-2026-trich.txt').normalize('NFC');
+  // Bốn mã 84 chỉ in ở mục C của Danh mục số 01: thiết bị dùng đúng một chất.
   const in3 = { 'III.2': tt.slice(tt.search(/^\s*Phụ lục III\.2\s*$/m), cat), 'III.3': tt.slice(cat), DM01: nd.slice(nd.indexOf('DANH MỤC CẤM SẢN XUẤT')) };
   for (const [cho, chu] of Object.entries(in3)) {
-    const trongVanBan = [...new Set(chu.match(/\b(?:2903|3827)\.\d{2}(?:\.\d{2})?\b/g))].sort(); const trongBang = [...new Set(bang.filter((r) => r.cho === cho && !r.khongIn).map((r) => r.ma))].sort();
+    const trongVanBan = [...new Set(chu.match(/\b(?:2903|3827|84\d\d)\.\d{2}(?:\.\d{2})?\b/g))].sort(); const trongBang = [...new Set(bang.filter((r) => r.cho === cho && !r.khongIn).map((r) => r.ma))].sort();
     kiem(`${cho}: ${trongVanBan.length} mã văn bản in, bảng ghi đúng từng mã, không thừa không thiếu`, trongVanBan.length > 6 && trongVanBan.join() === trongBang.join(), [trongVanBan, trongBang]);
   }
   kiem('mã ghi "không in" thì đúng là không có trong ba danh mục', bang.filter((r) => r.khongIn).every((r) => r.xem && !Object.values(in3).some((x) => x.includes(r.ma))));
   kiem('mọi mã của bảng có trong Biểu', bang.every((r) => MOI_MA.some((hs) => hs.startsWith(r.ma.replace(/\./g, '')))));
   const dong = (t) => t.policyLines.filter((l) => l.source === 'name' && l.soHieu === '06/2022/NĐ-CP' || /06\/2022\/NĐ-CP/.test(l.text));
-  const trongDien = new Set(bang.flatMap((r) => MOI_MA.filter((hs) => hs.startsWith(r.ma.replace(/\./g, ''))))); const theoMa = new Map([...trongDien].map((hs) => [hs, doc(hs)]));
-  const ngoai = MOI_MA.filter((hs) => /^(?:2903|3808|3824|3825|3827|8414|8415|8418|8424)/.test(hs) && !trongDien.has(hs)).filter((hs) => dong(doc(hs)).length); kiem('máy lạnh, tủ lạnh, bình chữa cháy, HFO, mã khác của 29.03 và 38.27: không dòng nào', trongDien.size === 44 && ngoai.length === 0, [trongDien.size, ngoai]);
+  const trongDien = new Set(bang.filter((r) => !r.gas).flatMap((r) => MOI_MA.filter((hs) => hs.startsWith(r.ma.replace(/\./g, ''))))); const theoMa = new Map([...trongDien].map((hs) => [hs, doc(hs)]));
+  const ngoai = MOI_MA.filter((hs) => /^(?:2903|3808|3824|3825|3827|8414|8415|8418|8424)/.test(hs) && !trongDien.has(hs) && !bang.some((r) => r.gas && r.ma.replace(/\./g, '') === hs)).filter((hs) => dong(doc(hs)).length); kiem('tủ lạnh, máy lạnh ngoài mục C, HFO, mã khác của 29.03 và 38.27: không dòng nào', trongDien.size === 44 && ngoai.length === 0, [trongDien.size, ngoai]);
   const lechMuc = [...theoMa].filter(([hs, t]) => { const r = bang.filter((x) => hs.startsWith(x.ma.replace(/\./g, ''))); const chan = r.filter((x) => !x.xem); const phep = chan.some((x) => x.nghiaVu !== 'CAM');
     return dong(t).length !== r.length || (chan.length ? t.policyLevel !== 'BLOCKING' || !t.hasPolicyWarning || Boolean(t.warnings.requiresLicense) !== phep : t.policyLevel !== 'NOTICE' || !t.reviewByName || t.warnings?.requiresLicense); });
   kiem(`${theoMa.size} mã: đúng số dòng, đúng mức; hạn ngạch và giấy phép bật cờ, lệnh cấm chặn mà không bật cờ giấy phép, dòng rộng hơn danh mục thì chuyên viên kiểm`, lechMuc.length === 0, lechMuc.map(([hs]) => hs));
@@ -196,12 +197,22 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   const the = [...theoMa].filter(([, t]) => t.policyLevel === 'BLOCKING').filter(([hs, t]) => t.legalDocs.find((d) => d.code === '06/2022/NĐ-CP')?.titleVi !== 'Quy định giảm nhẹ phát thải khí nhà kính và bảo vệ tầng ô-dôn' || t.policyProcedures.some((p) => p.code === 'gp-nk') || !t.policyProcedures.some((p) => /^(?:giay-phep-nhap-khau|cam-nhap-khau)$/.test(p.code)) || (hs !== '29037100' && t.warnings.licenseTypes));
   kiem('gói văn bản ghi đúng tên nghị định; thủ tục không chỉ sang Cục Xuất nhập khẩu; không kèm loại giấy phép do AI ghi', the.length === 0, the.map(([hs, t]) => [hs, t.policyProcedures.map((p) => p.code), t.warnings.licenseTypes]));
   kiem('lời giải thích trích nguyên văn điều luật', /Văn bản in mã này trong danh mục.*Điều 26 khoản 5 06\/2022\/NĐ-CP: "Thông báo phân bổ, điều chỉnh, bổ sung hạn ngạch nhập khẩu là cơ sở để cơ quan hải quan/.test(dong(theoMa.get('29034500'))[0].reasonVi), dong(theoMa.get('29034500'))[0].reasonVi);
-  const may = [...trongDien].filter((hs) => dong(buildTaxLookup(hs, { origin: 'CN' })).length); kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng nào', may.length === 0, may);
+  // Thiết bị in ở mục C: chỉ cấm khi dùng đúng chất ấy. Khách không ghi thì chuyên viên kiểm, ghi rõ chất khác thì chỉ là thông tin; nhãn sẵn có của mã giữ nguyên.
+  const thietBi = bang.filter((r) => r.gas).map((r) => r.ma.replace(/\./g, '')); kiem('mục C có đúng bốn mã thiết bị', thietBi.join() === '84151020,84151030,84152010,84241090', thietBi);
+  const gasCua = (hs, x) => { const d = dong(doc(hs, x)); return d.length === 1 ? { BLOCKING: 'cấm', NOTICE: d[0].reviewByName ? 'chuyên viên' : '?', INFO: 'thông tin' }[d[0].level] : d.length; };
+  for (const [hs, x, mong] of [['84151020', {}, 'chuyên viên'], ['84152010', {}, 'chuyên viên'], ['84241090', {}, 'chuyên viên'], ['84151020', { name: 'Máy điều hòa không khí treo tường 12000 BTU' }, 'chuyên viên'],
+    ['84151020', { name: 'Máy điều hòa không khí treo tường, gas R-22' }, 'cấm'], ['84151030', { name: 'Điều hòa non-inverter 24000 BTU R22' }, 'cấm'], ['84152010', { name: 'Máy điều hòa ô tô', purpose: 'dùng môi chất HCFC-22' }, 'cấm'], ['84241090', { name: 'Bình chữa cháy khí HFC-23' }, 'cấm'], ['84241090', { name: 'Bình chữa cháy FE-13' }, 'cấm'],
+    ['84151020', { name: 'Máy điều hòa không khí non-inverter R32' }, 'thông tin'], ['84151020', { name: 'Điều hòa có bộ phận thay đổi nhiệt độ, gas R-410A' }, 'thông tin'], ['84152010', { name: 'Máy điều hòa ô tô gas lạnh 134a' }, 'thông tin'], ['84241090', { name: 'Bình chữa cháy bột ABC 4 kg' }, 'thông tin'], ['84241090', { name: 'Bình chữa cháy khí CO2' }, 'thông tin'], ['84241090', { name: 'Hệ thống chữa cháy FM-200 (HFC-227ea)' }, 'thông tin'],
+    ['84151020', { name: 'Máy điều hòa không dùng R22' }, 'chuyên viên'], ['84151020', { name: 'Máy điều hòa R32 thay thế máy R22' }, 'chuyên viên'], ['84151020', { name: 'Máy điều hòa dùng được R22 và R410A' }, 'chuyên viên'], ['84151020', { name: 'Máy điều hòa model AR22-B' }, 'chuyên viên'], ['84241090', { name: 'Bình chữa cháy khí sạch' }, 'chuyên viên'], ['84241090', { name: 'Bình chữa cháy HFC-23 đẩy bằng CO2' }, 'chuyên viên']]) kiem(`${hs} ${x.name || 'không ghi tên'}${x.purpose ? `, ${x.purpose}` : ''}: ${mong}`, gasCua(hs, x) === mong, gasCua(hs, x));
+  const co4 = (t) => ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].map((k) => Boolean(t.warnings?.[k])).join();
+  const nhe = thietBi.filter((hs) => [{}, { name: 'gas R-22, HFC-23' }, { name: 'gas R-32, khí CO2' }].some((x) => co4(doc(hs, x)) !== co4(buildTaxLookup(hs, { origin: 'CN', ...x })))); kiem('bốn mã thiết bị: cờ kiểm tra, hợp quy sẵn có giữ nguyên dù khách ghi gas gì', nhe.length === 0 && doc('84151020').policyLevel === 'BLOCKING' && doc('84241090').warnings.requiresInspection, nhe);
+  kiem('câu dòng thiết bị nói rõ điều kiện và phần không bị cấm', /^Cấm nhập khẩu nếu hàng là máy điều hoà không khí dùng HCFC-22 \(gas R-22\).*hàng dùng chất khác thì không thuộc lệnh cấm này.*Điều 22 khoản 5 06\/2022\/NĐ-CP/.test(dong(doc('84151020'))[0].text) && /không áp cho hàng ghi rõ dùng chất khác/.test(dong(doc('84151020', { name: 'gas R32' }))[0].text));
+  const may = [...trongDien, ...thietBi].filter((hs) => dong(buildTaxLookup(hs, { origin: 'CN' })).length); kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng nào', may.length === 0, may);
 }
 
 // ── 10. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
-for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
-  const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
+for (const [ten, tu] of [['từ lặp', 'phenol '], ['gas', 'r 22 thay '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( ']]) {
+  const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); matchHoaChatTheoTenDong({ hs: '84151020', cay: cay('84151020'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
 }
 
