@@ -723,7 +723,7 @@ const mfnNenXangSo = Number(recXang?.mfn);
 
   // Với 08/2023/TT-BCT chỉ ghim trọn ngày 31/12: sổ ghi ngày hết ở cấp văn bản, chưa tách theo phụ lục, nên trạng thái từ 01/01/2027 không ghim ở đây.
   const conApDung = (hs, soHieu, tuyChon) => hsListings(hs, tuyChon).find((l) => l.soHieu === soHieu)?.active;
-  for (const [hs, soHieu, ghimSau] of [['36010000', '173/2018/TT-BQP', true], ['24031911', '08/2023/TT-BCT', false], ['84433119', '11/2018/TT-BTTTT', true]]) {
+  for (const [hs, soHieu, ghimSau] of [['36010000', '173/2018/TT-BQP', true], ['10061010', '08/2023/TT-BCT', false], ['84433119', '11/2018/TT-BTTTT', true]]) {
     const theoNgay = ['2026-12-30', '2026-12-31', '2027-01-01'].map((asOf) => conApDung(hs, soHieu, { asOf }));
     const dongHoTruoc = await withFakeNow(T_TRUOC, () => conApDung(hs, soHieu));
     const dongHoSau = await withFakeNow(T_SAU, () => conApDung(hs, soHieu));

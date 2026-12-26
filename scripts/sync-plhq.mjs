@@ -5,6 +5,7 @@
 //   node scripts/sync-plhq.mjs --from <đường dẫn>      # đọc bản cục bộ dist/registry.json (vd clone oz-wiki-plhq)
 //   node scripts/sync-plhq.mjs --check                 # chỉ kiểm, không ghi
 //   node scripts/sync-plhq.mjs --hs-index-from <tệp>   # đọc dist/hs-index.json cục bộ (bảng mã HS ↔ văn bản)
+//   node scripts/sync-plhq.mjs --hs-index-theo-ma-from <tệp> # đọc dist/hs-index-theo-ma.json cục bộ (ánh xạ AHTN cũ → EN2022)
 //   node scripts/sync-plhq.mjs --manifest-from <tệp>   # đọc dist/manifest.json (1.7.0+) để kiểm tra SHA-256 + bytes + lớp dữ liệu
 //   node scripts/sync-plhq.mjs --with-dieu-khoan       # (opt-in, mặc định TẮT) tải dist/dieu-khoan.json (CHỈ NGUYEN_VAN_NGUON_A)
 //   node scripts/sync-plhq.mjs --dieu-khoan-from <tệp> # (opt-in) đọc dist/dieu-khoan.json cục bộ
@@ -32,6 +33,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_DIST_URL = 'https://github.com/ozvietnam/oz-wiki-plhq/releases/latest/download';
 const URL_MAC_DINH = `${BASE_DIST_URL}/registry.json`;
 const URL_HS = `${BASE_DIST_URL}/hs-index.json`;
+const URL_HS_THEO_MA = `${BASE_DIST_URL}/hs-index-theo-ma.json`;
 const URL_DK = `${BASE_DIST_URL}/dieu-khoan.json`;
 const URL_THUC_THE = `${BASE_DIST_URL}/thuc-the.json`;
 const URL_THU_TUC = `${BASE_DIST_URL}/thu-tuc.json`;
@@ -289,6 +291,32 @@ export function soSanh(cu, moi) {
     .map((k) => ({ soHieu: k, tu: a.get(k).tinhTrang, thanh: b.get(k).tinhTrang }));
   const doiKhac = [...b.keys()].filter((k) => a.has(k) && JSON.stringify(a.get(k)) !== JSON.stringify(b.get(k))).length;
   return { them, bot, doiTinhTrang, doiKhac, coDoi: them.length + bot.length + doiKhac > 0 || cu?.registryVersion !== moi.registryVersion };
+}
+
+/** Ánh xạ mã AHTN cũ → EN2022 (BO_TRO) trích từ dist/hs-index-theo-ma.json. */
+export function rutGonAnhXaAhtnCu(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  kiemMajor1x('hs-index-theo-ma.json', raw);
+  const ax = raw.anh_xa_ahtn_cu;
+  if (!ax || typeof ax !== 'object' || !ax.mapping || typeof ax.mapping !== 'object' || Array.isArray(ax.mapping)) {
+    return null;
+  }
+  if (ax.lop_du_lieu && ax.lop_du_lieu !== 'BO_TRO') {
+    throw new Error(`hs-index-theo-ma.json anh_xa_ahtn_cu.lop_du_lieu lệch: nhận ${ax.lop_du_lieu}, kỳ vọng BO_TRO`);
+  }
+  const mapping = {};
+  for (const [cu, v] of Object.entries(ax.mapping)) {
+    if (/^\d{8}$/.test(cu) && v && /^\d{4,8}$/.test(v.hs_moi || '')) {
+      mapping[cu] = { hsMoi: v.hs_moi, loai: v.loai || null };
+    }
+  }
+  return {
+    lopDuLieu: ax.lop_du_lieu || 'BO_TRO',
+    phienBanCu: ax.phien_ban_cu || null,
+    phienBanMoi: ax.phien_ban_moi || null,
+    tongDuocAnhXa: Object.keys(mapping).length,
+    mapping,
+  };
 }
 
 /** Bảng mã HS ↔ văn bản: giữ trường hs-code-api dùng, camelCase (tương thích 1.6.0 & 1.7.0). */
@@ -780,6 +808,7 @@ export async function main(args = process.argv.slice(2)) {
   const from = docThamSo(args, '--from');
   const checkOnly = args.includes('--check');
   const hsFrom = docThamSo(args, '--hs-index-from');
+  const hsTheoMaFrom = docThamSo(args, '--hs-index-theo-ma-from');
   const manifestFrom = docThamSo(args, '--manifest-from');
   const withDieuKhoan = args.includes('--with-dieu-khoan');
   const dkFrom = docThamSo(args, '--dieu-khoan-from');
@@ -843,10 +872,24 @@ export async function main(args = process.argv.slice(2)) {
       else if (hsRaw) {
         rawTexts['hs-index.json'] = hsText;
         const docsHs = rutGonHsIndex(hsRaw);
+        let anhXaAhtnCu = null;
+        if (hsTheoMaFrom || !from) {
+          const { raw: theoMaRaw, rawText: theoMaText, notFound: theoMaNotFound } = await taiHoacDocTep({
+            fromPath: hsTheoMaFrom,
+            url: URL_HS_THEO_MA,
+          });
+          if (theoMaNotFound) console.log('Kho chưa có dist/hs-index-theo-ma.json — bỏ qua ánh xạ AHTN cũ.');
+          else if (theoMaRaw) {
+            rawTexts['hs-index-theo-ma.json'] = theoMaText;
+            anhXaAhtnCu = rutGonAnhXaAhtnCu(theoMaRaw);
+          }
+        }
         const cuHs = existsSync(OUT_HS) ? JSON.parse(readFileSync(OUT_HS, 'utf8')) : null;
-        hsDoi = JSON.stringify(cuHs?.documents || null) !== JSON.stringify(docsHs);
+        const anhXaDoi = JSON.stringify(cuHs?.anhXaAhtnCu || null) !== JSON.stringify(anhXaAhtnCu || null);
+        hsDoi = JSON.stringify(cuHs?.documents || null) !== JSON.stringify(docsHs) || anhXaDoi;
         const soDong = docsHs.reduce((n, d) => n + d.rows.length, 0);
-        console.log(`Bảng mã HS: ${docsHs.length} văn bản · ${soDong} dòng${hsDoi ? ' (có đổi)' : ''}`);
+        const ghiChuAx = anhXaAhtnCu ? ` · ${anhXaAhtnCu.tongDuocAnhXa} ánh xạ AHTN cũ` : '';
+        console.log(`Bảng mã HS: ${docsHs.length} văn bản · ${soDong} dòng${ghiChuAx}${hsDoi ? ' (có đổi)' : ''}`);
         if (!checkOnly && hsDoi) {
           hangDoiGhi.push({
             path: OUT_HS,
@@ -861,6 +904,7 @@ export async function main(args = process.argv.slice(2)) {
               registryVersion: hsRaw.phien_ban || null,
               syncedAt,
               documents: docsHs,
+              ...(anhXaAhtnCu ? { anhXaAhtnCu } : {}),
             },
           });
         }
