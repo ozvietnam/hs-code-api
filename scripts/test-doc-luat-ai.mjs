@@ -63,6 +63,9 @@ await ca('A2 phiếu sai khuôn thì làm lại đúng một lần, kèm chỗ s
 await ca('A3 người đọc chỉ chọn và nêu dữ kiện, không trích câu luật nào: vẫn tới mã; bỏ dòng phiếu thì bị trả lại', async () => {
   const chi = (phieu) => (vai, n, user) => { if (vai !== 'doc') return undefined; const r = traLoi(vai, user); for (const x of r.xet) Object.assign(x, { luat: ['nhom:6109:ct:1'], phieu }); return r; };
   giaAi({ sua: chi(['d1']) }); const kq = await diLuatAi(MON); can(kq.maDeXuat === MA && kq.vet.every((b) => !b.viPham.length), `${kq.ketQua} ${kq.lyDoDung}`);
+  // câu kiến thức phổ cập AI ghi ở phiếu: đỡ được quyết định, đi theo kết quả để khách xác nhận
+  giaAi({ sua: (vai, n, user) => (vai === 'phieu' ? { ...NHAP, hieu: [{ loai: 'dang.cauTao', theo: ['K1'], chu: 'Áo phông là áo mặc ngoài phần trên cơ thể, không cổ, không cài khuy.' }] } : chi(['d2'])(vai, n, user)) });
+  const hieu = await diLuatAi(MON); can(hieu.maDeXuat === MA && hieu.ma === null && hieu.canXacNhan[0].trang === 'H' && hieu.ai.phieu.dong[1].nguon === 'KIEN_THUC', `${hieu.ketQua} ${JSON.stringify(hieu.canXacNhan)}`);
   const goi = giaAi({ sua: chi([]) }); const thieu = await diLuatAi(MON); can(thieu.maDeXuat === null && thieu.lyDoDung === 'DOC_GIA_PHAM_LUAT' && dem(goi) === 'phieu,doc,doc', `${thieu.lyDoDung} ${dem(goi)}`);
 });
 await ca('A4 cả hai vai theo mô hình của đường phân loại', async () => {
@@ -97,7 +100,7 @@ await ca('B1 script đo: thiếu trần, tham số sai, món sai kiểu, thiếu
 });
 await ca('B2 script đo: số lượt, lời gọi mạng, token, tiền của từng món và trung vị; tệp ra có vết từng lượt và chữ của lỗi', async () => {
   const kq = await do1({ lan: 2 }); const n = raMang.length / 4;
-  can(kq.chay.map((c) => `${c.id}${c.lan}`).join() === 'a1,b1,a2,b2' && kq.dung === null && kq.chay.every((c) => c.luot === n && c.loiGoiMang === n && c.vao === n * 10000 && c.ra === n * 500 && c.theoVai.PHIEU === 1 && c.theoVai.DOC === n - 1 && c.maDeXuat === MA && gan(c.usd, n * 0.00425) && c.usdGiuCho === 0 && c.vet.some((b) => b.buoc === 'NHOM' && b.giu.length) && !('loi' in c)), JSON.stringify(kq).slice(0, 600));
+  can(kq.chay.map((c) => `${c.id}${c.lan}`).join() === 'a1,b1,a2,b2' && kq.dung === null && kq.chay.every((c) => c.luot === n && c.loiGoiMang === n && c.vao === n * 10000 && c.ra === n * 500 && c.theoVai.PHIEU === 1 && c.theoVai.DOC === n - 1 && c.maDeXuat === MA && gan(c.usd, n * 0.00425) && c.usdGiuCho === 0 && c.vet.some((b) => b.buoc === 'NHOM' && b.giu.length) && c.phieu.dong.length === 1 && c.canHoi.length === 0 && !('loi' in c)), JSON.stringify(kq).slice(0, 600));
   can(gan(kq.usd, 4 * n * 0.00425) && kq.tongKet.soLan === 4 && kq.tongKet.luot.trungVi === n && kq.tongKet.quaCua85Giay === 0 && kq.luotKhongRoTien === 0, JSON.stringify(kq.tongKet));
   const kin = await do1({ ds: [DS[0]] }, undefined, { HERMES_API_KEY: 'x', HERMES_BASE_URL: 'http://hermes.invalid/v1' }); can(kin.chay[0].maDeXuat === MA, 'nhà cung cấp mà lớp riêng tư không cho gọi thì không đòi khai giá');
   const pham = await do1({ ds: [DS[0]] }, async (m) => (m.vai === 'doc' ? { chu: '{"xet":[{"id":"bieu:6109","quyet":"GIU","luat":["nhom:6109:ct:1"],"phieu":["d9"]}],"dung":null}' } : { chu: '{"dong":[{"loai":"lạ","chung":["K1"]}]}' }));
