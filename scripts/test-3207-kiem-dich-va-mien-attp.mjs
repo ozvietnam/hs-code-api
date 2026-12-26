@@ -141,5 +141,15 @@ check(
   { reg: reg01?.tinhTrang, st: st01 },
 );
 
+// 8. Kiểm dịch áp theo mã: mã vắng ở bảng trích chưa đối chiếu bản gốc (01/2024/TT-BNNPTNT, verified: false) thì vẫn phải kiểm dịch như cột chính sách ghi
+for (const hs of ['02041000', '02043000', '02061000', '35022000']) {
+  const r = buildTaxLookup(hs, {});
+  const dong = (r.policyLines || []).find((l) => /kiểm dịch/i.test(l.text));
+  check(`${hs}: phải kiểm dịch dù bảng trích rơi dòng, có dặn kiểm lại văn bản`, r.policyLevel === 'BLOCKING' && r.hasActionablePolicy === true && r.warnings?.requiresQuarantine === true && /chưa đối chiếu bản gốc/.test(dong?.reasonVi || ''), [r.policyLevel, r.warnings?.requiresQuarantine, dong?.reasonVi]);
+}
+// Ca ngược: nghĩa vụ theo công dụng (chất cấm dùng trong thức ăn chăn nuôi, Mục 15 chưa có trong bảng trích) không thành chặn cho phẩm nhuộm
+const r3204 = buildTaxLookup('32041110', {});
+check('32041110 (phẩm nhuộm): vẫn mức lưu ý, không chặn', r3204.policyLevel === 'NOTICE' && r3204.warnings?.requiresQuarantine !== true, r3204.policyLevel);
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
