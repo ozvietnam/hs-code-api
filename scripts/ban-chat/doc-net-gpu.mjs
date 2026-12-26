@@ -106,7 +106,7 @@ export function chiaChuLuat(chuLuat, tran = TRAN_CHU_MOT_LAN) {
 }
 
 export function taoLoiNhac(net, chuLuat) {
-  const ds = net.map((n) => { const x = bang.net.find((b) => b.id === n.id); return { id: n.id, ten: x.ten, cauHoi: x.cauHoi, truc: TRUC_THEO_NET.get(n.id).map((t) => ({ id: t.id, nghia: t.moTa })) }; });
+  const ds = net.map((n) => { const x = bang.net.find((b) => b.id === n.id); return { id: n.id, ten: x.ten, cauHoi: x.cauHoi, truc: TRUC_THEO_NET.get(n.id).map((t) => ({ id: t.id, nghia: t.dinhNghia ? `${t.moTa} ${t.dinhNghia}` : t.moTa })) }; });
   // Không gửi ô doiChung.
   return [
     { role: 'system', content: HUONG_DAN },
