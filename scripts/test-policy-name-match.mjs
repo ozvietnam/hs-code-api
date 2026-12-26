@@ -8,7 +8,7 @@ const { matchPolicyByName, loadRules } = require('../lib/policy-name-match');
 const { nameListings, lookup: lookupRegistry } = require('../lib/plhq-registry');
 const { classifyPolicy } = require('../lib/policy-levels');
 const { mapTaxLookup } = require('../lib/tax-mapper');
-const { buildTaxLookup } = require('../lib/tax-lookup');
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
 const { keywords, normalizeVi } = require('../lib/vi-tokens');
 
 let pass = 0;
@@ -63,6 +63,10 @@ for (const [hs, dieuKien] of [['85371099', /chỉ khi hàng là: Tủ trung tâm
     check(`${hs}${name ? ' có tên hàng' : ''}: NOTICE, chuyên viên phải xem, dòng nêu thẳng điều kiện`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && dieuKien.test(l.text)), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
   }
 }
+for (const [hs, ten] of [['24022090', 'thuốc lá điếu, 37/2013/TT-BCT'], ['29349200', 'fentanyl, 09/2024/TT-BYT'], ['84231010', 'cân, 2284/QĐ-BKHCN']]) {
+  const r = buildTaxLookup(hs, {});
+  check(`${hs} (${ten}): dòng ghi "chưa đối chiếu điều kiện áp dụng" thì chuyên viên phải xem, không hiện như không có chính sách`, r.policyLevel === 'NOTICE' && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && /chưa đối chiếu điều kiện áp dụng/.test(l.text)), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
+}
 check('CA NGƯỢC dòng căn cứ cũ, dòng ghi theo nhóm 8501 của 85014019: không bật ở dòng', mapTaxLookup('85014019').policyLines.filter((l) => l.rule === 'CS_CAN_CU_DA_THAY' || l.soHieu === '49/2026/TT-BXD').every((l) => !l.reviewByName));
 for (const [hs, vi] of [['84159019', 'cấm hàng đã qua sử dụng, kể cả khi bảng mô tả hẹp hơn dòng biểu'], ['96170010', 'cấm hàng đã qua sử dụng, tạm nhập tái xuất']]) {
   const r = mapTaxLookup(hs);
@@ -70,6 +74,12 @@ for (const [hs, vi] of [['84159019', 'cấm hàng đã qua sử dụng, kể c�
 }
 const chan = mapTaxLookup('94052190');
 check('CA NGƯỢC 94052190 đã có dòng chặn: giữ nguyên, dòng tuỳ hàng không bật thêm', chan.policyLevel === 'BLOCKING' && chan.reviewByName === false && chan.policyLines.some((l) => l.level === 'NOTICE' && l.canDoiChieuTenHang));
+const cas = buildTaxLookup('28139000', { name: 'Carbon disulfide CAS 75-15-0' });
+check('CA NGƯỢC 28139000 bị chặn vì số CAS trong tên hàng: dòng tuỳ hàng thôi mang cờ', cas.policyLevel === 'BLOCKING' && cas.hasActionablePolicy === true && cas.reviewByName === false && !cas.policyLines.some((l) => l.reviewByName) && buildTaxLookup('28139000', {}).reviewByName === true);
+// 7c. Câu tóm tắt do AI viết theo mã không được nói chắc hơn dòng chính sách; mã đã chặn và câu ghép từ văn bản thì giữ.
+const tomTat = (hs, o = {}) => traThueChoNguoiDoc(hs, o).warnings?.summary || '';
+check('85371099, 85044090, 68029190: tóm tắt nói tuỳ loại hàng, không nói "bắt buộc", "chịu kiểm tra", không dẫn văn bản hết hiệu lực', ['85371099', '85044090', '68029190'].every((hs) => /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat(hs)) && !/bắt buộc|chịu kiểm tra|10\/2024\/TT-BXD/.test(tomTat(hs))));
+check('CA NGƯỢC tóm tắt giữ nguyên ở mã đã chặn (01012100) và câu ghép từ văn bản (38249999)', /kiểm dịch/.test(tomTat('01012100')) && /26\/2026\/NĐ-CP/.test(tomTat('38249999')));
 
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.
 const t1 = mapTaxLookup('90049010');
