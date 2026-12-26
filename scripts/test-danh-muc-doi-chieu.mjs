@@ -152,7 +152,7 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const kiemSoat = ds.filter(([ma]) => /09\/2024\/TT-BYT-DM[1-6](?!\d)/.test(taxData[ma].cs || ''));
   const lot = kiemSoat.filter(([ma, t]) => [t, doc(ma, 'hàng dùng cho công nghiệp')].some((x) => x.policyLines.some((l) => HOI.test(l.text)))).map(([ma]) => ma);
   kiem(`${kiemSoat.length} mã thuộc Danh mục 1–6 của 09/2024/TT-BYT: không dòng nào hạ vì công dụng, có hay không có tên công nghiệp`, kiemSoat.length > 50 && lot.length === 0, lot);
-  const TUY = /^Có chính sách chỉ áp dụng khi đúng loại hàng/; const tomTat = doc('28012000').warnings.summary;
+  const TUY = /^(?:Có thể áp hạn ngạch: [^;]+\. )?Có chính sách chỉ áp dụng khi đúng loại hàng/; const tomTat = doc('28012000').warnings.summary;
   const noiChac = daHa.filter(([, t]) => !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
   kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
 
