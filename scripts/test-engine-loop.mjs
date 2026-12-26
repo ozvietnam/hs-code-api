@@ -136,6 +136,17 @@ check('bảng 8536 đã duyệt ghi đè → RESOLVED_BY_TABLE 85366992', r.stat
   check('sau dọn fixture: bảng 8412 thật chốt lại đúng 84123100', dt.resolveHeading('8412', { text: CYL.tenHang }).hs === '84123100');
 }
 
+// 4c. Điều bảng giả định (hồ sơ không ghi loại xe thì coi là xe con) không đè được mã AI trái với giả định đó; điều bảng đọc được thì vẫn đè. "Ô tô tải" đọc như "xe tải".
+for (const [ten, maAI, maDau, kq, viSao] of [
+  ['Két nước làm mát ô tô tải', '87089199', '87089118', 'ĐÈ', 'đọc ra xe tải'], ['Két nước làm mát ôtô khách', '87089199', '87089118', 'ĐÈ', 'đọc ra xe khách'],
+  ['Két nước làm mát ô tô tải', '87089118', '87089118', 'GIỮ', 'AI đã đúng'], ['Két nước làm mát ô tô chở kính', '87089199', '87089199', 'TƯ VẤN', 'mã AI trái giả định'],
+  ['Két nước làm mát', '87089118', '87089118', 'TƯ VẤN', 'mã AI trái giả định'], ['Két nước làm mát', '87089510', '87089510', 'TƯ VẤN', 'luật của mã AI không nói loại xe'],
+  ['Két nước làm mát', '87089195', '87089116', 'ĐÈ', 'ca ngược: cùng xe con, khác bộ phận'], ['Ổ cắm điện âm tường', '85366999', '85366999', 'TƯ VẤN', 'mã AI từ 16 A, bảng giả định dưới 16 A']]) {
+  r = await run({ tenHang: ten }, [{ product: { nameVi: ten, evidence: {} }, hypotheses: [{ chapter: maAI.slice(0, 2), heading4: maAI.slice(0, 4), subheading6: maAI.slice(0, 6), why: ten, confidence: 90 }], verify: { searchVi: [ten], codes8: [maAI], unknowns: [] } }, { decision: 'CHOT', hs: maAI, confidence: 90, reason: ten, basis: [{ stream: 'SAN_PHAM', claim: ten, evidence: ten }], conditions: [], alternatives: [], questions: [] }]);
+  const ra = r.status === 'RESOLVED_BY_TABLE' ? 'ĐÈ' : r.decisionAdvisory?.assumedFacts?.length ? 'TƯ VẤN' : 'GIỮ';
+  check(`4c ${ten}, AI ${maAI} → ${kq} ${maDau} (${viSao})`, ra === kq && r.results[0]?.hs === maDau, JSON.stringify([ra, r.results.map((x) => x.hs), r.decisionAdvisory?.noteVi]));
+}
+
 // 5. Câu trích bịa → chặn; AI vẫn bịa → sau trần vòng → NEEDS_EXPERT/NEED_FACTS, không chốt
 const BIA = { decision: 'CHOT', hs: '84672900', confidence: 90, reason: 'dụng cụ có động cơ điện', basis: [{ stream: 'SAN_PHAM', claim: 'có động cơ điện', evidence: '电动机 220V' }], conditions: [], alternatives: [], questions: [] };
 // 5a. HS_MAX_VONG_SUA=off → trần cũ MAX_ROUNDS = 4 (hai vòng sửa).

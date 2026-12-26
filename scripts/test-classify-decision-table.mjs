@@ -72,6 +72,10 @@ understood = { tenHangVi: 'vè xe trước ô tô', banChat: 'tấm thân vỏ n
 girReply = { results: [{ hs: '87089962', confidence: 75, reason: 'bộ phận khung gầm' }], missing: [] };
 const g2 = await classify(FENDER, {});
 check('翼子板: AI ra 8708.99.62 → bảng ghi đè về 8708.29.xx', g2.results?.[0]?.hs?.startsWith('870829') && g2.results[0].resolverOverride?.from === '87089962', JSON.stringify(g2.results?.map((r) => r.hs)));
+// Hồ sơ không ghi loại xe, bảng giả định xe con: AI chọn dòng xe tải thì giữ mã AI, mã của bảng chỉ là gợi ý
+girReply = { results: [{ hs: '87089118', confidence: 80, reason: 'két nước xe tải' }], missing: [] };
+const g2b = await classify({ tenHang: 'Két nước làm mát' }, {});
+check('giả định xe con không đè mã xe tải AI chọn → giữ 87089118, tư vấn 87089116', g2b.results?.[0]?.hs === '87089118' && g2b.decisionAdvisory?.hs === '87089116' && g2b.decisionAdvisory.assumedFacts.join() === 'vehicleClass', JSON.stringify([g2b.results?.map((r) => r.hs), g2b.decisionAdvisory?.noteVi]));
 // AI đã chọn đúng mã bảng → không ghi đè, không cảnh báo
 girReply = { results: [{ hs: '87089962', confidence: 80, reason: 'bộ phận khung gầm' }], missing: [] };
 understood = { tenHangVi: 'tấm bảo vệ gầm xe bảo vệ pin', banChat: 'tấm thép mangan ốp dưới gầm xe điện' };

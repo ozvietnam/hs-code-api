@@ -210,7 +210,7 @@ console.log('\n== 8708: thân vỏ (8708.29) vs bộ phận bắt vào khung g�
   check('AI chọn đúng mã bảng → agrees=true', dt.advisoryFromDecision(decUnverified, '87089962', taxData)?.agrees === true);
   check('bảng 8708 đã duyệt → adviseHeading null (đi đường override)', dt.adviseHeading('87082995', { text: zh, parsed: parseCommodityQuery(zh) }, { taxData }) === null);
   check('mã AI khác nhóm 4 số → không tư vấn (bảng không kéo nhóm)', dt.adviseHeading('73269099', { text: zh }) === null);
-  check('bảng ĐÃ duyệt (8536) → adviseHeading null (đi đường override)', dt.adviseHeading('85366932', { text: '86型墙壁暗装电源插座带开关 10A' }) === null);
+  check('bảng ĐÃ duyệt (8536) → adviseHeading null (đi đường override)', dt.adviseHeading('85366932', { text: '86型墙壁暗装电源插座带开关 10A', parsed: parseCommodityQuery('86型墙壁暗装电源插座带开关 10A') }) === null);
   const shaped = dt.toResolverShape(r);
   check('toResolverShape của bảng đã duyệt → tableVerified=true', shaped.tableVerified === true);
   // {in:[…]} cho enum chữ — trước đây bị ép số → "unknown" → luật treo mãi.
