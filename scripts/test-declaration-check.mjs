@@ -184,6 +184,10 @@ check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai
   const thuong = await k5({ maHs: '96170010', moTa: 'Bình giữ nhiệt' });
   check('CA NGƯỢC K5: 96170010 chỉ có dòng hàng đã qua sử dụng → vẫn đạt, không cảnh báo chính sách', co(thuong, 'CO_LUU_Y_CHINH_SACH')?.trangThai === 'DAT' && !co(thuong, 'CO_THE_CO_THUE_PHONG_VE') && !co(thuong, 'CAN_KTCN_GIAY_PHEP'), thuong);
 }
+{
+  const [m] = items((await call({ dongHang: [dongMau({ maHs: '28492000', moTa: 'Silic cacbua dạng bột dùng làm vật liệu mài' })] }))._j, 1, 'K5');
+  check('K5: 28492000 chỉ phải khai báo hoá chất → nhắc khai báo hay được miễn, không đòi giấy phép', m?.trangThai === 'CANH_BAO' && /phải khai báo hoá chất nhập khẩu.*được miễn/.test(m.noiDung) && !/giấy phép/i.test(m.noiDung + m.goiYSua), m);
+}
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══

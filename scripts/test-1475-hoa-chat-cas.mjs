@@ -350,6 +350,12 @@ function mkRes() {
       && /UBND cấp tỉnh/.test(pl3Nhom2High.trackB_danhMucNd24.thamQuyenCapPhep || ''),
     { low: pl3Nhom2Low.trackB_danhMucNd24.maKetLuan, high: pl3Nhom2High.trackB_danhMucNd24 });
 
+  // Giấy phép nhập khẩu: Mục II Phụ lục III 24/2026 (trên 1; nhóm 2 tiền chất trên 5) và mức miễn ở Điều 21 khoản 2 26/2026 (nhóm 1 dưới 1, nhóm 2 dưới 5).
+  const phaiXin = ([cas, w]) => { const b = danhGiaChinhSachHoaChat({ hsCode: '38249999', ingredients: [{ cas, weightPercent: w }, { cas: '7732-18-5', weightPercent: 100 - w }] }).trackB_danhMucNd24; return [cas, w, b.customsBlocking]; };
+  const mucXin = [['67-56-1', 1], ['67-56-1', 1.5], ['102-71-6', 3], ['102-71-6', 4.9], ['102-71-6', 5], ['75-21-8', 3], ['75-21-8', 5], ['108-88-3', 5], ['108-88-3', 5.5]].map(phaiXin);
+  check('5.4b Hàm lượng phải xin phép: nhóm 1 trên 1; nhóm 2 theo công ước từ 5; nhóm 2 tiền chất trên 5 phần trăm', mucXin.map((x) => x[2]).join() === 'false,true,false,false,true,false,true,false,true', mucXin);
+  check('5.4c Câu phải xin phép có nói thành phẩm được miễn (Điều 21 khoản 6)', /Được miễn nếu chất nằm trong thành phẩm như dược phẩm.*Điều 21 khoản 6 NĐ 26\/2026/.test(pl3Nhom2High.trackB_danhMucNd24.tomTatVi), pl3Nhom2High.trackB_danhMucNd24.tomTatVi);
+
   const pl3BeatsPl2 = danhGiaChinhSachHoaChat({
     hsCode: '32129011',
     importPurpose: 'TU_SU_DUNG',

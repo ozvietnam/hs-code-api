@@ -187,7 +187,14 @@ check('bảng ghi theo nhóm nêu một món: câu nói đúng điều kiện "c
   .every(([hs, vb, mon]) => cauNhom(hs, vb).endsWith(`— ${vb}; chỉ khi là: ${mon}`)) && traThueChoNguoiDoc('84131910').policyLines.some((l) => l.text.endsWith('; bảng ghi cho: Máy bơm chữa cháy các loại')), cauNhom('84137042', '125/2026/TT-BCA'));
 check('các bước trong máy không đổi: 76041010, 32129011', ['76041010', '32129011'].every((hs) => buildTaxLookup(hs, {}).reviewByName === false));
 const trangThai = (hs, tra = traThueChoNguoiDoc) => tra(hs, {}).nghiaVuHoaChat?.trangThai;
-check('dòng "có thể" không làm hoá chất thành "có chính sách ghi nhận theo mã"; dòng nêu đích danh chất thì vẫn vậy', ['29222100', '29336100', '32129011'].every((hs) => /^CHUA_RO/.test(trangThai(hs)) && trangThai(hs) === trangThai(hs, buildTaxLookup)) && trangThai('29053900') === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS', JSON.stringify(['29222100', '29336100', '32129011', '29053900'].map((hs) => trangThai(hs))));
+{ // Chương 28, 29: dòng khai báo áp cho mọi lô, câu tóm tắt không được chỉ nói "tuỳ hàng", "tuỳ mã CAS".
+  const KB = 'Phải khai báo hoá chất nhập khẩu trước khi thông quan, trừ trường hợp được miễn. '; const tom = (hs, o) => traThueChoNguoiDoc(hs, o).warnings.summary;
+  check('28011000: tóm tắt nói phải khai báo rồi mới nói dòng tuỳ hàng', tom('28011000').startsWith(`${KB}Có chính sách chỉ áp dụng khi đúng loại hàng`), tom('28011000'));
+  check('28492000 có số CAS: tóm tắt nói phải khai báo, chỉ giấy phép, giấy chứng nhận mới tuỳ mã CAS', tom('28492000', { cas: '106-99-0' }) === `${KB}Giấy phép, giấy chứng nhận hoá chất tuỳ mã CAS, hàm lượng và mục đích nhập. Máy chưa kết luận được, cần chuyên viên kiểm.`, tom('28492000', { cas: '106-99-0' }));
+  check('CA NGƯỢC 38021010, 76041010: không phải chương 28, 29 thì tóm tắt không nói khai báo hoá chất', ['38021010', '76041010'].every((hs) => !/khai báo hoá chất/.test(tom(hs))), [tom('38021010'), tom('76041010')].join(' | '));
+}
+const [HC_CO, HC_CHUA] = ['29222100', '29336100', '29053900', '32129011', '35071000', '38085210'].reduce(([a, b], hs) => (trangThai(hs) === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS' ? [[...a, hs], b] : [a, [...b, hs]]), [[], []]);
+check('trạng thái hoá chất: dòng "có thể" không làm mã thành "có chính sách ghi nhận theo mã"; dòng khai báo của chương 28, 29 và dòng nêu đích danh chất thì có', HC_CO.join() === '29222100,29336100,29053900' && HC_CHUA.every((hs) => /^CHUA_RO/.test(trangThai(hs)) && trangThai(hs) === trangThai(hs, buildTaxLookup)), JSON.stringify([HC_CO, HC_CHUA]));
 check('CA NGƯỢC 52029900: dòng thông tin (INFO) không bật, kể cả câu có chữ "Có thể"', traThueChoNguoiDoc('52029900').policyLines.some((l) => l.level === 'INFO' && /^Có thể/.test(l.text)) && traThueChoNguoiDoc('52029900').reviewByName === false && !traThueChoNguoiDoc('52029900').policyLines.some((l) => l.reviewByName));
 check('94059210: phần canCuDaThay trả ra vẫn đúng ba trường cũ', JSON.stringify(Object.keys(traThueChoNguoiDoc('94059210').policyLines.find((l) => l.rule === 'CS_CAN_CU_DA_THAY').canCuDaThay)) === '["boi","tuNgay","ids"]');
 { // Dòng của bảng mới chỉ tính là đã trả lời khi còn áp dụng.
