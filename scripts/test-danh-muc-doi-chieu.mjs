@@ -14,7 +14,7 @@ const { hetHanChuaThay, hsListings } = require('../lib/plhq-registry.js');
 const { classifyPolicy, listingLines } = require('../lib/policy-levels.js');
 const { buildDeclarationOptions } = require('../lib/declaration-options.js');
 const { runDeclarationCheck, SO_DONG_TOI_DA } = require('../lib/declaration-check.js');
-const { getProceduresForHs } = require('../lib/policy-procedures.js');
+const dataset = require('../api/dataset.js');
 const { buildEvidencePack } = require('../lib/evidence-pack.js');
 const { rutGonGoi } = require('../lib/dispute-draft.js');
 const tra = (ma, ten) => buildTaxLookup(ma, { origin: 'CN', ...(ten ? { name: ten } : {}) });
@@ -153,9 +153,11 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   // Phương án khai (/api/classify), soát tờ khai (K5), thủ tục (/api/policy-procedures) in cho cùng người đọc nên phải nói cùng mức với /api/tax.
   const maHa = daHa.map(([ma]) => ma); const k5 = [];
   for (let i = 0; i < maHa.length; i += SO_DONG_TOI_DA) k5.push(...(await runDeclarationCheck({ dongHang: maHa.slice(i, i + SO_DONG_TOI_DA).map((maHs, j) => ({ stt: j + 1, maHs, moTa: 'Hàng rời', xuatXu: 'CN' })) })).dong.map((d) => d.kiem.find((m) => m.nhom === 'K5')));
+  const thuTuc = new Map();
+  for (const ma of maHa) await dataset({ method: 'GET', url: '/api/policy-procedures', headers: {}, query: { resource: 'policy_procedures', hs: ma } }, { setHeader() {}, getHeader() {}, status() { return this; }, end() { return this; }, json(p) { thuTuc.set(ma, p.procedures); return this; } });
   const lech = daHa.filter(([ma, t], i) => {
     const [pa] = buildDeclarationOptions({ top: { hs: ma, confidence: 80, reason: 'x' }, results: [{ hs: ma, confidence: 80, reason: 'x' }], dossier: { product: { nameVi: 'Hàng rời' }, decision: 'CHOT', alternatives: [] } }); const tt = (ds) => (ds || []).map((p) => p.code).join();
-    return pa.hs !== ma || pa.coChinhSach.level !== 'NOTICE' || tt(getProceduresForHs(ma)) !== tt(t.policyProcedures) || k5[i].trangThai !== 'CANH_BAO' || !/chỉ áp dụng cho đúng loại hàng/.test(k5[i].noiDung) || /có nghĩa vụ/.test(k5[i].noiDung);
+    return pa.hs !== ma || pa.coChinhSach.level !== 'NOTICE' || !thuTuc.get(ma) || tt(thuTuc.get(ma)) !== tt(t.policyProcedures) || k5[i].trangThai !== 'CANH_BAO' || !/chỉ áp dụng cho đúng loại hàng/.test(k5[i].noiDung) || /có nghĩa vụ/.test(k5[i].noiDung);
   }).map(([ma]) => ma);
   kiem('phương án khai, soát tờ khai, thủ tục: cùng mức với /api/tax ở mọi mã đã hạ', lech.length === 0, lech);
 }
