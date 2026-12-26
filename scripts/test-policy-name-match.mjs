@@ -268,6 +268,13 @@ for (const [hs, coQuan] of [['30034100', 'Bộ Y tế'], ['30034200', 'Bộ Y t�
   const t = mapTaxLookup(hs);
   check(`${hs}: thuốc có tiền chất, este của tiền chất: chuyên viên phải xem, không chặn cả dòng`, t.policyLevel === 'NOTICE' && t.reviewByName === true && dongMaTuy(t).length === 1 && dongMaTuy(t)[0].text.startsWith(`Có thể thuộc quản lý ${coQuan} theo 28/2026/NĐ-CP`), JSON.stringify(dongMaTuy(t)));
 }
+for (const hs of ['30044100', '30044200']) check(`CA NGƯỢC ${hs} (thuốc có ephedrine, pseudoephedrine, đã chặn theo văn bản khác): không thêm dòng "có thể"`, mapTaxLookup(hs).policyLevel === 'BLOCKING' && dongMaTuy(mapTaxLookup(hs)).length === 0, JSON.stringify(dongMaTuy(mapTaxLookup(hs))));
+{
+  const chan = ['12114000', '13021110', '29221400', '29224400', '29329500', '29333400', '29333700', '29349200', '29391110', '29394500', '29395100'].map((hs) => [hs, traThueChoNguoiDoc(hs), buildTaxLookup(hs)]);
+  const nhe = chan.filter(([, doc]) => !['HIGH', 'CRITICAL'].includes(doc.warnings.severity)).map(([hs]) => hs);
+  check('chặn theo tên dòng biểu: mức nặng cho người đọc ít nhất là HIGH; lời nhắc AI giữ mức cũ', nhe.length === 0 && buildTaxLookup('29394500').warnings.severity === 'MEDIUM', nhe.join());
+  check('dòng chính sách không lộ trường nội bộ flag', chan.every(([, ...hai]) => hai.every((t) => t.policyLines.length > 0 && t.policyLines.every((l) => !('flag' in l)))));
+}
 for (const [hs, name] of [['29072990', 'Cannabidiol (CBD) 99 phần trăm, không chứa tetrahydrocannabinol'], ['29394500', 'Hỗn hợp chuẩn metamfetamine và tetrahydrocannabinol']]) {
   const [l, ...them] = dongMaTuy(buildTaxLookup(hs, { name }));
   check(`${hs} "${name}": câu khẳng định chỉ nói về chính dòng biểu, chữ khách gõ chỉ ra "có thể"`, !them.length && (hs === '29394500' ? /^Metamfetamine là chất ma túy/ : /^Có thể thuộc quản lý Bộ Công an/).test(l?.text), l?.text);
