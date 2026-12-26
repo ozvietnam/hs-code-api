@@ -397,6 +397,11 @@ try {
     const conHoi = []; for (const erp of ['', ...DANG_ERP]) { const cau = await hoiSau(LOP, dapLop(erp)); conHoi.push(cau.includes(HOI_LOP) || !cau.length || cuoi.missing.some((m) => /xe đạp/.test(m))); }
     check('6. khách đã bấm ô mà AI còn phân vân: câu ấy không hỏi lại và không còn trong `missing`, các câu khác vẫn hỏi; khoá gốc và mọi dạng ERP', !conHoi.some(Boolean), conHoi);
     check('6. CA NGƯỢC: chưa đáp, ô để trống, hay đổi món mà ô cũ còn gửi kèm thì vẫn hỏi câu ấy', (await hoiSau(LOP)).includes(HOI_LOP) && (await hoiSau(LOP, [{ bam: [HOI_LOP, ' '] }, LOP[1]])).includes(HOI_LOP) && (await hoiSau(LOP, dapLop(), [{ ten: VISION }, '401140'])).includes(HOI_LOP), cuoi.nextAction);
+    // Đổi món mà ô cũ còn gửi kèm, ở mọi dạng ERP: câu của món mới vẫn hỏi, cả ở lượt sau nữa. Hai món cùng được hỏi rồi cùng đáp một ô thì không món nào bị hỏi lại.
+    const doiMon = []; for (const erp of ['', ...DANG_ERP]) for (const them of [[], [[{}, '401140']]]) doiMon.push((await hoiSau(LOP, dapLop(erp), [{ ten: VISION }, '401140'], ...them)).includes(HOI_LOP));
+    check('6. CA NGƯỢC: đổi món mà ô cũ dạng ERP còn gửi kèm thì câu của món mới vẫn hỏi', doiMon.length === 2 * (N + 1) && doiMon.every(Boolean), doiMon);
+    const haiMon = []; for (const erp of ['', ...DANG_ERP]) { await chay(LOP, [{ ten: VISION }, '401140'], [{ ten: LOP[0], bam: [HOI_LOP, DAP], ...(erp ? { erp } : {}) }, '401110'], [{ ten: VISION }, '401140']); haiMon.push((cuoi.nextAction?.questions || []).some((q) => q.factKey === HOI_LOP)); }
+    check('6. hai món cùng được hỏi rồi cùng đáp một ô: không hỏi lại', !haiMon.some(Boolean), haiMon);
     await chay(LOP); const coKhoa = (await goiClassify(LOP[0], { extraBody: { specs: 'mẫu', traLoiGhepChuoi: [{ factKey: HOI_LOP, giaTri: DAP }] } })).body.nextAction.questions.map((q) => q.factKey);
     check('6. Cổng gửi câu trả lời có khoá qua `traLoiGhepChuoi`: cũng không hỏi lại câu ấy', coKhoa.length > 0 && !coKhoa.includes(HOI_LOP), coKhoa);
     const O_CHE = ['Ô che mưa nắng', '660191', '660199']; await chay(O_CHE); const [cauO, ...khac] = cuoi.nextAction.questions; await chay(O_CHE, [{ bam: [cauO.factKey, cauO.options[0]] }, '660191']);
