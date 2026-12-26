@@ -4542,6 +4542,59 @@ console.log('\n== 8708: mọi luật khớp dòng cha của biểu thuế (ca �
   check(`${rules.length} luật của 8708 khớp dòng cha của biểu`, rules.length > 140 && lech.length === 0, lech.slice(0, 6).join('; '));
 }
 
+console.log('\n== 8536: mọi luật khớp dòng cha của biểu thuế ==');
+{
+  const N = new Map(readFileSync(join(ROOT, 'data', 'luat-goc', 'bieu.jsonl'), 'utf8').split('\n').filter((l) => l.includes('"bieu:8536')).map((l) => JSON.parse(l)).map((o) => [o.id, { ...o, ten: o.nguyenVan.replace(/^[-\s–]+/u, '') }]));
+  // Chữ của biểu cho từng giá trị của bảng. Trên đường xuống mã có dòng mang chữ ấy thì luật phải ghi giá trị đó; không dòng nào có thì luật phải ghi giá trị "còn lại" (null).
+  const CHU = {
+    apparatusKind: { fuse: /^cầu chì:/iu, circuitBreaker: /^bộ ngắt mạch tự động/iu, protector: /^thiết bị bảo vệ mạch điện khác/iu, relay: /^rơ le:/iu, switch: /^thiết bị đóng ngắt mạch khác/iu, lampHolder: /^đui đèn:/iu, plugSocket: /^đui đèn, phích cắm/iu, opticalConnector: /sợi quang/iu,
+      connector: /^đầu nối và các bộ phận/iu, terminalBlock: /^đầu nối và các bộ phận/iu, junctionBox: /^hộp đấu nối/iu, coaxCableConnector: /^đầu nối cáp gồm/iu, batteryClamp: /^kẹp pin/iu, otherApparatus: null },
+    fuseType: { thermalOrGlass: /cầu chì nhiệt/iu, otherFuse: null }, fuseUse: { electricFan: /quạt điện/iu, vehicleFuseBlock: /khối cầu chì/iu, general: null },
+    breakerType: { mouldedCase: /hộp đúc/iu, forHeatingAppliance: /nhiệt điện gia dụng/iu, otherBreaker: null }, protectorKind: { surgeArrester: /chống sét/iu, radioOrFan: /sóng vô tuyến/iu, otherProtector: null },
+    relayContactVoltage: { upTo60V: /không quá 60 V/iu, over60V: null }, relayDigital: { yes: /rơ le kỹ thuật số/iu, no: null }, relayUse: { radioEquipment: /sóng vô tuyến/iu, electricFan: /quạt điện/iu, general: null }, relaySemiEmUpTo28V: { yes: /không quá 28 V/iu, no: null },
+    lampHolderType: { compactOrHalogen: /halogen/iu, otherHolder: null }, opticalConnectorMaterial: { ceramic: /bằng gốm/iu, copper: /bằng đồng/iu, otherMaterial: null },
+    plugSocketUse: { telephonePlug: /điện thoại/iu, audioVideoOrCrt: /tín hiệu hình/iu, coaxOrPrintedCircuit: /cáp đồng trục/iu, otherPlugSocket: null }, otherApparatusKind: { telephonePatchBlock: /cáp điện thoại/iu, otherNec: null },
+    switchType: { residualCurrentAuto: /rò điện/iu, inrushStoveFanAircon: /sốc dòng điện/iu, riceCookerMini: /nồi cơm điện/iu, electronicOrSnap: /công tắc điện tử/iu, domesticWiring: /mạng điện gia dụng/iu, changeOverOrFuseSwitch: null, otherSwitch: null },
+    changeOverKind: { motorStarter: /đảo chiều/iu, generalTransfer: null }, inrushForFanOrRadio: { yes: /^của loại thích hợp/iu, no: null },
+  };
+  const KHONG_QUYET_MA = ['electronicSwitchSubtype']; // hai kiểu công tắc điện tử vào cùng hai mã, chỉ khác câu hỏi về dòng điện
+  const so = (x) => Number(x.replace(/\.(?=\d{3})/gu, '').replace(',', '.'));
+  const khoang = (ten) => { // dòng của biểu chia theo dòng điện: "Dòng điện dưới 16 A", "Loại khác, dòng điện dưới 16 A"
+    if (!/^(?:loại khác, )?(?:dùng cho )?dòng điện/iu.test(ten)) return null;
+    const c = [[/dưới ([\d.,]+) A/iu, 'lt'], [/không quá ([\d.,]+) A/iu, 'lte'], [/từ ([\d.,]+) A trở lên/iu, 'gte'], [/trên ([\d.,]+) A/iu, 'gt']].map(([re, op]) => [op, re.exec(ten)]).filter(([, m]) => m);
+    return Object.fromEntries(c.map(([op, m]) => [op, so(m[1])]));
+  };
+  const thuoc = (v, c) => (c.lt === undefined || v < c.lt) && (c.lte === undefined || v <= c.lte) && (c.gte === undefined || v >= c.gte) && (c.gt === undefined || v > c.gt);
+  // Một dòng nhận mức v khi v nằm trong khoảng nó ghi; dòng "Loại khác" không ghi gì thì nhận mức nằm ngoài khoảng của các dòng cùng cấp.
+  const nhan = (o, v) => { const k = khoang(o.ten); return k ? thuoc(v, k) : !/^loại khác/iu.test(o.ten) || ![...N.values()].some((x) => x !== o && x.cha === o.cha && khoang(x.ten) && thuoc(v, khoang(x.ten))); };
+  const MUC = [1.4, 1.5, 1.6, 15.9, 16, 16.1, 19.9, 20, 20.1, 31.9, 32, 32.1, 999.9, 1000, 1000.1]; // sát hai bên mọi ngưỡng của biểu
+  const lech = []; const { rules } = dt.loadTable('8536');
+  for (const { id, hs, when } of rules) {
+    const p = []; for (let o = N.get(`bieu:${hs}`); o && o.id !== 'bieu:8536'; o = N.get(o.cha)) p.unshift(o);
+    if (!p.length) { lech.push(`${id} ${hs}: không có trong biểu`); continue; }
+    const quaGiaDung = when.switchType === 'domesticWiring' && when.ratedCurrentA?.gt === 20; // công tắc gia dụng quá 20 A thì ra khỏi dòng gia dụng, về "Loại khác"
+    const w = quaGiaDung ? { ...when, switchType: 'otherSwitch' } : when; const duong = p.map((o) => o.ten.slice(0, 60)).join(' > ');
+    for (const [a, v] of Object.entries(w)) {
+      if (typeof v === 'string' && !KHONG_QUYET_MA.includes(a)) {
+        const khop = (o) => Object.entries(CHU[a] || {}).filter(([, re]) => re && re.test(o.ten)).map(([k]) => k);
+        const co = p.map(khop).filter((x) => x.length).pop() || []; // dòng sâu nhất nói về thuộc tính này
+        if (!CHU[a] || !(v in CHU[a]) || !(co.length ? co.includes(v) : CHU[a][v] === null)) lech.push(`${id} ${hs}: bảng ghi ${a}=${v}, biểu: ${duong}`);
+      } else if (typeof v === 'object') {
+        const sai = MUC.filter((x) => (!quaGiaDung || x > 20) && thuoc(x, v) !== (p.every((o) => nhan(o, x)) && (w.switchType !== 'domesticWiring' || x <= 20)));
+        if (sai.length) lech.push(`${id} ${hs}: mức ${sai.join(', ')} A, bảng ${JSON.stringify(v)}, biểu: ${duong}`);
+      }
+    }
+  }
+  check(`${rules.length} luật của 8536 khớp dòng cha của biểu`, rules.length > 60 && lech.length === 0, lech.slice(0, 6).join('; '));
+  // Hai luật cùng khớp một món hàng thì mã ra tuỳ thứ tự luật: thiếu một điều kiện là lộ ở đây.
+  const hop = (c, x) => (typeof c === 'object' ? (c.in ? c.in.includes(x) : thuoc(x, c)) : c === x); const giaTri = (c) => (typeof c === 'object' ? c.in || MUC : [c]);
+  for (const h of ['8536', '8708']) {
+    const ds = dt.loadTable(h).rules; const chong = ds.flatMap((a, i) => ds.slice(i + 1).filter((b) => !Object.keys(a.when).some((k) => k in b.when && !giaTri(a.when[k]).some((x) => hop(a.when[k], x) && hop(b.when[k], x)))).map((b) => `${a.id} và ${b.id}`));
+    check(`bảng ${h}: không hai luật nào cùng nhận một món hàng`, chong.length === 0, chong.slice(0, 5).join('; '));
+  }
+  check('bảng nào đã duyệt cũng có phép so với biểu ở trên', headings.filter((x) => dt.loadTable(x).verified === true).join() === '8536,8708', 'duyệt thêm bảng thì viết thêm phép so');
+}
+
 // Bảng đã duyệt: điều máy giả định không bao giờ quyết phân nhóm 6 số (phanNhomTheoBang dựa vào đó). Mỗi luật, bỏ các điều có thể giả định, thì mọi luật còn hợp phải chung một phân nhóm.
 for (const h of headings.filter((x) => dt.loadTable(x).verified === true)) {
   const { inputs, rules } = dt.loadTable(h); const giaDinh = new Set(inputs.filter((i) => i.assumeIfUnknown != null).map((i) => i.attribute)); const chu = (c) => JSON.stringify(c);
