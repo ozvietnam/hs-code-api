@@ -9781,41 +9781,7 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2841:1",
-      "nut": "bieu:2841",
-      "nhom": "2841",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_5_KETQUA",
-      "cauHoi": "Nhóm 28.41 (Muối của axit oxometalic hoặc axit peroxometalic): (1) cửa nhóm bieu:2841 thiếu hoàn toàn điều kiện loại trừ ngoại nhóm (ve: 0, phu: true: chất màu cromat/tungstat phát quang 32.06, quặng tự nhiên 26.13, muối kép 28.42, hợp chất kim loại quý 28.43/thủy ngân 28.52); (2) dòng 2841.50 ('- Cromat và dicromat khác; peroxocromat') thiếu phu: true + GIAI_CHONG (cach: 'TRU') so với 2841.30 ('- Natri dicromat') và chưa tách 2 vế ';'; (3) 6 mã 8 số đánh ketQua: 'ĐÚNG' dù mo: NGHIA_THUONG?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện loại trừ tại bieu:2841, gộp 2 vế ';' của 2841.50 thành 1 điều kiện phu: false không có GIAI_CHONG với 2841.30, và đánh ketQua: 'ĐÚNG' trên 2841.30.00, 2841.50.00, 2841.61.00, 2841.69.00, 2841.70.00, 2841.80.00 dù mo là 'NGHIA_THUONG'.",
-        "Theo Luật 2, Luật 5, ADR-0007 (tách vế ';') và chuẩn ketQua M-82: phải đặt đủ loại trừ ngoại nhóm (ve: 0, phu: true) tại bieu:2841 (nhom:2841:ct:35#1, 49#1, 60#1, 85#1, 96#1, 99#1); tách 2841.50 thành 2 vế ('cromat và dicromat khác' có phu: true loại trừ natri dicromat, và 'peroxocromat') kèm GIAI_CHONG (cach: 'TRU') cho cặp 2841.30 × 2841.50; và đồng bộ mo với ketQua cho 6 mã 8 số."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:284130#1",
-          "trich": "- Natri dicromat",
-          "vanTay": "8830014d050fa2739bef0cbfec4599c654d177e56d657ac506ea0ab2048f5bac"
-        },
-        {
-          "idCau": "bieu:284150#1",
-          "trich": "- Cromat và dicromat khác; peroxocromat",
-          "vanTay": "6caaa169bd722b9439fbd14fcab9be02fd6c918b1e123353ebd99cc802ac7bb9"
-        },
-        {
-          "idCau": "nhom:2841:ct:35#1",
-          "trich": "(b) Các chất màu được điều chế với cromat (nhóm 32.06).",
-          "vanTay": "04bf42511ab10071cafa5a26c259c955bb31ef0229ba2e8a1bb1b1885a4c1ffc"
-        },
-        {
-          "idCau": "nhom:2841:ct:60#1",
-          "trich": "(c) Tungstat phát quang (ví dụ, của canxi hoặc magie), được phân loại như các chất vô cơ phát quang (nhóm 32.06).",
-          "vanTay": "ead0909e7cc6a9029b79dde3aa227aaaebae05cb28af53fa9f7737976a36999c"
-        }
-      ]
-    }
-  ],
+  "diemMoHo": [],
   "tenKhac": [
     {
       "nut": "bieu:284190",

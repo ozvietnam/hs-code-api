@@ -1973,27 +1973,6 @@
           "vanTay": "6f3e0cd20f8e88663fa0840268e6601a8d49ad9750c9c4efd2c261bfcc2a80a6"
         }
       ]
-    },
-    {
-      "id": "mo-ho:soat:35:4",
-      "nut": "bieu:35069110",
-      "cauHoi": "[SOÁT 5 LUẬT — ĐỊNH NGHĨA KETQUA ADR-0011 — SỬA] Tại 3506.json, mã bieu:35069110 (\"chỉ được sử dụng hoặc được sử dụng chủ yếu để sản xuất màn hình dẹt hoặc màn hình cảm ứng (SEN)\") và mã phần bù bieu:35069900 được gán ketQua: \"ĐÚNG\" dù đường đi có điều kiện công dụng mở (\"chỉ được sử dụng hoặc được sử dụng chủ yếu để sản xuất...\") và điều kiện mo: \"NGHIA_THUONG\". Có phải sửa ketQua sang \"CHƯA ĐỦ DỮ KIỆN\" kèm lyDoChuaChot phù hợp không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo ADR-0011): Theo SKILL.md mục 2.3, bất kỳ mã 6/8 số nào có điều kiện công dụng mở (\"chỉ được sử dụng hoặc được sử dụng chủ yếu để...\") hoặc có điều kiện mo: \"NGHIA_THUONG\" trên đường đi (hoặc trên anh em cùng cha đối với dòng \"Loại khác\") đều không được gán ketQua: \"ĐÚNG\" mà phải ghi \"CHƯA ĐỦ DỮ KIỆN\" kèm lyDoChuaChot (CAN_DU_KIEN_KHACH hoặc NGHIA_THUONG) và cauHoi.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ ketQua: \"ĐÚNG\" cho 3506.91.10 và 3506.99.00."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:35069110#1",
-          "trich": "- - - Chất kết dính dạng free-film trong suốt quang học và chất kết dính dạng lỏng có thể đóng rắn trong suốt quang học chỉ được sử dụng hoặc được sử dụng chủ yếu để sản xuất màn hình dẹt hoặc màn hình cảm ứng (SEN)",
-          "vanTay": "4d2377e1ede7c51c59e4f44cd5fdde9a299860f8657a56849397621aeb4bfabe"
-        },
-        {
-          "idCau": "bieu:35069900#1",
-          "trich": "- - Loại khác",
-          "vanTay": "43c6d0bc4dbfee5211b6f045ed54ae29291d74d420d82e8a3cd596882a754ff9"
-        }
-      ]
     }
   ]
 }

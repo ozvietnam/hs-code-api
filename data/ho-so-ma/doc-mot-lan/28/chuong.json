@@ -506,12 +506,17 @@
     },
     {
       "chuong": "32",
-      "ranhGioi": "Các hợp chất vô cơ riêng biệt chưa pha trộn thuộc Chương 28; khi là sản phẩm vô cơ dùng làm chất phát quang (nhóm 32.06), frit thủy tinh/thủy tinh dạng bột, hạt, mảnh (nhóm 32.07), hoặc đã pha trộn thành chế phẩm màu/sơn thuộc Chương 32.",
+      "ranhGioi": "Các hợp chất vô cơ riêng biệt chưa pha trộn thuộc Chương 28; khi là sản phẩm vô cơ dùng làm chất phát quang (nhóm 32.06), frit thủy tinh/thủy tinh dạng bột, hạt, mảnh (nhóm 32.07), hoặc đã pha trộn thành chế phẩm màu/sơn thuộc Chương 32. Riêng chất phát quang có thêm chất phóng xạ trên 74 Bq/g thuộc nhóm 28.44.",
       "canCu": [
         {
           "idCau": "chuong:28:cg:3:d#1",
           "trich": "(d) Các sản phẩm vô cơ sử dụng như chất phát quang, thuộc nhóm 32.06;",
           "vanTay": "75e31180777813a98ebac85f6936ce9a690e0e51d289a6fe7ec7a9705892897d"
+        },
+        {
+          "idCau": "nhom:2844:ct:49#1",
+          "trich": "Cũng bao gồm trong nhóm này là các sản phẩm được sử dụng làm chất phát quang, mà chúng có một lượng nhỏ các chất phóng xạ thêm vào để làm tự phát quang, với điều kiện là các chất phóng xạ có độ phóng xạ lớn hơn 74 Bq/g (0,002 μCi/g).",
+          "vanTay": "0e4043b6e7b065744a8c28a899908bca31423030d4d0ea7203d625619b9f3657"
         },
         {
           "idCau": "chuong:28:cg:3:d#2",
@@ -567,38 +572,6 @@
           "idCau": "chuong:28:cg:1:e#1",
           "trich": "(e) Các sản phẩm được đề cập ở mục (a), (b), (c) hoặc (d) trên đây có thêm chất chống bụi hoặc chất màu để dễ nhận biết hoặc để đảm bảo an toàn miễn là sự pha thêm này không làm cho sản phẩm có công dụng đặc biệt ngoài công dụng thông thường của nó.",
           "vanTay": "aae6eb43bd1b30d06b84eba3a0fb8ca05ba4e01193f143df92d5c23a47344350"
-        }
-      ]
-    },
-    {
-      "id": "pb:chuong:28:1",
-      "nut": "chuong:28",
-      "loaiMoHo": "SOAT_5_LUAT_HE_THONG_CHUONG",
-      "cauHoi": "Soát 5 luật toàn Chương 28 (50 nhóm 28.01–28.53): 4 lỗi hệ thống trên DIEU_KIEN và NHOM cần Người đọc xử lý đồng bộ gồm (1) 146/146 tapDu thiếu tapDuNguon/tapDuTrich và nhiều dòng 'Loại khác' kéo ví dụ CGCT vào tapDu; (2) 14 nhóm 28.37–28.53 thiếu hoàn toàn DIEU_KIEN loại trừ cửa nhóm (ve:0, phu:true); (3) 0/50 nhóm có bản ghi GIAI_CHONG (cach:'TRU') cho dòng chứa chữ 'khác'; (4) 21 nhóm 28.11–28.36 lặp câu 'không giao thoa'/'không trùng' trong khongCanhTranh không có câu luật chứng minh rời nhau?",
-      "cachHieu": [
-        "Bản nháp hiện tại của Người đọc để tapDu không có tapDuNguon/tapDuTrich (146 bản ghi), đặt ví dụ CGCT vào tapDu của các dòng 'Loại khác', không viết DIEU_KIEN loại trừ cửa nhóm ở 14 nhóm 28.37–28.53, không có bản ghi GIAI_CHONG nào trong toàn chương và dùng câu mẫu 'không giao thoa' trên 890 mục khongCanhTranh.",
-        "Theo Bảng 5 Luật (Luật 1–5) và Quy tắc 1, Quy tắc 6, Chú giải 1–3 Chương 28: phải gỡ mọi tapDu thiếu câu luật loại trừ lẫn nhau và gỡ ví dụ cấp nhóm khỏi dòng 'Loại khác'; bổ sung đầy đủ DIEU_KIEN loại trừ ngoại nhóm (ve:0, phu:true) tại cửa mọi nhóm 4 số (đặc biệt 28.37–28.53); bổ sung GIAI_CHONG (cach:'TRU') kèm phu:true cho mọi dòng chứa chữ 'khác' so với anh em cùng cấp đứng trên; và thay mọi khẳng định 'không giao thoa' không có câu luật chứng minh trong khongCanhTranh bằng căn cứ nguyên văn."
-      ],
-      "canCu": [
-        {
-          "idCau": "gir:1#2",
-          "trich": "Để đảm bảo tính pháp lý, việc phân loại hàng hóa phải được xác định theo nội dung của từng nhóm và bất cứ chú giải của các Phần, Chương liên quan và theo các quy tắc dưới đây nếu các nhóm hoặc các Chú giải đó không có yêu cầu nào khác.",
-          "vanTay": "01e6f77fc0a68df3666a16eb266d9e5453224c559157297cff89c12abe485823"
-        },
-        {
-          "idCau": "gir:6#1",
-          "trich": "QUY TẮC 6 Để đảm bảo tính pháp lý, việc phân loại hàng hóa vào các phân nhóm của một nhóm phải được xác định phù hợp theo nội dung của từng phân nhóm và các chú giải phân nhóm có liên quan, và các Quy tắc trên với những sửa đổi về chi tiết cho thích hợp, trong điều kiện là chỉ có những phân nhóm cùng cấp độ mới so sánh được. ",
-          "vanTay": "dd10a2d3e5981dd721dfe60a247b5d74950d8980f2f6fca03843612011b9c258"
-        },
-        {
-          "idCau": "chuong:28:cg:1#1",
-          "trich": "1. Trừ khi có yêu cầu khác, các nhóm thuộc Chương này chỉ bao gồm:",
-          "vanTay": "c6d0e646cd87fb51f5425776dc8f8b1915ee2d57fd526b80e142323159637de5"
-        },
-        {
-          "idCau": "chuong:28:cg:3#1",
-          "trich": "3. Theo Chú giải 1 của Phần VI, Chương này không bao gồm:",
-          "vanTay": "903a6020eeeabd5279fb6d6c8521ab5a04d80294d0a627867044f956cfdfab75"
         }
       ]
     }
