@@ -4375,16 +4375,17 @@ for (const h of headings.filter((x) => dt.loadTable(x).verified === true)) {
 }
 
 // Khách bác đúng loại hàng bảng đã đọc, theo bất cứ tên gọi nào bảng biết, thì bảng phải nhận ra; bác chuyện khác hay nhắc lại tên hàng thì không.
+const bac = (dec, loi) => require('../lib/doc-tra-loi-bo-sung.js').khachBac(dt.cumBangDoc(dec), loi);
 for (const [h, thuocTinh, ten] of [['8708', 'partKind', 'xe tải'], ['8536', 'apparatusKind', '220V']]) {
   const cum = dt.loadTable(h).inputs.find((i) => i.attribute === thuocTinh); const sot = []; let dem = 0;
   for (const ds of Object.values(cum._detect)) for (const { raw, cjk } of ds) {
     const dec = dt.resolveHeading(h, { text: `${raw} ${ten}` }); if (cjk || dec.status !== 'RESOLVED' || dec.factSources[thuocTinh] !== 'detect') continue;
-    dem += 1; if (!dt.khachBacBang(dec, [`nhầm, hàng này không phải ${raw}`]) || dt.khachBacBang(dec, [`${raw} loại mới, không phải hàng cũ`])) sot.push(raw);
+    dem += 1; if (!bac(dec, [`nhầm, hàng này không phải ${raw}`]) || bac(dec, [`${raw} loại mới, không phải hàng cũ`])) sot.push(raw);
   }
   check(`bảng ${h}: khách nói "không phải <tên hàng>" thì nhận ra ở cả ${dem} cụm`, dem > 20 && sot.length === 0, sot.slice(0, 8).join(', '));
 }
 
-check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !dt.khachBacBang(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa']));
+check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !bac(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa']));
 
 if (failed) {
   console.error(`\n❌ ${failed} kiểm tra thất bại\n`);
