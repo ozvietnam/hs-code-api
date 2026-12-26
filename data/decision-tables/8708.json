@@ -10,12 +10,12 @@
   "ceoReviewNotesVi": [
     "Ca mở đầu: Tmall \"26款零跑A10纯电版底盘护板电池护板…\" (tấm ốp bảo vệ gầm/pin thép mangan, dập theo lỗ vít nguyên bản Leapmotor A10/A05). Động cơ chốt 8708.29.95 (thân xe) với bằng chứng yếu; CEO chỉ đạo nghiên cứu 8708.99.62 (bộ phận khung gầm, xe 87.03). Bảng này xếp tấm bảo vệ gầm bắt vào khung gầm → 8708.99.6x.",
     "GIẢ ĐỊNH cần CEO duyệt: (1) vehicleClass = 87.03 (ô tô con) khi hồ sơ không nói loại xe — hàng Taobao/Tmall/1688 phụ tùng chủ yếu cho ô tô con; mọi kết quả dựa giả định ghi factSources = assumed để chuyên viên thấy. (2) Vè xe / tai xe (翼子板, fender) → bodyOther 8708.29.95; chắn bùn (挡泥板, mud flap) → 8708.29.93 \"chắn bùn\". (3) Hộp số / cầu / két nước / ống xả / túi khí / vô lăng không nói rõ → giả định dạng hoàn chỉnh (assembled / radiator / silencerPipe / airbag complete / không túi khí).",
-    "tax.json chỉ có dòng lá 8 số, KHÔNG có dòng cha 3–5 gạch; tên nhóm con của 8708.40, 8708.50, 8708.70, 8708.92, 8708.99.6x suy từ AHTN 2022 (ghi trong noteVi từng luật) — CEO đối chiếu biểu thuế in trước khi bật verified.",
+    "26/12/2026: đã so cả 147 luật với dòng cha của biểu (data/luat-goc/bieu.jsonl), việc trước đây ghi là chờ đối chiếu. Sửa hai chỗ suy sai từ AHTN 2022: 8708.40, 8708.50 ghi ngược đã / chưa lắp ráp (16 luật); 8708.70 lệch loại (.1x là ốp đầu trục, .2x bánh xe đã lắp lốp, .3x chưa lắp lốp). Các chỗ khác khớp.",
     "Thuế lệch: 8708.29.95 ACFTA \"0 (-ID, PH, CN)\" (TQ không hưởng, MFN 15 %) vs 8708.99.62 ACFTA \"0 (-ID, PH, TH)\" (TQ 0 %). Phân định phải theo bản chất (bắt vào đâu), bảng KHÔNG được dùng để tối ưu thuế.",
     "Chế độ chạy: verified=false → classify/engine-loop chỉ TƯ VẤN (decisionAdvisory + cảnh báo + review khi khác mã), không ghi đè. Bật verified=true mới ghi đè như bảng 8536."
   ],
   "essenceTestVi": "Hàng là BỘ PHẬN GÌ của xe 87.01–87.05, GẮN VÀO ĐÂU và làm CHỨC NĂNG gì? (1) Thân vỏ / khoang xe — tấm nhìn thấy từ ngoài hoặc trong khoang (cửa, nắp ca pô, vè xe, ba đờ xốc, ốp cửa, tấm lót sàn, bậc lên xuống, che nắng, trang trí nội thất, chắn bùn, thanh chống ca pô) → Chú giải (B) → 8708.10 / 8708.21–.29 theo loại xe; (2) Khung gầm – hệ treo – truyền động – điều khiển — bắt vào khung gầm hoặc nằm trong hệ cơ khí (phanh, hộp số, cầu, bánh xe, giảm xóc, két nước, ống xả, ly hợp, vô lăng, túi khí, thùng nhiên liệu, bàn đạp, khay ắc quy, tấm hướng khí, khung gầm và TẤM BẢO VỆ GẦM / PIN / ĐỘNG CƠ bắt vào khung gầm, giá đỡ động cơ) → Chú giải (A), (C)–(O) → 8708.30–.99; (3) Bộ phận bên trong động cơ (84.09, 84.83), ắc quy (85.07), đèn (85.12), bơm/van/ổ bi (84.13/84.81/84.82), ghế (94.01), bu lông (73.18) → KHÔNG thuộc 87.08 (Chú giải 2 Phần XVII). Trong mỗi phân nhóm, dòng 8 số tách theo LOẠI XE (87.01 / 87.02 / 87.03 / 8704.10 / 87.04 / 87.05) và trạng thái lắp ráp / loại bộ phận.",
-  "sourceVi": "Biểu thuế 2026 nhóm 87.08 (data/tax.json chỉ có 119 dòng lá 8 số; tên dòng cha đối chiếu AHTN 2022 và nguyên văn các TB phân loại trong data/precedents.json): 8708.10 ba đờ xốc (.10 xe 87.01; .90 khác — TB 18590/18591/TB-CHQ cụm cản → 8708.10.90); 8708.21.00 dây đai an toàn; 8708.22 kính chắn gió / cửa sổ (.10 / .20 / .30 theo xe 87.01 / 87.03 / 87.02–87.04–87.05); 8708.29 bộ phận thân xe khác: bộ phận của cụm ốp cửa (.11 87.01; .15 đỡ tay trên cửa 87.03; .16 khác 87.03; .17 8704.10; .18 87.02 hoặc 87.04 khác; .19 khác), .20 bộ phận dây đai an toàn, loại khác (.92 87.01; 87.03: .93 phụ kiện trang trí nội thất (SEN) / chắn bùn, .94 thanh chống nắp ca pô, .95 loại khác — TB 4168/TB-TCHQ, 18595/TB-CHQ, 20233/TB-CHQ; 87.02/87.04: .96 / .97 / .98 — 3552/TCHQ-TXNK nắp thùng bán tải chở hàng → .98, chở người → .95; .99 khác); 8708.30 phanh (.10 87.01; 87.03: .21 phanh trống/đĩa/hơi, .29 khác; .30 phanh trống/đĩa/hơi 87.02/87.04; .90 khác); 8708.40 hộp số (đã lắp ráp .11 87.03 / .13 87.04–87.05 / .14 87.01 / .19; chưa lắp ráp .25 / .26 / .27 / .29; bộ phận .91 / .92 / .99); 8708.50 cầu (đã lắp ráp .11 / .13 / .15 / .19; chưa lắp ráp .25 / .26 / .27 / .29; bộ phận: bánh răng vành khăn & quả dứa (SEN) .91 / .94 / .96, khác .92 / .95 / .99); 8708.70 bánh xe (đĩa bánh .15–.19; nắp trục .21–.29; bánh xe hoàn chỉnh .31–.39, .33 xe tự đổ >45 tấn (SEN); khác .95–.99); 8708.80 hệ treo (giảm xóc .15–.19; khác .91–.99); 8708.91 két nước (.15–.19; bộ phận .91, nút xả (SEN) .93 / .94, khác .95 / .99 — TB 1008, 1009/TB-TCHQ); 8708.92 ống xả (.10 87.01; .20 87.03; .51/.52 và .61/.62 ống xả & giảm thanh / bộ phận (SEN) theo xe; .90); 8708.93 ly hợp (.50 / .60 / .70 / .90); 8708.94 vô lăng (có túi khí .11 / .19; khác .94 / .95 / .99); 8708.95 túi khí (.10 hoàn chỉnh; .90 bộ phận); 8708.99 khác: 87.01 (.11 thùng nhiên liệu chưa lắp ráp; khung giá đỡ động cơ; .19 khác), \"Dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04\" (nguyên văn TB 3988/TB-TCHQ): thùng nhiên liệu .21 / .24 nửa dưới–nắp–ống dẫn–đai (SEN) / .25 khác (SEN); .30 bàn đạp ga/phanh/côn; .40 giá đỡ – khay ắc quy; .50 tấm hướng luồng khí tản nhiệt (SEN); .61 / .62 / .63 theo xe 87.02 / 87.03 / 87.04 (nhóm 4 gạch suy từ AHTN 2022: khung gầm và bộ phận khung gầm — TB 8017/TB-TCHQ tấm đệm thép bộ phận khung xe → 8708.99.62); .70 khung giá đỡ động cơ; .80 loại khác (TB 3988/TB-TCHQ pách đỡ vi sai); loại khác (87.05): .91 / .99. Chú giải HS 87.08 (A) khung gầm và phụ tùng đi kèm, (B) thân xe và phụ kiện, (C)–(O) các hệ cơ khí (data/luat-goc/nhom.jsonl#8708, data/so-tay/8708.json). GIẢ ĐỊNH (assumeIfUnknown, chờ CEO duyệt): vehicleClass = 8703; gearboxState/axleState = assembled; wheelPartKind = completeWheel; radiatorPartKind = radiator; exhaustKind = silencerPipe; steeringAirbag = no; airbagComplete = yes; fuelTankState = assembled; fuelTankPartKind = tank; crownWheelPinion = no.",
+  "sourceVi": "Biểu thuế 2026 nhóm 87.08 (dòng cha: data/luat-goc/bieu.jsonl; ví dụ: thông báo phân loại trong data/precedents.json): 8708.10 ba đờ xốc (.10 xe 87.01; .90 khác — TB 18590/18591/TB-CHQ cụm cản → 8708.10.90); 8708.21.00 dây đai an toàn; 8708.22 kính chắn gió / cửa sổ (.10 / .20 / .30 theo xe 87.01 / 87.03 / 87.02–87.04–87.05); 8708.29 bộ phận thân xe khác: bộ phận của cụm ốp cửa (.11 87.01; .15 đỡ tay trên cửa 87.03; .16 khác 87.03; .17 8704.10; .18 87.02 hoặc 87.04 khác; .19 khác), .20 bộ phận dây đai an toàn, loại khác (.92 87.01; 87.03: .93 phụ kiện trang trí nội thất (SEN) / chắn bùn, .94 thanh chống nắp ca pô, .95 loại khác — TB 4168/TB-TCHQ, 18595/TB-CHQ, 20233/TB-CHQ; 87.02/87.04: .96 / .97 / .98 — 3552/TCHQ-TXNK nắp thùng bán tải chở hàng → .98, chở người → .95; .99 khác); 8708.30 phanh (.10 87.01; 87.03: .21 phanh trống/đĩa/hơi, .29 khác; .30 phanh trống/đĩa/hơi 87.02/87.04; .90 khác); 8708.40 hộp số (chưa lắp ráp .11 87.03 / .13 87.04–87.05 / .14 87.01 / .19; đã lắp ráp .25 87.01 / .26 87.03 / .27 87.04–87.05 / .29; bộ phận .91 / .92 / .99); 8708.50 cầu (chưa lắp ráp .11 / .13 / .15 / .19; đã lắp ráp .25 / .26 / .27 / .29; bộ phận: bánh răng vành khăn & quả dứa (SEN) .91 / .94 / .96, khác .92 / .95 / .99); 8708.70 bánh xe (ốp đầu trục .15–.19; đã lắp lốp .21–.29; chưa lắp lốp .31–.39, .33 xe tự đổ >45 tấn (SEN); khác .95–.99); 8708.80 hệ treo (giảm xóc .15–.19; khác .91–.99); 8708.91 két nước (.15–.19; bộ phận .91, nút xả (SEN) .93 / .94, khác .95 / .99 — TB 1008, 1009/TB-TCHQ); 8708.92 ống xả (.10 87.01; .20 87.03; .51/.52 và .61/.62 ống xả & giảm thanh / bộ phận (SEN) theo xe; .90); 8708.93 ly hợp (.50 / .60 / .70 / .90); 8708.94 vô lăng (có túi khí .11 / .19; khác .94 / .95 / .99); 8708.95 túi khí (.10 hoàn chỉnh; .90 bộ phận); 8708.99 khác: 87.01 (.11 thùng nhiên liệu chưa lắp ráp; khung giá đỡ động cơ; .19 khác), \"Dùng cho xe thuộc nhóm 87.02, 87.03 hoặc 87.04\" (nguyên văn TB 3988/TB-TCHQ): thùng nhiên liệu .21 / .24 nửa dưới–nắp–ống dẫn–đai (SEN) / .25 khác (SEN); .30 bàn đạp ga/phanh/côn; .40 giá đỡ – khay ắc quy; .50 tấm hướng luồng khí tản nhiệt (SEN); .61 / .62 / .63 theo xe 87.02 / 87.03 / 87.04 (nhóm 4 gạch suy từ AHTN 2022: khung gầm và bộ phận khung gầm — TB 8017/TB-TCHQ tấm đệm thép bộ phận khung xe → 8708.99.62); .70 khung giá đỡ động cơ; .80 loại khác (TB 3988/TB-TCHQ pách đỡ vi sai); loại khác (87.05): .91 / .99. Chú giải HS 87.08 (A) khung gầm và phụ tùng đi kèm, (B) thân xe và phụ kiện, (C)–(O) các hệ cơ khí (data/luat-goc/nhom.jsonl#8708, data/so-tay/8708.json). GIẢ ĐỊNH (assumeIfUnknown, chờ CEO duyệt): vehicleClass = 8703; gearboxState/axleState = assembled; radiatorPartKind = radiator; exhaustKind = silencerPipe; steeringAirbag = no; airbagComplete = yes; fuelTankState = assembled; fuelTankPartKind = tank; crownWheelPinion = no.",
   "inputs": [
     {
       "attribute": "partKind",
@@ -300,6 +300,7 @@
           "驱动桥"
         ],
         "roadWheel": [
+          "ốp đầu trục bánh xe",
           "bánh xe",
           "mâm xe",
           "mâm đúc",
@@ -1010,32 +1011,63 @@
       "attribute": "wheelPartKind",
       "type": "enum",
       "labelVi": "Loại bộ phận bánh xe",
-      "questionVi": "Hàng là đĩa bánh xe (centre disc); nắp trục / chụp mâm (hub cap); bánh xe hoàn chỉnh — mâm, vành, có hoặc không lắp lốp; hay bộ phận/phụ kiện khác của bánh xe (nan hoa, vòng cân bằng, ốp vành…)?",
+      "questionVi": "Hàng là bánh xe đã lắp lốp; bánh xe chưa lắp lốp (mâm, vành, la-zăng); ốp đầu trục / chụp mâm (hub cap); hay bộ phận khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng…)?",
       "domain": [
-        "centreDisc",
+        "wheelWithTyre",
+        "wheelNoTyre",
         "hubCap",
-        "completeWheel",
         "otherWheelPart"
       ],
-      "assumeIfUnknown": "completeWheel",
       "optionsVi": {
-        "centreDisc": "Đĩa bánh xe (centre disc)",
-        "hubCap": "Nắp trục bánh xe / chụp mâm (hub cap)",
-        "completeWheel": "Bánh xe hoàn chỉnh — mâm, vành, la-zăng (có hoặc không lốp)",
-        "otherWheelPart": "Bộ phận / phụ kiện khác của bánh xe"
+        "wheelWithTyre": "Bánh xe đã lắp lốp",
+        "wheelNoTyre": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng)",
+        "hubCap": "Ốp đầu trục bánh xe / chụp mâm (hub cap)",
+        "otherWheelPart": "Bộ phận khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng)"
       },
       "detect": {
-        "centreDisc": [
-          "đĩa bánh xe",
-          "đĩa mâm",
-          "centre disc",
-          "center disc",
-          "wheel disc",
-          "轮辐",
-          "轮辐盘",
-          "轮盘"
+        "wheelWithTyre": [
+          "đã lắp lốp",
+          "đã được lắp lốp",
+          "có lốp",
+          "kèm lốp",
+          "with tyre",
+          "with tire",
+          "带轮胎"
+        ],
+        "wheelNoTyre": [
+          "chưa lắp lốp",
+          "chưa được lắp lốp",
+          "chưa có lốp",
+          "chưa kèm lốp",
+          "chưa đi kèm lốp",
+          "không đi kèm lốp",
+          "không có lốp",
+          "không kèm lốp",
+          "không lốp",
+          "without tyre",
+          "without tire",
+          "不带轮胎",
+          "未带轮胎",
+          "mâm xe",
+          "mâm đúc",
+          "mâm hợp kim",
+          "vành xe",
+          "la zăng",
+          "lazang",
+          "vành bánh xe",
+          "wheel rim",
+          "alloy wheel",
+          "steel wheel",
+          "rim",
+          "轮毂",
+          "轮圈",
+          "钢圈",
+          "轮辋",
+          "铝合金轮毂",
+          "钢制轮毂"
         ],
         "hubCap": [
+          "ốp đầu trục bánh xe",
           "nắp trục bánh xe",
           "chụp mâm",
           "nắp chụp mâm",
@@ -1053,30 +1085,14 @@
           "轮盖",
           "轮毂装饰盖"
         ],
-        "completeWheel": [
-          "bánh xe",
-          "mâm xe",
-          "mâm đúc",
-          "mâm hợp kim",
-          "vành xe",
-          "la zăng",
-          "lazang",
-          "vành bánh xe",
-          "bánh xe có lốp",
-          "road wheel",
-          "wheel rim",
-          "alloy wheel",
-          "steel wheel",
-          "rim",
-          "轮毂",
-          "轮圈",
-          "钢圈",
-          "轮辋",
-          "铝合金轮毂",
-          "钢制轮毂",
-          "车轮总成"
-        ],
         "otherWheelPart": [
+          "đĩa bánh xe",
+          "centre disc",
+          "center disc",
+          "wheel disc",
+          "轮辐",
+          "轮辐盘",
+          "轮盘",
           "nan hoa",
           "vòng cân bằng",
           "ốp vành",
@@ -2010,11 +2026,11 @@
         "gearboxState": "assembled",
         "vehicleClass": "8703"
       },
-      "hs": "87084011",
+      "hs": "87084026",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe thuộc nhóm 87.03 (ô tô con) → 8708.40.11.",
-      "source": "Biểu thuế 2026 dòng 8708.40.11 \"Dùng cho xe thuộc nhóm 87.03\"",
-      "noteVi": "Tên nhóm 3 gạch \"Đã lắp ráp / Chưa lắp ráp / Bộ phận\" suy từ AHTN 2022 (tax.json không có dòng cha) — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe thuộc nhóm 87.03 (ô tô con) → 8708.40.26.",
+      "source": "Biểu thuế 2026 dòng 8708.40.26 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-assembled-870410-8704-8705",
@@ -2030,11 +2046,11 @@
           ]
         }
       },
-      "hs": "87084013",
+      "hs": "87084027",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.40.13.",
-      "source": "Biểu thuế 2026 dòng 8708.40.13 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\"",
-      "noteVi": "Tên nhóm 3 gạch \"Đã lắp ráp / Chưa lắp ráp / Bộ phận\" suy từ AHTN 2022 (tax.json không có dòng cha) — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.40.27.",
+      "source": "Biểu thuế 2026 dòng 8708.40.27 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-assembled-8701",
@@ -2044,11 +2060,11 @@
         "gearboxState": "assembled",
         "vehicleClass": "8701"
       },
-      "hs": "87084014",
+      "hs": "87084025",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.40.14.",
-      "source": "Biểu thuế 2026 dòng 8708.40.14 \"Dùng cho xe thuộc nhóm 87.01\"",
-      "noteVi": "Tên nhóm 3 gạch \"Đã lắp ráp / Chưa lắp ráp / Bộ phận\" suy từ AHTN 2022 (tax.json không có dòng cha) — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.40.25.",
+      "source": "Biểu thuế 2026 dòng 8708.40.25 \"Dùng cho xe thuộc nhóm 87.01\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-assembled-8702",
@@ -2058,11 +2074,11 @@
         "gearboxState": "assembled",
         "vehicleClass": "8702"
       },
-      "hs": "87084019",
+      "hs": "87084029",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.40.19.",
-      "source": "Biểu thuế 2026 dòng 8708.40.19 \"Loại khác\"",
-      "noteVi": "Tên nhóm 3 gạch \"Đã lắp ráp / Chưa lắp ráp / Bộ phận\" suy từ AHTN 2022 (tax.json không có dòng cha) — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Hộp số đã lắp ráp (Chú giải (D)), xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.40.29.",
+      "source": "Biểu thuế 2026 dòng 8708.40.29 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-unassembled-8701",
@@ -2072,10 +2088,11 @@
         "gearboxState": "unassembled",
         "vehicleClass": "8701"
       },
-      "hs": "87084025",
+      "hs": "87084014",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.40.25.",
-      "source": "Biểu thuế 2026 dòng 8708.40.25 \"Dùng cho xe thuộc nhóm 87.01\""
+      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.40.14.",
+      "source": "Biểu thuế 2026 dòng 8708.40.14 \"Dùng cho xe thuộc nhóm 87.01\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, chưa lắp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-unassembled-8703",
@@ -2085,10 +2102,11 @@
         "gearboxState": "unassembled",
         "vehicleClass": "8703"
       },
-      "hs": "87084026",
+      "hs": "87084011",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe thuộc nhóm 87.03 (ô tô con) → 8708.40.26.",
-      "source": "Biểu thuế 2026 dòng 8708.40.26 \"Dùng cho xe thuộc nhóm 87.03\""
+      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe thuộc nhóm 87.03 (ô tô con) → 8708.40.11.",
+      "source": "Biểu thuế 2026 dòng 8708.40.11 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, chưa lắp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-unassembled-870410-8704-8705",
@@ -2104,10 +2122,11 @@
           ]
         }
       },
-      "hs": "87084027",
+      "hs": "87084013",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.40.27.",
-      "source": "Biểu thuế 2026 dòng 8708.40.27 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\""
+      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.40.13.",
+      "source": "Biểu thuế 2026 dòng 8708.40.13 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, chưa lắp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-unassembled-8702",
@@ -2117,10 +2136,11 @@
         "gearboxState": "unassembled",
         "vehicleClass": "8702"
       },
-      "hs": "87084029",
+      "hs": "87084019",
       "gir": "GIR 6",
-      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.40.29.",
-      "source": "Biểu thuế 2026 dòng 8708.40.29 \"Loại khác\""
+      "reasonVi": "Hộp số chưa lắp ráp (dạng linh kiện rời), xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.40.19.",
+      "source": "Biểu thuế 2026 dòng 8708.40.19 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Hộp số, chưa lắp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-gearbox-part-8701",
@@ -2176,11 +2196,11 @@
         "axleState": "assembled",
         "vehicleClass": "8703"
       },
-      "hs": "87085011",
+      "hs": "87085026",
       "gir": "GIR 6",
-      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe thuộc nhóm 87.03 (ô tô con) → 8708.50.11.",
-      "source": "Biểu thuế 2026 dòng 8708.50.11 \"Dùng cho xe thuộc nhóm 87.03\"",
-      "noteVi": "Thứ tự nhóm 3 gạch (.11–.19 đã lắp ráp, .25–.29 chưa lắp ráp, .91–.99 bộ phận) suy theo cấu trúc 8708.40 của AHTN 2022 — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe thuộc nhóm 87.03 (ô tô con) → 8708.50.26.",
+      "source": "Biểu thuế 2026 dòng 8708.50.26 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-assembled-870410-8704-8705",
@@ -2196,11 +2216,11 @@
           ]
         }
       },
-      "hs": "87085013",
+      "hs": "87085027",
       "gir": "GIR 6",
-      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.50.13.",
-      "source": "Biểu thuế 2026 dòng 8708.50.13 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\"",
-      "noteVi": "Thứ tự nhóm 3 gạch (.11–.19 đã lắp ráp, .25–.29 chưa lắp ráp, .91–.99 bộ phận) suy theo cấu trúc 8708.40 của AHTN 2022 — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.50.27.",
+      "source": "Biểu thuế 2026 dòng 8708.50.27 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\"",
+      "noteVi": "Dòng cha của biểu: \"Đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-assembled-8701",
@@ -2210,11 +2230,11 @@
         "axleState": "assembled",
         "vehicleClass": "8701"
       },
-      "hs": "87085015",
+      "hs": "87085025",
       "gir": "GIR 6",
-      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.50.15.",
-      "source": "Biểu thuế 2026 dòng 8708.50.15 \"Dùng cho xe thuộc nhóm 87.01\"",
-      "noteVi": "Thứ tự nhóm 3 gạch (.11–.19 đã lắp ráp, .25–.29 chưa lắp ráp, .91–.99 bộ phận) suy theo cấu trúc 8708.40 của AHTN 2022 — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.50.25.",
+      "source": "Biểu thuế 2026 dòng 8708.50.25 \"Dùng cho xe thuộc nhóm 87.01\"",
+      "noteVi": "Dòng cha của biểu: \"Đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-assembled-8702",
@@ -2224,11 +2244,11 @@
         "axleState": "assembled",
         "vehicleClass": "8702"
       },
-      "hs": "87085019",
+      "hs": "87085029",
       "gir": "GIR 6",
-      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.50.19.",
-      "source": "Biểu thuế 2026 dòng 8708.50.19 \"Loại khác\"",
-      "noteVi": "Thứ tự nhóm 3 gạch (.11–.19 đã lắp ráp, .25–.29 chưa lắp ráp, .91–.99 bộ phận) suy theo cấu trúc 8708.40 của AHTN 2022 — CEO đối chiếu biểu thuế in."
+      "reasonVi": "Cầu chủ động có bộ vi sai / cầu bị động đã lắp ráp (Chú giải (E)), xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.50.29.",
+      "source": "Biểu thuế 2026 dòng 8708.50.29 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Đã lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-unassembled-8701",
@@ -2238,10 +2258,11 @@
         "axleState": "unassembled",
         "vehicleClass": "8701"
       },
-      "hs": "87085025",
+      "hs": "87085015",
       "gir": "GIR 6",
-      "reasonVi": "Cầu / trục chưa lắp ráp, xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.50.25.",
-      "source": "Biểu thuế 2026 dòng 8708.50.25 \"Dùng cho xe thuộc nhóm 87.01\""
+      "reasonVi": "Cầu / trục chưa lắp ráp, xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.50.15.",
+      "source": "Biểu thuế 2026 dòng 8708.50.15 \"Dùng cho xe thuộc nhóm 87.01\"",
+      "noteVi": "Dòng cha của biểu: \"Chưa lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-unassembled-8703",
@@ -2251,10 +2272,11 @@
         "axleState": "unassembled",
         "vehicleClass": "8703"
       },
-      "hs": "87085026",
+      "hs": "87085011",
       "gir": "GIR 6",
-      "reasonVi": "Cầu / trục chưa lắp ráp, xe thuộc nhóm 87.03 (ô tô con) → 8708.50.26.",
-      "source": "Biểu thuế 2026 dòng 8708.50.26 \"Dùng cho xe thuộc nhóm 87.03\""
+      "reasonVi": "Cầu / trục chưa lắp ráp, xe thuộc nhóm 87.03 (ô tô con) → 8708.50.11.",
+      "source": "Biểu thuế 2026 dòng 8708.50.11 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Chưa lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-unassembled-870410-8704-8705",
@@ -2270,10 +2292,11 @@
           ]
         }
       },
-      "hs": "87085027",
+      "hs": "87085013",
       "gir": "GIR 6",
-      "reasonVi": "Cầu / trục chưa lắp ráp, xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.50.27.",
-      "source": "Biểu thuế 2026 dòng 8708.50.27 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\""
+      "reasonVi": "Cầu / trục chưa lắp ráp, xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 / xe chuyên dùng thuộc nhóm 87.05 → 8708.50.13.",
+      "source": "Biểu thuế 2026 dòng 8708.50.13 \"Dùng cho xe thuộc nhóm 87.04 hoặc 87.05\"",
+      "noteVi": "Dòng cha của biểu: \"Chưa lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-unassembled-8702",
@@ -2283,10 +2306,11 @@
         "axleState": "unassembled",
         "vehicleClass": "8702"
       },
-      "hs": "87085029",
+      "hs": "87085019",
       "gir": "GIR 6",
-      "reasonVi": "Cầu / trục chưa lắp ráp, xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.50.29.",
-      "source": "Biểu thuế 2026 dòng 8708.50.29 \"Loại khác\""
+      "reasonVi": "Cầu / trục chưa lắp ráp, xe thuộc nhóm 87.02 (xe chở ≥10 người) → 8708.50.19.",
+      "source": "Biểu thuế 2026 dòng 8708.50.19 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Chưa lắp ráp hoàn chỉnh\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-axle-part-8701-crown",
@@ -2387,81 +2411,6 @@
       "source": "Biểu thuế 2026 dòng 8708.50.99 \"Loại khác\""
     },
     {
-      "id": "r-wheel-disc-8701",
-      "priority": 50,
-      "when": {
-        "partKind": "roadWheel",
-        "wheelPartKind": "centreDisc",
-        "vehicleClass": "8701"
-      },
-      "hs": "87087015",
-      "gir": "GIR 6",
-      "reasonVi": "Đĩa bánh xe (centre disc), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.15.",
-      "source": "Biểu thuế 2026 dòng 8708.70.15 \"Dùng cho xe thuộc nhóm 87.01\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
-    },
-    {
-      "id": "r-wheel-disc-8703",
-      "priority": 50,
-      "when": {
-        "partKind": "roadWheel",
-        "wheelPartKind": "centreDisc",
-        "vehicleClass": "8703"
-      },
-      "hs": "87087016",
-      "gir": "GIR 6",
-      "reasonVi": "Đĩa bánh xe (centre disc), xe thuộc nhóm 87.03 (ô tô con) → 8708.70.16.",
-      "source": "Biểu thuế 2026 dòng 8708.70.16 \"Dùng cho xe thuộc nhóm 87.03\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
-    },
-    {
-      "id": "r-wheel-disc-870410",
-      "priority": 50,
-      "when": {
-        "partKind": "roadWheel",
-        "wheelPartKind": "centreDisc",
-        "vehicleClass": "870410"
-      },
-      "hs": "87087017",
-      "gir": "GIR 6",
-      "reasonVi": "Đĩa bánh xe (centre disc), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 → 8708.70.17.",
-      "source": "Biểu thuế 2026 dòng 8708.70.17 \"Dùng cho xe thuộc phân nhóm 8704.10\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
-    },
-    {
-      "id": "r-wheel-disc-8702-8704",
-      "priority": 50,
-      "when": {
-        "partKind": "roadWheel",
-        "wheelPartKind": "centreDisc",
-        "vehicleClass": {
-          "in": [
-            "8702",
-            "8704"
-          ]
-        }
-      },
-      "hs": "87087018",
-      "gir": "GIR 6",
-      "reasonVi": "Đĩa bánh xe (centre disc), xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tải khác thuộc nhóm 87.04 → 8708.70.18.",
-      "source": "Biểu thuế 2026 dòng 8708.70.18 \"Loại khác\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
-    },
-    {
-      "id": "r-wheel-disc-8705",
-      "priority": 50,
-      "when": {
-        "partKind": "roadWheel",
-        "wheelPartKind": "centreDisc",
-        "vehicleClass": "8705"
-      },
-      "hs": "87087019",
-      "gir": "GIR 6",
-      "reasonVi": "Đĩa bánh xe (centre disc), xe chuyên dùng thuộc nhóm 87.05 → 8708.70.19.",
-      "source": "Biểu thuế 2026 dòng 8708.70.19 \"Loại khác\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
-    },
-    {
       "id": "r-wheel-hubcap-8701",
       "priority": 50,
       "when": {
@@ -2469,11 +2418,11 @@
         "wheelPartKind": "hubCap",
         "vehicleClass": "8701"
       },
-      "hs": "87087021",
+      "hs": "87087015",
       "gir": "GIR 6",
-      "reasonVi": "Nắp trục / chụp mâm bánh xe (hub cap), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.21.",
-      "source": "Biểu thuế 2026 dòng 8708.70.21 \"Dùng cho xe thuộc nhóm 87.01\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
+      "reasonVi": "Ốp đầu trục bánh xe / chụp mâm (hub cap), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.15.",
+      "source": "Biểu thuế 2026 dòng 8708.70.15 \"Dùng cho xe thuộc nhóm 87.01\"",
+      "noteVi": "Dòng cha của biểu: \"Ốp đầu trục bánh xe\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-wheel-hubcap-8703",
@@ -2483,14 +2432,28 @@
         "wheelPartKind": "hubCap",
         "vehicleClass": "8703"
       },
-      "hs": "87087022",
+      "hs": "87087016",
       "gir": "GIR 6",
-      "reasonVi": "Nắp trục / chụp mâm bánh xe (hub cap), xe thuộc nhóm 87.03 (ô tô con) → 8708.70.22.",
-      "source": "Biểu thuế 2026 dòng 8708.70.22 \"Dùng cho xe thuộc nhóm 87.03\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
+      "reasonVi": "Ốp đầu trục bánh xe / chụp mâm (hub cap), xe thuộc nhóm 87.03 (ô tô con) → 8708.70.16.",
+      "source": "Biểu thuế 2026 dòng 8708.70.16 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Ốp đầu trục bánh xe\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-hubcap-8702-870410-8704",
+      "id": "r-wheel-hubcap-870410",
+      "priority": 50,
+      "when": {
+        "partKind": "roadWheel",
+        "wheelPartKind": "hubCap",
+        "vehicleClass": "870410"
+      },
+      "hs": "87087017",
+      "gir": "GIR 6",
+      "reasonVi": "Ốp đầu trục bánh xe / chụp mâm (hub cap), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 → 8708.70.17.",
+      "source": "Biểu thuế 2026 dòng 8708.70.17 \"Dùng cho xe thuộc phân nhóm 8704.10\"",
+      "noteVi": "Dòng cha của biểu: \"Ốp đầu trục bánh xe\" (data/luat-goc/bieu.jsonl)."
+    },
+    {
+      "id": "r-wheel-hubcap-8702-8704",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
@@ -2498,16 +2461,15 @@
         "vehicleClass": {
           "in": [
             "8702",
-            "870410",
             "8704"
           ]
         }
       },
-      "hs": "87087023",
+      "hs": "87087018",
       "gir": "GIR 6",
-      "reasonVi": "Nắp trục / chụp mâm bánh xe (hub cap), xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 → 8708.70.23.",
-      "source": "Biểu thuế 2026 dòng 8708.70.23 \"Dùng cho xe thuộc nhóm 87.02 hoặc 87.04 (trừ phân nhóm 8704.10)\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
+      "reasonVi": "Ốp đầu trục bánh xe / chụp mâm (hub cap), xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tải khác thuộc nhóm 87.04 → 8708.70.18.",
+      "source": "Biểu thuế 2026 dòng 8708.70.18 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Ốp đầu trục bánh xe\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-wheel-hubcap-8705",
@@ -2517,73 +2479,142 @@
         "wheelPartKind": "hubCap",
         "vehicleClass": "8705"
       },
-      "hs": "87087029",
+      "hs": "87087019",
       "gir": "GIR 6",
-      "reasonVi": "Nắp trục / chụp mâm bánh xe (hub cap), xe chuyên dùng thuộc nhóm 87.05 → 8708.70.29.",
-      "source": "Biểu thuế 2026 dòng 8708.70.29 \"Loại khác\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
+      "reasonVi": "Ốp đầu trục bánh xe / chụp mâm (hub cap), xe chuyên dùng thuộc nhóm 87.05 → 8708.70.19.",
+      "source": "Biểu thuế 2026 dòng 8708.70.19 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Ốp đầu trục bánh xe\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-complete-8701",
+      "id": "r-wheel-with-tyre-8701",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
-        "wheelPartKind": "completeWheel",
+        "wheelPartKind": "wheelWithTyre",
+        "vehicleClass": "8701"
+      },
+      "hs": "87087021",
+      "gir": "GIR 6",
+      "reasonVi": "Bánh xe đã lắp lốp, xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.21.",
+      "source": "Biểu thuế 2026 dòng 8708.70.21 \"Dùng cho xe thuộc nhóm 87.01\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe đã được lắp lốp\" (data/luat-goc/bieu.jsonl)."
+    },
+    {
+      "id": "r-wheel-with-tyre-8703",
+      "priority": 50,
+      "when": {
+        "partKind": "roadWheel",
+        "wheelPartKind": "wheelWithTyre",
+        "vehicleClass": "8703"
+      },
+      "hs": "87087022",
+      "gir": "GIR 6",
+      "reasonVi": "Bánh xe đã lắp lốp, xe thuộc nhóm 87.03 (ô tô con) → 8708.70.22.",
+      "source": "Biểu thuế 2026 dòng 8708.70.22 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe đã được lắp lốp\" (data/luat-goc/bieu.jsonl)."
+    },
+    {
+      "id": "r-wheel-with-tyre-8702-8704",
+      "priority": 50,
+      "when": {
+        "partKind": "roadWheel",
+        "wheelPartKind": "wheelWithTyre",
+        "vehicleClass": {
+          "in": [
+            "8702",
+            "8704"
+          ]
+        }
+      },
+      "hs": "87087023",
+      "gir": "GIR 6",
+      "reasonVi": "Bánh xe đã lắp lốp, xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tải khác thuộc nhóm 87.04 → 8708.70.23.",
+      "source": "Biểu thuế 2026 dòng 8708.70.23 \"Dùng cho xe thuộc nhóm 87.02 hoặc 87.04 (trừ phân nhóm 8704.10)\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe đã được lắp lốp\" (data/luat-goc/bieu.jsonl)."
+    },
+    {
+      "id": "r-wheel-with-tyre-870410-8705",
+      "priority": 50,
+      "when": {
+        "partKind": "roadWheel",
+        "wheelPartKind": "wheelWithTyre",
+        "vehicleClass": {
+          "in": [
+            "870410",
+            "8705"
+          ]
+        }
+      },
+      "hs": "87087029",
+      "gir": "GIR 6",
+      "reasonVi": "Bánh xe đã lắp lốp, xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe chuyên dùng thuộc nhóm 87.05 → 8708.70.29.",
+      "source": "Biểu thuế 2026 dòng 8708.70.29 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe đã được lắp lốp\" (data/luat-goc/bieu.jsonl)."
+    },
+    {
+      "id": "r-wheel-no-tyre-8701",
+      "priority": 50,
+      "when": {
+        "partKind": "roadWheel",
+        "wheelPartKind": "wheelNoTyre",
         "vehicleClass": "8701"
       },
       "hs": "87087031",
       "gir": "GIR 6",
-      "reasonVi": "Bánh xe hoàn chỉnh (mâm / vành, có hoặc không lắp lốp) cho xe 87.01 → 8708.70.31.",
+      "reasonVi": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.31.",
       "source": "Biểu thuế 2026 dòng 8708.70.31 \"Dùng cho xe thuộc nhóm 87.01\"",
-      "noteVi": "Tên 4 nhóm 3 gạch của 8708.70 (đĩa bánh xe / nắp trục bánh xe / bánh xe hoàn chỉnh có hoặc không có lốp / loại khác) suy từ AHTN 2022 — tax.json không có dòng cha. CEO đối chiếu biểu thuế in trước khi duyệt. Dòng 8708.99.xx (và 8708.22/8708.70) đi kèm cột \"cs\" biểu thuế: Chứng nhận chất lượng ATKT và BVMT sau TQ, trước khi đưa ra thị trường (12/2022/TT-BGTVT và 62/2024/TT-BGTVT) — nhân viên phải kiểm nghĩa vụ chứng nhận khi khai."
+      "noteVi": "Dòng cha của biểu: \"Bánh xe chưa được lắp lốp\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-complete-8703",
+      "id": "r-wheel-no-tyre-8703",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
-        "wheelPartKind": "completeWheel",
+        "wheelPartKind": "wheelNoTyre",
         "vehicleClass": "8703"
       },
       "hs": "87087032",
       "gir": "GIR 6",
-      "reasonVi": "Bánh xe hoàn chỉnh cho xe 87.03 → 8708.70.32.",
-      "source": "Biểu thuế 2026 dòng 8708.70.32 \"Dùng cho xe thuộc nhóm 87.03\""
+      "reasonVi": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng), xe thuộc nhóm 87.03 (ô tô con) → 8708.70.32.",
+      "source": "Biểu thuế 2026 dòng 8708.70.32 \"Dùng cho xe thuộc nhóm 87.03\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe chưa được lắp lốp\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-complete-dumper45",
+      "id": "r-wheel-no-tyre-870410-over45t",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
-        "wheelPartKind": "completeWheel",
+        "wheelPartKind": "wheelNoTyre",
         "vehicleClass": "870410",
         "dumperOver45t": "yes"
       },
       "hs": "87087033",
       "gir": "GIR 6",
-      "reasonVi": "Bánh xe cho xe tự đổ chạy ngoài đường quốc lộ, khối lượng toàn bộ theo thiết kế trên 45 tấn (SEN) → 8708.70.33.",
-      "source": "Biểu thuế 2026 dòng 8708.70.33 \"Dùng cho xe tự đổ được thiết kế để sử dụng trên các loại đường không phải đường quốc lộ có khối lượng toàn bộ theo thiết kế (SEN) trên 45 tấn\""
+      "reasonVi": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10, khối lượng toàn bộ theo thiết kế trên 45 tấn (SEN) → 8708.70.33.",
+      "source": "Biểu thuế 2026 dòng 8708.70.33 \"Dùng cho xe tự đổ được thiết kế để sử dụng trên các loại đường không phải đường quốc lộ có khối lượng toàn bộ theo thiết kế (SEN) trên 45 tấn\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe chưa được lắp lốp\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-complete-dumper-le45",
+      "id": "r-wheel-no-tyre-870410-le45t",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
-        "wheelPartKind": "completeWheel",
+        "wheelPartKind": "wheelNoTyre",
         "vehicleClass": "870410",
         "dumperOver45t": "no"
       },
       "hs": "87087034",
       "gir": "GIR 6",
-      "reasonVi": "Bánh xe cho xe tự đổ ≤45 tấn (\"xe khác thuộc nhóm 87.04\") → 8708.70.34.",
-      "source": "Biểu thuế 2026 dòng 8708.70.34 \"Dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04\""
+      "reasonVi": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng), xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10, không quá 45 tấn → 8708.70.34.",
+      "source": "Biểu thuế 2026 dòng 8708.70.34 \"Dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe chưa được lắp lốp\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-complete-8702-8704",
+      "id": "r-wheel-no-tyre-8702-8704",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
-        "wheelPartKind": "completeWheel",
+        "wheelPartKind": "wheelNoTyre",
         "vehicleClass": {
           "in": [
             "8702",
@@ -2593,21 +2624,23 @@
       },
       "hs": "87087034",
       "gir": "GIR 6",
-      "reasonVi": "Bánh xe hoàn chỉnh cho xe 87.02 hoặc xe khác thuộc 87.04 → 8708.70.34.",
-      "source": "Biểu thuế 2026 dòng 8708.70.34 \"Dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04\""
+      "reasonVi": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng), xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tải khác thuộc nhóm 87.04 → 8708.70.34.",
+      "source": "Biểu thuế 2026 dòng 8708.70.34 \"Dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe chưa được lắp lốp\" (data/luat-goc/bieu.jsonl)."
     },
     {
-      "id": "r-wheel-complete-8705",
+      "id": "r-wheel-no-tyre-8705",
       "priority": 50,
       "when": {
         "partKind": "roadWheel",
-        "wheelPartKind": "completeWheel",
+        "wheelPartKind": "wheelNoTyre",
         "vehicleClass": "8705"
       },
       "hs": "87087039",
       "gir": "GIR 6",
-      "reasonVi": "Bánh xe hoàn chỉnh cho xe 87.05 → 8708.70.39.",
-      "source": "Biểu thuế 2026 dòng 8708.70.39 \"Loại khác\""
+      "reasonVi": "Bánh xe chưa lắp lốp (mâm, vành, la-zăng), xe chuyên dùng thuộc nhóm 87.05 → 8708.70.39.",
+      "source": "Biểu thuế 2026 dòng 8708.70.39 \"Loại khác\"",
+      "noteVi": "Dòng cha của biểu: \"Bánh xe chưa được lắp lốp\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-wheel-other-8701",
@@ -2619,7 +2652,7 @@
       },
       "hs": "87087095",
       "gir": "GIR 6",
-      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (nan hoa, vòng cân bằng, ốp vành…), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.95.",
+      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng, ốp vành…), xe thuộc nhóm 87.01 (máy kéo / đầu kéo) → 8708.70.95.",
       "source": "Biểu thuế 2026 dòng 8708.70.95 \"Dùng cho xe thuộc nhóm 87.01\""
     },
     {
@@ -2638,7 +2671,7 @@
       },
       "hs": "87087096",
       "gir": "GIR 6",
-      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (nan hoa, vòng cân bằng, ốp vành…), xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 → 8708.70.96.",
+      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng, ốp vành…), xe thuộc nhóm 87.02 (xe chở ≥10 người) / xe tự đổ chạy ngoài đường quốc lộ thuộc phân nhóm 8704.10 / xe tải khác thuộc nhóm 87.04 → 8708.70.96.",
       "source": "Biểu thuế 2026 dòng 8708.70.96 \"Dùng cho thuộc nhóm 87.02 hoặc 87.04\""
     },
     {
@@ -2651,7 +2684,7 @@
       },
       "hs": "87087097",
       "gir": "GIR 6",
-      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (nan hoa, vòng cân bằng, ốp vành…), xe thuộc nhóm 87.03 (ô tô con) → 8708.70.97.",
+      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng, ốp vành…), xe thuộc nhóm 87.03 (ô tô con) → 8708.70.97.",
       "source": "Biểu thuế 2026 dòng 8708.70.97 \"Dùng cho xe thuộc nhóm 87.03\""
     },
     {
@@ -2664,7 +2697,7 @@
       },
       "hs": "87087099",
       "gir": "GIR 6",
-      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (nan hoa, vòng cân bằng, ốp vành…), xe chuyên dùng thuộc nhóm 87.05 → 8708.70.99.",
+      "reasonVi": "Bộ phận và phụ kiện khác của bánh xe (đĩa bánh, nan hoa, vòng cân bằng, ốp vành…), xe chuyên dùng thuộc nhóm 87.05 → 8708.70.99.",
       "source": "Biểu thuế 2026 dòng 8708.70.99 \"Loại khác\""
     },
     {
@@ -2986,7 +3019,7 @@
       "gir": "GIR 6",
       "reasonVi": "Ống xả và bộ giảm thanh cho xe tự đổ 8704.10 → 8708.92.51.",
       "source": "Biểu thuế 2026 dòng 8708.92.51 \"Ống xả và bộ giảm thanh\"",
-      "noteVi": "Hai nhóm 3 gạch (.51/.52 và .61/.62) của 8708.92 suy từ AHTN 2022: xe 8704.10 → .5x; xe 87.02 hoặc xe khác 87.04 → .6x. tax.json không có dòng cha — CEO đối chiếu."
+      "noteVi": "Dòng cha của biểu: \"Dùng cho xe thuộc phân nhóm 8704.10\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-exhaust-dumper-part",
@@ -3000,7 +3033,7 @@
       "gir": "GIR 6",
       "reasonVi": "Bộ phận (SEN) của ống xả cho xe tự đổ 8704.10 → 8708.92.52.",
       "source": "Biểu thuế 2026 dòng 8708.92.52 \"Bộ phận (SEN)\"",
-      "noteVi": "Hai nhóm 3 gạch (.51/.52 và .61/.62) của 8708.92 suy từ AHTN 2022: xe 8704.10 → .5x; xe 87.02 hoặc xe khác 87.04 → .6x. tax.json không có dòng cha — CEO đối chiếu."
+      "noteVi": "Dòng cha của biểu: \"Dùng cho xe thuộc phân nhóm 8704.10\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-exhaust-8702-8704-pipe",
@@ -3019,7 +3052,7 @@
       "gir": "GIR 6",
       "reasonVi": "Ống xả và bộ giảm thanh cho xe 87.02 hoặc xe khác 87.04 → 8708.92.61.",
       "source": "Biểu thuế 2026 dòng 8708.92.61 \"Ống xả và bộ giảm thanh\"",
-      "noteVi": "Hai nhóm 3 gạch (.51/.52 và .61/.62) của 8708.92 suy từ AHTN 2022: xe 8704.10 → .5x; xe 87.02 hoặc xe khác 87.04 → .6x. tax.json không có dòng cha — CEO đối chiếu."
+      "noteVi": "Dòng cha của biểu: \"Dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-exhaust-8702-8704-part",
@@ -3038,7 +3071,7 @@
       "gir": "GIR 6",
       "reasonVi": "Bộ phận (SEN) của ống xả cho xe 87.02 hoặc xe khác 87.04 → 8708.92.62.",
       "source": "Biểu thuế 2026 dòng 8708.92.62 \"Bộ phận (SEN)\"",
-      "noteVi": "Hai nhóm 3 gạch (.51/.52 và .61/.62) của 8708.92 suy từ AHTN 2022: xe 8704.10 → .5x; xe 87.02 hoặc xe khác 87.04 → .6x. tax.json không có dòng cha — CEO đối chiếu."
+      "noteVi": "Dòng cha của biểu: \"Dùng cho xe thuộc nhóm 87.02 hoặc xe khác thuộc nhóm 87.04\" (data/luat-goc/bieu.jsonl)."
     },
     {
       "id": "r-exhaust-8705",
