@@ -30,6 +30,7 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.includes('generativelanguage.googleapis.com')) {
     const key = new URL(u).searchParams.get('key');
     calls.push(`gemini:${key}`);
+    if (key === 'paid-treo') return new Promise(() => {});
     if (key === 'free-day') return new Response('{"error":{"status":"RESOURCE_EXHAUSTED","message":"Quota exceeded for metric generate_content_free_tier_requests, limit: 250, PerDay"}}', { status: 429 });
     if (key === 'free-day-dai') return new Response(THAN_429_NGAY, { status: 429 });
     if (key === 'free-min-dai') return new Response(THAN_429_PHUT, { status: 429 });
@@ -93,6 +94,14 @@ minimaxMode = 'ok';
 reset();
 r = await callLLMJson('sys', 'user', { timeoutMs: 500, hanChotMs: Date.now() + 60_000 });
 check('OZV-826: hetHan chuỗi chính → gemini-free + boQua có "chuỗi chính"', r.provider === 'gemini-free' && Array.isArray(r.boQua) && r.boQua.some((s) => /chuỗi chính/.test(s)) && !calls.some((c) => c.startsWith('minimax')), JSON.stringify({ p: r.provider, boQua: r.boQua, calls }));
+// #3228: Gemini đứng trước (premium) treo tới hết hạn chót của lượt → không mở MiniMax. Còn giờ thì vẫn lùi sang MiniMax như cũ.
+process.env.GEMINI_API_KEY = 'paid-treo';
+const premiumTreo = (geminiTimeoutMs, conMs) => { reset(); return callLLMJson('sys', 'user', { tier: 'premium', geminiTimeoutMs, timeoutMs: 60_000, hanChotMs: Date.now() + conMs }).catch((e) => e); };
+r = await premiumTreo(60_000, 1500);
+check('Gemini treo hết hạn chót → không mở lời gọi nào nữa, lỗi nêu hết giờ', calls.join() === 'gemini:paid-treo' && /gemini timeout/.test(r.message), JSON.stringify({ calls, r: String(r.message ?? r.provider) }));
+r = await premiumTreo(100, 60_000);
+check('Gemini treo nhưng còn giờ → vẫn lùi sang MiniMax', r.provider === 'minimax' && calls.length === 2, JSON.stringify(calls));
+process.env.GEMINI_API_KEY = 'paid';
 minimaxMode = 'down'; // trả lại trạng thái test 3 — các ca xoay khoá miễn phí bên dưới cần chuỗi chính lỗi
 
 // 4. Khóa miễn phí hết lượt ngày → xoay khóa, khóa đó nghỉ tới nửa đêm giờ Thái Bình Dương
