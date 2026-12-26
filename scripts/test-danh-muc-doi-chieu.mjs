@@ -2,6 +2,10 @@ import './test-isolate-data.mjs';
 // Luật (#3229): dòng chặn tính từ dữ liệu, khi chưa có tên hàng, là SÀN. Tên hàng chỉ thêm hoặc nâng dòng, không bỏ, không hạ, không đổi chữ.
 // Mức chỉ thấp hơn khi chính dòng bảng ghi vậy: chỉ áp khi xuất khẩu; bảng dược chỉ ghi vài chất ở dòng "Loại khác". Bảng CITES theo loài là nghĩa vụ có điều kiện:
 // động vật sống (Chương 1) giữ chặn, hàng làm từ vật liệu ở chương khác để lưu ý; chương nào cũng nói rõ giấy phép hoặc cấm theo loài, kèm ví dụ.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
 import { boKiem } from './lib-luat.mjs';
@@ -235,9 +239,18 @@ const TEN_AC_Y = ['không phải thuốc lá điện tử', 'đồ chơi', 'ph�
   const co = (ma, ten) => chan(ma, ten).some((l) => l.text === CAM && l.doiChieuTenHang === 'CHUA_KIEM');
   kiem(`${cam.join()}: dòng cấm có điều kiện, có thủ tục cấm nhập; năm mã 2404.9x không có`, cam.length === 6 && ma36.length === 11 && ma36.every((ma) => co(ma) === cam.includes(ma)) && cam.every((ma) => tra(ma).policyProcedures.some((p) => p.code === 'cam-nhap-khau')) && ma36.filter((ma) => !cam.includes(ma)).every((ma) => chan(ma).length === 0));
   // Thuốc lá điếu, xì gà: cột chính sách dẫn 37/2013/TT-BCT, sổ chưa có bảng mã nhưng bản gốc ghi đủ sáu mã của 24.02 và chỉ cho thương nhân được chỉ định nhập.
-  const dieu = MOI_MA.filter((ma) => ma.startsWith('2402')); const docDieu = dieu.map((ma) => traThueChoNguoiDoc(ma)); const CHI_DINH = /^Thuốc lá điếu, xì gà: chỉ thương nhân được Bộ Công Thương chỉ định mới được nhập khẩu, .*Điều 5 khoản 2 37\/2013\/TT-BCT, Điều 3 07\/2026\/TT-BCT/;
-  kiem('cả 6 mã 24.02 ở cửa ra cho người đọc: chặn, có cờ giấy phép, nói ai được nhập', dieu.length === 6 && docDieu.every((t) => t.policyLevel === 'BLOCKING' && t.warnings.requiresLicense && t.policyLines.filter((l) => l.level === 'BLOCKING' && CHI_DINH.test(l.text)).length === 1), JSON.stringify(docDieu.map((t) => [t.policyLevel, t.warnings, t.policyLines])));
+  const dieu = MOI_MA.filter((ma) => ma.startsWith('2402')); const docDieu = dieu.map((ma) => traThueChoNguoiDoc(ma)); const CHI_DINH = /^Thuốc lá điếu, xì gà: chỉ doanh nghiệp sản xuất thuốc lá .*được Bộ Công Thương chỉ định.*không được uỷ thác.*Đơn đăng ký nhập khẩu tự động.*Phụ lục II số 7 292\/2026\/NĐ-CP.*37\/2013\/TT-BCT.*07\/2026\/TT-BCT.*hàng mẫu để nghiên cứu phải được Bộ Công Thương cho phép/;
+  kiem('cả 6 mã 24.02 ở cửa ra cho người đọc: chặn, có cờ giấy phép, dòng chính sách và câu tóm tắt nói ai được nhập, không uỷ thác, hàng mẫu cũng phải xin phép', dieu.length === 6 && docDieu.every((t) => t.policyLevel === 'BLOCKING' && t.warnings.requiresLicense && CHI_DINH.test(t.warnings.summary) && t.policyLines.filter((l) => l.level === 'BLOCKING' && CHI_DINH.test(l.text)).length === 1), JSON.stringify(docDieu.map((t) => [t.policyLevel, t.warnings, t.policyLines])));
   kiem('ca ngược: chỉ 24.02 có dòng đó; các bước trong máy giữ như cũ', MOI_MA.every((ma) => ma.startsWith('2402') || !/37\/2013\/TT-BCT/.test(taxData[ma].cs || '')) && dieu.every((ma) => tra(ma).policyLevel === 'NOTICE' && !tra(ma).policyLines.some((l) => CHI_DINH.test(l.text))));
+  const csKhac = classifyPolicy('Hàng A phải có giấy phép nhập khẩu (999/2027/TT-BCT)', null, [], [], { hs: '24022090', choNguoiDoc: true }).policyLines;
+  kiem('ca ngược: văn bản khác chưa có bảng mã thì không mượn câu thuốc lá', csKhac.length > 0 && !csKhac.some((l) => CHI_DINH.test(l.text) || l.rule === 'NGHIA_VU_THEO_VAN_BAN'), JSON.stringify(csKhac));
+  // Sổ ghi 37/2013/TT-BCT đã bị thay: không khẳng định luật cũ nữa, nói phải đối chiếu văn bản thay. Chạy tiến trình riêng vì sổ nạp một lần.
+  const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'so-thay-')); const so = JSON.parse(fs.readFileSync(new URL('../data/plhq-registry.json', import.meta.url), 'utf8'));
+  Object.assign(so.documents.find((d) => d.soHieu === '37/2013/TT-BCT'), { tinhTrang: 'HET_HIEU_LUC', hetHieuLucTu: '2026-12-01', quanHeNguoc: { bi_thay_the_boi: [{ tu: '99/2026/TT-BCT', quan_he: 'thay_the', so_hieu: '37/2013/TT-BCT', tu_ngay: '2026-12-01' }] } });
+  fs.writeFileSync(path.join(thuMuc, 'plhq-registry.json'), JSON.stringify(so));
+  const thay = JSON.parse(spawnSync(process.execPath, ['-e', "const { traThueChoNguoiDoc } = require('./lib/tax-lookup'); const t = traThueChoNguoiDoc('24022090'); console.log(JSON.stringify([t.policyLevel, t.warnings?.summary, t.policyLines.map((l) => l.text)]))"], { cwd: new URL('..', import.meta.url), env: { ...process.env, HS_DATA_DIR: thuMuc }, encoding: 'utf8' }).stdout.trim().split('\n').at(-1));
+  fs.rmSync(thuMuc, { recursive: true });
+  kiem('sổ ghi 37/2013/TT-BCT đã bị thay thì thôi khẳng định luật cũ', !CHI_DINH.test(thay[1]) && !thay[2].some((x) => CHI_DINH.test(x)) && thay[2].some((x) => /37\/2013\/TT-BCT/.test(x) && /thay/.test(x)), JSON.stringify(thay));
   kiem('tên hàng không làm mất dòng cấm thuốc lá điện tử', cam.every((ma) => TEN_AC_Y.every((ten) => co(ma, ten))));
   const voiDong = (dieuKien) => classifyPolicy('', null, [{ soHieu: '999/2027/TT-BCT', active: true, match: { level: 'HS8', code: '85434000' }, loaiTacDong: 'CAM_NHAP_KHAU', phuLuc: 'Phụ lục', moTa: '', dieuKien }], [], { hs: '85434000' }).policyLines.filter((l) => l.level === 'BLOCKING').map((l) => l.text);
   kiem('sổ có dòng cấm nhập cho mã thì hằng nhường; dòng chỉ cấm hàng đã qua sử dụng thì không nhường', isDeepStrictEqual(voiDong('cấm nhập khẩu'), ['Cấm nhập khẩu — 999/2027/TT-BCT']) && isDeepStrictEqual(voiDong('Chỉ cấm hàng ĐÃ QUA SỬ DỤNG'), [CAM]), JSON.stringify([voiDong('cấm nhập khẩu'), voiDong('Chỉ cấm hàng ĐÃ QUA SỬ DỤNG')]));
