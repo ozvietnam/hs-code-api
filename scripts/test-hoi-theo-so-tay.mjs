@@ -2158,7 +2158,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
 
   // Dấu trỏ chú thích của bản in không ra tới khách; ô đã gửi từ trước khi bỏ dấu vẫn đọc được.
   const lop = cauChonCon('4011').options[1]; check('4011: ô không còn dấu "(1)", ô cũ còn dấu vẫn đọc ra 4011.20', lop === 'Loại dùng cho ô tô khách (buses) hoặc ô tô chở hàng (lorries)' && ['Loại dùng cho ô tô khách (buses) (1) hoặc ô tô chở hàng (lorries)', lop].every((o) => maCuaLuaChon('4011', o).length > 0 && maCuaLuaChon('4011', o).every((h) => h.startsWith('401120'))), lop);
-  const xe = cauChonCon('870321').options; check('870321: "Ô tô kiểu Sedan (SEN) (1)" và "(SEN)(1)" là một ô, cả hai ô cũ vẫn đọc được', xe.filter((o) => /Sedan/.test(o)).join() === 'Ô tô kiểu Sedan' && ['Ô tô kiểu Sedan (SEN)(1)', 'Ô tô kiểu Sedan (SEN) (1)'].every((o) => maCuaLuaChon('870321', o).length === 2), xe);
+  const xe = cauChonCon('870321~r16449').options; check('870321: "Ô tô kiểu Sedan (SEN) (1)" và "(SEN)(1)" là một ô, cả hai ô cũ vẫn đọc được', xe.filter((o) => /Sedan/.test(o)).join() === 'Ô tô kiểu Sedan' && ['Ô tô kiểu Sedan (SEN)(1)', 'Ô tô kiểu Sedan (SEN) (1)'].every((o) => maCuaLuaChon('870321', o).length === 2), xe);
   const luc = Date.now(); for (const x of ['(1) ', '( ', ' ', '(SEN']) { maCuaLuaChon('4011', x.repeat(40000)); cungChuCau(x.repeat(40000), lop); } check('ô dài 40.000 từ lặp: đọc dưới 2 giây', Date.now() - luc < 2000, Date.now() - luc);
   // Khách gõ lại ô cũ còn dấu, hay ERP chỉ gửi chữ câu cũ: mọi đường so chữ đều nhận ra
   for (const [pn6, o, ma] of [['721123', 'Dạng đai và dải(SEN), chiều rộng không quá 400 mm', '72112320'], ['711890', 'Tiền bằng vàng, loại pháp định (*) hoặc không phải loại pháp định', '71189010'], ['210111', 'Cà phê hòa tan (1)', '2101111']]) check(`gõ ô cũ còn dấu "${o.slice(0, 30)}…": đọc là khách chọn ${ma}`, docTraLoiBoSung({ tenHang: `Hàng thử | Bổ sung: ${o}`, top6: pn6, lichSuLuot: [null] }).traLoiDong.get(ma)?.ketQua === 'CO');
@@ -2205,6 +2205,7 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const RE_SO = /\b\d{4}\.\d{2}(?:\.\d{2})?\b|\b\d{2}\.\d{2}\b|\b\d{6}(?:\d{2})?\b/g;
   let chuBieu = '';
   for (const n of tree.tree().nodes.values()) chuBieu += `${n.tenVi || ''} ${n.tenEn || ''}\n`;
+  for (const p of pn6) for (const n of tree.tangCua(p).tang) chuBieu += `${n.tenVi}\n`; // tiêu đề không mã số cũng là chữ biểu
   const soTrongBieu = new Set(chuBieu.match(RE_SO));
   const loi = []; let dem = 0;
   const xem = (ten, c, phaiPhu) => {
@@ -2222,6 +2223,58 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
     xem(a, cauChonCon(a), ma8.filter((k) => k.startsWith(a)));
   }
   check(`quét cả biểu ${dem} câu: 0 lựa chọn trùng, 0 câu quá 8 lựa chọn, 0 số mã do máy chèn, đủ mã đang phân vân`, dem > 9000 && !loi.length, { dem, loi: loi.slice(0, 8) });
+}
+
+// ───────── Câu chọn nêu đủ tên trong biểu, kể cả tiêu đề không mã số ("Van đường ống nước" ở 8481.80); ô khách bấm đọc lại đúng các mã của ô đó ─────────
+{
+  const { cauChonCon, maCuaLuaChon, nhanLuaChon, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
+  const { docTraLoiBoSung, luaChonCuaKhach, traiLuaChon } = require('../lib/doc-tra-loi-bo-sung.js');
+  const tree = require('../lib/hs-tree.js');
+  const NUOC = 'Van đường ống nước';
+  const van = H.cauDuPhongSauLoc({ hs: '848180' })[0];
+  check('8481.80 nêu "Van đường ống nước" gồm ba mã .61 .62 .63, không còn ô trơ "Bằng đồng hoặc hợp kim đồng"', van.options.includes(NUOC) && maCuaLuaChon('848180', NUOC, van.options).join() === '84818061,84818062,84818063' && !van.options.some((o) => /^Bằng/.test(o)), van.options);
+
+  // Đối chiếu độc lập: kho luật (data/luat-goc/bieu.jsonl) dựng theo số gạch in trong biểu, không qua lib/hs-tree.js.
+  const ten = new Map(); const con = new Map();
+  for (const d of fs.readFileSync('data/luat-goc/bieu.jsonl', 'utf8').split('\n').filter(Boolean)) { const o = JSON.parse(d); ten.set(o.id, o.nguyenVan); if (o.cha) con.set(o.cha, [...(con.get(o.cha) || []), o.id]); }
+  const la = (id) => (/^bieu:\d{8}$/.test(id) ? [id.slice(5)] : (con.get(id) || []).flatMap(la));
+  const gon = (ds) => [...new Set(ds)].sort().join();
+  const chu = (t) => nhanLuaChon(String(t).normalize('NFC').replace(/ ?\((?:\*|SEN|\d{1,2})\)/g, '')).toLowerCase().replace(/hoá/g, 'hóa').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); // bỏ dấu trỏ chú thích và cách bỏ dấu thanh
+  let nut = 0; let cau = 0; let o = 0; let don = 0; const thieu = []; const docSai = []; const cungDay = [];
+  for (const [id, ds] of con) {
+    const so = /^bieu:(\d{4,6})$/.exec(id)?.[1];
+    if (!so || so.startsWith('98') || ds.length < 2) continue;
+    nut += 1;
+    const theoTen = new Map();
+    for (const c of ds) if (!/^loại khác$/.test(chu(ten.get(c)))) theoTen.set(chu(ten.get(c)), [...(theoTen.get(chu(ten.get(c))) || []), ...la(c)]);
+    const q = cauChonCon(so); if (!q) continue;
+    cau += 1;
+    const doc = q.options.slice(0, -1).map((x) => [x, maCuaLuaChon(so, x, q.options)]); const tat = doc.flatMap(([, ma]) => ma); o += doc.length;
+    if (doc.some(([, ma]) => !ma.length) || gon(tat) !== gon(la(id)) || tat.length !== la(id).length) docSai.push(so);
+    if (q.options.some((x) => /cùng dãy/.test(x))) cungDay.push(so);
+    const conLai = doc.find(([x]) => /chưa nêu/.test(x))?.[1] || []; // quá tám ô thì phần cuối dồn vào "Loại khác, chưa nêu ở trên"
+    for (const [t, ma] of theoTen) { if (doc.some(([x, m]) => chu(x) === t && gon(m) === gon(ma))) continue; if (ma.every((h) => conLai.includes(h))) don += 1; else thieu.push([so, t.slice(0, 60)]); }
+  }
+  check(`${cau} câu ở ${nut} nút ngoài Chương 98: mọi tên trong kho luật là một ô mang đúng tập mã (${don} tên dồn vào ô cuối vì quá tám ô)`, cau > 3500 && nut === cau && thieu.length === 0, { nut, cau, thieu: thieu.length, vd: thieu.slice(0, 5) });
+  check(`${o} ô: đọc lại thì mỗi mã nằm trong đúng một ô; không còn ô "cùng dãy với"`, docSai.length === 0 && cungDay.length === 0, { docSai: docSai.slice(0, 8), cungDay });
+
+  // Tên 85235 lấy ở kho luật, chỉ cho câu hỏi: bước chọn phân nhóm 6 số và sổ tay cũng đọc `tenVi`, nên ở đó vẫn trống như trước.
+  check('8523 nêu "Phương tiện lưu trữ thông tin bán dẫn" mà tenVi của nút 85235 không đổi', cauChonCon('8523').options.includes('Phương tiện lưu trữ thông tin bán dẫn') && tree.nodeOf('85235').tenVi === null, cauChonCon('8523').options);
+
+  // Ô khách đã thấy là con của chính nút; câu có / không về một dòng thì khách không thấy dòng cha, nên tính cả dòng sâu hơn trùng tên.
+  check('7315 "Xích khác": bấm ô thì chỉ là các mã của ô đó; không biết khách đã thấy gì thì gồm cả dòng trùng tên dưới 7315.12', maCuaLuaChon('7315', 'Xích khác', cauChonCon('7315').options).every((h) => h.startsWith('73158')) && maCuaLuaChon('7315', 'Xích khác').some((h) => h.startsWith('731512')), maCuaLuaChon('7315', 'Xích khác'));
+
+  // Ô của câu gửi trước đây (tên dòng con, "cùng dãy với …") vẫn đọc được; chữ lạ thì không.
+  check('ô cũ ở 8481.80 vẫn đọc ra đủ mã, chữ không phải ô nào thì rỗng', maCuaLuaChon('848180', 'Bằng đồng hoặc hợp kim đồng').join() === '84818011,84818013' && maCuaLuaChon('984943', 'Loại khác, cùng dãy với "Có thể tích ngoài không quá 300 cm3"').includes('98494329') && maCuaLuaChon('848180', 'Van tủ lạnh').length === 0);
+
+  // Khách bấm "Van dùng cho săm" rồi nói lại "à nhầm, van đường ống nước": theo lời sau, không báo trái.
+  const chon = (...loi) => luaChonCuaKhach({ facts: [{ key: 'chonDong8:848180', valueVi: 'Van dùng cho săm' }], boSungList: loi, lichSuLuot: [{ questions: [{ factKey: 'chonDong8:848180', options: van.options }] }] });
+  check('đổi ý bằng tên tiêu đề không mã số: mã 8481.80.63 không bị báo trái', traiLuaChon('84818063', chon('à nhầm, van đường ống nước')) === null);
+  check('ca ngược: không đổi ý thì mã 8481.80.63 trái ô "Van dùng cho săm"', /không theo điều khách đã chọn/.test(traiLuaChon('84818063', chon('hàng mới')) || ''));
+
+  // "Loại khác" của 9849.18 là một tiêu đề, bên dưới còn dòng có tên .90: chọn nó thì chỉ loại ba dòng kia.
+  const loXo = docTraLoiBoSung({ tenHang: `lò xo | Bổ sung: ${NHAN_CON_LAI}`, top6: '984918', lichSuLuot: [{ questions: [{ khoa: 'chon_dong_984918', options: cauChonCon('984918').options }] }] }).traLoiDong;
+  check('9849.18 chọn "Loại khác": loại .10 .20 .30, giữ .90', ['98491810', '98491820', '98491830'].every((h) => loXo.get(h)?.ketQua === 'KHONG') && !loXo.has('98491890'), [...loXo.keys()]);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
