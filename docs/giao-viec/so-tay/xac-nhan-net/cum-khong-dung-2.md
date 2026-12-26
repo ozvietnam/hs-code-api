@@ -1,18 +1,18 @@
 # Phiếu xác nhận theo cụm, lượt 2: nhóm nào KHÔNG dùng nét nào
 
-Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi vào thẻ. Lập ngày 26/12/2026, tiếp phiếu sáu cụm A đến F ([`cum-khong-dung.md`](cum-khong-dung.md)). Danh sách máy đọc: [`cum-khong-dung-2.json`](cum-khong-dung-2.json).
+Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo cụm, không đọc riêng từng ô; mỗi ô trong `data/ban-chat/ghi-de-tay.json` mang `theo: cum:<chữ>` để rút được cả cụm. Câu hỏi định nghĩa ở cuối phiếu thì **chưa** trả lời. Lập ngày 26/12/2026, tiếp phiếu sáu cụm A đến F ([`cum-khong-dung.md`](cum-khong-dung.md)). Danh sách máy đọc: [`cum-khong-dung-2.json`](cum-khong-dung-2.json).
 
 **Ký nghĩa là gì.** Như phiếu trước: "không dùng" nghĩa là chữ của Biểu thuế ở nhóm đó không lấy nét này để chia mã. Ký nhầm thì máy có thể bỏ qua một khác biệt có thật. Sau này chữ luật cho thấy có dùng thì "có" tự thắng, không cần gỡ chữ ký.
 
 | Cụm | Nét | Số nhóm | Ô đã biết là có dùng mà bộ từ không thấy | Trong đó chữ biểu có nêu |
 |---|---|---|---|---|
-| G | Quy trình sản xuất, mức độ chế biến | 171 | 13/648 | 5 |
+| G | Quy trình sản xuất, mức độ chế biến | 170 | 13/648 | 5 |
 | H | Dạng tồn tại và kích thước | 128 | 44/852 | 24 |
 | I | Cách làm việc | 73 | 1/210 | 0 |
 | K | Công dụng | 64 | không đo, xem dưới | |
 | L | Chất liệu | 19 | 33/980 | 4 |
 
-Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 458 lên 662. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
+Tổng 454 ô. Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
 
 ## Danh sách này lập thế nào
 
@@ -23,7 +23,9 @@ Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 45
 
 **Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Chú giải Phần, Chương và chú giải chi tiết không nằm trong phép dò; phiếu chỉ nói về chữ của Biểu thuế.
 
-## Cụm G. Quy trình sản xuất, mức độ chế biến: 171 nhóm
+**Đã rút một ô trước khi ghi chữ ký:** nét quy trình sản xuất của `25.23` (xi măng). Biểu tách 2523.10 "Clanhke xi măng" khỏi xi măng, và chú giải phân nhóm nói xi măng poóc lăng là "xi măng thu được từ việc nghiền clinker", tức có chia theo mức gia công. Ô này nay ghi là nhóm **có** dùng nét. Sau đó đã dò thêm chú giải phân nhóm cho các ô của phiếu này và phiếu lượt 5 bằng một bộ từ, không thấy ô nào khác; phép dò theo từ nên có thể còn sót.
+
+## Cụm G. Quy trình sản xuất, mức độ chế biến: 170 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ cốc, quặng, muối vô cơ, đồ nhựa, đồ gốm, dụng cụ, xe, đồ chơi. Với máy móc (`84.05`, `84.33`, `84.53`, `84.68`), chữ "hàn", "chế biến", "cắt" nói việc máy làm, không nói máy được làm ra thế nào.
 
@@ -36,7 +38,7 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 18: 1804
 - Chương 21: 2105
 - Chương 23: 2307
-- Chương 25: 2507, 2509, 2512, 2521, 2523, 2524, 2529
+- Chương 25: 2507, 2509, 2512, 2521, 2524, 2529
 - Chương 27: 2702, 2703, 2705, 2716
 - Chương 28: 2804, 2805, 2809, 2811, 2830, 2833, 2835, 2842, 2843, 2847, 2849, 2850
 - Chương 32: 3205, 3206
