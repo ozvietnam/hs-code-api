@@ -4444,6 +4444,26 @@ console.log('\n== Sổ tiến độ ⇔ bảng ==');
   check('bảng nào cũng có trong sổ (done / draft / claimed)', tableUnlisted.length === 0, tableUnlisted.join(', '));
 }
 
+console.log('\n== 8708: mọi luật khớp dòng cha của biểu thuế (ca ở decision-cases.json viết theo bảng nên không tự thấy bảng ghi ngược) ==');
+{
+  const N = new Map(readFileSync(join(ROOT, 'data', 'luat-goc', 'bieu.jsonl'), 'utf8').split('\n').filter((l) => l.includes('"bieu:8708')).map((l) => JSON.parse(l)).map((o) => [o.id, o]));
+  const lech = []; const { rules } = dt.loadTable('8708');
+  for (const { id, hs, when: w } of rules) {
+    const p = []; for (let o = N.get(`bieu:${hs}`); o && o.id !== 'bieu:8708'; o = N.get(o.cha)) p.unshift(o);
+    const chu = p.slice(1).map((o) => o.nguyenVan).join(' > '); const so = (bang, bieu) => { if (bang && bang !== bieu) lech.push(`${id} ${hs}: bảng ${bang}, biểu ${bieu} (${chu})`); };
+    if (!p.length) lech.push(`${id} ${hs}: không có trong biểu`);
+    so(w.gearboxState || w.axleState, /chưa lắp/iu.test(chu) ? 'unassembled' : /đã lắp/iu.test(chu) ? 'assembled' : 'part');
+    so(w.wheelPartKind, /ốp đầu trục/iu.test(chu) ? 'hubCap' : /đã được lắp lốp/iu.test(chu) ? 'wheelWithTyre' : /chưa được lắp lốp/iu.test(chu) ? 'wheelNoTyre' : 'otherWheelPart');
+    // Dòng gần nhất nói về loại xe phải nhận mọi loại xe của luật. 8704.10 nằm trong 87.04, trừ khi dòng ấy ghi trừ ra hay có dòng 8704.10 riêng đứng cùng cấp.
+    const dong = p.filter((o) => /87\.0\d|8704\.10/u.test(o.nguyenVan)).pop(); if (!dong || !w.vehicleClass) continue;
+    const nhan = dong.nguyenVan.replace(/\(trừ[^)]*\)/gu, ''); const cho = new Set([...nhan.matchAll(/87\.0(\d)/gu)].map((m) => `870${m[1]}`));
+    const tachRieng = [...N.values()].some((o) => o !== dong && o.cha === dong.cha && /phân nhóm 8704\.10/u.test(o.nguyenVan));
+    if (/8704\.10/u.test(nhan) || (cho.has('8704') && nhan === dong.nguyenVan && !tachRieng)) cho.add('870410');
+    const la = [].concat(w.vehicleClass.in || w.vehicleClass).filter((x) => !cho.has(x)); if (la.length) lech.push(`${id} ${hs}: xe ${la} không thuộc "${dong.nguyenVan}"`);
+  }
+  check(`${rules.length} luật của 8708 khớp dòng cha của biểu`, rules.length > 140 && lech.length === 0, lech.slice(0, 6).join('; '));
+}
+
 // Bảng đã duyệt: điều máy giả định không bao giờ quyết phân nhóm 6 số (phanNhomTheoBang dựa vào đó). Mỗi luật, bỏ các điều có thể giả định, thì mọi luật còn hợp phải chung một phân nhóm.
 for (const h of headings.filter((x) => dt.loadTable(x).verified === true)) {
   const { inputs, rules } = dt.loadTable(h); const giaDinh = new Set(inputs.filter((i) => i.assumeIfUnknown != null).map((i) => i.attribute)); const chu = (c) => JSON.stringify(c);
@@ -4479,6 +4499,17 @@ check('bác điều luật thắng không dùng (má phanh, "không phải ống
 }
 
 check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !bac(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa'], 'Két nước xe tải'));
+
+// Bánh xe: chữ "có lốp", "kèm lốp" trần nằm lọt trong "chưa có lốp", "không bán kèm lốp" nên không được tự chốt là đã lắp lốp; không chắc thì bảng đứng ngoài.
+for (const [text, exp] of [['Bánh xe ô tô con chưa có lốp', '87087032'], ['banh xe tai chua di kem lop', '87087034'], ['轮毂 未带轮胎 xe tải', '87087034'], ['Bánh xe đã lắp lốp xe tải', '87087023'], ['Bánh xe đã lắp lốp xe tải, có nắp chụp mâm', '87087023'],
+  ['Bánh xe ô tô con chưa bao gồm có lốp', ''], ['Bánh xe tải không bán kèm lốp', ''], ['Bánh xe ô tô con, có lốp: không', '']]) {
+  const r = dt.resolveHeading('8708', { text, parsed: parseCommodityQuery(text) });
+  check(`"${text}" → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
+}
+{
+  const banhXe = dt.loadTable('8708').inputs.find((i) => i.attribute === 'wheelPartKind'); const dap = (v) => dt.coerceEnumFact(banhXe, v);
+  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp" là đã lắp', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre', [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp')].join());
+}
 
 if (failed) {
   console.error(`\n❌ ${failed} kiểm tra thất bại\n`);
