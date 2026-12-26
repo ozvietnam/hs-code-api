@@ -13,7 +13,7 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Ký cả 2 đi", trả lời 
 | R | Chất liệu | 52 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 71 |
 
-Tổng 470 ô. Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; thêm câu trả lời "tên hàng nói công dụng" (79 nhóm ở phiếu lượt 2) thì lên 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Tổng 470 ô. Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính (79 nhóm ở phiếu lượt 2) thì là 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 

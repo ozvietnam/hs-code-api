@@ -12,7 +12,7 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Ký cả 2 đi", trả lời 
 | X | Công dụng | 5 |
 | Y | Chất liệu | 6 |
 
-Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Cả năm lượt đã ký: số thẻ đủ năm nét từ 764 lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính thì là 1.237 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 **Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Sau đó đối chiếu chú giải Chương, bỏ thêm quy trình của `85.34` (mạch in là mạch tạo ra "bằng một quy trình in mạch"), còn 56 ô. Dò tiếp nét công dụng, bỏ thêm `32.05` ("loại dùng để sản xuất sơn" ra khỏi nhóm) và `38.25` (bùn cặn "thích hợp để sử dụng như phân bón" ra khỏi nhóm), còn 54 ô. Dò lại sau khi QT soát #3411, bỏ thêm ba ô, còn 51 ô.
 

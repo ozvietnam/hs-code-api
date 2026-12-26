@@ -10,7 +10,7 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo 
 - **Công dụng** (1 nhóm): 9704
 - **Chất liệu** (1 nhóm): 4902
 
-Phiếu này và phiếu lượt 2 đã ký đưa số thẻ đủ năm nét từ 458 lên 674; sau khi đọc chú giải Phần, Chương là 764. CEO ký thêm lượt 3 và lượt 4 cùng ngày, lên 1.162; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.237 trên 1.269.
+Phiếu này và phiếu lượt 2 đã ký đưa số thẻ đủ năm nét từ 458 lên 674; sau khi đọc chú giải Phần, Chương là 764. CEO ký thêm lượt 3 và lượt 4 cùng ngày, lên 1.162; cộng câu CEO trả lời "tên hàng nói công dụng" là có tính thì là 1.237 trên 1.269.
 
 **Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 28 ô lập lúc đầu: bỏ một ô sai (`82.04`, luật chia "Không điều chỉnh được" và "Điều chỉnh được"). Lúc lập phiếu chỉ xét chữ của Biểu thuế.
 
