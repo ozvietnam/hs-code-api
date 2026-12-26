@@ -159,7 +159,7 @@ console.log('3. Ca ngược an toàn: giữ nguyên BLOCKING khi đúng hàng PC
   }
   // Chữ phân biệt của điều kiện phải có trong tên hàng; chữ chung ("sạc", "keo dán") một mình thì chuyên viên xem, không chặn.
   for (const [hs, chan, xem] of [
-    ['85044090', ['sạc không dây 15W', 'Đế sạc nhanh không dây cho điện thoại', 'đế sạc Qi 15W', 'đế sạc MagSafe'], ['bộ sạc nhanh 65W', 'củ sạc điện thoại 20W (không kèm dây cáp)', 'bộ sạc ắc quy 48V']],
+    ['85044090', ['sạc không dây 15W', 'Đế sạc nhanh không dây cho điện thoại', 'đế sạc Qi 15W', 'đế sạc MagSafe', 'sạc điện thoại cảm ứng'], ['bộ sạc nhanh 65W', 'màn hình cảm ứng đơn sắc', 'bộ sạc cho đèn cảm ứng', 'củ sạc điện thoại 20W (không kèm dây cáp)', 'bộ sạc ắc quy 48V']],
     ['35069190', ['Keo dán gỗ', 'Keo sữa dán đồ gỗ'], ['Keo dán polyurethane dùng cho cao su']],
     ['85437090', ['Máy nổ mìn 200 kíp'], ['Máy hơ gel móng tay hiệu SUNmini']],
     ['85014019', ['động cơ phòng nổ Ex d'], ['động cơ quạt mini 12V']],
