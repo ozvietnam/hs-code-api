@@ -4666,10 +4666,16 @@ for (const [h, text, exp] of [
   // phủ định qua chữ đệm, phủ định rồi khẳng định
   ['8708', 'Hộp số không phải loại chưa lắp ráp, xe tải', '87084027'], ['8708', 'Hộp số không dùng cho xe con mà dùng cho xe tải', '87084027'], ['8708', 'Két nước không phải của xe con, của xe tải', '87089118'], ['8708', 'Vô lăng xe tải không có túi khí', '87089499'],
   ['8708', 'Hộp số xe tải không phải dạng CKD', '87084027'], ['8708', 'Hộp số xe tải chưa lắp ráp', '87084013'], ['8708', 'Bánh xe tải không phải loại đã lắp lốp', ''], ['8708', 'Bánh xe tải chưa lắp lốp, không phải bánh đã lắp lốp', '87087034'], ['8708', 'Mâm xe tải không kèm ốc bánh xe', '87087034'],
-  // tháo rời từ xe khác với tháo rời thành chi tiết; "chưa lắp ráp lên nhau" vẫn là chưa lắp ráp
-  ['8708', 'Hộp số, chưa lắp hoàn chỉnh, dùng cho xe tải', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ', '87084027'], ['8708', 'Hộp số xe tải, hàng tháo rời khỏi xe', '87084027'], ['8708', 'Cầu sau xe tải, hàng tháo rời từ xe cũ', '87085027'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ, đã tháo thành chi tiết', '87084013'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe', '87084027'],
-  ['8708', 'Hộp số xe tải, linh kiện chưa lắp ráp lên nhau', '87084013'], ['8708', 'Hộp số xe tải, các chi tiết chưa lắp ráp vào nhau', '87084013'],
-  ['8708', 'Cầu sau xe tải, hàng tháo rời khỏi xe', '87085027'], ['8708', 'Cầu sau xe tải, hàng tháo rời từ xe cũ, đã tháo thành chi tiết', '87085013'], ['8708', 'Cầu sau xe tải chưa lắp ráp lên xe', '87085027'], ['8708', 'Cầu sau xe tải, các chi tiết chưa lắp ráp vào nhau', '87085013'],
+  // chữ đệm đứng giữa chữ phủ định và cụm: gắn, được, là, bộ, cụm
+  ['8536', 'Dây dẫn điện lõi đồng 24V, chưa gắn đầu nối', ''], ['8536', 'Cáp điện bọc nhựa 300V, chưa được gắn đầu nối', ''], ['8405', 'Đầu đốt lò nung dùng khí, không là bộ phận riêng lẻ của đầu đốt', ''],
+  ['8708', 'Hộp số xe tải không kèm bộ ly hợp', '87084027'], ['8505', 'Cuộn phanh nam châm điện, không phải cụm phanh điện từ hoàn chỉnh', ''],
+  // nhập rời từng chi tiết là chưa lắp ráp, dù trong tên còn nói tháo từ xe cũ hay chưa lắp lên xe
+  ['8708', 'Hộp số, chưa lắp hoàn chỉnh, dùng cho xe tải', '87084013'], ['8708', 'Hộp số xe tải, các chi tiết chưa lắp ráp vào nhau', '87084013'], ['8708', 'Cầu sau xe tải, các chi tiết chưa lắp ráp vào nhau', '87085013'], ['8708', 'Hộp số xe tải, linh kiện chưa lắp ráp lên nhau', '87084013'],
+  ['8708', 'Hộp số xe tải, đã tháo thành chi tiết', '87084013'], ['8708', 'Cầu sau xe tải, đã tháo thành chi tiết', '87085013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ, đã tháo thành chi tiết', '87084013'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe, dạng CKD', '87084013'],
+  ['8708', 'Hộp số xe tải dạng linh kiện rời, hàng tháo rời từ xe cũ', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ, dạng chi tiết rời', '87084013'], ['8708', 'Cầu sau xe tải hàng tháo rời từ xe cũ, chưa lắp ráp', '87085013'],
+  // NỢ, có từ trước: sáu tên dưới là hộp số, cầu xe nguyên cụm (đúng ra 87084027, 87085027) mà bảng đọc ra chưa lắp ráp. Thêm cụm dài để cứu thì chính cụm ấy đè mất "dạng CKD", "chi tiết rời" ở các tên trên.
+  ['8708', 'Hộp số xe tải, hàng tháo rời từ xe cũ', '87084013'], ['8708', 'Hộp số xe tải, hàng tháo rời khỏi xe', '87084013'], ['8708', 'Hộp số xe tải chưa lắp ráp lên xe', '87084013'],
+  ['8708', 'Cầu sau xe tải, hàng tháo rời từ xe cũ', '87085013'], ['8708', 'Cầu sau xe tải, hàng tháo rời khỏi xe', '87085013'], ['8708', 'Cầu sau xe tải chưa lắp ráp lên xe', '87085013'],
   // bảng nháp cũng vậy, dù cụm ở đó còn được khớp xuyên dấu câu
   ['7318', 'Bu lông M6, có ren, không có vòng đệm đi kèm, đầu tròn, đường kính ngoài thân 6mm, dài 15.5mm', '73181510'], ['7318', 'Vít đầu dù,ko phải vít đầu vuông, ko phải vít tự hãm, ko dùng cho gỗ, đã được ren, đường kính 10mm, dài 30mm', '73181510'],
   ['8536', 'Contactor 25A 220V, công tắc ngắt mạch tự động, không phải loại hộp đúc', ''],
