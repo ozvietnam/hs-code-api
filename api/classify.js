@@ -31,7 +31,7 @@ const { laKhach, locDauRaKhach } = require('../lib/dau-ra-khach');
 const { xepBongTriThucEA, ghiBoQuaBongEA } = require('../lib/tri-thuc/bong-e-a'); // H3 (#2779) — chạy bóng E → A sau HS_BONG_TRI_THUC_E_A (mặc định off)
 const { xepBongPheuH4, ghiBoQuaBongPheuH4 } = require('../lib/tri-thuc/bong-pheu-h4'); // OZV-2779 — chạy bóng Phễu 7 kênh + H4 sau HS_BONG_PHEU_7_KENH (mặc định off)
 const { xepBongDieuTra, ghiBoQuaDieuTra, cheDoTraWebBuoc0, chuaTraDuoc } = require('../lib/tri-thuc/noi-dieu-tra'); // #3228 — Bước 0 tra web: chạy bóng sau khi trả lời, sau HS_BUOC_0_DIEU_TRA (mặc định off)
-const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi, matNhoLuotHoi, dauHoSo, hetLuotHoi } = require('../lib/doc-tra-loi-bo-sung');
+const { tachChuoiBoSung, taoKhoaLuot, tomTatPhanHoiLuot, ghiNhoLuotHoi, layNhoLuotHoi, matNhoLuotHoi, dauHoSo, hetLuotHoi, oKhachDap } = require('../lib/doc-tra-loi-bo-sung');
 const { laThamSoGon, mapClassifyPayloadGon } = require('../lib/tax-mapper');
 
 /** `supplierHs`: {code, source?, url?} hoặc chuỗi mã. Trả null khi không đủ 6 chữ số. */
@@ -347,7 +347,8 @@ async function handler(req, res) {
     const hoiNgay = gc && gc.hoiNgay && trangThaiCau(gc.than.nextAction.questions[0], luotHoi) === 'MOI';
     if (hoiNgay) ghiBoQuaDieuTra({ noiBo: laNoiBoOz(req), caller: kenhGoi }, 'ghep-chuoi');
     if (hoiNgay) return res.status(200).json(luuLuotNeuHoi({ ...gc.than, attrs, usage: [], ms: Date.now() - started }));
-    const kemGhepChuoi = (than) => ({ ...boCauDaHoi(than, luotHoi, [...docTraLoiCoKhoa(bodyKhongGon?.traLoiGhepChuoi).keys()]), ...(gc && gc.khoi ? { ghepChuoi: gc.khoi } : {}) });
+    const oDap = [...oKhachDap({ khoaLuot: khoaLuotNay, facts: attrs.facts, lichSuLuot, luotCungTen }), ...[...docTraLoiCoKhoa(bodyKhongGon?.traLoiGhepChuoi).keys()].map((key) => ({ key }))];
+    const kemGhepChuoi = (than) => ({ ...boCauDaHoi(than, luotHoi, oDap), ...(gc && gc.khoi ? { ghepChuoi: gc.khoi } : {}) });
     // Động cơ đọc tên hàng kèm từng cặp câu hỏi và câu trả lời, thay cho chuỗi "| Bổ sung: có" không có ngữ cảnh.
     if (gc && gc.tenHangChoDongCo) {
       attrs.tenHang = gc.tenHangChoDongCo; attrsHoSo.tenHang = gc.tenHangChoDongCo;

@@ -2144,10 +2144,10 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
 
 // ───────── Câu "hàng thuộc loại nào": một khuôn, hỏi đúng một tầng, không nêu số mã (ca máy thật 23/12: "Túi xách nữ") ─────────
 {
-  const { cauChonCon, cauChonPhanNhom, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
+  const { cauChonCon, cauChonGiua, cauChonPhanNhom, maCuaLuaChon, NHAN_CON_LAI } = require('../lib/so-tay-cau-hoi.js');
   const { taxData } = require('../lib/data.js');
   const tree = require('../lib/hs-tree.js');
-  const { docTraLoiBoSung, chotDong8TuTraLoi } = require('../lib/doc-tra-loi-bo-sung.js');
+  const { docTraLoiBoSung, chotDong8TuTraLoi, cungChuCau, traLoiCoKhong } = require('../lib/doc-tra-loi-bo-sung.js');
   const TUI = { tenHang: 'Túi xách nữ' };
   const kq = await voi('on', () => H.apDung(ketQuaGia('420222', TUI, {}, ['420221']), { rawAttrs: TUI }));
   const q = kq.nextAction.questions.find((x) => x.loai === 'PHAN_NHOM_6');
@@ -2155,6 +2155,21 @@ const ketQuaSong = (raw = VAN) => ketQuaGia('848180', raw, {}, ['848120']);
   const TUI2 = { tenHang: 'Túi xách nữ | Bổ sung: Mặt ngoài bằng tấm plastic hoặc vật liệu dệt' };
   const kq2 = await voi('on', () => H.apDung(ketQuaGia('420222', TUI2, {}, ['420221']), { rawAttrs: TUI2 }));
   check('khách đã chọn một lựa chọn của câu phân nhóm: không hỏi lại câu đó', !kq2.nextAction.questions.some((x) => x.loai === 'PHAN_NHOM_6'), kq2.nextAction.questions);
+
+  // Dấu trỏ chú thích của bản in không ra tới khách; ô đã gửi từ trước khi bỏ dấu vẫn đọc được.
+  const lop = cauChonCon('4011').options[1]; check('4011: ô không còn dấu "(1)", ô cũ còn dấu vẫn đọc ra 4011.20', lop === 'Loại dùng cho ô tô khách (buses) hoặc ô tô chở hàng (lorries)' && ['Loại dùng cho ô tô khách (buses) (1) hoặc ô tô chở hàng (lorries)', lop].every((o) => maCuaLuaChon('4011', o).length > 0 && maCuaLuaChon('4011', o).every((h) => h.startsWith('401120'))), lop);
+  const xe = cauChonCon('870321').options; check('870321: "Ô tô kiểu Sedan (SEN) (1)" và "(SEN)(1)" là một ô, cả hai ô cũ vẫn đọc được', xe.filter((o) => /Sedan/.test(o)).join() === 'Ô tô kiểu Sedan' && ['Ô tô kiểu Sedan (SEN)(1)', 'Ô tô kiểu Sedan (SEN) (1)'].every((o) => maCuaLuaChon('870321', o).length === 2), xe);
+  const luc = Date.now(); for (const x of ['(1) ', '( ', ' ', '(SEN']) { maCuaLuaChon('4011', x.repeat(40000)); cungChuCau(x.repeat(40000), lop); } check('ô dài 40.000 từ lặp: đọc dưới 2 giây', Date.now() - luc < 2000, Date.now() - luc);
+  // Khách gõ lại ô cũ còn dấu, hay ERP chỉ gửi chữ câu cũ: mọi đường so chữ đều nhận ra
+  for (const [pn6, o, ma] of [['721123', 'Dạng đai và dải(SEN), chiều rộng không quá 400 mm', '72112320'], ['711890', 'Tiền bằng vàng, loại pháp định (*) hoặc không phải loại pháp định', '71189010'], ['210111', 'Cà phê hòa tan (1)', '2101111']]) check(`gõ ô cũ còn dấu "${o.slice(0, 30)}…": đọc là khách chọn ${ma}`, docTraLoiBoSung({ tenHang: `Hàng thử | Bổ sung: ${o}`, top6: pn6, lichSuLuot: [null] }).traLoiDong.get(ma)?.ketQua === 'CO');
+  const cauNay = cauChonCon('4011').questionVi; const cauCu = cauNay.replace('(buses)', '(buses) (1)'); check('chữ câu cũ còn dấu và chữ câu nay là một câu, cả khi bị cắt; số thật trong ngoặc thì không bỏ', cauCu !== cauNay && [160, 200, 600].every((n) => cungChuCau(cauCu.slice(0, n), cauNay) && cungChuCau(cauNay.slice(0, n), cauCu)) && !cungChuCau('Loại nặng (100) kg', 'Loại nặng (200) kg'));
+  const DANH_SO = ['(1) không (2) có', '(1) Không\n(2) Có', '(1) có (2) không']; const haiCau = (chu) => docTraLoiBoSung({ tenHang: `Giày | Bổ sung: ${chu}`, top6: '640319', lichSuLuot: [{ questions: [{ factKey: 'laDong:64031910', options: ['Có', 'Không'] }] }] }).traLoiDong;
+  check('khách đánh số hai câu đáp thì không dính thành một câu "không có"; "Có.", "Không ạ" vẫn đọc được', DANH_SO.every((x) => traLoiCoKhong(x) === null && !haiCau(x).size) && haiCau('Không ạ.').get('64031910')?.ketQua === 'KHONG' && traLoiCoKhong('Có.') === 'Có' && traLoiCoKhong('Không ạ!') === 'Không', DANH_SO.map((x) => [traLoiCoKhong(x), haiCau(x).size]));
+  // Tên nhóm gộp nhiều món: mỗi món một ô; vế nói tiếp ("các bộ phận của chúng", "phế liệu từ các loại trên") ở liền món trước nó, không đứng một mình; quá tám ô thì để nguyên tên
+  const nhom4 = [...new Set(Object.keys(taxData).map((k) => k.slice(0, 4)))].filter((h) => tree.nodeOf(h)?.tenVi?.includes(';')); const oCua = (...ds) => cauChonGiua([...ds, 'x'].map((h) => ({ ten: tree.nodeOf(h)?.tenVi ?? 'Vật thử', la: [h] })), { tach: true }).con;
+  const dut = nhom4.filter((h) => oCua(h).some((c) => /^(?:các )?(?:bộ phận|phế liệu|bột và phế liệu|dẫn xuất|phụ kiện|chìa)[^;]*(?:chúng|trên|đó)(?=$|,| trừ)|^trừ /iu.test(c.nhan)));
+  check(`${nhom4.length} nhóm gộp: không ô nào là một vế nói tiếp đứng một mình`, nhom4.length > 350 && dut.length === 0, dut);
+  check('4012 và 8716 tách đúng món; tách mà quá tám ô thì mỗi nhóm một ô', JSON.stringify(oCua('4012').map((c) => [c.nhan.slice(0, 11), c.la[0]])) === JSON.stringify([['Lốp bằng ca', '4012'], ['Lốp đặc hoặ', '4012'], ['Vật thử', 'x']]) && oCua('8716').map((c) => c.nhan).join('|') === 'Rơ-moóc và sơ mi rơ-moóc|Xe khác, không có cơ cấu đẩy cơ khí; các bộ phận của chúng|Vật thử' && oCua('4012').length === 3 && oCua('4012', '8201', '3807').length === 4, [oCua('8716'), oCua('4012', '8201', '3807').map((c) => c.nhan.slice(0, 30))]);
 
   // Khách chọn "Loại khác" ở câu chọn dòng: biết chắc câu đã hỏi thì chốt dòng Loại khác, không biết thì không đoán.
   const tl = (lichSuLuot) => docTraLoiBoSung({ tenHang: `bo mạch | Bổ sung: ${NHAN_CON_LAI}`, top6: '853400', lichSuLuot });
