@@ -402,6 +402,11 @@ try {
     check('6. CA NGƯỢC: đổi món mà ô cũ dạng ERP còn gửi kèm thì câu của món mới vẫn hỏi', doiMon.length === 2 * (N + 1) && doiMon.every(Boolean), doiMon);
     const haiMon = []; for (const erp of ['', ...DANG_ERP]) { await chay(LOP, [{ ten: VISION }, '401140'], [{ ten: LOP[0], bam: [HOI_LOP, DAP], ...(erp ? { erp } : {}) }, '401110'], [{ ten: VISION }, '401140']); haiMon.push((cuoi.nextAction?.questions || []).some((q) => q.factKey === HOI_LOP)); }
     check('6. hai món cùng được hỏi rồi cùng đáp một ô: không hỏi lại', !haiMon.some(Boolean), haiMon);
+    // Câu không phải câu chọn (AI viết, trường khai): nhận món theo chữ câu, vì khoá của nó nhiều câu dùng chung.
+    const { taoKhoaLuot, ghiNhoLuotHoi, oKhachDap, _xoaBoNhoChoTest } = docTraLoiMod; const [mon1, mon2] = ['Tủ điện A1', 'Quạt B2'].map((tenHang) => taoKhoaLuot({ kenhGoi: 'erp-xnk', tenHang }));
+    const hoiAp = { status: 'NEED_FACTS', results: [], nextAction: { questions: [{ questionVi: 'Điện áp vào của tủ là bao nhiêu V?', factKey: 'dienAp' }] } }; const dapAp = [{ key: 'khachTuKhai1', labelVi: 'Điện áp vào của tủ là bao nhiêu V?', valueVi: '380V' }];
+    const conDap = (hoiCaHai) => { _xoaBoNhoChoTest(); ghiNhoLuotHoi(mon1, hoiAp); if (hoiCaHai) ghiNhoLuotHoi(mon2, hoiAp); ghiNhoLuotHoi(mon1, hoiAp, dapAp); return oKhachDap({ khoaLuot: mon2, facts: dapAp }).length; };
+    check('6. câu AI viết: ô của món khác thì bỏ; hai món cùng được hỏi thì ô ấy là của cả hai', conDap(false) === 0 && conDap(true) === 1, [conDap(false), conDap(true)]);
     await chay(LOP); const coKhoa = (await goiClassify(LOP[0], { extraBody: { specs: 'mẫu', traLoiGhepChuoi: [{ factKey: HOI_LOP, giaTri: DAP }] } })).body.nextAction.questions.map((q) => q.factKey);
     check('6. Cổng gửi câu trả lời có khoá qua `traLoiGhepChuoi`: cũng không hỏi lại câu ấy', coKhoa.length > 0 && !coKhoa.includes(HOI_LOP), coKhoa);
     const O_CHE = ['Ô che mưa nắng', '660191', '660199']; await chay(O_CHE); const [cauO, ...khac] = cuoi.nextAction.questions; await chay(O_CHE, [{ bam: [cauO.factKey, cauO.options[0]] }, '660191']);
