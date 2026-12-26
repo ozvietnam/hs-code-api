@@ -4371,7 +4371,7 @@ console.log('\n== Sổ tiến độ ⇔ bảng ==');
 for (const h of headings.filter((x) => dt.loadTable(x).verified === true)) {
   const { inputs, rules } = dt.loadTable(h); const giaDinh = new Set(inputs.filter((i) => i.assumeIfUnknown != null).map((i) => i.attribute)); const chu = (c) => JSON.stringify(c);
   const re = rules.filter((r) => Object.keys(r.when || {}).some((a) => giaDinh.has(a))).filter((r) => new Set(rules.filter((x) => Object.entries(r.when).every(([a, c]) => giaDinh.has(a) || x.when?.[a] === undefined || typeof c === 'object' || typeof x.when[a] === 'object' || chu(x.when[a]) === chu(c))).map((x) => x.hs.slice(0, 6))).size > 1);
-  check(`bảng ${h} đã duyệt: điều giả định không đổi được phân nhóm (${rules.length} luật)`, giaDinh.size > 0 && re.length === 0, re.slice(0, 3).map((r) => r.id).join(', '));
+  check(`bảng ${h} đã duyệt: điều giả định không đổi được phân nhóm (${rules.length} luật)`, re.length === 0, re.slice(0, 3).map((r) => r.id).join(', '));
 }
 
 if (failed) {

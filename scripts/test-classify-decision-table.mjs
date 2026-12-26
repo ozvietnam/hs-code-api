@@ -41,7 +41,7 @@ check('mã AI cũ giữ làm gợi ý phụ', r1.results.some((r, i) => i > 0 &&
 for (const wrong of ['85365059', '85366111', '853669']) {
   girReply = { results: [{ hs: wrong, confidence: 85, reason: 'x' }], missing: [] };
   const r = await classify({ ...SOCKET }, {});
-  check(`AI ra ${wrong} (cùng nhóm 8536) → 85366992`, r.results?.[0]?.hs === '85366992', JSON.stringify(r.results?.map((x) => x.hs)));
+  check(`AI ra ${wrong} (cùng nhóm 8536) → 85366992, ${wrong.length === 6 ? 'bảng điền tiếp nên đã chốt' : 'hai mã khác nhau nên chờ xác nhận'}`, r.results?.[0]?.hs === '85366992' && r.status === (wrong.length === 6 ? 'RESOLVED_BY_TABLE' : 'REVIEW'), JSON.stringify([r.status, r.results?.map((x) => x.hs)]));
 }
 // KHÔNG đổi nhóm: dây nguồn có phích (8544) — bảng 8536 không được kéo sang 8536
 girReply = { results: [{ hs: '85444299', confidence: 80, reason: 'dây điện có đầu nối' }], missing: [] };

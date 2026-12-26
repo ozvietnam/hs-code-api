@@ -143,15 +143,32 @@ for (const [ten, maAI, maDau, kq, viSao] of [
   ['Két nước làm mát ô tô tải', '87089199', '87089199', 'TƯ VẤN', 'mã AI trái giả định'], ['Két nước làm mát ô tô tải', '87089118', '87089118', 'TƯ VẤN', 'AI đúng, giữ mã AI'],
   ['Két nước làm mát xe tải', '87089199', '87089118', 'ĐÈ', 'ca ngược: bảng đọc ra xe tải'], ['Vành bánh xe ô tô, tải trọng 690kg', '87087032', '87087032', 'GIỮ', 'tải trọng không phải xe tải'],
   ['Két nước làm mát', '87089510', '870891', 'VỀ PHÂN NHÓM', 'đọc ra két nước, AI chọn túi khí'], ['Giảm xóc ô tô tải 5 tấn', '87082918', '870880', 'VỀ PHÂN NHÓM', 'đọc ra giảm xóc, AI chọn thân xe'],
+  ['Ống dẫn dầu phanh ô tô tải', '87083090', '87083090', 'TƯ VẤN', 'phần còn lại 8708.99 không kéo mã khỏi 8708.30 "Phanh…"'], ['Đầu cắm kết nối JST SMR-03V-N', '85369012', '853669', 'VỀ PHÂN NHÓM', 'ca ngược: 8536.69 nằm trong ô có tên'],
   ['Két nước làm mát', '87089195', '87089116', 'ĐÈ', 'ca ngược: cùng xe con, khác bộ phận'], ['Ổ cắm điện âm tường', '85366999', '85366999', 'TƯ VẤN', 'mã AI từ 16 A, bảng giả định dưới 16 A']]) {
   r = await run({ tenHang: ten }, aiChon(ten, maAI));
-  const ra = r.results[0]?.resolverOverride ? 'ĐÈ' : r.results[0]?.hs.length === 6 && r.results[1]?.hs === maAI ? 'VỀ PHÂN NHÓM' : r.decisionAdvisory?.assumedFacts?.length ? 'TƯ VẤN' : 'GIỮ';
+  const ra = r.results[0]?.resolverOverride ? 'ĐÈ' : r.results[0]?.hs.length === 6 && r.results[0].confidence <= 60 && r.results[1]?.hs === maAI && r.results[1].reason === ten ? 'VỀ PHÂN NHÓM' : r.decisionAdvisory?.assumedFacts?.length ? 'TƯ VẤN' : 'GIỮ';
   check(`4c ${ten}, AI ${maAI} → ${kq} ${maDau} (${viSao})`, ra === kq && r.results[0]?.hs === maDau && r.status === (kq === 'VỀ PHÂN NHÓM' ? 'NEED_FACTS' : 'REVIEW') && (kq !== 'TƯ VẤN' || (r.decisionAdvisory.tableVerified === false && r.decisionAdvisory.tableApproved === true)), JSON.stringify([ra, r.results.map((x) => x.hs), r.decisionAdvisory?.noteVi]));
 }
-// Khách đã tự chọn loại hàng thì lời khách thắng bảng; chọn đúng loại bảng đọc ra thì vẫn về phân nhóm ấy
-for (const [o, dau] of [['Loại khác (không thuộc các loại trên)', '87089963'], ['Két nước làm mát và bộ phận của chúng', '870891']]) {
-  r = await run({ tenHang: 'Két nước làm mát ô tô tải', facts: [{ key: 'phanNhom6:87089', valueVi: o }] }, aiChon('Két nước làm mát ô tô tải', '87089963'), { lichSuLuot: [{ hs: '870891', questions: [{ factKey: 'phanNhom6:87089', questionVi: 'Hàng thuộc loại nào?' }] }] });
-  check(`4c khách chọn "${o.slice(0, 22)}…", AI 87089963 → ${dau}`, r.results[0]?.hs === dau, JSON.stringify([r.status, r.results.map((x) => x.hs)]));
+// Về phân nhóm của bảng thì câu hỏi AI đặt cho mã sai không gửi khách; câu trích của AI bịa thì bảng không kéo
+{
+  const ten = 'Két nước làm mát ô tô tải'; const [r1, r2] = aiChon(ten, '87089963');
+  r = await run({ tenHang: ten }, [r1, { ...r2, decision: 'HOI', questions: [{ fact: 'taiTrong', question: 'Xe tải trọng bao nhiêu tấn?' }] }]);
+  check('4c về phân nhóm: bỏ câu AI hỏi cho mã sai', r.results[0]?.hs === '870891' && !JSON.stringify(r.nextAction?.questions || []).includes('bao nhiêu tấn'), JSON.stringify(r.nextAction?.questions));
+  const bia = { ...r2, basis: [{ stream: 'SAN_PHAM', claim: 'x', evidence: 'túi khí an toàn ghế lái' }] };
+  r = await run({ tenHang: ten }, [r1, bia, bia, bia, bia]);
+  check('4c AI trích bịa: không kéo, chuyển người xem', r.results[0]?.hs !== '870891' && !r.log?.some?.((l) => l.note === 've-phan-nhom-bang-doc-duoc'), JSON.stringify([r.status, r.results.map((x) => x.hs)]));
+}
+// Lời khách đứng trước bảng, dù bảng đè tới 8 số hay chỉ về phân nhóm; lời khách hợp với bảng thì vẫn theo bảng
+const chon = (key, valueVi) => ({ facts: [{ key, valueVi }] });
+for (const [viSao, loi, maAI, dau] of [
+  ['chọn "Loại khác"', chon('phanNhom6:87089', 'Loại khác (không thuộc các loại trên)'), '87089963', '87089963'],
+  ['chọn ống xả, AI theo khách, bảng đè sang két nước', chon('phanNhom6:87089', 'Ống xả và bộ giảm thanh; bộ phận của chúng'), '87089220', '87089220'],
+  ['đáp "Không" ở câu có phải két nước', chon('la_870891', 'Không'), '87089963', '87089963'],
+  ['kể thêm là không phải két nước', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: nhầm, hàng là quạt gió cabin chứ không phải két nước' }, '87089963', '87089963'],
+  ['ca ngược: chọn két nước', chon('phanNhom6:87089', 'Két nước làm mát và bộ phận của chúng'), '87089963', '870891'],
+  ['ca ngược: kể thêm điều khác', { tenHang: 'Két nước làm mát ô tô tải | Bổ sung: hàng mới, không phải hàng cũ' }, '87089963', '870891']]) {
+  r = await run({ tenHang: 'Két nước làm mát ô tô tải', ...loi }, aiChon('Két nước làm mát ô tô tải', maAI), { lichSuLuot: [{ status: 'NEED_FACTS', hs: '870891', questions: [{ factKey: 'phanNhom6:87089', questionVi: 'Hàng thuộc loại nào?' }] }] });
+  check(`4c khách ${viSao}, AI ${maAI} → ${dau}`, r.results[0]?.hs === dau, JSON.stringify([r.status, r.results.map((x) => x.hs)]));
 }
 
 // 5. Câu trích bịa → chặn; AI vẫn bịa → sau trần vòng → NEEDS_EXPERT/NEED_FACTS, không chốt

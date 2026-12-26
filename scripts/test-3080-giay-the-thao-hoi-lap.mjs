@@ -461,6 +461,19 @@ try {
   } else {
     check('5. lib/doc-tra-loi-bo-sung.js tồn tại', false, 'chưa có module');
   }
+
+  // ── 7. Khách đã chọn két nước thì các câu có / không mà lựa chọn ấy đã trả lời không ra khách nữa; câu về loại xe vẫn hỏi ───────
+  docTraLoiMod?._xoaBoNhoChoTest?.();
+  const KET = 'Két nước làm mát ô tô tải';
+  kịchBanLlm = (_s, _u, opts) => ({ provider: 'fake', model: 'fake', json: opts?.step === 'understand'
+    ? { product: { nameVi: KET, evidence: {} }, hypotheses: [{ chapter: '87', heading4: '8708', subheading6: '870899', confidence: 90 }] }
+    : { decision: 'CHOT', hs: '87089963', confidence: 92, reason: KET, basis: [{ stream: 'SAN_PHAM', claim: KET, evidence: KET }], conditions: [], alternatives: [], questions: [] } });
+  const hoiKet = async (facts) => (await goiClassify(KET, { extraBody: { facts } })).body?.nextAction?.questions?.map((q) => q.factKey) || [];
+  const ketTruoc = await hoiKet([]); const ketSau = await hoiKet([{ key: 'phanNhom6:87089', valueVi: 'Két nước làm mát và bộ phận của chúng' }]);
+  check('7a. đã chọn két nước: thôi hỏi câu chọn, không hỏi các dòng 8708.99', ketTruoc.includes('phanNhom6:87089') && ketSau.length > 0 && !ketSau.some((k) => /^phanNhom6:|870899/.test(k)), { ketTruoc, ketSau });
+  const KET_DUOI = ['87089115', '87089116', '87089117', '87089118', '87089119', '87089191', '87089193', '87089194', '87089195', '87089199'];
+  const daRo = docTraLoiMod.cauDaRo(['la_870891', 'la_870899', 'laDong:87089116', 'dungCho'].map((factKey) => ({ factKey })), [{ la: KET_DUOI }]).map((q) => q.factKey);
+  check('7b. ô đã chọn nằm trọn trong nút hoặc trọn ngoài nút là đã đáp; dòng nằm trong ô thì chưa', daRo.join() === 'la_870891,la_870899', daRo);
 } finally {
   llmTier.callLLMJson = gocCallLLMJson;
   for (const [k, v] of Object.entries(savedEnv)) {
