@@ -87,7 +87,7 @@ check('GIR đơn: bảng 85.36 đã duyệt chốt mã → Quy tắc 6 RULE_TABL
   gir(g1) === 'GIR 6:RULE_TABLE' && Boolean(theoBang?.evidence?.ruleId) && theoBang?.evidence?.decidedHs === g1.suggestions?.[0]?.hsCode, g1.girRulesApplied);
 aiGia = async (system) => ({ json: /suggestions/.test(system) ? { suggestions: [{ hsCode: '85366999', confidence: 70, reasoning: 'ổ cắm từ 16 A' }] } : { headings: ['8536'] }, model: 'mock' });
 const g1b = await call({ description: 'Ổ cắm điện công nghiệp' });
-check('bảng giả định dưới 16 A không đè mã từ 16 A mà AI chọn', g1b.suggestions?.[0]?.hsCode === '85366999' && g1b.status !== 'RESOLVED_BY_TABLE', [g1b.status, g1b.suggestions?.slice(0, 2)]);
+check('bảng giả định dưới 16 A không đè mã từ 16 A mà AI chọn, căn cứ của bảng cũng không kèm theo mã ấy', g1b.suggestions?.[0]?.hsCode === '85366999' && g1b.status !== 'RESOLVED_BY_TABLE' && gir(g1b) === '', [g1b.status, g1b.suggestions?.slice(0, 2), g1b.girRulesApplied]);
 aiGia = aiGir;
 const g2 = await call({ items: [{ id: 'a', description: COT }] });
 const lo = g2.results?.[0];
