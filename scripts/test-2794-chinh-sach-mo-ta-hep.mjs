@@ -27,7 +27,7 @@ delete process.env.HS_CHINH_SACH_MO_TA_HEP;
 const { taxData } = require(join(ROOT, 'lib/data.js'));
 const { buildTaxLookup } = require(join(ROOT, 'lib/tax-lookup.js'));
 const { mapTaxRecord } = require(join(ROOT, 'lib/tax-mapper.js'));
-const { classifyPolicy } = require(join(ROOT, 'lib/policy-levels.js'));
+const { classifyPolicy, laDongHoiCongDung } = require(join(ROOT, 'lib/policy-levels.js'));
 
 let pass = 0;
 let fail = 0;
@@ -239,7 +239,8 @@ console.log('4. Quét toàn biểu 11.871 mã (tắt vs bật)');
     const offB = (off.policyLines || []).filter((x) => x.level === 'BLOCKING').length;
     const onB = (on.policyLines || []).filter((x) => x.level === 'BLOCKING').length;
     const offL = (off.policyLines || []).filter((x) => x.level === 'BLOCKING' && String(x.rule || '').startsWith('LISTING_')).length;
-    const onL = (on.policyLines || []).filter((x) => x.level === 'BLOCKING' && String(x.rule || '').startsWith('LISTING_')).length;
+    // Dòng bảng tự ghi "chỉ áp khi làm thuốc, làm thực phẩm" hạ vì chưa biết công dụng, không phải vì mô tả hẹp: test-danh-muc-doi-chieu giữ phần đó.
+    const onL = (on.policyLines || []).filter((x) => (x.level === 'BLOCKING' || laDongHoiCongDung(x)) && String(x.rule || '').startsWith('LISTING_')).length;
     if (onB < offB) downgradedTotal += 1;
     if (onL < offL) {
       const ten = String(rec.vn || '').replace(/^[-\s–]+/, '').replace(/\s*\(SEN\)\s*/gi, '').replace(/\s*[:：.]\s*$/, '').trim();
