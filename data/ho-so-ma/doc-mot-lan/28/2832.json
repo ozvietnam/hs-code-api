@@ -3407,29 +3407,5 @@
       "ghiChu": "Tên đồng nghĩa của dinatri disulphit nêu trong chú giải nhóm 28.32"
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2832:1",
-      "nut": "bieu:283220",
-      "nhom": "2832",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_5",
-      "cauHoi": "Nhóm 28.32: dòng một gạch 2832.20 ('- Sulphit khác') đứng ngay sau anh em cùng cấp 2832.10 ('- Natri sulphit') nhưng bản nháp chưa có điều kiện phu: true loại trừ natri sulphit và chưa có GIAI_CHONG (cach: 'TRU')?",
-      "cachHieu": [
-        "Bản nháp chỉ lập 1 bản ghi phu: false cho bieu:283220 (và bieu:28322000) mà không có phu: true loại trừ anh em cùng cấp đứng trên 2832.10 và không có bản ghi GIAI_CHONG.",
-        "Theo Luật 5 và Quy tắc 6 (gir:6#1), chữ 'khác' trong '- Sulphit khác' so với anh em cùng cấp đứng trên '- Natri sulphit' (2832.10), bắt buộc bổ sung điều kiện phu: true loại trừ 'natri sulphit' trên 2832.20/2832.20.00 và lập GIAI_CHONG (nut: 'bieu:2832', cap: ['bieu:283210', 'bieu:283220'], cach: 'TRU')."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:283210#1",
-          "trich": "- Natri sulphit",
-          "vanTay": "f749e6e86e3720ed971d16472c5933d470638f73bcadb07b93b2b8eadf823bd2"
-        },
-        {
-          "idCau": "bieu:283220#1",
-          "trich": "- Sulphit khác",
-          "vanTay": "9bfdac50ba7175d5868e7cf26c7dc7b89a60d65050903695b2138c3d9ab32b37"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

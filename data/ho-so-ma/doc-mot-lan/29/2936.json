@@ -11888,29 +11888,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:29:6",
-      "nut": "bieu:2936",
-      "nhom": "2936",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_3_LUAT_5_2936_2939",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 3 & LUẬT 5 — SỬA] Tại nhóm 29.36 (bieu:29362 \"- Vitamin và các dẫn xuất của chúng, chưa pha trộn:\" vs bieu:293690 \"- Loại khác, kể cả các chất cô đặc tự nhiên\") và tương tự tại nhóm 29.39 (bieu:29391..29396 vs bieu:29397 \"- Loại khác, có nguồn gốc thực vật:\"), Người đọc đặt dòng \"Loại khác, ...\" làm một giá trị khẳng định chung trục daTri: false với các anh em đứng trên mà không có phu: true loại trừ anh em cùng cấp và không có GIAI_CHONG. Cách làm này có gây chồng lấn và vi phạm Luật 3 & Luật 5 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3 & Luật 5): Dòng \"- Loại khác, kể cả các chất cô đặc tự nhiên\" (2936.90) và \"- Loại khác, có nguồn gốc thực vật:\" (2939.7) vừa có thành phần phần bù \"Loại khác\" (phải có phu: true loại trừ mọi anh em một gạch đứng trên cùng cấp và GIAI_CHONG cach: \"TRU\" theo Luật 5) vừa có phần mở rộng/giới hạn (\"kể cả các chất cô đặc tự nhiên\" / \"có nguồn gốc thực vật\" — bản chất hoàn toàn có thể trùng với các anh em đứng trên như alkaloit từ thuốc phiện, canh-ki-na, cafein đều có nguồn gốc thực vật), nên không được đặt chung trục daTri: false mà phải tách điều kiện và lập GIAI_CHONG.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ 2936.90 chung trục daTri: false với 2936.2 và 2939.7 chung trục daTri: false với 2939.1..2939.6 không cần phu: true hay GIAI_CHONG."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:29362#1",
-          "trich": "- Vitamin và các dẫn xuất của chúng, chưa pha trộn:",
-          "vanTay": "782530b24a206f43fe8654b9c39995e9c454069aa02a1ac49d6002be009b3918"
-        },
-        {
-          "idCau": "bieu:293690#1",
-          "trich": "- Loại khác, kể cả các chất cô đặc tự nhiên",
-          "vanTay": "61629e57f1cbd5eeee40279ec3ec8d22e4e44a4ff910b787e395be44de6a2795"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

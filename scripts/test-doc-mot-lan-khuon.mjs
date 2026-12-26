@@ -90,6 +90,15 @@ test('CA NGƯỢC 3: diem-mo-ho.jsonl có soVongPhanBien !== 1 hoặc CHƯA Đ�
   dong2.chotNguoiDoc.cauHoiKhach = '';
   const loi2 = kiemMoHoDocMotLan(dong2, '40');
   assert.ok(loi2.some((x) => /thiếu cauHoiKhach/.test(x)), loi2.join('\n'));
+
+  // vietLai ghi những trường viết lại sau này: thiếu ngày, hoặc kể trường mà mục không có thì đỏ; ghi đúng thì xanh
+  const vietLai = (v) => kiemMoHoDocMotLan({ ...JSON.parse(fs.readFileSync(path.join(D40, 'diem-mo-ho.jsonl'), 'utf8').split(/\r?\n/)[0]), vietLai: v }, '40').filter((x) => /vietLai/.test(x)).length;
+  assert.deepEqual([
+    vietLai({ ngay: '2026-12-26', phieu: '#2483', truong: ['cauHoi', 'phanBien.cachChot'] }),
+    vietLai({ phieu: '#2483', truong: ['cauHoi'] }),
+    vietLai({ ngay: '2026-12-26', phieu: '#2483', truong: [] }),
+    vietLai({ ngay: '2026-12-26', phieu: '#2483', truong: ['phanBien.khongCo'] }),
+  ], [0, 1, 1, 1]);
 });
 
 test('CA NGƯỢC 4: không bỏ qua im lặng tệp lạ / thư mục lạ / JSON hỏng trong doc-mot-lan/', () => {

@@ -648,6 +648,12 @@ export function kiemMoHoDocMotLan(x, chuong) {
     }
     if (!chuoi(x.chotNguoiDoc.lyDo)) loi.push(`${o}.chotNguoiDoc: thiếu lyDo`);
   }
+  // Lời viết lại sau khi người đọc và người phản biện đã xong: tên họ giữ nguyên, nên phải ghi trường nào không còn là lời họ
+  const vl = x.vietLai;
+  if (vl !== undefined && !(vl && /^\d{4}-\d{2}-\d{2}$/.test(vl.ngay) && /^#\d+$/.test(vl.phieu) && Array.isArray(vl.truong) && vl.truong.length > 0
+    && vl.truong.every((k) => chuoi(k) && k.split('.').reduce((v, q) => v?.[q], x) !== undefined))) {
+    loi.push(`${o}: vietLai phải là { ngay: "YYYY-MM-DD", phieu: "#số", truong: [tên trường có trong mục] }`);
+  }
   quetNguonCamDocMotLan(x, o, loi);
   return loi;
 }

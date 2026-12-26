@@ -10841,29 +10841,5 @@
       "ghiChu": "Tên đồng nghĩa của stanic oxit (thiếc IV oxit, SnO2) nêu trong chú giải nhóm 28.25"
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2825:1",
-      "nut": "bieu:282590",
-      "nhom": "2825",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_1_2_3",
-      "cauHoi": "Nhóm 28.25: dòng '- Loại khác' 2825.90 (và 2825.90.00) kéo danh sách ví dụ cấp nhóm từ CGCT (beri, canxi tinh khiết, mangan hydroxit, cadimi, thiếc, vonfram, bismut) vào cauHoi và tapDu không có tapDuNguon; đồng thời cửa nhóm bieu:2825 gom 10 loại trừ vào 1 điều kiện chung?",
-      "cachHieu": [
-        "Bản nháp chèn danh sách ví dụ từ CGCT nhóm 28.25 vào cauHoi và tapDu của hs:bieu:282590:8201 / hs:bieu:28259000:8201 (dù dòng biểu chỉ ghi '- Loại khác') và gom 10 loaiTru ngoại nhóm vào 1 câu hỏi chung tại hs:bieu:2825:8202.",
-        "Theo Luật 1 và Luật 3, dòng '- Loại khác' 2825.90 chỉ là phần bù phủ định của các anh em có tên 2825.10–2825.80, không được đưa danh sách ví dụ CGCT cấp nhóm vào điều kiện/tapDu; đồng thời theo Luật 2, các loại trừ ngoại nhóm (như oxit zircon tự nhiên 26.15, quặng khác Chương 26, hợp chất kim loại quý 28.43, thủy ngân 28.52...) cần được tách tường minh tại cửa nhóm bieu:2825."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:282590#1",
-          "trich": "- Loại khác",
-          "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
-        },
-        {
-          "idCau": "nhom:2825:ct:3#1",
-          "trich": "(B) Oxit, hydroxit và peroxit kim loại của Chương này không bao gồm trong các nhóm trước.",
-          "vanTay": "e06bc813aabc84013974f169da2eddcaef57b01b79d875e3b22a2944cca12441"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

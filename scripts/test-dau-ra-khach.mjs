@@ -317,7 +317,7 @@ check('danh sách có mục rút gọn hay còn mục chưa nêu thì nói rõ v
   const truong = await tra('declaration_fields', '3303', 'khoa-cong-thu');
   check('trường khai: lời dặn về hàng tới được khách', truong.noteVi?.length > 10, truong);
   const van = async (nut) => (await goi('dataset', { query: { resource: 'goi_bac', nut }, khoa: 'khoa-cong-thu' })).j.diemMoHo || [];
-  check('gói bậc: câu mơ hồ nói về hàng thì giữ, câu nói chuyện trong kho thì bỏ cả ô', (await van('3919')).some((m) => m.van) && (await van('2844')).some((m) => !('van' in m)), (await van('3919')).slice(0, 2));
+  check('gói bậc: câu mơ hồ nói về hàng thì giữ, câu nói chuyện trong kho thì bỏ cả ô', (await van('3919')).some((m) => m.van) && (await van('3506')).some((m) => !('van' in m)), (await van('3919')).slice(0, 2));
 }
 // Giải trình: khách không nhận trọn gói căn cứ nhưng còn số hiệu tiền lệ của từng mã; ERP nhận đủ.
 aiTraLoi = true;

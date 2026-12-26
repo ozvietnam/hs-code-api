@@ -5117,11 +5117,11 @@
       "id": "pb:2852:1",
       "nut": "bieu:285210",
       "nhom": "2852",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_3_1_CHONG_LAN",
-      "cauHoi": "Nhóm 28.52: (1) trục loai-hop-chat-thuy-ngan (daTri: false) gộp chung danh tính hóa chất 2852.10.10 ('- - Thủy ngân sulphat') với công dụng mở 2852.10.20 ('- - Các hợp chất của thủy ngân được dùng như chất phát quang'); (2) toàn bộ 6 mã 8 số của nhóm 28.52 đều có mo: 'NGHIA_THUONG' trên đường đi nhưng bị đánh ketQua: 'ĐÚNG'; (3) 2852.90.20 chứa 7 vế tách bằng dấu ';' nhưng gộp vào 1 ve: 0, và 2852.10/2852.90 khai tapDu thiếu tapDuNguon?",
+      "loaiMoHo": "GIAO_THOA_PHAN_NHOM",
+      "cauHoi": "Thủy ngân sulphat được dùng như chất phát quang xếp vào 2852.10.10 (\"- - Thủy ngân sulphat\") hay 2852.10.20 (\"- - Các hợp chất của thủy ngân được dùng như chất phát quang\")? Và thế nào là \"được dùng như chất phát quang\"?",
       "cachHieu": [
-        "Bản nháp đặt 2852.10.10 và 2852.10.20 lên cùng trục đơn trị daTri: false, chấm ketQua: 'ĐÚNG' cho cả 6 mã 8 số 2852.10.10–2852.90.90 dù mọi đường đi đều có mo: 'NGHIA_THUONG' và 2852.10.20 có công dụng mở 'được dùng như chất phát quang', đồng thời gộp 7 vế ';' của 2852.90.20 vào 1 ve: 0.",
-        "Theo Luật 3, Luật 1, ADR-0007 và chuẩn ketQua M-82: (a) phải tách trục danh tính hóa chất (2852.10.10) khỏi trục công dụng phát quang (2852.10.20) hoặc bật daTri: true (vì luật không có câu chứng minh thủy ngân sulphat và hợp chất thủy ngân dùng làm chất phát quang loại trừ lẫn nhau); (b) vì 2852.10.20 có điều kiện công dụng mở 'được dùng như chất phát quang' chưa định nghĩa đóng kín và các nút cha/con có mo: 'NGHIA_THUONG', các mã 2852.10.10–2852.90.90 không thể đánh ketQua: 'ĐÚNG' (tối thiểu 2852.10.20 và phần bù 2852.10.90 phải là 'CHƯA ĐỦ DỮ KIỆN' kèm câu hỏi khách, và đồng bộ toàn bộ 6 mã 8 số theo chuẩn M-82); (c) tách 7 vế ';' của 2852.90.20 thành các ve riêng (0..6) và gỡ 2 tapDu thiếu tapDuNguon tại 2852.10/2852.90."
+        "Cách hiểu 1: 2852.10.10 nêu đích danh hóa chất nên nhận mọi thủy ngân sulphat, dù dùng vào việc gì.",
+        "Cách hiểu 2: 2852.10.20 phân theo công dụng, nên thủy ngân sulphat dùng như chất phát quang khớp cả hai dòng và chưa có câu luật định ưu tiên."
       ],
       "canCu": [
         {
@@ -5148,49 +5148,6 @@
           "idCau": "bieu:28529020#1",
           "trich": "- - Thủy ngân sulphua; thủy ngân polysulphua; thủy ngân polyphosphat; thủy ngân carbua; hợp chất thủy ngân dị vòng thuộc 2934.99.90; dẫn xuất của pepton thủy ngân; các dẫn xuất protein khác của thủy ngân",
           "vanTay": "98a371f0ea18c850e82f8a3abd4f34d253b0f4c72d86a624bac5b2deb5691245"
-        }
-      ]
-    },
-    {
-      "id": "pb:2852:2",
-      "nut": "bieu:2852",
-      "nhom": "2852",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_4",
-      "cauHoi": "Nhóm 28.52: (1) cửa nhóm bieu:2852 có 0 điều kiện loại trừ (ve: 0, phu: true) dù loại trừ thủy ngân đơn chất (28.05/Chương 30), hỗn hống (28.43/28.53) và thủy ngân sunphua tự nhiên/thần sa (26.17); (2) đẩy các nhóm 28.30, 28.36, 28.41, 28.42, 38.08 vào khongCanhTranh với lý do 'khác biệt rõ theo tên nhóm' trái Chú giải 1(B) và Chú giải 2 Phần VI?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện phu: true tại cửa nhóm bieu:2852 và đẩy 28.30, 28.36, 28.41, 28.42, 38.08 (cũng như 29.38) vào khongCanhTranh.",
-        "Theo Luật 2 và Luật 4: (a) cửa nhóm bieu:2852 bắt buộc có DIEU_KIEN loại trừ (ve: 0, phu: true) đối với hỗn hống (bieu:2852#1, nhom:2852:ct:40#1 -> 28.43/28.53), thủy ngân đơn chất (nhom:2852:ct:39#1 -> 28.05/Chương 30), thần sa tự nhiên (nhom:2852:ct:11#1 -> 26.17) và chế phẩm bán lẻ thuộc 38.08/30.04 (phan:VI:cg:2#1); (b) theo phan:VI:cg:1:B#1, 28.52 chiếm ưu tiên trực tiếp trên các nhóm muối/hợp chất khác trong Phần VI (28.30 thủy ngân sulphua, 28.36 thủy ngân carbonat, 28.41 thủy ngân cromat, 28.42 thủy ngân fulminat/thioxyanat/muối kép tại nhom:2852:ct:24#1–27#2, 29.38 hợp chất hữu cơ), còn 38.08 cạnh tranh qua phan:VI:cg:2#1 — phải chuyển các nhóm này từ khongCanhTranh sang canhTranh."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2852#1",
-          "trich": "Các hợp chất vô cơ hoặc hữu cơ của thủy ngân, đã hoặc chưa xác định về mặt hóa học, trừ hỗn hống",
-          "vanTay": "366a62e891c784dc2cd0f4f20f70e90aea2ef3982ab40a189ede04a1cde0c279"
-        },
-        {
-          "idCau": "phan:VI:cg:1:B#1",
-          "trich": "(B) Theo Chú giải mục (A) trên, các mặt hàng đáp ứng các mô tả trong nhóm 28.43, 28.46 hoặc 28.52 được xếp vào các nhóm đó và không được đưa vào nhóm nào khác của Phần này.",
-          "vanTay": "e8e79adb4eec5a56764e067acda894bca3e2de5b06c68bd47280868ed43613c8"
-        },
-        {
-          "idCau": "phan:VI:cg:2#1",
-          "trich": "2. Theo Chú giải 1 ở trên, các mặt hàng xếp vào các nhóm 30.04, 30.05, 30.06, 32.12, 33.03, 33.04, 33.05, 33.06, 33.07, 35.06, 37.07 hoặc 38.08 vì đã được đóng gói theo liều lượng hoặc đóng gói để bán lẻ được xếp vào các nhóm đó và không xếp vào bất cứ nhóm nào khác của Danh mục.",
-          "vanTay": "0648dac1dcffaaa5aadb12a32fc19c23ff0dd14d1240cf5158b61e59b2677a66"
-        },
-        {
-          "idCau": "nhom:2852:ct:11#1",
-          "trich": "Thủy ngân sunphua tự nhiên (sunphua thủy ngân, thần sa tự nhiên) bị loại trừ (nhóm 26.17).",
-          "vanTay": "d96d626d269cbbf03dc6f78abb33c579c09e66cf1078aa9a755ca1fa2a9f3695"
-        },
-        {
-          "idCau": "nhom:2852:ct:39#1",
-          "trich": "(a) Thủy ngân (nhóm 28.05 hoặc Chương 30).",
-          "vanTay": "48ec7c6063079893854fd8e227e0ba3e5ce5e1e23119f2d09a89cc24ce53326a"
-        },
-        {
-          "idCau": "nhom:2852:ct:40#1",
-          "trich": "(b) Những hỗn hống của kim loại quý, những hỗn hống chứa đồng thời kim loại quý và các kim loại cơ bản (nhóm 28.43) và những hỗn hống của toàn bộ kim loại cơ bản (nhóm 28.53).",
-          "vanTay": "bd76f2234f260e8aec26a88fdff4944562e16112c2889911788dfdcba954ede0"
         }
       ]
     }

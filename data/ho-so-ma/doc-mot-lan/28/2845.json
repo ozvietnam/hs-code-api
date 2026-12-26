@@ -5472,35 +5472,6 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2845:1",
-      "nut": "bieu:2845",
-      "nhom": "2845",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_KETQUA",
-      "cauHoi": "Nhóm 28.45 (Chất đồng vị trừ 28.44): cửa nhóm bieu:2845 thiếu hoàn toàn điều kiện loại trừ (ve: 0, phu: true) đối với các đồng vị phóng xạ thuộc nhóm 28.44 dù tên nhóm bieu:2845#1 ghi tường minh 'trừ các đồng vị thuộc nhóm 28.44', đồng thời 4 mã 8 số 2845.10.00–2845.40.00 đánh ketQua: 'ĐÚNG' dù mo: 'NGHIA_THUONG'?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện loại trừ phu: true tại cửa nhóm bieu:2845 và đánh ketQua: 'ĐÚNG' cho 2845.10.00, 2845.20.00, 2845.30.00, 2845.40.00 dù mo trên đường đi là 'NGHIA_THUONG'.",
-        "Theo Luật 2, cụm 'trừ các đồng vị thuộc nhóm 28.44' trên bieu:2845#1 là loại trừ ngoại nhóm bắt buộc phải lập thành điều kiện ve: 0, phu: true tại cửa nhóm bieu:2845 (cùng định nghĩa 'chất đồng vị' tại chuong:28:cg:6:ket#1–#3 loại các hạt nhân đơn đồng vị tự nhiên); đồng thời đồng bộ mo và ketQua trên 4 mã 8 số 2845.10.00–2845.40.00 theo chuẩn M-82."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2845#1",
-          "trich": "Chất đồng vị trừ các đồng vị thuộc nhóm 28.44; các hợp chất, vô cơ hoặc hữu cơ, của các đồng vị này, đã hoặc chưa xác định về mặt hóa học",
-          "vanTay": "7c95fe68c6cddc9a47b99e336cbbe61c618c742e37f5e0143eaedc8fd57bc385"
-        },
-        {
-          "idCau": "chuong:28:cg:6:ket#2",
-          "trich": "- các hạt nhân riêng lẻ, không kể những hạt nhân tồn tại trong thiên nhiên dưới dạng chất đồng vị đơn;\n",
-          "vanTay": "e173327389404181b2fb1a93dacb3193fda70007b3f443c1a65f81c20a243b3f"
-        },
-        {
-          "idCau": "chuong:28:cg:6:ket#3",
-          "trich": "- hỗn hợp các chất đồng vị của một nguyên tố và nguyên tố đó, đã được làm giàu bằng một hoặc vài chất đồng vị nói trên, nghĩa là các nguyên tố mà thành phần đồng vị tự nhiên đã được làm thay đổi một cách nhân tạo.",
-          "vanTay": "5f0fb114770b5e820b7b93899e3edc31cf05b0ccee22253f36dfb382a7246999"
-        }
-      ]
-    }
-  ],
+  "diemMoHo": [],
   "tenKhac": []
 }

@@ -12103,11 +12103,11 @@
       "id": "pb:2835:1",
       "nut": "bieu:28352510",
       "nhom": "2835",
-      "loaiMoHo": "SOAT_5_LUAT_CHUYEN_DIEM_MO_HO",
-      "cauHoi": "Nhóm 28.35: (1) ranh giới 2835.25.10 ('Loại dùng làm thức ăn chăn nuôi (SEN)', As/Pb <= 30 ppm) với 2835.25.90 và 2835.31.10 ('Loại dùng cho thực phẩm (SEN)', As <= 3 mg/kg, Pb <= 2 mg/kg) với 2835.31.90 có tương tự mo-ho:2809:1 (ngưỡng độ tinh khiết vs công dụng thực tế) nhưng bị đánh ĐÚNG sớm? (2) các lỗi Luật 2/4 (loại trừ >= 0,2% flo sang 31.03/31.05 bị bỏ sót và xếp 31.03 vào khongCanhTranh), Luật 5 (2835.26 thiếu phu: true + GIAI_CHONG với 2835.25) và Luật 1/3 (tapDu 2835.29.90, 2835.39.90)?",
+      "loaiMoHo": "RANH_GIOI_CONG_DUNG",
+      "cauHoi": "Hai dòng \"Loại dùng làm thức ăn chăn nuôi (SEN)\" (2835.25.10) và \"Loại dùng cho thực phẩm (SEN)\" (2835.31.10) có kèm giới hạn asen và chì trong chú giải SEN. Hàng đạt giới hạn tạp chất nhưng dùng vào việc khác (canxi hydroorthophosphat cấp dược phẩm, natri tripolyphosphat dùng trong công nghiệp) xếp vào hai dòng này hay vào dòng \"Loại khác\" (2835.25.90, 2835.31.90)?",
       "cachHieu": [
-        "Bản nháp đánh ketQua: 'ĐÚNG' cho 2835.25.10, 2835.25.90, 2835.31.10, 2835.31.90; chưa tách ngưỡng As <= 3 mg/kg và Pb <= 2 mg/kg của 2835.31.10 thành bản ghi NGUONG/SO; bỏ sót loại trừ canxi hydroorthophosphat chứa >= 0,2% flo sang 31.03/31.05 tại bieu:2835 và xếp 31.03 vào khongCanhTranh; thiếu phu: true + GIAI_CHONG cho 2835.26 so với 2835.25; và kéo ví dụ CGCT vào tapDu của 2835.29.90 và 2835.39.90.",
-        "Theo Luật 1–5: (a) cả hai cặp SEN 2835.25.10/.90 (dicanxi phosphat dược phẩm/thực phẩm cũng đạt As/Pb <= 30 ppm nhưng không dùng làm thức ăn chăn nuôi) và 2835.31.10/.90 (STPP đạt As <= 3 mg/kg, Pb <= 2 mg/kg nhưng dùng công nghiệp) đều là điểm mơ hồ thực chất phải giữ CHƯA ĐỦ DỮ KIỆN; (b) phải chuyển 31.03 từ khongCanhTranh sang canhTranh và bổ sung loại trừ >= 0,2% flo tại cửa nhóm bieu:2835 theo nhom:2835:ct:38#5; (c) phải bổ sung phu: true + GIAI_CHONG (cach: 'TRU') cho 2835.26 so với 2835.25; (d) phải gỡ ví dụ CGCT và 6 tapDu không có tapDuNguon."
+        "Cách hiểu 1: chỉ xét giới hạn tạp chất. Hàng đạt giới hạn asen và chì SEN nêu thì thuộc 2835.25.10 hoặc 2835.31.10, dù dùng vào việc gì.",
+        "Cách hiểu 2: phải đúng công dụng nêu trong tên dòng. Hàng đạt giới hạn nhưng dùng làm dược phẩm hoặc dùng trong công nghiệp thì thuộc 2835.25.90 hoặc 2835.31.90."
       ],
       "canCu": [
         {
