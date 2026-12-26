@@ -94,6 +94,6 @@ CEO đồng ý cả hai điểm trình trong `docs/giao-viec/so-tay/xac-nhan-net
 1. **Ký theo cụm.** Sáu cụm A đến F, 1.607 ô nét, được xác nhận là nhóm không dùng nét đó. CEO ký theo cụm, không đọc riêng từng ô; mỗi ô mang `theo: cum:<chữ>` để rút được cả cụm. Chữ luật cho thấy có dùng thì vẫn thắng chữ ký.
 2. **Tên chất, tên loài là chất liệu.** Khi tên hàng chính là tên một chất hoặc một loài ("axit nitric", "thịt lợn") thì tên đó trả lời câu "hàng làm bằng gì". Áp cho 164 nhóm.
 
-3. **Ký tiếp hai phiếu.** CEO trả lời "Không dùng" cho câu hỏi ký cả bốn phiếu hay chỉ phiếu lượt 2 và lượt 5. Câu trả lời không nêu phạm vi nên chỉ ghi phần có trong cả hai lựa chọn: phiếu lượt 2 (cụm G, H, I, K, L, 454 ô) và phiếu lượt 5 (cụm Z, 23 ô). Phiếu lượt 3, lượt 4 và câu hỏi "tên hàng nói luôn công dụng" (92 nhóm) vẫn chờ.
+3. **Ký tiếp hai phiếu.** CEO trả lời "Không dùng" cho câu hỏi ký cả bốn phiếu hay chỉ phiếu lượt 2 và lượt 5. Câu trả lời không nêu phạm vi nên chỉ ghi phần có trong cả hai lựa chọn: phiếu lượt 2 (cụm G, H, I, K, L, 454 ô) và phiếu lượt 5 (cụm Z, 23 ô). Phiếu lượt 3, lượt 4 và câu hỏi "tên hàng nói luôn công dụng" (92 nhóm) vẫn chờ. Sau đó đối chiếu chú giải Chương, rút 20 ô khỏi hai phiếu đã ký (còn 435 và 22) vì chú giải nêu nét đó làm điều kiện vào nhóm: theo S10, điều kiện từ chú giải pháp lý cũng là "có dùng", và phiếu đã ghi trước rằng chữ luật thắng chữ ký.
 
 Hệ quả kỹ thuật kèm theo: máy chưa đọc được tên chất, tên loài trong mô tả hàng, nên ở các nhóm thuộc điểm 2 phép so trục chưa được kết luận "cùng mặt hàng" (S11 mục 3).

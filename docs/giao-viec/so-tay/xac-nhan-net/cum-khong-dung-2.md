@@ -6,13 +6,13 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo 
 
 | Cụm | Nét | Số nhóm | Ô đã biết là có dùng mà bộ từ không thấy | Trong đó chữ biểu có nêu |
 |---|---|---|---|---|
-| G | Quy trình sản xuất, mức độ chế biến | 170 | 13/648 | 5 |
-| H | Dạng tồn tại và kích thước | 128 | 44/852 | 24 |
+| G | Quy trình sản xuất, mức độ chế biến | 153 | 13/648 | 5 |
+| H | Dạng tồn tại và kích thước | 126 | 44/852 | 24 |
 | I | Cách làm việc | 73 | 1/210 | 0 |
 | K | Công dụng | 64 | không đo, xem dưới | |
 | L | Chất liệu | 19 | 33/980 | 4 |
 
-Tổng 454 ô. Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
+Lúc ký có 454 ô, nay còn 435 ô (rút 19 ô vì chú giải Chương, xem dưới). Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
 
 ## Danh sách này lập thế nào
 
@@ -21,24 +21,23 @@ Tổng 454 ô. Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lê
 3. Đo bộ từ trên các ô đã biết là có dùng (hai cột cuối): cột trước là số ô có dùng mà bộ từ không thấy từ nào. Cột sau là số ô trong đó chính chữ biểu có nêu, tức chỗ bộ từ hở thật; còn lại là nét chỉ có trong sổ tay. Cụm H hở nhiều nhất, nên nếu anh chỉ muốn đọc kỹ một cụm thì đọc cụm H.
 4. Cụm K chọn tay, chỉ lấy nguyên liệu và bán thành phẩm, nên phép đo ở bước 3 không áp dụng.
 
-**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Chú giải Phần, Chương và chú giải chi tiết không nằm trong phép dò; phiếu chỉ nói về chữ của Biểu thuế.
+**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Phép dò lúc lập phiếu chỉ xét chữ của Biểu thuế; chú giải Phần, Chương đối chiếu sau khi ký, chú giải chi tiết chưa đối chiếu.
 
 **Đã rút một ô trước khi ghi chữ ký:** nét quy trình sản xuất của `25.23` (xi măng). Biểu tách 2523.10 "Clanhke xi măng" khỏi xi măng, và chú giải phân nhóm nói xi măng poóc lăng là "xi măng thu được từ việc nghiền clinker", tức có chia theo mức gia công. Ô này nay ghi là nhóm **có** dùng nét. Sau đó đã dò thêm chú giải phân nhóm cho các ô của phiếu này và phiếu lượt 5 bằng một bộ từ, không thấy ô nào khác; phép dò theo từ nên có thể còn sót.
 
-## Cụm G. Quy trình sản xuất, mức độ chế biến: 170 nhóm
+**Đã rút 19 ô sau khi ký**, vì chú giải Chương có nêu nét đó làm điều kiện vào nhóm. Quy trình sản xuất: `04.10` (côn trùng "đã chế biến hoặc bảo quản bằng cách khác" không vào), `10.02`, `10.03`, `10.04`, `10.07`, `10.08` (hạt "đã xát vỏ hoặc chế biến cách khác" không vào Chương 10), `25.07`, `25.09`, `25.12`, `25.21`, `25.24`, `25.29` (Chương 25 không gồm hàng "đã nung, tôi"), `69.03`, `69.10`, `69.11`, `69.12`, `69.14` (Chương 69 chỉ gồm gốm "đã được nung sau khi tạo hình"). Dạng: `31.03`, `31.04` ("không được tạo thành các hình dạng hoặc đóng gói" như 31.05). Các ô này nay ghi là nhóm **có** dùng nét, kèm nguyên câu chú giải (khoá `tuChuGiai` của `net-hai-phieu.json`).
+
+## Cụm G. Quy trình sản xuất, mức độ chế biến: 153 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ cốc, quặng, muối vô cơ, đồ nhựa, đồ gốm, dụng cụ, xe, đồ chơi. Với máy móc (`84.05`, `84.33`, `84.53`, `84.68`), chữ "hàn", "chế biến", "cắt" nói việc máy làm, không nói máy được làm ra thế nào.
 
-- Chương 04: 0410
 - Chương 09: 0903
-- Chương 10: 1002, 1003, 1004, 1007, 1008
 - Chương 11: 1108
 - Chương 12: 1201, 1204, 1205, 1206, 1209
 - Chương 15: 1502
 - Chương 18: 1804
 - Chương 21: 2105
 - Chương 23: 2307
-- Chương 25: 2507, 2509, 2512, 2521, 2524, 2529
 - Chương 27: 2702, 2703, 2705, 2716
 - Chương 28: 2804, 2805, 2809, 2811, 2830, 2833, 2835, 2842, 2843, 2847, 2849, 2850
 - Chương 32: 3205, 3206
@@ -59,7 +58,6 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 64: 6402
 - Chương 65: 6506
 - Chương 68: 6807
-- Chương 69: 6903, 6910, 6911, 6912, 6914
 - Chương 70: 7008, 7009
 - Chương 72: 7202, 7205
 - Chương 73: 7313, 7320
@@ -81,7 +79,7 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 97: 9705, 9706
 - Chương 98: 9805, 9816, 9819, 9820, 9821, 9823, 9825, 9826, 9832, 9833, 9835, 9838, 9846, 9850, 9851, 9853
 
-## Cụm H. Dạng tồn tại và kích thước: 128 nhóm
+## Cụm H. Dạng tồn tại và kích thước: 126 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo dạng, kích thước, cấu tạo, bộ phận hay cách đóng gói. Gồm cả chỗ luật viết "đã hoặc chưa…" (cả hai trường hợp đều vào nên không phân biệt được gì) và chỗ chỉ nêu tỷ lệ phần trăm (thuộc nét chất liệu).
 
@@ -99,7 +97,7 @@ Tên nhóm và tên dòng thuế không chia theo dạng, kích thước, cấu 
 - Chương 27: 2704, 2706, 2708, 2713
 - Chương 28: 2805, 2807, 2818, 2827, 2828, 2833, 2849, 2850, 2852
 - Chương 29: 2921, 2924, 2940
-- Chương 31: 3101, 3103, 3104
+- Chương 31: 3101
 - Chương 32: 3201, 3202, 3203, 3205, 3206, 3210
 - Chương 33: 3303
 - Chương 34: 3404, 3406

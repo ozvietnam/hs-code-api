@@ -6,14 +6,14 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 
 | Cụm | Nét | Số nhóm |
 |---|---|---|
-| M | Quy trình sản xuất, mức độ chế biến | 189 |
+| M | Quy trình sản xuất, mức độ chế biến | 163 |
 | N | Dạng tồn tại và kích thước | 114 |
 | P | Cách làm việc | 95 |
 | Q | Công dụng | 35 |
 | R | Chất liệu | 74 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 75 |
 
-Tổng 582 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 674 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.173 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Tổng 556 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 690 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.173 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
@@ -21,18 +21,18 @@ Tổng 582 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số t
 2. Rút mẫu ngẫu nhiên đọc lại nguyên câu. Vòng một 140 ô: sai một ô (85.44, luật có chia theo lớp phủ, đã chuyển sang "có") và lộ loại ô nay là cụm S. Sửa xong rút vòng hai 90 ô khác: không thấy ô sai.
 3. Sau đó đọc lại nguyên câu luật của mọi ô "dạng" ở chương hàng chế tạo, bỏ khỏi phiếu hai ô (`91.01` "Chỉ có mặt hiển thị bằng cơ học", `92.07` "Nhạc cụ có phím bấm") vì luật có chia theo cấu tạo. Phiếu còn 583 ô.
 4. Sau đó đọc chú giải phân nhóm của các ô ở phiếu này và phiếu lượt 4 (chỉ những nhóm có chú giải phân nhóm), bỏ thêm một ô: nét quy trình của `54.02`. Biểu tách 5402.3 "Sợi dún", chú giải nói sợi dún là sợi "đã được làm thay đổi bằng quá trình cơ học hoặc vật lý". Phiếu còn 582 ô.
+5. Sau đó đối chiếu chú giải Phần và Chương, bỏ thêm 26 ô nét quy trình vì chú giải Chương nêu nét đó làm điều kiện vào nhóm. Ví dụ `84.82`: chỉ nhận bi thép "đã đánh bóng", bi khác sang 73.26; `38.25`: "bùn cặn chưa làm ổn định"; Chương 69: gốm "đã được nung sau khi tạo hình". Phiếu còn 556 ô.
 
-**Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Chỉ xét chữ của Biểu thuế, không xét chú giải Phần, Chương.
+**Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Đã xét chữ của Biểu thuế, chú giải phân nhóm, chú giải Phần và Chương (tìm bằng bộ từ rồi đọc câu); chưa xét chú giải chi tiết.
 
-## Cụm M. Quy trình sản xuất, mức độ chế biến: 189 nhóm
+## Cụm M. Quy trình sản xuất, mức độ chế biến: 163 nhóm
 
 Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên chất ("tổng hợp", "nhân tạo"), là trạng thái lắp ráp (thuộc nét dạng), hoặc trùng chữ ("may mặc", "thuộc da").
 
 - Chương 01: 0101, 0102, 0103, 0104, 0105, 0106
 - Chương 03: 0301
 - Chương 06: 0601
-- Chương 10: 1005
-- Chương 11: 1103, 1105
+- Chương 11: 1105
 - Chương 12: 1208
 - Chương 13: 1301
 - Chương 14: 1404
@@ -41,7 +41,6 @@ Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên 
 - Chương 22: 2203, 2209
 - Chương 23: 2301, 2309
 - Chương 24: 2402, 2404
-- Chương 25: 2504, 2508, 2511
 - Chương 27: 2701, 2711, 2714, 2715
 - Chương 28: 2818, 2826, 2853
 - Chương 29: 2904, 2906, 2908, 2911, 2919, 2932, 2933, 2934, 2939
@@ -51,27 +50,24 @@ Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên 
 - Chương 34: 3402, 3407
 - Chương 35: 3504
 - Chương 36: 3606
-- Chương 38: 3801, 3807, 3810, 3813, 3825
-- Chương 39: 3911, 3923, 3924
+- Chương 38: 3801, 3807, 3810, 3813
+- Chương 39: 3923, 3924
 - Chương 42: 4201, 4203, 4205
 - Chương 43: 4303, 4304
 - Chương 44: 4417, 4419, 4421
 - Chương 45: 4503
-- Chương 48: 4801, 4816, 4819, 4822
+- Chương 48: 4816, 4819, 4822
 - Chương 49: 4903
 - Chương 52: 5207
 - Chương 53: 5307, 5308
-- Chương 54: 5401, 5404, 5405, 5406
-- Chương 55: 5501, 5508, 5509, 5511
 - Chương 56: 5601, 5609
-- Chương 59: 5905, 5909
+- Chương 59: 5909
 - Chương 62: 6201, 6209, 6210, 6217
 - Chương 64: 6403, 6405
 - Chương 65: 6507
 - Chương 66: 6601, 6602, 6603
 - Chương 67: 6702, 6704
 - Chương 68: 6801, 6805, 6810, 6811, 6813
-- Chương 69: 6901, 6902, 6904, 6905, 6906, 6909
 - Chương 70: 7011, 7013
 - Chương 71: 7105, 7116, 7118
 - Chương 72: 7223, 7229
@@ -84,7 +80,7 @@ Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên 
 - Chương 80: 8003, 8007
 - Chương 82: 8205, 8207, 8211, 8212
 - Chương 83: 8305, 8308
-- Chương 84: 8424, 8441, 8446, 8449, 8454, 8455, 8460, 8474, 8477, 8479, 8480, 8482, 8486
+- Chương 84: 8424, 8441, 8446, 8449, 8454, 8455, 8460, 8474, 8477, 8479, 8480, 8486
 - Chương 85: 8504, 8511, 8512, 8515, 8518, 8529, 8531, 8535, 8541
 - Chương 87: 8704, 8708
 - Chương 89: 8901
@@ -93,8 +89,7 @@ Từ bị dính là việc máy làm ("máy ép", "đúc kim loại"), là tên 
 - Chương 93: 9305
 - Chương 94: 9404, 9405, 9406
 - Chương 95: 9503
-- Chương 96: 9603, 9613
-- Chương 97: 9703
+- Chương 96: 9613
 - Chương 98: 9822, 9830, 9836, 9841, 9842, 9844, 9845, 9847
 
 ## Cụm N. Dạng tồn tại và kích thước: 114 nhóm

@@ -6,17 +6,17 @@ Trạng thái: **CHỜ CEO KÝ.** Lập ngày 26/12/2026, sau khi [phiếu lư�
 
 | Cụm | Nét | Số nhóm |
 |---|---|---|
-| T | Quy trình sản xuất, mức độ chế biến | 12 |
+| T | Quy trình sản xuất, mức độ chế biến | 11 |
 | U | Dạng tồn tại và kích thước | 12 |
 | V | Cách làm việc | 19 |
 | X | Công dụng | 7 |
 | Y | Chất liệu | 7 |
 
-Lượt 2 và lượt 5 đã ký; ký thêm phiếu này và lượt 3 thì số thẻ đủ năm nét từ 674 lên 1.137; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.225 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Lượt 2 và lượt 5 đã ký; ký thêm phiếu này và lượt 3 thì số thẻ đủ năm nét từ 690 lên 1.137; thêm câu trả lời "tên hàng nói công dụng" thì lên 1.225 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
-**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Chỉ xét chữ của Biểu thuế.
+**Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Đã đọc lại nguyên câu cả 60 ô: ba ô sai, đã bỏ khỏi phiếu (`84.58` "Máy tiện ngang", `84.59` "kiểu công xôn", `85.24` "Không có trình điều khiển"), còn 57 ô. Sau đó đối chiếu chú giải Chương, bỏ thêm quy trình của `85.34` (mạch in là mạch tạo ra "bằng một quy trình in mạch"), còn 56 ô.
 
-## Cụm T. Quy trình sản xuất, mức độ chế biến: 12 nhóm
+## Cụm T. Quy trình sản xuất, mức độ chế biến: 11 nhóm
 
 Chữ "in", "đúc", "lắp ráp", "tái tạo", "mạ" nói việc máy làm hoặc thứ máy phục vụ; ở `11.01` "tăng cường vi chất" là thành phần, `94.01` "nhồi đệm" là cấu tạo (nét dạng đã có).
 

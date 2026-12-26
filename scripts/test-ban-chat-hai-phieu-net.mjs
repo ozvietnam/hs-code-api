@@ -134,6 +134,17 @@ ca('ô dò bằng từ khoá ghi riêng nguồn, có hiệu lực trên thẻ', 
   // 8713 bỏ vì vế "có hoặc không" ở tên nhóm; dòng 8713.10 thì phân biệt thật
   assert.deepEqual([dungTheChoNhom('8713').net.lamViec.trongHaiPhieu.ma, dungTheChoNhom('8713').net.lamViec.trongHaiPhieu.trich], ['871310', 'không có cơ cấu đẩy cơ khí']);
 });
+ca('ô lấy từ chú giải Chương: chỉ nhận chữ có trong đúng nút chú giải của Chương đó, hoặc nút tự ghi áp dụng cho toàn bộ Danh mục', () => {
+  const cg = { 'chuong:99:cg:1': 'Nhóm 99.02 chỉ gồm quả đã đánh bóng, đã hoặc chưa cắt', 'chuong:98:cg:1': 'Nhóm này gồm quả đã đánh bóng', 'chuong:97:cg:1': 'Trong toàn bộ Danh mục, quả là quả đã đánh bóng' };
+  const thu = (x, chuGiai = cg) => HP({ truc: 'dang.hinhThai', ma: '9902', trich: 'đã đánh bóng', chuGiai: 'chuong:99:cg:1', ...x }, { chuGiai });
+  assert.deepEqual(thu({}).trongHaiPhieu, { truc: 'dang.hinhThai', ma: '9902', bac: 4, chuGiai: 'chuong:99:cg:1', trich: 'đã đánh bóng' });
+  assert.equal(thu({ chuGiai: 'chuong:97:cg:1' }).trangThai, 'CO');
+  for (const x of [{ chuGiai: 'chuong:98:cg:1' }, { chuGiai: 'chuong:99:cg:7' }, { chuGiai: '' }, { chuGiai: null }, { trich: 'đã nung' }, { trich: 'đã hoặc chưa cắt' }, { ma: '990210' }]) assert.equal(thu(x).trangThai, 'CHUA_THAY', JSON.stringify(x));
+  assert.equal(thu({}, {}).trangThai, 'CHUA_THAY');
+  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.equal(j.tuChuGiai.length, 47); assert.equal(new Set([...j.tuChuGiai, ...j.doTuKhoa, ...j.chiMotPhieu]).size, 47 + j.doTuKhoa.length + j.chiMotPhieu.length);
+  assert.deepEqual(Object.entries(j.o).flatMap(([n, v]) => Object.entries(v).filter(([, x]) => x.chuGiai).map(([id]) => `${n}.${id}`)).sort(), j.tuChuGiai);
+  for (const k of j.tuChuGiai) { const [n, id] = k.split('.'); assert.ok(dungTheChoNhom(n).net[id].trongHaiPhieu.chuGiai, k); }
+});
 ca('tên dòng thuế: cụm chỉ nằm trong vế "đã hoặc chưa", "có hoặc không" thì không nhận; ngoài vế đó vẫn nhận', () => {
   for (const [n, id] of [['2701', 'cheBien'], ['2932', 'cheBien'], ['9018', 'dang'], ['9507', 'dang']]) assert.equal(dungTheChoNhom(n).net[id].trongTenDong.length, 0, `${n}.${id}`);
   assert.equal(dungTheChoNhom('2702').net.dang.trongHaiPhieu.trich, 'chưa đóng bánh');
@@ -149,7 +160,7 @@ ca('phiếu lượt 2 và lượt 5 CEO đã ký: ô nào cũng có lời ký đ
     for (const c of x.cum) for (const n of c.nhom) { so += 1; assert.equal(dungTheChoNhom(n).net[c.net].trangThai, 'KHONG_DUNG', `${n}.${c.net}`); assert.equal(ky[n][c.net].theo, `cum:${c.ma}`, `${n}.${c.net}`); }
   }
   for (const n of p.choDinhNghiaTenHangNoiCongDung) { assert.equal(dungTheChoNhom(n).net.congDung.trangThai, 'CHUA_THAY', n); assert.ok(!p.cum.find((c) => c.net === 'congDung').nhom.includes(n), n); }
-  assert.equal(so, 477);
+  assert.equal(so, 457);
   assert.equal(dungTheChoNhom('2523').net.cheBien.trangThai, 'CO'); // clanhke chưa nghiền ở 2523.10, xi măng là clanhke đã nghiền
 });
 ca('phiếu ký lượt 3, 4 còn chờ CEO: ô nào cũng đang trống, không trùng ô để riêng, không trùng câu hỏi định nghĩa', () => {
@@ -158,7 +169,7 @@ ca('phiếu ký lượt 3, 4 còn chờ CEO: ô nào cũng đang trống, không
   const o = (x) => x.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}`)); const moi = [...o(p), ...o(p4)]; const rieng = [...p.deRieng, ...p5.deRieng]; const dinhNghia = p2.choDinhNghiaTenHangNoiCongDung.map((n) => `${n}.congDung`);
   const tat = [...moi, ...dinhNghia, ...rieng]; assert.equal(new Set(tat).size, tat.length);
   for (const k of [...moi, ...rieng]) { const [n, id] = k.split('.'); assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', k); assert.ok(!(ky[n] || {})[id], k); }
-  assert.deepEqual([o(p).length, o(p4).length, rieng.length], [582, 57, 44]);
+  assert.deepEqual([o(p).length, o(p4).length, rieng.length], [556, 56, 44]);
   // bốn phần phủ hết mọi ô còn trống của cả kho
   assert.equal(cacNhom().reduce((s, n) => s + Object.values(dungTheChoNhom(n).net).filter((x) => x.trangThai === 'CHUA_THAY').length, 0), tat.length);
   // cụm S chỉ ký được khi nét quy trình của nhóm đó đã có
