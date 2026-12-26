@@ -204,6 +204,7 @@ function chieuGocTheoLocTbTchq(aOutIn, scName, ozLoCuoi = []) {
   // #3233: ý kiến WCO trùng 6 số không còn cộng 8 điểm.
   const topGoc = aOut.results?.[0];
   if (topGoc?.basis?.some((b) => b.stream === 'WCO')) { topGoc.basis = topGoc.basis.filter((b) => b.stream !== 'WCO'); topGoc.confidence -= 8; }
+  if (topGoc?.resolverOverride && aOut.status === 'RESOLVED_BY_TABLE') { aOut.status = 'REVIEW'; aOut.canCuPhapLy.trangThai = 'CHUA_CHOT_CAN_XAC_NHAN'; aOut.canCuPhapLy.cacBuoc.find((b) => b.buoc === 2).canDung = true; } // #2958: bảng và AI ra hai mã khác nhau thì chờ người xác nhận
   // Trường hợp lỗi sớm đi qua withLegal() (vòng 1 lỗi → RETRY, lượt chạy lại B1b hỏng...)
   if (!Array.isArray(aOut.results) || aOut.engine?.error) {
     const qdErr = quyDoiTrangThaiPhanLoai({

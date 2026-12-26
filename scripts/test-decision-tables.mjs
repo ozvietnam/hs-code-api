@@ -4367,6 +4367,13 @@ console.log('\n== Sổ tiến độ ⇔ bảng ==');
   check('bảng nào cũng có trong sổ (done / draft / claimed)', tableUnlisted.length === 0, tableUnlisted.join(', '));
 }
 
+// Bảng đã duyệt: điều máy giả định không bao giờ quyết phân nhóm 6 số (phanNhomTheoBang dựa vào đó). Mỗi luật, bỏ các điều có thể giả định, thì mọi luật còn hợp phải chung một phân nhóm.
+for (const h of headings.filter((x) => dt.loadTable(x).verified === true)) {
+  const { inputs, rules } = dt.loadTable(h); const giaDinh = new Set(inputs.filter((i) => i.assumeIfUnknown != null).map((i) => i.attribute)); const chu = (c) => JSON.stringify(c);
+  const re = rules.filter((r) => Object.keys(r.when || {}).some((a) => giaDinh.has(a))).filter((r) => new Set(rules.filter((x) => Object.entries(r.when).every(([a, c]) => giaDinh.has(a) || x.when?.[a] === undefined || typeof c === 'object' || typeof x.when[a] === 'object' || chu(x.when[a]) === chu(c))).map((x) => x.hs.slice(0, 6))).size > 1);
+  check(`bảng ${h} đã duyệt: điều giả định không đổi được phân nhóm (${rules.length} luật)`, giaDinh.size > 0 && re.length === 0, re.slice(0, 3).map((r) => r.id).join(', '));
+}
+
 if (failed) {
   console.error(`\n❌ ${failed} kiểm tra thất bại\n`);
   process.exit(1);
