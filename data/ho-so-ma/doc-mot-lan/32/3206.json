@@ -5362,10 +5362,10 @@
     {
       "id": "dmh:3206:1",
       "nut": "bieu:32064",
-      "cauHoi": "Soát Luật 3 và Luật 5 trên nhóm 32.06: cụm phân nhóm 3206.4 (\"- Chất màu khác và các chế phẩm khác:\") và phân nhóm 3206.42 (\"- - Litopon và các thuốc màu khác và các chế phẩm từ kẽm sulphua:\") có chữ \"khác\" nhưng trong DIEU_KIEN chưa có điều kiện phủ định (phu: true) và bản ghi GIAI_CHONG (cach: \"TRU\") đối với các phân nhóm đứng trước (3206.1x, 3206.20, 3206.41) khi một chế phẩm bột màu phối trộn đồng thời điôxít titan (3206.1) và kẽm sulphua/litopon (3206.42)?",
+      "cauHoi": "Chế phẩm màu vô cơ phối trộn cả dioxit titan (3206.1) và kẽm sulphua hoặc litopon (3206.42) xếp vào 3206.1 hay 3206.4, khi 3206.4 là \"- Chất màu khác và các chế phẩm khác:\"?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 5): Phân nhóm 3206.4 có chữ \"khác\" nên phải có điều kiện phu: true loại trừ 3206.1 và 3206.20 kèm GIAI_CHONG (cach: \"TRU\"); các chế phẩm chứa điôxít titan đã thuộc 3206.11/19 thì không rơi xuống 3206.4.",
-        "Cách hiểu 2: Đối với hỗn hợp bột màu chứa cả hợp chất crom (3206.20), xanh phổ (3206.41) và kẽm sulphua (3206.42), trục thành phần có thể đa trị (daTri: true) và cần xác định đặc tính cơ bản theo GIR 3(b) hoặc GIR 3(c)."
+        "Cách hiểu 1: 3206.4 có chữ \"khác\" nên là phần còn lại sau 3206.1 và 3206.20; chế phẩm chứa dioxit titan đã thuộc 3206.11 hoặc 3206.19 thì không xuống 3206.4.",
+        "Cách hiểu 2: hỗn hợp bột màu chứa cả hợp chất crom (3206.20), xanh phổ (3206.41) và kẽm sulphua (3206.42) khớp nhiều dòng cùng lúc, phải xác định đặc tính cơ bản theo Quy tắc 3(b) hoặc 3(c)."
       ],
       "canCu": [
         {

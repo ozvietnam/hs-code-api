@@ -1937,37 +1937,6 @@
           "vanTay": "40f55417264d5fc4f2a46e6ec2230f82a81fd06b404db5e9b4e79540c747c25f"
         }
       ]
-    },
-    {
-      "id": "mo-ho:soat:35:2",
-      "nut": "bieu:3503006",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 5 — SỬA] Toàn bộ Chương 35 có 0 bản ghi GIAI_CHONG cho các dòng \"Loại khác\" (3501.90, 3502.19, 3502.90, 3503.00.49, 3503.00.69, 3505.10.90, 3506.9, 3506.99, 3507.90), đồng thời nút bieu:3503006 (\"- Các loại keo khác có nguồn gốc động vật:\") không có điều kiện phu: true loại trừ anh em cùng cấp một gạch đứng trên (3503.00.4 Gelatin và dẫn xuất, 3503.00.50 Loại điều chế từ bong bóng cá). Có phải bổ sung đủ phu: true và GIAI_CHONG (cach: \"TRU\") theo Luật 5 và Quy tắc 6 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 5): Theo Quy tắc 6 (gir:6#1), dòng bieu:3503006 mang chữ \"khác\" phải có điều kiện phu: true loại trừ các anh em cùng cấp đứng trên là 3503.00.4 và 3503.00.50 (phù hợp cả với nhom:3503:ct:10#1 \"Các loại keo cá (trừ keo bong bóng cá)\"), và toàn Chương 35 phải bổ sung đầy đủ các bản ghi GIAI_CHONG (cach: \"TRU\") cho mọi dòng \"Loại khác\" và dòng có chữ \"khác\".",
-        "Cách hiểu 2 (GIỮ của Người đọc): Không cần bản ghi GIAI_CHONG trong Chương 35 và không cần phu: true cho bieu:3503006."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:3503004#1",
-          "trich": "- Gelatin và các dẫn xuất gelatin:",
-          "vanTay": "f0912da895b6e2b881c37aedec667f754e2bce0982f7aa91c915d7dd4a8c0791"
-        },
-        {
-          "idCau": "bieu:35030050#1",
-          "trich": "- Loại điều chế từ bong bóng cá (Isinglass)",
-          "vanTay": "883a8b5a61544fd15503fbafe54239525d1c86372376da87616376e6da270de5"
-        },
-        {
-          "idCau": "bieu:3503006#1",
-          "trich": "- Các loại keo khác có nguồn gốc động vật:",
-          "vanTay": "d3a1f6aa58f958b54ffc01c74cadf2cd556c104a5cbf64bb893e95468f75f1e3"
-        },
-        {
-          "idCau": "bieu:35030061#1",
-          "trich": "- - Các loại keo có nguồn gốc từ cá",
-          "vanTay": "345f7381fd5eacc8c223721369d56b15008c7a7941a68ce0aa56a098d7e886fd"
-        }
-      ]
     }
   ]
 }

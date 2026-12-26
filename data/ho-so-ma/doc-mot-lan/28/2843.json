@@ -6137,51 +6137,7 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "pb:2843:1",
-      "nut": "bieu:2843",
-      "nhom": "2843",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_3_4_5",
-      "cauHoi": "Nhóm 28.43 (Kim loại quý dạng keo; hợp chất và hỗn hống kim loại quý): (1) cửa nhóm bieu:2843 có 0 điều kiện loại trừ (phu: true) dù nhom:2843:ct:62#2 và 63#1 loại hỗn hống kim loại cơ bản (28.53) và hợp chất thủy ngân (28.52); (2) dòng 2843.90 ('- Hợp chất khác; hỗn hống') thiếu phu: true + GIAI_CHONG (cach: 'TRU') loại 2843.2/2843.30 và chưa tách 2 vế ';'; (3) xếp sai 28.50 vào khongCanhTranh trái nhom:2843:ct:11#1; (4) trường hợp hợp chất kép chứa cả bạc và vàng (2843.2 × 2843.30) trên trục daTri: false và 2843.21.00 đánh ĐÚNG dù mo: NGHIA_THUONG?",
-      "cachHieu": [
-        "Bản nháp không lập loại trừ cửa nhóm tại bieu:2843; gộp 'Hợp chất khác; hỗn hống' tại 2843.90 thành 1 vế phu: false (0 GIAI_CHONG); xếp 28.50 vào khongCanhTranh với lý do 'khác biệt rõ theo tên nhóm'; đặt 2843.2 và 2843.30 trên trục daTri: false; và đánh ketQua: 'ĐÚNG' cho 2843.21.00 dù mo là 'NGHIA_THUONG'.",
-        "Theo Luật 2, 3, 4, 5: (a) phải đặt loại trừ cửa nhóm (ve: 0, phu: true) tại bieu:2843 đối với hỗn hống hoàn toàn kim loại cơ bản (28.53), hợp chất thủy ngân không phải hỗn hống (28.52) và đồng vị phóng xạ (28.44); (b) phải tách 2 vế ';' của 2843.90 (ve: 0 hợp chất kim loại quý khác kèm phu: true loại trừ hợp chất bạc 2843.2 và hợp chất vàng 2843.30; ve: 1 hỗn hống kim loại quý) và lập 2 GIAI_CHONG (cach: 'TRU') với 2843.2 và 2843.30; (c) chuyển 28.50 từ khongCanhTranh sang canhTranh theo nhom:2843:ct:11#1 và phan:VI:cg:1:B#1; (d) soát vùng chồng 2843.2 × 2843.30 đối với hợp chất chứa cả bạc và vàng và đồng bộ mo/ketQua tại 2843.21.00."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:28432#1",
-          "trich": "- Hợp chất bạc:",
-          "vanTay": "c6befa879c9063a48412469203d2a123ccbcad472e928951364ab70d79a4f59e"
-        },
-        {
-          "idCau": "bieu:284330#1",
-          "trich": "- Hợp chất vàng",
-          "vanTay": "bab3c1559a15aca6d6d5ee455a14ac9981475f694ca402695d20439e15639226"
-        },
-        {
-          "idCau": "bieu:284390#1",
-          "trich": "- Hợp chất khác; hỗn hống",
-          "vanTay": "7c4f80e35c64496e659299dff885cb4632cb8577e7e2794ff7d8c19d8e212471"
-        },
-        {
-          "idCau": "nhom:2843:ct:11#1",
-          "trich": "(III) Phosphua, cacbua, hydrua, nitrua, silicua và borua, tương tự như các hợp chất của các nhóm 28.49, 28.50 và 28.53 (như platin phosphua, paladi hydrua, bạc nitrua, platin silicua).",
-          "vanTay": "c0c5dae9268dc321efb13d6c6659352a759204f633ff17a989bd95911897b061"
-        },
-        {
-          "idCau": "nhom:2843:ct:62#2",
-          "trich": "nhưng nó loại trừ các hỗn hống hoàn toàn của kim loại cơ bản (nhóm 28.53).",
-          "vanTay": "7d0578221c5f86c10144453b32697bab3b0412a70b968bb999f8c3f89880fbe6"
-        },
-        {
-          "idCau": "nhom:2843:ct:63#1",
-          "trich": "Hợp chất thuỷ ngân, đã hoặc chưa xác định về mặt hoá học, trừ hỗn hống đã bị loại trừ (nhóm 28.52).",
-          "vanTay": "c2c71a3de0357e98f20579b7c3b6d70bfa7ec22955b492cf4a1559b0609df25d"
-        }
-      ]
-    }
-  ],
+  "diemMoHo": [],
   "tenKhac": [
     {
       "nut": "bieu:284390",

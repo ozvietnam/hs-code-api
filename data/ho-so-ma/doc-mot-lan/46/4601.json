@@ -2751,10 +2751,10 @@
     {
       "id": "dmh:4601:2",
       "nut": "bieu:46012",
-      "cauHoi": "Soát Luật 3 trên nhóm 46.01 và 46.02: các trục vật liệu thực vật tại 4601.2 (4601.21 Bằng tre vs 4601.22 Bằng song mây), 4601.9 (4601.92 Bằng tre vs 4601.93 Bằng song mây) và 4602.1 (4602.11 Bằng tre vs 4602.12 Bằng song mây) đang đặt daTri: false — khi chiếu, mành hoặc giỏ được đan kết hợp cả nan tre lẫn sợi song mây thì xử lý thế nào?",
+      "cauHoi": "Chiếu, mành hoặc giỏ đan kết hợp cả nan tre lẫn sợi song mây xếp theo tre hay theo song mây (4601.21 hay 4601.22, 4601.92 hay 4601.93, 4602.11 hay 4602.12)?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3): Một chiếc giỏ hoặc tấm chiếu đan phối hợp cả tre và song mây là hàng hóa có thực trên thị trường (vừa có tre vừa có song mây), nên các trục vật liệu vat_lieu_thuc_vat_46012, vat_lieu_46019 và vat_lieu_thuc_vat_46021 bắt buộc phải có daTri: true.",
-        "Cách hiểu 2: Khi sản phẩm đan từ cả tre và song mây, áp dụng GIR 6 và GIR 3(b) theo vật liệu mang lại đặc tính cơ bản (hoặc GIR 3(c) nếu không xác định được vật liệu nào chiếm ưu thế)."
+        "Cách hiểu 1: hàng có cả tre và song mây khớp cả hai phân nhóm, phân loại theo vật liệu tạo đặc tính cơ bản (Quy tắc 6 và Quy tắc 3(b)), hoặc theo Quy tắc 3(c) nếu không xác định được vật liệu nào chiếm ưu thế.",
+        "Cách hiểu 2: \"bằng tre\" và \"bằng song mây\" chỉ nhận hàng làm từ một vật liệu, nên hàng kết hợp thuộc dòng \"Loại khác\"."
       ],
       "canCu": [
         {

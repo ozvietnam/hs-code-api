@@ -467,32 +467,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:36:3",
-      "nut": "chuong:36",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 2 & LUẬT 4 — SỬA] Cả 6/6 cửa nhóm 4 số Chương 36 (bieu:3601..bieu:3606) trong dieu-kien.jsonl đều có 0 điều kiện loại trừ phu: true, bỏ sót Chú giải 1 Chương 36 (loại trừ hợp chất xác định riêng biệt về mặt hóa học trừ Chú giải 2(a) hoặc 2(b)), bỏ sót loại trừ \"trừ bột nổ đẩy\" tại cửa bieu:3602, \"trừ các sản phẩm pháo thuộc nhóm 36.04\" tại cửa bieu:3605, và các loại trừ sang Chương 93/28/29/37/38. Có bắt buộc bổ sung đầy đủ DIEU_KIEN phu: true tại các cửa nhóm 4 số không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 2 & Luật 4): Bắt buộc bổ sung đầy đủ điều kiện loại trừ ngoại nhóm (ve: 0, phu: true) tại từng cửa nhóm 4 số bieu:3601..bieu:3606 từ Chú giải 1 Chương 36, lời văn nhóm (bieu:3602#1 trừ bột nổ đẩy, bieu:3605#1 trừ sản phẩm pháo 36.04) và chú giải loại trừ của từng nhóm.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Không đặt DIEU_KIEN phu: true ở các cửa nhóm 4 số Chương 36 mà chỉ ghi trong NHOM.loaiTru."
-      ],
-      "canCu": [
-        {
-          "idCau": "chuong:36:cg:1#1",
-          "trich": "1. Chương này không bao gồm các hợp chất đã được xác định về mặt hóa học riêng biệt trừ những loại được mô tả ở Chú giải 2(a) hoặc 2(b) dưới đây.",
-          "vanTay": "2936ef53ff7f45b1efa7b0dfc65447042731f4ec7e03d647aec23039cd8bd25e"
-        },
-        {
-          "idCau": "bieu:3602#1",
-          "trich": "Thuốc nổ đã điều chế, trừ bột nổ đẩy",
-          "vanTay": "3e1d20446f8d354108ee75e0cdeff69dd2ecf42bd6968d715893270519b4129f"
-        },
-        {
-          "idCau": "bieu:3605#1",
-          "trich": "Diêm, trừ các sản phẩm pháo thuộc nhóm 36.04",
-          "vanTay": "76e0612f62aaeac0a2c90d259df4041cab6d30679fa3158795522d157fd030a1"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

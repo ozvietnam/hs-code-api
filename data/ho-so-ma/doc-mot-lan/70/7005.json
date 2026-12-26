@@ -4918,10 +4918,10 @@
     {
       "id": "dmh:7005:2",
       "nut": "bieu:7005",
-      "cauHoi": "Soát Luật 3 và Luật 5 trên Chương 70: (1) các nút dòng \"Loại khác\" tại các nhóm từ 70.02 đến 70.20 trong DIEU_KIEN chưa khai báo đầy đủ điều kiện phu: true phủ định các nhánh anh em và bản ghi GIAI_CHONG (cach: \"TRU\"); (2) tại nhóm 70.03 (7003.12 vs 7003.19) và 70.05 (7005.10 vs 7005.21 vs 7005.29), một tấm kính không có cốt lưới vừa được nhuộm màu trong khối thủy tinh vừa được tráng lớp hấp thụ/phản chiếu (theo Chú giải 2(c) Chương 70) thì giải chồng giữa 7005.10 và 7005.21 bằng cơ chế nào?",
+      "cauHoi": "Tấm kính không có cốt lưới vừa được nhuộm màu trong khối thủy tinh vừa được tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu (theo Chú giải 2(c) Chương 70) xếp vào 7005.10 hay 7005.21?",
       "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3 và Luật 5): Tại 70.05, nhánh 7005.2 có lời văn \"- Kính không có cốt lưới khác:\" (Other non-wired glass) nên 7005.21 và 7005.29 là phần bù sau khi đã loại trừ 7005.10 (có tráng lớp hấp thụ, phản chiếu hoặc không phản chiếu); do đó tấm kính vừa nhuộm màu trong khối vừa tráng lớp phản chiếu/hấp thụ (Low-E) thuộc 7005.10, và nút 7005.2 bắt buộc phải có điều kiện phu: true loại trừ 7005.10 kèm GIAI_CHONG (cach: \"TRU\").",
-        "Cách hiểu 2: Toàn bộ các nút \"Loại khác\" trong Chương 70 (70.02 đến 70.20) cần bổ sung điều kiện phu: true và GIAI_CHONG (cach: \"TRU\"), đồng thời mở daTri: true cho các trục tính chất vật lý/gia công có thể đồng thời xuất hiện trên cùng một sản phẩm kính."
+        "Cách hiểu 1: 7005.2 có lời văn \"- Kính không có cốt lưới khác:\" nên 7005.21 và 7005.29 là phần còn lại sau 7005.10; tấm kính đã tráng lớp phản chiếu hoặc hấp thụ thuộc 7005.10, dù có nhuộm màu trong khối.",
+        "Cách hiểu 2: kính có hai đặc điểm khớp cả 7005.10 và 7005.21, phải xét đặc tính cơ bản theo Quy tắc 3(b) hoặc 3(c)."
       ],
       "canCu": [
         {

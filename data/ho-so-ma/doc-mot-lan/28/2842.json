@@ -5311,11 +5311,11 @@
       "id": "pb:2842:1",
       "nut": "bieu:284290",
       "nhom": "2842",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_3_5_CHONG_LAN",
-      "cauHoi": "Phân nhóm 2842.90: bản nháp đặt 2842.90.20 ('- - Muối của đồng hoặc crom' — trục cation) và 2842.90.30 ('- - Fulminat, xyanat và thioxyanat khác' — trục anion) chung một trục đơn trị daTri: false mà không có phu: true và GIAI_CHONG (cach: 'TRU'), che khuất hoàn toàn các hợp chất vừa là muối đồng/crom vừa là thioxyanat/xyanat phức (như muối reineckates nêu đích danh tại Chú giải 2(d) Chương 28)?",
+      "loaiMoHo": "GIAO_THOA_PHAN_NHOM",
+      "cauHoi": "Muối vừa là muối của đồng hoặc crom vừa là fulminat, xyanat hoặc thioxyanat (như đồng thioxyanat, muối reineckates nêu tại Chú giải 2(d) Chương 28) xếp vào 2842.90.20 (\"- - Muối của đồng hoặc crom\") hay 2842.90.30 (\"- - Fulminat, xyanat và thioxyanat khác\")?",
       "cachHieu": [
-        "Cách hiểu 1 (theo Quy tắc 6 và chữ 'khác' tại 2842.90.30): chữ 'khác' trong '- - Fulminat, xyanat và thioxyanat khác' loại trừ các anh em cùng cấp hai gạch đứng trên là 2842.90.10 ('- - Natri arsenit') và 2842.90.20 ('- - Muối của đồng hoặc crom'), nên fulminat/xyanat/thioxyanat của đồng hoặc crom (kể cả reineckates của crom tại chuong:28:cg:2:d#1) thuộc 2842.90.20, còn 2842.90.30 chỉ gồm fulminat/xyanat/thioxyanat của các kim loại/bazơ khác.",
-        "Cách hiểu 2: chữ 'khác' trong 2842.90.30 là phần dư sau các nhóm khác ngoài 28.42 (như thủy ngân fulminat/thioxyanat thuộc 28.52 theo nhom:2842:ct:15#1), dẫn đến vùng chồng trực tiếp giữa trục cation (2842.90.20: muối đồng/crom) và trục anion (2842.90.30: fulminat, xyanat, thioxyanat) chưa có chú giải phân nhóm định ưu tiên."
+        "Cách hiểu 1 (theo Quy tắc 6 và chữ \"khác\" tại 2842.90.30): chữ \"khác\" trong \"- - Fulminat, xyanat và thioxyanat khác\" loại trừ các anh em cùng cấp hai gạch đứng trên là 2842.90.10 (\"- - Natri arsenit\") và 2842.90.20 (\"- - Muối của đồng hoặc crom\"), nên fulminat, xyanat, thioxyanat của đồng hoặc crom (kể cả reineckates của crom tại chuong:28:cg:2:d#1) thuộc 2842.90.20, còn 2842.90.30 chỉ gồm fulminat, xyanat, thioxyanat của các kim loại, bazơ khác.",
+        "Cách hiểu 2: chữ \"khác\" trong 2842.90.30 là phần dư sau các nhóm khác ngoài 28.42 (như thủy ngân fulminat, thioxyanat thuộc 28.52 theo nhom:2842:ct:15#1), dẫn đến vùng chồng trực tiếp giữa 2842.90.20 (phân theo cation) và 2842.90.30 (phân theo anion), chưa có chú giải phân nhóm định ưu tiên."
       ],
       "canCu": [
         {
@@ -5337,39 +5337,6 @@
           "idCau": "chuong:28:cg:2:d#1",
           "trich": "(d) Thiocarbonat, selenocarbonat, tellurocarbonat, selenoxyanat, telluroxyanat, tetrathio-cyanatodiamminochromates (reineckates) và các xyanat phức khác, của các bazơ vô cơ (nhóm 28.42);",
           "vanTay": "74c461c8a69aff72e4ae6540695f8da2474ef458828d8a256811b618aabadf31"
-        }
-      ]
-    },
-    {
-      "id": "pb:2842:2",
-      "nut": "bieu:2842",
-      "nhom": "2842",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_2_4",
-      "cauHoi": "Nhóm 28.42: (1) cửa nhóm bieu:2842 thiếu hoàn toàn điều kiện loại trừ ngoại nhóm (ve: 0, phu: true) đối với azit (28.50), thủy ngân fulminat/thiocyanat (28.52), muối kim loại quý (28.43) và chất màu (32.06); (2) đẩy các nhóm 28.35, 28.41, 32.06 vào khongCanhTranh với lý do chung chung trái chuong:28:cg:5#2 và nhom:2842:ct:21#4?",
-      "cachHieu": [
-        "Bản nháp có 0 điều kiện loại trừ (phu: true) tại bieu:2842 dù tên nhóm ghi tường minh 'trừ các chất azit' và nhom.loaiTru có 3 mục; đồng thời xếp 28.35, 28.41, 32.06 vào khongCanhTranh với câu khuôn 'có bản chất hàng hóa khác biệt rõ theo tên nhóm'.",
-        "Theo Luật 2 và Luật 4, cửa nhóm bieu:2842 bắt buộc có các điều kiện loại trừ (ve: 0, phu: true) đối với azit (bieu:2842#1), thủy ngân fulminat/thiocyanat (nhom:2842:ct:15#1), hợp chất kim loại quý (phan:VI:cg:1:B#1) và chất màu (32.06); đồng thời phải chuyển 32.06 (dẫn trực tiếp tại nhom:2842:ct:21#4) và các nhóm muối đơn 28.35/28.41 (ranh giới muối đơn vs muối kép/phức tại chuong:28:cg:5#2) sang canhTranh."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:2842#1",
-          "trich": "Muối khác của axit vô cơ hoặc peroxoaxit (kể cả nhôm silicat đã hoặc chưa xác định về mặt hóa học), trừ các chất azit",
-          "vanTay": "b5275b389a94a4a0f5c17bd8057cf7ef9de0769a879504056d571556188eddbd"
-        },
-        {
-          "idCau": "chuong:28:cg:5#2",
-          "trich": "Loại trừ có yêu cầu khác, các muối kép hoặc phức được phân loại trong nhóm 28.42.",
-          "vanTay": "10b2853005f15326fbaf54dbbb03b8ff16d8b08b58dcc48b80c08505927fb4c3"
-        },
-        {
-          "idCau": "nhom:2842:ct:15#1",
-          "trich": "Thủy ngân fulminat và thủy ngân II thiocyanat được loại trừ (nhóm 28.52).",
-          "vanTay": "b3e6a9cdfe2751a8778f120f8ea0ccdd9608c22cb00cd64f46f62fae1a68f70b"
-        },
-        {
-          "idCau": "nhom:2842:ct:21#4",
-          "trich": "Được sử dụng như thuốc trừ sâu, như một chất màu được biết dưới tên xanh Scheele và để điều chế một số bột màu xanh (xem Chú giải Chi tiết nhóm 32.06).",
-          "vanTay": "add25a1570bb5672f5aac8e9baf72124ac2274f81184e939fcfb5324369195df"
         }
       ]
     }

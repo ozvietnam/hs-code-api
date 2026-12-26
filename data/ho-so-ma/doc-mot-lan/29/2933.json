@@ -35604,39 +35604,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:29:1",
-      "nut": "bieu:2933",
-      "nhom": "2933",
-      "loaiMoHo": "SOAT_5_LUAT_LUAT_3_DA_TRI_FALSE",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 3 — SỬA] Trong dieu-kien.jsonl Chương 29, Người đọc đặt daTri: false (không có tapDu chứng minh loại trừ lẫn nhau) cho 110 trục phan_nhanh_*, tiêu biểu là phan_nhanh_bieu_2933 (và phan_nhanh_bieu_2932, phan_nhanh_bieu_2934), dù Chú giải tổng quát Phân chương X (chuong:29:pc:X:kq:47#1 và 48#1) xác nhận một hợp chất dị vòng có thể đồng thời chứa hai hay nhiều vòng dị vòng định danh ở các phân nhóm khác nhau. Có phải sửa các trục này sang daTri: true và bổ sung GIAI_CHONG theo quy tắc số thứ tự sau cùng không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3): Với câu hỏi bắt buộc \"Một món hàng có thể vừa là A vừa là B không?\", chuong:29:pc:X:kq:47#1 và 48#1 khẳng định CÓ — một hợp chất dị vòng trong 29.32–29.34 có thể chứa đồng thời nhiều hơn một vòng dị vòng thuộc các phân nhóm định danh khác nhau (ví dụ vừa có vòng pyridin 2933.3 vừa có vòng piperazin 2933.5 hoặc vừa có vòng dị vòng vừa là lactam 2933.7). Do đó cấm đặt daTri: false trên phan_nhanh_bieu_2932, phan_nhanh_bieu_2933, phan_nhanh_bieu_2934 (và mọi trục phan_nhanh_* khác chưa có câu luật chứng minh loại trừ lẫn nhau); phải bật daTri: true và lập GIAI_CHONG (UU_TIEN theo số thứ tự sau cùng của chuong:29:pc:X:kq:48#1).",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ daTri: false trên phan_nhanh_bieu_2933 và toàn bộ 110 trục phan_nhanh_* vì xem mỗi phân nhóm là một loại cấu trúc riêng biệt."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:29331#1",
-          "trich": "- Hợp chất có chứa một vòng pyrazol chưa ngưng tụ (đã hoặc chưa hydro hóa) trong cấu trúc:",
-          "vanTay": "ff10630ae5cf2702c3746bcb4968b1226c9544043fd12756e42b92d7734dbffb"
-        },
-        {
-          "idCau": "bieu:29333#1",
-          "trich": "- Hợp chất có chứa một vòng pyridin chưa ngưng tụ (đã hoặc chưa hydro hóa) trong cấu trúc:",
-          "vanTay": "acfea6d399f7eb2c72b343fc1199f2d2b6dc5ee7e7592c4a04b466f7eec6176c"
-        },
-        {
-          "idCau": "bieu:29335#1",
-          "trich": "- Hợp chất có chứa 1 vòng pyrimidin (đã hoặc chưa hydro hóa) hoặc vòng piperazin trong cấu trúc:",
-          "vanTay": "933fe6563447e26f63263d0df7d377a96737c93f1a22af1feafa7109c96f0396"
-        },
-        {
-          "idCau": "bieu:29337#1",
-          "trich": "- Lactams:",
-          "vanTay": "c1f18d994451b0da3cfc9a27426bd2ba8ce5551847b75d48e8f9bcd40ade339f"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }

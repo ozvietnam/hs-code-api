@@ -130,7 +130,7 @@ await test('1. hoSoCapChuong nạp đủ 97/97 chương (01..98 trừ 77), xử 
   }
 
   assert.equal(tongChuong, 97);
-  assert.ok(tongLoaiTru > 500 && tongDinhNghia > 200 && tongUuTien > 200 && tongCanhTranh > 300 && tongMoHo >= 286);
+  assert.ok(tongLoaiTru > 500 && tongDinhNghia > 200 && tongUuTien > 200 && tongCanhTranh > 300 && tongMoHo >= 281);
 
   // Chương 66 dùng khái niệm "khaiNiem" trong dinhNghia, Chương 41 dùng idCau trực tiếp -> phải nạp chuẩn
   const h66 = hoSoCapChuong('66');

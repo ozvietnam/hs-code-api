@@ -1290,37 +1290,5 @@
       ]
     }
   ],
-  "diemMoHo": [
-    {
-      "id": "mo-ho:soat:37:1",
-      "nut": "bieu:3705",
-      "cauHoi": "[SOÁT 5 LUẬT — LUẬT 3 — SỬA] Trong dieu-kien.jsonl Chương 37, nhiều trục đơn trị (daTri: false, không có tapDu) trộn trục công dụng với trục hình thái/cấu tạo và che khuất vùng chồng, điển hình là cong_dung_hoac_loai_phim tại 37.05 (đặt bieu:37050010 \"dùng cho chụp X quang\" × bieu:37050020 \"vi phim (microfilm)\" × bieu:37050030 \"dùng để tái tạo bản in offset\" trên cùng trục daTri: false), cũng như cong_dung_hoac_loai_phim_phang tại 37.01 (3701.10 X-quang × 3701.20 phim in ngay), cong_dung_phim_370255 tại 3702.55 và the_loai_hoac_cau_tao_phim tại 37.06 (trộn thể loại phim với cấu tạo chỉ có duy nhất rãnh tiếng). Có bắt buộc tách trục hoặc bật daTri: true theo Luật 3 không?",
-      "cachHieu": [
-        "Cách hiểu 1 (SỬA theo Luật 3): Với câu hỏi bắt buộc \"Một món hàng có thể vừa là A vừa là B không?\", một bản vi phim (3705.00.20) hoàn toàn có thể là vi phim chụp hình X-quang (3705.00.10) hoặc dùng để tái tạo bản in offset (3705.00.30); tương tự tại 37.01 (X-quang × phim in ngay), 3702.55 (điện ảnh × y tế/in ấn) và 37.06 (thể loại nội dung phim × cấu tạo chỉ có duy nhất rãnh tiếng) đều trộn hai bản chất trục khác nhau mà không có câu luật chứng minh loại trừ lẫn nhau. Phải tách trục độc lập hoặc bật daTri: true.",
-        "Cách hiểu 2 (GIỮ của Người đọc): Giữ daTri: false trên các trục cong_dung_hoac_loai_phim, cong_dung_hoac_loai_phim_phang, cong_dung_phim_370255 và the_loai_hoac_cau_tao_phim."
-      ],
-      "canCu": [
-        {
-          "idCau": "bieu:37050010#1",
-          "trich": "- Dùng cho chụp X quang",
-          "vanTay": "1bdfc3f83f7e813e9f4c5c2b1ce7ab358f1f3d8ffb5aa75f74fad0877b8232f1"
-        },
-        {
-          "idCau": "bieu:37050020#1",
-          "trich": "- Vi phim (microfilm)",
-          "vanTay": "b8b9e4f6fb55ab1d1f20000d3865478f345708ae66b57a1b347837829fce6d42"
-        },
-        {
-          "idCau": "bieu:37050030#1",
-          "trich": "- Dùng để tái tạo bản in offset",
-          "vanTay": "771bc1699c2c5bc9816a8b0dd58ad18422039f0d0a010d1ecf267d0b57ca2a2a"
-        },
-        {
-          "idCau": "bieu:37050090#1",
-          "trich": "- Loại khác",
-          "vanTay": "e01a88a083c40bd1fd542463f0820ab9e51282aa553be12aea42f467146300fe"
-        }
-      ]
-    }
-  ]
+  "diemMoHo": []
 }
