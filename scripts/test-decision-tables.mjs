@@ -4408,6 +4408,26 @@ console.log('\n== Sổ tiến độ ⇔ bảng ==');
   check('bảng nào cũng có trong sổ (done / draft / claimed)', tableUnlisted.length === 0, tableUnlisted.join(', '));
 }
 
+console.log('\n== 8708: mọi luật khớp dòng cha của biểu thuế (ca ở decision-cases.json viết theo bảng nên không tự thấy bảng ghi ngược) ==');
+{
+  const N = new Map(readFileSync(join(ROOT, 'data', 'luat-goc', 'bieu.jsonl'), 'utf8').split('\n').filter((l) => l.includes('"bieu:8708')).map((l) => JSON.parse(l)).map((o) => [o.id, o]));
+  const lech = []; const { rules } = dt.loadTable('8708');
+  for (const { id, hs, when: w } of rules) {
+    const p = []; for (let o = N.get(`bieu:${hs}`); o && o.id !== 'bieu:8708'; o = N.get(o.cha)) p.unshift(o);
+    const chu = p.slice(1).map((o) => o.nguyenVan).join(' > '); const so = (bang, bieu) => { if (bang && bang !== bieu) lech.push(`${id} ${hs}: bảng ${bang}, biểu ${bieu} (${chu})`); };
+    if (!p.length) lech.push(`${id} ${hs}: không có trong biểu`);
+    so(w.gearboxState || w.axleState, /chưa lắp/iu.test(chu) ? 'unassembled' : /đã lắp/iu.test(chu) ? 'assembled' : 'part');
+    so(w.wheelPartKind, /ốp đầu trục/iu.test(chu) ? 'hubCap' : /đã được lắp lốp/iu.test(chu) ? 'wheelWithTyre' : /chưa được lắp lốp/iu.test(chu) ? 'wheelNoTyre' : 'otherWheelPart');
+    // Dòng gần nhất nói về loại xe phải nhận mọi loại xe của luật. 8704.10 nằm trong 87.04, trừ khi dòng ấy ghi trừ ra hay có dòng 8704.10 riêng đứng cùng cấp.
+    const dong = p.filter((o) => /87\.0\d|8704\.10/u.test(o.nguyenVan)).pop(); if (!dong || !w.vehicleClass) continue;
+    const nhan = dong.nguyenVan.replace(/\(trừ[^)]*\)/gu, ''); const cho = new Set([...nhan.matchAll(/87\.0(\d)/gu)].map((m) => `870${m[1]}`));
+    const tachRieng = [...N.values()].some((o) => o !== dong && o.cha === dong.cha && /phân nhóm 8704\.10/u.test(o.nguyenVan));
+    if (/8704\.10/u.test(nhan) || (cho.has('8704') && nhan === dong.nguyenVan && !tachRieng)) cho.add('870410');
+    const la = [].concat(w.vehicleClass.in || w.vehicleClass).filter((x) => !cho.has(x)); if (la.length) lech.push(`${id} ${hs}: xe ${la} không thuộc "${dong.nguyenVan}"`);
+  }
+  check(`${rules.length} luật của 8708 khớp dòng cha của biểu`, rules.length > 140 && lech.length === 0, lech.slice(0, 6).join('; '));
+}
+
 if (failed) {
   console.error(`\n❌ ${failed} kiểm tra thất bại\n`);
   process.exit(1);
