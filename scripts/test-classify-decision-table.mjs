@@ -91,7 +91,7 @@ check('opts.decisionTables=false → giữ mã AI, không decisionAdvisory', g4.
     understood = { tenHangVi: 'Đầu nối điện bằng đồng mạ thiếc', banChat: 'đầu nối dây điện' };
     girReply = { results: [{ hs: maAI, confidence: 85, reason: 'đầu nối điện' }], missing: [] };
     const r = await classify({ tenHang: `Đầu nối điện bằng đồng mạ thiếc, dùng cho điện áp dưới 1000V, cường độ dòng điện ${dong}` }, {});
-    return `${r.results?.[0]?.hs}${r.status === 'RESOLVED_BY_TABLE' ? ' (bảng đè)' : ''}`;
+    return `${r.results?.[0]?.hs}${r.results?.[0]?.resolverOverride ? ' (bảng đè)' : ''}`;
   };
   for (const [dong, maAI, phaiLa] of [['dưới 16A', '85369012', '85369012'], ['dưới 16A', '85369019', '85369012 (bảng đè)'], ['trên 16A', '85369012', '85369019 (bảng đè)'], ['trên 10A', '85369012', '85369012'], ['trên 10A', '85369019', '85369019'], ['tối đa 16A', '85369012', '85369012'], ['16A', '85369012', '85369019 (bảng đè)']]) {
     const ra = await chay(dong, maAI);
