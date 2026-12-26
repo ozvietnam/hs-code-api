@@ -4605,12 +4605,12 @@ for (const [h, text, exp] of [
 {
   const doc = (h, text, a) => { const r = dt.extractFacts(dt.loadTable(h), { text }); return r.source[a] === 'detect' ? r.facts[a] : null; };
   // Chữ giống chữ phủ định mà không phải: "chứa", "sữa chua" trong câu có dấu; "không khí"; "chân không", "hàng không".
-  for (const [text, a, exp] of [['Thùng chứa xe tải', 'vehicleClass', '8704'], ['Phụ tùng chua xe tải', 'vehicleClass', '8704'], ['Bơm chân không loại xe tải', 'vehicleClass', '8704'], ['Phụ tùng hàng không, xe tải', 'vehicleClass', '8704'], ['Phụ tùng không phải xe tải', 'vehicleClass', null], ['Hàng không dùng cho xe tải', 'vehicleClass', null], ['phu tung khong dung cho xe tai', 'vehicleClass', null]]) {
+  for (const [text, a, exp] of [['Thùng chứa xe tải', 'vehicleClass', '8704'], ['Giá chứa pickup', 'vehicleClass', '8704'], ['Phụ tùng chua xe tải', 'vehicleClass', '8704'], ['Bơm chân không loại xe tải', 'vehicleClass', '8704'], ['Phụ tùng hàng không, xe tải', 'vehicleClass', '8704'], ['Phụ tùng không phải xe tải', 'vehicleClass', null], ['Hàng không dùng cho xe tải', 'vehicleClass', null], ['phu tung khong dung cho xe tai', 'vehicleClass', null]]) {
     check(`8708 "${text}": ${a} ${exp ? `đọc ra ${exp}` : 'không đọc ra'}`, doc('8708', text, a) === exp, String(doc('8708', text, a)));
   }
   const banhXe = dt.loadTable('8708').inputs.find((i) => i.attribute === 'wheelPartKind'); const dap = (v) => dt.coerceEnumFact(banhXe, v);
   check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp", "có lốp", "đã có lốp", "lắp sẵn lốp" là đã lắp; "không bán kèm lốp" thì hỏi lại', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre' && dap('có lốp') === 'wheelWithTyre' && dap('đã có lốp') === 'wheelWithTyre' && dap('lắp sẵn lốp') === 'wheelWithTyre' && dap('không bán kèm lốp') === null, [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp'), dap('có lốp'), dap('không bán kèm lốp')].join());
-  const t0 = Date.now(); dt.resolveHeading('8708', { text: `${'chưa có '.repeat(20000)}lốp` }); dt.resolveHeading('8708', { text: 'không bán kèm lốp '.repeat(10000) }); dap('chưa có lốp '.repeat(13000));
+  const t0 = Date.now(); dt.resolveHeading('8708', { text: `${'chưa có '.repeat(20000)}lốp` }); dt.resolveHeading('8708', { text: 'không bán kèm lốp '.repeat(10000) }); dt.resolveHeading('8708', { text: '轮毂不带轮胎'.repeat(20000) }); dap('chưa có lốp '.repeat(13000));
   check('chữ dài 40.000 từ phủ định lặp vẫn đọc dưới 2 giây', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 }
 
