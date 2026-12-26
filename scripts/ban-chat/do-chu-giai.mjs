@@ -19,7 +19,7 @@ const gon = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
 // Rộng tay có chủ ý: thà đọc thừa còn hơn sót. Không dùng bảng này để kết luận "có dùng".
 export const TU_THEO_NET = {
-  cheBien: /gia công|chế biến|nung|nghiền|tinh chế|\bcán\b|kéo|rèn|tráng|phủ|tẩm|xử lý|đánh bóng|tái sinh|đã qua sử dụng|bảo quản|lên men|mài|đúc|ép|ngâm|sấy|rang|luyện|pha trộn|\btrộn|nhuộm|tẩy|\bin\b|thuộc da|quy trình|quá trình|phương pháp|công đoạn|thu được|hoàn thiện|xát|dệt kim|tổng hợp|đã được|mới chỉ|tạo hình|chuốt/iu,
+  cheBien: /gia công|chế biến|nung|nghiền|tinh chế|\bcán\b|kéo|rèn|tráng|phủ|tẩm|xử lý|đánh bóng|tái sinh|đã qua sử dụng|bảo quản|lên men|mài|đúc|ép|ngâm|sấy|rang|luyện|pha trộn|\btrộn|nhuộm|tẩy|\bin\b|thuộc da|quy trình|quá trình|phương pháp|công đoạn|thu được|hoàn thiện|xát|dệt kim|tổng hợp|đã được|mới chỉ|tạo hình|chuốt|\bcắt\b|làm thành/iu,
   dang: /ở dạng|dạng |hình |kích thước|chiều (dày|rộng|dài)|độ dày|đường kính|đóng gói|bán lẻ|mặt cắt|tháo rời|bột|viên|lỏng|nhão|tấm|cuộn|định lượng|trọng lượng|khối lượng|có túi|mũi khâu|cấu tạo|gồm|bộ phận|chưa lắp|độ (cứng|nhớt|mịn|bền|mảnh)|decitex|rỗng|cài thân|tính chất|nặng/iu,
   lamViec: /hoạt động|nguyên lý|bằng điện|động cơ|công suất|bằng tay|cơ khí|điện áp|tự động|chạy bằng|nguồn điện|điện tử|kết hợp với|tốc độ|sưởi/iu,
   congDung: /dùng (để|cho|làm|trong|như)|sử dụng|loại dùng|mục đích ban đầu|thích hợp|phù hợp|thiết kế|chức năng|công dụng|chuyên|ăn được/iu,

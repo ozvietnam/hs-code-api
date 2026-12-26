@@ -6,13 +6,13 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo 
 
 | Cụm | Nét | Số nhóm | Ô đã biết là có dùng mà bộ từ không thấy | Trong đó chữ biểu có nêu |
 |---|---|---|---|---|
-| G | Quy trình sản xuất, mức độ chế biến | 140 | 13/648 | 5 |
+| G | Quy trình sản xuất, mức độ chế biến | 138 | 13/648 | 5 |
 | H | Dạng tồn tại và kích thước | 104 | 44/852 | 24 |
 | I | Cách làm việc | 73 | 1/210 | 0 |
 | K | Công dụng | 63 | không đo, xem dưới | |
 | L | Chất liệu | 18 | 33/980 | 4 |
 
-Lúc ký có 454 ô, nay còn 398 ô (rút 56 ô vì chú giải Phần, Chương, xem dưới). Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
+Lúc ký có 454 ô, nay còn 396 ô (rút 58 ô vì chú giải Phần, Chương, xem dưới). Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
 
 ## Danh sách này lập thế nào
 
@@ -29,7 +29,9 @@ Lúc ký có 454 ô, nay còn 398 ô (rút 56 ô vì chú giải Phần, Chươn
 
 **Đã rút thêm 34 ô, lượt hai**, sau khi QT soát #3411 chỉ ra phép đối chiếu trước còn sót (chú giải của Chương khác, của Phần, định nghĩa một chữ trong tên nhóm). Quy trình sản xuất (13 ô): `28.04`, `44.10`, `44.11`, `48.20`, `53.06`, `62.16`, `70.09`, `72.02`, `75.05`, `75.06`, `78.04`, `79.04`, `79.05`. Dạng (19 ô): `04.05`, `04.10`, `28.27`, `31.01`, `33.03`, `34.04`, `43.03`, `43.04`, `53.08`, `59.03`, `59.10`, `61.05`, `61.06`, `61.09`, `62.05`, `63.09`, `66.02`, `72.02`, `74.05`. Công dụng: `40.04`. Chất liệu: `82.12`. Cụm H rút nhiều nhất, đúng như cột "bộ từ hở" ở bảng trên đã báo.
 
-## Cụm G. Quy trình sản xuất, mức độ chế biến: 140 nhóm
+**Đã rút thêm hai ô, lượt ba** (QT chỉ ra khi ký #3411): quy trình sản xuất của `42.06` và `95.07`. Chú giải 1(c) Chương 95 đưa dây cước "đã cắt thành từng đoạn nhưng chưa làm thành dây câu" sang 42.06, Chương 39 hoặc Phần XI.
+
+## Cụm G. Quy trình sản xuất, mức độ chế biến: 138 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ cốc, quặng, muối vô cơ, đồ nhựa, đồ gốm, dụng cụ, xe, đồ chơi. Với máy móc (`84.05`, `84.33`, `84.53`, `84.68`), chữ "hàn", "chế biến", "cắt" nói việc máy làm, không nói máy được làm ra thế nào.
 
@@ -49,7 +51,6 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 36: 3601, 3603, 3604, 3605
 - Chương 38: 3815, 3816, 3817
 - Chương 39: 3922, 3925
-- Chương 42: 4206
 - Chương 44: 4402, 4405, 4414, 4415, 4416
 - Chương 48: 4806, 4812
 - Chương 49: 4902, 4908
@@ -73,7 +74,7 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 89: 8902, 8908
 - Chương 93: 9301, 9302, 9303, 9304, 9306, 9307
 - Chương 94: 9402, 9403
-- Chương 95: 9504, 9505, 9506, 9507, 9508
+- Chương 95: 9504, 9505, 9506, 9508
 - Chương 96: 9604, 9605, 9607, 9609, 9610, 9615, 9616, 9617, 9618, 9620
 - Chương 97: 9705, 9706
 - Chương 98: 9805, 9816, 9819, 9820, 9821, 9823, 9825, 9826, 9832, 9833, 9835, 9838, 9846, 9850, 9851, 9853
@@ -192,7 +193,7 @@ Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đ�
 
 ## Câu hỏi định nghĩa: tên hàng đã nói luôn công dụng
 
-Ở 79 nhóm, tên hàng tự nói công dụng mà không có chữ "dùng để": `34.06` nến, `31.02` phân bón, `36.05` diêm, `92.05` nhạc cụ hơi. Coi đó là nét công dụng thì các ô này thành "có dùng", số thẻ đủ năm nét từ 764 lên 811. Không coi thì các ô này vẫn trống, chờ cách xử lý khác.
+Ở 79 nhóm, tên hàng tự nói công dụng mà không có chữ "dùng để": `34.06` nến, `31.02` phân bón, `36.05` diêm, `92.05` nhạc cụ hơi. Coi đó là nét công dụng thì các ô này thành "có dùng", số thẻ đủ năm nét từ 1.162 lên 1.237. Không coi thì các ô này vẫn trống, chờ cách xử lý khác.
 
 - Chương 22: 2209
 - Chương 24: 2402
