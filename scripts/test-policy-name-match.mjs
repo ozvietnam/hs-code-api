@@ -78,7 +78,7 @@ const cas = buildTaxLookup('28139000', { name: 'Carbon disulfide CAS 75-15-0' })
 check('CA NGƯỢC 28139000 bị chặn vì số CAS trong tên hàng: dòng tuỳ hàng thôi mang cờ', cas.policyLevel === 'BLOCKING' && cas.hasActionablePolicy === true && cas.reviewByName === false && !cas.policyLines.some((l) => l.reviewByName) && buildTaxLookup('28139000', {}).reviewByName === true);
 // 7c. Câu tóm tắt do AI viết theo mã không được nói chắc hơn dòng chính sách; mã đã chặn và câu ghép từ văn bản thì giữ.
 const tomTat = (hs, o = {}) => traThueChoNguoiDoc(hs, o).warnings?.summary || '';
-check('85371099, 85044090: tóm tắt nói tuỳ loại hàng, không nói "bắt buộc", "chịu kiểm tra"', ['85371099', '85044090'].every((hs) => /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat(hs)) && !/bắt buộc|chịu kiểm tra/.test(tomTat(hs))));
+check('85371099, 85044090, 68029190: tóm tắt nói tuỳ loại hàng, không nói "bắt buộc", "chịu kiểm tra", không dẫn văn bản hết hiệu lực', ['85371099', '85044090', '68029190'].every((hs) => /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat(hs)) && !/bắt buộc|chịu kiểm tra|10\/2024\/TT-BXD/.test(tomTat(hs))));
 check('CA NGƯỢC tóm tắt giữ nguyên ở mã đã chặn (01012100) và câu ghép từ văn bản (38249999)', /kiểm dịch/.test(tomTat('01012100')) && /26\/2026\/NĐ-CP/.test(tomTat('38249999')));
 
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.
