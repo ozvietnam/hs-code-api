@@ -158,6 +158,10 @@ check('canhBao nêu rõ phần không kiểm được', (k1?.canhBao || []).some
 check('K6: so với giá tham chiếu luôn CHUA_KIEM', items(k1, 1, 'K6').some((m) => m.trangThai === 'CHUA_KIEM' && /tham chiếu/.test(m.lyDoChuaKiem)));
 check('K5: theo bản chất hàng → CHUA_KIEM, không nhắc số thẻ nội bộ', items(k1, 1, 'K5').some((m) => m.ma === 'THEO_BAN_CHAT_HANG' && m.trangThai === 'CHUA_KIEM') && !/#\d{3}|\(Q\d\)|hs-code-api #/.test(JSON.stringify(k1.dong) + JSON.stringify(k1.canhBao)));
 check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai kiểm, không nói mã có nghĩa vụ', items(k1, 1, 'K5').some((m) => m.ma === 'CAN_KTCN_GIAY_PHEP' && m.trangThai === 'CANH_BAO' && /chỉ áp dụng khi hàng thoả điều kiện/.test(m.noiDung) && !/có nghĩa vụ/.test(m.noiDung)), items(k1, 1, 'K5'));
+{
+  const co = (await call({ dongHang: [dongMau({ giayPhepCo: ['Giấy phép nhập khẩu số 12'] })] }))._j; const m = items(co, 1, 'K5').find((x) => x.ma === 'DA_KHAI_GIAY_PHEP');
+  check('K5: khách đã ghi giấy phép, mã chỉ có dòng tuỳ hàng → vẫn không nói mã có nghĩa vụ', m?.trangThai === 'DAT' && /chỉ áp dụng khi hàng thoả điều kiện/.test(m.noiDung) && !/có nghĩa vụ/.test(m.noiDung), items(co, 1, 'K5'));
+}
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══
