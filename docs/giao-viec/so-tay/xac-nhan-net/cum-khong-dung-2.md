@@ -16,9 +16,9 @@ Tổng 455 ô. Ký cả năm cụm thì số thẻ đủ năm nét tăng từ 42
 
 ## Danh sách này lập thế nào
 
-1. Đọc lại toàn bộ 1.325 ô còn trống (Claude đọc tên nhóm và cụm từ hai mô hình trích). Lượt đọc này thấy thêm các ô luật **có** dùng mà cả hai mô hình bỏ sót, đã ghi ở khoá `doTuKhoa` của `net-hai-phieu.json`.
+1. Đọc lại toàn bộ 1.325 ô còn trống (Claude đọc tên nhóm và cụm từ hai mô hình trích). Lượt đọc này thấy thêm các ô luật **có** dùng mà hai mô hình bỏ sót hoặc nói lệch nhau, đã ghi ở khoá `doTuKhoa` của `net-hai-phieu.json`.
 2. Dò **toàn văn** tên nhóm và mọi tên dòng thuế bằng một bộ từ rộng cho từng nét. Dính từ nào thì để riêng, không đưa vào phiếu. Có trừ sẵn vài chữ vay mượn: "thuộc nhóm…", "loại tương tự", vế "đã hoặc chưa…", tỷ lệ "tính theo trọng lượng"; và ở Chương 82 đến 96, các động từ chỉ việc máy hay dụng cụ làm (cắt, hàn, chế biến).
-3. Đo bộ từ trên các ô đã biết là có dùng (cột cuối): "bỏ sót" là số ô có dùng mà bộ từ không thấy từ nào. Cột kế bên là số ô trong đó chính chữ biểu có nêu, tức chỗ bộ từ hở thật; còn lại là nét chỉ có trong sổ tay. Cụm H hở nhiều nhất, nên nếu anh chỉ muốn đọc kỹ một cụm thì đọc cụm H.
+3. Đo bộ từ trên các ô đã biết là có dùng (hai cột cuối): cột trước là số ô có dùng mà bộ từ không thấy từ nào. Cột sau là số ô trong đó chính chữ biểu có nêu, tức chỗ bộ từ hở thật; còn lại là nét chỉ có trong sổ tay. Cụm H hở nhiều nhất, nên nếu anh chỉ muốn đọc kỹ một cụm thì đọc cụm H.
 4. Cụm K chọn tay, chỉ lấy nguyên liệu và bán thành phẩm, nên phép đo ở bước 3 không áp dụng.
 
 **Giới hạn.** Chỉ một người đọc (Claude), chưa có người soát hải quan. Chú giải Phần, Chương và chú giải chi tiết không nằm trong phép dò; phiếu chỉ nói về chữ của Biểu thuế.
