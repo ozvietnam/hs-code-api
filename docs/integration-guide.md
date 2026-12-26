@@ -626,7 +626,7 @@ thể hiện nhiều thông tin cụ thể; ảnh chi tiết chỉ bổ sung r�
   đưa vào AI rút thông số như một nguồn chữ trang (`sourceId: desc`), xếp sau bảng thuộc tính, trước chữ OCR.
 
 **Mức chính sách** (`/api/tax`, cũng có trong phiếu): `policyLines[]` = từng dòng cột chính sách kèm `level`
-`BLOCKING` (giấy phép, KTCN/hợp quy, kiểm dịch…) | `NOTICE` (áp tình huống riêng: hàng đã qua sử dụng,
+`BLOCKING` (giấy phép; hạn ngạch nhập khẩu khí lạnh, cũng bật `requiresLicense`; KTCN/hợp quy; kiểm dịch; cấm nhập, không có cờ riêng, đọc ở `rule: LISTING_CAM_NHAP_KHAU`…) | `NOTICE` (áp tình huống riêng: hàng đã qua sử dụng,
 TNTX, cửa khẩu phụ, phòng vệ thương mại; hoặc phải khai báo hoá chất nhập khẩu, mọi mã chương 28, 29) | `INFO` (không ràng buộc NK thương mại, vd danh mục cư dân biên giới).
 **Bật cờ cảnh báo theo `hasActionablePolicy`**, không theo việc cột chính sách có chữ.
 
