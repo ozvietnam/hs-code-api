@@ -1,10 +1,10 @@
-# Tờ đọc cho người hải quan: 32 ô chưa đủ căn cứ kết luận
+# Tờ đọc cho người hải quan: 35 ô chưa đủ căn cứ kết luận
 
 Trạng thái: **CHỜ NGƯỜI HẢI QUAN ĐỌC.** Lập ngày 26/12/2026. Người lập: Claude.
 
 Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biết nét đó của món hàng không?** Ghi "có" (kèm mã và chữ luật làm căn cứ) hoặc "không" vào cột cuối. Chưa chắc thì để trống. Cột chữ luật chỉ trích các dòng của Biểu thuế, chưa gồm chú giải; các đoạn chú giải Chương nhắc đích danh nhóm chép ở cuối tờ. Ô nào cần chú giải mới kết luận được thì ghi rõ chú giải nào.
 
-**Ngoài 32 ô dưới, xin đọc thêm sáu cách đọc chú giải** ở [ADR-0023](../../../decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md), mục "Bổ sung ngày 26/12/2026", điểm 4 (ví dụ: "đóng gói để bán lẻ" là nét dạng; "pha trộn" là thành phần). Claude chốt, QT đồng ý dùng để ghi dữ liệu, chưa có người hải quan xác nhận. **Phải có người hải quan đọc các cách đọc này trước khi bật `HS_THE_BAN_CHAT`.**
+**Ngoài 35 ô dưới, xin đọc thêm sáu cách đọc chú giải** ở [ADR-0023](../../../decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md), mục "Bổ sung ngày 26/12/2026", điểm 4 (ví dụ: "đóng gói để bán lẻ" là nét dạng; "pha trộn" là thành phần). Claude chốt, QT đồng ý dùng để ghi dữ liệu, chưa có người hải quan xác nhận. **Phải có người hải quan đọc các cách đọc này trước khi bật `HS_THE_BAN_CHAT`.**
 
 | Người đọc | Ngày | Cách đọc nào sai, sai ở đâu |
 |---|---|---|
@@ -39,7 +39,7 @@ Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biế
 | 97.05 | **Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền**<br>970510 Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học<br>97052 Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học<br>970521 Tiêu bản người và các bộ phận của chúng<br>970522 Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng<br>97053 Bộ sưu tập và các vật phẩm sưu tập các loại tiền<br>970531 Có tuổi trên 100 năm | |
 | 98.45 | **Phụ tùng, linh kiện ô tô nhập khẩu để triển khai Quyết định số 229/QĐ-TTg ngày 4/2/2016 về cơ chế, chính sách thực hiện Chiến lược và Quy hoạch phát triển ngành công nghiệp ô tô.**<br>984520 Kính an toàn, kính dán an toàn (dày từ 6 đến 12 mm/kính dán nhiều lớp để tăng độ bền, có thể hạn chế tia UV), loại dùng cho ô tô tải và ô tô chở khách thuộc nhóm 87.02 và 87.04<br>984530 Ống xi lanh sử dụng cho dẫn dầu hộp số ô tô<br>984540 Bạc nhíp dùng cho xe từ 1,25 tấn trở lên<br>984550 Bạc phụ tùng dùng cho bộ bánh răng và cụm bánh răng khớp, trừ bánh xe có răng, đĩa xích và các bộ phận truyền chuyển động ở dạng riêng biệt; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn<br>984560 Ống dầu phanh<br>984580 Hộp giảm tốc trục vít - bánh vít<br>98459010 Ống dẫn sử dụng cho dẫn dầu hộp số ô tô<br>98459020 Vành bánh xe<br>(còn 1 dòng) | |
 
-## Có cần biết công dụng không? (10 ô)
+## Có cần biết công dụng không? (13 ô)
 
 | Nhóm | Chữ luật | Có / không, căn cứ |
 |---|---|---|
@@ -48,10 +48,13 @@ Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biế
 | 70.04 | **Kính kéo và kính thổi, ở dạng tấm, đã hoặc chưa tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu, nhưng chưa gia công cách khác**<br>700420 Kính, được phủ màu toàn bộ, mờ, sáng hoặc có tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu<br>70042010 Kính quang học, chưa được gia công về mặt quang học<br>70042020 Loại khác, hình vuông hoặc hình chữ nhật, đã hoặc chưa cắt một hoặc nhiều góc<br>700490 Loại kính khác<br>70049010 Kính quang học, chưa được gia công về mặt quang học<br>70049020 Loại khác, hình vuông hoặc hình chữ nhật, đã hoặc chưa cắt một hoặc nhiều góc | |
 | 70.05 | **Kính nổi và kính đã mài hoặc đánh bóng bề mặt, ở dạng tấm, đã hoặc chưa tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu, nhưng chưa gia công cách khác**<br>700510 Kính không có cốt lưới, có tráng lớp hấp thụ, lớp phản chiếu hoặc không phản chiếu<br>70051010 Kính quang học, chưa được gia công về mặt quang học<br>70052 Kính không có cốt lưới khác<br>700521 Phủ màu toàn bộ, mờ, sáng hoặc chỉ mài bề mặt<br>70052110 Kính quang học, chưa được gia công về mặt quang học<br>70052120 Loại khác, hình vuông hoặc hình chữ nhật, đã hoặc chưa cắt một hoặc nhiều góc<br>70052910 Kính quang học, chưa được gia công về mặt quang học<br>70052920 Loại khác, hình vuông hoặc hình chữ nhật, đã hoặc chưa cắt một hoặc nhiều góc<br>(còn 2 dòng) | |
 | 70.06 | **Kính thuộc các nhóm 70.03, 70.04 hoặc 70.05, đã uốn cong, gia công cạnh, khắc, khoan, tráng hoặc gia công cách khác, nhưng chưa làm khung hoặc lắp với các vật liệu khác**<br>70060010 Kính quang học, chưa được gia công về mặt quang học | |
+| 71.16 | **Sản phẩm bằng ngọc trai tự nhiên hoặc nuôi cấy, đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo)**<br>711610 Bằng ngọc trai tự nhiên hoặc nuôi cấy<br>711620 Bằng đá quý hoặc đá bán quý (tự nhiên, tổng hợp hoặc tái tạo) | |
 | 73.01 | **Cọc cừ (sheet piling) bằng sắt hoặc thép, đã hoặc chưa khoan lỗ, đục lỗ hoặc ghép từ các bộ phận lắp ráp; sắt hoặc thép, ở dạng góc, khuôn và dạng hình, đã được hàn**<br>730110 Cọc cừ<br>730120 Dạng góc, khuôn và hình | |
+| 83.07 | **Ống dễ uốn bằng kim loại cơ bản, có hoặc không có phụ kiện để ghép nối**<br>830710 Bằng sắt hoặc thép<br>830790 Bằng kim loại cơ bản khác | |
 | 85.34 | **Mạch in**<br>85340010 Một mặt<br>85340020 Hai mặt<br>85340030 Nhiều lớp | |
 | 98.38 | **Dầu diesel sinh học (B5, B10).** | |
 | 98.46 | **Set-top-boxes.**<br>98460010 Hoạt động bằng nguồn điện lưới | |
+| 98.47 | **Ô ngăn hình mạng làm từ vật liệu Nano-composite Polymeric Alloy (Neoweb).** | |
 | 98.48 | **Kính quang học, chưa được gia công về mặt quang học.** | |
 
 ## Có cần biết cách làm việc không? (8 ô)
@@ -88,3 +91,7 @@ Tìm trong kho chú giải Chương của dự án (`data/luat-goc/chuong.jsonl`
 **98.46** (đang hỏi: công dụng), nguồn Nghị định 26/2023/NĐ-CP (Công báo số 767 + 768 ngày 19-6-2023, Phụ lục II Mục II Chương 98), nút `chuong:98:cg:1:8`:
 
 > 1.8. Mặt hàng Set-top-boxes thuộc nhóm 98.46 là thiết bị thu truyền hình số có cấu trúc, chức năng chủ yếu thực hiện giải mã tín hiệu truyền hình số mặt đất, truyền hình cáp số, truyền hình số vệ tinh, được chuẩn hóa theo quy chuẩn kỹ thuật quốc gia QCVN 63:2012/BTTTT về thiết bị thu truyền hình số mặt đất DVB-T2; QCVN 80:2014/BTTTT về thiết bị thu tín hiệu truyền hình số vệ tinh DVB-s và DVB-S2; Tiêu chuẩn quốc gia TCVN 8666:2011 về thiết bị STB trong mạng truyền hình cáp kỹ thuật số - yêu cầu kỹ thuật, có cấu tạo và tính năng kỹ thuật của “Bộ thu/giải mã tích hợp (IRD) cho hệ thống của phương tiện truyền thông trực tiếp”.
+
+**98.47** (đang hỏi: công dụng), nguồn Nghị định 26/2023/NĐ-CP (Công báo số 767 + 768 ngày 19-6-2023, Phụ lục II Mục II Chương 98), nút `chuong:98:cg:1:9`:
+
+> 1.9. Mặt hàng ô ngăn hình mạng làm từ vật liệu Nano-composite Polymeric Alloy (Neoweb) thuộc nhóm 98.47 phải đáp ứng Tiêu chuẩn quốc gia TCVN 10544:2014 do Bộ Khoa học và Công nghệ công bố.

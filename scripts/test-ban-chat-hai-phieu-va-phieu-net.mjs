@@ -137,9 +137,9 @@ const namPhieu = ['', '-2', '-3', '-4', '-5'].map((x) => docJson(`docs/giao-viec
 const phieuCum = namPhieu[0];
 const oCum = namPhieu.flatMap((p) => p.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}.cum:${c.ma}`))).sort();
 const kyCum = Object.entries(xacNhan).flatMap(([n, x]) => Object.entries(x).filter(([, v]) => v.theo).map(([id, v]) => `${n}.${id}.${v.theo}`)).sort();
-kiem('phiếu nét: 2.466 lời ký theo cụm trùng từng ô với năm phiếu CEO ký ngày 26/12/2026 (1.529 + 396 + 470 + 51 + 20)', oCum.length === 2466 && giong(oCum, kyCum) && namPhieu.every((p) => p.trangThai === 'DA_KY') && trongKho.length === 2473);
-kiem('phiếu nét: toàn bộ lời "không dùng" đúng mã băm đã chốt', bamKy(xacNhan) === '880ce7362034a023', bamKy(xacNhan));
-kiem('phiếu nét: cả 2.473 lời đều có hiệu lực trên thẻ', trongKho.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
+kiem('phiếu nét: 2.462 lời ký theo cụm trùng từng ô với năm phiếu CEO ký ngày 26/12/2026 (1.528 + 396 + 469 + 50 + 19)', oCum.length === 2462 && giong(oCum, kyCum) && namPhieu.every((p) => p.trangThai === 'DA_KY') && trongKho.length === 2469);
+kiem('phiếu nét: toàn bộ lời "không dùng" đúng mã băm đã chốt', bamKy(xacNhan) === '53be172b6805c688', bamKy(xacNhan));
+kiem('phiếu nét: cả 2.469 lời đều có hiệu lực trên thẻ', trongKho.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 kiem('phiếu nét: cả 7 lời đều có hiệu lực trên thẻ (không lời nào bị máy đã thấy "Có" gạt đi)', DA_KY.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 
 // ---------- 6. Chốt chặn tên máy trong lời xác nhận ----------
@@ -267,8 +267,10 @@ const coDungKho = docJson('data/ban-chat/ghi-de-tay.json').xacNhanCoDung;
 const coO = (loc) => Object.entries(coDungKho).flatMap(([n, x]) => Object.entries(x).filter(([, v]) => loc(v)).map(([id]) => `${n}.${id}`)).sort();
 kiem('có dùng: kho có đúng 1 lời CEO chỉ ra riêng, nét lamViec của 3926 ở dòng 39269020', giong(coO((v) => !v.theo), ['3926.lamViec']) && coDungKho['3926'].lamViec.nguoiSoat === 'CEO');
 kiem('có dùng: 164 nhóm theo định nghĩa tên chất, tên loài là chất liệu, trùng danh sách trong phiếu, đúng mã băm đã chốt',
-  phieuCum.dinhNghiaTenChatTenLoai.length === 164 && giong(coO((v) => v.theo === 'dinh-nghia:ten-chat-ten-loai'), phieuCum.dinhNghiaTenChatTenLoai.map((n) => `${n}.chatLieu`).sort()) && coO(() => true).length === 165 && bamKy(coDungKho) === 'a9a0abd688869253', bamKy(coDungKho));
+  phieuCum.dinhNghiaTenChatTenLoai.length === 164 && giong(coO((v) => v.theo === 'dinh-nghia:ten-chat-ten-loai'), phieuCum.dinhNghiaTenChatTenLoai.map((n) => `${n}.chatLieu`).sort()) && coO(() => true).length === 245 && bamKy(coDungKho) === '950e7fb1fb6b2f1e', bamKy(coDungKho));
 kiem('có dùng: cả 164 nhóm có hiệu lực ở bậc 4, mặt người đọc nói là theo định nghĩa', phieuCum.dinhNghiaTenChatTenLoai.every((n) => { const x = dungTheChoNhom(n).net.chatLieu; return x.trangThai === 'CO' && x.nguoiSoatThay.bac === 4; }) && veTheNguoiDoc(dungTheChoNhom('2808')).includes('Có (theo định nghĩa CEO chốt ngày 2026-12-26)'));
+const tenCongDung = namPhieu[1].dinhNghiaTenHangNoiCongDung;
+kiem('có dùng: 80 nhóm theo định nghĩa tên hàng nói luôn công dụng, trùng danh sách trong phiếu, đều có hiệu lực', tenCongDung.length === 80 && giong(coO((v) => v.theo === 'dinh-nghia:ten-hang-noi-cong-dung'), tenCongDung.map((n) => `${n}.congDung`).sort()) && tenCongDung.every((n) => dungTheChoNhom(n).net.congDung.trangThai === 'CO'));
 kiem('có dùng: mã 4 số chỉ nhận khi cụm từ có trong tên nhóm', ['Quả, khô', 'Quả, tươi'].map((ten) => dungThe('9902', {}, { tenNhom: { idNut: 'x', nguyenVan: ten }, xacNhanCoDung: { dang: { truc: 'dang.hinhThai', ma: '9902', trich: 'khô', nguoiSoat: 'A', ngay: '2026-12-26' } } }).net.dang.trangThai).join() === 'CO,CHUA_THAY');
 kiem('ký theo cụm: mặt người đọc nói rõ là ký theo cụm', veTheNguoiDoc(dungTheChoNhom('0101')).includes('Không dùng (người soát CEO xác nhận ngày 2026-12-26, ký theo cụm A)'));
 const the3926 = dungTheChoNhom('3926');

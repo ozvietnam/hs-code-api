@@ -42,6 +42,9 @@ kiem('tách: 40.000 mục lặp dưới 2 giây', Date.now() - t0 < 2000, `${Dat
 
 // ---------- 2. Cụm giá trị và cụm báo hiệu ----------
 kiem('giá trị: "dùng cho" là cụm báo hiệu, không phải giá trị', timGiaTriTrenTruc('máy dùng cho xe hơi').length === 0 && timNetTrongLoiVan('máy dùng cho xe hơi').length === 1);
+kiem('cách điện, lắp ghép với thiết bị: nhận ra ở mọi cách viết nhưng chỉ là cụm báo hiệu, hai cách viết không bị coi là khác hàng',
+  ['cáp chưa cách điện', 'cáp chưa được cách điện', 'cáp có cách điện', 'bể chưa lắp ghép với thiết bị nhiệt', 'bể chưa được lắp ráp với thiết bị cơ khí', 'bể chưa lắp ráp với thiết bị nhiệt', 'lon chưa được ghép với thiết bị'].every((c) => timNetTrongLoiVan(c).length === 1 && timGiaTriTrenTruc(c).length === 0)
+  && L.soSanhMatHang({ trucDung: ['dang.cauTao'], theDayDu: true, moTaKhach: 'cáp đồng trần chưa cách điện', moTaThongBao: 'cáp đồng loại chưa được cách điện' }).ketLuan === 'CHUA_XAC_DINH');
 kiem('giá trị: "đông lạnh" là giá trị trên trục bảo quản', giong(timGiaTriTrenTruc('cá đông lạnh'), [{ truc: 'cheBien.baoQuan', cum: ['đông lạnh'] }]));
 
 // ---------- 3. Độ mới ----------
@@ -162,6 +165,8 @@ for (const tep of ['lib/ban-chat/tach-thong-bao.js', 'lib/ban-chat/luat-dung-tho
 const B0 = require('../lib/tri-thuc/cong-ban-chat-b0.js');
 const { netDuocHoiTaiBac } = require('../lib/ban-chat/the-ban-chat.js');
 const { dungTheChoNhom } = await import('./ban-chat/kho-the.mjs');
+const tenCongDung = docJson('docs/giao-viec/so-tay/xac-nhan-net/cum-khong-dung-2.json').dinhNghiaTenHangNoiCongDung;
+kiem('nhóm có công dụng là chính tên hàng: thẻ đủ nét nhưng phép so chưa được coi là đủ', tenCongDung.some((n) => L.theDayDu(dungTheChoNhom(n))) && tenCongDung.every((n) => L.thongTinNhom(n).theDayDu === false));
 const CO_THE = 'HS_THE_BAN_CHAT';
 const datCoThe = (v) => { if (v == null) delete process.env[CO_THE]; else process.env[CO_THE] = v; };
 const DAU_VAO_B0 = { tenHang: 'Cá nục đông lạnh nguyên con', moTaKhach: 'Cá nục đông lạnh nguyên con, đóng thùng 10 kg, dùng làm thực phẩm' };

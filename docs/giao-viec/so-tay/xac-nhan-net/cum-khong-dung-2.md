@@ -1,6 +1,6 @@
 # Phiếu xác nhận theo cụm, lượt 2: nhóm nào KHÔNG dùng nét nào
 
-Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo cụm, không đọc riêng từng ô; mỗi ô trong `data/ban-chat/ghi-de-tay.json` mang `theo: cum:<chữ>` để rút được cả cụm. Câu hỏi định nghĩa ở cuối phiếu thì **chưa** trả lời. Lập ngày 26/12/2026, tiếp phiếu sáu cụm A đến F ([`cum-khong-dung.md`](cum-khong-dung.md)). Danh sách máy đọc: [`cum-khong-dung-2.json`](cum-khong-dung-2.json).
+Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo cụm, không đọc riêng từng ô; mỗi ô trong `data/ban-chat/ghi-de-tay.json` mang `theo: cum:<chữ>` để rút được cả cụm. Câu hỏi định nghĩa ở cuối phiếu CEO trả lời cùng ngày: **"Có tính đi."** Lập ngày 26/12/2026, tiếp phiếu sáu cụm A đến F ([`cum-khong-dung.md`](cum-khong-dung.md)). Danh sách máy đọc: [`cum-khong-dung-2.json`](cum-khong-dung-2.json).
 
 **Ký nghĩa là gì.** Như phiếu trước: "không dùng" nghĩa là chữ của Biểu thuế ở nhóm đó không lấy nét này để chia mã. Ký nhầm thì máy có thể bỏ qua một khác biệt có thật. Sau này chữ luật cho thấy có dùng thì "có" tự thắng, không cần gỡ chữ ký.
 
@@ -193,7 +193,13 @@ Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đ�
 
 ## Câu hỏi định nghĩa: tên hàng đã nói luôn công dụng
 
-Ở 79 nhóm, tên hàng tự nói công dụng mà không có chữ "dùng để": `34.06` nến, `31.02` phân bón, `36.05` diêm, `92.05` nhạc cụ hơi. Coi đó là nét công dụng thì các ô này thành "có dùng", số thẻ đủ năm nét từ 1.162 lên 1.237. Không coi thì các ô này vẫn trống, chờ cách xử lý khác.
+**CEO trả lời ngày 26/12/2026: "Có tính đi."** Các ô trong danh sách dưới ghi là nhóm **có** dùng nét công dụng, mang `theo: dinh-nghia:ten-hang-noi-cong-dung`, căn cứ là tên nhóm. Máy chưa đọc được công dụng từ tên hàng trong mô tả, nên ở các nhóm này phép so chưa được kết luận "cùng mặt hàng" (S11 mục 3).
+
+**Bốn ô đã ký, đổi theo.** Soát lại các ô công dụng CEO đã ký "không dùng" thì thấy bốn nhóm có tên hàng cũng nói công dụng: `65.02` thân mũ (`65.01` thì đã tính), `74.15` đinh, `90.12` kính hiển vi, `97.04` tem bưu chính. CEO trả lời cùng ngày: **"Đổi cả bốn"**. Bốn chữ ký cũ đã rút, bốn nhóm vào danh sách dưới.
+
+**Ba ô bỏ khỏi danh sách.** QT soát #3417 chỉ ra ba nhóm trong 79 có tên không nói công dụng: `71.16` "Sản phẩm bằng ngọc trai…" chỉ nói chất liệu; `83.07` "Ống dễ uốn…" và `98.47` "Ô ngăn hình mạng…" chỉ nói dạng và chất liệu. Người lập (Claude) xếp nhầm. Ba ô về "máy chưa thấy", chờ người hải quan ([tờ đọc](to-doc-nguoi-hai-quan.md)), khoá `deRieng` của tệp máy đọc. Danh sách còn 79 - 3 + 4 = 80 nhóm.
+
+Ở 80 nhóm, tên hàng tự nói công dụng mà không có chữ "dùng để": `34.06` nến, `31.02` phân bón, `36.05` diêm, `92.05` nhạc cụ hơi. Số thẻ đủ năm nét từ 1.162 lên 1.234.
 
 - Chương 22: 2209
 - Chương 24: 2402
@@ -214,25 +220,26 @@ Hàng gọi tên theo công dụng hoặc loại vật (nến, diêm, bản đ�
 - Chương 62: 6213, 6214, 6215, 6217
 - Chương 63: 6302
 - Chương 64: 6401, 6405
-- Chương 65: 6501, 6504
+- Chương 65: 6501, 6502, 6504
 - Chương 67: 6702, 6704
 - Chương 69: 6901, 6902
-- Chương 71: 7116, 7118
+- Chương 71: 7118
 - Chương 73: 7316
+- Chương 74: 7415
 - Chương 82: 8206, 8212
-- Chương 83: 8307
 - Chương 84: 8410, 8429, 8482
 - Chương 85: 8502, 8506
 - Chương 86: 8601
 - Chương 87: 8711
 - Chương 88: 8801, 8802
 - Chương 89: 8904, 8906, 8907
-- Chương 90: 9016
+- Chương 90: 9012, 9016
 - Chương 91: 9101, 9102, 9103, 9107, 9109
 - Chương 92: 9201, 9205, 9207
 - Chương 93: 9302, 9307
 - Chương 96: 9604, 9606, 9607, 9615, 9617, 9620
-- Chương 98: 9832, 9847
+- Chương 97: 9704
+- Chương 98: 9832
 
 ## Còn lại sau phiếu này
 
