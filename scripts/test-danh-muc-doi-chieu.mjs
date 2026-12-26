@@ -145,6 +145,10 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const ds = MOI_MA.map((ma) => [ma, doc(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text))); const daHa = coHoi.filter(([, t]) => t.policyLevel !== 'BLOCKING');
   const sai = coHoi.filter(([ma, t]) => /^(?:0|1|2[0-49]|30)/.test(ma) || (t.policyLevel !== 'BLOCKING' && !t.reviewByName)).map(([ma]) => ma);
   kiem(`toàn biểu: ${coHoi.length} mã có dòng phải hỏi công dụng, không mã nào chương 1–24, 29, 30, mã nào chưa chặn thì chuyên viên phải xem`, coHoi.length > 50 && sai.length === 0, sai);
+  const CO_THE = /^Có thể: (?:phải|cấm nhập khẩu(?! hàng đã qua sử dụng))/; const chuaXem = ds.filter(([, t]) => t.policyLevel !== 'BLOCKING' && (t.policyLines || []).some((l) => CO_THE.test(l.text) && !l.reviewByName)).map(([ma]) => ma);
+  const CHUNG = /đã qua sử dụng|QSD|TNTX|tạm nhập|cửa khẩu phụ|[Hh]ạn ngạch|chống bán phá giá|CBPG/; const batOan = ds.filter(([, t]) => (t.policyLines || []).some((l) => l.reviewByName && !CO_THE.test(l.text) && !/chỉ khi hàng|nếu hàng là/.test(l.text) && CHUNG.test(l.text))).map(([ma]) => ma);
+  const soCoThe = ds.filter(([, t]) => (t.policyLines || []).some((l) => l.reviewByName && CO_THE.test(l.text))).length;
+  kiem(`toàn biểu: ${soCoThe} mã chưa chặn có dòng "Có thể: phải…" đều bật cho chuyên viên xem; lưu ý chung (hàng đã qua sử dụng, tạm nhập tái xuất, biên giới, hạn ngạch) không bật`, soCoThe > 1300 && chuaXem.length === 0 && batOan.length === 0, JSON.stringify([chuaXem.slice(0, 5), batOan.slice(0, 5)]));
   const kiemSoat = ds.filter(([ma]) => /09\/2024\/TT-BYT-DM[1-6](?!\d)/.test(taxData[ma].cs || ''));
   const lot = kiemSoat.filter(([ma, t]) => [t, doc(ma, 'hàng dùng cho công nghiệp')].some((x) => x.policyLines.some((l) => HOI.test(l.text)))).map(([ma]) => ma);
   kiem(`${kiemSoat.length} mã thuộc Danh mục 1–6 của 09/2024/TT-BYT: không dòng nào hạ vì công dụng, có hay không có tên công nghiệp`, kiemSoat.length > 50 && lot.length === 0, lot);
