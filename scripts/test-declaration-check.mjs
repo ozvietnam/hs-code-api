@@ -162,6 +162,19 @@ check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai
   const co = (await call({ dongHang: [dongMau({ giayPhepCo: ['Giấy phép nhập khẩu số 12'] })] }))._j; const m = items(co, 1, 'K5').find((x) => x.ma === 'DA_KHAI_GIAY_PHEP');
   check('K5: khách đã ghi giấy phép, mã chỉ có dòng tuỳ hàng → vẫn không nói mã có nghĩa vụ', m?.trangThai === 'DAT' && /chỉ áp dụng cho đúng loại hàng/.test(m.noiDung) && !/có nghĩa vụ/.test(m.noiDung), items(co, 1, 'K5'));
 }
+{
+  const k5 = async (o) => items((await call({ dongHang: [dongMau(o)] }))._j, 1, 'K5'); const co = (ds, ma) => ds.find((m) => m.ma === ma);
+  for (const maHs of ['94059210', '84502000']) {
+    const m = co(await k5({ maHs, moTa: 'Hàng mới 100\u0025' }), 'CAN_KTCN_GIAY_PHEP');
+    check(`K5: ${maHs} chỉ có căn cứ cũ → nói Biểu dẫn văn bản cũ, không nói tuỳ loại hàng`, m?.trangThai === 'CANH_BAO' && /Biểu thuế còn dẫn văn bản cũ/.test(m.noiDung) && !/đúng loại hàng|có nghĩa vụ/.test(m.noiDung) && m.evidence.some((e) => /Căn cứ cũ/.test(e)), m);
+  }
+  const nhom = await k5({ maHs: '76041010', moTa: 'Nhôm thanh định hình', giayPhepCo: ['Giấy phép số 12'] }); const pv = co(nhom, 'CO_THE_CO_THUE_PHONG_VE');
+  check('K5: 76041010 có thể phải nộp thuế phòng vệ → cảnh báo riêng, giấy phép khách ghi không làm thành đạt, không đòi giấy phép', pv?.trangThai === 'CANH_BAO' && /tuỳ nước xuất xứ và nhà sản xuất/.test(pv.noiDung) && pv.evidence.some((e) => /2531\/QĐ-BCT/.test(e)) && !/giấy phép/i.test(pv.noiDung + pv.goiYSua) && !co(nhom, 'CAN_KTCN_GIAY_PHEP') && !co(nhom, 'DA_KHAI_GIAY_PHEP'), nhom);
+  const van = co(await k5({ maHs: '84818099', moTa: 'Van công nghiệp' }), 'CHUA_GHI_NHAN_CHINH_SACH_CHUONG_RUI_RO');
+  check('K5: 84818099 cột chính sách trống mà bảng ghi theo nhóm → evidence in chính dòng đó', van?.trangThai === 'CANH_BAO' && van.evidence.some((e) => /125\/2026\/TT-BCA/.test(e)), van);
+  const thuong = await k5({ maHs: '96170010', moTa: 'Bình giữ nhiệt' });
+  check('CA NGƯỢC K5: 96170010 chỉ có dòng hàng đã qua sử dụng → vẫn đạt, không cảnh báo chính sách', co(thuong, 'CO_LUU_Y_CHINH_SACH')?.trangThai === 'DAT' && !co(thuong, 'CO_THE_CO_THUE_PHONG_VE') && !co(thuong, 'CAN_KTCN_GIAY_PHEP'), thuong);
+}
 check('K3: MFN khai đúng biểu (83012000 = 25) → DAT, basis RULE_TABLE', items(k1, 2, 'K3').some((m) => m.trangThai === 'DAT' && m.basis === 'RULE_TABLE'), items(k1, 2, 'K3'));
 
 // ═══ 2. Gọi HS_API_TOKEN (không phải khoá dịch vụ) → không có usage ═══
