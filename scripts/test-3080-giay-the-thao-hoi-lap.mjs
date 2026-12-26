@@ -405,7 +405,7 @@ try {
     check('6. hai món cùng được hỏi rồi cùng đáp một ô: không hỏi lại', !haiMon.some(Boolean), haiMon);
     // Đáp y như cũ cho tên mới: sửa lỗi gõ, đổi model thì vẫn là món cũ, không hỏi lại; món khác hẳn thì máy hỏi nhiều nhất hai lần rồi nhận, không hỏi mãi.
     const dapLai = async (ten2, erp) => { const dem = []; for (let l = 1; l <= 4; l += 1) dem.push((await hoiSau(LOP, dapLop(erp), ...Array.from({ length: l }, () => [{ ten: ten2, bam: [HOI_LOP, DAP], ...(erp ? { erp } : {}) }, '401110']))).includes(HOI_LOP)); return dem.map(Number).join(''); };
-    const suaTen = []; const khacHan = []; for (const erp of ['', ...DANG_ERP]) { suaTen.push(await dapLai(LOP[0].replace('xe', 'xee'), erp)); khacHan.push(await dapLai(VISION, erp)); }
+    const suaTen = []; const khacHan = []; for (const erp of ['', ...DANG_ERP]) { suaTen.push(await dapLai('Lốp cao xu mới', erp)); khacHan.push(await dapLai(VISION, erp)); }
     check('6. sửa lỗi gõ ở tên hàng rồi đáp y như cũ: không hỏi lại; món khác hẳn trùng câu trả lời: hỏi nhiều nhất hai lần', suaTen.every((x) => x === '0000') && khacHan.every((x) => /^1[01]00$/.test(x)), [suaTen, khacHan]);
     // Câu chung chung mà món nào cũng hỏi (trường khai): hai món cùng đáp một chữ là chuyện thường, không coi là ô còn sót.
     const { taoKhoaLuot, ghiNhoLuotHoi, oKhachDap, _xoaBoNhoChoTest } = docTraLoiMod; const [mon1, mon2] = ['Tủ điện A1', 'Quạt B2'].map((tenHang) => taoKhoaLuot({ kenhGoi: 'erp-xnk', tenHang })); const dapAp = [{ key: 'khachTuKhai1', labelVi: 'Điện áp của hàng là gì?', valueVi: '220V' }];
