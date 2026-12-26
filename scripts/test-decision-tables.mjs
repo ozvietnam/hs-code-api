@@ -4542,15 +4542,36 @@ check('bác điều luật thắng không dùng (má phanh, "không phải ống
 
 check('khách nhắc lại đúng món bằng tên khác ("két làm mát, không phải két nước nhựa") thì không phải lời bác', !bac(dt.resolveHeading('8708', { text: 'Két nước xe tải' }), ['là két làm mát bằng nhôm, không phải két nước nhựa'], 'Két nước xe tải'));
 
-// Bánh xe: chữ "có lốp", "kèm lốp" trần nằm lọt trong "chưa có lốp", "không bán kèm lốp" nên không được tự chốt là đã lắp lốp; không chắc thì bảng đứng ngoài.
-for (const [text, exp] of [['Bánh xe ô tô con chưa có lốp', '87087032'], ['banh xe tai chua di kem lop', '87087034'], ['轮毂 未带轮胎 xe tải', '87087034'], ['Bánh xe đã lắp lốp xe tải', '87087023'],
-  ['Bánh xe ô tô con chưa bao gồm có lốp', ''], ['Bánh xe tải không bán kèm lốp', ''], ['Bánh xe ô tô con, có lốp: không', '']]) {
-  const r = dt.resolveHeading('8708', { text, parsed: parseCommodityQuery(text) });
-  check(`"${text}" → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
+// Lời phủ định: cụm đứng sau chữ phủ định trong cùng vế thì khách nói KHÔNG có điều đó; phủ định của chữ khác hay của vế khác thì không lan sang. '' = bảng không tự chốt.
+for (const [h, text, exp] of [
+  ['8708', 'Bánh xe ô tô con chưa có lốp', '87087032'], ['8708', 'banh xe tai chua di kem lop', '87087034'], ['8708', '轮毂 未带轮胎 xe tải', '87087034'], ['8708', 'Bánh xe đã lắp lốp xe tải', '87087023'], ['8708', 'Bánh xe tải có lốp', '87087023'],
+  ['8708', '轿车轮毂 不附带轮胎', '87087032'], ['8708', '轿车轮毂 没有带轮胎', '87087032'], ['8708', 'Mâm xe không lốp xe tải', '87087034'], ['8708', 'Bánh xe tải có lốp không săm', '87087023'], ['8708', 'Bánh xe tải bằng thép không gỉ có lốp', '87087023'],
+  // hết vế thì phủ định cũng hết: phẩy, chấm, chấm phẩy, xuống dòng
+  ['8708', 'Mâm xe, nhãn hiệu: không, dùng cho xe tải', '87087034'], ['8708', 'Giảm xóc, hiệu không có, dùng cho xe tải', '87088019'], ['8708', 'Két nước, nhãn hiệu: không có. Dùng cho xe tải', '87089118'], ['8708', 'Két nước mới chưa dùng, loại xe tải', '87089118'],
+  ['8708', 'Hộp số, model: không, dùng cho xe tải 5 tấn', '87084027'], ['8708', 'Hộp số, bảo hành: không\ndùng cho xe tải', '87084027'], ['8708', 'Hop so, hieu: khong, dung cho xe tai', '87084027'], ['8708', 'Cầu xe tải, chưa dùng, loại chưa lắp ráp', '87085013'],
+  ['8708', 'Ly hợp, hiệu: không\nxe khách', '87089390'], ['8708', 'Ly hợp mới, chưa dùng, loại xe tải', '87089370'], ['8708', 'Bánh xe tải, săm: không có; có lốp', '87087023'], ['8708', 'Bánh xe tải, chưa lắp ráp, có lốp', '87087023'],
+  // phủ định qua chữ đệm, phủ định rồi khẳng định
+  ['8708', 'Hộp số không phải loại chưa lắp ráp, xe tải', '87084027'], ['8708', 'Hộp số không dùng cho xe con mà dùng cho xe tải', '87084027'], ['8708', 'Két nước không phải của xe con, của xe tải', '87089118'], ['8708', 'Vô lăng xe tải không có túi khí', '87089499'], ['8708', '轿车方向盘 无安全气囊', '87089495'],
+  // "có", "kèm" mà trong vế có chữ phủ định, hay phủ định đứng ngay sau: không chắc thì hỏi. Phủ định không dừng ở ":" và "(".
+  ['8708', 'Bánh xe ô tô con chưa bao gồm có lốp', ''], ['8708', 'Bánh xe tải không bán kèm lốp', ''], ['8708', 'Bánh xe ô tô con không nhập kèm lốp', ''], ['8708', 'Bánh xe ô tô con chưa hề có lốp', ''], ['8708', 'Bánh xe ô tô con, có lốp: không', ''], ['8708', 'Bánh xe ô tô con, kèm lốp: chưa', ''],
+  ['8708', 'Bánh xe ô tô con không bao gồm: lốp', ''], ['8708', 'Bánh xe tải không gồm (có lốp)', ''],
+  // bảng nháp cũng vậy, dù cụm ở đó còn được khớp xuyên dấu câu
+  ['7318', 'Bu lông M6, có ren, không có vòng đệm đi kèm, đầu tròn, đường kính ngoài thân 6mm, dài 15.5mm', '73181510'], ['7318', 'Vít đầu dù,ko phải vít đầu vuông, ko phải vít tự hãm, ko dùng cho gỗ, đã được ren, đường kính 10mm, dài 30mm', '73181510'],
+  ['8536', 'Contactor 25A 220V, công tắc ngắt mạch tự động, không phải loại hộp đúc', ''],
+]) {
+  const r = dt.resolveHeading(h, { text, parsed: parseCommodityQuery(text) });
+  check(`${h} ${JSON.stringify(text)} → ${exp || 'bảng không tự chốt'}`, exp ? r.hs === exp : r.status !== 'RESOLVED', `${r.status} ${r.hs || ''}`);
 }
 {
+  const doc = (h, text, a) => { const r = dt.extractFacts(dt.loadTable(h), { text }); return r.source[a] === 'detect' ? r.facts[a] : null; };
+  // Chữ giống chữ phủ định mà không phải: "chứa", "sữa chua" trong câu có dấu; "không khí"; "chân không", "hàng không".
+  for (const [text, a, exp] of [['Thùng chứa xe tải', 'vehicleClass', '8704'], ['Phụ tùng chua xe tải', 'vehicleClass', '8704'], ['Bơm chân không loại xe tải', 'vehicleClass', '8704'], ['Phụ tùng hàng không, xe tải', 'vehicleClass', '8704'], ['Phụ tùng không phải xe tải', 'vehicleClass', null], ['Hàng không dùng cho xe tải', 'vehicleClass', null], ['phu tung khong dung cho xe tai', 'vehicleClass', null]]) {
+    check(`8708 "${text}": ${a} ${exp ? `đọc ra ${exp}` : 'không đọc ra'}`, doc('8708', text, a) === exp, String(doc('8708', text, a)));
+  }
   const banhXe = dt.loadTable('8708').inputs.find((i) => i.attribute === 'wheelPartKind'); const dap = (v) => dt.coerceEnumFact(banhXe, v);
-  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp" là đã lắp', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre', [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp')].join());
+  check('hỏi loại bánh xe: đáp "chưa có lốp", "không có lốp" là chưa lắp lốp; "đã lắp lốp", "có lốp" là đã lắp; "không bán kèm lốp" thì hỏi lại', dap('chưa có lốp') === 'wheelNoTyre' && dap('không có lốp') === 'wheelNoTyre' && dap('đã lắp lốp') === 'wheelWithTyre' && dap('có lốp') === 'wheelWithTyre' && dap('không bán kèm lốp') === null, [dap('chưa có lốp'), dap('không có lốp'), dap('đã lắp lốp'), dap('có lốp'), dap('không bán kèm lốp')].join());
+  const t0 = Date.now(); dt.resolveHeading('8708', { text: `${'chưa có '.repeat(20000)}lốp` }); dt.resolveHeading('8708', { text: 'không bán kèm lốp '.repeat(10000) }); dap('chưa có lốp '.repeat(13000));
+  check('chữ dài 40.000 từ phủ định lặp vẫn đọc dưới 2 giây', Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 }
 
 if (failed) {
