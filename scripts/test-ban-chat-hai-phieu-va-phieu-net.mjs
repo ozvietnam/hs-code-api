@@ -137,9 +137,9 @@ const baPhieu = ['', '-2', '-5'].map((x) => docJson(`docs/giao-viec/so-tay/xac-n
 const phieuCum = baPhieu[0];
 const oCum = baPhieu.flatMap((p) => p.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}.cum:${c.ma}`))).sort();
 const kyCum = Object.entries(xacNhan).flatMap(([n, x]) => Object.entries(x).filter(([, v]) => v.theo).map(([id, v]) => `${n}.${id}.${v.theo}`)).sort();
-kiem('phiếu nét: 2.047 lời ký theo cụm trùng từng ô với ba phiếu CEO ký ngày 26/12/2026 (1.593 + 432 + 22)', oCum.length === 2047 && giong(oCum, kyCum) && baPhieu.every((p) => p.trangThai === 'DA_KY') && trongKho.length === 2054);
-kiem('phiếu nét: toàn bộ lời "không dùng" đúng mã băm đã chốt', bamKy(xacNhan) === 'e6b947d233d32c5d', bamKy(xacNhan));
-kiem('phiếu nét: cả 2.054 lời đều có hiệu lực trên thẻ', trongKho.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
+kiem('phiếu nét: 1.947 lời ký theo cụm trùng từng ô với ba phiếu CEO ký ngày 26/12/2026 (1.529 + 398 + 20)', oCum.length === 1947 && giong(oCum, kyCum) && baPhieu.every((p) => p.trangThai === 'DA_KY') && trongKho.length === 1954);
+kiem('phiếu nét: toàn bộ lời "không dùng" đúng mã băm đã chốt', bamKy(xacNhan) === '49ab1743d980ae46', bamKy(xacNhan));
+kiem('phiếu nét: cả 1.954 lời đều có hiệu lực trên thẻ', trongKho.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 kiem('phiếu nét: cả 7 lời đều có hiệu lực trên thẻ (không lời nào bị máy đã thấy "Có" gạt đi)', DA_KY.every((k) => { const [n, id] = k.split('.'); return dungTheChoNhom(n).net[id].trangThai === 'KHONG_DUNG'; }));
 
 // ---------- 6. Chốt chặn tên máy trong lời xác nhận ----------

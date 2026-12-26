@@ -124,7 +124,9 @@ ca('cụm từ chỉ nằm trong vế "đã hoặc chưa", "có hoặc không" t
 });
 ca('49 ô bỏ sau khi QT soát #3384 không còn trong kho, và nằm ở danh sách đã bỏ', () => {
   const j = require('../data/ban-chat/net-hai-phieu.json');
-  for (const [n, id] of [['1201', 'dang'], ['2501', 'dang'], ['9111', 'cheBien'], ['8212', 'cheBien'], ['8804', 'lamViec'], ['8205', 'chatLieu']]) { assert.ok(!(j.o[n] || {})[id], `${n}.${id}`); assert.ok(j.boSauDocLai[id].includes(n), `${n}.${id}`); }
+  for (const [n, id] of [['1201', 'dang'], ['9111', 'cheBien'], ['8212', 'cheBien'], ['8804', 'lamViec']]) { assert.ok(!(j.o[n] || {})[id], `${n}.${id}`); assert.ok(j.boSauDocLai[id].includes(n), `${n}.${id}`); }
+  // hai ô sau đó quay lại, nhưng bằng chú giải Chương chứ không bằng chữ của Biểu
+  for (const [n, id] of [['2501', 'dang'], ['8205', 'chatLieu']]) assert.ok(j.o[n][id].chuGiai && j.tuChuGiai.includes(`${n}.${id}`), `${n}.${id}`);
   for (const [id, ds] of Object.entries(j.boSauDocLai)) for (const n of ds) assert.ok(!(j.o[n] || {})[id], `${n}.${id}`);
 });
 ca('ô dò bằng từ khoá ghi riêng nguồn, có hiệu lực trên thẻ', () => {
@@ -141,7 +143,7 @@ ca('ô lấy từ chú giải Chương: chỉ nhận chữ có trong đúng nút
   assert.equal(thu({ chuGiai: 'chuong:97:cg:1' }).trangThai, 'CO');
   for (const x of [{ chuGiai: 'chuong:98:cg:1' }, { chuGiai: 'chuong:99:cg:7' }, { chuGiai: '' }, { chuGiai: null }, { trich: 'đã nung' }, { trich: 'đã hoặc chưa cắt' }, { ma: '990210' }]) assert.equal(thu(x).trangThai, 'CHUA_THAY', JSON.stringify(x));
   assert.equal(thu({}, {}).trangThai, 'CHUA_THAY');
-  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.equal(j.tuChuGiai.length, 72); assert.equal(new Set([...j.tuChuGiai, ...j.doTuKhoa, ...j.chiMotPhieu]).size, 72 + j.doTuKhoa.length + j.chiMotPhieu.length);
+  const j = require('../data/ban-chat/net-hai-phieu.json'); assert.equal(j.tuChuGiai.length, 280); assert.equal(new Set([...j.tuChuGiai, ...j.doTuKhoa, ...j.chiMotPhieu]).size, 280 + j.doTuKhoa.length + j.chiMotPhieu.length);
   assert.deepEqual(Object.entries(j.o).flatMap(([n, v]) => Object.entries(v).filter(([, x]) => x.chuGiai).map(([id]) => `${n}.${id}`)).sort(), j.tuChuGiai);
   for (const k of j.tuChuGiai) { const [n, id] = k.split('.'); assert.ok(dungTheChoNhom(n).net[id].trongHaiPhieu.chuGiai, k); }
 });
@@ -160,7 +162,7 @@ ca('phiếu lượt 2 và lượt 5 CEO đã ký: ô nào cũng có lời ký đ
     for (const c of x.cum) for (const n of c.nhom) { so += 1; assert.equal(dungTheChoNhom(n).net[c.net].trangThai, 'KHONG_DUNG', `${n}.${c.net}`); assert.equal(ky[n][c.net].theo, `cum:${c.ma}`, `${n}.${c.net}`); }
   }
   for (const n of p.choDinhNghiaTenHangNoiCongDung) { assert.equal(dungTheChoNhom(n).net.congDung.trangThai, 'CHUA_THAY', n); assert.ok(!p.cum.find((c) => c.net === 'congDung').nhom.includes(n), n); }
-  assert.equal(so, 454);
+  assert.equal(so, 418);
   assert.equal(dungTheChoNhom('2523').net.cheBien.trangThai, 'CO'); // clanhke chưa nghiền ở 2523.10, xi măng là clanhke đã nghiền
 });
 ca('phiếu ký lượt 3, 4 còn chờ CEO: ô nào cũng đang trống, không trùng ô để riêng, không trùng câu hỏi định nghĩa', () => {
@@ -169,7 +171,7 @@ ca('phiếu ký lượt 3, 4 còn chờ CEO: ô nào cũng đang trống, không
   const o = (x) => x.cum.flatMap((c) => c.nhom.map((n) => `${n}.${c.net}`)); const moi = [...o(p), ...o(p4)]; const rieng = [...p.deRieng, ...p5.deRieng]; const dinhNghia = p2.choDinhNghiaTenHangNoiCongDung.map((n) => `${n}.congDung`);
   const tat = [...moi, ...dinhNghia, ...rieng]; assert.equal(new Set(tat).size, tat.length);
   for (const k of [...moi, ...rieng]) { const [n, id] = k.split('.'); assert.equal(dungTheChoNhom(n).net[id].trangThai, 'CHUA_THAY', k); assert.ok(!(ky[n] || {})[id], k); }
-  assert.deepEqual([o(p).length, o(p4).length, rieng.length], [551, 54, 43]);
+  assert.deepEqual([o(p).length, o(p4).length, rieng.length], [470, 51, 32]);
   // bốn phần phủ hết mọi ô còn trống của cả kho
   assert.equal(cacNhom().reduce((s, n) => s + Object.values(dungTheChoNhom(n).net).filter((x) => x.trangThai === 'CHUA_THAY').length, 0), tat.length);
   // cụm S chỉ ký được khi nét quy trình của nhóm đó đã có
