@@ -7,12 +7,12 @@ Trạng thái: **CEO đã ký ngày 26/12/2026** ("Không dùng"). CEO ký theo 
 | Cụm | Nét | Số nhóm | Ô đã biết là có dùng mà bộ từ không thấy | Trong đó chữ biểu có nêu |
 |---|---|---|---|---|
 | G | Quy trình sản xuất, mức độ chế biến | 153 | 13/648 | 5 |
-| H | Dạng tồn tại và kích thước | 126 | 44/852 | 24 |
+| H | Dạng tồn tại và kích thước | 123 | 44/852 | 24 |
 | I | Cách làm việc | 73 | 1/210 | 0 |
 | K | Công dụng | 64 | không đo, xem dưới | |
 | L | Chất liệu | 19 | 33/980 | 4 |
 
-Lúc ký có 454 ô, nay còn 435 ô (rút 19 ô vì chú giải Chương, xem dưới). Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
+Lúc ký có 454 ô, nay còn 432 ô (rút 22 ô vì chú giải Chương, xem dưới). Ký cả năm cụm đưa số thẻ đủ năm nét từ 458 lên 662; cùng [phiếu lượt 5](cum-khong-dung-5.md) thì là 674. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).) Các ô còn lại nằm ở [phiếu lượt 3](cum-khong-dung-3.md).
 
 ## Danh sách này lập thế nào
 
@@ -25,7 +25,7 @@ Lúc ký có 454 ô, nay còn 435 ô (rút 19 ô vì chú giải Chương, xem d
 
 **Đã rút một ô trước khi ghi chữ ký:** nét quy trình sản xuất của `25.23` (xi măng). Biểu tách 2523.10 "Clanhke xi măng" khỏi xi măng, và chú giải phân nhóm nói xi măng poóc lăng là "xi măng thu được từ việc nghiền clinker", tức có chia theo mức gia công. Ô này nay ghi là nhóm **có** dùng nét. Sau đó đã dò thêm chú giải phân nhóm cho các ô của phiếu này và phiếu lượt 5 bằng một bộ từ, không thấy ô nào khác; phép dò theo từ nên có thể còn sót.
 
-**Đã rút 19 ô sau khi ký**, vì chú giải Chương có nêu nét đó làm điều kiện vào nhóm. Quy trình sản xuất: `04.10` (côn trùng "đã chế biến hoặc bảo quản bằng cách khác" không vào), `10.02`, `10.03`, `10.04`, `10.07`, `10.08` (hạt "đã xát vỏ hoặc chế biến cách khác" không vào Chương 10), `25.07`, `25.09`, `25.12`, `25.21`, `25.24`, `25.29` (Chương 25 không gồm hàng "đã nung, tôi"), `69.03`, `69.10`, `69.11`, `69.12`, `69.14` (Chương 69 chỉ gồm gốm "đã được nung sau khi tạo hình"). Dạng: `31.03`, `31.04` ("không được tạo thành các hình dạng hoặc đóng gói" như 31.05). Các ô này nay ghi là nhóm **có** dùng nét, kèm nguyên câu chú giải (khoá `tuChuGiai` của `net-hai-phieu.json`).
+**Đã rút 22 ô sau khi ký**, vì chú giải Chương có nêu nét đó làm điều kiện vào nhóm. Quy trình sản xuất: `04.10` (côn trùng "đã chế biến hoặc bảo quản bằng cách khác" không vào), `10.02`, `10.03`, `10.04`, `10.07`, `10.08` (hạt "đã xát vỏ hoặc chế biến cách khác" không vào Chương 10), `25.07`, `25.09`, `25.12`, `25.21`, `25.24`, `25.29` (Chương 25 không gồm hàng "đã nung, tôi"), `69.03`, `69.10`, `69.11`, `69.12`, `69.14` (Chương 69 chỉ gồm gốm "đã được nung sau khi tạo hình"). Dạng: `31.03`, `31.04` ("không được tạo thành các hình dạng hoặc đóng gói" như 31.05); `32.03`, `32.05`, `32.06` (thuốc màu "ở dạng lỏng hoặc dạng nhão" để sản xuất sơn thì sang 32.12). Các ô này nay ghi là nhóm **có** dùng nét, kèm nguyên câu chú giải (khoá `tuChuGiai` của `net-hai-phieu.json`).
 
 ## Cụm G. Quy trình sản xuất, mức độ chế biến: 153 nhóm
 
@@ -79,7 +79,7 @@ Tên nhóm và tên dòng thuế không chia theo cách làm ra món hàng: ngũ
 - Chương 97: 9705, 9706
 - Chương 98: 9805, 9816, 9819, 9820, 9821, 9823, 9825, 9826, 9832, 9833, 9835, 9838, 9846, 9850, 9851, 9853
 
-## Cụm H. Dạng tồn tại và kích thước: 126 nhóm
+## Cụm H. Dạng tồn tại và kích thước: 123 nhóm
 
 Tên nhóm và tên dòng thuế không chia theo dạng, kích thước, cấu tạo, bộ phận hay cách đóng gói. Gồm cả chỗ luật viết "đã hoặc chưa…" (cả hai trường hợp đều vào nên không phân biệt được gì) và chỗ chỉ nêu tỷ lệ phần trăm (thuộc nét chất liệu).
 
@@ -98,7 +98,7 @@ Tên nhóm và tên dòng thuế không chia theo dạng, kích thước, cấu 
 - Chương 28: 2805, 2807, 2818, 2827, 2828, 2833, 2849, 2850, 2852
 - Chương 29: 2921, 2924, 2940
 - Chương 31: 3101
-- Chương 32: 3201, 3202, 3203, 3205, 3206, 3210
+- Chương 32: 3201, 3202, 3210
 - Chương 33: 3303
 - Chương 34: 3404, 3406
 - Chương 35: 3501

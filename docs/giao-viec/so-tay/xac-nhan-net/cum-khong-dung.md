@@ -8,12 +8,19 @@ Trạng thái: **CEO đã ký cả sáu cụm và trả lời câu hỏi định
 |---|---|---|---|
 | A | Cách làm việc | Chương 1 đến 81, trừ Chương 36 và 37 | 826 |
 | B | Quy trình sản xuất, mức độ chế biến | Chương 84 đến 92 | 152 |
-| C | Chất liệu | Chương 84 đến 92 | 161 |
-| D | Công dụng | Chương 1 đến 29, 41, 47, 50 đến 55, 72, 74 đến 76, 78 đến 81 | 359 |
+| C | Chất liệu | Chương 84 đến 92 | 160 |
+| D | Công dụng | Chương 1 đến 29, 41, 47, 50 đến 55, 72, 74 đến 76, 78 đến 81 | 346 |
 | E | Quy trình sản xuất, mức độ chế biến | Chương 28 và 29 | 58 |
 | F | Dạng tồn tại và kích thước | Chương 28 và 29 | 51 |
 
-Tổng 1.607 ô. Kết quả sau khi ký và áp định nghĩa: số thẻ đủ năm nét tăng từ 24 lên 425 trên 1.269; 341 thẻ trong đó cũng hết điều kiện chưa xếp trục.
+Lúc ký có 1.607 ô, nay còn 1.593 ô (rút 14 ô, xem dưới). Kết quả ngay sau khi ký và áp định nghĩa: số thẻ đủ năm nét tăng từ 24 lên 425 trên 1.269; 341 thẻ trong đó cũng hết điều kiện chưa xếp trục.
+
+**Đã rút 14 ô sau khi ký.** Phiếu lập trên chữ của Biểu thuế nên sót điều kiện nằm ở chú giải Chương. Các ô này nay ghi là nhóm **có** dùng nét, kèm câu chú giải (khoá `tuChuGiai` của `net-hai-phieu.json`):
+
+- Công dụng của `02.01` đến `02.05`: thịt "không thích hợp làm thức ăn cho người" ra khỏi Chương 2 (chú giải 1.a).
+- Công dụng của `03.07`, `03.08`: cũng điều kiện đó (Chương 3, chú giải 1.c).
+- Công dụng của `22.01`, `22.03`, `22.05` đến `22.08`: đồ uống "được chế biến cho mục đích nấu nướng và không phù hợp để làm đồ uống" ra khỏi Chương 22 (chú giải 1.a).
+- Chất liệu của `91.02`: đồng hồ "vỏ bằng kim loại khảm kim loại quý xếp vào nhóm 91.02", vỏ hoàn toàn bằng kim loại quý thì vào 91.01 (chú giải 2).
 
 ## Cụm A. Cách làm việc: 826 nhóm
 
@@ -120,7 +127,7 @@ Máy, thiết bị điện, xe, dụng cụ đo, đồng hồ, nhạc cụ. Tên
 - Chương 91: 9102, 9103, 9104, 9105, 9106, 9107, 9112, 9114
 - Chương 92: 9201, 9202, 9205, 9206, 9207, 9208, 9209
 
-## Cụm C. Chất liệu: 161 nhóm
+## Cụm C. Chất liệu: 160 nhóm
 
 Cùng phạm vi với cụm B. Tên nhóm và tên dòng không chia theo vật liệu làm ra món hàng. Kim loại, đá, gỗ nêu trong tên thường là thứ máy gia công.
 
@@ -135,14 +142,14 @@ Cùng phạm vi với cụm B. Tên nhóm và tên dòng không chia theo vật 
 - Chương 88: 8801, 8802, 8804, 8805, 8806, 8807
 - Chương 89: 8901, 8902, 8903, 8904, 8905, 8906, 8907, 8908
 - Chương 90: 9004, 9005, 9006, 9007, 9008, 9010, 9011, 9012, 9013, 9014, 9015, 9016, 9017, 9019, 9020, 9022, 9023, 9026, 9027, 9028, 9029, 9030, 9031, 9032, 9033
-- Chương 91: 9102, 9103, 9104, 9105, 9106, 9107, 9108, 9109, 9110, 9112, 9114
+- Chương 91: 9103, 9104, 9105, 9106, 9107, 9108, 9109, 9110, 9112, 9114
 - Chương 92: 9201, 9202, 9206, 9207, 9208
 
 ## Phần chưa đề xuất
 
 Còn các ô hai mô hình cùng nói "không" nhưng nằm ngoài sáu cụm, và các ô hai mô hình nói khác nhau mà Claude đọc lại không thấy chữ rõ. Nhiều ô thuộc câu hỏi định nghĩa ở cuối phiếu. Các ô này giữ "máy chưa thấy, chưa kiểm".
 
-## Cụm D. Công dụng: 359 nhóm
+## Cụm D. Công dụng: 346 nhóm
 
 Nguyên liệu và hàng sơ chế: nông sản, khoáng, hoá chất cơ bản, sợi, vải mộc, kim loại thô. Tên nhóm và tên dòng thuế chia theo chất, loài, hàm lượng, dạng, không chia theo việc hàng dùng để làm gì.
 
@@ -150,8 +157,7 @@ Nguyên liệu và hàng sơ chế: nông sản, khoáng, hoá chất cơ bản,
 - **Độ tin:** Trên 80 ô đã biết là có trong phạm vi này, hai mô hình cùng sót 10. Đã đọc cả 10: 8 ô do chữ "ăn được". Vì vậy đã để riêng mọi nhóm có chữ "ăn được", "dùng", "để", "thích hợp", "làm giống", "thuốc", "công nghiệp" và tương tự. Đọc ngẫu nhiên 25 nhóm không thấy ngoại lệ.
 
 - Chương 01: 0106
-- Chương 02: 0201, 0202, 0203, 0204, 0205, 0209
-- Chương 03: 0307, 0308
+- Chương 02: 0209
 - Chương 04: 0401, 0402, 0403, 0405, 0406, 0408, 0409
 - Chương 05: 0501, 0504, 0506, 0507
 - Chương 06: 0601
@@ -167,7 +173,6 @@ Nguyên liệu và hàng sơ chế: nông sản, khoáng, hoá chất cơ bản,
 - Chương 18: 1801, 1802, 1803, 1804, 1805
 - Chương 19: 1903
 - Chương 20: 2002, 2003, 2006, 2007
-- Chương 22: 2201, 2203, 2205, 2206, 2207, 2208
 - Chương 23: 2302, 2303, 2305, 2306, 2307
 - Chương 25: 2501, 2502, 2503, 2504, 2505, 2506, 2507, 2509, 2510, 2511, 2512, 2513, 2514, 2518, 2519, 2522, 2524, 2525, 2526, 2528, 2529
 - Chương 26: 2601, 2602, 2603, 2604, 2605, 2606, 2607, 2608, 2609, 2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617

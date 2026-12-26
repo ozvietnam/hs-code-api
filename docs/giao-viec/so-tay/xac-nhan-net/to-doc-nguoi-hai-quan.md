@@ -1,4 +1,4 @@
-# Tờ đọc cho người hải quan: 44 ô chưa đủ căn cứ kết luận
+# Tờ đọc cho người hải quan: 43 ô chưa đủ căn cứ kết luận
 
 Trạng thái: **CHỜ NGƯỜI HẢI QUAN ĐỌC.** Lập ngày 26/12/2026. Người lập: Claude.
 
@@ -35,12 +35,11 @@ Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biế
 | 97.05 | **Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học, sử học, động vật, thực vật, khoáng vật, giải phẫu học, cổ sinh vật học hoặc các loại tiền**<br>970510 Bộ sưu tập và các vật phẩm sưu tập chủng loại khảo cổ, dân tộc học hoặc sử học<br>97052 Bộ sưu tập và các vật phẩm sưu tập chủng loại động vật, thực vật, khoáng vật, giải phẫu học hoặc cổ sinh vật học<br>970521 Tiêu bản người và các bộ phận của chúng<br>970522 Các loài đã tuyệt chủng hoặc có nguy cơ tuyệt chủng và các bộ phận của chúng<br>97053 Bộ sưu tập và các vật phẩm sưu tập các loại tiền<br>970531 Có tuổi trên 100 năm | |
 | 98.45 | **Phụ tùng, linh kiện ô tô nhập khẩu để triển khai Quyết định số 229/QĐ-TTg ngày 4/2/2016 về cơ chế, chính sách thực hiện Chiến lược và Quy hoạch phát triển ngành công nghiệp ô tô.**<br>984520 Kính an toàn, kính dán an toàn (dày từ 6 đến 12 mm/kính dán nhiều lớp để tăng độ bền, có thể hạn chế tia UV), loại dùng cho ô tô tải và ô tô chở khách thuộc nhóm 87.02 và 87.04<br>984530 Ống xi lanh sử dụng cho dẫn dầu hộp số ô tô<br>984540 Bạc nhíp dùng cho xe từ 1,25 tấn trở lên<br>984550 Bạc phụ tùng dùng cho bộ bánh răng và cụm bánh răng khớp, trừ bánh xe có răng, đĩa xích và các bộ phận truyền chuyển động ở dạng riêng biệt; vít bi hoặc vít đũa; hộp số và các cơ cấu điều tốc khác, kể cả bộ biến đổi mô men xoắn<br>984560 Ống dầu phanh<br>984580 Hộp giảm tốc trục vít - bánh vít<br>98459010 Ống dẫn sử dụng cho dẫn dầu hộp số ô tô<br>98459020 Vành bánh xe<br>(còn 1 dòng) | |
 
-## Có cần biết công dụng không? (20 ô)
+## Có cần biết công dụng không? (19 ô)
 
 | Nhóm | Chữ luật | Có / không, căn cứ |
 |---|---|---|
 | 35.01 | **Casein, các muối của casein và các dẫn xuất casein khác; keo casein**<br>350110 Casein<br>35019010 Các muối của casein và các dẫn xuất casein khác<br>35019020 Keo casein | |
-| 38.26 | **Diesel sinh học và hỗn hợp của chúng, không chứa hoặc chứa dưới 70% trọng lượng là dầu có nguồn gốc từ dầu mỏ hoặc dầu thu được từ các khoáng bi-tum**<br>38260010 Este metyl từ dừa (CME)<br>3826002 Este metyl từ cọ (kể cả methyl este từ hạt cọ)<br>38260021 Có hàm lượng este metyl từ 96,5% trở lên nhưng không quá 98%<br>38260022 Có hàm lượng este metyl trên 98% | |
 | 52.05 | **Sợi bông (trừ chỉ khâu), có hàm lượng bông chiếm từ 85% trở lên tính theo khối lượng, chưa đóng gói để bán lẻ**<br>52051 Sợi đơn, làm từ xơ không chải kỹ<br>520511 Sợi có độ mảnh từ 714,29 decitex trở lên (chi số mét không quá 14)<br>520512 Sợi có độ mảnh từ 232,56 decitex đến dưới 714,29 decitex (chi số mét trên 14 đến 43)<br>520513 Sợi có độ mảnh từ 192,31 decitex đến dưới 232,56 decitex (chi số mét trên 43 đến 52)<br>520514 Sợi có độ mảnh từ 125 decitex đến dưới 192,31 decitex (chi số mét trên 52 đến 80)<br>520515 Sợi có độ mảnh dưới 125 decitex (chi số mét trên 80)<br>52052 Sợi đơn, làm từ xơ chải kỹ<br>520521 Sợi có độ mảnh từ 714,29 decitex trở lên (chi số mét không quá 14)<br>(còn 20 dòng) | |
 | 52.06 | **Sợi bông (trừ chỉ khâu), có hàm lượng bông chiếm dưới 85% tính theo khối lượng, chưa đóng gói để bán lẻ**<br>52061 Sợi đơn, làm từ xơ không chải kỹ<br>520611 Sợi có độ mảnh từ 714,29 decitex trở lên (chi số mét không quá 14)<br>520612 Sợi có độ mảnh từ 232,56 decitex đến dưới 714,29 decitex (chi số mét trên 14 đến 43)<br>520613 Sợi có độ mảnh từ 192,31 decitex đến dưới 232,56 decitex (chi số mét trên 43 đến 52)<br>520614 Sợi có độ mảnh từ 125 decitex đến dưới 192,31 decitex (chi số mét trên 52 đến 80)<br>520615 Sợi có độ mảnh dưới 125 decitex (chi số mét trên 80)<br>52062 Sợi đơn, làm từ xơ chải kỹ<br>520621 Sợi có độ mảnh từ 714,29 decitex trở lên (chi số mét không quá 14)<br>(còn 16 dòng) | |
 | 54.02 | **Sợi filament tổng hợp (trừ chỉ khâu), chưa đóng gói để bán lẻ, kể cả sợi monofilament tổng hợp có độ mảnh dưới 67 decitex**<br>54021 Sợi có độ bền cao làm từ ni lông hoặc các polyamit khác, đã hoặc chưa làm dún<br>540211 Từ các aramit<br>540220 Sợi có độ bền cao làm từ polyeste, đã hoặc chưa làm dún<br>54023 Sợi dún<br>540231 Từ ni lông hoặc các polyamit khác, độ mảnh mỗi sợi đơn không quá 50 tex<br>540232 Từ ni lông hoặc các polyamit khác, độ mảnh mỗi sợi đơn trên 50 tex<br>540233 Từ các polyeste<br>54023310 Loại có màu trừ màu trắng<br>(còn 19 dòng) | |
@@ -76,10 +75,6 @@ Mỗi dòng hỏi một câu: **khi chọn mã trong nhóm này, có cần biế
 ## Chú giải Chương có nhắc đích danh các nhóm trên
 
 Tìm trong kho chú giải Chương của dự án (`data/luat-goc/chuong.jsonl`) theo số nhóm, chỉ chép đoạn nói tới bản chất món hàng. Chú giải áp dụng mà không ghi số nhóm, và chú giải Phần, thì chưa tìm. Nhóm không có ở đây nghĩa là không thấy đoạn như vậy, không có nghĩa là luật không nói.
-
-**38.26** (đang hỏi: công dụng), nguồn Thông tư số 31/2022/TT-BTC ngày 08/06/2022 của Bộ trưởng Bộ Tài chính (Phụ lục I, Công báo), nút `chuong:38:cg:7`:
-
-> 7. Theo mục đích nhóm 38.26, thuật ngữ "diesel sinh học" nghĩa là các este mono-alkyl của các axit béo loại được sử dụng làm nhiên liệu, có nguồn gốc từ chất béo và dầu động vật hoặc thực vật hoặc vi sinh vật, đã hoặc chưa qua sử dụng.
 
 **70.03, 70.04, 70.05** (đang hỏi: công dụng), nguồn Chú giải chi tiết HS 2022 (bản dịch kèm CV 1810/TCHQ-TXNK 2024), nút `chuong:70:cg:2`:
 

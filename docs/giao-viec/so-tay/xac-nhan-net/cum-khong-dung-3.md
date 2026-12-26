@@ -9,11 +9,11 @@ Trạng thái: **CHỜ CEO KÝ.** Chưa ô nào ở phiếu này được ghi v�
 | M | Quy trình sản xuất, mức độ chế biến | 163 |
 | N | Dạng tồn tại và kích thước | 114 |
 | P | Cách làm việc | 95 |
-| Q | Công dụng | 35 |
-| R | Chất liệu | 74 |
+| Q | Công dụng | 32 |
+| R | Chất liệu | 72 |
 | S | Dạng, khi chữ luật chỉ nói cách xử lý | 75 |
 
-Tổng 556 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 690 lên 1.087; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.173 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
+Tổng 551 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số thẻ đủ năm nét từ 696 lên 1.090; thêm câu trả lời "tên hàng nói công dụng" (92 nhóm ở phiếu lượt 2) thì lên 1.176 trên 1.269. (Số thẻ tính lại sau khi bỏ vế "đã hoặc chưa" ở tên nhóm, xem [phiếu lượt 5](cum-khong-dung-5.md).)
 
 ## Danh sách này lập thế nào
 
@@ -21,7 +21,7 @@ Tổng 556 ô. Lượt 2 và lượt 5 đã ký; ký thêm lượt 3 thì số t
 2. Rút mẫu ngẫu nhiên đọc lại nguyên câu. Vòng một 140 ô: sai một ô (85.44, luật có chia theo lớp phủ, đã chuyển sang "có") và lộ loại ô nay là cụm S. Sửa xong rút vòng hai 90 ô khác: không thấy ô sai.
 3. Sau đó đọc lại nguyên câu luật của mọi ô "dạng" ở chương hàng chế tạo, bỏ khỏi phiếu hai ô (`91.01` "Chỉ có mặt hiển thị bằng cơ học", `92.07` "Nhạc cụ có phím bấm") vì luật có chia theo cấu tạo. Phiếu còn 583 ô.
 4. Sau đó đọc chú giải phân nhóm của các ô ở phiếu này và phiếu lượt 4 (chỉ những nhóm có chú giải phân nhóm), bỏ thêm một ô: nét quy trình của `54.02`. Biểu tách 5402.3 "Sợi dún", chú giải nói sợi dún là sợi "đã được làm thay đổi bằng quá trình cơ học hoặc vật lý". Phiếu còn 582 ô.
-5. Sau đó đối chiếu chú giải Phần và Chương, bỏ thêm 26 ô nét quy trình vì chú giải Chương nêu nét đó làm điều kiện vào nhóm. Ví dụ `84.82`: chỉ nhận bi thép "đã đánh bóng", bi khác sang 73.26; `38.25`: "bùn cặn chưa làm ổn định"; Chương 69: gốm "đã được nung sau khi tạo hình". Phiếu còn 556 ô.
+5. Sau đó đối chiếu chú giải Phần và Chương, bỏ thêm 26 ô nét quy trình vì chú giải Chương nêu nét đó làm điều kiện vào nhóm. Ví dụ `84.82`: chỉ nhận bi thép "đã đánh bóng", bi khác sang 73.26; `38.25`: "bùn cặn chưa làm ổn định"; Chương 69: gốm "đã được nung sau khi tạo hình". Phiếu còn 556 ô. Dò tiếp nét công dụng và chất liệu thì bỏ thêm 5 ô: công dụng của `03.02`, `03.03`, `03.04` (cá "không thích hợp dùng làm thức ăn cho người" ra khỏi Chương 3), chất liệu của `66.03` (phụ kiện "từ vật liệu dệt" không vào) và `94.02` (tấm "bằng thủy tinh" không phải bộ phận). Phiếu còn 551 ô.
 
 **Giới hạn.** Người lập và người đọc lại mẫu là một (Claude), chưa có người soát hải quan. Mẫu 90 ô không thấy sai không có nghĩa cả phiếu sạch: vẫn có thể còn tới khoảng 3% ô sai. Đã xét chữ của Biểu thuế, chú giải phân nhóm, chú giải Phần và Chương (tìm bằng bộ từ rồi đọc câu); chưa xét chú giải chi tiết.
 
@@ -189,11 +189,10 @@ Từ bị dính là phương pháp làm ra hàng ("in bằng phương pháp bati
 - Chương 96: 9607, 9612
 - Chương 98: 9804, 9810, 9811, 9819, 9839, 9840, 9845, 9848, 9852
 
-## Cụm Q. Công dụng: 35 nhóm
+## Cụm Q. Công dụng: 32 nhóm
 
 Từ bị dính trùng chữ: "thuộc giống", "làm từ", "đã làm khô", "đã làm cứng".
 
-- Chương 03: 0302, 0303, 0304
 - Chương 08: 0805
 - Chương 16: 1605
 - Chương 24: 2401
@@ -216,7 +215,7 @@ Từ bị dính trùng chữ: "thuộc giống", "làm từ", "đã làm khô", 
 - Chương 74: 7413
 - Chương 97: 9701, 9702, 9703, 9705, 9706
 
-## Cụm R. Chất liệu: 74 nhóm
+## Cụm R. Chất liệu: 72 nhóm
 
 Từ bị dính là vật liệu mà máy gia công, là thứ hàng chuyên chở hay chứa, hoặc trùng chữ ("hoạt động bằng điện", "của", "làm").
 
@@ -230,14 +229,12 @@ Từ bị dính là vật liệu mà máy gia công, là thứ hàng chuyên ch�
 - Chương 49: 4901, 4905, 4908, 4911
 - Chương 62: 6217
 - Chương 65: 6502
-- Chương 66: 6603
 - Chương 82: 8201, 8203, 8204, 8206, 8208, 8210, 8213, 8214
 - Chương 84: 8415, 8439, 8442, 8455, 8457, 8458, 8460, 8462, 8468, 8474, 8479, 8485, 8486
 - Chương 85: 8504, 8515, 8528, 8531
 - Chương 87: 8704
 - Chương 90: 9024
 - Chương 93: 9301, 9303, 9304, 9306, 9307
-- Chương 94: 9402
 - Chương 95: 9505, 9506, 9507, 9508
 - Chương 96: 9605, 9611, 9616
 - Chương 97: 9701, 9703
