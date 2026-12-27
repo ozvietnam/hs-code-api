@@ -231,4 +231,36 @@ for (const hs of ['10051000', '12079990', '03063312', '25309090', '44072190', '4
   );
 }
 
+// 8. Nghĩa vụ nhập khẩu đực giống / tinh giống gia súc (94/2025/TT-BNNMT Điều 8, 32/2018/QH14 Điều 20 k4 sửa bởi 146/2025/QH15 Điều 3 k4)
+{
+  const GIONG_DUC_5 = ['01022100', '01023100', '01031000', '01041010', '01042010'];
+  const TINH_GIONG_2 = ['05111000', '05119910'];
+  for (const [ds, dk] of [[GIONG_DUC_5, 'chỉ khi là đực giống'], [TINH_GIONG_2, 'chỉ khi là tinh giống gia súc']]) {
+    for (const hs of ds) {
+      const full = traThueChoNguoiDoc(hs, { origin: 'CN' });
+      const gon = traThueChoNguoiDoc(hs, { origin: 'CN', gon: true });
+      const dongFull = (full.policyLines || []).find((l) => l.soHieu === '94/2025/TT-BNNMT' && /94\/2025\/TT-BNNMT\s+Điều\s+8/u.test(l.text || ''));
+      const dongGon = (gon.policyLines || []).find((l) => Array.isArray(l.docCodes) && l.docCodes.includes('94/2025/TT-BNNMT') && /94\/2025\/TT-BNNMT\s+Điều\s+8/u.test(l.text || ''));
+      const hasDoc = (full.legalDocs || []).some((d) => d.code === '94/2025/TT-BNNMT') && (gon.legalDocs || []).some((d) => d.code === '94/2025/TT-BNNMT');
+      kiem(
+        `${hs}: cửa người đọc nêu 94/2025/TT-BNNMT Điều 8 (${dk}), giữ bản gọn < 6.000 ký tự, đường máy không đổi`,
+        Boolean(dongFull)
+          && dongFull.text.includes(dk)
+          && dongFull.text.length <= 200
+          && Boolean(dongGon)
+          && dongGon.text.includes(dk)
+          && hasDoc
+          && JSON.stringify(gon).length < 6000
+          && full.warnings?.requiresLicense === false
+          && !buildTaxLookup(hs, { origin: 'CN' }).policyLines.some((l) => l.soHieu === '94/2025/TT-BNNMT'),
+        JSON.stringify({ dongFull, dongGon, gonLen: JSON.stringify(gon).length, reqLic: full.warnings?.requiresLicense }),
+      );
+    }
+  }
+  const giaCam = ['01051190', '01059410', '01059449', '01059499'].filter(
+    (hs) => traThueChoNguoiDoc(hs, { origin: 'CN' }).policyLines.some((l) => l.soHieu === '94/2025/TT-BNNMT'),
+  );
+  kiem('Ca ngược gia cầm (0105*): Điều 8 chỉ nói gia súc nên không gắn 94/2025/TT-BNNMT', giaCam.length === 0, JSON.stringify(giaCam));
+}
+
 xong();
