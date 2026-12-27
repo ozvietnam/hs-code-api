@@ -158,6 +158,18 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const noiChac = daHa.filter(([, t]) => Boolean(TUY.exec(t.warnings.summary)?.[1]) !== t.policyLines.some((l) => l.rule === 'CHEMICAL_DECLARATION') || !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
   kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
 
+  // Tóm tắt là chính các dòng: câu AI viết theo mã thôi in vì dẫn văn bản đã thay, nói ngược dòng ("NK bị cấm" khi luật chỉ cấm xuất). Nghĩa vụ mới chỉ có cờ và câu AI nói thì thành "Có thể…", không mất.
+  const coTom = ds.filter(([, t]) => t.warnings?.summary && !t.warnings.orphanedFromTariffCs && t.policyLines.length); const than = (t) => t.warnings.summary.replace(/Ghi chú làm giàu cũ.*$/su, '');
+  const SO_HIEU = /\d+\/(?:\d{4}\/)?(?:TT|NĐ|QĐ)-[A-ZĐ]+/gu; const danThem = coTom.filter(([, t]) => { const dong = t.policyLines.map((l) => l.text).join(' '); return (than(t).match(SO_HIEU) || []).some((v) => !dong.includes(v)); }).map(([ma]) => ma);
+  const sotChan = coTom.filter(([, t]) => t.policyLines.some((l) => l.level === 'BLOCKING' && !t.warnings.summary.includes(l.text.split('; ')[0]))).map(([ma]) => ma);
+  const CO = [['requiresLicense', /giấy phép|cấp phép|CITES|cấm nhập/iu], ['requiresInspection', /kiểm tra|hợp quy|kiểm định|chứng nhận/iu], ['requiresQuarantine', /kiểm dịch/iu]];
+  const mat = coTom.filter(([ma, t]) => !t.policyLines.some((l) => l.rule === 'NGHIA_VU_THEO_VAN_BAN') && CO.some(([co, re]) => t.warnings[co] && !re.test(t.warnings.summary) && re.test(tra(ma).warnings?.summary || ''))).map(([ma]) => ma);
+  kiem(`toàn biểu: ${coTom.length} câu tóm tắt nói đủ mọi dòng bắt buộc, không dẫn văn bản nào mà các dòng không dẫn, không bỏ nghĩa vụ nào của cờ đang bật`, coTom.length > 5000 && !danThem.length && !sotChan.length && !mat.length, JSON.stringify([danThem, sotChan, mat].map((x) => [x.length, x.slice(0, 5)])));
+  const tom = (ma) => doc(ma).warnings.summary; const go = ['44072512', '44072513', '44072519', '44072521'];
+  kiem('gỗ meranti: cột chính sách ghi "Cấm XK", tóm tắt không nói cấm nhập; dầu thô: "Có thể phải có giấy phép nhập khẩu", chuyên viên kiểm', go.every((ma) => !/cấm/i.test(tom(ma)) && /^Phải kiểm dịch thực vật/.test(tom(ma)))
+    && /Có thể phải có giấy phép nhập khẩu, phải kiểm tra chất lượng, .*chuyên viên kiểm\.$/.test(tom('27090010')), JSON.stringify([...go, '27090010'].map((ma) => tom(ma))));
+  kiem('các bước trong máy giữ câu tóm tắt cũ', /giấy phép kinh doanh/.test(tra('27090010').warnings.summary) && /bị cấm/.test(tra('44072512').warnings.summary));
+
   const vanBan = (lines) => [...new Set(lines.flatMap((l) => l.text.match(/\d+\/\d{4}\/TT-[A-ZĐ]+/g) || []))].sort().join(); // cột cs và sổ cùng nói một văn bản thì cửa cho người đọc chỉ in dòng của sổ
   const matCauHoi = daHa.filter(([ma, t]) => !vanBan(chan(ma)) || vanBan(t.policyLines.filter((l) => HOI.test(l.text))) !== vanBan(chan(ma))).map(([ma]) => ma);
   kiem('mã đã hạ: mỗi văn bản có dòng chặn trong máy còn dòng hỏi công dụng', matCauHoi.length === 0, matCauHoi);

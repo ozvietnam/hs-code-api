@@ -38,6 +38,7 @@ console.error = () => {};
 console.warn = () => {};
 
 const { boNoiBo, RE_TEN_MO_HINH } = require('../lib/dau-ra-khach.js');
+const { usedBanSummary } = require('../lib/policy-rules.js');
 const HANDLER = Object.fromEntries(['classify', 'suggest', 'describe', 'identify', 'tax', 'notes', 'search', 'dataset', 'destination-facts', 'so-tay-questions', 'kg_chapter']
   .map((t) => [t, require(`../api/${t}.js`)]));
 
@@ -390,7 +391,7 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   const muc = (await dongThue('44191200')).warnings.legalDocs.map((d) => d.section).filter(Boolean);
   check('chữ Biểu gõ "QSD cấp NK" ra khách là "cấm" ở mọi ô của tra thuế', /QSD cấm NK/.test(hienHanh) && /QSD cấm NK/.test(muc) && !/QSD cấp/.test(hienHanh + muc), [hienHanh, muc]);
   const cu = await dongThue('84713020');
-  check('"SP CNTT ĐQSD cấm NK" viết lại thành "SP CNTT ĐÃ QUA SỬ DỤNG", không thừa chữ Đ', /SP CNTT ĐÃ QUA SỬ DỤNG bị cấm/.test(cu.warnings.summary), cu.warnings.summary);
+  check('"SP CNTT ĐQSD cấm NK": tóm tắt nói rõ là hàng đã qua sử dụng, không in chữ tắt', /cấm nhập khẩu hàng đã qua sử dụng — 11\/2018\/TT-BTTTT/.test(cu.warnings.summary) && !/QSD/.test(cu.warnings.summary) && usedBanSummary('SP CNTT ĐQSD cấm NK (11/2018/TT-BTTTT)').startsWith('SP CNTT ĐÃ QUA SỬ DỤNG bị cấm'), cu.warnings.summary);
   // Bản đủ cho khách: khối chép lại rút gọn, không số hiệu văn bản nào và không tình trạng hiệu lực nào biến mất; khoá ERP nhận trọn.
   const erp = (await goi('tax', { query: { hs: '84713020' }, khoa: 'khoa-erp-thu' })).j;
   const chuKhach = JSON.stringify(cu);
