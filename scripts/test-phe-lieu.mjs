@@ -25,7 +25,7 @@ const goc = new Map([...trich.slice(trich.indexOf('PHẾ LIỆU ĐƯỢC PHÉP N
   const so = plhq.bangCua('13/2023/QĐ-TTg').dong.map((r) => r.hs).sort();
   kiem('bảng mã 13/2023/QĐ-TTg trong sổ đủ và đúng mã như Công báo', goc.size > 0 && so.join() === [...goc.keys()].sort().join(), { so, goc: [...goc.keys()] });
   const QC = { 72: '31', 39: '32', 47: '33', 70: '65' };
-  const sai = so.filter((hs) => { const d = doc(hs); const l = dong(d); return !(l?.rule === 'LISTING_GIAY_PHEP' && d.warnings.requiresLicense && d.warnings.summary === l.text && l.text.includes(`QCVN ${QC[hs.slice(0, 2)] || '66'}:2024`) && /giấy phép môi trường/.test(l.text) && /ký quỹ/.test(l.text) && d.policyProcedures.map((p) => p.code).join() === 'phe-lieu'); });
+  const sai = so.filter((hs) => { const d = doc(hs); const l = dong(d); return !(l?.rule === 'LISTING_GIAY_PHEP' && d.warnings.requiresLicense && d.warnings.summary === l.text && d.warnings.licenseTypes.join() === 'Giấy phép môi trường (08/2022/NĐ-CP)' && l.text.includes(`QCVN ${QC[hs.slice(0, 2)] || '66'}:2024`) && /giấy phép môi trường/.test(l.text) && /ký quỹ/.test(l.text) && d.policyProcedures.map((p) => p.code).join() === 'phe-lieu'); });
   kiem('mã trong Danh mục: bắt buộc, nói giấy phép môi trường, ký quỹ, giám định theo đúng quy chuẩn của loại phế liệu, chỉ một thẻ phế liệu', sai.length === 0, sai);
   const ps = dong(doc('39152090')); const khac = dong(doc('39152090', { name: 'phế liệu nhựa SAN' }));
   kiem('39152090: chỉ được nhập PS, ABS, HIPS, EPS; tên hàng khách ghi không hạ mức', /^Chỉ được nhập PS, ABS, HIPS, EPS;/.test(ps.text) && khac?.text === ps.text, [ps, khac]);
