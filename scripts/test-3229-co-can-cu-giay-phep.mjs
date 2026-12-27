@@ -63,11 +63,12 @@ for (const hs of MA_84_85_KHONG_GIAY_PHEP) {
   );
 }
 
-// 2. Nông sản, thủy sản, thực phẩm, hóa chất công nghiệp, mũ bảo hộ, phụ gia xi măng, M23:
-// chỉ có KDTV/KDDV/ATTP/CBHQ/KTCL/M23 BLOCKING; CITES/09-2024/34-2025 đã là NOTICE/INFO.
+  // 2. Nông sản, thủy sản, thực phẩm, hóa chất công nghiệp, mũ bảo hộ, phụ gia xi măng, M23, gỗ CITES tuỳ loài & gỗ nhiệt đới Loại khác:
+  // chỉ có KDTV/KDDV/ATTP/CBHQ/KTCL/M23 BLOCKING; CITES tuỳ loài (da trâu bò 41019010, gỗ Balau Shorea spp. 44072979, gỗ nhiệt đới Loại khác 44072999, gỗ sồi 44079120)/09-2024/34-2025 đã là NOTICE/INFO.
 const MA_KHAC_KHONG_GIAY_PHEP = [
   '07133290', '07133310', '08105000', '08134090',
-  '02011000', '12071030', '15041020', '16041710', '41012000',
+  '02011000', '12071030', '15041020', '16041710', '41012000', '41019010',
+  '44072979', '44072999', '44079120', '03027400',
   '25081000', '28151100', '28151200', '28170010', '29155000', '29224220', '31021000',
   '38085911', '38244000', '38249970', '65061030',
   '26202100', '28049000', '29189100', '29315400', '38089990',
@@ -138,18 +139,46 @@ for (const [hs, expectGpNk] of [['17011200', false], ['17019990', true], ['25010
 }
 
 // 5. CA NGƯỢC: các nhóm có giấy phép / đăng ký lưu hành / cấm nhập / ma túy / tiền chất / BQP / in ấn / thuốc lá / xăng dầu PHẢI giữ requiresLicense=true;
+// nhóm CITES cả mã là loài/chi ghi đích danh trên dòng Biểu (Swietenia spp. 44072110/44072190, Gonystylus spp. 44072951/44072959, Prunus africana 12116000, Scleropages formosus 03011195)
+// cũng PHẢI giữ requiresLicense=true, BLOCKING CITES không ghi "chưa kiểm loài", và có thủ tục `cites`;
 // nhóm gia súc 94/2025 Điều 8 vẫn giữ dòng BLOCKING NGHIA_VU_NHAP_KHAU_GIONG_GIA_SUC (chỉ khi là đực giống → requiresLicense=false theo #3441).
 for (const hs of [
   '84431100', '84433940', '84224000',
   '27090010', '33030000', '38086110',
   '29051100', '28121400', '28121900',
   '01061210', '36010000', '36031000', '24022090', '29394500',
+  '44072110', '44072190', '44072951', '44072959', '12116000', '03011195',
 ]) {
   const full = doc(hs);
   check(
     `CA NGƯỢC ${hs}: vẫn giữ requiresLicense=true`,
     full.policyLevel === 'BLOCKING' && full.warnings?.requiresLicense === true,
     JSON.stringify({ level: full.policyLevel, reqLic: full.warnings?.requiresLicense }),
+  );
+}
+for (const [hs, taxon] of [
+  ['44072110', 'Swietenia spp.'],
+  ['44072190', 'Swietenia spp.'],
+  ['44072951', 'Gonystylus spp.'],
+  ['44072959', 'Gonystylus spp.'],
+  ['12116000', 'Prunus africana'],
+  ['03011195', 'Scleropages formosus'],
+]) {
+  const full = doc(hs);
+  const slim = gon(hs);
+  const citesLines = (full.policyLines || []).filter((l) => /17\/2023\/TT-BNNPTNT/.test(l.soHieu || l.text || ''));
+  const hasBlockingCites = citesLines.some((l) => l.level === 'BLOCKING' && l.text.includes(taxon) && !/chưa kiểm loài/iu.test(l.text));
+  const hasCitesProc = (full.policyProcedures || []).some((p) => p.code === 'cites');
+  const mach = buildTaxLookup(hs, { origin: 'CN' });
+  const machListing = (mach.policyLines || []).find((l) => l.rule === 'LISTING_KHAC' && /17\/2023\/TT-BNNPTNT/.test(l.text || ''));
+  check(
+    `CITES cả mã ${hs} (${taxon}): BLOCKING CITES không ghi chưa kiểm loài, bật requiresLicense & thủ tục cites, đường máy giữ nguyên`,
+    full.warnings?.requiresLicense === true
+      && slim.policyFlags?.requiresLicense === true
+      && hasBlockingCites
+      && hasCitesProc
+      && machListing?.level === 'NOTICE',
+    JSON.stringify({ reqLic: full.warnings?.requiresLicense, slim: slim.policyFlags?.requiresLicense, citesLines: citesLines.map((x) => `${x.level}:${x.text}`), procs: (full.policyProcedures || []).map((p) => p.code), machLevel: machListing?.level }),
   );
 }
 check(
