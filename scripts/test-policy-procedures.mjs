@@ -295,5 +295,40 @@ check(
   check('mọi mã: policyLines và policyProcedures không nói ngược nhau về đăng ký kiểm tra chất lượng', daDo > 3000 && nguoc.length === 0, { daDo, nguoc: nguoc.slice(0, 10) });
 }
 
+// #3441 việc sau (@QT): 01023100, 01041010 có 94/2025/TT-BNNMT Điều 8 ở cửa cho người đọc phải hiện thẻ giay-phep-nhap-khau;
+// 01/2024/TT-BNNPTNT M4 (Giống vật nuôi cần bảo tồn — quản lý nguồn gen theo NĐ 13/2020/NĐ-CP) KHÔNG gắn thẻ giay-phep-nhap-khau cho 01051190, 01059410.
+{
+  const { traThueChoNguoiDoc } = require('../lib/tax-lookup.js');
+  for (const hs of ['01022100', '01023100', '01031000', '01041010', '01042010', '05111000', '05119910']) {
+    const r = traThueChoNguoiDoc(hs);
+    const gp = (r.policyProcedures || []).find((p) => p.code === 'giay-phep-nhap-khau');
+    check(
+      `94/2025 Điều 8 ${hs} (choNguoiDoc): có thẻ giay-phep-nhap-khau dẫn đúng 94/2025/TT-BNNMT (không khớp nhầm thú y hay M4)`,
+      Boolean(gp) && /94\/2025\/TT-BNNMT/.test(gp.matchedRaw || '') && (r.policyProcedures || []).some((p) => p.code === 'kiem-dich-dong-vat'),
+      { gp: gp?.matchedRaw, codes: (r.policyProcedures || []).map((p) => p.code) },
+    );
+  }
+  for (const hs of ['01051190', '01059410']) {
+    const pMach = codesOf(hs);
+    const pApi = getProceduresForHs(hs, { choNguoiDoc: true }).map((p) => p.code);
+    const r = traThueChoNguoiDoc(hs);
+    check(
+      `M4 bảo tồn ${hs}: giữ kiem-dich-dong-vat, KHÔNG gắn nhầm giay-phep-nhap-khau và vẫn giữ dòng M4 trong policyLines`,
+      !pMach.includes('giay-phep-nhap-khau')
+        && !pApi.includes('giay-phep-nhap-khau')
+        && !(r.policyProcedures || []).some((p) => p.code === 'giay-phep-nhap-khau')
+        && pApi.includes('kiem-dich-dong-vat')
+        && (r.policyLines || []).some((l) => /01\/2024\/TT-BNNPTNT M4\b/i.test(l.text || '')),
+      { pMach, pApi },
+    );
+  }
+  const u94 = mergeBlockingPolicyProcedures([], [{ level: 'BLOCKING', rule: 'NGHIA_VU_NHAP_KHAU_GIONG_GIA_SUC', text: 'Nộp hồ sơ Cục Chăn nuôi và Thú y — 94/2025/TT-BNNMT Điều 8; chỉ khi là đực giống' }]);
+  const uM4 = mergeBlockingPolicyProcedures([], [{ level: 'BLOCKING', rule: 'CONTROL', text: 'Giống vật nuôi cần bảo tồn (01/2024/TT-BNNPTNT M4)' }]);
+  check('đơn vị #3441: NGHIA_VU_NHAP_KHAU_GIONG_GIA_SUC → giay-phep-nhap-khau; 01/2024 M4 → rỗng',
+    u94.map((p) => p.code).join() === 'giay-phep-nhap-khau' && uM4.length === 0,
+    { u94: u94.map((p) => p.code), uM4: uM4.map((p) => p.code) },
+  );
+}
+
 console.log(`\n${pass}/${pass + fail} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
