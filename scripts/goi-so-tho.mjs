@@ -25,5 +25,8 @@ export function dongGoi(hs, loaiTacDong, { caNhom = false } = {}) {
   return ds.filter((r) => !thoi.has(r.soHieu));
 }
 
+/** Dòng ghi đúng mã 8 số ở tệp, không hỏi lib điều gì: dùng cho các mã đã biết là phải chặn. */
+export const dongTep = (hs, loaiTacDong) => (theoTienTo.get(hs) || []).filter((r) => r.loaiTacDong === loaiTacDong);
+
 /** Bảng ghi lệnh cấm chỉ cho một phần hàng của mã: "Chỉ cấm khi…", hàng đã qua sử dụng, chỉ tạm nhập tái xuất, chỉ cấm xuất. */
 export const chiCamMotPhan = (r) => /(?:^|[;.:]\s*)chỉ\s+(?:áp\s+dụng|cấm)|qua\s+sử\s+dụng|tạm\s+ngừng|tạm\s+nhập|(?:^|[;.]\s*)cấm\s+xuất(?!.*cấm\s+nhập)/iu.test(r.dieuKien || '');

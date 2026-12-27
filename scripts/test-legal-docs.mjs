@@ -13,7 +13,7 @@ const {
   getDocByCode, findDocsByCode, listDocs, enrichLegalCitations, theoSo,
   aliasKeys, parseDocCode, extractDocCodesFromText, vanBanQuanLyFromText,
 } = require('./lib/legal-docs.js');
-const { khoa, trichSoHieu } = require('./lib/plhq-registry.js');
+const { khoa, trichSoHieu, lookup: traSo } = require('./lib/plhq-registry.js');
 
 let passed = 0;
 let failed = 0;
@@ -271,6 +271,12 @@ assert('năm văn bản ấy: người đọc nhận hết hiệu lực một ph
   && ['AMENDED', 'EXPIRED'].includes(theoSo(giaLapLech['01/2024/TT-BNNPTNT']).status)
   && ['EXPIRED', 'REPLACED'].every((status) => ['01/2024/TT-BNNPTNT', '33/2025/TT-BCT'].every((k) => theoSo({ ...idx.documents[k], status }).status === status)),
   JSON.stringify(HET_THEO_SO.map((k) => [k, theoSo(giaLapLech[k]).status])));
+// Coi như tệp ghi ACTIVE cho mọi mục: "hết một phần" không được thành "hết hẳn" (người đọc bỏ cả văn bản còn phải theo).
+const BAC_SO = { HET_HIEU_LUC_MOT_PHAN: 'AMENDED', HET_HIEU_LUC: 'EXPIRED', TAM_NGUNG_HIEU_LUC: 'EXPIRED' };
+const bacNhan = Object.entries(idx.documents).map(([k, doc]) => { const xm = timBanGhiSo(k, doc, plhqTatCa).regDoc?.xacMinh; const mong = (xm?.muc === 'NGUON_A' && xm.hieuLucDaDoiChieu && BAC_SO[traSo(doc.code || k)?.tinhTrang]) || 'ACTIVE'; return [k, theoSo({ ...doc, status: 'ACTIVE' }).status, mong]; });
+assert('người đọc nhận đúng bậc của sổ ở từng văn bản: hết một phần là AMENDED, hết hẳn là EXPIRED',
+  ['AMENDED', 'EXPIRED', 'ACTIVE'].every((b) => bacNhan.some(([, , mong]) => mong === b)) && bacNhan.every(([, nhan, mong]) => nhan === mong),
+  JSON.stringify(bacNhan.filter(([, nhan, mong]) => nhan !== mong)));
 
 const doc01 = idx.documents['01/2024/TT-BNNPTNT'];
 assert('01/2024/TT-BNNPTNT và 3 khóa typo toàn văn bản mang status=AMENDED kèm note đối chiếu Nguồn A (TT 18/2024, TT 27/2026)',

@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { chiCamMotPhan, dongGoi } from './goi-so-tho.mjs';
+import { chiCamMotPhan, dongGoi, dongTep } from './goi-so-tho.mjs';
 
 const require = createRequire(import.meta.url);
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -251,10 +251,12 @@ check(
   allHs8.length === 11871 && camTotal > 0 && badCam.length === 0 && camSot.length === 0,
   { camTotal, badCam, camSot },
 );
+// Vũ khí, khí tài quân sự, thuốc nổ, pháo: tệp còn ghi cấm cả mã thì phải còn chặn, dù lib nói dòng đã thôi áp dụng hay chờ đối chiếu tên hàng.
+const camNeoSot = ['36010000', '36020000', '87100000', '89061000', '93011000', '93012000', '93020000'].filter((hs) => dongTep(hs, 'CAM_NHAP_KHAU').some((r) => !chiCamMotPhan(r)) && !chanTheoDongBang.includes(hs));
 check(
   `quét toàn biểu: ${camTheoBang} mã bảng của sổ cấm nhập (${chanTheoDongBang.length} mã chặn) thì có dòng của đúng văn bản: chặn, hoặc chờ đối chiếu tên hàng; bảng chỉ cấm một phần thì không chặn cả mã`,
-  chanTheoDongBang.includes('93011000') && camKhongTheoBang.length === 0, // vũ khí quân sự: mã nào cũng bị hạ xuống chờ đối chiếu thì bài phải đỏ
-  { chanTheoDongBang, camKhongTheoBang },
+  chanTheoDongBang.length > 0 && camKhongTheoBang.length === 0 && camNeoSot.length === 0,
+  { chanTheoDongBang, camKhongTheoBang, camNeoSot },
 );
 check(
   `quét toàn biểu ${allHs8.length} mã: ${emptyLookupList.length} mã BLOCKING rỗng thủ tục đều thuần M15/M23 (0/${blockingTotal - emptyLookupList.length} mã BLOCKING khác bị rỗng); mã đã biết còn thuần thì vẫn rỗng`,
