@@ -966,7 +966,7 @@ try {
         && rProc6404Gon._j?.gon === true
         && (rProc6404Gon._j?.procedures || []).some((p) => p.code === 'chat-luong' && /33\/2026\/TT-BCT/.test(String(p.matchedRaw || '')))
         && codes1006.includes('attp')
-        && codes1006.includes('giay-phep-nhap-khau')
+        // Không đòi thẻ giấy phép nhập ở gạo: Phụ lục III 08/2023/TT-BCT là danh mục xuất khẩu; thẻ ấy thử ở 24011010 bên dưới.
         && codes1006.includes('kiem-dich-thuc-vat')
         && codes2811.includes('hoa-chat')
         && codes9301.includes('cam-nhap-khau'),
