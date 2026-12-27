@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'module';
+import { dongGoi } from './goi-so-tho.mjs';
 
 const require = createRequire(import.meta.url);
 const { matchPolicyByName, loadRules } = require('../lib/policy-name-match');
@@ -159,18 +160,22 @@ const cuaDoc = (cs, bang = [], them = {}) => classifyPolicy(cs, null, bang, [], 
       ],
     });
   }
+  // Mã điều hoà của mục C có bảng chatKiemSoat nói thay dòng sổ (test-hoa-chat-ten-dong), nên dòng của sổ thử ở một mã ngoài bảng.
+  chiMuc.documents.find((d) => d.soHieu === '119/2025/NĐ-CP').rows.push({ hs: '84159019', moTa: 'Bộ phận của máy điều hoà', loaiTacDong: 'CAM_NHAP_KHAU', mucRuiRo: null, dieuKien: dk119 });
   fs.writeFileSync(path.join(thuMuc, 'plhq-hs-index.json'), JSON.stringify(chiMuc));
   const script = `
     const { traThueChoNguoiDoc, buildTaxLookup } = require('./lib/tax-lookup');
-    const rFull = traThueChoNguoiDoc('84152010');
-    const rGon = traThueChoNguoiDoc('84152010', { gon: true });
-    const rMay = buildTaxLookup('84152010', {});
+    const rFull = traThueChoNguoiDoc('84159019');
+    const rGon = traThueChoNguoiDoc('84159019', { gon: true });
+    const rMay = buildTaxLookup('84159019', {});
+    const r2010 = traThueChoNguoiDoc('84152010');
     const r1020 = traThueChoNguoiDoc('84151020');
     const r7102 = traThueChoNguoiDoc('71021000');
     console.log(JSON.stringify({
       rFull: { policyLevel: rFull.policyLevel, reviewByName: rFull.reviewByName, hasActionablePolicy: rFull.hasActionablePolicy, summary: rFull.warnings?.summary, camRev: rFull.policyLines?.find((l) => l.soHieu === '119/2025/NĐ-CP')?.reviewByName },
       rGon: { policyLevel: rGon.policyLevel, hasActionablePolicy: rGon.hasActionablePolicy, camRev: rGon.policyLines?.find((l) => l.rule === 'LISTING_CAM_NHAP_KHAU' && /có điều kiện/.test(l.text))?.reviewByName },
       rMay: { policyLevel: rMay.policyLevel, reviewByName: rMay.reviewByName, hasActionablePolicy: rMay.hasActionablePolicy },
+      r2010: { policyLevel: r2010.policyLevel, reviewByName: r2010.reviewByName, hasActionablePolicy: r2010.hasActionablePolicy, cam: r2010.policyLines?.filter((l) => /HCFC-22/.test(l.text)).map((l) => l.reviewByName) },
       r1020: { policyLevel: r1020.policyLevel, cam119Rev: Boolean(r1020.policyLines?.find((l) => l.soHieu === '119/2025/NĐ-CP')?.reviewByName) },
       r7102: { policyLevel: r7102.policyLevel, reviewByName: r7102.reviewByName },
     }));
@@ -179,11 +184,12 @@ const cuaDoc = (cs, bang = [], them = {}) => classifyPolicy(cs, null, bang, [], 
   fs.rmSync(thuMuc, { recursive: true, force: true });
   const kq119 = JSON.parse(ra.stdout.trim().split('\n').at(-1) || '{}');
   check(
-    '84152010 nạp 119/2025/NĐ-CP: /api/tax (đủ & gọn) bật chuyên viên kiểm, tóm tắt nói cần chuyên viên kiểm; trong máy và 84151020, 71021000 giữ nguyên',
+    '84159019 nạp dòng 119/2025/NĐ-CP: /api/tax (đủ & gọn) bật chuyên viên kiểm, tóm tắt nói cần chuyên viên kiểm; 84152010 cũng vậy, nói lệnh cấm một lần; trong máy và 84151020, 71021000 giữ nguyên',
     kq119.rFull?.policyLevel === 'NOTICE' && kq119.rFull?.reviewByName === true && kq119.rFull?.hasActionablePolicy === true && kq119.rFull?.camRev === true
       && /^Có chính sách chỉ áp dụng khi đúng loại hàng.*cần chuyên viên kiểm\.$/.test(kq119.rFull?.summary || '')
       && kq119.rGon?.policyLevel === 'NOTICE' && kq119.rGon?.hasActionablePolicy === true && kq119.rGon?.camRev === true
       && kq119.rMay?.reviewByName === false && kq119.rMay?.hasActionablePolicy === false
+      && kq119.r2010?.policyLevel === 'NOTICE' && kq119.r2010?.reviewByName === true && kq119.r2010?.hasActionablePolicy === true && JSON.stringify(kq119.r2010?.cam) === '[true]'
       && kq119.r1020?.policyLevel === 'BLOCKING' && kq119.r1020?.cam119Rev === false
       && kq119.r7102?.policyLevel === 'BLOCKING' && kq119.r7102?.reviewByName === false,
     `${ra.stdout}${ra.stderr}`.slice(-500),
@@ -194,8 +200,19 @@ check('dòng thuế chống bán phá giá bất kỳ ở cột cs: bật ở c�
 check('CA NGƯỢC quyết định phòng vệ sổ ghi đã hết hiệu lực (662/QĐ-BCT): nói theo sổ, không bật', cuaDoc('Áp thuế CBPG Đường (662/QĐ-BCT)').policyLines.every((l) => l.rule === 'CS_VB_HET_HIEU_LUC' && l.level === 'INFO' && !l.reviewByName));
 check('CA NGƯỢC 17011300 đã có dòng chặn: dòng thuế phòng vệ, hạn ngạch không bật thêm', traThueChoNguoiDoc('17011300').policyLevel === 'BLOCKING' && !traThueChoNguoiDoc('17011300').policyLines.some((l) => l.reviewByName));
 { // Mỗi quyết định kể đúng một lần, đủ cả hai nguồn; nước lấy ở dòng của sổ, in tên tiếng Việt.
-  const cau = (hs) => traThueChoNguoiDoc(hs).warnings.summary; const thieu = [['72259990', ['1959', '2310', '2822', '3176']], ['72269919', ['2310', '2822']], ['72269999', ['2310', '2822']]].filter(([hs, so]) => (cau(hs).match(/\d+(?=\/QĐ-BCT)/g) || []).sort().join() !== so.join());
-  check('72259990, 72269919, 72269999: tóm tắt kể đủ mọi quyết định phòng vệ, mỗi quyết định một lần', !thieu.length, JSON.stringify(thieu.map(([hs]) => cau(hs))));
+  // Kỳ vọng lấy ở bảng của chính gói sổ và ở dòng phòng vệ của cột cs (vế "sửa đổi bởi" không phải một biện pháp riêng): Bộ Công Thương ra quyết định mới thì sổ thêm dòng, câu phải kể thêm, bài không phải sửa.
+  const soQd = (s) => String(s).match(/\d+(?=\/QĐ-BCT)/g) || []; const taxPv = require('../lib/data').taxData; let daSoat = 0; const lech = [];
+  const maPv = Object.keys(taxPv).filter((hs) => dongGoi(hs, 'PHONG_VE_THUONG_MAI', { caNhom: true }).length || /CBPG|CTC|PVTM|tự vệ/.test(taxPv[hs].cs || ''));
+  for (const hs of maPv) {
+    const r = traThueChoNguoiDoc(hs); if (r.policyLevel === 'BLOCKING' || !r.reviewByName) continue; daSoat += 1;
+    // Mã chưa có câu tóm tắt nào thì người đọc chỉ có các dòng chính sách: dòng phải kể đủ.
+    const cau = r.warnings?.summary; const ke = (cau ? soQd(cau.split('Ghi chú làm giàu cũ')[0]) : [...new Set(soQd(r.policyLines.map((l) => l.text).join(' ')))]).sort();
+    const mong = [...new Set([...dongGoi(hs, 'PHONG_VE_THUONG_MAI', { caNhom: true }).map((d) => d.soHieu), ...r.policyLines.filter((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA').map((l) => l.text.replace(/sửa đổi bởi[^)]*/gu, ''))].flatMap(soQd))].sort();
+    if (ke.join() !== mong.join()) lech.push([hs, ke, mong]);
+  }
+  check(`${daSoat} mã dính thuế phòng vệ: tóm tắt kể đúng mọi quyết định của bảng và của cột cs, không thừa, mỗi quyết định một lần`, daSoat > 100 && !lech.length, JSON.stringify(lech.slice(0, 5)));
+  const thieu = [['72259990', ['1959', '2310', '2822', '3176']], ['72269919', ['2310', '2822']], ['72269999', ['2310', '2822']]].filter(([hs, so]) => { const ke = soQd(traThueChoNguoiDoc(hs).warnings.summary); return !so.every((x) => ke.includes(x)); });
+  check('72259990, 72269919, 72269999: tóm tắt còn đủ các quyết định đã đối chiếu tay', !thieu.length, JSON.stringify(thieu));
   const soi = traThueChoNguoiDoc('54023310'); const chu = [soi.warnings.summary, soi.policyLines.find((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA').text];
   check('54023310: cột cs ghi "IN, ID, MA, CN" → in "Trung Quốc, Malaysia, Indonesia và Ấn Độ" theo sổ, ở cả tóm tắt lẫn dòng', chu.every((c) => c.includes('Trung Quốc, Malaysia, Indonesia và Ấn Độ') && !/\bMA\b/.test(c)), JSON.stringify(chu));
   check('quyết định chỉ có ở cột cs thì vẫn kể, theo chữ của cột', cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)').policyLines.length === 1 && dongThue(cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)').policyLines).phongVe[0] === 'áp thuế chống bán phá giá Hàng A (XX) (9999/QĐ-BCT-2099)');

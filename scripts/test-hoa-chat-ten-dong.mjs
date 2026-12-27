@@ -6,6 +6,9 @@ import './test-isolate-data.mjs';
  * Phần 9: bảng khí lạnh, chất làm suy giảm tầng ô-dôn đối chiếu từng mã với bản trích 06/2022/NĐ-CP, 01/2022/TT-BTNMT ở tests/fixtures/legal.
  */
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -199,9 +202,24 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   kiem(`${camHan.length} mã cấm nhập: câu cấm đứng đầu, nói các dòng khác chỉ cho hàng ngoại lệ`, camHan.length === 9 && traiNhau.length === 0, [camHan, traiNhau]);
   const theCam = camHan.filter((hs) => { const p = theoMa.get(hs).policyProcedures.find((x) => x.code === 'cam-nhap-khau'); return p?.ministry !== 'BNNMT' || !/Bộ Nông nghiệp và Môi trường/.test(p.agency) || /BQP|BCT|Quốc phòng|Công Thương/.test(`${p.ministry} ${p.ministryLabel} ${p.agency}`); }); kiem('thẻ thủ tục cấm nhập ghi cơ quan của dòng cấm; lệnh cấm khác giữ thẻ chung', theCam.length === 0 && doc('24041100').policyProcedures.find((x) => x.code === 'cam-nhap-khau').ministry === 'BQP / BCT', theCam);
   const tomTat = [['29034500', /^Phải có hạn ngạch/], ['29037300', /^Cấm nhập khẩu HCFC-141b/]].filter(([hs, re]) => { const t = theoMa.get(hs).warnings?.summary || ''; return !re.test(t) || /có phải xin giấy phép/.test(t); }); kiem('câu tóm tắt nói hạn ngạch trước, không nói ngược là chưa biết có phải xin phép', tomTat.length === 0, tomTat.map(([hs]) => [hs, theoMa.get(hs).warnings?.summary]));
-  // Sổ có dòng đúng mã của văn bản nào thì phần của văn bản ấy ở bảng này tự nhường, không in lặp.
-  const nhuong = (hs, ...vb) => matchHoaChatTheoTenDong({ hs, cay: cay(hs), soCoBang: new Set(vb) }).filter((m) => m.ruleId === 'chat-kiem-soat').map((m) => m.loaiTacDong).join();
-  kiem('sổ có bảng mã thì bảng tự nhường theo từng văn bản', nhuong('29037900') === 'CAM_NHAP_KHAU,GIAY_PHEP' && nhuong('29037900', '01/2022/TT-BTNMT') === 'CAM_NHAP_KHAU' && nhuong('29037900', '06/2022/NĐ-CP') === 'GIAY_PHEP' && nhuong('29034500', '01/2022/TT-BTNMT') === '' && nhuong('29034500', '24/2026/NĐ-CP') === 'GIAY_PHEP');
+  // Sổ oz-wiki-plhq có thêm bảng mã của chính các văn bản ấy (gói 27/12/2026: 119/2025/NĐ-CP sửa 06/2022, và 01/2022/TT-BTNMT), ghi "cấm", "giấy phép" cho cả mã, riêng 29037700 ghi "Chỉ cấm khi…": câu cho người đọc không đổi một chữ, không in lặp.
+  // Ca ngược: nghĩa vụ bảng chưa có ở mã, mã ngoài bảng, văn bản sửa sau bản hợp nhất đã đọc thì dòng sổ phải hiện. Dựng bằng dữ liệu giả nên đúng với mọi gói sổ.
+  {
+    const docGoi = (ten) => JSON.parse(fs.readFileSync(new URL(`../data/${ten}`, import.meta.url), 'utf8')); const idx = docGoi('plhq-hs-index.json'); const so06 = docGoi('plhq-registry.json');
+    const HO = ['06/2022/NĐ-CP', '119/2025/NĐ-CP', '01/2022/TT-BTNMT']; idx.documents = idx.documents.filter((d) => !HO.includes(d.soHieu));
+    const goc = so06.documents.find((d) => d.soHieu === '06/2022/NĐ-CP'); (goc.quanHeNguoc.bi_sua_doi_boi ||= []).push({ tu: '999/2027/NĐ-CP', quan_he: 'sua_doi', so_hieu: goc.soHieu }); so06.documents.push({ ...goc, id: 'vb:999', slug: '999-2027-nd-cp', soHieu: '999/2027/NĐ-CP', soHieuKhac: [], tinhTrang: 'CON_HIEU_LUC', quanHeNguoc: {} });
+    const vanBanCo = (soHieu, dongMa) => ({ soHieu, ten: 'Bảng thử', tinhTrang: 'CON_HIEU_LUC', hieuLucTu: '2025-08-01', hetHieuLucTu: null, hieuLucDaDoiChieu: true, table: { verified: true }, slug: 'bang-thu', rows: dongMa.map(([hs, loaiTacDong]) => ({ hs, moTa: 'Chất trong bảng', phuLuc: 'Phụ lục', loaiTacDong, mucRuiRo: 'CAO', dieuKien: hs === '29037700' ? 'Chỉ cấm khi là CFC-11, CFC-12' : null })) });
+    const lap = [vanBanCo('119/2025/NĐ-CP', [...bang.filter((r) => r.cho === 'DM01' || r.cam).map((r) => [so(r), 'CAM_NHAP_KHAU']), ['29034500', 'CAM_NHAP_KHAU'], ['29035100', 'CAM_NHAP_KHAU']]), vanBanCo('01/2022/TT-BTNMT', bang.filter((r) => r.cho !== 'DM01').map((r) => [so(r), 'GIAY_PHEP'])), vanBanCo('999/2027/NĐ-CP', [['29037100', 'CAM_NHAP_KHAU']])];
+    const CO = ['29034500', '29035100', '29037100']; const ds = [...trongDien, '29035100'];
+    const tra = (documents) => { const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'goi-so-')); fs.writeFileSync(path.join(thuMuc, 'plhq-hs-index.json'), JSON.stringify({ ...idx, documents })); fs.writeFileSync(path.join(thuMuc, 'plhq-registry.json'), JSON.stringify(so06)); const ra = path.join(thuMuc, 'ra.json');
+      const kq = spawnSync(process.execPath, ['-e', `const { traThueChoNguoiDoc: t, buildTaxLookup: b } = require('./lib/tax-lookup'); require('fs').writeFileSync(${JSON.stringify(ra)}, JSON.stringify([Object.fromEntries(${JSON.stringify(ds)}.map((hs) => [hs, t(hs, { origin: 'CN' })])), b('29031400', { origin: 'CN' }).policyLines]))`], { cwd: new URL('..', import.meta.url), env: { ...process.env, HS_DATA_DIR: thuMuc }, encoding: 'utf8' });
+      const doc2 = fs.existsSync(ra) ? JSON.parse(fs.readFileSync(ra, 'utf8')) : [{}, []]; fs.rmSync(thuMuc, { recursive: true, force: true }); if (kq.status !== 0) console.log(kq.stderr.slice(-400)); return doc2; };
+    const [truoc] = tra(idx.documents); const [sau, may] = tra([...idx.documents, ...lap]); const khac = ds.filter((hs) => !CO.includes(hs) && (!truoc[hs] || JSON.stringify(truoc[hs]) !== JSON.stringify(sau[hs])));
+    kiem(`sổ có thêm bảng của chính văn bản ấy: ${ds.length - CO.length} mã trả lời y như trước, không in lặp`, khac.length === 0, khac.map((hs) => [hs, sau[hs]?.policyLines.map((l) => l.text)]));
+    const hien = (hs, vb) => sau[hs]?.policyLevel === 'BLOCKING' && sau[hs].policyLines.some((l) => l.level === 'BLOCKING' && l.soHieu === vb && /^Cấm nhập khẩu/.test(l.text));
+    kiem('CA NGƯỢC: bảng chỉ có hạn ngạch mà sổ ghi cấm (29034500), mã ngoài bảng (29035100), văn bản sửa sau bản hợp nhất đã đọc (29037100): dòng cấm của sổ hiện ở mức chặn', hien('29034500', '119/2025/NĐ-CP') && hien('29035100', '119/2025/NĐ-CP') && hien('29037100', '999/2027/NĐ-CP'), CO.map((hs) => [hs, sau[hs]?.policyLevel, sau[hs]?.policyLines.map((l) => l.text)]));
+    kiem('các bước trong máy đọc nguyên sổ: 29031400 có dòng cấm của 119/2025/NĐ-CP', may.some((l) => l.soHieu === '119/2025/NĐ-CP' && l.level === 'BLOCKING'), may);
+  }
   // Hạn ngạch là nghĩa vụ khác với khai báo và giấy phép hoá chất của 26/2026/NĐ-CP: khách ghi số CAS thì vẫn còn, dòng khai báo vẫn còn.
   for (const [hs, cas] of [['29034500', '811-97-2'], ['29034200', '75-10-5'], ['29037100', '75-45-6'], ['29036100', '74-83-9']]) { const t = doc(hs, { cas }); kiem(`${hs} kèm số CAS ${cas}: vẫn đủ dòng, vẫn bật cờ`, dong(t).length === cua(hs).length && t.warnings.requiresLicense, t.policyLines); }
   kiem('29034500: vẫn phải khai báo hoá chất, chỉ một dòng', theoMa.get('29034500').policyLines.filter((l) => l.rule === 'CHEMICAL_DECLARATION').length === 1);
@@ -212,7 +230,7 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   const chuGas = ['gas R-22', 'gas F22 hoặc R134a', 'gas R–22', 'R22-free', '无R22', '三氟甲烷灭火器 CO2 启动', 'Bình chữa cháy khí HFC-23', 'Bình chữa cháy CO2', 'gas R-32', 'không dùng R22'];
   const khac = thietBi.flatMap((hs) => chuGas.flatMap((name) => [{ name }, { purpose: name }]).filter((x) => dang(doc(hs, x)) !== dang(theoMa.get(hs))).map((x) => [hs, x])); kiem('bốn mã thiết bị: khách ghi gas gì thì dòng, mức và nhãn vẫn như không ghi', khac.length === 0, khac);
   kiem('bốn mã thiết bị: câu có điều kiện, chuyên viên kiểm, cờ kiểm tra sẵn có giữ nguyên; lời giải thích nói đăng ký, báo cáo, không phải điều kiện thông quan', thietBi.every((hs) => /^Cấm nhập khẩu nếu hàng là .* dùng (?:gas HCFC-22 \(R-22\)|HFC-23) — Điều 22 khoản 5 06\/2022\/NĐ-CP — chuyên viên kiểm$/.test(chu(hs)) && /kể cả HFC, phải đăng ký, báo cáo với Bộ Nông nghiệp và Môi trường \(điểm c Điều 24 khoản 1 06\/2022\/NĐ-CP\); đây không phải điều kiện thông quan/.test(lyDo(hs)) && co4(theoMa.get(hs)) === co4(buildTaxLookup(hs, { origin: 'CN' }))) && theoMa.get('84241090').warnings.requiresInspection, thietBi.map((hs) => [chu(hs), lyDo(hs)]));
-  const may = trongDien.filter((hs) => dong(buildTaxLookup(hs, { origin: 'CN' })).length); kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng nào', may.length === 0, may);
+  const may = trongDien.filter((hs) => dong(buildTaxLookup(hs, { origin: 'CN' })).some((l) => l.source === 'name')); kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng nào của bảng', may.length === 0, may);
 }
 
 // ── 10. Gói văn bản ghi tên của chính văn bản, không ghi câu trích hay tên chất ─────────────────────────────────
