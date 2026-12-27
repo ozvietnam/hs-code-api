@@ -91,7 +91,15 @@
     "severity": "HIGH",
     "onFail": "Cách ly xử lý hoặc tiêu hủy. Cấm nhập khẩu từ vùng dịch.",
     "basisNoteVi": "Thuỷ sản: chưa xác minh được thông tư danh mục năm 2026 — hỏi Cục Chăn nuôi và Thú y hoặc cơ quan kiểm dịch tại cửa khẩu.",
-    "basisReviewedAt": "2026-12-14"
+    "basisReviewedAt": "2026-12-14",
+    "doiTu": [
+      {
+        "ngay": "2027-01-01",
+        "legalBasis": "Luật Thú y 2015; TT 52/2026/TT-BNNMT (Phụ lục I, II: danh mục động vật, sản phẩm động vật trên cạn, thủy sản phải kiểm dịch; Phụ lục III, IV: miễn kiểm dịch; hiệu lực 01/01/2027 — thay TT 01/2026/TT-BNNMT, thay TT 03/2026/TT-BNNMT)",
+        "basisNoteVi": "Thủy sản phải kiểm dịch khi ở dạng tươi sống, ướp lạnh, đông lạnh hoặc làm nguyên liệu thức ăn chăn nuôi, thủy sản (Phụ lục II). Hồ sơ đã tiếp nhận trước 01/01/2027 giải quyết theo quy định cũ; giấy chứng nhận kiểm dịch đã cấp dùng đến hết hạn ghi trên giấy (Điều 35).",
+        "basisReviewedAt": "2026-12-27"
+      }
+    ]
   },
 
   "chat-luong": {
@@ -478,6 +486,14 @@
     "notes": "Dừng giao dịch hoặc vận chuyển cho tới khi đối chiếu chắc chắn tên hàng, thông số kỹ thuật, thành phần hóa học/mã CAS với nguyên văn danh mục cấm.",
     "severity": "CRITICAL",
     "onFail": "Bị từ chối thông quan, buộc tái xuất hoặc tịch thu/tiêu hủy; có thể bị xử phạt nặng hoặc truy cứu trách nhiệm hình sự.",
-    "basisReviewedAt": "2026-12-22"
+    "basisReviewedAt": "2026-12-22",
+    "doiTu": [
+      {
+        "ngay": "2027-01-01",
+        "legalBasis": "Luật Đầu tư; Luật Quản lý ngoại thương 05/2017/QH14; Nghị định 292/2026/NĐ-CP (hiệu lực 05/9/2026, thay Nghị định 69/2018/NĐ-CP); đối chiếu văn bản chuyên ngành ghi tại matchedRaw / policyLines (ví dụ: Phụ lục I NĐ 292/2026/NĐ-CP, NĐ 26/2026/NĐ-CP).",
+        "basisNoteVi": "Thông tư danh mục của các bộ hướng dẫn NĐ 69/2018/NĐ-CP (vd TT 173/2018/TT-BQP) chỉ áp dụng đến hết 31/12/2026 theo khoản 4 Điều 64 NĐ 292/2026/NĐ-CP; phải kiểm thông tư thay thế trước khi nhập.",
+        "basisReviewedAt": "2026-12-27"
+      }
+    ]
   }
 }
