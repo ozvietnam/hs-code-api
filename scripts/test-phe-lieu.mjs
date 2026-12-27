@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
 const { taxData } = require('../lib/data');
 const plhq = require('../lib/plhq-registry');
-const { matchPheLieu, laDongPheLieu } = require('../lib/phe-lieu');
+const { matchPheLieu, nghiaVuPheLieu, laDongPheLieu } = require('../lib/phe-lieu');
 
 let dat = 0; let hong = 0;
 const kiem = (ten, dung, them) => { if (dung) { dat += 1; console.log(`PASS ${ten}`); } else { hong += 1; console.log(`FAIL ${ten}`, them === undefined ? '' : JSON.stringify(them).slice(0, 700)); } };
@@ -51,6 +51,15 @@ const goc = new Map([...trich.slice(trich.indexOf('PHẾ LIỆU ĐƯỢC PHÉP N
   const that = plhq.evaluateStatusAt; plhq.evaluateStatusAt = () => ({ active: false }); const ten = require.resolve('../lib/phe-lieu'); delete require.cache[ten];
   const m = require('../lib/phe-lieu').matchPheLieu({ hs: '78020000' })[0]; const t = require('../lib/phe-lieu').matchPheLieu({ hs: '38251000' })[0]; plhq.evaluateStatusAt = that; delete require.cache[ten];
   kiem('Danh mục hết hiệu lực: phế liệu chuyển sang chuyên viên kiểm, chất thải vẫn cấm', m?.level === 'REVIEW' && /chưa đối chiếu được Danh mục hiện hành/.test(m.cauVi) && t?.level === 'BLOCKING', [m?.cauVi, t?.cauVi]);
+}
+{
+  const T = require('../lib/hs-tree.js'); const nodeOf = T.nodeOf; const cham = [];
+  for (const tu of ['phế liệu và ', 'trừ phế liệu ', '((phế thải ', ',  ; kể cả các ', 'chỉ áp dụng với (PS), ']) {
+    T.nodeOf = (id) => ({ ...nodeOf(id), tenVi: tu.repeat(40000) }); const t0 = Date.now();
+    matchPheLieu({ hs: '81019700' }); nghiaVuPheLieu({ loaiTacDong: 'GIAY_PHEP', soHieu: '13/2023/QĐ-TTg', nhom: '2.3', dieuKien: tu.repeat(40000) });
+    if (Date.now() - t0 > 2000) cham.push([tu, Date.now() - t0]);
+  }
+  T.nodeOf = nodeOf; kiem('tên lặp 40.000 lần: mỗi lượt dưới 2 giây', cham.length === 0, cham);
 }
 console.log(`\n${dat} đạt, ${hong} hỏng`);
 process.exit(hong ? 1 : 0);
