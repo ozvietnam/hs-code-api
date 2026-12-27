@@ -164,7 +164,7 @@ check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai
 }
 {
   const k5 = async (o) => items((await call({ dongHang: [dongMau(o)] }))._j, 1, 'K5'); const co = (ds, ma) => ds.find((m) => m.ma === ma);
-  for (const [maHs, ly, dong] of [['94059210', /^Chưa rõ danh mục Biểu thuế dẫn cho mã này còn áp dụng không/, /Chưa kiểm: .*1182\/QĐ-BCT/], ['84502000', /chỉ áp dụng cho đúng loại hàng/, /hiệu suất năng lượng và dán nhãn năng lượng — 1725\/QĐ-BCT/], ['64041990', /chỉ áp dụng cho đúng loại hàng/, /16\/2026\/TT-BNV; chỉ khi là hàng bảng ghi ở mã khác, như: Phương tiện bảo vệ chân/]]) {
+  for (const [maHs, ly, dong] of [['94059210', /^Chưa rõ danh mục Biểu thuế dẫn cho mã này còn áp dụng không/, /Chưa kiểm: .*1182\/QĐ-BCT/], ['84502000', /chỉ áp dụng cho đúng loại hàng/, /hiệu suất năng lượng và dán nhãn năng lượng — 1725\/QĐ-BCT/], ['64041990', /chỉ áp dụng cho đúng loại hàng/, /16\/2026\/TT-BNV; chỉ khi là hàng mà bảng ghi ở mã khác, như: Phương tiện bảo vệ chân/]]) {
     const m = co(await k5({ maHs, moTa: 'Hàng mới 100\u0025' }), 'CAN_KTCN_GIAY_PHEP');
     check(`K5: ${maHs} → cảnh báo, nói đúng lý do phải xem, không nói mã có nghĩa vụ`, m?.trangThai === 'CANH_BAO' && ly.test(m.noiDung) && !/có nghĩa vụ/.test(m.noiDung) && m.evidence.some((e) => dong.test(e)), m);
   }
