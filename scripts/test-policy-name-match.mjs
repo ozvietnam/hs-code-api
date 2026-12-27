@@ -132,6 +132,63 @@ for (const hs of ['72091610', '72104111', '76041010', '54023310', '94013900']) {
     && so && /^Có thể phải nộp thuế phòng vệ thương mại .*tuỳ nước xuất xứ và nhà sản xuất: [^:]*thuế chống bán phá giá [^:]* xuất xứ (?:Trung Quốc|Hàn Quốc)/.test(w.summary) && !/\b[A-Z]{2}\b(?! )/.test(w.summary.replace(/QĐ-BCT/g, '')) && w.summary.includes(so) && /chuyên viên kiểm\.$/.test(w.summary) && !w.requiresLicense && !w.requiresInspection, JSON.stringify([w.summary, r.policyLines.map((l) => [l.reviewByName, l.text])]));
 }
 const cuaDoc = (cs, bang = [], them = {}) => classifyPolicy(cs, null, bang, [], { hs: '99990000', choNguoiDoc: true, ...them });
+{ // #3229: 84152010 (và lệnh cấm nhập khẩu có điều kiện chưa đối chiếu được với hàng) phải là "Cần chuyên viên kiểm" ở cửa cho người đọc; mã đã chặn (71021000, 84151020) và đường trong máy giữ nguyên.
+  const dk119 = 'Danh mục số 01 Phụ lục VI NĐ 06/2022/NĐ-CP (bổ sung bởi NĐ 119/2025/NĐ-CP): Chỉ cấm khi sản phẩm sử dụng hoặc có chứa chất HCFC-22';
+  const camDk = cuaDoc('', [{ hs: '84152010', soHieu: '119/2025/NĐ-CP', active: true, match: { level: 'HS8', code: '84152010' }, loaiTacDong: 'CAM_NHAP_KHAU', moTa: 'Loại dùng trong xe có động cơ', soDong: 1, dieuKien: dk119 }]);
+  const camDkMay = cuaDoc('', [{ hs: '84152010', soHieu: '119/2025/NĐ-CP', active: true, match: { level: 'HS8', code: '84152010' }, loaiTacDong: 'CAM_NHAP_KHAU', moTa: 'Loại dùng trong xe có động cơ', soDong: 1, dieuKien: dk119 }], { choNguoiDoc: false });
+  check(
+    'cấm nhập khẩu có điều kiện (119/2025/NĐ-CP): cửa cho người đọc bật chuyên viên kiểm, các bước trong máy không đổi',
+    camDk.policyLevel === 'NOTICE' && camDk.reviewByName === true && camDk.hasActionablePolicy === true && camDk.policyLines[0]?.reviewByName === true && camDkMay.reviewByName === false && camDkMay.hasActionablePolicy === false,
+    JSON.stringify({ camDk, camDkMay }),
+  );
+  const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'cam-dk-'));
+  const chiMuc = JSON.parse(fs.readFileSync(new URL('../data/plhq-hs-index.json', import.meta.url), 'utf8'));
+  if (!(chiMuc.documents || []).some((d) => d.soHieu === '119/2025/NĐ-CP')) {
+    chiMuc.documents.push({
+      soHieu: '119/2025/NĐ-CP',
+      ten: 'Nghị định sửa đổi NĐ 06/2022/NĐ-CP',
+      tinhTrang: 'CON_HIEU_LUC',
+      hieuLucTu: '2025-06-09',
+      hetHieuLucTu: null,
+      hieuLucDaDoiChieu: true,
+      table: { file: 'danh-muc/119-2025-nd-cp.csv', verified: true, phienBanAhtn: 'AHTN_2022' },
+      slug: '119-2025-nd-cp',
+      rows: [
+        { hs: '84152010', moTa: 'Máy điều hoà không khí dùng cho người trong xe có động cơ', loaiTacDong: 'CAM_NHAP_KHAU', mucRuiRo: null, dieuKien: dk119 },
+        { hs: '84151020', moTa: 'Máy điều hoà không khí', loaiTacDong: 'CAM_NHAP_KHAU', mucRuiRo: null, dieuKien: dk119 },
+      ],
+    });
+  }
+  fs.writeFileSync(path.join(thuMuc, 'plhq-hs-index.json'), JSON.stringify(chiMuc));
+  const script = `
+    const { traThueChoNguoiDoc, buildTaxLookup } = require('./lib/tax-lookup');
+    const rFull = traThueChoNguoiDoc('84152010');
+    const rGon = traThueChoNguoiDoc('84152010', { gon: true });
+    const rMay = buildTaxLookup('84152010', {});
+    const r1020 = traThueChoNguoiDoc('84151020');
+    const r7102 = traThueChoNguoiDoc('71021000');
+    console.log(JSON.stringify({
+      rFull: { policyLevel: rFull.policyLevel, reviewByName: rFull.reviewByName, hasActionablePolicy: rFull.hasActionablePolicy, summary: rFull.warnings?.summary, camRev: rFull.policyLines?.find((l) => l.soHieu === '119/2025/NĐ-CP')?.reviewByName },
+      rGon: { policyLevel: rGon.policyLevel, hasActionablePolicy: rGon.hasActionablePolicy, camRev: rGon.policyLines?.find((l) => l.rule === 'LISTING_CAM_NHAP_KHAU' && /có điều kiện/.test(l.text))?.reviewByName },
+      rMay: { policyLevel: rMay.policyLevel, reviewByName: rMay.reviewByName, hasActionablePolicy: rMay.hasActionablePolicy },
+      r1020: { policyLevel: r1020.policyLevel, cam119Rev: Boolean(r1020.policyLines?.find((l) => l.soHieu === '119/2025/NĐ-CP')?.reviewByName) },
+      r7102: { policyLevel: r7102.policyLevel, reviewByName: r7102.reviewByName },
+    }));
+  `;
+  const ra = spawnSync(process.execPath, ['-e', script], { cwd: new URL('..', import.meta.url), env: { ...process.env, HS_DATA_DIR: thuMuc }, encoding: 'utf8' });
+  fs.rmSync(thuMuc, { recursive: true, force: true });
+  const kq119 = JSON.parse(ra.stdout.trim().split('\n').at(-1) || '{}');
+  check(
+    '84152010 nạp 119/2025/NĐ-CP: /api/tax (đủ & gọn) bật chuyên viên kiểm, tóm tắt nói cần chuyên viên kiểm; trong máy và 84151020, 71021000 giữ nguyên',
+    kq119.rFull?.policyLevel === 'NOTICE' && kq119.rFull?.reviewByName === true && kq119.rFull?.hasActionablePolicy === true && kq119.rFull?.camRev === true
+      && /^Có chính sách chỉ áp dụng khi đúng loại hàng.*cần chuyên viên kiểm\.$/.test(kq119.rFull?.summary || '')
+      && kq119.rGon?.policyLevel === 'NOTICE' && kq119.rGon?.hasActionablePolicy === true && kq119.rGon?.camRev === true
+      && kq119.rMay?.reviewByName === false && kq119.rMay?.hasActionablePolicy === false
+      && kq119.r1020?.policyLevel === 'BLOCKING' && kq119.r1020?.cam119Rev === false
+      && kq119.r7102?.policyLevel === 'BLOCKING' && kq119.r7102?.reviewByName === false,
+    `${ra.stdout}${ra.stderr}`.slice(-500),
+  );
+}
 const pv = cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)');
 check('dòng thuế chống bán phá giá bất kỳ ở cột cs: bật ở cửa cho người đọc, các bước trong máy không bật', pv.reviewByName === true && pv.policyLevel === 'NOTICE' && cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)', [], { choNguoiDoc: false }).reviewByName === false);
 check('CA NGƯỢC quyết định phòng vệ sổ ghi đã hết hiệu lực (662/QĐ-BCT): nói theo sổ, không bật', cuaDoc('Áp thuế CBPG Đường (662/QĐ-BCT)').policyLines.every((l) => l.rule === 'CS_VB_HET_HIEU_LUC' && l.level === 'INFO' && !l.reviewByName));

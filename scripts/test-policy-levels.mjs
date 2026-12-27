@@ -671,12 +671,39 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
       mucRuiRo: null,
       match: { level: 'HS8', code: ma },
     })], [], { hs: ma, hangText, choNguoiDoc: true });
+    const kqMay = classifyPolicy('', {}, [L({
+      soHieu: '119/2025/NĐ-CP',
+      loaiTacDong: 'CAM_NHAP_KHAU',
+      dieuKien,
+      mucRuiRo: null,
+      match: { level: 'HS8', code: ma },
+    })], [], { hs: ma, hangText, choNguoiDoc: false });
     check(
-      `#3229 sau dấu hai chấm (${ma} / ${hangText}): 119/2025 là NOTICE, không BLOCKING`,
-      kq.policyLevel === 'NOTICE' && kq.policyLines[0]?.level === 'NOTICE' && /^Cấm nhập khẩu có điều kiện \(Chỉ cấm /.test(kq.policyLines[0]?.text || ''),
-      JSON.stringify(kq.policyLines[0]),
+      `#3229 sau dấu hai chấm (${ma} / ${hangText}): 119/2025 là NOTICE, chuyên viên kiểm (máy giữ nguyên)`,
+      kq.policyLevel === 'NOTICE'
+        && kq.reviewByName === true
+        && kq.hasActionablePolicy === true
+        && kq.policyLines[0]?.level === 'NOTICE'
+        && kq.policyLines[0]?.reviewByName === true
+        && /^Cấm nhập khẩu có điều kiện \(Chỉ cấm /.test(kq.policyLines[0]?.text || '')
+        && kqMay.reviewByName === false
+        && kqMay.hasActionablePolicy === false
+        && !kqMay.policyLines[0]?.reviewByName,
+      JSON.stringify({ doc: kq.policyLines[0], may: { reviewByName: kqMay.reviewByName, hasActionablePolicy: kqMay.hasActionablePolicy } }),
     );
   }
+  const qsdChiCam = classifyPolicy('', {}, [L({
+    soHieu: '48/2026/TT-BCT',
+    loaiTacDong: 'CAM_NHAP_KHAU',
+    dieuKien: 'Chỉ áp dụng đối với hàng tiêu dùng đã qua sử dụng',
+    mucRuiRo: null,
+    match: { level: 'HS8', code: '84159019' },
+  })], [], { hs: '84159019', choNguoiDoc: true });
+  check(
+    '#3229 CA NGƯỢC: cấm nhập khẩu hàng đã qua sử dụng không tự bật reviewByName',
+    qsdChiCam.policyLevel === 'NOTICE' && qsdChiCam.reviewByName === false && qsdChiCam.hasActionablePolicy === false && !qsdChiCam.policyLines[0]?.reviewByName,
+    JSON.stringify(qsdChiCam.policyLines[0]),
+  );
   const lsHs4 = listingLines([L({
     soHieu: '119/2025/NĐ-CP',
     loaiTacDong: 'CAM_NHAP_KHAU',
