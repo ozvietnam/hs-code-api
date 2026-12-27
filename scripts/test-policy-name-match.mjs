@@ -153,11 +153,15 @@ check('CA NGƯỢC 17011300 đã có dòng chặn: dòng thuế phòng vệ, h�
     ['09022010', '01/2024/TT-BNNPTNT', '; trừ khi là: loại đã được chế biến và đóng gói trong bao bì có ghi nhãn'], ['09061100', '01/2024/TT-BNNPTNT', '; trừ khi là: dạng đã được nghiền thành bột và được đóng gói trong bao bì kín có ghi nhãn'],
     ['44032110', '01/2024/TT-BNNPTNT', '; trừ khi là: gỗ đã xử lý bằng sơn, chất creozot hoặc chất bảo quản khác'], ['69072193', '41/2026/TT-BXD', '; bảng ghi cho: Gạch gốm ốp lát; trừ khi là: sản phẩm sản xuất, chế tạo riêng cho công trình'],
     ['68029200', '41/2026/TT-BXD', '; chỉ khi là: Đá ốp lát: Đá ốp lát tự nhiên; Đá ốp lát nhân tạo; trừ khi là: sản phẩm sản xuất, chế tạo riêng cho công trình'], ['08140000', '01/2024/TT-BNNPTNT', '; có loại được trừ, phải đối chiếu bảng'],
-    ['04071110', '48/2026/TT-BCT', '; trừ khi là: trứng đã thụ tinh để ấp (mã HS: 0407.11, 0407.19)'], ['24011010', '48/2026/TT-BCT', ''],
+    ['24011010', '48/2026/TT-BCT', ''],
     ['04072100', '48/2026/TT-BCT', ''], ['61012000', '48/2026/TT-BCT', '; bảng ghi cho: Toàn bộ chương 61 (nhóm 61.01)'], ['64011000', '48/2026/TT-BCT', '; bảng ghi cho: Toàn bộ chương 64 (nhóm 64.01)'], ['39261000', '48/2026/TT-BCT', ''],
     ['61151010', '48/2026/TT-BCT', '; trừ khi là: tất, vớ dùng cho người giãn tĩnh mạch, từ sợi tổng hợp (mã HS: 6115.10.10)'], ['39269099', '48/2026/TT-BCT', '; trừ khi là: đinh phản quang bằng nhựa (mã HS: 3926.90.99)'],
   ].filter(([hs, vb, mong]) => !duoiDong(hs, vb).endsWith(mong) || (!mong && duoiDong(hs, vb)));
   check('chè, quế, gỗ tròn, gạch, đá (nối từ mã biểu cũ), vỏ quả, trứng ấp: in đúng hàng được trừ; vế trừ ghi mã HS khác mã đang tra, thuốc lá chỉ một vài cam kết trừ thì không in', !sai.length, JSON.stringify(sai.map(([hs, vb]) => [hs, duoiDong(hs, vb)])));
+  const co48 = (hs, tra = traThueChoNguoiDoc) => tra(hs).policyLines.some((l) => l.soHieu === '48/2026/TT-BCT');
+  const TRON = ['04071110', '04071999', '39269032', '39269041', '39269053', '43039020', '62114310', '85164010', '85168030', '85169090', '87120010', '91059110'];
+  check('48/2026/TT-BCT trừ trọn mã (trứng ấp, xe đạp đua, phụ tùng 8516.90…): hết dòng nghĩa vụ ở cửa cho người đọc, các bước trong máy giữ', TRON.every((hs) => !co48(hs) && co48(hs, mapTaxLookup)), JSON.stringify(TRON.filter((hs) => co48(hs))));
+  check('CA NGƯỢC chỉ trừ một phần hàng của mã (39269039 trừ hàng y tế, còn hàng vệ sinh; 39269060; 39269099 trừ đinh phản quang), tên khác chữ Biểu (39269081, 61151010), mã cạnh bên (04072100, 87120030): giữ dòng', ['39269039', '39269060', '39269099', '39269081', '61151010', '04072100', '87120030'].every((hs) => co48(hs)));
   check('các bước trong máy giữ câu gốc: 09022010, 69072193', !/trừ khi là/.test(duoiDong('09022010', '01/2024/TT-BNNPTNT', buildTaxLookup) + duoiDong('69072193', '41/2026/TT-BXD', buildTaxLookup)));
   const VB = '9999/2099/TT-ABC'; const muc = (them) => ({ soHieu: VB, active: true, match: { level: 'HS4', code: '0902' }, loaiTacDong: 'KIEM_DICH_THUC_VAT', soDong: 1, table: { verified: true }, moTa: 'Chè, đã hoặc chưa pha hương liệu', dieuKien: null, ...them });
   const duoi = (...ds) => inChuBang(classifyPolicy('', null, ds.map(muc), [], { hs: '09024010', choNguoiDoc: true }).policyLines)[0].text.split(VB)[1];
@@ -193,6 +197,8 @@ const trangThai = (hs, tra = traThueChoNguoiDoc) => tra(hs, {}).nghiaVuHoaChat?.
   const KB = 'Phải khai báo hoá chất nhập khẩu trước khi thông quan, trừ trường hợp được miễn. '; const tom = (hs, o) => traThueChoNguoiDoc(hs, o).warnings.summary;
   check('28011000: tóm tắt nói phải khai báo rồi mới nói dòng tuỳ hàng', tom('28011000').startsWith(`${KB}Có chính sách chỉ áp dụng khi đúng loại hàng`), tom('28011000'));
   check('28492000 có số CAS: tóm tắt nói phải khai báo, chỉ giấy phép, giấy chứng nhận mới tuỳ mã CAS', tom('28492000', { cas: '106-99-0' }) === `${KB}Giấy phép, giấy chứng nhận hoá chất tuỳ mã CAS, hàm lượng và mục đích nhập. Máy chưa kết luận được, cần chuyên viên kiểm.`, tom('28492000', { cas: '106-99-0' }));
+  const alumin = (netMassKg) => tom('28182000', { cas: '1344-28-1', netMassKg });
+  check('28182000 oxit nhôm (CAS 1344-28-1): lô 5 kg được miễn khai báo thì tóm tắt không nói phải khai báo; lô 50 kg thì nói', !/Phải khai báo/.test(alumin(5)) && /chuyên viên kiểm\.$/.test(alumin(5)) && alumin(50).startsWith(KB), JSON.stringify([alumin(5), alumin(50)]));
   check('CA NGƯỢC 38021010, 76041010: không phải chương 28, 29 thì tóm tắt không nói khai báo hoá chất', ['38021010', '76041010'].every((hs) => !/khai báo hoá chất/.test(tom(hs))), [tom('38021010'), tom('76041010')].join(' | '));
 }
 const [HC_CO, HC_CHUA] = ['29222100', '29336100', '29053900', '32129011', '35071000', '38085210'].reduce(([a, b], hs) => (trangThai(hs) === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS' ? [[...a, hs], b] : [a, [...b, hs]]), [[], []]);
