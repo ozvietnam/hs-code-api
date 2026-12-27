@@ -134,12 +134,14 @@ Quy tắc cho ERP:
 ### Chính sách quản lý — `/api/tax` → `policyBasisReview`
 
 Từ 01/7/2026 kiểm tra chuyên ngành theo 3 mức rủi ro (NĐ 37/2026/NĐ-CP), các bộ đã ra danh
-mục mới. Cột `policyByHs` vẫn là nguyên văn biểu thuế; khi nó còn dẫn danh mục cũ, `/api/tax`
-trả thêm `policyBasisReview`:
+mục mới. Cột `policyByHs` vẫn là nguyên văn biểu thuế; khi nó còn dẫn danh mục cũ **mà bảng mã của
+văn bản mới chưa trả lời cho mã này**, `/api/tax` trả thêm `policyBasisReview`:
 
-- `status: OUTDATED_BASIS` — căn cứ đã/gần chắc đã bị thay. ERP hiện cảnh báo vàng cạnh ô chính
+- `status: OUTDATED_BASIS` — căn cứ đã bị thay. ERP hiện cảnh báo vàng cạnh ô chính
   sách: "căn cứ cũ — đối chiếu {replacedBy[].code}", không tự kết luận "không phải kiểm tra".
-- `status: NEEDS_REVIEW` — chỉ là gợi ý đối chiếu (độ tin cậy LOW).
+- `status: NEEDS_REVIEW` — gợi ý đối chiếu, hoặc mới đoán là đã bị thay (`relation: LIKELY_REPLACED`): không hiện là "đã được thay".
+- Không có trường này: máy đã đọc bảng mới. Kết quả nằm ở `policyLines`: dòng của văn bản mới, hoặc dòng
+  `CS_DA_DOI_CHIEU` ("Đã đối chiếu: … không ghi mã này", mức INFO; mức NOTICE là bảng còn ghi hàng cùng loại ở mã khác, chuyên viên phải xem).
 - `items[].relation = UPCOMING` — văn bản mới chưa tới ngày hiệu lực.
 - Toàn bộ khung + danh mục mới: `GET /api/ktcn-regime` (công khai).
 - `legalBasisRegistry`: hiệu lực từng văn bản mà cột chính sách dẫn, theo sổ cộng đồng

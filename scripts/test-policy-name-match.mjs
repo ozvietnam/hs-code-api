@@ -88,7 +88,9 @@ check('CA NGƯỢC tóm tắt giữ nguyên ở mã đã chặn (01012100) và c
 // 7d. Cửa cho người đọc: dòng nói về nghĩa vụ CÓ THỂ có mà máy chưa kết luận được thì chuyên viên phải xem (bảng ghi theo nhóm 4, 6 số; căn cứ cũ chưa có bảng mới trả lời).
 for (const [hs, ten, dong] of [
   ['87032354', 'ô tô con', /^Có thể: phải kiểm tra chất lượng nhà nước \(rủi ro cao\) — 49\/2026\/TT-BXD/], ['87042129', 'ô tô tải', /^Có thể: phải kiểm tra chất lượng .*49\/2026/], ['87112096', 'xe máy', /^Có thể: phải kiểm tra chất lượng .*49\/2026/],
-  ['40112011', 'lốp ô tô tải', /^Có thể: phải kiểm tra chất lượng .*49\/2026/], ['02109290', 'thịt muối hoặc hun khói (01/2024 nhóm 0210)', /^Có thể: phải kiểm tra an toàn thực phẩm .*01\/2024\/TT-BNNPTNT/], ['94059210', 'bộ phận đèn, bảng 33/2026 không ghi mã', /^Căn cứ cũ, .*33\/2026\/TT-BCT/], ['84181039', 'tủ lạnh, 1725/QĐ-BCT còn hiệu lực', /^Căn cứ cũ, .*1725\/QĐ-BCT/]]) {
+  ['40112011', 'lốp ô tô tải', /^Có thể: phải kiểm tra chất lượng .*49\/2026/], ['02109290', 'thịt muối hoặc hun khói (01/2024 nhóm 0210)', /^Có thể: phải kiểm tra an toàn thực phẩm .*01\/2024\/TT-BNNPTNT/], ['94059210', 'bộ phận đèn, bảng 33/2026 không ghi mã', /^Chưa kiểm: .*1182\/QĐ-BCT.*33\/2026\/TT-BCT cùng lĩnh vực không ghi mã này$/],
+  ['84181039', 'tủ lạnh, 1725/QĐ-BCT còn hiệu lực', /^Có thể: mặt hàng thuộc danh mục kiểm tra hiệu suất năng lượng và dán nhãn năng lượng — 1725\/QĐ-BCT$/],
+  ['22021020', 'nước tăng lực, 28/2026 không ghi mã nhưng còn ghi nước ngọt ở mã khác', /^Chưa kiểm: 28\/2026\/TT-BCT \(thay 1182\/QĐ-BCT\) không ghi mã này nhưng còn ghi hàng cùng loại/]]) {
   for (const name of [undefined, 'hàng công nghiệp thường']) {
     const r = traThueChoNguoiDoc(hs, { name }); const w = r.warnings || {};
     check(`${hs} (${ten})${name ? ' có tên hàng' : ''}: chuyên viên phải xem, mức vẫn là lưu ý, không bật cờ bắt buộc`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.some((l) => l.reviewByName && dong.test(l.text))
@@ -96,12 +98,12 @@ for (const [hs, ten, dong] of [
   }
 }
 for (const [hs, vi, dong] of [['39181011', 'bảng theo nhóm chỉ cấm hàng đã qua sử dụng, tạm nhập tái xuất', /^Có thể: cấm nhập khẩu hàng đã qua sử dụng/], ['96170010', 'chỉ có dòng hàng đã qua sử dụng', /đã qua sử dụng/], ['68021000', 'chỉ có dòng khoáng sản xuất khẩu', /04\/2021\/TT-BXD/],
-  ['22021020', '28/2026/TT-BCT đã xác nhận thay, bảng đã đối chiếu không ghi mã', /^Căn cứ cũ, .*28\/2026\/TT-BCT/]]) {
+  ['73069011', '49/2026/TT-BXD đã xác nhận thay, bảng đã đối chiếu không ghi mã', /^Đã đối chiếu: 49\/2026\/TT-BXD \(thay 12\/2022\/TT-BGTVT, 62\/2024\/TT-BGTVT\) không ghi mã này$/]]) {
   const r = traThueChoNguoiDoc(hs);
   check(`CA NGƯỢC ${hs} (${vi}): không bật`, r.policyLines.some((l) => dong.test(l.text)) && r.reviewByName === false && r.hasActionablePolicy === false && !r.policyLines.some((l) => l.reviewByName), JSON.stringify(r.policyLines.map((l) => [l.reviewByName, l.text])));
 }
 const xe = traThueChoNguoiDoc('87032354').policyLines;
-check('CA NGƯỢC 87032354: hạn ngạch ô tô cũ, thủ tục cửa khẩu nhập, dòng cũ 12/2022 không bật ở dòng', xe.some((l) => /hạn ngạch/.test(l.text)) && xe.some((l) => /12\/2022/.test(l.text)) && xe.filter((l) => !/^Có thể: phải kiểm tra chất lượng/.test(l.text)).every((l) => !l.reviewByName));
+check('CA NGƯỢC 87032354: hạn ngạch ô tô cũ, thủ tục cửa khẩu nhập không bật ở dòng', xe.some((l) => /hạn ngạch/.test(l.text)) && xe.some((l) => /cửa khẩu nhập/.test(l.text)) && xe.filter((l) => !/^Có thể: phải kiểm tra chất lượng/.test(l.text)).every((l) => !l.reviewByName));
 check('CA NGƯỢC 73084090: 33/2026/TT-BCT đã có dòng riêng nói thay thì dòng căn cứ cũ không bật', traThueChoNguoiDoc('73084090').policyLines.filter((l) => l.rule === 'CS_CAN_CU_DA_THAY').every((l) => !l.reviewByName) && traThueChoNguoiDoc('73084090').policyLines.some((l) => l.soHieu === '33/2026/TT-BCT' && l.reviewByName));
 { // Bảng của văn bản thay chưa đối chiếu bản gốc thì vắng mã chưa phải là đã kiểm.
   const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'bang-moi-')); const chiMuc = JSON.parse(fs.readFileSync(new URL('../data/plhq-hs-index.json', import.meta.url), 'utf8'));
@@ -123,12 +125,12 @@ for (const [l, bat] of [[{ loaiTacDong: 'KIEM_TRA_CHAT_LUONG' }, true], [{ loaiT
   const r = theoNhom(l);
   check(`bảng ghi theo nhóm, ${l.loaiTacDong}${l.dieuKien ? ` "${l.dieuKien.slice(0, 40)}"` : ''}${l.active === false ? ' hết áp dụng' : ''}: ${bat ? 'bật' : 'không bật'}`, r.reviewByName === bat && r.hasActionablePolicy === bat && r.policyLevel !== 'BLOCKING' && !theoNhom(l, false).reviewByName, JSON.stringify(r));
 }
-check('tóm tắt: chỉ có căn cứ cũ thì nói đúng lý do, có dòng tuỳ hàng thì giữ câu tuỳ hàng', /^Biểu thuế còn dẫn văn bản cũ/.test(tomTat('94059210')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('87032354')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('85013221')));
+check('tóm tắt: chỉ có căn cứ cũ thì nói đúng lý do, có dòng tuỳ hàng thì giữ câu tuỳ hàng', /^Chưa rõ danh mục Biểu thuế dẫn cho mã này còn áp dụng không/.test(tomTat('94059210')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('87032354')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('85013221')));
 
 // 7e. Cũng nguyên tắc ấy: thuế phòng vệ thương mại tuỳ nước xuất xứ và nhà sản xuất; hoá chất chưa có mã CAS, hàm lượng, mục đích nhập.
 for (const hs of ['72091610', '72104111', '76041010', '54023310', '94013900']) {
-  const r = traThueChoNguoiDoc(hs); const w = r.warnings || {}; const cs = r.policyLines.find((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA'); const so = /\d+\/QĐ-BCT/.exec(cs?.text || '')?.[0];
-  check(`${hs}: chuyên viên phải xem; tóm tắt nói có thể phải nộp thuế, tuỳ nước xuất xứ và nhà sản xuất, dẫn đúng quyết định của dòng`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.filter((l) => l === cs || l.loaiTacDong === 'PHONG_VE_THUONG_MAI').every((l) => l.reviewByName)
+  const r = traThueChoNguoiDoc(hs); const w = r.warnings || {}; const dong = r.policyLines.filter((l) => l.loaiTacDong === 'PHONG_VE_THUONG_MAI'); const so = dong[0]?.soHieu;
+  check(`${hs}: chuyên viên phải xem; tóm tắt nói có thể phải nộp thuế, tuỳ nước xuất xứ và nhà sản xuất, dẫn đúng quyết định của dòng`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && dong.every((l) => l.reviewByName && / xuất xứ \p{Lu}/u.test(l.text))
     && so && /^Có thể phải nộp thuế phòng vệ thương mại .*tuỳ nước xuất xứ và nhà sản xuất: [^:]*thuế chống bán phá giá [^:]* xuất xứ (?:Trung Quốc|Hàn Quốc)/.test(w.summary) && !/\b[A-Z]{2}\b(?! )/.test(w.summary.replace(/QĐ-BCT/g, '')) && w.summary.includes(so) && /chuyên viên kiểm\.$/.test(w.summary) && !w.requiresLicense && !w.requiresInspection, JSON.stringify([w.summary, r.policyLines.map((l) => [l.reviewByName, l.text])]));
 }
 const cuaDoc = (cs, bang = [], them = {}) => classifyPolicy(cs, null, bang, [], { hs: '99990000', choNguoiDoc: true, ...them });
@@ -139,7 +141,7 @@ check('CA NGƯỢC 17011300 đã có dòng chặn: dòng thuế phòng vệ, h�
 { // Mỗi quyết định kể đúng một lần, đủ cả hai nguồn; nước lấy ở dòng của sổ, in tên tiếng Việt.
   const cau = (hs) => traThueChoNguoiDoc(hs).warnings.summary; const thieu = [['72259990', ['1959', '2310', '2822', '3176']], ['72269919', ['2310', '2822']], ['72269999', ['2310', '2822']]].filter(([hs, so]) => (cau(hs).match(/\d+(?=\/QĐ-BCT)/g) || []).sort().join() !== so.join());
   check('72259990, 72269919, 72269999: tóm tắt kể đủ mọi quyết định phòng vệ, mỗi quyết định một lần', !thieu.length, JSON.stringify(thieu.map(([hs]) => cau(hs))));
-  const soi = traThueChoNguoiDoc('54023310'); const chu = [soi.warnings.summary, soi.policyLines.find((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA').text];
+  const soi = traThueChoNguoiDoc('54023310'); const chu = [soi.warnings.summary, soi.policyLines.find((l) => l.soHieu === '2652/QĐ-BCT').text];
   check('54023310: cột cs ghi "IN, ID, MA, CN" → in "Trung Quốc, Malaysia, Indonesia và Ấn Độ" theo sổ, ở cả tóm tắt lẫn dòng', chu.every((c) => c.includes('Trung Quốc, Malaysia, Indonesia và Ấn Độ') && !/\bMA\b/.test(c)), JSON.stringify(chu));
   check('quyết định chỉ có ở cột cs thì vẫn kể, theo chữ của cột', cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)').policyLines.length === 1 && dongThue(cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)').policyLines).phongVe[0] === 'áp thuế chống bán phá giá Hàng A (XX) (9999/QĐ-BCT-2099)');
   const muoi = traThueChoNguoiDoc('25010050');
@@ -196,11 +198,44 @@ const trangThai = (hs, tra = traThueChoNguoiDoc) => tra(hs, {}).nghiaVuHoaChat?.
 const [HC_CO, HC_CHUA] = ['29222100', '29336100', '29053900', '32129011', '35071000', '38085210'].reduce(([a, b], hs) => (trangThai(hs) === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS' ? [[...a, hs], b] : [a, [...b, hs]]), [[], []]);
 check('trạng thái hoá chất: dòng "có thể" không làm mã thành "có chính sách ghi nhận theo mã"; dòng khai báo của chương 28, 29 và dòng nêu đích danh chất thì có', HC_CO.join() === '29222100,29336100,29053900' && HC_CHUA.every((hs) => /^CHUA_RO/.test(trangThai(hs)) && trangThai(hs) === trangThai(hs, buildTaxLookup)), JSON.stringify([HC_CO, HC_CHUA]));
 check('CA NGƯỢC 52029900: dòng thông tin (INFO) không bật, kể cả câu có chữ "Có thể"', traThueChoNguoiDoc('52029900').policyLines.some((l) => l.level === 'INFO' && /^Có thể/.test(l.text)) && traThueChoNguoiDoc('52029900').reviewByName === false && !traThueChoNguoiDoc('52029900').policyLines.some((l) => l.reviewByName));
-check('94059210: phần canCuDaThay trả ra vẫn đúng ba trường cũ', JSON.stringify(Object.keys(traThueChoNguoiDoc('94059210').policyLines.find((l) => l.rule === 'CS_CAN_CU_DA_THAY').canCuDaThay)) === '["boi","tuNgay","ids"]');
+check('94059210: các bước trong máy vẫn đủ ba trường canCuDaThay', JSON.stringify(Object.keys(buildTaxLookup('94059210', {}).policyLines.find((l) => l.rule === 'CS_CAN_CU_DA_THAY').canCuDaThay)) === '["boi","tuNgay","ids"]');
 { // Dòng của bảng mới chỉ tính là đã trả lời khi còn áp dụng.
   const bang = (active) => [{ hs: '9405', soHieu: '33/2026/TT-BCT', active, match: { level: 'HS4', code: '9405' }, loaiTacDong: 'CONG_BO_HOP_QUY', moTa: 'Hàng A', soDong: 1, dieuKien: '' }];
   const cu = (active) => cuaDoc('Hàng hóa KTCN về chất lượng SP HH nhóm 2 (1182/QĐ-BCT-PL1-2021)', bang(active)).policyLines.find((l) => l.rule === 'CS_CAN_CU_DA_THAY');
-  check('căn cứ cũ: dòng 33/2026/TT-BCT đang áp dụng thì đã trả lời, hết áp dụng thì chuyên viên vẫn phải xem', cu(true) && !cu(true).reviewByName && cu(false).reviewByName === true, JSON.stringify([cu(true), cu(false)]));
+  check('căn cứ cũ: dòng 33/2026/TT-BCT đang áp dụng thì nói thay, hết áp dụng thì chuyên viên vẫn phải xem', !cu(true) && cu(false).reviewByName === true, JSON.stringify([cu(true), cu(false)]));
+}
+{ // 7f. Dòng cột cs mà bảng của sổ đã trả lời (doiChieuCotCs): mỗi nhánh một ca, kèm ca ngược.
+  const dong = (hs) => traThueChoNguoiDoc(hs).policyLines.map((l) => l.text); const lan = (hs, re) => dong(hs).filter((t) => re.test(t)).length; const goc = (hs) => mapTaxLookup(hs).policyLines.map((l) => l.text);
+  const DOC = [...new Set(['72259990', '64041910', '87021010', '94059210', '84181039', '38086110', '90049050', '39262060', '84158111'])];
+  check('72259990: mỗi văn bản nói một lần, còn nước xuất xứ, cả đáp án trong 8 dòng', [/1959\/QĐ-BCT/, /3176\/QĐ-BCT/, /765\/QĐ-BCT/].every((re) => lan('72259990', re) === 1 && goc('72259990').filter((t) => re.test(t)).length === 2) && dong('72259990').length <= 8
+    && /^Thuế chống bán phá giá chính thức đối với thép cán nóng độ dày 1,2–25,4 mm, .* xuất xứ Trung Quốc — 1959\/QĐ-BCT$/.test(dong('72259990')[0]), JSON.stringify(dong('72259990')));
+  check('87021010: có dòng 49/2026/TT-BXD, 31/2026/QĐ-TTg thì hết dòng dẫn 12/2022, 23/2019; dòng 31/2026 nói luôn nghĩa vụ', !lan('87021010', /12\/2022|23\/2019/) && lan('87021010', /^Có thể: hàng nhập khẩu phải làm thủ tục hải quan tại cửa khẩu nhập — 31\/2026\/QĐ-TTg; bảng ghi cho: Xe ô tô chở người dưới 16 chỗ ngồi$/) === 1, JSON.stringify(dong('87021010')));
+  check('CA NGƯỢC 38086110: cùng 16/2024/TT-BYT nhưng khác thủ tục (đăng ký lưu hành, kiểm tra chất lượng) thì giữ cả hai', lan('38086110', /16\/2024\/TT-BYT/) === 2 && traThueChoNguoiDoc('38086110').policyProcedures.some((p) => p.code === 'giay-phep-luu-hanh'), JSON.stringify(dong('38086110')));
+  const bang = (soHieu, loaiTacDong, level = 'HS8', dieuKien = '') => ({ hs: '99990000', soHieu, active: true, match: { level, code: level === 'HS8' ? '99990000' : '9999' }, loaiTacDong, moTa: 'Hàng A', soDong: 1, dieuKien });
+  const TP = 'Thực phẩm, phụ gia thực phẩm (15/2024/TT-BYT)'; const chu = (cs, ds, them) => cuaDoc(cs, ds, them).policyLines.map((l) => l.text);
+  check('dòng cột cs mức chặn: dòng sổ mức chặn cùng văn bản thì nói thay; chỉ có dòng "Có thể" thì giữ', chu(TP, [bang('15/2024/TT-BYT', 'KIEM_TRA_ATTP')]).length === 1 && chu(TP, [bang('15/2024/TT-BYT', 'KIEM_TRA_ATTP', 'HS4')]).includes(TP), JSON.stringify(chu(TP, [bang('15/2024/TT-BYT', 'KIEM_TRA_ATTP', 'HS4')])));
+  check('CA NGƯỢC văn bản có bảng nhiều loại nghĩa vụ (01/2024/TT-BNNPTNT): dòng an toàn thực phẩm không nói thay dòng kiểm dịch', chu('Thực vật phải kiểm dịch (01/2024/TT-BNNPTNT M9)', [bang('01/2024/TT-BNNPTNT', 'KIEM_TRA_ATTP')]).length === 2);
+  const NHOM2 = 'Hàng hóa KTCN về chất lượng SP HH nhóm 2 (1182/QĐ-BCT-PL1-2021)'; const hangCu = cuaDoc(NHOM2, [bang('33/2026/TT-BCT', 'KIEM_TRA_CHAT_LUONG', 'HS4', QSD)]);
+  check('CA NGƯỢC dòng sổ chỉ nói hàng đã qua sử dụng thì không nói thay dòng chưa kiểm của hàng mới', hangCu.reviewByName === true && hangCu.policyLines.some((l) => l.reviewByName && l.text.includes('1182/QĐ-BCT')), JSON.stringify(hangCu.policyLines.map((l) => [l.reviewByName, l.text])));
+  const [phongVe] = inChuBang(cuaDoc('', [bang('9999/QĐ-BCT', 'PHONG_VE_THUONG_MAI', 'HS8', `Điều 1: Thuế CBPG chính thức đối với ${'thép tấm '.repeat(30)}xuất xứ Trung Quốc và Hàn Quốc từ 14/08/2025`)]).policyLines);
+  check('dòng thuế phòng vệ có tên hàng quá dài: cắt tên hàng, giữ nước xuất xứ và số quyết định trong 200 ký tự', phongVe.text.length <= 200 && /^Thuế chống bán phá giá chính thức đối với thép tấm .*… xuất xứ Trung Quốc và Hàn Quốc — 9999\/QĐ-BCT$/.test(phongVe.text), phongVe.text);
+  check('các bước trong máy giữ đủ dòng cột cs', chu(TP, [bang('15/2024/TT-BYT', 'KIEM_TRA_ATTP')], { choNguoiDoc: false }).length === 2);
+  // Vắng mã: văn bản thay đã xác nhận.
+  const ong = traThueChoNguoiDoc('73069011');
+  check('73069011: đã đối chiếu, không ghi mã → một câu, mức INFO; phần soát căn cứ và danh sách văn bản cũng thôi nhắc văn bản cũ', ong.policyLines.at(-1).level === 'INFO' && !ong.policyBasisReview && !ong.policyBasisStatus && mapTaxLookup('73069011').policyBasisStatus === 'OUTDATED_BASIS' && !ong.vanBanQuanLy.some((v) => /12\/2022|62\/2024/.test(v)), JSON.stringify([ong.policyBasisReview, ong.vanBanQuanLy]));
+  check('64041910, 69041000, 70052120: bảng mới còn ghi giày, gạch, kính ở mã khác → chuyên viên xem, căn cứ vẫn phải đối chiếu', ['64041910', '69041000', '70052120'].every((hs) => { const r = traThueChoNguoiDoc(hs); return r.reviewByName === true && r.policyBasisStatus === 'OUTDATED_BASIS' && r.policyLines.some((l) => l.rule === 'CS_DA_DOI_CHIEU' && l.level === 'NOTICE' && /^Chưa kiểm: .* không ghi mã này nhưng còn ghi hàng cùng loại ở mã khác/.test(l.text)); }), JSON.stringify(dong('69041000')));
+  check('CA NGƯỢC 76110000 (danh mục cũ ghi là không phải kiểm tra), 89011010 (bảng mới không có tàu thuyền), 90049050 (không còn kính bảo hộ), 87089911 (bảng mới chỉ còn khung xe máy): không bật', ['76110000', '89011010', '90049050', '87089911'].every((hs) => lan(hs, /^Đã đối chiếu: .* không ghi mã này$/) >= 1 && traThueChoNguoiDoc(hs).reviewByName === false), JSON.stringify(dong('76110000')));
+  check('87021010 (bỏ dòng cũ), 64041910 (chưa kiểm): danh sách văn bản quản lý cũng không còn văn bản cũ', ['87021010', '64041910'].every((hs) => !traThueChoNguoiDoc(hs).vanBanQuanLy.some((v) => /^(?:12\/2022|62\/2024|23\/2019|01\/2021)\//.test(v))), JSON.stringify(['87021010', '64041910'].map((hs) => traThueChoNguoiDoc(hs).vanBanQuanLy)));
+  // Vắng mã: quan hệ thay mới là suy đoán.
+  const den = traThueChoNguoiDoc('94059210');
+  check('94059210: sổ chưa ghi 1182/QĐ-BCT phụ lục 1 đã bị thay → không câu nào nói "đã được thay", kể cả phần soát căn cứ', !/đã được thay|thay thế/.test(dong('94059210').join() + den.policyBasisReview.noteVi + den.warnings.summary) && den.policyBasisStatus === 'NEEDS_REVIEW' && mapTaxLookup('94059210').policyBasisStatus === 'OUTDATED_BASIS', JSON.stringify([dong('94059210'), den.policyBasisReview]));
+  check('84158111: 292/2026/NĐ-CP nhiều loại nghĩa vụ, chưa biết có nói tới tạm nhập tái xuất có điều kiện hay không → giữ nguyên dòng', lan('84158111', /^Hàng ĐQSD kinh doanh TNTX có ĐK \(69\/2018\/NĐ-CP\) — .*cần đối chiếu văn bản thay thế/) === 1, JSON.stringify(dong('84158111')));
+  // "Danh mục liên quan": chỉ nói nghĩa vụ khi mọi mục của văn bản cùng ghi một câu.
+  const HQ = 'hàng nhập khẩu phải làm thủ tục hải quan tại cửa khẩu nhập'; const khac = (...dk) => chu('', dk.map((d, i) => ({ ...bang('9999/2099/TT-ABC', 'KHAC', 'HS8', d), phuLuc: `PL${i}` })))[0].split(' — ')[0];
+  check('"Danh mục liên quan" nói nghĩa vụ bảng ghi; các mục ghi khác nhau hoặc có mục không ghi thì thôi', khac(`tiền chất thuốc nổ; ${HQ}`, HQ) === 'Hàng nhập khẩu phải làm thủ tục hải quan tại cửa khẩu nhập' && khac('Chỉ áp khi XUẤT KHẨU: gỗ (Điều 2)') === 'Chỉ áp khi XUẤT KHẨU' && khac(HQ, '') === 'Danh mục liên quan' && khac(HQ, 'Chỉ áp khi XUẤT KHẨU') === 'Danh mục liên quan', JSON.stringify([khac(HQ), khac(HQ, '')]));
+  check('mọi câu mới gọn trong 200 ký tự và không mất dòng nào mà không có dòng nói thay', DOC.every((hs) => traThueChoNguoiDoc(hs).policyLines.filter((l) => /^CS_(?:DA_DOI_CHIEU|CAN_CU_DA_THAY)$/.test(l.rule) || l.loaiTacDong === 'PHONG_VE_THUONG_MAI').every((l) => l.text.length <= 200 && l.reasonVi.length > 0) && dong(hs).length > 0));
+  const lau = ['hàng ', 'hàng nhập khẩu ', '; hàng', 'giày: ', '(', ' - giày'].map((x) => { const luc = Date.now(); chu(TP, [{ ...bang('9999/2099/TT-ABC', 'KHAC', 'HS8', x.repeat(40000)), moTa: x.repeat(40000) }]); return Date.now() - luc; });
+  check('ReDoS: điều kiện, tên hàng dài 40.000 từ lặp, mỗi ca dưới 2 giây', lau.every((ms) => ms < 2000), JSON.stringify(lau));
 }
 
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.

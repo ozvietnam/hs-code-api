@@ -145,7 +145,7 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const ds = MOI_MA.map((ma) => [ma, doc(ma)]); const coHoi = ds.filter(([, t]) => (t.policyLines || []).some((l) => HOI.test(l.text))); const daHa = coHoi.filter(([, t]) => t.policyLevel !== 'BLOCKING');
   const sai = coHoi.filter(([ma, t]) => /^(?:0|1|2[0-49]|30)/.test(ma) || (t.policyLevel !== 'BLOCKING' && !t.reviewByName)).map(([ma]) => ma);
   kiem(`toàn biểu: ${coHoi.length} mã có dòng phải hỏi công dụng, không mã nào chương 1–24, 29, 30, mã nào chưa chặn thì chuyên viên phải xem`, coHoi.length > 50 && sai.length === 0, sai);
-  const CO_THE = /^Có thể: (?:phải|cấm nhập khẩu(?! hàng đã qua sử dụng))|^Áp thuế (?:CBPG|chống)|PVTM|^Biện pháp phòng vệ|MSDS\/COA/; const chuaXem = ds.filter(([, t]) => t.policyLevel !== 'BLOCKING' && (t.policyLines || []).some((l) => l.level === 'NOTICE' && CO_THE.test(l.text) && !l.reviewByName)).map(([ma]) => ma);
+  const CO_THE = /^Có thể: (?:phải|cấm nhập khẩu(?! hàng đã qua sử dụng))|^Áp thuế (?:CBPG|chống)|PVTM| xuất xứ \p{Lu}|MSDS\/COA/u; const chuaXem = ds.filter(([, t]) => t.policyLevel !== 'BLOCKING' && (t.policyLines || []).some((l) => l.level === 'NOTICE' && CO_THE.test(l.text) && !l.reviewByName)).map(([ma]) => ma);
   const CHUNG = /đã qua sử dụng|QSD|TNTX|tạm nhập|cửa khẩu phụ|^Có thể: thuộc diện hạn ngạch/; const batOan = ds.filter(([, t]) => (t.policyLines || []).some((l) => l.reviewByName && !CO_THE.test(l.text) && !/chỉ khi hàng|nếu hàng là/.test(l.text) && CHUNG.test(l.text))).map(([ma]) => ma);
   const soCoThe = ds.filter(([, t]) => (t.policyLines || []).some((l) => l.reviewByName && CO_THE.test(l.text))).length;
   const cau = ds.flatMap(([ma, t]) => (t.policyLines || []).map((l) => [ma, l.text])); const nguoc = cau.filter(([, c]) => /(?:bảng ghi cho|chỉ khi là): trừ(?!\p{L})/iu.test(c)); const tru = cau.filter(([, c]) => /; (?:trừ khi là: |có loại được trừ)/.test(c));
@@ -158,8 +158,9 @@ kiem('thuốc thành phẩm 30049020: bảng không ghi điều kiện hàng đa
   const noiChac = daHa.filter(([, t]) => Boolean(TUY.exec(t.warnings.summary)?.[1]) !== t.policyLines.some((l) => l.rule === 'CHEMICAL_DECLARATION') || !TUY.test(t.warnings.summary) || ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].some((k) => t.warnings[k])).map(([ma]) => ma);
   kiem(`${daHa.length} mã đã hạ xuống lưu ý: tóm tắt và cờ không nói chắc hơn dòng, còn ghi chú văn bản cũ`, noiChac.length === 0 && /113\/2017\/NĐ-CP/.test(tomTat) && !/NL làm thuốc/.test(tomTat), noiChac);
 
-  const matCauHoi = daHa.filter(([ma, t]) => t.policyLines.filter((l) => HOI.test(l.text)).length !== chan(ma).length).map(([ma]) => ma);
-  kiem('mã đã hạ: mỗi dòng chặn trong máy thành đúng một dòng có câu hỏi công dụng', matCauHoi.length === 0, matCauHoi);
+  const vanBan = (lines) => [...new Set(lines.flatMap((l) => l.text.match(/\d+\/\d{4}\/TT-[A-ZĐ]+/g) || []))].sort().join(); // cột cs và sổ cùng nói một văn bản thì cửa cho người đọc chỉ in dòng của sổ
+  const matCauHoi = daHa.filter(([ma, t]) => !vanBan(chan(ma)) || vanBan(t.policyLines.filter((l) => HOI.test(l.text))) !== vanBan(chan(ma))).map(([ma]) => ma);
+  kiem('mã đã hạ: mỗi văn bản có dòng chặn trong máy còn dòng hỏi công dụng', matCauHoi.length === 0, matCauHoi);
 
   // Nghĩa vụ hoá chất không theo công dụng nên phải nói riêng: khai báo cho mọi mã chương 28, 29; giấy chứng nhận khi tên dòng là chất ở Phụ lục II của 24/2026/NĐ-CP.
   const dongHoaChat = (t, rule) => t.policyLines.filter((l) => l.rule === rule);

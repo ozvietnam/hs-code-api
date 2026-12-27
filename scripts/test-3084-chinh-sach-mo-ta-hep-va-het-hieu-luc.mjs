@@ -84,17 +84,17 @@ console.log('1. Hai ca phản hồi thật #3084 qua /api/tax (mặc định B�
   const cdBlocking = (cauDao.policyLines || []).filter((l) => l.level === 'BLOCKING');
   const cd1182 = (cauDao.policyLines || []).find((l) => l.soHieu === '1182/QĐ-BCT');
   const cd33 = (cauDao.policyLines || []).find((l) => l.soHieu === '33/2026/TT-BCT');
-  const cdCsCu = (cauDao.policyLines || []).find((l) => l.rule === 'CS_CAN_CU_DA_THAY');
+  const cdCsCu = (cauDao.policyLines || []).some((l) => l.rule === 'CS_CAN_CU_DA_THAY');
   check(
     '85365099 cầu dao đảo chiều: /api/tax trả 200, NOTICE, chuyên viên phải xem, 0 dòng BLOCKING',
     cauDaoApi.code === 200 && cauDao.policyLevel === 'NOTICE' && cauDao.reviewByName === true && cdBlocking.length === 0,
     { code: cauDaoApi.code, level: cauDao.policyLevel, blockingLen: cdBlocking.length },
   );
   check(
-    '85365099 cầu dao đảo chiều: 1182/QĐ-BCT & 33/2026/TT-BCT nêu điều kiện phòng nổ, L6 CHUA_KIEM, cs OUTDATED_BASIS -> CS_CAN_CU_DA_THAY',
+    '85365099 cầu dao đảo chiều: 1182/QĐ-BCT & 33/2026/TT-BCT nêu điều kiện phòng nổ, L6 CHUA_KIEM, hai dòng ấy nói thay dòng cột cs',
     cd1182?.level === 'NOTICE' && /Thiết bị điều khiển phòng nổ/u.test(cd1182?.dieuKienMoTa || '') && cd1182?.doiChieuTenHang === 'CHUA_KIEM'
       && cd33?.level === 'NOTICE' && /Khởi động mềm phòng nổ/u.test(cd33?.dieuKienMoTa || '') && cd33?.doiChieuTenHang === 'CHUA_KIEM'
-      && cdCsCu?.level === 'NOTICE' && /33\/2026\/TT-BCT/.test(cdCsCu?.text || ''),
+      && !cdCsCu,
     { cd1182, cd33, cdCsCu },
   );
 }
