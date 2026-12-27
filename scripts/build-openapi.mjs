@@ -263,7 +263,7 @@ const TAX_RESPONSE = {
     policyNoteVi: str('Cảnh báo khi dữ liệu chính sách trống'),
     policyBasisReview: {
       type: 'object',
-      description: 'Chỉ có khi ô chính sách còn dẫn danh mục đã/đang bị thay theo khung KTCN 2026 (NĐ 37/2026). KHÔNG đổi policyByHs — báo để đối chiếu. Xem /api/ktcn-regime.',
+      description: 'Chỉ có khi ô chính sách còn dẫn danh mục đã/đang bị thay theo khung KTCN 2026 (NĐ 37/2026) và bảng mã của văn bản mới chưa trả lời cho mã này; đã trả lời thì xem policyLines. KHÔNG đổi policyByHs — báo để đối chiếu. Xem /api/ktcn-regime.',
       properties: {
         status: { type: 'string', enum: ['OUTDATED_BASIS', 'NEEDS_REVIEW'] },
         items: { type: 'array', items: { type: 'object', properties: {
