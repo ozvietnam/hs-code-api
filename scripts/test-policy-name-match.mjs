@@ -236,6 +236,7 @@ check('94059210: các bước trong máy vẫn đủ ba trường canCuDaThay', 
     ['69041000', `Có thể: phải công bố hợp quy — 41/2026/TT-BXD${KHAC_MA}: Gạch gốm ốp lát; trừ khi là: sản phẩm sản xuất, chế tạo riêng cho công trình`],
     ['70052120', `Có thể: phải kiểm tra chất lượng nhà nước — 41/2026/TT-BXD${KHAC_MA} (trích, chưa hết): Kính xây dựng: Kính nổi; Kính phủ phản quang; Kính phủ bức xạ thấp (Low E); Kính…`],
     ['19019032', `Có thể: phải kiểm tra an toàn thực phẩm — 28/2026/TT-BCT${KHAC_MA} (trích, chưa hết): Chiết xuất malt; chế phẩm thực phẩm từ bột, tấm, bột thô, tinh bột hoặc từ chiết…`],
+    ['68101100', `Có thể: phải công bố hợp quy — 41/2026/TT-BXD${KHAC_MA}: Tấm tường; Đá ốp lát; Sản phẩm bê tông khí chưng áp; Ngói lợp mái; có loại được trừ, phải đối chiếu bảng`],
     ['84251900', `Có thể: phải công bố hợp quy — 16/2026/TT-BNV${KHAC_MA}: Bàn nâng người, sàn nâng người; Pa lăng điện`],
     ['87089961', `Có thể: phải kiểm tra chất lượng nhà nước — 49/2026/TT-BXD${KHAC_MA}: Vành hợp kim nhẹ dùng cho xe ô tô; Kính an toàn của xe ô tô`]].filter(([hs, cau]) => { const r = traThueChoNguoiDoc(hs); return !r.policyLines.some((l) => l.text === cau && l.reviewByName && l.level === 'NOTICE') || r.policyBasisReview || /Chưa kiểm/.test(dong(hs)); });
   check('bảng mới không ghi mã nhưng ghi hàng cùng loại ở mã khác: nêu nghĩa vụ và tên hàng trong bảng, chuyên viên xem; tên cùng nhóm 4 số trước, dòng cùng loại đứng đầu, vế trừ của món này không trừ hộ món kia', !cungLoai.length, JSON.stringify(cungLoai.map(([hs]) => [hs, dong(hs)])));
