@@ -3,6 +3,7 @@ import './test-isolate-data.mjs';
 /**
  * #3229 — Tên dòng Biểu là một chất ở Phụ lục II, III của 24/2026/NĐ-CP thì nghĩa vụ của chất ấy áp cho mã.
  * Danh sách vàng: tests/fixtures/hoa-chat-ten-dong.json, đối chiếu tay với Công báo số 77 ngày 26/12/2026. Tất định, 0 lượt AI.
+ * Phần 9: bảng khí lạnh, chất làm suy giảm tầng ô-dôn đối chiếu từng mã với bản trích 06/2022/NĐ-CP, 01/2022/TT-BTNMT ở tests/fixtures/legal.
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -10,7 +11,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 console.warn = () => {};
 const { chatTheoTenDong, matchHoaChatTheoTenDong, doiChieuHoChat } = require('../lib/hoa-chat-ten-dong');
-const { traCuuCas, danhGiaChinhSachHoaChat, danhMucNd24 } = require('../lib/hoa-chat-nd24');
+const { traCuuCas, danhGiaChinhSachHoaChat, danhMucNd24, bangChatKiemSoat } = require('../lib/hoa-chat-nd24');
 const { thongTinCayBieu } = require('../lib/policy-levels');
 const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
 const { taxData } = require('../lib/data');
@@ -169,7 +170,77 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   const may = buildTaxLookup('28342990', { origin: 'CN', name: 'Chì nitrat, số CAS 10099-74-8' }).policyLines; kiem('các bước trong máy giữ chữ cũ cả khi tên có số CAS', may.some((l) => l.rule === 'CAS_ND24_KHONG_THUOC_DANH_MUC') && !may.some((l) => /theo họ chất|STT 41/.test(l.text)), may);
 }
 
-// ── 9. Từng lần nhắc tên: hợp chất đủ tên là hàng, tên trần kèm chỉ tiêu là tạp chất; tên hàng và ô thành phần đọc như nhau ─────
+// ── 9. Khí lạnh, chất làm suy giảm tầng ô-dôn: văn bản in sẵn mã HS nên nối theo mã ─────────────────────────────
+{
+  const vanBan = (ten) => fs.readFileSync(new URL(`../tests/fixtures/legal/${ten}`, import.meta.url), 'utf8').normalize('NFC'); const bang = bangChatKiemSoat().dong; const so = (r) => r.ma.replace(/\./g, '');
+  const tt = vanBan('tt01-2022-vbhn-trich.txt'); const cat = tt.search(/^\s*Phụ lục III\.3\s*$/m); const nd = vanBan('nd06-2022-vbhn-112-2026-trich.txt');
+  const in3 = { 'III.2': tt.slice(tt.search(/^\s*Phụ lục III\.2\s*$/m), cat), 'III.3': tt.slice(cat), DM01: nd.slice(nd.indexOf('DANH MỤC CẤM SẢN XUẤT')) };
+  for (const [cho, chu] of Object.entries(in3)) {
+    const trongVanBan = [...new Set(chu.match(/\b(?:2903|3827|84\d\d)\.\d{2}(?:\.\d{2})?\b/g))].sort(); const trongBang = [...new Set(bang.filter((r) => (r.cho === cho || (cho === 'DM01' && r.cam)) && !r.khongIn && !r.maIn).map((r) => r.ma))].sort();
+    kiem(`${cho}: ${trongVanBan.length} mã văn bản in, bảng ghi đúng từng mã, không thừa không thiếu`, trongVanBan.length > 6 && trongVanBan.join() === trongBang.join(), [trongVanBan, trongBang]);
+  }
+  kiem('mã ghi "không in" thì đúng là không có trong ba danh mục; mã in ở chỗ khác thì chỗ khác ấy có', bang.every((r) => (!r.khongIn || (r.xem && !Object.values(in3).some((x) => x.includes(r.ma)))) && (!r.maIn || (r.xem && in3[r.cho].includes(r.maIn) && !in3[r.cho].includes(r.ma)))));
+  const dong = (t) => t.policyLines.filter((l) => /06\/2022\/NĐ-CP/.test(l.text)); const cua = (hs) => bang.filter((r) => hs.startsWith(so(r)));
+  const trongDien = MOI_MA.filter((hs) => cua(hs).length); const theoMa = new Map(trongDien.map((hs) => [hs, doc(hs)])); const chu = (hs) => dong(theoMa.get(hs)).map((l) => l.text).join(' | ');
+  const ngoai = MOI_MA.filter((hs) => /^(?:2903|3808|3824|3825|3827|8414|8415|8418|8424)/.test(hs) && !theoMa.has(hs) && dong(doc(hs)).length); kiem('tủ lạnh, máy lạnh ngoài mục C, HFO, mã khác của 29.03 và 38.27: không dòng nào; mọi mã của bảng có trong Biểu', trongDien.length === 48 && ngoai.length === 0 && bang.every((r) => trongDien.some((hs) => hs.startsWith(so(r)))), [trongDien.length, ngoai]);
+  const lechMuc = [...theoMa].filter(([hs, t]) => { const r = cua(hs); const chan = r.filter((x) => !x.xem); return dong(t).length !== r.length || dong(t).some((l, i) => (l.level === 'BLOCKING') === Boolean(r[i].xem) || Boolean(l.reviewByName) !== Boolean(r[i].xem))
+    || (chan.length ? t.policyLevel !== 'BLOCKING' || !t.hasPolicyWarning || Boolean(t.warnings?.requiresLicense) !== chan.some((x) => x.nghiaVu !== 'CAM') : !t.reviewByName || t.warnings?.requiresLicense); }).map(([hs]) => hs);
+  kiem(`${trongDien.length} mã: đúng số dòng, đúng mức; hạn ngạch và giấy phép bật cờ, lệnh cấm chặn mà không bật cờ giấy phép, dòng rộng hơn danh mục thì chuyên viên kiểm`, lechMuc.length === 0, lechMuc);
+  const dai = trongDien.filter((hs) => dong(theoMa.get(hs)).some((l) => l.text.length > 200)); kiem('mỗi câu gói trong 200 ký tự, chỗ in ngắn không cắt mất nghĩa vụ, điều kiện hay ngoại lệ', dai.length === 0, dai.map((hs) => chu(hs)));
+  const co = (hs, ...cau) => kiem(`${hs}: ${cau.join('; ')}`, cau.every((x) => chu(hs).includes(x)), chu(hs));
+  co('29034500', 'Phải có hạn ngạch nhập khẩu của năm do Bộ Nông nghiệp và Môi trường phân bổ để thông quan: HFC-134, HFC-134a — Điều 26 khoản 5 06/2022/NĐ-CP, Phụ lục III.3 01/2022/TT-BTNMT'); co('29037200', 'HCFC-123', 'Phụ lục III.2'); co('38276110', 'R-404A'); co('38276900', 'hạn ngạch');
+  co('29037300', 'Cấm nhập khẩu HCFC-141b (CAS 1717-00-6); còn lại, HCFC-141 phải có hạn ngạch của năm'); co('29034100', 'Cấm nhập khẩu HFC-23 để dùng trong phòng cháy, chữa cháy; còn lại, HFC-23 phải có hạn ngạch'); co('29037100', 'Cấm nhập khẩu HCFC-22 để sản xuất xốp XPS; còn lại, HCFC-22 phải có hạn ngạch'); co('38273200', 'Cấm nhập khẩu HCFC-141b trộn sẵn polyol làm xốp PU; còn lại, hỗn hợp có HCFC phải có hạn ngạch');
+  co('29036100', 'Phải có giấy phép nhập khẩu của Bộ Nông nghiệp và Môi trường cho metyl bromua, chỉ để khử trùng, kiểm dịch — Điều 22 khoản 4, Điều 29 khoản 1 06/2022/NĐ-CP'); co('29031400', 'Cấm nhập khẩu cacbon tetraclorua (CTC), trừ khi dùng trong phòng thí nghiệm và phân tích'); co('29037600', 'Cấm nhập khẩu Halon-1211, Halon-1301, Halon-2402, trừ chất tái chế phục vụ phòng cháy, chữa cháy hàng không');
+  co('29037700', 'Cấm nhập khẩu nếu hàng là CFC-11, CFC-12, CFC-13, CFC-111 đến CFC-115, CFC-211 đến CFC-217, trừ khi dùng trong phòng thí nghiệm', 'chuyên viên kiểm'); co('29037900', 'Cấm nhập khẩu nếu hàng là bromoclorometan (Halon-1011, CAS 74-97-5)', 'hạn ngạch nhập khẩu của năm', 'nếu hàng là HCFC khác'); co('29034900', 'nếu hàng là HFC khác', 'chuyên viên kiểm'); co('38276190', 'nếu hàng là hỗn hợp có HFC', 'chuyên viên kiểm');
+  const vet = trongDien.filter((hs) => /^3827(?:1|20)/.test(hs) && chu(hs).includes(', trừ tạp chất vết không thể loại bỏ và thuộc đối tượng miễn trừ theo Nghị định thư Montreal;')); kiem('6 mã hỗn hợp bị cấm: ngoại lệ tạp chất vết đủ hai vế', vet.length === 6, vet);
+  const lyDo = (hs) => dong(theoMa.get(hs)).map((l) => l.reasonVi).join(' | '); const TEN_VB = { 'III.2': 'Quy định chi tiết thi hành Luật Bảo vệ môi trường về ứng phó với biến đổi khí hậu', DM01: 'Quy định giảm nhẹ phát thải khí nhà kính và bảo vệ tầng ô-dôn' }; TEN_VB['III.3'] = TEN_VB['III.2'];
+  const saiTen = trongDien.filter((hs) => dong(theoMa.get(hs)).some((l, i) => !l.reasonVi.includes(`${cua(hs)[i].cho === 'DM01' ? '06/2022/NĐ-CP' : '01/2022/TT-BTNMT'} — "${TEN_VB[cua(hs)[i].cho]}".`))); kiem('lời giải thích ghi đúng tên của văn bản in danh mục: thông tư ra thông tư, nghị định ra nghị định', saiTen.length === 0, saiTen.map(lyDo));
+  kiem('lời giải thích trích nguyên văn điều luật, nói đăng ký trước, và vì sao bromoclorometan ở 2903.79', /^Văn bản in mã này trong danh mục: mã 2903\.45\.00, .*Điều 24 khoản 1 06\/2022\/NĐ-CP\).*Điều 26 khoản 5 06\/2022\/NĐ-CP: "Thông báo phân bổ, điều chỉnh, bổ sung hạn ngạch nhập khẩu là cơ sở để cơ quan hải quan/.test(lyDo('29034500')) && /^Văn bản không in mã này.*Danh mục in chất này ở mã 2903\.78\.00\. Trường hợp có sự khác biệt/.test(lyDo('29037900')), [lyDo('29034500'), lyDo('29037900')]);
+  const camHan = trongDien.filter((hs) => cua(hs).some((r) => r.nghiaVu === 'CAM' && !r.xem)); const traiNhau = camHan.filter((hs) => { const t = theoMa.get(hs); return !/^Cấm nhập khẩu .*; dòng khác chỉ cho hàng ngoại lệ — /.test(t.policyLines[0].text) || !/^Cấm nhập khẩu /.test(t.warnings?.summary || ''); });
+  kiem(`${camHan.length} mã cấm nhập: câu cấm đứng đầu, nói các dòng khác chỉ cho hàng ngoại lệ`, camHan.length === 9 && traiNhau.length === 0, [camHan, traiNhau]);
+  const theCam = camHan.filter((hs) => { const p = theoMa.get(hs).policyProcedures.find((x) => x.code === 'cam-nhap-khau'); return p?.ministry !== 'BNNMT' || !/Bộ Nông nghiệp và Môi trường/.test(p.agency) || /BQP|BCT|Quốc phòng|Công Thương/.test(`${p.ministry} ${p.ministryLabel} ${p.agency}`); }); kiem('thẻ thủ tục cấm nhập ghi cơ quan của dòng cấm; lệnh cấm khác giữ thẻ chung', theCam.length === 0 && doc('24041100').policyProcedures.find((x) => x.code === 'cam-nhap-khau').ministry === 'BQP / BCT', theCam);
+  const tomTat = [['29034500', /^Phải có hạn ngạch/], ['29037300', /^Cấm nhập khẩu HCFC-141b/]].filter(([hs, re]) => { const t = theoMa.get(hs).warnings?.summary || ''; return !re.test(t) || /có phải xin giấy phép/.test(t); }); kiem('câu tóm tắt nói hạn ngạch trước, không nói ngược là chưa biết có phải xin phép', tomTat.length === 0, tomTat.map(([hs]) => [hs, theoMa.get(hs).warnings?.summary]));
+  // Sổ có dòng đúng mã của văn bản nào thì phần của văn bản ấy ở bảng này tự nhường, không in lặp.
+  const nhuong = (hs, ...vb) => matchHoaChatTheoTenDong({ hs, cay: cay(hs), soCoBang: new Set(vb) }).filter((m) => m.ruleId === 'chat-kiem-soat').map((m) => m.loaiTacDong).join();
+  kiem('sổ có bảng mã thì bảng tự nhường theo từng văn bản', nhuong('29037900') === 'CAM_NHAP_KHAU,GIAY_PHEP' && nhuong('29037900', '01/2022/TT-BTNMT') === 'CAM_NHAP_KHAU' && nhuong('29037900', '06/2022/NĐ-CP') === 'GIAY_PHEP' && nhuong('29034500', '01/2022/TT-BTNMT') === '' && nhuong('29034500', '24/2026/NĐ-CP') === 'GIAY_PHEP');
+  // Hạn ngạch là nghĩa vụ khác với khai báo và giấy phép hoá chất của 26/2026/NĐ-CP: khách ghi số CAS thì vẫn còn, dòng khai báo vẫn còn.
+  for (const [hs, cas] of [['29034500', '811-97-2'], ['29034200', '75-10-5'], ['29037100', '75-45-6'], ['29036100', '74-83-9']]) { const t = doc(hs, { cas }); kiem(`${hs} kèm số CAS ${cas}: vẫn đủ dòng, vẫn bật cờ`, dong(t).length === cua(hs).length && t.warnings.requiresLicense, t.policyLines); }
+  kiem('29034500: vẫn phải khai báo hoá chất, chỉ một dòng', theoMa.get('29034500').policyLines.filter((l) => l.rule === 'CHEMICAL_DECLARATION').length === 1);
+  const goi = [...theoMa].filter(([, t]) => t.legalDocs.find((d) => d.code === '06/2022/NĐ-CP')?.titleVi !== TEN_VB.DM01 || (t.policyProcedures || []).some((p) => p.code === 'gp-nk') || (t.warnings?.requiresLicense && !(t.policyProcedures || []).some((p) => p.code === 'giay-phep-nhap-khau'))).map(([hs]) => hs); kiem('gói văn bản ghi đúng tên nghị định; thủ tục không chỉ sang Cục Xuất nhập khẩu', goi.length === 0, goi);
+  // Thiết bị in ở mục C chỉ bị cấm khi dùng đúng một chất. Máy không đọc loại gas từ chữ khách: ghi gì cũng một câu có điều kiện, chuyên viên kiểm, nhãn sẵn có giữ nguyên.
+  const thietBi = bang.filter((r) => r.thietBi).map(so); kiem('mục C có đúng bốn mã thiết bị', thietBi.join() === '84151020,84151030,84152010,84241090', thietBi);
+  const co4 = (t) => ['requiresLicense', 'requiresInspection', 'requiresQuarantine', 'dualUseControl'].map((k) => Boolean(t.warnings?.[k])).join(); const dang = (t) => JSON.stringify([dong(t).map((l) => [l.text, l.level, l.reviewByName]), t.policyLevel, t.reviewByName, co4(t)]);
+  const chuGas = ['gas R-22', 'gas F22 hoặc R134a', 'gas R–22', 'R22-free', '无R22', '三氟甲烷灭火器 CO2 启动', 'Bình chữa cháy khí HFC-23', 'Bình chữa cháy CO2', 'gas R-32', 'không dùng R22'];
+  const khac = thietBi.flatMap((hs) => chuGas.flatMap((name) => [{ name }, { purpose: name }]).filter((x) => dang(doc(hs, x)) !== dang(theoMa.get(hs))).map((x) => [hs, x])); kiem('bốn mã thiết bị: khách ghi gas gì thì dòng, mức và nhãn vẫn như không ghi', khac.length === 0, khac);
+  kiem('bốn mã thiết bị: câu có điều kiện, chuyên viên kiểm, cờ kiểm tra sẵn có giữ nguyên; lời giải thích nói đăng ký, báo cáo, không phải điều kiện thông quan', thietBi.every((hs) => /^Cấm nhập khẩu nếu hàng là .* dùng (?:gas HCFC-22 \(R-22\)|HFC-23) — Điều 22 khoản 5 06\/2022\/NĐ-CP — chuyên viên kiểm$/.test(chu(hs)) && /kể cả HFC, phải đăng ký, báo cáo với Bộ Nông nghiệp và Môi trường \(điểm c Điều 24 khoản 1 06\/2022\/NĐ-CP\); đây không phải điều kiện thông quan/.test(lyDo(hs)) && co4(theoMa.get(hs)) === co4(buildTaxLookup(hs, { origin: 'CN' }))) && theoMa.get('84241090').warnings.requiresInspection, thietBi.map((hs) => [chu(hs), lyDo(hs)]));
+  const may = trongDien.filter((hs) => dong(buildTaxLookup(hs, { origin: 'CN' })).length); kiem('các bước trong máy, lời nhắc AI giữ chữ cũ: không dòng nào', may.length === 0, may);
+}
+
+// ── 10. Gói văn bản ghi tên của chính văn bản, không ghi câu trích hay tên chất ─────────────────────────────────
+{
+  const { lookup } = require('../lib/plhq-registry'); const { matchPolicyByName } = require('../lib/policy-name-match');
+  const coDongTen = MOI_MA.filter((hs) => vang[hs] || matchPolicyByName({ hs, tariffNameVi: taxData[hs].vn }).length || /^(?:2903|3827|8415|842410)/.test(hs)); const tenSai = []; let soVanBan = 0;
+  for (const hs of coDongTen) for (const x of [{}, { gon: true }]) { const t = doc(hs, x); for (const m of t.policyByName || []) { const so = m.soHieu || m.docCode; const d = (t.legalDocs || []).find((y) => y.code === so); const ten = lookup(so)?.ten; if (!d || !ten || (x.gon && !d.titleVi)) continue; soVanBan += 1; if (x.gon ? !ten.startsWith(String(d.titleVi).replace(/…$/, '').trimEnd()) : d.titleVi !== ten) tenSai.push([hs, so, d.titleVi]); } }
+  kiem(`${coDongTen.length} mã có dòng khớp theo tên, bản đủ và bản gọn: tên văn bản đúng như sổ`, coDongTen.length > 300 && soVanBan > 400 && tenSai.length === 0, [coDongTen.length, soVanBan, tenSai.length, tenSai.slice(0, 5)]);
+  kiem('29051100: gói văn bản ghi tên nghị định, câu luật vẫn nằm ở lời giải thích', doc('29051100').legalDocs.find((d) => d.code === '24/2026/NĐ-CP').titleVi === 'Quy định các danh mục hoá chất thuộc phạm vi điều chỉnh của Luật Hoá chất' && /phải có Giấy phép/.test(hoaChat(doc('29051100'))[0].reasonVi));
+}
+
+// ── 11. Cột chính sách trống: loại giấy phép và lý do thủ tục lấy từ dòng luật, không lấy chữ AI ghi cho mã ───────
+{
+  const { getEnrichedForHs } = require('../lib/enriched-data');
+  const trong = MOI_MA.filter((hs) => !String(taxData[hs].cs || '').trim() && getEnrichedForHs(hs)?.warnings); const chuAi = (hs) => { const w = getEnrichedForHs(hs).warnings; return new Set([...(w.licenseTypes || []), ...(w.inspectionTypes || [])]); };
+  const ro = trong.filter((hs) => { const ai = chuAi(hs); return [{}, { gon: true }].some((x) => { const t = doc(hs, x); return [...(t.warnings?.licenseTypes || []), ...(t.policyProcedures || []).map((p) => p.matchedRaw)].some((c) => ai.has(c)); }); });
+  kiem(`${trong.length} mã cột chính sách trống mà có chữ AI: bản đủ, bản gọn không in loại giấy phép hay lý do thủ tục do AI ghi`, trong.length > 300 && ro.length === 0, [trong.length, ro.length, ro.slice(0, 5)]);
+  const khongSoHieu = trong.filter((hs) => (doc(hs).warnings?.licenseTypes || []).some((x) => !/ \(\S+\/\S+\)$/.test(x))); kiem('loại giấy phép nào cũng kèm số hiệu văn bản', khongSoHieu.length === 0, khongSoHieu.map((hs) => [hs, doc(hs).warnings.licenseTypes]));
+  const loai = (hs, x) => (doc(hs, x).warnings?.licenseTypes || []).join('; ');
+  for (const [hs, x, mong] of [['29101000', {}, 'Giấy phép nhập khẩu hoá chất cần kiểm soát đặc biệt (24/2026/NĐ-CP)'], ['29101000', { cas: '75-21-8' }, 'Giấy phép nhập khẩu hoá chất cần kiểm soát đặc biệt (24/2026/NĐ-CP)'], ['29034500', {}, 'Hạn ngạch nhập khẩu chất được kiểm soát (06/2022/NĐ-CP)'], ['29036100', {}, 'Giấy phép nhập khẩu (06/2022/NĐ-CP)'],
+    ['29037100', {}, 'Hạn ngạch nhập khẩu chất được kiểm soát (06/2022/NĐ-CP); Giấy phép nhập khẩu hoá chất cần kiểm soát đặc biệt (24/2026/NĐ-CP)'], ['28070010', {}, 'Giấy phép nhập khẩu (28/2026/NĐ-CP)'], ['29037700', {}, '']]) kiem(`${hs}${x.cas ? ` kèm CAS ${x.cas}` : ''}: loại giấy phép ${mong || 'không có'}`, loai(hs, x) === mong, loai(hs, x));
+  kiem('29034500: lý do thủ tục hoá chất là câu khai báo của luật', /^Phải khai báo hoá chất nhập khẩu/.test(doc('29034500').policyProcedures.find((p) => p.code === 'hoa-chat').matchedRaw));
+  const coCot = MOI_MA.filter((hs) => String(taxData[hs].cs || '').trim() && getEnrichedForHs(hs)?.warnings?.licenseTypes?.length).map((hs) => [hs, doc(hs).warnings?.licenseTypes || []]).filter(([, ds]) => ds.length); const doiCot = coCot.filter(([hs, ds]) => ds.some((x) => !chuAi(hs).has(x)));
+  kiem(`${coCot.length} mã có chữ ở cột chính sách: loại giấy phép rút từ cột ấy giữ nguyên`, coCot.length > 500 && doiCot.length === 0, doiCot);
+}
+
+// ── 12. Từng lần nhắc tên: hợp chất đủ tên là hàng, tên trần kèm chỉ tiêu là tạp chất; tên hàng và ô thành phần đọc như nhau ─────
 {
   const P = 'phép'; const KHONG_CHAN = 'không đòi'; const BO = 'không nhắc'; const XEM = 'chuyên viên kiểm, không đòi'; const BO_TEN = 'không nhắc, trừ khi số CAS lạ'; const muc = (t) => (t.warnings?.requiresLicense ? P : 'khác'); const xinTheoTen = (t) => t.policyLines.filter((l) => /^CAS_ND24_PL3_(?:GIAY_PHEP_NK|DOI_CHIEU_HO)$/.test(l.rule) || /STT (?:2[678]|3[2-9]|4[01]), 24\/2026/.test(l.text));
   for (const [hs, ten, mong] of [
@@ -203,7 +274,7 @@ for (const [hs, them, muc] of [['28011000', { importPurpose: 'kinh doanh' }, 'BL
   const vet = doc('28182000', { ingredients: [{ name: 'Nhôm oxit', weightPercent: 99.5 }, { name: 'Chì', weightPercent: 0.5 }] }); kiem('thành phần chỉ có tên, hàm lượng dưới mức: không nhắc', xinTheoTen(vet).length === 0, vet.policyLines);
 }
 
-// ── 10. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
+// ── 13. Chữ khách dài không làm máy đứng ──────────────────────────────────────────────────────────────────────
 for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['chữ có gốc muối', 'clorua '], ['ngoặc', 'phenol ( '], ['số', '1'], ['chấm câu', 'a. '], ['hai chấm', 'bot: '], ['công dụng', 'dung cho '], ['tên trần', 'chì '], ['hợp chất', 'natri asenit '], ['chỉ tiêu', 'chì: 5 ppm; ']]) {
   const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
