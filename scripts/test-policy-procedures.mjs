@@ -9,9 +9,9 @@
  *      - `01/2024/TT-BNNPTNT M15` (23091010..23099090, 29372900) -> không gắn `cam-nhap-khau`, `giay-phep-nhap-khau` hay `hoa-chat`.
  *      - `01/2024/TT-BNNPTNT M23` (26202100, 28049000, 29081100...) -> không gắn `cam-nhap-khau`, `giay-phep-nhap-khau` hay `duoc` từ M23.
  *   3. Toàn biểu 11.871 mã HS8:
- *      - Mọi mã trả `cam-nhap-khau` (67 mã, gồm 6 mã thuốc lá điện tử, thuốc lá nung nóng của 292/2026/NĐ-CP) đều có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`,
- *        `LISTING_CAM_NHAP_KHAU`, hoặc chữ cấm nhập khẩu rõ ràng (`cấm nhập khẩu` / `cấm NK` / `cấm XK, NK` / `cấm ĐTKD`).
- *      - Các mã `BLOCKING` rỗng thủ tục CHỈ gồm đúng 16 mã thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`), 0 mã `BLOCKING` nào khác rỗng thủ tục.
+ *      - Mã trả `cam-nhap-khau` ⇔ mã có dòng `BLOCKING` mang rule `CHEMICAL_BANNED`, `LISTING_CAM_NHAP_KHAU`, hoặc chữ cấm nhập khẩu rõ ràng (`cấm nhập khẩu` / `cấm NK` / `cấm XK, NK` / `cấm ĐTKD`).
+ *        Số mã đổi theo gói sổ nên không ghim; so với chính bảng của gói: bảng cấm cả mã thì phải có, bảng chỉ cấm một phần thì không được chặn cả mã.
+ *      - Mã `BLOCKING` rỗng thủ tục CHỈ là mã mà mọi dòng chặn đều thuần M15/M23 (câu gốc giữ nguyên trong `policyLines`); 16 mã đã biết còn thuần thì vẫn phải rỗng.
  *   4. 8 mã thuốc lá `24011010..24013090` chỉ giữ 1 thủ tục giấy phép (`giay-phep-nhap-khau`),
  *      không trùng `gp-nk`, trong khi mã hạn ngạch thuần (17019990, 2501*) vẫn giữ `gp-nk`.
  *   5. Chống ReDoS trong `mergeBlockingPolicyProcedures` (< 2.000 ms trên 40.000 từ lặp).
@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { chiCamMotPhan, dongGoi } from './goi-so-tho.mjs';
 
 const require = createRequire(import.meta.url);
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -197,7 +198,12 @@ let blockingTotal = 0;
 const emptyHelperList = [];
 const emptyLookupList = [];
 let camTotal = 0;
+let camTheoBang = 0;
+const chanTheoDongBang = [];
 const badCam = [];
+const camSot = [];
+const camKhongTheoBang = [];
+const thuanCamSuDung = new Set();
 const bothGpAndGiayPhep = [];
 
 for (const hs8 of allHs8) {
@@ -211,18 +217,27 @@ for (const hs8 of allHs8) {
     bothGpAndGiayPhep.push(hs8);
   }
 
+  const blockingLines = (mapped.policyLines || []).filter((l) => l.level === 'BLOCKING');
+  const hasExplicitBan = blockingLines.some((l) => (
+    l.rule === 'CHEMICAL_BANNED'
+    || l.rule === 'LISTING_CAM_NHAP_KHAU'
+    || EXPLICIT_BAN_RE.test(`${l.text || ''} ${l.soHieu || ''}`)
+  ));
   if (codes.includes('cam-nhap-khau') || lkCodes.includes('cam-nhap-khau')) {
     camTotal += 1;
-    const blockingLines = (mapped.policyLines || []).filter((l) => l.level === 'BLOCKING');
-    const hasExplicitBan = blockingLines.some((l) => (
-      l.rule === 'CHEMICAL_BANNED'
-      || l.rule === 'LISTING_CAM_NHAP_KHAU'
-      || EXPLICIT_BAN_RE.test(`${l.text || ''} ${l.soHieu || ''}`)
-    ));
     if (!hasExplicitBan) {
       badCam.push({ hs8, blocking: blockingLines.map((b) => `${b.rule}:${b.text}`) });
     }
   }
+  if (hasExplicitBan && !(codes.includes('cam-nhap-khau') && lkCodes.includes('cam-nhap-khau'))) camSot.push(hs8);
+  const camCaMa = [...new Set(dongGoi(hs8, 'CAM_NHAP_KHAU').filter((r) => !chiCamMotPhan(r)).map((r) => r.soHieu))].sort();
+  const chanTheoBang = [...new Set(blockingLines.filter((l) => l.rule === 'LISTING_CAM_NHAP_KHAU' && l.source === 'oz-wiki-plhq').map((l) => l.soHieu))].sort();
+  // Bảng cấm một món cụ thể mà mã là dòng "Loại khác" thì dòng ấy chờ đối chiếu tên hàng, không chặn cả mã.
+  const choDoiChieu = new Set((mapped.policyLines || []).filter((l) => l.rule === 'LISTING_CAM_NHAP_KHAU' && l.canDoiChieuTenHang).map((l) => l.soHieu));
+  if (!chanTheoBang.every((x) => camCaMa.includes(x)) || !camCaMa.every((x) => chanTheoBang.includes(x) || choDoiChieu.has(x))) camKhongTheoBang.push([hs8, camCaMa, chanTheoBang]);
+  if (camCaMa.length) camTheoBang += 1;
+  if (chanTheoBang.length) chanTheoDongBang.push(hs8);
+  if (blockingLines.length && blockingLines.every((l) => /01\/2024\/TT-BNNPTNT\s+M(?:15|23)\b/i.test(`${l.text} ${l.soHieu || ''}`))) thuanCamSuDung.add(hs8);
 
   if (lk.policyLevel === 'BLOCKING') {
     blockingTotal += 1;
@@ -232,15 +247,20 @@ for (const hs8 of allHs8) {
 }
 
 check(
-  `quét toàn biểu ${allHs8.length} mã: mọi mã cam-nhap-khau (${camTotal}) đều có căn cứ cấm nhập/cấm ĐTKD tường minh, 0 mã nhầm`,
-  allHs8.length === 11871 && camTotal === 67 && badCam.length === 0,
-  { camTotal, badCam },
+  `quét toàn biểu ${allHs8.length} mã: mọi mã cam-nhap-khau (${camTotal}) đều có căn cứ cấm nhập/cấm ĐTKD tường minh, 0 mã nhầm, 0 mã có câu cấm mà thiếu thẻ`,
+  allHs8.length === 11871 && camTotal > 0 && badCam.length === 0 && camSot.length === 0,
+  { camTotal, badCam, camSot },
 );
 check(
-  `quét toàn biểu ${allHs8.length} mã: mã BLOCKING rỗng thủ tục chỉ gồm đúng 16 mã thuần M15/M23 (0/${blockingTotal - 16} mã BLOCKING khác bị rỗng)`,
+  `quét toàn biểu: ${camTheoBang} mã bảng của sổ cấm nhập (${chanTheoDongBang.length} mã chặn) thì có dòng của đúng văn bản: chặn, hoặc chờ đối chiếu tên hàng; bảng chỉ cấm một phần thì không chặn cả mã`,
+  chanTheoDongBang.includes('93011000') && camKhongTheoBang.length === 0, // vũ khí quân sự: mã nào cũng bị hạ xuống chờ đối chiếu thì bài phải đỏ
+  { chanTheoDongBang, camKhongTheoBang },
+);
+check(
+  `quét toàn biểu ${allHs8.length} mã: ${emptyLookupList.length} mã BLOCKING rỗng thủ tục đều thuần M15/M23 (0/${blockingTotal - emptyLookupList.length} mã BLOCKING khác bị rỗng); mã đã biết còn thuần thì vẫn rỗng`,
   blockingTotal > 0 // số mã chặn đổi theo mỗi lần đồng bộ sổ văn bản nên không ghim; từng luật có ca riêng ở test-danh-muc-doi-chieu
-    && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_16)
-    && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_16),
+    && emptyLookupList.length > 0
+    && [emptyHelperList, emptyLookupList].every((ds) => ds.every((hs) => thuanCamSuDung.has(hs)) && M15_M23_ONLY_16.every((hs) => ds.includes(hs) || !thuanCamSuDung.has(hs))),
   { blockingTotal, emptyHelperList, emptyLookupList },
 );
 check(

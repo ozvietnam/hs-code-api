@@ -990,6 +990,7 @@ try {
     let totalBlockingScan = 0;
     const emptyLookupList = [];
     const emptyHelperList = [];
+    const thuanCamSuDung = new Set();
     let tobaccoDuocScan = 0;
     let ch49DupScan = 0;
     let leaf6Total = 0;
@@ -1016,6 +1017,7 @@ try {
       }
       if (lk.policyLevel !== 'BLOCKING') continue;
       totalBlockingScan += 1;
+      if (lk.policyLines.filter((l) => l.level === 'BLOCKING').every((l) => /01\/2024\/TT-BNNPTNT\s+M(?:15|23)\b/i.test(`${l.text} ${l.soHieu || ''}`))) thuanCamSuDung.add(hs8);
       if (!Array.isArray(lk.policyProcedures) || lk.policyProcedures.length === 0) {
         emptyLookupList.push(hs8);
       }
@@ -1047,11 +1049,11 @@ try {
       { tobaccoDuocScan, codes2401, codes8422, ch49DupScan, codes4901, codes8443, leaf6Total, leaf6Mismatch },
     );
     check(
-      `#3233 (G4) quét toàn biểu ${allHs8.length} mã: chỉ đúng 16 mã thuần M15/M23 (cấm sử dụng chất) rỗng thủ tục, 0 / ${totalBlockingScan - 16} mã BLOCKING còn lại bị rỗng`,
+      `#3233 (G4) quét toàn biểu ${allHs8.length} mã: ${emptyLookupList.length} mã rỗng thủ tục đều thuần M15/M23 (cấm sử dụng chất), 0 / ${totalBlockingScan - emptyLookupList.length} mã BLOCKING còn lại bị rỗng; mã đã biết còn thuần thì vẫn rỗng`,
       allHs8.length === 11871
         && totalBlockingScan > 0 // số mã chặn đổi theo mỗi lần đồng bộ sổ văn bản nên không ghim; từng luật có ca riêng ở test-danh-muc-doi-chieu
-        && JSON.stringify(emptyLookupList.sort()) === JSON.stringify(M15_M23_ONLY_16)
-        && JSON.stringify(emptyHelperList.sort()) === JSON.stringify(M15_M23_ONLY_16),
+        && emptyLookupList.length > 0
+        && [emptyLookupList, emptyHelperList].every((ds) => ds.every((hs) => thuanCamSuDung.has(hs)) && M15_M23_ONLY_16.every((hs) => ds.includes(hs) || !thuanCamSuDung.has(hs))),
       { totalHs: allHs8.length, totalBlockingScan, emptyLookupList, emptyHelperList },
     );
   }

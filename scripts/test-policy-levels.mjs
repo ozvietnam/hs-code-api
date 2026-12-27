@@ -2,6 +2,7 @@
 // được bật cờ; thủ tục thật (hợp quy, kiểm dịch, giấy phép) phải bật.
 import './test-isolate-data.mjs';
 import { createRequire } from 'module';
+import { dongGoi } from './goi-so-tho.mjs';
 
 const require = createRequire(import.meta.url);
 const { classifyPolicy, levelOfLine } = require('../lib/policy-levels');
@@ -291,6 +292,7 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   let orphanBlockingBadSev = 0;
   let orphanNonBlockingCount = 0;
   let orphanBlockingCount = 0;
+  const chanKhongGoc = [];
   let sevConflictCount = 0;
   let blockingDowngradedCount = 0;
   let statusMismatchCount = 0;
@@ -353,6 +355,7 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
         if (mapped.warnings?.severity !== 'LOW') orphanNonBlockingBadSev += 1;
       } else {
         orphanBlockingCount += 1;
+        if (!mapped.policyLines.some((l) => l.level === 'BLOCKING' && (l.source === 'name' || dongGoi(r.hs, l.loaiTacDong).some((g) => g.soHieu === l.soHieu)))) chanKhongGoc.push(r.hs);
         if (mapped.warnings?.severity === 'LOW' || mapped.warnings?.rawSeverityBeforeGate) orphanBlockingBadSev += 1;
       }
     }
@@ -380,12 +383,15 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     JSON.stringify({ allCount, orphanCount, orphanBadBasis, orphanBadFlag, orphanBadChem }),
   );
   check(
-    `#1830 toàn biểu: 321/321 mã orphan không BLOCKING có severity=LOW; 46/46 mã orphan BLOCKING giữ nguyên severity`,
-    orphanNonBlockingCount === 321
+    // Bao nhiêu mã bị chặn là do gói sổ (46, rồi 64 khi sổ có bảng 01/2022/TT-BTNMT, 119/2025/NĐ-CP) nên không ghim; mã nào chặn thì phải có dòng đúng 8 số của bảng, hoặc dòng khớp theo tên.
+    `#1830 toàn biểu: ${orphanNonBlockingCount} mã orphan không BLOCKING có severity=LOW; ${orphanBlockingCount} mã orphan BLOCKING giữ nguyên severity, mã nào cũng có dòng gốc`,
+    orphanNonBlockingCount + orphanBlockingCount === orphanCount
+      && orphanNonBlockingCount > 0
       && orphanNonBlockingBadSev === 0
-      && orphanBlockingCount === 46
-      && orphanBlockingBadSev === 0,
-    JSON.stringify({ orphanNonBlockingCount, orphanNonBlockingBadSev, orphanBlockingCount, orphanBlockingBadSev }),
+      && orphanBlockingCount > 0
+      && orphanBlockingBadSev === 0
+      && chanKhongGoc.length === 0,
+    JSON.stringify({ orphanNonBlockingCount, orphanNonBlockingBadSev, orphanBlockingCount, orphanBlockingBadSev, chanKhongGoc }),
   );
   check(
     '#1830 toàn biểu 11.871 mã: 0 mã hasActionablePolicy=false có warnings.severity ở mức CRITICAL/HIGH/MEDIUM',
