@@ -163,6 +163,28 @@ check('K5: 85166090 chỉ có dòng tuỳ hàng → CANH_BAO để người khai
   check('K5: khách đã ghi giấy phép, mã chỉ có dòng tuỳ hàng → vẫn không nói mã có nghĩa vụ', m?.trangThai === 'DAT' && /chỉ áp dụng cho đúng loại hàng/.test(m.noiDung) && !/có nghĩa vụ/.test(m.noiDung), items(co, 1, 'K5'));
 }
 {
+  const k5 = async (o) => items((await call({ dongHang: [dongMau(o)] }))._j, 1, 'K5'); const co = (ds, ma) => ds.find((m) => m.ma === ma);
+  for (const maHs of ['94059210', '84502000']) {
+    const m = co(await k5({ maHs, moTa: 'Hàng mới 100\u0025' }), 'CAN_KTCN_GIAY_PHEP');
+    check(`K5: ${maHs} chỉ có căn cứ cũ → nói Biểu dẫn văn bản cũ, không nói tuỳ loại hàng`, m?.trangThai === 'CANH_BAO' && /Biểu thuế còn dẫn văn bản cũ/.test(m.noiDung) && !/đúng loại hàng|có nghĩa vụ/.test(m.noiDung) && m.evidence.some((e) => /Căn cứ cũ/.test(e)), m);
+  }
+  const nhom = await k5({ maHs: '76041010', moTa: 'Nhôm thanh định hình', giayPhepCo: ['Giấy phép số 12'] }); const pv = co(nhom, 'CO_THE_CO_THUE_PHONG_VE');
+  check('K5: 76041010 có thể phải nộp thuế phòng vệ → cảnh báo riêng, giấy phép khách ghi không làm thành đạt, không đòi giấy phép', pv?.trangThai === 'CANH_BAO' && /tuỳ nước xuất xứ và nhà sản xuất/.test(pv.noiDung) && pv.evidence.some((e) => /2531\/QĐ-BCT/.test(e)) && !/giấy phép/i.test(pv.noiDung + pv.goiYSua) && !co(nhom, 'CAN_KTCN_GIAY_PHEP') && !co(nhom, 'DA_KHAI_GIAY_PHEP'), nhom);
+  check('K5: 76041010 mục lưu ý không nói "không thấy nghĩa vụ bắt buộc" cạnh cảnh báo thuế, không in lại dòng thuế', !nhom.some((m) => /Không thấy nghĩa vụ bắt buộc/.test(m.noiDung)) && nhom.filter((m) => m !== pv).every((m) => !(m.evidence || []).some((e) => /2531\/QĐ-BCT/.test(e))), nhom);
+  for (const [maHs, so, them] of [['17011400', ['1309', '1310'], { xuatXu: 'TH', giayPhepCo: ['Hạn ngạch số 1'] }], ['69072193', ['2174'], { xuatXu: 'IN' }], ['72259990', ['1959', '2310', '2822', '3176'], {}]]) {
+    const ds = await k5({ maHs, moTa: 'Hàng mới', ...them }); const thue = co(ds, 'CO_THE_CO_THUE_PHONG_VE'); const chu = (m) => (m.evidence || []).join('\n');
+    check(`K5: ${maHs} → cảnh báo thuế phòng vệ dù mã đã chặn vì lý do khác, mỗi quyết định đúng một lần trong cả K5, có tên nước`, thue?.trangThai === 'CANH_BAO' && so.every((s) => ds.map(chu).join('\n').split(`${s}/QĐ-BCT`).length === 2 && chu(thue).includes(`${s}/QĐ-BCT`)) && thue.evidence.slice(0, so.length).every((e) => / xuất xứ (?:Trung Quốc|Hàn Quốc|Thái Lan|Campuchia|Ấn Độ)/.test(e)), ds);
+  }
+  const muoi = await k5({ maHs: '25010050', moTa: 'Muối tinh' });
+  check('K5: 25010050 → cảnh báo hạn ngạch, dẫn 48/2026/TT-BCT đúng một lần, không dẫn văn bản cũ', co(muoi, 'CO_THE_CO_THUE_PHONG_VE')?.trangThai === 'CANH_BAO' && /hạn ngạch/.test(co(muoi, 'CO_THE_CO_THUE_PHONG_VE').noiDung) && JSON.stringify(muoi).split('48/2026/TT-BCT').length === 2 && !/12\/2018/.test(JSON.stringify(muoi)), muoi);
+  const che = co(await k5({ maHs: '09022010', moTa: 'Chè xanh' }), 'CAN_KTCN_GIAY_PHEP');
+  check('K5: 09022010 → evidence nói "trừ khi là: loại đã được chế biến…"', che.evidence.some((e) => /; trừ khi là: loại đã được chế biến và đóng gói/.test(e)), che);
+  const van = co(await k5({ maHs: '84818099', moTa: 'Van công nghiệp' }), 'CHUA_GHI_NHAN_CHINH_SACH_CHUONG_RUI_RO');
+  check('K5: 84818099 cột chính sách trống mà bảng ghi theo nhóm → evidence in chính dòng đó', van?.trangThai === 'CANH_BAO' && van.evidence.some((e) => /125\/2026\/TT-BCA/.test(e)), van);
+  const thuong = await k5({ maHs: '96170010', moTa: 'Bình giữ nhiệt' });
+  check('CA NGƯỢC K5: 96170010 chỉ có dòng hàng đã qua sử dụng → vẫn đạt, không cảnh báo chính sách', co(thuong, 'CO_LUU_Y_CHINH_SACH')?.trangThai === 'DAT' && !co(thuong, 'CO_THE_CO_THUE_PHONG_VE') && !co(thuong, 'CAN_KTCN_GIAY_PHEP'), thuong);
+}
+{
   const [m] = items((await call({ dongHang: [dongMau({ maHs: '28492000', moTa: 'Silic cacbua dạng bột dùng làm vật liệu mài' })] }))._j, 1, 'K5');
   check('K5: 28492000 chỉ phải khai báo hoá chất → nhắc khai báo hay được miễn, không đòi giấy phép', m?.trangThai === 'CANH_BAO' && /phải khai báo hoá chất nhập khẩu.*được miễn/.test(m.noiDung) && !/giấy phép/i.test(m.noiDung + m.goiYSua), m);
 }
