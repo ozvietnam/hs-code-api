@@ -299,6 +299,17 @@ check('94059210: các bước trong máy vẫn đủ ba trường canCuDaThay', 
   { // Bỏ chữ đầu quá chung "máy", "thiết" khỏi phép so hàng cùng loại: sáu mã 8421.39, 8479.89 thôi kéo nhầm Thang máy / Thiết bị nâng từ 8428; bảng ghi hai loại nghĩa vụ vẫn tách từng dòng.
     const thieu = ['84213990', '84798910', '84798950', '84798961', '84798969', '84798970'].filter((hs) => lan(hs, /16\/2026.*(?:Thang máy|Thiết bị nâng)/) > 0 || !traThueChoNguoiDoc(hs).policyLines.some((l) => l.level === 'INFO' && /Đã đối chiếu: 16\/2026\/TT-BNV .* không ghi mã này/.test(l.text || '')));
     check('chữ đầu "máy", "thiết" không kéo Thang máy hay Thiết bị nâng vào 84213990, 84798910, 84798950, 84798961, 84798969, 84798970', thieu.length === 0, JSON.stringify({ thieu, d8479: dong('84798910') }));
+    const r8421 = traThueChoNguoiDoc('84213990');
+    const nhacLoc = (r8421.policyLines || []).find((l) => l.level === 'NOTICE' && /16\/2026\/TT-BNV/.test(l.text || '') && /90200010/.test(l.text || '') && /90200090/.test(l.text || ''));
+    check('84213990 (#3443): có câu nhắc riêng NOTICE cho bộ lọc dùng trong mặt nạ và bán mặt nạ phòng độc (16/2026/TT-BNV ghi ở 90200010, 90200090), còn 84798910 và đường máy không thêm',
+      Boolean(nhacLoc)
+        && nhacLoc.doiChieuTenHang === 'CHUA_KIEM'
+        && nhacLoc.reviewByName === true
+        && r8421.hasActionablePolicy === true
+        && /Bộ lọc dùng trong mặt nạ và bán mặt nạ phòng độc/.test(nhacLoc.reasonVi || '')
+        && !dong('84798910').some((t) => /90200010|phòng độc/i.test(t))
+        && !goc('84213990').some((t) => /90200010|phòng độc/i.test(t)),
+      JSON.stringify({ lines: r8421.policyLines, goc: goc('84213990') }));
     const ds16 = bangCua('16/2026/TT-BNV').dong;
     ds16.push({ hs: '64999999', moTa: 'Giày cách điện công nghiệp', loaiTacDong: 'CONG_BO_HOP_QUY', dieuKien: null });
     try {
