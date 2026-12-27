@@ -10,7 +10,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { matchPolicyByName, loadRules } = require('../lib/policy-name-match');
 const { nameListings, hsListings, lookup: lookupRegistry } = require('../lib/plhq-registry');
-const { classifyPolicy } = require('../lib/policy-levels');
+const { classifyPolicy, dongThue, inChuBang, listingLines } = require('../lib/policy-levels');
 const { mapTaxLookup } = require('../lib/tax-mapper');
 const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
 const { keywords, normalizeVi } = require('../lib/vi-tokens');
@@ -124,6 +124,84 @@ for (const [l, bat] of [[{ loaiTacDong: 'KIEM_TRA_CHAT_LUONG' }, true], [{ loaiT
   check(`bảng ghi theo nhóm, ${l.loaiTacDong}${l.dieuKien ? ` "${l.dieuKien.slice(0, 40)}"` : ''}${l.active === false ? ' hết áp dụng' : ''}: ${bat ? 'bật' : 'không bật'}`, r.reviewByName === bat && r.hasActionablePolicy === bat && r.policyLevel !== 'BLOCKING' && !theoNhom(l, false).reviewByName, JSON.stringify(r));
 }
 check('tóm tắt: chỉ có căn cứ cũ thì nói đúng lý do, có dòng tuỳ hàng thì giữ câu tuỳ hàng', /^Biểu thuế còn dẫn văn bản cũ/.test(tomTat('94059210')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('87032354')) && /^Có chính sách chỉ áp dụng khi đúng loại hàng/.test(tomTat('85013221')));
+
+// 7e. Cũng nguyên tắc ấy: thuế phòng vệ thương mại tuỳ nước xuất xứ và nhà sản xuất; hoá chất chưa có mã CAS, hàm lượng, mục đích nhập.
+for (const hs of ['72091610', '72104111', '76041010', '54023310', '94013900']) {
+  const r = traThueChoNguoiDoc(hs); const w = r.warnings || {}; const cs = r.policyLines.find((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA'); const so = /\d+\/QĐ-BCT/.exec(cs?.text || '')?.[0];
+  check(`${hs}: chuyên viên phải xem; tóm tắt nói có thể phải nộp thuế, tuỳ nước xuất xứ và nhà sản xuất, dẫn đúng quyết định của dòng`, r.policyLevel === 'NOTICE' && r.reviewByName === true && r.hasActionablePolicy === true && r.policyLines.filter((l) => l === cs || l.loaiTacDong === 'PHONG_VE_THUONG_MAI').every((l) => l.reviewByName)
+    && so && /^Có thể phải nộp thuế phòng vệ thương mại .*tuỳ nước xuất xứ và nhà sản xuất: [^:]*thuế chống bán phá giá [^:]* xuất xứ (?:Trung Quốc|Hàn Quốc)/.test(w.summary) && !/\b[A-Z]{2}\b(?! )/.test(w.summary.replace(/QĐ-BCT/g, '')) && w.summary.includes(so) && /chuyên viên kiểm\.$/.test(w.summary) && !w.requiresLicense && !w.requiresInspection, JSON.stringify([w.summary, r.policyLines.map((l) => [l.reviewByName, l.text])]));
+}
+const cuaDoc = (cs, bang = [], them = {}) => classifyPolicy(cs, null, bang, [], { hs: '99990000', choNguoiDoc: true, ...them });
+const pv = cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)');
+check('dòng thuế chống bán phá giá bất kỳ ở cột cs: bật ở cửa cho người đọc, các bước trong máy không bật', pv.reviewByName === true && pv.policyLevel === 'NOTICE' && cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)', [], { choNguoiDoc: false }).reviewByName === false);
+check('CA NGƯỢC quyết định phòng vệ sổ ghi đã hết hiệu lực (662/QĐ-BCT): nói theo sổ, không bật', cuaDoc('Áp thuế CBPG Đường (662/QĐ-BCT)').policyLines.every((l) => l.rule === 'CS_VB_HET_HIEU_LUC' && l.level === 'INFO' && !l.reviewByName));
+check('CA NGƯỢC 17011300 đã có dòng chặn: dòng thuế phòng vệ, hạn ngạch không bật thêm', traThueChoNguoiDoc('17011300').policyLevel === 'BLOCKING' && !traThueChoNguoiDoc('17011300').policyLines.some((l) => l.reviewByName));
+{ // Mỗi quyết định kể đúng một lần, đủ cả hai nguồn; nước lấy ở dòng của sổ, in tên tiếng Việt.
+  const cau = (hs) => traThueChoNguoiDoc(hs).warnings.summary; const thieu = [['72259990', ['1959', '2310', '2822', '3176']], ['72269919', ['2310', '2822']], ['72269999', ['2310', '2822']]].filter(([hs, so]) => (cau(hs).match(/\d+(?=\/QĐ-BCT)/g) || []).sort().join() !== so.join());
+  check('72259990, 72269919, 72269999: tóm tắt kể đủ mọi quyết định phòng vệ, mỗi quyết định một lần', !thieu.length, JSON.stringify(thieu.map(([hs]) => cau(hs))));
+  const soi = traThueChoNguoiDoc('54023310'); const chu = [soi.warnings.summary, soi.policyLines.find((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA').text];
+  check('54023310: cột cs ghi "IN, ID, MA, CN" → in "Trung Quốc, Malaysia, Indonesia và Ấn Độ" theo sổ, ở cả tóm tắt lẫn dòng', chu.every((c) => c.includes('Trung Quốc, Malaysia, Indonesia và Ấn Độ') && !/\bMA\b/.test(c)), JSON.stringify(chu));
+  check('quyết định chỉ có ở cột cs thì vẫn kể, theo chữ của cột', cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)').policyLines.length === 1 && dongThue(cuaDoc('Áp thuế CBPG Hàng A (XX) (9999/QĐ-BCT-2099)').policyLines).phongVe[0] === 'áp thuế chống bán phá giá Hàng A (XX) (9999/QĐ-BCT-2099)');
+  const muoi = traThueChoNguoiDoc('25010050');
+  check('25010050 hạn ngạch: dòng cột cs bật cho chuyên viên xem, tóm tắt dẫn 48/2026/TT-BCT, không dẫn văn bản cũ', muoi.policyLines.some((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA' && l.reviewByName) && muoi.warnings.summary.startsWith('Có thể thuộc diện hạn ngạch thuế quan nhập khẩu — 48/2026/TT-BCT.') && !/12\/2018/.test(muoi.warnings.summary), muoi.warnings.summary);
+}
+{ // Vế "Trừ …" ở điều kiện của bảng là hàng ĐƯỢC TRỪ: in "trừ khi là", không bao giờ in thành điều kiện áp dụng.
+  const duoiDong = (hs, vb, tra = traThueChoNguoiDoc) => tra(hs).policyLines.find((l) => l.text.includes(`— ${vb}`)).text.split(`— ${vb}`)[1];
+  const sai = [
+    ['09022010', '01/2024/TT-BNNPTNT', '; trừ khi là: loại đã được chế biến và đóng gói trong bao bì có ghi nhãn'], ['09061100', '01/2024/TT-BNNPTNT', '; trừ khi là: dạng đã được nghiền thành bột và được đóng gói trong bao bì kín có ghi nhãn'],
+    ['44032110', '01/2024/TT-BNNPTNT', '; trừ khi là: gỗ đã xử lý bằng sơn, chất creozot hoặc chất bảo quản khác'], ['69072193', '41/2026/TT-BXD', '; bảng ghi cho: Gạch gốm ốp lát; trừ khi là: sản phẩm sản xuất, chế tạo riêng cho công trình'],
+    ['68029200', '41/2026/TT-BXD', '; chỉ khi là: Đá ốp lát: Đá ốp lát tự nhiên; Đá ốp lát nhân tạo; trừ khi là: sản phẩm sản xuất, chế tạo riêng cho công trình'], ['08140000', '01/2024/TT-BNNPTNT', '; có loại được trừ, phải đối chiếu bảng'],
+    ['04071110', '48/2026/TT-BCT', '; trừ khi là: trứng đã thụ tinh để ấp (mã HS: 0407.11, 0407.19)'], ['24011010', '48/2026/TT-BCT', ''],
+    ['04072100', '48/2026/TT-BCT', ''], ['61012000', '48/2026/TT-BCT', '; bảng ghi cho: Toàn bộ chương 61 (nhóm 61.01)'], ['64011000', '48/2026/TT-BCT', '; bảng ghi cho: Toàn bộ chương 64 (nhóm 64.01)'], ['39261000', '48/2026/TT-BCT', ''],
+    ['61151010', '48/2026/TT-BCT', '; trừ khi là: tất, vớ dùng cho người giãn tĩnh mạch, từ sợi tổng hợp (mã HS: 6115.10.10)'], ['39269099', '48/2026/TT-BCT', '; trừ khi là: đinh phản quang bằng nhựa (mã HS: 3926.90.99)'],
+  ].filter(([hs, vb, mong]) => !duoiDong(hs, vb).endsWith(mong) || (!mong && duoiDong(hs, vb)));
+  check('chè, quế, gỗ tròn, gạch, đá (nối từ mã biểu cũ), vỏ quả, trứng ấp: in đúng hàng được trừ; vế trừ ghi mã HS khác mã đang tra, thuốc lá chỉ một vài cam kết trừ thì không in', !sai.length, JSON.stringify(sai.map(([hs, vb]) => [hs, duoiDong(hs, vb)])));
+  check('các bước trong máy giữ câu gốc: 09022010, 69072193', !/trừ khi là/.test(duoiDong('09022010', '01/2024/TT-BNNPTNT', buildTaxLookup) + duoiDong('69072193', '41/2026/TT-BXD', buildTaxLookup)));
+  const VB = '9999/2099/TT-ABC'; const muc = (them) => ({ soHieu: VB, active: true, match: { level: 'HS4', code: '0902' }, loaiTacDong: 'KIEM_DICH_THUC_VAT', soDong: 1, table: { verified: true }, moTa: 'Chè, đã hoặc chưa pha hương liệu', dieuKien: null, ...them });
+  const duoi = (...ds) => inChuBang(classifyPolicy('', null, ds.map(muc), [], { hs: '09024010', choNguoiDoc: true }).policyLines)[0].text.split(VB)[1];
+  const ca = [
+    ['vế trừ đứng sau vế khác', [{ dieuKien: 'QCVN 1:2099; ngoại trừ: chè túi lọc; không bao gồm chè dây' }], '; trừ khi là: chè túi lọc; chè dây'],
+    ['sau vế trừ còn vế khác', [{ dieuKien: 'Trừ chè túi lọc; chè dây' }], '; có loại được trừ, phải đối chiếu bảng'],
+    ['tên hàng đã nói, chỉ khác dấu', [{ moTa: 'Chè xanh (Trừ chè túi lọc, gói nhỏ)', dieuKien: 'QCVN 1:2099; trừ: chè túi lọc gói nhỏ' }], '; chỉ khi là: Chè xanh (Trừ chè túi lọc, gói nhỏ)'],
+    ['hai mục cùng trừ một thứ, chép hơi khác', [{ dieuKien: 'Trừ chè đã chế biến (sấy, ướp...)' }, { phuLuc: 'II', dieuKien: 'Trừ chè đã chế biến (sấy, ướp…)' }], '; trừ khi là: chè đã chế biến (sấy, ướp...)'],
+    ['hai mục trừ hai thứ', [{ dieuKien: 'Trừ chè túi lọc' }, { phuLuc: 'II', dieuKien: 'Trừ chè dây' }], '; có loại được trừ, phải đối chiếu bảng'],
+    ['một mục không trừ gì', [{ dieuKien: 'Trừ chè túi lọc' }, { phuLuc: 'II' }], ''],
+    ['vế trừ ghi mã HS khác, mã ở cuối chuỗi kể', [{ dieuKien: 'Trừ chè túi lọc; chè dây (mã HS: 09.03, 0902.10)' }], ''],
+    ['mã HS của chữ Trừ sau không lan lên chữ Trừ trước', [{ dieuKien: 'Trừ chè túi lọc; trừ chè dây (mã HS: 2106.90)' }], '; trừ khi là: chè túi lọc'],
+    ['chỉ vài vế dính mã đang tra', [{ dieuKien: 'Trừ chè vàng (mã HS: 0902.10.10); chè dây; chè đen vụn (mã HS: 0902.40); chè hoa (mã HS: 2106.90)' }], '; trừ khi là: chè dây; chè đen vụn (mã HS: 0902.40)'],
+    ['số thứ tự đứng đầu tên hàng', [{ moTa: '12. Chè vàng' }], '; chỉ khi là: Chè vàng'], ['tên hàng tự kể 1., 2. thì giữ', [{ moTa: '1. Chè vàng 2. Chè dây' }], '; chỉ khi là: 1. Chè vàng 2. Chè dây'],
+    ['vế trừ quá dài', [{ dieuKien: `Trừ ${'chè túi lọc, '.repeat(20)}` }], '; có loại được trừ, phải đối chiếu bảng'],
+    ['chữ "trừ" không đứng đầu vế', [{ dieuKien: 'Áp dụng cho mọi loại trừ chè túi lọc' }], ''],
+  ].filter(([, ds, mong]) => duoi(...ds) !== mong);
+  check('quy tắc đọc vế trừ, văn bản bất kỳ', !ca.length, JSON.stringify(ca.map(([ten, ds]) => [ten, duoi(...ds)])));
+  const [theoTen] = inChuBang(listingLines([muc({ match: { level: 'HS8', code: '09024010' }, dieuKien: 'Trừ chè dây (mã HS: 2106.90)' })], { hs: '09024010', choNguoiDoc: true, hangText: 'chè lá' }));
+  check('khách có ghi tên hàng: dòng chặn vẫn lọc vế trừ theo mã đang tra', theoTen.level === 'BLOCKING' && !/trừ/.test(theoTen.text), theoTen.text);
+  const dai = ['; trừ', ' trừ', ';', ' ', ' mã HS: 1.1', '1.'].map((x) => { const luc = Date.now(); duoi({ dieuKien: `Trừ${x.repeat(40000)}` }); return Date.now() - luc; });
+  check('ReDoS: điều kiện dài 40.000 từ lặp, mỗi ca dưới 2 giây', dai.every((ms) => ms < 2000), JSON.stringify(dai));
+}
+const hoaChat = (o) => { const r = traThueChoNguoiDoc('32129011', o); return [r.reviewByName, r.hasActionablePolicy, r.policyLines.find((l) => /^CAS_/.test(l.rule))?.rule]; };
+check('32129011, 38180000 chưa có mã CAS; có CAS mà thiếu mục đích nhập: chuyên viên phải xem', JSON.stringify([hoaChat({}), hoaChat({ cas: '7429-90-5:65' })]) === JSON.stringify([[true, true, 'CAS_CAN_XAC_MINH_MSDS'], [true, true, 'CAS_ND24_PL2_CAN_MUC_DICH']]) && traThueChoNguoiDoc('38180000').reviewByName === true, JSON.stringify([hoaChat({}), hoaChat({ cas: '7429-90-5:65' })]));
+check('CA NGƯỢC 32129011 có mã CAS và hàm lượng dưới ngưỡng: đã kết luận được, không bật', hoaChat({ cas: '7429-90-5:0.05' })[0] === false, JSON.stringify(hoaChat({ cas: '7429-90-5:0.05' })));
+const cauNhom = (hs, vb) => traThueChoNguoiDoc(hs).policyLines.find((l) => l.soHieu === vb && /^Có thể: phải/.test(l.text))?.text || '';
+check('bảng ghi theo nhóm nêu một món: câu nói đúng điều kiện "chỉ khi là"; mã đã khớp đủ 8 số vẫn "bảng ghi cho"', [['84137042', '125/2026/TT-BCA', 'Máy bơm chữa cháy các loại'], ['84818059', '125/2026/TT-BCA', 'Trụ nước chữa cháy'], ['84795000', '49/2026/TT-BXD', 'Xe thi công mặt đường']]
+  .every(([hs, vb, mon]) => cauNhom(hs, vb).endsWith(`— ${vb}; chỉ khi là: ${mon}`)) && traThueChoNguoiDoc('84131910').policyLines.some((l) => l.text.endsWith('; bảng ghi cho: Máy bơm chữa cháy các loại')), cauNhom('84137042', '125/2026/TT-BCA'));
+check('các bước trong máy không đổi: 76041010, 32129011', ['76041010', '32129011'].every((hs) => buildTaxLookup(hs, {}).reviewByName === false));
+const trangThai = (hs, tra = traThueChoNguoiDoc) => tra(hs, {}).nghiaVuHoaChat?.trangThai;
+{ // Chương 28, 29: dòng khai báo áp cho mọi lô, câu tóm tắt không được chỉ nói "tuỳ hàng", "tuỳ mã CAS".
+  const KB = 'Phải khai báo hoá chất nhập khẩu trước khi thông quan, trừ trường hợp được miễn. '; const tom = (hs, o) => traThueChoNguoiDoc(hs, o).warnings.summary;
+  check('28011000: tóm tắt nói phải khai báo rồi mới nói dòng tuỳ hàng', tom('28011000').startsWith(`${KB}Có chính sách chỉ áp dụng khi đúng loại hàng`), tom('28011000'));
+  check('28492000 có số CAS: tóm tắt nói phải khai báo, chỉ giấy phép, giấy chứng nhận mới tuỳ mã CAS', tom('28492000', { cas: '106-99-0' }) === `${KB}Giấy phép, giấy chứng nhận hoá chất tuỳ mã CAS, hàm lượng và mục đích nhập. Máy chưa kết luận được, cần chuyên viên kiểm.`, tom('28492000', { cas: '106-99-0' }));
+  check('CA NGƯỢC 38021010, 76041010: không phải chương 28, 29 thì tóm tắt không nói khai báo hoá chất', ['38021010', '76041010'].every((hs) => !/khai báo hoá chất/.test(tom(hs))), [tom('38021010'), tom('76041010')].join(' | '));
+}
+const [HC_CO, HC_CHUA] = ['29222100', '29336100', '29053900', '32129011', '35071000', '38085210'].reduce(([a, b], hs) => (trangThai(hs) === 'CO_CHINH_SACH_GHI_NHAN_THEO_MA_HS' ? [[...a, hs], b] : [a, [...b, hs]]), [[], []]);
+check('trạng thái hoá chất: dòng "có thể" không làm mã thành "có chính sách ghi nhận theo mã"; dòng khai báo của chương 28, 29 và dòng nêu đích danh chất thì có', HC_CO.join() === '29222100,29336100,29053900' && HC_CHUA.every((hs) => /^CHUA_RO/.test(trangThai(hs)) && trangThai(hs) === trangThai(hs, buildTaxLookup)), JSON.stringify([HC_CO, HC_CHUA]));
+check('CA NGƯỢC 52029900: dòng thông tin (INFO) không bật, kể cả câu có chữ "Có thể"', traThueChoNguoiDoc('52029900').policyLines.some((l) => l.level === 'INFO' && /^Có thể/.test(l.text)) && traThueChoNguoiDoc('52029900').reviewByName === false && !traThueChoNguoiDoc('52029900').policyLines.some((l) => l.reviewByName));
+check('94059210: phần canCuDaThay trả ra vẫn đúng ba trường cũ', JSON.stringify(Object.keys(traThueChoNguoiDoc('94059210').policyLines.find((l) => l.rule === 'CS_CAN_CU_DA_THAY').canCuDaThay)) === '["boi","tuNgay","ids"]');
+{ // Dòng của bảng mới chỉ tính là đã trả lời khi còn áp dụng.
+  const bang = (active) => [{ hs: '9405', soHieu: '33/2026/TT-BCT', active, match: { level: 'HS4', code: '9405' }, loaiTacDong: 'CONG_BO_HOP_QUY', moTa: 'Hàng A', soDong: 1, dieuKien: '' }];
+  const cu = (active) => cuaDoc('Hàng hóa KTCN về chất lượng SP HH nhóm 2 (1182/QĐ-BCT-PL1-2021)', bang(active)).policyLines.find((l) => l.rule === 'CS_CAN_CU_DA_THAY');
+  check('căn cứ cũ: dòng 33/2026/TT-BCT đang áp dụng thì đã trả lời, hết áp dụng thì chuyên viên vẫn phải xem', cu(true) && !cu(true).reviewByName && cu(false).reviewByName === true, JSON.stringify([cu(true), cu(false)]));
+}
 
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.
 const t1 = mapTaxLookup('90049010');
