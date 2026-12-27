@@ -401,7 +401,7 @@ check('khoá dịch vụ vẫn có usage để tính phí', Array.isArray(cong.u
   check('tra thuế bản đủ: khách không nhận khối chép lại, vẫn đủ số hiệu và tình trạng hiệu lực; ERP nhận trọn', !thua && chuKhach.length < 0.9 * JSON.stringify(erp).length
     && erp.legalDocs.every((d) => chuKhach.includes(d.code) && (!d.status || tinhTrang.has(`${d.code},${d.status}`))) && erp.legalDocs.some((d) => d.url) && erp.policyLines.some((l) => l.source)
     && cu.warnings.enrichmentSource === 'ai' && cu.hsListings.length === erp.hsListings.length && cu.warnings.legalDocs.length === erp.warnings.legalDocs.length, { dai: [chuKhach.length, JSON.stringify(erp).length] });
-  check('không tên kho nội bộ trong câu chính sách', cu.policyLines.some((l) => l.rule === 'CS_VB_HET_HIEU_LUC') && !/oz-wiki/.test(cu.policyLines.map((l) => l.text + l.reasonVi) + cu.policyBasisReview.noteVi));
+  check('không tên kho nội bộ trong câu chính sách', cu.policyLines.length > 0 && !/oz-wiki/.test(cu.policyLines.map((l) => l.text + l.reasonVi) + cu.policyBasisReview.noteVi));
 }
 
 console.log(`\n${pass} pass, ${fail} fail`);

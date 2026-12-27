@@ -71,7 +71,7 @@ try {
     Array.isArray(dOff.warnings?.licenseTypes) && !dOff.warnings.licenseTypes.includes('Hạn chế SXKD'),
     dOff.warnings?.licenseTypes);
 
-  const dong102024 = (dOff.policyLines || []).find((l) => l.rule === 'CS_VB_HET_HIEU_LUC');
+  const dong102024 = (dOff.policyLines || []).find((l) => l.rule === 'CS_DA_DOI_CHIEU');
   const cite102024 = (dOff.warnings?.legalCitations || []).find((c) => c.code === '10/2024/TT-BXD');
   kiem('Mục 5.2 (38249999): policyLines & legalCitations ghi rõ 10/2024/TT-BXD bị thay bởi 41/2026/TT-BXD',
     Boolean(dong102024 && /41\/2026\/TT-BXD/.test(dong102024.text))
