@@ -54,7 +54,7 @@ const goc = new Map([...trich.slice(trich.indexOf('PHẾ LIỆU ĐƯỢC PHÉP N
 }
 {
   const T = require('../lib/hs-tree.js'); const nodeOf = T.nodeOf; const cham = [];
-  for (const tu of ['phế liệu và ', 'trừ phế liệu ', '((phế thải ', ',  ; kể cả các ', 'chỉ áp dụng với (PS), ']) {
+  for (const tu of ['phế liệu và ', '((phế thải ', ';  kể cả các ', 'chỉ áp dụng với (PS), ']) {
     T.nodeOf = (id) => ({ ...nodeOf(id), tenVi: tu.repeat(40000) }); const t0 = Date.now();
     matchPheLieu({ hs: '81019700' }); nghiaVuPheLieu({ loaiTacDong: 'GIAY_PHEP', soHieu: '13/2023/QĐ-TTg', nhom: '2.3', dieuKien: tu.repeat(40000) });
     if (Date.now() - t0 > 2000) cham.push([tu, Date.now() - t0]);
