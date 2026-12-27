@@ -9,7 +9,7 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const { matchPolicyByName, loadRules } = require('../lib/policy-name-match');
-const { nameListings, hsListings, bangCua, lookup: lookupRegistry } = require('../lib/plhq-registry');
+const { nameListings, hsListings, bangCua, allDocuments, phuLucDaBo, lookup: lookupRegistry } = require('../lib/plhq-registry');
 const { classifyPolicy, dongThue, inChuBang, listingLines } = require('../lib/policy-levels');
 const { mapTaxLookup } = require('../lib/tax-mapper');
 const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
@@ -319,6 +319,31 @@ check('94059210: các bước trong máy vẫn đủ ba trường canCuDaThay', 
   check('mọi câu mới gọn trong 200 ký tự và không mất dòng nào mà không có dòng nói thay', DOC.every((hs) => traThueChoNguoiDoc(hs).policyLines.filter((l) => /^CS_(?:DA_DOI_CHIEU|CAN_CU_DA_THAY)$/.test(l.rule) || l.loaiTacDong === 'PHONG_VE_THUONG_MAI').every((l) => l.text.length <= 200 && l.reasonVi.length > 0) && dong(hs).length > 0));
   const lau = ['hàng ', 'hàng nhập khẩu ', '; hàng', 'giày: ', '(', ' - giày'].map((x) => { const luc = Date.now(); chu(TP, [{ ...bang('9999/2099/TT-ABC', 'KHAC', 'HS8', x.repeat(40000)), moTa: x.repeat(40000) }]); return Date.now() - luc; });
   check('ReDoS: điều kiện, tên hàng dài 40.000 từ lặp, mỗi ca dưới 2 giây', lau.every((ms) => ms < 2000), JSON.stringify(lau));
+}
+{ // 7g. Cột cs dẫn phụ lục đã bị bỏ trọn của văn bản còn hiệu lực một phần (phuLucDaBo).
+  const B = '08/2023/TT-BCT'; const boi = (duoi, asOf = '2027-01-01', dau = '') => phuLucDaBo(`${dau}Hàng A (${B}${duoi})`, { asOf })?.boi?.join() || null; const BCT41 = '41/2026/TT-BCT'; const BCT48 = '48/2026/TT-BCT';
+  const viet = [' - PL2', '-PL2', ' PL02', ' - PL2-2023', ' - Phụ lục II', ' Phụ lục 02', ' Phụ lục số 2', ' - PL2.I'].filter((d) => boi(d) !== BCT41);
+  check('đọc số phụ lục: PL2, PL02, Phụ lục II, Phụ lục 02, PL2.I là một', !viet.length && phuLucDaBo(`x (${B} - PL2)`)?.phan === 'Phụ lục II', JSON.stringify(viet));
+  const im = [[' - PL3'], [' - PL5'], [''], [' - PLIIa'], [' - PL1/PL2'], [' - M2'], [' - PL2', '2026-09-04'], [' - PL2', '2030-01-01'], [' - PL2', '2027-01-01', 'Hàng B (12/2018/TT-BCT) ']].filter((x) => boi(...x));
+  check('CA NGƯỢC phụ lục chưa bị bỏ (PL3, PL5), không ghi phụ lục, đuôi chữ, hai phụ lục, trước ngày bãi bỏ, văn bản mới đã hết hiệu lực, dẫn hai văn bản: để yên', !im.length, JSON.stringify(im));
+  check('mốc chuyển tiếp: PL1.I, PL1.II còn áp dụng trọn ngày 31/12/2026, hết từ 01/01/2027', [' - PL1.I', ' - PL1.II'].every((d) => boi(d, '2026-12-31') === null && boi(d) === BCT48));
+  const canh = allDocuments().find((d) => d.soHieu === B).quanHeNguoc.bi_bai_bo_boi; const c41 = canh.find((e) => e.tu === BCT41); const goc41 = c41.pham_vi; const thu = (v) => { c41.pham_vi = v; const r = boi(' - PL2'); c41.pham_vi = goc41; return r; };
+  const la = [...['Phụ lục 02', 'Điều 5; toàn bộ Phụ lục II', 'Phụ lục II (Danh mục hàng tạm ngừng)', 'Phụ lục II (còn chuyển tiếp đến hết ngày 31/12/2026)'].filter((v) => thu(v) !== BCT41),
+    ...['các quy định tại Phụ lục I và Phụ lục II', 'một số nội dung, Phụ lục II', 'Mẫu số 02, Phụ lục II', 'Mục 3, Phụ lục II', 'mục III Phụ lục II', 'Phụ lục IIa', 'Phụ lục II phần B', 'Phụ lục II (trừ STT 5)', 'Phụ lục 1-3', 'Phụ lục II (chuyển tiếp đến khi có quy định mới)', 'Phụ lục II (chuyển tiếp đến 01-01-2027)'].filter((v) => thu(v))];
+  canh.push({ ...c41, tu: BCT48 }); const hai = boi(' - PL2'); canh.pop(); const tu = c41.tu_ngay; c41.tu_ngay = '2027-02-01'; const cho = boi(' - PL2'); c41.tu_ngay = tu;
+  check('đọc phạm vi sổ ghi: chỉ nhận khi bỏ trọn phụ lục; chỉ một phần, chuyển tiếp chưa hết hay không ghi ngày, hai văn bản cùng nhận đã bỏ, chưa tới ngày bỏ thì để yên', !la.length && hai === null && cho === null && boi(' - PL2') === BCT41, JSON.stringify([la, hai, cho]));
+  const oNgay = (ngay, f) => { const luc = Date.now; Date.now = () => Date.parse(`${ngay}T05:00:00Z`); try { return f(); } finally { Date.now = luc; } }; const dong = (hs, ngay, re, tra = traThueChoNguoiDoc) => oNgay(ngay, () => tra(hs).policyLines.filter((l) => re.test(l.text)).map((l) => l.text));
+  const CU = /08\/2023/; const [T31, T01] = ['2026-12-31', '2027-01-01'];
+  check('39241010: ngày 31/12/2026 còn dòng cấm hàng cũ theo Phụ lục I, hết dòng Phụ lục II; từ 01/01/2027 hết cả hai, còn dòng của 48/2026 và 41/2026; trong máy giữ đủ', dong('39241010', T31, CU).join() === 'Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I)' && !dong('39241010', T01, CU).length
+    && dong('39241010', T01, /^Có thể: (?:cấm nhập khẩu hàng đã qua sử dụng — 48\/2026|tạm ngừng kinh doanh tạm nhập, tái xuất, chuyển khẩu — 41\/2026)/).length === 2 && dong('39241010', T01, CU, mapTaxLookup).length === 2, JSON.stringify(dong('39241010', T01, /./)));
+  check('40161010 (bảng mới không ghi mã): nói đã đối chiếu, kèm phụ lục cũ, không im; hàng cũ còn dặn phụ tùng, bộ phận', dong('40161010', T01, CU).join('|') === 'Đã đối chiếu: 48/2026/TT-BCT (thay Phụ lục I 08/2023/TT-BCT) không ghi mã này|Đã đối chiếu: 41/2026/TT-BCT (thay Phụ lục II 08/2023/TT-BCT) không ghi mã này'
+    && oNgay(T01, () => traThueChoNguoiDoc('40161010').policyLines.filter((l) => /Phụ tùng, bộ phận đã qua sử dụng/.test(l.reasonVi)).length) === 1, JSON.stringify(dong('40161010', T01, CU)));
+  const giay = traThueChoNguoiDoc('48131000');
+  check('48131000: 43/2023/TT-BCT ghi giấy cuốn điếu ở mã khác → vẫn "Có thể: phải có giấy phép", chuyên viên xem; 48139091 có dòng giấy phép thì hết dòng Phụ lục IV', giay.reviewByName === true && giay.policyLines.some((l) => l.reviewByName && /^Có thể: phải có giấy phép nhập khẩu — 43\/2023\/TT-BCT; chỉ khi là hàng mà bảng ghi ở mã khác, như.*: Giấy cuốn điếu/.test(l.text)) && !dong('48139091', T31, CU).length, JSON.stringify(giay.policyLines.map((l) => l.text)));
+  const hn = (loaiTacDong, dieuKien) => oNgay(T01, () => cuaDoc('Hàng tiêu dùng QSD cấm NK (08/2023/TT-BCT - PL1.I)', [{ hs: '99990000', soHieu: BCT48, active: true, match: { level: 'HS8', code: '99990000' }, loaiTacDong, moTa: 'Hàng A', soDong: 1, dieuKien }]).policyLines.map((l) => l.text));
+  check('CA NGƯỢC dòng hạn ngạch của 48/2026/TT-BCT không nói thay lệnh cấm hàng cũ, cũng không được nói là bảng không ghi mã; dòng cấm hàng cũ thì nói thay', hn('GIAY_PHEP', 'hạn ngạch thuế quan').some((t) => /^Hàng tiêu dùng QSD cấm NK/.test(t)) && hn('CAM_NHAP_KHAU', 'Chỉ áp dụng đối với hàng tiêu dùng đã qua sử dụng').length === 1, JSON.stringify([hn('GIAY_PHEP', 'hạn ngạch thuế quan'), hn('CAM_NHAP_KHAU', 'Chỉ áp dụng đối với hàng tiêu dùng đã qua sử dụng')]));
+  check('CA NGƯỢC 84431100 (22/2018/TT-BTTTT, sổ chưa có bảng của văn bản mới), 10063040 (PL3 chưa bị bỏ), 90181100 (thiết bị y tế cũ) không đổi', dong('84431100', T01, /22\/2018/).length === 1 && dong('10063040', T01, /08\/2023/).length > 0 && dong('90181100', T01, /Đã đối chiếu/).length === 0 && dong('90181100', T01, /cấm nhập khẩu hàng đã qua sử dụng/).length === 1, JSON.stringify([dong('84431100', T01, /22\/2018/), dong('10063040', T01, CU), dong('90181100', T01, /./)]));
+  const lau = [' - ', '-PL2 ', 'PL', ' –'].map((x) => { const luc = Date.now(); boi(x.repeat(40000)); return Date.now() - luc; }); check('ReDoS: cột cs dài 40.000 từ lặp sau số hiệu, mỗi ca dưới 2 giây', lau.every((ms) => ms < 2000), JSON.stringify(lau));
 }
 
 // 8. /api/tax (tax-mapper + tax-lookup): thiếu name vẫn khớp bằng tên dòng biểu thuế; có name thì dùng.
