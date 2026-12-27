@@ -252,7 +252,7 @@ check(
   { camTotal, badCam, camSot },
 );
 // Vũ khí, khí tài quân sự, thuốc nổ, pháo: tệp còn ghi cấm cả mã thì phải còn chặn, dù lib nói dòng đã thôi áp dụng hay chờ đối chiếu tên hàng.
-const camNeoSot = ['36010000', '36020000', '87100000', '89061000', '93011000', '93012000', '93020000'].filter((hs) => dongTep(hs, 'CAM_NHAP_KHAU').some((r) => !chiCamMotPhan(r)) && !chanTheoDongBang.includes(hs));
+const camNeoSot = ['36010000', '36020000', '87100000', '89061000', '93011000', '93012000', '93019000', '93020000'].filter((hs) => dongTep(hs, 'CAM_NHAP_KHAU').some((r) => !chiCamMotPhan(r)) && !chanTheoDongBang.includes(hs));
 check(
   `quét toàn biểu: ${camTheoBang} mã bảng của sổ cấm nhập (${chanTheoDongBang.length} mã chặn) thì có dòng của đúng văn bản: chặn, hoặc chờ đối chiếu tên hàng; bảng chỉ cấm một phần thì không chặn cả mã`,
   chanTheoDongBang.length > 0 && camKhongTheoBang.length === 0 && camNeoSot.length === 0,

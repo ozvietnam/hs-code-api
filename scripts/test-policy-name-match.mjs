@@ -206,7 +206,8 @@ check('CA NGƯỢC 17011300 đã có dòng chặn: dòng thuế phòng vệ, h�
   const soQd = (s) => String(s).match(/\d+(?=\/QĐ-BCT)/g) || []; const taxPv = require('../lib/data').taxData; let daSoat = 0; const lech = [];
   const maPv = Object.keys(taxPv).filter((hs) => dongGoi(hs, 'PHONG_VE_THUONG_MAI', { caNhom: true }).length || /CBPG|CTC|PVTM|tự vệ/.test(taxPv[hs].cs || ''));
   for (const hs of maPv) {
-    const r = traThueChoNguoiDoc(hs); if (r.policyLevel === 'BLOCKING' || !r.reviewByName) continue; daSoat += 1;
+    const r = traThueChoNguoiDoc(hs); if (r.policyLevel === 'BLOCKING') continue;
+    if (!r.reviewByName) { if (dongGoi(hs, 'PHONG_VE_THUONG_MAI', { caNhom: true }).length) lech.push([hs, 'mất cờ chuyên viên']); continue; } daSoat += 1;
     // Mã chưa có câu tóm tắt nào thì người đọc chỉ có các dòng chính sách: dòng phải kể đủ.
     const cau = r.warnings?.summary; const ke = (cau ? soQd(cau.split('Ghi chú làm giàu cũ')[0]) : [...new Set(soQd(r.policyLines.map((l) => l.text).join(' ')))]).sort();
     const mong = [...new Set([...dongGoi(hs, 'PHONG_VE_THUONG_MAI', { caNhom: true }).map((d) => d.soHieu), ...r.policyLines.filter((l) => l.rule === 'TRADE_REMEDY_OR_QUOTA').map((l) => l.text.replace(/sửa đổi bởi[^)]*/gu, ''))].flatMap(soQd))].sort();
