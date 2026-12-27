@@ -714,6 +714,26 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
     khongChi[0]?.level === 'BLOCKING' && /^Cấm nhập khẩu/.test(khongChi[0]?.text || ''),
     JSON.stringify(khongChi[0]),
   );
+
+  // Bảo vệ ReDoS O(N^2) (Luật 9) cho tachDieuKienChiCam / BO_NGOAC_DAN_CHIEU_RE với 40.000 khoảng trắng / token lặp.
+  const redosInputs = [
+    `cấm; chỉ áp dụng hàng${' '.repeat(40000)}x`,
+    `Danh mục: chỉ cấm (Mục 1)${' '.repeat(40000)}x`,
+    `${' '.repeat(40000)}(Mục 1) x`,
+    `${'; chỉ '.repeat(40000)}x`,
+  ];
+  const tRedos0 = Date.now();
+  for (const mauRedos of redosInputs) {
+    classifyPolicy('', {}, [L({
+      soHieu: '119/2025/NĐ-CP',
+      loaiTacDong: 'CAM_NHAP_KHAU',
+      dieuKien: mauRedos,
+      mucRuiRo: null,
+      match: { level: 'HS8', code: '84151020' },
+    })], [], { hs: '84151020', hangText: 'máy điều hoà', choNguoiDoc: true });
+  }
+  const redosMs = Date.now() - tRedos0;
+  check(`#3229 ReDoS (4 chuỗi 40.000 khoảng trắng/token): hoàn tất trong ${redosMs} ms (< 200 ms)`, redosMs < 200, `${redosMs}ms`);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
