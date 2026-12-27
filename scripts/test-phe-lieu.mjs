@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+import './test-isolate-data.mjs';
+/**
+ * #3229: phế liệu ngoài Danh mục 13/2023/QĐ-TTg không được nhập khẩu (Luật Bảo vệ môi trường, Điều 71 khoản 1), chất thải bị cấm nhập (Điều 6 khoản 6), phế liệu trong Danh mục nói đúng điều kiện.
+ * Danh mục đọc từ bản trích Công báo ở tests/fixtures/legal/phe-lieu-trich.txt. Tất định, 0 lượt AI.
+ */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { buildTaxLookup, traThueChoNguoiDoc } = require('../lib/tax-lookup');
+const { taxData } = require('../lib/data');
+const plhq = require('../lib/plhq-registry');
+const { matchPheLieu, laDongPheLieu } = require('../lib/phe-lieu');
+
+let dat = 0; let hong = 0;
+const kiem = (ten, dung, them) => { if (dung) { dat += 1; console.log(`PASS ${ten}`); } else { hong += 1; console.log(`FAIL ${ten}`, them === undefined ? '' : JSON.stringify(them).slice(0, 700)); } };
+const doc = (hs, them = {}) => traThueChoNguoiDoc(hs, { origin: 'CN', ...them });
+const dong = (d) => d.policyLines.find(laDongPheLieu);
+const MOI_MA = Object.keys(taxData);
+const trich = fs.readFileSync(new URL('../tests/fixtures/legal/phe-lieu-trich.txt', import.meta.url), 'utf8');
+const goc = new Map([...trich.slice(trich.indexOf('PHẾ LIỆU ĐƯỢC PHÉP NHẬP KHẨU TỪ NƯỚC NGOÀI')).split('### 43/2024')[0].matchAll(/(\d{4}) {3}(\d{2}) {3}(\d{2})/g)].map((m) => [m.slice(1).join(''), m.index]));
+
+{
+  const so = plhq.bangCua('13/2023/QĐ-TTg').dong.map((r) => r.hs).sort();
+  kiem('bảng mã 13/2023/QĐ-TTg trong sổ đủ và đúng mã như Công báo', goc.size > 0 && so.join() === [...goc.keys()].sort().join(), { so, goc: [...goc.keys()] });
+  const QC = { 72: '31', 39: '32', 47: '33', 70: '65' };
+  const sai = so.filter((hs) => { const d = doc(hs); const l = dong(d); return !(l?.rule === 'LISTING_GIAY_PHEP' && d.warnings.requiresLicense && d.warnings.summary === l.text && l.text.includes(`QCVN ${QC[hs.slice(0, 2)] || '66'}:2024`) && /giấy phép môi trường/.test(l.text) && /ký quỹ/.test(l.text) && d.policyProcedures.map((p) => p.code).join() === 'phe-lieu'); });
+  kiem('mã trong Danh mục: bắt buộc, nói giấy phép môi trường, ký quỹ, giám định theo đúng quy chuẩn của loại phế liệu, chỉ một thẻ phế liệu', sai.length === 0, sai);
+  const ps = dong(doc('39152090')); const khac = dong(doc('39152090', { name: 'phế liệu nhựa SAN' }));
+  kiem('39152090: chỉ được nhập PS, ABS, HIPS, EPS; tên hàng khách ghi không hạ mức', /^Chỉ được nhập PS, ABS, HIPS, EPS;/.test(ps.text) && khac?.text === ps.text, [ps, khac]);
+}
+{
+  const loi = ['39152010', '78020000', '85491111', '85499900'].filter((hs) => { const d = doc(hs); const l = dong(d); return !(l?.rule === 'LISTING_CAM_NHAP_KHAU' && /không có trong Danh mục/.test(l.text) && d.hasPolicyWarning && d.warnings.summary === l.text && d.policyProcedures.some((p) => p.code === 'cam-nhap-khau' && p.ministry === 'BNNMT')); });
+  kiem('phế liệu ngoài Danh mục (nhựa xốp PS, chì, pin và ắc quy hỏng, đồ điện tử hỏng): không được nhập, tóm tắt không nói ngược, thẻ cấm ghi đúng bộ', loi.length === 0, loi);
+  const giay = dong(doc('47079000')); kiem('47079000: vẫn cấm, nhưng nói ngoại lệ giấy phép cũ của Điều 3 khoản 1', /trừ khi còn giấy phép môi trường thành phần cấp trước 01\/6\/2023/.test(giay?.text), giay);
+  const thai = ['30069210', '38251000', '38254100', '38256900'].filter((hs) => !/chất thải, cấm nhập từ nước ngoài dưới mọi hình thức — Điều 6 khoản 6 72\/2020\/QH14/.test(dong(doc(hs))?.text)); kiem('phế thải dược phẩm, rác thải, dung môi thải: cấm theo Điều 6 khoản 6', thai.length === 0, thai);
+}
+{
+  const coThe = ['40040000', '72045000', '71129100', '52029900', '55051000', '63101010', '25253000', '81061010', '81130000', '41152000'].filter((hs) => { const d = doc(hs); return dong(d) || !(d.reviewByName && d.policyLines.some((l) => l.level === 'NOTICE' && /^Có thể không được nhập khẩu: nếu hàng là phế liệu/.test(l.text))); });
+  kiem('dòng gộp phế liệu với hàng khác, hàng chế biến lại, hoặc loại vật liệu Danh mục không nhắc: chuyên viên kiểm, không cấm', coThe.length === 0, coThe);
+  const chan = (hs) => buildTaxLookup(hs, { origin: 'CN' }).policyLines.some((l) => l.level === 'BLOCKING');
+  const thua = ['87042122', '84178010', '85098020', '50050000', '47062000', '25172000', '81011000', '81110090', '25251000', '26180000', '28444400', '23040090', '23033000', '24013010', '05021000'].filter((hs) => matchPheLieu({ hs, daCoNghiaVu: chan(hs) }).length);
+  kiem('tên chỉ nhắc tới phế liệu, xỉ hạt lò cao, phế liệu phóng xạ, phụ phẩm nông sản đã có văn bản quản: không thêm dòng', thua.length === 0, thua);
+  const dai = MOI_MA.flatMap((hs) => matchPheLieu({ hs }).map((m) => [hs, `${m.cauVi} — ${m.canCu}${m.level === 'BLOCKING' ? '' : ' — chuyên viên kiểm'}`.length])).filter(([, n]) => n > 200); kiem('mọi câu trong 200 ký tự', dai.length === 0, dai);
+}
+{
+  const may = ['39152010', '39152090', '72041000', '78020000', '85491111', '40040000'].filter((hs) => { const s = JSON.stringify(buildTaxLookup(hs, { origin: 'CN' })); return /72\/2020\/QH14|ký quỹ/.test(s); });
+  kiem('các bước trong máy và lời nhắc AI giữ chữ cũ', may.length === 0, may);
+  // Danh mục bị thay mà sổ chưa cập nhật: không được khẳng định cấm, cũng không được im.
+  const that = plhq.evaluateStatusAt; plhq.evaluateStatusAt = () => ({ active: false }); const ten = require.resolve('../lib/phe-lieu'); delete require.cache[ten];
+  const m = require('../lib/phe-lieu').matchPheLieu({ hs: '78020000' })[0]; const t = require('../lib/phe-lieu').matchPheLieu({ hs: '38251000' })[0]; plhq.evaluateStatusAt = that; delete require.cache[ten];
+  kiem('Danh mục hết hiệu lực: phế liệu chuyển sang chuyên viên kiểm, chất thải vẫn cấm', m?.level === 'REVIEW' && /chưa đối chiếu được Danh mục hiện hành/.test(m.cauVi) && t?.level === 'BLOCKING', [m?.cauVi, t?.cauVi]);
+}
+console.log(`\n${dat} đạt, ${hong} hỏng`);
+process.exit(hong ? 1 : 0);
