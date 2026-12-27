@@ -255,7 +255,7 @@ try {
     check('gon=1 giữ trường Lễ tân in cho khách: canCuChiTiet (ngày hiệu lực), siblingHsCodes, policyBasisStatus, tableVerified=false',
       JSON.stringify(gj.canCuChiTiet) === JSON.stringify(rDef._j.canCuChiTiet) && Boolean(gj.canCuChiTiet?.mfn?.hieuLuc)
       && JSON.stringify(gj.siblingHsCodes) === JSON.stringify(rDef._j.siblingHsCodes) && gj.siblingHsCodes.length > 0
-      && ['64041910', '94059210'].map((hs) => mapTaxPayloadGon(traThueChoNguoiDoc(hs)).policyBasisStatus).join() === 'OUTDATED_BASIS,NEEDS_REVIEW'
+      && ['84158111', '94059210'].map((hs) => mapTaxPayloadGon(traThueChoNguoiDoc(hs)).policyBasisStatus).join() === 'OUTDATED_BASIS,NEEDS_REVIEW'
       && (rDef._j.hsListings || []).filter((l) => l.table?.verified === false).length === (gj.hsListings || []).filter((l) => l.tableVerified === false).length
       && (bang01DaDoiChieu
         ? gonGiaLapChuaDoiChieu?.hsListings?.[0]?.tableVerified === false

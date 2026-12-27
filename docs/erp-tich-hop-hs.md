@@ -140,8 +140,9 @@ văn bản mới chưa trả lời cho mã này**, `/api/tax` trả thêm `polic
 - `status: OUTDATED_BASIS` — căn cứ đã bị thay. ERP hiện cảnh báo vàng cạnh ô chính
   sách: "căn cứ cũ — đối chiếu {replacedBy[].code}", không tự kết luận "không phải kiểm tra".
 - `status: NEEDS_REVIEW` — gợi ý đối chiếu, hoặc mới đoán là đã bị thay (`relation: LIKELY_REPLACED`): không hiện là "đã được thay".
-- Không có trường này: máy đã đọc bảng mới. Kết quả nằm ở `policyLines`: dòng của văn bản mới, hoặc dòng
-  `CS_DA_DOI_CHIEU` ("Đã đối chiếu: … không ghi mã này", mức INFO; mức NOTICE là bảng còn ghi hàng cùng loại ở mã khác, chuyên viên phải xem).
+- Không có trường này: máy đã đọc bảng mới. Kết quả nằm ở `policyLines`: dòng của văn bản mới; hoặc `CS_DA_DOI_CHIEU`
+  ("Đã đối chiếu: … không ghi mã này", mức INFO); hoặc, khi bảng ghi hàng cùng loại ở mã khác, dòng "Có thể: … chỉ khi là
+  hàng bảng ghi ở mã khác, như: <tên hàng>" (chuyên viên phải xem).
 - `items[].relation = UPCOMING` — văn bản mới chưa tới ngày hiệu lực.
 - Toàn bộ khung + danh mục mới: `GET /api/ktcn-regime` (công khai).
 - `legalBasisRegistry`: hiệu lực từng văn bản mà cột chính sách dẫn, theo sổ cộng đồng
