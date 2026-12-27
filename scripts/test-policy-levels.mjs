@@ -652,5 +652,89 @@ check('#1143: VB còn sống (15/2024/TT-BYT) KHÔNG bị hạ — vẫn CONTROL
   );
 }
 
+{
+  // #3229: dòng CAM_NHAP_KHAU có "Chỉ cấm…" / "Chỉ áp dụng…" sau dấu hai chấm (vd NĐ 119/2025/NĐ-CP Phụ lục VI)
+  // phải hạ về NOTICE "Cấm nhập khẩu có điều kiện (Chỉ cấm…)", không chặn oan hàng thường (R32, R134a, bình bột ABC).
+  const hdr119 = 'Danh mục số 01 Phụ lục VI NĐ 06/2022/NĐ-CP (bổ sung bởi NĐ 119/2025/NĐ-CP)';
+  const caGiam = [
+    ['84151020', 'máy điều hoà 9000BTU gas R32', `${hdr119}: Chỉ cấm khi sản phẩm sử dụng hoặc có chứa chất HCFC-22`],
+    ['84152010', 'điều hoà ô tô R134a', `${hdr119}: Chỉ cấm khi sản phẩm sử dụng hoặc có chứa chất HCFC-22`],
+    ['84241090', 'bình chữa cháy bột ABC', `${hdr119}: Chỉ cấm khi bình dập lửa sử dụng hoặc có chứa chất HFC-23`],
+    ['29034100', 'Triflo metan', `${hdr119}: Chỉ cấm sản xuất, nhập khẩu và tiêu thụ khi sử dụng trong phòng cháy chữa cháy; các mục đích khác quản lý theo hạn ngạch Phụ lục III.3 TT 01/2022/TT-BTNMT`],
+    ['29037100', 'Clo diflo metan', `${hdr119}: Chỉ cấm sản xuất, nhập khẩu và tiêu thụ khi sử dụng trong sản xuất xốp XPS (extruded polystyrene); các mục đích khác quản lý theo hạn ngạch Phụ lục III.2 TT 01/2022/TT-BTNMT`],
+  ];
+  for (const [ma, hangText, dieuKien] of caGiam) {
+    const kq = classifyPolicy('', {}, [L({
+      soHieu: '119/2025/NĐ-CP',
+      loaiTacDong: 'CAM_NHAP_KHAU',
+      dieuKien,
+      mucRuiRo: null,
+      match: { level: 'HS8', code: ma },
+    })], [], { hs: ma, hangText, choNguoiDoc: true });
+    check(
+      `#3229 sau dấu hai chấm (${ma} / ${hangText}): 119/2025 là NOTICE, không BLOCKING`,
+      kq.policyLevel === 'NOTICE' && kq.policyLines[0]?.level === 'NOTICE' && /^Cấm nhập khẩu có điều kiện \(Chỉ cấm /.test(kq.policyLines[0]?.text || ''),
+      JSON.stringify(kq.policyLines[0]),
+    );
+  }
+  const lsHs4 = listingLines([L({
+    soHieu: '119/2025/NĐ-CP',
+    loaiTacDong: 'CAM_NHAP_KHAU',
+    dieuKien: `${hdr119}: Chỉ cấm khi sản phẩm sử dụng hoặc có chứa chất HCFC-22`,
+    mucRuiRo: null,
+    match: { level: 'HS4', code: '8415' },
+  })]);
+  check(
+    '#3229 sau dấu hai chấm (HS4): giữ Có thể và giữ điều kiện Chỉ cấm khi…',
+    lsHs4[0]?.level === 'NOTICE' && /^Có thể: cấm nhập khẩu có điều kiện \(Chỉ cấm khi /.test(lsHs4[0]?.text || ''),
+    JSON.stringify(lsHs4[0]),
+  );
+  for (const maChan of ['29037300', '38273200']) {
+    const kqChan = classifyPolicy('', {}, [L({
+      soHieu: '119/2025/NĐ-CP',
+      loaiTacDong: 'CAM_NHAP_KHAU',
+      dieuKien: `${hdr119}: Cấm sản xuất, nhập khẩu và tiêu thụ`,
+      mucRuiRo: null,
+      match: { level: 'HS8', code: maChan },
+    })], [], { hs: maChan, choNguoiDoc: true });
+    check(
+      `#3229 CA NGƯỢC sau dấu hai chấm (${maChan}): vẫn BLOCKING Cấm nhập khẩu`,
+      kqChan.policyLevel === 'BLOCKING' && kqChan.policyLines[0]?.text === 'Cấm nhập khẩu — 119/2025/NĐ-CP',
+      JSON.stringify(kqChan.policyLines[0]),
+    );
+  }
+  const khongChi = listingLines([L({
+    soHieu: '119/2025/NĐ-CP',
+    loaiTacDong: 'CAM_NHAP_KHAU',
+    dieuKien: `${hdr119}: không chỉ áp dụng đối với HCFC-141b`,
+    mucRuiRo: null,
+  })]);
+  check(
+    '#3229 CA NGƯỢC: ": không chỉ áp dụng..." không bị coi là "Chỉ áp dụng..." -> giữ BLOCKING',
+    khongChi[0]?.level === 'BLOCKING' && /^Cấm nhập khẩu/.test(khongChi[0]?.text || ''),
+    JSON.stringify(khongChi[0]),
+  );
+
+  // Bảo vệ ReDoS O(N^2) (Luật 9) cho tachDieuKienChiCam / BO_NGOAC_DAN_CHIEU_RE với 40.000 khoảng trắng / token lặp.
+  const redosInputs = [
+    `cấm; chỉ áp dụng hàng${' '.repeat(40000)}x`,
+    `Danh mục: chỉ cấm (Mục 1)${' '.repeat(40000)}x`,
+    `${' '.repeat(40000)}(Mục 1) x`,
+    `${'; chỉ '.repeat(40000)}x`,
+  ];
+  const tRedos0 = Date.now();
+  for (const mauRedos of redosInputs) {
+    classifyPolicy('', {}, [L({
+      soHieu: '119/2025/NĐ-CP',
+      loaiTacDong: 'CAM_NHAP_KHAU',
+      dieuKien: mauRedos,
+      mucRuiRo: null,
+      match: { level: 'HS8', code: '84151020' },
+    })], [], { hs: '84151020', hangText: 'máy điều hoà', choNguoiDoc: true });
+  }
+  const redosMs = Date.now() - tRedos0;
+  check(`#3229 ReDoS (4 chuỗi 40.000 khoảng trắng/token): hoàn tất trong ${redosMs} ms (< 200 ms)`, redosMs < 200, `${redosMs}ms`);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);
