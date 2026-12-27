@@ -781,11 +781,13 @@ const mfnNenXangSo = Number(recXang?.mfn);
 {
   const { getProcedureByCode, listProcedures } = require('../lib/policy-procedures');
   const { policyBasisReview, regimeSummary } = require('../lib/policy-regime');
+  const { traThueChoNguoiDoc } = require('../lib/tax-lookup');
   const KD = 'Động vật, sản phẩm động vật trên cạn phải kiểm dịch (01/2024/TT-BNNPTNT M1)';
-  const chup = (t) => withFakeNow(t, () => ({ kd: getProcedureByCode('kiem-dich-dong-vat'), cam: getProcedureByCode('cam-nhap-khau'), soat: policyBasisReview(KD).items[0].replacedBy.map((x) => x.code).join(), lo: JSON.stringify([listProcedures(), regimeSummary()]).includes('doiTu') }));
+  const chup = (t) => withFakeNow(t, () => ({ kd: getProcedureByCode('kiem-dich-dong-vat'), cam: getProcedureByCode('cam-nhap-khau'), soat: policyBasisReview(KD).items[0].replacedBy.map((x) => x.code).join(), lo: JSON.stringify([listProcedures(), regimeSummary()]).includes('doiTu'), bang: traThueChoNguoiDoc('02011000', { origin: 'CN' }).legalDocs.map((x) => x.code), nhac: JSON.stringify(mapTaxLookup('02011000').warnings) }));
   const truoc = await chup(T_TRUOC); const sau = await chup(T_SAU);
   check('Tầng 8: giây cuối 31/12/2026 thẻ kiểm dịch động vật và khung vẫn dẫn 01/2026/TT-BNNMT', /TT 01\/2026\/TT-BNNMT/.test(truoc.kd.legalBasis) && !/52\/2026/.test(truoc.kd.legalBasis) && truoc.soat === '01/2026/TT-BNNMT', truoc);
-  check('Tầng 8: 0 giờ 01/01/2027 chuyển sang 52/2026/TT-BNNMT, văn bản cũ chỉ còn ở vế "thay …"', /TT 52\/2026\/TT-BNNMT/.test(sau.kd.legalBasis) && !/0[13]\/2026\/TT-BNNMT/.test(sau.kd.legalBasis.replace(/thay TT \S+/g, '')) && sau.soat === '52/2026/TT-BNNMT', sau);
+  check('Tầng 8: 0 giờ 01/01/2027 chuyển sang 52/2026/TT-BNNMT, kể cả bảng văn bản của mã thịt bò 02011000; không còn dẫn 01/2026, 03/2026/TT-BNNMT', /TT 52\/2026\/TT-BNNMT/.test(sau.kd.legalBasis) && !/0[13]\/2026\/TT-BNNMT/.test(sau.kd.legalBasis) && sau.soat === '52/2026/TT-BNNMT' && sau.bang.includes('52/2026/TT-BNNMT') && !sau.bang.some((x) => /^0[13]\/2026\/TT-BNNMT$/.test(x)), [sau.kd.legalBasis, sau.soat, sau.bang]);
+  check('Tầng 8: phần Biểu trong lời nhắc AI của /api/describe không đổi qua mốc', truoc.nhac === sau.nhac);
   check('Tầng 8: thẻ cấm nhập khẩu thôi lấy 173/2018/TT-BQP làm ví dụ căn cứ hiện hành từ 01/01/2027 (292/2026/NĐ-CP Điều 64 khoản 4)', /173\/2018/.test(truoc.cam.legalBasis) && !/173\/2018/.test(sau.cam.legalBasis) && /hết 31\/12\/2026/.test(sau.cam.basisNoteVi), [truoc.cam.legalBasis, sau.cam.legalBasis]);
   check('Tầng 8: đầu ra không lộ trường nội bộ doiTu', !truoc.lo && !sau.lo);
 }
