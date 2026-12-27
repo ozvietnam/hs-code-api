@@ -182,7 +182,7 @@ const dem = (s, sub) => String(s).split(sub).length - 1;
   // Danh mục cấm nhập hàng CNTT đã qua sử dụng: 11/2018/TT-BTTTT tới hết 31/12/2026, 63/2026/TT-BKHCN từ 01/01/2027. Chạy ở cả hai phía, ngày đặt cố định.
   const taiNgay = async (ngay, fn) => { const goc = Date.now; Date.now = () => Date.parse(`${ngay}T05:00:00Z`); try { return await fn(); } finally { Date.now = goc; } };
   const DONG_CAM = /ĐQSD|QSD|hàng đã qua sử dụng —/;
-  for (const [ngay, vanBan, reDong] of [['2026-12-24', '11/2018/TT-BTTTT', /SP CNTT ĐQSD cấm NK \(11\/2018\/TT-BTTTT\)/], ['2027-01-01', '63/2026/TT-BKHCN', /cấm nhập khẩu hàng đã qua sử dụng — 63\/2026\/TT-BKHCN/]]) {
+  for (const [ngay, vanBan, reDong] of [['2026-12-24', '11/2018/TT-BTTTT', /cấm nhập khẩu hàng đã qua sử dụng — 11\/2018\/TT-BTTTT/], ['2027-01-01', '63/2026/TT-BKHCN', /cấm nhập khẩu hàng đã qua sử dụng — 63\/2026\/TT-BKHCN/]]) {
     const kq = await taiNgay(ngay, () => soat([
       { stt: 1, maHs: '84715090', moTa: 'Bộ xử lý máy tính công nghiệp, mã IPC-4410, điện áp 24VDC, mới 100\u0025', xuatXu: 'CN', donViTinh: 'chiếc' },
       { stt: 2, maHs: '84715090', moTa: 'Bộ xử lý máy tính công nghiệp đã qua sử dụng, mã IPC-4410, điện áp 24VDC', xuatXu: 'CN', donViTinh: 'chiếc' },
