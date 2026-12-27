@@ -169,9 +169,9 @@ for (const hs of GO_XK_HS_LAM_SAN) {
 
 // 4. Ca ngược (bắt buộc giữ requiresLicense === true):
 //    - 01061210, 01061220: có CITES mức BLOCKING (17/2023/TT-BNNPTNT)
-//    - 44072951..44072979: có CITES trong licenseTypes
 //    - 84433131, 24022090, 29252100, 36010000, 12112090: có NK / CITES / giấy phép nhập
-for (const hs of ['01061210', '01061220', '44072951', '44072979', '84433131', '24022090', '29252100', '36010000', '12112090']) {
+//    (Lưu ý: 44072951, 44072979 chỉ có CITES mức NOTICE "Có thể..." nên được gỡ cờ ở PR căn cứ giấy phép #3229/#3437)
+for (const hs of ['01061210', '01061220', '84433131', '24022090', '29252100', '36010000', '12112090']) {
   const full = traThueChoNguoiDoc(hs, { origin: 'CN' });
   const gon = traThueChoNguoiDoc(hs, { origin: 'CN', gon: true });
   kiem(
