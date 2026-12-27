@@ -1,5 +1,5 @@
 import './test-isolate-data.mjs';
-// scripts/test-doc-luat-ai.mjs — AI cho hai vai của bộ đi luật và script đo (#3228). Không gọi AI thật, không ra mạng: ca A1 tới A5 thay callLLMJson, ca A6 và B chạy callLLMJson thật
+// scripts/test-doc-luat-ai.mjs — AI cho hai vai của bộ đi luật và script đo (#3228). Không gọi AI thật, không ra mạng: ca A1 tới A5 thay callLLMJson, ca A6 và B (trừ phần phát lại ở B6) chạy callLLMJson thật
 // với fetch giả. Khoá có sẵn trong môi trường bị xoá trước khi nạp mô-đun.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -14,12 +14,12 @@ globalThis.fetch = async (url, o) => {
   const u = new URL(String(url)); const b = JSON.parse(o.body); const g = /^generative/.test(u.host); const user = g ? b.contents[0].parts[0].text : b.messages[1].content;
   const m = { host: u.host, vai: /^LUA CHON /m.test(user) ? 'doc' : 'phieu', user, luc: Date.now(), xong: false }; raMang.push(m);
   const huy = new Promise((_, nem) => { o.signal?.addEventListener('abort', () => nem(Object.assign(new Error('aborted'), { name: 'AbortError' }))); });
-  const { status = 200, chu, token: [vao, ra] = [10000, 500] } = await Promise.race([xuLy(m, raMang.length), huy]); m.xong = true; if (status !== 200) return new Response('{"error":"giả"}', { status }); const text = chu ?? JSON.stringify(traLoi(m.vai, user));
+  const { status = 200, chu, rong, nem, token: [vao, ra] = [10000, 500] } = await Promise.race([xuLy(m, raMang.length), huy]); m.xong = true; if (nem) throw new TypeError('fetch failed'); if (rong) return new Response('{"base_resp":{"status_code":1008}}'); if (status !== 200) return new Response('{"error":"giả"}', { status }); const text = chu ?? JSON.stringify(traLoi(m.vai, user));
   return new Response(JSON.stringify(g ? { candidates: [{ content: { parts: [{ text }] } }], usageMetadata: { promptTokenCount: vao, candidatesTokenCount: ra, thoughtsTokenCount: 0 } } : { choices: [{ message: { content: text }, finish_reason: 'stop' }], usage: { prompt_tokens: vao, completion_tokens: ra } }));
 };
 const require = createRequire(import.meta.url);
 const llmTier = require('../lib/llm-tier.js'); const { withPrivateData } = require('../lib/llm-privacy.js'); const { dungPhieu } = require('../lib/tri-thuc/di-luat.js'); 
-const { diLuatAi } = require('../lib/tri-thuc/doc-luat-ai.js'); const { doDiLuat } = await import('./do-di-luat-ai.mjs'); const goiThat = llmTier.callLLMJson;
+const { diLuatAi } = require('../lib/tri-thuc/doc-luat-ai.js'); const { doDiLuat, phatLai } = await import('./do-di-luat-ai.mjs'); const goiThat = llmTier.callLLMJson;
 
 let xanh = 0; let sai = 0; console.warn = () => {};
 const ca = async (ten, fn) => { try { await fn(); xanh += 1; console.log(`PASS ${ten}`); } catch (e) { sai += 1; console.log(`FAIL ${ten} — ${e.message}`); } finally { llmTier.callLLMJson = goiThat; xuLy = HONG; } };
@@ -119,6 +119,23 @@ await ca('B4 tiền không mất dấu: token tới sau hạn của món vẫn �
   const cham = await do1({ hanGiay: 1.2 }, async () => { await nghi(3000); return { token: [50000, 60000] }; }); can(cham.chay.every((c) => c.ketQua === 'DUNG_LOI' && c.loiGoiMang === 1 && c.giay < 2.5) && gan(cham.usd, 2 * (0.015 + 0.15)) && cham.usdGiuCho === 0 && raMang.every((m) => laGemini(m) && m.xong), `trả lời muộn: ${JSON.stringify(cham.chay.map((c) => [c.ketQua, c.loiGoiMang, c.usd, c.giay]))}`);
   const giu = 65536 * 2.5e-6; const treo = await do1({ hanGiay: 1.2, treoMs: 1500, tranUsd: 0.3 }, () => new Promise(() => {})); can(raMang.length === 1 && treo.usd === 0 && treo.usdGiuCho > giu && treo.usdGiuCho < giu + 0.02 && treo.luotKhongRoTien === 1 && /giữ chỗ 0\.1/.test(treo.dung), `treo: ${raMang.length} ${treo.usdGiuCho} ${treo.dung}`);
   for (const [ten, x] of [['lỗi 500', { status: 500 }], ['không báo token', { token: [undefined, undefined] }], ['token âm', { token: [-5, 10] }]]) { const kq = await do1({ ds: [DS[0]] }, async (m, i) => (i === 1 ? x : {})); can(kq.luotKhongRoTien === 1 && kq.usdGiuCho > giu && kq.chay[0].tungLoiGoiMang[0].usd === null && kq.usd > 0, `${ten}: ${kq.luotKhongRoTien} ${kq.usdGiuCho}`); }
+});
+await ca('B6 lưu nguyên văn từng lượt và phát lại được, 0 lời gọi AI: kết quả trùng; khung đổi chữ hay thiếu câu trả lời thì đếm và nói ra; tệp của bản cũ thì báo lỗi', async () => {
+  const lech = async (m, i) => (i === 2 ? { chu: '{"xet":[],"la":1}' } : m.vai === 'doc' && /BƯỚC: DONG/.test(m.user) && !/LẦN TRẢ LỜI TRƯỚC/.test(m.user) && m.user.includes('Áo phông nữ') ? { chu: 'chưa rõ' } : {}); // món a: một câu sai khuôn; món b: một lượt không ra JSON, lượt làm lại thì được
+  const kq = JSON.parse(JSON.stringify(await do1({}, lech))); const n = raMang.length; const [a, b] = kq.chay;
+  can(a.maDeXuat === MA && b.maDeXuat === MA && a.dauVao.moTaKhach === MON.moTaKhach && kq.chay.every((c) => c.tungLuot.every((x) => ['PHIEU', 'DOC'].includes(x.vai) && [1, 2].includes(x.lan) && x.khoa.length === 24) && new Set(c.tungLuot.map((x) => x.khoa)).size === c.tungLuot.length && c.vet.every((v) => v.buoc !== 'SOAT')), `chỉ hai vai, không lượt soát nào: ${JSON.stringify([a.tungLuot, a.vet]).slice(0, 500)}`);
+  can(a.tungLuot[1].traLoi.la === 1 && JSON.parse(a.tungLoiGoiMang[1].tho).candidates[0].content.parts[0].text === '{"xet":[],"la":1}' && a.tungLuot[2].lan === 2 && !a.tungLuot.some((x) => x.hong), JSON.stringify(a.tungLuot).slice(0, 500));
+  const lai = await phatLai(kq); can(raMang.length === n && lai.length === 2 && lai.every((x) => x.trung && !x.doi && !x.thieu && x.moi.maDeXuat === MA) && lai[0].dung === a.tungLuot.length && JSON.stringify(lai[0].ketQuaMoi.vet) === JSON.stringify(a.vet), JSON.stringify(lai.map(({ ketQuaMoi, ...x }) => x)));
+  const doi = structuredClone(kq); for (const x of doi.chay[0].tungLuot) x.khoa = 'x'; const d = (await phatLai(doi))[0]; can(d.trung && d.doi === a.tungLuot.length && !d.thieu, `khung đổi chữ thì theo chỗ: ${d.doi} ${d.moi.ketQua}`);
+  const cut = structuredClone(kq); cut.chay[0].tungLuot.pop(); const t = (await phatLai(cut))[0]; can(!t.trung && t.thieu > 0 && t.moi.maDeXuat === null, `thiếu câu trả lời: ${t.thieu} ${t.moi.ketQua}`);
+  let loi = null; try { await phatLai({ chay: [{ ...a, dauVao: undefined }] }); } catch (e) { loi = e; } can(/bản giàn đo cũ/.test(loi?.message), String(loi)); can(raMang.length === n, 'phát lại không ra mạng');
+  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'phat-lai-')); const tep = path.join(tam, 'ra.json'); fs.writeFileSync(tep, JSON.stringify(kq)); const x = spawnSync(process.execPath, [fileURLToPath(new URL('./do-di-luat-ai.mjs', import.meta.url)), `--phat-lai=${tep}`], { encoding: 'utf8', env: { PATH: process.env.PATH } }); fs.rmSync(tam, { recursive: true });
+  can(x.status === 0 && x.stdout.split('\n').filter((h) => /^[ab] lần 1: cũ MA_CHO_SOAT 61091010.* \| mới MA_CHO_SOAT 61091010.* \| TRÙNG \| /.test(h)).length === 2 && !/xet|traLoi/.test(x.stdout), `${x.status} ${x.stdout} ${x.stderr}`.slice(0, 600));
+});
+await ca('B7 lượt hỏng vì mạng, nhà cung cấp hay quá giờ tách khỏi câu trả lời hỏng', async () => {
+  const xem = async (x, tuy = {}) => { const c = (await do1({ ds: [DS[0]], ...tuy }, async (m) => (m.vai === 'doc' ? (typeof x === 'function' ? x() : x) : {}))).chay[0]; return `${c.ketQua} ${c.tungLuot.filter((l) => l.hong).map((l) => l.hong)} ${c.hongNgoai} ${[...new Set(c.tungLoiGoiMang.map((g) => g.hong).filter(Boolean))]}`; };
+  for (const [mong, x, tuy] of [['DUNG_LOI NHA_CUNG_CAP,NHA_CUNG_CAP NHA_CUNG_CAP NHA_CUNG_CAP', { status: 500 }], ['DUNG_LOI NHA_CUNG_CAP,NHA_CUNG_CAP NHA_CUNG_CAP NHA_CUNG_CAP', { rong: true }], ['DUNG_LOI MANG,MANG MANG MANG', { nem: true }], ['DUNG_LOI TRA_LOI,TRA_LOI null TRA_LOI', { chu: 'chưa rõ' }], ['DUNG_LOI QUA_GIO QUA_GIO QUA_GIO', () => new Promise(() => {}), { hanGiay: 1.5, treoMs: 2000 }]]) { const co = await xem(x, tuy); can(co === mong, `${mong} ≠ ${co}`); }
+  const mot = (await do1({ ds: [DS[0]] }, async (m, i) => (i === 2 ? { status: 503 } : {}))).chay[0]; can(mot.maDeXuat === MA && mot.hongNgoai === null && mot.tungLoiGoiMang[1].hong === 'NHA_CUNG_CAP' && !mot.tungLoiGoiMang[1].tho, JSON.stringify(mot.tungLoiGoiMang.map((g) => g.hong)));
 });
 await ca('B5 dòng lệnh: không nhận tệp món hay tệp ra nằm trong repo, và cần đủ hai trần', async () => {
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'do-di-luat-')); const ngoai = path.join(tam, 'ca.jsonl'); fs.writeFileSync(ngoai, '{"id":"a","tenHang":"x"}\n'); const tep = fileURLToPath(new URL('./do-di-luat-ai.mjs', import.meta.url)); const trong = path.join(path.dirname(tep), 'x.json');
