@@ -27,12 +27,34 @@ export function gomMiss(dong) {
   return [...theoSo.values()].sort((a, b) => b.soLan - a.soLan || (a.so < b.so ? -1 : 1));
 }
 
-// Bỏ query thử/nhiễu: năm tương lai xa (1/2099/TT-BXX) hoặc chuỗi ngắn vô nghĩa.
+// Nhận diện chuỗi ngày thuần (DD/MM/YYYY, D/M/YYYY, DD-MM-YYYY, YYYY-MM-DD, YYYY/MM/DD).
+function laChuoiNgay(so) {
+  const s = String(so || '').trim();
+  const dmy = s.match(/^(\d{1,2})([/-])(\d{1,2})\2(\d{4})$/);
+  if (dmy) {
+    const ngay = Number(dmy[1]);
+    const thang = Number(dmy[3]);
+    const nam = Number(dmy[4]);
+    return ngay >= 1 && ngay <= 31 && thang >= 1 && thang <= 12 && nam >= 1900 && nam <= 2100;
+  }
+  const ymd = s.match(/^(\d{4})([/-])(\d{1,2})\2(\d{1,2})$/);
+  if (ymd) {
+    const nam = Number(ymd[1]);
+    const thang = Number(ymd[3]);
+    const ngay = Number(ymd[4]);
+    return nam >= 1900 && nam <= 2100 && thang >= 1 && thang <= 12 && ngay >= 1 && ngay <= 31;
+  }
+  return false;
+}
+
+// Bỏ query thử/nhiễu: năm tương lai xa (1/2099/TT-BXX), chuỗi ngắn vô nghĩa, hoặc chuỗi ngày (vd. 01/07/2026).
 export function locNhieu(gom, namToiDa = NAM_TOI_DA) {
   return gom.filter(({ so }) => {
-    const nam = Number((so.match(/\/(\d{4})\//) || [])[1]);
+    const s = String(so || '').trim();
+    if (laChuoiNgay(s)) return false;
+    const nam = Number((s.match(/\/(\d{4})\//) || [])[1]);
     if (nam && nam > namToiDa) return false;
-    if (so.replace(/[^0-9A-Za-z]/g, '').length < 4) return false;
+    if (s.replace(/[^0-9A-Za-z]/g, '').length < 4) return false;
     return true;
   });
 }
