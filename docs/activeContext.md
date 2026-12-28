@@ -1,27 +1,45 @@
-# Bàn Giao Ca Sống — `hs-code-api` (`13/12/2026` — Chốt xong Móng v2)
+# Bàn giao ca `hs-code-api`
 
-> **Luật giữ kho nhẹ:** Luôn giữ `<= 50` dòng (`< 4 KB`). Lịch sử cũ xem [`lich-su/activeContext-2026-11-den-07-12.md`](lich-su/activeContext-2026-11-den-07-12.md); lộ trình xem [`roadmap.md`](roadmap.md).
+> Cập nhật 28/12/2026. Giữ tối đa 50 dòng, dưới 4 KB. Lộ trình: [`roadmap.md`](roadmap.md). Bản trước: [`lich-su/activeContext-den-2026-12-26.md`](lich-su/activeContext-den-2026-12-26.md).
 
-## 1. Mốc kho `origin/main` (`69e9b0bf9`, `13/12/2026`)
+## 1. Đang ở đâu
 
-- **Chốt trọn Móng v2 (`0` thẻ `mong-dang-lam`, `0` PR `tra-tho`, đã đóng `#2748, #2741, #2739, #2586, #1822, #1966, #1967, #1968`):**
-  - Đã gộp trọn chuỗi PR Móng v2 & sửa lỗi trên `main`: `#2973, #2974, #2980, #2981, #2983` (`5060-agy` — `/api/notes`, `/api/describe`, `/api/tree`, `/api/tax`, `compliance`), `#2976 + #2992` (`c9d0a3798, fb1afa93b` — `#2741` `18` dòng S3 `vai-tro-cau.jsonl`, `test-2741` `39/39`), `#2979` (`de5cd8320` — `#2739` `96/96` chương chuẩn có `chot`, `3.149` thực thể `chot`, `test-2739` `115/115`), `#2985` (`776e80980` — `#2586` `vet-chu-giai-2-phan-xvi.js` sau cờ mặc định `TẮT` `HS_BAT_BUOC_VET_CG2_PXVI`, `SHA-256 OFF == main` `250/250`, `test-2586` `20/20`), `#2984` (`69e9b0bf9` — `#2748` số hoá Chương `98` `+42` nút/`+224` câu/`+130` cạnh, `/api/notes` `SIZE_CAP = 29500`, `vanTayGoi` `doc-mot-lan/{72,87,98}`, `test-chuong-98-luat-goc` `12/12`).
-  - Độ phủ dữ liệu nền đã kiểm chứng: `luat-goc` `97/97` chương (`3.613` nút), `doc-mot-lan` `97/97`, `nguong` `96/96`, `liet-ke` `96/96`, `soat-canh-hai-ve` `171/171` cạnh (`18/18` lô, `test-bang-canh` `72/72`). `#2404` giữ mở tại `mong-cho` (đã cập nhật S3).
-- **`5` Đạo Cloudflare (`CF-1 -> CF-5`) & Tốc độ `P1a` (`#1830`):** `CF-1..CF-5` (`#2910,#2913,#2916,#2918,#2932` `3b1595c9b`) xong trong kho; `.131` `bundleSha 43f811d7...`, `198/200` `D1`, `32/32` vận hành, `tk2 = oz-hs-luat-thu`, nạp rải `4` ngày `D1` ([`luong-5-dao-cloudflare.md`](van-hanh/luong-5-dao-cloudflare.md)). `5060-agy` đã gộp `15` PR tốc độ `#1830` (`0` đổi `SHA-256`, `#2929..#2951`); `.120` thu `3/3` luồng `shadow` tới `2026-12-14`.
-- **Bước `0` (`#2863`):** Gộp `#2931` (`6e4bfd39d`, `HS_TIEN_LE_GIU_DAU`), trọn `10` lô mới (`#2921..#2925,#2935..#2939`, `0` PR `#2863` mở) và `#2926`; giữ đóng băng `146` lô Hàng B.
+- Máy thật chạy `e7dc4cd0f` (27/12), trùng `main`, báo khoẻ.
+- **VAT 8 về 10 từ 01/01/2027:** đã chạy thử ngày giả trên 11.871 mã, không mã nào còn 8. 07:00 ngày 01/01 máy tự kiểm lại trên bản thật và báo CEO.
+- **Sổ văn bản PLHQ đang tắc** (#3449). Theo ghi chú trên thẻ, gộp #3440 thì thông.
 
-## 2. Danh sách `PR` đang mở thực tế trên GitHub (`2` PR ngoài Móng v2, `0` PR `tra-tho`)
+## 2. Hai việc hạn 01/01/2027
 
-| PR | Trạm / Nhánh | Nội dung | Trạng thái |
-|---|---|---|---|
-| **`#2975`** | `claude/repo-objectives-check-wqh2ne` | Vòng quay lại Bước `0` + bảng trường hợp (`#2962`) | Đang mở |
-| **`#2982`** | `auto/plhq-sync` | Đồng bộ sổ văn bản `oz-wiki-plhq 2026-12-13` | Đang mở |
+1. **#3442, bỏ câu dẫn phụ lục đã bị bãi bỏ.** Chưa gộp thì từ 01/01 còn 1.657 mã dẫn sai. Nếu gói sổ mới vào trước, dòng 354 của `scripts/test-policy-name-match.mjs` (nhánh PR ấy) sẽ đỏ: đổi "đúng 1 dòng" thành "ít nhất 1 dòng".
+2. **Kiểm dịch động vật sang 52/2026/TT-BNNMT.** Bản sửa đang nằm trong #3447 (nháp, chờ sau #3442); 749 mã đổi căn cứ. Nên tách thành PR riêng để kịp hạn.
 
-## 3. Việc ưu tiên kế tiếp (`P1 -> P4` & `.131`)
+## 3. PR đang mở (12, soát 28/12)
 
-- **`P1a` (`.120` & `5060-agy`):** `.120` thu thập `3` luồng `shadow` tới `2026-12-14` (`GET /api/admin/xet-moc-bong-p1a`); `5060-agy` tiếp `#1830` và chốt `oz-b0-tra` `.120` khi `QT` bật.
-- **`P1b` (`gpu-nha-agy` & `.120`):** Theo dõi bóng `S5` (`/api/admin/bong-s5-hoi-dap`); đo thực nghiệm cờ `HS_BAT_BUOC_VET_CG2_PXVI` trên `.120`.
-- **`.131` (`QT` / `mac-agy`):** Nạp rải `4` ngày `D1` (`tk2 = oz-hs-luat-thu`) theo [`yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md`](viec/yeu-cau-2026-12-09-dong-bo-5-dao-cloudflare-tu-repo.md), triển khai Worker sống & mở `CHE_DO_CHUYEN_TAI`.
-- **`P2` (`hitachi-agy` / `mac-agy` / `5060-agy`):** Chạy lô hậu kiểm tờ khai `ERP` 2 trục bằng công cụ `#2919`.
-- **`P3` (`PLHQ` / `gpu-nha-agy`):** Giữ cổng vách đá `31/12/2026` (`174/2025/NĐ-CP`, `43/2026/NQ-CP`).
-- **Bản chất hàng hoá ([ADR-0023](decisions/0023-thuoc-ban-chat-5-net-the-hai-mat-tb-moi-bat-soat.md), `24/12/2026`):** phần máy làm được đã xong. Bộ đi bậc bỏ thông báo đã bị thay thế (mặc định bật, tắt khẩn cấp `HS_LOC_TB_THAY_THE=false`; ca lệch mã `83 → 76`). Hai phiếu đọc `90` thông báo nửa đúc còn hiệu lực của `3004, 2106, 3926, 8517, 3824` bằng hai mô hình khác hãng tại máy chủ nhà, kết quả và việc cho người ở [`hai-phieu-luot-1/`](giao-viec/so-tay/tien-le-lech/hai-phieu-luot-1/README.md). Chạy lại ngoại tuyến `5.727` tờ khai thật: `0` ca bắt soát, `0` ca đổi đầu ra do bộ lọc. **Việc cần người:** (a) đã làm: bảng anh em nhóm `8517` có vế cho bộ phận, `3` thông báo `85177921` không còn bị đẩy ra ngoài nhóm ([`hai-phieu-luot-2-8517/`](giao-viec/so-tay/tien-le-lech/hai-phieu-luot-2-8517/README.md)); cùng khuôn lỗi ở `8479`, `8543`, `9031` cũng đã sửa; các bảng này chỉ dùng để đo, không nối vào đường khách (ADR-0013 mục 5 đã thay hướng đi bảng); đường khách đọc quy tắc bộ phận từ sổ tay, dòng này đang rơi ở `38/212` sổ tay (có `8479`, `8543`, `9031`), cờ `HS_SO_TAY_GIU_LOAI_TRU` từng dựng để sửa đã đo `78` lượt trên mô hình thật ngày `25/12/2026`: tắt đúng nhóm `35/39`, bật `34/39`, không ca nào tốt lên theo đa số, nên **đã gỡ** (`#3376`); lộ thêm nhánh trả `NEEDS_EXPERT` không mã, không câu hỏi ở ca `BP-06`, chưa sửa ([`bo-ca-do-co-giu-loai-tru.md`](van-hanh/bo-ca-do-co-giu-loai-tru.md) mục 5); (b) người soát sổ tay đọc `20104/TB-CHQ` (nhóm `3824`) và `21` thông báo có một phiếu thấy ngược sổ tay, viết lại câu chữ điều kiện `2106#4.2`, `2106#4.3`; (c) đã làm: CEO xác nhận ngày `24/12/2026` `7` nét không dùng (`2106` và `3824` cách làm việc, `3004` cách làm việc và mức độ chế biến, `3926` mức độ chế biến, `8517` chất liệu và mức độ chế biến) và chỉ ra `1` nét có dùng mà máy sót (`3926` cách làm việc, dòng `39269020` "kéo bằng tay"), ghi ở `data/ban-chat/ghi-de-tay.json`; thẻ của cả `5` nhóm thử đã đầy đủ; ngày `26/12/2026` CEO ký thêm sáu cụm `1.607` ô "không dùng" (nay còn `1.528`) và chốt tên chất, tên loài là chất liệu (`164` nhóm) ở [`cum-khong-dung.md`](giao-viec/so-tay/xac-nhan-net/cum-khong-dung.md) (`#3384`); nhánh nối tiếp `feat/ban-chat-net-con-lai` đọc lại từng ô trống, thêm `119` ô có dùng theo chữ Biểu thuế và `282` ô theo chú giải Phần, Chương và tên nhóm khác (`208` ô trong đó thêm sau khi QT soát `#3411` chỉ ra phép dò đầu còn sót; nay có cổng `scripts/test-ban-chat-do-chu-giai.mjs`), bỏ vế "đã hoặc chưa" ở tên dòng thuế (`9` ô, QT chỉ ra ở `#3384`) và ở tên nhóm (`37` ô): CEO ký phiếu lượt 2 [`cum-khong-dung-2.md`](giao-viec/so-tay/xac-nhan-net/cum-khong-dung-2.md) (`454` ô) và phiếu lượt 5 [`cum-khong-dung-5.md`](giao-viec/so-tay/xac-nhan-net/cum-khong-dung-5.md) (`23` ô) ngày `26/12/2026`, sau đó rút `139` ô đã ký vì chú giải nói có dùng; cùng ngày CEO ký phiếu lượt 3 [`cum-khong-dung-3.md`](giao-viec/so-tay/xac-nhan-net/cum-khong-dung-3.md) (`470` ô), phiếu bổ sung [`cum-khong-dung-4.md`](giao-viec/so-tay/xac-nhan-net/cum-khong-dung-4.md) (`51` ô), và chốt tên hàng nói luôn công dụng là nét công dụng (`80` nhóm, trong đó bốn ô đã ký được đổi: `65.02`, `74.15`, `90.12`, `97.04`): còn `35/6.345` ô nét `CHUA_THAY`, `1.234` thẻ đủ năm nét. **Việc kế:** `35` ô để riêng và các cách đọc chú giải (ADR-0023 điểm 4) cần người hải quan đọc trước khi bật cờ, theo [tờ đọc](giao-viec/so-tay/xac-nhan-net/to-doc-nguoi-hai-quan.md); bộ đọc tên chất, tên loài trong mô tả hàng thì hoãn, vì chỉ `4/794` thông báo mới cần tới nó (S11 mục 3); (d) người xem cặp `3347`/`3348/TB-TCHQ` trong [`luat-dung-tb-moi-luot-1.md`](giao-viec/so-tay/tien-le-lech/luat-dung-tb-moi-luot-1.md); (e) đọc `5` ô số đo bản chất từ lượt bóng `HS_BONG_PHEU_7_KENH` trên máy thật trước khi đề nghị bật `HS_THE_BAN_CHAT` (máy thật đang đặt sẵn `shadow` dù sổ công tắc ghi chưa chạy, `#3316`; đừng tắt trước khi có số), và quyết chỗ số cờ `113 → 114` của `#3310`: chấp nhận hoặc chỉ định cờ gỡ bù.
+| PR | Nội dung | Tình trạng |
+|---|---|---|
+| #3440 | Nhận gói sổ văn bản mới | Gộp được, làm trước |
+| #3442 | Phụ lục đã bãi bỏ | Gấp, xem mục 2 |
+| #3445 | Bộ lọc mặt nạ phòng độc | Gộp được |
+| #3446 | Thủ tục giống gia súc | Gộp được |
+| #3450 | Mẫu khai nhóm 8311 | Gộp được |
+| #3451 | Lọc chuỗi ngày tháng | Gộp được |
+| #3452 | Cỡ ren không là model | Gộp được |
+| #3434 | Hoá chất bị đòi giấy phép oan | `tra-tho`, có bản mới, chờ soát lại |
+| #3439 | Bộ đi luật nhớ câu trả lời | Chờ QT chạy thử, trần 2,49 USD |
+| #3444 | Cờ giấy phép | Xung đột #3442; còn câu hỏi CITES gỗ dái ngựa |
+| #3447 | Phế liệu | Nháp, sau #3442 |
+| #3448 | Câu tóm tắt chính sách | Nháp, sau #3442 |
+
+"Gộp được" là kết quả soát, không thay chữ ký `qt-duyet`.
+
+## 4. Chờ người
+
+- **CEO:** hạn mức AI cho bài đo tìm nhóm theo tên chữ Trung (#3355).
+- **QT:** gỡ `HS_BONG_TRI_THUC_E_A=shadow` trên `.120` (#3230), chưa thấy ghi là đã gỡ.
+- **Người hải quan:** 35 ô nét và 22 thông báo nghi lệch, theo [tờ đọc](giao-viec/so-tay/xac-nhan-net/to-doc-nguoi-hai-quan.md).
+- **Giữ nguyên:** `HS_BONG_PHEU_7_KENH=shadow` trên máy thật, xét lại 15/01/2027 (#3316).
+
+## 5. Chưa rõ, đừng coi là xong
+
+- Bản cũ giao lô hậu kiểm tờ khai ERP (công cụ #2919) và phép đo `HS_BAT_BUOC_VET_CG2_PXVI`; chưa thấy kết quả ghi trong kho.
+- Ca `BP-06` từng trả `NEEDS_EXPERT` không mã, không câu hỏi ([mục 5](van-hanh/bo-ca-do-co-giu-loai-tru.md)); #3380 đã sửa lối này, chưa thấy đo lại ca ấy.
