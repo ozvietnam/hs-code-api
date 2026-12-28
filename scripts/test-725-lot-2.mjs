@@ -36,6 +36,7 @@ const describeHandler = require('../api/describe.js');
 const classifyHandler = require('../api/classify.js');
 const { validateDeclaration, normalizeDeclaration, nhanHieuMauThuan, mucTheoDiem, tuAnhThuong } = require('../lib/declaration-validator');
 const { phatHienTruong, timMaHang, laCoRen } = require('../lib/truong-dac-thu');
+const { plausibleValue } = require('../lib/extract-specs');
 const { composeWithMeta, tyLeLapY } = require('../lib/describe-compose');
 const { getDeclarationFieldSpec } = require('../lib/compliance-data');
 const { docAcfta } = require('../lib/acfta');
@@ -127,8 +128,16 @@ const dem = (s, sub) => String(s).split(sub).length - 1;
     check(`#2957 CA THUAN: "${mota}" vẫn giữ model "${kyVong}"`, timMaHang(mota) === kyVong, timMaHang(mota));
   }
   check('#2957 laCoRen: bắt đủ các cỡ ren chuẩn, không bắt nhầm model thật',
-    ['PT1/4', 'G1/4', 'PT1/4/G1/4', 'R1/2', 'Rc3/4', 'NPT1/4', 'BSP1/2', 'UNF1/4', 'PT 1/4', '1/4" NPT', 'M16x10mm', 'PN16', 'DN15'].every((x) => laCoRen(x))
+    ['PT1/4', 'G1/4', 'PT1/4/G1/4', 'PT1/4xG1/4', 'G1/4-A', 'R1/2', 'Rc3/4', 'NPT1/4', 'BSP1/2', 'UNF1/4', '10-32 UNF', 'PT 1/4', '1/4" NPT', 'M16x10mm', 'M 8x1.25', 'PN16', 'DN15'].every((x) => laCoRen(x))
       && ['PT100', 'M250', 'AR2000', 'SC 32x100', 'VT-0812', 'S7-1200'].every((x) => !laCoRen(x)));
+  // #2957 ReDoS 40.000 ký tự (< 50 ms cho mọi đầu vào quái)
+  {
+    const quai = ['.'.repeat(40000) + '1x', 'pt' + ' '.repeat(40000) + 'x', '1/4' + ' '.repeat(40000) + 'x', 'PT1/4' + '/PT1/4'.repeat(6667)];
+    const t0 = performance.now();
+    for (const s of quai) { laCoRen(s); timMaHang(s); plausibleValue('modelNumber', s); phatHienTruong({ key: 'dimensions' }, { tenHang: s }); }
+    const ms = performance.now() - t0;
+    check(`#2957 ReDoS 40.000 ký tự: laCoRen + timMaHang + plausibleValue + dimensions < 50 ms (${ms.toFixed(1)} ms)`, ms < 50, { ms });
+  }
   const dim = phatHienTruong({ key: 'dimensions' }, { tenHang: 'Chạc chia 3 khí nén bằng sắt đã ren 1/4" (PT1/4/G1/4)' });
   check('#2957 dimensions: "1/4\\"" đọc đúng "1/4\\"", không cắt thành "4\\""', dim.co === true && dim.giaTri === '1/4"', dim);
   const dimMixed = phatHienTruong({ key: 'dimensions' }, { tenHang: 'Ống nối ren 1-1/2" bằng thép' });
