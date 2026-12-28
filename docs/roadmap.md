@@ -29,7 +29,7 @@ Mã nhân viên gõ chưa chắc đúng. Chưa có lượt nào khách trả l�
 - **Tới 13/12:** Móng v2, đủ 97/97 chương.
 - **13–27/12 (353 lượt gộp):** tắt dừng sớm (#3224); thuế và văn bản tự đổi khi sang 2027 (#3350, #3357); thêm 132 tiền lệ 2025–2026 (#3309); bộ đi luật, chưa nối khách (#3362); 1.234/1.269 thẻ bản chất đủ 5 nét (#3417); hàng chục bản sửa chính sách (#3229).
 
-## 4. Việc kế tiếp (thứ tự đề nghị, chờ CEO duyệt)
+## 4. Việc kế tiếp (CEO duyệt thứ tự ngày 28/12/2026)
 
 | | Việc | Xong khi | Thẻ |
 |---|---|---|---|
