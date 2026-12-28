@@ -33,7 +33,7 @@ Mã nhân viên gõ chưa chắc đúng. Chưa có lượt nào khách trả l�
 
 | | Việc | Xong khi | Thẻ |
 |---|---|---|---|
-| P1 | Hai việc hạn 01/01/2027 | #3442 và phần kiểm dịch động vật đã gộp | #3229 |
+| P1 | Hai việc hạn 01/01/2027 | #3442 và #3454 đã gộp | #3229 |
 | P2 | Đúng nhóm, hỏi trúng | Đạt đủ ngưỡng ở mục 1 | #3222, #3355 |
 | P3 | Bộ đi luật thử 10 món khó | CEO xem kết quả | #3228 |
 | P4 | Số đo cho chính sách | Biết còn bao nhiêu mã dẫn văn bản hết hiệu lực | #3229 |

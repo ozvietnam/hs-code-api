@@ -10,15 +10,16 @@
 
 ## 2. Hai việc hạn 01/01/2027
 
-1. **#3442, bỏ câu dẫn phụ lục đã bị bãi bỏ.** Chưa gộp thì từ 01/01 còn 1.657 mã dẫn sai. Nếu gói sổ mới vào trước, dòng 354 của `scripts/test-policy-name-match.mjs` (nhánh PR ấy) sẽ đỏ: đổi "đúng 1 dòng" thành "ít nhất 1 dòng".
-2. **Kiểm dịch động vật sang 52/2026/TT-BNNMT.** Bản sửa đang nằm trong #3447 (nháp, chờ sau #3442); 749 mã đổi căn cứ. Nên tách thành PR riêng để kịp hạn.
+1. **#3442, bỏ câu dẫn phụ lục đã bị bãi bỏ.** Chưa gộp thì từ 01/01 còn 1.657 mã dẫn sai. Bài kiểm từng đỏ khi nạp gói sổ mới đã sửa ngày 28/12 (`50765da34`); chữ ký phải theo đầu mới này.
+2. **#3454, kiểm dịch động vật sang 52/2026/TT-BNNMT.** Tách từ #3447 cho kịp hạn. Chưa gộp thì từ 01/01 có 682 mã dẫn thông tư đã hết hiệu lực. Gộp xong thì #3447 trộn lại `main`.
 
-## 3. PR đang mở (12, soát 28/12)
+## 3. PR đang mở (13, soát 28/12, chưa kể PR của tệp này)
 
 | PR | Nội dung | Tình trạng |
 |---|---|---|
 | #3440 | Nhận gói sổ văn bản mới | Gộp được, làm trước |
 | #3442 | Phụ lục đã bãi bỏ | Gấp, xem mục 2 |
+| #3454 | Kiểm dịch động vật 2027 | Gấp, xem mục 2; chờ soát độc lập |
 | #3445 | Bộ lọc mặt nạ phòng độc | Gộp được |
 | #3446 | Thủ tục giống gia súc | Gộp được |
 | #3450 | Mẫu khai nhóm 8311 | Gộp được |
@@ -27,7 +28,7 @@
 | #3434 | Hoá chất bị đòi giấy phép oan | `tra-tho`, có bản mới, chờ soát lại |
 | #3439 | Bộ đi luật nhớ câu trả lời | Chờ QT chạy thử, trần 2,49 USD |
 | #3444 | Cờ giấy phép | Xung đột #3442; còn câu hỏi CITES gỗ dái ngựa |
-| #3447 | Phế liệu | Nháp, sau #3442 |
+| #3447 | Phế liệu | Nháp, sau #3442 và #3454 |
 | #3448 | Câu tóm tắt chính sách | Nháp, sau #3442 |
 
 "Gộp được" là kết quả soát, không thay chữ ký `qt-duyet`.

@@ -157,7 +157,7 @@ Tờ khai Excel của Oz (riêng tư)  →  import + embed vector       →  oz-
 
 Thứ tự việc và số đo nằm ở [`roadmap.md`](roadmap.md), việc đang dở ở [`activeContext.md`](activeContext.md). Tóm tắt ngày 28/12/2026:
 
-1. **Trước 01/01/2027:** bỏ câu dẫn các phụ lục đã bị bãi bỏ (#3442) và chuyển kiểm dịch động vật sang thông tư mới (đang nằm trong #3447).
+1. **Trước 01/01/2027:** bỏ câu dẫn các phụ lục đã bị bãi bỏ (#3442) và chuyển kiểm dịch động vật sang thông tư mới (#3454).
 2. **Đúng nhóm, hỏi trúng:** từ 22/12 máy ra đủ mã 8 số ở 168/204 lượt ERP, khớp nhóm 4 số với nhân viên ở 56/71 dòng so được. Chưa có lượt nào khách trả lời câu máy hỏi.
 3. **Bộ đi theo luật từng bậc:** đã viết, chưa bật cho khách; đang chờ thử trên khoảng 10 món khó.
 4. **Chính sách:** cần một số đo xem còn bao nhiêu mã dẫn văn bản hết hiệu lực.
