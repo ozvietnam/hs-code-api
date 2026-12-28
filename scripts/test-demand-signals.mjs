@@ -42,7 +42,14 @@ check('KTCN_2026: mã chưa có trong danh mục 2026 → tín hiệu kèm văn 
 check('nhãn hiệu chưa theo dõi', sig.some((s) => s.t === 'BRAND_UNLISTED' && s.k === 'Marc Lichte' && s.m.heading === '8536'));
 check('chữ gợi hàng nhái', types.includes('COUNTERFEIT_TERM'));
 check('ô thiếu theo nhóm', sig.some((s) => s.t === 'FIELD_MISSING' && s.k === '8536:dimensions'));
-check('nhãn Trung chưa hiểu: chỉ 插孔间距 (bỏ nhãn đã hiểu, nhiễu bán hàng, biến thể)', sig.filter((s) => s.t === 'ZH_LABEL_UNMAPPED').map((s) => s.k).join() === '插孔间距', JSON.stringify(sig.filter((s) => s.t === 'ZH_LABEL_UNMAPPED')));
+check('nhãn Trung chưa hiểu: chỉ 插孔间距 (bỏ nhãn đã hiểu, nhiễu bán hàng, nhãn noise-labels-zh 地市/省份, biến thể)', (() => {
+  const sNoise = signalsFromSheet({
+    sheet: SHEET,
+    mapped: MAPPED,
+    specsZh: [...SPECS, { key: '地市', value: '金华' }, { key: '省份', value: '浙江' }],
+  });
+  return sNoise.filter((s) => s.t === 'ZH_LABEL_UNMAPPED').map((s) => s.k).join() === '插孔间距';
+})(), JSON.stringify(sig.filter((s) => s.t === 'ZH_LABEL_UNMAPPED')));
 check('có template nhóm → không báo thiếu template', !types.includes('NO_HEADING_TEMPLATE'));
 check('đã có bảng KTCN 2026 cho mã → không báo', !signalsFromSheet({ sheet: SHEET, mapped: { ...MAPPED, hsListings: [{ soHieu: '36/2026/TT-BKHCN' }] } }).some((s) => s.t === 'KTCN_2026'));
 check('không mã HS → không tín hiệu', signalsFromSheet({ sheet: { ...SHEET, hsCode: null } }).length === 0);
@@ -117,6 +124,48 @@ check('issue không lộ số lượng', !/\b5 lần\b|count/i.test(md));
 const wf = fs.readFileSync(new URL('../.github/workflows/demand-issue.yml', import.meta.url), 'utf8');
 const dongTimThe = wf.split('\n').find((l) => l.includes('NUM=$(gh issue list')) || '';
 check('bot tìm thẻ theo đúng tên, không lấy thẻ mới nhất có nhãn', dongTimThe.includes('select(.title ==') && dongTimThe.includes('$TITLE'), dongTimThe);
+
+// #141 lọc nhu cầu đã xử lý trong aggregateDemand: nhóm đã có template (8311/6905/8536), nhãn đã có từ điển/rác (材质/地市/省份/包装), nhãn hiệu đã trong watchlist/nhãn chung tự biến mất; mục còn thiếu thật vẫn giữ.
+const aggFiltered = aggregateDemand({
+  now: '2026-12-28',
+  rows: [
+    { d: '2026-12-21', t: 'NO_HEADING_TEMPLATE', k: '8311', m: {} },
+    { d: '2026-10-19', t: 'NO_HEADING_TEMPLATE', k: '6905', m: {} },
+    { d: '2026-12-20', t: 'NO_HEADING_TEMPLATE', k: '1801', m: {} },
+    { d: '2026-12-21', t: 'ZH_LABEL_UNMAPPED', k: '地市', m: {} },
+    { d: '2026-12-21', t: 'ZH_LABEL_UNMAPPED', k: '省份', m: {} },
+    { d: '2026-11-09', t: 'ZH_LABEL_UNMAPPED', k: '材质', m: {} },
+    { d: '2026-11-09', t: 'ZH_LABEL_UNMAPPED', k: '插孔间距', m: {} },
+    { d: '2026-11-09', t: 'LABEL_UNKNOWN', k: '包装', m: { heading: '9004' } },
+    { d: '2026-11-30', t: 'LABEL_UNKNOWN', k: '颜色分类', m: { heading: '9004' } },
+    { d: '2026-11-30', t: 'LABEL_UNKNOWN', k: '颜色分类', m: { heading: '8536' } },
+    { d: '2026-11-02', t: 'LABEL_UNKNOWN', k: '眼镜结构', m: { heading: '9004' } },
+    { d: '2026-12-20', t: 'BRAND_UNLISTED', k: 'Nike', m: { heading: '6404' } },
+    { d: '2026-12-20', t: 'BRAND_UNLISTED', k: 'Marc Lichte', m: { heading: '8536' } },
+    { d: '2026-12-20', t: 'BRAND_HAN_ONLY', k: '无品牌', m: { heading: '9004' } },
+    { d: '2026-12-20', t: 'BRAND_HAN_ONLY', k: '上力', m: { heading: '8311' } },
+  ],
+});
+check('#141 aggregateDemand ẩn NO_HEADING_TEMPLATE đã có template (8311, 6905), giữ nhóm thiếu thật (1801)',
+  !aggFiltered.noHeadingTemplate.some((x) => x.heading === '8311' || x.heading === '6905')
+    && aggFiltered.noHeadingTemplate.some((x) => x.heading === '1801'),
+  JSON.stringify(aggFiltered.noHeadingTemplate));
+check('#141 aggregateDemand ẩn ZH_LABEL_UNMAPPED đã map/rác (地市, 省份, 材质), giữ nhãn thật chưa map (插孔间距)',
+  !aggFiltered.zhLabels.some((x) => ['地市', '省份', '材质'].includes(x.label))
+    && aggFiltered.zhLabels.some((x) => x.label === '插孔间距'),
+  JSON.stringify(aggFiltered.zhLabels));
+const mauSacUnknown = aggFiltered.unknownLabels.find((x) => x.label === '颜色分类');
+check('#141 aggregateDemand lọc LABEL_UNKNOWN đã vào noise (包装) và bỏ heading đã giữ qua lexicon (9004), giữ heading thiếu (8536) & nhãn chưa xử lý (眼镜结构)',
+  !aggFiltered.unknownLabels.some((x) => x.label === '包装')
+    && JSON.stringify(mauSacUnknown?.headings) === JSON.stringify(['8536'])
+    && aggFiltered.unknownLabels.some((x) => x.label === '眼镜结构'),
+  JSON.stringify(aggFiltered.unknownLabels));
+check('#141 aggregateDemand ẩn BRAND_UNLISTED đã vào watchlist (Nike) và BRAND_HAN_ONLY nhãn chung (无品牌), giữ nhãn mới (Marc Lichte, 上力)',
+  !aggFiltered.brands.some((x) => x.brand === 'Nike')
+    && aggFiltered.brands.some((x) => x.brand === 'Marc Lichte')
+    && !aggFiltered.brandsHanOnly.some((x) => x.brandZh === '无品牌')
+    && aggFiltered.brandsHanOnly.some((x) => x.brandZh === '上力'),
+  JSON.stringify({ brands: aggFiltered.brands, brandsHanOnly: aggFiltered.brandsHanOnly }));
 
 fs.rmSync(dataPath('demand-signals.jsonl'), { force: true });
 console.log(`\n${pass} passed, ${fail} failed`);

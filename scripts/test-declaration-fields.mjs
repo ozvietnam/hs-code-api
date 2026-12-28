@@ -873,5 +873,106 @@ for (const hs of ELECTRIC_SIBLINGS_8479) {
   }
 }
 
+// 8. #141 (2026-12-21): bổ sung template cho nhóm 8311 (que hàn/dây hàn có bọc hoặc có lõi chất trợ dung).
+{
+  const { TEMPLATES, resolveTemplateId } = require('../lib/declaration-field-templates.js');
+  const { lexiconFor } = require('../lib/heading-lexicon.js');
+  const { sheetFieldDefs } = require('../lib/declaration-sheet.js');
+  const { signalsFromSheet } = require('../lib/demand-signals.js');
+  const headingFields = require('../data/heading-declaration-fields.json');
+  const chapterCatalog = require('../data/chapter-declaration-fields.json');
+  const synZh = require('../data/attribute-synonyms-zh.json');
+  const { validateDeclaration, normalizeDeclaration, TINH_TRANG_ALLOWED } = require('../lib/declaration-validator.js');
+
+  const tplId8311 = resolveTemplateId('8311');
+  const tpl8311 = tplId8311 ? TEMPLATES[tplId8311] : null;
+  check(
+    '#141 (2026-12-21) nhóm 8311: resolveTemplateId trả template hợp lệ trong TEMPLATES và HEADING >= 352',
+    Boolean(tplId8311 && tpl8311 && Array.isArray(tpl8311.required) && tpl8311.noteVi) &&
+      headingFields.stats?.chapterFallback === 0 &&
+      headingFields.stats?.mappedTemplates === headingFields.stats?.headings &&
+      headingFields.stats?.headings >= 352,
+    JSON.stringify({ tplId8311, stats: headingFields.stats })
+  );
+
+  const spec8311 = getDeclarationFieldSpec('83111010');
+  const req8311 = (spec8311?.required || []).map((f) => f.key);
+  const rec8311 = (spec8311?.recommended || []).map((f) => f.key);
+  const all8311Keys = [...req8311, ...rec8311];
+  const missCat8311 = all8311Keys.filter((k) => !chapterCatalog.fields?.[k]);
+  const missZh8311 = all8311Keys.filter((k) => !synZh.keys?.[k]);
+  const ELECTRIC_KEYS = ['voltage', 'power', 'powerSource'];
+  check(
+    '#141 nhóm 8311 (83111010): source=heading, không đòi điện, không giao required/recommended, đủ khóa catalog + ZH',
+    spec8311?.source === 'heading' &&
+      spec8311?.heading === '8311' &&
+      req8311.includes('material') &&
+      req8311.includes('form') &&
+      req8311.includes('application') &&
+      req8311.filter((k) => rec8311.includes(k)).length === 0 &&
+      !req8311.some((k) => ELECTRIC_KEYS.includes(k)) &&
+      missCat8311.length === 0 &&
+      missZh8311.length === 0,
+    JSON.stringify({ source: spec8311?.source, req8311, rec8311, missCat8311, missZh8311 })
+  );
+
+  const lex8311 = lexiconFor('83112021');
+  const { heading: sh8311 } = sheetFieldDefs('83111010');
+  const sig8311 = signalsFromSheet({
+    sheet: { hsCode: '83111010', heading: sh8311, fields: [], missing: [], trademark: {} },
+    mapped: { hsListings: [], policyLines: [] },
+    specsZh: [],
+  });
+  check(
+    '#141 nhóm 8311: lexiconFor trả heading và signalsFromSheet không phát NO_HEADING_TEMPLATE',
+    lex8311?.source === 'heading' && sh8311?.code === '8311' && !sig8311.some((s) => s.t === 'NO_HEADING_TEMPLATE'),
+    JSON.stringify({ lexSource: lex8311?.source, sh8311, sig8311 })
+  );
+
+  // Kiểm tra thực tế validateDeclaration & missingStructured cho 8311:
+  const v8311Que = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Que hàn điện cực thép cacbon đã phủ chất trợ dung dạng que',
+      thanhPhanCauTao: 'Thép cacbon có vỏ bọc chất trợ dung',
+      congDung: 'Dùng để hàn hồ quang điện',
+      xuatXu: 'CN',
+      donViTinh: 'kg',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '83111090'
+  );
+  const v8311Cuon = validateDeclaration(
+    normalizeDeclaration({
+      tenHang: 'Dây hàn thép hợp kim có lõi chất trợ dung dạng cuộn',
+      thanhPhanCauTao: 'Thép hợp kim chứa 5% carbon và 22% crôm, lõi chất trợ dung',
+      congDung: 'Dùng để hàn hồ quang điện',
+      model: 'E308L',
+      xuatXu: 'CN',
+      donViTinh: 'kg',
+      tinhTrang: TINH_TRANG_ALLOWED[0],
+    }),
+    '83112021'
+  );
+  check(
+    '#141 validateDeclaration 83111090 (dạng que) & 83112021 (dạng cuộn): passesCustomsAudit=true, không bị MISSING_DIMENSIONS',
+    v8311Que.passesCustomsAudit === true &&
+      v8311Que.missingRequired.length === 0 &&
+      !v8311Que.diemTru.some((x) => x.ma === 'MISSING_DIMENSIONS') &&
+      v8311Cuon.passesCustomsAudit === true &&
+      v8311Cuon.missingRequired.length === 0,
+    JSON.stringify({
+      que: { pass: v8311Que.passesCustomsAudit, miss: v8311Que.missingRequired, diemTru: v8311Que.diemTru },
+      cuon: { pass: v8311Cuon.passesCustomsAudit, miss: v8311Cuon.missingRequired },
+    })
+  );
+
+  const miss8311 = missingStructured('83111010', { tenHang: 'Vật tư hàn' }).map((f) => f.key);
+  check(
+    '#141 ca ngược 83111010 thiếu dữ kiện: missingStructured báo đủ material, form, application',
+    ['material', 'form', 'application'].every((k) => miss8311.includes(k)),
+    JSON.stringify(miss8311)
+  );
+}
+
 console.log(`\n${passed}/${passed + failed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
