@@ -177,6 +177,34 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   check('đệm hỏng, ba lần bổ sung: vẫn ra kết quả, chỉ hỏi đệm một lần', hong.json.status === 'REVIEW' && soDoc === 1, JSON.stringify([hong.json.status, soDoc]));
 }
 
+// ── 7. Mức thuế có hạn hết hiệu lực ⇒ kết quả làm trước đó không được trả nữa (GTGT giảm và thuế xăng dầu hết 31/12/2026) ──
+{
+  process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
+  cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
+  cc.ganDbChoTest(null);
+  const TRUOC = new Date('2026-12-31T23:59:59+07:00');
+  const SAU = new Date('2027-01-01T00:00:00+07:00');
+  const coVat = (vat) => ({ ...REVIEW, declarationOptions: [{ hs: '84717020', thue: { vat } }] });
+  const vatDoc = async (khoa, luc) => (await cc.docCache(khoa, 'v1', { db: pglite, luc }))?.declarationOptions?.[0]?.thue?.vat ?? null;
+  const kT = 'e'.repeat(64);
+
+  check('trước hạn: khoá hiệu lực không đổi hình dạng (đệm đang có vẫn trúng)', /^v1\|dc:aaaaaaaaaaaa\|[0-9a-f]{12}$/.test(cc.phienBanHieuLuc('v1', TRUOC)), cc.phienBanHieuLuc('v1', TRUOC));
+  check('khác ngày mà chưa mức nào hết hạn ⇒ cùng khoá, không tốn thêm lượt LLM', cc.phienBanHieuLuc('v1', new Date('2026-12-20T09:00:00+07:00')) === cc.phienBanHieuLuc('v1', TRUOC));
+  check('sau hạn: khoá hiệu lực đổi', cc.phienBanHieuLuc('v1', SAU) !== cc.phienBanHieuLuc('v1', TRUOC));
+
+  await cc.ghiCache(kT, 'v1', coVat('8/10'), { db: pglite, luc: TRUOC });
+  check('31/12 23:59:59: trúng đệm, còn 8/10', (await vatDoc(kT, TRUOC)) === '8/10');
+  check('01/01 00:00:00: dòng 8/10 không được trả', (await vatDoc(kT, SAU)) === null);
+  // Lượt bắt đầu trước 0 giờ, ghi đệm sau 0 giờ: ghi theo giờ BẮT ĐẦU lượt nên không lọt sang năm mới.
+  await cc.ghiCache(kT, 'v1', coVat('8/10'), { db: pglite, luc: TRUOC.getTime() });
+  check('lượt vắt qua 0 giờ: kết quả cũ không vào khoá mới', (await vatDoc(kT, SAU)) === null);
+  await cc.ghiCache(kT, 'v1', coVat('10'), { db: pglite, luc: SAU });
+  check('01/01: kết quả mới vào đệm và trúng lại', (await vatDoc(kT, new Date('2027-01-05T09:00:00+07:00'))) === '10');
+  process.env.HS_CLASSIFY_CACHE_CHAT = 'off';
+  check('cờ tắt: vẫn là phiên bản dữ liệu nguyên văn, cả sau hạn', cc.phienBanHieuLuc('v1', SAU) === 'v1');
+  process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
+}
+
 cc.ganDbChoTest(null);
 cc.ganDauDongCoChoTest(null);
 await pgl.close();
