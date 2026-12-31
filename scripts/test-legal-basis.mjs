@@ -165,7 +165,7 @@ check('1.78 KHÔNG gắn giới hạn 200 ký tự (đó là giới hạn ô c�
   const thuocLa = ['thuoc-la-37-2013-07-2026-trich.txt', 'tt85-2026-cong-bao-409.txt'].map((t) => chay(['--van-ban=37/2013/TT-BCT', `--text=${path.join(ROOT, 'tests', 'fixtures', 'legal', t)}`]).code);
   check('TT 37/2013 Điều 5, TT 07/2026 Điều 1 và 3, NĐ 292/2026 Điều 7, NĐ 67/2013 Điều 31 (nhập khẩu thuốc lá điếu, xì gà): khớp nguyên văn Công báo, không khớp văn bản khác', thuocLa.join() === '0,1', thuocLa);
   const viec = ['nghia-vu-cot-chinh-sach-trich.txt', 'tt85-2026-cong-bao-409.txt'].map((t) => chay(['--van-ban=09/2024/TT-BYT', `--text=${path.join(ROOT, 'tests', 'fixtures', 'legal', t)}`]).code);
-  check('Việc phải làm với thuốc, mỹ phẩm, xăng dầu (Luật Dược Điều 60, 163/2025 Điều 83, 06/2011 Điều 3, 7, 10, 83/2014 Điều 7, 11): khớp nguyên văn bản gốc, không khớp văn bản khác', viec.join() === '0,1', viec);
+  check('Việc phải làm với thuốc, mỹ phẩm, xăng dầu (Luật Dược Điều 60, 163/2025 Điều 83, 06/2011 Điều 3, 7, 10, 83/2014 Điều 7, 11, 69/2016 Điều 7): khớp nguyên văn bản gốc, không khớp văn bản khác', viec.join() === '0,1', viec);
   const la = chay([`--van-ban=1/2000/TT-BTC`, `--text=${FIX121}`]);
   check('check-legal-basis văn bản không có trong sổ → exit 2', la.code === 2);
 }
