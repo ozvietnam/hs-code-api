@@ -525,16 +525,16 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     && chuaCo8536?.coverage?.complete === false,
     { chuaCoSoTay: chuaCo8536?.chuaCoSoTay, hMatch: gotH8536?.noteVi === fullH8536?.noteVi, boMuc: chuaCo8536?.boMuc });
 
-  // Kiểm gọi lại đúng mục trong boMuc qua ?gon=1&muc=... và ?muc lạ trả 400
+  // Kiểm gọi lại đúng mục trong boMuc qua ?gon=1&muc=... và ?muc lạ trả 400 (liệt kê đủ MUC_HOP_LE gồm baoGom)
   const r8536MucDong8 = await get({ hs: '85365099', gon: '1', muc: 'dong8' });
   const rMucLa = await get({ hs: '85365099', gon: '1', muc: 'khongTonTai' });
-  check('#3226 ?hs=85365099&gon=1&muc=dong8 trả đúng 12 dòng phân nhóm và ?muc lạ trả 400',
+  check('#3226 ?hs=85365099&gon=1&muc=dong8 trả đúng 12 dòng phân nhóm và ?muc lạ trả 400 (kèm baoGom)',
     r8536MucDong8._s === 200
     && r8536MucDong8._j?.gon === true
     && Array.isArray(r8536MucDong8._j?.dong8) && r8536MucDong8._j.dong8.length === 12
     && !('loaiTru' in r8536MucDong8._j)
-    && rMucLa._s === 400 && rMucLa._j?.error === 'INVALID_MUC',
-    { dong8Len: r8536MucDong8._j?.dong8?.length, errStatus: rMucLa._s });
+    && rMucLa._s === 400 && rMucLa._j?.error === 'INVALID_MUC' && /baoGom/.test(rMucLa._j?.message || ''),
+    { dong8Len: r8536MucDong8._j?.dong8?.length, errStatus: rMucLa._s, errMsg: rMucLa._j?.message });
 
   // Các trường hợp capDo + ?gon=1 khác + liên kết HTTP 200
   for (const [nhan, q] of [

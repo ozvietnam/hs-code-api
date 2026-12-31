@@ -883,31 +883,65 @@ kiem(
     JSON.stringify(bg3301?.map((x) => x.nguon)),
   );
   const bg6701 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('6701') : [];
+  const bg8466 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('8466') : [];
+  const bg0306 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('0306') : [];
   kiem(
-    '#3355 danhSachBaoGomNhom("6701") giữ vế "Do đó, nhóm bao gồm:" ở nhom:6701:ct:3 (dù có "nhưng không bao gồm" đứng trước)',
-    Array.isArray(bg6701) && bg6701.length > 0 && bg6701.every((x) => tapNutIdHopLe.has(x.nguon)),
-    JSON.stringify(bg6701?.slice(0, 3)),
+    '#3355 danhSachBaoGomNhom giữ vế bao gồm chính: 6701 (Do đó, nhóm bao gồm), 8466 (Loại trừ ..., nhóm này bao gồm), 0306 (Nhóm này gồm:)',
+    Array.isArray(bg6701) && bg6701.length > 0 && bg6701.every((x) => tapNutIdHopLe.has(x.nguon))
+      && bg8466.some((x) => x.nguon === 'nhom:8466:ct:2')
+      && bg0306.some((x) => x.nguon === 'nhom:0306:ct:2'),
+    JSON.stringify({ n6701: bg6701.length, n8466: bg8466.length, n0306: bg0306.length }),
   );
   const bg98 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('9801') : null;
   kiem('#3355 ca ngược danhSachBaoGomNhom("9801") trả mảng rỗng', Array.isArray(bg98) && bg98.length === 0, JSON.stringify(bg98));
 
+  const bg4301 = danhSachBaoGomNhom('4301');
+  const bg8487 = danhSachBaoGomNhom('8487');
+  const bg8548 = danhSachBaoGomNhom('8548');
+  const bg9033 = danhSachBaoGomNhom('9033');
+  const bg9114 = danhSachBaoGomNhom('9114');
+  const bg8421 = danhSachBaoGomNhom('8421');
+  const bg8424 = danhSachBaoGomNhom('8424');
+  kiem(
+    '#3355 ca ngược chuỗi ", trừ: / ngoại trừ:" không lọt danh sách loại trừ thành baoGom (4301, 8487, 8548, 9033 rỗng; 9114 bỏ ct:2..6; 8421 bỏ tiêu đề con ct:59; 8424 bỏ ct:28..30)',
+    bg4301.length === 0 && bg8487.length === 0 && bg8548.length === 0 && bg9033.length === 0
+      && bg9114.length > 0 && bg9114.every((x) => !/^nhom:9114:ct:[2-6]$/.test(x.nguon))
+      && bg8421.every((x) => x.nguon !== 'nhom:8421:ct:59')
+      && bg8424.every((x) => !/^nhom:8424:ct:(28|29|30)$/.test(x.nguon)),
+    JSON.stringify({ n4301: bg4301.length, n8487: bg8487.length, n8548: bg8548.length, n9033: bg9033.length, n9114First: bg9114[0]?.nguon }),
+  );
+
+  const nutCamLot = new Set([
+    'nhom:9505:ct:8', 'nhom:2901:ct:35', 'nhom:2830:ct:24', 'nhom:2842:ct:39',
+    'nhom:3811:ct:18', 'nhom:8536:ct:29', 'nhom:3210:ct:15', 'nhom:8474:ct:18',
+    'nhom:8716:ct:66', 'nhom:8805:ct:19',
+  ]);
+  const nutDuocGiu = new Set(['nhom:0510:ct:7', 'nhom:1302:ct:22', 'nhom:3824:ct:53']);
   let soNhomCoBg = 0;
   let saiNguonBg = 0;
   let saiTrichBg = 0;
   let loaiTruLotBg = 0;
+  const lotCam = [];
+  const thayGiu = new Set();
+  const reLotNoSo = /(?:(?:nhóm|phần)\s+này(?:\s+(?:tuy\s+nhiên|nhưng|cũng|còn))*\s*(?:loại\s+trừ|không\s+(?:bao\s+)?gồm)|(?:được|bị)\s+loại\s+trừ|không\s+(?:thuộc|nằm\s+trong)\s+nhóm\s+này)(?=$|[\s.,;:!?()[\]"'…\-–—\/])/iu;
   for (const h4 of dsNhom) {
     const items = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom(h4) : [];
     if (items.length > 0) soNhomCoBg += 1;
     for (const it of items) {
       if (!tapNutIdHopLe.has(it.nguon)) saiNguonBg += 1;
       if (!tapKhoGocHopLe.has(chuanText(it.trich))) saiTrichBg += 1;
-      if (/^(?:\([a-z0-9]+\)\s*)?(?:không\s+bao\s+gồm|loại\s+trừ|trừ\s+những|nhưng\s+không)/iu.test(it.trich || '')) loaiTruLotBg += 1;
+      if (nutCamLot.has(it.nguon)) lotCam.push(it.nguon);
+      if (nutDuocGiu.has(it.nguon)) thayGiu.add(it.nguon);
+      if ((!it.so && reLotNoSo.test(it.trich || ''))
+        || /^(?:\([a-z0-9]+\)\s*)?(?:không\s+(?:bao\s+)?gồm|loại\s+trừ|ngoại\s+trừ|trừ\s+những|nhưng\s+không)/iu.test(it.trich || '')) {
+        loaiTruLotBg += 1;
+      }
     }
   }
   kiem(
-    `#3355 quét toàn bộ ${dsNhom.length} nhóm: ${soNhomCoBg} nhóm có baoGom, 0 sai nguon, 0 trich ngoài kho gốc, 0 lọt loại trừ`,
-    soNhomCoBg >= 500 && saiNguonBg === 0 && saiTrichBg === 0 && loaiTruLotBg === 0,
-    JSON.stringify({ soNhomCoBg, saiNguonBg, saiTrichBg, loaiTruLotBg }),
+    `#3355 quét toàn bộ ${dsNhom.length} nhóm: ${soNhomCoBg} nhóm có baoGom, 0 sai nguon, 0 trich ngoài kho gốc, 0 lọt loại trừ (${lotCam.length} ca cấm), giữ đủ 3 mục có ngoặc/vế sau`,
+    soNhomCoBg >= 500 && saiNguonBg === 0 && saiTrichBg === 0 && loaiTruLotBg === 0 && lotCam.length === 0 && thayGiu.size === nutDuocGiu.size,
+    JSON.stringify({ soNhomCoBg, saiNguonBg, saiTrichBg, loaiTruLotBg, lotCam, giuSize: thayGiu.size }),
   );
 }
 

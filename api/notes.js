@@ -8,7 +8,7 @@ const { chuanMaNotes, buildNoteChain, buildChapterNote } = require('../lib/gir-n
 const { notesCoverage } = require('../lib/notes-coverage');
 const { senFor } = require('../lib/sen');
 const { napKho, docNutTheoId, nutLuatCho } = require('../lib/chu-giai-goc');
-const { phanGiaiMucGon, taoPhanHoiNotesGon } = require('../lib/notes-gon');
+const { MUC_HOP_LE, phanGiaiMucGon, taoPhanHoiNotesGon } = require('../lib/notes-gon');
 
 const NUT_GON_CAP = 15000;
 const SIZE_CAP = 29500;
@@ -326,7 +326,7 @@ module.exports = function handler(req, res) {
   if (mucParsed && !mucParsed.hopLe) {
     return res.status(400).json({
       error: 'INVALID_MUC',
-      message: `Giá trị muc (${mucParsed.khongHopLe.join(', ')}) không hợp lệ. Hỗ trợ: loaiTru, phamVi, dieuKienVao, tieuChi6, dong8, chuGiaiChuongPhan.`,
+      message: `Giá trị muc (${mucParsed.khongHopLe.join(', ')}) không hợp lệ. Hỗ trợ: ${MUC_HOP_LE.join(', ')}.`,
     });
   }
   const levelFilter = String(level || '').trim() || null;
