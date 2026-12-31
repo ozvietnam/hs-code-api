@@ -19,7 +19,7 @@ const docDongKho = (tep) => fs.readFileSync(path.join(ROOT, 'data', 'luat-goc', 
 
 process.env.HS_API_TOKEN = process.env.HS_API_TOKEN || 'test-m21-token';
 
-const { napKho, docNutTheoId, layPhan, layNhom, datLai } = require('../lib/chu-giai-goc');
+const { napKho, docNutTheoId, layPhan, layNhom, danhSachBaoGomNhom, datLai } = require('../lib/chu-giai-goc');
 const { buildNoteChain, buildChapterNote, getNotesCoverage } = require('../lib/gir-notes');
 const { notesCoverage, notesCoverageWarning } = require('../lib/notes-coverage');
 const notesHandler = require('../api/notes');
@@ -864,6 +864,52 @@ kiem(
   dsTepSanPham.length > 0 && tepBoLotProbe.length === 0,
   `bỏ lọt ${tepBoLotProbe.length} tệp: ${tepBoLotProbe.map((x) => x.tep).join(', ')}`,
 );
+
+// ── #3355 Phần A: Rút danh sách "Nhóm này bao gồm" nguyên văn kèm nguon từ data/luat-goc/nhom.jsonl ────
+{
+  const bg8310 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('8310') : null;
+  kiem(
+    '#3355 danhSachBaoGomNhom("8310") trả đủ 5 mục danh sách nguyên văn (có nhom:8310:ct:4 biển cấm tới ct:8, không lẫn ct:11..14 loại trừ)',
+    Array.isArray(bg8310)
+      && bg8310.length === 5
+      && bg8310.some((x) => x.nguon === 'nhom:8310:ct:4' && /biển cấm/.test(x.trich))
+      && bg8310.every((x) => !/^nhom:8310:ct:1[1-4]$/.test(x.nguon)),
+    JSON.stringify(bg8310?.map((x) => x.nguon)),
+  );
+  const bg3301 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('3301') : null;
+  kiem(
+    '#3355 ca ngược danhSachBaoGomNhom("3301") không nhận nhầm câu thành phần hoá học ("Chúng chủ yếu bao gồm các thành phần...")',
+    Array.isArray(bg3301) && bg3301.length === 0,
+    JSON.stringify(bg3301?.map((x) => x.nguon)),
+  );
+  const bg6701 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('6701') : [];
+  kiem(
+    '#3355 danhSachBaoGomNhom("6701") giữ vế "Do đó, nhóm bao gồm:" ở nhom:6701:ct:3 (dù có "nhưng không bao gồm" đứng trước)',
+    Array.isArray(bg6701) && bg6701.length > 0 && bg6701.every((x) => tapNutIdHopLe.has(x.nguon)),
+    JSON.stringify(bg6701?.slice(0, 3)),
+  );
+  const bg98 = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom('9801') : null;
+  kiem('#3355 ca ngược danhSachBaoGomNhom("9801") trả mảng rỗng', Array.isArray(bg98) && bg98.length === 0, JSON.stringify(bg98));
+
+  let soNhomCoBg = 0;
+  let saiNguonBg = 0;
+  let saiTrichBg = 0;
+  let loaiTruLotBg = 0;
+  for (const h4 of dsNhom) {
+    const items = typeof danhSachBaoGomNhom === 'function' ? danhSachBaoGomNhom(h4) : [];
+    if (items.length > 0) soNhomCoBg += 1;
+    for (const it of items) {
+      if (!tapNutIdHopLe.has(it.nguon)) saiNguonBg += 1;
+      if (!tapKhoGocHopLe.has(chuanText(it.trich))) saiTrichBg += 1;
+      if (/^(?:\([a-z0-9]+\)\s*)?(?:không\s+bao\s+gồm|loại\s+trừ|trừ\s+những|nhưng\s+không)/iu.test(it.trich || '')) loaiTruLotBg += 1;
+    }
+  }
+  kiem(
+    `#3355 quét toàn bộ ${dsNhom.length} nhóm: ${soNhomCoBg} nhóm có baoGom, 0 sai nguon, 0 trich ngoài kho gốc, 0 lọt loại trừ`,
+    soNhomCoBg >= 500 && saiNguonBg === 0 && saiTrichBg === 0 && loaiTruLotBg === 0,
+    JSON.stringify({ soNhomCoBg, saiNguonBg, saiTrichBg, loaiTruLotBg }),
+  );
+}
 
 if (process.argv.includes('--thong-ke')) {
   console.log('\n=== THỐNG KÊ M-21 ===');

@@ -442,8 +442,8 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
         && (!e.trich || g.loaiTru[idx]?.trich === e.trich));
     if (!okLt) thieuLoaiTru += 1;
     if (coTran(g) > 5800) {
-      if ((g?.boMuc || []).some((b) => ['phamVi', 'dieuKienVao', 'tieuChi6', 'dong8', 'chuGiaiChuongPhan'].includes(b.loai))
-        && !g?.phamVi && !g?.dieuKienVao && !g?.tieuChi6 && !g?.dong8 && !g?.chuGiaiChuongPhan) {
+      if ((g?.boMuc || []).some((b) => ['phamVi', 'dieuKienVao', 'baoGom', 'tieuChi6', 'dong8', 'chuGiaiChuongPhan'].includes(b.loai))
+        && !g?.phamVi && !g?.dieuKienVao && !g?.baoGom && !g?.tieuChi6 && !g?.dong8 && !g?.chuGiaiChuongPhan) {
         vuotTranDoLoaiTru += 1;
       } else {
         vuotTranKhongPhaiLoaiTru += 1;
@@ -561,6 +561,45 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     check(`#3226 liên kết dayDu/boMuc của ${nhan} đều mở được HTTP 200 (${links.length} link) và <= 5.800`,
       !loiLink && links.length > 0 && JSON.stringify(r).length <= 5800,
       loiLink || { len: JSON.stringify(r).length, links });
+  }
+
+  // #3355 Phần A: bản gọn ?gon=1 trả thêm danh sách "bao gồm" nguyên văn từ kho luật gốc (hoặc dẫn ?muc=baoGom khi chật trần)
+  {
+    const g8310 = await get({ heading: '8310', gon: '1' });
+    const g8310Hs = await get({ hs: '83100000', gon: '1' });
+    const g8310Muc = await get({ hs: '83100000', gon: '1', muc: 'baoGom' });
+    const raw8310 = JSON.stringify(g8310._j);
+    check('#3355 ?heading=8310&gon=1 và ?hs=83100000&gon=1 có baoGom nguyên văn ("biển cấm", "nhom:8310:ct:4"), <= 5.800 ký tự, không lẫn loại trừ',
+      g8310._s === 200 && g8310Hs._s === 200
+      && raw8310.length <= 5800 && JSON.stringify(g8310Hs._j).length <= 5800
+      && Array.isArray(g8310._j?.baoGom) && g8310._j.baoGom.length === 5
+      && g8310._j.baoGom.some((x) => x.nguon === 'nhom:8310:ct:4' && /biển cấm/.test(x.trich))
+      && g8310Hs._j?.baoGom?.length === 5
+      && g8310Muc._s === 200 && Array.isArray(g8310Muc._j?.baoGom) && g8310Muc._j.baoGom.length === 5 && !('loaiTru' in g8310Muc._j),
+      { len: raw8310.length, bgCount: g8310._j?.baoGom?.length, mucKeys: Object.keys(g8310Muc._j || {}) });
+
+    const g9027 = await get({ hs: '90278900', gon: '1' });
+    const boBg9027 = (g9027._j?.boMuc || []).find((b) => b.loai === 'baoGom');
+    const qs9027 = boBg9027 ? Object.fromEntries(new URL(`https://local${boBg9027.cachLay}`).searchParams.entries()) : null;
+    const g9027Bg = qs9027 ? await get(qs9027) : null;
+    check('#3355 ?hs=90278900&gon=1 giữ trần <= 5.800 và trỏ boMuc baoGom -> ?gon=1&muc=baoGom trả đủ mục nguyên văn',
+      g9027._s === 200 && JSON.stringify(g9027._j).length <= 5800
+      && Boolean(boBg9027) && g9027Bg?._s === 200 && Array.isArray(g9027Bg?._j?.baoGom) && g9027Bg._j.baoGom.length > 40,
+      { len: JSON.stringify(g9027._j).length, boBg9027, bgCount: g9027Bg?._j?.baoGom?.length });
+
+    const g3824 = await get({ hs: '38249999', gon: '1' });
+    const g3824Bg = await get({ hs: '38249999', gon: '1', muc: 'baoGom' });
+    check('#3355 nhóm có danh sách dài nhất (3824): ?gon=1 chỉ giữ trọn loaiTru (đẩy baoGom sang boMuc) và ?gon=1&muc=baoGom <= 29.500 giữ đủ 59 mục',
+      g3824._s === 200 && !('baoGom' in (g3824._j || {}))
+      && (g3824._j?.boMuc || []).some((b) => b.loai === 'baoGom')
+      && g3824Bg._s === 200 && JSON.stringify(g3824Bg._j).length <= 29500
+      && Array.isArray(g3824Bg._j?.baoGom) && g3824Bg._j.baoGom.length >= 50,
+      { len: JSON.stringify(g3824._j).length, bgLen: JSON.stringify(g3824Bg._j).length, bgCount: g3824Bg._j?.baoGom?.length });
+
+    const gSub = await get({ hs: '90278900', capDo: 'phan_nhom', gon: '1' });
+    check('#3355 ca ngược capDo=phan_nhom không gắn mục baoGom của tầng nhóm (dù nhóm có baoGom)',
+      gSub._s === 200 && !('baoGom' in (gSub._j || {})) && !(gSub._j?.boMuc || []).some((b) => b.loai === 'baoGom'),
+      { keys: Object.keys(gSub._j || {}) });
   }
 }
 
