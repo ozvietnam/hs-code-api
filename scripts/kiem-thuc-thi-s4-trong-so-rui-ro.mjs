@@ -7,6 +7,7 @@
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
+import './ghim-xang-dau-2026.mjs';
 import { GOC, co, doc, docJson, boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);

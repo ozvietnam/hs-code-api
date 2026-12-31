@@ -4,6 +4,7 @@
 // Chặng 2 tự bật khi có mô-đun đích lib/tri-thuc/trong-so-rui-ro.js.
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import './ghim-xang-dau-2026.mjs';
 import { GOC, co, doc, docJson, boKiem } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);

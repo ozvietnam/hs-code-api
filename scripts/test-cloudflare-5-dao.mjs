@@ -6,6 +6,7 @@
  */
 
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';

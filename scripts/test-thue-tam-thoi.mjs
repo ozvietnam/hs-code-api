@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 /**
  * Thuế NK ưu đãi tạm thời (xăng dầu 2026) — lib/thue-tam-thoi.js + tax-mapper.
  * Thời gian tiêm qua `now`, không phụ thuộc hôm nay; không ghi gì vào data/.
@@ -77,11 +78,12 @@ check('mapTaxRecord dòng xăng: có đúng một trong mfnTemporary / mfnTempor
 const s = mapSearchResult({ hs: XANG, vn: 'x' }, taxData[XANG]);
 check('mapSearchResult cũng gắn trường tạm thời', ('mfnTemporary' in s) || ('mfnTemporaryNote' in s));
 
-// 7) Hạn trong data-freshness.json khớp khoảng cuối.
+// 7) Hạn trong data-freshness.json khớp khoảng cuối. Đọc thẳng tệp: dữ liệu trong bộ nhớ đã ghim ở cuối năm 2026.
+const khoangTep = JSON.parse(fs.readFileSync('data/thue-tam-thoi.json', 'utf8')).nhom.xangDau2026.khoang;
 const fresh = JSON.parse(fs.readFileSync('data/data-freshness.json', 'utf8')).sources.mfnTemporaryFuel;
-check('data-freshness mfnTemporaryFuel.validUntil = khoảng cuối', fresh?.validUntil === allValidUntil().xangDau2026, { fresh: fresh?.validUntil, data: allValidUntil() });
+check('data-freshness mfnTemporaryFuel.validUntil = khoảng cuối', fresh?.validUntil === khoangTep.at(-1).to && allValidUntil().xangDau2026 === '2026-12-31', { fresh: fresh?.validUntil, data: khoangTep.at(-1) });
 // Mọi khoảng có căn cứ + xacMinh hợp lệ; khoảng không chồng nhau.
-const ks = [...goc.khoang].sort((x, y) => x.from.localeCompare(y.from));
+const ks = [...khoangTep].sort((x, y) => x.from.localeCompare(y.from));
 check('mọi khoảng có canCu + xacMinh hợp lệ', ks.every((k) => k.canCu?.length && ['NGUON_GOC', 'THU_CAP'].includes(k.xacMinh)));
 check('các khoảng không chồng nhau', ks.every((k, i) => i === 0 || ks[i - 1].to < k.from));
 

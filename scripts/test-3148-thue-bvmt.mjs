@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 /**
  * scripts/test-3148-thue-bvmt.mjs — Kiểm định toàn diện diễn giải Thuế BVMT (#3148 mục 4).
  * 0 gọi LLM, 0 mạng, 0 byte 0x25.

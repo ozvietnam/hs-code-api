@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 /**
  * Kịch bản diễn tập và cổng kiểm định #3064 (PR A + PR B: chuỗi GTGT, căn cứ pháp lý và MFN tạm thời theo ngày VN):
  *   1. Trước mốc 01/01/2027 (T_TRUOC = 23:59:59+07:00 31/12/2026):

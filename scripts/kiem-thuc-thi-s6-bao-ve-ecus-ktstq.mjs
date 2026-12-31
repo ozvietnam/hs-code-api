@@ -3,6 +3,7 @@
 // Kiểm vệ sinh nguồn (0 ký tự phần trăm, 0 cờ viết hoa lạ, 0 LLM), khóa cờ chữ thường,
 // và toàn bộ ca biên / ca âm ngoài 7 ca mẫu khế ước.
 import { createRequire } from 'node:module';
+import './ghim-xang-dau-2026.mjs';
 import { boKiem, co, doc, docJson } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);
