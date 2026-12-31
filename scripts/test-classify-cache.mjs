@@ -66,7 +66,8 @@ check('phienBanDuLieu(): trả chuỗi (từ data/versions, tệp thiếu ⇒ m�
   const dbGia = { async query(sql, params) { calls.push({ sql: String(sql), params }); return { rows: [] }; } };
   const dbVang = { async query() { throw Object.assign(new Error('ket noi xau'), { code: 'ECONNREFUSED' }); } };
 
-  const r1 = await cc.docCache(kA, 'v1', { db: dbGia });
+  // Giờ cố định: khoá mang thêm dấu khi mức thuế có hạn đã hết, nên so nguyên văn 'v1' phải ở trước hạn 31/12/2026.
+  const r1 = await cc.docCache(kA, 'v1', { db: dbGia, luc: new Date('2026-12-31T23:59:59+07:00') });
   check('docCache: SELECT theo khoa + phien_ban, trả null khi rỗng', r1 === null && /SELECT phan_hoi FROM classify_cache WHERE khoa = \$1 AND phien_ban = \$2/.test(calls[0].sql) && calls[0].params[0] === kA && calls[0].params[1] === 'v1', JSON.stringify(calls[0]));
   const okGhi = await cc.ghiCache(kA, 'v1', { results: [] }, { db: dbGia });
   const lenGhi = await cc.ghiCache(kA, 'v1', null, { db: dbGia }); // giá trị rác ⇒ không ghi
@@ -113,7 +114,7 @@ const migDir = path.join(root, 'db', 'migrations');
   await cc.ghiCache(kDao, 'v0-cu', { status: 'CU' }, { db: pglite });
   const nDon = await cc.xoaTheoPhienBan('v2', { db: pglite });
   const conLai = await pglite.query('SELECT khoa, phien_ban FROM classify_cache ORDER BY khoa');
-  check('PGlite: dọn theo phiên bản — xoá dòng phiên bản khác, giữ phiên bản hiện tại', nDon === 1 && conLai.rows.length === 1 && conLai.rows[0].phien_ban === 'v2', JSON.stringify(conLai.rows));
+  check('PGlite: dọn theo phiên bản — xoá dòng phiên bản khác, giữ phiên bản hiện tại', nDon === 1 && conLai.rows.length === 1 && conLai.rows[0].phien_ban.split('|')[0] === 'v2', JSON.stringify(conLai.rows));
 }
 
 // ── 4. Đầu-cuối handler: cold path delta 0 + hit không gọi LLM + phận sự ──────────────────────────────────────
