@@ -90,7 +90,7 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   await pglite.query('INSERT INTO classify_cache (khoa, phien_ban, phan_hoi) VALUES ($1, $2, $3::jsonb)', [kV, 'v1', JSON.stringify(REVIEW)]);
   check('bật cờ: dòng ghi khi cờ còn tắt (phien_ban trần) ⇒ miss', (await cc.docCache(kV, 'v1', { db: pglite })) === null);
   delete process.env.HS_CLASSIFY_CACHE_CHAT;
-  check('tắt cờ lại: dòng phien_ban trần vẫn trúng như trước', (await cc.docCache(kV, 'v1', { db: pglite }))?.results?.[0]?.hs === '84717020');
+  check('tắt cờ lại: dòng phien_ban trần vẫn trúng như trước', (await cc.docCache(kV, 'v1', { db: pglite, luc: new Date('2026-12-31T23:59:59+07:00') }))?.results?.[0]?.hs === '84717020');
   process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
   await pglite.query('DELETE FROM classify_cache');
 }

@@ -114,7 +114,7 @@ const migDir = path.join(root, 'db', 'migrations');
   await cc.ghiCache(kDao, 'v0-cu', { status: 'CU' }, { db: pglite });
   const nDon = await cc.xoaTheoPhienBan('v2', { db: pglite });
   const conLai = await pglite.query('SELECT khoa, phien_ban FROM classify_cache ORDER BY khoa');
-  check('PGlite: dọn theo phiên bản — xoá dòng phiên bản khác, giữ phiên bản hiện tại', nDon === 1 && conLai.rows.length === 1 && conLai.rows[0].phien_ban === 'v2', JSON.stringify(conLai.rows));
+  check('PGlite: dọn theo phiên bản — xoá dòng phiên bản khác, giữ phiên bản hiện tại', nDon === 1 && conLai.rows.length === 1 && conLai.rows[0].phien_ban.split('|')[0] === 'v2', JSON.stringify(conLai.rows));
 }
 
 // ── 4. Đầu-cuối handler: cold path delta 0 + hit không gọi LLM + phận sự ──────────────────────────────────────
