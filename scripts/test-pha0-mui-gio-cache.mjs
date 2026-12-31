@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 /**
  * Kiểm chứng Pha 0 (an toàn múi giờ Việt Nam 31/12/2026 + ranh giới Cache-Control / CORS / Cache-Tag):
  * 1) Ranh giới 7 giờ giữa UTC và giờ Việt Nam (UTC+7):

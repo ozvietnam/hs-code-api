@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 /**
  * Soát tờ khai — `POST /api/declaration-check` (lib/declaration-check.js, rewrite → /api/classify?mode=check) — #338, job H2.
  *
