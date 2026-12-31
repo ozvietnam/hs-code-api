@@ -987,6 +987,37 @@ try {
     && l2710Sau.thue?.mfnTemporary === undefined
     && l2710Sau.thue?.mfnTemporaryNote?.status === 'HET_HAN');
 
+  // 14a2. #3460 (54/2026/NQ-CP): mfnTemporary.validUntil = 2027-03-31 -> het han dung 00:00:00+07:00 ngay 01/04/2027 tren ca Worker lan Cuc bo
+  const recGiaHan2027 = {
+    ...w2710Truoc.body.thue,
+    mfnTemporary: { ...w2710Truoc.body.thue.mfnTemporary, validUntil: '2027-03-31' },
+  };
+  const tsTruoc0401 = Date.parse('2027-03-31T16:59:59.000Z');
+  const tsDung0401 = Date.parse('2027-03-31T17:00:00.000Z');
+  const lGhTruoc = chieuThueDao5TheoThoiDiem(recGiaHan2027, { nowMs: tsTruoc0401 });
+  const lGhSau = chieuThueDao5TheoThoiDiem(recGiaHan2027, { nowMs: tsDung0401 });
+  const wGhTruoc = daoModule.chieuThueDao5TheoThoiDiem(recGiaHan2027, { nowMs: tsTruoc0401 });
+  const wGhSau = daoModule.chieuThueDao5TheoThoiDiem(recGiaHan2027, { nowMs: tsDung0401 });
+  const lGhBad = chieuThueDao5TheoThoiDiem({ ...recGiaHan2027, mfnTemporary: { rate: '0', validUntil: '2027-02-31' } }, { nowMs: tsDung0401 });
+  const wGhBad = daoModule.chieuThueDao5TheoThoiDiem({ ...recGiaHan2027, mfnTemporary: { rate: '0', validUntil: '2027-02-31' } }, { nowMs: tsDung0401 });
+  ca('#3460: mfnTemporary validUntil 2027-03-31 con 0 den 23:59:59+07:00 ngay 31/03/2027, sang 00:00:00+07:00 ngay 01/04/2027 -> HET_HAN (ca Cuc bo + Worker, chan ngay khong hop le)',
+    lGhTruoc.mfnTemporary?.rate === '0'
+    && lGhTruoc.mfnTemporary?.validUntil === '2027-03-31'
+    && wGhTruoc.mfnTemporary?.rate === '0'
+    && lGhSau.mfnTemporary === undefined
+    && lGhSau.mfnTemporaryNote?.status === 'HET_HAN'
+    && lGhSau.mfnTemporaryNote?.validUntil === '2027-03-31'
+    && lGhSau.mfnTemporaryNote?.lastPeriodTo === '2027-03-31'
+    && lGhSau.mfnTemporaryNote?.baseRate === recGiaHan2027.taxNkPreferential
+    && wGhSau.mfnTemporary === undefined
+    && wGhSau.mfnTemporaryNote?.status === 'HET_HAN'
+    && wGhSau.mfnTemporaryNote?.validUntil === '2027-03-31'
+    && wGhSau.mfnTemporaryNote?.lastPeriodTo === '2027-03-31'
+    && lGhBad.mfnTemporary?.rate === '0'
+    && lGhBad.mfnTemporaryNote === undefined
+    && wGhBad.mfnTemporary?.rate === '0'
+    && wGhBad.mfnTemporaryNote === undefined);
+
   // 14b. origin TH / CN / KR cho ma ACFTA 0 (-CN) + truyen origin/nowMs qua /tra
   if (row0CnSample) {
     const wCn = await goiCuaThue({ maHs: row0CnSample.hs, origin: 'CN', nowMs: tsTruoc });
