@@ -66,7 +66,8 @@ check('phienBanDuLieu(): trả chuỗi (từ data/versions, tệp thiếu ⇒ m�
   const dbGia = { async query(sql, params) { calls.push({ sql: String(sql), params }); return { rows: [] }; } };
   const dbVang = { async query() { throw Object.assign(new Error('ket noi xau'), { code: 'ECONNREFUSED' }); } };
 
-  const r1 = await cc.docCache(kA, 'v1', { db: dbGia });
+  // Giờ cố định: khoá mang thêm dấu khi mức thuế có hạn đã hết, nên so nguyên văn 'v1' phải ở trước hạn 31/12/2026.
+  const r1 = await cc.docCache(kA, 'v1', { db: dbGia, luc: new Date('2026-12-31T23:59:59+07:00') });
   check('docCache: SELECT theo khoa + phien_ban, trả null khi rỗng', r1 === null && /SELECT phan_hoi FROM classify_cache WHERE khoa = \$1 AND phien_ban = \$2/.test(calls[0].sql) && calls[0].params[0] === kA && calls[0].params[1] === 'v1', JSON.stringify(calls[0]));
   const okGhi = await cc.ghiCache(kA, 'v1', { results: [] }, { db: dbGia });
   const lenGhi = await cc.ghiCache(kA, 'v1', null, { db: dbGia }); // giá trị rác ⇒ không ghi

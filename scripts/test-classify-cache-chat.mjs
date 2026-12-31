@@ -35,11 +35,11 @@ const NEED_FACTS = { status: 'NEED_FACTS', nextAction: { type: 'ASK_USER', quest
 
 // ── 1. Cờ tắt (mặc định) = hành vi cũ ─────────────────────────────────────────────────────────────────────────
 check('cờ tắt mặc định: cheDoChat() = false', cc.cheDoChat() === false);
-check('cờ tắt: phienBanHieuLuc = phiên bản dữ liệu nguyên văn (khoá cũ còn dùng được)', cc.phienBanHieuLuc('v1-2026-01-01') === 'v1-2026-01-01');
+check('cờ tắt: phienBanHieuLuc = phiên bản dữ liệu nguyên văn (khoá cũ còn dùng được)', cc.phienBanHieuLuc('v1-2026-01-01', new Date('2026-12-31T23:59:59+07:00')) === 'v1-2026-01-01');
 {
   const calls = [];
   const dbGia = { async query(sql, params) { calls.push({ sql: String(sql), params }); return { rows: [] }; } };
-  const ok = await cc.ghiCache('k'.repeat(64), 'v1', RETRY, { db: dbGia });
+  const ok = await cc.ghiCache('k'.repeat(64), 'v1', RETRY, { db: dbGia, luc: new Date('2026-12-31T23:59:59+07:00') });
   check('cờ tắt: ghiCache VẪN ghi lời RETRY (hành vi cũ, không đổi khi chưa bật)', ok === true && calls.length === 1 && calls[0].params[1] === 'v1');
 }
 
@@ -201,7 +201,10 @@ cc.ganDauDongCoChoTest('dc:aaaaaaaaaaaa');
   await cc.ghiCache(kT, 'v1', coVat('10'), { db: pglite, luc: SAU });
   check('01/01: kết quả mới vào đệm và trúng lại', (await vatDoc(kT, new Date('2027-01-05T09:00:00+07:00'))) === '10');
   process.env.HS_CLASSIFY_CACHE_CHAT = 'off';
-  check('cờ tắt: vẫn là phiên bản dữ liệu nguyên văn, cả sau hạn', cc.phienBanHieuLuc('v1', SAU) === 'v1');
+  const kTat = 'f'.repeat(64);
+  await cc.ghiCache(kTat, 'v1', coVat('8/10'), { db: pglite, luc: TRUOC });
+  check('cờ tắt, trước hạn: khoá là phiên bản dữ liệu nguyên văn, đệm vẫn trúng', cc.phienBanHieuLuc('v1', TRUOC) === 'v1' && (await vatDoc(kTat, TRUOC)) === '8/10');
+  check('cờ tắt, sau hạn: dòng 8/10 cũng không được trả', (await vatDoc(kTat, SAU)) === null);
   process.env.HS_CLASSIFY_CACHE_CHAT = 'on';
 }
 
