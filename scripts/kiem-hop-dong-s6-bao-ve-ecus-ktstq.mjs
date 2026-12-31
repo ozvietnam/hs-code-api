@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import './ghim-xang-dau-2026.mjs';
 import { boKiem, co, doc, docJson, GOC } from './lib-luat.mjs';
 
 const require = createRequire(import.meta.url);

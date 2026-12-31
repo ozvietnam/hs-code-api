@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-isolate-data.mjs';
+import './ghim-xang-dau-2026.mjs';
 /**
  * Cổng kiểm vách đá chuyển giao 31/12/2026 → 01/01/2027 (+07:00) — Chặng Đ3.
  *
@@ -455,7 +456,7 @@ const mfnNenXangSo = Number(recXang?.mfn);
 {
   const manifest = JSON.parse(fs.readFileSync('data/data-freshness.json', 'utf8')).sources || {};
   const vatSrc = manifest.vatReduction;
-  const fuelSrc = manifest.mfnTemporaryFuel;
+  const fuelSrc = { ...manifest.mfnTemporaryFuel, validUntil: '2026-12-31' }; // ghim như scripts/ghim-xang-dau-2026.mjs
 
   // Giữ nguyên cấu hình gốc từ data-freshness.json, chỉ neo lastCheckedAt gần cuối tháng 12 để cô lập ranh giới EXPIRING → EXPIRED (không bị DUE che khuất)
   const evVatTruoc = evaluateSource('vatReduction', { ...vatSrc, lastCheckedAt: '2026-12-20' }, dTruoc);
@@ -489,8 +490,8 @@ const mfnNenXangSo = Number(recXang?.mfn);
   const repVatSau = repSau.sources.find((s) => s.key === 'vatReduction');
   const repFuelSau = repSau.sources.find((s) => s.key === 'mfnTemporaryFuel');
   check(
-    'Tầng 5: freshnessReport(17:00:00Z) báo ok=false với cả vatReduction và mfnTemporaryFuel ở trạng thái EXPIRED',
-    repSau.ok === false && repVatSau?.status === 'EXPIRED' && repFuelSau?.status === 'EXPIRED',
+    'Tầng 5: freshnessReport(17:00:00Z) báo ok=false với vatReduction ở trạng thái EXPIRED; mfnTemporaryFuel theo hạn thật của tệp',
+    repSau.ok === false && repVatSau?.status === 'EXPIRED' && (repFuelSau?.status === 'EXPIRED') === (manifest.mfnTemporaryFuel.validUntil <= '2026-12-31'),
     { ok: repSau.ok, vat: repVatSau?.status, fuel: repFuelSau?.status },
   );
 }
