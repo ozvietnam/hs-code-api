@@ -308,5 +308,113 @@ spawnSync(process.execPath, [join(root, 'scripts', 'merge-community.mjs'), '--co
 const mic4 = JSON.parse(readFileSync(join(dataDir, 'mic-products.json'), 'utf8'));
 assert('mic refresh theo skuId cũng match khi urlNguon đổi (cùng sourceFile)', mic4.documents?.length === 2 && /prod1-renamed/.test(mic4.documents[0].urlNguon), JSON.stringify(mic4.documents[0]));
 
+// ── Chống ghi đè ngược bản đã bổ sung tên đầu (#3342) nhưng vẫn cho phép gỡ tên DN (#275) ──
+{
+  const cutDir = join(communityDir, 'tb-tchq-cut');
+  mkdirSync(cutDir, { recursive: true });
+  writeFileSync(join(cutDir, 'legal-customs-lot-cut.json'), JSON.stringify({
+    kind: 'precedent', contributor: { name: 'agent-cut' }, license: 'CC-BY-SA-4.0',
+    records: [
+      {
+        hsCode: '21069099',
+        description: 'Thực - Theo hồ sơ đề nghị xác định trước mã số, thành phần gồm protein đậu phân lập và maltodextrin dùng pha uống.',
+        source: { type: 'TB-TCHQ', reference: '638/TB-TCHQ', issuedDate: '2025-02-12' },
+        reasonVi: 'Thuộc nhóm 21.06, phân nhóm 2106.90, mã số 2106.90.99 tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.',
+      },
+      {
+        hsCode: '84137090',
+        description: 'Máy bơm nước ly tâm - Dùng bơm nước sạch trong dân dụng và công nghiệp nhẹ, lưu lượng 50 lít/phút.',
+        source: { type: 'TB-TCHQ', reference: '901/TB-TCHQ', issuedDate: '2024-05-01' },
+        reasonVi: 'Thuộc nhóm 84.13, phân nhóm 8413.70, mã số 8413.70.90 tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.',
+      },
+      {
+        hsCode: '84137090',
+        description: 'Máy bơm trục vít - Dùng bơm chất lỏng độ nhớt cao trong dây chuyền chế biến thực phẩm.',
+        source: { type: 'TB-TCHQ', reference: '902/TB-TCHQ', issuedDate: '2024-05-02' },
+        reasonVi: 'Thuộc nhóm 84.13, phân nhóm 8413.70, mã số 8413.70.90 tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.',
+      },
+    ],
+  }));
+  const cur = JSON.parse(readFileSync(join(dataDir, 'precedents.json'), 'utf8'));
+  const extraRecs = [
+    ['59119090', '657/TB-TCHQ', 'Ống địa kỹ thuật làm bằng vải mã - Ống địa kỹ thuật, dạng ống; được may từ sản phẩm dệt gồm 02 lớp.', 'Ống địa kỹ thuật làm bằng vải mã hàng HG120/120NW kích thước 1.5m*9.5m. Hàng mới 100%. - Ống địa kỹ thuật, dạng ống; được may từ sản phẩm dệt gồm 02 lớp.', '2022-02-28', 2022, '59.11', '5911.90', '5911.90.90'],
+    ['72287010', '1133/TB-TCHQ', 'Thép hình chữ H cán nóng, - Thép hợp kim, trong đó Bo là nguyên tố duy nhất quyết định yếu tố thép hợp kim.', 'Thép hình chữ H cán nóng, hợp kim có chứa nguyên tố Boron (0.0008PCT Min), quy cách 120 x 64 x 3.8 x 6000mm. - Thép hợp kim, trong đó Bo là nguyên tố duy nhất quyết định yếu tố thép hợp kim.', '2022-04-01', 2022, '72.28', '7228.70', '7228.70.10'],
+    ['84137090', '903/TB-TCHQ', 'Máy bơm ABC - Lưu lượng 50 lít/phút dùng công nghiệp nhẹ.', 'Máy bơm ABC Co. - Lưu lượng 50 lít/phút dùng công nghiệp nhẹ.', '2024-05-03', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '904/TB-TCHQ', 'Máy nén khí - Áp suất 8 bar dùng xưởng cơ khí.', 'Máy nén khí ACME INC. - Áp suất 8 bar dùng xưởng cơ khí.', '2024-05-04', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '905/TB-TCHQ', 'Van bi inox - Đường kính DN25 dùng hệ thống nước.', 'Van bi inox tập đoàn XYZ - Đường kính DN25 dùng hệ thống nước.', '2024-05-05', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '906/TB-TCHQ', 'Cảm biến áp suất - Dải đo 0-10 bar dùng công nghiệp.', 'Cảm biến áp suất DNTN Minh Anh - Dải đo 0-10 bar dùng công nghiệp.', '2024-05-06', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '907/TB-TCHQ', 'Mối nối thép - Dùng cho đường ống cấp thoát nước.', 'Mối nối thép CTCP ABC - Dùng cho đường ống cấp thoát nước.', '2024-05-07', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '908/TB-TCHQ', 'Ống cao su dẫn dầu - Chịu áp lực 16 bar dạng cuộn.', 'Ống cao su dẫn dầu Baz Sdn. Bhd. - Chịu áp lực 16 bar dạng cuộn.', '2024-05-08', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '909/TB-TCHQ', 'Khớp nối mềm - Dùng trong hệ thống bơm công nghiệp.', 'Khớp nối mềm NSX: GAOMI CITY - Dùng trong hệ thống bơm công nghiệp.', '2024-05-09', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '910/TB-TCHQ', 'Đầu bơm thủy lực - Áp suất làm việc 250 bar dùng máy công trình.', 'Đầu bơm thủy lực mẫu IC 57#& - Áp suất làm việc 250 bar dùng máy công trình.', '2024-05-10', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '911/TB-TCHQ', 'Máy bơm nước ly tâm trục ngang công suất lớn - Dùng bơm nước sạch công nghiệp.', 'Máy bơm nước ly tâm trục ngang công suất lớn có van phụ - Dùng bơm nước sạch công nghiệp.', '2024-05-11', 2024, '84.13', '8413.70', '8413.70.90'],
+    ['84137090', '912/TB-TCHQ', 'Bình lọc dầu - Lõi giấy 10 micron dùng thủy lực.', 'Bình lọc dầu XYZ LIMITED - Lõi giấy 10 micron dùng thủy lực.', '2024-05-12', 2024, '84.13', '8413.70', '8413.70.90'],
+  ];
+  const cutDoc = JSON.parse(readFileSync(join(cutDir, 'legal-customs-lot-cut.json'), 'utf8'));
+  for (const [hs, ref, desc, , iso, , h4, h6, h8] of extraRecs) {
+    cutDoc.records.push({
+      hsCode: hs, description: desc,
+      source: { type: 'TB-TCHQ', reference: ref, issuedDate: iso },
+      reasonVi: `Thuộc nhóm ${h4}, phân nhóm ${h6}, mã số ${h8} tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.`,
+    });
+  }
+  writeFileSync(join(cutDir, 'legal-customs-lot-cut.json'), JSON.stringify(cutDoc));
+
+  cur['21069099'] = [{
+    tbTchqNumber: '638/TB-TCHQ',
+    productName: 'Thực phẩm bổ sung Ageloc TRME - Theo hồ sơ đề nghị xác định trước mã số, thành phần gồm protein đậu phân lập và maltodextrin dùng pha uống.',
+    technicalSpec: 'Thuộc nhóm 21.06, phân nhóm 2106.90, mã số 2106.90.99 tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.',
+    year: 2025, outcome: '21069099',
+    sourceFile: 'community:tb-tchq-cut/legal-customs-lot-cut.json',
+  }];
+  cur['84137090'] = [
+    ...cur['84137090'],
+    {
+      tbTchqNumber: '901/TB-TCHQ',
+      productName: 'Máy bơm nước ly tâm của Công ty ABC - Dùng bơm nước sạch trong dân dụng và công nghiệp nhẹ, lưu lượng 50 lít/phút.',
+      technicalSpec: 'Thuộc nhóm 84.13, phân nhóm 8413.70, mã số 8413.70.90 tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.',
+      year: 2024, outcome: '84137090',
+      sourceFile: 'community:tb-tchq-cut/legal-customs-lot-cut.json',
+    },
+    {
+      tbTchqNumber: '902/TB-TCHQ',
+      productName: 'Máy bơm trục vít GmbH - Dùng bơm chất lỏng độ nhớt cao trong dây chuyền chế biến thực phẩm.',
+      technicalSpec: 'Thuộc nhóm 84.13, phân nhóm 8413.70, mã số 8413.70.90 tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.',
+      year: 2024, outcome: '84137090',
+      sourceFile: 'community:tb-tchq-cut/legal-customs-lot-cut.json',
+    },
+  ];
+  for (const [hs, ref, , oldName, , yr, h4, h6, h8] of extraRecs) {
+    if (!cur[hs]) cur[hs] = [];
+    cur[hs].push({
+      tbTchqNumber: ref, productName: oldName,
+      technicalSpec: `Thuộc nhóm ${h4}, phân nhóm ${h6}, mã số ${h8} tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.`,
+      year: yr, outcome: hs,
+      sourceFile: 'community:tb-tchq-cut/legal-customs-lot-cut.json',
+    });
+  }
+  writeFileSync(join(dataDir, 'precedents.json'), JSON.stringify(cur));
+  const mergeCut = spawnSync(process.execPath, [join(root, 'scripts', 'merge-community.mjs'), '--community-dir', communityDir, '--data-dir', dataDir], { encoding: 'utf8' });
+  const statsCut = JSON.parse((mergeCut.stdout || '{}').slice((mergeCut.stdout || '{}').indexOf('{')));
+  const after = JSON.parse(readFileSync(join(dataDir, 'precedents.json'), 'utf8'));
+  const findRec = (hs, ref) => (after[hs] || []).find((p) => p.tbTchqNumber === ref);
+  assert('chống ghi đè ngược (#3342): giữ tên đầy đủ 638/TB-TCHQ', /^Thực phẩm bổ sung Ageloc TRME/.test(findRec('21069099', '638/TB-TCHQ')?.productName || ''));
+  assert('chống ghi đè ngược (#3342): giữ tên đầy đủ 657/TB-TCHQ', /HG120\/120NW/.test(findRec('59119090', '657/TB-TCHQ')?.productName || ''));
+  assert('chống ghi đè ngược (#3342): giữ tên đầy đủ 1133/TB-TCHQ', /Boron/.test(findRec('72287010', '1133/TB-TCHQ')?.productName || ''));
+  assert('gỡ tên DN (#275): vẫn refresh "Công ty"', !/Công ty/.test(findRec('84137090', '901/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân ngoại (#275): vẫn refresh "GmbH"', !/GmbH/.test(findRec('84137090', '902/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân ngoại (#275): vẫn refresh "Co."', !/\bCo\./.test(findRec('84137090', '903/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân ngoại (#275): vẫn refresh "INC."', !/\bINC\./.test(findRec('84137090', '904/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân (#275): vẫn refresh "tập đoàn"', !/tập đoàn/i.test(findRec('84137090', '905/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân (#275): vẫn refresh "DNTN"', !/\bDNTN\b/.test(findRec('84137090', '906/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân (#275): vẫn refresh "CTCP"', !/\bCTCP\b/.test(findRec('84137090', '907/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân ngoại (#275): vẫn refresh "Sdn. Bhd."', !/Sdn\. Bhd\./.test(findRec('84137090', '908/TB-TCHQ')?.productName || ''));
+  assert('gỡ nhãn (#275): vẫn refresh "NSX:"', !/\bNSX:/i.test(findRec('84137090', '909/TB-TCHQ')?.productName || ''));
+  assert('gỡ mã nội bộ (#275): vẫn refresh "#&"', !/#&/.test(findRec('84137090', '910/TB-TCHQ')?.productName || ''));
+  assert('rút gọn mô tả thường (>=40 ký tự): vẫn refresh bình thường', !/có van phụ/.test(findRec('84137090', '911/TB-TCHQ')?.productName || ''));
+  assert('gỡ pháp nhân ngoại (#275): vẫn refresh "LIMITED"', !/LIMITED/.test(findRec('84137090', '912/TB-TCHQ')?.productName || ''));
+  assert('stats: ghi đè đúng 12 ca cần refresh, bỏ qua 3 ca cắt cụt #3342', statsCut.refreshed === 12, `refreshed=${statsCut.refreshed}`);
+}
+
 console.log(`\n${passed}/${passed + failed} passed`);
 process.exit(failed ? 1 : 0);
