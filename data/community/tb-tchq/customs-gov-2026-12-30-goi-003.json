@@ -1,0 +1,544 @@
+{
+ "kind": "precedent",
+ "contributor": {
+  "name": "oz-wiki-customs-gov",
+  "github": "ozvietnam"
+ },
+ "license": "CC-BY-SA-4.0",
+ "submittedAt": "2026-12-30",
+ "note": "Lô customs.gov.vn đợt 3 (hs-code-api#3314) — 28/44 thông báo từ nhóm cần xử tay của goi-001 (13 bản 2023–2024 bị regex bắt nhầm năm 2014 từ Luật 54/2014/QH13 + 8 bản OCR cũ không trích được + 4 bản lệch chữ số OCR, trong đó đã sửa mã sai 3920.59.00→3920.59.90 ở sổ 20860-tb-chq-2026.yaml + 4 bản lệch chuỗi OCR). Nguồn: PDF gốc trên files.customs.gov.vn (source.url), SHA-256 khớp 100 phần trăm, đối chiếu ảnh trang độ phân giải cao (cach_lay_chu: doc_anh_pdf_bang_mo_hinh, canh_bao_ocr: true). Không chứa dữ liệu riêng tư; không lách bộ lọc riêng tư (3 bản báo động nhầm được giữ ngoài lô); không cắt ngắn chuỗi kết luận >1.000 ký tự (2 bản giữ ngoài lô). Đóng gói theo luật tools/lib/lo-noi-dung-tb.mjs (oz-wiki-plhq).",
+ "records": [
+  {
+   "hsCode": "27079990",
+   "description": "Dầu hóa dẻo cao su Rubber Processing Oil 150N có khối lượng cấu tử thơm lớn hơn không thơm (Hydrocarbon Aromatic 90-100%, chưng cất ở 250°C dưới 65% thể tích theo ASTM D-86; lỏng nhớt màu nâu đen, điểm chớp cháy 240°C, tỷ trọng 1.02 kg/L, độ nhớt 18-20 cSt, điểm anilin 30°C; dùng làm dầu hóa dẻo sản xuất lốp ô tô, xe máy)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "1507/TB-TCHQ",
+    "issuedDate": "2023-04-04",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2023/4/5/TB.1507.PDF"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 27.07 “Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm”, phân nhóm “- Loại khác:”, phân nhóm 2707.99 “- - Loại khác:”, mã số 2707.99.90 “- - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "1507/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 27.07 “Dầu và các sản phẩm khác từ chưng cất hắc ín than đá ở nhiệt độ cao; các sản phẩm tương tự có khối lượng cấu tử thơm lớn hơn cấu tử không thơm”, phân nhóm “- Loại khác:”, phân nhóm 2707.99 “- - Loại khác:”, mã số 2707.99.90 “- - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85045095",
+   "description": "Kháng bù ngang (Shunt Reactor) 550kV-60MVAr loại ngâm trong dầu, 3 pha ngoài trời (mã hiệu I300346-01; thép từ CRGO, dây đồng, cách điện giấy/bìa, kèm vỏ máy, bình dầu phụ, sứ xuyên; điện áp vận hành lớn nhất 550kV, công suất danh định 60MVA; giảm tải công suất phản kháng và ổn định điện áp lưới điện)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "1138/TB-TCHQ",
+    "issuedDate": "2024-03-20",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/4/2/1138.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.04 “Máy biến điện (máy biến áp và máy biến dòng), máy biến đổi điện tĩnh (ví dụ, bộ chỉnh lưu) và cuộn cảm”, phân nhóm 8504.50 “- Cuộn cảm khác:”, phân nhóm “- - Loại khác:”, mã số 8504.50.95 “- - - Có công suất danh định trên 10.000 kVA” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "1138/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 85.04 “Máy biến điện (máy biến áp và máy biến dòng), máy biến đổi điện tĩnh (ví dụ, bộ chỉnh lưu) và cuộn cảm”, phân nhóm 8504.50 “- Cuộn cảm khác:”, phân nhóm “- - Loại khác:”, mã số 8504.50.95 “- - - Có công suất danh định trên 10.000 kVA” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "20081999",
+   "description": "Hạnh nhân nguyên hạt không vỏ lụa đã qua chế biến Almond Blanched Wholes (100% hạnh nhân; đã luộc chín bóc vỏ lụa ở >88°C tối thiểu 2 phút và sấy chín khô 80-110°C trong 30-45 phút, đóng gói hút chân không 10kg/12.5kg/25lbs; dùng làm nguyên liệu thực phẩm ăn liền/topping)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "2818/TB-TCHQ",
+    "issuedDate": "2024-06-18",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/11/2818.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "2818/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "20081999",
+   "description": "Hạt hạnh nhân không vỏ lụa đã qua chế biến cắt hạt lựu Almond Blanched Diced (100% hạnh nhân cắt hạt lựu; đã luộc chín bóc vỏ lụa ở >88°C tối thiểu 2 phút và sấy chín khô 80-110°C trong 30-45 phút, đóng gói hút chân không 10kg/12.5kg/25lbs; dùng làm nguyên liệu thực phẩm)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "2819/TB-TCHQ",
+    "issuedDate": "2024-06-18",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/11/2819.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "2819/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "20081999",
+   "description": "Hạt hạnh nhân không vỏ lụa đã qua chế biến cắt sợi Almond Blanched Slivered (100% hạnh nhân cắt sợi; đã luộc chín bóc vỏ lụa ở >88°C tối thiểu 2 phút, cắt sợi và sấy chín khô 2 lần ở 80-110°C trong 30-45 phút, đóng gói hút chân không 10kg/12.5kg/25lbs; dùng làm nguyên liệu thực phẩm)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "2820/TB-TCHQ",
+    "issuedDate": "2024-06-18",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/11/2820.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "2820/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "20081999",
+   "description": "Hạt hạnh nhân không vỏ lụa đã qua chế biến cắt lát loại vụn Almond Blanched Flakes (100% hạnh nhân cắt lát mỏng vụn; đã luộc chín bóc vỏ lụa ở >88°C tối thiểu 2 phút, cắt lát và sấy chín khô 2 lần ở 80-110°C trong 30-45 phút, đóng gói hút chân không 10kg/12.5kg/25lbs; dùng làm nguyên liệu thực phẩm)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "2821/TB-TCHQ",
+    "issuedDate": "2024-06-18",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/11/2821.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "2821/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "20081999",
+   "description": "Hạt hạnh nhân không vỏ lụa đã qua chế biến cắt lát Almond Blanched Sliced (100% hạnh nhân cắt lát; đã luộc chín bóc vỏ lụa ở >88°C tối thiểu 2 phút, cắt lát và sấy chín khô 2 lần ở 80-110°C trong 30-45 phút, đóng gói hút chân không 10kg/12.5kg/25lbs; dùng làm nguyên liệu thực phẩm)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "2822/TB-TCHQ",
+    "issuedDate": "2024-06-18",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/6/24/2822.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "2822/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 20.08 “Quả, quả hạch (nuts) và các phần ăn được khác của cây, đã chế biến hoặc bảo quản bằng cách khác, đã hoặc chưa pha thêm đường hoặc chất tạo ngọt khác hoặc rượu, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Quả hạch (nuts), lạc và hạt khác, đã hoặc chưa pha trộn với nhau:”, phân nhóm 2008.19 “- - Loại khác, kể cả các hỗn hợp:”, phân nhóm “- - - Loại khác:”, mã số 2008.19.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39076910",
+   "description": "Hạt nhựa PET chống cháy Bright Flame-Resistant PET (mã hiệu EFR8401-02A; PET 95% CAS 25038-59-9, phụ gia chống cháy không halogen Hydroxyphenylphosphinyl-propanoic acid 5% CAS 14657-64-8; dạng hạt rắn 3x4mm màu trắng, tỷ trọng 1,3-1,5 g/cm³, độ nhớt 74.9±0.2 ml/g; sản xuất sợi)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "3610/TB-TCHQ",
+    "issuedDate": "2024-07-25",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/30/3610.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.07 “Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh”, phân nhóm “- Poly (etylen terephthalat):”, phân nhóm 3907.69 “- - Loại khác:”, mã số 3907.69.10 “- - - Dạng hạt và các dạng tương tự” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "3610/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 39.07 “Các polyaxetal, các polyete khác và nhựa epoxit, dạng nguyên sinh; các polycarbonat, nhựa alkyd, các este polyallyl và các polyeste khác, dạng nguyên sinh”, phân nhóm “- Poly (etylen terephthalat):”, phân nhóm 3907.69 “- - Loại khác:”, mã số 3907.69.10 “- - - Dạng hạt và các dạng tương tự” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39081010",
+   "description": "Hạt nhựa Polyamide-6 dạng nguyên sinh (mã hiệu GF3400; Nylon 6 CAS 25038-54-4 100%; dạng hạt rắn màu trắng trong 2.5x2.5x2.5mm, không mùi, tỷ trọng 1,14 g/cm³, độ nhớt 3.4±0.02; dùng làm nguyên liệu sản xuất sợi)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "3611/TB-TCHQ",
+    "issuedDate": "2024-07-25",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/30/3611.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.08 “Các polyamide dạng nguyên sinh”, phân nhóm 3908.10 “- Polyamide-6, -11, -12, -6,6, -6,9, -6,10 hoặc -6,12:”, mã số 3908.10.10 “- - Polyamide-6” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "3611/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 39.08 “Các polyamide dạng nguyên sinh”, phân nhóm 3908.10 “- Polyamide-6, -11, -12, -6,6, -6,9, -6,10 hoặc -6,12:”, mã số 3908.10.10 “- - Polyamide-6” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39081090",
+   "description": "Hạt nhựa Polyamide-6,6 dạng nguyên sinh (mã hiệu FYR32KD; Poly(Hexamethylene Adipamide) CAS 32131-17-2 100%; dạng hạt hình trụ tròn màu trắng 3x3x2.5mm, tỷ trọng 1,14 g/cm³, độ nhớt 3.17±0.05; dùng làm nguyên liệu sản xuất sợi)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "3612/TB-TCHQ",
+    "issuedDate": "2024-07-25",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/30/3612.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.08 “Các polyamide dạng nguyên sinh”, phân nhóm 3908.10 “- Polyamide-6, -11, -12, -6,6, -6,9, -6,10 hoặc -6,12:”, mã số 3908.10.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "3612/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 39.08 “Các polyamide dạng nguyên sinh”, phân nhóm 3908.10 “- Polyamide-6, -11, -12, -6,6, -6,9, -6,10 hoặc -6,12:”, mã số 3908.10.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39159020",
+   "description": "Phế liệu khay nhựa PP (polypropylene) thu được sau quá trình sản xuất (PP 98% CAS 9003-07-0, conductive polymer 0,5%, chất màu đen 1,5%; đã hủy bằng đột thủng lỗ phá vỡ kết cấu, hình dáng và công dụng; 143 g/cái, 390x300x30mm; dùng tái chế nhựa)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "3613/TB-TCHQ",
+    "issuedDate": "2024-07-25",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/29/3613.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.15 “Phế liệu, phế thải và mẩu vụn, của plastic”, phân nhóm 3915.90 “- Từ plastic khác:”, mã số 3915.90.20 “- - Từ polypropylene” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "3613/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 39.15 “Phế liệu, phế thải và mẩu vụn, của plastic”, phân nhóm 3915.90 “- Từ plastic khác:”, mã số 3915.90.20 “- - Từ polypropylene” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39152090",
+   "description": "Phế liệu khay nhựa PS (polystyrene) thu được sau quá trình sản xuất (PS 96-98% CAS 9003-53-6, phụ gia 2-4% CAS 9003-55-8; đã hủy bằng đột thủng lỗ phá vỡ kết cấu, hình dáng và công dụng; 40 g/cái, 290x200x10mm; dùng tái chế nhựa)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "3615/TB-TCHQ",
+    "issuedDate": "2024-07-25",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/7/29/3615.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.15 “Phế liệu, phế thải và mẩu vụn, của plastic”, phân nhóm 3915.20 “- Từ các polyme từ styren:”, mã số 3915.20.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "3615/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 39.15 “Phế liệu, phế thải và mẩu vụn, của plastic”, phân nhóm 3915.20 “- Từ các polyme từ styren:”, mã số 3915.20.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "30049089",
+   "description": "Thuốc DuoPlavin 75mg/100mg dạng viên nén bao phim (hộp 3 vỉ x 10 viên; hoạt chất 75mg clopidogrel dạng muối hydrogen sulphat và 100mg acid acetylsalicylic; dùng ức chế kết tập tiểu cầu, dự phòng huyết khối; SĐK VN-22466-19)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "4131/TB-TCHQ",
+    "issuedDate": "2024-08-27",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2024/9/4/4131.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 30.04 “Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm các sản phẩm đã hoặc chưa pha trộn dùng cho phòng bệnh hoặc chữa bệnh, đã được đóng gói theo liều lượng (kể cả các sản phẩm thuộc loại dùng để hấp thụ qua da) hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ”, phân nhóm 3004.90 “- Loại khác:”, phân nhóm “- - Các thuốc khác điều trị ung thư, HIV/AIDS hoặc các bệnh khó chữa khác:”, mã số 3004.90.89 “- - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "4131/TB-TCHQ",
+    "ketLuan": "thuộc nhóm 30.04 “Thuốc (trừ các mặt hàng thuộc nhóm 30.02, 30.05 hoặc 30.06) gồm các sản phẩm đã hoặc chưa pha trộn dùng cho phòng bệnh hoặc chữa bệnh, đã được đóng gói theo liều lượng (kể cả các sản phẩm thuộc loại dùng để hấp thụ qua da) hoặc làm thành dạng nhất định hoặc đóng gói để bán lẻ”, phân nhóm 3004.90 “- Loại khác:”, phân nhóm “- - Các thuốc khác điều trị ung thư, HIV/AIDS hoặc các bệnh khó chữa khác:”, mã số 3004.90.89 “- - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85371092",
+   "description": "Bộ điều khiển phân tán OptiFlexTM Advanced Equipment Controller (mã hiệu OFS561T-E2; bộ điều khiển phân tán giám sát và điều khiển thiết bị hệ thống cơ điện tòa nhà giao tiếp mạng LAN Ethernet bằng giao thức BACnet/IP kết nối hệ thống tự động hóa tòa nhà WebCTRL; tích hợp 2 cổng Ethernet 10/100Mbps, 1 cổng EIA-485, 1 cổng Rnet, 1 cổng Act Net, 2 cổng USB, 6 ngõ vào đa dụng Universal Input, 1 ngõ ra đa dụng Universal Output, 5 ngõ ra số Rơ le Digital Output, bộ nhớ Flash 4GB)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "3526/TB-CHQ",
+    "issuedDate": "2025-04-26",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2025/4/29/VB_3526.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.37 “Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17”, phân nhóm 8537.10 “- Dùng cho điện áp không quá 1.000 V:”, phân nhóm “- - Loại khác:”, mã số 8537.10.92 “- - - Loại phù hợp sử dụng cho hệ thống điều khiển phân tán” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "3526/TB-CHQ",
+    "ketLuan": "thuộc nhóm 85.37 “Bảng, panel, giá đỡ, bàn, tủ và các loại hộp và đế khác, được lắp với hai hoặc nhiều thiết bị thuộc nhóm 85.35 hoặc 85.36, dùng để điều khiển hoặc phân phối điện, kể cả các loại trên có lắp các dụng cụ hoặc thiết bị thuộc Chương 90, và các thiết bị điều khiển số, trừ các thiết bị chuyển mạch thuộc nhóm 85.17”, phân nhóm 8537.10 “- Dùng cho điện áp không quá 1.000 V:”, phân nhóm “- - Loại khác:”, mã số 8537.10.92 “- - - Loại phù hợp sử dụng cho hệ thống điều khiển phân tán” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "84718090",
+   "description": "Máy đào Bitcoin Antminer S21 (mã hiệu S21 200Th/s; thiết bị phần cứng chuyên dụng khai thác Bitcoin dùng chip ASIC giải thuật SHA-256, công suất 3500W, kết nối mạng qua cổng Ethernet)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "5684/TB-CHQ",
+    "issuedDate": "2025-05-21",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2025/5/27/VB_5684-ban%20cap%20nhat.pdf.PDF"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 84.71 “Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm 8471.80 “- Các bộ khác của máy xử lý dữ liệu tự động:”, mã số 8471.80.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "5684/TB-CHQ",
+    "ketLuan": "thuộc nhóm 84.71 “Máy xử lý dữ liệu tự động và các khối chức năng của chúng; đầu đọc từ tính hoặc đầu đọc quang học, máy truyền dữ liệu lên các phương tiện truyền dữ liệu dưới dạng mã hóa và máy xử lý những dữ liệu này, chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm 8471.80 “- Các bộ khác của máy xử lý dữ liệu tự động:”, mã số 8471.80.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85340020",
+   "description": "Bảng mạch in điện tử chưa được gắn linh kiện, loại 2 lớp dẫn điện (Mạch in hai mặt, chưa được gắn linh kiện; mã hiệu model PSS_STD V0.1; cấu tạo 2 lớp lá đồng nằm xen kẽ lớp cách điện sợi thủy tinh ép nhựa PREPREG, phủ lớp mặt nạ hàn Solder Mask và lớp mực in Silkscreen; hàm lượng đồng 20%, nhựa và sợi thủy tinh 75%, mực in 5%; kích thước 7.4x49.7mm, độ dày 1.6mm +/-10%, dùng sản xuất bản mạch điều khiển cho hệ thống điện tử tự động ô tô)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "10235/TB-CHQ",
+    "issuedDate": "2025-06-23",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2025/6/25/VB_10235.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.34 “Mạch in”, mã số 8534.00.20 “- Hai mặt” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "10235/TB-CHQ",
+    "ketLuan": "thuộc nhóm 85.34 “Mạch in”, mã số 8534.00.20 “- Hai mặt” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "84802000",
+   "description": "Vỏ khuôn (đế khuôn-Mold base) bằng thép hợp kim dùng cho máy ép nhựa (mã hiệu MDC DA 2530 40 40 70 SVMNOH210; cấu tạo gồm 9 tấm chia thành phần khuôn tĩnh và phần khuôn di động, kích thước 300 x 250 x 270 mm, trọng lượng 153 kg; dùng kết hợp với lõi khuôn trên máy ép nhựa để sản xuất chi tiết nhựa đồ gia dụng, ô tô, y tế, điện tử)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "12394/TB-CHQ",
+    "issuedDate": "2025-07-04",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2025/7/9/VB_12394.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 84.80 “Hộp khuôn đúc kim loại; đế khuôn; mẫu làm khuôn; khuôn dùng cho kim loại (trừ khuôn đúc thỏi), carbua kim loại, thủy tinh, khoáng vật, cao su hoặc plastic”, mã số 8480.20.00 “- Đế khuôn” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "12394/TB-CHQ",
+    "ketLuan": "thuộc nhóm 84.80 “Hộp khuôn đúc kim loại; đế khuôn; mẫu làm khuôn; khuôn dùng cho kim loại (trừ khuôn đúc thỏi), carbua kim loại, thủy tinh, khoáng vật, cao su hoặc plastic”, mã số 8480.20.00 “- Đế khuôn” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "27101989",
+   "description": "Dầu nhựa nhiệt phân (Plastic Pyrolysis Oil; chứa trên 70% hydrocacbon có nguồn gốc từ nhựa đã qua sử dụng được nhiệt phân ở nhiệt độ cao khoảng 800°C trong môi trường không có oxy, gồm 80-90% non-aromatic hydrocarbon và 10-20% aromatic hydrocarbon, nước và cặn 0.8%, điểm chảy 9°C, tổng hàm lượng lưu huỳnh 0.0083%, chưng cất ASTM D86 đạt 66% thể tích ở 210°C và 90% thể tích ở 230°C; dùng làm nguyên liệu sản xuất dầu diesel và naphtha)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "19307/TB-CHQ",
+    "issuedDate": "2025-08-14",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2025/8/15/6.VB_19307.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 27.10 “Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô; các chế phẩm chưa được chi tiết hoặc ghi ở nơi khác, có chứa hàm lượng từ 70% trở lên là dầu có nguồn gốc từ dầu mỏ hoặc các loại dầu thu được từ các khoáng bi-tum, những loại dầu này là thành phần cơ bản của các chế phẩm đó; dầu thải.”, phân nhóm “- Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum (trừ dầu thô) và các chế phẩm chưa được chi tiết hoặc ghi ở nơi khác, có chứa hàm lượng từ 70% trở lên là dầu có nguồn gốc từ dầu mỏ hoặc các loại dầu thu được từ các khoáng bi-tum, những loại dầu này là thành phần cơ bản của các chế phẩm đó, trừ loại chứa dầu diesel sinh học và trừ dầu thải:”, phân nhóm 2710.19 “- - Loại khác:”, mã số 2710.19.89 “- - - Dầu trung khác và các chế phẩm” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "19307/TB-CHQ",
+    "ketLuan": "thuộc nhóm 27.10 “Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum, trừ dầu thô; các chế phẩm chưa được chi tiết hoặc ghi ở nơi khác, có chứa hàm lượng từ 70% trở lên là dầu có nguồn gốc từ dầu mỏ hoặc các loại dầu thu được từ các khoáng bi-tum, những loại dầu này là thành phần cơ bản của các chế phẩm đó; dầu thải.”, phân nhóm “- Dầu có nguồn gốc từ dầu mỏ và các loại dầu thu được từ các khoáng bi-tum (trừ dầu thô) và các chế phẩm chưa được chi tiết hoặc ghi ở nơi khác, có chứa hàm lượng từ 70% trở lên là dầu có nguồn gốc từ dầu mỏ hoặc các loại dầu thu được từ các khoáng bi-tum, những loại dầu này là thành phần cơ bản của các chế phẩm đó, trừ loại chứa dầu diesel sinh học và trừ dầu thải:”, phân nhóm 2710.19 “- - Loại khác:”, mã số 2710.19.89 “- - - Dầu trung khác và các chế phẩm” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "21069098",
+   "description": "Hương phô mai Cheddar Flavor (mã hiệu DC6410X; thành phần theo trọng lượng gồm chế phẩm hương liệu 29-34%, Maltodextrin 28-33%, chất khô từ sữa 8-13%, dầu cọ 5-10%, chế phẩm hương tự nhiên 1-5%, chế phẩm hương giống tự nhiên 1-5%, Lactose 1-5%, Acacia gum 414 1-5%, Natri citrat <2%; dạng bột mịn màu be nhạt, độ ẩm tối đa 5%, NaCl 2-6%; dùng để tạo hương phô mai cho các sản phẩm thực phẩm)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "16776/TB-CHQ",
+    "issuedDate": "2026-05-27",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/5/28/VB_16776.pdf.PDF"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 21.06 “Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm 2106.90 “- Loại khác:”, phân nhóm “- - Loại khác:”, mã số 2106.90.98 “- - - Các chế phẩm hương liệu khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "16776/TB-CHQ",
+    "ketLuan": "thuộc nhóm 21.06 “Các chế phẩm thực phẩm chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm 2106.90 “- Loại khác:”, phân nhóm “- - Loại khác:”, mã số 2106.90.98 “- - - Các chế phẩm hương liệu khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "38249999",
+   "description": "chế phẩm hóa học Gold dressing agent (thành phần theo trọng lượng gồm Urea CAS 57-13-6 50%, Natri carbonat Soda ash CAS 497-19-8 20%, Natri thiosulfate CAS 7772-98-7 15%, Natri clorua công nghiệp CAS 7647-14-5 15%; dạng bột màu trắng tan trong nước, pH dung dịch 1% đạt 11,2; dùng làm chất trợ tuyển trong quá trình chế biến và chiết tách quặng vàng)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "16778/TB-CHQ",
+    "issuedDate": "2026-05-27",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/5/28/VB_16678.pdf.PDF"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 38.24 “Chất gắn đã điều chế dùng cho các loại khuôn đúc hoặc lõi đúc; các sản phẩm và chế phẩm hóa học của ngành công nghiệp hóa chất hoặc các ngành công nghiệp có liên quan (kể cả các sản phẩm và chế phẩm chứa hỗn hợp các sản phẩm tự nhiên), chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Loại khác:”, phân nhóm 3824.99 “- - Loại khác:”, phân nhóm “- - - Loại khác:”, mã số 3824.99.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "16778/TB-CHQ",
+    "ketLuan": "thuộc nhóm 38.24 “Chất gắn đã điều chế dùng cho các loại khuôn đúc hoặc lõi đúc; các sản phẩm và chế phẩm hóa học của ngành công nghiệp hóa chất hoặc các ngành công nghiệp có liên quan (kể cả các sản phẩm và chế phẩm chứa hỗn hợp các sản phẩm tự nhiên), chưa được chi tiết hoặc ghi ở nơi khác”, phân nhóm “- Loại khác:”, phân nhóm 3824.99 “- - Loại khác:”, phân nhóm “- - - Loại khác:”, mã số 3824.99.99 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "87085026",
+   "description": "Cụm cầu trước ô tô (FRT SUSPENSION MODULE, gồm khung cầu kim loại, thanh ổn định ngang/dọc, cụm moay ơ, cụm má phanh, ống dầu phanh, gối đỡ hộp số, thước lái, tấm cách nhiệt, lắp trên xe ô tô chở người dưới 9 chỗ ngồi)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "18737/TB-CHQ",
+    "issuedDate": "2026-07-10",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/7/13/6.VB_18737.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 87.08 “Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05”, phân nhóm 8708.50 “- Cầu chủ động có vi sai, có hoặc không kèm theo chi tiết truyền lực khác, và các cầu bị động; các bộ phận của chúng:”, phân nhóm “- - Đã lắp ráp hoàn chỉnh:”, mã số 8708.50.26 “- - - Dùng cho xe thuộc nhóm 87.03” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "18737/TB-CHQ",
+    "ketLuan": "thuộc nhóm 87.08 “Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05”, phân nhóm 8708.50 “- Cầu chủ động có vi sai, có hoặc không kèm theo chi tiết truyền lực khác, và các cầu bị động; các bộ phận của chúng:”, phân nhóm “- - Đã lắp ráp hoàn chỉnh:”, mã số 8708.50.26 “- - - Dùng cho xe thuộc nhóm 87.03” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "87085026",
+   "description": "Cụm cầu sau xe ô tô (RR Suspension Module, mã hiệu 55100-I7000TC23; cụm cầu bị động đã lắp ráp hoàn chỉnh gồm khung cầu kim loại, cụm moay-ơ, giảm chấn sau, thanh ổn định ngang, cụm phanh đĩa sau, ống dầu và cáp phanh dùng cho xe ô tô chở người dưới 9 chỗ ngồi nhóm 87.03)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "18772/TB-CHQ",
+    "issuedDate": "2026-07-13",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/7/14/VB_18772.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 87.08 “Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05”, phân nhóm 8708.50 “- Cầu chủ động có vi sai, có hoặc không kèm theo chi tiết truyền lực khác, và các cầu bị động; các bộ phận của chúng:”, phân nhóm “- - Đã lắp ráp hoàn chỉnh:”, mã số 8708.50.26 “- - - Dùng cho xe thuộc nhóm 87.03” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "18772/TB-CHQ",
+    "ketLuan": "thuộc nhóm 87.08 “Bộ phận và phụ kiện của xe có động cơ thuộc các nhóm từ 87.01 đến 87.05”, phân nhóm 8708.50 “- Cầu chủ động có vi sai, có hoặc không kèm theo chi tiết truyền lực khác, và các cầu bị động; các bộ phận của chúng:”, phân nhóm “- - Đã lắp ráp hoàn chỉnh:”, mã số 8708.50.26 “- - - Dùng cho xe thuộc nhóm 87.03” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39205990",
+   "description": "Tấm phim hiển thị giấy điện tử (Tấm phim EPD, mã hiệu 0711-13070002, kích thước 816 mm x 622,3 mm, cấu tạo 08 lớp với lớp cấu trúc vi tế bào mực điện di từ Polyacrylic Acid CAS 9003-01-4 dùng sản xuất màn hình giấy điện tử ESL)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "20860/TB-CHQ",
+    "issuedDate": "2026-08-24",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/9/22/VB_20860.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.20 “Tấm, phiến, màng, lá và dải khác, bằng plastic, không xốp và chưa được gia cố, chưa gắn lớp mặt, chưa được bổ trợ hoặc chưa được kết hợp tương tự với các vật liệu khác”, phân nhóm “- Từ các polyme acrylic:”, phân nhóm 3920.59 “- - Loại khác:”, mã số 3920.59.90 “- - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "20860/TB-CHQ",
+    "ketLuan": "thuộc nhóm 39.20 “Tấm, phiến, màng, lá và dải khác, bằng plastic, không xốp và chưa được gia cố, chưa gắn lớp mặt, chưa được bổ trợ hoặc chưa được kết hợp tương tự với các vật liệu khác”, phân nhóm “- Từ các polyme acrylic:”, phân nhóm 3920.59 “- - Loại khác:”, mã số 3920.59.90 “- - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "39199092",
+   "description": "Tấm phim bảo vệ và chống phản xạ ánh sáng QD FILM / AR6.0(AR) cho tấm nền hiển thị OLED dạng băng dính (ký hiệu LJ01-13783C, Cellulose Triacetate đã hóa dẻo)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "21201/TB-CHQ",
+    "issuedDate": "2026-08-28",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/9/22/VB_21201.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 39.19 “Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn”, phân nhóm 3919.90 “- Loại khác:”, phân nhóm “- - Loại khác:”, mã số 3919.90.92 “- - - Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "21201/TB-CHQ",
+    "ketLuan": "thuộc nhóm 39.19 “Tấm, phiến, màng, lá, băng, dải và các hình dạng phẳng khác tự dính, bằng plastic, có hoặc không ở dạng cuộn”, phân nhóm 3919.90 “- Loại khác:”, phân nhóm “- - Loại khác:”, mã số 3919.90.92 “- - - Từ các polyme trùng hợp; từ các polyme trùng ngưng hoặc tái sắp xếp; từ nitrat xenlulo, các acetat xenlulo và các dẫn xuất hóa học khác của xenlulo, đã hóa dẻo” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85176259",
+   "description": "Thiết bị đeo tay thông minh Watch GT 6 phiên bản đường kính 46mm (mã hiệu ATM-B19, bộ máy gồm 01 đồng hồ thông minh và 01 đế sạc kèm dây, thân máy bằng thép không gỉ 46 mm x 10.95 mm, màn hình AMOLED 1.47 inch 466 x 466 pixels, tích hợp loa, micro, cảm biến IMU 9 trục, cảm biến nhịp tim quang học, kết nối Bluetooth 6.0, GPS, NFC, không hỗ trợ Wi-Fi và eSIM)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "22555/TB-CHQ",
+    "issuedDate": "2026-10-05",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/10/6/VB_22555.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.17 “Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28”, phân nhóm “- Thiết bị khác để phát hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả thiết bị thông tin hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng):”, phân nhóm 8517.62 “- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:”, phân nhóm “- - - Thiết bị truyền dẫn khác kết hợp với thiết bị thu:”, mã số 8517.62.59 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "22555/TB-CHQ",
+    "ketLuan": "thuộc nhóm 85.17 “Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28”, phân nhóm “- Thiết bị khác để phát hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả thiết bị thông tin hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng):”, phân nhóm 8517.62 “- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:”, phân nhóm “- - - Thiết bị truyền dẫn khác kết hợp với thiết bị thu:”, mã số 8517.62.59 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85176259",
+   "description": "Thiết bị đeo tay thông minh Watch GT 6 Pro phiên bản đường kính 46mm (mã hiệu ATM-B29, bộ máy gồm 01 đồng hồ thông minh và 01 đế sạc kèm dây, thân máy bằng hợp kim titanium 45.6 mm x 11.25 mm, màn hình AMOLED 1.47 inch 466 x 466 pixels, tích hợp loa, micro, cảm biến IMU 9 trục, cảm biến nhịp tim quang học, kết nối Bluetooth 6.0, GPS, NFC, không hỗ trợ Wi-Fi và eSIM)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "22557/TB-CHQ",
+    "issuedDate": "2026-10-05",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/10/6/VB_22557.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.17 “Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28”, phân nhóm “- Thiết bị khác để phát hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả thiết bị thông tin hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng):”, phân nhóm 8517.62 “- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:”, phân nhóm “- - - Thiết bị truyền dẫn khác kết hợp với thiết bị thu:”, mã số 8517.62.59 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "22557/TB-CHQ",
+    "ketLuan": "thuộc nhóm 85.17 “Bộ điện thoại, kể cả điện thoại thông minh và điện thoại khác cho mạng di động tế bào hoặc mạng không dây khác; thiết bị khác để truyền hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả các thiết bị viễn thông nối mạng hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng), trừ loại thiết bị truyền hoặc thu của nhóm 84.43, 85.25, 85.27 hoặc 85.28”, phân nhóm “- Thiết bị khác để phát hoặc nhận tiếng, hình ảnh hoặc dữ liệu khác, kể cả thiết bị thông tin hữu tuyến hoặc không dây (như loại sử dụng trong mạng nội bộ hoặc mạng diện rộng):”, phân nhóm 8517.62 “- - Máy thu, đổi và truyền hoặc tái tạo âm thanh, hình ảnh hoặc dạng dữ liệu khác, kể cả thiết bị chuyển mạch và thiết bị định tuyến:”, phân nhóm “- - - Thiết bị truyền dẫn khác kết hợp với thiết bị thu:”, mã số 8517.62.59 “- - - - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85395100",
+   "description": "Module diode phát quang LED dùng sản xuất đèn chiếu sáng cốp xe máy (mã hiệu ZYE004-081, cấu tạo gồm 01 bản mạch in điện tử tấm đế vật liệu cách điện FR4, 01 diode phát quang LED, 01 diode biến đổi nguồn xoay chiều thành 1 chiều và 02 điện trở, kích thước 15x12x4mm, điện áp 12V/1A, công suất 0,35W)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "23348/TB-CHQ",
+    "issuedDate": "2026-10-22",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/10/26/VB_23348.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.39 “Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)”, phân nhóm “- Nguồn sáng đi-ốt phát quang (LED):”, mã số 8539.51.00 “- - Mô-đun đi-ốt phát quang (LED)” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "23348/TB-CHQ",
+    "ketLuan": "thuộc nhóm 85.39 “Bóng đèn dây tóc hoặc bóng đèn phóng điện, kể cả đèn pha gắn kín và bóng đèn tia cực tím hoặc tia hồng ngoại; bóng đèn hồ quang; nguồn sáng đi-ốt phát quang (LED)”, phân nhóm “- Nguồn sáng đi-ốt phát quang (LED):”, mã số 8539.51.00 “- - Mô-đun đi-ốt phát quang (LED)” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  },
+  {
+   "hsCode": "85059090",
+   "description": "Khung từ (Coil ass'y, mã hiệu HP74422, cấu tạo gồm dây nhôm Al coil quấn quanh lõi cuốn nhựa chịu nhiệt Bobbin và linh kiện bán dẫn Diode, lắp cố định với lõi sắt tạo ra cuộn dây nam châm điện của còi xe ô tô 12V/24V)",
+   "source": {
+    "type": "TB-TCHQ",
+    "reference": "23454/TB-CHQ",
+    "issuedDate": "2026-10-23",
+    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/10/26/VB_23454.pdf"
+   },
+   "attributes": {
+    "bieuThue": "2022",
+    "loaiTB": "XAC_DINH_TRUOC"
+   },
+   "reasonVi": "thuộc nhóm 85.05 “Nam châm điện; nam châm vĩnh cửu và các mặt hàng được dùng làm nam châm vĩnh cửu sau khi từ hóa; bàn cặp, giá kẹp và các dụng cụ để giữ tương tự, hoạt động bằng nam châm điện hoặc nam châm vĩnh cửu; các khớp nối, ly hợp và phanh hoạt động bằng điện từ; đầu nâng hoạt động bằng điện từ”, phân nhóm 8505.90 “- Loại khác, kể cả các bộ phận:”, mã số 8505.90.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam",
+   "evidence": {
+    "soHieu": "23454/TB-CHQ",
+    "ketLuan": "thuộc nhóm 85.05 “Nam châm điện; nam châm vĩnh cửu và các mặt hàng được dùng làm nam châm vĩnh cửu sau khi từ hóa; bàn cặp, giá kẹp và các dụng cụ để giữ tương tự, hoạt động bằng nam châm điện hoặc nam châm vĩnh cửu; các khớp nối, ly hợp và phanh hoạt động bằng điện từ; đầu nâng hoạt động bằng điện từ”, phân nhóm 8505.90 “- Loại khác, kể cả các bộ phận:”, mã số 8505.90.90 “- - Loại khác” tại Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam"
+   }
+  }
+ ]
+}
