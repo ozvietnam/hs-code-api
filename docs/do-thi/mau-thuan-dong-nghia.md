@@ -6,7 +6,7 @@
 
 - **Nguồn chỉ mục C1:** đọc từ `lib/do-thi/index.js` (`bangCanh()`, `timCum()`), gộp 8 nguồn trong `KHO_C1` (6 kho ánh xạ mã trực tiếp + 2 kho cụm → cụm giải qua 6 kho trên); mọi đích kiểm tồn tại trong biểu thuế hiện hành bằng `coNut()`.
 - **Đối chiếu tờ khai OZ:** 5733 dòng từ `data/oz-gold-final.jsonl`, khớp nguyên cụm (không dấu, biên từ; chữ Hán khớp chuỗi con) trên `tenHang` và đếm số dòng có `hsCode` thuộc từng đích. Cột `Tổng TK (đích / toàn kho)` ghi số dòng ở các đích mâu thuẫn (dùng để xếp hạng) và tổng dòng chứa cụm đó trong toàn bộ `oz-gold-final.jsonl` (khi khác nhau).
-- **Đối chiếu thông báo phân loại:** 5035 thông báo `TB-TCHQ` từ `data/precedents.json`, khớp nguyên cụm trên `productName`/`description` và đếm số thông báo có mã kết quả thuộc từng đích.
+- **Đối chiếu thông báo phân loại:** 5051 thông báo `TB-TCHQ` từ `data/precedents.json`, khớp nguyên cụm trên `productName`/`description` và đếm số thông báo có mã kết quả thuộc từng đích.
 - **Luật phân loại (không phán xử):**
   - **(a)** Đúng 1 đích có `TK > 0` và `TB > 0`, mọi đích còn lại `TK = 0` và `TB = 0` → `nghi đích sai ở kho X`.
   - **(b)** Từ 2 đích trở lên đều có `TK > 0` → `cụm mơ hồ thật, cần dữ kiện phân biệt`.
@@ -243,7 +243,7 @@
 | 132 | `quan dai` | Nội bộ 1 kho | 6 | 0 | `6103` (hs-aliases): **1** TK / **0** TB<br>`6104` (hs-aliases): **3** TK / **0** TB<br>`6204` (hs-aliases): **2** TK / **0** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
 | 133 | `tui dung dien` | Nội bộ 1 kho | 6 | 0 | `3926` (hs-aliases): **3** TK / **0** TB<br>`4202` (hs-aliases): **3** TK / **0** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
 | 134 | `tui dung dien thoai` | Nội bộ 1 kho | 6 | 0 | `3926` (hs-aliases): **3** TK / **0** TB<br>`4202` (hs-aliases): **3** TK / **0** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
-| 135 | `hat nhua` | Nội bộ 1 kho | 5 / 9 | 14 | `3902` (hs-aliases): **2** TK / **12** TB<br>`3914` (hs-aliases): **1** TK / **0** TB<br>`3925` (hs-aliases): **1** TK / **0** TB<br>`3926` (hs-aliases): **1** TK / **2** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
+| 135 | `hat nhua` | Nội bộ 1 kho | 5 / 9 | 16 | `3902` (hs-aliases): **2** TK / **14** TB<br>`3914` (hs-aliases): **1** TK / **0** TB<br>`3925` (hs-aliases): **1** TK / **0** TB<br>`3926` (hs-aliases): **1** TK / **2** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
 | 136 | `mang nhua` | Nội bộ 1 kho | 5 / 7 | 8 | `3919` (hs-aliases): **1** TK / **2** TB<br>`3920` (hs-aliases): **3** TK / **6** TB<br>`3925` (hs-aliases): **1** TK / **0** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
 | 137 | `bang mach dieu` | Nội bộ 1 kho | 5 | 3 | `8537` (hs-aliases): **4** TK / **3** TB<br>`8542` (hs-aliases): **1** TK / **0** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
 | 138 | `bang mach dieu khien` | Nội bộ 1 kho | 5 | 3 | `8537` (hs-aliases): **4** TK / **3** TB<br>`8542` (hs-aliases): **1** TK / **0** TB | (b) cụm mơ hồ thật, cần dữ kiện phân biệt |
