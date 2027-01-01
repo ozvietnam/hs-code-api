@@ -147,6 +147,31 @@ const foldWords = (s) => String(s || '').toLowerCase().normalize('NFD').replace(
 // Tổng cục Hải quan ban hành" — đuôi đó không phải tên hàng, bỏ trước khi so.
 const stripTitleTail = (s) => String(s || '').replace(/\s+do\s+[^]{0,80}?ban hành\s*$/i, '');
 
+const CORP_CI_RE = /\b(inc|ltd|limited|llc|gmbh|corp(?:oration)?|group|jsc|pte|sdn\.?\s+bhd|co\.)(?![-\d])|\bco\b\.?(?=\s*,\s*ltd|\s+-\s|\s*$)|\b(tập\s*đoàn|tổng\s*công\s*ty|dntn|ctcp|hợp\s*tác\s*xã)\b/i;
+const CORP_CASE_RE = /\b(B\.?V\.?|S\.?A\.?|AG)(?![-\d])/;
+const LABEL_OR_DECL_RE = /kết\s*quả\s*phân\s*loại|tên\s*gọi\s*theo\s*cấu\s*tạo|g\s*thức\s*hóa\s*học|ký\s*,\s*mã\s*hiệu|nhà\s*sản\s*xuất\s*:|\bnsx\s*:|#&/i;
+
+/**
+ * true nếu `entryName` chỉ là khúc đầu bị cắt cụt (trước dấu " - ", < 40 ký tự, chưa hết câu)
+ * của `oldName` và `oldName` sạch riêng tư/pháp nhân/nhãn biểu mẫu — tránh ghi đè ngược bản đã
+ * bổ sung tên đầy đủ (#3342) khi gộp lại tệp community cũ (vẫn cho phép gỡ tên DN #275 và rút
+ * gọn mô tả bình thường).
+ */
+function laBanCutDau(entryName, oldName) {
+  const e = String(entryName || '');
+  const o = String(oldName || '');
+  if (!e || !o || o.length <= e.length) return false;
+  const idxE = e.indexOf(' - ');
+  const idxO = o.indexOf(' - ');
+  if (idxE <= 0 || idxO <= idxE) return false;
+  const eHead = e.slice(0, idxE).trimEnd();
+  const oHead = o.slice(0, idxO).trimEnd();
+  if (eHead.length >= 40 || /[.!)]$/.test(eHead)) return false;
+  if (e.slice(idxE) !== o.slice(idxO) || !oHead.startsWith(eHead)) return false;
+  return !CORP_CI_RE.test(oHead) && !CORP_CASE_RE.test(oHead) && !LABEL_OR_DECL_RE.test(oHead)
+    && scanObject({ productName: oHead }).every((h) => !h.hard);
+}
+
 function sameGoods(oldName, newDesc) {
   const want = [...new Set(foldWords(stripTitleTail(oldName)))];
   if (!want.length) return false;
@@ -289,8 +314,9 @@ function mergePrecedent(precedents, seen, doc, rec, fileRel, stats) {
     const giàuHơn = (entry.loaiTB && !old.loaiTB)
       || (entry.confusedWith || []).length > (old.confusedWith || []).length
       || String(entry.technicalSpec || '').length > String(old.technicalSpec || '').length
-      // Sửa mô tả tại tệp nguồn (vd gỡ tên doanh nghiệp lộ trong description) cũng là bản giàu hơn.
-      || String(entry.productName || '') !== String(old.productName || '')
+      // Sửa mô tả tại tệp nguồn (vd gỡ tên doanh nghiệp lộ trong description) cũng là bản giàu hơn,
+      // nhưng KHÔNG ghi đè ngược khi bản nguồn chỉ là khúc đầu bị cắt cụt của bản đã bổ sung (#3342).
+      || (String(entry.productName || '') !== String(old.productName || '') && !laBanCutDau(entry.productName, old.productName))
       // Cờ chất lượng legacyHs (mã 2017 lệch EN2022) thêm ở bản nộp lại cũng là giàu hơn.
       || (entry.legacyHs && !old.legacyHs);
     if (giàuHơn) {
