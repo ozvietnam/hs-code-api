@@ -22,10 +22,15 @@ const check = (n, c, d) => { c ? (pass++, console.log(`PASS ${n}`)) : (fail++, c
 function mockRes() {
   return { _s: 0, _j: null, setHeader() {}, getHeader() { return undefined; }, status(c) { this._s = c; return this; }, json(p) { this._j = p; return this; }, end() { return this; } };
 }
-/** Cỡ phản hồi để so với trần. Lưu ý độ phủ (coverage.caveats) không tính vào trần, đổi lại tự nó phải ngắn: tối đa 200 ký tự. */
+/** Cỡ phản hồi để so với trần. Lưu ý độ phủ (coverage.caveats) không tính vào trần, đổi lại tự nó phải ngắn: tối đa 200 ký tự.
+ *  Dòng chỉ đường baoGom ({loai:'baoGom', cachLay}, #3355) cũng không tính vào trần, đổi lại không được mang thêm trường nào. */
 function coTran(j) {
   const luuY = JSON.stringify(j?.coverage?.caveats || []).length - 2;
-  return luuY > 200 ? Infinity : JSON.stringify(j).length - luuY;
+  if (luuY > 200) return Infinity;
+  const chiDuong = (j?.boMuc || []).find((b) => b.loai === 'baoGom');
+  if (chiDuong && Object.keys(chiDuong).some((k) => k !== 'loai' && k !== 'cachLay')) return Infinity;
+  const phanChiDuong = chiDuong ? JSON.stringify(chiDuong).length + (j.boMuc.length > 1 ? 1 : '"boMuc":[],'.length) : 0;
+  return JSON.stringify(j).length - luuY - phanChiDuong;
 }
 
 async function get(query) {
@@ -600,6 +605,44 @@ const tang = (chain, level) => (chain || []).find((e) => e.level === level) || n
     check('#3355 ca ngược capDo=phan_nhom không gắn mục baoGom của tầng nhóm (dù nhóm có baoGom)',
       gSub._s === 200 && !('baoGom' in (gSub._j || {})) && !(gSub._j?.boMuc || []).some((b) => b.loai === 'baoGom'),
       { keys: Object.keys(gSub._j || {}) });
+
+    // #3355 (soát gd-hs-code-api 01/01/2027): baoGom là mục minh hoạ, không được đẩy mục nào khác ra boMuc.
+    // Đối chứng trên đủ 1.269 nhóm: bỏ phần baoGom (nội tuyến hoặc dòng chỉ đường) thì phải trùng từng byte với bản gọn dựng không có baoGom (đúng như main).
+    const { taoLatSoTayGon } = require('../lib/notes-gon.js');
+    const { notesCoverage } = require('../lib/notes-coverage.js');
+    let lechMain = 0;
+    let chiDuongThua = 0;
+    const viDuLech = [];
+    for (const h4 of soTayNhom) {
+      const chung = {
+        maMucTieu: h4,
+        st: loadSoTay(h4),
+        fullUrl: `/api/notes?hs=${h4}&full=1`,
+        urlMucBase: `/api/notes?hs=${h4}`,
+        coverageGoc: notesCoverage(h4),
+      };
+      const moi = taoLatSoTayGon(chung);
+      const goc = taoLatSoTayGon({ ...chung, layBaoGom: () => [] });
+      const boBg = { ...moi };
+      delete boBg.baoGom;
+      const chiDuong = (moi.boMuc || []).filter((b) => b.loai === 'baoGom');
+      if (chiDuong.some((b) => Object.keys(b).join(',') !== 'loai,cachLay')) chiDuongThua += 1;
+      if (chiDuong.length) {
+        boBg.boMuc = moi.boMuc.filter((b) => b.loai !== 'baoGom');
+        if (boBg.boMuc.length === 0) delete boBg.boMuc;
+      }
+      if (JSON.stringify(boBg) !== JSON.stringify(goc)) {
+        lechMain += 1;
+        if (viDuLech.length < 5) viDuLech.push(h4);
+      }
+    }
+    const g8482 = (await get({ heading: '8482', gon: '1' }))._j;
+    const g8431 = (await get({ heading: '8431', gon: '1' }))._j;
+    check(`#3355 quét ${soTayNhom.length} nhóm: thêm baoGom không làm mục nào khác rời bản gọn (0 lệch so với bản không baoGom), dòng chỉ đường chỉ có loai + cachLay; 8482 giữ chuGiaiChuongPhan, 8431 giữ phamVi`,
+      lechMain === 0 && chiDuongThua === 0
+      && Array.isArray(g8482?.chuGiaiChuongPhan) && g8482.chuGiaiChuongPhan.length > 0
+      && Boolean(g8431?.phamVi),
+      { lechMain, chiDuongThua, viDuLech, k8482: Object.keys(g8482 || {}), k8431: Object.keys(g8431 || {}) });
   }
 }
 
