@@ -5,8 +5,8 @@ import './test-isolate-data.mjs';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
-const { tenZhOf, cleanTenZhOf, tenZhChaOf, soLuong } = require('../lib/bieu-thue-zh.js');
-const { mapTaxLookup, mapSearchResult } = require('../lib/tax-mapper.js');
+const { tenZhOf, cleanTenZhOf, tenZhChaOf, rawTenZhChaOf, soLuong } = require('../lib/bieu-thue-zh.js');
+const { mapTaxLookup, mapSearchResult, mapTaxPayloadGon } = require('../lib/tax-mapper.js');
 const { searchCandidates } = require('../lib/search-utils.js');
 
 let pass = 0, fail = 0;
@@ -54,6 +54,25 @@ const msr = mapSearchResult({ hs: '85044011', vn: 'Biến tần', cs: '0', zh: '
 check('mapSearchResult nameZh', msr.nameZh === '静止式变流器', JSON.stringify(msr.nameZh));
 const msrCut = mapSearchResult({ hs: '64041190', vn: 'Giày', cs: '0', zh: tenZhOf('640411') }, { mfn: '30' });
 check('mapSearchResult bỏ nameZh bị cắt cụt', msrCut.nameZh === null, JSON.stringify(msrCut.nameZh));
+
+// -- 6. #3233 S4: bỏ nameZhCha và nameZh bị cắt cụt ngay sau dấu phẩy/chấm phẩy --
+check('851590 giữ rawTenZhChaOf nhưng tenZhChaOf trả null (cắt "；用")',
+  /；用$/.test(String(rawTenZhChaOf('851590') || '')) && tenZhChaOf('851590') === null, String(tenZhChaOf('851590')));
+check('tax 85159010 nameZhCha = null và giữ nameZh = 零件',
+  mapTaxLookup('85159010').nameZh === '零件' && mapTaxLookup('85159010').nameZhCha === null);
+check('tax 03027900 ("其他") bỏ nameZhCha cắt cụt ở cả bản đủ và ?gon=1',
+  mapTaxLookup('03027900').nameZhCha === null && !('nameZhCha' in mapTaxPayloadGon(mapTaxLookup('03027900'))));
+check('bỏ tenZhCha cắt cụt sau dấu phẩy/chấm phẩy (854190, 870829, 540822, 730590, 741012, 820520, 030341, 200410)',
+  ['854190', '870829', '540822', '730590', '741012', '820520', '030341', '200410'].every((c) => rawTenZhChaOf(c) != null && tenZhChaOf(c) === null));
+check('bỏ cleanTenZhOf cắt cụt sau dấu phẩy (382711, 520943, 521143, 721640, 262060, 720711, 844314)',
+  ['382711', '520943', '521143', '721640', '262060', '720711', '844314'].every((c) => tenZhOf(c) != null && cleanTenZhOf(c) === null));
+check('không lọc nhầm tên hợp lệ (851519, 300590, 844900, 871190, 040510, 250100)',
+  tenZhChaOf('851519') === '钎焊机器及装置'
+  && /兽医用$/.test(String(tenZhChaOf('300590') || ''))
+  && /帽模$/.test(String(tenZhChaOf('844900') || ''))
+  && /边车$/.test(String(tenZhChaOf('871190') || ''))
+  && /乳酱$/.test(String(tenZhChaOf('040510') || ''))
+  && /海水$/.test(String(tenZhChaOf('250100') || '')));
 
 console.log(`\n${pass}/${pass + fail} pass`);
 if (fail) { console.error(`FAIL ${fail}`); process.exit(1); }
