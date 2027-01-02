@@ -244,6 +244,15 @@ for (const [ten, tu] of [['từ lặp', 'phenol '], ['một từ dài', 'a'], ['
   const dai = tu.repeat(40000); const luc = performance.now(); matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: dai }); doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: dai }).tim([{ cas: '999-99-4', matches: [] }]); const ms = performance.now() - luc;
   kiem(`tên hàng 40.000 lần "${tu.trim()}" (${ten}): ${Math.round(ms)} ms`, ms < 2000);
 }
+{
+  const duyNhat = Array.from({ length: 40000 }, (_, i) => `p${i} ( `).join('');
+  const luc = performance.now();
+  matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: duyNhat });
+  doiChieuHoChat({ hs: '28342990', cay: cay('28342990'), tenHang: duyNhat }).tim([{ cas: '999-99-4', matches: [] }]);
+  const ms = performance.now() - luc;
+  const cuoi = matchHoaChatTheoTenDong({ hs: '29071100', cay: cay('29071100'), tenHang: `${'phenol ( '.repeat(1000)}chì iodua` });
+  kiem(`40.000 đoạn khác nhau có ngoặc (${Math.round(ms)} ms) và đoạn họ ở cuối sau từ lặp vẫn bắt (${cuoi.length} dòng)`, ms < 2000 && cuoi.some((l) => /Phụ lục III/.test(l.nguon)), [ms, cuoi]);
+}
 
 console.log(`test-hoa-chat-ten-dong: ${dat} passed, ${hong} failed`);
 process.exit(hong ? 1 : 0);
