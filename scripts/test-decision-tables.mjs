@@ -3252,7 +3252,7 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
     );
   }
 
-  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (2 ca 8480* và toàn kho 4.912 ca ngoài 8480)
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (3 ca 8480* — #3314 gói 3 thêm 12394/TB-CHQ -> 84802000 agree — và toàn kho ngoài 8480)
   const precedentsMap = require(join(ROOT, 'data', 'precedents.json'));
   let p8480Count = 0;
   let p8480Agree = 0;
@@ -3296,8 +3296,8 @@ console.log('\n== #2958 bảng 8480 (12/12 lá bằng câu chữ, sạch S8/S5, 
     }
   }
   check(
-    '#2958 8480 tiền lệ thật 8480* (2/2 bản ghi 701/TB-TCHQ -> 84804900): 0 lệch mã, 0 over-block',
-    p8480Count === 2 && p8480Agree === 2 && p8480Disagree === 0 && p8480Blocked === 0 && hit701Count === 2,
+    '#2958 8480 tiền lệ thật 8480* (3/3: 2 bản ghi 701/TB-TCHQ -> 84804900 và 12394/TB-CHQ -> 84802000 từ #3314 gói 3): 0 lệch mã, 0 over-block',
+    p8480Count === 3 && p8480Agree === 3 && p8480Disagree === 0 && p8480Blocked === 0 && hit701Count === 2,
     `n=${p8480Count} agree=${p8480Agree} disagree=${p8480Disagree} blocked=${p8480Blocked} hit701=${hit701Count}`
   );
   check(
@@ -3829,8 +3829,8 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     );
   }
 
-  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (15 ca 8471* và toàn kho 5.031 ca ngoài 8471;
-  // #3306 thêm 3 ca 8471*: 10280, 15384, 17694/TB-CHQ — cả 3 ra INSUFFICIENT, không lệch)
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (16 ca 8471* và toàn kho ngoài 8471;
+  // #3306 thêm 3 ca 8471*: 10280, 15384, 17694/TB-CHQ; #3314 gói 3 thêm 5684/TB-CHQ — đều ra INSUFFICIENT, không lệch)
   const precedentsMap8471 = require(join(ROOT, 'data', 'precedents.json'));
   let p8471Count = 0;
   let p8471Agree = 0;
@@ -3883,8 +3883,8 @@ console.log('\n== #2958 bảng 8471 (22/22 lá bằng câu chữ, sạch S8/S5, 
     }
   }
   check(
-    '#2958 8471 tiền lệ thật 8471* (11/15 agree, 0 disagree, 0 over-block, giữ 351/TB-CHQ model trần là INSUFFICIENT)',
-    p8471Count === 15
+    '#2958 8471 tiền lệ thật 8471* (11/16 agree, 0 disagree, 0 over-block, giữ 351/TB-CHQ model trần là INSUFFICIENT; #3314 gói 3 thêm 5684/TB-CHQ)',
+    p8471Count === 16
       && p8471Agree === 11
       && p8471Disagree === 0
       && p8471Blocked === 0
@@ -4154,8 +4154,8 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     );
   }
 
-  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (61 ca 8504* và 4.985 ca ngoài 8504;
-  // #3306 thêm 6 ca 8504*: 16252, 17787, 21132, 21133, 21168, 22272/TB-CHQ)
+  // Kiểm chứng 100 phần trăm tiền lệ TB-TCHQ thật trong data/precedents.json (62 ca 8504* và toàn kho ngoài 8504;
+  // #3306 thêm 6 ca 8504*: 16252, 17787, 21132, 21133, 21168, 22272/TB-CHQ; #3314 gói 3 thêm 1138/TB-TCHQ -> INSUFFICIENT)
   const precedentsMap8504 = require(join(ROOT, 'data', 'precedents.json'));
   let p8504Count = 0;
   let p8504Agree = 0;
@@ -4210,8 +4210,8 @@ console.log('\n== #2958 bảng 8504 chuẩn hóa S8 (72/72 lá, 3 cổng scope/s
     }
   }
   check(
-    '#2958 8504 tiền lệ thật 8504* (61 ca: >=33 agree, 0 disagree, 0 over-block ngoài 2 ca nợ đã biết 16252, 17787/TB-CHQ — #3306, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
-    p8504Count === 61
+    '#2958 8504 tiền lệ thật 8504* (62 ca: >=33 agree, 0 disagree, 0 over-block ngoài 2 ca nợ đã biết 16252, 17787/TB-CHQ — #3306, #3314 gói 3 thêm 1138/TB-TCHQ, 788/TB-TCHQ agree 85042199, 556/TB-TCHQ giữ INSUFFICIENT)',
+    p8504Count === 62
       && p8504Agree >= 33
       && p8504Disagree === 0
       && p8504Blocked === 0
