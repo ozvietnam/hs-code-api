@@ -26,8 +26,9 @@ const KHONG_PHAI_GP_NHAP = [
   '12079990',
   '12122190', '12122920', '12122930',
   '25309090',
-  '44072190', '44072210', '44072290', '44072310', '44072320', '44072390',
+  '44072210', '44072290', '44072310', '44072320', '44072390',
   '44072512', '44072513', '44072519', '44072521',
+  '44072979',
   '01022100', '01031000', '01051190', '01059410', '01059449', '01059499',
   '03063312',
 ];
@@ -66,13 +67,15 @@ for (const hs of GO_XK_HS_LAM_SAN) {
   const m1005 = traThueChoNguoiDoc('10051000', { origin: 'CN' });
   const m0306 = traThueChoNguoiDoc('03063312', { origin: 'CN' });
   const m2530 = traThueChoNguoiDoc('25309090', { origin: 'CN' });
-  const m4407 = traThueChoNguoiDoc('44072190', { origin: 'CN' });
+  const m4407 = traThueChoNguoiDoc('44072310', { origin: 'CN' });
+  const m4407LoaiKhac = traThueChoNguoiDoc('44072999', { origin: 'CN' });
   kiem(
-    '10051000, 03063312, 25309090, 44072190: bỏ requiresLicense nhưng giữ nguyên kiểm dịch/kiểm tra/hợp quy và dòng lưu ý CITES',
+    '10051000, 03063312, 25309090, 44072310, 44072999: bỏ/không bật requiresLicense nhưng giữ nguyên kiểm dịch/kiểm tra/hợp quy và dòng lưu ý CITES',
     m1005.warnings?.requiresQuarantine === true && m1005.warnings?.requiresInspection === true
       && m0306.warnings?.requiresQuarantine === true && m0306.warnings?.requiresInspection === true
       && m2530.warnings?.requiresInspection === true
-      && m4407.warnings?.requiresQuarantine === true
+      && m4407LoaiKhac.warnings?.requiresLicense === false
+      && m4407LoaiKhac.warnings?.requiresQuarantine === true
       && (m4407.policyLines || []).some((l) => l.level === 'NOTICE' && /cites/i.test(l.text || '')),
     JSON.stringify({
       q1005: m1005.warnings?.requiresQuarantine,
@@ -80,7 +83,7 @@ for (const hs of GO_XK_HS_LAM_SAN) {
       q0306: m0306.warnings?.requiresQuarantine,
       i0306: m0306.warnings?.requiresInspection,
       i2530: m2530.warnings?.requiresInspection,
-      q4407: m4407.warnings?.requiresQuarantine,
+      lines4407: (m4407.policyLines || []).map((l) => l.text),
     }),
   );
 }
@@ -169,9 +172,10 @@ for (const hs of GO_XK_HS_LAM_SAN) {
 
 // 4. Ca ngược (bắt buộc giữ requiresLicense === true):
 //    - 01061210, 01061220: có CITES mức BLOCKING (17/2023/TT-BNNPTNT)
-//    - 44072951..44072979: có CITES trong licenseTypes
+//    - 44072110, 44072190 (Swietenia spp.), 44072951, 44072959 (Gonystylus spp.): cả mã là chi CITES trong 17/2023/TT-BNNPTNT
 //    - 84433131, 24022090, 29252100, 36010000, 12112090: có NK / CITES / giấy phép nhập
-for (const hs of ['01061210', '01061220', '44072951', '44072979', '84433131', '24022090', '29252100', '36010000', '12112090']) {
+//    (Gỗ Balau 44072979 chỉ liệt kê 1 loài Shorea falcata & gỗ nhiệt đới Loại khác 44072999 vẫn là NOTICE → requiresLicense=false)
+for (const hs of ['01061210', '01061220', '44072110', '44072190', '44072951', '44072959', '84433131', '24022090', '29252100', '36010000', '12112090']) {
   const full = traThueChoNguoiDoc(hs, { origin: 'CN' });
   const gon = traThueChoNguoiDoc(hs, { origin: 'CN', gon: true });
   kiem(
