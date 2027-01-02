@@ -110,7 +110,7 @@ try {
   // Khẳng định bảo vệ 3 ca thực tế từ kiểm toán độc lập (44111200, 28020000, 27071000)
   const r4411 = mapTaxRecord(taxData['44111200']);
   kiem('Mục 5.1b (44111200 ván sợi gỗ): warnings.summary không gắn nhầm câu hóa chất/CAS và nêu đúng 121/QĐ-BCT',
-    Boolean(r4411?.warnings?.staleEnrichmentDocs?.some((d) => d.code === '2491/QĐ-BCT-2025'))
+    Boolean(r4411?.warnings?.staleEnrichmentDocs?.some((d) => d.code === '2491/QĐ-BCT'))
     && !/hóa chất|mã CAS/i.test(r4411?.warnings?.summary || '')
     && /121\/QĐ-BCT/.test(r4411?.warnings?.summary || '')
     && /41\/2026\/TT-BXD/.test(r4411?.warnings?.summary || ''),
