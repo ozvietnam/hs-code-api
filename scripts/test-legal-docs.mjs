@@ -10,10 +10,10 @@ import { createRequire } from 'module';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
 const {
-  getDocByCode, findDocsByCode, listDocs, enrichLegalCitations,
+  getDocByCode, findDocsByCode, listDocs, enrichLegalCitations, theoSo,
   aliasKeys, parseDocCode, extractDocCodesFromText, vanBanQuanLyFromText,
 } = require('./lib/legal-docs.js');
-const { khoa, trichSoHieu } = require('./lib/plhq-registry.js');
+const { khoa, trichSoHieu, lookup: traSo } = require('./lib/plhq-registry.js');
 
 let passed = 0;
 let failed = 0;
@@ -150,21 +150,17 @@ const plhqRaw = JSON.parse(readFileSync(join(root, 'data', 'plhq-registry.json')
     datedCodes.size >= 800 && lechNam.length === 0,
     JSON.stringify({ totalDated: datedCodes.size, lechNam: lechNam.slice(0, 10) }));
 }
-const plhqNguonA = new Map();
 const plhqTatCa = new Map();
 for (const d of plhqRaw.documents || []) {
   if (d.soHieu) {
     plhqTatCa.set(khoa(d.soHieu), d);
-    if (d.bacNguon === 'A') plhqNguonA.set(khoa(d.soHieu), d);
   }
 }
 for (const d of plhqRaw.documents || []) {
   for (const s of d.soHieuKhac || []) {
     if (!plhqTatCa.has(khoa(s))) plhqTatCa.set(khoa(s), d);
-    if (d.bacNguon === 'A' && !plhqNguonA.has(khoa(s))) plhqNguonA.set(khoa(s), d);
   }
 }
-const TRANG_THAI_KHONG_ACTIVE = new Set(['HET_HIEU_LUC', 'HET_HIEU_LUC_MOT_PHAN', 'TAM_NGUNG_HIEU_LUC']);
 
 function timBanGhiSo(key, doc, regMap) {
   const raw = doc?.code || key;
@@ -178,62 +174,50 @@ function timBanGhiSo(key, doc, regMap) {
   return { regDoc: null, matchMode: null };
 }
 
-function timActiveLechNguonA(documentsMap, regNguonAMap, regTatCaMap = plhqTatCa) {
-  let soKhopTrucTiepA = 0;
-  let soKhopTrucTiepTatCa = 0;
+// Tình trạng người đọc nhận là `theoSo(doc).status`: tệp là ảnh chụp ngày soát, sổ đồng bộ hằng ngày. `nhan` thay được để thử chính phép đối chiếu này.
+const NANG_SO = { HET_HIEU_LUC_MOT_PHAN: 1, TAM_NGUNG_HIEU_LUC: 2, HET_HIEU_LUC: 2 };
+const NANG_NHAN = { AMENDED: 1, REPLACED: 2, EXPIRED: 2 };
+function doiChieuSo(documentsMap, regMap, nhan = (doc) => theoSo(doc).status) {
+  let soKhopTrucTiep = 0;
   let soKhopHauToMe = 0;
-  let soKhopNguonADaDoiChieu = 0;
-  let soChoPdfBacA = 0;
+  const choDoiChieu = [];
   const lech = [];
   const thieuDauDoiChieu = [];
   const lechDauDoiChieu = [];
   const thieuNgayHieuLuc = [];
   for (const [key, doc] of Object.entries(documentsMap || {})) {
-    const directA = regNguonAMap.get(khoa(doc.code || key));
-    if (directA) soKhopTrucTiepA += 1;
-
-    const { regDoc, matchMode } = timBanGhiSo(key, doc, regTatCaMap);
-    if (matchMode === 'DIRECT_KHOA') soKhopTrucTiepTatCa += 1;
+    const { regDoc, matchMode } = timBanGhiSo(key, doc, regMap);
+    if (matchMode === 'DIRECT_KHOA') soKhopTrucTiep += 1;
     else if (matchMode === 'PARENT_DOC') soKhopHauToMe += 1;
 
     const daDoiChieu = Boolean(regDoc && regDoc.bacNguon === 'A' && (regDoc.hieuLucDaDoiChieu === true || regDoc.xacMinh?.hieuLucDaDoiChieu === true));
-    if (daDoiChieu) soKhopNguonADaDoiChieu += 1;
-    else if (regDoc) soChoPdfBacA += 1;
+    if (regDoc && !daDoiChieu) choDoiChieu.push(key);
 
-    if (regDoc && regDoc.bacNguon === 'A' && doc.status === 'ACTIVE' && TRANG_THAI_KHONG_ACTIVE.has(regDoc.tinhTrang)) {
-      lech.push({ key, legalStatus: doc.status, regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang });
+    const nangSo = NANG_SO[regDoc?.tinhTrang] || 0;
+    const nangNhan = NANG_NHAN[nhan(doc)] || 0;
+    if (regDoc && regDoc.bacNguon === 'A' && nangSo > nangNhan) {
+      lech.push({ key, legalStatus: nhan(doc), regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang });
     }
     const vc = doc.validityCheck;
     if (!vc || !vc.checkedAt || !['NGUON_A_VERIFIED', 'PENDING_PRIMARY_PDF'].includes(vc.basis)) {
       thieuDauDoiChieu.push(key);
     } else if (regDoc) {
-      const kyVongBasis = daDoiChieu ? 'NGUON_A_VERIFIED' : 'PENDING_PRIMARY_PDF';
+      // Dấu ghi tình trạng ngày soát. Sổ chuyển sang nặng hơn sau ngày ấy thì dấu cũ là đúng, miễn người đọc đã nhận tình trạng mới; mọi kiểu lệch khác, và dấu khai đã đối chiếu mà sổ chưa, là sai.
+      const soVuaDoi = nangSo > (NANG_SO[vc.registryStatus] || 0) && nangNhan >= nangSo;
       if (
-        vc.basis !== kyVongBasis
-        || vc.registryStatus !== regDoc.tinhTrang
+        (vc.basis === 'NGUON_A_VERIFIED' && !daDoiChieu)
+        || (vc.registryStatus !== regDoc.tinhTrang && !soVuaDoi && vc.registryStatus !== 'CHUA_XAC_MINH')
         || vc.registrySoHieu !== regDoc.soHieu
         || vc.matchMode !== matchMode
       ) {
-        lechDauDoiChieu.push({ key, vc, kyVongBasis, regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang, matchMode });
+        lechDauDoiChieu.push({ key, vc, daDoiChieu, regSoHieu: regDoc.soHieu, regTinhTrang: regDoc.tinhTrang, matchMode });
       }
     }
     if (!doc.issuedDate || !doc.effectiveDate) {
       thieuNgayHieuLuc.push(key);
     }
   }
-  return {
-    soKhopNguonA: soKhopTrucTiepA,
-    soKhopTrucTiepA,
-    soKhopTrucTiepTatCa,
-    soKhopHauToMe,
-    soKhopNguonADaDoiChieu,
-    soChoPdfBacA,
-    soDoiChieuDu: soKhopNguonADaDoiChieu + soChoPdfBacA,
-    lech,
-    thieuDauDoiChieu,
-    lechDauDoiChieu,
-    thieuNgayHieuLuc,
-  };
+  return { soKhopTrucTiep, soKhopHauToMe, choDoiChieu, lech, thieuDauDoiChieu, lechDauDoiChieu, thieuNgayHieuLuc };
 }
 
 assert('legal-docs.json giữ đủ total=113, 113 mục tài liệu và validitySummary khớp 113/113 (#3123 A2)',
@@ -247,44 +231,52 @@ assert('legal-docs.json giữ đủ total=113, 113 mục tài liệu và validit
   && idx.validitySummary?.pendingPrimaryPdf === 5,
   JSON.stringify({ total: idx.total, docs: docs.length, version: idx.version, validitySummary: idx.validitySummary }));
 
-const kqDoiChieu = timActiveLechNguonA(idx.documents, plhqNguonA, plhqTatCa);
-assert('đối chiếu chéo đủ 113/113 văn bản với plhq-registry.json (64 trực tiếp gồm 63 Nguồn A và 1 Nguồn B 9981/QD-BCA + 49 hậu tố/mẹ: 108 Nguồn A đã đối chiếu + 5 chờ PDF bậc A), 0 lệch ACTIVE, 0 lệch validityCheck',
-  kqDoiChieu.soKhopTrucTiepA === 63
-  && kqDoiChieu.soKhopTrucTiepTatCa === 64
-  && kqDoiChieu.soKhopHauToMe === 49
-  && kqDoiChieu.soKhopTrucTiepTatCa + kqDoiChieu.soKhopHauToMe === 113
-  && kqDoiChieu.soKhopNguonADaDoiChieu === 108
-  && kqDoiChieu.soChoPdfBacA === 5
-  && kqDoiChieu.soDoiChieuDu === 113
+const CHO_PDF_BAC_A = ['6266/QD-BCA', '6266/QD-BCA 2023', '9981/QD-BCA', '9981/QD-BCA 2019', '2284/QD-BKHCN'];
+const kqDoiChieu = doiChieuSo(idx.documents, plhqTatCa);
+assert(`đối chiếu chéo đủ ${docs.length} văn bản với plhq-registry.json (${kqDoiChieu.soKhopTrucTiep} trực tiếp + ${kqDoiChieu.soKhopHauToMe} hậu tố/mẹ), chỉ các mục đã biết còn chờ đối chiếu; người đọc nhận đúng tình trạng của sổ, 0 lệch validityCheck`,
+  kqDoiChieu.soKhopTrucTiep > 0 && kqDoiChieu.soKhopHauToMe > 0
+  && kqDoiChieu.soKhopTrucTiep + kqDoiChieu.soKhopHauToMe === docs.length
+  && kqDoiChieu.choDoiChieu.every((k) => CHO_PDF_BAC_A.includes(k))
   && kqDoiChieu.lech.length === 0
   && kqDoiChieu.thieuDauDoiChieu.length === 0
   && kqDoiChieu.lechDauDoiChieu.length === 0
   && kqDoiChieu.thieuNgayHieuLuc.length === 0,
   JSON.stringify(kqDoiChieu));
 
+// Tệp ghi ACTIVE cho năm văn bản sổ đã ghi hết hiệu lực: phép đối chiếu phải bắt được khi đọc thẳng tệp, và người đọc phải nhận đúng tình trạng của sổ.
+const HET_THEO_SO = ['01/2024/TT-BNNPTNT', '69/2018/ND-CP', '1182/2021/QD-BCT', '01/2024/FT-BNNPTNT', '1182/QD-BCT-PL1-2021'];
 const giaLapLech = {
   ...idx.documents,
-  '01/2024/TT-BNNPTNT': { ...idx.documents['01/2024/TT-BNNPTNT'], status: 'ACTIVE' },
-  '69/2018/ND-CP': { ...idx.documents['69/2018/ND-CP'], status: 'ACTIVE' },
-  '1182/2021/QD-BCT': { ...idx.documents['1182/2021/QD-BCT'], status: 'ACTIVE' },
-  '01/2024/FT-BNNPTNT': { ...idx.documents['01/2024/FT-BNNPTNT'], status: 'ACTIVE' },
+  ...Object.fromEntries(HET_THEO_SO.map((k) => [k, { ...idx.documents[k], status: 'ACTIVE' }])),
   '1182/QD-BCT-PL1-2021': { ...idx.documents['1182/QD-BCT-PL1-2021'], status: 'ACTIVE', validityCheck: null },
   '6266/QD-BCA': {
     ...idx.documents['6266/QD-BCA'],
     validityCheck: { ...idx.documents['6266/QD-BCA'].validityCheck, basis: 'NGUON_A_VERIFIED' },
   },
 };
-const kqGiaLap = timActiveLechNguonA(giaLapLech, plhqNguonA, plhqTatCa);
-assert('CA NGƯỢC đối chiếu chéo (khóa hậu tố phụ lục, thiếu validityCheck và khai khống NGUON_A_VERIFIED trên 6266/QD-BCA): bắt đủ 5 lỗi ACTIVE, 1 lỗi thiếu dấu và 1 lỗi lệch basis',
-  kqGiaLap.lech.length === 5
-  && kqGiaLap.lech.some((x) => x.key === '01/2024/TT-BNNPTNT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
-  && kqGiaLap.lech.some((x) => x.key === '69/2018/ND-CP' && x.regTinhTrang === 'HET_HIEU_LUC')
-  && kqGiaLap.lech.some((x) => x.key === '1182/2021/QD-BCT' && x.regSoHieu === '1182/QĐ-BCT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
-  && kqGiaLap.lech.some((x) => x.key === '01/2024/FT-BNNPTNT' && x.regSoHieu === '01/2024/TT-BNNPTNT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
-  && kqGiaLap.lech.some((x) => x.key === '1182/QD-BCT-PL1-2021' && x.regSoHieu === '1182/QĐ-BCT' && x.regTinhTrang === 'HET_HIEU_LUC_MOT_PHAN')
+const soChuaDoiChieu6266 = new Map(plhqTatCa).set(khoa('6266/QĐ-BCA'), { ...plhqTatCa.get(khoa('6266/QĐ-BCA')), hieuLucDaDoiChieu: false, xacMinh: { hieuLucDaDoiChieu: false } });
+const theoTep = (ds) => doiChieuSo(ds, soChuaDoiChieu6266, (doc) => doc.status);
+const kqGiaLap = theoTep(giaLapLech);
+const lechSan = theoTep(idx.documents).lech.map((x) => x.key);
+assert('CA NGƯỢC đối chiếu chéo (khóa hậu tố phụ lục, thiếu validityCheck và khai khống NGUON_A_VERIFIED trên 6266/QD-BCA): đọc thẳng tệp thì bắt đủ 5 lỗi ACTIVE, 1 lỗi thiếu dấu và 1 lỗi lệch basis',
+  JSON.stringify(kqGiaLap.lech.map((x) => x.key).filter((k) => !lechSan.includes(k)).sort()) === JSON.stringify([...HET_THEO_SO].sort())
+  && kqGiaLap.lech.some((x) => x.key === '1182/QD-BCT-PL1-2021' && x.regSoHieu === '1182/QĐ-BCT')
+  && kqGiaLap.lech.some((x) => x.key === '01/2024/FT-BNNPTNT' && x.regSoHieu === '01/2024/TT-BNNPTNT')
   && kqGiaLap.thieuDauDoiChieu.includes('1182/QD-BCT-PL1-2021')
-  && kqGiaLap.lechDauDoiChieu.some((x) => x.key === '6266/QD-BCA' && x.kyVongBasis === 'PENDING_PRIMARY_PDF'),
+  && kqGiaLap.lechDauDoiChieu.some((x) => x.key === '6266/QD-BCA'),
   JSON.stringify({ lech: kqGiaLap.lech, thieuDau: kqGiaLap.thieuDauDoiChieu, lechDau: kqGiaLap.lechDauDoiChieu }));
+assert('năm văn bản ấy: người đọc nhận hết hiệu lực một phần hoặc hết hẳn theo sổ, dù tệp còn ghi ACTIVE; mục đã hết trong tệp thì sổ không đưa về nhẹ hơn',
+  doiChieuSo(giaLapLech, plhqTatCa).lech.length === 0
+  && theoSo(giaLapLech['69/2018/ND-CP']).status === 'EXPIRED'
+  && ['AMENDED', 'EXPIRED'].includes(theoSo(giaLapLech['01/2024/TT-BNNPTNT']).status)
+  && ['EXPIRED', 'REPLACED'].every((status) => ['01/2024/TT-BNNPTNT', '33/2025/TT-BCT'].every((k) => theoSo({ ...idx.documents[k], status }).status === status)),
+  JSON.stringify(HET_THEO_SO.map((k) => [k, theoSo(giaLapLech[k]).status])));
+// Coi như tệp ghi ACTIVE cho mọi mục: "hết một phần" không được thành "hết hẳn" (người đọc bỏ cả văn bản còn phải theo).
+const BAC_SO = { HET_HIEU_LUC_MOT_PHAN: 'AMENDED', HET_HIEU_LUC: 'EXPIRED', TAM_NGUNG_HIEU_LUC: 'EXPIRED' };
+const bacNhan = Object.entries(idx.documents).map(([k, doc]) => { const xm = timBanGhiSo(k, doc, plhqTatCa).regDoc?.xacMinh; const mong = (xm?.muc === 'NGUON_A' && xm.hieuLucDaDoiChieu && BAC_SO[traSo(doc.code || k)?.tinhTrang]) || 'ACTIVE'; return [k, theoSo({ ...doc, status: 'ACTIVE' }).status, mong]; });
+assert('người đọc nhận đúng bậc của sổ ở từng văn bản: hết một phần là AMENDED, hết hẳn là EXPIRED',
+  ['AMENDED', 'EXPIRED', 'ACTIVE'].every((b) => bacNhan.some(([, , mong]) => mong === b)) && bacNhan.every(([, nhan, mong]) => nhan === mong),
+  JSON.stringify(bacNhan.filter(([, nhan, mong]) => nhan !== mong)));
 
 const doc01 = idx.documents['01/2024/TT-BNNPTNT'];
 assert('01/2024/TT-BNNPTNT và 3 khóa typo toàn văn bản mang status=AMENDED kèm note đối chiếu Nguồn A (TT 18/2024, TT 27/2026)',
@@ -318,7 +310,7 @@ assert('1182/QD-BCT, 1182/2021/QD-BCT, 1182/QD-BCT-PL1 và 1182/QD-BCT-PL1-2021 
   }));
 
 assert('5 mục chờ PDF bậc A (6266, 9981 QĐ-BCA và 2284 QĐ-BKHCN) gắn trung thực basis=PENDING_PRIMARY_PDF kèm blockerCode (tuân thủ Q4)',
-  ['6266/QD-BCA', '6266/QD-BCA 2023', '9981/QD-BCA', '9981/QD-BCA 2019', '2284/QD-BKHCN'].every((k) => {
+  CHO_PDF_BAC_A.every((k) => {
     const vc = idx.documents[k]?.validityCheck;
     return vc?.basis === 'PENDING_PRIMARY_PDF' && Boolean(vc?.blockerCode);
   }),
