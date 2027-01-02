@@ -43,6 +43,7 @@ for (const g of Object.values(loadBvmtData().groups)) {
     const dat = cu.validUntil === '2026-12-31' && nen(sau) && (k
       ? k.from === from && k.to === to && dau.rateValue === k.rateValue && dau.rateValue === 0 && dau.validUntil === to && dau.legalBasis[0] === so && dau.noteVi.includes(so) && dau.noteVi.includes(vn(to)) && cu.noteVi === dau.noteVi && !dau.noteVi.includes('nếu chưa có văn bản')
         && dau.legalBasisTextVi.endsWith(`(${k.rateDisplay} đến hết ${vn(to)})`) && cuoi.rateValue === k.rateValue && bv(hs, giaoThua).rateValue === k.rateValue && sau.expiredTemporaryTo === to
+        && sau.noteVi.includes(`từ ${vn(het)} trở đi`) && !sau.noteVi.includes('từ 01/01/2027 trở đi')
       : nen(dau) && dau.noteVi.includes('từ 01/01/2027 trở đi'));
     if (!dat) saiBv.push([hs, dau, sau.noteVi]);
   }
