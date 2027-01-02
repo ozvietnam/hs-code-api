@@ -13,7 +13,7 @@
 1. **#3442, bỏ câu dẫn phụ lục đã bị bãi bỏ.** Bàn giao 28/12 ghi: 1.657 mã dẫn sai từ 01/01; QT chưa soát sau #3454.
 2. **#3440, nhận gói sổ văn bản mới.** Mở đường cho sổ mới (13 mã gạo); QT chưa soát sau #3454.
 
-## 3. PR đang mở (20, soát 02/01)
+## 3. PR đang mở (19, chưa kể PR này #3469)
 
 | PR | Nội dung | Tình trạng |
 |---|---|---|
@@ -22,7 +22,7 @@
 | #3470, #3471 | Sau #3454: miễn thủy sản 52/2026; tốc độ `"phenol ("` (23 ms) | `mac-agy` vừa mở, đã soát `oz-pr-auditor`, chờ CI |
 | #3462 | "Bao gồm" trong `/api/notes?gon=1` (#3355) | 0 mục mất/1.269 nhóm, CI xanh (`32.378`) |
 | #3445, #3446, #3450, #3452 | Bộ lọc 84213990, giống gia súc, mẫu 8311, cỡ ren | Đã soát `oz-pr-auditor`, chờ QT |
-| #3461 | Hàng đã qua sử dụng thôi báo xanh | Chờ soát/ký |
+| #3461 | Hàng đã qua sử dụng thôi báo xanh | gd đã soát ĐẠT (01/01), chờ QT |
 | #3464–#3468 | Đầu ra `/api/tax`, thuế BVMT, Cloudflare, TB-CHQ đợt 3 | `5060-agy` báo soát ĐẠT, chờ gd/QT |
 | #3447 | Phế liệu | `gd` xin chưa ký, trộn lại `main` + hợp sổ mới |
 | #3448 | Câu tóm tắt chính sách | Nháp |
@@ -33,7 +33,7 @@
 ## 4. Chờ người
 
 - **QT:** soát #3442, #3440 và hàng PR mục 3; gỡ `HS_BONG_TRI_THUC_E_A=shadow` trên `.120` (#3230).
-- **Dev:** đầu mới #3447 rồi gỡ #3449 (kèm `12/2018/TT-BCT` → `EXPIRED` để nạp `52/2026` `CON_HIEU_LUC`); `ozplugin` lo ca test vắt 0 giờ cho #3458.
+- **Dev:** đầu mới #3447 rồi gỡ #3449 (kèm `12/2018/TT-BCT` → `EXPIRED` để nạp `52/2026` `CON_HIEU_LUC`); ca test vắt 0 giờ #3458 (QT báo 02/01 phiên `ozplugin` đã nhận).
 - **CEO:** hạn mức AI bài đo tìm nhóm chữ Trung (#3355, 480 lượt); phần "bao gồm" vào lời nhắc làm riêng (#3361 đóng).
 - **Hải quan / Bóng:** 35 ô nét + 22 TB ([tờ đọc](giao-viec/so-tay/xac-nhan-net/to-doc-nguoi-hai-quan.md)); giữ `HS_BONG_PHEU_7_KENH=shadow` tới 15/01/2027 (#3316).
 
