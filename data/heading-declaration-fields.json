@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-25",
+  "version": "2026-12-28",
   "generatedBy": "scripts/build-heading-declaration-fields.mjs",
   "stats": {
-    "headings": 351,
-    "mappedTemplates": 351,
+    "headings": 352,
+    "mappedTemplates": 352,
     "chapterFallback": 0,
     "hsOverrides": 141
   },
@@ -2888,6 +2888,24 @@
       "noteVi": "Ổ khóa, khóa móc và chìa bằng kim loại — vật liệu, công dụng (khóa móc/cửa/xe/nội thất/chìa rời); kích thước, model và nguồn điện (nếu là khóa điện) khi có",
       "subcodeCount": 9,
       "sampleHs": "83011000"
+    },
+    "8311": {
+      "chapter": "83",
+      "titleVi": "Que hàn/dây hàn có bọc hoặc có lõi chất trợ dung",
+      "template": "weldingConsumable",
+      "required": [
+        "material",
+        "form",
+        "application"
+      ],
+      "recommended": [
+        "dimensions",
+        "steelGrade",
+        "modelNumber"
+      ],
+      "noteVi": "Que hàn/dây hàn có bọc hoặc có lõi chất trợ dung — kim loại/thành phần hợp kim (vd C, Cr), dạng (cuộn/que/tấm/ống), công dụng (hàn hồ quang/hàn hơi/hàn thiếc/phun kim loại); kích thước, mác thép/hợp kim, model nếu có",
+      "subcodeCount": 10,
+      "sampleHs": "83111010"
     },
     "8401": {
       "chapter": "84",
