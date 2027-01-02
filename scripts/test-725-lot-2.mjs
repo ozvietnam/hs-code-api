@@ -35,7 +35,8 @@ for (const k of Object.keys(gemini)) if (typeof gemini[k] === 'function' && k !=
 const describeHandler = require('../api/describe.js');
 const classifyHandler = require('../api/classify.js');
 const { validateDeclaration, normalizeDeclaration, nhanHieuMauThuan, mucTheoDiem, tuAnhThuong } = require('../lib/declaration-validator');
-const { phatHienTruong, timMaHang } = require('../lib/truong-dac-thu');
+const { phatHienTruong, timMaHang, laCoRen } = require('../lib/truong-dac-thu');
+const { plausibleValue } = require('../lib/extract-specs');
 const { composeWithMeta, tyLeLapY } = require('../lib/describe-compose');
 const { getDeclarationFieldSpec } = require('../lib/compliance-data');
 const { docAcfta } = require('../lib/acfta');
@@ -112,6 +113,47 @@ const dem = (s, sub) => String(s).split(sub).length - 1;
   const dai = 'Bộ nguồn chuyển mạch công nghiệp loại gắn thanh ray DIN có bảo vệ quá áp quá dòng ngắn mạch và quá nhiệt dùng cho tủ điều khiển dây chuyền chiết rót đóng nắp chai nhựa tự động';
   const j2 = await describe({ hsCode: '85044090', productName: dai, origin: 'CN', condition: 'Mới 100%', technicalSpec: 'Điện áp ra: 24VDC; Dòng: 5A' });
   check('#36 thông số không có trong tên hàng mà bị cắt hết → vẫn SPEC_DROPPED', !/24VDC/.test(j2.customsDescription) ? codes(j2).includes('SPEC_DROPPED') : !codes(j2).includes('SPEC_DROPPED'), { d: j2.customsDescription, c: codes(j2) });
+}
+
+// ═══ #2957. Cỡ ren & phân số inch không bị nhận nhầm là model/screenSize ═══════════════════════════
+{
+  const coRen = ['PT1/4', 'G1/4', 'PT1/4/G1/4', 'R1/2', 'Rc3/4', 'Rp1/2', 'NPT1/4', 'NPT3/8', 'BSP1/2', 'BSPT1/4', 'UNF1/4', 'UNC3/8', 'PT 1/4', 'G 1/2'];
+  for (const tok of coRen) {
+    check(`#2957 CA BAY: timMaHang("${tok}") === null`, timMaHang(`Van khí nén ren ${tok}`) === null, timMaHang(`Van khí nén ren ${tok}`));
+  }
+  check('#2957 kết hợp: có cỡ ren lẫn model thật → giữ model thật AR2000',
+    timMaHang('Chạc chia 3 khí nén (PT1/4/G1/4) AR2000') === 'AR2000',
+    timMaHang('Chạc chia 3 khí nén (PT1/4/G1/4) AR2000'));
+  for (const [mota, kyVong] of [['Cảm biến nhiệt độ PT100', 'PT100'], ['Bộ điều áp AR2000', 'AR2000'], ['Van điện từ VT-0812', 'VT-0812'], ['PLC S7-1200', 'S7-1200']]) {
+    check(`#2957 CA THUAN: "${mota}" vẫn giữ model "${kyVong}"`, timMaHang(mota) === kyVong, timMaHang(mota));
+  }
+  check('#2957 laCoRen: bắt đủ các cỡ ren chuẩn, không bắt nhầm model thật',
+    ['PT1/4', 'G1/4', 'PT1/4/G1/4', 'PT1/4xG1/4', 'G1/4-A', 'R1/2', 'Rc3/4', 'NPT1/4', 'BSP1/2', 'UNF1/4', '10-32 UNF', 'PT 1/4', '1/4" NPT', 'M16x10mm', 'M 8x1.25', 'PN16', 'DN15'].every((x) => laCoRen(x))
+      && ['PT100', 'M250', 'AR2000', 'SC 32x100', 'VT-0812', 'S7-1200'].every((x) => !laCoRen(x)));
+  // #2957 ReDoS 40.000 ký tự (< 50 ms cho mọi đầu vào quái)
+  {
+    const quai = ['.'.repeat(40000) + '1x', 'pt' + ' '.repeat(40000) + 'x', '1/4' + ' '.repeat(40000) + 'x', 'PT1/4' + '/PT1/4'.repeat(6667)];
+    const t0 = performance.now();
+    for (const s of quai) { laCoRen(s); timMaHang(s); plausibleValue('modelNumber', s); phatHienTruong({ key: 'dimensions' }, { tenHang: s }); }
+    const ms = performance.now() - t0;
+    check(`#2957 ReDoS 40.000 ký tự: laCoRen + timMaHang + plausibleValue + dimensions < 50 ms (${ms.toFixed(1)} ms)`, ms < 50, { ms });
+  }
+  const dim = phatHienTruong({ key: 'dimensions' }, { tenHang: 'Chạc chia 3 khí nén bằng sắt đã ren 1/4" (PT1/4/G1/4)' });
+  check('#2957 dimensions: "1/4\\"" đọc đúng "1/4\\"", không cắt thành "4\\""', dim.co === true && dim.giaTri === '1/4"', dim);
+  const dimMixed = phatHienTruong({ key: 'dimensions' }, { tenHang: 'Ống nối ren 1-1/2" bằng thép' });
+  check('#2957 dimensions: hỗn số inch "1-1/2\\"" đọc đúng "1-1/2\\""', dimMixed.co === true && dimMixed.giaTri === '1-1/2"', dimMixed);
+  const scr = phatHienTruong({ key: 'screenSize' }, { tenHang: 'Chạc chia 3 khí nén bằng sắt đã ren 1/4" (PT1/4/G1/4)' });
+  check('#2957 screenSize: "1/4\\"" không nhận nhầm là "4\\""', scr.co === false && scr.giaTri === null, scr);
+  const dVan = normalizeDeclaration({
+    tenHang: 'Xi lanh khí nén ren PT1/4, đường kính 32mm, hành trình 50mm, áp suất 0.8MPa',
+    xuatXu: 'CN',
+    donViTinh: 'cái',
+    tinhTrang: 'Mới 100%',
+  });
+  const vVan = validateDeclaration(dVan, '84123100', {});
+  check('#2957 84123100 ren PT1/4 (thiếu model thật) vẫn báo MISSING_MODELNUMBER',
+    vVan.missingRequired.includes('chapterSpecific.modelNumber') && vVan.warnings.some((w) => w.code === 'MISSING_MODELNUMBER'),
+    { missingRequired: vVan.missingRequired, warnings: vVan.warnings.map((w) => w.code) });
 }
 
 // ═══ 37. Cùng điểm cùng mức ═════════════════════════════════════════════════════════════════════════

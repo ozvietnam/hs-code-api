@@ -149,5 +149,11 @@ check('hsCode 9004: OCR bỏ 关于我们/包邮, giữ 镜框材质：金属', 
 check('hsCode 9004: 功能 không sinh machineFunction/applianceFunction; 镜片功能 → misc', !(r12._j?.attributes || []).some((a) => /Function$/.test(a.key)) && (lastUser?.sources || []).find((s) => s.id === 'misc')?.text.includes('镜片功能：防蓝光'), JSON.stringify(r12._j?.attributes?.map((a) => a.key)));
 check('hsCode 9004: trả extraction filter (stats + dropped ≤30 + miscLabels)', r12._j?.filter?.source === 'heading' && r12._j.filter.stats.specsIn === 8 && r12._j.filter.dropped.length >= 3 && r12._j.filter.dropped.length <= 30 && r12._j.filter.miscLabels.includes('镜片功能'), JSON.stringify(r12._j?.filter));
 
+// ── #2957: cỡ ren (PT1/4, G1/4, NPT3/8...) không được nhận làm modelNumber / partNumber ──
+llmReply = { attributes: [{ key: 'modelNumber', valueVi: 'PT1/4', sourceId: 'specs', evidenceText: '型号：PT1/4' }] };
+const r13 = await extract({ specsZh: [{ key: '型号', value: 'PT1/4' }, { key: '规格', value: 'G1/4' }], needKeys: ['modelNumber'] });
+const m13 = (r13._j?.attributes || []).find((a) => a.key === 'modelNumber' && a.valueVi);
+check('#2957 cỡ ren "PT1/4" bị chặn khỏi modelNumber (cả từ điển lẫn AI)', !m13, JSON.stringify(r13._j?.attributes));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

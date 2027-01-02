@@ -1066,6 +1066,11 @@ check('#324 nhóm khác: hành vi cũ giữ nguyên (thông số có thể bị 
     // Nơi in cho người đọc nói mã 28012000 (iot) là "cần chuyên viên kiểm"; lời nhắc AI giữ cờ và mức trong máy (#3229).
     const { nhac: nhacIot } = await chay(describeProduct, { hsCode: '28012000', productName: 'Iot công nghiệp' }, { tenHang: 'Iot công nghiệp' });
     check('#3229 lời nhắc /api/describe của 28012000 giữ mức trong máy: requiresLicense true, severity HIGH', /"requiresLicense":\s*true/.test(nhacIot) && /"severity":\s*"HIGH"/.test(nhacIot), nhacIot.match(/"(?:requires\w+|severity)":[^,]*/g));
+    // #2957: cỡ ren PT1/4/G1/4 không phải modelNumber; ren 1/4" giữ nguyên "1/4\"" trong dimensions, không cắt thành "4\"".
+    const ren2957 = await chay(describeProduct, { hsCode: '73079990', productName: 'Chạc chia 3 khí nén bằng sắt đã ren 1/4" (PT1/4/G1/4)' }, { tenHang: 'Chạc chia 3 khí nén bằng sắt đã ren 1/4"', loaiHang: 'Chạc chia 3 khí nén' });
+    check('#2957 cỡ ren PT1/4/G1/4 không chui vào modelNumber; dimensions giữ "1/4\\"" thay vì "4\\""',
+      !ren2957.j.declaration.chapterSpecific?.modelNumber && ren2957.j.declaration.chapterSpecific?.dimensions === '1/4"',
+      JSON.stringify(ren2957.j.declaration.chapterSpecific));
   } finally {
     llmTier.callLLMJson = goc;
   }

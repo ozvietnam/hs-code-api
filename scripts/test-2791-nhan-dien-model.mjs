@@ -177,6 +177,16 @@ console.log('5. Ca ngược / bẫy chống dương tính giả khi cờ BẬT')
     'Hàng xuất mã kho 01',
     'Hàng nhập mã bill 123456',
     'Hàng khai mã 84123100, xi lanh khí nén',
+    'Van khí nén model PT1/4',
+    'Van khí nén model PT 1/4',
+    'Đầu nối thủy lực type G1/2',
+    'Cút nối khí nén mã NPT1/4',
+    'Đầu nối ren BSP1/2 model PT1/4/G1/4',
+    'Van khí nén model 1-1/2 NPT',
+    'Van khí nén model 3/16 NPT',
+    'Van khí nén model 1/4-18 NPT',
+    'Van khí nén model 1/4-20 UNC',
+    'Bu lông model M 8x1.25',
   ];
   for (const text of caBay) {
     const got = timMaHang(text);
