@@ -786,9 +786,22 @@ const mfnNenXangSo = Number(recXang?.mfn);
   const KD = 'Động vật, sản phẩm động vật trên cạn phải kiểm dịch (01/2024/TT-BNNPTNT M1)';
   const chup = (t) => withFakeNow(t, () => ({ kd: getProcedureByCode('kiem-dich-dong-vat'), cam: getProcedureByCode('cam-nhap-khau'), soat: policyBasisReview(KD).items[0].replacedBy.map((x) => x.code).join(), lo: JSON.stringify([listProcedures(), regimeSummary()]).includes('doiTu'), bang: traThueChoNguoiDoc('02011000', { origin: 'CN' }).legalDocs.map((x) => x.code), nhac: JSON.stringify(mapTaxLookup('02011000').warnings) }));
   const truoc = await chup(T_TRUOC); const sau = await chup(T_SAU);
-  check('Tầng 8: giây cuối 31/12/2026 thẻ kiểm dịch động vật và khung vẫn dẫn 01/2026/TT-BNNMT', /TT 01\/2026\/TT-BNNMT/.test(truoc.kd.legalBasis) && !/52\/2026/.test(truoc.kd.legalBasis) && truoc.soat === '01/2026/TT-BNNMT', truoc);
+  const mienSau = (sau.kd.exemptions || []).join('\n');
+  check('Tầng 8: giây cuối 31/12/2026 thẻ kiểm dịch động vật và khung vẫn dẫn 01/2026/TT-BNNMT', /TT 01\/2026\/TT-BNNMT/.test(truoc.kd.legalBasis) && !/52\/2026/.test(truoc.kd.legalBasis) && truoc.soat === '01/2026/TT-BNNMT' && truoc.kd.exemptions.length === 1 && /chế biến sâu/.test(truoc.kd.exemptions[0]), truoc);
   check('Tầng 8: 0 giờ 01/01/2027 chuyển sang 52/2026/TT-BNNMT, kể cả bảng văn bản của mã thịt bò 02011000; không còn dẫn 01/2026, 03/2026/TT-BNNMT', /TT 52\/2026\/TT-BNNMT/.test(sau.kd.legalBasis) && !/0[13]\/2026\/TT-BNNMT/.test(sau.kd.legalBasis) && sau.soat === '52/2026/TT-BNNMT' && sau.bang.includes('52/2026/TT-BNNMT') && !sau.bang.some((x) => /^0[13]\/2026\/TT-BNNMT$/.test(x)), [sau.kd.legalBasis, sau.soat, sau.bang]);
   check('Tầng 8: ghi chú thủy sản kể đủ động vật sống và sản phẩm theo Phụ lục II, có nói phần miễn ở Phụ lục IV', /: động vật thủy sản; sản phẩm tươi sống, ướp lạnh, đông lạnh/.test(sau.kd.basisNoteVi) && /trừ hàng ở Phụ lục IV/.test(sau.kd.basisNoteVi) && !/Phụ lục IV/.test(truoc.kd.basisNoteVi), sau.kd.basisNoteVi);
+  check('Tầng 8: mục exemptions thẻ KDĐV từ 01/01/2027 bỏ câu "chế biến sâu… giảm kiểm tra", thay bằng Phụ lục II và đủ 5 trường hợp miễn ở Phụ lục IV 52/2026/TT-BNNMT',
+    !/chế biến sâu|giảm kiểm tra/i.test(mienSau)
+    && Array.isArray(sau.kd.exemptions) && sau.kd.exemptions.length === 6
+    && /Phụ lục II TT 52\/2026\/TT-BNNMT.*tươi sống, ướp lạnh, đông lạnh.*bột cá, dầu cá, mỡ cá, bột tôm, bột sò/.test(sau.kd.exemptions[0])
+    && [/ngoại giao/, /gia công xuất khẩu, sản xuất xuất khẩu/, /mẫu thử nghiệm/, /hội chợ, triển lãm/, /triệu hồi hoặc trả về/]
+      .every((re, i) => re.test(sau.kd.exemptions[i + 1]) && /Phụ lục IV/.test(sau.kd.exemptions[i + 1])),
+    sau.kd.exemptions);
+  const { traThueChoNguoiDoc: traThuySan } = require('../lib/tax-lookup');
+  const kddv0302 = await withFakeNow(T_SAU, () => traThuySan('03021100', { origin: 'CN' }).policyProcedures.find((p) => p.code === 'kiem-dich-dong-vat'));
+  check('Tầng 8 (CA NGƯỢC qua cửa khách 03021100): policyProcedures[kiem-dich-dong-vat].exemptions khớp 6 mục Phụ lục II + IV từ 01/01/2027',
+    kddv0302?.exemptions?.length === 6 && !/chế biến sâu|giảm kiểm tra/i.test(kddv0302.exemptions.join('\n')),
+    kddv0302?.exemptions);
   check('Tầng 8: phần Biểu trong lời nhắc AI của /api/describe không đổi qua mốc', truoc.nhac === sau.nhac);
   check('Tầng 8: thẻ cấm nhập khẩu thôi lấy 173/2018/TT-BQP làm ví dụ căn cứ hiện hành từ 01/01/2027 (292/2026/NĐ-CP Điều 64 khoản 4)', /173\/2018/.test(truoc.cam.legalBasis) && !/173\/2018/.test(sau.cam.legalBasis) && /hết 31\/12\/2026/.test(sau.cam.basisNoteVi), [truoc.cam.legalBasis, sau.cam.legalBasis]);
   check('Tầng 8: đầu ra không lộ trường nội bộ doiTu', !truoc.lo && !sau.lo);
